@@ -2,7 +2,7 @@
 
 ## 2026-12-15
 
-- 840 [경마 5년·CI](BALANCE.md#riding840) · [코스](BALANCE.md#oval840).
+- 840 [빗길·접전](BALANCE.md#wet840) · [경마 5년](BALANCE.md#riding840).
 
 - 840 [8종 추격·최고 자산 30회](queue_archive/ORDER-840-EIGHT.md) · [VIP 48회](queue_archive/ORDER-840-RETURNS.md) · [월말 24회](queue_archive/ORDER-840-MIXED-20261215.md) · [추격](BALANCE.md#race-chase) · [핀](BALANCE.md#casino-practice) · [정산](BALANCE.md#settlement840).
 

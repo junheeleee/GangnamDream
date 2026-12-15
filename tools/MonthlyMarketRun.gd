@@ -418,7 +418,9 @@ static func study_pick(card: Dictionary, memory: Dictionary, path: String, draw:
 		var score := TRACK.HW.public_read(h, 0.0 if path == "form" else pressure)
 		if path == "favorite":
 			score = -float(h.odds)
-		if path in ["watch", "value", "stakes"]:
+		if path == "price_one":
+			score = 1.0 / float(h.odds)
+		if path in ["watch", "value", "stakes", "price_one"]:
 			score *= 1.0 - 0.21 * (float(card.track_i) - 1.0) * float(memory.get(h.name, 0))
 		if path in ["value", "stakes"]:
 			score *= float(h.odds)

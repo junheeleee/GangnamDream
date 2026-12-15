@@ -1,6 +1,7 @@
 extends RefCounted
 ## A compressed Seoul course, measured along the common rail. The camera
 ## projects every runner onto the same distance scale, including the bends.
+const HR := preload("res://systems/HorseRace.gd")
 const Brand := preload("res://assets/branding/GangnamPalette.gd")
 const Read := preload("res://scenes/ui/StatusReadout.gd")
 const INK := Brand.INK
@@ -8,6 +9,7 @@ const PAPER := Brand.PAPER
 const GOLD := Brand.GOLD
 const STRAIGHT := 450.0
 const RUN_IN := 400.0
+var reduce_motion := false
 var lap: float
 var arc_length: float
 var mid: Vector2
@@ -174,8 +176,7 @@ func _camera(owner: Control, order: Array, remaining: float, stage: String) -> v
 	var horse: Dictionary = owner._race.horses[idx]
 	var distance := float(owner._race.distance)
 	var progress: float = owner._display_progress(horse, idx)
-	var metres := distance * (1.0 - progress)
-	var turn: float = owner.HR.bend_line(horse, metres)
+	var turn := HR.bend_line(horse, remaining)
 	var silk: Color = owner._silk(idx)
 	var wide := minf(half + 8.0, 204.0)
 	var high := minf(radius - band - 20, 76.0)
@@ -206,6 +207,8 @@ func _camera(owner: Control, order: Array, remaining: float, stage: String) -> v
 	ground.position.y += side.size.y * 0.48
 	ground.size.y *= 0.52
 	canvas.draw_rect(ground, sand.lerp(PAPER, 0.28))
+	if int(owner._race.track_i) == 2:
+		_rain(side, owner._race_t, owner._race.weather == "squall")
 	for i in 5:
 		var px := side.position.x + fposmod(i - (progress * distance * 0.021), 5.0) * side.size.x / 5.0
 		canvas.draw_line(Vector2(px, side.position.y + 3), Vector2(px, ground.position.y + 2), Color(PAPER, 0.8), 2.5)
@@ -215,21 +218,137 @@ func _camera(owner: Control, order: Array, remaining: float, stage: String) -> v
 	var size := minf(side.size.y * 0.96, side.size.x * 0.68)
 	var foot := side.position + side.size * Vector2(0.62, 0.77 + turn * 0.16)
 	var center := foot - Vector2(0, size * 0.282)
-	_footprints(owner, horse, side, foot, metres, silk)
+	_footprints(horse, side, foot, remaining, silk)
 	canvas.draw_set_transform(foot, 0.0, Vector2(size * 0.35, size * 0.034))
 	canvas.draw_circle(Vector2.ZERO, 1, Color(INK, 0.29))
 	canvas.draw_set_transform(Vector2.ZERO, 0.0)
-	var frame := floori(progress * distance * 0.19) % 8
+	_side_runner(owner, idx, center, size, progress * distance)
+	canvas.draw_rect(Rect2(side.position, Vector2(3, side.size.y)), silk)
+
+
+static func _stride(metres: float) -> int:
+	return floori(metres * 0.16) % 8
+
+
+func _rain(area: Rect2, clock: float, wind: bool) -> void:
+	canvas.draw_rect(area, Color(Read.COOL, 0.15))
+	if reduce_motion:
+		return
+	for i in 28:
+		var drift := 124.0 if wind else 32.0
+		var px := fposmod(i * 73.0 - clock * drift, area.size.x - 7.0)
+		var py := fposmod(i * 41.0 + clock * (160.0 + (i % 3) * 16.0), area.size.y - 8.0)
+		var drop := area.position + Vector2(px + 6.0, py)
+		canvas.draw_line(drop, drop + Vector2(-5.5 if wind else -1.5, 7), Color(PAPER, 0.48), 1.2, true)
+
+
+# Use only the distance already covered. One unit is the course's nominal
+# pace in the compressed clock. No lookup of final rank or winning speed.
+static func _pace(h: Dictionary, distance: float, t: float) -> float:
+	if t <= 0.0:
+		return 0.0
+	var dt := minf(0.22, t)
+	return (HR.progress(h, t) - HR.progress(h, t - dt)) * distance / (dt * 100.0)
+
+
+func draw_watch(owner: Control, panel: Rect2) -> void:
+	var idx: int = owner._watch
+	var horse: Dictionary = owner._race.horses[idx]
+	if not horse.has("splits"):
+		return
+	canvas = owner._track
+	font = owner._font_bold
+	var clock: float = owner._race_t
+	var rival: int = HR.rival(horse, clock)
+	var silk: Color = owner._silk(idx)
+	canvas.draw_rect(panel, Color(INK, 0.96))
+	canvas.draw_rect(Rect2(panel.position, Vector2(panel.size.x, 2)), silk)
+	var origin := panel.position + Vector2(12, 25)
+	var label := "%s  %s" % [owner._bib(idx), owner._runner_names[idx]]
+	if rival >= 0:
+		_draw_pair(owner, panel, idx, rival)
+	else:
+		owner._draw_runner_name(label, origin, panel.size.x * 0.49, silk, true)
+		var distance := float(owner._race.distance)
+		var t := minf(clock, float(horse._ftime))
+		var change := _pace(horse, distance, t) - _pace(horse, distance, t - 0.50)
+		var word := "cruising"
+		if clock >= horse._ftime:
+			word = "finish"
+		elif t < 0.75:
+			word = "launch"
+		elif absf(change) >= 0.012:
+			word = "gaining" if change > 0.0 else "easing"
+		canvas.draw_string(font, origin, owner.day_text(word), HORIZONTAL_ALIGNMENT_RIGHT, panel.size.x - 24, 17, PAPER)
+		var graph := Rect2(panel.position + Vector2(13, 36), Vector2(panel.size.x - 26, 42))
+		_draw_speed(horse, t, distance, graph, silk)
+		canvas.draw_string(font, origin + Vector2(0, 74), owner.day_text("pace_chart"), HORIZONTAL_ALIGNMENT_LEFT, graph.size.x, 15, Read.COOL)
+	canvas = null
+
+
+func _draw_speed(horse: Dictionary, t: float, distance: float, area: Rect2, silk: Color) -> void:
+	canvas.draw_rect(area, Color(PAPER, 0.045))
+	for n in [1, 2]:
+		var tick := area.position + Vector2(area.size.x * n / 3.0, 0)
+		canvas.draw_line(tick, tick + Vector2(0, area.size.y), Color(PAPER, 0.16))
+	var ref := area.position + Vector2(0, area.size.y * 0.5)
+	canvas.draw_dashed_line(ref, ref + Vector2(area.size.x, 0), Color(PAPER, 0.35), 1.0, 5)
+	var trace := PackedVector2Array()
+	for sample in 41:
+		var dt := 3.0 * (1.0 - sample / 40.0)
+		if t < dt:
+			continue
+		var speed := _pace(horse, distance, t - dt)
+		var y := clampf(0.5 - (speed - 1.0) * 1.18, 0.04, 0.96)
+		var sample_pos := area.position + area.size * Vector2(sample / 40.0, y)
+		trace.append(sample_pos)
+	if trace.size() > 1:
+		var fill := trace.duplicate()
+		fill.append(Vector2(trace[-1].x, area.end.y))
+		fill.append(Vector2(trace[0].x, area.end.y))
+		canvas.draw_colored_polygon(fill, Color(silk, 0.13))
+		canvas.draw_polyline(trace, silk, 2.5, true)
+	canvas.draw_circle(trace[-1], 3.8, PAPER, true, -1, true)
+
+
+# Two lanes, same projection. Keep an actual tie level. Compress large
+# gaps smoothly so neither runner leaves the close-up before it cuts back.
+func _draw_pair(owner: Control, panel: Rect2, idx: int, other: int) -> void:
+	var field: Array = owner._race.horses
+	var distance := float(owner._race.distance)
+	var a := float(owner._display_progress(field[idx], idx)) * distance
+	var b := float(owner._display_progress(field[other], other)) * distance
+	var gap := (a - b) * 0.5
+	var caption: String = owner.day_text("close_race")
+	if absf(gap) >= 0.6:
+		caption = owner.day_text("edges_ahead") % owner._bib(idx if gap > 0 else other)
+	_label(panel.get_center() - Vector2(0, 35), caption, PAPER, 16)
+	var lane := Rect2(panel.position + Vector2(46, 33), panel.size - Vector2(58, 38))
+	canvas.draw_rect(lane, sand.darkened(0.20))
+	canvas.draw_dashed_line(Vector2(lane.position.x, lane.get_center().y), Vector2(lane.end.x, lane.get_center().y), Color(PAPER, 0.40), 1.0, 5)
+	for gate in [idx, other]:
+		var silk: Color = owner._silk(gate)
+		var y := lane.get_center().y + (-17.0 if gate == idx else 17.0)
+		var offset := tanh(gap / 5.0) * (lane.size.x * 0.5 - 28.0)
+		var center := Vector2(lane.get_center().x + (offset if gate == idx else -offset), y)
+		_label(Vector2(panel.position.x + 23, y), owner._bib(gate), silk, 17)
+		_side_runner(owner, gate, center, 48.0, a if gate == idx else b)
+
+
+# The camera and the duel are the same side view at different scales.
+func _side_runner(owner: Control, idx: int, center: Vector2, size: float, metres: float) -> void:
+	var horse: Dictionary = owner._race.horses[idx]
+	var silk: Color = owner._silk(idx)
+	var frame := _stride(metres)
 	var src := Rect2(frame * 128, 24, 128, 80)
 	var dst := Rect2(center - Vector2(size * 0.50, size * 0.3125), Vector2(size, size * 0.625))
 	draw_horse(canvas, owner.HORSE_TEX, dst, src, coat(horse, idx))
 	_jockey(center, size / 128.0, frame, silk, idx, int(horse.get("rid", idx)))
-	canvas.draw_rect(Rect2(side.position, Vector2(3, side.size.y)), silk)
 
 
 # Last 450 m only. Larger remaining distances are in the past. This
 # projection works at any playback speed and cannot reveal an upcoming turn.
-func _footprints(owner: Control, horse: Dictionary, side: Rect2, foot: Vector2, metres: float, silk: Color) -> void:
+func _footprints(horse: Dictionary, side: Rect2, foot: Vector2, metres: float, silk: Color) -> void:
 	if metres >= RUN_IN + float(horse.get("arc_m", 0.0)):
 		return
 	var base := side.position.y + side.size.y * 0.77
@@ -238,7 +357,7 @@ func _footprints(owner: Control, horse: Dictionary, side: Rect2, foot: Vector2, 
 	var trail := PackedVector2Array()
 	for j in 31:
 		var t := float(j) / 30.0
-		var line: float = owner.HR.bend_line(horse, metres + 450.0 * (1.0 - t))
+		var line: float = HR.bend_line(horse, metres + 450.0 * (1.0 - t))
 		trail.append(Vector2(lerpf(start, foot.x, t), base + side.size.y * 0.16 * line))
 	canvas.draw_polyline(trail, Color(INK, 0.86), 5.0, true)
 	canvas.draw_polyline(trail, silk, 2.5, true)
@@ -279,7 +398,10 @@ func draw(owner: Control, rect: Rect2, order: Array) -> void:
 	configure(rect, distance)
 	_base(int(race.get("track_i", 1)))
 	var horses: Array = race.horses
-	var remain := distance * (1.0 - float(owner._display_progress(horses[order[0]], order[0])))
+	# Name, distance, course stage and footprints all belong to the
+	# watched horse, even if the leader has already crossed the line.
+	var watched: int = owner._watch
+	var remain := distance * (1.0 - float(owner._display_progress(horses[watched], watched)))
 	var angle_at := fposmod(RUN_IN - remain, lap)
 	var bend := (angle_at > STRAIGHT and angle_at < lap * 0.5) or angle_at > STRAIGHT + lap * 0.5
 	var stage := "bend" if bend else "back"
@@ -287,10 +409,14 @@ func draw(owner: Control, rect: Rect2, order: Array) -> void:
 		stage = "finish" if remain <= 0.0 else "home"
 	elif distance - remain < 100.0:
 		stage = "start"
+	elif race.get("testing_bend", false) and remain <= RUN_IN + arc_length:
+		stage = "wet_bend"
 	_camera(owner, order, remain, stage)
 	if owner._race_t < 0.8:
 		canvas.draw_line(point(distance, -band), point(distance, band), Color(INK, 0.72), 4.0, true)
 	var spots := PackedVector2Array()
+	var angles := PackedFloat32Array()
+	var strides := PackedFloat32Array()
 	var reserved: Array[Rect2] = [Rect2(mid.x - half - 10, mid.y - radius + band + 16, 2 * half + 20, 2 * (radius - band - 16))]
 	var scale := clampf(band * 2.0 / (14.0 * horses.size()), 0.78, 1.24)
 	var numbers := {}
@@ -299,15 +425,13 @@ func draw(owner: Control, rect: Rect2, order: Array) -> void:
 		var progress: float = owner._display_progress(horse, i)
 		var lane := band * ((2.0 * i + 1.0) / horses.size() - 1.0)
 		var m := distance * (1.0 - progress)
-		var movement: float = owner.HR.bend_line(horse, m)
+		var movement: float = HR.bend_line(horse, m)
 		lane += movement * band * 0.38 / horses.size()
 		var at := point(m, lane)
 		var heading := (point(m - 1, lane) - point(m + 1, lane)).angle()
-		var selected: bool = i in owner._picks
-		var silk: Color = owner._silk(i)
-		var marker: Color = owner._ticket_color(i) if selected else Color.TRANSPARENT
-		_runner(at, heading, owner._race_t * 14.0 + i, silk, coat(horse, i), marker, scale, int(horse.get("rid", i)))
-		if not selected:
+		angles.append(heading)
+		strides.append(progress * distance * 0.16 * TAU / 8.0)
+		if i not in owner._picks:
 			var number := at - Vector2.from_angle(heading) * scale * 19.0
 			reserved.append(Rect2(number - Vector2.ONE * 9, Vector2.ONE * 18))
 			numbers[i] = number
@@ -316,6 +440,12 @@ func draw(owner: Control, rect: Rect2, order: Array) -> void:
 	for idx in markers:
 		canvas.draw_line(spots[idx], markers[idx], INK, 4.0, true)
 		canvas.draw_line(spots[idx], markers[idx], owner._ticket_color(idx), 2.0, true)
+	# Route the ticket lines under the entire field. A line drawn over
+	# a helmet can make it look as if the rider changed silks.
+	for i in horses.size():
+		var marker: Color = owner._ticket_color(i) if i in owner._picks else Color.TRANSPARENT
+		var h: Dictionary = horses[i]
+		_runner(spots[i], angles[i], strides[i], owner._silk(i), coat(h, i), marker, scale, int(h.get("rid", i)))
 	# Paint every number above all the leader lines.
 	for idx in numbers:
 		canvas.draw_circle(numbers[idx], 8.0, INK, true, -1.0, true)
@@ -352,5 +482,25 @@ func marker_positions(picks: Array, spots: PackedVector2Array, reserved: Array[R
 			if free:
 				markers[idx] = candidate
 				occupied.append(box)
+				break
+	# The free rectangles work for every horse. Swap their owners if
+	# this shortens the two leads, keeping labels in order in a bunch.
+	# At most three picks, so at most six distinct assignments.
+	if markers.size() > 1:
+		var keys := markers.keys()
+		for step in 6:
+			var changed := false
+			for i in keys.size():
+				var a: int = keys[i]
+				for j in range(i + 1, keys.size()):
+					var b: int = keys[j]
+					var cost := spots[a].distance_to(markers[a]) + spots[b].distance_to(markers[b])
+					var swapped := spots[a].distance_to(markers[b]) + spots[b].distance_to(markers[a])
+					if swapped + 0.001 < cost:
+						var old: Vector2 = markers[a]
+						markers[a] = markers[b]
+						markers[b] = old
+						changed = true
+			if not changed:
 				break
 	return markers

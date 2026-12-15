@@ -146,11 +146,48 @@ static func _run_sections(card: Dictionary, rng: RandomNumberGenerator) -> Array
 			base * (0.82 - 0.031 * pace + gap * 0.55 + bend * 0.8),
 			base * (1.0 + gap + bend)]
 		h._ftime = h.splits[4]
+		h.duel_with = -1
+		# Distribution of the final effort within the last split. Closers
+		# build speed, early runners spend their reserves sooner.
+		h.kick = -pace * 0.105
+	_pair_at_break(order, base)
 	order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		if a._ftime == b._ftime:
 			return a.rid < b.rid
 		return a._ftime < b._ftime)
 	return order
+
+
+# At the first timing mark, match adjacent lanes within roughly three
+# metres. Resolve the closest pair first. No finish time, pick or new draw.
+static func _pair_at_break(horses: Array, base: float) -> void:
+	var pairs := []
+	for i in range(1, horses.size()):
+		var gap := absf(float(horses[i].splits[1]) - float(horses[i-1].splits[1]))
+		if gap <= 0.03:
+			pairs.append([gap, i])
+	pairs.sort_custom(func(a, b): return a[0] < b[0])
+	for pair in pairs:
+		var right: int = pair[1]
+		var left := right - 1
+		if horses[left].duel_with >= 0 or horses[right].duel_with >= 0:
+			continue
+		var start := maxf(horses[left].splits[1], horses[right].splits[1])
+		for i in [left, right]:
+			var h: Dictionary = horses[i]
+			h.duel_with = left if i == right else right
+			h.duel_at = start
+			h.duel_span = base * 0.18
+			# A keen horse answers immediately. A patient horse takes
+			# cover. Both still meet their next measured time exactly.
+			h.answer = (0.0022 if h.burst else -0.0014) + 0.0004 * int(h.condition)
+
+
+static func rival(horse: Dictionary, elapsed: float) -> int:
+	var other := int(horse.get("duel_with", -1))
+	if other >= 0 and elapsed >= horse.duel_at and elapsed < horse.duel_at + horse.duel_span:
+		return other
+	return -1
 
 
 # Observable turn-in. A signed movement towards the rail or towards
@@ -167,7 +204,18 @@ static func progress(horse: Dictionary, elapsed: float) -> float:
 	for i in range(1, MARKS.size()):
 		if elapsed < times[i]:
 			var fraction := inverse_lerp(float(times[i-1]), float(times[i]), elapsed)
-			return lerpf(MARKS[i-1], MARKS[i], maxf(0.0, fraction))
+			fraction = maxf(0.0, fraction)
+			# Ease out of the stalls, then respect all split times. The same
+			# projection drives the map, close-up, replay and live order.
+			if i == 1:
+				fraction -= 0.94 * fraction * pow(1.0 - fraction, 10)
+			elif i == 4:
+				fraction -= float(horse.get("kick", 0.0)) * fraction * (1.0 - fraction)
+			var position := lerpf(MARKS[i-1], MARKS[i], fraction)
+			if i == 2 and rival(horse, elapsed) >= 0:
+				var phase := (elapsed - float(horse.duel_at)) / float(horse.duel_span)
+				position += float(horse.answer) * pow(sin(phase * PI), 2)
+			return position
 	return 1.0
 
 

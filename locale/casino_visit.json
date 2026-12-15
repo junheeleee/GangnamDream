@@ -1027,5 +1027,68 @@
     "ja": "先行 %d頭 · 追込 %d頭",
     "zh-CN": "领放 %d 匹 · 后追 %d 匹",
     "zh-TW": "領放 %d 匹 · 後追 %d 匹"
+  },
+  "oval_wet_warning": {
+    "ko": "빗길 주의  ·  마지막 코너를 눈여겨보세요.",
+    "en": "Wet track  ·  Watch the final bend.",
+    "ja": "雨の馬場  ·  最後のコーナーに注目。",
+    "zh-CN": "雨天赛道  ·  留意最后一个弯道。",
+    "zh-TW": "雨天賽道  ·  留意最後一個彎道。"
+  },
+  "oval_wet_bend": {
+    "ko": "빗길 코너",
+    "en": "Wet bend",
+    "ja": "雨のカーブ",
+    "zh-CN": "湿滑弯道",
+    "zh-TW": "濕滑彎道"
+  },
+  "oval_pace_chart": {
+    "ko": "최근 3초 속도",
+    "en": "Pace · last 3s",
+    "ja": "直近3秒の速さ",
+    "zh-CN": "近3秒速度",
+    "zh-TW": "近3秒速度"
+  },
+  "oval_launch": {
+    "ko": "출발",
+    "en": "Off the mark",
+    "ja": "スタート",
+    "zh-CN": "起跑",
+    "zh-TW": "起跑"
+  },
+  "oval_gaining": {
+    "ko": "가속 중",
+    "en": "Accelerating",
+    "ja": "加速中",
+    "zh-CN": "加速中",
+    "zh-TW": "加速中"
+  },
+  "oval_easing": {
+    "ko": "감속 중",
+    "en": "Slowing",
+    "ja": "減速中",
+    "zh-CN": "减速中",
+    "zh-TW": "減速中"
+  },
+  "oval_cruising": {
+    "ko": "속도 유지",
+    "en": "Steady",
+    "ja": "一定のペース",
+    "zh-CN": "匀速",
+    "zh-TW": "等速"
+  },
+  "oval_close_race": {
+    "ko": "나란히 달리는 중",
+    "en": "Neck and neck",
+    "ja": "並走中",
+    "zh-CN": "并驾齐驱",
+    "zh-TW": "並駕齊驅"
+  },
+  "oval_edges_ahead": {
+    "ko": "%s 앞서갑니다",
+    "en": "%s pulls ahead",
+    "ja": "%sが一歩リード",
+    "zh-CN": "%s稍稍领先",
+    "zh-TW": "%s稍稍領先"
   }
 }

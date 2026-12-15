@@ -19,6 +19,7 @@ func _ready() -> void:
 	await _check(true, 10)
 	await _check(false, 82)
 	_check_tickets()
+	_check_conditions()
 	_check_pace()
 	if int(OS.get_environment("EQUITY_SERIES")) > 0:
 		_equity_series()
@@ -78,13 +79,16 @@ func _check_live_order() -> void:
 		roster.append({"rid": rid})
 	track._race = {"horses": roster}
 	var identities := []
+	var coats := []
 	for gate in roster.size():
 		var silk := track._silk(gate)
 		_expect(not identities.has(silk), "duplicate roster silk")
 		identities.append(silk)
+		coats.append(TRACK.Oval.coat(roster[gate], gate))
 	roster.reverse()
 	for gate in roster.size():
 		track._picks = [gate]
+		_expect(TRACK.Oval.coat(roster[gate], gate) == coats[roster[gate].rid], "coat changed with gate")
 		_expect(track._silk(gate) == identities[roster[gate].rid], "selection or gate changed the rider's silk")
 	track._picks.clear()
 	for count in [5, 6, 7]:
@@ -166,6 +170,60 @@ func _check_tickets() -> void:
 			and RACE.payout_quinella(race, a, a, 10000, result) == 0
 			and RACE.payout_trifecta(race, b, a, c, 10000, result) == 0, "invalid or losing ticket paid")
 	print("RACE_TICKET_WITNESS races=192 quotes=768 misses=768")
+
+# The weather and field decide the bend before sale. Animation between
+# timing marks must stay monotone at every speed, even in a close pair.
+func _check_conditions() -> void:
+	const HR := TRACK.HR
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 25840
+	var world := {}
+	var buckets := [0, 0, 0, 0]
+	var pairs := 0
+	var checked := 0
+	for turn in 192:
+		var card := TRACK.HW.make_card(world, rng, 55, turn + 1)
+		var wind: bool = card.weather in ["squall", "wind"]
+		var crowded: bool = card.front >= 3
+		var wet: bool = card.track_i == 2
+		var hard := wet and (wind or crowded)
+		_expect(card.testing_bend == hard, "wet-bend warning disagrees with field")
+		if wet:
+			buckets[int(wind) + 2 * int(crowded)] += 1
+		var finish := HR.simulate(card, rng)
+		for i in card.horses.size():
+			var h: Dictionary = card.horses[i]
+			var cost := (0.009 if hard else 0.006) * (float(card.track_i) - 1.0)
+			_expect(is_equal_approx(h.turn_cost, -cost if h.rail else cost), "wrong turn cost")
+			var last := 0.0
+			for n in range(1, 101):
+				var position := HR.progress(h, float(h._ftime) * n / 100.0)
+				_expect(position > last and position <= 1.0, "runner stopped, reversed or overshot")
+				last = position
+			for mark in HR.MARKS.size():
+				_expect(is_equal_approx(HR.progress(h, h.splits[mark]), HR.MARKS[mark]), "split moved")
+			var late := TRACK.Oval._pace(h, card.distance, h._ftime)
+			var earlier := TRACK.Oval._pace(h, card.distance, h._ftime - 0.5)
+			_expect((late > earlier) == (h.style == 1), "final effort inconsistent with running style")
+			checked += 1
+			if h.duel_with < 0:
+				continue
+			var other: Dictionary = card.horses[h.duel_with]
+			_expect(absi(h.duel_with - i) == 1 and other.duel_with == i, "unmatched neighbour")
+			_expect(absf(h.splits[1] - other.splits[1]) <= 0.03, "pair too far apart")
+			_expect(HR.rival(h, h.duel_at - 0.001) == -1 and HR.rival(h, h.duel_at) == h.duel_with
+				and HR.rival(h, h.duel_at + h.duel_span) == -1, "duel shown outside encounter")
+			var t: float = h.duel_at + h.duel_span * 0.5
+			var alone := h.duplicate()
+			alone.duel_with = -1
+			_expect((HR.progress(h, t) > HR.progress(alone, t)) == h.burst, "incorrect response to rival")
+			_expect(HR.progress(h, h._ftime) == HR.progress(alone, h._ftime), "duel changed finish")
+			if i < h.duel_with:
+				pairs += 1
+		TRACK.HW.record(world, card, finish, turn + 1)
+	_expect(buckets.min() > 0 and pairs > 0, "missing weather or encounter coverage")
+	print("BEND_WITNESS runners=", checked, " pairs=", pairs, " wet/plusWind/plusField/both=", buckets)
+
 
 # Matched cards and a separate control RNG. No strategy sees the private
 # effective strength, incident, inside tip, splits or RNG state.
@@ -285,6 +343,10 @@ func _check_bunched_markers() -> void:
 						var tags := oval.marker_positions(ticket, spots, blocked)
 						_expect(tags.size() == 3, "missing bunched marker")
 						for idx in tags:
+							for other in tags:
+								if idx < other:
+									var cross = Geometry2D.segment_intersects_segment(spots[idx], tags[idx], spots[other], tags[other])
+									_expect(cross == null, "crossing bunched marker leads")
 							var box := Rect2(tags[idx] - Vector2(24, 15), Vector2(48, 30))
 							_expect(oval.view.encloses(box), "off-screen bib")
 							for other in blocked:
@@ -298,6 +360,7 @@ func _check_bunched_markers() -> void:
 func _equity_series() -> void:
 	var paths := ["random", "favorite", "form", "pace", "watch", "single", "odds_line", "price_one", "value", "trust", "skip", "place", "pair", "triple"]
 	var disputes := {}
+	var difficult := [0, 0, 0, 0, 0, 0]
 	var count := int(OS.get_environment("EQUITY_SERIES"))
 	var seed_start := int(OS.get_environment("STUDY_SEED"))
 	var info := float(OS.get_environment("STUDY_SKILL"))
@@ -331,14 +394,11 @@ func _equity_series() -> void:
 			var assessed := []
 			var by_value := []
 			var by_price := []
-			var one_price := []
 			var sum := 0.0
 			for h in horses:
 				var line := 1.0 - 0.21 * (float(card.track_i) - 1.0) * float(prior.get(h.name, 0))
 				var score := TRACK.HW.public_read(h, h.pace_pressure) * line
 				by_price.append(line / float(h.odds))
-				var known := float(watched_price.get(h.name, 0))
-				one_price.append((1.0 - 0.21 * (float(card.track_i) - 1.0) * known) / float(h.odds))
 				assessed.append(score)
 				by_value.append(score * h.odds)
 				sum += score
@@ -349,7 +409,7 @@ func _equity_series() -> void:
 			chosen.watch = assessed.find(assessed.max())
 			chosen.single = preload("res://tools/MonthlyMarketRun.gd").study_pick(card, followed, "watch", 0)
 			chosen.odds_line = by_price.find(by_price.max())
-			chosen.price_one = one_price.find(one_price.max())
+			chosen.price_one = preload("res://tools/MonthlyMarketRun.gd").study_pick(card, watched_price, "price_one", 0)
 			chosen.value = sorted[0]
 			read_rng.seed = hash([rng.state, "tip"])
 			chosen.trust = TRACK.HW.gen_tip(card, read_rng, info, true).target
@@ -368,6 +428,14 @@ func _equity_series() -> void:
 					disputes[key][0] += 1
 					disputes[key][1] += int(chosen[baseline] == winner)
 					disputes[key][2] += int(chosen[method] == winner)
+			if card.testing_bend:
+				difficult[0] += 1
+				difficult[1] += int(winner == chosen.favorite)
+				difficult[2] += int(winner == chosen.price_one)
+				if chosen.favorite != chosen.price_one:
+					difficult[3] += 1
+					difficult[4] += int(winner == chosen.favorite)
+					difficult[5] += int(winner == chosen.price_one)
 			var a: int = sorted[0]
 			var b: int = sorted[1]
 			var c: int = sorted[2]
@@ -407,5 +475,6 @@ func _equity_series() -> void:
 			path, tries[path], 100.0 * hits[path] / maxi(1, tries[path]), float(total[path]) / (1000.0 * maxi(1, tries[path])),
 			positive[path], count, distribution[path][count/10], distribution[path][count/2], distribution[path][count*9/10]])
 
+	print("WET_BEND all/favorite/observed, different/favorite/observed ", difficult)
 	for key in disputes:
 		print("DISAGREE ", key, " races/base/observed ", disputes[key])

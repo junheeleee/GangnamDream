@@ -179,6 +179,8 @@ static func _set_race_day(card: Dictionary, state: int) -> void:
 		card.weather = "squall" if wet else "wind"
 	card.pace = "duel" if front >= 3 else ("free" if front == 1 else "steady")
 	card.front = front
+	# Use one condition for the published forecast, course and closing pool.
+	card.testing_bend = wet and (wind or front >= 3)
 	# The public card describes a tendency, never the eventual placings.
 	# Long races, a headwind and early competition cost a leader energy.
 	var pressure := pace_pressure(int(card.distance), front, wind, wet)
@@ -202,6 +204,8 @@ static func _set_race_day(card: Dictionary, state: int) -> void:
 		# advantage. The saddle's line actually changes on the last bend.
 		var footing := 1.0 if wet else (-1.0 if card.track_i == 0 else 0.0)
 		h.turn_cost = (-0.006 if h.rail else 0.006) * footing
+		if card.testing_bend:
+			h.turn_cost *= 1.5
 		h.arc_m = 350.0 if int(card.distance) in [1600, 1800] else 450.0
 		h.incident = ""
 	# Occasional small racing incidents. There is no knowledge of a pick
@@ -236,6 +240,7 @@ static func _close_board(card: Dictionary) -> void:
 	var single_total := 0.0
 	var combo_total := 0.0
 	var going := float(card.track_i) - 1.0
+	var combo_bend := 0.20 if card.testing_bend else 0.12
 	for i in card.horses.size():
 		var h: Dictionary = card.horses[i]
 		var paper := HR.opening_score(h)
@@ -243,7 +248,7 @@ static func _close_board(card: Dictionary) -> void:
 		# No remembered line on debut or in a save from before bend tracking.
 		var line: float = 0.0 if h.history.is_empty() else float(h.history[0].get("bend", 0))
 		var single := paper * pow(form, 0.65) * (1.0 - line * going * 0.060)
-		var combo := paper * pow(form, 0.87) * (1.0 - line * going * 0.12)
+		var combo := paper * pow(form, 0.87) * (1.0 - line * going * combo_bend)
 		if i == card.live:
 			single *= 1.18
 			combo *= 1.28

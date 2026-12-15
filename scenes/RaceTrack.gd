@@ -770,6 +770,8 @@ func _render_betting() -> void:
 	if GameState.flags.get("race_studied_form", false):
 		outlook = day_text(str(_race.pace)) % int(_race.front)
 	head.text = "   [b]%s[/b]    /    %s" % [day_text("head"), outlook]
+	if _race.get("testing_bend", false):
+		head.text += "     [color=#%s]%s[/color]" % [Readout.Brand.GOLD.to_html(false), day_text("wet_warning")]
 	_content.add_child(head)
 
 	var tip_target: int = int(_tip.get("target", -1)) if _tip_seen else -1
@@ -1239,6 +1241,7 @@ func _play_countdown_step(overlay: Label, steps: Array, colors: Array, idx: int)
 		CONNECT_ONE_SHOT)
 
 func _render_race() -> void:
+	_oval.reduce_motion = bool(SaveManager.get_setting("reduce_motion", SaveManager.get_setting("reduced_motion", false)))
 	if _track == null or not is_instance_valid(_track):
 		_track = Control.new()
 		_track.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -1284,7 +1287,8 @@ func _update_race_call(delta: float) -> void:
 			_final_stretch_sfx_played = true
 			AudioManager.play("race_crowd_rise", -11.0)
 			AudioManager.play_haptic(&"danger_impact")
-			_shake_node(_content, 3.0, 0.16)
+			if not _oval.reduce_motion:
+				_shake_node(_content, 3.0, 0.16)
 	elif not event.is_empty() and front >= 0.50 and front < 0.71:
 		key = event
 		subject = int(_race.affected)
@@ -1383,7 +1387,10 @@ func _draw_runner_name(text: String, pos: Vector2, width: float, color: Color, s
 func _draw_live_board(order: Array, f: Font, sz: Vector2, left: float) -> void:
 	var width := sz.x - left - 20.0
 	var room := sz.y - 76.0
-	var row_h := minf(56, (room - 196.0) / order.size())
+	var ticket_h := 122.0 if _seat == "private" else 96.0
+	# Keep the live readout below the ticket without covering the last
+	# runner or changing which row is hit when the camera follows a rival.
+	var row_h := minf(56, (room - 56.0 - ticket_h - 132.0) / order.size())
 	var board := Rect2(left, 16.0, width, 56.0 + row_h * order.size())
 	_track.draw_rect(board, Color(_lounge_ink(), 0.96) if _seat == "private" else Color(INK, 0.94))
 	_track.draw_rect(Rect2(left, board.position.y, width, 3), _seat_color())
@@ -1413,7 +1420,7 @@ func _draw_live_board(order: Array, f: Font, sz: Vector2, left: float) -> void:
 		_track.draw_string(f, Vector2(left + 14, y + 6), str(rank + 1), HORIZONTAL_ALIGNMENT_CENTER, 32, 20, Readout.Brand.PAPER)
 		_draw_runner_name(_runner_names[idx], Vector2(left + 56, y + 6), width - 130, accent, selected)
 
-	var ticket := Rect2(left, board.end.y + 12, width, 122 if _seat == "private" else 96)
+	var ticket := Rect2(left, board.end.y + 12, width, ticket_h)
 	_track.draw_rect(ticket, Color(_lounge_ink().lerp(Readout.LOSS, 0.055), 0.98) if _seat == "private" else Color(INK, 0.94))
 	if _seat == "private":
 		_track.draw_rect(ticket, _seat_color(), false, 1.5)
@@ -1431,6 +1438,7 @@ func _draw_live_board(order: Array, f: Font, sz: Vector2, left: float) -> void:
 			_track.draw_string(f, Vector2(x - 41, y + 46), place,
 				HORIZONTAL_ALIGNMENT_CENTER, 82, 19, _ticket_color(_picks[slot]))
 		x += 90.0
+	_oval.draw_watch(self, Rect2(left, ticket.end.y + 12, width, 108))
 
 
 func _display_progress(h: Dictionary, _index: int) -> float:
