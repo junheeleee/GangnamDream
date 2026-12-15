@@ -95,7 +95,7 @@
 
 [활성 L3 검수 대기 행 이어보기](CODEX_QUEUE_L3_PENDING.md) <!-- queue-index-include -->
 
-| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [x] [월세·건강](INPUT_MATRIX.md#s731) · 다음 5년 차 약속 |
+| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [~] 착수 — [가을 약속](CHOICE_CONSEQUENCE_SYSTEM.md#p731) |
 
 ### legacy V2 보존선과 본편 M07~M60 관리선
 
