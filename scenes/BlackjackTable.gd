@@ -776,8 +776,11 @@ func _draw_blackjack_betting_mat(ctrl: Control) -> void:
 	var bold: Font = _font_bold if _font_bold else font
 	var felt := Rect2(Vector2(10, 8), sz - Vector2(20, 16))
 	ctrl.draw_rect(Rect2(felt.position + Vector2(0, 6), felt.size), Color(0, 0, 0, 0.35), true)
-	ctrl.draw_rect(felt, Color("#052512"), true)
-	ctrl.draw_rect(felt, Color("#c58f36"), false, 2.0)
+	if _vip:
+		wallet.Sheet.vip_mat(ctrl, felt)
+	else:
+		ctrl.draw_rect(felt, Color("#052512"), true)
+		ctrl.draw_rect(felt, Color("#c58f36"), false, 2.0)
 	ctrl.draw_string(bold, Vector2(sz.x * 0.5 - 110, 38), "BLACKJACK PAYS 3 TO 2",
 		HORIZONTAL_ALIGNMENT_CENTER, 220, 15, Color("#f0d28a"))
 	ctrl.draw_string(font, Vector2(sz.x * 0.5 - 210, 62), "Dealer hits soft 17 · Double · Split",
@@ -835,8 +838,11 @@ func _draw_blackjack_table(ctrl: Control, show_dealer_all: bool) -> void:
 	var bold: Font = _font_bold if _font_bold else font
 	var felt := Rect2(Vector2(10, 8), sz - Vector2(20, 16))
 	ctrl.draw_rect(Rect2(felt.position + Vector2(0, 7), felt.size), Color(0, 0, 0, 0.38), true)
-	ctrl.draw_rect(felt, Color("#041d0d"), true)
-	ctrl.draw_rect(felt, Color("#c58f36"), false, 2.2)
+	if _vip:
+		wallet.Sheet.vip_mat(ctrl, felt)
+	else:
+		ctrl.draw_rect(felt, Color("#041d0d"), true)
+		ctrl.draw_rect(felt, Color("#c58f36"), false, 2.2)
 	var dealer_rect := Rect2(Vector2(74, 32), Vector2(sz.x - 148, 126))
 	var player_rect := Rect2(Vector2(74, 188), Vector2(sz.x - 148, 126))
 	ctrl.draw_rect(dealer_rect, Color(0, 0, 0, 0.16), true)
@@ -1444,6 +1450,8 @@ func _apply_casino_ladder() -> void:
 			_session_stakes = ladder
 		_vip = STAKE_LADDER.casino_vip(GameState.flags, int(GameState.turn), float(wallet.money))
 		STAKE_LADDER.note_open("jeongseon_casino", GameState.flags, int(GameState.turn), float(wallet.money))
+		if not wallet.row.is_empty() and _stake > int(wallet.row.limit) + int(wallet.row.net):
+			_stake = int(_session_stakes[0])
 	if not _session_stakes.has(_stake):
 		_stake = int(_session_stakes[0])
 

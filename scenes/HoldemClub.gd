@@ -1,4 +1,5 @@
 extends Control
+const Room := preload("res://scenes/ui/CasinoSheet.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## HoldemClub — 지하 홀덤 클럽 시각 레이어.
 ## TexasHoldem 모델(순수 수학) 위에 UI+게임 흐름 구현.
@@ -147,7 +148,6 @@ func _apply_stake_ladder() -> void:
 			_session_buyins = _tables.keys()
 			_session_buyins.sort()
 			_blind_scale = STAKE_LADDER.holdem_blind_scale(GameState.flags, int(GameState.turn), float(GameState.money))
-		STAKE_LADDER.note_open("holdem", GameState.flags, int(GameState.turn), float(GameState.money))
 	if not _session_buyins.has(_buy_in):
 		_buy_in = int(_session_buyins[0])
 
@@ -401,7 +401,8 @@ func _show_buyin_screen() -> void:
 			var row := HBoxContainer.new()
 			row.add_theme_constant_override("separation", 10)
 			vb.add_child(row)
-			var limits := UIStyle.make_wrap_label(stakes, 15, UIStyle.C_TEXT_SECONDARY)
+			var accent := Readout.Brand.GOLD if level >= 100 else Readout.GAIN
+			var limits := UIStyle.make_wrap_label(stakes, 16, accent.to_html() if level > 1 else UIStyle.C_TEXT_SECONDARY, level > 1)
 			limits.custom_minimum_size.x = 302
 			limits.size_flags_horizontal = Control.SIZE_FILL
 			limits.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -409,10 +410,11 @@ func _show_buyin_screen() -> void:
 			rows[level] = row
 		var btn_row: HBoxContainer = rows[level]
 		var can_afford: bool = GameState.money >= float(bi)
+		var cloth := Room.cloth(level >= 100).to_html() if level > 1 else "#1a3a2a"
 		var b := _make_btn(_fmt(bi), func():
 			_buy_in = bi
 			_start_hand()
-		, "#1a3a2a" if can_afford else "#1a1a1a")
+		, cloth if can_afford else "#1a1a1a")
 		b.tooltip_text = stakes
 		b.add_theme_font_size_override("font_size", 16)
 		b.add_theme_color_override("font_disabled_color", Color("#898e96"))
@@ -631,6 +633,9 @@ func _render_table() -> void:
 	hdr.text = _tr("[b][color=#f0b429]지하 홀덤 클럽[/color][/b]   [color=#3a4a5a]%s[/color]%s", "[b][color=#f0b429]Underground Hold'em Club[/color][/b]   [color=#3a4a5a]%s[/color]%s") % [
 		phase_names[_phase], winrate_str]
 	hdr.text = hdr.text.replace("#3a4a5a", UIStyle.C_TEXT_SECONDARY).replace("#5a6a7a", UIStyle.C_TEXT_SECONDARY)
+	if _blind_scale > 1:
+		var seat := Room.line("private" if _blind_scale >= 100 else "high_stakes")
+		hdr.text += "   [b]%s[/b]   %s / %s" % [seat, _fmt(_small_blind()), _fmt(_big_blind())]
 	hdr.fit_content = true
 	hdr.scroll_active = false
 	_f(hdr, true)
@@ -908,8 +913,20 @@ func _draw_holdem_surface(ctrl: Control) -> void:
 	ctrl.draw_set_transform(center, 0.0, Vector2(1.74, 0.72))
 	ctrl.draw_circle(Vector2.ZERO, radius + 12.0, Color("#1b0e07"))
 	ctrl.draw_circle(Vector2.ZERO, radius + 4.0, Color("#6b3b16"))
-	ctrl.draw_circle(Vector2.ZERO, radius - 8.0, Color("#062719"))
-	ctrl.draw_circle(Vector2.ZERO, radius - 34.0, Color("#083521"))
+	var cloth := Room.cloth(_blind_scale >= 100)
+	ctrl.draw_circle(Vector2.ZERO, radius - 8.0, cloth.darkened(0.24) if _blind_scale > 1 else Color("#062719"))
+	ctrl.draw_circle(Vector2.ZERO, radius - 34.0, cloth if _blind_scale > 1 else Color("#083521"))
+	if _blind_scale > 1:
+		var rim := Readout.Brand.GOLD if _blind_scale >= 100 else Readout.GAIN
+		ctrl.draw_arc(Vector2.ZERO, radius - 15, 0, TAU, 160, rim, 2.0, true)
+		for i in 24:
+			var radial := Vector2.from_angle(TAU * i / 24.0)
+			var pos := radial * (radius - 23.0)
+			var side := radial.orthogonal() * 3.5
+			var tip := radial * 5.0
+			ctrl.draw_colored_polygon(PackedVector2Array([pos - tip, pos + side, pos + tip, pos - side]), rim)
+			if _blind_scale >= 100:
+				ctrl.draw_circle(pos, 1.7, cloth, true, -1, true)
 	for inset in [-2, 6, 33, 38]:
 		ctrl.draw_arc(Vector2.ZERO, radius - inset, 0, TAU, 160, Color(Readout.Brand.GOLD, 0.52 if inset < 10 else 0.28), 1.6, true)
 	for pin in 28:
@@ -2011,6 +2028,9 @@ func _start_hand() -> void:
 			_show_buyin_screen()
 			return
 		_armed_buyin = 0
+		# Scrolling past the high table or leaving the buy-in screen is not a visit.
+		if _blind_scale > 1 and FULL_STORY_FLOW.is_full_run():
+			STAKE_LADDER.note_open("holdem", GameState.flags, int(GameState.turn), float(GameState.money))
 	_invalidate_action_flow()
 	_deal_next_hand()
 

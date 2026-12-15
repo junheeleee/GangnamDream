@@ -328,3 +328,25 @@ func _stat_cell(grid: GridContainer, text: String, ink: Color) -> void:
 
 func _wins(record: Dictionary) -> String:
 	return "%d / %d" % [int(record.get("wins", 0)), int(record.get("rounds", 0))]
+
+# Use the same brass inlay and cloth on the chip selector and live felt.
+# This is drawn under the game controls and never becomes an input target.
+static func cloth(private_room: bool) -> Color:
+	var tint := UIStyle.C_ACCENT_RED if private_room else UIStyle.C_ACCENT_GREEN
+	return Readout.Brand.INK.lerp(Color(tint), 0.19 if private_room else 0.16)
+
+
+static func vip_mat(ctrl: Control, rect: Rect2) -> void:
+	var velvet := cloth(true)
+	ctrl.draw_rect(rect, velvet.darkened(0.38))
+	ctrl.draw_rect(rect.grow(-4), velvet)
+	ctrl.draw_rect(rect, GOLD, false, 2.0)
+	ctrl.draw_rect(rect.grow(-6), Color(GOLD, 0.52), false, 1.0)
+	# Short inlaid corner lines, outside both the cards and chip targets.
+	for x in [-1, 1]:
+		for y in [-1, 1]:
+			var corner := rect.get_center() + (rect.size * 0.5 - Vector2(6, 6)) * Vector2(x, y)
+			var a := corner - Vector2(12 * x, 0)
+			var b := corner - Vector2(0, 12 * y)
+			ctrl.draw_line(a, b, GOLD, 1.4, true)
+			ctrl.draw_circle(corner, 2.8, PAPER, true, -1, true)

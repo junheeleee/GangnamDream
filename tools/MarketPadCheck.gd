@@ -47,6 +47,7 @@ func _ready() -> void:
 		await table_focus(id)
 		await close_surface()
 	await stands()
+	await rooms()
 	await lobby()
 	await frames(35)
 	await _release_audio_for_exit()
@@ -102,8 +103,8 @@ func capture(id: String) -> void:
 	expect(get_viewport().get_texture().get_image().save_png(shots.path_join(id + ".png")) == OK, id)
 
 
-func open_surface(id: String) -> void:
-	GameState.money = 6193163
+func open_surface(id: String, cash := 6193163) -> void:
+	GameState.money = cash
 	surface = load("res://scenes/" + id + ".gd").new()
 	if id == "TradingFloor":
 		var market := preload("res://systems/InvestmentSystem.gd").new()
@@ -200,6 +201,43 @@ func stands() -> void:
 	GameState.turn = week
 	GameState.flags.erase("gamble_high_room_accepted")
 	GameState.flags.erase("gamble_high_stakes_seen")
+
+
+func rooms() -> void:
+	var week := int(GameState.turn)
+	var saved := GameState.flags.duplicate(true)
+	GameState.turn = 160
+	GameState.flags["gamble_high_room_accepted"] = true
+	GameState.flags.erase("gamble_high_stakes_seen")
+	for level in [10, 100]:
+		await open_surface("HoldemClub", 110000000)
+		for step in surface._session_buyins.size():
+			if surface._blind_scale == level:
+				break
+			await press(RIGHT)
+		expect(surface._blind_scale == level, "table not reachable")
+		if level == 10:
+			expect(not GameState.flags.has("gamble_high_stakes_seen"), "preview unlocked a private room")
+		await capture("buyin_" + str(level))
+		await press(OK_PAD)
+		await frames(12)
+		expect(surface._hands_played == 1 and GameState.flags.get("gamble_high_stakes_seen", false), "high seat was not recorded")
+		await capture("felt_" + str(level))
+		await close_surface()
+	for id in ["BaccaratTable", "BlackjackTable"]:
+		await open_surface(id, 25000000)
+		expect(surface._vip and not surface.wallet.practice, id + " wrong VIP table")
+		expect(surface._session_stakes == [10000, 50000, 100000, 500000, 1000000, 5000000, 10000000], id + " VIP lost ordinary chips")
+		surface.wallet.set_limit(50000)
+		surface._apply_casino_ladder()
+		var chip := int(surface._active_stake if id == "BaccaratTable" else surface._stake)
+		expect(chip <= 50000 and surface.wallet.row.limit == 50000, id + " selected chip exceeds budget")
+		surface._render()
+		await frames()
+		await capture("vip_" + id)
+		await close_surface()
+	GameState.turn = week
+	GameState.flags = saved
 
 
 func trading() -> void:
@@ -436,6 +474,10 @@ func lobby() -> void:
 	var index := hub._pad_game_idx
 	await press(OK_PAD)
 	expect(table.visible and not hub.visible and table._total_bet() == 0, "table auto bet")
+	expect(table._active_stake <= table.wallet.row.limit, "first chip above budget")
+	for d in [JOY_BUTTON_X, RIGHT, RIGHT, OK_PAD]:
+		await press(d)
+	expect(table._active_stake > table.wallet.row.limit and table._total_bet() == 0, "explicit over-limit chip selection")
 	await press(OK_PAD)
 	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.9)
 	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)

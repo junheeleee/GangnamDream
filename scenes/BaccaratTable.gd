@@ -745,8 +745,11 @@ func _draw_baccarat_betting_mat(ctrl: Control) -> void:
 	var bold: Font = _font_bold if _font_bold else font
 	var felt := Rect2(Vector2(8, 8), sz - Vector2(16, 16))
 	ctrl.draw_rect(Rect2(felt.position + Vector2(0, 5), felt.size), Color(0, 0, 0, 0.34), true)
-	ctrl.draw_rect(felt, Color("#052615"), true)
-	ctrl.draw_rect(felt, Color("#d2a341"), false, 2.0)
+	if _vip:
+		wallet.Sheet.vip_mat(ctrl, felt)
+	else:
+		ctrl.draw_rect(felt, Color("#052615"), true)
+		ctrl.draw_rect(felt, Color("#d2a341"), false, 2.0)
 	ctrl.draw_line(Vector2(sz.x * 0.5, felt.position.y + 14), Vector2(sz.x * 0.5, felt.end.y - 14), Color(1, 1, 1, 0.08), 1.0)
 	var player_zone := Rect2(Vector2(34, 25), Vector2(250, 90))
 	var tie_zone := Rect2(Vector2(sz.x - 284, 25), Vector2(250, 90))
@@ -830,8 +833,11 @@ func _draw_baccarat_table(ctrl: Control, partial: bool) -> void:
 	var bold: Font = _font_bold if _font_bold else font
 	var felt := Rect2(Vector2(8, 8), sz - Vector2(16, 16))
 	ctrl.draw_rect(Rect2(felt.position + Vector2(0, 7), felt.size), Color(0, 0, 0, 0.38), true)
-	ctrl.draw_rect(felt, Color("#042413"), true)
-	ctrl.draw_rect(felt, Color("#c49a38"), false, 2.2)
+	if _vip:
+		wallet.Sheet.vip_mat(ctrl, felt)
+	else:
+		ctrl.draw_rect(felt, Color("#042413"), true)
+		ctrl.draw_rect(felt, Color("#c49a38"), false, 2.2)
 	ctrl.draw_line(Vector2(sz.x * 0.5, felt.position.y + 22), Vector2(sz.x * 0.5, felt.end.y - 22), Color(1, 1, 1, 0.08), 1.0)
 	var player_rect := _baccarat_player_rect(sz.x)
 	var banker_rect := _baccarat_banker_rect(sz.x)
@@ -1473,5 +1479,7 @@ func _apply_casino_ladder() -> void:
 			_session_stakes = ladder
 		_vip = STAKE_LADDER.casino_vip(GameState.flags, int(GameState.turn), float(wallet.money))
 		STAKE_LADDER.note_open("jeongseon_casino", GameState.flags, int(GameState.turn), float(wallet.money))
+		if not wallet.row.is_empty() and _active_stake > int(wallet.row.limit) + int(wallet.row.net):
+			_active_stake = int(_session_stakes[0])
 	if not _session_stakes.has(_active_stake):
 		_active_stake = int(_session_stakes[mini(2, _session_stakes.size() - 1)])

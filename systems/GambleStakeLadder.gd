@@ -88,7 +88,14 @@ static func holdem_buyins(flags: Dictionary, turn: int, money: float) -> Array:
 
 ## ORDER-840 G3: Jeongseon blackjack/baccarat bet sizes (habit activity "jeongseon_casino").
 static func casino_stakes(flags: Dictionary, turn: int, money: float) -> Array:
-	return _ints(tier("jeongseon_casino", flags, turn, money).get("casino_stakes", []))
+	# VIP expands the chip tray. A larger balance must not force a wager
+	# above the player's own spending limit for the evening.
+	var chips := _ints(tier("jeongseon_casino", flags, turn, money).get("casino_stakes", []))
+	for chip in _ints(tier("jeongseon_casino", {}, 0, 0).get("casino_stakes", [])):
+		if not chips.has(chip):
+			chips.append(chip)
+	chips.sort()
+	return chips
 
 
 static func casino_vip(flags: Dictionary, turn: int, money: float) -> bool:
