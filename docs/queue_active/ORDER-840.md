@@ -12,7 +12,7 @@
 [x] [정선 스페이드 핀](../BALANCE.md#casino-practice). 실버·골드 경계, 5언어 착용·복원, 연차·옷 24조합 통과. G5 체감은 별도.
 
 [x] [경마 추격·정선 자동 입력](../BALANCE.md#race-chase). 1천 시드·5언어.
-[~] 착수 — 만지는 파일: 이 문서, docs/{queue_archive/ORDER-840-MIXED-20261215.md,CODEX_QUEUE.md,WORK_LOG.md}, CLAUDE.md, tools/MarketPadCheck.{gd,tscn}. 혼합 12회·패드.
+[~] 착수 — 만지는 파일: 이 문서, docs/{queue_archive/ORDER-840-MIXED-20261215.md,CODEX_QUEUE.md,WORK_LOG.md}, CLAUDE.md, tools/{MarketPadCheck,MonthlyMarketRun}.{gd,tscn}. 월말 직접 방문 대조·패드.
 
 ## 2026-11-27 실측
 
