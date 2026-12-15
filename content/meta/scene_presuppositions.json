@@ -5574,7 +5574,7 @@
    "checks": [
     {
      "kind": "met",
-     "quote": "동네 도서관에서 문자가 왔다. 첫 일",
+     "quote": "{name}의 휴대폰에 동네 도서관 문자가 떴다. ",
      "require": [
       {
        "path": "cast.daeun.met",
@@ -5590,7 +5590,7 @@
    "checks": [
     {
      "kind": "met",
-     "quote": "동네 도서관에서 문자가 왔다. 첫 일",
+     "quote": "{name}의 휴대폰에 동네 도서관 문자가 떴다. ",
      "require": [
       {
        "path": "cast.jiyeon.met",
@@ -5700,7 +5700,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "도서관 창밖이 어둑해질 무렵 내 차례",
+     "quote": "도서관 창밖이 어둑해질 무렵 {name}의 차례가 ",
      "require": [
       {
        "any": [
@@ -5731,7 +5731,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "도서관 창밖이 어둑해질 무렵 내 차례",
+     "quote": "도서관 창밖이 어둑해질 무렵 {name}의 차례가 ",
      "require": [
       {
        "any": [
@@ -5762,7 +5762,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "도서관 창밖이 어둑해질 무렵 내 차례",
+     "quote": "도서관 창밖이 어둑해질 무렵 {name}의 차례가 ",
      "require": [
       {
        "any": [
@@ -5793,7 +5793,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "도서관 창밖이 어둑해질 무렵 내 차례",
+     "quote": "도서관 창밖이 어둑해질 무렵 {name}의 차례가 ",
      "require": [
       {
        "any": [
@@ -5824,7 +5824,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "도서관 창밖이 어둑해질 무렵 내 차례",
+     "quote": "도서관 창밖이 어둑해질 무렵 {name}의 차례가 ",
      "require": [
       {
        "any": [
@@ -5855,7 +5855,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "도서관 창밖이 어둑해질 무렵 내 차례",
+     "quote": "도서관 창밖이 어둑해질 무렵 {name}의 차례가 ",
      "require": [
       {
        "any": [

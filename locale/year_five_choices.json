@@ -707,11 +707,11 @@
     "zh-TW": "只有和 Jiyeon 並肩走的那一趟，我到現在都不知道走了幾分鐘。"
   },
   "autumn_solo0": {
-    "ko": "신촌에서 찍은 두 장을 번갈아 넘기면 발끝에서 풀이 자란다.",
-    "en": "Flip between my two Sinchon photos and grass grows at my feet.",
-    "ja": "新村で撮った二枚を交互に見ると足元に草が生える。",
-    "zh-CN": "来回翻那两张新村的照片，脚边就会长出一棵草。",
-    "zh-TW": "來回翻那兩張新村的照片，腳邊就會長出一株草。"
+    "ko": "신촌에서 찍은 두 사진에 똑같은 금이 보인다. 이번 사진엔 보도블록이 갈라진 틈에 풀 한 포기가 돋았다.",
+    "en": "The same crack runs through the paving stone in both Sinchon photos. In the new one, a tuft of grass has sprouted in it.",
+    "ja": "新村で撮った二枚の写真。歩道のタイルに同じひびがある。今度の写真には、そこから芽を出した草も写っている。",
+    "zh-CN": "两张新村的照片里，地砖上都有同一道裂缝。这次拍的那张里，缝里多了一棵小草。",
+    "zh-TW": "在新村拍的兩張照片裡，地磚上都有同一道裂縫。這次拍的那張，縫裡多了一株小草。"
   },
   "autumn_solo1": {
     "ko": "신촌 옥상을 찍은 사진 구석에 누군가에게 인사하는 내 손이 남았다.",
@@ -847,11 +847,11 @@
     "zh-TW": "Daeun 給那段錄音標了顆星，就在我吹走調的第一個音上。"
   },
   "autumn_after_jiyeon0": {
-    "ko": "그 뒤로 매물 사진을 보면 현관 옆에 우산 꽂을 자리가 있는지부터 찾게 됐다.",
-    "en": "Ever since, the first thing I look for in a listing is room for an umbrella by the door.",
-    "ja": "それ以来、物件の写真を見るとまず玄関脇に傘を置けるか探してしまう。",
-    "zh-CN": "从那以后，看房源照片时我总是先找门边有没有放伞的地方。",
-    "zh-TW": "從那以後，看房屋照片時我總會先找門邊有沒有地方放傘。"
+    "ko": "매물 사진을 한 장 넘겼다가 다시 앞으로 돌렸다. 현관 옆에 우산 꽂을 자리가 보였다.",
+    "en": "I swiped back one photo in the listing. There was room for an umbrella by the door.",
+    "ja": "物件の写真を一枚戻した。玄関脇に傘を置ける隙間があった。",
+    "zh-CN": "我把房源照片往回翻了一张。门边正好有个放伞的地方。",
+    "zh-TW": "我把房屋照片往回滑了一張。門邊剛好有個放傘的地方。"
   },
   "autumn_after_jiyeon1": {
     "ko": "역 앞 신호가 바뀌었다. 지연이 소매를 붙잡았던 자리에서 이번엔 혼자서도 다음 신호를 기다렸다.",
