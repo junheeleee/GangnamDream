@@ -8,7 +8,7 @@
 [x] 경마·정선 6종·홀덤. 선택마·전원 순위·착순, 조명·음향·족보·패드. 현금·손익 원 단위 표시. 5언어, 경주·홀덤 각 96회·입력 60건. G5에서 Deck 실기 가독성과 진동 확인.
 [x] 정산·저장·판정. [실측과 현실 차이](../BALANCE.md#settlement840). G5 체감은 별도.
 
-[~] 착수 — 만지는 파일: autoloads/{EventManager,GameState,SaveManager}.gd, systems/{CasinoRisk,CasinoWallet,CasinoPractice,AddictionArc,FullStoryFlow,GambleSettlement}.gd, scenes/{StartMenu,JeongseonCasino,BlackjackTable,BaccaratTable,RouletteTable,BigWheelGame,DaiSaiTable,SlotMachineGame}.gd, scenes/ui/{CasinoSheet,FreeActivities,StatusReadout}.gd, locale/casino_visit.json, tools/{CasinoDepthCheck,BaccaratAccountingCheck,GambleStakeLadderCheck}.gd, tools/{audit_scope.json,wealth_milestone_log_audit.py}, docs/{BALANCE,WORK_LOG,CODEX_QUEUE}.md, 이 오더와 CLAUDE.md. 사용자 요청으로 손실 한도와 실제 회복 이력, 독립된 연습 기록의 저장·초기화를 검증한다.
+[~] 착수 — 만지는 파일: autoloads/{EventManager,GameState,SaveManager}.gd, systems/{CasinoRisk,CasinoWallet,CasinoPractice,AddictionArc,FullStoryFlow,GambleSettlement}.gd, scenes/{StartMenu,JeongseonCasino,BlackjackTable,BaccaratTable,RouletteTable,BigWheelGame,DaiSaiTable,SlotMachineGame}.gd, scenes/ui/{CasinoSheet,FreeActivities,StatusReadout}.gd, locale/casino_visit.json, tools/{CasinoDepthCheck,BaccaratAccountingCheck,GambleStakeLadderCheck,InputMatrixCheck}.gd, tools/{audit_scope.json,wealth_milestone_log_audit.py}, docs/{BALANCE,WORK_LOG,CODEX_QUEUE}.md, 이 오더와 CLAUDE.md. 사용자 요청으로 손실 한도와 실제 회복 이력, 독립된 연습 기록의 저장·초기화를 검증한다.
 
 ## 2026-11-27 실측
 
