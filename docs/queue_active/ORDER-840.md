@@ -28,7 +28,7 @@
 
 [x] [과천 판독·쌍승·단골석·문자·후일담](../BALANCE.md#finish840). 경마 10가지 방식과 미방문 대조 각 240주. 5언어 가상 패드와 1280×800·960×600 화면 확인. 다음은 스팀덱 실기에서 주행과 해설 판독 확인.
 
-[~] 착수 — 홀덤 단골·10경로, 정선 단골·VIP·연습 분리. 만지는 파일: scenes/{HoldemClub,JeongseonCasino,ui/CasinoSheet}, systems/{TexasHoldem,HoldemRegulars,GambleSettlement,CasinoWallet,CasinoInvitation}, locale/casino_visit, tools/{MonthlyMarketRun,FullStoryPolicyRun,MarketPadCheck,HoldemRegularsCheck,GambleStakeLadderCheck,GambleBranchBeatsCheck,GambleSettlementCheck,CasinoDepthCheck,audit_scope}, 기존 홀덤 범위(a72bb421f), BALANCE·INPUT_MATRIX·WORK_LOG·큐·사양·CLAUDE.
+[~] 착수 — 홀덤 단골·10경로, 정선 단골·VIP·연습 분리. 만지는 파일: scenes/{HoldemClub,JeongseonCasino,ui/CasinoSheet}, systems/{TexasHoldem,HoldemRegulars,GambleSettlement,CasinoWallet,CasinoInvitation}, locale/casino_visit, tools/{ManualSaveCheck,MonthlyMarketRun,FullStoryPolicyRun,MarketPadCheck,HoldemRegularsCheck,GambleStakeLadderCheck,GambleBranchBeatsCheck,GambleSettlementCheck,CasinoDepthCheck,audit_scope}, 기존 홀덤 범위(a72bb421f), BALANCE·INPUT_MATRIX·WORK_LOG·큐·사양·CLAUDE.
 
 ## 2026-11-27 실측
 
