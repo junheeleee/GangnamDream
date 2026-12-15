@@ -116,6 +116,8 @@ func open() -> void:
 	AudioManager.play("card_shuffle")
 
 func _on_exit() -> void:
+	if _phase in [Phase.PLAYER_TURN, Phase.DEALER_TURN]:
+		return
 	if _rounds > 0:
 		MetaProgression.record_minigame_play("blackjack")
 	visible = false
@@ -270,6 +272,8 @@ func _should_show_pad_cursor() -> bool:
 
 # ── 딜 ──────────────────────────────────────────────────────
 func _deal() -> void:
+	if _phase != Phase.BETTING:
+		return
 	if GameState.money < float(_stake):
 		_flash(_tr("현금 부족", "Insufficient cash"), "#e85d5d"); return
 	if BJ.shoe_remaining_ratio(_shoe) < SHOE_CUT:
@@ -277,21 +281,23 @@ func _deal() -> void:
 		AudioManager.play("card_shuffle")
 		_flash(_tr("🔀 슈 리셔플", "🔀 Shoe reshuffled"), "#c9a227")
 
+	_phase = Phase.PLAYER_TURN
 	GameState.add_money(-float(_stake))
 	AudioManager.play_varied("chip_place")
 	_spawn_bet_chip(_stake, Vector2(0.50, 0.66))
-	_dealer = [_shoe.pop_front(), _shoe.pop_front()]
-	_player = [_shoe.pop_front(), _shoe.pop_front()]
+	_player = [_shoe.pop_front()]
+	_dealer = [_shoe.pop_front()]
+	_player.append(_shoe.pop_front())
+	_dealer.append(_shoe.pop_front())
 	_split  = []
 	_split_active = false
 	_dbl_down = false
 	_split_stake = 0
-	_phase = Phase.PLAYER_TURN
 	_rounds += 1
 	_play_card_sound_sequence(4, 0.075)
 
 	# 즉시 블랙잭 체크
-	if BJ.is_blackjack(_player):
+	if BJ.is_blackjack(_player) or BJ.is_blackjack(_dealer):
 		_resolve_hand()
 		return
 
@@ -306,6 +312,8 @@ func _deal() -> void:
 
 # ── 플레이어 액션 ──────────────────────────────────────────────
 func _hit() -> void:
+	if _phase != Phase.PLAYER_TURN:
+		return
 	var hand := _split_hand()
 	hand.append(_shoe.pop_front())
 	AudioManager.play_varied("card_deal")
@@ -323,6 +331,8 @@ func _hit() -> void:
 		_pulse_node(_content_root, 1.01, 0.14)
 
 func _stand() -> void:
+	if _phase != Phase.PLAYER_TURN:
+		return
 	AudioManager.play("click")
 	_show_table_banner("STAND", Color("#5de89c"), 0.38)
 	if _split_active and not _split.is_empty():
@@ -429,6 +439,8 @@ func _dealer_play_and_resolve() -> void:
 	_resolve_hand()
 
 func _resolve_hand() -> void:
+	if _phase not in [Phase.PLAYER_TURN, Phase.DEALER_TURN]:
+		return
 	_phase = Phase.RESULT
 	var dv := BJ.hand_value(_dealer)
 	var dealer_bj := BJ.is_blackjack(_dealer)
@@ -635,6 +647,8 @@ func _render_betting() -> void:
 	_add_pad_hint(vb, _stake_legend)
 
 func _set_stake_and_deal(s: int) -> void:
+	if _phase != Phase.BETTING or s <= 0:
+		return
 	_stake = s
 	_deal()
 
@@ -707,10 +721,6 @@ func _render_game() -> void:
 		if _is_pad_action_active(PAD_ACTION_SPLIT, pad_actions):
 			_mark_pad_button(split_btn)
 		btn_row.add_child(split_btn)
-
-		var exit_btn := _make_btn(_tr("나가기", "Exit"), _on_exit, "#1a0e0e", "#5a2a2a")
-		exit_btn.custom_minimum_size = Vector2(70, 40)
-		btn_row.add_child(exit_btn)
 
 		_add_pad_hint(vb, _hand_legend)
 

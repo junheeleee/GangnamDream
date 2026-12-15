@@ -32,6 +32,17 @@ static func _state(flags: Dictionary, state_flag: String) -> Dictionary:
 	return state
 
 
+## Share one basis between the portfolio, the trading receipt and story gates.
+## Legacy leveraged positions carry their own principal. Home loans are separate.
+static func position_equity(holding: Dictionary, price: float) -> float:
+	var value := float(holding.get("quantity", 0)) * price
+	return maxf(0.0, value - float(holding.get("leveraged_amount", 0)))
+
+static func position_cost(holding: Dictionary) -> int:
+	if holding.has("cost_won"):
+		return int(holding.cost_won)
+	return roundi(position_equity(holding, float(holding.get("avg_price", 0))))
+
 ## Unrealized result of the current holdings at today's prices: >0 up, <0 down.
 static func portfolio_pnl(portfolio: Dictionary, prices: Dictionary) -> float:
 	var pnl := 0.0
@@ -39,9 +50,8 @@ static func portfolio_pnl(portfolio: Dictionary, prices: Dictionary) -> float:
 		var holding: Variant = portfolio[asset_id]
 		if not holding is Dictionary:
 			continue
-		var quantity := float((holding as Dictionary).get("quantity", 0.0))
-		var avg := float((holding as Dictionary).get("avg_price", 0.0))
-		pnl += quantity * (float(prices.get(asset_id, avg)) - avg)
+		var price := float(prices.get(asset_id, holding.get("avg_price", 0)))
+		pnl += roundi(position_equity(holding, price)) - position_cost(holding)
 	return pnl
 
 
@@ -51,8 +61,7 @@ static func portfolio_pnl_ratio(portfolio: Dictionary, prices: Dictionary) -> fl
 	for asset_id in portfolio.keys():
 		var holding: Variant = portfolio[asset_id]
 		if holding is Dictionary:
-			cost += float((holding as Dictionary).get("quantity", 0.0)) \
-				* float((holding as Dictionary).get("avg_price", 0.0))
+			cost += position_cost(holding)
 	return portfolio_pnl(portfolio, prices) / cost if cost > 0.0 else 0.0
 
 

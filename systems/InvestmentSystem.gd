@@ -1,5 +1,7 @@
 extends Node
 
+const PORTFOLIO_MATH := preload("res://systems/BranchBeats.gd")
+
 const TRADING_SESSION := preload("res://systems/TradingSession.gd")
 
 const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
@@ -122,15 +124,18 @@ func process_month(news_items):
 		TRADING_SESSION.settle_price_review()
 	portfolio_updated.emit()
 
-func buy_fee(committed: float) -> float:
+static func purchase_rate() -> float:
 	var surcharge := clampf(float(70 - GameState.mental) / 250.0, 0.0, 0.2)
 	if FULL_STORY_FLOW.is_full_run():
 		surcharge = minf(surcharge, FULL_RUN_MENTAL_FEE_CAP)
-	return committed * (0.003 + surcharge)
+	return 0.003 + surcharge
+
+func buy_fee(committed: float) -> float:
+	return committed * purchase_rate()
 
 
 func sale_proceeds(gross: float) -> float:
-	return GameState.settle_cash(gross * 0.995)
+	return TRADING_SESSION.round_sale(gross * 0.995)
 
 
 ## `allow_below_min`: an authored story choice may name a smaller stake than the
@@ -175,14 +180,12 @@ func buy_asset(asset_id, amount_krw, allow_below_min: bool = false, market_owner
 ## Cash paid, including entry fees. Older saves only kept the average fill price.
 ## Their pre-fee value is an estimate until the old position has been sold.
 static func position_cost(holding: Dictionary) -> int:
-	if holding.has("cost_won"):
-		return int(holding.cost_won)
-	return roundi(float(holding.get("quantity", 0)) * float(holding.get("avg_price", 0)))
+	return PORTFOLIO_MATH.position_cost(holding)
 
 
 static func position_summary(holding: Dictionary, price: float) -> Dictionary:
 	var cost := position_cost(holding)
-	var value: int = roundi(float(holding.get("quantity", 0)) * price)
+	var value: int = roundi(PORTFOLIO_MATH.position_equity(holding, price))
 	return {"cost": cost, "value": value, "gain": value - cost,
 		"estimated": holding.get("cost_estimated", not holding.has("cost_won"))}
 
@@ -222,14 +225,21 @@ func sale_quote(asset_id: String, sell_ratio: float) -> Dictionary:
 		price = average
 	var units := float(holding.get("quantity", 0)) * ratio
 	var gross := units * price
-	var proceeds := sale_proceeds(gross)
-	if units <= 0 or proceeds < 1:
+	var after_fee := sale_proceeds(gross)
+	var principal: int = roundi(float(holding.get("leveraged_amount", 0)) * ratio)
+	var proceeds := maxf(0.0, after_fee - principal)
+	var mortgage_repaid := 0
+	if asset_id == "gangnam_share" and FULL_STORY_FLOW.is_full_run():
+		var due: int = ceili(float(GameState.loans.get("mortgage", 0.0)) * ratio)
+		mortgage_repaid = mini(due, maxi(0, roundi(GameState.money + proceeds)))
+	if units <= 0 or (after_fee < 1 and principal <= 0):
 		return {"success": false, "message": LocaleManager.ui("매도할 수 없습니다", "Cannot sell")}
 	# Assign whole won proportionally. A final sale takes the exact remainder.
 	var cost := roundi(position_cost(holding) * ratio)
 	return {
 		"success": true, "message": LocaleManager.ui("매도 완료", "Sale complete"),
 		"quantity": units, "price": price, "gross": gross, "proceeds": proceeds,
+		"principal": principal, "mortgage_repaid": mortgage_repaid,
 		"cost_won": cost, "cost_estimated": holding.get("cost_estimated", not holding.has("cost_won")),
 		"profit": roundi(proceeds) - cost, "ratio": ratio,
 	}
@@ -246,9 +256,13 @@ func sell_asset(asset_id, sell_ratio):
 		holding["cost_won"] = position_cost(holding) - int(sale.cost_won)
 		holding["cost_estimated"] = sale.cost_estimated
 		holding["quantity"] = float(holding.quantity) - float(sale.quantity)
+		if holding.has("leveraged_amount"):
+			holding["leveraged_amount"] = float(holding.leveraged_amount) - sale.principal
 	GameState.add_settled_cash(sale.proceeds)
+	if sale.mortgage_repaid > 0:
+		GameState.repay("mortgage", sale.mortgage_repaid)
 	var asset: Dictionary = DataRegistry.get_asset(asset_id)
-	var heading: String = TRADING_SESSION.sale_heading(str(asset.get("name", asset_id)), sale.proceeds)
+	var heading: String = TRADING_SESSION.sale_heading(str(asset.get("name", asset_id)), sale.proceeds - sale.mortgage_repaid)
 	GameState.add_log(heading + " · " + TRADING_SESSION.sale_line(sale), "trade")
 	trade_executed.emit(asset_id, "sell", sale.quantity, sale.price)
 	portfolio_updated.emit()
@@ -268,7 +282,7 @@ func get_asset_rows():
 		var id = str(asset.get("id", ""))
 		var price = float(GameState.market_prices.get(id, asset.get("initial_price", 0.0)))
 		var owned = GameState.portfolio.get(id, {})
-		var owned_value = float(owned.get("quantity", 0.0)) * price
+		var owned_value := PORTFOLIO_MATH.position_equity(owned, price)
 		rows.append({
 			"id": id,
 			"name": asset.get("name", id),
@@ -593,7 +607,7 @@ func _check_margin_calls():
 		var total_exposure = leveraged_amount * 2.0
 		# 마진콜: 포지션 가치가 전체 노출액의 35% 아래로 하락 시 강제 청산
 		if position_value < total_exposure * 0.35:
-			var liquidation_value := GameState.settle_cash(position_value * 0.85)
+			var liquidation_value := maxf(0.0, GameState.settle_cash(position_value * 0.85) - leveraged_amount)
 			if liquidation_value >= 1.0:
 				GameState.add_settled_cash(liquidation_value)
 			to_erase.append(asset_id)

@@ -9,6 +9,8 @@ signal closed
 
 const SLOT := preload("res://systems/SlotMachine.gd")
 
+var _leave_button: Button
+
 enum Phase { IDLE, SPINNING, RESULT }
 
 const COLOR_BG       := Color(0.06, 0.04, 0.10, 1.0)
@@ -244,9 +246,11 @@ func _start_spin() -> void:
 
 	_clear_result_effects()
 	# 베팅 즉시 차감
+	_phase = Phase.SPINNING
+	if is_instance_valid(_leave_button):
+		_leave_button.disabled = true
 	GameState.add_money(-float(_active_stake))
 
-	_phase = Phase.SPINNING
 	_spin_elapsed = 0.0
 	_spin_timer   = SPIN_DURATION
 	_shuffle_acc  = 0.0
@@ -316,7 +320,11 @@ func _process(delta: float) -> void:
 		_finish_spin()
 
 func _finish_spin() -> void:
+	if _phase != Phase.SPINNING:
+		return
 	_phase = Phase.RESULT
+	if is_instance_valid(_leave_button):
+		_leave_button.disabled = false
 
 	var result: Dictionary = _pending_result
 	var reels: Array = result.get("reels", [4, 4, 4])
@@ -352,7 +360,7 @@ func _finish_spin() -> void:
 	# 로그
 	var log_str: String
 	if is_win:
-		log_str = _tr("슬롯 %s +%s", "Slot %s +%s") % [win_type, Readout.won(float(gain))]
+		log_str = _tr("슬롯 %s +%s", "Slot %s +%s") % [win_type, Readout.won(float(net_round))]
 	else:
 		log_str = _tr("슬롯 꽝 -%s", "Slot Miss -%s") % GameState.format_money(float(_active_stake))
 	GameState.add_log(log_str, "money")
@@ -908,18 +916,20 @@ func _build_ui() -> void:
 	header.add_child(help_btn)
 
 	var exit_btn := _make_btn(_tr("나가기", "Exit"), _on_exit, "#1a0e0e", "#5a2a2a")
+	_leave_button = exit_btn
 	exit_btn.custom_minimum_size = Vector2(80, 26)
 	header.add_child(exit_btn)
 
 	var paytable := GridContainer.new()
-	paytable.columns = 5
+	paytable.columns = 6
 	paytable.add_theme_constant_override("h_separation", 6)
 	paytable.add_theme_constant_override("v_separation", 4)
 	inner.add_child(paytable)
 	_add_paytable_cell(paytable, "777", _tr("200배", "200x"), "#ffd84d")
 	_add_paytable_cell(paytable, "BAR", _tr("50배", "50x"), "#d8dbe8")
-	_add_paytable_cell(paytable, "CHERRY", _tr("20배", "20x"), "#e85d5d")
+	_add_paytable_cell(paytable, "CHERRY x3", _tr("20배", "20x"), "#e85d5d")
 	_add_paytable_cell(paytable, "BELL", _tr("15배", "15x"), "#f0b429")
+	_add_paytable_cell(paytable, "CHERRY x2", "3×", "#75d97a")
 	_add_paytable_cell(paytable, "CHERRY x1", _tr("1.5배", "1.5x"), "#75d97a")
 
 	# ── 릴 디스플레이 ─────────────────────────────────────────

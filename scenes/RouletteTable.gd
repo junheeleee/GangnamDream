@@ -9,6 +9,8 @@ signal closed
 
 const ROULETTE := preload("res://systems/Roulette.gd")
 
+var _leave_button: Button
+
 enum Phase { IDLE, SPINNING, RESULT }
 enum PadMode { OUTSIDE, NUMBER, ACTION }
 
@@ -174,6 +176,8 @@ func open() -> void:
 	_refresh()
 
 func _on_exit() -> void:
+	if _phase == Phase.SPINNING:
+		return
 	if _rounds > 0:
 		MetaProgression.record_minigame_play("roulette")
 	set_process(false)
@@ -533,11 +537,13 @@ func _do_spin() -> void:
 	if int(GameState.money) < _bet_amount:
 		_flash(_tr("현금이 부족합니다", "Insufficient cash"), "#e85d5d"); return
 
+	_phase = Phase.SPINNING
+	if is_instance_valid(_leave_button):
+		_leave_button.disabled = true
 	GameState.add_money(-float(_bet_amount))
 	AudioManager.play_haptic(&"commit_wager")
 	_quiet_wheel = bool(SaveManager.get_setting("reduce_motion", false))
 	_result_number    = _roulette.spin(_rng)
-	_phase            = Phase.SPINNING
 
 	# 감속 단계 초기화
 	_spin_phase_idx   = 0
@@ -556,6 +562,11 @@ func _do_spin() -> void:
 	_refresh()
 
 func _finish_spin() -> void:
+	if _phase != Phase.SPINNING:
+		return
+	_phase = Phase.RESULT
+	if is_instance_valid(_leave_button):
+		_leave_button.disabled = false
 	AudioManager.stop_sound("roulette_ball")
 	AudioManager.play("roulette_land")
 	var result: int       = _result_number
@@ -587,7 +598,6 @@ func _finish_spin() -> void:
 	MetaProgression.record_minigame_play("roulette")
 	GameState.stats_changed.emit()
 
-	_phase      = Phase.RESULT
 	set_process(false)
 
 	# 베팅 버튼 alpha 복원
@@ -1143,6 +1153,7 @@ func _build_ui() -> void:
 	action_row.add_child(help_btn)
 
 	var exit_btn := _make_btn(_tr("나가기", "Exit"), _on_exit, "#1a0e0e", "#5a2a2a")
+	_leave_button = exit_btn
 	exit_btn.custom_minimum_size = Vector2(96, 48)
 	_f(exit_btn)
 	action_row.add_child(exit_btn)

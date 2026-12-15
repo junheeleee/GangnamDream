@@ -58,6 +58,11 @@ var _buy_in: int = 100_000
 var _net_session: int = 0         # 이번 방문 누적 수익
 var _hands_played: int = 0
 var _entry_balance: float = 0.0
+var _button := 0
+var _committed: Array[int] = [0, 0, 0]
+var _last_full_raise := 0
+var _acted_at := {}
+var _winning_seats: Array[int] = []
 var _turn_order: Array = [0, 1, 2]  # 0=플레이어, 1,2=AI
 var _action_idx: int = 0          # turn_order 내 현재 차례
 var _rng := RandomNumberGenerator.new()
@@ -147,6 +152,10 @@ func _apply_stake_ladder() -> void:
 		_buy_in = int(_session_buyins[0])
 
 func _open_session() -> void:
+	_session_won = 0
+	_session_lost = 0
+	_hand_history.clear()
+	_winning_seats.clear()
 	_net_session = 0
 	_hands_played = 0
 	_entry_balance = GameState.money
@@ -428,14 +437,18 @@ func _show_buyin_screen() -> void:
 
 # ── 핸드 시작 ─────────────────────────────────────────────────────
 func _deal_next_hand() -> void:
-	_hands_played += 1
-	_player_stack = _buy_in if _hands_played == 1 else _player_stack
+	_player_stack = _buy_in if _hands_played == 0 else _player_stack
 	if _player_stack < _big_blind():
 		_show_result_screen()
 		return
+	_button = _hands_played % 3
+	_hands_played += 1
+	_committed.fill(0)
+	_winning_seats.clear()
 	_hand_start_stack = _player_stack
 	for o in _opp:
-		if _hands_played == 1:
+		# Computer seats can buy back in between hands, never during a hand.
+		if _hands_played == 1 or int(o["stack"]) == 0:
 			o["stack"] = _buy_in
 		o["folded"] = false
 		o["hole"] = []
@@ -443,9 +456,16 @@ func _deal_next_hand() -> void:
 	_deck = TH.new_deck()
 	TH.shuffle(_deck, _rng)
 	_community = []
-	_hole = [_deck.pop_back(), _deck.pop_back()]
-	for o in _opp:
-		o["hole"] = [_deck.pop_back(), _deck.pop_back()]
+	_hole = []
+	var sb := (_button + 1) % 3
+	var bb := (_button + 2) % 3
+	_turn_order = [_button, sb, bb]
+	for pass_index in 2:
+		for seat in [sb, bb, _button]:
+			if seat == 0:
+				_hole.append(_deck.pop_back())
+			else:
+				_opp[seat - 1]["hole"].append(_deck.pop_back())
 
 	_player_folded = false
 	_pot = 0
@@ -461,11 +481,11 @@ func _deal_next_hand() -> void:
 	_pad_action_signature = ""
 	_reset_round_actions()
 	# 포스트 블라인드 (플레이어=SB, opp1=BB)
-	_post_blind(0, _small_blind(), true)   # 플레이어 SB
-	_post_blind(1, _big_blind(), false)    # opp1 BB
-
+	_post_blind(sb - 1, _small_blind(), sb == 0)
+	_post_blind(bb - 1, _big_blind(), bb == 0)
+	_max_bet = _big_blind()
 	_phase = Phase.PREFLOP
-	_action_idx = 0  # 플레이어 먼저 (SB acts first preflop in simplified version)
+	_action_idx = 0
 	_render_table()
 	AudioManager.play_varied("chip_place")
 	_play_card_sound_sequence(2, 0.12)
@@ -493,6 +513,7 @@ func _post_blind(who: int, amount: int, is_player: bool) -> void:
 		_opp[who]["stack"] -= actual
 		_opp_bets[who] = actual
 	_pot += actual
+	_committed[0 if is_player else who + 1] += actual
 	_max_bet = maxi(_max_bet, actual)
 
 func _affordable_buyins() -> Array:
@@ -520,6 +541,18 @@ func _is_player_action_waiting() -> bool:
 	var who: int = int(_turn_order[_action_idx % _turn_order.size()])
 	return who == 0
 
+func _can_raise(seat: int) -> bool:
+	# A short all-in only reopens betting after a full raise in aggregate.
+	if _acted_at.has(seat) and _max_bet - int(_acted_at[seat]) < _last_full_raise:
+		return false
+	for other in 3:
+		if other == seat or not _seat_can_bet(other):
+			continue
+		var ceiling := _player_stack + _player_bet if other == 0 else int(_opp[other - 1]["stack"]) + int(_opp_bets[other - 1])
+		if ceiling > _max_bet:
+			return true
+	return false
+
 func _player_pad_actions() -> Array:
 	if not _is_player_action_waiting():
 		return []
@@ -530,17 +563,15 @@ func _player_pad_actions() -> Array:
 		actions.append({"id": "check", "amount": 0, "label": _tr("Check", "Check")})
 	else:
 		actions.append({"id": "call", "amount": mini(to_call, _player_stack), "label": _tr("Call", "Call")})
-	if _player_stack > to_call:
-		var min_raise := mini(to_call + _big_blind(), _player_stack)
-		var third_pot := mini(int(float(_pot) * 0.33) + to_call, _player_stack)
-		var half_pot := mini(int(float(_pot) * 0.5) + to_call, _player_stack)
-		var pot_raise := mini(_pot + to_call, _player_stack)
-		if third_pot > min_raise:
-			actions.append({"id": "raise", "amount": third_pot, "label": "1/3 Pot"})
-		if half_pot > third_pot and half_pot < _player_stack:
-			actions.append({"id": "raise", "amount": half_pot, "label": "Half Pot"})
-		if pot_raise > half_pot and pot_raise < _player_stack:
-			actions.append({"id": "raise", "amount": pot_raise, "label": "Pot"})
+	if _player_stack > to_call and _can_raise(0):
+		var labels := ["1/3 Pot", "Half Pot", "Pot"]
+		var last := to_call
+		for i in 3:
+			var increment := floori(float(_pot + to_call) / float(3 - i))
+			var cost := to_call + increment
+			if increment >= _last_full_raise and last < cost and cost < _player_stack:
+				actions.append({"id": "raise", "amount": cost, "label": labels[i]})
+				last = cost
 		actions.append({"id": "raise", "amount": _player_stack, "label": "All-In"})
 	_sync_pad_action_idx(actions)
 	return actions
@@ -614,6 +645,9 @@ func _render_table() -> void:
 		for h in _hand_history:
 			var col := "#5de89c" if h["won"] else "#e85d5d"
 			var icon := "▲" if h["won"] else "▼"
+			if int(h["net"]) == 0:
+				icon = "="
+				col = "#aaaaaa"
 			parts.append("[color=%s]%s%s[/color]" % [col, icon, str(h["hand"]).substr(0, 3)])
 		hist_rt.text = _tr("히스토리: ", "History: ") + "  ".join(parts)
 		root.add_child(hist_rt)
@@ -813,8 +847,8 @@ func _build_holdem_seat(parent: Control, seat_idx: int, title: String, cards: Ar
 
 	var st := StyleBoxFlat.new()
 	st.bg_color = Color(0.01, 0.015, 0.02, 0.88)
-	st.border_color = Color("#f0b429") if _last_winner_idx == seat_idx else (Color(Readout.Brand.GOLD, 0.72) if seat_idx == -1 and _phase != Phase.SHOWDOWN else Color(0.38, 0.48, 0.58, 0.46))
-	st.set_border_width_all(2 if _last_winner_idx == seat_idx else 1)
+	st.border_color = Color("#f0b429") if seat_idx in _winning_seats else (Color(Readout.Brand.GOLD, 0.72) if seat_idx == -1 and _phase != Phase.SHOWDOWN else Color(0.38, 0.48, 0.58, 0.46))
+	st.set_border_width_all(2 if seat_idx in _winning_seats else 1)
 	st.set_corner_radius_all(8)
 	panel.add_theme_stylebox_override("panel", st)
 
@@ -1010,22 +1044,17 @@ func _count_active() -> int:
 # ── 플레이어 액션 UI ───────────────────────────────────────────────
 func _show_player_actions() -> void:
 	var to_call: int = _max_bet - _player_bet
-	var pot_odds_pct: int = 0
-	if to_call > 0:
-		pot_odds_pct = roundi(float(to_call) / float(maxi(_pot + to_call, 1)) * 100.0)
-	var strength := TH.hand_strength(_hole, _community)
-	var win_pct: int = roundi(strength * 100.0)
-
-	var msg := Readout.rich(_tr("당신의 차례", "Your turn"), _tr("콜  %s", "Call  %s") % _fmt(mini(to_call, _player_stack)) if to_call > 0 else _tr("체크", "Check"), Readout.Brand.GOLD, 22)
-	if to_call > 0:
-		var equity_str: String
-		if win_pct > pot_odds_pct + 10:
-			equity_str = _tr(" — [color=#5de89c]+EV 콜 (승률%d%% > 팟오즈%d%%)[/color]", " — [color=#5de89c]+EV call (win %d%% > pot odds %d%%)[/color]") % [win_pct, pot_odds_pct]
-		elif win_pct < pot_odds_pct - 5:
-			equity_str = _tr(" — [color=#e85d5d]-EV 폴드 권장 (승률%d%% < 팟오즈%d%%)[/color]", " — [color=#e85d5d]-EV fold recommended (win %d%% < pot odds %d%%)[/color]") % [win_pct, pot_odds_pct]
-		else:
-			equity_str = _tr(" — [color=#e8c45d]팟오즈 %d%% / 핸드강도 %d%%[/color]", " — [color=#e8c45d]Pot odds %d%% / hand strength %d%%[/color]") % [pot_odds_pct, win_pct]
-		msg += equity_str
+	var call := mini(to_call, _player_stack)
+	var msg := Readout.rich(_tr("당신의 차례", "Your turn"), _tr("콜  %s", "Call  %s") % _fmt(call) if call > 0 else _tr("체크", "Check"), Readout.Brand.GOLD, 22)
+	if call > 0:
+		# Exclude side pots the player cannot win. Hand strength is a heuristic,
+		# never a win probability or an expected-value calculation.
+		var eligible := call
+		for paid in _committed:
+			eligible += mini(paid, _committed[0] + call)
+		var pot_odds_pct := roundi(100.0 * call / eligible)
+		var strength := roundi(TH.hand_strength(_hole, _community) * 100.0)
+		msg += _tr(" — [color=#e8c45d]팟 오즈 %d%% · 내 패 점수 %d/100[/color]", " — [color=#e8c45d]Pot odds %d%% · Hand score %d/100[/color]") % [pot_odds_pct, strength]
 	_set_msg(msg)
 
 	for ch in _action_panel.get_children():
@@ -1069,30 +1098,21 @@ func _show_player_actions() -> void:
 		btn_row.add_child(call_btn)
 
 	# Raise / All-in 프리셋
-	var min_raise := mini(to_call + _big_blind(), _player_stack)
-	var third_pot  := mini(int(float(_pot) * 0.33) + to_call, _player_stack)
-	var half_pot   := mini(int(float(_pot) * 0.5) + to_call, _player_stack)
-	var pot_raise  := mini(_pot + to_call, _player_stack)
+	for opt in pad_actions:
+		if opt.id != "raise":
+			continue
+		var amt := int(opt.amount)
+		var caption := _tr("올인\n%s", "All-In\n%s")
+		match opt.label:
+			"1/3 Pot": caption = _tr("1/3팟\n%s", "1/3 Pot\n%s")
+			"Half Pot": caption = _tr("하프팟\n%s", "Half Pot\n%s")
+			"Pot": caption = _tr("팟\n%s", "Pot\n%s")
+		var raise_btn := _make_btn(caption % _fmt(amt), _player_action.bind("raise", amt), "#3a2a18")
+		_price_action(raise_btn, amt)
+		if _is_pad_action_active("raise", amt, pad_actions):
+			_mark_pad_button(raise_btn)
+		btn_row.add_child(raise_btn)
 
-	if _player_stack > to_call:
-		var raise_options: Array = []
-		if third_pot > min_raise:
-			raise_options.append([_tr("1/3팟\n%s", "1/3 Pot\n%s") % _fmt(third_pot), third_pot])
-		if half_pot > third_pot and half_pot < _player_stack:
-			raise_options.append([_tr("하프팟\n%s", "Half Pot\n%s") % _fmt(half_pot), half_pot])
-		if pot_raise > half_pot and pot_raise < _player_stack:
-			raise_options.append([_tr("팟\n%s", "Pot\n%s") % _fmt(pot_raise), pot_raise])
-		raise_options.append([_tr("올인\n%s", "All-In\n%s") % _fmt(_player_stack), _player_stack])
-
-		for opt in raise_options:
-			var amt: int = opt[1]
-			var raise_btn := _make_btn(opt[0], func(): _player_action("raise", amt), "#3a2a18")
-			_price_action(raise_btn, amt)
-			if _is_pad_action_active("raise", amt, pad_actions):
-				_mark_pad_button(raise_btn)
-			btn_row.add_child(raise_btn)
-
-	# 나가기
 	var leave_btn := _make_btn(_tr("자리를\n뜬다", "Leave\nSeat"), _leave_mid, "#2a1a1a")
 	leave_btn.custom_minimum_size = Vector2(70, 40)
 	btn_row.add_child(leave_btn)
@@ -1119,6 +1139,19 @@ func _price_action(btn: Button, amount: int) -> void:
 
 
 func _player_action(action: String, amount: int) -> void:
+	if not _is_player_action_waiting():
+		return
+	var due := _max_bet - _player_bet
+	match action:
+		"check":
+			if due > 0: return
+		"call":
+			if due <= 0: return
+		"raise":
+			if amount <= due or amount > _player_stack or not _can_raise(0): return
+			if amount < due + _last_full_raise and amount != _player_stack: return
+		"fold": pass
+		_: return
 	if not _begin_player_action(): return
 	for ch in _action_panel.get_children():
 		ch.queue_free()
@@ -1137,6 +1170,7 @@ func _player_action(action: String, amount: int) -> void:
 			var actual := mini(to_call, _player_stack)
 			_player_stack -= actual
 			_player_bet += actual
+			_committed[0] += actual
 			_pot += actual
 			_set_msg(_tr("콜 (%s).", "Call (%s).") % _fmt(actual))
 			AudioManager.play_varied("chip_place")
@@ -1148,6 +1182,7 @@ func _player_action(action: String, amount: int) -> void:
 			var actual := mini(amount, _player_stack)
 			_player_stack -= actual
 			_player_bet += actual
+			_committed[0] += actual
 			_pot += actual
 			_max_bet = maxi(_max_bet, _player_bet)
 			_set_msg(_tr("레이즈 → %s", "Raise to %s") % _fmt(_player_bet))
@@ -1157,7 +1192,7 @@ func _player_action(action: String, amount: int) -> void:
 			_spawn_chip_burst(Color("#f0b429"), Vector2(0.50, 0.56), 8)
 			_screen_flash(Color("#f0b429"), 0.13, 0.22)
 			_shake_node(_content_root, 4.0, 0.16)
-	_record_round_action(0, _max_bet > previous_max)
+	_record_round_action(0, previous_max)
 	_action_idx += 1
 	if not (await _finish_action_after(0.3)): return
 	_render_table()
@@ -1169,6 +1204,11 @@ func _commit_ai_action(opp_idx: int) -> void:
 	var to_call: int = _max_bet - int(_opp_bets[opp_idx])
 	var decision := TH.ai_decide(o["hole"], _community, _pot, to_call, o["stack"],
 			float(o["aggression"]), _rng, float(o.get("bluff_rate", -1.0)))
+	if decision.action == "raise":
+		if int(o.stack) <= to_call or not _can_raise(opp_idx + 1):
+			decision.action = "call" if to_call > 0 else "check"
+		else:
+			decision.amount = mini(int(o.stack), maxi(int(decision.amount), to_call + _last_full_raise))
 	var previous_max := _max_bet
 	var tell := ""
 	if str(o.get("regular_id", "")) != "":
@@ -1188,6 +1228,7 @@ func _commit_ai_action(opp_idx: int) -> void:
 			var actual := mini(to_call, o["stack"])
 			o["stack"] -= actual
 			_opp_bets[opp_idx] += actual
+			_committed[opp_idx + 1] += actual
 			_pot += actual
 			AudioManager.play_varied("chip_place", -4.0)
 			_show_table_banner("%s  %s" % [_opp_name(opp_idx), _action_label(decision["action"]).to_upper()], Color("#5de89c"), 0.45)
@@ -1196,13 +1237,14 @@ func _commit_ai_action(opp_idx: int) -> void:
 			var actual := mini(int(decision["amount"]), o["stack"])
 			o["stack"] -= actual
 			_opp_bets[opp_idx] += actual
+			_committed[opp_idx + 1] += actual
 			_pot += actual
 			_max_bet = maxi(_max_bet, _opp_bets[opp_idx])
 			AudioManager.play_varied("chip_place", -2.0, 0.91, 1.03)
 			_show_table_banner("%s  %s" % [_opp_name(opp_idx), _action_label(decision["action"]).to_upper()], Color("#f0b429"), 0.55)
 			_spawn_chip_burst(Color("#f0b429"), Vector2(0.50, 0.40), 6)
 			_screen_flash(Color("#f0b429"), 0.08, 0.16)
-	_record_round_action(opp_idx + 1, _max_bet > previous_max)
+	_record_round_action(opp_idx + 1, previous_max)
 	_action_idx += 1
 	if not (await _finish_action_after(0.6)): return
 	_render_table()
@@ -1218,6 +1260,9 @@ func _action_label(action: String) -> String:
 
 # ── 페이즈 전환 ────────────────────────────────────────────────────
 func _advance_phase() -> void:
+	_turn_order = [(_button + 1) % 3, (_button + 2) % 3, _button]
+	if _phase != Phase.RIVER:
+		_deck.pop_back() # Burn one card before the next board.
 	# 라운드 베팅 초기화
 	_player_bet = 0
 	_opp_bets = [0, 0]
@@ -1287,72 +1332,69 @@ func _do_showdown() -> void:
 	if not _enter_showdown_phase(): return
 
 	# 승자 결정
-	var winner_idx := -1   # -1=플레이어 1등, 0,1=AI index
-	var best_hand: Array = []
-	# Everyone else folded: the last seat takes the pot without a hand
-	# evaluation (pre-flop there are only two cards to evaluate).
-	var contenders: Array = []
-	if not _player_folded:
-		contenders.append(-1)
-	for i in range(2):
-		if not _opp[i]["folded"]:
-			contenders.append(i)
-	var uncontested := contenders.size() == 1
-	if uncontested:
-		winner_idx = int(contenders[0])
-	else:
-		if not _player_folded:
-			best_hand = TH.best_hand(_hole + _community)
-			winner_idx = -1
-		for i in range(2):
-			if not _opp[i]["folded"]:
-				var opp_hand := TH.best_hand(_opp[i]["hole"] + _community)
-				if best_hand.is_empty() or opp_hand > best_hand:
-					best_hand = opp_hand
-					winner_idx = i
-	_last_winner_idx = winner_idx
+	var uncontested := _count_active() == 1
+	var scores: Array = [[], [], []]
+	var payouts: Array = [0, 0, 0]
+	for seat in 3:
+		if (_player_folded if seat == 0 else bool(_opp[seat - 1]["folded"])):
+			continue
+		if uncontested:
+			_winning_seats.append(seat - 1)
+			payouts[seat] = _pot
+			break
+		var cards: Array = _hole if seat == 0 else _opp[seat - 1]["hole"]
+		scores[seat] = TH.best_hand(cards + _community)
+	if not uncontested:
+		var result := TH.settle_pots(_committed, scores, _button)
+		payouts = result.payouts
+		for seat in result.winners:
+			_winning_seats.append(int(seat) - 1)
+	_player_stack += int(payouts[0])
+	for i in 2:
+		_opp[i]["stack"] += int(payouts[i + 1])
+	var winner_idx := _winning_seats[0]
+	var best_hand: Array = scores[winner_idx + 1]
+	_last_winner_idx = winner_idx if _winning_seats.size() == 1 else -99
 	_winning_five = _winning_cards(_hole if winner_idx == -1 else _opp[winner_idx]["hole"], _community, best_hand)
-
-	# 팟 분배
 	var msg_parts: Array = []
-	var hand_net: int = 0
+	var hand_net := _player_stack - _hand_start_stack
+	_net_session = _player_stack - _buy_in
 	var winner_name := _player_display_name() if winner_idx == -1 else _opp_name(winner_idx)
-	if winner_idx == -1:
-		# 플레이어 승
-		_player_stack += _pot
-		hand_net = _player_stack - _hand_start_stack
-		_net_session += _pot - _buy_in if _hands_played == 1 else _pot
-		_session_won += 1
+	if _winning_seats.size() > 1:
+		var names := PackedStringArray()
+		for i in _winning_seats:
+			var who := _player_display_name() if i == -1 else _opp_name(i)
+			names.append(who)
+			msg_parts.append("%s %s" % [who, _fmt(int(payouts[i + 1]))])
+		winner_name = " · ".join(names)
+	elif winner_idx == -1:
 		if uncontested:
 			msg_parts.append(_tr("모두 폴드했다. 팟을 가져간다. +%s", "Everyone folded. The pot is yours. +%s") % _fmt(hand_net))
 		else:
 			msg_parts.append(_victory_template(_tr("%s으로 승리! +%s", "Won with %s! +%s")) % [TH.rank_name(best_hand[0]), _fmt(hand_net)])
+	elif uncontested:
+		msg_parts.append(_tr("%s가 팟을 가져갑니다 (모두 폴드)", "%s takes the pot (everyone folded)") % winner_name)
+	else:
+		msg_parts.append(_tr("%s가 이겼습니다 (%s)", "%s wins (%s)") % [winner_name, TH.rank_name(best_hand[0])])
+	if hand_net > 0:
+		_session_won += 1
 		GameState.modify_hidden_stat("gambling_tendency", 3)
 		AudioManager.play("chip_collect")
-		AudioManager.play_casino_result(float(_pot), maxf(float(_buy_in), 1.0), _pot >= 1_000_000)
+		AudioManager.play_casino_result(float(hand_net), maxf(float(_buy_in), 1.0), hand_net >= 1_000_000)
 		_screen_flash(Color("#f0b429"), 0.22, 0.42)
-	else:
-		# AI 승
-		_opp[winner_idx]["stack"] += _pot
-		hand_net = _player_stack - _hand_start_stack
-		_net_session -= _pot if _hands_played == 1 else 0
+	elif hand_net < 0:
 		_session_lost += 1
-		if uncontested:
-			msg_parts.append(_tr("%s가 팟을 가져갑니다 (모두 폴드)", "%s takes the pot (everyone folded)") % _opp_name(winner_idx))
-		else:
-			msg_parts.append(_tr("%s가 이겼습니다 (%s)", "%s wins (%s)") % [_opp_name(winner_idx), TH.rank_name(best_hand[0])])
 		GameState.modify_hidden_stat("addiction_tendency", 2)
-		AudioManager.play_casino_result(-float(_pot), maxf(float(_buy_in), 1.0))
+		AudioManager.play_casino_result(float(hand_net), maxf(float(_buy_in), 1.0))
 		_screen_flash(Color("#d73a49"), 0.22, 0.38)
 		_shake_node(_content_root, 8.0, 0.28)
 
-	# 핸드 히스토리 기록
 	var hand_rank_name: String = TH.rank_name(best_hand[0]) if not best_hand.is_empty() else _action_label("fold")
 	_showdown_title = _tr("%s 승리", "%s Wins") % winner_name
 	_showdown_detail = _tr("%s · POT %s 정산", "%s · POT %s settled") % [hand_rank_name, _fmt(_pot)]
 	_showdown_net = hand_net
 	_hand_history.append({
-		"won": winner_idx == -1,
+		"won": hand_net > 0,
 		"net": hand_net,
 		"hand": hand_rank_name,
 	})
@@ -1461,7 +1503,7 @@ func _show_result_screen() -> void:
 		GameState.modify_hidden_stat("gambling_tendency", 5)
 		if GameState.addiction_tendency < 50:
 			GameState.modify_hidden_stat("addiction_tendency", 3)
-	else:
+	elif net < 0:
 		GameState.add_log(_tr("홀덤 클럽에서 %s 잃었다.", "Lost %s at the hold'em club.") % _fmt(-net), "money")
 		GameState.modify_hidden_stat("stress", 5)
 		if net < -200_000:
@@ -1479,6 +1521,10 @@ func _show_result_screen() -> void:
 	_add_pad_hint(vb, _result_legend)
 
 func _leave_mid() -> void:
+	# Leaving on a live turn folds. Once all-in or waiting for an opponent,
+	# the seat must receive its share before it can cash out.
+	if _phase != Phase.SHOWDOWN and not _is_player_action_waiting():
+		return
 	_show_result_screen()
 
 func _close_session() -> void:
@@ -1900,11 +1946,15 @@ func _seat_can_bet(who: int) -> bool:
 	return not _opp[who - 1]["folded"] and int(_opp[who - 1]["stack"]) > 0
 
 func _reset_round_actions() -> void:
+	_acted_at.clear()
+	_last_full_raise = _big_blind()
 	_round_pending.assign([0, 1, 2])
 
-func _record_round_action(who: int, raised_max: bool) -> void:
-	if raised_max:
-		_reset_round_actions()
+func _record_round_action(who: int, previous_max: int) -> void:
+	if _max_bet > previous_max:
+		_last_full_raise = maxi(_last_full_raise, _max_bet - previous_max)
+		_round_pending.assign([0, 1, 2])
+	_acted_at[who] = _max_bet
 	_round_pending.erase(who)
 
 func _round_actions_complete() -> bool:

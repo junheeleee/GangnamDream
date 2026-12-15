@@ -1,8 +1,22 @@
 extends RefCounted
+
+const PORTFOLIO_MATH := preload("res://systems/BranchBeats.gd")
 ## Settled fills and closing positions for the next visit to the brokerage app.
 const REGULAR := "habit_portfolio_regular"
 const COPY := preload("res://locale/trading_bank.json")
 
+
+# Division by the share price and JSON round trips can move an exact half
+# won just below its boundary. Snap only at the precision of those operations.
+static func round_sale(value: float) -> float:
+	var half := floorf(value) + 0.5
+	if absf(value - half) <= minf(0.0001, maxf(1.0, absf(value)) * 1e-13):
+		value = half
+	return GameState.settle_cash(value)
+
+static func sale_fee(order: Dictionary) -> int:
+	var gross := float(order.quantity) * float(order.price)
+	return roundi(gross) - roundi(round_sale(gross - float(order.fee)))
 
 static func sale_heading(asset_name: String, proceeds: float, margin_call: bool = false) -> String:
 	var key := "trading.fill.margin" if margin_call else "trading.fill.sold"
@@ -56,9 +70,8 @@ static func remember_decision(asset: String, orders: Array, evidence: Dictionary
 		if fill_row.asset_id != asset:
 			continue
 		action = str(fill_row.side)
-		var cash := roundi(fill_row.cash)
 		if action == "sell":
-			fees += roundi(fill_row.quantity * fill_row.price) - cash
+			fees += sale_fee(fill_row)
 			realized += roundi(fill_row.profit)
 			estimated = estimated or bool(fill_row.get("cost_estimated", true))
 		else:
@@ -83,12 +96,12 @@ static func settle_price_review() -> void:
 		return
 	var position: Dictionary = GameState.portfolio.get(asset, {})
 	var quantity := float(position.get("quantity", 0))
-	var cost := int(position.get("cost_won", roundi(quantity * float(position.get("avg_price", 0)))))
+	var cost := PORTFOLIO_MATH.position_cost(position)
 	var review: Dictionary = decision.duplicate(true)
 	review["updated"] = GameState.turn
 	review["cash_at_update"] = roundi(GameState.money)
 	review["price"] = price
-	review["value"] = roundi(price * quantity)
+	review["value"] = roundi(PORTFOLIO_MATH.position_equity(position, price))
 	review["cost"] = cost
 	review["holding"] = quantity > 0
 	review["estimated"] = bool(review.estimated) or (quantity > 0 and position.get("cost_estimated", not position.has("cost_won")))
@@ -110,7 +123,7 @@ static func regular_opening() -> String:
 		var quote := float(GameState.market_prices.get(id, 0))
 		if quote <= 0:
 			return str(COPY.data["habit.wait"][LocaleManager.language])
-		var value := quantity * quote
+		var value := PORTFOLIO_MATH.position_equity(GameState.portfolio[id], quote)
 		total += value
 		if value > largest:
 			asset = id
@@ -118,7 +131,7 @@ static func regular_opening() -> String:
 	if asset.is_empty():
 		return str(COPY.data["habit.cash"][LocaleManager.language])
 	var held: Dictionary = GameState.portfolio[asset]
-	var cost := int(held.get("cost_won", roundi(float(held.quantity) * float(held.get("avg_price", 0)))))
+	var cost := PORTFOLIO_MATH.position_cost(held)
 	return str(COPY.data["habit.holding"][LocaleManager.language]).format({
 		"asset": DataRegistry.get_asset(asset).get("name", asset),
 		"weight": roundi(100.0 * largest / total),
@@ -143,6 +156,9 @@ static func fill(asset_id: String, side: String, result: Dictionary) -> Dictiona
 		if result.has("cost_won"):
 			order["cost_won"] = result.cost_won
 			order["cost_estimated"] = result.cost_estimated
+	for key in ["principal", "mortgage_repaid", "mortgage_borrowed"]:
+		if result.get(key, 0) > 0:
+			order[key] = int(result[key])
 	return order
 
 
@@ -151,7 +167,18 @@ static func add_cash_legs(totals: Dictionary, book: Dictionary) -> void:
 	for order in book.get("orders", []):
 		var cash := roundi(order.cash)
 		var buying: bool = order.side == "buy"
-		var fee := roundi(order.fee) if buying else roundi(order.quantity * order.price) - cash
+		var fee := roundi(order.fee) if buying else sale_fee(order)
+		var borrowed := int(order.get("mortgage_borrowed", 0))
+		var repaid := int(order.get("mortgage_repaid", 0))
+		var principal := int(order.get("principal", 0))
+		if borrowed > 0:
+			totals["borrowed"] = int(totals.get("borrowed", 0)) + borrowed
+		if principal > 0:
+			var recovered := mini(principal, roundi(order.quantity * order.price) - fee)
+			cash += recovered
+			repaid += recovered
+		if repaid > 0:
+			totals["repaid"] = int(totals.get("repaid", 0)) - repaid
 		var leg := "purchase" if buying else "sale"
 		totals[leg] = int(totals.get(leg, 0)) + cash + fee
 		totals["fees"] = int(totals.get("fees", 0)) - fee
@@ -171,7 +198,9 @@ static func closing(orders: Array, portfolio: Dictionary, prices: Dictionary) ->
 			holdings.clear()
 			break
 		if quantity > 0:
-			holdings[asset] = quantity * price
+			var value := PORTFOLIO_MATH.position_equity(portfolio[asset], price)
+			if value > 0:
+				holdings[asset] = value
 	return {"orders": orders.duplicate(true), "holdings": holdings}
 
 
@@ -204,13 +233,27 @@ static func valid(book: Variant, rounds: int) -> bool:
 		if row["price"] <= 0 or row["quantity"] <= 0 or row["fee"] < 0:
 			return false
 		var gross := float(row["quantity"]) * float(row["price"])
+		for key in ["principal", "mortgage_repaid", "mortgage_borrowed"]:
+			if not row.has(key):
+				continue
+			if not _number(row[key]) or row[key] <= 0 or floorf(row[key]) != float(row[key]):
+				return false
+			if key != "principal" and row.asset_id != "gangnam_share":
+				return false
+			if (key == "mortgage_borrowed") != (row.side == "buy"):
+				return false
 		if row["side"] == "sell":
 			if row.has("cost_won") and (not _number(row.cost_won) or row.cost_won < 0 \
 					or floorf(row.cost_won) != float(row.cost_won) or not row.get("cost_estimated") is bool \
 					or row.cash - row.cost_won != row.get("profit")):
 				return false
-			if row["cash"] <= 0 or not _number(row.get("profit")) or row["profit"] > row["cash"] \
-					or roundf(gross - float(row["fee"])) != float(row["cash"]):
+			var principal := float(row.get("principal", 0))
+			var raw := gross - float(row["fee"])
+			var received := maxf(0.0, round_sale(raw) - principal)
+			if row.cash < 0 or (row.cash == 0 and principal <= 0) or not _number(row.get("profit")) or row.profit > row.cash:
+				return false
+			# Older saves rounded the uncorrected float, sometimes one won lower.
+			if received != float(row.cash) and (principal > 0 or roundf(raw) != float(row.cash)):
 				return false
 		elif row["cash"] >= 0 or row.has("profit") or not is_equal_approx(gross + float(row["fee"]), -float(row["cash"])):
 			return false

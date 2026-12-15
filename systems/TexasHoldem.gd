@@ -194,3 +194,49 @@ static func ai_decide(hole: Array, community: Array, pot: int, to_call: int,
 			raise_sz = maxi(raise_sz, to_call + min_raise)
 			return {"action": "raise", "amount": raise_sz}.merged(tag)
 		return {"action": "call", "amount": to_call}.merged(tag)
+
+# Seats run clockwise. A folded hand contributes chips but has no score.
+# Each stake threshold creates one pot. An unmatched last bet is returned.
+static func settle_pots(committed: Array, scores: Array, button: int) -> Dictionary:
+	var payouts: Array[int] = []
+	payouts.resize(committed.size())
+	payouts.fill(0)
+	var winners: Array[int] = []
+	var levels := committed.duplicate()
+	levels.sort()
+	var previous := 0
+	for level in levels:
+		if level == previous:
+			continue
+		var owners: Array[int] = []
+		var best: Array = []
+		var tied: Array[int] = []
+		for offset in range(1, committed.size() + 1):
+			var seat := (button + offset) % committed.size()
+			if committed[seat] < level:
+				continue
+			owners.append(seat)
+			var score: Array = scores[seat]
+			if score.is_empty():
+				continue
+			if best.is_empty() or score > best:
+				tied.clear()
+				best = score
+			if score == best:
+				tied.append(seat)
+		var width := int(level) - previous
+		previous = int(level)
+		if owners.size() == 1 or tied.is_empty():
+			for seat in owners:
+				payouts[seat] += width
+			continue
+		var chips := width * owners.size()
+		# Odd chips go to the first tied seat left of the dealer.
+		@warning_ignore("integer_division")
+		var share := chips / tied.size()
+		for i in tied.size():
+			var seat := tied[i]
+			payouts[seat] += share + int(i < chips % tied.size())
+			if not winners.has(seat):
+				winners.append(seat)
+	return {"payouts": payouts, "winners": winners}

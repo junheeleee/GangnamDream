@@ -1,5 +1,7 @@
 extends Node
 
+const PORTFOLIO_MATH := preload("res://systems/BranchBeats.gd")
+
 signal stats_changed()
 signal money_changed(new_amount: float)
 signal turn_advanced(new_turn: int)
@@ -3354,8 +3356,8 @@ func _weekly_commitment_portfolio_value() -> float:
 	var total := 0.0
 	for asset_id in portfolio:
 		var holding: Dictionary = portfolio[asset_id]
-		total += float(holding.get("quantity", 0.0)) * float(
-			market_prices.get(asset_id, holding.get("avg_price", 0.0)))
+		total += PORTFOLIO_MATH.position_equity(holding, float(
+			market_prices.get(asset_id, holding.get("avg_price", 0.0))))
 	return total
 
 func _weekly_commitment_public_snapshot(person_id: String = "") -> Dictionary:
@@ -4913,7 +4915,7 @@ func get_total_asset_value():
 	var total = money
 	for asset_id in portfolio:
 		var holding: Dictionary = portfolio[asset_id]
-		total += float(holding.get("quantity", 0.0)) * float(market_prices.get(asset_id, holding.get("avg_price", 0.0)))
+		total += PORTFOLIO_MATH.position_equity(holding, float(market_prices.get(asset_id, holding.get("avg_price", 0.0))))
 	return total + housing_deposit(housing) + R3_PROPERTY.asset_value(r3_property_settlement) \
 		+ preload("res://systems/LifePaths.gd").equity_value() - get_loan_total()
 
@@ -5178,7 +5180,7 @@ const MORTGAGE_LTV := 0.67
 
 func get_home_value() -> float:
 	var holding: Dictionary = portfolio.get("gangnam_share", {})
-	return float(holding.get("quantity", 0.0)) * float(market_prices.get("gangnam_share", 0.0))
+	return PORTFOLIO_MATH.position_equity(holding, float(market_prices.get("gangnam_share", 0.0)))
 
 func get_mortgage_headroom(purchase_value: float) -> float:
 	var owed: float = float(loans.get("mortgage", 0.0))

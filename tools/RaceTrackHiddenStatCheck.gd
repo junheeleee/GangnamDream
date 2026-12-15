@@ -18,6 +18,7 @@ func _ready() -> void:
 	await _check(true, 45)
 	await _check(true, 10)
 	await _check(false, 82)
+	_check_tickets()
 	await _check_live_order()
 	var source := FileAccess.get_file_as_string("res://scenes/RaceTrack.gd")
 	var warn_at := source.find("'딱 한 번만 더'")
@@ -104,3 +105,24 @@ func _check_live_order() -> void:
 				_expect(track._picks == ticket, "live order rewrote the ticket")
 	track.queue_free()
 	await get_tree().process_frame
+
+func _check_tickets() -> void:
+	const RACE := preload("res://systems/HorseRace.gd")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 840
+	for iteration in 96:
+		var race := RACE.generate_race(rng, 50.0)
+		var result := RACE.simulate(race, rng)
+		var a: int = race.horses.find(result[0])
+		var b: int = race.horses.find(result[1])
+		var c: int = race.horses.find(result[2])
+		var prices := [float(race.horses[a].odds), RACE.place_odds(race, b),
+			RACE.quinella_odds(race, b, a), RACE.trifecta_odds(race, a, b, c)]
+		var awards := [RACE.payout_win(race, a, 10000, result), RACE.payout_place(race, b, 10000, result),
+			RACE.payout_quinella(race, b, a, 10000, result), RACE.payout_trifecta(race, a, b, c, 10000, result)]
+		for i in 4:
+			_expect(awards[i] == roundi(float("%.1f" % prices[i]) * 10000), "ticket differs from displayed odds %d" % i)
+		_expect(RACE.payout_win(race, b, 10000, result) == 0 and RACE.payout_place(race, c, 10000, result) == 0
+			and RACE.payout_quinella(race, a, a, 10000, result) == 0
+			and RACE.payout_trifecta(race, b, a, c, 10000, result) == 0, "invalid or losing ticket paid")
+	print("RACE_TICKET_WITNESS races=96 quotes=384 misses=384")

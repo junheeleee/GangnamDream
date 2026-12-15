@@ -24,6 +24,8 @@ func _ready() -> void:
 	await get_tree().process_frame
 	AudioManager.sfx_enabled = false
 	_check_table_navigation()
+	_check_distributions()
+	await _check_pending_tables()
 	_check_ledger()
 	await _check_blackjack()
 	await _check_baccarat()
@@ -145,6 +147,7 @@ func _check_slot_result() -> void:
 			"A pending slot spin changed its stake, left early or charged twice.")
 		slot._pending_result = {"reels": [0, 0, 0], "is_win": true, "multiplier": 200, "win_type": "777"}
 		slot._process(slot.SPIN_DURATION + 0.01)
+		slot._finish_spin()
 		_expect(slot._rounds == count + 1 and GameState.money == balance + 199 * stake,
 			"The 777 result did not settle the debited stake exactly once.")
 		_expect(slot._win_flash.visible == (not reduced), "777 ignored the motion preference.")
@@ -274,6 +277,8 @@ func _check_tipster() -> void:
 		var stake := float(track._session_stakes[0])
 		track._place_bet(stake)
 		track._place_bet(stake)
+		track._on_exit()
+		_expect(track.visible and track._leave_button.disabled and GameState.money == cash - stake, "race left before settlement")
 		var winner: Dictionary = track._finish[0]
 		track._finish_race()
 		track._finish_race()
@@ -388,3 +393,119 @@ func _check_sheet(table: Control, hand: Array, expected: String, lang: String) -
 		if not label.is_queued_for_deletion() and label.text.contains("[b]" + expected + "[/b]") and label.text.begins_with(line.get_slice("[color=", 0)):
 			found = true
 	_expect(found, lang + " sheet advised an unavailable action for " + str(hand))
+
+func _check_distributions() -> void:
+	const WHEEL := preload("res://scenes/BigWheelGame.gd")
+	const SIX := preload("res://systems/BigWheel.gd")
+	const DICE := preload("res://systems/DaiSai.gd")
+	const SLOTS := preload("res://systems/SlotMachine.gd")
+	const BAC := preload("res://systems/Baccarat.gd")
+	var wheel := WHEEL.new()
+	_expect(SIX.total_slots() == 54 and SIX.SEGMENT_SLOTS == [24, 15, 7, 4, 2, 1, 1], "wheel frequencies")
+	for i in SIX.SEGMENT_SLOTS.size():
+		_expect(WHEEL.BIG_WHEEL_SLOT_LAYOUT.count(i) == SIX.SEGMENT_SLOTS[i] and SIX.house_edge(i) > 0, "wheel segment %d" % i)
+		var angle := wheel._compute_target(i)
+		var slot := floori(fposmod(-PI / 2.0 - angle, TAU) * 54.0 / TAU)
+		_expect(WHEEL.BIG_WHEEL_SLOT_LAYOUT[slot] == i, "pointer lands on the wrong segment")
+	wheel.free()
+	var roulette := preload("res://systems/Roulette.gd").new()
+	for ticket in 46:
+		var bet := maxi(0, ticket - 36)
+		var hits := 0
+		for n in 37:
+			if roulette.check_win(bet, ticket, n):
+				hits += 1
+				_expect(n != 0 or ticket == 0, "zero paid on an outside bet")
+		_expect(hits * (1.0 + roulette.payout_multiplier(bet)) == 36, "roulette ticket %d" % ticket)
+	var counts := [0, 0, 0, 0, 0, 0, 0, 0]
+	var sums := [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+	for id in 216:
+		var dice := [1 + id % 6, 1 + floori(id / 6.0) % 6, 1 + floori(id / 36.0)]
+		for bet in 8:
+			counts[bet] += int(DICE.payout_multiplier(bet, 1, dice))
+		for i in 14:
+			sums[i] += int(DICE.payout_multiplier(DICE.BET_TOTAL, i + 4, dice) > 0)
+	_expect(counts == [105, 105, 105, 105, 108, 128, 144, 150], "triple exceptions / face payouts")
+	_expect(sums == [3, 6, 10, 15, 21, 25, 27, 27, 25, 21, 15, 10, 6, 3], "dice totals")
+	var machine := SLOTS.new()
+	var paid := 0.0
+	for a in SLOTS._REEL_STRIP:
+		for b in SLOTS._REEL_STRIP:
+			for c in SLOTS._REEL_STRIP:
+				paid += float(machine.evaluate([a, b, c]).multiplier)
+	_expect(SLOTS._REEL_STRIP.size() == 36 and paid == 42180, "slot return differs from the lobby")
+	# Encode each initial total with a 10 and one other card. Expected banker
+	# draws are indexed by the player's third card, independently of the shoe.
+	var draw_limits := [3, 3, 4, 4, 5, 5, 6, 6, 2, 3]
+	for pv in 10:
+		for bv in 10:
+			for third in 10:
+				var result := BAC.play([9, 9, (pv + 9) % 10, (bv + 9) % 10, (third + 9) % 10, 9])
+				var natural := maxi(pv, bv) >= 8
+				var draw_player := not natural and pv < 6
+				var draw_bank := not natural and bv <= (int(draw_limits[third]) if draw_player else 5)
+				_expect(result.player.size() == 2 + int(draw_player) and result.banker.size() == 2 + int(draw_bank),
+					"baccarat draw %d/%d/%d" % [pv, bv, third])
+	print("CASINO_RULE_WITNESS roulette=1702 wheel=54 sicbo=216 baccarat=1000 slots=46656 paid=", paid)
+
+func _check_pending_tables() -> void:
+	for path in ["BigWheelGame", "RouletteTable", "DaiSaiTable", "BlackjackTable", "BaccaratTable"]:
+		_fresh(true, {}, 60, 1000000)
+		var table = load("res://scenes/" + path + ".gd").new()
+		add_child(table)
+		await get_tree().process_frame
+		table.open()
+		var expected := 0
+		match path:
+			"BigWheelGame":
+				table._select_segment(6)
+				table._do_spin()
+				table._result_seg = 6
+				expected = table._stake * 45
+			"RouletteTable":
+				table._bet_type = 0
+				table._chosen_number = 0
+				table._do_bet()
+				table._do_spin()
+				table._result_number = 0
+				expected = table._stake * 35
+			"DaiSaiTable":
+				table._do_roll()
+				table._dice = [6, 6, 6]
+				expected = -table._stake
+			"BlackjackTable":
+				table._shoe = [9, 9, 8, 6] + table._shoe
+				table._set_stake_and_deal(10000)
+				table._set_stake_and_deal(100000)
+				expected = 10000
+			"BaccaratTable":
+				table._shoe = [1, 3, 1, 4] + table._shoe
+				table._set_stake(10000)
+				table._add_bet("B")
+				table._deal()
+				table._clear_bets()
+				expected = 9500
+		table._on_exit()
+		_expect(table.visible and GameState.money < 1000000, path + " left with an unsettled wager")
+		match path:
+			"BigWheelGame", "RouletteTable":
+				table._finish_spin()
+				table._finish_spin()
+			"DaiSaiTable":
+				table._finish_roll()
+				table._finish_roll()
+			"BlackjackTable":
+				table._stand()
+				table._resolve_hand()
+			"BaccaratTable":
+				table._finish_result()
+				table._finish_result()
+				table._next_round()
+				table._set_stake(1010000)
+				table._add_bet("B")
+				_expect(table._total_bet() == 0, "unpaid commission was available to bet")
+		table._on_exit()
+		_expect(not table.visible and GameState.money == 1000000 + expected and table.get_session_summary().net == expected,
+			path + " wager was changed, lost or credited twice")
+		table.queue_free()
+		await get_tree().process_frame

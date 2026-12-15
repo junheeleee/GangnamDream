@@ -417,10 +417,10 @@ func _order_quote(side: String, ratio: float) -> Dictionary:
 		sale = inv.sale_quote(_selected, ratio)
 		gross = float(sale.get("gross", 0))
 		cash_change = roundi(sale.get("proceeds", 0))
-		fee = roundi(gross) - cash_change
-		if _selected == "gangnam_share":
-			repaid = mini(ceili(float(GameState.loans.get("mortgage", 0.0)) * ratio), maxi(0, roundi(GameState.money) + cash_change))
-			cash_change -= repaid
+		fee = roundi(gross) - roundi(inv.sale_proceeds(gross))
+		var mortgage := int(sale.get("mortgage_repaid", 0))
+		repaid = mortgage + mini(int(sale.get("principal", 0)), roundi(inv.sale_proceeds(gross)))
+		cash_change -= mortgage
 	else:
 		if side == "mortgage":
 			loan = mortgage_loan_for(spend)
@@ -1234,8 +1234,9 @@ static func mortgage_loan_for(own: int) -> int:
 	var owed := float(GameState.loans.get("mortgage", 0.0))
 	var ltv := float(GameState.MORTGAGE_LTV)
 	var joint := float(GameState.joint_mortgage_allowance())
-	var room := (ltv * (GameState.get_home_value() + float(own)) + joint - owed) / maxf(0.01, 1.0 - ltv)
-	return maxi(0, int(floor(minf(float(own) * 2.0 + joint, room))))
+	var after_fee := 1.0 - MARKET.purchase_rate()
+	var room := (ltv * (GameState.get_home_value() + float(own) * after_fee) - owed) / maxf(0.01, 1.0 - ltv * after_fee)
+	return maxi(0, int(floor(minf(float(own) * 2.0, room) + joint)))
 
 
 func can_fund_mortgage(own: int, loan: int) -> bool:
@@ -1249,12 +1250,12 @@ func _do_mortgage_buy(own: int, loan: int) -> void:
 	if not can_fund_mortgage(own, loan) or own != floori(GameState.money * 0.5) \
 			or loan != mortgage_loan_for(own) or _selected not in _asset_ids():
 		return
-	if not GameState.borrow_mortgage(float(loan), float(own + loan)):
+	if not GameState.borrow_mortgage(float(loan), float(own + loan) - inv.buy_fee(own + loan)):
 		_flash(_tr("대출이 나오지 않았다", "The loan was refused"), "#ff5252"); return
-	_do_buy(own + loan)
+	_do_buy(own + loan, loan)
 
 
-func _do_buy(krw: int) -> void:
+func _do_buy(krw: int, mortgage: int = 0) -> void:
 	var full_run := FULL_STORY_FLOW.is_full_run()
 	if not full_run and GameState.action_points <= 0:
 		_flash(_tr("⚡ 시간이 없다", "⚡ No time left"), "#ff5252"); return
@@ -1267,6 +1268,8 @@ func _do_buy(krw: int) -> void:
 		var bought: Dictionary = inv.buy_asset(_selected, float(krw))
 		if not bool(bought.get("success", false)):
 			_flash(str(bought.get("message", "")), "#ff5252"); return
+		if mortgage > 0:
+			bought["mortgage_borrowed"] = mortgage
 		_session_orders.append(FULL_STORY_FLOW.TRADING_SESSION.fill(_selected, "buy", bought))
 	elif not GameState.spend_ap():
 		return
@@ -1287,18 +1290,13 @@ func _do_sell(ratio: float) -> void:
 	var full_run := FULL_STORY_FLOW.is_full_run()
 	if not full_run and not GameState.spend_ap():
 		return
-	var owed_home := float(GameState.loans.get("mortgage", 0.0))
 	var sold: Dictionary = inv.sell_asset(_selected, ratio)
 	if not bool(sold.get("success", false)):
 		_flash(str(sold.get("message", "")), "#ff5252")
 		return
 	if full_run:
-		# ORDER-835 E5 3: selling the Gangnam share pays its mortgage down by
-		# the same share, from the proceeds.
-		if _selected == "gangnam_share" and owed_home > 0.0:
-			GameState.repay("mortgage", ceilf(owed_home * clampf(ratio, 0.0, 1.0)))
 		_session_orders.append(FULL_STORY_FLOW.TRADING_SESSION.fill(_selected, "sell", sold))
-	var filled := FULL_STORY_FLOW.TRADING_SESSION.sale_heading(_name_of(_selected), sold.proceeds)
+	var filled := FULL_STORY_FLOW.TRADING_SESSION.sale_heading(_name_of(_selected), sold.proceeds - sold.mortgage_repaid)
 	AudioManager.play("sell")
 	_flash(filled + "\n" + FULL_STORY_FLOW.TRADING_SESSION.sale_line(sold), "#97ddcb" if sold.profit >= 0 else "#efada6")
 

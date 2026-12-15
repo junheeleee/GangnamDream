@@ -38,6 +38,7 @@ func _ready() -> void:
 	_check_overheard_and_headlines()
 	_check_saved_market_news_translation()
 	_check_mortgage()
+	_check_trade_boundaries()
 	_check_market_bulletins()
 	BGMPlayer.stop()
 	await AudioManager.drain_pending_timers_for_exit()
@@ -211,6 +212,12 @@ func _check_mortgage() -> void:
 	GameState.loans = {"bank": 0.0, "second": 0.0}
 	GameState.market_prices["gangnam_share"] = 50_000_000.0
 	GameState.money = 100_000_000.0
+	var original_mental := int(GameState.mental)
+	GameState.mental = 65
+	var limited := BOARD.mortgage_loan_for(1_000_000)
+	_expect(limited < 2_000_000 and limited <= (1_000_000 + limited) * 0.977 * 0.67
+		and limited + 1 > (1_000_001 + limited) * 0.977 * 0.67, "post-fee LTV boundary")
+	GameState.mental = 80
 	_expect(BOARD.mortgage_loan_for(50_000_000) == 100_000_000, "half the cash does not carry a loan of twice that")
 	_expect(not GameState.borrow_mortgage(200_000_000.0, 150_000_000.0), "a loan above the loan-to-value limit was granted")
 	var interest_before := GameState.get_monthly_loan_interest()
@@ -218,6 +225,7 @@ func _check_mortgage() -> void:
 	_expect(is_equal_approx(float(GameState.loans.get("mortgage", 0.0)), 100_000_000.0), "the mortgage is not recorded")
 	_expect(GameState.get_monthly_loan_interest() > interest_before, "the mortgage adds no monthly interest")
 	_expect(is_equal_approx(float(GameState.money), 200_000_000.0), "the loan did not reach the cash")
+	GameState.mental = original_mental
 	GameState.money = saved["money"]
 	GameState.portfolio = saved["portfolio"]
 	GameState.loans = saved["loans"]
@@ -404,7 +412,7 @@ func _check_sale_cost_basis() -> void:
 	var leveraged: Dictionary = market.buy_asset_leveraged(symbol, 100000)
 	var leveraged_sale: Dictionary = market.sell_asset(symbol, 1)
 	_expect(leveraged.success and leveraged_sale.cost_won == 100000
-		and leveraged_sale.profit == leveraged_sale.proceeds - 100000, "leveraged cost is actual money paid")
+		and leveraged_sale.proceeds == 97508 and leveraged_sale.profit == -2492, "leveraged cost is actual money paid")
 	market.buy_asset_leveraged(symbol, 100000)
 	market.buy_asset(symbol, 90000)
 	GameState.market_prices[symbol] = 4000
@@ -412,7 +420,7 @@ func _check_sale_cost_basis() -> void:
 	market._check_margin_calls()
 	var received := roundi(GameState.money - before_call)
 	var log_line := str(GameState.action_log.back())
-	_expect(not GameState.portfolio.has(symbol) and received > 0
+	_expect(not GameState.portfolio.has(symbol) and received == 0
 		and LocaleManager.format_whole_won(received - 190000, true) in log_line,
 		"forced liquidation must use both spot and leveraged cash in the same position")
 	print("TRADING_COST_WITNESS %s" % JSON.stringify({"basis": basis, "partial": partial, "remaining":old_basis,
@@ -800,6 +808,7 @@ func _check_reader_mortgage_orders() -> void:
 			and board.call("filled_orders") == 0 and not GameState.portfolio.has("gangnam_share"),
 			"an unavailable mortgage order changed cash, debt, shares or order slots")
 	GameState.money = 2_000_000.0
+	GameState.mental = 80
 	_expect(reader.call("_trading_plan", board) == [order] and reader.call("_trading_plan", board) == [order],
 			"previewing an affordable purchase used up the boom entry")
 	board.call("_refresh")
@@ -814,6 +823,10 @@ func _check_reader_mortgage_orders() -> void:
 	_expect(GameState.money == 1_000_000 and GameState.loans.get("mortgage", 0) == 2_000_000
 			and board.call("filled_orders") == 1 and GameState.portfolio.has("gangnam_share"),
 			"minimum enabled mortgage order did not settle exactly once")
+	var legs := {}
+	FLOW.TRADING_SESSION.add_cash_legs(legs, board.get_session_summary().trade_book)
+	_expect(legs.get("borrowed") == 2000000 and legs.purchase + legs.fees + legs.borrowed == -1000000,
+		"mortgage cash misclassified as a trading transfer")
 	GameState.market_context["gangnam_boom"] = {"active": false}
 	GameState.price_history["kospi_etf"] = [120, 110, 100]
 	GameState.price_history["sp500"] = [110, 105, 100]
@@ -822,6 +835,16 @@ func _check_reader_mortgage_orders() -> void:
 	GameState.market_context["cycle"] = "bear"
 	_expect(reader.call("_trading_plan", board) == bullish,
 			"hidden phase changed reader orders on identical visible charts")
+	var market: Node = pair[0]
+	var quote: Dictionary = board.call("_order_quote", "sell", 1.0)
+	var sold: Dictionary = market.sell_asset("gangnam_share", 1.0)
+	_expect(GameState.loans.mortgage == 0 and GameState.money == 1976045 and quote.cash_change == 976045,
+		"sale outside the trading board did not retire the same mortgage")
+	var sell_order := FLOW.TRADING_SESSION.fill("gangnam_share", "sell", sold)
+	var sale_book := FLOW.TRADING_SESSION.closing([sell_order], {}, {})
+	FLOW.TRADING_SESSION.add_cash_legs(legs, sale_book)
+	_expect(FLOW.TRADING_SESSION.valid(sale_book, 1) and legs.repaid == -2000000
+		and legs.fees == -23955 and legs.purchase + legs.sale + legs.fees == -23955, "mortgage receipt legs")
 	board.call("_on_close")
 	reader.free()
 	board.queue_free()
@@ -938,3 +961,37 @@ func _check_main_game_routes() -> void:
 	_expect(routed >= 0, "an entry save does not route back into the board")
 	_expect(source.contains("trading_floor.closed.connect(_on_trading_floor_closed)"),
 		"the board's close signal is not connected")
+
+func _check_trade_boundaries() -> void:
+	GameState.start_new_game()
+	GameState.flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
+	GameState.money = 2000000
+	GameState.mental = 80
+	var market := INV.new()
+	var symbol := "samsung"
+	GameState.market_prices[symbol] = 70000
+	market.buy_asset(symbol, 500000)
+	var sale: Dictionary = market.sell_asset(symbol, 1.0)
+	_expect(sale.proceeds == 496008, "binary float rounded a half won down")
+	var order := FLOW.TRADING_SESSION.fill(symbol, "sell", sale)
+	var book: Dictionary = JSON.parse_string(JSON.stringify(FLOW.TRADING_SESSION.closing([order], {}, {})))
+	_expect(FLOW.TRADING_SESSION.valid(book, 1), "saved half-won fill would not load")
+	book.orders[0].cash += 1
+	book.orders[0].profit += 1
+	_expect(not FLOW.TRADING_SESSION.valid(book, 1), "inflated receipt accepted")
+	market.buy_asset_leveraged(symbol, 200000)
+	var held: Dictionary = GameState.portfolio[symbol]
+	_expect(INV.position_summary(held, 70000).value == 197000 and GameState._weekly_commitment_portfolio_value() == 197000,
+		"borrowed amount treated as wealth")
+	var first: Dictionary = market.sell_asset(symbol, 0.75)
+	market._check_margin_calls()
+	_expect(GameState.portfolio.has(symbol) and held.leveraged_amount == 50000 and first.principal == 150000,
+		"partial sale causes false margin call")
+	var last: Dictionary = market.sell_asset(symbol, 1.0)
+	_expect(first.proceeds + last.proceeds == 195015 and first.profit + last.profit == -4985, "leveraged round trip created cash")
+	GameState.mental = 65
+	market.buy_asset(symbol, 1000000)
+	GameState.market_prices[symbol] = 67900
+	var loss := preload("res://systems/BranchBeats.gd").portfolio_pnl_ratio(GameState.portfolio, GameState.market_prices)
+	_expect(is_equal_approx(loss, -0.05231), "story gate ignored entry costs")
+	market.free()

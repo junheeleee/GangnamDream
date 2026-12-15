@@ -127,6 +127,8 @@ func open() -> void:
 	AudioManager.play("card_shuffle")
 
 func _on_exit() -> void:
+	if _phase == Phase.DEALING:
+		return
 	# 현금 변경 신호 전에 미납을 소진해 재호출에서도 한 번만 정산한다.
 	var commission_due := _commission
 	_commission = 0.0
@@ -348,8 +350,10 @@ func _should_show_pad_cursor() -> bool:
 
 # ── 베팅 배치 ──────────────────────────────────────────────────
 func _add_bet(type: String) -> void:
+	if _phase != Phase.BETTING:
+		return
 	var add: int = _active_stake
-	if GameState.money < float(add + _total_bet()):
+	if GameState.money - _commission < float(add + _total_bet()):
 		_flash(_tr("현금 부족", "Insufficient cash"), "#e85d5d"); return
 	match type:
 		"P":  _bet_p  += add
@@ -363,6 +367,8 @@ func _add_bet(type: String) -> void:
 	_render()
 
 func _clear_bets() -> void:
+	if _phase != Phase.BETTING:
+		return
 	_reset_bets()
 	AudioManager.play("chip_collect")
 	_render()
@@ -372,9 +378,11 @@ func _total_bet() -> int:
 
 # ── 딜 시작 ────────────────────────────────────────────────────
 func _deal() -> void:
+	if _phase != Phase.BETTING:
+		return
 	if _total_bet() == 0:
 		_flash(_tr("베팅을 먼저 해주세요", "Place a bet first"), "#e8c45d"); return
-	if GameState.money < float(_total_bet()):
+	if GameState.money - _commission < float(_total_bet()):
 		_flash(_tr("현금 부족", "Insufficient cash"), "#e85d5d"); return
 
 	# 슈 리셔플 체크
@@ -383,6 +391,7 @@ func _deal() -> void:
 		AudioManager.play("card_shuffle")
 		_flash(_tr("🔀 슈 리셔플", "🔀 Shoe reshuffled"), "#d4a020")
 
+	_phase = Phase.DEALING
 	GameState.add_money(-float(_total_bet()))
 	_result = BAC.play(_shoe)
 	if _result.is_empty():
@@ -406,7 +415,6 @@ func _deal() -> void:
 	_deal_b_visible = []
 	_deal_idx = 0
 	_deal_timer = 0.1
-	_phase = Phase.DEALING
 	AudioManager.play_haptic(&"commit_wager")
 	set_process(true)
 	_render()
@@ -415,6 +423,8 @@ func _deal() -> void:
 
 # ── 결과 정산 ──────────────────────────────────────────────────
 func _finish_result() -> void:
+	if not (_phase == Phase.DEALING):
+		return
 	_phase = Phase.RESULT
 	var res: String = str(_result.get("result", ""))
 	var gain: float = 0.0
@@ -904,6 +914,8 @@ func _animate_table_card(child: Control, final_pos: Vector2, delay: float, from_
 	tw.set_parallel(false)
 
 func _next_round() -> void:
+	if _phase != Phase.RESULT:
+		return
 	_reset_bets()
 	_phase = Phase.BETTING
 	AudioManager.play("click")

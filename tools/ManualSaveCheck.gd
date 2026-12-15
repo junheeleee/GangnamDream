@@ -3549,6 +3549,7 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 		elif is_round:
 			race.set("skip_countdown_for_smoke", true)
 			race.call("_toggle_pick", 0)
+			var quote := "%.1f" % float(race.call("_current_odds"))
 			race.call("_place_bet", 10_000.0)
 			race.set_process(false)
 			_expect(GameState.money == money_before - 10_000.0,
@@ -3558,8 +3559,8 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 			race.call("_process", float(race.get("_race_dur")) + 1.0)
 			var payout: float = float(race.get("_payout_amt"))
 			var settled_payout: float = GameState.settle_cash(payout)
-			_expect((payout > 0.0 and payout != settled_payout) if mode == "round-win" else payout == 0.0,
-				"actual seeded activity did not cover its fractional WIN or zero LOSS: %s" % mode)
+			_expect((quote == "4.8" and payout == 48_000 and payout == settled_payout) if mode == "round-win" else payout == 0.0,
+				"actual seeded activity did not cover its quoted 4.8 WIN or zero LOSS: %s" % mode)
 			var payout_proof: String = JSON.stringify({"mode": mode,
 				"cash_before": money_before, "raw_payout": payout, "settled_payout": settled_payout,
 				"cash_after": GameState.money, "completed": int(race.get("_completed_races")),
@@ -3960,11 +3961,12 @@ func _drive_activity_holdem(main_game: Control) -> bool:
 		"cash_after": GameState.money, "buy_in": club.get("_buy_in"),
 		"stack": club.get("_player_stack"), "community": club.get("_community"),
 		"summary": club.call("get_session_summary")}))
+	# Button calls 10k, both other seats match. No later bets. All 30k go to the button.
 	valid = int(club.get("_phase")) == ACTIVITY_HOLDEM.Phase.RESULT \
 		and actions == 4 and (club.get("_community") as Array).size() == 5 \
-		and int(club.get("_buy_in")) == 100_000 and int(club.get("_player_stack")) == 110_000 \
-		and GameState.money == cash_before + 10_000.0 \
-		and club.call("get_session_summary") == {"game_id": "holdem", "rounds": 1, "net": 10_000.0}
+		and int(club.get("_buy_in")) == 100_000 and int(club.get("_player_stack")) == 120_000 \
+		and GameState.money == cash_before + 20_000.0 \
+		and club.call("get_session_summary") == {"game_id": "holdem", "rounds": 1, "net": 20_000.0}
 	_expect(valid, "holdem seeded actual check/call result differs from its literal oracle")
 	var settled: Dictionary = GameState.serialize().duplicate(true)
 	club.call("_leave_mid")
@@ -3990,7 +3992,7 @@ func _drive_activity_casino(main_game: Control) -> bool:
 	table.call("_add_bet", "B")
 	# BaccaratAccountingCheck's prepared shoe input, not a result/payout injection.
 	# P=[3,2] -> 7, B=[4,3] -> 9; enough cards to avoid the real 78-card cut.
-	var shoe: Array = [3, 2, 4, 3]
+	var shoe: Array = [3, 4, 2, 3]
 	while shoe.size() < 100:
 		shoe.append(1)
 	table.set("_shoe", shoe)

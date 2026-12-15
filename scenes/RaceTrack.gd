@@ -8,6 +8,8 @@ const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
 const STAKE_LADDER := preload("res://systems/GambleStakeLadder.gd")
 signal closed
 
+var _leave_button: Button
+
 enum Phase { BETTING, RACE, RESULT }
 enum BetType { PLACE, WIN, QUINELLA, TRIFECTA }
 
@@ -176,6 +178,7 @@ func _build_skeleton() -> void:
 	exit.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	exit.offset_left = -120; exit.offset_top = 14; exit.offset_right = -22; exit.offset_bottom = 46
 	_style(exit, "#201217", "#7a3030")
+	_leave_button = exit
 	exit.pressed.connect(_on_exit)
 	add_child(exit)
 
@@ -402,6 +405,8 @@ func _new_race() -> void:
 	_render()
 
 func _on_exit() -> void:
+	if _phase == Phase.RACE:
+		return
 	_stop_hooves()
 	if _completed_races > 0:
 		MetaProgression.record_minigame_play("racetrack")
@@ -761,10 +766,16 @@ func _bet_info_text() -> String:
 
 func _place_bet(stake: float) -> void:
 	if _phase != Phase.BETTING: return
-	if _picks.size() < BET_PICKS[_bet_type]: return
+	if stake <= 0 or _picks.size() != BET_PICKS[_bet_type]: return
+	for pick in _picks:
+		if pick < 0 or pick >= _race.horses.size() or _picks.count(pick) != 1:
+			return
 	if GameState.money < stake:
 		_flash(_tr("현금이 부족하다", "Not enough cash"), "#e85d5d"); return
 	_bet_stake = stake
+	_phase = Phase.RACE
+	if is_instance_valid(_leave_button):
+		_leave_button.disabled = true
 	GameState.add_money(-stake)
 	AudioManager.play_haptic(&"commit_wager")
 	AudioManager.play_varied("chip_place")
@@ -779,7 +790,6 @@ func _place_bet(stake: float) -> void:
 # ── 레이스 ────────────────────────────────────────────────────
 func _start_race() -> void:
 	BGMPlayer.enter_ambient_bed(0.55)
-	_phase = Phase.RACE
 	# 증명된 모델로 공정한 착순 결정
 	_finish = HR.simulate(_race, _rng)
 	# 영속 세계에 결과 기록 (재등장 시 전적으로 쌓임)
@@ -1163,6 +1173,8 @@ func _finish_race() -> void:
 	if _phase != Phase.RACE or not visible:
 		return
 	_phase = Phase.RESULT
+	if is_instance_valid(_leave_button):
+		_leave_button.disabled = false
 	_pad_result_idx = 0
 	_completed_races += 1
 	GameState.flags["racetrack_bet_settled"] = true

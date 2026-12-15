@@ -545,9 +545,9 @@ func _check_investment_cash_receipts() -> void:
 	GameState.market_prices[asset_id] = 10.0
 	GameState.money = 0.0
 	investment.call("_check_margin_calls")
-	_expect(GameState.money == 1.0 \
+	_expect(GameState.money == 0.0 \
 		and not GameState.portfolio.has(asset_id),
-		"margin call did not credit rounded liquidation proceeds and erase position")
+		"margin call credited borrowed money or retained the liquidated position")
 	_expect_whole_serialized("margin-call liquidation")
 	investment.free()
 

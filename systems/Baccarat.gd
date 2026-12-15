@@ -39,8 +39,10 @@ static func play(shoe: Array) -> Dictionary:
 		return {}
 
 	# 딜 순서: 플1→뱅1→플2→뱅2
-	var p: Array = [shoe.pop_front(), shoe.pop_front()]
-	var b: Array = [shoe.pop_front(), shoe.pop_front()]
+	var p: Array = [shoe.pop_front()]
+	var b: Array = [shoe.pop_front()]
+	p.append(shoe.pop_front())
+	b.append(shoe.pop_front())
 
 	var pv := hand_value(p)
 	var bv := hand_value(b)

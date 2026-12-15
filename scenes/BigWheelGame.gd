@@ -2,12 +2,14 @@ extends Control
 const FloorLights := preload("res://scenes/JeongseonCasino.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## BigWheelGame — 빅식스 휠 카지노 게임.
-## BigWheel 수학 모델(54칸, 6 세그먼트) 위에 회전 애니메이션·베팅 UI 구현.
+## BigWheel 수학 모델(54칸, 7 세그먼트) 위에 회전 애니메이션·베팅 UI 구현.
 ## MainGame이 overlay로 붙이고 open()으로 호출. 닫으면 closed 시그널.
 
 signal closed
 
 const BIG_WHEEL := preload("res://systems/BigWheel.gd")
+
+var _leave_button: Button
 
 enum Phase { IDLE, SPINNING, RESULT }
 
@@ -26,13 +28,13 @@ const HISTORY_MAX: int      = 8
 const WHEEL_RADIUS: float   = 165.0
 
 # 세그먼트 슬롯/레이블/배당/색상 (BigWheel 미러)
-const SEG_SLOTS: Array   = [24, 15, 7, 4, 2, 2]
-const SEG_LABELS: Array  = ["1", "2", "5", "10", "20", "J"]
-const SEG_PAYOUTS: Array = [1.0, 2.0, 5.0, 10.0, 20.0, 45.0]
-const SEG_COLORS: Array  = ["#e74c3c", "#3498db", "#2ecc71", "#f39c12", "#9b59b6", "#f1c40f"]
+const SEG_SLOTS: Array = BIG_WHEEL.SEGMENT_SLOTS
+const SEG_LABELS: Array = BIG_WHEEL.SEGMENT_LABELS
+const SEG_PAYOUTS: Array = BIG_WHEEL.SEGMENT_PAYOUT
+const SEG_COLORS: Array = BIG_WHEEL.SEGMENT_COLORS
 const BIG_WHEEL_SLOT_LAYOUT: Array = [
 	0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 5, 0, 1, 0,
-	2, 0, 3, 1, 0, 4, 0, 1, 2, 0, 1, 0, 5, 1, 0, 2, 0, 3,
+	2, 0, 3, 1, 0, 4, 0, 1, 2, 0, 1, 0, 6, 1, 0, 2, 0, 3,
 	1, 0, 1, 0, 2, 0, 4, 1, 0, 3, 1, 0, 2, 0, 1, 0, 1, 0
 ]
 
@@ -84,7 +86,7 @@ var _balance_lbl: HBoxContainer
 var _pad_hint_lbl: RichTextLabel
 var _spin_btn: Button
 var _stake_btns: Array = []   # Array of {btn, amount}
-var _seg_btns: Array   = []   # Array of Button (6개)
+var _seg_btns: Array   = []   # Array of Button (7개)
 var _history_box: HBoxContainer
 
 # ── 초기화 ────────────────────────────────────────────────────
@@ -140,6 +142,8 @@ func open() -> void:
 	_refresh()
 
 func _on_exit() -> void:
+	if _phase == Phase.SPINNING:
+		return
 	if _rounds > 0:
 		MetaProgression.record_minigame_play("bigwheel")
 	set_process(false)
@@ -358,6 +362,9 @@ func _do_spin() -> void:
 	if int(GameState.money) < _stake:
 		_flash_msg(_tr("현금이 부족합니다", "Not enough cash"), "#e85d5d"); return
 
+	_phase = Phase.SPINNING
+	if is_instance_valid(_leave_button):
+		_leave_button.disabled = true
 	GameState.add_money(-float(_stake))
 	AudioManager.play_haptic(&"commit_wager")
 	_quiet_wheel = bool(SaveManager.get_setting("reduce_motion", false))
@@ -371,7 +378,6 @@ func _do_spin() -> void:
 	_flash_winner_active = false
 	_flash_winner_bright = 0.0
 	_pointer_scale       = 1.0
-	_phase               = Phase.SPINNING
 
 	AudioManager.play_varied("chip_place")
 	AudioManager.play_delayed("roulette_wheel", 0.08, -2.0)
@@ -394,6 +400,11 @@ func _compute_target(seg: int) -> float:
 	return final_pos - TAU * 5.0   # 음수 = 시계방향
 
 func _finish_spin() -> void:
+	if _phase != Phase.SPINNING:
+		return
+	_phase = Phase.RESULT
+	if is_instance_valid(_leave_button):
+		_leave_button.disabled = false
 	var seg: int      = _result_seg
 	var won: bool     = (seg == _bet_segment)
 	FloorLights.floor_cue(self, 1.0 if won else 0.25)
@@ -423,7 +434,6 @@ func _finish_spin() -> void:
 	MetaProgression.record_minigame_play("bigwheel")
 	GameState.stats_changed.emit()
 
-	_phase = Phase.RESULT
 	_refresh()
 
 	# 포인터 pulse: 1.0 → 1.4 → 1.0 (0.3초)
@@ -622,7 +632,7 @@ func _build_ui() -> void:
 	_wheel_ctrl.draw.connect(_on_wheel_draw)
 	root_vbox.add_child(_wheel_ctrl)
 
-	# ── 세그먼트 베팅 버튼 (6개) ──
+	# ── 세그먼트 베팅 버튼 (7개) ──
 	var bet_title := Label.new()
 	bet_title.text = _tr("베팅 구역 선택", "Choose Segment")
 	bet_title.add_theme_font_size_override("font_size", 15)
@@ -634,13 +644,14 @@ func _build_ui() -> void:
 	var seg_row := HBoxContainer.new()
 	seg_row.add_theme_constant_override("separation", 5)
 	root_vbox.add_child(seg_row)
-	for i in range(6):
+	for i in range(SEG_LABELS.size()):
 		var lbl_str: String  = str(SEG_LABELS[i])
 		var pay_val: float   = float(SEG_PAYOUTS[i])
 		var slots_n: int     = int(SEG_SLOTS[i])
 		var btn_text: String
-		if i == 5:
+		if i >= BIG_WHEEL.SEGMENT_JOKER:
 			btn_text = _tr("JOKER\n(%.0f:1)\n%d칸", "JOKER\n(%.0f:1)\n%d slots") % [pay_val, slots_n]
+			btn_text = btn_text.replace("\n(", " " + lbl_str + "\n(")
 		else:
 			btn_text = _tr("%s배당\n(%.0f:1)\n%d칸", "%s bet\n(%.0f:1)\n%d slots") % [lbl_str, pay_val, slots_n]
 		var btn := _make_seg_btn(btn_text, i)
@@ -692,6 +703,7 @@ func _build_ui() -> void:
 	action_row.add_child(help_btn)
 
 	var exit_btn := _make_btn(_tr("나가기", "Exit"), _on_exit, "#1a0e0e", "#5a2a2a")
+	_leave_button = exit_btn
 	exit_btn.custom_minimum_size = Vector2(90, 50)
 	_f(exit_btn)
 	action_row.add_child(exit_btn)
@@ -1046,8 +1058,8 @@ func _refresh_balance() -> void:
 
 # ── UI 헬퍼 ──────────────────────────────────────────────────
 func _segment_display_label(seg: int) -> String:
-	if seg == 5:
-		return "JOKER"
+	if seg >= BIG_WHEEL.SEGMENT_JOKER and seg < SEG_LABELS.size():
+		return "JOKER " + str(SEG_LABELS[seg])
 	if seg >= 0 and seg < SEG_LABELS.size():
 		return str(SEG_LABELS[seg])
 	return "?"

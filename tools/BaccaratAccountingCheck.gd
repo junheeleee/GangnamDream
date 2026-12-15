@@ -12,14 +12,14 @@ const RESULT := 2
 const LAYOUTS := {
 	# Raw IDs: the model consumes P1/P2/B1/B2, then optional P3/B3.
 	# Its interleaved-deal comment is not the actual shoe-consumption contract.
-	"draw_player": {"cards": [2,1,0,1,2,2], "p": [2,1,2], "b": [0,1,2], "totals": [8,6], "naturals": [false,false], "pairs": [false,false], "result": "player", "shoe_pct": 30},
+	"draw_player": {"cards": [2,0,1,1,2,2], "p": [2,1,2], "b": [0,1,2], "totals": [8,6], "naturals": [false,false], "pairs": [false,false], "result": "player", "shoe_pct": 30},
 	"player": {"cards": [4,3,3,2], "p": [4,3], "b": [3,2], "totals": [9,7], "naturals": [true,false], "pairs": [false,false], "result": "player", "shoe_pct": 31},
-	"banker": {"cards": [3,2,4,3], "p": [3,2], "b": [4,3], "totals": [7,9], "naturals": [false,true], "pairs": [false,false], "result": "banker", "shoe_pct": 31},
-	"tie": {"cards": [2,4,1,5], "p": [2,4], "b": [1,5], "totals": [8,8], "naturals": [true,true], "pairs": [false,false], "result": "tie", "shoe_pct": 31},
-	"player_pair": {"cards": [3,16,0,5], "p": [3,16], "b": [0,5], "totals": [8,7], "naturals": [true,false], "pairs": [true,false], "result": "player", "shoe_pct": 31},
-	"banker_pair": {"cards": [0,5,3,16], "p": [0,5], "b": [3,16], "totals": [7,8], "naturals": [false,true], "pairs": [false,true], "result": "banker", "shoe_pct": 31},
-	"both_pairs": {"cards": [3,16,29,42], "p": [3,16], "b": [29,42], "totals": [8,8], "naturals": [true,true], "pairs": [true,true], "result": "tie", "shoe_pct": 31},
-	"pair_mixed": {"cards": [3,16,3,4], "p": [3,16], "b": [3,4], "totals": [8,9], "naturals": [true,true], "pairs": [true,false], "result": "banker", "shoe_pct": 31},
+	"banker": {"cards": [3,4,2,3], "p": [3,2], "b": [4,3], "totals": [7,9], "naturals": [false,true], "pairs": [false,false], "result": "banker", "shoe_pct": 31},
+	"tie": {"cards": [2,1,4,5], "p": [2,4], "b": [1,5], "totals": [8,8], "naturals": [true,true], "pairs": [false,false], "result": "tie", "shoe_pct": 31},
+	"player_pair": {"cards": [3,0,16,5], "p": [3,16], "b": [0,5], "totals": [8,7], "naturals": [true,false], "pairs": [true,false], "result": "player", "shoe_pct": 31},
+	"banker_pair": {"cards": [0,3,5,16], "p": [0,5], "b": [3,16], "totals": [7,8], "naturals": [false,true], "pairs": [false,true], "result": "banker", "shoe_pct": 31},
+	"both_pairs": {"cards": [3,29,16,42], "p": [3,16], "b": [29,42], "totals": [8,8], "naturals": [true,true], "pairs": [true,true], "result": "tie", "shoe_pct": 31},
+	"pair_mixed": {"cards": [3,3,16,4], "p": [3,16], "b": [3,4], "totals": [8,9], "naturals": [true,true], "pairs": [true,false], "result": "banker", "shoe_pct": 31},
 }
 
 var _table: Control

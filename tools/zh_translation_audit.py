@@ -9407,7 +9407,7 @@ def _ui_holdem_tutorial_card_numbers(
     identity = {"path": "scenes/TutorialOverlay.gd", "field": [source], "ko": source}
     source_hash = hashlib.sha256(json.dumps(identity, ensure_ascii=False, sort_keys=True,
                                            separators=(",", ":")).encode()).hexdigest()
-    if source_hash != "1a44ab080fc3cd9293700c38231ad806ba2cf07c7aade184bba9cc02d775cbd6":
+    if source_hash != "bd2629f3236a716e7e43e9464275280aa8b88caf0db1b2541e252829243ea261":
         return None
     if not isinstance(target, str):
         return source, target, ["source-bound Holdem tutorial card target is not text"]

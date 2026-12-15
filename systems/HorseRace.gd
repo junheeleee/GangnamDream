@@ -95,7 +95,8 @@ static func _compute_odds(horses: Array, rng: RandomNumberGenerator) -> void:
 		sum_pub += public_score
 	for i in range(horses.size()):
 		var implied: float = pub[i] / max(sum_pub, 0.001)
-		horses[i]["odds"] = (1.0 - TAKE) / max(implied, 0.001)   # 배당(단승)
+		horses[i]["public_probability"] = implied
+		horses[i]["odds"] = quoted_odds((1.0 - TAKE) / max(implied, 0.001))   # 배당(단승)
 
 ## 레이스 시뮬 — effective 가중 순위 추첨(Plackett-Luce). 반환: 착순(말 dict 배열).
 static func simulate(race: Dictionary, rng: RandomNumberGenerator) -> Array:
@@ -117,13 +118,17 @@ static func simulate(race: Dictionary, rng: RandomNumberGenerator) -> Array:
 		pool.remove_at(picked)
 	return order
 
+# Quote once to a tenth. Combination prices still use unrounded probabilities.
+static func quoted_odds(rate: float) -> float:
+	return roundf(rate * 10.0) / 10.0
+
 ## 단승 정산. bet_idx = 베팅한 말 인덱스, finish = 착순.
 static func payout_win(race: Dictionary, bet_idx: int, stake: float, finish: Array) -> float:
 	if finish.is_empty():
 		return 0.0
 	var bet_horse = race["horses"][bet_idx]
 	if finish[0] == bet_horse:
-		return stake * float(bet_horse["odds"])
+		return roundf(stake * quoted_odds(float(bet_horse["odds"])))
 	return 0.0
 
 # ── 조합 베팅 ─────────────────────────────────────────────────
@@ -131,7 +136,7 @@ static func payout_win(race: Dictionary, bet_idx: int, stake: float, finish: Arr
 static func _pub_probs(race: Dictionary) -> Array:
 	var p: Array = []
 	for h in race["horses"]:
-		p.append((1.0 - TAKE) / float(h["odds"]))
+		p.append(float(h.get("public_probability", (1.0 - TAKE) / float(h["odds"]))))
 	return p
 
 ## 연승 배당 — 1·2착 안에 들면 적중 (안전, 낮은 배당)
@@ -142,26 +147,30 @@ static func place_odds(race: Dictionary, idx: int) -> float:
 	for j in range(p.size()):
 		if j == idx: continue
 		prob += float(p[j]) * pi / max(1.0 - float(p[j]), 0.001)   # j 1착, idx 2착
-	return max(1.0, (1.0 - TAKE) / max(prob, 0.001))
+	return quoted_odds(max(1.0, (1.0 - TAKE) / max(prob, 0.001)))
 
 ## 복승 배당 — 고른 2마리가 1·2착 (순서 무관, 중간 배당)
 static func quinella_odds(race: Dictionary, a: int, b: int) -> float:
+	if a == b:
+		return 0.0
 	var p: Array = _pub_probs(race)
 	var pa: float = float(p[a]); var pb: float = float(p[b])
 	var prob: float = pa * pb / max(1.0 - pa, 0.001) + pb * pa / max(1.0 - pb, 0.001)
-	return max(1.5, (1.0 - TAKE) / max(prob, 0.0001))
+	return quoted_odds(max(1.5, (1.0 - TAKE) / max(prob, 0.0001)))
 
 ## 삼쌍승 배당 — 1·2·3착을 순서까지 정확히 (대박 배당)
 static func trifecta_odds(race: Dictionary, a: int, b: int, c: int) -> float:
+	if a == b or b == c or a == c:
+		return 0.0
 	var p: Array = _pub_probs(race)
 	var pa: float = float(p[a]); var pb: float = float(p[b]); var pc: float = float(p[c])
 	var prob: float = pa * (pb / max(1.0 - pa, 0.001)) * (pc / max(1.0 - pa - pb, 0.001))
-	return max(3.0, (1.0 - TAKE) / max(prob, 0.00001))
+	return quoted_odds(max(3.0, (1.0 - TAKE) / max(prob, 0.00001)))
 
 static func payout_place(race: Dictionary, idx: int, stake: float, finish: Array) -> float:
 	if finish.size() < 2: return 0.0
 	if race["horses"][idx] == finish[0] or race["horses"][idx] == finish[1]:
-		return stake * place_odds(race, idx)
+		return roundf(stake * place_odds(race, idx))
 	return 0.0
 
 static func payout_quinella(race: Dictionary, a: int, b: int, stake: float, finish: Array) -> float:
@@ -169,11 +178,11 @@ static func payout_quinella(race: Dictionary, a: int, b: int, stake: float, fini
 	var ha = race["horses"][a]; var hb = race["horses"][b]
 	var top2 := [finish[0], finish[1]]
 	if (ha in top2) and (hb in top2):
-		return stake * quinella_odds(race, a, b)
+		return roundf(stake * quinella_odds(race, a, b))
 	return 0.0
 
 static func payout_trifecta(race: Dictionary, a: int, b: int, c: int, stake: float, finish: Array) -> float:
 	if finish.size() < 3: return 0.0
 	if finish[0] == race["horses"][a] and finish[1] == race["horses"][b] and finish[2] == race["horses"][c]:
-		return stake * trifecta_odds(race, a, b, c)
+		return roundf(stake * trifecta_odds(race, a, b, c))
 	return 0.0

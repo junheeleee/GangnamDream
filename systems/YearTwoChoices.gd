@@ -1,5 +1,7 @@
 extends RefCounted
 
+const PORTFOLIO_MATH := preload("res://systems/BranchBeats.gd")
+
 const WORDS := preload("res://locale/year_two_choices.json")
 const FILM := preload("res://systems/YearOneFilm.gd")
 const OFFER := "arc_jiyeon_03_offer"
@@ -17,7 +19,7 @@ static func losses() -> Array[String]:
 	for id in GameState.portfolio:
 		var price := float(GameState.market_prices.get(id, 0))
 		var position: Dictionary = GameState.portfolio[id]
-		if price > 0 and price < float(position.get("avg_price", 0)) and float(position.get("quantity", 0)) > 0:
+		if price > 0 and roundi(PORTFOLIO_MATH.position_equity(position, price)) < PORTFOLIO_MATH.position_cost(position) and float(position.get("quantity", 0)) > 0:
 			ids.append(str(id))
 	ids.sort()
 	return ids
@@ -90,16 +92,20 @@ static func choice_text(id: String, index: int, original: String) -> String:
 	if asset.is_empty():
 		return line("close") if index == 1 else original
 	if index == 0:
-		var gross := float(GameState.market_prices[asset]) * float(GameState.portfolio[asset].quantity)
 		var market: Node = load(GameState.INVESTMENT_SYSTEM_SCRIPT).new()
-		var proceeds := roundi(market.sale_proceeds(gross))
+		var quote: Dictionary = market.sale_quote(asset, 1.0)
+		var proceeds: int = roundi(quote.get("proceeds", 0)) - int(quote.get("mortgage_repaid", 0))
 		market.free()
 		return line("sell") % [asset_name(asset), LocaleManager.format_whole_won(proceeds)]
 	if index == 2:
 		return line("buy") % [asset_name(asset), LocaleManager.format_whole_won(BUDGET)]
 	return original
 
-static func fill_text(order: Dictionary) -> String:
+static func fill_text(fill: Dictionary) -> String:
+	# A mortgage is a separate cash leg in the book. Show the net deposit here.
+	var order := fill.duplicate()
+	if order.side == "sell":
+		order.cash -= int(order.get("mortgage_repaid", 0))
 	var name := asset_name(str(order.asset_id))
 	var units := "%.4f" % float(order.quantity)
 	if order.side == "sell":

@@ -16,6 +16,8 @@ const CHIP_TEX_BY_STAKE := {
 	1_000_000: preload("res://assets/ui/chips/chip_1m.svg"),
 }
 
+var _leave_button: Button
+
 enum Phase { IDLE, ROLLING, RESULT }
 enum PadBetMode { SIMPLE, FACE, TOTAL }
 
@@ -131,6 +133,8 @@ func open() -> void:
 	_refresh()
 
 func _on_exit() -> void:
+	if _phase == Phase.ROLLING:
+		return
 	if _rounds > 0:
 		MetaProgression.record_minigame_play("daisai")
 	set_process(false)
@@ -401,9 +405,11 @@ func _do_roll() -> void:
 		_flash_msg(_tr("현금이 부족합니다", "Not enough cash"), "#e85d5d")
 		return
 
+	_phase = Phase.ROLLING
+	if is_instance_valid(_leave_button):
+		_leave_button.disabled = true
 	GameState.add_money(-float(_stake))
 	_pending_dice = DAI_SAI.roll(_rng)
-	_phase = Phase.ROLLING
 	_roll_elapsed = 0.0
 	_roll_tick_elapsed = 0.0
 	_msg_lbl.text = _tr("주사위가 굴러갑니다...", "Dice rolling...")
@@ -416,6 +422,11 @@ func _do_roll() -> void:
 	_refresh()
 
 func _finish_roll() -> void:
+	if _phase != Phase.ROLLING:
+		return
+	_phase = Phase.RESULT
+	if is_instance_valid(_leave_button):
+		_leave_button.disabled = false
 	var multiplier := DAI_SAI.payout_multiplier(_bet_type, _selected, _dice)
 	var won := multiplier > 0.0
 	var gross := 0
@@ -458,7 +469,6 @@ func _finish_roll() -> void:
 	MetaProgression.record_minigame_play("daisai")
 	GameState.stats_changed.emit()
 
-	_phase = Phase.RESULT
 	_refresh()
 	get_tree().create_timer(2.2).timeout.connect(func():
 		if is_instance_valid(self) and visible and _phase == Phase.RESULT:
@@ -509,6 +519,7 @@ func _build_ui() -> void:
 	top_row.add_child(rules_btn)
 
 	var exit_btn := _make_button(_tr("나가기", "Exit"), "#2a151a", "#e85d5d", 98, 38)
+	_leave_button = exit_btn
 	exit_btn.pressed.connect(_on_exit)
 	top_row.add_child(exit_btn)
 

@@ -19,11 +19,13 @@ var _failures: Array[String] = []
 func _ready() -> void:
 	await get_tree().process_frame
 	_check_ledger()
+	_check_pots()
 	_check_seating()
 	_check_ai_decide()
 	_check_tells()
 	_check_notebook_and_stories()
 	await _check_club()
+	await _check_all_in_cancel()
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	GameState.flags.erase(FLOW.STATE_KEY)
 	if not _failures.is_empty():
@@ -241,5 +243,57 @@ func _check_uncontested_showdown() -> void:
 	club.call("_do_showdown")
 	_expect(int(club.get("_last_winner_idx")) == 1 and int((club.get("_opp") as Array)[1]["stack"]) == 105000,
 		"an uncontested pre-flop pot does not go to the last seat")
+	club.queue_free()
+	await get_tree().process_frame
+
+func _check_pots() -> void:
+	for example in [
+		[[10, 40, 40], [[9], [8], [7]], [30, 60, 0]],
+		[[10, 40, 80], [[9], [8], [7]], [30, 60, 40]],
+		[[10, 40, 40], [[8], [8], [7]], [15, 75, 0]],
+		[[5, 5, 5], [[7], [7], []], [7, 8, 0]],
+		[[10, 40, 40], [[], [6], [6]], [0, 45, 45]],
+		[[40, 40, 40], [[7], [7], [7]], [40, 40, 40]],
+	]:
+		var got := TH.settle_pots(example[0], example[1], 0)
+		_expect(got.payouts == example[2], "side pot / tie %s" % str(example))
+	var table := CLUB.new()
+	table._opp = [{"folded": false, "stack": 100000}, {"folded": false, "stack": 100000}]
+	table._player_stack = 100000
+	table._reset_round_actions()
+	var full := table._big_blind() * 3
+	table._max_bet = full
+	table._record_round_action(0, 0)
+	table._max_bet += 100
+	table._record_round_action(1, full)
+	_expect(not table._can_raise(0) and table._can_raise(2), "short all-in reopened betting")
+	table.free()
+
+func _check_all_in_cancel() -> void:
+	GameState.start_new_game()
+	GameState.flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
+	GameState.flags["entered_network"] = true
+	GameState.money = 1000000
+	var club := CLUB.new()
+	add_child(club)
+	await get_tree().process_frame
+	club.open()
+	club._rng.seed = 840
+	club._buy_in = 100000
+	club._start_hand()
+	club._player_action("raise", 100000)
+	club._pad_leave_mid()
+	_expect(club._player_stack == 0 and club._phase == CLUB.Phase.PREFLOP and GameState.money == 1000000,
+		"cancel during all-in cashed out before opponents acted")
+	var seconds := 0
+	while seconds < 100 and club._phase != CLUB.Phase.SHOWDOWN:
+		await get_tree().create_timer(0.1).timeout
+		seconds += 1
+	_expect(club._phase == CLUB.Phase.SHOWDOWN and GameState.money == 1000000
+		and club._player_stack + club._opp[0].stack + club._opp[1].stack == 300000,
+		"outstanding all-in lost chips")
+	club._pad_leave_mid()
+	_expect(GameState.money == 900000 + club._player_stack, "all-in cashout after showdown")
+	club._leave()
 	club.queue_free()
 	await get_tree().process_frame

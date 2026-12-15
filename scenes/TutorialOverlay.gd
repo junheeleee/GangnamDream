@@ -158,8 +158,8 @@ static func _get_slides(game_id: String) -> Array:
 						+ "[b][레이즈][/b]  더 많이 베팅하기\n"
 						+ "[b][체크][/b]  그냥 넘기기 (베팅 없을 때만)\n"
 						+ "[b][폴드][/b]  포기 (베팅금 포기)\n\n"
-						+ "[color=#aaffaa]💡 팟 오즈 힌트를 확인해보세요.\n"
-						+ "   [b]+EV[/b]가 표시되면 콜/레이즈가 유리해요![/color]"
+						+ "[color=#aaffaa]💡 내 패 점수는 승률이 아니에요.\n"
+						+ "   점수만으로는 콜이 이득인지([b]+EV[/b]) 알 수 없어요.[/color]"
 					),
 					(
 						"Build the best [b]5-card[/b] hand from your [b]2 hole cards[/b] and [b]5 community cards[/b].\n\n"
@@ -167,8 +167,8 @@ static func _get_slides(game_id: String) -> Array:
 						+ "[b][Raise][/b]  Put in more money\n"
 						+ "[b][Check][/b]  Pass when no bet is owed\n"
 						+ "[b][Fold][/b]  Give up the hand and your committed chips\n\n"
-						+ "[color=#aaffaa]💡 Watch the pot-odds hint.\n"
-						+ "   If it shows [b]+EV[/b], calling or raising is usually profitable.[/color]"
+						+ "[color=#aaffaa]💡 Your hand score is not a win probability.\n"
+						+ "   The score alone cannot tell you if a call is profitable ([b]+EV[/b]).[/color]"
 					)
 				),
 				_localized_slide(
@@ -211,27 +211,27 @@ static func _get_slides(game_id: String) -> Array:
 				"Slot Machine — Basic Rules",
 				(
 					"[b]SPIN[/b] 버튼을 눌러 3개 릴을 돌려요!\n"
-					+ "같은 그림이 나오면 당첨!\n\n"
+					+ "배당은 원금을 포함해요.\n\n"
 					+ "[color=#f0c040][b]7️⃣ 7️⃣ 7️⃣[/b][/color]  = [b]200배[/b]  🎉 대박 잭팟!\n"
-					+ "[b]🃏 🃏 🃏[/b]  = [b]50배[/b]\n"
+					+ "[b]BAR BAR BAR[/b]  = [b]50배[/b]\n"
 					+ "[b]🍒 🍒 🍒[/b]  = [b]20배[/b]\n"
 					+ "[b]🔔 🔔 🔔[/b]  = [b]15배[/b]\n"
-					+ "[b]🍒 🍒[/b]  (2개 이상)  = [b]3배[/b]\n"
+					+ "[b]🍒 🍒[/b]  (딱 2개)  = [b]3배[/b]\n"
 					+ "[b]🍒[/b]  (1개)  = [b]1.5배[/b]  (작은 당첨)\n\n"
-					+ "[color=#aaffaa]💡 체리(🍒)가 가장 많이 나와요!\n"
-					+ "   잭팟(7️⃣)을 노리려면 베팅금을 크게 해보세요.[/color]"
+					+ "[color=#aaffaa]💡 레몬 세 개는 꽝이에요.\n"
+					+ "   판돈을 올려도 당첨 확률은 같아요.[/color]"
 				),
 				(
 					"Press [b]SPIN[/b] to roll the three reels.\n"
-					+ "Matching symbols pay out.\n\n"
+					+ "Payouts include your stake.\n\n"
 					+ "[color=#f0c040][b]7 7 7[/b][/color]  = [b]200x[/b] jackpot\n"
 					+ "[b]BAR BAR BAR[/b]  = [b]50x[/b]\n"
 					+ "[b]Cherry Cherry Cherry[/b]  = [b]20x[/b]\n"
 					+ "[b]Bell Bell Bell[/b]  = [b]15x[/b]\n"
 					+ "[b]Two cherries[/b]  = [b]3x[/b]\n"
 					+ "[b]One cherry[/b]  = [b]1.5x[/b]\n\n"
-					+ "[color=#aaffaa]💡 Cherries appear most often.\n"
-					+ "   Bigger bets make jackpot hits matter more.[/color]"
+					+ "[color=#aaffaa]💡 Three lemons pay nothing.\n"
+					+ "   Bet size does not change the odds.[/color]"
 				)
 			)]
 		"roulette":
@@ -271,13 +271,13 @@ static func _get_slides(game_id: String) -> Array:
 				"빅휠 — 기본 규칙",
 				"Big Wheel — Basic Rules",
 				(
-					"바퀴를 돌려 [b]바늘이 멈추는 구역[/b]에 베팅하세요!\n\n"
+					"먼저 [b]구역 하나[/b]를 고르세요. 배당은 원금을 뺀 수익이에요.\n\n"
 					+ "[color=#e74c3c]🔴 1배[/color]  24칸 — 제일 많이 있어요 (이기기 쉬움)\n"
 					+ "[color=#3498db]🔵 2배[/color]  15칸\n"
 					+ "[color=#2ecc71]🟢 5배[/color]  7칸\n"
 					+ "[color=#f39c12]🟡 10배[/color]  4칸\n"
 					+ "[color=#9b59b6]🟣 20배[/color]  2칸\n"
-					+ "[color=#f1c40f]🃏 조커 45배[/color]  2칸 — 잘 안 나오지만 대박!\n\n"
+					+ "[color=#f1c40f]조커 A · B 45:1[/color]  각 1칸, 따로 베팅해요.\n\n"
 					+ "[color=#aaffaa]💡 처음이라면 [b]1배[/b]로 시작해보세요.\n"
 					+ "   가장 자주 이길 수 있어요![/color]"
 				),
@@ -288,7 +288,7 @@ static func _get_slides(game_id: String) -> Array:
 					+ "[color=#2ecc71]Green 5x[/color]  7 slots\n"
 					+ "[color=#f39c12]Yellow 10x[/color]  4 slots\n"
 					+ "[color=#9b59b6]Purple 20x[/color]  2 slots\n"
-					+ "[color=#f1c40f]Joker 45x[/color]  2 slots — rare, huge payout\n\n"
+					+ "[color=#f1c40f]Jokers A and B 45:1[/color]  1 slot each, separate bets\n\n"
 					+ "[color=#aaffaa]💡 Start with [b]1x[/b] if you want frequent wins.[/color]"
 				)
 			)]
