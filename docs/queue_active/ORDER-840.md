@@ -20,7 +20,7 @@
 
 [x] [과천 타원·관찰 대조](../BALANCE.md#oval840). 2만 4천 경주, 번호표 14,280건, 패드 223건. 다음은 실기 관찰과 실제 마권·쌍승 사건 대조.
 
-[~] 착수 — 사용자 요청. 5년 경마 숙련도별 월말·관찰 판독·과수익 대조. 만지는 파일: systems/Horse{Race,World}.gd, scenes/{RaceTrack,ui/RaceOval}.gd, locale/casino_visit.json, tools/{MonthlyMarketRun,RaceTrackHiddenStatCheck,MarketPadCheck,GambleStakeLadderCheck}.gd, 관련 검사·보고서, docs/{BALANCE,WORK_LOG,CODEX_QUEUE}.md, CLAUDE.md.
+[~] 착수 — 사용자 요청. 5년 경마 숙련도별 월말·관찰 판독·과수익 대조. 만지는 파일: systems/Horse{Race,World}.gd, scenes/{RaceTrack,ui/RaceOval}.gd, locale/casino_visit.json, tools/{MonthlyMarketRun,RaceTrackHiddenStatCheck,MarketPadCheck,GambleStakeLadderCheck,ManualSaveCheck}.gd, tools/audit_scope.json, 관련 검사·보고서, docs/{BALANCE,WORK_LOG,CODEX_QUEUE}.md, CLAUDE.md.
 
 ## 2026-11-27 실측
 
