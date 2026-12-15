@@ -291,6 +291,9 @@ static func aftermath(flags: Dictionary) -> Array:
 	elif bool(flags.get(LEDGER_BURIED_FLAG, false)):
 		lines.append(_tr("버린 영수증의 숫자는 가끔 꿈에 나온다. 깨고 나면 기억나지 않는다.",
 			"The numbers on the receipts I threw away come back in dreams. They're gone when I wake."))
+	var invitation: Dictionary = flags.get(preload("res://systems/CasinoInvitation.gd").KEY, {})
+	if int(invitation.get("played", 0)) > 0:
+		lines.append(_word("invite_sweep" if int(invitation.get("best", 0)) == 3 else "invite_keep"))
 	if bool(flags.get(YOON_LENT_FLAG, false)):
 		lines.append(_tr("수첩 맨 뒤의 300만원은 지우지 않았다. 윤 사장 번호는 여전히 없는 번호다.",
 			"I never crossed out the 3 million won on the notebook's last page. Boss Yoon's number is still out of service."))

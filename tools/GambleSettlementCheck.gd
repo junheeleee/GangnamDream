@@ -31,13 +31,15 @@ func _ready() -> void:
 	_check_aftermath()
 	_check_pace()
 	_check_free_visits()
+	_check_promises()
+	_check_invitation()
 	GameState.flags.erase(FLOW.STATE_KEY)
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("GAMBLE_SETTLEMENT_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("GAMBLE_SETTLEMENT_CHECK_OK scenes=%d langs=5 beats=1 ladder=1 ending=1 aftermath=1 pace=1" % SCENES.size())
+	print("GAMBLE_SETTLEMENT_CHECK_OK scenes=%d langs=5 beats=1 ladder=1 ending=1 aftermath=1 pace=1 invitations=1 promises=1" % SCENES.size())
 	get_tree().quit(0)
 
 
@@ -251,3 +253,97 @@ func _check_free_visits() -> void:
 	loaded[SET.PACE_FLAG] = {"start": 10, "quiet": 1}
 	_expect(SET.weekly_pace(loaded, 98, 10) == 10 and loaded[SET.PACE_FLAG].quiet == 0,
 		"a free visit counted as a quiet week")
+
+
+func _check_promises() -> void:
+	const Y5 := preload("res://systems/YearFiveChoices.gd")
+	var original := GameState.flags
+	var language := LocaleManager.language
+	for lang in ["ko"] + LANGS:
+		LocaleManager.language = lang
+		for place in ["holdem", "casino", "race"]:
+			var flags := _receipts([])
+			flags[FLOW.STATE_KEY]["read_receipts"] = {"206": [{"event_id": SET.LAST_TABLE, "choice_index": 1}]}
+			flags[SET.LAST_TABLE_LEFT_FLAG] = true
+			flags["passed_casino_door"] = true
+			SET.close_free_visit(flags, 205, place, 1, 2, 10000)
+			SET.close_free_visit(flags, 206, place, 1, 0, 0)
+			_expect(SET.visit_memory(flags) == Y5.line("bus_pause") and SET.aftermath(flags) == [Y5.line("door_passed")],
+				lang + " a previous bet or a walkout changed the promise")
+			SET.close_free_visit(flags, 206, place, 2, 1, 0)
+			_expect(SET.visit_memory(flags).is_empty() and SET.aftermath(flags) == [Y5.line("bus_back")],
+				lang + " same-week push was missed")
+			flags[FLOW.STATE_KEY].read_receipts["221"] = [{"event_id": SET.ENVELOPE, "choice_index": 0}]
+			flags[SET.STOPPED_AHEAD_FLAG] = true
+			_expect(SET.visit_memory(flags) == Y5.line("saved_pause"), "stale door promise")
+			SET.close_free_visit(flags, 223, place, 1, 1, -10000)
+			var loaded: Dictionary = JSON.parse_string(JSON.stringify(flags))
+			_expect(SET.aftermath(loaded) == [Y5.line("saved_back")] and SET.opening(loaded, SET.PAPER).contains(Y5.line("bank_before_loss")),
+				lang + " deposit or later play lost after restore")
+		for run in [false, true]:
+			var f := _receipts([])
+			GameState.flags = f
+			f["in_recovery_started"] = true
+			f["told_family_addiction" if run else "sought_help"] = true
+			f[FLOW.STATE_KEY].read_receipts = {"82": [{"event_id": "recovery_first_week", "choice_index": int(run)}]}
+			_expect(SET.visit_memory(f) == Y5.line("call_home" if run else "call_group"), "recovery help")
+			_expect(Y5.description("recovery_relapse_test", "").begins_with(Y5.line("run_urge" if run else "pen_urge")), "recovery scene")
+			_expect(Y5.result("recovery_relapse_test", 1, "") == Y5.line("run_slip" if run else "pen_slip"), "relapse memory")
+			f.beat_addiction = true
+			SET.close_free_visit(f, 100, "casino", 1, 0, 0)
+			_expect(SET.aftermath(f) == [Y5.line("recover_run" if run else "recover_pen")], "walkout broke recovery")
+			SET.close_free_visit(f, 101, "holdem", 1, 1, 0)
+			_expect(SET.aftermath(f) == [Y5.line("family_back" if run else "group_back")] and not f.has("beat_addiction"), "relapse and clean ending together")
+	GameState.flags = original
+	LocaleManager.language = language
+
+
+func _check_invitation() -> void:
+	const Wallet := preload("res://systems/CasinoWallet.gd")
+	const Card := Wallet.Invitation
+	var original := GameState.flags
+	var before := [GameState.money, GameState.turn, GameState.month, GameState.addiction_tendency]
+	GameState.flags = _receipts([])
+	GameState.turn = 130
+	GameState.money = 25000000
+	GameState.month = 6
+	_expect(not Card.accepts("baccarat"), "not invited")
+	GameState.flags["gamble_high_room_accepted"] = true
+	var w := Wallet.new()
+	w.set_limit(50000)
+	w.settle("blackjack", 10000, 10000)
+	_expect(Card.record().is_empty() and Card.accepts("blackjack"), "regular table stamped")
+	for i in 3:
+		var game := "baccarat" if i == 1 else "blackjack"
+		_expect(Card.accepts(game), "lost offered or continuing match")
+		w.invitation = game
+		w.stamped = false
+		w.settle(game, 10000, 10000)
+		_expect(Card.record().marks.size() == i + 1, "bad match length")
+		if i == 0:
+			GameState.money = 15000000
+			GameState.month = 7
+			GameState.flags[Card.KEY] = JSON.parse_string(JSON.stringify(Card.record()))
+			_expect(not Card.accepts("blackjack") and not Card.accepts("slot"), "wrong table or broken resume")
+	GameState.money = 25000000
+	_expect(Card.record().best == 3 and Card.record().won == 1 and not Card.accepts("baccarat"), "win or month lock")
+	_expect(SET.aftermath(GameState.flags) == [SET._word("invite_sweep")], "missing signed card")
+	var card := Card.record().duplicate(true)
+	var trial := Wallet.new()
+	trial.book = Wallet.Book.new()
+	trial.invitation = "baccarat"
+	trial.settle("baccarat", 10000, 10000)
+	_expect(card == Card.record() and not trial.stamped, "practice rewrote the story invitation")
+	GameState.month = 8
+	_expect(Card.accepts("baccarat"), "month rollover")
+	for i in 3:
+		w.invitation = "blackjack" if i == 1 else "baccarat"
+		w.stamped = false
+		w.settle(w.invitation, 10000, [-10000, 0, 10000][i])
+	_expect(Card.record().played == 2 and Card.result(Card.record()) == 0 and Card.record().best == 3 and Card.record().won == 1,
+		"push, previous best or lifetime wins")
+	GameState.flags = original
+	GameState.money = before[0]
+	GameState.turn = before[1]
+	GameState.month = before[2]
+	GameState.addiction_tendency = before[3]

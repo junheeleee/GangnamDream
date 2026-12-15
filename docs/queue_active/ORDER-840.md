@@ -14,7 +14,7 @@
 [x] [경마 추격·정선 자동 입력](../BALANCE.md#race-chase). 1천 시드·5언어.
 [x] [월말 12회·기준선 12회·패드 11화면](../queue_archive/ORDER-840-MIXED-20261215.md).
 
-[~] 착수 — 만지는 파일: 좌석·회복·정선 VIP 초대전. RaceTrack, HoldemClub, *Table, JeongseonCasino, ui/{CasinoSheet,FreeActivities}, Casino{Wallet,Invitation}, Gamble*, GameState, YearFiveChoices, locale, tools/{MonthlyMarketRun,MarketPadCheck,Gamble*Check}, 원화·연출표·문서.
+[x] [정선 VIP 초대전·세 장소 좌석·회복·30억 대조](../queue_archive/ORDER-840-RETURNS.md). 48회 4,105판. 실기와 중독 조정 판단 대기.
 
 ## 2026-11-27 실측
 

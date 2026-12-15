@@ -362,6 +362,19 @@ const MatchCard := preload("res://systems/CasinoInvitation.gd")
 func invitation(host: Control, launch: Callable) -> void:
 	show_on(host, "vip_title", func(): pass)
 	var record := MatchCard.record()
+	# The three squares preserve the best finished card across invitations.
+	var top := HBoxContainer.new()
+	body.add_child(top)
+	body.move_child(top, 0)
+	heading.reparent(top)
+	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var crest := Control.new()
+	crest.custom_minimum_size = Vector2(90, 64)
+	crest.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_child(crest)
+	var best := int(record.get("best", 0))
+	crest.draw.connect(func(): _engrave(crest, best))
 	var marks: Array = record.get("marks", [])
 	var active := MatchCard.open_card(record)
 	var offered := MatchCard.can_start(record)
@@ -422,3 +435,19 @@ func _invite_buttons(games: Array, launch: Callable) -> void:
 		row.add_child(button)
 		controls.append(button)
 	_focus_actions(games.size() != 1)
+
+static func _engrave(canvas: Control, best: int) -> void:
+	var center := canvas.size * 0.5
+	var foil := GOLD if best == 3 else PAPER
+	canvas.draw_set_transform(center, -0.11)
+	canvas.draw_circle(Vector2.ZERO, 30, cloth(true), true, -1, true)
+	for radius in [26, 30]:
+		canvas.draw_arc(Vector2.ZERO, radius, 0, TAU, 96, foil, 1.2, true)
+	for i in 24:
+		var offset := Vector2.from_angle(i * TAU / 24) * 28
+		canvas.draw_circle(offset, 0.7, foil, true, -1, true)
+	canvas.draw_string(ThemeDB.fallback_font, Vector2(-24, 4), "VIP", HORIZONTAL_ALIGNMENT_CENTER, 48, 17, foil)
+	for i in 3:
+		var point := Vector2((i - 1) * 10, 13)
+		canvas.draw_rect(Rect2(point - Vector2(3, 3), Vector2(6, 6)), GOLD, i < best, -1.0 if i < best else 0.9, true)
+	canvas.draw_set_transform(Vector2.ZERO)

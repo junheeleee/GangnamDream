@@ -49,6 +49,7 @@ func _ready() -> void:
 	await stands()
 	await rooms()
 	await lobby()
+	await vip_match()
 	await frames(35)
 	await _release_audio_for_exit()
 	await preload("res://tools/AudioMixClock.gd").drain(get_tree())
@@ -496,3 +497,116 @@ func lobby() -> void:
 	await press(BACK)
 	area.queue_free()
 	await frames()
+
+
+func vip_match() -> void:
+	const Card := preload("res://systems/CasinoInvitation.gd")
+	const BJ := preload("res://scenes/BlackjackTable.gd")
+	const BC := preload("res://scenes/BaccaratTable.gd")
+	var saved := GameState.flags.duplicate(true)
+	var turn := int(GameState.turn)
+	GameState.flags["gamble_high_room_accepted"] = true
+	GameState.flags.erase(Card.KEY)
+	GameState.flags.erase("casino_evening")
+	var date := [GameState.year, GameState.month]
+	GameState.year = 2029
+	GameState.month = 2
+	GameState.turn = 152
+	GameState.money = 25000000
+	var area := Control.new()
+	add_child(area)
+	area.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var hub := preload("res://scenes/JeongseonCasino.gd").new()
+	var bj := BJ.new()
+	var bc := BC.new()
+	area.add_child(bj)
+	area.add_child(bc)
+	hub.blackjack_table = bj
+	hub.baccarat_table = bc
+	area.add_child(hub)
+	await frames()
+	hub.open()
+	await frames(10)
+	await press(OK_PAD)
+	await press(OK_PAD)
+	await frames(8)
+	# The budget is a slider. Its accept button needs a separate confirmation.
+	if hub.has_node("CasinoSheet"):
+		await press(OK_PAD)
+	expect(hub._record_button.visible and not hub.wallet.row.is_empty(), "VIP unavailable")
+	var initial := int(GameState.money)
+	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.95)
+	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+	await frames(6)
+	var paper := hub.get_node_or_null("CasinoSheet")
+	expect(is_instance_valid(paper) and paper.controls.size() == 3, "invitation not reachable with RT")
+	if not is_instance_valid(paper) or paper.controls.size() != 3:
+		area.queue_free()
+		return
+	await capture("vip_invite")
+	var selected := hub._pad_game_idx
+	await press(RIGHT)
+	await press(RIGHT)
+	expect(paper.controls.back().has_focus() and hub._pad_game_idx == selected, "invitation double focus")
+	await press(OK_PAD)
+	await frames()
+	expect(bc.visible and int(GameState.money) == initial and Card.record().is_empty(), "invitation charged on entry")
+	await press(BACK)
+	await frames()
+	expect(hub.has_node("CasinoSheet") and Card.record().is_empty(), "empty table stamped")
+	for n in 3:
+		if n == 0:
+			await press(RIGHT)
+			await press(RIGHT)
+		await press(OK_PAD)
+		await frames(6)
+		var start := int(GameState.money)
+		var id := "blackjack" if n == 1 else "baccarat"
+		expect(hub.wallet.invitation == id and not hub.wallet.stamped, "wrong invited table " + id)
+		if id == "baccarat":
+			await press(OK_PAD)
+			await axis(JOY_AXIS_TRIGGER_RIGHT, 0.9)
+			await axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+		else:
+			if bj._lesson_open:
+				await press(OK_PAD)
+			await press(OK_PAD)
+		for tick in 320:
+			if hub.wallet.stamped:
+				break
+			if bj.visible and bj._phase == BJ.Phase.PLAYER_TURN:
+				if bj._available_pad_actions()[bj._pad_action_idx] != "stand":
+					await press(RIGHT)
+				else:
+					await press(OK_PAD)
+			await frames(1)
+		if not hub.wallet.stamped:
+			print("NO STAMP ", hub.wallet.row, " ", bj._phase, " ", bj._stake, " ", bc._phase, " ", bc._active_stake)
+			expect(false, "no stamp at " + id)
+			area.queue_free()
+			return
+		await frames(10)
+		await press(OK_PAD)
+		await frames(8)
+		var card := Card.record()
+		expect(card.marks.size() == n + 1 and card.marks.back() == signi(int(GameState.money) - start), "bad VIP settlement")
+		expect(hub.has_node("CasinoSheet") and hub._session_rounds == n + 1, "no invitation after result")
+		if n == 0:
+			await capture("vip_next")
+			await press(BACK)
+			var log: Dictionary = JSON.parse_string(JSON.stringify(card))
+			GameState.flags[Card.KEY] = log
+			await axis(JOY_AXIS_TRIGGER_RIGHT, 0.9)
+			await axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+			expect(Card.next_table(log) == "blackjack" and hub.has_node("CasinoSheet"), "lost resume")
+	await capture("vip_finish")
+	expect(Card.record().played == 1 and not Card.can_start(Card.record()), "repeat match")
+	expect(int(hub.wallet.row.net) == int(GameState.money) - initial, "match added a second settlement")
+	await press(BACK)
+	await press(BACK)
+	area.queue_free()
+	await frames()
+	GameState.flags = saved
+	GameState.turn = turn
+	GameState.year = date[0]
+	GameState.month = date[1]

@@ -2,9 +2,8 @@
 
 ## 2026-12-15
 
-- 840 [월말·패드](queue_archive/ORDER-840-MIXED-20261215.md) 24회·1,092판·5개 언어·검사 36개. 고액 입장·회복·실기 남음.
-- 840 [추격](BALANCE.md#race-chase) 1천 시드, [연습·핀](BALANCE.md#casino-practice) 5언어·24조합.
-- 840 [정산](BALANCE.md#settlement840) 올인취소54·저장6, 경마·홀덤 각96·패드60, visual_review.
+- 840 [정선 VIP·세 장소·회복](queue_archive/ORDER-840-RETURNS.md). 48회 4,105판. 실기 대기.
+- 840 [월말](queue_archive/ORDER-840-MIXED-20261215.md) 24회, [추격](BALANCE.md#race-chase) 1천 시드, [연습·핀](BALANCE.md#casino-practice) 24조합, [정산](BALANCE.md#settlement840) 올인취소54·저장6.
 
 - ORDER-843 T2 [체험판 10경로](DEMO_FIXLOG.md#demo10) 월말·경마·회고·승계 W48→49.
 
