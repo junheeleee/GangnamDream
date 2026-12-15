@@ -208,7 +208,7 @@ func _ready() -> void:
 			# The original statement may quote a different lease. Keep it if
 			# it differs from the live rent, but don't print the same bill twice.
 			if is_instance_valid(rent_row) and term[0] == LocaleManager.ui("월세", "Rent") \
-					and term[1] == LocaleManager.format_whole_won(-roundi(GameState.get_housing_expense()), true):
+					and term[1] == Readout.won(-GameState.get_housing_expense()):
 				continue
 			Readout.field(forecast, term[0], term[1], Readout.sign_color(term[2]), 18, true)
 	if not reserve_result.is_empty():

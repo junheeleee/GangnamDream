@@ -23821,9 +23821,26 @@ func _shot_full_story_month_cash(lang: String) -> void:
 	var cases := ["complete", "partial", "partial_save_failure"]
 	for kind in cases:
 		payload["complete_month"] = kind == "complete"
-		_mg.set("_full_story_month_cash_ack_failed", kind == "partial_save_failure")
+		var retry: bool = kind == "partial_save_failure"
+		if retry:
+			# A failed save opens a mandatory retry, with no receipt behind it.
+			await _dispose_main_game()
+			await _boot_main_game()
+		_mg.set("_full_story_month_cash_ack_failed", retry)
 		_mg.call("_show_month_summary", payload)
 		await _settle(0.4)
+		var receipt := _mg.get("modal_layer").get_node_or_null("JanuaryReceipt") as Control
+		if not retry:
+			if not is_instance_valid(receipt) or not receipt.is_visible_in_tree() or _mg._modal_cancelable \
+					or not receipt.is_ancestor_of(get_viewport().gui_get_focus_owner()):
+				_fail("The receipt must own focus before opening the breakdown")
+				return
+			receipt.details_button.grab_focus()
+			await _send_route_raw_gamepad_button(JOY_BUTTON_A)
+			await _settle(0.4)
+			if receipt.visible or not _mg.modal_panel.is_visible_in_tree():
+				_fail("Details did not open the breakdown")
+				return
 		var body := _mg.get("modal_body") as Control
 		var text := _collect_control_text(body)
 		if str(_mg.call("_full_story_cash_signed", 0.0)) != ("0" + unit):
@@ -23905,11 +23922,21 @@ func _shot_full_story_month_cash(lang: String) -> void:
 		if amount_index != 5:
 			_fail("Month cash %s must visibly render five named cause amounts, got %d." % [kind, amount_index])
 			return
-		if (_mg.get("modal_close_button") as Control).visible or bool(_mg.get("_modal_cancelable")):
-			_fail("Full story month cash permits a bypass close.")
+		if _mg.modal_close_button.visible == retry or _mg._modal_cancelable == retry:
+			_fail("Only an optional breakdown may return to the receipt")
 			return
 		_assert_modal_no_vertical_overflow("full-story month cash %s" % kind)
 		await _save("month_cash_%s_%s" % [lang, kind])
+		await _send_route_raw_gamepad_button(JOY_BUTTON_B)
+		await _settle(0.3)
+		if retry:
+			if not confirm.is_visible_in_tree() or not confirm.has_focus():
+				_fail("The mandatory retry was dismissed")
+				return
+		elif not receipt.is_visible_in_tree() or not receipt.details_button.has_focus() \
+				or _mg.modal_panel.visible or _mg._modal_cancelable:
+			_fail("Back must restore the same receipt without advancing a month")
+			return
 	await _dispose_main_game()
 
 

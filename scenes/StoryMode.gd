@@ -10980,7 +10980,7 @@ func _body_choice_band(group: Container, band: HFlowContainer, choice: Dictionar
 	backing.add_child(band)
 	band.alignment = FlowContainer.ALIGNMENT_BEGIN
 	UIStyle.override_constant(band, "h_separation", 20)
-	var view := LIVING.immediate_body(choice.get("effects", {}), GameState.health, GameState.mental)
+	var view: Dictionary = LIVING.immediate_body(choice.get("effects", {}), GameState.health, GameState.mental)
 	var timing := UIStyle.make_label(LIVING.phrase("immediate"), 16, Readout.MUTED.to_html())
 	timing.clip_text = false
 	timing.mouse_filter = Control.MOUSE_FILTER_IGNORE
