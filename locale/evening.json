@@ -889,11 +889,11 @@
     "zh-TW": "雨中的明洞"
   },
   "daeun_fireworksLine": {
-    "ko": "한입만 먹는다더니, 네가 반은 먹었더라.",
-    "en": "Just one bite, you said. You ate half!",
-    "ja": "一口だけって言って、半分食べたよね。",
-    "zh-CN": "说好只咬一口，结果你吃了一半。",
-    "zh-TW": "說好只咬一口，結果你吃了一半。"
+    "ko": "“한입만 먹는다더니, 민준씨가 반은 먹었던데요.”",
+    "en": "“Just one bite, you said. You ate half!”",
+    "ja": "「一口だけって言って、半分食べましたよね」",
+    "zh-CN": "“说好只咬一口，结果你吃了一半。”",
+    "zh-TW": "「說好只咬一口，結果你吃了一半。」"
   },
   "daeun_sea": {
     "ko": "산호색 원피스",
@@ -910,11 +910,11 @@
     "zh-TW": "漢江華燈初上"
   },
   "daeun_seaLine": {
-    "ko": "나 그때 안 잤어. 네가 콧노래 부르는 거 다 들었거든.",
-    "en": "I was awake. I heard you humming.",
-    "ja": "あの時、起きてたよ。鼻歌も聞こえてた。",
-    "zh-CN": "我当时没睡着，听见你哼歌了。",
-    "zh-TW": "我那時沒睡著，聽見你哼歌了。"
+    "ko": "“저 그때 안 잤어요. 민준씨 콧노래 부르는 거 다 들었어요.”",
+    "en": "“I was awake. I heard you humming.”",
+    "ja": "「あの時、起きてたんです。鼻歌も聞こえてました」",
+    "zh-CN": "“我当时没睡着，听见你哼歌了。”",
+    "zh-TW": "「我那時沒睡著，聽見你哼歌了。」"
   },
   "jiyeon_home_window": {
     "ko": "네이비 실크 블라우스",
@@ -931,11 +931,11 @@
     "zh-TW": "聖水工坊門口"
   },
   "jiyeon_home_windowLine": {
-    "ko": "박음질이 좀 삐뚤긴 해요. 그래서 내 건 바로 알아보겠어요.",
-    "en": "The stitching’s a little crooked. I’ll always know which one’s mine.",
-    "ja": "少し縫い目が曲がってますね。おかげで私のだってすぐ分かります。",
-    "zh-CN": "针脚有点歪。这样我一眼就能认出是我的。",
-    "zh-TW": "針腳有點歪。這樣我一眼就能認出是我的。"
+    "ko": "“박음질이 좀 삐뚤긴 해. 그래서 내 건 바로 알아보겠어.”",
+    "en": "“The stitching’s a little crooked. I’ll always know which one’s mine.”",
+    "ja": "「ちょっと縫い目が曲がってる。おかげで私のだってすぐ分かる」",
+    "zh-CN": "“针脚有点歪。这样我一眼就能认出是我的。”",
+    "zh-TW": "「針腳有點歪。這樣我一眼就能認出是我的。」"
   },
   "jiyeon_sea": {
     "ko": "딥그린 드레스",
@@ -952,10 +952,10 @@
     "zh-TW": "江南頂樓的黃昏"
   },
   "jiyeon_seaLine": {
-    "ko": "저기 불 켜진 데가 우리 사무실이에요. 오늘은 전화 안 받을래요.",
-    "en": "Those lights over there are my office. I’m letting the phone ring tonight.",
-    "ja": "あの明かり、うちのオフィスです。今夜は電話に出ないつもり。",
-    "zh-CN": "那边亮灯的是我们办公室。今晚我不接电话了。",
-    "zh-TW": "那邊亮燈的是我們辦公室。今晚我不接電話了。"
+    "ko": "“저기 불 켜진 데가 우리 사무실이야. 오늘은 전화 안 받을래.”",
+    "en": "“Those lights over there are my office. I’m letting the phone ring tonight.”",
+    "ja": "「あの明かり、うちのオフィス。今夜は電話に出ないつもり」",
+    "zh-CN": "“那边亮灯的是我们办公室。今晚我不接电话了。”",
+    "zh-TW": "「那邊亮燈的是我們辦公室。今晚我不接電話了。」"
   }
 }

@@ -2053,7 +2053,7 @@
   "field_case": {
     "ko": "시급과 맞지 않는 현장 출근부에 또 내 서명이 있다.",
     "en": "My signature is on another timesheet with the wrong rate.",
-    "ja": "また単価が違う出勤簿に私の署名がある。",
+    "ja": "また単価が違う出勤簿に僕の署名がある。",
     "zh-CN": "又一张时薪不对的考勤表上有我的签名。",
     "zh-TW": "又一張時薪不對的考勤表上有我的簽名。"
   },
@@ -2088,14 +2088,14 @@
   "store_case0_echo0": {
     "ko": "첫차 손님은 늘 내 이름을 불렀다. 내가 쉬면 도시락을 못 찾았다.",
     "en": "He learned my name. On my days off he went without lunch.",
-    "ja": "客は私の名を覚えた。休みの日には弁当が見つからなかった。",
+    "ja": "客は僕の名を覚えた。休みの日には弁当が見つからなかった。",
     "zh-CN": "他记住了我的名字。我休息时他找不到饭。",
     "zh-TW": "他記住了我的名字。我休息時他找不到飯。"
   },
   "store_case0_echo1": {
     "ko": "발주표에 ‘첫차 두 개’가 생겼다. 내가 쉬는 날에도 두 개가 빠졌다.",
     "en": "“Two for the first bus” stayed on the order sheet even on my days off.",
-    "ja": "発注表の「始発二つ」は私の休みの日も消えなかった。",
+    "ja": "発注表の「始発二つ」は僕の休みの日も消えなかった。",
     "zh-CN": "订货单上多了“首班车两份”，我休息那天也没漏。",
     "zh-TW": "訂貨單上多了“首班車兩份”，我休息那天也沒漏。"
   },
@@ -2172,7 +2172,7 @@
   "store_case3": {
     "ko": "새 야간 직원이 첫 발주표를 내민다. 내가 처음 쓴 숫자 위에 지우개 자국이 났다. “내일도 오시죠?”",
     "en": "The new night clerk erased my old figures. “You'll be here tomorrow, right?”",
-    "ja": "新人が私の古い数字を消した。「明日もいますよね？」",
+    "ja": "新人が僕の古い数字を消した。「明日もいますよね？」",
     "zh-CN": "新夜班店员擦掉了我写的数字。“明天您也在吧？”",
     "zh-TW": "新夜班店員擦掉了我寫的數字。“明天您也在吧？”"
   },
@@ -2193,7 +2193,7 @@
   "store_case3_echo0": {
     "ko": "새벽 다섯 시 반. 이번엔 내 몫까지 도시락이 다섯 개였다.",
     "en": "At 5:30 there were five boxes. One was mine.",
-    "ja": "朝五時半。弁当は私の分まで五つあった。",
+    "ja": "朝五時半。弁当は僕の分まで五つあった。",
     "zh-CN": "五点半，有五份饭。一份是我的。",
     "zh-TW": "五點半，有五份飯。一份是我的。"
   },
@@ -2242,7 +2242,7 @@
   "office_case1": {
     "ko": "신발 반품이 지난달 절반으로 줄었다. 팀장은 내 이름만 적힌 발표 자료를 건넸다. 기사님은 건물 밖에 있다.",
     "en": "Shoe returns halved. My name alone is on the slides. The driver is outside.",
-    "ja": "返品は半減。資料にあるのは私の名だけだ。運転手は外にいる。",
+    "ja": "返品は半減。資料にあるのは僕の名だけだ。運転手は外にいる。",
     "zh-CN": "退货减半了。讲稿只写了我的名字。司机在楼外。",
     "zh-TW": "退貨減半了。講稿只寫了我的名字。司機在樓外。"
   },
@@ -2354,7 +2354,7 @@
   "field_case0": {
     "ko": "시급과 맞지 않는 현장 출근부에 또 내 서명이 있다. 오늘 처음 내 이름으로 답을 보내야 한다. 퇴근 시간이 지났는데 수화기는 뜨겁다.",
     "en": "My signature is on another timesheet with the wrong rate. My first reply under my own name. The receiver is still warm after closing.",
-    "ja": "また単価が違う出勤簿に私の署名がある。 初めて自分の名で返事を出す。終業後も受話器が温かい。",
+    "ja": "また単価が違う出勤簿に僕の署名がある。 初めて自分の名で返事を出す。終業後も受話器が温かい。",
     "zh-CN": "又一张时薪不对的考勤表上有我的签名。 第一次要署自己的名字回复。已经下班，听筒还是热的。",
     "zh-TW": "又一張時薪不對的考勤表上有我的簽名。 第一次要署自己的名字回覆。已經下班，聽筒還是熱的。"
   },
@@ -2459,7 +2459,7 @@
   "field_case1": {
     "ko": "시급과 맞지 않는 현장 출근부에 또 내 서명이 있다. 누군가 내가 적어 둔 날짜를 지웠다. 그날 일한 사람을 찾으려면 창고에서 묵은 상자를 꺼내야 한다.",
     "en": "My signature is on another timesheet with the wrong rate. The date is gone. The original is in storage.",
-    "ja": "また単価が違う出勤簿に私の署名がある。 日付が消えた。原本は倉庫にある。",
+    "ja": "また単価が違う出勤簿に僕の署名がある。 日付が消えた。原本は倉庫にある。",
     "zh-CN": "又一张时薪不对的考勤表上有我的签名。 日期被擦掉了。原件在仓库。",
     "zh-TW": "又一張時薪不對的考勤表上有我的簽名。 日期被擦掉了。原件在倉庫。"
   },
@@ -2515,21 +2515,21 @@
   "case1_echo0": {
     "ko": "오래된 종이 사이에서 지난 내 필체를 찾았다.",
     "en": "There was my handwriting between the old sheets.",
-    "ja": "古い紙の間に私の字があった。",
+    "ja": "古い紙の間に僕の字があった。",
     "zh-CN": "旧纸之间是我的字迹。",
     "zh-TW": "舊紙之間是我的字跡。"
   },
   "field_case1_echo0": {
     "ko": "오래된 종이 사이에서 지난 내 필체를 찾았다.",
     "en": "There was my handwriting between the old sheets.",
-    "ja": "古い紙の間に私の字があった。",
+    "ja": "古い紙の間に僕の字があった。",
     "zh-CN": "旧纸之间是我的字迹。",
     "zh-TW": "舊紙之間是我的字跡。"
   },
   "rider_case1_echo0": {
     "ko": "오래된 종이 사이에서 지난 내 필체를 찾았다.",
     "en": "There was my handwriting between the old sheets.",
-    "ja": "古い紙の間に私の字があった。",
+    "ja": "古い紙の間に僕の字があった。",
     "zh-CN": "旧纸之间是我的字迹。",
     "zh-TW": "舊紙之間是我的字跡。"
   },
@@ -2564,7 +2564,7 @@
   "field_case2": {
     "ko": "시급과 맞지 않는 현장 출근부에 또 내 서명이 있다. 이 일을 다음 사람에게 가르쳐 달라는 부탁이 왔다. 내가 틀렸던 부분은 접힌 자국만 남았다.",
     "en": "My signature is on another timesheet with the wrong rate. I'm asked to train someone. My mistake is hidden in a fold.",
-    "ja": "また単価が違う出勤簿に私の署名がある。 新人に教えてほしいと言われた。失敗は折り目の中だ。",
+    "ja": "また単価が違う出勤簿に僕の署名がある。 新人に教えてほしいと言われた。失敗は折り目の中だ。",
     "zh-CN": "又一张时薪不对的考勤表上有我的签名。 有人请我教新人。我的错误藏在折痕里。",
     "zh-TW": "又一張時薪不對的考勤表上有我的簽名。 有人請我教新人。我的錯誤藏在摺痕裏。"
   },
@@ -2620,21 +2620,21 @@
   "case2_echo0": {
     "ko": "시범이 끝나자 새로 온 사람이 내 실수를 먼저 짚었다.",
     "en": "The newcomer spotted my mistake first.",
-    "ja": "新人が先に私の失敗に気づいた。",
+    "ja": "新人が先に僕の失敗に気づいた。",
     "zh-CN": "新人先发现了我的错误。",
     "zh-TW": "新人先發現了我的錯誤。"
   },
   "field_case2_echo0": {
     "ko": "시범이 끝나자 새로 온 사람이 내 실수를 먼저 짚었다.",
     "en": "The newcomer spotted my mistake first.",
-    "ja": "新人が先に私の失敗に気づいた。",
+    "ja": "新人が先に僕の失敗に気づいた。",
     "zh-CN": "新人先发现了我的错误。",
     "zh-TW": "新人先發現了我的錯誤。"
   },
   "rider_case2_echo0": {
     "ko": "시범이 끝나자 새로 온 사람이 내 실수를 먼저 짚었다.",
     "en": "The newcomer spotted my mistake first.",
-    "ja": "新人が先に私の失敗に気づいた。",
+    "ja": "新人が先に僕の失敗に気づいた。",
     "zh-CN": "新人先发现了我的错误。",
     "zh-TW": "新人先發現了我的錯誤。"
   },
@@ -2669,7 +2669,7 @@
   "field_case3": {
     "ko": "시급과 맞지 않는 현장 출근부에 또 내 서명이 있다. 흩어진 자료를 한 묶음으로 돌려받았다. 마지막 칸에는 누구의 연락처를 적어야 할까.",
     "en": "My signature is on another timesheet with the wrong rate. The file comes back. Whose number belongs in the last box?",
-    "ja": "また単価が違う出勤簿に私の署名がある。 資料が戻った。最後の欄は誰の番号にするか。",
+    "ja": "また単価が違う出勤簿に僕の署名がある。 資料が戻った。最後の欄は誰の番号にするか。",
     "zh-CN": "又一张时薪不对的考勤表上有我的签名。 文件退回来了。最后一栏填谁的号码？",
     "zh-TW": "又一張時薪不對的考勤表上有我的簽名。 文件退回來了。最後一欄填誰的號碼？"
   },
