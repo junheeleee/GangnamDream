@@ -369,11 +369,16 @@ func _text(ko: String, en: String) -> String:
 
 
 func _money(amount: float) -> String:
-	return str(GameState.format_money(amount))
+	# Build the expected text independently. A rounded 95,000 won win must
+	# never display as 100,000, even if the shared UI formatter changes.
+	var digits := str(absi(roundi(amount)))
+	for pos in range(digits.length() - 3, 0, -3):
+		digits = digits.insert(pos, ",")
+	return ("-" if amount < 0 else "") + digits + _text("원", " won")
 
 
 func _signed_money(amount: float) -> String:
-	return "+" + _money(amount) if amount >= 0 else _money(amount)
+	return "+" + _money(amount) if amount > 0 else _money(amount)
 
 
 func _expect(condition: bool, message: String) -> void:

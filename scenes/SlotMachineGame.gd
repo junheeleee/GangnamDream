@@ -1,4 +1,5 @@
 extends Control
+const FloorLights := preload("res://scenes/JeongseonCasino.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## SlotMachineGame — 슬롯머신 UI 씬.
 ## SlotMachine 수학 모델 위에 릴 애니메이션·베팅·히스토리 UI 구현.
@@ -156,6 +157,10 @@ func get_session_summary() -> Dictionary:
 		"net": _net,
 	}
 
+func _input(event: InputEvent) -> void:
+	ControllerHints.route_table_stick(event, self)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
@@ -166,6 +171,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	var major_direction := ControllerHints.major_direction(event)
 	var pad_navigation_event := (major_direction != 0 and _phase == Phase.IDLE) \
+			or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right") \
 			or event.is_action_pressed("ui_accept") \
 			or event.is_action_pressed("ui_cancel") \
 			or ControllerHints.secondary_pressed(event) \
@@ -179,6 +185,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			handled = _pad_cycle_stake(major_direction)
 		else:
 			handled = true
+	elif event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right"):
+		handled = _pad_cycle_stake(-1 if event.is_action_pressed("ui_left") else 1)
 	elif event.is_action_pressed("gd_tab_prev") or event.is_action_pressed("gd_tab_next"):
 		handled = true
 	elif ControllerHints.secondary_pressed(event):
@@ -203,7 +211,6 @@ func _pad_cycle_stake(direction: int) -> bool:
 	if next_idx == idx:
 		return true
 	_on_stake_select(int(STAKE_OPTIONS[next_idx]))
-	_flash_msg(_tr("베팅 금액: %s", "Stake: %s") % GameState.format_money(float(_active_stake)), "#d8dbe8")
 	return true
 
 func _pad_spin() -> bool:
@@ -230,6 +237,7 @@ func _should_show_pad_cursor() -> bool:
 func _start_spin() -> void:
 	if _phase != Phase.IDLE:
 		return
+	_flash_lbl.visible = false
 	if GameState.money < _active_stake:
 		_flash_msg(_tr("잔액 부족!", "Insufficient balance"), "#e74c3c")
 		return
@@ -257,7 +265,7 @@ func _start_spin() -> void:
 	if is_instance_valid(_cabinet_overlay):
 		_cabinet_overlay.queue_redraw()
 
-	AudioManager.play("slot_start")
+	AudioManager.play("slot_start", -3.0)
 	AudioManager.play_haptic(&"physical_reel_spin")
 
 func _process(delta: float) -> void:
@@ -285,6 +293,7 @@ func _process(delta: float) -> void:
 		_set_reel_symbol(0, int(reels0[0]))
 		AudioManager.play_varied("slot_reel_stop", 0.0, 0.94, 0.98)
 		_bump_reel(0)
+		FloorLights.floor_cue(self, 0.35)
 
 	# 릴 2 정지: SPIN_DURATION - 0.3초
 	var stop1_at: float = SPIN_DURATION - REEL_STOP_GAP
@@ -294,6 +303,7 @@ func _process(delta: float) -> void:
 		_set_reel_symbol(1, int(reels1[1]))
 		AudioManager.play_varied("slot_reel_stop", 0.0, 0.99, 1.03)
 		_bump_reel(1)
+		FloorLights.floor_cue(self, 0.55)
 
 	# 릴 3 정지: SPIN_DURATION
 	if not _reel_stopped[2] and _spin_elapsed >= _spin_timer:
@@ -324,6 +334,7 @@ func _finish_spin() -> void:
 
 	var net_round: int = gain - _active_stake
 	_net += net_round
+	FloorLights.floor_cue(self, 1.3 if net_round > 0 else 0.25)
 	_rounds += 1
 
 	# 히스토리 저장 (최근 5개)
@@ -341,7 +352,7 @@ func _finish_spin() -> void:
 	# 로그
 	var log_str: String
 	if is_win:
-		log_str = _tr("슬롯 %s +%s", "Slot %s +%s") % [win_type, GameState.format_money(float(gain))]
+		log_str = _tr("슬롯 %s +%s", "Slot %s +%s") % [win_type, Readout.won(float(gain))]
 	else:
 		log_str = _tr("슬롯 꽝 -%s", "Slot Miss -%s") % GameState.format_money(float(_active_stake))
 	GameState.add_log(log_str, "money")
@@ -444,9 +455,9 @@ func _apply_symbol_to_label(lbl: Label, symbol: int, is_center: bool, spinning: 
 func _set_win_line(bbtext: String) -> void:
 	if is_instance_valid(_win_line_lbl):
 		if bbtext.strip_edges().is_empty():
-			_win_line_lbl.text = "[center][color=#64567a]PAYLINE[/color][/center]"
+			_win_line_lbl.text = "[center]PAYLINE[/center]"
 		else:
-			_win_line_lbl.text = "[center]%s[/center]" % bbtext
+			_win_line_lbl.text = "[center]%s[/center]" % bbtext.replace("#4a4a6a", UIStyle.C_TEXT_SECONDARY)
 
 func _clear_result_effects() -> void:
 	if _flash_tween:
@@ -539,18 +550,19 @@ func _bump_reel(index: int) -> void:
 func _refresh_cabinet_lights() -> void:
 	if _lamp_nodes.is_empty():
 		return
-	var active_idx := int(floor(_spin_elapsed * 18.0)) if _phase == Phase.SPINNING else -1
+	var chasing := _phase == Phase.SPINNING and not _reduced_motion()
+	var active_idx := int(floor(_spin_elapsed * 9.0)) if chasing else -1
 	for i in range(_lamp_nodes.size()):
 		var lamp := _lamp_nodes[i] as Panel
 		if not is_instance_valid(lamp):
 			continue
 		var hot := false
-		if _phase == Phase.SPINNING:
-			hot = (i + active_idx) % 4 != 1
+		if chasing:
+			hot = posmod(i - active_idx, 9) <= 4
 		else:
 			hot = i % 3 != 1
 		var lamp_sty := StyleBoxFlat.new()
-		lamp_sty.bg_color = Color("#ffd84d") if hot else Color("#3a2109")
+		lamp_sty.bg_color = Color("#ffd84d") if hot else Readout.Brand.GOLD.darkened(0.58)
 		lamp_sty.border_color = Color("#fff0a8") if hot else Color("#6a4218")
 		lamp_sty.set_border_width_all(1)
 		lamp_sty.set_corner_radius_all(5)
@@ -570,7 +582,7 @@ func _draw_reel_face(face: Control) -> void:
 	if reel_idx >= 0 and reel_idx < _reel_current_symbols.size():
 		safe = clampi(int(_reel_current_symbols[reel_idx]), 0, _SYMBOL_LABELS.size() - 1)
 	var spinning: bool = _phase == Phase.SPINNING and not _reduced_motion() and reel_idx < _reel_stopped.size() and not bool(_reel_stopped[reel_idx])
-	var tile_h: float = sz.y * 0.40
+	var tile_h: float = sz.y * 0.67
 	var strip_offset: float = 0.0
 	if spinning:
 		strip_offset = fmod(_spin_elapsed * (260.0 + float(reel_idx) * 58.0), tile_h) - tile_h * 0.5
@@ -599,12 +611,19 @@ func _draw_reel_face(face: Control) -> void:
 			var yy: float = fmod(_spin_elapsed * 420.0 + float(i) * 23.0, sz.y)
 			face.draw_line(Vector2(12, yy), Vector2(sz.x - 12, yy + 5.0), Color(1, 1, 1, 0.08), 2.0)
 
-	face.draw_rect(Rect2(Vector2(8, 0), Vector2(sz.x - 16, sz.y * 0.20)), Color(0, 0, 0, 0.24), true)
-	face.draw_rect(Rect2(Vector2(8, sz.y * 0.80), Vector2(sz.x - 16, sz.y * 0.20)), Color(0, 0, 0, 0.30), true)
-	face.draw_rect(Rect2(Vector2(8, sz.y * 0.34), Vector2(sz.x - 16, sz.y * 0.32)), Color(1, 1, 1, 0.12), true)
-	face.draw_line(Vector2(4, sz.y * 0.50), Vector2(sz.x - 4, sz.y * 0.50), _fade("#d83f3f", 0.62), 1.5)
-	face.draw_line(Vector2(4, sz.y * 0.50 - 7), Vector2(sz.x - 4, sz.y * 0.50 - 7), _fade("#d83f3f", 0.16), 1.0)
-	face.draw_line(Vector2(4, sz.y * 0.50 + 7), Vector2(sz.x - 4, sz.y * 0.50 + 7), _fade("#d83f3f", 0.16), 1.0)
+	# Gloss and side chevrons leave the scored symbols unobstructed.
+	for i in 12:
+		var shade := Color(0.12, 0.06, 0.02, 0.48 * pow(1.0 - i / 12.0, 2.0))
+		var height := sz.y * 0.024
+		for y in [i * height, sz.y - (i + 1) * height]:
+			face.draw_rect(Rect2(8, y, sz.x - 16, height + 0.5), shade)
+	for side in [-1, 1]:
+		var a := Vector2(sz.x * 0.5 + side * (sz.x * 0.5 - 8), sz.y * 0.5)
+		var tip := a - Vector2(side * 26, 0)
+		face.draw_colored_polygon(PackedVector2Array([a - Vector2(0, 10), a + Vector2(0, 10), tip]), Color("#b4232c"))
+		face.draw_line(tip, tip - Vector2(side * 16, 0), Color("#b4232c"), 2.0)
+	if not spinning and _phase == Phase.SPINNING and _reel_stopped[reel_idx] and not _reduced_motion():
+		face.draw_rect(Rect2(Vector2(7, 4), sz - Vector2(14, 8)), Readout.Brand.GOLD, false, 5)
 	face.draw_line(Vector2(2, 0), Vector2(2, sz.y), Color(0, 0, 0, 0.28), 2.0)
 	face.draw_line(Vector2(sz.x - 2, 0), Vector2(sz.x - 2, sz.y), Color(0, 0, 0, 0.28), 2.0)
 
@@ -621,74 +640,56 @@ func _draw_reel_symbol_tile(ctrl: Control, rect: Rect2, symbol: int, alpha: floa
 func _draw_slot_symbol(ctrl: Control, rect: Rect2, symbol: int, alpha: float, is_center: bool) -> void:
 	var font: Font = _font_bold if _font_bold else _font
 	var center := rect.position + rect.size * 0.5
-	var size_big: int = 50 if is_center else 22
-	var size_mid: int = 34 if is_center else 16
+	var size_big: int = 60 if is_center else 22
+	var size_mid: int = 32 if is_center else 16
+	var scale_factor := 1.0 if is_center else 0.48
+	ctrl.draw_set_transform(center, 0, Vector2.ONE * scale_factor)
+	var ink := Color(Readout.Brand.INK, alpha)
+	var gold := Color(Readout.Brand.GOLD, alpha)
+	var ivory := Color(Color.WHITE, alpha)
+	var red := _fade("#b4232c", alpha)
+	var stem := _fade("#1d6b45", alpha)
 	match symbol:
 		0:
-			var col := Color("#ffd84d")
-			col.a = alpha
-			ctrl.draw_string(font, Vector2(rect.position.x, rect.position.y + rect.size.y * 0.74), "7",
-				HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, size_big, col)
-			ctrl.draw_string(font, Vector2(rect.position.x + 2, rect.position.y + rect.size.y * 0.74 + 2), "7",
-				HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, size_big, Color(0, 0, 0, 0.16 * alpha))
+			var base := Vector2(-48, size_big * 0.37)
+			ctrl.draw_string_outline(font, base + Vector2(0, 3), "7", HORIZONTAL_ALIGNMENT_CENTER, 96, size_big, 7, ink)
+			ctrl.draw_string_outline(font, base, "7", HORIZONTAL_ALIGNMENT_CENTER, 96, size_big, 4, gold)
+			ctrl.draw_string(font, base, "7", HORIZONTAL_ALIGNMENT_CENTER, 96, size_big, red)
 		1:
-			var bar_rect := Rect2(rect.position + Vector2(rect.size.x * 0.16, rect.size.y * 0.25), Vector2(rect.size.x * 0.68, rect.size.y * 0.46))
-			ctrl.draw_rect(bar_rect, Color(0.03, 0.03, 0.04, 0.88 * alpha), true)
-			ctrl.draw_rect(bar_rect, _fade("#d8dbe8", 0.76 * alpha), false, 1.5)
-			ctrl.draw_string(font, Vector2(bar_rect.position.x, bar_rect.position.y + bar_rect.size.y * 0.70), "BAR",
-				HORIZONTAL_ALIGNMENT_CENTER, bar_rect.size.x, size_mid, _fade("#d8dbe8", alpha))
+			ctrl.draw_rect(Rect2(-62, -23, 124, 46), ink)
+			ctrl.draw_rect(Rect2(-59, -20, 118, 40), gold, false, 2)
+			ctrl.draw_string(font, Vector2(-58, 12), "BAR", HORIZONTAL_ALIGNMENT_CENTER, 116, size_mid, ivory)
 		2:
-			var red := Color("#e85d5d")
-			red.a = alpha
-			var green := Color("#75d97a")
-			green.a = alpha
-			var fruit_r: float = 15.0 if is_center else 6.0
-			ctrl.draw_line(center + Vector2(-7, -9), center + Vector2(4, -26 if is_center else -13), green, 2.0)
-			ctrl.draw_line(center + Vector2(7, -9), center + Vector2(4, -26 if is_center else -13), green, 2.0)
-			ctrl.draw_circle(center + Vector2(-10, 6), fruit_r, red)
-			ctrl.draw_circle(center + Vector2(10, 6), fruit_r, red)
-			ctrl.draw_circle(center + Vector2(-14, 0), 4.0 if is_center else 1.8, Color(1, 1, 1, 0.22 * alpha))
+			var twig := Vector2(4, -24)
+			for side in [-1, 1]:
+				var p := Vector2(side * 17, 10 - side * 3)
+				ctrl.draw_line(twig, p, stem, 3.5, true)
+				ctrl.draw_circle(p, 17.0, red.darkened(0.48), true, -1, true)
+				ctrl.draw_circle(p - Vector2(0, 1), 14.5, red, true, -1, true)
+				ctrl.draw_circle(p - Vector2(3, 4), 10, red.lightened(0.18), true, -1, true)
+				ctrl.draw_arc(p, 10, 3.55, 4.5, 12, ivory, 3.5, true)
+			ctrl.draw_colored_polygon(PackedVector2Array([twig, Vector2(18, -29), Vector2(33, -21), Vector2(17, -16)]), stem)
 		3:
-			var gold := Color("#f0b429")
-			gold.a = alpha
-			var dark := Color("#72520d")
-			dark.a = alpha
-			var bell_pts := PackedVector2Array([
-				center + Vector2(-24, 16),
-				center + Vector2(24, 16),
-				center + Vector2(17, -11),
-				center + Vector2(8, -24),
-				center + Vector2(-8, -24),
-				center + Vector2(-17, -11),
-			])
-			if not is_center:
-				bell_pts = PackedVector2Array([
-					center + Vector2(-10, 7),
-					center + Vector2(10, 7),
-					center + Vector2(7, -5),
-					center + Vector2(3, -10),
-					center + Vector2(-3, -10),
-					center + Vector2(-7, -5),
-				])
-			ctrl.draw_polygon(bell_pts, PackedColorArray([gold]))
-			ctrl.draw_circle(center + Vector2(0, 18 if is_center else 8), 5.0 if is_center else 2.2, dark)
-			ctrl.draw_line(center + Vector2(-16, 15), center + Vector2(16, 15), _fade("#fff0a8", 0.38 * alpha), 1.0)
+			ctrl.draw_circle(Vector2(0, 21), 7, gold.darkened(0.48), true, -1, true)
+			ctrl.draw_arc(Vector2(0, -20), 7, PI, TAU, 18, gold.darkened(0.5), 4, true)
+			var bell := PackedVector2Array([Vector2(-29, 19), Vector2(-20, 8), Vector2(-17, -10), Vector2(-11, -18),
+				Vector2(0, -21), Vector2(11, -18), Vector2(17, -10), Vector2(20, 8), Vector2(29, 19), Vector2(-29, 19)])
+			ctrl.draw_colored_polygon(bell, gold)
+			ctrl.draw_polyline(bell, gold.darkened(0.68), 3.5, true)
+			ctrl.draw_polyline(PackedVector2Array([Vector2(-12, 4), Vector2(-10, -9), Vector2(-5, -13)]), ivory, 4, true)
+			ctrl.draw_line(Vector2(-20, 11), Vector2(20, 11), gold.darkened(0.35), 3, true)
 		_:
-			var lemon := Color("#d8e853")
-			lemon.a = alpha
-			var lemon_dark := Color("#6b7d1f")
-			lemon_dark.a = alpha
-			var w: float = 82.0 if is_center else 30.0
-			var h: float = 34.0 if is_center else 14.0
-			var body := Rect2(center - Vector2(w * 0.5, h * 0.5), Vector2(w, h))
-			ctrl.draw_rect(body, lemon, true)
-			ctrl.draw_circle(body.position + Vector2(0, h * 0.5), h * 0.5, lemon)
-			ctrl.draw_circle(body.position + Vector2(w, h * 0.5), h * 0.5, lemon)
-			ctrl.draw_rect(body, Color(1, 1, 1, 0.18 * alpha), false, 1.0)
-			ctrl.draw_line(center + Vector2(-w * 0.34, -h * 0.10), center + Vector2(w * 0.34, -h * 0.10), lemon_dark, 1.3)
-			ctrl.draw_line(center + Vector2(-w * 0.25, h * 0.13), center + Vector2(w * 0.25, h * 0.13), Color(1, 1, 1, 0.24 * alpha), 1.0)
-			ctrl.draw_string(font, Vector2(body.position.x, body.position.y + h * 0.68), "LEMON",
-				HORIZONTAL_ALIGNMENT_CENTER, body.size.x, 12 if is_center else 6, lemon_dark)
+			var lemon := PackedVector2Array()
+			for i in 49:
+				var angle := i * TAU / 48.0
+				var x := cos(angle)
+				lemon.append(Vector2(34 * x + 6 * pow(x, 13), sin(angle) * 21 - 5 * x))
+			ctrl.draw_colored_polygon(lemon, _fade("#ffd84d", alpha))
+			ctrl.draw_polyline(lemon, gold.darkened(0.60), 3.5, true)
+			ctrl.draw_arc(Vector2(-9, 7), 19, PI + 0.31, PI + 1.58, 20, ivory, 4.0, true)
+			ctrl.draw_colored_polygon(PackedVector2Array([Vector2(22, -13), Vector2(28, -26), Vector2(48, -27), Vector2(38, -17)]), stem)
+	ctrl.draw_set_transform(Vector2.ZERO)
+
 
 func _draw_cabinet_overlay(ctrl: Control) -> void:
 	var sz := ctrl.size
@@ -755,7 +756,7 @@ func _build_ui() -> void:
 		bg_img.set_anchors_preset(Control.PRESET_FULL_RECT)
 		bg_img.texture = load(_BG_PATH) as Texture2D
 		bg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		bg_img.stretch_mode = TextureRect.STRETCH_SCALE
+		FloorLights.light_floor(self, bg_img, Color(UIStyle.C_ACCENT_RED))
 		bg_img.modulate = Color(1, 1, 1, 0.35)
 		bg_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(bg_img)
@@ -812,7 +813,7 @@ func _build_ui() -> void:
 	cabinet.add_child(margin)
 
 	var inner := VBoxContainer.new()
-	inner.add_theme_constant_override("separation", 7)
+	inner.add_theme_constant_override("separation", 3)
 	margin.add_child(inner)
 
 	_cabinet_overlay = Control.new()
@@ -862,7 +863,7 @@ func _build_ui() -> void:
 	var subtitle_lbl := Label.new()
 	subtitle_lbl.text = "JEONGSEON SLOT MACHINE"
 	subtitle_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	subtitle_lbl.add_theme_font_size_override("font_size", 9)
+	subtitle_lbl.add_theme_font_size_override("font_size", 14)
 	subtitle_lbl.add_theme_color_override("font_color", Color("#d58a45"))
 	_f(subtitle_lbl)
 	marquee_vb.add_child(subtitle_lbl)
@@ -875,19 +876,16 @@ func _build_ui() -> void:
 	meter_sty.set_corner_radius_all(10)
 	meter_sty.content_margin_left = 12
 	meter_sty.content_margin_right = 12
-	meter_sty.content_margin_top = 5
-	meter_sty.content_margin_bottom = 5
+	meter_sty.content_margin_top = 2
+	meter_sty.content_margin_bottom = 2
 	meter_panel.add_theme_stylebox_override("panel", meter_sty)
 	inner.add_child(meter_panel)
 	var meter_row := HBoxContainer.new()
 	meter_row.add_theme_constant_override("separation", 10)
 	meter_panel.add_child(meter_row)
-	_credit_meter_lbl = _make_meter_label("CREDIT", "0")
-	_bet_meter_lbl = _make_meter_label("BET", "0")
-	_win_meter_lbl = _make_meter_label("WIN", "0")
-	meter_row.add_child(_credit_meter_lbl)
-	meter_row.add_child(_bet_meter_lbl)
-	meter_row.add_child(_win_meter_lbl)
+	_credit_meter_lbl = _make_meter_label(meter_row, "CREDIT", Readout.Brand.PAPER)
+	_bet_meter_lbl = _make_meter_label(meter_row, "BET", Readout.Brand.GOLD)
+	_win_meter_lbl = _make_meter_label(meter_row, "WIN", Readout.GAIN)
 
 	# ── 헤더 ──────────────────────────────────────────────────
 	var header := HBoxContainer.new()
@@ -1040,8 +1038,8 @@ func _build_ui() -> void:
 	_win_line_lbl.fit_content     = true
 	_win_line_lbl.scroll_active   = false
 	_win_line_lbl.custom_minimum_size = Vector2(320, 30)
-	_win_line_lbl.add_theme_font_size_override("normal_font_size", 14)
-	_win_line_lbl.add_theme_color_override("default_color", Color("#5a5a7a"))
+	_win_line_lbl.add_theme_font_size_override("normal_font_size", 17)
+	_win_line_lbl.add_theme_color_override("default_color", Readout.MUTED)
 	_f(_win_line_lbl, true)
 	# 중앙 정렬 wrapper
 	var wl_center := CenterContainer.new()
@@ -1063,14 +1061,14 @@ func _build_ui() -> void:
 	inner.add_child(control_deck)
 
 	var deck_inner := VBoxContainer.new()
-	deck_inner.add_theme_constant_override("separation", 6)
+	deck_inner.add_theme_constant_override("separation", 3)
 	control_deck.add_child(deck_inner)
 
 	# ── 베팅 단위 선택 ─────────────────────────────────────────
 	var stake_header := Label.new()
 	stake_header.text = _tr("베팅 금액", "Stake")
-	stake_header.add_theme_font_size_override("font_size", 10)
-	stake_header.add_theme_color_override("font_color", Color("#6a7a8a"))
+	stake_header.add_theme_font_size_override("font_size", 15)
+	stake_header.add_theme_color_override("font_color", Readout.MUTED)
 	_f(stake_header)
 	deck_inner.add_child(stake_header)
 
@@ -1101,7 +1099,7 @@ func _build_ui() -> void:
 	var max_bet_btn := _make_btn("MAX BET", func(): _on_stake_select(STAKE_OPTIONS[-1]), "#2a1a00", "#f39c12")
 	max_bet_btn.custom_minimum_size = Vector2(0, 38)
 	max_bet_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	max_bet_btn.add_theme_font_size_override("font_size", 12)
+	max_bet_btn.add_theme_font_size_override("font_size", 15)
 	_f(max_bet_btn, true)
 	physical_row.add_child(max_bet_btn)
 
@@ -1111,7 +1109,7 @@ func _build_ui() -> void:
 	, "#182638", "#3c8fd9")
 	bet_one_btn.custom_minimum_size = Vector2(0, 38)
 	bet_one_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bet_one_btn.add_theme_font_size_override("font_size", 12)
+	bet_one_btn.add_theme_font_size_override("font_size", 15)
 	physical_row.add_child(bet_one_btn)
 
 	_spin_btn = _make_btn("SPIN", _start_spin, "#0d2a15", "#2ecc71")
@@ -1150,7 +1148,7 @@ func _build_ui() -> void:
 	_pad_hint_lbl.scroll_active = false
 	_pad_hint_lbl.visible = false
 	_pad_hint_lbl.custom_minimum_size = Vector2(0, 18)
-	_pad_hint_lbl.add_theme_font_size_override("normal_font_size", 11)
+	_pad_hint_lbl.add_theme_font_size_override("normal_font_size", 16)
 	_pad_hint_lbl.add_theme_color_override("default_color", Color("#aeb6ca"))
 	_f(_pad_hint_lbl, true)
 	deck_inner.add_child(_pad_hint_lbl)
@@ -1160,8 +1158,8 @@ func _build_ui() -> void:
 	# ── 히스토리 (최근 5판) ────────────────────────────────────
 	var hist_header := Label.new()
 	hist_header.text = _tr("최근 결과", "Recent Results")
-	hist_header.add_theme_font_size_override("font_size", 9)
-	hist_header.add_theme_color_override("font_color", Color("#4a5a6a"))
+	hist_header.add_theme_font_size_override("font_size", 15)
+	hist_header.add_theme_color_override("font_color", Readout.MUTED)
 	_f(hist_header)
 	deck_inner.add_child(hist_header)
 
@@ -1173,7 +1171,7 @@ func _build_ui() -> void:
 
 	# ── 잔액 표시 ──────────────────────────────────────────────
 	_balance_lbl = Label.new()
-	_balance_lbl.add_theme_font_size_override("font_size", 12)
+	_balance_lbl.add_theme_font_size_override("font_size", 18)
 	_balance_lbl.add_theme_color_override("font_color", Color("#c0cce0"))
 	_balance_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(_balance_lbl, true)
@@ -1193,8 +1191,8 @@ func _build_ui() -> void:
 	var tray_lbl := Label.new()
 	tray_lbl.text = "PAYOUT TRAY"
 	tray_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	tray_lbl.add_theme_font_size_override("font_size", 11)
-	tray_lbl.add_theme_color_override("font_color", Color("#596270"))
+	tray_lbl.add_theme_font_size_override("font_size", 15)
+	tray_lbl.add_theme_color_override("font_color", Readout.MUTED)
 	_f(tray_lbl, true)
 	tray.add_child(tray_lbl)
 	_payout_tray_lbl = tray_lbl
@@ -1228,35 +1226,35 @@ func _refresh_session_lbl() -> void:
 		return
 	var net_str: String
 	if _net >= 0:
-		net_str = "+%s" % GameState.format_money(float(_net))
+		net_str = "+%s" % Readout.won(float(_net))
 	else:
-		net_str = GameState.format_money(float(_net))
+		net_str = Readout.won(float(_net))
 	Readout.metrics(_session_lbl, [[Readout.word("spin"), str(_rounds), Readout.COOL],
 		[Readout.word("net"), net_str, Readout.sign_color(_net)]])
 
 func _refresh_balance_lbl() -> void:
 	if not is_instance_valid(_balance_lbl):
 		return
-	_balance_lbl.text = _tr("현재 잔액  %s", "Current balance  %s") % GameState.format_money(GameState.money)
+	_balance_lbl.text = _tr("현재 잔액  %s", "Current balance  %s") % Readout.won(GameState.money)
 	UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(GameState.money))
 
 func _refresh_meters() -> void:
 	if is_instance_valid(_credit_meter_lbl):
-		_credit_meter_lbl.text = "CREDIT\n%s" % GameState.format_money(float(GameState.money))
+		_credit_meter_lbl.text = Readout.won(float(GameState.money))
 	if is_instance_valid(_bet_meter_lbl):
-		_bet_meter_lbl.text = "BET\n%s" % GameState.format_money(float(_active_stake))
+		_bet_meter_lbl.text = Readout.won(_active_stake)
 	if is_instance_valid(_win_meter_lbl):
-		_win_meter_lbl.text = "WIN\n%s" % GameState.format_money(float(_last_win_amount))
+		_win_meter_lbl.text = Readout.won(float(_last_win_amount))
 
 func _refresh_payout_tray_lbl() -> void:
 	if not is_instance_valid(_payout_tray_lbl):
 		return
 	if _last_win_amount > 0:
-		_payout_tray_lbl.text = "PAYOUT TRAY   +%s" % GameState.format_money(float(_last_win_amount))
+		_payout_tray_lbl.text = "PAYOUT TRAY   +%s" % Readout.won(float(_last_win_amount))
 		_payout_tray_lbl.add_theme_color_override("font_color", Color("#f0b429"))
 	else:
 		_payout_tray_lbl.text = "PAYOUT TRAY"
-		_payout_tray_lbl.add_theme_color_override("font_color", Color("#596270"))
+		_payout_tray_lbl.add_theme_color_override("font_color", Readout.MUTED)
 
 func _refresh_stake_btns() -> void:
 	if _stake_btns.size() != STAKE_OPTIONS.size():
@@ -1271,7 +1269,7 @@ func _refresh_stake_btns() -> void:
 		var sty := StyleBoxFlat.new()
 		sty.bg_color     = Color("#1a2a3a") if is_sel else Color("#0e0e1a")
 		sty.border_color = Color("#c9a227") if is_sel else Color("#2a2a3a")
-		sty.set_border_width_all(1)
+		sty.set_border_width_all(3 if is_sel else 1)
 		sty.set_corner_radius_all(6)
 		sty.content_margin_left   = 8
 		sty.content_margin_right  = 8
@@ -1283,9 +1281,11 @@ func _refresh_stake_btns() -> void:
 		btn.add_theme_stylebox_override("hover",   hov)
 		btn.add_theme_stylebox_override("pressed", hov)
 		if is_sel:
-			btn.add_theme_color_override("font_color", COLOR_GOLD)
+			btn.add_theme_color_override("font_color", Readout.Brand.GOLD)
+			btn.text = "✓ " + GameState.format_money_compact(s)
 		else:
 			btn.add_theme_color_override("font_color", Color("#dce4f0"))
+			btn.text = GameState.format_money_compact(s)
 
 func _refresh_pad_hint() -> void:
 	if not is_instance_valid(_pad_hint_lbl):
@@ -1323,8 +1323,8 @@ func _refresh_history() -> void:
 	if _last_results.is_empty():
 		var empty_lbl := Label.new()
 		empty_lbl.text = "—"
-		empty_lbl.add_theme_font_size_override("font_size", 12)
-		empty_lbl.add_theme_color_override("font_color", Color("#2a2a3a"))
+		empty_lbl.add_theme_font_size_override("font_size", 15)
+		empty_lbl.add_theme_color_override("font_color", Readout.MUTED)
 		_f(empty_lbl)
 		_history_row.add_child(empty_lbl)
 		return
@@ -1353,7 +1353,7 @@ func _refresh_history() -> void:
 		else:
 			chip_lbl.text = _tr("▼ 꽝", "▼ Miss")
 			chip_lbl.add_theme_color_override("font_color", Color("#e85d5d"))
-		chip_lbl.add_theme_font_size_override("font_size", 11)
+		chip_lbl.add_theme_font_size_override("font_size", 15)
 		_f(chip_lbl)
 		chip.add_child(chip_lbl)
 		_history_row.add_child(chip)
@@ -1376,18 +1376,18 @@ func _apply_chip_icon(btn: Button, stake: int, max_width: int) -> void:
 	btn.add_theme_constant_override("h_separation", 5)
 	btn.add_theme_constant_override("icon_max_width", max_width)
 
-func _make_meter_label(title: String, value: String) -> Label:
-	var lbl := Label.new()
-	lbl.text = "%s\n%s" % [title, value]
-	lbl.custom_minimum_size = Vector2(0, 34)
-	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 11)
-	lbl.add_theme_color_override("font_color", Color("#7cff9a"))
-	if _font_bold:
-		lbl.add_theme_font_override("font", _font_bold)
-	return lbl
+func _make_meter_label(parent: HBoxContainer, title: String, ink: Color) -> Label:
+	var cell := VBoxContainer.new()
+	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UIStyle.override_constant(cell, "separation", 0)
+	parent.add_child(cell)
+	var caption := UIStyle.make_label(title, 15, Readout.MUTED.to_html())
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cell.add_child(caption)
+	var amount := UIStyle.make_label("0", 22, ink.to_html(), true)
+	amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cell.add_child(amount)
+	return amount
 
 func _add_paytable_cell(parent: Control, symbol: String, payout: String, color_hex: String) -> void:
 	var cell := PanelContainer.new()
@@ -1409,7 +1409,7 @@ func _add_paytable_cell(parent: Control, symbol: String, payout: String, color_h
 	lbl.text = "%s\n%s" % [symbol, payout]
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 9)
+	lbl.add_theme_font_size_override("font_size", 16)
 	lbl.add_theme_color_override("font_color", Color(color_hex))
 	_f(lbl, true)
 	cell.add_child(lbl)
@@ -1443,7 +1443,7 @@ func _make_btn(lbl: String, cb: Callable, bg: String, border: String) -> Button:
 	btn.add_theme_stylebox_override("focus",    foc)
 	btn.add_theme_color_override("font_color", Color("#dce4f0"))
 	btn.add_theme_color_override("font_disabled_color", Color("#3a3a48"))
-	btn.add_theme_font_size_override("font_size", 12)
+	btn.add_theme_font_size_override("font_size", 17)
 	if _font:
 		btn.add_theme_font_override("font", _font)
 	btn.pressed.connect(cb)

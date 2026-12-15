@@ -155,11 +155,17 @@ static func workload(parent: Container, kind: String, qty: int) -> void:
 
 
 # Inline pairs fit under a choice without adding a second interaction target.
-static func inline_value(bar: Container, caption: String, value: String, ink: Color) -> void:
+## Preserve odd-lot winnings, half-stakes and deferred fees down to one won.
+static func won(amount: float, signed := false) -> String:
+	var value := roundi(amount)
+	return ("+" if signed and value > 0 else "") + Budget.won(value)
+
+
+static func inline_value(bar: Container, caption: String, value: String, ink: Color, px := 18) -> void:
 	var pair := HBoxContainer.new()
 	_box(bar, pair, 8)
 	_label(pair, caption, 16, MUTED)
-	_label(pair, value, 18, ink, true)
+	_label(pair, value, px, ink, true)
 
 
 static func strip(parent: Control, docked := false) -> HBoxContainer:
@@ -184,13 +190,13 @@ static func metrics(bar: HBoxContainer, cells: Array) -> void:
 		if item[0] == "":
 			_label(bar, item[1], 16, item[2], true)
 		else:
-			inline_value(bar, item[0], item[1], item[2])
+			inline_value(bar, item[0], item[1], item[2], int(item[3]) if item.size() > 3 else 18)
 
 
 static func table(bar: HBoxContainer, net: float, details: Array) -> void:
-	var signed: String = ("+" if net >= 0 else "") + GameState.format_money(net)
-	var cells := [[Budget.line("cash"), GameState.format_money(GameState.money), cash_color(GameState.money)],
-		[word("net"), signed, sign_color(net)]]
+	# Keep the two decision amounts prominent without enlarging the round counters.
+	var cells := [[Budget.line("cash"), won(GameState.money), cash_color(GameState.money), 22],
+		[word("net"), won(net, true), sign_color(net), 22]]
 	metrics(bar, cells + details)
 
 

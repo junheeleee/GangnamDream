@@ -1,4 +1,5 @@
 extends Control
+const FloorLights := preload("res://scenes/JeongseonCasino.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## DaiSaiTable — 정선 카지노 다이사이 테이블.
 ## 세 개의 주사위, 빅/스몰·홀짝·싱글·페어·트리플·합계 베팅을 제공한다.
@@ -219,36 +220,42 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _pad_cycle_mode(direction: int) -> bool:
-	if _phase == Phase.ROLLING:
+	if _phase != Phase.IDLE:
 		return true
 	_pad_mode = int(posmod(_pad_mode + direction, 3))
-	AudioManager.play_ui_click()
+	AudioManager.play_ui_click(-14.0)
 	_refresh()
 	_flash_msg(_tr("%s 베팅 모드", "%s betting mode") % _pad_mode_label(), "#f2c45f")
 	return true
 
 func _pad_move(dx: int, dy: int) -> bool:
-	if _phase == Phase.ROLLING:
+	if _phase != Phase.IDLE:
 		return true
-	match _pad_mode:
-		PadBetMode.SIMPLE:
-			if dx != 0:
-				_pad_simple_idx = int(posmod(_pad_simple_idx + dx, PAD_SIMPLE_BETS.size()))
-			elif dy != 0:
-				return _pad_cycle_mode(dy)
-		PadBetMode.FACE:
-			if dx != 0:
-				_pad_face = _wrap_range(_pad_face, 1, 6, dx)
-			elif dy != 0:
-				_pad_face_kind_idx = int(posmod(_pad_face_kind_idx + dy, PAD_FACE_TYPES.size()))
-		PadBetMode.TOTAL:
-			var idx := _pad_total - 4
-			if dx != 0:
-				idx = int(posmod(idx + dx, 14))
-			elif dy != 0:
-				idx = clamp(idx + dy * 7, 0, 13)
-			_pad_total = idx + 4
-	AudioManager.play_ui_click()
+	# The felt has six rows of 5, 6, 6, 6, 7, 7 cells. Keep a
+	# vertical move in the nearest column, including across groups.
+	var row := 0
+	var col := _pad_simple_idx
+	if _pad_mode == PadBetMode.FACE:
+		row = _pad_face_kind_idx + 1
+		col = _pad_face - 1
+	elif _pad_mode == PadBetMode.TOTAL:
+		row = 4 + int((_pad_total - 4) / 7)
+		col = (_pad_total - 4) % 7
+	var widths := [5, 6, 6, 6, 7, 7]
+	var next := clampi(row + dy, 0, widths.size() - 1)
+	var count := int(widths[next])
+	col = posmod(col + dx, count) if dx != 0 else floori((col + 0.5) * count / float(widths[row]))
+	if next == 0:
+		_pad_mode = PadBetMode.SIMPLE
+		_pad_simple_idx = col
+	elif next <= 3:
+		_pad_mode = PadBetMode.FACE
+		_pad_face_kind_idx = next - 1
+		_pad_face = col + 1
+	else:
+		_pad_mode = PadBetMode.TOTAL
+		_pad_total = 4 + (next - 4) * 7 + col
+	AudioManager.play_ui_click(-14.0)
 	_refresh()
 	_flash_msg(_tr("커서: %s", "Cursor: %s") % _pad_current_bet_label(), "#cfd5e5")
 	return true
@@ -300,7 +307,7 @@ func _pad_cycle_stake(direction: int) -> bool:
 	if next_idx == idx:
 		return true
 	_select_stake(int(STAKE_OPTIONS[next_idx]))
-	_flash_msg(_tr("베팅 단위: %s", "Stake: %s") % GameState.format_money(float(_stake)), "#d8dbe8")
+	_flash_msg(_tr("베팅 단위: %s", "Stake: %s") % Readout.won(_stake), "#d8dbe8")
 	return true
 
 func _pad_show_rules() -> bool:
@@ -309,10 +316,6 @@ func _pad_show_rules() -> bool:
 	AudioManager.play_ui_open()
 	TutorialOverlay.force_show("daisai", self)
 	return true
-
-func _wrap_range(value: int, min_value: int, max_value: int, delta: int) -> int:
-	var span := max_value - min_value + 1
-	return min_value + int(posmod(value - min_value + delta, span))
 
 func _pad_current_bet() -> Dictionary:
 	match _pad_mode:
@@ -362,7 +365,7 @@ func _sync_pad_cursor_to_bet(t: int, selected: int) -> void:
 		_pad_total = int(clamp(selected, 4, 17))
 
 func _reset_default_bet(play_sound: bool = true) -> void:
-	if _phase == Phase.ROLLING:
+	if _phase != Phase.IDLE:
 		return
 	_bet_type = DAI_SAI.BET_BIG
 	_selected = -1
@@ -385,7 +388,7 @@ func _select_bet(t: int, selected: int = -1) -> void:
 	_refresh()
 
 func _select_stake(amount: int) -> void:
-	if _phase == Phase.ROLLING:
+	if _phase != Phase.IDLE:
 		return
 	_stake = amount
 	AudioManager.play("casino_coin")
@@ -426,7 +429,7 @@ func _finish_roll() -> void:
 		GameState.modify_hidden_stat("gambling_tendency", 2 if multiplier >= 8.0 else 1)
 		AudioManager.play("chip_collect")
 		AudioManager.play_casino_result(float(net_round), float(_stake), multiplier >= 24.0)
-		_flash_msg(_tr("당첨! %s  +%s", "Win! %s  +%s") % [_dice_label(), GameState.format_money(float(net_round))], "#3de87a")
+		_flash_msg(_tr("당첨! %s  +%s", "Win! %s  +%s") % [_dice_label(), Readout.won(net_round)], "#3de87a")
 		_pulse_dice()
 	else:
 		_losses += 1
@@ -436,6 +439,7 @@ func _finish_roll() -> void:
 		_shake_dice()
 
 	_rounds += 1
+	FloorLights.floor_cue(self, 1.0 if won else 0.25)
 	_net += net_round
 	_history.push_front({
 		"dice": _dice.duplicate(),
@@ -448,7 +452,7 @@ func _finish_roll() -> void:
 
 	GameState.add_log(_tr("다이사이 %s %s (%s)", "Dai Sai %s %s (%s)") % [
 		DAI_SAI.label_for_bet(_bet_type, _selected),
-		"+" + GameState.format_money(float(net_round)) if net_round > 0 else "-" + GameState.format_money(float(abs(net_round))),
+		"+" + Readout.won(net_round) if net_round > 0 else "-" + Readout.won(float(abs(net_round))),
 		_dice_label()
 	], "money")
 	MetaProgression.record_minigame_play("daisai")
@@ -466,9 +470,7 @@ func _build_ui() -> void:
 	var bg_img := TextureRect.new()
 	bg_img.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg_img.texture = CASINO_BG_TEX
-	var floor_material := ShaderMaterial.new()
-	floor_material.shader = preload("res://assets/shaders/casino_floor.gdshader")
-	bg_img.material = floor_material
+	FloorLights.light_floor(self, bg_img, Color(UIStyle.C_ACCENT_PURPLE))
 	bg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg_img.modulate = Color(0.95, 0.90, 0.85, 1.0)
@@ -561,7 +563,7 @@ func _build_ui() -> void:
 	dice_v.add_theme_constant_override("separation", 6)
 	var dice_margin := MarginContainer.new()
 	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
-		dice_margin.add_theme_constant_override(side, 12)
+		dice_margin.add_theme_constant_override(side, 6)
 	dice_margin.add_child(dice_v)
 	dice_panel.add_child(dice_margin)
 
@@ -580,10 +582,10 @@ func _build_ui() -> void:
 	stage_row.add_child(info_panel)
 
 	var info_v := VBoxContainer.new()
-	info_v.add_theme_constant_override("separation", 7)
+	info_v.add_theme_constant_override("separation", 4)
 	var info_margin := MarginContainer.new()
 	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
-		info_margin.add_theme_constant_override(side, 12)
+		info_margin.add_theme_constant_override(side, 6)
 	info_margin.add_child(info_v)
 	info_panel.add_child(info_margin)
 
@@ -603,10 +605,10 @@ func _build_ui() -> void:
 	selection.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	selection.add_theme_constant_override("separation", 0)
 	summary.add_child(selection)
-	selection.add_child(_summary_label("SELECTED BET", 10, Color("#aebbb5")))
+	selection.add_child(_summary_label(Readout.word("pick"), 16, Readout.MUTED))
 	_call_bet = _summary_label("", 19, Color("#f2c45f"), true)
 	selection.add_child(_call_bet)
-	_call_payout = _summary_label("", 13, Color("#bdc9c3"))
+	_call_payout = _summary_label("", 15, Readout.Brand.PAPER)
 	summary.add_child(_call_payout)
 	_call_chip = Control.new()
 	_call_chip.custom_minimum_size.x = 40
@@ -619,7 +621,7 @@ func _build_ui() -> void:
 	_msg_lbl = Label.new()
 	_msg_lbl.text = _tr("BIG, SMALL 또는 원하는 조합에 베팅하세요.", "Choose BIG, SMALL, or any dice combination.")
 	_msg_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_msg_lbl.add_theme_font_size_override("font_size", 15)
+	_msg_lbl.add_theme_font_size_override("font_size", 18)
 	_msg_lbl.add_theme_color_override("font_color", Color("#d8dbe8"))
 	_msg_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_f(_msg_lbl, true)
@@ -627,7 +629,7 @@ func _build_ui() -> void:
 
 	_balance_lbl = Label.new()
 	_balance_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_balance_lbl.add_theme_font_size_override("font_size", 13)
+	_balance_lbl.add_theme_font_size_override("font_size", 18)
 	_balance_lbl.add_theme_color_override("font_color", Color("#8fe3a2"))
 	_f(_balance_lbl)
 	info_v.add_child(_balance_lbl)
@@ -638,10 +640,10 @@ func _build_ui() -> void:
 	_pad_hint_lbl.fit_content = true
 	_pad_hint_lbl.visible = false
 	_pad_hint_lbl.custom_minimum_size = Vector2(0, 18)
-	_pad_hint_lbl.add_theme_font_size_override("normal_font_size", 11)
+	_pad_hint_lbl.add_theme_font_size_override("normal_font_size", 16)
 	_pad_hint_lbl.add_theme_color_override("default_color", Color("#aeb6ca"))
 	_f(_pad_hint_lbl, true)
-	info_v.add_child(_pad_hint_lbl)
+	table.add_child(_pad_hint_lbl)
 
 	_history_box = HBoxContainer.new()
 	_history_box.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -702,7 +704,7 @@ func _add_stake_and_action_rows(table: VBoxContainer) -> void:
 	stake_label.text = _tr("베팅 단위", "Stake")
 	stake_label.custom_minimum_size = Vector2(96, 42)
 	stake_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	stake_label.add_theme_font_size_override("font_size", 13)
+	stake_label.add_theme_font_size_override("font_size", 15)
 	stake_label.add_theme_color_override("font_color", Color("#aeb6ca"))
 	_f(stake_label, true)
 	stake_row.add_child(stake_label)
@@ -719,7 +721,7 @@ func _add_stake_and_action_rows(table: VBoxContainer) -> void:
 	table.add_child(action_row)
 	_roll_btn = _make_button("ROLL", "#142a1c", "#4be37d", 220, 54)
 	_roll_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_roll_btn.add_theme_font_size_override("font_size", 20)
+	_roll_btn.add_theme_font_size_override("font_size", 17)
 	_roll_btn.pressed.connect(_do_roll)
 	action_row.add_child(_roll_btn)
 
@@ -734,13 +736,21 @@ func _add_stake_and_action_rows(table: VBoxContainer) -> void:
 	action_row.add_child(close_btn)
 
 func _bet_btn(text: String, t: int, selected: int, bg_hex: String, accent_hex: String, w: int, h: int) -> Button:
-	var btn := _make_button(text, bg_hex, accent_hex, w, h)
+	# Set the play on the left and align odds on the right across the felt.
+	var caption := text.get_slice("\n", 0)
+	var btn := _make_button(caption, bg_hex, accent_hex, w, h)
+	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	var odds := UIStyle.make_label(text.get_slice("\n", 1), 16, Readout.MUTED.to_html(), false, HORIZONTAL_ALIGNMENT_RIGHT)
+	odds.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	odds.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	odds.offset_right = -10
+	odds.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	btn.add_child(odds)
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn.add_theme_font_size_override("font_size", 12)
-	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	btn.add_theme_font_size_override("font_size", 18)
 	btn.pressed.connect(func(): _select_bet(t, selected))
 	_bet_btns.append({
-		"btn": btn,
+		"btn": btn, "label": caption, "odds": odds,
 		"type": t,
 		"selected": selected,
 		"bg": bg_hex,
@@ -752,10 +762,11 @@ func _make_chip_button(amount: int) -> Button:
 	var btn := Button.new()
 	btn.custom_minimum_size = Vector2(150, 42)
 	btn.focus_mode = Control.FOCUS_NONE
-	btn.text = "%s" % GameState.format_money(float(amount))
+	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn.text = GameState.format_money_compact(amount)
 	btn.icon = CHIP_TEX_BY_STAKE.get(amount, null)
 	btn.expand_icon = true
-	btn.add_theme_font_size_override("font_size", 13)
+	btn.add_theme_font_size_override("font_size", 16)
 	_f(btn, true)
 	return btn
 
@@ -764,7 +775,7 @@ func _make_button(text: String, bg_hex: String, accent_hex: String, w: int, h: i
 	btn.text = text
 	btn.custom_minimum_size = Vector2(w, h)
 	btn.focus_mode = Control.FOCUS_NONE
-	btn.add_theme_font_size_override("font_size", 13)
+	btn.add_theme_font_size_override("font_size", 16)
 	_apply_button_style(btn, bg_hex, accent_hex, false)
 	btn.add_theme_color_override("font_color", Color("#eef2ff"))
 	btn.add_theme_color_override("font_hover_color", Color.WHITE)
@@ -775,15 +786,23 @@ func _apply_button_style(btn: Button, bg_hex: String, accent_hex: String, select
 	var base := Color.html(bg_hex)
 	var accent := Color.html(accent_hex)
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = base.lightened(0.16) if selected else base.lerp(Color("#202029"), 0.32)
+	sb.bg_color = base.lerp(accent, 0.22) if selected else base.lerp(Color("#202029"), 0.32)
 	if pad_cursor:
 		sb.bg_color = sb.bg_color.lightened(0.08)
-		sb.border_color = Color("#f2c45f")
+		sb.border_color = Readout.Brand.PAPER
 		sb.set_border_width_all(3)
 	else:
-		sb.border_color = accent if selected else accent.lerp(Color("#45444a"), 0.78)
+		sb.border_color = Readout.Brand.GOLD if selected else accent.lerp(Color("#45444a"), 0.78)
 		sb.set_border_width_all(2 if selected else 1)
+	if btn.alignment == HORIZONTAL_ALIGNMENT_LEFT:
+		sb.content_margin_left = 10
+		if selected:
+			sb.bg_color = Readout.Brand.GOLD
+		if pad_cursor:
+			sb.border_color = Color.WHITE
 	sb.set_corner_radius_all(7)
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
 	var hover := sb.duplicate()
 	hover.bg_color = sb.bg_color.lightened(0.12)
 	var pressed := sb.duplicate()
@@ -815,16 +834,16 @@ func _refresh() -> void:
 		Readout.table(_hud_lbl, _net, [[Readout.word("round"), str(_rounds), Readout.Brand.PAPER],
 			["W", str(_wins), Readout.GAIN], ["L", str(_losses), Readout.LOSS]])
 	if _balance_lbl:
-		_balance_lbl.text = _tr("현재 현금 %s", "Current cash %s") % GameState.format_money(float(GameState.money))
+		_balance_lbl.text = _tr("현재 현금 %s", "Current cash %s") % Readout.won(float(GameState.money))
 		UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(GameState.money))
 	if _bet_info_lbl:
 		Readout.metrics(_bet_info_lbl, [[Readout.word("pick"), DAI_SAI.label_for_bet(_bet_type, _selected), Readout.Brand.PAPER],
-			[Readout.word("stake"), GameState.format_money(float(_stake)), Readout.Brand.GOLD],
-			[Readout.word("result"), _dice_label(), Readout.COOL]])
+			[Readout.word("stake"), Readout.won(_stake), Readout.Brand.GOLD],
+			[Readout.word("result"), _dice_label() if _phase != Phase.ROLLING and _rounds > 0 else "—", Readout.COOL]])
 	if _roll_btn:
 		_roll_btn.disabled = _phase != Phase.IDLE
 		_roll_btn.text = "ROLLING..." if _phase == Phase.ROLLING else _tr("[%s] %s 걸고 굴림", "[%s] Wager %s and roll") % [
-			DAI_SAI.label_for_bet(_bet_type, _selected), GameState.format_money(_stake)]
+			DAI_SAI.label_for_bet(_bet_type, _selected), Readout.won(_stake)]
 	_update_bet_buttons()
 	_update_stake_buttons()
 	_refresh_pad_hint()
@@ -834,7 +853,7 @@ func _refresh() -> void:
 	if is_instance_valid(_call_ctrl):
 		_call_bet.text = DAI_SAI.label_for_bet(_bet_type, _selected)
 		_call_payout.text = _payout_text()
-		_call_amount.text = GameState.format_money(float(_stake))
+		_call_amount.text = Readout.won(_stake)
 		_call_chip.queue_redraw()
 
 func _draw_call_panel() -> void:
@@ -907,14 +926,20 @@ func _draw_daisai_chip(ctrl: Control, center: Vector2, stake: int, size: float) 
 
 func _update_bet_buttons() -> void:
 	var cursor := _pad_current_bet()
-	var show_cursor := _should_show_pad_cursor()
+	var show_cursor := _phase == Phase.IDLE and _should_show_pad_cursor()
 	for entry in _bet_btns:
 		var btn := entry["btn"] as Button
 		var selected := int(entry["type"]) == _bet_type and int(entry["selected"]) == _selected
+		btn.text = ("✓ " if selected else "") + str(entry["label"])
 		var pad_cursor := show_cursor \
 				and int(entry["type"]) == int(cursor.get("type", -999)) \
 				and int(entry["selected"]) == int(cursor.get("selected", -999))
 		_apply_button_style(btn, str(entry["bg"]), str(entry["accent"]), selected, pad_cursor)
+		var ink := Readout.Brand.INK if selected else Color.WHITE
+		UIStyle.override_color(btn, "font_color", ink)
+		UIStyle.override_color(btn, "font_hover_color", ink)
+		UIStyle.override_color(btn, "font_pressed_color", ink)
+		UIStyle.override_color(entry["odds"], "font_color", ink if selected else Readout.MUTED)
 
 func _update_stake_buttons() -> void:
 	for entry in _stake_btns:
@@ -928,6 +953,9 @@ func _refresh_pad_hint() -> void:
 	var show_hint := _should_show_pad_cursor()
 	_pad_hint_lbl.visible = show_hint
 	if not show_hint:
+		return
+	if _phase != Phase.IDLE:
+		_pad_hint_lbl.text = ("[%s] " % ControllerHints.south() + _tr("다음 라운드", "Next Round")) if _phase == Phase.RESULT else _tr("주사위가 굴러갑니다...", "Dice rolling...")
 		return
 	_pad_hint_lbl.text = _tr(
 		"[b]%s[/b] · %s  [%s/%s] 모드  [%s] 선택/굴림  [%s/%s] 칩 −/+  [%s] 칩 +  [%s] 규칙  [%s] 뒤로",
@@ -948,7 +976,7 @@ func _refresh_pad_hint() -> void:
 		var bet := _pad_current_bet()
 		if _bet_type == int(bet.type) and _selected == int(bet.selected):
 			_pad_hint_lbl.text = _tr("[%s] %s 걸고 굴림", "[%s] Wager %s and roll") % [
-				ControllerHints.south(), GameState.format_money(_stake)] + "  ·  " + _pad_hint_lbl.text
+				ControllerHints.south(), Readout.won(_stake)] + "  ·  " + _pad_hint_lbl.text
 
 
 func _refresh_history() -> void:
@@ -959,7 +987,7 @@ func _refresh_history() -> void:
 	if _history.is_empty():
 		var empty := Label.new()
 		empty.text = _tr("최근 결과 없음", "No recent results")
-		empty.add_theme_font_size_override("font_size", 11)
+		empty.add_theme_font_size_override("font_size", 15)
 		empty.add_theme_color_override("font_color", Color("#6f7788"))
 		_f(empty)
 		_history_box.add_child(empty)
@@ -971,7 +999,7 @@ func _refresh_history() -> void:
 		lbl.custom_minimum_size = Vector2(70, 28)
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		lbl.add_theme_font_size_override("font_size", 12)
+		lbl.add_theme_font_size_override("font_size", 15)
 		lbl.add_theme_color_override("font_color", Color("#3de87a") if bool(item.get("win", false)) else Color("#e85d5d"))
 		lbl.add_theme_stylebox_override("normal", _panel_style(Color("#0d1118"), Color("#2b3448"), 1, 5))
 		_f(lbl, true)
@@ -987,7 +1015,7 @@ func _draw_dice() -> void:
 	var start_x := (_dice_ctrl.size.x - layout_w) * 0.5
 	var cup_center := Vector2(start_x + 50.0, _dice_ctrl.size.y * 0.5 + 4.0)
 	var x := start_x + 112.0
-	var y := (_dice_ctrl.size.y - dice_size) * 0.5
+	var y := (_dice_ctrl.size.y - dice_size) * 0.5 - 2
 	var tray_rect := Rect2(Vector2(start_x - 20.0, y - 20.0), Vector2(layout_w + 44.0, dice_size + 40.0))
 	_dice_ctrl.draw_rect(Rect2(tray_rect.position + Vector2(0.0, 7.0), tray_rect.size), Color(0, 0, 0, 0.35), true)
 	_dice_ctrl.draw_rect(tray_rect, Color("#07110f"), true)
@@ -1009,7 +1037,13 @@ func _draw_dice() -> void:
 		_draw_roll_motion(Vector2(x + total_w * 0.5, y + dice_size * 0.5), total_w)
 
 	for i in range(3):
-		_draw_single_die(Vector2(x + float(i) * (dice_size + gap), y), dice_size, int(_dice[i]))
+		var pivot := Vector2(x + i * (dice_size + gap), y) + Vector2.ONE * dice_size * 0.5
+		var phase := _roll_elapsed * (15.0 + i) + i * 2.0
+		var roll := (1.0 - clampf(_roll_elapsed / ROLL_DURATION, 0, 1)) if animate_roll else 0.0
+		pivot.y -= 10.0 * absf(sin(phase)) * roll
+		_dice_ctrl.draw_set_transform(pivot, 0.24 * sin(phase) * roll)
+		_draw_single_die(-Vector2.ONE * dice_size * 0.5, dice_size, int(_dice[i]))
+	_dice_ctrl.draw_set_transform(Vector2.ZERO)
 
 func _draw_dice_cup(center: Vector2, rolling: bool) -> void:
 	var wobble := sin(_roll_elapsed * 46.0) if rolling else 0.0
@@ -1049,12 +1083,17 @@ func _draw_roll_motion(center: Vector2, width: float) -> void:
 
 func _draw_single_die(pos: Vector2, size: float, value: int) -> void:
 	var rect := Rect2(pos, Vector2(size, size))
-	_dice_ctrl.draw_rect(Rect2(pos + Vector2(4.0, 5.0), Vector2(size, size)), Color(0, 0, 0, 0.30), true)
-	_dice_ctrl.draw_rect(rect, Color("#f2f4f8"), true)
-	_dice_ctrl.draw_rect(Rect2(pos + Vector2(5.0, 5.0), Vector2(size - 10.0, size - 10.0)), Color("#ffffff"), false, 1.0)
-	_dice_ctrl.draw_rect(rect, Color("#9aa3b7"), false, 3.0)
-	var pip_color := Color("#101722")
-	var r := size * 0.055
+	var bevel := UIStyle.panel_style(Readout.Brand.PAPER_HEX, UIStyle.C_TEXT_SECONDARY, 11)
+	bevel.shadow_color = Color(0, 0, 0, 0.46)
+	bevel.shadow_size = 6
+	bevel.shadow_offset = Vector2(2, 5)
+	_dice_ctrl.draw_style_box(bevel, Rect2(pos + Vector2(0, 5), rect.size))
+	bevel.bg_color = Color("#f2f4f8")
+	bevel.border_color = Color.WHITE
+	bevel.shadow_size = 0
+	_dice_ctrl.draw_style_box(bevel, rect)
+	var pip_color := Color(UIStyle.C_ACCENT_RED).darkened(0.20) if value == 1 else Color("#101722")
+	var r := size * (0.115 if value == 1 else 0.073)
 	var p := {
 		"tl": pos + Vector2(size * 0.28, size * 0.28),
 		"tr": pos + Vector2(size * 0.72, size * 0.28),
@@ -1079,7 +1118,9 @@ func _draw_single_die(pos: Vector2, size: float, value: int) -> void:
 		6:
 			keys = ["tl", "tr", "ml", "mr", "bl", "br"]
 	for k in keys:
-		_dice_ctrl.draw_circle(p[k], r, pip_color)
+		_dice_ctrl.draw_circle(p[k] + Vector2(0, 1.5), r + 0.8, Color.WHITE, true, -1, true)
+		_dice_ctrl.draw_circle(p[k], r, pip_color, true, -1, true)
+		_dice_ctrl.draw_arc(p[k], r - 1.0, PI, TAU, 14, Color(0, 0, 0, 0.44), 2.0, true)
 
 func _dice_label() -> String:
 	return _tr("%d-%d-%d / 합계 %d", "%d-%d-%d / Total %d") % [int(_dice[0]), int(_dice[1]), int(_dice[2]), DAI_SAI.total(_dice)]

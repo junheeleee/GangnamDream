@@ -36,11 +36,63 @@ var _active_game: Node
 var _pad_navigation_active: bool = false
 var _pad_game_idx: int = 0
 var _game_cards: Array = []
+var _signs: Array[Control] = []
+var _floor_time := 0.0
+var _floor_cue := 0
+var _quiet_floor := false
+var _last_sign_time := -1.0
+# Low, intermittent off-screen sounds. Never play win/loss cues in the lobby.
+const FLOOR_CUES := ["card_deal", "chip_place", "big_wheel_tick", "casino_coin"]
 var _game_entries: Array = []
 var _pad_hint_lbl: Label
 var _glossary_overlay: Control
 
 # ── 초기화 ─────────────────────────────────────────────────────────
+# This material lives exclusively on the photograph, below every HUD and
+# button. A new instance per room prevents one table lighting another one.
+static func light_floor(room: Control, photo: TextureRect, tint: Color) -> void:
+	var lights := ShaderMaterial.new()
+	lights.shader = preload("res://assets/shaders/casino_floor.gdshader")
+	lights.set_shader_parameter("neon", tint)
+	photo.material = lights
+	photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	room.set_meta("floor_lights", lights)
+	var sync := func():
+		lights.set_shader_parameter("motion", 0.0 if SaveManager.get_setting("reduce_motion", false) else 1.0)
+		lights.set_shader_parameter("bloom", 0.0)
+	room.visibility_changed.connect(sync)
+	sync.call()
+
+
+static func floor_cue(room: Control, strength: float) -> void:
+	if not room.has_meta("floor_lights") or SaveManager.get_setting("reduce_motion", false):
+		return
+	var lights := room.get_meta("floor_lights") as ShaderMaterial
+	if room.has_meta("floor_fade"):
+		var fade := room.get_meta("floor_fade") as Tween
+		if fade and fade.is_valid():
+			fade.kill()
+	var envelope := room.create_tween()
+	room.set_meta("floor_fade", envelope)
+	envelope.tween_property(lights, "shader_parameter/bloom", strength, 0.14).set_trans(Tween.TRANS_SINE)
+	envelope.tween_property(lights, "shader_parameter/bloom", 0.0, 0.68).set_trans(Tween.TRANS_SINE)
+
+
+func _process(delta: float) -> void:
+	if not is_visible_in_tree():
+		return
+	_floor_time += delta
+	if not _quiet_floor and _floor_time - _last_sign_time >= 1.0 / 24.0:
+		_last_sign_time = _floor_time
+		for sign in _signs:
+			sign.queue_redraw()
+	var cue := floori(_floor_time / 4.6)
+	if cue != _floor_cue:
+		_floor_cue = cue
+		floor_cue(self, 0.25)
+		AudioManager.play_varied(FLOOR_CUES[(cue - 1) % FLOOR_CUES.size()], -18.0, 0.91, 1.02)
+
+
 func _ready() -> void:
 	ControllerHints.input_mode_changed.connect(_refresh_pad_cursor.bind(false).unbind(2))
 	_load_fonts()
@@ -72,6 +124,10 @@ func open() -> void:
 		return
 	GameState.flags["jeongseon_first_visit"] = true
 	visible = true
+	_floor_time = 0.0
+	_last_sign_time = -1.0
+	_floor_cue = 0
+	_quiet_floor = bool(SaveManager.get_setting("reduce_motion", false))
 	BGMPlayer.enter_activity_ambience("casino")
 	BGMPlayer.enter_casino_music("floor")
 	_pad_navigation_active = false
@@ -188,15 +244,15 @@ func _close() -> void:
 
 func _refresh_balance() -> void:
 	if _balance_lbl:
-		_balance_lbl.text = _tr("잔액: %s", "Balance: %s") % GameState.format_money(float(GameState.money))
+		_balance_lbl.text = _tr("잔액: %s", "Balance: %s") % Readout.won(float(GameState.money))
 		UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(GameState.money))
 	if _session_lbl:
 		var delta: int = GameState.money - _entry_balance
 		if delta > 0:
-			_session_lbl.text = "+%s" % GameState.format_money(float(delta))
+			_session_lbl.text = "+%s" % Readout.won(float(delta))
 			_session_lbl.add_theme_color_override("font_color", Color("#3de87a"))
 		elif delta < 0:
-			_session_lbl.text = GameState.format_money(float(delta))
+			_session_lbl.text = Readout.won(float(delta))
 			_session_lbl.add_theme_color_override("font_color", Color("#e85d5d"))
 		else:
 			_session_lbl.text = _tr("±0원", "±KRW 0")
@@ -209,6 +265,9 @@ func _refresh_pad_cursor(update_selection := true) -> void:
 		var panel := _game_cards[i] as PanelContainer
 		var entry: Dictionary = _game_entries[i]
 		var selected := show_cursor and i == _pad_game_idx
+		if i < _signs.size():
+			_signs[i].set_meta("active", selected)
+			_signs[i].queue_redraw()
 		_apply_game_card_style(panel, str(entry.get("bg", "#1a1a1a")), str(entry.get("accent", "#f0b429")), selected)
 	if is_instance_valid(_pad_hint_lbl):
 		_pad_hint_lbl.visible = show_cursor
@@ -239,7 +298,7 @@ func _apply_game_card_style(panel: PanelContainer, bg_hex: String, accent_hex: S
 	ps.corner_radius_top_right = 8
 	ps.corner_radius_bottom_left = 8
 	ps.corner_radius_bottom_right = 8
-	ps.shadow_color = Color(0, 0, 0, 0.46 if selected else 0.38)
+	ps.shadow_color = Color(Readout.Brand.GOLD, 0.35) if selected else Color(0, 0, 0, 0.38)
 	ps.shadow_size = 18 if selected else 10
 	ps.shadow_offset = Vector2(0, 6 if selected else 4)
 	panel.add_theme_stylebox_override("panel", ps)
@@ -252,9 +311,7 @@ func _build_ui() -> void:
 	var bg_img := TextureRect.new()
 	bg_img.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg_img.texture = CASINO_BG_TEX
-	var floor_material := ShaderMaterial.new()
-	floor_material.shader = preload("res://assets/shaders/casino_floor.gdshader")
-	bg_img.material = floor_material
+	light_floor(self, bg_img, Readout.Brand.GOLD)
 	bg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg_img.modulate = Color(0.92, 0.88, 0.96, 1.0)
@@ -294,13 +351,13 @@ func _build_ui() -> void:
 	hrow.add_child(title_lbl)
 
 	_balance_lbl = Label.new()
-	_balance_lbl.add_theme_font_size_override("font_size", 14)
+	_balance_lbl.add_theme_font_size_override("font_size", 20)
 	_balance_lbl.add_theme_color_override("font_color", Color(0.8, 0.9, 0.8))
 	_f(_balance_lbl)
 	hrow.add_child(_balance_lbl)
 
 	_session_lbl = Label.new()
-	_session_lbl.add_theme_font_size_override("font_size", 13)
+	_session_lbl.add_theme_font_size_override("font_size", 20)
 	_session_lbl.add_theme_color_override("font_color", Color(0.55, 0.55, 0.6))
 	_f(_session_lbl, true)
 	hrow.add_child(_session_lbl)
@@ -314,7 +371,7 @@ func _build_ui() -> void:
 	_msg_lbl = Label.new()
 	_msg_lbl.text = _tr("원하는 게임을 선택하세요", "Choose a game")
 	_msg_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_msg_lbl.add_theme_font_size_override("font_size", 14)
+	_msg_lbl.add_theme_font_size_override("font_size", 17)
 	_msg_lbl.add_theme_color_override("font_color", Color(0.7, 0.65, 0.8))
 	_msg_lbl.add_theme_constant_override("margin_top", 12)
 	_f(_msg_lbl)
@@ -380,8 +437,8 @@ func _build_ui() -> void:
 	var tip_lbl := Label.new()
 	tip_lbl.text = _tr("도박은 중독성이 있습니다. 적정 한도 내에서 즐기세요.", "Gambling is addictive. Set limits before you play.")
 	tip_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	tip_lbl.add_theme_font_size_override("font_size", 11)
-	tip_lbl.add_theme_color_override("font_color", Color(0.5, 0.4, 0.4))
+	tip_lbl.add_theme_font_size_override("font_size", 15)
+	tip_lbl.add_theme_color_override("font_color", Readout.MUTED)
 	tip_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tip_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_f(tip_lbl)
@@ -394,7 +451,7 @@ func _build_ui() -> void:
 	_pad_hint_lbl = Label.new()
 	_pad_hint_lbl.visible = false
 	_pad_hint_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_pad_hint_lbl.add_theme_font_size_override("font_size", 11)
+	_pad_hint_lbl.add_theme_font_size_override("font_size", 17)
 	_pad_hint_lbl.add_theme_color_override("font_color", Color("#aeb6ca"))
 	_f(_pad_hint_lbl, true)
 	root.add_child(_pad_hint_lbl)
@@ -441,24 +498,24 @@ func _add_game_card(parent: Control, _icon_kind: String, name_kr: String,
 
 	var title_l := Label.new()
 	title_l.text = name_kr
-	title_l.add_theme_font_size_override("font_size", 18)
-	title_l.add_theme_color_override("font_color", Color.html(accent_hex))
+	title_l.add_theme_font_size_override("font_size", 22)
+	title_l.add_theme_color_override("font_color", Color.html(accent_hex).lightened(0.34))
 	title_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(title_l, true)
 	vbox.add_child(title_l)
 
 	var type_l := Label.new()
 	type_l.text = _game_card_type(tutorial_id)
-	type_l.add_theme_font_size_override("font_size", 9)
-	type_l.add_theme_color_override("font_color", Color.html(accent_hex).lightened(0.20))
+	type_l.add_theme_font_size_override("font_size", 15)
+	type_l.add_theme_color_override("font_color", Color.html(accent_hex).lightened(0.46))
 	type_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(type_l, true)
 	vbox.add_child(type_l)
 
 	var desc_l := Label.new()
 	desc_l.text = desc
-	desc_l.add_theme_font_size_override("font_size", 11)
-	desc_l.add_theme_color_override("font_color", Color(0.65, 0.65, 0.7))
+	desc_l.add_theme_font_size_override("font_size", 16)
+	desc_l.add_theme_color_override("font_color", Readout.Brand.PAPER)
 	desc_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_f(desc_l)
@@ -472,7 +529,7 @@ func _add_game_card(parent: Control, _icon_kind: String, name_kr: String,
 		var help_btn := Button.new()
 		help_btn.text = _tr("규칙", "Rules")
 		help_btn.focus_mode = Control.FOCUS_NONE
-		help_btn.add_theme_font_size_override("font_size", 11)
+		help_btn.add_theme_font_size_override("font_size", 15)
 		var hbs := StyleBoxFlat.new()
 		hbs.bg_color = Color(0.0, 0.0, 0.0, 0.0)
 		hbs.border_color = Color.html(accent_hex)
@@ -498,10 +555,10 @@ func _add_game_card(parent: Control, _icon_kind: String, name_kr: String,
 	var btn := Button.new()
 	btn.text = _tr("입장", "Enter")
 	btn.focus_mode = Control.FOCUS_NONE
-	btn.add_theme_font_size_override("font_size", 13)
+	btn.add_theme_font_size_override("font_size", 17)
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var bs := StyleBoxFlat.new()
-	bs.bg_color = Color.html(accent_hex).darkened(0.05)
+	bs.bg_color = Color.html(accent_hex).lightened(0.24).darkened(0.05)
 	bs.border_color = Color(1, 1, 1, 0.26)
 	bs.set_border_width_all(1)
 	bs.corner_radius_top_left     = 4
@@ -536,6 +593,7 @@ func _game_card_type(game_id: String) -> String:
 
 func _make_game_card_art(game_id: String, mark: String, accent: Color) -> Control:
 	var art := Control.new()
+	_signs.append(art)
 	art.custom_minimum_size = Vector2(0, 56)
 	art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -549,6 +607,22 @@ func _draw_game_card_art(ctrl: Control, game_id: String, mark: String, accent: C
 	var font: Font = _font_bold if _font_bold else ThemeDB.fallback_font
 	ctrl.draw_rect(Rect2(Vector2.ZERO, sz), Color(0.0, 0.0, 0.0, 0.10), true)
 	ctrl.draw_line(Vector2(10.0, sz.y - 7.0), Vector2(sz.x - 10.0, sz.y - 7.0), Color(accent.r, accent.g, accent.b, 0.18), 1.0)
+	var active := bool(ctrl.get_meta("active", false))
+	var light := Readout.Brand.GOLD if active else accent.lightened(0.22)
+	var phase := 0.0 if _quiet_floor else _floor_time
+	for side in [-1, 1]:
+		for i in range(4):
+			var point := Vector2(sz.x * 0.5 + side * (sz.x * 0.5 - 11), 10 + (sz.y - 20) * i / 3)
+			var glow := 0.72 + 0.27 * cos(phase * (3.0 if active else 1.6) - i * 0.8 + side)
+			ctrl.draw_circle(point, 10.0, Color(light, 0.10 * glow), true, -1, true)
+			ctrl.draw_circle(point, 5.5, Color(light, 0.23 * glow), true, -1, true)
+			ctrl.draw_circle(point, 2.6, Color(light, glow), true, -1, true)
+	if active:
+		var width := sz.x - 40.0
+		var center_x := sz.x * 0.5 + width * 0.39 * sin(phase * 1.9)
+		for i in 8:
+			var reach := width * (0.11 - i * 0.013)
+			ctrl.draw_line(Vector2(center_x - reach, 2), Vector2(center_x + reach, 2), Color(light, 0.29), 2.5, true)
 	match game_id:
 		"baccarat":
 			_draw_baccarat_art(ctrl, sz, font, accent)
@@ -883,13 +957,13 @@ func _show_casino_glossary() -> void:
 		vbox.add_child(term_vbox)
 		var term_lbl := Label.new()
 		term_lbl.text = pair[0]
-		term_lbl.add_theme_font_size_override("font_size", 13)
+		term_lbl.add_theme_font_size_override("font_size", 15)
 		term_lbl.add_theme_color_override("font_color", Color("#f0b429"))
 		_f(term_lbl, true)
 		term_vbox.add_child(term_lbl)
 		var def_lbl := Label.new()
 		def_lbl.text = pair[1]
-		def_lbl.add_theme_font_size_override("font_size", 12)
+		def_lbl.add_theme_font_size_override("font_size", 15)
 		def_lbl.add_theme_color_override("font_color", Color("#8892a4"))
 		def_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_f(def_lbl)

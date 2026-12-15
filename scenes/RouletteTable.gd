@@ -1,4 +1,5 @@
 extends Control
+const FloorLights := preload("res://scenes/JeongseonCasino.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## RouletteTable — 유럽식 룰렛 테이블.
 ## Roulette 수학 모델 위에 베팅·스핀·히스토리 UI 구현.
@@ -25,7 +26,7 @@ const WHEEL_NUMBERS := [
 ]
 const WHEEL_CENTER_Y_RATIO := 0.54
 const CENTER_NUMBER_BOX := Vector2(96.0, 72.0)
-const NUMBER_BUTTON_SIZE := Vector2(58.0, 34.0)
+const NUMBER_BUTTON_SIZE := Vector2(70.0, 34.0)
 const PAD_OUTSIDE_TYPES := [1, 2, 3, 4, 5, 6, 7, 8, 9]
 const PAD_ACTIONS := ["BET", "SPIN"]
 
@@ -65,6 +66,8 @@ var _wins: int          = 0
 var _losses: int        = 0
 
 # 스핀 애니메이션 (단계 기반)
+var _quiet_wheel := false
+var _landing_gap := 0.0
 var _spin_phase_idx: int    = 0   # SPIN_PHASES 인덱스
 var _spin_phase_count: int  = 0   # 현재 단계 남은 횟수
 var _spin_total_count: int  = 0   # 전체 사이클 횟수(감속 판별용)
@@ -191,14 +194,23 @@ func _process(delta: float) -> void:
 
 	_spin_timer    += delta
 	_sfx_tick_timer += delta
-	_wheel_angle = fmod(_wheel_angle + delta * 1.8, TAU)
-	_ball_angle = fmod(_ball_angle - delta * 10.0, TAU)
+	var speed := float(SPIN_PHASES[0]["interval"]) / float(SPIN_PHASES[_spin_phase_idx]["interval"])
+	if not _quiet_wheel:
+		_wheel_angle = fmod(_wheel_angle + delta * 1.8 * speed, TAU)
+		if _spin_phase_idx == SPIN_PHASES.size() - 1:
+			# Ease the ball into its actual pocket instead of teleporting on landing.
+			var remaining := float(_spin_phase_count) * float(SPIN_PHASES[_spin_phase_idx]["interval"]) - _spin_timer
+			var final_phase: Dictionary = SPIN_PHASES.back()
+			var fraction := clampf(remaining / (float(final_phase.count) * float(final_phase.interval)), 0.0, 1.0)
+			_ball_angle = _angle_for_result(_result_number) + _landing_gap * fraction * fraction
+		else:
+			_ball_angle = fmod(_ball_angle - delta * 10.0 * speed, TAU)
 	if is_instance_valid(_wheel_display):
 		_wheel_display.queue_redraw()
 
-	if _sfx_tick_timer >= SFX_TICK_INTERVAL:
+	if _sfx_tick_timer >= SFX_TICK_INTERVAL and _spin_phase_idx < SPIN_PHASES.size() - 1:
 		_sfx_tick_timer = 0.0
-		AudioManager.play_varied("roulette_ball", -2.0, 0.88, 1.16)
+		AudioManager.play_varied("roulette_ball", -9.0 + 3.0 * speed, 0.84 + 0.20 * speed, 0.90 + 0.20 * speed)
 
 	# 현재 단계 인터벌 도달 시 숫자 교체
 	var cur_interval: float = SPIN_PHASES[_spin_phase_idx]["interval"]
@@ -217,6 +229,10 @@ func _process(delta: float) -> void:
 				_finish_spin()
 				return
 			_spin_phase_count = SPIN_PHASES[_spin_phase_idx]["count"]
+			if _spin_phase_idx == SPIN_PHASES.size() - 1:
+				_landing_gap = fposmod(_ball_angle - _angle_for_result(_result_number), TAU)
+				if _landing_gap < PI * 0.5:
+					_landing_gap += TAU
 
 func _input(event: InputEvent) -> void:
 	ControllerHints.route_table_stick(event, self)
@@ -280,7 +296,7 @@ func _pad_cycle_mode(direction: int) -> bool:
 	if _phase == Phase.RESULT:
 		return true
 	_pad_mode = int(posmod(_pad_mode + direction, 3))
-	AudioManager.play_ui_click()
+	AudioManager.play_ui_click(-14.0)
 	_refresh()
 	_flash(_tr("%s 모드", "%s mode") % _pad_mode_label(), "#d8dbe8")
 	return true
@@ -297,30 +313,45 @@ func _pad_move(dx: int, dy: int) -> bool:
 			if dx != 0:
 				_pad_action_idx = int(posmod(_pad_action_idx + dx, PAD_ACTIONS.size()))
 			elif dy != 0:
-				return _pad_cycle_mode(dy)
-	AudioManager.play_ui_click()
+				_pad_mode = PadMode.OUTSIDE if dy < 0 else PadMode.NUMBER
+	AudioManager.play_ui_click(-14.0)
 	_refresh()
 	_flash(_tr("커서: %s", "Cursor: %s") % _pad_target_label(), "#d8dbe8")
 	return true
 
 func _pad_move_outside(dx: int, dy: int) -> void:
-	var cols := 3
-	var row := int(_pad_outside_idx / cols)
-	var col := _pad_outside_idx % cols
+	# 0 is the shortcut into the number grid. The other nine cells
+	# occupy columns 1..4 and 0..4 respectively.
+	var cell := int(PAD_OUTSIDE_TYPES[_pad_outside_idx])
 	if dx != 0:
-		col = int(posmod(col + dx, cols))
-	elif dy != 0:
-		row = clampi(row + dy, 0, 2)
-	_pad_outside_idx = clampi(row * cols + col, 0, PAD_OUTSIDE_TYPES.size() - 1)
+		var first := 1 if cell < 5 else 5
+		cell = first + posmod(cell - first + dx, 4 if cell < 5 else 5)
+	elif dy < 0:
+		if cell < 5 or cell == 5:
+			_pad_mode = PadMode.NUMBER
+			return
+		cell -= 5
+	elif dy > 0:
+		if cell >= 5:
+			_pad_mode = PadMode.ACTION
+			return
+		cell += 5
+	_pad_outside_idx = PAD_OUTSIDE_TYPES.find(cell)
+
 
 func _pad_move_number(dx: int, dy: int) -> void:
+	# European layout: 0 | 3 6 ... 36 / 2 5 ... 35 / 1 4 ... 34.
 	if dx != 0:
-		_pad_number = _wrap_int(_pad_number, 0, 36, dx)
-	elif dy != 0:
 		if _pad_number == 0:
-			_pad_number = 1 if dy > 0 else 36
+			_pad_number = 3 if dx > 0 else 36
 		else:
-			_pad_number = clampi(_pad_number + dy * 3, 1, 36)
+			var adjacent := _pad_number + 3 * dx
+			_pad_number = adjacent if adjacent >= 1 and adjacent <= 36 else 0
+	elif dy > 0 and (_pad_number == 0 or _pad_number % 3 == 1):
+		_pad_mode = PadMode.OUTSIDE
+	elif dy > 0 or (dy < 0 and _pad_number % 3 != 0):
+		_pad_number -= dy
+
 
 func _pad_accept() -> bool:
 	match _phase:
@@ -396,10 +427,6 @@ func _clear_pending_bet() -> void:
 	_refresh()
 	_flash(_tr("베팅을 비웠습니다.", "Bet cleared."), "#d8dbe8")
 
-func _wrap_int(value: int, min_value: int, max_value: int, delta: int) -> int:
-	var span := max_value - min_value + 1
-	return min_value + int(posmod(value - min_value + delta, span))
-
 func _pad_mode_label() -> String:
 	match _pad_mode:
 		PadMode.NUMBER:
@@ -457,12 +484,16 @@ func _bet_type_label(t: int) -> String:
 func _select_bet_type(t: int) -> void:
 	if _phase != Phase.IDLE:
 		return
+	_bet_amount = 0
 	_bet_type = t
 	_sync_pad_cursor_to_bet(t)
 	AudioManager.play_ui_click(-8.0)
 	_refresh()
 
 func _select_number(n: int) -> void:
+	if _phase != Phase.IDLE:
+		return
+	_bet_amount = 0
 	_bet_type = 0
 	_chosen_number = n
 	_pad_mode = PadMode.NUMBER
@@ -471,6 +502,9 @@ func _select_number(n: int) -> void:
 	_refresh()
 
 func _select_stake(s: int) -> void:
+	if _phase != Phase.IDLE or _stake == s:
+		return
+	_bet_amount = 0
 	_stake = s
 	AudioManager.play("casino_coin")
 	_refresh()
@@ -500,6 +534,8 @@ func _do_spin() -> void:
 		_flash(_tr("현금이 부족합니다", "Insufficient cash"), "#e85d5d"); return
 
 	GameState.add_money(-float(_bet_amount))
+	AudioManager.play_haptic(&"commit_wager")
+	_quiet_wheel = bool(SaveManager.get_setting("reduce_motion", false))
 	_result_number    = _roulette.spin(_rng)
 	_phase            = Phase.SPINNING
 
@@ -511,7 +547,7 @@ func _do_spin() -> void:
 	_display_number   = _rng.randi_range(0, 36)
 
 	# 스핀 시작 SFX
-	AudioManager.play("roulette_wheel")
+	AudioManager.play("roulette_wheel", -3.0)
 
 	# 베팅 버튼 반투명 (스핀 중 잠금 시각화)
 	_set_bet_btns_alpha(0.4)
@@ -542,6 +578,7 @@ func _finish_spin() -> void:
 		GameState.modify_hidden_stat("addiction_tendency", 2)
 
 	_rounds     += 1
+	FloorLights.floor_cue(self, 1.0 if won else 0.25)
 	_last_result = result
 	_history.append(result)
 	if _history.size() > 15:
@@ -573,7 +610,7 @@ func _finish_spin() -> void:
 
 	# 결과 플래시
 	if won:
-		_flash(_tr("당첨!  +%s", "Win!  +%s") % GameState.format_money(float(wagered) * multiplier), "#3de87a")
+		_flash(_tr("당첨!  +%s", "Win!  +%s") % Readout.won(float(wagered) * multiplier), "#3de87a")
 	else:
 		_flash(_tr("꽝  결과: %d", "Miss  Result: %d") % result, "#e85d5d")
 
@@ -703,6 +740,8 @@ func _draw_roulette_wheel() -> void:
 			center + Vector2(cos(a0), sin(a0)) * radius,
 			Color(1, 1, 1, 0.10), 1.0)
 
+		if _bet_type == 0 and n == _chosen_number:
+			_wheel_display.draw_arc(center, radius + 3, a0, a1, 6, Readout.Brand.GOLD, 7, true)
 		var label_pos: Vector2 = center + Vector2(cos(mid), sin(mid)) * label_radius + Vector2(-9.0, 4.0)
 		_wheel_display.draw_string(font, label_pos, str(n), HORIZONTAL_ALIGNMENT_CENTER, 18.0, 9, Color("#f5f1e8"))
 
@@ -715,8 +754,14 @@ func _draw_roulette_wheel() -> void:
 	_wheel_display.draw_arc(center, radius + 1.0, 0.0, TAU, 160, Color(1, 1, 1, 0.18), 1.0)
 	_wheel_display.draw_circle(center, 17.0, Color(0, 0, 0, 0.42))
 
+	for i in 32:
+		var angle := TAU * i / 32.0
+		var lamp := center + Vector2.from_angle(angle) * (radius + 13)
+		var glow := 0.45 if _quiet_wheel or _phase != Phase.SPINNING else 0.5 + 0.5 * cos(2.0 * (angle - _ball_angle))
+		_wheel_display.draw_circle(lamp, 5.0, Color(Readout.Brand.GOLD, 0.16 * glow), true, -1, true)
+		_wheel_display.draw_circle(lamp, 2.2, Color(Readout.Brand.GOLD, 0.35 + 0.65 * glow), true, -1, true)
 	var ball_pos: Vector2 = center + Vector2(cos(_ball_angle), sin(_ball_angle)) * (radius * 0.70)
-	if _phase == Phase.SPINNING:
+	if _phase == Phase.SPINNING and not _quiet_wheel:
 		for i in range(1, 7):
 			var trail_a := _ball_angle + float(i) * 0.11
 			var trail_pos := center + Vector2(cos(trail_a), sin(trail_a)) * (radius * 0.70)
@@ -745,28 +790,22 @@ func _draw_roulette_top_table(sz: Vector2, font: Font) -> void:
 
 	var left_panel := Rect2(Vector2(46.0, 38.0), Vector2(250.0, 146.0))
 	var right_panel := Rect2(Vector2(sz.x - 296.0, 38.0), Vector2(250.0, 146.0))
-	_draw_table_info_panel(left_panel, "BET PLACED", _selected_bet_label(), _stake_label(), Color("#f0b429"), font)
+	_draw_table_info_panel(left_panel, _tr("베팅", "Bet"), _selected_bet_label(), _stake_label(), Color("#f0b429"), font)
 	var result_body := str(_display_number) if _phase == Phase.SPINNING else (str(_last_result) if _last_result >= 0 else "—")
 	_draw_table_info_panel(right_panel, _result_panel_title(), result_body, _result_panel_footer(), _number_color_draw(_display_number if _phase == Phase.SPINNING else _last_result), font)
 	if _phase == Phase.RESULT and _last_result >= 0:
 		_draw_winning_pocket_marker(right_panel, _last_result, font)
-
-	var dealer_pos := Vector2(sz.x * 0.22, sz.y * 0.72)
-	_wheel_display.draw_circle(dealer_pos + Vector2(0, -22), 15.0, Color(0, 0, 0, 0.30))
-	_wheel_display.draw_rect(Rect2(dealer_pos + Vector2(-34, -6), Vector2(68, 42)), Color(0, 0, 0, 0.24), true)
-	_wheel_display.draw_line(dealer_pos + Vector2(18, 5), Vector2(sz.x * 0.40, sz.y * 0.64), Color(0, 0, 0, 0.22), 6.0)
-	_wheel_display.draw_string(font, dealer_pos + Vector2(-44, 56), "CROUPIER", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(1, 1, 1, 0.24))
 
 func _draw_table_info_panel(rect: Rect2, title: String, body: String, sub: String, accent: Color, font: Font) -> void:
 	_wheel_display.draw_rect(Rect2(rect.position + Vector2(0, 5), rect.size), Color(0, 0, 0, 0.26), true)
 	_wheel_display.draw_rect(rect, Color(0.015, 0.025, 0.018, 0.82), true)
 	_wheel_display.draw_rect(rect, Color(accent.r, accent.g, accent.b, 0.65), false, 1.5)
 	_wheel_display.draw_string(font, rect.position + Vector2(16.0, 24.0), title,
-		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 32.0, 11, Color(0.78, 0.86, 0.74, 0.70))
+		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 32.0, 15, Readout.Brand.PAPER)
 	_wheel_display.draw_string(font, rect.position + Vector2(16.0, 72.0), body,
-		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 32.0, 28, accent)
+		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 32.0, 23 if body.length() > 10 else 28, accent)
 	_wheel_display.draw_string(font, rect.position + Vector2(16.0, 118.0), sub,
-		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 32.0, 12, Color(0.86, 0.92, 0.82, 0.72))
+		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 32.0, 15, Readout.Brand.PAPER)
 
 func _draw_winning_pocket_marker(rect: Rect2, n: int, font: Font) -> void:
 	var accent: Color = _number_color_draw(n)
@@ -835,7 +874,7 @@ func _build_ui() -> void:
 		bg_img.set_anchors_preset(Control.PRESET_FULL_RECT)
 		bg_img.texture = load(_BG_PATH) as Texture2D
 		bg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		bg_img.stretch_mode = TextureRect.STRETCH_SCALE
+		FloorLights.light_floor(self, bg_img, Color(UIStyle.C_ACCENT_GREEN))
 		bg_img.modulate = Color(1, 1, 1, 0.30)
 		bg_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(bg_img)
@@ -889,7 +928,7 @@ func _build_ui() -> void:
 
 	_content_root = VBoxContainer.new()
 	_content_root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_content_root.add_theme_constant_override("separation", 4)
+	_content_root.add_theme_constant_override("separation", 2)
 	var margin := MarginContainer.new()
 	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	margin.add_theme_constant_override("margin_left", 22)
@@ -941,11 +980,11 @@ func _build_ui() -> void:
 
 	_phase_badge_lbl = Label.new()
 	_phase_badge_lbl.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_phase_badge_lbl.offset_left = 330
-	_phase_badge_lbl.offset_right = -330
-	_phase_badge_lbl.offset_top = 14
-	_phase_badge_lbl.offset_bottom = 46
-	_phase_badge_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_phase_badge_lbl.offset_left = 22
+	_phase_badge_lbl.offset_right = -22
+	_phase_badge_lbl.offset_top = 12
+	_phase_badge_lbl.offset_bottom = 42
+	_phase_badge_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_phase_badge_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_phase_badge_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_phase_badge_lbl.add_theme_font_size_override("font_size", 18)
@@ -956,16 +995,19 @@ func _build_ui() -> void:
 	_wheel_layer.add_child(_phase_badge_lbl)
 
 	# ── 히스토리 스트립 ──
+	var recent := HBoxContainer.new()
+	recent.add_theme_constant_override("separation", 12)
+	_content_root.add_child(recent)
 	var hist_label := Label.new()
 	hist_label.text = _tr("최근 결과", "Recent Results")
-	hist_label.add_theme_font_size_override("font_size", 11)
-	hist_label.add_theme_color_override("font_color", Color("#3a5a3a"))
+	hist_label.add_theme_font_size_override("font_size", 15)
+	hist_label.add_theme_color_override("font_color", Readout.MUTED)
 	_f(hist_label)
-	_content_root.add_child(hist_label)
+	recent.add_child(hist_label)
 
 	_history_box = HBoxContainer.new()
 	_history_box.add_theme_constant_override("separation", 4)
-	_content_root.add_child(_history_box)
+	recent.add_child(_history_box)
 
 	_pad_hint_lbl = RichTextLabel.new()
 	_pad_hint_lbl.bbcode_enabled = true
@@ -973,7 +1015,7 @@ func _build_ui() -> void:
 	_pad_hint_lbl.scroll_active = false
 	_pad_hint_lbl.visible = false
 	_pad_hint_lbl.custom_minimum_size = Vector2(0, 18)
-	_pad_hint_lbl.add_theme_font_size_override("normal_font_size", 11)
+	_pad_hint_lbl.add_theme_font_size_override("normal_font_size", 16)
 	_pad_hint_lbl.add_theme_color_override("default_color", Color("#aeb6ca"))
 	_f(_pad_hint_lbl, true)
 	_content_root.add_child(_pad_hint_lbl)
@@ -999,7 +1041,7 @@ func _build_ui() -> void:
 	var number_mat_lbl := Label.new()
 	number_mat_lbl.text = _tr("숫자 베팅 매트  |  단일 숫자는 바로 선택", "Number Betting Mat  |  Single numbers select immediately")
 	number_mat_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	number_mat_lbl.add_theme_font_size_override("font_size", 12)
+	number_mat_lbl.add_theme_font_size_override("font_size", 15)
 	number_mat_lbl.add_theme_color_override("font_color", Color("#8aba8a"))
 	_f(number_mat_lbl)
 	number_mat_v.add_child(number_mat_lbl)
@@ -1027,8 +1069,8 @@ func _build_ui() -> void:
 	# ── 베팅 타입 버튼 (2행) ──
 	var bet_lbl := Label.new()
 	bet_lbl.text = _tr("베팅 유형 선택", "Choose Bet Type")
-	bet_lbl.add_theme_font_size_override("font_size", 11)
-	bet_lbl.add_theme_color_override("font_color", Color("#4a7a4a"))
+	bet_lbl.add_theme_font_size_override("font_size", 15)
+	bet_lbl.add_theme_color_override("font_color", Readout.MUTED)
 	_f(bet_lbl)
 	_content_root.add_child(bet_lbl)
 
@@ -1055,8 +1097,8 @@ func _build_ui() -> void:
 	# ── 스테이크 버튼 ──
 	var stake_lbl := Label.new()
 	stake_lbl.text = _tr("베팅 금액", "Stake")
-	stake_lbl.add_theme_font_size_override("font_size", 11)
-	stake_lbl.add_theme_color_override("font_color", Color("#4a7a4a"))
+	stake_lbl.add_theme_font_size_override("font_size", 15)
+	stake_lbl.add_theme_color_override("font_color", Readout.MUTED)
 	_f(stake_lbl)
 	_content_root.add_child(stake_lbl)
 
@@ -1066,7 +1108,7 @@ func _build_ui() -> void:
 	_stake_btns.clear()
 	for s in STAKE_OPTIONS:
 		var captured_s: int = s
-		var sb := _make_btn(GameState.format_money(float(s)),
+		var sb := _make_btn(GameState.format_money_compact(s),
 			func(): _select_stake(captured_s),
 			"#1a2e1a" if s == _stake else "#0e140e",
 			"#3de87a" if s == _stake else "#2a3a2a")
@@ -1108,31 +1150,34 @@ func _build_ui() -> void:
 	# ── 현재 베팅 정보 ──
 	_bet_info_lbl = Label.new()
 	_bet_info_lbl.text = ""
-	_bet_info_lbl.add_theme_font_size_override("font_size", 13)
+	_bet_info_lbl.add_theme_font_size_override("font_size", 17)
 	_bet_info_lbl.add_theme_color_override("font_color", Color("#8aba8a"))
 	_bet_info_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(_bet_info_lbl)
-	_content_root.add_child(_bet_info_lbl)
+	var summary := HBoxContainer.new()
+	_content_root.add_child(summary)
+	_bet_info_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	summary.add_child(_bet_info_lbl)
 
 	# ── 잔액 표시 ──
 	_balance_lbl = Label.new()
 	_balance_lbl.text = ""
-	_balance_lbl.add_theme_font_size_override("font_size", 14)
+	_balance_lbl.add_theme_font_size_override("font_size", 18)
 	_balance_lbl.add_theme_color_override("font_color", Color("#f0b429"))
 	_balance_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if _font_bold: _balance_lbl.add_theme_font_override("font", _font_bold)
-	_content_root.add_child(_balance_lbl)
+	summary.add_child(_balance_lbl)
 
 	# ── 플래시 메시지 ──
 	_msg_lbl = Label.new()
-	_msg_lbl.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_msg_lbl.offset_top = -38
-	_msg_lbl.offset_bottom = -8
-	_msg_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_msg_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_msg_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_msg_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_msg_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if _font_bold: _msg_lbl.add_theme_font_override("font", _font_bold)
-	_msg_lbl.add_theme_font_size_override("font_size", 16)
+	_msg_lbl.add_theme_font_size_override("font_size", 18)
 	_msg_lbl.visible = false
-	add_child(_msg_lbl)
+	recent.add_child(_msg_lbl)
 
 func _build_bet_btn(parent: HBoxContainer, label_text: String, t: int) -> void:
 	var btn := Button.new()
@@ -1141,7 +1186,7 @@ func _build_bet_btn(parent: HBoxContainer, label_text: String, t: int) -> void:
 	btn.custom_minimum_size = Vector2(0, 46)
 	_style_bet_btn(btn, t == _bet_type)
 	_f(btn)
-	btn.add_theme_font_size_override("font_size", 12)
+	btn.add_theme_font_size_override("font_size", 16)
 	btn.pressed.connect(func(): _select_bet_type(t))
 	_bet_btn_refs.append({"btn": btn, "type": t})
 	parent.add_child(btn)
@@ -1152,17 +1197,17 @@ func _style_bet_btn(btn: Button, selected: bool) -> void:
 		if entry.get("btn") == btn:
 			t = int(entry.get("type", -1))
 			break
-	var pad_cursor := _should_show_pad_cursor() and _pad_mode == PadMode.OUTSIDE \
+	var pad_cursor := _phase == Phase.IDLE and _should_show_pad_cursor() and _pad_mode == PadMode.OUTSIDE \
 			and t >= 0 and int(PAD_OUTSIDE_TYPES[_pad_outside_idx]) == t
 	var bg_col: String  = "#1a3a1a" if selected else "#0e160e"
 	var brd_col: String = "#f39c12" if selected else "#2a3a2a"
 	var st := StyleBoxFlat.new()
 	st.bg_color = Color(bg_col).lightened(0.08) if pad_cursor else Color(bg_col)
-	st.border_color = Color("#f7e3a1") if pad_cursor else Color(brd_col)
+	st.border_color = Color.WHITE if pad_cursor else Color(brd_col)
 	st.set_border_width_all(3 if pad_cursor else (2 if selected else 1))
 	st.set_corner_radius_all(6)
 	st.content_margin_left = 6; st.content_margin_right = 6
-	st.content_margin_top = 6; st.content_margin_bottom = 6
+	st.content_margin_top = 3; st.content_margin_bottom = 3
 	var hov := st.duplicate() as StyleBoxFlat
 	hov.bg_color = Color(bg_col).lightened(0.12)
 	var focus := st.duplicate() as StyleBoxFlat
@@ -1173,46 +1218,18 @@ func _style_bet_btn(btn: Button, selected: bool) -> void:
 	btn.add_theme_stylebox_override("hover", hov)
 	btn.add_theme_stylebox_override("pressed", hov)
 	btn.add_theme_stylebox_override("focus", focus)
-	btn.add_theme_color_override("font_color", Color("#f39c12") if selected else Color("#9aba9a"))
+	btn.add_theme_color_override("font_color", Color("#f39c12") if selected else Readout.Brand.PAPER)
 	btn.focus_mode = Control.FOCUS_NONE
 
 func _make_number_btn(n: int) -> Button:
-	var col_str: String = _roulette.number_color(n)
-	var bg: String
-	match col_str:
-		"red":   bg = "#5a0a0a"
-		"black": bg = "#0a0a0a"
-		_:       bg = "#0a3a1a"
+	# _refresh_number_picker owns all normal, hover and result states.
 	var btn := Button.new()
 	btn.text = str(n)
 	btn.custom_minimum_size = NUMBER_BUTTON_SIZE
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.set_meta("roulette_number", n)
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color(bg)
-	st.set_corner_radius_all(6)
-	st.content_margin_left = 4; st.content_margin_right = 4
-	st.content_margin_top = 4; st.content_margin_bottom = 4
-	var sel_brd: bool = (_bet_type == 0 and _chosen_number == n)
-	st.border_color = Color("#f39c12") if sel_brd else Color("#2a2a2a")
-	st.set_border_width_all(3 if sel_brd else 1)
-	var hov := st.duplicate() as StyleBoxFlat
-	hov.bg_color = Color(bg).lightened(0.2)
-	var focus := st.duplicate() as StyleBoxFlat
-	focus.border_color = Color("#f7e3a1")
-	focus.set_border_width_all(3)
-	btn.add_theme_stylebox_override("normal", st)
-	btn.add_theme_stylebox_override("hover", hov)
-	btn.add_theme_stylebox_override("pressed", hov)
-	btn.add_theme_stylebox_override("focus", focus)
-	var txt_col: String
-	match col_str:
-		"red":   txt_col = "#ff6b6b"
-		"black": txt_col = "#d0d0d0"
-		_:       txt_col = "#2ecc71"
-	btn.add_theme_color_override("font_color", Color(txt_col))
-	btn.add_theme_font_size_override("font_size", 13)
-	if _font: btn.add_theme_font_override("font", _font)
+	btn.add_theme_font_size_override("font_size", 19)
+	_f(btn, true)
 	btn.pressed.connect(func(): _select_number(n))
 	return btn
 
@@ -1248,7 +1265,7 @@ func _refresh_history() -> void:
 		circle.custom_minimum_size = Vector2(28, 28)
 		circle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		circle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		circle.add_theme_font_size_override("font_size", 11)
+		circle.add_theme_font_size_override("font_size", 15)
 		var col_str: String = _roulette.number_color(n)
 		var bg_col: Color
 		match col_str:
@@ -1301,7 +1318,7 @@ func _refresh_stake_btns() -> void:
 		btn.add_theme_stylebox_override("hover", hov)
 		btn.add_theme_stylebox_override("pressed", hov)
 		btn.add_theme_stylebox_override("focus", focus)
-		btn.add_theme_color_override("font_color", Color("#f0b429") if selected else Color("#c8d8c8"))
+		btn.add_theme_color_override("font_color", Readout.Brand.GOLD if selected else Readout.Brand.PAPER)
 
 func _refresh_roulette_legend() -> void:
 	_refresh_pad_hint()
@@ -1314,6 +1331,9 @@ func _refresh_pad_hint() -> void:
 	var show_hint := _should_show_pad_cursor()
 	_pad_hint_lbl.visible = show_hint
 	if not show_hint:
+		return
+	if _phase != Phase.IDLE:
+		_pad_hint_lbl.text = ("[%s] " % ControllerHints.south() + _tr("다음 라운드", "Next Round")) if _phase == Phase.RESULT else _status_caption("NO MORE BETS")
 		return
 	_pad_hint_lbl.text = _tr(
 		"[b]%s[/b] · %s  [%s/%s] 모드  [%s] 칩/스핀  [%s/%s] 금액 −/+  [%s] 금액 +  [%s] 규칙  [%s] 취소",
@@ -1347,25 +1367,20 @@ func _refresh_number_picker() -> void:
 				_:       bg = "#0a3a1a"
 			var sel: bool = (_bet_type == 0 and _chosen_number == n)
 			var is_result: bool = (_phase == Phase.RESULT and n == _last_result and _last_result >= 0)
-			var pad_cursor := _should_show_pad_cursor() and _pad_mode == PadMode.NUMBER and _pad_number == n
+			var pad_cursor := _phase == Phase.IDLE and _should_show_pad_cursor() and _pad_mode == PadMode.NUMBER and _pad_number == n
 			var st := StyleBoxFlat.new()
-			if pad_cursor:
-				st.bg_color = Color(bg).lightened(0.24)
-				st.border_color = Color("#f7e3a1")
-				st.set_border_width_all(3)
-			elif is_result:
-				st.bg_color = Color(bg).lightened(0.45)
-				st.border_color = Color("#ffffff")
-				st.set_border_width_all(3)
-			else:
-				st.bg_color = Color(bg)
-				st.border_color = Color("#f39c12") if sel else Color("#2a2a2a")
-				st.set_border_width_all(3 if sel else 1)
+			btn.text = ("✓ " if sel else "") + str(n)
+			var ink := Readout.Brand.INK if is_result or sel else Color.WHITE
+			for key in [&"font_color", &"font_hover_color", &"font_pressed_color"]:
+				UIStyle.override_color(btn, key, ink)
+			st.bg_color = Readout.GAIN if is_result else (Readout.Brand.GOLD if sel else Color(bg))
+			st.border_color = Color.WHITE if pad_cursor or is_result else st.bg_color.lightened(0.12)
+			st.set_border_width_all(3 if pad_cursor or is_result else 1)
 			st.set_corner_radius_all(6)
 			st.content_margin_left = 4; st.content_margin_right = 4
-			st.content_margin_top = 4; st.content_margin_bottom = 4
+			st.content_margin_top = 1; st.content_margin_bottom = 1
 			var hov := st.duplicate() as StyleBoxFlat
-			hov.bg_color = Color(bg).lightened(0.2)
+			hov.bg_color = st.bg_color.lightened(0.14)
 			var focus := st.duplicate() as StyleBoxFlat
 			focus.border_color = Color("#f7e3a1")
 			focus.set_border_width_all(3)
@@ -1373,8 +1388,6 @@ func _refresh_number_picker() -> void:
 			btn.add_theme_stylebox_override("hover", hov)
 			btn.add_theme_stylebox_override("pressed", hov)
 			btn.add_theme_stylebox_override("focus", focus)
-			if is_result:
-				btn.add_theme_color_override("font_color", Color.WHITE)
 
 func _refresh_bet_info() -> void:
 	if _bet_amount > 0:
@@ -1383,7 +1396,7 @@ func _refresh_bet_info() -> void:
 		_bet_info_lbl.text = _tr("베팅: %s   |   배당: %.0f:1   |   당첨 시 수령: %s", "Bet: %s   |   Payout: %.0f:1   |   Win returns: %s") % [
 			GameState.format_money(float(_bet_amount)),
 			payout,
-			GameState.format_money(potential)
+			Readout.won(potential)
 		]
 	elif _bet_type >= 0:
 		var payout: float = _roulette.payout_multiplier(_bet_type)
@@ -1399,7 +1412,7 @@ func _refresh_bet_info() -> void:
 		_bet_info_lbl.text = _tr("베팅 유형을 선택하세요", "Choose a bet type")
 
 func _refresh_balance() -> void:
-	_balance_lbl.text = _tr("잔액: %s", "Balance: %s") % GameState.format_money(GameState.money)
+	_balance_lbl.text = _tr("잔액: %s", "Balance: %s") % Readout.won(GameState.money)
 	UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(GameState.money))
 
 func _refresh_spin_btn() -> void:
@@ -1433,7 +1446,7 @@ func _refresh_spin_btn() -> void:
 	dis.content_margin_left = 12; dis.content_margin_right = 12
 	dis.content_margin_top = 8; dis.content_margin_bottom = 8
 	_spin_btn.add_theme_stylebox_override("disabled", dis)
-	if _should_show_pad_cursor() and _pad_mode == PadMode.ACTION and str(PAD_ACTIONS[_pad_action_idx]) == "SPIN":
+	if _phase == Phase.IDLE and _should_show_pad_cursor() and _pad_mode == PadMode.ACTION and str(PAD_ACTIONS[_pad_action_idx]) == "SPIN":
 		_mark_pad_button(_spin_btn)
 
 func _refresh_bet_action_btn() -> void:
@@ -1442,7 +1455,7 @@ func _refresh_bet_action_btn() -> void:
 	_bet_action_btn.disabled = _phase != Phase.IDLE
 	_style_plain_button(_bet_action_btn, "#1a2e0a", "#f39c12")
 	_bet_action_btn.add_theme_font_size_override("font_size", 16)
-	if _should_show_pad_cursor() and _pad_mode == PadMode.ACTION and str(PAD_ACTIONS[_pad_action_idx]) == "BET":
+	if _phase == Phase.IDLE and _should_show_pad_cursor() and _pad_mode == PadMode.ACTION and str(PAD_ACTIONS[_pad_action_idx]) == "BET":
 		_mark_pad_button(_bet_action_btn)
 
 func _refresh_phase_badge() -> void:
@@ -1526,7 +1539,7 @@ func _style_plain_button(btn: Button, bg: String, border: String) -> void:
 	btn.add_theme_stylebox_override("focus", focus)
 	btn.add_theme_color_override("font_color", Color("#dce4f0"))
 	btn.add_theme_color_override("font_disabled_color", Color("#3a3a48"))
-	btn.add_theme_font_size_override("font_size", 14)
+	btn.add_theme_font_size_override("font_size", 16)
 
 func _mark_pad_button(btn: Button) -> void:
 	var base := btn.get_theme_stylebox("normal")
@@ -1548,11 +1561,6 @@ func _flash(msg: String, color: String) -> void:
 	_msg_lbl.text = msg
 	_msg_lbl.add_theme_color_override("font_color", Color(color))
 	_msg_lbl.visible = true
-	if is_instance_valid(_bet_info_lbl):
-		_bet_info_lbl.visible = false
-	if is_instance_valid(_balance_lbl):
-		_balance_lbl.visible = false
 	get_tree().create_timer(1.8).timeout.connect(func():
-		if is_instance_valid(_msg_lbl): _msg_lbl.visible = false
-		if is_instance_valid(_bet_info_lbl): _bet_info_lbl.visible = true
-		if is_instance_valid(_balance_lbl): _balance_lbl.visible = true)
+		if is_instance_valid(_msg_lbl) and _msg_lbl.text == msg:
+			_msg_lbl.visible = false)

@@ -1,4 +1,5 @@
 extends Control
+const FloorLights := preload("res://scenes/JeongseonCasino.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## BigWheelGame — 빅식스 휠 카지노 게임.
 ## BigWheel 수학 모델(54칸, 6 세그먼트) 위에 회전 애니메이션·베팅 UI 구현.
@@ -42,6 +43,7 @@ var _phase: int         = Phase.IDLE
 var _bet_segment: int   = -1
 var _stake: int         = 50_000
 var _pad_seg_idx: int = 0
+var _quiet_wheel := false
 var _pad_focus_spin: bool = false
 var _pad_navigation_active: bool = false
 var _result_seg: int    = -1
@@ -180,7 +182,7 @@ func _process(delta: float) -> void:
 		AudioManager.play_varied("big_wheel_tick", -2.0, 0.91, 1.08)
 	_prev_sector = current_sector
 
-	if is_instance_valid(_wheel_ctrl):
+	if not _quiet_wheel and is_instance_valid(_wheel_ctrl):
 		_wheel_ctrl.queue_redraw()
 
 	if _spin_elapsed >= SPIN_DURATION:
@@ -189,6 +191,10 @@ func _process(delta: float) -> void:
 			_wheel_angle += TAU
 		set_process(false)
 		_finish_spin()
+
+func _input(event: InputEvent) -> void:
+	ControllerHints.route_table_stick(event, self)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
@@ -244,7 +250,7 @@ func _pad_move_segment(direction: int) -> bool:
 		return true
 	_pad_focus_spin = false
 	_pad_seg_idx = int(posmod(_pad_seg_idx + direction, SEG_LABELS.size()))
-	AudioManager.play_ui_click()
+	AudioManager.play_ui_click(-14.0)
 	_refresh()
 	_flash_msg(_tr("커서: %s", "Cursor: %s") % _segment_display_label(_pad_seg_idx), "#d8dbe8")
 	return true
@@ -253,7 +259,7 @@ func _pad_focus_segments() -> bool:
 	if _phase != Phase.IDLE:
 		return true
 	_pad_focus_spin = false
-	AudioManager.play_ui_click()
+	AudioManager.play_ui_click(-14.0)
 	_refresh()
 	return true
 
@@ -261,7 +267,7 @@ func _pad_focus_spin_target() -> bool:
 	if _phase != Phase.IDLE:
 		return true
 	_pad_focus_spin = true
-	AudioManager.play_ui_click()
+	AudioManager.play_ui_click(-14.0)
 	_refresh()
 	return true
 
@@ -338,6 +344,8 @@ func _select_segment(seg: int) -> void:
 	_refresh()
 
 func _select_stake(s: int) -> void:
+	if _phase != Phase.IDLE:
+		return
 	_stake = s
 	AudioManager.play("casino_coin")
 	_refresh()
@@ -351,6 +359,8 @@ func _do_spin() -> void:
 		_flash_msg(_tr("현금이 부족합니다", "Not enough cash"), "#e85d5d"); return
 
 	GameState.add_money(-float(_stake))
+	AudioManager.play_haptic(&"commit_wager")
+	_quiet_wheel = bool(SaveManager.get_setting("reduce_motion", false))
 
 	_result_seg          = BigWheel.spin(_rng)
 	_target_angle        = _compute_target(_result_seg)
@@ -386,6 +396,7 @@ func _compute_target(seg: int) -> float:
 func _finish_spin() -> void:
 	var seg: int      = _result_seg
 	var won: bool     = (seg == _bet_segment)
+	FloorLights.floor_cue(self, 1.0 if won else 0.25)
 	var payout: float = float(SEG_PAYOUTS[seg])
 	var wagered: int  = _stake
 
@@ -416,10 +427,12 @@ func _finish_spin() -> void:
 	_refresh()
 
 	# 포인터 pulse: 1.0 → 1.4 → 1.0 (0.3초)
-	_pulse_pointer()
+	if not _quiet_wheel:
+		_pulse_pointer()
 
 	# 당첨 세그먼트 깜빡임 연출 (스핀 완료 직후)
-	_flash_winner_segment()
+	if not _quiet_wheel:
+		_flash_winner_segment()
 
 	if won:
 		var win_amount: int = int(float(wagered) * payout)
@@ -485,7 +498,7 @@ func _update_count_label(val: int) -> void:
 		var seg: int = _result_seg
 		var lbl_str: String = _segment_display_label(seg)
 		_count_label_ref.text = _tr("당첨!  %s배   +%s", "Win!  %s x   +%s") % [
-			lbl_str, GameState.format_money(float(val))]
+			lbl_str, Readout.won(float(val))]
 
 # ── UI 빌드 ──────────────────────────────────────────────────
 func _build_ui() -> void:
@@ -502,7 +515,7 @@ func _build_ui() -> void:
 		bg_img.set_anchors_preset(Control.PRESET_FULL_RECT)
 		bg_img.texture = load(_BG_PATH) as Texture2D
 		bg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		bg_img.stretch_mode = TextureRect.STRETCH_SCALE
+		FloorLights.light_floor(self, bg_img, Color(UIStyle.C_ACCENT_PURPLE))
 		bg_img.modulate = Color(1, 1, 1, 0.28)
 		bg_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(bg_img)
@@ -564,7 +577,7 @@ func _build_ui() -> void:
 
 	var root_vbox := VBoxContainer.new()
 	root_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	root_vbox.add_theme_constant_override("separation", 8)
+	root_vbox.add_theme_constant_override("separation", 4)
 	outer.add_child(root_vbox)
 
 	var lamp_row := HBoxContainer.new()
@@ -612,8 +625,8 @@ func _build_ui() -> void:
 	# ── 세그먼트 베팅 버튼 (6개) ──
 	var bet_title := Label.new()
 	bet_title.text = _tr("베팅 구역 선택", "Choose Segment")
-	bet_title.add_theme_font_size_override("font_size", 11)
-	bet_title.add_theme_color_override("font_color", Color("#7a5a2a"))
+	bet_title.add_theme_font_size_override("font_size", 15)
+	bet_title.add_theme_color_override("font_color", Readout.MUTED)
 	_f(bet_title)
 	root_vbox.add_child(bet_title)
 
@@ -637,8 +650,8 @@ func _build_ui() -> void:
 	# ── 스테이크 버튼 ──
 	var stake_title := Label.new()
 	stake_title.text = _tr("베팅 금액", "Stake")
-	stake_title.add_theme_font_size_override("font_size", 11)
-	stake_title.add_theme_color_override("font_color", Color("#7a5a2a"))
+	stake_title.add_theme_font_size_override("font_size", 15)
+	stake_title.add_theme_color_override("font_color", Readout.MUTED)
 	_f(stake_title)
 	root_vbox.add_child(stake_title)
 
@@ -650,7 +663,7 @@ func _build_ui() -> void:
 		var captured_s: int    = s
 		var selected_now: bool = (s == _stake)
 		var sb := _make_btn(
-			GameState.format_money(float(s)),
+			GameState.format_money_compact(s),
 			func(): _select_stake(captured_s),
 			"#2a1a0a" if selected_now else "#100a04",
 			"#f39c12" if selected_now else "#2a1a08"
@@ -684,16 +697,19 @@ func _build_ui() -> void:
 	action_row.add_child(exit_btn)
 
 	# ── 최근 결과 ──
+	var recent := HBoxContainer.new()
+	recent.add_theme_constant_override("separation", 14)
+	root_vbox.add_child(recent)
 	var hist_title := Label.new()
 	hist_title.text = _tr("최근 결과", "Recent Results")
-	hist_title.add_theme_font_size_override("font_size", 11)
-	hist_title.add_theme_color_override("font_color", Color("#5a3a1a"))
+	hist_title.add_theme_font_size_override("font_size", 15)
+	hist_title.add_theme_color_override("font_color", Readout.MUTED)
 	_f(hist_title)
-	root_vbox.add_child(hist_title)
+	recent.add_child(hist_title)
 
 	_history_box = HBoxContainer.new()
 	_history_box.add_theme_constant_override("separation", 5)
-	root_vbox.add_child(_history_box)
+	recent.add_child(_history_box)
 
 	_pad_hint_lbl = RichTextLabel.new()
 	_pad_hint_lbl.bbcode_enabled = true
@@ -701,24 +717,28 @@ func _build_ui() -> void:
 	_pad_hint_lbl.scroll_active = false
 	_pad_hint_lbl.visible = false
 	_pad_hint_lbl.custom_minimum_size = Vector2(0, 18)
-	_pad_hint_lbl.add_theme_font_size_override("normal_font_size", 11)
+	_pad_hint_lbl.add_theme_font_size_override("normal_font_size", 16)
 	_pad_hint_lbl.add_theme_color_override("default_color", Color("#aeb6ca"))
 	_f(_pad_hint_lbl, true)
 	root_vbox.add_child(_pad_hint_lbl)
 
 	# ── 잔액 ──
-	_balance_lbl = Readout.strip(root_vbox)
+	_balance_lbl = Readout.strip(recent)
+	_balance_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_balance_lbl.alignment = BoxContainer.ALIGNMENT_END
 
 	# ── 플래시 메시지 ──
 	_msg_lbl = Label.new()
-	_msg_lbl.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_msg_lbl.offset_top = -72
-	_msg_lbl.offset_bottom = -42
+	_msg_lbl.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	_msg_lbl.offset_left = -372
+	_msg_lbl.offset_right = -16
+	_msg_lbl.offset_top = 75
+	_msg_lbl.offset_bottom = 114
 	_msg_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if _font_bold: _msg_lbl.add_theme_font_override("font", _font_bold)
 	_msg_lbl.add_theme_font_size_override("font_size", 17)
 	_msg_lbl.visible = false
-	add_child(_msg_lbl)
+	_wheel_ctrl.add_child(_msg_lbl)
 
 # ── 휠 드로우 콜백 ────────────────────────────────────────────
 func _on_wheel_draw() -> void:
@@ -727,7 +747,7 @@ func _on_wheel_draw() -> void:
 	var sz: Vector2 = _wheel_ctrl.size
 	var cx: float   = sz.x * 0.5
 	var cy: float   = sz.y * 0.5
-	var r: float    = minf(WHEEL_RADIUS, minf(cx, cy) - 22.0)
+	var r: float    = minf(WHEEL_RADIUS, minf(cx, cy) - 34.0)
 	if r < 20.0:
 		return
 
@@ -738,11 +758,15 @@ func _on_wheel_draw() -> void:
 	_wheel_ctrl.draw_circle(Vector2(cx, cy), r + 25.0, Color("#241006"))
 	_wheel_ctrl.draw_arc(Vector2(cx, cy), r + 25.0, 0.0, TAU, 128, Color("#f39c12"), 4.5)
 	_wheel_ctrl.draw_arc(Vector2(cx, cy), r + 17.0, 0.0, TAU, 128, Color("#7a4f1a"), 5.0)
-	for pin in range(18):
-		var a_pin: float = float(pin) / 18.0 * TAU
+	for pin in range(36):
+		var a_pin: float = float(pin) / 36.0 * TAU
 		var p_pin := Vector2(cx + cos(a_pin) * (r + 20.0), cy + sin(a_pin) * (r + 20.0))
-		_wheel_ctrl.draw_circle(p_pin, 3.0, Color("#ffe08a"))
-		_wheel_ctrl.draw_circle(p_pin, 1.3, Color("#7a4a12"))
+		var level := 0.72
+		if _phase == Phase.SPINNING and not _quiet_wheel:
+			level = 0.60 + 0.40 * cos(3.0 * a_pin - _spin_elapsed * 6.0)
+		_wheel_ctrl.draw_circle(p_pin, 7.5, Color(Readout.Brand.GOLD, 0.22 * level), true, -1, true)
+		_wheel_ctrl.draw_circle(p_pin, 3.4, Color("#ffe08a", level), true, -1, true)
+		_wheel_ctrl.draw_circle(p_pin, 1.3, Color(Color.WHITE, level), true, -1, true)
 
 	for slot_idx in range(BIG_WHEEL_SLOT_LAYOUT.size()):
 		var seg: int = int(BIG_WHEEL_SLOT_LAYOUT[slot_idx])
@@ -766,7 +790,10 @@ func _on_wheel_draw() -> void:
 		for step in range(5):
 			var a: float = lerp(a0, a1, float(step) / 4.0)
 			points.append(Vector2(cx + cos(a) * r, cy + sin(a) * r))
-		_wheel_ctrl.draw_colored_polygon(points, seg_col)
+		_wheel_ctrl.draw_colored_polygon(points, seg_col.darkened(0.21))
+		_wheel_ctrl.draw_arc(Vector2(cx, cy), r * 0.92, a0, a1, 5, seg_col, r * 0.10, true)
+		if seg == _bet_segment:
+			_wheel_ctrl.draw_circle(Vector2(cx, cy) + Vector2.from_angle(mid_a) * r * 0.91, 3.6, Color.WHITE, true, -1, true)
 
 		if is_result:
 			_wheel_ctrl.draw_arc(Vector2(cx, cy), r * 0.97, a0, a1, 6, Color(1.0, 1.0, 1.0, 0.90), 4.0)
@@ -775,21 +802,20 @@ func _on_wheel_draw() -> void:
 		var ly: float = cy + sin(a0) * r
 		_wheel_ctrl.draw_line(Vector2(cx, cy), Vector2(lx, ly), Color(0.05, 0.05, 0.05, 0.70), 1.4)
 
-		var lr: float = r * 0.72
-		var lx2: float = cx + cos(mid_a) * lr
-		var ly2: float = cy + sin(mid_a) * lr
-		var fs: int = 10 if lbl_str.length() <= 2 else 8
-		var label_col: Color = Color("#2a1207") if seg in [3, 5] else Color.WHITE
-		_wheel_ctrl.draw_string(f,
-			Vector2(lx2 - float(fs) * float(lbl_str.length()) * 0.28, ly2 + float(fs) * 0.4),
-			lbl_str, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, label_col)
+		var turn := mid_a + (PI if cos(mid_a) < 0 else 0.0)
+		_wheel_ctrl.draw_set_transform(Vector2(cx, cy) + Vector2.from_angle(mid_a) * r * 0.755, turn)
+		_wheel_ctrl.draw_string(_font_bold if _font_bold else f, Vector2(-11, 4), lbl_str,
+			HORIZONTAL_ALIGNMENT_CENTER, 22, 12, Color.WHITE)
+		_wheel_ctrl.draw_set_transform(Vector2.ZERO)
 
 	# 외곽 테두리
 	_wheel_ctrl.draw_arc(Vector2(cx, cy), r, 0.0, TAU, 96, Color("#2a1207"), 5.0)
 	_wheel_ctrl.draw_arc(Vector2(cx, cy), r + 2.0, 0.0, TAU, 96, Color("#d19a3f"), 3.0)
-	_wheel_ctrl.draw_arc(Vector2(cx, cy), r * 0.72, 0.0, TAU, 96, Color(1, 1, 1, 0.16), 1.0)
+	_wheel_ctrl.draw_arc(Vector2(cx, cy), r * 0.63, 0.0, TAU, 96, Color(1, 1, 1, 0.16), 1.0)
 
 	# 허브 (중심)
+	for layer in range(8):
+		_wheel_ctrl.draw_circle(Vector2(cx, cy), 38.0 - layer * 2, Color("#0a0804", 0.12))
 	_wheel_ctrl.draw_circle(Vector2(cx, cy), 22.0, Color("#0a0804"))
 	_wheel_ctrl.draw_arc(Vector2(cx, cy), 22.0, 0.0, TAU, 48, Color("#f39c12"), 3.0)
 	_wheel_ctrl.draw_circle(Vector2(cx, cy), 8.0, Color("#f0b429"))
@@ -807,42 +833,50 @@ func _on_wheel_draw() -> void:
 	_wheel_ctrl.draw_colored_polygon(PackedVector2Array([pt_tip, pt_l, pt_r]), Color("#e74c3c"))
 	_wheel_ctrl.draw_polyline(PackedVector2Array([pt_tip, pt_l, pt_r, pt_tip]), Color(1, 1, 1, 0.7), 1.5 * ps)
 
-	var stand_top := cy + r + 12.0
-	_wheel_ctrl.draw_rect(Rect2(Vector2(cx - 16.0, stand_top), Vector2(32.0, 34.0)), Color("#170b05"), true)
-	_wheel_ctrl.draw_rect(Rect2(Vector2(cx - 16.0, stand_top), Vector2(32.0, 34.0)), Color("#7a4f1a"), false, 2.0)
-	_wheel_ctrl.draw_rect(Rect2(Vector2(cx - 92.0, stand_top + 34.0), Vector2(184.0, 10.0)), Color("#2a1407"), true)
+	var stand_top := cy + r + 20.0
+	_wheel_ctrl.draw_rect(Rect2(Vector2(cx - 16.0, stand_top), Vector2(32.0, 9.0)), Color("#170b05"), true)
+	_wheel_ctrl.draw_rect(Rect2(Vector2(cx - 16.0, stand_top), Vector2(32.0, 9.0)), Color("#7a4f1a"), false, 2.0)
+	_wheel_ctrl.draw_rect(Rect2(Vector2(cx - 92.0, stand_top + 9.0), Vector2(184.0, 5.0)), Color("#2a1407"), true)
 
-	_draw_result_plate(Vector2(cx + r + 58.0, cy - 72.0), f)
+	_draw_result_plate(Vector2(cx + 202.0, cy - 66.0), f)
+	_draw_result_plate(Vector2(cx - 462.0, cy - 66.0), f, true)
 
-func _draw_result_plate(pos: Vector2, font: Font) -> void:
+func _draw_result_plate(pos: Vector2, font: Font, ticket := false) -> void:
 	if not is_instance_valid(_wheel_ctrl):
 		return
-	var rect := Rect2(pos, Vector2(190.0, 112.0))
+	var rect := Rect2(pos, Vector2(260.0, 112.0))
 	var accent := Color("#f39c12")
-	var title := "READY"
-	var body := "PLACE BET"
-	var sub := "SELECT A WEDGE"
-	if _phase == Phase.SPINNING:
-		title = "SPINNING"
-		body = "NO MORE"
-		sub = "BETS"
+	var title := "BIG WHEEL"
+	var body := "SPIN" if _bet_segment >= 0 else "—"
+	var sub: String = _tr("베팅 구역 선택", "Choose Segment") if _bet_segment < 0 else _tr("베팅 금액", "Stake") + "  " + GameState.format_money(_stake)
+	if ticket:
+		title = _tr("베팅", "Bet")
+		body = _segment_display_label(_bet_segment) if _bet_segment >= 0 else "—"
+		sub = GameState.format_money(_stake)
+		if _bet_segment >= 0:
+			accent = Color(SEG_COLORS[_bet_segment]).lightened(0.32)
+	elif _phase == Phase.SPINNING:
+		title = "BIG WHEEL"
+		body = "SPIN"
+		sub = "NO MORE BETS"
 	elif _phase == Phase.RESULT and _result_seg >= 0:
-		accent = Color(str(SEG_COLORS[_result_seg]))
-		title = "WINNER"
-		body = "%s x" % _segment_display_label(_result_seg)
+		accent = Color(str(SEG_COLORS[_result_seg])).lightened(0.32)
+		title = Readout.word("result")
+		body = _segment_display_label(_result_seg)
 		sub = _tr("%.0f:1  /  %d칸", "%.0f:1  /  %d slots") % [float(SEG_PAYOUTS[_result_seg]), int(SEG_SLOTS[_result_seg])]
 	_wheel_ctrl.draw_rect(Rect2(rect.position + Vector2(0, 5), rect.size), Color(0, 0, 0, 0.30), true)
 	_wheel_ctrl.draw_rect(rect, Color(0.045, 0.020, 0.010, 0.86), true)
 	_wheel_ctrl.draw_rect(rect, Color(accent.r, accent.g, accent.b, 0.78), false, 2.0)
 	_wheel_ctrl.draw_string(font, rect.position + Vector2(15.0, 25.0), title,
-		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 30.0, 12, Color(1.0, 0.88, 0.55, 0.70))
+		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 30.0, 16, Readout.Brand.PAPER)
 	_wheel_ctrl.draw_string(font, rect.position + Vector2(15.0, 67.0), body,
 		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 30.0, 31, accent)
 	_wheel_ctrl.draw_string(font, rect.position + Vector2(15.0, 97.0), sub,
-		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 30.0, 12, Color(0.95, 0.88, 0.70, 0.72))
+		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 30.0, 19, Readout.Brand.PAPER)
 
 # ── 리프레시 ──────────────────────────────────────────────────
 func _refresh() -> void:
+	_wheel_ctrl.queue_redraw()
 	_refresh_hud()
 	_refresh_seg_btns()
 	_refresh_stake_btns()
@@ -864,36 +898,43 @@ func _refresh_seg_btns() -> void:
 		if not is_instance_valid(btn):
 			continue
 		var selected: bool   = (i == _bet_segment)
+		btn.text = ("✓ " if selected else "") + str(btn.get_meta("segment_label"))
 		var is_result_seg: bool = (_phase == Phase.RESULT and i == _result_seg and _result_seg >= 0)
-		var pad_cursor := _should_show_pad_cursor() and not _pad_focus_spin and i == _pad_seg_idx
+		var pad_cursor := _phase == Phase.IDLE and _should_show_pad_cursor() and not _pad_focus_spin and i == _pad_seg_idx
 		var col_hex: String  = str(SEG_COLORS[i])
 		var seg_col: Color   = Color(col_hex)
 		var st := StyleBoxFlat.new()
 		if pad_cursor:
-			st.bg_color = seg_col.darkened(0.15)
+			st.bg_color = seg_col.darkened(0.52)
 			st.border_color = Color("#f7e3a1")
 			st.set_border_width_all(4)
 		elif is_result_seg:
-			st.bg_color = seg_col.lightened(0.25)
+			st.bg_color = seg_col.darkened(0.56)
 			st.border_color = Color("#ffffff")
 			st.set_border_width_all(4)
 		elif selected:
-			st.bg_color = seg_col.darkened(0.25)
+			st.bg_color = seg_col.darkened(0.61)
 			st.border_color = Color("#f39c12")
 			st.set_border_width_all(3)
 		else:
 			st.bg_color = seg_col.darkened(0.60)
 			st.border_color = seg_col.lerp(Color("#45444a"), 0.78)
 			st.set_border_width_all(1)
+		if is_result_seg or selected:
+			st.bg_color = Readout.GAIN if is_result_seg else Readout.Brand.GOLD
+		if pad_cursor:
+			st.border_color = Color.WHITE
 		st.set_corner_radius_all(8)
 		st.content_margin_left = 8; st.content_margin_right = 8
-		st.content_margin_top = 8; st.content_margin_bottom = 8
+		st.content_margin_top = 4; st.content_margin_bottom = 4
 		var hov := st.duplicate() as StyleBoxFlat
-		hov.bg_color = seg_col.darkened(0.40)
+		hov.bg_color = st.bg_color.lightened(0.10)
 		btn.add_theme_stylebox_override("normal", st)
 		btn.add_theme_stylebox_override("hover", hov)
 		btn.add_theme_stylebox_override("pressed", hov)
-		btn.add_theme_color_override("font_color", Color.WHITE if (selected or is_result_seg or pad_cursor) else Color(1, 1, 1, 0.65))
+		var ink := Readout.Brand.INK if selected or is_result_seg else Color.WHITE
+		for key in [&"font_color", &"font_hover_color", &"font_pressed_color"]:
+			UIStyle.override_color(btn, key, ink)
 
 func _refresh_stake_btns() -> void:
 	for entry in _stake_btns:
@@ -914,7 +955,7 @@ func _refresh_stake_btns() -> void:
 		btn.add_theme_stylebox_override("normal", st)
 		btn.add_theme_stylebox_override("hover", hov)
 		btn.add_theme_stylebox_override("pressed", hov)
-		btn.add_theme_color_override("font_color", Color("#f0b429") if sel else Color("#8a6a3a"))
+		btn.add_theme_color_override("font_color", Color("#f0b429") if sel else Readout.Brand.PAPER)
 
 func _refresh_spin_btn() -> void:
 	if not is_instance_valid(_spin_btn):
@@ -944,7 +985,7 @@ func _refresh_spin_btn() -> void:
 	_spin_btn.add_theme_stylebox_override("hover", hov)
 	_spin_btn.add_theme_stylebox_override("pressed", hov)
 	_spin_btn.add_theme_stylebox_override("disabled", dis)
-	if _should_show_pad_cursor() and _pad_focus_spin:
+	if can_spin and _should_show_pad_cursor() and _pad_focus_spin:
 		_mark_pad_button(_spin_btn)
 
 func _refresh_pad_hint() -> void:
@@ -953,6 +994,9 @@ func _refresh_pad_hint() -> void:
 	var show_hint := _should_show_pad_cursor()
 	_pad_hint_lbl.visible = show_hint
 	if not show_hint:
+		return
+	if _phase != Phase.IDLE:
+		_pad_hint_lbl.text = ("[%s] " % ControllerHints.south() + _tr("다음 라운드", "Next Round")) if _phase == Phase.RESULT else "SPIN"
 		return
 	var target := "SPIN" if _pad_focus_spin else _segment_display_label(_pad_seg_idx)
 	_pad_hint_lbl.text = _tr(
@@ -979,7 +1023,7 @@ func _refresh_history() -> void:
 		var chip_panel := PanelContainer.new()
 		chip_panel.custom_minimum_size = Vector2(36, 36)
 		var cst := StyleBoxFlat.new()
-		cst.bg_color = Color(col_hex).darkened(0.15)
+		cst.bg_color = Color(col_hex).darkened(0.48)
 		cst.border_color = Color(col_hex).lightened(0.3)
 		cst.set_border_width_all(1)
 		cst.set_corner_radius_all(18)
@@ -989,7 +1033,7 @@ func _refresh_history() -> void:
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
-		lbl.add_theme_font_size_override("font_size", 11)
+		lbl.add_theme_font_size_override("font_size", 15)
 		lbl.add_theme_color_override("font_color", Color.WHITE)
 		if _font: lbl.add_theme_font_override("font", _font)
 		chip_panel.add_child(lbl)
@@ -997,7 +1041,7 @@ func _refresh_history() -> void:
 
 func _refresh_balance() -> void:
 	if is_instance_valid(_balance_lbl):
-		Readout.metrics(_balance_lbl, [[Readout.title("bank"), GameState.format_money(GameState.money), Readout.cash_color(GameState.money)],
+		Readout.metrics(_balance_lbl, [[Readout.title("bank"), Readout.won(GameState.money), Readout.cash_color(GameState.money)],
 			[Readout.word("stake"), GameState.format_money(_stake), Readout.Brand.PAPER]])
 
 # ── UI 헬퍼 ──────────────────────────────────────────────────
@@ -1022,6 +1066,7 @@ func _make_seg_btn(label_text: String, seg: int) -> Button:
 	var seg_col: Color   = Color(col_hex)
 	var btn := Button.new()
 	btn.text = label_text
+	btn.set_meta("segment_label", label_text)
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn.custom_minimum_size = Vector2(0, 68)
 	btn.focus_mode = Control.FOCUS_NONE
@@ -1031,14 +1076,14 @@ func _make_seg_btn(label_text: String, seg: int) -> Button:
 	st.set_border_width_all(1)
 	st.set_corner_radius_all(8)
 	st.content_margin_left = 8; st.content_margin_right = 8
-	st.content_margin_top = 8; st.content_margin_bottom = 8
+	st.content_margin_top = 4; st.content_margin_bottom = 4
 	var hov := st.duplicate() as StyleBoxFlat
-	hov.bg_color = seg_col.darkened(0.40)
+	hov.bg_color = st.bg_color.lightened(0.10)
 	btn.add_theme_stylebox_override("normal", st)
 	btn.add_theme_stylebox_override("hover", hov)
 	btn.add_theme_stylebox_override("pressed", hov)
 	btn.add_theme_color_override("font_color", Color(1, 1, 1, 0.65))
-	btn.add_theme_font_size_override("font_size", 12)
+	btn.add_theme_font_size_override("font_size", 17)
 	if _font: btn.add_theme_font_override("font", _font)
 	btn.pressed.connect(func(): _select_segment(seg))
 	return btn
@@ -1054,7 +1099,7 @@ func _make_btn(label_text: String, cb: Callable, bg: String, border: String) -> 
 	st.set_border_width_all(1)
 	st.set_corner_radius_all(6)
 	st.content_margin_left = 12; st.content_margin_right = 12
-	st.content_margin_top = 8; st.content_margin_bottom = 8
+	st.content_margin_top = 4; st.content_margin_bottom = 4
 	var hov := st.duplicate() as StyleBoxFlat
 	hov.bg_color = Color(bg).lightened(0.12)
 	var dis := StyleBoxFlat.new()
@@ -1068,7 +1113,7 @@ func _make_btn(label_text: String, cb: Callable, bg: String, border: String) -> 
 	btn.add_theme_stylebox_override("disabled", dis)
 	btn.add_theme_color_override("font_color", Color("#dce4f0"))
 	btn.add_theme_color_override("font_disabled_color", Color("#3a3a2a"))
-	btn.add_theme_font_size_override("font_size", 14)
+	btn.add_theme_font_size_override("font_size", 17)
 	if _font: btn.add_theme_font_override("font", _font)
 	btn.pressed.connect(cb)
 	return btn

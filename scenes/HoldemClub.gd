@@ -9,7 +9,6 @@ signal closed
 const TH := preload("res://systems/TexasHoldem.gd")
 const CARD_BACK_TEX := preload("res://assets/ui/card_back.png")
 const CARD_FRONT_TEX := preload("res://assets/ui/card_front_base.svg")
-const CHIP_TEX := preload("res://assets/ui/chips/chip_10k.svg")
 
 const SMALL_BLIND := 5_000
 const BIG_BLIND   := 10_000
@@ -74,7 +73,6 @@ var _custom_raise_amount: int = 0  # 커스텀 레이즈 입력값 (0이면 미�
 var _hand_start_stack: int = 0    # 이번 손 블라인드 차감 전 보유 칩
 # UI 노드
 var _header_lbl: RichTextLabel
-var _pot_lbl: Label
 var _community_row: HBoxContainer
 var _hole_row: HBoxContainer
 var _opp_rows: Array = []
@@ -84,6 +82,7 @@ var _msg_lbl: RichTextLabel
 var _action_panel: Control
 var _stack_lbl: Label
 var _flash_layer: ColorRect
+var _winning_five: Array = []
 var _last_winner_idx: int = -99   # -99=미정, -1=플레이어, 0/1=AI
 var _last_phase_banner := ""
 var _showdown_title := ""
@@ -163,6 +162,10 @@ func _open_session() -> void:
 	if mastery >= 3:
 		_opp[0]["aggression"] = 0.55  # 마스터: 둘 다 강해짐
 	visible = true
+
+func _input(event: InputEvent) -> void:
+	ControllerHints.route_table_stick(event, self)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
@@ -449,6 +452,7 @@ func _deal_next_hand() -> void:
 	_player_bet = 0
 	_opp_bets = [0, 0]
 	_max_bet = 0
+	_winning_five.clear()
 	_last_winner_idx = -99
 	_showdown_title = ""
 	_showdown_detail = ""
@@ -466,9 +470,9 @@ func _deal_next_hand() -> void:
 	AudioManager.play_varied("chip_place")
 	_play_card_sound_sequence(2, 0.12)
 	AudioManager.play_haptic(&"commit_wager")
-	_show_table_banner(_phase_banner_label("NEW HAND"), Color("#c9a227"), 0.65)
+	_show_table_banner(_phase_banner_label("NEW HAND"), Readout.Brand.GOLD, 0.65)
 	_spawn_chip_burst(Color("#f0b429"), Vector2(0.50, 0.47), 6)
-	_screen_flash(Color("#c9a227"), 0.10, 0.22)
+	_screen_flash(Readout.Brand.GOLD, 0.10, 0.22)
 	# 홀 카드 딜 애니메이션 — 카드 2장 순서대로 scale 팝
 	if is_instance_valid(_hole_row):
 		var delay := 0.0
@@ -533,9 +537,9 @@ func _player_pad_actions() -> Array:
 		var pot_raise := mini(_pot + to_call, _player_stack)
 		if third_pot > min_raise:
 			actions.append({"id": "raise", "amount": third_pot, "label": "1/3 Pot"})
-		if half_pot > third_pot:
+		if half_pot > third_pot and half_pot < _player_stack:
 			actions.append({"id": "raise", "amount": half_pot, "label": "Half Pot"})
-		if pot_raise > half_pot:
+		if pot_raise > half_pot and pot_raise < _player_stack:
 			actions.append({"id": "raise", "amount": pot_raise, "label": "Pot"})
 		actions.append({"id": "raise", "amount": _player_stack, "label": "All-In"})
 	_sync_pad_action_idx(actions)
@@ -578,6 +582,7 @@ func _render_table() -> void:
 	# 헤더 + 세션 통계
 	var hdr := RichTextLabel.new()
 	hdr.bbcode_enabled = true
+	UIStyle.override_color(hdr, "default_color", Readout.Brand.PAPER)
 	var phase_names := [
 		LocaleManager.ui_context("ui.holdem.setup_action", "설정", "Setup"),
 		_tr("프리플랍", "Preflop"),
@@ -594,6 +599,7 @@ func _render_table() -> void:
 			roundi(float(_session_won) / float(total_hands) * 100.0), _session_won, _session_lost]
 	hdr.text = _tr("[b][color=#f0b429]지하 홀덤 클럽[/color][/b]   [color=#3a4a5a]%s[/color]%s", "[b][color=#f0b429]Underground Hold'em Club[/color][/b]   [color=#3a4a5a]%s[/color]%s") % [
 		phase_names[_phase], winrate_str]
+	hdr.text = hdr.text.replace("#3a4a5a", UIStyle.C_TEXT_SECONDARY).replace("#5a6a7a", UIStyle.C_TEXT_SECONDARY)
 	hdr.fit_content = true
 	hdr.scroll_active = false
 	_f(hdr, true)
@@ -603,7 +609,7 @@ func _render_table() -> void:
 	if not _hand_history.is_empty():
 		var hist_rt := RichTextLabel.new()
 		hist_rt.bbcode_enabled = true; hist_rt.fit_content = true; hist_rt.scroll_active = false
-		_f(hist_rt); hist_rt.add_theme_font_size_override("normal_font_size", 11)
+		_f(hist_rt); hist_rt.add_theme_font_size_override("normal_font_size", 16)
 		var parts: Array = []
 		for h in _hand_history:
 			var col := "#5de89c" if h["won"] else "#e85d5d"
@@ -611,24 +617,6 @@ func _render_table() -> void:
 			parts.append("[color=%s]%s%s[/color]" % [col, icon, str(h["hand"]).substr(0, 3)])
 		hist_rt.text = _tr("히스토리: ", "History: ") + "  ".join(parts)
 		root.add_child(hist_rt)
-
-	var pot_box := HBoxContainer.new()
-	pot_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	pot_box.add_theme_constant_override("separation", 8)
-	root.add_child(pot_box)
-	if CHIP_TEX != null:
-		var chip := TextureRect.new()
-		chip.custom_minimum_size = Vector2(24, 24)
-		chip.texture = CHIP_TEX
-		chip.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		chip.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		pot_box.add_child(chip)
-	_pot_lbl = Label.new()
-	_pot_lbl.text = "%s  %s" % [_tr("팟", "POT"), _fmt(_pot)]
-	_pot_lbl.add_theme_font_size_override("font_size", 18)
-	_pot_lbl.add_theme_color_override("font_color", Color("#f0b429"))
-	_f(_pot_lbl, true)
-	pot_box.add_child(_pot_lbl)
 
 	root.add_child(_sep())
 	_build_table_surface(root)
@@ -638,8 +626,8 @@ func _render_table() -> void:
 		var hand := TH.best_hand(_hole + _community)
 		var hint := Label.new()
 		hint.text = _tr("현재: %s", "Current: %s") % TH.rank_name(hand[0])
-		hint.add_theme_font_size_override("font_size", 11)
-		hint.add_theme_color_override("font_color", Color("#c9a227"))
+		hint.add_theme_font_size_override("font_size", 16)
+		hint.add_theme_color_override("font_color", Readout.Brand.GOLD)
 		_f(hint)
 		root.add_child(hint)
 
@@ -647,7 +635,7 @@ func _render_table() -> void:
 	_msg_lbl = RichTextLabel.new()
 	_msg_lbl.bbcode_enabled = true
 	_msg_lbl.text = ""
-	_msg_lbl.add_theme_font_size_override("normal_font_size", 12)
+	_msg_lbl.add_theme_font_size_override("normal_font_size", 18)
 	_msg_lbl.fit_content = true
 	_msg_lbl.scroll_active = false
 	_msg_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -661,7 +649,7 @@ func _render_table() -> void:
 
 func _build_table_surface(parent: VBoxContainer) -> void:
 	var table := Control.new()
-	table.custom_minimum_size = Vector2(0, 420)
+	table.custom_minimum_size = Vector2(0, 456)
 	table.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	table.draw.connect(func(): _draw_holdem_surface(table))
 	parent.add_child(table)
@@ -669,35 +657,36 @@ func _build_table_surface(parent: VBoxContainer) -> void:
 
 	_build_holdem_seat(table, 0, _opp_name(0), _opp[0]["hole"], int(_opp[0]["stack"]),
 			int(_opp_bets[0]), bool(_opp[0]["folded"]), _phase == Phase.SHOWDOWN and not bool(_opp[0]["folded"]),
-			0.06, 0.07, 0.34, 0.37)
+			0.035, 0.04, 0.30, 0.36)
 	_build_holdem_seat(table, 1, _opp_name(1), _opp[1]["hole"], int(_opp[1]["stack"]),
 			int(_opp_bets[1]), bool(_opp[1]["folded"]), _phase == Phase.SHOWDOWN and not bool(_opp[1]["folded"]),
-			0.66, 0.07, 0.94, 0.37)
+			0.70, 0.04, 0.965, 0.36)
 
 	var pot_center := VBoxContainer.new()
 	pot_center.alignment = BoxContainer.ALIGNMENT_CENTER
 	pot_center.anchor_left = 0.42
-	pot_center.anchor_top = 0.35
+	pot_center.anchor_top = 0.235
 	pot_center.anchor_right = 0.58
-	pot_center.anchor_bottom = 0.49
+	pot_center.anchor_bottom = 0.375
 	pot_center.offset_left = 0
 	pot_center.offset_top = 0
 	pot_center.offset_right = 0
 	pot_center.offset_bottom = 0
+	pot_center.visible = _phase != Phase.SHOWDOWN
 	table.add_child(pot_center)
 
 	var pot_title := Label.new()
 	pot_title.text = _tr("팟", "POT")
 	pot_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	pot_title.add_theme_font_size_override("font_size", 10)
-	pot_title.add_theme_color_override("font_color", Color("#8b7650"))
+	pot_title.add_theme_font_size_override("font_size", 16)
+	pot_title.add_theme_color_override("font_color", Readout.Brand.PAPER)
 	_f(pot_title, true)
 	pot_center.add_child(pot_title)
 
 	var pot_amount := Label.new()
 	pot_amount.text = _fmt(_pot)
 	pot_amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	pot_amount.add_theme_font_size_override("font_size", 17)
+	pot_amount.add_theme_font_size_override("font_size", 26)
 	pot_amount.add_theme_color_override("font_color", Color("#f0b429"))
 	_f(pot_amount, true)
 	pot_center.add_child(pot_amount)
@@ -705,9 +694,9 @@ func _build_table_surface(parent: VBoxContainer) -> void:
 	var comm_box := VBoxContainer.new()
 	comm_box.add_theme_constant_override("separation", 5)
 	comm_box.anchor_left = 0.29
-	comm_box.anchor_top = 0.48
+	comm_box.anchor_top = 0.385
 	comm_box.anchor_right = 0.71
-	comm_box.anchor_bottom = 0.72
+	comm_box.anchor_bottom = 0.65
 	comm_box.offset_left = 0
 	comm_box.offset_top = 0
 	comm_box.offset_right = 0
@@ -717,8 +706,8 @@ func _build_table_surface(parent: VBoxContainer) -> void:
 	var comm_lbl := Label.new()
 	comm_lbl.text = _tr("공개 카드", "BOARD")
 	comm_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	comm_lbl.add_theme_font_size_override("font_size", 10)
-	comm_lbl.add_theme_color_override("font_color", Color("#7d8ea0"))
+	comm_lbl.add_theme_font_size_override("font_size", 16)
+	comm_lbl.add_theme_color_override("font_color", Readout.Brand.PAPER)
 	_f(comm_lbl, true)
 	comm_box.add_child(comm_lbl)
 
@@ -728,12 +717,12 @@ func _build_table_surface(parent: VBoxContainer) -> void:
 	comm_box.add_child(comm_row)
 	_community_row = comm_row
 	for c in _community:
-		comm_row.add_child(_card_label(c))
+		comm_row.add_child(_card_label(c, c in _winning_five))
 	for _j in range(5 - _community.size()):
 		comm_row.add_child(_card_placeholder())
 
 	_build_holdem_seat(table, -1, _player_display_name(), _hole, _player_stack, _player_bet, _player_folded,
-			true, 0.36, 0.72, 0.64, 0.98)
+			true, 0.34, 0.67, 0.66, 0.995)
 	_add_showdown_panel(table)
 	table.queue_redraw()
 
@@ -777,7 +766,7 @@ func _add_showdown_panel(parent: Control) -> void:
 
 	var kicker := Label.new()
 	kicker.text = _phase_banner_label("SHOWDOWN")
-	kicker.add_theme_font_size_override("font_size", 10)
+	kicker.add_theme_font_size_override("font_size", 15)
 	kicker.add_theme_color_override("font_color", Color("#8e98ad"))
 	_f(kicker, true)
 	text_box.add_child(kicker)
@@ -791,7 +780,7 @@ func _add_showdown_panel(parent: Control) -> void:
 
 	var detail := Label.new()
 	detail.text = _showdown_detail
-	detail.add_theme_font_size_override("font_size", 12)
+	detail.add_theme_font_size_override("font_size", 16)
 	detail.add_theme_color_override("font_color", Color("#c7d0dd"))
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_f(detail)
@@ -823,20 +812,20 @@ func _build_holdem_seat(parent: Control, seat_idx: int, title: String, cards: Ar
 	parent.add_child(panel)
 
 	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.01, 0.015, 0.02, 0.58)
-	st.border_color = Color("#f0b429") if _last_winner_idx == seat_idx else Color(0.38, 0.48, 0.58, 0.34)
+	st.bg_color = Color(0.01, 0.015, 0.02, 0.88)
+	st.border_color = Color("#f0b429") if _last_winner_idx == seat_idx else (Color(Readout.Brand.GOLD, 0.72) if seat_idx == -1 and _phase != Phase.SHOWDOWN else Color(0.38, 0.48, 0.58, 0.46))
 	st.set_border_width_all(2 if _last_winner_idx == seat_idx else 1)
 	st.set_corner_radius_all(8)
 	panel.add_theme_stylebox_override("panel", st)
 
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 5)
+	box.add_theme_constant_override("separation", 2)
 	panel.add_child(box)
 
 	var title_lbl := Label.new()
 	title_lbl.text = ((_action_label("fold") if LocaleManager.language in ["ko", "ja", "zh-CN", "zh-TW"] else "FOLDED") + "  " if folded else "") + title
 	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_lbl.add_theme_font_size_override("font_size", 12)
+	title_lbl.add_theme_font_size_override("font_size", 18)
 	title_lbl.add_theme_color_override("font_color", Color("#5a5a5a") if folded else Color("#d7dde8"))
 	_f(title_lbl, true)
 	box.add_child(title_lbl)
@@ -856,15 +845,15 @@ func _build_holdem_seat(parent: Control, seat_idx: int, title: String, cards: Ar
 			card_row.add_child(_card_placeholder())
 	else:
 		for c in cards:
-			card_row.add_child(_card_label(c, seat_idx == -1) if reveal_cards else _card_back())
+			card_row.add_child(_card_label(c, c in _winning_five and seat_idx == _last_winner_idx) if reveal_cards else _card_back())
 
 	var stack_lbl := Label.new()
 	stack_lbl.text = "%s %s" % [_tr("보유 칩", "STACK"), _fmt(stack)]
 	if bet > 0:
 		stack_lbl.text += "   %s %s" % [_tr("베팅", "BET"), _fmt(bet)]
 	stack_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	stack_lbl.add_theme_font_size_override("font_size", 11)
-	stack_lbl.add_theme_color_override("font_color", Color("#92c98c") if not folded else Color("#4c5a4c"))
+	stack_lbl.add_theme_font_size_override("font_size", 18 if seat_idx < 0 else 16)
+	stack_lbl.add_theme_color_override("font_color", Readout.Brand.PAPER if not folded else Color("#4c5a4c"))
 	_f(stack_lbl)
 	box.add_child(stack_lbl)
 	if seat_idx == -1:
@@ -887,13 +876,14 @@ func _draw_holdem_surface(ctrl: Control) -> void:
 	ctrl.draw_circle(Vector2.ZERO, radius + 4.0, Color("#6b3b16"))
 	ctrl.draw_circle(Vector2.ZERO, radius - 8.0, Color("#062719"))
 	ctrl.draw_circle(Vector2.ZERO, radius - 34.0, Color("#083521"))
+	for inset in [-2, 6, 33, 38]:
+		ctrl.draw_arc(Vector2.ZERO, radius - inset, 0, TAU, 160, Color(Readout.Brand.GOLD, 0.52 if inset < 10 else 0.28), 1.6, true)
+	for pin in 28:
+		var point := Vector2.from_angle(float(pin) * TAU / 28.0) * (radius + 2.0)
+		ctrl.draw_circle(point, 2.3, Readout.Brand.GOLD, true, -1, true)
 	ctrl.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
-	var rail_col := Color(0.92, 0.74, 0.36, 0.18)
-	ctrl.draw_line(Vector2(sz.x * 0.18, sz.y * 0.50), Vector2(sz.x * 0.82, sz.y * 0.50), rail_col, 1.0)
-	ctrl.draw_line(Vector2(sz.x * 0.50, sz.y * 0.24), Vector2(sz.x * 0.50, sz.y * 0.80), rail_col, 1.0)
-
-	var pot_pos := Vector2(sz.x * 0.50, sz.y * 0.29)
+	var pot_pos := Vector2(sz.x * 0.50, sz.y * (0.32 if _phase == Phase.SHOWDOWN else 0.16))
 	_draw_chip_stack(ctrl, pot_pos, max(_pot, _big_blind()), 0.95)
 	if _phase == Phase.SHOWDOWN:
 		ctrl.draw_circle(pot_pos, 44.0, Color(1.0, 0.80, 0.25, 0.08))
@@ -916,9 +906,9 @@ func _draw_holdem_surface(ctrl: Control) -> void:
 		for i in range(4):
 			var p := pot_pos.lerp(target, (float(i) + 1.0) / 5.0)
 			ctrl.draw_circle(p, 4.0, Color(win_col.r, win_col.g, win_col.b, 0.50))
-	_draw_bet_stack(ctrl, Vector2(sz.x * 0.36, sz.y * 0.39), int(_opp_bets[0]), Color("#5d9ce8"))
-	_draw_bet_stack(ctrl, Vector2(sz.x * 0.64, sz.y * 0.39), int(_opp_bets[1]), Color("#e85d8c"))
-	_draw_bet_stack(ctrl, Vector2(sz.x * 0.50, sz.y * 0.66), _player_bet, Color("#f0b429"))
+	_draw_bet_stack(ctrl, Vector2(sz.x * 0.28, sz.y * 0.47), int(_opp_bets[0]), Color("#5d9ce8"))
+	_draw_bet_stack(ctrl, Vector2(sz.x * 0.72, sz.y * 0.47), int(_opp_bets[1]), Color("#e85d8c"))
+	_draw_bet_stack(ctrl, Vector2(sz.x * 0.305, sz.y * 0.755), _player_bet, Color("#f0b429"))
 
 	_draw_seat_silhouette(ctrl, opp0_pos, not bool(_opp[0]["folded"]), _last_winner_idx == 0, Color("#5d9ce8"))
 	_draw_seat_silhouette(ctrl, opp1_pos, not bool(_opp[1]["folded"]), _last_winner_idx == 1, Color("#e85d8c"))
@@ -949,7 +939,10 @@ func _draw_chip_stack(ctrl: Control, center: Vector2, amount: int, alpha: float 
 		ctrl.draw_circle(p + Vector2(0, 2), 10.0, Color(0, 0, 0, 0.30 * alpha))
 		ctrl.draw_circle(p, 10.0, col)
 		ctrl.draw_circle(p, 5.8, Color(0.02, 0.025, 0.03, 0.45 * alpha))
-		ctrl.draw_circle(p, 8.8, Color(1, 1, 1, 0.22 * alpha))
+		ctrl.draw_arc(p, 6.5, 0, TAU, 24, Color(1, 1, 1, 0.8 * alpha), 1.0, true)
+		for edge in 6:
+			var radial := Vector2.from_angle(edge * TAU / 6.0)
+			ctrl.draw_line(p + radial * 7.5, p + radial * 10.0, Color(1, 1, 1, alpha), 2.5, true)
 
 func _draw_bet_stack(ctrl: Control, pos: Vector2, amount: int, color: Color) -> void:
 	if amount <= 0:
@@ -962,9 +955,9 @@ func _draw_bet_stack(ctrl: Control, pos: Vector2, amount: int, color: Color) -> 
 		ctrl.draw_circle(p + Vector2(0, 1.5), 7.0, Color(0, 0, 0, 0.25))
 		ctrl.draw_circle(p, 7.0, chip_col)
 		ctrl.draw_circle(p, 3.6, Color(0.02, 0.025, 0.03, 0.45))
-	var f := ThemeDB.fallback_font
-	var text_width := maxf(48.0, f.get_string_size(_fmt(amount), HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x)
-	ctrl.draw_string(f, pos + Vector2(-text_width * 0.5, 24.0), _fmt(amount), HORIZONTAL_ALIGNMENT_CENTER, text_width, 10, Color(0.86, 0.90, 0.80, 0.78))
+	var f := _font_bold if _font_bold else ThemeDB.fallback_font
+	var text_width := maxf(48.0, f.get_string_size(_fmt(amount), HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x)
+	ctrl.draw_string(f, pos + Vector2(-text_width * 0.5, 24.0), _fmt(amount), HORIZONTAL_ALIGNMENT_CENTER, text_width, 15, Readout.Brand.PAPER)
 
 # ── 행동 순서 처리 ─────────────────────────────────────────────────
 func _process_action_turn() -> void:
@@ -1023,7 +1016,7 @@ func _show_player_actions() -> void:
 	var strength := TH.hand_strength(_hole, _community)
 	var win_pct: int = roundi(strength * 100.0)
 
-	var msg := _tr("당신의 차례", "Your turn")
+	var msg := Readout.rich(_tr("당신의 차례", "Your turn"), _tr("콜  %s", "Call  %s") % _fmt(mini(to_call, _player_stack)) if to_call > 0 else _tr("체크", "Check"), Readout.Brand.GOLD, 22)
 	if to_call > 0:
 		var equity_str: String
 		if win_pct > pot_odds_pct + 10:
@@ -1070,7 +1063,7 @@ func _show_player_actions() -> void:
 		var call_lbl := _tr("콜  %s", "Call  %s") % _fmt(mini(to_call, _player_stack))
 		var call_btn := _make_btn(call_lbl, func(): _player_action("call", to_call), "#1a3a2a")
 		call_btn.disabled = not can_call
-		call_btn.custom_minimum_size = Vector2(80, 36)
+		_price_action(call_btn, mini(to_call, _player_stack))
 		if _is_pad_action_active("call", mini(to_call, _player_stack), pad_actions):
 			_mark_pad_button(call_btn)
 		btn_row.add_child(call_btn)
@@ -1085,16 +1078,16 @@ func _show_player_actions() -> void:
 		var raise_options: Array = []
 		if third_pot > min_raise:
 			raise_options.append([_tr("1/3팟\n%s", "1/3 Pot\n%s") % _fmt(third_pot), third_pot])
-		if half_pot > third_pot:
+		if half_pot > third_pot and half_pot < _player_stack:
 			raise_options.append([_tr("하프팟\n%s", "Half Pot\n%s") % _fmt(half_pot), half_pot])
-		if pot_raise > half_pot:
+		if pot_raise > half_pot and pot_raise < _player_stack:
 			raise_options.append([_tr("팟\n%s", "Pot\n%s") % _fmt(pot_raise), pot_raise])
 		raise_options.append([_tr("올인\n%s", "All-In\n%s") % _fmt(_player_stack), _player_stack])
 
 		for opt in raise_options:
 			var amt: int = opt[1]
 			var raise_btn := _make_btn(opt[0], func(): _player_action("raise", amt), "#3a2a18")
-			raise_btn.custom_minimum_size = Vector2(72, 40)
+			_price_action(raise_btn, amt)
 			if _is_pad_action_active("raise", amt, pad_actions):
 				_mark_pad_button(raise_btn)
 			btn_row.add_child(raise_btn)
@@ -1104,6 +1097,26 @@ func _show_player_actions() -> void:
 	leave_btn.custom_minimum_size = Vector2(70, 40)
 	btn_row.add_child(leave_btn)
 	_add_pad_hint(vbox, _action_legend)
+
+# The first line names the action. The second always shows what leaves
+# the stack, including a short call and the call portion of a raise.
+func _price_action(btn: Button, amount: int) -> void:
+	var price := _fmt(amount)
+	btn.accessibility_name = btn.text
+	btn.text = btn.text.trim_suffix(price).strip_edges()
+	btn.custom_minimum_size = Vector2(80, 62)
+	for state in [&"normal", &"hover", &"pressed", &"focus"]:
+		var style := btn.get_theme_stylebox(state)
+		style.content_margin_bottom = 30
+	var value := UIStyle.make_label(price, 20, Readout.Brand.PAPER.to_html(), true, HORIZONTAL_ALIGNMENT_CENTER)
+	value.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	value.offset_top = -34
+	value.offset_bottom = -5
+	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	value.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	btn.add_child(value)
+	btn.custom_minimum_size.x = maxf(80, value.get_minimum_size().x + 16)
+
 
 func _player_action(action: String, amount: int) -> void:
 	if not _begin_player_action(): return
@@ -1235,8 +1248,8 @@ func _advance_phase() -> void:
 	var new_cards := 1 if banner in ["TURN", "RIVER"] else 3
 	_render_table()
 	_play_card_flip_sequence(new_cards, 0.10)
-	_show_table_banner(_phase_banner_label(banner), Color("#c9a227"), 0.62)
-	_screen_flash(Color("#c9a227"), 0.09, 0.20)
+	_show_table_banner(_phase_banner_label(banner), Readout.Brand.GOLD, 0.62)
+	_screen_flash(Readout.Brand.GOLD, 0.09, 0.20)
 	# 새로 공개된 카드들 scale 0→1 순차 팝인
 	if is_instance_valid(_community_row):
 		var total: int = _community_row.get_child_count()
@@ -1252,6 +1265,23 @@ func _advance_phase() -> void:
 				tw.tween_property(card, "scale", Vector2(1.0, 1.0), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 				delay += 0.14
 	_process_action_turn()
+
+# Reuse the evaluator's complete rank and kickers. Prefer the board if it
+# plays by itself. An uncontested pot must never imply a five-card hand.
+static func _winning_cards(hole: Array, board: Array, score: Array) -> Array:
+	if score.is_empty() or board.size() < 3:
+		return []
+	var cards := board + hole
+	for a in range(cards.size() - 4):
+		for b in range(a + 1, cards.size() - 3):
+			for c in range(b + 1, cards.size() - 2):
+				for d in range(c + 1, cards.size() - 1):
+					for e in range(d + 1, cards.size()):
+						var five := [cards[a], cards[b], cards[c], cards[d], cards[e]]
+						if TH.best_hand(five) == score:
+							return five
+	return []
+
 
 func _do_showdown() -> void:
 	if not _enter_showdown_phase(): return
@@ -1281,6 +1311,7 @@ func _do_showdown() -> void:
 					best_hand = opp_hand
 					winner_idx = i
 	_last_winner_idx = winner_idx
+	_winning_five = _winning_cards(_hole if winner_idx == -1 else _opp[winner_idx]["hole"], _community, best_hand)
 
 	# 팟 분배
 	var msg_parts: Array = []
@@ -1316,7 +1347,7 @@ func _do_showdown() -> void:
 		_shake_node(_content_root, 8.0, 0.28)
 
 	# 핸드 히스토리 기록
-	var hand_rank_name: String = TH.rank_name(best_hand[0]) if not best_hand.is_empty() else "?"
+	var hand_rank_name: String = TH.rank_name(best_hand[0]) if not best_hand.is_empty() else _action_label("fold")
 	_showdown_title = _tr("%s 승리", "%s Wins") % winner_name
 	_showdown_detail = _tr("%s · POT %s 정산", "%s · POT %s settled") % [hand_rank_name, _fmt(_pot)]
 	_showdown_net = hand_net
@@ -1401,7 +1432,7 @@ func _show_result_screen() -> void:
 
 	var played_lbl := Label.new()
 	played_lbl.text = _tr("%d핸드 플레이", "%d hands played") % _hands_played
-	played_lbl.add_theme_font_size_override("font_size", 13)
+	played_lbl.add_theme_font_size_override("font_size", 16)
 	played_lbl.add_theme_color_override("font_color", Color("#444b53"))
 	played_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(played_lbl)
@@ -1535,7 +1566,7 @@ func _content_vbox() -> VBoxContainer:
 	margin.add_theme_constant_override("margin_bottom", 20)
 	_content_root.add_child(margin)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
+	vb.add_theme_constant_override("separation", 6)
 	margin.add_child(vb)
 	margin.minimum_size_changed.connect(func():
 		if margin.is_inside_tree():
@@ -1548,7 +1579,7 @@ func _set_msg(text: String) -> void:
 
 func _card_label(card: Dictionary, highlight := false) -> Control:
 	var root := Control.new()
-	root.custom_minimum_size = Vector2(44, 60)
+	root.custom_minimum_size = Vector2(60, 80)
 
 	if CARD_FRONT_TEX != null:
 		var tex := TextureRect.new()
@@ -1574,18 +1605,22 @@ func _card_label(card: Dictionary, highlight := false) -> Control:
 		var ring_st := StyleBoxFlat.new()
 		ring_st.bg_color = Color(1.0, 0.92, 0.45, 0.10)
 		ring_st.border_color = Color("#f0b429")
-		ring_st.set_border_width_all(2)
+		ring_st.set_border_width_all(4)
+		ring_st.shadow_color = Color(Readout.Brand.GOLD, 0.54)
+		ring_st.shadow_size = 6
 		ring_st.set_corner_radius_all(5)
 		ring.add_theme_stylebox_override("panel", ring_st)
 		root.add_child(ring)
 
 	var lbl := Label.new()
-	lbl.text = TH.card_str(card)
+	lbl.text = TH.VAL_NAMES[int(card["value"])] + "\n" + TH.SUITS[int(card["suit"])]
+	UIStyle.override_color(lbl, "font_color", Color("#b4232c") if int(card["suit"]) in [1, 2] else Color("#141827"))
+	if not _winning_five.is_empty() and not highlight:
+		root.modulate = Color(0.66, 0.69, 0.71)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
-	lbl.add_theme_font_size_override("font_size", 13)
-	lbl.add_theme_color_override("font_color", Color("#b4232c") if int(card["suit"]) in [1, 2] else Color("#141827"))
+	lbl.add_theme_font_size_override("font_size", 24)
 	if _font_bold: lbl.add_theme_font_override("font", _font_bold)
 	root.add_child(lbl)
 	return root
@@ -1594,7 +1629,7 @@ func _card_back() -> Control:
 	# 이미지 카드 뒷면 (로드 실패 시 절차적 패널로 폴백)
 	if CARD_BACK_TEX != null:
 		var tex := TextureRect.new()
-		tex.custom_minimum_size = Vector2(44, 60)
+		tex.custom_minimum_size = Vector2(60, 80)
 		tex.texture = CARD_BACK_TEX
 		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -1618,7 +1653,7 @@ func _card_back() -> Control:
 
 func _card_placeholder() -> Control:
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(44, 60)
+	panel.custom_minimum_size = Vector2(60, 80)
 	var st := StyleBoxFlat.new()
 	st.bg_color = Color("#0a1520")
 	st.border_color = Color("#1a2530")
@@ -1635,6 +1670,8 @@ func _make_btn(text: String, callback: Callable, bg_color: String) -> Button:
 	var st := StyleBoxFlat.new()
 	st.bg_color = Color(bg_color)
 	st.set_corner_radius_all(6)
+	st.content_margin_top = 5
+	st.content_margin_bottom = 5
 	var hover_st := st.duplicate()
 	hover_st.bg_color = Color(bg_color).lightened(0.15)
 	var focus_st := st.duplicate()
@@ -1645,7 +1682,7 @@ func _make_btn(text: String, callback: Callable, bg_color: String) -> Button:
 	btn.add_theme_stylebox_override("pressed", hover_st)
 	btn.add_theme_stylebox_override("focus", focus_st)
 	btn.add_theme_color_override("font_color", Color("#e8eaf0"))
-	btn.add_theme_font_size_override("font_size", 13)
+	btn.add_theme_font_size_override("font_size", 18)
 	if _font: btn.add_theme_font_override("font", _font)
 	btn.pressed.connect(callback)
 	return btn
@@ -1694,7 +1731,7 @@ func _add_pad_hint(parent: Container, caption: Callable) -> void:
 	hint.bbcode_enabled = true
 	hint.fit_content = true
 	hint.scroll_active = false
-	hint.add_theme_font_size_override("normal_font_size", 11)
+	hint.add_theme_font_size_override("normal_font_size", 16)
 	hint.add_theme_color_override("default_color", Color("#aeb6ca"))
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_f(hint, true)
@@ -1708,9 +1745,14 @@ func _mark_pad_button(btn: Button) -> void:
 	var st := base.duplicate()
 	if st is StyleBoxFlat:
 		var flat := st as StyleBoxFlat
-		flat.bg_color = flat.bg_color.lightened(0.08)
-		flat.border_color = Color("#f0b429")
+		flat.bg_color = Readout.Brand.GOLD
+		flat.border_color = Color.WHITE
 		flat.set_border_width_all(3)
+		for key in [&"font_color", &"font_hover_color", &"font_pressed_color"]:
+			UIStyle.override_color(btn, key, Readout.Brand.INK)
+		for child in btn.get_children():
+			if child is Label:
+				UIStyle.override_color(child, "font_color", Readout.Brand.INK)
 	btn.add_theme_stylebox_override("normal", st)
 	btn.add_theme_stylebox_override("hover", st)
 	btn.add_theme_stylebox_override("pressed", st)
@@ -2040,7 +2082,7 @@ func _add_regulars_notebook(vb: VBoxContainer, shown: Array[String] = []) -> voi
 	book.fit_content = true
 	book.scroll_active = false
 	book.text = "\n".join(lines)
-	book.add_theme_font_size_override("normal_font_size", 12)
+	book.add_theme_font_size_override("normal_font_size", 16)
 	_f(book)
 	vb.add_child(book)
 
@@ -2063,7 +2105,7 @@ func _record_regulars_visit(vb: VBoxContainer) -> void:
 	lbl.fit_content = true
 	lbl.scroll_active = false
 	lbl.text = "[color=#9aa8b8]%s[/color]" % "\n\n".join(lines)
-	lbl.add_theme_font_size_override("normal_font_size", 12)
+	lbl.add_theme_font_size_override("normal_font_size", 16)
 	_f(lbl)
 	vb.add_child(lbl)
 

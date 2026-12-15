@@ -23,6 +23,7 @@ var _failures: Array[String] = []
 func _ready() -> void:
 	await get_tree().process_frame
 	AudioManager.sfx_enabled = false
+	_check_table_navigation()
 	_check_ledger()
 	await _check_blackjack()
 	await _check_baccarat()
@@ -36,8 +37,48 @@ func _ready() -> void:
 			push_error("CASINO_DEPTH_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("CASINO_DEPTH_CHECK_OK ledger=1 blackjack=1 baccarat=1 tipster=1 slot_motion=2")
+	print("CASINO_DEPTH_CHECK_OK ledger=1 blackjack=1 baccarat=1 tipster=1 slot_motion=2 roulette=3 showdown=96")
 	get_tree().quit(0)
+
+
+func _check_table_navigation() -> void:
+	const READOUT := preload("res://scenes/ui/StatusReadout.gd")
+	_expect(READOUT.won(15000, true).begins_with("+15,000"), "blackjack 3:2 exact winnings")
+	_expect(READOUT.won(-12500, true).begins_with("-12,500"), "odd-amount losses")
+	_expect(READOUT.won(0, true).begins_with("0"), "push must be neutral")
+	for table in [BJT.new(), BACT.new()]:
+		for amount in [10_000, 50_000, 100_000]:
+			var chip: Control = table._floating_chip(amount, 34.0)
+			_expect(chip.size == Vector2(34, 34), "chip texture must not enlarge the animation")
+			chip.free()
+		table.free()
+
+	var wheel := preload("res://scenes/RouletteTable.gd").new()
+	wheel._pad_number = 17
+	wheel._pad_move_number(1, 0)
+	_expect(wheel._pad_number == 20, "roulette right must follow the felt")
+	wheel._pad_move_number(0, -1)
+	_expect(wheel._pad_number == 21, "roulette up must stay in the same column")
+	wheel._pad_outside_idx = 0
+	wheel._pad_move_outside(0, 1)
+	_expect(wheel.PAD_OUTSIDE_TYPES[wheel._pad_outside_idx] == 6, "outside row alignment")
+	wheel.free()
+
+	const CLUB := preload("res://scenes/HoldemClub.gd")
+	const POKER := preload("res://systems/TexasHoldem.gd")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 840
+	var deck := POKER.new_deck()
+	_expect(CLUB._winning_cards(deck.slice(5, 7), deck.slice(0, 5), []).is_empty(), "no highlight before showdown")
+	for i in 96:
+		POKER.shuffle(deck, rng)
+		var board := deck.slice(0, 5)
+		var hole := deck.slice(5, 7)
+		var score := POKER.best_hand(hole + board)
+		var marked := CLUB._winning_cards(hole, board, score)
+		_expect(marked.size() == 5 and POKER.best_hand(marked) == score, "showdown score %d" % i)
+		for card in marked:
+			_expect(marked.count(card) == 1 and (card in hole or card in board), "invalid winning card %d" % i)
 
 
 func _expect(condition: bool, message: String) -> void:

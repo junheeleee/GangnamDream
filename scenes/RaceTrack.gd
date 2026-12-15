@@ -13,7 +13,10 @@ enum BetType { PLACE, WIN, QUINELLA, TRIFECTA }
 
 const BET_PICKS := [1, 1, 2, 3]           # 필요한 말 수
 const BET_ORDERED := [false, false, false, true]   # 삼쌍승만 착순 순서 중요
-const PICK_BADGE := ["1.", "2.", "3."]
+# Every ticket slot owns a colour. The number always identifies the saddle,
+# even when the predicted finish order and the live standings disagree.
+static var _ticket_colors := [Readout.Brand.GOLD, Color("#69dfd0"), Color(UIStyle.C_ACCENT_PURPLE).lightened(0.34)]
+const INK := Readout.Brand.INK
 const HR := preload("res://systems/HorseRace.gd")   # class_name 글로벌 캐시 의존 제거(콜드런 크래시 방지)
 const HW := preload("res://systems/HorseWorld.gd")  # 영속 명마 세계 + 정보상 팁
 const HORSE_TEX := preload("res://assets/ui/horse_silhouette.png")  # 질주 실루엣 8프레임(128px) 아틀라스
@@ -33,6 +36,9 @@ var _bet_stake: float = 0.0
 var _rng := RandomNumberGenerator.new()
 var _race_t: float = 0.0
 var _race_dur: float = 0.0
+var _runner_names := PackedStringArray()
+var _board_caption := ""
+var _ticket_caption := ""
 var _last_leader: int = -1
 var _race_call_t: float = 0.0
 var _hooves: AudioStreamPlayer
@@ -92,21 +98,12 @@ func _f(lbl, bold := false) -> void:
 func _tr(ko: String, en: String) -> String:
 	return LocaleManager.ui(ko, en)
 
-func _uses_localized_canvas_captions() -> bool:
-	return not GameState.is_demo_build() and LocaleManager.language in ["ja", "zh-CN", "zh-TW"]
-
 func _canvas_caption(english: String) -> String:
-	if not _uses_localized_canvas_captions():
-		return english
 	match english:
 		"FINISH": return _tr("결승선", "FINISH")
 		"LIVE ORDER": return _tr("실시간 순위", "LIVE ORDER")
 		"PHOTO FINISH": return _tr("사진 판정", "PHOTO FINISH")
 	return english
-
-func _canvas_caption_font(fallback: Font) -> Font:
-	# The canvas fallback is not the locale-configured UI role.
-	return _font if _uses_localized_canvas_captions() and _font != null else fallback
 
 func _bet_name(t: int) -> String:
 	match t:
@@ -163,7 +160,7 @@ func _build_skeleton() -> void:
 	_hud.bbcode_enabled = true; _hud.fit_content = true; _hud.scroll_active = false
 	_hud.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_hud.offset_left = 26; _hud.offset_top = 52; _hud.offset_right = -26; _hud.offset_bottom = 78
-	_f(_hud); _hud.add_theme_font_size_override("normal_font_size", 14)
+	_f(_hud); _hud.add_theme_font_size_override("normal_font_size", 16)
 	add_child(_hud)
 
 	var help := Button.new()
@@ -432,14 +429,14 @@ func _refresh_top() -> void:
 	if FULL_STORY_FLOW.is_full_run():
 		# Addiction is a hidden stat: the full story shows the body, not a gauge
 		# (ORDER-840 G1). The approved demo keeps its gauge.
-		_hud.text = Readout.rich(Readout.Budget.line("cash"), GameState.format_money(GameState.money), Readout.cash_color(GameState.money))
+		_hud.text = Readout.rich(Readout.Budget.line("cash"), Readout.won(GameState.money), Readout.cash_color(GameState.money), 22)
 		_hud.text += "      │      " + Readout.rich(Readout.word("intel"), str(GameState.intelligence), Readout.COOL)
 		_hud.text += _full_story_hand_line(addic)
 		return
 	var bars: int = clampi(addic / 10, 0, 10)
 	var ac: String = "#5de89c" if addic < 40 else ("#e8c45d" if addic < 70 else "#e85d5d")
 	_hud.text = _tr("현금 [b]%s[/b]      중독도 [color=%s]%s[/color] %d/100      안목(지력) %d", "Cash [b]%s[/b]      Addiction [color=%s]%s[/color] %d/100      Read (INT) %d") % [
-		GameState.format_money(GameState.money),
+		Readout.won(GameState.money),
 		ac, ("▰".repeat(bars) + "▱".repeat(10 - bars)), addic, GameState.intelligence]
 
 ## How the habit shows in a full story: in the hands, never as a number.
@@ -493,7 +490,7 @@ func _render_betting() -> void:
 	head.bbcode_enabled = true; head.fit_content = true; head.scroll_active = false
 	head.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	head.offset_left = 8; head.offset_top = 0; head.offset_right = -8; head.offset_bottom = 24
-	_f(head); head.add_theme_font_size_override("normal_font_size", 12)
+	_f(head); head.add_theme_font_size_override("normal_font_size", 16)
 	head.add_theme_color_override("default_color", Color("#6a7488"))
 	head.text = _tr("   말 〔최근전적·선호〕  ·  클래스 거리 마장 기수  ·  단승배당   (★높은데 배당도 높으면 = 저평가)", "   Horse  [recent/preference]  ·  Class Distance Track Jockey  ·  Win Odds   (high ★ plus high odds = value)")
 	_content.add_child(head)
@@ -538,14 +535,15 @@ func _render_betting() -> void:
 		rt.bbcode_enabled = true; rt.fit_content = true; rt.scroll_active = false
 		rt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		rt.custom_minimum_size = Vector2(0, 52)
-		_f(rt); rt.add_theme_font_size_override("normal_font_size", 15)
+		_f(rt); rt.add_theme_font_size_override("normal_font_size", 16)
 		var tag: String = ""
 		if i == tip_target: tag += _tr("  [color=#6cc5ff]정보상 지목[/color]", "  [color=#6cc5ff]Tipster pick[/color]")
 		if i == vpick: tag += _tr("  [color=#f0c45d]저평가[/color]", "  [color=#f0c45d]Value[/color]")
 		# 선택 배지: 삼쌍승은 착순, 그 외는 텍스트 태그
 		var badge: String = ""
 		if sel:
-			badge = ("[color=#ffe14d]%s[/color] " % PICK_BADGE[pos]) if ordered else _tr("[color=#ffe14d]선택[/color] ", "[color=#ffe14d]PICK[/color] ")
+			var marker := (_tr("%d순위 ", "%d. ") % (pos + 1)) if ordered else _tr("[color=#ffe14d]선택[/color] ", "[color=#ffe14d]PICK[/color] ")
+			badge = marker + "[b][color=#%s]%s[/color][/b]  " % [_ticket_color(i).to_html(false), _bib(i)]
 		if show_pad and _race_tools < 0 and i == _pad_horse_idx:
 			badge = "[color=#f0b429]▶[/color] " + badge
 		# 2줄: 1) 이름·★·배당  2) 최근전적·통산·선호
@@ -553,8 +551,9 @@ func _render_betting() -> void:
 			str(h.get("recent", _tr("신마", "Debut"))), str(h.get("record", _tr("0전 0승", "0 starts 0 wins"))),
 			int(h.get("dist_pref", 0)), HW.track_name(int(h.get("cond_pref", 0))),
 			HW.style_name(int(h.get("style", 0)))]
+		line2 = line2.replace("#5a6478", UIStyle.C_TEXT_SECONDARY)
 		rt.text = _tr("%s[color=%s]●[/color] [b]%s[/b]   [color=#c8a050]%s[/color] [color=#5d9ce8]%s[/color] [color=#5de89c]%s[/color] [color=#aaaaaa]%s[/color]   배당 [b]%.1f[/b]%s\n%s", "%s[color=%s]●[/color] [b]%s[/b]   [color=#c8a050]%s[/color] [color=#5d9ce8]%s[/color] [color=#5de89c]%s[/color] [color=#aaaaaa]%s[/color]   Odds [b]%.1f[/b]%s\n%s") % [
-			badge, COLORS[i % COLORS.size()], _horse_name(h),
+			badge, ("#" + _ticket_color(i).to_html(false)) if sel else COLORS[i % COLORS.size()], _horse_name(h),
 			_stars(int(h["star_class"])), _stars(int(h["star_dist"])),
 			_stars(int(h["star_cond"])), _stars(int(h["star_jockey"])),
 			float(h["odds"]), tag, line2]
@@ -562,13 +561,13 @@ func _render_betting() -> void:
 		btn.custom_minimum_size = Vector2(0, 54)
 		var st := StyleBoxFlat.new()
 		st.bg_color = Color("#141c28") if sel else Color("#0d1119")
-		st.border_color = Color("#d0b04a") if sel else (Color("#2d5a7a") if i == tip_target else Color("#1a2230"))
+		st.border_color = _ticket_color(i) if sel else (Color("#2d5a7a") if i == tip_target else Color("#1a2230"))
 		st.border_width_left = 4
 		st.set_corner_radius_all(5)
 		st.content_margin_left = 12
 		if show_pad and _race_tools < 0 and i == _pad_horse_idx:
 			st.bg_color = st.bg_color.lightened(0.08)
-			st.border_color = Color("#f0b429")
+			st.border_color = Readout.Brand.PAPER
 			st.set_border_width_all(2)
 			st.border_width_left = 5
 		var foc_pick := st.duplicate()
@@ -624,7 +623,7 @@ func _render_betting() -> void:
 	var info := RichTextLabel.new()
 	info.bbcode_enabled = true; info.fit_content = true; info.scroll_active = false
 	info.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_f(info); info.add_theme_font_size_override("normal_font_size", 14)
+	_f(info); info.add_theme_font_size_override("normal_font_size", 16)
 	info.custom_minimum_size = Vector2(0, 24)
 	info.text = _bet_info_text()
 	bet_panel.add_child(info)
@@ -686,7 +685,7 @@ func _build_dealer_row(parent) -> void:
 	var rt := RichTextLabel.new()
 	rt.bbcode_enabled = true; rt.fit_content = true; rt.scroll_active = false
 	rt.custom_minimum_size = Vector2(0, 30)
-	_f(rt); rt.add_theme_font_size_override("normal_font_size", 14)
+	_f(rt); rt.add_theme_font_size_override("normal_font_size", 16)
 	var hint: String = ""
 	if GameState.intelligence < 40:
 		hint = _tr("  [color=#6a7080](안목이 낮아 진위를 가늠하기 어렵다)[/color]", "  [color=#6a7080](your read is too low to judge the tip)[/color]")
@@ -754,7 +753,8 @@ func _bet_info_text() -> String:
 		return _tr("[color=#9aa4b8][b]%s[/b] · %s  →  %s%d마리 더 고르세요[/color]", "[color=#9aa4b8][b]%s[/b] · %s  →  choose %s%d more[/color]") % [
 			_bet_name(_bet_type), _bet_desc(_bet_type), how, left]
 	var names: Array = []
-	for p in _picks: names.append(_horse_name(hs[p]))
+	for p in _picks:
+		names.append("[color=#%s]%s\u00a0%s[/color]" % [_ticket_color(p).to_html(false), _bib(p), _horse_name(hs[p])])
 	var joiner: String = " → " if BET_ORDERED[_bet_type] else " + "
 	return _tr("[color=#cfe0ff][b]%s[/b]  %s   →   배당 [color=#ffe14d][b]×%.1f[/b][/color]  (베팅액을 고르세요)[/color]", "[color=#cfe0ff][b]%s[/b]  %s   →   Odds [color=#ffe14d][b]×%.1f[/b][/color]  (choose stake)[/color]") % [
 		_bet_name(_bet_type), joiner.join(names), _current_odds()]
@@ -766,6 +766,7 @@ func _place_bet(stake: float) -> void:
 		_flash(_tr("현금이 부족하다", "Not enough cash"), "#e85d5d"); return
 	_bet_stake = stake
 	GameState.add_money(-stake)
+	AudioManager.play_haptic(&"commit_wager")
 	AudioManager.play_varied("chip_place")
 	# 도박 — 중독·도박성향 상승. 진 뒤 또 거는(추격) + 엑조틱(고변동)이면 가속.
 	var add: int = 3 + (4 if _last_lost else 0)
@@ -783,14 +784,7 @@ func _start_race() -> void:
 	_finish = HR.simulate(_race, _rng)
 	# 영속 세계에 결과 기록 (재등장 시 전적으로 쌓임)
 	HW.record(_world, _race, _finish, GameState.turn)
-	# 착순대로 결승 시간 배정 (1착이 가장 빠름, 약간 겹쳐 사진판정 긴장)
-	var base: float = 3.2
-	for rank in range(_finish.size()):
-		var h: Dictionary = _finish[rank]
-		h["_ftime"] = base * (1.0 + float(rank) * 0.05) * _rng.randf_range(0.97, 1.03)
-	_race_dur = 0.0
-	for h in _race["horses"]:
-		_race_dur = max(_race_dur, float(h.get("_ftime", base)))
+	_prepare_runners()
 	_race_t = 0.0
 	_race_call_t = 0.0
 	_final_stretch_sfx_played = false
@@ -803,6 +797,21 @@ func _start_race() -> void:
 		set_process(true)
 	else:
 		_run_countdown()
+
+func _prepare_runners() -> void:
+	# Preserve the simulation and its RNG draw count. A jittered later runner
+	# used to cross first, then a dead heat at progress 1 reset the board.
+	_race_dur = 0.0
+	for rank in _finish.size():
+		var time := 3.2 * (1.0 + rank * 0.05) * _rng.randf_range(0.97, 1.03)
+		_race_dur = maxf(time, _race_dur + 0.065)
+		_finish[rank]["_ftime"] = _race_dur
+	_runner_names.clear()
+	for horse in _race.horses:
+		_runner_names.append(_horse_name(horse))
+	_board_caption = _canvas_caption("LIVE ORDER")
+	_ticket_caption = _tr("마권", "Race ticket") + "  ·  " + _bet_name(_bet_type)
+
 
 func _run_countdown() -> void:
 	var overlay := Label.new()
@@ -883,7 +892,7 @@ func _update_race_call(delta: float) -> void:
 			_pulse_node(_msg, 1.12, 0.22)
 	elif leader != _last_leader:
 		_last_leader = leader
-		_set_race_msg(_tr("선두 교체 — %s!", "New leader — %s!") % leader_name, COLORS[leader % COLORS.size()])
+		_set_race_msg(_tr("선두 교체 — %s!", "New leader — %s!") % leader_name, ("#" + _ticket_color(leader).to_html(false)) if leader in _picks else COLORS[leader % COLORS.size()])
 		if is_instance_valid(_msg):
 			_pulse_node(_msg, 1.08, 0.18)
 
@@ -904,18 +913,25 @@ func _stop_hooves() -> void:
 	if _hooves:
 		_hooves.stop()
 
+func _live_order(horses: Array) -> Array:
+	# No forecast at the gate. Break ties only after the runners cross.
+	var order := range(horses.size())
+	var progress := PackedFloat64Array()
+	for i in order:
+		progress.append(_display_progress(horses[i], i))
+	order.sort_custom(func(a: int, b: int) -> bool:
+		if progress[a] != progress[b]:
+			return progress[a] > progress[b]
+		if progress[a] >= 1.0:
+			return horses[a]._ftime < horses[b]._ftime
+		return a < b)
+	return order
+
+
 func _current_display_leader() -> int:
-	if not _race.has("horses"):
-		return -1
-	var hs: Array = _race["horses"]
-	var best := -1
-	var best_prog := -INF
-	for i in range(hs.size()):
-		var prog := _display_progress(hs[i], i)
-		if prog > best_prog:
-			best_prog = prog
-			best = i
-	return best
+	var order := _live_order(_race.get("horses", []))
+	return -1 if order.is_empty() else int(order[0])
+
 
 func _set_race_msg(text: String, color: String) -> void:
 	_msg.text = text
@@ -927,11 +943,11 @@ func _draw_track() -> void:
 	if sz.x < 40 or sz.y < 40: return
 	var hs: Array = _race["horses"]
 	var n: int = hs.size()
-	var pad_l: float = 126.0
+	var pad_l := 202.0
 	var pad_r: float = 390.0  # 우측 라이브 순위판 영역을 주로 밖에 확보한다.
 	var fin_x: float = sz.x - pad_r
-	var lane_h: float = (sz.y - 20.0) / float(n)
-	var f := ThemeDB.fallback_font
+	var lane_h := (sz.y - 62.0) / float(n)
+	var f := _font_bold
 	var track_rect := Rect2(Vector2(pad_l - 24.0, 8.0), Vector2(fin_x - pad_l + 54.0, sz.y - 18.0))
 	_draw_racecourse_base(track_rect, pad_l, fin_x, sz, f)
 	# 결승선
@@ -939,19 +955,25 @@ func _draw_track() -> void:
 	_draw_start_gate(pad_l, sz, lane_h)
 	for i in range(n):
 		var h: Dictionary = hs[i]
-		var y: float = 14.0 + lane_h * float(i) + lane_h * 0.5
-		# 레인
-		var lane_y := y + lane_h * 0.45
-		var lane_color := Color(0.45, 0.27, 0.13, 0.30 if i % 2 == 0 else 0.22)
-		_track.draw_rect(Rect2(pad_l, lane_y - lane_h * 0.31, fin_x - pad_l, lane_h * 0.62), lane_color)
-		_track.draw_line(Vector2(pad_l, lane_y), Vector2(fin_x, lane_y), Color(1,1,1,0.12), 1.0)
+		var lane_y := 46.0 + lane_h * (i + 0.95)
+		var selected := i in _picks
+		var accent := _ticket_color(i)
+		var lane := Rect2(pad_l, lane_y - lane_h * 0.95, fin_x - pad_l, lane_h * 0.95)
+		_track.draw_rect(lane, Color(accent, 0.13) if selected else Color(INK, 0.22))
+		_track.draw_line(Vector2(pad_l, lane_y), Vector2(fin_x, lane_y),
+			Color(accent, 0.65 if selected else 0.12), 2.0 if selected else 1.0)
+		var label_y := roundf(lane_y - 31.0)
+		if selected:
+			_track.draw_rect(Rect2(8, label_y - 20, pad_l - 52, 40), Color(accent, 0.16))
+			_track.draw_rect(Rect2(8, label_y - 20, 4, 40), accent)
+		_draw_runner_name(_runner_names[i], Vector2(20, label_y + 6), pad_l - 68, accent, selected)
 		var prog: float = _display_progress(h, i)
 		var x: float = pad_l + (fin_x - pad_l) * prog
-		var col := Color(COLORS[i % COLORS.size()])
+		var col := accent if selected else Color(COLORS[i % COLORS.size()])
+		var hsz := minf(lane_h * 0.76, 68.0)
 		# 말: 질주 실루엣(레인별 프레임 오프셋으로 애니) + 레인색 새들 마커
 		#     텍스처 없으면 색 원으로 폴백
 		if HORSE_TEX != null:
-			var hsz: float = clampf(lane_h * 1.55, 44.0, 68.0)
 			var frame: int = (int(_race_t * 14.0) + i) % 8
 			var src := Rect2(float(frame) * 128.0, 0.0, 128.0, 128.0)
 			var dst := Rect2(x - hsz * 0.5, lane_y - hsz, hsz, hsz)
@@ -961,16 +983,44 @@ func _draw_track() -> void:
 			_draw_jockey(dst, col, i)
 			_draw_saddle_number(dst, i + 1, col, f)
 		else:
-			_track.draw_circle(Vector2(x, y), 9.0, col)
-		var ppos: int = _picks.find(i)
-		if ppos >= 0:
-			_track.draw_arc(Vector2(x, y), 13.0, 0, TAU, 24, Color("#ffe14d"), 2.0)
-			if BET_ORDERED[_bet_type]:
-				_track.draw_string(f, Vector2(x + 14, y + 5), PICK_BADGE[ppos],
-					HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#ffe14d"))
-		_track.draw_string(f, Vector2(26.0, lane_y - 10.0), _horse_name(h),
-			HORIZONTAL_ALIGNMENT_LEFT, -1, 13, col)
+			_track.draw_circle(Vector2(x, lane_y - 30.0), 9.0, col)
+		if selected:
+			# Clear the helmet, even at seven runners. Keep the badge in its
+			# own lane and below the finish header as the horse crosses.
+			var center := Vector2(x, lane_y - hsz * 0.84 - 21.0)
+			_draw_bib(center, i, true)
 	_draw_live_board(hs, f, sz, fin_x)
+
+
+func _bib(index: int) -> String:
+	return "#%d" % (index + 1)
+
+
+func _ticket_color(index: int) -> Color:
+	var slot := _picks.find(index)
+	return _ticket_colors[slot] if slot >= 0 else Readout.Brand.PAPER
+
+
+func _draw_bib(center: Vector2, index: int, pointer := false) -> void:
+	var color := _ticket_color(index)
+	var box := Rect2(center.round() - Vector2(22, 13), Vector2(44, 26))
+	_track.draw_rect(box.grow(2.0), INK)
+	_track.draw_rect(box, color)
+	if pointer:
+		var tip := Vector2(box.get_center().x, box.end.y)
+		_track.draw_colored_polygon(PackedVector2Array([tip + Vector2(-9, -1), tip + Vector2(0, 9), tip + Vector2(9, -1)]), INK)
+		_track.draw_colored_polygon(PackedVector2Array([tip + Vector2(-7, -1), tip + Vector2(0, 6), tip + Vector2(7, -1)]), color)
+	_track.draw_string(_font_bold, box.position + Vector2(0, 20), _bib(index),
+		HORIZONTAL_ALIGNMENT_CENTER, box.size.x, 19, INK)
+
+
+func _draw_runner_name(text: String, pos: Vector2, width: float, color: Color, selected: bool) -> void:
+	var font := _font_bold if selected else _font
+	var size := 19 if selected else 17
+	while size > 13 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
+		size -= 1
+	_track.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, width, size, color)
+
 
 func _draw_racecourse_base(track_rect: Rect2, pad_l: float, fin_x: float, sz: Vector2, f: Font) -> void:
 	_track.draw_rect(Rect2(track_rect.position + Vector2(0.0, 8.0), track_rect.size), Color(0, 0, 0, 0.28), true)
@@ -979,8 +1029,6 @@ func _draw_racecourse_base(track_rect: Rect2, pad_l: float, fin_x: float, sz: Ve
 	for marker in [0.25, 0.50, 0.75]:
 		var mx := lerpf(pad_l, fin_x, float(marker))
 		_track.draw_line(Vector2(mx, track_rect.position.y + 6.0), Vector2(mx, track_rect.end.y - 6.0), Color(1, 1, 1, 0.08), 1.0)
-		_track.draw_string(f, Vector2(mx - 16.0, track_rect.position.y + 18.0), "%d%%" % int(marker * 100.0),
-			HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(1, 1, 1, 0.18))
 
 	var rail_top := track_rect.position.y + 12.0
 	var rail_bottom := track_rect.end.y - 12.0
@@ -991,6 +1039,12 @@ func _draw_racecourse_base(track_rect: Rect2, pad_l: float, fin_x: float, sz: Ve
 		var px := lerpf(pad_l - 8.0, fin_x + 10.0, float(post_i) / 17.0)
 		_track.draw_line(Vector2(px, rail_top - 5.0), Vector2(px, rail_top + 8.0), Color(0.86, 0.76, 0.58, 0.30), 1.0)
 		_track.draw_line(Vector2(px, rail_bottom - 8.0), Vector2(px, rail_bottom + 5.0), Color(0.86, 0.76, 0.58, 0.30), 1.0)
+
+	for marker in [0.25, 0.50, 0.75]:
+		var mx := lerpf(pad_l, fin_x, float(marker))
+		_track.draw_rect(Rect2(mx - 24, rail_top - 12, 48, 24), Color(INK, 0.95))
+		_track.draw_string(f, Vector2(mx - 24, rail_top + 5), "%d%%" % int(marker * 100.0),
+			HORIZONTAL_ALIGNMENT_CENTER, 48, 15, Readout.Brand.PAPER)
 
 	var grandstand := Rect2(Vector2(0.0, sz.y - 92.0), Vector2(sz.x, 92.0))
 	_track.draw_rect(grandstand, Color(0.02, 0.025, 0.035, 0.36), true)
@@ -1016,8 +1070,8 @@ func _draw_finish_gate(fin_x: float, sz: Vector2, f: Font) -> void:
 		_track.draw_rect(Rect2(fin_x - 5.0, float(k), 10.0, 6.0), tile_col, true)
 	_track.draw_rect(Rect2(Vector2(fin_x - 44.0, 10.0), Vector2(88.0, 22.0)), Color("#0a0d12"), true)
 	_track.draw_rect(Rect2(Vector2(fin_x - 44.0, 10.0), Vector2(88.0, 22.0)), Color("#f0c45d"), false, 1.0)
-	_track.draw_string(_canvas_caption_font(f), Vector2(fin_x - 29.0, 26.0),
-		_canvas_caption("FINISH"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#f0c45d"))
+	_track.draw_string(f, Vector2(fin_x - 42.0, 26.0),
+		_canvas_caption("FINISH"), HORIZONTAL_ALIGNMENT_CENTER, 84, 16, Color("#f0c45d"))
 
 func _draw_saddle_number(dst: Rect2, num: int, lane_color: Color, f: Font) -> void:
 	var hsz := dst.size.x
@@ -1028,33 +1082,52 @@ func _draw_saddle_number(dst: Rect2, num: int, lane_color: Color, f: Font) -> vo
 	_track.draw_rect(cloth, lane_color.darkened(0.12), true)
 	_track.draw_rect(cloth, Color(1, 1, 1, 0.65), false, 1.0)
 	_track.draw_string(f, cloth.position + Vector2(cloth.size.x * 0.30, cloth.size.y * 0.78), str(num),
-		HORIZONTAL_ALIGNMENT_LEFT, -1, int(maxf(8.0, hsz * 0.16)), Color.WHITE)
+		HORIZONTAL_ALIGNMENT_LEFT, -1, int(maxf(8.0, hsz * 0.16)), INK if num - 1 in _picks else Color.WHITE)
 
 func _draw_live_board(hs: Array, f: Font, sz: Vector2, fin_x: float) -> void:
-	var order: Array = []
-	for i in range(hs.size()):
-		order.append(i)
-	order.sort_custom(func(a, b):
-		return _display_progress(hs[int(a)], int(a)) > _display_progress(hs[int(b)], int(b))
-	)
-	var board_x := maxf(fin_x + 72.0, sz.x - 318.0)
-	var board := Rect2(Vector2(board_x, 18.0), Vector2(278.0, 104.0))
-	_track.draw_rect(Rect2(board.position + Vector2(0, 5), board.size), Color(0, 0, 0, 0.30), true)
-	_track.draw_rect(board, Color(0.02, 0.025, 0.035, 0.70), true)
-	_track.draw_rect(board, Color("#f0c45d"), false, 1.0)
-	_track.draw_string(_canvas_caption_font(f), board.position + Vector2(14.0, 22.0), _canvas_caption("LIVE ORDER"),
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#f0c45d"))
-	for rank in range(min(3, order.size())):
-		var idx := int(order[rank])
-		var h: Dictionary = hs[idx]
-		var col := Color(COLORS[idx % COLORS.size()])
-		var y := board.position.y + 45.0 + float(rank) * 20.0
-		_track.draw_circle(Vector2(board.position.x + 18.0, y - 5.0), 4.0, col)
-		_track.draw_string(f, Vector2(board.position.x + 30.0, y), "%d  %s" % [rank + 1, _horse_name(h)],
-			HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#dce4f0"))
+	# Keep the ticket in a fixed position while all 5–7 rows change places.
+	var order := _live_order(hs)
+	var left := fin_x + 66.0
+	var width := sz.x - left - 24.0
+	var row_h := 46.0
+	var board := Rect2(left, 24.0, width, 56.0 + row_h * order.size())
+	_track.draw_rect(board, Color(INK, 0.94))
+	_track.draw_rect(Rect2(left, board.position.y, width, 3), Readout.Brand.GOLD)
+	_track.draw_string(f, Vector2(left + 16, 57), _board_caption,
+		HORIZONTAL_ALIGNMENT_LEFT, width - 32, 19, Readout.Brand.GOLD)
+	for rank in order.size():
+		var idx: int = order[rank]
+		var selected := idx in _picks
+		var accent := _ticket_color(idx)
+		var y := 72.0 + row_h * (rank + 0.5)
+		var row := Rect2(left + 8, y - row_h / 2, width - 16, row_h - 2)
+		if selected:
+			_track.draw_rect(row, Color(accent, 0.17))
+			_track.draw_rect(Rect2(row.position, Vector2(4, row.size.y)), accent)
+			_draw_bib(Vector2(row.end.x - 34, y - 1), idx)
+		elif rank % 2 == 0:
+			_track.draw_rect(row, Color(Readout.Brand.PAPER, 0.04))
+		_track.draw_string(f, Vector2(left + 14, y + 6), str(rank + 1), HORIZONTAL_ALIGNMENT_CENTER, 32, 20, Readout.Brand.PAPER)
+		_draw_runner_name(_runner_names[idx], Vector2(left + 56, y + 6), width - 130, accent, selected)
+
+	var ticket := Rect2(left, board.end.y + 12, width, 96)
+	_track.draw_rect(ticket, Color(INK, 0.94))
+	_track.draw_string(f, ticket.position + Vector2(14, 30), _ticket_caption, HORIZONTAL_ALIGNMENT_LEFT,
+		width - 28, 17, Readout.Brand.PAPER)
+	var x := ticket.get_center().x - 45.0 * (_picks.size() - 1)
+	var y := ticket.position.y + 62
+	for slot in _picks.size():
+		if slot > 0:
+			_track.draw_string(f, Vector2(x - 65, y + 6), "→" if BET_ORDERED[_bet_type] else "+",
+				HORIZONTAL_ALIGNMENT_CENTER, 40, 21, Readout.Brand.PAPER)
+		_draw_bib(Vector2(x, y), _picks[slot])
+		x += 90.0
+
 
 func _display_progress(h: Dictionary, index: int) -> float:
 	var ft: float = float(h.get("_ftime", _race_dur))
+	if _race_t >= ft:
+		return 1.0
 	var raw := clampf(_race_t / max(ft, 0.1), 0.0, 1.0)
 	var wobble := sin(_race_t * (4.0 + float(index) * 0.33) + float(index) * 1.7) * 0.026 * sin(raw * PI)
 	var kick := sin(_race_t * 9.0 + float(index)) * 0.007 * sin(raw * PI)
@@ -1172,8 +1245,8 @@ func _render_result() -> void:
 	title_box.add_child(title)
 
 	var subtitle := Label.new()
-	_f(subtitle); subtitle.add_theme_font_size_override("font_size", 12)
-	subtitle.text = _tr("PHOTO FINISH VERIFIED  ·  %s  ·  베팅 %s", "PHOTO FINISH VERIFIED  ·  %s  ·  Bet %s") % [_bet_name(_bet_type), GameState.format_money(_bet_stake)]
+	_f(subtitle); subtitle.add_theme_font_size_override("font_size", 15)
+	subtitle.text = _tr("PHOTO FINISH VERIFIED  ·  %s  ·  베팅 %s", "PHOTO FINISH VERIFIED  ·  %s  ·  Bet %s") % [_bet_name(_bet_type), Readout.won(_bet_stake)]
 	subtitle.add_theme_color_override("font_color", Color("#8e98ad"))
 	title_box.add_child(subtitle)
 
@@ -1206,7 +1279,7 @@ func _render_result() -> void:
 	order_panel.add_child(order_margin)
 
 	var order_box := VBoxContainer.new()
-	order_box.add_theme_constant_override("separation", 7)
+	order_box.add_theme_constant_override("separation", 3)
 	order_margin.add_child(order_box)
 
 	var order_title := Label.new()
@@ -1215,11 +1288,11 @@ func _render_result() -> void:
 	order_title.add_theme_color_override("font_color", Color("#e8eaf0"))
 	order_box.add_child(order_title)
 
-	for rank in range(min(_finish.size(), 4)):
+	for rank in _finish.size():
 		order_box.add_child(_make_result_row(rank))
 
 	var ticket_panel := PanelContainer.new()
-	ticket_panel.custom_minimum_size = Vector2(330, 0)
+	ticket_panel.custom_minimum_size = Vector2(420, 0)
 	ticket_panel.add_theme_stylebox_override("panel", _result_style("#e3d8bd", "#9a8d70", 1.0, 1, 2))
 	body.add_child(ticket_panel)
 
@@ -1236,20 +1309,21 @@ func _render_result() -> void:
 
 	var ticket_title := Label.new()
 	_f(ticket_title, true); ticket_title.add_theme_font_size_override("font_size", 16)
-	ticket_title.text = _tr("마권", "Race ticket")
+	ticket_title.text = _tr("마권", "Race ticket") + "  ·  " + _bet_name(_bet_type)
 	ticket_title.add_theme_color_override("font_color", Color("#3a3a2a"))
 	ticket.add_child(ticket_title)
 
 	var pick_lbl := Label.new()
-	_f(pick_lbl); pick_lbl.add_theme_font_size_override("font_size", 13)
+	_f(pick_lbl); pick_lbl.add_theme_font_size_override("font_size", 18)
 	pick_lbl.text = _pick_summary_text()
 	pick_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	pick_lbl.add_theme_color_override("font_color", Color("#343a40"))
 	ticket.add_child(pick_lbl)
 
 	var stake_lbl := Label.new()
-	_f(stake_lbl); stake_lbl.add_theme_font_size_override("font_size", 13)
-	stake_lbl.text = Readout.word("stake") + "    " + GameState.format_money(_bet_stake) + "       │       " + Readout.word("payout") + "    " + GameState.format_money(_payout_amt)
+	_f(stake_lbl); stake_lbl.add_theme_font_size_override("font_size", 16)
+	stake_lbl.text = Readout.word("stake") + "   " + Readout.won(_bet_stake) + "   │   " + Readout.word("payout") + "   " + Readout.won(_payout_amt)
+	stake_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	stake_lbl.add_theme_color_override("font_color", Color("#444b53"))
 	ticket.add_child(stake_lbl)
 
@@ -1269,7 +1343,7 @@ func _render_result() -> void:
 	if _tip_seen:
 		var hit := _tip_finished_first()
 		var verdict := Label.new()
-		_f(verdict); verdict.add_theme_font_size_override("font_size", 14)
+		_f(verdict); verdict.add_theme_font_size_override("font_size", 16)
 		if bool(_tip.get("is_true", false)):
 			verdict.text = _tr("정보상은 진짜였다 — '%s' (지목마 %s)", "The tipster was real — '%s' (%s)") % [
 				str(_tip.get("name", "")), _tr("1착 적중", "finished 1st") if hit else _tr("이번엔 안 풀림", "didn't land this time")]
@@ -1281,7 +1355,7 @@ func _render_result() -> void:
 
 	if GameState.addiction_tendency >= 70:
 		var warn := Label.new()
-		_f(warn); warn.add_theme_font_size_override("font_size", 13)
+		_f(warn); warn.add_theme_font_size_override("font_size", 16)
 		if FULL_STORY_FLOW.is_full_run():
 			warn.text = _tr("지갑을 다시 열었다. 다음 경주까지 남은 시간을 손가락으로 셌다.",
 				"He opened his wallet again and counted the minutes to the next race on his fingers.")
@@ -1320,15 +1394,16 @@ func _make_result_row(rank: int) -> Control:
 	var row_panel := PanelContainer.new()
 	var is_winner := rank == 0
 	var is_pick := hidx in _picks
-	var border := "#d8ad4d" if is_winner else ("#ffe14d" if is_pick else "#273246")
+	var border := _ticket_color(hidx).to_html(false) if is_pick else ("#d8ad4d" if is_winner else "#273246")
 	row_panel.add_theme_stylebox_override("panel", _result_style("#0b111a", border, 0.78, 1, 5))
-	row_panel.custom_minimum_size = Vector2(0, 42)
+	# Keep all five to seven results visible in the same space as the ticket.
+	row_panel.custom_minimum_size = Vector2(0, floorf(186.0 / _finish.size()) - 3.0)
 
 	var margin := MarginContainer.new()
 	margin.add_theme_constant_override("margin_left", 10)
-	margin.add_theme_constant_override("margin_top", 6)
+	margin.add_theme_constant_override("margin_top", 1)
 	margin.add_theme_constant_override("margin_right", 10)
-	margin.add_theme_constant_override("margin_bottom", 6)
+	margin.add_theme_constant_override("margin_bottom", 1)
 	row_panel.add_child(margin)
 
 	var row := HBoxContainer.new()
@@ -1344,23 +1419,20 @@ func _make_result_row(rank: int) -> Control:
 	row.add_child(badge)
 
 	var name := Label.new()
-	_f(name, true); name.add_theme_font_size_override("font_size", 15)
-	name.text = _horse_name(h)
+	_f(name, true); name.add_theme_font_size_override("font_size", 17)
+	name.text = (_bib(hidx) + "  " if is_pick else "") + _horse_name(h)
 	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	name.add_theme_color_override("font_color", Color(COLORS[hidx % COLORS.size()]).lightened(0.18))
+	name.add_theme_color_override("font_color", _ticket_color(hidx) if is_pick else Color(COLORS[hidx % COLORS.size()]).lightened(0.18))
 	row.add_child(name)
 
 	var odds := Label.new()
-	_f(odds); odds.add_theme_font_size_override("font_size", 13)
+	_f(odds); odds.add_theme_font_size_override("font_size", 17)
 	var pick_suffix := ""
 	if is_pick:
-		var pick_label := "MY PICK"
-		if LocaleManager.language in ["ja", "zh-CN", "zh-TW"]:
-			pick_label = _tr("내 선택", "My Choice")
-		pick_suffix = "  " + pick_label
+		pick_suffix = "  " + _tr("내 선택", "My Choice")
 	odds.text = "×%.1f%s" % [float(h["odds"]), pick_suffix]
 	odds.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	odds.add_theme_color_override("font_color", Color("#ffe14d") if is_pick else Color("#8e98ad"))
+	odds.add_theme_color_override("font_color", _ticket_color(hidx) if is_pick else Readout.MUTED)
 	row.add_child(odds)
 	return row_panel
 
@@ -1373,27 +1445,24 @@ func _pick_summary_text() -> String:
 		var idx := int(_picks[i])
 		if idx < 0 or idx >= hs.size():
 			continue
-		var prefix := _tr("%d순위 ", "%d. ") % (i + 1) if BET_ORDERED[_bet_type] else ""
-		parts.append("%s%s" % [prefix, _horse_name(hs[idx])])
+		parts.append("%s\u00a0%s" % [_bib(idx), _horse_name(hs[idx])])
 	var joiner := "  →  " if BET_ORDERED[_bet_type] else "  +  "
-	return "%s  ·  %s" % [_bet_name(_bet_type), joiner.join(parts)]
+	return joiner.join(parts)
 
 func _signed_money(amount: float) -> String:
-	if amount >= 0.0:
-		return "+%s" % GameState.format_money(amount)
-	return "-%s" % GameState.format_money(abs(amount))
+	return Readout.won(amount, true)
 
 func _draw_finish_photo(ctrl: Control) -> void:
 	var sz := ctrl.size
 	if sz.x < 60.0 or sz.y < 60.0:
 		return
-	var f := ThemeDB.fallback_font
+	var f := _font_bold
 	var rect := Rect2(Vector2(0.0, 8.0), Vector2(sz.x, sz.y - 16.0))
 	ctrl.draw_rect(Rect2(rect.position + Vector2(0.0, 5.0), rect.size), Color(0, 0, 0, 0.28), true)
 	ctrl.draw_rect(rect, Color(0.025, 0.030, 0.040, 0.72), true)
 	ctrl.draw_rect(rect, Color("#f0c45d"), false, 1.0)
-	ctrl.draw_string(_canvas_caption_font(f), rect.position + Vector2(16.0, 24.0), _canvas_caption("PHOTO FINISH"),
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#f0c45d"))
+	ctrl.draw_string(f, rect.position + Vector2(16.0, 24.0), _canvas_caption("PHOTO FINISH"),
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Readout.Brand.GOLD)
 	var finish_x := rect.end.x - 110.0
 	ctrl.draw_line(Vector2(finish_x, rect.position.y + 28.0), Vector2(finish_x, rect.end.y - 12.0), Color("#ffffff"), 2.0)
 	for k in range(0, int(rect.size.y - 40.0), 10):
@@ -1402,7 +1471,7 @@ func _draw_finish_photo(ctrl: Control) -> void:
 	for rank in range(min(3, _finish.size())):
 		var h: Dictionary = _finish[rank]
 		var hidx: int = _race["horses"].find(h)
-		var col := Color(COLORS[hidx % COLORS.size()])
+		var col := _ticket_color(hidx) if hidx in _picks else Color(COLORS[hidx % COLORS.size()])
 		var y := rect.position.y + 58.0 + float(rank) * 34.0
 		var x := finish_x - float(rank) * 52.0 - 32.0
 		ctrl.draw_line(Vector2(rect.position.x + 28.0, y + 14.0), Vector2(rect.end.x - 28.0, y + 14.0), Color(1, 1, 1, 0.08), 1.0)
@@ -1414,11 +1483,12 @@ func _draw_finish_photo(ctrl: Control) -> void:
 			ctrl.draw_texture_rect_region(HORSE_TEX, dst, src, Color(0.02, 0.018, 0.015, 0.96))
 		else:
 			ctrl.draw_circle(Vector2(x, y + 8.0), 9.0, col)
-		ctrl.draw_rect(Rect2(Vector2(x - 8.0, y + 10.0), Vector2(20.0, 14.0)), col.darkened(0.08), true)
-		ctrl.draw_string(f, Vector2(x - 2.0, y + 22.0), str(rank + 1),
-			HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
-		ctrl.draw_string(f, Vector2(rect.position.x + 58.0, y + 17.0), _tr("%d위  %s", "%d.  %s") % [rank + 1, _horse_name(h)],
-			HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#dce4f0"))
+		ctrl.draw_rect(Rect2(Vector2(x - 10.0, y + 6.0), Vector2(24.0, 21.0)), col.darkened(0.08), true)
+		ctrl.draw_string(f, Vector2(x - 10.0, y + 22.0), str(hidx + 1),
+			HORIZONTAL_ALIGNMENT_CENTER, 24, 16, INK)
+		var runner := (_bib(hidx) + "  " if hidx in _picks else "") + _horse_name(h)
+		ctrl.draw_string(_font_bold if hidx in _picks else _font, Vector2(rect.position.x + 58.0, y + 17.0),
+			_tr("%d위  %s", "%d.  %s") % [rank + 1, runner], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, _ticket_color(hidx))
 
 func _result_style(bg: String, border: String, alpha: float, border_width: int, radius: int) -> StyleBoxFlat:
 	var st := StyleBoxFlat.new()
@@ -1505,7 +1575,7 @@ func _style(b: Button, bg: String, border: String) -> void:
 	b.add_theme_stylebox_override("focus", foc)
 	b.add_theme_color_override("font_color", Color("#dce4f0"))
 	b.add_theme_color_override("font_disabled_color", Color("#4a4a58"))
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_font_size_override("font_size", 17)
 	_f(b)
 
 func _race_legend() -> String:
@@ -1530,7 +1600,7 @@ func _add_pad_hint(parent: Container, caption: Callable) -> void:
 	hint.bbcode_enabled = true
 	hint.fit_content = true
 	hint.scroll_active = false
-	hint.add_theme_font_size_override("normal_font_size", 14)
+	hint.add_theme_font_size_override("normal_font_size", 16)
 	hint.add_theme_color_override("default_color", Color("#aeb6ca"))
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_f(hint, true)

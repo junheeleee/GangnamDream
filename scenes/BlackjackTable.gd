@@ -1,4 +1,5 @@
 extends Control
+const FloorLights := preload("res://scenes/JeongseonCasino.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## BlackjackTable — 정선 카지노 블랙잭 테이블.
 ## Blackjack 모델(순수 수학) 위에 히트/스탠드/더블/스플릿 UI.
@@ -126,6 +127,10 @@ func get_session_summary() -> Dictionary:
 		"rounds": _rounds,
 		"net": _net,
 	}
+
+func _input(event: InputEvent) -> void:
+	ControllerHints.route_table_stick(event, self)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
@@ -454,7 +459,7 @@ func _resolve_hand() -> void:
 			_pushes += 1
 		elif pj:
 			gain = float(actual_stake) * (1.0 + BJ_PAYOUT)
-			label = "BLACKJACK  +%s" % GameState.format_money(gain - float(actual_stake))
+			label = "BLACKJACK  +%s" % Readout.won(gain - float(actual_stake))
 			_wins += 1
 			got_blackjack = true
 		elif dealer_bj:
@@ -483,6 +488,7 @@ func _resolve_hand() -> void:
 		GameState.add_money(total_gain)
 	var net_round := total_gain - float(_stake + _split_stake + (_stake if _dbl_down else 0))
 	_net += net_round
+	FloorLights.floor_cue(self, 1.0 if net_round > 0 else 0.25)
 
 	# 핸드 히스토리
 	var desc: String = str(hand_results[0]["label"]) if not hand_results.is_empty() else "?"
@@ -511,18 +517,18 @@ func _resolve_hand() -> void:
 		_screen_flash(Color("#f0b429"), 0.22, 0.44)
 		_pulse_node(_content_root, 1.04, 0.32)
 	elif got_bust:
-		_show_table_banner(_tr("버스트  %s", "BUST  %s") % GameState.format_money(net_round), Color("#e85d5d"), 0.72)
+		_show_table_banner(_tr("버스트  %s", "BUST  %s") % Readout.won(net_round), Color("#e85d5d"), 0.72)
 		_screen_flash(Color("#e85d5d"), 0.22, 0.40)
 		_shake_node(_content_root, 6.0, 5)
 	elif net_round > 0:
-		_show_table_banner("WIN  +%s" % GameState.format_money(net_round), Color("#5de89c"), 0.72)
+		_show_table_banner("WIN  +%s" % Readout.won(net_round), Color("#5de89c"), 0.72)
 		_screen_flash(Color("#5de89c"), 0.18, 0.36)
 		_pulse_node(_content_root, 1.025, 0.26)
 	elif net_round == 0.0:
 		_show_table_banner(_tr("타이 — 베팅 환불", "PUSH — bet returned"), Color("#9a9aaa"), 0.64)
 		_screen_flash(Color("#9a9aaa"), 0.10, 0.22)
 	else:
-		_show_table_banner("LOSE  %s" % GameState.format_money(net_round), Color("#e85d5d"), 0.72)
+		_show_table_banner("LOSE  %s" % Readout.won(net_round), Color("#e85d5d"), 0.72)
 		_screen_flash(Color("#e85d5d"), 0.18, 0.34)
 		_shake_node(_content_root, 6.0, 5)
 
@@ -555,8 +561,8 @@ func _render_betting() -> void:
 
 	var rules := RichTextLabel.new()
 	rules.bbcode_enabled = true; rules.fit_content = true; rules.scroll_active = false
-	_f(rules); rules.add_theme_font_size_override("normal_font_size", 12)
-	rules.add_theme_color_override("default_color", Color("#4a5a6a"))
+	_f(rules); rules.add_theme_font_size_override("normal_font_size", 15)
+	rules.add_theme_color_override("default_color", Readout.MUTED)
 	rules.text = _tr("블랙잭 3:2  ·  딜러 소프트17 히트  ·  더블·스플릿 가능  ·  6덱  ·  기본전략 힌트 제공", "Blackjack pays 3:2  ·  Dealer hits soft 17  ·  Double/Split allowed  ·  6 decks  ·  Basic strategy hint")
 	if FULL_STORY_FLOW.is_full_run():
 		rules.text = _tr("블랙잭 3:2  ·  딜러 소프트17 히트  ·  더블·스플릿 가능  ·  6덱", "Blackjack pays 3:2  ·  Dealer hits soft 17  ·  Double/Split allowed  ·  6 decks")
@@ -573,7 +579,7 @@ func _render_betting() -> void:
 	if not _hand_history.is_empty():
 		var hist := RichTextLabel.new()
 		hist.bbcode_enabled = true; hist.fit_content = true; hist.scroll_active = false
-		_f(hist); hist.add_theme_font_size_override("normal_font_size", 11)
+		_f(hist); hist.add_theme_font_size_override("normal_font_size", 15)
 		var parts: Array = []
 		for h in _hand_history:
 			var col := "#5de89c" if h["won"] else "#e85d5d"
@@ -585,8 +591,8 @@ func _render_betting() -> void:
 
 	var stake_lbl := Label.new()
 	stake_lbl.text = _tr("베팅 금액 선택", "Choose Stake")
-	stake_lbl.add_theme_font_size_override("font_size", 12)
-	stake_lbl.add_theme_color_override("font_color", Color("#7a8a9a"))
+	stake_lbl.add_theme_font_size_override("font_size", 16)
+	stake_lbl.add_theme_color_override("font_color", Readout.MUTED)
 	_f(stake_lbl); vb.add_child(stake_lbl)
 
 	var stake_row := HBoxContainer.new()
@@ -595,7 +601,7 @@ func _render_betting() -> void:
 	vb.add_child(stake_row)
 	for s in _session_stakes:
 		var can: bool = GameState.money >= float(s)
-		var sb := _make_btn(GameState.format_money(float(s)), func(): _set_stake_and_deal(s),
+		var sb := _make_btn(GameState.format_money_compact(s), func(): _set_stake_and_deal(s),
 			"#1a2a1a" if s == _stake else "#0e141a",
 			"#5de89c" if s == _stake else "#2a3a4a")
 		if CHIP_TEX_BY_STAKE.has(s):
@@ -633,6 +639,7 @@ func _set_stake_and_deal(s: int) -> void:
 	_deal()
 
 func _render_game() -> void:
+	_msg_lbl.visible = false
 	var vb := _make_vbox(14)
 	var cur_hand := _split_hand()
 	var cv := BJ.hand_value(cur_hand)
@@ -653,10 +660,12 @@ func _render_game() -> void:
 		var hc: String = hint_col.get(hint_action, "#aaa")
 		var hint_rt := RichTextLabel.new()
 		hint_rt.bbcode_enabled = true; hint_rt.fit_content = true; hint_rt.scroll_active = false
-		_f(hint_rt); hint_rt.add_theme_font_size_override("normal_font_size", 13)
+		_f(hint_rt); hint_rt.add_theme_font_size_override("normal_font_size", 16)
 		hint_rt.text = _tr("기본전략: [color=%s][b]%s[/b][/color]  [color=#3a4a5a](이 힌트를 매번 따르면 기댓값 손실 ~0.5%%)[/color]", "Basic strategy: [color=%s][b]%s[/b][/color]  [color=#3a4a5a](Following this keeps expected loss near ~0.5%%)[/color]") % [hc, hs]
+		hint_rt.text = hint_rt.text.replace("#3a4a5a", UIStyle.C_TEXT_SECONDARY)
 		if FULL_STORY_FLOW.is_full_run():
 			hint_rt.text = _tr("곽 영감의 표: [color=%s][b]%s[/b][/color]", "Old Kwak's sheet: [color=%s][b]%s[/b][/color]") % [hc, hs]
+		hint_rt.text = hint_rt.text.replace("#3a4a5a", UIStyle.C_TEXT_SECONDARY)
 		vb.add_child(hint_rt)
 
 	vb.add_child(_sep())
@@ -755,24 +764,24 @@ func _draw_blackjack_betting_mat(ctrl: Control) -> void:
 	ctrl.draw_rect(felt, Color("#c58f36"), false, 2.0)
 	ctrl.draw_string(bold, Vector2(sz.x * 0.5 - 110, 38), "BLACKJACK PAYS 3 TO 2",
 		HORIZONTAL_ALIGNMENT_CENTER, 220, 15, Color("#f0d28a"))
-	ctrl.draw_string(font, Vector2(sz.x * 0.5 - 140, 62), "Dealer hits soft 17 · Double · Split · Basic strategy",
-		HORIZONTAL_ALIGNMENT_CENTER, 280, 10, Color(1, 1, 1, 0.40))
+	ctrl.draw_string(font, Vector2(sz.x * 0.5 - 210, 62), "Dealer hits soft 17 · Double · Split",
+		HORIZONTAL_ALIGNMENT_CENTER, 420, 16, Readout.MUTED)
 	var bet_center := Vector2(sz.x * 0.5, 118)
 	var bet_box := Rect2(bet_center - Vector2(150.0, 38.0), Vector2(300.0, 76.0))
 	ctrl.draw_rect(Rect2(bet_box.position + Vector2(0, 4), bet_box.size), Color(0, 0, 0, 0.32), true)
 	ctrl.draw_rect(bet_box, Color("#092f18"), true)
 	ctrl.draw_rect(bet_box, Color("#f0b429"), false, 1.6)
 	ctrl.draw_string(font, bet_box.position + Vector2(0, 18), "BETTING SPOT",
-		HORIZONTAL_ALIGNMENT_CENTER, bet_box.size.x, 10, Color(1, 1, 1, 0.42))
+		HORIZONTAL_ALIGNMENT_CENTER, bet_box.size.x, 15, Readout.MUTED)
 	_draw_bj_chip_stack(ctrl, bet_box.position + Vector2(62, 45), _bj_chip_color(_stake), _stake, 30.0)
-	ctrl.draw_string(bold, bet_box.position + Vector2(94, 51), GameState.format_money(float(_stake)),
-		HORIZONTAL_ALIGNMENT_LEFT, bet_box.size.x - 104.0, 14, Color("#f0b429"))
+	ctrl.draw_string(bold, bet_box.position + Vector2(94, 55), Readout.won(_stake),
+		HORIZONTAL_ALIGNMENT_LEFT, bet_box.size.x - 104.0, 22, Readout.Brand.GOLD)
 	_draw_shoe_box(ctrl, Rect2(Vector2(sz.x - 152, 35), Vector2(92, 76)), font)
 	var discard_box := Rect2(Vector2(54.0, 44.0), Vector2(170.0, 72.0))
 	ctrl.draw_rect(discard_box, Color(0, 0, 0, 0.12), true)
 	ctrl.draw_rect(discard_box, Color(1, 1, 1, 0.10), false, 1.0)
 	ctrl.draw_string(font, discard_box.position + Vector2(0, 27), "DEALER AREA",
-		HORIZONTAL_ALIGNMENT_CENTER, discard_box.size.x, 10, Color(1, 1, 1, 0.30))
+		HORIZONTAL_ALIGNMENT_CENTER, discard_box.size.x, 15, Readout.MUTED)
 
 func _add_blackjack_table_display(parent: VBoxContainer, show_dealer_all: bool) -> void:
 	var table := Control.new()
@@ -824,11 +833,11 @@ func _draw_blackjack_table(ctrl: Control, show_dealer_all: bool) -> void:
 		HORIZONTAL_ALIGNMENT_LEFT, 160, 15, Color("#ffe48a"))
 	var phase_text := "DEALER REVEAL" if show_dealer_all else "PLAYER ACTION"
 	ctrl.draw_string(bold, Vector2(sz.x * 0.5 - 96, 180), phase_text,
-		HORIZONTAL_ALIGNMENT_CENTER, 192, 13, Color(1, 1, 1, 0.36))
-	var chip_center := player_rect.position + Vector2(132, 96)
+		HORIZONTAL_ALIGNMENT_CENTER, 192, 15, Readout.Brand.PAPER)
+	var chip_center := player_rect.position + Vector2(120, 56)
 	_draw_bj_chip_stack(ctrl, chip_center, _bj_chip_color(_stake), _stake, 28.0)
-	ctrl.draw_string(font, chip_center + Vector2(34, 7), "ON TABLE  " + GameState.format_money(float(_stake + _split_stake + (_stake if _dbl_down else 0))),
-		HORIZONTAL_ALIGNMENT_LEFT, 240, 11, Color(1, 1, 1, 0.42))
+	ctrl.draw_string(font, chip_center + Vector2(-108, 54), GameState.format_money(float(_stake + _split_stake + (_stake if _dbl_down else 0))),
+		HORIZONTAL_ALIGNMENT_CENTER, 216, 17, Readout.Brand.GOLD)
 	_draw_shoe_box(ctrl, Rect2(Vector2(sz.x - 150, 52), Vector2(80, 64)), font)
 
 func _bj_card_start(rect: Rect2, card_count: int) -> Vector2:
@@ -960,7 +969,7 @@ func _build_skeleton() -> void:
 	if ResourceLoader.exists(_BG):
 		var bg_img := TextureRect.new()
 		bg_img.set_anchors_preset(Control.PRESET_FULL_RECT)
-		bg_img.stretch_mode = TextureRect.STRETCH_SCALE
+		FloorLights.light_floor(self, bg_img, Color(UIStyle.C_ACCENT_GREEN))
 		bg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		bg_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bg_img.texture = load(_BG) as Texture2D
@@ -1094,7 +1103,7 @@ func _card_widget(card: int, highlight := false) -> Control:
 	corner.offset_right = 32; corner.offset_bottom = 42
 	corner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	corner.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	corner.add_theme_font_size_override("font_size", 13)
+	corner.add_theme_font_size_override("font_size", 16)
 	corner.add_theme_color_override("font_color", col)
 	if _font_bold: corner.add_theme_font_override("font", _font_bold)
 	root.add_child(corner)
@@ -1116,7 +1125,7 @@ func _card_widget(card: int, highlight := false) -> Control:
 	bottom.offset_right = -7; bottom.offset_bottom = -4
 	bottom.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bottom.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	bottom.add_theme_font_size_override("font_size", 12)
+	bottom.add_theme_font_size_override("font_size", 16)
 	bottom.add_theme_color_override("font_color", col.darkened(0.08))
 	if _font_bold: bottom.add_theme_font_override("font", _font_bold)
 	root.add_child(bottom)
@@ -1175,7 +1184,7 @@ func _make_btn(label: String, cb: Callable, bg: String, border: String) -> Butto
 	btn.add_theme_stylebox_override("focus", foc)
 	btn.add_theme_color_override("font_color", Color("#dce4f0"))
 	btn.add_theme_color_override("font_disabled_color", Color("#3a3a48"))
-	btn.add_theme_font_size_override("font_size", 14)
+	btn.add_theme_font_size_override("font_size", 18)
 	if _font: btn.add_theme_font_override("font", _font)
 	btn.pressed.connect(cb)
 	return btn
@@ -1218,7 +1227,7 @@ func _add_pad_hint(parent: VBoxContainer, caption: Callable) -> void:
 	hint.bbcode_enabled = true
 	hint.fit_content = true
 	hint.scroll_active = false
-	hint.add_theme_font_size_override("normal_font_size", 11)
+	hint.add_theme_font_size_override("normal_font_size", 16)
 	hint.add_theme_color_override("default_color", Color("#aeb6ca"))
 	_f(hint, true)
 	parent.add_child(hint)
@@ -1389,9 +1398,11 @@ func _floating_chip(stake: int, chip_size: float) -> Control:
 	var raw_tex = CHIP_TEX_BY_STAKE.get(stake, null)
 	if raw_tex is Texture2D:
 		var tex := TextureRect.new()
+		# Ignore the SVG's native minimum before assigning the flight size.
+		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tex.texture = raw_tex as Texture2D
 		tex.size = Vector2(chip_size, chip_size)
-		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tex.pivot_offset = tex.size * 0.5
 		tex.stretch_mode = TextureRect.STRETCH_SCALE
 		return tex
 	var panel := PanelContainer.new()
@@ -1437,7 +1448,7 @@ func _show_lesson() -> void:
 	var vb := _make_vbox(12)
 	var prose := RichTextLabel.new()
 	prose.bbcode_enabled = true; prose.fit_content = true; prose.scroll_active = false
-	_f(prose); prose.add_theme_font_size_override("normal_font_size", 14)
+	_f(prose); prose.add_theme_font_size_override("normal_font_size", 16)
 	prose.text = "[color=#c0c8d0]%s[/color]" % _tr(
 		"블랙잭 테이블 끝자리에 늘 앉아 있던 곽 영감이 칩 대신 접은 종이를 내밀었다.\n\"사북에서 탄 캐던 손으로 이것만 외웠어. 이대로 치면 덜 잃어. 따는 게 아니라, 덜 잃는 거야.\"\n칸마다 숫자와 글자가 빽빽했다. 모서리가 손때로 까맸다.",
 		"Old Kwak, who always takes the end seat at the blackjack table, holds out a folded sheet instead of chips.\n\"Hands that dug coal in Sabuk learned only this. Play it and you lose less. Not win. Lose less.\"\nEvery box is crowded with numbers and letters. The corners are black with handling.")

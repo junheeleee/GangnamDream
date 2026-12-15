@@ -1,4 +1,5 @@
 extends Control
+const FloorLights := preload("res://scenes/JeongseonCasino.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## BaccaratTable — 정선 카지노 바카라 테이블.
 ## Baccarat 수학 모델 위에 베팅·카드공개·로드맵·페어베팅·커미션 UI 구현.
@@ -47,6 +48,7 @@ const STAKE_LADDER := preload("res://systems/GambleStakeLadder.gd")
 ## ORDER-840 G3: full-run bet units come from the stake ladder (VIP from year 3).
 var _session_stakes: Array = STAKE_OPTIONS.duplicate()
 var _vip := false
+var _last_hand_net := 0.0
 var _commission: float = 0.0      # 누적 미납 커미션(뱅커 승)
 var _choosing_chip := false
 var _pad_cursor_idx: int = 0
@@ -130,7 +132,7 @@ func _on_exit() -> void:
 	_commission = 0.0
 	if commission_due > 0.0:
 		GameState.add_money(-commission_due)
-		GameState.add_log(_tr("바카라 커미션 정산 -%s", "Baccarat commission paid -%s") % GameState.format_money(commission_due), "money")
+		GameState.add_log(_tr("바카라 커미션 정산 -%s", "Baccarat commission paid -%s") % Readout.won(commission_due), "money")
 	if _rounds > 0:
 		MetaProgression.record_minigame_play("baccarat")
 	set_process(false)
@@ -167,6 +169,7 @@ func _process(delta: float) -> void:
 		_deal_b_visible.append(step["card"])
 		_show_table_banner("BANKER CARD", Color("#e85d5d"), 0.28)
 	_deal_idx += 1
+	FloorLights.floor_cue(self, 0.32)
 	AudioManager.play_varied("card_deal", -1.5, 0.94, 1.07)
 	_render()
 	_screen_flash(Color("#d4a020") if step["side"] == "player" else Color("#e85d5d"), 0.06, 0.14)
@@ -245,9 +248,8 @@ func _pad_cycle_target(direction: int) -> bool:
 	if _phase == Phase.RESULT:
 		return true
 	_pad_cursor_idx = int(posmod(_pad_cursor_idx + direction, PAD_TARGETS.size()))
-	AudioManager.play_ui_click()
+	AudioManager.play_ui_click(-14.0)
 	_render()
-	_flash(_tr("커서: %s", "Cursor: %s") % _pad_target_label(), "#d8dbe8")
 	return true
 
 func _pad_move(dx: int, dy: int) -> bool:
@@ -273,9 +275,8 @@ func _pad_move(dx: int, dy: int) -> bool:
 				_pad_cursor_idx = 0
 			elif _pad_cursor_idx == 4:
 				_pad_cursor_idx = 1
-	AudioManager.play_ui_click()
+	AudioManager.play_ui_click(-14.0)
 	_render()
-	_flash(_tr("커서: %s", "Cursor: %s") % _pad_target_label(), "#d8dbe8")
 	return true
 
 func _pad_accept() -> bool:
@@ -314,7 +315,6 @@ func _pad_cycle_stake(direction: int) -> bool:
 	if next_idx == idx:
 		return true
 	_set_stake(int(_session_stakes[next_idx]))
-	_flash(_tr("베팅 단위: %s", "Stake: %s") % GameState.format_money(float(_active_stake)), "#d8dbe8")
 	return true
 
 func _pad_show_rules() -> bool:
@@ -457,6 +457,8 @@ func _finish_result() -> void:
 		GameState.add_money(gain)
 	# 표시·기록할 순손익에는 이번 수수료를 이미 반영한다.
 	var net_round := gain - float(_total_bet()) - round_commission
+	_last_hand_net = net_round
+	FloorLights.floor_cue(self, 1.0 if net_round > 0 else 0.25)
 	_net += net_round
 	_rounds += 1
 
@@ -488,8 +490,7 @@ func _finish_result() -> void:
 	GameState.add_log(_tr("바카라 %s%s %s", "Baccarat %s%s %s") % [
 		res, _tr(" 내추럴", " natural") if (res == "player" and bool(_result.get("player_natural", false))) or
 			(res == "banker" and bool(_result.get("banker_natural", false))) else "",
-		("+%s" % GameState.format_money(net_round)) if net_round >= 0 else
-		GameState.format_money(net_round)], "money")
+		Readout.won(net_round, true)], "money")
 
 	GameState.stats_changed.emit()
 	_render()
@@ -497,9 +498,9 @@ func _finish_result() -> void:
 	var res_col := {"player": Color("#d4a020"), "banker": Color("#e85d5d"), "tie": Color("#f0b429")}
 	var banner_text: String = str(res_ko.get(res, res))
 	if net_round > 0.0:
-		banner_text += "  +%s" % GameState.format_money(net_round)
+		banner_text += "  +%s" % Readout.won(net_round)
 	elif net_round < 0.0:
-		banner_text += "  %s" % GameState.format_money(net_round)
+		banner_text += "  %s" % Readout.won(net_round)
 	_show_table_banner(banner_text, res_col.get(res, Color("#e8eaf0")), 0.78)
 	_screen_flash(res_col.get(res, Color("#e8eaf0")), 0.18, 0.36)
 	if net_round < 0.0:
@@ -523,11 +524,11 @@ func _refresh_hud() -> void:
 		["", "W%d  B%d  T%d" % [_p_wins, _b_wins, _ties], Readout.COOL],
 		[Readout.word("shoe"), "%d%%" % shoe_pct, Readout.COOL]]
 	if _commission > 0:
-		stats.append([Readout.word("fee"), GameState.format_money(_commission), Readout.LOSS])
+		stats.append([Readout.word("fee"), Readout.won(_commission), Readout.LOSS])
 	Readout.table(_hud_lbl, _net, stats)
 
 func _render_betting() -> void:
-	var vb := _make_vbox(12)
+	var vb := _make_vbox(6)
 
 	var title := Label.new()
 	title.text = _tr("VIP 바카라", "VIP Baccarat") if _vip else _tr("바카라", "Baccarat")
@@ -540,7 +541,7 @@ func _render_betting() -> void:
 	var bet_rt := RichTextLabel.new()
 	bet_rt.bbcode_enabled = true; bet_rt.fit_content = true; bet_rt.scroll_active = false
 	bet_rt.custom_minimum_size = Vector2(0, 26)
-	_f(bet_rt); bet_rt.add_theme_font_size_override("normal_font_size", 14)
+	_f(bet_rt); bet_rt.add_theme_font_size_override("normal_font_size", 17)
 	bet_rt.text = "[center]%s[/center]" % _bet_status_text()
 	vb.add_child(bet_rt)
 
@@ -560,8 +561,8 @@ func _render_betting() -> void:
 	# 페어 베팅 (선택)
 	var pair_lbl := Label.new()
 	pair_lbl.text = _tr("사이드 베팅 (선택)", "Side Bets (optional)")
-	pair_lbl.add_theme_font_size_override("font_size", 11)
-	pair_lbl.add_theme_color_override("font_color", Color("#4a5a6a"))
+	pair_lbl.add_theme_font_size_override("font_size", 16)
+	pair_lbl.add_theme_color_override("font_color", Color("#b2c3ca"))
 	_f(pair_lbl); vb.add_child(pair_lbl)
 	var row2 := HBoxContainer.new()
 	row2.add_theme_constant_override("separation", 10)
@@ -574,14 +575,14 @@ func _render_betting() -> void:
 	# 베팅 단위 선택
 	var stake_lbl := Label.new()
 	stake_lbl.text = _tr("베팅 단위 (클릭당)", "Bet Unit (per click)")
-	stake_lbl.add_theme_font_size_override("font_size", 11)
-	stake_lbl.add_theme_color_override("font_color", Color("#6a7a8a"))
+	stake_lbl.add_theme_font_size_override("font_size", 16)
+	stake_lbl.add_theme_color_override("font_color", Readout.MUTED)
 	_f(stake_lbl); vb.add_child(stake_lbl)
 	var stake_row := HBoxContainer.new()
 	stake_row.add_theme_constant_override("separation", 6)
 	vb.add_child(stake_row)
 	for s in _session_stakes:
-		var sb := _make_btn(GameState.format_money(float(s)),
+		var sb := _make_btn(GameState.format_money_compact(s),
 			func(): _set_stake(s),
 			"#1a2a1a" if s == _active_stake else "#0e141a",
 			"#5de89c" if s == _active_stake else "#2a3a4a")
@@ -604,7 +605,7 @@ func _render_betting() -> void:
 	deal_btn.custom_minimum_size = Vector2(0, 44)
 	deal_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	deal_btn.disabled = (_total_bet() == 0)
-	if _should_show_pad_cursor() and _pad_target() == "DEAL":
+	if _should_show_pad_cursor() and not _choosing_chip and _pad_target() == "DEAL":
 		_mark_pad_button(deal_btn)
 	_f(deal_btn, true); action_row.add_child(deal_btn)
 	var clear_btn := _make_btn(_tr("베팅 초기화", "Clear Bets"), _clear_bets, "#1a1a1a", "#4a4a5a")
@@ -621,8 +622,8 @@ func _render_betting() -> void:
 	# 규칙 안내
 	var rules := RichTextLabel.new()
 	rules.bbcode_enabled = true; rules.fit_content = true; rules.scroll_active = false
-	_f(rules); rules.add_theme_font_size_override("normal_font_size", 11)
-	rules.add_theme_color_override("default_color", Color("#3a4a5a"))
+	_f(rules); rules.add_theme_font_size_override("normal_font_size", 15)
+	rules.add_theme_color_override("default_color", Readout.MUTED)
 	rules.text = _tr("플레이어 1:1  ·  뱅커 0.95:1(커미션5%)  ·  타이 8:1  ·  페어 11:1  ·  6덱 슈  ·  내추럴(8·9) 시 추가 드로우 없음", "Player 1:1  ·  Banker 0.95:1 (5% commission)  ·  Tie 8:1  ·  Pair 11:1  ·  6-deck shoe  ·  Natural 8/9 stops drawing")
 	vb.add_child(rules)
 
@@ -631,14 +632,15 @@ func _render_dealing() -> void:
 	_add_table_display(vb, true)
 	var dealing_lbl := Label.new()
 	dealing_lbl.text = _tr("카드를 배분하는 중...", "Dealing cards...")
-	dealing_lbl.add_theme_font_size_override("font_size", 14)
+	dealing_lbl.add_theme_font_size_override("font_size", 17)
 	dealing_lbl.add_theme_color_override("font_color", Color("#7a9abf"))
 	dealing_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(dealing_lbl); vb.add_child(dealing_lbl)
 
 func _render_result_screen() -> void:
-	var vb := _make_vbox(16)
+	var vb := _make_vbox(13)
 	_add_table_display(vb, false)
+	_add_pad_hint(vb)
 	vb.add_child(_sep())
 
 	# 결과 타이틀
@@ -651,8 +653,11 @@ func _render_result_screen() -> void:
 	var res_lbl := RichTextLabel.new()
 	res_lbl.bbcode_enabled = true; res_lbl.fit_content = true; res_lbl.scroll_active = false
 	_f(res_lbl, true); res_lbl.add_theme_font_size_override("normal_font_size", 24)
-	res_lbl.text = "[color=%s]%s%s[/color]" % [res_col.get(res, "#e8eaf0"), res_ko.get(res, res), nat_str]
+	res_lbl.text = "[center][color=%s]%s%s[/color][/center]" % [res_col.get(res, "#e8eaf0"), res_ko.get(res, res), nat_str]
 	vb.add_child(res_lbl)
+	var slip := Readout.strip(vb)
+	Readout.metrics(slip, [[Readout.word("stake"), Readout.won(_total_bet()), Readout.Brand.PAPER, 20],
+		[Readout.word("result"), Readout.won(_last_hand_net, true), Readout.sign_color(_last_hand_net), 24]])
 
 	# 페어 결과
 	var pair_parts: Array = []
@@ -660,16 +665,18 @@ func _render_result_screen() -> void:
 	if bool(_result.get("b_pair", false)): pair_parts.append(_tr("뱅커 페어!", "Banker Pair!"))
 	if not pair_parts.is_empty():
 		var pair_lbl := Label.new()
+		pair_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		pair_lbl.text = "  /  ".join(pair_parts)
-		pair_lbl.add_theme_font_size_override("font_size", 14)
+		pair_lbl.add_theme_font_size_override("font_size", 16)
 		pair_lbl.add_theme_color_override("font_color", Color("#d4a0ff"))
 		_f(pair_lbl); vb.add_child(pair_lbl)
 
 	# 커미션 안내
 	if _commission > 0.0:
 		var comm_lbl := Label.new()
-		comm_lbl.text = _tr("누적 커미션: %s (나갈 때 정산)", "Accumulated commission: %s (paid on exit)") % GameState.format_money(_commission)
-		comm_lbl.add_theme_font_size_override("font_size", 12)
+		comm_lbl.text = _tr("누적 커미션: %s (나갈 때 정산)", "Accumulated commission: %s (paid on exit)") % Readout.won(_commission)
+		comm_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		comm_lbl.add_theme_font_size_override("font_size", 17)
 		# 10만원 이상이면 노란색으로 강조
 		var comm_color: Color = Color("#f0d020") if _commission >= 100_000.0 else Color("#e8a05d")
 		comm_lbl.add_theme_color_override("font_color", comm_color)
@@ -722,17 +729,17 @@ func _draw_baccarat_betting_mat(ctrl: Control) -> void:
 	ctrl.draw_rect(felt, Color("#052615"), true)
 	ctrl.draw_rect(felt, Color("#d2a341"), false, 2.0)
 	ctrl.draw_line(Vector2(sz.x * 0.5, felt.position.y + 14), Vector2(sz.x * 0.5, felt.end.y - 14), Color(1, 1, 1, 0.08), 1.0)
-	var player_zone := Rect2(Vector2(34, 34), Vector2(250, 86))
-	var tie_zone := Rect2(Vector2((sz.x - 172.0) * 0.5, 24), Vector2(172, 98))
-	var banker_zone := Rect2(Vector2(sz.x - 284, 34), Vector2(250, 86))
+	var player_zone := Rect2(Vector2(34, 25), Vector2(250, 90))
+	var tie_zone := Rect2(Vector2(sz.x - 284, 25), Vector2(250, 90))
+	var banker_zone := Rect2(Vector2((sz.x - 250.0) * 0.5, 25), Vector2(250, 90))
 	_draw_bet_zone(ctrl, player_zone, "PLAYER", _bet_p, Color("#3a7abf"), font, bold)
 	_draw_bet_zone(ctrl, tie_zone, "TIE  8:1", _bet_t, Color("#3abf5a"), font, bold)
 	_draw_bet_zone(ctrl, banker_zone, "BANKER", _bet_b, Color("#bf3a3a"), font, bold)
-	var pp_zone := Rect2(Vector2(48, 126), Vector2(236, 24))
-	var bp_zone := Rect2(Vector2(sz.x - 284, 126), Vector2(236, 24))
+	var pp_zone := Rect2(Vector2(34, 125), Vector2(294, 26))
+	var bp_zone := Rect2(Vector2(sz.x - 328, 125), Vector2(294, 26))
 	_draw_side_bet_strip(ctrl, pp_zone, "PLAYER PAIR 11:1", _bet_pp, Color("#b478ff"), font)
 	_draw_side_bet_strip(ctrl, bp_zone, "BANKER PAIR 11:1", _bet_bp, Color("#d47898"), font)
-	if _should_show_pad_cursor():
+	if _should_show_pad_cursor() and not _choosing_chip:
 		match _pad_target():
 			"P":
 				_draw_pad_cursor_zone(ctrl, player_zone)
@@ -757,18 +764,18 @@ func _draw_bet_zone(ctrl: Control, rect: Rect2, label: String, amount: int, col:
 		HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, 18, col.lightened(0.34))
 	var amount_text: String = GameState.format_money(float(amount)) if amount > 0 else _tr("베팅 없음", "No Bet")
 	ctrl.draw_string(font, rect.position + Vector2(0, 57), amount_text,
-		HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, 12, Color("#dce4f0") if amount > 0 else Color(1, 1, 1, 0.30))
+		HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, 17, Readout.Brand.GOLD if amount > 0 else Readout.MUTED)
 	if amount > 0:
-		_draw_chip_stack(ctrl, rect.position + Vector2(rect.size.x * 0.5, rect.size.y + 4.0), col)
+		_draw_chip_stack(ctrl, rect.position + Vector2(rect.size.x * 0.5, rect.size.y - 10.0), col)
 
 func _draw_side_bet_strip(ctrl: Control, rect: Rect2, label: String, amount: int, col: Color, font: Font) -> void:
 	ctrl.draw_rect(rect, Color(0, 0, 0, 0.20), true)
 	ctrl.draw_rect(rect, Color(col.r, col.g, col.b, 0.52 if amount > 0 else 0.28), false, 1.0)
 	var text := label
 	if amount > 0:
-		text += "  " + GameState.format_money(float(amount))
-	ctrl.draw_string(font, rect.position + Vector2(8, 16), text,
-		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 16, 10, col.lightened(0.36))
+		text += "  " + GameState.format_money_compact(amount)
+	ctrl.draw_string(font, rect.position + Vector2(8, 19), text,
+		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 16, 16, Readout.Brand.GOLD if amount > 0 else col.lightened(0.48))
 
 func _draw_chip_stack(ctrl: Control, center: Vector2, col: Color) -> void:
 	for i in range(3):
@@ -830,6 +837,12 @@ func _draw_baccarat_table(ctrl: Control, partial: bool) -> void:
 	ctrl.draw_rect(player_rect, Color("#3a7abf"), false, 2.0)
 	ctrl.draw_rect(banker_rect, Color("#2c0d0d"), true)
 	ctrl.draw_rect(banker_rect, Color("#bf3a3a"), false, 2.0)
+	if not partial and _result.get("result") in ["player", "banker"]:
+		var winner: Rect2 = player_rect if _result.get("result") == "player" else banker_rect
+		ctrl.draw_rect(winner.grow(5), Readout.Brand.GOLD, false, 3.0)
+	elif partial and _deal_idx > 0 and _deal_idx <= _deal_seq.size():
+		var active: Rect2 = player_rect if _deal_seq[_deal_idx - 1].side == "player" else banker_rect
+		ctrl.draw_rect(active.grow(4), Readout.Brand.PAPER, false, 2.0)
 	ctrl.draw_string(bold, player_rect.position + Vector2(18, 29), "PLAYER",
 		HORIZONTAL_ALIGNMENT_LEFT, 180, 15, Color("#8fc7ff"))
 	ctrl.draw_string(bold, banker_rect.position + Vector2(18, 29), "BANKER",
@@ -837,8 +850,8 @@ func _draw_baccarat_table(ctrl: Control, partial: bool) -> void:
 	var status: String = "DEALING" if partial else str(_result.get("result", "")).to_upper()
 	ctrl.draw_string(bold, Vector2(sz.x * 0.5 - 86, 36), status,
 		HORIZONTAL_ALIGNMENT_CENTER, 172, 16, Color("#f0b429"))
-	ctrl.draw_string(font, Vector2(sz.x * 0.5 - 68, 224), "PLAYER 1:1   BANKER 0.95:1   TIE 8:1",
-		HORIZONTAL_ALIGNMENT_CENTER, 136, 10, Color(1, 1, 1, 0.34))
+	ctrl.draw_string(font, Vector2(0, 232), "PLAYER 1:1   BANKER 0.95:1   TIE 8:1",
+		HORIZONTAL_ALIGNMENT_CENTER, sz.x, 16, Readout.MUTED)
 
 func _place_baccarat_cards(parent: Control, cards: Array, start: Vector2, fill_placeholders: bool, from_right := false) -> void:
 	var visible_cards: int = mini(cards.size(), 3)
@@ -914,7 +927,7 @@ func _build_skeleton() -> void:
 	if ResourceLoader.exists(_BG):
 		var bg_img := TextureRect.new()
 		bg_img.set_anchors_preset(Control.PRESET_FULL_RECT)
-		bg_img.stretch_mode = TextureRect.STRETCH_SCALE
+		FloorLights.light_floor(self, bg_img, Color(UIStyle.C_ACCENT_RED))
 		bg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		bg_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bg_img.texture = load(_BG) as Texture2D
@@ -939,7 +952,8 @@ func _build_skeleton() -> void:
 	# 로드맵 (우측 패널)
 	_road_ctrl = Control.new()
 	_road_ctrl.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
-	_road_ctrl.offset_left = -160; _road_ctrl.offset_top = 50; _road_ctrl.offset_bottom = -10
+	_road_ctrl.offset_left = -168; _road_ctrl.offset_top = 58; _road_ctrl.offset_right = -8
+	_road_ctrl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_road_ctrl.draw.connect(_draw_road)
 	add_child(_road_ctrl)
 
@@ -1015,14 +1029,14 @@ func _add_bet_btn(parent: HBoxContainer, header: String, label: String, type: St
 	parent.add_child(vb)
 	var h := Label.new()
 	h.text = header
-	h.add_theme_font_size_override("font_size", 11)
-	h.add_theme_color_override("font_color", Color("#6a7a8a"))
+	h.add_theme_font_size_override("font_size", 15)
+	h.add_theme_color_override("font_color", Readout.MUTED)
 	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(h); vb.add_child(h)
 	var btn := _make_btn(label + ("\n[%s]" % GameState.format_money(float(cur_bet)) if cur_bet > 0 else ""),
 		func(): _add_bet(type), bg, border)
 	btn.custom_minimum_size = Vector2(0, 52)
-	if _should_show_pad_cursor() and _pad_target() == type:
+	if _should_show_pad_cursor() and not _choosing_chip and _pad_target() == type:
 		_mark_pad_button(btn)
 	vb.add_child(btn)
 
@@ -1032,7 +1046,7 @@ func _add_pad_hint(parent: VBoxContainer) -> void:
 	hint.fit_content = true
 	hint.scroll_active = false
 	hint.custom_minimum_size = Vector2(0, 18)
-	hint.add_theme_font_size_override("normal_font_size", 11)
+	hint.add_theme_font_size_override("normal_font_size", 16)
 	hint.add_theme_color_override("default_color", Color("#aeb6ca"))
 	_f(hint, true)
 	parent.add_child(hint)
@@ -1040,6 +1054,8 @@ func _add_pad_hint(parent: VBoxContainer) -> void:
 
 
 func _chip_legend() -> String:
+	if _phase == Phase.RESULT:
+		return "[%s] %s      [%s] %s" % [ControllerHints.south(), _tr("다음 라운드", "Next Round"), ControllerHints.east(), _tr("나가기", "Exit")]
 	if _choosing_chip:
 		return _tr("칩 %s · ← → 금액 · [%s] 완료", "Chip %s · ← → amount · [%s] Done") % [GameState.format_money(_active_stake), ControllerHints.south()]
 	else:
@@ -1050,7 +1066,7 @@ func _chip_legend() -> String:
 			"%s · [%s] Bet/Deal · [%s] Chip %s · %sDeal %s · [%s] Rules · [%s] Undo") % [
 			_pad_target_label(), ControllerHints.south(), ControllerHints.west(), chip_amount,
 			("[%s] " % ControllerHints.trigger_r()) if ControllerHints.is_pad_active() else "",
-			GameState.format_money(_total_bet()), ControllerHints.north(), ControllerHints.east()]
+			Readout.won(_total_bet()), ControllerHints.north(), ControllerHints.east()]
 
 func _get_bet_for_type(type: String) -> int:
 	match type:
@@ -1069,7 +1085,7 @@ func _bet_status_text() -> String:
 	if _bet_pp > 0: parts.append("[color=#d4a0ff]PP %s[/color]" % GameState.format_money(float(_bet_pp)))
 	if _bet_bp > 0: parts.append("[color=#d4a0ff]BP %s[/color]" % GameState.format_money(float(_bet_bp)))
 	if parts.is_empty():
-		return _tr("[color=#3a4a5a]베팅 없음[/color]", "[color=#3a4a5a]No Bet[/color]")
+		return _tr("[color=#3a4a5a]베팅 없음[/color]", "[color=#3a4a5a]No Bet[/color]").replace("#3a4a5a", "#b2c3ca")
 	var total := _tr("[b]총 %s[/b]", "[b]Total %s[/b]") % GameState.format_money(float(_total_bet()))
 	return "  ".join(parts) + "   " + total
 
@@ -1109,7 +1125,7 @@ func _card_widget(card: int) -> Control:
 	corner.offset_right = 28; corner.offset_bottom = 38
 	corner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	corner.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	corner.add_theme_font_size_override("font_size", 12)
+	corner.add_theme_font_size_override("font_size", 16)
 	corner.add_theme_color_override("font_color", col)
 	if _font_bold: corner.add_theme_font_override("font", _font_bold)
 	root.add_child(corner)
@@ -1131,7 +1147,7 @@ func _card_widget(card: int) -> Control:
 	bottom.offset_right = -6; bottom.offset_bottom = -4
 	bottom.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bottom.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	bottom.add_theme_font_size_override("font_size", 11)
+	bottom.add_theme_font_size_override("font_size", 16)
 	bottom.add_theme_color_override("font_color", col.darkened(0.08))
 	if _font_bold: bottom.add_theme_font_override("font", _font_bold)
 	root.add_child(bottom)
@@ -1198,7 +1214,7 @@ func _make_btn(label: String, cb: Callable, bg: String, border: String) -> Butto
 	btn.add_theme_stylebox_override("focus", foc)
 	btn.add_theme_color_override("font_color", Color("#dce4f0"))
 	btn.add_theme_color_override("font_disabled_color", Color("#3a3a48"))
-	btn.add_theme_font_size_override("font_size", 14)
+	btn.add_theme_font_size_override("font_size", 17)
 	if _font: btn.add_theme_font_override("font", _font)
 	btn.pressed.connect(cb)
 	return btn
@@ -1334,9 +1350,11 @@ func _floating_chip(stake: int, chip_size: float) -> Control:
 	var raw_tex = CHIP_TEX_BY_STAKE.get(stake, null)
 	if raw_tex is Texture2D:
 		var tex := TextureRect.new()
+		# Ignore the SVG's native minimum before assigning the flight size.
+		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tex.texture = raw_tex as Texture2D
 		tex.size = Vector2(chip_size, chip_size)
-		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tex.pivot_offset = tex.size * 0.5
 		tex.stretch_mode = TextureRect.STRETCH_SCALE
 		return tex
 	var panel := PanelContainer.new()
@@ -1371,23 +1389,25 @@ func _draw_road() -> void:
 	var sz := _road_ctrl.size
 	if sz.x < 10 or sz.y < 10: return
 
-	var f := _font if _font else ThemeDB.fallback_font
-	# 제목
-	_road_ctrl.draw_string(f, Vector2(6, 18), _tr("로드맵", "Roadmap"),
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#5a6a7a"))
-
-	# 격자 (6열 x 6행)
-	const COLS := 6; const ROWS := 6
+	if _road.is_empty():
+		return
+	var f := _font_bold if _font_bold else ThemeDB.fallback_font
+	const COLS := 6
+	const ROWS := 6
 	var cell_w := (sz.x - 8) / float(COLS)
-	var cell_h := (sz.y - 28) / float(ROWS)
+	var cell_h := 28.0
+	var used_rows := mini(ROWS, ceili(float(_road.size()) / COLS))
+	_road_ctrl.draw_rect(Rect2(0, 0, sz.x, 40 + used_rows * cell_h), Color(Readout.Brand.INK, 0.94))
+	_road_ctrl.draw_string(f, Vector2(0, 24), _tr("로드맵", "Roadmap"),
+		HORIZONTAL_ALIGNMENT_CENTER, sz.x, 16, Readout.Brand.PAPER)
 	var results := _road.slice(maxi(_road.size() - COLS * ROWS, 0))
 	var last_idx := results.size() - 1
 	for idx in range(results.size()):
 		var col := idx % COLS
 		var row := idx / COLS
 		var cx := 4.0 + col * cell_w + cell_w * 0.5
-		var cy := 26.0 + row * cell_h + cell_h * 0.5
-		var r := minf(cell_w, cell_h) * 0.38
+		var cy := 32.0 + row * cell_h + cell_h * 0.5
+		var r := minf(cell_w, cell_h) * 0.44
 		var res: String = str(results[idx])
 		var col_c: Color
 		match res:
@@ -1400,9 +1420,8 @@ func _draw_road() -> void:
 		var arc_col := Color(col_c.lightened(0.3).r, col_c.lightened(0.3).g, col_c.lightened(0.3).b, cell_alpha)
 		_road_ctrl.draw_circle(Vector2(cx, cy), r, draw_col)
 		_road_ctrl.draw_arc(Vector2(cx, cy), r, 0, TAU, 16, arc_col, 1.0)
-		if res != "T":
-			_road_ctrl.draw_string(f, Vector2(cx - 3, cy + 4), res,
-				HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 1, 1, cell_alpha))
+		_road_ctrl.draw_string(f, Vector2(cx - r, cy + 5), res,
+			HORIZONTAL_ALIGNMENT_CENTER, 2.0 * r, 15, Color(Readout.Brand.INK if res == "T" else Color.WHITE, cell_alpha))
 
 # ── 내추럴 배너 ───────────────────────────────────────────────
 func _show_natural_banner(val: int) -> void:

@@ -5,7 +5,7 @@
 [완성 기준](../SYSTEMS_DESIGN.md) §2.
 설계 Claude, 구현·연출·번역 Codex. 수치는 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
 
-[~] 착수 — 만지는 파일: scenes/ui/StatusReadout.gd, scenes/{RaceTrack,HoldemClub,BigWheelGame,SlotMachineGame,BaccaratTable,BlackjackTable,RouletteTable,DaiSaiTable,JeongseonCasino}.gd, assets/shaders/casino_floor.gdshader, tools/{RaceTrackHiddenStatCheck,CasinoDepthCheck,BaccaratAccountingCheck}.gd, surface_coherence_baseline.json
+[x] 경마·정선 6종·홀덤. 선택마·전원 순위·착순, 조명·음향·족보·패드. 현금·손익 원 단위 표시. 5언어, 경주·홀덤 각 96회·입력 60건. G5에서 Deck 실기 가독성과 진동 확인.
 
 ## 2026-11-27 실측
 
