@@ -3,6 +3,11 @@
 > 체제: 유저 실플레이 라운드 → 노트 원문 → Claude 진단 → 수리 오더 → 재플레이.
 > 유저 노트는 편집 없이 원문 보존(느낌 그대로가 데이터다).
 
+<a id="demo10"></a>
+### 첫해 체험판 10경로
+
+[~] 착수 — 만지는 파일: scenes/{StartMenu,MainGame,fx/YearOneReading,ui/JanuaryReceipt}.gd, systems/YearOne*.gd, locale/year_one*.json, tools/{YearOneDemoCheck.gd,run_year_one_demo.py}, CLAUDE.md, docs/{CODEX_QUEUE,queue_active/ORDER-843,DEMO_FIXLOG,WORK_LOG}.md. 첫 진입·월말 선택·활동 안내·첫해 회수·본편 승계·화면 및 회귀 검증.
+
 ### 2026-12-12 월중 생활과 첫해
 
 > 지금 매달 내가 정확히ㅜ얼마로 살아가야하는지 생존게임느낌이안나 그냥 월말결산때만 알수있어서ㅜ돈 관리가안돼
