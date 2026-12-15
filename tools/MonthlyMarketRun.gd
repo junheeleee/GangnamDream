@@ -5,6 +5,7 @@ const VENUES := preload("res://scenes/ui/FreeActivities.gd")
 const ROTATION := ["race", "holdem", "casino"]
 var _last_bill := -1
 var _next_place := 0
+var _venue_filter := OS.get_environment("MARKET_VENUE")
 # Optional counterfactual. It can choose only a presented answer, and never
 # restores a save, grants a job, unlocks a room or injects a balance.
 var _support := OS.get_environment("MARKET_SUPPORT")
@@ -54,6 +55,8 @@ func _drive_main(main: Node) -> bool:
 	for offset in ROTATION.size():
 		var index := (_next_place + offset) % ROTATION.size()
 		var key: String = ROTATION[index]
+		if not _venue_filter.is_empty() and _venue_filter != key:
+			continue
 		if not VENUES.venue_available(key):
 			continue
 		_next_place = (index + 1) % ROTATION.size()
@@ -71,6 +74,7 @@ class CasinoControls extends Node:
 
 func _visit_bill(main: Node, desk: Node, key: String, bill: int) -> void:
 	var before := roundi(GameState.money)
+	var start_pressure := int(GameState.addiction_tendency)
 	print("BILL_START ", bill, " ", key, " ", before)
 	await _activate_button(desk.find_child("OpenBrokerage", true, false))
 	var hub: VENUES = main._payday_broker
@@ -124,6 +128,7 @@ func _visit_bill(main: Node, desk: Node, key: String, bill: int) -> void:
 			_fail("venue did not close or save: %s at %d" % [key, bill])
 			return
 		await _activate_button(hub.buttons.back)
+	print("VENUE_PRESSURE ", bill, " ", key, " ", start_pressure, " ", GameState.addiction_tendency, " ", GameState.get_total_asset_value(), " ", GameState.money)
 	print("BILL_END ", bill, " ", key, " ", roundi(GameState.money) - before, " tickets=", tickets, " buyins=", buy_ins)
 
 # No effective strength, true form or result is visible to this policy.

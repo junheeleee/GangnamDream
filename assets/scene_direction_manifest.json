@@ -1440,6 +1440,14 @@
       "intensity": 0.0,
       "weather_source": "none"
     },
+    "racetrack_private": {
+      "environment": "indoor",
+      "depth": "near",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
     "holdem_club": {
       "environment": "indoor",
       "depth": "near",

@@ -17,6 +17,8 @@ func _ready() -> void:
 	_check_tiers()
 	await _check_tables()
 	await _check_chasing()
+	if OS.get_environment("MARKET_COMPARE") == "1":
+		_matched_trials()
 	GameState.flags.erase(FLOW.STATE_KEY)
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	if not _failures.is_empty():
@@ -193,3 +195,85 @@ func _check_chasing() -> void:
 	track.queue_free()
 	driver.queue_free()
 	await get_tree().process_frame
+
+# Optional matched comparison on a frozen field. The same shuffled shoe/race
+# is scored for every policy. None of these calls changes a player's state.
+const POLICY := preload("res://tools/MonthlyMarketRun.gd")
+const BJ := preload("res://systems/Blackjack.gd")
+
+
+func _matched_trials() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 840145
+	var world := {}
+	var control := RandomNumberGenerator.new()
+	control.seed = 8401450
+	const N := 12000
+	for info in [55, 85]:
+		rng.seed = 840145
+		control.seed = 8401450
+		world.clear()
+		var totals := [0, 0, 0, 0]
+		var hits := [0, 0, 0, 0]
+		var jackpots := [0, 0, 0]
+		var chances := [0, 0, 0]
+		var tri_hits := 0
+		var tip_count := 0
+		for n in N:
+			if n % 60 == 0:
+				world.clear()
+			var card := TRACK.HW.make_card(world, rng, info)
+			var advisor := RandomNumberGenerator.new()
+			advisor.seed = hash([rng.state, "tip"])
+			var tip := TRACK.HW.gen_tip(card, advisor, info)
+			var horses: Array = card.horses
+			var form := POLICY.form_pick(horses)
+			var dot := roundi(float(tip.cred) * 5)
+			var picks := [control.randi_range(0, horses.size() - 1), form, tip.target, tip.target if dot >= 4 else form]
+			var finish := TRACK.HR.simulate(card, rng)
+			for i in picks.size():
+				var paid := int(TRACK.HR.payout_win(card, picks[i], 10000, finish))
+				hits[i] += int(paid > 0)
+				totals[i] += paid - 10000 - (3000 if i >= 2 else 0)
+			tip_count += int(dot >= 4)
+			var odds := TRACK.HR.trifecta_odds(card, 0, 1, 2)
+			var payout := TRACK.HR.payout_trifecta(card, 0, 1, 2, 10000000, finish)
+			tri_hits += int(payout > 0)
+			for i in 3:
+				var stake: int = [10000000, 30000000, 100000000][i]
+				chances[i] += int(roundi(odds * stake) - stake >= GameState.GANGNAM_TARGET)
+				jackpots[i] += int(roundi(payout * (float(stake)/10000000)) - stake >= GameState.GANGNAM_TARGET)
+		print("MATCHED_RACES ", info, " N=", N, " hits=", hits, " net=", totals, " four_dots=", tip_count, " tri_hits=", tri_hits, " quotes=", chances, " net3b=", jackpots)
+		_expect(tri_hits > 0 and jackpots[1] > 0, "30억 payout path missing")
+	var bj_net := [0, 0, 0]
+	for trial in N:
+		var shoe := BJ.new_shoe(rng)
+		for mode in 3:
+			bj_net[mode] += _flat_hand(shoe.duplicate(), mode, control)
+	print("MATCHED_HANDS N=", N, " net=", bj_net)
+
+
+# Compare legal hit/stand decisions on a fixed 10,000 stake. Exclude split and
+# double on both sides. Dealer draws the next available card in that branch.
+func _flat_hand(shoe: Array, mode: int, control: RandomNumberGenerator) -> int:
+	var player := [shoe.pop_front()]
+	var dealer := [shoe.pop_front()]
+	player.append(shoe.pop_front())
+	dealer.append(shoe.pop_front())
+	if BJ.is_blackjack(dealer):
+		return 0 if BJ.is_blackjack(player) else -10000
+	if BJ.is_blackjack(player):
+		return 15000
+	while BJ.hand_value(player) < 21:
+		var draw := BJ.hand_value(player) < 17
+		if mode == 0:
+			draw = control.randi_range(0, 1) == 1
+		if mode == 2:
+			draw = BJ.basic_strategy(player, dealer[0], false, false) == "H"
+		if not draw:
+			break
+		player.append(shoe.pop_front())
+	if BJ.hand_value(player) > 21:
+		return -10000
+	BJ.dealer_play(dealer, shoe)
+	return 10000 if BJ.hand_value(dealer) > 21 else 10000 * signi(BJ.hand_value(player) - BJ.hand_value(dealer))

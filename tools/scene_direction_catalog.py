@@ -220,6 +220,7 @@ INDOOR_BACKGROUNDS = {
     "apartment_balcony",
     "convenience_store",
     "racetrack_betting",
+    "racetrack_private",
     "holdem_club",
     "casino",
     "jeongseon_casino_entrance",

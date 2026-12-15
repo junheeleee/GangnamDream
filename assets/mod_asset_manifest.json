@@ -887,6 +887,14 @@
     {
       "kind": "background",
       "ids": [
+        "racetrack_private"
+      ],
+      "relative_path": "backgrounds/racetrack_private.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "racetrack_track"
       ],
       "relative_path": "backgrounds/racetrack_track_view.png",

@@ -185,6 +185,7 @@
     "convenience_store": "convenience",
     "racetrack_betting": "racetrack",
     "racetrack_track": "racetrack",
+    "racetrack_private": "racetrack",
     "holdem_club": "holdem",
     "casino": "casino",
     "jeongseon_casino_exterior": "street",
