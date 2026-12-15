@@ -20,10 +20,10 @@
   {
     "id": "callback_holdem_big_win_echo",
     "title": "德州扑克大赢之后",
-    "description": "打德州扑克大赢，已经过去两个月了。\n那种感觉还在。\n今天，又有人联系，说有牌局了。",
+    "description": "正想着上次赢的那一大池，空座的消息就来了。",
     "choices": [
       {"text": "拒绝", "result_text": "拒绝了。\n大赢的时候——最想再坐回牌桌。"},
-      {"text": "就再一次", "result_text": "坐下了。\n这次不一样。"}
+      {"text": "请对方下次有空位再联系", "result_text": "我存下号码。还没到家，就看了三次那个名字。"}
     ]
   },
   {

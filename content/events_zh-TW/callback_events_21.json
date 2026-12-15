@@ -32,15 +32,15 @@
   {
     "id": "callback_holdem_big_win_echo",
     "title": "玩德州撲克大贏之後",
-    "description": "玩德州撲克大贏之後，已經過了兩個月。\n那種感覺還留著。\n今天，又有人聯絡，說有牌局了。",
+    "description": "正想著上次贏的那一大池，空位的消息就來了。",
     "choices": [
       {
         "text": "拒絕",
         "result_text": "拒絕了。\n大贏的時候——最想再坐上牌桌。"
       },
       {
-        "text": "就再一次",
-        "result_text": "坐下了。\n這次不一樣。"
+        "text": "請對方下次有空位再聯絡",
+        "result_text": "我存下號碼。還沒到家，就看了三次那個名字。"
       }
     ]
   },

@@ -48,7 +48,7 @@
   {
     "id": "holdem_read_people",
     "title": "패보다 사람",
-    "description": "홀덤 테이블에서 맞은편 남자가 칩을 크게 올렸다.\n\n강한 패인지, 블러프인지.\n\n그의 손가락이 테이블을 두드리고 있었다. 이마에 땀은 없었다.\n말은 침착했다. 근데 눈이 잠깐 아래를 봤다.\n\n{name}은 결정해야 했다.",
+    "description": "\\ub9de\\uc740\\ud3b8 \\ub0a8\\uc790\\uac00 \\uce69\\uc744 \\ubc00\\uc5b4 \\ub193\\uace0 \\ub208\\uc744 \\ub0b4\\ub9ac\\uae54\\uc558\\ub2e4.\n\n\\u201c\\uc800 \\uc0ac\\ub78c, \\uc9c0\\uae08 \\ubee5\\uce58\\ub294 \\uac83 \\uac19\\uc8e0?\\u201d\n\\uad6c\\uacbd\\ud558\\ub358 \\uc0ac\\ub78c\\uc774 \\ub0b4 \\ud314\\uafc8\\uce58\\ub97c \\ud22d \\ucce4\\ub2e4.",
     "category": "gambling",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -64,25 +64,24 @@
     "cooldown": 8,
     "choices": [
       {
-        "text": "콜한다 — 저 눈빛은 블러프다",
+        "text": "\\u201c\\ub124. \\ub208\\uc744 \\ud53c\\ud558\\uc796\\uc544\\uc694.\\u201d",
         "effects": {
-          "money": 35000,
           "social_skill": 2,
           "luck": 1,
           "mental": 4
         },
         "flags": [],
-        "result_text": "맞았다.\n상대가 패를 뒤집었을 때 테이블이 조용해졌다.\n\n{name}은 칩을 끌어오면서 아무 말도 안 했다.\n표정 관리도 포커의 일부였다.",
+        "result_text": "\\ub0a8\\uc790\\uac00 \\uce74\\ub4dc\\ub97c \\ub4a4\\uc9d1\\uc5c8\\ub2e4. \\uc5d0\\uc774\\uc2a4 \\ub450 \\uc7a5.\n\\uc606\\uc5d0\\uc11c \\uc6c3\\uc74c\\uc774 \\ud130\\uc84c\\ub2e4. \\ub098\\ub3c4 \\ub530\\ub77c \\uc6c3\\uc5c8\\ub2e4.",
         "follow_up_event": ""
       },
       {
-        "text": "폴드한다 — 확신이 없다",
+        "text": "\\u201c\\ud55c \\ud310 \\ub354 \\ubd10\\uc57c \\uc54c \\uac83 \\uac19\\uc740\\ub370\\uc694.\\u201d",
         "effects": {
           "mental": 4,
           "intelligence": 1
         },
         "flags": [],
-        "result_text": "폴드하자 상대가 패를 보여줬다. 블러프였다.\n\n아깝지 않았다. 확신 없이 돈 넣는 게 더 나쁘다.\n이걸 배우는 데 그게 수업료였다.",
+        "result_text": "\\ub2e4\\uc74c \\ud310\\uc5d0\\ub3c4 \\ub0a8\\uc790\\ub294 \\ub208\\uc744 \\ub0b4\\ub9ac\\uae54\\uc558\\ub2e4. \\uc774\\ubc88\\uc5d4 \\uc544\\ubb34\\uac83\\ub3c4 \\uc5c6\\uc5c8\\ub2e4. \\uadf8\\uac8c \\uadf8\\ub0e5 \\uc800 \\uc0ac\\ub78c \\ubc84\\ub987\\uc774\\uc5c8\\ub2e4.",
         "follow_up_event": ""
       }
     ]
@@ -90,7 +89,7 @@
   {
     "id": "holdem_bad_beat",
     "title": "배드비트",
-    "description": "포켓 에이스.\n\n이 패로 지는 확률은 20% 미만이다. 플랍, 턴. 여전히 선두.\n\n리버에서 상대가 같은 숫자 세 장을 맞췄다.\n\n통계적으로 말도 안 되는 일이 방금 눈앞에서 일어났다.",
+    "description": "\\ub208\\uc744 \\uac10\\uc73c\\uba74 \\ub9c8\\uc9c0\\ub9c9 \\uce74\\ub4dc\\uac00 \\ub4a4\\uc9d1\\ud78c\\ub2e4.\n\\ub124 \\uc7a5\\uae4c\\uc9c4 \\ub0b4\\uac00 \\uc55e\\uc11c \\uc788\\uc5c8\\ub2e4.\n\n\\ud734\\ub300\\ud3f0\\uc744 \\ub4a4\\uc9d1\\uc5b4 \\ub193\\uc558\\ub2e4. \\uadf8\\ub798\\ub3c4 \\uadf8 \\ud55c \\uc7a5\\uc774 \\ubcf4\\uc600\\ub2e4.",
     "category": "gambling",
     "rarity": "uncommon",
     "weight": 0.8,
@@ -107,27 +106,25 @@
     "cooldown": 10,
     "choices": [
       {
-        "text": "그냥 수긍한다. 포커는 원래 이렇다",
+        "text": "\\ub9c8\\uc9c0\\ub9c9 \\uce74\\ub4dc\\ub97c \\uac00\\ub9ac\\uace0 \\ub2e4\\uc2dc \\uc0dd\\uac01\\ud55c\\ub2e4",
         "effects": {
-          "money": -50000,
           "mental": 1,
           "intelligence": 2
         },
         "flags": [],
-        "result_text": "칩을 넘겼다.\n\"배드비트네요.\" 딜러가 말했다.\n{name}은 고개를 끄덕였다.\n\n잘못한 게 없다. 그래서 더 깨끗하게 잃을 수 있었다.\n{name}은 남은 칩을 세어 주머니에 넣었다.",
+        "result_text": "\\uadf8\\ub54c \\uc54c \\uc218 \\uc788\\ub358 \\uac83\\ub9cc \\uc801\\uc5c8\\ub2e4. \\ub098\\ub294 \\uadf8 \\ud328\\ub85c \\ub2e4\\uc2dc \\uac19\\uc740 \\uc120\\ud0dd\\uc744 \\ud560\\uae4c. \\ubb3c\\uc74c\\ud45c\\ub97c \\ub0a8\\uaca8 \\ub480\\ub2e4.",
         "follow_up_event": ""
       },
       {
-        "text": "틸트 상태로 다음 판에 무리하게 올인한다",
+        "text": "\\uc783\\uc740 \\ub3c8\\uc744 \\ub418\\ucc3e\\uc73c\\ub824\\uba74 \\uc5bc\\ub9c8\\ub97c \\uac78\\uc5b4\\uc57c \\ud560\\uc9c0 \\uacc4\\uc0b0\\ud55c\\ub2e4",
         "effects": {
-          "money": -100000,
           "mental": -18,
           "luck": -2
         },
         "flags": [
           "holdem_tilted"
         ],
-        "result_text": "감정으로 판단했다. 결과는 예정돼 있었다.\n\n15만원을 잃고 나왔다.\n계단 위 강남 거리. 차갑고 밝았다.\n\n{name}은 계단 끝에서 한참 서 있었다.",
+        "result_text": "\\uacc4\\uc0b0\\uae30\\uc5d4 \\uc6d4\\uc138\\ubcf4\\ub2e4 \\ud070 \\uc22b\\uc790\\uac00 \\ub5a0 \\uc788\\uc5c8\\ub2e4. \\ud55c\\ucc38 \\ub4a4\\uc5d0\\uc57c \\ud654\\uba74\\uc744 \\uaed0\\ub2e4.",
         "follow_up_event": ""
       }
     ]
@@ -184,7 +181,7 @@
   {
     "id": "holdem_big_pot",
     "title": "빅팟",
-    "description": "오늘 자리에서 제일 큰 팟이 만들어지고 있었다.\n\n상대는 침착했다. 칩 스택도 컸다.\n{name}의 패는 나쁘지 않았다. 나쁘지 않은 게 문제였다.\n\n콜하면 오늘 수익 전부를 건다.",
+    "description": "\\u201c\\uadf8\\ub54c \\ub534 \\ub3c8, \\ubb50 \\ud558\\uc168\\uc5b4\\uc694?\\u201d\n\n\\ub51c\\ub7ec\\uac00 \\ub0b4 \\ucabd\\uc73c\\ub85c \\ube48 \\uc758\\uc790\\ub97c \\ub2f9\\uacbc\\ub2e4. \\uadf8\\ub0a0 \\ub0b4 \\uc55e\\uc73c\\ub85c \\ubc00\\ub824\\uc624\\ub358 \\uce69 \\uc18c\\ub9ac\\uac00 \\ub0ac\\ub2e4.",
     "category": "gambling",
     "rarity": "rare",
     "weight": 0.6,
@@ -200,26 +197,25 @@
     "cooldown": 15,
     "choices": [
       {
-        "text": "콜한다",
+        "text": "\\u201c\\uadf8\\ub54c \\uac19\\uc774 \\uce58\\ub358 \\ubd84\\ub4e4, \\ub610 \\uc640\\uc694?\\u201d",
         "effects": {
-          "money": 120000,
           "mental": 14,
           "luck": -1
         },
         "flags": [
           "holdem_big_win"
         ],
-        "result_text": "이겼다.\n\n테이블에서 탄성이 나왔다. 상대가 패를 뒤집고 자리에서 일어났다.\n\n{name}은 칩을 정리하면서 손이 약간 떨리는 걸 느꼈다.\n이 느낌을 다시 원하게 될까봐 걱정됐다.",
+        "result_text": "\\u201c\\uc790\\ub9ac \\ub098\\uba74 \\uc5f0\\ub77d\\ub4dc\\ub9b4\\uae4c\\uc694?\\u201d\n\\uace0\\uac1c\\ub97c \\ub044\\ub355\\uc600\\ub2e4. \\uc9d1\\uc5d0 \\uac00\\ub294 \\ub0b4\\ub0b4 \\uc804\\ud654\\uac00 \\uc6b8\\ub9b0 \\uac83 \\uac19\\uc558\\ub2e4.",
         "follow_up_event": ""
       },
       {
-        "text": "폴드한다. 이건 내 판이 아니다",
+        "text": "\\u201c\\uae00\\uc384\\uc694. \\uc0dd\\ud65c\\ube44\\ub791 \\uc11e\\uc5ec\\uc11c\\uc694.\\u201d",
         "effects": {
           "mental": 8,
           "intelligence": 3
         },
         "flags": [],
-        "result_text": "칩을 내려놨다.\n\n상대가 패를 보여줬다. 졌을 거였다.\n\n묘하게 기뻤다. 상대의 패를 한 번 더 떠올리며 칩을 정리했다.",
+        "result_text": "\\ub51c\\ub7ec\\uac00 \\uc6c3\\uc5c8\\ub2e4. \\u201c\\ub2e4\\ub4e4 \\uadf8 \\uc598\\uae30 \\ud558\\uc138\\uc694.\\u201d\n\\ub098\\uc624\\uba74\\uc11c \\uc774\\ubc88 \\ub2ec \\ube60\\uc838\\ub098\\uac08 \\ub3c8\\ubd80\\ud130 \\uc138\\uc5b4 \\ubd24\\ub2e4.",
         "follow_up_event": ""
       }
     ]
@@ -268,7 +264,7 @@
   {
     "id": "holdem_losing_streak",
     "title": "한 판 더",
-    "description": "딜러가 카드를 모으는데 {name}의 손은 아직 테이블 끝을 짚고 있었다.\n\n“다음 판도 계세요?”\n\n뒤에서 의자 끄는 소리가 났다.",
+    "description": "\\uc138 \\ud310\\uc744 \\ub0b4\\ub9ac \\uc783\\uc5c8\\ub358 \\ub0a0, \\uc218\\ucca9\\uc5d0\\ub294 \\ub9c8\\uc9c0\\ub9c9 \\ud310 \\uc598\\uae30\\ub9cc \\uae38\\uac8c \\uc368 \\ub1a8\\ub2e4.\n\n\\uccab \\ud310\\uc5d0 \\ub0b4\\uac00 \\uc65c \\ub530\\ub77c\\uac14\\ub354\\ub77c.",
     "category": "gambling",
     "rarity": "uncommon",
     "weight": 0.8,
@@ -284,24 +280,23 @@
     "cooldown": 12,
     "choices": [
       {
-        "text": "조용히 자리를 뜬다",
+        "text": "\\uc218\\ucca9 \\uccab \\uc904\\uc5d0 \\uadf8\\ub0a0\\uc758 \\uc190\\uc2e4\\uc744 \\uc801\\ub294\\ub2e4",
         "effects": {
           "mental": 9,
           "intelligence": 2
         },
         "flags": [],
-        "result_text": "손을 떼고 일어섰다. 뒤에 서 있던 사람이 의자를 당겼다. 계단을 오르는 동안 아래층에서 카드를 섞는 소리가 들렸다."
+        "result_text": "\\uae08\\uc561\\uc744 \\uc801\\uace0 \\ub098\\ub2c8 \\uc885\\uc774 \\ud55c \\uc7a5\\uc774 \\ub0a8\\uc558\\ub2e4. \\uc624\\ub298\\uc740 \\uac70\\uae30\\uae4c\\uc9c0 \\uc4f0\\uae30\\ub85c \\ud588\\ub2e4."
       },
       {
-        "text": "\"한 판만 더\". 분위기를 바꿔본다",
+        "text": "\\ub2e4\\uc74c\\uc5d4 \\ud310\\ub3c8\\uc744 \\uc62c\\ub9ac\\uaca0\\ub2e4\\uace0 \\uc801\\ub294\\ub2e4",
         "effects": {
-          "money": -40000,
           "mental": -12
         },
         "flags": [
           "holdem_tilted"
         ],
-        "result_text": "한 판 더 앉았다. 이번 판에서 잃은 돈은 4만원. 계단참에서 지갑을 열었다가 그대로 닫았다."
+        "result_text": "\\ud39c \\ub05d\\uc774 \\uc885\\uc774\\ub97c \\ub6ab\\uc5c8\\ub2e4. \\ub2e4\\uc74c \\uc7a5\\uae4c\\uc9c0 \\uac19\\uc740 \\uc790\\ub9ac\\uc5d0 \\uad6c\\uba4d\\uc774 \\ub0ac\\ub2e4."
       }
     ]
   }

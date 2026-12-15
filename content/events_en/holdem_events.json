@@ -17,30 +17,30 @@
   {
     "id": "holdem_read_people",
     "title": "Read People, Not Cards",
-    "description": "The man across the table made a big raise.\n\nStrong hand or bluff?\n\nHis fingers tapped the table. No sweat on his forehead.\nVoice steady. But his eyes briefly looked down.\n\n{name} had to decide.",
+    "description": "A man pushed his chips forward and looked down.\n\n\\u201cThink he's bluffing?\\u201d A spectator nudged me.",
     "choices": [
       {
-        "text": "Call — that's a bluff",
-        "result_text": "Correct.\nThe table went quiet when the opponent flipped his cards.\n\n{name} pulled in the chips without a word.\nKeeping a straight face is part of the game."
+        "text": "\\u201cYeah. He won't look up.\\u201d",
+        "result_text": "He turned over two aces. The spectator laughed. So did I."
       },
       {
-        "text": "Fold — not certain enough",
-        "result_text": "Folded. The opponent showed his cards. It was a bluff.\n\nNo regret. Putting money in without certainty is worse.\nLearning that — that was the tuition."
+        "text": "\\u201cI'd watch another hand first.\\u201d",
+        "result_text": "He looked down again next hand. This time he had nothing. Just a habit, then."
       }
     ]
   },
   {
     "id": "holdem_bad_beat",
     "title": "Bad Beat",
-    "description": "Pocket aces.\n\nThe odds of losing with this hand are under 20%. Flop, turn. Still ahead.\n\nOn the river, the opponent hit trips.\n\nA statistically absurd thing just happened right in front of {name}.",
+    "description": "Every time I closed my eyes the last card turned over. I'd been ahead on the turn.\n\nI put my phone face down. I could still see that card.",
     "choices": [
       {
-        "text": "Accept it. That's poker",
-        "result_text": "Slid the chips over.\n\"Bad beat,\" the dealer said.\n{name} nodded.\n\nDid nothing wrong. That's why the loss was clean.\n{name} counted the remaining chips and pocketed them."
+        "text": "Cover the river and rethink my decision",
+        "result_text": "I wrote down what I knew then. Would I play it the same way? I left the question open."
       },
       {
-        "text": "On tilt — go all-in recklessly next hand",
-        "result_text": "Made the decision with emotion. The result was predetermined.\n\nLost 150,000 won and left.\nGangnam street outside. Cold and bright.\n\n{name} stood at the top of the stairs for a long while."
+        "text": "Work out what I'd have to stake to get even",
+        "result_text": "The number was bigger than my rent. It took me a while to close the calculator."
       }
     ]
   },
@@ -62,15 +62,15 @@
   {
     "id": "holdem_big_pot",
     "title": "Big Pot",
-    "description": "The biggest pot of the session was building.\n\nThe opponent was calm. Large chip stack.\n{name}'s hand wasn't bad. That was the problem: not bad.\n\nCalling means betting everything won today.",
+    "description": "\\u201cWhat did you do with those winnings?\\u201d\n\nThe dealer pulled out a chair. I could almost hear that pile of chips sliding my way.",
     "choices": [
       {
-        "text": "Call",
-        "result_text": "Won.\n\nGasps from the table. The opponent flipped cards and stood up.\n\n{name} felt hands slightly trembling while stacking chips.\nWorried about wanting to feel this again."
+        "text": "\\u201cDo the others still play here?\\u201d",
+        "result_text": "\\u201cWant me to call when a seat opens up?\\u201d\nI nodded. All the way home I kept thinking my phone was ringing."
       },
       {
-        "text": "Fold. This isn't my hand",
-        "result_text": "Put the chips down.\n\nOpponent showed the cards. Would have lost.\n\nStrangely satisfied. He stacked his chips, picturing the other hand once more."
+        "text": "\\u201cHard to say. It all goes into the same account.\\u201d",
+        "result_text": "\\u201cThat's what they all say.\\u201d\nOn my way out I added up this month's bills."
       }
     ]
   },
@@ -92,15 +92,15 @@
   {
     "id": "holdem_losing_streak",
     "title": "Another Hand",
-    "description": "The dealer gathered the cards. {name} still had one hand on the edge of the table.\n\n“Staying for the next one?”\n\nA chair scraped behind him.",
+    "description": "Three losses in a row, and all I'd written about was the last hand.\n\nWhy did I call on the first one?",
     "choices": [
       {
-        "text": "Quietly leave my seat",
-        "result_text": "He took his hand off the table and stood. Someone behind him pulled out the chair. He could hear the shuffle from downstairs as he climbed the steps."
+        "text": "Put the loss at the top of the page",
+        "result_text": "I had a whole page left. I stopped there."
       },
       {
-        "text": "\"One more hand.\" Try to change the momentum",
-        "result_text": "He stayed for another hand. That one cost him 40,000. won On the landing he opened his wallet, then closed it again."
+        "text": "Write down a plan to raise the stakes",
+        "result_text": "The pen went through the paper. Even the next page had a hole in it."
       }
     ]
   }

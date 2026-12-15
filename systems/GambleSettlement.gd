@@ -300,6 +300,9 @@ static func aftermath(flags: Dictionary) -> Array:
 	if bool(flags.get(HAN_QUIT_FLAG, false)):
 		lines.append(_tr("한 선생이 두고 간 종이에는 날짜만 있었다. 그 아래에 날짜를 몇 개 더 적었다.",
 			"The page Ms. Han left had only dates. I've added a few more under them."))
+	var club := preload("res://systems/HoldemRegulars.gd").echo(flags)
+	if not club.is_empty():
+		lines.append(club)
 	var track := race_memory(flags)
 	if not track.is_empty():
 		lines.append(track)

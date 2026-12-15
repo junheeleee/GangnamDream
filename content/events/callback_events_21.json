@@ -62,7 +62,7 @@
   {
     "id": "callback_holdem_big_win_echo",
     "title": "홀덤에서 크게 따고 난 뒤",
-    "description": "홀덤에서 크게 따고 두 달이 지났다.\n그 감각이 아직 남아 있었다.\n오늘 또 자리가 생겼다는 연락이 왔다.",
+    "description": "전에 크게 땄던 판이 생각났다. 때마침 빈자리가 생겼다는 연락이 왔다.",
     "category": "gambling",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -87,11 +87,10 @@
         }
       },
       {
-        "text": "한 번만 더",
-        "result_text": "앉았다.\n이번엔 달랐다.",
+        "text": "다음에 자리가 나면 연락해 달라고 한다",
+        "result_text": "번호를 저장했다. 집에 도착하기도 전에 그 이름을 세 번 확인했다.",
         "effects": {
-          "mental": -3,
-          "money": -500000
+          "mental": -3
         }
       }
     ]

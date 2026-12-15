@@ -5059,6 +5059,9 @@
         "content/meta/holdem_regulars_ledger.json",
         "systems/TexasHoldem.gd",
         "scenes/HoldemClub.gd",
+        "assets/ui/holdem_regulars.png",
+        "assets/ui/holdem_regulars.png.import",
+        "locale/casino_visit.json",
         "tools/HoldemRegularsCheck.gd",
         "tools/HoldemRegularsCheck.tscn"
       ]

@@ -265,15 +265,15 @@
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
     "ending_content_sha256": "8877583010151140b14cf6e3d437f748d0239cef9ca8d98312de164438698cf3",
     "active_art_assets": 467,
-    "source_raster_assets": 593,
-    "packaged_raster_assets": 585,
-    "registry_external_source_raster_assets": 126,
-    "registry_external_packaged_raster_assets": 118,
+    "source_raster_assets": 594,
+    "packaged_raster_assets": 586,
+    "registry_external_source_raster_assets": 127,
+    "registry_external_packaged_raster_assets": 119,
     "source_only_gdignored_raster_assets": 8,
-    "registry_external_raster_paths_sha256": "ac76ebbefcf072b7eaf4ad22c981f9814ebdc3ce9f38b017af186f15633c30ee",
-    "registry_external_raster_content_sha256": "af65acbb325c7d661a37e0ca28badb2fb7062f5492bdde034da39cf8441e95f1",
-    "registry_external_packaged_paths_sha256": "cda56790719ba0ff550193f39250ea50ed7acdd72968e98477366fc559dfa93b",
-    "registry_external_packaged_content_sha256": "42a32fe6c4d2951225bcc3d25eee388afa3d10201b3dc01085da6437d379f213",
+    "registry_external_raster_paths_sha256": "91c0c51ccff09d91eb63adea36d61739b996b290eb92ba524bfcb049f0a3139f",
+    "registry_external_raster_content_sha256": "352414724dafe6b9f3156951406bbe71e90990675830b09d75a46fbefcda76ce",
+    "registry_external_packaged_paths_sha256": "703b75affb7fe0ca990b56fc1c330415a4eb458e59506ec88c80d5369b113e49",
+    "registry_external_packaged_content_sha256": "42cc624ef200b01ec3d5f6454ce1ce336fcd5b099848ceeedeed2de8816be286",
     "source_only_gdignored_paths_sha256": "f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4",
     "audio_source_assets": 169
   },
@@ -372,6 +372,7 @@
           "assets/ui/action_tiles/action_social_risk_atlas.png",
           "assets/ui/action_tiles/action_study_atlas.png",
           "assets/ui/card_back.png",
+          "assets/ui/holdem_regulars.png",
           "assets/ui/horse_silhouette.png",
           "assets/ui/job_hunt/mock_interview_strip.png",
           "assets/ui/job_hunt/resume_writing_strip.png",
@@ -589,7 +590,7 @@
         "expected_event_count": 142,
         "expected_file_count": 42,
         "expected_ids_sha256": "dd10f46ada66c74e2427d95afdfb6ab0427635e43699e7e70b1edc02ffb49eaa",
-        "expected_content_sha256": "d87d03ee2c5058e96d27cac05a566063d81a5ad45d668263264008af84978143"
+        "expected_content_sha256": "d39eca8ed2280d724470cd8b101d3b05f1ddc2b16a35eadb418fde5fc1f5e68f"
       },
       "facts": [
         {

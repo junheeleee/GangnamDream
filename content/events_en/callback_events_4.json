@@ -47,7 +47,7 @@
   {
     "id": "callback_holdem_tilted_reckoning",
     "title": "The Tilt Invoice",
-    "description": "After the bad beat tilt-shove you lost 150,000 won more.\nOn the subway home, you ran the numbers.\nTotal loss today: 230,000 won.\nHalf of next month's goshiwon rent.",
+    "description": "I thought of nothing but winning it back. In the subway window I looked more excited than the winner.",
     "choices": [
       {
         "text": "Make a rule: tilt means leave",
@@ -65,12 +65,12 @@
     "description": "After the big win at the table, the dealer approached separately.\n'If you're interested — there's a separate game.\nMuch higher stakes, higher level.\nAbout ten times tonight.'",
     "choices": [
       {
-        "text": "Go",
+        "text": "Stake 60% of my cash in a separate game",
         "result_text": "It was a basement in some building in Gangnam. Every face gathered at the table was a stranger's."
       },
       {
         "text": "Decline. That's not my level.",
-        "result_text": "'I'll pass.'\nThe dealer said 'Shame.'\nYou pocketed tonight's winnings.\nKnowing your level is a skill."
+        "result_text": "“I'll pass.” The dealer dialed another number. My shoulders relaxed."
       }
     ]
   },

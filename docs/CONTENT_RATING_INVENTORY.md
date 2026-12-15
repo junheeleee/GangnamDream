@@ -119,8 +119,8 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 - KO/EN 사건: 각각 127파일 · 1841건, ID 일치
 - 패키지 사건: 1841건 · 현재 shipping 사건: 1771건 · author-only reference 원고: 70건
 - KO/EN 엔딩: 각각 35건
-- 활성 스토리 이미지: 467장 · source raster: 593장
-- 게임 pack 대상 raster: 585장 · ImageRegistry 외부 pack 대상: 118장
+- 활성 스토리 이미지: 467장 · source raster: 594장
+- 게임 pack 대상 raster: 586장 · ImageRegistry 외부 pack 대상: 119장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 169개
 - 사건 ID SHA-256: `58bcdfcd9e9d635a2a102d207366870133e7b73c6e4470074114f7b8b3d62474`
 - KO/EN 엔딩 본문 SHA-256: `8877583010151140b14cf6e3d437f748d0239cef9ca8d98312de164438698cf3`
@@ -131,7 +131,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
-| 사행성·도박 | 142 / 42 | `dd10f46ada66c74e2427d95afdfb6ab0427635e43699e7e70b1edc02ffb49eaa` | `d87d03ee2c5058e96d27cac05a566063d81a5ad45d668263264008af84978143` | strong, moderate |
+| 사행성·도박 | 142 / 42 | `dd10f46ada66c74e2427d95afdfb6ab0427635e43699e7e70b1edc02ffb49eaa` | `d39eca8ed2280d724470cd8b101d3b05f1ddc2b16a35eadb418fde5fc1f5e68f` | strong, moderate |
 | 선정성·성적 내용 | 125 / 25 | `6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0` | `0b8446debdaa4a48136a55dfe64e05030b243353270bf699f7e3518bd29fa700` | moderate, mild |
 | 폭력성 | 15 / 13 | `ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86` | `80ec9718424ec51081e68ad5f448c961500a254daa216f1943667aebceb99ca0` | mild |
 | 공포 | 130 / 46 | `986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c` | `013a04d9707a64d252f241c788b5f890780012f77ce610858828358bcad77661` | moderate |
@@ -147,17 +147,17 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 - 범죄: `arc_y4_family_partner_collision_jiyeon`, `callback_tried_to_go_father_echo`
 - 음주·흡연·약물: `arc_36_body_signal`, `arc_year3_close`
 
-## ImageRegistry 외부 source raster 126장
+## ImageRegistry 외부 source raster 127장
 
 `all_resources`라 ImageRegistry 외부 구버전·마케팅·UI raster 중
-118장도 게임 pack 대상이다. 나머지 8장 상점 스크린샷은 `.gdignore` 아래 source-only라 게임 pack에는 없다.
-전체 126장은 원본·접촉표로 에이전트 시각 검토했지만 최종 사람 판정은
+119장도 게임 pack 대상이다. 나머지 8장 상점 스크린샷은 `.gdignore` 아래 source-only라 게임 pack에는 없다.
+전체 127장은 원본·접촉표로 에이전트 시각 검토했지만 최종 사람 판정은
 여전히 `user_required`다. 실제 pack 검사는 대상 raster의 각 `.import`가 가리키는 `.ctex`까지 확인한다.
 
-- 경로 SHA-256: `ac76ebbefcf072b7eaf4ad22c981f9814ebdc3ce9f38b017af186f15633c30ee`
-- 경로+파일 SHA-256: `af65acbb325c7d661a37e0ca28badb2fb7062f5492bdde034da39cf8441e95f1`
-- 실제 pack 대상 외부 raster 경로 SHA-256: `cda56790719ba0ff550193f39250ea50ed7acdd72968e98477366fc559dfa93b`
-- 실제 pack 대상 외부 raster 경로+파일 SHA-256: `42a32fe6c4d2951225bcc3d25eee388afa3d10201b3dc01085da6437d379f213`
+- 경로 SHA-256: `91c0c51ccff09d91eb63adea36d61739b996b290eb92ba524bfcb049f0a3139f`
+- 경로+파일 SHA-256: `352414724dafe6b9f3156951406bbe71e90990675830b09d75a46fbefcda76ce`
+- 실제 pack 대상 외부 raster 경로 SHA-256: `703b75affb7fe0ca990b56fc1c330415a4eb458e59506ec88c80d5369b113e49`
+- 실제 pack 대상 외부 raster 경로+파일 SHA-256: `42cc624ef200b01ec3d5f6454ce1ce336fcd5b099848ceeedeed2de8816be286`
 - `.gdignore` source-only 경로 SHA-256: `f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4`
 - `story_and_legacy` 15장 · 게임 pack 포함 — 원본 해상도와 접촉표에서 나체·성행위·가시적 혈흔/고어·자해·흡연·불법 약물 묘사는 확인되지 않았다. 이전 수영복, 경제적 절망/도박 회복, 상처가 보이지 않는 충돌 구도는 축별 사실에 따로 기록했으며 최종 사용자 검토가 남는다.
 - `retained_wedding_daeun_small_v1` 1장 · 게임 pack 포함 — 2026-11-14 원본 확인. wedding_daeun_small_v1은 다은 소형 결혼식 입장 와이드의 이전 원화다. 현행 ImageRegistry는 같은 ID의 v2를 가리키지만 v1도 all_resources 패키지 대상이다. 예복·부케·하객 실루엣·빈 좌석이 보이며 나체·성행위·가시적 혈흔/고어·자해·흡연·불법 약물 묘사는 확인되지 않았다. 최종 사람 검토는 별도다.
@@ -166,7 +166,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 - `retained_sangchul_cafe_stairs_v1` 1장 · 게임 pack 포함 — 2026-11-15 원본 확인. 동일 카페의 무인 하강 계단이며 오른쪽 통로를 넓혀 읽히게 한 현행 v2에 대체됐다. v1은 all_resources pack에 남는다. 인물·성적 표현·가시적 폭력·약물 묘사 없음. 최종 사람 검토는 별도다.
 - `packaged_marketing` 10장 · 게임 pack 포함 — 패키지에 들어가는 키아트·캡슐·로고에는 별도로 누락된 더 강한 시각 표현이 확인되지 않았으며 최종 사용자 검토가 남는다.
 - `source_only_store_screenshots` 8장 · source-only / 게임 pack 제외 — Steam 마케팅 스크린샷 8장은 assets/store/screenshots/.gdignore 아래라 게임 pack에는 없다. 이미 기록한 대포통장 선택, Moral dark 분위기, 해변 데이트, 엔딩 요약을 되풀이하며 더 강한 누락 표현은 확인되지 않았다. 상점 사용과 최종 사용자 검토는 별도 게이트다.
-- `ui` 12장 · 게임 pack 포함 — UI에는 카드·칩·말 실루엣·시장 캔들·도박 행동 atlas가 있다. 폰 기종 구매는 종료됐고 flagship 셸만 세로 연락폰에 사용하며 starter/refurbished 셸은 all_resources pack의 출처 보존용 미사용 자산이다. 실제 현금 구매/환전이나 성적·약물·폭력 묘사는 확인되지 않았으며 최종 사용자 검토가 남는다.
+- `ui` 13장 · 게임 pack 포함 — UI에는 카드·칩·말 실루엣·시장 캔들·도박 행동 atlas가 있다. 폰 기종 구매는 종료됐고 flagship 셸만 세로 연락폰에 사용하며 starter/refurbished 셸은 all_resources pack의 출처 보존용 미사용 자산이다. 실제 현금 구매/환전이나 성적·약물·폭력 묘사는 확인되지 않았으며 최종 사용자 검토가 남는다.
 - `m1m6_promise_cards` 9장 · 게임 pack 포함 — M01~M06 약속 선택판의 9개 장면 카드는 인물·브랜드·읽을 수 있는 문구·선택 결과를 선취하지 않는 무인 물성 장면이다. 생성 원본·해상도·해시는 ART_AI_AUDIT에서 확인했으며 최종 사용자 표면 판정은 별도 게이트다.
 - `demo_hands_on_objects` 50장 · 게임 pack 포함 — 프로젝트의 실제 장소 원화를 바탕으로 사전 제작한 손조작 삽화 33장과 수첩 모서리 연차 원화 16장, 기존 삼각김밥 소품. 호텔 창가 이체 탁자, 상환·은행·중개사무소 창구와 현재 주거 6종 등의 종이·유리·탁자, 골목 명세표·한강 휴대폰·편의점 출력물·옥상 수첩을 대조한다. 별도 스톡 사진은 사용하지 않았다.
 - `demo_hands_on_feed` 5장 · 게임 pack 포함 — 5db24482·2ccac804에서 게임 원고를 따라 ImageGen으로 제작한 피드 사진. 주거 공간·여행지 해변·차 열쇠, 재혁의 외제차와 손목시계를 확인했다. 재혁 컷의 레퍼런스는 프로젝트의 1년 차 초상과 포장마차 원화다. 사진 4장에 같은 회색 보정을 약하게 적용했다. 프로필은 별도 초상이다.

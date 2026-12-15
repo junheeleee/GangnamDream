@@ -1,6 +1,6 @@
 {
   "order": "ORDER-840 G2",
-  "note": "Full run only. Four regulars sit at the hold'em club, two per visit. A visit with at least min_hands_for_visit hands counts; every visits_per_tell visits one tell's meaning is written in the notebook. The behaviour itself is always visible with tell_show odds; the notebook only says what it means. One regular falls into debt, one quits. Text lives in systems/HoldemRegulars.gd.",
+  "note": "Full run only. Four regulars sit at the hold'em club, two per visit. A visit with at least min_hands_for_visit hands counts; every visits_per_tell visits one tell's meaning is written in the notebook. The behaviour itself is always visible with tell_show odds; the notebook only says what it means. One regular falls into debt, one quits. Returning opponents remember their own eight latest public observations. Only a shown high-card river raise counts as exposed air. A large win starts at eight big blinds of net profit. Text in systems/HoldemRegulars.gd and locale/casino_visit.json.",
   "seats": 2,
   "min_hands_for_visit": 3,
   "visits_per_tell": 2,

@@ -1790,5 +1790,222 @@
     "ja": "今日は不利",
     "zh-CN": "弯道不利",
     "zh-TW": "彎道不利"
+  },
+  "poker_park_driver_back": {
+    "ko": "오늘도 막차 전에 갈 거죠?",
+    "en": "Last train again tonight?",
+    "ja": "今夜も終電までですか？",
+    "zh-CN": "今晚也赶末班车？",
+    "zh-TW": "今晚也趕末班車？"
+  },
+  "poker_park_driver_air": {
+    "ko": "그때 마지막에 내민 거, 아무것도 없던데.",
+    "en": "You had air on that last raise.",
+    "ja": "あの最後のレイズ、何もなかったね。",
+    "zh-CN": "上回最后加注，你手里什么都没有啊。",
+    "zh-TW": "上回最後加注，你手裡什麼都沒有啊。"
+  },
+  "poker_park_driver_push": {
+    "ko": "또 올려요? 오늘은 좀 볼게요.",
+    "en": "Raising again? I might stick around.",
+    "ja": "また上げる？ 今日は付き合うよ。",
+    "zh-CN": "又加？今天我跟你看看。",
+    "zh-TW": "又加？今天我跟你看看。"
+  },
+  "poker_park_driver_fold": {
+    "ko": "영 손님을 안 태우시네.",
+    "en": "You keep passing up fares.",
+    "ja": "なかなか客を乗せないね。",
+    "zh-CN": "怎么老不拉客呀？",
+    "zh-TW": "怎麼老不載客啊？"
+  },
+  "poker_park_driver_late": {
+    "ko": "여기 앉아요. 바람 덜 맞는 쪽.",
+    "en": "Sit here. Less of a draft.",
+    "ja": "こっち座って。風が来ないから。",
+    "zh-CN": "坐这儿，风小点。",
+    "zh-TW": "坐這兒，風小點。"
+  },
+  "poker_yoon_boss_back": {
+    "ko": "어, 김 씨. 옆자리 비워 뒀어.",
+    "en": "Kim! Saved you a seat.",
+    "ja": "キムさん、隣、空けといたよ。",
+    "zh-CN": "小金，给你留了个位子。",
+    "zh-TW": "小金，給你留了位子。"
+  },
+  "poker_yoon_boss_air": {
+    "ko": "빈손으로 그렇게 밀어? 배짱 좋네.",
+    "en": "All that with nothing? You've got nerve.",
+    "ja": "あの手で勝負するとは。度胸あるね。",
+    "zh-CN": "空手也敢押这么大？有胆量。",
+    "zh-TW": "空手也敢押這麼大？有膽量。"
+  },
+  "poker_yoon_boss_push": {
+    "ko": "김 씨 오면 판이 커진다니까.",
+    "en": "Pots get big when Kim's here.",
+    "ja": "キムさんが来ると額がでかくなる。",
+    "zh-CN": "小金一来，底池就大了。",
+    "zh-TW": "小金一來，底池就大了。"
+  },
+  "poker_yoon_boss_fold": {
+    "ko": "그렇게 일찍 접으면 내가 심심해.",
+    "en": "You fold so fast I get bored.",
+    "ja": "そんなに早く降りたら暇だよ。",
+    "zh-CN": "你弃得太快，我都无聊了。",
+    "zh-TW": "你棄得太快，我都無聊了。"
+  },
+  "poker_yoon_boss_late": {
+    "ko": "나 좀 늦었지? 전화가 길어져서.",
+    "en": "Late again. Got stuck on a call.",
+    "ja": "遅くなったな。電話が長引いて。",
+    "zh-CN": "来晚了，电话打得有点久。",
+    "zh-TW": "來晚了，電話講得有點久。"
+  },
+  "poker_do_manager_back": {
+    "ko": "오셨네. 오늘도 제 손만 보시게요?",
+    "en": "Back to watch my hands again?",
+    "ja": "今日も僕の手元ばかり見る気ですか？",
+    "zh-CN": "来了？今天还盯着我的手看？",
+    "zh-TW": "來了？今天還盯著我的手看？"
+  },
+  "poker_do_manager_air": {
+    "ko": "그때 뻥 친 거, 저도 써먹었어요.",
+    "en": "I tried that bluff of yours.",
+    "ja": "この前のブラフ、僕も使いましたよ。",
+    "zh-CN": "你上回那招偷鸡，我也试过了。",
+    "zh-TW": "你上回那招詐唬，我也試過了。"
+  },
+  "poker_do_manager_push": {
+    "ko": "올리실 거죠? 대사 외웠어요.",
+    "en": "Let me guess. “Raise.”",
+    "ja": "次のセリフは「レイズ」でしょ？",
+    "zh-CN": "让我猜猜，又是“加注”？",
+    "zh-TW": "讓我猜猜，又是「加注」？"
+  },
+  "poker_do_manager_fold": {
+    "ko": "제가 칩만 만져도 접으시던데.",
+    "en": "I touch a chip and you fold.",
+    "ja": "僕がチップに触れただけで降りますね。",
+    "zh-CN": "我一碰筹码，你就弃牌。",
+    "zh-TW": "我一碰籌碼，你就棄牌。"
+  },
+  "poker_do_manager_late": {
+    "ko": "우린 여기서만 보네요. 밥은요?",
+    "en": "We only meet here. Eaten yet?",
+    "ja": "ここでしか会いませんね。ご飯は？",
+    "zh-CN": "咱们总在这儿见。吃了吗？",
+    "zh-TW": "我們總在這裡見。吃了嗎？"
+  },
+  "poker_han_teacher_back": {
+    "ko": "자, 지난번에 어디까지 했죠?",
+    "en": "Where did we leave off?",
+    "ja": "前回はどこまでやりましたっけ？",
+    "zh-CN": "上回讲到哪儿了？",
+    "zh-TW": "上回講到哪兒了？"
+  },
+  "poker_han_teacher_air": {
+    "ko": "마지막에 올린 그 패, 기억해요.",
+    "en": "I remember what you raised with.",
+    "ja": "最後に上げたあの手、覚えてますよ。",
+    "zh-CN": "你最后加注的那手牌，我记得。",
+    "zh-TW": "你最後加注的那手牌，我記得。"
+  },
+  "poker_han_teacher_push": {
+    "ko": "전 먼저 체크해도 되겠네요.",
+    "en": "I can let you do the betting.",
+    "ja": "先にチェックしてもよさそうね。",
+    "zh-CN": "看来我可以先过牌。",
+    "zh-TW": "看來我可以先過牌。"
+  },
+  "poker_han_teacher_fold": {
+    "ko": "좋은 패 기다리는 건 잘하시네요.",
+    "en": "You know how to wait for cards.",
+    "ja": "いい手を待つのは上手ですね。",
+    "zh-CN": "你倒挺有耐心等好牌。",
+    "zh-TW": "你倒挺有耐心等好牌。"
+  },
+  "poker_han_teacher_late": {
+    "ko": "이름, 이제 안 물어봐도 돼요.",
+    "en": "I've got your name down now.",
+    "ja": "もうお名前は覚えました。",
+    "zh-CN": "这回我记住你的名字了。",
+    "zh-TW": "這回我記住你的名字了。"
+  },
+  "poker_echo_park_driver": {
+    "ko": "박 기사와 마주 앉았던 그 판이 떠오른다.",
+    "en": "I remember the hand I played across from Mr. Park.",
+    "ja": "パクさんと向き合ったあの一局を思い出す。",
+    "zh-CN": "我还记得和朴师傅对坐的那一局。",
+    "zh-TW": "我還記得和朴師傅對坐的那一局。"
+  },
+  "poker_echo_yoon_boss": {
+    "ko": "윤 사장을 떠올리면 그의 목소리부터 들린다.",
+    "en": "I still hear Boss Yoon's voice.",
+    "ja": "ユン社長を思い出すと、まず声が聞こえる。",
+    "zh-CN": "想起尹老板，先听见的是他的大嗓门。",
+    "zh-TW": "想起尹老闆，先聽見的是他的大嗓門。"
+  },
+  "poker_echo_do_manager": {
+    "ko": "도 실장과 맞붙은 그 판은 지금도 생생하다.",
+    "en": "That hand with Manager Do is still vivid.",
+    "ja": "ト室長と勝負したあの一局は今でも鮮明だ。",
+    "zh-CN": "和都室长对上的那一局，我还记得很清楚。",
+    "zh-TW": "和都室長對上的那一局，我還記得很清楚。"
+  },
+  "poker_echo_han_teacher": {
+    "ko": "한 선생과 마주 앉았던 날의 계산은 아직도 선명하다.",
+    "en": "I still remember the arithmetic from that hand with Ms. Han.",
+    "ja": "ハン先生と向き合った日の計算は今も鮮明だ。",
+    "zh-CN": "和韩老师对坐那天的账，我还记得清清楚楚。",
+    "zh-TW": "和韓老師對坐那天的帳，我還記得清清楚楚。"
+  },
+  "poker_won": {
+    "ko": "그 한 판에서 %s을 땄다.",
+    "en": "I won %s on that hand.",
+    "ja": "あの一局で%s勝った。",
+    "zh-CN": "那一局我赢了%s。",
+    "zh-TW": "那一局我贏了%s。"
+  },
+  "poker_lost": {
+    "ko": "그 한 판에서 %s을 잃었다.",
+    "en": "I lost %s on that hand.",
+    "ja": "あの一局で%s負けた。",
+    "zh-CN": "那一局我输了%s。",
+    "zh-TW": "那一局我輸了%s。"
+  },
+  "poker_river": {
+    "ko": "마지막 한 장에 뒤집혔다",
+    "en": "Beaten on the river",
+    "ja": "リバーで逆転された",
+    "zh-CN": "河牌被反超",
+    "zh-TW": "河牌被反超"
+  },
+  "poker_comeback": {
+    "ko": "리버에서 역전했다",
+    "en": "Won on the river",
+    "ja": "リバーで逆転",
+    "zh-CN": "河牌反超",
+    "zh-TW": "河牌逆轉"
+  },
+  "poker_all": {
+    "ko": "올인",
+    "en": "All in",
+    "ja": "オールイン",
+    "zh-CN": "全下",
+    "zh-TW": "全下"
+  },
+  "poker_split": {
+    "ko": "팟 분배",
+    "en": "Pot split",
+    "ja": "ポット分配",
+    "zh-CN": "分池",
+    "zh-TW": "分池"
+  },
+  "poker_large": {
+    "ko": "큰 판",
+    "en": "Big pot",
+    "ja": "大勝負",
+    "zh-CN": "大底池",
+    "zh-TW": "大底池"
   }
 }

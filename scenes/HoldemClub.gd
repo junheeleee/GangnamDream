@@ -39,6 +39,12 @@ var _debt_scene_open := false
 var _debt_choice_idx := 1
 var _visit_recorded := false
 var _debt_after := ""
+const FACES := preload("res://assets/ui/holdem_regulars.png")
+var _pushed := false
+var _river_push := false
+var _player_all_in := false
+var _turn_read := ""
+var _reduced := false
 
 enum Phase { SETUP, PREFLOP, FLOP, TURN, RIVER, SHOWDOWN, RESULT }
 
@@ -156,6 +162,7 @@ func _apply_stake_ladder() -> void:
 
 func _open_session() -> void:
 	_risk_started = false
+	_reduced = bool(SaveManager.get_setting("reduce_motion", SaveManager.get_setting("reduced_motion", false)))
 	_session_won = 0
 	_session_lost = 0
 	_hand_history.clear()
@@ -452,7 +459,13 @@ func _deal_next_hand() -> void:
 	_committed.fill(0)
 	_winning_seats.clear()
 	_hand_start_stack = _player_stack
+	_pushed = false
+	_river_push = false
+	_player_all_in = false
+	_turn_read = ""
 	for o in _opp:
+		o.tell = ""
+		o.move = ""
 		# Computer seats can buy back in between hands, never during a hand.
 		if _hands_played == 1 or int(o["stack"]) == 0:
 			o["stack"] = _buy_in
@@ -700,11 +713,11 @@ func _build_table_surface(parent: VBoxContainer) -> void:
 	_table_surface = table
 
 	_build_holdem_seat(table, 0, _opp_name(0), _opp[0]["hole"], int(_opp[0]["stack"]),
-			int(_opp_bets[0]), bool(_opp[0]["folded"]), _phase == Phase.SHOWDOWN and not bool(_opp[0]["folded"]),
-			0.035, 0.04, 0.30, 0.36)
+			int(_opp_bets[0]), bool(_opp[0]["folded"]), _phase == Phase.SHOWDOWN and _count_active() > 1 and not bool(_opp[0]["folded"]),
+			0.025, 0.03, 0.327, 0.365)
 	_build_holdem_seat(table, 1, _opp_name(1), _opp[1]["hole"], int(_opp[1]["stack"]),
-			int(_opp_bets[1]), bool(_opp[1]["folded"]), _phase == Phase.SHOWDOWN and not bool(_opp[1]["folded"]),
-			0.70, 0.04, 0.965, 0.36)
+			int(_opp_bets[1]), bool(_opp[1]["folded"]), _phase == Phase.SHOWDOWN and _count_active() > 1 and not bool(_opp[1]["folded"]),
+			0.673, 0.03, 0.975, 0.365)
 
 	var pot_center := VBoxContainer.new()
 	pot_center.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -902,6 +915,37 @@ func _build_holdem_seat(parent: Control, seat_idx: int, title: String, cards: Ar
 	box.add_child(stack_lbl)
 	if seat_idx == -1:
 		_stack_lbl = stack_lbl
+	elif seat_idx < _seated.size():
+		_add_face(card_row, seat_idx, folded)
+		var move := str(_opp[seat_idx].get("move", ""))
+		if not move.is_empty() and not folded and _phase != Phase.SHOWDOWN:
+			title_lbl.text += "   ·   " + (REGULARS.word("all") if stack == 0 else _action_label(move))
+
+
+func _add_face(row: HBoxContainer, seat: int, folded: bool) -> void:
+	var rid := str(_seated[seat])
+	var look := str(_opp[seat].get("tell", ""))
+	var reacts := look == REGULARS.tell_seen(rid, 1 if rid == "do_manager" else 0)
+	var col := REGULARS.ids().find(rid)
+	if col < 0:
+		return
+	var page := AtlasTexture.new()
+	page.atlas = FACES
+	page.region = Rect2(col * 443 + 3, 445 if reacts else 0, 438, 428)
+	page.filter_clip = true
+	var face := TextureRect.new()
+	face.name = "Face_" + rid
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	face.texture = page
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.custom_minimum_size = Vector2(100, 94)
+	if folded:
+		face.modulate = Color(0.53, 0.53, 0.53)
+	row.add_child(face)
+	if seat == 0:
+		row.move_child(face, 0)
+
 
 func _draw_holdem_surface(ctrl: Control) -> void:
 	var sz := ctrl.size
@@ -1077,6 +1121,15 @@ func _show_player_actions() -> void:
 		var pot_odds_pct := roundi(100.0 * call / eligible)
 		var strength := roundi(TH.hand_strength(_hole, _community) * 100.0)
 		msg += _tr(" — [color=#e8c45d]팟 오즈 %d%% · 내 패 점수 %d/100[/color]", " — [color=#e8c45d]Pot odds %d%% · Hand score %d/100[/color]") % [pot_odds_pct, strength]
+	# Keep both observations while choosing. Never reuse a previous street.
+	var cues := PackedStringArray()
+	for i in _seated.size():
+		var tell := str(_opp[i].get("tell", ""))
+		if not tell.is_empty() and not _opp[i].folded:
+			cues.append(tell)
+	_turn_read = "    ·    ".join(cues)
+	if not _turn_read.is_empty():
+		msg += "\n[color=#e8d7b5]" + _turn_read + "[/color]"
 	_set_msg(msg)
 
 	for ch in _action_panel.get_children():
@@ -1178,6 +1231,9 @@ func _player_action(action: String, amount: int) -> void:
 	for ch in _action_panel.get_children():
 		ch.queue_free()
 	var previous_max := _max_bet
+	if action == "raise":
+		_pushed = true
+		_river_push = _phase == Phase.RIVER
 	var to_call: int = _max_bet - _player_bet
 	match action:
 		"fold":
@@ -1214,6 +1270,9 @@ func _player_action(action: String, amount: int) -> void:
 			_spawn_chip_burst(Color("#f0b429"), Vector2(0.50, 0.56), 8)
 			_screen_flash(Color("#f0b429"), 0.13, 0.22)
 			_shake_node(_content_root, 4.0, 0.16)
+	if _player_stack == 0 and not _player_folded:
+		_player_all_in = true
+		_show_table_banner(REGULARS.word("all"), Readout.Brand.GOLD, 0.65)
 	_record_round_action(0, previous_max)
 	_action_idx += 1
 	if not (await _finish_action_after(0.3)): return
@@ -1224,8 +1283,16 @@ func _player_action(action: String, amount: int) -> void:
 func _commit_ai_action(opp_idx: int) -> void:
 	var o = _opp[opp_idx]
 	var to_call: int = _max_bet - int(_opp_bets[opp_idx])
+	var rid := str(o.get("regular_id", ""))
+	var read := {}
+	if not rid.is_empty():
+		read = REGULARS.profile(GameState.flags, rid, _blind_scale)
+		read.minimum = _last_full_raise
+		read.multi = _count_active() == 3
+		read.reraised = _acted_at.has(opp_idx + 1)
+		read.can_push = _can_raise(opp_idx + 1)
 	var decision := TH.ai_decide(o["hole"], _community, _pot, to_call, o["stack"],
-			float(o["aggression"]), _rng, float(o.get("bluff_rate", -1.0)))
+			float(o["aggression"]), _rng, float(o.get("bluff_rate", -1.0)), read)
 	if decision.action == "raise":
 		if int(o.stack) <= to_call or not _can_raise(opp_idx + 1):
 			decision.action = "call" if to_call > 0 else "check"
@@ -1235,6 +1302,8 @@ func _commit_ai_action(opp_idx: int) -> void:
 	var tell := ""
 	if str(o.get("regular_id", "")) != "":
 		tell = REGULARS.observed_tell(str(o["regular_id"]), decision, _tell_rng)
+	o.tell = tell
+	o.move = decision.action
 	if tell != "":
 		_set_msg("%s: %s\n[color=#9aa8b8]%s[/color]" % [_opp_name(opp_idx), _action_label(decision["action"]), tell])
 	else:
@@ -1268,7 +1337,17 @@ func _commit_ai_action(opp_idx: int) -> void:
 			_screen_flash(Color("#f0b429"), 0.08, 0.16)
 	_record_round_action(opp_idx + 1, previous_max)
 	_action_idx += 1
-	if not (await _finish_action_after(0.6)): return
+	var pause := 0.45
+	if not rid.is_empty():
+		pause = {"park_driver":0.62, "yoon_boss":0.36, "do_manager":0.48, "han_teacher":0.72}[rid]
+		pause += _tell_rng.randf_range(-0.08, 0.11)
+		if not tell.is_empty():
+			pause += 0.24
+			if rid == "do_manager" and tell == REGULARS.tell_seen(rid, 0):
+				AudioManager.play_varied("chip_place", -7.0)
+		if not o.folded and o.stack == 0:
+			_show_table_banner(_opp_name(opp_idx) + "  " + REGULARS.word("all"), Readout.Brand.GOLD, 0.62)
+	if not (await _finish_action_after(pause)): return
 	_render_table()
 	_process_action_turn()
 
@@ -1284,6 +1363,10 @@ func _action_label(action: String) -> String:
 func _advance_phase() -> void:
 	_turn_order = [(_button + 1) % 3, (_button + 2) % 3, _button]
 	if _phase != Phase.RIVER:
+		for o in _opp:
+			o.tell = ""
+			o.move = ""
+		_turn_read = ""
 		_deck.pop_back() # Burn one card before the next board.
 	# 라운드 베팅 초기화
 	_player_bet = 0
@@ -1331,6 +1414,10 @@ func _advance_phase() -> void:
 				tw.tween_interval(delay)
 				tw.tween_property(card, "scale", Vector2(1.0, 1.0), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 				delay += 0.14
+	# Each public card must be visible even when no one can still act.
+	if _round_actions_complete() and (_player_all_in or _count_active() > 1):
+		_action_busy = true
+		if not (await _finish_action_after(0.85 if _phase == Phase.RIVER else 0.53)): return
 	_process_action_turn()
 
 # Reuse the evaluator's complete rank and kickers. Prefer the board if it
@@ -1348,6 +1435,48 @@ static func _winning_cards(hole: Array, board: Array, score: Array) -> Array:
 						if TH.best_hand(five) == score:
 							return five
 	return []
+
+
+# Only compare hands that were actually tabled. A muck, a split or
+# a side pot that Minjun won cannot turn into a fictional bad beat.
+func _river_change(scores: Array, net: int) -> String:
+	if _community.size() != 5 or scores[0].is_empty() or _winning_seats.size() != 1:
+		return ""
+	var before := _community.slice(0, 4)
+	var mine := TH.best_hand(_hole + before)
+	var ahead := true
+	var behind := false
+	for i in 2:
+		if scores[i + 1].is_empty():
+			continue
+		var their := TH.best_hand(_opp[i].hole + before)
+		ahead = ahead and mine > their
+		behind = behind or mine < their
+	if ahead and net < 0 and not _winning_seats.has(-1):
+		return "river"
+	if behind and net > 0 and _winning_seats.has(-1):
+		return "comeback"
+	return ""
+
+
+func _remember_table(net: int, scores: Array) -> String:
+	if _seated.is_empty():
+		return ""
+	var change := _river_change(scores, net)
+	var observed := "quiet"
+	if _player_folded:
+		observed = "fold"
+	elif _pushed:
+		observed = "air" if _river_push and not scores[0].is_empty() and scores[0][0] == 0 else "push"
+	var rival := ""
+	var matched := 0
+	for i in _seated.size():
+		if _committed[i + 1] > matched:
+			matched = _committed[i + 1]
+			rival = _seated[i]
+	REGULARS.record_hand(GameState.flags, _seated, net, _big_blind(), observed,
+		_committed[0] > _forced_chips, change == "river", rival)
+	return change
 
 
 func _do_showdown() -> void:
@@ -1382,6 +1511,7 @@ func _do_showdown() -> void:
 	var hand_net := _player_stack - _hand_start_stack
 	_net_session = _player_stack - _buy_in
 	_record_hand_risk(hand_net)
+	var change := _remember_table(hand_net, scores)
 	var winner_name := _player_display_name() if winner_idx == -1 else _opp_name(winner_idx)
 	if _winning_seats.size() > 1:
 		var names := PackedStringArray()
@@ -1416,6 +1546,8 @@ func _do_showdown() -> void:
 	var hand_rank_name: String = TH.rank_name(best_hand[0]) if not best_hand.is_empty() else _action_label("fold")
 	_showdown_title = _tr("%s 승리", "%s Wins") % winner_name
 	_showdown_detail = _tr("%s · POT %s 정산", "%s · POT %s settled") % [hand_rank_name, _fmt(_pot)]
+	if _winning_seats.size() > 1:
+		_showdown_title = REGULARS.word("split")
 	_showdown_net = hand_net
 	_hand_history.append({
 		"won": hand_net > 0,
@@ -1426,14 +1558,24 @@ func _do_showdown() -> void:
 		_hand_history.pop_front()
 
 	_render_table()
-	_play_card_flip_sequence(4, 0.08)
-	_show_table_banner(_phase_banner_label("SHOWDOWN"), Color("#f0b429"), 0.70)
+	if not uncontested:
+		_play_card_flip_sequence(2 * (_count_active() - int(not _player_folded)), 0.08)
+	var highlight := _phase_banner_label("SHOWDOWN")
+	if not change.is_empty():
+		highlight = REGULARS.word(change)
+		msg_parts.push_front(highlight + "  ")
+	elif absi(hand_net) >= 8 * _big_blind():
+		highlight = REGULARS.word("large")
+	_show_table_banner(highlight, Readout.Brand.GOLD, 0.90)
 	_set_msg(" ".join(msg_parts))
 	# Keep full-width showdown text inside the clipping viewport.
 	_pulse_node(_community_row, 1.05, 0.28)
 	_pulse_node(_hole_row, 1.07, 0.30)
 	_pulse_node(_table_surface, 1.015, 0.34)
 	var reveal_delay := 0.0
+	if uncontested or _reduced:
+		_show_showdown_buttons()
+		return
 	for row in _opp_card_rows:
 		if not is_instance_valid(row):
 			continue
@@ -1478,8 +1620,13 @@ func _record_hand_risk(net: int) -> void:
 		return
 	var row := Risk.evening(Risk.CLUB)
 	var exposed := roundi(GameState.money) + (_hand_start_stack - _buy_in) - _committed[0]
-	# A larger pot on the same seat is not a new buy-in. Compare the first
-	# voluntary hand only against the last losing visit this week.
+	# An immediate return on the same blind level can carry across one
+	# monthly bill. Moving to a different stake tier is a separate choice.
+	if not _risk_started:
+		var prev: Dictionary = GameState.flags.get(REGULARS.STATE_FLAG, {}).get("checkout", {})
+		var gap := int(GameState.turn) - int(prev.get("week", -100))
+		if not prev.is_empty():
+			row.last_loss = int(prev.loss) if gap >= 0 and gap <= 4 and int(prev.level) == _blind_scale else 0
 	Risk.settle_outside(row, _buy_in if not _risk_started else 0, net, not _risk_started, exposed)
 	_risk_started = true
 
@@ -1488,7 +1635,9 @@ func _show_result_screen() -> void:
 	var live_fold := _is_player_action_waiting()
 	if not _enter_result_phase(): return
 	if live_fold:
+		_player_folded = true
 		_record_hand_risk(_player_stack - _hand_start_stack)
+		_remember_table(_player_stack - _hand_start_stack, [[], [], []])
 	_clear_content()
 	var vb := _content_vbox()
 
@@ -1543,6 +1692,7 @@ func _show_result_screen() -> void:
 	if _risk_started:
 		var row := Risk.evening(Risk.CLUB)
 		row.last_loss = _buy_in if net < 0 else 0
+		REGULARS.state(GameState.flags).checkout = {"week":int(GameState.turn), "level":_blind_scale, "loss":row.last_loss}
 	GameState.add_money(float(_player_stack - _buy_in))
 	if net > 0:
 		GameState.add_log(_tr("홀덤 클럽에서 %s 땄다.", "Won %s at the hold'em club.") % _fmt(net), "money")
@@ -2150,7 +2300,7 @@ func _add_regulars_notebook(vb: VBoxContainer, shown: Array[String] = []) -> voi
 		names.append(REGULARS.display_name(str(rid)))
 	lines.append("[color=#c0c8d0]" + _tr("오늘 테이블: %s", "Tonight's table: %s") % ", ".join(names) + "[/color]")
 	for rid in _seated:
-		lines.append("[color=#8a9ab0]%s · %s[/color]" % [REGULARS.display_name(str(rid)), REGULARS.description(str(rid))])
+		lines.append("[color=#8a9ab0]%s · %s[/color]" % [REGULARS.display_name(str(rid)), REGULARS.greeting(GameState.flags, str(rid))])
 	if REGULARS.debt_news_due(GameState.flags, int(GameState.turn)):
 		var st := REGULARS.state(GameState.flags)
 		var news := _tr("클럽 사람에게 들었다. 윤 사장 번호가 바뀌었다고. 그날 계단참이 가끔 생각난다.",

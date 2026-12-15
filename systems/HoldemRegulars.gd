@@ -41,6 +41,80 @@ static func ids() -> Array:
 	return out
 
 
+static func word(key: String) -> String:
+	var row: Dictionary = preload("res://locale/casino_visit.json").data["poker_" + key]
+	return str(row.get(LocaleManager.language, row.en))
+
+
+# Public table history only. An opponent who left misses all later hands.
+# Keep eight hands per player so a change in style can work.
+static func history(flags: Dictionary, rid: String) -> Array:
+	return flags.get(STATE_FLAG, {}).get("reads", {}).get(rid, [])
+
+
+static func profile(flags: Dictionary, rid: String, scale: int) -> Dictionary:
+	var recent := history(flags, rid)
+	var raises := recent.count("push") + recent.count("air")
+	return {"style":regular(rid).style, "level":int(scale >= 10) + int(scale >= 100),
+		"pressure":minf(1.0, raises / 4.0), "steals":minf(1.0, recent.count("air") / 2.0),
+		"tight":minf(1.0, recent.count("fold") / 4.0)}
+
+
+static func greeting(flags: Dictionary, rid: String) -> String:
+	var hands := history(flags, rid)
+	if hands.is_empty():
+		return description(rid)
+	var key := "back"
+	if hands.has("air"):
+		key = "air"
+	elif hands.count("push") >= 3:
+		key = "push"
+	elif hands.count("fold") >= 3:
+		key = "fold"
+	elif hands.size() >= 6:
+		key = "late"
+	return word(rid + "_" + key)
+
+
+# Call exactly once when a hand is resolved. Never retain a folded player's
+# hole cards, or claim a bluff from an uncontested pot.
+static func record_hand(flags: Dictionary, seated: Array, net: int, blind: int, observed: String,
+		played: bool, overturned: bool, rival: String) -> void:
+	if seated.is_empty():
+		return
+	var book := state(flags)
+	var reads: Dictionary = book.get("reads", {})
+	for rid in seated:
+		var memory: Array = reads.get(rid, [])
+		memory.append(observed)
+		if memory.size() > 8:
+			memory.pop_front()
+		reads[rid] = memory
+	book.reads = reads
+	book.hands = int(book.get("hands", 0)) + 1
+	book.net = int(book.get("net", 0)) + net
+	book.run = int(book.get("run", 0)) + 1 if played and net < 0 else 0
+	if not rival.is_empty() and absi(net) > int(book.get("swing", 0)):
+		book.swing = absi(net)
+		book.rival = rival
+		book.up = net > 0
+	if net >= 8 * blind:
+		flags["club_large_win"] = true
+	if overturned and net < 0:
+		flags["club_river_loss"] = true
+	if book.run >= 3:
+		flags["club_three_losses"] = true
+
+
+static func echo(flags: Dictionary) -> String:
+	var book: Dictionary = flags.get(STATE_FLAG, {})
+	var rid := str(book.get("rival", ""))
+	if not ids().has(rid) or int(book.get("hands", 0)) < 3:
+		return ""
+	var cash := preload("res://systems/LivingBudget.gd").won(int(book.swing))
+	return word("echo_" + rid) + " " + word("won" if book.up else "lost") % cash
+
+
 ## The state dictionary inside flags, created on first use.
 static func state(flags: Dictionary) -> Dictionary:
 	var raw: Variant = flags.get(STATE_FLAG, null)

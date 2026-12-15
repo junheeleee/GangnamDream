@@ -32,15 +32,15 @@
   {
     "id": "callback_holdem_big_win_echo",
     "title": "After Winning Big at Poker",
-    "description": "Two months since the big win at the holdem table.\nThat feeling had stayed with you.\nToday word came that there was a seat again.",
+    "description": "I was thinking about that big pot when a message came in. A seat had opened up.",
     "choices": [
       {
         "text": "Turn it down",
         "result_text": "You declined.\nAfter a big win — the urge to sit back down is at its strongest."
       },
       {
-        "text": "Just once more",
-        "result_text": "You sat.\nThis time was different."
+        "text": "Ask them to call next time",
+        "result_text": "I saved the number. I checked the name three times before I got home."
       }
     ]
   },

@@ -128,8 +128,7 @@ func _select_visible_main_action(cards: Array[Button]) -> Button:
 const VOLUNTARY_STORY_BETS := {
 	"race_tip_seller_02": 0, "race_number_three": 0, "race_early_lesson": 1,
 	"race_big_win": 1, "race_addiction_warning": 1, "race_mentor_truth": 1,
-	"race_last_bettor": 1, "holdem_first_visit": 0, "holdem_read_people": 0,
-	"holdem_big_pot": 0, "holdem_bad_beat": 1, "holdem_losing_streak": 1,
+	"race_last_bettor": 1, "holdem_first_visit": 0,
 	"jeongseon_big_win_urge": 0, "casino_no_clocks": 1, "casino_comp_offer": 1,
 	"gamble_high_room_invite": 0, "gamble_y5_last_table": 0, "gamble_y5_stop_ahead": 1,
 }

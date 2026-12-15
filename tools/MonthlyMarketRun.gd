@@ -10,6 +10,14 @@ var _venue_filter := OS.get_environment("MARKET_VENUE")
 # restores a save, grants a job, unlocks a room or injects a balance.
 var _support := OS.get_environment("MARKET_SUPPORT")
 var _horse_target := -1
+var _holdem_path := OS.get_environment("HOLDEM_PATH")
+var _cash_out := ""
+var _prior_loss := false
+var _hand_decisions := 0
+var _started_club := 0
+var _last_hand := ""
+var _fold_count := 0
+var _read_count := 0
 # Use one starting profile and life policy. Finances may change later events
 # and cards. The control skips monthly racing.
 var _race_path := OS.get_environment("RACE_PATH")
@@ -26,6 +34,8 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	var invitations := ["arc_sangchul_casino_decision", "gamble_high_room_invite"]
 	if _venue_filter == "holdem":
 		invitations.append_array(["arc_sangchul_03_network", "holdem_first_visit"])
+		if not _holdem_path.is_empty():
+			invitations.append("holdem_regular")
 	if _stretch and current.get("id") in invitations and 0 in visible_indices:
 		_policy_pick_by_occurrence[_story_occurrence_id] = 0
 		print("INVITE_ACCEPT ", GameState.turn, " ", current.id)
@@ -313,6 +323,9 @@ func _larger_tables() -> bool:
 
 
 func _drive_holdem(club: Node) -> void:
+	if not _holdem_path.is_empty():
+		await _play_club(club)
+		return
 	if _larger_tables() and club._phase == HOLDEM_PHASE_SETUP and not club._debt_scene_open:
 		var target := 0
 		for amount: int in club._affordable_buyins():
@@ -324,6 +337,93 @@ func _drive_holdem(club: Node) -> void:
 			await _send_key(KEY_ENTER if club._buy_in == target else (KEY_LEFT if club._buy_in > target else KEY_RIGHT))
 		return
 	await super(club)
+
+
+# These policies operate the same ticket and action cursors as a player.
+# Decisions use our own cards, public bets, shown tells and learned notes.
+func _play_club(club: Node) -> void:
+	var visit := str(club.get_instance_id())
+	if club._debt_scene_open:
+		await _send_key(KEY_ENTER) # default: decline the loan
+		return
+	if club._phase == HOLDEM_PHASE_SETUP:
+		if _started_club != club.get_instance_id():
+			_started_club = club.get_instance_id()
+			# Reproducible initial shuffle and tell stream, independent of policy.
+			club._rng.seed = 810012 + int(GameState.turn)
+			club._tell_rng.seed = 415075 + int(GameState.turn)
+		var budget := int(GameState.money - GameState.get_monthly_required_cash())
+		var cap := 100000
+		if _holdem_path == "chase" and _prior_loss:
+			cap = 500000
+		if _holdem_path == "vip":
+			cap = budget / 3
+		var target := 0
+		for amount in club._affordable_buyins():
+			if amount <= mini(cap, budget):
+				target = int(amount)
+		await _send_key(KEY_ESCAPE if target == 0 else (KEY_ENTER if club._buy_in == target else (KEY_LEFT if club._buy_in > target else KEY_RIGHT)))
+		return
+	if club._phase == HOLDEM_PHASE_RESULT:
+		if _cash_out != visit:
+			_cash_out = visit
+			var net := int(club._player_stack - club._buy_in)
+			_prior_loss = net < 0
+			print("CLUB_END ", GameState.turn, " ", club._buy_in, " ", club._hands_played, " ", net,
+				" ", _hand_decisions, " ", _read_count, " ", _fold_count, " ", club._blind_scale)
+		await _send_key(KEY_ENTER)
+		return
+	if club._phase == HOLDEM_PHASE_SHOWDOWN:
+		var code := visit + "/" + str(club._hands_played)
+		if _last_hand != code:
+			_last_hand = code
+			print("CLUB_HAND ", GameState.turn, " ", club._hands_played, " ", club._showdown_net, " ", club._pot, " ", club._seated)
+		await _send_key(KEY_ESCAPE if club._hands_played >= 3 else KEY_ENTER)
+		return
+	if not club._is_player_action_waiting():
+		await get_tree().process_frame
+		return
+	var moves: Array = club._player_pad_actions()
+	var shown := _gamble_read_tell(club._turn_read)
+	var known := shown if _holdem_path in ["reader", "adaptive", "vip"] else ""
+	var idx := club_decision(_holdem_path, moves, club._hole, club._community, club._pot, known, _prior_loss,
+		hash([GameState.turn, _hand_decisions]))
+	_hand_decisions += 1
+	_read_count += int(not known.is_empty())
+	_fold_count += int(idx == 0)
+	for step in moves.size():
+		if club._pad_action_idx == idx:
+			break
+		await _send_key(KEY_RIGHT)
+	if club._pad_action_idx != idx:
+		_fail("unreachable club action")
+		return
+	await _send_key(KEY_ENTER)
+
+
+static func club_decision(style: String, moves: Array, cards: Array, board: Array,
+		pot: int, tell: String, last_loss: bool, roll: int) -> int:
+	var due := int(moves[1].amount)
+	var cost := float(due) / maxi(pot + due, 1)
+	var value := TH_POLICY.table_strength(cards, board)
+	var pass_action := 0 if due else 1
+	var push := 2 if moves.size() > 2 else 1
+	match style:
+		"loose": return 1
+		"random": return posmod(roll, moves.size())
+		"tight": return pass_action if value < 0.62 else (push if value >= 0.83 else 1)
+		"bully": return push if value > 0.23 else pass_action
+		"jam": return moves.size() - 1
+		"chase": return push if last_loss else 1
+	if tell == "strong":
+		value -= 0.18
+	elif tell == "bluff":
+		value += 0.17
+	if style == "adaptive" and not due and board.size() >= 3 and posmod(roll, 5) == 0:
+		return push
+	if value >= 0.69:
+		return push
+	return 1 if value >= cost + 0.14 else pass_action
 
 
 func _drive_casino_sheet(host: Node) -> bool:
