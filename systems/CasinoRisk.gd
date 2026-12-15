@@ -34,13 +34,21 @@ static func fresh(week: int, cash: int, limit: int, assets: int) -> Dictionary:
 		"chases": 0, "over": 0, "bills": false, "credit": false, "charged": 0}
 
 
+static func is_chase(last_loss: int, stake: int) -> bool:
+	return last_loss > 0 and stake >= last_loss * 2
+
+
+static func race_pressure(last_loss: int, stake: int, trifecta: bool) -> int:
+	return 3 + (2 if trifecta else 0) + (8 if is_chase(last_loss, stake) else 0)
+
+
 static func settle(row: Dictionary, stake: int, net: int, first: bool, bills: bool, credit: bool, over: bool) -> int:
 	if first:
 		row.visits += 1
 	row.hands += 1
 	row.net += net
 	row.peak_loss = maxi(int(row.peak_loss), -int(row.net))
-	if int(row.last_loss) > 0 and stake >= int(row.last_loss) * 2:
+	if is_chase(int(row.last_loss), stake):
 		row.chases += 1
 	row.last_loss = stake if net < 0 else 0
 	if over:

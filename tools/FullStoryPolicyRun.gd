@@ -783,6 +783,31 @@ func _drive_holdem(club: Node) -> void:
 	await get_tree().create_timer(0.05).timeout
 
 
+const SLOT_TABLE := preload("res://scenes/SlotMachineGame.gd")
+const TRACK := preload("res://scenes/RaceTrack.gd")
+var _leave_casino := false
+
+
+## Use the controls on the visible sheet before sending any table input.
+## Accept the suggested budget. At a warning only the chase profile proceeds.
+## A declined extra stake still has a live blackjack hand to settle.
+func _drive_casino_sheet(host: Node) -> bool:
+	if not is_instance_valid(host):
+		return false
+	var sheet := host.get_node_or_null("CasinoSheet")
+	if not sheet or not sheet.is_visible_in_tree():
+		return false
+	var controls: Array = sheet.get("controls")
+	if controls.size() == 1:
+		await _send_key(KEY_ESCAPE)
+	elif controls[0] is HSlider or _gamble_strategy() == "chase":
+		await _activate_button(controls.back())
+	else:
+		_leave_casino = true
+		await _send_key(KEY_ESCAPE)
+	return true
+
+
 ## Skilled and moderate profiles play the smallest blackjack stake. Other
 ## profiles keep their slot visits. All limits count settled rounds.
 func _drive_casino(main: Node) -> bool:
@@ -791,19 +816,37 @@ func _drive_casino(main: Node) -> bool:
 	var table := main.get("blackjack_table") as BLACKJACK_TABLE
 	var skilled := _gamble_strategy() == "skilled"
 	var limit := int(_profile.get("casino_spins_per_visit", 5))
+	for host in [hub, slot, table]:
+		if await _drive_casino_sheet(host):
+			return true
 	if skilled and is_instance_valid(table) and table.is_visible_in_tree():
 		await _drive_blackjack(table, limit)
 		return true
-	if is_instance_valid(slot) and bool(slot.get("visible")):
+	if is_instance_valid(slot) and slot.is_visible_in_tree():
+		if int(slot.get("_phase")) == SLOT_TABLE.Phase.SPINNING:
+			await get_tree().create_timer(0.1).timeout
+			return true
 		var spun := int(slot.get("_rounds"))
-		await _send_key(KEY_ESCAPE if spun >= limit or float(GameState.money) < 10000.0 else KEY_ENTER)
-		await get_tree().create_timer(0.3).timeout
+		var stake := int(slot.get("_active_stake"))
+		if _leave_casino or spun >= limit or GameState.money < 10000:
+			await _send_key(KEY_ESCAPE)
+		elif _gamble_strategy() == "chase":
+			# One step per settled miss. Cycling the chip must not be a new loss.
+			var history: Array = slot.get("_last_results")
+			var loss := -int(history.back().amount) if not history.is_empty() else 0
+			var steps := SLOT_TABLE.STAKE_OPTIONS
+			var target := int(steps[_next_stake_index(steps, loss)]) if loss > 0 else 10000
+			await _send_key(KEY_RIGHT if stake < target else (KEY_LEFT if stake > target else KEY_ENTER))
+		else:
+			await _send_key(KEY_ENTER)
+		await get_tree().create_timer(0.05).timeout
 		return true
 	if is_instance_valid(hub) and bool(hub.get("visible")):
 		var target := CASINO_BLACKJACK_INDEX if skilled else CASINO_SLOT_INDEX
 		var stakes: Array = BLACKJACK_TABLE.STAKE_LADDER.casino_stakes(GameState.flags, GameState.turn, GameState.money) if skilled else []
 		var minimum := float(stakes[0]) if not stakes.is_empty() else 10000.0
-		if int(hub.get("_session_rounds")) >= limit or GameState.money < minimum:
+		if _leave_casino or int(hub.get("_session_rounds")) >= limit or GameState.money < minimum:
+			_leave_casino = false
 			await _send_key(KEY_ESCAPE)
 		elif int(hub.get("_pad_game_idx")) != target:
 			await _send_key(KEY_RIGHT)
@@ -821,7 +864,7 @@ func _drive_blackjack(table: BLACKJACK_TABLE, limit: int) -> void:
 	match table._phase:
 		BLACKJACK_TABLE.Phase.BETTING:
 			var stake := int(table._session_stakes[0])
-			if table._rounds >= limit or GameState.money < stake:
+			if _leave_casino or table._rounds >= limit or GameState.money < stake:
 				await _send_key(KEY_ESCAPE)
 				return
 			# The visible chip deals immediately. This also works when the
@@ -845,7 +888,7 @@ func _drive_blackjack(table: BLACKJACK_TABLE, limit: int) -> void:
 			var actions := table._available_pad_actions()
 			var action := "hit" if BLACKJACK_TABLE.BJ.hand_value(hand) < 17 else "stand"
 			var learned := bool(GameState.flags.get(BLACKJACK_TABLE.STRATEGY_LEARNED_FLAG, false))
-			if learned:
+			if learned and not _leave_casino:
 				var hint := BLACKJACK_TABLE.BJ.basic_strategy(hand, table._dealer[0], actions.has("double"), actions.has("split"))
 				action = {"H": "hit", "S": "stand", "D": "double", "P": "split"}[hint]
 			if not actions.has(action):
@@ -859,23 +902,34 @@ func _drive_blackjack(table: BLACKJACK_TABLE, limit: int) -> void:
 			else:
 				await _send_key(KEY_RIGHT)
 		BLACKJACK_TABLE.Phase.RESULT:
-			await _send_key(KEY_ESCAPE if table._rounds >= limit else KEY_ENTER)
+			await _send_key(KEY_ESCAPE if _leave_casino or table._rounds >= limit else KEY_ENTER)
 		_:
 			await get_tree().process_frame
 
 
-func _drive_racetrack(track: Node) -> void:
+var _ticket_target := -1
+
+
+func _drive_racetrack(track: TRACK) -> void:
 	var limit := int(_profile.get("race_bets_per_visit", 1))
-	var completed := int(track.get("_completed_races"))
-	var phase := int(track.get("_phase"))
-	var min_stake := 10000.0
-	if phase == RACE_PHASE_BETTING:
-		if completed >= limit or float(GameState.money) < min_stake:
+	var completed := track._completed_races
+	if track._phase == RACE_PHASE_BETTING:
+		if completed >= limit or GameState.money < int(track._session_stakes[0]):
+			_ticket_target = -1
 			await _send_key(KEY_ESCAPE)
+		elif track._picks.size() < TRACK.BET_PICKS[track._bet_type]:
+			_ticket_target = -1
+			await _send_key(KEY_DOWN if track._picks.has(track._pad_horse_idx) else KEY_ENTER)
 		else:
-			_gamble_pick_race_stake(track)
-			await _send_key(KEY_ENTER)
-	elif phase == RACE_PHASE_RESULT:
+			# Select once per ticket and move with the actual stake keys.
+			if _ticket_target < 0:
+				_ticket_target = _gamble_pick_race_stake(track)
+			if track._pad_stake_idx == _ticket_target:
+				await _send_key(KEY_ENTER)
+				_ticket_target = -1
+			else:
+				await _send_key(KEY_PAGEDOWN if track._pad_stake_idx < _ticket_target else KEY_PAGEUP)
+	elif track._phase == RACE_PHASE_RESULT:
 		await _send_key(KEY_ESCAPE if completed >= limit else KEY_ENTER)
 	# RACE phase: the product animates the race; wait.
 	await get_tree().create_timer(0.05).timeout
@@ -1050,18 +1104,20 @@ func _gamble_read_tell(msg: String) -> String:
 	return ""
 
 
-func _gamble_pick_race_stake(track: Node) -> void:
-	var stakes: Array = track.get("_session_stakes")
-	if stakes.is_empty():
-		return
-	var top := stakes.size() - 1
-	while top > 0 and float(stakes[top]) > float(GameState.money):
-		top -= 1
+func _gamble_pick_race_stake(track: TRACK) -> int:
+	var stakes := track._session_stakes
+	var top := maxi(0, stakes.bsearch(int(GameState.money), false) - 1)
 	match _gamble_strategy():
 		"skilled":
-			track.set("_pad_stake_idx", 0)
+			return 0
 		"random":
-			track.set("_pad_stake_idx", _policy_rng.randi_range(0, top))
+			return _policy_rng.randi_range(0, top)
 		"chase":
-			var cur := int(track.get("_pad_stake_idx"))
-			track.set("_pad_stake_idx", mini(top, cur + 1) if bool(track.get("_last_lost")) else 0)
+			return _next_stake_index(stakes, track.last_lost_stake())
+	return mini(top, track._pad_stake_idx)
+
+# Pick only from the visible, ordered stake buttons. Both callers check
+# affordability of the entry stake before considering a raise.
+func _next_stake_index(stakes: Array, loss: int) -> int:
+	var top := maxi(0, stakes.bsearch(int(GameState.money), false) - 1)
+	return mini(top, stakes.bsearch(loss, false))

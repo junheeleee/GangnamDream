@@ -5,6 +5,8 @@ const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## MainGame이 인스턴스해 overlay로 붙이고 open()으로 표시. 닫으면 closed 시그널.
 
 const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
+const Risk := preload("res://systems/CasinoRisk.gd")
+const WagerText := preload("res://locale/casino_visit.json")
 const STAKE_LADDER := preload("res://systems/GambleStakeLadder.gd")
 signal closed
 
@@ -45,7 +47,7 @@ var _last_leader: int = -1
 var _race_call_t: float = 0.0
 var _hooves: AudioStreamPlayer
 var _final_stretch_sfx_played: bool = false
-var _last_lost: bool = false     # 직전 베팅 패배(추격 베팅 감지)
+var _last_lost: bool = false     # Legacy rules use only the outcome of this visit.
 var _races_today: int = 0
 var _arrival_memory := ""
 var _completed_races: int = 0
@@ -334,7 +336,7 @@ func _should_show_pad_cursor() -> bool:
 
 func _pad_move_horse(delta: int) -> bool:
 	var hs: Array = _race.get("horses", [])
-	if hs.is_empty():
+	if hs.is_empty() or _picks.size() >= int(BET_PICKS[_bet_type]):
 		return true
 	_pad_horse_idx = int(posmod(_pad_horse_idx + delta, hs.size()))
 	AudioManager.play("click")
@@ -490,6 +492,10 @@ func _render_betting() -> void:
 	var vpick: int = _value_pick()
 	var ordered: bool = BET_ORDERED[_bet_type]
 	var show_pad := _should_show_pad_cursor()
+	var ready := _picks.size() >= int(BET_PICKS[_bet_type])
+	# Confirm moves from horse selection to payment. Only its active target
+	# gets a cursor. Keep the ticket colours and type selection as context.
+	var picking := show_pad and _race_tools < 0 and not ready
 
 	var head := RichTextLabel.new()
 	head.bbcode_enabled = true; head.fit_content = true; head.scroll_active = false
@@ -549,7 +555,7 @@ func _render_betting() -> void:
 		if sel:
 			var marker := (_tr("%d순위 ", "%d. ") % (pos + 1)) if ordered else _tr("[color=#ffe14d]선택[/color] ", "[color=#ffe14d]PICK[/color] ")
 			badge = marker + "[b][color=#%s]%s[/color][/b]  " % [_ticket_color(i).to_html(false), _bib(i)]
-		if show_pad and _race_tools < 0 and i == _pad_horse_idx:
+		if picking and i == _pad_horse_idx:
 			badge = "[color=#f0b429]▶[/color] " + badge
 		# 2줄: 1) 이름·★·배당  2) 최근전적·통산·선호
 		var line2: String = _tr("[color=#5a6478]    최근 %s · %s · 선호 %dm/%s/%s[/color]", "[color=#5a6478]    Recent %s · %s · Prefers %dm/%s/%s[/color]") % [
@@ -570,7 +576,7 @@ func _render_betting() -> void:
 		st.border_width_left = 4
 		st.set_corner_radius_all(5)
 		st.content_margin_left = 12
-		if show_pad and _race_tools < 0 and i == _pad_horse_idx:
+		if picking and i == _pad_horse_idx:
 			st.bg_color = st.bg_color.lightened(0.08)
 			st.border_color = Readout.Brand.PAPER
 			st.set_border_width_all(2)
@@ -590,7 +596,7 @@ func _render_betting() -> void:
 		rt.set_anchors_preset(Control.PRESET_FULL_RECT)
 		rt.offset_left = 12; rt.offset_top = 5
 		vb.add_child(btn)
-		if show_pad and _race_tools < 0 and i == _pad_horse_idx:
+		if picking and i == _pad_horse_idx:
 			vb.sort_children.connect(scroll.ensure_control_visible.bind(btn), CONNECT_DEFERRED)
 
 	# ── 베팅 컨트롤 ──
@@ -621,8 +627,6 @@ func _render_betting() -> void:
 			_style(tb, "#12161e", "#2a3242")
 		var tt: int = t
 		tb.pressed.connect(func(): _set_bet_type(tt))
-		if show_pad and t == _bet_type:
-			_mark_pad_button(tb)
 		type_row.add_child(tb)
 
 	var info := RichTextLabel.new()
@@ -633,29 +637,87 @@ func _render_betting() -> void:
 	info.text = _bet_info_text()
 	bet_panel.add_child(info)
 
-	var need: int = BET_PICKS[_bet_type]
-	var ready: bool = _picks.size() >= need
+	var previous := last_lost_stake()
+	var preview: HBoxContainer
+	if previous > 0:
+		preview = Readout.strip(bet_panel)
+		preview.name = "TicketComparison"
+		preview.custom_minimum_size.y = 26
+		var current := int(_session_stakes[_pad_stake_idx]) if ready and _race_tools < 0 else 0
+		_preview_stake(preview, previous, current)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	bet_panel.add_child(row)
 	for stake_i in range(_session_stakes.size()):
 		var amt: int = int(_session_stakes[stake_i])
 		var b := Button.new()
-		b.text = GameState.format_money(float(amt))
+		b.text = Readout.won(amt)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_style(b, "#10231a", "#2a7a52")
 		b.disabled = (not ready) or (GameState.money < float(amt))
 		var a: int = amt
 		b.pressed.connect(func(): _place_bet(float(a)))
-		if show_pad and _race_tools < 0 and stake_i == _pad_stake_idx:
-			_mark_pad_button(b)
+		if not b.disabled:
+			b.gui_input.connect(_point_at_stake.bind(stake_i, row, preview))
+		if _race_tools < 0 and stake_i == _pad_stake_idx:
+			if not b.disabled:
+				_mark_pad_button(b)
+			elif show_pad and not ready:
+				UIStyle.override_color(b, "font_disabled_color", Readout.Brand.GOLD)
 		row.add_child(b)
 	var skip := Button.new()
+	skip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	skip.text = _tr("이 경주 패스 ▷", "Skip Race ▷")
 	_style(skip, "#1a1a22", "#3a3a4a")
 	skip.pressed.connect(_new_race)
 	if _race_tools == 1:
 		_mark_pad_button(skip)
 	row.add_child(skip)
+
+
+# Mouse movement and the triggers share one payable amount. A stationary
+# pointer entering a rebuilt button must not steal a controller selection.
+func _point_at_stake(event: InputEvent, index: int, row: HBoxContainer, bar: HBoxContainer) -> void:
+	if not event is InputEventMouseMotion or event.relative.is_zero_approx() or row.is_queued_for_deletion():
+		return
+	if _phase != Phase.BETTING or (_pad_stake_idx == index and _race_tools < 0):
+		return
+	var previous := _pad_stake_idx
+	_pad_stake_idx = index
+	if _race_tools >= 0:
+		_race_tools = -1
+		_render()
+		return
+	_style(row.get_child(previous), "#10231a", "#2a7a52")
+	_mark_pad_button(row.get_child(index))
+	if bar:
+		_preview_stake(bar, last_lost_stake(), int(_session_stakes[index]))
+
+
+# Keep the last paid ticket across a return to the track in the same week.
+# Unfinished cards, tips and skipped races never replace it. Older saves do
+# not identify the stake, and a first-place horse can still lose a trifecta.
+func last_lost_stake() -> int:
+	if not FULL_STORY_FLOW.is_full_run():
+		return 0
+	var ticket: Dictionary = _world.get("last_finished_ticket", {})
+	if int(ticket.get("week", -1)) != GameState.turn:
+		return 0
+	return maxi(0, int(ticket.get("lost_stake", 0)))
+
+
+func _preview_stake(bar: HBoxContainer, loss: int, stake: int) -> void:
+	var lang := LocaleManager.language
+	var words: Dictionary = WagerText.data.ticket_loss
+	var left: Dictionary = WagerText.data.left
+	var cells: Array = [[words.get(lang, words.en), Readout.won(-loss), Readout.LOSS]]
+	if stake > 0 and GameState.money >= stake:
+		var after := float(GameState.money) - stake
+		var ink := Readout.LOSS if Risk.is_chase(loss, stake) else Readout.Brand.GOLD
+		cells.append([Readout.word("stake"), Readout.won(stake), ink])
+		cells.append([left.get(lang, left.en), Readout.won(after), Readout.cash_color(after)])
+	Readout.metrics(bar, cells)
+
 
 func _set_bet_type(t: int) -> void:
 	if t == _bet_type: return
@@ -779,9 +841,9 @@ func _place_bet(stake: float) -> void:
 	GameState.add_money(-stake)
 	AudioManager.play_haptic(&"commit_wager")
 	AudioManager.play_varied("chip_place")
-	# 도박 — 중독·도박성향 상승. 진 뒤 또 거는(추격) + 엑조틱(고변동)이면 가속.
-	var add: int = 3 + (4 if _last_lost else 0)
-	if _bet_type == BetType.TRIFECTA: add += 2
+	var trifecta := _bet_type == BetType.TRIFECTA
+	var add := Risk.race_pressure(last_lost_stake(), roundi(stake), trifecta) if FULL_STORY_FLOW.is_full_run() \
+			else 3 + (4 if _last_lost else 0) + (2 if trifecta else 0)
 	GameState.addiction_tendency = clampi(GameState.addiction_tendency + add, 0, 100)
 	GameState.gambling_tendency = clampi(GameState.gambling_tendency + 2, 0, 100)
 	GameState.stats_changed.emit()
@@ -1180,17 +1242,6 @@ func _finish_race() -> void:
 	GameState.flags["racetrack_bet_settled"] = true
 	GameState.flags["racetrack_bet_first"] = true
 	_record_tip_outcome()
-	# The first horse on the player's ticket is also defined for multi-horse bets.
-	# Save only what was printed on the card and the rank at the finish.
-	var horse: Dictionary = _race.horses[_picks[0]]
-	for rank in _finish.size():
-		if int(_finish[rank].rid) == int(horse.rid):
-			_world["last_finished_ticket"] = {
-				"rid": int(horse.rid), "name_id": int(horse.name_id), "name": str(horse.name),
-				"rank": rank + 1, "distance": int(_race.distance),
-				"form": "" if horse.history.is_empty() else str(horse.recent),
-			}
-			break
 	AudioManager.play("race_finish", -10.0)
 	if is_instance_valid(_msg):
 		_msg.visible = false
@@ -1200,6 +1251,20 @@ func _finish_race() -> void:
 		BetType.WIN: payout = HR.payout_win(_race, _picks[0], _bet_stake, _finish)
 		BetType.QUINELLA: payout = HR.payout_quinella(_race, _picks[0], _picks[1], _bet_stake, _finish)
 		BetType.TRIFECTA: payout = HR.payout_trifecta(_race, _picks[0], _picks[1], _picks[2], _bet_stake, _finish)
+	# The first horse on the player's ticket is also defined for multi-horse bets.
+	# The stake is a whole-ticket result, independent of this horse’s placing.
+	var horse: Dictionary = _race.horses[_picks[0]]
+	for rank in _finish.size():
+		if int(_finish[rank].rid) == int(horse.rid):
+			_world["last_finished_ticket"] = {
+				"rid": int(horse.rid), "name_id": int(horse.name_id), "name": str(horse.name),
+				"rank": rank + 1, "distance": int(_race.distance),
+				"form": "" if horse.history.is_empty() else str(horse.recent),
+			}
+			if FULL_STORY_FLOW.is_full_run():
+				_world.last_finished_ticket["week"] = int(GameState.turn)
+				_world.last_finished_ticket["lost_stake"] = roundi(_bet_stake) if payout <= 0 else 0
+			break
 	if payout > 0:
 		GameState.add_money(payout)
 		var profit := payout - _bet_stake

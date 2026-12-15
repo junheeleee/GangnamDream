@@ -2,7 +2,8 @@
 
 ## 2026-12-15
 
-- ORDER-840 T2 [연습·기념 핀](BALANCE.md#casino-practice). 첫 판 몰빵 방지. 실버·골드 분리, 5언어·24조합.
+- ORDER-840 T2 [경마 추격](BALANCE.md#race-chase) 1천 시드·혼합 입력.
+- 840 T2 [연습](BALANCE.md#casino-practice) 첫 판 제한·핀 분리 5언어·24조합.
 
 - 840 T2 [정산](BALANCE.md#settlement840) visual_review 반영, 올인 취소54·저장6 통과.
 
@@ -10,7 +11,7 @@
 
 - ORDER-843 T2 [체험판 10경로](DEMO_FIXLOG.md#demo10) 월말·경마·회고·승계 W48→49.
 
-- ORDER-844 T2 [패드·저장](INPUT_MATRIX.md#story-interactions). StoryMode → ChoiceClickGuard. 본문 연타 12회 오선택 0, 즉시 ↓→A 1회, 지연 5언어·피드 3건 복원 후 A 0→1, 무릎 전환 중 중복 0. 실물 패드 미연결. EventDirectorCheck의 기본급 455만 원·입사 386만 7,500원·6개월 심사, 3년 차 사별 전후 별도 음악을 검증한다. FullGameRuntimeTrace는 선택이 남으면 실패한다. 한빛 수락·거절 W33, 영향 검사 81건, 경제 모의 12,000회. CI 실패명 표시. 검사 예외 추가 0.
+- ORDER-844 T2 [패드·저장](INPUT_MATRIX.md#story-interactions). StoryMode → ChoiceClickGuard. 본문 연타12 오선택0, ↓→A 1회, 지연 5언어·피드3 복원 A 0→1, 무릎 전환 중복0. 실기 별도. EventDirectorCheck의 기본급 455만 원·입사 386만 7,500원·6개월 심사, 3년 차 사별 전후 음악 검증. FullGameRuntimeTrace 잔여 선택 시 실패. 한빛 수락·거절 W33, 영향 검사 81건, 경제 모의 12,000회. CI 실패명 표시. 검사 예외 추가 0.
 
 - ORDER-844 T2. 실패 9건 수리. StoryMode 저장 복원만 전환 생략. 지연 ‘빌려온 목소리’ 단일 선택 저장 후 새 StoryMode에서 5언어 모두 첫 확인 0→1, `arc_jiyeon_verdict_decision` 진행. 대기 중 효과 없음. 무릎 사건 CG·W207 회의실→카페 강제 전환 없이 재현·수리. 최초 연출·전환 중 저장 차단 유지. 버전·경제·분기 불변.
 - `ImageRegistry.gd`의 상견례 CG에 부모님 컷과 귀갓길을 연결했다. 현수 4년 차 문자는 연출표의 이동 1건만 원격으로 변경했다. W207 사복과 발화자, 통화 종료 시 상대·위치 제거, 상철 15개 원문과 발화별 페이지, 바카라 1판 순이익·최고 기록 95,000원, W209 보증 대체 분기, W216 연락 가능한 지연, 도박 회상 45건, 튜토리얼 완료와 포커스 복귀, 거래소 첫 표시와 5언어 닫기 문구를 검증했다. 기준값 완화 없음.

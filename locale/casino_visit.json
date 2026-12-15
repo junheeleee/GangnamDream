@@ -125,6 +125,13 @@
     "zh-CN": "今晚盈亏",
     "zh-TW": "今晚損益"
   },
+  "ticket_loss": {
+    "ko": "직전 마권",
+    "en": "Last ticket",
+    "ja": "前の馬券",
+    "zh-CN": "上一注",
+    "zh-TW": "上一注"
+  },
   "left": {
     "ko": "지면 남는 돈",
     "en": "Cash if you lose",
