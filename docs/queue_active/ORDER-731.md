@@ -1,6 +1,6 @@
 # ORDER-731 — M40 자동 월초 경계
 
-[~] 착수 — 만지는 파일: MainGame, LifeReview, LifePaths, locale/life_review, ControllerSemanticCheck, LifeReviewCheck, 큐·731·CLAUDE·WORK_LOG·INPUT_MATRIX.
+[~] 착수 — 만지는 파일: MainGame, LifeReview, LifePaths, locale/life_review, ControllerSemanticCheck, LifeReviewCheck, ScreenshotQA(후일담 이동·넘침), 큐·731·CLAUDE·WORK_LOG·INPUT_MATRIX.
 [x] [본편 30+10회](../queue_archive/ORDER-731-FULL-30.md).
 
 2026-11-13 20:29 KST 31.4 M60 엔딩→크레디트. with_daeun W241. slot1/2 불변, 자동저장·메타만 기록.
