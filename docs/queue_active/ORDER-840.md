@@ -11,6 +11,8 @@
 [x] [정선 예산·회복·연습 분리](../BALANCE.md#casino-practice). G5 추격 체감.
 [x] [정선 스페이드 핀](../BALANCE.md#casino-practice). 실버·골드 경계, 5언어 착용·복원, 연차·옷 24조합 통과. G5 체감은 별도.
 
+[~] 착수 — 만지는 파일: systems/CasinoRisk.gd, scenes/RaceTrack.gd, locale/casino_visit.json, tools/{FullStoryPolicyRun,GambleStakeLadderCheck}.gd, docs/{BALANCE,WORK_LOG,CODEX_QUEUE}.md, 이 오더·CLAUDE.md. G5 경마 손실 뒤 판돈 비교·재입장·선택 안내, 자동 플레이의 경마와 정선 입력 검수.
+
 ## 2026-11-27 실측
 
 | 활동 | 있는 깊이 | 빠진 것 |
