@@ -284,6 +284,16 @@ func _check_autumn() -> void:
 	_fresh()
 	GameState.turn = 240
 	var reads: Dictionary = GameState.flags[FLOW.STATE_KEY].read_receipts
+	# A save through JSON restores numeric receipt fields as floats.
+	_receipt(226, Y5.SEPTEMBER[""], 1)
+	GameState.flags[FLOW.STATE_KEY].read_receipts = JSON.parse_string(JSON.stringify(reads))
+	if Y5.autumn(230) != Y5.OCTOBER.solo:
+		_fail("September invitation lost on disk")
+	_receipt(230, Y5.OCTOBER.solo, 0)
+	GameState.flags[FLOW.STATE_KEY].read_receipts = JSON.parse_string(JSON.stringify(GameState.flags[FLOW.STATE_KEY].read_receipts))
+	if Y5.autumn_memory().is_empty() or Y5.autumn(231) != "":
+		_fail("October memory lost or repeated on disk")
+	reads = GameState.flags[FLOW.STATE_KEY].read_receipts
 	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
 		LocaleManager.language = lang
 		DataRegistry.reload()

@@ -174,7 +174,10 @@ static func _answered(reads: Dictionary, first: int, ids: Dictionary) -> Diction
 		for row in reads.get(str(week), []):
 			var key: Variant = ids.find_key(row.get("event_id", ""))
 			var pick: Variant = row.get("choice_index", -1)
-			if key != null and pick in [0, 1] and row.get("turn", week) == week:
+			# Disk JSON restores 0/1 as floats. Array membership is type-sensitive.
+			if not (pick is int or pick is float) or (pick != 0 and pick != 1):
+				continue
+			if key != null and row.get("turn", week) == week:
 				return {"key": key, "pick": int(pick)}
 	return {}
 
