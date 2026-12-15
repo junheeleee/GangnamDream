@@ -2,17 +2,17 @@
 
 #### [~] ORDER-840 · C6 · 도박 깊이 — G1~G4 완료, 다음 G5 측정(Claude, `claude/market-trading-depth`)
 
-2026-11-27 사용자 지시("도박 설계 진행해"). 완성 기준은 [SYSTEMS_DESIGN §2](../SYSTEMS_DESIGN.md)의 투자·도박 다섯 기준이 소유한다.
-설계: Claude(이 사양). 구현·연출·번역: Codex.  수치는 모두 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
+2026-11-27 지시. [완성 기준 5개](../SYSTEMS_DESIGN.md) §2.
+설계 Claude, 구현·연출·번역 Codex. 수치는 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
 
-[~] 경마 표식 · scenes/RaceTrack.gd, tools/RaceTrackHiddenStatCheck.gd
+[~] 착수 — 만지는 파일: scenes/{RaceTrack,HoldemClub,BigWheelGame,SlotMachineGame,BaccaratTable,BlackjackTable,RouletteTable,DaiSaiTable,JeongseonCasino}.gd, tools/{RaceTrackHiddenStatCheck,CasinoDepthCheck}.gd
 
-## 지금의 도박 (실측 2026-11-27)
+## 도박 실측 2026-11-27
 
 | 활동 | 있는 깊이 | 빠진 것 |
 |---|---|---|
 | 경마 (`RaceTrack`·`HorseWorld`·`HorseRace`) | 영속 명마 로스터, 전적·선호 거리·마장·기수, 배당과 저평가 표시, 정보상 팁(진짜/함정, 지력이 단서 정확도) | 판돈 1만~50만에서 멈춤. 정보상과의 이력이 쌓이지 않음 |
-| 홀덤 (`HoldemClub`·`TexasHoldem`) | 실제 핸드·베팅 라운드, 상대 2명, AI 공격성 3등급 | 상대가 매번 무작위. 기억할 사람이 없다. 블라인드 5천/1만·바이인 5만~50만 고정 |
+| 홀덤 (`HoldemClub`·`TexasHoldem`) | 핸드·베팅, AI 2명·공격성 3등급 | 상대가 매번 무작위. 기억할 사람이 없다. 블라인드 5천/1만·바이인 5만~50만 고정 |
 | 정선 (`JeongseonCasino`: 바카라·블랙잭·슬롯) | 세 게임, 마틴게일 같은 전략 팁 | 실력이 결과를 바꾸는 게임이 없다. VIP·큰 판 없음 |
 
 - **정정:** 앞서 "세션이 짧다(홀덤 3핸드·슬롯 5회)"고 쓴 것은 정책 런 도구가 정한 횟수였다. 실제 플레이어는 원하는 만큼 칠 수 있다. 돈이 안 움직이는 진짜 이유는 판돈 상한이다.
