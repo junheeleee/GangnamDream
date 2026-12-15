@@ -28,6 +28,8 @@
 
 [x] [과천 판독·쌍승·단골석·문자·후일담](../BALANCE.md#finish840). 경마 10가지 방식과 미방문 대조 각 240주. 5언어 가상 패드와 1280×800·960×600 화면 확인. 다음은 스팀덱 실기에서 주행과 해설 판독 확인.
 
+[~] 착수 — 홀덤 심리전·재회·결산 10경로. 만지는 파일: scenes/HoldemClub, systems/{HoldemRegulars,TexasHoldem,GambleSettlement}, content/{events*/holdem_events,meta/{holdem_regulars_ledger,gamble_branch_ledger,full_game_localization,release_content_inventory}}, locale/casino_visit, tools/{MonthlyMarketRun,MarketPadCheck,HoldemRegularsCheck,FullStoryPolicyRun,GambleBranchBeatsCheck,ScreenshotQA,SmokeRace}, docs/{BALANCE,INPUT_MATRIX,WORK_LOG,CONTENT_RATING_INVENTORY}, 큐·사양·CLAUDE.
+
 ## 2026-11-27 실측
 
 | 활동 | 있는 깊이 | 빠진 것 |
