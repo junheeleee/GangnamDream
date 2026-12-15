@@ -6,13 +6,13 @@
 설계 Claude, 구현·연출·번역 Codex. 수치는 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
 
 [x] 경마·정선 6종·홀덤 5언어. 경주·홀덤 각 96회·입력 60건. G5 Deck 가독성과 진동 확인.
-[x] 정산·저장·판정. [실측과 현실 차이](../BALANCE.md#settlement840). G5 체감은 별도.
+[x] 정산·저장·판정. [실측과 현실 차이](../BALANCE.md#settlement840).
 
 [x] [정선 예산·회복·연습 분리](../BALANCE.md#casino-practice). G5 추격 체감.
-[x] [정선 스페이드 핀](../BALANCE.md#casino-practice). 실버·골드 경계, 5언어 착용·복원, 연차·옷 24조합 통과. G5 체감은 별도.
+[x] [정선 스페이드 핀](../BALANCE.md#casino-practice). 실버·골드 5언어·24조합.
 
 [x] [경마 추격·정선 자동 입력](../BALANCE.md#race-chase). 1천 시드·5언어.
-[~] 착수 — 만지는 파일: 이 문서, docs/{queue_archive/ORDER-840-MIXED-20261215.md,CODEX_QUEUE.md,WORK_LOG.md}, CLAUDE.md, tools/{MarketPadCheck,MonthlyMarketRun}.{gd,tscn}. 월말 직접 방문 대조·패드.
+[~] 착수 — 만지는 파일: 이 문서, docs/{queue_archive/ORDER-840-MIXED-20261215.md,CODEX_QUEUE.md,WORK_LOG.md}, CLAUDE.md, tools/{MarketPadCheck,MonthlyMarketRun}.{gd,tscn}. autoloads/ControllerHints.gd, scenes/{TutorialOverlay,TradingFloor,ScalpingGame}.gd, docs/CONTROLLER_UX_STRATEGY.md.
 
 ## 2026-11-27 실측
 
