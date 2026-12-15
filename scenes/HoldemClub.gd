@@ -932,16 +932,16 @@ func _reacts(rid: String, look: String) -> bool:
 
 func _add_lineup(parent: VBoxContainer) -> void:
 	var pair := HBoxContainer.new()
-	pair.add_theme_constant_override("separation", 16)
+	UIStyle.override_constant(pair, "separation", 16)
 	parent.add_child(pair)
 	for i in _seated.size():
 		var rid := str(_seated[i])
 		var card := PanelContainer.new()
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		card.add_theme_stylebox_override("panel", _holdem_panel_style("#171c22", "#433b32", 0.95, 1, 4))
+		UIStyle.override_stylebox(card, "panel", _holdem_panel_style("#171c22", "#433b32", 0.95, 1, 4))
 		pair.add_child(card)
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 14)
+		UIStyle.override_constant(row, "separation", 14)
 		card.add_child(row)
 		_add_face(row, i, false, true)
 		var copy := VBoxContainer.new()

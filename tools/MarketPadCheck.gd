@@ -97,6 +97,17 @@ func wobble(id: JoyAxis) -> void:
 		await axis(id, value)
 
 
+# Real pads can deliver shoulders and a face button in the same frame.
+func chord(buttons: Array) -> void:
+	for down: bool in [true, false]:
+		for code: int in buttons:
+			var event := InputEventJoypadButton.new()
+			event.button_index = code
+			event.pressed = down
+			Input.parse_input_event(event)
+		await frames(2)
+
+
 func key() -> String:
 	var focus := get_viewport().gui_get_focus_owner()
 	return str(focus.get_meta("trading_focus_key", focus.name)) if focus else "-"
@@ -527,6 +538,9 @@ func trading() -> void:
 	await capture("order")
 	await press(OK_PAD)
 	expect(surface._review.visible and surface._confirm.has_focus(), "review focus")
+	await chord([JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER])
+	await wobble(JOY_AXIS_TRIGGER_RIGHT)
+	expect(surface._review.visible and surface.filled_orders() == 0 and GameState.money == initial, "shoulders committed an order")
 	for d in [UP, DOWN, LEFT, RIGHT, JOY_BUTTON_LEFT_SHOULDER]:
 		await press(d)
 		expect(surface._review.is_ancestor_of(get_viewport().gui_get_focus_owner()), "review escaped")
@@ -671,6 +685,8 @@ func table_focus(id: String) -> void:
 	for d in [direction, DOWN, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_RIGHT_SHOULDER]:
 		await press(d)
 		expect(snapshot(id) == single and guide.is_ancestor_of(get_viewport().gui_get_focus_owner()), id + " help leak " + str(d))
+	await chord([JOY_BUTTON_X, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_LEFT_SHOULDER])
+	expect(snapshot(id) == single and _active_main_tutorial_overlay(surface) == guide, id + " chord escaped help")
 	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.92)
 	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)
 	await axis(stick, 0.88)
@@ -711,7 +727,7 @@ func table_focus(id: String) -> void:
 			await capture("selector")
 			await press(OK_PAD)
 			expect(surface._total_bet() == chip * 3 and not surface._choosing_chip, "chip chooser")
-			for value in [0.82, 0.95, 0.9, 0.0]:
+			for value in [0.57, 0.44, 0.59, 0.82, 0.95, 0.9, 0.0]:
 				await axis(JOY_AXIS_TRIGGER_RIGHT, value)
 			expect(GameState.money == single[0] - chip * 3, "one trigger, one deal")
 			await frames(220)

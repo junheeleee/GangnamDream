@@ -158,7 +158,7 @@ static func publish_desk(context: Dictionary, prices: Dictionary, publications: 
 			if filings.has(id) or int(prev.get("until", 0)) == 1:
 				# A profitable quarter can disappoint if traders expected even more.
 				row.consensus = expected
-				var gap := rng.randi_range(-10, 10) + 2 * int(prev.get("pulse", 0))
+				var gap: int = rng.randi_range(-10, 10) + 2 * int(prev.get("pulse", 0))
 				if filings.has(id):
 					row.actual = -37 if filings[id] == "news_010" else expected + 10
 				else:

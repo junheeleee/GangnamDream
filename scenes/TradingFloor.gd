@@ -1051,7 +1051,7 @@ func _refresh_headlines() -> void:
 	if not brief.is_empty() and FULL_STORY_FLOW.is_full_run():
 		var note := _button(_desk_summary(brief), "desk_note", _open_issue.bind(brief))
 		note.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		note.add_theme_color_override("font_color", Readout.Brand.GOLD)
+		UIStyle.override_color(note, "font_color", Readout.Brand.GOLD)
 		_news_box.add_child(note)
 	for row: Dictionary in articles:
 		var related := NewsManager.is_related(row, _selected)
