@@ -2,7 +2,7 @@
 
 ## 2026-12-15
 
-- 840 [분석실 검증](queue_active/ORDER-840.md) · [빗길](BALANCE.md#wet840).
+- 840 [분석실·패드](queue_active/ORDER-840.md) · [단서](BALANCE.md#box840).
 
 - 840 [8종 추격·최고 자산 30회](queue_archive/ORDER-840-EIGHT.md) · [VIP 48회](queue_archive/ORDER-840-RETURNS.md) · [월말 24회](queue_archive/ORDER-840-MIXED-20261215.md) · [추격](BALANCE.md#race-chase) · [핀](BALANCE.md#casino-practice) · [정산](BALANCE.md#settlement840).
 

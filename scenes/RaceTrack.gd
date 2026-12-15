@@ -445,6 +445,8 @@ func _study_pair() -> Array:
 		if gate != first and gate not in _picks:
 			second = gate
 			break
+	if _seat == "private":
+		second = HW.Study.challenger(horses, first, second)
 	return [first, second]
 
 
@@ -515,6 +517,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		Phase.BETTING:
 			if _seat == "private" and ((event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_RIGHT_STICK) \
 					or (event is InputEventKey and event.pressed and (event.keycode == KEY_N or event.physical_keycode == KEY_N))):
+				_pad_navigation_active = true
 				_open_study()
 				get_viewport().set_input_as_handled()
 				return

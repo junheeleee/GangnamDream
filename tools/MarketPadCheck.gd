@@ -130,6 +130,87 @@ func close_surface() -> void:
 	await frames(5)
 
 
+# Walk every enabled action with user input, including an empty archive.
+# The rear table uses a semantic cursor; the room owns the sole GUI focus.
+func _walk_replay(box: Control) -> void:
+	var viewport := get_viewport()
+	var entry: Button = box._rows[0][1]
+	expect(viewport.gui_get_focus_owner() == entry and box._hint.text.contains(box.word("next_horse")), "archive entry focus/hint")
+	expect(not surface.is_processing_input() and not surface.is_processing_unhandled_input(), "table input still active")
+	for row in box._rows:
+		var seen := []
+		var start := viewport.gui_get_focus_owner()
+		for step in row.size():
+			var button := viewport.gui_get_focus_owner()
+			expect(button in row and button not in seen and not button.disabled, "unreachable or repeated study control")
+			if not is_instance_valid(button):
+				return
+			seen.append(button)
+			var ring := button.get_theme_stylebox("focus") as StyleBoxFlat
+			expect(ring != null and ring.border_width_top >= 3, "archive focus too thin")
+			await press(RIGHT)
+		expect(viewport.gui_get_focus_owner() == start, "study row failed to wrap")
+		await press(DOWN)
+	# The bottom actions are wider than the arrows. Return by reversing
+	# to the nearest column, then use actual pad movements to get home.
+	for step in 4:
+		if viewport.gui_get_focus_owner() == entry:
+			break
+		await press(RIGHT)
+	expect(viewport.gui_get_focus_owner() == entry, "study lost focus after full loop")
+
+
+func _empty_replay() -> void:
+	var saved: Dictionary = surface._race
+	surface._race = saved.duplicate(true)
+	for h in surface._race.horses:
+		h.history = []
+	# Enter while the stick still points at the analysis tool.
+	await press(JOY_BUTTON_X)
+	await axis(JOY_AXIS_LEFT_Y, 0.83)
+	expect(surface._race_tools == 3, "analysis shortcut unreachable")
+	await press(OK_PAD)
+	var box := surface.get_node_or_null("RaceLounge")
+	expect(is_instance_valid(box), "archive missing on debut")
+	if not is_instance_valid(box):
+		surface._race = saved
+		await axis(JOY_AXIS_LEFT_Y, 0.0)
+		return
+	await axis(JOY_AXIS_LEFT_Y, 0.89)
+	await frames(32)
+	expect(get_viewport().gui_get_focus_owner() == box._rows[0][1], "held stick leaked into study")
+	await axis(JOY_AXIS_LEFT_Y, 0.0)
+	expect(box._duration == 0 and box._actions[2].disabled, "fabricated first replay")
+	await press(DOWN)
+	expect(get_viewport().gui_get_focus_owner() == box._actions[4], "empty replay trapped down")
+	await press(UP)
+	expect(get_viewport().gui_get_focus_owner() in box._rows[0], "empty replay trapped up")
+	await axis(JOY_AXIS_LEFT_Y, 0.80)
+	await press(OK_PAD)
+	await axis(JOY_AXIS_LEFT_Y, 0.88)
+	await frames(32)
+	expect(not surface.has_node("RaceLounge") and surface._race_tools == 3, "held exit changed tool")
+	await axis(JOY_AXIS_LEFT_Y, 0.0)
+	# Only the right runner has history. Down from the left goes to
+	# playback, not the other runner. The right archive remains reachable.
+	surface._race.horses[1].history = saved.horses[1].history
+	await press(OK_PAD)
+	box = surface.get_node_or_null("RaceLounge")
+	expect(is_instance_valid(box), "missing mixed history")
+	if is_instance_valid(box):
+		await press(DOWN)
+		expect(get_viewport().gui_get_focus_owner() in box._actions, "crossed to other runner's history")
+		await press(DOWN)
+		await press(RIGHT)
+		await press(DOWN)
+		expect(get_viewport().gui_get_focus_owner() in box._cols[1].arrows, "missed playable side")
+		await press(BACK)
+	surface._race = saved
+	await press(BACK)
+	expect(surface._race_tools == -1 and surface.is_processing_input(), "failed to leave analysis tool")
+
+
+
 func _study_controls() -> void:
 	var snapshot := [surface._race.duplicate(true), surface._world.duplicate(true), surface._rng.state,
 		surface._picks.duplicate(), surface._pad_stake_idx, surface._tip.duplicate(true),
@@ -148,12 +229,18 @@ func _study_controls() -> void:
 			and box._hint.text.contains("[%s]" % ControllerHints.north()), "wrong archive button hints")
 	ControllerHints.clear_qa_override()
 	await capture("private_archive")
+	await _walk_replay(box)
 	await press(JOY_BUTTON_X)
 	var mark: float = box._at
 	await frames(4)
 	expect(not box._playing and box._at == mark, "archive pause")
 	await press(JOY_BUTTON_Y)
 	expect(box._at < mark and box._playing, "bend shortcut")
+	expect(box._cols[0].heading.text == box.word("scout"), "bend shown before replay")
+	box._process(5.0)
+	expect(box._cols[0].heading.text != box.word("scout"), "observed line was not explained")
+	await press(JOY_BUTTON_Y)
+	expect(box._cols[0].heading.text == box.word("scout"), "rewind retained a stale line")
 	await press(OK_PAD)
 	expect(box._cols[0].gate == 2 and box._cols[1].gate == 1, "duplicate runner in review")
 	var at: int = box._cols[0].index
@@ -170,11 +257,14 @@ func _study_controls() -> void:
 	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)
 	await press(BACK)
 	expect(not surface.has_node("RaceLounge") and surface.is_processing_unhandled_input(), "archive stole table")
+	expect(surface._race_tools == -1 and get_viewport().gui_get_focus_owner() == null, "R3 left a stale cursor")
 	for button in [JOY_BUTTON_X, DOWN, OK_PAD]:
 		await press(button)
 	expect(surface.has_node("RaceLounge"), "archive not available in tools")
 	await press(BACK)
+	expect(surface._race_tools == 3 and surface._study_button.is_visible_in_tree(), "tool cursor not restored")
 	await press(BACK)
+	await _empty_replay()
 	expect(surface._race_tools == -1 and snapshot == [surface._race, surface._world, surface._rng.state,
 		surface._picks, surface._pad_stake_idx, surface._tip, GameState.money,
 		GameState.addiction_tendency, surface._current_odds()], "review changed table, price, selection or funds")

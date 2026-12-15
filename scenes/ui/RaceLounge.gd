@@ -24,6 +24,7 @@ var _at := 0.0
 var _duration := 0.0
 var _playing := false
 var _slow := false
+var _from_bend := true
 var _actions: Array[Button] = []
 var _hint: Label
 var _muted_motion: bool
@@ -42,7 +43,7 @@ func open_on(host: Control, first: int, second: int) -> void:
 	host.set_process_unhandled_input(false)
 	host.add_child(self)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	color = Color(INK, 0.88)
+	color = INK
 	z_index = 200
 	_muted_motion = SaveManager.get_setting("reduce_motion", SaveManager.get_setting("reduced_motion", false))
 	_oval.reduce_motion = _muted_motion
@@ -107,7 +108,15 @@ func _button(bounds: Rect2, value: String, action: Callable, row: int) -> Button
 	var btn := Button.new()
 	var fill: Color = _host._lounge_ink()
 	_host._style(btn, fill.lerp(PAPER, 0.10 if row < 2 else 0.15).to_html(false), INK.lerp(GOLD, 0.36).to_html(false))
+	var ring := btn.get_theme_stylebox("focus").duplicate() as StyleBoxFlat
+	ring.set_border_width_all(3)
+	ring.bg_color = INK.lerp(GOLD, 0.32)
+	ring.border_color = GOLD
+	UIStyle.override_stylebox(btn, "focus", ring)
+	# A stationary mouse must not look like a second pad cursor.
+	UIStyle.override_stylebox(btn, "hover", btn.get_theme_stylebox("normal"))
 	btn.focus_mode = FOCUS_ALL
+	btn.focus_entered.connect(_captions)
 	btn.pressed.connect(action)
 	btn.mouse_entered.connect(func():
 		if not btn.disabled and not ControllerHints.is_pad_active():
@@ -126,7 +135,8 @@ func _build_column(side: int, gate: int) -> void:
 	var col := {"gate": gate, "index": 0, "skip": 0.0}
 	_cols.append(col)
 	col.accent = _block(Rect2(x, 72, WIDTH, 3), PAPER)
-	col.nameplate = _text(Rect2(x+70, 82, WIDTH-140, 44), "", 23, PAPER, true, HORIZONTAL_ALIGNMENT_CENTER)
+	col.nameplate = _text(Rect2(x+70, 75, WIDTH-140, 34), "", 22, PAPER, true, HORIZONTAL_ALIGNMENT_CENTER)
+	col.market = _text(Rect2(x+70, 107, WIDTH-140, 28), "", 17, PAPER, true, HORIZONTAL_ALIGNMENT_CENTER)
 	col.screen = _block(Rect2(x, 136, WIDTH, REEL_H), INK)
 	col.screen.clip_contents = true
 	col.screen.draw.connect(_project.bind(side))
@@ -135,13 +145,13 @@ func _build_column(side: int, gate: int) -> void:
 	for direction in [-1, 1]:
 		var left := x + (10 if direction < 0 else WIDTH - 62)
 		var arrow := "◀" if direction < 0 else "▶"
-		_button(Rect2(left, 82, 52, 44), arrow, _move_horse.bind(side, direction), 0)
+		_button(Rect2(left, 82, 52, 48), arrow, _move_horse.bind(side, direction), 0)
 		col.arrows.append(_button(Rect2(left, 334, 52, 44), arrow, _move_race.bind(side, direction), 1))
 	_block(Rect2(x+18, 388, WIDTH-36, 1), Read.LINE)
 	col.form = _text(Rect2(x+18, 396, WIDTH-36, 33), "", 19, PAPER, true)
 	col.rider = _text(Rect2(x+18, 431, WIDTH-36, 34), "", 18, Read.COOL)
 	_block(Rect2(x+18, 480, WIDTH-36, 107), INK.lerp(GOLD, 0.14))
-	_text(Rect2(x+32, 487, WIDTH-64, 30), word("scout"), 17, GOLD, true)
+	col.heading = _text(Rect2(x+32, 487, WIDTH-64, 30), word("scout"), 17, GOLD, true)
 	col.note = _text(Rect2(x+32, 519, WIDTH-64, 62), "", 19, PAPER)
 	col.note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.note.vertical_alignment = VERTICAL_ALIGNMENT_TOP
@@ -156,7 +166,11 @@ func _select(side: int, gate: int) -> void:
 	var silk: Color = _host._silk(gate)
 	col.accent.color = silk
 	UIStyle.override_color(col.nameplate, "font_color", silk)
-	col.nameplate.text = "%s  %s    ×%.1f" % [_host._bib(gate), _host._horse_name(h), float(h.odds)]
+	col.nameplate.text = "%s  %s" % [word("current") % (gate + 1), _host._horse_name(h)]
+	var band := str(h.get("price_band", ""))
+	col.market.text = word("win_price") % float(h.odds)
+	if not band.is_empty():
+		col.market.text += "    ·    " + word(band)
 	var finishes := Study.finishes(h.history, surface)
 	col.form.text = "%s   ·   %s" % [word("form") % HW.track_name(surface),
 		word("none") if finishes.is_empty() else "   ".join(finishes)]
@@ -207,7 +221,10 @@ func _move_race(side: int, direction: int) -> void:
 func _cue(bend: bool, play := true) -> void:
 	_duration = 0.0
 	_at = 0.0
+	_from_bend = bend
 	for col in _cols:
+		col.heading.text = word("scout")
+		col.bend_seen = false
 		if col.film.is_empty():
 			continue
 		col.skip = Study.seek(col.film, col.row.dist, RAIL_START) if bend else 0.0
@@ -221,7 +238,8 @@ func _toggle() -> void:
 	if _duration <= 0:
 		return
 	if _at >= _duration:
-		_at = 0.0
+		_cue(_from_bend)
+		return
 	_playing = not _playing
 	_captions()
 
@@ -237,10 +255,28 @@ func _captions() -> void:
 	_actions[2].text = "[%s]  %s" % [ControllerHints.west(), word("pause" if _playing else "play")]
 	_actions[3].text = "%s   ×%s" % [word("speed"), "0.5" if _slow else "1"]
 	_actions[4].text = "[%s]  %s" % [ControllerHints.east(), word("back")]
-	if _duration > 0:
-		_hint.text = word("hint") % [ControllerHints.confirm_keys(), ControllerHints.north()]
+	var focus := get_viewport().gui_get_focus_owner()
+	var arrow: int = _rows[0].find(focus)
+	var key := "select"
+	if arrow >= 0:
+		key = "prev_horse" if arrow % 2 == 0 else "next_horse"
 	else:
-		_hint.text = word("empty_hint") % ControllerHints.confirm_keys()
+		arrow = _rows[1].find(focus)
+		if arrow >= 0:
+			var col := _cols[arrow / 2]
+			var last: int = _host._race.horses[col.gate].history.size() - 1
+			if arrow % 2 == 0:
+				key = "oldest" if col.index == 0 else "prev_run"
+			else:
+				key = "newest" if col.index == last else "next_run"
+		elif focus == _actions[4]:
+			key = "back"
+	var args := [ControllerHints.confirm_keys(), word(key)]
+	if _duration > 0:
+		args.append(ControllerHints.north())
+		_hint.text = word("hint") % args
+	else:
+		_hint.text = word("empty_hint") % args
 
 
 func _process(delta: float) -> void:
@@ -249,6 +285,11 @@ func _process(delta: float) -> void:
 	_at = minf(_duration, _at + delta * (0.5 if _slow else 1.0))
 	for col in _cols:
 		if not col.film.is_empty():
+			if not col.bend_seen:
+				var remaining := float(col.row.dist) * (1.0 - HR.progress(col.film, _at + col.skip))
+				if remaining <= 600.0:
+					col.heading.text = word(Study.bend_note(col.film, _host._race.track_i, remaining))
+					col.bend_seen = true
 			col.screen.queue_redraw()
 	if _at >= _duration:
 		_playing = false
@@ -259,7 +300,7 @@ func _leave() -> void:
 	if not visible:
 		return
 	hide()
-	ControllerHints.suspend_table_stick(self)
+	ControllerHints.suspend_table_stick(_host)
 	_host.set_process_input(_host_input)
 	_host.set_process_unhandled_input(_host_unhandled)
 	queue_free()
@@ -284,7 +325,12 @@ func _navigate(dx: int, dy: int) -> void:
 		else:
 			var x := focus.get_rect().get_center().x
 			for step in range(1, 4):
-				var target: Array = _rows[posmod(row + dy * step, 3)]
+				var target_row := posmod(row + dy * step, _rows.size())
+				var target: Array = _rows[target_row]
+				# Moving vertically within one panel should never jump
+				# across to a different horse to find an enabled replay.
+				if row == 0 and target_row == 1 and target[at].disabled:
+					continue
 				var nearest: Button
 				for candidate: Button in target:
 					if candidate.disabled:
@@ -301,7 +347,9 @@ func _input(event: InputEvent) -> void:
 	if not visible or event is InputEventMouse:
 		return
 	if event is InputEventJoypadMotion:
-		ControllerHints.route_table_stick(event, self)
+		# Reuse the host's neutral latch across open and close. Otherwise a
+		# held stick repeats as a new press as soon as the owner changes.
+		ControllerHints.route_table_stick(event, _host)
 		return
 	if not event.is_pressed() or event.is_echo():
 		return

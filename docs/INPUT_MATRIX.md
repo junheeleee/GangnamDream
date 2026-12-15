@@ -46,9 +46,11 @@ In baccarat, RT/R2/ZR deals the displayed total once when chips are on the table
 
 ### Private race analysis
 
-In the private stand before buying a ticket, press R3 or N, click Race analysis, or use West, Down and South. The two panels open on your first two picks. With fewer picks, the second panel shows the best course fit outside your ticket. Each panel starts with the latest replay on today's surface if available. The upper arrows change runners and the lower arrows browse up to six starts, newest first. The number beside the name is today's gate. The saddle in each replay carries the gate from that run.
+In the private stand before buying a ticket, press R3 or N, click Race analysis, or use West, Down and South. The two panels open on your first two picks. With fewer picks, the second panel first looks for a runner whose win odds have shortened sharply since opening. If several qualify, the shortest current quote comes first. If none qualifies, the best remaining course fit appears. Each panel starts with the latest replay on today's surface if available. The upper arrows change runners and the lower arrows browse up to six starts, newest first. The number beside the name is today's gate. The saddle in each replay carries the gate from that run.
 
-Use the D-pad, stick or arrow keys to move and South, Enter or Space to select. West or X on the keyboard pauses or resumes. North or Y on the keyboard starts both replays with 850 m left. The bottom row also offers playback from the start and half speed. Reduced motion opens the comparison paused. East or Escape returns to the same ticket. Reviewing a run has no charge and does not change the tip, price, selections, current race or payout.
+Focus starts on Next horse in the left panel. A gold outline marks one button at a time. The footer describes the focused arrow, including a wrap from newest to oldest. Up and Down skip unavailable rows. With no replays, Down leads straight to Race card. Release a held stick before moving in the new view. The scout explains how the recorded turn fits today's going once the replay reaches 600 m to go.
+
+Use the D-pad, stick or arrow keys to move and South, Enter or Space to select. West or X on the keyboard pauses or resumes. North or Y on the keyboard starts both replays with 850 m left. The bottom row also offers playback from the start and half speed. Reduced motion opens the comparison paused. East or Escape returns to the same ticket. A shortcut preserves the previous cursor. Entering through the tool row returns to Race analysis. Reviewing a run has no charge and does not change the tip, price, selections, current race or payout.
 
 ## Release Position
 

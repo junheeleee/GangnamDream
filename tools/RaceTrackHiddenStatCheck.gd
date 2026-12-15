@@ -21,6 +21,9 @@ func _ready() -> void:
 	_check_tickets()
 	_check_conditions()
 	_check_archive()
+	_check_lounge()
+	if int(OS.get_environment("PRIVATE_SERIES")) > 0:
+		_private_series(int(OS.get_environment("PRIVATE_SERIES")))
 	_check_pace()
 	if int(OS.get_environment("EQUITY_SERIES")) > 0:
 		_equity_series()
@@ -191,11 +194,15 @@ func _check_archive() -> void:
 		var clone := card.duplicate(true)
 		clone.erase("scout_note")
 		clone.erase("scout_gate")
+		for runner in clone.horses:
+			runner.erase("price_band")
 		var other := RandomNumberGenerator.new()
 		other.state = rng.state
 		var ghost := TRACK.HR.simulate(clone, other)
 		var finish := TRACK.HR.simulate(card, rng)
-		_expect(finish == ghost and rng.state == other.state, "staff note affected racing")
+		for gate in card.horses.size():
+			clone.horses[gate].price_band = card.horses[gate].price_band
+		_expect(finish == ghost and rng.state == other.state, "lounge info affected racing")
 		TRACK.HW.record(world, card, finish, 145 + race)
 		restored = JSON.parse_string(JSON.stringify(world))
 		for i in card.horses.size():
@@ -537,3 +544,98 @@ func _equity_series() -> void:
 	print("WET_BEND all/favorite/observed, different/favorite/observed ", difficult)
 	for key in disputes:
 		print("DISAGREE ", key, " races/base/observed ", disputes[key])
+
+
+# Two rounded quotes, the past replay and today's going are enough.
+# No live flag, tip verdict, private racing draw or projected finish here.
+func _check_lounge() -> void:
+	const Study := TRACK.HW.Study
+	_expect(Study.price_band(4.0, 3.4) == "shortened" and Study.price_band(4.0, 3.5) == "steady", "short quote boundary")
+	_expect(Study.price_band(4.0, 4.6) == "drifted" and Study.price_band(4.0, 4.5) == "steady", "long quote boundary")
+	_expect(Study.price_band(0, 3) == "" and Study.bend_note({}, 2, 0) == "scout", "fabricated debut clue")
+	var sample := [{"odds": 2.0, "price_band": "shortened"}, {"odds": 4.2, "price_band": "shortened"},
+		{"odds": 3.6, "price_band": "shortened"}, {"odds": 2.2}]
+	_expect(Study.challenger(sample, 0, 3) == 2, "failed to exclude selected runner or order support")
+	_expect(Study.challenger([sample[0], sample[3]], 0, 1) == 1, "missing course fallback")
+	for inside in [true, false]:
+		var film := {"rail": inside, "arc_m": 350.0}
+		var line := "rail" if inside else "wide"
+		for surface in 3:
+			_expect(Study.bend_note(film, surface, 601) == "scout", "bend line revealed before passage")
+			_expect(Study.bend_note(film, surface, 600) == ["dry_", "level_", "wet_"][surface] + line,
+				"bend note missed the current going")
+	print("RACE_LOUNGE_OK bands=3 sides=2 surfaces=3")
+
+
+# Optional paired experiment. Use a common memory from the horse the
+# observer followed, even if a second look would have changed the ticket.
+func _private_series(count: int) -> void:
+	const Study := TRACK.HW.Study
+	const Policy := preload("res://tools/MonthlyMarketRun.gd")
+	var rng := RandomNumberGenerator.new()
+	var seed_start := int(OS.get_environment("STUDY_SEED"))
+	var skill := int(OS.get_environment("STUDY_SKILL"))
+	var track := TRACK.new()
+	var results := {}
+	for seed_id in count:
+		var world := {}
+		var memory := {}
+		var profit := {}
+		rng.seed = seed_start + seed_id
+		for n in 159:
+			var week := 29 + (n / 3) * 4
+			var card := TRACK.HW.make_card(world, rng, skill, week)
+			var horses: Array = card.horses
+			var watched := Policy.study_pick(card, memory, "price_one", 0)
+			var picks := {}
+			if week >= 145:
+				track._race = card
+				track._picks = [watched]
+				track._seat = "high_stakes"
+				var course: int = track._study_pair()[1]
+				track._seat = "private"
+				var rival: int = track._study_pair()[1]
+				var favorite := Policy.study_pick(card, {}, "favorite", 0)
+				var supported := Study.challenger(horses, -1, favorite)
+				var old := []
+				var revised := []
+				for gate in horses.size():
+					var horse: Dictionary = horses[gate]
+					var line := float(memory.get(horse.name, 0))
+					if not horse.history.is_empty():
+						var film := Study.film_for(horse.history[Study.comparable(horse.history, card.track_i)])
+						if not film.is_empty():
+							line = signf(TRACK.HR.bend_line(film, 600.0))
+					var factor := 1.0
+					if gate == card.scout_gate:
+						factor = {"loose": 1.04, "stiff": 0.96, "even": 1.0}[card.scout_note]
+					var score := (1.0 - 0.21 * (float(card.track_i) - 1.0) * line) * factor / float(horse.odds)
+					old.append(score)
+					revised.append(score * {"shortened": 1.12, "steady": 1.0, "drifted": 0.88}[horse.price_band])
+				picks = {"favorite": favorite, "watch": watched, "band_only": supported,
+					"previous": course if old[course] > old[watched] else watched,
+					"pair": rival if revised[rival] > revised[watched] else watched,
+					"all": revised.find(revised.max())}
+			var finish := TRACK.HR.simulate(card, rng)
+			var winner := horses.find(finish.front())
+			for key in picks:
+				if not results.has(key):
+					results[key] = [0, 0, 0, 0, 0, 0, 0]
+				var row: Array = results[key]
+				var picked: int = picks[key]
+				var net := int(TRACK.HR.payout_win(card, picked, 100000, finish)) - 100000
+				profit[key] = profit.get(key, 0) + net
+				row[0] += 1
+				row[1] += int(picked == winner)
+				row[2] += net
+				if picked != picks.previous:
+					row[3] += 1
+					row[4] += int(picks.previous == winner)
+					row[5] += int(picked == winner)
+			memory[horses[watched].name] = signf(TRACK.HR.bend_line(horses[watched], 600.0))
+			TRACK.HW.record(world, card, finish, week)
+		for key in profit:
+			results[key][6] += int(profit[key] > 0)
+	track.free()
+	for key in results:
+		print("PRIVATE_SERIES ", seed_start, " ", key, " n/hit/net/diff/old/new/profitable ", results[key])

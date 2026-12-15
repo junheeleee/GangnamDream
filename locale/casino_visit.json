@@ -1148,11 +1148,11 @@
     "zh-TW": "返回出馬表"
   },
   "study_hint": {
-    "ko": "방향키로 이동     [%s] 선택     [%s] 결승선 850m 전부터 함께 재생",
-    "en": "Arrows to move     [%s] Select     [%s] Sync at 850 m to go",
-    "ja": "方向キーで移動     [%s] 決定     [%s] 残り850mから同時再生",
-    "zh-CN": "方向键移动     [%s] 选择     [%s] 从距终点 850 米处同步播放",
-    "zh-TW": "方向鍵移動     [%s] 選擇     [%s] 從距終點 850 公尺處同步播放"
+    "ko": "방향키로 이동     [%s] %s     [%s] 결승선 850m 전부터 함께 재생",
+    "en": "Arrows to move     [%s] %s     [%s] Sync at 850 m to go",
+    "ja": "方向キーで移動     [%s] %s     [%s] 残り850mから同時再生",
+    "zh-CN": "方向键移动     [%s] %s     [%s] 从距终点 850 米处同步播放",
+    "zh-TW": "方向鍵移動     [%s] %s     [%s] 從距終點 850 公尺處同步播放"
   },
   "study_form": {
     "ko": "%s 주로 착순 (최근순)",
@@ -1267,18 +1267,18 @@
     "zh-TW": "那場比賽過了六成後，牠掉了%d個名次。可能是前半程消耗太大。"
   },
   "study_inside": {
-    "ko": "오늘이랑 주로 상태가 같았어요. 마지막 코너에서 안쪽 난간에 바짝 붙는 게 보이죠?",
-    "en": "Same going as today. See how close this horse ran to the rail on the final bend?",
-    "ja": "今日と同じ馬場です。最後のコーナーで内ラチに寄せていますね。",
-    "zh-CN": "场地和今天一样。看最后一个弯，它贴着内栏跑。",
-    "zh-TW": "場地和今天一樣。看最後一個彎，牠貼著內欄跑。"
+    "ko": "이날도 주로 상태가 같았어요. 마지막 코너에서 난간과의 간격을 보세요.",
+    "en": "Same going as today. Watch the gap to the rail on the last turn.",
+    "ja": "今日と同じ馬場です。最後のコーナーで内ラチとの間隔を見てください。",
+    "zh-CN": "场地和今天一样。注意最后一个弯道上它与内栏的距离。",
+    "zh-TW": "場地和今天一樣。留意最後一個彎道上牠與內欄的距離。"
   },
   "study_wide": {
-    "ko": "오늘과 같은 주로에서 코너를 크게 돌았어요. 직선에 들어선 뒤 보폭을 보세요.",
-    "en": "Same going as today. A wide turn here. Watch the stride down the straight.",
-    "ja": "今日と同じ馬場で外を回りました。直線に入ってからの歩幅を見てください。",
-    "zh-CN": "场地和今天一样。那次它绕了外圈，看看进入直道后的步幅。",
-    "zh-TW": "場地和今天一樣。那次牠繞了外圈，看看進入直道後的步幅。"
+    "ko": "오늘과 같은 주로예요. 코너를 빠져나올 때까지 발자국을 따라가 보세요.",
+    "en": "Same going as today. Follow the trail until the horse exits the bend.",
+    "ja": "今日と同じ馬場です。コーナーを抜けるまで蹄の跡を追ってみてください。",
+    "zh-CN": "场地和今天一样。沿着蹄印看看它是怎么出弯的。",
+    "zh-TW": "場地和今天一樣。沿著蹄印看看牠是怎麼出彎的。"
   },
   "study_answer": {
     "ko": "출발하고 옆 말이 따라붙자 바로 속도를 올렸어요. 처음부터 다시 보세요.",
@@ -1379,10 +1379,150 @@
     "zh-TW": "聽說狀態跟出馬表上寫的差不多。"
   },
   "study_empty_hint": {
-    "ko": "방향키로 이동     [%s] 다른 말 보기",
-    "en": "Move with the arrows     [%s] Change horse",
-    "ja": "方向キーで移動     [%s] 馬を変更",
-    "zh-CN": "方向键移动     [%s] 切换赛马",
-    "zh-TW": "方向鍵移動     [%s] 切換賽馬"
+    "ko": "방향키로 이동     [%s] %s",
+    "en": "Arrows to move     [%s] %s",
+    "ja": "方向キーで移動     [%s] %s",
+    "zh-CN": "方向键移动     [%s] %s",
+    "zh-TW": "方向鍵移動     [%s] %s"
+  },
+  "study_current": {
+    "ko": "오늘 %d번",
+    "en": "Today #%d",
+    "ja": "本日 %d番",
+    "zh-CN": "本场 %d 号",
+    "zh-TW": "本場 %d 號"
+  },
+  "study_win_price": {
+    "ko": "단승 %.1f배",
+    "en": "Win ×%.1f",
+    "ja": "単勝 %.1f倍",
+    "zh-CN": "独赢 %.1f 倍",
+    "zh-TW": "獨贏 %.1f 倍"
+  },
+  "study_shortened": {
+    "ko": "개장 후 큰 폭 하락",
+    "en": "Down sharply since opening",
+    "ja": "発売開始時から大幅低下",
+    "zh-CN": "较开盘大幅下降",
+    "zh-TW": "較開盤大幅下降"
+  },
+  "study_drifted": {
+    "ko": "개장 후 큰 폭 상승",
+    "en": "Up sharply since opening",
+    "ja": "発売開始時から大幅上昇",
+    "zh-CN": "较开盘大幅上升",
+    "zh-TW": "較開盤大幅上升"
+  },
+  "study_steady": {
+    "ko": "개장 후 큰 변동 없음",
+    "en": "Little change since opening",
+    "ja": "発売開始時とほぼ同じ",
+    "zh-CN": "与开盘时相差不大",
+    "zh-TW": "與開盤時相差不大"
+  },
+  "study_wet_rail": {
+    "ko": "오늘도 안쪽에 붙으면 유리해요.",
+    "en": "Hugging the rail again would help on wet ground.",
+    "ja": "今日も内を通れれば、湿った馬場では有利です。",
+    "zh-CN": "今天场地湿滑，再贴内栏跑会占优。",
+    "zh-TW": "今天場地濕滑，再貼內欄跑會占優勢。"
+  },
+  "study_wet_wide": {
+    "ko": "오늘처럼 젖은 날엔 크게 돌면 불리해요.",
+    "en": "A wide turn could cost time on wet ground.",
+    "ja": "今日のような湿った馬場で外を回ると不利です。",
+    "zh-CN": "今天场地湿滑，绕外圈容易吃亏。",
+    "zh-TW": "今天場地濕滑，繞外圈容易吃虧。"
+  },
+  "study_dry_rail": {
+    "ko": "마른 주로에선 안쪽에 붙는 게 불리해요.",
+    "en": "Hugging the rail can cost time on dry ground.",
+    "ja": "乾いた馬場では内に寄ると不利です。",
+    "zh-CN": "今天场地干燥，贴内栏跑容易吃亏。",
+    "zh-TW": "今天場地乾燥，貼內欄跑容易吃虧。"
+  },
+  "study_dry_wide": {
+    "ko": "오늘처럼 마른 날엔 크게 도는 게 유리해요.",
+    "en": "A wide turn suits today's dry ground.",
+    "ja": "今日のような乾いた馬場では外を回ると有利です。",
+    "zh-CN": "今天场地干燥，绕外圈更有利。",
+    "zh-TW": "今天場地乾燥，繞外圈更有利。"
+  },
+  "study_level_rail": {
+    "ko": "안쪽에 붙었네요. 오늘은 안팎 차이가 없어요.",
+    "en": "Tight to the rail. Neither line has an edge today.",
+    "ja": "内を通りましたね。今日は内外の差はありません。",
+    "zh-CN": "那次贴着内栏跑。今天内外道没有差别。",
+    "zh-TW": "那次貼著內欄跑。今天內外道沒有差別。"
+  },
+  "study_level_wide": {
+    "ko": "크게 돌았네요. 오늘은 안팎 차이가 없어요.",
+    "en": "A wide turn. Neither line has an edge today.",
+    "ja": "外を回りましたね。今日は内外の差はありません。",
+    "zh-CN": "那次绕了外圈。今天内外道没有差别。",
+    "zh-TW": "那次繞了外圈。今天內外道沒有差別。"
+  },
+  "study_prev_horse": {
+    "ko": "이전 말",
+    "en": "Previous horse",
+    "ja": "前の馬",
+    "zh-CN": "上一匹马",
+    "zh-TW": "上一匹馬"
+  },
+  "study_next_horse": {
+    "ko": "다음 말",
+    "en": "Next horse",
+    "ja": "次の馬",
+    "zh-CN": "下一匹马",
+    "zh-TW": "下一匹馬"
+  },
+  "study_prev_run": {
+    "ko": "더 최근 기록",
+    "en": "Newer race",
+    "ja": "一つ新しいレース",
+    "zh-CN": "较近的比赛",
+    "zh-TW": "較近的賽事"
+  },
+  "study_next_run": {
+    "ko": "더 오래된 기록",
+    "en": "Older race",
+    "ja": "一つ古いレース",
+    "zh-CN": "更早的比赛",
+    "zh-TW": "更早的賽事"
+  },
+  "study_select": {
+    "ko": "선택",
+    "en": "Select",
+    "ja": "決定",
+    "zh-CN": "选择",
+    "zh-TW": "選擇"
+  },
+  "study_oldest": {
+    "ko": "가장 오래된 경주",
+    "en": "Oldest race",
+    "ja": "最も古いレース",
+    "zh-CN": "最早的比赛",
+    "zh-TW": "最早的賽事"
+  },
+  "study_newest": {
+    "ko": "가장 최근 경주",
+    "en": "Latest race",
+    "ja": "最新のレース",
+    "zh-CN": "最近的比赛",
+    "zh-TW": "最近的賽事"
+  },
+  "study_late_win": {
+    "ko": "중반엔 %d위였는데 끝내 선두까지 따라잡았어요.",
+    "en": "Mid-race position %d. This horse came from behind to win.",
+    "ja": "道中は%d番手。そこから差し切って勝ちました。",
+    "zh-CN": "中段还排在第%d，最后追到了第一。",
+    "zh-TW": "中段還排在第%d，最後一路追到第一。"
+  },
+  "study_lost_lead": {
+    "ko": "중반엔 선두였는데 결승선에선 %d위로 밀렸어요.",
+    "en": "This horse led at the middle split. Final position %d.",
+    "ja": "道中は先頭でしたが、ゴールでは%d着まで下がりました。",
+    "zh-CN": "中段还在领跑，冲线时已经退到了第%d。",
+    "zh-TW": "中段還在領跑，衝線時已經退到了第%d。"
   }
 }

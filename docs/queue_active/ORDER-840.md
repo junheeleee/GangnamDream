@@ -24,7 +24,7 @@
 
 [x] [빗길·접전·주행 비교](../BALANCE.md#wet840). 본편 9회, 14마리 색상·번호표, 프라이빗석 비교 실험. 다음은 스팀덱 실기 관찰과 쌍승 사건 대조.
 
-[~] 착수 — 프라이빗석 비교 단서와 패드 단일 포커스·복귀. 판정과 마권은 보존. 만지는 파일: systems/{HorseWorld,RaceStudy}.gd, scenes/{RaceTrack,ui/RaceLounge}.gd, locale/casino_visit.json, tools/{RaceTrackHiddenStatCheck,MarketPadCheck}.gd, docs/{INPUT_MATRIX,WORK_LOG,CODEX_QUEUE,BALANCE}.md, CLAUDE.md.
+[x] [개장 후 배당·코너](../BALANCE.md#box840). 같은 40,320경주와 새 23,040경주 비교. [패드](../INPUT_MATRIX.md#private-race-analysis) 13개 버튼·기록 부족·스틱 유지·원위치 복귀. 5언어 패드 각 288건·두 해상도, 한영 16:9 두 해상도 추가. 별도 24경주 결제와 151마리 구간·착순 일치. 다음은 실기에서 R3 진입과 600m 해설 확인.
 
 [x] [프라이빗석 분석실](../INPUT_MATRIX.md#private-race-analysis). 최근 6전·기수·마방 제보. 저장 왕복 189건 7,749시점 일치. 5언어 키보드·가상 패드·두 해상도. 다음은 실제 스팀덱에서 과거 마번과 오늘 마번 구분 검수.
 

@@ -270,7 +270,9 @@ static func _close_board(card: Dictionary) -> void:
 		var opening := float(h.public_probability)
 		h.combination_probability = lerpf(combinations[i] / combo_total, opening, 0.09)
 		h.public_probability = lerpf(singles[i] / single_total, opening, 0.14)
+		var opening_quote := float(h.odds)
 		h.odds = HR.quoted_odds((1.0 - HR.TAKE) / float(h.public_probability))
+		h.price_band = Study.price_band(opening_quote, h.odds)
 
 
 static func pace_pressure(distance: int, front: int, wind: bool, wet: bool) -> float:

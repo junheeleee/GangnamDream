@@ -4,6 +4,47 @@ extends RefCounted
 const HR := preload("res://systems/HorseRace.gd")
 
 
+# Compare the two published win quotes in tenths. Only retain the band.
+# A shortening price says nothing certain about the tip or the winner.
+static func price_band(opening: float, current: float) -> String:
+	var start := roundi(opening * 10.0)
+	var now := roundi(current * 10.0)
+	if mini(start, now) <= 0:
+		return ""
+	if now * 100 <= start * 85:
+		return "shortened"
+	if now * 100 >= start * 115:
+		return "drifted"
+	return "steady"
+
+
+# Among the runners drawing fresh interest, compare the shortest quote.
+# Keep the course match if none stands out. Never replace a second pick.
+static func challenger(horses: Array, first: int, fallback: int) -> int:
+	var next := -1
+	for gate in horses.size():
+		if gate == first or horses[gate].get("price_band", "") != "shortened":
+			continue
+		if next < 0 or horses[gate].odds < horses[next].odds:
+			next = gate
+	return next if next >= 0 else fallback
+
+
+# Wait until the projected run reaches the bend. The same archived line
+# can be helpful today and costly next time, or neutral on good going.
+static func bend_note(film: Dictionary, surface: int, remaining: float) -> String:
+	if film.is_empty() or remaining > 600.0 or surface not in [0, 1, 2]:
+		return "scout"
+	var line := HR.bend_line(film, 600.0)
+	if is_zero_approx(line):
+		return "scout"
+	if surface == 1:
+		return "level_rail" if line < 0 else "level_wide"
+	if line < 0:
+		return "wet_rail" if surface == 2 else "dry_rail"
+	return "wet_wide" if surface == 2 else "dry_wide"
+
+
 static func capture(card: Dictionary, h: Dictionary) -> Dictionary:
 	if not h.has("splits"):
 		return {}
@@ -107,6 +148,10 @@ static func partnership(h: Dictionary, testing: bool) -> String:
 static func report(h: Dictionary, row: Dictionary, film: Dictionary, surface: int, front: int) -> Array:
 	if not film.is_empty():
 		var gain := int(film.mid) - int(row.pos)
+		if gain >= 2 and int(row.pos) == 1:
+			return ["late_win", int(film.mid)]
+		if gain <= -2 and int(film.mid) == 1:
+			return ["lost_lead", int(row.pos)]
 		if absi(gain) >= 2:
 			return ["rallied" if gain > 0 else "faded", absi(gain)]
 		if int(row.bend) != 0 and going(row) == surface:
