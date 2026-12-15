@@ -24,6 +24,8 @@
 
 [x] [빗길·접전·주행 비교](../BALANCE.md#wet840). 본편 9회, 14마리 색상·번호표, 프라이빗석 비교 실험. 다음은 스팀덱 실기 관찰과 쌍승 사건 대조.
 
+[~] 착수 — 사용자 요청. 프라이빗석 두 말의 과거 주행 재생·주로·기수·비공개 제보 비교, 좌석 및 판정 분리. 만지는 파일: systems/{HorseWorld,RaceStudy}.gd, scenes/{RaceTrack,ui/RaceOval,ui/RaceLounge}.gd, 신규 스크립트 uid, locale/casino_visit.json, tools/{RaceTrackHiddenStatCheck,MarketPadCheck}.gd, tools/audit_scope.json, docs/{INPUT_MATRIX,WORK_LOG,CODEX_QUEUE}.md, CLAUDE.md.
+
 ## 2026-11-27 실측
 
 | 활동 | 있는 깊이 | 빠진 것 |
