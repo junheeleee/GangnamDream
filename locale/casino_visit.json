@@ -446,5 +446,75 @@
     "ja": "確認",
     "zh-CN": "确定",
     "zh-TW": "確認"
+  },
+  "stand": {
+    "ko": "좌석 선택",
+    "en": "Choose a seat",
+    "ja": "席を選ぶ",
+    "zh-CN": "选择座位",
+    "zh-TW": "選擇座位"
+  },
+  "entry": {
+    "ko": "일반석",
+    "en": "Standard",
+    "ja": "一般席",
+    "zh-CN": "普通席",
+    "zh-TW": "普通席"
+  },
+  "high_stakes": {
+    "ko": "고액석",
+    "en": "High stakes",
+    "ja": "高額席",
+    "zh-CN": "高额席",
+    "zh-TW": "高額席"
+  },
+  "private": {
+    "ko": "프라이빗석",
+    "en": "Private",
+    "ja": "個室",
+    "zh-CN": "包厢",
+    "zh-TW": "包廂"
+  },
+  "stand_note": {
+    "ko": "최소 마권값과 한 달 고정비를 빼면 얼마가 남을까?",
+    "en": "Cash left after one minimum ticket and a month’s bills",
+    "ja": "最低額の馬券を1枚買い、ひと月の固定費を引くといくら残る？",
+    "zh-CN": "买一张最低价马票，再扣掉一个月的固定开支，还剩多少？",
+    "zh-TW": "買一張最低價馬票，再扣掉一個月的固定開銷，還剩多少？"
+  },
+  "min_ticket": {
+    "ko": "최소 마권값",
+    "en": "Min. ticket",
+    "ja": "馬券の最低額",
+    "zh-CN": "最低票价",
+    "zh-TW": "最低票價"
+  },
+  "left_ticket": {
+    "ko": "남는 돈",
+    "en": "Cash left",
+    "ja": "残り",
+    "zh-CN": "剩余",
+    "zh-TW": "剩餘"
+  },
+  "ticket_check": {
+    "ko": "이 금액으로 마권을 살까?",
+    "en": "Buy this ticket?",
+    "ja": "この金額で馬券を買う？",
+    "zh-CN": "按这个金额买马票？",
+    "zh-TW": "要用這個金額買馬票嗎？"
+  },
+  "ticket_cost": {
+    "ko": "마권 한 장",
+    "en": "One ticket",
+    "ja": "馬券1枚",
+    "zh-CN": "一张马票",
+    "zh-TW": "一張馬票"
+  },
+  "buy_ticket": {
+    "ko": "마권 구매",
+    "en": "Buy ticket",
+    "ja": "馬券を買う",
+    "zh-CN": "购买马票",
+    "zh-TW": "購買馬票"
   }
 }

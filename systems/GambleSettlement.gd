@@ -152,6 +152,100 @@ static func _tr(ko: String, en: String) -> String:
 	return LocaleManager.ui(ko, en)
 
 
+const WORDS := preload("res://locale/year_five_choices.json")
+const RISK := preload("res://systems/CasinoRisk.gd")
+const ENVELOPE := "gamble_y5_stop_ahead"
+const PAPER := "gamble_y5_empty_hands"
+
+
+# Read the original choice even after the 100-event history window rolls off.
+static func decision(flags: Dictionary, id: String) -> Dictionary:
+	var reads: Dictionary = flags.get(FLOW.STATE_KEY, {}).get("read_receipts", {})
+	for week in reads:
+		for row: Dictionary in reads[week]:
+			if row.get("event_id") == id and int(row.get("choice_index", -1)) >= 0:
+				return {"week": int(week), "pick": int(row.choice_index)}
+	return {}
+
+
+static func ran(flags: Dictionary) -> bool:
+	return decision(flags, "recovery_first_week").get("pick", -1) == 1
+
+
+static func _word(key: String) -> String:
+	return WORDS.data[key][LocaleManager.language]
+
+
+# A positive round count counts even on a push. Opening a table or buying
+# information alone cannot rewrite a promise. Free time follows story choices.
+static func returned_since(flags: Dictionary, week: int) -> bool:
+	if week < 1:
+		return false
+	var weeks: Dictionary = flags.get(FREE_VISITS, {}).get("weeks", {})
+	for key in weeks:
+		if int(key) >= week:
+			for row: Dictionary in weeks[key].values():
+				if int(row.get("rounds", 0)) > 0:
+					return true
+	for row in _receipts(flags):
+		if row is Dictionary and int(row.get("turn", 0)) > week and row.get("activity_id") in GAMBLE_ACTIVITIES \
+				and row.get("status") == "closed" and int(row.get("rounds", 0)) > 0:
+			return true
+	return false
+
+
+static func _promise(flags: Dictionary) -> Dictionary:
+	var door := decision(flags, LAST_TABLE)
+	var bank := decision(flags, ENVELOPE)
+	if int(bank.get("week", 0)) > int(door.get("week", 0)):
+		if bank.pick == 0:
+			return {"key": "saved", "week": bank.week}
+	elif door.get("pick") == 1:
+		return {"key": "bus", "week": door.week}
+	return {}
+
+
+static func support(flags: Dictionary) -> String:
+	if flags.get("told_family_addiction", false):
+		return _word("call_home")
+	if flags.get("sought_help", false):
+		return _word("call_group")
+	return ""
+
+
+static func visit_memory(flags: Dictionary) -> String:
+	if RISK.recovering(flags):
+		return support(flags)
+	if flags.get("relapsed", false):
+		return ""
+	var promise := _promise(flags)
+	if promise.is_empty() or returned_since(flags, promise.week):
+		return ""
+	return _word(promise.key + "_pause")
+
+
+static func opening(flags: Dictionary, id: String) -> String:
+	if id == "recovery_first_week":
+		return support(flags)
+	if id == "recovery_relapse_test":
+		return _word("run_urge" if ran(flags) else "pen_urge")
+	if id not in [ENVELOPE, LAST_TABLE, PAPER]:
+		return ""
+	var lines := PackedStringArray()
+	if flags.get(LEDGER_BURIED_FLAG, false) and id != PAPER:
+		lines.append(_word("paper_back"))
+	elif flags.get(LEDGER_FACED_FLAG, false) and id != PAPER:
+		lines.append(_word("ink_back"))
+	if flags.get(KEPT_GOING_FLAG, false) and id != ENVELOPE:
+		lines.append(_word("left_envelope"))
+	if id != LAST_TABLE and flags.get(LAST_TABLE_LEFT_FLAG, false):
+		var door := decision(flags, LAST_TABLE)
+		lines.append(_word("bus_back" if returned_since(flags, int(door.get("week", 0))) else "door_passed"))
+	if id == PAPER and flags.get(STOPPED_AHEAD_FLAG, false) and returned_since(flags, int(decision(flags, ENVELOPE).get("week", 0))):
+		lines.append(_word("bank_before_loss"))
+	return "\n\n".join(lines)
+
+
 static func _door_memory(flags: Dictionary) -> String:
 	if flags.get("passed_casino_door", false):
 		return preload("res://locale/year_five_choices.json").data.door_passed[LocaleManager.language]
@@ -166,12 +260,25 @@ static func _door_memory(flags: Dictionary) -> String:
 ## run never sat at a table or made none of these choices.
 static func aftermath(flags: Dictionary) -> Array:
 	var lines: Array = []
+	if flags.get("relapsed", false):
+		if flags.get("told_family_addiction", false):
+			lines.append(_word("family_back"))
+		elif flags.get("sought_help", false):
+			lines.append(_word("group_back"))
+	elif flags.get("beat_addiction", false):
+		lines.append(_word("recover_run" if ran(flags) else "recover_pen"))
 	var door := _door_memory(flags)
-	if bool(flags.get(STOPPED_AHEAD_FLAG, false)):
+	var promise := _promise(flags)
+	if not promise.is_empty() and returned_since(flags, promise.week):
+		lines.append(_word(promise.key + "_back"))
+	elif bool(flags.get(STOPPED_AHEAD_FLAG, false)):
 		lines.append(_tr("그해 겨울에 넣은 봉투는 아직 은행에 있다. 꺼내러 간 적은 없다.",
 			"The envelope I deposited that winter is still at the bank. I've never gone back for it."))
 	elif not door.is_empty():
-		lines.append(door)
+		if flags.get(LAST_TABLE_LEFT_FLAG, false) and returned_since(flags, int(decision(flags, LAST_TABLE).get("week", 0))):
+			lines.append(_word("bus_back"))
+		else:
+			lines.append(door)
 	elif bool(flags.get(LAST_TABLE_LEFT_FLAG, false)):
 		lines.append(_tr("마지막이라고 정한 밤, 칩을 바꾸고 일어섰다. 그 뒤로 그 계단을 다시 내려간 적은 없다.",
 			"On the night I called the last, I cashed out and stood up. I haven't gone down those stairs since."))

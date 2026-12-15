@@ -122,6 +122,67 @@ func actions(key: String, yes: Callable, no := "leave", safe := true) -> void:
 	controls[0 if safe else -1].grab_focus()
 
 
+# Each row is one actual choice. A switch never buys a ticket.
+func race_seats(host: Control, seats: Dictionary, current: String, choose: Callable, cancel: Callable) -> void:
+	show_on(host, "stand", cancel)
+	var cash := int(GameState.money)
+	var bills := roundi(GameState.get_monthly_required_cash())
+	amount("cash", cash)
+	amount("bills", bills, Readout.MUTED)
+	note("stand_note")
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 16)
+	grid.add_theme_constant_override("v_separation", 8)
+	body.add_child(grid)
+	grid.add_child(Control.new())
+	for key in ["min_ticket", "left_ticket"]:
+		_seat_value(grid, line(key), Readout.MUTED)
+	for id: String in seats:
+		var floor_price := int(seats[id][0])
+		var row := UIStyle.make_button(("✓  " if current == id else "") + line(id), UIStyle.C_BG_PANEL_ALT, 19)
+		row.custom_minimum_size = Vector2(182, 48)
+		row.pressed.connect(_close.bind(choose.bind(id)))
+		grid.add_child(row)
+		controls.append(row)
+		_seat_value(grid, Readout.won(floor_price), GOLD)
+		var left := cash - bills - floor_price
+		_seat_value(grid, Readout.won(left), Readout.cash_color(left))
+	var leave := UIStyle.make_button(line("leave"), UIStyle.C_BG_PANEL_ALT, 19)
+	leave.custom_minimum_size.y = 46
+	leave.pressed.connect(_cancel)
+	body.add_child(leave)
+	controls.append(leave)
+	for i in controls.size():
+		var item := controls[i]
+		item.focus_neighbor_top = item.get_path_to(controls[maxi(0, i - 1)])
+		item.focus_neighbor_bottom = item.get_path_to(controls[mini(controls.size() - 1, i + 1)])
+		item.focus_neighbor_left = item.get_path_to(item)
+		item.focus_neighbor_right = item.get_path_to(item)
+		item.focus_next = item.get_path_to(controls[(i + 1) % controls.size()])
+		item.focus_previous = item.get_path_to(controls[i - 1])
+	controls[0].grab_focus()
+
+
+func _seat_value(grid: GridContainer, text: String, ink: Color) -> void:
+	var label := UIStyle.make_label(text, 19, ink.to_html(), true)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_child(label)
+
+
+func ticket(host: Control, price: int, buy: Callable, cancel: Callable) -> void:
+	show_on(host, "ticket_check", cancel)
+	var bills := roundi(GameState.get_monthly_required_cash())
+	var cash := int(GameState.money)
+	amount("cash", cash)
+	amount("ticket_cost", price, GOLD)
+	amount("bills", bills, Readout.MUTED)
+	var left := cash - price - bills
+	amount("left_ticket", left, Readout.cash_color(left))
+	actions("buy_ticket", buy)
+
+
 func budget(host: Control, chosen: Callable, cancel: Callable) -> void:
 	show_on(host, "budget", cancel)
 	var cash := int(GameState.money)

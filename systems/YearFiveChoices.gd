@@ -8,6 +8,7 @@ const OFFER := "arc_opp_jiyeon_bunyang"
 const TERMS := "arc_y5_three_in_room_decision_other_actor"
 const FILE := "arc_y5_room_consent_receipt_jiyeon"
 const APPLY := "arc_y5_name_on_line_jiyeon"
+const SETTLEMENT := preload("res://systems/GambleSettlement.gd")
 const LAST_TABLE := "gamble_y5_last_table"
 const FATHER_ECHO := "callback_gangnam_reason_father_echo"
 const FATHER_CALL := "arc_pre_ending_father_call"
@@ -101,8 +102,13 @@ static func description(id: String, original: String) -> String:
 		if GameState.get_total_asset_value() >= GameState.GANGNAM_TARGET:
 			return line("dad_goal_met")
 		return line("dad_goal_past" if GameState.peak_asset >= GameState.GANGNAM_TARGET else "dad_goal_open")
-	if id == "gamble_y5_last_table" and preload("res://systems/GambleSettlement.gd").casino_rounds(GameState.flags) >= 2:
-		return line("casino_return")
+	if id == "recovery_one_month_clean" and SETTLEMENT.ran(GameState.flags):
+		return line("run_clean")
+	if id == LAST_TABLE and SETTLEMENT.casino_rounds(GameState.flags) >= 2:
+		original = line("casino_return")
+	var echo := SETTLEMENT.opening(GameState.flags, id)
+	if not echo.is_empty():
+		return echo + "\n\n" + original
 	if id == WEDDING:
 		var event: Dictionary = DataRegistry.find_event(id)
 		var quote := wedding_quote(event.choices[0])
@@ -121,6 +127,10 @@ static func description(id: String, original: String) -> String:
 
 
 static func result(id: String, idx: int, original: String) -> String:
+	if id == "recovery_relapse_test" and idx == 1:
+		return line("run_slip" if SETTLEMENT.ran(GameState.flags) else "pen_slip")
+	if id == "recovery_one_month_clean" and SETTLEMENT.ran(GameState.flags):
+		return line("run_result")
 	if id == FATHER_ECHO and idx == 0:
 		return line("dad_notebook" if EventManager.father_death_is_monotonic() else "dad_phone")
 	if idx == 0 and id in [WEDDING, OFFER]:

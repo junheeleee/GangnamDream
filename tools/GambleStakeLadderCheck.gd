@@ -1,6 +1,6 @@
 extends Node
 ## ORDER-840 G1 regression: the stakes grow with the run. In a full run the
-## racetrack stakes and hold'em buy-ins/blinds come from the highest open tier
+## racetrack seat options and hold'em buy-ins/blinds come from the highest open tier
 ## of gamble_stake_ledger (turn, story flags, habit visits, cash) and are fixed
 ## when the table opens; outside a full run the tables keep their fixed lists.
 
@@ -89,7 +89,12 @@ func _check_tables() -> void:
 	add_child(track)
 	await get_tree().process_frame
 	track.open()
-	_expect((track.get("_session_stakes") as Array).has(3000000), "the full-run track does not use the ladder")
+	_expect(track._session_stakes[0] == 10000 and not GameState.flags.has(LADDER.HIGH_STAKES_SEEN_FLAG), "entry was promoted automatically")
+	track._take_seat("private")
+	_expect(track._session_stakes[0] == 10000, "unavailable seat")
+	track._take_seat("high_stakes")
+	_expect(GameState.flags.get(LADDER.HIGH_STAKES_SEEN_FLAG, false), "no high room receipt")
+	_expect((track.get("_session_stakes") as Array).has(3000000), "explicit high seat did not use the ladder")
 	GameState.add_settled_cash(1_000_000.0 - float(GameState.money))
 	_expect((track.get("_session_stakes") as Array).has(3000000), "the track's stakes changed mid-visit")
 	track.queue_free()

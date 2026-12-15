@@ -27,8 +27,10 @@ const HORSE_TEX := preload("res://assets/ui/horse_silhouette.png")  # 질주 실
 const BG_BETTING_PATH := "res://assets/backgrounds/racetrack_betting_hall.png"
 const BG_TRACK_PATH := "res://assets/backgrounds/racetrack_track_view.png"
 const STAKE_OPTIONS := [10000, 30000, 100000, 500000]
-## This visit's stakes: the fixed list, or in a full run the stake ladder's
-## tier fixed at open (ORDER-840 G1).
+const Sheet := preload("res://scenes/ui/CasinoSheet.gd")
+var _seat := "entry"
+var _seat_button: Button
+var _seats := {}
 var _session_stakes: Array = STAKE_OPTIONS.duplicate()
 
 var _phase: int = Phase.BETTING
@@ -57,7 +59,7 @@ var _tip: Dictionary = {}        # 이번 경주 정보상 팁
 var _tip_seen: bool = false      # 이번 경주 팁을 샀는가
 var skip_countdown_for_smoke: bool = false
 var _pad_navigation_active: bool = false
-var _race_tools := -1 # -1 horses, 0 tipster, 1 skip
+var _race_tools := -1 # -1 horses, 0 tipster, 1 skip, 2 seat
 var _pad_horse_idx: int = 0
 var _pad_stake_idx: int = 0
 var _pad_result_idx: int = 0
@@ -167,6 +169,15 @@ func _build_skeleton() -> void:
 	_f(_hud); _hud.add_theme_font_size_override("normal_font_size", 16)
 	add_child(_hud)
 
+	_seat_button = Button.new()
+	_seat_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_seat_button.offset_left = -393
+	_seat_button.offset_top = 14
+	_seat_button.offset_right = -196
+	_seat_button.offset_bottom = 46
+	_seat_button.pressed.connect(_choose_seat)
+	add_child(_seat_button)
+
 	var help := Button.new()
 	help.text = _tr("규칙", "Rules")
 	help.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -219,18 +230,39 @@ func open() -> void:
 	_pad_horse_idx = 0
 	_pad_stake_idx = 0
 	_pad_result_idx = 0
-	_session_stakes = STAKE_OPTIONS.duplicate()
-	if FULL_STORY_FLOW.is_full_run():
-		var ladder := STAKE_LADDER.race_stakes(GameState.flags, int(GameState.turn), float(GameState.money))
-		if not ladder.is_empty():
-			_session_stakes = ladder
-		STAKE_LADDER.note_open("racetrack", GameState.flags, int(GameState.turn), float(GameState.money))
+	_seat = "entry"
+	_seats = STAKE_LADDER.race_seats(GameState.flags, GameState.turn, GameState.money) if FULL_STORY_FLOW.is_full_run() else {}
+	_session_stakes = _seats.get("entry", STAKE_OPTIONS.duplicate())
 	# 영속 명마 세계 — GameState.flags에 저장돼 씬 리로드·세이브를 견딘다
 	if not (GameState.flags.get("horse_world") is Dictionary):
 		GameState.flags["horse_world"] = {}
 	_world = GameState.flags["horse_world"]
 	HW.ensure(_world, _rng)
 	_new_race()
+
+func _choose_seat() -> void:
+	if _phase != Phase.BETTING or _seats.size() < 2 or has_node("CasinoSheet"):
+		return
+	_race_tools = -1
+	Sheet.new().race_seats(self, _seats, _seat, _take_seat, _back_to_race)
+
+
+func _take_seat(id: String) -> void:
+	if not _seats.has(id):
+		return
+	_seat = id
+	_session_stakes = _seats[id]
+	_pad_stake_idx = 0
+	if id in STAKE_LADDER.HIGH_TIERS:
+		STAKE_LADDER.note_open("racetrack", GameState.flags, GameState.turn, _entry_balance)
+	_back_to_race()
+
+
+func _back_to_race() -> void:
+	ControllerHints.suspend_table_stick(self)
+	_race_tools = -1
+	_render()
+
 
 func _input(event: InputEvent) -> void:
 	ControllerHints.route_table_stick(event, self)
@@ -265,11 +297,16 @@ func _unhandled_input(event: InputEvent) -> void:
 				if event.is_action_pressed("ui_cancel") or ControllerHints.secondary_pressed(event):
 					_race_tools = -1
 				elif event.is_action_pressed("ui_down") or event.is_action_pressed("ui_right"):
-					_race_tools = 1
+					_race_tools = 0 if _race_tools == 2 and not _tip_seen else 1
 				elif event.is_action_pressed("ui_up") or event.is_action_pressed("ui_left"):
-					_race_tools = 0 if not _tip_seen else 1
+					if _race_tools == 1 and not _tip_seen:
+						_race_tools = 0
+					elif _seat_button.visible:
+						_race_tools = 2
 				elif event.is_action_pressed("ui_accept"):
-					if _race_tools == 1:
+					if _race_tools == 2:
+						_choose_seat()
+					elif _race_tools == 1:
 						_new_race()
 					else:
 						_consult_dealer()
@@ -293,7 +330,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif event.is_action_pressed("gd_tab_next") or event.is_action_pressed("ui_right"):
 				handled = _pad_cycle_bet_type(1)
 			elif ControllerHints.secondary_pressed(event):
-				_race_tools = 1 if _tip_seen else 0
+				_race_tools = 2 if _seat_button.visible else (1 if _tip_seen else 0)
 				_render()
 				handled = true
 			elif event.is_action_pressed("ui_accept"):
@@ -430,6 +467,12 @@ func _clear() -> void:
 		c.queue_free()
 
 func _refresh_top() -> void:
+	_seat_button.visible = _seats.size() > 1 and _phase == Phase.BETTING
+	if _seat_button.visible:
+		_seat_button.text = "[%s]  %s  ▾" % [ControllerHints.west(), Sheet.line(_seat)]
+		_style(_seat_button, "#162032", "#776443")
+		if _race_tools == 2:
+			_mark_pad_button(_seat_button)
 	_header.text = _tr("[b]경마장[/b]   ·   제%d경주   ·   %dm   ·   마장 %s", "[b]Race Track[/b]   ·   Race %d   ·   %dm   ·   Track %s") % [
 		_races_today, int(_race.get("distance", 0)), str(_race.get("track", ""))]
 	var addic: int = GameState.addiction_tendency
@@ -774,7 +817,10 @@ func _consult_dealer() -> void:
 	GameState.add_money(-3000)
 	GameState.addiction_tendency = clampi(GameState.addiction_tendency + 1, 0, 100)
 	GameState.stats_changed.emit()
-	_tip = HW.gen_tip(_race, _rng, float(GameState.intelligence), MetaProgression.get_mastery("racetrack") >= 2)
+	# A paid read must not reroll the race or the next card.
+	var read_rng := RandomNumberGenerator.new()
+	read_rng.seed = hash([_rng.state, "tip"])
+	_tip = HW.gen_tip(_race, read_rng, float(GameState.intelligence), MetaProgression.get_mastery("racetrack") >= 2)
 	_tip_seen = true
 	_race_tools = -1
 	AudioManager.play("open_modal")
@@ -827,13 +873,29 @@ func _bet_info_text() -> String:
 		_bet_name(_bet_type), joiner.join(names), _current_odds()]
 
 func _place_bet(stake: float) -> void:
-	if _phase != Phase.BETTING: return
-	if stake <= 0 or _picks.size() != BET_PICKS[_bet_type]: return
+	if _phase != Phase.BETTING or has_node("CasinoSheet") or not _valid_ticket(stake):
+		return
+	if _seat != "entry" and (_seat == "private" or GameState.money - stake < GameState.get_monthly_required_cash()):
+		Sheet.new().ticket(self, int(stake), _commit_ticket.bind(stake), _back_to_race)
+		return
+	_commit_ticket(stake)
+
+
+func _valid_ticket(stake: float) -> bool:
+	if stake != int(stake) or int(stake) not in _session_stakes or _picks.size() != BET_PICKS[_bet_type]:
+		return false
 	for pick in _picks:
 		if pick < 0 or pick >= _race.horses.size() or _picks.count(pick) != 1:
-			return
+			return false
 	if GameState.money < stake:
-		_flash(_tr("현금이 부족하다", "Not enough cash"), "#e85d5d"); return
+		_flash(_tr("현금이 부족하다", "Not enough cash"), "#e85d5d")
+		return false
+	return true
+
+
+func _commit_ticket(stake: float) -> void:
+	if _phase != Phase.BETTING or not _valid_ticket(stake):
+		return
 	_bet_stake = stake
 	_phase = Phase.RACE
 	if is_instance_valid(_leave_button):

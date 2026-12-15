@@ -336,25 +336,31 @@ func _outing_action(step: String) -> void:
 func _visit(key: String) -> void:
 	if is_instance_valid(session) or not menu.visible or not GAMES.has(key) or not _can_visit(key):
 		return
-	if key == "casino" and solo_trip():
-		_confirm_visit(key, "bus", "solo")
-		return
-	if key in ["race", "holdem"] and Risk.recovering(GameState.flags):
-		_confirm_visit(key, "pause", "recover")
-		return
+	if SETTLEMENT.FREE_VENUES.has(key):
+		var memory := SETTLEMENT.visit_memory(GameState.flags)
+		var solo := key == "casino" and solo_trip()
+		var recovery := Risk.recovering(GameState.flags)
+		if solo or recovery or not memory.is_empty():
+			_confirm_visit(key, solo, recovery, memory)
+			return
 	_depart(key)
 
 
-func _confirm_visit(key: String, title: String, message: String) -> void:
+func _confirm_visit(key: String, solo: bool, recovery: bool, memory: String) -> void:
 	menu.hide()
 	var sheet := Sheet.new()
-	sheet.show_on(self, title, func():
+	sheet.show_on(self, "bus" if solo else "pause", func():
 		if direct_entry:
 			_leave()
 		else:
 			menu.show()
 			buttons[key].grab_focus())
-	sheet.note(message)
+	if solo:
+		sheet.note("solo")
+	if not memory.is_empty():
+		sheet.body.add_child(UIStyle.make_wrap_label(memory, 20, UIStyle.C_TEXT_PRIMARY))
+	if recovery:
+		sheet.note("recover", true)
 	sheet.actions("enter", _depart.bind(key))
 
 

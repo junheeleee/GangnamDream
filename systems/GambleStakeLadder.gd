@@ -1,6 +1,6 @@
 extends RefCounted
 ## ORDER-840 G1 — the stakes grow with the run (no big table on day one).
-## Full run only: the racetrack's stake list and the hold'em buy-ins and
+## Full run only: the racetrack’s maximum tier and the hold’em buy-ins and
 ## blinds come from the highest tier the run has opened in
 ## content/meta/gamble_stake_ledger.json (turn, story flags, habit visits,
 ## cash). Outside a full run the tables keep their fixed lists.
@@ -56,6 +56,20 @@ static func tier(activity_id: String, flags: Dictionary, turn: int, money: float
 
 static func race_stakes(flags: Dictionary, turn: int, money: float) -> Array:
 	return _ints(tier("racetrack", flags, turn, money).get("race_stakes", []))
+
+
+# Entry and regular share one stand. Never treat qualification as consent.
+static func race_seats(flags: Dictionary, turn: int, money: float) -> Dictionary:
+	var seats := {}
+	for row in ledger().get("tiers", []):
+		var open := tier("racetrack", flags, turn, money, {"tiers": [row]})
+		if open.is_empty():
+			continue
+		var id := str(open.id)
+		if id == "private" and not flags.get("gamble_high_room_accepted", false):
+			continue
+		seats["entry" if id == "regular" else id] = _ints(open.race_stakes)
+	return seats
 
 
 # Keep every qualifying table selectable. Blinds belong to the seat, not the wallet.

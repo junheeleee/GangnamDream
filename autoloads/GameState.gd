@@ -2582,6 +2582,9 @@ func apply_choice(event, authored_choice) -> bool:
 	var deposit_before_choice := housing_deposit(housing)
 	var id := str(event.get("id", ""))
 	var payment := {}
+	if id in ["recovery_relapse_test", "recovery_one_month_clean"] and _full_story_run():
+		choice = choice.duplicate(true)
+		choice.result_text = YEAR_FIVE.result(id, receipt_choice_index, choice.result_text)
 	if id in [YEAR_FIVE.WEDDING, YEAR_FIVE.OFFER, YEAR_FIVE.FILE, YEAR_FIVE.APPLY]:
 		choice = choice.duplicate(true)
 		choice.text = YEAR_FIVE.quoted_choice(event, receipt_choice_index, choice.text)

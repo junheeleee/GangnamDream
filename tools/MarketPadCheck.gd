@@ -46,6 +46,7 @@ func _ready() -> void:
 		await open_surface(id)
 		await table_focus(id)
 		await close_surface()
+	await stands()
 	await lobby()
 	await frames(35)
 	await _release_audio_for_exit()
@@ -125,6 +126,52 @@ func close_surface() -> void:
 		surface._close()
 	surface.queue_free()
 	await frames(5)
+
+
+func stands() -> void:
+	var week := int(GameState.turn)
+	GameState.turn = 160
+	GameState.flags["gamble_high_room_accepted"] = true
+	GameState.flags["gamble_high_stakes_seen"] = true
+	GameState.money = 31000000
+	surface = TRACK_PAD.new()
+	add_child(surface)
+	await frames()
+	surface.open()
+	await frames()
+	await press(OK_PAD)
+	var picked: Array = surface._picks.duplicate()
+	var old_state: int = surface._rng.state
+	surface._consult_dealer()
+	expect(surface._rng.state == old_state, "tip rerolled a race")
+	var cash := int(GameState.money)
+	for button in [JOY_BUTTON_X, OK_PAD]:
+		await press(button)
+	var seats := surface.get_node_or_null("CasinoSheet")
+	expect(is_instance_valid(seats) and seats.controls.size() == 4, "three available seats")
+	if not is_instance_valid(seats):
+		await close_surface()
+		return
+	await press(DOWN)
+	await press(DOWN)
+	await capture("stands")
+	await press(BACK)
+	expect(surface._seat == "entry" and surface._picks == picked and surface._session_stakes[0] == 10000, "cancel changed ticket")
+	for button in [JOY_BUTTON_X, OK_PAD, DOWN, DOWN, OK_PAD]:
+		await press(button)
+	expect(surface._seat == "private" and surface._session_stakes[0] == 10000000 and GameState.money == cash, "choosing private cost cash")
+	await press(OK_PAD)
+	expect(surface.has_node("CasinoSheet") and GameState.money == cash, "missing price confirmation")
+	await capture("price")
+	await press(OK_PAD)
+	expect(surface._phase == TRACK_PAD.Phase.BETTING and surface._picks == picked and GameState.money == cash, "private ticket auto-bought")
+	for button in [JOY_BUTTON_X, OK_PAD, OK_PAD]:
+		await press(button)
+	expect(surface._seat == "entry" and surface._pad_stake_idx == 0 and surface._tip_seen and surface._picks == picked, "return to standard lost form")
+	await close_surface()
+	GameState.turn = week
+	GameState.flags.erase("gamble_high_room_accepted")
+	GameState.flags.erase("gamble_high_stakes_seen")
 
 
 func trading() -> void:

@@ -523,5 +523,145 @@
     "ja": "録り直した一文は一度も道を間違えなかった。でも最後まで聞くと声の主が見えなかった。消さずに言葉を添えた。「僕も最初は、そこでずいぶん立っていました」",
     "zh-CN": "重录的那一句把路说得一点没错。可听到最后，指路的人反倒不见了。这次他没删，只在后面补了一句：“我第一次也在那里站了很久。”",
     "zh-TW": "重錄的那一句把路說得一點沒錯。可聽到最後，指路的人反倒不見了。這次他沒刪，只在後面補了一句：「我第一次也在那裡站了很久。」"
+  },
+  "call_home": {
+    "ko": "새벽 네 시에 집으로 건 전화가 통화 목록에 남아 있었다. 그날은 돈 얘기를 꺼내기까지 한참 걸렸다.",
+    "en": "The four a.m. call home was still in my phone. It had taken me ages to say the word money.",
+    "ja": "履歴には朝四時に実家へかけた電話が残っていた。お金の話を切り出すまで、ずいぶんかかった。",
+    "zh-CN": "通话记录里还留着凌晨四点打回家的那通电话。那天我憋了好久才提到钱。",
+    "zh-TW": "通話紀錄裡還留著凌晨四點打回家的那通電話。那天我憋了好久才提到錢。"
+  },
+  "call_group": {
+    "ko": "“천천히 말씀하세요.” 모임에 처음 전화했을 때, 그 한마디 덕분에 전화를 안 끊었다.",
+    "en": "“Take your time.” Those three words kept me on the line the first time I called the group.",
+    "ja": "「ゆっくりでいいですよ」。初めて自助グループにかけたとき、その一言で電話を切らずに済んだ。",
+    "zh-CN": "“您慢慢说。”第一次给互助小组打电话时，就是这句话让我没挂断。",
+    "zh-TW": "「慢慢說就好。」第一次打給互助團體時，就是這句話讓我沒掛掉電話。"
+  },
+  "run_urge": {
+    "ko": "현관에 운동화 한 짝이 옆으로 누워 있었다. 어제는 끈도 안 풀고 벗었다.",
+    "en": "One running shoe lay on its side by the door. I hadn’t even untied it yesterday.",
+    "ja": "玄関でランニングシューズが片方、横倒しになっていた。昨日は紐もほどかずに脱いだ。",
+    "zh-CN": "门口有只跑鞋倒在一边。昨天我连鞋带都没解就脱了。",
+    "zh-TW": "門口一隻跑鞋側躺著。昨天我連鞋帶都沒解就脫了。"
+  },
+  "pen_urge": {
+    "ko": "오늘 날짜에 그린 동그라미가 아직 덜 말랐다. 손날에 잉크가 묻었다.",
+    "en": "The circle around today’s date was still wet. Ink came off on the edge of my hand.",
+    "ja": "今日の日付につけた丸はまだ乾いていなかった。手の端にインクがついた。",
+    "zh-CN": "今天日期上的圈还没干，墨水蹭到了手上。",
+    "zh-TW": "今天日期上的圈還沒乾，墨水沾到了手上。"
+  },
+  "run_clean": {
+    "ko": "한강까지 뛰어갔다 돌아오는 길. 처음엔 가로등 두 개를 지나면 숨이 찼다. 오늘은 다리 밑에서야 처음으로 걸었다.\n\n집에 와서 첫날을 거꾸로 세어 봤다. 한 달이 훌쩍 넘었다. 그동안 한 번도 돈을 걸지 않았다.\n\n운동화 끈이 풀려 있었다. 내일은 두 번 묶고 나가야겠다.",
+    "en": "On the way back from the river I used to be out of breath by the second streetlight. Today I made it to the bridge before I had to walk.\n\nBack home I counted the days. Well over a month since that first run. I hadn’t placed a single bet.\n\nMy shoelace had come undone. Double knot tomorrow.",
+    "ja": "漢江まで走って戻る道。初めは街灯を二つ過ぎると息が切れた。今日は橋の下まで歩かずに済んだ。\n\n家で初日からの日数を数えた。ひと月をとうに過ぎた。その間、一度も賭けていない。\n\n靴紐がほどけていた。明日は二重に結ぼう。",
+    "zh-CN": "从汉江跑回来的路上，起初才过两盏路灯我就喘了。今天一直跑到桥下才改成走。\n\n到家数了数日子，早就过了一个月。这段时间，我一次也没下注。\n\n鞋带松了。明天打个双结吧。",
+    "zh-TW": "從漢江跑回來的路上，起初才過兩盞路燈我就喘了。今天一路跑到橋下才改成走。\n\n回家算算日子，早就過了一個月。這段時間，我一次也沒下注。\n\n鞋帶鬆了。明天打個雙結吧。"
+  },
+  "run_result": {
+    "ko": "자기 전에 양말 한 켤레를 꺼내 운동화에 넣어 뒀다.\n\n알람을 하나만 맞췄다. 새벽 다섯 시 반.",
+    "en": "Before bed I tucked a pair of socks into my running shoes.\n\nI set just one alarm. Five thirty.",
+    "ja": "寝る前に靴下を一足、靴に入れた。\n\nアラームは一つだけ。朝五時半。",
+    "zh-CN": "睡前我把一双袜子塞进跑鞋。\n\n只定了一个闹钟。清晨五点半。",
+    "zh-TW": "睡前我把一雙襪子塞進跑鞋。\n\n只設了一個鬧鐘。清晨五點半。"
+  },
+  "run_slip": {
+    "ko": "한 판만 하겠다던 밤이 끝났다. 돌아와 보니 운동화가 어제 벗어 둔 그대로였다.\n\n다섯 시 반. 현관에 앉아 뛰러 나갈 알람을 껐다. 신발은 신지 못했다.",
+    "en": "The night I’d promised would be one bet was over. My running shoes were just where I’d left them.\n\nFive thirty. I sat in the doorway and switched off my alarm. I couldn’t put them on.",
+    "ja": "一度だけと決めた夜が明けた。玄関の靴は昨日脱いだままだった。\n\n五時半。座り込んでランニングのアラームを止めた。靴は履けなかった。",
+    "zh-CN": "说好只赌一次，转眼天就亮了。回家一看，跑鞋还在昨天脱下的地方。\n\n五点半。我坐在门口关掉晨跑闹钟，没能穿上鞋。",
+    "zh-TW": "說好只賭一次，轉眼天就亮了。回家一看，跑鞋還在昨天脫下的地方。\n\n五點半。我坐在門口關掉晨跑鬧鐘，沒能穿上鞋。"
+  },
+  "pen_slip": {
+    "ko": "딱 한 번만 하자고 답장을 보냈다. 집에 돌아왔을 때는 날짜가 바뀌어 있었다.\n\n어제 날짜에 그린 동그라미를 한 줄로 그었다. 그 앞에 그린 것들까지 지우려다 펜을 내려놨다.",
+    "en": "I texted back, “Just once.” It was past midnight when I got home.\n\nI crossed out yesterday’s circle. I nearly crossed out the others too. Then I put down the pen.",
+    "ja": "「一度だけ」と返した。帰ったら日付が変わっていた。\n\n昨日の丸に一本線を引いた。前の丸まで消しそうになって、ペンを置いた。",
+    "zh-CN": "我回了句“就一次”。回家时已经过了零点。\n\n我划掉昨天的圈，差点把之前的也一起划掉。最后还是放下了笔。",
+    "zh-TW": "我回了句「就一次」。回家時已經過了午夜。\n\n我劃掉昨天的圈，差點把之前的也一起劃掉。最後還是放下了筆。"
+  },
+  "bus_pause": {
+    "ko": "그날은 정류장까지 걸어갔다. 오늘은 왜 또 판돈부터 세고 있지?",
+    "en": "I walked to the bus stop that night. Why am I counting out a stake again?",
+    "ja": "あの晩はバス停まで歩いた。今日はどうしてまた賭け金を数えてるんだろう。",
+    "zh-CN": "那晚我走到了车站。今天怎么又开始算赌注了？",
+    "zh-TW": "那晚我走到了公車站。今天怎麼又開始算賭注了？"
+  },
+  "saved_pause": {
+    "ko": "봉투를 맡긴 날, 은행에서 나오면서 이번이 마지막이라고 했다. 지금 손에 든 돈은 달라도 그때 하던 계산은 똑같다.",
+    "en": "I said I was done when I left the bank. Different money in my hand, same old arithmetic.",
+    "ja": "封筒を預けて銀行を出た日、もう終わりだと思った。手元の金は違っても、計算はあの頃と同じだ。",
+    "zh-CN": "那天走出银行，我说到此为止了。手里的钱换了，心里算的还是那笔账。",
+    "zh-TW": "那天走出銀行，我說到此為止了。手裡的錢換了，心裡算的還是那筆帳。"
+  },
+  "bus_back": {
+    "ko": "정류장까지 걸어간 밤 다음에도 돈을 걸었다. 버스에 오르던 그날 밤만큼은 빈손으로 집에 갔다.",
+    "en": "I bet again after that walk to the stop. That one night, at least, I caught the bus home without placing a bet.",
+    "ja": "バス停まで歩いたあの晩のあと、また賭けた。あの日だけは、そのままバスで帰った。",
+    "zh-CN": "走到车站的那晚之后，我又下注了。至少那一晚，我坐车回了家，没下注。",
+    "zh-TW": "走到公車站的那晚之後，我又下注了。至少那一晚，我搭車回了家，沒下注。"
+  },
+  "saved_back": {
+    "ko": "은행에 맡긴 날과 다시 돈을 건 날. 통장에 두 날짜가 나란히 남았다.",
+    "en": "Two dates stayed with me. The day I made the deposit and the day I bet again.",
+    "ja": "預けた日と、また賭けた日。二つの日付が通帳に残った。",
+    "zh-CN": "存钱的日子和再次下注的日子，两个日期都留在了存折上。",
+    "zh-TW": "存錢的日子和再次下注的日子，兩個日期都留在了存摺上。"
+  },
+  "paper_back": {
+    "ko": "버린 영수증에 적혀 있던 숫자가 떠올랐다. 종이만 버리면 잊을 줄 알았다.",
+    "en": "I remembered a number from a receipt I’d thrown away. I thought it would go with the paper.",
+    "ja": "捨てたレシートの数字が浮かんだ。紙と一緒に忘れられると思っていた。",
+    "zh-CN": "扔掉的收据上那个数字又浮了上来。我以为扔了就能忘掉。",
+    "zh-TW": "丟掉的收據上那個數字又浮了上來。我以為丟了就能忘掉。"
+  },
+  "ink_back": {
+    "ko": "내역서 맨 아래에 적어 둔 합계. 그 숫자 밑에 한 줄을 더 그을 때 힘이 들어가서 종이가 찢어졌다.",
+    "en": "I remembered the total I wrote at the bottom of the statement. I’d pressed so hard underlining it that the paper tore.",
+    "ja": "明細の下に書いた合計。下線に力が入りすぎて、紙が破れた。",
+    "zh-CN": "想起账单底下亲手写的总数。那一笔下划线太用力，把纸都划破了。",
+    "zh-TW": "想起帳單底下親手寫的總數。那一筆底線太用力，把紙都劃破了。"
+  },
+  "left_envelope": {
+    "ko": "올해만 더 해 보자고 빈 봉투를 서랍에 넣었다. 다시 꺼내 보니 접힌 자리만 반질반질했다.",
+    "en": "I’d put away the empty envelope and given myself the rest of the year. When I took it out, the crease was worn smooth.",
+    "ja": "今年だけ、と空の封筒を引き出しにしまった。出してみると折り目だけが光っていた。",
+    "zh-CN": "说好只再赌到年底，把空信封收进抽屉。再拿出来时，折痕都磨亮了。",
+    "zh-TW": "說好只再賭到年底，把空信封收進抽屜。再拿出來時，摺痕都磨亮了。"
+  },
+  "bank_before_loss": {
+    "ko": "그날 맡긴 돈과 그 뒤에 다시 건 돈을 따로 적어 봤다. 마지막 줄에 가서야 둘을 더했다.",
+    "en": "I wrote down the deposit and the bets I made afterwards in separate columns. Only on the last line could I add them up.",
+    "ja": "預けた金と、その後また賭けた金を分けて書いた。最後の行でようやく足した。",
+    "zh-CN": "我把存下的钱和后来再下注的钱分开写，直到最后一行才合在一起算。",
+    "zh-TW": "我把存下的錢和後來再下注的錢分開寫，直到最後一行才合在一起算。"
+  },
+  "recover_run": {
+    "ko": "요즘도 새벽에 한강까지 뛴다. 돌아오는 길엔 내가 처음 걷기 시작했던 가로등을 센다.",
+    "en": "I still run to the river at dawn. On the way home I count the streetlights where I used to stop.",
+    "ja": "今も夜明けに漢江まで走る。帰り道、前は歩き始めたあたりの街灯を数える。",
+    "zh-CN": "我现在还会清晨跑去汉江。回来时数着以前跑不动时经过的路灯。",
+    "zh-TW": "我現在還會清晨跑去漢江。回來時數著以前跑不動時經過的路燈。"
+  },
+  "recover_pen": {
+    "ko": "달력을 새로 살 때마다 빨간 펜도 한 자루 산다. 다 쓴 펜은 아직 서랍에 있다.",
+    "en": "Every time I buy a calendar I buy a red pen. The empty pens are still in my drawer.",
+    "ja": "カレンダーを買うたびに赤いペンも一本買う。使い切ったペンはまだ引き出しにある。",
+    "zh-CN": "每买一本日历我就买一支红笔。用完的笔还在抽屉里。",
+    "zh-TW": "每買一本月曆我就買一支紅筆。用完的筆還在抽屜裡。"
+  },
+  "family_back": {
+    "ko": "다시 돈을 건 날, 집에 전화를 걸었다가 신호음 한 번에 끊었다. 잠시 뒤 화면에 ‘집’이 떴다.",
+    "en": "The day I bet again I called home and hung up after one ring. A moment later, Home lit up my screen.",
+    "ja": "また賭けた日、実家にかけて一度鳴ったところで切った。すぐに画面に「実家」と出た。",
+    "zh-CN": "又下注那天，我给家里打电话，响了一声就挂了。不一会儿，屏幕上亮起了“家”。",
+    "zh-TW": "又下注那天，我打給家裡，響了一聲就掛了。不一會兒，螢幕上亮起了「家」。"
+  },
+  "group_back": {
+    "ko": "다시 돈을 건 뒤에도 모임 번호를 지우지 못했다. 이름을 ‘다음에’에서 ‘오늘’로 바꿔 뒀다.",
+    "en": "Even after I bet again I kept the group’s number. I changed the contact from “Someday” to “Today.”",
+    "ja": "また賭けても、自助グループの番号は消せなかった。登録名を「今度」から「今日」に変えた。",
+    "zh-CN": "重新下注后我还是没删掉互助小组的号码。我把备注从“下次”改成了“今天”。",
+    "zh-TW": "重新下注後我還是沒刪掉互助團體的號碼。我把備註從「下次」改成了「今天」。"
   }
 }

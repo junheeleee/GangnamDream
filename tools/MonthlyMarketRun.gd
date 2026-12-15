@@ -5,10 +5,26 @@ const VENUES := preload("res://scenes/ui/FreeActivities.gd")
 const ROTATION := ["race", "holdem", "casino"]
 var _last_bill := -1
 var _next_place := 0
+# Optional counterfactual. It can choose only a presented answer, and never
+# restores a save, grants a job, unlocks a room or injects a balance.
+var _support := OS.get_environment("MARKET_SUPPORT")
+var _horse_target := -1
 
 # Give every strategy the same fallback if the rescue job is actually offered.
 func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	var pick := super(current, visible_indices)
+	if _support in ["group", "family"]:
+		var branch := int(_support == "family")
+		var preferred := -1
+		match str(current.get("id", "")):
+			"gambling_rock_bottom", "gambling_rock_bottom_father_passed", "recovery_first_week":
+				preferred = branch
+			"recovery_relapse_test":
+				preferred = 0
+		if preferred in visible_indices:
+			print("SUPPORT_CHOICE ", GameState.turn, " ", current.id, " ", preferred)
+			_policy_pick_by_occurrence[_story_occurrence_id] = preferred
+			return preferred
 	if current.get("id") == "arc_rescue_job" and not GameState.flags.get("has_job", false):
 		for i in visible_indices:
 			if not str(current.choices[i].get("grant_job", "")).is_empty():
@@ -29,6 +45,8 @@ func _drive_main(main: Node) -> bool:
 	if bill <= _last_bill:
 		return await super(main)
 	_last_bill = bill
+	if _support in ["group", "family"] and GameState.flags.get("in_recovery_started", false):
+		return await super(main)
 	var occasional := int(_profile.get("gamble_visit_gap_weeks", 0)) > 0
 	if not desk.offer_broker or GameState.money < 10000 or (occasional and bill % 8 != 0):
 		return await super(main)
@@ -62,6 +80,7 @@ func _visit_bill(main: Node, desk: Node, key: String, bill: int) -> void:
 		await _activate_button(hub.buttons[key])
 	var sheet := hub.get_node_or_null("CasinoSheet")
 	if is_instance_valid(sheet):
+		print("RETURN_PAUSE ", bill, " ", key, " ", VENUES.Risk.recovering(GameState.flags))
 		if VENUES.Risk.recovering(GameState.flags) and _gamble_strategy() != "chase":
 			await _send_key(KEY_ESCAPE)
 		else:
@@ -98,3 +117,36 @@ func _visit_bill(main: Node, desk: Node, key: String, bill: int) -> void:
 			return
 		await _activate_button(hub.buttons.back)
 	print("BILL_END ", bill, " ", key, " ", roundi(GameState.money) - before, " tickets=", tickets, " buyins=", buy_ins)
+
+# No effective strength, true form or result is visible to this policy.
+static func form_pick(horses: Array) -> int:
+	var best := -1.0
+	var pick := 0
+	for i in horses.size():
+		var h: Dictionary = horses[i]
+		var score: float = (0.55 + 0.27 * h.star_class) * (0.75 + 0.10 * h.star_dist) \
+			* (0.75 + 0.10 * h.star_cond) * (0.85 + 0.05 * h.star_jockey) * float(h.odds)
+		if score > best:
+			pick = i
+			best = score
+	return pick
+
+
+func _drive_racetrack(track: TRACK) -> void:
+	if track._phase == RACE_PHASE_BETTING and track._picks.is_empty() and GameState.money >= int(track._session_stakes[0]):
+		if _horse_target < 0:
+			var horses: Array = track._race.horses
+			_horse_target = 0
+			if _profile_id.begins_with("gamble_skilled"):
+				_horse_target = track._value_pick()
+				if _horse_target < 0:
+					_horse_target = form_pick(horses)
+			elif _gamble_strategy() == "random":
+				_horse_target = hash([_profile.seed, GameState.turn, track._completed_races]) % horses.size()
+			print("HORSE ", GameState.turn, " ", track._completed_races, " ", _horse_target)
+		if track._pad_horse_idx != _horse_target:
+			await _send_key(KEY_DOWN)
+			return
+	else:
+		_horse_target = -1
+	await super(track)
