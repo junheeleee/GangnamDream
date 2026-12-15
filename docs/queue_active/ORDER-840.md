@@ -30,6 +30,8 @@
 
 [~] 착수 — 홀덤 심리전·재회·결산 10경로. 만지는 파일: scenes/HoldemClub, systems/{HoldemRegulars,TexasHoldem,GambleSettlement}, content/{events*/holdem_events,meta/{holdem_regulars_ledger,gamble_branch_ledger,full_game_localization,release_content_inventory}}, locale/casino_visit, tools/{MonthlyMarketRun,MarketPadCheck,HoldemRegularsCheck,FullStoryPolicyRun,GambleBranchBeatsCheck,ScreenshotQA,SmokeRace}, docs/{BALANCE,INPUT_MATRIX,WORK_LOG,CONTENT_RATING_INVENTORY}, 큐·사양·CLAUDE.
 
+- 추가 범위 — 5언어 events*/callback_events_{4,21}.json의 홀덤 회상·tools/GambleStakeLadderCheck.gd.
+
 ## 2026-11-27 실측
 
 | 활동 | 있는 깊이 | 빠진 것 |
