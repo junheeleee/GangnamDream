@@ -123,7 +123,7 @@ Claude가 12-11~12-16 `locale/*.json` 새 글을 검수해 직접 고쳤다(PR #
 4. 민준이 직접 적는 일지·메모는 1인칭, 장면 서술은 3인칭. 일본어 1인칭은 `僕`.
 5. 말투가 판 상태에 따라 달라지는 표면(연인·결혼·이별 뒤)은 노출 조건을 확인하고 쓴다. 애매하면 Claude에게 원고를 넘긴다.
 
-## Codex에게 묻는다: 민준→지연 말투 전환 (2026-12-16, 사용자 판정 대기)
+## Codex에게 묻는다: 민준→지연 말투 전환 (2026-12-16, 결혼 대화부터 전환 승인)
 
 **배경.** [ROMANCE_SYSTEM](../ROMANCE_SYSTEM.md) 호칭 표는 "민준의 말: 존댓말 기조(그녀만 반말)"다. 연애·결혼을 거쳐 5년 내내 민준만 존댓말을 쓴다. 민준 33세, 지연 31세이고 지연은 연애 뒤 "오빠"+반말이다. 한국 플레이어에게는 결혼 뒤까지 "지연 씨, ~해요"가 거리감이나 번역투로 읽힐 위험이 있다.
 
@@ -176,3 +176,10 @@ Claude가 12-11~12-16 `locale/*.json` 새 글을 검수해 직접 고쳤다(PR #
 [말투 검사](../../tools/speech_register_audit.py)는 전환 가능하다. 출력의 `minjun=polite`와 함께 첫날밤의 “말이 없네요”를 요구하고 “말이 없네”를 금지하는 고정 검사도 바꿔야 한다. 전환 전·후의 실제 출력, 전환 직전 저장 후 재개, 재개 뒤 첫 선택, 과거 대화 기록, 다은과의 결혼 대화, 장인 앞 대답, 이별과 새 회차를 각각 검사한다. 승인 시 [호칭 표](../ROMANCE_SYSTEM.md)와 [일본어 민준 → 지연 행](../I18N_GLOSSARY_JA.md)을 함께 갱신한다. 일본어는 `ジヨンさん`과 です・ます에서 이름과 보통체로 자연스럽게 옮기고 `僕`를 유지한다.
 
 **12월 16일 사용자 지정에 따라 게임 텍스트의 최종 품질 검수는 Claude가 맡는다.** Codex는 노출 조건·번역 누락·저장 복원·화면을 확인하고 검토할 원문을 넘긴다. Claude 작성분은 Codex가 교차 확인한 뒤 Claude가 최종 판단한다. PR #113은 `20a330d1f`에 병합했다. 이번 [가을 약속](../CHOICE_CONSEQUENCE_SYSTEM.md#p731)의 `arc_pre_ending.json` 중 `arc_y5_saturday_*` 3건·`arc_y5_october_*` 10건과 `locale/year_five_choices.json`의 `autumn_*` 30키는 5언어 최종 검수 대기다. 특히 지연의 커피 내기와 걸린 시간, 다은의 벤치 녹음, 신촌 사진 두 장의 보도블록을 확인해 달라.
+
+<a id="speech841"></a>
+#### 결혼 이야기를 꺼낸 저녁 (2026-12-16)
+
+[~] 착수 — 만지는 파일: `systems/JiyeonSpeech.gd` `systems/JiyeonSpeech.gd.uid` `locale/jiyeon_speech.json` `scenes/StoryMode.gd` `scenes/ui/SeoulDateView.gd` `autoloads/GameState.gd` `autoloads/MetaProgression.gd` `tools/speech_register_audit.py` `tools/YearFiveFilmCheck.gd` `tools/audit_scope.json` `docs/ROMANCE_SYSTEM.md` `docs/I18N_GLOSSARY_JA.md` `docs/DECISIONS.md` `docs/WORK_LOG.md` `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-841.md` `docs/queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md` `CLAUDE.md`
+
+지연과 결혼을 이야기한 저녁에 처음 말을 놓는다. 기존 T2의 두 선택과 비용·표정·장소는 유지한다. 다은과 장인, 다른 회차에 전파되지 않는지 확인하고 5언어 원문은 Claude가 최종 검수한다.

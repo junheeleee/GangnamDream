@@ -1,5 +1,7 @@
 # ORDER-841 — 연애: 다은·지연 루트 완성 기준(초안)과 측정 계획
 
+[~] 착수 — [지연 말투](../queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md#speech841)
+
 [x] 12/14 월말 만남·부산 5언어
 
 [x] [첫해 편성·5년 실측](../queue_archive/ORDER-841-FIRST-YEAR-PACING.md)
@@ -9,7 +11,7 @@
 **[~] 착수 — Claude M1 루트 추적 런·M2 도달 지도(기준 사용자 확정 2026-11-30 "응 그 기준으로 확정하고 진행해").** 만지는 파일: `tools/full_story_policy_run.py`·`tools/FullStoryPolicyRun.gd`(히로인 정책 2종·호감 가중), `tools/full_story_policy_profiles.json`(재생성), 이 사양.
 
 2026-11-27 사용자 지시("연애 기준 초안이랑 측정 계획 정리해줘"). **투자(839)·도박(840) 뒤에 착수한다(사용자 순서).** 이 문서는 기준 **초안**이다. 사용자가 확정하면 [SYSTEMS_DESIGN §2](../SYSTEMS_DESIGN.md)로 올리고, 그 전에는 정본이 아니다.
-설계·측정: Claude. 구현·산문·연출·번역: Codex. 정본은 [ROMANCE_SYSTEM](../ROMANCE_SYSTEM.md)이 소유한다. 이 문서는 그것을 측정하고 부족분을 찾는다.
+연애 정본은 [ROMANCE_SYSTEM](../ROMANCE_SYSTEM.md)에 있다.
 
 ## 지금 상태 (실측 2026-11-27)
 
