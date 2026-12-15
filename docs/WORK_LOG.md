@@ -2,6 +2,8 @@
 
 ## 2026-12-15
 
+- [~] 착수 — 만지는 파일: `tools/{ManualSave,SingleChoiceContinuation,CoreChoiceSlice,AddictionArc,RoutineBackgroundContext,TutorialInput,TextMaterial}Check.gd`, `scenes/{StoryMode,MainGame,TradingFloor,CasinoHub}.gd`, `scenes/fx/StoryPresence.gd`, `autoloads/{GameState,ImageRegistry}.gd`, `CLAUDE.md`, `docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-844}.md`. 저장·선택 결과부터 기존 실패 9건의 원인을 재현하고 필요한 곳만 수정한다.
+
 - 가족 CG 추가 검사에서 기존 10컷의 인물 식별 문제를 확인하고 수정했다. 대화 연출용 CG에서만 `player`와 `eun_mom`을 민준과 다은 어머니의 기존 원화 기준에 연결했다. 지연 어머니 `yeon_mom`은 별도의 장면 인물로 등록했다. 이름표, 동석 명단과 결혼식 배우 목록은 유지한다. 두 어머니가 배경 인물로 내려가거나 동일인이 중복 등록되면 검사가 실패한다.
 
 - [상황별 복장](ART_AI_AUDIT.md#상황별-복장) T2. 민준·다은·지연·아버지·현수·성준의 대화, 회상, 외출, 월말 연락을 점검했다. 초상은 사건·연락 주제·기록 당시 주차로 고르고 화면의 이름과 발화자는 유지한다. 현수의 취업 사진, 군청 사진, 영상을 구별한다. 새 파일 자산, 선택 효과, 세이브 형식 변경은 없다. `story_rules.json` 변경 후 `full_game_volume_baseline.json`에서 해당 해시 한 줄만 갱신했다. 알려진 28건과 관측치는 동일하다.
