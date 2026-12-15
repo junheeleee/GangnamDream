@@ -17,5 +17,5 @@
      "tells": [{"kind": "strong"}, {"kind": "bluff"}]}
   ],
   "debt": {"regular": "yoon_boss", "min_visits": 4, "min_turn": 97, "loan": 3000000, "news_gap_weeks": 8},
-  "quit": {"regular": "han_teacher", "min_visits": 5}
+  "quit": {"regular": "han_teacher", "min_visits": 5, "min_turn": 193}
 }

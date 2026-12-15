@@ -185,9 +185,13 @@ func _check_notebook_and_stories() -> void:
 	_expect(not REG.debt_due(flags, pair, 96), "the stairs scene comes before year three")
 	_expect(REG.debt_due(flags, pair, 97), "the stairs scene does not come after four visits in year three")
 	_expect(not REG.debt_due(flags, ["park_driver", "do_manager"], 120), "the stairs scene comes without Boss Yoon at the table")
-	_expect(not REG.quit_due(flags, pair), "Ms. Han quits before her fifth visit")
+	_expect(not REG.quit_due(flags, pair, 193), "Ms. Han quits before her fifth visit")
 	REG.record_visit(flags, pair, 5)
-	_expect(REG.quit_due(flags, pair), "Ms. Han does not quit after five visits")
+	_expect(not REG.quit_due(flags, pair, 192), "Ms. Han left before the final year")
+	_expect(REG.quit_due(flags, pair, 193), "Ms. Han does not quit after five visits in year five")
+	var same_week := flags.duplicate(true)
+	REG.settle_debt(same_week, 193, 0)
+	_expect(not REG.quit_due(same_week, pair, 193) and REG.quit_due(same_week, pair, 197), "both regulars left together")
 	# A save writes flags as JSON; the state must read back the same.
 	var round_trip: Dictionary = JSON.parse_string(JSON.stringify(flags))
 	_expect(REG.visits(round_trip, "han_teacher") == 5 and REG.tells_known(round_trip, "yoon_boss") == 2,
@@ -199,7 +203,7 @@ func _check_notebook_and_stories() -> void:
 	REG.mark_news_shown(round_trip)
 	_expect(not REG.debt_news_due(round_trip, 140), "the news comes twice")
 	REG.settle_quit(round_trip, 110)
-	_expect(not REG.quit_due(round_trip, pair) and str(REG.state(round_trip)["gone"]["han_teacher"]) == "quit",
+	_expect(not REG.quit_due(round_trip, pair, 219) and str(REG.state(round_trip)["gone"]["han_teacher"]) == "quit",
 		"Ms. Han's leaving is not kept")
 
 

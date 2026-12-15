@@ -2354,10 +2354,16 @@ func _record_regulars_visit(vb: VBoxContainer) -> void:
 	var lines: Array = []
 	for note in learned:
 		lines.append(_tr("수첩에 한 줄 적었다: %s", "A line goes into the notebook: %s") % str(note))
-	if REGULARS.quit_due(GameState.flags, _seated):
+	var book := REGULARS.state(GameState.flags)
+	var counted := _hands_played >= int(REGULARS.ledger().min_hands_for_visit)
+	if counted and REGULARS.quit_due(GameState.flags, _seated, int(GameState.turn)):
 		REGULARS.settle_quit(GameState.flags, int(GameState.turn))
 		lines.append(_tr("한 선생이 칩을 정리하며 말했다. \"저 오늘로 그만해요. 계산은 맞는데, 집에 가는 길이 안 맞더라고요.\" 그녀는 자기 수첩에서 한 장을 찢어 민준 앞에 두고 갔다. 숫자는 없고 날짜만 적혀 있었다.",
 			"Ms. Han squares her chips. \"This is my last night. The math works. The way home doesn't.\" She tears a page from her own notebook and leaves it in front of Minjun. No numbers, only dates."))
+	elif counted and _seated.has("han_teacher") and GameState.turn >= 145 and not book.get("last_page", false) \
+			and REGULARS.visits(GameState.flags, "han_teacher") >= 4 and int(book.gone_turn.get("yoon_boss", -1)) != GameState.turn:
+		book.last_page = true
+		lines.append(REGULARS.word("last_page"))
 	if lines.is_empty():
 		return
 	var lbl := RichTextLabel.new()

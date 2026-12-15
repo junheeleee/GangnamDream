@@ -133,7 +133,7 @@ static func publish_desk(context: Dictionary, prices: Dictionary) -> void:
 		if id in ISSUERS:
 			var prev: Dictionary = last.get("companies", {}).get(id, {})
 			var expected := int(prev.get("estimate", rng.randi_range(-6, 9)))
-			var until := 1 + (number + ISSUERS.find(id)) % 3
+			var until := 1 + posmod(-number - ISSUERS.find(id), 3)
 			var row := {"until":until}
 			if int(prev.get("until", 0)) == 1:
 				# A profitable quarter can disappoint if traders expected even more.

@@ -105,6 +105,7 @@ func _check_issues() -> void:
 			continue
 		_expect(is_equal_approx(context.desk_effects.reits, -0.006 * last.rates), "wrong interest period")
 		_expect(now.has("actual") == (last.until == 1), "wrong quarter")
+		_expect(now.until == (3 if last.until == 1 else last.until - 1), "earnings countdown skipped a month")
 		if now.has("actual"):
 			quarters += 1
 			_expect(now.consensus == last.estimate, "consensus changed after the fact")

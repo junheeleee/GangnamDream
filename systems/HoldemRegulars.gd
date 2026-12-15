@@ -216,11 +216,12 @@ static func mark_news_shown(flags: Dictionary) -> void:
 
 
 ## After a counted visit: the regular who quits says so at the table.
-static func quit_due(flags: Dictionary, seated: Array) -> bool:
+static func quit_due(flags: Dictionary, seated: Array, turn: int) -> bool:
 	var quit: Dictionary = ledger().get("quit", {})
 	var rid := str(quit.get("regular", ""))
 	return seated.has(rid) and not is_gone(flags, rid) \
-		and visits(flags, rid) >= int(quit.get("min_visits", 5))
+		and visits(flags, rid) >= int(quit.get("min_visits", 5)) and turn >= int(quit.min_turn) \
+		and int(state(flags).gone_turn.get("yoon_boss", -1)) != turn
 
 
 static func settle_quit(flags: Dictionary, turn: int) -> void:

@@ -1054,9 +1054,13 @@ static func _trend(direction: int) -> String:
 	return ["↓", "→", "↑"][1 + signi(direction)]
 
 
+static func _growth(value: int) -> String:
+	return "0%" if value == 0 else "%+d%%" % value
+
+
 static func _desk_summary(row: Dictionary) -> String:
 	if row.has("pulse"):
-		return _desk_word(row.asset) % _trend(row.pulse) + "    ·    " + _desk_word("estimate") % [row.until, "%+d%%" % row.estimate]
+		return _desk_word(row.asset) % _trend(row.pulse) + "    ·    " + _desk_word("estimate") % [row.until, _growth(row.estimate)]
 	return _desk_word("indicators") % [_trend(row.rates), _trend(row.fx), _trend(row.spending)]
 
 
@@ -1077,7 +1081,7 @@ func _open_issue(row: Dictionary) -> void:
 		sector = "korea"
 	if row.has("pulse"):
 		if row.has("actual"):
-			lines.append(_desk_word("actual") % ["%+d%%" % row.consensus, "%+d%%" % row.actual])
+			lines.append(_desk_word("actual") % [_growth(row.consensus), _growth(row.actual)])
 		lines.append(_desk_summary(row))
 		lines.append(_desk_word("caution"))
 		if job == "job_07":
@@ -1197,7 +1201,7 @@ func _read_price_review() -> void:
 			evidence_key = "trading.review.read_market"
 		lines.append(_bank_copy(evidence_key, "", {"text": evidence}))
 	if row.has("results"):
-		lines.append(_desk_word("actual") % ["%+d%%" % row.results.consensus, "%+d%%" % row.results.actual])
+		lines.append(_desk_word("actual") % [_growth(row.results.consensus), _growth(row.results.actual)])
 	lines.append(_bank_copy("trading.review.quote", "", values))
 	if row.holding:
 		lines.append(_bank_copy("trading.review.position", "", values))
