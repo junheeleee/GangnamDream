@@ -2,6 +2,9 @@
 
 ## 2026-12-16
 
+- [PR #113](https://github.com/junheeleee/GangnamDream/pull/113) 병합 `20a330d1f` · 영향 검사 17/17. [민준과 지연의 말투에 대한 답변](queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md) 기록. 전환은 사용자 결정 대기. 사용자 지정으로 Claude가 게임 문구 최종 검수를 맡는다.
+- [5년 차 가을](CHOICE_CONSEQUENCE_SYSTEM.md#p731) · 본편 자동 진행 240주×10회. 선택 복원 오류 수리. 5언어 저장 재현 50건. 다음은 Claude 원문 검수.
+
 - Claude: [Codex 새 문장 검수](queue_archive/CLAUDE-LOCALE-PROSE-REVIEW-2026-12-16.md). 연인 뒤 지연 반말·다은 존댓말 어긋남, 해설 문장, 일본어 1인칭을 5언어로 고쳤다.
 - [본편 30+10회](queue_archive/ORDER-731-FULL-30.md) · [결말 30×5·10회](INPUT_MATRIX.md#e731) · [월세·건강 643주](INPUT_MATRIX.md#s731).
 - [839·840 26경로·패드](BALANCE.md#tables840).

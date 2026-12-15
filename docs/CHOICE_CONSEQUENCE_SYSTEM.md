@@ -469,6 +469,20 @@ write-once 영수증 저장까지 제품에 연결됐다. 47선택 전부가 cho
 <a id="p731"></a>
 ## 5년 차 가을에 먼저 잡은 약속
 
-[~] 착수 — 만지는 파일: `scenes/MainGame.gd` `systems/YearFiveFilm.gd` `systems/LifeReview.gd` `locale/year_five_choices.json` `tools/YearFiveFilmCheck.gd` `content/events/arc_pre_ending.json` `content/events_en/arc_pre_ending.json` `content/events_ja/arc_pre_ending.json` `content/events_zh-CN/arc_pre_ending.json` `content/events_zh-TW/arc_pre_ending.json` `content/meta/full_game_localization.json` `content/meta/scene_presuppositions.json` `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-731.md` `docs/CHOICE_CONSEQUENCE_SYSTEM.md` `CLAUDE.md` `docs/WORK_LOG.md` `content/meta/event_lifecycle.json` `tools/event_lifecycle.py` `content/meta/release_content_inventory.json` `docs/CONTENT_RATING_INVENTORY.md` `tools/event_director_audit.py` `assets/scene_audio_manifest.json` `assets/scene_direction_manifest.json` `tools/full_game_volume_baseline.json`
+[x] 2026-12-16 구현·기술 검증. [Claude 문장 검수 대기](queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md).
 
 [완주 24회](queue_archive/ORDER-731-FULL-30.md) 중 9월 20회, 10월 21회에 스토리 선택이 한 번이었다. 비어 있는 주에만 두 장면을 넣는다. 9월에는 민준이 도서관의 첫 일자리 모임에 경험담을 보내거나 사적인 약속부터 잡는다. 10월에는 전자의 경우 그때 하는 일로 이야기를 풀고, 후자는 약속 상대와 지금 만날 수 있는지 다시 확인한다. 두 번째 행동이 엔딩과 이후 기록에 남는다. 기존 결말 판정과 특별 경로의 예약 장면을 보존한다.
+
+| 검증 항목 | 근거 |
+|---|---|
+| 도달 경로 | `YEAR_FIVE_FILM_CHECK_OK hyunsu=4 father=4 petition=5 near_goal=1 route=2 readers=5 coda=5 localized=15 walk_endings=20 autumn=13 memories=20x5` |
+| 생산자 ↔ 독자 | `content/events/arc_pre_ending.json:2497–2995` ↔ `scenes/MainGame.gd:7635` · `systems/YearFiveFilm.gd:185,203` · `systems/LifeReview.gd:225–228` |
+| 바꾸는 상태 | W226 도서관 멘탈 −1 → W230 실명 녹음 +60,000원·멘탈 −2 또는 익명 답변 0원 |
+| 포기 시 잃는 것 | W226 도서관 → W230 `arc_y5_october_photo/sound/commute` 닫힘. 사적 약속 → W230 직업별 6종 닫힘 |
+| 서사 위치 | 5년 차 M57·M58, W226~228 → W230~232 → M60 |
+| 장면 계층 | T2 약속·회수 |
+| 닫는 것 | 월별 1회. W228 이별 → W230 `arc_y5_october_free`. W232 이후 새 진입 0 |
+
+- 본편 자동 진행 10회, 240주씩. 실제 표시된 선택지만 지정했다. 8회는 두 달 모두 선택 수가 1→2, 지연 2회는 9월 3→4와 10월 1→2. 225주까지 보유금·체력·멘탈이 이전 기록과 모두 같은 9회와 시장 수치가 달랐던 `trade_cycle_s01` 1회를 구분한다.
+- 같은 시작에서 9월 선택만 바꾼 두 쌍의 최종 잔액은 `diligent_s01` 100,747,490원과 100,687,490원, `people_s01` 89,663,203원과 89,603,203원이다. 각 쌍의 결말은 같고 회고가 다르다. `romance_jiyeon_s01`은 동행을 유지했고 `s02`는 228주 이별 뒤 혼자 걸었다.
+- 디스크에서 읽은 선택 번호가 실수형일 때 회고가 빠지는 문제를 고쳤다. 영향 검사 155종 통과. 이후 5언어 시점·지연 존댓말·신촌 보도블록 문구 수정 뒤 24종 재검사, 선택 화면 960×600 5언어·1280×800 한영 91장, 완주 저장 10개×5언어에서 회고·이후 기록 재현 50/50. 원어민 독해와 정상 속도 몰입 평가는 별도다.
