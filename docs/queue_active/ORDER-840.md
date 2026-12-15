@@ -14,9 +14,9 @@
 [x] [경마 추격·정선 자동 입력](../BALANCE.md#race-chase). 1천 시드·5언어.
 [x] [월말 12회·기준선 12회·패드 11화면](../queue_archive/ORDER-840-MIXED-20261215.md).
 
-[x] [정선 VIP 초대전·세 장소 좌석·회복·30억 대조](../queue_archive/ORDER-840-RETURNS.md). 48회 4,105판. 실기와 중독 조정 판단 대기.
+[x] [정선 VIP 초대전·세 장소 좌석·회복·30억 대조](../queue_archive/ORDER-840-RETURNS.md). 48회 4,105판. 실기 대기.
 
-[~] 착수 — C3·C6 사용자 지시. VIP 감사, 절제와 추격, 8종 5년 전후 비교. 만지는 파일: scenes/ui/CasinoSheet.gd, scenes/{RaceTrack,HoldemClub,JeongseonCasino}.gd, systems/{CasinoRisk,CasinoWallet,GambleSettlement}.gd, tools/{MonthlyMarketRun,FullStoryPolicyRun,GambleStakeLadderCheck,GambleSettlementCheck,CasinoDepthCheck}.gd 및 8종 실행 도구, 관련 검사, BALANCE·검증 보고·큐·WORK_LOG·CLAUDE.
+[x] [8종 전후 30회·4,727판](../queue_archive/ORDER-840-EIGHT.md). 중독도·최고 자산·검사 수리. 다음은 마권 실적과 쌍승 사건 대조.
 
 ## 2026-11-27 실측
 

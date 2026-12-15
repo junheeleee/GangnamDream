@@ -24,6 +24,8 @@ var _bills := false
 var _credit := false
 var _risk := 0
 var _in_play := 0
+var _opening := 0
+var _assets_before := 0.0
 
 
 func caption() -> String:
@@ -81,8 +83,7 @@ func authorize(host: Control, cost: int, retry: Callable, fees := 0) -> bool:
 	var after := int(money) - fees - cost
 	var over := _in_play + cost - int(row.net) > int(row.limit)
 	var bills := after < roundi(GameState.get_monthly_required_cash())
-	var recent: Dictionary = GameState.flags.get(Risk.CREDIT, {})
-	var credit: bool = recent.get("week") == GameState.turn and after < mini(int(recent.get("amount",0)), roundi(GameState.get_loan_total()))
+	var credit := Risk.credit_at_risk(after)
 	var recovery := not played and Risk.recovering(GameState.flags)
 	if not _approved and (over or bills or credit or recovery):
 		pending = true
@@ -93,6 +94,10 @@ func authorize(host: Control, cost: int, retry: Callable, fees := 0) -> bool:
 			retry.call()
 			_approved = false)
 		return false
+	if _in_play == 0:
+		_opening = cost
+		# In baccarat, money still includes fees from earlier hands.
+		_assets_before = GameState.get_total_asset_value() - fees
 	_in_play += cost
 	_over = _over or over
 	_bills = _bills or bills
@@ -122,7 +127,9 @@ func settle(id: String, stake: int, net: float) -> void:
 		book.record(id, roundi(net))
 	else:
 		if not row.is_empty():
-			var delta := Risk.settle(row, stake, roundi(net), not played, _bills, _credit, _over)
+			if _opening > 0:
+				Risk.remember_peak(_assets_before + net)
+			var delta := Risk.settle(row, _opening if _opening > 0 else stake, roundi(net), not played, _bills, _credit, _over)
 			_risk += delta
 			if delta > 0:
 				GameState.modify_hidden_stat("addiction_tendency", delta)
@@ -134,6 +141,7 @@ func settle(id: String, stake: int, net: float) -> void:
 		GameState.stats_changed.emit()
 	played = true
 	_in_play = 0
+	_opening = 0
 	_over = false
 	_bills = false
 	_credit = false

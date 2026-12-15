@@ -907,7 +907,8 @@ func _consult_dealer() -> void:
 	if GameState.money < 3000:
 		_flash(_tr("현금이 부족하다", "Not enough cash"), "#e85d5d"); return
 	GameState.add_money(-3000)
-	GameState.addiction_tendency = clampi(GameState.addiction_tendency + 1, 0, 100)
+	if not FULL_STORY_FLOW.is_full_run():
+		GameState.addiction_tendency = clampi(GameState.addiction_tendency + 1, 0, 100)
 	GameState.stats_changed.emit()
 	# A paid read must not reroll the race or the next card.
 	var read_rng := RandomNumberGenerator.new()
@@ -992,13 +993,14 @@ func _commit_ticket(stake: float) -> void:
 	_phase = Phase.RACE
 	if is_instance_valid(_leave_button):
 		_leave_button.disabled = true
+	if FULL_STORY_FLOW.is_full_run():
+		Risk.evening(Risk.TRACK)
 	GameState.add_money(-stake)
 	AudioManager.play_haptic(&"commit_wager")
 	AudioManager.play_varied("chip_place")
-	var trifecta := _bet_type == BetType.TRIFECTA
-	var add := Risk.race_pressure(last_lost_stake(), roundi(stake), trifecta) if FULL_STORY_FLOW.is_full_run() \
-			else 3 + (4 if _last_lost else 0) + (2 if trifecta else 0)
-	GameState.addiction_tendency = clampi(GameState.addiction_tendency + add, 0, 100)
+	if not FULL_STORY_FLOW.is_full_run():
+		var add := 3 + (4 if _last_lost else 0) + (2 if _bet_type == BetType.TRIFECTA else 0)
+		GameState.addiction_tendency = clampi(GameState.addiction_tendency + add, 0, 100)
 	GameState.gambling_tendency = clampi(GameState.gambling_tendency + 2, 0, 100)
 	GameState.stats_changed.emit()
 	_start_race()
@@ -1426,6 +1428,11 @@ func _finish_race() -> void:
 		BetType.WIN: payout = HR.payout_win(_race, _picks[0], _bet_stake, _finish)
 		BetType.QUINELLA: payout = HR.payout_quinella(_race, _picks[0], _picks[1], _bet_stake, _finish)
 		BetType.TRIFECTA: payout = HR.payout_trifecta(_race, _picks[0], _picks[1], _picks[2], _bet_stake, _finish)
+	if FULL_STORY_FLOW.is_full_run():
+		var row := Risk.evening(Risk.TRACK)
+		# Preserve the previous ticket on saves made before the weekly ledger.
+		row.last_loss = last_lost_stake()
+		Risk.settle_outside(row, roundi(_bet_stake), roundi(payout - _bet_stake), _completed_races == 1, roundi(GameState.money))
 	# The first horse on the player's ticket is also defined for multi-horse bets.
 	# The stake is a whole-ticket result, independent of this horse’s placing.
 	var horse: Dictionary = _race.horses[_picks[0]]
@@ -1442,6 +1449,8 @@ func _finish_race() -> void:
 			break
 	if payout > 0:
 		GameState.add_money(payout)
+		if FULL_STORY_FLOW.is_full_run():
+			Risk.remember_peak(GameState.get_total_asset_value())
 		var profit := payout - _bet_stake
 		AudioManager.play_delayed("chip_collect", 0.16)
 		AudioManager.play_casino_result(profit, float(_bet_stake), profit >= float(_bet_stake) * 10.0)

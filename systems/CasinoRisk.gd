@@ -1,8 +1,10 @@
 extends RefCounted
 ## One limit per open calendar week, shared across games and returns, even after loading.
-## Store the wager history as a fixed-size summary. Stake and net include all hands
-## of a split and all side bets. Baccarat net already excludes outstanding commission.
+## Keep one bounded weekly summary per venue. Compare opening stakes only.
+## Net includes all split hands, doubles, side bets and outstanding commission.
 const KEY := "casino_evening"
+const TRACK := "track_evening"
+const CLUB := "holdem_evening"
 const CREDIT := "casino_recent_credit"
 const RECOVERY_SCENES := ["recovery_first_week", "recovery_relapse_test", "recovery_one_month_clean"]
 
@@ -38,8 +40,32 @@ static func is_chase(last_loss: int, stake: int) -> bool:
 	return last_loss > 0 and stake >= last_loss * 2
 
 
-static func race_pressure(last_loss: int, stake: int, trifecta: bool) -> int:
-	return 3 + (2 if trifecta else 0) + (8 if is_chase(last_loss, stake) else 0)
+static func credit_at_risk(after: int) -> bool:
+	var recent: Dictionary = GameState.flags.get(CREDIT, {})
+	return recent.get("week") == GameState.turn and after < mini(int(recent.get("amount", 0)), roundi(GameState.get_loan_total()))
+
+
+# Only a settled result can change the lifetime high. Do not run ending checks
+# while the table still owns the controls or credit the wallet a second time.
+static func remember_peak(assets: float) -> void:
+	GameState.peak_asset = maxf(GameState.peak_asset, assets)
+
+
+static func evening(key: String) -> Dictionary:
+	var row: Dictionary = GameState.flags.get(key, {})
+	if row.get("week") != GameState.turn:
+		row = fresh(GameState.turn, roundi(GameState.money), 0, roundi(GameState.get_total_asset_value()))
+		GameState.flags[key] = row
+	return row
+
+
+# Race and poker have no player-set casino limit. Use the actual cash exposed
+# at the time of commitment, not the ticket payout or the entire poker stack.
+static func settle_outside(row: Dictionary, opening: int, net: int, first: bool, exposed_cash: int) -> void:
+	var bills := exposed_cash < roundi(GameState.get_monthly_required_cash())
+	var delta := settle(row, opening, net, first, bills, credit_at_risk(exposed_cash), false)
+	if delta > 0:
+		GameState.modify_hidden_stat("addiction_tendency", delta)
 
 
 static func settle(row: Dictionary, stake: int, net: int, first: bool, bills: bool, credit: bool, over: bool) -> int:

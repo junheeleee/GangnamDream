@@ -1,4 +1,5 @@
 extends Control
+const Risk := preload("res://systems/CasinoRisk.gd")
 const Room := preload("res://scenes/ui/CasinoSheet.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## HoldemClub — 지하 홀덤 클럽 시각 레이어.
@@ -76,6 +77,8 @@ var _hand_history: Array = []     # [{won, net, hand_rank, desc}]
 var _session_won: int = 0
 var _session_lost: int = 0
 var _custom_raise_amount: int = 0  # 커스텀 레이즈 입력값 (0이면 미입력)
+var _forced_chips := 0
+var _risk_started := false
 var _hand_start_stack: int = 0    # 이번 손 블라인드 차감 전 보유 칩
 # UI 노드
 var _header_lbl: RichTextLabel
@@ -152,6 +155,7 @@ func _apply_stake_ladder() -> void:
 		_buy_in = int(_session_buyins[0])
 
 func _open_session() -> void:
+	_risk_started = false
 	_session_won = 0
 	_session_lost = 0
 	_hand_history.clear()
@@ -485,6 +489,7 @@ func _deal_next_hand() -> void:
 	# 포스트 블라인드 (플레이어=SB, opp1=BB)
 	_post_blind(sb - 1, _small_blind(), sb == 0)
 	_post_blind(bb - 1, _big_blind(), bb == 0)
+	_forced_chips = _committed[0]
 	_max_bet = _big_blind()
 	_phase = Phase.PREFLOP
 	_action_idx = 0
@@ -1376,6 +1381,7 @@ func _do_showdown() -> void:
 	var msg_parts: Array = []
 	var hand_net := _player_stack - _hand_start_stack
 	_net_session = _player_stack - _buy_in
+	_record_hand_risk(hand_net)
 	var winner_name := _player_display_name() if winner_idx == -1 else _opp_name(winner_idx)
 	if _winning_seats.size() > 1:
 		var names := PackedStringArray()
@@ -1401,7 +1407,8 @@ func _do_showdown() -> void:
 		_screen_flash(Color("#f0b429"), 0.22, 0.42)
 	elif hand_net < 0:
 		_session_lost += 1
-		GameState.modify_hidden_stat("addiction_tendency", 2)
+		if not FULL_STORY_FLOW.is_full_run():
+			GameState.modify_hidden_stat("addiction_tendency", 2)
 		AudioManager.play_casino_result(float(hand_net), maxf(float(_buy_in), 1.0))
 		_screen_flash(Color("#d73a49"), 0.22, 0.38)
 		_shake_node(_content_root, 8.0, 0.28)
@@ -1461,8 +1468,27 @@ func _show_showdown_buttons() -> void:
 	_add_pad_hint(vbox, _showdown_legend)
 
 # ── 결과 화면 ─────────────────────────────────────────────────────
+func _record_hand_risk(net: int) -> void:
+	if not FULL_STORY_FLOW.is_full_run():
+		return
+	# Cash does not move until checkout. Only the stack less the original
+	# buy-in is cashable profit. A fold with just forced blinds is neutral.
+	Risk.remember_peak(GameState.get_total_asset_value() + (_player_stack - _buy_in))
+	if _committed[0] <= _forced_chips:
+		return
+	var row := Risk.evening(Risk.CLUB)
+	var exposed := roundi(GameState.money) + (_hand_start_stack - _buy_in) - _committed[0]
+	# A larger pot on the same seat is not a new buy-in. Compare the first
+	# voluntary hand only against the last losing visit this week.
+	Risk.settle_outside(row, _buy_in if not _risk_started else 0, net, not _risk_started, exposed)
+	_risk_started = true
+
+
 func _show_result_screen() -> void:
+	var live_fold := _is_player_action_waiting()
 	if not _enter_result_phase(): return
+	if live_fold:
+		_record_hand_risk(_player_stack - _hand_start_stack)
 	_clear_content()
 	var vb := _content_vbox()
 
@@ -1514,16 +1540,19 @@ func _show_result_screen() -> void:
 
 
 	# GameState 반영
+	if _risk_started:
+		var row := Risk.evening(Risk.CLUB)
+		row.last_loss = _buy_in if net < 0 else 0
 	GameState.add_money(float(_player_stack - _buy_in))
 	if net > 0:
 		GameState.add_log(_tr("홀덤 클럽에서 %s 땄다.", "Won %s at the hold'em club.") % _fmt(net), "money")
 		GameState.modify_hidden_stat("gambling_tendency", 5)
-		if GameState.addiction_tendency < 50:
+		if not FULL_STORY_FLOW.is_full_run() and GameState.addiction_tendency < 50:
 			GameState.modify_hidden_stat("addiction_tendency", 3)
 	elif net < 0:
 		GameState.add_log(_tr("홀덤 클럽에서 %s 잃었다.", "Lost %s at the hold'em club.") % _fmt(-net), "money")
 		GameState.modify_hidden_stat("stress", 5)
-		if net < -200_000:
+		if not FULL_STORY_FLOW.is_full_run() and net < -200_000:
 			GameState.modify_hidden_stat("addiction_tendency", 4)
 	# 마스터리 기록
 	MetaProgression.record_minigame_play("holdem")

@@ -4116,6 +4116,7 @@
     },
     {
       "tool": "tools/InputMatrixCheck.tscn",
+      "pre_autoload_qa": true,
       "godot": true,
       "why": "입력·해상도·글리프·Steam Input",
       "paths": [

@@ -10,11 +10,20 @@ var _venue_filter := OS.get_environment("MARKET_VENUE")
 # restores a save, grants a job, unlocks a room or injects a balance.
 var _support := OS.get_environment("MARKET_SUPPORT")
 var _horse_target := -1
+var _late_care := OS.get_environment("MARKET_STRETCH") == "late"
+var _stretch := _late_care or OS.get_environment("MARKET_STRETCH") == "1"
 var _challenge := OS.get_environment("MARKET_CHALLENGE") == "1"
 
 # Give every strategy the same fallback if the rescue job is actually offered.
 func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	var pick := super(current, visible_indices)
+	var invitations := ["arc_sangchul_casino_decision", "gamble_high_room_invite"]
+	if _venue_filter == "holdem":
+		invitations.append_array(["arc_sangchul_03_network", "holdem_first_visit"])
+	if _stretch and current.get("id") in invitations and 0 in visible_indices:
+		_policy_pick_by_occurrence[_story_occurrence_id] = 0
+		print("INVITE_ACCEPT ", GameState.turn, " ", current.id)
+		return 0
 	if _support in ["group", "family"]:
 		var branch := int(_support == "family")
 		var preferred := -1
@@ -200,3 +209,133 @@ func _challenge_ticket(track: TRACK) -> void:
 	else:
 		print("CHALLENGE_ODDS ", GameState.turn, " ", track._current_odds())
 		await _send_key(KEY_ENTER)
+
+
+# Optional single-game path. Use the actual lobby card and table controls each
+# month. The policy never inspects the shoe, dice, wheel or future payments.
+const WHEEL := preload("res://scenes/RouletteTable.gd")
+var _game_filter := OS.get_environment("MARKET_GAME")
+
+
+func _drive_casino(main: Node) -> bool:
+	if _game_filter.is_empty() or _venue_filter != "casino":
+		return await super(main)
+	var lobby: Node = main.jeongseon_casino
+	var table: Node = lobby._active_game
+	var limit := int(_profile.get("casino_spins_per_visit", 5))
+	if await _drive_casino_sheet(lobby) or await _drive_casino_sheet(table):
+		return true
+	if lobby.visible:
+		if _leave_casino or lobby._session_rounds >= limit or GameState.money < 10000:
+			print("TABLE_END ", GameState.turn, " ", _game_filter, " ", lobby._session_rounds, " ", lobby.wallet.row)
+			_leave_casino = false
+			await _send_key(KEY_ESCAPE)
+		elif lobby._game_entries[lobby._pad_game_idx].tutorial_id == _game_filter:
+			await _send_key(KEY_ENTER)
+		else:
+			await _send_key(KEY_RIGHT)
+		return true
+	if not is_instance_valid(table) or not table.visible:
+		return false
+	if lobby._active_game_id != _game_filter:
+		_fail("Unexpected table: " + str(lobby._active_game_id))
+		return true
+	if _game_filter == "blackjack":
+		if _larger_tables() and not table._lesson_open and table._phase == BLACKJACK_TABLE.Phase.BETTING and not _leave_casino and table._rounds < limit and GameState.money >= 10000:
+			await _choose_chip(table._stake, _table_target(table))
+		else:
+			await _drive_blackjack(table, limit)
+		return true
+	# The five remaining tables share idle / animating / result phases.
+	var phase := int(table._phase)
+	if phase == 1:
+		await get_tree().create_timer(0.1).timeout
+	elif _leave_casino or int(table._rounds) >= limit or GameState.money < 10000:
+		await _send_key(KEY_ESCAPE)
+	elif phase == 2:
+		await _send_key(KEY_ENTER)
+	else:
+		await _place_table_chip(table)
+	return true
+
+
+func _place_table_chip(table: Node) -> void:
+	var stake := int(table._active_stake if _game_filter in ["baccarat", "slot"] else table._stake)
+	var target_chip := _table_target(table)
+	if stake != target_chip:
+		await _choose_chip(stake, target_chip)
+		return
+	match _game_filter:
+		"baccarat":
+			var target: String = table._pad_target()
+			if table._total_bet() > 0:
+				await _send_key(KEY_ENTER if target == "DEAL" else KEY_DOWN)
+			elif target == "DEAL":
+				await _send_key(KEY_UP)
+			else:
+				await _send_key(KEY_ENTER if target == "B" else KEY_RIGHT)
+		"roulette":
+			if table._bet_amount > 0:
+				await _send_key(KEY_ENTER if table._pad_mode == WHEEL.PadMode.ACTION else KEY_DOWN)
+			elif table._pad_mode == WHEEL.PadMode.ACTION or table._pad_outside_idx != 0:
+				await _send_key(KEY_UP)
+			else:
+				await _send_key(KEY_ENTER)
+		"slot", "daisai", "bigwheel":
+			await _send_key(KEY_ENTER)
+		_:
+			_fail("Unknown table: " + _game_filter)
+
+
+# The stretch run accepts both actual invitations and prioritizes health
+# choices outside the tables. The normal matched comparison never enables it.
+func _choice_policy() -> Dictionary:
+	var policy := super()
+	if not _stretch or (_late_care and GameState.turn < 120):
+		return policy
+	var careful := policy.duplicate(true)
+	careful.effect_weights.merge({"health": 3.0, "mental": 2.0}, true)
+	return careful
+
+
+func _larger_tables() -> bool:
+	return _stretch and GameState.turn >= 97
+
+
+func _drive_holdem(club: Node) -> void:
+	if _larger_tables() and club._phase == HOLDEM_PHASE_SETUP and not club._debt_scene_open:
+		var target := 0
+		for amount: int in club._affordable_buyins():
+			if amount <= GameState.money - GameState.get_monthly_required_cash():
+				target = maxi(target, amount)
+		if target == 0:
+			await _send_key(KEY_ESCAPE)
+		else:
+			await _send_key(KEY_ENTER if club._buy_in == target else (KEY_LEFT if club._buy_in > target else KEY_RIGHT))
+		return
+	await super(club)
+
+
+func _drive_casino_sheet(host: Node) -> bool:
+	if _larger_tables() and is_instance_valid(host):
+		var sheet := host.get_node_or_null("CasinoSheet")
+		if is_instance_valid(sheet) and sheet.is_visible_in_tree() and sheet.controls.front() is HSlider:
+			var slider: HSlider = sheet.controls.front()
+			slider.value = maxf(0, slider.max_value - 1)
+	return await super(host)
+
+
+func _table_target(table: Node) -> int:
+	if not _larger_tables():
+		return 10000
+	var chips: Array = table._session_stakes if _game_filter in ["blackjack", "baccarat"] else table.STAKE_OPTIONS
+	var cap := mini(int(table.wallet.row.limit) / 5, roundi(GameState.money - GameState.get_monthly_required_cash()))
+	var target := 10000
+	for chip: int in chips:
+		if chip <= cap:
+			target = maxi(chip, target)
+	return target
+
+
+func _choose_chip(stake: int, target: int) -> void:
+	await _send_key(KEY_ENTER if stake == target else (KEY_PAGEUP if stake > target else KEY_PAGEDOWN))

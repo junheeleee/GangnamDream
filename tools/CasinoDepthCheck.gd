@@ -25,6 +25,7 @@ func _ready() -> void:
 	AudioManager.sfx_enabled = false
 	_check_table_navigation()
 	_check_distributions()
+	_check_opening_and_peak()
 	await _check_limits()
 	await _check_pending_tables()
 	_check_ledger()
@@ -510,6 +511,48 @@ func _check_pending_tables() -> void:
 			path + " wager was changed, lost or credited twice")
 		table.queue_free()
 		await get_tree().process_frame
+
+
+# Two 10k blackjack openings with a double on the second hand must not
+# look like chasing. A later 20k opening does count, even on a win.
+func _check_opening_and_peak() -> void:
+	const Wallet := preload("res://systems/CasinoWallet.gd")
+	_fresh(true, {}, 149, 5000000)
+	var wallet := Wallet.new()
+	wallet.set_limit(200000)
+	for n in 3:
+		var chip := 10000 if n < 2 else 20000
+		_expect(wallet.authorize(null, chip, Callable()), "ordinary opening refused")
+		wallet.add_money(-chip)
+		if n == 1:
+			_expect(wallet.authorize(null, chip, Callable()), "ordinary double refused")
+			wallet.add_money(-chip)
+		if n == 2:
+			wallet.add_money(40000)
+		var total := chip * 2 if n == 1 else chip
+		wallet.settle("blackjack", total, chip if n == 2 else -total)
+		_expect(wallet.row.chases == int(n == 2), "bet escalation included split/double")
+	_expect(wallet.row.net == -10000 and GameState.addiction_tendency == 4, "wrong exposure or chase delta")
+
+	# Commission from previous hands is still in cash until the player leaves.
+	# Cross the goal by exactly one settled chip, then fall below it in the
+	# same session. Neither gross cash nor the next hand should rewrite it.
+	_fresh(true, {}, 149, 5000000)
+	var goal := int(GameState.GANGNAM_TARGET)
+	GameState.add_settled_cash(goal - 19000 - GameState.get_total_asset_value())
+	wallet = Wallet.new()
+	wallet.set_limit(200000)
+	for i in 3:
+		_expect(wallet.authorize(null, 10000, Callable(), i * 500), "baccarat refused")
+		wallet.add_money(-10000)
+		if i < 2:
+			wallet.add_money(20000)
+		wallet.settle("baccarat", 10000, 9500 if i < 2 else -10000)
+		_expect(GameState.peak_asset == (goal - 9500 if i == 0 else goal), "fees in peak or lost intra-visit goal")
+	wallet.add_money(-1000)
+	_expect(GameState.get_total_asset_value() == goal - 10000 and not GameState.is_game_over, "goal changed actual settlement or ended the game mid-session")
+	var restored: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize()))
+	_expect(restored.peak_asset == goal, "transient peak did not serialize")
 
 
 func _check_limits() -> void:

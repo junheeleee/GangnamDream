@@ -17,6 +17,7 @@ func _ready() -> void:
 	_check_tiers()
 	await _check_tables()
 	await _check_chasing()
+	await _check_hand_pressure()
 	if OS.get_environment("MARKET_COMPARE") == "1":
 		_matched_trials()
 	GameState.flags.erase(FLOW.STATE_KEY)
@@ -26,7 +27,7 @@ func _ready() -> void:
 			push_error("GAMBLE_STAKE_LADDER_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("GAMBLE_STAKE_LADDER_CHECK_OK tiers=%d gates=11 tables=1 legacy=1 chase=1" % (LADDER.ledger().get("tiers", []) as Array).size())
+	print("GAMBLE_STAKE_LADDER_CHECK_OK tiers=%d gates=11 tables=1 legacy=1 chase=1 forced=1 rebuy=1 peak=1" % (LADDER.ledger().get("tiers", []) as Array).size())
 	get_tree().quit(0)
 
 
@@ -128,9 +129,6 @@ func _check_chasing() -> void:
 	const RISK := preload("res://systems/CasinoRisk.gd")
 	_expect(not RISK.is_chase(0, 100000) and not RISK.is_chase(30000, 59999)
 		and RISK.is_chase(30000, 60000), "double-stake boundary")
-	_expect(RISK.race_pressure(30000, 10000, false) == 3
-		and RISK.race_pressure(30000, 30000, false) == 3
-		and RISK.race_pressure(30000, 100000, true) == 13, "ordinary and exotic ticket costs")
 	GameState.start_new_game()
 	GameState.turn = 80
 	GameState.flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
@@ -153,6 +151,8 @@ func _check_chasing() -> void:
 	track._on_exit()
 	var restored: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize()))
 	GameState.flags["horse_world"] = restored.flags.horse_world
+	GameState.flags[RISK.TRACK] = restored.flags[RISK.TRACK]
+	_expect(GameState.addiction_tendency == 0, "small trifecta penalized on its own")
 	track.open()
 	track._set_bet_type(TRACK.BetType.WIN)
 	track._new_race()
@@ -180,10 +180,11 @@ func _check_chasing() -> void:
 		await driver._drive_racetrack(track)
 	_expect(track._phase == TRACK.Phase.RACE and track._bet_stake == 30000, "the driver skipped a stake")
 	track._place_bet(30000)
-	_expect(GameState.money == cash - 30000 and GameState.addiction_tendency == before + 11,
+	_expect(GameState.money == cash - 30000 and GameState.addiction_tendency == before,
 		"a second accept counted another payment or pressure")
 	track._finish = track._race.horses.duplicate()
 	track._finish_race()
+	_expect(GameState.addiction_tendency == before + 4, "one real chase, charged once even on a win")
 	_expect(track.last_lost_stake() == 0, "a winning ticket did not clear the loss")
 	track._world.last_finished_ticket.lost_stake = 30000
 	GameState.turn += 1
@@ -195,6 +196,53 @@ func _check_chasing() -> void:
 	track.queue_free()
 	driver.queue_free()
 	await get_tree().process_frame
+
+func _check_hand_pressure() -> void:
+	const RISK := preload("res://systems/CasinoRisk.gd")
+	GameState.start_new_game()
+	GameState.flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
+	GameState.turn = 149
+	GameState.add_settled_cash(5000000.0 - GameState.money)
+	var club := CLUB.new()
+	add_child(club)
+	club._open_session()
+	club._buy_in = 50000
+	club._hand_start_stack = 50000
+	club._forced_chips = 10000
+	club._committed[0] = 10000
+	club._player_stack = 40000
+	club._record_hand_risk(-10000)
+	_expect(not GameState.flags.has(RISK.CLUB) and GameState.addiction_tendency == 0, "blind-only fold was a voluntary wager")
+	club._committed[0] = 20000
+	club._player_stack = 30000
+	club._record_hand_risk(-20000)
+	club._phase = CLUB.Phase.SHOWDOWN
+	club._show_result_screen()
+	_expect(GameState.money == 4980000 and GameState.addiction_tendency == 0, "small loss at checkout")
+	var restored: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize()))
+	GameState.flags[RISK.CLUB] = restored.flags[RISK.CLUB]
+	club._open_session()
+	club._buy_in = 100000
+	club._hand_start_stack = 100000
+	club._committed[0] = 30000
+	club._player_stack = 130000
+	club._record_hand_risk(30000)
+	_expect(GameState.addiction_tendency == 4, "doubled losing buy-in did not survive reload")
+	club._hand_start_stack = 130000
+	club._committed[0] = 80000
+	club._player_stack = 150000
+	club._record_hand_risk(20000)
+	var peak := float(GameState.peak_asset)
+	_expect(peak == GameState.get_total_asset_value() + 50000, "poker high included original buy-in")
+	club._phase = CLUB.Phase.SHOWDOWN
+	club._show_result_screen()
+	_expect(GameState.addiction_tendency == 4 and GameState.flags[RISK.CLUB].chases == 1, "larger pot or winning checkout was charged")
+	_expect(GameState.get_total_asset_value() == peak, "chip and checkout values disagree")
+	GameState.turn += 1
+	_expect(RISK.evening(RISK.CLUB).charged == 0 and RISK.evening(RISK.CLUB).last_loss == 0, "old rebuy penalty rolled over")
+	club.queue_free()
+	await get_tree().process_frame
+
 
 # Optional matched comparison on a frozen field. The same shuffled shoe/race
 # is scored for every policy. None of these calls changes a player's state.
