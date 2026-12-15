@@ -4819,6 +4819,11 @@ func _refresh_story_choice_language() -> void:
 			var perceived: String = _moral_perception_text(choice.get("text_if_moral", {}), base_text)
 			# UI 재질 원칙: 선택지는 번호 접두 없이 말과 행동만 보인다(순서는 메타에 남는다).
 			button.text = "  %s" % _fmt(perceived)
+			var strip := group.get_node_or_null("BodyPreview")
+			if strip != null:
+				group.remove_child(strip)
+				strip.queue_free()
+				_add_choice_budget(group, button, choice, choice_index)
 	if is_instance_valid(_choice_countdown_label) and _choice_countdown_deadline_msec > 0:
 		var remaining := maxf(
 			0.0, float(_choice_countdown_deadline_msec - Time.get_ticks_msec()) / 1000.0)
@@ -10955,6 +10960,44 @@ func _blocked_choice_text(choice: Dictionary) -> String:
 	var line := preload("res://systems/StoryChoiceConditions.gd").blocked_line(choice)
 	return "%s  ·  %s" % [_fmt(str(choice.get("text", ""))), line]
 
+# Stay within the authored physical/mental warnings. Other story choices
+# keep their existing cost-only hints and do not expose hidden outcomes.
+func _is_body_decision(id: String) -> bool:
+	if id == W161_BODY_SIGNAL: return true
+	const Bands := preload("res://systems/BodyBandScenes.gd")
+	for bands in Bands.SCENES.values():
+		for ids in bands.values():
+			if id in ids: return true
+	return false
+
+
+func _body_choice_band(group: Container, band: HFlowContainer, choice: Dictionary) -> void:
+	var backing := PanelContainer.new()
+	backing.name = "BodyPreview"
+	backing.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UIStyle.beat_panel(backing, Color(Readout.Brand.INK, 0.91), Vector4(14, 4, 14, 4))
+	group.add_child(backing)
+	backing.add_child(band)
+	band.alignment = FlowContainer.ALIGNMENT_BEGIN
+	UIStyle.override_constant(band, "h_separation", 20)
+	var view := LIVING.immediate_body(choice.get("effects", {}), GameState.health, GameState.mental)
+	var timing := UIStyle.make_label(LIVING.phrase("immediate"), 16, Readout.MUTED.to_html())
+	timing.clip_text = false
+	timing.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	band.add_child(timing)
+	for stat in [["hp", GameState.health, view.health], ["mind", GameState.mental, view.mental]]:
+		Readout.inline_value(band, Readout.title(stat[0]), "%d → %d" % [stat[1], stat[2]],
+				Readout.sign_color(stat[2] - stat[1]), 20)
+	if view.risk != "":
+		var warning := UIStyle.make_label(LIVING.phrase(view.risk), 18, Readout.LOSS.to_html(), true)
+		warning.name = "BodyWarning"
+		warning.clip_text = false
+		warning.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		band.add_child(warning)
+	if view.pay > 0:
+		Readout.inline_value(band, LIVING.phrase("pay_now"), "+" + LIVING.won(view.pay), Readout.Brand.PAPER)
+
+
 func _add_choice_budget(group: Container, button: Button, choice: Dictionary, index: int) -> void:
 	const Career := preload("res://systems/CareerLife.gd")
 	var quote: Dictionary = Career.wedding_terms(_current, index) if _current.get("id") == Career.WEDDING else LIVING.choice_note(choice)
@@ -10968,12 +11011,16 @@ func _add_choice_budget(group: Container, button: Button, choice: Dictionary, in
 			var deposit := int(next.deposit) - int(home.deposit)
 			var rent := int(next.expense) - int(home.expense)
 			quote = {"room": true, "cost": deposit, "left": rent}
-	if quote.is_empty() and extra.is_empty(): return
+	var body := _is_body_decision(str(_current.get("id", "")))
+	if not body and quote.is_empty() and extra.is_empty(): return
 	var band := HFlowContainer.new()
 	band.alignment = FlowContainer.ALIGNMENT_END
 	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UIStyle.override_constant(band, "h_separation", 24)
-	group.add_child(band)
+	if body:
+		_body_choice_band(group, band, choice)
+	else:
+		group.add_child(band)
 	if not quote.is_empty():
 		if quote.get("room", false):
 			for key in ["cost", "left"]:

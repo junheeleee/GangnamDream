@@ -11,6 +11,7 @@ var _failures: Array[String] = []
 func _ready() -> void:
 	await get_tree().process_frame
 	_check_bands()
+	_check_immediate_costs()
 	_check_transitions()
 	_check_job_premise()
 	_check_json_round_trip()
@@ -40,6 +41,27 @@ func _take(flags: Dictionary, health: float, mental: float, turn: int,
 		has_job: bool = false) -> String:
 	return BODY.take_scene(flags, {"health": health, "mental": mental}, turn,
 		has_job, _exists)
+
+
+func _check_immediate_costs() -> void:
+	const Budget := preload("res://systems/LivingBudget.gd")
+	var hp_before: int = GameState.health
+	var mind_before: int = GameState.mental
+	var money_before: float = GameState.money
+	for plan in [
+		["drama_burnout_warning", 8, 66, [[23, 87, "", 0], [2, 58, "push_risk", 300000], [16, 84, "", 0]]],
+		["arc_36_body_signal", 10, 45, [[15, 43, "", 0], [13, 48, "", 0], [5, 42, "push_risk", 0]]],
+		["health_mental_burnout_signal", 99, 3, [[100, 11, "", 0], [99, 0, "mind_risk", 0]]],
+	]:
+		var event: Dictionary = DataRegistry.find_event(plan[0])
+		_expect(event.get("choices", []).size() == plan[3].size(), "missing preview choices for " + plan[0])
+		for i in mini(event.get("choices", []).size(), plan[3].size()):
+			var state := Budget.immediate_body(event.choices[i].effects, plan[1], plan[2])
+			_expect([state.health, state.mental, state.risk, state.pay] == plan[3][i], "wrong immediate cost %s/%s" % [plan[0], i])
+	_expect(Budget.immediate_body({"health": -1}, 21, 30).risk == "", "20 is not collapse")
+	_expect(Budget.immediate_body({"health": -1}, 20, 30).risk == "push_risk", "drop to 19 must warn")
+	_expect(Budget.immediate_body({"mental": 5, "stress": 6}, 10, 98).mental == 94, "stat bounds apply in order")
+	_expect(GameState.health == hp_before and GameState.mental == mind_before and GameState.money == money_before, "preview spent a resource")
 
 
 func _check_bands() -> void:

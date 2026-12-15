@@ -18,6 +18,7 @@ var journal_button: Button
 var details_button: Button
 var offer_broker := false
 var budget_row: HBoxContainer
+var rent_row: HBoxContainer
 var planner: Button
 var passbook: Control
 var offer_race := false
@@ -183,6 +184,12 @@ func _ready() -> void:
 	now.visible = not live_cash.is_empty()
 	sheet.add_child(now)
 	# This is a live projection, separate from the closed month's ledger.
+	var last := preload("res://systems/FullStoryFlow.gd").last_turn()
+	if closing_turn > 0 and closing_turn < last and GameState.turn == closing_turn + 1 and GameState.get_housing_expense() > 0:
+		Readout._line(sheet, Vector2(0, 1))
+		rent_row = Readout.row(sheet, 22)
+		rent_row.name = "NextRent"
+		_refresh_rent()
 	if demo and closing_turn < Flavor.YEAR_ONE_WEEKS and GameState.turn == closing_turn + 1:
 		Readout._line(sheet, Vector2(0, 1))
 		budget_row = Readout.row(sheet, 12)
@@ -344,6 +351,29 @@ func _open_planner(column: Control) -> void:
 		planner.grab_focus())
 
 
+func _refresh_rent() -> void:
+	if not is_instance_valid(rent_row): return
+	Readout.clear(rent_row)
+	var view := Readout.Budget.rent_now(roundi(GameState.money), roundi(GameState.get_housing_expense()))
+	rent_row.visible = not view.is_empty()
+	if view.is_empty(): return
+	Readout.inline_value(rent_row, Readout.Budget.phrase("rent_due"), Readout.Budget.won(view.rent), Readout.Brand.PAPER, 20)
+	var basis := UIStyle.make_wrap_label(Readout.Budget.phrase(view.basis), 17, Readout.MUTED.to_html())
+	basis.size_flags_horizontal = SIZE_EXPAND_FILL
+	basis.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	basis.mouse_filter = MOUSE_FILTER_IGNORE
+	rent_row.add_child(basis)
+	var caption := UIStyle.make_label(Readout.Budget.phrase(view.label), 18, Readout.Brand.PAPER_HEX)
+	caption.clip_text = false
+	rent_row.add_child(caption)
+	if view.left != 0:
+		var color := Readout.LOSS if view.left < 0 else Readout.Brand.GOLD
+		var amount := UIStyle.make_label(Readout.Budget.won(absi(view.left)), 23, color.to_html(), true)
+		amount.name = "RentDifference"
+		amount.clip_text = false
+		rent_row.add_child(amount)
+
+
 func _refresh_budget() -> void:
 	if not is_instance_valid(budget_row):
 		return
@@ -376,7 +406,8 @@ func _open_room(column: Control) -> void:
 		if starting_cash != GameState.money:
 			now.text = preload("res://systems/YearOneFilm.gd").line("month_now")+"  "+LocaleManager.format_whole_won(roundi(GameState.money))
 			now.show()
-			_refresh_budget()
+		_refresh_rent()
+		_refresh_budget()
 		column.show()
 		room_button.grab_focus())
 	add_child(room)

@@ -224,6 +224,35 @@ static func position(cost := 0) -> Dictionary:
 	return view
 
 
+# A cash comparison, not position(): no future wages, food or loan interest.
+# Negative cash already includes the overdue amount. Never count it twice.
+static func rent_now(cash: int, rent: int) -> Dictionary:
+	if rent <= 0: return {}
+	var left := cash - rent
+	return {"rent": rent, "left": left, "basis": "rent_arrears" if cash < 0 else "rent_basis",
+		"label": "rent_need" if left < 0 else ("rent_exact" if left == 0 else "rent_left")}
+
+
+# Match apply_effects in authored order. Weekly recovery, meals and routine
+# costs happen separately and must not be promised by the choice preview.
+static func immediate_body(effects: Dictionary, hp: int, mind: int) -> Dictionary:
+	const Bands := preload("res://systems/BodyBandScenes.gd")
+	var body := hp
+	var mood := mind
+	for key in effects:
+		match key:
+			"health": body = clampi(body + int(effects[key]), 0, 100)
+			"mental": mood = clampi(mood + int(effects[key]), 0, 100)
+			"stress": mood = clampi(mood - int(effects[key]), 0, 100)
+	var risk := ""
+	if body < hp and Bands.band_of(body) == Bands.BAND_COLLAPSE:
+		risk = "push_risk"
+	elif mood < mind and Bands.band_of(mood) == Bands.BAND_COLLAPSE:
+		risk = "mind_risk"
+	return {"health": body, "mental": mood, "risk": risk,
+		"pay": maxi(0, roundi(GameState.settle_cash(float(effects.get("money", 0)))))}
+
+
 static func choice_note(choice: Dictionary) -> Dictionary:
 	if choice.has("market_buy") or choice.has("housing_upgrade") or choice.has("opportunity"):
 		return {}

@@ -55,6 +55,76 @@
     "zh-CN": "关闭",
     "zh-TW": "關閉"
   },
+  "rent_due": {
+    "ko": "다음 월세",
+    "en": "Next rent",
+    "ja": "次の家賃",
+    "zh-CN": "下次房租",
+    "zh-TW": "下次房租"
+  },
+  "rent_basis": {
+    "ko": "현재 현금 기준 · 다음 급여 제외",
+    "en": "Cash now, before next pay",
+    "ja": "現在の手持ちで計算・次の給与は除く",
+    "zh-CN": "按现有现金计算，不含下次工资",
+    "zh-TW": "按現有現金計算，不含下次薪資"
+  },
+  "rent_arrears": {
+    "ko": "미납액 포함 · 다음 급여 제외",
+    "en": "Includes arrears, before next pay",
+    "ja": "未払い分を含む・次の給与は除く",
+    "zh-CN": "含欠款，不含下次工资",
+    "zh-TW": "含欠款，不含下次薪資"
+  },
+  "rent_need": {
+    "ko": "부족액",
+    "en": "Short by",
+    "ja": "不足額",
+    "zh-CN": "还差",
+    "zh-TW": "還差"
+  },
+  "rent_left": {
+    "ko": "월세 내고 남는 돈",
+    "en": "Left after rent",
+    "ja": "家賃を払った残り",
+    "zh-CN": "交租后剩余",
+    "zh-TW": "繳租後剩餘"
+  },
+  "rent_exact": {
+    "ko": "월세에 딱 맞아요",
+    "en": "Exactly enough for rent",
+    "ja": "家賃ぴったり",
+    "zh-CN": "刚好够交租",
+    "zh-TW": "剛好夠繳租"
+  },
+  "immediate": {
+    "ko": "선택 직후",
+    "en": "Immediately",
+    "ja": "選択直後",
+    "zh-CN": "选择后立即生效",
+    "zh-TW": "選擇後立即生效"
+  },
+  "push_risk": {
+    "ko": "쓰러질 위험",
+    "en": "Risk of collapse",
+    "ja": "倒れるおそれ",
+    "zh-CN": "有晕倒风险",
+    "zh-TW": "有昏倒風險"
+  },
+  "mind_risk": {
+    "ko": "멘탈 한계",
+    "en": "At breaking point",
+    "ja": "心が限界に近い",
+    "zh-CN": "精神濒临崩溃",
+    "zh-TW": "精神瀕臨崩潰"
+  },
+  "pay_now": {
+    "ko": "수입",
+    "en": "Income",
+    "ja": "収入",
+    "zh-CN": "收入",
+    "zh-TW": "收入"
+  },
   "after": {
     "ko": "지출 후 여유",
     "en": "Left after cost",

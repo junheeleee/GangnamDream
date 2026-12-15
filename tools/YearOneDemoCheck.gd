@@ -35,6 +35,16 @@ func _prepare_contract() -> bool:
 
 
 func _check_rent_reserve_replay() -> bool:
+	const Budget := preload("res://systems/LivingBudget.gd")
+	for entry in [[398800, -251200, "rent_need"], [650000, 0, "rent_exact"],
+			[700000, 50000, "rent_left"], [-50000, -700000, "rent_need"]]:
+		var review := Budget.rent_now(entry[0], 650000)
+		if review.left != entry[1] or review.label != entry[2] or (review.basis == "rent_arrears") != (entry[0] < 0):
+			_errors.append("cash versus rent included expected income or counted arrears twice")
+			return false
+	if not Budget.rent_now(300000, 0).is_empty():
+		_errors.append("rent shown without a bill")
+		return false
 	var reserve := preload("res://systems/RentReserve.gd")
 	var view := {"rent_reserve": {"due": 8, "amount": 650000}}
 	var pending := {"closing_turn": 8, "closing_money": 52300}
@@ -747,8 +757,15 @@ func _check_budget(desk: Node, week: int) -> bool:
 	if not progress or progress.text != preload("res://systems/YearOneFilm.gd").line("demo_month") % (week / 4):
 		return false
 	var value := desk.find_child("BudgetValue", true, false) as Label
+	var rent := desk.find_child("NextRent", true, false) as Control
 	if week == 48:
-		return value == null and desk.planner == null
+		return value == null and desk.planner == null and rent == null
+	var due := roundi(GameState.get_housing_expense())
+	var diff := absi(roundi(GameState.money) - due)
+	var amount := desk.find_child("RentDifference", true, false) as Label
+	if due > 0 and (not is_instance_valid(rent) or not rent.visible or (diff == 0) != (amount == null) \
+			or (diff > 0 and amount.text != LocaleManager.format_whole_won(diff))):
+		return false
 	var budget := preload("res://systems/LivingBudget.gd")
 	var view := budget.position()
 	var gap := maxi(view.gap, view.shortfall)
