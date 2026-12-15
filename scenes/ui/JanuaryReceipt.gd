@@ -1,4 +1,6 @@
 extends Control
+const Film := preload("res://systems/YearOneFilm.gd")
+const Flavor := preload("res://systems/BuildFlavor.gd")
 const ROOM := preload("res://scenes/ui/EveningRoom.gd")
 const K := preload("res://systems/EveningKeepsakes.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
@@ -15,6 +17,11 @@ var continue_button: Button
 var journal_button: Button
 var details_button: Button
 var offer_broker := false
+var budget_row: HBoxContainer
+var planner: Button
+var passbook: Control
+var offer_race := false
+var offer_trading := false
 var salary_milestone: Dictionary = {}
 var net_worth_text := ""
 var cash_change := ""
@@ -103,7 +110,17 @@ func _ready() -> void:
 		title.text = "%d  ·  %s" % [calendar_year, title.text]
 	title.add_theme_font_override("font", FontKit.ui_bold())
 	title.add_theme_font_size_override("font_size", 32)
-	column.add_child(title)
+	var demo := Flavor.is_year_one_demo() and closing_turn in range(4, 49, 4)
+	if demo:
+		var header := Readout.row(column)
+		title.size_flags_horizontal = SIZE_EXPAND_FILL
+		header.add_child(title)
+		var progress := UIStyle.make_label(Film.line("demo_month") % (closing_turn / 4), 19, Readout.Brand.GOLD.to_html())
+		progress.clip_text = false
+		progress.name = "DemoMonth"
+		header.add_child(progress)
+	else:
+		column.add_child(title)
 	var caption := Label.new()
 	caption.text = LocaleManager.ui("월세 메모가 영수증 밑으로 밀려 나와 있었다.", "The rent note poked out from under the receipts.")
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -165,6 +182,12 @@ func _ready() -> void:
 	now = UIStyle.make_wrap_label(live_cash, 19, Readout.Brand.GOLD.to_html())
 	now.visible = not live_cash.is_empty()
 	sheet.add_child(now)
+	# This is a live projection, separate from the closed month's ledger.
+	if demo and closing_turn < Flavor.YEAR_ONE_WEEKS and GameState.turn == closing_turn + 1:
+		Readout._line(sheet, Vector2(0, 1))
+		budget_row = Readout.row(sheet, 12)
+		budget_row.name = "DemoBudget"
+		_refresh_budget()
 	if not next_cash.is_empty():
 		Readout._line(sheet, Vector2(0, 1))
 		var forecast := Readout.row(sheet, 14)
@@ -210,6 +233,8 @@ func _ready() -> void:
 		for button in [continue_button, details_button, holdings_button]:
 			button.focus_neighbor_top = button.get_path_to(reserve_button)
 		reserve_button.focus_neighbor_bottom = reserve_button.get_path_to(continue_button)
+	if demo and closing_turn == 4:
+		column.add_child(UIStyle.make_wrap_label(Film.line("evening_hint"), 18, Readout.Brand.PAPER_HEX))
 	var evening := HBoxContainer.new()
 	evening.add_theme_constant_override("separation",16)
 	column.add_child(evening)
@@ -217,7 +242,13 @@ func _ready() -> void:
 	if offer_broker:
 		broker = Button.new()
 		broker.name = "OpenBrokerage"
-		broker.text = preload("res://systems/YearOneFilm.gd").line("month_visit")
+		broker.text = Film.line("month_visit")
+		if offer_trading and offer_race:
+			broker.text = Film.line("market_track")
+		elif offer_trading:
+			broker.text = Film.line("broker")
+		elif offer_race:
+			broker.text = LocaleManager.ui("경마장", "Racetrack")
 		broker.custom_minimum_size.y = 48
 		broker.size_flags_horizontal = SIZE_EXPAND_FILL
 		evening.add_child(broker)
@@ -225,7 +256,7 @@ func _ready() -> void:
 		broker.focus_neighbor_top = broker.get_path_to(continue_button)
 	room_button = Button.new()
 	room_button.name = "OpenRoom"
-	room_button.text = K.line("room")+"   ·   "+K.line("walk")
+	room_button.text = Film.line("evening_room") if demo else K.line("room")+"   ·   "+K.line("walk")
 	room_button.size_flags_horizontal = SIZE_EXPAND_FILL
 	room_button.custom_minimum_size.y = 48
 	evening.add_child(room_button)
@@ -242,6 +273,19 @@ func _ready() -> void:
 	if offer_broker:
 		broker.focus_neighbor_right = broker.get_path_to(room_button)
 		room_button.focus_neighbor_left = room_button.get_path_to(broker)
+	if is_instance_valid(budget_row):
+		planner = Button.new()
+		planner.name = "PlanNextShifts"
+		planner.text = Film.line("plan_shifts")
+		planner.custom_minimum_size.y = 48
+		planner.size_flags_horizontal = SIZE_EXPAND_FILL
+		evening.add_child(planner)
+		planner.pressed.connect(_open_planner.bind(column))
+		planner.focus_neighbor_left = planner.get_path_to(room_button)
+		room_button.focus_neighbor_right = room_button.get_path_to(planner)
+		var above := journal_button if journal_button.visible else holdings_button
+		planner.focus_neighbor_top = planner.get_path_to(above)
+		above.focus_neighbor_bottom = above.get_path_to(planner)
 	var journal := _build_record_page(true)
 	add_child(journal)
 	var journal_back := journal.find_child("AccountBack", true, false) as Button
@@ -278,6 +322,50 @@ func _ready() -> void:
 	details_button.focus_neighbor_left = details_button.get_path_to(continue_button)
 
 
+# Use the same four-week roster as the story passbook. Booking pays
+# nothing up front. The active receipt is still pending on disk.
+func _open_planner(column: Control) -> void:
+	if is_instance_valid(passbook) or not column.is_visible_in_tree() or GameState.turn != closing_turn + 1:
+		return
+	var original: Dictionary = GameState.flags.get(Readout.Budget.REQUESTS, {}).duplicate()
+	var sheet := preload("res://scenes/ui/Passbook.gd").new()
+	var warning := UIStyle.make_wrap_label(LocaleManager.ui("저장에 실패했습니다.", "Save failed."), 17, Readout.LOSS.to_html())
+	warning.hide()
+	column.hide()
+	passbook = sheet
+	add_child(sheet)
+	sheet.page.add_child(warning)
+	sheet.dismissed.connect(func():
+		if original != GameState.flags.get(Readout.Budget.REQUESTS, {}) and not SaveManager.autosave():
+			warning.show()
+			return
+		sheet.queue_free()
+		column.show()
+		planner.grab_focus())
+
+
+func _refresh_budget() -> void:
+	if not is_instance_valid(budget_row):
+		return
+	Readout.clear(budget_row)
+	var view := Readout.Budget.position()
+	# A salary due at month-end cannot cover a shortfall before payday.
+	var gap: int = maxi(view.gap, view.shortfall)
+	var key := "demo_gap" if view.gap > view.shortfall else "demo_short"
+	var nameplate := UIStyle.make_label(Film.line(key if gap > 0 else "demo_weekly"), 18, Readout.Brand.PAPER_HEX)
+	nameplate.clip_text = false
+	budget_row.add_child(nameplate)
+	var amount := Readout.Budget.won(gap if gap > 0 else view.week)
+	var value := UIStyle.make_label(amount, 21, (Readout.LOSS if gap > 0 else Readout.Brand.GOLD).to_html(), true)
+	value.clip_text = false
+	value.name = "BudgetValue"
+	budget_row.add_child(value)
+	var terms := UIStyle.make_wrap_label(Film.line("demo_terms"), 16, Readout.MUTED.to_html())
+	terms.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	terms.size_flags_horizontal = SIZE_EXPAND_FILL
+	budget_row.add_child(terms)
+
+
 func _open_room(column: Control) -> void:
 	if is_instance_valid(room) or not column.is_visible_in_tree(): return
 	column.hide()
@@ -288,6 +376,7 @@ func _open_room(column: Control) -> void:
 		if starting_cash != GameState.money:
 			now.text = preload("res://systems/YearOneFilm.gd").line("month_now")+"  "+LocaleManager.format_whole_won(roundi(GameState.money))
 			now.show()
+			_refresh_budget()
 		column.show()
 		room_button.grab_focus())
 	add_child(room)
@@ -373,6 +462,10 @@ func show_note_choice(index: int) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		if is_instance_valid(passbook) and not passbook.is_queued_for_deletion():
+			get_viewport().set_input_as_handled()
+			passbook.emit_signal("dismissed")
+			return
 		for path in ["MonthPortfolio", "MonthJournal"]:
 			var page := get_node_or_null(NodePath(path)) as Control
 			if page and page.is_visible_in_tree():

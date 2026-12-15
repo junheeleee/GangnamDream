@@ -74,7 +74,7 @@ static func venue_available(key: String) -> bool:
 		"trading":
 			return not flags.get("trading_app_deleted", false) and FILM.has_opened_broker()
 		"race":
-			return flags.get("racetrack_visited", false) or not flags.get("horse_world", {}).is_empty()
+			return flags.get("racetrack_visited", false) or not flags.get("horse_world", {}).is_empty() or FILM.first_track_outing()
 		"holdem":
 			var regulars: Dictionary = flags.get(preload("res://systems/HoldemRegulars.gd").STATE_FLAG, {})
 			return flags.get("holdem_visited", false) or not regulars.get("visits", {}).is_empty() or SETTLEMENT.sessions(flags, ["holdem"]) > 0

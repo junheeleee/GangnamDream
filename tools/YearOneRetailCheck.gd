@@ -46,6 +46,20 @@ func _check_transfer() -> bool:
 	var demo_file := inbox.path_join(filename)
 	var original_hash := FileAccess.get_sha256(demo_file)
 	var original: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(demo_file))
+	# The autosave sidecar is the genuine W48 still awaiting its last input.
+	# Import it first, then put the finished checkpoint in that same inbox slot.
+	var partial_hash := ""
+	if locale == "zh-TW" and not midgame:
+		var backup := demo_file + ".bak"
+		if not FileAccess.file_exists(backup) or DirAccess.copy_absolute(backup, demo_file) != OK:
+			return false
+		SaveManager.import_year_one_demo_slots()
+		var earlier := SaveManager.get_save_info(0)
+		if not earlier.get("from_year_one_demo", false) or earlier.get("demo_import_finished", true):
+			return false
+		partial_hash = FileAccess.get_sha256(SaveManager.slot_path(0))
+		if DirAccess.copy_absolute(demo.path_join(filename), demo_file) != OK:
+			return false
 	var menu := preload("res://scenes/StartMenu.tscn").instantiate()
 	get_tree().root.add_child.call_deferred(menu)
 	await get_tree().process_frame
@@ -53,7 +67,7 @@ func _check_transfer() -> bool:
 	await get_tree().create_timer(0.3).timeout
 	await _send_key(KEY_ENTER)
 	await get_tree().create_timer(0.38).timeout
-	var slot: int = SaveManager.SLOT_COUNT if prior_retail else source_slot
+	var slot: int = SaveManager.SLOT_COUNT if prior_retail or not partial_hash.is_empty() else source_slot
 	var target := SaveManager.slot_path(slot)
 	var imported: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(target))
 	if original.state != imported.state or original.resume != imported.resume \
@@ -61,11 +75,22 @@ func _check_transfer() -> bool:
 			or not SaveManager.get_save_info(slot).get("from_year_one_demo", false):
 		return false
 	SaveManager.import_year_one_demo_slots()
+	if not partial_hash.is_empty():
+		if FileAccess.get_sha256(SaveManager.slot_path(0)) != partial_hash or menu._latest_save_slot() != slot \
+				or not SaveManager.get_save_info(slot).get("demo_import_finished", false) or SaveManager.has_save(slot - 1):
+			return false
+		print("DEMO_IMPORT_UPGRADE_OK partial_preserved=1 completed=1 duplicates=0")
 	if prior_retail:
 		if menu._latest_save_slot() != 0 or FileAccess.get_sha256(SaveManager.slot_path(0)) != old_hash \
 				or SaveManager.has_save(slot - 1):
 			return false
-		menu._load_slot(slot)
+		var secondary := menu.find_child("ResumeImportedDemo", true, false) as Button
+		if not _button_is_usable(secondary) or secondary.has_focus():
+			return false
+		await _send_key(KEY_DOWN)
+		if not secondary.has_focus():
+			return false
+		await _send_key(KEY_ENTER)
 	else:
 		var button: Button = get_viewport().gui_get_focus_owner()
 		if not is_instance_valid(button) or button.text != LocaleManager.ui("데모에서 이어하기", "Continue from demo"):

@@ -79,6 +79,16 @@ static func ready_for_daeun_invitation() -> bool:
 	return int(visit.get("week", 0)) > 0 and GameState.turn >= int(visit.week) + 4 and (visit.get("spoke", false) or visit.has("eggs_paid"))
 
 
+# The original invitation needs a previous visit. Give a returning customer
+# the option to go independently, without inserting a compulsory encounter.
+static func first_track_outing() -> bool:
+	var closing: Dictionary = GameState.flags.get("full_story_month_cash_view", {}).get("pending", {})
+	var week := int(closing.get("closing_turn", 0))
+	if week < 28 or week > 44 or week % 4 != 0 or GameState.turn != week + 1 or not FLOW.is_full_run():
+		return false
+	return read(DAEUN) and not read("racetrack_mentor_meet") and not GameState.flags.get("racetrack_mentor_done", false)
+
+
 static func shop_regular_can_meet_mentor(week: int) -> bool:
 	if week not in [28, 32, 33, 34, 41, 42] or not read("arc_daeun_01_meet"):
 		return false
@@ -293,6 +303,22 @@ static func read(id: String) -> bool:
 static func line(key: String) -> String:
 	var translations: Dictionary = LINES.data[key]
 	return translations.get(LocaleManager.language, translations.en)
+
+# Read only the current playthrough. Permanent collectibles can come
+# from a different save, including a different relationship.
+static func next_year_preview() -> String:
+	var routes: Dictionary = GameState.flags.get(preload("res://systems/SeoulOuting.gd").WALKS, {})
+	if routes.size() >= 2:
+		return line("demo_city")
+	if not GameState.portfolio.is_empty() and not GameState.flags.get("trading_app_deleted", false):
+		return line("demo_stocks")
+	var budget := preload("res://systems/LivingBudget.gd")
+	if budget.cover_count(1) >= 3 or budget.passes() >= 5:
+		return line("demo_desk")
+	if int(choice_receipt(DAEUN_FIRST).get("choice_index", -1)) == 1 and read(DAEUN) and int(choice_receipt(DAEUN_REGULAR).get("choice_index", -1)) in [0, 1, 2]:
+		return line("demo_date")
+	return line("demo_next")
+
 
 static func work_opening() -> String:
 	var text := line("work_papers")

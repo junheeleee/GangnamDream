@@ -357,11 +357,11 @@
     "zh-TW": "「{name}。」多恩先認出了他，把手裡的購物籃抬了抬。"
   },
   "full_store": {
-    "ko": "본편 보기 · 2년 차 이어가기",
-    "en": "View full game · Continue into year two",
-    "ja": "本編を見る · 2年目へ",
-    "zh-CN": "查看正式版 · 继续第二年",
-    "zh-TW": "查看正式版 · 繼續第二年"
+    "ko": "Steam에서 정식판 보기",
+    "en": "View full game on Steam",
+    "ja": "Steamで製品版を見る",
+    "zh-CN": "在 Steam 查看正式版",
+    "zh-TW": "在 Steam 查看正式版"
   },
   "transfer_help": {
     "ko": "2년 차 이어가는 방법",
@@ -371,11 +371,11 @@
     "zh-TW": "如何繼續第二年"
   },
   "transfer_steps": {
-    "ko": "이 컴퓨터에서 정식판을 실행하고 타이틀의 ‘데모에서 이어하기’를 고르세요. 이 저장으로 49주부터 시작합니다.",
-    "en": "Open the full game on this computer and select “Continue from demo” on the title screen. This save starts at week 49.",
-    "ja": "この端末で本編を起動し、タイトルで体験版からの引き継ぎを選ぶと、このセーブの49週目から始まります。",
-    "zh-CN": "在这台电脑上打开正式版，在标题画面选择从试玩版继续，即可用此存档开始第49周。",
-    "zh-TW": "在這台電腦上開啟正式版，在標題畫面選擇從試玩版繼續，即可用此存檔開始第49週。"
+    "ko": "이 컴퓨터에서 정식판을 실행하고 ‘데모에서 이어하기’를 선택하세요. 49주 차부터 이어집니다.",
+    "en": "On this computer, open the full game and select “Continue from demo” to start week 49.",
+    "ja": "この端末で製品版を起動し、「体験版の続きから」を選ぶと、49週目から始まります。",
+    "zh-CN": "在这台电脑上打开正式版，选择从试玩版继续，即可从第49周开始。",
+    "zh-TW": "在這台電腦上開啟正式版，選擇從試玩版繼續，即可從第49週開始。"
   },
   "lease_held": {
     "ko": "임차보증금",
@@ -873,5 +873,166 @@
     "ja": "最初のページの向かいはまだ白かった。初日に片側だけに書いたはずの文字が、反対にも跡を残していた。指でなぞり、手帳を閉じた。",
     "zh-CN": "第一页对面依然空白。第一天落笔太重，明明只写了一面，另一面也留了印。他沿着印子摸过去，合上本子。",
     "zh-TW": "第一頁對面依然空白。第一天落筆太重，明明只寫了一面，另一面也留了印。他沿著印子摸過去，闔上本子。"
+  },
+  "demo_start": {
+    "ko": "1년 체험판 시작",
+    "en": "Start the one-year demo",
+    "ja": "1年体験版を始める",
+    "zh-CN": "开始一年试玩",
+    "zh-TW": "開始一年試玩"
+  },
+  "demo_scope": {
+    "ko": "첫 48주를 플레이하고 정식판에서 이어갈 수 있습니다.",
+    "en": "Play the first 48 weeks. Keep your save in the full game.",
+    "ja": "最初の48週間を遊べます。セーブは製品版に引き継げます。",
+    "zh-CN": "体验最初的48周。存档可转入正式版。",
+    "zh-TW": "體驗最初的48週。存檔可轉入正式版。"
+  },
+  "demo_saved": {
+    "ko": "첫해 기록이 저장됐습니다. 정식판에서는 2년 차부터 남은 4년을 이어갑니다.",
+    "en": "Year one saved. Continue the next four years in the full game.",
+    "ja": "1年目を保存しました。製品版では2年目から残りの4年間を遊べます。",
+    "zh-CN": "第一年已保存。可在正式版中从第二年开始，继续余下的四年。",
+    "zh-TW": "第一年已儲存。可在正式版中從第二年開始，繼續餘下的四年。"
+  },
+  "demo_month": {
+    "ko": "체험판   %d / 12",
+    "en": "Demo   %d / 12",
+    "ja": "体験版   %d / 12",
+    "zh-CN": "试玩版   %d / 12",
+    "zh-TW": "試玩版   %d / 12"
+  },
+  "evening_hint": {
+    "ko": "다음 달로 넘어가기 전에 서울을 둘러볼 수 있어요.",
+    "en": "Explore Seoul before starting the next month.",
+    "ja": "翌月に進む前にソウルを散策できます。",
+    "zh-CN": "进入下个月前，可以去首尔逛逛。",
+    "zh-TW": "進入下個月前，可以去首爾逛逛。"
+  },
+  "evening_room": {
+    "ko": "내 방 · 서울 지도 · 옷장",
+    "en": "Room · Seoul map · Wardrobe",
+    "ja": "自室・ソウル地図・着替え",
+    "zh-CN": "房间 · 首尔地图 · 衣柜",
+    "zh-TW": "房間 · 首爾地圖 · 衣櫥"
+  },
+  "market_track": {
+    "ko": "증권 앱 · 경마장",
+    "en": "Brokerage · Racetrack",
+    "ja": "証券アプリ・競馬場",
+    "zh-CN": "证券应用 · 赛马场",
+    "zh-TW": "證券應用程式 · 賽馬場"
+  },
+  "demo_weekly": {
+    "ko": "다음 달 주당 여유",
+    "en": "Next month per week",
+    "ja": "来月の週あたりの余裕",
+    "zh-CN": "下月每周可用",
+    "zh-TW": "下個月每週可用"
+  },
+  "demo_short": {
+    "ko": "다음 달 예상 부족액",
+    "en": "Next month’s shortfall",
+    "ja": "来月の不足見込み",
+    "zh-CN": "下月预计缺口",
+    "zh-TW": "下個月預計缺口"
+  },
+  "demo_gap": {
+    "ko": "입금 전 생활비 부족액",
+    "en": "Shortfall before payday",
+    "ja": "入金前の生活費不足額",
+    "zh-CN": "到账前生活费缺口",
+    "zh-TW": "入帳前生活費缺口"
+  },
+  "demo_terms": {
+    "ko": "고정 수입과 생활비 기준 · 일당 제외",
+    "en": "After bills and basics, before shift pay",
+    "ja": "固定収入と生活費で計算・日当は別",
+    "zh-CN": "按固定收支和生活费估算，不含日薪",
+    "zh-TW": "按固定收支與生活費估算，不含日薪"
+  },
+  "demo_goal_home": {
+    "ko": "아버지한테 집을 사 드리면, 제일 먼저 뭘 들여놓고 싶으실까.",
+    "en": "If I get Dad a place of his own, what would he put in it first?",
+    "ja": "父さんに家を買ってあげたら、最初に何を置きたがるだろう。",
+    "zh-CN": "要是给爸买了房子，他最想先添置什么呢？",
+    "zh-TW": "要是給爸買了房子，他最想先添置什麼呢？"
+  },
+  "demo_goal_name": {
+    "ko": "계약서에 내 이름을 쓰는 날, 난 누구한테 제일 먼저 전화할까.",
+    "en": "The day I sign my name on that contract, who will I call first?",
+    "ja": "契約書に自分の名前を書く日、真っ先に誰に電話するだろう。",
+    "zh-CN": "在合同上签下自己名字的那天，我会先给谁打电话呢？",
+    "zh-TW": "在合約上簽下自己名字的那天，我會先打給誰呢？"
+  },
+  "demo_goal_knee": {
+    "ko": "돈 앞에 다시는 무릎 꿇지 않겠다고 썼다. 그때보다 나는 좀 달라졌을까.",
+    "en": "I wrote that I’d never kneel for money again. How much have I changed since then?",
+    "ja": "もう金のために膝はつかない。そう書いた頃より、少しは変われただろうか。",
+    "zh-CN": "我写下了再也不为钱下跪。跟那时比，我变了多少呢？",
+    "zh-TW": "我寫下了再也不為錢下跪。跟那時比，我變了多少呢？"
+  },
+  "demo_next": {
+    "ko": "2년 차에는 오랜 친구를 다시 만나고, 지연과 처음 마주칩니다.",
+    "en": "In year two, reconnect with an old friend and meet Jiyeon.",
+    "ja": "2年目、懐かしい友人と再会し、ジヨンと出会います。",
+    "zh-CN": "第二年，你将与老友重逢，初次遇见智妍。",
+    "zh-TW": "第二年，你將與老友重逢，初次遇見智妍。"
+  },
+  "demo_return": {
+    "ko": "타이틀로 돌아가기",
+    "en": "Return to title",
+    "ja": "タイトルへ戻る",
+    "zh-CN": "返回标题画面",
+    "zh-TW": "返回標題畫面"
+  },
+  "plan_shifts": {
+    "ko": "다음 달 근무 예약",
+    "en": "Plan next month’s shifts",
+    "ja": "来月のシフトを予約",
+    "zh-CN": "预约下月班次",
+    "zh-TW": "預約下個月的班次"
+  },
+  "demo_city": {
+    "ko": "2년 차엔 익선동 골목과 경복궁이 서울 지도에 열립니다.",
+    "en": "Year two adds the alleys of Ikseon-dong and Gyeongbokgung Palace to your map.",
+    "ja": "2年目は益善洞の路地と景福宮に行けるようになります。",
+    "zh-CN": "第二年，可以去益善洞的小巷和景福宫了。",
+    "zh-TW": "第二年，可以去益善洞的小巷和景福宮了。"
+  },
+  "demo_desk": {
+    "ko": "2년 차에는 미리 포장해 두면 다음 배송 때 두 칸을 더 쓸 수 있어요.",
+    "en": "In year two, pack ahead for two extra slots on your next delivery.",
+    "ja": "2年目は先に梱包しておくと、次の配送で2枠多く使えます。",
+    "zh-CN": "第二年可以提前打包，下次送货时能多用两格。",
+    "zh-TW": "第二年可以提前打包，下次送貨時能多用兩格。"
+  },
+  "demo_stocks": {
+    "ko": "2년 차에도 보유 종목은 그대로예요. 다음 소식이 오면 더 살까요, 팔까요?",
+    "en": "Your holdings carry over. Will you buy or sell when the next story breaks?",
+    "ja": "保有銘柄は2年目に引き継がれます。次のニュースで買い増すか、売るか。",
+    "zh-CN": "持仓会带到第二年。下一条消息传来时，你会加仓还是卖出？",
+    "zh-TW": "持股會帶到第二年。下一則消息傳來時，你會加碼還是賣出？"
+  },
+  "demo_date": {
+    "ko": "2년 차, 다은 씨가 편의점에 붙여 둔 시계 그림을 뒤집었다.",
+    "en": "Year two. Daeun turns over the clock she drew for the store.",
+    "ja": "2年目。ダウンさんが店に貼った時計の絵を裏返した。",
+    "zh-CN": "第二年，多恩把贴在便利店里的那张时钟画翻了过来。",
+    "zh-TW": "第二年，多恩把貼在便利商店裡的那張時鐘圖翻了過來。"
+  },
+  "transfer_full": {
+    "ko": "체험판 완료 기록을 가져올 빈 슬롯이 없습니다. 빈 슬롯을 마련한 뒤 다시 실행하세요.",
+    "en": "No open slot for the completed demo. Free a slot, then restart the game.",
+    "ja": "体験版のクリアデータを移す空きがありません。空きスロットを用意し、再起動してください。",
+    "zh-CN": "没有空位可导入试玩版通关存档。请腾出存档位后重启游戏。",
+    "zh-TW": "沒有空位可匯入試玩版通關存檔。請騰出存檔欄位後重新啟動遊戲。"
+  },
+  "transfer_failed": {
+    "ko": "체험판 기록을 가져오지 못했습니다. 원본은 그대로 남아 있습니다.",
+    "en": "Could not import your demo save. The original file is unchanged.",
+    "ja": "体験版のセーブを取り込めませんでした。元のデータは残っています。",
+    "zh-CN": "未能导入试玩版存档，原文件仍保留。",
+    "zh-TW": "無法匯入試玩版存檔，原始檔案仍保留。"
   }
 }

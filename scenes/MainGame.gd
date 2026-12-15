@@ -24184,7 +24184,11 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 	receipt.salary_milestone = snap.get("salary_milestone", {})
 	var earned_income := float(snap.get("monthly_income", 0)) > 0 or float(snap.get("night_shift_cash", 0)) > 0
 	var first_broker: bool = closing_turn < 48 and not GameState.flags.get("trading_app_deleted", false) and (not receipt.salary_milestone.is_empty() or (earned_income and not YEAR_ONE_FILM.has_opened_broker()))
-	receipt.offer_broker = closing_turn < FULL_STORY_FLOW.last_turn() and (first_broker or preload("res://scenes/ui/FreeActivities.gd").has_available_venue())
+	var venues := preload("res://scenes/ui/FreeActivities.gd")
+	receipt.offer_broker = closing_turn < FULL_STORY_FLOW.last_turn() and (first_broker or venues.has_available_venue())
+	if closing_turn <= 48 and receipt.offer_broker:
+		receipt.offer_race = venues.venue_available("race")
+		receipt.offer_trading = first_broker or venues.venue_available("trading")
 	receipt.memories = _month_memories(closing_turn)
 	var afterword := YEAR_ONE_FILM.month_afterword(closing_turn)
 	receipt.afterword = str(afterword.get("body", ""))

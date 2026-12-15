@@ -343,11 +343,11 @@
     "zh-TW": "再上一班"
   },
   "weekly": {
-    "ko": "이번 주 근무  %d / %d",
-    "en": "Shifts this week  %d / %d",
-    "ja": "今週の勤務  %d / %d",
-    "zh-CN": "本周出勤  %d / %d",
-    "zh-TW": "本週出勤  %d / %d"
+    "ko": "이번 주 %d회 · 최대 %d회",
+    "en": "This week %d · Max %d",
+    "ja": "今週%d回 · 上限%d回",
+    "zh-CN": "本周%d次 · 最多%d次",
+    "zh-TW": "本週%d次 · 最多%d次"
   },
   "limit": {
     "ko": "이번 주 근무를 모두 마쳤다.",
@@ -1006,5 +1006,26 @@
     "ja": "今夜は休む",
     "zh-CN": "今晚休息",
     "zh-TW": "今晚休息"
+  },
+  "intro_extra": {
+    "ko": "지금 퇴근해도 일당은 받아요. 추가 근무는 선택이에요.",
+    "en": "You still get paid if you clock out now. Extra shifts are optional.",
+    "ja": "今帰っても日当は受け取れます。追加勤務は任意です。",
+    "zh-CN": "现在下班也能领日薪。是否加班由你决定。",
+    "zh-TW": "現在下班也能領日薪。是否加班由你決定。"
+  },
+  "short_extra": {
+    "ko": "한 번 더 일하면 월말 예상 부족액이 줄어요.  %s → %s",
+    "en": "One more shift cuts the projected shortfall from %s to %s.",
+    "ja": "もう一度働くと、不足見込みは%sから%sに減ります。",
+    "zh-CN": "再上一班，预计缺口从%s降至%s。",
+    "zh-TW": "再上一班，預計缺口從%s降至%s。"
+  },
+  "cover_extra": {
+    "ko": "한 번 더 일하면 이번 달 기본 생활비와 고정 지출을 충당할 수 있어요.",
+    "en": "One more shift covers this month’s basic costs and bills.",
+    "ja": "あと一度働けば、今月の生活費と固定費をまかなえます。",
+    "zh-CN": "再上一班就能付清本月的基本生活费和固定开支。",
+    "zh-TW": "再上一班就能付清本月的基本生活費和固定開支。"
   }
 }

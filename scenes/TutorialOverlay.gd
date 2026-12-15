@@ -388,36 +388,13 @@ static func _get_slides(game_id: String) -> Array:
 				)
 			)]
 		"racetrack":
-			return [_localized_slide(
-				"🏇",
-				"경마 — 기본 규칙",
-				"Horse Racing — Basic Rules",
-				(
-					"말을 골라 베팅하고 레이스를 관전하세요!\n\n"
-					+ "[b]폼 지수 읽기[/b]\n"
-					+ "  ⭐ 별이 많을수록 최근 성적이 좋아요\n"
-					+ "  낮은 배당 = 이길 확률 높음\n"
-					+ "  높은 배당 = 이길 확률 낮지만 대박 가능!\n\n"
-					+ "[b]베팅 방법[/b]\n"
-					+ "  1위 맞추기 (단승) — 가장 기본\n"
-					+ "  복수로 베팅 가능\n\n"
-					+ "[color=#ff5252]⚠ 경마는 중독성이 있어요. 잃어도 되는 금액만 베팅하세요.[/color]\n\n"
-					+ "[color=#aaffaa]💡 폼이 좋은 말이 항상 이기진 않아요.\n"
-					+ "   1~3위권 말을 고르는 게 안전해요![/color]"
-				),
-				(
-					"Choose horses, place a bet, and watch the race.\n\n"
-					+ "[b]Reading form[/b]\n"
-					+ "  More stars mean stronger recent performance\n"
-					+ "  Lower odds mean higher public confidence\n"
-					+ "  Higher odds mean a lower chance of winning, but a bigger payout.\n\n"
-					+ "[b]Bet types[/b]\n"
-					+ "  Win: pick the winner\n"
-					+ "  Place / Exacta style bets use multiple horses\n\n"
-					+ "[color=#ff5252]⚠ Horse racing is addictive. Bet only money you can afford to lose.[/color]\n\n"
-					+ "[color=#aaffaa]💡 Strong form does not guarantee a win. Safer bets focus on top contenders.[/color]"
-				)
-			)]
+			return [{
+				"icon": "racetrack",
+				"title": LocaleManager.ui("경마 기본 규칙", "Horse Racing Basics"),
+				"body": LocaleManager.ui(
+					"[b]마권 고르기[/b]\n연승    한 마리가 1착 또는 2착\n단승    한 마리가 1착\n복승    두 마리가 순서와 관계없이 1착과 2착\n삼쌍승    세 마리가 고른 순서대로 1착, 2착, 3착\n\n말을 고른 뒤 금액을 확인하고 베팅하세요.\n별은 최근 성적입니다. 결과를 보장하지 않습니다.\n\n[color=#ff8981]경마는 중독될 수 있고 베팅한 돈을 모두 잃을 수 있습니다.[/color]",
+					"[b]Choose a ticket[/b]\nPlace    One horse finishes first or second.\nWin    One horse finishes first.\nQuinella    Pick the top two in either order.\nTrifecta    Pick the top three in exact order.\n\nPick your horses and check the stake before betting.\nStars show recent form. They do not guarantee a win.\n\n[color=#ff8981]Gambling can be addictive. You can lose your entire stake.[/color]")
+			}]
 		"story_guide":
 			return [
 				_localized_slide("ap", "장면에서 선택하기", "Choosing in a scene",

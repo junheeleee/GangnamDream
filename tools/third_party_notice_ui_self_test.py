@@ -155,7 +155,7 @@ class NoticeUiTests(unittest.TestCase):
             leaf, = full.notice_ui_leaves(self.static, set())
             for locale, target in (("ja", "提供元"), ("zh-CN", "提供方"), ("zh-TW", "提供者")):
                 actual_ui = json.loads((ROOT / "locale" / f"ui_{locale}.json").read_text())
-                actual = {key: actual_ui[key] for key in self.static}
+                actual = {key: actual_ui[key] for key in set(self.static) | set(zh.DIALOGUE_NAMEPLATES[locale])}
                 actual[pair.source] = target
                 def audit(value, strict=False):
                     if locale == "ja":
@@ -181,7 +181,7 @@ class NoticeUiTests(unittest.TestCase):
                         partial = replace(inv, legacy_entries=entries[:1],
                             legacy_blueprint={entries[0].source: blueprint[entries[0].source]})
                         with patch.object(zh, "_static_ui_inventory", return_value=partial):
-                            scoped = {entries[0].source: actual[entries[0].source]}
+                            scoped = {key: actual[key] for key in set(zh.DIALOGUE_NAMEPLATES[locale]) | {entries[0].source}}
                             self.assertEqual(audit(scoped, strict=True), [])
                             self.assertTrue(audit({**scoped, pair.source: target}, strict=True))
                     inventory = {"leaves": [leaf], "source_manifest_sha256": "notice-fixture"}

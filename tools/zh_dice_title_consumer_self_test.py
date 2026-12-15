@@ -386,6 +386,13 @@ def _error_list(value):
     return isinstance(value, list) and all(isinstance(error, str) for error in value)
 
 
+def _with_nameplates(locale, rows):
+    # The static UI reader also checks the mandatory dialogue labels.
+    # Use the live translations so any missing or incorrect labels fail.
+    catalog = json.loads((ROOT / ("locale/ui_" + locale + ".json")).read_bytes())
+    return {**{key: catalog[key] for key in zh.DIALOGUE_NAMEPLATES[locale]}, **rows}
+
+
 class ChineseDiceConsumerTests(unittest.TestCase):
     def test_fixed_direct_and_static_consumers(self):
         before = _capture(_pins)
@@ -441,6 +448,8 @@ class ChineseDiceConsumerTests(unittest.TestCase):
                 return errors
 
             override = copy.deepcopy(case["override"])
+            if override:
+                override = _with_nameplates(case["locale"], override)
             override_before = copy.deepcopy(override)
             actual_normal = None
             if case["kind"] == "normal":
@@ -4636,7 +4645,7 @@ def _casino_static(case, original_validate, required):
         planned_context_entries=(), planned_context_blueprint={},
         observed_context_entries=(), observed_context_blueprint={}, errors=(), stats={})
     fixture_before = dataclasses.asdict(inventory)
-    runtime, override = {"merged_pairs": {}}, {source: case["target"]}
+    runtime, override = {"merged_pairs": {}}, _with_nameplates(case["locale"], {source: case["target"]})
     inputs_before = copy.deepcopy((runtime, override))
     canonical = "ui:" + source + ":/" + source.replace("~", "~0").replace("/", "~1")
     trace = []
@@ -4700,7 +4709,7 @@ def _casino_exception_restoration(case, original_validate):
         observed_context_entries=(), observed_context_blueprint={}, errors=(), stats={})
     identities = (zh.validate_text, zh._static_ui_inventory,
                   zh._story_demo_exclusive_ui_pairs, zh._STATIC_UI_CACHE)
-    runtime, override = {"merged_pairs": {}}, {source: case["target"]}
+    runtime, override = {"merged_pairs": {}}, _with_nameplates(case["locale"], {source: case["target"]})
     inputs_before = copy.deepcopy((dataclasses.asdict(inventory), runtime, override))
     result = []
     for where in ("inventory_provider", "story_provider", "after_original_validator"):
@@ -4739,8 +4748,19 @@ def _casino_exception_restoration(case, original_validate):
 
 
 def casino_glossary_main():
-    import sys
+    from functools import lru_cache
     import full_game_localization as full
+
+    # The coda scanner parses files and reference snippets on every case.
+    # Reuse only tokenization of identical text within this test run. Source
+    # reads, per-case ownership checks and validator calls remain independent.
+    parse = lru_cache(maxsize=16)(full._relationship_source_functions)
+    with patch.object(full, "_relationship_source_functions", parse):
+        return _check_casino_glossary(full)
+
+
+def _check_casino_glossary(full):
+    import sys
 
     before = _capture(_casino_snapshot)
     frozen_inputs = copy.deepcopy((CASINO_GLOSSARY_ROSTER, CASINO_GLOSSARY_OFF_BEFORE,

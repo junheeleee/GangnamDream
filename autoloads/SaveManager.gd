@@ -220,6 +220,7 @@ func get_save_info(slot: int) -> Dictionary:
 	var recovery_reason := str(selection.get("recovery_reason", ""))
 	var info := {
 		"from_year_one_demo": parsed.has("year_one_demo_source_slot"),
+		"demo_import_finished": parsed.has("year_one_demo_source_slot") and _year_one_checkpoint(state) == "finished",
 		"year_one_finished": BUILD_FLAVOR.is_year_one_demo() and turn == BUILD_FLAVOR.YEAR_ONE_WEEKS + 1 and _year_one_checkpoint(state) == "finished",
 		"slot": slot,
 		"empty": false,
@@ -248,20 +249,29 @@ func get_save_info(slot: int) -> Dictionary:
 	info.merge(compatibility, true)
 	return info
 
+# A partial save and the eventual W49 checkpoint share an autosave slot.
+# Keep the original per-slot key for partial imports, and deduplicate each
+# completed run by its state, independent of timestamps and retail slot.
+func _demo_copy_key(slot: int, state: Dictionary) -> String:
+	if int(state.get("turn", 0)) == BUILD_FLAVOR.YEAR_ONE_WEEKS + 1 and _year_one_checkpoint(state) == "finished":
+		return "%d/finished/%s" % [slot, JSON.stringify(state).sha256_text()]
+	return str(slot)
+
+
 ## Import in the retail directory. The external primary and backup are read-only.
-func import_year_one_demo_slots() -> void:
+func import_year_one_demo_slots() -> String:
 	var directory := BUILD_FLAVOR.year_one_import_directory()
 	if directory.is_empty() or not DirAccess.dir_exists_absolute(directory):
-		return
+		return ""
 	var saved_imports: Variant = get_setting("year_one_demo_imported_slots", {})
 	var imports: Dictionary = saved_imports.duplicate() if saved_imports is Dictionary else {}
 	var pending: Array[int] = []
 	for slot in range(SLOT_COUNT + 1):
 		var source := directory.path_join(_slot_path(slot).get_file())
-		if not imports.has(str(slot)) and (FileAccess.file_exists(source) or FileAccess.file_exists(_backup_path(source))):
+		if FileAccess.file_exists(source) or FileAccess.file_exists(_backup_path(source)):
 			pending.append(slot)
 	if pending.is_empty():
-		return
+		return ""
 
 	var occupied := {}
 	var previously_copied := {}
@@ -270,21 +280,18 @@ func import_year_one_demo_slots() -> void:
 			continue
 		occupied[slot] = true
 		# Recover a copy committed just before interruption of the settings write.
-		var local := _read_save_candidate(_slot_path(slot), slot)
+		var local := _select_save_candidate(_slot_path(slot), slot)
 		var payload: Dictionary = local.get("payload", {})
 		var origin: Variant = payload.get("year_one_demo_source_slot")
 		if origin is float or origin is int:
-			previously_copied[str(int(origin))] = true
+			previously_copied[_demo_copy_key(int(origin), local.state)] = true
 
+	var warning := ""
 	var updated := imports.duplicate()
 	var demo_identity := save_identity_fields()
 	demo_identity["build_flavor"] = BUILD_FLAVOR.YEAR_ONE_DEMO
 	demo_identity["save_namespace"] = BUILD_FLAVOR.YEAR_ONE_NAMESPACE
 	for slot in pending:
-		var key := str(slot)
-		if previously_copied.has(key):
-			updated[key] = true
-			continue
 		var source := directory.path_join(_slot_path(slot).get_file())
 		var candidate := _select_save_candidate(source, slot, demo_identity)
 		if not candidate.get("compatibility", {}).get("compatible", false):
@@ -294,6 +301,10 @@ func import_year_one_demo_slots() -> void:
 		var flow: Variant = flags.get(FULL_STORY.STATE_KEY) if flags is Dictionary else null
 		if not flow is Dictionary or flow.get("profile") != FULL_STORY.PROFILE_FULL:
 			continue
+		var key := _demo_copy_key(slot, candidate.state)
+		if imports.has(key) or previously_copied.has(key):
+			updated[key] = true
+			continue
 		var target := slot
 		if occupied.has(target):
 			target = -1
@@ -302,6 +313,8 @@ func import_year_one_demo_slots() -> void:
 					target = manual
 					break
 		if target < 0:
+			if key != str(slot):
+				warning = "transfer_full"
 			continue
 		var copy := payload.duplicate()
 		copy.merge(save_identity_fields(), true)
@@ -311,8 +324,12 @@ func import_year_one_demo_slots() -> void:
 		if _write_save_payload(_slot_path(target), copy, target):
 			occupied[target] = true
 			updated[key] = true
+			updated[str(slot)] = true
+		elif key != str(slot):
+			warning = "transfer_failed"
 	if updated != imports:
 		set_setting("year_one_demo_imported_slots", updated)
+	return warning
 
 
 func slot_path(slot: int) -> String:

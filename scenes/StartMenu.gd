@@ -527,10 +527,16 @@ func _build_ui():
 
 	_add_mod_status_label(column)
 
-	SaveManager.import_year_one_demo_slots()
+	var import_warning := SaveManager.import_year_one_demo_slots()
 	var latest_slot := _latest_save_slot()
 	var latest: Dictionary = SaveManager.get_save_info(latest_slot) if latest_slot >= 0 else {}
-	var finished_demo: bool = BuildFlavorScript.is_year_one_demo() and latest.get("year_one_finished", false)
+	var year_demo := BuildFlavorScript.is_year_one_demo()
+	var film := preload("res://systems/YearOneFilm.gd")
+	var finished_demo: bool = year_demo and latest.get("year_one_finished", false)
+	if not import_warning.is_empty():
+		var notice := _label(film.line(import_warning), 16, UIStyle.Brand.GOLD, HORIZONTAL_ALIGNMENT_LEFT)
+		notice.name = "DemoImportWarning"
+		column.add_child(notice)
 	var handoff_note: Label
 	if finished_demo:
 		latest_slot = -1
@@ -549,10 +555,10 @@ func _build_ui():
 		resume.add_theme_font_size_override("font_size", 14)
 		resume.add_theme_color_override("font_color", Color("#b8c1cd"))
 		column.add_child(resume)
-	elif finished_demo:
-		handoff_note = _label(_tr("정식판에서 이 기록으로 2년 차를 시작할 수 있습니다.",
-			"Continue this save in the full game to start year two."), 14, Color("#b8c1cd"), HORIZONTAL_ALIGNMENT_CENTER)
-		handoff_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	elif year_demo:
+		handoff_note = _label(film.line("demo_saved" if finished_demo else "demo_scope"),
+			16, UIStyle.Brand.PAPER, HORIZONTAL_ALIGNMENT_LEFT)
+		handoff_note.name = "DemoScope"
 		column.add_child(handoff_note)
 
 	var menu := VBoxContainer.new()
@@ -562,18 +568,24 @@ func _build_ui():
 
 	var handoff: Button
 	if finished_demo:
-		var film := preload("res://systems/YearOneFilm.gd")
 		var url := BuildFlavorScript.full_game_store_url()
 		handoff = _title_command_button(film.line("transfer_help" if url.is_empty() else "full_store"), false, true)
 		handoff.name = "YearTwoHandoff"
+		handoff.tooltip_text = _tr("정식판에서 이 기록으로 2년 차를 시작할 수 있습니다.",
+			"Continue this save in the full game to start year two.")
 		handoff.pressed.connect(func():
 			handoff_note.text = film.line("transfer_steps")
 			if not url.is_empty() and OS.shell_open(url) == OK:
 				SaveManager.set_setting("full_game_store_opens", int(SaveManager.get_setting("full_game_store_opens", 0)) + 1))
 		menu.add_child(handoff)
+		if not url.is_empty():
+			var help := _title_command_button(film.line("transfer_help"))
+			help.name = "TransferHelp"
+			help.pressed.connect(func(): handoff_note.text = film.line("transfer_steps"))
+			menu.add_child(help)
 
 	var continue_text := _tr("계속하기", "Continue")
-	if latest.get("from_year_one_demo", false):
+	if latest.get("from_year_one_demo", false) and import_warning.is_empty():
 		continue_text = _tr("데모에서 이어하기", "Continue from demo")
 	var continue_btn := _title_command_button(continue_text, false, latest_slot >= 0)
 	continue_btn.disabled = latest_slot < 0
@@ -582,12 +594,24 @@ func _build_ui():
 	continue_btn.visible = latest_slot >= 0
 	menu.add_child(continue_btn)
 
+	# Import never takes the player's main slot. Expose its own entry when
+	# a pre-existing retail save still owns the primary Continue button.
+	if latest_slot >= 0 and not latest.get("from_year_one_demo", false) and not year_demo and not playtest_build and import_warning.is_empty():
+		var imported := _latest_save_slot(true)
+		if imported >= 0:
+			var from_demo := _title_command_button(_tr("데모에서 이어하기", "Continue from demo"))
+			from_demo.name = "ResumeImportedDemo"
+			from_demo.pressed.connect(_load_slot.bind(imported))
+			menu.add_child(from_demo)
+
 	var core_loop_cap_week := DemoCoreLoopV2Script.development_cap_week()
 	var new_btn := _title_command_button(
 		LocaleManager.ui_format(
 			"%d주 데모 시작", "Start %d-Week Demo",
 			core_loop_cap_week, core_loop_cap_week)
 		if playtest_build else _tr("새 이야기", "New Story"), false, latest_slot < 0 and not finished_demo)
+	if year_demo and latest_slot < 0 and not finished_demo:
+		new_btn.text = film.line("demo_start")
 	if playtest_build:
 		new_btn.tooltip_text = LocaleManager.ui_format(
 			"1~%d주 V2 데모를 별도 테스트 저장으로 시작합니다.",
@@ -610,7 +634,7 @@ func _build_ui():
 					core_loop_cap_week,
 					release_v2_entry_count(playtest_build),
 				])
-	elif OS.is_debug_build():
+	elif OS.is_debug_build() and not year_demo:
 		var core_loop_v2_btn := _title_command_button(
 			LocaleManager.ui_format(
 				"Core Loop V2  ·  %d주 테스트",
@@ -808,10 +832,11 @@ func _title_command_button(text: String, quiet: bool = false, primary: bool = fa
 	_title_command_buttons.append(button)
 	return button
 
-func _latest_save_slot() -> int:
+func _latest_save_slot(imports_only := false) -> int:
 	var latest_slot := -1
 	var latest_stamp := ""
 	var latest_is_import := false
+	var latest_is_complete := false
 	for slot in range(0, SaveManager.SLOT_COUNT + 1):
 		var info: Dictionary = SaveManager.get_save_info(slot)
 		if (
@@ -821,8 +846,13 @@ func _latest_save_slot() -> int:
 			continue
 		var stamp := str(info.get("saved_at", ""))
 		var imported: bool = info.get("from_year_one_demo", false)
+		if imports_only and not imported:
+			continue
+		var complete := bool(info.get("demo_import_finished", false))
 		if latest_slot < 0 or (latest_is_import and not imported) \
-				or (latest_is_import == imported and stamp > latest_stamp):
+				or (latest_is_import == imported and ((complete and not latest_is_complete) \
+				or (complete == latest_is_complete and stamp > latest_stamp))):
+			latest_is_complete = complete
 			latest_is_import = imported
 			latest_slot = slot
 			latest_stamp = stamp

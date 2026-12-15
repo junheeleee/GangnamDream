@@ -21,6 +21,7 @@ var closing_cut: String
 var closing_events: int
 var closing_money: float
 var receipts_checked: Array[int] = []
+var budgets_checked: Array[int] = []
 
 func _prepare_contract() -> bool:
 	if not super():
@@ -282,6 +283,13 @@ func _check_free_visits(main: Node, desk: Node) -> bool:
 	if not is_instance_valid(hub.session) or not hub.session.has_method("_new_race"):
 		_fail("free activities: racetrack entry")
 		return false
+	# The gamepad legend uses an extra line. Let both containers finish sorting.
+	for _frame in 8:
+		await get_tree().process_frame
+	var controls := hub.session.find_child("BetControls", true, false) as VBoxContainer
+	if not controls or not controls.is_visible_in_tree() or controls.get_child(-1).get_global_rect().end.y > get_viewport().get_visible_rect().end.y:
+		_fail("racetrack gamepad controls extend beyond the board")
+		return false
 	hub.session._on_exit()
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -447,6 +455,13 @@ func _drive_main(main: Node) -> bool:
 	if SceneTransition.card_blocks_input():
 		return false
 	var desk = main.modal_layer.get_node_or_null("JanuaryReceipt")
+	if is_instance_valid(desk) and desk.is_visible_in_tree() and not desk.continue_button.disabled:
+		var closed := int(desk.continue_button.get_meta("full_story_month_cash_confirm"))
+		if closed not in budgets_checked:
+			if not _check_budget(desk, closed):
+				_fail("month progress, live allowance or roster availability at W%d" % closed)
+				return false
+			budgets_checked.append(closed)
 	if OS.get_environment("FREE_ACTIVITY_CHECK") == "1" and not free_visits_checked and is_instance_valid(desk) and desk.is_visible_in_tree() and desk.offer_broker and not desk.continue_button.disabled:
 		free_visits_checked = true
 		if not await _check_free_visits(main, desk):
@@ -530,6 +545,12 @@ func _drive_main(main: Node) -> bool:
 				return false
 	if not is_instance_valid(card) or not card.get_meta("year_close", false) or card.advance.disabled:
 		return await super(main)
+	var kept := card.find_child("KeptMemory", true, false) as Label
+	var goal := card.find_child("FirstGoal", true, false) as Label
+	var preview := card.find_child("YearTwoPreview", true, false) as Label
+	if budgets_checked.size() != 12 or not kept or not kept.is_visible_in_tree() or not goal or not goal.is_visible_in_tree() or not preview or not preview.is_visible_in_tree() or preview.text.is_empty() or card.advance.text != film.line("demo_return"):
+		_fail("missing demo closing memory, goal or preview")
+		return false
 	var info := SaveManager.get_save_info(0)
 	if not info.get("compatible", false) or info.get("year_one_finished", true) or FLOW.snapshot().get("last_completed_turn") != FLAVOR.YEAR_ONE_WEEKS:
 		_fail("missing recoverable W48 autosave: %s" % info.get("reason", "missing"))
@@ -667,6 +688,7 @@ func _drive_main(main: Node) -> bool:
 					_fail("mixed wages at week %d" % week)
 					return false
 			print("MIXED_SHIFTS_OK weeks=4 shifts=20 duty=5")
+		print("YEAR_ONE_RECAP_OK months=", budgets_checked.size(), " memory=", closing_memory)
 		print("YEAR_ONE_HANDOFF_OK locale=", LocaleManager.language)
 		print("YEAR_ONE_DEMO_CHECK_OK locale=%s confirm=%s settled=48 opening49=0 resumed=1 pages=%s" % [LocaleManager.language, device, JSON.stringify(pages_read)])
 		await _graceful_shutdown(0)
@@ -713,6 +735,24 @@ func _rendered_cash_rows(main: Node) -> Dictionary:
 	for amount in main.modal_body.find_children("FullStoryCashAmount", "Label", true, false):
 		result[amount.get_parent().get_child(0).text] = amount.text
 	return result
+
+
+func _check_budget(desk: Node, week: int) -> bool:
+	# A test-only venue unlock must not mask a circular first-visit gate.
+	if week == 28 and OS.get_environment("FREE_ACTIVITY_CHECK") != "1":
+		var film := preload("res://systems/YearOneFilm.gd")
+		if film.read(film.DAEUN) and not film.read("racetrack_mentor_meet") and not GameState.flags.get("racetrack_mentor_done", false) and not desk.offer_race:
+			return false
+	var progress := desk.find_child("DemoMonth", true, false) as Label
+	if not progress or progress.text != preload("res://systems/YearOneFilm.gd").line("demo_month") % (week / 4):
+		return false
+	var value := desk.find_child("BudgetValue", true, false) as Label
+	if week == 48:
+		return value == null and desk.planner == null
+	var budget := preload("res://systems/LivingBudget.gd")
+	var view := budget.position()
+	var gap := maxi(view.gap, view.shortfall)
+	return is_instance_valid(desk.planner) and value != null and value.text == budget.won(gap if gap > 0 else view.week)
 
 
 func _check_receipt_details(main: Node, receipt: Node) -> bool:

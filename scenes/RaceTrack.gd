@@ -500,11 +500,17 @@ func _render_betting() -> void:
 
 	var tip_target: int = int(_tip.get("target", -1)) if _tip_seen else -1
 
+	# Reserve the actual height of the localized controls (including a live
+	# input legend). Only the horse list should lose space when they grow.
+	var board := VBoxContainer.new()
+	board.set_anchors_preset(Control.PRESET_FULL_RECT)
+	board.offset_top = 30
+	UIStyle.apply_notice_spacing(board, 6)
+	_content.add_child(board)
 	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_top = 30; scroll.offset_bottom = -188
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_content.add_child(scroll)
+	board.add_child(scroll)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 5)
@@ -580,13 +586,17 @@ func _render_betting() -> void:
 		rt.set_anchors_preset(Control.PRESET_FULL_RECT)
 		rt.offset_left = 12; rt.offset_top = 5
 		vb.add_child(btn)
+		if show_pad and _race_tools < 0 and i == _pad_horse_idx:
+			vb.sort_children.connect(scroll.ensure_control_visible.bind(btn), CONNECT_DEFERRED)
 
 	# ── 베팅 컨트롤 ──
+	var controls := MarginContainer.new()
+	UIStyle.apply_padding(controls, Vector4i(8, 0, 8, 0))
+	board.add_child(controls)
 	var bet_panel := VBoxContainer.new()
-	bet_panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	bet_panel.offset_left = 8; bet_panel.offset_top = -182; bet_panel.offset_right = -8
+	bet_panel.name = "BetControls"
 	bet_panel.add_theme_constant_override("separation", 7)
-	_content.add_child(bet_panel)
+	controls.add_child(bet_panel)
 
 	# 정보상 (오늘의 한 마리 — 진짜일까 함정일까)
 	_build_dealer_row(bet_panel)
@@ -1172,8 +1182,10 @@ func _render_result() -> void:
 	stamp.text = _tr("적중", "HIT") if won else _tr("미적중", "MISS")
 	stamp.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	stamp.add_theme_color_override("font_color", result_col)
-	stamp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stamp.size_flags_horizontal = Control.SIZE_SHRINK_END
 	header.add_child(stamp)
+	# Let the header finish layout before scaling the text, not a half-screen cell.
+	stamp.resized.connect(func(): stamp.pivot_offset = stamp.size * 0.5)
 	_pulse_node(stamp, 1.08, 0.32)
 
 	var body := HBoxContainer.new()
@@ -1465,6 +1477,8 @@ func _shake_node(node: Node, amount: float = 6.0, duration: float = 0.25) -> voi
 func _pulse_node(node: Node, scale_to: float = 1.08, duration: float = 0.28) -> void:
 	if not is_instance_valid(node) or not (node is Control):
 		return
+	if SaveManager.get_setting("reduce_motion", SaveManager.get_setting("reduced_motion", false)):
+		return
 	var ctrl := node as Control
 	var base := ctrl.scale
 	ctrl.pivot_offset = ctrl.size * 0.5
@@ -1496,8 +1510,8 @@ func _style(b: Button, bg: String, border: String) -> void:
 
 func _race_legend() -> String:
 	return _tr(
-		"[b]패드[/b]  ↑↓ 말 · ←→/%s/%s 종류 · %s/%s 금액 −/+ · %s 제보/패스 · %s 선택/베팅 · %s 취소 · %s 규칙",
-		"[b]Pad[/b]  ↑↓ Horse · ←→/%s/%s Type · %s/%s Stake −/+ · %s Tip/Skip · %s Pick/Bet · %s Undo · %s Rules"
+		"↑↓ 말 · ←→/%s/%s 종류 · %s/%s 금액 −/+ · %s 제보/패스 · %s 선택/베팅 · %s 취소 · %s 규칙",
+		"↑↓ Horse · ←→/%s/%s Type · %s/%s Stake −/+ · %s Tip/Skip · %s Pick/Bet · %s Undo · %s Rules"
 	) % [
 		ControllerHints.shoulder_l(), ControllerHints.shoulder_r(),
 		ControllerHints.trigger_l(), ControllerHints.trigger_r(),
@@ -1507,8 +1521,8 @@ func _race_legend() -> String:
 
 func _result_legend() -> String:
 	return _tr(
-		"[b]패드[/b]  %s 다음 경주 · %s 나가기 · %s 규칙",
-		"[b]Pad[/b]  %s Next Race · %s Leave · %s Rules"
+		"←→ 이동 · %s 선택 · %s 나가기 · %s 규칙",
+		"←→ Move · %s Confirm · %s Leave · %s Rules"
 	) % ["[%s]" % ControllerHints.south(), ControllerHints.east(), ControllerHints.north()]
 
 func _add_pad_hint(parent: Container, caption: Callable) -> void:
@@ -1516,7 +1530,7 @@ func _add_pad_hint(parent: Container, caption: Callable) -> void:
 	hint.bbcode_enabled = true
 	hint.fit_content = true
 	hint.scroll_active = false
-	hint.add_theme_font_size_override("normal_font_size", 11)
+	hint.add_theme_font_size_override("normal_font_size", 14)
 	hint.add_theme_color_override("default_color", Color("#aeb6ca"))
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_f(hint, true)

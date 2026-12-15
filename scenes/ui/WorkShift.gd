@@ -810,9 +810,9 @@ func _next_passes() -> int:
 	return B.passes() + int(kind == "duty" and correct >= boxes.size() - 1)
 
 
-func _forecast_row(label: String, current: String, following: String, y: int, alert := false) -> void:
+func _forecast_row(label: String, current: String, following: String, y: int, alert := false, current_alert := false) -> void:
 	_text(label, 260, y, 244, 18, METAL.lightened(0.48), HORIZONTAL_ALIGNMENT_LEFT)
-	_text(current, 510, y, 228, 20, PAPER, HORIZONTAL_ALIGNMENT_RIGHT, true)
+	_text(current, 510, y, 228, 20, RED if current_alert else PAPER, HORIZONTAL_ALIGNMENT_RIGHT, true)
 	if _can_add():
 		_text(following, 763, y, 253, 20, RED if alert else GOLD, HORIZONTAL_ALIGNMENT_RIGHT, true)
 
@@ -862,7 +862,7 @@ func _draw_receipt() -> void:
 	_forecast_row(B.phrase("estimate"), B.phrase("so_far"), B.phrase("one_more"), 323)
 	_forecast_row(B.phrase("health_week") % GameState.health, str(now.health), str(after.health), 369, after.health <= 15)
 	_forecast_row(B.phrase("week_stress"), "+%d" % now.stress, "+%d" % after.stress, 413)
-	_forecast_row(B.phrase("month_left"), B.won(now.left), B.won(after.left), 457, after.left < 0)
+	_forecast_row(B.phrase("month_left"), B.won(now.left), B.won(after.left), 457, after.left < 0, now.left < 0)
 	if _can_add():
 		var passed := _next_passes()
 		if not risk_armed and options.size() > 1:
@@ -895,7 +895,13 @@ func _draw_receipt() -> void:
 	elif mini(now.health, after.health) <= 15:
 		hint = "low"
 	var side := not GameState.current_job.is_empty() and hint == "budget_note"
-	_text(B.EVENINGS.line("extraHint") if side else B.phrase(hint), 249, 616, 782, 19, RED if hint != "budget_note" else METAL.lightened(0.44))
+	var note := B.EVENINGS.line("extraHint") if side else B.phrase(hint)
+	if hint == "budget_note" and GameState.turn <= 48 and _can_add() and not reserved_next:
+		if kind == "intro":
+			note = B.phrase("intro_extra")
+		elif now.left < 0 and after.left > now.left:
+			note = B.phrase("cover_extra") if after.left >= 0 else B.phrase("short_extra") % [B.won(-now.left), B.won(-after.left)]
+	_text(note, 249, 616, 782, 19, RED if hint != "budget_note" else METAL.lightened(0.44))
 	_exit_button(LEAVE if _can_add() else EXIT, B.phrase("next_job" if reserved_next else "clock"), not more_focus)
 	if _can_add():
 		var more := B.phrase("risk_yes") if risk_armed else B.phrase("more") + "  [" + ControllerHints.trigger_r() + "]"

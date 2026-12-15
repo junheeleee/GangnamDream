@@ -240,6 +240,9 @@ func present_close(texture_path: String, title: String, missed: String, year: in
 		advance.show()
 		_arm_advance()
 		return
+	if preload("res://systems/BuildFlavor.gd").is_year_one_demo():
+		await _demo_close(image, caption, title, memory_title, reduced)
+		return
 	if not reduced:
 		var fade := create_tween().set_parallel(true)
 		fade.tween_property(image, "modulate:a", 0.0, 0.60)
@@ -260,5 +263,52 @@ func present_close(texture_path: String, title: String, missed: String, year: in
 	caption.show()
 	mat.show()
 	AudioManager.play("phone_vibrate", -8.0)
+	advance.show()
+	_arm_advance()
+
+
+# Leave the chosen still on screen for as long as the reader needs. The
+# single confirmation still commits W48, never the start of the next week.
+func _demo_close(image: TextureRect, caption: Label, title: String, memory_title: String, reduced: bool) -> void:
+	var film := preload("res://systems/YearOneFilm.gd")
+	var brand := preload("res://assets/branding/GangnamPalette.gd")
+	move_child(image, 0)
+	var tint := Color(0.56, 0.56, 0.56)
+	if not reduced:
+		var fade := create_tween().set_parallel(true)
+		fade.tween_property(image, "modulate", tint, 0.6)
+		fade.tween_property(caption, "modulate:a", 0.0, 0.6)
+		await fade.finished
+	image.modulate = tint
+	caption.hide()
+	var summary := VBoxContainer.new()
+	summary.name = "DemoRecap"
+	UIStyle.apply_notice_spacing(summary, 18)
+	mat.add_child(summary)
+	var heading := UIStyle.make_wrap_label(title + ("   ·   " + memory_title if memory_title != "" else ""),
+		22, brand.GOLD.to_html(), true)
+	heading.name = "KeptMemory"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	summary.add_child(heading)
+	var goal := int(film.choice_receipt("story_prologue_goal").get("choice_index", -1))
+	if goal in [0, 1, 2]:
+		var thought := UIStyle.make_wrap_label(film.line(["demo_goal_home", "demo_goal_name", "demo_goal_knee"][goal]), 21, brand.PAPER_HEX)
+		thought.name = "FirstGoal"
+		thought.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		summary.add_child(thought)
+	var divider := ColorRect.new()
+	divider.custom_minimum_size.y = 1
+	divider.color = Color(brand.PAPER, 0.22)
+	summary.add_child(divider)
+	passage.reparent(summary, false)
+	var next := UIStyle.make_wrap_label(film.next_year_preview(), 18, "#c6ced7")
+	next.name = "YearTwoPreview"
+	next.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	summary.add_child(next)
+	mat.show()
+	AudioManager.play("phone_vibrate", -8.0)
+	advance.text = film.line("demo_return")
+	advance.offset_left = -136
+	advance.offset_right = 136
 	advance.show()
 	_arm_advance()

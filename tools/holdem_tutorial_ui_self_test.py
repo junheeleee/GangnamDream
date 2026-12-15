@@ -221,7 +221,8 @@ class HoldemTutorialTests(unittest.TestCase):
                     (notice, "notice_ui_additions", {})):
                 stack.enter_context(patch.object(owner, name, return_value=value))
             for locale, live in self.actual.items():
-                actual = {key: live[key] for key in self.anchors | {r.source for r in self.rows}}
+                required = self.anchors | {r.source for r in self.rows} | set(zh.DIALOGUE_NAMEPLATES[locale])
+                actual = {key: live[key] for key in required}
                 before = copy.deepcopy(actual)
                 def audit(value, strict=True):
                     if locale == "ja":
