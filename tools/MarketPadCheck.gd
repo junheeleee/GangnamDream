@@ -153,6 +153,7 @@ func stands() -> void:
 		await close_surface()
 		return
 	await press(DOWN)
+	await capture("club_view")
 	await press(DOWN)
 	await capture("stands")
 	await press(BACK)
@@ -160,6 +161,7 @@ func stands() -> void:
 	for button in [JOY_BUTTON_X, OK_PAD, DOWN, DOWN, OK_PAD]:
 		await press(button)
 	expect(surface._seat == "private" and surface._session_stakes[0] == 10000000 and GameState.money == cash, "choosing private cost cash")
+	await capture("lounge")
 	await press(OK_PAD)
 	expect(surface.has_node("CasinoSheet") and GameState.money == cash, "missing price confirmation")
 	await capture("price")
@@ -168,6 +170,29 @@ func stands() -> void:
 	for button in [JOY_BUTTON_X, OK_PAD, OK_PAD]:
 		await press(button)
 	expect(surface._seat == "entry" and surface._pad_stake_idx == 0 and surface._tip_seen and surface._picks == picked, "return to standard lost form")
+	var start_rng: int = surface._rng.state
+	for button in [JOY_BUTTON_X, OK_PAD, DOWN, OK_PAD]:
+		await press(button)
+	expect(surface._seat == "high_stakes" and surface._session_stakes[0] == 100000 and surface._seat_button.visible, "high room missing")
+	await capture("club")
+	for button in [JOY_BUTTON_X, OK_PAD, DOWN, DOWN, OK_PAD, BACK, RIGHT, RIGHT, OK_PAD, DOWN, OK_PAD, DOWN, OK_PAD]:
+		await press(button)
+	expect(surface._picks.size() == 3 and surface._seat == "private" and surface._rng.state == start_rng, "seat change rerolled race")
+	surface.skip_countdown_for_smoke = true
+	for button in [OK_PAD, RIGHT, OK_PAD]:
+		await press(button)
+	expect(surface._phase == TRACK_PAD.Phase.RACE and int(GameState.money) == cash - 10000000, "private payment not exactly once")
+	await frames(70)
+	await capture("private_live")
+	var finish: Array = surface._finish.duplicate()
+	await frames(230)
+	expect(surface._phase == TRACK_PAD.Phase.RESULT and surface._completed_races == 1, "finish missing")
+	var expected := int(TRACK_PAD.HR.payout_trifecta(surface._race, 0, 1, 2, 10000000, finish))
+	expect(int(GameState.money) == cash - 10000000 + expected, "private payout changed")
+	await capture("private_result")
+	await press(OK_PAD)
+	await capture("lounge_return")
+	expect(surface._seat == "private" and surface._picks.is_empty(), "next race lost seat")
 	await close_surface()
 	GameState.turn = week
 	GameState.flags.erase("gamble_high_room_accepted")

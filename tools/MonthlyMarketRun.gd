@@ -9,6 +9,7 @@ var _next_place := 0
 # restores a save, grants a job, unlocks a room or injects a balance.
 var _support := OS.get_environment("MARKET_SUPPORT")
 var _horse_target := -1
+var _challenge := OS.get_environment("MARKET_CHALLENGE") == "1"
 
 # Give every strategy the same fallback if the rescue job is actually offered.
 func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
@@ -90,6 +91,7 @@ func _visit_bill(main: Node, desk: Node, key: String, bill: int) -> void:
 		proxy.jeongseon_casino = hub.session
 		proxy.slot_machine_game = hub.session.slot_machine_game
 		proxy.blackjack_table = hub.session.blackjack_table
+	var seat_tried := false
 	var tickets := []
 	var buy_ins := []
 	for step in 4500:
@@ -102,9 +104,15 @@ func _visit_bill(main: Node, desk: Node, key: String, bill: int) -> void:
 			if not await _drive_casino(proxy):
 				await get_tree().process_frame
 		elif key == "race":
+			if _challenge and not seat_tried:
+				seat_tried = true
+				await _choose_stand(hub.session)
 			if hub.session._phase == TRACK.Phase.RACE and tickets.size() == hub.session._completed_races:
 				tickets.append(hub.session._bet_stake)
-			await _drive_racetrack(hub.session)
+			if _challenge and hub.session._seat == "private":
+				await _challenge_ticket(hub.session)
+			else:
+				await _drive_racetrack(hub.session)
 		else:
 			var entering: bool = hub.session._phase == HOLDEM_PHASE_SETUP
 			await _drive_holdem(hub.session)
@@ -150,3 +158,40 @@ func _drive_racetrack(track: TRACK) -> void:
 	else:
 		_horse_target = -1
 	await super(track)
+
+# The challenge still has to earn the invitation, 30M and a high seat.
+# One private ticket per visit, bibs 1/2/3. No outcome or hidden state lookup.
+func _choose_stand(track: TRACK) -> void:
+	print("STAND_AVAILABLE ", GameState.turn, " ", GameState.money, " ", track._seats.keys(), " pressure=", GameState.addiction_tendency)
+	if not track._seat_button.visible:
+		return
+	for key in [KEY_X, KEY_ENTER]:
+		await _send_key(key)
+	var sheet := track.get_node_or_null("CasinoSheet")
+	if not is_instance_valid(sheet):
+		_fail("Seat picker missing")
+		return
+	await _activate_button(sheet.controls[-2])
+	print("STAND_CHOSEN ", GameState.turn, " ", track._seat)
+
+
+func _challenge_ticket(track: TRACK) -> void:
+	if track._phase == TRACK.Phase.RACE:
+		await get_tree().process_frame
+		return
+	if track._phase == TRACK.Phase.RESULT:
+		print("CHALLENGE_RESULT ", GameState.turn, " cash=", GameState.money, " pressure=", GameState.addiction_tendency, " assets=", GameState.get_total_asset_value())
+		await _send_key(KEY_ESCAPE)
+		return
+	var sheet := track.get_node_or_null("CasinoSheet")
+	if is_instance_valid(sheet):
+		await _activate_button(sheet.controls.back())
+	elif track._bet_type != TRACK.BetType.TRIFECTA:
+		await _send_key(KEY_RIGHT)
+	elif track._picks.size() < 3:
+		await _send_key(KEY_DOWN if track._picks.has(track._pad_horse_idx) else KEY_ENTER)
+	elif track._pad_stake_idx == 0 and GameState.money >= 30000000:
+		await _send_key(KEY_PAGEDOWN)
+	else:
+		print("CHALLENGE_ODDS ", GameState.turn, " ", track._current_odds())
+		await _send_key(KEY_ENTER)

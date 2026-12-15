@@ -30,6 +30,7 @@ const STAKE_OPTIONS := [10000, 30000, 100000, 500000]
 const Sheet := preload("res://scenes/ui/CasinoSheet.gd")
 var _seat := "entry"
 var _seat_button: Button
+var _box_ranks := PackedStringArray()
 var _seats := {}
 var _session_stakes: Array = STAKE_OPTIONS.duplicate()
 
@@ -240,6 +241,71 @@ func open() -> void:
 	HW.ensure(_world, _rng)
 	_new_race()
 
+func seat_view(id: String) -> Texture2D:
+	var bg: String = {"entry": "racetrack_betting", "high_stakes": "racetrack_track", "private": "racetrack_private"}[id]
+	return ImageRegistry.load_texture(ImageRegistry.get_background(bg))
+
+
+func _seat_color() -> Color:
+	return Color("#87d8d1") if _seat == "high_stakes" else Readout.Brand.GOLD
+
+
+# The mirror uses only the form already printed in the public programme.
+# A tie stays in bib order. The briefing cannot see the hidden live horse.
+func _form_score(h: Dictionary) -> int:
+	return int(h.star_dist) + int(h.star_cond)
+
+
+func _stand_report(parent: Container, horses: Array) -> void:
+	var private_box := _seat == "private"
+	var edge := _seat_color()
+	var panel := PanelContainer.new()
+	panel.name = "StandReport"
+	panel.custom_minimum_size.x = minf(410, get_viewport_rect().size.x * 0.32)
+	parent.add_child(panel)
+	var material := _result_style("#27181a" if private_box else "#0e2327", edge.to_html(false), 0.97, 1, 5)
+	panel.add_theme_stylebox_override("panel", material)
+	var info := VBoxContainer.new()
+	info.add_theme_constant_override("separation", 6)
+	panel.add_child(info)
+	var image := TextureRect.new()
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	image.texture = seat_view(_seat)
+	image.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	info.add_child(image)
+	var details := MarginContainer.new()
+	UIStyle.apply_padding(details, Vector4i(15, 1, 15, 9))
+	info.add_child(details)
+	var column := VBoxContainer.new()
+	details.add_child(column)
+	var nameplate := UIStyle.make_label(Sheet.line("box_view" if private_box else "seat_view"), 20, edge.to_html(), true)
+	column.add_child(nameplate)
+	var strip := Readout.strip(column)
+	var count: int = horses.size()
+	var order := range(count)
+	order.sort_custom(func(a: int, b: int) -> bool:
+		var gap := _form_score(horses[a]) - _form_score(horses[b])
+		return a < b if gap == 0 else gap > 0)
+	# Once a horse is marked, compare it with the best course fit outside
+	# that ticket. Without a pick, show the two highest rated on this course.
+	var first: int = order[0] if _picks.is_empty() else _picks[0]
+	var rival: int = order[1]
+	for index in order:
+		if index != first and not index in _picks:
+			rival = index
+			break
+	Readout.field(strip, Sheet.line("course_fit"), Sheet.line("last_three"), Readout.MUTED, 17)
+	for index in [first, rival]:
+		var horse: Dictionary = horses[index]
+		var ranks := PackedStringArray()
+		for rank in horse.history.slice(0, 3):
+			ranks.append(str(int(rank.pos)))
+		var form := " · ".join(ranks) if ranks.size() else Sheet.line("box_debut")
+		var caption := "%s %s   %d/10" % [_bib(index), _horse_name(horse), _form_score(horse)]
+		Readout.field(column, caption, form, edge if index in _picks else Readout.Brand.PAPER, 18)
+
+
 func _choose_seat() -> void:
 	if _phase != Phase.BETTING or _seats.size() < 2 or has_node("CasinoSheet"):
 		return
@@ -250,6 +316,8 @@ func _choose_seat() -> void:
 func _take_seat(id: String) -> void:
 	if not _seats.has(id):
 		return
+	if _seat != id:
+		AudioManager.play("open_modal")
 	_seat = id
 	_session_stakes = _seats[id]
 	_pad_stake_idx = 0
@@ -429,7 +497,6 @@ func _pad_show_rules() -> bool:
 func _new_race() -> void:
 	BGMPlayer.play_activity_score("race")
 	_race_tools = -1
-	_set_background(BG_BETTING_PATH, 0.35, 0.75)
 	var info: float = float(GameState.intelligence)
 	_race = HW.make_card(_world, _rng, info)
 	_finish = []
@@ -463,18 +530,24 @@ func get_session_summary() -> Dictionary:
 
 # ── 렌더 ──────────────────────────────────────────────────────
 func _clear() -> void:
+	# A draw already queued for the old field must never read the next card.
 	for c in _content.get_children():
+		if c is CanvasItem:
+			c.hide()
 		c.queue_free()
+	_track = null
 
 func _refresh_top() -> void:
 	_seat_button.visible = _seats.size() > 1 and _phase == Phase.BETTING
 	if _seat_button.visible:
 		_seat_button.text = "[%s]  %s  ▾" % [ControllerHints.west(), Sheet.line(_seat)]
-		_style(_seat_button, "#162032", "#776443")
+		_style(_seat_button, "#162032" if _seat != "private" else "#41232b", _seat_color().to_html(false))
 		if _race_tools == 2:
 			_mark_pad_button(_seat_button)
 	_header.text = _tr("[b]경마장[/b]   ·   제%d경주   ·   %dm   ·   마장 %s", "[b]Race Track[/b]   ·   Race %d   ·   %dm   ·   Track %s") % [
 		_races_today, int(_race.get("distance", 0)), str(_race.get("track", ""))]
+	if _seat != "entry" and _phase != Phase.BETTING:
+		_header.text += "   ·   [color=#%s]%s[/color]" % [_seat_color().to_html(false), Sheet.line(_seat)]
 	var addic: int = GameState.addiction_tendency
 	if FULL_STORY_FLOW.is_full_run():
 		# Addiction is a hidden stat: the full story shows the body, not a gauge
@@ -529,6 +602,12 @@ func _value_pick() -> int:
 	return bi if best > 1.15 else -1
 
 func _render_betting() -> void:
+	if _seat == "entry":
+		_set_background(BG_BETTING_PATH, 0.35, 0.75)
+	else:
+		_bg_img.texture = seat_view(_seat)
+		_bg_img.modulate = Color.WHITE
+		_bg_scrim.color = Color("#170f13dc" if _seat == "private" else "#071419df")
 	var hs: Array = _race["horses"]
 	if not hs.is_empty():
 		_pad_horse_idx = clampi(_pad_horse_idx, 0, hs.size() - 1)
@@ -561,7 +640,16 @@ func _render_betting() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	board.add_child(scroll)
+	if _seat == "entry":
+		board.add_child(scroll)
+	else:
+		var top := HBoxContainer.new()
+		top.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		top.add_theme_constant_override("separation", 12)
+		board.add_child(top)
+		scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		top.add_child(scroll)
+		_stand_report(top, hs)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 5)
@@ -923,7 +1011,12 @@ func _start_race() -> void:
 	_race_call_t = 0.0
 	_final_stretch_sfx_played = false
 	_last_leader = -1
+	_refresh_top()
 	_set_background(BG_TRACK_PATH, 0.50, 0.62)
+	if _seat == "private":
+		_bg_img.texture = seat_view(_seat)
+		_bg_img.modulate = Color.WHITE
+		_bg_scrim.color = Color("#180e12bc")
 	_clear()
 	_render_race()
 	if skip_countdown_for_smoke:
@@ -943,6 +1036,7 @@ func _prepare_runners() -> void:
 	_runner_names.clear()
 	for horse in _race.horses:
 		_runner_names.append(_horse_name(horse))
+	_box_ranks.clear()
 	_board_caption = _canvas_caption("LIVE ORDER")
 	_ticket_caption = _tr("마권", "Race ticket") + "  ·  " + _bet_name(_bet_type)
 
@@ -1010,6 +1104,11 @@ func _update_race_call(delta: float) -> void:
 	if _race_call_t < 0.35:
 		return
 	_race_call_t = 0.0
+	if _seat == "private":
+		_box_ranks.clear()
+		var order := _live_order(_race.horses)
+		for index in _picks:
+			_box_ranks.append("%s  %s" % [_horse_name(_race.horses[index]), Sheet.line("track_rank") % (order.find(index) + 1)])
 	var leader := _current_display_leader()
 	if leader < 0:
 		return
@@ -1024,6 +1123,8 @@ func _update_race_call(delta: float) -> void:
 			_shake_node(_content, 3.0, 0.16)
 		if is_instance_valid(_msg):
 			_pulse_node(_msg, 1.12, 0.22)
+	elif _seat == "private" and not _box_ranks.is_empty():
+		_set_race_msg("       ·       ".join(_box_ranks), _seat_color().to_html(false))
 	elif leader != _last_leader:
 		_last_leader = leader
 		_set_race_msg(_tr("선두 교체 — %s!", "New leader — %s!") % leader_name, ("#" + _ticket_color(leader).to_html(false)) if leader in _picks else COLORS[leader % COLORS.size()])
@@ -1073,6 +1174,8 @@ func _set_race_msg(text: String, color: String) -> void:
 	_msg.visible = true
 
 func _draw_track() -> void:
+	if _phase != Phase.RACE or not is_instance_valid(_track):
+		return
 	var sz: Vector2 = _track.size
 	if sz.x < 40 or sz.y < 40: return
 	var hs: Array = _race["horses"]
@@ -1225,8 +1328,8 @@ func _draw_live_board(hs: Array, f: Font, sz: Vector2, fin_x: float) -> void:
 	var width := sz.x - left - 24.0
 	var row_h := 46.0
 	var board := Rect2(left, 24.0, width, 56.0 + row_h * order.size())
-	_track.draw_rect(board, Color(INK, 0.94))
-	_track.draw_rect(Rect2(left, board.position.y, width, 3), Readout.Brand.GOLD)
+	_track.draw_rect(board, Color("#251722f5") if _seat == "private" else Color(INK, 0.94))
+	_track.draw_rect(Rect2(left, board.position.y, width, 3), _seat_color())
 	_track.draw_string(f, Vector2(left + 16, 57), _board_caption,
 		HORIZONTAL_ALIGNMENT_LEFT, width - 32, 19, Readout.Brand.GOLD)
 	for rank in order.size():
@@ -1244,9 +1347,11 @@ func _draw_live_board(hs: Array, f: Font, sz: Vector2, fin_x: float) -> void:
 		_track.draw_string(f, Vector2(left + 14, y + 6), str(rank + 1), HORIZONTAL_ALIGNMENT_CENTER, 32, 20, Readout.Brand.PAPER)
 		_draw_runner_name(_runner_names[idx], Vector2(left + 56, y + 6), width - 130, accent, selected)
 
-	var ticket := Rect2(left, board.end.y + 12, width, 96)
-	_track.draw_rect(ticket, Color(INK, 0.94))
-	_track.draw_string(f, ticket.position + Vector2(14, 30), _ticket_caption, HORIZONTAL_ALIGNMENT_LEFT,
+	var ticket := Rect2(left, board.end.y + 12, width, 122 if _seat == "private" else 96)
+	_track.draw_rect(ticket, Color("#341a21f9") if _seat == "private" else Color(INK, 0.94))
+	if _seat == "private":
+		_track.draw_rect(ticket, _seat_color(), false, 1.5)
+	_track.draw_string(f, ticket.position + Vector2(14, 30), Sheet.line("my_order") if _seat == "private" else _ticket_caption, HORIZONTAL_ALIGNMENT_LEFT,
 		width - 28, 17, Readout.Brand.PAPER)
 	var x := ticket.get_center().x - 45.0 * (_picks.size() - 1)
 	var y := ticket.position.y + 62
@@ -1255,6 +1360,10 @@ func _draw_live_board(hs: Array, f: Font, sz: Vector2, fin_x: float) -> void:
 			_track.draw_string(f, Vector2(x - 65, y + 6), "→" if BET_ORDERED[_bet_type] else "+",
 				HORIZONTAL_ALIGNMENT_CENTER, 40, 21, Readout.Brand.PAPER)
 		_draw_bib(Vector2(x, y), _picks[slot])
+		if _seat == "private" and _race_t > 0.0:
+			var place := Sheet.line("track_rank") % (order.find(_picks[slot]) + 1)
+			_track.draw_string(f, Vector2(x - 41, y + 46), place,
+				HORIZONTAL_ALIGNMENT_CENTER, 82, 19, _ticket_color(_picks[slot]))
 		x += 90.0
 
 
@@ -1354,7 +1463,7 @@ func _render_result() -> void:
 	var panel := PanelContainer.new()
 	panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	panel.offset_left = 72; panel.offset_top = 8; panel.offset_right = -72; panel.offset_bottom = 542
-	panel.add_theme_stylebox_override("panel", _result_style("#070b10", "#d8ad4d", 0.88, 2, 8))
+	panel.add_theme_stylebox_override("panel", _result_style("#251419" if _seat == "private" else "#070b10", _seat_color().to_html(false), 0.94, 2, 8))
 	_content.add_child(panel)
 
 	var margin := MarginContainer.new()
@@ -1380,6 +1489,8 @@ func _render_result() -> void:
 	var title := Label.new()
 	_f(title, true); title.add_theme_font_size_override("font_size", 24)
 	title.text = _tr("경주 결과", "Race Result")
+	if _seat != "entry":
+		title.text += "    /    " + Sheet.line("box_report" if _seat == "private" else "seat_view")
 	title.add_theme_color_override("font_color", Color("#f7e6b2"))
 	title_box.add_child(title)
 
@@ -1458,6 +1569,14 @@ func _render_result() -> void:
 	pick_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	pick_lbl.add_theme_color_override("font_color", Color("#343a40"))
 	ticket.add_child(pick_lbl)
+	if _seat == "private":
+		var positions := PackedStringArray()
+		for index in _picks:
+			var rank := _finish.find(_race.horses[index]) + 1
+			positions.append("%s  %s" % [_bib(index), Sheet.line("track_rank") % rank])
+		var analysis := UIStyle.make_label("    ·    ".join(positions), 17, "#653e29", true)
+		analysis.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ticket.add_child(analysis)
 
 	var stake_lbl := Label.new()
 	_f(stake_lbl); stake_lbl.add_theme_font_size_override("font_size", 16)
@@ -1718,10 +1837,11 @@ func _style(b: Button, bg: String, border: String) -> void:
 	_f(b)
 
 func _race_legend() -> String:
-	return _tr(
+	var base := Sheet.line("stand_legend") if _seat_button.visible else _tr(
 		"↑↓ 말 · ←→/%s/%s 종류 · %s/%s 금액 −/+ · %s 제보/패스 · %s 선택/베팅 · %s 취소 · %s 규칙",
 		"↑↓ Horse · ←→/%s/%s Type · %s/%s Stake −/+ · %s Tip/Skip · %s Pick/Bet · %s Undo · %s Rules"
-	) % [
+	)
+	return base % [
 		ControllerHints.shoulder_l(), ControllerHints.shoulder_r(),
 		ControllerHints.trigger_l(), ControllerHints.trigger_r(),
 		ControllerHints.west(), "[%s]" % ControllerHints.south(),

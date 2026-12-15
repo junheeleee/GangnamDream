@@ -125,11 +125,25 @@ func actions(key: String, yes: Callable, no := "leave", safe := true) -> void:
 # Each row is one actual choice. A switch never buys a ticket.
 func race_seats(host: Control, seats: Dictionary, current: String, choose: Callable, cancel: Callable) -> void:
 	show_on(host, "stand", cancel)
+	# The seat preview uses the same course and time of day as the live card.
+	var center := get_child(0) as CenterContainer
+	center.offset_right = -maxf(0, get_viewport_rect().size.x - body.custom_minimum_size.x - 140)
+	var view := TextureRect.new()
+	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(view)
+	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	move_child(view, 0)
+	var detail := UIStyle.make_wrap_label("", 18, PAPER.to_html())
+	var preview := func(id: String):
+		view.texture = host.seat_view(id)
+		detail.text = line(id + "_detail")
 	var cash := int(GameState.money)
 	var bills := roundi(GameState.get_monthly_required_cash())
 	amount("cash", cash)
 	amount("bills", bills, Readout.MUTED)
-	note("stand_note")
+	note("seat_arrival")
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 16)
@@ -143,14 +157,20 @@ func race_seats(host: Control, seats: Dictionary, current: String, choose: Calla
 		var row := UIStyle.make_button(("✓  " if current == id else "") + line(id), UIStyle.C_BG_PANEL_ALT, 19)
 		row.custom_minimum_size = Vector2(182, 48)
 		row.pressed.connect(_close.bind(choose.bind(id)))
+		row.focus_entered.connect(preview.bind(id))
+		row.mouse_entered.connect(func():
+			if not ControllerHints.is_pad_active():
+				row.grab_focus())
 		grid.add_child(row)
 		controls.append(row)
 		_seat_value(grid, Readout.won(floor_price), GOLD)
 		var left := cash - bills - floor_price
 		_seat_value(grid, Readout.won(left), Readout.cash_color(left))
+	body.add_child(detail)
 	var leave := UIStyle.make_button(line("leave"), UIStyle.C_BG_PANEL_ALT, 19)
 	leave.custom_minimum_size.y = 46
 	leave.pressed.connect(_cancel)
+	leave.focus_entered.connect(preview.bind(current))
 	body.add_child(leave)
 	controls.append(leave)
 	for i in controls.size():

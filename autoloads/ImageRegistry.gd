@@ -443,6 +443,7 @@ const BACKGROUNDS = {
 	# 미니게임 전용
 	"racetrack_betting": "res://assets/backgrounds/racetrack_betting_hall.png",
 	"racetrack_track":   "res://assets/backgrounds/racetrack_track_view.png",
+	"racetrack_private": "res://assets/backgrounds/racetrack_private.png",
 	"holdem_club":       "res://assets/backgrounds/holdem_club_interior.png",
 	"casino":            "res://assets/backgrounds/casino_interior.png",
 	"jeongseon_casino_exterior": "res://assets/backgrounds/jeongseon_casino_exterior.png",

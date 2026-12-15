@@ -475,13 +475,6 @@
     "zh-CN": "包厢",
     "zh-TW": "包廂"
   },
-  "stand_note": {
-    "ko": "최소 마권값과 한 달 고정비를 빼면 얼마가 남을까?",
-    "en": "Cash left after one minimum ticket and a month’s bills",
-    "ja": "最低額の馬券を1枚買い、ひと月の固定費を引くといくら残る？",
-    "zh-CN": "买一张最低价马票，再扣掉一个月的固定开支，还剩多少？",
-    "zh-TW": "買一張最低價馬票，再扣掉一個月的固定開銷，還剩多少？"
-  },
   "min_ticket": {
     "ko": "최소 마권값",
     "en": "Min. ticket",
@@ -516,5 +509,96 @@
     "ja": "馬券を買う",
     "zh-CN": "购买马票",
     "zh-TW": "購買馬票"
+  },
+  "seat_view": {
+    "ko": "전용 관람석",
+    "en": "Grandstand",
+    "ja": "指定観覧席",
+    "zh-CN": "专享看台",
+    "zh-TW": "專屬看臺"
+  },
+  "box_view": {
+    "ko": "프라이빗 라운지",
+    "en": "Private lounge",
+    "ja": "プライベートラウンジ",
+    "zh-CN": "私人观赛厅",
+    "zh-TW": "私人觀賽廳"
+  },
+  "course_fit": {
+    "ko": "거리·마장 적성",
+    "en": "Distance & going",
+    "ja": "距離・馬場適性",
+    "zh-CN": "距离与场地适性",
+    "zh-TW": "距離與場地適性"
+  },
+  "last_three": {
+    "ko": "최근 3전",
+    "en": "Last 3",
+    "ja": "直近3走",
+    "zh-CN": "近3场",
+    "zh-TW": "近3場"
+  },
+  "box_debut": {
+    "ko": "첫 출전",
+    "en": "Debut",
+    "ja": "初出走",
+    "zh-CN": "首次出赛",
+    "zh-TW": "首次出賽"
+  },
+  "my_order": {
+    "ko": "내 마권 실시간 순위",
+    "en": "My picks live",
+    "ja": "選んだ馬の現在順位",
+    "zh-CN": "所选马匹实时排名",
+    "zh-TW": "所選馬匹即時名次"
+  },
+  "box_report": {
+    "ko": "마권 분석",
+    "en": "Ticket review",
+    "ja": "馬券の分析",
+    "zh-CN": "马票分析",
+    "zh-TW": "馬票分析"
+  },
+  "seat_arrival": {
+    "ko": "좌석별 최소 마권값과 고정비를 뺀 잔액입니다.",
+    "en": "Balances include a minimum ticket and one month of bills.",
+    "ja": "最低額の馬券1枚とひと月の固定費を差し引いた残高です。",
+    "zh-CN": "余额已扣除一张最低价马票和一个月的固定开支。",
+    "zh-TW": "餘額已扣除一張最低價馬票和一個月的固定開銷。"
+  },
+  "track_rank": {
+    "ko": "%d위",
+    "en": "P%d",
+    "ja": "%d位",
+    "zh-CN": "第%d名",
+    "zh-TW": "第%d名"
+  },
+  "stand_legend": {
+    "ko": "↑↓ 말 · ←→/%s/%s 종류 · %s/%s 금액 · %s 좌석/제보/패스 · %s 선택/베팅 · %s 취소 · %s 규칙",
+    "en": "↑↓ Horse · ←→/%s/%s Type · %s/%s Stake · %s Seat/Tip/Skip · %s Pick/Bet · %s Undo · %s Rules",
+    "ja": "↑↓ 馬 · ←→/%s/%s 式別 · %s/%s 金額 · %s 席/情報/見送り · %s 選択/購入 · %s 戻る · %s ルール",
+    "zh-CN": "↑↓ 选马 · ←→/%s/%s 玩法 · %s/%s 金额 · %s 座位/情报/跳过 · %s 选择/下注 · %s 取消 · %s 规则",
+    "zh-TW": "↑↓ 選馬 · ←→/%s/%s 玩法 · %s/%s 金額 · %s 座位/情報/略過 · %s 選擇/下注 · %s 取消 · %s 規則"
+  },
+  "entry_detail": {
+    "ko": "매표소에서 마권을 직접 고릅니다.",
+    "en": "Pick a ticket in the betting hall.",
+    "ja": "一般の発売所で馬券を選びます。",
+    "zh-CN": "在售票大厅选择马票。",
+    "zh-TW": "在售票大廳挑選馬票。"
+  },
+  "high_stakes_detail": {
+    "ko": "관람석에서 출전마의 코스 적성과 최근 성적을 비교합니다.",
+    "en": "Compare course suitability and recent finishes from the grandstand.",
+    "ja": "指定席でコース適性と直近の成績を比較できます。",
+    "zh-CN": "在专席对比场地适性和近期成绩。",
+    "zh-TW": "在專席比較場地適性和近期成績。"
+  },
+  "private_detail": {
+    "ko": "전용 라운지에서 전력을 비교하고, 내 말의 순위를 실시간으로 봅니다.",
+    "en": "Compare form in the lounge and follow your picks with a private race feed.",
+    "ja": "専用ラウンジで戦績を比較。選んだ馬の順位を専用画面で追えます。",
+    "zh-CN": "在私人观赛厅对比战绩，实时追踪所选马匹的名次。",
+    "zh-TW": "在私人觀賽廳比較戰績，即時追蹤所選馬匹的名次。"
   }
 }
