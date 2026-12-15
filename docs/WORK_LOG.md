@@ -2,7 +2,7 @@
 
 ## 2026-12-15
 
-- [~] 착수 — 만지는 파일: `tools/{ManualSave,SingleChoiceContinuation,CoreChoiceSlice,AddictionArc,RoutineBackgroundContext,TutorialInput,TextMaterial}Check.gd`, `scenes/{StoryMode,MainGame,TradingFloor,CasinoHub}.gd`, `scenes/fx/StoryPresence.gd`, `autoloads/{GameState,ImageRegistry}.gd`, `CLAUDE.md`, `docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-844}.md`. 저장·선택 결과부터 기존 실패 9건의 원인을 재현하고 필요한 곳만 수정한다.
+- [~] 착수 — 만지는 파일: `tools/{ManualSave,SingleChoiceContinuation,CoreChoiceSlice,AddictionArc,RoutineBackgroundContext,TutorialInput,TextMaterial}Check.gd`, `scenes/{StoryMode,MainGame,TradingFloor,CasinoHub}.gd`, `scenes/fx/StoryPresence.gd`, `autoloads/{GameState,ImageRegistry}.gd`, `CLAUDE.md`, `docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-844}.md`. 기존 실패 9건과 재검사에서 확인한 현수 4년 차 문자 분류를 바로잡는다. 추가 파일은 `assets/scene_direction_manifest.json`.
 
 - 가족 CG 추가 검사에서 기존 10컷의 인물 식별 문제를 확인하고 수정했다. 대화 연출용 CG에서만 `player`와 `eun_mom`을 민준과 다은 어머니의 기존 원화 기준에 연결했다. 지연 어머니 `yeon_mom`은 별도의 장면 인물로 등록했다. 이름표, 동석 명단과 결혼식 배우 목록은 유지한다. 두 어머니가 배경 인물로 내려가거나 동일인이 중복 등록되면 검사가 실패한다.
 
