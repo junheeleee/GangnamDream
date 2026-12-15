@@ -79,7 +79,7 @@ static func ensure(world: Dictionary, rng: RandomNumberGenerator) -> void:
 ## 로스터에서 n마리 추첨 → 이번 경주 거리/마장에 맞춰 영속 정체성을 폼으로 환산.
 ## 반환 race는 HorseRace 정산/시뮬과 호환(horses[]에 base/dist_apt/cond_apt/jockey/
 ## effective/odds/sig_* 포함) + 각 horse에 rid/style/history/recent 부가.
-static func make_card(world: Dictionary, rng: RandomNumberGenerator, info_level: float) -> Dictionary:
+static func make_card(world: Dictionary, rng: RandomNumberGenerator, info_level: float, week := 1) -> Dictionary:
 	ensure(world, rng)
 	var roster: Array = world["roster"]
 	var distance: int = [1200, 1400, 1600, 1800, 2000][rng.randi() % 5]
@@ -108,10 +108,32 @@ static func make_card(world: Dictionary, rng: RandomNumberGenerator, info_level:
 		var jockey: float = clampf(float(r["jockey"]) * rng.randf_range(0.98, 1.02), 0.85, 1.18)
 		var base: float = float(r["cls"])                       # 관측 가능 클래스(전적·★)
 		var today_form: float = rng.randf_range(0.86, 1.14)     # 숨은 당일 컨디션
-		var effective: float = base * dist_apt * cond_apt * jockey * today_form
+		# Derive permanent traits from the saved entry, including old saves.
+		var identity := int(r.get("name_id", r.id)) * 37 + int(r.id) * 11
+		var age := 3 + identity % 3 + clampi((week - 1) / 48, 0, 4)
+		var family := 0 if r.dist_pref <= 1400 else (2 if r.dist_pref >= 1800 else 1)
+		var specialty := (identity / 3) % 3
+		var burst := (identity / 9) % 2 == 0
+		# Fixed for this save, including old rosters. Not a field on the
+		# card. Banked turns and long strides can be read in the replay.
+		var rail: bool = hash([int(r.id), int(r.get("name_id", r.id)), roundi(float(r.cls) * 10000)]) % 2 == 0
+		# A visible paddock observation of the one daily form draw. A poor
+		# appetite is evidence about that draw, not another penalty.
+		var condition := 1 if today_form >= 1.055 else (-1 if today_form < 0.945 else 0)
+		var appetite := condition < 0 and (identity + distance / 200 + track_i) % 2 == 0
+		var maturity := 1.0 - absf(float(age) - 5.0) * (0.015 if distance < 1600 else 0.025)
+		var effective: float = base * dist_apt * cond_apt * jockey * today_form * maturity
+		if specialty == 0:
+			effective *= 1.0 + (dist_apt - 1.0) * 0.55
+		elif specialty == 1:
+			effective *= 1.0 + (cond_apt - 1.0) * 0.65
+		else:
+			effective *= 1.0 + (jockey - 1.0) * 0.65
 		horses.append({
 			"name": display_name(r), "name_id": int(r.get("name_id", -1)), "rid": int(r["id"]), "style": int(r["style"]),
 			"dist_pref": int(r["dist_pref"]), "cond_pref": int(r["cond_pref"]),
+			"condition": condition, "poor_appetite": appetite, "age": age, "family": family,
+			"specialty": specialty, "burst": burst, "rail": rail,
 			"base": base, "dist_apt": dist_apt, "cond_apt": cond_apt, "jockey": jockey,
 			"effective": effective,
 			"history": (r["history"] as Array).duplicate(),
@@ -135,7 +157,96 @@ static func make_card(world: Dictionary, rng: RandomNumberGenerator, info_level:
 			for i in range(horses.size()): cand.append(i)
 		live = int(cand[rng.randi() % cand.size()])
 		horses[live]["effective"] = float(horses[live]["effective"]) * 1.70
-	return {"distance": distance, "track": track, "track_i": track_i, "horses": horses, "live": live}
+	var card := {"distance": distance, "track": track, "track_i": track_i, "horses": horses, "live": live}
+	_set_race_day(card, rng.state)
+	return card
+
+
+# All runners see the same forecast. A fresh weather stream keeps a paid
+# tip, viewing another stand or the animation clock out of the race draw.
+static func _set_race_day(card: Dictionary, state: int) -> void:
+	var day := RandomNumberGenerator.new()
+	day.seed = hash(["race_day", state])
+	var horses: Array = card.horses
+	var front := 0
+	for h in horses:
+		if h.style == 0:
+			front += 1
+	var wet := int(card.track_i) == 2
+	var wind := day.randf() < 0.28
+	card.weather = ("rain" if wet else ("clear" if card.track_i == 0 else "cloud"))
+	if wind:
+		card.weather = "squall" if wet else "wind"
+	card.pace = "duel" if front >= 3 else ("free" if front == 1 else "steady")
+	card.front = front
+	# The public card describes a tendency, never the eventual placings.
+	# Long races, a headwind and early competition cost a leader energy.
+	var pressure := pace_pressure(int(card.distance), front, wind, wet)
+	for h in horses:
+		var sign := -1 if h.style == 0 else 1
+		var fit := 1.0 + sign * pressure
+		# Stronger riders can settle a tiring front-runner and find room
+		# on a wet bend. The same five marks are shown on the race card.
+		var ride := (float(h.star_jockey) - 3.0) * 0.025
+		if wind or wet or front >= 3:
+			fit += ride
+		# A runner with a pronounced kick gains more in an early duel
+		# and risks being left behind in a slow race. No place is forced.
+		if h.burst:
+			fit += sign * pressure * 0.24
+		h.effective *= fit
+		h.pace_pressure = pressure
+		# A short, balanced stride holds the turn on wet days. The longer
+		# stride can recover on a dry straight. Neutral going gives neither
+		# advantage. The saddle's line actually changes on the last bend.
+		var footing := 1.0 if wet else (-1.0 if card.track_i == 0 else 0.0)
+		h.turn_cost = (-0.006 if h.rail else 0.006) * footing
+		h.arc_m = 350.0 if int(card.distance) in [1600, 1800] else 450.0
+		h.incident = ""
+	# Occasional small racing incidents. There is no knowledge of a pick
+	# or stake here. Prices have closed; never change a quote or force a win.
+	card.incident = ""
+	card.affected = -1
+	if day.randf() >= 0.36:
+		return
+	var runner := day.randi_range(0, horses.size() - 1)
+	var target: Dictionary = horses[runner]
+	var event := ""
+	if target.style == 0:
+		event = "gust" if wind else ("pressed" if front >= 2 else "rhythm")
+	else:
+		event = "spray" if wet else ("gap" if target.star_jockey >= 3 else "wide")
+	var helpful := event in ["gap", "rhythm"]
+	# Signed fractional time cost comes into play only in the last
+	# two sections. Paying for advice cannot change this incident.
+	target.bend_cost = -0.006 if helpful else (0.016 - 0.002 * int(target.star_jockey))
+	target.incident = event
+	card.incident = event
+	card.affected = runner
+
+
+static func pace_pressure(distance: int, front: int, wind: bool, wet: bool) -> float:
+	var pressure := (float(distance) - 1600.0) / 400.0 * 0.095
+	pressure += 0.15 if front >= 3 else (-0.16 if front == 1 else 0.0)
+	return pressure + (0.10 if wind else 0.0) + (0.055 if wet else 0.0)
+
+
+# This estimator deliberately accepts only what the player can see. It
+# never sees effective, the random incident, the live tip or the outcome.
+static func public_read(h: Dictionary, pressure: float) -> float:
+	var skill := 0.55 + 0.27 * int(h.star_class)
+	var distance := 0.74 + 0.09 * int(h.star_dist)
+	var surface := 0.74 + 0.09 * int(h.star_cond)
+	var rider := 0.84 + 0.055 * int(h.star_jockey)
+	var focus := [distance, surface, rider]
+	var strength := float(focus[int(h.specialty)])
+	var maturity := 1.0 - absf(float(h.age) - 5.0) * 0.018
+	skill *= maturity * (1.0 + (strength - 1.0) * 0.55)
+	if h.burst:
+		pressure *= 1.24
+	var form := 1.0 + 0.10 * int(h.condition)
+	return skill * distance * surface * rider * form * (1.0 + (-pressure if h.style == 0 else pressure))
+
 
 ## 최근 전적 문자열 (예: "1-3-2", 최신이 왼쪽)
 static func _recent_str(history: Array) -> String:

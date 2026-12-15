@@ -2,6 +2,8 @@
 
 ## 2026-12-15
 
+- 840 [과천 관찰·식별](BALANCE.md#oval840). 실기 대기.
+
 - 840 [8종 추격·최고 자산 30회](queue_archive/ORDER-840-EIGHT.md) · [VIP 48회](queue_archive/ORDER-840-RETURNS.md) · [월말 24회](queue_archive/ORDER-840-MIXED-20261215.md) · [추격](BALANCE.md#race-chase) · [핀](BALANCE.md#casino-practice) · [정산](BALANCE.md#settlement840).
 
 - ORDER-843 T2 [체험판 10경로](DEMO_FIXLOG.md#demo10) 월말·경마·회고·승계 W48→49.

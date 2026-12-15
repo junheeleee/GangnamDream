@@ -100,6 +100,8 @@ static func _compute_odds(horses: Array, rng: RandomNumberGenerator) -> void:
 
 ## 레이스 시뮬 — effective 가중 순위 추첨(Plackett-Luce). 반환: 착순(말 dict 배열).
 static func simulate(race: Dictionary, rng: RandomNumberGenerator) -> Array:
+	if race.has("weather"):
+		return _run_sections(race, rng)
 	var pool: Array = race["horses"].duplicate()
 	var order: Array = []
 	while not pool.is_empty():
@@ -117,6 +119,55 @@ static func simulate(race: Dictionary, rng: RandomNumberGenerator) -> Array:
 		order.append(pool[picked])
 		pool.remove_at(picked)
 	return order
+
+# The race clock is compressed. Exponential arrival times with rates
+# "effective" have the same weighted order as the legacy draw before
+# incident costs. A monotone transform keeps margins watchable. Each
+# horse gets exactly one private draw, independent of ticket and speed.
+const MARKS := [0.0, 0.24, 0.60, 0.82, 1.0]
+
+
+static func _run_sections(card: Dictionary, rng: RandomNumberGenerator) -> Array:
+	var order: Array = card.horses.duplicate()
+	var base := float(card.distance) / 100.0
+	for h in order:
+		var draw := -log(maxf(rng.randf(), 0.000001)) / maxf(h.effective, 0.01)
+		var gap := 0.032 * log(1.0 + draw * 10.0)
+		var lead := 1.0 if h.style == 0 else -1.0
+		var pace := lead * (1.18 if h.burst else 0.83)
+		var launch := (float(h.star_jockey) - 3.0) * 0.003 + float(h.condition) * 0.004
+		var bend := float(h.get("bend_cost", 0.0)) + float(h.turn_cost)
+		# Only a fraction of the final margin is known in the backstretch.
+		# A closer saves energy early and makes it up in the run-in.
+		h.splits = [0.0, base * (0.24 - 0.021 * pace - launch + gap * 0.10),
+			base * (0.60 - 0.043 * pace - launch + gap * 0.28),
+			base * (0.82 - 0.031 * pace + gap * 0.55 + bend * 0.8),
+			base * (1.0 + gap + bend)]
+		h._ftime = h.splits[4]
+	order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if a._ftime == b._ftime:
+			return a.rid < b.rid
+		return a._ftime < b._ftime)
+	return order
+
+
+# Observable turn-in. A signed movement towards the rail or towards
+# the outside peaks around the apex. It is a habit, not a promise to win.
+static func bend_line(horse: Dictionary, remaining: float) -> float:
+	if not horse.has("arc_m"):
+		return 0.0
+	var u := clampf((remaining - 400.0) / float(horse.arc_m), 0, 1)
+	return (-1.0 if horse.rail else 1.0) * sin(u * PI)
+
+
+static func progress(horse: Dictionary, elapsed: float) -> float:
+	var times: Array = horse.splits
+	for i in range(1, MARKS.size()):
+		if elapsed < times[i]:
+			var fraction := inverse_lerp(float(times[i-1]), float(times[i]), elapsed)
+			return lerpf(MARKS[i-1], MARKS[i], maxf(0.0, fraction))
+	return 1.0
+
 
 # Quote once to a tenth. Combination prices still use unrounded probabilities.
 static func quoted_odds(rate: float) -> float:

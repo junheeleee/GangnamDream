@@ -19,6 +19,8 @@ func _ready() -> void:
 	await _check(true, 10)
 	await _check(false, 82)
 	_check_tickets()
+	_check_pace()
+	_check_bunched_markers()
 	await _check_live_order()
 	var source := FileAccess.get_file_as_string("res://scenes/RaceTrack.gd")
 	var warn_at := source.find("'딱 한 번만 더'")
@@ -89,6 +91,11 @@ func _check_live_order() -> void:
 				_expect(not accents.has(ink), "duplicate ticket colours")
 				accents.append(ink)
 			_expect(not accents.has(track._ticket_color(2)), "unselected horse has a ticket badge")
+			var silks := []
+			for number in count:
+				var visible := track._silk(number)
+				_expect(not silks.has(visible), "two horses share the same colour")
+				silks.append(visible)
 			track._rng.seed = count * 10 + bet
 			for trial in 8:
 				track._prepare_runners()
@@ -126,3 +133,129 @@ func _check_tickets() -> void:
 			and RACE.payout_quinella(race, a, a, 10000, result) == 0
 			and RACE.payout_trifecta(race, b, a, c, 10000, result) == 0, "invalid or losing ticket paid")
 	print("RACE_TICKET_WITNESS races=96 quotes=384 misses=384")
+
+# Matched cards and a separate control RNG. No strategy sees the private
+# effective strength, incident, inside tip, splits or RNG state.
+func _check_pace() -> void:
+	var rng := RandomNumberGenerator.new()
+	var control := RandomNumberGenerator.new()
+	var count := 12000 if OS.has_environment("RACE_STUDY") else 250
+	var seed_start := int(OS.get_environment("STUDY_SEED")) if OS.has_environment("STUDY_SEED") else 840000
+	control.seed = seed_start * 17
+	var learned := {}
+	var followed := {}
+	var wins := [0, 0, 0, 0, 0, 0, 0]
+	var net := [0, 0, 0, 0, 0, 0, 0]
+	var leader_wins := [0, 0]
+	var styles := [0, 0]
+	var last_rallies := 0
+	var incidents := 0
+	var divergent := 0
+	var world := {}
+	var oval := TRACK.Oval.new()
+	for i in count:
+		if i % 60 == 0:
+			world.clear()
+			learned.clear()
+			followed.clear()
+			rng.seed = seed_start + i
+		var card := TRACK.HW.make_card(world, rng, 55, 1 + 4 * (i % 60))
+		var horses: Array = card.horses
+		var front := 0
+		for horse in horses:
+			front += int(horse.style == 0)
+		var pace := TRACK.HW.pace_pressure(card.distance, front, card.weather in ["wind", "squall"], card.weather in ["rain", "squall"])
+		var prices := []
+		var plain := []
+		var adjusted := []
+		var value := []
+		var watched := []
+		var single := []
+		var going := float(card.track_i) - 1.0
+		for horse in horses:
+			var form := {}
+			for key in ["star_class", "star_dist", "star_cond", "star_jockey", "specialty", "condition", "age", "burst", "style"]:
+				form[key] = horse[key]
+			var score := TRACK.HW.public_read(form, pace)
+			prices.append(float(horse.odds))
+			plain.append(TRACK.HW.public_read(form, 0.0))
+			adjusted.append(score)
+			value.append(score * horse.odds)
+			# Only what a player could recall from an earlier running of this horse.
+			var line := float(learned.get(horse.name, 0.0))
+			watched.append(score * (1.0 - 0.21 * going * line))
+			single.append(score * (1.0 - 0.21 * going * float(followed.get(horse.name, 0.0))))
+		var picks := [control.randi_range(0, horses.size() - 1), prices.find(prices.min()), plain.find(plain.max()),
+			adjusted.find(adjusted.max()), value.find(value.max()), watched.find(watched.max()), single.find(single.max())]
+		divergent += int(picks[2] != picks[3])
+		var finish := TRACK.HR.simulate(card, rng)
+		var first: Dictionary = finish.front()
+		var leader: int = first.style
+		styles[leader] += 1
+		var early := 1
+		var prev := -1.0
+		for runner in finish:
+			_expect(float(runner._ftime) > prev, "non-forward clock")
+			prev = runner._ftime
+			for segment in range(1, runner.splits.size()):
+				_expect(runner.splits[segment] > runner.splits[segment-1], "non-monotone section")
+			early += int(runner.splits[1] < first.splits[1])
+			# Use the same projected turn-in as the live camera, after betting closes.
+			learned[runner.name] = signf(TRACK.HR.bend_line(runner, 600.0))
+		var focus_name: String = horses[picks[6]].name
+		followed[focus_name] = learned[focus_name]
+		leader_wins[leader] += int(early == 1)
+		last_rallies += int(early == horses.size())
+		incidents += int(card.affected >= 0)
+		for k in picks.size():
+			var paid := int(TRACK.HR.payout_win(card, picks[k], 10000, finish))
+			wins[k] += int(paid > 0)
+			net[k] += paid - 10000
+		oval.configure(Rect2(0, 0, 880, 590), card.distance)
+		_expect(oval.point(0).is_equal_approx(oval.point(oval.lap)), "course does not close")
+		_expect(TRACK.HR.progress(first, 0.0) == 0 and TRACK.HR.progress(first, first._ftime) == 1.0, "bad timing")
+		TRACK.HW.record(world, card, finish, i + 1)
+	print("PACE_TRIAL seed=", seed_start, " races=", count, " random/favourite/card/pace/value/watched/single wins=", wins, " net=", net,
+		" styles=", styles, " led_at_24pct=", leader_wins, " last_to_first=", last_rallies,
+		" incidents=", incidents, " changed_picks=", divergent)
+	_expect(leader_wins[0] * styles[1] > leader_wins[1] * styles[0], "early pace is identical for both styles")
+	if count >= 10000:
+		_expect(wins[3] > wins[0] and wins[3] > wins[2] and net[4] > net[0], "reading the card did not improve on blind play")
+		_expect(wins[5] > wins[3] and wins[6] > wins[3], "previous running lines no longer help")
+
+# Every ordered triple can be chosen. At the gate and the line all
+# runners can be level, so use an entire field abreast around both laps.
+func _check_bunched_markers() -> void:
+	var oval := TRACK.Oval.new()
+	var cases := 0
+	for distance in [1600, 2000]:
+		oval.configure(Rect2(20, 16, 890, 595), distance)
+		for m in range(0, int(oval.lap), 50):
+			var spots := PackedVector2Array()
+			var tails := PackedVector2Array()
+			for i in 7:
+				var lane := oval.band * ((2.0 * i + 1.0) / 7.0 - 1.0)
+				var pos := oval.point(m, lane)
+				spots.append(pos)
+				tails.append(pos - (oval.point(m - 1, lane) - oval.point(m + 1, lane)).normalized() * 23.56)
+			for a in 7:
+				for b in 7:
+					for c in 7:
+						if a == b or b == c or a == c:
+							continue
+						var ticket := [a, b, c]
+						var reach := Vector2(oval.half + 10, oval.radius - oval.band - 16)
+						var blocked: Array[Rect2] = [Rect2(oval.mid - reach, reach * 2)]
+						for i in 7:
+							if i not in ticket:
+								blocked.append(Rect2(tails[i] - Vector2.ONE * 9, Vector2.ONE * 18))
+						var tags := oval.marker_positions(ticket, spots, blocked)
+						_expect(tags.size() == 3, "missing bunched marker")
+						for idx in tags:
+							var box := Rect2(tags[idx] - Vector2(24, 15), Vector2(48, 30))
+							_expect(oval.view.encloses(box), "off-screen bib")
+							for other in blocked:
+								_expect(not box.intersects(other), "overlapping bib")
+							blocked.append(box)
+						cases += 1
+	print("RACE_BIB_WITNESS cases=", cases)

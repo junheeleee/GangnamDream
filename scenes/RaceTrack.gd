@@ -30,7 +30,17 @@ const STAKE_OPTIONS := [10000, 30000, 100000, 500000]
 const Sheet := preload("res://scenes/ui/CasinoSheet.gd")
 var _seat := "entry"
 var _seat_button: Button
-var _box_ranks := PackedStringArray()
+const Oval := preload("res://scenes/ui/RaceOval.gd")
+var _oval := Oval.new()
+var _speed := 1.0
+var _watch := 0
+var _replaying := false
+var _review_button: Button
+var _watch_rows: Array[Rect2] = []
+var _run_speed := 1.0
+var _speed_button: Button
+var _start_serial := 0
+var _call_id := ""
 var _seats := {}
 var _session_stakes: Array = STAKE_OPTIONS.duplicate()
 
@@ -46,7 +56,7 @@ var _race_dur: float = 0.0
 var _runner_names := PackedStringArray()
 var _board_caption := ""
 var _ticket_caption := ""
-var _last_leader: int = -1
+
 var _race_call_t: float = 0.0
 var _hooves: AudioStreamPlayer
 var _final_stretch_sfx_played: bool = false
@@ -78,7 +88,9 @@ var _bg_img: TextureRect
 var _bg_scrim: ColorRect
 var _flash_layer: ColorRect
 
-const COLORS := ["#e85d5d","#5d9ce8","#e8c45d","#5de89c","#c45de8","#e88d5d","#5de8e8","#b0b0b0"]
+# Reserve gold, mint and lilac for the three ticket slots. The same gate
+# number and silk travel through the card, map, live board and photograph.
+const COLORS := ["#ef7665", "#65a3fa", "#ede5d2", "#f188b8", "#91a0ba", "#e19763", "#add679"]
 
 func _ready() -> void:
 	_rng.randomize()
@@ -127,6 +139,72 @@ func _bet_desc(t: int) -> String:
 		BetType.QUINELLA: return _tr("고른 2마리가 1·2착 (순서 무관) — 중간 배당", "Two selected horses must finish 1st/2nd in any order — medium payout")
 		BetType.TRIFECTA: return _tr("1·2·3착을 순서까지 정확히 — 대박, 초고배당", "Pick the exact 1st/2nd/3rd order — jackpot payout")
 	return ""
+
+func day_text(key: String) -> String:
+	return Sheet.line("oval_" + key)
+
+
+func _toggle_speed() -> void:
+	if _phase == Phase.RACE:
+		_speed = 3.0 if _speed == 1.0 else (0.5 if _speed == 3.0 else 1.0)
+		_speed_caption()
+
+
+func _speed_caption() -> void:
+	var key := ControllerHints.shoulder_r() if ControllerHints.is_pad_active() else "F"
+	_speed_button.text = "[%s]   %s  ×%s" % [key, day_text("pace"), str(_speed).trim_suffix(".0")]
+
+
+func _silk(index: int) -> Color:
+	return _ticket_color(index) if index in _picks else Color(COLORS[index % COLORS.size()])
+
+
+func _review_caption() -> void:
+	_review_button.text = "[%s]  %s" % [ControllerHints.west(), day_text("return" if _replaying else "replay")]
+
+
+func _review() -> void:
+	if _replaying:
+		_end_review()
+		return
+	if _phase != Phase.RESULT or _finish.is_empty() or _picks.is_empty():
+		return
+	_replaying = true
+	_run_speed = _speed
+	_speed = 1.0
+	_phase = Phase.RACE
+	_leave_button.disabled = true
+	_race_t = 0.0
+	_race_call_t = 0.0
+	_call_id = ""
+	_final_stretch_sfx_played = false
+	_msg.visible = false
+	_render()
+	set_process(true)
+
+
+func _end_review() -> void:
+	if not _replaying:
+		return
+	_replaying = false
+	set_process(false)
+	_stop_hooves()
+	_speed = _run_speed
+	_phase = Phase.RESULT
+	_leave_button.disabled = false
+	_msg.visible = false
+	_render()
+
+
+func _watch_click(event: InputEvent) -> void:
+	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		return
+	for idx in _watch_rows.size():
+		if _watch_rows[idx].has_point(event.position):
+			_watch = idx
+			_track.accept_event()
+			return
+
 
 func _horse_name(h: Dictionary) -> String:
 	return HW.display_name(h)
@@ -179,6 +257,28 @@ func _build_skeleton() -> void:
 	_seat_button.pressed.connect(_choose_seat)
 	add_child(_seat_button)
 
+	_speed_button = Button.new()
+	_speed_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_speed_button.offset_left = -385
+	_speed_button.offset_top = 14
+	_speed_button.offset_right = -196
+	_speed_button.offset_bottom = 48
+	_speed_button.focus_mode = Control.FOCUS_NONE
+	_speed_button.pressed.connect(_toggle_speed)
+	_speed_button.hide()
+	_style(_speed_button, "#162032", "#5a4510")
+	add_child(_speed_button)
+
+	_review_button = Button.new()
+	_review_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_review_button.offset_top = 14
+	_review_button.offset_bottom = 48
+	_review_button.focus_mode = Control.FOCUS_NONE
+	_review_button.pressed.connect(_review)
+	_review_button.hide()
+	_style(_review_button, "#162032", "#5a4510")
+	add_child(_review_button)
+
 	var help := Button.new()
 	help.text = _tr("규칙", "Rules")
 	help.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -222,6 +322,8 @@ func open() -> void:
 	visible = true
 	BGMPlayer.enter_activity_ambience("racetrack")
 	TutorialOverlay.maybe_show("racetrack", self)
+	_speed = 1.0
+	_replaying = false
 	_races_today = 0
 	_completed_races = 0
 	_arrival_memory = preload("res://systems/YearOneFilm.gd").race_return_text() if GameState.turn <= 48 else ""
@@ -307,7 +409,7 @@ func _stand_report(parent: Container, horses: Array) -> void:
 			ranks.append(str(int(rank.pos)))
 		var form := " · ".join(ranks) if ranks.size() else Sheet.line("box_debut")
 		var caption := "%s %s   %d/10" % [_bib(index), _horse_name(horse), _form_score(horse)]
-		Readout.field(column, caption, form, edge if index in _picks else Readout.Brand.PAPER, 18)
+		Readout.field(column, caption, form, _silk(index), 18)
 
 
 func _choose_seat() -> void:
@@ -412,7 +514,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif ControllerHints.details_pressed(event):
 				handled = _pad_show_rules()
 		Phase.RESULT:
-			if major_direction != 0:
+			if ControllerHints.secondary_pressed(event):
+				_review()
+				handled = true
+			elif major_direction != 0:
 				handled = true
 			elif event.is_action_pressed("gd_tab_prev") \
 					or event.is_action_pressed("ui_left"):
@@ -432,7 +537,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif ControllerHints.details_pressed(event):
 				handled = _pad_show_rules()
 		Phase.RACE:
-			if major_direction != 0:
+			if _replaying and (event.is_action_pressed("ui_cancel") or ControllerHints.secondary_pressed(event)):
+				_end_review()
+				handled = true
+			elif event.is_action_pressed("ui_down") or event.is_action_pressed("ui_up"):
+				var current := _live_order(_race.horses)
+				var step := 1 if event.is_action_pressed("ui_down") else -1
+				_watch = current[posmod(current.find(_watch) + step, current.size())]
+				handled = true
+			elif event.is_action_pressed("gd_tab_next") or (event is InputEventKey and event.pressed and event.keycode == KEY_F):
+				_toggle_speed()
+				handled = true
+			elif major_direction != 0:
 				handled = true
 			elif event.is_action_pressed("ui_cancel"):
 				handled = true
@@ -502,7 +618,7 @@ func _new_race() -> void:
 	BGMPlayer.play_activity_score("race")
 	_race_tools = -1
 	var info: float = float(GameState.intelligence)
-	_race = HW.make_card(_world, _rng, info)
+	_race = HW.make_card(_world, _rng, info, GameState.turn)
 	_finish = []
 	_picks = []
 	_bet_stake = 0.0
@@ -542,6 +658,14 @@ func _clear() -> void:
 	_track = null
 
 func _refresh_top() -> void:
+	_review_button.visible = _phase == Phase.RESULT or _replaying
+	if _review_button.visible:
+		_review_button.offset_left = -576 if _replaying else -385
+		_review_button.offset_right = -393 if _replaying else -196
+		_review_caption()
+	_speed_button.visible = _phase == Phase.RACE
+	if _speed_button.visible:
+		_speed_caption()
 	_seat_button.visible = _seats.size() > 1 and _phase == Phase.BETTING
 	if _seat_button.visible:
 		_seat_button.text = "[%s]  %s  ▾" % [ControllerHints.west(), Sheet.line(_seat)]
@@ -550,6 +674,8 @@ func _refresh_top() -> void:
 			_mark_pad_button(_seat_button)
 	_header.text = _tr("[b]경마장[/b]   ·   제%d경주   ·   %dm   ·   마장 %s", "[b]Race Track[/b]   ·   Race %d   ·   %dm   ·   Track %s") % [
 		_races_today, int(_race.get("distance", 0)), str(_race.get("track", ""))]
+	if _race.has("weather"):
+		_header.text += "   ·   " + day_text(str(_race.weather))
 	if _seat != "entry" and _phase != Phase.BETTING:
 		_header.text += "   ·   [color=#%s]%s[/color]" % [_seat_color().to_html(false), Sheet.line(_seat)]
 	var addic: int = GameState.addiction_tendency
@@ -595,7 +721,7 @@ func _value_pick() -> int:
 	var est: Array = []
 	var s: float = 0.0
 	for h in hs:
-		var e: float = float(h["sig_class"]) * float(h["jockey"]) * float(h["sig_dist"]) * float(h["sig_cond"])
+		var e: float = HW.public_read(h, h.pace_pressure) if h.has("pace_pressure") else float(h["sig_class"]) * float(h["jockey"]) * float(h["sig_dist"]) * float(h["sig_cond"])
 		est.append(e); s += e
 	var best: float = -1.0
 	var bi: int = -1
@@ -628,8 +754,11 @@ func _render_betting() -> void:
 	head.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	head.offset_left = 8; head.offset_top = 0; head.offset_right = -8; head.offset_bottom = 24
 	_f(head); head.add_theme_font_size_override("normal_font_size", 16)
-	head.add_theme_color_override("default_color", Color("#6a7488"))
-	head.text = _tr("   말 〔최근전적·선호〕  ·  클래스 거리 마장 기수  ·  단승배당   (★높은데 배당도 높으면 = 저평가)", "   Horse  [recent/preference]  ·  Class Distance Track Jockey  ·  Win Odds   (high ★ plus high odds = value)")
+	head.add_theme_color_override("default_color", Readout.Brand.PAPER)
+	var outlook := day_text("field") % [int(_race.front), hs.size() - int(_race.front)]
+	if GameState.flags.get("race_studied_form", false):
+		outlook = day_text(str(_race.pace)) % int(_race.front)
+	head.text = "   [b]%s[/b]    /    %s" % [day_text("head"), outlook]
 	_content.add_child(head)
 
 	var tip_target: int = int(_tip.get("target", -1)) if _tip_seen else -1
@@ -659,6 +788,10 @@ func _render_betting() -> void:
 	vb.add_theme_constant_override("separation", 5)
 	scroll.add_child(vb)
 
+	for clue in ["race_studied_form", "racetrack_self_analysis"]:
+		if GameState.flags.get(clue, false):
+			var note := day_text("mentor" if clue == "race_studied_form" else "study")
+			vb.add_child(UIStyle.make_wrap_label(note, 16, Readout.Brand.GOLD.to_html()))
 	var ticket: Dictionary = _world.get("last_finished_ticket", {})
 	if not ticket.is_empty():
 		var form := str(ticket["form"])
@@ -686,25 +819,28 @@ func _render_betting() -> void:
 		if i == tip_target: tag += _tr("  [color=#6cc5ff]정보상 지목[/color]", "  [color=#6cc5ff]Tipster pick[/color]")
 		if i == vpick: tag += _tr("  [color=#f0c45d]저평가[/color]", "  [color=#f0c45d]Value[/color]")
 		# 선택 배지: 삼쌍승은 착순, 그 외는 텍스트 태그
-		var badge: String = ""
+		var badge: String = "[color=#%s]%s[/color]  " % [_silk(i).to_html(false), _bib(i)]
 		if sel:
 			var marker := (_tr("%d순위 ", "%d. ") % (pos + 1)) if ordered else _tr("[color=#ffe14d]선택[/color] ", "[color=#ffe14d]PICK[/color] ")
 			badge = marker + "[b][color=#%s]%s[/color][/b]  " % [_ticket_color(i).to_html(false), _bib(i)]
 		if picking and i == _pad_horse_idx:
 			badge = "[color=#f0b429]▶[/color] " + badge
-		# 2줄: 1) 이름·★·배당  2) 최근전적·통산·선호
-		var line2: String = _tr("[color=#5a6478]    최근 %s · %s · 선호 %dm/%s/%s[/color]", "[color=#5a6478]    Recent %s · %s · Prefers %dm/%s/%s[/color]") % [
-			str(h.get("recent", _tr("신마", "Debut"))), str(h.get("record", _tr("0전 0승", "0 starts 0 wins"))),
-			int(h.get("dist_pref", 0)), HW.track_name(int(h.get("cond_pref", 0))),
-			HW.style_name(int(h.get("style", 0)))]
-		line2 = line2.replace("#5a6478", UIStyle.C_TEXT_SECONDARY)
-		rt.text = _tr("%s[color=%s]●[/color] [b]%s[/b]   [color=#c8a050]%s[/color] [color=#5d9ce8]%s[/color] [color=#5de89c]%s[/color] [color=#aaaaaa]%s[/color]   배당 [b]%.1f[/b]%s\n%s", "%s[color=%s]●[/color] [b]%s[/b]   [color=#c8a050]%s[/color] [color=#5d9ce8]%s[/color] [color=#5de89c]%s[/color] [color=#aaaaaa]%s[/color]   Odds [b]%.1f[/b]%s\n%s") % [
-			badge, ("#" + _ticket_color(i).to_html(false)) if sel else COLORS[i % COLORS.size()], _horse_name(h),
-			_stars(int(h["star_class"])), _stars(int(h["star_dist"])),
-			_stars(int(h["star_cond"])), _stars(int(h["star_jockey"])),
-			float(h["odds"]), tag, line2]
+		var gait := day_text("front" if h.style == 0 else "close") if h.burst else HW.style_name(int(h.style))
+		var form := day_text("meal" if h.poor_appetite else ("fit" if h.condition > 0 else ("off" if h.condition < 0 else "normal")))
+		var tone := Readout.GAIN if h.condition > 0 else (Readout.LOSS if h.condition < 0 else Readout.Brand.PAPER)
+		var notes := "%s   ·   %s   ·   %s   ·   %s   ·   %dm / %s   ·   %s" % [
+			day_text("age") % int(h.age), day_text("family%d" % h.family), gait,
+			day_text("focus%d" % h.specialty), int(h.dist_pref), HW.track_name(int(h.cond_pref)), str(h.recent)]
+		var narrow := _seat != "entry" or size.x < 1100
+		var stars := PackedStringArray()
+		for key in ["star_class", "star_dist", "star_cond", "star_jockey"]:
+			stars.append("★%d" % int(h[key]) if narrow else _stars(int(h[key])))
+		rt.text = "%s[color=%s]●[/color] [b]%s[/b]   [color=#c8a050]%s[/color]   [b]×%.1f[/b]   [color=#%s]%s[/color]%s\n[color=#%s]%s[/color]" % [
+			badge, "#" + _silk(i).to_html(false), _horse_name(h),
+			"  ".join(stars), float(h.odds), tone.to_html(false), form, tag, Readout.MUTED.to_html(false), notes]
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(0, 54)
+		btn.custom_minimum_size = Vector2(0, 56)
+		rt.resized.connect(func(): btn.custom_minimum_size.y = maxf(56, rt.get_content_height() + 12))
 		var st := StyleBoxFlat.new()
 		st.bg_color = Color("#141c28") if sel else Color("#0d1119")
 		st.border_color = _ticket_color(i) if sel else (Color("#2d5a7a") if i == tip_target else Color("#1a2230"))
@@ -1013,10 +1149,12 @@ func _start_race() -> void:
 	# 영속 세계에 결과 기록 (재등장 시 전적으로 쌓임)
 	HW.record(_world, _race, _finish, GameState.turn)
 	_prepare_runners()
+	_watch = _picks[0]
 	_race_t = 0.0
 	_race_call_t = 0.0
 	_final_stretch_sfx_played = false
-	_last_leader = -1
+	_call_id = ""
+	_start_serial += 1
 	_refresh_top()
 	_set_background(BG_TRACK_PATH, 0.50, 0.62)
 	if _seat == "private":
@@ -1032,17 +1170,17 @@ func _start_race() -> void:
 		_run_countdown()
 
 func _prepare_runners() -> void:
-	# Preserve the simulation and its RNG draw count. A jittered later runner
-	# used to cross first, then a dead heat at progress 1 reset the board.
+	# The model owns split times. Synthetic legacy fixtures may only
+	# supply an order. Never change an actual result to suit a camera.
 	_race_dur = 0.0
 	for rank in _finish.size():
-		var time := 3.2 * (1.0 + rank * 0.05) * _rng.randf_range(0.97, 1.03)
-		_race_dur = maxf(time, _race_dur + 0.065)
-		_finish[rank]["_ftime"] = _race_dur
+		var h: Dictionary = _finish[rank]
+		if not h.has("splits"):
+			h._ftime = 12.0 + rank * 0.25
+		_race_dur = maxf(_race_dur, float(h._ftime))
 	_runner_names.clear()
 	for horse in _race.horses:
 		_runner_names.append(_horse_name(horse))
-	_box_ranks.clear()
 	_board_caption = _canvas_caption("LIVE ORDER")
 	_ticket_caption = _tr("마권", "Race ticket") + "  ·  " + _bet_name(_bet_type)
 
@@ -1079,9 +1217,14 @@ func _play_countdown_step(overlay: Label, steps: Array, colors: Array, idx: int)
 	tw.tween_property(overlay, "scale", Vector2(1.3, 1.3), 0.0)
 	tw.tween_property(overlay, "scale", Vector2(1.0, 1.0), 0.25).set_trans(Tween.TRANS_BACK)
 	var next_idx: int = idx + 1
-	var delay: float = 0.9 if next_idx < steps.size() else 0.6
+	var delay: float = 0.42 if next_idx < steps.size() else 0.25
+	var serial := _start_serial
 	get_tree().create_timer(delay).timeout.connect(
-		func(): _play_countdown_step(overlay, steps, colors, next_idx),
+		func():
+			if _phase == Phase.RACE and _start_serial == serial and visible:
+				_play_countdown_step(overlay, steps, colors, next_idx)
+			elif is_instance_valid(overlay):
+				overlay.queue_free(),
 		CONNECT_ONE_SHOT)
 
 func _render_race() -> void:
@@ -1090,52 +1233,56 @@ func _render_race() -> void:
 		_track.set_anchors_preset(Control.PRESET_FULL_RECT)
 		_track.offset_top = 10; _track.offset_bottom = -10
 		_track.draw.connect(_draw_track)
+		_track.gui_input.connect(_watch_click)
 		_content.add_child(_track)
 	_track.queue_redraw()
 
 func _process(delta: float) -> void:
 	if _phase != Phase.RACE:
 		return
-	_race_t += delta
+	_race_t += delta * _speed
 	_update_race_sfx(delta)
 	if is_instance_valid(_track):
 		_track.queue_redraw()
 	_update_race_call(delta)
-	if _race_t >= _race_dur + 0.4:
+	if _race_t >= _race_dur + 0.45 * _speed:
 		set_process(false)
-		_finish_race()
+		if _replaying:
+			_end_review()
+		else:
+			_finish_race()
 
 func _update_race_call(delta: float) -> void:
 	_race_call_t += delta
-	if _race_call_t < 0.35:
+	if _race_call_t < 0.10:
 		return
 	_race_call_t = 0.0
-	if _seat == "private":
-		_box_ranks.clear()
-		var order := _live_order(_race.horses)
-		for index in _picks:
-			_box_ranks.append("%s  %s" % [_horse_name(_race.horses[index]), Sheet.line("track_rank") % (order.find(index) + 1)])
+	var hs: Array = _race.horses
 	var leader := _current_display_leader()
 	if leader < 0:
 		return
-	var hs: Array = _race["horses"]
-	var leader_name := _horse_name(hs[leader])
-	if _race_dur - _race_t <= 0.85:
-		_set_race_msg(_tr("마지막 직선!  %s 버틴다!", "Final stretch! %s holds on!") % leader_name, "#f0c45d")
+	var front := _display_progress(hs[leader], leader)
+	var subject := leader
+	var key := "leading"
+	var event := str(_race.get("incident", ""))
+	if front >= 1.0:
+		key = "passed"
+	elif (1.0 - front) * float(_race.distance) <= Oval.RUN_IN:
+		key = "runin"
 		if not _final_stretch_sfx_played:
 			_final_stretch_sfx_played = true
 			AudioManager.play("race_crowd_rise", -11.0)
 			AudioManager.play_haptic(&"danger_impact")
 			_shake_node(_content, 3.0, 0.16)
-		if is_instance_valid(_msg):
-			_pulse_node(_msg, 1.12, 0.22)
-	elif _seat == "private" and not _box_ranks.is_empty():
-		_set_race_msg("       ·       ".join(_box_ranks), _seat_color().to_html(false))
-	elif leader != _last_leader:
-		_last_leader = leader
-		_set_race_msg(_tr("선두 교체 — %s!", "New leader — %s!") % leader_name, ("#" + _ticket_color(leader).to_html(false)) if leader in _picks else COLORS[leader % COLORS.size()])
-		if is_instance_valid(_msg):
-			_pulse_node(_msg, 1.08, 0.18)
+	elif not event.is_empty() and front >= 0.50 and front < 0.71:
+		key = event
+		subject = int(_race.affected)
+	var call_id := key + str(subject)
+	if call_id != _call_id:
+		_call_id = call_id
+		var color := _silk(subject)
+		_set_race_msg(day_text(key) % _runner_names[subject], color.to_html(false))
+
 
 func _update_race_sfx(_delta: float) -> void:
 	# The take contains a whole stride sequence. Keep a single voice free of the UI pool.
@@ -1184,55 +1331,12 @@ func _draw_track() -> void:
 		return
 	var sz: Vector2 = _track.size
 	if sz.x < 40 or sz.y < 40: return
-	var hs: Array = _race["horses"]
-	var n: int = hs.size()
-	var pad_l := 202.0
-	var pad_r: float = 390.0  # 우측 라이브 순위판 영역을 주로 밖에 확보한다.
-	var fin_x: float = sz.x - pad_r
-	var lane_h := (sz.y - 62.0) / float(n)
-	var f := _font_bold
-	var track_rect := Rect2(Vector2(pad_l - 24.0, 8.0), Vector2(fin_x - pad_l + 54.0, sz.y - 18.0))
-	_draw_racecourse_base(track_rect, pad_l, fin_x, sz, f)
-	# 결승선
-	_draw_finish_gate(fin_x, sz, f)
-	_draw_start_gate(pad_l, sz, lane_h)
-	for i in range(n):
-		var h: Dictionary = hs[i]
-		var lane_y := 46.0 + lane_h * (i + 0.95)
-		var selected := i in _picks
-		var accent := _ticket_color(i)
-		var lane := Rect2(pad_l, lane_y - lane_h * 0.95, fin_x - pad_l, lane_h * 0.95)
-		_track.draw_rect(lane, Color(accent, 0.13) if selected else Color(INK, 0.22))
-		_track.draw_line(Vector2(pad_l, lane_y), Vector2(fin_x, lane_y),
-			Color(accent, 0.65 if selected else 0.12), 2.0 if selected else 1.0)
-		var label_y := roundf(lane_y - 31.0)
-		if selected:
-			_track.draw_rect(Rect2(8, label_y - 20, pad_l - 52, 40), Color(accent, 0.16))
-			_track.draw_rect(Rect2(8, label_y - 20, 4, 40), accent)
-		_draw_runner_name(_runner_names[i], Vector2(20, label_y + 6), pad_l - 68, accent, selected)
-		var prog: float = _display_progress(h, i)
-		var x: float = pad_l + (fin_x - pad_l) * prog
-		var col := accent if selected else Color(COLORS[i % COLORS.size()])
-		var hsz := minf(lane_h * 0.76, 68.0)
-		# 말: 질주 실루엣(레인별 프레임 오프셋으로 애니) + 레인색 새들 마커
-		#     텍스처 없으면 색 원으로 폴백
-		if HORSE_TEX != null:
-			var frame: int = (int(_race_t * 14.0) + i) % 8
-			var src := Rect2(float(frame) * 128.0, 0.0, 128.0, 128.0)
-			var dst := Rect2(x - hsz * 0.5, lane_y - hsz, hsz, hsz)
-			_draw_speed_fx(Vector2(x, lane_y), hsz, col, prog)
-			_track.draw_texture_rect_region(HORSE_TEX, dst.grow(2.0), src, Color(col.r, col.g, col.b, 0.45))
-			_track.draw_texture_rect_region(HORSE_TEX, dst, src, Color(0.02, 0.018, 0.015, 0.96))
-			_draw_jockey(dst, col, i)
-			_draw_saddle_number(dst, i + 1, col, f)
-		else:
-			_track.draw_circle(Vector2(x, lane_y - 30.0), 9.0, col)
-		if selected:
-			# Clear the helmet, even at seven runners. Keep the badge in its
-			# own lane and below the finish header as the horse crosses.
-			var center := Vector2(x, lane_y - hsz * 0.84 - 21.0)
-			_draw_bib(center, i, true)
-	_draw_live_board(hs, f, sz, fin_x)
+	var hs: Array = _race.horses
+	var width := clampf(sz.x * 0.26, 292, 382)
+	var left := sz.x - width - 20.0
+	var order := _live_order(hs)
+	_oval.draw(self, Rect2(20, 16, left - 36.0, sz.y - 76.0), order)
+	_draw_live_board(order, _font_bold, sz, left)
 
 
 func _bib(index: int) -> String:
@@ -1265,91 +1369,35 @@ func _draw_runner_name(text: String, pos: Vector2, width: float, color: Color, s
 	_track.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, width, size, color)
 
 
-func _draw_racecourse_base(track_rect: Rect2, pad_l: float, fin_x: float, sz: Vector2, f: Font) -> void:
-	_track.draw_rect(Rect2(track_rect.position + Vector2(0.0, 8.0), track_rect.size), Color(0, 0, 0, 0.28), true)
-	_track.draw_rect(track_rect, Color(0.30, 0.19, 0.10, 0.42), true)
-	_track.draw_rect(track_rect, Color(0.82, 0.62, 0.36, 0.23), false, 2.0)
-	for marker in [0.25, 0.50, 0.75]:
-		var mx := lerpf(pad_l, fin_x, float(marker))
-		_track.draw_line(Vector2(mx, track_rect.position.y + 6.0), Vector2(mx, track_rect.end.y - 6.0), Color(1, 1, 1, 0.08), 1.0)
-
-	var rail_top := track_rect.position.y + 12.0
-	var rail_bottom := track_rect.end.y - 12.0
-	for y in [rail_top, rail_bottom]:
-		_track.draw_line(Vector2(pad_l - 8.0, y), Vector2(fin_x + 10.0, y), Color(0.92, 0.86, 0.72, 0.44), 3.0)
-		_track.draw_line(Vector2(pad_l - 8.0, y + 4.0), Vector2(fin_x + 10.0, y + 4.0), Color(0.05, 0.04, 0.03, 0.28), 1.0)
-	for post_i in range(18):
-		var px := lerpf(pad_l - 8.0, fin_x + 10.0, float(post_i) / 17.0)
-		_track.draw_line(Vector2(px, rail_top - 5.0), Vector2(px, rail_top + 8.0), Color(0.86, 0.76, 0.58, 0.30), 1.0)
-		_track.draw_line(Vector2(px, rail_bottom - 8.0), Vector2(px, rail_bottom + 5.0), Color(0.86, 0.76, 0.58, 0.30), 1.0)
-
-	for marker in [0.25, 0.50, 0.75]:
-		var mx := lerpf(pad_l, fin_x, float(marker))
-		_track.draw_rect(Rect2(mx - 24, rail_top - 12, 48, 24), Color(INK, 0.95))
-		_track.draw_string(f, Vector2(mx - 24, rail_top + 5), "%d%%" % int(marker * 100.0),
-			HORIZONTAL_ALIGNMENT_CENTER, 48, 15, Readout.Brand.PAPER)
-
-	var grandstand := Rect2(Vector2(0.0, sz.y - 92.0), Vector2(sz.x, 92.0))
-	_track.draw_rect(grandstand, Color(0.02, 0.025, 0.035, 0.36), true)
-	for i in range(24):
-		var px := float(i) / 23.0 * sz.x
-		var head_y := sz.y - 70.0 + sin(float(i) * 1.7) * 10.0
-		_track.draw_circle(Vector2(px, head_y), 3.0, Color(0, 0, 0, 0.42))
-		_track.draw_line(Vector2(px, head_y + 3.0), Vector2(px + randf_range(-4.0, 4.0), head_y + 18.0), Color(0, 0, 0, 0.32), 1.0)
-
-func _draw_start_gate(pad_l: float, sz: Vector2, lane_h: float) -> void:
-	var gate_x := pad_l - 24.0
-	_track.draw_rect(Rect2(Vector2(gate_x - 7.0, 18.0), Vector2(14.0, sz.y - 54.0)), Color("#111820"), true)
-	_track.draw_rect(Rect2(Vector2(gate_x - 7.0, 18.0), Vector2(14.0, sz.y - 54.0)), Color(0.70, 0.78, 0.86, 0.28), false, 1.0)
-	for i in range(int(maxf(1.0, floor((sz.y - 48.0) / lane_h)))):
-		var y := 22.0 + lane_h * float(i)
-		_track.draw_rect(Rect2(Vector2(gate_x - 14.0, y), Vector2(28.0, 16.0)), Color(0.10, 0.16, 0.20, 0.72), true)
-		_track.draw_line(Vector2(gate_x - 14.0, y + 8.0), Vector2(gate_x + 14.0, y + 8.0), Color(0.80, 0.90, 1.0, 0.18), 1.0)
-
-func _draw_finish_gate(fin_x: float, sz: Vector2, f: Font) -> void:
-	_track.draw_line(Vector2(fin_x, 8.0), Vector2(fin_x, sz.y - 10.0), Color("#f0f0f0"), 3.0)
-	for k in range(0, int(sz.y), 12):
-		var tile_col := Color(1, 1, 1, 0.70) if (k / 12) % 2 == 0 else Color(0.02, 0.02, 0.02, 0.62)
-		_track.draw_rect(Rect2(fin_x - 5.0, float(k), 10.0, 6.0), tile_col, true)
-	_track.draw_rect(Rect2(Vector2(fin_x - 44.0, 10.0), Vector2(88.0, 22.0)), Color("#0a0d12"), true)
-	_track.draw_rect(Rect2(Vector2(fin_x - 44.0, 10.0), Vector2(88.0, 22.0)), Color("#f0c45d"), false, 1.0)
-	_track.draw_string(f, Vector2(fin_x - 42.0, 26.0),
-		_canvas_caption("FINISH"), HORIZONTAL_ALIGNMENT_CENTER, 84, 16, Color("#f0c45d"))
-
-func _draw_saddle_number(dst: Rect2, num: int, lane_color: Color, f: Font) -> void:
-	var hsz := dst.size.x
-	var cloth := Rect2(
-		Vector2(dst.position.x + hsz * 0.39, dst.position.y + hsz * 0.48),
-		Vector2(hsz * 0.28, hsz * 0.18)
-	)
-	_track.draw_rect(cloth, lane_color.darkened(0.12), true)
-	_track.draw_rect(cloth, Color(1, 1, 1, 0.65), false, 1.0)
-	_track.draw_string(f, cloth.position + Vector2(cloth.size.x * 0.30, cloth.size.y * 0.78), str(num),
-		HORIZONTAL_ALIGNMENT_LEFT, -1, int(maxf(8.0, hsz * 0.16)), INK if num - 1 in _picks else Color.WHITE)
-
-func _draw_live_board(hs: Array, f: Font, sz: Vector2, fin_x: float) -> void:
-	# Keep the ticket in a fixed position while all 5–7 rows change places.
-	var order := _live_order(hs)
-	var left := fin_x + 66.0
-	var width := sz.x - left - 24.0
-	var row_h := 46.0
-	var board := Rect2(left, 24.0, width, 56.0 + row_h * order.size())
+func _draw_live_board(order: Array, f: Font, sz: Vector2, left: float) -> void:
+	var width := sz.x - left - 20.0
+	var room := sz.y - 76.0
+	var row_h := minf(56, (room - 196.0) / order.size())
+	var board := Rect2(left, 16.0, width, 56.0 + row_h * order.size())
 	_track.draw_rect(board, Color(_lounge_ink(), 0.96) if _seat == "private" else Color(INK, 0.94))
 	_track.draw_rect(Rect2(left, board.position.y, width, 3), _seat_color())
-	_track.draw_string(f, Vector2(left + 16, 57), _board_caption,
+	_track.draw_string(f, Vector2(left + 16, 49), _board_caption,
 		HORIZONTAL_ALIGNMENT_LEFT, width - 32, 19, Readout.Brand.GOLD)
+	_track.draw_string(f, Vector2(board.end.x - 158, 48), "↑↓  " + day_text("switch"),
+		HORIZONTAL_ALIGNMENT_RIGHT, 142, 16, Readout.Brand.PAPER)
+	_watch_rows.resize(order.size())
 	for rank in order.size():
 		var idx: int = order[rank]
 		var selected := idx in _picks
-		var accent := _ticket_color(idx)
-		var y := 72.0 + row_h * (rank + 0.5)
+		var accent := _silk(idx)
+		var y := 64.0 + row_h * (rank + 0.5)
 		var row := Rect2(left + 8, y - row_h / 2, width - 16, row_h - 2)
+		_watch_rows[idx] = row
 		if selected:
 			_track.draw_rect(row, Color(accent, 0.17))
 			_track.draw_rect(Rect2(row.position, Vector2(4, row.size.y)), accent)
 			_draw_bib(Vector2(row.end.x - 34, y - 1), idx)
 		elif rank % 2 == 0:
 			_track.draw_rect(row, Color(Readout.Brand.PAPER, 0.04))
+		if not selected:
+			_track.draw_string(f, Vector2(row.end.x - 56, y + 6), _bib(idx), HORIZONTAL_ALIGNMENT_CENTER, 44, 17, accent)
+		if _watch == idx:
+			_track.draw_rect(row, Readout.Brand.PAPER, false, 1.5)
 		_track.draw_string(f, Vector2(left + 14, y + 6), str(rank + 1), HORIZONTAL_ALIGNMENT_CENTER, 32, 20, Readout.Brand.PAPER)
 		_draw_runner_name(_runner_names[idx], Vector2(left + 56, y + 6), width - 130, accent, selected)
 
@@ -1373,41 +1421,17 @@ func _draw_live_board(hs: Array, f: Font, sz: Vector2, fin_x: float) -> void:
 		x += 90.0
 
 
-func _display_progress(h: Dictionary, index: int) -> float:
-	var ft: float = float(h.get("_ftime", _race_dur))
-	if _race_t >= ft:
-		return 1.0
-	var raw := clampf(_race_t / max(ft, 0.1), 0.0, 1.0)
-	var wobble := sin(_race_t * (4.0 + float(index) * 0.33) + float(index) * 1.7) * 0.026 * sin(raw * PI)
-	var kick := sin(_race_t * 9.0 + float(index)) * 0.007 * sin(raw * PI)
-	return clampf(raw + wobble + kick, 0.0, 1.0)
+func _display_progress(h: Dictionary, _index: int) -> float:
+	if h.has("splits"):
+		return HR.progress(h, _race_t)
+	return clampf(_race_t / maxf(float(h.get("_ftime", _race_dur)), 0.01), 0, 1)
 
-func _draw_speed_fx(hoof: Vector2, hsz: float, lane_color: Color, prog: float) -> void:
-	if prog <= 0.01:
-		return
-	var speed_alpha := clampf(0.08 + prog * 0.18, 0.08, 0.26)
-	for d in range(3):
-		var back := hoof + Vector2(-hsz * (0.44 + float(d) * 0.36), randf_range(-2.0, 2.0))
-		var dust := Color(0.86, 0.68, 0.42, speed_alpha * (1.0 - float(d) * 0.22))
-		_track.draw_circle(back, hsz * (0.08 + float(d) * 0.025), dust)
-	_track.draw_line(hoof + Vector2(-hsz * 0.22, -hsz * 0.20), hoof + Vector2(-hsz * 0.95, -hsz * 0.18), Color(lane_color.r, lane_color.g, lane_color.b, 0.28), 2.0)
-	_track.draw_line(hoof + Vector2(-hsz * 0.26, -hsz * 0.42), hoof + Vector2(-hsz * 0.82, -hsz * 0.46), Color(1, 1, 1, 0.13), 1.0)
-
-func _draw_jockey(dst: Rect2, lane_color: Color, index: int) -> void:
-	var hsz := dst.size.x
-	var saddle := Vector2(dst.position.x + hsz * 0.48, dst.position.y + hsz * 0.45)
-	var silk := lane_color.lightened(0.28)
-	var helmet := saddle + Vector2(hsz * 0.08, -hsz * 0.18)
-	var body := saddle + Vector2(hsz * 0.02, -hsz * 0.05)
-	var lean := Vector2(hsz * 0.20, -hsz * 0.08)
-	_track.draw_rect(Rect2(saddle.x - hsz * 0.18, saddle.y - hsz * 0.03, hsz * 0.34, hsz * 0.10), Color("#1a1410"))
-	_track.draw_line(body, body + lean, silk, max(2.0, hsz * 0.09))
-	_track.draw_line(body + Vector2(-hsz * 0.02, hsz * 0.02), body + Vector2(-hsz * 0.14, hsz * 0.14), Color("#f0d2a0"), max(1.5, hsz * 0.035))
-	_track.draw_circle(helmet, hsz * 0.09, Color("#f7e2a0") if index % 2 == 0 else Color("#f8f8f2"))
-	_track.draw_circle(helmet + Vector2(hsz * 0.025, hsz * 0.015), hsz * 0.045, Color("#2a221a"))
-	_track.draw_line(helmet + Vector2(hsz * 0.01, -hsz * 0.02), helmet + Vector2(hsz * 0.18, -hsz * 0.03), silk, max(1.0, hsz * 0.025))
 
 func _finish_race() -> void:
+	if _replaying:
+		_end_review()
+		return
+	set_process(false)
 	_stop_hooves()
 	if _phase != Phase.RACE or not visible:
 		return
@@ -1510,7 +1534,10 @@ func _render_result() -> void:
 	var subtitle := Label.new()
 	_f(subtitle); subtitle.add_theme_font_size_override("font_size", 15)
 	subtitle.text = _tr("PHOTO FINISH VERIFIED  ·  %s  ·  베팅 %s", "PHOTO FINISH VERIFIED  ·  %s  ·  Bet %s") % [_bet_name(_bet_type), Readout.won(_bet_stake)]
-	subtitle.add_theme_color_override("font_color", Color("#8e98ad"))
+	if int(_race.get("affected", -1)) >= 0:
+		var event_name := _horse_name(_race.horses[_race.affected])
+		subtitle.text = day_text(_race.incident) % event_name
+	subtitle.add_theme_color_override("font_color", Readout.COOL)
 	title_box.add_child(subtitle)
 
 	var stamp := Label.new()
@@ -1547,7 +1574,7 @@ func _render_result() -> void:
 
 	var order_title := Label.new()
 	_f(order_title, true); order_title.add_theme_font_size_override("font_size", 15)
-	order_title.text = _tr("착순 보드", "Finish Board")
+	order_title.text = _tr("착순 보드", "Finish Board") + "      /      " + day_text("review")
 	order_title.add_theme_color_override("font_color", Color("#e8eaf0"))
 	order_box.add_child(order_title)
 
@@ -1691,17 +1718,30 @@ func _make_result_row(rank: int) -> Control:
 
 	var name := Label.new()
 	_f(name, true); name.add_theme_font_size_override("font_size", 17)
-	name.text = (_bib(hidx) + "  " if is_pick else "") + _horse_name(h)
+	name.text = _bib(hidx) + "  " + _horse_name(h)
 	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	name.add_theme_color_override("font_color", _ticket_color(hidx) if is_pick else Color(COLORS[hidx % COLORS.size()]).lightened(0.18))
+	name.add_theme_color_override("font_color", _silk(hidx))
 	row.add_child(name)
 
+	if h.has("splits"):
+		var ranks := PackedStringArray()
+		for k in [1, 2, 4]:
+			var position := 1
+			for runner in _finish:
+				position += int(runner.splits[k] < h.splits[k])
+			ranks.append(str(position))
+		var times := UIStyle.make_label(" → ".join(ranks), 16, Readout.Brand.PAPER.to_html(), true, HORIZONTAL_ALIGNMENT_CENTER)
+		times.name = "SplitRanks"
+		times.clip_text = false
+		times.custom_minimum_size.x = 104
+		row.add_child(times)
 	var odds := Label.new()
 	_f(odds); odds.add_theme_font_size_override("font_size", 17)
 	var pick_suffix := ""
 	if is_pick:
 		pick_suffix = "  " + _tr("내 선택", "My Choice")
 	odds.text = "×%.1f%s" % [float(h["odds"]), pick_suffix]
+	odds.custom_minimum_size.x = 172
 	odds.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	odds.add_theme_color_override("font_color", _ticket_color(hidx) if is_pick else Readout.MUTED)
 	row.add_child(odds)
@@ -1735,6 +1775,7 @@ func _draw_finish_photo(ctrl: Control) -> void:
 	ctrl.draw_string(f, rect.position + Vector2(16.0, 24.0), _canvas_caption("PHOTO FINISH"),
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Readout.Brand.GOLD)
 	var finish_x := rect.end.x - 110.0
+	ctrl.draw_rect(Rect2(finish_x - 200, rect.position.y + 30.0, 224, rect.size.y - 38), Readout.Brand.PAPER.darkened(0.25))
 	ctrl.draw_line(Vector2(finish_x, rect.position.y + 28.0), Vector2(finish_x, rect.end.y - 12.0), Color("#ffffff"), 2.0)
 	for k in range(0, int(rect.size.y - 40.0), 10):
 		var tile := Color(1, 1, 1, 0.68) if (k / 10) % 2 == 0 else Color(0, 0, 0, 0.62)
@@ -1742,24 +1783,21 @@ func _draw_finish_photo(ctrl: Control) -> void:
 	for rank in range(min(3, _finish.size())):
 		var h: Dictionary = _finish[rank]
 		var hidx: int = _race["horses"].find(h)
-		var col := _ticket_color(hidx) if hidx in _picks else Color(COLORS[hidx % COLORS.size()])
+		var col := _silk(hidx)
 		var y := rect.position.y + 58.0 + float(rank) * 34.0
 		var x := finish_x - float(rank) * 52.0 - 32.0
 		ctrl.draw_line(Vector2(rect.position.x + 28.0, y + 14.0), Vector2(rect.end.x - 28.0, y + 14.0), Color(1, 1, 1, 0.08), 1.0)
-		ctrl.draw_circle(Vector2(x - 20.0, y + 8.0), 9.0, Color(col.r, col.g, col.b, 0.22))
-		if HORSE_TEX != null:
-			var src := Rect2(0.0, 0.0, 128.0, 128.0)
-			var dst := Rect2(Vector2(x - 26.0, y - 12.0), Vector2(54.0, 54.0))
-			ctrl.draw_texture_rect_region(HORSE_TEX, dst.grow(2.0), src, Color(col.r, col.g, col.b, 0.45))
-			ctrl.draw_texture_rect_region(HORSE_TEX, dst, src, Color(0.02, 0.018, 0.015, 0.96))
-		else:
-			ctrl.draw_circle(Vector2(x, y + 8.0), 9.0, col)
-		ctrl.draw_rect(Rect2(Vector2(x - 10.0, y + 6.0), Vector2(24.0, 21.0)), col.darkened(0.08), true)
-		ctrl.draw_string(f, Vector2(x - 10.0, y + 22.0), str(hidx + 1),
+		var src := Rect2(rank * 128.0, 0, 128, 128)
+		var dst := Rect2(Vector2(x - 25.0, y - 15.0), Vector2(52.0, 52.0))
+		Oval.draw_horse(ctrl, HORSE_TEX, dst, src, Oval.coat(h, hidx))
+		var bib := Rect2(Vector2(x - 12.0, y - 1.0), Vector2(24.0, 20.0))
+		ctrl.draw_rect(bib.grow(1.5), INK)
+		ctrl.draw_rect(bib, col)
+		ctrl.draw_string(f, bib.position + Vector2(0, 16), str(hidx + 1),
 			HORIZONTAL_ALIGNMENT_CENTER, 24, 16, INK)
-		var runner := (_bib(hidx) + "  " if hidx in _picks else "") + _horse_name(h)
+		var runner := _bib(hidx) + "  " + _horse_name(h)
 		ctrl.draw_string(_font_bold if hidx in _picks else _font, Vector2(rect.position.x + 58.0, y + 17.0),
-			_tr("%d위  %s", "%d.  %s") % [rank + 1, runner], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, _ticket_color(hidx))
+			_tr("%d위  %s", "%d.  %s") % [rank + 1, runner], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, _silk(hidx))
 
 func _result_style(bg: String, border: String, alpha: float, border_width: int, radius: int) -> StyleBoxFlat:
 	var st := StyleBoxFlat.new()

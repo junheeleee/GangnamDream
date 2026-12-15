@@ -187,14 +187,40 @@ func stands() -> void:
 	await frames(70)
 	await capture("private_live")
 	var finish: Array = surface._finish.duplicate()
-	await frames(230)
+	await press(JOY_BUTTON_RIGHT_SHOULDER)
+	expect(surface._speed == 3 and surface._finish == finish, "speed changed the result")
+	for step in 600:
+		if surface._phase != TRACK_PAD.Phase.RACE:
+			break
+		await frames(1)
 	expect(surface._phase == TRACK_PAD.Phase.RESULT and surface._completed_races == 1, "finish missing")
 	var expected := int(TRACK_PAD.HR.payout_trifecta(surface._race, 0, 1, 2, 10000000, finish))
 	expect(int(GameState.money) == cash - 10000000 + expected, "private payout changed")
 	var ranks := surface.find_child("TicketFinishRanks", true, false) as Label
 	expect(is_instance_valid(ranks) and ranks.is_visible_in_tree() and ranks.size.y >= ranks.get_line_height()
 		and ranks.text.count("·") == 2 and not ranks.text.contains("#0"), "private finish ranks missing or clipped")
+	var splits := surface.find_child("SplitRanks", true, false) as Label
+	expect(is_instance_valid(splits) and splits.is_visible_in_tree() and splits.size.x >= 104.0
+		and splits.text.count("→") == 2, "missing live-to-finish ranks")
 	await capture("private_result")
+	var settled := [GameState.money, GameState.addiction_tendency, surface._rng.state, surface._world.duplicate(true)]
+	for cancel in [true, false]:
+		await press(JOY_BUTTON_X)
+		expect(surface._replaying and surface._phase == TRACK_PAD.Phase.RACE, "replay failed to start")
+		var watching: int = surface._watch
+		await press(DOWN)
+		expect(surface._watch != watching, "camera locked")
+		await press(JOY_BUTTON_RIGHT_SHOULDER)
+		await press(JOY_BUTTON_RIGHT_SHOULDER)
+		expect(surface._speed == 0.5, "slow motion missing")
+		if cancel:
+			await press(BACK)
+		else:
+			surface._race_t = surface._race_dur + 1.0
+			await frames(3)
+		expect(not surface._replaying and surface._phase == TRACK_PAD.Phase.RESULT and surface._speed == 3.0, "replay didn't return")
+		expect(surface._completed_races == 1 and surface._finish == finish and
+			settled == [GameState.money, GameState.addiction_tendency, surface._rng.state, surface._world], "replay settled twice")
 	await press(OK_PAD)
 	await capture("lounge_return")
 	expect(surface._seat == "private" and surface._picks.is_empty(), "next race lost seat")

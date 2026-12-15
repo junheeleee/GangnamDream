@@ -148,6 +148,8 @@ static func form_pick(horses: Array) -> int:
 		var h: Dictionary = horses[i]
 		var score: float = (0.55 + 0.27 * h.star_class) * (0.75 + 0.10 * h.star_dist) \
 			* (0.75 + 0.10 * h.star_cond) * (0.85 + 0.05 * h.star_jockey) * float(h.odds)
+		if h.has("pace_pressure"):
+			score = TRACK.HW.public_read(h, h.pace_pressure) * float(h.odds)
 		if score > best:
 			pick = i
 			best = score

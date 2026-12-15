@@ -705,5 +705,327 @@
     "ja": "月に1回開催。途中の記録は翌月に持ち越せます。",
     "zh-CN": "每月一次。未完成的比赛可以跨月继续。",
     "zh-TW": "每月一次。未完成的比賽可以跨月繼續。"
+  },
+  "oval_clear": {
+    "ko": "맑음",
+    "en": "Clear",
+    "ja": "晴れ",
+    "zh-CN": "晴",
+    "zh-TW": "晴"
+  },
+  "oval_cloud": {
+    "ko": "흐림",
+    "en": "Cloudy",
+    "ja": "曇り",
+    "zh-CN": "多云",
+    "zh-TW": "多雲"
+  },
+  "oval_rain": {
+    "ko": "비",
+    "en": "Rain",
+    "ja": "雨",
+    "zh-CN": "雨",
+    "zh-TW": "雨"
+  },
+  "oval_squall": {
+    "ko": "비·맞바람",
+    "en": "Rain & headwind",
+    "ja": "雨・向かい風",
+    "zh-CN": "雨天逆风",
+    "zh-TW": "雨天逆風"
+  },
+  "oval_wind": {
+    "ko": "맞바람",
+    "en": "Headwind",
+    "ja": "向かい風",
+    "zh-CN": "逆风",
+    "zh-TW": "逆風"
+  },
+  "oval_duel": {
+    "ko": "선행 %d마리. 초반부터 붙으면 뒤쪽 말에 기회가 온다.",
+    "en": "%d early leaders. A duel could favour the closers.",
+    "ja": "逃げ馬が%d頭。競り合えば差し馬に好機。",
+    "zh-CN": "%d匹领放马。开局争抢，后程马有机会。",
+    "zh-TW": "%d匹領放馬。開局爭搶，後程馬有機會。"
+  },
+  "oval_free": {
+    "ko": "선행마 %d마리. 혼자 앞서면 힘을 아낄 수 있다.",
+    "en": "%d front-runner. An uncontested lead saves energy.",
+    "ja": "逃げ馬は%d頭。単騎なら余力を残せる。",
+    "zh-CN": "领放马只有%d匹，独自领跑能保留体力。",
+    "zh-TW": "領放馬只有%d匹，獨自領跑能保留體力。"
+  },
+  "oval_steady": {
+    "ko": "선행 %d마리. 거리 적성과 기수의 기량을 보자.",
+    "en": "%d front-runners. Check distance and rider skill.",
+    "ja": "逃げ馬%d頭。距離適性と騎手の腕に注目。",
+    "zh-CN": "%d匹领放马。留意距离适性和骑手水平。",
+    "zh-TW": "%d匹領放馬。留意距離適性和騎師水平。"
+  },
+  "oval_head": {
+    "ko": "능력 · 거리 · 주로 · 기수",
+    "en": "Class · Trip · Going · Rider",
+    "ja": "能力・距離・馬場・騎手",
+    "zh-CN": "实力·距离·场地·骑手",
+    "zh-TW": "實力·距離·場地·騎師"
+  },
+  "oval_fit": {
+    "ko": "발걸음 가벼움",
+    "en": "Springy stride",
+    "ja": "軽い足取り",
+    "zh-CN": "步伐轻快",
+    "zh-TW": "步伐輕快"
+  },
+  "oval_normal": {
+    "ko": "평소 걸음",
+    "en": "Steady stride",
+    "ja": "いつも通り",
+    "zh-CN": "步伐平稳",
+    "zh-TW": "步伐平穩"
+  },
+  "oval_off": {
+    "ko": "발걸음 무거움",
+    "en": "Heavy stride",
+    "ja": "重い足取り",
+    "zh-CN": "步伐沉重",
+    "zh-TW": "步伐沉重"
+  },
+  "oval_gust": {
+    "ko": "%s, 정면에서 바람을 맞습니다.",
+    "en": "%s takes the headwind head-on.",
+    "ja": "%s、向かい風をまともに受けています。",
+    "zh-CN": "%s迎着逆风。",
+    "zh-TW": "%s迎著逆風。"
+  },
+  "oval_pressed": {
+    "ko": "%s, 선두 다툼에 힘을 씁니다.",
+    "en": "%s spends energy fighting for the lead.",
+    "ja": "%s、先頭争いで消耗しています。",
+    "zh-CN": "%s争抢领先，消耗体力。",
+    "zh-TW": "%s爭搶領先，消耗體力。"
+  },
+  "oval_rhythm": {
+    "ko": "%s, 경합 없이 제 리듬을 찾습니다.",
+    "en": "%s settles into an easy rhythm.",
+    "ja": "%s、楽なペースを刻んでいます。",
+    "zh-CN": "%s找到了自己的节奏。",
+    "zh-TW": "%s找到了自己的節奏。"
+  },
+  "oval_spray": {
+    "ko": "%s, 튀는 모래에 잠시 주춤합니다.",
+    "en": "%s hesitates in the kickback.",
+    "ja": "%s、砂をかぶって一瞬ひるみました。",
+    "zh-CN": "%s被飞沙挡了一下。",
+    "zh-TW": "%s被飛沙擋了一下。"
+  },
+  "oval_gap": {
+    "ko": "%s, 기수가 빈틈을 찾아 파고듭니다.",
+    "en": "%s slips through a gap.",
+    "ja": "%s、鞍上が隙を突きます。",
+    "zh-CN": "%s的骑手找到了空当。",
+    "zh-TW": "%s的騎師找到了空位。"
+  },
+  "oval_wide": {
+    "ko": "%s, 바깥으로 크게 돌아 나옵니다.",
+    "en": "%s swings wide on the bend.",
+    "ja": "%s、外を大きく回ります。",
+    "zh-CN": "%s在弯道被迫绕外。",
+    "zh-TW": "%s在彎道被迫繞外。"
+  },
+  "oval_start": {
+    "ko": "출발",
+    "en": "Break",
+    "ja": "発走",
+    "zh-CN": "起跑",
+    "zh-TW": "起跑"
+  },
+  "oval_bend": {
+    "ko": "코너",
+    "en": "Bend",
+    "ja": "コーナー",
+    "zh-CN": "弯道",
+    "zh-TW": "彎道"
+  },
+  "oval_back": {
+    "ko": "직선",
+    "en": "Straight",
+    "ja": "直線",
+    "zh-CN": "直道",
+    "zh-TW": "直道"
+  },
+  "oval_home": {
+    "ko": "마지막 직선",
+    "en": "Home straight",
+    "ja": "最後の直線",
+    "zh-CN": "最后直道",
+    "zh-TW": "最後直道"
+  },
+  "oval_finish": {
+    "ko": "결승",
+    "en": "Finish",
+    "ja": "決勝",
+    "zh-CN": "终点",
+    "zh-TW": "終點"
+  },
+  "oval_leading": {
+    "ko": "%s 선두",
+    "en": "%s leads",
+    "ja": "%sが先頭",
+    "zh-CN": "%s领先",
+    "zh-TW": "%s領先"
+  },
+  "oval_runin": {
+    "ko": "마지막 직선, %s 선두!",
+    "en": "Home straight. %s leads!",
+    "ja": "最後の直線、%sが先頭！",
+    "zh-CN": "最后直道，%s领先！",
+    "zh-TW": "最後直道，%s領先！"
+  },
+  "oval_passed": {
+    "ko": "%s, 가장 먼저 결승선을 통과합니다.",
+    "en": "%s crosses first.",
+    "ja": "%s、先頭でゴール。",
+    "zh-CN": "%s率先冲线。",
+    "zh-TW": "%s率先衝線。"
+  },
+  "oval_inner": {
+    "ko": "내주로",
+    "en": "Inner",
+    "ja": "内回り",
+    "zh-CN": "内圈",
+    "zh-TW": "內圈"
+  },
+  "oval_outer": {
+    "ko": "외주로",
+    "en": "Outer",
+    "ja": "外回り",
+    "zh-CN": "外圈",
+    "zh-TW": "外圈"
+  },
+  "oval_review": {
+    "ko": "초반→중반→결승",
+    "en": "Early → Mid → Finish",
+    "ja": "序盤→中盤→着順",
+    "zh-CN": "开局→中段→终点",
+    "zh-TW": "開局→中段→終點"
+  },
+  "oval_pace": {
+    "ko": "배속",
+    "en": "Speed",
+    "ja": "速度",
+    "zh-CN": "速度",
+    "zh-TW": "速度"
+  },
+  "oval_age": {
+    "ko": "%d세",
+    "en": "Age %d",
+    "ja": "%d歳",
+    "zh-CN": "%d岁",
+    "zh-TW": "%d歲"
+  },
+  "oval_meal": {
+    "ko": "아침 사료 남김",
+    "en": "Left some feed",
+    "ja": "飼い葉を残す",
+    "zh-CN": "剩了饲料",
+    "zh-TW": "剩了飼料"
+  },
+  "oval_family0": {
+    "ko": "단거리형",
+    "en": "Sprinter",
+    "ja": "短距離型",
+    "zh-CN": "短途型",
+    "zh-TW": "短途型"
+  },
+  "oval_family1": {
+    "ko": "균형형",
+    "en": "All-rounder",
+    "ja": "万能型",
+    "zh-CN": "均衡型",
+    "zh-TW": "均衡型"
+  },
+  "oval_family2": {
+    "ko": "지구력형",
+    "en": "Stayer",
+    "ja": "長距離型",
+    "zh-CN": "耐力型",
+    "zh-TW": "耐力型"
+  },
+  "oval_front": {
+    "ko": "초반 질주",
+    "en": "Fast break",
+    "ja": "好発型",
+    "zh-CN": "抢先型",
+    "zh-TW": "搶先型"
+  },
+  "oval_close": {
+    "ko": "막판 추입",
+    "en": "Late kick",
+    "ja": "追い込み",
+    "zh-CN": "末段冲刺",
+    "zh-TW": "末段衝刺"
+  },
+  "oval_focus0": {
+    "ko": "거리 중시",
+    "en": "Distance matters",
+    "ja": "距離重視",
+    "zh-CN": "重距离",
+    "zh-TW": "重距離"
+  },
+  "oval_focus1": {
+    "ko": "주로 중시",
+    "en": "Going matters",
+    "ja": "馬場重視",
+    "zh-CN": "重场地",
+    "zh-TW": "重場地"
+  },
+  "oval_focus2": {
+    "ko": "기수 중시",
+    "en": "Rider matters",
+    "ja": "騎手重視",
+    "zh-CN": "重骑手",
+    "zh-TW": "重騎師"
+  },
+  "oval_replay": {
+    "ko": "다시 보기",
+    "en": "Replay",
+    "ja": "リプレイ",
+    "zh-CN": "回放",
+    "zh-TW": "重播"
+  },
+  "oval_return": {
+    "ko": "결과로",
+    "en": "Results",
+    "ja": "結果へ",
+    "zh-CN": "返回结果",
+    "zh-TW": "回到結果"
+  },
+  "oval_mentor": {
+    "ko": "경마신문 귀퉁이  ·  “비 오면 마지막 코너를 봐. 안으로 붙는 놈이 있어.”",
+    "en": "Margin note  ·  “In the rain, watch who hugs the rail on the final bend.”",
+    "ja": "新聞の余白  ·  「雨の日は最後のコーナーで内に寄る馬を見ろ」",
+    "zh-CN": "报纸边注  ·  “下雨时，留意最后一个弯贴内栏的马。”",
+    "zh-TW": "報紙邊註  ·  「下雨時，留意最後一彎貼內欄的馬。」"
+  },
+  "oval_study": {
+    "ko": "민준의 메모  ·  맑고 주로가 마른 날엔 코너를 넓게 돌던 말이 직선에서 보폭을 늘렸다.",
+    "en": "My notes  ·  On dry days, the wide runners lengthened their stride on the straight.",
+    "ja": "メモ  ·  乾いた日は、外を回る馬が直線で歩幅を伸ばした。",
+    "zh-CN": "笔记  ·  赛道干燥时，弯道靠外的马在直道上步幅更大。",
+    "zh-TW": "筆記  ·  賽道乾燥時，彎道靠外的馬在直道上步幅更大。"
+  },
+  "oval_switch": {
+    "ko": "관찰할 말",
+    "en": "Watch",
+    "ja": "注目馬",
+    "zh-CN": "关注",
+    "zh-TW": "關注"
+  },
+  "oval_field": {
+    "ko": "선행 %d마리 · 추입 %d마리",
+    "en": "%d front-runners · %d closers",
+    "ja": "先行 %d頭 · 追込 %d頭",
+    "zh-CN": "领放 %d 匹 · 后追 %d 匹",
+    "zh-TW": "領放 %d 匹 · 後追 %d 匹"
   }
 }
