@@ -1,6 +1,15 @@
 # Input and Display Matrix
 
-Updated: 2026-12-15
+Updated: 2026-12-16
+
+<a id="tables840"></a>
+## Gangnam club, Jeongseon and the brokerage
+
+With a USB DualSense on macOS, Godot 4.6.2 identified one PlayStation pad without a brand override. A player exercised the face buttons, arrows, shoulder buttons, triggers and both sticks in an isolated input window. All 96 observed digital presses had a matching release, with no second press before a release. The 29 analog threshold crossings included both triggers. South activated confirm, East activated cancel. The player felt vibration. The test issued separate 80 ms and 140 ms pulses and verified a zero command after each stop. This covers one wired controller. Bluetooth, reconnect, sustained comfort and the other physical devices remain open.
+
+With the pad detected and haptics muted, MarketPadCheck injected inputs into the live views. Its 374 assertions per configuration passed at 1280×800 in Korean and Simplified Chinese and at 960×600 in English, Japanese and Traditional Chinese. The checks covered a single focus after leaving help, simultaneous shoulder inputs while reviewing an order, a bouncing R2 with several bets, eight portrait states, revisiting the earnings note, cancelling a review and cashing out the VIP match once. The hand-operated window and scripted views are separate checks. The first temporary input logger failed during teardown. A repeat with the observer removed and audio drained exited normally. The logger is outside the game.
+
+L1 jumps to a published item on wide trading screens, R1 moves between the list and order ticket. Narrow views change tabs. Return from a report restores focus to its button. R2 deals in baccarat and takes the selected VIP action where indicated. In the club lobby L2 and R2 change the buy-in. The selected amount stays visible with the remaining cash. [Five-year results](BALANCE.md#tables840).
 
 ## Month-end free time
 

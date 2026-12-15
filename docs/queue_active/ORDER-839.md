@@ -5,7 +5,7 @@
 
 #### [~] ORDER-839 · C6 · 투자 매매
 
-[~] 착수 — 종목 소식·경제·직업·5년 실측. 만지는 파일: systems/{InvestmentSystem,TradingSession,InvestBranchBeats}, scenes/TradingFloor, locale/trading_bank, tools/{TradingFloorFullStoryCheck,FullStoryPolicyRun,MonthlyMarketRun,MarketPadCheck,MarketCycleLogCheck,MarketModelCheck,audit_scope}, BALANCE·INPUT_MATRIX·WORK_LOG·큐·사양·CLAUDE.
+[x] [금리·환율·소비·기업 노트와 10경로 700체결](../BALANCE.md#tables840). 첫 손실 전 기업 선택 폭과 실적 해석 체감 확인.
 
 2026-11-27 사용자 지시("투자 매매 화면부터 설계해줘"). 11-24 결정 ③("투자는 매매 화면 없이")을 바꾼다. 근거와 결정은 [DECISIONS 2026-11-27](../DECISIONS.md)이 소유한다.
 설계·구현·연출·번역: Claude(DECISIONS 2026-11-27 역할 변경). PR #44 위의 새 브랜치에서 한다. 이 사양의 수치는 모두 `[첫 실행 재조정]`이다.

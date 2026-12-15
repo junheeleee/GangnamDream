@@ -1,10 +1,12 @@
 # WORK_LOG.md — 강남드림 작업 기록
 
+## 2026-12-16
+
+- [839·840 26경로·패드](BALANCE.md#tables840).
+
 ## 2026-12-15
 
-- 840 [경마 5년·쌍승·후일담·패드](BALANCE.md#finish840).
-
-- 840 [8종 추격·최고 자산 30회](queue_archive/ORDER-840-EIGHT.md) · [VIP 48회](queue_archive/ORDER-840-RETURNS.md) · [월말 24회](queue_archive/ORDER-840-MIXED-20261215.md) · [추격](BALANCE.md#race-chase) · [핀](BALANCE.md#casino-practice) · [정산](BALANCE.md#settlement840).
+- 840 [경마](BALANCE.md#finish840) · [8종 30회](queue_archive/ORDER-840-EIGHT.md) · [VIP 48회](queue_archive/ORDER-840-RETURNS.md) · [월말 24회](queue_archive/ORDER-840-MIXED-20261215.md) · [추격](BALANCE.md#race-chase) · [핀](BALANCE.md#casino-practice) · [정산](BALANCE.md#settlement840).
 
 - ORDER-843 T2 [체험판 10경로](DEMO_FIXLOG.md#demo10) 월말·경마·회고·승계 W48→49.
 
