@@ -2,6 +2,8 @@
 
 ## 2026-12-15
 
+- 가족 CG 추가 검사에서 기존 10컷의 인물 식별 문제를 확인하고 수정했다. 대화 연출용 CG에서만 `player`와 `eun_mom`을 민준과 다은 어머니의 기존 원화 기준에 연결했다. 지연 어머니 `yeon_mom`은 별도의 장면 인물로 등록했다. 이름표, 동석 명단과 결혼식 배우 목록은 유지한다. 두 어머니가 배경 인물로 내려가거나 동일인이 중복 등록되면 검사가 실패한다.
+
 - [상황별 복장](ART_AI_AUDIT.md#상황별-복장) T2. 민준·다은·지연·아버지·현수·성준의 대화, 회상, 외출, 월말 연락을 점검했다. 초상은 사건·연락 주제·기록 당시 주차로 고르고 화면의 이름과 발화자는 유지한다. 현수의 취업 사진, 군청 사진, 영상을 구별한다. 새 파일 자산, 선택 효과, 세이브 형식 변경은 없다. `story_rules.json` 변경 후 `full_game_volume_baseline.json`에서 해당 해시 한 줄만 갱신했다. 알려진 28건과 관측치는 동일하다.
 - 격리 QA에서 CastVisualTime·StoryPresence·StoryPlayback·StoryBackgroundContext·GalleryReplaySnapshot·StoryDialogueHistory·CGRuntime 통과. 월말 연락 45, 앨범 45, 서울 코스와 답장 1,005개 화면 검사 통과. 사건 1,841건의 초상 경로 12,756조합, 수정 후 5언어 94개 실화면을 별도로 확인했다.
 - 영향 검사 150개 중 재검사 포함 141개 통과. 나머지 9개는 수정 전 코드에서도 재현했다. `experience_grammar_check` 본 검사와 자체 검사 2개(기존 장면 ID 2개), RoutineBackgroundContext(216주 휴식), StoryNameplate 단일 선택(지연의 음성 선택 결과), ManualSave(카지노 복귀·날짜 문구 등), CoreChoiceSlice·AddictionArc(거울 분기), TutorialInput(해제된 객체), TextMaterial(거래창 닫기)이다. 저장·선택·밸런스와 기준값은 건드리지 않았다.

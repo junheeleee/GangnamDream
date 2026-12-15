@@ -15,6 +15,11 @@ ART_DIRECTION = ROOT / "docs" / "GANGNAM_INK_ART_DIRECTION.md"
 VISUAL_BIBLE = ROOT / "assets" / "CHARACTER_VISUAL_BIBLE.md"
 
 
+# Dialogue shots use the runtime speaker/guest IDs so story_consistency_audit
+# can compare the visible people with their seats. Resolve them only here.
+STAGED_ACTORS = {"player": "minjun", "eun_mom": "daeun_mother"}
+
+
 def load_json(path: Path):
     with path.open(encoding="utf-8") as handle:
         return json.load(handle)
@@ -41,6 +46,11 @@ def main() -> int:
     if missing_anchors:
         failures.append("story anchors lost A-tier detail: " + ", ".join(missing_anchors))
 
+    if not {"daeun_mother", "yeon_mom"} <= tier_b:
+        failures.append("both mothers must retain their own scene-actor detail")
+    if set(STAGED_ACTORS) & (tier_a | tier_b | tier_c):
+        failures.append("dialogue aliases must not acquire a separate detail tier")
+
     acting = load_json(ACTING).get("cg", {})
     active_actor_ids: set[str] = set()
     for cg_id, contract in acting.items():
@@ -48,6 +58,8 @@ def main() -> int:
             actor_id = str(actor.get("id", "")).strip()
             if not actor_id:
                 continue
+            if cg_id.startswith("cg_cast_"):
+                actor_id = STAGED_ACTORS.get(actor_id, actor_id)
             active_actor_ids.add(actor_id)
             if actor_id in tier_c:
                 failures.append(f"{cg_id}: atmospheric extra {actor_id} was promoted to acting focus")
