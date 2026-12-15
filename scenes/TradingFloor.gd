@@ -632,7 +632,25 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
-	if _tabs.visible and not _review.visible and not _account.visible and event is InputEventJoypadButton and event.pressed and event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+	if not _review.visible and not _account.visible and event is InputEventJoypadButton and event.pressed and event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+		if not _tabs.visible:
+			# On the wide layout the panels coexist. Jump to an actual control
+			# without buying, changing the symbol or opening a second focus.
+			if event.button_index == JOY_BUTTON_LEFT_SHOULDER:
+				var owner := get_viewport().gui_get_focus_owner()
+				if is_instance_valid(owner) and _news_box.is_ancestor_of(owner):
+					_focus_key = "asset:" + _selected
+					_restore_focus()
+				else:
+					for child in _news_box.get_children():
+						if child is Button and not child.disabled:
+							child.grab_focus()
+							break
+			else:
+				_focus_key = "asset:" + _selected if _focus_key.begins_with("side:") else "side:" + _side
+				_restore_focus()
+			get_viewport().set_input_as_handled()
+			return
 		var pages := ["quotes", "orders", "news"]
 		var offset := 1 if event.button_index == JOY_BUTTON_RIGHT_SHOULDER else -1
 		_choose_tab(pages[posmod(pages.find(_tab) + offset, pages.size())])
@@ -797,6 +815,8 @@ func _layout() -> void:
 	_chart_panel.visible = not compact or _tab == "quotes"
 	_news_panel.visible = not compact or _tab == "news"
 	_news_heading.text = _word("news") + ("   ·   " + _name_of(_selected) if compact else "")
+	if not compact and ControllerHints.is_pad_active():
+		_news_heading.text += "   [" + ControllerHints.shoulder_l() + "]"
 	for button: Button in _tabs.get_children():
 		var key := str(button.get_meta("trading_focus_key")).trim_prefix("tab:")
 		button.text = _word(key)

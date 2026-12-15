@@ -17,14 +17,14 @@
   {
     "id": "holdem_read_people",
     "title": "Read People, Not Cards",
-    "description": "A man pushed his chips forward and looked down.\n\n\\u201cThink he's bluffing?\\u201d A spectator nudged me.",
+    "description": "A man pushed his chips forward and looked down.\n\n“Think he's bluffing?” A spectator nudged me.",
     "choices": [
       {
-        "text": "\\u201cYeah. He won't look up.\\u201d",
+        "text": "“Yeah. He won't look up.”",
         "result_text": "He turned over two aces. The spectator laughed. So did I."
       },
       {
-        "text": "\\u201cI'd watch another hand first.\\u201d",
+        "text": "“I'd watch another hand first.”",
         "result_text": "He looked down again next hand. This time he had nothing. Just a habit, then."
       }
     ]
@@ -62,15 +62,15 @@
   {
     "id": "holdem_big_pot",
     "title": "Big Pot",
-    "description": "\\u201cWhat did you do with those winnings?\\u201d\n\nThe dealer pulled out a chair. I could almost hear that pile of chips sliding my way.",
+    "description": "“What did you do with those winnings?”\n\nThe dealer pulled out a chair. I could almost hear that pile of chips sliding my way.",
     "choices": [
       {
-        "text": "\\u201cDo the others still play here?\\u201d",
-        "result_text": "\\u201cWant me to call when a seat opens up?\\u201d\nI nodded. All the way home I kept thinking my phone was ringing."
+        "text": "“Do the others still play here?”",
+        "result_text": "“Want me to call when a seat opens up?”\nI nodded. All the way home I kept thinking my phone was ringing."
       },
       {
-        "text": "\\u201cHard to say. It all goes into the same account.\\u201d",
-        "result_text": "\\u201cThat's what they all say.\\u201d\nOn my way out I added up this month's bills."
+        "text": "“Hard to say. It all goes into the same account.”",
+        "result_text": "“That's what they all say.”\nOn my way out I added up this month's bills."
       }
     ]
   },

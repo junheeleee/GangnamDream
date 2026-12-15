@@ -332,6 +332,8 @@ func _show_buyin_screen() -> void:
 
 	var title := Label.new()
 	title.text = _tr("지하 홀덤 클럽", "Underground Hold'em Club")
+	if not _seated.is_empty():
+		title.text = REGULARS.word("station") + "    /    " + title.text
 	title.add_theme_font_size_override("font_size", 22)
 	title.add_theme_color_override("font_color", Color("#f0b429"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -364,6 +366,8 @@ func _show_buyin_screen() -> void:
 
 	vb.add_child(_sep())
 
+	if not _seated.is_empty():
+		_add_lineup(vb)
 	var seated_notes: Array[String] = []
 	for rid in _seated:
 		for k in REGULARS.tells_known(GameState.flags, str(rid)):
@@ -382,7 +386,7 @@ func _show_buyin_screen() -> void:
 	info.scroll_active = false
 	_f(info)
 	vb.add_child(info)
-	info.visible = seated_notes.is_empty()
+	info.visible = _seated.is_empty()
 	if not _seated.is_empty() and seated_notes.is_empty():
 		_add_regulars_notebook(vb)
 
@@ -926,10 +930,33 @@ func _reacts(rid: String, look: String) -> bool:
 	return not look.is_empty() and look == REGULARS.tell_seen(rid, 1 if rid in ["do_manager", "han_teacher"] else 0)
 
 
-func _add_face(row: HBoxContainer, seat: int, folded: bool) -> void:
+func _add_lineup(parent: VBoxContainer) -> void:
+	var pair := HBoxContainer.new()
+	pair.add_theme_constant_override("separation", 16)
+	parent.add_child(pair)
+	for i in _seated.size():
+		var rid := str(_seated[i])
+		var card := PanelContainer.new()
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.add_theme_stylebox_override("panel", _holdem_panel_style("#171c22", "#433b32", 0.95, 1, 4))
+		pair.add_child(card)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 14)
+		card.add_child(row)
+		_add_face(row, i, false, true)
+		var copy := VBoxContainer.new()
+		copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		copy.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_child(copy)
+		var heading := UIStyle.make_wrap_label(REGULARS.display_name(rid), 20, Readout.Brand.GOLD.to_html(), true)
+		copy.add_child(heading)
+		copy.add_child(UIStyle.make_wrap_label(REGULARS.greeting(GameState.flags, rid), 17, UIStyle.C_TEXT_PRIMARY))
+
+
+func _add_face(row: HBoxContainer, seat: int, folded: bool, preview := false) -> void:
 	var rid := str(_seated[seat])
 	var look := str(_opp[seat].get("tell", ""))
-	var reacts := _reacts(rid, look)
+	var reacts := not preview and _reacts(rid, look)
 	var col := REGULARS.ids().find(rid)
 	if col < 0:
 		return
@@ -943,7 +970,7 @@ func _add_face(row: HBoxContainer, seat: int, folded: bool) -> void:
 	face.texture = page
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	face.custom_minimum_size = Vector2(100, 94)
+	face.custom_minimum_size = Vector2(114, 108) if preview else Vector2(100, 94)
 	if folded:
 		face.modulate = Color(0.53, 0.53, 0.53)
 	row.add_child(face)
@@ -2306,12 +2333,6 @@ func _add_regulars_notebook(vb: VBoxContainer, shown: Array[String] = []) -> voi
 	if _debt_after != "":
 		lines.append("[color=#c9a227]%s[/color]" % _debt_after)
 		_debt_after = ""
-	var names: Array = []
-	for rid in _seated:
-		names.append(REGULARS.display_name(str(rid)))
-	lines.append("[color=#c0c8d0]" + _tr("오늘 테이블: %s", "Tonight's table: %s") % ", ".join(names) + "[/color]")
-	for rid in _seated:
-		lines.append("[color=#8a9ab0]%s · %s[/color]" % [REGULARS.display_name(str(rid)), REGULARS.greeting(GameState.flags, str(rid))])
 	if REGULARS.debt_news_due(GameState.flags, int(GameState.turn)):
 		var st := REGULARS.state(GameState.flags)
 		var news := _tr("클럽 사람에게 들었다. 윤 사장 번호가 바뀌었다고. 그날 계단참이 가끔 생각난다.",
@@ -2330,13 +2351,12 @@ func _add_regulars_notebook(vb: VBoxContainer, shown: Array[String] = []) -> voi
 			var note := REGULARS.tell_note(rid, k)
 			if not shown.has(note):
 				notes.append(note)
-	if shown.is_empty() or not notes.is_empty():
+	if not notes.is_empty():
 		lines.append("[color=#c0c8d0]" + _tr("수첩", "Notebook") + "[/color]")
-	if notes.is_empty() and shown.is_empty():
-		lines.append("[color=#6a7485]" + _tr("아직 적은 게 없다.", "Nothing written yet.") + "[/color]")
-	else:
 		for n in notes:
 			lines.append("[color=#9aa8b8]• %s[/color]" % n)
+	if lines.is_empty():
+		return
 	var book := RichTextLabel.new()
 	book.bbcode_enabled = true
 	book.fit_content = true

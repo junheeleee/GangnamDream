@@ -254,6 +254,19 @@ func _check_hand_pressure() -> void:
 	_expect(GameState.get_total_asset_value() == peak, "chip and checkout values disagree")
 	GameState.turn += 1
 	_expect(RISK.evening(RISK.CLUB).charged == 0 and RISK.evening(RISK.CLUB).last_loss == 0, "old rebuy penalty rolled over")
+	for gap in [4,5,4]:
+		var level := 10 if GameState.turn == 152 else 1
+		var week := int(GameState.turn)
+		GameState.flags.holdem_regulars.checkout = {"week":week - gap, "level":1, "loss":50000}
+		club._open_session()
+		club._blind_scale = level
+		club._buy_in = 100000
+		club._hand_start_stack = 100000
+		club._committed[0] = 30000
+		club._player_stack = 100000
+		club._record_hand_risk(0)
+		_expect(RISK.evening(RISK.CLUB).chases == int(gap == 4 and level == 1), "loss crossed months or tiers")
+		GameState.turn += 1
 	club.queue_free()
 	await get_tree().process_frame
 

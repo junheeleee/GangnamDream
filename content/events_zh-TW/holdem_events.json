@@ -17,30 +17,30 @@
   {
     "id": "holdem_read_people",
     "title": "看人，比看牌重要",
-    "description": "\\u5c0d\\u9762\\u7684\\u7537\\u4eba\\u628a\\u7c4c\\u78bc\\u5f80\\u524d\\u4e00\\u63a8\\uff0c\\u5782\\u4e0b\\u4e86\\u773c\\u3002\n\n\\u300c\\u4f60\\u770b\\u4ed6\\u662f\\u4e0d\\u662f\\u5728\\u8a50\\u552c\\uff1f\\u300d\\u65c1\\u908a\\u770b\\u724c\\u7684\\u4eba\\u78b0\\u4e86\\u78b0\\u6211\\u7684\\u80f3\\u818a\\u3002",
+    "description": "對面的男人把籌碼往前一推，垂下了眼。\n\n「你看他是不是在詐唬？」旁邊看牌的人碰了碰我的胳膊。",
     "choices": [
       {
-        "text": "\\u300c\\u55ef\\uff0c\\u4ed6\\u8eb2\\u958b\\u4e86\\u8996\\u7dda\\u3002\\u300d",
-        "result_text": "\\u4ed6\\u7ffb\\u51fa\\u5169\\u5f35A\\u3002\\u65c1\\u908a\\u7684\\u4eba\\u7b11\\u4e86\\uff0c\\u6211\\u4e5f\\u7b11\\u4e86\\u3002"
+        "text": "「嗯，他躲開了視線。」",
+        "result_text": "他翻出兩張A。旁邊的人笑了，我也笑了。"
       },
       {
-        "text": "\\u300c\\u518d\\u770b\\u4e00\\u5c40\\u624d\\u77e5\\u9053\\u5427\\u3002\\u300d",
-        "result_text": "\\u4e0b\\u4e00\\u5c40\\u4ed6\\u53c8\\u5782\\u4e0b\\u773c\\uff0c\\u9019\\u6b21\\u4ec0\\u9ebc\\u90fd\\u6c92\\u6709\\u3002\\u539f\\u4f86\\u53ea\\u662f\\u7fd2\\u6163\\u3002"
+        "text": "「再看一局才知道吧。」",
+        "result_text": "下一局他又垂下眼，這次什麼都沒有。原來只是習慣。"
       }
     ]
   },
   {
     "id": "holdem_bad_beat",
     "title": "好牌爆冷輸掉",
-    "description": "\\u4e00\\u9589\\u773c\\uff0c\\u6700\\u5f8c\\u4e00\\u5f35\\u724c\\u5c31\\u7ffb\\u4e86\\u904e\\u4f86\\u3002\\u7b2c\\u56db\\u5f35\\u6642\\u9084\\u662f\\u6211\\u9818\\u5148\\u3002\n\n\\u6211\\u628a\\u624b\\u6a5f\\u6263\\u5728\\u684c\\u4e0a\\uff0c\\u9084\\u662f\\u770b\\u5f97\\u898b\\u90a3\\u5f35\\u724c\\u3002",
+    "description": "一閉眼，最後一張牌就翻了過來。第四張時還是我領先。\n\n我把手機扣在桌上，還是看得見那張牌。",
     "choices": [
       {
-        "text": "\\u906e\\u4f4f\\u6cb3\\u724c\\uff0c\\u91cd\\u65b0\\u60f3\\u60f3\\u7576\\u6642\\u7684\\u6c7a\\u5b9a",
-        "result_text": "\\u6211\\u53ea\\u5beb\\u4e0b\\u7576\\u6642\\u77e5\\u9053\\u7684\\u4e8b\\u3002\\u63db\\u4f5c\\u73fe\\u5728\\uff0c\\u9084\\u6703\\u90a3\\u6a23\\u6253\\u55ce\\uff1f\\u6211\\u7559\\u4e86\\u500b\\u554f\\u865f\\u3002"
+        "text": "遮住河牌，重新想想當時的決定",
+        "result_text": "我只寫下當時知道的事。換作現在，還會那樣打嗎？我留了個問號。"
       },
       {
-        "text": "\\u7b97\\u7b97\\u4e0b\\u6b21\\u62bc\\u591a\\u5c11\\u80fd\\u56de\\u672c",
-        "result_text": "\\u87a2\\u5e55\\u4e0a\\u7684\\u6578\\u5b57\\u6bd4\\u623f\\u79df\\u9084\\u9ad8\\u3002\\u904e\\u4e86\\u597d\\u4e00\\u6703\\u5152\\u6211\\u624d\\u95dc\\u6389\\u8a08\\u7b97\\u6a5f\\u3002"
+        "text": "算算下次押多少能回本",
+        "result_text": "螢幕上的數字比房租還高。過了好一會兒我才關掉計算機。"
       }
     ]
   },
@@ -62,15 +62,15 @@
   {
     "id": "holdem_big_pot",
     "title": "大底池",
-    "description": "\\u300c\\u4e0a\\u6b21\\u8d0f\\u7684\\u9322\\u62ff\\u53bb\\u505a\\u4ec0\\u9ebc\\u4e86\\uff1f\\u300d\n\n\\u8377\\u5b98\\u62c9\\u958b\\u6905\\u5b50\\u3002\\u90a3\\u5929\\u7c4c\\u78bc\\u6ed1\\u5411\\u6211\\u7684\\u8072\\u97f3\\u53c8\\u5728\\u8033\\u908a\\u97ff\\u8d77\\u3002",
+    "description": "「上次贏的錢拿去做什麼了？」\n\n荷官拉開椅子。那天籌碼滑向我的聲音又在耳邊響起。",
     "choices": [
       {
-        "text": "\\u300c\\u90a3\\u5929\\u4e00\\u8d77\\u6253\\u724c\\u7684\\u4eba\\u9084\\u4f86\\u55ce\\uff1f\\u300d",
-        "result_text": "\\u300c\\u6709\\u7a7a\\u4f4d\\u4e86\\u6253\\u7d66\\u4f60\\uff1f\\u300d\n\\u6211\\u9ede\\u9ede\\u982d\\u3002\\u56de\\u5bb6\\u8def\\u4e0a\\u7e3d\\u89ba\\u5f97\\u624b\\u6a5f\\u5728\\u97ff\\u3002"
+        "text": "「那天一起打牌的人還來嗎？」",
+        "result_text": "「有空位了打給你？」\n我點點頭。回家路上總覺得手機在響。"
       },
       {
-        "text": "\\u300c\\u8ddf\\u751f\\u6d3b\\u8cbb\\u6df7\\u5728\\u4e00\\u8d77\\uff0c\\u8a18\\u4e0d\\u6e05\\u4e86\\u3002\\u300d",
-        "result_text": "\\u300c\\u5927\\u5bb6\\u90fd\\u9019\\u9ebc\\u8aaa\\u3002\\u300d\n\\u51fa\\u9580\\u6642\\u6211\\u7b97\\u4e86\\u7b97\\u9019\\u500b\\u6708\\u7684\\u958b\\u92b7\\u3002"
+        "text": "「跟生活費混在一起，記不清了。」",
+        "result_text": "「大家都這麼說。」\n出門時我算了算這個月的開銷。"
       }
     ]
   },
@@ -92,15 +92,15 @@
   {
     "id": "holdem_losing_streak",
     "title": "再來一局",
-    "description": "\\u9023\\u8f38\\u4e09\\u5c40\\u90a3\\u5929\\uff0c\\u7b46\\u8a18\\u88e1\\u53ea\\u5beb\\u4e86\\u6700\\u5f8c\\u4e00\\u5c40\\u3002\n\n\\u7b2c\\u4e00\\u5c40\\u6211\\u70ba\\u4ec0\\u9ebc\\u8ddf\\u4e86\\uff1f",
+    "description": "連輸三局那天，筆記裡只寫了最後一局。\n\n第一局我為什麼跟了？",
     "choices": [
       {
-        "text": "\\u628a\\u640d\\u5931\\u5beb\\u5728\\u7b2c\\u4e00\\u884c",
-        "result_text": "\\u5beb\\u4e0b\\u91d1\\u984d\\uff0c\\u9084\\u5269\\u6574\\u6574\\u4e00\\u9801\\u3002\\u6211\\u5408\\u4e0a\\u4e86\\u672c\\u5b50\\u3002"
+        "text": "把損失寫在第一行",
+        "result_text": "寫下金額，還剩整整一頁。我合上了本子。"
       },
       {
-        "text": "\\u5beb\\u4e0b\\u6b21\\u8981\\u52a0\\u5927\\u8ced\\u6ce8",
-        "result_text": "\\u7b46\\u5c16\\u6233\\u7a7f\\u4e86\\u7d19\\u3002\\u4e0b\\u4e00\\u9801\\u4e5f\\u7559\\u4e0b\\u4e00\\u500b\\u5c0f\\u6d1e\\u3002"
+        "text": "寫下次要加大賭注",
+        "result_text": "筆尖戳穿了紙。下一頁也留下一個小洞。"
       }
     ]
   }

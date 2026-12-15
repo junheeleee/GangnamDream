@@ -13,6 +13,7 @@ var _failures: Array[String] = []
 func _ready() -> void:
 	await get_tree().process_frame
 	_check_ledger()
+	_check_club_dialogue()
 	_check_gates_order_gap()
 	_check_job_and_exits()
 	_check_casino_and_holdem()
@@ -35,6 +36,19 @@ func _expect(condition: bool, message: String) -> void:
 
 func _always(_event_id: String) -> bool:
 	return true
+
+
+func _check_club_dialogue() -> void:
+	for suffix in ["", "_en", "_ja", "_zh-CN", "_zh-TW"]:
+		var path := "res://content/events%s/holdem_events.json" % suffix
+		var file := load(path) as JSON
+		_expect(file != null, "missing club scenes " + path)
+		if file == null:
+			continue
+		for scene in file.data:
+			for choice in scene.choices:
+				for line in [scene.description, choice.text, choice.result_text]:
+					_expect(not str(line).contains("\\u"), "unreadable text " + str(scene.id) + suffix)
 
 
 func _check_ledger() -> void:

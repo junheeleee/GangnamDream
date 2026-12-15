@@ -16,8 +16,108 @@ const CLUB := preload("res://scenes/HoldemClub.gd")
 var _failures: Array[String] = []
 
 
+# Optional paired test. The club still deals, bets, evaluates and pays out.
+# Omit rendering and waits. Reset the stack and seat memory for each deal.
+class TrialClub extends "res://scenes/HoldemClub.gd":
+	func _render_table() -> void: pass
+	func _show_showdown_buttons() -> void: pass
+	func _play_card_sound_sequence(_count: int, _gap := 0.08) -> void: pass
+	func _play_card_flip_sequence(_count: int, _gap := 0.08) -> void: pass
+	func _show_table_banner(_text: String, _color: Color, _duration := 0.55) -> void: pass
+	func _screen_flash(_color: Color, _alpha := 0.16, _duration := 0.3) -> void: pass
+	func _spawn_chip_burst(_color: Color, _center_ratio := Vector2(0.5, 0.5), _count := 5) -> void: pass
+	func _finish_action_after(_seconds: float) -> bool:
+		_action_busy = false
+		return true
+	func _show_player_actions() -> void: pass
+	func _record_hand_risk(_net: int) -> void: pass
+
+	func play_once(style: String, sample: int, level: int) -> Array:
+		const Policies := preload("res://tools/MonthlyMarketRun.gd")
+		_rng.seed = sample + 497002
+		_tell_rng.seed = sample + 79300
+		_seated = REGULARS.seat({}, 59 + sample)
+		_apply_seated()
+		_blind_scale = level
+		_buy_in = {1:100000, 10:2000000, 100:50000000}[level]
+		_player_stack = _buy_in
+		_hands_played = sample % 3
+		for o in _opp:
+			o.stack = _buy_in
+		_deal_next_hand()
+		var cues := 0
+		var steps := 0
+		while _is_player_action_waiting() and steps < 80:
+			var observation := ""
+			for seat in 2:
+				var o: Dictionary = _opp[seat]
+				if o.folded or str(o.tell).is_empty():
+					continue
+				# Assume the notebook for this pair is complete. Never read hole
+				# cards, decision strength, or the truth behind a false signal.
+				var rid := str(_seated[seat])
+				for k in 2:
+					if o.tell == REGULARS.tell_seen(rid, k):
+						observation = REGULARS.regular(rid).tells[k].kind
+				if not observation.is_empty():
+					break
+			cues += int(not observation.is_empty())
+			var moves := _player_pad_actions()
+			var pick := Policies.club_decision(style, moves, _hole, _community, _pot,
+				observation if style in ["reader","adaptive"] else "", false, hash([sample,steps]))
+			var cmd: Dictionary = moves[pick]
+			_player_action(cmd.id, cmd.amount)
+			steps += 1
+		return [_showdown_net, cues, _phase == Phase.SHOWDOWN, _player_stack + _opp[0].stack + _opp[1].stack == 3 * _buy_in]
+
+
+func _paired(count: int) -> void:
+	GameState.start_new_game()
+	GameState.flags[FLOW.STATE_KEY] = {"profile":FLOW.PROFILE_FULL}
+	AudioManager.sfx_enabled = false
+	var table := TrialClub.new()
+	add_child(table)
+	table._action_panel = HBoxContainer.new()
+	table.add_child(table._action_panel)
+	table.visible = true
+	table._reduced = true
+	for scale in [1,10,100]:
+		var sums := {}
+		var hits := 0
+		var beats := 0
+		var worse := 0
+		for sample in count:
+			var base := 0
+			for style in ["cards","reader","adaptive","jam"]:
+				GameState.flags.erase(REG.STATE_FLAG)
+				var result := table.play_once(style, sample, scale)
+				if not result[2] or not result[3]:
+					_expect(false, "Unfinished or nonconserving pot " + str([style, sample, result]))
+					table.queue_free()
+					return
+				sums[style] = int(sums.get(style,0)) + result[0]
+				if style == "cards":
+					base = result[0]
+				if style == "reader":
+					hits += result[1]
+					beats += int(result[0] > base)
+					worse += int(result[0] < base)
+			if sample % 48 == 0:
+				await get_tree().process_frame
+		print("CLUB_PAIRS ", count, " scale=", scale, " totals=", sums, " cues=", hits, " better=", beats, " worse=", worse)
+	table.queue_free()
+
+
 func _ready() -> void:
 	await get_tree().process_frame
+	var test_hands := int(OS.get_environment("HOLD_EM_PAIRED"))
+	if test_hands > 0:
+		await _paired(test_hands)
+		for message in _failures:
+			push_error(message)
+		await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
+		get_tree().quit(int(not _failures.is_empty()))
+		return
 	_check_ledger()
 	_check_pots()
 	_check_seating()
