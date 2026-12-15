@@ -46,6 +46,7 @@ func _ready() -> void:
 		await open_surface(id)
 		await table_focus(id)
 		await close_surface()
+	await lobby()
 	await frames(35)
 	await _release_audio_for_exit()
 	await preload("res://tools/AudioMixClock.gd").drain(get_tree())
@@ -159,8 +160,34 @@ func trading() -> void:
 	await press(OK_PAD)
 	await press(OK_PAD)
 	expect(surface.filled_orders() == 1 and GameState.money == initial - floori(initial / 4), "one 25% fill")
-	# Verify the account ring when a new action becomes available mid-dialog.
-	surface._account_button.grab_focus()
+	# Follow the rendered directions back to the sell ticket and bank. No
+	# programmatic focus jumps across rows or opening a popup by callback.
+	for i in 5:
+		if key().begins_with("side:"):
+			break
+		await press(UP)
+	if key() == "side:buy":
+		await press(RIGHT)
+	expect(key() == "side:sell", "sell tab unreachable")
+	await press(OK_PAD)
+	await press(DOWN)
+	for i in 2:
+		if key() == "sell:2":
+			break
+		await press(RIGHT)
+	expect(key() == "sell:2", "full sale unreachable")
+	await press(OK_PAD)
+	await press(DOWN)
+	await press(OK_PAD)
+	expect(surface._review.visible and surface._confirm.has_focus(), "sell review")
+	await press(OK_PAD)
+	expect(surface.filled_orders() == 2 and GameState.money > initial - floori(initial / 4), "one sale")
+	expect(key() == "side:sell" and GameState.portfolio.is_empty(), "focus lost on full sale")
+	for i in 7:
+		if key() == "account":
+			break
+		await press(LEFT if key() == "close" else UP)
+	expect(key() == "account", "account unreachable")
 	await press(OK_PAD)
 	await press(UP)
 	expect(key() == "bank:borrow", "borrow")
@@ -201,6 +228,15 @@ func snapshot(id: String) -> Array:
 	for property in TABLES[id]:
 		row.append(surface.get(property))
 	return row.duplicate(true)
+
+
+func baccarat_cursor() -> bool:
+	var active := 0
+	for b in surface.find_children("*", "Button", true, false):
+		var style := b.get_theme_stylebox("normal") as StyleBoxFlat
+		if b.is_visible_in_tree() and style != null and style.border_width_top == 3 and style.border_color == Color("#f0b429"):
+			active += 1
+	return active == 1
 
 
 func table_focus(id: String) -> void:
@@ -255,9 +291,12 @@ func table_focus(id: String) -> void:
 			for d in [OK_PAD, LEFT, OK_PAD, DOWN, OK_PAD]:
 				await press(d)
 			expect(surface._total_bet() == chip * 3 and GameState.money == single[0], "chip inputs")
+			expect(baccarat_cursor(), "only one bet cursor")
 			await capture("chips")
 			await press(JOY_BUTTON_X)
 			await press(LEFT)
+			expect(baccarat_cursor() and surface._choosing_chip, "only one chip cursor")
+			await capture("selector")
 			await press(OK_PAD)
 			expect(surface._total_bet() == chip * 3 and not surface._choosing_chip, "chip chooser")
 			for value in [0.82, 0.95, 0.9, 0.0]:
@@ -275,7 +314,68 @@ func table_focus(id: String) -> void:
 			var amount: int = surface._bet_amount
 			await press(RIGHT)
 			expect(amount > 0 and surface._bet_amount == amount, "roulette moved wager")
+			var marked := 0
+			for entry in surface._bet_btn_refs:
+				if entry.btn.text.begins_with("✓"):
+					marked += 1
+			expect(marked == 1, "roulette must mark the wager once")
 			await capture("roulette")
 		"BigWheelGame":
 			await press(OK_PAD)
 			expect(surface._pad_focus_spin and surface._bet_segment == single[1] and GameState.money == single[0], "wheel auto spin")
+
+
+# The casino starts with its own budget sheet. Exercise the real siblings
+# (lobby, table, warning) to catch input reaching an inactive layer.
+func lobby() -> void:
+	var area := Control.new()
+	add_child(area)
+	area.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var table := preload("res://scenes/BaccaratTable.gd").new()
+	var hub := preload("res://scenes/JeongseonCasino.gd").new()
+	area.add_child(table)
+	hub.baccarat_table = table
+	area.add_child(hub)
+	await frames()
+	var initial: float = GameState.money
+	hub.open()
+	await frames(12)
+	var sheet := hub.get_node_or_null("CasinoSheet")
+	expect(is_instance_valid(sheet), "budget absent")
+	if not is_instance_valid(sheet):
+		area.queue_free()
+		return
+	var slider: HSlider = sheet.controls[0]
+	var start := slider.value
+	await wobble(JOY_AXIS_LEFT_X)
+	expect(slider.has_focus() and slider.value == start + 1 and hub._pad_game_idx == 0, "budget changed lobby")
+	await press(LEFT)
+	await press(OK_PAD)
+	expect(sheet.controls.back().has_focus() and table._total_bet() == 0, "budget auto-accepted")
+	await press(OK_PAD)
+	expect(hub.visible and not table.visible and not hub.has_node("CasinoSheet"), "budget opened table")
+	for i in hub._game_entries.size():
+		if hub._game_entries[hub._pad_game_idx].tutorial_id == "baccarat":
+			break
+		await press(RIGHT)
+	var index := hub._pad_game_idx
+	await press(OK_PAD)
+	expect(table.visible and not hub.visible and table._total_bet() == 0, "table auto bet")
+	await press(OK_PAD)
+	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.9)
+	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+	var warning := table.get_node_or_null("CasinoSheet")
+	expect(is_instance_valid(warning), "over-budget warning absent")
+	if is_instance_valid(warning):
+		await press(RIGHT)
+		await press(DOWN)
+		expect(warning.is_ancestor_of(get_viewport().gui_get_focus_owner()) and table._pad_cursor_idx == 0, "warning leak")
+		await press(BACK)
+		expect(table.visible and table._total_bet() == table._active_stake and GameState.money == initial, "warning lost chips")
+	await press(BACK)
+	expect(table.visible and table._total_bet() == 0, "clear also left")
+	await press(BACK)
+	expect(hub.visible and not table.visible and hub._pad_game_idx == index and GameState.money == initial, "lobby return")
+	await press(BACK)
+	area.queue_free()
+	await frames()

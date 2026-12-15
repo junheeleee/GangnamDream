@@ -12,7 +12,7 @@
 [x] [정선 스페이드 핀](../BALANCE.md#casino-practice). 실버·골드 5언어·24조합.
 
 [x] [경마 추격·정선 자동 입력](../BALANCE.md#race-chase). 1천 시드·5언어.
-[~] 착수 — 만지는 파일: 이 문서, docs/{queue_archive/ORDER-840-MIXED-20261215.md,CODEX_QUEUE.md,WORK_LOG.md}, CLAUDE.md, tools/{MarketPadCheck,MonthlyMarketRun}.{gd,tscn}. autoloads/ControllerHints.gd, scenes/{TutorialOverlay,TradingFloor,ScalpingGame,BaccaratTable,RouletteTable}.gd, docs/CONTROLLER_UX_STRATEGY.md.
+[x] [월말 12회·기준선 12회·패드 11화면](../queue_archive/ORDER-840-MIXED-20261215.md). 프라이빗 최소액·회복·실기 남음.
 
 ## 2026-11-27 실측
 

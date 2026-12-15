@@ -370,7 +370,6 @@ func _add_bet(type: String) -> void:
 		"BP": _bet_bp += add
 	AudioManager.play_varied("chip_place")
 	_spawn_bet_chip(type, add)
-	_show_table_banner("BET  %s" % type, Color("#f0b429"), 0.22)
 	_render()
 
 func _clear_bets() -> void:
@@ -610,6 +609,8 @@ func _render_betting() -> void:
 			sb.add_theme_constant_override("h_separation", 6)
 			sb.add_theme_constant_override("icon_max_width", 20)
 		sb.custom_minimum_size = Vector2(102, 32)
+		if _choosing_chip and s == _active_stake:
+			_mark_pad_button(sb)
 		stake_row.add_child(sb)
 
 	vb.add_child(_sep())
@@ -737,6 +738,7 @@ func _add_baccarat_betting_mat(parent: VBoxContainer) -> void:
 	_f(note, true)
 	mat.add_child(note)
 
+# The felt displays placed chips. Only the actionable button owns the cursor.
 func _draw_baccarat_betting_mat(ctrl: Control) -> void:
 	var sz: Vector2 = ctrl.size
 	var font: Font = _font if _font else ThemeDB.fallback_font
@@ -756,23 +758,6 @@ func _draw_baccarat_betting_mat(ctrl: Control) -> void:
 	var bp_zone := Rect2(Vector2(sz.x - 328, 125), Vector2(294, 26))
 	_draw_side_bet_strip(ctrl, pp_zone, "PLAYER PAIR 11:1", _bet_pp, Color("#b478ff"), font)
 	_draw_side_bet_strip(ctrl, bp_zone, "BANKER PAIR 11:1", _bet_bp, Color("#d47898"), font)
-	if _should_show_pad_cursor() and not _choosing_chip:
-		match _pad_target():
-			"P":
-				_draw_pad_cursor_zone(ctrl, player_zone)
-			"B":
-				_draw_pad_cursor_zone(ctrl, banker_zone)
-			"T":
-				_draw_pad_cursor_zone(ctrl, tie_zone)
-			"PP":
-				_draw_pad_cursor_zone(ctrl, pp_zone)
-			"BP":
-				_draw_pad_cursor_zone(ctrl, bp_zone)
-
-func _draw_pad_cursor_zone(ctrl: Control, rect: Rect2) -> void:
-	var cursor_rect := rect.grow(5.0)
-	ctrl.draw_rect(cursor_rect, Color(0.95, 0.77, 0.27, 0.13), true)
-	ctrl.draw_rect(cursor_rect, Color("#f0b429"), false, 3.0)
 
 func _draw_bet_zone(ctrl: Control, rect: Rect2, label: String, amount: int, col: Color, font: Font, bold: Font) -> void:
 	ctrl.draw_rect(rect, Color(0.0, 0.0, 0.0, 0.18), true)
@@ -1052,7 +1037,8 @@ func _add_bet_btn(parent: HBoxContainer, header: String, label: String, type: St
 	h.add_theme_color_override("font_color", Readout.MUTED)
 	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(h); vb.add_child(h)
-	var btn := _make_btn(label + ("\n[%s]" % wallet.label(float(cur_bet)) if cur_bet > 0 else ""),
+	var caption := "✓ %s\n[%s]" % [label, wallet.label(float(cur_bet))] if cur_bet > 0 else label
+	var btn := _make_btn(caption,
 		func(): _add_bet(type), bg, border)
 	btn.custom_minimum_size = Vector2(0, 52)
 	if _should_show_pad_cursor() and not _choosing_chip and _pad_target() == type:

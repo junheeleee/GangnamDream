@@ -75,6 +75,13 @@ Before current public `story_demo_rc` or full-game release candidate builds:
 - A held or noisy analog trigger changes one page/value once; it cannot repeat until released.
 - No ordinary focus, tab, page, prose, or value-preview input vibrates the controller.
 
+### Table and trading focus
+
+- Checkmarks persist on placed bets. A single outline follows the actionable control. In baccarat the felt shows totals, and West moves the outline to the chip row until the player returns.
+- Rules take all table directions and shortcuts. A stick held through dismissal must return to neutral before navigation resumes. Trading and scalping use the same stick thresholds and repeat timing as the tables.
+- Refresh the account navigation ring after each loan transaction. On a full sale, return to the sell tab if the review button becomes unavailable.
+- `tools/MarketPadCheck.tscn` uses the isolated story bootstrap and synthetic pad events. Physical controller feel is a separate check.
+
 ## Screen Models
 
 ### Legacy/Internal Core Loop V2 Monthly Planner / Contact Phone

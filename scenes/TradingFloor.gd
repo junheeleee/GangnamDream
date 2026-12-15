@@ -725,6 +725,11 @@ func _refresh_bank_row() -> void:
 func _restore_focus() -> void:
 	if not visible or _review.visible or _account.visible:
 		return
+	# A full sale or a purchase below the next minimum disables Review.
+	# The quotes list can be hidden on Deck, so stay on the ticket side.
+	var preferred := _focus_key
+	if preferred in ["review_order", "buy:mortgage"] and _review_order_button.disabled:
+		preferred = "side:" + _side
 	var fallback: Control = null
 	for node in find_children("*", "Control", true, false):
 		var control := node as Control
@@ -733,11 +738,12 @@ func _restore_focus() -> void:
 			continue
 		if control is Button and (control as Button).disabled:
 			continue
-		if str(control.get_meta("trading_focus_key")) == _focus_key:
+		if str(control.get_meta("trading_focus_key")) == preferred:
 			control.grab_focus()
 			call_deferred("_reveal_focused_asset")
 			return
-		if fallback == null and str(control.get_meta("trading_focus_key")).begins_with("asset:"):
+		var id := str(control.get_meta("trading_focus_key"))
+		if (fallback == null and id.begins_with("asset:")) or id == "tab:" + _tab:
 			fallback = control
 	if fallback != null:
 		fallback.grab_focus()

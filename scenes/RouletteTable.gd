@@ -1204,7 +1204,7 @@ func _build_bet_btn(parent: HBoxContainer, label_text: String, t: int) -> void:
 	_f(btn)
 	btn.add_theme_font_size_override("font_size", 16)
 	btn.pressed.connect(func(): _select_bet_type(t))
-	_bet_btn_refs.append({"btn": btn, "type": t})
+	_bet_btn_refs.append({"btn": btn, "type": t, "label": label_text})
 	parent.add_child(btn)
 
 func _style_bet_btn(btn: Button, selected: bool) -> void:
@@ -1216,11 +1216,10 @@ func _style_bet_btn(btn: Button, selected: bool) -> void:
 	var pad_cursor := _phase == Phase.IDLE and _should_show_pad_cursor() and _pad_mode == PadMode.OUTSIDE \
 			and t >= 0 and int(PAD_OUTSIDE_TYPES[_pad_outside_idx]) == t
 	var bg_col: String  = "#1a3a1a" if selected else "#0e160e"
-	var brd_col: String = "#f39c12" if selected else "#2a3a2a"
 	var st := StyleBoxFlat.new()
 	st.bg_color = Color(bg_col).lightened(0.08) if pad_cursor else Color(bg_col)
-	st.border_color = Color.WHITE if pad_cursor else Color(brd_col)
-	st.set_border_width_all(3 if pad_cursor else (2 if selected else 1))
+	st.border_color = Color.WHITE if pad_cursor else Color("#2a3a2a")
+	st.set_border_width_all(3 if pad_cursor else 1)
 	st.set_corner_radius_all(6)
 	st.content_margin_left = 6; st.content_margin_right = 6
 	st.content_margin_top = 3; st.content_margin_bottom = 3
@@ -1306,6 +1305,8 @@ func _refresh_bet_btns() -> void:
 		var btn: Button = entry["btn"]
 		var t: int      = entry["type"]
 		if is_instance_valid(btn):
+			var placed := _bet_amount > 0 and t == _bet_type and t != 0
+			btn.text = ("✓ " if placed else "") + str(entry.label)
 			_style_bet_btn(btn, t == _bet_type)
 
 func _refresh_stake_btns() -> void:
