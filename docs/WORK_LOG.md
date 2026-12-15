@@ -2,7 +2,7 @@
 
 ## 2026-12-16
 
-- [본편 30+10회](queue_archive/ORDER-731-FULL-30.md) · [결말 30×5언어·새 게임 10회](INPUT_MATRIX.md#e731).
+- [본편 30+10회](queue_archive/ORDER-731-FULL-30.md) · [결말 30×5·10회](INPUT_MATRIX.md#e731) · [월세·건강 643주](INPUT_MATRIX.md#s731).
 - [839·840 26경로·패드](BALANCE.md#tables840).
 
 ## 2026-12-15

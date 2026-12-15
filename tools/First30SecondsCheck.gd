@@ -87,6 +87,12 @@ func _check_splash() -> void:
 
 
 func _check_title_menu() -> void:
+	# A connected controller selects pad hints at launch. Establish the
+	# keyboard input source before the menu appears without skipping its gate.
+	var keyboard_event := InputEventKey.new()
+	keyboard_event.keycode = KEY_SHIFT
+	keyboard_event.pressed = true
+	ControllerHints.track_input_source(keyboard_event)
 	LocaleManager.set_language("en")
 	var menu := MENU_SCENE.instantiate()
 	add_child(menu)
