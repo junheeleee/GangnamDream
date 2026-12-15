@@ -5,7 +5,7 @@
 [완성 기준](../SYSTEMS_DESIGN.md) §2.
 수치는 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
 
-[~] 착수 — 만지는 파일: systems/{BigWheel,SlotMachine,TexasHoldem,HorseRace,InvestmentSystem,TradingSession}.gd, scenes/{HoldemClub,RaceTrack,BigWheelGame,DaiSaiTable,RouletteTable,SlotMachineGame,TutorialOverlay,TradingFloor}.gd, tools/{CasinoDepthCheck,HoldemRegularsCheck,RaceTrackHiddenStatCheck,TradingFloorFullStoryCheck}.gd, docs/BALANCE.md
+[~] 착수 — 만지는 파일: systems/{BigWheel,SlotMachine,TexasHoldem,HorseRace,Baccarat,InvestmentSystem,TradingSession}.gd, scenes/{BlackjackTable,BaccaratTable,HoldemClub,RaceTrack,BigWheelGame,DaiSaiTable,RouletteTable,SlotMachineGame,TutorialOverlay,TradingFloor}.gd, tools/{BaccaratAccountingCheck,BlackjackAccountingCheck,MoneyIntegrityCheck,CasinoDepthCheck,HoldemRegularsCheck,RaceTrackHiddenStatCheck,TradingFloorFullStoryCheck}.gd, autoloads/GameState.gd, tools/surface_coherence_baseline.json, docs/BALANCE.md, locale/ui_*.json
 
 ## 2026-11-27 실측
 
@@ -135,7 +135,7 @@ Godot에서 같은 `crypto_ghost` 엔딩을 도박 이력과 매매 이력으로
 
 ## Codex 의견 (2026-12-01) · 일반 도박 정책 세 판
 
-`39c54c4`의 s01은 경마 13·홀덤 8·정선 5번 정산, 86판 −1,489,646원으로 W159 바닥을 거쳐 W168 `crypto_ghost`였다. s02는 경마 8·홀덤 6번 정산, 41판 −271,747원으로 W198에 같은 결말이었다. 경마 4·홀덤 5번은 판을 끝내지 않고 나왔다. s03은 홀덤 24번 정산, 71판 −279,800원이었다. W203 빈손의 정리와 W206 마지막 판을 보고 W240 `healthy_retirement`으로 끝났다. 일반 도박에서 5년 차 결산 1/3, 파멸 2/3이었다.
+`39c54c4` s01 경13·홀8·정5, 86판 −1,489,646원 W159 바닥→W168 crypto_ghost. s02 경8·홀6, 41판 −271,747원 W198 동일(경4·홀5 미완). s03 홀24, 71판 −279,800원 W203 빈손→206 마지막 판→240 healthy_retirement. 결산1 파멸2.
 
 갈래 이름만으로 도달 여부를 추정하면 틀린다. 일반 투자 s01·s03도 각자 실제 돈을 걸었던 이력으로 빈손과 마지막 판을 보았다. 이 여섯 판은 숙련 대 무작위의 기대값 비교, 새 결말 일러스트, 패드 또는 사람 플레이 검수와 표본을 공유하지 않는다.
 
