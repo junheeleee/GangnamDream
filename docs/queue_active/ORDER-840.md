@@ -5,7 +5,7 @@
 [완성 기준](../SYSTEMS_DESIGN.md) §2.
 수치는 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
 
-[~] 착수 — 만지는 파일: systems/{BigWheel,SlotMachine,TexasHoldem,HorseRace,Baccarat,InvestmentSystem,TradingSession,BranchBeats,YearTwoChoices}.gd, scenes/{BlackjackTable,BaccaratTable,HoldemClub,RaceTrack,BigWheelGame,DaiSaiTable,RouletteTable,SlotMachineGame,TutorialOverlay,TradingFloor}.gd, tools/{BaccaratAccountingCheck,BlackjackAccountingCheck,MoneyIntegrityCheck,CasinoDepthCheck,HoldemRegularsCheck,RaceTrackHiddenStatCheck,TradingFloorFullStoryCheck}.gd, autoloads/GameState.gd, tools/surface_coherence_baseline.json, docs/BALANCE.md, locale/ui_*.json
+[~] 착수 — 만지는 파일: systems/{BigWheel,SlotMachine,TexasHoldem,HorseRace,Baccarat,InvestmentSystem,TradingSession,BranchBeats,YearTwoChoices}.gd, scenes/{BlackjackTable,BaccaratTable,HoldemClub,RaceTrack,BigWheelGame,DaiSaiTable,RouletteTable,SlotMachineGame,TutorialOverlay,TradingFloor}.gd, tools/{BaccaratAccountingCheck,BlackjackAccountingCheck,MoneyIntegrityCheck,CasinoDepthCheck,HoldemRegularsCheck,RaceTrackHiddenStatCheck,TradingFloorFullStoryCheck}.gd, autoloads/GameState.gd, tools/surface_coherence_baseline.json, docs/BALANCE.md, locale/ui_*.json, tools/zh_translation_audit.py
 
 ## 2026-11-27 실측
 
