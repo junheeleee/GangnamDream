@@ -225,6 +225,8 @@ static func close_activity(activity_id: String, rounds: int, net: float, trade_b
 	receipts[turn_key] = receipt
 	state["activity_receipts"] = receipts
 	_store(state)
+	if rounds > 0 and activity_id in ["jeongseon_casino", "racetrack", "holdem"]:
+		preload("res://systems/CasinoRisk.gd").played(GameState.flags, GameState.turn)
 	GameState.flags.erase(ACTIVITY_FLAGS[activity_id])
 	return true
 

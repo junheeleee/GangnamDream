@@ -17,6 +17,7 @@ func _ready() -> void:
 	_check_tiers()
 	await _check_tables()
 	GameState.flags.erase(FLOW.STATE_KEY)
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("GAMBLE_STAKE_LADDER_CHECK_FAIL " + failure)

@@ -5,7 +5,7 @@ extends Node
 ##   run both keep their fixed lists.
 ## - Blackjack's basic-strategy aid is off until Old Kwak's sheet is taken
 ##   (offered once after three Jeongseon visits, declining closes it), and it
-##   never shows an expected-loss number; outside a full run the old hint stays.
+##   never shows an expected-loss number; legacy sessions keep the old hint, practice has no hints.
 ## - The racetrack tip panel shows no trust percentage; it says how many tips
 ##   Minjun bought and how many came in first, counted once per race.
 
@@ -25,6 +25,7 @@ func _ready() -> void:
 	AudioManager.sfx_enabled = false
 	_check_table_navigation()
 	_check_distributions()
+	await _check_limits()
 	await _check_pending_tables()
 	_check_ledger()
 	await _check_blackjack()
@@ -509,3 +510,106 @@ func _check_pending_tables() -> void:
 			path + " wager was changed, lost or credited twice")
 		table.queue_free()
 		await get_tree().process_frame
+
+
+func _check_limits() -> void:
+	const Risk := preload("res://systems/CasinoRisk.gd")
+	const Wallet := preload("res://systems/CasinoWallet.gd")
+	const Venues := preload("res://scenes/ui/FreeActivities.gd")
+	const Arc := preload("res://systems/AddictionArc.gd")
+	const Ledger := preload("res://systems/GambleSettlement.gd")
+	_fresh(true, {"arc_sangchul_casino_seen":true, "declined_casino_week":76}, 79, 5000000)
+	_expect(not Venues.solo_trip(), "a declined invitation was immediately repeated")
+	GameState.turn = 81
+	_expect(Venues.solo_trip() and Venues.venue_available("casino"), "independent return never opened")
+	var row := Risk.fresh(81, 5000000, 100000, 5000000)
+	for j in 10:
+		var gain := 10000 if j % 2 else -10000
+		_expect(Risk.settle(row, 10000, gain, j == 0, false, false, false) == 0, "small stakes")
+	_expect(Risk.settle(row, 10000, 0, false, false, false, false) == 0, "push penalty")
+	var before: int = row.charged
+	Risk.settle(row, 10000, -10000, false, false, false, false)
+	Risk.settle(row, 50000, -50000, false, true, true, true)
+	_expect(row.charged > before and row.chases == 1 and row.over == 1 and row.credit and row.bills, "harm not recorded")
+	var richer := Risk.fresh(1, 5000000, 100000, 3000000000)
+	var poorer := Risk.fresh(1, 5000000, 100000, 5000000)
+	_expect(Risk.settle(poorer, 100000, -100000, true, false, false, false) > Risk.settle(richer, 100000, -100000, true, false, false, false), "net worth ignored")
+	for venue in ["casino", "race", "holdem"]:
+		var flags := {"in_recovery_started":true, "recovery_proven":true, "recovery_holding":true, "relapse_tested":true}
+		_expect(Ledger.close_free_visit(flags, 81, venue, 1, 0, 0) and Risk.recovering(flags), "browsing interrupted recovery")
+		_expect(Ledger.close_free_visit(flags, 81, venue, 2, 1, 0) and flags.get("relapsed", false), "a push is still a real bet")
+		_expect(Arc.take_scene(flags, 86, 60, func(_id): return true).is_empty(), "a month clean after betting")
+	var table = BJT.new()
+	add_child(table)
+	table.wallet.set_limit(10000)
+	table.open()
+	table._shoe = [9, 9, 12, 11] + table._shoe
+	table._set_stake_and_deal(10000)
+	table._double_down()
+	_expect(table.wallet.pending and GameState.money == 4990000, "double charged before consent")
+	table.get_node("CasinoSheet").controls[0].pressed.emit()
+	_expect(not table.wallet.pending and table._can_double_down(table._split_hand()), "declining the limit prompt locked the next decision")
+	table._stand()
+	_expect(GameState.money == 5000000 and GameState.addiction_tendency == 0, "push or held double changed balance")
+	table.queue_free()
+	await get_tree().process_frame
+	# Under the isolated bootstrap exercise the real on-disk ledger across two
+	# opens. A developer running the component scene manually keeps their file.
+	if not OS.get_user_data_dir().get_file().begins_with("GangnamDream_StoryNameplateQA_"):
+		return
+	var flags := _high_flags()
+	flags[BJT.STRATEGY_LEARNED_FLAG] = true
+	_fresh(true, flags, 110, 30000000)
+	var snapshot: Dictionary = GameState.serialize().duplicate(true)
+	var meta := MetaProgression.data.duplicate(true)
+	var wallet := Wallet.new()
+	wallet.begin(true)
+	wallet.book.reset()
+	wallet.chips = wallet.book.current.balance
+	_expect(wallet.money == 10000000 and not wallet.book.reached_goal(), "practice starting bank")
+	for script in [BJT, BACT]:
+		var trial = script.new()
+		trial.wallet = wallet
+		trial._apply_casino_ladder()
+		_expect(not trial._vip and trial._session_stakes.max() == 500000, "practice opened VIP")
+		if script == BJT:
+			_expect(not trial._strategy_aid_on() and not trial._lesson_due(), "practice inherited Old Kwak's hints")
+		trial.free()
+	_expect(wallet.amount(-12500, true) == "-12,500 P" and wallet.amount(9500, true) == "+9,500 P", "practice money units")
+	_expect(not wallet.authorize(null, 1000000, Callable()), "first bet exceeded the practice limit")
+	var attempts: int = wallet.book.life.attempts
+	wallet.book.reset()
+	_expect(wallet.book.life.attempts == attempts, "an empty reset counted as an attempt")
+	var baccarat := BACT.new()
+	baccarat.wallet = wallet
+	add_child(baccarat)
+	baccarat.open()
+	baccarat._set_stake(500000)
+	baccarat._add_bet("P")
+	baccarat._set_stake(10000)
+	baccarat._add_bet("BP")
+	_expect(baccarat._total_bet() == 500000 and wallet.money == 10000000, "stacked bets exceeded the round limit")
+	baccarat.queue_free()
+	await get_tree().process_frame
+	var count: int = wallet.book.life.rounds
+	wallet.add_money(-10000)
+	wallet.add_money(20000)
+	wallet.settle("baccarat", 10000, 9500)
+	wallet.add_money(-500)
+	wallet.record_minigame_play("baccarat")
+	wallet.add_log("practice", "money")
+	var reopened := Wallet.new()
+	reopened.begin(true)
+	_expect(reopened.money == 10009500 and reopened.book.current.peak == 10009500, "trial fee or balance on reload")
+	for net in [89990500, -1000000]:
+		reopened.add_money(net)
+		reopened.settle("roulette", 1000000, net)
+	var goal := Wallet.Book.new()
+	_expect(goal.reached_goal() and goal.current.balance == 99000000, "goal lost after a later loss")
+	goal.reset()
+	var reset := Wallet.Book.new()
+	_expect(not reset.reached_goal() and reset.current.balance == 10000000 and reset.current.rounds == 0 and reset.current.games.is_empty(), "trial reset")
+	_expect(reset.life.peak >= 100000000 and reset.life.rounds == count + 3, "lost lifetime record")
+	_expect(reset.life.attempts == attempts + 1, "reopening or restarting counted a second attempt")
+	_expect(snapshot == GameState.serialize() and meta == MetaProgression.data, "trial touched story or meta")
+	print("CASINO_LIMIT_CHECK_OK cash=1 recovery=3 consent=1 reset=1")

@@ -1,4 +1,5 @@
 extends Control
+var wallet := preload("res://systems/CasinoWallet.gd").new()
 const FloorLights := preload("res://scenes/JeongseonCasino.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## BlackjackTable — 정선 카지노 블랙잭 테이블.
@@ -108,7 +109,8 @@ func open() -> void:
 	_pad_action_idx = 0
 	_apply_casino_ladder()
 	visible = true
-	TutorialOverlay.maybe_show("blackjack", self)
+	if not wallet.practice:
+		TutorialOverlay.maybe_show("blackjack", self)
 	if _lesson_due():
 		_show_lesson()
 	else:
@@ -116,10 +118,12 @@ func open() -> void:
 	AudioManager.play("card_shuffle")
 
 func _on_exit() -> void:
+	if wallet.pending:
+		return
 	if _phase in [Phase.PLAYER_TURN, Phase.DEALER_TURN]:
 		return
 	if _rounds > 0:
-		MetaProgression.record_minigame_play("blackjack")
+		wallet.record_minigame_play("blackjack")
 	visible = false
 	closed.emit()
 
@@ -206,10 +210,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _pad_cycle_stake(direction: int) -> bool:
 	var affordable: Array[int] = []
 	for s in _session_stakes:
-		if GameState.money >= float(s):
+		if wallet.money >= float(s):
 			affordable.append(int(s))
 	if affordable.is_empty():
-		_flash(_tr("현금 부족", "Insufficient cash"), "#e85d5d")
+		_flash(wallet.Sheet.line("short") if wallet.practice else _tr("현금 부족", "Insufficient cash"), "#e85d5d")
 		return true
 	var idx := affordable.find(_stake)
 	if idx < 0:
@@ -219,7 +223,7 @@ func _pad_cycle_stake(direction: int) -> bool:
 		return true
 	_stake = int(affordable[next_idx])
 	AudioManager.play("casino_coin")
-	_flash(_tr("베팅 금액: %s", "Stake: %s") % GameState.format_money(float(_stake)), "#d8dbe8")
+	_flash(_tr("베팅 금액: %s", "Stake: %s") % wallet.label(float(_stake)), "#d8dbe8")
 	_render()
 	return true
 
@@ -274,15 +278,17 @@ func _should_show_pad_cursor() -> bool:
 func _deal() -> void:
 	if _phase != Phase.BETTING:
 		return
-	if GameState.money < float(_stake):
-		_flash(_tr("현금 부족", "Insufficient cash"), "#e85d5d"); return
+	if wallet.money < float(_stake):
+		_flash(wallet.Sheet.line("short") if wallet.practice else _tr("현금 부족", "Insufficient cash"), "#e85d5d"); return
+	if not wallet.authorize(self, _stake, _deal):
+		return
 	if BJ.shoe_remaining_ratio(_shoe) < SHOE_CUT:
 		_shoe = BJ.new_shoe(_rng)
 		AudioManager.play("card_shuffle")
 		_flash(_tr("🔀 슈 리셔플", "🔀 Shoe reshuffled"), "#c9a227")
 
 	_phase = Phase.PLAYER_TURN
-	GameState.add_money(-float(_stake))
+	wallet.add_money(-float(_stake))
 	AudioManager.play_varied("chip_place")
 	_spawn_bet_chip(_stake, Vector2(0.50, 0.66))
 	_player = [_shoe.pop_front()]
@@ -346,7 +352,9 @@ func _stand() -> void:
 func _double_down() -> void:
 	var hand := _split_hand()
 	if _phase != Phase.PLAYER_TURN or not _can_double_down(hand): return
-	GameState.add_money(-float(_stake))
+	if not wallet.authorize(self, _stake, _double_down):
+		return
+	wallet.add_money(-float(_stake))
 	AudioManager.play_varied("chip_place")
 	_spawn_bet_chip(_stake, Vector2(0.50, 0.66))
 	_show_table_banner("DOUBLE DOWN", Color("#f0b429"), 0.55)
@@ -363,7 +371,9 @@ func _double_down() -> void:
 
 func _do_split() -> void:
 	if _phase != Phase.PLAYER_TURN or not _can_split(): return
-	GameState.add_money(-float(_stake))
+	if not wallet.authorize(self, _stake, _do_split):
+		return
+	wallet.add_money(-float(_stake))
 	AudioManager.play_varied("chip_place")
 	AudioManager.play_haptic(&"commit_wager")
 	_spawn_bet_chip(_stake, Vector2(0.58, 0.66))
@@ -403,10 +413,10 @@ func _sync_pad_action_idx(actions: Array) -> void:
 		_pad_action_idx = clampi(_pad_action_idx, 0, actions.size() - 1)
 
 func _can_double_down(hand: Array) -> bool:
-	return hand.size() == 2 and GameState.money >= float(_stake) and not _dbl_down
+	return hand.size() == 2 and wallet.money >= float(_stake) and not _dbl_down
 
 func _can_split() -> bool:
-	if not (_split.is_empty() and not _split_active and _player.size() == 2 and GameState.money >= float(_stake)):
+	if not (_split.is_empty() and not _split_active and _player.size() == 2 and wallet.money >= float(_stake)):
 		return false
 	var v0: int = int(_player[0]) % 13
 	var v1: int = int(_player[1]) % 13
@@ -462,7 +472,7 @@ func _resolve_hand() -> void:
 		var label: String = ""
 
 		if pv > 21:
-			label = _tr("버스트 -%s", "Bust -%s") % GameState.format_money(float(actual_stake))
+			label = _tr("버스트 -%s", "Bust -%s") % wallet.label(float(actual_stake))
 			_losses += 1
 			got_bust = true
 		elif pj and dealer_bj:
@@ -471,33 +481,33 @@ func _resolve_hand() -> void:
 			_pushes += 1
 		elif pj:
 			gain = float(actual_stake) * (1.0 + BJ_PAYOUT)
-			label = "BLACKJACK  +%s" % Readout.won(gain - float(actual_stake))
+			label = "BLACKJACK  +%s" % wallet.amount(gain - float(actual_stake))
 			_wins += 1
 			got_blackjack = true
 		elif dealer_bj:
-			label = _tr("딜러 블랙잭 -%s", "Dealer Blackjack -%s") % GameState.format_money(float(actual_stake))
+			label = _tr("딜러 블랙잭 -%s", "Dealer Blackjack -%s") % wallet.label(float(actual_stake))
 			_losses += 1
 		elif dv > 21:
 			gain = float(actual_stake) * 2.0
-			label = _tr("딜러 버스트 +%s", "Dealer Bust +%s") % GameState.format_money(float(actual_stake))
+			label = _tr("딜러 버스트 +%s", "Dealer Bust +%s") % wallet.label(float(actual_stake))
 			_wins += 1
 		elif pv > dv:
 			gain = float(actual_stake) * 2.0
-			label = "+%s" % GameState.format_money(float(actual_stake))
+			label = "+%s" % wallet.label(float(actual_stake))
 			_wins += 1
 		elif pv == dv:
 			gain = float(actual_stake)
 			label = _tr("타이 — 베팅 환불", "Push — bet returned")
 			_pushes += 1
 		else:
-			label = "-%s" % GameState.format_money(float(actual_stake))
+			label = "-%s" % wallet.label(float(actual_stake))
 			_losses += 1
 
 		total_gain += gain
 		hand_results.append({"label": label, "win": gain > 0})
 
 	if total_gain > 0:
-		GameState.add_money(total_gain)
+		wallet.add_money(total_gain)
 	var net_round := total_gain - float(_stake + _split_stake + (_stake if _dbl_down else 0))
 	_net += net_round
 	FloorLights.floor_cue(self, 1.0 if net_round > 0 else 0.25)
@@ -510,37 +520,33 @@ func _resolve_hand() -> void:
 
 	if got_blackjack:
 		AudioManager.play_casino_result(net_round, float(_stake), true)
-		GameState.modify_hidden_stat("gambling_tendency", 2)
 	elif net_round > 0:
 		AudioManager.play_casino_result(net_round, float(_stake))
-		GameState.modify_hidden_stat("gambling_tendency", 2)
 	elif got_bust or net_round < 0:
 		AudioManager.play_casino_result(net_round, float(_stake))
-		GameState.modify_hidden_stat("addiction_tendency", 2)
 	else:
 		AudioManager.play_casino_result(0.0, float(_stake))
-		GameState.modify_hidden_stat("addiction_tendency", 2)
 
-	GameState.add_log(_tr("블랙잭 %s", "Blackjack %s") % desc, "money")
-	GameState.stats_changed.emit()
+	wallet.add_log(_tr("블랙잭 %s", "Blackjack %s") % desc, "money")
+	wallet.settle("blackjack", _stake + _split_stake + (_stake if _dbl_down else 0), net_round)
 	_render()
 	if got_blackjack:
 		_show_table_banner_bj("BLACKJACK", Color("#f0b429"))
 		_screen_flash(Color("#f0b429"), 0.22, 0.44)
 		_pulse_node(_content_root, 1.04, 0.32)
 	elif got_bust:
-		_show_table_banner(_tr("버스트  %s", "BUST  %s") % Readout.won(net_round), Color("#e85d5d"), 0.72)
+		_show_table_banner(_tr("버스트  %s", "BUST  %s") % wallet.amount(net_round), Color("#e85d5d"), 0.72)
 		_screen_flash(Color("#e85d5d"), 0.22, 0.40)
 		_shake_node(_content_root, 6.0, 5)
 	elif net_round > 0:
-		_show_table_banner("WIN  +%s" % Readout.won(net_round), Color("#5de89c"), 0.72)
+		_show_table_banner("WIN  +%s" % wallet.amount(net_round), Color("#5de89c"), 0.72)
 		_screen_flash(Color("#5de89c"), 0.18, 0.36)
 		_pulse_node(_content_root, 1.025, 0.26)
 	elif net_round == 0.0:
 		_show_table_banner(_tr("타이 — 베팅 환불", "PUSH — bet returned"), Color("#9a9aaa"), 0.64)
 		_screen_flash(Color("#9a9aaa"), 0.10, 0.22)
 	else:
-		_show_table_banner("LOSE  %s" % Readout.won(net_round), Color("#e85d5d"), 0.72)
+		_show_table_banner("LOSE  %s" % wallet.amount(net_round), Color("#e85d5d"), 0.72)
 		_screen_flash(Color("#e85d5d"), 0.18, 0.34)
 		_shake_node(_content_root, 6.0, 5)
 
@@ -559,7 +565,7 @@ func _refresh_hud() -> void:
 	var wr: String = ""
 	if total_h > 0:
 		wr = _tr("  승률 %d%% (%dW/%dL/%dP)", "  Win Rate %d%% (%dW/%dL/%dP)") % [roundi(float(_wins)/float(total_h)*100), _wins, _losses, _pushes]
-	Readout.table(_hud_lbl, _net, [["", _tr("블랙잭", "Blackjack") + wr, Readout.COOL]])
+	Readout.table(_hud_lbl, _net, [["", _tr("블랙잭", "Blackjack") + wr, Readout.COOL]], wallet)
 
 func _render_betting() -> void:
 	var vb := _make_vbox(12)
@@ -612,8 +618,8 @@ func _render_betting() -> void:
 	stake_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_child(stake_row)
 	for s in _session_stakes:
-		var can: bool = GameState.money >= float(s)
-		var sb := _make_btn(GameState.format_money_compact(s), func(): _set_stake_and_deal(s),
+		var can: bool = wallet.money >= float(s)
+		var sb := _make_btn(wallet.compact(s), func(): _set_stake_and_deal(s),
 			"#1a2a1a" if s == _stake else "#0e141a",
 			"#5de89c" if s == _stake else "#2a3a4a")
 		if CHIP_TEX_BY_STAKE.has(s):
@@ -628,10 +634,10 @@ func _render_betting() -> void:
 
 	vb.add_child(_sep())
 
-	var deal_btn := _make_btn(_tr("딜 시작  |  베팅 %s", "Deal  |  Bet %s") % GameState.format_money(float(_stake)),
+	var deal_btn := _make_btn(_tr("딜 시작  |  베팅 %s", "Deal  |  Bet %s") % wallet.label(float(_stake)),
 		func(): _set_stake_and_deal(_stake), "#1a3a1a", "#3de87a")
 	deal_btn.custom_minimum_size = Vector2(0, 48)
-	deal_btn.disabled = GameState.money < float(_stake)
+	deal_btn.disabled = wallet.money < float(_stake)
 	if _should_show_pad_cursor():
 		_mark_pad_button(deal_btn)
 	_f(deal_btn, true); vb.add_child(deal_btn)
@@ -784,7 +790,7 @@ func _draw_blackjack_betting_mat(ctrl: Control) -> void:
 	ctrl.draw_string(font, bet_box.position + Vector2(0, 18), "BETTING SPOT",
 		HORIZONTAL_ALIGNMENT_CENTER, bet_box.size.x, 15, Readout.MUTED)
 	_draw_bj_chip_stack(ctrl, bet_box.position + Vector2(62, 45), _bj_chip_color(_stake), _stake, 30.0)
-	ctrl.draw_string(bold, bet_box.position + Vector2(94, 55), Readout.won(_stake),
+	ctrl.draw_string(bold, bet_box.position + Vector2(94, 55), wallet.amount(_stake),
 		HORIZONTAL_ALIGNMENT_LEFT, bet_box.size.x - 104.0, 22, Readout.Brand.GOLD)
 	_draw_shoe_box(ctrl, Rect2(Vector2(sz.x - 152, 35), Vector2(92, 76)), font)
 	var discard_box := Rect2(Vector2(54.0, 44.0), Vector2(170.0, 72.0))
@@ -846,7 +852,7 @@ func _draw_blackjack_table(ctrl: Control, show_dealer_all: bool) -> void:
 		HORIZONTAL_ALIGNMENT_CENTER, 192, 15, Readout.Brand.PAPER)
 	var chip_center := player_rect.position + Vector2(120, 56)
 	_draw_bj_chip_stack(ctrl, chip_center, _bj_chip_color(_stake), _stake, 28.0)
-	ctrl.draw_string(font, chip_center + Vector2(-108, 54), GameState.format_money(float(_stake + _split_stake + (_stake if _dbl_down else 0))),
+	ctrl.draw_string(font, chip_center + Vector2(-108, 54), wallet.label(float(_stake + _split_stake + (_stake if _dbl_down else 0))),
 		HORIZONTAL_ALIGNMENT_CENTER, 216, 17, Readout.Brand.GOLD)
 	_draw_shoe_box(ctrl, Rect2(Vector2(sz.x - 150, 52), Vector2(80, 64)), font)
 
@@ -1428,25 +1434,25 @@ func _floating_chip(stake: int, chip_size: float) -> Control:
 
 # ── ORDER-840 G3: stakes ladder and Old Kwak's sheet ─────────────
 func _apply_casino_ladder() -> void:
-	_session_stakes = STAKE_OPTIONS.duplicate()
+	_session_stakes = wallet.stakes(STAKE_OPTIONS).duplicate()
 	_vip = false
 	_lesson_open = false
 	_lesson_after = ""
-	if FULL_STORY_FLOW.is_full_run():
-		var ladder := STAKE_LADDER.casino_stakes(GameState.flags, int(GameState.turn), float(GameState.money))
+	if not wallet.practice and FULL_STORY_FLOW.is_full_run():
+		var ladder := STAKE_LADDER.casino_stakes(GameState.flags, int(GameState.turn), float(wallet.money))
 		if not ladder.is_empty():
 			_session_stakes = ladder
-		_vip = STAKE_LADDER.casino_vip(GameState.flags, int(GameState.turn), float(GameState.money))
-		STAKE_LADDER.note_open("jeongseon_casino", GameState.flags, int(GameState.turn), float(GameState.money))
+		_vip = STAKE_LADDER.casino_vip(GameState.flags, int(GameState.turn), float(wallet.money))
+		STAKE_LADDER.note_open("jeongseon_casino", GameState.flags, int(GameState.turn), float(wallet.money))
 	if not _session_stakes.has(_stake):
 		_stake = int(_session_stakes[0])
 
 ## Outside a full run the hint is always on, as before.
 func _strategy_aid_on() -> bool:
-	return not FULL_STORY_FLOW.is_full_run() or bool(GameState.flags.get(STRATEGY_LEARNED_FLAG, false))
+	return not wallet.practice and (not FULL_STORY_FLOW.is_full_run() or bool(GameState.flags.get(STRATEGY_LEARNED_FLAG, false)))
 
 func _lesson_due() -> bool:
-	if not FULL_STORY_FLOW.is_full_run():
+	if wallet.practice or not FULL_STORY_FLOW.is_full_run():
 		return false
 	if bool(GameState.flags.get(STRATEGY_LEARNED_FLAG, false)) or bool(GameState.flags.get(STRATEGY_DECLINED_FLAG, false)):
 		return false

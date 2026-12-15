@@ -103,6 +103,7 @@ static func close_free_visit(flags: Dictionary, week: int, venue: String, number
 		row["after_decline"] = int(after_decline)
 	row.closed = number
 	if rounds > 0:
+		preload("res://systems/CasinoRisk.gd").played(flags, week)
 		row.played = int(row.played) + 1
 		row.rounds = int(row.rounds) + rounds
 		row.net = int(row.net) + net

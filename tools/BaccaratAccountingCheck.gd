@@ -292,7 +292,7 @@ func _check_surfaces(fixture: Dictionary, layout: Dictionary, gambling_before: i
 		"banker_val": layout["totals"][1], "result": layout["result"], "player_natural": layout["naturals"][0],
 		"banker_natural": layout["naturals"][1], "p_pair": layout["pairs"][0], "b_pair": layout["pairs"][1]}
 	var expected: Dictionary = {"hud": hud, "round_log": {"message": round_log, "type": "money"}, "fee_label": fee_label,
-		"banner": banner, "hidden_stat_delta": [2,0] if round_net > 0 else [0,2], "result": expected_result}
+		"banner": banner, "hidden_stat_delta": [0,0], "result": expected_result}
 	var hud_label: HBoxContainer = _table.get("_hud_lbl")
 	var values := []
 	for label in hud_label.find_children("*", "Label", true, false):

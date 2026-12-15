@@ -22,6 +22,8 @@ const TABLES := {
 	"dai_sai_table": preload("res://scenes/DaiSaiTable.gd"),
 }
 
+const Sheet := preload("res://scenes/ui/CasinoSheet.gd")
+const Risk := preload("res://systems/CasinoRisk.gd")
 const PHONE := preload("res://scenes/ui/DecisionPhone.gd")
 var shift_source := ""
 var departure: PanelContainer
@@ -59,6 +61,23 @@ var offer_first_broker := false
 var market_only := false
 var direct_entry := false
 
+# A refusal belongs to that invitation. Do not replay it or claim Sangchul
+# introduced the player to his club. Older saves may only have the seen flag.
+static func solo_trip() -> bool:
+	var flags: Dictionary = GameState.flags
+	if not preload("res://systems/BuildFlavor.gd").venue_available_in_build("jeongseon_casino") \
+			or not flags.get("arc_sangchul_casino_seen", false) or flags.get("casino_club_introduced", false) \
+			or flags.get("jeongseon_first_visit", false) or flags.get("casino_arrived", false) \
+			or flags.get("month_end_venues", {}).get("jeongseon_casino", false) \
+			or flags.has("jeongseon_session_win") or flags.has("jeongseon_session_loss"):
+		return false
+	var decision := FILM.choice_receipt("arc_sangchul_casino_decision")
+	if int(decision.get("choice_index", 1)) != 1:
+		return false
+	var week := int(flags.get("declined_casino_week", decision.get("turn", 93)))
+	return GameState.turn >= week + 4
+
+
 static func venue_available(key: String) -> bool:
 	if key == "back":
 		return true
@@ -79,7 +98,7 @@ static func venue_available(key: String) -> bool:
 			var regulars: Dictionary = flags.get(preload("res://systems/HoldemRegulars.gd").STATE_FLAG, {})
 			return flags.get("holdem_visited", false) or not regulars.get("visits", {}).is_empty() or SETTLEMENT.sessions(flags, ["holdem"]) > 0
 		"casino":
-			return flags.get("jeongseon_first_visit", false) or flags.has("jeongseon_session_win") or flags.has("jeongseon_session_loss") or not preload("res://systems/YearOneFilm.gd").choice_receipt("arc_sangchul_casino_arrival").is_empty() or SETTLEMENT.sessions(flags, ["jeongseon_casino"]) > 0
+			return flags.get("casino_arrived", false) or flags.get("jeongseon_first_visit", false) or solo_trip() or flags.has("jeongseon_session_win") or flags.has("jeongseon_session_loss") or not preload("res://systems/YearOneFilm.gd").choice_receipt("arc_sangchul_casino_arrival").is_empty() or SETTLEMENT.sessions(flags, ["jeongseon_casino"]) > 0
 	return false
 
 static func has_available_venue() -> bool:
@@ -102,7 +121,7 @@ static func _venue_label(key: String) -> String:
 		"trading": return FILM.line("broker")
 		"race": return LocaleManager.ui("경마장", "Racetrack")
 		"holdem": return LocaleManager.ui("홀덤", "Hold’em")
-		"casino": return LocaleManager.ui("정선 카지노", "Jeongseon Casino")
+		"casino": return Sheet.line("trip") if solo_trip() else LocaleManager.ui("정선 카지노", "Jeongseon Casino")
 	return FILM.line(key)
 
 
@@ -317,6 +336,29 @@ func _outing_action(step: String) -> void:
 func _visit(key: String) -> void:
 	if is_instance_valid(session) or not menu.visible or not GAMES.has(key) or not _can_visit(key):
 		return
+	if key == "casino" and solo_trip():
+		_confirm_visit(key, "bus", "solo")
+		return
+	if key in ["race", "holdem"] and Risk.recovering(GameState.flags):
+		_confirm_visit(key, "pause", "recover")
+		return
+	_depart(key)
+
+
+func _confirm_visit(key: String, title: String, message: String) -> void:
+	menu.hide()
+	var sheet := Sheet.new()
+	sheet.show_on(self, title, func():
+		if direct_entry:
+			_leave()
+		else:
+			menu.show()
+			buttons[key].grab_focus())
+	sheet.note(message)
+	sheet.actions("enter", _depart.bind(key))
+
+
+func _depart(key: String) -> void:
 	if key == "casino" and not shift_source.is_empty() and int(GameState.flags.get("casino_shift_travel_week", -1)) != GameState.turn:
 		_offer_departure()
 		return

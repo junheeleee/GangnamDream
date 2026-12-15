@@ -47,6 +47,8 @@ var _load_prev_button: Button = null
 var _load_next_button: Button = null
 var _archive_tab: int = 0
 var _archive_page: int = 0
+const CasinoWallet := preload("res://systems/CasinoWallet.gd")
+var _practice_open := false
 var _title_command_buttons: Array[Button] = []
 var _new_run_core_loop_v2_test := false
 var _playtest_release_entry_ready_reported := false
@@ -404,6 +406,8 @@ func _center_title_above_menu(slot: Control) -> void:
 
 
 func _input(event):
+	if _practice_open:
+		return
 	if SceneTransition.blocks_transition_event(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -671,6 +675,11 @@ func _build_ui():
 	guide_btn.pressed.connect(func(): _guide = TutorialOverlay.force_show("story_guide", self))
 	tools_row.add_child(guide_btn)
 
+	if not year_demo and not playtest_build and CasinoWallet.Book.unlocked():
+		var practice := _title_command_button(CasinoWallet.Sheet.line("practice"))
+		practice.name = "CasinoPractice"
+		practice.pressed.connect(_practice.bind(practice))
+		menu.add_child(practice)
 	var quit_btn := _title_command_button(_tr("게임 종료", "Quit"), true)
 	quit_btn.pressed.connect(func(): get_tree().quit())
 	menu.add_child(quit_btn)
@@ -691,6 +700,39 @@ func _build_ui():
 		continue_btn.call_deferred("grab_focus")
 	else:
 		new_btn.call_deferred("grab_focus")
+
+func _practice(source: Button) -> void:
+	if _practice_open or not BuildFlavorScript.venue_available_in_build("jeongseon_casino") or not CasinoWallet.Book.unlocked():
+		return
+	_practice_open = true
+	# Reading rules in practice must not suppress the first story tutorial.
+	var story_tutorials := TutorialOverlay._seen.duplicate()
+	source.release_focus()
+	var title_column := _title_commands.get_parent() as Control
+	title_column.hide()
+	var area := Control.new()
+	area.name = "PracticeRoom"
+	add_child(area)
+	area.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	CasinoWallet.Sheet.mark_practice(area)
+	var hub := preload("res://scenes/JeongseonCasino.gd").new()
+	var tables := preload("res://scenes/ui/FreeActivities.gd").TABLES
+	for property in tables:
+		var table: Control = tables[property].new()
+		area.add_child(table)
+		hub.set(property, table)
+	area.add_child(hub)
+	hub.practice_closed.connect(func():
+		area.hide()
+		area.queue_free()
+		_practice_open = false
+		TutorialOverlay._seen = story_tutorials
+		title_column.show()
+		BGMPlayer.enter_ambient_bed(0)
+		BGMPlayer.set_ambience("rain")
+		source.call_deferred("grab_focus"), CONNECT_ONE_SHOT)
+	hub.open(true)
+
 
 func _notice_legend() -> String:
 	if ControllerHints.is_pad_active():
@@ -844,6 +886,8 @@ func _latest_save_slot(imports_only := false) -> int:
 			or not bool(info.get("compatible", false))
 		):
 			continue
+		if info.get("casino_visited", false) and not BuildFlavorScript.is_year_one_demo() and not CasinoWallet.Book.unlocked():
+			CasinoWallet.Book.unlock()
 		var stamp := str(info.get("saved_at", ""))
 		var imported: bool = info.get("from_year_one_demo", false)
 		if imports_only and not imported:

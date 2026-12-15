@@ -218,7 +218,9 @@ func get_save_info(slot: int) -> Dictionary:
 	var recovered_from_backup := bool(selection.get(
 		"recovered_from_backup", false))
 	var recovery_reason := str(selection.get("recovery_reason", ""))
+	var flags: Dictionary = state.get("flags", {})
 	var info := {
+		"casino_visited": flags.get("casino_arrived", false) or flags.get("jeongseon_first_visit", false) or flags.get("month_end_venues", {}).get("jeongseon_casino", false) or flags.has("jeongseon_session_win") or flags.has("jeongseon_session_loss"),
 		"from_year_one_demo": parsed.has("year_one_demo_source_slot"),
 		"demo_import_finished": parsed.has("year_one_demo_source_slot") and _year_one_checkpoint(state) == "finished",
 		"year_one_finished": BUILD_FLAVOR.is_year_one_demo() and turn == BUILD_FLAVOR.YEAR_ONE_WEEKS + 1 and _year_one_checkpoint(state) == "finished",

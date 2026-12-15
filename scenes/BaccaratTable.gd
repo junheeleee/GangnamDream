@@ -1,4 +1,5 @@
 extends Control
+var wallet := preload("res://systems/CasinoWallet.gd").new()
 const FloorLights := preload("res://scenes/JeongseonCasino.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## BaccaratTable — 정선 카지노 바카라 테이블.
@@ -121,22 +122,25 @@ func open() -> void:
 	_phase = Phase.BETTING
 	_apply_casino_ladder()
 	visible = true
-	TutorialOverlay.maybe_show("baccarat", self)
+	if not wallet.practice:
+		TutorialOverlay.maybe_show("baccarat", self)
 	set_process(false)
 	_render()
 	AudioManager.play("card_shuffle")
 
 func _on_exit() -> void:
+	if wallet.pending:
+		return
 	if _phase == Phase.DEALING:
 		return
 	# 현금 변경 신호 전에 미납을 소진해 재호출에서도 한 번만 정산한다.
 	var commission_due := _commission
 	_commission = 0.0
 	if commission_due > 0.0:
-		GameState.add_money(-commission_due)
-		GameState.add_log(_tr("바카라 커미션 정산 -%s", "Baccarat commission paid -%s") % Readout.won(commission_due), "money")
+		wallet.add_money(-commission_due)
+		wallet.add_log(_tr("바카라 커미션 정산 -%s", "Baccarat commission paid -%s") % wallet.amount(commission_due), "money")
 	if _rounds > 0:
-		MetaProgression.record_minigame_play("baccarat")
+		wallet.record_minigame_play("baccarat")
 	set_process(false)
 	visible = false
 	closed.emit()
@@ -353,8 +357,11 @@ func _add_bet(type: String) -> void:
 	if _phase != Phase.BETTING:
 		return
 	var add: int = _active_stake
-	if GameState.money - _commission < float(add + _total_bet()):
-		_flash(_tr("현금 부족", "Insufficient cash"), "#e85d5d"); return
+	if wallet.practice and _total_bet() + add > wallet.Book.OPENING_LIMIT:
+		_flash(wallet.Sheet.line("practice_cap"), "#e85d5d")
+		return
+	if wallet.money - _commission < float(add + _total_bet()):
+		_flash(wallet.Sheet.line("short") if wallet.practice else _tr("현금 부족", "Insufficient cash"), "#e85d5d"); return
 	match type:
 		"P":  _bet_p  += add
 		"B":  _bet_b  += add
@@ -382,9 +389,11 @@ func _deal() -> void:
 		return
 	if _total_bet() == 0:
 		_flash(_tr("베팅을 먼저 해주세요", "Place a bet first"), "#e8c45d"); return
-	if GameState.money - _commission < float(_total_bet()):
-		_flash(_tr("현금 부족", "Insufficient cash"), "#e85d5d"); return
+	if wallet.money - _commission < float(_total_bet()):
+		_flash(wallet.Sheet.line("short") if wallet.practice else _tr("현금 부족", "Insufficient cash"), "#e85d5d"); return
 
+	if not wallet.authorize(self, _total_bet(), _deal, roundi(_commission)):
+		return
 	# 슈 리셔플 체크
 	if BAC.shoe_remaining_ratio(_shoe) < SHOE_CUT:
 		_shoe = BAC.new_shoe(_rng)
@@ -392,7 +401,7 @@ func _deal() -> void:
 		_flash(_tr("🔀 슈 리셔플", "🔀 Shoe reshuffled"), "#d4a020")
 
 	_phase = Phase.DEALING
-	GameState.add_money(-float(_total_bet()))
+	wallet.add_money(-float(_total_bet()))
 	_result = BAC.play(_shoe)
 	if _result.is_empty():
 		_shoe = BAC.new_shoe(_rng)
@@ -464,7 +473,7 @@ func _finish_result() -> void:
 		gain += float(_bet_bp) * (PAYOUT_PAIR + 1.0)
 
 	if gain > 0:
-		GameState.add_money(gain)
+		wallet.add_money(gain)
 	# 표시·기록할 순손익에는 이번 수수료를 이미 반영한다.
 	var net_round := gain - float(_total_bet()) - round_commission
 	_last_hand_net = net_round
@@ -476,11 +485,9 @@ func _finish_result() -> void:
 	var is_win := net_round > 0
 	var has_pair_win: bool = (bool(_result.get("p_pair", false)) and _bet_pp > 0) or (bool(_result.get("b_pair", false)) and _bet_bp > 0)
 	if is_win:
-		GameState.modify_hidden_stat("gambling_tendency", 2)
 		AudioManager.play("chip_collect")
 		AudioManager.play_casino_result(net_round, float(_total_bet()), res == "tie" or has_pair_win)
 	else:
-		GameState.modify_hidden_stat("addiction_tendency", 2)
 		AudioManager.play_casino_result(net_round, float(_total_bet()))
 
 	# 내추럴 배너
@@ -497,20 +504,20 @@ func _finish_result() -> void:
 		_road.pop_front()
 	_start_road_fade()
 
-	GameState.add_log(_tr("바카라 %s%s %s", "Baccarat %s%s %s") % [
+	wallet.add_log(_tr("바카라 %s%s %s", "Baccarat %s%s %s") % [
 		res, _tr(" 내추럴", " natural") if (res == "player" and bool(_result.get("player_natural", false))) or
 			(res == "banker" and bool(_result.get("banker_natural", false))) else "",
-		Readout.won(net_round, true)], "money")
+		wallet.amount(net_round, true)], "money")
 
-	GameState.stats_changed.emit()
+	wallet.settle("baccarat", _total_bet(), net_round)
 	_render()
 	var res_ko := {"player": "PLAYER WINS", "banker": "BANKER WINS", "tie": "TIE"}
 	var res_col := {"player": Color("#d4a020"), "banker": Color("#e85d5d"), "tie": Color("#f0b429")}
 	var banner_text: String = str(res_ko.get(res, res))
 	if net_round > 0.0:
-		banner_text += "  +%s" % Readout.won(net_round)
+		banner_text += "  +%s" % wallet.amount(net_round)
 	elif net_round < 0.0:
-		banner_text += "  %s" % Readout.won(net_round)
+		banner_text += "  %s" % wallet.amount(net_round)
 	_show_table_banner(banner_text, res_col.get(res, Color("#e8eaf0")), 0.78)
 	_screen_flash(res_col.get(res, Color("#e8eaf0")), 0.18, 0.36)
 	if net_round < 0.0:
@@ -534,8 +541,8 @@ func _refresh_hud() -> void:
 		["", "W%d  B%d  T%d" % [_p_wins, _b_wins, _ties], Readout.COOL],
 		[Readout.word("shoe"), "%d%%" % shoe_pct, Readout.COOL]]
 	if _commission > 0:
-		stats.append([Readout.word("fee"), Readout.won(_commission), Readout.LOSS])
-	Readout.table(_hud_lbl, _net, stats)
+		stats.append([Readout.word("fee"), wallet.amount(_commission), Readout.LOSS])
+	Readout.table(_hud_lbl, _net, stats, wallet)
 
 func _render_betting() -> void:
 	var vb := _make_vbox(6)
@@ -592,7 +599,7 @@ func _render_betting() -> void:
 	stake_row.add_theme_constant_override("separation", 6)
 	vb.add_child(stake_row)
 	for s in _session_stakes:
-		var sb := _make_btn(GameState.format_money_compact(s),
+		var sb := _make_btn(wallet.compact(s),
 			func(): _set_stake(s),
 			"#1a2a1a" if s == _active_stake else "#0e141a",
 			"#5de89c" if s == _active_stake else "#2a3a4a")
@@ -666,8 +673,8 @@ func _render_result_screen() -> void:
 	res_lbl.text = "[center][color=%s]%s%s[/color][/center]" % [res_col.get(res, "#e8eaf0"), res_ko.get(res, res), nat_str]
 	vb.add_child(res_lbl)
 	var slip := Readout.strip(vb)
-	Readout.metrics(slip, [[Readout.word("stake"), Readout.won(_total_bet()), Readout.Brand.PAPER, 20],
-		[Readout.word("result"), Readout.won(_last_hand_net, true), Readout.sign_color(_last_hand_net), 24]])
+	Readout.metrics(slip, [[Readout.word("stake"), wallet.amount(_total_bet()), Readout.Brand.PAPER, 20],
+		[Readout.word("result"), wallet.amount(_last_hand_net, true), Readout.sign_color(_last_hand_net), 24]])
 
 	# 페어 결과
 	var pair_parts: Array = []
@@ -684,7 +691,7 @@ func _render_result_screen() -> void:
 	# 커미션 안내
 	if _commission > 0.0:
 		var comm_lbl := Label.new()
-		comm_lbl.text = _tr("누적 커미션: %s (나갈 때 정산)", "Accumulated commission: %s (paid on exit)") % Readout.won(_commission)
+		comm_lbl.text = _tr("누적 커미션: %s (나갈 때 정산)", "Accumulated commission: %s (paid on exit)") % wallet.amount(_commission)
 		comm_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		comm_lbl.add_theme_font_size_override("font_size", 17)
 		# 10만원 이상이면 노란색으로 강조
@@ -772,7 +779,7 @@ func _draw_bet_zone(ctrl: Control, rect: Rect2, label: String, amount: int, col:
 	ctrl.draw_rect(rect, Color(col.r, col.g, col.b, 0.55 if amount > 0 else 0.34), false, 2.0 if amount > 0 else 1.0)
 	ctrl.draw_string(bold, rect.position + Vector2(0, 28), label,
 		HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, 18, col.lightened(0.34))
-	var amount_text: String = GameState.format_money(float(amount)) if amount > 0 else _tr("베팅 없음", "No Bet")
+	var amount_text: String = wallet.label(float(amount)) if amount > 0 else _tr("베팅 없음", "No Bet")
 	ctrl.draw_string(font, rect.position + Vector2(0, 57), amount_text,
 		HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, 17, Readout.Brand.GOLD if amount > 0 else Readout.MUTED)
 	if amount > 0:
@@ -783,7 +790,7 @@ func _draw_side_bet_strip(ctrl: Control, rect: Rect2, label: String, amount: int
 	ctrl.draw_rect(rect, Color(col.r, col.g, col.b, 0.52 if amount > 0 else 0.28), false, 1.0)
 	var text := label
 	if amount > 0:
-		text += "  " + GameState.format_money_compact(amount)
+		text += "  " + wallet.compact(amount)
 	ctrl.draw_string(font, rect.position + Vector2(8, 19), text,
 		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 16, 16, Readout.Brand.GOLD if amount > 0 else col.lightened(0.48))
 
@@ -1045,7 +1052,7 @@ func _add_bet_btn(parent: HBoxContainer, header: String, label: String, type: St
 	h.add_theme_color_override("font_color", Readout.MUTED)
 	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(h); vb.add_child(h)
-	var btn := _make_btn(label + ("\n[%s]" % GameState.format_money(float(cur_bet)) if cur_bet > 0 else ""),
+	var btn := _make_btn(label + ("\n[%s]" % wallet.label(float(cur_bet)) if cur_bet > 0 else ""),
 		func(): _add_bet(type), bg, border)
 	btn.custom_minimum_size = Vector2(0, 52)
 	if _should_show_pad_cursor() and not _choosing_chip and _pad_target() == type:
@@ -1069,16 +1076,16 @@ func _chip_legend() -> String:
 	if _phase == Phase.RESULT:
 		return "[%s] %s      [%s] %s" % [ControllerHints.south(), _tr("다음 라운드", "Next Round"), ControllerHints.east(), _tr("나가기", "Exit")]
 	if _choosing_chip:
-		return _tr("칩 %s · ← → 금액 · [%s] 완료", "Chip %s · ← → amount · [%s] Done") % [GameState.format_money(_active_stake), ControllerHints.south()]
+		return _tr("칩 %s · ← → 금액 · [%s] 완료", "Chip %s · ← → amount · [%s] Done") % [wallet.label(_active_stake), ControllerHints.south()]
 	else:
-		var chip_amount: String = GameState.format_money(_active_stake)
+		var chip_amount: String = wallet.label(_active_stake)
 		if ControllerHints.is_pad_active():
 			chip_amount += " [%s −]" % ControllerHints.trigger_l()
 		return _tr("%s · [%s] 칩 놓기/딜 · [%s] 칩 %s · %s딜 %s · [%s] 규칙 · [%s] 취소",
 			"%s · [%s] Bet/Deal · [%s] Chip %s · %sDeal %s · [%s] Rules · [%s] Undo") % [
 			_pad_target_label(), ControllerHints.south(), ControllerHints.west(), chip_amount,
 			("[%s] " % ControllerHints.trigger_r()) if ControllerHints.is_pad_active() else "",
-			Readout.won(_total_bet()), ControllerHints.north(), ControllerHints.east()]
+			wallet.amount(_total_bet()), ControllerHints.north(), ControllerHints.east()]
 
 func _get_bet_for_type(type: String) -> int:
 	match type:
@@ -1091,14 +1098,14 @@ func _get_bet_for_type(type: String) -> int:
 
 func _bet_status_text() -> String:
 	var parts: Array = []
-	if _bet_p  > 0: parts.append(_tr("[color=#d4a020]플 %s[/color]", "[color=#d4a020]P %s[/color]") % GameState.format_money(float(_bet_p)))
-	if _bet_b  > 0: parts.append(_tr("[color=#e85d5d]뱅 %s[/color]", "[color=#e85d5d]B %s[/color]") % GameState.format_money(float(_bet_b)))
-	if _bet_t  > 0: parts.append(_tr("[color=#f0b429]타이 %s[/color]", "[color=#f0b429]Tie %s[/color]") % GameState.format_money(float(_bet_t)))
-	if _bet_pp > 0: parts.append("[color=#d4a0ff]PP %s[/color]" % GameState.format_money(float(_bet_pp)))
-	if _bet_bp > 0: parts.append("[color=#d4a0ff]BP %s[/color]" % GameState.format_money(float(_bet_bp)))
+	if _bet_p  > 0: parts.append(_tr("[color=#d4a020]플 %s[/color]", "[color=#d4a020]P %s[/color]") % wallet.label(float(_bet_p)))
+	if _bet_b  > 0: parts.append(_tr("[color=#e85d5d]뱅 %s[/color]", "[color=#e85d5d]B %s[/color]") % wallet.label(float(_bet_b)))
+	if _bet_t  > 0: parts.append(_tr("[color=#f0b429]타이 %s[/color]", "[color=#f0b429]Tie %s[/color]") % wallet.label(float(_bet_t)))
+	if _bet_pp > 0: parts.append("[color=#d4a0ff]PP %s[/color]" % wallet.label(float(_bet_pp)))
+	if _bet_bp > 0: parts.append("[color=#d4a0ff]BP %s[/color]" % wallet.label(float(_bet_bp)))
 	if parts.is_empty():
 		return _tr("[color=#3a4a5a]베팅 없음[/color]", "[color=#3a4a5a]No Bet[/color]").replace("#3a4a5a", "#b2c3ca")
-	var total := _tr("[b]총 %s[/b]", "[b]Total %s[/b]") % GameState.format_money(float(_total_bet()))
+	var total := _tr("[b]총 %s[/b]", "[b]Total %s[/b]") % wallet.label(float(_total_bet()))
 	return "  ".join(parts) + "   " + total
 
 func _card_widget(card: int) -> Control:
@@ -1472,13 +1479,13 @@ func _show_natural_banner(val: int) -> void:
 
 # ── ORDER-840 G3: stakes ladder ──────────────────────────────────
 func _apply_casino_ladder() -> void:
-	_session_stakes = STAKE_OPTIONS.duplicate()
+	_session_stakes = wallet.stakes(STAKE_OPTIONS).duplicate()
 	_vip = false
-	if FULL_STORY_FLOW.is_full_run():
-		var ladder := STAKE_LADDER.casino_stakes(GameState.flags, int(GameState.turn), float(GameState.money))
+	if not wallet.practice and FULL_STORY_FLOW.is_full_run():
+		var ladder := STAKE_LADDER.casino_stakes(GameState.flags, int(GameState.turn), float(wallet.money))
 		if not ladder.is_empty():
 			_session_stakes = ladder
-		_vip = STAKE_LADDER.casino_vip(GameState.flags, int(GameState.turn), float(GameState.money))
-		STAKE_LADDER.note_open("jeongseon_casino", GameState.flags, int(GameState.turn), float(GameState.money))
+		_vip = STAKE_LADDER.casino_vip(GameState.flags, int(GameState.turn), float(wallet.money))
+		STAKE_LADDER.note_open("jeongseon_casino", GameState.flags, int(GameState.turn), float(wallet.money))
 	if not _session_stakes.has(_active_stake):
 		_active_stake = int(_session_stakes[mini(2, _session_stakes.size() - 1)])

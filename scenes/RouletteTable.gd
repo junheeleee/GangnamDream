@@ -1,4 +1,5 @@
 extends Control
+var wallet := preload("res://systems/CasinoWallet.gd").new()
 const FloorLights := preload("res://scenes/JeongseonCasino.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## RouletteTable — 유럽식 룰렛 테이블.
@@ -172,14 +173,17 @@ func open() -> void:
 	_rounds = 0; _net = 0.0; _wins = 0; _losses = 0
 	set_process(false)
 	visible = true
-	TutorialOverlay.maybe_show("roulette", self)
+	if not wallet.practice:
+		TutorialOverlay.maybe_show("roulette", self)
 	_refresh()
 
 func _on_exit() -> void:
+	if wallet.pending:
+		return
 	if _phase == Phase.SPINNING:
 		return
 	if _rounds > 0:
-		MetaProgression.record_minigame_play("roulette")
+		wallet.record_minigame_play("roulette")
 	set_process(false)
 	visible = false
 	closed.emit()
@@ -407,14 +411,15 @@ func _pad_cancel() -> bool:
 func _pad_cycle_stake(direction: int) -> bool:
 	if _phase != Phase.IDLE:
 		return true
-	var idx := STAKE_OPTIONS.find(_stake)
+	var options := wallet.stakes(STAKE_OPTIONS)
+	var idx := options.find(_stake)
 	if idx < 0:
 		idx = 1
-	var next_idx := clampi(idx + direction, 0, STAKE_OPTIONS.size() - 1)
+	var next_idx := clampi(idx + direction, 0, options.size() - 1)
 	if next_idx == idx:
 		return true
-	_select_stake(int(STAKE_OPTIONS[next_idx]))
-	_flash(_tr("베팅 금액: %s", "Stake: %s") % GameState.format_money(float(_stake)), "#d8dbe8")
+	_select_stake(int(options[next_idx]))
+	_flash(_tr("베팅 금액: %s", "Stake: %s") % wallet.label(float(_stake)), "#d8dbe8")
 	return true
 
 func _pad_show_rules() -> bool:
@@ -520,8 +525,8 @@ func _do_bet() -> void:
 		_flash(_tr("베팅 유형을 선택해 주세요", "Choose a bet type"), "#e8c45d"); return
 	if _bet_type == 0 and _chosen_number < 0:
 		_flash(_tr("숫자를 선택해 주세요", "Choose a number"), "#e8c45d"); return
-	if int(GameState.money) < _stake:
-		_flash(_tr("현금이 부족합니다", "Insufficient cash"), "#e85d5d"); return
+	if int(wallet.money) < _stake:
+		_flash(wallet.Sheet.line("short") if wallet.practice else _tr("현금이 부족합니다", "Insufficient cash"), "#e85d5d"); return
 	_bet_amount = _stake
 	_pad_action_idx = 1
 	AudioManager.play_varied("chip_place")
@@ -534,13 +539,15 @@ func _do_spin() -> void:
 		_flash(_tr("먼저 BET 버튼을 눌러주세요", "Press BET first"), "#e8c45d"); return
 	if _bet_type < 0:
 		_flash(_tr("베팅 유형을 선택해 주세요", "Choose a bet type"), "#e8c45d"); return
-	if int(GameState.money) < _bet_amount:
-		_flash(_tr("현금이 부족합니다", "Insufficient cash"), "#e85d5d"); return
+	if int(wallet.money) < _bet_amount:
+		_flash(wallet.Sheet.line("short") if wallet.practice else _tr("현금이 부족합니다", "Insufficient cash"), "#e85d5d"); return
 
+	if not wallet.authorize(self, _bet_amount, _do_spin):
+		return
 	_phase = Phase.SPINNING
 	if is_instance_valid(_leave_button):
 		_leave_button.disabled = true
-	GameState.add_money(-float(_bet_amount))
+	wallet.add_money(-float(_bet_amount))
 	AudioManager.play_haptic(&"commit_wager")
 	_quiet_wheel = bool(SaveManager.get_setting("reduce_motion", false))
 	_result_number    = _roulette.spin(_rng)
@@ -576,17 +583,15 @@ func _finish_spin() -> void:
 
 	if won:
 		var gain: float = float(wagered) + float(wagered) * multiplier
-		GameState.add_money(gain)
+		wallet.add_money(gain)
 		_net  += float(wagered) * multiplier
 		_wins += 1
 		AudioManager.play_delayed("chip_collect", 0.16)
 		AudioManager.play_casino_result(float(wagered) * multiplier, float(wagered), multiplier >= 35.0)
-		GameState.modify_hidden_stat("gambling_tendency", 2)
 	else:
 		_net    -= float(wagered)
 		_losses += 1
 		AudioManager.play_casino_result(-float(wagered), float(wagered))
-		GameState.modify_hidden_stat("addiction_tendency", 2)
 
 	_rounds     += 1
 	FloorLights.floor_cue(self, 1.0 if won else 0.25)
@@ -595,8 +600,8 @@ func _finish_spin() -> void:
 	if _history.size() > 15:
 		_history.pop_front()
 
-	MetaProgression.record_minigame_play("roulette")
-	GameState.stats_changed.emit()
+	wallet.record_minigame_play("roulette")
+	wallet.settle("roulette", wagered, float(wagered) * multiplier if won else -float(wagered))
 
 	set_process(false)
 
@@ -620,7 +625,7 @@ func _finish_spin() -> void:
 
 	# 결과 플래시
 	if won:
-		_flash(_tr("당첨!  +%s", "Win!  +%s") % Readout.won(float(wagered) * multiplier), "#3de87a")
+		_flash(_tr("당첨!  +%s", "Win!  +%s") % wallet.amount(float(wagered) * multiplier), "#3de87a")
 	else:
 		_flash(_tr("꽝  결과: %d", "Miss  Result: %d") % result, "#e85d5d")
 
@@ -855,8 +860,8 @@ func _selected_bet_label() -> String:
 
 func _stake_label() -> String:
 	if _bet_amount > 0:
-		return "ON TABLE  %s" % GameState.format_money(float(_bet_amount))
-	return "READY  %s" % GameState.format_money(float(_stake))
+		return "ON TABLE  %s" % wallet.label(float(_bet_amount))
+	return "READY  %s" % wallet.label(float(_stake))
 
 func _number_color_draw(n: int) -> Color:
 	if n < 0:
@@ -1118,7 +1123,7 @@ func _build_ui() -> void:
 	_stake_btns.clear()
 	for s in STAKE_OPTIONS:
 		var captured_s: int = s
-		var sb := _make_btn(GameState.format_money_compact(s),
+		var sb := _make_btn(wallet.compact(s),
 			func(): _select_stake(captured_s),
 			"#1a2e1a" if s == _stake else "#0e140e",
 			"#3de87a" if s == _stake else "#2a3a2a")
@@ -1265,7 +1270,7 @@ func _refresh_hud() -> void:
 		[Readout.word("round"), str(_rounds), Readout.Brand.PAPER],
 		["W", str(_wins), Readout.GAIN], ["L", str(_losses), Readout.LOSS]]
 	if _phase == Phase.SPINNING: stats.append(["", _tr("스핀 중", "Spinning"), Readout.Brand.GOLD])
-	Readout.table(_hud_lbl, _net, stats)
+	Readout.table(_hud_lbl, _net, stats, wallet)
 
 func _refresh_history() -> void:
 	for c in _history_box.get_children():
@@ -1309,6 +1314,8 @@ func _refresh_stake_btns() -> void:
 		var amount: int = entry["amount"]
 		if not is_instance_valid(btn):
 			continue
+		btn.visible = not wallet.practice or amount <= wallet.Book.OPENING_LIMIT
+		btn.text = wallet.compact(amount)
 		var selected := (amount == _stake)
 		var st := StyleBoxFlat.new()
 		st.bg_color = Color("#1a2e1a") if selected else Color("#0e140e")
@@ -1405,9 +1412,9 @@ func _refresh_bet_info() -> void:
 		var payout: float = _roulette.payout_multiplier(_bet_type)
 		var potential: float = float(_bet_amount) * (1.0 + payout)
 		_bet_info_lbl.text = _tr("베팅: %s   |   배당: %.0f:1   |   당첨 시 수령: %s", "Bet: %s   |   Payout: %.0f:1   |   Win returns: %s") % [
-			GameState.format_money(float(_bet_amount)),
+			wallet.label(float(_bet_amount)),
 			payout,
-			Readout.won(potential)
+			wallet.amount(potential)
 		]
 	elif _bet_type >= 0:
 		var payout: float = _roulette.payout_multiplier(_bet_type)
@@ -1416,15 +1423,15 @@ func _refresh_bet_info() -> void:
 			prompt = _tr("→   [%s] 칩 놓기", "→   [%s] place chip") % ControllerHints.south()
 		_bet_info_lbl.text = _tr("배당률: %.0f:1   |   베팅 금액: %s   %s", "Payout: %.0f:1   |   Stake: %s   %s") % [
 			payout,
-			GameState.format_money(float(_stake)),
+			wallet.label(float(_stake)),
 			prompt,
 		]
 	else:
 		_bet_info_lbl.text = _tr("베팅 유형을 선택하세요", "Choose a bet type")
 
 func _refresh_balance() -> void:
-	_balance_lbl.text = _tr("잔액: %s", "Balance: %s") % Readout.won(GameState.money)
-	UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(GameState.money))
+	_balance_lbl.text = (wallet.Sheet.line("chips") if wallet.practice else _tr("잔액: %s", "Balance: %s")) % wallet.amount(wallet.money)
+	UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(wallet.money))
 
 func _refresh_spin_btn() -> void:
 	if not is_instance_valid(_spin_btn):

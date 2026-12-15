@@ -193,10 +193,10 @@ static func metrics(bar: HBoxContainer, cells: Array) -> void:
 			inline_value(bar, item[0], item[1], item[2], int(item[3]) if item.size() > 3 else 18)
 
 
-static func table(bar: HBoxContainer, net: float, details: Array) -> void:
+static func table(bar: HBoxContainer, net: float, details: Array, wallet) -> void:
 	# Keep the two decision amounts prominent without enlarging the round counters.
-	var cells := [[Budget.line("cash"), won(GameState.money), cash_color(GameState.money), 22],
-		[word("net"), won(net, true), sign_color(net), 22]]
+	var cells := [[wallet.caption() if wallet.practice else Budget.line("cash"), wallet.amount(wallet.money), cash_color(wallet.money), 22],
+		[word("net"), wallet.amount(net, true), sign_color(net), 22]]
 	metrics(bar, cells + details)
 
 

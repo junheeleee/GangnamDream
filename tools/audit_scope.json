@@ -5032,6 +5032,16 @@
         "scenes/RaceTrack.gd",
         "systems/GambleStakeLadder.gd",
         "content/meta/gamble_stake_ledger.json",
+        "systems/CasinoPractice.gd",
+        "systems/CasinoRisk.gd",
+        "systems/CasinoWallet.gd",
+        "scenes/ui/CasinoSheet.gd",
+        "locale/casino_visit.json",
+        "scenes/JeongseonCasino.gd",
+        "scenes/DaiSaiTable.gd",
+        "scenes/SlotMachineGame.gd",
+        "scenes/BigWheelGame.gd",
+        "scenes/RouletteTable.gd",
         "tools/CasinoDepthCheck.gd",
         "tools/CasinoDepthCheck.tscn"
       ]

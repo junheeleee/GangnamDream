@@ -1,0 +1,221 @@
+extends ColorRect
+## Modal above the current table. No hand is started while this is visible.
+const Words := preload("res://locale/casino_visit.json")
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
+const GOLD := Readout.Brand.GOLD
+const PAPER := Readout.Brand.PAPER
+var heading: Label
+var body := VBoxContainer.new()
+var back: Callable
+var previous: Control
+var controls: Array[Control] = []
+var host_input := false
+var host_unhandled := false
+
+
+static func line(key: String) -> String:
+	var row: Dictionary = Words.data[key]
+	return str(row.get(LocaleManager.language, row.en))
+
+
+# The practice room outlives the lobby and all six tables, including transitions
+# to rules and result overlays. The marker has no input or focus target.
+static func mark_practice(room: Control) -> void:
+	var badge := PanelContainer.new()
+	badge.name = "PracticeIndicator"
+	room.add_child(badge)
+	badge.z_index = 3000
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UIStyle.beat_panel(badge, Readout.COOL, Vector4(18, 4, 18, 4))
+	var label := UIStyle.make_label(line("mode"), 20, Readout.Brand.INK_HEX, true)
+	label.clip_text = false
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.add_child(label)
+
+
+func show_on(host: Node, title: String, cancel: Callable) -> void:
+	name = "CasinoSheet"
+	back = cancel
+	previous = host.get_viewport().gui_get_focus_owner()
+	host_input = host.is_processing_input()
+	host_unhandled = host.is_processing_unhandled_input()
+	host.set_process_input(false)
+	host.set_process_unhandled_input(false)
+	host.add_child(self)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	z_index = 200
+	color = Color(0.015, 0.018, 0.025, 0.84)
+	var center := CenterContainer.new()
+	add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var panel := PanelContainer.new()
+	center.add_child(panel)
+	UIStyle.beat_panel(panel, Color(UIStyle.C_BG_PANEL), Vector4(32, 26, 32, 26))
+	panel.add_child(body)
+	body.custom_minimum_size.x = minf(652, get_viewport_rect().size.x - 100)
+	UIStyle.apply_notice_spacing(body, 14)
+	heading = UIStyle.make_wrap_label(line(title), 26, GOLD.to_html(), true)
+	body.add_child(heading)
+	body.add_child(HSeparator.new())
+
+
+func note(key: String, alert := false) -> void:
+	body.add_child(UIStyle.make_wrap_label(line(key), 19, (Readout.LOSS if alert else PAPER).to_html()))
+
+
+func amount(key: String, value: int, ink := PAPER) -> Label:
+	return Readout.field(body, line(key), Readout.won(value, key == "net"), ink, 22)
+
+
+func _close(next: Callable) -> void:
+	if not visible:
+		return
+	hide()
+	var host := get_parent()
+	host.set_process_input(host_input)
+	host.set_process_unhandled_input(host_unhandled)
+	if is_instance_valid(previous) and previous.is_visible_in_tree():
+		previous.grab_focus()
+	queue_free()
+	next.call()
+
+
+func _cancel() -> void:
+	_close(back)
+
+
+func _input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_cancel()
+	elif event is InputEventJoypadMotion:
+		ControllerHints.route_table_stick(event, self)
+
+
+func actions(key: String, yes: Callable, no := "leave", safe := true) -> void:
+	var row := HBoxContainer.new()
+	body.add_child(row)
+	UIStyle.apply_notice_spacing(row, 12)
+	for ok in [false, true]:
+		if ok and key.is_empty():
+			break
+		var button := UIStyle.make_button(line(key if ok else no), UIStyle.C_BTN_ACTION if ok and key == "set" else UIStyle.C_BG_PANEL_ALT, 19)
+		button.name = "Proceed" if ok else "Back"
+		button.custom_minimum_size.y = 52
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(_close.bind(yes) if ok else _cancel)
+		row.add_child(button)
+		controls.append(button)
+	for i in controls.size():
+		var item := controls[i]
+		var first := item.get_path_to(controls[0])
+		var last := item.get_path_to(controls.back())
+		item.focus_neighbor_top = first
+		item.focus_neighbor_bottom = item.get_path_to(controls[1]) if i == 0 and controls[0] is HSlider else last
+		item.focus_neighbor_left = item.get_path_to(controls[maxi(0,i-1)])
+		item.focus_neighbor_right = item.get_path_to(controls[mini(controls.size()-1,i+1)])
+		item.focus_next = item.get_path_to(controls[(i+1)%controls.size()])
+		item.focus_previous = item.get_path_to(controls[i-1])
+	controls[0 if safe else -1].grab_focus()
+
+
+func budget(host: Control, chosen: Callable, cancel: Callable) -> void:
+	show_on(host, "budget", cancel)
+	var cash := int(GameState.money)
+	var bills := roundi(GameState.get_monthly_required_cash())
+	amount("cash", cash)
+	amount("bills", bills, Readout.MUTED)
+	amount("headroom", cash - bills, Readout.cash_color(cash - bills))
+	body.add_child(HSeparator.new())
+	if cash < 1000:
+		note("small")
+		actions("", cancel)
+		return
+	var options: Array[int] = []
+	for step: int in [1000, 5000, 10000, 30000, 50000, 100000, 200000, 500000, 1000000, 2000000, 5000000, 10000000, 30000000, 50000000, 100000000]:
+		if step <= cash:
+			options.append(step)
+	var slider := HSlider.new()
+	slider.name = "Limit"
+	slider.max_value = options.size() - 1
+	slider.step = 1
+	slider.tick_count = options.size() if options.size() > 1 else 0
+	slider.scrollable = false
+	slider.custom_minimum_size.y = 36
+	var amount_label := amount("cap", options[0], GOLD)
+	var update := func(i: float):
+		amount_label.text = Readout.won(options[int(i)])
+		UIStyle.override_color(amount_label, "font_color", Readout.LOSS if options[int(i)] > cash - bills else GOLD)
+	slider.value_changed.connect(update)
+	slider.value = maxi(0, options.bsearch(mini(50000, cash-bills), false) - 1)
+	body.add_child(slider)
+	update.call(slider.value)
+	controls.append(slider)
+	note("policy")
+	actions("set", func(): chosen.call(options[int(slider.value)]))
+	slider.gui_input.connect(func(event: InputEvent):
+		if event.is_action_pressed("ui_accept"):
+			slider.accept_event()
+			controls.back().grab_focus())
+
+
+func warning(host: Control, wallet, stake: int, after: int, over: bool, bills: bool, loan: bool, recovery: bool, yes: Callable) -> void:
+	show_on(host, "spent" if over else ("beyond" if bills else ("borrowed" if loan else "pause")), func(): wallet.pending = false)
+	amount("cap", wallet.row.limit)
+	amount("net", wallet.row.net, Readout.cash_color(wallet.row.net))
+	amount("risk", stake, GOLD)
+	amount("left", after, Readout.LOSS if bills else PAPER)
+	amount("bills", roundi(GameState.get_monthly_required_cash()), Readout.MUTED)
+	if loan and (over or bills):
+		note("borrowed", true)
+	if recovery:
+		note("recover", true)
+	actions("approve", yes, "keep")
+
+
+func records(host: Control, book, restart: Callable) -> void:
+	show_on(host, "trial_stats", func(): pass)
+	heading.text += "   ·   " + line("reached" if book.reached_goal() else "goal")
+	heading.text += "   ·   " + line("tries") % book.life.attempts
+	body.custom_minimum_size.x = minf(824, get_viewport_rect().size.x - 100)
+	var top := HBoxContainer.new()
+	body.add_child(top)
+	var net := int(book.current.balance) - int(book.START)
+	Readout.field(top, line("current"), book.points(book.current.balance), PAPER, 22, true)
+	Readout.field(top, line("profit"), book.points(net, true), Readout.sign_color(net), 22, true)
+	Readout.field(top, line("all_best"), book.points(book.life.peak), GOLD, 22, true)
+	body.add_child(HSeparator.new())
+	var grid := GridContainer.new()
+	grid.columns = 5
+	UIStyle.apply_grid_spacing(grid, 22, 11)
+	body.add_child(grid)
+	var header := ["game","this_run","profit","all_runs","best"]
+	for name_key in header:
+		_stat_cell(grid, line(name_key), GOLD)
+	for id in book.GAMES:
+		var run: Dictionary = book.current.games.get(id, {})
+		var life: Dictionary = book.life.games.get(id, {})
+		var change := int(run.get("net", 0))
+		_stat_cell(grid, line(id), PAPER)
+		_stat_cell(grid, _wins(run), PAPER)
+		_stat_cell(grid, book.points(change, true), Readout.sign_color(change))
+		_stat_cell(grid, _wins(life), Readout.MUTED)
+		_stat_cell(grid, book.points(life.get("best", 0)), Readout.MUTED)
+	note("stats_hint")
+	if book.dirty:
+		note("failed", true)
+	actions("reset", restart)
+
+
+func _stat_cell(grid: GridContainer, text: String, ink: Color) -> void:
+	var label := UIStyle.make_label(text, 19, ink.to_html())
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.clip_text = false
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if grid.get_child_count() % grid.columns == 0 else HORIZONTAL_ALIGNMENT_RIGHT
+	grid.add_child(label)
+
+
+func _wins(record: Dictionary) -> String:
+	return "%d / %d" % [int(record.get("wins", 0)), int(record.get("rounds", 0))]

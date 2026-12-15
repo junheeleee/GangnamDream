@@ -2,6 +2,8 @@
 
 ## 2026-12-15
 
+- ORDER-840 T2 [연습](BALANCE.md#casino-practice). 첫 판 몰빵 방지.
+
 - ORDER-840 T2 [정산](BALANCE.md#settlement840). visual_review 지적 반영. 올인 취소 54건·저장 6경로 통과.
 
 - ORDER-840 경마·정선·홀덤 5언어, 경마·홀덤 각 96회·패드 60건, visual_review. 실기 별도.

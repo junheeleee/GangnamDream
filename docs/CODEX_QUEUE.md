@@ -76,7 +76,7 @@
 | 9 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | W240 직장 소진·은퇴 실런 · E1·감상 |
 | 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 18판 7결말 · D3 2회차 guardian |
 | 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 매매 손익·다음 시세 완주 · Deck·플레이어 검수 |
-| 12 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 정선 손실 한도·회복·1억 연습 분리 검증 · 사람 플레이 |
+| 12 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 정선 예산·연습 분리 완료 · 추격 난이도·사람 플레이 |
 | 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | [x] 월말 만남·부산 12/14 / M5 사람 플레이 |
 | 14 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 맥 데모 12.01.2 · 감상은 843 |
 | 15 | [~] | ORDER-157 · 본편 일본어·중국어 전체 번역 | [157](queue_active/ORDER-157.md) | 새 번역 일시 중지 |

@@ -1,4 +1,5 @@
 extends Control
+var wallet := preload("res://systems/CasinoWallet.gd").new()
 const FloorLights := preload("res://scenes/JeongseonCasino.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## SlotMachineGame — 슬롯머신 UI 씬.
@@ -135,7 +136,8 @@ func open() -> void:
 	_phase = Phase.IDLE
 	_pad_navigation_active = false
 	visible = true
-	TutorialOverlay.maybe_show("slot", self)
+	if not wallet.practice:
+		TutorialOverlay.maybe_show("slot", self)
 	set_process(false)
 	_set_reel_symbols([0, 1, 0])
 	_set_win_line("")
@@ -145,6 +147,8 @@ func open() -> void:
 		_cabinet_overlay.queue_redraw()
 
 func _on_exit() -> void:
+	if wallet.pending:
+		return
 	if _phase == Phase.SPINNING:
 		return
 	_clear_result_effects()
@@ -240,16 +244,18 @@ func _start_spin() -> void:
 	if _phase != Phase.IDLE:
 		return
 	_flash_lbl.visible = false
-	if GameState.money < _active_stake:
-		_flash_msg(_tr("잔액 부족!", "Insufficient balance"), "#e74c3c")
+	if wallet.money < _active_stake:
+		_flash_msg(wallet.Sheet.line("short") if wallet.practice else _tr("잔액 부족!", "Insufficient balance"), "#e74c3c")
 		return
 
+	if not wallet.authorize(self, _active_stake, _start_spin):
+		return
 	_clear_result_effects()
 	# 베팅 즉시 차감
 	_phase = Phase.SPINNING
 	if is_instance_valid(_leave_button):
 		_leave_button.disabled = true
-	GameState.add_money(-float(_active_stake))
+	wallet.add_money(-float(_active_stake))
 
 	_spin_elapsed = 0.0
 	_spin_timer   = SPIN_DURATION
@@ -337,7 +343,7 @@ func _finish_spin() -> void:
 	var gain: int = 0
 	if is_win and multiplier > 0.0:
 		gain = int(float(_active_stake) * multiplier)
-		GameState.add_money(float(gain))
+		wallet.add_money(float(gain))
 	_last_win_amount = gain
 
 	var net_round: int = gain - _active_stake
@@ -351,22 +357,16 @@ func _finish_spin() -> void:
 	if _last_results.size() > 5:
 		_last_results.pop_front()
 
-	# 도박 성향
-	if is_win:
-		GameState.modify_hidden_stat("gambling_tendency", 1)
-	else:
-		GameState.modify_hidden_stat("addiction_tendency", 1)
-
 	# 로그
 	var log_str: String
 	if is_win:
-		log_str = _tr("슬롯 %s +%s", "Slot %s +%s") % [win_type, Readout.won(float(net_round))]
+		log_str = _tr("슬롯 %s +%s", "Slot %s +%s") % [win_type, wallet.amount(float(net_round))]
 	else:
-		log_str = _tr("슬롯 꽝 -%s", "Slot Miss -%s") % GameState.format_money(float(_active_stake))
-	GameState.add_log(log_str, "money")
-	GameState.stats_changed.emit()
+		log_str = _tr("슬롯 꽝 -%s", "Slot Miss -%s") % wallet.label(float(_active_stake))
+	wallet.add_log(log_str, "money")
+	wallet.settle("slot", _active_stake, net_round)
 
-	MetaProgression.record_minigame_play("slot")
+	wallet.record_minigame_play("slot")
 
 	# 위 라인 표시 + 당첨 연출
 	if is_win:
@@ -401,7 +401,6 @@ func _finish_spin() -> void:
 			if near_miss:
 				_set_win_line(_tr("[color=#e88a30][b]아깝다! 한 끗 차이...[/b][/color]", "[color=#e88a30][b]So close... one symbol away[/b][/color]"))
 				_flash_msg(_tr("아깝다!", "So close!"), "#e88a30")
-				GameState.modify_hidden_stat("addiction_tendency", 1)
 				_play_near_miss_shake()
 				AudioManager.play_casino_result(float(net_round), float(_active_stake))
 			else:
@@ -1091,7 +1090,7 @@ func _build_ui() -> void:
 		var captured_s: int = int(s)
 		var is_sel: bool = (s == _active_stake)
 		var sb := _make_btn(
-			GameState.format_money(float(s)),
+			wallet.label(float(s)),
 			func(): _on_stake_select(captured_s),
 			"#1a2a3a" if is_sel else "#0e0e1a",
 			"#c9a227" if is_sel else "#2a2a3a"
@@ -1236,31 +1235,31 @@ func _refresh_session_lbl() -> void:
 		return
 	var net_str: String
 	if _net >= 0:
-		net_str = "+%s" % Readout.won(float(_net))
+		net_str = "+%s" % wallet.amount(float(_net))
 	else:
-		net_str = Readout.won(float(_net))
+		net_str = wallet.amount(float(_net))
 	Readout.metrics(_session_lbl, [[Readout.word("spin"), str(_rounds), Readout.COOL],
 		[Readout.word("net"), net_str, Readout.sign_color(_net)]])
 
 func _refresh_balance_lbl() -> void:
 	if not is_instance_valid(_balance_lbl):
 		return
-	_balance_lbl.text = _tr("현재 잔액  %s", "Current balance  %s") % Readout.won(GameState.money)
-	UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(GameState.money))
+	_balance_lbl.text = (wallet.Sheet.line("chips") if wallet.practice else _tr("현재 잔액  %s", "Current balance  %s")) % wallet.amount(wallet.money)
+	UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(wallet.money))
 
 func _refresh_meters() -> void:
 	if is_instance_valid(_credit_meter_lbl):
-		_credit_meter_lbl.text = Readout.won(float(GameState.money))
+		_credit_meter_lbl.text = wallet.amount(float(wallet.money))
 	if is_instance_valid(_bet_meter_lbl):
-		_bet_meter_lbl.text = Readout.won(_active_stake)
+		_bet_meter_lbl.text = wallet.amount(_active_stake)
 	if is_instance_valid(_win_meter_lbl):
-		_win_meter_lbl.text = Readout.won(float(_last_win_amount))
+		_win_meter_lbl.text = wallet.amount(float(_last_win_amount))
 
 func _refresh_payout_tray_lbl() -> void:
 	if not is_instance_valid(_payout_tray_lbl):
 		return
 	if _last_win_amount > 0:
-		_payout_tray_lbl.text = "PAYOUT TRAY   +%s" % Readout.won(float(_last_win_amount))
+		_payout_tray_lbl.text = "PAYOUT TRAY   +%s" % wallet.amount(float(_last_win_amount))
 		_payout_tray_lbl.add_theme_color_override("font_color", Color("#f0b429"))
 	else:
 		_payout_tray_lbl.text = "PAYOUT TRAY"
@@ -1292,10 +1291,10 @@ func _refresh_stake_btns() -> void:
 		btn.add_theme_stylebox_override("pressed", hov)
 		if is_sel:
 			btn.add_theme_color_override("font_color", Readout.Brand.GOLD)
-			btn.text = "✓ " + GameState.format_money_compact(s)
+			btn.text = "✓ " + wallet.compact(s)
 		else:
 			btn.add_theme_color_override("font_color", Color("#dce4f0"))
-			btn.text = GameState.format_money_compact(s)
+			btn.text = wallet.compact(s)
 
 func _refresh_pad_hint() -> void:
 	if not is_instance_valid(_pad_hint_lbl):

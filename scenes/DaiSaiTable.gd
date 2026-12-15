@@ -1,4 +1,5 @@
 extends Control
+var wallet := preload("res://systems/CasinoWallet.gd").new()
 const FloorLights := preload("res://scenes/JeongseonCasino.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## DaiSaiTable — 정선 카지노 다이사이 테이블.
@@ -129,14 +130,17 @@ func open() -> void:
 	_pad_navigation_active = false
 	visible = true
 	set_process(false)
-	TutorialOverlay.maybe_show("daisai", self)
+	if not wallet.practice:
+		TutorialOverlay.maybe_show("daisai", self)
 	_refresh()
 
 func _on_exit() -> void:
+	if wallet.pending:
+		return
 	if _phase == Phase.ROLLING:
 		return
 	if _rounds > 0:
-		MetaProgression.record_minigame_play("daisai")
+		wallet.record_minigame_play("daisai")
 	set_process(false)
 	visible = false
 	closed.emit()
@@ -304,14 +308,15 @@ func _pad_cancel() -> bool:
 func _pad_cycle_stake(direction: int) -> bool:
 	if _phase != Phase.IDLE:
 		return true
-	var idx := STAKE_OPTIONS.find(_stake)
+	var options := wallet.stakes(STAKE_OPTIONS)
+	var idx := options.find(_stake)
 	if idx < 0:
 		idx = 1
-	var next_idx := clampi(idx + direction, 0, STAKE_OPTIONS.size() - 1)
+	var next_idx := clampi(idx + direction, 0, options.size() - 1)
 	if next_idx == idx:
 		return true
-	_select_stake(int(STAKE_OPTIONS[next_idx]))
-	_flash_msg(_tr("베팅 단위: %s", "Stake: %s") % Readout.won(_stake), "#d8dbe8")
+	_select_stake(int(options[next_idx]))
+	_flash_msg(_tr("베팅 단위: %s", "Stake: %s") % wallet.amount(_stake), "#d8dbe8")
 	return true
 
 func _pad_show_rules() -> bool:
@@ -401,14 +406,16 @@ func _select_stake(amount: int) -> void:
 func _do_roll() -> void:
 	if _phase != Phase.IDLE:
 		return
-	if int(GameState.money) < _stake:
-		_flash_msg(_tr("현금이 부족합니다", "Not enough cash"), "#e85d5d")
+	if int(wallet.money) < _stake:
+		_flash_msg(wallet.Sheet.line("short") if wallet.practice else _tr("현금이 부족합니다", "Not enough cash"), "#e85d5d")
 		return
 
+	if not wallet.authorize(self, _stake, _do_roll):
+		return
 	_phase = Phase.ROLLING
 	if is_instance_valid(_leave_button):
 		_leave_button.disabled = true
-	GameState.add_money(-float(_stake))
+	wallet.add_money(-float(_stake))
 	_pending_dice = DAI_SAI.roll(_rng)
 	_roll_elapsed = 0.0
 	_roll_tick_elapsed = 0.0
@@ -434,17 +441,15 @@ func _finish_roll() -> void:
 
 	if won:
 		gross = int(float(_stake) * (multiplier + 1.0))
-		GameState.add_money(float(gross))
+		wallet.add_money(float(gross))
 		net_round = gross - _stake
 		_wins += 1
-		GameState.modify_hidden_stat("gambling_tendency", 2 if multiplier >= 8.0 else 1)
 		AudioManager.play("chip_collect")
 		AudioManager.play_casino_result(float(net_round), float(_stake), multiplier >= 24.0)
-		_flash_msg(_tr("당첨! %s  +%s", "Win! %s  +%s") % [_dice_label(), Readout.won(net_round)], "#3de87a")
+		_flash_msg(_tr("당첨! %s  +%s", "Win! %s  +%s") % [_dice_label(), wallet.amount(net_round)], "#3de87a")
 		_pulse_dice()
 	else:
 		_losses += 1
-		GameState.modify_hidden_stat("addiction_tendency", 2)
 		AudioManager.play_casino_result(float(net_round), float(_stake))
 		_flash_msg(_tr("패배  %s", "Loss  %s") % _dice_label(), "#e85d5d")
 		_shake_dice()
@@ -461,13 +466,13 @@ func _finish_roll() -> void:
 	if _history.size() > HISTORY_MAX:
 		_history.pop_back()
 
-	GameState.add_log(_tr("다이사이 %s %s (%s)", "Dai Sai %s %s (%s)") % [
+	wallet.add_log(_tr("다이사이 %s %s (%s)", "Dai Sai %s %s (%s)") % [
 		DAI_SAI.label_for_bet(_bet_type, _selected),
-		"+" + Readout.won(net_round) if net_round > 0 else "-" + Readout.won(float(abs(net_round))),
+		"+" + wallet.amount(net_round) if net_round > 0 else "-" + wallet.amount(float(abs(net_round))),
 		_dice_label()
 	], "money")
-	MetaProgression.record_minigame_play("daisai")
-	GameState.stats_changed.emit()
+	wallet.record_minigame_play("daisai")
+	wallet.settle("daisai", _stake, net_round)
 
 	_refresh()
 	get_tree().create_timer(2.2).timeout.connect(func():
@@ -774,7 +779,7 @@ func _make_chip_button(amount: int) -> Button:
 	btn.custom_minimum_size = Vector2(150, 42)
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn.text = GameState.format_money_compact(amount)
+	btn.text = wallet.compact(amount)
 	btn.icon = CHIP_TEX_BY_STAKE.get(amount, null)
 	btn.expand_icon = true
 	btn.add_theme_font_size_override("font_size", 16)
@@ -843,18 +848,18 @@ func _alpha(hex: String, a: float) -> Color:
 func _refresh() -> void:
 	if _hud_lbl:
 		Readout.table(_hud_lbl, _net, [[Readout.word("round"), str(_rounds), Readout.Brand.PAPER],
-			["W", str(_wins), Readout.GAIN], ["L", str(_losses), Readout.LOSS]])
+			["W", str(_wins), Readout.GAIN], ["L", str(_losses), Readout.LOSS]], wallet)
 	if _balance_lbl:
-		_balance_lbl.text = _tr("현재 현금 %s", "Current cash %s") % Readout.won(float(GameState.money))
-		UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(GameState.money))
+		_balance_lbl.text = (wallet.Sheet.line("chips") if wallet.practice else _tr("현재 현금 %s", "Current cash %s")) % wallet.amount(float(wallet.money))
+		UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(wallet.money))
 	if _bet_info_lbl:
 		Readout.metrics(_bet_info_lbl, [[Readout.word("pick"), DAI_SAI.label_for_bet(_bet_type, _selected), Readout.Brand.PAPER],
-			[Readout.word("stake"), Readout.won(_stake), Readout.Brand.GOLD],
+			[Readout.word("stake"), wallet.amount(_stake), Readout.Brand.GOLD],
 			[Readout.word("result"), _dice_label() if _phase != Phase.ROLLING and _rounds > 0 else "—", Readout.COOL]])
 	if _roll_btn:
 		_roll_btn.disabled = _phase != Phase.IDLE
 		_roll_btn.text = "ROLLING..." if _phase == Phase.ROLLING else _tr("[%s] %s 걸고 굴림", "[%s] Wager %s and roll") % [
-			DAI_SAI.label_for_bet(_bet_type, _selected), Readout.won(_stake)]
+			DAI_SAI.label_for_bet(_bet_type, _selected), wallet.amount(_stake)]
 	_update_bet_buttons()
 	_update_stake_buttons()
 	_refresh_pad_hint()
@@ -864,7 +869,7 @@ func _refresh() -> void:
 	if is_instance_valid(_call_ctrl):
 		_call_bet.text = DAI_SAI.label_for_bet(_bet_type, _selected)
 		_call_payout.text = _payout_text()
-		_call_amount.text = Readout.won(_stake)
+		_call_amount.text = wallet.amount(_stake)
 		_call_chip.queue_redraw()
 
 func _draw_call_panel() -> void:
@@ -955,6 +960,8 @@ func _update_bet_buttons() -> void:
 func _update_stake_buttons() -> void:
 	for entry in _stake_btns:
 		var btn := entry["btn"] as Button
+		btn.visible = not wallet.practice or entry.amount <= wallet.Book.OPENING_LIMIT
+		btn.text = wallet.compact(entry.amount)
 		var selected := int(entry["amount"]) == _stake
 		_apply_button_style(btn, "#111827", "#4be37d" if selected else "#4a5568", selected)
 
@@ -987,7 +994,7 @@ func _refresh_pad_hint() -> void:
 		var bet := _pad_current_bet()
 		if _bet_type == int(bet.type) and _selected == int(bet.selected):
 			_pad_hint_lbl.text = _tr("[%s] %s 걸고 굴림", "[%s] Wager %s and roll") % [
-				ControllerHints.south(), Readout.won(_stake)] + "  ·  " + _pad_hint_lbl.text
+				ControllerHints.south(), wallet.amount(_stake)] + "  ·  " + _pad_hint_lbl.text
 
 
 func _refresh_history() -> void:

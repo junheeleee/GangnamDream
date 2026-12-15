@@ -34,7 +34,7 @@ static func _in_rest(turn: int) -> bool:
 ## `event_open` must reject ids the registry cannot resolve or that already played.
 static func take_scene(flags: Dictionary, turn: int, addiction: int,
 		event_open: Callable) -> String:
-	if _in_rest(turn):
+	if _in_rest(turn) or flags.get("relapsed", false):
 		return ""
 	var raw: Variant = flags.get(STATE_FLAG, {})
 	var state: Dictionary = (raw as Dictionary).duplicate(true) if raw is Dictionary else {}

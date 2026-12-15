@@ -2749,6 +2749,10 @@ func apply_choice(event, authored_choice) -> bool:
 	if offer_phone_choice:
 		event_entry["offer_had_number"] = offer_had_number
 		event_entry["result"] = format_event_text(YEAR_TWO.offer_result(receipt_choice_index, str(choice.get("result_text", "")), offer_had_number))
+	if id == "arc_sangchul_casino_decision" and receipt_choice_index == 1:
+		flags["declined_casino_week"] = turn
+	if id == "arc_sangchul_casino_arrival":
+		flags["casino_arrived"] = true
 	if id == "gamble_y5_last_table":
 		event_entry["casino_door"] = true
 		if receipt_choice_index == 1:
@@ -5212,6 +5216,7 @@ func borrow(product: String, amount: float) -> bool:
 		if settled_amount > solo_room:
 			flags["joint_credit_bank"] = _joint_principal("bank") + settled_amount - solo_room
 	loans[product] = owed + settled_amount
+	preload("res://systems/CasinoRisk.gd").note_credit(flags, turn, roundi(settled_amount))
 	add_settled_cash(settled_amount)
 	var info: Dictionary = LOAN_PRODUCTS[product]
 	add_log(LocaleManager.ui("%s %s %s 대출 실행 — 매달 이자가 먼저 나간다.", "%s %s borrowed: %s — interest comes first every month.") % [

@@ -845,8 +845,19 @@ func _check_casino_hub_keyboard() -> void:
 	hub.set("roulette_table", children[3])
 	hub.set("big_wheel_game", children[4])
 	hub.set("dai_sai_table", children[5])
+	GameState.flags.erase("casino_evening")
 	hub.call("open")
 	await get_tree().process_frame
+	_expect(hub.has_node("CasinoSheet") and get_viewport().gui_get_focus_owner() is HSlider,
+		"casino budget did not take exclusive keyboard focus")
+	await _press_key(KEY_RIGHT)
+	_expect(int(hub.get("_pad_game_idx")) == 0, "limit adjustment moved the game cursor")
+	await _press_key(KEY_DOWN)
+	await _press_key(KEY_RIGHT)
+	await _press_key(KEY_ENTER)
+	await get_tree().process_frame
+	_expect(not hub.has_node("CasinoSheet") and hub.wallet.row.get("limit") == 100000 and GameState.money == 100000000,
+		"casino keyboard limit selection failed or withdrew cash: %s / %s" % [hub.wallet.row, GameState.money])
 	await _press_key(KEY_RIGHT)
 	_expect(int(hub.get("_pad_game_idx")) == 1, "casino hub Right did not select Blackjack")
 	await _press_key(KEY_ENTER)

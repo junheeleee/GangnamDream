@@ -5,6 +5,7 @@ const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## MainGame이 overlay로 붙이고 open()으로 호출. 닫으면 closed 시그널.
 
 signal closed
+signal practice_closed
 
 const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
 const COLOR_BG     := Color(0.04, 0.03, 0.08, 0.97)
@@ -21,6 +22,13 @@ var roulette_table
 var big_wheel_game
 var dai_sai_table
 
+const Wallet := preload("res://systems/CasinoWallet.gd")
+const Sheet := preload("res://scenes/ui/CasinoSheet.gd")
+var wallet := Wallet.new()
+var _room_title: Label
+var _record_button: Button
+var _tip: Label
+var _closed := true
 var _font: Font
 var _font_bold: Font
 
@@ -119,10 +127,21 @@ func _f(n: Control, bold: bool = false) -> void:
 func _tr(ko: String, en: String) -> String:
 	return LocaleManager.ui(ko, en)
 
-func open() -> void:
+func open(practice := false) -> void:
 	if not preload("res://systems/BuildFlavor.gd").venue_available_in_build("jeongseon_casino"):
 		return
-	GameState.flags["jeongseon_first_visit"] = true
+	if not _closed or (practice and not Wallet.Book.unlocked()):
+		return
+	_closed = false
+	wallet = Wallet.new()
+	wallet.begin(practice)
+	if not practice:
+		GameState.flags["jeongseon_first_visit"] = true
+	for table in [baccarat_table, blackjack_table, slot_machine_game, roulette_table, big_wheel_game, dai_sai_table]:
+		if is_instance_valid(table):
+			table.wallet = wallet
+	_record_button.visible = practice
+	_room_title.text = _tr("정선 카지노", "Jeongseon Casino")
 	visible = true
 	_floor_time = 0.0
 	_last_sign_time = -1.0
@@ -137,7 +156,7 @@ func open() -> void:
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 1.0, 0.25).set_trans(Tween.TRANS_SINE)
 	AudioManager.play_ui_open()
-	_entry_balance = GameState.money
+	_entry_balance = wallet.money
 	_table_peaks.clear()
 	_session_rounds = 0
 	_session_games = []
@@ -145,6 +164,42 @@ func open() -> void:
 	_active_game = null
 	_refresh_balance()
 	_refresh_pad_cursor()
+
+	if practice and wallet.money < 1000:
+		_show_records()
+	elif not practice and wallet.row.is_empty() and is_instance_valid(baccarat_table):
+		Sheet.new().budget(self, _set_limit, _close)
+
+
+func _set_limit(limit: int) -> void:
+	wallet.set_limit(limit)
+	_refresh_balance()
+
+
+func _show_records() -> void:
+	if visible and wallet.practice and not is_instance_valid(_glossary_overlay):
+		Sheet.new().records(self, wallet.book, _confirm_reset)
+
+
+func _confirm_reset() -> void:
+	var sheet := Sheet.new()
+	sheet.show_on(self, "confirm", _show_records)
+	sheet.note("retain")
+	sheet.actions("reset", _reset_trial)
+
+
+func _reset_trial() -> void:
+	if not wallet.practice or is_instance_valid(_active_game):
+		return
+	wallet.book.reset()
+	wallet.chips = wallet.book.current.balance
+	_refresh_pad_cursor()
+	_session_rounds = 0
+	_session_games.clear()
+	_table_peaks.clear()
+	_entry_balance = wallet.money
+	_refresh_balance()
+
 
 func _input(event: InputEvent) -> void:
 	ControllerHints.route_table_stick(event, self)
@@ -176,6 +231,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_glossary_overlay.queue_free()
 			_glossary_overlay = null
 			handled = true
+	elif wallet.practice and (ControllerHints.major_direction(event) > 0 or (event is InputEventKey and event.pressed and event.keycode == KEY_R)):
+		_show_records()
+		handled = true
 	elif event.is_action_pressed("ui_up"):
 		handled = _pad_move_game(-3)
 	elif event.is_action_pressed("ui_down"):
@@ -230,24 +288,32 @@ func _pad_show_selected_rules() -> bool:
 
 func _close() -> void:
 	# 규칙만 보고 나온 경우는 런 상태를 바꾸지 않는다.
-	if _session_rounds > 0:
-		var delta: float = GameState.money - _entry_balance
+	if _closed or is_instance_valid(_active_game):
+		return
+	_closed = true
+	if not wallet.practice and _session_rounds > 0:
+		var delta: float = wallet.money - _entry_balance
 		if delta <= -500000:
 			GameState.flags["jeongseon_session_loss"] = true
 		elif delta >= 1000000:
 			GameState.flags["jeongseon_session_win"] = true
-		GameState.modify_hidden_stat("addiction_tendency", 3)
+		wallet.finish()
 	BGMPlayer.leave_casino_music()
 	BGMPlayer.leave_activity_ambience("casino", true)
 	visible = false
-	emit_signal("closed")
+	if wallet.practice:
+		if wallet.book.dirty:
+			wallet.book.store()
+		practice_closed.emit()
+	else:
+		closed.emit()
 
 func _refresh_balance() -> void:
 	if _balance_lbl:
-		_balance_lbl.text = _tr("잔액: %s", "Balance: %s") % Readout.won(float(GameState.money))
-		UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(GameState.money))
+		_balance_lbl.text = _tr("잔액: %s", "Balance: %s") % Readout.won(float(wallet.money))
+		UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(wallet.money))
 	if _session_lbl:
-		var delta: int = GameState.money - _entry_balance
+		var delta: int = wallet.money - _entry_balance
 		if delta > 0:
 			_session_lbl.text = "+%s" % Readout.won(float(delta))
 			_session_lbl.add_theme_color_override("font_color", Color("#3de87a"))
@@ -257,6 +323,21 @@ func _refresh_balance() -> void:
 		else:
 			_session_lbl.text = _tr("±0원", "±KRW 0")
 			_session_lbl.add_theme_color_override("font_color", Color(0.55, 0.55, 0.6))
+
+	if wallet.practice:
+		_room_title.text = Sheet.line("reached" if wallet.book.reached_goal() else "goal")
+		_balance_lbl.text = Sheet.line("chips") % wallet.amount(wallet.money)
+		_session_lbl.text = wallet.book.growth()
+		UIStyle.override_color(_session_lbl, "font_color", Readout.sign_color(wallet.money - Wallet.Book.START))
+		_tip.text = Sheet.line("trial") if not wallet.book.dirty else Sheet.line("failed")
+	elif not wallet.row.is_empty():
+		_session_lbl.text = Readout.won(wallet.row.net, true)
+		UIStyle.override_color(_session_lbl, "font_color", Readout.cash_color(wallet.row.net))
+		_tip.text = Sheet.line("cap") + "  " + Readout.won(wallet.row.limit) + "     /     "
+		_tip.text += Sheet.line("margin") % Readout.won(maxi(0, wallet.row.limit + wallet.row.net))
+		if wallet.row.over > 0:
+			_tip.text += "     ·     " + Sheet.line("broken")
+
 
 func _refresh_pad_cursor(update_selection := true) -> void:
 	var show_cursor := _should_show_pad_cursor()
@@ -283,7 +364,10 @@ func _refresh_pad_cursor(update_selection := true) -> void:
 				ControllerHints.west(),
 				ControllerHints.east(),
 			]
-	if update_selection and show_cursor and is_instance_valid(_msg_lbl) and not _game_entries.is_empty():
+	if wallet.practice:
+		_record_button.text = (ControllerHints.trigger_r() if show_cursor else "R") + "  " + Sheet.line("trial_stats")
+		_msg_lbl.text = Sheet.line("tries") % wallet.book.life.attempts + "      /      " + Sheet.line("peak") + "  " + wallet.amount(wallet.book.current.peak) + "      /      " + Sheet.line("all_best") + "  " + wallet.amount(wallet.book.life.peak)
+	elif update_selection and show_cursor and is_instance_valid(_msg_lbl) and not _game_entries.is_empty():
 		var entry: Dictionary = _game_entries[_pad_game_idx]
 		_msg_lbl.text = _tr("선택: %s", "Selected: %s") % str(entry.get("name", ""))
 
@@ -343,6 +427,7 @@ func _build_ui() -> void:
 	header.add_child(hrow)
 
 	var title_lbl := Label.new()
+	_room_title = title_lbl
 	title_lbl.text = _tr("정선 카지노", "Jeongseon Casino")
 	title_lbl.add_theme_font_size_override("font_size", 24)
 	title_lbl.add_theme_color_override("font_color", COLOR_GOLD)
@@ -371,15 +456,18 @@ func _build_ui() -> void:
 	_msg_lbl = Label.new()
 	_msg_lbl.text = _tr("원하는 게임을 선택하세요", "Choose a game")
 	_msg_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_msg_lbl.add_theme_font_size_override("font_size", 17)
-	_msg_lbl.add_theme_color_override("font_color", Color(0.7, 0.65, 0.8))
+	_msg_lbl.add_theme_font_size_override("font_size", 19)
+	_msg_lbl.add_theme_color_override("font_color", Readout.Brand.PAPER)
 	_msg_lbl.add_theme_constant_override("margin_top", 12)
 	_f(_msg_lbl)
-	root.add_child(_msg_lbl)
+	var message_strip := _make_panel(Color(Readout.Brand.INK, 0.91))
+	message_strip.custom_minimum_size.y = 32
+	message_strip.add_child(_msg_lbl)
+	root.add_child(message_strip)
 
 	# ── 게임 목록 (3열 그리드: Deck/720p에서도 두 행으로 완결) ──
 	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0, 12)
+	spacer.custom_minimum_size = Vector2(0, 5)
 	root.add_child(spacer)
 
 	var grid := GridContainer.new()
@@ -429,20 +517,27 @@ func _build_ui() -> void:
 	var bottom_row := HBoxContainer.new()
 	bottom_row.add_theme_constant_override("separation", 12)
 	var bottom_margin := MarginContainer.new()
-	bottom_margin.add_theme_constant_override("margin_left", 24)
-	bottom_margin.add_theme_constant_override("margin_right", 24)
-	bottom_margin.add_theme_constant_override("margin_bottom", 12)
+	bottom_margin.add_theme_constant_override("margin_top", 4)
+	bottom_margin.add_theme_constant_override("margin_bottom", 4)
 	bottom_margin.add_child(bottom_row)
-	root.add_child(bottom_margin)
+	var footer := _make_panel(Color(Readout.Brand.INK, 0.91))
+	footer.add_child(bottom_margin)
+	root.add_child(footer)
 	var tip_lbl := Label.new()
+	_tip = tip_lbl
 	tip_lbl.text = _tr("도박은 중독성이 있습니다. 적정 한도 내에서 즐기세요.", "Gambling is addictive. Set limits before you play.")
 	tip_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	tip_lbl.add_theme_font_size_override("font_size", 15)
+	tip_lbl.add_theme_font_size_override("font_size", 17)
 	tip_lbl.add_theme_color_override("font_color", Readout.MUTED)
 	tip_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tip_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_f(tip_lbl)
 	bottom_row.add_child(tip_lbl)
+	_record_button = _make_btn(Sheet.line("trial_stats"), "#544022")
+	_record_button.focus_mode = Control.FOCUS_NONE
+	_record_button.custom_minimum_size = Vector2(148, 44)
+	_record_button.pressed.connect(_show_records)
+	bottom_row.add_child(_record_button)
 	var gloss_btn := _make_btn(_tr("용어 설명", "Glossary"), "#1a1a2a")
 	gloss_btn.custom_minimum_size = Vector2(100, 32)
 	gloss_btn.pressed.connect(_show_casino_glossary)
@@ -850,7 +945,7 @@ func _on_sub_game_closed() -> void:
 		summary = _active_game.call("get_session_summary")
 	var rounds: int = maxi(0, int(summary.get("rounds", 0)))
 	if rounds > 0:
-		if _session_rounds == 0:
+		if not wallet.practice and _session_rounds == 0:
 			GameState.flags["jeongseon_session_loss"] = false
 			GameState.flags["jeongseon_session_win"] = false
 		_session_rounds += rounds
@@ -865,12 +960,18 @@ func _on_sub_game_closed() -> void:
 	visible = true
 	BGMPlayer.enter_casino_music("floor")
 	_refresh_balance()
+	if wallet.practice:
+		_refresh_pad_cursor()
+	if wallet.practice and wallet.money < 1000:
+		_show_records()
 
 func get_session_summary() -> Dictionary:
+	if wallet.practice:
+		return {}
 	return {
 		"game_id": "casino",
 		"rounds": _session_rounds,
-		"net": float(GameState.money - _entry_balance),
+		"net": float(wallet.money - _entry_balance),
 		"games": _session_games.duplicate(),
 		"table_peaks": _table_peaks.duplicate(),
 	}
@@ -942,7 +1043,7 @@ func _show_casino_glossary() -> void:
 
 	var TERMS := [
 		[_tr("하우스엣지", "House Edge"), _tr("카지노가 장기적으로 가져가는 수익 비율. 바카라 뱅커 1.06%, 블랙잭 기본전략 0.5%, 룰렛 2.70%. 오래 할수록 이 비율만큼 잃는 게 수학적 법칙이다.", "The long-term percentage the casino keeps. Banker baccarat is about 1.06%, basic-strategy blackjack about 0.5%, roulette 2.70%. The longer you play, the more the math asserts itself.")],
-		[_tr("RTP", "RTP"), _tr("Return To Player. 100만원 투입 시 장기적으로 돌아오는 금액 비율. 슬롯 RTP 90%면 이론상 90만원 반환. 단기에선 크게 벗어날 수 있다.", "Return To Player. If a slot has 90% RTP, KRW 1,000,000 wagered returns KRW 900,000 in theory over the long run. Short-term results can swing wildly.")],
+		[_tr("RTP", "RTP"), Sheet.line("rtp") if wallet.practice else _tr("Return To Player. 100만원 투입 시 장기적으로 돌아오는 금액 비율. 슬롯 RTP 90%면 이론상 90만원 반환. 단기에선 크게 벗어날 수 있다.", "Return To Player. If a slot has 90% RTP, KRW 1,000,000 wagered returns KRW 900,000 in theory over the long run. Short-term results can swing wildly.")],
 		[_tr("배당률", "Payout"), _tr("배팅 금액 대비 당첨 시 받는 배수. 룰렛 단일 숫자 35:1, 빅휠 조커 45:1, 블랙잭 내추럴 1.5:1.", "The multiplier paid when a bet wins. Roulette straight number pays 35:1, Big Wheel joker 45:1, blackjack natural 1.5:1.")],
 		[_tr("내추럴 (바카라)", "Natural (Baccarat)"), _tr("처음 두 장의 점수가 8 또는 9인 경우. 추가 카드를 받지 않고 점수를 비교한다. 높은 쪽이 이기며, 점수가 같을 때만 무승부.", "A total of 8 or 9 on the first two cards. No more cards are drawn. The higher total wins; only equal totals tie.")],
 		[_tr("커미션 (바카라)", "Commission (Baccarat)"), _tr("뱅커 승리 시 카지노가 가져가는 수수료, 통상 5%. 뱅커 배당률이 0.95:1인 이유.", "The fee the casino takes on Banker wins, usually 5%. This is why Banker pays 0.95:1 instead of even money.")],

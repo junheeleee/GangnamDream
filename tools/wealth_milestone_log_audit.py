@@ -58,7 +58,7 @@ def errors(after):
     var total = money
     for asset_id in portfolio:
         var holding: Dictionary = portfolio[asset_id]
-        total += float(holding.get("quantity", 0.0)) * float(market_prices.get(asset_id, holding.get("avg_price", 0.0)))
+        total += PORTFOLIO_MATH.position_equity(holding, float(market_prices.get(asset_id, holding.get("avg_price", 0.0))))
     return total + housing_deposit(housing) + R3_PROPERTY.asset_value(r3_property_settlement) \\
     + preload("res://systems/LifePaths.gd").equity_value() - get_loan_total()
 """)
@@ -99,7 +99,8 @@ def self_test(after, script, scene):
     for before, changed in (
         ("total_now >= 2_000_000_000", "total_now >= 1_900_000_000"),
         ('flags["asset_2b_reached"] = true', 'flags["asset_2b_reached"] = false'),
-        ("total += float", "total -= float"),
+        ("total += PORTFOLIO_MATH.position_equity", "total -= PORTFOLIO_MATH.position_equity"),
+        ("total += PORTFOLIO_MATH.position_equity", "total += float"),
         ("return total + housing_deposit(housing) + R3_PROPERTY.asset_value(r3_property_settlement)", "return total"),
         (".equity_value() - get_loan_total()", ".equity_value() + get_loan_total()"),
         ('+ preload("res://systems/LifePaths.gd").equity_value()', ""),

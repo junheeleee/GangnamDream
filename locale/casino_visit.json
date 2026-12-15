@@ -1,0 +1,408 @@
+{
+  "budget": {
+    "ko": "오늘 얼마까지 잃어도 될까?",
+    "en": "How much can I afford to lose tonight?",
+    "ja": "今日はどこまでなら負けても大丈夫だろう？",
+    "zh-CN": "今天最多能承受多少损失？",
+    "zh-TW": "今天最多能承受多少損失？"
+  },
+  "policy": {
+    "ko": "게임을 바꾸거나 다시 들어와도 오늘 정한 한도는 그대로예요.",
+    "en": "Your loss limit applies across all tables and return visits tonight.",
+    "ja": "今夜の損失上限は、台を移っても再入場しても変わりません。",
+    "zh-CN": "今晚换桌或再次入场，亏损上限不变。",
+    "zh-TW": "今晚換桌或再次入場，虧損上限不變。"
+  },
+  "bills": {
+    "ko": "한 달 고정비",
+    "en": "Monthly bills",
+    "ja": "月の固定費",
+    "zh-CN": "每月固定开支",
+    "zh-TW": "每月固定開銷"
+  },
+  "headroom": {
+    "ko": "고정비를 빼고 남는 돈",
+    "en": "After bills",
+    "ja": "固定費を引いた残り",
+    "zh-CN": "扣除固定开支后",
+    "zh-TW": "扣除固定開銷後"
+  },
+  "cash": {
+    "ko": "현재 잔액",
+    "en": "Cash",
+    "ja": "残高",
+    "zh-CN": "当前余额",
+    "zh-TW": "目前餘額"
+  },
+  "cap": {
+    "ko": "오늘의 손실 한도",
+    "en": "Tonight’s loss limit",
+    "ja": "今夜の損失上限",
+    "zh-CN": "今晚亏损上限",
+    "zh-TW": "今晚虧損上限"
+  },
+  "set": {
+    "ko": "이 금액으로 정하기",
+    "en": "Set limit",
+    "ja": "この金額に決める",
+    "zh-CN": "设为上限",
+    "zh-TW": "設為上限"
+  },
+  "leave": {
+    "ko": "돌아가기",
+    "en": "Go back",
+    "ja": "戻る",
+    "zh-CN": "返回",
+    "zh-TW": "返回"
+  },
+  "small": {
+    "ko": "한 판에 필요한 최소 금액이 부족해요.",
+    "en": "You don’t have enough for the smallest bet.",
+    "ja": "最低賭け金に届きません。",
+    "zh-CN": "余额不足最低下注额。",
+    "zh-TW": "餘額不足最低下注額。"
+  },
+  "spent": {
+    "ko": "이 판을 지면 한도를 넘어요",
+    "en": "A loss would exceed your limit",
+    "ja": "負けると上限を超えます",
+    "zh-CN": "这局输了就会超出上限",
+    "zh-TW": "這局輸了就會超出上限"
+  },
+  "beyond": {
+    "ko": "생활비까지 걸게 돼요",
+    "en": "Your bills are at risk",
+    "ja": "生活費に手をつけることになります",
+    "zh-CN": "这笔下注会动用生活费",
+    "zh-TW": "這筆下注會動用生活費"
+  },
+  "borrowed": {
+    "ko": "이번 주에 빌린 돈까지 걸게 돼요.",
+    "en": "This bet could draw on money borrowed this week.",
+    "ja": "今週借りたお金にも手をつけることになります。",
+    "zh-CN": "这笔下注可能会用到本周借的钱。",
+    "zh-TW": "這筆下注可能會用到本週借的錢。"
+  },
+  "recover": {
+    "ko": "다시 돈을 걸면 그동안 도박을 끊어 온 기록이 끝나요. 상태에 따라 이야기가 여기서 끝날 수도 있어요.",
+    "en": "Placing a bet breaks your recovery streak and could end your story.",
+    "ja": "賭けると断ってきた記録が途切れます。状態によっては物語が終わります。",
+    "zh-CN": "再次下注会中断戒赌记录，也可能导致故事结束。",
+    "zh-TW": "再次下注會中斷戒賭紀錄，也可能導致故事結束。"
+  },
+  "pause": {
+    "ko": "다시 돈을 걸까?",
+    "en": "Do I want to bet again?",
+    "ja": "また賭ける？",
+    "zh-CN": "要重新下注吗？",
+    "zh-TW": "要重新下注嗎？"
+  },
+  "keep": {
+    "ko": "베팅 보류",
+    "en": "Hold off",
+    "ja": "見送る",
+    "zh-CN": "暂不下注",
+    "zh-TW": "暫不下注"
+  },
+  "approve": {
+    "ko": "이번 한 판만 허용",
+    "en": "Allow this bet only",
+    "ja": "今回だけ賭ける",
+    "zh-CN": "仅允许这一次",
+    "zh-TW": "僅允許這一次"
+  },
+  "risk": {
+    "ko": "최대 손실",
+    "en": "At stake",
+    "ja": "最大損失",
+    "zh-CN": "最大损失",
+    "zh-TW": "最大損失"
+  },
+  "net": {
+    "ko": "오늘 손익",
+    "en": "Net tonight",
+    "ja": "今夜の収支",
+    "zh-CN": "今晚盈亏",
+    "zh-TW": "今晚損益"
+  },
+  "left": {
+    "ko": "지면 남는 돈",
+    "en": "Cash if you lose",
+    "ja": "負けた後の残高",
+    "zh-CN": "若输掉，剩余",
+    "zh-TW": "若輸掉，剩餘"
+  },
+  "margin": {
+    "ko": "한도까지 %s",
+    "en": "%s left to limit",
+    "ja": "上限まで %s",
+    "zh-CN": "距上限 %s",
+    "zh-TW": "距上限 %s"
+  },
+  "broken": {
+    "ko": "한도를 넘겨 베팅했어요",
+    "en": "You went over your limit",
+    "ja": "上限を超えて賭けました",
+    "zh-CN": "已超出下注上限",
+    "zh-TW": "已超出下注上限"
+  },
+  "kept": {
+    "ko": "정한 한도를 지켰어요",
+    "en": "You stayed within your limit",
+    "ja": "上限を守りました",
+    "zh-CN": "未超出上限",
+    "zh-TW": "未超出上限"
+  },
+  "trip": {
+    "ko": "정선으로 혼자 가기",
+    "en": "Visit Jeongseon solo",
+    "ja": "一人で旌善へ",
+    "zh-CN": "独自去旌善",
+    "zh-TW": "獨自去旌善"
+  },
+  "bus": {
+    "ko": "정선행 버스",
+    "en": "Bus to Jeongseon",
+    "ja": "旌善行きのバス",
+    "zh-CN": "开往旌善的巴士",
+    "zh-TW": "開往旌善的巴士"
+  },
+  "solo": {
+    "ko": "그때 상철 씨한텐 안 간다고 했는데. 오늘은 혼자 다녀올까?",
+    "en": "I turned down Sangchul’s invitation. Maybe I’ll go on my own today.",
+    "ja": "あの時はサンチョルさんの誘いを断ったけど、今日は一人で行ってみようか。",
+    "zh-CN": "上次我拒绝了尚哲的邀请。今天要不要自己去看看？",
+    "zh-TW": "上次我拒絕了尚哲的邀請。今天要不要自己去看看？"
+  },
+  "enter": {
+    "ko": "들어가기",
+    "en": "Enter",
+    "ja": "入る",
+    "zh-CN": "进入",
+    "zh-TW": "進入"
+  },
+  "practice": {
+    "ko": "카지노 연습 모드",
+    "en": "Casino practice",
+    "ja": "カジノ練習モード",
+    "zh-CN": "赌场练习模式",
+    "zh-TW": "賭場練習模式"
+  },
+  "trial": {
+    "ko": "첫 베팅은 한 판에 최대 50만 P예요. 본편 잔액과 업적, 수집품은 그대로예요.",
+    "en": "Opening limit 500K P. Story funds, achievements and items stay separate.",
+    "ja": "最初のベットは合計50万 P まで。本編のお金・実績・収集品には影響しません。",
+    "zh-CN": "每局初始投注上限50万 P，不影响正篇余额、成就和收藏。",
+    "zh-TW": "每局初始下注上限50萬 P，不影響本篇餘額、成就和收藏。"
+  },
+  "chip_name": {
+    "ko": "포인트",
+    "en": "Points",
+    "ja": "ポイント",
+    "zh-CN": "积分",
+    "zh-TW": "點數"
+  },
+  "chips": {
+    "ko": "연습 잔액 %s",
+    "en": "Practice %s",
+    "ja": "練習残高 %s",
+    "zh-CN": "练习余额 %s",
+    "zh-TW": "練習餘額 %s"
+  },
+  "trial_stats": {
+    "ko": "연습 기록",
+    "en": "Practice stats",
+    "ja": "練習記録",
+    "zh-CN": "练习记录",
+    "zh-TW": "練習紀錄"
+  },
+  "game": {
+    "ko": "게임",
+    "en": "Game",
+    "ja": "ゲーム",
+    "zh-CN": "游戏",
+    "zh-TW": "遊戲"
+  },
+  "best": {
+    "ko": "한 판 최고 이익",
+    "en": "Best round",
+    "ja": "最高利益",
+    "zh-CN": "单局最高盈利",
+    "zh-TW": "單局最高獲利"
+  },
+  "reset": {
+    "ko": "1,000만 P로 다시 시작",
+    "en": "Restart with 10M P",
+    "ja": "1,000万 P でやり直す",
+    "zh-CN": "以1,000万 P 重新开始",
+    "zh-TW": "以1,000萬 P 重新開始"
+  },
+  "baccarat": {
+    "ko": "바카라",
+    "en": "Baccarat",
+    "ja": "バカラ",
+    "zh-CN": "百家乐",
+    "zh-TW": "百家樂"
+  },
+  "blackjack": {
+    "ko": "블랙잭",
+    "en": "Blackjack",
+    "ja": "ブラックジャック",
+    "zh-CN": "二十一点",
+    "zh-TW": "二十一點"
+  },
+  "roulette": {
+    "ko": "룰렛",
+    "en": "Roulette",
+    "ja": "ルーレット",
+    "zh-CN": "轮盘",
+    "zh-TW": "輪盤"
+  },
+  "bigwheel": {
+    "ko": "빅휠",
+    "en": "Big Wheel",
+    "ja": "ビッグホイール",
+    "zh-CN": "大转盘",
+    "zh-TW": "大轉盤"
+  },
+  "slot": {
+    "ko": "슬롯머신",
+    "en": "Slots",
+    "ja": "スロット",
+    "zh-CN": "老虎机",
+    "zh-TW": "角子機"
+  },
+  "daisai": {
+    "ko": "다이사이",
+    "en": "Sic Bo",
+    "ja": "大小",
+    "zh-CN": "骰宝",
+    "zh-TW": "骰寶"
+  },
+  "peak": {
+    "ko": "이번 도전 최고",
+    "en": "Run peak",
+    "ja": "今回の最高額",
+    "zh-CN": "本次最高",
+    "zh-TW": "本次最高"
+  },
+  "all_best": {
+    "ko": "역대 최고",
+    "en": "All-time peak",
+    "ja": "歴代最高額",
+    "zh-CN": "历史最高",
+    "zh-TW": "歷史最高"
+  },
+  "confirm": {
+    "ko": "이번 연습 기록을 초기화할까요?",
+    "en": "Reset this practice run?",
+    "ja": "今回の練習記録をリセットしますか？",
+    "zh-CN": "要重置本次练习记录吗？",
+    "zh-TW": "要重設本次練習紀錄嗎？"
+  },
+  "retain": {
+    "ko": "이번 기록을 지우고 1,000만 P로 다시 시작해요. 누적 도전 횟수와 역대 최고 잔액, 게임별 전체 기록은 남아요.",
+    "en": "Restart with 10M P and clear this run. Your attempt count, all-time peak and lifetime game records stay.",
+    "ja": "今回の記録を消して1,000万 P でやり直します。挑戦回数、歴代最高ポイント、各ゲームの通算成績は残ります。",
+    "zh-CN": "清除本次记录，以1,000万 P 重新开始。累计挑战次数、历史最高积分和各项游戏的累计记录会保留。",
+    "zh-TW": "清除本次紀錄，以1,000萬 P 重新開始。累計挑戰次數、歷史最高點數和各遊戲的累計紀錄會保留。"
+  },
+  "this_run": {
+    "ko": "이번 도전",
+    "en": "This run",
+    "ja": "今回",
+    "zh-CN": "本次挑战",
+    "zh-TW": "本次挑戰"
+  },
+  "all_runs": {
+    "ko": "전체 기록",
+    "en": "All runs",
+    "ja": "通算",
+    "zh-CN": "累计记录",
+    "zh-TW": "累計紀錄"
+  },
+  "profit": {
+    "ko": "이번 손익",
+    "en": "Run profit",
+    "ja": "今回の収支",
+    "zh-CN": "本次盈亏",
+    "zh-TW": "本次損益"
+  },
+  "current": {
+    "ko": "연습 잔액",
+    "en": "Practice balance",
+    "ja": "練習残高",
+    "zh-CN": "练习余额",
+    "zh-TW": "練習餘額"
+  },
+  "stats_hint": {
+    "ko": "게임별 기록은 승리 횟수와 전체 판수로 표시돼요.",
+    "en": "Game stats show wins / rounds played.",
+    "ja": "ゲーム別に勝利数と総プレイ数を表示します。",
+    "zh-CN": "各游戏按胜局数 / 总局数显示。",
+    "zh-TW": "各遊戲以勝局數 / 總局數顯示。"
+  },
+  "failed": {
+    "ko": "연습 기록을 저장하지 못했어요.",
+    "en": "Practice records could not be saved.",
+    "ja": "練習記録を保存できませんでした。",
+    "zh-CN": "未能保存练习记录。",
+    "zh-TW": "無法儲存練習紀錄。"
+  },
+  "goal": {
+    "ko": "1,000만 P로 1억 P 도전",
+    "en": "10M P to 100M P",
+    "ja": "1,000万 P から1億 P へ",
+    "zh-CN": "从1,000万 P 到1亿 P",
+    "zh-TW": "從1,000萬 P 到1億 P"
+  },
+  "reached": {
+    "ko": "1억 P 달성",
+    "en": "100M P reached",
+    "ja": "1億 P 達成",
+    "zh-CN": "已达到1亿 P",
+    "zh-TW": "已達到1億 P"
+  },
+  "tries": {
+    "ko": "누적 도전 %d회",
+    "en": "Attempts  %d",
+    "ja": "挑戦 %d 回",
+    "zh-CN": "累计挑战 %d 次",
+    "zh-TW": "累計挑戰 %d 次"
+  },
+  "short": {
+    "ko": "포인트가 부족해요.",
+    "en": "Not enough points.",
+    "ja": "ポイントが足りません。",
+    "zh-CN": "积分不足。",
+    "zh-TW": "點數不足。"
+  },
+  "practice_cap": {
+    "ko": "이번 판에 걸 수 있는 포인트는 합쳐서 50만 P까지예요.",
+    "en": "All bets combined are limited to 500K P per round.",
+    "ja": "1回のベットは合計50万 P までです。",
+    "zh-CN": "每局合计最多可投注50万 P。",
+    "zh-TW": "每局合計最多可下注50萬 P。"
+  },
+  "ten_thousand": {
+    "ko": "만 P",
+    "en": "0K P",
+    "ja": "万 P",
+    "zh-CN": "万 P",
+    "zh-TW": "萬 P"
+  },
+  "rtp": {
+    "ko": "장기 평균 환급률이에요. 90%라면 총 100만 P를 걸었을 때 이론상 평균 90만 P를 돌려받아요. 한 판의 결과는 크게 다를 수 있어요.",
+    "en": "The long-run share of stakes returned. At 90% RTP, 1,000,000 P in wagers returns 900,000 P on average. Individual results vary.",
+    "ja": "長期的な還元率です。90%なら累計100万 P のベットに対し、理論上の平均払い戻しは90万 P です。短期の結果は大きく変動します。",
+    "zh-CN": "长期平均返还率。若为90%，每累计投注100万 P，理论上平均返还90万 P。短期结果可能相差很大。",
+    "zh-TW": "長期平均返還率。若為90%，每累計下注100萬 P，理論上平均返還90萬 P。短期結果可能相差很大。"
+  },
+  "mode": {
+    "ko": "연습 모드",
+    "en": "PRACTICE",
+    "ja": "練習モード",
+    "zh-CN": "练习模式",
+    "zh-TW": "練習模式"
+  }
+}

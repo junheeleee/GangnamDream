@@ -1,4 +1,5 @@
 extends Control
+var wallet := preload("res://systems/CasinoWallet.gd").new()
 const FloorLights := preload("res://scenes/JeongseonCasino.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## BigWheelGame — 빅식스 휠 카지노 게임.
@@ -138,14 +139,17 @@ func open() -> void:
 	_history = []
 	set_process(false)
 	visible = true
-	TutorialOverlay.maybe_show("bigwheel", self)
+	if not wallet.practice:
+		TutorialOverlay.maybe_show("bigwheel", self)
 	_refresh()
 
 func _on_exit() -> void:
+	if wallet.pending:
+		return
 	if _phase == Phase.SPINNING:
 		return
 	if _rounds > 0:
-		MetaProgression.record_minigame_play("bigwheel")
+		wallet.record_minigame_play("bigwheel")
 	set_process(false)
 	visible = false
 	closed.emit()
@@ -318,14 +322,15 @@ func _pad_cancel() -> bool:
 func _pad_cycle_stake(direction: int) -> bool:
 	if _phase != Phase.IDLE:
 		return true
-	var idx := STAKE_OPTIONS.find(_stake)
+	var options := wallet.stakes(STAKE_OPTIONS)
+	var idx := options.find(_stake)
 	if idx < 0:
 		idx = 1
-	var next_idx := clampi(idx + direction, 0, STAKE_OPTIONS.size() - 1)
+	var next_idx := clampi(idx + direction, 0, options.size() - 1)
 	if next_idx == idx:
 		return true
-	_select_stake(int(STAKE_OPTIONS[next_idx]))
-	_flash_msg(_tr("베팅 금액: %s", "Stake: %s") % GameState.format_money(float(_stake)), "#d8dbe8")
+	_select_stake(int(options[next_idx]))
+	_flash_msg(_tr("베팅 금액: %s", "Stake: %s") % wallet.label(float(_stake)), "#d8dbe8")
 	return true
 
 func _pad_show_rules() -> bool:
@@ -359,13 +364,15 @@ func _do_spin() -> void:
 		return
 	if _bet_segment < 0:
 		_flash_msg(_tr("세그먼트를 먼저 선택해 주세요", "Choose a segment first"), "#e8c45d"); return
-	if int(GameState.money) < _stake:
-		_flash_msg(_tr("현금이 부족합니다", "Not enough cash"), "#e85d5d"); return
+	if int(wallet.money) < _stake:
+		_flash_msg(wallet.Sheet.line("short") if wallet.practice else _tr("현금이 부족합니다", "Not enough cash"), "#e85d5d"); return
 
+	if not wallet.authorize(self, _stake, _do_spin):
+		return
 	_phase = Phase.SPINNING
 	if is_instance_valid(_leave_button):
 		_leave_button.disabled = true
-	GameState.add_money(-float(_stake))
+	wallet.add_money(-float(_stake))
 	AudioManager.play_haptic(&"commit_wager")
 	_quiet_wheel = bool(SaveManager.get_setting("reduce_motion", false))
 
@@ -413,17 +420,15 @@ func _finish_spin() -> void:
 
 	if won:
 		var gain: int = int(float(wagered) * payout)
-		GameState.add_money(float(wagered + gain))
+		wallet.add_money(float(wagered + gain))
 		_net  += float(gain)
 		_wins += 1
 		AudioManager.play("chip_collect")
 		AudioManager.play_casino_result(float(gain), float(wagered), payout >= 45.0)
-		GameState.modify_hidden_stat("gambling_tendency", 2)
 	else:
 		_net    -= float(wagered)
 		_losses += 1
 		AudioManager.play_casino_result(-float(wagered), float(wagered))
-		GameState.modify_hidden_stat("addiction_tendency", 2)
 
 	_rounds += 1
 	_flash_timer = 1.5
@@ -431,8 +436,8 @@ func _finish_spin() -> void:
 	if _history.size() > HISTORY_MAX:
 		_history.pop_front()
 
-	MetaProgression.record_minigame_play("bigwheel")
-	GameState.stats_changed.emit()
+	wallet.record_minigame_play("bigwheel")
+	wallet.settle("bigwheel", wagered, float(wagered) * payout if won else -float(wagered))
 
 	_refresh()
 
@@ -449,7 +454,7 @@ func _finish_spin() -> void:
 		# 카운트업 애니메이션 (0.6초)
 		_count_label_ref = _msg_lbl
 		_msg_lbl.add_theme_color_override("font_color", Color("#3de87a"))
-		_msg_lbl.text = _tr("당첨!  %s배   +%s", "Win!  %s x   +%s") % [_segment_display_label(seg), _tr("0원", "₩0")]
+		_msg_lbl.text = _tr("당첨!  %s배   +%s", "Win!  %s x   +%s") % [_segment_display_label(seg), wallet.amount(0) if wallet.practice else _tr("0원", "₩0")]
 		_msg_lbl.visible = true
 		_animate_winnings(win_amount, _msg_lbl)
 	else:
@@ -508,7 +513,7 @@ func _update_count_label(val: int) -> void:
 		var seg: int = _result_seg
 		var lbl_str: String = _segment_display_label(seg)
 		_count_label_ref.text = _tr("당첨!  %s배   +%s", "Win!  %s x   +%s") % [
-			lbl_str, Readout.won(float(val))]
+			lbl_str, wallet.amount(float(val))]
 
 # ── UI 빌드 ──────────────────────────────────────────────────
 func _build_ui() -> void:
@@ -674,7 +679,7 @@ func _build_ui() -> void:
 		var captured_s: int    = s
 		var selected_now: bool = (s == _stake)
 		var sb := _make_btn(
-			GameState.format_money_compact(s),
+			wallet.compact(s),
 			func(): _select_stake(captured_s),
 			"#2a1a0a" if selected_now else "#100a04",
 			"#f39c12" if selected_now else "#2a1a08"
@@ -860,11 +865,11 @@ func _draw_result_plate(pos: Vector2, font: Font, ticket := false) -> void:
 	var accent := Color("#f39c12")
 	var title := "BIG WHEEL"
 	var body := "SPIN" if _bet_segment >= 0 else "—"
-	var sub: String = _tr("베팅 구역 선택", "Choose Segment") if _bet_segment < 0 else _tr("베팅 금액", "Stake") + "  " + GameState.format_money(_stake)
+	var sub: String = _tr("베팅 구역 선택", "Choose Segment") if _bet_segment < 0 else _tr("베팅 금액", "Stake") + "  " + wallet.label(_stake)
 	if ticket:
 		title = _tr("베팅", "Bet")
 		body = _segment_display_label(_bet_segment) if _bet_segment >= 0 else "—"
-		sub = GameState.format_money(_stake)
+		sub = wallet.label(_stake)
 		if _bet_segment >= 0:
 			accent = Color(SEG_COLORS[_bet_segment]).lightened(0.32)
 	elif _phase == Phase.SPINNING:
@@ -902,7 +907,7 @@ func _refresh_hud() -> void:
 		[Readout.word("round"), str(_rounds), Readout.Brand.PAPER],
 		["W", str(_wins), Readout.GAIN], ["L", str(_losses), Readout.LOSS]]
 	if _phase == Phase.SPINNING: stats.append(["", _tr("스핀 중", "Spinning"), Readout.Brand.GOLD])
-	Readout.table(_hud_lbl, _net, stats)
+	Readout.table(_hud_lbl, _net, stats, wallet)
 
 func _refresh_seg_btns() -> void:
 	for i in range(_seg_btns.size()):
@@ -954,6 +959,8 @@ func _refresh_stake_btns() -> void:
 		var amount: int = entry["amount"]
 		if not is_instance_valid(btn):
 			continue
+		btn.visible = not wallet.practice or amount <= wallet.Book.OPENING_LIMIT
+		btn.text = wallet.compact(amount)
 		var sel: bool = (amount == _stake)
 		var st := StyleBoxFlat.new()
 		st.bg_color = Color("#2a1a0a") if sel else Color("#100a04")
@@ -972,7 +979,7 @@ func _refresh_stake_btns() -> void:
 func _refresh_spin_btn() -> void:
 	if not is_instance_valid(_spin_btn):
 		return
-	var can_spin: bool = (_phase == Phase.IDLE and _bet_segment >= 0 and int(GameState.money) >= _stake)
+	var can_spin: bool = (_phase == Phase.IDLE and _bet_segment >= 0 and int(wallet.money) >= _stake)
 	_spin_btn.disabled = not can_spin
 	var st := StyleBoxFlat.new()
 	if can_spin:
@@ -1053,8 +1060,8 @@ func _refresh_history() -> void:
 
 func _refresh_balance() -> void:
 	if is_instance_valid(_balance_lbl):
-		Readout.metrics(_balance_lbl, [[Readout.title("bank"), Readout.won(GameState.money), Readout.cash_color(GameState.money)],
-			[Readout.word("stake"), GameState.format_money(_stake), Readout.Brand.PAPER]])
+		Readout.metrics(_balance_lbl, [[wallet.caption() if wallet.practice else Readout.title("bank"), wallet.amount(wallet.money), Readout.cash_color(wallet.money)],
+			[Readout.word("stake"), wallet.label(_stake), Readout.Brand.PAPER]])
 
 # ── UI 헬퍼 ──────────────────────────────────────────────────
 func _segment_display_label(seg: int) -> String:
