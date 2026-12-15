@@ -350,7 +350,7 @@
     "zh-TW": "本季營業利潤　預期 %s　→　實際 %s"
   },
   "desk.caution": {
-    "ko": "이익은 전년 동기 대비예요. 발표 전 기대가 높으면 이익이 늘어도 주가가 떨어질 수 있어요.",
+    "ko": "전년 동기보다 더 벌어도 기대에 못 미치면 주가가 내릴 수 있어요.",
     "en": "Profit changes are year on year. A strong quarter can still fall short of expectations.",
     "ja": "利益は前年同期比。増益でも期待に届かなければ株価が下がることがあります。",
     "zh-CN": "利润按同比计算。即使利润增长，低于预期也可能导致股价下跌。",
@@ -385,14 +385,14 @@
     "zh-TW": "資料中心出貨量 %s"
   },
   "desk.homes": {
-    "ko": "대출 금리가 오르면 집을 사려는 사람도, 새로 건물을 살 리츠도 자금 마련이 어려워져요.",
+    "ko": "금리가 오르면 집을 사는 사람도 건물을 사는 리츠도 이자 부담이 커져요.",
     "en": "Higher borrowing costs squeeze both home buyers and property funds.",
     "ja": "金利上昇は住宅購入者にも、物件を取得するREITにも負担です。",
     "zh-CN": "借贷成本上升，买房人和购置物业的房产基金都会承压。",
     "zh-TW": "借貸成本上升，購屋族和購置物業的房產基金都會承壓。"
   },
   "desk.korea": {
-    "ko": "환율이 오르면 수출 기업엔 유리해도 수입 비용과 대출 부담까지 줄진 않아요.",
+    "ko": "환율이 오르면 수출엔 유리해도 수입 원가가 올라요. 이자도 따져 봐야죠.",
     "en": "A weaker won helps exporters, but imports and financing can eat into margins.",
     "ja": "ウォン安は輸出に有利でも、輸入費や金利負担が利益を削ることもあります。",
     "zh-CN": "韩元走弱有利于出口，但进口和融资成本会挤压利润。",
@@ -413,7 +413,7 @@
     "zh-TW": "在開發團隊學到的事。伺服器通過驗收，訂單才變成收入。"
   },
   "desk.finance": {
-    "ko": "회사에서 먼저 보는 건 지난 분기 숫자보다 이번에 빗나간 예상치다.",
+    "ko": "우리 팀은 실적이 예상과 얼마나 달랐는지부터 본다.",
     "en": "At work, we check the gap to expectations before last quarter’s numbers.",
     "ja": "職場では前期の数字より、まず予想との差を見る。",
     "zh-CN": "上班时，我们先看实际和预期的差距，再看上季数字。",

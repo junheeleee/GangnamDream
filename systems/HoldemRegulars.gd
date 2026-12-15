@@ -284,7 +284,7 @@ static func tell_seen(rid: String, k: int) -> String:
 		"yoon_boss:0": return _tr("윤 사장의 목소리가 커진다.", "Boss Yoon's voice gets louder.")
 		"yoon_boss:1": return _tr("윤 사장이 시계를 풀어 내려놓는다.", "Boss Yoon takes off his watch and sets it down.")
 		"do_manager:0": return _tr("도 실장이 칩을 두 번 만진다.", "Manager Do touches his chips twice.")
-		"do_manager:1": return _tr("도 실장이 말이 없다.", "Manager Do has gone quiet.")
+		"do_manager:1": return _tr("도 실장이 입을 다문다.", "Manager Do has gone quiet.")
 		"han_teacher:0": return _tr("한 선생이 물을 마신다.", "Ms. Han takes a sip of water.")
 		"han_teacher:1": return _tr("한 선생이 팟을 두 번 센다.", "Ms. Han counts the pot twice.")
 	return ""
