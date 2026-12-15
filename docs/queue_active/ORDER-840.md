@@ -5,7 +5,7 @@
 [완성 기준](../SYSTEMS_DESIGN.md) §2.
 설계 Claude, 구현·연출·번역 Codex. 수치는 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
 
-[x] 경마·정선 6종·홀덤 5언어. 경주·홀덤 각 96회·입력 60건. G5 Deck 가독성과 진동 확인.
+[x] 경마·정선 6종·홀덤 5언어. 경주·홀덤 각 96회·입력 60건. 실기 대기.
 [x] 정산·저장·판정. [실측과 현실 차이](../BALANCE.md#settlement840).
 
 [x] [정선 예산·회복·연습 분리](../BALANCE.md#casino-practice). G5 추격 체감.
@@ -14,7 +14,7 @@
 [x] [경마 추격·정선 자동 입력](../BALANCE.md#race-chase). 1천 시드·5언어.
 [x] [월말 12회·기준선 12회·패드 11화면](../queue_archive/ORDER-840-MIXED-20261215.md).
 
-[~] 착수 — 만지는 파일: 경마 좌석·회복·재방문·5년 비교. RaceTrack, ui/{CasinoSheet,FreeActivities}, Gamble{StakeLadder,Settlement}, GameState, YearFiveChoices, locale/{casino_visit,year_five_choices}, tools/{MonthlyMarketRun,MarketPadCheck,Gamble*Check}, 문서.
+[~] 착수 — 만지는 파일: 좌석·회복·5년. RaceTrack, ui/{CasinoSheet,FreeActivities}, Gamble{StakeLadder,Settlement}, GameState, YearFiveChoices, locale/{casino_visit,year_five_choices}, tools/{MonthlyMarketRun,MarketPadCheck,Gamble*Check}, ImageRegistry, racetrack_private, art_resolution_baseline, 문서.
 
 ## 2026-11-27 실측
 
