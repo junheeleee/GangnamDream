@@ -12,7 +12,9 @@
 [x] [정선 스페이드 핀](../BALANCE.md#casino-practice). 실버·골드 5언어·24조합.
 
 [x] [경마 추격·정선 자동 입력](../BALANCE.md#race-chase). 1천 시드·5언어.
-[x] [월말 12회·기준선 12회·패드 11화면](../queue_archive/ORDER-840-MIXED-20261215.md). 프라이빗 최소액·회복·실기 남음.
+[x] [월말 12회·기준선 12회·패드 11화면](../queue_archive/ORDER-840-MIXED-20261215.md).
+
+[~] 착수 — 만지는 파일: 경마 좌석·회복·재방문·5년 비교. RaceTrack, ui/{CasinoSheet,FreeActivities}, Gamble{StakeLadder,Settlement}, CasinoRisk, YearFiveChoices, HorseWorld, locale/{casino_visit,year_five_choices}, tools/{MonthlyMarketRun,MarketPadCheck,Gamble*Check}, 문서.
 
 ## 2026-11-27 실측
 
