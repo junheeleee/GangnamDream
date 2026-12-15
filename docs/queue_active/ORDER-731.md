@@ -1,9 +1,11 @@
 # ORDER-731 — M40 자동 월초 경계
 
-2026-11-13 20:29 KST 같은 런 31.4 M60 엔딩 3/3 → 크레디트 실제 도달.
+[~] 착수 — 만지는 파일: 큐·731, CLAUDE, WORK_LOG, queue_archive/ORDER-731-FULL-30.md.
+
+2026-11-13 20:29 KST 31.4 M60 엔딩 3/3 → 크레디트.
 메타 `with_daeun`/turn241 1런. slot1/2 불변, 정상 진행으로 자동저장·메타만 기록.
 31.3 slot1 W192c1 P2 정상 닫힘 뒤 M50/W197. W200 사망 부친 c0 결과 닫기 실패로
-입력을 멈췄고 재선택 없이 아래 방식으로 복구했다. 사람 C1 승인/출시 GO 아님.
+입력 정지, 재선택 없이 복구. 사람 승인 별도.
 
 새 C2 착수: root는 `systems/FullStoryFlow.gd`의 **저작 follow-up 한 단계**의
 source/live 상태변형 결속과 `tools/SceneDirectionCheck.gd`의 정상·거절 회귀만
