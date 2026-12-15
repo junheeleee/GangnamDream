@@ -675,12 +675,12 @@ func _render_betting() -> void:
 	row.add_child(skip)
 
 
-# Mouse movement and the triggers share one payable amount. A stationary
-# pointer entering a rebuilt button must not steal a controller selection.
+# Use the same device switch as the hints. While the pad owns input, an
+# incidental pointer motion over a rebuilt button cannot take the selection.
 func _point_at_stake(event: InputEvent, index: int, row: HBoxContainer, bar: HBoxContainer) -> void:
-	if not event is InputEventMouseMotion or event.relative.is_zero_approx() or row.is_queued_for_deletion():
+	if not event is InputEventMouseMotion or event.button_mask != 0 or ControllerHints.is_pad_active():
 		return
-	if _phase != Phase.BETTING or (_pad_stake_idx == index and _race_tools < 0):
+	if _phase != Phase.BETTING or row.is_queued_for_deletion() or (_pad_stake_idx == index and _race_tools < 0):
 		return
 	var previous := _pad_stake_idx
 	_pad_stake_idx = index
