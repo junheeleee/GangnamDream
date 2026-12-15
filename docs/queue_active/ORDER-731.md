@@ -1,6 +1,6 @@
 # ORDER-731 — M40 자동 월초 경계
 
-[~] 착수 — 만지는 파일: 큐·731, CLAUDE, WORK_LOG, queue_archive/ORDER-731-FULL-30.md.
+[x] [본편 30회+비교 10회](../queue_archive/ORDER-731-FULL-30.md). 다음은 엔딩 조작·기록. 사람 별도.
 
 2026-11-13 20:29 KST 31.4 M60 엔딩 3/3 → 크레디트.
 메타 `with_daeun`/turn241 1런. slot1/2 불변, 정상 진행으로 자동저장·메타만 기록.
