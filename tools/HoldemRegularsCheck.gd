@@ -88,7 +88,7 @@ func _paired(count: int) -> void:
 		var worse := 0
 		for sample in count:
 			var base := 0
-			for style in ["cards","reader","adaptive","jam"]:
+			for style in ["cards","reader","adaptive","jam","bully","tight","loose","random"]:
 				GameState.flags.erase(REG.STATE_FLAG)
 				var result := table.play_once(style, sample, scale)
 				if not result[2] or not result[3]:

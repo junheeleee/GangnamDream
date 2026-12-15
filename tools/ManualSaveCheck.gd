@@ -3965,12 +3965,19 @@ func _drive_activity_holdem(main_game: Control) -> bool:
 		"cash_after": GameState.money, "buy_in": club.get("_buy_in"),
 		"stack": club.get("_player_stack"), "community": club.get("_community"),
 		"summary": club.call("get_session_summary")}))
-	# Button calls 10k, both other seats match. No later bets. All 30k go to the button.
+	# All three put in 10k. On the river Do bets 17,476, the button calls
+	# with sixes full of fives, and Park folds. Check the whole pot and
+	# both opponents independently of the persisted result.
+	var seats: Array = club.get("_opp")
 	valid = int(club.get("_phase")) == ACTIVITY_HOLDEM.Phase.RESULT \
 		and actions == 4 and (club.get("_community") as Array).size() == 5 \
-		and int(club.get("_buy_in")) == 100_000 and int(club.get("_player_stack")) == 120_000 \
-		and GameState.money == cash_before + 20_000.0 \
-		and club.call("get_session_summary") == {"game_id": "holdem", "rounds": 1, "net": 20_000.0}
+		and club.get("_seated") == ["park_driver", "do_manager"] \
+		and club.get("_committed") == [27_476, 10_000, 27_476] and int(club.get("_pot")) == 64_952 \
+		and seats.size() == 2 and bool(seats[0].folded) and not bool(seats[1].folded) \
+		and int(seats[0].stack) == 90_000 and int(seats[1].stack) == 72_524 \
+		and int(club.get("_buy_in")) == 100_000 and int(club.get("_player_stack")) == 137_476 \
+		and GameState.money == cash_before + 37_476.0 \
+		and club.call("get_session_summary") == {"game_id": "holdem", "rounds": 1, "net": 37_476.0}
 	_expect(valid, "holdem seeded actual check/call result differs from its literal oracle")
 	var settled: Dictionary = GameState.serialize().duplicate(true)
 	club.call("_leave_mid")
