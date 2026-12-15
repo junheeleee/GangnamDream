@@ -3166,6 +3166,8 @@ func _apply_story_resume_context(context: Dictionary) -> void:
 	_restoring_story_frame = true
 	match phase:
 		"choices":
+			# Reaching the rail proves its pre-choice interaction already ended.
+			_interaction_before_choices_done = str(_current.id)
 			_restore_story_paragraph(context, false)
 			if str(_current.get("id", "")) in [M03_JIYEON_CRASH, M27_JAEHYUK_PITCH]:
 				_maybe_reveal_event_cg(_event_cg_reveal_paragraph)
@@ -10814,6 +10816,8 @@ func _unhandled_input(event: InputEvent):
 			return
 		_begin_advance_hold()
 		_on_advance()
+		if _showing_choices:
+			_choice_click_guard.arm_confirm(get_viewport().gui_get_focus_owner())
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_cancel"):
 		# B/○/East: 이야기 도중엔 뒤로 가지 않음 (실수 방지)
@@ -11036,6 +11040,7 @@ func _show_choices():
 	# 유물 제시(역전재판식): requires_item 게이팅 — 보유한 유물만 선택지로 노출.
 	# 표시 번호는 순차, 바인딩은 원래 인덱스 유지(_on_choice가 choices[idx]를 씀).
 	var first_choice: Button
+	var previous_choice: Button
 	var display_n := 0
 	for i in _visible_choice_indices(_current):
 		var ch: Dictionary = choices[i]
@@ -11062,6 +11067,12 @@ func _show_choices():
 			_add_choice_budget(group, btn, ch, i)
 		if first_choice == null:
 			first_choice = btn
+		# Buttons overlap until the first container sort. A D-pad step in
+		# the reveal frame must follow display order even before layout.
+		if previous_choice != null:
+			previous_choice.focus_neighbor_bottom = btn.get_path()
+			btn.focus_neighbor_top = previous_choice.get_path()
+		previous_choice = btn
 	if not _read_only_replay:
 		for i in choices.size():
 			var ch: Dictionary = choices[i]
@@ -11100,7 +11111,7 @@ func _show_choices():
 		var group_node := _choice_box.get_child(i)
 		tw.parallel().tween_property(group_node, "modulate:a", 1.0, 0.20).set_delay(0.04 * float(i))
 		tw.parallel().tween_property(group_node, "scale", Vector2.ONE, 0.24).set_delay(0.04 * float(i)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	# 컨트롤러: 첫 번째 그룹의 버튼에 포커스 (A 버튼으로 즉시 선택 가능)
+	# 첫 답에 포커스를 주고 방향 이동은 즉시 허용한다.
 	if first_choice != null:
 		first_choice.grab_focus()
 	if _patient_phone() and _reminder_event == _current.id and not _read_only_replay:
@@ -11944,6 +11955,8 @@ func _finish_before_choices(_value: Variant, event_id: String) -> void:
 	_interaction_beat = null
 	_interaction_before_choices_done = event_id
 	_show_choices()
+	if _showing_choices:
+		_choice_click_guard.arm_confirm(get_viewport().gui_get_focus_owner())
 
 
 func _on_interaction_beat_completed(value: Variant) -> void:

@@ -1766,6 +1766,10 @@ for flag in sorted(known.keys() - failed):
 for flag in sorted(blocked):
     print("AUDIT_UNEXPECTED_FAILURE", flag)
 if problems or blocked:
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        # Surface only internal check names, even when job logs require sign-in.
+        for flag in sorted((blocked | invalid) & flags):
+            print(f"::error title=Gangnam Dream audit::{flag}")
     print("❌ 감사 실패 — 목록 밖/만료/미실행 실패 또는 로컬 비차단 미허용")
     raise SystemExit(1)
 print(f"✅ 감사 통과 known_failures={len(failed)} allowed_in_ci={allow_known}; 출시 GO 아님")

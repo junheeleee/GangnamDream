@@ -78,6 +78,8 @@ func _ready() -> void:
 	if not await _check_accept_hold_boundary():
 		return
 	await _free_story_fixture()
+	if not await _check_choice_burst():
+		return
 	if not await _check_direction_hold_reading_boundary():
 		return
 	await _free_story_fixture()
@@ -415,6 +417,62 @@ func _check_accept_hold_boundary() -> bool:
 	ControllerHints.clear_qa_override()
 	LocaleManager.set_language(original_language)
 	return true
+
+func _tap_prose_button(key: Key = KEY_NONE, button: JoyButton = JOY_BUTTON_A) -> void:
+	for down in [true, false]:
+		if key == KEY_NONE:
+			var pad := InputEventJoypadButton.new()
+			pad.button_index = button
+			pad.pressed = down
+			get_viewport().push_input(pad, true)
+		else:
+			var keyboard := InputEventKey.new()
+			keyboard.keycode = key
+			keyboard.pressed = down
+			get_viewport().push_input(keyboard, true)
+
+
+func _check_choice_burst() -> bool:
+	for key in [KEY_NONE, KEY_ENTER, KEY_SPACE]:
+		GameState.start_new_game()
+		if not await _spawn_story_fixture("story_knee_choice"):
+			return false
+		_story.call("_finish_story_scene_transition")
+		_story.set("_para_index", (_story.get("_paragraphs") as Array).size() - 1)
+		_story.call("_finish_direction_beat")
+		_story.call("_complete_typing")
+		if _story.get("_direction_hold_active"):
+			_story.call("_process", 2.1)
+		var before := GameState.events_seen
+		_tap_prose_button(key)
+		var first := get_viewport().gui_get_focus_owner()
+		if not _story.get("_showing_choices") or first == null or first.get_meta("choice_index", -1) != 0:
+			_fail("fresh prose press did not focus the first answer for %s" % key)
+			return false
+		for tap in range(4):
+			_tap_prose_button(key)
+			if not _story.get("_showing_choices") or GameState.events_seen != before \
+					or get_viewport().gui_get_focus_owner() != first:
+				_fail("prose burst chose an answer for %s at tap %d" % [key, tap])
+				return false
+		var expected := 0
+		if key == KEY_NONE:
+			_tap_prose_button(KEY_NONE, JOY_BUTTON_DPAD_DOWN)
+			var next := get_viewport().gui_get_focus_owner()
+			if next == null or next.get_meta("choice_index", -1) != 1:
+				_fail("D-pad could not move off the first answer during a burst")
+				return false
+			expected = 1
+		else:
+			await get_tree().create_timer(0.26).timeout
+		_tap_prose_button(key)
+		if GameState.events_seen != before + 1 or _story.get("_pending_result_choice_index") != expected:
+			_fail("fresh confirmation did not commit just the intended answer for %s" % key)
+			return false
+		await _free_story_fixture()
+	print("STORY_BURST_OK devices=South/Enter/Space blocked=12 focus=0->1 commits=3")
+	return true
+
 
 func _check_direction_hold_reading_boundary() -> bool:
 	# Contract regression only: the real localized multi-choice root must retain

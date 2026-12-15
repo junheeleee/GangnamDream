@@ -402,7 +402,14 @@ func _check_father_life_contracts() -> void:
 		_expect(not passed_event.is_empty(),
 			"Father-passed variant is missing: %s" % passed_id)
 		var original_event: Dictionary = DataRegistry.find_event(original_id)
-		if audio_events.has(original_id):
+		if original_id == "arc_36_night_doubt":
+			# The same room and cue point carry different emotions after the funeral.
+			for cue in [[original_id, "reckoning"], [passed_id, "grief"]]:
+				_expect(audio_events.get(cue[0]) == {
+					"ambience": "current_housing",
+					"music": {"key": cue[1], "start_paragraph": 2.0},
+				}, "Night doubt lost its authored score: %s" % cue[0])
+		elif audio_events.has(original_id):
 			_expect(audio_events.has(passed_id) \
 					and audio_events.get(passed_id) \
 						== audio_events.get(original_id),
@@ -1028,8 +1035,8 @@ func _check_seed_harvest_chains() -> void:
 			"chain terminal flag was not persisted at runtime: %s" % flag_id)
 
 	var job_rows := [
-		{"event": "chain_exec_interview", "from_job": "", "job": "job_08", "salary": 4_550_000.0},
-		{"event": "chain_interior_offer", "from_job": "job_01", "job": "job_03", "salary": 2_240_000.0},
+		{"event": "chain_exec_interview", "from_job": "", "job": "job_08", "base": 4_550_000, "start": 3_867_500},
+		{"event": "chain_interior_offer", "from_job": "job_01", "job": "job_03", "base": 2_240_000, "start": 2_240_000},
 	]
 	for row_value in job_rows:
 		var row: Dictionary = row_value
@@ -1050,8 +1057,25 @@ func _check_seed_harvest_chains() -> void:
 		GameState.apply_choice(event, choices[0] as Dictionary)
 		_expect(str(GameState.current_job.get("id", "")) == str(row["job"]),
 			"chain job result did not grant %s: %s" % [str(row["job"]), event_id])
-		_expect_close(GameState.monthly_income, float(row["salary"]),
-			"chain job result salary drifted: %s" % event_id)
+		var job: Dictionary = GameState.current_job
+		_expect(job.get("base_salary") == row.base, "chain offer base drifted: " + event_id)
+		_expect_close(GameState.monthly_income, row.start, "chain starting income: " + event_id)
+		_expect_close(GameState.get_payable_job_salary(), row.start, "chain first pay: " + event_id)
+		if row.start == row.base:
+			_expect(not job.has("review_balance"), "unexpected chain review: " + event_id)
+			continue
+		_expect(job.get("review_balance") == row.base - row.start and job.get("review_months") == 0,
+			"chain offer lost the outstanding review amount: " + event_id)
+		var payroll := preload("res://systems/JobSystem.gd").new()
+		for month in range(1, 8):
+			GameState.work_performance = 90
+			payroll.process_monthly_job()
+			var expected: int = row.start if month < 6 else row.base
+			_expect_close(GameState.monthly_income, expected, "chain review income month %d" % month)
+			_expect_close(GameState.get_payable_job_salary(), expected, "chain review pay month %d" % month)
+		_expect(not job.has("review_balance") and not job.has("review_months"),
+			"paid chain review is still pending: " + event_id)
+		payroll.free()
 
 	EventManager.pending_events.clear()
 	EventManager.current_event = {}

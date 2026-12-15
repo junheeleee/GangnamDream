@@ -96,7 +96,21 @@ func _activate(button: Button, seconds := 0.0) -> void:
 	if device == "mouse":
 		await _click(button.get_global_rect().get_center(), seconds)
 		return
-	button.grab_focus()
+	if button.has_meta("choice_display_num"):
+		# Exercise the actual initial focus and every intervening step. A direct
+		# grab would let an unreachable second or third answer pass the test.
+		var target := int(button.get_meta("choice_display_num"))
+		for step in range(1, target):
+			var current := get_viewport().gui_get_focus_owner()
+			if current == null or current.get_meta("choice_display_num", -1) != step:
+				_fail("unexpected story focus at %s, expected answer %d" % [last_event, step])
+				return
+			await _input_button(KEY_DOWN, JOY_BUTTON_DPAD_DOWN)
+		if not is_instance_valid(button) or not button.has_focus():
+			_fail("could not reach answer %d in %s" % [target, last_event])
+			return
+	else:
+		button.grab_focus()
 	await _input_button(KEY_ENTER, JOY_BUTTON_A, seconds)
 
 
@@ -165,6 +179,11 @@ func _story(scene: Node) -> void:
 				await _activate(button)
 				return
 	if scene.get("_showing_choices"):
+		# Stop advancing prose while the answers appear. Recheck the scene
+		# before pressing anything in case a timed choice has already resolved.
+		await get_tree().create_timer(0.25).timeout
+		if not is_instance_valid(scene) or scene != get_tree().current_scene or not scene.get("_showing_choices"):
+			return
 		var index := 1 if event == "arc_temptation_01" else 0
 		if event == "cafe_00":
 			index = CAFE_CHOICES[cafe]

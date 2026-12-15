@@ -136,6 +136,10 @@ Vibration is limited to named meaningful commits, danger/results, and sparse phy
 
 ## Story interactions
 
+When South, Enter or Space reveals answers, allow 200 ms between presses before confirming the first answer. Continued rapid presses restart this interval. Moving focus lets the player confirm immediately, even while the answers fade in. Apply the same protection after the final photo or tracing action. A loaded choice starts ready for input and does not repeat the preceding interaction.
+
+StoryPlaybackCheck covers rapid confirmation, first-frame D-pad navigation and a fresh press after a pause. ManualSaveCheck reloads three completed photo feeds and checks the knee scene before and after its result cut. It also reloads the legacy single-answer window in five languages. The demo driver uses directional input to reach the intended story answer. These tests inject events and leave hardware feel for a separate pass.
+
 Single continuous actions such as handwriting, signing and scanning accept a fresh held confirm with the cursor anywhere. Releasing pauses progress. Keep deliberate choices and PIN digits reachable from the initial focus by D-pad and confirm. Show the active device’s confirm label at the point of use.
 
 Register each new story interaction in `content/meta/hands_on_beats.json`. Every row, event variant and enabled result must finish in the gamepad playback check. New standalone gesture widgets in `scenes/fx/*Beat.gd` and scripts handling touch or relative mouse drags in `scenes/` or `ui_components/` need a played case. For a new menu or activity outside StoryMode, exercise its normal entry, primary action, cancel and return focus in the input matrix.

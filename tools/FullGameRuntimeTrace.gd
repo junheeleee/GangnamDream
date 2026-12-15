@@ -486,7 +486,12 @@ func _begin_story_occurrence(
 
 
 func _drive_story_choices(story: Node, current: Dictionary) -> void:
-	if _story_occurrence_id.is_empty():
+	if _story_occurrence_id.is_empty() or _story_choice_recorded.has(_story_occurrence_id):
+		return
+	# Allow a fresh confirm after the reveal, including fixed-fps policy runs.
+	await get_tree().create_timer(0.25).timeout
+	if not is_instance_valid(story) or story != get_tree().current_scene \
+			or not story.get("_showing_choices") or story.get("_current") != current:
 		return
 	var visible_buttons := _visible_choice_buttons(story)
 	if visible_buttons.is_empty():
@@ -507,8 +512,6 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 			"countdown_active": int(story.get("_choice_countdown_deadline_msec")) > 0,
 		}, STORY_SCRIPT)
 		_story_offer_recorded[_story_occurrence_id] = true
-	if _story_choice_recorded.has(_story_occurrence_id):
-		return
 	var event_id := str(current.get("id", ""))
 	var choice_contract: Dictionary = _profile.get(
 		"choice_overrides", {}).get(
@@ -547,7 +550,17 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		authored_choice.get("follow_up_event", ""))
 	await _activate_button(selected_button)
 	await get_tree().process_frame
+	if is_instance_valid(story) and story.get("_current") == current and story.get("_showing_choices"):
+		_fail("choice remained open after confirm: %s[%d]" % [event_id, requested_index])
+		return
 	var after := _state_snapshot()
+	# Expression-only lines intentionally have no gameplay receipt.
+	if str(authored_choice.get("choice_kind", "")).strip_edges().to_lower() != "expression":
+		var receipts := (after.event_log as Array).slice(before.event_log.size()).filter(func(row):
+			return row.get("event_id") == event_id)
+		if receipts.size() != 1 or receipts[0].get("choice_index") != requested_index:
+			_fail("unexpected choice receipt: %s[%d]" % [event_id, requested_index])
+			return
 	_record("story_choice", _story_occurrence_id, {
 		"event_id": event_id,
 		"authored_index": requested_index,

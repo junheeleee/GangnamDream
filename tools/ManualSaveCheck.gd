@@ -223,6 +223,8 @@ func _run() -> void:
 		return
 	await _check_prose_resume()
 	await _check_choice_and_result_resume()
+	for feed_id in ["arc_intro_03_sns", "arc_jaehyuk_01_reunion", "arc_jaehyuk_wait"]:
+		await _check_feed_choice_resume(feed_id)
 	await _check_legacy_single_choice_reveal()
 	await _check_w207_result_presentation_resume_and_locale()
 	await _check_hyunsu_call_end()
@@ -5881,6 +5883,56 @@ func _check_prose_resume(saved_size: String = "large", loaded_size: String = "sm
 	_story.set_process(true)
 	_prose_resume_cases += 1
 
+func _press_story_south() -> void:
+	for down in [true, false]:
+		var event := InputEventJoypadButton.new()
+		event.button_index = JOY_BUTTON_A
+		event.pressed = down
+		get_viewport().push_input(event, true)
+
+
+func _check_feed_choice_resume(event_id: String) -> void:
+	await _free_story()
+	GameState.start_new_game()
+	if not await _spawn_story(event_id):
+		return
+	_story.set("_para_index", (_story.get("_paragraphs") as Array).size() - 1)
+	_story.call("_complete_typing")
+	_story.call("_show_choices")
+	await get_tree().process_frame
+	var feed: Control = _story.get("_interaction_beat")
+	if not is_instance_valid(feed) or feed.get_script() != preload("res://scenes/fx/FeedBeat.gd"):
+		_fail("photo feed did not precede the choices")
+		return
+	var before := GameState.events_seen
+	for _photo in feed.params.images:
+		_press_story_south()
+	if not _story.get("_showing_choices") or is_instance_valid(_story.get("_interaction_beat")):
+		_fail("photo feed did not return focus to the choices")
+		return
+	_press_story_south()
+	_expect(_story.get("_showing_choices") and GameState.events_seen == before,
+		"rapid South after the last photo chose an answer in " + event_id)
+	var context: Dictionary = _story.call("build_save_resume_context")
+	if context.get("phase") != "choices" or not SaveManager.save_game(TEST_SLOT, context):
+		_fail("could not save the completed photo feed at its choice rail")
+		return
+	await _free_story()
+	if not SaveManager.load_game(TEST_SLOT) or not await _spawn_loaded_story(false, false):
+		_fail("could not reload the completed photo feed")
+		return
+	_expect(_story.get("_showing_choices") and not is_instance_valid(_story.get("_interaction_beat")),
+		"loading the choice rail replayed the photo feed")
+	_press_story_south()
+	_expect(GameState.events_seen == before + 1 and not GameState.event_log.is_empty()
+			and GameState.event_log.back().event_id == event_id
+			and GameState.event_log.back().choice_index == 0,
+		"first South after reload did not commit exactly one answer in " + event_id)
+	if _failures.is_empty():
+		print("MANUAL_SAVE_FEED_REVEAL event=%s burst=0 replay=0 commit=1" % event_id)
+	await _free_story()
+
+
 func _check_choice_and_result_resume() -> void:
 	await _free_story()
 	if not await _spawn_story("story_knee_choice"):
@@ -5897,16 +5949,24 @@ func _check_choice_and_result_resume() -> void:
 	_expect(SaveManager.save_game(TEST_SLOT, choice_context), "choice save failed")
 	await _free_story()
 	_expect(SaveManager.load_game(TEST_SLOT), "choice save could not be reloaded")
-	if not await _spawn_loaded_story():
+	if not await _spawn_loaded_story(false, false):
 		return
 	_expect(bool(_story.get("_showing_choices")), "choice resume did not restore the choice rail")
 	_expect((_story.get("_dialogue_log_entries") as Array) == choice_log_before,
 		"choice resume changed Dialogue History")
 
 	var mental_before := int(GameState.mental)
-	_story.call("_on_choice", 0)
+	var before := GameState.events_seen
+	_press_story_south()
 	var mental_after := int(GameState.mental)
-	_expect(mental_after == mental_before - 2, "fixture choice did not apply its effect once")
+	_expect(mental_after == mental_before - 2 and GameState.events_seen == before + 1,
+		"first South after choice reload did not apply its effect once")
+	var page: int = _story.get("_para_index")
+	var typing: bool = _story.get("_typing")
+	_press_story_south()
+	_expect(_story.get("_para_index") == page and _story.get("_typing") == typing
+			and GameState.events_seen == before + 1 and GameState.mental == mental_after,
+		"South during the result cut advanced prose or applied the effect twice")
 	if not await _await_knee_result_save_ready():
 		return
 	var result_context: Dictionary = _story.call("build_save_resume_context")
@@ -5988,7 +6048,7 @@ func _check_legacy_single_choice_reveal() -> void:
 				and not _story.get("_showing_choices") and _story.get("_current_uses_cg")
 				and image != null and image.resource_path == ImageRegistry.get_cg("cg_romance_married_window"),
 			"saved window choice did not immediately restore the CG " + language)
-		_story.call("_on_advance")
+		_press_story_south()
 		_expect(GameState.events_seen == before + 1 and not GameState.event_log.is_empty()
 				and GameState.event_log.back().event_id == EVENT
 				and _story.get("_pending_result_choice_index") == 0
