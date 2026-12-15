@@ -1199,11 +1199,11 @@
   {
     "id": "arc_y5_saturday_daeun",
     "title": "Ten on Saturday",
-    "description": "The local library was collecting stories for people looking for their first job. The text said there was one Saturday morning slot left next month.\n\nDaeun sent a photo of a park bench. “I feel so at ease here. I wish I knew why.”\n\nI zoomed in. A busy road right behind it.",
+    "description": "The local library was collecting stories for people looking for their first job. Could I spare a Saturday next month, from morning to evening?\n\nDaeun sent a photo of a park bench. “I feel so at ease here. I wish I knew why.”\n\nI zoomed in. A busy road right behind it.",
     "choices": [
       {
         "text": "Send the library a story of my own",
-        "result_text": "“I started over at thirty-three.”\n\nOne line. A reply came right back. “What did you most want to ask back then?” I cleared the whole morning."
+        "result_text": "“I started over at thirty-three.”\n\nOne line. A reply came right back. “What did you most want to ask back then?” I blocked out the day, morning to evening."
       },
       {
         "text": "Ask Daeun to meet me at that bench",
@@ -1214,11 +1214,11 @@
   {
     "id": "arc_y5_saturday_jiyeon",
     "title": "Seven Minutes on Foot",
-    "description": "The local library was collecting stories for people looking for their first job. The text said there was one Saturday morning slot left next month.\n\nA listing Jiyeon sent claimed a seven-minute walk to the station. “Oppa, know how many lights there are on that street?”\n\nShe and my map were at odds again.",
+    "description": "The local library was collecting stories for people looking for their first job. Could I spare a Saturday next month, from morning to evening?\n\nA listing Jiyeon sent claimed a seven-minute walk to the station. “Oppa, know how many lights there are on that street?”\n\nShe and my map were at odds again.",
     "choices": [
       {
         "text": "Send the library a story of my own",
-        "result_text": "“I started over at thirty-three.”\n\nOne line. A reply came right back. “What did you most want to ask back then?” I cleared the whole morning."
+        "result_text": "“I started over at thirty-three.”\n\nOne line. A reply came right back. “What did you most want to ask back then?” I blocked out the day, morning to evening."
       },
       {
         "text": "Ask Jiyeon to time the walk with me",
@@ -1229,11 +1229,11 @@
   {
     "id": "arc_y5_saturday_solo",
     "title": "One Morning Shot",
-    "description": "The local library was collecting stories for people looking for their first job. The text said there was one Saturday morning slot left next month.\n\nI dug up my first morning photo in Seoul and laughed. The tip of a sneaker and a whole lot of paving stones.\n\nWhat would I catch there now?",
+    "description": "The local library was collecting stories for people looking for their first job. Could I spare a Saturday next month, from morning to evening?\n\nI dug up my first morning photo in Seoul and laughed. The tip of a sneaker and a whole lot of paving stones.\n\nWhat would I catch there now?",
     "choices": [
       {
         "text": "Send the library a story of my own",
-        "result_text": "“I started over at thirty-three.”\n\nOne line. A reply came right back. “What did you most want to ask back then?” I cleared the whole morning."
+        "result_text": "“I started over at thirty-three.”\n\nOne line. A reply came right back. “What did you most want to ask back then?” I blocked out the day, morning to evening."
       },
       {
         "text": "Set a date to retake that first photo",
@@ -1304,7 +1304,7 @@
   {
     "id": "arc_y5_october_office",
     "title": "One Attachment",
-    "description": "At the library recording booth I found a question under the story I’d sent last month.\n\n“I sent an old file. Can I just swap it out if nobody’s opened it yet?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
+    "description": "It was getting dark outside the library by the time my turn came. I unfolded the first question about last month’s story.\n\n“I sent an old file. Can I just swap it out if nobody’s opened it yet?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
     "choices": [
       {
         "text": "Record an answer under my real name",
@@ -1319,7 +1319,7 @@
   {
     "id": "arc_y5_october_delivery",
     "title": "The Last Alley",
-    "description": "At the library recording booth I found a question under the story I’d sent last month.\n\n“First day delivering. The map ends at a wall. What do I do first if I’m running late?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
+    "description": "It was getting dark outside the library by the time my turn came. I unfolded the first question about last month’s story.\n\n“First day delivering. The map ends at a wall. What do I do first if I’m running late?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
     "choices": [
       {
         "text": "Record an answer under my real name",
@@ -1334,7 +1334,7 @@
   {
     "id": "arc_y5_october_counter",
     "title": "A Handful of Change",
-    "description": "At the library recording booth I found a question under the story I’d sent last month.\n\n“If the till comes up short on nights, do I put my own money in?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
+    "description": "It was getting dark outside the library by the time my turn came. I unfolded the first question about last month’s story.\n\n“If the till comes up short on nights, do I put my own money in?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
     "choices": [
       {
         "text": "Record an answer under my real name",
@@ -1349,7 +1349,7 @@
   {
     "id": "arc_y5_october_team",
     "title": "The First Payment",
-    "description": "At the library recording booth I found a question under the story I’d sent last month.\n\n“When the first payment comes in at a startup, who gets paid first?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
+    "description": "It was getting dark outside the library by the time my turn came. I unfolded the first question about last month’s story.\n\n“When the first payment comes in at a startup, who gets paid first?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
     "choices": [
       {
         "text": "Record an answer under my real name",
@@ -1364,7 +1364,7 @@
   {
     "id": "arc_y5_october_client",
     "title": "One Moment",
-    "description": "At the library recording booth I found a question under the story I’d sent last month.\n\n“When a customer asks something I don’t know, how long can I go quiet?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
+    "description": "It was getting dark outside the library by the time my turn came. I unfolded the first question about last month’s story.\n\n“When a customer asks something I don’t know, how long can I go quiet?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
     "choices": [
       {
         "text": "Record an answer under my real name",
@@ -1379,7 +1379,7 @@
   {
     "id": "arc_y5_october_shift",
     "title": "A Résumé at Thirty-Three",
-    "description": "At the library recording booth I found a question under the story I’d sent last month.\n\n“Can I send it even if the work history section is blank?”\n\nI could have written that at thirty-three.\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
+    "description": "It was getting dark outside the library by the time my turn came. I unfolded the first question about last month’s story.\n\n“Can I send it even if the work history section is blank?”\n\nI could have written that at thirty-three.\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
     "choices": [
       {
         "text": "Record an answer under my real name",
