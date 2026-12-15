@@ -4075,6 +4075,9 @@
         "content/meta/chapter5_causal_ledger.json",
         "content/meta/chapter5_finale_ledger.json",
         "scenes/MainGame.gd",
+        "scenes/RaceTrack.gd",
+        "systems/HorseRace.gd",
+        "systems/HorseWorld.gd",
         "scenes/StoryMode.gd",
         "scenes/StartMenu.gd",
         "systems/FullStoryFlow.gd",
@@ -5063,9 +5066,13 @@
     {
       "tool": "tools/RaceTrackHiddenStatCheck.tscn",
       "godot": true,
-      "why": "840 G1 숨은 수치: 정식판 경마 HUD·결과 경고에 중독도 숫자·게이지가 없고 손의 문장으로만 보인다, 체험판 게이지 유지",
+      "why": "840 경마 중독도 표시·마권 배당과 정산·기수 식별·코너 관찰·실시간 번호표",
       "paths": [
         "scenes/RaceTrack.gd",
+        "scenes/ui/RaceOval.gd",
+        "systems/HorseWorld.gd",
+        "systems/HorseRace.gd",
+        "tools/MonthlyMarketRun.gd",
         "tools/RaceTrackHiddenStatCheck.gd",
         "tools/RaceTrackHiddenStatCheck.tscn"
       ]

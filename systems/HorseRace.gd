@@ -82,15 +82,17 @@ static func _compute_signals(horses: Array, info_level: float, rng: RandomNumber
 		h["star_cond"] = clampi(roundi((ca - 0.6) / 0.8 * 5.0), 1, 5)
 		h["star_jockey"] = clampi(roundi((float(h["jockey"]) - 0.85) / 0.33 * 5.0), 1, 5)
 
-## 배당 — 대중 추정. 클래스·기수는 잘 보지만 적성(거리·마장)을 ^0.35만 반영(저평가) → 밸류 발생.
+## 개장 시점에는 클래스와 기수 쪽에 돈이 몰리고 거리·주로 적성은 덜 반영된다.
+static func opening_score(h: Dictionary) -> float:
+	var aptitude := float(h.dist_apt) * float(h.cond_apt)
+	return float(h.base) * pow(float(h.jockey), 1.35) * pow(aptitude, 0.22)
+
+
 static func _compute_odds(horses: Array, rng: RandomNumberGenerator) -> void:
 	var pub: Array = []
 	var sum_pub: float = 0.0
 	for h in horses:
-		var subtle: float = float(h["dist_apt"]) * float(h["cond_apt"])
-		# 대중은 클래스·기수에 쏠리고(기수 과대), 적성은 ^0.22만 반영(크게 저평가) → 밸류 폭↑
-		var public_score: float = float(h["base"]) * pow(float(h["jockey"]), 1.35) \
-			* pow(subtle, 0.22) * rng.randf_range(0.90, 1.12)
+		var public_score := opening_score(h) * rng.randf_range(0.90, 1.12)
 		pub.append(public_score)
 		sum_pub += public_score
 	for i in range(horses.size()):
@@ -184,10 +186,11 @@ static func payout_win(race: Dictionary, bet_idx: int, stake: float, finish: Arr
 
 # ── 조합 베팅 ─────────────────────────────────────────────────
 # 대중 함의 승률(합≈1). 조합 배당은 이 확률을 Plackett-Luce로 조합해 산출.
-static func _pub_probs(race: Dictionary) -> Array:
+static func _pub_probs(race: Dictionary, combination := false) -> Array:
 	var p: Array = []
 	for h in race["horses"]:
-		p.append(float(h.get("public_probability", (1.0 - TAKE) / float(h["odds"]))))
+		var win := float(h.get("public_probability", (1.0 - TAKE) / float(h["odds"])))
+		p.append(float(h.get("combination_probability", win)) if combination else win)
 	return p
 
 ## 연승 배당 — 1·2착 안에 들면 적중 (안전, 낮은 배당)
@@ -204,7 +207,7 @@ static func place_odds(race: Dictionary, idx: int) -> float:
 static func quinella_odds(race: Dictionary, a: int, b: int) -> float:
 	if a == b:
 		return 0.0
-	var p: Array = _pub_probs(race)
+	var p: Array = _pub_probs(race, true)
 	var pa: float = float(p[a]); var pb: float = float(p[b])
 	var prob: float = pa * pb / max(1.0 - pa, 0.001) + pb * pa / max(1.0 - pb, 0.001)
 	return quoted_odds(max(1.5, (1.0 - TAKE) / max(prob, 0.0001)))
@@ -213,7 +216,7 @@ static func quinella_odds(race: Dictionary, a: int, b: int) -> float:
 static func trifecta_odds(race: Dictionary, a: int, b: int, c: int) -> float:
 	if a == b or b == c or a == c:
 		return 0.0
-	var p: Array = _pub_probs(race)
+	var p: Array = _pub_probs(race, true)
 	var pa: float = float(p[a]); var pb: float = float(p[b]); var pc: float = float(p[c])
 	var prob: float = pa * (pb / max(1.0 - pa, 0.001)) * (pc / max(1.0 - pa - pb, 0.001))
 	return quoted_odds(max(3.0, (1.0 - TAKE) / max(prob, 0.00001)))

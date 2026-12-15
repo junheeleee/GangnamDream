@@ -70,7 +70,7 @@ static func ensure(world: Dictionary, rng: RandomNumberGenerator) -> void:
 			"cond_pref": rng.randi() % 3,                  # 선호 마장 (TRACKS 인덱스)
 			"style": rng.randi() % 2,                       # 0 선행 / 1 추입
 			"jockey": rng.randf_range(0.90, 1.15),
-			"history": [],                                  # [{turn,dist,track,pos,n}]
+			"history": [],                                  # [{turn,dist,track,pos,n,bend}]
 			"starts": 0, "wins": 0,
 		})
 	world["roster"] = roster
@@ -134,6 +134,7 @@ static func make_card(world: Dictionary, rng: RandomNumberGenerator, info_level:
 			"dist_pref": int(r["dist_pref"]), "cond_pref": int(r["cond_pref"]),
 			"condition": condition, "poor_appetite": appetite, "age": age, "family": family,
 			"specialty": specialty, "burst": burst, "rail": rail,
+			"card_form": effective / today_form * (1.0 + 0.10 * condition),
 			"base": base, "dist_apt": dist_apt, "cond_apt": cond_apt, "jockey": jockey,
 			"effective": effective,
 			"history": (r["history"] as Array).duplicate(),
@@ -144,9 +145,8 @@ static func make_card(world: Dictionary, rng: RandomNumberGenerator, info_level:
 	HR._compute_signals(horses, info_level, rng)
 	HR._compute_odds(horses, rng)
 
-	# 숨은 호조 (live one): 공개 배당·★엔 안 잡히는 진짜 컨디션 급등. 정보상 '진짜 팁'이
-	# 가리키는 대상. 인기마(배당<4) 말고 중하위에서 골라 '저평가 대박마'가 되게 한다.
-	# → 가시정보만으론 절대 못 찾고, 진짜 팁(=내부정보)만이 짚어준다 = 드라마가 알파.
+	# 개장 배당 기준 중하위 말의 호조. 마감 시장에도 소문이 일부 반영되지만
+	# 실제 당일 상승 폭과 제보의 진위는 공개하지 않는다.
 	var live: int = -1
 	if rng.randf() < 0.5:
 		var cand: Array = []
@@ -195,6 +195,7 @@ static func _set_race_day(card: Dictionary, state: int) -> void:
 		if h.burst:
 			fit += sign * pressure * 0.24
 		h.effective *= fit
+		h.card_form *= fit
 		h.pace_pressure = pressure
 		# A short, balanced stride holds the turn on wet days. The longer
 		# stride can recover on a dry straight. Neutral going gives neither
@@ -207,6 +208,7 @@ static func _set_race_day(card: Dictionary, state: int) -> void:
 	# or stake here. Prices have closed; never change a quote or force a win.
 	card.incident = ""
 	card.affected = -1
+	_close_board(card)
 	if day.randf() >= 0.36:
 		return
 	var runner := day.randi_range(0, horses.size() - 1)
@@ -223,6 +225,38 @@ static func _set_race_day(card: Dictionary, state: int) -> void:
 	target.incident = event
 	card.incident = event
 	card.affected = runner
+
+
+# Close two pools before the incident draw. Combination prices compound
+# each runner's error, so that pool reacts more to form and past bends.
+# Neither pool uses the ticket, the player's funds or the finish order.
+static func _close_board(card: Dictionary) -> void:
+	var singles: Array[float] = []
+	var combinations: Array[float] = []
+	var single_total := 0.0
+	var combo_total := 0.0
+	var going := float(card.track_i) - 1.0
+	for i in card.horses.size():
+		var h: Dictionary = card.horses[i]
+		var paper := HR.opening_score(h)
+		var form := float(h.card_form) / paper
+		# No remembered line on debut or in a save from before bend tracking.
+		var line: float = 0.0 if h.history.is_empty() else float(h.history[0].get("bend", 0))
+		var single := paper * pow(form, 0.65) * (1.0 - line * going * 0.060)
+		var combo := paper * pow(form, 0.87) * (1.0 - line * going * 0.12)
+		if i == card.live:
+			single *= 1.18
+			combo *= 1.28
+		single_total += single
+		combo_total += combo
+		singles.append(single)
+		combinations.append(combo)
+	for i in card.horses.size():
+		var h: Dictionary = card.horses[i]
+		var opening := float(h.public_probability)
+		h.combination_probability = lerpf(combinations[i] / combo_total, opening, 0.09)
+		h.public_probability = lerpf(singles[i] / single_total, opening, 0.14)
+		h.odds = HR.quoted_odds((1.0 - HR.TAKE) / float(h.public_probability))
 
 
 static func pace_pressure(distance: int, front: int, wind: bool, wet: bool) -> float:
@@ -270,6 +304,7 @@ static func record(world: Dictionary, race: Dictionary, finish: Array, turn: int
 		var r: Dictionary = by_id[rid]
 		var hist: Array = r["history"]
 		hist.push_front({"turn": turn, "dist": int(race["distance"]),
+			"bend": int(signf(HR.bend_line(h, 600.0))),
 			"track": str(race["track"]), "pos": pos + 1, "n": finish.size()})
 		while hist.size() > HIST_KEEP:
 			hist.pop_back()
@@ -284,7 +319,7 @@ static func gen_tip(race: Dictionary, rng: RandomNumberGenerator, info_level: fl
 	var horses: Array = race["horses"]
 	var live: int = int(race.get("live", -1))
 	# 진짜 팁은 'live one'(숨은 호조마)을 가리킨다. live가 있어도 정보상이 항상 알진 않음(0.7).
-	# live가 없으면 팁은 전부 함정. → 진짜 팁을 따르면 +EV, 함정은 -EV.
+	# 단골이 아니고 호조마가 없으면 함정만 나온다. 당첨과 수익을 보장하지 않는다.
 	var is_true: bool = live >= 0 and rng.randf() < 0.70
 	var target: int
 	if trusted:

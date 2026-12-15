@@ -11,6 +11,7 @@ const STAKE_LADDER := preload("res://systems/GambleStakeLadder.gd")
 signal closed
 
 var _leave_button: Button
+var _rules_button: Button
 
 enum Phase { BETTING, RACE, RESULT }
 enum BetType { PLACE, WIN, QUINELLA, TRIFECTA }
@@ -88,9 +89,14 @@ var _bg_img: TextureRect
 var _bg_scrim: ColorRect
 var _flash_layer: ColorRect
 
-# Reserve gold, mint and lilac for the three ticket slots. The same gate
-# number and silk travel through the card, map, live board and photograph.
-const COLORS := ["#ef7665", "#65a3fa", "#ede5d2", "#f188b8", "#91a0ba", "#e19763", "#add679"]
+# Stable silks for the roster. Only the ticket markers, row accents and
+# trails use gold, mint and lilac in the player's chosen order.
+static var _silks := [
+	Color(UIStyle.C_ACCENT_RED).lerp(Readout.Brand.PAPER, 0.29), Color("#65a3fa"), Readout.Brand.PAPER, Color("#f188b8"),
+	Color(UIStyle.C_TEXT_SECONDARY), Color(UIStyle.C_ACCENT_ORANGE).lerp(Readout.Brand.PAPER, 0.36), Color("#add679"), Color8(122, 213, 250),
+	Color8(254, 126, 149), Color(UIStyle.C_ACCENT_PURPLE), Color(UIStyle.C_ACCENT_GREEN).lerp(Readout.Brand.PAPER, 0.28),
+	Color8(250, 226, 99), Color8(234, 145, 248), Color8(168, 196, 251),
+]
 
 func _ready() -> void:
 	_rng.randomize()
@@ -156,7 +162,11 @@ func _speed_caption() -> void:
 
 
 func _silk(index: int) -> Color:
-	return _ticket_color(index) if index in _picks else Color(COLORS[index % COLORS.size()])
+	var horses: Array = _race.get("horses", [])
+	var rid := index
+	if index >= 0 and index < horses.size():
+		rid = int(horses[index].get("rid", index))
+	return _silks[posmod(rid, _silks.size())]
 
 
 func _review_caption() -> void:
@@ -280,7 +290,7 @@ func _build_skeleton() -> void:
 	add_child(_review_button)
 
 	var help := Button.new()
-	help.text = _tr("규칙", "Rules")
+	_rules_button = help
 	help.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	help.offset_left = -188; help.offset_top = 14; help.offset_right = -128; help.offset_bottom = 46
 	_style(help, "#0a0a1a", "#5a4510")
@@ -288,7 +298,6 @@ func _build_skeleton() -> void:
 	add_child(help)
 
 	var exit := Button.new()
-	exit.text = _tr("나가기", "Exit")
 	exit.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	exit.offset_left = -120; exit.offset_top = 14; exit.offset_right = -22; exit.offset_bottom = 46
 	_style(exit, "#201217", "#7a3030")
@@ -658,6 +667,8 @@ func _clear() -> void:
 	_track = null
 
 func _refresh_top() -> void:
+	_rules_button.text = _tr("규칙", "Rules")
+	_leave_button.text = _tr("나가기", "Exit")
 	_review_button.visible = _phase == Phase.RESULT or _replaying
 	if _review_button.visible:
 		_review_button.offset_left = -576 if _replaying else -385
@@ -1389,8 +1400,9 @@ func _draw_live_board(order: Array, f: Font, sz: Vector2, left: float) -> void:
 		var row := Rect2(left + 8, y - row_h / 2, width - 16, row_h - 2)
 		_watch_rows[idx] = row
 		if selected:
-			_track.draw_rect(row, Color(accent, 0.17))
-			_track.draw_rect(Rect2(row.position, Vector2(4, row.size.y)), accent)
+			var marker := _ticket_color(idx)
+			_track.draw_rect(row, Color(marker, 0.14))
+			_track.draw_rect(Rect2(row.position, Vector2(4, row.size.y)), marker)
 			_draw_bib(Vector2(row.end.x - 34, y - 1), idx)
 		elif rank % 2 == 0:
 			_track.draw_rect(row, Color(Readout.Brand.PAPER, 0.04))

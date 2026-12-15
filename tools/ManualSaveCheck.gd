@@ -3534,7 +3534,7 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 			# Seed after this child's _ready(), before open() creates its card.
 			# The real model selects the winner; horse zero and stake stay fixed.
 			var race_rng: RandomNumberGenerator = (main_game.get("racetrack") as Control).get("_rng")
-			race_rng.seed = 3 if mode == "round-win" else 1
+			race_rng.seed = 235 if mode == "round-win" else 1
 		_exercise_saved_activity(main_game, at_turn)
 		var race: Control = main_game.get("racetrack") as Control
 		_expect(is_instance_valid(race) and race.visible and GameState.turn == at_turn,
@@ -3544,8 +3544,12 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 		if mode == "tip-cancel":
 			race.call("_consult_dealer")
 			_expect(GameState.money == money_before - 3_000.0 \
-					and GameState.addiction_tendency == addiction_before + 1,
-				"actual pre-bet tip did not apply its original price/addiction producer")
+					and GameState.addiction_tendency == addiction_before,
+				"full-run tip must cost 3000 without charging for a completed race")
+			race.call("_consult_dealer")
+			_expect(GameState.money == money_before - 3_000.0 \
+					and GameState.addiction_tendency == addiction_before,
+				"reading the same tip twice changed the full-run balance or exposure")
 		elif is_round:
 			race.set("skip_countdown_for_smoke", true)
 			race.call("_toggle_pick", 0)

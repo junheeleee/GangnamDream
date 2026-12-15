@@ -20,6 +20,8 @@ func _ready() -> void:
 	await _check(false, 82)
 	_check_tickets()
 	_check_pace()
+	if int(OS.get_environment("EQUITY_SERIES")) > 0:
+		_equity_series()
 	_check_bunched_markers()
 	await _check_live_order()
 	var source := FileAccess.get_file_as_string("res://scenes/RaceTrack.gd")
@@ -71,6 +73,20 @@ func _check_live_order() -> void:
 	var track := TRACK.new()
 	add_child(track)
 	await get_tree().process_frame
+	var roster := []
+	for rid in TRACK.HW.ROSTER_SIZE:
+		roster.append({"rid": rid})
+	track._race = {"horses": roster}
+	var identities := []
+	for gate in roster.size():
+		var silk := track._silk(gate)
+		_expect(not identities.has(silk), "duplicate roster silk")
+		identities.append(silk)
+	roster.reverse()
+	for gate in roster.size():
+		track._picks = [gate]
+		_expect(track._silk(gate) == identities[roster[gate].rid], "selection or gate changed the rider's silk")
+	track._picks.clear()
 	for count in [5, 6, 7]:
 		var horses := []
 		for idx in count:
@@ -117,14 +133,31 @@ func _check_tickets() -> void:
 	const RACE := preload("res://systems/HorseRace.gd")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 840
-	for iteration in 96:
-		var race := RACE.generate_race(rng, 50.0)
+	var world := {}
+	for iteration in 192:
+		# Keep the original cards as a legacy fallback. Also exercise both
+		# pools on real recurring runners, including an older history entry.
+		var legacy := iteration < 96
+		var race := RACE.generate_race(rng, 50.0) if legacy else TRACK.HW.make_card(world, rng, 50.0, iteration)
+		for combination in [false, true]:
+			var sum := 0.0
+			for weight in RACE._pub_probs(race, combination):
+				_expect(weight > 0 and weight < 1, "invalid pool probability")
+				sum += float(weight)
+			_expect(is_equal_approx(sum, 1.0), "unbalanced pool")
+		var card := race.duplicate(true)
 		var result := RACE.simulate(race, rng)
+		if not legacy:
+			TRACK.HW.record(world, race, result, iteration)
+			if iteration == 96:
+				for runner in world.roster:
+					if not runner.history.is_empty():
+						runner.history[0].erase("bend")
 		var a: int = race.horses.find(result[0])
 		var b: int = race.horses.find(result[1])
 		var c: int = race.horses.find(result[2])
-		var prices := [float(race.horses[a].odds), RACE.place_odds(race, b),
-			RACE.quinella_odds(race, b, a), RACE.trifecta_odds(race, a, b, c)]
+		var prices := [float(card.horses[a].odds), RACE.place_odds(card, b),
+			RACE.quinella_odds(card, b, a), RACE.trifecta_odds(card, a, b, c)]
 		var awards := [RACE.payout_win(race, a, 10000, result), RACE.payout_place(race, b, 10000, result),
 			RACE.payout_quinella(race, b, a, 10000, result), RACE.payout_trifecta(race, a, b, c, 10000, result)]
 		for i in 4:
@@ -132,7 +165,7 @@ func _check_tickets() -> void:
 		_expect(RACE.payout_win(race, b, 10000, result) == 0 and RACE.payout_place(race, c, 10000, result) == 0
 			and RACE.payout_quinella(race, a, a, 10000, result) == 0
 			and RACE.payout_trifecta(race, b, a, c, 10000, result) == 0, "invalid or losing ticket paid")
-	print("RACE_TICKET_WITNESS races=96 quotes=384 misses=384")
+	print("RACE_TICKET_WITNESS races=192 quotes=768 misses=768")
 
 # Matched cards and a separate control RNG. No strategy sees the private
 # effective strength, incident, inside tip, splits or RNG state.
@@ -259,3 +292,120 @@ func _check_bunched_markers() -> void:
 							blocked.append(box)
 						cases += 1
 	print("RACE_BIB_WITNESS cases=", cases)
+
+# 53 visits of three cards. A comparison of equal-stake opportunities,
+# independent of the full-game life simulations, not a source of player cash.
+func _equity_series() -> void:
+	var paths := ["random", "favorite", "form", "pace", "watch", "single", "odds_line", "price_one", "value", "trust", "skip", "place", "pair", "triple"]
+	var disputes := {}
+	var count := int(OS.get_environment("EQUITY_SERIES"))
+	var seed_start := int(OS.get_environment("STUDY_SEED"))
+	var info := float(OS.get_environment("STUDY_SKILL"))
+	var rng := RandomNumberGenerator.new()
+	var read_rng := RandomNumberGenerator.new()
+	var hits := {}
+	var total := {}
+	var positive := {}
+	var tries := {}
+	var distribution := {}
+	for path in paths:
+		hits[path] = 0
+		total[path] = 0
+		tries[path] = 0
+		positive[path] = 0
+		distribution[path] = []
+	for seed_id in count:
+		var world := {}
+		var prior := {}
+		var followed := {}
+		var watched_price := {}
+		var earnings := {}
+		for path in paths:
+			earnings[path] = 0
+		rng.seed = seed_start + seed_id
+		for n in 159:
+			var week := 29 + (n / 3) * 4
+			var card := TRACK.HW.make_card(world, rng, info, week)
+			var horses: Array = card.horses
+			var chosen := {}
+			var assessed := []
+			var by_value := []
+			var by_price := []
+			var one_price := []
+			var sum := 0.0
+			for h in horses:
+				var line := 1.0 - 0.21 * (float(card.track_i) - 1.0) * float(prior.get(h.name, 0))
+				var score := TRACK.HW.public_read(h, h.pace_pressure) * line
+				by_price.append(line / float(h.odds))
+				var known := float(watched_price.get(h.name, 0))
+				one_price.append((1.0 - 0.21 * (float(card.track_i) - 1.0) * known) / float(h.odds))
+				assessed.append(score)
+				by_value.append(score * h.odds)
+				sum += score
+			var sorted := range(horses.size())
+			sorted.sort_custom(func(a: int, b: int): return by_value[a] > by_value[b])
+			for path in ["random", "favorite", "form", "pace"]:
+				chosen[path] = preload("res://tools/MonthlyMarketRun.gd").study_pick(card, {}, path, hash([seed_id,n]))
+			chosen.watch = assessed.find(assessed.max())
+			chosen.single = preload("res://tools/MonthlyMarketRun.gd").study_pick(card, followed, "watch", 0)
+			chosen.odds_line = by_price.find(by_price.max())
+			chosen.price_one = one_price.find(one_price.max())
+			chosen.value = sorted[0]
+			read_rng.seed = hash([rng.state, "tip"])
+			chosen.trust = TRACK.HW.gen_tip(card, read_rng, info, true).target
+			var play := float(by_value[sorted[0]]) > sum * 1.20
+			var finish := TRACK.HR.simulate(card, rng)
+			var winner := horses.find(finish.front())
+			# Each comparison counts only disagreements. Include cases in
+			# which neither ticket pays, so they stay in the denominator.
+			for baseline in ["favorite", "pace"]:
+				for method in ["watch", "single", "odds_line", "price_one"]:
+					if chosen[baseline] == chosen[method]:
+						continue
+					var key := "%s/%s" % [baseline, method]
+					if not disputes.has(key):
+						disputes[key] = [0, 0, 0]
+					disputes[key][0] += 1
+					disputes[key][1] += int(chosen[baseline] == winner)
+					disputes[key][2] += int(chosen[method] == winner)
+			var a: int = sorted[0]
+			var b: int = sorted[1]
+			var c: int = sorted[2]
+			for path in paths:
+				var paid := 0
+				match path:
+					"skip":
+						if not play:
+							continue
+						paid = int(TRACK.HR.payout_win(card, a, 100000, finish))
+					"place":
+						paid = int(TRACK.HR.payout_place(card, a, 100000, finish))
+					"pair":
+						paid = int(TRACK.HR.payout_quinella(card, a, b, 100000, finish))
+					"triple":
+						paid = int(TRACK.HR.payout_trifecta(card, a, b, c, 100000, finish))
+					_:
+						paid = int(TRACK.HR.payout_win(card, chosen[path], 100000, finish))
+				var change := paid - 100000 - (3000 if path == "trust" else 0)
+				earnings[path] += change
+				total[path] += change
+				hits[path] += int(paid > 0)
+				tries[path] += 1
+			for horse in horses:
+				prior[horse.name] = signf(TRACK.HR.bend_line(horse, 600.0))
+			var subject: String = horses[chosen.single].name
+			followed[subject] = prior[subject]
+			subject = horses[chosen.price_one].name
+			watched_price[subject] = prior[subject]
+			TRACK.HW.record(world, card, finish, week)
+		for path in paths:
+			positive[path] += int(earnings[path] > 0)
+			distribution[path].append(earnings[path])
+	for path in paths:
+		distribution[path].sort()
+		print("SERIES %s n=%d hit=%.2f roi=%.2f positive=%d/%d p10/50/90=%d/%d/%d" % [
+			path, tries[path], 100.0 * hits[path] / maxi(1, tries[path]), float(total[path]) / (1000.0 * maxi(1, tries[path])),
+			positive[path], count, distribution[path][count/10], distribution[path][count/2], distribution[path][count*9/10]])
+
+	for key in disputes:
+		print("DISAGREE ", key, " races/base/observed ", disputes[key])

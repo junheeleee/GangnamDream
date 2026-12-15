@@ -189,9 +189,10 @@ func stands() -> void:
 	var finish: Array = surface._finish.duplicate()
 	await press(JOY_BUTTON_RIGHT_SHOULDER)
 	expect(surface._speed == 3 and surface._finish == finish, "speed changed the result")
-	for step in 600:
-		if surface._phase != TRACK_PAD.Phase.RACE:
-			break
+	# Headless runs can process thousands of frames per second. Bound the
+	# wait in simulation seconds, using the same clock as the animation.
+	var finish_timeout := get_tree().create_timer(10.0)
+	while surface._phase == TRACK_PAD.Phase.RACE and finish_timeout.time_left > 0.0:
 		await frames(1)
 	expect(surface._phase == TRACK_PAD.Phase.RESULT and surface._completed_races == 1, "finish missing")
 	var expected := int(TRACK_PAD.HR.payout_trifecta(surface._race, 0, 1, 2, 10000000, finish))
@@ -597,9 +598,8 @@ func vip_match() -> void:
 			if bj._lesson_open:
 				await press(OK_PAD)
 			await press(OK_PAD)
-		for tick in 320:
-			if hub.wallet.stamped:
-				break
+		var stamp_timeout := get_tree().create_timer(320.0 / 60.0)
+		while not hub.wallet.stamped and stamp_timeout.time_left > 0.0:
 			if bj.visible and bj._phase == BJ.Phase.PLAYER_TURN:
 				if bj._available_pad_actions()[bj._pad_action_idx] != "stand":
 					await press(RIGHT)

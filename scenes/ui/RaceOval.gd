@@ -22,8 +22,7 @@ var sand: Color
 static var _silhouette: ImageTexture
 
 
-# A horse keeps its coat between races. Silks and saddlecloths use the
-# current card's numbers and ticket colours, independent of this coat.
+# Coat and silk follow the roster. Saddle numbers follow the current gate.
 static func coat(horse: Dictionary, fallback: int) -> Color:
 	var id := int(horse.get("rid", fallback))
 	var chestnut := Read.LOSS.lerp(GOLD, 0.38)
@@ -137,12 +136,12 @@ func _base(track: int) -> void:
 
 # Tiny overhead horses. Two pairs of legs gather under the barrel and
 # extend at different phases. Silks and markings identify each gate throughout the race.
-func _runner(at: Vector2, heading: float, stride: float, silk: Color, coat: Color, marked: bool, scale: float, gate: int) -> void:
+func _runner(at: Vector2, heading: float, stride: float, silk: Color, coat: Color, marker: Color, scale: float, rid: int) -> void:
 	canvas.draw_set_transform(at, heading, Vector2.ONE * scale)
 	var nose := 14.0 + sin(stride) * 0.9
-	if marked:
-		canvas.draw_line(Vector2(-14, 0), Vector2(-37, 0), Color(silk, 0.42), 7.5, true)
-		canvas.draw_line(Vector2(-14, 0), Vector2(-30, 0), silk, 2, true)
+	if marker.a > 0.0:
+		canvas.draw_line(Vector2(-14, 0), Vector2(-37, 0), Color(marker, 0.48), 7.5, true)
+		canvas.draw_line(Vector2(-14, 0), Vector2(-30, 0), marker, 2, true)
 	canvas.draw_line(Vector2(-10, 2), Vector2(11, 2), Color(INK, 0.50), 10, true)
 	canvas.draw_line(Vector2(-9, 0), Vector2(-20, cos(stride) * 1.6), INK, 2.7, true)
 	for i in [-1, 1]:
@@ -155,7 +154,7 @@ func _runner(at: Vector2, heading: float, stride: float, silk: Color, coat: Colo
 	canvas.draw_line(Vector2(9, -1), Vector2(nose - 2, -1), INK, 2.0, true)
 	canvas.draw_line(Vector2(nose - 1, -2.5), Vector2(nose - 1, 2.5), PAPER, 1.2)
 	canvas.draw_rect(Rect2(-4, -5.5, 7, 11), silk)
-	match gate % 3:
+	match rid % 3:
 		0:
 			canvas.draw_line(Vector2(-3, -5), Vector2(1, 5), INK, 1.6, true)
 		1:
@@ -175,7 +174,8 @@ func _camera(owner: Control, order: Array, remaining: float, stage: String) -> v
 	var horse: Dictionary = owner._race.horses[idx]
 	var distance := float(owner._race.distance)
 	var progress: float = owner._display_progress(horse, idx)
-	var turn: float = owner.HR.bend_line(horse, distance * (1.0 - progress))
+	var metres := distance * (1.0 - progress)
+	var turn: float = owner.HR.bend_line(horse, metres)
 	var silk: Color = owner._silk(idx)
 	var wide := minf(half + 8.0, 204.0)
 	var high := minf(radius - band - 20, 76.0)
@@ -212,9 +212,10 @@ func _camera(owner: Control, order: Array, remaining: float, stage: String) -> v
 	for fraction in [0.12, 0.32]:
 		var start := side.position + Vector2(0, side.size.y * fraction)
 		canvas.draw_line(start, start + Vector2(side.size.x, 0), PAPER, 3.0)
-	var size := side.size.y * 0.97
-	var center := side.get_center() + Vector2(0, (0.063 + turn * 0.128) * side.size.y)
-	var foot := center + Vector2(0, size * 0.282)
+	var size := minf(side.size.y * 0.96, side.size.x * 0.68)
+	var foot := side.position + side.size * Vector2(0.62, 0.77 + turn * 0.16)
+	var center := foot - Vector2(0, size * 0.282)
+	_footprints(owner, horse, side, foot, metres, silk)
 	canvas.draw_set_transform(foot, 0.0, Vector2(size * 0.35, size * 0.034))
 	canvas.draw_circle(Vector2.ZERO, 1, Color(INK, 0.29))
 	canvas.draw_set_transform(Vector2.ZERO, 0.0)
@@ -222,11 +223,28 @@ func _camera(owner: Control, order: Array, remaining: float, stage: String) -> v
 	var src := Rect2(frame * 128, 24, 128, 80)
 	var dst := Rect2(center - Vector2(size * 0.50, size * 0.3125), Vector2(size, size * 0.625))
 	draw_horse(canvas, owner.HORSE_TEX, dst, src, coat(horse, idx))
-	_jockey(center, size / 128.0, frame, silk, idx)
+	_jockey(center, size / 128.0, frame, silk, idx, int(horse.get("rid", idx)))
 	canvas.draw_rect(Rect2(side.position, Vector2(3, side.size.y)), silk)
 
 
-func _jockey(at: Vector2, zoom: float, frame: int, silk: Color, gate: int) -> void:
+# Last 450 m only. Larger remaining distances are in the past. This
+# projection works at any playback speed and cannot reveal an upcoming turn.
+func _footprints(owner: Control, horse: Dictionary, side: Rect2, foot: Vector2, metres: float, silk: Color) -> void:
+	if metres >= RUN_IN + float(horse.get("arc_m", 0.0)):
+		return
+	var base := side.position.y + side.size.y * 0.77
+	var start := side.position.x + 7.0
+	canvas.draw_dashed_line(Vector2(start, base), Vector2(side.end.x - 3, base), Color(INK, 0.56), 1.5, 6.0)
+	var trail := PackedVector2Array()
+	for j in 31:
+		var t := float(j) / 30.0
+		var line: float = owner.HR.bend_line(horse, metres + 450.0 * (1.0 - t))
+		trail.append(Vector2(lerpf(start, foot.x, t), base + side.size.y * 0.16 * line))
+	canvas.draw_polyline(trail, Color(INK, 0.86), 5.0, true)
+	canvas.draw_polyline(trail, silk, 2.5, true)
+
+
+func _jockey(at: Vector2, zoom: float, frame: int, silk: Color, gate: int, rid: int) -> void:
 	var bob := cos(frame * PI * 0.25)
 	canvas.draw_set_transform(at, 0, Vector2.ONE * zoom)
 	var seat := Vector2(-11, -16 + bob * 1.7)
@@ -239,6 +257,12 @@ func _jockey(at: Vector2, zoom: float, frame: int, silk: Color, gate: int) -> vo
 	canvas.draw_line(Vector2(7, -8), Vector2(1, 4), INK, 5, true)
 	canvas.draw_line(seat, shoulder, INK, 14, true)
 	canvas.draw_line(seat, shoulder, silk, 10, true)
+	if rid % 3 == 1:
+		canvas.draw_circle(seat.lerp(shoulder, 0.5), 2.7, INK, true, -1, true)
+	else:
+		for t in ([0.5] if rid % 3 == 0 else [0.32, 0.68]):
+			var stitch := seat.lerp(shoulder, t)
+			canvas.draw_line(stitch - Vector2(2, 4), stitch + Vector2(2, 4), INK, 2, true)
 	canvas.draw_line(shoulder, Vector2(17, -13), INK, 7, true)
 	canvas.draw_line(shoulder, Vector2(17, -13), silk, 4, true)
 	canvas.draw_circle(head, 6.5, INK, true, -1, true)
@@ -281,7 +305,8 @@ func draw(owner: Control, rect: Rect2, order: Array) -> void:
 		var heading := (point(m - 1, lane) - point(m + 1, lane)).angle()
 		var selected: bool = i in owner._picks
 		var silk: Color = owner._silk(i)
-		_runner(at, heading, owner._race_t * 14.0 + i, silk, coat(horse, i), selected, scale, i)
+		var marker: Color = owner._ticket_color(i) if selected else Color.TRANSPARENT
+		_runner(at, heading, owner._race_t * 14.0 + i, silk, coat(horse, i), marker, scale, int(horse.get("rid", i)))
 		if not selected:
 			var number := at - Vector2.from_angle(heading) * scale * 19.0
 			reserved.append(Rect2(number - Vector2.ONE * 9, Vector2.ONE * 18))

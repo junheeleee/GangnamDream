@@ -10,6 +10,12 @@ var _venue_filter := OS.get_environment("MARKET_VENUE")
 # restores a save, grants a job, unlocks a room or injects a balance.
 var _support := OS.get_environment("MARKET_SUPPORT")
 var _horse_target := -1
+# Use one starting profile and life policy. Finances may change later events
+# and cards. The control skips monthly racing.
+var _race_path := OS.get_environment("RACE_PATH")
+var _lines := {}
+var _seen_ticket := ""
+var _paid_ticket := ""
 var _late_care := OS.get_environment("MARKET_STRETCH") == "late"
 var _stretch := _late_care or OS.get_environment("MARKET_STRETCH") == "1"
 var _challenge := OS.get_environment("MARKET_CHALLENGE") == "1"
@@ -59,7 +65,7 @@ func _drive_main(main: Node) -> bool:
 	if _support in ["group", "family"] and GameState.flags.get("in_recovery_started", false):
 		return await super(main)
 	var occasional := int(_profile.get("gamble_visit_gap_weeks", 0)) > 0
-	if not desk.offer_broker or GameState.money < 10000 or (occasional and bill % 8 != 0):
+	if _race_path == "control" or not desk.offer_broker or GameState.money < 10000 or (occasional and bill % 8 != 0):
 		return await super(main)
 	for offset in ROTATION.size():
 		var index := (_next_place + offset) % ROTATION.size()
@@ -117,12 +123,14 @@ func _visit_bill(main: Node, desk: Node, key: String, bill: int) -> void:
 			if not await _drive_casino(proxy):
 				await get_tree().process_frame
 		elif key == "race":
-			if _challenge and not seat_tried:
+			if (_challenge or _race_path == "stakes") and not seat_tried:
 				seat_tried = true
 				await _choose_stand(hub.session)
 			if hub.session._phase == TRACK.Phase.RACE and tickets.size() == hub.session._completed_races:
 				tickets.append(hub.session._bet_stake)
-			if _challenge and hub.session._seat == "private":
+			if not _race_path.is_empty():
+				await _study_ticket(hub.session)
+			elif _challenge and hub.session._seat == "private":
 				await _challenge_ticket(hub.session)
 			else:
 				await _drive_racetrack(hub.session)
@@ -341,3 +349,78 @@ func _table_target(table: Node) -> int:
 
 func _choose_chip(stake: int, target: int) -> void:
 	await _send_key(KEY_ENTER if stake == target else (KEY_PAGEUP if stake > target else KEY_PAGEDOWN))
+
+# Study one runner from the live view. Never inspect a future split, incident,
+# underlying strength, winner or random state to choose a horse.
+func _study_ticket(track: TRACK) -> void:
+	var bill := _last_bill
+	if track._phase == TRACK.Phase.RACE:
+		if track._speed == 1.0:
+			await _send_key(KEY_F)
+			return
+		var key := "%s-%s" % [bill, track._completed_races]
+		if _seen_ticket != key:
+			var horse: Dictionary = track._race.horses[track._watch]
+			var remaining := float(track._race.distance) * (1.0 - track._display_progress(horse, track._watch))
+			if 535.0 <= remaining and remaining <= 640.0:
+				_lines[horse.name] = signf(TRACK.HR.bend_line(horse, remaining))
+				_seen_ticket = key
+		await get_tree().process_frame
+		return
+	if track._phase == TRACK.Phase.RESULT:
+		var key := "%s-%s" % [bill, track._completed_races]
+		if key != _paid_ticket:
+			var runner: Dictionary = track._race.horses[track._picks.front()]
+			print("STUDY ", bill, " ", track._completed_races, " ", track._seat, " ", track._picks.front(),
+				" ", runner.odds, " ", int(track._bet_stake), " ", int(track._payout_amt), " ", int(GameState.money),
+				" ", _lines.size(), " ", _seen_ticket, " ", runner.name)
+			_paid_ticket = key
+		_horse_target = -1
+		await _send_key(KEY_ESCAPE if track._completed_races >= 3 or _study_budget(track) < 0 else KEY_ENTER)
+		return
+	var sheet := track.get_node_or_null("CasinoSheet")
+	if is_instance_valid(sheet):
+		await _activate_button(sheet.controls.back())
+		return
+	var slot := _study_budget(track)
+	if slot < 0:
+		await _send_key(KEY_ESCAPE)
+	elif track._bet_type != TRACK.BetType.WIN:
+		await _send_key(KEY_RIGHT)
+	elif track._picks.is_empty():
+		if _horse_target < 0:
+			_horse_target = study_pick(track._race, _lines, _race_path,
+				hash([_profile.seed, bill, track._completed_races]))
+		await _send_key(KEY_DOWN if track._pad_horse_idx != _horse_target else KEY_ENTER)
+	elif track._pad_stake_idx != slot:
+		await _send_key(KEY_PAGEDOWN if track._pad_stake_idx < slot else KEY_PAGEUP)
+	else:
+		await _send_key(KEY_ENTER)
+
+
+func _study_budget(track: TRACK) -> int:
+	var liquid := int(GameState.money - GameState.get_monthly_required_cash())
+	var cap := mini(100000, liquid)
+	if _race_path == "stakes":
+		cap = int(liquid * 0.35)
+	for i in range(track._session_stakes.size() - 1, -1, -1):
+		if track._session_stakes[i] <= cap:
+			return i
+	return -1
+
+
+static func study_pick(card: Dictionary, memory: Dictionary, path: String, draw: int) -> int:
+	if path == "random":
+		return posmod(draw, card.horses.size())
+	var scores := []
+	var pressure := TRACK.HW.pace_pressure(card.distance, card.front, card.weather in ["wind", "squall"], card.track_i == 2)
+	for h in card.horses:
+		var score := TRACK.HW.public_read(h, 0.0 if path == "form" else pressure)
+		if path == "favorite":
+			score = -float(h.odds)
+		if path in ["watch", "value", "stakes"]:
+			score *= 1.0 - 0.21 * (float(card.track_i) - 1.0) * float(memory.get(h.name, 0))
+		if path in ["value", "stakes"]:
+			score *= float(h.odds)
+		scores.append(score)
+	return scores.find(scores.max())
