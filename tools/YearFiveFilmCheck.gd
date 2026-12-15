@@ -22,12 +22,13 @@ func _ready() -> void:
 	_check_ending_coda()
 	_check_localized()
 	_check_sinchon_walk()
+	_check_autumn()
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("YEAR_FIVE_FILM_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("YEAR_FIVE_FILM_CHECK_OK hyunsu=4 father=4 petition=5 near_goal=1 route=2 readers=5 coda=5 localized=15 walk_endings=20")
+	print("YEAR_FIVE_FILM_CHECK_OK hyunsu=4 father=4 petition=5 near_goal=1 route=2 readers=5 coda=5 localized=15 walk_endings=20 autumn=13 memories=20x5")
 	get_tree().quit(0)
 
 
@@ -225,6 +226,94 @@ func _check_sinchon_walk() -> void:
 					_fail("completed trip reopened")
 				GameState.flags["sinchon_walk"].erase("finished")
 	LocaleManager.language = "ko"
+
+
+func _check_autumn() -> void:
+	_fresh()
+	GameState.turn = 226
+	if not Y5.autumn(225).is_empty() or not Y5.autumn(230).is_empty() or not Y5.autumn(233).is_empty():
+		_fail("autumn outside its weeks or without an invitation")
+	_receipt(226, "callback_birthday_rest_echo")
+	if Y5.autumn(226) != "" or Y5.autumn(227) != Y5.SEPTEMBER[""]:
+		_fail("occupied week did not yield to the next quiet one")
+	_receipt(227, Y5.SEPTEMBER[""], 0)
+	if not Y5.autumn(228).is_empty():
+		_fail("second invitation")
+	var careers := ["counter","delivery","office","client","client","office","office","office",
+		"office","client","team","office","office","client","client"]
+	for i in careers.size():
+		GameState.current_job = {"id": "job_%02d" % (i + 1)}
+		if Y5.autumn(230) != Y5.OCTOBER[careers[i]]:
+			_fail("wrong work question for job %d" % (i + 1))
+	GameState.current_job = {}
+	if Y5.autumn(230) != Y5.OCTOBER.shift:
+		_fail("assumed employment")
+	GameState.flags["startup_founded"] = true
+	if Y5.autumn(230) != Y5.OCTOBER.team:
+		_fail("lost founder")
+	GameState.flags["startup_exit"] = true
+	if Y5.autumn(230) != Y5.OCTOBER.shift:
+		_fail("sold company")
+	GameState.flags["life_path_receipts"] = {"trial":{"road":"delivery"}, "open":{"pick":0}}
+	if Y5.autumn(230) != Y5.OCTOBER.delivery:
+		_fail("owner without a salaried job")
+	for pid in ["daeun","jiyeon"]:
+		_fresh()
+		GameState.turn = 226
+		GameState.flags[pid + "_romance_started"] = true
+		if Y5.autumn(226) != Y5.SEPTEMBER[""]:
+			_fail("stranger accepted a date")
+		GameState.cast[pid] = {"met":true,"stage":"honest_together"}
+		if Y5.autumn(226) != Y5.SEPTEMBER[pid]:
+			_fail("missing partner " + pid)
+		_receipt(226, Y5.SEPTEMBER[pid], 1)
+		GameState.turn = 230
+		if Y5.autumn(230) != Y5.OCTOBER[pid]:
+			_fail("missing second scene for " + pid)
+		var away := "arc_y3_jiyeon_departure_seen" if pid == "jiyeon" else "arc_daeun_hometown_1_seen"
+		GameState.flags[away] = true
+		if Y5.autumn(230) != Y5.OCTOBER.changed:
+			_fail("out-of-town partner in Seoul")
+		GameState.flags.erase(away)
+		GameState.flags["jiyeon_left" if pid == "jiyeon" else "daeun_ended"] = true
+		if Y5.autumn(231) != Y5.OCTOBER.changed:
+			_fail("date after separation")
+		_receipt(231, Y5.OCTOBER[pid], 0)
+		if Y5.autumn(232) != "":
+			_fail("second answer after reload")
+	_fresh()
+	GameState.turn = 240
+	var reads: Dictionary = GameState.flags[FLOW.STATE_KEY].read_receipts
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.language = lang
+		DataRegistry.reload()
+		var visible := {}
+		for key in Y5.OCTOBER:
+			var work: bool = key not in ["solo","daeun","jiyeon","changed"]
+			var person: String = key if key in ["daeun","jiyeon"] else ("jiyeon" if key == "changed" else "")
+			for idx in [0,1]:
+				reads.clear()
+				_receipt(228, Y5.SEPTEMBER[person], 0 if work else 1)
+				if not Y5.autumn_memory().is_empty():
+					_fail("unplayed October in ending")
+				_receipt(232, Y5.OCTOBER[key], idx)
+				var memory := Y5.autumn_memory()
+				if memory.is_empty() or visible.has(memory.line) or memory.after.is_empty():
+					_fail("missing/duplicate memory %s %s" % [key,lang])
+					continue
+				visible[memory.line] = true
+				var scene: Dictionary = DataRegistry.find_event(Y5.OCTOBER[key])
+				if scene.choices.size() != 2 or scene.choices[idx].get("effects",{}).get("money",0) != (60000 if work and idx == 0 else 0):
+					_fail("wrong fee or choices " + key)
+				var review := GameState.CAREER_AFTERWORD.read()
+				var ending := preload("res://systems/LifeReview.gd").edition({"id":"ordinary_life","title":"test"}, review)
+				if ending.id != "ordinary_life" or not review.beats.has(memory.line) or not review.aftermath.has(memory.after):
+					_fail("missing ending or aftermath %s %s" % [key, lang])
+		reads.clear()
+		_receipt(226, Y5.SEPTEMBER.daeun, 1)
+		_receipt(230, Y5.OCTOBER.jiyeon)
+		if not Y5.autumn_memory().is_empty():
+			_fail("another partner inherited the invitation")
 
 
 func _first_key(id: String) -> String:

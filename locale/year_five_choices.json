@@ -817,5 +817,75 @@
     "ja": "空の職歴欄の下に日付を書いて初めて自分の予定がこんなに埋まっていると知った。",
     "zh-CN": "在空白的履历下写了日期，我才发现自己的日子排得这么满。",
     "zh-TW": "在空白的經歷欄下寫了日期，我才發現自己的日子排得這麼滿。"
+  },
+  "autumn_after_work0": {
+    "ko": "도서관에서 온 메일을 열었다. 사례비가 들어온 날보다 내 녹음을 처음 빌려 간 날을 먼저 적어 뒀다.",
+    "en": "I opened the library email. I wrote down the date someone first borrowed my recording before the date I got paid.",
+    "ja": "図書館からのメールを開いた。謝礼の振込日より先に、僕の録音が初めて借りられた日を書き留めた。",
+    "zh-CN": "打开图书馆的邮件，我先记下录音第一次被借走的日期，再记下酬金到账的日子。",
+    "zh-TW": "打開圖書館的信，我先記下錄音第一次被借走的日期，才記下酬勞入帳的日子。"
+  },
+  "autumn_after_work1": {
+    "ko": "도서관에서 답변 카드를 찍어 보내 줬다. 내 글씨 밑에 처음 보는 글씨로 ‘저도요’라고 적혀 있었다.",
+    "en": "The library sent a photo of my unsigned card. Under my handwriting someone had added “Me too.”",
+    "ja": "図書館から届いたカードの写真。僕の字の下に知らない筆跡で「私も」とあった。",
+    "zh-CN": "图书馆发来卡片的照片。我的字下面，多了一行陌生的笔迹。“我也是。”",
+    "zh-TW": "圖書館傳來卡片的照片。我的字下面，有人用陌生的筆跡寫了「我也是」。"
+  },
+  "autumn_after_daeun0": {
+    "ko": "다은이 보내 준 벤치 사진 뒷면에 그 애가 틀린 음을 그려 놨다. 내가 기억한 것보다 하나 높았다.",
+    "en": "On the back of the bench photo Daeun sent was the note the kid missed. One higher than I remembered.",
+    "ja": "ダウンがくれたベンチの写真の裏に、あの子が外した音が描いてあった。僕の記憶より一つ高かった。",
+    "zh-CN": "Daeun 寄来的长椅照片背面，画着那孩子吹错的音，比我记得的高一个音。",
+    "zh-TW": "Daeun 寄來的長椅照片背面，畫著那孩子吹錯的音，比我記得的高一個音。"
+  },
+  "autumn_after_daeun1": {
+    "ko": "다은이 그날 녹음에 별표를 찍어 뒀다. 내가 틀린 첫 음부터였다.",
+    "en": "Daeun put a star on that recording, right at my first wrong note.",
+    "ja": "ダウンがあの録音に星をつけた。僕が最初の音を外したところだ。",
+    "zh-CN": "Daeun 给那段录音标了颗星，正好从我吹跑调的第一个音开始。",
+    "zh-TW": "Daeun 給那段錄音標了顆星，就在我吹走調的第一個音上。"
+  },
+  "autumn_after_jiyeon0": {
+    "ko": "그 뒤로 매물 사진을 보면 현관 옆에 우산 꽂을 자리가 있는지부터 찾게 됐다.",
+    "en": "Ever since, the first thing I look for in a listing is room for an umbrella by the door.",
+    "ja": "それ以来、物件の写真を見るとまず玄関脇に傘を置けるか探してしまう。",
+    "zh-CN": "从那以后，看房源照片时我总是先找门边有没有放伞的地方。",
+    "zh-TW": "從那以後，看房屋照片時我總會先找門邊有沒有地方放傘。"
+  },
+  "autumn_after_jiyeon1": {
+    "ko": "역 앞 신호가 바뀌었다. 지연이 소매를 붙잡았던 자리에서 이번엔 혼자서도 다음 신호를 기다렸다.",
+    "en": "The light changed by the station. Where Jiyeon had held my sleeve, this time I waited on my own for the next green.",
+    "ja": "駅前の信号が変わった。ジヨンが袖をつかんだ場所で、今度は一人でも次の青を待った。",
+    "zh-CN": "车站前的信号灯变了。走到 Jiyeon 拉住我袖子的地方，这次只有我一个人，也等到了下一个绿灯。",
+    "zh-TW": "車站前的燈號變了。在 Jiyeon 拉住我袖子的地方，這次只有我自己，也等到了下一個綠燈。"
+  },
+  "autumn_after_solo0": {
+    "ko": "다음 가을에도 신촌에서 사진을 찍기로 했다. 달력에는 주소 대신 발끝 사진을 붙였다.",
+    "en": "I set a date to go back to Sinchon next autumn. Instead of an address I put a picture of my shoes on the calendar.",
+    "ja": "来年の秋も新村で写真を撮ることにした。カレンダーには住所の代わりに足元の写真を貼った。",
+    "zh-CN": "我决定明年秋天再去新村拍照。日历上没写地址，贴了张鞋尖的照片。",
+    "zh-TW": "我決定明年秋天再去新村拍照。行事曆上沒寫地址，貼了張鞋尖的照片。"
+  },
+  "autumn_after_solo1": {
+    "ko": "사진을 인화하러 갔다. 손이 걸린 쪽을 잘라 드릴까요, 하길래 거긴 꼭 남겨 달라고 했다.",
+    "en": "At the print shop they offered to crop out my hand. I asked them to keep that part.",
+    "ja": "写真屋で「手が写ったところは切りますか」と聞かれた。そこは絶対残してくださいと頼んだ。",
+    "zh-CN": "洗照片时，店员问要不要把手裁掉。我说那部分一定要留着。",
+    "zh-TW": "洗照片時，店員問要不要把手裁掉。我說那裡一定要留著。"
+  },
+  "autumn_after_changed0": {
+    "ko": "토요일마다 걷는 길에 구둣방이 생겼다. 수선할 신발도 없는데 자꾸 그 앞으로 갔다.",
+    "en": "The cobbler’s became a stop on my Saturday walks. I never had a pair to mend.",
+    "ja": "土曜の散歩は靴屋の前を通るようになった。直す靴もないのに。",
+    "zh-CN": "周六散步总要绕到修鞋铺门前，明明没有鞋要修。",
+    "zh-TW": "週六散步總要繞到修鞋店門口，明明沒有鞋要修。"
+  },
+  "autumn_after_changed1": {
+    "ko": "다음 토요일 알람은 지웠다. 그 옆 칸은 비워 뒀다.",
+    "en": "I deleted next Saturday’s alarm and left the space beside it blank.",
+    "ja": "次の土曜のアラームを消して、その隣の欄は空けておいた。",
+    "zh-CN": "我删掉了下周六的闹钟，旁边那格就空着。",
+    "zh-TW": "我刪掉了下週六的鬧鐘，旁邊那格就空著。"
   }
 }
