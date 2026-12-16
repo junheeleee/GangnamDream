@@ -148,8 +148,6 @@ func _on_exit() -> void:
 		return
 	if _phase == Phase.SPINNING:
 		return
-	if _rounds > 0:
-		wallet.record_minigame_play("bigwheel")
 	set_process(false)
 	visible = false
 	closed.emit()

@@ -25,6 +25,92 @@ var _loaded_slot_metadata: Dictionary = {}
 var _loaded_save_identity: Dictionary = {}
 var _last_load_diagnostic: Dictionary = {}
 
+# Slots keep the receipt of their last completed visit. The latest ticket
+# lives outside the slots, so loading a story never rewinds permission to bet.
+var _wager_run := ""
+var _wager_receipt := ""
+var _open_wager := ""
+
+
+func _ready() -> void:
+	GameState.run_started.connect(_reset_wagers)
+
+
+func _reset_wagers() -> void:
+	_wager_run = ""
+	_wager_receipt = ""
+	_open_wager = ""
+
+
+func _wager_run_id() -> String:
+	if _wager_run.is_empty():
+		_wager_run = Crypto.new().generate_random_bytes(16).hex_encode()
+	return _wager_run
+
+
+func _wager_path(run := "") -> String:
+	var id := _wager_run_id() if run.is_empty() else run
+	return _slot_path(AUTOSAVE_SLOT).get_basename() + "." + id + ".wager"
+
+
+func _saved_wager_run(payload: Dictionary, state: Dictionary) -> String:
+	var run := str(payload.get("wager_run", ""))
+	if run.length() == 32 and run.is_valid_hex_number(false):
+		return run
+	# Legacy copies of an identical save share a key regardless of slot.
+	# Never group unrelated runs by player name.
+	return JSON.stringify(state, "", true, true).sha256_text().left(32)
+
+
+func _write_wager(path: String, bytes: PackedByteArray) -> bool:
+	var temp := path + ".tmp"
+	if _write_exact_bytes(temp, bytes) != OK or DirAccess.rename_absolute(
+			ProjectSettings.globalize_path(temp), ProjectSettings.globalize_path(path)) != OK:
+		_remove_save_temporary_file(temp)
+		return false
+	return true
+
+
+func _import_demo_wager(directory: String, payload: Dictionary, state: Dictionary) -> bool:
+	var path := _wager_path(_saved_wager_run(payload, state))
+	var source := directory.path_join(path.get_file())
+	# Never replace a retail receipt with an earlier demo receipt.
+	if FileAccess.file_exists(path) or not FileAccess.file_exists(source):
+		return true
+	return _write_wager(path, FileAccess.get_file_as_bytes(source))
+
+
+# 0 = permitted, positive = last protected week, -1 = cannot verify/persist.
+# A visit may include several tables/hands. Refuse to deal before the first
+# ticket is durable. Never put the live ticket in a mid-hand save.
+func wager_barrier(commit := false) -> int:
+	var path := _wager_path()
+	if FileAccess.file_exists(path):
+		var record: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if not record is Dictionary or typeof(record.get("week")) not in [TYPE_FLOAT, TYPE_INT] \
+				or int(record.week) < 1 or not record.get("ticket") is String or record.ticket.is_empty():
+			return -1
+		if int(GameState.turn) <= int(record.week):
+			if record.ticket == _open_wager:
+				return 0
+			if record.ticket != _wager_receipt:
+				return int(record.week)
+	if not commit:
+		return 0
+	var ticket := Crypto.new().generate_random_bytes(16).hex_encode()
+	var record_bytes := JSON.stringify({"week": GameState.turn, "ticket": ticket}).to_utf8_buffer()
+	if not _write_wager(path, record_bytes):
+		return -1
+	_open_wager = ticket
+	return 0
+
+
+func close_wager_visit() -> void:
+	if not _open_wager.is_empty():
+		_wager_receipt = _open_wager
+		_open_wager = ""
+
+
 func _load_settings() -> void:
 	if _settings_loaded:
 		return
@@ -72,6 +158,8 @@ func save_game(
 		"version": SAVE_VERSION,
 		"narrative_rhythm_version": NARRATIVE_RHYTHM_VERSION,
 		"slot": slot,
+		"wager_run": _wager_run_id(),
+		"wager_receipt": _wager_receipt,
 		"saved_at": Time.get_datetime_string_from_system(),
 		"mod_active": ModLoader.is_active(LocaleManager.language),
 		"active_mods": ModLoader.active_mod_labels(LocaleManager.language),
@@ -116,6 +204,9 @@ func load_game(slot: int) -> bool:
 	if recovered_from_backup and not _restore_primary_from_backup(path, slot):
 		push_warning(("SaveManager: slot %d loaded from its verified backup, " \
 			+ "but the primary file could not be restored.") % slot)
+	_wager_run = _saved_wager_run(parsed, state_value)
+	_wager_receipt = str(parsed.get("wager_receipt", ""))
+	_open_wager = ""
 	var state := migrate_narrative_rhythm_state(
 			state_value, int(parsed.get("narrative_rhythm_version", 0)))
 	GameState.load_from_dict(state)
@@ -323,7 +414,8 @@ func import_year_one_demo_slots() -> String:
 		copy["slot"] = target
 		copy["version"] = SAVE_VERSION
 		copy["year_one_demo_source_slot"] = slot
-		if _write_save_payload(_slot_path(target), copy, target):
+		if _import_demo_wager(directory, payload, candidate.state) \
+				and _write_save_payload(_slot_path(target), copy, target):
 			occupied[target] = true
 			updated[key] = true
 			updated[str(slot)] = true
@@ -575,7 +667,9 @@ func _read_save_candidate(path: String, slot: int) -> Dictionary:
 	):
 		return {"valid": false, "reason": "invalid_state", "path": path}
 	var state_value: Variant = payload.get("state", payload)
-	if not state_value is Dictionary:
+	# An empty object has no progress or run identity to recover. Prefer
+	# the verified backup while still allowing partial legacy state.
+	if not state_value is Dictionary or state_value.is_empty():
 		return {"valid": false, "reason": "invalid_state", "path": path}
 	var state_diagnostic := _save_state_field_diagnostic(
 		state_value as Dictionary)

@@ -19,6 +19,35 @@ static func line(key: String) -> String:
 	return str(row.get(LocaleManager.language, row.en))
 
 
+# Use the same notice for scripted visits and free time. The optional
+# proceed action allows browsing rules and form without accepting a bet.
+static func wager_notice(host: Node, barrier: int, proceed := Callable()) -> void:
+	if not is_instance_valid(host):
+		return
+	var existing := host.get_node_or_null("CasinoSheet")
+	if is_instance_valid(existing) and not existing.is_queued_for_deletion():
+		return
+	var sheet := new()
+	sheet.show_on(host, "replay_title" if barrier > 0 else "wager_error", func(): pass)
+	if barrier > 0:
+		var w := barrier - 1
+		var note_text := line("replay_week") % [2026 + floori(w / 48.0), 1 + floori((w % 48) / 4.0), 1 + w % 4]
+		sheet.body.add_child(UIStyle.make_wrap_label(note_text, 20, PAPER.to_html()))
+	else:
+		sheet.note("no_stake", true)
+	if proceed.is_valid():
+		sheet.actions("enter", proceed)
+	else:
+		sheet.actions("", Callable(), "pin_ok")
+
+
+static func accept_wager(host: Control) -> bool:
+	var barrier := SaveManager.wager_barrier(true)
+	if barrier != 0:
+		wager_notice(host, barrier)
+	return barrier == 0
+
+
 # The practice room outlives the lobby and all six tables, including transitions
 # to rules and result overlays. The marker has no input or focus target.
 static func mark_practice(room: Control) -> void:

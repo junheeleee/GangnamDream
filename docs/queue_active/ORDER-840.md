@@ -2,7 +2,7 @@
 
 #### [~] ORDER-840 · C6 · 도박 깊이 — G1~G4 완료, 다음 G5 측정(Claude, `claude/market-trading-depth`)
 
-[~] [도박 저장 보호](../queue_archive/ORDER-840-SAVES.md)
+[x] [도박 저장 보호](../queue_archive/ORDER-840-SAVES.md). 예전 저장의 이야기와 잔액을 복원한다. 같은 회차에서 마지막으로 베팅한 주가 끝날 때까지 새 베팅과 중복 보상을 막는다. 정산을 마친 최신 저장은 같은 주에 재방문할 수 있다. 연습 포인트는 별도로 기록한다. 다음은 첫 대면 체감 확인.
 
 [완성 기준](../SYSTEMS_DESIGN.md) §2.
 설계 Claude, 구현·연출·번역 Codex. 수치는 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.

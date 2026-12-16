@@ -76,10 +76,13 @@ func authorize(host: Control, cost: int, retry: Callable, fees := 0) -> bool:
 		# Blackjack decisions after the deal (split / double) keep their normal cost.
 		if _in_play == 0 and cost > Book.OPENING_LIMIT:
 			return false
+		if not book.store(_in_play + cost):
+			Sheet.wager_notice(host, -1)
+			return false
 		_in_play += cost
 		return true
 	if row.is_empty():
-		return true
+		return Sheet.accept_wager(host)
 	if pending:
 		return false
 	var after := int(money) - fees - cost
@@ -95,6 +98,8 @@ func authorize(host: Control, cost: int, retry: Callable, fees := 0) -> bool:
 			_approved = true
 			retry.call()
 			_approved = false)
+		return false
+	if not Sheet.accept_wager(host):
 		return false
 	if _in_play == 0:
 		_opening = cost
