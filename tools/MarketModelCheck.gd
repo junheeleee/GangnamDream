@@ -56,6 +56,7 @@ func _ready() -> void:
 		_chart_study()
 		get_tree().quit(int(not _failures.is_empty()))
 		return
+	_check_saved_market()
 	_check_tape()
 	_check_issues()
 	var legacy := _legacy_fingerprint()
@@ -317,9 +318,7 @@ func _compare_visible_orders() -> void:
 						sold += int(fill.get("success", false))
 					if fill.get("success", false):
 						fees += float(FLOW.TRADING_SESSION.fill(id, order[0], fill)["fee"])
-				# Fills roll for investment skill. Keep that RNG off the next
-				# month's news/price trajectory for a fair paired comparison.
-				seed(1000000 + sample * MONTHS + month)
+				# Fills draw for skill. Compare paths without manually reseeding.
 				inv.process_month(NewsManager.generate_monthly_news())
 				market.append(JSON.stringify(GameState.market_prices))
 			var digest := "|".join(market).sha256_text()
@@ -365,11 +364,58 @@ func _fresh_market(full_run: bool) -> Node:
 	GameState.start_new_game()
 	GameState.flags.erase(FLOW.STATE_KEY)
 	if full_run:
-		GameState.flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
+		_expect(FLOW.initialize_fresh_run(), "could not open a new full market")
 	var inv: Node = INV.new()
 	add_child(inv)
 	inv.initialize()
 	return inv
+
+
+# The same twelve months must follow a save regardless of unrelated draws.
+func _next_year(inv: Node) -> Array:
+	var year := []
+	for month in 12:
+		if month == 3:
+			inv.apply_market_shock()
+		var edition: Array = NewsManager.generate_monthly_news()
+		inv.process_month(edition)
+		var quotes := {}
+		for id in GameState.market_prices:
+			quotes[id] = roundi(float(GameState.market_prices[id]) * 100)
+		year.append(JSON.stringify([quotes, GameState.market_context.desk_issue,
+			edition.map(func(item): return [item.id, item.misleading]),
+			GameState.market_context.cycle, GameState.market_context.cycle_timer]))
+	return year
+
+
+func _check_saved_market() -> void:
+	var first := {}
+	for sample in 48:
+		seed(8000 + sample)
+		var opening := _fresh_market(true)
+		opening.process_month(NewsManager.generate_monthly_news())
+		var issue: Dictionary = GameState.market_context.desk_issue
+		first[[issue.fx, issue.rates, issue.spending]] = true
+		opening.queue_free()
+	_expect(first.size() >= 12, "opening macro reports repeat across new games")
+	seed(288)
+	var inv := _fresh_market(true)
+	var start: Dictionary = GameState.serialize().duplicate(true)
+	_next_year(inv)
+	var saved: Dictionary = GameState.serialize().duplicate(true)
+	var old := saved.duplicate(true)
+	old.market_context.erase(INV.TAPE.RUN_SEED)
+	for snapshot: Dictionary in [start, saved, old]:
+		# JSON changes integer types and the order of keys in the save.
+		GameState.load_from_dict(snapshot.duplicate(true))
+		inv.initialize()
+		var expected := _next_year(inv)
+		seed(10945)
+		GameState.load_from_dict(JSON.parse_string(JSON.stringify(snapshot)))
+		inv.initialize()
+		_expect(expected == _next_year(inv), "restoring a save rerolled its market")
+	inv.queue_free()
+	print("MARKET_RESTORE opening_reports=", first.size(), " checkpoints=3 months=36")
 
 
 func _legacy_fingerprint() -> String:

@@ -44,14 +44,23 @@ var last_news: Array = []
 
 func generate_monthly_news():
 	var pool: Array = DataRegistry.news_templates.duplicate()
-	pool.shuffle()
-	var count := randi_range(3, 5)
+	var rng: RandomNumberGenerator
+	if FULL_STORY_FLOW.is_full_run():
+		rng = preload("res://systems/MarketTape.gd").stream("news")
+		for i in range(pool.size() - 1, 0, -1):
+			var j := rng.randi_range(0, i)
+			var swap = pool[i]
+			pool[i] = pool[j]
+			pool[j] = swap
+	else:
+		pool.shuffle()
+	var count := rng.randi_range(3, 5) if rng else randi_range(3, 5)
 	var selected: Array = []
 	for i in range(mini(count, pool.size())):
 		var template: Dictionary = pool[i]
 		var item := published_article(template, _topic_index(template, GameState.year, GameState.month),
 			GameState.year, GameState.month, GameState.turn)
-		item["misleading"] = randf() < float(template.get("misleading_chance", 0.15))
+		item["misleading"] = (rng.randf() if rng else randf()) < float(template.get("misleading_chance", 0.15))
 		# Older internal scenarios keep their archived, same-month sector model.
 		if not FULL_STORY_FLOW.is_full_run():
 			item["market_effect"] = template.get("legacy_market_effect", template.get("market_effect", {}))

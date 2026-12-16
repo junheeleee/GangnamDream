@@ -1,5 +1,7 @@
 # ORDER-839 — 투자 매매 화면: 장면에서 여는 월간 운용
 
+[x] [투자 시세 복원](../queue_archive/ORDER-839-MARKET-SAVE.md). 새 게임에서 정한 값과 공시 호수로 시장을 계산한다. 같은 저장과 같은 사건이면 뉴스·시세도 같다.
+
 [x] [투자 차트 14종과 동일 시장 400판 비교](../queue_archive/ORDER-839-CHART.md). 다음은 실적·차트를 함께 읽고 주문하는 사람 플레이.
 
 [x] 첫해 경마 · macOS 2026.12.12.5. W33 관전 0원/마권 −1만원, W34 한 방문 3경주, W41 3번 말. W48 「3번 마권」·「전적 게시판」·「분식집 창가」. 홀덤·정선 기록 보존. 5언어 W48→본편 W49. ~/Downloads/GangnamDream-YearOne-Racing-2026-12-12/playthroughs-final/index.html.
