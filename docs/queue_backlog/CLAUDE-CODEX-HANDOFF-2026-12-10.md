@@ -499,3 +499,7 @@ PR #116에서 다섯 주의 기존·대체 원고 17개를 격리한 Godot에 �
 - 현재 YearFourChoices는 기존 단독·서류 누락 사건의 선택 번호를 읽는다. 지연 판에서 두 번째 답을 일괄 접수로 해석하면 사본만 건네도 제안이 접수된다. 위 결과 표식으로 견적과 접수를 구분해 `contract_terms`에 남긴다. 기존 단독·누락 판과 옛 저장의 번호·계약 기록은 유지한다. 두 판의 접수는 같은 금액이다. 견적·접수 모두 이 자리에서 입금이나 공동 신용을 만들지 않는다.
 - 178주에는 민준 단독 견적·검토·철회·접수·원문 요청을 구분한다. AfterChoice의 세 답 제한과 지연 답이 전부 같은 문장으로 모이는 처리를 함께 고친다. 181주는 위 다섯 표식을 이미 읽는다. 220주의 YearFiveChoices.earlier_paper는 지연 판에서는 실제 접수 기록만 반대안으로 회상한다. 직접 협상한 견적의 부속 조건은 별도로 보존한다. 220주 동의와 227주 제출·철회는 독립적으로 판정한다.
 - 168주 회신 원고 일곱 항목의 5언어가 모두 있다. 지연 동행 첫 답일 때만 지연 회신을 열고 169주는 실제 회신의 답을 잇는다. 혼자 식사한 경우에는 국 이야기만, 불참한 경우에는 식사 회상도 생략한다. 이번 PR에는 문서로만 남긴다.
+
+#### ORDER-841 · 연결 전 검사
+
+[~] 착수 — Codex · 지연 연결 전 검증(C6, 12/16). 만지는 파일은 `autoloads/GameState.gd`, `systems/YearFourChoices.gd`, `systems/RhythmRecall.gd`, `scenes/StoryMode.gd`, `assets/w181_bill_night_cuts.tres`, `content/events/arc_drama.json`, `tools/StoryChoiceFactCheck.gd`, `tools/ChapterFourRelationshipCheck.gd`, `tools/full_game_volume_baseline.json`(필요시), ORDER-841과 이 문서, WORK_LOG. 167주 약속·체력, 181주 납부와 도착, 190주 영상통화, 240주 완료 기록을 격리 검증한다. 새 장면 노출·엔딩 경로·원고는 보류한다.
