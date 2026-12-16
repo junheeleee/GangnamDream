@@ -77,6 +77,13 @@ func _work() -> void:
 			var follow: String = JOB.YEARS.THREADS[id][path]
 			_expect(JOB.YEARS.row(id + "_3_close").get("follow") == follow, "thread " + follow)
 			_expect(JOB.YEARS.extra(id + "_end0") == AFTER.text(follow + "_end0"), "ending " + follow)
+			GameState.turn = 240
+			GameState.current_job = {}
+			var past := preload("res://systems/CareerAfterword.gd").read()
+			_expect(AFTER.text(follow + "_end0") in past.beats, "retired beat " + follow)
+			_expect(past.people.contains(AFTER.text(follow + "_after0")), "retired reply " + follow)
+			_expect(AFTER.text(follow + "_a") in past.titles, "retired heading " + follow)
+			JOB.appoint(id, "", 2100000)
 			GameState.flags.job_started_turn = 225
 			_expect(JOB.YEARS._thread(id) == "" and JOB.YEARS.extra(id + "_end0") != AFTER.text(follow + "_end0"), "changed employer")
 

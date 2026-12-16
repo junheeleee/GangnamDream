@@ -35,15 +35,21 @@ static func _thread(job: String) -> String:
 
 static func extra(key: String) -> String:
 	var job := key.left(6)
-	if THREADS.has(job):
-		var close := row(job + "_3_close")
-		var follow := str(close.get("follow", ""))
-		if follow in THREADS[job] and close.get("week", 999) <= GameState.turn:
-			match key.trim_prefix(job):
-				"_signature_a": return CONSEQUENCES.text(follow + "_a")
-				"_signature_b": return CONSEQUENCES.text(follow + "_b")
-				"_end0", "_end1", "_after0", "_after1":
-					return CONSEQUENCES.text(follow + key.trim_prefix(job))
+	return signed_text(key, row(job + "_3_close") if THREADS.has(job) else {})
+
+
+# Active work looks at the current employment only. An ending has already
+# paired the signed receipt with its original job, start date and deadline.
+static func signed_text(key: String, close: Dictionary) -> String:
+	var job := key.left(6)
+	var follow := str(close.get("follow", ""))
+	if follow != "" and follow in THREADS.get(job, []) and close.get("week", 999) <= GameState.turn \
+			and close.get("job") == job and close.get("chapter") == job + "_signature":
+		match key.trim_prefix(job):
+			"_signature_a": return CONSEQUENCES.text(follow + "_a")
+			"_signature_b": return CONSEQUENCES.text(follow + "_b")
+			"_end0", "_end1", "_after0", "_after1":
+				return CONSEQUENCES.text(follow + key.trim_prefix(job))
 	return CODA.data[key][LocaleManager.language]
 
 

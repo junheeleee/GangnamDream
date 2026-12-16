@@ -2275,7 +2275,7 @@
     "zh-TW": "司機在臺上脫下一隻鞋。連前排都站起來看。"
   },
   "office_case2": {
-    "ko": "배송 시간이 칠 분 줄었다. 기사님이 식은 국을 가리켰다. “그 칠 분이 내 점심이었어요.”",
+    "ko": "배송 시간이 7분 줄었다. 기사님이 식은 국을 가리켰다. “그 7분이 내 점심이었어요.”",
     "en": "Delivery is seven minutes faster. The driver points at cold soup. “That was my lunch.”",
     "ja": "配達が七分短縮。運転手が冷めた汁を指した。「それが俺の昼飯だよ」",
     "zh-CN": "送货快了七分钟。司机指指冷汤。“那是我的午饭。”",
@@ -2296,7 +2296,7 @@
     "zh-TW": "在排班表加午休"
   },
   "office_case2_echo0": {
-    "ko": "새벽 차 안에서 잰 칠 분은 신호 세 개와 숟가락 두 번이었다.",
+    "ko": "새벽 차 안에서 잰 7분은 신호 세 개와 숟가락 두 번이었다.",
     "en": "Seven minutes in the van meant three lights and two spoonfuls.",
     "ja": "七分は信号三つとスプーン二口だった。",
     "zh-CN": "七分钟只够过三个灯，喝两口汤。",

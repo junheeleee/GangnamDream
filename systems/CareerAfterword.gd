@@ -152,14 +152,14 @@ static func read() -> Dictionary:
 			titles.append(title)
 		if signed:
 			var which := str(int(last.close.pick))
-			beats.append(_line(id + "_end" + which))
+			beats.append(YEARS.signed_text(id + "_end" + which, last.close))
 			images.append(BACKDROPS[id])
-			titles.append(YEARS.label(last.close.chapter, int(last.close.pick)))
+			titles.append(YEARS.signed_text(id + ("_signature_a" if last.close.pick == 0 else "_signature_b"), last.close))
 			# Only the third incident in this profession has the returning
 			# colleague. A late hire keeps the actual earlier request instead.
 			if last.start.get("chapter") == id + "_3":
 				people.append(_line(id + "_trace" + str(int(last.start.pick))))
-			people.append(_line(id + "_after" + which))
+			people.append(YEARS.signed_text(id + "_after" + which, last.close))
 			if not last.review.is_empty():
 				if not last.incident.is_empty():
 					people.append(YEARS.CLOCK.text(id + "_later" + str(int(last.incident.pick))))

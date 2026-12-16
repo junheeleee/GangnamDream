@@ -287,7 +287,7 @@
     "zh-TW": "各路線按週安排"
   },
   "job_03_back": {
-    "ko": "후임이 전화했다. “점심 칠 분, 빈 차로 잰 거예요?”",
+    "ko": "후임이 전화했다. “점심 7분, 빈 차로 잰 거예요?”",
     "en": "“Those seven minutes to lunch. Was the truck empty?”",
     "ja": "「昼の七分、空荷で測ったんですか」",
     "zh-CN": "“午饭那七分钟，是空车测的吗？”",
@@ -1400,7 +1400,7 @@
     "zh-TW": "時差表末尾多了一行，「雙方都醒著的時間」。"
   },
   "job_03_relay": {
-    "ko": "점심 칠 분은 빈 차로 잰 시간. 짐을 싣고 달린 날엔 기사님 식권이 그대로 돌아왔다.",
+    "ko": "점심 7분은 빈 차로 잰 시간. 짐을 싣고 달린 날엔 기사님 식권이 그대로 돌아왔다.",
     "en": "Seven minutes for lunch, timed with an empty truck. On loaded runs the meal voucher came back unused.",
     "ja": "空荷で測った昼休みは7分。荷を積んだ日は食券が使われずに戻ってきた。",
     "zh-CN": "空车测出的午饭时间是七分钟。满载那天，司机的餐券原封不动地退了回来。",
