@@ -345,7 +345,7 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 			ending.erase("description_if_known")
 		work["keepsake"] = _page(chosen)
 		work.beats.push_front(lead)
-		work.images.push_front(PLACES.get(chosen,"gangnam_boulevard_final_notebook"))
+		work.images.push_front(PLACES.get(chosen,"current_housing"))
 		work.titles.push_front(ending.title)
 		# Show the place remembered before the chosen photograph. The album
 		# and ending ID still belong to the same decision.

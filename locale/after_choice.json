@@ -749,11 +749,11 @@
     "zh-TW": "讀到合同書中途停下時，對方會問是哪一段。Minjun用手指點出後，左右兩邊同時探過頭來看。直到疑惑解開，可以反覆詢問。\n\n我今天沒去成的地方，也會有人這樣貼在一旁解說嗎？直到審查全部結束，才想起這件事。"
   },
   "date": {
-    "ko": "다은을 만나러 가는 길에 검토할 서류가 도착했다는 알림이 떴다. 민준이 화면을 뒤집었다. 잠시 후 옆을 보니 다은의 휴대폰도 식탁 위에 나란히 엎어져 있었다.",
-    "en": "On the way to meet Daeun, a notification said the documents for review had arrived. Minjun turned his phone face down. A moment later, he glanced over and saw Daeun's phone lying face down on the table beside his.",
-    "ja": "ダエンに会いに行く途中、検討する書類が届いたという通知が表示された。ミンジュンが画面を裏返した。しばらくすると隣を見ると、ダエンの携帯電話も食卓の上に並んで伏せてあった。",
-    "zh-CN": "在去见Daeun的路上，收到通知说审查用的文件到了。Minjun翻转屏幕。片刻后他瞥向旁边，发现Daeun的手机也并排反扣在餐桌上。",
-    "zh-TW": "在去見Daeun的路上，收到通知說審查用的檔案到了。Minjun翻轉螢幕。片刻後他瞥向旁邊，發現Daeun的手機也並排反扣在餐桌上。"
+    "ko": "다은을 만나러 가는 길에 검토할 서류가 도착했다는 알림이 떴다.\n민준이 화면을 뒤집었다.",
+    "en": "On the way to meet Daeun, a notification said the documents for review had arrived.\nMinjun turned his phone face down.",
+    "ja": "ダウンに会いに行く途中、検討する書類が届いたという通知が表示された。ミンジュンが画面を裏返した。",
+    "zh-CN": "在去见Daeun的路上，收到通知说审查用的文件到了。Minjun翻转屏幕。",
+    "zh-TW": "在去見Daeun的路上，收到通知說審查用的檔案到了。Minjun翻轉螢幕。"
   },
   "saturday_end": {
     "ko": "닫힌 가게 안에 어린애 가방이 하나 있었다. 뚜껑이 열리고 필통이 반쯤 쏟아져 있었다. 주인이 내일 하루를 통째로 비울 때, 못 한다고 말해야 했던 일들이 얼마나 됐을까.\n\n주머니 안에서 휴대폰이 울렸다. 다음 주 토요일에 시간을 좀 내 달란다. 몇 시냐고 물었더니 편할 때 아무 때나. 민준이 제일 대답하기 어려운 말이었다.",
@@ -2382,7 +2382,7 @@
   "signal_d": {
     "ko": "다은에게 어제 미안했다는 말을 쓰다 말고 전화를 걸었다. 한참 지난 다음에야 다은이 다시 걸어 왔다. “저도 아까 민준 씨 전화 기다렸어요.”\n\n다은은 세 번 누를 때까지 소리가 났는지 궁금했다고 했다. 초인종이요? 민준이 묻자 다은이 웃음기 없는 목소리로 대답했다. “제가 문밖에서는 그게 들리는지 안 들리는지 몰라요.”",
     "en": "He started writing Daeun an apology for yesterday, then stopped and called her instead. Only much later did she call back. \"I was waiting for your call earlier too.\"\n\nDaeun said she'd wondered whether it rang by the third press. The doorbell? When Minjun asked, she answered without a trace of a smile. \"From outside the door, I can't tell if it's ringing or not.\"",
-    "ja": "ダエンに昨日の謝罪のメッセージを書きかけながら電話をかけた。かなり時間が経ってからダエンから折り返しがあった。「私も先ほどミンジュンさんの電話を待ってましたよ。」\n\nダエンは三回押すまで音が鳴るのか気になったと言った。インターホンですか？とミンジュンが尋ねると、ダエンは笑みのない声で答えた。「私は外にいてもそれが聞こえるか聞こえないか分からないんです。」",
+    "ja": "ダウンに昨日の謝罪のメッセージを書きかけながら電話をかけた。かなり時間が経ってからダウンから折り返しがあった。「私も先ほどミンジュンさんの電話を待ってましたよ。」\n\nダウンは三回押すまで音が鳴るのか気になったと言った。インターホンですか？とミンジュンが尋ねると、ダウンは笑みのない声で答えた。「私は外にいてもそれが聞こえるか聞こえないか分からないんです。」",
     "zh-CN": "Daeun在写下昨天道歉的话时停住了，转而拨通了电话。过了很久，Daeun才回电。“我也在等刚才你的电话呢。”\n\nDaeun说，她想知道按三次门铃是否会发出声音。Minjun问：“是门铃吗？”Daeun用没有笑意的声音回答：“我不知道我在门外是否能听到它响或不响。”",
     "zh-TW": "Daeun在寫下昨天道歉的話時停住了，轉而撥通了電話。過了很久，Daeun才回電。「我也在等剛才你的電話呢。」\n\nDaeun說，她想知道按三次門鈴是否會發出聲音。Minjun問：「是門鈴嗎？」Daeun用沒有笑意的聲音回答：「我不知道我在門外是否能聽到它響或不響。」"
   },
@@ -3201,7 +3201,7 @@
   "tuneNight0": {
     "ko": "결혼하던 밤, 둘 다 천천히 하자고 했다. 다은이 그날처럼 손을 내밀었다. 녹음에서 버스 두 대가 다 떠날 때까지 두 사람은 그대로 있었다.",
     "en": "On their wedding night, they both said let's take it slow. Daeun held out her hand like that day. In the recording, they stayed just as they were until both buses had pulled away.",
-    "ja": "結婚した夜、二人はゆっくり進めようと言った。ダエンはその日と同じように手を差し出した。録音からバスが二台とも発車するまで、二人はその場にいたままだった。",
+    "ja": "結婚した夜、二人はゆっくり進めようと言った。ダウンはその日と同じように手を差し出した。録音からバスが二台とも発車するまで、二人はその場にいたままだった。",
     "zh-CN": "结婚那晚，两人皆言欲徐徐图之。Daeun如那日般伸出手来。录音中两辆巴士悉数驶离后，二人仍伫立原地。",
     "zh-TW": "結婚那晚，兩人皆言欲徐徐圖之。Daeun如那日般伸出手來。錄音中兩輛巴士悉數駛離後，二人仍佇立原地。"
   },
@@ -3222,14 +3222,14 @@
   "tuneTogether0": {
     "ko": "새벽에 다은이 초인종을 세 번 눌렀던 날이 있었다. 이번엔 벨이 울리기 전에 민준이 먼저 문을 열었다. “우리 민준 씨 자리.” 다은이 보낸 녹음이 아직도 돌고 있었다.",
     "en": "There had been a dawn when Daeun pressed the doorbell three times. This time Minjun opened the door before it could ring. \"It's my Minjun's.\" The recording Daeun had sent was still playing.",
-    "ja": "夜明けにダエンがチャイムを三回押した日があった。今回はベルが鳴る前にミンジュンが先にドアを開けた。「私たちのミンジュンさんの席よ」ダエンが送った録音はまだループしていた。",
+    "ja": "夜明けにダウンがチャイムを三回押した日があった。今回はベルが鳴る前にミンジュンが先にドアを開けた。「私たちのミンジュンさんの席よ」ダウンが送った録音はまだループしていた。",
     "zh-CN": "曾有一日凌晨，Daeun按响门铃三声。此次，Minjun在铃声响起前便已开门。“这是属于我们Minjun先生的位置。”Daeun发来的录音仍在循环播放。",
     "zh-TW": "曾有一日凌晨，Daeun按響門鈴三聲。此次，Minjun在鈴聲響起前便已開門。「這是屬於我們Minjun先生的位置。」Daeun發來的錄音仍在迴圈播放。"
   },
   "tuneTogether1": {
     "ko": "현관문이 열렸다. 다은이 민준의 가방을 받아 들더니 둘이 앉을 자리를 만들었다. “저번에 벤치에서는 제가 옆으로 갔잖아요. 오늘은 민준 씨가 좀 가 봐요.”",
     "en": "The front door opened. Daeun took Minjun's bag and made room for the two of them to sit. \"On the bench last time, I was the one who scooted over. Today it's your turn.\"",
-    "ja": "玄関の扉が開いた。ダエンはミンジュンの鞄を受け取ると、二人が座れる場所を作った。「前回のベンチでは私が横に行きましたもの。今日はミンジュンさんが少し寄ってください。」",
+    "ja": "玄関の扉が開いた。ダウンはミンジュンの鞄を受け取ると、二人が座れる場所を作った。「前回のベンチでは私が横に行きましたもの。今日はミンジュンさんが少し寄ってください。」",
     "zh-CN": "玄关门开了。Daeun接过Minjun的包，腾出二人落座的空间。“上次在长椅上是我往旁边挪了。今天请Minjun先生稍微让一让吧。”",
     "zh-TW": "玄關門開了。Daeun接過Minjun的包，騰出二人落座的空間。「上次在長椅上是我往旁邊挪了。今天請Minjun先生稍微讓一讓吧。」"
   },
@@ -3281,27 +3281,6 @@
     "ja": "次に地下街を通りかかった時、カバンの車輪が転がる音が聞こえた。誰かが教えてくれたように、出口からすぐにエスカレーターの方へ向かった。",
     "zh-CN": "下次经过地下商业街时，听到了背包轮子滚动的声音。仿佛有人特意告知一般，我在出口处径直走向电梯方向。",
     "zh-TW": "下次經過地下商業街時，聽到了揹包輪子滾動的聲音。彷彿有人特意告知一般，我在出口處徑直走向電梯方向。"
-  },
-  "tradeStart": {
-    "ko": "저녁 장부",
-    "en": "The Evening Ledger",
-    "ja": "夕方の帳簿",
-    "zh-CN": "晚间账簿",
-    "zh-TW": "晚間賬簿"
-  },
-  "tradeWait": {
-    "ko": "그날 서류를 더 기다리지 않겠다고 표시한 자리에 날짜가 남았다. 장부에서 돈이 안 나간 그날도 내겐 오래 생각하고 결정한 하루였다.",
-    "en": "The date was still there where I'd marked that I wouldn't wait for the documents any longer. Even on that day, when no money left my ledger, I had thought long and made a decision.",
-    "ja": "その日、書類をさらに待たないと示した場所に日付が残った。帳簿にお金が出ていないその日も、私にとって長く考え、決断を下した一日だった。",
-    "zh-CN": "在那天表示不再等待文件的空白处，留下了日期。在账簿中资金未支出的那一天，也是我深思熟虑、做出决定的一天。",
-    "zh-TW": "在那天表示不再等待檔案的空白處，留下了日期。在賬簿中資金未支出的那一天，也是我深思熟慮、做出決定的一天。"
-  },
-  "tradeStay": {
-    "ko": "언제까지 답을 듣고 싶은지 적어 보낸 뒤 처음으로 전화기를 놓고 저녁을 먹었다. 상대도 어딘가에서 밥을 먹고 있을 시간이었다.",
-    "en": "After sending the date by which I wanted an answer, I put my phone down and ate dinner for the first time. Wherever they were, the other side would be eating around then too.",
-    "ja": "いつまで答えを聞きたいかを書いて送った後、初めて電話機を置き夕食を食べた。相手もどこかで食事をしている時間だった。",
-    "zh-CN": "写下希望何时得到答复后，我首次放下电话去吃晚饭。对方此时也应在某处用餐。",
-    "zh-TW": "寫下希望何時得到答覆後，我首次放下電話去吃晚飯。對方此時也應在某處用餐。"
   },
   "reply": {
     "ko": "다은이 묻고 싶은 게 있다고 했다. 식당에서 아버지가 하신 말씀, 서울에 계속 살 거냐 민준이 계획에 맞출 거냐고 한 그 말이 나오기 전에, 대체 두 분이 무슨 얘기를 해 놓으신 거냐고.\n\n그걸 물어보려고 어제부터 전화기를 쥐고 있었단다. 민준이 얼른 대답하려는데 다은이 먼저 말을 이었다.\n\n“제가 어제 성질낸 것처럼 들렸을까 봐요. 전 그냥 제 얘기는 제가 하고 싶어서 그런 건데.”\n\n잠깐만요. 민준은 식탁이 어땠는지부터 떠올렸다. 아버지는 맞은편. 다은은 내 옆. 아버지가 물을 때 다은을 한 번 봤다가 내 쪽으로 고개를 돌렸다. 말이 끝나기 전에 벌써 대답을 할 사람을 정한 눈치였다.\n\n나는 그때 아버지한테 섭섭했는데, 다은은 그때 우리 둘이 한편일 거라고 생각했을 수 있겠다.\n\n민준이 기억하는 한 아버지랑 둘이서 다은이 살 곳을 정한 일은 없었다. 다만 예전부터 자기가 강남에 살 거라고 입버릇처럼 말한 건 맞았다. 누굴 만나면 당연히 거기서 같이 살 거라고 생각한 것도.",

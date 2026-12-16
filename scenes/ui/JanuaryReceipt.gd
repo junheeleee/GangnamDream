@@ -73,13 +73,17 @@ func _ready() -> void:
 		if not records.merge(records.shifts(closing_turn)): push_warning("Shift records will retry when reopened")
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_STOP
-	var desk := TextureRect.new()
-	desk.texture = ImageRegistry.load_texture(_desk_art())
-	desk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	desk.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	desk.mouse_filter = MOUSE_FILTER_IGNORE
-	desk.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	add_child(desk)
+	var art := ImageRegistry.load_texture(_desk_art())
+	if closing_turn > 48 and home_surface == "oneroom":
+		add_child(preload("res://scenes/fx/StudioDesk.gd").new(art, false))
+	else:
+		var desk := TextureRect.new()
+		desk.texture = art
+		desk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		desk.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		desk.mouse_filter = MOUSE_FILTER_IGNORE
+		desk.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+		add_child(desk)
 	var gradient := Gradient.new()
 	# Interpolate the ink's opacity, not white into black. The lower desk
 	# remains visible through the shade behind the cash figures.

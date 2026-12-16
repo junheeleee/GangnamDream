@@ -7312,12 +7312,14 @@ func _path_choice(path: Dictionary) -> int:
 	return await _field_reading(passage,path.choices,path.bg)
 
 
-func _field_reading(text: String, options: Array = [], backdrop := "current_housing", work: Dictionary = {}, photo := "") -> int:
+func _field_reading(text: String, options: Array = [], backdrop := "current_housing",
+		work: Dictionary = {}, photo := "", places: Dictionary = {}) -> int:
 	var reading := FIELD_READING.new()
 	add_child(reading)
 	reading.choices.assign(options)
 	reading.work = work
 	reading.photo = photo
+	reading.page_backgrounds = places
 	reading.present(text, backdrop)
 	SceneTransition.fade_in()
 	await reading.finished
@@ -7331,13 +7333,13 @@ func _read_consequence(week: int) -> void:
 	var day := CONSEQUENCES.scene(week)
 	if day.is_empty(): return
 	_planning = true
-	var decision := await _field_reading(day.text, day.choices, day.bg)
+	var decision: int = await _field_reading(day.text, day.choices, day.bg, {}, "", day.get("places", {}))
 	var result := CONSEQUENCES.commit(week, day.id, decision)
 	if day.id == "short" and decision == 0 and result != "":
 		var confirm := await _field_reading(result, [CONSEQUENCES.text("short_yes"), CONSEQUENCES.text("short_no")])
 		result = CONSEQUENCES.confirm_job(confirm)
 	if not result.is_empty():
-		await _field_reading(result, [], day.bg)
+		await _field_reading(result, [], CONSEQUENCES.result_place(day, decision))
 	_planning = false
 	SceneTransition.cover_card_exit()
 

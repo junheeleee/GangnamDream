@@ -137,9 +137,9 @@
     "id": "arc_y4_year_close_jiyeon",
     "title": "釜山发来的修改线",
     "description_memory_if_known": {
-      "father_crisis_contact_present": "实际到达病房那一夜的车票、取消时间、椅子的位置，都留在账本里。探望不是决定生死的功劳，而是在那场危机里确实动过身的关系收据。",
-      "father_crisis_contact_called": "病区电话接通的秒数，与没能到达昌原的距离，一起留下。通话没有决定生死，但改变了在那场危机里做过什么。",
-      "father_crisis_contact_missed": "病区联系的时间，与回复“今天不方便”的时间，并排留着。即使不编造尚未确认的病情走向，推迟行动的时间也不会被抹掉。"
+      "father_crisis_contact_present": "那晚开往昌原的车票，仍夹在笔记本里。",
+      "father_crisis_contact_called": "那晚接通病区的通话，仍留在通话记录里。",
+      "father_crisis_contact_missed": "发过的那条“今天无法去昌原，也无法通话”的短信，仍留在和病区的聊天窗口里。"
     },
     "description": "釜山的 Jiyeon 在视频通话屏幕那头，首尔的{name}在现住房间的书桌前，打开了同一份日历。今年真正完成的事、错过的事、身体后续安排的说明，以及家人那边尚待处理的账单，都标着各不相同的时间。\n\n“‘我会尽力’这句话，没法验证。哥，现在执行一件事吧。但因此推迟的东西，也得留在同一个屏幕上。”\n\nJiyeon 没有来到首尔。{name}不能假装釜山与首尔之间的距离已经消失，而必须完成一个能在屏幕内做完的实际行动。",
     "choices": [

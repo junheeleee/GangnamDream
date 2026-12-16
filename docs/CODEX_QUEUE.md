@@ -75,7 +75,7 @@
 | 8 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 창업 77/1000 · 투자 상한·체험판 실플레이 |
 | 9 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | W240 직장 소진·은퇴 실런 · E1·감상 |
 | 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 18판 7결말 · D3 2회차 guardian |
-| 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 10경로 완료 · 실적 판독 체감 |
+| 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 일·주·월봉 완료 · 판독 체감 |
 | 12 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 16경로 완료 · 첫 대면 체감 |
 | 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | 지연 말투 완료 / M5 사람 플레이 |
 | 14 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 맥 데모 12.01.2 · 감상은 843 |
@@ -95,7 +95,7 @@
 
 [활성 L3 검수 대기 행 이어보기](CODEX_QUEUE_L3_PENDING.md) <!-- queue-index-include -->
 
-| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [~] [약속과 매도](queue_archive/ORDER-731-ECHO.md) |
+| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [x] [약속과 매도](queue_archive/ORDER-731-ECHO.md) |
 
 ### legacy V2 보존선과 본편 M07~M60 관리선
 

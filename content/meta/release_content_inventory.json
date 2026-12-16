@@ -265,15 +265,15 @@
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
     "ending_content_sha256": "d566c099a10ba814bacd512b7c1d45b6dc24f18a51595ae9f724e63258342520",
     "active_art_assets": 469,
-    "source_raster_assets": 596,
-    "packaged_raster_assets": 588,
-    "registry_external_source_raster_assets": 127,
-    "registry_external_packaged_raster_assets": 119,
+    "source_raster_assets": 597,
+    "packaged_raster_assets": 589,
+    "registry_external_source_raster_assets": 128,
+    "registry_external_packaged_raster_assets": 120,
     "source_only_gdignored_raster_assets": 8,
-    "registry_external_raster_paths_sha256": "91c0c51ccff09d91eb63adea36d61739b996b290eb92ba524bfcb049f0a3139f",
-    "registry_external_raster_content_sha256": "352414724dafe6b9f3156951406bbe71e90990675830b09d75a46fbefcda76ce",
-    "registry_external_packaged_paths_sha256": "703b75affb7fe0ca990b56fc1c330415a4eb458e59506ec88c80d5369b113e49",
-    "registry_external_packaged_content_sha256": "42cc624ef200b01ec3d5f6454ce1ce336fcd5b099848ceeedeed2de8816be286",
+    "registry_external_raster_paths_sha256": "8fa4ac0977c7db0129da0e78ec75f956d435666e809b50a8b984c363c8792372",
+    "registry_external_raster_content_sha256": "6298887560076aa68a25a8c4cd4f8410019fbc2b964e5fc61315db917aa3ad52",
+    "registry_external_packaged_paths_sha256": "a574a19f0bec148a4313105984858272865c8156cb6e39585b75724ceee28c47",
+    "registry_external_packaged_content_sha256": "3c272cb276271887a525077d663efc6e0b7d8e1386aae0743bd43b32e966df27",
     "source_only_gdignored_paths_sha256": "f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4",
     "audio_source_assets": 169
   },
@@ -399,7 +399,7 @@
       {
         "id": "demo_hands_on_objects",
         "packaged": true,
-        "review": "프로젝트의 실제 장소 원화를 바탕으로 사전 제작한 손조작 삽화 33장과 수첩 모서리 연차 원화 16장, 기존 삼각김밥 소품. 호텔 창가 이체 탁자, 상환·은행·중개사무소 창구와 현재 주거 6종 등의 종이·유리·탁자, 골목 명세표·한강 휴대폰·편의점 출력물·옥상 수첩을 대조한다. 별도 스톡 사진은 사용하지 않았다.",
+        "review": "프로젝트의 실제 장소 원화를 바탕으로 사전 제작한 손조작 삽화 33장과 수첩 모서리 연차 원화 16장, 원룸 책상 배경 한 장, 기존 삼각김밥 소품. 호텔 창가 이체 탁자, 상환·은행·중개사무소 창구와 현재 주거 6종 등의 종이·유리·탁자, 골목 명세표·한강 휴대폰·편의점 출력물·옥상 수첩을 대조한다. 별도 스톡 사진은 사용하지 않았다.",
         "paths": [
           "assets/interaction/alley_statement.jpg",
           "assets/interaction/apartment_notebook.jpg",
@@ -443,6 +443,7 @@
           "assets/interaction/signature_intake.jpg",
           "assets/interaction/signature_review.jpg",
           "assets/interaction/street_phone.jpg",
+          "assets/interaction/studio_desk_clear_v1.png",
           "assets/interaction/studio_notebook.jpg",
           "assets/interaction/studio_phone.jpg",
           "assets/interaction/studio_signature_electronic.jpg",
@@ -819,7 +820,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["arc_y4_family_partner_collision_jiyeon", "callback_tried_to_go_father_echo"],
-        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "f44c4bca5c8246f33f74e24b1d93532f21833259928b9878dea6b269eebd4eea"
+        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "99c1aaffe618a8544d3a3112914c7cbacfac965098323dc79be2dd961cfa4d53"
       },
       "facts": [
         {

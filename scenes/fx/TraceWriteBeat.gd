@@ -49,25 +49,33 @@ func _ready() -> void:
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(veil)
+	var page_parent: Control = self
 	if not backdrop_path.is_empty() and ResourceLoader.exists(backdrop_path):
-		var art := TextureRect.new()
-		art.name = "HandsOnArtwork"
 		var path := ImageRegistry.notebook_art_for_year(backdrop_path, GameState.get_run_year_index()) if surfaces.has(id) else backdrop_path
-		art.texture = load(path)
-		if has_meta("hands_on_grade"):
-			art.material = get_meta("hands_on_grade")
-		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		art.stretch_mode = TextureRect.STRETCH_SCALE
-		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(art)
+		var grade: Material = get_meta("hands_on_grade") if has_meta("hands_on_grade") else null
+		if id == "studio_notebook":
+			var desk := preload("res://scenes/fx/StudioDesk.gd").new(load(path), true, grade)
+			add_child(desk)
+			page_parent = desk.spread
+		else:
+			var art := TextureRect.new()
+			art.name = "HandsOnArtwork"
+			art.texture = load(path)
+			art.material = grade
+			art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			art.stretch_mode = TextureRect.STRETCH_SCALE
+			art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(art)
 	if surfaces.has(id):
 		_writing = NOTEBOOK_WRITING.new()
 		_writing.name = "NotebookPage"
 		_writing.page = surfaces[id]
+		if id == "studio_notebook":
+			_writing.page = preload("res://scenes/fx/StudioDesk.gd").writing_page(_writing.page)
 		_writing.writing_font = load(font_path) if ResourceLoader.exists(font_path) else get_theme_default_font()
 		_writing.inscription = line_text if caption.is_empty() else caption + "\n" + line_text
-		add_child(_writing)
+		page_parent.add_child(_writing)
 		add_hold_hint("hands_on.notebook.hold")
 	else:
 		_build_page()
@@ -257,7 +265,11 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _advance_drag(delta: Vector2) -> void:
-	_advance(_writing.drag_fraction(delta) if is_instance_valid(_writing) else delta.x / _line_width())
+	if is_instance_valid(_writing):
+		var local_delta := _writing.get_global_transform().affine_inverse().basis_xform(get_global_transform().basis_xform(delta))
+		_advance(_writing.drag_fraction(local_delta))
+	else:
+		_advance(delta.x / _line_width())
 
 
 func auto_complete() -> void:

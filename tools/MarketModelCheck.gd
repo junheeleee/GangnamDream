@@ -52,6 +52,11 @@ func _ready() -> void:
 			push_error("MARKET_PAIRED_ORDERS_FAIL " + failure)
 		get_tree().quit(int(not _failures.is_empty()))
 		return
+	if "--chart-study" in OS.get_cmdline_user_args():
+		_chart_study()
+		get_tree().quit(int(not _failures.is_empty()))
+		return
+	_check_tape()
 	_check_issues()
 	var legacy := _legacy_fingerprint()
 	_expect(legacy == LEGACY_PIN, "demo market changed: %s" % legacy)
@@ -661,3 +666,132 @@ func _check_main_game_boom() -> void:
 	var gate := body.find("FULL_STORY_FLOW.is_full_run()")
 	var shock := body.find("apply_market_shock()")
 	_expect(gate >= 0 and shock > gate, "market_boom does not skip the shock in a full run")
+
+
+func _check_tape() -> void:
+	seed(7305)
+	var inv := _fresh_market(true)
+	var prefix := []
+	for month in MONTHS:
+		inv.process_month(NewsManager.generate_monthly_news())
+		if month == 11:
+			prefix = INV.TAPE.bars(INV.TAPE.days("samsung"), 1)
+	_expect(not INV.TAPE.available("gangnam_share") and not INV.TAPE.available("seed_startup"), "illiquid valuation became an exchange trade")
+	for id in INV.TAPE.STYLES:
+		var days := INV.TAPE.days(id)
+		var daily := INV.TAPE.bars(days, 1)
+		var weekly := INV.TAPE.bars(days, 5)
+		var monthly := INV.TAPE.bars(days, 20)
+		_expect(daily.size() == 1200 and weekly.size() == 240 and monthly.size() == 60, id + " incomplete history")
+		if id == "samsung":
+			_expect(daily.slice(0, 240) == prefix, "later markets changed previous candles")
+		for i in daily.size():
+			var b: Dictionary = daily[i]
+			_expect(b.v > 0 and b.l > 0 and b.h >= maxf(b.o,b.c) and b.l <= minf(b.o,b.c), id + " bad tick bounds")
+			if i % 20 == 19:
+				var sum := 0
+				var month := floori(i / 20.0)
+				var m: Dictionary = monthly[month]
+				for w in range(month * 4, month * 4 + 4):
+					sum += weekly[w].v
+					_expect(weekly[w].h <= m.h and weekly[w].l >= m.l and weekly[w].c == daily[5*w+4].c, "weekly candle")
+				_expect(m.c == GameState.price_history[id][month] and b.c == m.c and m.o == daily[i-19].o and m.v == sum, id + " inconsistent aggregation")
+		for j in 3:
+			var window: int = INV.TAPE.WINDOWS[j]
+			var sum := 0.0
+			for k in window:
+				sum += daily[-1-k].c
+			_expect(daily[window-2].ma[j] == 0 and is_equal_approx(sum / window, daily[-1].ma[j]), "MA window")
+	var restored: Dictionary = JSON.parse_string(JSON.stringify(GameState.market_context))
+	GameState.market_context = restored
+	var replay := INV.TAPE.days("samsung")
+	for i in prefix.size():
+		_expect(prefix[i].v == replay[i].v, "reload changed volume")
+		for field in ["o", "h", "l", "c"]:
+			_expect(is_equal_approx(prefix[i][field], replay[i][field]), "reload changed " + field)
+	var flat := []
+	for i in 21:
+		flat.append({"o":100.0, "h":100.0, "l":100.0, "c":100.0, "v":100})
+	flat[20].h = 105.0
+	flat[20].l = 95.0
+	flat[20].c = 96.0
+	flat[20].v = 200
+	var spike: Dictionary = INV.TAPE.bars(flat,1).back()
+	_expect(spike.failed_break and spike.panic and spike.relative_volume == 2 and spike.cross == 0, "false breakout / volume baseline")
+	var crosses := []
+	for i in 65:
+		var price := 100.0 + (absf(i - 20.0) if i < 40 else 60.0 - i)
+		crosses.append({"o":price,"h":price,"l":price,"c":price,"v":1})
+	var signs := []
+	for bar in INV.TAPE.bars(crosses,1):
+		if bar.cross: signs.append(bar.cross)
+	_expect(signs == [1,-1], "missing or repeated 5/20 crossover")
+	GameState.market_context.erase(INV.TAPE.KEY)
+	_expect(INV.TAPE.days("samsung").is_empty(), "invented an old tape")
+	inv.process_month([])
+	_expect(INV.TAPE.days("samsung").size() == 20, "old save did not start at the first new auction")
+	inv.free()
+	print("MARKET_TAPE_OK symbols=", INV.TAPE.STYLES.size(), " days=1200 weeks=240 months=60")
+
+
+# Price-only counterfactual. Replay the same settled series for each policy,
+# including the board's 50% buy, full sale, fees and dividends. Mark to market
+# after month 60. Only the last completed bar is used at each decision.
+func _chart_study() -> void:
+	var strategies := ["index", "fast", "trend", "both", "cautious"]
+	var outcomes := {"index":[], "fast":[], "trend":[], "both":[], "cautious":[]}
+	var totals := {}
+	var fills := 0
+	for sample in SEEDS:
+		seed(7000 + sample)
+		var market := _fresh_market(true)
+		for month in MONTHS:
+			market.process_month(NewsManager.generate_monthly_news())
+		var daily := INV.TAPE.bars(INV.TAPE.days("kospi_etf"), 1)
+		var quotes: Array = GameState.price_history.kospi_etf
+		market.free()
+		for month in range(2, MONTHS - 1):
+			var i := (month+1)*20 - 1
+			var b: Dictionary = daily[i]
+			var move: float = quotes[month+1] / quotes[month] - 1.0
+			var keys := ["all", "fast+" if b.ma[0] > b.ma[1] else "fast-", "trend+" if b.ma[1] > b.ma[2] else "trend-"]
+			var cross := 0
+			for k in range(i-4,i+1):
+				if daily[k].cross != 0:
+					cross = daily[k].cross
+			if cross: keys.append("gold" if cross > 0 else "dead")
+			if b.relative_volume >= 1.6: keys.append("volume")
+			if b.failed_break: keys.append("failure")
+			for key in keys:
+				var tally: Array = totals.get_or_add(key, [0,0,0.0])
+				tally[0] += 1
+				tally[1] += int(move > 0)
+				tally[2] += move
+		for policy in strategies:
+			var inv := _fresh_market(true)
+			GameState.money = 0.0
+			GameState.mental = 80
+			for month in range(2, MONTHS):
+				GameState.market_prices.kospi_etf = quotes[month]
+				inv._apply_dividends()
+				if month == MONTHS - 1: break
+				GameState.add_settled_cash(1000000)
+				var ma: Array = daily[(month+1)*20-1].ma
+				var fast: bool = ma[0] > ma[1]
+				var trend: bool = ma[1] > ma[2]
+				var buy: bool = {"index":true, "fast":fast, "trend":trend, "both":fast and trend, "cautious":fast or trend}[policy]
+				if buy:
+					_expect(inv.buy_asset("kospi_etf", floor(GameState.money / 2)).success, "chart buy")
+					fills += 1
+				elif GameState.portfolio.has("kospi_etf"):
+					_expect(inv.sell_asset("kospi_etf", 1.0).success, "chart sale")
+					fills += 1
+			outcomes[policy].append(roundi(GameState.get_total_asset_value()))
+			inv.free()
+	for policy in strategies:
+		var values: Array = outcomes[policy].duplicate()
+		var wins := 0
+		for i in SEEDS: wins += int(values[i] > outcomes.index[i])
+		values.sort()
+		print("CHART_RESULTS ",policy," median=",(values[99]+values[100])*0.5," beats_index=",wins)
+	print("CHART_STUDY ",totals," orders=",fills," errors=",_failures.size())

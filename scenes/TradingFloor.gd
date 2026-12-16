@@ -51,6 +51,11 @@ var _font_bold: Font
 const FEATURED := ["samsung", "kospi_etf", "sp500", "nvidia", "ai_chip",
 	"bitcoin", "ethereum", "meme_coin", "gangnam_share", "reits", "officetel", "kospi_3x"]
 
+const DetailChart := preload("res://scenes/ui/MarketChart.gd")
+var _detail: DetailChart
+var _chart_button: Button
+var _floor_page: Control
+var _chart_return := ""
 const MonthlyChart := preload("res://scenes/ui/MonthlyCloseChart.gd")
 const APP_COPY := preload("res://locale/brokerage.json")
 
@@ -179,6 +184,7 @@ func _build_ui() -> void:
 	add_child(bg)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var margin := MarginContainer.new()
+	_floor_page = margin
 	add_child(margin)
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "right", "top", "bottom"]:
@@ -241,6 +247,9 @@ func _build_ui() -> void:
 	_chart = MonthlyChart.new()
 	_chart.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	chart_box.add_child(_chart)
+	_chart_button = _button("", "chart", _open_chart)
+	_chart_button.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_chart._head.add_child(_chart_button)
 	var news := _panel(_middle)
 	_news_panel = news.get_parent()
 	_news_heading = _label("", 19, true)
@@ -551,6 +560,9 @@ func _pick_default() -> String:
 	return str(ids[0]) if not ids.is_empty() else FEATURED[0]
 
 func _on_close() -> void:
+	if _detail != null:
+		_close_chart()
+		return
 	if not visible:
 		return
 	if _review.visible:
@@ -625,12 +637,49 @@ static func unlocked_asset_ids(flags: Dictionary, portfolio: Dictionary,
 			ids.append(str(aid))
 	return ids
 
+func _can_chart() -> bool:
+	return visible and _chart_panel.is_visible_in_tree() and _chart_button.visible and not _review.visible and not _account.visible
+
+
+func _open_chart() -> void:
+	if not _can_chart() or _detail != null:
+		return
+	_chart_return = _focus_key
+	ControllerHints.suspend_table_stick(self)
+	_floor_page.hide()
+	_detail = DetailChart.new()
+	add_child(_detail)
+	_detail.dismissed.connect(_close_chart)
+	_detail.open(_selected, _name_of(_selected), _chart.last_month(), _chart._avg_price)
+
+
+func _close_chart() -> void:
+	ControllerHints.suspend_table_stick(_detail)
+	_detail.hide()
+	_detail.queue_free()
+	_detail = null
+	_floor_page.show()
+	_focus_key = _chart_return
+	_layout()
+	_restore_focus()
+
+
 func _input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if _detail != null:
+		_detail.route(event)
+		return
+	if _can_chart() and ControllerHints.details_pressed(event):
+		get_viewport().set_input_as_handled()
+		ControllerHints.track_input_source(event)
+		_open_chart()
+		return
 	ControllerHints.route_table_stick(event, self)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible:
+	if not visible or _detail != null:
 		return
 	if not _review.visible and not _account.visible and event is InputEventJoypadButton and event.pressed and event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
 		if not _tabs.visible:
@@ -741,7 +790,7 @@ func _refresh_bank_row() -> void:
 
 
 func _restore_focus() -> void:
-	if not visible or _review.visible or _account.visible:
+	if _detail != null or not visible or _review.visible or _account.visible:
 		return
 	# A full sale or a purchase below the next minimum disables Review.
 	# The quotes list can be hidden on Deck, so stay on the ticket side.
@@ -807,6 +856,7 @@ func _layout() -> void:
 	if not visible or _tabs == null:
 		return
 	var compact := minf(size.x, get_window().size.x) < 1100 or OS.get_environment("SteamDeck") == "1"
+	_chart_button.text = "%s  [%s]" % [DetailChart.word("open"), ControllerHints.north()]
 	_tabs.visible = compact
 	_order_position.visible = compact and _basis.visible and _position.visible
 	_quotes_panel.visible = not compact or _tab == "quotes"
@@ -869,6 +919,10 @@ func _refresh() -> void:
 	if _position.visible:
 		Readout.position_rows(_position, MARKET.position_values(MARKET.position_summary(owned, price)))
 	_chart.refresh(_selected)
+	_chart_button.visible = FULL_STORY_FLOW.is_full_run() and MARKET.TAPE.available(_selected)
+	if FULL_STORY_FLOW.is_full_run() and not _chart_button.visible and MARKET.TAPE.STYLES.has(_selected):
+		_chart._title.text += "   ·   " + DetailChart.word("empty")
+		_chart._title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_build_trade_controls(cash, qty, price, GameState.action_points)
 	_refresh_bank_row()
 	_bank_grid.visible = _bank_row.visible
