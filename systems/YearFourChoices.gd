@@ -2,12 +2,31 @@ extends RefCounted
 
 const WORDS := preload("res://locale/year_four_choices.json")
 const BOTTOM := ["gambling_rock_bottom", "gambling_rock_bottom_father_passed"]
+const HOSPITAL_BILL := 487_300
 const CONTRACT := "arc_y4_borrowed_name_self"
 const FATHER_FINAL_PRESENT := "arc_y4_father_final_contact_present"
 const DOCUMENT_GAP := "arc_y4_borrowed_name_document_gap"
 const COUNTER_PRINCIPAL := 90_000_000
 const LOSS_CAP := 20_000_000
 const STANDALONE := 110_000_000
+
+
+# The payment rule belongs to the bill, independently of who is on the call.
+# Older saved events may only have their original ID, without tags.
+static func is_hospital_bill(event: Dictionary) -> bool:
+	return "bill_night" in event.get("tags", []) \
+		or event.get("id", "") in ["arc_y4_bill_night", "arc_y4_bill_night_unattached"]
+
+
+# A missed promise still requires a late trip, with or without Jiyeon.
+# Read the original dinner condition without mutating either authored choice.
+static func dinner_requirement(choice: Dictionary) -> Dictionary:
+	var marks: Variant = choice.get("flags", [])
+	if marks is Array and "arc_y4_family_partner_jiyeon" in marks \
+			and ("arc_y4_family_attended_together" in marks or "arc_y4_family_attended_alone" in marks) \
+			and GameState.flags.get("arc_y4_three_promises_missed_father", false):
+		return DataRegistry.find_event("arc_y4_family_table_missed").choices[0]
+	return choice
 
 
 static func line(key: String) -> String:

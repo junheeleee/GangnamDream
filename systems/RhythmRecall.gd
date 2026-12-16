@@ -128,7 +128,8 @@ static func _legacy_decision(entry: Dictionary) -> bool:
 	if event_id in ["arc_father_passing_platform", "arc_father_passing_deal_room",
 			"arc_y4_father_call_missed_on_ktx", "arc_y4_father_final_contact_missed"]:
 		return false
-	var choices: Array = DataRegistry.find_event(event_id).get("choices", [])
+	var event: Dictionary = DataRegistry.find_event(event_id)
+	var choices: Array = event.get("choices", [])
 	var picked := int(entry.get("choice_index", -1))
 	if picked < 0 or picked >= choices.size() or GameState.is_expression_choice(choices[picked]):
 		return false
@@ -141,7 +142,7 @@ static func _legacy_decision(entry: Dictionary) -> bool:
 				or alternative.has("opportunity") or alternative.has("opportunity_unavailable_fallback") \
 				or alternative.has("v2_obligation_id"):
 			continue
-		if i == 0 and event_id in ["arc_y4_bill_night", "arc_y4_bill_night_unattached"]:
+		if i == 0 and preload("res://systems/YearFourChoices.gd").is_hospital_bill(event):
 			continue
 		indices.append(i)
 	return offers_decision(choices, indices)

@@ -251,9 +251,6 @@ func _check_hospital_payment(story: Node) -> void:
 		_expect(payment.get("effects", {}).keys() == ["money"]
 			and float(payment["effects"].get("money", 0.0)) == -487300.0,
 			"hospital source-owned exact debit " + event_id)
-		# Author-only manuscript parity is not a live runtime ingress.
-		if event_id == "arc_y4_bill_night_jiyeon":
-			continue
 		for cash in [-1.0, 0.0, 100000.0, 487299.0, 487300.0, 1000000.0]:
 			_restore_game(baseline)
 			GameState.money = cash
@@ -261,6 +258,12 @@ func _check_hospital_payment(story: Node) -> void:
 			GameState.monthly_income = 0.0
 			var expected: Array = [0, 1, 2] if cash >= 487300.0 else [1, 2]
 			_visible(story, event, {}, expected, "hospital cash " + str(cash))
+			var gap := GameState.chapter4_bill_shortfall(event)
+			_expect(gap == maxi(0, 487300 - int(cash)), "hospital amount short " + event_id)
+			if gap > 0:
+				var hint: String = story.call("_blocked_choice_text", payment)
+				_expect(hint.contains(LocaleManager.format_whole_won(gap))
+					and hint.contains(payment.text), "hospital exact hint")
 			if cash < 487300.0:
 				continue
 			_expect(GameState.apply_choice(event, payment), "hospital funded commit")
@@ -273,6 +276,12 @@ func _check_hospital_payment(story: Node) -> void:
 			_expect(GameState.event_log.back().get("choice_index", -1) == 0,
 				"hospital original receipt index")
 			_rejected(event, payment, "hospital duplicate payment")
+			var paid: Dictionary = GameState.serialize().duplicate(true)
+			_restore_game(paid)
+			for variant in ["arc_y4_bill_night", "arc_y4_bill_night_unattached", "arc_y4_bill_night_jiyeon"]:
+				var other: Dictionary = DataRegistry.find_event(variant)
+				_expect(GameState.chapter4_bill_shortfall(other) == 0, "already paid, no shortfall")
+				_rejected(other, other.choices[0], "hospital cross-route replay " + variant)
 			# Loaded results and frozen galleries observe an existing receipt.
 			# They must not require today's funds or execute the transfer again.
 			GameState.money = 0.0
@@ -324,6 +333,32 @@ func _check_hospital_payment(story: Node) -> void:
 			GameState.money = before["money"]
 			_expect(GameState.serialize() == before and retained,
 				"hospital invalid cash and other state preserved")
+	_restore_game(baseline)
+
+
+# Exercise isolated manuscripts only. The live selectors stay closed.
+func _check_jiyeon_conditions(story: Node) -> void:
+	const Flow := preload("res://systems/FullStoryFlow.gd")
+	var baseline: Dictionary = GameState.serialize().duplicate(true)
+	var dinner: Dictionary = DataRegistry.find_event("arc_y4_family_partner_collision_jiyeon")
+	for missed in [true, false]:
+		for health in [39, 40]:
+			var prepared := {Flow.STATE_KEY: {"profile": Flow.PROFILE_FULL},
+				"arc_y4_three_promises_missed_father": missed}
+			GameState.health = health
+			var expected := [2] if missed and health < 40 else [0, 1, 2]
+			_visible(story, dinner, prepared, expected, "W167 missed=%s health=%d" % [missed, health])
+	var final: Dictionary = DataRegistry.find_event("arc_y5_final_week_jiyeon_outbound")
+	_expect(final.choices.size() == 3, "W240 outbound choice count")
+	for i in final.choices.size():
+		_restore_game(baseline)
+		GameState.flags = {}
+		GameState.turn = 240
+		var ok := GameState.apply_choice(final, final.choices[i])
+		_expect(ok and GameState.flags.get("arc_final_week_seen", false)
+			and final.choices[i].flags == ["arc_final_week_seen"]
+			and GameState.event_log.back().event_id == final.id
+			and GameState.event_log.back().choice_index == i, "W240 local completion %d" % i)
 	_restore_game(baseline)
 
 
@@ -439,6 +474,7 @@ func _run() -> void:
 		_check_mods(aftermath, echo)
 		_check_legacy_availability(story)
 		_check_hospital_payment(story)
+		_check_jiyeon_conditions(story)
 		_check_father_care_time(story)
 		_check_w133_cold_result()
 		print("STORY_CHOICE_FACT_LOCALE=" + language + " assertions=" + str(cases))

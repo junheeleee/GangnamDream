@@ -2405,7 +2405,7 @@ func _story_choice_fact_available(event: Dictionary, choice: Dictionary) -> bool
 ## monthly bill. Keep its existing amount and receipt, and never charge an
 ## already-paid save again. Other events retain their historical cash rules.
 func _chapter4_bill_payment_available(event: Dictionary, choice: Dictionary) -> bool:
-	if event.get("id", "") not in ["arc_y4_bill_night", "arc_y4_bill_night_unattached"]:
+	if not YEAR_FOUR.is_hospital_bill(event):
 		return true
 	var choices: Variant = event.get("choices", [])
 	if not choices is Array or choices.size() != 3 or not choices.has(choice):
@@ -2417,12 +2417,22 @@ func _chapter4_bill_payment_available(event: Dictionary, choice: Dictionary) -> 
 	var effects: Variant = choice.get("effects", {})
 	if not effects is Dictionary or effects.size() != 1 \
 			or typeof(effects.get("money")) not in [TYPE_INT, TYPE_FLOAT] \
-			or float(effects.get("money")) != -487300.0:
+			or float(effects.get("money")) != -YEAR_FOUR.HOSPITAL_BILL:
 		return false
 	if choice.get("choice_kind", "") != "decision" \
 			or choice.get("flags", []) != ["arc_y4_bill_night_seen",
 				"arc_y4_bill_chose_payment", "father_care_left_open"]:
 		return false
+	return _chapter4_bill_open() and float(money) >= YEAR_FOUR.HOSPITAL_BILL
+
+
+func chapter4_bill_shortfall(event: Dictionary) -> int:
+	if not YEAR_FOUR.is_hospital_bill(event) or not _chapter4_bill_open():
+		return 0
+	return maxi(0, YEAR_FOUR.HOSPITAL_BILL - int(money))
+
+
+func _chapter4_bill_open() -> bool:
 	for outcome in ["arc_y4_bill_night_seen", "arc_y4_bill_chose_payment",
 			"arc_y4_bill_chose_body_care", "arc_y4_bill_chose_father_care"]:
 		var selected: Variant = flags.get(outcome, false)
@@ -2431,11 +2441,12 @@ func _chapter4_bill_payment_available(event: Dictionary, choice: Dictionary) -> 
 	if typeof(money) not in [TYPE_INT, TYPE_FLOAT]:
 		return false
 	var cash := float(money)
-	return is_finite(cash) and floor(cash) == cash and cash >= 487300.0
+	return is_finite(cash) and floor(cash) == cash
 
 
 ## Authored story actions reuse the same inclusive thresholds as event routing.
 func story_choice_condition_blocked(choice: Dictionary) -> bool:
+	choice = YEAR_FOUR.dinner_requirement(choice)
 	if not choice.has("conditions") or not _full_story_run():
 		return false
 	var conditions: Variant = choice.get("conditions")

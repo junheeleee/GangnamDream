@@ -130,8 +130,6 @@ const W174_CARRIAGE_PATH := "res://assets/backgrounds/regional_train_window_summ
 const W174_PANE_OVERLAY_PATH := "res://assets/backgrounds/ktx_tunnel_window_overlay_w174.svg"
 const W177_SELF_REVIEW := "arc_y4_borrowed_name_self"
 const W177_WITHDRAWAL_CORRIDOR := "withdrawal_corridor_w177"
-const W181_DAEUN_BILL := "arc_y4_bill_night"
-const W181_UNATTACHED_BILL := "arc_y4_bill_night_unattached"
 const W181_BILL_CUTS := preload("res://assets/w181_bill_night_cuts.tres")
 const W185_FATHER_CRISIS := "arc_y4_father_crisis_contact"
 const W185_DEPARTURE_CUT := preload("res://assets/w185_father_departure_cut.tres")
@@ -4159,7 +4157,7 @@ func _has_result_location_cut(event_id: String, choice_index: int) -> bool:
 		or (event_id == W82_HYUNSU_BUS and choice_index in [0, 1] and not _is_public_story_demo()) \
 		or (event_id == W132_RECKONING and choice_index == 0) \
 		or (event_id == W164_DAEUN_WITNESS and choice_index == 0) \
-		or (event_id in [W181_DAEUN_BILL, W181_UNATTACHED_BILL] and choice_index == 1) \
+		or (choice_index == 1 and YEAR_FOUR.is_hospital_bill(_current)) \
 		or (event_id == W185_FATHER_CRISIS and choice_index == 0) \
 		or (event_id in W192_YEAR_CLOSE_IDS and choice_index == 2) \
 		or (event_id == W196_REVIEWER_DELIVERY and choice_index == 2 and not _read_only_replay) \
@@ -4377,11 +4375,15 @@ func _result_page_data(choice_index: int) -> Dictionary:
 		if raw.split("\n\n").size() == 2:
 			return _split_formatted_story_page(_fmt(raw), 0, str(anchors.get(LocaleManager.language, "")))
 		return _story_page_data(_fmt(raw))
-	if event_id in [W181_DAEUN_BILL, W181_UNATTACHED_BILL]:
-		var beat := "daeun_arrival" if event_id == W181_DAEUN_BILL else "unattached_arrival"
-		var anchors: Dictionary = W181_BILL_CUTS.get_meta(beat, {})
+	if YEAR_FOUR.is_hospital_bill(_current):
+		# Cut only on the authored arrival. Never put the hospital behind the taxi.
+		var first := raw.get_slice("\n\n", 0)
 		if raw.split("\n\n").size() == 2:
-			return _split_formatted_story_page(_fmt(raw), 0, str(anchors.get(LocaleManager.language, "")))
+			for beat in W181_BILL_CUTS.get_meta_list():
+				var anchors: Dictionary = W181_BILL_CUTS.get_meta(beat, {})
+				var anchor := str(anchors.get(LocaleManager.language, ""))
+				if not anchor.is_empty() and first.contains(anchor):
+					return _split_formatted_story_page(_fmt(raw), 0, anchor)
 		return _story_page_data(_fmt(raw))
 	if event_id == W185_FATHER_CRISIS:
 		var anchors: Dictionary = W185_DEPARTURE_CUT.get_meta("taxi_anchors", {})
@@ -8113,7 +8115,7 @@ func _apply_w164_intake_surface(play_cut_cue: bool) -> void:
 
 func _is_w181_intake_result() -> bool:
 	return _pending_after_result and _pending_result_choice_index == 1 \
-		and str(_current.get("id", "")) in [W181_DAEUN_BILL, W181_UNATTACHED_BILL]
+		and YEAR_FOUR.is_hospital_bill(_current)
 
 func _apply_w181_intake_surface(live_advance: bool) -> void:
 	# The taxi/arrival summary does not own a taxi interior or an audible ward.
@@ -8205,7 +8207,8 @@ func _sync_w174_tunnel_panes() -> void:
 	_story_bg_material.set_shader_parameter("pane_overlay_enabled", tunnel)
 
 func _is_w167_family_table(event_id: String) -> bool:
-	return event_id in [W167_DAEUN_TABLE, W167_UNATTACHED_TABLE, W167_LATE_TABLE]
+	return event_id in [W167_DAEUN_TABLE, W167_UNATTACHED_TABLE, W167_LATE_TABLE] \
+		or (event_id == _current.get("id") and "family_partner" in _current.get("tags", []))
 
 func _apply_w167_family_table_surface() -> void:
 	var event_id := str(_current.get("id", ""))
@@ -8229,6 +8232,11 @@ func _apply_w167_family_table_surface() -> void:
 				if _pending_result_choice_index == 0:
 					# The first sentence includes the taxi ride; the venue starts at arrival.
 					destination = W167_RESTAURANT if past_cut else ""
+			_:
+				# The booking and text exchange happen at home. Only the next
+				# paragraph places Minjun at dinner or at the unnamed job site.
+				if source > 0:
+					destination = W167_RESTAURANT if _pending_result_choice_index in [0, 1] else ""
 	if destination != _event_background_id:
 		var texture: Texture2D = null if destination.is_empty() \
 			else ImageRegistry.load_texture(ImageRegistry.get_background(destination))
@@ -8601,6 +8609,10 @@ func _w133_listing_is_public(event: Dictionary) -> bool:
 	return choices.size() == 5 and GameState.choice_available(event, choices[3])
 
 func _initial_story_presentation(event: Dictionary) -> Dictionary:
+	var tags: Array = event.get("tags", [])
+	if "year_close" in tags and "year4" in tags and "jiyeon" in tags:
+		return {"channel": "video_call", "participants": ["player", "jiyeon"],
+			"portrait_role": "remote", "remote_actor": "jiyeon", "remote_location": "busan"}
 	if event.get("id") == LATER_OUTINGS.JIYEON_DEPARTURE and _at_departure_gate():
 		return {"channel": "in_person", "participants": ["player", "jiyeon"], "portrait_role": "present", "scene_location": M23_STATION}
 	var event_id := str(event.get("id", ""))
@@ -9033,7 +9045,7 @@ func _sync_dialogue_band_speaker() -> bool:
 				or _current_presentation.get("portrait_role", "") == "local" \
 				or _event_portrait_reveal_paragraph > 0 or event_id in W192_YEAR_CLOSE_IDS \
 				or event_id in [W177_SELF_REVIEW, "arc_y4_borrowed_name", "arc_y4_borrowed_name_document_gap",
-					W181_DAEUN_BILL, W181_UNATTACHED_BILL, W240_FINAL_WEEK]
+					W240_FINAL_WEEK] or YEAR_FOUR.is_hospital_bill(_current)
 			if not staged:
 				_portrait_frame.hide()
 			_name_tag.text = ""
@@ -10992,8 +11004,17 @@ func _choice_effect_preview(choice: Dictionary) -> String:
 	return "  ".join(parts)
 
 func _blocked_choice_text(choice: Dictionary) -> String:
-	var line := preload("res://systems/StoryChoiceConditions.gd").blocked_line(choice)
-	return "%s  ·  %s" % [_fmt(str(choice.get("text", ""))), line]
+	var caption := _fmt(str(choice.get("text", "")))
+	if "arc_y4_bill_chose_payment" in choice.get("flags", []):
+		var gap := GameState.chapter4_bill_shortfall(_current)
+		return "%s    ·    %s  %s" % [caption, Readout.word("short"), LIVING.won(gap)]
+	var requirement: Dictionary = YEAR_FOUR.dinner_requirement(choice)
+	var line := preload("res://systems/StoryChoiceConditions.gd").blocked_line(requirement)
+	if not is_same(requirement, choice):
+		var alone: Dictionary = _current.choices[1]
+		return "%s   /   %s\n%s" % [caption, _fmt(str(alone.text)), line]
+	return "%s  ·  %s" % [caption, line]
+
 
 # Only the dedicated body scenes compare all options and quote earnings.
 # Elsewhere flag immediate danger without giving away other effects.
@@ -11097,6 +11118,10 @@ func _layout_choice_details(button: Button) -> void:
 func _add_choice_budget(button: Button, choice: Dictionary, index: int) -> void:
 	const Career := preload("res://systems/CareerLife.gd")
 	var quote: Dictionary = Career.wedding_terms(_current, index) if _current.get("id") == Career.WEDDING else LIVING.choice_note(choice)
+	if index == 0 and YEAR_FOUR.is_hospital_bill(_current) and quote.get("left", 0) < 0:
+		# A funded transfer can still leave next week's living costs uncovered.
+		var budget := LIVING.position(quote.cost)
+		quote.caption = LIVING.line("short") if budget.shortfall >= budget.gap else LIVING.phrase("gap")
 	var extra := ""
 	if _current.get("id") == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and index in [0, 2] and LIVING.evening(GameState.turn).is_empty():
 		extra = LIVING.phrase("dinner_time") % LIVING.won(LIVING.SHORT_PAY)
@@ -11217,15 +11242,19 @@ func _show_choices():
 	if not _read_only_replay:
 		for i in choices.size():
 			var ch: Dictionary = choices[i]
-			if not GameState.story_choice_condition_blocked(ch):
+			var gap := GameState.chapter4_bill_shortfall(_current) if i == 0 else 0
+			if gap == 0 and not GameState.story_choice_condition_blocked(ch):
+				continue
+			# Both attendance choices share the late dinner requirement and one explanation.
+			if i == 1 and not is_same(YEAR_FOUR.dinner_requirement(ch), ch):
 				continue
 			var reason := Label.new()
-			reason.name = "BodyBlockedChoice"
+			reason.name = "BillShortfall" if gap > 0 else "BodyBlockedChoice"
 			reason.set_meta("blocked_choice_index", i)
 			reason.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			_register_story_font(reason, "font_size", 16)
-			reason.add_theme_color_override("font_color", Color("#c9bdad"))
+			_register_story_font(reason, "font_size", 18 if gap > 0 else 16)
+			reason.add_theme_color_override("font_color", Readout.LOSS if gap > 0 else Color("#c9bdad"))
 			reason.text = _blocked_choice_text(ch)
 			_choice_box.add_child(reason)
 	if not _read_only_replay and _current.get("id") == YEAR_TWO.DINNER:

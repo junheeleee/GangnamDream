@@ -206,6 +206,26 @@ func _check_jiyeon_dinner_memory(story: Node, language: String) -> void:
 				failures.append("%s/W177 Jiyeon memory after %s/%d" % [language, dinner, index])
 	GameState.flags = original
 
+func _check_jiyeon_remote(story: Node, language: String) -> void:
+	var saved: Dictionary = story.get("_current")
+	var bill: Dictionary = DataRegistry.find_event("arc_y4_bill_night_jiyeon")
+	story.set("_current", bill)
+	var intake: Dictionary = story.call("_result_page_data", 1)
+	var cut := int(intake.get("result_location_cut_page", -1))
+	if cut <= 0 or cut >= intake.pages.size() or intake.source_indices[cut] != 0:
+		failures.append(language + "/W181 missing arrival after the taxi")
+	for i in [0, 2]:
+		if story.call("_has_result_location_cut", bill.id, i):
+			failures.append(language + "/W181 unexpected trip")
+	var calendar: Dictionary = DataRegistry.find_event("arc_y4_year_close_jiyeon")
+	story.set("_current", calendar)
+	var video: Dictionary = story.call("_initial_story_presentation", calendar)
+	if video.get("channel") != "video_call" or video.get("remote_actor") != "jiyeon" \
+			or video.get("portrait_role") != "remote" or video.get("remote_location") != "busan":
+		failures.append(language + "/W190 Jiyeon is in Busan")
+	story.set("_current", saved)
+
+
 func _check_person_deal_locales(game: Node, story: Node) -> void:
 	var relationships: Array = RELATIONSHIPS.duplicate(true)
 	relationships.append_array(PERSON_DEAL_EXTRA_RELATIONSHIPS)
@@ -214,6 +234,7 @@ func _check_person_deal_locales(game: Node, story: Node) -> void:
 		DataRegistry.reload()
 		_check_missed_saturday(story, language)
 		_check_jiyeon_dinner_memory(story, language)
+		_check_jiyeon_remote(story, language)
 		var event: Dictionary = DataRegistry.find_event(PERSON_DEAL_ID)
 		var known: Dictionary = {}
 		if event.get("description_if_known") is Dictionary:

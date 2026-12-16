@@ -2,7 +2,7 @@
 
 [x] [지연 말투·서울](../queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md#speech841)
 
-[x] 월말 만남·부산 5언어 · [~] 지연 연결 전 검사
+[x] 12/14 월말 만남·부산 5언어 · 지연 연결 전 검사
 
 [x] [첫해 편성·5년 실측](../queue_archive/ORDER-841-FIRST-YEAR-PACING.md)
 
