@@ -73,6 +73,9 @@ func _ready() -> void:
 	var used := {}
 	var original_plates := {}
 	var places: Dictionary = LOCATIONS.data.surface_locations.duplicate()
+	var studio := preload("res://scenes/fx/StudioDesk.gd")
+	used["studio_desk_clear_v1"] = studio.DESK.resource_path
+	places["studio_desk_clear_v1"] = places.studio_notebook
 	var home_places: Array = LOCATIONS.data.home_locations.values()
 	var books: Array = LOCATIONS.data.home_surfaces.notebook.values()
 	books.append("res://assets/interaction/rooftop_ledger.jpg")
@@ -93,6 +96,18 @@ func _ready() -> void:
 				used[key] = path
 				places[key] = places[id]
 				original_plates[key] = book
+	# An open A5 book is roughly twice the length of the 14 cm pen in this view.
+	var limits := Rect2(Vector2(studio.EDGE[0]), Vector2.ZERO)
+	for vertex in studio.EDGE:
+		limits = limits.expand(vertex)
+	var pen := Vector2(1049, 410).distance_to(Vector2(1211, 524))
+	var ratio := limits.size.x * studio.BOOK_SCALE / pen
+	if ratio < 1.85 or ratio > 2.45:
+		errors.append("studio notebook/pen scale drifted")
+	for row in pages.studio_notebook.baselines:
+		for point in row:
+			if not Geometry2D.is_point_in_polygon(Vector2(point[0], point[1]) * studio.CANVAS, studio.EDGE):
+				errors.append("studio writing off paper")
 	for family: Dictionary in LOCATIONS.data.home_surfaces.values():
 		for home: String in LOCATIONS.data.home_locations:
 			if not family.has(home) or places.get(str(family[home]).get_file().get_basename()) != LOCATIONS.data.home_locations[home]:

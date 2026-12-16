@@ -1384,3 +1384,9 @@ OpenAI ImageGen. 기존 인물과 장소를 참조해 한 시점, 한 광원으�
 - 이미지 생성 원본 위치는 `$CODEX_HOME/generated_images/01a2635b-10ef-72a0-92a1-fe8429f132aa/`이다. 두 장 모두 1586×992. 적용본에는 별도 얼굴 변형이 없다.
 - `assets/cg/life/daeun_rain.png` · `exec-cdaa0ab7-e112-4d21-b330-f7e36a34605a.png` · SHA-256 `ea19bc2b6fb90e96e5be793803d53b7865c6acbfb333a0fe9380b8f04bb0c42a`
 - `assets/cg/life/daeun_sleeve.png` · `exec-e7356caf-b783-41fc-bea5-9a4847d4f256.png` · SHA-256 `99e7a4eca9ff02e37ba78865cf26ef97e6c2bad6aa336d2eac23518a13c175a5`
+
+## 2026-12-16 원룸에서 공책을 펼 때
+
+`assets/interaction/studio_desk_clear_v1.png`는 민준의 오른쪽 벽 책상이다. 내장 이미지 생성으로 `oneroom_apartment.png`, `studio_notebook.jpg`, `notebook_wear/studio_notebook_y5.jpg`를 함께 대조했다. 침대와 커튼은 왼쪽 끝에만 보이고 스탠드는 침대 쪽에 둔다. 노트북은 닫고 오른쪽에 볼펜을 한 자루 놓는다. 가운데는 공책을 놓을 수 있게 비운다. 기존처럼 방 앞에 작업대를 하나 더 만들지 않는다.
+
+원본 1586×992. 방의 전경과 색 범위를 대조했다. 1280×800에서 펜은 약 198픽셀, 펼친 공책의 앞쪽 폭은 약 452픽셀이다. `StudioDesk.gd`가 1·3·5년 차 종이의 테두리 안을 사용한다. 필기 때 같은 면의 왼쪽 장을 확대하고 잉크와 펜의 기준점도 함께 옮긴다. 후일담용 투자 컷에는 실내 휴대폰 차트를 쓴다. 강남대로 돌턱은 마지막 주에 실제로 거기서 적는 장면에만 쓴다.
