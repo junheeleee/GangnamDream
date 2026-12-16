@@ -26,6 +26,7 @@ func _ready() -> void:
 	_check_shifts()
 	_check_couple()
 	_check_markets()
+	_check_trade_memory()
 	_check_contract()
 	_check_paths()
 	_check_fifth()
@@ -274,6 +275,54 @@ func _check_markets() -> void:
 	GameState.add_settled_cash(LIFE.FEE)
 	LIFE.commit(201, "audit", 0, LIFE.FEE)
 	_expect(GameState.FOUNDER_CONTRACT.reserved() and GameState.FOUNDER_CONTRACT.next_event(207) != "", "earned reservation")
+
+
+func _check_trade_memory() -> void:
+	reset_life(241)
+	var old := LocaleManager.language
+	GameState.flags[PATHS.BOOK] = {
+		"trade1":{"week":92, "pick":0, "road":"trade", "page":"tradeStart"},
+		"trade2":{"week":209, "pick":0, "road":"trade", "page":"tradeEnd"},
+		"pin":{"week":230, "road":"trade", "pick":0}}
+	GameState.flags[REVIEW.CONSEQUENCES.BOOK] = {"fine":{"week":184, "pick":0}}
+	_expect(REVIEW._trade_opening().is_empty(), "no trade evidence")
+	GameState.flags["free_trade_cash_legs"] = {"69":{"purchase":-200000}, "73":{"purchase":-100000}}
+	GameState.flags[LIFE.MARKET] = {"77bet":{"week":77, "kind":"bet", "net":-9000000}}
+	_cold_load()
+	var source := {"id":"ordinary_life","title":"first"}
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		var work := GameState.CAREER_AFTERWORD.read()
+		REVIEW.edition(source, work)
+		_expect(work.titles[0] == PATHS.line("tradeGoal") and work.beats[0].contains(PATHS.line("tradeStart0")), "buys only " + lang)
+		_expect(work.keepsake == "tradeEnd0" and work.keepsake_index == 1, "notebook changed the photo")
+		_expect(work.aftermath.has(REVIEW.CONSEQUENCES.text("tradeWait")), "lost document choice")
+	GameState.flags.free_trade_cash_legs["95"] = {"sale":300000}
+	_expect(REVIEW._trade_opening().is_empty(), "gross proceeds became realized profit or a buy-only story")
+	GameState.flags[LIFE.MARKET].clear()
+	for value in [-5442767, 5442767]:
+		GameState.flags[LIFE.MARKET]["141trade"] = {"kind":"trade","net":value,"week":141}
+		for option in 2:
+			GameState.flags[LIFE.BOOK] = {"141trade":{"id":"141trade","kind":"trade","week":142,"net":value,"pick":option}}
+			_cold_load()
+			for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+				LocaleManager.set_language(lang)
+				var work := GameState.CAREER_AFTERWORD.read()
+				var shown := REVIEW.edition(source, work)
+				var reply := LIFE.line(("repay" if value < 0 else "windfall") + str(option))
+				var total := LIFE.won(absi(value))
+				_expect(work.beats[0].contains(total) and work.beats[0].ends_with(reply), "lost decision " + lang)
+				_expect(("\n".join(work.beats) + "\n".join(work.aftermath)).count(total) == 1, "settlement repeated")
+				_expect(shown.id == source.id and source.title == "first" and work.keepsake_index == 1, "changed route")
+			LIFE.notes()["141trade"].week = 145
+			_expect(REVIEW._trade_opening().is_empty(), "late answer")
+			LIFE.notes()["141trade"].week = 142
+			LIFE.notes()["141trade"].net = -value
+			_expect(REVIEW._trade_opening().is_empty(), "stale settlement")
+	var fallback := GameState.CAREER_AFTERWORD.read()
+	REVIEW.edition(source, fallback)
+	_expect(fallback.beats[0] == REVIEW.CONSEQUENCES.text("tradeWait"), "old save lost its opening")
+	LocaleManager.set_language(old)
 
 
 func _check_contract() -> void:

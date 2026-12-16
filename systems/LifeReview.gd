@@ -78,6 +78,11 @@ static func _work() -> String:
 	return ""
 
 
+# JSON reloads numeric choices as floats. Array membership is type-sensitive.
+static func _binary_pick(value: Variant) -> bool:
+	return typeof(value) in [TYPE_INT, TYPE_FLOAT] and (value == 0 or value == 1)
+
+
 static func _response(row: Dictionary) -> String:
 	var week := int(row.week)
 	var id := str(week) + str(row.kind)
@@ -86,7 +91,7 @@ static func _response(row: Dictionary) -> String:
 		return ""
 	var when := int(decision.get("week", 0))
 	var answer: Variant = decision.get("pick")
-	if when <= week or when > mini(week + 3, GameState.turn) or answer not in [0, 1]:
+	if when <= week or when > mini(week + 3, GameState.turn) or not _binary_pick(answer):
 		return ""
 	return LIFE.line(("repay" if row.net < 0 else "windfall") + str(int(answer)))
 
@@ -107,7 +112,7 @@ static func _trade_opening() -> Dictionary:
 		if row.kind != "trade" or row.week <= 0 or row.week > GameState.turn or row.net == 0: continue
 		sold = true
 		if _response(row).is_empty(): continue
-		var best := absi(chosen.get("net", 0))
+		var best: int = absi(chosen.get("net", 0))
 		if absi(row.net) > best or (absi(row.net) == best and row.week < chosen.week):
 			chosen = row
 	if not chosen.is_empty():
@@ -119,7 +124,7 @@ static func _trade_opening() -> Dictionary:
 	var start: Dictionary = PATHS.book().get("trade1", {})
 	var week := int(start.get("week", 0))
 	if sold or start.get("road") != "trade" or start.get("page") != "tradeStart" \
-			or start.get("pick") not in [0, 1] or week < 1 or week > GameState.turn:
+			or not _binary_pick(start.get("pick")) or week < 1 or week > GameState.turn:
 		return {}
 	var purchases := 0
 	var legs: Dictionary = GameState.flags.get("free_trade_cash_legs", {})

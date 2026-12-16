@@ -7333,7 +7333,7 @@ func _read_consequence(week: int) -> void:
 	var day := CONSEQUENCES.scene(week)
 	if day.is_empty(): return
 	_planning = true
-	var decision := await _field_reading(day.text, day.choices, day.bg, {}, "", day.get("places", {}))
+	var decision: int = await _field_reading(day.text, day.choices, day.bg, {}, "", day.get("places", {}))
 	var result := CONSEQUENCES.commit(week, day.id, decision)
 	if day.id == "short" and decision == 0 and result != "":
 		var confirm := await _field_reading(result, [CONSEQUENCES.text("short_yes"), CONSEQUENCES.text("short_no")])

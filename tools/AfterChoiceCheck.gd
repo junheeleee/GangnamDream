@@ -14,6 +14,7 @@ func _ready() -> void:
 		for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
 	_continuity()
+	_promises()
 	_routes()
 	_work()
 	await _release_audio_for_exit()
@@ -59,6 +60,60 @@ func _continuity() -> void:
 	_expect(AFTER.opening("jiyeonEnd0", "jiyeon_man").is_empty(), "other partner")
 	GameState.flags.daeun_divorced = true
 	_expect(AFTER.opening("daeunEnd0", "with_daeun").is_empty(), "former partner")
+
+
+func _promises() -> void:
+	const LIFE := preload("res://systems/LifeDecisions.gd")
+	var previous := LocaleManager.language
+	GameState.start_new_game()
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		for family in ["arc_y4_three_promises", "arc_y4_three_promises_deal_only"]:
+			for option in 3:
+				GameState.turn = 154
+				GameState.event_log = [_applied(family, 153, option)]
+				var day := AFTER.scene(154)
+				var start := AFTER.text("saturday").split("\n\n", false).size()
+				var middle := "clinic" if family.ends_with("_only") else "date"
+				var memory: String = ["ward", middle, "deal"][option]
+				var location: String = ["changwon_hospital_room_empty",
+					"hospital_night_intake_w164" if middle == "clinic" else "convenience_rear_table_clear", "meeting"][option]
+				var finish := start + AFTER.text(memory).split("\n\n", false).size()
+				_expect(day.places.get(start) == location and day.places.get(finish) == day.bg, "Saturday cut " + lang)
+				_expect(day.text.split("\n\n", false)[finish] == AFTER.text("saturday_end").split("\n\n")[0], "late cue " + lang)
+				_expect(ImageRegistry.get_background(location) != ImageRegistry.FALLBACK_BG, "missing memory place")
+		for event in ["arc_y4_family_partner_collision", "arc_y4_family_commitment_none", "arc_y4_family_table_missed"]:
+			for option in 3:
+				GameState.flags.erase(AFTER.BOOK)
+				GameState.event_log = [_applied(event, 167, option)]
+				GameState.turn = 168
+				var meal := AFTER.scene(168)
+				if not meal.is_empty():
+					AFTER.commit(168, meal.id, 0)
+				GameState.turn = 169
+				var next := AFTER.scene(169)
+				var soup: bool = option == 0 or (option == 1 and event == "arc_y4_family_partner_collision")
+				_expect(next.get("text", "").contains(AFTER.text("reply_next")) == soup, "soup after " + event + str(option))
+				_expect((AFTER.answer("reply") >= 0) == (event == "arc_y4_family_partner_collision" and option == 0), "unearned company")
+				if not next.is_empty():
+					AFTER.commit(169, next.id, -1)
+					_expect(AFTER.scene(169).is_empty(), "repeat lunch")
+				GameState.turn = 193
+				GameState.event_log.append(_applied("arc_father_passing", 188, 0))
+				_expect(AFTER.scene(193).is_empty() == next.is_empty(), "spoon without the lesson")
+		for route in 3:
+			GameState.flags[AFTER.BOOK] = {"lift": {"week": 175, "pick": 0}}
+			GameState.event_log = [_applied("arc_y4_father_crisis_contact", 185, route),
+				_applied("arc_father_passing", 188, 1), _applied(AFTER.MORNING_EVENT, 189, 1)]
+			GameState.turn = 190
+			var recall := LIFE.line(["visit", "call", "later"][route])
+			_expect(not AFTER.scene(190).text.contains(recall), "intent alone granted a visit")
+			var suffix: String = ["present", "called", "missed"][route]
+			GameState.event_log.append(_applied("arc_y4_father_final_contact_" + suffix, 185, 0))
+			_expect(AFTER.scene(190).text.contains(recall), "lost the contact " + suffix)
+			GameState.event_log[1] = _applied("arc_y4_father_crisis_stabilized", 188, 0)
+			_expect(not AFTER.scene(190).text.contains(recall), "duplicated later memory")
+	LocaleManager.set_language(previous)
 
 
 func _work() -> void:
