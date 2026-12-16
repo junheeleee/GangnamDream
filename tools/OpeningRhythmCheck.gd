@@ -5,11 +5,11 @@ extends Node
 const OPENING := preload("res://scenes/OpeningCinematic.tscn")
 const COPY := [
 	["2026년, 서울.", "강남. 부와 지위가 주소가 되는 곳.\n아파트 한 채, 30억원.",
-		"2026. Seoul.", "Gangnam. Where wealth becomes status.\nOne apartment: KRW 3 billion."],
+		"2026. Seoul.", "Gangnam. Where wealth becomes status.\nOne apartment: three billion won."],
 	["김민준, 서른셋.", "통장 50만원. 월세 65만원짜리 고시원.",
-		"Kim Minjun, 33.", "Bank balance: KRW 500K.\nA goshiwon room costs KRW 650K a month."],
+		"Kim Minjun, 33.", "Bank balance: 500,000 won.\nA goshiwon room costs 650,000 won a month."],
 	["목표 30억원. 남은 시간은 5년.", "첫 주가 시작된다.",
-		"KRW 3 billion. Five years left.", "The first week begins."],
+		"Three billion won. Five years left.", "The first week begins."],
 ]
 # Below the smallest old/new consumer difference (rule: 0.52*.75 - 0.44*.75 = .06).
 const CURVE_TOLERANCE_SECONDS := 0.045

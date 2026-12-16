@@ -87,7 +87,7 @@ EVENT_DICT_FIELDS = (
     "description_memory_if_known",
     "description_if_moral",
 )
-CHOICE_TEXT_FIELDS = ("text", "result_text", "bridge_summary")
+CHOICE_TEXT_FIELDS = ("text", "result_text", "bridge_summary", "foreshadow")
 CHOICE_DICT_FIELDS = ("text_if_moral",)
 HANGUL = re.compile(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]")
 PLACEHOLDER = re.compile(
@@ -830,6 +830,8 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (39647, "214e92f2fe9f5c565ca68086295c146d1d9bbbd4ea9b331a57c58741814703c3"),
     # 2026-12-12: the phone turns silent on input, without a second time card.
     (39620, "befe8b8d9a9f44a54ec93090a537ad81a8b989227cee1e6896e81f744d09d505"),
+    # 2026-12-16: include the two existing arc_temptation_01 choice epilogues.
+    (39678, "e039a0e06d5d27cb14d564ad46132ed85eefd710f5e56a53f7db2bbc8c6297f3"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -893,7 +895,18 @@ CURRENT_CONTRACT_PAIR_PINS = (
         "074401730b9bc11af8bc42d99b9fab2618cda049328aafb901c6b6934e4c7ba0",
         "d8f3054fee669ee4de06055ba5a78558aa8143e909a97190fd43cf875b7c4d3a",
     ),
+    (
+        "2026-12-16 opening won and triangle kimbap",
+        "722087bb45dc0dfb6c7b43ef745d1744c44f9bdface4b93788cbe239f4ce4bda",
+        "aab3c978b149a4e7dd2de31b7a27c2f6ce35e1592c952a58338895649f5fe674",
+        "f39cca26332108c7189f414aee751d6cafd75f7a2a67140da47d9cd7b435d70c",
+    ),
 )
+# These two subsets changed for the first time since the archived manifest.
+CURRENT_CONTRACT_SCENE_PINS = {
+    "opening_pairs_sha256": "a984b522213628544bde10f67b224c80fedd24115a1d34398377c48bd8bb7a87",
+    "activity_gd_pairs_sha256": "cd3df6b50456566ff5e0761c571ae8ef9e117b78d227d1192584302a15a64062",
+}
 CURRENT_CONTRACT_SOURCE_FIELDS = (
     "event_text_ko_chars",
     "event_text_sha256",
@@ -971,12 +984,13 @@ def _current_contract_view(
     _contract_require(semantics == CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[-1][1],
                       "protected demo event gameplay/text/condition order changed")
     leaves = event_text_leaves(ids, disk_events, disk_owners)
-    _contract_require(len(leaves) == 470 and runtime["leaves"] == leaves, "demo leaf identity/order changed")
+    _contract_require(len(leaves) == 472 and runtime["leaves"] == leaves, "demo leaf identity/order changed")
     leaf_hash = sha_rows(f"{leaf.event_id}\0{leaf.path}\0{leaf.source}" for leaf in leaves)
     _contract_require((sum(len(leaf.source) for leaf in leaves), leaf_hash) == current_text_pin,
                       "current demo text fingerprint changed")
     _contract_require(expected["event_text_count"] == 467, "stored demo leaf count changed")
-    expected["event_text_count"] = 470
+    expected["event_text_count"] = 472
+    expected.update(CURRENT_CONTRACT_SCENE_PINS)
     expected["event_text_ko_chars"], expected["event_text_sha256"] = current_text_pin
     for field, value in zip(CURRENT_CONTRACT_SOURCE_FIELDS[2:], current_pair_pin[1:]):
         expected[field] = value
@@ -1439,6 +1453,22 @@ def run_self_test(
     if not boundary_errors(changed_ids, manifest):
         failures.append("receipt-only foreground mutation was not rejected")
 
+    # Both replies are independently visible. A missing row falls through to English.
+    temptation_id = "arc_temptation_01"
+    source = runtime["events"][temptation_id]
+    target = {key: source[key] for key in ("id", "title", "description")}
+    target["choices"] = [{k: row[k] for k in CHOICE_TEXT_FIELDS if k in row}
+                         for row in source["choices"]]
+    cases += 1
+    if event_overlay_topology_errors("ja", temptation_id, source, target):
+        failures.append("complete foreshadow fixture rejected")
+    for index in (0, 1):
+        missing = copy.deepcopy(target)
+        del missing["choices"][index]["foreshadow"]
+        cases += 1
+        if not event_overlay_topology_errors("ja", temptation_id, source, missing):
+            failures.append(f"missing choice {index} foreshadow accepted")
+
     base = runtime["events"]["story_prologue_goal"]
     overlay = copy.deepcopy(base)
     overlay["choices"].append(copy.deepcopy(overlay["choices"][0]))
@@ -1542,12 +1572,12 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     check(not scope_errors and not errors and not compare_contract(expected, observed), "current positive")
     check((manifest, observed, runtime, proof) == original_inputs, "no input mutation")
     check({key for key in expected if expected[key] != manifest["source_contract"][key]}
-          == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
-    check(len(compare_contract(manifest["source_contract"], observed)) == 6,
+          == set(CURRENT_CONTRACT_SOURCE_FIELDS) | set(CURRENT_CONTRACT_SCENE_PINS) | {"event_text_count"}, "only approved source expectation fields")
+    check(len(compare_contract(manifest["source_contract"], observed)) == 8,
           "generic comparator stays exact")
     check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 26
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 22
-          and len(CURRENT_CONTRACT_PAIR_PINS) == 5,
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 23
+          and len(CURRENT_CONTRACT_PAIR_PINS) == 6,
           "reviewed pin histories stay explicit")
 
     def rejects(m=manifest, o=observed, r=runtime, p=proof):
@@ -1565,11 +1595,12 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
         *CURRENT_CONTRACT_TEXT_PINS[-1], *CURRENT_CONTRACT_PAIR_PINS[-1][1:],
     )
     for field, value in (*zip(CURRENT_CONTRACT_SOURCE_FIELDS, current_source_pins),
+                         *CURRENT_CONTRACT_SCENE_PINS.items(),
                          ("event_text_count", 466), ("visible_event_count", 71), ("extra", True)):
         altered = copy.deepcopy(manifest)
         altered["source_contract"][field] = value
         check(rejects(m=altered), "submitted manifest field " + field)
-    for field in CURRENT_CONTRACT_SOURCE_FIELDS:
+    for field in (*CURRENT_CONTRACT_SOURCE_FIELDS, *CURRENT_CONTRACT_SCENE_PINS):
         check(rejects(o={**observed, field: manifest["source_contract"][field]}),
               "historical source pin " + field)
     for raw in (b"", proof["manifest"] + b"\n"):

@@ -217,7 +217,7 @@ const CUSTOMER_TYPES = [
 	{
 		"id": "lost", "name": "상품 위치를 묻는 손님", "name_en": "Customer Looking for an Item",
 		"text": "저기, 삼각김밥 어디 있어요?",
-		"text_en": "Excuse me, where can I find the triangle gimbap?",
+		"text_en": "Excuse me, where can I find the triangle kimbap?",
 		"patience": 13.0, "urgency": 0,
 		"actions": [
 			{"text": "진열대까지 함께 가서 안내한다", "text_en": "Walk them over to the shelf.", "bonus": 1_000, "stress": 0, "tip": "손님은 고맙다며 팁 천 원을 두고 갔다.", "tip_en": "The customer thanked you and left a 1,000 won tip."},

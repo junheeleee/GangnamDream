@@ -712,6 +712,7 @@ def string_entry(key: str, value: Any, context: str, entries: list[Entry]) -> No
 
 def collect_events(
     event_ids: Optional[set[str]] = None,
+    *, choice_text_fields: tuple[str, ...] = CHOICE_TEXT_FIELDS,
 ) -> tuple[list[Entry], dict[str, Any]]:
     entries: list[Entry] = []
     blueprint: dict[str, Any] = {}
@@ -746,7 +747,7 @@ def collect_events(
             for index, choice in enumerate(row.get("choices", [])):
                 translated_choice: dict[str, Any] = {}
                 if isinstance(choice, dict):
-                    for field in CHOICE_TEXT_FIELDS:
+                    for field in choice_text_fields:
                         if isinstance(choice.get(field), str) and choice[field].strip():
                             key = f"event::{path.name}::{event_id}::choice::{index}::{field}"
                             string_entry(
@@ -803,7 +804,9 @@ def collect_demo() -> tuple[list[Entry], dict[str, Any]]:
             + "; ".join(errors[:20])
         )
 
-    entries, event_blueprint = collect_events(set(runtime["event_ids"]))
+    entries, event_blueprint = collect_events(
+        set(runtime["event_ids"]), choice_text_fields=demo_scope.CHOICE_TEXT_FIELDS,
+    )
     if len(entries) != observed["event_text_count"]:
         raise ValueError(
             "demo event collector drift: "

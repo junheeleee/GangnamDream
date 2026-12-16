@@ -662,6 +662,7 @@ func _check_story_surface(controller: Node, language: String) -> void:
 	await get_tree().process_frame
 	var visible := _visible_text(story)
 	var event: Dictionary = DataRegistry.find_event("arc_temptation_01")
+	_check_temptation_choices(event.get("choices", []), language)
 	var first_words := str(event.get("description", "")).left(12)
 	_expect(not first_words.is_empty() and first_words in visible,
 		"%s StoryMode did not render the localized M01 opening" % language)
@@ -872,10 +873,31 @@ static func _deferred_event_count(raw_events: Variant, event_id: String) -> int:
 	return count
 
 
+func _check_temptation_choices(choices: Array, language: String) -> void:
+	# Both result codas must survive the English base overlay and a live locale switch.
+	_expect(choices.size() == 2, "%s temptation choice count" % language)
+	if language not in ["ja", "zh-CN", "zh-TW"]:
+		return
+	var path := "res://content/events_%s/story_demo_events.json" % language
+	var rows: Array = JSON.parse_string(FileAccess.get_file_as_string(path))
+	for row in rows:
+		if row.get("id") != "arc_temptation_01":
+			continue
+		var expected: Array = row.get("choices", [])
+		_expect(expected.size() == 2, "%s missing temptation overlay" % language)
+		for index in range(mini(choices.size(), expected.size())):
+			var line := str(choices[index].get("foreshadow", ""))
+			_expect(_has_target_script(language, line) and line == expected[index].get("foreshadow"),
+				"%s temptation choice %d lost localized foreshadow" % [language, index])
+		return
+	_expect(false, "%s missing temptation event" % language)
+
+
 func _check_runtime_overlay_after_story_language_change(
 		story: Node, language: String, context: String) -> void:
 	var current: Dictionary = story.get("_current")
 	var choices: Array = current.get("choices", [])
+	_check_temptation_choices(choices, language)
 	var expected_receipt := "order124_choice__arc_temptation_01__0"
 	_expect(not choices.is_empty() \
 		and expected_receipt in (choices[0] as Dictionary).get("flags", []),

@@ -1,6 +1,6 @@
 # Active Queue Spec: ORDER-157
 
-> Canonical status and execution order are indexed in `docs/CODEX_QUEUE.md`.
+[x] [PR #114 병합·데모 번역 3건](../WORK_LOG.md)
 
 ## 2026-11-03 사용자 재개 — 일본어·중국어 본편 완성
 

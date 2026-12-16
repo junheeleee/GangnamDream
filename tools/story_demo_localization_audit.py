@@ -52,13 +52,14 @@ LOCALIZED_FIELDS = frozenset((
     "description_long_gosiwon",
     "text",
     "result_text",
+    "foreshadow",
 ))
 LOCALIZED_DICTIONARY_FIELDS = frozenset((
     "description_memory_if_known",
 ))
 CONTROLLER_PATH = ROOT / "playtests/order124/StoryChoiceM1M6Playtest.gd"
 STORY_MODE_PATH = ROOT / "scenes/StoryMode.gd"
-EXPECTED_EVENT_LEAVES = 102
+EXPECTED_EVENT_LEAVES = 104
 EXPECTED_CONTROLLER_UI_KEYS = 37
 # The five character names use the shared name provider. They were literal
 # pairs only in the retired _cast_display_name helper.
