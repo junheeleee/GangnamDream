@@ -2992,5 +2992,239 @@
         "choice_kind": "decision"
       }
     ]
+  },
+  {
+    "id": "arc_y4_first_room",
+    "title": "방 보러 가실 분",
+    "background": "current_housing",
+    "portrait": "player_normal",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 170,
+      "max_turn": 172
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter4",
+      "first_night"
+    ],
+    "cooldown": 9999,
+    "description": "고향 동네 게시판에 서울 고시원 사진이 올라왔다. 창문에 커튼이 쳐져 있었다.\n\n「왕복 차비가 아까워서요. 이 방 좀 봐 주실 분 계세요? 사례비 2만 원 드려요.」\n\n{name}도 저런 사진을 확대해 본 적이 있었다. 커튼 아래로 빛이 새는지 보려고.",
+    "choices": [
+      {
+        "text": "대신 방을 보러 가겠다고 쪽지를 보낸다",
+        "result_text": "“가을에 방이 난대요. 그때도 되세요?”\n\n10월 달력을 열어 토요일 하나에 주소를 적었다.",
+        "choice_kind": "decision"
+      },
+      {
+        "text": "돈 안 들이고 확인하는 법을 댓글로 쓴다",
+        "result_text": "“창문 열고 찍은 영상을 부탁해 보세요.”\n\n답글에 ‘저도요’가 달렸다. 창문 하나 보려는 사람이 여럿이었다.",
+        "choice_kind": "decision",
+        "effects": {
+          "mental": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "arc_y4_first_window",
+    "title": "열두 초",
+    "background": "current_housing",
+    "portrait": "player_normal",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 182,
+      "max_turn": 184
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter4",
+      "first_night"
+    ],
+    "cooldown": 9999,
+    "description": "대신 보고 온 방의 영상을 틀었다. 창밖으로 빨간 간판이 깜빡였다. 열두 초마다 방 안까지 빨개졌다.\n\n“저 야간 근무라 낮에 자요. 아침엔 어떤가요?”\n\n지금 찍은 것만 보내도 사례비는 주겠다고 했다. 내일 아침에 한 번 더 가려면 버스를 두 번 갈아타야 했다.",
+    "choices": [
+      {
+        "text": "밤에 본 것만 알려 주고 2만 원을 받는다",
+        "result_text": "“아침은 저도 몰라요.” 보내고 나니 입금 알림이 떴다. 잠시 뒤 같은 게시판에 아침에 가 줄 사람을 구하는 글이 올라왔다.",
+        "choice_kind": "decision",
+        "effects": {
+          "money": 20000
+        }
+      },
+      {
+        "text": "사례비는 됐다고 하고 아침에 다시 간다",
+        "result_text": "아침 여섯 시 반. 간판은 꺼져 있었다. 바로 밑에서 철물점 셔터가 올라갔다. 이번엔 소리를 켜고 찍었다.",
+        "choice_kind": "decision",
+        "effects": {
+          "mental": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "arc_y4_first_list",
+    "title": "커튼 뒤",
+    "background": "current_housing",
+    "portrait": "player_normal",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 182,
+      "max_turn": 184
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter4",
+      "first_night"
+    ],
+    "cooldown": 9999,
+    "description": "여름에 남긴 댓글에 영상이 달렸다. 커튼을 젖히니 복도였다. 건너편 방 슬리퍼가 가지런히 보였다.\n\n「다른 분들도 보시게 이거 올려도 될까요?」\n\n슬리퍼 위로 방 번호가 보였다. 주인이 붙여 둔 세탁 시간표도.",
+    "choices": [
+      {
+        "text": "방 번호와 시간표를 가려서 돌려준다",
+        "result_text": "영상에 일일이 가림막을 넣다 보니 새벽이었다. 아침에 올라온 영상 밑에 첫 댓글이 달렸다. “저 슬리퍼 제 건데요.”",
+        "choice_kind": "decision",
+        "effects": {
+          "mental": 1
+        }
+      },
+      {
+        "text": "영상 대신 물어볼 말을 적어 보낸다",
+        "result_text": "“창문 있냐고 말고요. 열면 뭐가 보이냐고요.”\n\n잠시 뒤 게시판 제목이 그 문장으로 바뀌었다.",
+        "choice_kind": "decision",
+        "effects": {
+          "mental": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_first_table",
+    "title": "서울 첫날 저녁",
+    "background": "current_housing",
+    "portrait": "player_normal",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 210,
+      "max_turn": 212
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter5",
+      "first_night"
+    ],
+    "cooldown": 9999,
+    "description": "고향 게시판에서 ‘서울 첫날’을 검색했다. 짐 부치는 법, 전입 신고, 막차 시간. 저녁은 다들 어디서 먹었을까.\n\n{name}은 새 글을 열었다. 첫 문장에 ‘저도 혼자 올라왔습니다’라고 썼다.",
+    "choices": [
+      {
+        "text": "첫 끼 먹는 동안 전화로 말동무가 돼 준다",
+        "result_text": "“7월에 가는데 그때도 받으세요?”\n\n달력에 ‘저녁 전화’라고 썼다. 몇 시에 밥을 먹느냐고는 못 물어봤다.",
+        "choice_kind": "decision"
+      },
+      {
+        "text": "혼자 들어가기 편한 식당 지도를 만든다",
+        "result_text": "주방을 보고 앉는 자리가 있는 식당을 지도에 표시했다. 첫 질문은 가격도 메뉴도 아니었다. “캐리어는 어디다 놔요?”",
+        "choice_kind": "decision",
+        "effects": {
+          "health": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_first_call",
+    "title": "첫 숟갈",
+    "background": "current_housing",
+    "portrait": "player_normal",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 218,
+      "max_turn": 220
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter5",
+      "first_night"
+    ],
+    "cooldown": 9999,
+    "description": "밤 열한 시 사십 분. 달력에 적어 둔 저녁 전화가 이제야 왔다. 수화기 너머로 수저 부딪치는 소리가 났다.\n\n“제가 밥을 좀 천천히 먹어요. 졸리시면 먼저 끊으셔도 돼요.”\n\n그 말이 끝나자마자 하품이 났다. {name}은 황급히 마이크를 껐다.",
+    "choices": [
+      {
+        "text": "마이크를 켜고 내 첫날 저녁 얘기를 한다",
+        "result_text": "참치마요 가격을 아직도 기억한다고 했다. “근데 그걸 사셨어요?”\n\n대답하려는데 저쪽에서 먼저 웃었다. “저 지금 그거 먹어요.”",
+        "choice_kind": "decision",
+        "effects": {
+          "mental": 2
+        }
+      },
+      {
+        "text": "잘 먹으라고 인사하고 먼저 잔다",
+        "result_text": "“네. 저도 이제 폰 내려놓고 먹을게요.”\n\n아침에 눈을 뜨니 새벽 한 시에 온 빈 그릇 사진이 있었다.",
+        "choice_kind": "decision",
+        "effects": {
+          "health": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_first_map",
+    "title": "바퀴 네 개",
+    "background": "current_housing",
+    "portrait": "player_normal",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 218,
+      "max_turn": 220
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter5",
+      "first_night"
+    ],
+    "cooldown": 9999,
+    "description": "혼밥 지도에 올린 식당에서 연락이 왔다. 입구 문턱을 없앴다며 사진도 보내왔다.\n\n“저희 집을 맨 위에 올려 주실래요? 광고비는 3만 원 드릴게요.”\n\n표지에 들어갈 사진은 한 장뿐이었다. 캐리어가 들어가는 뒷문 사진을 골라 둔 참이었다.",
+    "choices": [
+      {
+        "text": "광고라고 밝히고 새 입구 사진을 싣는다",
+        "result_text": "입금 알림 뒤로 사진이 또 왔다. 사장님이 직접 캐리어를 끌고 들어가고 있었다. 모델료는 안 받겠다고 했다.",
+        "choice_kind": "decision",
+        "effects": {
+          "money": 30000
+        }
+      },
+      {
+        "text": "광고를 거절하고 뒷문 사진에 길을 그린다",
+        "result_text": "빨간 선을 그어 보내자 바로 답장이 왔다. “거긴 계단이에요.”\n\n지우개로 선을 문질렀다. 오늘 세 번째였다.",
+        "choice_kind": "decision",
+        "effects": {
+          "mental": 2
+        }
+      }
+    ]
   }
 ]

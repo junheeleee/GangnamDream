@@ -1034,5 +1034,61 @@
     "ja": "体験版のセーブを取り込めませんでした。元のデータは残っています。",
     "zh-CN": "未能导入试玩版存档，原文件仍保留。",
     "zh-TW": "無法匯入試玩版存檔，原始檔案仍保留。"
+  },
+  "open_date": {
+    "ko": "뒷표지에 오늘 날짜를 쓰고 연도만 5년 뒤로 고쳤다. ‘이날 다시 펴 볼 것.’",
+    "en": "On the back cover he wrote today’s date, then changed the year to five years from now. “Open this again that day.”",
+    "ja": "裏表紙に今日の日付を書き、年だけを五年先に直した。「この日にもう一度開くこと」",
+    "zh-CN": "他在封底写下今天的日期，又把年份改到了五年后。“这天再翻开看看。”",
+    "zh-TW": "他在封底寫下今天的日期，又把年份改成五年後。「這天再翻開來看。」"
+  },
+  "open_paid": {
+    "ko": "포장지를 접으며 통장 잔액을 확인했다. 방값이 %s 모자랐다.",
+    "en": "He folded the wrapper and checked his balance. He was %s short on rent.",
+    "ja": "包みを畳みながら口座の残高を見た。家賃まであと%s足りない。",
+    "zh-CN": "他叠好包装纸，看了眼余额。房租还差%s。",
+    "zh-TW": "他把包裝紙摺好，瞄了一眼帳戶餘額。房租還差%s。"
+  },
+  "open_pass": {
+    "ko": "가게 앞에서 통장 잔액을 확인했다. 한 끼를 걸러도 방값이 %s 모자랐다.",
+    "en": "Outside, he checked his balance. Even skipping dinner left him %s short on rent.",
+    "ja": "店を出て残高を確かめた。一食抜いても家賃には%s足りない。",
+    "zh-CN": "出了店，他查了查余额。省下一顿饭，房租还是差%s。",
+    "zh-TW": "出了店，他查了查帳戶餘額。省下一頓飯，房租還是差%s。"
+  },
+  "open_family": {
+    "ko": "밥 한 끼 안 먹고 방값도 안 내야 125년. 아버지는 그 집에서 뭘 제일 하고 싶었을까. 그걸 한 번도 안 물어봤다.",
+    "en": "That was without spending a won on food or rent. What had Dad most wanted to do in that house? He’d never asked.",
+    "ja": "食費も家賃も一銭も払わずに、だ。父さんはあの家で何がしたかったんだろう。一度も聞いていない。",
+    "zh-CN": "这还得不吃饭，不交房租。爸在那套房子里最想做什么？他一次也没问过。",
+    "zh-TW": "這還得不吃飯、不繳房租。爸最想在那間房子裡做什麼？他一次也沒問過。"
+  },
+  "open_proof": {
+    "ko": "밥값도 방값도 빼기 전이었다. 수첩에 쓴 제 이름을 엄지로 가려 봤다. 30억만 덩그러니 남았다.",
+    "en": "That was before food or rent. He put a thumb over his name in the notebook. Three billion won sat there on its own.",
+    "ja": "食費も家賃も引いていない。手帳の自分の名前を親指で隠してみた。三十億ウォンだけがぽつんと残った。",
+    "zh-CN": "这还没扣伙食费和房租。他用拇指盖住本子上的名字，只剩下孤零零的三十亿韩元。",
+    "zh-TW": "這還沒扣掉伙食費和房租。他用拇指遮住筆記本上的名字，只剩下孤零零的三十億韓元。"
+  },
+  "open_survival": {
+    "ko": "밥값도 방값도 빼기 전이었다. 다음 장을 손끝으로 쓸었다. ‘무릎’ 두 글자가 손에 걸렸다.",
+    "en": "That was before food or rent. He ran a finger down the next page. He could feel where he’d written “kneel.”",
+    "ja": "食費も家賃も引いていない。次のページを指でなぞると、「膝」の字の跡が指に当たった。",
+    "zh-CN": "这还没扣伙食费和房租。他摸了摸下一页，指尖碰到了那个“跪”字的凹痕。",
+    "zh-TW": "這還沒扣掉伙食費和房租。他摸了摸下一頁，指尖碰到了那個「跪」字的凹痕。"
+  },
+  "answer_meal_0": {
+    "ko": "“저도 그날 그거 먹었어요.”",
+    "en": "“That’s what I had that day too.”",
+    "ja": "「僕もあの日、それを食べました」",
+    "zh-CN": "“我那天吃的也是这个。”",
+    "zh-TW": "「我那天吃的也是這個。」"
+  },
+  "answer_meal_1": {
+    "ko": "“전 그날 도로 갖다 놨어요. 맛은 어때요?”",
+    "en": "“I put mine back on the shelf. How is it?”",
+    "ja": "「僕は棚に戻したんです。おいしいですか」",
+    "zh-CN": "“我那天又放回去了。好吃吗？”",
+    "zh-TW": "「我那天又放回去了。好吃嗎？」"
   }
 }

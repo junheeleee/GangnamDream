@@ -1390,5 +1390,95 @@
         "result_text": "“Start with the days you can work.”\n\nUnderneath he listed his own free days."
       }
     ]
+  },
+  {
+    "id": "arc_y4_first_room",
+    "title": "Could someone see a room for me?",
+    "description": "Someone back home had posted a photo of a tiny room in Seoul. The curtains were drawn.\n\n“The round trip costs a fortune. Can someone look at this room for me? I can pay ₩20,000.”\n\n{name} used to zoom in on photos like that, looking for daylight under the curtains.",
+    "choices": [
+      {
+        "text": "Offer to visit the room in person",
+        "result_text": "“It won’t be vacant till fall. Could you still go then?”\n\nHe put the address on a Saturday in October."
+      },
+      {
+        "text": "Post a way to check for free",
+        "result_text": "“Ask for a video with the window open.”\n\n“I’ll try that too,” someone replied. More than one person wanted a look through that window."
+      }
+    ]
+  },
+  {
+    "id": "arc_y4_first_window",
+    "title": "Twelve seconds",
+    "description": "He played the video he’d taken on the room visit. Every twelve seconds a flashing sign turned the whole room red.\n\n“I work nights and sleep during the day. What’s it like in the morning?”\n\nThey’d pay for this footage alone. Another trip tomorrow meant changing buses twice.",
+    "choices": [
+      {
+        "text": "Send the night footage and take ₩20,000",
+        "result_text": "“I don’t know about mornings.” The payment came through. A little later, a post went up asking for someone who could go in the morning."
+      },
+      {
+        "text": "Waive the fee and go back at dawn",
+        "result_text": "Six thirty. The sign was off. Right below the window a hardware store rolled up its shutters. This time he recorded with the sound on."
+      }
+    ]
+  },
+  {
+    "id": "arc_y4_first_list",
+    "title": "Behind the curtain",
+    "description": "A video appeared under his summer comment. Behind the curtain was a hallway. A pair of slippers sat neatly outside the opposite room.\n\n“Can I post this for others?”\n\nAbove the slippers he could make out a room number and a laundry schedule.",
+    "choices": [
+      {
+        "text": "Blur the number and schedule and send it back",
+        "result_text": "It took till dawn to blur every frame. The first comment on the morning post read, “Those are my slippers.”"
+      },
+      {
+        "text": "Send a question to post instead",
+        "result_text": "“Ask what you’ll see when you open it.”\n\nA moment later those words became the title of the post."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_first_table",
+    "title": "My first dinner in Seoul",
+    "description": "He searched his hometown forum for “first day in Seoul.” Shipping boxes, registering an address, the last bus. Where had everyone eaten dinner?\n\n{name} started a post. “I came to Seoul alone too.”",
+    "choices": [
+      {
+        "text": "Offer to keep someone company by phone",
+        "result_text": "“I’m moving in July. Will you still answer then?”\n\nHe marked “dinner call” on the calendar. He forgot to ask what time dinner was."
+      },
+      {
+        "text": "Map places where it’s easy to eat alone",
+        "result_text": "He marked the places with stools facing the kitchen. The first question was “Where do I put my suitcase?”"
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_first_call",
+    "title": "The first spoonful",
+    "description": "At 11:40 p.m. the dinner call finally came. A spoon clinked against a bowl.\n\n“I’m a slow eater. Feel free to hang up if you’re sleepy.”\n\nA yawn caught {name} off guard. He lunged for mute.",
+    "choices": [
+      {
+        "text": "Unmute and tell them about my first meal in Seoul",
+        "result_text": "He still remembered the price of the tuna mayo rice ball. “Did you buy it?”\n\nBefore he could answer, the caller laughed. “That’s what I’m eating.”"
+      },
+      {
+        "text": "Wish them a good meal and go to bed",
+        "result_text": "“Okay. I’ll put my phone down and eat too.”\n\nIn the morning he found a photo of an empty bowl sent at one."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_first_map",
+    "title": "Four wheels",
+    "description": "A restaurant on his solo dining map sent a photo. They’d taken out the step at the entrance.\n\n“Could you put us at the top? We’ll pay ₩30,000 for the ad.”\n\nThere was room for one cover photo. He’d just picked a shot of the back entrance wide enough for a suitcase.",
+    "choices": [
+      {
+        "text": "Label it as an ad and feature the new entrance",
+        "result_text": "After the payment came another photo. The owner was wheeling a suitcase through the door. No modeling fee, they said."
+      },
+      {
+        "text": "Decline and draw directions on the back door photo",
+        "result_text": "He sent the photo with a red line. The reply was instant. “Those are stairs.”\n\nHe erased the line for the third time that day."
+      }
+    ]
   }
 ]

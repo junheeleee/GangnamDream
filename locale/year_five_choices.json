@@ -887,5 +887,61 @@
     "ja": "次の土曜のアラームを消して、その隣の欄は空けておいた。",
     "zh-CN": "我删掉了下周六的闹钟，旁边那格就空着。",
     "zh-TW": "我刪掉了下週六的鬧鐘，旁邊那格就空著。"
+  },
+  "first_window0": {
+    "ko": "방을 봐 주고 받은 첫 입금 내역에 ‘밤 담당’이라고 적혀 있었다.",
+    "en": "The memo on my first payment for a room visit read “Night shift.”",
+    "ja": "内見で初めてもらった振込の摘要は「夜の部」だった。",
+    "zh-CN": "第一笔替人看房的钱，转账备注写着“夜班”。",
+    "zh-TW": "第一筆代看費的轉帳備註寫著「晚班」。"
+  },
+  "first_window1": {
+    "ko": "그 뒤로 방을 구하는 글에 아침 셔터 소리를 묻는 사람이 하나 생겼다.",
+    "en": "After that, one person on the board always asked how loud the shutters were at dawn.",
+    "ja": "それから掲示板に、朝のシャッターの音を尋ねる人が一人増えた。",
+    "zh-CN": "后来论坛上多了一个看房前先问早上卷帘门响不响的人。",
+    "zh-TW": "後來討論區多了一個看房前先問早上鐵捲門吵不吵的人。"
+  },
+  "first_list0": {
+    "ko": "슬리퍼 주인이 영상을 내려 달라고 했다. 둘이서 빈 복도를 다시 그렸다.",
+    "en": "The owner of the slippers asked us to take the video down. The two of us drew the empty hallway from memory.",
+    "ja": "スリッパの持ち主に頼まれて動画を下げ、二人で廊下の見取り図を描いた。",
+    "zh-CN": "拖鞋的主人请我们删了视频。我俩重新画了一张走廊图。",
+    "zh-TW": "拖鞋的主人請我們撤下影片。我們倆重新畫了一張走廊圖。"
+  },
+  "first_list1": {
+    "ko": "요즘 그 게시판에선 방 사진을 올릴 때 창밖 사진도 한 장씩 붙인다.",
+    "en": "These days each room listing on that board includes a photo of the view.",
+    "ja": "今ではあの掲示板の部屋の写真に、窓からの眺めが一枚ずつ添えてある。",
+    "zh-CN": "如今那个论坛的房源照片里都多了一张窗外的景色。",
+    "zh-TW": "如今那個討論區的租屋照裡都多了一張窗外的景色。"
+  },
+  "first_call0": {
+    "ko": "그날 전화를 걸어 온 사람이 요즘은 나보다 늦게 저녁 먹는 사람들 전화를 받는다.",
+    "en": "The person who called that night now takes calls from people who eat even later than I do.",
+    "ja": "あの晩かけてきた人が今は僕より夕飯の遅い人の電話を取っている。",
+    "zh-CN": "那晚打来电话的人，如今也接起了比我吃饭还晚的人的电话。",
+    "zh-TW": "那晚打來的人，如今也接起了比我還晚吃飯的人的電話。"
+  },
+  "first_call1": {
+    "ko": "한동안 그 사람과 가끔 빈 그릇 사진을 주고받았다. 저녁 먹었냐는 말 대신.",
+    "en": "For a while we traded pictures of empty bowls instead of asking if the other had eaten.",
+    "ja": "しばらくの間、「ご飯食べた？」の代わりに空の器の写真を送り合った。",
+    "zh-CN": "有一阵子，我们偶尔互发空碗的照片，省了那句“吃了吗”。",
+    "zh-TW": "有一陣子，我們偶爾互傳空碗的照片，省了那句「吃了嗎」。"
+  },
+  "first_map0": {
+    "ko": "두 번째 광고 문의가 왔다. 이번엔 가게 주인이 먼저 입구 턱 높이를 재서 보냈다.",
+    "en": "A second shop asked about an ad. This owner had already measured the doorstep.",
+    "ja": "二軒目の広告の依頼には、入口の段差の高さが最初から書いてあった。",
+    "zh-CN": "第二家店来问广告的事，老板先量好了门槛高度发给我。",
+    "zh-TW": "第二家店來問廣告的事，老闆先量好門檻高度傳給我。"
+  },
+  "first_map1": {
+    "ko": "네 번째로 그은 선을 따라 캐리어를 끌어 봤다. 바퀴 네 개가 한 번도 뜨지 않았다.",
+    "en": "I rolled a suitcase along the fourth line I drew. All four wheels stayed on the ground.",
+    "ja": "四本目の線に沿ってスーツケースを引いた。車輪は一度も浮かなかった。",
+    "zh-CN": "我拖着箱子沿第四条线走了一遍。四个轮子一次也没离地。",
+    "zh-TW": "我拉著行李箱沿第四條線走了一遍。四個輪子一次也沒離地。"
   }
 }

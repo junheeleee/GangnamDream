@@ -347,6 +347,14 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 		work.beats.push_front(lead)
 		work.images.push_front(PLACES.get(chosen,"gangnam_boulevard_final_notebook"))
 		work.titles.push_front(ending.title)
+		# Show the place remembered before the chosen photograph. The album
+		# and ending ID still belong to the same decision.
+		var opening: Dictionary = work.get("opening", {})
+		if not opening.is_empty():
+			work["keepsake_index"] = 1
+			work.beats.push_front(opening.line)
+			work.images.push_front(opening.place)
+			work.titles.push_front(ending.title)
 	if book().has("open"):
 		work.aftermath.append(line("sign") % [line(trade()+("Role" if pick("open")==0 else "PartnerRole")), LocaleManager.format_whole_won(earnings())])
 		if working(): work.aftermath.append(line("margin") % LocaleManager.format_whole_won(equity_value()))
@@ -357,7 +365,10 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 			work.aftermath.append(line(book()[card].page + str(pick(card))))
 	if _promised() != "":
 		var heading := preload("res://systems/LifeDecisions.gd").line("firstNotebook")
-		work.aftermath.append(heading + "  ·  " + GameState.notebook_motive_sentence() + "\n" + _promised())
+		var first := heading + "  ·  " + GameState.notebook_motive_sentence()
+		if GameState.turn >= GameState.RUN_TURN_LIMIT and not preload("res://systems/YearOneFilm.gd").choice_receipt("story_prologue_goal").is_empty():
+			first = preload("res://systems/LifeDecisions.gd").line("openAgain") + "\n" + first
+		work.aftermath.append(first + "\n" + _promised())
 
 
 static func earnings() -> int:

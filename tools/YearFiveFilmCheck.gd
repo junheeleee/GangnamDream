@@ -27,6 +27,7 @@ func _ready() -> void:
 	_check_localized()
 	_check_sinchon_walk()
 	_check_autumn()
+	_check_first_nights()
 	_check_speech()
 	if not _failures.is_empty():
 		for failure in _failures:
@@ -231,6 +232,44 @@ func _check_sinchon_walk() -> void:
 					_fail("completed trip reopened")
 				GameState.flags["sinchon_walk"].erase("finished")
 	LocaleManager.language = "ko"
+
+
+func _check_first_nights() -> void:
+	for year in 2:
+		var first := [170, 210][year] as int
+		var next := [182, 218][year] as int
+		var offer := ["arc_y4_first_room", "arc_y5_first_table"][year] as String
+		var ids: Array = [["arc_y4_first_window", "arc_y4_first_list"], ["arc_y5_first_call", "arc_y5_first_map"]][year]
+		for start in 2:
+			for answer in 2:
+				_fresh()
+				GameState.turn = first
+				_receipt(first, "callback_birthday_rest_echo")
+				if Y5.first_night(first) != "" or Y5.first_night(first + 1) != offer or Y5.first_night(next) != "":
+					_fail("occupied week, missing start or unsolicited reply")
+				_receipt(first + 1, offer, start)
+				GameState.turn = next
+				_receipt(next, "callback_birthday_rest_echo")
+				if Y5.first_night(first + 2) != "" or Y5.first_night(next) != "" or Y5.first_night(next + 1) != ids[start]:
+					_fail("duplicate invitation or wrong reply")
+				_receipt(next + 1, ids[start], answer)
+				GameState.turn = next + 2
+				var state: Dictionary = GameState.flags[FLOW.STATE_KEY]
+				GameState.flags[FLOW.STATE_KEY] = JSON.parse_string(JSON.stringify(state))
+				if Y5.first_night(next + 2) != "" or Y5.first_night(next + 3) != "":
+					_fail("duplicate reward after restore")
+				for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+					LocaleManager.language = lang
+					var pages := Y5.first_night_pages()
+					var key := str(ids[start]).trim_prefix("arc_y%d_" % (year + 4)) + str(answer)
+					if pages.size() != 1 or pages[0].is_empty() or pages[0] != Y5.WORDS.data[key][lang]:
+						_fail("wrong first night page " + key + lang)
+				state.read_receipts[str(first + 1)][0].choice_index = 1 - start
+				GameState.flags[FLOW.STATE_KEY] = state
+				if not Y5.first_night_pages().is_empty():
+					_fail("inconsistent pair remembered")
+	_fresh()
+	print("FIRST_NIGHTS_OK offers=2 replies=4 outcomes=8 languages=5")
 
 
 func _check_autumn() -> void:

@@ -4285,6 +4285,7 @@ func _introduce_at_bus_stop(id: String, idx: int) -> bool:
 
 func _decision_result(id: String, idx: int, source: String) -> String:
 	if not _read_only_replay:
+		source = YEAR_ONE_CONTINUITY.opening_result(id, idx, source)
 		if id == YEAR_ONE_CONTINUITY.TEMPTATION_CLEAN and idx == 0 and GameState.turn == 8:
 			return source.get_slice("\n\n", 0)
 		if id == RECRUIT.OFFER and idx == 0 and GameState.flags.has(RECRUIT.PREP):
@@ -6290,6 +6291,7 @@ func _resolved_story_description(event: Dictionary) -> String:
 	var desc_raw: String = str(event.get("description", ""))
 	var event_id := str(event.get("id", ""))
 	if not _read_only_replay:
+		desc_raw = YEAR_ONE_CONTINUITY.opening_page(event_id, desc_raw)
 		desc_raw = YEAR_ONE_CONTINUITY.first_broker_conversation(event_id, desc_raw)
 		if event_id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and not YEAR_ONE_CONTINUITY.has_first_name():
 			var paragraphs := desc_raw.split("\n\n")
