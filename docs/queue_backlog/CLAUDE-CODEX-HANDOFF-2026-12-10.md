@@ -785,3 +785,108 @@ PR #116에서 다섯 주의 기존·대체 원고 17개를 격리한 Godot에 �
  }
 }
 ```
+
+## Codex에게 제안: 매주 반복되는 습관 카드에 본문 돌려 쓰기 (2026-12-17, Claude)
+
+**권고: 같은 사건이 다시 나올 때 본문을 차례로 바꿔 보여 주는 `description_cycle`을 만들고, 아래 네 카드부터 적용한다.** 71판 자동 플레이 기록에서 가장 많이 반복된 카드는 경마 출발(`habit_race_regular`, 44판에서 429번, 판당 약 10번), 경마장 토요일(`habit_race_saturday`, 판당 약 7번), 새벽 호가창(`habit_portfolio_regular`, 판당 약 6.5번), 일요일 밤 앱(`habit_portfolio_check`, 판당 약 4.5번)이다. 도박·투자 갈래를 고른 플레이어는 같은 문단을 매주 그대로 다시 읽는다. 안 하면 출시 조건인 세 갈래 중 두 갈래가 가장 자주 보여 주는 화면이 복사본 반복으로 남는다.
+
+- 동작: `description_if_known`이 맞으면 그것이 먼저다. 맞는 것이 없을 때 이 사건을 본 횟수 n(1부터)으로 `[description] + description_cycle` 중 `(n-1) % 길이` 번째를 쓴다. 저장에는 이미 본 횟수만 있으면 된다.
+- 선택지와 결과문은 그대로 두고 본문만 돌린다. 아래 변주는 기존 선택 두 개와 모두 이어지게 썼다(경마 출발: 메모 칸·반대편 열차, 경마장: 매표소·전광판, 새벽 호가창: 끝까지 내리기·앱 삭제, 일요일 밤: 주문 화면·앱 닫기).
+- 각 카드에 변주 3개씩, 5언어다. 원장 수락과 번역 검사는 붙일 때 같이 해 줘. 판단이 다르면 이 절 아래에 의견을 남겨 줘.
+
+```json
+{
+ "habit_race_regular": [
+  {
+   "ko": "토요일 아침 4호선은 반쯤 비어 있었다. 맞은편 창에 비친 자기 얼굴 위로 한강이 지나갔다.\n\n휴대폰 메모에는 지난주 날짜 아래 숫자 몇 개가 적혀 있었다. 그 아래에 오늘 날짜를 새로 썼다.",
+   "en": "The Line 4 train was half empty on Saturday morning. The Han River slid past over his reflection in the window across from him.\n\nIn his phone notes, a few numbers sat under last week's date. Below them, he wrote today's date.",
+   "ja": "土曜の朝の4号線は半分ほど空いていた。向かいの窓に映る自分の顔の上を、漢江が流れていった。\n\n携帯のメモには、先週の日付の下にいくつか数字が書いてあった。その下に今日の日付を新しく書いた。",
+   "zh-CN": "星期六早上的4号线空了一半。对面车窗映着他的脸，汉江从那张脸上滑过。\n\n手机备忘录里，上周的日期下面记着几个数字。他在下面写上了今天的日期。",
+   "zh-TW": "星期六早上的4號線空了一半。對面車窗映著他的臉，漢江從那張臉上滑過。\n\n手機備忘錄裡，上週的日期下面記著幾個數字。他在下面寫上今天的日期。"
+  },
+  {
+   "ko": "출주표를 접어 외투 안주머니에 넣고 집을 나섰다. 4호선 문 옆에 서자 안주머니 쪽이 자꾸 손에 닿았다.\n\n휴대폰 메모를 열었다. 오늘 날짜를 쓰고 나니 그 아래 줄이 하얗게 비었다.",
+   "en": "He folded the race card into the inside pocket of his coat and left. Standing by the door on Line 4, his hand kept brushing that pocket.\n\nHe opened his phone notes. Once he'd written today's date, the line beneath it sat white and empty.",
+   "ja": "出走表を折って上着の内ポケットに入れ、家を出た。4号線のドアの脇に立つと、内ポケットのあたりに何度も手が触れた。\n\n携帯のメモを開いた。今日の日付を書くと、その下の行が白く空いた。",
+   "zh-CN": "他把出赛表折好塞进外套内袋，出了门。站在4号线车门边，手总是碰到内袋那里。\n\n他打开手机备忘录。写下今天的日期后，下面那一行空白一片。",
+   "zh-TW": "他把出賽表摺好塞進外套內袋，出了門。站在4號線車門邊，手總是碰到內袋那裡。\n\n他打開手機備忘錄。寫下今天的日期後，下面那一行空白一片。"
+  },
+  {
+   "ko": "과천행 열차 안에서 옆 사람이 신문 경마면을 펼쳤다. 빨간 볼펜 동그라미 하나가 {name}이 어젯밤 표시한 말 이름 위에도 있었다.\n\n{name}은 휴대폰 메모를 열어 오늘 날짜를 썼다. 다음 줄로 넘어가지 않았다.",
+   "en": "On the train to Gwacheon, the man beside him opened the racing page of a newspaper. One of his red circles sat on the same horse {name} had marked last night.\n\n{name} opened his phone notes and wrote today's date. He didn't go on to the next line.",
+   "ja": "果川行きの電車で、隣の人が新聞の競馬面を広げた。赤いボールペンの丸の一つが、{name}が昨夜印をつけた馬の名前の上にもあった。\n\n{name}は携帯のメモを開いて今日の日付を書いた。次の行には進まなかった。",
+   "zh-CN": "开往果川的列车上，旁边的人摊开报纸的赛马版。红色圆珠笔的圈里，有一个正好圈在{name}昨晚做了记号的那匹马的名字上。\n\n{name}打开手机备忘录，写下今天的日期，没有往下一行写。",
+   "zh-TW": "開往果川的列車上，旁邊的人攤開報紙的賽馬版。紅色原子筆的圈裡，有一個正好圈在{name}昨晚做了記號的那匹馬的名字上。\n\n{name}打開手機備忘錄，寫下今天的日期，沒有往下一行寫。"
+  }
+ ],
+ "habit_race_saturday": [
+  {
+   "ko": "토요일 오후, 과천. 관람대 그늘 쪽 자리는 벌써 찼다. 볕 드는 계단에 앉자 콘크리트가 바지 너머로 뜨거웠다.\n\n전광판의 배당이 한 칸씩 바뀌었다. 바뀔 때마다 앞줄 누군가가 짧게 혀를 찼다.",
+   "en": "Saturday afternoon, Gwacheon. The shaded seats in the stands were already taken. When he sat on the sunny steps, the concrete was hot through his trousers.\n\nThe odds on the board changed one slot at a time. Each time, someone in the row in front clicked his tongue.",
+   "ja": "土曜の午後、果川。スタンドの日陰の席はもう埋まっていた。日の当たる階段に座ると、コンクリートの熱がズボン越しに伝わった。\n\n電光掲示板のオッズが一つずつ変わった。変わるたびに、前の列の誰かが短く舌打ちした。",
+   "zh-CN": "星期六下午，果川。看台阴凉处的位子早就坐满了。他在晒着太阳的台阶上坐下，水泥的热隔着裤子透上来。\n\n大屏上的赔率一格一格地变。每变一次，前排就有人短短地咂一下嘴。",
+   "zh-TW": "星期六下午，果川。看台陰涼處的位子早就坐滿了。他在曬著太陽的台階上坐下，水泥的熱隔著褲子透上來。\n\n大螢幕上的賠率一格一格地變。每變一次，前排就有人短短地咂一下嘴。"
+  },
+  {
+   "ko": "토요일 오후, 과천. 매표소 옆 쓰레기통에 구겨진 마권이 수북했다. 맨 위의 한 장에는 지난 경주 번호가 찍혀 있었다.\n\n전광판에서 다음 경주의 단승 배당이 깜빡였다. {name}은 쓰레기통에서 눈을 떼고 전광판 쪽으로 몸을 돌렸다.",
+   "en": "Saturday afternoon, Gwacheon. The bin beside the ticket windows was heaped with crumpled betting slips. The one on top was stamped with the number of the last race.\n\nOn the board, the win odds for the next race blinked. {name} took his eyes off the bin and turned toward the board.",
+   "ja": "土曜の午後、果川。窓口横のゴミ箱には、丸めた馬券が山になっていた。一番上の一枚には、前のレースの番号が印字されていた。\n\n電光掲示板で、次のレースの単勝オッズが点滅した。{name}はゴミ箱から目を離し、掲示板のほうへ向き直った。",
+   "zh-CN": "星期六下午，果川。售票处旁的垃圾桶里，揉皱的马票堆成了小山。最上面那张印着上一场的编号。\n\n大屏上，下一场的独赢赔率在闪。{name}从垃圾桶上移开视线，转身面向大屏。",
+   "zh-TW": "星期六下午，果川。售票處旁的垃圾桶裡，揉皺的馬票堆成了小山。最上面那張印著上一場的編號。\n\n大螢幕上，下一場的獨贏賠率在閃。{name}從垃圾桶上移開視線，轉身面向大螢幕。"
+  },
+  {
+   "ko": "토요일 오후, 과천. 비가 그친 뒤라 트랙 흙이 짙은 갈색이었다. 말발굽이 지나간 자리마다 물이 고였다.\n\n전광판 아래 사람들이 우산을 접어 들고 배당을 올려다봤다. {name}도 접은 우산 끝으로 바닥을 두 번 찍었다.",
+   "en": "Saturday afternoon, Gwacheon. The rain had stopped, and the track dirt was a deep brown. Water pooled in every hoofprint.\n\nUnder the board, people held their folded umbrellas and looked up at the odds. {name} tapped the ground twice with the tip of his own.",
+   "ja": "土曜の午後、果川。雨が上がったあとで、コースの土は濃い茶色だった。蹄の跡ごとに水がたまっていた。\n\n電光掲示板の下で、人々は畳んだ傘を手にオッズを見上げていた。{name}も畳んだ傘の先で、地面を二度突いた。",
+   "zh-CN": "星期六下午，果川。雨刚停，跑道的土是深褐色的。马蹄踩过的地方都积着水。\n\n大屏下，人们拿着收起的伞，抬头看赔率。{name}也用收起的伞尖在地上点了两下。",
+   "zh-TW": "星期六下午，果川。雨剛停，跑道的土是深褐色的。馬蹄踩過的地方都積著水。\n\n大螢幕下，人們拿著收起的傘，抬頭看賠率。{name}也用收起的傘尖在地上點了兩下。"
+  }
+ ],
+ "habit_portfolio_regular": [
+  {
+   "ko": "새벽 두 시. 충전기 선이 짧아서 휴대폰을 베개 옆에 바짝 붙이고 봤다.\n\n호가창 숫자가 한 줄씩 바뀌었다. 바뀔 때마다 화면 불빛이 손바닥 안에서 조금씩 흔들렸다.",
+   "en": "Two in the morning. The charger cable was short, so he held the phone right up against the pillow.\n\nThe numbers in the order book changed one line at a time. Each time, the light from the screen flickered a little in his palm.",
+   "ja": "午前二時。充電器のコードが短くて、携帯を枕のすぐ横に寄せて見た。\n\n板の数字が一行ずつ変わった。変わるたびに、画面の光が手のひらの中で少し揺れた。",
+   "zh-CN": "凌晨两点。充电线太短，他只能把手机贴在枕头边上看。\n\n盘口的数字一行一行地变。每变一次，屏幕的光就在掌心里轻轻晃一下。",
+   "zh-TW": "凌晨兩點。充電線太短，他只能把手機貼在枕頭邊上看。\n\n五檔報價的數字一行一行地變。每變一次，螢幕的光就在掌心裡輕輕晃一下。"
+  },
+  {
+   "ko": "새벽 네 시. 해외 시장 마감 소식이 알림으로 떴다. 잠결에 눌렀더니 앱이 바로 열렸다.\n\n관심 종목 첫 줄이 빨갛게 떠 있었다. 눈을 비비고 다시 봐도 같은 색이었다.",
+   "en": "Four in the morning. A notification said overseas markets had closed. He tapped it half asleep, and the app opened.\n\nThe first line of his watchlist glowed red. He rubbed his eyes and looked again. Still red.",
+   "ja": "午前四時。海外市場の引けを知らせる通知が出た。寝ぼけたまま押すと、アプリがすぐに開いた。\n\nウォッチリストの一行目が赤く光っていた。目をこすって見直しても、同じ色だった。",
+   "zh-CN": "凌晨四点。海外市场收盘的通知跳了出来。他迷迷糊糊地点了一下，应用直接打开了。\n\n自选股第一行亮着红色。揉了揉眼睛再看，还是那个颜色。",
+   "zh-TW": "凌晨四點。海外市場收盤的通知跳了出來。他迷迷糊糊地點了一下，應用程式直接打開了。\n\n自選股第一行亮著紅色。揉了揉眼睛再看，還是那個顏色。"
+  },
+  {
+   "ko": "새벽 세 시. 창밖으로 첫 배달 오토바이 소리가 지나갔다. {name}은 그 소리에 맞춰 화면을 한 번 내렸다.\n\n호가창 맨 위 숫자가 방금 본 것과 달랐다. 다시 올렸다가 내렸다. 이불 밖으로 나온 발끝이 차가웠다.",
+   "en": "Three in the morning. The first delivery scooter of the day passed under the window. {name} scrolled down once, in time with the sound.\n\nThe number at the top of the order book wasn't the one he'd just seen. He scrolled up, then down again. His toes, sticking out from the blanket, were cold.",
+   "ja": "午前三時。窓の外を、最初の配達バイクの音が通り過ぎた。{name}はその音に合わせて、画面を一度スクロールした。\n\n板の一番上の数字が、さっき見たものと違っていた。もう一度上げて、また下ろした。布団からはみ出したつま先が冷たかった。",
+   "zh-CN": "凌晨三点。窗外驶过当天第一辆外卖摩托。{name}跟着那声音，把屏幕往下划了一次。\n\n盘口最上面的数字，和刚才看到的不一样。他又往上划，再往下划。露在被子外的脚尖冰凉。",
+   "zh-TW": "凌晨三點。窗外駛過當天第一輛外送機車。{name}跟著那聲音，把螢幕往下滑了一次。\n\n五檔報價最上面的數字，和剛才看到的不一樣。他又往上滑，再往下滑。露在被子外的腳尖冰涼。"
+  }
+ ],
+ "habit_portfolio_check": [
+  {
+   "ko": "일요일 밤, 증권 앱을 켰다. 주말 동안 멈춰 있던 차트가 금요일 종가에 그대로 서 있었다.\n\n관심 종목을 하나씩 눌러 봤다. 어느 것도 움직이지 않았다. 엄지가 주문 버튼 근처를 오갔다.",
+   "en": "Sunday night, he opened the trading app. The charts had stood still all weekend at Friday's close.\n\nHe tapped through his watchlist one by one. Nothing moved. His thumb drifted near the order button.",
+   "ja": "日曜の夜、証券アプリを開いた。週末のあいだ止まっていたチャートは、金曜の終値のまま立っていた。\n\nウォッチリストを一つずつ押してみた。どれも動かなかった。親指が注文ボタンのあたりを行き来した。",
+   "zh-CN": "星期天晚上，他打开证券应用。停了一个周末的图表，还停在星期五的收盘价上。\n\n他把自选股一个个点开看。哪一只都没动。拇指在下单按钮附近来回。",
+   "zh-TW": "星期天晚上，他打開證券應用程式。停了一個週末的圖表，還停在星期五的收盤價上。\n\n他把自選股一個個點開看。哪一檔都沒動。拇指在下單按鈕附近來回。"
+  },
+  {
+   "ko": "일요일 밤, 설거지를 끝내고 젖은 손으로 증권 앱을 켰다. 화면에 묻은 물방울 때문에 숫자 하나가 크게 보였다.\n\n소매로 화면을 닦았다. 숫자는 원래 크기로 돌아왔다.",
+   "en": "Sunday night, after the dishes, he opened the trading app with wet hands. A drop of water on the screen made one number look bigger.\n\nHe wiped the screen with his sleeve. The number went back to its normal size.",
+   "ja": "日曜の夜、皿洗いを終えて、濡れた手で証券アプリを開いた。画面についた水滴のせいで、数字の一つが大きく見えた。\n\n袖で画面を拭いた。数字は元の大きさに戻った。",
+   "zh-CN": "星期天晚上，洗完碗，他用湿手打开了证券应用。屏幕上沾着一滴水，有个数字看起来特别大。\n\n他用袖子擦了擦屏幕。数字恢复了原来的大小。",
+   "zh-TW": "星期天晚上，洗完碗，他用濕手打開了證券應用程式。螢幕上沾著一滴水，有個數字看起來特別大。\n\n他用袖子擦了擦螢幕。數字恢復了原來的大小。"
+  },
+  {
+   "ko": "일요일 밤, 증권 앱을 켜자 다음 주 일정 알림이 먼저 떴다. 실적 발표 두 건, 금리 발표 하나.\n\n{name}은 알림을 밀어 치우고 관심 종목 목록으로 내려갔다.",
+   "en": "Sunday night, when he opened the trading app, next week's calendar popped up first. Two earnings reports, one rate decision.\n\n{name} swiped it away and scrolled down to his watchlist.",
+   "ja": "日曜の夜、証券アプリを開くと、来週の予定の通知が先に出た。決算発表が二件、金利発表が一件。\n\n{name}は通知を払いのけて、ウォッチリストまで下りた。",
+   "zh-CN": "星期天晚上，一打开证券应用，下周的日程提醒先跳了出来。两份财报，一次利率公布。\n\n{name}把提醒划掉，往下翻到自选股列表。",
+   "zh-TW": "星期天晚上，一打開證券應用程式，下週的行事曆提醒先跳了出來。兩份財報，一次利率公布。\n\n{name}把提醒滑掉，往下翻到自選股清單。"
+  }
+ ]
+}
+```

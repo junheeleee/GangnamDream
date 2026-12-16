@@ -663,8 +663,8 @@
         "categories": [], "tags": ["romance"],
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
-        "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost"],
-        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "990d3eb47c371bcccff7f4a37c2d5e6792440bedc2b859830eacb41814faf4ae"
+        "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost", "health_sleep_debt"],
+        "expected_event_count": 127, "expected_file_count": 25, "expected_ids_sha256": "5d2a6c654313aabda718a21bd7f5c79913232015b4abec9b2cf0438778b44b1d", "expected_content_sha256": "6cb0b3703a2330c0ba050b79f72e27758014b50183b993af0a8a7a3db9d20753"
       },
       "facts": [
         {

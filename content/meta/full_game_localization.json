@@ -79104,8 +79104,8 @@
         "target_sha256": "b8cfbd143b6a30db4e96cc13ac5dd6f753c1dd6b9531c37cce69cf4baf6ef516"
       },
       "events:health_sleep_debt:/choices/0/result_text": {
-        "source_sha256": "f8dc2663f29ebe48a375260bebd8e5ebd7d020b0d0a368cb9ff95a6c80e0e08a",
-        "target_sha256": "46973fc07019b60e07becb67f8a1830141a3bf4eb2353478ad9e961289245a25"
+        "source_sha256": "8810acd63c89fe7d693a76d64b489f033a31aa6387c0620cf148f2c480214992",
+        "target_sha256": "fcd52490c139e20e9770c595dedc3c02232c9a7e398d67a44a92970ccc73666f"
       },
       "events:health_sleep_debt:/choices/0/text": {
         "source_sha256": "bd4a77a9d3fd70a2be06c7539829bf5f53ad159c4a4bce9808c95a4ec378b513",
@@ -79120,8 +79120,8 @@
         "target_sha256": "36960b4f8dec850d0cc74f835649f6d3018007ce3387b54150a59e78b639a688"
       },
       "events:health_sleep_debt:/description": {
-        "source_sha256": "338cc0df50650977ee18b19a4783de15ced2039296c4cd5ed97806921cb95d7d",
-        "target_sha256": "d4455ad3ca62be06e901a604ced0c2d2a4bca4b8ed457978589260c3f1abf66c"
+        "source_sha256": "72db90717e7fee3c64a425f590128133c288bc403e8fc36822bee24eb54f1791",
+        "target_sha256": "95586c4494054962a94e077c7c6677ce29532e64f6cdbdb71001537773abd709"
       },
       "events:health_sleep_debt:/title": {
         "source_sha256": "5f201527fc3eaecc27f9cafea580d389618afda251de17d02b80bb43fcde4a9b",
@@ -135426,8 +135426,8 @@
         "target_sha256": "01f1e93c29be62b58213ee5baf17bbc643a10af1e806e9afd5c006466f449bc8"
       },
       "events:health_sleep_debt:/choices/0/result_text": {
-        "source_sha256": "f8dc2663f29ebe48a375260bebd8e5ebd7d020b0d0a368cb9ff95a6c80e0e08a",
-        "target_sha256": "7c4e21150435449b435cdbcf60ee19c634bfbaf9d174615cd2487ecc0eccc229"
+        "source_sha256": "8810acd63c89fe7d693a76d64b489f033a31aa6387c0620cf148f2c480214992",
+        "target_sha256": "baef9936b2ebe76359852ea5a6e35100b57b15d7dbfb1c22ce43001e9b7f7072"
       },
       "events:health_sleep_debt:/choices/0/text": {
         "source_sha256": "bd4a77a9d3fd70a2be06c7539829bf5f53ad159c4a4bce9808c95a4ec378b513",
@@ -135442,8 +135442,8 @@
         "target_sha256": "7390f2247ca04502840d1fe178c3840c57f9097807e97ae671878ca0f01cd76e"
       },
       "events:health_sleep_debt:/description": {
-        "source_sha256": "338cc0df50650977ee18b19a4783de15ced2039296c4cd5ed97806921cb95d7d",
-        "target_sha256": "d40e6a9daf05c27292c46a7d214be2b9b3811657490f2ba9e8b697e397183f51"
+        "source_sha256": "72db90717e7fee3c64a425f590128133c288bc403e8fc36822bee24eb54f1791",
+        "target_sha256": "d27a324b9aefa85e882138d46f06dd08eaec9325b921dfb7bdeeb6db26391c46"
       },
       "events:health_sleep_debt:/title": {
         "source_sha256": "5f201527fc3eaecc27f9cafea580d389618afda251de17d02b80bb43fcde4a9b",
@@ -197964,8 +197964,8 @@
         "target_sha256": "f5d7c4116ac8b92037d4aa11e5da0396a83e02152ca6d5b7f4f1bf16babd26c9"
       },
       "events:health_sleep_debt:/choices/0/result_text": {
-        "source_sha256": "f8dc2663f29ebe48a375260bebd8e5ebd7d020b0d0a368cb9ff95a6c80e0e08a",
-        "target_sha256": "6153dd563044e8fc67c8b1eb85717f35127bb86f2d2f0a1dff938838f3005697"
+        "source_sha256": "8810acd63c89fe7d693a76d64b489f033a31aa6387c0620cf148f2c480214992",
+        "target_sha256": "504275a66098dcf04120ca520f5ebfda9fb5f83b1fb86d5dcf442799e5fdca70"
       },
       "events:health_sleep_debt:/choices/0/text": {
         "source_sha256": "bd4a77a9d3fd70a2be06c7539829bf5f53ad159c4a4bce9808c95a4ec378b513",
@@ -197980,8 +197980,8 @@
         "target_sha256": "7c2edbd199f4936a840039070ea0f884fd8c3d35d8d85ccc587664ec07328cde"
       },
       "events:health_sleep_debt:/description": {
-        "source_sha256": "338cc0df50650977ee18b19a4783de15ced2039296c4cd5ed97806921cb95d7d",
-        "target_sha256": "4a0a3103ad724ea12042f1b864aecb3bbb1279a79f05751c277d73c209fdf244"
+        "source_sha256": "72db90717e7fee3c64a425f590128133c288bc403e8fc36822bee24eb54f1791",
+        "target_sha256": "ad8574c87cf2b7adb85fffd27b686bda6267a0949535d80e6b1927d58d8f1be9"
       },
       "events:health_sleep_debt:/title": {
         "source_sha256": "5f201527fc3eaecc27f9cafea580d389618afda251de17d02b80bb43fcde4a9b",
@@ -243733,7 +243733,7 @@
       }
     }
   },
-  "accepted_sha256": "60ca5ef645683cf49caa16432499608525a1d05ac9514038a08974a918b040c5",
+  "accepted_sha256": "b3c1fb4ba20b1666b8afda2b2bb1184eb7e00f0b5e0d53c4bf47ee340f9656cf",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

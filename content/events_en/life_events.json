@@ -1985,10 +1985,10 @@
   {
     "id": "health_sleep_debt",
     "title": "Sleep Debt",
-    "description": "Was up all night doing something. Couldn't sleep.\n\nWoke up with a heavy head.\nThis has been going on for three days now.",
+    "description": "He couldn't turn the light off until nearly dawn. He'd barely lain down when the alarm went off.\n\nHe washed his face and looked in the mirror. The skin under his eyes had been the same color for three days.",
     "choices": [
       {
-        "result_text": "Seven hours. First time in a while.\nNext day his head felt different. So this was the normal state.",
+        "result_text": "He pushed his alarm back an hour and turned off the light before eleven. Seven hours of sleep.\n\nThe next morning, he reached the top of the stairs before he noticed he hadn't held the railing once.",
         "text": "Tonight I sleep early, no excuses"
       },
       {
