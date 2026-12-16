@@ -287,6 +287,19 @@ the actual aftermath headings gain no extra-key allowance. Neither source
 registration nor a translation receipt supplies rendered/native approval or
 changes a shipping-language claim.
 
+### General part-time shift cards
+
+The full-game UI inventory and both regional audits use
+`aruba_general_ui_leaves` for `SCENARIOS_GENERAL` in `scenes/ArubaGame.gd`.
+It reads each scene, choice text and result tip with its English fallback.
+These Korean keys go through `_loc` and `LocaleManager.ui`. The collector
+checks the card readers and rejects duplicate keys, invalid pairs and
+overlap with static or protected sources. Unknown strings remain errors.
+Missing translations stay pending in the full-game inventory and fail
+strict Chinese coverage. This provider leaves the demo inventory unchanged.
+The dedicated store and delivery games use `CUSTOMER_TYPES` and
+`DEL_ORDERS_DATA` under their existing demo contract.
+
 ## Content Contract
 
 Localized content is an ID overlay, never a second gameplay database.

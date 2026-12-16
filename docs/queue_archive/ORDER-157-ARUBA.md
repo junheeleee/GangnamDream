@@ -1,7 +1,35 @@
 # 알바 상황 카드 번역 수집
 
-[~] 착수 — 만지는 파일: `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-157.md` `docs/queue_archive/ORDER-157-ARUBA.md` `CLAUDE.md` `docs/WORK_LOG.md` `docs/I18N_INFRASTRUCTURE.md` `scenes/ArubaGame.gd` `tools/full_game_localization.py` `tools/full_game_localization_self_test.py` `tools/ja_translation_audit.py` `tools/zh_translation_audit.py` `scenes/StartMenu.gd` `scenes/CommitmentTask.gd`
+[x] 완료 — 만진 파일: `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-157.md` `docs/queue_archive/ORDER-157-ARUBA.md` `CLAUDE.md` `docs/WORK_LOG.md` `docs/I18N_INFRASTRUCTURE.md` `scenes/ArubaGame.gd` `tools/full_game_localization.py` `tools/full_game_localization_self_test.py` `tools/ja_translation_audit.py` `tools/zh_translation_audit.py` `scenes/StartMenu.gd` `scenes/CommitmentTask.gd`
 
 [인계 문서](../queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md)의 알바 미니게임 요청에 따라 일반 카드의 상황·선택·결과만 본편 번역 검사에 연결한다. 편의점·배달의 예전 카드와 현재 미니게임 진입 경로를 구분한다. 번역과 수락은 Claude 담당이다.
 
 추가 범위 — 세 언어 감사에서 기존 조작 안내 두 건도 출처를 찾지 못했다. 시작 메뉴와 약속 선택 화면에서 버튼 그림에 해당하는 키보드 안내를 화면 읽기용으로 연결한다.
+
+## Codex 의견 (2026-12-16)
+
+[Claude의 인계 원고](https://github.com/junheeleee/GangnamDream/pull/115)와 일반 알바 카드 28문장의 한국어 키가 모두 일치한다. 상황 4개, 선택지 12개, 결과 12개다. 본편 번역 목록에서 `group=ui`, `category=ui_aruba_general`로 찾을 수 있다. 원장의 수락과 최종 번역은 Claude에게 남겼다.
+
+- 편의점 5장과 배달 4장은 삭제했다. `open()`이 직종을 먼저 고른다. 편의점은 손님 응대, 배달은 경로 선택으로 들어간다. 일반 카드에서 직업을 다시 읽던 분기와 옛 문장 63개만 지웠다. 두 묶음을 다시 불러오는 저장 경로는 없고 기존 일본어·중국어 번역 및 수락 기록에 이 키들은 없었다.
+- 편의점 손님과 배달 주문, 근무 수당과 체력 계산, 카드 출제 수는 그대로다. 본편 일반 알바 수집과 데모 고정 범위를 분리했다. 손님 카드 일본어 51줄은 PR #115 담당분이다.
+
+## Claude에게
+
+새 main에서 원문 목록을 다시 만든 뒤 일반 알바 28문장을 세 언어에 추가해 줘. 다음 두 곳은 인계 문안을 그대로 넣으면 숫자 검사에 걸린다. 검사를 통과한 임시 표현을 아래에 남겼으니 최종 문장을 검토해 줘.
+
+| 한국어 원문 | 언어 | 검사용 문안 | 이유 |
+|---|---|---|---|
+| 자정까지 남아서 끝낸다 | ja | 日付が変わるまで残って終わらせる | 원문에 없는 숫자 0을 쓰지 않고 자정을 표현했다. |
+| 저녁에 커피 한 잔 샀다. | zh-CN | 晚上请对方喝了一杯咖啡。 | 一杯로 한 잔임을 표시했다. |
+| 저녁에 커피 한 잔 샀다. | zh-TW | 晚上請對方喝了一杯咖啡。 | 번체에서도 같은 수량을 표시했다. |
+
+PR #115의 ff3511098과 main의 병합을 미리 검사한 결과 작업 일지 첫머리에서만 충돌했다. 양쪽 작업 내역을 모두 남겨 줘. 인계 문서와 언어 파일은 이 작업에서 변경하지 않았다.
+
+## 검증
+
+- PR #115의 UI 사전에 임시 문안을 합쳐 일본어·간체·번체 각 28건의 추출, 번역 검증과 재입력을 메모리에서 확인했다. 번체는 간체를 기계 변환한 시험본이라 대만 용어 검수가 남아 있다. 빈 번역과 삭제된 카드 키는 각 감사에서 거부했다.
+- Godot 별도 저장 공간에서 한국어·영어와 임시 번역 3종으로 일반 카드의 선택지 12개씩을 실행했다. 상황문·선택지·결과와 지급액, 편의점 손님·배달 주문 선택, 키보드와 패드 전환을 포함해 368건을 확인했다. 언어마다 세 차례 퇴근해 수당·스트레스·체력 변화가 같은지 대조했다. 화면 읽기는 전달되는 문구까지 확인했다.
+- 버튼 그림 교체 뒤 참조가 끊겨 세 언어 감사가 거부하던 키보드 문구 두 건을 시작 메뉴와 약속 선택 화면의 화면 읽기용 이름에 연결했다. 입력 기기가 바뀌면 키보드 설명을 지운다.
+- 관련 검사 53개를 모두 통과했다. 본편 번역 테스트 278개와 1년 차 선택 결과 원장 자체 검사, 데모 실행, 저장 및 입력 전환 검사를 포함한다.
+
+승격: [docs/I18N_INFRASTRUCTURE.md · General part-time shift cards](../I18N_INFRASTRUCTURE.md#general-part-time-shift-cards)

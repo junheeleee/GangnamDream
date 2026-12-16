@@ -661,6 +661,87 @@ def ending_coda_ui_leaves(
     return leaves
 
 
+ARUBA_SOURCE = "scenes/ArubaGame.gd"
+
+
+def aruba_general_ui_leaves(
+    static_keys: set[str], protected_ui: set[str], root: Path = ROOT, *,
+    allow_partial_static: bool = False,
+) -> list[Leaf]:
+    """Only general shift cards use this provider. Customer/order data belong to demo."""
+    import ast
+
+    try:
+        source = (root / ARUBA_SOURCE).read_text(encoding="utf-8")
+    except OSError as exc:
+        raise ContractError(f"Aruba card source missing: {exc}") from exc
+    functions = _relationship_source_functions(source)
+
+    # Look inside the actual functions, ignoring comments and string contents.
+    def require(name: str, expression: str) -> None:
+        needle = _gd_source_statements(expression)[0][1]
+        matches = [tokens for _, tokens in functions.get(name, [])
+                   if any(tokens[i:i + len(needle)] == needle for i in range(len(tokens)))]
+        if len(matches) != 1:
+            raise ContractError(f"Aruba card consumer changed: {name} / {expression}")
+
+    require("open", "_start_cards()")
+    require("_start_cards", "var shuffled := SCENARIOS_GENERAL.duplicate()")
+    require("_start_cards", "_scenarios = shuffled.slice(0, mini(count, shuffled.size()))")
+    require("_start_cards", "_show_scenario(0)")
+    require("_show_scenario", "var sc: Dictionary = _scenarios[idx]")
+    require("_show_scenario", '_scene_lbl.text = _loc(sc, "scene")')
+    require("_show_scenario", '_loc(sc["choices"][ci], "text")')
+    require("_show_scenario", "_on_cards_choice(sc, ci)")
+    require("_on_cards_choice", 'var choice: Dictionary = sc["choices"][ci]')
+    require("_on_cards_choice", '_loc(choice, "tip")')
+    require("_loc", 'var en_key := "%s_en" % key')
+    require("_loc", "var korean := str(data.get(key, fallback))")
+    require("_loc", "var english := str(data.get(en_key, fallback))")
+    require("_loc", "return LocaleManager.ui(korean, english)")
+
+    constants = [tokens for level, tokens in _gd_source_statements(source)
+                 if level == 0 and tokens[:2] == ("const", "SCENARIOS_GENERAL")]
+    if len(constants) != 1 or constants[0][2:3] not in (("=",), (":=",)):
+        raise ContractError("missing or ambiguous SCENARIOS_GENERAL")
+    try:
+        node = ast.parse(" ".join(constants[0][3:]), mode="eval").body
+        for item in ast.walk(node):
+            if isinstance(item, ast.Dict) and len(ast.literal_eval(item)) != len(item.keys):
+                raise ContractError("duplicate field in SCENARIOS_GENERAL")
+        cards = ast.literal_eval(node)
+    except (SyntaxError, TypeError, ValueError) as exc:
+        raise ContractError(f"invalid SCENARIOS_GENERAL literal: {exc}") from exc
+
+    seen: set[str] = set()
+    leaves: list[Leaf] = []
+
+    def add(row: dict, field: str) -> None:
+        key, english = row.get(field), row.get(field + "_en")
+        if (not isinstance(key, str) or not HANGUL.search(key) or key in seen
+                or not isinstance(english, str) or not english.strip() or HANGUL.search(english)):
+            raise ContractError(f"invalid or duplicate SCENARIOS_GENERAL {field}: {key!r}")
+        seen.add(key)
+        leaves.append(Leaf("ui", key, ARUBA_SOURCE, (key,), key, "ui_aruba_general"))
+
+    if not isinstance(cards, list) or not cards:
+        raise ContractError("SCENARIOS_GENERAL requires cards")
+    for card in cards:
+        if not isinstance(card, dict) or not isinstance(card.get("choices"), list) or not card["choices"]:
+            raise ContractError("SCENARIOS_GENERAL requires choices")
+        add(card, "scene")
+        for choice in card["choices"]:
+            if not isinstance(choice, dict):
+                raise ContractError("invalid SCENARIOS_GENERAL choice")
+            add(choice, "text")
+            add(choice, "tip")
+    if seen & (static_keys | protected_ui):
+        raise ContractError("SCENARIOS_GENERAL overlaps an existing/protected UI provider")
+    if allow_partial_static and "알바 근무" not in static_keys:
+        return []
+    return leaves
+
+
 def collect(root: Path = ROOT) -> dict[str, Any]:
     """Collect source independently of targets; never infer coverage from a cache."""
     import ja_translation_pipeline as ja
@@ -813,6 +894,11 @@ def collect(root: Path = ROOT) -> dict[str, Any]:
     leaves.extend(coda_leaves)
     ui_seen.update(leaf.owner for leaf in coda_leaves)
 
+    aruba_leaves = aruba_general_ui_leaves(ui_seen | {entry.source for entry in ui.entries},
+                                           protected_ui, root)
+    leaves.extend(aruba_leaves)
+    ui_seen.update(leaf.owner for leaf in aruba_leaves)
+
     # Literal pairs outside the old demo are candidates until their runtime
     # consumer is proven. Counting them does not declare the lookup supported.
     candidates: dict[str, list[str]] = defaultdict(list)
@@ -866,6 +952,7 @@ def collect(root: Path = ROOT) -> dict[str, Any]:
                               "ui_static_context": len(ui.entries), "ui_notice_chrome": len(notice_leaves),
                               "ui_holdem_tutorial": len(tutorial_entries),
                               "ui_ending_coda": len(coda_leaves),
+                              "ui_aruba_general": len(aruba_leaves),
                               "demo_dynamic_unique": len(demo_keys),
                               "demo_dynamic_overlap_static": len(demo_keys & {e.source for e in ui.entries})}}
 

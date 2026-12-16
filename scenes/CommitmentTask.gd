@@ -457,12 +457,16 @@ func _refresh_resolution() -> void:
 
 
 func _refresh_hint() -> void:
-	_hint_label.text = LocaleManager.ui(
+	var hint := LocaleManager.ui(
 		"%s  ·  %s 선택/완료  ·  %s 마지막 선택 취소",
-		"%s  ·  %s SELECT/FINISH  ·  %s UNDO LAST") % [
+		"%s  ·  %s SELECT/FINISH  ·  %s UNDO LAST")
+	_hint_label.text = hint % [
 		ControllerHints.directions(),
 		ControllerHints.south(),
 		ControllerHints.east(),
+	]
+	_hint_label.accessibility_name = "" if ControllerHints.is_pad_active() else hint % [
+		LocaleManager.ui("방향 이동", "ARROWS MOVE"), "Enter / Space", "Esc",
 	]
 
 

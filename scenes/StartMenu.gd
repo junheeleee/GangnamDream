@@ -755,7 +755,12 @@ func _refresh_input_hints() -> void:
 		_splash_prompt.text = ControllerHints.legend(("[%s]  " % ControllerHints.south() + _tr("시작", "START")) \
 			if ControllerHints.is_pad_active() else ControllerHints.click() + "  " + _tr("아무 키나 누르세요", "PRESS ANY KEY"))
 	if is_instance_valid(_title_hint):
-		_title_hint.text = ControllerHints.navigation_hint(not ControllerHints.is_pad_active())
+		var keyboard := not ControllerHints.is_pad_active()
+		_title_hint.text = ControllerHints.navigation_hint(keyboard)
+		# Screen readers cannot pronounce the private glyphs in the keycap font.
+		_title_hint.accessibility_name = _tr(
+			"방향키 이동  ·  Enter 선택  ·  Esc 뒤로",
+			"Arrows move  ·  Enter selects  ·  Esc back").replace("Enter", "Enter / Space") if keyboard else ""
 	if is_instance_valid(_load_prev_button) and is_instance_valid(_load_next_button):
 		_load_prev_button.text = ControllerHints.legend("[%s]  %s" % [ControllerHints.trigger_l(), _tr("‹  슬롯 1–5", "‹  Slots 1–5")])
 		_load_next_button.text = ControllerHints.legend("%s  [%s]" % [_tr("슬롯 6–10  ›", "Slots 6–10  ›"), ControllerHints.trigger_r()])

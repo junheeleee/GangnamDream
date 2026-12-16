@@ -1,6 +1,6 @@
 # Active Queue Spec: ORDER-157
 
-[~] [알바 UI](../queue_archive/ORDER-157-ARUBA.md)
+[x] [알바 UI](../queue_archive/ORDER-157-ARUBA.md)
 
 ## 2026-11-03 사용자 재개 — 일본어·중국어 본편 완성
 
