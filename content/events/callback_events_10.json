@@ -320,7 +320,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "바로 답장했다.\n그날 저녁 한참을 얘기했다.\n먼저 문자 보낸 게 — 이 대화를 만들었다.\n먼저 하는 사람이 먼저 얻는다."
+        "result_text": "바로 답장했다.\n그날 저녁 한참을 얘기했다.\n먼저 문자 보낸 게 이 대화를 만들었다.\n먼저 하는 사람이 먼저 얻는다."
       },
       {
         "text": "잠깐 뒀다가 답장했다",
@@ -462,7 +462,7 @@
   {
     "id": "callback_got_promoted_weight",
     "title": "승진 다음 날",
-    "description": "발령이 났다.\n어제 팀장이 악수를 청했다.\n오늘 아침 책상이 같은데 — 뭔가 달라진 것 같았다.\n책임이라는 게 이런 무게인가 싶었다.",
+    "description": "발령이 났다.\n어제 팀장이 악수를 청했다.\n오늘 아침 책상이 같은데 뭔가 달라진 것 같았다.\n책임이라는 게 이런 무게인가 싶었다.",
     "category": "jobs",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -505,7 +505,7 @@
   {
     "id": "callback_has_certification_applied",
     "title": "자격증을 꺼낼 때",
-    "description": "땄던 자격증.\n이력서에는 한 줄이었는데 — 오늘 면접에서 그걸 집중적으로 물었다.\n생각보다 깊이 파고들었다.",
+    "description": "땄던 자격증.\n이력서에는 한 줄이었는데 오늘 면접에서 그걸 집중적으로 물었다.\n생각보다 깊이 파고들었다.",
     "category": "jobs",
     "rarity": "uncommon",
     "weight": 1.0,

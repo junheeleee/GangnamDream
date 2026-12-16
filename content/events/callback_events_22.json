@@ -249,7 +249,7 @@
     "choices": [
       {
         "text": "알고 있었다는 것이 도움이 됐다",
-        "result_text": "알고 있었기 때문에—이번 일을 다르게 봤다.",
+        "result_text": "알고 있었기 때문에 이번 일을 다르게 봤다.",
         "effects": {
           "mental": 3,
           "intelligence": 2
@@ -278,7 +278,7 @@
     "choices": [
       {
         "text": "아직 안 됐다",
-        "result_text": "아직 안 됐다.\n예상했지만—확인하고 나니 무거웠다.",
+        "result_text": "아직 안 됐다.\n예상했지만 확인하고 나니 무거웠다.",
         "effects": {
           "mental": -2,
           "intelligence": 1
@@ -397,7 +397,7 @@
     "choices": [
       {
         "text": "솔직하게 말해주다",
-        "result_text": "솔직하게 말해줬다.\n승진이—이 대화를 가능하게 했다.",
+        "result_text": "솔직하게 말해줬다.\n승진이이 대화를 가능하게 했다.",
         "effects": {
           "mental": 3,
           "reputation": 2,

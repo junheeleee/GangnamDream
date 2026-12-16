@@ -26,7 +26,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "만났다.\n사과한 이후의 첫 만남은 — 이전과 달랐다."
+        "result_text": "만났다.\n사과한 이후의 첫 만남은 이전과 달랐다."
       },
       {
         "text": "아직 좀 어색하다. 다음에 보자고 한다",
@@ -110,7 +110,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "오래 들었다.\n지연은 말하면서 — 더 말하게 됐다."
+        "result_text": "오래 들었다.\n지연은 말하면서 더 말하게 됐다."
       },
       {
         "text": "같이 고민해준다",
@@ -291,7 +291,7 @@
   {
     "id": "callback_jiyeon_gratitude_returned_echo",
     "title": "돌아온 감사",
-    "description": "지연에게 베풀었던 것이 — 예상치 못한 방식으로 돌아왔다.\n오늘 지연이 먼저 무언가를 해줬다.",
+    "description": "지연에게 베풀었던 것이 예상치 못한 방식으로 돌아왔다.\n오늘 지연이 먼저 무언가를 해줬다.",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -316,7 +316,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "감사히 받았다.\n베풂이 돌아오는 타이밍은 — 예측할 수 없었다."
+        "result_text": "감사히 받았다.\n베풂이 돌아오는 타이밍은 예측할 수 없었다."
       },
       {
         "text": "\"이럴 필요 없었는데\"",

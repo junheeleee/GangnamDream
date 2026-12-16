@@ -2607,7 +2607,7 @@
   {
     "id": "sangchul_becomes_primary",
     "title": "주소록",
-    "description": "이번 주 연락이 온 사람을 세어봤다.\n\n임상철 — 세 번.\n아버지 — 부재중 한 번.\n다은 — 없었다.\n\n{name}은 화면을 내렸다.",
+    "description": "이번 주 연락이 온 사람을 세어봤다.\n\n임상철 — 세 번.\n아버지 — 부재중 한 번.\n다은 없었다.\n\n{name}은 화면을 내렸다.",
     "category": "social",
     "rarity": "uncommon",
     "weight": 5,
@@ -2678,7 +2678,7 @@
   {
     "id": "sangchul_world_absorbed",
     "title": "연락처",
-    "description": "주소록을 스크롤하다가 멈췄다.\n\n임상철 네트워크에서 온 이름들이 절반을 넘었다.\n\n언제부터 이렇게 됐는지는 모르겠지만 — 어느 사이에 그의 사람들이 {name}의 사람들이 되어 있었다.",
+    "description": "주소록을 스크롤하다가 멈췄다.\n\n임상철 네트워크에서 온 이름들이 절반을 넘었다.\n\n언제부터 이렇게 됐는지는 모르겠지만 어느 사이에 그의 사람들이 {name}의 사람들이 되어 있었다.",
     "category": "social",
     "rarity": "uncommon",
     "weight": 4,

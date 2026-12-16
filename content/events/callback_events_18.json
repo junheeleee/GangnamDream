@@ -78,7 +78,7 @@
   {
     "id": "callback_daeun_understood_echo",
     "title": "이해받은 뒤",
-    "description": "다은이 이해해준 지 두 달이 지났다.\n그 감각이 오래 남았다.\n오늘 처음으로—다은이 자신의 이야기를 꺼냈다.",
+    "description": "다은이 이해해준 지 두 달이 지났다.\n그 감각이 오래 남았다.\n오늘 처음으로 다은이 자신의 이야기를 꺼냈다.",
     "conditions": {
       "flag": "daeun_understood",
       "min_turn": 10
@@ -281,7 +281,7 @@
     "choices": [
       {
         "text": "잘 정리했다",
-        "result_text": "더 올랐다가—크게 빠졌다.\n정리한 시점이 나쁘지 않았다.",
+        "result_text": "더 올랐다가 크게 빠졌다.\n정리한 시점이 나쁘지 않았다.",
         "effects": {
           "mental": 3,
           "investment_skill": 2
