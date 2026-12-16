@@ -69,7 +69,7 @@
     "choices": [
       {
         "text": "그다음을 준비한다",
-        "result_text": "열기가 가라앉았다.\n바이럴은 순간이다—그 이후가 실력이다.",
+        "result_text": "열기가 가라앉았다.",
         "effects": {
           "mental": 3,
           "intelligence": 1,
@@ -99,7 +99,7 @@
     "choices": [
       {
         "text": "계약하다",
-        "result_text": "계약했다.\n프리랜서의 첫 고비—불규칙함을 지나는 것이다.",
+        "result_text": "계약했다.",
         "effects": {
           "mental": 3,
           "money": 300000,
@@ -249,7 +249,7 @@
     "choices": [
       {
         "text": "알고 있었다는 것이 도움이 됐다",
-        "result_text": "알고 있었기 때문에—이번 일을 다르게 봤다.\nUSB를 열어본 것—정보를 갖게 됐다.",
+        "result_text": "알고 있었기 때문에—이번 일을 다르게 봤다.",
         "effects": {
           "mental": 3,
           "intelligence": 2
@@ -307,7 +307,7 @@
     "choices": [
       {
         "text": "선이 효과가 있었다",
-        "result_text": "효과가 있었다.\n선을 긋는 것—상대에게 알리는 것이다.",
+        "result_text": "효과가 있었다.",
         "effects": {
           "mental": 4,
           "reputation": 1
@@ -406,7 +406,7 @@
       },
       {
         "text": "자신의 방식을 공유하다",
-        "result_text": "자신의 방식을 이야기했다.\n정통 방식으로 올라온 것—그 방식이 재현 가능하다는 뜻이다.",
+        "result_text": "자신의 방식을 이야기했다.",
         "effects": {
           "mental": 3,
           "reputation": 1,

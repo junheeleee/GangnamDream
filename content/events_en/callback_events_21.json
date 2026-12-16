@@ -51,7 +51,7 @@
     "choices": [
       {
         "text": "Turn it down",
-        "result_text": "He declined.\nQuitting starts with not answering these messages."
+        "result_text": "He declined."
       },
       {
         "text": "Go just to watch",
@@ -111,7 +111,7 @@
     "choices": [
       {
         "text": "Check what it says",
-        "result_text": "A missed payment notice.\nThe moment he signed — their credit became his."
+        "result_text": "A missed payment notice."
       },
       {
         "text": "Call them first",
@@ -141,7 +141,7 @@
     "choices": [
       {
         "text": "Find out what it's about",
-        "result_text": "They said returning the deposit would be difficult.\nNot getting insurance — was exactly for this moment."
+        "result_text": "They said returning the deposit would be difficult."
       },
       {
         "text": "Start dealing with it now",
@@ -182,7 +182,7 @@
     "choices": [
       {
         "text": "See what they're saying",
-        "result_text": "'That was cool — the way you were just straight about it,' they said.\nThe honesty — had become an impression."
+        "result_text": "'That was cool — the way you were just straight about it,' they said."
       },
       {
         "text": "Answer warmly",

@@ -70,7 +70,7 @@
     "choices": [
       {
         "text": "Check my own registry again",
-        "result_text": "All clear.\nIt's a scary world.\nKnowing — just knowing — was protection here."
+        "result_text": "All clear.\nIt's a scary world."
       },
       {
         "text": "Share the article",
@@ -250,11 +250,11 @@
     "choices": [
       {
         "text": "Take it. Raise the rate this time.",
-        "result_text": "Agreed on 500,000 won. Up from 300,000 won last time.\nHe wrote a contract this time too.\nSo this is how word of mouth spreads.\nFinishing the first job well got him here."
+        "result_text": "Agreed on 500,000 won. Up from 300,000 won last time.\nHe wrote a contract this time too."
       },
       {
         "text": "Decline. Want to focus elsewhere right now.",
-        "result_text": "He politely declined.\nSaid to please reach out another time.\nHaving options — that was something that came from finishing the first job."
+        "result_text": "He politely declined.\nSaid to please reach out another time."
       },
       {
         "text": "Keep the old rate. Deliver the work in four parts.",

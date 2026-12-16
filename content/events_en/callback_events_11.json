@@ -66,7 +66,7 @@
     "choices": [
       {
         "text": "Make \"stop when you're up\" a rule",
-        "result_text": "He wrote it down.\n'Walk out when you're winning.'\nGiving back profits after a win — that's the most common pattern in gambling.\nNo rule means emotions decide."
+        "result_text": "He wrote it down.\n'Walk out when you're winning.'"
       },
       {
         "text": "Just an unlucky day",
@@ -160,7 +160,7 @@
       },
       {
         "text": "He and I are different.",
-        "result_text": "Different.\nDifferent situation, different era.\nBut the ending of giving up — looked the same either way."
+        "result_text": "Different.\nDifferent situation, different era."
       }
     ]
   },
@@ -186,7 +186,7 @@
     "choices": [
       {
         "text": "Calculate how much the gap has closed",
-        "result_text": "The asking price went up. His assets went up.\nWhether the gap closed or widened — it cut both ways.\nBut a year ago he couldn't even run the calculation.\nBeing able to calculate — meant getting closer."
+        "result_text": "The asking price went up. His assets went up.\nWhether the gap closed or widened — it cut both ways.\nBut a year ago he couldn't even run the calculation."
       },
       {
         "text": "Still too far. Just close it.",
@@ -216,7 +216,7 @@
     "choices": [
       {
         "text": "Reply: \"I'm sorry it was so late.\"",
-        "result_text": "'I'm sorry it took so long.'\nThey replied 'No — you returned it.'\nLate and not at all — are different things."
+        "result_text": "'I'm sorry it took so long.'\nThey replied 'No — you returned it.'"
       },
       {
         "text": "Just send an emoji",
@@ -246,7 +246,7 @@
     "choices": [
       {
         "text": "Build on this connection",
-        "result_text": "The second meeting promised a third.\nLuck opened the first door.\nAfter that, skill and attitude opened the rest.\nThat order was right."
+        "result_text": "The second meeting promised a third.\nThat order was right."
       },
       {
         "text": "Use this opportunity and leave it there",

@@ -160,7 +160,7 @@
       },
       {
         "text": "Express thanks to the boss",
-        "result_text": "'Thank you. Please keep working with me.'\nBoss said 'Yeah, keep it up.'\nAwkward — but it's the right direction."
+        "result_text": "'Thank you. Please keep working with me.'\nBoss said 'Yeah, keep it up.'"
       }
     ]
   },
@@ -186,7 +186,7 @@
     "choices": [
       {
         "text": "\"I'm quitting right now. Don't even bring it up.\"",
-        "result_text": "Said it honestly for the first time.\nFriend said 'Oh sorry, I didn't know.'\n21 days held.\nSaying it out loud is how he keeps it."
+        "result_text": "Said it honestly for the first time.\nFriend said 'Oh sorry, I didn't know.'\n21 days held."
       },
       {
         "text": "Just this once",

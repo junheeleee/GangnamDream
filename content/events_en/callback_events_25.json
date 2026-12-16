@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "Chat warmly",
-        "result_text": "He had a warm exchange.\nBecoming a regular — means belonging to that space."
+        "result_text": "He had a warm exchange."
       },
       {
         "text": "Buy quickly today",
@@ -40,7 +40,7 @@
       },
       {
         "text": "Negotiate for better terms this time",
-        "result_text": "He negotiated.\nWith experience behind him, he doesn't have to just take what's offered."
+        "result_text": "He negotiated."
       }
     ]
   },
@@ -111,7 +111,7 @@
     "choices": [
       {
         "text": "Do what you promised first",
-        "result_text": "He started with what he'd promised.\nWhat he said before the win — becomes the benchmark after it."
+        "result_text": "He started with what he'd promised."
       },
       {
         "text": "Start by understanding the reality",

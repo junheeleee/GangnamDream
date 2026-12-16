@@ -263,7 +263,7 @@
     "ko_endings": 35,
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
-    "ending_content_sha256": "2c9e03b2eca1703ce1fc665a6a7a43a186cceae8159424b0d5f4c6cb6d6cb8a2",
+    "ending_content_sha256": "d566c099a10ba814bacd512b7c1d45b6dc24f18a51595ae9f724e63258342520",
     "active_art_assets": 469,
     "source_raster_assets": 596,
     "packaged_raster_assets": 588,
@@ -590,7 +590,7 @@
         "expected_event_count": 142,
         "expected_file_count": 42,
         "expected_ids_sha256": "dd10f46ada66c74e2427d95afdfb6ab0427635e43699e7e70b1edc02ffb49eaa",
-        "expected_content_sha256": "d2115b9d3eb176734a8537fe9a15d680314daa1a641557298f6a8321f2dd8a76"
+        "expected_content_sha256": "26aa6a295275eab0d8463f720f6090d63c8686aac13b93d35da03f115f5772b2"
       },
       "facts": [
         {
@@ -663,7 +663,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week"],
-        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "1304e57bdd91fc98e78f786887ebc2c4cb02c76ea97223d581392d7d54b279a9"
+        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "b5f03fc38a8e67cc19e58213f5d98e99e97d86026c86e13570f6def8c1684661"
       },
       "facts": [
         {
@@ -749,7 +749,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 130, "expected_file_count": 46, "expected_ids_sha256": "986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c", "expected_content_sha256": "a1bd474347bbfd08889ec80fbe4211e596f74add25eaf16c4afb346322760e42"
+        "expected_event_count": 130, "expected_file_count": 46, "expected_ids_sha256": "986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c", "expected_content_sha256": "556b90c1bd17b6cc79e815e2644c6f71733f934d79249e169361002d16a5ff64"
       },
       "facts": [
         {
@@ -819,7 +819,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["arc_y4_family_partner_collision_jiyeon", "callback_tried_to_go_father_echo"],
-        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "d2b595cb0cbe21f4435870e6cb2dfa55a8e5ba71324c154c717642e4346ed6a3"
+        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "fa4199231ad4fe7b788a778bb8b486c8960224adfae2944db9002ccbb42529fd"
       },
       "facts": [
         {

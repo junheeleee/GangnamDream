@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "Prepare what comes next",
-        "result_text": "The heat had cooled.\nViral is a moment — what comes after is skill."
+        "result_text": "The heat had cooled."
       },
       {
         "text": "Try to go viral again",
@@ -51,7 +51,7 @@
     "choices": [
       {
         "text": "Sign the contract",
-        "result_text": "He signed.\nThe first hard part of freelancing — is getting through the uneven stretch."
+        "result_text": "He signed."
       },
       {
         "text": "Check the terms first",
@@ -126,7 +126,7 @@
     "choices": [
       {
         "text": "Knowing helped",
-        "result_text": "Because he knew — he saw this differently.\nOpening the USB had given him information."
+        "result_text": "Because he knew — he saw this differently."
       },
       {
         "text": "Wish you hadn't known",
@@ -156,7 +156,7 @@
     "choices": [
       {
         "text": "The line had an effect",
-        "result_text": "It worked.\nDrawing a line — is telling the other side where he stands."
+        "result_text": "It worked."
       },
       {
         "text": "They ignored the line",
@@ -205,7 +205,7 @@
       },
       {
         "text": "Share your approach",
-        "result_text": "He shared how he'd done it.\nHaving gotten there the orthodox way — means the method can be repeated."
+        "result_text": "He shared how he'd done it."
       }
     ]
   },

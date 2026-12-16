@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Answer warmly",
-        "result_text": "He didn't say much — just asked how he was.\nBut the fact that he called — was the answer in itself."
+        "result_text": "He didn't say much — just asked how he was."
       },
       {
         "text": "Keep it short",
@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "Decide to go more often",
-        "result_text": "He put the next visit on the calendar.\nThe fact that he still remembered — was the answer that going was right."
+        "result_text": "He put the next visit on the calendar."
       },
       {
         "text": "Tell your mother to look after him",
@@ -156,7 +156,7 @@
     "choices": [
       {
         "text": "Record the two months",
-        "result_text": "He wrote the date down.\nTwo months.\nSeems small — but it was the product of a decision made every day."
+        "result_text": "He wrote the date down.\nTwo months."
       },
       {
         "text": "Feels like there's still so far to go",

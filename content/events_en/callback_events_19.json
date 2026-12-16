@@ -66,7 +66,7 @@
     "choices": [
       {
         "text": "Keep building it",
-        "result_text": "He kept going.\nOne reliable client — becomes the most important foundation."
+        "result_text": "He kept going."
       },
       {
         "text": "Consider going back to full-time",
@@ -81,7 +81,7 @@
     "choices": [
       {
         "text": "Keep going",
-        "result_text": "He decided to keep going.\nOne person — is a start."
+        "result_text": "He decided to keep going."
       },
       {
         "text": "Think about changing direction",
@@ -126,7 +126,7 @@
     "choices": [
       {
         "text": "Meet her",
-        "result_text": "They met.\nReconnecting — was because both of them had wanted it."
+        "result_text": "They met."
       },
       {
         "text": "Ask what kind of meeting it is first",
@@ -156,7 +156,7 @@
     "choices": [
       {
         "text": "Confirm you've pulled ahead",
-        "result_text": "He had.\nWhen he'd decided to use envy as fuel — this was the destination."
+        "result_text": "He had."
       },
       {
         "text": "Still a long way to go",

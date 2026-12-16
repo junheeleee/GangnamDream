@@ -174,7 +174,7 @@
     "choices": [
       {
         "text": "잘 됐다",
-        "result_text": "됐다.\n헤드헌팅을 받는다는 것—그 자체가 시장에서 인정받았다는 것이다.",
+        "result_text": "됐다.",
         "effects": {"mental": 3, "reputation": 2}
       },
       {

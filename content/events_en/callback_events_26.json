@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Block it immediately",
-        "result_text": "He blocked it.\nOnce he's been burned, the pattern becomes visible.\nBeing scammed — had become a shield this time."
+        "result_text": "He blocked it."
       },
       {
         "text": "Think maybe this time is different",
@@ -51,7 +51,7 @@
     "choices": [
       {
         "text": "Find a way to muddle through",
-        "result_text": "He got through it.\nThis time it passed.\nBut without the ability — the situation keeps coming back.\nInflating a score doesn't replace the real skill."
+        "result_text": "He got through it.\nThis time it passed."
       },
       {
         "text": "Admit the gap and decide to fill it",

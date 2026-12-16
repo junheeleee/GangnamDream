@@ -77,7 +77,7 @@
     "choices": [
       {
         "text": "Walk past",
-        "result_text": "He kept walking.\nWithout the rule — he'd have gone in.\nA rule is for keeping when the urge hits."
+        "result_text": "He kept walking.\nWithout the rule — he'd have gone in."
       },
       {
         "text": "Once is fine",
@@ -107,7 +107,7 @@
     "choices": [
       {
         "text": "Just one. Don't let it become a habit.",
-        "result_text": "He bought one.\n5,000 won brought 1,000 won profit.\nOne ticket was the standard."
+        "result_text": "He bought one.\n5,000 won brought 1,000 won profit."
       },
       {
         "text": "Maybe I should buy more this time",

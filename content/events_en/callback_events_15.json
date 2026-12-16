@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "Listen quietly",
-        "result_text": "He listened for a long time.\nJiyeon kept talking — as she talked, more came out.\nTrust takes a long time to build — and a moment to spend."
+        "result_text": "He listened for a long time.\nJiyeon kept talking — as she talked, more came out."
       },
       {
         "text": "Think through it with her",
@@ -55,7 +55,7 @@
       },
       {
         "text": "Open up honestly yourself too",
-        "result_text": "He was honest too.\nWhen one side opens — the other does too. That's conversation."
+        "result_text": "He was honest too."
       }
     ]
   },

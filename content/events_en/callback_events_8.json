@@ -70,7 +70,7 @@
     "choices": [
       {
         "text": "Look more carefully this time before entering",
-        "result_text": "A week of analysis.\nThe loss became the benchmark for this analysis.\nIf the lost money was tuition — this judgment was the product of it."
+        "result_text": "A week of analysis.\nThe loss became the benchmark for this analysis."
       },
       {
         "text": "Skip this one. Haven't recovered yet.",
@@ -160,7 +160,7 @@
     "choices": [
       {
         "text": "Apply it to analyze a stock",
-        "result_text": "Half right, half wrong.\nStill better than entering with no framework.\nWherever he learned it — an analysis habit becomes a skill."
+        "result_text": "Half right, half wrong.\nStill better than entering with no framework."
       },
       {
         "text": "Tracks are tracks and stocks are stocks.",
@@ -220,7 +220,7 @@
     "choices": [
       {
         "text": "Approved",
-        "result_text": "200,000 won/month, 12 months.\n2.4 million won total.\nMoney that wouldn't exist if he hadn't applied.\nKnowing what's out there and using it — that's also a skill."
+        "result_text": "200,000 won/month, 12 months.\n2.4 million won total.\nMoney that wouldn't exist if he hadn't applied."
       },
       {
         "text": "Declined",
@@ -235,7 +235,7 @@
     "choices": [
       {
         "text": "Exchange a casual greeting",
-        "result_text": "'Hello.'\nThey said 'You're here a lot.'\nNetworks in Gangnam — built from small recognitions like this too.\nSomething he can't force."
+        "result_text": "'Hello.'\nThey said 'You're here a lot.'"
       },
       {
         "text": "Pretend not to notice. Don't want to make it awkward.",

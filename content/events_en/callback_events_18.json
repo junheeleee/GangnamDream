@@ -96,7 +96,7 @@
     "choices": [
       {
         "text": "Check the outcome",
-        "result_text": "The other party admitted the problem first.\nBecause he hadn't fought, there was no conflict — and that made a settlement possible."
+        "result_text": "The other party admitted the problem first."
       },
       {
         "text": "Still feels unfair",
@@ -115,7 +115,7 @@
       },
       {
         "text": "The relationship got awkward",
-        "result_text": "The outcome was right but the relationship felt strained.\nIt was still the right move."
+        "result_text": "The outcome was right but the relationship felt strained."
       }
     ]
   },
@@ -141,7 +141,7 @@
     "choices": [
       {
         "text": "Hear what it's about",
-        "result_text": "'I've noticed you putting in the effort lately,' they said.\nStaying through that dinner — had been seen."
+        "result_text": "'I've noticed you putting in the effort lately,' they said."
       },
       {
         "text": "It turned out to be nothing much",

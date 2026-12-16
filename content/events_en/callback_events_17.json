@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Consider it done",
-        "result_text": "Done.\nExposing it hadn't been easy — but it was the right direction."
+        "result_text": "Done."
       },
       {
         "text": "The feelings are still complicated",
@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "Check the outcome",
-        "result_text": "It was resolved.\nTestifying had made the outcome.\nIf he hadn't spoken — nothing would have changed."
+        "result_text": "It was resolved.\nTestifying had made the outcome."
       }
     ]
   },
@@ -47,7 +47,7 @@
     "choices": [
       {
         "text": "\"Yes, I have. Did you, Dad?\"",
-        "result_text": "He said 'I did too.'\nA short text.\nBut it was a continuation of that day."
+        "result_text": "He said 'I did too.'\nA short text."
       },
       {
         "text": "Send an emoji",
@@ -77,7 +77,7 @@
     "choices": [
       {
         "text": "Happily stay on the phone for a long time",
-        "result_text": "He talked for an hour.\nHer talking longer — was evidence the relationship had changed."
+        "result_text": "He talked for an hour."
       },
       {
         "text": "Wrap it up and say you'll call again soon",
@@ -111,7 +111,7 @@
       },
       {
         "text": "Let it slide",
-        "result_text": "He let it go.\nSo did Sangchul.\nRegret is something he carries."
+        "result_text": "He let it go.\nSo did Sangchul."
       }
     ]
   },
@@ -122,7 +122,7 @@
     "choices": [
       {
         "text": "Listen quietly",
-        "result_text": "He listened.\nSangchul said 'I only tell you this.'\nThe deep trust — had made this conversation possible."
+        "result_text": "He listened.\nSangchul said 'I only tell you this.'"
       },
       {
         "text": "Think it through with him",
@@ -152,7 +152,7 @@
     "choices": [
       {
         "text": "See the score rise",
-        "result_text": "It had gone up.\nA little.\nBut the direction had changed.\nCredit takes a long time to build and a moment to collapse."
+        "result_text": "It had gone up.\nA little.\nBut the direction had changed."
       },
       {
         "text": "Still not enough — look for a faster way",

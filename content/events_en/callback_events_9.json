@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Pay it and close the position",
-        "result_text": "He paid and closed everything.\nLeverage doesn't amplify gains — it amplifies losses too.\nTwo million won tuition.\nCheap, as lessons go."
+        "result_text": "He paid and closed everything.\nTwo million won tuition.\nCheap, as lessons go."
       },
       {
         "text": "Put in more and hold",
@@ -141,7 +141,7 @@
       },
       {
         "text": "Leave it",
-        "result_text": "He left it.\nSo a word said at a reunion spreads like that.\nThat one honest thing — had become someone's memory."
+        "result_text": "He left it.\nSo a word said at a reunion spreads like that."
       }
     ]
   },
@@ -156,7 +156,7 @@
       },
       {
         "text": "Watch from your seat",
-        "result_text": "He watched.\nThe face of the person leaving looked like the senior's.\nWhat kind of place this is — confirmed again."
+        "result_text": "He watched.\nThe face of the person leaving looked like the senior's."
       }
     ]
   },
