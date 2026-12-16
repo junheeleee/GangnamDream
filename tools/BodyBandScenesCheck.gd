@@ -60,6 +60,9 @@ func _check_immediate_costs() -> void:
 			_expect([state.health, state.mental, state.risk, state.pay] == plan[3][i], "wrong immediate cost %s/%s" % [plan[0], i])
 	_expect(Budget.immediate_body({"health": -1}, 21, 30).risk == "", "20 is not collapse")
 	_expect(Budget.immediate_body({"health": -1}, 20, 30).risk == "push_risk", "drop to 19 must warn")
+	_expect(Budget.immediate_body({"health": -2, "stress": 3}, 19, 21).risks == {"hp": "push_risk", "mind": "mind_risk"}, "one risk hid the other")
+	_expect(Budget.immediate_body({"health": 1, "mental": -1, "stress": -1}, 10, 12).risks.is_empty(), "stable or improving deserves no warning")
+	_expect(Budget.immediate_body({"health": -10, "mental": 1, "stress": 4}, 0, 20).risks == {"mind": "mind_risk"}, "bounded effect and stress order")
 	_expect(Budget.immediate_body({"mental": 5, "stress": 6}, 10, 98).mental == 94, "stat bounds apply in order")
 	_expect(GameState.health == hp_before and GameState.mental == mind_before and GameState.money == money_before, "preview spent a resource")
 
