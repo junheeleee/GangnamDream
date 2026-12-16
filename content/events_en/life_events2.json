@@ -2,7 +2,7 @@
   {
     "id": "sns_compare_00",
     "title": "Still No Word",
-    "description": "Scrolling Instagram before sleep.\nCollege classmate — promoted to team lead. Old friend — engagement announcement. Elementary school kid who sat behind you — launched a business.\nNumbers accumulate. Likes, congratulations, 'so inspiring's.\n{name} turns off the screen and stares at the ceiling.",
+    "description": "Scrolling Instagram before sleep.\nCollege classmate — promoted to team lead. Old friend — engagement announcement. Elementary school kid who sat behind him — launched a business.\nNumbers accumulate. Likes, congratulations, 'so inspiring's.\n{name} turns off the screen and stares at the ceiling.",
     "choices": [
       {
         "text": "Move on. Everyone has their own pace.",
@@ -59,7 +59,7 @@
   {
     "id": "reunion_rsvp_00",
     "title": "Class Reunion Invite",
-    "description": "A notification from the high school group chat.\n\"Reunion — third Saturday next month. Restaurant in Gangnam. 50,000 won per person.\"\n\nHow do you explain your situation to these people right now?\nSkip and it's weird. Go and it's comparisons.",
+    "description": "A notification from the high school group chat.\n\"Reunion — third Saturday next month. Restaurant in Gangnam. 50,000 won per person.\"\n\nHow does he explain his situation to these people right now?\nSkip and it's weird. Go and it's comparisons.",
     "choices": [
       {
         "text": "Go. You'll run into them eventually.",
@@ -67,7 +67,7 @@
       },
       {
         "text": "Quietly decline.",
-        "result_text": "\"Can't make it\" — one line and close the chat.\nA few people asked where you were going. Gave a vague answer.\nRelieved not to go — and slightly hollow at the same time."
+        "result_text": "\"Can't make it\" — one line and close the chat.\nA few people asked where he was going. Gave a vague answer.\nRelieved not to go — and slightly hollow at the same time."
       },
       {
         "text": "Show up briefly and leave early.",
@@ -131,7 +131,7 @@
   {
     "id": "first_paycheck_00",
     "title": "First Payday",
-    "description": "The deposit came through.\nStaring at the number — it didn't feel real.\nPeople say you're supposed to take your parents out for a meal on your first paycheck.\n{name} looked at the account screen for a long time.",
+    "description": "The deposit came through.\nStaring at the number — it didn't feel real.\nPeople say he's supposed to take his parents out for a meal on his first paycheck.\n{name} looked at the account screen for a long time.",
     "choices": [
       {
         "text": "Take the parents out for dinner. Small gesture.",
@@ -139,7 +139,7 @@
       },
       {
         "text": "Just save it. That's the real gift.",
-        "result_text": "{name} hit the transfer button.\nTo savings. No fanfare — just the first investment in yourself."
+        "result_text": "{name} hit the transfer button.\nTo savings. No fanfare — just the first investment in himself."
       },
       {
         "text": "Spend some on yourself. Just this once.",
@@ -150,7 +150,7 @@
   {
     "id": "colleague_resign_00",
     "title": "Take Care",
-    "description": "A senior colleague announced they're leaving. 40% salary increase at a new company.\nFarewell dinner — everyone drank. Genuinely happy for them.\n\n{name} watched the colleague's retreating figure and thought:\nWhen is your turn? Or — do you choose to stay?",
+    "description": "A senior colleague announced they're leaving. 40% salary increase at a new company.\nFarewell dinner — everyone drank. Genuinely happy for them.\n\n{name} watched the colleague's retreating figure and thought:\nWhen is his turn? Or — does he choose to stay?",
     "choices": [
       {
         "text": "Seriously start looking for other options.",
@@ -335,22 +335,22 @@
   {
     "id": "late_taxi_driver_00",
     "title": "The Driver",
-    "description": "You caught a taxi late at night.\nThe driver glanced at you in the rearview mirror and struck up a conversation.\n\"You're young. What kind of work do you do?\"\n\nThe talk went on for a while.\n\"Back when I was young, I said I'd make it to Gangnam someday too.\"\nThe driver said no more.\nThe city slid by outside the window.",
+    "description": "He caught a taxi late at night.\nThe driver glanced at him in the rearview mirror and struck up a conversation.\n\"You're young. What kind of work do you do?\"\n\nThe talk went on for a while.\n\"Back when I was young, I said I'd make it to Gangnam someday too.\"\nThe driver said no more.\nThe city slid by outside the window.",
     "choices": [
       {
         "text": "\"I don't think it's too late for you, even now\"",
-        "result_text": "The driver smiled. \"Haven't heard that in a long time.\"\nGetting out, {name} wondered whether those words applied to you, too."
+        "result_text": "The driver smiled. \"Haven't heard that in a long time.\"\nGetting out, {name} wondered whether those words applied to him, too."
       },
       {
         "text": "Quietly look out the window.",
-        "result_text": "{name} couldn't say a word.\nGetting out at the destination, the line kept echoing in your ears.\n\"I said I'd make it to Gangnam someday.\""
+        "result_text": "{name} couldn't say a word.\nGetting out at the destination, the line kept echoing in his ears.\n\"I said I'd make it to Gangnam someday.\""
       }
     ]
   },
   {
     "id": "first_paycheck_00_father_passed",
     "title": "First Payday",
-    "description": "The deposit came through.\nStaring at the number — it didn't feel real.\n{name} had grown up hearing that your first paycheck was for taking your parents out to dinner. That promise could no longer be kept in the same way.\n{name} studied the account screen, wondering who to share this day with and how.",
+    "description": "The deposit came through.\nStaring at the number — it didn't feel real.\n{name} had grown up hearing that his first paycheck was for taking his parents out to dinner. That promise could no longer be kept in the same way.\n{name} studied the account screen, wondering who to share this day with and how.",
     "choices": [
       {
         "text": "Take Mother out for dinner, and remember the empty seat.",
@@ -358,7 +358,7 @@
       },
       {
         "text": "Just save it. That's the real gift.",
-        "result_text": "{name} hit the transfer button.\nTo savings. No fanfare — just the first investment in yourself."
+        "result_text": "{name} hit the transfer button.\nTo savings. No fanfare — just the first investment in himself."
       },
       {
         "text": "Spend some on yourself. Just this once.",

@@ -78,7 +78,7 @@
       },
       {
         "text": "Can't do it. Take a half-day.",
-        "result_text": "{name} filed for a half-day. Spent it in bed.\nThe points earned last night got trimmed a little today.\nYou can't have both the rapport and the health — {name} learned that again."
+        "result_text": "{name} filed for a half-day. Spent it in bed.\nThe points earned last night got trimmed a little today.\nHe can't have both the rapport and the health — {name} learned that again."
       }
     ]
   },

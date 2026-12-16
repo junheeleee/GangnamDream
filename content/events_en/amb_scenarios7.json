@@ -108,7 +108,7 @@
   {
     "id": "amb_office_faction",
     "title": "Which Side",
-    "description": "An invisible line has appeared in the team.\nTeam Lead A's camp vs. Senior Manager B's camp.\nSeparate lunches, separate positions.\n\nBoth have texted {name} to join them for lunch.\nWhere you sit may determine next month's performance review.",
+    "description": "An invisible line has appeared in the team.\nTeam Lead A's camp vs. Senior Manager B's camp.\nSeparate lunches, separate positions.\n\nBoth have texted {name} to join them for lunch.\nWhere he sits may determine next month's performance review.",
     "choices": [
       {
         "text": "Go with the team lead. Follow the hierarchy.",
@@ -146,7 +146,7 @@
   {
     "id": "amb_mentor_fired",
     "title": "The Manager Left",
-    "description": "Sudden.\nThe manager who had looked out for {name} — on the restructuring list.\nPacked up quietly on the last day.\n\"You've got what it takes. Good luck.\" And gone.\n\nWhen the people you lean on disappear — the organization looks different.",
+    "description": "Sudden.\nThe manager who had looked out for {name} — on the restructuring list.\nPacked up quietly on the last day.\n\"You've got what it takes. Good luck.\" And gone.\n\nWhen the people he leans on disappear — the organization looks different.",
     "choices": [
       {
         "text": "Adapt to the new manager.",

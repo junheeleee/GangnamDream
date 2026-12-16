@@ -834,7 +834,7 @@
   {
     "id": "arc_sangchul_casino_arrival",
     "title": "Lights Below the Mountain",
-    "description": "The bus to Jeongseon stopped at the end of the mountain road.\n\nAll the way there, Sangchul had explained the basic rules of baccarat. Banker and player. Martingale and commission. He finished with one line.\n\"Winning isn't the goal. The strategy is how little you lose.\"\n\nWhen the door opened, cold air and the smell of wet asphalt came inside. Every window in the building against the mountain was lit. The lights were farther from Seoul, but the way money gathered here looked more explicit.\n\nSangchul stepped down first and pointed toward the entrance.\n\"For your first time, watch the people before the game. Not who wins. Who can lose and still smile.\"\n\nHe did not ask how much {name} had brought. Whether not asking was kindness or the first part of the test, {name} could not tell. Maybe the strategy outside the game was also how little you lost.",
+    "description": "The bus to Jeongseon stopped at the end of the mountain road.\n\nAll the way there, Sangchul had explained the basic rules of baccarat. Banker and player. Martingale and commission. He finished with one line.\n\"Winning isn't the goal. The strategy is how little you lose.\"\n\nWhen the door opened, cold air and the smell of wet asphalt came inside. Every window in the building against the mountain was lit. The lights were farther from Seoul, but the way money gathered here looked more explicit.\n\nSangchul stepped down first and pointed toward the entrance.\n\"For your first time, watch the people before the game. Not who wins. Who can lose and still smile.\"\n\nHe did not ask how much {name} had brought. Whether not asking was kindness or the first part of the test, {name} could not tell. Maybe the strategy outside the game was also how little he lost.",
     "description_if_known": {
       "sangchul_truth_known": "The bus to Jeongseon stopped at the end of the mountain road.\n\nAll the way there, Sangchul had explained the basic rules of baccarat. Banker and player. Martingale and commission. He finished with one line.\n\"Winning isn't the goal. The strategy is how little you lose.\"\n\nWhen the door opened, cold air and the smell of wet asphalt came inside. Every window in the building against the mountain was lit. This time {name} stepped down knowing who had arranged the seat and what an introduction could demand.\n\nSangchul stepped down first and pointed toward the entrance.\n\"For your first time, watch the people before the game. Not who wins. Who can lose and still smile.\"\n\n{name} stood half a step behind him rather than at his side. They could enter through the same door without becoming the same kind of man."
     },
@@ -1438,11 +1438,11 @@
   {
     "id": "arc_hyunsu_lifeline_call",
     "title": "Someone You Can Call",
-    "description": "There was nothing in your hand.\n\n{name} scrolled up and down the contact list.\nSomeone you could call.\nMore precisely — someone you could call in this state.\n\nHyunsu's name was there.\n\nThat business card. One photo of him in a suit after four years of exam prep.\n'It's thanks to you, hyung.' That sentence.",
+    "description": "There was nothing in his hand.\n\n{name} scrolled up and down the contact list.\nSomeone he could call.\nMore precisely — someone he could call in this state.\n\nHyunsu's name was there.\n\nThat business card. One photo of him in a suit after four years of exam prep.\n'It's thanks to you, hyung.' That sentence.",
     "choices": [
       {
         "text": "Call him",
-        "result_text": "\"Hyung, is something wrong?\"\n\nYou did not say much. Just talked. Said things had been hard lately.\nHyunsu did not say much either. He just listened.\n\nAfter hanging up, something felt a little different."
+        "result_text": "\"Hyung, is something wrong?\"\n\nHe did not say much. Just talked. Said things had been hard lately.\nHyunsu did not say much either. He just listened.\n\nAfter hanging up, something felt a little different."
       },
       {
         "text": "Put the phone down",

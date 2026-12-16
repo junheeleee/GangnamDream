@@ -25,11 +25,11 @@
     "choices": [
       {
         "text": "Do not install the exchange app",
-        "result_text": "You closed the download page and muted the group chat.\nAt 2 AM, your hand reached for the screen again, but the app was not there."
+        "result_text": "He closed the download page and muted the group chat.\nAt 2 AM, his hand reached for the screen again, but the app was not there."
       },
       {
         "text": "Close the chat but leave the download page open",
-        "result_text": "You closed only the group chat.\nThe download button remained open in the browser."
+        "result_text": "He closed only the group chat.\nThe download button remained open in the browser."
       },
       {
         "text": "Full leverage. All in.",
@@ -101,11 +101,11 @@
   {
     "id": "disasters_006",
     "title": "Phone Smashed",
-    "description": "You dropped your phone while walking. The screen shattered.\nAn official repair costs 300,000 won. An independent shop quoted 180,000 won for a used screen assembly.\n\nThe expense was sudden, and it would come out of money set aside for investing.\nBefore paying, {name} compared the two shops' warranties and reviews.",
+    "description": "He dropped his phone while walking. The screen shattered.\nAn official repair costs 300,000 won. An independent shop quoted 180,000 won for a used screen assembly.\n\nThe expense was sudden, and it would come out of money set aside for investing.\nBefore paying, {name} compared the two shops' warranties and reviews.",
     "choices": [
       {
         "text": "Leave it with the official service center",
-        "result_text": "You paid 300,000 won to repair the same device. The unplanned expense hurt, but the official warranty remained."
+        "result_text": "He paid 300,000 won to repair the same device. The unplanned expense hurt, but the official warranty remained."
       },
       {
         "text": "Repair it with a used screen assembly",
@@ -609,7 +609,7 @@
   {
     "id": "fear_greed_index",
     "title": "Fear & Greed Index: 100",
-    "description": "A red alert appeared on the market analysis section of the investment app.\n\n'Fear & Greed Index: 98 — Extreme Greed'\n\nThey say you should sell when everyone wants to buy.\nBut if you don't buy now, maybe it goes higher.",
+    "description": "A red alert appeared on the market analysis section of the investment app.\n\n'Fear & Greed Index: 98 — Extreme Greed'\n\nThey say you should sell when everyone wants to buy.\nBut if he doesn't buy now, maybe it goes higher.",
     "choices": [
       {
         "text": "Guard against greed. Realize some gains.",
@@ -745,15 +745,15 @@
   {
     "id": "inv_redev_completion_sale",
     "title": "The Last Stake Before Completion",
-    "description": "The redevelopment plan finally cleared management approval. Part of the position had already been reflected in the account through the earlier deal; now the developer offered to buy the remaining member stake.\n\nNew net cash after taxes, assessments, and the carrying value already on the books: 2.6 billion won.\n\nIt was a number you could not have imagined when you first stamped the contract. Sell now and the long wait ends here. Hold on and the occupancy right may be worth more, but more assessments and more years will follow.",
+    "description": "The redevelopment plan finally cleared management approval. Part of the position had already been reflected in the account through the earlier deal; now the developer offered to buy the remaining member stake.\n\nNew net cash after taxes, assessments, and the carrying value already on the books: 2.6 billion won.\n\nIt was a number he could not have imagined when he first stamped the contract. Sell now and the long wait ends here. Hold on and the occupancy right may be worth more, but more assessments and more years will follow.",
     "choices": [
       {
         "text": "Sell the remaining stake for 2.6 billion won net",
-        "result_text": "You signed away the remaining stake. After taxes, assessments, and the value already reflected on the books, 2.6 billion won in new net cash arrived. It was not one lucky hit. It was the distress sale, the meetings, and the months of waiting whenever the project stalled."
+        "result_text": "He signed away the remaining stake. After taxes, assessments, and the value already reflected on the books, 2.6 billion won in new net cash arrived. It was not one lucky hit. It was the distress sale, the meetings, and the months of waiting whenever the project stalled."
       },
       {
         "text": "Keep the occupancy right",
-        "result_text": "You declined. Instead of a number in the bank, you kept the occupancy right. Beyond the construction fence, you looked at a home that did not exist yet. No one knew whether it meant a larger return or only a longer wait."
+        "result_text": "He declined. Instead of a number in the bank, he kept the occupancy right. Beyond the construction fence, he looked at a home that did not exist yet. No one knew whether it meant a larger return or only a longer wait."
       }
     ]
   },
@@ -794,7 +794,7 @@
   {
     "id": "invest_first_win",
     "title": "Money grew for the first time",
-    "description": "You looked at your phone screen.\nThe number had changed.\n\nThe ETF you bought yesterday was up 3.2%.\nIn won, that was 48,000.\n\nNothing huge. And yet your hands were shaking.\nWhile you did nothing at all, money had made money.",
+    "description": "He looked at his phone screen.\nThe number had changed.\n\nThe ETF he bought yesterday was up 3.2%.\nIn won, that was 48,000.\n\nNothing huge. And yet his hands were shaking.\nWhile he did nothing at all, money had made money.",
     "choices": [
       {
         "text": "Write down how much to buy next time",
@@ -809,7 +809,7 @@
   {
     "id": "invest_first_loss",
     "title": "Money shrank for the first time",
-    "description": "You opened the app before bed.\n\nRed numbers.\n\n-7.4%. In a single day, 7.4% of your investment was gone.\n\nReason says, 'Long-term investing, hold the line.'\nInstinct screams, 'Sell, right now.'",
+    "description": "He opened the app before bed.\n\nRed numbers.\n\n-7.4%. In a single day, 7.4% of his investment was gone.\n\nReason says, 'Long-term investing, hold the line.'\nInstinct screams, 'Sell, right now.'",
     "choices": [
       {
         "text": "Hold",
@@ -824,7 +824,7 @@
   {
     "id": "leverage_temptation",
     "title": "The Temptation of Leverage",
-    "description": "The YouTube algorithm served it up.\n'3x Leveraged ETF, 280% Return in One Year'\n\nThe comments were ecstatic; several wrote 'I did it too.'\n\n{name} pulled out the calculator.\nMultiply what you have now by three.",
+    "description": "The YouTube algorithm served it up.\n'3x Leveraged ETF, 280% Return in One Year'\n\nThe comments were ecstatic; several wrote 'I did it too.'\n\n{name} pulled out the calculator.\nMultiply what he has now by three.",
     "choices": [
       {
         "text": "Place a buy order for the 3× ETF",
@@ -832,7 +832,7 @@
       },
       {
         "text": "Close the video",
-        "result_text": "You closed the video.\nThe title said '280%,' but the share of people who lost over the same period was nowhere on screen."
+        "result_text": "He closed the video.\nThe title said '280%,' but the share of people who lost over the same period was nowhere on screen."
       }
     ]
   },
@@ -858,7 +858,7 @@
   {
     "id": "dividend_income",
     "title": "Dividend Deposited",
-    "description": "A text notification came in.\n\n'Dividend deposited: 234,000 won'\n\nIt was the first time.\nYou'd done nothing, and money landed in your account.\n\nSo this is passive income.",
+    "description": "A text notification came in.\n\n'Dividend deposited: 234,000 won'\n\nIt was the first time.\nHe'd done nothing, and money landed in his account.\n\nSo this is passive income.",
     "choices": [
       {
         "text": "Set it aside for the next buy",
@@ -888,11 +888,11 @@
   {
     "id": "real_estate_news",
     "title": "Housing Price News",
-    "description": "You turned on the news.\n\n'Gangnam apartments break 2.5 billion won on average'\n\n2.5 billion.\nYou couldn't even calculate how many times {name}'s account balance that was.\n\nBut how did the people living in those apartments manage to buy them?",
+    "description": "He turned on the news.\n\n'Gangnam apartments break 2.5 billion won on average'\n\n2.5 billion.\nHe couldn't even calculate how many times {name}'s account balance that was.\n\nBut how did the people living in those apartments manage to buy them?",
     "choices": [
       {
         "text": "Start studying real estate",
-        "result_text": "Leverage, jeonse, gap investing.\nYou started memorizing the words."
+        "result_text": "Leverage, jeonse, gap investing.\nHe started memorizing the words."
       },
       {
         "text": "Turn off the TV",

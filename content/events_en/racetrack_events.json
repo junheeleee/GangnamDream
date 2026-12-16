@@ -2,7 +2,7 @@
   {
     "id": "race_first_visit",
     "title": "Gwacheon Racecourse",
-    "description": "Saturday afternoon. A folded newspaper rose above the crowd beyond the ticket gates.\n\nYou followed him up to the stands. The name he pointed to on the page was up on the board, too.",
+    "description": "Saturday afternoon. A folded newspaper rose above the crowd beyond the ticket gates.\n\nHe followed him up to the stands. The name he pointed to on the page was up on the board, too.",
     "choices": [
       {
         "text": "Just watch for now",
@@ -137,22 +137,22 @@
       },
       {
         "text": "Mumble something and slip away",
-        "result_text": "You didn't take the racing paper he held out.\nFor a moment, you wondered what would have happened if you had."
+        "result_text": "He didn't take the racing paper he held out.\nFor a moment, he wondered what would have happened if he had."
       }
     ]
   },
   {
     "id": "race_early_lesson",
     "title": "Reading the Racing Paper",
-    "description": "The racing man spread out the paper.\n\nNumbers, symbols, horse names, jockey names, track conditions.\n\n\"You memorize all this?\"\n\nHe laughed. \"You don't memorize it. You read it.\"\n\nYou still didn't know what the difference was.",
+    "description": "The racing man spread out the paper.\n\nNumbers, symbols, horse names, jockey names, track conditions.\n\n\"You memorize all this?\"\n\nHe laughed. \"You don't memorize it. You read it.\"\n\nHe still didn't know what the difference was.",
     "choices": [
       {
         "text": "Learn it seriously — start by memorizing the symbols",
-        "result_text": "You spent an hour reading the racing paper.\n\nTrifecta, win, place, quinella, exacta — there were six betting types alone.\nJockey win rates, trainer records, track-specific traits.\n\nIt amazed you that there were people who looked at all of this.\nYou started to get a little of what 'reading it' meant."
+        "result_text": "He spent an hour reading the racing paper.\n\nTrifecta, win, place, quinella, exacta — there were six betting types alone.\nJockey win rates, trainer records, track-specific traits.\n\nIt amazed him that there were people who looked at all of this.\nHe started to get a little of what 'reading it' meant."
       },
       {
         "text": "Just bet on a hunch",
-        "result_text": "You picked horse number 7. You liked the name.\n\nIt lost.\n\nThe man said, \"Sometimes the hunch is right. But a hunch is cumulative.\"\nYou felt like you understood, and also like you didn't."
+        "result_text": "He picked horse number 7. He liked the name.\n\nIt lost.\n\nThe man said, \"Sometimes the hunch is right. But a hunch is cumulative.\"\nHe felt like he understood, and also like he didn't."
       }
     ]
   }

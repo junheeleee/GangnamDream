@@ -10,7 +10,7 @@
       },
       {
         "text": "\"Four years is a long time\"",
-        "result_text": "\"Yeah, it has.\" Hyunsu said it while setting the pot down. \"But quitting now feels like I'd regret it even longer.\"\n\n{name} understood that.\nChoosing a different path, or staying on this one. You only find out which was right later.\n\nWhile the broth went cold, the two of them quietly went on with their separate arithmetic."
+        "result_text": "\"Yeah, it has.\" Hyunsu said it while setting the pot down. \"But quitting now feels like I'd regret it even longer.\"\n\n{name} understood that.\nChoosing a different path, or staying on this one. He only finds out which was right later.\n\nWhile the broth went cold, the two of them quietly went on with their separate arithmetic."
       }
     ]
   },
@@ -102,7 +102,7 @@
   {
     "id": "hyunsu_pivot",
     "title": "Hyunsu's New Direction",
-    "description": "Hyunsu called and said, \"I'm packing. Could you come by for a minute?\" {name} went to Hyunsu's goshiwon. Hyunsu stopped packing long enough to open the door.\n\nHe was done with the civil service exam, he said. He'd prepare for a job instead. His major had been accounting; he'd start over on that road.\n\nInside the box, four years of exam books were stacked in neat rows. He wasn't throwing them out — he was packing them. \"If I sell them used, the next person can use them.\" One by one, Hyunsu laid the worn-cornered books in straight.\n\n\"It's not farther, and it's not closer. It's just a different road.\"\n\n{name} turned those words over for a long time. It was a sentence you could hold up against your own road, too.",
+    "description": "Hyunsu called and said, \"I'm packing. Could you come by for a minute?\" {name} went to Hyunsu's goshiwon. Hyunsu stopped packing long enough to open the door.\n\nHe was done with the civil service exam, he said. He'd prepare for a job instead. His major had been accounting; he'd start over on that road.\n\nInside the box, four years of exam books were stacked in neat rows. He wasn't throwing them out — he was packing them. \"If I sell them used, the next person can use them.\" One by one, Hyunsu laid the worn-cornered books in straight.\n\n\"It's not farther, and it's not closer. It's just a different road.\"\n\n{name} turned those words over for a long time. It was a sentence he could hold up against his own road, too.",
     "choices": [
       {
         "text": "Tell him it'll work out",

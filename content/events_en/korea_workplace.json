@@ -2,7 +2,7 @@
   {
     "id": "kx_hoesik",
     "title": "Company Dinner (hoesik)",
-    "description": "The team leader sent a group chat message:\n'Team dinner tonight! Please try to make it :)'\n\n[Hoesik is mandatory-in-spirit company group dining. It's not just dinner — it's a loyalty ritual. Leaving early signals disengagement. Staying until the end, drinking even if you don't want to, means you're 'one of us.' In Korean corporate culture, the after-hours bond often matters more than desk performance.]\n\nNo question mark. A request that's nearly impossible to refuse.\nSamgyeopsal restaurant, second round at noraebang (karaoke room), third round at a pojangmacha (outdoor tent bar).",
+    "description": "The team leader sent a group chat message:\n'Team dinner tonight! Please try to make it :)'\n\n[Hoesik is mandatory-in-spirit company group dining. It's not just dinner — it's a loyalty ritual. Leaving early signals disengagement. Staying until the end, drinking even if he doesn't want to, means he's 'one of us.' In Korean corporate culture, the after-hours bond often matters more than desk performance.]\n\nNo question mark. A request that's nearly impossible to refuse.\nSamgyeopsal restaurant, second round at noraebang (karaoke room), third round at a pojangmacha (outdoor tent bar).",
     "choices": [
       {
         "text": "Stay until the end — go with the team flow",
@@ -17,7 +17,7 @@
   {
     "id": "kx_yageun",
     "title": "Working Late",
-    "description": "7 PM. Past quitting time.\nThe team leader is still at their desk.\n\nYou read the room. The unspoken rule of Korean offices:\nif the boss is still there, leaving first is hard.",
+    "description": "7 PM. Past quitting time.\nThe team leader is still at their desk.\n\nHe read the room. The unspoken rule of Korean offices:\nif the boss is still there, leaving first is hard.",
     "choices": [
       {
         "text": "Outlast them — leave after the team leader",
@@ -25,7 +25,7 @@
       },
       {
         "text": "Work's done — leave on time",
-        "result_text": "'you'll head out now.' And left.\n\nFelt eyes on your back — but it faded as you walked.\nYour time is yours to keep. That takes practice too."
+        "result_text": "'you'll head out now.' And left.\n\nFelt eyes on his back — but it faded as he walked.\nHis time is his to keep. That takes practice too."
       }
     ]
   },
@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "'You're absolutely right' — let it wash over you",
-        "result_text": "Agreed along. The team leader looked satisfied.\n\nYou thought differently — but you held it back today.\nWhether this is pragmatism or surrender — you still don't know where the line is."
+        "result_text": "Agreed along. The team leader looked satisfied.\n\nHe thought differently — but he held it back today.\nWhether this is pragmatism or surrender — he still doesn't know where the line is."
       },
       {
         "text": "Politely say what you actually think",
@@ -47,7 +47,7 @@
   {
     "id": "kx_office_politics",
     "title": "Office Politics",
-    "description": "Factions have formed in the team.\nThe team leader's camp and the deputy leader's camp.\n\nWho you eat lunch with signals your allegiance.\nHaving to think about this on top of everything else — exhausting.",
+    "description": "Factions have formed in the team.\nThe team leader's camp and the deputy leader's camp.\n\nWho he eats lunch with signals his allegiance.\nHaving to think about this on top of everything else — exhausting.",
     "choices": [
       {
         "text": "Stay neutral — keep both sides at arm's length",
@@ -66,11 +66,11 @@
     "choices": [
       {
         "text": "Come prepared with data and ask for a raise",
-        "result_text": "'Based on last year's performance metrics and market rates, you'd like to request a 15% increase.'\n\nHR looked caught off guard. Settled at 7%.\nNothing changes if you don't ask."
+        "result_text": "'Based on last year's performance metrics and market rates, you'd like to request a 15% increase.'\n\nHR looked caught off guard. Settled at 7%.\nNothing changes if he doesn't ask."
       },
       {
         "text": "'I leave it to you' — accept the company's decision",
-        "result_text": "3% increase. The company's call.\n\nFine. But you also know you can't keep doing this.\nYou'll prepare properly next year."
+        "result_text": "3% increase. The company's call.\n\nFine. But he also knows he can't keep doing this.\nHe'll prepare properly next year."
       }
     ]
   }
