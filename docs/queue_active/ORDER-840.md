@@ -2,6 +2,8 @@
 
 #### [~] ORDER-840 · C6 · 도박 깊이 — G1~G4 완료, 다음 G5 측정(Claude, `claude/market-trading-depth`)
 
+[~] [도박 저장 보호](../queue_archive/ORDER-840-SAVES.md)
+
 [완성 기준](../SYSTEMS_DESIGN.md) §2.
 설계 Claude, 구현·연출·번역 Codex. 수치는 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
 
