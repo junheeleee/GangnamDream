@@ -2,7 +2,7 @@
   {
     "id": "callback_coin_refused_echo",
     "title": "After Refusing to Invest in Crypto",
-    "description": "Two months since you turned down the crypto investment.\nYou'd heard what happened to the people who went in.\nToday you looked at the chart.",
+    "description": "Two months since he turned down the crypto investment.\nHe'd heard what happened to the people who went in.\nToday he looked at the chart.",
     "choices": [
       {
         "text": "Good call to refuse",
@@ -17,15 +17,15 @@
   {
     "id": "callback_coin_warned_friend_echo",
     "title": "After Talking a Friend Out of Crypto",
-    "description": "Two months since you talked your friend out of putting big money into crypto.\nYou'd been wondering how they were.\nToday they reached out.",
+    "description": "Two months since he talked his friend out of putting big money into crypto.\nHe'd been wondering how they were.\nToday they reached out.",
     "choices": [
       {
         "text": "Hear what happened",
-        "result_text": "'Good thing I listened to you,' they said.\nYou remembered how they'd been annoyed when you stopped them."
+        "result_text": "'Good thing I listened to you,' they said.\nHe remembered how they'd been annoyed when he stopped them."
       },
       {
         "text": "Don't say \"I told you so\"",
-        "result_text": "You didn't gloat.\nThey said 'Thanks.'"
+        "result_text": "He didn't gloat.\nThey said 'Thanks.'"
       }
     ]
   },
@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "Turn it down",
-        "result_text": "You declined.\nAfter a big win — the urge to sit back down is at its strongest."
+        "result_text": "He declined.\nAfter a big win — the urge to sit back down is at its strongest."
       },
       {
         "text": "Ask them to call next time",
@@ -47,52 +47,52 @@
   {
     "id": "callback_holdem_quit_echo",
     "title": "After Quitting Poker",
-    "description": "Two months since you decided to quit holdem.\nIt had come to mind sometimes.\nToday one of the old regulars reached out.",
+    "description": "Two months since he decided to quit holdem.\nIt had come to mind sometimes.\nToday one of the old regulars reached out.",
     "choices": [
       {
         "text": "Turn it down",
-        "result_text": "You declined.\nQuitting starts with not answering these messages."
+        "result_text": "He declined.\nQuitting starts with not answering these messages."
       },
       {
         "text": "Go just to watch",
-        "result_text": "You went just to watch.\nYou didn't sit."
+        "result_text": "He went just to watch.\nHe didn't sit."
       }
     ]
   },
   {
     "id": "callback_racetrack_chased_loss_echo",
     "title": "After Chasing Losses at the Track",
-    "description": "Two months since you chased your losses and lost more.\nThat day was still vivid.\nToday word came that the racing season was starting again.",
+    "description": "Two months since he chased his losses and lost more.\nThat day was still vivid.\nToday word came that the racing season was starting again.",
     "choices": [
       {
         "text": "Don't go this time",
-        "result_text": "You didn't go.\nThe memory of chasing the loss — stopped you this time."
+        "result_text": "He didn't go.\nThe memory of chasing the loss — stopped him this time."
       },
       {
         "text": "This time is different",
-        "result_text": "You went.\n'This time is different.' You had said the same thing last time."
+        "result_text": "He went.\n'This time is different.' He had said the same thing last time."
       }
     ]
   },
   {
     "id": "callback_racetrack_won_big_echo",
     "title": "After Winning Big at the Track",
-    "description": "Two months since the big win at the racetrack.\nWhat mattered was what you'd done with the money.\nToday you looked back at it.",
+    "description": "Two months since the big win at the racetrack.\nWhat mattered was what he'd done with the money.\nToday he looked back at it.",
     "choices": [
       {
         "text": "Put it to good use",
-        "result_text": "You'd used it well.\nWinfall money — leaves something when it's used for something real."
+        "result_text": "He'd used it well.\nWinfall money — leaves something when it's used for something real."
       },
       {
         "text": "The urge to bet again had been there",
-        "result_text": "The urge had been there.\nYou'd put some back in."
+        "result_text": "The urge had been there.\nHe'd put some back in."
       }
     ]
   },
   {
     "id": "callback_guarantee_refused_echo",
     "title": "After Refusing to Be a Guarantor",
-    "description": "Two months since you turned down their request to co-sign.\nThings had been awkward since.\nToday you heard how that person was doing.",
+    "description": "Two months since he turned down their request to co-sign.\nThings had been awkward since.\nToday he heard how that person was doing.",
     "choices": [
       {
         "text": "Good call to refuse",
@@ -100,29 +100,29 @@
       },
       {
         "text": "Still thinking about the relationship",
-        "result_text": "Still on your mind.\nBut the outcome had been right."
+        "result_text": "Still on his mind.\nBut the outcome had been right."
       }
     ]
   },
   {
     "id": "callback_guarantee_signed_echo",
     "title": "After Signing as Guarantor",
-    "description": "Two months since you signed as their guarantor.\nNo word since.\nToday a message came from the bank.",
+    "description": "Two months since he signed as their guarantor.\nNo word since.\nToday a message came from the bank.",
     "choices": [
       {
         "text": "Check what it says",
-        "result_text": "A missed payment notice.\nThe moment you signed — their credit became yours."
+        "result_text": "A missed payment notice.\nThe moment he signed — their credit became his."
       },
       {
         "text": "Call them first",
-        "result_text": "You called first.\nNo answer.\nBeing a guarantor doesn't end at signing — it has to be managed."
+        "result_text": "He called first.\nNo answer.\nBeing a guarantor doesn't end at signing — it has to be managed."
       }
     ]
   },
   {
     "id": "callback_jeonse_insured_echo",
     "title": "After Getting Jeonse Insurance",
-    "description": "Three months since you took out jeonse deposit insurance.\nNothing had happened since.\nToday you heard about the unit next door.",
+    "description": "Three months since he took out jeonse deposit insurance.\nNothing had happened since.\nToday he heard about the unit next door.",
     "choices": [
       {
         "text": "The neighbor didn't have it",
@@ -130,14 +130,14 @@
       },
       {
         "text": "Feel relief",
-        "result_text": "You felt relief.\nYou'd thought the premium was a waste at times."
+        "result_text": "He felt relief.\nHe'd thought the premium was a waste at times."
       }
     ]
   },
   {
     "id": "callback_jeonse_ignored_echo",
     "title": "After Ignoring Jeonse Insurance",
-    "description": "Three months since you skipped the jeonse deposit insurance as too much hassle.\nYou'd figured nothing would happen.\nToday the landlord suddenly got in touch.",
+    "description": "Three months since he skipped the jeonse deposit insurance as too much hassle.\nHe'd figured nothing would happen.\nToday the landlord suddenly got in touch.",
     "choices": [
       {
         "text": "Find out what it's about",
@@ -145,18 +145,18 @@
       },
       {
         "text": "Start dealing with it now",
-        "result_text": "You moved fast to respond.\nNo insurance meant fighting it yourself."
+        "result_text": "He moved fast to respond.\nNo insurance meant fighting it himself."
       }
     ]
   },
   {
     "id": "callback_parent_refused_echo",
     "title": "After Refusing to Help Your Parents",
-    "description": "Two months since you turned down your parents' request for financial help.\nContact had been less frequent since.\nToday a text came from your mother.",
+    "description": "Two months since he turned down his parents' request for financial help.\nContact had been less frequent since.\nToday a text came from his mother.",
     "choices": [
       {
         "text": "Answer it",
-        "result_text": "You answered.\nNothing much said.\nJust a check-in."
+        "result_text": "He answered.\nNothing much said.\nJust a check-in."
       },
       {
         "text": "Still not sure how to be with them",
@@ -167,7 +167,7 @@
   {
     "id": "callback_resume_lie_confessed_echo",
     "title": "After Confessing the Resume Lie",
-    "description": "Two months since you came clean about the resume exaggeration after joining.\nYou'd been watching how the team lead would treat you since.\nToday they called you in separately.",
+    "description": "Two months since he came clean about the resume exaggeration after joining.\nHe'd been watching how the team lead would treat him since.\nToday they called him in separately.",
     "choices": [
       {
         "text": "Hear what they have to say",
@@ -178,7 +178,7 @@
   {
     "id": "callback_honest_at_reunion_echo",
     "title": "After Being Honest at the Reunion",
-    "description": "Two months since you spoke honestly about where you were at the class reunion.\nThat night came back to you sometimes.\nToday a message came from someone who'd been there.",
+    "description": "Two months since he spoke honestly about where he was at the class reunion.\nThat night came back to him sometimes.\nToday a message came from someone who'd been there.",
     "choices": [
       {
         "text": "See what they're saying",
@@ -186,14 +186,14 @@
       },
       {
         "text": "Answer warmly",
-        "result_text": "You answered warmly.\nBeing honest that night — had made this message happen."
+        "result_text": "He answered warmly.\nBeing honest that night — had made this message happen."
       }
     ]
   },
   {
     "id": "callback_returned_wallet_echo",
     "title": "After Returning the Wallet",
-    "description": "Two months since you returned the lost wallet to its owner.\nYou'd moved on without thinking about it.\nToday something unexpected happened.",
+    "description": "Two months since he returned the lost wallet to its owner.\nHe'd moved on without thinking about it.\nToday something unexpected happened.",
     "choices": [
       {
         "text": "See what it is",
@@ -208,15 +208,15 @@
   {
     "id": "callback_took_found_money_echo",
     "title": "After Keeping the Found Money",
-    "description": "Two months since you kept the money you found.\nIt came to mind sometimes.\nToday the same situation came up again.",
+    "description": "Two months since he kept the money he found.\nIt came to mind sometimes.\nToday the same situation came up again.",
     "choices": [
       {
         "text": "Return it this time",
-        "result_text": "You returned it this time.\nThe lingering guilt from last time had stayed with you."
+        "result_text": "He returned it this time.\nThe lingering guilt from last time had stayed with him."
       },
       {
         "text": "Keep it again",
-        "result_text": "You kept it again.\nWhat you've done once is easier the second time."
+        "result_text": "He kept it again.\nWhat he's done once is easier the second time."
       }
     ]
   }

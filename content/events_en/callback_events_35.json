@@ -2,7 +2,7 @@
   {
     "id": "callback_truth_echo",
     "title": "The Interview Remembered",
-    "description": "Your second interview at a different company.\n\nOne of the interviewers leaned forward.\n'You said something in a previous interview that caught our attention — can you elaborate?'\n\nSomething you'd said in a prior application had made it into a reference. You'd told the truth that day.",
+    "description": "His second interview at a different company.\n\nOne of the interviewers leaned forward.\n'You said something in a previous interview that caught our attention — can you elaborate?'\n\nSomething he'd said in a prior application had made it into a reference. He'd told the truth that day.",
     "choices": [
       {
         "text": "Explain consistently — the same answer as before",
@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "Leave it in — keep going",
-        "result_text": "The money stayed where it was.\n\nSaving isn't just numbers. It's proof that you can commit to something without immediate reward.\nThat discipline will transfer to every decision from here."
+        "result_text": "The money stayed where it was.\n\nSaving isn't just numbers. It's proof that he can commit to something without immediate reward.\nThat discipline will transfer to every decision from here."
       },
       {
         "text": "A little reward — earned this",

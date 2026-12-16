@@ -2,7 +2,7 @@
   {
     "id": "callback_jiyeon_had_coffee_echo",
     "title": "After That Conversation",
-    "description": "That afternoon you had coffee with Jiyeon was a month ago.\nToday facing an investment decision, something she said came back.\n\"In this market, people are the asset.\"",
+    "description": "That afternoon he had coffee with Jiyeon was a month ago.\nToday facing an investment decision, something she said came back.\n\"In this market, people are the asset.\"",
     "choices": [
       {
         "text": "Reach out again. Want to hear more.",
@@ -10,14 +10,14 @@
       },
       {
         "text": "Sit with the words and decide alone",
-        "result_text": "You used what she said as a benchmark.\nIt worked.\nAdvice you digest on your own stays with you longest."
+        "result_text": "He used what she said as a benchmark.\nIt worked.\nAdvice you digest on your own stays with you longest."
       }
     ]
   },
   {
     "id": "callback_jiyeon_investment_talk_result",
     "title": "What Happened to That Stock",
-    "description": "When you talked investments with Jiyeon, she'd mentioned a ticker.\n\"It's not too late to get in,\" she'd said.\nToday you pulled up the chart.",
+    "description": "When he talked investments with Jiyeon, she'd mentioned a ticker.\n\"It's not too late to get in,\" she'd said.\nToday he pulled up the chart.",
     "choices": [
       {
         "text": "Tell Jiyeon how it turned out",
@@ -25,7 +25,7 @@
       },
       {
         "text": "Check it alone and decide whether to buy",
-        "result_text": "You analyzed it yourself.\nJiyeon was partly right, partly off."
+        "result_text": "He analyzed it himself.\nJiyeon was partly right, partly off."
       }
     ]
   },
@@ -47,7 +47,7 @@
   {
     "id": "callback_jiyeon_refused_deal_echo",
     "title": "Jiyeon Shows Up Again",
-    "description": "You turned down Jiyeon's proposal two months ago.\nToday you ran into her at a café.\n\"Oh — oppa. Good to see you.\"\nNo trace of resentment on her face.",
+    "description": "He turned down Jiyeon's proposal two months ago.\nToday he ran into her at a café.\n\"Oh — oppa. Good to see you.\"\nNo trace of resentment on her face.",
     "choices": [
       {
         "text": "Sit down and talk",
@@ -55,7 +55,7 @@
       },
       {
         "text": "Just say hi and leave",
-        "result_text": "A quick hello and out.\nYou didn't look back.\nJiyeon had started to say something — and let it go."
+        "result_text": "A quick hello and out.\nHe didn't look back.\nJiyeon had started to say something — and let it go."
       }
     ]
   },
@@ -137,41 +137,41 @@
   {
     "id": "callback_jaehyuk_refused_news",
     "title": "News About Jaehyuk",
-    "description": "Half a year since you turned down Jaehyuk's request.\nToday a call from a mutual contact.\n\"Hey, you know Jaehyuk? Things aren't going well for him apparently.\"",
+    "description": "Half a year since he turned down Jaehyuk's request.\nToday a call from a mutual contact.\n\"Hey, you know Jaehyuk? Things aren't going well for him apparently.\"",
     "choices": [
       {
         "text": "Ask what happened",
-        "result_text": "A business he'd stretched too far had stalled.\nIf you'd gone in with him, you'd have stalled too.\n{name} kept the record of the call cut short that day."
+        "result_text": "A business he'd stretched too far had stalled.\nIf he'd gone in with him, he'd have stalled too.\n{name} kept the record of the call cut short that day."
       },
       {
         "text": "\"Yeah\" and move on",
-        "result_text": "You changed the subject.\nJaehyuk's situation wasn't your problem.\nThe refusal was decided long ago."
+        "result_text": "He changed the subject.\nJaehyuk's situation wasn't his problem.\nThe refusal was decided long ago."
       }
     ]
   },
   {
     "id": "callback_climber_advanced_door",
     "title": "The Next Level",
-    "description": "Six months since you moved up to the next tier in your specialization track.\nToday a call from a senior in the same field.\n\"Heard about you. Where did you learn this?\nThere's a seat I know of — want to talk?\"",
+    "description": "Six months since he moved up to the next tier in his specialization track.\nToday a call from a senior in the same field.\n\"Heard about you. Where did you learn this?\nThere's a seat I know of — want to talk?\"",
     "choices": [
       {
         "text": "Hear them out",
-        "result_text": "It wasn't that skill knocks on doors.\nWhen skill accumulates — doors find you.\nNow you knew the difference."
+        "result_text": "It wasn't that skill knocks on doors.\nWhen skill accumulates — doors find him.\nNow he knew the difference."
       },
       {
         "text": "\"Appreciate it, but I want to build more first.\"",
-        "result_text": "The senior said 'Sure. Call when you're ready.'\nYou knew the door had opened — and kept it closed.\nNot rushing is also preparation."
+        "result_text": "The senior said 'Sure. Call when you're ready.'\nHe knew the door had opened — and kept it closed.\nNot rushing is also preparation."
       }
     ]
   },
   {
     "id": "callback_elite_recognized_weight",
     "title": "Being Recognized",
-    "description": "You got recognized.\nAfter that, your name started to travel.\nToday someone said:\n\"These days I keep hearing your name around.\"",
+    "description": "He got recognized.\nAfter that, his name started to travel.\nToday someone said:\n\"These days I keep hearing your name around.\"",
     "choices": [
       {
         "text": "\"Hope it's good things.\"",
-        "result_text": "'It is. That's why I'm saying it.'\nA name that travels — was both an opportunity and a responsibility.\nYou have to do well even where no one's watching."
+        "result_text": "'It is. That's why I'm saying it.'\nA name that travels — was both an opportunity and a responsibility.\nHe has to do well even where no one's watching."
       },
       {
         "text": "\"Probably overrated.\"",

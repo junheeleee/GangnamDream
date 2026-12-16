@@ -2,15 +2,15 @@
   {
     "id": "callback_spec_elite_echo",
     "title": "After Choosing the Elite Track",
-    "description": "Three months since you stepped into the elite track.\nIt was a narrow door, but you got through.\nToday there was a gathering of people on the same track.",
+    "description": "Three months since he stepped into the elite track.\nIt was a narrow door, but he got through.\nToday there was a gathering of people on the same track.",
     "choices": [
       {
         "text": "Mix in actively",
-        "result_text": "You mingled.\nThe way they spoke and carried themselves was different."
+        "result_text": "He mingled.\nThe way they spoke and carried themselves was different."
       },
       {
         "text": "Observe",
-        "result_text": "You watched.\nHow they talked, what they valued."
+        "result_text": "He watched.\nHow they talked, what they valued."
       }
     ]
   },
@@ -21,11 +21,11 @@
     "choices": [
       {
         "text": "Seize the opportunity",
-        "result_text": "You took it.\nThe network track had started delivering."
+        "result_text": "He took it.\nThe network track had started delivering."
       },
       {
         "text": "Hold out for a better opportunity through a higher-level contact",
-        "result_text": "You waited."
+        "result_text": "He waited."
       }
     ]
   },
@@ -36,18 +36,18 @@
     "choices": [
       {
         "text": "Accept the result as meaningful",
-        "result_text": "You took it as meaningful.\nThe revenue was small."
+        "result_text": "He took it as meaningful.\nThe revenue was small."
       },
       {
         "text": "Wonder again if this is the right direction",
-        "result_text": "You wondered again.\nCan meaning and survival happen at the same time?"
+        "result_text": "He wondered again.\nCan meaning and survival happen at the same time?"
       }
     ]
   },
   {
     "id": "callback_jaehyuk_trusted_fully_echo",
     "title": "After Fully Trusting Jaehyuk",
-    "description": "Two months since you put your full trust in Jaehyuk and shared everything.\nThe relationship had shifted since then.\nToday you saw how Jaehyuk responded to that trust.",
+    "description": "Two months since he put his full trust in Jaehyuk and shared everything.\nThe relationship had shifted since then.\nToday he saw how Jaehyuk responded to that trust.",
     "choices": [
       {
         "text": "Feel the trust was justified",
@@ -62,15 +62,15 @@
   {
     "id": "callback_jaehyuk_stood_up_echo",
     "title": "After Standing Up to Jaehyuk",
-    "description": "Two months since you confronted Jaehyuk directly.\nThe relationship had gone cold.\nToday Jaehyuk reached out first.",
+    "description": "Two months since he confronted Jaehyuk directly.\nThe relationship had gone cold.\nToday Jaehyuk reached out first.",
     "choices": [
       {
         "text": "Answer",
-        "result_text": "You picked up.\nJaehyuk said, \"I'm actually glad you said it to my face.\""
+        "result_text": "He picked up.\nJaehyuk said, \"I'm actually glad you said it to my face.\""
       },
       {
         "text": "Don't answer",
-        "result_text": "You didn't pick up.\nStanding up to him had also meant closing this chapter."
+        "result_text": "He didn't pick up.\nStanding up to he had also meant closing this chapter."
       }
     ]
   },
@@ -122,30 +122,30 @@
   {
     "id": "callback_cafe_stole_gambled_echo",
     "title": "After Stealing from the Café and Gambling It",
-    "description": "Two months since you stole from the café and gambled the money.\nIt hadn't gone well.\nToday something brought that incident back to mind.",
+    "description": "Two months since he stole from the café and gambled the money.\nIt hadn't gone well.\nToday something brought that incident back to mind.",
     "choices": [
       {
         "text": "Tell yourself you'll never do that again",
-        "result_text": "You told yourself never again.\nStealing and then gambling — what followed had taught you something."
+        "result_text": "He told himself never again.\nStealing and then gambling — what followed had taught him something."
       },
       {
         "text": "Write it off as the past",
-        "result_text": "You wrote it off.\nBut the past — is what made you who you are now."
+        "result_text": "He wrote it off.\nBut the past — is what made him who he is now."
       }
     ]
   },
   {
     "id": "callback_cafe_stole_invested_echo",
     "title": "After Stealing from the Café and Investing It",
-    "description": "Two months since you invested the money you took from the café.\nIt had turned a profit.\nToday the guilt surfaced again.",
+    "description": "Two months since he invested the money he took from the café.\nIt had turned a profit.\nToday the guilt surfaced again.",
     "choices": [
       {
         "text": "Find some way to give it back",
-        "result_text": "You looked for a way to return it.\nAnonymously if needed."
+        "result_text": "He looked for a way to return it.\nAnonymously if needed."
       },
       {
         "text": "Cover it over with the gains",
-        "result_text": "You buried it under the profits.\nBut covering something over doesn't make it disappear."
+        "result_text": "He buried it under the profits.\nBut covering something over doesn't make it disappear."
       }
     ]
   },
@@ -167,15 +167,15 @@
   {
     "id": "callback_cafe_stole_redeemed_echo",
     "title": "After Making Up for the Café Incident",
-    "description": "Two months since you made a mistake at the café and tried to make amends.\nYou hadn't known how things had settled.\nToday someone connected to the café reached out.",
+    "description": "Two months since he made a mistake at the café and tried to make amends.\nHe hadn't known how things had settled.\nToday someone connected to the café reached out.",
     "choices": [
       {
         "text": "Answer honestly",
-        "result_text": "You picked up.\nThe other person knew you'd tried to make amends."
+        "result_text": "He picked up.\nThe other person knew he'd tried to make amends."
       },
       {
         "text": "Answer despite the awkwardness",
-        "result_text": "You answered despite the discomfort.\nMaking amends doesn't erase the guilt."
+        "result_text": "He answered despite the discomfort.\nMaking amends doesn't erase the guilt."
       }
     ]
   },

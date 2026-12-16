@@ -2,7 +2,7 @@
   {
     "id": "callback_chaebol_elevator_response",
     "title": "The Heir Calls Back",
-    "description": "Three months since you handed over your card in that elevator.\nYou'd almost forgotten about it.\nToday an unknown number texted.\n'Hi. Do you remember the elevator that time? Could we meet briefly?'",
+    "description": "Three months since he handed over his card in that elevator.\nHe'd almost forgotten about it.\nToday an unknown number texted.\n'Hi. Do you remember the elevator that time? Could we meet briefly?'",
     "choices": [
       {
         "text": "Meet him",
@@ -10,7 +10,7 @@
       },
       {
         "text": "Cautious. Find out who he is first.",
-        "result_text": "You searched. It checked out. That was him.\nKnowing the background made it feel more delicate.\nYou never replied.\nWhether it was an opportunity or a risk — still unknown."
+        "result_text": "He searched. It checked out. That was him.\nKnowing the background made it feel more delicate.\nHe never replied.\nWhether it was an opportunity or a risk — still unknown."
       }
     ]
   },
@@ -36,11 +36,11 @@
   {
     "id": "callback_declined_sangchul_deal_echo",
     "title": "What Happened to That Property",
-    "description": "During the evening rush, Sangchul called as you crossed a subway transfer corridor.\n'Minjun. Remember the redevelopment villa you passed on? The association approval came through today.'\n\nPeople streamed past on both sides while you stopped beneath the arrival board.",
+    "description": "During the evening rush, Sangchul called as he crossed a subway transfer corridor.\n'Minjun. Remember the redevelopment villa you passed on? The association approval came through today.'\n\nPeople streamed past on both sides while he stopped beneath the arrival board.",
     "choices": [
       {
         "text": "\"Good for you. I'm still building up.\"",
-      "result_text": "Sangchul said, 'It's a shame, but being careful isn't wrong.'\n\nIf you had entered then, it would be worth 1.8 times as much now. An arriving train drowned out the call for a moment.\nWhile waiting for the next one, you wrote down what you had protected and what you had missed."
+      "result_text": "Sangchul said, 'It's a shame, but being careful isn't wrong.'\n\nIf he had entered then, it would be worth 1.8 times as much now. An arriving train drowned out the call for a moment.\nWhile waiting for the next one, he wrote down what he had protected and what he had missed."
       },
       {
         "text": "\"Next one, let's do it together.\"",
@@ -51,22 +51,22 @@
   {
     "id": "callback_jeonse_ignored_result",
     "title": "Building Goes to Auction",
-    "description": "You'd let the talk of the landlord's debt slide back then.\nToday there was an auction notice posted on the door.\nThe building was going to foreclosure.\nYour deposit is tied up.",
+    "description": "He'd let the talk of the landlord's debt slide back then.\nToday there was an auction notice posted on the door.\nThe building was going to foreclosure.\nHis deposit is tied up.",
     "choices": [
       {
         "text": "File a claim on the lease deposit insurance",
-        "result_text": "You filed with HUG.\nThree months later the full deposit came through.\nYou let out a long breath.\nGood thing you'd signed up for the insurance.\nYou shouldn't have ignored it back then — but luck was on your side."
+        "result_text": "He filed with HUG.\nThree months later the full deposit came through.\nHe let out a long breath.\nGood thing he'd signed up for the insurance.\nHe shouldn't have ignored it back then — but luck was on his side."
       },
       {
         "text": "Register your lease rights and fight it legally",
-        "result_text": "You hired a lawyer. Two million won out.\nSome would come back through the auction distribution, but not the full amount.\nIf you'd pulled the registry one more time back then, that would've been enough.\nKnowing and acting like you know are different things."
+        "result_text": "He hired a lawyer. Two million won out.\nSome would come back through the auction distribution, but not the full amount.\nIf he'd pulled the registry one more time back then, that would've been enough.\nKnowing and acting like he knows are different things."
       }
     ]
   },
   {
     "id": "callback_checked_registry_vindicated",
     "title": "That Villa in the News",
-    "description": "Five months since you re-checked the registry after the lease fraud news.\nToday a portal article came up.\n[28 Tenants in Nearby Villa Lose Deposit]\nThe building in the photo looked familiar. Two blocks away.",
+    "description": "Five months since he re-checked the registry after the lease fraud news.\nToday a portal article came up.\n[28 Tenants in Nearby Villa Lose Deposit]\nThe building in the photo looked familiar. Two blocks away.",
     "choices": [
       {
         "text": "Check my own registry again",
@@ -74,29 +74,29 @@
       },
       {
         "text": "Share the article",
-        "result_text": "You shared it to a KakaoTalk group.\nSomeone you knew lived near there.\n\"Thanks. I just checked mine because of this.\" They replied.\nA small thing — but it reached someone."
+        "result_text": "He shared it to a KakaoTalk group.\nSomeone he knew lived near there.\n\"Thanks. I just checked mine because of this.\" They replied.\nA small thing — but it reached someone."
       }
     ]
   },
   {
     "id": "callback_wallet_took_cash_guilt",
     "title": "A Post on the Community Board",
-    "description": "Two months since you took the cash and dropped the wallet in a mailbox.\nToday a post appeared in the neighborhood community.\n[Lost Item] Lost a wallet near the bus stop.\nThere's a memorial photo of my father inside. The cash doesn't matter. Please.",
+    "description": "Two months since he took the cash and dropped the wallet in a mailbox.\nToday a post appeared in the neighborhood community.\n[Lost Item] Lost a wallet near the bus stop.\nThere's a memorial photo of my father inside. The cash doesn't matter. Please.",
     "choices": [
       {
         "text": "Leave 300,000 won anonymously in a mailbox",
-        "result_text": "You paid it back the only way you could.\n300,000 won and a note.\n'I found your wallet that day. Late, but I'm returning this.'\nAfter sending it, you stood there for a while."
+        "result_text": "He paid it back the only way he could.\n300,000 won and a note.\n'I found your wallet that day. Late, but I'm returning this.'\nAfter sending it, he stood there for a while."
       },
       {
         "text": "Pretend you didn't see it",
-        "result_text": "You closed the screen.\nThe words — 'my father's memorial photo' — stayed in front of your eyes for a long time.\nEven now, that post comes back sometimes."
+        "result_text": "He closed the screen.\nThe words — 'my father's memorial photo' — stayed in front of his eyes for a long time.\nEven now, that post comes back sometimes."
       }
     ]
   },
   {
     "id": "callback_wallet_ignored_echo",
     "title": "That Bus Stop",
-    "description": "Today you passed that bus stop again. The one where you walked past the wallet.\nNothing special about it. But it kept coming back.\nWhen you'd picked it up and looked at the ID — for a moment you'd imagined who that person was.",
+    "description": "Today he passed that bus stop again. The one where he walked past the wallet.\nNothing special about it. But it kept coming back.\nWhen he'd picked it up and looked at the ID — for a moment he'd imagined who that person was.",
     "choices": [
       {
         "text": "Decide: next time, don't just walk past",
@@ -104,18 +104,18 @@
       },
       {
         "text": "That wasn't wrong of me",
-        "result_text": "You didn't have the margin back then.\nCan't say you have the margin now either.\nBut it keeps coming back, and there's nothing you can do about that."
+        "result_text": "He didn't have the margin back then.\nCan't say he has the margin now either.\nBut it keeps coming back, and there's nothing he can do about that."
       }
     ]
   },
   {
     "id": "callback_fomo_invested_result",
     "title": "Correction",
-    "description": "A month ago you'd put in 3 million won because everyone was piling in.\nToday you opened the account.\nCurrent valuation: 221,000 won.\nReturn: -26.3%",
+    "description": "A month ago he'd put in 3 million won because everyone was piling in.\nToday he opened the account.\nCurrent valuation: 221,000 won.\nReturn: -26.3%",
     "choices": [
       {
         "text": "Cut losses. Close it out.",
-        "result_text": "You sold. 790,000 won loss.\nYou left the group chat.\n'Everyone else is doing it' is the most expensive tuition."
+        "result_text": "He sold. 790,000 won loss.\nHe left the group chat.\n'Everyone else is doing it' is the most expensive tuition."
       },
       {
         "text": "Average down",
@@ -171,37 +171,37 @@
   {
     "id": "callback_came_clean_bond",
     "title": "A Reply from a Friend",
-    "description": "Six months ago you told an old classmate: 'Honestly, things aren't going well.'\nToday a KakaoTalk.\n'Hey, I failed another job hunt. I wanted to tell you first.'",
+    "description": "Six months ago he told an old classmate: 'Honestly, things aren't going well.'\nToday a KakaoTalk.\n'Hey, I failed another job hunt. I wanted to tell you first.'",
     "choices": [
       {
         "text": "\"Thanks for telling me. Let's get something to eat.\"",
-        "result_text": "You met up.\nNeither of you was doing well, but the meal was somehow good.\nHonest people find each other."
+        "result_text": "They met up.\nNeither of them was doing well, but the meal was somehow good.\nHonest people find each other."
       },
       {
         "text": "\"It'll work out.\" That's all.",
-        "result_text": "You sent the comfort.\nFriend said 'Thanks.'\nYou wished you had more to give."
+        "result_text": "He sent the comfort.\nFriend said 'Thanks.'\nHe wished he had more to give."
       }
     ]
   },
   {
     "id": "callback_borrowed_parents_repay_moment",
     "title": "Time to Pay Back",
-    "description": "Ten months since you borrowed the MLM card debt from your father.\nThe fact that he didn't ask anything at the time — it'd stayed with you.\nYou looked at the balance. You can repay 3 million won.",
+    "description": "Ten months since he borrowed the MLM card debt from his father.\nThe fact that he didn't ask anything at the time — it'd stayed with him.\nHe looked at the balance. He can repay 3 million won.",
     "choices": [
       {
         "text": "Transfer it and call",
-        "result_text": "You transferred and called.\nDad said 'Hello?'\n'Dad, I sent back what I borrowed that time.'\nA short silence. 'It's fine.' That's what he said.\nThat 'it's fine' stayed with you for a long time."
+        "result_text": "He transferred and called.\nDad said 'Hello?'\n'Dad, I sent back what I borrowed that time.'\nA short silence. 'It's fine.' That's what he said.\nThat 'it's fine' stayed with him for a long time."
       },
       {
         "text": "Save a bit more and repay it all at once",
-        "result_text": "You decided to save more and repay in one go.\nThat's the practical approach.\nBut maybe a phone call would've been enough already."
+        "result_text": "He decided to save more and repay in one go.\nThat's the practical approach.\nBut maybe a phone call would've been enough already."
       }
     ]
   },
   {
     "id": "callback_escaped_dirty_trace",
     "title": "A Police Call",
-  "description": "Several months since you touched that burner account and got out.\nToday an unknown number called.\n'Hello, this is the Cyber Investigation Unit.\nWe have a few things to ask you.'",
+  "description": "Several months since he touched that burner account and got out.\nToday an unknown number called.\n'Hello, this is the Cyber Investigation Unit.\nWe have a few things to ask you.'",
     "choices": [
       {
         "text": "Tell them everything honestly",
@@ -216,30 +216,30 @@
   {
     "id": "callback_heard_father_young_echo",
     "title": "Dad at Twenty-Three",
-    "description": "Six months ago you heard the story of your father coming up to Seoul for the first time at twenty-three.\nToday mid-call, you just asked.\n'Dad, what was it like when you first came to Seoul back then?'",
+    "description": "Six months ago he heard the story of his father coming up to Seoul for the first time at twenty-three.\nToday mid-call, he just asked.\n'Dad, what was it like when you first came to Seoul back then?'",
     "choices": [
       {
         "text": "Listen to the whole thing",
-        "result_text": "Your father talked for a long time.\nScared when he stepped off at Seoul Station. Nearly starved for a month with no money.\nIt didn't look that different from where {name} is now.\nAfter hanging up, you stayed still for a while.\nLike you were walking the same road."
+        "result_text": "His father talked for a long time.\nScared when he stepped off at Seoul Station. Nearly starved for a month with no money.\nIt didn't look that different from where {name} is now.\nAfter hanging up, he stayed still for a while.\nLike he was walking the same road."
       },
       {
         "text": "\"You really went through a lot, Dad.\"",
-        "result_text": "Dad said 'All in the past.'\nBut that old story stayed with you for a long time.\nDad walked this road too."
+        "result_text": "Dad said 'All in the past.'\nBut that old story stayed with him for a long time.\nDad walked this road too."
       }
     ]
   },
   {
     "id": "callback_asked_father_health_update",
     "title": "Dad's Blood Pressure",
-    "description": "Your father who mentioned he was on blood pressure medication.\nSix months passed.\nToday a call from your aunt.\n'Minjun. Your dad had a full check-up. Everything's fine, they said. I was worried — thank goodness.'",
+    "description": "His father who mentioned he was on blood pressure medication.\nSix months passed.\nToday a call from his aunt.\n'Minjun. Your dad had a full check-up. Everything's fine, they said. I was worried — thank goodness.'",
     "choices": [
       {
         "text": "Call Dad directly",
-        "result_text": "Dad said 'It's nothing really.'\n'Still, I'm glad you're okay.'\nAfter hanging up, you felt a weight lift.\nGood that you'd asked back then."
+        "result_text": "Dad said 'It's nothing really.'\n'Still, I'm glad you're okay.'\nAfter hanging up, he felt a weight lift.\nGood that he'd asked back then."
       },
       {
         "text": "Thank your aunt",
-        "result_text": "'Auntie, thank you for telling me.'\nShe said 'Call your dad too.'\nYou said you would."
+        "result_text": "'Auntie, thank you for telling me.'\nShe said 'Call your dad too.'\nHe said he would."
       }
     ]
   },
@@ -250,11 +250,11 @@
     "choices": [
       {
         "text": "Take it. Raise the rate this time.",
-        "result_text": "Agreed on 500,000 won. Up from 300,000 won last time.\nYou wrote a contract this time too.\nSo this is how word of mouth spreads.\nFinishing the first job well got you here."
+        "result_text": "Agreed on 500,000 won. Up from 300,000 won last time.\nHe wrote a contract this time too.\nSo this is how word of mouth spreads.\nFinishing the first job well got him here."
       },
       {
         "text": "Decline. Want to focus elsewhere right now.",
-        "result_text": "You politely declined.\nSaid to please reach out another time.\nHaving options — that was something that came from finishing the first job."
+        "result_text": "He politely declined.\nSaid to please reach out another time.\nHaving options — that was something that came from finishing the first job."
       },
       {
         "text": "Keep the old rate. Deliver the work in four parts.",
@@ -265,7 +265,7 @@
   {
     "id": "callback_chaebol_met_dinner",
     "title": "A Man From Another Floor",
-    "description": "Months later, he reached out again.\n\n'If you have time, let's have dinner. Nothing formal.'\n\nA quiet restaurant in Hannam-dong — the kind you enter by giving a reservation name.\nHe really was easygoing. Almost no talk of business.\n\nBut {name} kept circling one thought.\nFor this man, Gangnam isn't a goal. It's the default.\nA man born already arrived, and a man who has to prove his arrival.\n\nSame table, same food — different floors.",
+    "description": "Months later, he reached out again.\n\n'If you have time, let's have dinner. Nothing formal.'\n\nA quiet restaurant in Hannam-dong — the kind him enter by giving a reservation name.\nHe really was easygoing. Almost no talk of business.\n\nBut {name} kept circling one thought.\nFor this man, Gangnam isn't a goal. It's the default.\nA man born already arrived, and a man who has to prove his arrival.\n\nSame table, same food — different floors.",
     "choices": [
       {
         "text": "I have to reach this floor. Whatever it takes.",

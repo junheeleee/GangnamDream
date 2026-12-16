@@ -100,7 +100,7 @@
       },
       {
         "text": "I learned to turn comparison into fuel",
-        "result_text": "The same comparison can sink you or lift you.\n\n{name} learned to turn envy into analysis."
+        "result_text": "The same comparison can sink him or lift him.\n\n{name} learned to turn envy into analysis."
       }
     ]
   },
@@ -141,7 +141,7 @@
     "choices": [
       {
         "text": "Even now — I'm not swayed by others' speed",
-        "result_text": "A friend buying a car doesn't mean you've fallen behind.\n\nThere are only different games, different timetables.\n{name} knows that composure ultimately took them farther."
+        "result_text": "A friend buying a car doesn't mean he's fallen behind.\n\nThere are only different games, different timetables.\n{name} knows that composure ultimately took them farther."
       },
       {
         "text": "My turn comes too — quietly prepare",
@@ -171,11 +171,11 @@
     "choices": [
       {
         "text": "That rest — gave me the strength to run again",
-        "result_text": "The money spent on rest might feel wasteful. But that one night prevented burnout.\n\nRest was an investment, not a cost.\n{name} knows that letting yourself rest is a skill too."
+        "result_text": "The money spent on rest might feel wasteful. But that one night prevented burnout.\n\nRest was an investment, not a cost.\n{name} knows that letting himself rest is a skill too."
       },
       {
         "text": "Now I know how to rest more cheaply too",
-        "result_text": "You can rest without a hotel.\n\n{name} learned to recover spending less."
+        "result_text": "He can rest without a hotel.\n\n{name} learned to recover spending less."
       }
     ]
   },
@@ -190,7 +190,7 @@
       },
       {
         "text": "No need to explain — show it with results",
-        "result_text": "The more you explain, the more it sounds like an excuse.\n\n{name} decided to prove it with results instead of words."
+        "result_text": "The more him explain, the more it sounds like an excuse.\n\n{name} decided to prove it with results instead of words."
       }
     ]
   },

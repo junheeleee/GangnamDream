@@ -47,15 +47,15 @@
   {
     "id": "callback_jiyeon_honest_world_echo",
     "title": "When You Spoke Honestly About the World",
-    "description": "Two months since you told Jiyeon what you honestly thought about how the world works.\nToday she reached out first.\n'Oppa — what you said then. I keep thinking about it.'",
+    "description": "Two months since he told Jiyeon what he honestly thought about how the world works.\nToday she reached out first.\n'Oppa — what you said then. I keep thinking about it.'",
     "choices": [
       {
         "text": "\"Which part?\"",
-        "result_text": "Jiyeon pointed to a single line.\nIt had come out while you were just being honest — not rehearsed."
+        "result_text": "Jiyeon pointed to a single line.\nIt had come out while he was just being honest — not rehearsed."
       },
       {
         "text": "\"Did you? That's good.\"",
-        "result_text": "'Thanks for remembering,' you said.\nJiyeon smiled."
+        "result_text": "'Thanks for remembering,' he said.\nJiyeon smiled."
       }
     ]
   },
@@ -92,7 +92,7 @@
   {
     "id": "callback_daeun_uncertain_echo",
     "title": "The Uncertainty",
-    "description": "That time when you couldn't be sure how you felt about Daeun.\nThe uncertainty still hasn't resolved.\nToday Daeun walked past with a smile.",
+    "description": "That time when he couldn't be sure how he felt about Daeun.\nThe uncertainty still hasn't resolved.\nToday Daeun walked past with a smile.",
     "choices": [
       {
         "text": "Leave it uncertain",
@@ -100,7 +100,7 @@
       },
       {
         "text": "Try moving a little closer",
-        "result_text": "You said hello.\nDaeun responded warmly."
+        "result_text": "He said hello.\nDaeun responded warmly."
       }
     ]
   },
@@ -152,15 +152,15 @@
   {
     "id": "callback_heeded_sangchul_warning_result",
     "title": "Taking Sangchul's Warning",
-    "description": "Two months since you listened to Sangchul's warning and stayed out.\nToday the outcome showed.\nThe people who went in took a loss.",
+    "description": "Two months since he listened to Sangchul's warning and stayed out.\nToday the outcome showed.\nThe people who went in took a loss.",
     "choices": [
       {
         "text": "Call Sangchul and say thanks",
-        "result_text": "'Your warning kept me out. Thanks,' you said.\nSangchul said 'Of course. That's what you do.'"
+        "result_text": "'Your warning kept me out. Thanks,' he said.\nSangchul said 'Of course. That's what you do.'"
       },
       {
         "text": "Just feel the quiet relief",
-        "result_text": "You felt the relief quietly.\nListening to the warning had been right."
+        "result_text": "He felt the relief quietly.\nListening to the warning had been right."
       }
     ]
   },
@@ -182,11 +182,11 @@
   {
     "id": "callback_took_sangchul_tip_result",
     "title": "Sangchul's Tip Result",
-    "description": "Two months since you acted on Sangchul's tip.\nToday the outcome is in.",
+    "description": "Two months since he acted on Sangchul's tip.\nToday the outcome is in.",
     "choices": [
       {
         "text": "It was right — he has a good eye",
-        "result_text": "It worked out.\nYou texted Sangchul briefly. Just: 'Done.'\nHe replied: 'Obviously.'"
+        "result_text": "It worked out.\nHe texted Sangchul briefly. Just: 'Done.'\nHe replied: 'Obviously.'"
       },
       {
         "text": "Wrong — even tips are uncertain",

@@ -77,45 +77,45 @@
   {
     "id": "callback_jiyeon_gangnam_called_echo",
     "title": "After Jiyeon Called from Gangnam",
-    "description": "Two months since Jiyeon reached out to you from Gangnam first.\nThat message had stayed with you.\nToday another message came from her.",
+    "description": "Two months since Jiyeon reached out to him from Gangnam first.\nThat message had stayed with him.\nToday another message came from her.",
     "choices": [
       {
         "text": "Answer",
-        "result_text": "You picked up.\nJiyeon asked, \"Was it okay that I called back then?\"\n\"It was fine,\" you said."
+        "result_text": "He picked up.\nJiyeon asked, \"Was it okay that I called back then?\"\n\"It was fine,\" he said."
       },
       {
         "text": "Try contacting her first this time",
-        "result_text": "You reached out first.\nShe picked up right away."
+        "result_text": "He reached out first.\nShe picked up right away."
       }
     ]
   },
   {
     "id": "callback_daeun_together_echo",
     "title": "After Deciding to Be with Daeun",
-    "description": "Two months since you decided to be together with Daeun.\nIt had been a cautious start.\nToday Daeun brought up something that was worrying her for the first time.",
+    "description": "Two months since he decided to be together with Daeun.\nIt had been a cautious start.\nToday Daeun brought up something that was worrying her for the first time.",
     "choices": [
       {
         "text": "Think it through with her",
-        "result_text": "You thought it through with her.\nDaeun said, \"It's nice doing this kind of thing together.\""
+        "result_text": "He thought it through with her.\nDaeun said, \"It's nice doing this kind of thing together.\""
       },
       {
         "text": "Just listen",
-        "result_text": "You listened.\nDaeun said, \"Thanks. I feel better having said it.\""
+        "result_text": "He listened.\nDaeun said, \"Thanks. I feel better having said it.\""
       }
     ]
   },
   {
     "id": "callback_daeun_ended_echo",
     "title": "After Things Ended with Daeun",
-    "description": "Two months since things ended with Daeun.\nIt had been a choice you both made.\nToday you heard that Daeun seemed happy.",
+    "description": "Two months since things ended with Daeun.\nIt had been a choice him both made.\nToday he heard that Daeun seemed happy.",
     "choices": [
       {
         "text": "Be genuinely glad for her",
-        "result_text": "You were glad for her.\nGenuinely."
+        "result_text": "He was glad for her.\nGenuinely."
       },
       {
         "text": "Still feel complicated about it",
-        "result_text": "You still felt complicated.\nBut knowing she was happy—that didn't feel bad."
+        "result_text": "He still felt complicated.\nBut knowing she was happy—that didn't feel bad."
       }
     ]
   },
@@ -137,7 +137,7 @@
   {
     "id": "callback_spec_quant_echo",
     "title": "After Choosing the Quant Specialization",
-    "description": "Three months into the quantitative investment track.\nYou'd wrestled with the data.\nToday your own algorithm worked in a real trade for the first time.",
+    "description": "Three months into the quantitative investment track.\nHe'd wrestled with the data.\nToday his own algorithm worked in a real trade for the first time.",
     "choices": [
       {
         "text": "Check the results",
@@ -145,37 +145,37 @@
       },
       {
         "text": "Refine it further",
-        "result_text": "You refined it more.\nOne success doesn't mean the algorithm is finished."
+        "result_text": "He refined it more.\nOne success doesn't mean the algorithm is finished."
       }
     ]
   },
   {
     "id": "callback_spec_speculator_echo",
     "title": "After Choosing the Speculator Track",
-    "description": "Three months into the speculation track.\nBig gains, big losses.\nToday you tallied up your results so far.",
+    "description": "Three months into the speculation track.\nBig gains, big losses.\nToday he tallied up his results so far.",
     "choices": [
       {
         "text": "Came out profitable",
-        "result_text": "You were in the green.\nBut the stress had piled up alongside the gains."
+        "result_text": "He was in the green.\nBut the stress had piled up alongside the gains."
       },
       {
         "text": "Came out at a loss",
-        "result_text": "You were in the red.\nChoosing this track meant accepting losses like this."
+        "result_text": "He was in the red.\nChoosing this track meant accepting losses like this."
       }
     ]
   },
   {
     "id": "callback_spec_tech_founder_echo",
     "title": "After Choosing the Tech Founder Track",
-    "description": "Three months into the tech startup track.\nYou'd built something.\nToday someone outside showed up saying they were using it.",
+    "description": "Three months into the tech startup track.\nHe'd built something.\nToday someone outside showed up saying they were using it.",
     "choices": [
       {
         "text": "Meet them in person",
-        "result_text": "You met them.\nIt was the first time you'd seen someone using it rather than building it."
+        "result_text": "He met them.\nIt was the first time he'd seen someone using it rather than building it."
       },
       {
         "text": "Ask how they found it",
-        "result_text": "You asked how they'd heard about it.\n\"Just stumbled across it,\" they said."
+        "result_text": "He asked how they'd heard about it.\n\"Just stumbled across it,\" they said."
       }
     ]
   },

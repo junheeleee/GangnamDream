@@ -21,11 +21,11 @@
     "choices": [
       {
         "text": "Not stopping at 1 billion won was right",
-        "result_text": "Had they been content at 1 billion won, they'd have stopped there.\n\nWith the goal set at 3 billion won, 1 billion won was a checkpoint, not a celebration.\n{name} knows the height of your gaze ultimately creates the distance."
+        "result_text": "Had they been content at 1 billion won, they'd have stopped there.\n\nWith the goal set at 3 billion won, 1 billion won was a checkpoint, not a celebration.\n{name} knows the height of his gaze ultimately creates the distance."
       },
       {
         "text": "Still, sometimes stop and breathe",
-        "result_text": "Just running eventually exhausts you.\n\nNot resting at 1 billion won was right, but it can't always be so."
+        "result_text": "Just running eventually exhausts him.\n\nNot resting at 1 billion won was right, but it can't always be so."
       }
     ]
   },
@@ -66,7 +66,7 @@
     "choices": [
       {
         "text": "Tonight too — let myself rest a moment",
-        "result_text": "Running without rest isn't a virtue.\n\nThose can-of-beer nights carried {name} to the end.\nKnowing how to let yourself rest was a condition for going long too."
+        "result_text": "Running without rest isn't a virtue.\n\nThose can-of-beer nights carried {name} to the end.\nKnowing how to let himself rest was a condition for going long too."
       },
       {
         "text": "Rest a moment — then back to the desk",
@@ -96,7 +96,7 @@
     "choices": [
       {
         "text": "If at all — do it right. Aim higher",
-        "result_text": "Lower the goal and you go only that far.\n\nHaving looked higher, {name} gained the drive to go farther.\nAmbition differs from recklessness — backed by calculation, it's vision."
+        "result_text": "Lower the goal and he goes only that far.\n\nHaving looked higher, {name} gained the drive to go farther.\nAmbition differs from recklessness — backed by calculation, it's vision."
       },
       {
         "text": "Check the greed — is it too much?",
@@ -141,7 +141,7 @@
     "choices": [
       {
         "text": "Admitting the fear — actually became strength",
-        "result_text": "Deny fear and it grows. Admit it and you can handle it.\n\nBecause they admitted it honestly then, {name} wasn't devoured by it."
+        "result_text": "Deny fear and it grows. Admit it and he can handle it.\n\nBecause they admitted it honestly then, {name} wasn't devoured by it."
       },
       {
         "text": "Afraid — but I trust the self that came this far",
@@ -160,7 +160,7 @@
       },
       {
         "text": "Beyond numbers — don't forget why I go",
-        "result_text": "Watch only the numbers and you lose the way.\n\nEven while calculating, {name} held onto why they walk this road."
+        "result_text": "Watch only the numbers and he loses the way.\n\nEven while calculating, {name} held onto why they walk this road."
       }
     ]
   },

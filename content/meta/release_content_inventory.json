@@ -263,7 +263,7 @@
     "ko_endings": 35,
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
-    "ending_content_sha256": "8877583010151140b14cf6e3d437f748d0239cef9ca8d98312de164438698cf3",
+    "ending_content_sha256": "2c9e03b2eca1703ce1fc665a6a7a43a186cceae8159424b0d5f4c6cb6d6cb8a2",
     "active_art_assets": 467,
     "source_raster_assets": 594,
     "packaged_raster_assets": 586,
@@ -590,7 +590,7 @@
         "expected_event_count": 142,
         "expected_file_count": 42,
         "expected_ids_sha256": "dd10f46ada66c74e2427d95afdfb6ab0427635e43699e7e70b1edc02ffb49eaa",
-        "expected_content_sha256": "3ad44f063ec708c715999678342186e5164547f7cfc80fdc25de1a5407c281ce"
+        "expected_content_sha256": "d2115b9d3eb176734a8537fe9a15d680314daa1a641557298f6a8321f2dd8a76"
       },
       "facts": [
         {
@@ -663,7 +663,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week"],
-        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "ca281c742e2dfd3e5bf6122876687cd48d8529f367fc8224a44eaebb74c97902"
+        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "1304e57bdd91fc98e78f786887ebc2c4cb02c76ea97223d581392d7d54b279a9"
       },
       "facts": [
         {
@@ -722,7 +722,7 @@
         "tokens_ko": ["폭행", "폭력", "구타", "뺨", "주먹", "피투성이", "선혈", "살해", "칼로 찔", "목을 졸", "무릎에 피", "앞바퀴를 쳤", "충돌"],
         "tokens_en": ["assault", "violence", "beaten", "slapped", "punched", "bloodied", "murder", "stabbed", "strangled", "knee was bleeding", "clipped the front wheel"],
         "reviewed_search_noise_ids": ["amb_coin_00", "arc_daeun_first_night", "arc_sangchul_confrontation", "cafe_bluff_caught", "callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
-        "expected_event_count": 15, "expected_file_count": 13, "expected_ids_sha256": "ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86", "expected_content_sha256": "80ec9718424ec51081e68ad5f448c961500a254daa216f1943667aebceb99ca0"
+        "expected_event_count": 15, "expected_file_count": 13, "expected_ids_sha256": "ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86", "expected_content_sha256": "ac8c8d76b1c2baeaa4ab22152088ede70ae6906ead837930d01c6dd6a30b6df5"
       },
       "facts": [
         {
@@ -749,7 +749,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 130, "expected_file_count": 46, "expected_ids_sha256": "986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c", "expected_content_sha256": "013a04d9707a64d252f241c788b5f890780012f77ce610858828358bcad77661"
+        "expected_event_count": 130, "expected_file_count": 46, "expected_ids_sha256": "986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c", "expected_content_sha256": "ea9aa1ad1bd33f0e64b25267ad86db1497bf9d44e7563837af3c0c9d69814bf9"
       },
       "facts": [
         {
@@ -819,7 +819,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["arc_y4_family_partner_collision_jiyeon", "callback_tried_to_go_father_echo"],
-        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "a54a62a301548196a5104d081030f8fa5c0992563b31110aa292b90709dcf33a"
+        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "661fffb57491fdeebb8c0857add18c0ec5ace572e6ae8e58d8badb72fc7aacb6"
       },
       "facts": [
         {
@@ -877,7 +877,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "0c83f427011424eb619d97b9774011e5ef7dc93576e7d9de9da69b4444ab70af"
+        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "b65aa4d71ce66c22ddadb7f5d7a832c90bcddb1e8ffbcf0bdee1f639789e9378"
       },
       "facts": [
         {

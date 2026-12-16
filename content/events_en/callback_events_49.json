@@ -10,7 +10,7 @@
       },
       {
         "text": "Add good habits that fit my pace",
-        "result_text": "Keep your pace, but adopt what's good.\n\n{name} rejected the trend yet picked out what was usable."
+        "result_text": "Keep his pace, but adopt what's good.\n\n{name} rejected the trend yet picked out what was usable."
       }
     ]
   },
@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "Like then — knowing when to stop is a skill",
-        "result_text": "Restless diligence eventually burns you out.\n\nHaving learned real rest, {name} could go all the way.\nStopping was part of advancing too."
+        "result_text": "Restless diligence eventually burns him out.\n\nHaving learned real rest, {name} could go all the way.\nStopping was part of advancing too."
       },
       {
         "text": "Rest — but without guilt",
@@ -51,7 +51,7 @@
     "choices": [
       {
         "text": "Now I know — you can't grind infinitely",
-        "result_text": "However high you push efficiency, a human isn't a machine.\n\n{name} admitted the limit and chose to pace themselves.\nUnsustainable effort was a bigger loss than stopping."
+        "result_text": "However high him push efficiency, a human isn't a machine.\n\n{name} admitted the limit and chose to pace themselves.\nUnsustainable effort was a bigger loss than stopping."
       },
       {
         "text": "Keep optimizing — but build in recovery time",
@@ -81,7 +81,7 @@
     "choices": [
       {
         "text": "I save my own way — no policing needed",
-        "result_text": "You can save without others' policing.\n\n{name} manages spending by personal principle, not outside pressure.\nReal restraint was done even when unwatched."
+        "result_text": "He can save without others' policing.\n\n{name} manages spending by personal principle, not outside pressure.\nReal restraint was done even when unwatched."
       },
       {
         "text": "Maybe such nudges help sometimes — check in",
@@ -96,7 +96,7 @@
     "choices": [
       {
         "text": "I learned then — don't trust others' picks",
-        "result_text": "No one teaches you how to make money for free.\n\nThat tip-room experience gave {name} an expensive lesson."
+        "result_text": "No one teaches him how to make money for free.\n\nThat tip-room experience gave {name} an expensive lesson."
       },
       {
         "text": "Reference info — but the final call is mine",
@@ -115,7 +115,7 @@
       },
       {
         "text": "Verify what's verifiable — and seize good chances",
-        "result_text": "Doubt everything and you miss opportunities too.\n\n{name} found the balance between doubt and decision."
+        "result_text": "Doubt everything and he misses opportunities too.\n\n{name} found the balance between doubt and decision."
       }
     ]
   },
@@ -156,11 +156,11 @@
     "choices": [
       {
         "text": "Calling it off then was right — the body is an asset",
-        "result_text": "Get hurt and you can't earn for days. A bigger loss than a few risked thousand won.\n\n{name} did that math early.\nRecklessness and diligence differ — they learned that then."
+        "result_text": "Get hurt and he can't earn for days. A bigger loss than a few risked thousand won.\n\n{name} did that math early.\nRecklessness and diligence differ — they learned that then."
       },
       {
         "text": "Cautious — but balance so as not to miss chances",
-        "result_text": "Play it too safe and you miss earning chances too.\n\n{name} honed a sense for weighing risk against reward."
+        "result_text": "Play it too safe and he misses earning chances too.\n\n{name} honed a sense for weighing risk against reward."
       }
     ]
   },

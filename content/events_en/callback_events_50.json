@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Setting a line — was the only way out",
-        "result_text": "The one thing that kept reason at the table was the line set in advance.\n\nThat line kept {name} out of the abyss.\nOnly what you can afford to lose — that was the survivor's rule."
+        "result_text": "The one thing that kept reason at the table was the line set in advance.\n\nThat line kept {name} out of the abyss.\nOnly what he can afford to lose — that was the survivor's rule."
       },
       {
         "text": "Now I know — better not to cross even that line",
@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "That was risky — now I set tight limits",
-        "result_text": "Plenty of chips led straight to plenty of losses.\n\n{name} learned the more chips in front of you, the harder to quit.\nNeeding an empty pocket to walk away was gambling's cruel truth."
+        "result_text": "Plenty of chips led straight to plenty of losses.\n\n{name} learned the more chips in front of him, the harder to quit.\nNeeding an empty pocket to walk away was gambling's cruel truth."
       },
       {
         "text": "Better yet — don't sit at that table at all",
@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "The time to quit — isn't after winning",
-        "result_text": "'you'll stop when you win' was a trap. Winning makes you want more.\n\n{name} learned to quit by a set time."
+        "result_text": "'you'll stop when you win' was a trap. Winning makes him want more.\n\n{name} learned to quit by a set time."
       },
       {
         "text": "That dazed time scared me — never again",
@@ -81,7 +81,7 @@
     "choices": [
       {
         "text": "From another's fall — I learned my brake",
-        "result_text": "You can learn from another's collapse without collapsing yourself.\n\nThat scene became the brake in {name}'s mind.\nA warning only matters if it comes before it's too late."
+        "result_text": "He can learn from another's collapse without collapsing himself.\n\nThat scene became the brake in {name}'s mind.\nA warning only matters if it comes before it's too late."
       },
       {
         "text": "Leaving that seat — was the real skill",
@@ -111,7 +111,7 @@
     "choices": [
       {
         "text": "Pulling someone out — saved me too",
-        "result_text": "Trying to pull another out, {name} stepped out of that line themselves.\n\nGambling is a swamp you fall into and can't leave alone, but a hand makes it different.\nThe hand offered that day saved them both."
+        "result_text": "Trying to pull another out, {name} stepped out of that line themselves.\n\nGambling is a swamp he falls into and can't leave alone, but a hand makes it different.\nThe hand offered that day saved them both."
       },
       {
         "text": "I wonder how that hyung is — I hope he's okay",
@@ -156,7 +156,7 @@
     "choices": [
       {
         "text": "Staying open to meeting — is part of life too",
-        "result_text": "Close yourself to people while absorbed in a goal, and even arriving leaves an empty side.\n\n{name} decided not to lose an open heart toward meeting.\nConnection comes from outside the planner."
+        "result_text": "Close himself to people while absorbed in a goal, and even arriving leaves an empty side.\n\n{name} decided not to lose an open heart toward meeting.\nConnection comes from outside the planner."
       },
       {
         "text": "For now — the goal comes before people",
@@ -190,7 +190,7 @@
       },
       {
         "text": "The past is the past — look forward",
-        "result_text": "Spend too long looking back and you lose the strength to go forward.\n\n{name} made that meeting the last, and set their gaze ahead."
+        "result_text": "Spend too long looking back and he loses the strength to go forward.\n\n{name} made that meeting the last, and set their gaze ahead."
       }
     ]
   },

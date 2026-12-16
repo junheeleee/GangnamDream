@@ -17,15 +17,15 @@
   {
     "id": "callback_daeun_guarded_echo",
     "title": "Until the Guard Came Down",
-    "description": "Two months since Daeun kept her distance.\nShe'd crossed your path a few times in between.\nToday she spoke to you first.",
+    "description": "Two months since Daeun kept her distance.\nShe'd crossed his path a few times in between.\nToday she spoke to him first.",
     "choices": [
       {
         "text": "Take it naturally",
-        "result_text": "You let the conversation flow.\nTime had lowered the guard."
+        "result_text": "He let the conversation flow.\nTime had lowered the guard."
       },
       {
         "text": "Ask why all of a sudden",
-        "result_text": "You said 'Why all of a sudden?'\nShe smiled and said 'Just because.'"
+        "result_text": "He said 'Why all of a sudden?'\nShe smiled and said 'Just because.'"
       }
     ]
   },
@@ -36,11 +36,11 @@
     "choices": [
       {
         "text": "Listen quietly",
-        "result_text": "You listened.\nShe said 'I only tell you this.'"
+        "result_text": "He listened.\nShe said 'I only tell you this.'"
       },
       {
         "text": "Think it through with her",
-        "result_text": "You thought it through with her.\nShe said 'I didn't think we could do this kind of thing together.'"
+        "result_text": "He thought it through with her.\nShe said 'I didn't think we could do this kind of thing together.'"
       }
     ]
   },
@@ -62,41 +62,41 @@
   {
     "id": "callback_wallet_job_taken_echo",
     "title": "The Job from a Returned Wallet",
-    "description": "Two months into the job that came from returning the wallet.\nIt had been an unfamiliar start.\nToday — you felt yourself settling in.",
+    "description": "Two months into the job that came from returning the wallet.\nIt had been an unfamiliar start.\nToday — he felt himself settling in.",
     "choices": [
       {
         "text": "You've found your footing",
-        "result_text": "You'd found it.\nA chance connection had led to work."
+        "result_text": "He'd found it.\nA chance connection had led to work."
       },
       {
         "text": "Still a little out of place",
-        "result_text": "Still a little out of place.\nBut you'd started."
+        "result_text": "Still a little out of place.\nBut he'd started."
       }
     ]
   },
   {
     "id": "callback_wallet_declined_reward_echo",
     "title": "After Turning Down the Reward",
-    "description": "Two months since you returned the wallet and turned down the offer.\nThat choice came back to you sometimes.\nToday the person reached out.",
+    "description": "Two months since he returned the wallet and turned down the offer.\nThat choice came back to him sometimes.\nToday the person reached out.",
     "choices": [
       {
         "text": "Answer warmly",
-        "result_text": "You picked up warmly.\nThey still remembered."
+        "result_text": "He picked up warmly.\nThey still remembered."
       },
       {
         "text": "Ask why they're calling",
-        "result_text": "You asked why they were calling.\n'Just wanted to see how you were doing,' they said."
+        "result_text": "He asked why they were calling.\n'Just wanted to see how you were doing,' they said."
       }
     ]
   },
   {
     "id": "callback_credit_backed_down_echo",
     "title": "After Backing Down",
-    "description": "Two months since you backed down from the credit dispute.\nIt had felt unfair, but you let it go.\nToday you heard how it turned out.",
+    "description": "Two months since he backed down from the credit dispute.\nIt had felt unfair, but he let it go.\nToday he heard how it turned out.",
     "choices": [
       {
         "text": "Check the outcome",
-        "result_text": "The other party admitted the problem first.\nBecause you hadn't fought, there was no conflict — and that made a settlement possible."
+        "result_text": "The other party admitted the problem first.\nBecause he hadn't fought, there was no conflict — and that made a settlement possible."
       },
       {
         "text": "Still feels unfair",
@@ -107,7 +107,7 @@
   {
     "id": "callback_credit_went_over_head_echo",
     "title": "After Going Over Their Head",
-    "description": "Two months since you went above your direct contact.\nThe aftermath had been awkward.\nToday things were resolved.",
+    "description": "Two months since he went above his direct contact.\nThe aftermath had been awkward.\nToday things were resolved.",
     "choices": [
       {
         "text": "It worked out",
@@ -122,22 +122,22 @@
   {
     "id": "callback_coin_let_go_echo",
     "title": "After Letting Go of the Coin",
-    "description": "Two months since you closed the crypto position.\nRegret had stayed with you.\nToday you looked at the chart again.",
+    "description": "Two months since he closed the crypto position.\nRegret had stayed with him.\nToday he looked at the chart again.",
     "choices": [
       {
         "text": "Good call to sell",
-        "result_text": "It had gone up further — then dropped by half.\nSelling when you did wasn't bad."
+        "result_text": "It had gone up further — then dropped by half.\nSelling when he did wasn't bad."
       },
       {
         "text": "Still wish I'd held on",
-        "result_text": "Still wished you'd held."
+        "result_text": "Still wished he'd held."
       }
     ]
   },
   {
     "id": "callback_hoesik_pushed_through_echo",
     "title": "After Pushing Through the Dinner",
-    "description": "A month since you stayed through a work dinner you hated.\nYou thought nothing would change.\nToday the team lead called you aside.",
+    "description": "A month since he stayed through a work dinner he hated.\nHe thought nothing would change.\nToday the team lead called him aside.",
     "choices": [
       {
         "text": "Hear what it's about",
@@ -152,7 +152,7 @@
   {
     "id": "callback_hoesik_halfday_echo",
     "title": "After Taking the Half Day",
-    "description": "A month since you slipped out early from the work dinner.\nYou'd been conscious of what the others thought.\nToday one of those colleagues said something.",
+    "description": "A month since he slipped out early from the work dinner.\nHe'd been conscious of what the others thought.\nToday one of those colleagues said something.",
     "choices": [
       {
         "text": "Hear them out",
@@ -160,14 +160,14 @@
       },
       {
         "text": "\"What's wrong with that?\"",
-        "result_text": "You said 'What's wrong with that?'\nThey laughed."
+        "result_text": "He said 'What's wrong with that?'\nThey laughed."
       }
     ]
   },
   {
     "id": "callback_hoesik_dodged_echo",
     "title": "After Dodging the Dinner",
-    "description": "A month since you made an excuse and skipped the work dinner.\nYou'd been watching the team dynamics since.\nToday you looked back on it.",
+    "description": "A month since he made an excuse and skipped the work dinner.\nHe'd been watching the team dynamics since.\nToday he looked back on it.",
     "choices": [
       {
         "text": "Think it was fine to skip",
@@ -175,37 +175,37 @@
       },
       {
         "text": "Maybe should've stayed once",
-        "result_text": "The lingering awkwardness in the team was on your mind.\nYou decided to stay next time."
+        "result_text": "The lingering awkwardness in the team was on his mind.\nHe decided to stay next time."
       }
     ]
   },
   {
     "id": "callback_climber_advanced_echo",
     "title": "After Moving Up a Level",
-    "description": "Three months since you moved up socially.\nThat position was starting to feel normal.\nToday — someone you couldn't have reached before reached out first.",
+    "description": "Three months since he moved up socially.\nThat position was starting to feel normal.\nToday — someone he couldn't have reached before reached out first.",
     "choices": [
       {
         "text": "Meet them",
-        "result_text": "You met.\nThis was only possible because you'd moved up."
+        "result_text": "They met.\nThis was only possible because he'd moved up."
       },
       {
         "text": "Figure out why they're contacting you first",
-        "result_text": "You looked into it first.\nIt was a harmless connection."
+        "result_text": "He looked into it first.\nIt was a harmless connection."
       }
     ]
   },
   {
     "id": "callback_elite_recognized_echo",
     "title": "After Being Recognized as Elite",
-    "description": "Three months since that circle acknowledged you.\nYour name had started to travel.\nToday — an unexpected opportunity came in.",
+    "description": "Three months since that circle acknowledged him.\nHis name had started to travel.\nToday — an unexpected opportunity came in.",
     "choices": [
       {
         "text": "Look into it",
-        "result_text": "You looked into it.\nThe recognition had built this opportunity."
+        "result_text": "He looked into it.\nThe recognition had built this opportunity."
       },
       {
         "text": "Decide it's not the right time yet",
-        "result_text": "You said not yet.\nThey said 'Understood — reach out when you're ready.'"
+        "result_text": "He said not yet.\nThey said 'Understood — reach out when you're ready.'"
       }
     ]
   },

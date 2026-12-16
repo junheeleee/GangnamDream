@@ -89,7 +89,7 @@
       },
       {
         "text": "This time, set the stop-loss line in advance",
-        "result_text": "Cut by emotion and you're always late.\n\n{name} drew the exit line before entering."
+        "result_text": "Cut by emotion and he's always late.\n\n{name} drew the exit line before entering."
       }
     ]
   },
@@ -119,7 +119,7 @@
       },
       {
         "text": "This time, choose the stop-loss over averaging down",
-        "result_text": "Catch a falling knife and you only cut your hand.\n\n{name} knows the sweet temptation of averaging down. So they guarded against it more."
+        "result_text": "Catch a falling knife and all he gets is a cut hand.\n\n{name} knows the sweet temptation of averaging down. So they guarded against it more."
       }
     ]
   },
