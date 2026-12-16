@@ -690,7 +690,7 @@
     "choices": [
       {
         "text": "Ask how Dad's body feels now, and do not interrupt before the answer ends",
-        "result_text": "\"What hurts most right now?\"\n\nDad did not answer at once. As the next tunnel came into view, he said, \"A little short of breath today.\" {name} did not say it was fine or tell him what to do.\n\nListening to one answer left no room for the explanation {name} had prepared. In return, he heard exactly where Dad's breathing shortened."
+        "result_text": "\"What hurts most right now?\"\n\nDad did not answer at once. As the next tunnel came into view, he said, \"A little short of breath today.\" {name} did not say it was fine or tell him what to do.\n\nHe never got to the explanation he had prepared. Instead, he heard exactly where Dad's breathing grew short."
       },
       {
         "text": "Tell Dad he took the train to Seoul without visiting him",
