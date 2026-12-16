@@ -1,6 +1,6 @@
 # ORDER-731 — M40 자동 월초 경계
 
-[~] [심화](../queue_archive/ORDER-731-DEPTH.md) · [비교](../queue_archive/ORDER-731-AFTER48.md)
+[x] [심화](../queue_archive/ORDER-731-DEPTH.md) · [비교](../queue_archive/ORDER-731-AFTER48.md)
 [x] [월세·건강](../INPUT_MATRIX.md#s731) 4경로·55장.
 [x] [엔딩 6쪽·생활 기록·회고](../INPUT_MATRIX.md#e731) 30저장×5언어, 새 게임 10회. 사람 검토 별도.
 [x] [본편 30+10회](../queue_archive/ORDER-731-FULL-30.md).

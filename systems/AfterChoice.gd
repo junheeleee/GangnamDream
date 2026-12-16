@@ -5,6 +5,7 @@ const LINES := preload("res://locale/after_choice.json")
 const FILM := preload("res://systems/YearOneFilm.gd")
 const BUDGET := preload("res://systems/LivingBudget.gd")
 const BOOK := "after_choice_v1"
+const MORNING_EVENT := "story_four_year"
 const HOME := "current_housing"
 const OCTOBER := {"sound": "tune", "commute": "cross", "counter": "counter", "photo": "photo"}
 
@@ -200,7 +201,7 @@ static func _day(week: int) -> Dictionary:
 				return _scene("fine", ["fine", _part("borrow", "fine_0", "fine_1"),
 					_part("pen", "fine_quote", "fine_ask"), "fine_end"])
 		190:
-			if _morning() != "" and answer("lift") >= 0 and pick("story_four_year") >= 0:
+			if _morning() != "" and answer("lift") >= 0 and pick(MORNING_EVENT) >= 0:
 				return _scene("stairs", ["stairs", "stairs_" + _morning(),
 					_part("lift", "stairs_elevator", "stairs_noodle"), "stairs_end"], "subway")
 		193:

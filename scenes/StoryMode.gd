@@ -4111,7 +4111,7 @@ func _fail_closed_chapter5_language_refresh(event_id: String) -> bool:
 
 func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 	var id := str(source.get("id", ""))
-	if id == "story_four_year" and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
+	if id == CONSEQUENCES.MORNING_EVENT and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		return CONSEQUENCES.morning(source)
 	if not JIYEON_SPEECH.owns(id):
 		return source
