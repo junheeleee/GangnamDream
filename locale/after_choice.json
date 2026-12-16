@@ -749,11 +749,11 @@
     "zh-TW": "讀到合同書中途停下時，對方會問是哪一段。Minjun用手指點出後，左右兩邊同時探過頭來看。直到疑惑解開，可以反覆詢問。\n\n我今天沒去成的地方，也會有人這樣貼在一旁解說嗎？直到審查全部結束，才想起這件事。"
   },
   "date": {
-    "ko": "다은을 만나러 가는 길에 검토할 서류가 도착했다는 알림이 떴다.\n민준이 화면을 뒤집었다.",
-    "en": "On the way to meet Daeun, a notification said the documents for review had arrived.\nMinjun turned his phone face down.",
-    "ja": "ダウンに会いに行く途中、検討する書類が届いたという通知が表示された。ミンジュンが画面を裏返した。",
-    "zh-CN": "在去见Daeun的路上，收到通知说审查用的文件到了。Minjun翻转屏幕。",
-    "zh-TW": "在去見Daeun的路上，收到通知說審查用的檔案到了。Minjun翻轉螢幕。"
+    "ko": "다은을 만나러 가는 길에 검토할 서류가 도착했다는 알림이 떴다.\n민준은 휴대폰을 주머니에 넣었다.",
+    "en": "On the way to meet Daeun, a notification said the documents for review had arrived.\nMinjun put his phone in his pocket.",
+    "ja": "ダウンに会いに行く途中、確認する書類が届いたという通知が来た。\nミンジュンはスマホをポケットにしまった。",
+    "zh-CN": "去见 Daeun 的路上，跳出一条通知：待审的文件到了。\nMinjun 把手机放回了口袋。",
+    "zh-TW": "去見 Daeun 的路上，跳出一則通知：要審閱的文件到了。\nMinjun 把手機收進口袋。"
   },
   "saturday_end": {
     "ko": "닫힌 가게 안에 어린애 가방이 하나 있었다. 뚜껑이 열리고 필통이 반쯤 쏟아져 있었다. 주인이 내일 하루를 통째로 비울 때, 못 한다고 말해야 했던 일들이 얼마나 됐을까.\n\n주머니 안에서 휴대폰이 울렸다. 다음 주 토요일에 시간을 좀 내 달란다. 몇 시냐고 물었더니 편할 때 아무 때나. 민준이 제일 대답하기 어려운 말이었다.",
@@ -1820,11 +1820,11 @@
     "zh-TW": "兩張照片之間"
   },
   "photoOpen0": {
-    "ko": "벽에 붙인 사진에 막차 시각이 남았다. 그 차를 탈 수도 있었다. 그때마다 나는 이 도시에 하루 더 있었다.",
-    "en": "The last-train time stayed on the photo on the wall. He could have taken that train. Each time he didn't, he'd stayed in this city one more day.",
-    "ja": "壁に貼られた写真には最終バスの時刻が記されていた。あのバスに乗ることもできた。そのたびに私はこの都市にもう一日滞在することになった。",
-    "zh-CN": "贴在墙上的照片上留着末班车的时刻。我也曾乘过那班车。每一次，我都在这座城市多留了一天。",
-    "zh-TW": "貼在牆上的照片上留著末班車的時刻。我也曾乘過那班車。每一次，我都在這座城市多留了一天。"
+    "ko": "벽에 붙인 사진 아래 여백에는 날짜 대신 막차 시각이 찍혀 있었다. 그 차를 타고 내려갈 수 있던 밤마다, 나는 이 도시에 하루 더 남았다.",
+    "en": "In the white margin under the photo on the wall, the last-train time was printed where a date would go. Every night I could have taken that train home, I stayed in this city one more day.",
+    "ja": "壁に貼った写真の下の余白には、日付の代わりに終電の時刻が刷られていた。あの列車で帰れた夜ごとに、僕はこの街にもう一日残った。",
+    "zh-CN": "贴在墙上的照片下方留白处，印的不是日期，而是末班车的时间。每个本可以搭那班车回去的夜晚，我都在这座城市多留了一天。",
+    "zh-TW": "貼在牆上的照片下方留白處，印的不是日期，而是末班車的時間。每個本來可以搭那班車回去的夜晚，我都在這座城市多留了一天。"
   },
   "photoOpen1": {
     "ko": "사진 아래 길 이름을 천천히 읽어 봤다. 서울에서 처음으로 집에 다 왔다고 말했던 곳이었다.",
@@ -1841,11 +1841,11 @@
     "zh-TW": "下一個人的問題"
   },
   "counterOpen0": {
-    "ko": "도서관에 남긴 두 대답 중 먼저 한 쪽에 줄이 더 많이 그어져 있었다. 나도 저만큼 오래 틀려 가며 배웠다.",
-    "en": "Of the two answers he'd left at the library, the first had more lines struck through. He had learned by being wrong for that long too.",
-    "ja": "図書館に残した二つの答えのうち、先に書いた方に線がより多く引かれていた。私もあんなに長く間違えながら学んだ。",
-    "zh-CN": "留在图书馆的两个回答中，较早的那一个画上了更多的线。我也曾那样长时间地犯错并从中学习。",
-    "zh-TW": "留在圖書館的兩個回答中，較早的那一個畫上了更多的線。我也曾那樣長時間地犯錯並從中學習。"
+    "ko": "도서관에 남긴 두 대답 중 처음 것에 내가 그은 줄이 더 많았다. 잘못 받은 돈을 언제까지 기다리느냐는 대목이었다.",
+    "en": "Of the two answers I left at the library, the first had more lines I had struck through. The part about how long to wait when money is handed over by mistake.",
+    "ja": "図書館に残した二つの答えのうち、最初のほうに僕が引いた線が多かった。間違って受け取ったお金をいつまで待つか、という箇所だった。",
+    "zh-CN": "留在图书馆的两份回答里，第一份上我划掉的线更多。是关于收错的钱要等到什么时候的那一段。",
+    "zh-TW": "留在圖書館的兩份回答裡，第一份上我劃掉的線比較多。是關於收錯的錢要等到什麼時候的那一段。"
   },
   "counterOpen1": {
     "ko": "내가 보탠 질문 아래로 대답이 세 개나 붙었다. 다음 주에 또 와서 읽어야겠다.",
@@ -2653,11 +2653,11 @@
     "zh-TW": "若是我主動詢問，便聽至終了"
   },
   "fine_0r": {
-    "ko": "처음으로 그만둔다에 동그라미를 쳤다. 그 옆 한 줄은 비워 뒀다. 왜 그만뒀는지 설명하려다 마음이 바뀔 것 같았다. 이유를 제일 잘 아는 사람은 그 칸을 쳐다보고 있는 나였다.",
-    "en": "For the first time, he circled Walk away. He left the line beside it blank. If he tried to explain why he'd walked away, he might change his mind. The person who knew the reason best was the one looking at that box.",
-    "ja": "初めて「中止する」に丸をつけた。その隣の一行は空けておいた。なぜ止めたのか説明しようとして心が変わりそうだった。理由を最もよく知っているのは、その欄を見つめている僕自身だった。",
-    "zh-CN": "我第一次在‘终止’上画了圈。旁边的一行留白。本想解释为何放弃，却怕心意会因此改变。最清楚理由的人，正是凝视着那格子的我。",
-    "zh-TW": "我第一次在‘終止’上畫了圈。旁邊的一行留白。本想解釋為何放棄，卻怕心意會因此改變。最清楚理由的人，正是凝視著那格子的我。"
+    "ko": "처음으로 ‘그만둔다’에 동그라미를 쳤다. 옆에 이유를 쓰려다 펜 뚜껑을 닫았다.",
+    "en": "For the first time, he circled ‘Walk away.’ He started to write the reason beside it, then capped his pen.",
+    "ja": "初めて「やめる」に丸をつけた。横に理由を書こうとして、ペンのキャップを閉めた。",
+    "zh-CN": "他第一次在“终止”上画了圈。正想在旁边写下理由，又把笔帽盖上了。",
+    "zh-TW": "他第一次在「終止」上畫了圈。正想在旁邊寫下理由，又把筆蓋蓋上了。"
   },
   "fine_1r": {
     "ko": "기다린다에 표시하고, 그동안 다른 데 나를 기다리는 사람은 없는지 달력을 폈다. 여태 대답 안 한 게 세 개였다. 아주 사소한 거였다. 밥 한번 먹자는 말이 두 개나 됐다.\n\n세 사람에게 오늘 안으로 답을 보냈다. 내가 정한 날짜를 하루 앞당겨 적었다.",
