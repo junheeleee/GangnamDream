@@ -2,7 +2,7 @@
 
 #### [~] ORDER-833 · C2/C3
 
-[~] 착수 — 만지는 파일: 청첩장·190주 `content/events{,_ja}/arc_midgame.json`, 5언어 `arc_year_close.json`, `tools/{chapter4_causal_route_audit,zh_translation_audit,full_game_localization_self_test}.py`, 번역·출시·분량 생성물, 이 사양·큐·작업 기록·CLAUDE.md. 문구만 반영하고 사별·납부 전후 대조.
+[x] [청첩장·연말](../WORK_LOG.md#2026-12-17). 5언어·두 해상도 각 135건. 190주에 약속을 잡을 시간만 비워 둔 경우와 다은과의 약속, 181주 납부 뒤의 회상을 대조했다. 지연 분기는 보류. 검증은 일회성.
 
 [x] [101·154·189주와 자산 이정표의 원고·영문 검수](../queue_backlog/ORDER-833-WEEKS-ASSETS-20261201.md)
 
