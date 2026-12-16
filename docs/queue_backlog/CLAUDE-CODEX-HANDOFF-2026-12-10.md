@@ -187,3 +187,5 @@ Claude가 12-11~12-16 `locale/*.json` 새 글을 검수해 직접 고쳤다(PR #
 사용자 수정 지시로 둘이 친해지는 사건에서 말을 놓는다. 서울 재회에서 기다리겠다고 답한 뒤 지연이 “요”를 빼고 다시 말해 달라고 청한다. 재회가 없는 경로는 5년 차 만남에 응한 카페에서 서로 마음을 확인한다. 기존 T2의 두 선택과 비용·표정·장소는 유지한다. 다은과 장인, 다른 회차에 전파되지 않는지 확인하고 5언어 원문은 Claude가 최종 검수한다.
 
 [~] 착수 — 만지는 파일: `systems/MonthVisits.gd` (별도 고백 경로의 서울 사진 답장), `content/meta/release_content_inventory.json`·`docs/CONTENT_RATING_INVENTORY.md` (기존 분류와 사건 수를 유지하고 바뀐 본문 지문만 동기화).
+
+[~] 착수 — 만지는 파일: `assets/event_visual_contracts.json` (기다린다는 답을 한 카페와 역 개찰구를 첫 문단과 뒤 여섯 문단의 장소로 고정).
