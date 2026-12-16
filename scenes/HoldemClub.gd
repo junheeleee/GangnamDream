@@ -1769,6 +1769,7 @@ func _close_session() -> void:
 	BGMPlayer.leave_activity_ambience("holdem", true)
 	visible = false
 	AudioManager.play_ui_close()
+	SaveManager.close_wager_visit()
 	closed.emit()
 
 func get_session_summary() -> Dictionary:
@@ -2244,6 +2245,9 @@ func _start_hand() -> void:
 			_armed_buyin = _buy_in
 			_show_buyin_screen()
 			return
+	if (_phase == Phase.SETUP or _player_stack >= _big_blind()) and not Room.accept_wager(self):
+		return
+	if _phase == Phase.SETUP:
 		_armed_buyin = 0
 		# Scrolling past the high table or leaving the buy-in screen is not a visit.
 		if _blind_scale > 1 and FULL_STORY_FLOW.is_full_run():

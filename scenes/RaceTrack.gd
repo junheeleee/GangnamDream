@@ -705,6 +705,7 @@ func _on_exit() -> void:
 	set_process(false)
 	BGMPlayer.leave_activity_ambience("racetrack", true)
 	visible = false
+	SaveManager.close_wager_visit()
 	closed.emit()
 
 func get_session_summary() -> Dictionary:
@@ -1208,6 +1209,8 @@ func _valid_ticket(stake: float) -> bool:
 
 func _commit_ticket(stake: float) -> void:
 	if _phase != Phase.BETTING or not _valid_ticket(stake):
+		return
+	if not Sheet.accept_wager(self):
 		return
 	_bet_stake = stake
 	_phase = Phase.RACE

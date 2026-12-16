@@ -96,13 +96,17 @@ func reset() -> void:
 		current = previous
 
 
-func store() -> bool:
+# While a hand is live, only the on-disk balance excludes committed points.
+# A completed hand replaces that fallback with the net result exactly once.
+func store(reserved := 0) -> bool:
 	dirty = true
 	var temp := PATH + ".tmp"
 	var file := FileAccess.open(temp, FileAccess.WRITE)
 	if file == null:
 		return false
-	var ok := file.store_string(JSON.stringify({"version":1, "current":current, "life":life}))
+	var snapshot := current.duplicate()
+	snapshot.balance = maxi(0, int(current.balance) - reserved)
+	var ok := file.store_string(JSON.stringify({"version":1, "current":snapshot, "life":life}))
 	file.flush()
 	ok = ok and file.get_error() == OK
 	file.close()

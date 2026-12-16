@@ -499,6 +499,9 @@ func _check_pending_tables() -> void:
 		add_child(table)
 		await get_tree().process_frame
 		table.open()
+		var mastery := {"RouletteTable": "roulette", "BigWheelGame": "bigwheel", "DaiSaiTable": "daisai"}
+		var key := "mg_plays_" + str(mastery.get(path, ""))
+		var plays := int(MetaProgression.data.get(key, 0))
 		var expected := 0
 		match path:
 			"BigWheelGame":
@@ -549,6 +552,8 @@ func _check_pending_tables() -> void:
 				table._add_bet("B")
 				_expect(table._total_bet() == 0, "unpaid commission was available to bet")
 		table._on_exit()
+		if mastery.has(path):
+			_expect(int(MetaProgression.data.get(key, 0)) == plays + 1, path + " exit double-counted mastery")
 		_expect(not table.visible and GameState.money == 1000000 + expected and table.get_session_summary().net == expected,
 			path + " wager was changed, lost or credited twice")
 		table.queue_free()
@@ -677,6 +682,18 @@ func _check_limits() -> void:
 	baccarat.queue_free()
 	await get_tree().process_frame
 	var count: int = wallet.book.life.rounds
+	var marker := SaveManager._wager_path()
+	_expect(wallet.authorize(null, 10000, Callable()) and wallet.authorize(null, 10000, Callable()),
+		"practice opening or double refused")
+	wallet.add_money(-20000)
+	var interrupted := Wallet.Book.new()
+	_expect(interrupted.current.balance == 9980000 and interrupted.life.rounds == count
+		and not FileAccess.file_exists(marker), "practice restart refunded live stakes or touched a story run")
+	wallet = Wallet.new()
+	wallet.begin(true)
+	wallet.book.reset()
+	wallet.chips = wallet.book.current.balance
+	_expect(wallet.authorize(null, 10000, Callable()), "practice refused a new hand after reset")
 	wallet.add_money(-10000)
 	wallet.add_money(20000)
 	wallet.settle("baccarat", 10000, 9500)

@@ -337,6 +337,15 @@ func _visit(key: String) -> void:
 	if is_instance_valid(session) or not menu.visible or not GAMES.has(key) or not _can_visit(key):
 		return
 	if SETTLEMENT.FREE_VENUES.has(key):
+		var barrier := SaveManager.wager_barrier()
+		if barrier != 0:
+			Sheet.wager_notice(self, barrier, _visit_confirmed.bind(key))
+			return
+	_visit_confirmed(key)
+
+
+func _visit_confirmed(key: String) -> void:
+	if SETTLEMENT.FREE_VENUES.has(key):
 		var memory := SETTLEMENT.visit_memory(GameState.flags)
 		var solo := key == "casino" and solo_trip()
 		var recovery := Risk.recovering(GameState.flags)

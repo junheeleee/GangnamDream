@@ -343,6 +343,7 @@ func _close() -> void:
 			wallet.book.store()
 		practice_closed.emit()
 	else:
+		SaveManager.close_wager_visit()
 		closed.emit()
 
 func _refresh_balance() -> void:

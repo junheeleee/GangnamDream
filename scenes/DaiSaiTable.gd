@@ -139,8 +139,6 @@ func _on_exit() -> void:
 		return
 	if _phase == Phase.ROLLING:
 		return
-	if _rounds > 0:
-		wallet.record_minigame_play("daisai")
 	set_process(false)
 	visible = false
 	closed.emit()
