@@ -223101,7 +223101,7 @@
       },
       "events:geojibang_chat:/choices/1/result_text": {
         "source_sha256": "71098bd5fd3d038f04eff176280388d4102c84b80195748411a5b9c09e643ad5",
-        "target_sha256": "e368b7899db88fbaadfbb30ba949611c9a7c94544d5635cccafe9229ba63a9b6"
+        "target_sha256": "e7577a051c5189a0fffbe185b0a27a91c7c223be0687e6028c32f5e9fd0a896e"
       },
       "events:geojibang_chat:/choices/1/text": {
         "source_sha256": "cca2cb9fb78556d085d1224561b8256f5aa397fc0c5f7fde9d8f7f2fa5f6ad5a",
@@ -243213,7 +243213,7 @@
       }
     }
   },
-  "accepted_sha256": "6e4f9396b7a0314962bb15ce0d9b0c207289d95d9922ce488c1cdff3ba2fe3e2",
+  "accepted_sha256": "3e7e303f945de7f9c48a6f58298417b32230d2b6516daaa4a37593f77f763078",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

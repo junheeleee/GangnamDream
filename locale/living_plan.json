@@ -200,7 +200,7 @@
     "en": "This opening is gone. Next time I’ll give them a number I checked myself instead of “I worked hard.”",
     "ja": "今回はここまで。「頑張った」より、次は自分で確かめた数字を出そう。",
     "zh-CN": "这次到此为止。下次别只说“我很努力”，说个自己核对过的数字。",
-    "zh-TW": "這次到此為止。下次別只說“我很努力”，說個自己核對過的數字。"
+    "zh-TW": "這次到此為止。下次別只說「我很努力」，說個自己核對過的數字。"
   },
   "invite": {
     "ko": "모의 면접에서 자꾸 틀리던 질문에 끝내 답을 했다. 실제 면접일을 달력에 옮겨 적었다.",
@@ -256,7 +256,7 @@
     "en": "At Hanbit’s warehouse, the interviewer underlined the short shifts on my revised résumé. “Did you count stock there too?”",
     "ja": "ハンビッ物流センターの二階。面接官が書き直した履歴書の短期勤務に線を引いた。「棚卸しもしましたか」",
     "zh-CN": "Hanbit 流通中心二楼。面试官在我改过的简历上给短工经历画了线。“盘点也做过吗？” ",
-    "zh-TW": "Hanbit 流通中心二樓。面試官在我改過的履歷上給短工經歷畫了線。“盤點也做過嗎？” "
+    "zh-TW": "Hanbit 流通中心二樓。面試官在我改過的履歷上給短工經歷畫了線。「盤點也做過嗎？」 "
   },
   "offer": {
     "ko": "세어 본 물건보다 면접관이 펜으로 짚던 그 줄이 먼저 생각났다. 경력이라고 써도 되나 싶어 몇 번이나 지웠던 줄이었다.",
@@ -375,7 +375,7 @@
     "en": "“Remember the interview sheets? Those had an answer key. Here, if you’re wrong, the next shift counts everything again.”\n\nCheck each slip. Return only those with discrepancies.",
     "ja": "「面接の表、覚えてる？ここで間違えたら次の人が数え直すんだ」\n\n票を一枚ずつ照合し、合わないものだけ返そう。",
     "zh-CN": "“记得面试时的表吗？那里有标准答案。这儿错了，下一班得重数。”\n\n逐张核对，只退回有差错的单子。",
-    "zh-TW": "“記得面試時的表嗎？那裡有標準答案。這兒錯了，下一班得重數。”\n\n逐張核對，只退回有差錯的單子。"
+    "zh-TW": "「記得面試時的表嗎？那裡有標準答案。這兒錯了，下一班得重數。」\n\n逐張核對，只退回有差錯的單子。"
   },
   "desk0": {
     "ko": "창고에 %d개가 있었다. 오늘 입고 %d개, 출고 %d개. 마감표에는 %d개라고 적혔다.",
@@ -487,7 +487,7 @@
     "en": "“Next time, handle this too.”   %s",
     "ja": "「次はここまでお願いします」   %s",
     "zh-CN": "“下回这部分也拜托你了。”   %s",
-    "zh-TW": "“下回這部分也拜託你了。”   %s"
+    "zh-TW": "「下回這部分也拜託你了。」   %s"
   },
   "perfect": {
     "ko": "다음 조가 올 때까지 남아 있던 사람은 나 하나였다. 오늘은 아무도 되돌아오지 않았다.",
