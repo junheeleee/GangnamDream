@@ -39,7 +39,7 @@
     "choices": [
       {
         "text": "예상했던 결과다",
-        "result_text": "예상했다.\n파헤쳐봤기 때문에 보였던 것이다.",
+        "result_text": "예상했다.",
         "effects": {
           "mental": 3,
           "investment_skill": 2

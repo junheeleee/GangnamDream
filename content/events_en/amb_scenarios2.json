@@ -25,7 +25,7 @@
     "choices": [
       {
         "text": "Keep trying to get through to him. Until the end.",
-        "result_text": "{name} stayed on the phone until dawn trying to talk him down.\nTaeho ended up reducing the amount. Couldn't stop him entirely — but not a total loss.\nReal friends warn even when it earns them resentment — that was the only thing {name} could give."
+        "result_text": "{name} stayed on the phone until dawn trying to talk him down.\nTaeho ended up reducing the amount. Couldn't stop him entirely — but not a total loss."
       },
       {
         "text": "Let it go. His money, his call.",

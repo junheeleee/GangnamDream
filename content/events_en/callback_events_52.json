@@ -40,7 +40,7 @@
     "choices": [
       {
         "text": "Only what I can bear — that's how you last",
-        "result_text": "Investing beyond his means collapses at one swing.\n\nBecause {name} moved within what they could handle, they held to the end.\nKnowing his limits was, in the end, skill too."
+        "result_text": "Investing beyond his means collapses at one swing.\n\nBecause {name} moved within what they could handle, they held to the end."
       },
       {
         "text": "Now — that range of means has widened",
@@ -160,7 +160,7 @@
     "choices": [
       {
         "text": "Speaking up then — protected me",
-        "result_text": "Only endure, and the credit-thief alone wins.\n\n{name} learned to justly claim their own share.\nSpeaking up and fighting were different — it was self-respect."
+        "result_text": "Only endure, and the credit-thief alone wins.\n\n{name} learned to justly claim their own share."
       },
       {
         "text": "Refine the manner — but don't stay silent",

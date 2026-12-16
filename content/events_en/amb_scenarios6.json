@@ -49,7 +49,7 @@
     "choices": [
       {
         "text": "\"Next time, please include my name.\" Put a line down.",
-        "result_text": "{name} drew the line clearly. The manager gave a reluctant 'fine.'\nNot a pushover anymore. The manager won't take liberties again.\nBut a cold distance settled between them.\nRespect has to be demanded to be earned — and the price is comfort."
+        "result_text": "{name} drew the line clearly. The manager gave a reluctant 'fine.'\nNot a pushover anymore. The manager won't take liberties again.\nBut a cold distance settled between them."
       },
       {
         "text": "\"Understood. I trust you.\" Step back.",

@@ -1302,11 +1302,11 @@
       },
       {
         "text": "Sign up for the jeonse deposit guarantee insurance",
-        "result_text": "The premium felt like a waste, but he slept better. That's what risk management is."
+        "result_text": "The premium felt like a waste, but he slept better."
       },
       {
         "text": "Assume it'll be fine and let it go",
-        "result_text": "Probably fine. Probably.\nIf him end up regretting it — that's one kind of tuition too."
+        "result_text": "Probably fine. Probably."
       }
     ]
   },
@@ -1325,7 +1325,7 @@
       },
       {
         "text": "Buy earplugs and just endure it",
-        "result_text": "Fell asleep with earplugs in. This is what surviving in Seoul looks like."
+        "result_text": "Fell asleep with earplugs in."
       }
     ]
   },
@@ -2142,7 +2142,7 @@
     "description": "\"What should we eat today?\"\n\nIt's been twenty minutes since that question.\n\nChicken? Had it yesterday. Gukbap? Sick of it. Pasta? Someone said it's pricey.\nChinese? The dip-or-pour tangsuyu debate alone would eat ten minutes.\n\n{name} was hungry. Lunch break was shrinking.",
     "choices": [
       {
-        "result_text": "\"I'm going to the convenience store.\"\nDone in five minutes. Back before the meeting.\nLeadership, in the end, is making a decision.",
+        "result_text": "\"I'm going to the convenience store.\"\nDone in five minutes. Back before the meeting.",
         "text": "Just pick somewhere and be done"
       },
       {

@@ -25,7 +25,7 @@
     "choices": [
       {
         "text": "堅持真心勸到最後",
-        "result_text": "{name}一直勸著Taeho，直到凌晨。\nTaeho終於把金額減少了。雖然沒能完全攔住。\n真正的朋友，得做好被罵的準備也要勸——這是{name}能給的。"
+        "result_text": "{name}一直勸著Taeho，直到凌晨。\nTaeho終於把金額減少了。雖然沒能完全攔住。"
       },
       {
         "text": "再也勸不動了。放手",

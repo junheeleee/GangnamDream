@@ -25,7 +25,7 @@
     "choices": [
       {
         "text": "Read the results. Start with diet.",
-        "result_text": "Saw the numbers and cleaned out the fridge the same day. Health is something you protect before it breaks."
+        "result_text": "Saw the numbers and cleaned out the fridge the same day."
       },
       {
         "text": "Can't face it. Stuff the printout in a drawer.",
@@ -139,7 +139,7 @@
       },
       {
         "text": "Tune it out and carry on as usual",
-        "result_text": "Figuring it wouldn't change anything for him anyway, he ignored it. Whether it was an opportunity, he'll find out later."
+        "result_text": "Figuring it wouldn't change anything for him anyway, he ignored it."
       },
       {
         "text": "Dive boldly into the policy-beneficiary stocks",

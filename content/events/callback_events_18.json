@@ -318,7 +318,7 @@
       },
       {
         "text": "별거 아닌 것이었다",
-        "result_text": "별 얘기 아니었다.\n하지만 불린 것 자체가 달라진 것이다.",
+        "result_text": "별 얘기 아니었다.",
         "effects": {
           "mental": 2,
           "reputation": 1

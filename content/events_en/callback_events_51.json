@@ -96,7 +96,7 @@
     "choices": [
       {
         "text": "That was risky — now I don't even step in",
-        "result_text": "Some things are hard to leave the moment he meets.\n\n{name} knows the risk of stepping in out of curiosity.\nSome doors are best not opened at all."
+        "result_text": "Some things are hard to leave the moment he meets.\n\n{name} knows the risk of stepping in out of curiosity."
       },
       {
         "text": "Having met them — I know the playbook",

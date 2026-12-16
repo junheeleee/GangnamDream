@@ -51,7 +51,7 @@
     "choices": [
       {
         "text": "Make the call yourself",
-        "result_text": "He made the call.\nWhether it was right or wrong, he'd find out later."
+        "result_text": "He made the call."
       },
       {
         "text": "Check with someone above",

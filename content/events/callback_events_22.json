@@ -336,7 +336,7 @@
     "choices": [
       {
         "text": "이번엔 참다",
-        "result_text": "참았다.\n지난번 FOMO 투자가 교훈이 됐다.",
+        "result_text": "참았다.",
         "effects": {
           "mental": 4,
           "investment_skill": 2

@@ -25,11 +25,11 @@
     "choices": [
       {
         "text": "Pay 300,000 won. Get the deposit insurance.",
-        "result_text": "{name} enrolled in the insurance. The account thinned again.\nBut that night, for the first time in months, slept deeply.\nThe price of protecting every saved won — 300,000 won was cheap."
+        "result_text": "{name} enrolled in the insurance. The account thinned again.\nBut that night, for the first time in months, slept deeply."
       },
       {
         "text": "300,000 won is too much. Ride it out and hope.",
-        "result_text": "Saved 300,000 won. Something for the seed fund.\nIn exchange, {name} started anxiously checking on the landlord every month.\nWhether the savings paid for peace of mind — that would become clear later."
+        "result_text": "Saved 300,000 won. Something for the seed fund.\nIn exchange, {name} started anxiously checking on the landlord every month."
       }
     ]
   },
@@ -44,7 +44,7 @@
       },
       {
         "text": "Trust them anyway.  (save on moving costs)",
-        "result_text": "{name} decided to believe it. Saved the moving costs and the energy.\nBut that 'trust' ate a little into the peace of mind every night.\nSometimes the most expensive choice is doing nothing at all."
+        "result_text": "{name} decided to believe it. Saved the moving costs and the energy.\nBut that 'trust' ate a little into the peace of mind every night."
       }
     ]
   },

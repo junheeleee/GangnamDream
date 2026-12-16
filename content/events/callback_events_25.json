@@ -79,7 +79,7 @@
     "choices": [
       {
         "text": "직접 판단하다",
-        "result_text": "직접 판단했다.\n맞는지 틀린지는 나중에 알게 될 것이다.",
+        "result_text": "직접 판단했다.",
         "effects": {"mental": 3, "intelligence": 1, "reputation": 1}
       },
       {

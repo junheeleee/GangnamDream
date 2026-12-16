@@ -25,7 +25,7 @@
     "choices": [
       {
         "text": "真心劝到底",
-        "result_text": "{name}一直劝Taeho，直到凌晨。\nTaeho最后减少了金额。虽然没能彻底拦住。\n真正的朋友，做好挨骂的准备也要劝——这是{name}能给的。"
+        "result_text": "{name}一直劝Taeho，直到凌晨。\nTaeho最后减少了金额。虽然没能彻底拦住。"
       },
       {
         "text": "再也劝不住。放手",
