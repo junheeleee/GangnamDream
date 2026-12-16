@@ -13,3 +13,5 @@
 [~] 착수 — 만지는 파일: `tools/full_game_volume_baseline.json` `content/meta/release_content_inventory.json` `docs/CONTENT_RATING_INVENTORY.md` · 4년 차 중반 159자, 후반 96자 감소와 검색 대상 불변을 대조한다.
 
 [~] 착수 — 만지는 파일: `assets/IMAGE_PROMPTS.md` `assets/interaction/studio_desk_clear_v1.png` `assets/interaction/studio_desk_clear_v1.png.import` `scenes/fx/StudioDesk.gd` `scenes/fx/StudioDesk.gd.uid` `scenes/fx/TraceWriteBeat.gd` `scenes/ui/JanuaryReceipt.gd` `tools/InteractionArtCheck.gd` `tools/HandsOnPlaybackCheck.gd` · 원룸 결산 때 책상과 공책 비율을 바로잡고 필기 시에는 왼쪽 페이지를 읽을 수 있게 한다.
+
+[~] 착수 — 만지는 파일: `tools/public_year_one_scope.json` · 1년 차에 원룸을 얻으면 연말 필기에서도 새 책상 배경이 필요하다.
