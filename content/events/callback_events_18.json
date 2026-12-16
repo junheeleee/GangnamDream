@@ -153,7 +153,7 @@
   {
     "id": "callback_wallet_job_taken_echo",
     "title": "지갑 인연으로 시작한 일",
-    "description": "지갑을 돌려줘서 생긴 인연으로 일을 시작한 지 두 달.\n낯선 출발이었다.\n오늘—익숙해졌다는 걸 느꼈다.",
+    "description": "지갑을 돌려줘서 생긴 인연으로 일을 시작한 지 두 달.\n낯선 출발이었다.\n오늘은 익숙해졌다는 걸 느꼈다.",
     "conditions": {
       "flag": "wallet_job_taken",
       "min_turn": 8
@@ -369,7 +369,7 @@
     "choices": [
       {
         "text": "잘 피했다고 생각하다",
-        "result_text": "특별히 달라진 건 없었다.\n피한 것—큰 대가 없이 넘어갔다.",
+        "result_text": "특별히 달라진 건 없었다.\n피한 일은 큰 대가 없이 넘어갔다.",
         "effects": {
           "mental": 3
         }
@@ -389,7 +389,7 @@
   {
     "id": "callback_climber_advanced_echo",
     "title": "한 단계 올라선 뒤",
-    "description": "사회적으로 한 단계 올라선 지 세 달.\n그 자리가 익숙해지기 시작했다.\n오늘—전에는 닿지 않았을 사람이 먼저 연락해왔다.",
+    "description": "사회적으로 한 단계 올라선 지 세 달.\n그 자리가 익숙해지기 시작했다.\n오늘은 전에는 닿지 않았을 사람이 먼저 연락해 왔다.",
     "conditions": {
       "flag": "climber_advanced",
       "min_turn": 12
@@ -419,7 +419,7 @@
   {
     "id": "callback_elite_recognized_echo",
     "title": "엘리트로 인정받은 뒤",
-    "description": "그 집단에서 인정받은 지 세 달.\n이름이 오가기 시작했다.\n오늘—예상치 못한 기회가 들어왔다.",
+    "description": "그 집단에서 인정받은 지 세 달.\n이름이 오가기 시작했다.\n오늘 예상치 못한 기회가 들어왔다.",
     "conditions": {
       "flag": "elite_recognized",
       "min_turn": 12

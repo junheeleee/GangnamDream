@@ -131,7 +131,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
-| 사행성·도박 | 141 / 41 | `776e7c1ff31fb3b6b8bd0e4a64d2d78d10b46cd656e814b74dbb49e957cbe5c7` | `155d31606430a2c63e57cfaa83b91d35d667e62e6e143975cacb95e79af57342` | strong, moderate |
+| 사행성·도박 | 141 / 41 | `776e7c1ff31fb3b6b8bd0e4a64d2d78d10b46cd656e814b74dbb49e957cbe5c7` | `a309d48983230f7cd9b95d3b52d4b37a27c90b9d01a269bb9c3f66ac5f50b466` | strong, moderate |
 | 선정성·성적 내용 | 125 / 25 | `6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0` | `521ecdca964301b8e47ab74586183ae7a7576072c65bed19b1da63d6b1612853` | moderate, mild |
 | 폭력성 | 14 / 12 | `dcb3fa821f906a63fb437e8e69a42e75413d40d1d4824c03de314e61652a5fce` | `cc1cb597092ec25561c3279555d6efa05d5f41649dd6b4cf7e2ceb6ea6b3c062` | mild |
 | 공포 | 130 / 46 | `986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c` | `ccee4d3fa8dcb0a3437f5e4fb58dd097964071daaf354dc37e7ba727c381a5cc` | moderate |

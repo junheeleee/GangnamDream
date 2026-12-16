@@ -194,7 +194,7 @@
     "choices": [
       {
         "text": "결과를 확인하다",
-        "result_text": "공격적인 전략—크게 맞으면 크게 남고, 크게 틀리면 크게 잃는다.",
+        "result_text": "공격적으로 가면 크게 맞을 때 크게 남고, 크게 틀릴 때 크게 잃는다.",
         "effects": {"mental": 2, "investment_skill": 1}
       },
       {
@@ -217,7 +217,7 @@
     "choices": [
       {
         "text": "현재 자산을 점검하다",
-        "result_text": "점검했다.\n지키는 전략—크게 잃지 않는다.\n하지만 크게 늘리지도 않는다.",
+        "result_text": "점검했다.\n지키는 쪽으로 가면 크게 잃지는 않는다.\n하지만 크게 늘리지도 않는다.",
         "effects": {"mental": 3, "intelligence": 1, "investment_skill": 1}
       },
       {

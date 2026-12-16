@@ -146,7 +146,7 @@
   {
     "id": "callback_sns_content_started_echo",
     "title": "SNS 콘텐츠를 시작한 뒤",
-    "description": "SNS에 콘텐츠를 올리기 시작한 지 두 달.\n반응이 거의 없었다.\n오늘—처음으로 낯선 사람이 댓글을 달았다.",
+    "description": "SNS에 콘텐츠를 올리기 시작한 지 두 달.\n반응이 거의 없었다.\n오늘 처음으로 낯선 사람이 댓글을 달았다.",
     "conditions": {
       "flag": "sns_content_started",
       "min_turn": 8
@@ -183,7 +183,7 @@
     "choices": [
       {
         "text": "같이 해보다",
-        "result_text": "같이 해보기로 했다.\n혼자 가다가 맞이한 동료—홀로 버텼기 때문에 만날 수 있었다.",
+        "result_text": "같이 해보기로 했다.\n혼자 버티다가 만난 동료였다.",
         "effects": {
           "mental": 3,
           "social_skill": 2,
@@ -192,7 +192,7 @@
       },
       {
         "text": "일단 지켜보다",
-        "result_text": "지켜봤다.\n처음 나타난 사람—곧바로 믿기엔 이르다.",
+        "result_text": "지켜봤다.\n처음 나타난 사람을 곧바로 믿기엔 일렀다.",
         "effects": {
           "mental": 2,
           "intelligence": 1

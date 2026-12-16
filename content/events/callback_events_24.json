@@ -41,7 +41,7 @@
     "choices": [
       {
         "text": "기회를 잡다",
-        "result_text": "잡았다.\n인맥 트랙—결과가 나오기 시작했다.",
+        "result_text": "잡았다.\n인맥을 넓혀 온 결과가 나오기 시작했다.",
         "effects": {
           "mental": 3,
           "reputation": 2,
@@ -285,7 +285,7 @@
     "choices": [
       {
         "text": "다시는 그러지 않겠다고 생각하다",
-        "result_text": "다시는 그러지 않겠다고 생각했다.\n훔친 돈으로 도박—그 이후가 가르쳐준 것이 있다.",
+        "result_text": "다시는 그러지 않겠다고 생각했다.\n훔친 돈으로 도박을 한 뒤로 알게 된 것이 있다.",
         "effects": {
           "mental": 3,
           "reputation": 1

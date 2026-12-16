@@ -81,7 +81,7 @@
     "choices": [
       {
         "text": "거절하다",
-        "result_text": "거절했다.\n크게 땄을 때—다시 앉고 싶은 욕구가 가장 강하다.",
+        "result_text": "거절했다.\n크게 딴 날일수록 다시 앉고 싶었다.",
         "effects": {
           "mental": 4
         }
@@ -190,7 +190,7 @@
     "choices": [
       {
         "text": "잘 썼다",
-        "result_text": "잘 썼다.\n횡재한 돈—의미있게 쓴 것이 남아 있었다.",
+        "result_text": "잘 썼다.\n횡재한 돈 중 의미 있게 쓴 것만 남아 있었다.",
         "effects": {
           "mental": 4,
           "investment_skill": 1
@@ -421,7 +421,7 @@
       },
       {
         "text": "그냥 좋은 하루였다",
-        "result_text": "그냥 좋은 하루였다.\n지갑을 돌려준 것—보상을 바라고 한 것이 아니었다.",
+        "result_text": "그냥 좋은 하루였다.\n지갑은 보상을 바라고 돌려준 게 아니었다.",
         "effects": {
           "mental": 4,
           "reputation": 1
