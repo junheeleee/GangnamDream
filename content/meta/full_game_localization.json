@@ -131055,7 +131055,7 @@
       },
       "events:arc_jiyeon_y5_feelings:/choices/0/result_text": {
         "source_sha256": "6c676bff2a91710e8d96b931613fa80d310dfe36992039d3635131906719e8d9",
-        "target_sha256": "1585228c66d9e8b8edc9bf540d98fe1400b1e4214ec9ef4a8efb83bfcbbafae5"
+        "target_sha256": "84a796c67f8feae51a14c31ecf346595187289435e38671316bb7a32f308d425"
       },
       "events:arc_jiyeon_y5_feelings:/choices/0/text": {
         "source_sha256": "945ceccb0bbf2dadd5f1e49dc504ba0609c3e895c378896bb5a9b43a8bd80501",
@@ -164159,7 +164159,7 @@
       },
       "events:arc_jiyeon_year4_seoul:/choices/0/result_text": {
         "source_sha256": "8ca1bd75c7f131072e49689aac4c2e847fcd10802734af15c178ea3ff84ef9ac",
-        "target_sha256": "cb005b8763d79a37fa9d3d04c1a64fe62acbfae293e18bb5c75330b3f13ce13f"
+        "target_sha256": "6eeee640d88dbcff1b2ab8d42568d7d6e526aa6da382569e98a7b60260f450b7"
       },
       "events:arc_jiyeon_year4_seoul:/choices/0/text": {
         "source_sha256": "ddfad1018ccf9880d6dcb26249d6f1550407cf9da7b3da74dae607719a1aa114",
@@ -193501,7 +193501,7 @@
       },
       "events:arc_jiyeon_y5_feelings:/choices/0/result_text": {
         "source_sha256": "6c676bff2a91710e8d96b931613fa80d310dfe36992039d3635131906719e8d9",
-        "target_sha256": "2ddb65bc42ae2197f553d5ae870071d6efb0a9624a9d3f69ff1758c0f11cedcf"
+        "target_sha256": "998905206c36d46746d5ffbd060263316ad16620980b3cc9490f0c763cb2ae20"
       },
       "events:arc_jiyeon_y5_feelings:/choices/0/text": {
         "source_sha256": "945ceccb0bbf2dadd5f1e49dc504ba0609c3e895c378896bb5a9b43a8bd80501",
@@ -226605,7 +226605,7 @@
       },
       "events:arc_jiyeon_year4_seoul:/choices/0/result_text": {
         "source_sha256": "8ca1bd75c7f131072e49689aac4c2e847fcd10802734af15c178ea3ff84ef9ac",
-        "target_sha256": "a17bf246aa38620be4e931ba10b214300f6c9f570d113510884370a69d907284"
+        "target_sha256": "90938c693f634781963332a2340b08d012092104cf9b1c6a608e5d84ecd4c4f8"
       },
       "events:arc_jiyeon_year4_seoul:/choices/0/text": {
         "source_sha256": "ddfad1018ccf9880d6dcb26249d6f1550407cf9da7b3da74dae607719a1aa114",
@@ -243213,7 +243213,7 @@
       }
     }
   },
-  "accepted_sha256": "3e7e303f945de7f9c48a6f58298417b32230d2b6516daaa4a37593f77f763078",
+  "accepted_sha256": "6121c9a0f5cbe24c88f2fc223d7a0626a6d0ffdf317bf6b8be8d0f7f2bb55531",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
