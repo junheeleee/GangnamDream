@@ -15,7 +15,6 @@ const LINES := [
 ]
 const CUES := [
 	[2.95, "bus_arrival", -6.0],
-	[6.05, "paper_handle", -10.0],
 	[10.8, "cloth_shift", -7.0],
 	[26.1, "footsteps_hall", -9.0],
 	[28.7, "door_latch", -7.0],
