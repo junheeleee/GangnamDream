@@ -1665,7 +1665,8 @@
       "relationship"
     ],
     "arc_year4_close": [
-      "location"
+      "location",
+      "relationship"
     ],
     "arc_year4_close_father_passed": [
       "father_life",
