@@ -1778,11 +1778,11 @@
     "zh-TW": "交易原則"
   },
   "tradeStart": {
-    "ko": "첫 주문과 최근 주문을 겹쳐 보니 가격 옆에 뉴스 제목만 빼곡했다. 내 돈을 언제 뺄지는 한 줄도 없었다.",
-    "en": "My first and latest trades both had headlines beside the prices. Neither said when I would take my money out.",
-    "ja": "初回も直近も値段の横は見出しばかり。いつ引き出すかは空白だ。",
-    "zh-CN": "首笔和最近一笔订单旁全是新闻标题。何时抽回自己的钱，一字未写。",
-    "zh-TW": "首筆和最近一筆訂單旁全是新聞標題。何時抽回自己的錢，一字未寫。"
+    "ko": "첫 주문 옆에도, 마지막 주문 옆에도 기사 제목을 적어 놨다. 언제 팔지는 한 번도 적지 않았다.",
+    "en": "Beside my first order and my last, I'd written down headlines. Not once did I write when to sell.",
+    "ja": "最初の注文の横にも、最後の注文の横にも、記事の見出しを書いておいた。いつ売るかは一度も書かなかった。",
+    "zh-CN": "第一笔订单旁、最后一笔订单旁，都写着新闻标题。什么时候卖，一次也没写过。",
+    "zh-TW": "第一筆委託旁、最後一筆委託旁，都寫著新聞標題。什麼時候賣，一次也沒寫過。"
   },
   "tradeStartA": {
     "ko": "과거 공시를 사서 검증",

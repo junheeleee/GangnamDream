@@ -10,7 +10,7 @@
       },
       {
         "text": "Keep the cash. Drop the wallet in a mailbox.",
-        "result_text": "{name} pocketed the cash and pushed the wallet into the nearest mailbox.\nThe ID would get back to its owner — that was the justification.\n300,000 won appeared. That night, the food didn't go down well.\nCrossing a small line once makes the next line easier."
+        "result_text": "{name} pocketed the cash and pushed the wallet into the nearest mailbox.\nThe ID would get back to its owner — that was the justification.\n300,000 won appeared. That night, the food didn't go down well."
       },
       {
         "text": "Walk past. Don't touch it either way.",
@@ -59,11 +59,11 @@
     "choices": [
       {
         "text": "Go all in. Day and night, no holding back.",
-        "result_text": "{name} ground through it. The company grew fast, and so did the equity value.\nBut health bottomed out, and the face in the mirror was always exhausted.\nThe price of limitless opportunity is always paid in body and time."
+        "result_text": "{name} ground through it. The company grew fast, and so did the equity value.\nBut health bottomed out, and the face in the mirror was always exhausted."
       },
       {
         "text": "Keep a sustainable pace.",
-        "result_text": "{name} decided not to overextend. Kept health intact, kept showing up steadily.\nAvoided burnout — but drifted slightly from the core team over time.\nTo last, he has to protect something — and that means giving something up too."
+        "result_text": "{name} decided not to overextend. Kept health intact, kept showing up steadily.\nAvoided burnout — but drifted slightly from the core team over time."
       }
     ]
   }

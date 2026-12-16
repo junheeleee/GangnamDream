@@ -8,10 +8,10 @@
   },
   "day": {
     "ko": "달력을 넘기다 하루 종일 ‘김민준’이라고만 적힌 날을 찾았다. 그날 몇 시에 일어났더라. 민준은 이번 토요일에도 자기 이름을 썼다. 저녁엔 뭘 할까.",
-    "en": "He came across a whole day marked just “Kim Minjun.” How late had he slept that day? He put his name down for this Saturday too. There was one thing he wanted to do that evening.",
-    "ja": "予定表に一日中「キム・ミンジュン」とだけ書いた日があった。あの日、何時に起きたっけ。今度の土曜にも自分の名前を書いた。夜に一つ、やりたいことがあった。",
-    "zh-CN": "日历上有一天只写着Kim Minjun三个字。那天睡到了几点来着？他在这周六也写上了自己的名字。晚上有件事，他一直想做。",
-    "zh-TW": "行事曆上有一天只寫著Kim Minjun三個字。那天睡到了幾點來著？他在這週六也寫上了自己的名字。晚上有件事，他一直想做。"
+    "en": "He came across a whole day marked just “Kim Minjun.” How late had he slept that day? He put his name down for this Saturday too. What would he do that evening?",
+    "ja": "予定表に一日中「キム・ミンジュン」とだけ書いた日があった。あの日、何時に起きたっけ。今度の土曜にも自分の名前を書いた。夜は何をしよう。",
+    "zh-CN": "日历上有一天只写着Kim Minjun三个字。那天睡到了几点来着？他在这周六也写上了自己的名字。晚上做点什么呢？",
+    "zh-TW": "行事曆上有一天只寫著Kim Minjun三個字。那天睡到了幾點來著？他在這週六也寫上了自己的名字。晚上做點什麼呢？"
   },
   "trade": {
     "ko": "매도 내역 두 건을 나란히 띄운다",
@@ -29,10 +29,10 @@
   },
   "trade_open": {
     "ko": "종이를 접어 금액을 가렸다. 날짜만 보니까 둘 다 팔기 잘한 것 같았다. 한쪽만 펴 놓고 그 주에 나온 공시부터 다시 읽어 보기로 했다.",
-    "en": "He folded the paper over the amounts. Going by the dates, both sales looked sensible. He could go through the filings for one week tonight.",
-    "ja": "紙を折って金額を隠した。日付だけならどちらもいい売り時に思えた。今夜は片方だけ開いて、その週の開示資料を読み返すことにした。",
-    "zh-CN": "把纸折起来盖住金额，光看日期，两次好像都卖对了。今晚只摊开一边，从那周的公告读起。",
-    "zh-TW": "把紙折起來蓋住金額，光看日期，兩次好像都賣對了。今晚只攤開一邊，從那週的公告讀起。"
+    "en": "He folded the paper over the amounts. Going by the dates alone, both sales looked well timed. He unfolded one side and decided to start with that week's filings.",
+    "ja": "紙を折って金額を隠した。日付だけならどちらもいい売り時に思えた。片方だけ開いて、その週の開示資料から読み返すことにした。",
+    "zh-CN": "把纸折起来盖住金额，光看日期，两次好像都卖对了。他只摊开一边，决定从那周的公告读起。",
+    "zh-TW": "把紙折起來蓋住金額，光看日期，兩次好像都賣對了。他只攤開一邊，決定從那週的公告讀起。"
   },
   "trade_again": {
     "ko": "지난해에 두 줄 지운 자리가 빛에 비쳤다. ‘공시 보고 매도.’ 눌러 쓴 글씨가 종이 뒷면에 고스란히 읽혔다. 새로 쓰는 매매 일지 맨 위에 한 칸을 더 그었다.",
@@ -126,7 +126,7 @@
     "zh-TW": "改成「到家了就睡吧」"
   },
   "bet_0": {
-    "ko": "쓰고 보니 이걸 읽고 있으면 휴대폰은 당연히 손에 있었다. 그래도 저장했다.",
+    "ko": "써 놓고 보니 우스웠다. 이 알람을 읽는 순간이면 휴대폰은 이미 손에 들려 있다. 그래도 저장했다.",
     "en": "It dawned on him that he'd have to be holding the phone to read that. He saved it anyway.",
     "ja": "これを読めるなら携帯は手にある。書いてから気づいたが、そのまま保存した。",
     "zh-CN": "写完才发现，能看到这句话，手机肯定就在手上。他还是按了保存。",
@@ -161,9 +161,9 @@
     "zh-TW": "幫Daeun量廚房"
   },
   "daeun_start": {
-    "ko": "다은이 보내온 집 사진에는 부엌만 세 장이었다. “여기서 둘이 밥하면 한 명은 계속 비켜 줘야 할 것 같은데.”\n\n민준은 지금 사는 곳에서 자기가 설 자리만큼 줄자를 늘였다. 전화기 너머에서 다은이 웃었다. “팔꿈치도 넣었어요?”",
+    "ko": "다은이 보내온 집 사진에는 부엌만 세 장이었다. “여기서 둘이 밥하면 한 명은 계속 비켜 줘야 할 것 같은데요.”\n\n민준은 지금 사는 곳에서 자기가 설 자리만큼 줄자를 늘였다. 전화기 너머에서 다은이 웃었다. “팔꿈치도 넣었어요?”",
     "en": "Daeun sent three pictures of the kitchen alone. “If we cooked together in there, one of us would be dodging the other the whole time.”\n\nMinjun stretched out a tape measure to see how much room he took up at home. She laughed over the phone. “Did you count your elbows?”",
-    "ja": "ダウンから届いた物件の写真は台所だけで三枚あった。「二人で料理したら、ずっとどっちかがよけてそう」\n\n今の部屋で自分の立つ幅までメジャーを伸ばした。電話の向こうでダウンが笑った。「ひじも入れました？」",
+    "ja": "ダウンから届いた物件の写真は台所だけで三枚あった。「二人で料理したら、ずっとどちらかがよけていないといけなさそうですね」\n\n今の部屋で自分の立つ幅までメジャーを伸ばした。電話の向こうでダウンが笑った。「ひじも入れました？」",
     "zh-CN": "Daeun发来的房源照片，光厨房就有三张。“两个人一起做饭，恐怕总得有个人让路。”\n\nMinjun在住处拉开卷尺，量了量自己站着占多宽。电话那头她笑了。“算上胳膊肘了吗？”",
     "zh-TW": "Daeun傳來的房子照片，光廚房就有三張。「兩個人一起做飯，恐怕總得有個人讓路。」\n\nMinjun在住處拉開捲尺，量了量自己站著占多寬。電話那頭她笑了。「算進手肘了嗎？」"
   },
@@ -224,25 +224,25 @@
     "zh-TW": "給兩個人各畫一條圍裙"
   },
   "daeun_0": {
-    "ko": "다은이 옆에 조그만 네모를 그려 보냈다. “이건 발판. 내가 씻을 땐 좀 높아서.” 민준이 싱크대를 조금 내렸다.",
-    "en": "Daeun added a little square. “My step stool. That sink's a bit high for me.” Minjun lowered the sink.",
-    "ja": "小さな四角が描き足された。「私の踏み台。ちょっと高いから」。ミンジュンは流しを少し下げた。",
+    "ko": "다은이 옆에 조그만 네모를 그려 보냈다. “이건 발판이에요. 제가 설거지할 땐 싱크대가 좀 높아서요.” 민준이 싱크대를 조금 내렸다.",
+    "en": "Daeun added a little square and sent it back. “That's my step stool. The sink's a bit high when I do the dishes.” Minjun lowered the sink.",
+    "ja": "小さな四角が描き足されて届いた。「これは踏み台です。洗い物のとき、流しがちょっと高くて」。ミンジュンは流しを少し下げた。",
     "zh-CN": "Daeun添了个小方块。“这是脚凳。水槽对我有点高。”Minjun把水槽画低了些。",
     "zh-TW": "Daeun添了個小方塊。「這是腳凳。水槽對我有點高。」Minjun把水槽畫低了些。"
   },
   "daeun_1": {
-    "ko": "그림을 보낸 지 얼마 안 돼 전화가 왔다. “내 거 주머니 좀 크게 그려 줘요. 전화기 자꾸 빠져.”",
-    "en": "His phone rang almost immediately. “Can you make my pocket bigger? My phone keeps falling out.”",
-    "ja": "送ってすぐ電話が鳴った。「私のポケット、もう少し大きくして。携帯が落ちちゃうから」",
-    "zh-CN": "图刚发过去，电话就来了。“我的口袋画大点吧，手机老掉出来。”",
-    "zh-TW": "圖剛傳過去，電話就來了。「我的口袋畫大點吧，手機老掉出來。」"
+    "ko": "그림을 보낸 지 얼마 안 돼 전화가 왔다. “제 앞치마 주머니 좀 크게 그려 줘요. 전화기가 자꾸 빠져요.”",
+    "en": "His phone rang almost immediately. “Can you draw my apron pocket bigger? My phone keeps falling out.”",
+    "ja": "送ってすぐ電話が鳴った。「私のエプロンのポケット、もう少し大きく描いてください。携帯がすぐ落ちちゃうんです」",
+    "zh-CN": "图刚发过去，电话就来了。“把我围裙的口袋画大点吧，手机老掉出来。”",
+    "zh-TW": "圖剛傳過去，電話就來了。「把我圍裙的口袋畫大一點吧，手機老是掉出來。」"
   },
   "daeun_end0": {
-    "ko": "그림을 뒤집자 싱크대가 세 겹이었다. 높이가 조금씩 달랐다. 맨 아래 것 옆에 다은이 그린 발판이 있었다.",
-    "en": "On the back he could make out three sinks at slightly different heights. Beside the lowest one was Daeun's little stool.",
-    "ja": "裏返すと流しの線が少しずつ高さを変えて三本。いちばん下の線の横にダウンの踏み台があった。",
-    "zh-CN": "翻到纸背，水槽的线有三道，高度都不一样。最低的那道旁边是Daeun画的小脚凳。",
-    "zh-TW": "翻到紙背，水槽的線有三道，高度都不一樣。最低的那道旁邊是Daeun畫的小腳凳。"
+    "ko": "종이를 뒤집어 보니 지우고 다시 그린 싱크대 자국이 세 겹 비쳤다. 높이가 조금씩 달랐다. 맨 아래 것 옆에는 다은의 사진을 보고 옮겨 그린 발판이 있었다.",
+    "en": "When he turned the paper over, three erased sinks showed through, each at a slightly different height. Beside the lowest was the stool he'd copied from Daeun's photo.",
+    "ja": "紙を裏返すと、消しては描き直した流しの跡が三本透けていた。高さが少しずつ違う。いちばん下の横には、ダウンの写真を見て写した踏み台があった。",
+    "zh-CN": "把纸翻过来，擦掉重画的水槽留下三道印子，高度各不相同。最低的那道旁边，是他照着Daeun的照片描下来的小脚凳。",
+    "zh-TW": "把紙翻過來，擦掉重畫的水槽留下三道痕跡，高度各不相同。最低的那道旁邊，是他照著Daeun的照片描下來的小腳凳。"
   },
   "daeun_end1": {
     "ko": "종이를 접으려다 민준이 손을 멈췄다. 다은의 앞치마 주머니가 너무 커져서 둘이 손을 한쪽씩 넣고 있었다.",
@@ -259,18 +259,18 @@
     "zh-TW": "和Jiyeon通著電話互換回家路線"
   },
   "jiyeon_start": {
-    "ko": "“지금부터 내가 가는 대로 가 봐요. 나는 그쪽이 가는 대로 갈게요.”\n\n지연이 오른쪽이라고 했다. 민준은 오른쪽을 봤다. 세탁소였다. 잠시 뒤 지연이 물었다. “혹시 거기도 막혔어요?”",
-    "en": "“Try going where I tell you. I'll follow your directions here.”\n\nJiyeon told him to go right. He looked right. A dry cleaner's. After a pause she asked, “Dead end for you too?”",
-    "ja": "「私が言う通りに歩いてみて。私もそっちの言う通りにするから」\n\nジヨンは右と言った。右はクリーニング店だった。少しして「そっちも行き止まり？」と聞かれた。",
-    "zh-CN": "“你照我说的走。我在这边听你指路。”\n\nJiyeon说往右。右边是家干洗店。过了一会儿她问：“你那边也没路了？”",
-    "zh-TW": "「你照我說的走。我在這邊聽你指路。」\n\nJiyeon說往右。右邊是家洗衣店。過了一會兒她問：「你那邊也沒路了？」"
+    "ko": "지연이 놀이를 하나 내놓았다. 각자 자기 동네에서, 상대가 알려 주는 길로만 걸어 보자는 것이었다.\n\n지연이 오른쪽이라고 했다. 민준은 오른쪽을 봤다. 세탁소였다. 잠시 뒤 지연이 물었다. 그쪽도 막다른 길이냐고.",
+    "en": "Jiyeon had a game for them. Each would walk their own neighborhood, going only where the other said.\n\nJiyeon told him to go right. He looked right. A dry cleaner's. After a moment she asked whether he'd hit a dead end too.",
+    "ja": "ジヨンが遊びを一つ持ちかけた。それぞれ自分の町で、相手が言う道だけを歩いてみようというのだ。\n\nジヨンは右と言った。右を見ると、クリーニング店だった。少しして、そっちも行き止まりなのかとジヨンが聞いてきた。",
+    "zh-CN": "Jiyeon出了个主意：两人各在自己那一带走，只按对方指的路走。\n\nJiyeon说往右。Minjun往右一看，是家干洗店。过了一会儿，Jiyeon问他那边是不是也走到头了。",
+    "zh-TW": "Jiyeon出了個主意：兩人各在自己那一帶走，只照對方指的路走。\n\nJiyeon說往右。Minjun往右一看，是家洗衣店。過了一會兒，Jiyeon問他那邊是不是也走到底了。"
   },
   "jiyeon_open": {
-    "ko": "이번엔 지연이 출발하기 전에 물었다. “얼마나 걸려요?” 민준은 골목 끝 신호등을 봤다. 큰길로 가면 오 분. 빨래방을 끼고 돌아가면 십오 분쯤 더 얘기할 수 있었다.",
-    "en": "This time Jiyeon asked first. “How long will it take?” Five minutes on the main road. Going around the laundromat would give them another fifteen minutes to talk.",
-    "ja": "今度は歩き出す前に「何分かかる？」と聞かれた。大通りなら五分。コインランドリーを回れば、あと十五分ほど話せる。",
-    "zh-CN": "这回Jiyeon先问：“要走多久？”走大路五分钟，绕过自助洗衣店，还能多聊十五分钟。",
-    "zh-TW": "這回Jiyeon先問：「要走多久？」走大路五分鐘，繞過自助洗衣店，還能多聊十五分鐘。"
+    "ko": "이번엔 출발하기 전에 지연이 얼마나 걸리느냐고 물었다. 민준은 골목 끝 신호등을 봤다. 큰길로 가면 오 분. 빨래방을 끼고 돌아가면 십오 분쯤 더 얘기할 수 있었다.",
+    "en": "This time Jiyeon asked how long it would take before they set off. Minjun looked at the light at the end of the alley. Five minutes on the main road. Going around the laundromat would give them another fifteen minutes to talk.",
+    "ja": "今度は歩き出す前に、何分かかるのかとジヨンが聞いた。大通りなら五分。コインランドリーを回れば、あと十五分ほど話せる。",
+    "zh-CN": "这回出发前，Jiyeon问他要走多久。走大路五分钟，绕过自助洗衣店，还能多聊十五分钟。",
+    "zh-TW": "這回出發前，Jiyeon問他要走多久。走大路五分鐘，繞過自助洗衣店，還能多聊十五分鐘。"
   },
   "jiyeon_left": {
     "ko": "큰길로 가서 먼저 전화를 끊는다",
@@ -289,23 +289,23 @@
   "jiyeon_mark0": {
     "ko": "끊자마자 사진이 왔다. 동네 세탁소 앞에 지연의 구두 끝 두 짝. 그 밑에 ‘나도 도착.’",
     "en": "A photo arrived as soon as he hung up. The tips of Jiyeon's shoes outside a dry cleaner's. “I'm here too.”",
-    "ja": "切った途端に写真が届いた。クリーニング店の前にジヨンの靴のつま先。「私も着いた」",
+    "ja": "切った途端に写真が届いた。クリーニング店の前にジヨンの靴のつま先。「私も到着」",
     "zh-CN": "刚挂断就收到了一张照片。干洗店门前，Jiyeon的一双鞋尖。“我也到了。”",
     "zh-TW": "剛掛斷就收到了一張照片。洗衣店門前，Jiyeon的一雙鞋尖。「我也到了。」"
   },
   "jiyeon_mark1": {
-    "ko": "“그럼 나도 한 바퀴 더.” 건조기가 다 돌아갔다는 멜로디가 들렸다. 민준이 서 있는 쪽에서 한 번, 수화기에서 조금 늦게 한 번.",
-    "en": "“One more lap for me too.” A dryer played its little tune. First beside him, then a beat later over the phone.",
-    "ja": "「じゃあ私ももう一周」。乾燥機の終了音がした。すぐ横で一度、少し遅れて電話の向こうでもう一度。",
-    "zh-CN": "“那我也再走一圈。”烘干机的提示曲在身旁响了一遍，过了一拍，听筒里又响了一遍。",
-    "zh-TW": "「那我也再走一圈。」烘衣機的提示音在身旁響了一遍，慢了一拍，聽筒裡又響了一遍。"
+    "ko": "지연도 한 바퀴 더 돌겠다고 했다. 건조기가 다 돌아갔다는 멜로디가 들렸다. 민준이 서 있는 쪽에서 한 번, 수화기에서 조금 늦게 한 번.",
+    "en": "Jiyeon said she'd do another lap too. A dryer played its little tune. First beside him, then a beat later over the phone.",
+    "ja": "ジヨンも、もう一周すると言った。乾燥機の終了音がした。すぐ横で一度、少し遅れて電話の向こうでもう一度。",
+    "zh-CN": "Jiyeon说她也再走一圈。烘干机的提示曲在身旁响了一遍，过了一拍，听筒里又响了一遍。",
+    "zh-TW": "Jiyeon說她也再走一圈。烘衣機的提示音在身旁響了一遍，慢了一拍，聽筒裡又響了一遍。"
   },
   "jiyeon_again": {
-    "ko": "지연이 작년 통화 목록을 캡처해 보냈다. “내가 제일 많이 한 말이 뭔지 알아요? 다 왔어요?” 민준은 답장을 쓰다 밖으로 나갔다. 신호가 마침 바뀌었다.",
-    "en": "Jiyeon sent a screenshot of last year's calls. “Know what I asked you the most? Are you there yet?” Minjun started a reply and stepped outside. The light had just changed.",
-    "ja": "去年の通話履歴が送られてきた。「私の口癖、わかる？　もう着いた？」返事を書きながら外に出ると、ちょうど信号が変わった。",
-    "zh-CN": "Jiyeon发来去年的通话记录截图。“知道我问得最多的一句是什么吗？你到了吗？”Minjun边回消息边走出去，恰好变灯了。",
-    "zh-TW": "Jiyeon傳來去年的通話紀錄截圖。「知道我問得最多的一句是什麼嗎？你到了嗎？」Minjun邊回訊息邊走出去，恰好變燈了。"
+    "ko": "지연이 작년 대화창을 캡처해 보냈다. 지연이 보낸 말풍선이 거의 다 같은 말이었다. ‘도착?’ 민준은 답장을 쓰다 밖으로 나갔다. 신호가 마침 바뀌었다.",
+    "en": "Jiyeon sent a screenshot of last year's messages. Nearly every bubble from her said the same thing. “Home yet?” Minjun started a reply and stepped outside. The light had just changed.",
+    "ja": "ジヨンが去年のトーク画面をスクショして送ってきた。ジヨンの吹き出しは、ほとんどが同じ一言だった。「到着？」。返事を書きながら外に出ると、ちょうど信号が変わった。",
+    "zh-CN": "Jiyeon发来去年聊天记录的截图。她发的气泡几乎都是同一句：“到了？”Minjun边回消息边走出去，恰好变灯了。",
+    "zh-TW": "Jiyeon傳來去年聊天紀錄的截圖。她傳的對話框幾乎都是同一句：「到了？」Minjun邊回訊息邊走出去，剛好變燈了。"
   },
   "jiyeon_a": {
     "ko": "건너편에서 신호등 소리를 녹음한다",
@@ -329,16 +329,16 @@
     "zh-TW": "他先聽了一遍，自己的喘氣聲蓋過了提示音。他又過了一次馬路，這次站穩了才錄。"
   },
   "jiyeon_1": {
-    "ko": "두 번 재서 느린 쪽을 보냈다. 답장이 왔다. “가는 길에 뭐 사 먹은 시간도 들어간 거죠?”",
-    "en": "He timed it twice and sent the slower one. “That includes stopping for a snack, right?” she wrote back.",
-    "ja": "二度計って遅いほうを送った。「途中で買い食いした時間も入ってるよね？」と返ってきた。",
-    "zh-CN": "他走了两次，把慢的那次发过去。“这也算上半路买吃的时间了吧？”她回道。",
-    "zh-TW": "他走了兩次，把慢的那次傳過去。「這也算上半路買吃的時間了吧？」她回道。"
+    "ko": "두 번 재서 느린 쪽을 보냈다. 답장이 왔다. ‘사 먹은 시간도 포함?’",
+    "en": "He timed it twice and sent the slower one. “Snack stop included?” she wrote back.",
+    "ja": "二度計って遅いほうを送った。「買い食いの時間も込み？」と返ってきた。",
+    "zh-CN": "他走了两次，把慢的那次发过去。她回：“买吃的时间也算进去了？”",
+    "zh-TW": "他走了兩次，把慢的那次傳過去。她回：「買吃的時間也算進去了？」"
   },
   "jiyeon_end0": {
-    "ko": "녹음 두 개 중에 민준이 남겨 둔 건 처음 것이었다. 숨을 고른 다음 자기도 모르게 “다 왔어” 하고 웃는 소리가 거기 들어 있었다.",
-    "en": "He kept the first recording. After he caught his breath he could hear himself laughing and saying, “I'm here.”",
-    "ja": "残しておいたのは最初の録音だった。息を整えたあと、思わず「着いたよ」と笑う自分の声が入っていた。",
+    "ko": "녹음 두 개 중에 민준이 남겨 둔 건 처음 것이었다. 숨을 고른 다음 자기도 모르게 “도착.” 하고 웃는 소리가 거기 들어 있었다.",
+    "en": "He kept the first recording. After he caught his breath, he could hear himself laugh and say, “Home.”",
+    "ja": "残しておいたのは最初の録音だった。息を整えたあと、思わず「到着」と笑う自分の声が入っていた。",
     "zh-CN": "他留下了第一段录音。喘匀了气，他在里面笑着说了声“到了”。",
     "zh-TW": "他留下了第一段錄音。喘勻了氣，他在裡面笑著說了聲「到了」。"
   },
@@ -421,7 +421,7 @@
   },
   "job_0": {
     "ko": "“제가 고친 대로 해도 돼요?” “그래야지.” 민준이 추천 사유를 쓰는 동안 후배는 벌써 첫날 쓸 종이를 뽑아 왔다.",
-    "en": "“Can I teach it my way?” “I'd count on it.” Before he finished writing the recommendation his junior had printed the handouts.",
+    "en": "“Can I teach it my way?” “That's the idea.” Before he finished writing the recommendation, his junior had printed the handouts.",
     "ja": "「直した通りでいいですか？」「もちろん」。推薦理由を書き終わる前に後輩はもう資料を印刷していた。",
     "zh-CN": "“按我改的教行吗？”“就该这么教。”推荐理由还没写完，后辈已经把讲义印好了。",
     "zh-TW": "「照我改的教行嗎？」「就該這麼教。」推薦理由還沒寫完，後輩已經把講義印好了。"
@@ -532,7 +532,7 @@
     "zh-TW": "水氣糊住了鏡頭。等他用袖口擦乾淨，蒸蛋已經塌了一半。"
   },
   "mother_end0": {
-    "ko": "엄마 휴대폰 배경에 까만 냄비가 보였다. “이거 보면 니가 주방에서 얼마나 당황했을꼬 싶어서 웃음이 난다.”",
+    "ko": "엄마 휴대폰 배경에 까만 냄비가 보였다. “이거 볼 때마다 니 그 부엌에서 얼마나 허둥댔을까 싶어가 웃음이 난다.”",
     "en": "The blackened pot was Mom's wallpaper. “I keep picturing the look on your face in that kitchen. Makes me laugh every time.”",
     "ja": "母の待ち受けは真っ黒な鍋だった。「台所で慌ててる顔が浮かんでねえ。何度見ても笑っちゃう」",
     "zh-CN": "妈妈的手机壁纸是那口黑锅。“一看就想起你在厨房里手忙脚乱的样子，每次都想笑。”",
@@ -553,7 +553,7 @@
     "zh-TW": "一個人去看電影"
   },
   "solo_start": {
-    "ko": "상영 시간이 사십 분인 영화를 골랐다. 매표소에서 표를 두 장 줬다. 한 장은 뒷면에 감상을 적어 붙이는 거랬다. 벌써 앞사람이 쓴 글이 보였다. ‘여기 의자 좀 고쳐 주세요.’",
+    "ko": "상영 시간이 사십 분인 영화를 골랐다. 매표소에서 표를 두 장 줬다. 한 장은 뒷면에 감상을 적어 벽에 붙이는 거랬다. 벽에는 벌써 남이 붙인 표가 있었다. ‘여기 의자 좀 고쳐 주세요.’",
     "en": "He picked a forty-minute film. The clerk gave him two tickets. He could post a review on the back of one. Someone had already written, “Please fix this seat.”",
     "ja": "四十分の映画を選んだ。券を二枚渡された。一枚は裏に感想を書いて貼るためだ。前の人の感想が見えた。「ここの椅子、直してください」",
     "zh-CN": "他挑了部四十分钟的电影。售票员给了两张票，其中一张可以在背面写影评贴出来。前面的人写的是“请修一下这把椅子”。",
@@ -581,14 +581,14 @@
     "zh-TW": "貼上嘎吱作響的座位號碼"
   },
   "solo_mark0": {
-    "ko": "‘갈 때 문 잠그지 마.’ 옆에 누가 영화 제목을 물어 놨다. 민준은 두 걸음 돌아와 제목을 적었다.",
-    "en": "“Don't lock up when you go.” Someone asked for the title as he walked away. He doubled back and wrote it down.",
+    "ko": "‘갈 때 문 잠그지 마.’ 붙이고 돌아서는데 누가 무슨 영화냐고 물었다. 민준은 두 걸음 돌아와 표 귀퉁이에 제목을 적었다.",
+    "en": "“Don't lock up when you go.” As he turned away, someone asked what film it was. He came back two steps and wrote the title in the corner.",
     "ja": "「帰りに鍵をかけないで」。題名を聞かれて二歩戻り、横に書き足した。",
     "zh-CN": "“走时别锁门。”有人问片名，他往回走了两步，补在旁边。",
     "zh-TW": "「走時別鎖門。」有人問片名，他往回走了兩步，補在旁邊。"
   },
   "solo_mark1": {
-    "ko": "매표소에서 손이 나왔다. 빨간 펜이었다. “그 줄 다른 데도 좀 찍어 주실래요?”",
+    "ko": "매표소 창구에서 빨간 펜을 든 손이 나왔다. “그 줄에 삐걱대는 자리가 또 있으면 표시 좀 해 주실래요?”",
     "en": "A hand held out a red pen from the booth. “Could you mark any others in that row?”",
     "ja": "窓口から赤ペンが差し出された。「同じ列でほかにもあれば印をお願いします」",
     "zh-CN": "窗口伸出一只手，递来一支红笔。“那排还有别的坏座位吗？也帮忙标一下吧。”",

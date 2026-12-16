@@ -523,7 +523,7 @@
       },
       {
         "text": "Tell Daeun he will go alone and arrive at the family table",
-        "result_text": "{name} wrote to Daeun, ‘I will keep this as a place where I answer alone today.’ She did not call that an agreement. She replied, \"Do not say you chose it because of me.\"\n\n{name} entered the restaurant before six and sat across from Dad. The chair beside him stayed empty."
+        "result_text": "{name} texted Daeun: ‘I'll go alone today.’ She didn't write that she agreed. She replied, \"Just don't say you chose this because of me.\"\n\n{name} entered the restaurant before six and sat across from Dad. The chair beside him stayed empty."
       },
       {
         "text": "Cancel the restaurant and go to the paid site at five",

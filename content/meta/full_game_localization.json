@@ -70164,8 +70164,8 @@
         "target_sha256": "15b185df09ca6bf97ec24dca46b333b6c5d6f257aeeeb3421e067f89d6d32b7d"
       },
       "events:arc_y4_family_partner_collision:/choices/1/result_text": {
-        "source_sha256": "edc4f9ac56e9e815c17b495623151434905264a1b66335e0adb85971d3cc9acf",
-        "target_sha256": "201b5981bda8d923c57cb45fd09841efcc3237c317c2ff87e9aa8a00308900d1"
+        "source_sha256": "38b48ad4b8ddf9f80718a384b0ed54c6ef8ebac3bed3488f660620b8e4ecd4c6",
+        "target_sha256": "fff0bf5420625d9061e9a0fc4ce2db3984a61294f6af6e0be8e888844a9b7dc5"
       },
       "events:arc_y4_family_partner_collision:/choices/1/text": {
         "source_sha256": "4f765856c1a5f95d74253b235c57a1761f66e79c86ace3e9ebaca310dd6dedce",
@@ -105824,16 +105824,16 @@
         "target_sha256": "6f2f4ae7dcf138802d8460757c101dbf7bfe77c0405c9e859ed5c6560c32c66a"
       },
       "events:amb_health_00:/choices/0/result_text": {
-        "source_sha256": "7a0f09a2168022093e743817e28ac218f6ed41accdadf648df75a2d36b240776",
-        "target_sha256": "2c5ed6d10cfa09552d5b97f11a45f7413ca8443e8f3df29dceb7cf7c7af9ac10"
+        "source_sha256": "58f812d90ba498b1f141435a98f50039530a6632ff7b7a2e762b97018c670bf8",
+        "target_sha256": "ffe0484de7fc70c1935fcd2758126d05b279779ecdc98ec1f9a537c96dce9c86"
       },
       "events:amb_health_00:/choices/0/text": {
         "source_sha256": "7d34c11743c3ad1b0e508a732d5b2810584c414101df111c8aa7cfda4a101475",
         "target_sha256": "459a02aa5c0a9bdc6b72d4fefa650b1b1940c557c295338139cb78fa79a2011b"
       },
       "events:amb_health_00:/choices/1/result_text": {
-        "source_sha256": "8cce1e0ce8d428a8573ba6e7cfb07d19827fd95e9be62c3aef0e58afdee2e5ea",
-        "target_sha256": "dbb01b702808221e2ab97e9bdc87991a634560c6a15500fc4c749ebcae31edd3"
+        "source_sha256": "2be82425e49d3a3095afebd650318a4d6d1539c60c8b0719bb294e7ac932a950",
+        "target_sha256": "dc1e4fcfd01f439055ac2c1616e4329c5cbe7d131aac6c78a4b140e4445bb630"
       },
       "events:amb_health_00:/choices/1/text": {
         "source_sha256": "a660ca20dfc51fe3f98bcd46cfe0d397eec4619d157ffe1b416c801e549b9e9a",
@@ -105856,8 +105856,8 @@
         "target_sha256": "fc7d26287305102397ab5427c4dc111c005df76d05bc578250247970e47fa216"
       },
       "events:amb_hoesik_00:/choices/1/result_text": {
-        "source_sha256": "f978045a3a9562fcf1bb52d92fbd54bc39f9ca2dd1ac67a7e2757e95f17e7b8c",
-        "target_sha256": "5f727e3fe3d2523be70331860b94f46eb006b4e0fb596b7baa95f67f095f744f"
+        "source_sha256": "674433b9acc4ad6857e049a783faff3e016543c061b438769a8d4c055c54333b",
+        "target_sha256": "03cb2e69b6acf7be2af3cb6293b147a151e06898b17a72623792b44b27a69829"
       },
       "events:amb_hoesik_00:/choices/1/text": {
         "source_sha256": "1795d522e4d54825eaec0b569d739d9955603e6b74254f426cec06e5be533b23",
@@ -105880,16 +105880,16 @@
         "target_sha256": "a31cefb663aa5708f63dab4f5be465177db1bdc3474b5b1ab2157b49dc52bfa9"
       },
       "events:amb_hoesik_dodge:/choices/0/result_text": {
-        "source_sha256": "4895189d6eb4d02f48dbc157b554c8b687a869b8c07feaff8e14a281bae824f2",
-        "target_sha256": "3fa0bf0b83600a1e2fedaf6f28f1e7694fea86f0c690609ccfd15528132bf89f"
+        "source_sha256": "4e932886eda96c8773a63f539a3bf957c1d0005c7218546be07ac7795339728a",
+        "target_sha256": "9254b14c1ef1480891ece386b1ecd6f1ac25643ec744522f6f54776ab5495f52"
       },
       "events:amb_hoesik_dodge:/choices/0/text": {
         "source_sha256": "e34e01f19f9c257ecc559efa28f7edf93e91bb395299e78dfa17c5312f04ea30",
         "target_sha256": "f8cb5919e77febddfd1679719ab9b3adf2723f78fac0a13d48378ce7db6e3134"
       },
       "events:amb_hoesik_dodge:/choices/1/result_text": {
-        "source_sha256": "018f15f251d7d076735594a3cefc205bc24a246127e2408a618674e662b1fabe",
-        "target_sha256": "1c7f6dfdb2aa48b8782ca209eb82a6bc42871bf774d74a727fe42abeb2eb3f34"
+        "source_sha256": "91d4957630a68b267c40d71102d0b922bb94f3160349d5640acb96e2b73772a7",
+        "target_sha256": "6aab4fde07d6a83ae84d43e140ae37c77173e2d8e3722944c75a21e77e9bce56"
       },
       "events:amb_hoesik_dodge:/choices/1/text": {
         "source_sha256": "24f11e4a3f39e7d0736c44753b4206d451a22095a0bc2618b49a89ea3e51edc4",
@@ -105904,16 +105904,16 @@
         "target_sha256": "749bad7e241de3c0d01b6cd3ff699e73f9c0c9a0af5d7c9d24f1c39c36d9a3a3"
       },
       "events:amb_hoesik_drink:/choices/0/result_text": {
-        "source_sha256": "aec5c8bab62060cdaa2ceb840139476b7518489f0947ca046346fcdc369befbb",
-        "target_sha256": "82e3a81c4cb1ad12e43b4c4e1fc6107090a5e4eb09b44917670ef9b6060028dc"
+        "source_sha256": "833068c56f4aae9d4f2d09ba4a45a95032e57a4c82a2e0f52204855c49e0756a",
+        "target_sha256": "58dd4239cd790261e73f42e2f6931d6008d047171a45d2ac14b84e19a4639ab0"
       },
       "events:amb_hoesik_drink:/choices/0/text": {
         "source_sha256": "a45f61c2f7460983f5e0140b3037689deef2062b094dcc8e5a761f92d5e026fc",
         "target_sha256": "39d43efcc6b5d1114a7e57edbf97bd81cca596277e8b6a29b9a139cf17a18ba8"
       },
       "events:amb_hoesik_drink:/choices/1/result_text": {
-        "source_sha256": "89126d1ba65fa6e566472972efac0985850d501d0a8f7d20d81f2d2baa632c5d",
-        "target_sha256": "e5230ae4dd4bb7674364d48693a019280879e54d9041ce72a506674b6af099cc"
+        "source_sha256": "72d11213cc975cba7bb1ac52d3f2dda9cc7ed5c5fbd73ec0d3d193a84ab3eeb6",
+        "target_sha256": "11e3b247f7347445ec2879fcb9ee46d2f6864337052bc20f48d107aec8b3d1db"
       },
       "events:amb_hoesik_drink:/choices/1/text": {
         "source_sha256": "60e64744c293dd0bfabcda5b30d09652b904bb85a9d181d77d8e2c9f119f6ea9",
@@ -106096,16 +106096,16 @@
         "target_sha256": "920a987577a708da50946e77e113a5fff3901718adac6c630c370291e7f2a54f"
       },
       "events:amb_jobswitch_in:/choices/0/result_text": {
-        "source_sha256": "1bc6fc9cd6c5d239f76649c8c29ce8936b5fd707aaf31ce3c68450342cc35feb",
-        "target_sha256": "c8d6a1b3571183145d48d33bd4490a604f885e08c878faf42f489df8d8f3d3d8"
+        "source_sha256": "595283ef8088d3e7fad6e229353d5014ce39fe7444ad5a1488b152770f2af681",
+        "target_sha256": "740946b7186805e8497c8b5fc0b9dd60b0668c96a8e63299d5ce30b65643993f"
       },
       "events:amb_jobswitch_in:/choices/0/text": {
         "source_sha256": "2a3cd631e66ef21039ac72069059e462b3e8ad9bad755fd39f8fed737ecc4834",
         "target_sha256": "fb2194ad7db796d417dc4af238ee0b6e9a5f15d75da449f13fc0a2fe540b0ab7"
       },
       "events:amb_jobswitch_in:/choices/1/result_text": {
-        "source_sha256": "6c6067566bdc9c14889fe9cfab716f1ea7defbb0acf1b9c8ca4df198e08a0ae1",
-        "target_sha256": "8dd16a91e5455b08028699a6c06d83a88e9c56fb967eb3dd964fef95aaf78902"
+        "source_sha256": "20f35c3e2514301224fcfa9e6f46fe9e696513899da38c9c4e5d064d1bf9ce2f",
+        "target_sha256": "e3104a53698715a05071feccaae0dc08f72464c557f523630c343cb99a526cef"
       },
       "events:amb_jobswitch_in:/choices/1/text": {
         "source_sha256": "eadcde80d46a0e2a8c73fd5e74041677771f179881fd525c4eee0c7f06fd769b",
@@ -106144,16 +106144,16 @@
         "target_sha256": "42b003dda8654432b596cbb9d03c6ab992e692aa321544fcb915b979866ce603"
       },
       "events:amb_mlm_aftermath:/choices/0/result_text": {
-        "source_sha256": "6cdc77462979723f8007e548b48e8037c5fb44a3553659a4da250f2529bae988",
-        "target_sha256": "1367c45c922bf1a236855a164057e80a6ee06f6ce782610a80524bd9efc1500f"
+        "source_sha256": "a15db4dc9193005c3db73cfc86f264f356f223cc953e76bde7bb580845658cde",
+        "target_sha256": "023f080a6f1a2164661d26b8c8e560868dfee062e70e3195370ad09959fa3d96"
       },
       "events:amb_mlm_aftermath:/choices/0/text": {
         "source_sha256": "2ec99923a4333ee8925d9dd01e92780a11ab9505d4cf2a5678963304a16d838f",
         "target_sha256": "50bb3436f78059366c6a6051eca3cebb2a52f80e3b765f58b840f850f8137333"
       },
       "events:amb_mlm_aftermath:/choices/1/result_text": {
-        "source_sha256": "caf1ca9f86fa1ce94fc62e1c966b68f72c7bd5b72f70f8e8c4747ebe010922b4",
-        "target_sha256": "0c390597385139e6547d207df9310856f1acb4aa673f3944c2b83951d3e15aec"
+        "source_sha256": "4d9701c02a4cf8da20846bb457e2b91146fe9b17a563021498c1eac21703c3c9",
+        "target_sha256": "8fd1306e6a5636646373f60a7726e4fb9cc7cc5d60af569c129c31ef7b7c8470"
       },
       "events:amb_mlm_aftermath:/choices/1/text": {
         "source_sha256": "e04138af46185a936e69acaf42865c78c677becdb6a936ea1d4d9b472ab3ed92",
@@ -106176,16 +106176,16 @@
         "target_sha256": "f0afaa6f0cad9e3a61029bf64c443dd54165857e6bb290c5eefb8f8051f9a25e"
       },
       "events:amb_mlm_aftermath_father_passed:/choices/0/result_text": {
-        "source_sha256": "6cdc77462979723f8007e548b48e8037c5fb44a3553659a4da250f2529bae988",
-        "target_sha256": "1367c45c922bf1a236855a164057e80a6ee06f6ce782610a80524bd9efc1500f"
+        "source_sha256": "a15db4dc9193005c3db73cfc86f264f356f223cc953e76bde7bb580845658cde",
+        "target_sha256": "023f080a6f1a2164661d26b8c8e560868dfee062e70e3195370ad09959fa3d96"
       },
       "events:amb_mlm_aftermath_father_passed:/choices/0/text": {
         "source_sha256": "2ec99923a4333ee8925d9dd01e92780a11ab9505d4cf2a5678963304a16d838f",
         "target_sha256": "50bb3436f78059366c6a6051eca3cebb2a52f80e3b765f58b840f850f8137333"
       },
       "events:amb_mlm_aftermath_father_passed:/choices/1/result_text": {
-        "source_sha256": "caf1ca9f86fa1ce94fc62e1c966b68f72c7bd5b72f70f8e8c4747ebe010922b4",
-        "target_sha256": "0c390597385139e6547d207df9310856f1acb4aa673f3944c2b83951d3e15aec"
+        "source_sha256": "4d9701c02a4cf8da20846bb457e2b91146fe9b17a563021498c1eac21703c3c9",
+        "target_sha256": "8fd1306e6a5636646373f60a7726e4fb9cc7cc5d60af569c129c31ef7b7c8470"
       },
       "events:amb_mlm_aftermath_father_passed:/choices/1/text": {
         "source_sha256": "e04138af46185a936e69acaf42865c78c677becdb6a936ea1d4d9b472ab3ed92",
@@ -106272,8 +106272,8 @@
         "target_sha256": "ff79553691ef8f8722e6bd736dc0533050121a2c72b30c055b05a9ea3420ca1f"
       },
       "events:amb_wallet_00:/choices/1/result_text": {
-        "source_sha256": "2c2d92cbd996de81ef14b74b3628f31684a5c29998a4c75df6dfe392e79c3e2d",
-        "target_sha256": "82ff425371b84322955106f28a7d1157f4f64ba563ca755b6a6166864b8b3568"
+        "source_sha256": "c9137a4ecb33b9a87491df0e978b2c97f6bfdd07ac55186f8a7c92dd15cc0820",
+        "target_sha256": "9eab893c9a1f2b20b228a30de867bbc794a6ff99313eea314d9181b0cbaf6187"
       },
       "events:amb_wallet_00:/choices/1/text": {
         "source_sha256": "9b9e64931fb22b031dc4293b82e143f13a28a2051e9b6553551f67103fbdf78c",
@@ -118306,6 +118306,322 @@
       "events:arc_y5_first_table:/title": {
         "source_sha256": "3b2fd455c69d230e67948046c8342aab378980362c78b2976bce1c7efe7e97ea",
         "target_sha256": "2d662fce159997d5be1212b3befa02f347e51726b0ebe752b3e28865ab546f30"
+      },
+      "ui:계산 손님:/계산 손님": {
+        "source_sha256": "9576a660943924dd5a5759ab58cab9fccac6cf6f5118e9b58af37cc6a348c6ed",
+        "target_sha256": "f8f3832818126d5f437ed7cd47847f6a9aecfeeaed4e39d9aa5d6e160ccd9b73"
+      },
+      "ui:저기요, 계산이요.:/저기요, 계산이요.": {
+        "source_sha256": "87952952924fcb171a481c4219842c1d6ec14d316336c361c688596d6d9ebc70",
+        "target_sha256": "6782db914dae5d8917adc7e6835797946b27b19797a57b0185a27e3ac0eb628e"
+      },
+      "ui:빠르게 스캔한다:/빠르게 스캔한다": {
+        "source_sha256": "da346f742622dfa987b3c07a7c75ec58b78901074c1ceef9bfd3c4014a1d3362",
+        "target_sha256": "db15d40d47b3ef6cb467d8990bf2b38097a0d6cd04eaeaddacbf508a14ef6940"
+      },
+      "ui:점장이 빠른 응대 기록을 보고 성과수당 2천 원을 붙였다.:/점장이 빠른 응대 기록을 보고 성과수당 2천 원을 붙였다.": {
+        "source_sha256": "f70c6bf6614a0edc78fe6b16bc522f60ed19eb8315405a1e9fb4acf2c4051e35",
+        "target_sha256": "2e094c1427542c7cb98ffead8c1fbd6b400188d32970f27e4e26707df643b901"
+      },
+      "ui:\"잠깐만요\" 다른 손님 먼저:/\"잠깐만요\" 다른 손님 먼저": {
+        "source_sha256": "faa3c3db36a9a9bad340fbff7a245e38aadf2c2bd86d18452ec3911802e7aa15",
+        "target_sha256": "32b28e449fee72fa496bd18b1ae5ec254a892e25e55a5cfb44f79ef1624898d0"
+      },
+      "ui:손님은 한숨을 쉬며 기다렸다.:/손님은 한숨을 쉬며 기다렸다.": {
+        "source_sha256": "d16869be312c8ce0b5c019838bbe93e0051418d5be5fa94aa9f900bcfd8f4116",
+        "target_sha256": "5b0fb67097e25770a0281d36f9a75a1b2789879243cdd7b8d30d008c5ad0fe06"
+      },
+      "ui:화를 내는 손님:/화를 내는 손님": {
+        "source_sha256": "2f00e9a49bceef162588c6192e9bf238f5c5db183fa86b7c7326b70c7d81dcaf",
+        "target_sha256": "1f27ea03f331c45894367d74aa14acd2c5bdec095854f960558b405cc8de153f"
+      },
+      "ui:야! 왜 이렇게 느려!:/야! 왜 이렇게 느려!": {
+        "source_sha256": "e1f250750f6c1eb10bb71fafd27f21641fdffcd2f91fe7e9ef54828ac8ee9e7b",
+        "target_sha256": "c63c6d67b1f6352443b0e3e3925c71b884623c7ad2020ef9e34282275a88635b"
+      },
+      "ui:\"죄송합니다\" 차분히 대응:/\"죄송합니다\" 차분히 대응": {
+        "source_sha256": "749020042139e42cb1b05e464af8fb94ffa075c3cba98fa59f67e5cf86b8f709",
+        "target_sha256": "42857a6caaf01b84823416523130ac8205895611120b4a138e832fc7ebcc9c50"
+      },
+      "ui:간신히 진정됐다.:/간신히 진정됐다.": {
+        "source_sha256": "577cdc407c933db31d537b974f926fcf056b97c6e0533d6c97c0c880b6e601b7",
+        "target_sha256": "336433735951fe9594b301a64915918e202c7c99ac0fa910bbcf2f5babbafc74"
+      },
+      "ui:\"많이 기다리셨죠. 바로 계산해 드릴게요\":/\"많이 기다리셨죠. 바로 계산해 드릴게요\"": {
+        "source_sha256": "7b2fda2979d203577ffe3c3ce3bd1be145fc258e5702e1c94c9b55cf603c9017",
+        "target_sha256": "8284c225250d84db8e0d541c0d971cf0024665bbb20fb0630a99246c3a70799b"
+      },
+      "ui:손님은 미안했다며 팁 천 원을 계산대에 두고 갔다.:/손님은 미안했다며 팁 천 원을 계산대에 두고 갔다.": {
+        "source_sha256": "f8c7c6ffe929666a97117c7d74e5ac9d5f4eee1b6d5eee415485f5d3d47d8093",
+        "target_sha256": "862d98dff7ad4ac9cc6dcd1f8087280fd016f1467cf0948f92f79badb7c8f1a0"
+      },
+      "ui:무시하고 다른 손님 먼저:/무시하고 다른 손님 먼저": {
+        "source_sha256": "fcf8a18db931fac667ef265480063f2ce6baa50ea58bb7a1250a47be2c580674",
+        "target_sha256": "1a153ba1498d8b9896e71a9cf7ec6923f80940c0ae89e59e29e621ba3a4fcb80"
+      },
+      "ui:손님은 점장에게 항의하겠다고 했다.:/손님은 점장에게 항의하겠다고 했다.": {
+        "source_sha256": "e469911936d1e88bc45a93932bfe3eafbbe263c517fd3fe41e1a5424b6880ebe",
+        "target_sha256": "25aa41c4c5aaae943ff0c2dd483c799b56da22e044f092d097d24e1f437e9db3"
+      },
+      "ui:단골 할머니:/단골 할머니": {
+        "source_sha256": "9b44a0877ad5a8ca81380c32773a8a04a2ca0b714ab6b14ef3b9096e9bcc2d03",
+        "target_sha256": "1d0d1220c89a31ff5ddee85c9c5511a3dc6e6f9df85b14364a6897354c4d7f09"
+      },
+      "ui:총각, 오늘 대타예요? 나는 매일 이 시간에 오는데.:/총각, 오늘 대타예요? 나는 매일 이 시간에 오는데.": {
+        "source_sha256": "77702553ae8794312b39c1b9c5eb32136eaa48a712ba5f6168d0eb3d255c0570",
+        "target_sha256": "fe14e945f788861cc245bc4756ce052e92f9ab9098150b4678236ede8b78a6c0"
+      },
+      "ui:반갑게 인사하며 응대한다:/반갑게 인사하며 응대한다": {
+        "source_sha256": "ab6ffb6a207fe4dbbb360909f8ed65434b5af26a7a65869c06da2eea034eb15a",
+        "target_sha256": "3d6cadff3071006b72ee20d14699abdb25da2ea3d68ef1b2f6ea55c5bc101e25"
+      },
+      "ui:세뱃돈 같은 거라며 주셨다.:/세뱃돈 같은 거라며 주셨다.": {
+        "source_sha256": "95fe330e68547d06db7d21dd0c1b5ecbed5bb2076c45171f97b4cf058b98709c",
+        "target_sha256": "8728a4ef132106164df09f5849e4ed8509df840b543e126af9cd818fa5d41e4c"
+      },
+      "ui:바쁜 척 빠르게 처리한다:/바쁜 척 빠르게 처리한다": {
+        "source_sha256": "55febb45583012ba61c57b5bd176b58ee303a04c84af3c0e8efe84f0c0746e29",
+        "target_sha256": "0bc39f80a1d23ddcc03abd831de24e8db68ea58fb5acd00669a5c6033c35cdf8"
+      },
+      "ui:섭섭해하셨다.:/섭섭해하셨다.": {
+        "source_sha256": "3a57935e56c05f8480caf20f7652472bc60ebc3bd33dbb30813880c9d7257dc9",
+        "target_sha256": "de6f2f313b3be449ee1ab1fb50b2e9b60b03ef8711f37a34d697d17ba095b78d"
+      },
+      "ui:취한 손님:/취한 손님": {
+        "source_sha256": "5fec7309be2fc936645888b4af16f35e98b4e64ba32b064aa23914a81c1344dd",
+        "target_sha256": "8d520e215657bf368b658fc6b5fb8a39d034c945c545edfdb7d96bda65a17b82"
+      },
+      "ui:야... 소주 어디 있어요?:/야... 소주 어디 있어요?": {
+        "source_sha256": "c2f79f104fb13a2a52920bb368d46f2df96ac7e670cbec56b28605e829229845",
+        "target_sha256": "597702d3fda4fa6fe1e7e9ba044b635993bfd869df0ed691d19bfbc240b04a77"
+      },
+      "ui:친절하게 안내한다:/친절하게 안내한다": {
+        "source_sha256": "21f22bf0ebefff047b09aa2b9a264812dd576e24a726d5f138d9e4693af9d81c",
+        "target_sha256": "de50ed3d7ef59a163a6c40466558b58406cb5547a1370c29c7094db68caa76ac"
+      },
+      "ui:고맙다며 갔다.:/고맙다며 갔다.": {
+        "source_sha256": "88a70509800ece0141b83ce065ec56766f629aa0d9d44ed409125b5ad083fdda",
+        "target_sha256": "2896e956e2a6ab1686ca1bdb6c3c6b979edfbffa86922b2044dbabf023c681cb"
+      },
+      "ui:\"많이 드신 것 같은데, 물도 같이 찾으세요?\":/\"많이 드신 것 같은데, 물도 같이 찾으세요?\"": {
+        "source_sha256": "a76d829f5a01e07ed276951b411cc54713c654be9cad1b497828beda7bb73647",
+        "target_sha256": "f8002189d4630f1bf309449aa02254224292f8d99d0280b1bf38e264e7655675"
+      },
+      "ui:손님은 고맙다며 2천 원을 계산대에 두고 갔다.:/손님은 고맙다며 2천 원을 계산대에 두고 갔다.": {
+        "source_sha256": "b63d3535530dc955a1ab5206fba91a17e2b5723e5cb3d774ce2d9fbe0b829e13",
+        "target_sha256": "65d7b3150faec6bffbeb2f3bea03a9f0fd5055b984a397f02983cacb86314b76"
+      },
+      "ui:못 본 척한다:/못 본 척한다": {
+        "source_sha256": "429e82596400eb525ada05b052cb487913d02af787ad662a52ab5eb3d9c04aa9",
+        "target_sha256": "2a878a7599f671e191c9cf60818018a073a07740a32c96633bebfa9de22f7684"
+      },
+      "ui:손님은 혼자 한참 매장을 헤맸다.:/손님은 혼자 한참 매장을 헤맸다.": {
+        "source_sha256": "51b81140111991978479734315476bb7d67eb77654a1b33c88baa5c2b477f3e5",
+        "target_sha256": "31482ace6fdfc960dc6faf357b024bbf0414511aa72d11cf91d5a7baa3199ecd"
+      },
+      "ui:교환 손님:/교환 손님": {
+        "source_sha256": "dcc415e73696a9253aaf21517f52069174b6a59e5263269b7c39440ef794b005",
+        "target_sha256": "c9d4f8c74a039a796b04fc29eac77a61b8bbe5a2a0a3e618a83164ff3f569c6e"
+      },
+      "ui:이거 어제 샀는데 불량이에요.:/이거 어제 샀는데 불량이에요.": {
+        "source_sha256": "03e1a032aae78d197f5aed00726c1f0b49c2618d3e0e0e6336f1296f52606a2b",
+        "target_sha256": "ae0662ecd4c9b145fa010dbfd447786d9f16ed678712dab9047129a1b0be6272"
+      },
+      "ui:영수증 확인 후 즉시 교환:/영수증 확인 후 즉시 교환": {
+        "source_sha256": "32fcfed3cd6d67d0869fabe7132700cbb674136faa4254da8342c0865c5a4084",
+        "target_sha256": "2ceded7dd05f555e96efdcfccc757848eb9e83f647f2aa357d7bd9cc1cf7106e"
+      },
+      "ui:점장이 교환 기록을 확인하고 성과수당 2천 원을 붙였다.:/점장이 교환 기록을 확인하고 성과수당 2천 원을 붙였다.": {
+        "source_sha256": "cda236f9c8a0893536060ac35bf96f83488d77915aabac8c4862a99c98beaf53",
+        "target_sha256": "c2f4c9a6e832febb4ea257846358bf695fb44f9d67192adca23f1775022993dc"
+      },
+      "ui:점장에게 물어봐야 한다고 설명:/점장에게 물어봐야 한다고 설명": {
+        "source_sha256": "d9dfd66f3eebec3741dc63cd3be79e0e564589044157d44b42a9f9cd7deb5162",
+        "target_sha256": "02bb28b7e9a52b8534fe86d231a0a2633e15799d5b9e2d1a9bc37458531c0fcb"
+      },
+      "ui:손님은 기다려야 한다며 불만을 보였다.:/손님은 기다려야 한다며 불만을 보였다.": {
+        "source_sha256": "3680be76977f08f16492e9c7ac05e3f3fa6960defafbf76b2ec055cd873fc632",
+        "target_sha256": "23f80c02e1fa97a8336a07872b4bdeb4e704cbb9536cf1208b3cc4b26a19ff3c"
+      },
+      "ui:택배 손님:/택배 손님": {
+        "source_sha256": "6b41f9ea07e7ebdb2dd40468a6b35fc8771e2ccceabc8dac1ba5e5480f5cd7b4",
+        "target_sha256": "f9ba642e3a8e21b852df9713b5aa5d978f688d47d5a9314efc58115d829fcdf0"
+      },
+      "ui:택배 여기 맡겼는데요.:/택배 여기 맡겼는데요.": {
+        "source_sha256": "71d0bceed0816137224c724baff0b5073d59f8a3c461ce3f46aae1a5d01faa62",
+        "target_sha256": "124787c4c86d39f80315fbf3ecaba3ca8721ab21a56a0f75aafa299d3267a627"
+      },
+      "ui:등록번호 확인 후 찾아준다:/등록번호 확인 후 찾아준다": {
+        "source_sha256": "a89591fc2b2a4885cc19828d3a3180e319dbd72674a716d62b793d28d14d3ec2",
+        "target_sha256": "1318a79031636e2267b5427352c017cf46d373f6e5529281ee9ee91ab39976ba"
+      },
+      "ui:손님은 고맙다며 팁 천 원을 두고 갔다.:/손님은 고맙다며 팁 천 원을 두고 갔다.": {
+        "source_sha256": "6c6ef1a12dd3e342b111da9f09cc397115324646712851f2d54c7d059e2b9e3b",
+        "target_sha256": "0fa5a0c591dff8ddf692f85dde6ed0b05a03235ddd5d3b7b8781ccfaa85aad56"
+      },
+      "ui:뒤에 있을 거라고 알아서 찾으라 한다:/뒤에 있을 거라고 알아서 찾으라 한다": {
+        "source_sha256": "cbe7b8273da1532b44c4317af50a7ba4ff4075c5a0c90467690bfc0ec8d0ca02",
+        "target_sha256": "4b05686c112e4e2d54218c1fd4328e174692c6f187515581ac6542c112b0038a"
+      },
+      "ui:손님은 불만스러운 표정으로 택배를 찾았다.:/손님은 불만스러운 표정으로 택배를 찾았다.": {
+        "source_sha256": "aee5769d4a4e87b0ce511ed3f1d56c674259f97f572af2b0914a47dbd3158a00",
+        "target_sha256": "74a5ceaa14e690535cd1ffc7b2e1b25f931a39a26a20f7e07ed225a4d8599ca1"
+      },
+      "ui:포인트 손님:/포인트 손님": {
+        "source_sha256": "3f8f98ec2e13b49a1957debc50c2609fc528d54e15f114d18157b8a949b74a90",
+        "target_sha256": "b33f8a15f0c7f49e1c90f44ce1f0af82d43b7d0b0d207e5fb89a83bdfc2147bc"
+      },
+      "ui:포인트 카드요! 이거 적립됐어요?:/포인트 카드요! 이거 적립됐어요?": {
+        "source_sha256": "0cc1d945986904db0a72c9e455afaed3dbc9cc99f2b47b44782b2e769c2fa765",
+        "target_sha256": "5972a478e40c2c8ed457d4fa1ba518a607526f9365ca1856e4f6c4125c3a3c5a"
+      },
+      "ui:영수증 보고 재적립 처리:/영수증 보고 재적립 처리": {
+        "source_sha256": "f01e4db79277c497417de0cb99748fdc7560360f7ece26b2e0aa71e51a219d81",
+        "target_sha256": "971e068ac2c2e5c644c0cb127ac979420bf7a8973f00c64ce90d6c444f94668a"
+      },
+      "ui:점장이 사후 적립 기록을 보고 성과수당 천 원을 붙였다.:/점장이 사후 적립 기록을 보고 성과수당 천 원을 붙였다.": {
+        "source_sha256": "ebf8122c163df089affe7ceff42ccaae504ed636b166f671115031a14926a80e",
+        "target_sha256": "4d3b2c02cbd4f3ec2a83ea9b7f5ca9c02fd700ca0dab078e5eaeea73f141d2df"
+      },
+      "ui:\"계산 전에 말씀해 주셔야 해요\":/\"계산 전에 말씀해 주셔야 해요\"": {
+        "source_sha256": "8593bd2cf2f23cc5bd848d3fe781dc38614e13f3e35939d80b2fd6ed443f0473",
+        "target_sha256": "109d703bc5d7436a41bed62d01a561ecfbff6c2f94527f76dec18aa2ef427955"
+      },
+      "ui:손님은 다시 오지 않겠다며 나갔다.:/손님은 다시 오지 않겠다며 나갔다.": {
+        "source_sha256": "a96a4e611ee338afc481cfedb43428de94d07f87e4a419b3a323939e23ec085a",
+        "target_sha256": "7795ff79f3cd3c5f0bceccd5ffce96127f454d77e5ab8bb4b3d59f4d013266ce"
+      },
+      "ui:상품 위치를 묻는 손님:/상품 위치를 묻는 손님": {
+        "source_sha256": "a1a0605f1e2854ed12d2d17ad1e3155937d01eb7703df47e4ab4a04f57b37046",
+        "target_sha256": "f79b3d64fea212134ed966d2959800ded048f00b76f24eac2ad27cf64719854b"
+      },
+      "ui:저기, 삼각김밥 어디 있어요?:/저기, 삼각김밥 어디 있어요?": {
+        "source_sha256": "1267fe34e62e1c4e19a5ef0fe380a25c327fb3e78efd901b9bc0665fbd5360d8",
+        "target_sha256": "7e25924f9b9fe1f5ebf49b3d1a83e318b005bd013674357ecd86325ca6c05290"
+      },
+      "ui:진열대까지 함께 가서 안내한다:/진열대까지 함께 가서 안내한다": {
+        "source_sha256": "116a89150f080f8dc68dca6c64aecd72e2e22b80f84f70742462b94278ba3661",
+        "target_sha256": "e9cd3380c0b6d214b5d6fb5ec8cd92b32073db2e77738962b2484c1f08f79cde"
+      },
+      "ui:방향만 손으로 가리킨다:/방향만 손으로 가리킨다": {
+        "source_sha256": "0949d0dbd63878d75c4bcbeb4fdb2aea69dde9ebcb2e5ca6ad720ecf6fac31dd",
+        "target_sha256": "da92a55a118691d61c273769e19b3222e4e036d052334744dab7b9cf9d540922"
+      },
+      "ui:찾아갔다.:/찾아갔다.": {
+        "source_sha256": "f1621e4984b2a21c55ccbe44d9f439e0823520909793625170d87182c8bf153a",
+        "target_sha256": "19dd0486ad94925a9581dca54c7a209582ccbf2b72a010287a42c251ac77d44b"
+      },
+      "ui:내일 마감인 보고서가 있는데 부장이 야근을 부탁했다.:/내일 마감인 보고서가 있는데 부장이 야근을 부탁했다.": {
+        "source_sha256": "71d3b3665d82080e00c0fc98a91b85aeab42677a0b1fb66361d541bcd411d826",
+        "target_sha256": "b59e4d3be06ed02cd90e66ca8390706c780fbfbeb1e795477f8057d32ffd4cdf"
+      },
+      "ui:자정까지 남아서 끝낸다:/자정까지 남아서 끝낸다": {
+        "source_sha256": "d9f37c3d9ace20e8bfadc93265f333753764c7a05cdb50bb4458649afff55999",
+        "target_sha256": "b6f4f6dcf220506f7154c583ef95d9728e98a321c7f9d7d4baf2f7d4be62969b"
+      },
+      "ui:초과 수당이 붙었다.:/초과 수당이 붙었다.": {
+        "source_sha256": "66a91fbf894e4e2162f35df8cd0197ae41d6e4818fc30b48bf704a09cf0e74d6",
+        "target_sha256": "9ff19e5525a881c5093fab72c22fdc0287131176858544be3c0747bfa7963e2a"
+      },
+      "ui:내 업무만 끝내고 퇴근한다:/내 업무만 끝내고 퇴근한다": {
+        "source_sha256": "64f2fd6d7a6e6b93d2aaaf65712815e5032f7e1f9ea7a68fa7c9e578d5412255",
+        "target_sha256": "0ec2c134e3b62d64775b136e4d67d23e640ec85d4b5452342b88de3bc7e15d9d"
+      },
+      "ui:원칙적이다.:/원칙적이다.": {
+        "source_sha256": "ec5c2a0303074a945b9c7edeb227e76858da317ecedb7dfb1d0f733d5c392e5f",
+        "target_sha256": "147a66101b93f0dcf03497259f9cbd624be73ff6f687a8dab33625a3c27c9114"
+      },
+      "ui:다음날 일찍 나와서 마무리하겠다 제안한다:/다음날 일찍 나와서 마무리하겠다 제안한다": {
+        "source_sha256": "ba4478b395ba2ae19bf1e5b7533c5468c105306366cacacb1a54bb78032bb126",
+        "target_sha256": "3dab4c155bcdd80e7c36d3deb61073993a4ce2754590133c1060ab8a2b10d451"
+      },
+      "ui:상사가 만족했다.:/상사가 만족했다.": {
+        "source_sha256": "853b889d80ebd1fdad344351a117578c1b08b3f0d301513b18a37c45c31add8c",
+        "target_sha256": "2beb196f894d76645ccff66496425d94c3b105b1e9b984e5f72ab4ece0d93f9f"
+      },
+      "ui:카페 마감 청소 중. 손님이 15분 전에 들어와 자리를 잡았다.:/카페 마감 청소 중. 손님이 15분 전에 들어와 자리를 잡았다.": {
+        "source_sha256": "bc5b43556c9f8d8e13dd9f890856dbbad6824990016dc3a2e889f8e1d8168a01",
+        "target_sha256": "cc4f54a049f83245dd251079df9a9fc37abea6a3e48c69467a673c144e670dcb"
+      },
+      "ui:영업시간 종료를 정중히 알린다:/영업시간 종료를 정중히 알린다": {
+        "source_sha256": "7b4559d9a7989c06d3f0e298a991ff608df6ee5e98b2759629a04a230c23e3f6",
+        "target_sha256": "f8c6bd240b76f961efa6b9a946925f76f39b01ffcc504424af16abbcb7e7b446"
+      },
+      "ui:손님이 이해하고 나갔다.:/손님이 이해하고 나갔다.": {
+        "source_sha256": "9a00fa8147848abc3d17f5fbcdab066ddfb45c6154a246eadce4e0cea8cf1157",
+        "target_sha256": "662b0a4d60fa439b9873792764b23fbf9da2cb702029d64403662d1ea3daa48d"
+      },
+      "ui:그냥 청소하면서 눈치를 준다:/그냥 청소하면서 눈치를 준다": {
+        "source_sha256": "416f892a57e97493e0fa003a73e656365d2f19ea785d5c5bc73672c0eb96a91b",
+        "target_sha256": "2f2138bf01ddcac323cd40701255115d0c48b53817bd4b768d8c2831ab5409a2"
+      },
+      "ui:분위기가 어색해졌다.:/분위기가 어색해졌다.": {
+        "source_sha256": "70cad595e3a7157506aa9dc53d542644ca80836de05156f1be4066e8af4a243b",
+        "target_sha256": "712576b87cb3e6ecf45017afaf184e819b31970d547d61b9dd39b1c2629f8b34"
+      },
+      "ui:청소를 미루고 손님이 갈 때까지 기다린다:/청소를 미루고 손님이 갈 때까지 기다린다": {
+        "source_sha256": "f6b51a2a7ea15556110e98242d8540c2d09f21338d36ef12d503d3cb3ebd1c9c",
+        "target_sha256": "b9374d001829201aa438dd8ab23d65051c0f464c7510b2e42ac8332e723a884d"
+      },
+      "ui:손님이 팁을 남기고 갔다.:/손님이 팁을 남기고 갔다.": {
+        "source_sha256": "c36422e5f49adf507accad175e1be4c45562a0f2ec0a786e4887cb41afa359c0",
+        "target_sha256": "feda2bb0c09fdc0880c01d73ad441a098102f833509ce53a10fa8bce72ab75c7"
+      },
+      "ui:오전 오픈 담당인데 키를 잃어버렸다. 30분 뒤 오픈이다.:/오전 오픈 담당인데 키를 잃어버렸다. 30분 뒤 오픈이다.": {
+        "source_sha256": "1b855296803580ca7e2c190ff8294cf93bda8ea286f462d0eaf60ae4fe282c09",
+        "target_sha256": "758eca1165b5f8120f58792af9b996e99cf7d16f337779a5855312e815342609"
+      },
+      "ui:사장에게 즉시 연락한다:/사장에게 즉시 연락한다": {
+        "source_sha256": "27f85a2dbde059e437a46ba686009eb482813cedc413aadcd6e7f593e5247d7b",
+        "target_sha256": "a57d90ec0fb45d505daf58243c2c292a0f252e31a608b23440dd5f5f15ce9cad"
+      },
+      "ui:잔소리를 들었다.:/잔소리를 들었다.": {
+        "source_sha256": "3a7a15984722905395957ccb7edbe9c3e6bcefca223e087d10c4891ed5ace7fa",
+        "target_sha256": "2952cb490d8b2e69d97ececcbf40efcc1798693fcfdc8be4f69992deaf0b24b0"
+      },
+      "ui:가방을 샅샅이 다시 뒤진다:/가방을 샅샅이 다시 뒤진다": {
+        "source_sha256": "efef59d3b6bbf842f3cffd111738f3b69d3ba1eeff0d2b6aa1c988b268407e70",
+        "target_sha256": "88389d2a753e1ac305205d8d660ff45e02bc7b77ddb812b85877b7149b0dd65b"
+      },
+      "ui:사물함 안에 있었다.:/사물함 안에 있었다.": {
+        "source_sha256": "d5301dfda3ef409d08f6b362a2b13970a997023a0608f9c5f0192536a5430181",
+        "target_sha256": "c7d9446f405cd08ee0930632ed55de9ba0707867e8668600785b42bb5fbf2110"
+      },
+      "ui:인근 직원에게 부탁한다:/인근 직원에게 부탁한다": {
+        "source_sha256": "676988db33e91170276cf5b2b289d983be7e66f27252b61cf7974e94b7462a63",
+        "target_sha256": "45294da0e060916a6bd76dc564fcfd59d54da2af50d4eea7d7a7dcd44f2cb433"
+      },
+      "ui:저녁에 커피 한 잔 샀다.:/저녁에 커피 한 잔 샀다.": {
+        "source_sha256": "afa3895ac1705912e71fdbe3f8b5dddf344a2556689d2d581799724957362914",
+        "target_sha256": "0b5a14163b70078ffb304259821be250f7d971a586269f47f8d9b9854de4633e"
+      },
+      "ui:월급날인데 사장이 이번 달 하루 늦는다고 한다. 두 번째다.:/월급날인데 사장이 이번 달 하루 늦는다고 한다. 두 번째다.": {
+        "source_sha256": "0fbe24195cdac5a824cf220a64f36cc0e0b6419cec25630a4571d95c9719d449",
+        "target_sha256": "81d745d4c109000c0b5ad1a3e9a07b8e18a86e949771746587812ed70e4c37f4"
+      },
+      "ui:그러시겠냐고 넘어간다:/그러시겠냐고 넘어간다": {
+        "source_sha256": "c43114eb1bad3c4ccb5eb7f44e837ef5e82145d8b25bb3a6ad5761d2ec91339d",
+        "target_sha256": "443123354cffc06626cb53fd419c2f8ebc138035b219084ddfb5e1bd567f499f"
+      },
+      "ui:속이 쓰리다.:/속이 쓰리다.": {
+        "source_sha256": "fac992b5c21a61deff7956da4c43d21bf728b845c248795303c3adfdc92718d9",
+        "target_sha256": "5eb247fb199d4f81f51f91edbba349809d1225e262231b7e98281745d8eb1d43"
+      },
+      "ui:근로계약서 조항을 언급하며 부탁한다:/근로계약서 조항을 언급하며 부탁한다": {
+        "source_sha256": "86cf0551ebbb35558c844b1559d43e3809b0708ebfc83981324915ac48a7acd9",
+        "target_sha256": "073b4703afd619af32d6b519c1c6d467c340c25b19f42bf3b65e836ce732db0d"
+      },
+      "ui:다음날 입금됐다.:/다음날 입금됐다.": {
+        "source_sha256": "5ae927cae5e76276b71b23d3a0aa2d42f424939d155c4350500b089233061156",
+        "target_sha256": "090d4694a01244f2524cf3d2a7cb6cd4e4e54a56c9c49c0204f9135e9fd3a6a3"
+      },
+      "ui:노동부 신고를 검토한다:/노동부 신고를 검토한다": {
+        "source_sha256": "c9747eb58746ea79ef9cbf2e600bddde529a1d3674ac5afcf8c903f7ee611f0a",
+        "target_sha256": "ee1505fe8e6ebc2af3ee760ca6dfcaec7f94ffe033315f313c2ae80a10ab1409"
+      },
+      "ui:결국 제때 입금됐다.:/결국 제때 입금됐다.": {
+        "source_sha256": "3448ab8eb89b51ed7e5f1cae6492c480fe913cfb0e6129bf64ad3ad0371821f3",
+        "target_sha256": "4774f28c18185ae564aaba932bbafacfcf9223584d2d46134704605392e56798"
       }
     },
     "zh-CN": {
@@ -126138,8 +126454,8 @@
         "target_sha256": "cb13a210ab57e79f9e86d2313e352f666f8e343839a0e1d0cff7e6fca31b2701"
       },
       "events:arc_y4_family_partner_collision:/choices/1/result_text": {
-        "source_sha256": "edc4f9ac56e9e815c17b495623151434905264a1b66335e0adb85971d3cc9acf",
-        "target_sha256": "71be85d51e7635d9e64b64be77f13cc12ea1b06247b72625b345780a40964cb4"
+        "source_sha256": "38b48ad4b8ddf9f80718a384b0ed54c6ef8ebac3bed3488f660620b8e4ecd4c6",
+        "target_sha256": "1bf100c70731ef977d4c5fee8c25850560ed149a9e856f91e7030e1370b6f226"
       },
       "events:arc_y4_family_partner_collision:/choices/1/text": {
         "source_sha256": "4f765856c1a5f95d74253b235c57a1761f66e79c86ace3e9ebaca310dd6dedce",
@@ -161798,16 +162114,16 @@
         "target_sha256": "da26b21f77361bc48af75a61193fb21c5548f2b75c6f0c390cf70aa7debebbe0"
       },
       "events:amb_health_00:/choices/0/result_text": {
-        "source_sha256": "7a0f09a2168022093e743817e28ac218f6ed41accdadf648df75a2d36b240776",
-        "target_sha256": "3de23e38fea488f3afaf4a95253548bd00142a6021b07a5e14ab6ca01587f6ea"
+        "source_sha256": "58f812d90ba498b1f141435a98f50039530a6632ff7b7a2e762b97018c670bf8",
+        "target_sha256": "ee35bb7698790bd792640c9e96222660ec1414fdc9f871781532e1232c515d5e"
       },
       "events:amb_health_00:/choices/0/text": {
         "source_sha256": "7d34c11743c3ad1b0e508a732d5b2810584c414101df111c8aa7cfda4a101475",
         "target_sha256": "96b68e365f17e3b36ada3ce84b5e871e32b848d75644037609f238f5bee6736d"
       },
       "events:amb_health_00:/choices/1/result_text": {
-        "source_sha256": "8cce1e0ce8d428a8573ba6e7cfb07d19827fd95e9be62c3aef0e58afdee2e5ea",
-        "target_sha256": "f76876e0a1d3171abe5b1c1d3aa9639d950f3bf47b86454d7dfe56ca5af67706"
+        "source_sha256": "2be82425e49d3a3095afebd650318a4d6d1539c60c8b0719bb294e7ac932a950",
+        "target_sha256": "280d769a8c59f3bda0f56757fbf3d9e1209d991d5a09fa342b98b3fb313459b1"
       },
       "events:amb_health_00:/choices/1/text": {
         "source_sha256": "a660ca20dfc51fe3f98bcd46cfe0d397eec4619d157ffe1b416c801e549b9e9a",
@@ -161830,8 +162146,8 @@
         "target_sha256": "caad2d1bcfeae274a9d9234182276a522c380ee051cb347a1b186e0925bbc887"
       },
       "events:amb_hoesik_00:/choices/1/result_text": {
-        "source_sha256": "f978045a3a9562fcf1bb52d92fbd54bc39f9ca2dd1ac67a7e2757e95f17e7b8c",
-        "target_sha256": "649ac397601be5d70f14cd9356d9b5412f1d7fcd5aa0b38356a69dabe5aa5da5"
+        "source_sha256": "674433b9acc4ad6857e049a783faff3e016543c061b438769a8d4c055c54333b",
+        "target_sha256": "a8d04b8e3e32ea1460cdb2b94a8e0aeaa8a56910e2d27768fef97c9c3e59569f"
       },
       "events:amb_hoesik_00:/choices/1/text": {
         "source_sha256": "1795d522e4d54825eaec0b569d739d9955603e6b74254f426cec06e5be533b23",
@@ -161854,16 +162170,16 @@
         "target_sha256": "9188d2d423ea56f40331dedb5154e388887d340e113df0ce3ba51d4005d86cb3"
       },
       "events:amb_hoesik_dodge:/choices/0/result_text": {
-        "source_sha256": "4895189d6eb4d02f48dbc157b554c8b687a869b8c07feaff8e14a281bae824f2",
-        "target_sha256": "f3bc850bf5ee90fa6d521a6db7c295d1d8115727c6e1eadc1de50d7db505fd0b"
+        "source_sha256": "4e932886eda96c8773a63f539a3bf957c1d0005c7218546be07ac7795339728a",
+        "target_sha256": "2c1adac78eb159c67c96ee3311b0569725ecf87c2af3e4826460b92109249b48"
       },
       "events:amb_hoesik_dodge:/choices/0/text": {
         "source_sha256": "e34e01f19f9c257ecc559efa28f7edf93e91bb395299e78dfa17c5312f04ea30",
         "target_sha256": "f5cc5440f8631dbf52be9b2780d3c3cbedea5abfa7c74fe49aa8c2e55802664a"
       },
       "events:amb_hoesik_dodge:/choices/1/result_text": {
-        "source_sha256": "018f15f251d7d076735594a3cefc205bc24a246127e2408a618674e662b1fabe",
-        "target_sha256": "14beb3585cc4c788c11ad591b0a38b95cc64ea70ff70d14e8afcce16e638ed71"
+        "source_sha256": "91d4957630a68b267c40d71102d0b922bb94f3160349d5640acb96e2b73772a7",
+        "target_sha256": "7c50960580cd1987138eecf6c1bf29be8fe559910017e6ebd9180208231faf22"
       },
       "events:amb_hoesik_dodge:/choices/1/text": {
         "source_sha256": "24f11e4a3f39e7d0736c44753b4206d451a22095a0bc2618b49a89ea3e51edc4",
@@ -161878,16 +162194,16 @@
         "target_sha256": "e1fcfe5be3f4ca82400824f93c252aaac58304ffc50eaa8a2a4c57906a406dce"
       },
       "events:amb_hoesik_drink:/choices/0/result_text": {
-        "source_sha256": "aec5c8bab62060cdaa2ceb840139476b7518489f0947ca046346fcdc369befbb",
-        "target_sha256": "7d4588e03351c6cdeca7bc5c3d6b6c4a91b0f3c3ee7b32f08321b4f0ec52cf67"
+        "source_sha256": "833068c56f4aae9d4f2d09ba4a45a95032e57a4c82a2e0f52204855c49e0756a",
+        "target_sha256": "fc4e185576eedd14424d5160ddeef0e78c8f3f6def1e72343e095c252ede2758"
       },
       "events:amb_hoesik_drink:/choices/0/text": {
         "source_sha256": "a45f61c2f7460983f5e0140b3037689deef2062b094dcc8e5a761f92d5e026fc",
         "target_sha256": "dae330b96cd456954080d72bf1db235a9dfc42f41ed3d9dc3e6aa3f68ac96acf"
       },
       "events:amb_hoesik_drink:/choices/1/result_text": {
-        "source_sha256": "89126d1ba65fa6e566472972efac0985850d501d0a8f7d20d81f2d2baa632c5d",
-        "target_sha256": "1ead9d3c601a6b9508585c00656edae066bfb96d025b17929dd59fa24581d207"
+        "source_sha256": "72d11213cc975cba7bb1ac52d3f2dda9cc7ed5c5fbd73ec0d3d193a84ab3eeb6",
+        "target_sha256": "fa5ec22aae26634584192fe188d2f1402b7e79ebea71de2ffbb06d4d3791dee7"
       },
       "events:amb_hoesik_drink:/choices/1/text": {
         "source_sha256": "60e64744c293dd0bfabcda5b30d09652b904bb85a9d181d77d8e2c9f119f6ea9",
@@ -162070,16 +162386,16 @@
         "target_sha256": "b358241a3835c1ea2f108c66d7ef9fc5885b59b59e5b811ff509bfb45c093b86"
       },
       "events:amb_jobswitch_in:/choices/0/result_text": {
-        "source_sha256": "1bc6fc9cd6c5d239f76649c8c29ce8936b5fd707aaf31ce3c68450342cc35feb",
-        "target_sha256": "0dac8b6fb14873e7ff295991e754467377db84f9a66a123bb3d1230dff8a71ef"
+        "source_sha256": "595283ef8088d3e7fad6e229353d5014ce39fe7444ad5a1488b152770f2af681",
+        "target_sha256": "7f8b18581e6e58bbf776e3ff5482c341c192e9f4ed6adcc7df0c98dcb77aecc9"
       },
       "events:amb_jobswitch_in:/choices/0/text": {
         "source_sha256": "2a3cd631e66ef21039ac72069059e462b3e8ad9bad755fd39f8fed737ecc4834",
         "target_sha256": "b793052ef00a1ef45bb5f77c8dc3b71a8ec4d4be80f1d47f4d553b232c630a11"
       },
       "events:amb_jobswitch_in:/choices/1/result_text": {
-        "source_sha256": "6c6067566bdc9c14889fe9cfab716f1ea7defbb0acf1b9c8ca4df198e08a0ae1",
-        "target_sha256": "27f90bdf804dde785642790ed55eea9a2d15524dbfca61327bd3488fa1bd93b6"
+        "source_sha256": "20f35c3e2514301224fcfa9e6f46fe9e696513899da38c9c4e5d064d1bf9ce2f",
+        "target_sha256": "b75d6282626b1bd5272f60173fb70566cb41400fe304bf1133d55ee5a4978cab"
       },
       "events:amb_jobswitch_in:/choices/1/text": {
         "source_sha256": "eadcde80d46a0e2a8c73fd5e74041677771f179881fd525c4eee0c7f06fd769b",
@@ -162118,16 +162434,16 @@
         "target_sha256": "3365a626820202cd1c1d3e41894d8b8ce4b1ab5289f8ee2a7ffa68c715a2bb77"
       },
       "events:amb_mlm_aftermath:/choices/0/result_text": {
-        "source_sha256": "6cdc77462979723f8007e548b48e8037c5fb44a3553659a4da250f2529bae988",
-        "target_sha256": "38bdc79709629398e9c83fc46a2762b8588911c9074d2157483a9c266a29b184"
+        "source_sha256": "a15db4dc9193005c3db73cfc86f264f356f223cc953e76bde7bb580845658cde",
+        "target_sha256": "db76841cc23df4c29f9d02320d20e61d2632f991c1cf223f288a83abaef01707"
       },
       "events:amb_mlm_aftermath:/choices/0/text": {
         "source_sha256": "2ec99923a4333ee8925d9dd01e92780a11ab9505d4cf2a5678963304a16d838f",
         "target_sha256": "d5f8ce1cd2f0a6e47cfe133f9c1370b0f9bfb07b6bfdd054b5d9f00620986209"
       },
       "events:amb_mlm_aftermath:/choices/1/result_text": {
-        "source_sha256": "caf1ca9f86fa1ce94fc62e1c966b68f72c7bd5b72f70f8e8c4747ebe010922b4",
-        "target_sha256": "051113ca14b7786d1af51dd94afb4a3630a49fb1c991e15f782259619e2b60f2"
+        "source_sha256": "4d9701c02a4cf8da20846bb457e2b91146fe9b17a563021498c1eac21703c3c9",
+        "target_sha256": "0ddef6b1b636a221cb5400b84e012a4d06757827b5f4ec3b11fee50a6db4bdd0"
       },
       "events:amb_mlm_aftermath:/choices/1/text": {
         "source_sha256": "e04138af46185a936e69acaf42865c78c677becdb6a936ea1d4d9b472ab3ed92",
@@ -162150,16 +162466,16 @@
         "target_sha256": "635d929ef557a24d86310c6e08b3c93e9ee8c8d8d51c1b41ea8b4ed93de3d0a6"
       },
       "events:amb_mlm_aftermath_father_passed:/choices/0/result_text": {
-        "source_sha256": "6cdc77462979723f8007e548b48e8037c5fb44a3553659a4da250f2529bae988",
-        "target_sha256": "38bdc79709629398e9c83fc46a2762b8588911c9074d2157483a9c266a29b184"
+        "source_sha256": "a15db4dc9193005c3db73cfc86f264f356f223cc953e76bde7bb580845658cde",
+        "target_sha256": "db76841cc23df4c29f9d02320d20e61d2632f991c1cf223f288a83abaef01707"
       },
       "events:amb_mlm_aftermath_father_passed:/choices/0/text": {
         "source_sha256": "2ec99923a4333ee8925d9dd01e92780a11ab9505d4cf2a5678963304a16d838f",
         "target_sha256": "d5f8ce1cd2f0a6e47cfe133f9c1370b0f9bfb07b6bfdd054b5d9f00620986209"
       },
       "events:amb_mlm_aftermath_father_passed:/choices/1/result_text": {
-        "source_sha256": "caf1ca9f86fa1ce94fc62e1c966b68f72c7bd5b72f70f8e8c4747ebe010922b4",
-        "target_sha256": "051113ca14b7786d1af51dd94afb4a3630a49fb1c991e15f782259619e2b60f2"
+        "source_sha256": "4d9701c02a4cf8da20846bb457e2b91146fe9b17a563021498c1eac21703c3c9",
+        "target_sha256": "0ddef6b1b636a221cb5400b84e012a4d06757827b5f4ec3b11fee50a6db4bdd0"
       },
       "events:amb_mlm_aftermath_father_passed:/choices/1/text": {
         "source_sha256": "e04138af46185a936e69acaf42865c78c677becdb6a936ea1d4d9b472ab3ed92",
@@ -162246,8 +162562,8 @@
         "target_sha256": "f2faab79f8fd9ced5731e2b345e0fb60f51bfd6db5cff4863821e9798ce4326f"
       },
       "events:amb_wallet_00:/choices/1/result_text": {
-        "source_sha256": "2c2d92cbd996de81ef14b74b3628f31684a5c29998a4c75df6dfe392e79c3e2d",
-        "target_sha256": "6f16f01561424261c1e48fbbd740950de98a4bc29286b7aee9411d74d34fd0e9"
+        "source_sha256": "c9137a4ecb33b9a87491df0e978b2c97f6bfdd07ac55186f8a7c92dd15cc0820",
+        "target_sha256": "596a44506b7863a34000b9588c2209aed70da8c453e8e2ee8935f47a620b80b5"
       },
       "events:amb_wallet_00:/choices/1/text": {
         "source_sha256": "9b9e64931fb22b031dc4293b82e143f13a28a2051e9b6553551f67103fbdf78c",
@@ -180700,6 +181016,118 @@
       "events:arc_y5_first_table:/title": {
         "source_sha256": "3b2fd455c69d230e67948046c8342aab378980362c78b2976bce1c7efe7e97ea",
         "target_sha256": "1df73dae75d42d2710e98d3aa63b80916d3cdd91b8d9f0fb62095e9d8845b8f0"
+      },
+      "ui:내일 마감인 보고서가 있는데 부장이 야근을 부탁했다.:/내일 마감인 보고서가 있는데 부장이 야근을 부탁했다.": {
+        "source_sha256": "71d3b3665d82080e00c0fc98a91b85aeab42677a0b1fb66361d541bcd411d826",
+        "target_sha256": "c132989b752cc9364beadf27f03fcad97c964deee1b234d4483700a0110b8ad0"
+      },
+      "ui:자정까지 남아서 끝낸다:/자정까지 남아서 끝낸다": {
+        "source_sha256": "d9f37c3d9ace20e8bfadc93265f333753764c7a05cdb50bb4458649afff55999",
+        "target_sha256": "cbd8f9d79ccf5f3732a708d6b7f5f8bda9b3b994478d33bbef3eb29473c48e9c"
+      },
+      "ui:초과 수당이 붙었다.:/초과 수당이 붙었다.": {
+        "source_sha256": "66a91fbf894e4e2162f35df8cd0197ae41d6e4818fc30b48bf704a09cf0e74d6",
+        "target_sha256": "541acf47bc09d971a759ae50447b1f32a1885f4a222916cdd213de6532faa5a3"
+      },
+      "ui:내 업무만 끝내고 퇴근한다:/내 업무만 끝내고 퇴근한다": {
+        "source_sha256": "64f2fd6d7a6e6b93d2aaaf65712815e5032f7e1f9ea7a68fa7c9e578d5412255",
+        "target_sha256": "74a15711af0dbe15f969bdd0f5415b950881d5ae3dcfe93740668243dee37c24"
+      },
+      "ui:원칙적이다.:/원칙적이다.": {
+        "source_sha256": "ec5c2a0303074a945b9c7edeb227e76858da317ecedb7dfb1d0f733d5c392e5f",
+        "target_sha256": "10896a0daab7f2fd2e135f1d6821ef5022dcdfc3eeb9115e8368e6c0317ac7ca"
+      },
+      "ui:다음날 일찍 나와서 마무리하겠다 제안한다:/다음날 일찍 나와서 마무리하겠다 제안한다": {
+        "source_sha256": "ba4478b395ba2ae19bf1e5b7533c5468c105306366cacacb1a54bb78032bb126",
+        "target_sha256": "c191e02d110692c530614e6d8db24e750336e0192ed8bbcbddcdac113fcd47d9"
+      },
+      "ui:상사가 만족했다.:/상사가 만족했다.": {
+        "source_sha256": "853b889d80ebd1fdad344351a117578c1b08b3f0d301513b18a37c45c31add8c",
+        "target_sha256": "6bd2d6b6006ef0388d034b2ab51d6d30ac8b19d9ba8524e2546bec9b0c6ddcd6"
+      },
+      "ui:카페 마감 청소 중. 손님이 15분 전에 들어와 자리를 잡았다.:/카페 마감 청소 중. 손님이 15분 전에 들어와 자리를 잡았다.": {
+        "source_sha256": "bc5b43556c9f8d8e13dd9f890856dbbad6824990016dc3a2e889f8e1d8168a01",
+        "target_sha256": "a57dca0b46840f9bc06b153de605cd23a946cbe8c1e90dc6bfe25207d46de282"
+      },
+      "ui:영업시간 종료를 정중히 알린다:/영업시간 종료를 정중히 알린다": {
+        "source_sha256": "7b4559d9a7989c06d3f0e298a991ff608df6ee5e98b2759629a04a230c23e3f6",
+        "target_sha256": "3503e4faa09461d9d05fbfc348a0506316b8469d57426c873417dda5dd4ed6b2"
+      },
+      "ui:손님이 이해하고 나갔다.:/손님이 이해하고 나갔다.": {
+        "source_sha256": "9a00fa8147848abc3d17f5fbcdab066ddfb45c6154a246eadce4e0cea8cf1157",
+        "target_sha256": "4d5558836245baa8af7d348eed1e9c154a699a9c3826da5af7e74f0cb33cef07"
+      },
+      "ui:그냥 청소하면서 눈치를 준다:/그냥 청소하면서 눈치를 준다": {
+        "source_sha256": "416f892a57e97493e0fa003a73e656365d2f19ea785d5c5bc73672c0eb96a91b",
+        "target_sha256": "6002d3141b207541fb50a3b189da717c4f6445200e634a0ff035d71cb7774ba4"
+      },
+      "ui:분위기가 어색해졌다.:/분위기가 어색해졌다.": {
+        "source_sha256": "70cad595e3a7157506aa9dc53d542644ca80836de05156f1be4066e8af4a243b",
+        "target_sha256": "dc5c84321d52f6f512fe08980f28d32def8bdee323da3b3889a601db5ce6b2ec"
+      },
+      "ui:청소를 미루고 손님이 갈 때까지 기다린다:/청소를 미루고 손님이 갈 때까지 기다린다": {
+        "source_sha256": "f6b51a2a7ea15556110e98242d8540c2d09f21338d36ef12d503d3cb3ebd1c9c",
+        "target_sha256": "e57afec8b87982bd3ec70f87f8af81f7f201026335850f4cd7d2a19ccdc1fcb1"
+      },
+      "ui:손님이 팁을 남기고 갔다.:/손님이 팁을 남기고 갔다.": {
+        "source_sha256": "c36422e5f49adf507accad175e1be4c45562a0f2ec0a786e4887cb41afa359c0",
+        "target_sha256": "3c1937cb1262ac5aebb8573d2fc353dc7ad2503801e9b857d1a3c332fd851825"
+      },
+      "ui:오전 오픈 담당인데 키를 잃어버렸다. 30분 뒤 오픈이다.:/오전 오픈 담당인데 키를 잃어버렸다. 30분 뒤 오픈이다.": {
+        "source_sha256": "1b855296803580ca7e2c190ff8294cf93bda8ea286f462d0eaf60ae4fe282c09",
+        "target_sha256": "c5b6040bac9ffd6c55d2768b5c52310a5fd04fad2aaf741c903448fca4908c73"
+      },
+      "ui:사장에게 즉시 연락한다:/사장에게 즉시 연락한다": {
+        "source_sha256": "27f85a2dbde059e437a46ba686009eb482813cedc413aadcd6e7f593e5247d7b",
+        "target_sha256": "c5f18dc5995059518319ec200e7d0e233154045d810531b52981a3da3f0c6156"
+      },
+      "ui:잔소리를 들었다.:/잔소리를 들었다.": {
+        "source_sha256": "3a7a15984722905395957ccb7edbe9c3e6bcefca223e087d10c4891ed5ace7fa",
+        "target_sha256": "d0a4bc6f7113fea5648d7fa9b796cd98722485e4772b28474f78d9744ad3877f"
+      },
+      "ui:가방을 샅샅이 다시 뒤진다:/가방을 샅샅이 다시 뒤진다": {
+        "source_sha256": "efef59d3b6bbf842f3cffd111738f3b69d3ba1eeff0d2b6aa1c988b268407e70",
+        "target_sha256": "01097e11db0c609f1198bb47710e5711301e6eb33bdf0af5af185e92787ea1a8"
+      },
+      "ui:사물함 안에 있었다.:/사물함 안에 있었다.": {
+        "source_sha256": "d5301dfda3ef409d08f6b362a2b13970a997023a0608f9c5f0192536a5430181",
+        "target_sha256": "3e0446f67c4b4f0f19da782f90f858bbe398f1e3e2ac033ac215f7de1f6b6b41"
+      },
+      "ui:인근 직원에게 부탁한다:/인근 직원에게 부탁한다": {
+        "source_sha256": "676988db33e91170276cf5b2b289d983be7e66f27252b61cf7974e94b7462a63",
+        "target_sha256": "977a909344be972e8da6b5aa60522b1c39507c798ca7335bca0d5e22ba15598b"
+      },
+      "ui:저녁에 커피 한 잔 샀다.:/저녁에 커피 한 잔 샀다.": {
+        "source_sha256": "afa3895ac1705912e71fdbe3f8b5dddf344a2556689d2d581799724957362914",
+        "target_sha256": "24355206ac91b2ad437c7205e6d6050c53ada8d74104a2c7321eab0a20a4737d"
+      },
+      "ui:월급날인데 사장이 이번 달 하루 늦는다고 한다. 두 번째다.:/월급날인데 사장이 이번 달 하루 늦는다고 한다. 두 번째다.": {
+        "source_sha256": "0fbe24195cdac5a824cf220a64f36cc0e0b6419cec25630a4571d95c9719d449",
+        "target_sha256": "a17831d39aae1a720360ad9c6287924080b0cb8f142eadd571783a3bfcad4503"
+      },
+      "ui:그러시겠냐고 넘어간다:/그러시겠냐고 넘어간다": {
+        "source_sha256": "c43114eb1bad3c4ccb5eb7f44e837ef5e82145d8b25bb3a6ad5761d2ec91339d",
+        "target_sha256": "970e39f91380648778c2dd4346dc8df9a00542260520369ae45d59bf75430f9f"
+      },
+      "ui:속이 쓰리다.:/속이 쓰리다.": {
+        "source_sha256": "fac992b5c21a61deff7956da4c43d21bf728b845c248795303c3adfdc92718d9",
+        "target_sha256": "905f753600469619d12a695bd06e4bc627b85a267001ec1d3b35c8709c1b6bc0"
+      },
+      "ui:근로계약서 조항을 언급하며 부탁한다:/근로계약서 조항을 언급하며 부탁한다": {
+        "source_sha256": "86cf0551ebbb35558c844b1559d43e3809b0708ebfc83981324915ac48a7acd9",
+        "target_sha256": "e2f4fa68a99d838c85f81fd05e19cca44cf116f1f0c49666a6d3aacbfa48202d"
+      },
+      "ui:다음날 입금됐다.:/다음날 입금됐다.": {
+        "source_sha256": "5ae927cae5e76276b71b23d3a0aa2d42f424939d155c4350500b089233061156",
+        "target_sha256": "61c3bf10e65997273d6783ff4ac684c363e415af84bdee5ebe00efbd657e582d"
+      },
+      "ui:노동부 신고를 검토한다:/노동부 신고를 검토한다": {
+        "source_sha256": "c9747eb58746ea79ef9cbf2e600bddde529a1d3674ac5afcf8c903f7ee611f0a",
+        "target_sha256": "60beac9bca3e4ba5a6681bb9ea944d1f3c7ef575a6194bc17ef1df12af36ae00"
+      },
+      "ui:결국 제때 입금됐다.:/결국 제때 입금됐다.": {
+        "source_sha256": "3448ab8eb89b51ed7e5f1cae6492c480fe913cfb0e6129bf64ad3ad0371821f3",
+        "target_sha256": "b0879a48e66e71275273d3683bde2cd641b76e9028cd5176133b884b5677669d"
       }
     },
     "zh-TW": {
@@ -188532,8 +188960,8 @@
         "target_sha256": "20f96e210b548b2a9906c771a781f7ad25d138ee29bd25f26c91f0dbcb173ee7"
       },
       "events:arc_y4_family_partner_collision:/choices/1/result_text": {
-        "source_sha256": "edc4f9ac56e9e815c17b495623151434905264a1b66335e0adb85971d3cc9acf",
-        "target_sha256": "d7a3a8ae47dae4f4a42325327976f7685a9540831236b71538d552099d8323b3"
+        "source_sha256": "38b48ad4b8ddf9f80718a384b0ed54c6ef8ebac3bed3488f660620b8e4ecd4c6",
+        "target_sha256": "5255df7606b2b4698ada9802efa96fb66adf659da3860ee4da5a0482f1069c3b"
       },
       "events:arc_y4_family_partner_collision:/choices/1/text": {
         "source_sha256": "4f765856c1a5f95d74253b235c57a1761f66e79c86ace3e9ebaca310dd6dedce",
@@ -224192,16 +224620,16 @@
         "target_sha256": "b220c1ca7d532d16047a06e9aee264a491751bf298d61df6952350f0d32dc98f"
       },
       "events:amb_health_00:/choices/0/result_text": {
-        "source_sha256": "7a0f09a2168022093e743817e28ac218f6ed41accdadf648df75a2d36b240776",
-        "target_sha256": "cc8868f9050d5de2a87f986a250032fec760807cf73193480ae43eafb0e8b84f"
+        "source_sha256": "58f812d90ba498b1f141435a98f50039530a6632ff7b7a2e762b97018c670bf8",
+        "target_sha256": "ace80ad717e8b019bfafacc609609c1a0f9dbe7153966d36029fe19f715acc6d"
       },
       "events:amb_health_00:/choices/0/text": {
         "source_sha256": "7d34c11743c3ad1b0e508a732d5b2810584c414101df111c8aa7cfda4a101475",
         "target_sha256": "ec6319b7330c3daf0a186dc66ad08e0a00983a50aa2ed031cb2fa354ae6753f1"
       },
       "events:amb_health_00:/choices/1/result_text": {
-        "source_sha256": "8cce1e0ce8d428a8573ba6e7cfb07d19827fd95e9be62c3aef0e58afdee2e5ea",
-        "target_sha256": "d81cba09da487c8ede179e2b62d30ed216c29d7e6bba46bf5df78837ac6992d6"
+        "source_sha256": "2be82425e49d3a3095afebd650318a4d6d1539c60c8b0719bb294e7ac932a950",
+        "target_sha256": "8519b3b37f4e7735d063374046cd6995eebc1d544788343ab19b96cc27cb5611"
       },
       "events:amb_health_00:/choices/1/text": {
         "source_sha256": "a660ca20dfc51fe3f98bcd46cfe0d397eec4619d157ffe1b416c801e549b9e9a",
@@ -224224,8 +224652,8 @@
         "target_sha256": "97d49aed27c45374b1306a49e41740a3bef031a7d1d436e6df9a5428ce95e564"
       },
       "events:amb_hoesik_00:/choices/1/result_text": {
-        "source_sha256": "f978045a3a9562fcf1bb52d92fbd54bc39f9ca2dd1ac67a7e2757e95f17e7b8c",
-        "target_sha256": "12a9ac2c49f10061aa15f2bc3f225de3e0a3b26164f750dd77aae04dedf59e20"
+        "source_sha256": "674433b9acc4ad6857e049a783faff3e016543c061b438769a8d4c055c54333b",
+        "target_sha256": "0881715cb171383928d70396e1d27d3e2eec733bd49240646bbda85abee037eb"
       },
       "events:amb_hoesik_00:/choices/1/text": {
         "source_sha256": "1795d522e4d54825eaec0b569d739d9955603e6b74254f426cec06e5be533b23",
@@ -224248,16 +224676,16 @@
         "target_sha256": "9188d2d423ea56f40331dedb5154e388887d340e113df0ce3ba51d4005d86cb3"
       },
       "events:amb_hoesik_dodge:/choices/0/result_text": {
-        "source_sha256": "4895189d6eb4d02f48dbc157b554c8b687a869b8c07feaff8e14a281bae824f2",
-        "target_sha256": "92640e0e603d78bc7fa0e7b16cc14b7b77f6d9d4620c79688630f38ea1d920da"
+        "source_sha256": "4e932886eda96c8773a63f539a3bf957c1d0005c7218546be07ac7795339728a",
+        "target_sha256": "7b143776957d801b3e61e6d42521798a0f65ddda910ec215aa6d30b3682dc5c7"
       },
       "events:amb_hoesik_dodge:/choices/0/text": {
         "source_sha256": "e34e01f19f9c257ecc559efa28f7edf93e91bb395299e78dfa17c5312f04ea30",
         "target_sha256": "80427949064d0d7402360b9da1de90ad4e93be0a6e825b35df51239554389520"
       },
       "events:amb_hoesik_dodge:/choices/1/result_text": {
-        "source_sha256": "018f15f251d7d076735594a3cefc205bc24a246127e2408a618674e662b1fabe",
-        "target_sha256": "71599f8b7d63799e3fb4fa7e294dd5a164b467094f5e10f4d60bd5ee711d6408"
+        "source_sha256": "91d4957630a68b267c40d71102d0b922bb94f3160349d5640acb96e2b73772a7",
+        "target_sha256": "c118b9ab209195dc01322e624ba1f1ceb8b94da7c8d121cdcbabbefd6fa5a709"
       },
       "events:amb_hoesik_dodge:/choices/1/text": {
         "source_sha256": "24f11e4a3f39e7d0736c44753b4206d451a22095a0bc2618b49a89ea3e51edc4",
@@ -224272,16 +224700,16 @@
         "target_sha256": "d28f200c2b9549a24d29d0c5231fb346cec92703c7256b6aa8eae9625e8257e5"
       },
       "events:amb_hoesik_drink:/choices/0/result_text": {
-        "source_sha256": "aec5c8bab62060cdaa2ceb840139476b7518489f0947ca046346fcdc369befbb",
-        "target_sha256": "0d064fb1a0bb1cc06ced328e5b04711b1f8956d9984aa35c266aac9458e36016"
+        "source_sha256": "833068c56f4aae9d4f2d09ba4a45a95032e57a4c82a2e0f52204855c49e0756a",
+        "target_sha256": "d3998f2b454dc7628dc2e1e0b96d9b44fd00b32d12d13f32c6d5d074f7d8bb42"
       },
       "events:amb_hoesik_drink:/choices/0/text": {
         "source_sha256": "a45f61c2f7460983f5e0140b3037689deef2062b094dcc8e5a761f92d5e026fc",
         "target_sha256": "d9753ad80eec81bd4e1155fc8c30d901bf60df84005e2312aa9f0e18db9fbd7a"
       },
       "events:amb_hoesik_drink:/choices/1/result_text": {
-        "source_sha256": "89126d1ba65fa6e566472972efac0985850d501d0a8f7d20d81f2d2baa632c5d",
-        "target_sha256": "b27895ff576a5932fe65d23ed33b96f19655f11c8a9b8814069c7f87641b3cb5"
+        "source_sha256": "72d11213cc975cba7bb1ac52d3f2dda9cc7ed5c5fbd73ec0d3d193a84ab3eeb6",
+        "target_sha256": "a7bb934e77031ef2daba113e9f4f22e0fcb30cb3ebd8cd1cdb646801db73df55"
       },
       "events:amb_hoesik_drink:/choices/1/text": {
         "source_sha256": "60e64744c293dd0bfabcda5b30d09652b904bb85a9d181d77d8e2c9f119f6ea9",
@@ -224464,16 +224892,16 @@
         "target_sha256": "ffcb88758e9c3d42faa920868f4aedee28f7af81466115047d8e1f7893b86dba"
       },
       "events:amb_jobswitch_in:/choices/0/result_text": {
-        "source_sha256": "1bc6fc9cd6c5d239f76649c8c29ce8936b5fd707aaf31ce3c68450342cc35feb",
-        "target_sha256": "8f17e337d30e0b30a58e2d999cc0f12bd4db92facbf28d1ceaff012cc944e093"
+        "source_sha256": "595283ef8088d3e7fad6e229353d5014ce39fe7444ad5a1488b152770f2af681",
+        "target_sha256": "19666936939284a4b29a6856bf100395c622540a6ecc823a84d84b7a08b4fc32"
       },
       "events:amb_jobswitch_in:/choices/0/text": {
         "source_sha256": "2a3cd631e66ef21039ac72069059e462b3e8ad9bad755fd39f8fed737ecc4834",
         "target_sha256": "56628fcb26814af15ab479cdd5620e3c0d2bd2a090ee50b3ba3b6455eb29b82a"
       },
       "events:amb_jobswitch_in:/choices/1/result_text": {
-        "source_sha256": "6c6067566bdc9c14889fe9cfab716f1ea7defbb0acf1b9c8ca4df198e08a0ae1",
-        "target_sha256": "567378239b190c7f569ccc609445b9923f0b6c20bdf1bf483328c206428a098d"
+        "source_sha256": "20f35c3e2514301224fcfa9e6f46fe9e696513899da38c9c4e5d064d1bf9ce2f",
+        "target_sha256": "b0fe067c930f16b54234133bf7d4ba7ce2b8b09a573d890a912089c4aac81a63"
       },
       "events:amb_jobswitch_in:/choices/1/text": {
         "source_sha256": "eadcde80d46a0e2a8c73fd5e74041677771f179881fd525c4eee0c7f06fd769b",
@@ -224512,16 +224940,16 @@
         "target_sha256": "3365a626820202cd1c1d3e41894d8b8ce4b1ab5289f8ee2a7ffa68c715a2bb77"
       },
       "events:amb_mlm_aftermath:/choices/0/result_text": {
-        "source_sha256": "6cdc77462979723f8007e548b48e8037c5fb44a3553659a4da250f2529bae988",
-        "target_sha256": "c8621373db7f7f604c18482f71c2c32290daf006d8dad1a96b4df29e97086b21"
+        "source_sha256": "a15db4dc9193005c3db73cfc86f264f356f223cc953e76bde7bb580845658cde",
+        "target_sha256": "09cf23532957b7e4b1ad8560778390f5651b3256129dd0f1ade0e8bf591a694c"
       },
       "events:amb_mlm_aftermath:/choices/0/text": {
         "source_sha256": "2ec99923a4333ee8925d9dd01e92780a11ab9505d4cf2a5678963304a16d838f",
         "target_sha256": "9daa98d4e8bad77ee79b978db36106ccf20e90c35c844ad04b1d880ec6701138"
       },
       "events:amb_mlm_aftermath:/choices/1/result_text": {
-        "source_sha256": "caf1ca9f86fa1ce94fc62e1c966b68f72c7bd5b72f70f8e8c4747ebe010922b4",
-        "target_sha256": "b640ae3869425e548e83d7b74d7edd118f8edb4f8787e12c78367f7e6e668ad5"
+        "source_sha256": "4d9701c02a4cf8da20846bb457e2b91146fe9b17a563021498c1eac21703c3c9",
+        "target_sha256": "6718e93beda445c773ec50853c5424ae980d7620216b018fada279021f28e9ed"
       },
       "events:amb_mlm_aftermath:/choices/1/text": {
         "source_sha256": "e04138af46185a936e69acaf42865c78c677becdb6a936ea1d4d9b472ab3ed92",
@@ -224544,16 +224972,16 @@
         "target_sha256": "47659099c633ce7c8813602bff52376a74fb5ddfb1933b547baa0cbc65b94f8c"
       },
       "events:amb_mlm_aftermath_father_passed:/choices/0/result_text": {
-        "source_sha256": "6cdc77462979723f8007e548b48e8037c5fb44a3553659a4da250f2529bae988",
-        "target_sha256": "c8621373db7f7f604c18482f71c2c32290daf006d8dad1a96b4df29e97086b21"
+        "source_sha256": "a15db4dc9193005c3db73cfc86f264f356f223cc953e76bde7bb580845658cde",
+        "target_sha256": "09cf23532957b7e4b1ad8560778390f5651b3256129dd0f1ade0e8bf591a694c"
       },
       "events:amb_mlm_aftermath_father_passed:/choices/0/text": {
         "source_sha256": "2ec99923a4333ee8925d9dd01e92780a11ab9505d4cf2a5678963304a16d838f",
         "target_sha256": "9daa98d4e8bad77ee79b978db36106ccf20e90c35c844ad04b1d880ec6701138"
       },
       "events:amb_mlm_aftermath_father_passed:/choices/1/result_text": {
-        "source_sha256": "caf1ca9f86fa1ce94fc62e1c966b68f72c7bd5b72f70f8e8c4747ebe010922b4",
-        "target_sha256": "b640ae3869425e548e83d7b74d7edd118f8edb4f8787e12c78367f7e6e668ad5"
+        "source_sha256": "4d9701c02a4cf8da20846bb457e2b91146fe9b17a563021498c1eac21703c3c9",
+        "target_sha256": "6718e93beda445c773ec50853c5424ae980d7620216b018fada279021f28e9ed"
       },
       "events:amb_mlm_aftermath_father_passed:/choices/1/text": {
         "source_sha256": "e04138af46185a936e69acaf42865c78c677becdb6a936ea1d4d9b472ab3ed92",
@@ -224640,8 +225068,8 @@
         "target_sha256": "f2faab79f8fd9ced5731e2b345e0fb60f51bfd6db5cff4863821e9798ce4326f"
       },
       "events:amb_wallet_00:/choices/1/result_text": {
-        "source_sha256": "2c2d92cbd996de81ef14b74b3628f31684a5c29998a4c75df6dfe392e79c3e2d",
-        "target_sha256": "efb7ec16e6e39b1cdc1ab504dd84bb41c306996079b74e3ee83e260a507054de"
+        "source_sha256": "c9137a4ecb33b9a87491df0e978b2c97f6bfdd07ac55186f8a7c92dd15cc0820",
+        "target_sha256": "fbb89d19420bc25382418f34f970a321b190a3de42b73b1d44d888a1e428bc89"
       },
       "events:amb_wallet_00:/choices/1/text": {
         "source_sha256": "9b9e64931fb22b031dc4293b82e143f13a28a2051e9b6553551f67103fbdf78c",
@@ -243094,10 +243522,122 @@
       "events:arc_y5_first_table:/title": {
         "source_sha256": "3b2fd455c69d230e67948046c8342aab378980362c78b2976bce1c7efe7e97ea",
         "target_sha256": "4095fb4153443e7df34c3787177e16cb376b91d794d37aa5b2d93a87700a1ae3"
+      },
+      "ui:내일 마감인 보고서가 있는데 부장이 야근을 부탁했다.:/내일 마감인 보고서가 있는데 부장이 야근을 부탁했다.": {
+        "source_sha256": "71d3b3665d82080e00c0fc98a91b85aeab42677a0b1fb66361d541bcd411d826",
+        "target_sha256": "8f4dc8bdff862cde1178a680ddfad56f3eab8a822b774636d686e277a01f45b5"
+      },
+      "ui:자정까지 남아서 끝낸다:/자정까지 남아서 끝낸다": {
+        "source_sha256": "d9f37c3d9ace20e8bfadc93265f333753764c7a05cdb50bb4458649afff55999",
+        "target_sha256": "cbd8f9d79ccf5f3732a708d6b7f5f8bda9b3b994478d33bbef3eb29473c48e9c"
+      },
+      "ui:초과 수당이 붙었다.:/초과 수당이 붙었다.": {
+        "source_sha256": "66a91fbf894e4e2162f35df8cd0197ae41d6e4818fc30b48bf704a09cf0e74d6",
+        "target_sha256": "ff0da368c3445bd673e7d37eac33c277ec68b8d1bf9c85e1254b0fe75ebd6e4e"
+      },
+      "ui:내 업무만 끝내고 퇴근한다:/내 업무만 끝내고 퇴근한다": {
+        "source_sha256": "64f2fd6d7a6e6b93d2aaaf65712815e5032f7e1f9ea7a68fa7c9e578d5412255",
+        "target_sha256": "74a15711af0dbe15f969bdd0f5415b950881d5ae3dcfe93740668243dee37c24"
+      },
+      "ui:원칙적이다.:/원칙적이다.": {
+        "source_sha256": "ec5c2a0303074a945b9c7edeb227e76858da317ecedb7dfb1d0f733d5c392e5f",
+        "target_sha256": "ebe72f1e049bb5c433a9e0c1c0fec69267d9b0997e1b678dd5dd6f4a70a9cf27"
+      },
+      "ui:다음날 일찍 나와서 마무리하겠다 제안한다:/다음날 일찍 나와서 마무리하겠다 제안한다": {
+        "source_sha256": "ba4478b395ba2ae19bf1e5b7533c5468c105306366cacacb1a54bb78032bb126",
+        "target_sha256": "a13379e18c0974dca6dfd5781161c2994ed51402be576fe4816cac36aa40a380"
+      },
+      "ui:상사가 만족했다.:/상사가 만족했다.": {
+        "source_sha256": "853b889d80ebd1fdad344351a117578c1b08b3f0d301513b18a37c45c31add8c",
+        "target_sha256": "ce32c033bffa158e584c34eb9a149b36378cb1957febf33612c2fe230c21ec1e"
+      },
+      "ui:카페 마감 청소 중. 손님이 15분 전에 들어와 자리를 잡았다.:/카페 마감 청소 중. 손님이 15분 전에 들어와 자리를 잡았다.": {
+        "source_sha256": "bc5b43556c9f8d8e13dd9f890856dbbad6824990016dc3a2e889f8e1d8168a01",
+        "target_sha256": "16e28ca7174a0b990d17d1788d83b4860e7d96e6da1c9d5b91259f59d4da29e8"
+      },
+      "ui:영업시간 종료를 정중히 알린다:/영업시간 종료를 정중히 알린다": {
+        "source_sha256": "7b4559d9a7989c06d3f0e298a991ff608df6ee5e98b2759629a04a230c23e3f6",
+        "target_sha256": "20058ad2ea5b40bad2d7202691e56f91b0550765c900898e8ece75c0e7b3cb97"
+      },
+      "ui:손님이 이해하고 나갔다.:/손님이 이해하고 나갔다.": {
+        "source_sha256": "9a00fa8147848abc3d17f5fbcdab066ddfb45c6154a246eadce4e0cea8cf1157",
+        "target_sha256": "7a79ebcbc1eb6ff780f80fdad97a0a78574efe73472925613f14c3128bb3cfe5"
+      },
+      "ui:그냥 청소하면서 눈치를 준다:/그냥 청소하면서 눈치를 준다": {
+        "source_sha256": "416f892a57e97493e0fa003a73e656365d2f19ea785d5c5bc73672c0eb96a91b",
+        "target_sha256": "50ad8e91f1d9d05ecfb343e04e57f714461d31e602f6e5a0545f3bdc5e62afc8"
+      },
+      "ui:분위기가 어색해졌다.:/분위기가 어색해졌다.": {
+        "source_sha256": "70cad595e3a7157506aa9dc53d542644ca80836de05156f1be4066e8af4a243b",
+        "target_sha256": "e805bba97b3d9d8bd69c5e491ad9d6aa920d12acc59068ccac88f288c2dfac16"
+      },
+      "ui:청소를 미루고 손님이 갈 때까지 기다린다:/청소를 미루고 손님이 갈 때까지 기다린다": {
+        "source_sha256": "f6b51a2a7ea15556110e98242d8540c2d09f21338d36ef12d503d3cb3ebd1c9c",
+        "target_sha256": "f357f3d816e9477356af34f9b242196a65ac77a19add52334f48f771c746e1d1"
+      },
+      "ui:손님이 팁을 남기고 갔다.:/손님이 팁을 남기고 갔다.": {
+        "source_sha256": "c36422e5f49adf507accad175e1be4c45562a0f2ec0a786e4887cb41afa359c0",
+        "target_sha256": "7075d98acd86513b4b74ab44f090b340e414195efad4c8559c66ef3812889619"
+      },
+      "ui:오전 오픈 담당인데 키를 잃어버렸다. 30분 뒤 오픈이다.:/오전 오픈 담당인데 키를 잃어버렸다. 30분 뒤 오픈이다.": {
+        "source_sha256": "1b855296803580ca7e2c190ff8294cf93bda8ea286f462d0eaf60ae4fe282c09",
+        "target_sha256": "dd4c727861f430a1155e7591889a16037d4068eff477bb24cfc1a549ccb11806"
+      },
+      "ui:사장에게 즉시 연락한다:/사장에게 즉시 연락한다": {
+        "source_sha256": "27f85a2dbde059e437a46ba686009eb482813cedc413aadcd6e7f593e5247d7b",
+        "target_sha256": "3ab4d8596dd62fb3fc9db546bc1099fd40c4fc0c9be29b9219b0e0d957cb8a99"
+      },
+      "ui:잔소리를 들었다.:/잔소리를 들었다.": {
+        "source_sha256": "3a7a15984722905395957ccb7edbe9c3e6bcefca223e087d10c4891ed5ace7fa",
+        "target_sha256": "534a6430a7988f89ccf2c12f9ff9f261cf84e42ed7c660eb4d655d65db6adf07"
+      },
+      "ui:가방을 샅샅이 다시 뒤진다:/가방을 샅샅이 다시 뒤진다": {
+        "source_sha256": "efef59d3b6bbf842f3cffd111738f3b69d3ba1eeff0d2b6aa1c988b268407e70",
+        "target_sha256": "68edd624612f3bfbf8539665bc12c5717e11b361bb779a741cddc64e63773d11"
+      },
+      "ui:사물함 안에 있었다.:/사물함 안에 있었다.": {
+        "source_sha256": "d5301dfda3ef409d08f6b362a2b13970a997023a0608f9c5f0192536a5430181",
+        "target_sha256": "c22c55d96eb1ba59735d4a5129bebce5915fa6f2c3d7ad055d116353c4a5dc59"
+      },
+      "ui:인근 직원에게 부탁한다:/인근 직원에게 부탁한다": {
+        "source_sha256": "676988db33e91170276cf5b2b289d983be7e66f27252b61cf7974e94b7462a63",
+        "target_sha256": "15ea86678c7060f52f9701afc442492ce357e2a96a57afbff05f4703a1651aad"
+      },
+      "ui:저녁에 커피 한 잔 샀다.:/저녁에 커피 한 잔 샀다.": {
+        "source_sha256": "afa3895ac1705912e71fdbe3f8b5dddf344a2556689d2d581799724957362914",
+        "target_sha256": "f471205958b85047a9e6576de791866a3af59626135af82465058e9b95bbd527"
+      },
+      "ui:월급날인데 사장이 이번 달 하루 늦는다고 한다. 두 번째다.:/월급날인데 사장이 이번 달 하루 늦는다고 한다. 두 번째다.": {
+        "source_sha256": "0fbe24195cdac5a824cf220a64f36cc0e0b6419cec25630a4571d95c9719d449",
+        "target_sha256": "390c3bdbfc1dd766c95d8691e0b664138b4ff47548b59824b81bca86f04dd9f6"
+      },
+      "ui:그러시겠냐고 넘어간다:/그러시겠냐고 넘어간다": {
+        "source_sha256": "c43114eb1bad3c4ccb5eb7f44e837ef5e82145d8b25bb3a6ad5761d2ec91339d",
+        "target_sha256": "6b585e9d103934e948750720919f5f1d44f2939d2f8ab0d5aa7fefd0e7e85c33"
+      },
+      "ui:속이 쓰리다.:/속이 쓰리다.": {
+        "source_sha256": "fac992b5c21a61deff7956da4c43d21bf728b845c248795303c3adfdc92718d9",
+        "target_sha256": "af3bd8d60b272da69bca1fdd653620eb6161cc302db689b5854fdee6a123503d"
+      },
+      "ui:근로계약서 조항을 언급하며 부탁한다:/근로계약서 조항을 언급하며 부탁한다": {
+        "source_sha256": "86cf0551ebbb35558c844b1559d43e3809b0708ebfc83981324915ac48a7acd9",
+        "target_sha256": "f78f56a7a0895973694aeb304c8763f348957751d90c5a1609642691cd1762f4"
+      },
+      "ui:다음날 입금됐다.:/다음날 입금됐다.": {
+        "source_sha256": "5ae927cae5e76276b71b23d3a0aa2d42f424939d155c4350500b089233061156",
+        "target_sha256": "7b2ba061aea134cf8ad6e55047d390c5fab04106e174c516f853e64f8f29a987"
+      },
+      "ui:노동부 신고를 검토한다:/노동부 신고를 검토한다": {
+        "source_sha256": "c9747eb58746ea79ef9cbf2e600bddde529a1d3674ac5afcf8c903f7ee611f0a",
+        "target_sha256": "f1a819bca3e4591ce53bf91221c091ba7bcd7c56928451150c862d314c14a098"
+      },
+      "ui:결국 제때 입금됐다.:/결국 제때 입금됐다.": {
+        "source_sha256": "3448ab8eb89b51ed7e5f1cae6492c480fe913cfb0e6129bf64ad3ad0371821f3",
+        "target_sha256": "2acb71309fe9227db3dde71bfebf83a6c76b9dbe12291d9f1629de0badddfad3"
       }
     }
   },
-  "accepted_sha256": "8fafa0be9760c3e20d46b9d2a9c36a921f1b86d6f36c2eba7f1f27f7fc235227",
+  "accepted_sha256": "dba305e204d53264eb02cfda3a00a07c25573ca3b9ad1c0fa5601ea3af0ac94b",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

@@ -59,7 +59,7 @@
       },
       {
         "text": "Politely excuse yourself and leave early.",
-        "result_text": "{name} bowed out. \"I have something early tomorrow.\"\nGot home fine. Slept well.\nBut the next day, the manager's greeting felt oddly cold.\nProtecting the body cost invisible points."
+        "result_text": "{name} bowed out. \"I have something early tomorrow.\"\nGot home fine. Slept well.\nBut the next day, the manager's greeting felt oddly cold."
       },
       {
         "text": "Fake being drunk. Kill time in the bathroom.",
@@ -74,11 +74,11 @@
     "choices": [
       {
         "text": "Pop a hangover pill and push through.",
-        "result_text": "{name} downed a hangover remedy and showed up.\nShuffled through the day half-dead. Didn't miss work — but the body took weeks to recover.\nThe price of buying goodwill is always paid in the body."
+        "result_text": "{name} downed a hangover remedy and showed up.\nShuffled through the day half-dead. Didn't miss work — but the body took weeks to recover."
       },
       {
         "text": "Can't do it. Take a half-day.",
-        "result_text": "{name} filed for a half-day. Spent it in bed.\nThe points earned last night got trimmed a little today.\nHe can't have both the rapport and the health — {name} learned that again."
+        "result_text": "{name} filed for a half-day. Spent it in bed.\nThe next day the manager just said, \"Feeling okay?\" and walked on."
       }
     ]
   },
@@ -89,11 +89,11 @@
     "choices": [
       {
         "text": "Play it off with a grin.",
-        "result_text": "{name} laughed it off. \"The bathroom line was long.\"\nThe manager chuckled. Crisis navigated.\nDrank less, reputation mostly intact — but it cost nervous sweat.\nKnowing how to slip away gracefully is also a skill — and an exhausting one."
+        "result_text": "{name} laughed it off. \"The bathroom line was long.\"\nThe manager chuckled. Crisis navigated.\nBack in his seat, he found the back of his shirt soaked with sweat."
       },
       {
         "text": "End up taking another glass anyway.",
-        "result_text": "Tried to hold out, ended up drinking again.\nDrank while anxious, and was anxious while drinking.\nTried to dodge both and lost a little of both — the most ambiguous ending."
+        "result_text": "Tried to hold out, ended up drinking again.\nDrank while anxious, and was anxious while drinking."
       }
     ]
   }
