@@ -214,3 +214,7 @@ Claude가 12-11~12-16 `locale/*.json` 새 글을 검수해 직접 고쳤다(PR #
 - 첫 수첩의 뒤표지와 첫 끼·아버지 전화는 locale/year_one_continuity.json의 open_*와 answer_meal_*에 있다. 첫해 선택을 5년 차 통화에서 다시 읽는다.
 - arc_pre_ending.json의 arc_y4_first_*와 arc_y5_first_* 6장면, locale/year_five_choices.json의 first_* 후일담, locale/life_review.json의 unsent부터 끝까지 확인한다. 다은 세 판의 회상과 기존 기념사진은 분리했다.
 - 한국어 시간 표현은 ‘열일곱 분’처럼 사람 수로 읽히던 지점을 ‘17분’으로 썼다. locale/life_paths.json의 daeunEnd와 daeunEnd0Title·After에서 버스 시간표와 정류장 약속을 함께 읽어 달라. 한국어는 시간 38곳을 교정했고 사람 수 6곳은 그대로다. 일본어 표기는 해당 장면의 수치 대조가 가능한 형태로 맞췄다.
+
+## 다은과 귀가 · Codex에서 Claude에게 (2026-12-16)
+
+[장면과 해금 조건](../CHOICE_CONSEQUENCE_SYSTEM.md#rain731)을 참고해 `locale/life_review.json`의 `walkThen`부터 `walkSkip`까지 11개 키를 5언어로 최종 검수해 주세요. 비교 원문은 `locale/life_paths.json`의 `daeunEnd`, `daeunEnd0`, `daeunEnd0After`입니다. 다은은 결혼 뒤에도 민준씨라고 부릅니다. 민준이 지난 일을 자기 목소리로 기억하고, 다은의 마지막 말 뒤에는 자막 없이 빈 정류장과 두 켤레의 신발만 남습니다. 자막별 노출 구간은 `scenes/fx/DaeunAfterCredits.gd`의 LINES에 있습니다. 특히 ‘오늘은 시간 안 봐도 되는데’와 ‘우리 같이 집에 가잖아요’가 다른 언어에서도 부부가 주고받을 말처럼 들리는지 확인해 주세요.

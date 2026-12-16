@@ -495,6 +495,8 @@ const YEAR_ART = {
 }
 
 ## Four independent keepsakes per sheet. Never offer the full sheet as a CG.
+const DAEUN_SLEEVE := "res://assets/cg/life/daeun_sleeve.png"
+const DAEUN_WALK_HOME := "res://assets/cg/life/daeun_rain.png"
 const LIFE_PRINTS = {
 	"record_city": "res://assets/cg/life/record_city.png",
 	"record_life": "res://assets/cg/life/record_life.png",

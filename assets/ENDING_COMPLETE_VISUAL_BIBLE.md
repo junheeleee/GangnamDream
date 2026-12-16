@@ -1,6 +1,10 @@
 # Ending Complete Visual Bible
 
-Updated: 2026-12-14
+Updated: 2026-12-16
+
+### After the credits · Walking home with Daeun
+
+Keep the dinner painting and its year-five face from the last row of `late_c_y5`. The base file alone shows an earlier fringe. The bus stop follows the actual two-bun choice, wedding and shared home. Use the parted hair and clean jaw from that resolved frame. Both new shots show a thin gold band on Minjun's left ring finger. The close-up follows his navy sleeve and her sage coat. Keep the ring clear of captions. Only the glass, street reflections, sugar and apartment light move. Leave room for silence at the door. [Source art](IMAGE_PROMPTS.md#walk731).
 
 이 문서는 35개 엔딩의 **사건별 시각 정본**이다. 공통 화풍은
 [`docs/GANGNAM_INK_ART_DIRECTION.md`](../docs/GANGNAM_INK_ART_DIRECTION.md),

@@ -31,6 +31,28 @@ static func _father() -> String:
 	return ""
 
 
+# Only this run can earn the walk home. A photograph in the shared album
+# may have come from a different life, and daeun_married begins at engagement.
+static func walk_home(ending_id: String) -> bool:
+	const PATHS := preload("res://systems/LifePaths.gd")
+	if ending_id != "with_daeun" or not FILM.FLOW.is_full_run() \
+			or not GameState.is_game_over or GameState.turn < GameState.RUN_TURN_LIMIT:
+		return false
+	var flags := GameState.flags
+	if flags.get("full_story_ending_id", "") != ending_id or not GameState.uses_daeun_shared_home_presentation() \
+			or PATHS.VISITS.local_partner(GameState.RUN_TURN_LIMIT) != "daeun":
+		return false
+	for key in ["daeun_married", "arc_daeun_our_home_seen", "arc_daeun_wedding_day_seen", "arc_daeun_wedding_night_seen"]:
+		if not is_same(flags.get(key), true): return false
+	var book: Variant = flags.get(PATHS.BOOK)
+	if not book is Dictionary: return false
+	var receipt: Variant = book.get("daeun2")
+	return receipt is Dictionary and receipt.get("page") == "daeunEnd" and receipt.get("road") == "daeun" \
+			and typeof(receipt.get("pick")) in [TYPE_INT, TYPE_FLOAT] and receipt.pick == 0 \
+			and typeof(receipt.get("week")) in [TYPE_INT, TYPE_FLOAT] and receipt.week >= PATHS.RETURN["daeun"] \
+			and receipt.week < GameState.RUN_TURN_LIMIT and receipt.week == int(receipt.week)
+
+
 static func _couple() -> String:
 	if GameState.flags.get("daeun_divorced", false): return ""
 	if not GameState.flags.get("arc_daeun_wedding_day_seen", false):

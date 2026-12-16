@@ -1454,5 +1454,82 @@
     "ja": "棚に戻したおにぎり",
     "zh-CN": "放回去的饭团",
     "zh-TW": "放回去的飯糰"
+  },
+  "walkThen": {
+    "ko": "그날은 버스가 떠날 때까지 17분밖에 없었다.",
+    "en": "That day, we had seventeen minutes before her bus left.",
+    "ja": "あの日はバスが出るまで、あと17分しかなかった。",
+    "zh-CN": "那天，离发车只剩十七分钟。",
+    "zh-TW": "那天，離發車只剩十七分鐘。"
+  },
+  "walkBread": {
+    "ko": "“민준씨, 그 빵 아직도 팔아요?”",
+    "en": "“Minjun, they still make those buns?”",
+    "ja": "「ミンジュンさん、そのパン、まだ売ってるんですか？」",
+    "zh-CN": "“民俊，那个面包现在还有卖啊？”",
+    "zh-TW": "「民俊，那種麵包現在還有賣啊？」"
+  },
+  "walkSugar": {
+    "ko": "다은이 내 소매에 묻은 설탕을 털어 줬다.",
+    "en": "Daeun brushed the sugar off my sleeve.",
+    "ja": "ダウンが僕の袖についた砂糖を払ってくれた。",
+    "zh-CN": "多恩帮我掸掉了袖口的糖。",
+    "zh-TW": "多恩替我撢掉了袖口的糖。"
+  },
+  "walkClock": {
+    "ko": "나도 모르게 시계를 봤다.",
+    "en": "Out of habit, I checked the time.",
+    "ja": "つい、時計を見た。",
+    "zh-CN": "我下意识地看了眼时间。",
+    "zh-TW": "我下意識地看了眼時間。"
+  },
+  "walkTime": {
+    "ko": "“오늘은 시간 안 봐도 되는데.”",
+    "en": "“You don’t have to check the time today.”",
+    "ja": "「今日は、時間を気にしなくていいのに」",
+    "zh-CN": "“今天不用看时间了呀。”",
+    "zh-TW": "「今天不用看時間了呀。」"
+  },
+  "walkTogether": {
+    "ko": "“우리 같이 집에 가잖아요.”",
+    "en": "“We’re going home together.”",
+    "ja": "「一緒に帰るんですから」",
+    "zh-CN": "“咱们一起回家呀。”",
+    "zh-TW": "「我們要一起回家呀。」"
+  },
+  "walkAlbum": {
+    "ko": "%s에서 ‘%s’를 열면 두 사람의 귀갓길을 다시 볼 수 있습니다.",
+    "en": "Open “%s” and select “%s” to watch their walk home again.",
+    "ja": "「%s」の「%s」から、二人の帰り道をもう一度見られます。",
+    "zh-CN": "在「%s」中打开「%s」，就能重温两人回家的那段路。",
+    "zh-TW": "在「%s」裡打開「%s」，就能重溫兩人回家的那段路。"
+  },
+  "walkReplay": {
+    "ko": "귀갓길 다시 보기",
+    "en": "Replay the walk home",
+    "ja": "帰り道をもう一度",
+    "zh-CN": "重温回家的路",
+    "zh-TW": "重溫回家的路"
+  },
+  "walkPause": {
+    "ko": "일시 정지",
+    "en": "Pause",
+    "ja": "一時停止",
+    "zh-CN": "暂停",
+    "zh-TW": "暫停"
+  },
+  "walkResume": {
+    "ko": "계속 보기",
+    "en": "Resume",
+    "ja": "再開",
+    "zh-CN": "继续观看",
+    "zh-TW": "繼續觀看"
+  },
+  "walkSkip": {
+    "ko": "건너뛰기",
+    "en": "Skip",
+    "ja": "スキップ",
+    "zh-CN": "跳过",
+    "zh-TW": "跳過"
   }
 }

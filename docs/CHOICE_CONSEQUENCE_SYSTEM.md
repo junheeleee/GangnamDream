@@ -515,6 +515,16 @@ write-once 영수증 저장까지 제품에 연결됐다. 47선택 전부가 cho
 <a id="rain731"></a>
 ## ORDER-731 · 정류장 뒤의 저녁
 
-[~] 착수 — 만지는 파일: `locale/life_review.json` `systems/LifeReview.gd` `systems/LifePrints.gd` `scenes/MainGame.gd` `scenes/StartMenu.gd` `scenes/fx/DaeunAfterCredits.gd` `scenes/fx/DaeunAfterCredits.gd.uid` `autoloads/MetaProgression.gd` `autoloads/BGMPlayer.gd` `autoloads/ImageRegistry.gd` `tools/LifeReviewCheck.gd` `tools/ControllerSemanticCheck.gd` `tools/audit_scope.json` `assets/cg/life/daeun_rain.png` `assets/cg/life/daeun_rain.png.import` `assets/cg/life/daeun_sleeve.png` `assets/cg/life/daeun_sleeve.png.import` `content/meta/release_content_inventory.json` `docs/ART_AI_AUDIT.md` `docs/CONTENT_RATING_INVENTORY.md` `assets/IMAGE_PROMPTS.md` `assets/ENDING_COMPLETE_VISUAL_BIBLE.md` `docs/CHOICE_CONSEQUENCE_SYSTEM.md` `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-731.md` `docs/WORK_LOG.md` `CLAUDE.md` `docs/queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md`. 새 원화 채택 시 해상도·수록 목록도 갱신한다.
+[x] 구현·표적 확인 — 만진 파일: `locale/life_review.json` `systems/LifeReview.gd` `systems/LifePrints.gd` `scenes/MainGame.gd` `scenes/StartMenu.gd` `scenes/fx/DaeunAfterCredits.gd` `scenes/fx/DaeunAfterCredits.gd.uid` `autoloads/MetaProgression.gd` `autoloads/BGMPlayer.gd` `autoloads/ImageRegistry.gd` `tools/LifeReviewCheck.gd` `tools/ControllerSemanticCheck.gd` `tools/audit_scope.json` `assets/cg/life/daeun_rain.png` `assets/cg/life/daeun_rain.png.import` `assets/cg/life/daeun_sleeve.png` `assets/cg/life/daeun_sleeve.png.import` `content/meta/release_content_inventory.json` `docs/ART_AI_AUDIT.md` `docs/CONTENT_RATING_INVENTORY.md` `assets/IMAGE_PROMPTS.md` `assets/ENDING_COMPLETE_VISUAL_BIBLE.md` `docs/CHOICE_CONSEQUENCE_SYSTEM.md` `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-731.md` `docs/WORK_LOG.md` `CLAUDE.md` `docs/queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md`. 새 원화 채택 시 해상도·수록 목록도 갱신한다.
 
 정류장 빵과 결혼, 함께 사는 장면을 직접 겪은 다은 결말 한 편의 크레딧 뒤 연출. 결말의 후속 비트로 연애·생활 판정을 바꾸지 않는다. 실제 정류장·부부 그림, 비·버스·실내 소리, 음악과 무음, 짧은 대화와 귀가를 잇고 사진첩에서 다시 볼 수 있게 한다. 지연 서랍과 기존 6면은 보존한다. 5언어, 동작 감소, 입력과 저장 격리를 확인한다.
+
+- 현재 본편 완주와 다은 결말을 먼저 확인한다. 정류장에서 두 사람 몫의 빵을 들고 간 선택, 살 집을 정한 장면, 결혼식과 첫날밤, 현재 서울에서 함께 지내는 다은이 모두 필요하다. 연애만 한 판, 다음 달 하루를 비운 판, 이별·부재·약혼·조기 종료, 사진만 있던 다른 판은 자동 재생 대상에서 빠진다. 지연의 서랍 장면은 기존 순서를 따른다.
+- 크레딧 뒤 33.5초 동안 정류장, 빵 봉투, 소매, 빈 정류장, 두 켤레의 신발을 잇는다. 5년 차 얼굴과 왼손 약지의 반지를 대조했다. 동작 감소 시 빗줄기·반사광·설탕 움직임을 덜어낸다. 확인은 일시 정지와 계속 보기, 멈춘 동안 취소는 건너뛰기다. 완료·건너뛰기 뒤 3쪽으로 복귀한다. 마지막 쪽과 나의 사진첩의 ‘17분의 데이트’에서 다시 본다. 회차 데이터와 업적은 바꾸지 않는다.
+- 기존 30개와 추가 8개 저장에서 5언어로 후일담 여섯 면을 확인했다. 190건 중 55건에서만 귀갓길이 열렸다. 언어마다 대상 11건, 그 외 27건이다. 패드 신호를 모사해 멈춤·재개·건너뛰기·마지막 면 재생·복귀를 확인했다. 1280×800 한국어 자연 종료와 960×600 사진첩 다섯 언어의 무음·동작 감소·포커스 복귀도 별도 확인했다. 원고 최종 판정, 실제 패드·스피커 체감은 남아 있다.
+
+### 체험판 승계 뒤 소요 시간 가설
+
+기존 자동 진행 30판 중 240주를 마친 24판의 49~240주 읽기 기록을 같은 ID의 현재 한국어 기본 본문과 선택한 답·결과에 대조했다. 분기 대체문, 선택하지 않은 답, 생활과 정산, 미니게임, 엔딩 자체의 텍스트는 따로 세지 않았다. 장면 146~183개, 합계 50,342~67,529자, 중앙값 60,514자다. 여러 선택지가 있는 원고를 결정 한 번으로 세면 중앙값 149회다.
+
+주당 다른 조작을 12초로 가정하고 판별로 글자 수를 분당 읽는 양으로 나눈 다음 결정 시간과 192주 조작 시간을 더했다. 분당 420자·선택 8초는 중앙값 202분, 600자·5초는 152분, 900자·3초는 113분이다. 빠른 가정에서는 24판 중 22판이 120분 안에 들어온다. 실제 시간이나 환불률을 잰 값으로 쓰지 않는다. 다음 초면 검증에서 49주 인계 시각, 본편 60분과 120분의 위치, 첫 결말 시각과 자발적으로 머문 구간을 기록한다.

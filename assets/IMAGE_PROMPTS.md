@@ -1376,3 +1376,11 @@ OpenAI ImageGen. 기존 인물과 장소를 참조해 한 시점, 한 광원으�
 | `assets/cg/story/cast_thanks_v1.png` | 빈 밥그릇을 보고 어머니가 처음으로 미소 짓는다. | 22a6fa04ff5d, 8935c3f300d5 | `59ec392b01f5` |
 | `assets/cg/story/cast_blush_v1.png` | 계란말이를 알아본 민준 앞에서 다은이 수줍게 답한다. | 8935c3f300d5, 678833b54e18 | `d732ace0dc10` |
 | `assets/cg/story/cast_distant_v1.png` | 부모님 사이에 의자 하나가 비고 계산서가 도착한다. | 714615290936, 14b8a8686a0a, npc_father, npc_mother | `1e192b138288` |
+
+<a id="walk731"></a>
+### 다은과 정류장에서 집까지 · 2026-12-16
+
+- 두 그림은 같은 비 오는 저녁이다. 신촌 정류장 야경과 고닷에서 241주 저장에 적용한 식탁 그림, 민준 5년 차 초상을 참고했다. 이마를 가린 첫 시안과 약지에 반지가 빠진 중간 시안은 쓰지 않는다. 두 사람이 같은 빵 봉투를 보고 다은이 민준의 소매를 털어 주는 순간을 무광 잉크와 차분한 황색 조명으로 그렸다. 그림에는 글자를 넣지 않았다.
+- 이미지 생성 원본 위치는 `$CODEX_HOME/generated_images/01a2635b-10ef-72a0-92a1-fe8429f132aa/`이다. 두 장 모두 1586×992. 적용본에는 별도 얼굴 변형이 없다.
+- `assets/cg/life/daeun_rain.png` · `exec-cdaa0ab7-e112-4d21-b330-f7e36a34605a.png` · SHA-256 `ea19bc2b6fb90e96e5be793803d53b7865c6acbfb333a0fe9380b8f04bb0c42a`
+- `assets/cg/life/daeun_sleeve.png` · `exec-e7356caf-b783-41fc-bea5-9a4847d4f256.png` · SHA-256 `99e7a4eca9ff02e37ba78865cf26ef97e6c2bad6aa336d2eac23518a13c175a5`

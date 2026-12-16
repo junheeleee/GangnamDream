@@ -4995,6 +4995,7 @@
         "systems/LifePaths.gd", "locale/life_paths.json",
         "scenes/ui/JanuaryReceipt.gd", "scenes/ui/Evening*.gd", "assets/shaders/evening_eyewear.gdshader", "assets/shaders/evening_eyewear.gdshader.uid", "scenes/ui/Seoul*.gd", "systems/Seoul*.gd", "locale/seoul*.json", "systems/Evening*.gd", "locale/evening.json",
         "systems/LivingBudget.gd", "scenes/ui/FreeActivities.gd", "scenes/MainGame.gd",
+        "scenes/fx/DaeunAfterCredits.gd*", "systems/LifePrints.gd", "assets/cg/life/daeun_rain.png*", "assets/cg/life/daeun_sleeve.png*",
         "autoloads/GameState.gd", "tools/LifeReviewCheck.*"
       ]
     },
