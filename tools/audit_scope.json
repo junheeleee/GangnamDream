@@ -4141,7 +4141,7 @@
       "paths": [
         "project.godot",
         "scenes/**",
-        "autoloads/ControllerHints.gd",
+        "autoloads/ControllerHints.gd", "autoloads/PadPictures.gd*",
         "steam_input/**",
         "ui_components/**",
         "tools/InputMatrixCheck.gd",
@@ -4991,7 +4991,7 @@
       "success_marker": "AFTER_CHOICE_OK",
       "why": "승계 후 실제 선택, 사별, 재취업, 인계, 후일담의 일치",
       "paths": [
-        "systems/AfterChoice.gd*", "locale/after_choice.json", "systems/CareerYears.gd",
+        "systems/AfterChoice.gd*", "systems/FourthYear.gd*", "locale/fourth_year.json", "locale/after_choice.json", "systems/CareerYears.gd",
         "systems/LifeReview.gd", "scenes/MainGame.gd", "scenes/StoryMode.gd",
         "tools/AfterChoiceCheck.*"
       ]
@@ -5004,6 +5004,7 @@
       "why": "다섯 해의 선택, 부친·발령·교제 간격과 생활·손익 복원",
       "paths": [
         "systems/LifeReview.gd", "systems/LifeDecisions.gd", "locale/life_review.json",
+        "systems/FourthYear.gd*", "locale/fourth_year.json",
         "systems/LifePaths.gd", "locale/life_paths.json",
         "scenes/ui/JanuaryReceipt.gd", "scenes/ui/Evening*.gd", "assets/shaders/evening_eyewear.gdshader", "assets/shaders/evening_eyewear.gdshader.uid", "scenes/ui/Seoul*.gd", "systems/Seoul*.gd", "locale/seoul*.json", "systems/Evening*.gd", "locale/evening.json",
         "systems/LivingBudget.gd", "scenes/ui/FreeActivities.gd", "scenes/MainGame.gd",
