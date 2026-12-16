@@ -130,11 +130,11 @@
     "choices": [
       {
         "text": "\"Stop. Please.\"",
-        "result_text": "'Both of us lost. This time, please stop.'\nTaeho said '...Okay.'\nDon't know if he can believe it. But he said what needed saying."
+        "result_text": "'Both of us lost. This time, please stop.'\nTaeho said '...Okay.'\nHe didn't know if he could believe it. But he had said what needed saying."
       },
       {
         "text": "Block him",
-        "result_text": "Blocked.\nEven getting the messages was draining energy.\nHe feels bad — but right now, he has to look after himself first."
+        "result_text": "Blocked.\nEven getting the messages was draining energy.\nHe felt bad — but right now, he had to look after himself first."
       }
     ]
   },

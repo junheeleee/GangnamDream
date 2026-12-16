@@ -5,15 +5,15 @@
     "description": "Phone call. Mom.\n\"Eating well? Sleeping okay?\" A few exchanges — then it came.\n\"All your friends are getting married. When is it your turn?\"\n\n{name} held the phone slightly away from the ear.",
     "choices": [
       {
-        "text": "\"I'll figure it out\" — short and done.  (boundary / awkward aftermath)",
+        "text": "\"I'll figure it out\" — short and done.",
         "result_text": "\"Okay, okay.\" Mom said.\nA small guilt crept in after hanging up."
       },
       {
-        "text": "\"Something else needs to come first\" — open up a little.  (honesty / worry caused)",
+        "text": "\"Something else needs to come first\" — open up a little.",
         "result_text": "Mom went quiet for a long moment.\nThen: \"I know it's hard. If there's anything Mom can do, just say.\"\nNearly cried on the walk home."
       },
       {
-        "text": "\"Actually there's someone nice\" — buy some peace.  (temporary relief / lie burden)",
+        "text": "\"Actually there's someone nice\" — buy some peace.",
         "result_text": "Mom suddenly lit up. \"What's this person like?\"\n{name} regretted it the moment the words came out."
       }
     ]
@@ -24,11 +24,11 @@
     "description": "Sibling got a job.\nGood company, good terms.\nThe family was overjoyed.\n\n{name} was genuinely happy — about 70%.\nThe other 30%: shame at the comparison happening inside.",
     "choices": [
       {
-        "text": "Congratulate them sincerely.  (family bond / inner friction)",
+        "text": "Congratulate them sincerely.",
         "result_text": "\"That's amazing, really.\" Said it on the call.\nSibling said: \"Sorry you should be the one settling in first.\"\nThat line was somehow warmer than anything else."
       },
       {
-        "text": "Congratulate but create some distance.  (self-protection / relationship gap)",
+        "text": "Congratulate but create some distance.",
         "result_text": "Sent a \"Happy for you\" and kept away for the day.\nWaited for the feelings to settle before reconnecting."
       }
     ]
@@ -39,15 +39,15 @@
     "description": "Family gathering.\nA cousin was showing photos of a new car. \"Things have been going pretty well.\"\nAunt looked at {name}. \"How are things with you lately?\"\n\nEveryone turned. Steam rose from the food.",
     "choices": [
       {
-        "text": "\"Just getting by\" — deflect.  (defense / self-deprecation)",
+        "text": "\"Just getting by\" — deflect.",
         "result_text": "\"Good health is what matters.\" An uncle said.\nConversation moved on.\n{name} ate more food."
       },
       {
-        "text": "\"Working hard — good news coming soon.\"  (declaration / self-imposed pressure)",
+        "text": "\"Working hard — good news coming soon.\"",
         "result_text": "Relatives smiled. \"We're counting on it.\"\nOn the ride home, those words felt heavier.\nSaid out loud now. Has to be kept."
       },
       {
-        "text": "Leave early. This table is hard today.  (escape / relationships)",
+        "text": "Leave early. This table is hard today.",
         "result_text": "\"I'll head out first\" and left.\nEveryone looked disappointed, no one stopped {name}.\nFinally breathing freely on the subway."
       }
     ]
@@ -58,15 +58,15 @@
     "description": "A new year.\n{name} took out a notebook and started writing goals.\nHalfway through — some of these were last year's goals too.\n\nCrossed them out. Started again.",
     "choices": [
       {
-        "text": "Set ambitious goals. Nothing done is nothing done.  (high aim / failure risk)",
+        "text": "Set ambitious goals. Nothing done is nothing done.",
         "result_text": "The list was bold.\nMight not all happen. Better to reach for ten and hit three than reach for nothing."
       },
       {
-        "text": "Set realistic goals. Only what's achievable.  (realism / safe targets)",
+        "text": "Set realistic goals. Only what's achievable.",
         "result_text": "Three items. All doable.\nThis year's completion rate will probably be higher."
       },
       {
-        "text": "Write nothing. The goal lives in my head.  (internalized / unrecorded)",
+        "text": "Write nothing. The goal lives in my head.",
         "result_text": "Closed the notebook.\nWriting never helped anyway — decided to just move.\nThis year: only action."
       }
     ]
@@ -77,11 +77,11 @@
     "description": "Today was the birthday.\nMom sent a KakaoTalk message. A couple of others.\n{name} bought a convenience store cake — one 600 won candle pressed in.\n\nNot a bad day. Just quiet.",
     "choices": [
       {
-        "text": "Celebrate alone. This is enough.  (self-acceptance / loneliness)",
+        "text": "Celebrate alone. This is enough.",
         "result_text": "{name} ate the cake alone.\nNo candles blown, no singing — still here another year.\nThat was enough."
       },
       {
-        "text": "Reach out to an old friend. Grab food.  (connection / initiative)",
+        "text": "Reach out to an old friend. Grab food.",
         "result_text": "Friend said \"Wait — today's your birthday?\" and came right out.\nTwo people, BBQ, that was all.\nBetter than alone."
       }
     ]
@@ -92,15 +92,15 @@
     "description": "A senior set {name} up on a blind date.\nThe person sitting across the cafe table — not a bad first impression.\nTalk of jobs, hobbies, family went back and forth.\n\nAt some point, {name} didn't know how to explain his current situation.",
     "choices": [
       {
-        "text": "Be honest. \"I'm somewhere in the middle of it all.\"  (honesty / impression risk)",
+        "text": "Be honest. \"I'm somewhere in the middle of it all.\"",
         "result_text": "A short silence.\nThen: \"I had a period like that too.\"\nThe conversation went deeper."
       },
       {
-        "text": "Package it. First impressions matter.  (strategic presentation / maintenance burden)",
+        "text": "Package it. First impressions matter.",
         "result_text": "\"Freelancing across a few projects\" — not untrue.\nBut this version of things requires upkeep."
       },
       {
-        "text": "The vibe's off. Wrap it up early.  (avoidance / closed door)",
+        "text": "The vibe's off. Wrap it up early.",
         "result_text": "\"Nice meeting you, I'll be in touch.\" Left.\nNo follow-up."
       }
     ]
@@ -111,15 +111,15 @@
     "description": "A face in the 'People You May Know' section.\nAn ex.\nLooking good. Travel photos, smiling photos.\n\n{name} lingered on the profile, then closed it.",
     "choices": [
       {
-        "text": "Move on. Separate lives now.  (acceptance / introspection)",
+        "text": "Move on. Separate lives now.",
         "result_text": "Looked away.\nThe face stayed around for a while anyway."
       },
       {
-        "text": "Send a quick 'how are you.'  (courage / uncertainty)",
+        "text": "Send a quick 'how are you.'",
         "result_text": "Sent it.\nResponse came after a while: \"Doing well. You?\"\nNot a long exchange. Fine though."
       },
       {
-        "text": "Block. Clean break.  (decisiveness / closure)",
+        "text": "Block. Clean break.",
         "result_text": "{name} pressed block.\nLighter. A little sore — but forward-facing."
       }
     ]
@@ -130,11 +130,11 @@
     "description": "Year-end tax settlement season.\nReceipts, medical bills, education costs, donations.\n{name} stopped while gathering the paperwork.\nLooks like a refund is coming. How much — only doing it will tell.",
     "choices": [
       {
-        "text": "Go through it carefully. Good exercise too.  (tax savings / time)",
+        "text": "Go through it carefully. Good exercise too.",
         "result_text": "Two days of paperwork. The refund came back bigger than expected.\n\"Would have just paid this without knowing.\" Tax is something those who study it win."
       },
       {
-        "text": "Submit the basics only. Too much hassle.  (time saved / refund missed)",
+        "text": "Submit the basics only. Too much hassle.",
         "result_text": "Done quickly.\nLater learned a colleague got a bigger refund by being thorough.\nNext year, more careful."
       }
     ]
@@ -145,15 +145,15 @@
     "description": "1 a.m.\nThumping from upstairs. Third time tonight.\nCan't concentrate. Can't sleep.",
     "choices": [
       {
-        "text": "Go knock on the door.  (direct resolution / confrontation risk)",
+        "text": "Go knock on the door.",
         "result_text": "Knocked. A man in his early thirties answered.\n\"Sorry, didn't realize.\" Quiet after that.\nUncomfortable conversation — but solved."
       },
       {
-        "text": "Report to building management.  (indirect resolution / slow fix)",
+        "text": "Report to building management.",
         "result_text": "Management made an announcement.\nCalmed down within days. No direct contact needed."
       },
       {
-        "text": "Just endure it. Conflict isn't worth it.  (avoidance / sleep deprivation)",
+        "text": "Just endure it. Conflict isn't worth it.",
         "result_text": "Put in earphones and forced sleep.\nWoke up heavy.\nNoise is a constant in Korean apartment living — learning to tune it out or not."
       }
     ]
@@ -164,11 +164,11 @@
     "description": "2 a.m. convenience store.\nBoiling cup ramyeon — someone else was eating alone at another table.\nNeither of them spoke.\nA little rain outside the window.\n\nThe quiet of the early morning shared with a stranger — not bad.",
     "choices": [
       {
-        "text": "Eat and leave. Comfortable silence.  (independence / peace)",
+        "text": "Eat and leave. Comfortable silence.",
         "result_text": "Finished and walked out.\nThe rain had stopped."
       },
       {
-        "text": "Say something. Felt like talking tonight.  (connection attempt / uncertain)",
+        "text": "Say something. Felt like talking tonight.",
         "result_text": "\"Good ramyeon, right?\" — eye contact for a second.\n\"Yeah. Best late-night option.\"\nShort exchange. No names.\nWarm anyway."
       }
     ]
@@ -179,11 +179,11 @@
     "description": "It came up while packing.\nA diary from five years ago.\nWhat the {name} from back then was worried about. What they wanted.\n\nSome of it overlapped with now. Some of it had changed.",
     "choices": [
       {
-        "text": "Read it all the way through.  (reflection / time)",
+        "text": "Read it all the way through.",
         "result_text": "Two hours in.\nLaughed at some pages, paused at others.\nThat version of {name} doesn't need to worry about this one."
       },
       {
-        "text": "Toss it. The past is past.  (clean break / release)",
+        "text": "Toss it. The past is past.",
         "result_text": "Put it in the recycling bag.\nLighter. Forward only."
       }
     ]
@@ -194,11 +194,11 @@
     "description": "Mom said she wanted to come up with some side dishes.\nThree hours to clean the place.\nOpened the windows.\nWorried the room would look too small.",
     "choices": [
       {
-        "text": "Show it as it is.  (honesty / worry caused)",
+        "text": "Show it as it is.",
         "result_text": "Mom walked around once and said nothing.\nUnpacked the side dishes. \"Are you eating properly?\""
       },
       {
-        "text": "Put on a brave face. Don't want her to worry.  (self-protection / distance)",
+        "text": "Put on a brave face. Don't want her to worry.",
         "result_text": "\"Doing well, it's fun.\" Said with conviction.\nMom seemed to believe it — or chose to."
       }
     ]
@@ -209,11 +209,11 @@
     "description": "Lights out, suddenly.\nFlashlight on the phone.\nLooked outside — whole block dark.\n\nDeadline was tomorrow.",
     "choices": [
       {
-        "text": "Head to a café. Finish it there.  (solution / expense)",
+        "text": "Head to a café. Finish it there.",
         "result_text": "Grabbed the laptop and went.\nSame café as others in the same situation.\nOne Americano, two hours — deadline met."
       },
       {
-        "text": "Call it a forced rest day.  (acceptance / tomorrow's pressure)",
+        "text": "Call it a forced rest day.",
         "result_text": "Lay in the dark and looked at the phone.\nPower came back an hour later.\nActually — needed the pause."
       }
     ]
@@ -224,15 +224,15 @@
     "description": "38°C.\nSubway was air-conditioned. Transfer corridors were saunas.\n{name}'s room had no AC.\nOne fan. One bag of ice.",
     "choices": [
       {
-        "text": "Buy an AC unit. Health first.  (health / expense)",
+        "text": "Buy an AC unit. Health first.",
         "result_text": "Got a secondhand unit installed.\nSlept properly that night for the first time in weeks.\nElectricity bill will go up. Worth it."
       },
       {
-        "text": "Use public cooling centers.  (save / inconvenient)",
+        "text": "Use public cooling centers.",
         "result_text": "Library, subway station, convenience store on rotation.\nLess time at home.\nAlways slightly warm somewhere."
       },
       {
-        "text": "Endure it. Autumn comes.  (frugal / health drain)",
+        "text": "Endure it. Autumn comes.",
         "result_text": "Made it through somehow.\nBody felt worn out by the time autumn arrived."
       }
     ]
@@ -243,11 +243,11 @@
     "description": "Minus 15°C.\nGloves nowhere to be found.\nThe commute wind cut at the face.\n\nAnywhere warm felt like a luxury.",
     "choices": [
       {
-        "text": "Get a hot soup somewhere. Take care of the body.  (self-care / expense)",
+        "text": "Get a hot soup somewhere. Take care of the body.",
         "result_text": "A bowl of soondubu jjigae.\nThe heat going down was everything.\nWorth every won."
       },
       {
-        "text": "Get home early.  (save / warmth)",
+        "text": "Get home early.",
         "result_text": "Went straight under the blanket.\nWarm. That was enough."
       }
     ]

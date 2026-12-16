@@ -54,15 +54,15 @@
     "description": "Department dinner, third round already. The manager refills {name}'s glass.\n\"Can't have the new one bailing on us. Drink up, drink up.\"\n\nImportant thing tomorrow morning. Already queasy.\nBut leaving now means being the one with no team spirit.\nIn Korean companies, your real evaluation happens at the table, not at the desk.",
     "choices": [
       {
-        "text": "Drink to the end.  (rapport + reputation / health + mental)",
+        "text": "Drink to the end.",
         "result_text": "{name} drained the glass to the bottom. The manager laughed loudly and clapped him on the shoulder."
       },
       {
-        "text": "Politely excuse yourself and leave early.  (health / rapport)",
+        "text": "Politely excuse yourself and leave early.",
         "result_text": "{name} bowed out. \"I have something early tomorrow.\"\nGot home fine. Slept well.\nBut the next day, the manager's greeting felt oddly cold.\nProtecting the body cost invisible points."
       },
       {
-        "text": "Fake being drunk. Kill time in the bathroom.  (compromise / risk of being caught)",
+        "text": "Fake being drunk. Kill time in the bathroom.",
         "result_text": "{name} held out ten minutes in the bathroom stall. From outside he heard, \"Where'd that kid go?\""
       }
     ]
@@ -73,11 +73,11 @@
     "description": "{name} drank every round to the end.\nThe manager clapped a shoulder: \"That's the spirit — you're one of us.\"\n\nAnd then the next morning — head splitting, stomach turning.\nThe important thing went sideways. The body is lead.",
     "choices": [
       {
-        "text": "Pop a hangover pill and push through.  (show up / worsened health)",
+        "text": "Pop a hangover pill and push through.",
         "result_text": "{name} downed a hangover remedy and showed up.\nShuffled through the day half-dead. Didn't miss work — but the body took weeks to recover.\nThe price of buying goodwill is always paid in the body."
       },
       {
-        "text": "Can't do it. Take a half-day.  (recovery / reputation)",
+        "text": "Can't do it. Take a half-day.",
         "result_text": "{name} filed for a half-day. Spent it in bed.\nThe points earned last night got trimmed a little today.\nYou can't have both the rapport and the health — {name} learned that again."
       }
     ]
@@ -88,11 +88,11 @@
     "description": "{name} faked drunk and killed time in the bathroom.\nDrank less — but nerves were on edge the whole time.\nGot back to the table. The manager stares.\n\"Hey, where'd you disappear to? You weren't trying to run, were you?\"",
     "choices": [
       {
-        "text": "Play it off with a grin.  (escape / social energy spent)",
+        "text": "Play it off with a grin.",
         "result_text": "{name} laughed it off. \"The bathroom line was long.\"\nThe manager chuckled. Crisis navigated.\nDrank less, reputation mostly intact — but it cost nervous sweat.\nKnowing how to slip away gracefully is also a skill — and an exhausting one."
       },
       {
-        "text": "End up taking another glass anyway.  (rapport / health)",
+        "text": "End up taking another glass anyway.",
         "result_text": "Tried to hold out, ended up drinking again.\nDrank while anxious, and was anxious while drinking.\nTried to dodge both and lost a little of both — the most ambiguous ending."
       }
     ]

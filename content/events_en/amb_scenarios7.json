@@ -5,15 +5,15 @@
     "description": "The promotion list came out.\n{name}'s name wasn't on it. A junior hire who joined last year got promoted first.\nThe direct manager said, \"Not many spots this cycle — I'll make sure to take care of you next year.\"\n\n{name} has heard that line twice before.",
     "choices": [
       {
-        "text": "Manage the expression. Keep going quietly.  (endurance / self-esteem drain)",
+        "text": "Manage the expression. Keep going quietly.",
         "result_text": "{name} stayed late that night.\nStill believed the work would eventually speak for itself."
       },
       {
-        "text": "Request a one-on-one. Ask for the criteria.  (agency / friction risk)",
+        "text": "Request a one-on-one. Ask for the criteria.",
         "result_text": "Manager said, \"Your performance was strong — it's a shame.\"\nNever named the criteria.\n{name} understood then: the process was opaque by design."
       },
       {
-        "text": "Start looking elsewhere. Quietly.  (exit strategy / uncertainty)",
+        "text": "Start looking elsewhere. Quietly.",
         "result_text": "{name} pulled out the résumé that evening.\nMore resolution than anger — this place is not the only place."
       }
     ]
@@ -24,15 +24,15 @@
     "description": "College classmate Jaehyun tracked {name} down.\n\"I'm building something and need one more co-founder. You're exactly who I want.\"\n10% equity, stock options, modest salary for now.\n\nJaehyun has conviction. The idea isn't bad.\nBut success rates aren't written anywhere.",
     "choices": [
       {
-        "text": "Join. Opportunities need to be taken.  (bet / uncertainty)",
+        "text": "Join. Opportunities need to be taken.",
         "result_text": "{name} said yes.\nSmall office, small team, large ambition.\nMight not work — but this choice felt right."
       },
       {
-        "text": "Decline. Need to build my own foundation first.  (stability / path not taken)",
+        "text": "Decline. Need to build my own foundation first.",
         "result_text": "Jaehyun was disappointed but understood. \"Any time you change your mind.\"\n{name} kept walking their own road.\nHow Jaehyun's startup turns out — will be known later."
       },
       {
-        "text": "Offer to advise. Can't join, but won't leave.  (compromise / connection)",
+        "text": "Offer to advise. Can't join, but won't leave.",
         "result_text": "{name} took a part-time advisory role.\nEnergy divided — but neither door closed."
       }
     ]
@@ -58,15 +58,15 @@
     "description": "A colleague's pay stub opened on the wrong screen during work.\nSame tenure. Same title.\nTwo million won more than {name}.\n\nThey pull the same hours. Same overtime.\nThe number, seen by accident, refuses to leave.",
     "choices": [
       {
-        "text": "Forget it. Act like it wasn't seen.  (peace / self-esteem cost)",
+        "text": "Forget it. Act like it wasn't seen.",
         "result_text": "{name} closed the screen.\nTried to forget. Couldn't quite.\nThe commute home felt longer."
       },
       {
-        "text": "Request a formal salary review.  (agency / risk)",
+        "text": "Request a formal salary review.",
         "result_text": "{name} filed for an HR meeting.\n\"I'd like to discuss a compensation adjustment.\"\nResults in a month — the wait was difficult."
       },
       {
-        "text": "Ask the colleague quietly.  (information / awkwardness risk)",
+        "text": "Ask the colleague quietly.",
         "result_text": "The colleague was awkward at first — then opened up.\nNegotiated harder at hire.\n{name} hadn't known that one conversation could set a gap that follows for years."
       }
     ]
@@ -77,15 +77,15 @@
     "description": "An environmental NGO reached out.\nMust have seen the volunteer work — there's a full-time offer.\n30% lower salary than now.\nBut the work would connect to something real.\n\nGangnam gets farther. Meaning gets closer.",
     "choices": [
       {
-        "text": "Take it. Money isn't everything.  (meaning / goal deferred)",
+        "text": "Take it. Money isn't everything.",
         "result_text": "{name} joined.\nMoney was tight. But Monday mornings felt different — wanted to get up."
       },
       {
-        "text": "Decline. The goal comes first.  (goal / meaning set aside)",
+        "text": "Decline. The goal comes first.",
         "result_text": "Politely declined.\nWhether it was right — that answer comes later."
       },
       {
-        "text": "Volunteer on weekends. Keep both.  (balance / energy divided)",
+        "text": "Volunteer on weekends. Keep both.",
         "result_text": "Weekends for the cause, weekdays for the goal.\nDivided energy — but nothing had to be surrendered."
       }
     ]
@@ -111,15 +111,15 @@
     "description": "An invisible line has appeared in the team.\nTeam Lead A's camp vs. Senior Manager B's camp.\nSeparate lunches, separate positions.\n\nBoth have texted {name} to join them for lunch.\nWhere you sit may determine next month's performance review.",
     "choices": [
       {
-        "text": "Go with the team lead. Follow the hierarchy.  (stability / suppressed opinion)",
+        "text": "Go with the team lead. Follow the hierarchy.",
         "result_text": "{name} sat with the team lead's side.\nThe senior manager's expression was neutral — but noted.\nChoosing a direction in an organization closes the other ones."
       },
       {
-        "text": "Go with the senior manager. Follow the competent one.  (principle / friction with leadership)",
+        "text": "Go with the senior manager. Follow the competent one.",
         "result_text": "{name} sat with the senior manager's group.\nThe manager appreciated it. The team lead turned a few degrees colder the next day.\nDoing the right thing isn't always the strategically safe thing."
       },
       {
-        "text": "Skip both. Eat alone.  (independence / isolation)",
+        "text": "Skip both. Eat alone.",
         "result_text": "\"Something came up\" — and ate at the convenience store alone.\nGot a little colder from both sides.\nBut peaceful."
       }
     ]
@@ -130,15 +130,15 @@
     "description": "On the subway home.\nThree times today. Swallowed it three times.\nThe manager's comment, the pointless overtime, the work nobody noticed.\n\n\"What if I just sent a text tomorrow and didn't show up?\"\nThis isn't the first time that thought has appeared.",
     "choices": [
       {
-        "text": "Just endure it. No impulsive moves.  (patience / burnout)",
+        "text": "Just endure it. No impulsive moves.",
         "result_text": "Went in the next morning.\nNothing changed. Another day passed."
       },
       {
-        "text": "Start planning an exit. Emotion first, strategy second.  (planned exit / double load)",
+        "text": "Start planning an exit. Emotion first, strategy second.",
         "result_text": "{name} pulled out the résumé. Today's emotion becomes today's fuel — the plan stays cold.\nHaving an exit in the works made it easier to breathe."
       },
       {
-        "text": "Take a half-day. Need to stop.  (self-care / reputation risk)",
+        "text": "Take a half-day. Need to stop.",
         "result_text": "Took a half-day. Stayed home and didn't go anywhere.\nJust that. And it was enough — more than expected."
       }
     ]
@@ -149,11 +149,11 @@
     "description": "Sudden.\nThe manager who had looked out for {name} — on the restructuring list.\nPacked up quietly on the last day.\n\"You've got what it takes. Good luck.\" And gone.\n\nWhen the people you lean on disappear — the organization looks different.",
     "choices": [
       {
-        "text": "Adapt to the new manager.  (adjustment / ego)",
+        "text": "Adapt to the new manager.",
         "result_text": "{name} started over under the new manager.\nTook time. Different style.\nManaged."
       },
       {
-        "text": "Could be my turn next — time to move.  (vigilance / action)",
+        "text": "Could be my turn next — time to move.",
         "result_text": "{name} updated the résumé.\nIf good people get cut like this — the plan comes first."
       }
     ]
@@ -164,11 +164,11 @@
     "description": "It happened again.\nDifferent meeting, different report.\n{name}'s idea in the manager's mouth, delivered to senior leadership.\n\nFirst time: swallowed it.\nSecond time — staying quiet is also a choice.",
     "choices": [
       {
-        "text": "File a formal complaint. Put it on record.  (self-respect / confrontation)",
+        "text": "File a formal complaint. Put it on record.",
         "result_text": "{name} submitted the situation to HR in writing.\nThe organization got uncomfortable. But the record existed.\nThe name won't be erased from the next one."
       },
       {
-        "text": "Hand in the resignation.  (exit / career gap)",
+        "text": "Hand in the resignation.",
         "result_text": "{name} submitted the resignation.\nManager said, \"Why so suddenly?\"\n{name} knew the answer — and so did the manager."
       }
     ]

@@ -10,15 +10,15 @@
     },
     "choices": [
       {
-        "text": "\"I'm sorry. I can't sign a guarantee.\" Refuse.  (safety / friendship)",
+        "text": "\"I'm sorry. I can't sign a guarantee.\" Refuse.",
         "result_text": "{name} turned it down. Hard to say.\nThe friend's face went cold. \"...You're just like everyone else.\"\nThat was the last message. Twenty years collapsed in a moment.\nSometimes the right choice is the loneliest one."
       },
       {
-        "text": "Trust the friendship. Sign it.  (loyalty / time bomb)",
+        "text": "Trust the friendship. Sign it.",
         "result_text": "{name} pressed the stamp. The friend nearly teared up with gratitude.\nThe friendship held — for now. But someone else's debt settled onto {name}'s shoulders.\nNow {name} prays every day that the business stays afloat.\nSigned out of goodwill. Didn't know it would become a lifetime of anxiety."
       },
       {
-        "text": "\"I can't sign, but I'll help another way.\" Offer a middle ground.  (keep some of both / half-measure)",
+        "text": "\"I can't sign, but I'll help another way.\" Offer a middle ground.",
         "result_text": "{name} proposed helping in a smaller way instead of signing.\nThe friend was lukewarm. Not entirely satisfied, not entirely pushed away.\nA compromise to hold the line without breaking the bond — both sides ended up somewhere in between."
       }
     ]
@@ -29,15 +29,15 @@
     "description": "Nights of work. That proposal — the manager presents it to the executive meeting.\n\"This is a plan I prepared—\" I. I.\n{name}'s name was nowhere.\nThe applause went to the manager.\n\nBoiling inside. Speak up and it's 'insubordination.' Stay silent and it's 'pushover.'\nIn Korean workplaces, credit flows upward and responsibility flows down.",
     "choices": [
       {
-        "text": "Swallow it quietly. Wait for the right moment.  (peace / self-respect)",
+        "text": "Swallow it quietly. Wait for the right moment.",
         "result_text": "{name} managed the expression and swallowed it whole. No point making an enemy of the manager.\nKept the atmosphere. No grudge held.\nBut that night, couldn't look at their own reflection for long.\nSometimes swallowing becomes who he is."
       },
       {
-        "text": "Take it up with the manager, quietly, after the meeting.  (self-respect + recognition / bad blood)",
+        "text": "Take it up with the manager, quietly, after the meeting.",
         "result_text": "He caught the manager in the hallway. \"You know that report was mine,\" he said."
       },
       {
-        "text": "Subtly let the executive know it was your work.  (recognition / political risk)",
+        "text": "Subtly let the executive know it was your work.",
         "result_text": "{name} forwarded the original materials to the executive separately. 'For your reference.'\nThe executive caught on. {name}'s name registered upstairs.\nBut the manager — knows exactly who did it. An invisible blade has started being sharpened.\nThe price of recognition: {name} made one enemy."
       }
     ]
@@ -48,11 +48,11 @@
     "description": "{name} pulled the manager aside. \"That proposal was mine.\"\nThe manager's eyebrow twitched.\n\"...Oh, was it? It was team work. Don't sweat the small stuff.\nI know you do good work. I'll take care of you next time, okay?\"\nClassic deflection. Trust it — or stake a claim?",
     "choices": [
       {
-        "text": "\"Next time, please include my name.\" Put a line down.  (declaration / cooling of relationship)",
+        "text": "\"Next time, please include my name.\" Put a line down.",
         "result_text": "{name} drew the line clearly. The manager gave a reluctant 'fine.'\nNot a pushover anymore. The manager won't take liberties again.\nBut a cold distance settled between them.\nRespect has to be demanded to be earned — and the price is comfort."
       },
       {
-        "text": "\"Understood. I trust you.\" Step back.  (relationship / pushover again)",
+        "text": "\"Understood. I trust you.\" Step back.",
         "result_text": "{name} chose to believe the manager. Kept things smooth.\nRelationship intact — but {name} knows the expiration date on 'I'll take care of you next time.'\nUsually, that next time never comes."
       }
     ]

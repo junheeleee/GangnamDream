@@ -253,7 +253,7 @@
   {
     "id": "hidden_013",
     "title": "Ex-Boss on the Subway",
-    "description": "Subway Line 4.\nThe doors opened.\n\nHe saw who came in.\nIt was his old team lead.\n\nThey saw him too.\nOur eyes met.",
+    "description": "Subway Line 4.\nThe doors opened.\n\nHe saw who came in.\nIt was his old team lead.\n\nThey saw him too.\nTheir eyes met.",
     "choices": [
       {
         "text": "Greet them first",
@@ -261,7 +261,7 @@
       },
       {
         "text": "Move to another car",
-        "result_text": "He slipped into the next car before the doors closed.\nAvoided the awkwardness.\nHe thinks they saw."
+        "result_text": "He slipped into the next car before the doors closed.\nAvoided the awkwardness.\nHe was fairly sure he'd been seen."
       },
       {
         "text": "Pretend to be on my phone and ignore them",
