@@ -890,3 +890,56 @@ PR #116에서 다섯 주의 기존·대체 원고 17개를 격리한 Godot에 �
  ]
 }
 ```
+
+**추가 (2026-12-17):** 도박 갈래의 나머지 두 반복 카드도 같은 방식으로 변주 3개씩 썼다. 카지노 셔틀(`habit_casino_trip`, 16판에서 115번, 판당 약 7번)과 홀덤 금요일(`habit_holdem_night`, 31판에서 102번, 판당 약 3번)이다. 카지노 셔틀은 기존 `description_if_known` 두 개(지난번 들어갔음/벤치에서 기다렸음)가 먼저 나온다. 기존 선택(회전문·셔틀 시간 확인 / 계단을 내려감·답장 없이 지나감)과 모두 이어진다. 3만원은 다섯 언어 모두 기존 표기(30,000 won·3万韩元)를 따랐다.
+
+```json
+{
+ "habit_holdem_night": [
+  {
+   "ko": "금요일 밤, 비가 왔다. 지하로 내려가는 계단 첫 칸에 우산에서 떨어진 물이 고였다.\n\n휴대폰이 짧게 울렸다. “늦게 와도 돼요. 자리 잡아 둘게요.” 계단 아래 철문 틈으로 노란 불빛이 새어 나왔다.",
+   "en": "Friday night, it was raining. Water from umbrellas had pooled on the top step down to the basement.\n\nHis phone buzzed once. “Come late if you need to. I'll hold your seat.” Yellow light leaked through the gap in the steel door below.",
+   "ja": "金曜の夜、雨が降っていた。地下へ下りる階段の一段目に、傘から落ちた水がたまっていた。\n\n携帯が短く震えた。「遅れても大丈夫です。席、取っておきますね」階段の下の鉄の扉の隙間から、黄色い明かりが漏れていた。",
+   "zh-CN": "周五夜里下着雨。通往地下室的第一级台阶上，积着从伞上滴下的水。\n\n手机短短地震了一下。“晚点来也行，位子给你留着。”楼梯下面，铁门缝里透出黄色的灯光。",
+   "zh-TW": "週五夜裡下著雨。通往地下室的第一級台階上，積著從傘上滴下的水。\n\n手機短短地震了一下。「晚點來也行，位子幫你留著。」樓梯下面，鐵門縫裡透出黃色的燈光。"
+  },
+  {
+   "ko": "금요일 밤, 계단 앞 자판기에서 캔커피를 하나 뽑았다. 손이 따뜻해질 때까지 그 앞에 서 있었다.\n\n메시지 창에는 “한 자리 남았어요”가 떠 있었다. 아래에서 누군가 크게 웃는 소리가 계단을 타고 올라왔다.",
+   "en": "Friday night, he got a can of coffee from the vending machine by the stairs. He stood there until his hands warmed up.\n\nThe chat still showed “One seat left.” Someone's loud laugh came up the stairwell from below.",
+   "ja": "金曜の夜、階段の前の自販機で缶コーヒーを一本買った。手が温まるまで、その前に立っていた。\n\nトーク画面には「一席残ってます」と出ていた。下から誰かの大きな笑い声が、階段を伝って上がってきた。",
+   "zh-CN": "周五夜里，他在楼梯口的自动售货机买了一罐咖啡，一直站在那儿，等手焐热。\n\n聊天窗口里还是那句“还剩一个位子”。底下有人大笑，笑声顺着楼梯传了上来。",
+   "zh-TW": "週五夜裡，他在樓梯口的自動販賣機買了一罐咖啡，一直站在那裡，等手焐熱。\n\n聊天視窗裡還是那句「還剩一個位子」。底下有人大笑，笑聲順著樓梯傳了上來。"
+  },
+  {
+   "ko": "금요일 밤, 버스에서 내리자 그 건물 지하 계단 입구의 형광등이 깜빡이고 있었다.\n\n메시지가 와 있었다. “아홉 시 반 테이블, 한 자리요.” ‘갈게요’를 썼다가 지우고 다시 썼다.",
+   "en": "Friday night, when he got off the bus, the fluorescent light over the basement stairs of that building was flickering.\n\nA message was waiting. “Nine-thirty table, one seat.” He typed “On my way,” deleted it, and typed it again.",
+   "ja": "金曜の夜、バスを降りると、あの建物の地下へ下りる階段の入口で蛍光灯がちらついていた。\n\nメッセージが届いていた。「九時半のテーブル、一席です」「行きます」と打って消し、また打った。",
+   "zh-CN": "周五夜里，一下公交车，就看见那栋楼地下室楼梯口的日光灯在闪。\n\n有条消息：“九点半那桌，还有一个位子。”他打了“我这就来”，删掉，又重新打了一遍。",
+   "zh-TW": "週五夜裡，一下公車，就看見那棟樓地下室樓梯口的日光燈在閃。\n\n有則訊息：「九點半那桌，還有一個位子。」他打了「我這就來」，刪掉，又重新打了一遍。"
+  }
+ ],
+ "habit_casino_trip": [
+  {
+   "ko": "셔틀버스가 마지막 고개를 넘자 창밖이 갑자기 밝아졌다. 산 중턱에 카지노 건물만 불을 켜고 서 있었다.\n\n왕복 차비와 휴게소 밥값으로 이번에도 3만원이 나갔다.\n\n내리는 사람들 대부분이 같은 쪽으로 걸었다. 회전문 쪽이었다.",
+   "en": "As the shuttle cleared the last ridge, the window suddenly went bright. Halfway up the mountain, only the casino stood with its lights on.\n\nThe round-trip fare and a rest-stop meal had cost 30,000 won again.\n\nMost of the passengers walked the same way. Toward the revolving door.",
+   "ja": "シャトルバスが最後の峠を越えると、窓の外が急に明るくなった。山の中腹に、カジノの建物だけが明かりをつけて立っていた。\n\n往復の運賃とサービスエリアの食事代で、今回も3万ウォンが出ていった。\n\n降りた人のほとんどが同じ方向へ歩いた。回転ドアのほうだった。",
+   "zh-CN": "班车翻过最后一道山岭，窗外忽然亮了。半山腰上，只有赌场大楼亮着灯。\n\n往返车费加上服务区的饭钱，这次又花了3万韩元。\n\n下车的人大多往同一个方向走，是旋转门那边。",
+   "zh-TW": "接駁車翻過最後一道山嶺，窗外忽然亮了。半山腰上，只有賭場大樓亮著燈。\n\n來回車資加上休息站的飯錢，這次又花了3萬韓元。\n\n下車的人大多往同一個方向走，是旋轉門那邊。"
+  },
+  {
+   "ko": "셔틀에서 내리자 귀가 먹먹했다. 고개를 넘는 동안 기압이 바뀐 탓이었다.\n\n휴게소 우동값까지 더하니 오늘도 3만원이 들었다.\n\n침을 한 번 삼키자 귀가 뚫렸다. 회전문 너머에서 기계음이 먼저 들어왔다.",
+   "en": "When he stepped off the shuttle, his ears felt blocked from the pressure change over the pass.\n\nWith the rest-stop udon, today had cost 30,000 won too.\n\nHe swallowed once, and his ears popped. The noise of the machines beyond the revolving door reached him first.",
+   "ja": "シャトルを降りると、耳がこもっていた。峠を越えるあいだに気圧が変わったせいだった。\n\nサービスエリアのうどん代まで足すと、今日も3万ウォンかかった。\n\n唾を一度のみ込むと、耳が通った。回転ドアの向こうから、機械の音が真っ先に入ってきた。",
+   "zh-CN": "一下班车，耳朵就闷住了，是翻山时气压变了的缘故。\n\n算上服务区的乌冬面，今天也花了3万韩元。\n\n咽了一下口水，耳朵通了。旋转门那头的机器声最先钻了进来。",
+   "zh-TW": "一下接駁車，耳朵就悶住了，是翻山時氣壓變了的緣故。\n\n算上休息站的烏龍麵，今天也花了3萬韓元。\n\n嚥了一下口水，耳朵通了。旋轉門那頭的機器聲最先鑽了進來。"
+  },
+  {
+   "ko": "산에서 내려오는 바람이 셔틀 문틈으로 들어왔다. 주차장 가장자리에 돌아가는 셔틀 시간표가 붙은 판이 서 있었다.\n\n왕복 차비와 휴게소 밥값으로 3만원을 썼다.\n\n시간표 판에서 회전문까지는 스무 걸음쯤이었다.",
+   "en": "Wind off the mountain came in through the gap in the shuttle door. At the edge of the parking lot stood a board with the return shuttle times.\n\nThe round-trip fare and a rest-stop meal had cost 30,000 won.\n\nFrom the timetable board to the revolving door was about twenty steps.",
+   "ja": "山から下りてくる風が、シャトルのドアの隙間から入ってきた。駐車場の端に、帰りのシャトルの時刻表を貼った看板が立っていた。\n\n往復の運賃とサービスエリアの食事代で3万ウォン使った。\n\n時刻表の看板から回転ドアまでは、二十歩ほどだった。",
+   "zh-CN": "山上吹下来的风从班车门缝里钻进来。停车场边上立着一块牌子，贴着回程班车的时刻表。\n\n往返车费加上服务区的饭钱，花了3万韩元。\n\n从时刻表牌子到旋转门，大约二十步。",
+   "zh-TW": "山上吹下來的風從接駁車門縫裡鑽進來。停車場邊上立著一塊牌子，貼著回程接駁車的時刻表。\n\n來回車資加上休息站的飯錢，花了3萬韓元。\n\n從時刻表牌子到旋轉門，大約二十步。"
+  }
+ ]
+}
+```
