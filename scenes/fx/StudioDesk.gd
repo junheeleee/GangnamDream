@@ -3,7 +3,7 @@ extends TextureRect
 ## and page coordinates. Keep those coordinates for both the ink and the paper.
 const DESK := preload("res://assets/interaction/studio_desk_clear_v1.png")
 const CANVAS := Vector2(1280, 800)
-const BOOK_CENTER := Vector2(692, 500)
+const BOOK_CENTER := Vector2(640, 494)
 const REST := Vector2(622, 394)
 const BOOK_SCALE := 0.39
 # Silhouette on the existing 1280 x 800 inserts, including the worn cover.
@@ -17,6 +17,41 @@ const EDGE := [
 	Vector2(800, 676), Vector2(780, 677), Vector2(747, 668), Vector2(683, 665),
 	Vector2(644, 669), Vector2(141, 715), Vector2(122, 712), Vector2(113, 705)
 ]
+
+# Project the two sides of the oblique source onto a desk seen straight on.
+# At each depth the spine is the origin. Top and bottom corners in the source
+# are at different distances from it on the two sides.
+const HINGE_TOP := Vector2(698, 326)
+const HINGE_FOOT := Vector2(780, 677)
+
+static func on_desk(point: Vector2) -> Vector2:
+	var depth := (point.y - HINGE_TOP.y) / (HINGE_FOOT.y - HINGE_TOP.y)
+	var across := point.x - lerpf(HINGE_TOP.x, HINGE_FOOT.x, depth)
+	var left := across <= 0.0
+	var lean := lerpf(0.056, 0.06, depth) if left else lerpf(0.055, 0.091, depth)
+	var y := point.y + across * lean
+	var t := clampf((y - 306.0) / 366.0, 0.0, 1.0)
+	var source_half := lerpf(459.0, 668.0, t) if left else lerpf(354.0, 504.0, t)
+	return Vector2(BOOK_CENTER.x + across * lerpf(394.0, 572.0, t) / source_half, y)
+
+
+static func outline() -> PackedVector2Array:
+	var result := PackedVector2Array()
+	for point in EDGE:
+		result.append(on_desk(point))
+	return result
+
+
+static func writing_page(source: Dictionary) -> Dictionary:
+	var page := source.duplicate(true)
+	for rule: Array in page.baselines:
+		for point: Array in rule:
+			var target := on_desk(Vector2(point[0], point[1]) * CANVAS) / CANVAS
+			point[0] = target.x
+			point[1] = target.y
+	page.pen_size = 36
+	return page
+
 
 var spread := Control.new()
 var book := Polygon2D.new()
@@ -37,26 +72,32 @@ func _init(art: Texture2D, close_up: bool, grade: Material = null) -> void:
 	spread.scale = Vector2.ONE * BOOK_SCALE
 	spread.position = REST - BOOK_CENTER * BOOK_SCALE
 	add_child(spread)
+	var cover := outline()
 	# The task lamp is on the left. A narrow contact shadow follows the cover.
 	for offset in [Vector2(12, 12), Vector2(5, 6), Vector2(2, 2)]:
 		var shade := Polygon2D.new()
-		shade.polygon = EDGE
+		shade.polygon = cover
 		shade.position = offset
 		shade.color = Color(0.07, 0.035, 0.01, 0.26)
 		shade.antialiased = true
 		spread.add_child(shade)
 	book.name = "HandsOnArtwork"
-	book.polygon = EDGE
+	book.polygon = cover
 	book.uv = EDGE
+	# No triangle may cross the stitch, or one page will borrow the other's UVs.
+	var top := EDGE.find(HINGE_TOP)
+	var foot := EDGE.find(HINGE_FOOT)
+	book.polygons = [PackedInt32Array(range(top, foot + 1)),
+		PackedInt32Array(range(foot, EDGE.size()) + range(top + 1))]
 	book.texture = art
 	book.material = grade
 	book.antialiased = true
 	spread.add_child(book)
 	# Light falls from the left edge of this desk, including on older paper.
 	var falloff := Polygon2D.new()
-	falloff.polygon = EDGE
+	falloff.polygon = cover
 	var tones := PackedColorArray()
-	for point: Vector2 in EDGE:
+	for point: Vector2 in cover:
 		var distance := smoothstep(280.0, 1190.0, point.x)
 		tones.append(Color(0.16, 0.08, 0.03, 0.035 + 0.28 * distance))
 	falloff.vertex_colors = tones
@@ -75,8 +116,7 @@ func _frame() -> void:
 		scale = Vector2.ONE * cover
 		position = (area - CANVAS * cover) * 0.5
 		return
-	# Cut to the left page. Never shrink handwriting to the settlement preview.
-	var zoom := maxf(cover, minf(area.x / 940.0, area.y / 640.0) / BOOK_SCALE)
+	# Center the fold, keeping both leaves in view even at the writing distance.
+	var zoom := maxf(cover, minf(area.x / 1510.0, area.y / 720.0) / BOOK_SCALE)
 	scale = Vector2.ONE * zoom
-	var focus := spread.position + Vector2(435, 504) * BOOK_SCALE
-	position = (area * Vector2(0.5, 0.475) - focus * zoom).clamp(area - CANVAS * zoom, Vector2.ZERO)
+	position = (area * Vector2(0.5, 0.475) - REST * zoom).clamp(area - CANVAS * zoom, Vector2.ZERO)

@@ -71,6 +71,8 @@ func _ready() -> void:
 		_writing = NOTEBOOK_WRITING.new()
 		_writing.name = "NotebookPage"
 		_writing.page = surfaces[id]
+		if id == "studio_notebook":
+			_writing.page = preload("res://scenes/fx/StudioDesk.gd").writing_page(_writing.page)
 		_writing.writing_font = load(font_path) if ResourceLoader.exists(font_path) else get_theme_default_font()
 		_writing.inscription = line_text if caption.is_empty() else caption + "\n" + line_text
 		page_parent.add_child(_writing)

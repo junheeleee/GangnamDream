@@ -97,16 +97,32 @@ func _ready() -> void:
 				places[key] = places[id]
 				original_plates[key] = book
 	# An open A5 book is roughly twice the length of the 14 cm pen in this view.
-	var limits := Rect2(Vector2(studio.EDGE[0]), Vector2.ZERO)
-	for vertex in studio.EDGE:
+	var shape := studio.outline()
+	var limits := Rect2(shape[0], Vector2.ZERO)
+	for vertex in shape:
 		limits = limits.expand(vertex)
+	# Measure across the actual cover along three horizontal scan lines.
+	for y in [345.0, 496.0, 640.0]:
+		var depth := inverse_lerp(studio.HINGE_TOP.y, studio.HINGE_FOOT.y, y)
+		var seam := studio.on_desk(studio.HINGE_TOP.lerp(studio.HINGE_FOOT, depth)).x
+		var widths := Vector2.ZERO
+		for i in shape.size():
+			var a := shape[i]
+			var b := shape[(i + 1) % shape.size()]
+			if y < minf(a.y, b.y) or y >= maxf(a.y, b.y): continue
+			var edge := lerpf(a.x, b.x, inverse_lerp(a.y, b.y, y))
+			widths = widths.max(Vector2(seam - edge, edge - seam))
+		widths *= studio.BOOK_SCALE
+		print("STUDIO_LEAVES ", y, " ", widths)
+		if widths.x < 145 or absf(widths.x - widths.y) > 2:
+			errors.append("studio page widths disagree at " + str(y))
 	var pen := Vector2(1049, 410).distance_to(Vector2(1211, 524))
 	var ratio := limits.size.x * studio.BOOK_SCALE / pen
 	if ratio < 1.85 or ratio > 2.45:
 		errors.append("studio notebook/pen scale drifted")
-	for row in pages.studio_notebook.baselines:
+	for row in studio.writing_page(pages.studio_notebook).baselines:
 		for point in row:
-			if not Geometry2D.is_point_in_polygon(Vector2(point[0], point[1]) * studio.CANVAS, studio.EDGE):
+			if not Geometry2D.is_point_in_polygon(Vector2(point[0], point[1]) * studio.CANVAS, shape):
 				errors.append("studio writing off paper")
 	for family: Dictionary in LOCATIONS.data.home_surfaces.values():
 		for home: String in LOCATIONS.data.home_locations:

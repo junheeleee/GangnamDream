@@ -250,6 +250,8 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 				_fail(row, "ruled artwork opened without registered handwriting")
 				return
 			var page: Dictionary = notebook_pages[paper_id]
+			if paper_id == "studio_notebook":
+				page = preload("res://scenes/fx/StudioDesk.gd").writing_page(page)
 			var baseline: Transform2D = paper.call("_row_transform", 0)
 			var finish: Array = page.baselines[0][1]
 			var end := Vector2(finish[0], finish[1]) * paper.size
