@@ -148,6 +148,7 @@ const ARCHIVE_HIDDEN_ACHIEVEMENTS: Array[String] = [
 	"four_seasons", "kept_evidence", "drawer_truth", "dawn_people", "fifth_slot",
 ]
 const PRINTS := preload("res://systems/LifePrints.gd")
+const WALK_HOME_FILM := preload("res://scenes/fx/DaeunAfterCredits.gd")
 const ARCHIVE_PAGE_SIZE := [6, 6, 4, 6]
 
 const RUN_THEME_TEXT_EN := {
@@ -1448,8 +1449,11 @@ func _archive_cg_card(cg_id: String, catalog_index: int, photo := false) -> Butt
 	footer.offset_top = -50
 	footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(footer)
+	var caption := title
+	if photo and unlocked and PRINTS.has_replay(cg_id):
+		caption += "  ·  " + WALK_HOME_FILM.LIFE.line("walkReplay")
 	var footer_text := _label(
-		(title if photo else ("CG %02d  ·  %s" % [catalog_index + 1, title])) if unlocked else ("CG %02d  ·  ???" % [catalog_index + 1]),
+		(caption if photo else ("CG %02d  ·  %s" % [catalog_index + 1, title])) if unlocked else ("CG %02d  ·  ???" % [catalog_index + 1]),
 		12, "#d8dee6" if unlocked else "#4c545e", HORIZONTAL_ALIGNMENT_LEFT)
 	footer_text.set_anchors_preset(Control.PRESET_FULL_RECT)
 	footer_text.offset_left = 14
@@ -1685,6 +1689,15 @@ func _open_archive_cg_preview(cg_id: String, title: String, photo := false) -> v
 	var title_label := _label(title, 20, "#eef2f5", HORIZONTAL_ALIGNMENT_LEFT)
 	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title_label)
+	var replay: Button
+	if photo and PRINTS.has_replay(cg_id):
+		replay = _archive_nav_button(WALK_HOME_FILM.LIFE.line("walkReplay"), 210)
+		replay.name = "ReplayWalkHome"
+		UIStyle.override_font_size(replay, "font_size", 17)
+		replay.pressed.connect(func():
+			if PRINTS.has_replay(cg_id):
+				WALK_HOME_FILM.play(self, replay.grab_focus))
+		header.add_child(replay)
 	var close_button := _archive_nav_button(_tr("돌아가기", "Back"), 118)
 	close_button.pressed.connect(_close_archive_cg_preview)
 	header.add_child(close_button)
@@ -1711,7 +1724,7 @@ func _open_archive_cg_preview(cg_id: String, title: String, photo := false) -> v
 		caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		body.add_child(caption)
-	close_button.call_deferred("grab_focus")
+	(replay if replay else close_button).call_deferred("grab_focus")
 
 func _close_archive_cg_preview() -> void:
 	if is_instance_valid(_archive_preview_layer):

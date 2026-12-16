@@ -22132,6 +22132,7 @@ func _show_ending(ending_id: String) -> void:
 				"turn": GameState.turn, "ending_id": ending_id,
 			}
 	_ending_id = ending_id
+	_walk_home_shown = false
 	_ending_data = _gamble_ending_display(EndingSystem.get_ending(ending_id))
 	var ending_direction := DataRegistry.get_scene_direction_ending_contract(ending_id)
 	var reduce_motion := bool(SaveManager.get_setting("reduce_motion", false))
@@ -22550,12 +22551,25 @@ func _ending_build_credits_page() -> void:
 	page.add_child(_ending_page_spacer())
 	_ending_add_navigation(page, _tr("크레딧 뒤로", "After the Credits"), _ending_leave_credits)
 
+const WALK_HOME_FILM := preload("res://scenes/fx/DaeunAfterCredits.gd")
+var _walk_home_shown := false
+
 func _ending_leave_credits() -> void:
+	if has_node("DaeunAfterCredits"): return
 	if _should_show_drawer_truth():
 		_drawer_truth_shown = true
 		_play_drawer_truth_cut(_ending_resume_after_credits)
 		return
+	if not _walk_home_shown and LIFE_REVIEW.walk_home(_ending_id):
+		_walk_home_shown = true
+		WALK_HOME_FILM.play(self, _ending_finish_walk_home)
+		return
 	_ending_show_page(2)
+
+func _ending_finish_walk_home() -> void:
+	if LIFE_REVIEW.walk_home(_ending_id):
+		WALK_HOME_FILM.PRINTS.keep_walk_home()
+	_ending_resume_after_credits()
 
 func _ending_resume_after_credits() -> void:
 	_ending_show_page(2)
@@ -22632,7 +22646,19 @@ func _ending_build_collection_page() -> void:
 	right.add_theme_constant_override("separation", 7)
 	columns.add_child(right)
 	_ending_add_unlocks(left)
-	_ending_next_run_hints(right)
+	if _walk_home_shown:
+		var still := TextureRect.new()
+		still.texture = ImageRegistry.load_texture(ImageRegistry.DAEUN_WALK_HOME, GameState.RUN_TURN_LIMIT)
+		still.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		still.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		still.custom_minimum_size.y = 335
+		still.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		right.add_child(still)
+		if WALK_HOME_FILM.PRINTS.has_replay(WALK_HOME_FILM.PRINTS.STOP_PHOTO):
+			right.add_child(_wrap_label(LIFE_REVIEW.LIFE.line("walkAlbum") % [
+				WALK_HOME_FILM.PRINTS.label("album"), WALK_HOME_FILM.PRINTS.label("daeunEnd0Title")], 17, "#e9c889"))
+	else:
+		_ending_next_run_hints(right)
 	var actions := HBoxContainer.new()
 	actions.custom_minimum_size = Vector2(0, 48)
 	actions.add_theme_constant_override("separation", 10)
@@ -22649,6 +22675,12 @@ func _ending_build_collection_page() -> void:
 	counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	counter.custom_minimum_size.x = 86
 	actions.add_child(counter)
+	if _walk_home_shown:
+		var replay := _button(LIFE_REVIEW.LIFE.line("walkReplay"), "#543e27")
+		replay.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		replay.name = "ReplayWalkHome"
+		replay.pressed.connect(func(): WALK_HOME_FILM.play(self, replay.grab_focus))
+		actions.add_child(replay)
 	_ending_share_section(actions, _ending_id)
 	var restart_btn := _button(_tr("다시 시작", "Begin Again"), "#172a22")
 	restart_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -22663,7 +22695,9 @@ func _ending_build_collection_page() -> void:
 
 func _ending_add_unlocks(parent: VBoxContainer) -> void:
 	parent.add_child(_label(_tr("새로 열린 기록", "NEWLY OPENED RECORDS"), 12, "#aab3bf"))
-	if _ending_new_achievements.is_empty() and _ending_new_titles.is_empty():
+	if _walk_home_shown:
+		parent.add_child(_wrap_label(WALK_HOME_FILM.PRINTS.label("daeunEnd0Title") + "   ·   " + LIFE_REVIEW.LIFE.line("walkReplay"), 17, "#e9c889"))
+	elif _ending_new_achievements.is_empty() and _ending_new_titles.is_empty():
 		parent.add_child(_wrap_label(_tr("새로 열린 기록 없음", "No newly opened records"), 12, "#697386"))
 	for achievement_id in _ending_new_achievements:
 		parent.add_child(_wrap_label(

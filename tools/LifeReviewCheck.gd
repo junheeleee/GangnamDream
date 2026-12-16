@@ -22,6 +22,7 @@ func _ready() -> void:
 	_check_receipts()
 	_check_time_record()
 	_check_notebook()
+	_check_walk_home()
 	_check_shifts()
 	_check_couple()
 	_check_markets()
@@ -38,6 +39,66 @@ func _ready() -> void:
 	if _failures.is_empty():
 		print("LIFE_REVIEW_OK locales=5 dated_family=2 contract=3 idempotent mastery losses wedding founder")
 	get_tree().quit(0 if _failures.is_empty() else 1)
+
+
+func _check_walk_home() -> void:
+	const FILM := preload("res://scenes/fx/DaeunAfterCredits.gd")
+	const PRINTS := preload("res://systems/LifePrints.gd")
+	var before := MetaProgression.data.duplicate(true)
+	reset_life(241)
+	var flags := GameState.flags
+	var receipt := {"page": "daeunEnd", "road": "daeun", "pick": 0.0, "week": 212.0}
+	flags[PATHS.BOOK] = {"daeun2": receipt}
+	flags["full_story_ending_id"] = "with_daeun"
+	var required := ["daeun_married", "arc_daeun_our_home_seen", "arc_daeun_wedding_day_seen", "arc_daeun_wedding_night_seen"]
+	for key in required: flags[key] = true
+	_expect(not REVIEW.walk_home("with_daeun"), "unsealed ending")
+	GameState.is_game_over = true
+	_expect(REVIEW.walk_home("with_daeun") and not REVIEW.walk_home("jiyeon_man"), "wrong ending")
+	GameState.turn = 239
+	_expect(not REVIEW.walk_home("with_daeun"), "early ending")
+	GameState.turn = 240
+	for key in required:
+		flags.erase(key)
+		_expect(not REVIEW.walk_home("with_daeun"), "missing " + key)
+		flags[key] = true
+	for key in ["daeun_divorced", "daeun_ended", "arc_daeun_hometown_1_seen"]:
+		flags[key] = true
+		_expect(not REVIEW.walk_home("with_daeun"), "wrong location or partner " + key)
+		flags.erase(key)
+	for invalid in [1, -1, false, null, "0", 0.5]:
+		receipt["pick"] = invalid
+		_expect(not REVIEW.walk_home("with_daeun"), "unearned bread")
+	receipt["pick"] = 0
+	receipt["week"] = 241
+	_expect(not REVIEW.walk_home("with_daeun"), "future receipt")
+	receipt["week"] = 214
+	_expect(REVIEW.walk_home("with_daeun"), "late bread")
+	MetaProgression.data.erase(PRINTS.ALBUM)
+	MetaProgression.data.erase(PRINTS.WALK_HOME)
+	_expect(PRINTS.keep_walk_home() and PRINTS.keep_walk_home(), "write walk home")
+	MetaProgression.data.erase(PRINTS.ALBUM)
+	MetaProgression.data.erase(PRINTS.WALK_HOME)
+	MetaProgression.load_meta()
+	_expect(PRINTS.earned() == [PRINTS.STOP_PHOTO] and PRINTS.has_replay(PRINTS.STOP_PHOTO)
+			and not PRINTS.has_replay("daeunEnd1"), "replay persistence")
+	flags.erase(PATHS.BOOK)
+	_expect(not REVIEW.walk_home("with_daeun"), "another life inherited the scene")
+	reset_life(1)
+	_expect(not REVIEW.walk_home("with_daeun") and PRINTS.has_replay(PRINTS.STOP_PHOTO), "new run cleared album")
+	for path in [ImageRegistry.DAEUN_WALK_HOME, ImageRegistry.DAEUN_SLEEVE]:
+		var image := ImageRegistry.load_texture(path, 240)
+		_expect(image != null and image.get_width() >= 1280 and image.get_height() >= 800, "missing " + path)
+	var old_lang := LocaleManager.language
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		for row in FILM.LINES:
+			_expect(not LIFE.line(row[2]).strip_edges().is_empty(), "empty caption " + lang)
+		for key in ["walkPause", "walkResume", "walkSkip", "walkReplay", "walkAlbum"]:
+			_expect(not LIFE.line(key).strip_edges().is_empty(), "empty control " + lang)
+	LocaleManager.set_language(old_lang)
+	MetaProgression.data = before
+	MetaProgression.save_meta()
 
 
 func _check_notebook() -> void:
@@ -70,8 +131,15 @@ func _check_notebook() -> void:
 			if scenario == 1:
 				GameState.event_log.append({"event_id":"callback_daeun_gangnam_first_echo","turn":155,"choice_index":0})
 			var scene := REVIEW._opening("daeunEnd0","with_daeun")
-			_expect(not scene.is_empty() and not scene.line.is_empty(), "Daeun opening missing " + lang)
+			_expect(not scene.is_empty() and not scene.line.is_empty() and not scene.title.is_empty(), "Daeun opening missing " + lang)
 			places[scene.place] = true
+			var photos := {"beats":[], "images":[], "titles":[], "aftermath":[], "opening":scene}
+			GameState.flags["daeun_romance_started"] = true
+			GameState.cast["daeun"] = {"met":true,"stage":"honest_together"}
+			const PAGES := preload("res://systems/LifePaths.gd")
+			GameState.flags[PAGES.BOOK] = {"daeun2":{"week":212,"pick":0}}
+			PAGES._notebook({"id":"with_daeun","title":"base"}, photos)
+			_expect(photos.get("keepsake_index", 0) == 1 and photos.titles == [scene.title, PAGES.title("daeun")], "photo title leaked onto the preceding memory")
 			_expect(REVIEW._opening("daeunEnd0","ordinary_life").is_empty(), "wrong ending")
 		_expect(places.size()==3, "Daeun opening repeated")
 		GameState.flags.daeun_divorced = true

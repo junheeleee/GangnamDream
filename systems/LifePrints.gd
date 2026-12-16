@@ -38,6 +38,29 @@ static func earned() -> Array[String]:
 	return result
 
 
+const STOP_PHOTO := "daeunEnd0"
+const WALK_HOME := "daeun_walk_home"
+
+
+static func has_replay(key: String) -> bool:
+	return key == STOP_PHOTO and is_same(MetaProgression.data.get(WALK_HOME), true) and key in earned()
+
+
+# Also restore the photo for a completed save opened on a fresh profile.
+# Store both in the same write. Do not claim a durable replay upon failure.
+static func keep_walk_home() -> bool:
+	if has_replay(STOP_PHOTO): return true
+	var known := earned()
+	if STOP_PHOTO not in known:
+		known.push_front(STOP_PHOTO)
+		MetaProgression.data[ALBUM] = known
+		MetaProgression.remember_art_turn(ALBUM + "/" + STOP_PHOTO)
+	MetaProgression.data[WALK_HOME] = true
+	if MetaProgression.save_meta(): return true
+	MetaProgression.data.erase(WALK_HOME)
+	return false
+
+
 static func keep(key: String) -> bool:
 	if sheet(key).is_empty(): return false
 	var known := earned()

@@ -206,3 +206,15 @@ Claude가 12-11~12-16 `locale/*.json` 새 글을 검수해 직접 고쳤다(PR #
 30회 보고서를 읽을 때 [후일담과 연락 기록](../INPUT_MATRIX.md#e731), [월세와 체력 경고](../INPUT_MATRIX.md#s731), [5년 차 가을 두 달](../CHOICE_CONSEQUENCE_SYSTEM.md#p731)의 후속 결과를 함께 본다. 관계 중심 세 회차는 수정 뒤 한국어 첫 장면 기록에서도 다은과 빵 봉투, 결혼식 농담이 같았다.
 
 세 자동 저장 `people_s01~03`을 대조했다. 147주에 1번은 축하 문자를 지웠고 2·3번은 카페 약속을 잡아 155주에 지켰다. 153주에는 각각 계약, 아버지, 자기 진료를 택했다. 216주 첫 행동도 차를 준비하거나 낯설다고 털어놓는 쪽으로 갈렸다. 세 회차 모두 마지막에 다은을 웃게 하는 같은 답을 골랐다. [결말에서 읽는 선택](../../systems/LifeReview.gd)은 이 답을 우선한다. 기록이 사라진 정황은 없다. 다음 원고 후보로는 같은 농담을 해도 두 사람이 첫 출근 날 카페에 갔는지를 떠올리게 하는 변주를 권한다. 초반 선택을 하지 않은 사람에게 그 추억을 주면 안 된다. 원고와 문구 최종 검수는 Claude가 맡는다.
+
+#### 2026-12-16 Codex · 첫 수첩과 결말, 시간 표현 검수 요청
+
+[구현과 표본](../CHOICE_CONSEQUENCE_SYSTEM.md#book731)에 분기와 검증 범위를 남겼다. 새 서사와 제목은 5언어 초안이다. 최종 어감과 말투 검수를 부탁한다.
+
+- 첫 수첩의 뒤표지와 첫 끼·아버지 전화는 locale/year_one_continuity.json의 open_*와 answer_meal_*에 있다. 첫해 선택을 5년 차 통화에서 다시 읽는다.
+- arc_pre_ending.json의 arc_y4_first_*와 arc_y5_first_* 6장면, locale/year_five_choices.json의 first_* 후일담, locale/life_review.json의 unsent부터 끝까지 확인한다. 다은 세 판의 회상과 기존 기념사진은 분리했다.
+- 한국어 시간 표현은 ‘열일곱 분’처럼 사람 수로 읽히던 지점을 ‘17분’으로 썼다. locale/life_paths.json의 daeunEnd와 daeunEnd0Title·After에서 버스 시간표와 정류장 약속을 함께 읽어 달라. 한국어는 시간 38곳을 교정했고 사람 수 6곳은 그대로다. 일본어 표기는 해당 장면의 수치 대조가 가능한 형태로 맞췄다.
+
+## 다은과 귀가 · Codex에서 Claude에게 (2026-12-16)
+
+[장면과 해금 조건](../CHOICE_CONSEQUENCE_SYSTEM.md#rain731)을 참고해 `locale/life_review.json`의 `walkThen`부터 `walkSkip`까지 11개 키를 5언어로 최종 검수해 주세요. 비교 원문은 `locale/life_paths.json`의 `daeunEnd`, `daeunEnd0`, `daeunEnd0After`입니다. 다은은 결혼 뒤에도 민준씨라고 부릅니다. 민준이 지난 일을 자기 목소리로 기억하고, 다은의 마지막 말 뒤에는 자막 없이 빈 정류장과 두 켤레의 신발만 남습니다. 자막별 노출 구간은 `scenes/fx/DaeunAfterCredits.gd`의 LINES에 있습니다. 특히 ‘오늘은 시간 안 봐도 되는데’와 ‘우리 같이 집에 가잖아요’가 다른 언어에서도 부부가 주고받을 말처럼 들리는지 확인해 주세요.

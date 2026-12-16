@@ -490,8 +490,41 @@ write-once 영수증 저장까지 제품에 연결됐다. 47선택 전부가 cho
 <a id="book731"></a>
 ## ORDER-731 · 수첩과 결말
 
-[~] 착수 — 만지는 파일: `systems/YearFiveFilm.gd` `systems/YearFourFilm.gd` `systems/YearOneFilm.gd` `systems/LifeReview.gd` `systems/LifePaths.gd` `scenes/MainGame.gd` `scenes/StoryMode.gd` `locale/life_review.json` `locale/year_five_choices.json` `locale/year_one_continuity.json` `tools/YearFiveFilmCheck.gd` `tools/LifeReviewCheck.gd` `tools/YearOneDemoCheck.gd` `content/meta/event_lifecycle.json` `content/meta/full_game_localization.json` `content/meta/release_content_inventory.json` `content/meta/scene_presuppositions.json` `assets/scene_audio_manifest.json` `assets/scene_direction_manifest.json` `assets/event_visual_contracts.json` `tools/event_director_audit.py` `tools/event_lifecycle.py` `tools/full_game_volume_baseline.json` `docs/CHOICE_CONSEQUENCE_SYSTEM.md` `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-731.md` `docs/WORK_LOG.md` `CLAUDE.md` `docs/queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md` `content/events/arc_pre_ending.json` `content/events/story_events.json` `content/events/arc_events.json` `content/events_en/arc_pre_ending.json` `content/events_en/story_events.json` `content/events_en/arc_events.json` `content/events_ja/arc_pre_ending.json` `content/events_ja/story_events.json` `content/events_ja/arc_events.json` `content/events_zh-CN/arc_pre_ending.json` `content/events_zh-CN/story_events.json` `content/events_zh-CN/arc_events.json` `content/events_zh-TW/arc_pre_ending.json` `content/events_zh-TW/story_events.json` `content/events_zh-TW/arc_events.json`.
+[x] 착수 — 만지는 파일: `systems/YearFiveFilm.gd` `systems/YearFourFilm.gd` `systems/YearOneFilm.gd` `systems/LifeReview.gd` `systems/LifePaths.gd` `scenes/MainGame.gd` `scenes/StoryMode.gd` `locale/life_review.json` `locale/year_five_choices.json` `locale/year_one_continuity.json` `tools/YearFiveFilmCheck.gd` `tools/LifeReviewCheck.gd` `tools/YearOneDemoCheck.gd` `content/meta/event_lifecycle.json` `content/meta/full_game_localization.json` `content/meta/release_content_inventory.json` `content/meta/scene_presuppositions.json` `assets/scene_audio_manifest.json` `assets/scene_direction_manifest.json` `assets/event_visual_contracts.json` `tools/event_director_audit.py` `tools/event_lifecycle.py` `tools/full_game_volume_baseline.json` `docs/CHOICE_CONSEQUENCE_SYSTEM.md` `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-731.md` `docs/WORK_LOG.md` `CLAUDE.md` `docs/queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md` `content/events/arc_pre_ending.json` `content/events/story_events.json` `content/events/arc_events.json` `content/events_en/arc_pre_ending.json` `content/events_en/story_events.json` `content/events_en/arc_events.json` `content/events_ja/arc_pre_ending.json` `content/events_ja/story_events.json` `content/events_ja/arc_events.json` `content/events_zh-CN/arc_pre_ending.json` `content/events_zh-CN/story_events.json` `content/events_zh-CN/arc_events.json` `content/events_zh-TW/arc_pre_ending.json` `content/events_zh-TW/story_events.json` `content/events_zh-TW/arc_events.json`.
 
 `docs/CONTENT_RATING_INVENTORY.md`도 사건 수에 맞춰 갱신한다. 첫 방값과 수첩의 동기, 4·5년 차 빈 주에 직접 시작하는 사건, 경로별 첫 장면과 후일담을 연결한다. 기존 약속과 저장 호환을 우선하고 다섯 언어·완주·실화면을 확인한다. 원고 최종 검수는 Claude가 맡는다.
 
-[~] 추가 착수 — 만지는 파일: `content/events/arc_chapter_themes.json` `content/events/arc_drama.json` `content/events/arc_events.json` `content/events/arc_new_characters.json` `content/events/arc_pre_ending.json` `content/events/arc_year_close.json` `content/events/arc_year3_drama.json` `locale/life_paths.json` `locale/seoul_trails.json` `locale/jiyeon_speech.json` `locale/career_timing.json` `locale/career_years.json` `content/meta/full_game_localization.json` `content/meta/release_content_inventory.json` `docs/CONTENT_RATING_INVENTORY.md` `tools/full_game_volume_baseline.json` 및 같은 사건의 현지화 대응 파일. 소요 시간과 사람 수를 구분하고 5언어 값과 원문 지문을 대조한다.
+[x] 추가 착수 — 만지는 파일: `content/events/arc_chapter_themes.json` `content/events/arc_drama.json` `content/events/arc_events.json` `content/events/arc_new_characters.json` `content/events/arc_pre_ending.json` `content/events/arc_year_close.json` `content/events/arc_year3_drama.json` `locale/life_paths.json` `locale/seoul_trails.json` `locale/jiyeon_speech.json` `locale/career_timing.json` `locale/career_years.json` `content/meta/full_game_localization.json` `content/meta/release_content_inventory.json` `docs/CONTENT_RATING_INVENTORY.md` `tools/full_game_volume_baseline.json` 및 같은 사건의 현지화 대응 파일. 소요 시간과 사람 수를 구분하고 5언어 값과 원문 지문을 대조한다.
+
+### 2026-12-16 구현과 재현
+
+- 첫해 수첩의 첫 줄은 플레이어가 고른다. 뒤표지 날짜와 W3의 125년 계산 사이에 삼각김밥을 사면 방값 부족액 151,200원, 돌려놓으면 150,000원이 나온다. 금액은 현재 주거비에서 잔액을 뺀다. 첫 줄 세 가지에 따라 새벽 전화 직전 생각이 달라진다. 30억의 판정과 기존 승계 조건은 유지한다.
+- W170–172에 방을 대신 보러 가거나 확인 방법을 적는다. W182–184에는 해당 갈래의 요청만 받는다. W210–212에는 첫 저녁을 전화로 함께하거나 식당 지도를 만든다. W218–220에는 늦은 전화 또는 가게의 광고 제안에 답한다. 전화를 받아 첫 끼 얘기를 할 때는 첫해 실제로 삼각김밥을 샀는지가 대답을 바꾼다.
+- 기존 주요 일정과 먼저 한 선택을 우선한다. 해당 주가 차 있으면 창 안의 다음 주로 넘기고 창이 다 차면 생략한다. 두 쌍은 독립이다. 두 번째 여름에 진입한 옛 저장에도 첫 번째 여름의 답을 지어내지 않는다. 방 대행 2만 원, 지도 광고 3만 원은 각각 명시된 선택에만 붙는다. 완료한 짝만 후일담에 남기고 금액은 다시 지급하지 않는다.
+- 선택한 기념사진 앞에 그 판의 장소와 짧은 기억을 둔다. 해당 기록이 없으면 원래 사진으로 시작한다. 기념사진, 엔딩 ID와 해금 조건은 보존한다. ‘17분의 데이트’는 정류장 사진의 제목이다. 만날 수 있었던 17분을 선택 전과 사진 양쪽에서 읽을 수 있다.
+- 한국어 소스 404파일에서 수사와 단위 조합을 검색했다. 소요 시간 25곳과 초 단위 13곳을 숫자로 적었다. ‘한 분’과 ‘두 분’이 사람을 가리키는 6곳은 유지했다. 자료용 장면도 검색에 포함했다. 일본어 사건의 해당 시간 값과 현지화 원장을 대조하고 등급 자료와 본문 글자 수를 다시 집계했다. 기존 분량 검사 지적 28건에는 변화가 없다.
+
+### 검증 범위
+
+- 개발 중 자동 진행 8회는 모두 W1–240과 결말 6면을 통과했다. 아래 네 자리 숫자는 순서대로 4년 차 7·10월, 5년 차 5·7월의 두 선택 중 앞(0)과 뒤(1)를 뜻한다. 비교 대상은 [기존 30판](queue_archive/ORDER-731-FULL-30.md)의 대응 표본이다. 그중 매매 표본은 도중의 경제 이력이 달라 동일 조건의 수익·난이도 비교에서 제외한다.
+- diligent_s01 0000, people_s01 0111, people_s02 1010, people_s03 1101, recovery_s01 0011, romance_daeun_s01 0100, romance_jiyeon_s01 1001, trade_cycle_s01 1110. 네 달 합계로 복수 선택지가 뜬 횟수는 43→75, 선택 한 번인 달은 21→0(32개월 표본). 실제 플레이 시간과 만족도는 미측정이다.
+- 기존 완주 24판의 한국어 첫 화면을 대조했다. 제목 6→13종, 숫자와 쉼표를 치환한 본문 포함 화면 11→14종이다. 다은 people 세 판은 축하 문자를 지운 전철, 함께 간 카페, 첫날 꺼낸 컵으로 갈렸다. 첫 장면의 조합 수이며 새 엔딩의 개수가 아니다.
+- 기존 30개와 추가 8개 저장을 다섯 언어로 열고 패드 입력을 모사해 각 6면의 순서·포커스·스크롤을 확인했다. 190회 모두 마지막 면까지 도달했다. 정류장 사진과 회상 제목 분리, 한국어 첫 끼 양쪽과 결말은 1280×800에서 별도 확인했다. 첫해 새 게임 5언어 W48→본편 W49도 통과했다.
+- 자동 검사 177종은 작업 도중 범위별로 실행하고 실패 항목과 연관 검사를 재실행했다. 전체 출시 심사와 초면 플레이, Claude 최종 검수는 별도다.
+
+<a id="rain731"></a>
+## ORDER-731 · 정류장 뒤의 저녁
+
+[x] 구현·표적 확인 — 만진 파일: `locale/life_review.json` `systems/LifeReview.gd` `systems/LifePrints.gd` `scenes/MainGame.gd` `scenes/StartMenu.gd` `scenes/fx/DaeunAfterCredits.gd` `scenes/fx/DaeunAfterCredits.gd.uid` `autoloads/MetaProgression.gd` `autoloads/BGMPlayer.gd` `autoloads/ImageRegistry.gd` `tools/LifeReviewCheck.gd` `tools/ControllerSemanticCheck.gd` `tools/audit_scope.json` `assets/cg/life/daeun_rain.png` `assets/cg/life/daeun_rain.png.import` `assets/cg/life/daeun_sleeve.png` `assets/cg/life/daeun_sleeve.png.import` `content/meta/release_content_inventory.json` `docs/ART_AI_AUDIT.md` `docs/CONTENT_RATING_INVENTORY.md` `assets/IMAGE_PROMPTS.md` `assets/ENDING_COMPLETE_VISUAL_BIBLE.md` `docs/CHOICE_CONSEQUENCE_SYSTEM.md` `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-731.md` `docs/WORK_LOG.md` `CLAUDE.md` `docs/queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md`. 새 원화 채택 시 해상도·수록 목록도 갱신한다.
+
+정류장 빵과 결혼, 함께 사는 장면을 직접 겪은 다은 결말 한 편의 크레딧 뒤 연출. 결말의 후속 비트로 연애·생활 판정을 바꾸지 않는다. 실제 정류장·부부 그림, 비·버스·실내 소리, 음악과 무음, 짧은 대화와 귀가를 잇고 사진첩에서 다시 볼 수 있게 한다. 지연 서랍과 기존 6면은 보존한다. 5언어, 동작 감소, 입력과 저장 격리를 확인한다.
+
+- 현재 본편 완주와 다은 결말을 먼저 확인한다. 정류장에서 두 사람 몫의 빵을 들고 간 선택, 살 집을 정한 장면, 결혼식과 첫날밤, 현재 서울에서 함께 지내는 다은이 모두 필요하다. 연애만 한 판, 다음 달 하루를 비운 판, 이별·부재·약혼·조기 종료, 사진만 있던 다른 판은 자동 재생 대상에서 빠진다. 지연의 서랍 장면은 기존 순서를 따른다.
+- 크레딧 뒤 33.5초 동안 정류장, 빵 봉투, 소매, 빈 정류장, 두 켤레의 신발을 잇는다. 5년 차 얼굴과 왼손 약지의 반지를 대조했다. 동작 감소 시 빗줄기·반사광·설탕 움직임을 덜어낸다. 확인은 일시 정지와 계속 보기, 멈춘 동안 취소는 건너뛰기다. 완료·건너뛰기 뒤 3쪽으로 복귀한다. 마지막 쪽과 나의 사진첩의 ‘17분의 데이트’에서 다시 본다. 회차 데이터와 업적은 바꾸지 않는다.
+- 기존 30개와 추가 8개 저장에서 5언어로 후일담 여섯 면을 확인했다. 190건 중 55건에서만 귀갓길이 열렸다. 언어마다 대상 11건, 그 외 27건이다. 패드 신호를 모사해 멈춤·재개·건너뛰기·마지막 면 재생·복귀를 확인했다. 1280×800 한국어 자연 종료와 960×600 사진첩 다섯 언어의 무음·동작 감소·포커스 복귀도 별도 확인했다. 원고 최종 판정, 실제 패드·스피커 체감은 남아 있다.
+
+### 체험판 승계 뒤 소요 시간 가설
+
+기존 자동 진행 30판 중 240주를 마친 24판의 49~240주 읽기 기록을 같은 ID의 현재 한국어 기본 본문과 선택한 답·결과에 대조했다. 분기 대체문, 선택하지 않은 답, 생활과 정산, 미니게임, 엔딩 자체의 텍스트는 따로 세지 않았다. 장면 146~183개, 합계 50,342~67,529자, 중앙값 60,514자다. 여러 선택지가 있는 원고를 결정 한 번으로 세면 중앙값 149회다.
+
+주당 다른 조작을 12초로 가정하고 판별로 글자 수를 분당 읽는 양으로 나눈 다음 결정 시간과 192주 조작 시간을 더했다. 분당 420자·선택 8초는 중앙값 202분, 600자·5초는 152분, 900자·3초는 113분이다. 빠른 가정에서는 24판 중 22판이 120분 안에 들어온다. 실제 시간이나 환불률을 잰 값으로 쓰지 않는다. 다음 초면 검증에서 49주 인계 시각, 본편 60분과 120분의 위치, 첫 결말 시각과 자발적으로 머문 구간을 기록한다.

@@ -171,8 +171,52 @@ func _check_start_menu_pages() -> void:
 	menu.set("_archive_preview_layer", null)
 	preview.queue_free()
 	await get_tree().process_frame
+	await _check_walk_home_replay(menu)
 	menu.call("_close_archive_overlay")
 	menu.queue_free()
+	await get_tree().process_frame
+
+
+func _check_walk_home_replay(menu: Control) -> void:
+	const PRINTS := preload("res://systems/LifePrints.gd")
+	var saved := MetaProgression.data.duplicate(true)
+	MetaProgression.data[PRINTS.ALBUM] = [PRINTS.STOP_PHOTO]
+	MetaProgression.data.erase(PRINTS.WALK_HOME)
+	var title := PRINTS.label("daeunEnd0Title")
+	menu.call("_open_archive_cg_preview", PRINTS.STOP_PHOTO, title, true)
+	await get_tree().process_frame
+	_expect(menu.find_child("ReplayWalkHome", true, false) == null, "photo alone unlocked film")
+	menu.call("_close_archive_cg_preview")
+	await get_tree().process_frame
+	MetaProgression.data[PRINTS.WALK_HOME] = true
+	var before := MetaProgression.data.duplicate(true)
+	var flags := GameState.flags.duplicate(true)
+	var music := BGMPlayer.volume
+	menu.call("_open_archive_cg_preview", PRINTS.STOP_PHOTO, title, true)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var replay := menu.find_child("ReplayWalkHome", true, false) as Button
+	_expect(replay != null and replay.has_focus(), "no focus on replay")
+	if replay:
+		await _press_joy(JOY_BUTTON_A)
+		var film := menu.get_node_or_null("DaeunAfterCredits")
+		_expect(is_instance_valid(film), "replay did not open")
+		if film:
+			film.set("_time", 8.0)
+			await _press_key(KEY_SPACE)
+			var frozen: float = film.get("_time")
+			await _axis_pulse(JOY_AXIS_TRIGGER_RIGHT)
+			_expect(film.get("_paused") and frozen == film.get("_time"), "trigger leaked through pause")
+			await _press_joy(JOY_BUTTON_A)
+			_expect(not film.get("_paused"), "pad did not resume")
+			await _press_joy(JOY_BUTTON_B)
+			await _press_joy(JOY_BUTTON_B)
+			await get_tree().create_timer(0.45).timeout
+			_expect(not is_instance_valid(film) and replay.has_focus(), "film skip changed archive")
+	_expect(GameState.flags == flags and MetaProgression.data == before and is_equal_approx(BGMPlayer.volume, music),
+		"replay changed progress or sound settings")
+	MetaProgression.data = saved
+	menu.call("_close_archive_cg_preview")
 	await get_tree().process_frame
 
 

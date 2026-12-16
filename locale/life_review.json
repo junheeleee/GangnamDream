@@ -1377,5 +1377,159 @@
     "ja": "江南のカフェでダウンが窓の外を見ていた日、僕はここに座っていいのかと思った。僕も慣れない、と口にできたのは結婚した晩だった。",
     "zh-CN": "那天在江南的咖啡馆，多恩望着窗外，我却在想，自己能坐在这儿吗？直到新婚那晚，我才说出了那句“我也不习惯”。",
     "zh-TW": "那天在江南的咖啡館，多恩望著窗外，我卻在想，自己可以坐在這裡嗎？直到新婚那晚，我才說出那句「我也不習慣」。"
+  },
+  "unsentTitle": {
+    "ko": "지웠던 축하 인사",
+    "en": "The message I erased",
+    "ja": "消したお祝いの言葉",
+    "zh-CN": "删掉的那句恭喜",
+    "zh-TW": "刪掉的那句恭喜"
+  },
+  "teaRingTitle": {
+    "ko": "어느 게 내 컵이더라",
+    "en": "Which mug was mine?",
+    "ja": "僕のマグはどっちだっけ",
+    "zh-CN": "哪个杯子是我的来着",
+    "zh-TW": "哪個杯子是我的啊"
+  },
+  "newToMeTitle": {
+    "ko": "나도 처음이라서",
+    "en": "My first time too",
+    "ja": "僕も初めてで",
+    "zh-CN": "我也是第一次",
+    "zh-TW": "我也是第一次"
+  },
+  "firstCafeTitle": {
+    "ko": "강남에서 마신 첫 커피",
+    "en": "My first coffee in Gangnam",
+    "ja": "江南で初めて飲んだコーヒー",
+    "zh-CN": "在江南喝的第一杯咖啡",
+    "zh-TW": "在江南喝的第一杯咖啡"
+  },
+  "stampedTitle": {
+    "ko": "부산에서 온 전화",
+    "en": "A call from Busan",
+    "ja": "釜山からの電話",
+    "zh-CN": "从釜山打来的电话",
+    "zh-TW": "從釜山打來的電話"
+  },
+  "waitingGateTitle": {
+    "ko": "내일이면 다시 부산",
+    "en": "Back to Busan tomorrow",
+    "ja": "明日にはまた釜山へ",
+    "zh-CN": "明天又要回釜山了",
+    "zh-TW": "明天又要回釜山了"
+  },
+  "pillTimeTitle": {
+    "ko": "아버지의 저녁 약",
+    "en": "Dad’s evening dose",
+    "ja": "父の晩の薬",
+    "zh-CN": "爸晚上的药",
+    "zh-TW": "爸晚上的藥"
+  },
+  "clinicTimeTitle": {
+    "ko": "내 차례를 기다리며",
+    "en": "Waiting my turn",
+    "ja": "順番を待つ間に",
+    "zh-CN": "等着叫号",
+    "zh-TW": "等著叫號"
+  },
+  "contractTimeTitle": {
+    "ko": "비워 둔 보증인 칸",
+    "en": "The blank guarantor line",
+    "ja": "空けておいた保証人欄",
+    "zh-CN": "空着的担保人栏",
+    "zh-TW": "空白的保證人欄"
+  },
+  "firstBiteTitle": {
+    "ko": "포장지에 적힌 순서",
+    "en": "The numbers on the wrapper",
+    "ja": "包みに書かれた順番",
+    "zh-CN": "包装上的拆封顺序",
+    "zh-TW": "包裝上的拆封順序"
+  },
+  "noBiteTitle": {
+    "ko": "도로 놓고 온 삼각김밥",
+    "en": "The rice ball I put back",
+    "ja": "棚に戻したおにぎり",
+    "zh-CN": "放回去的饭团",
+    "zh-TW": "放回去的飯糰"
+  },
+  "walkThen": {
+    "ko": "그날은 버스가 떠날 때까지 17분밖에 없었다.",
+    "en": "That day, we had seventeen minutes before her bus left.",
+    "ja": "あの日はバスが出るまで、あと17分しかなかった。",
+    "zh-CN": "那天，离发车只剩十七分钟。",
+    "zh-TW": "那天，離發車只剩十七分鐘。"
+  },
+  "walkBread": {
+    "ko": "“민준씨, 그 빵 아직도 팔아요?”",
+    "en": "“Minjun, they still make those buns?”",
+    "ja": "「ミンジュンさん、そのパン、まだ売ってるんですか？」",
+    "zh-CN": "“民俊，那个面包现在还有卖啊？”",
+    "zh-TW": "「民俊，那種麵包現在還有賣啊？」"
+  },
+  "walkSugar": {
+    "ko": "다은이 내 소매에 묻은 설탕을 털어 줬다.",
+    "en": "Daeun brushed the sugar off my sleeve.",
+    "ja": "ダウンが僕の袖についた砂糖を払ってくれた。",
+    "zh-CN": "多恩帮我掸掉了袖口的糖。",
+    "zh-TW": "多恩替我撢掉了袖口的糖。"
+  },
+  "walkClock": {
+    "ko": "나도 모르게 시계를 봤다.",
+    "en": "Out of habit, I checked the time.",
+    "ja": "つい、時計を見た。",
+    "zh-CN": "我下意识地看了眼时间。",
+    "zh-TW": "我下意識地看了眼時間。"
+  },
+  "walkTime": {
+    "ko": "“오늘은 시간 안 봐도 되는데.”",
+    "en": "“You don’t have to check the time today.”",
+    "ja": "「今日は、時間を気にしなくていいのに」",
+    "zh-CN": "“今天不用看时间了呀。”",
+    "zh-TW": "「今天不用看時間了呀。」"
+  },
+  "walkTogether": {
+    "ko": "“우리 같이 집에 가잖아요.”",
+    "en": "“We’re going home together.”",
+    "ja": "「一緒に帰るんですから」",
+    "zh-CN": "“咱们一起回家呀。”",
+    "zh-TW": "「我們要一起回家呀。」"
+  },
+  "walkAlbum": {
+    "ko": "%s에서 ‘%s’를 열면 두 사람의 귀갓길을 다시 볼 수 있습니다.",
+    "en": "Open “%s” and select “%s” to watch their walk home again.",
+    "ja": "「%s」の「%s」から、二人の帰り道をもう一度見られます。",
+    "zh-CN": "在「%s」中打开「%s」，就能重温两人回家的那段路。",
+    "zh-TW": "在「%s」裡打開「%s」，就能重溫兩人回家的那段路。"
+  },
+  "walkReplay": {
+    "ko": "귀갓길 다시 보기",
+    "en": "Replay the walk home",
+    "ja": "帰り道をもう一度",
+    "zh-CN": "重温回家的路",
+    "zh-TW": "重溫回家的路"
+  },
+  "walkPause": {
+    "ko": "일시 정지",
+    "en": "Pause",
+    "ja": "一時停止",
+    "zh-CN": "暂停",
+    "zh-TW": "暫停"
+  },
+  "walkResume": {
+    "ko": "계속 보기",
+    "en": "Resume",
+    "ja": "再開",
+    "zh-CN": "继续观看",
+    "zh-TW": "繼續觀看"
+  },
+  "walkSkip": {
+    "ko": "건너뛰기",
+    "en": "Skip",
+    "ja": "スキップ",
+    "zh-CN": "跳过",
+    "zh-TW": "跳過"
   }
 }

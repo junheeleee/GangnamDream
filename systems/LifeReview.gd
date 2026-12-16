@@ -31,6 +31,28 @@ static func _father() -> String:
 	return ""
 
 
+# Only this run can earn the walk home. A photograph in the shared album
+# may have come from a different life, and daeun_married begins at engagement.
+static func walk_home(ending_id: String) -> bool:
+	const PATHS := preload("res://systems/LifePaths.gd")
+	if ending_id != "with_daeun" or not FILM.FLOW.is_full_run() \
+			or not GameState.is_game_over or GameState.turn < GameState.RUN_TURN_LIMIT:
+		return false
+	var flags := GameState.flags
+	if flags.get("full_story_ending_id", "") != ending_id or not GameState.uses_daeun_shared_home_presentation() \
+			or PATHS.VISITS.local_partner(GameState.RUN_TURN_LIMIT) != "daeun":
+		return false
+	for key in ["daeun_married", "arc_daeun_our_home_seen", "arc_daeun_wedding_day_seen", "arc_daeun_wedding_night_seen"]:
+		if not is_same(flags.get(key), true): return false
+	var book: Variant = flags.get(PATHS.BOOK)
+	if not book is Dictionary: return false
+	var receipt: Variant = book.get("daeun2")
+	return receipt is Dictionary and receipt.get("page") == "daeunEnd" and receipt.get("road") == "daeun" \
+			and typeof(receipt.get("pick")) in [TYPE_INT, TYPE_FLOAT] and receipt.pick == 0 \
+			and typeof(receipt.get("week")) in [TYPE_INT, TYPE_FLOAT] and receipt.week >= PATHS.RETURN["daeun"] \
+			and receipt.week < GameState.RUN_TURN_LIMIT and receipt.week == int(receipt.week)
+
+
 static func _couple() -> String:
 	if GameState.flags.get("daeun_divorced", false): return ""
 	if not GameState.flags.get("arc_daeun_wedding_day_seen", false):
@@ -167,6 +189,10 @@ static func time_record(through: int) -> Dictionary:
 
 
 # Pair the keepsake with one concrete decision from the same thread.
+static func _memory(key: String, place: String) -> Dictionary:
+	return {"line": LIFE.line(key), "place": place, "title": LIFE.line(key + "Title")}
+
+
 # The same photograph can open on a different moment. Use the scene actually
 # played, never a seed, an affection score or the player's job at graduation.
 static func _opening(page: String, ending_id: String) -> Dictionary:
@@ -175,29 +201,29 @@ static func _opening(page: String, ending_id: String) -> Dictionary:
 			if ending_id != "with_daeun" or GameState.flags.get("daeun_divorced", false):
 				return {}
 			if pick("arc_daeun_year4_together") == 1:
-				return {"line": LIFE.line("unsent"), "place": "subway"}
+				return _memory("unsent", "subway")
 			match pick("arc_daeun_wedding_night"):
-				0: return {"line": LIFE.line("teaRing"), "place": "daeun_newlywed_home"}
+				0: return _memory("teaRing", "daeun_newlywed_home")
 				1:
 					if pick("callback_daeun_gangnam_first_echo") == 0:
-						return {"line": LIFE.line("firstCafe"), "place": "cafe"}
-					return {"line": LIFE.line("newToMe"), "place": "daeun_newlywed_home"}
+						return _memory("firstCafe", "cafe")
+					return _memory("newToMe", "daeun_newlywed_home")
 		"jiyeonEnd0":
 			if ending_id != "jiyeon_man":
 				return {}
 			if pick("arc_jiyeon_wedding_gap_decision") == 0 and pick("arc_jiyeon_year4_call") == 0:
-				return {"line": LIFE.line("stamped"), "place": "office"}
+				return _memory("stamped", "office")
 			if pick("arc_jiyeon_year4_seoul") == 0:
-				return {"line": LIFE.line("waitingGate"), "place": "jiyeon_seoul_cafe_two_coffees"}
+				return _memory("waitingGate", "jiyeon_seoul_cafe_two_coffees")
 		"familyEnd0":
 			match pick("arc_y4_three_promises_deal_only"):
-				0: return {"line": LIFE.line("pillTime"), "place": "changwon_hospital_room_empty"}
-				1: return {"line": LIFE.line("clinicTime"), "place": "hospital_night_intake_w164"}
-				2: return {"line": LIFE.line("contractTime"), "place": "meeting"}
+				0: return _memory("pillTime", "changwon_hospital_room_empty")
+				1: return _memory("clinicTime", "hospital_night_intake_w164")
+				2: return _memory("contractTime", "meeting")
 		"freeEnd0":
 			match pick("story_prologue_meal"):
-				0: return {"line": LIFE.line("firstBite"), "place": "convenience_night"}
-				1: return {"line": LIFE.line("noBite"), "place": "convenience_night"}
+				0: return _memory("firstBite", "convenience_night")
+				1: return _memory("noBite", "convenience_night")
 	return {}
 
 
