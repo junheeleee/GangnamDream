@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Go for it",
-        "result_text": "I pushed all my chips in. There was no turning back now."
+        "result_text": "He pushed all his chips in. There was no turning back now."
       },
       {
         "text": "Go with what you've built",
@@ -25,7 +25,7 @@
       },
       {
         "text": "One more — since it's the end",
-        "result_text": "I couldn't remember how many times I'd called it the last time."
+        "result_text": "He couldn't remember how many times he'd called it the last time."
       }
     ]
   },
@@ -47,7 +47,7 @@
   {
     "id": "callback_holdem_tilted_reckoning",
     "title": "The Tilt Invoice",
-    "description": "I thought of nothing but winning it back. In the subway window I looked more excited than the winner.",
+    "description": "He thought of nothing but winning it back. In the subway window he looked more excited than the winner.",
     "choices": [
       {
         "text": "Make a rule: tilt means leave",

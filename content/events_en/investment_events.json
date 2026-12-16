@@ -730,7 +730,7 @@
     "choices": [
       {
         "text": "Commit 65% of my cash",
-        "result_text": "I stamped the contract and took my copy. There was the address, down to the lot number. I couldn't find a word about redevelopment."
+        "result_text": "He stamped the contract and took his copy. There was the address, down to the lot number. He couldn't find a word about redevelopment."
       },
       {
         "text": "Commit 30% of my cash",
@@ -896,7 +896,7 @@
       },
       {
         "text": "Turn off the TV",
-        "result_text": "I turned the TV off. Through the wall I could still hear the same newscast."
+        "result_text": "He turned the TV off. Through the wall he could still hear the same newscast."
       }
     ]
   },

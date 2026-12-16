@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Fill the prescription and grab some vitamins while you're there",
-        "result_text": "Pharmacy: 4,800 won. Consultation: 4,500 won. Vitamins: 8,000 won.\n\nForeign friends wouldn't believe these prices.\nNational health insurance makes it possible. I use it like it's nothing — but it isn't."
+        "result_text": "Pharmacy: 4,800 won. Consultation: 4,500 won. Vitamins: 8,000 won.\n\nForeign friends wouldn't believe these prices.\nNational health insurance makes it possible. He used it like it was nothing — but it wasn't."
       },
       {
         "text": "Just get the prescription — minimize cost",
@@ -25,7 +25,7 @@
       },
       {
         "text": "Assume the company handles it — submit the basics",
-        "result_text": "Just filed the basics. Refund estimate: 0 won.\n\nFound out later — just claiming the rent credit would have gotten back hundreds of thousands.\nNext year, I'll do it properly."
+        "result_text": "Just filed the basics. Refund estimate: 0 won.\n\nFound out later — just claiming the rent credit would have gotten back hundreds of thousands.\nNext year, he'd do it properly."
       }
     ]
   },
@@ -55,7 +55,7 @@
       },
       {
         "text": "Trust the agent and sign",
-        "result_text": "The agent handled it. I signed the documents.\n\nChecked afterward — the fixed-date stamp had to be obtained separately at the community center. Without it, your deposit has no legal protection if the landlord defaults.\nLuckily caught it in time. Jeonse fraud has wiped out thousands of Koreans."
+        "result_text": "The agent handled it. He signed the documents.\n\nChecked afterward — the fixed-date stamp had to be obtained separately at the community center. Without it, your deposit has no legal protection if the landlord defaults.\nLuckily caught it in time. Jeonse fraud has wiped out thousands of Koreans."
       }
     ]
   },

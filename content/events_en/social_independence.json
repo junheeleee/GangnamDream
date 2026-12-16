@@ -184,18 +184,18 @@
     "choices": [
       {
         "text": "Buy it — my first reward to myself",
-        "result_text": "Swiped the card. The shopping bag was heavy.\n\nFor a few days it felt good every time I held it. After a month, it was just a wallet.\n\nLuxury's utility peaks at the moment of purchase and drops after.\nStill, maybe once, he can buy himself that moment."
+        "result_text": "Swiped the card. The shopping bag was heavy.\n\nFor a few days it felt good every time he held it. After a month, it was just a wallet.\n\nLuxury's utility peaks at the moment of purchase and drops after.\nStill, maybe once, he could buy himself that moment."
       },
       {
         "text": "Just take a photo and leave — not yet",
-        "result_text": "\"I'll come back.\" Walked out of the store.\n\nRiding the escalator down, the wallet kept coming to mind.\nBut the fact that 800,000 won was still in my account outweighed the regret.\n\nMaybe real luxury is the number he keeps by not buying what he wanted."
+        "result_text": "\"I'll come back.\" Walked out of the store.\n\nRiding the escalator down, the wallet kept coming to mind.\nBut the fact that 800,000 won was still in his account outweighed the regret.\n\nMaybe real luxury was the number he kept by not buying what he wanted."
       }
     ]
   },
   {
     "id": "flex_imported_car",
     "title": "Foreign Car Keys",
-    "description": "A friend I hadn't seen in a while plopped his car keys on the table.\n\nA German logo. Couldn't tell if he placed it to be seen, or out of habit.\n\n\"It's a lease, just a lease. No big deal.\" He said it without being asked.\n\n{name} sipped his coffee and smiled. That 'no big deal'",
+    "description": "A friend he hadn't seen in a while plopped his car keys on the table.\n\nA German logo. Couldn't tell if he placed it to be seen, or out of habit.\n\n\"It's a lease, just a lease. No big deal.\" He said it without being asked.\n\n{name} sipped his coffee and smiled. That 'no big deal'",
     "choices": [
       {
         "text": "Congratulate him sincerely — I have my own pace",

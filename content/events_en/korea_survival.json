@@ -32,7 +32,7 @@
   {
     "id": "kx_jumin_center",
     "title": "At the Community Center",
-    "description": "At the dong (neighborhood) community center to register my address.\nTake a number and wait. Resident registration, fixed-date stamp, move-in report...\n\n[The fixed-date stamp, called Hwakjeong Ilcha in Korean, is a 600 won legal stamp that records the exact date of his lease at the community center. If his landlord goes bankrupt or disappears, this stamp is what legally protects his deposit in foreclosure proceedings. Without it, he's last in line to get his money back. Thousands of Koreans have lost their entire jeonse deposits (sometimes 100 million won+) for skipping this one step.]\n\nThe clerk kindly walks me through each one.",
+    "description": "At the dong (neighborhood) community center to register his address.\nTake a number and wait. Resident registration, fixed-date stamp, move-in report...\n\n[The fixed-date stamp, called Hwakjeong Ilcha in Korean, is a 600 won legal stamp that records the exact date of his lease at the community center. If his landlord goes bankrupt or disappears, this stamp is what legally protects his deposit in foreclosure proceedings. Without it, he's last in line to get his money back. Thousands of Koreans have lost their entire jeonse deposits (sometimes 100 million won+) for skipping this one step.]\n\nThe clerk kindly walks him through each one.",
     "choices": [
       {
         "text": "Handle it all properly — including the fixed-date stamp",
@@ -40,7 +40,7 @@
       },
       {
         "text": "Do the essentials quickly and leave",
-        "result_text": "Just filed the move-in report; I'll get the fixed-date stamp another time.\n\nKnowing full well 'another time' is dangerous. But today I was worn out from waiting on a number."
+        "result_text": "Just filed the move-in report; he'd get the fixed-date stamp another time.\n\nKnowing full well 'another time' is dangerous. But today he was worn out from waiting on a number."
       }
     ]
   },

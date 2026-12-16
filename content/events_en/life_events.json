@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "Congratulate them and quietly mine for info",
-        "result_text": "Offered congratulations, picked up what I could. Made some money, but felt like I was on the outside looking in."
+        "result_text": "Offered congratulations, picked up what he could. Made some money, but felt like he was on the outside looking in."
       },
       {
         "text": "Just say you're jealous — honestly",
@@ -1988,7 +1988,7 @@
     "description": "Was up all night doing something. Couldn't sleep.\n\nWoke up with a heavy head.\nThis has been going on for three days now.",
     "choices": [
       {
-        "result_text": "Seven hours. First time in a while.\nNext day my head felt different. So this was the normal state.",
+        "result_text": "Seven hours. First time in a while.\nNext day his head felt different. So this was the normal state.",
         "text": "Tonight I sleep early, no excuses"
       },
       {
@@ -2112,7 +2112,7 @@
     "description": "Lunchtime. {name} stepped outside.\n\nHe left: gukbap, 7,000 won. Right: convenience-store lunchbox, 4,500 won.\nStraight ahead: 24-hour half-and-half chicken, 17,000 won.\n\nNever thought one meal in Seoul could be this complicated.",
     "choices": [
       {
-        "result_text": "A hot bowl of gukbap.\nWarmed me up. Worth the 7,000 won.",
+        "result_text": "A hot bowl of gukbap.\nWarmed him up. Worth the 7,000 won.",
         "text": "Gukbap — take care of myself"
       },
       {
@@ -2169,7 +2169,7 @@
   {
     "id": "comedy_office_printer",
     "title": "War With the Printer",
-    "description": "The printer wouldn't work.\n\nPower on. Connected. But not working.\n\nOff and on. Reinstalled the driver. Connected by USB. Reconnected by Wi-Fi.\nThirty minutes passed.\n\nThe assistant manager next to me came over. Pressed one button. It worked.",
+    "description": "The printer wouldn't work.\n\nPower on. Connected. But not working.\n\nOff and on. Reinstalled the driver. Connected by USB. Reconnected by Wi-Fi.\nThirty minutes passed.\n\nThe assistant manager next to him came over. Pressed one button. It worked.",
     "choices": [
       {
         "result_text": "The assistant manager grinned and left.\n{name} made a note of that button.",

@@ -17,11 +17,11 @@
   {
     "id": "holdem_read_people",
     "title": "Read People, Not Cards",
-    "description": "A man pushed his chips forward and looked down.\n\n“Think he's bluffing?” A spectator nudged me.",
+    "description": "A man pushed his chips forward and looked down.\n\n“Think he's bluffing?” A spectator nudged him.",
     "choices": [
       {
         "text": "“Yeah. He won't look up.”",
-        "result_text": "He turned over two aces. The spectator laughed. So did I."
+        "result_text": "He turned over two aces. The spectator laughed. So did he."
       },
       {
         "text": "“I'd watch another hand first.”",
@@ -32,15 +32,15 @@
   {
     "id": "holdem_bad_beat",
     "title": "Bad Beat",
-    "description": "Every time I closed my eyes the last card turned over. I'd been ahead on the turn.\n\nI put my phone face down. I could still see that card.",
+    "description": "Every time he closed his eyes the last card turned over. He'd been ahead on the turn.\n\nHe put his phone face down. He could still see that card.",
     "choices": [
       {
         "text": "Cover the river and rethink my decision",
-        "result_text": "I wrote down what I knew then. Would I play it the same way? I left the question open."
+        "result_text": "He wrote down what he knew then. Would he play it the same way? He left the question open."
       },
       {
         "text": "Work out what I'd have to stake to get even",
-        "result_text": "The number was bigger than my rent. It took me a while to close the calculator."
+        "result_text": "The number was bigger than his rent. It took him a while to close the calculator."
       }
     ]
   },
@@ -62,15 +62,15 @@
   {
     "id": "holdem_big_pot",
     "title": "Big Pot",
-    "description": "“What did you do with those winnings?”\n\nThe dealer pulled out a chair. I could almost hear that pile of chips sliding my way.",
+    "description": "“What did you do with those winnings?”\n\nThe dealer pulled out a chair. He could almost hear that pile of chips sliding his way.",
     "choices": [
       {
         "text": "“Do the others still play here?”",
-        "result_text": "“Want me to call when a seat opens up?”\nI nodded. All the way home I kept thinking my phone was ringing."
+        "result_text": "“Want me to call when a seat opens up?”\nHe nodded. All the way home he kept thinking his phone was ringing."
       },
       {
         "text": "“Hard to say. It all goes into the same account.”",
-        "result_text": "“That's what they all say.”\nOn my way out I added up this month's bills."
+        "result_text": "“That's what they all say.”\nOn his way out he added up this month's bills."
       }
     ]
   },
@@ -92,11 +92,11 @@
   {
     "id": "holdem_losing_streak",
     "title": "Another Hand",
-    "description": "Three losses in a row, and all I'd written about was the last hand.\n\nWhy did I call on the first one?",
+    "description": "Three losses in a row, and all he'd written about was the last hand.\n\nWhy did he call on the first one?",
     "choices": [
       {
         "text": "Put the loss at the top of the page",
-        "result_text": "I had a whole page left. I stopped there."
+        "result_text": "He had a whole page left. He stopped there."
       },
       {
         "text": "Write down a plan to raise the stakes",

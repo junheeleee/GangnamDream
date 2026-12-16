@@ -32,7 +32,7 @@
   {
     "id": "kx_photocard",
     "title": "Trading Photocards",
-    "description": "Buy an album, get one random photocard.\nGot the wrong member again.\n\nI post a 'trade/sell' notice online and meet a fan I've never seen at a cafe.\nTotal strangers, connected by a single idol's name.",
+    "description": "Buy an album, get one random photocard.\nGot the wrong member again.\n\nHe posted a 'trade/sell' notice online and met a fan he'd never seen at a café.\nTotal strangers, connected by a single idol's name.",
     "choices": [
       {
         "text": "Trade at face value, politely",
@@ -40,7 +40,7 @@
       },
       {
         "text": "Pay a premium for the card I want",
-        "result_text": "A card with a markup. Expensive, but he wants what he wants.\n\nTucked it in my wallet and felt quietly pleased.\nHe knew now — one small indulgence could carry him through a whole week."
+        "result_text": "A card with a markup. Expensive, but he wants what he wants.\n\nTucked it in his wallet and felt quietly pleased.\nHe knew now — one small indulgence could carry him through a whole week."
       }
     ]
   },
