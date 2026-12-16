@@ -110152,24 +110152,24 @@
         "target_sha256": "c60eff860bc5af372a178bb34c9222521dea80acbbd434afb7d7dfa24f69c96f"
       },
       "events:arc_year4_close_father_passed:/description_if_known/arc_y4_year_close_protected_body": {
-        "source_sha256": "dfd1c6e178674e58e692f248a9352a986764a8174d49b56aadb3541fed8ef49e",
-        "target_sha256": "c665a5f64a1f07bd3481acedad35b47007bc70c3270cfb470a1ad35390b7f6ab"
+        "source_sha256": "e41f8156017c6fe6e095335cbddee207a9ae3eb836eb821c16c7e2c47caa0fb8",
+        "target_sha256": "cae95e259219ad86a434517bd8e2c1d226e79b4ada3f3a04de94cddfd1a51c90"
       },
       "events:arc_year4_close_father_passed:/description_if_known/arc_y4_year_close_protected_family": {
-        "source_sha256": "29b269b666cf2936cee8e2196881d4b5a05a81f354cce283c7ea3b9490a53ed0",
-        "target_sha256": "cad1fed7b0fd8afde7a64a003aedd2c756ed88f1457c3ed7d33e72b2959e9b26"
+        "source_sha256": "cc35b9b52b66cf9cf17139e8bc0385a148e0ee4a29f3fb9be67cf1dfefe02c0f",
+        "target_sha256": "55d42700a6c27dceb548e2ee5331f1f462591ee00a39452271b8d821bbac851b"
       },
       "events:arc_year4_close_father_passed:/description_if_known/arc_y4_year_close_protected_relationship": {
-        "source_sha256": "5d1ece8eeab0b0d8e2a992de6bc1e5e33b81a2eebd2a97aba19a8e92388db6ff",
-        "target_sha256": "c4abe97fb5f9706e92d329366ffa0ccf291e6f9edc2f35ac8b15a6ef9ee1d8eb"
+        "source_sha256": "9a600af8dab72011cb5bff8fe9599cb9a6afde75f935b54a2df285fe78210f6d",
+        "target_sha256": "5536fcc925d4f50b47006725e810ab4722002335ab0272f4887de8e63dbc09ae"
       },
       "events:arc_year4_close_father_passed:/description_if_known/crossed_line": {
-        "source_sha256": "908b91fc26d7c7a9bc3a4f527b2fb50f310fbbcb193b1576440fcd9deecb54e1",
-        "target_sha256": "8f1d75fb0543a21b7c5a27b0fa4bcf94a47b5ba35963d89bc99682c4c43986a2"
+        "source_sha256": "2255a251cafec5a60b824b8d0b2fec91aa43b0c95ce639870ac7cc73f43f24e0",
+        "target_sha256": "8447c8d272778dfc5dfeaea447e63d37a4301ddfe29950facc5a056adc0bc993"
       },
       "events:arc_year4_close_father_passed:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "8017760767d0a84367f0e092384e8f8a7f5c9f62bb35e7611243499d168fd6a0",
-        "target_sha256": "d891574dc1c9a86f3d7b0daba9c6daa02c5700cdb489b22b728068174a80a99e"
+        "source_sha256": "3c8e6b68d3a09bef59182977279af8df5d3e21f1b1137d80323ddb634eb2cfa3",
+        "target_sha256": "a957ced743ae3c4f13c23f433048a29f455112bc6a26bf113a88b5d494b24e6d"
       },
       "events:arc_year4_close_father_passed:/description_if_known/year3_avoidant": {
         "source_sha256": "8ebece62d16cf8443cdc9735b070034fb0d0911ed16a7364de7f4fbe32fdb11a",
@@ -166474,24 +166474,24 @@
         "target_sha256": "8b665aad7f6e0abae13e635d9370a54b41ac14b909267701c864df74353dc655"
       },
       "events:arc_year4_close_father_passed:/description_if_known/arc_y4_year_close_protected_body": {
-        "source_sha256": "dfd1c6e178674e58e692f248a9352a986764a8174d49b56aadb3541fed8ef49e",
-        "target_sha256": "913bcfc54553a6e4bb028abe98da0215134d2ddc11b7ba469aeaa389cf556c12"
+        "source_sha256": "e41f8156017c6fe6e095335cbddee207a9ae3eb836eb821c16c7e2c47caa0fb8",
+        "target_sha256": "957d5693d6684c999aa5019033ba5ac9470b9c0f578e4903d1a93c60fe8a9186"
       },
       "events:arc_year4_close_father_passed:/description_if_known/arc_y4_year_close_protected_family": {
-        "source_sha256": "29b269b666cf2936cee8e2196881d4b5a05a81f354cce283c7ea3b9490a53ed0",
-        "target_sha256": "36262951f2f36b42390da38cca74cd4af4656ad86c1adf792a0193e3c6471be5"
+        "source_sha256": "cc35b9b52b66cf9cf17139e8bc0385a148e0ee4a29f3fb9be67cf1dfefe02c0f",
+        "target_sha256": "92295bc2bfdde02f2172ea831ea1d6a0a7e9f68cdc22e785cca041529577eece"
       },
       "events:arc_year4_close_father_passed:/description_if_known/arc_y4_year_close_protected_relationship": {
-        "source_sha256": "5d1ece8eeab0b0d8e2a992de6bc1e5e33b81a2eebd2a97aba19a8e92388db6ff",
-        "target_sha256": "4ee4176f963c6bd73de4d825a35076cd46f9ffa27b338cba67cde378e5c88b23"
+        "source_sha256": "9a600af8dab72011cb5bff8fe9599cb9a6afde75f935b54a2df285fe78210f6d",
+        "target_sha256": "d3f80796f9132c986702d8761568968a57c4d09cc79a74824f9ac4e41b7a027b"
       },
       "events:arc_year4_close_father_passed:/description_if_known/crossed_line": {
-        "source_sha256": "908b91fc26d7c7a9bc3a4f527b2fb50f310fbbcb193b1576440fcd9deecb54e1",
-        "target_sha256": "0dbfc71cab15a72432007514111c15a1ff6bff8fe37173f722d82e9afc98fa88"
+        "source_sha256": "2255a251cafec5a60b824b8d0b2fec91aa43b0c95ce639870ac7cc73f43f24e0",
+        "target_sha256": "e1049576f0d653c69da3fb3523d99e111e1b3fa8ed0f203bdc2689ee60415da6"
       },
       "events:arc_year4_close_father_passed:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "8017760767d0a84367f0e092384e8f8a7f5c9f62bb35e7611243499d168fd6a0",
-        "target_sha256": "f586ac5ccb98aa1de3e3777d4d04f9091e63dc62af6d8bc165695fdb9142318b"
+        "source_sha256": "3c8e6b68d3a09bef59182977279af8df5d3e21f1b1137d80323ddb634eb2cfa3",
+        "target_sha256": "ab03d490b756441227a1652eac06223ebd1bd25ae7c476ca5be93d8bc2931952"
       },
       "events:arc_year4_close_father_passed:/description_if_known/year3_avoidant": {
         "source_sha256": "8ebece62d16cf8443cdc9735b070034fb0d0911ed16a7364de7f4fbe32fdb11a",
@@ -229012,24 +229012,24 @@
         "target_sha256": "698103e37ae94e0ff425ed0169d687623a685c51ceda52e0a8091d1b49acdcf2"
       },
       "events:arc_year4_close_father_passed:/description_if_known/arc_y4_year_close_protected_body": {
-        "source_sha256": "dfd1c6e178674e58e692f248a9352a986764a8174d49b56aadb3541fed8ef49e",
-        "target_sha256": "bbfa3b3ea26223c59a04b87727211720075ebaaea6887a48a6e161b39ecd6368"
+        "source_sha256": "e41f8156017c6fe6e095335cbddee207a9ae3eb836eb821c16c7e2c47caa0fb8",
+        "target_sha256": "22d996f985bab1cf3173bca438cea0f3a2f90654faa0653941f8932bd87fb6ee"
       },
       "events:arc_year4_close_father_passed:/description_if_known/arc_y4_year_close_protected_family": {
-        "source_sha256": "29b269b666cf2936cee8e2196881d4b5a05a81f354cce283c7ea3b9490a53ed0",
-        "target_sha256": "089eaa73ea784b170daca633c0ffa32fe412e176d317d88b0870d1327814f314"
+        "source_sha256": "cc35b9b52b66cf9cf17139e8bc0385a148e0ee4a29f3fb9be67cf1dfefe02c0f",
+        "target_sha256": "6d426c64fb584217b84c34880131934189b4d6fcde8cc2a5e50f078897ba667f"
       },
       "events:arc_year4_close_father_passed:/description_if_known/arc_y4_year_close_protected_relationship": {
-        "source_sha256": "5d1ece8eeab0b0d8e2a992de6bc1e5e33b81a2eebd2a97aba19a8e92388db6ff",
-        "target_sha256": "51835453f88ccdb818e3c83a309dc0a8c782565d63d97df9a807ec0be1d447f9"
+        "source_sha256": "9a600af8dab72011cb5bff8fe9599cb9a6afde75f935b54a2df285fe78210f6d",
+        "target_sha256": "a05fd1c755c44086772a2596091113c529d145ef016e956eb7c0869f0f987b88"
       },
       "events:arc_year4_close_father_passed:/description_if_known/crossed_line": {
-        "source_sha256": "908b91fc26d7c7a9bc3a4f527b2fb50f310fbbcb193b1576440fcd9deecb54e1",
-        "target_sha256": "85d6ea517b806f54c35dab740626105d6f2256774dc182adfe62b546d8e7a8b0"
+        "source_sha256": "2255a251cafec5a60b824b8d0b2fec91aa43b0c95ce639870ac7cc73f43f24e0",
+        "target_sha256": "f82b2637f6291ffeda53144431e23f37831bd52edb43105306ee4d4fe1837da1"
       },
       "events:arc_year4_close_father_passed:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "8017760767d0a84367f0e092384e8f8a7f5c9f62bb35e7611243499d168fd6a0",
-        "target_sha256": "0d3d86de3c19d65c401d71a74a1b8ad41a99dc6574a4a4ab64a405bed0d66dd9"
+        "source_sha256": "3c8e6b68d3a09bef59182977279af8df5d3e21f1b1137d80323ddb634eb2cfa3",
+        "target_sha256": "31c22fc589da1467d5bd5dd38992ea6cbe3e6544643e0b413a4b3d197d08d149"
       },
       "events:arc_year4_close_father_passed:/description_if_known/year3_avoidant": {
         "source_sha256": "8ebece62d16cf8443cdc9735b070034fb0d0911ed16a7364de7f4fbe32fdb11a",
@@ -243733,7 +243733,7 @@
       }
     }
   },
-  "accepted_sha256": "101ae6b09ddcda066cf4da438ed5e04d625949e3b12b7c7bdb187a455a086afa",
+  "accepted_sha256": "8e32215df0ccb3508287c400f5dc90d1a4b9e950ea18c1536831eba92670f220",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
