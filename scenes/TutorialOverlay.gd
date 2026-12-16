@@ -814,10 +814,8 @@ func _show_slide(idx: int) -> void:
 func _refresh_guide_shortcuts() -> void:
 	_page_lbl.text = "%d / %d" % [_slide_idx + 1, _slides.size()]
 	_guide_close.text = LocaleManager.ui("닫기", "Close")
-	if ControllerHints.is_pad_active():
-		_page_lbl.text = ControllerHints.legend("[%s]  %s  [%s]" % [
-			ControllerHints.trigger_l(), _page_lbl.text, ControllerHints.trigger_r()])
-		_guide_close.text += ControllerHints.legend("  [%s]" % ControllerHints.east())
+	_page_lbl.text = "%s  %s  %s" % [ControllerHints.trigger_l(), _page_lbl.text, ControllerHints.trigger_r()]
+	_guide_close.text += "  " + ControllerHints.east()
 
 func _set_slide_icon(slide: Dictionary) -> void:
 	if not is_instance_valid(_icon_tex):

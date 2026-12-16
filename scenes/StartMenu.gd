@@ -741,19 +741,21 @@ func _notice_legend() -> String:
 	return _tr("방향키로 이동·스크롤  ·  Esc 닫기", "Move and scroll with arrow keys  ·  Esc closes")
 
 
+func _notice_controls(caption: String) -> String:
+	if ControllerHints.is_pad_active(): return ControllerHints.legend(caption)
+	return ControllerHints.directions() + "  " + caption.replace("Esc", ControllerHints.east())
+
+
 func _refresh_input_hints() -> void:
 	if is_instance_valid(_notices_overlay):
 		var notice := _notices_overlay.find_child("NoticeHint", true, false) as Label
 		if is_instance_valid(notice):
-			notice.text = _notice_legend()
+			notice.text = _notice_controls(_notice_legend())
 	if is_instance_valid(_splash_prompt):
 		_splash_prompt.text = ControllerHints.legend(("[%s]  " % ControllerHints.south() + _tr("시작", "START")) \
-			if ControllerHints.is_pad_active() else _tr("아무 키나 누르세요", "PRESS ANY KEY"))
+			if ControllerHints.is_pad_active() else ControllerHints.click() + "  " + _tr("아무 키나 누르세요", "PRESS ANY KEY"))
 	if is_instance_valid(_title_hint):
-		_title_hint.text = ControllerHints.navigation_hint() \
-			if ControllerHints.is_pad_active() else _tr(
-				"방향키 이동  ·  Enter 선택  ·  Esc 뒤로",
-				"Arrows move  ·  Enter selects  ·  Esc back").replace("Enter", ControllerHints.confirm_keys())
+		_title_hint.text = ControllerHints.navigation_hint(not ControllerHints.is_pad_active())
 	if is_instance_valid(_load_prev_button) and is_instance_valid(_load_next_button):
 		_load_prev_button.text = ControllerHints.legend("[%s]  %s" % [ControllerHints.trigger_l(), _tr("‹  슬롯 1–5", "‹  Slots 1–5")])
 		_load_next_button.text = ControllerHints.legend("%s  [%s]" % [_tr("슬롯 6–10  ›", "Slots 6–10  ›"), ControllerHints.trigger_r()])
@@ -2798,6 +2800,7 @@ func _set_third_party_notice_scroll_focus_visual(focused: bool) -> void:
 		UIStyle.apply_notice_scroll_frame(_notices_scroll_frame, focused)
 
 func _wire_third_party_notice_focus(close_button: Button) -> void:
+	_refresh_input_hints()
 	if not is_instance_valid(_notices_scroll) or _notices_tabs.is_empty():
 		return
 	var controls: Array[Control] = [close_button]

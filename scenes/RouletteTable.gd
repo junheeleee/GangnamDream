@@ -1033,6 +1033,7 @@ func _build_ui() -> void:
 	_pad_hint_lbl.add_theme_font_size_override("normal_font_size", 16)
 	_pad_hint_lbl.add_theme_color_override("default_color", Color("#aeb6ca"))
 	_f(_pad_hint_lbl, true)
+	ControllerHints.table_strip(_pad_hint_lbl)
 	_content_root.add_child(_pad_hint_lbl)
 
 	# ── 숫자 베팅 매트 ──

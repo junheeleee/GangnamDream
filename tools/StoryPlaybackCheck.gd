@@ -351,7 +351,7 @@ func _check_accept_hold_boundary() -> bool:
 	for hint_fixture in [
 			[ControllerHints.Brand.XBOX, "A"],
 			[ControllerHints.Brand.PLAYSTATION, "Cross"],
-			[ControllerHints.Brand.NINTENDO, "B"],
+			[ControllerHints.Brand.NINTENDO, "MonoB"],
 	]:
 		ControllerHints.force_brand_for_qa(hint_fixture[0])
 		var south_label := ControllerHints.PICTURES.picture(hint_fixture[1])
@@ -808,7 +808,7 @@ func _check_direct_continue_contract() -> bool:
 			for hint_fixture in [
 				[ControllerHints.Brand.XBOX, "A"],
 				[ControllerHints.Brand.PLAYSTATION, "Cross"],
-				[ControllerHints.Brand.NINTENDO, "B"],
+				[ControllerHints.Brand.NINTENDO, "MonoB"],
 			]:
 				ControllerHints.force_brand_for_qa(hint_fixture[0])
 				_story.call("_refresh_continue_hint_text")

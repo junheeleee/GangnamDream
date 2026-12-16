@@ -359,8 +359,8 @@ func _refresh_footer_hint() -> void:
 		[
 			ControllerHints.shoulder_l(), ControllerHints.shoulder_r(),
 			ControllerHints.east(), ControllerHints.north()])
-	if ControllerHints.is_pad_active():
-		_footer_hint.text = _footer_hint.text.replace("P/", "")
+	var phone_key := "" if ControllerHints.is_pad_active() else ControllerHints.keycap("P") + "/"
+	_footer_hint.text = _footer_hint.text.replace("P/", phone_key)
 
 
 func _update_tab_copy_and_style() -> void:

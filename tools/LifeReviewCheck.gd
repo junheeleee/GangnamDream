@@ -19,6 +19,7 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	AudioManager.sfx_enabled = false
+	_check_saturday()
 	_check_receipts()
 	_check_time_record()
 	_check_notebook()
@@ -915,3 +916,22 @@ func _check_fashion() -> void:
 	MetaProgression.data = old
 	MetaProgression.save_meta()
 	print("FASHION_CHECKED designs=%d ages=3 boundaries=6 jobs=15 pins=15 endings=35" % seen.size())
+
+
+func _check_saturday() -> void:
+	const AFTER := REVIEW.CONSEQUENCES
+	reset_life(240)
+	var book := {"saturday":{"week":154,"pick":0}, "sat_plan":{"week":163,"pick":0,"road":"mother"},
+		"sat_act":{"week":179,"pick":1,"road":"mother"}}
+	GameState.flags[AFTER.BOOK] = book
+	var original := {"id":"ordinary_life","title":"base"}
+	var work := GameState.CAREER_AFTERWORD.read()
+	var words := AFTER.FOUR.line("mother_end1")
+	REVIEW.edition(original,work)
+	_expect(words not in work.beats, "unfinished Saturday")
+	book.sat_return = {"week":219,"pick":1,"road":"mother"}
+	_cold_load()
+	work = GameState.CAREER_AFTERWORD.read()
+	REVIEW.edition(original,work)
+	_expect(work.beats.count(words) == 1 and AFTER.FOUR.line("mother_right") in work.titles, "Saturday missing after reload")
+	_expect(original.title == "base", "Saturday mutated original ending")

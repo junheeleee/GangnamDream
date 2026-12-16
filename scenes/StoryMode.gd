@@ -719,7 +719,6 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 	var hud_bg: Color = palette["hud_bg"]
 	var text_col: Color = palette["text"]
 	var dim_col: Color = palette["dim"]
-	var dead_col: Color = palette["dead"]
 	var focus_col: Color = palette["focus"]
 	var line_col: Color = palette["line"]
 
@@ -790,7 +789,7 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 		_body_lbl.add_theme_color_override("default_color", text_col)
 		UIStyle.clear_ink_text_depth(_body_lbl)
 	if is_instance_valid(_continue_hint):
-		_continue_hint.add_theme_color_override("font_color", dead_col)
+		_continue_hint.add_theme_color_override("font_color", dim_col.lerp(text_col, 0.60))
 		UIStyle.clear_ink_text_depth(_continue_hint)
 	if is_instance_valid(_name_tag):
 		_name_tag.add_theme_color_override("font_color", focus_col)
@@ -1246,12 +1245,12 @@ func _build_ui():
 	_continue_hint = Label.new()
 	_continue_hint.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	_continue_hint.offset_left = -620
-	_continue_hint.offset_top = -28
+	_continue_hint.offset_top = -33
 	_continue_hint.offset_right = -16
 	_continue_hint.offset_bottom = -8
 	_continue_hint.text = _advance_legend()
-	_register_story_font(_continue_hint, "font_size", 12)
-	_continue_hint.add_theme_color_override("font_color", Color("#4a5468"))
+	_register_story_font(_continue_hint, "font_size", 16)
+	_continue_hint.add_theme_color_override("font_color", Color("#dce3eb"))
 	_continue_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_continue_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_apply_font(_continue_hint)
@@ -1262,11 +1261,11 @@ func _build_ui():
 	_auto_button = Button.new()
 	_auto_button.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	_auto_button.offset_left = 34
-	_auto_button.offset_top = -30
-	_auto_button.offset_right = 142
+	_auto_button.offset_top = -34
+	_auto_button.offset_right = 174
 	_auto_button.offset_bottom = -7
 	_auto_button.focus_mode = Control.FOCUS_NONE
-	_register_story_font(_auto_button, "font_size", 11)
+	_register_story_font(_auto_button, "font_size", 14)
 	_auto_button.add_theme_color_override("font_color", Color("#6f7886"))
 	_auto_button.add_theme_color_override("font_hover_color", Color("#dce3eb"))
 	var auto_normal := StyleBoxFlat.new()
@@ -1558,9 +1557,7 @@ func _return_from_free_activities() -> void:
 
 
 func _advance_legend() -> String:
-	if ControllerHints.is_pad_active():
-		return ControllerHints.legend(_tr("[%s] 진행", "[%s] Advance") % ControllerHints.south())
-	return _tr("▼  Enter 또는 클릭", "▼  Enter or click").replace("Enter", ControllerHints.confirm_keys())
+	return ControllerHints.legend(_tr("[%s] 진행", "[%s] Advance") % ControllerHints.advance_inputs())
 
 
 func _refresh_story_input_hints() -> void:
@@ -1578,8 +1575,7 @@ func _refresh_story_input_hints() -> void:
 
 func _refresh_settings_shortcut() -> void:
 	_audio_settings_button.text = _tr("설정", "Settings")
-	if ControllerHints.is_pad_active():
-		_audio_settings_button.text += ControllerHints.legend("  [%s]" % ControllerHints.start_btn())
+	_audio_settings_button.text += "  " + ControllerHints.start_btn()
 	_audio_settings_button.tooltip_text = LocaleManager.ui_format(
 		"장면 설정 (%s)", "Scene settings (%s)",
 		ControllerHints.start_btn(), ControllerHints.start_btn())
@@ -4899,8 +4895,7 @@ func _refresh_continue_hint_text() -> void:
 		else:
 			_continue_hint.text = ControllerHints.legend(_tr("[%s] 진행", "[%s] Advance") % ControllerHints.south())
 	elif not direct_action.is_empty():
-		_continue_hint.text = _tr(
-				"Enter/클릭 · {action}", "Enter/click · {action}").replace("Enter", ControllerHints.confirm_keys()).format({"action": direct_action})
+		_continue_hint.text = ControllerHints.advance_inputs() + "  " + direct_action
 	else:
 		_continue_hint.text = _advance_legend()
 
@@ -10935,16 +10930,16 @@ func _can_auto_advance() -> bool:
 func _refresh_auto_button(force: bool = false) -> void:
 	if not is_instance_valid(_auto_button):
 		return
-	var key_name := ControllerHints.north() if ControllerHints.is_pad_active() else "A"
+	var key_name := ControllerHints.north() if ControllerHints.is_pad_active() else ControllerHints.keycap("A")
 	var signature := "%s:%s" % ["on" if _auto_mode else "off", key_name]
 	if not force and signature == _auto_button_signature:
 		return
 	_auto_button_signature = signature
-	_auto_button.text = "%s  [%s]" % [
+	_auto_button.text = ControllerHints.legend("%s  [%s]" % [
 		_tr("자동 켬", "AUTO ON") if _auto_mode else _tr("자동", "AUTO"),
 		key_name,
-	]
-	_auto_button.add_theme_color_override("font_color", Color("#dce3eb") if _auto_mode else Color("#6f7886"))
+	])
+	_auto_button.add_theme_color_override("font_color", Color.WHITE if _auto_mode else Color("#c7ced8"))
 
 # ── 선택지 ────────────────────────────────────────────────────
 func _clear_result_record_card() -> void:

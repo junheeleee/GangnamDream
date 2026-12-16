@@ -164,7 +164,7 @@ func _toggle_speed() -> void:
 
 
 func _speed_caption() -> void:
-	var key := ControllerHints.shoulder_r() if ControllerHints.is_pad_active() else "F"
+	var key := ControllerHints.shoulder_r() if ControllerHints.is_pad_active() else ControllerHints.keycap("F")
 	_speed_button.text = ControllerHints.legend("[%s]   %s  ×%s" % [key, day_text("pace"), str(_speed).trim_suffix(".0")])
 
 

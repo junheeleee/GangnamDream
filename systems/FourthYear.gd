@@ -19,7 +19,9 @@ static func line(key: String) -> String:
 
 
 static func _valid(row: Dictionary, week: int) -> bool:
-	return int(row.get("week", -1)) == week and row.get("pick", -1) in [0, 1]
+	# Godot reads JSON numbers as floats. Array.has() distinguishes 0.0 from 0.
+	var choice: Variant = row.get("pick")
+	return row.get("week") == week and (choice == 0 or choice == 1)
 
 
 # Gross stakes, estimates, practice points and unrealized gains are never
@@ -50,8 +52,11 @@ static func _caption(row: Dictionary) -> String:
 static func _available(road: String, source: Dictionary, week: int) -> bool:
 	match road:
 		"daeun","jiyeon":
-			# The conversations happen by phone, including the Busan chapter.
-			return VISITS.partner() == road and VISITS.channel(road, week) in ["phone","local","busan"]
+			if VISITS.channel(road, week) not in ["phone","local","busan"]: return false
+			if VISITS.partner() == road: return true
+			# Warm answers to her Busan call precede the relationship label.
+			# No in-person date, and no invitation after choosing distance.
+			return road == "jiyeon" and VISITS.partner() == "" and _busan_call(week)
 		"job":
 			var job: String = GameState.current_job.get("id","")
 			var start := int(GameState.flags.get("job_started_turn",0))
@@ -60,8 +65,16 @@ static func _available(road: String, source: Dictionary, week: int) -> bool:
 	return road in WEEKS
 
 
+static func _busan_call(week: int) -> bool:
+	if VISITS.jiyeon_status() in ["apart","left"]: return false
+	if not (0 < VISITS.when(VISITS.CALL) and VISITS.when(VISITS.CALL) < week): return false
+	if VISITS.chose(VISITS.CALL) not in [0,1]: return false
+	if week > 193 and VISITS.chose(VISITS.RETURN) != 0: return false
+	return VISITS.chose(VISITS.SEOUL) in [-1,0]
+
+
 static func _plan(first: int) -> Dictionary:
-	var source := {"job":GameState.current_job.get("id",""), "started":int(GameState.flags.get("job_started_turn",0))}
+	var source: Dictionary = {"job":GameState.current_job.get("id",""), "started":int(GameState.flags.get("job_started_turn",0))}
 	var options := []
 	for road in ["trade","bet"]:
 		var history := _pair(road)
@@ -70,6 +83,7 @@ static func _plan(first: int) -> Dictionary:
 	if options.size() == 2 and options[1].history.back().week > options[0].history.back().week:
 		options.reverse()
 	var partner := VISITS.partner()
+	if partner == "" and _busan_call(163): partner = "jiyeon"
 	if partner != "" and _available(partner, {}, 163):
 		options.append({"road":partner})
 	if _available("job", source, 163):

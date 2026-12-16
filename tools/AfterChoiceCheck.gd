@@ -14,6 +14,7 @@ func _ready() -> void:
 		_expect("ダエン" not in str(row.get("ja", "")), "Daeun name differs from the Japanese cast")
 		for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
+	_saturday()
 	_continuity()
 	_promises()
 	_routes()
@@ -181,3 +182,75 @@ func _routes() -> void:
 			_expect(AFTER.scene(week).is_empty(), "repeated " + day.id)
 		_expect(count >= 40 and AFTER.answer("closing") == option, "incomplete route")
 		_expect(AFTER.answer("meal") == (-1 if option == 0 else 1), "missed dinner on shared evening")
+
+
+func _saturday() -> void:
+	const FOUR := AFTER.FOUR
+	GameState.start_new_game()
+	GameState.turn = 163
+	_expect(AFTER.scene(163).is_empty(), "legacy save invented a Saturday")
+	for row in FOUR.COPY.data.values():
+		for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+			_expect(not str(row.get(lang,"")).strip_edges().is_empty(), "missing Saturday " + lang)
+	for road in FOUR.WEEKS:
+		for pick in 2:
+			GameState.start_new_game()
+			GameState.turn = 163
+			var money: float = GameState.money
+			GameState.flags[AFTER.BOOK] = {"saturday":{"week":154,"pick":1 if road == "solo" else 0}}
+			match road:
+				"trade", "bet":
+					var history := {"prior":{"week":115,"kind":road,"net":-29000},
+						"zero":{"week":123,"kind":road,"net":0}, "future":{"week":163,"kind":road,"net":200},
+						"other":{"week":127,"kind":"trade" if road == "bet" else "bet","net":1000}}
+					GameState.flags[FOUR.LIFE.MARKET] = history
+					_expect(FOUR._pair(road).is_empty(), "mixed or future transaction")
+					history.recent = {"week":151,"kind":road,"net":333}
+				"job":
+					GameState.current_job = DataRegistry.get_job("job_03")
+					GameState.flags.job_started_turn = 55
+				"daeun": GameState.flags.daeun_romance_started = true
+				"jiyeon":
+					GameState.event_log.append(_applied(FOUR.VISITS.CALL,146,0))
+					GameState.flags.arc_jiyeon_year4_call_seen = true
+			var slot := 1 if road == "solo" else 0
+			_expect(AFTER.commit(163,FOUR.PLAN,slot) == FOUR.line(road+"_start"), "plan " + road)
+			_expect(AFTER.commit(163,FOUR.PLAN,slot) == "", "duplicate plan")
+			GameState.turn = FOUR.WEEKS[road][0]
+			if road == "job":
+				GameState.flags.job_started_turn = 165
+				_expect(AFTER.scene(GameState.turn).is_empty(), "re-hire")
+				GameState.flags.job_started_turn = 55
+			if road == "daeun":
+				GameState.flags.daeun_divorced = true
+				_expect(AFTER.scene(GameState.turn).is_empty(), "ex-partner")
+				GameState.flags.erase("daeun_divorced")
+			if road == "jiyeon":
+				GameState.event_log.append(_applied(FOUR.VISITS.SEOUL,165,1))
+				_expect(AFTER.scene(GameState.turn).is_empty(), "declined Seoul visit")
+				GameState.event_log.pop_back()
+			_calendar()
+			var day := AFTER.scene(GameState.turn)
+			_expect(day.get("road") == road, "activity " + road)
+			if day.get("road") != road: continue
+			_expect(AFTER.commit(GameState.turn,FOUR.ACT,pick) == FOUR.line(road+"_mark"+str(pick)), "act " + road)
+			GameState.flags[AFTER.BOOK] = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+			GameState.turn = FOUR.WEEKS[road][1]
+			if road == "jiyeon":
+				GameState.event_log.append(_applied(FOUR.VISITS.RETURN,194,0))
+				GameState.flags.jiyeon_romance_started = true
+			_calendar()
+			var revisit := AFTER.scene(GameState.turn)
+			_expect(revisit.get("memory") == day.choices[pick], "lost choice " + road)
+			_expect(AFTER.commit(GameState.turn,FOUR.RETURN,pick) == FOUR.line(road+"_"+str(pick)), "revisit " + road)
+			_expect(FOUR.memory(GameState.flags[AFTER.BOOK]).is_empty(), "early ending")
+			GameState.turn = 240
+			_expect(FOUR.memory(GameState.flags[AFTER.BOOK]).get("line") == FOUR.line(road+"_end"+str(pick)), "ending " + road)
+			_expect(GameState.money == money, "Saturday changed balance")
+
+
+func _calendar() -> void:
+	var week := int(GameState.turn) - 1
+	GameState.year = 2026 + floori(week / 48.0)
+	GameState.month = floori((week % 48) / 4.0) + 1
+	GameState.week_of_month = week % 4 + 1

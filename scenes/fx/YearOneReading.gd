@@ -122,11 +122,11 @@ func _refresh_prompt() -> void:
 	if _page_stamp:
 		_page_stamp.text = "%d  /  %d" % [mini(page_index + 1, pages.size()), pages.size()]
 	if _stack != null:
-		var key := ControllerHints.south() + "   " if ControllerHints.is_pad_active() else ""
-		advance.text = key + LocaleManager.ui("계속", "Continue")
+		advance.text = ControllerHints.advance_inputs() + "   " + LocaleManager.ui("계속", "Continue")
 	for button in choice_buttons:
 		var marker := button.get_node("AcceptPicture") as Label
-		marker.text = ControllerHints.south() if ControllerHints.is_pad_active() and button.has_focus() else ""
+		var key := ControllerHints.south() if ControllerHints.is_pad_active() else ControllerHints.keycap("Return")
+		marker.text = key if button.has_focus() else ""
 
 
 func _mount_photo() -> void:
@@ -229,7 +229,7 @@ func _offer_choices() -> void:
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		Work.decorate(button, terms[i] if detailed else {}, _choice_width(), 72 if work.is_empty() else Work.height(terms))
-		var marker := UIStyle.make_label("", 18, Work.Brand.GOLD.to_html())
+		var marker := UIStyle.make_label("", 21, Color.WHITE.to_html())
 		marker.name = "AcceptPicture"
 		marker.mouse_filter = MOUSE_FILTER_IGNORE
 		button.add_child(marker)
