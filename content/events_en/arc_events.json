@@ -22,7 +22,7 @@
   {
     "id": "arc_intro_02_dad_call",
     "title": "The Number",
-    "description": "Goshiwon room. 3 AM. {name} couldn't sleep.\n\nOpened the calculator on the phone.\n\nAt 10,000 won an hour, a full month of work wouldn’t bring in 2 million won.\nThree billion won ÷ 2 million won = 1,500 months = 125 years.\n\n125 years.\n\n{name} stared at the screen. Laughed, because it was absurd.\nSalary alone — mathematically impossible. From the beginning.\n\nThen the phone rang.\nDad. At 3 AM.\n\n{name} didn't pick up. Not while staring at this number — there was no way to keep his voice steady.",
+    "description": "Goshiwon room. 3 AM. {name} couldn't sleep.\n\nHe opened the calculator on the phone.\n\nAt 10,000 won an hour, a full month of work wouldn’t bring in 2 million won.\nThree billion won ÷ 2 million won = 1,500 months = 125 years.\n\n125 years.\n\n{name} stared at the screen. He laughed, because it was absurd.\nSalary alone — mathematically impossible. From the beginning.\n\nThen the phone rang.\nDad. At 3 AM.\n\n{name} didn't pick up. Not while staring at this number — there was no way to keep his voice steady.",
     "choices": [
       {
         "text": "Keep searching job apps until dawn. Seed money first. [Saver mindset]",
@@ -91,7 +91,7 @@
     "choices": [
       {
         "text": "Close the notebook. That's enough for today.",
-        "result_text": "Turned off the light.\n\n{name} closed his eyes. No plan yet. Still, he thought he could sleep tonight."
+        "result_text": "{name} turned off the light.\n\n{name} closed his eyes. No plan yet. Still, he thought he could sleep tonight."
       },
       {
         "text": "Write one more line: 'Wake up at 7 AM tomorrow.'",
@@ -248,7 +248,7 @@
     "choices": [
       {
         "text": "'I'm studying it too. Let's talk.' — Approach as investment partners.",
-        "result_text": "Two hours of real estate, pre-sales, investment talk.\nJiyeon knew a lot. Had studied hard.\nWhat {name} knew and what she knew were different. Because of where they came from.\n{name} tried to pay for the lunch. Reached — but she'd already put down the card."
+        "result_text": "Two hours of real estate, pre-sales, investment talk.\nJiyeon knew a lot. Had studied hard.\nWhat {name} knew and what she knew were different. Because of where they came from.\n{name} tried to pay for the lunch. He reached — but she'd already put down the card."
       },
       {
         "text": "'Let's just enjoy lunch today.' — Don't define the relationship yet.",
@@ -1088,7 +1088,7 @@
   {
     "id": "arc_father_02_signal",
     "title": "One Message",
-    "description": "A KakaoTalk from an unknown number.\n\n\"Minjun? This is Mrs. Choi, the neighbor from Changwon.\nI got your number from your father.\nHe seems to be going to the hospital these days.\nNot sure if it's serious, but I thought I should let his son know.\"\n\n{name} read the screen twice.\nCalled Dad. The line rang. No answer.\nFive minutes later a text came.\n\"I'm fine, don't worry about it.\"",
+    "description": "A KakaoTalk from an unknown number.\n\n\"Minjun? This is Mrs. Choi, the neighbor from Changwon.\nI got your number from your father.\nHe seems to be going to the hospital these days.\nNot sure if it's serious, but I thought I should let his son know.\"\n\n{name} read the screen twice.\nHe called Dad. The line rang. No answer.\nFive minutes later a text came.\n\"I'm fine, don't worry about it.\"",
     "choices": [
       {
         "text": "Reply that you'll come down next week",
@@ -1100,7 +1100,7 @@
       },
       {
         "text": "Can't afford to go down right now — once things settle",
-        "result_text": "Pulled up train tickets. Then closed the tab.\nNot yet. A little more money first, then go down.\nJust a little more.\n\nHow much was \"a little\" — {name} didn't really know."
+        "result_text": "{name} pulled up train tickets. Then closed the tab.\nNot yet. A little more money first, then go down.\nJust a little more.\n\nHow much was \"a little\" — {name} didn't really know."
       }
     ],
     "description_orthodox": "A KakaoTalk from an unknown number.\n\n\"Minjun? This is Mrs. Choi, the neighbor from Changwon. Your father seems to be going to the hospital these days.\nNot sure it's serious, but I thought I should let his son know.\"\n\n{name} ran the schedule right away.\nNext day off, the KTX timetable, the work he couldn't skip.\nLiving a steady life meant factoring even this into the math.\n\nHe called his father. No answer.\nFive minutes later, a text. \"I'm fine, don't worry about it.\"",
@@ -1113,7 +1113,7 @@
     "choices": [
       {
         "text": "Book the first KTX to Changwon",
-        "result_text": "Booked the first KTX to Changwon. 5 a.m. from Seoul Station.\nOn the train, tried to picture Dad's face.\nHe clasped his hands in his lap. Each sway of the train pressed his knuckles together."
+        "result_text": "{name} booked the first KTX to Changwon. 5 a.m. from Seoul Station.\nOn the train, tried to picture Dad's face.\nHe clasped his hands in his lap. Each sway of the train pressed his knuckles together."
       },
       {
         "text": "“I'll come on the weekend.”",
@@ -1210,7 +1210,7 @@
     "choices": [
       {
         "text": "Copied Jaehyuk's words into the notebook.",
-        "result_text": "Wrote down everything Jaehyuk had said.\nHow he'd played on emotions. Which words had made the heart waver.\nThis was expensive tuition. But if tuition was paid, something had to be learned.\n{name} closed the notebook and turned the computer back on."
+        "result_text": "{name} wrote down everything Jaehyuk had said.\nHow he'd played on emotions. Which words had made the heart waver.\nThis was expensive tuition. But if tuition was paid, something had to be learned.\n{name} closed the notebook and turned the computer back on."
       },
       {
         "text": "Set the alarm for 6 a.m. Start there.",
@@ -1285,7 +1285,7 @@
   {
     "id": "arc_ch1_startup_first_idea",
     "title": "Idea Notebook",
-    "description": "Lying on the goshiwon bed, {name} opened a notes app. Ideas that had seemed complete before he came to Seoul could not become even one line against the empty screen.\n\nHe typed a service name, erased it, then tried to explain why anyone would use it. Kept inside his head, the idea had been possibility. Written down, it showed its holes first.\n\nIf he left it unrecorded, tomorrow he would remember it as better than it was. He had to choose between preserving an embarrassing first sentence and waiting for a finer thought.",
+    "description": "Lying on the goshiwon bed, {name} opened a notes app. Ideas that had seemed complete before he came to Seoul could not become even one line against the empty screen.\n\nHe typed a service name, erased it, then tried to explain why anyone would use it. He kept inside his head, the idea had been possibility. Written down, it showed its holes first.\n\nIf he left it unrecorded, tomorrow he would remember it as better than it was. He had to choose between preserving an embarrassing first sentence and waiting for a finer thought.",
     "choices": [
       {
         "text": "Search it right now — see if it already exists",

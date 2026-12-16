@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "Say hi and wait together",
-        "result_text": "Waited together for 30 minutes before being called.\nOld school memories surfaced. Even remembered a teacher's name.\n\nBoth got hired. First day, ran into each other in the hall.\n\"We're together again.\" Didn't feel awkward."
+        "result_text": "{name} waited together for 30 minutes before being called.\nOld school memories surfaced. Even remembered a teacher's name.\n\nBoth got hired. First day, ran into each other in the hall.\n\"We're together again.\" Didn't feel awkward."
       },
       {
         "text": "Just nod and focus on preparation",
@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "Just listen",
-        "result_text": "He talked for 20 minutes.\nGot laid off, opened a chicken place that failed, started small logistics work.\n\"But it's all my story now. I can tell it like it's someone else's. That's when you know you made it.\"\n\nHe left. {name} turned that over in his head for a while."
+        "result_text": "He talked for 20 minutes.\nHe got laid off, opened a chicken place that failed, started small logistics work.\n\"But it's all my story now. I can tell it like it's someone else's. That's when you know you made it.\"\n\nHe left. {name} turned that over in his head for a while."
       },
       {
         "text": "Ask sincerely — \"How did you keep going?\"",
@@ -47,7 +47,7 @@
   {
     "id": "rare_rejection_then_call",
     "title": "Rejection, Then",
-    "description": "10 AM. A text arrived.\n\n'Thank you for your application, however regrettably...'\n\n{name} turned off the screen. Looked out the window.\n\n30 seconds later, the phone rang. Unknown number.",
+    "description": "10 AM. A text arrived.\n\n'Thank you for your application, however regrettably...'\n\n{name} turned off the screen. He looked out the window.\n\n30 seconds later, the phone rang. Unknown number.",
     "choices": [
       {
         "text": "Answer it",
@@ -55,7 +55,7 @@
       },
       {
         "text": "Don't answer — unknown number",
-        "result_text": "Missed call notification remained.\nCalled back — they'd already reached another candidate.\n\n{name} saved the number.\nDecided to answer unknown numbers from now on."
+        "result_text": "{name} missed call notification remained.\nHe called back — they'd already reached another candidate.\n\n{name} saved the number.\nHe decided to answer unknown numbers from now on."
       }
     ]
   },
@@ -85,7 +85,7 @@
       },
       {
         "text": "\"It's okay\" and put the items back",
-        "result_text": "Walked out empty-handed. Sky was overcast.\n\nHad to make it until next payday. Could manage it."
+        "result_text": "{name} walked out empty-handed. Sky was overcast.\n\nHad to make it until next payday. Could manage it."
       }
     ]
   },
@@ -130,7 +130,7 @@
       },
       {
         "text": "Pretend not to notice and take it",
-        "result_text": "Got home and took the envelope out.\n500,000 won.\n\nLay down to sleep. Couldn't sleep.\nThought about the CCTV. The customer might come back.\n\n{name} stared at the ceiling all night.\nThis is what money weighs."
+        "result_text": "{name} got home and took the envelope out.\n500,000 won.\n\nLay down to sleep. Couldn't sleep.\nThought about the CCTV. The customer might come back.\n\n{name} stared at the ceiling all night.\nThis is what money weighs."
       }
     ]
   },
@@ -141,7 +141,7 @@
     "choices": [
       {
         "text": "Accept. Hand in resignation today.",
-        "result_text": "Got off the train.\nWent to a café instead of the office.\n\nSent the resignation by email and ordered a coffee.\n\nForfeited a month's pay.\nBut today was the first time work felt worth looking forward to."
+        "result_text": "{name} got off the train.\nHe went to a café instead of the office.\n\nHe sent the resignation by email and ordered a coffee.\n\nForfeited a month's pay.\nBut today was the first time work felt worth looking forward to."
       },
       {
         "text": "\"Can I have a week?\" — wrap up the current job properly",
@@ -171,18 +171,18 @@
     "choices": [
       {
         "text": "Buy it",
-        "result_text": "Paid and went outside to scratch it with a coin."
+        "result_text": "{name} paid and went outside to scratch it with a coin."
       },
       {
         "text": "Don't. It's a math problem.",
-        "result_text": "Put the ticket down.\nExpected value — always a losing game.\n\nBought a triangle sandwich with 5,000 won instead. Felt full.\nMore reliable return on investment."
+        "result_text": "{name} put the ticket down.\nExpected value — always a losing game.\n\nBought a triangle sandwich with 5,000 won instead. Felt full.\nMore reliable return on investment."
       }
     ]
   },
   {
     "id": "rare_lottery_result",
     "title": "Scratch Result",
-    "description": "Sat on the bench outside and scratched.\n\nFirst box: nothing.\nSecond box: nothing.\nThird box —",
+    "description": "{name} sat on the bench outside and scratched.\n\nFirst box: nothing.\nSecond box: nothing.\nThird box —",
     "choices": [
       {
         "text": "Look at the result",

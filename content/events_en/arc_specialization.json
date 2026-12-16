@@ -96,7 +96,7 @@
     "choices": [
       {
         "text": "Take the profit — my gut called it right",
-        "result_text": "Sold. The gain landed in the account.\nThis instinct isn't always right. But today it was.\nThe real question — how he'd handle this instinct when it's wrong —\n{name} didn't yet know."
+        "result_text": "{name} sold. The gain landed in the account.\nThis instinct isn't always right. But today it was.\nThe real question — how he'd handle this instinct when it's wrong —\n{name} didn't yet know."
       },
       {
         "text": "Stay in — the ceiling isn't here yet",

@@ -10,7 +10,7 @@
       },
       {
         "text": "Exchange plenty — running short kills the mood",
-        "result_text": "Got 300,000 won in chips. Heavy.\n\nHe figured having plenty meant playing with peace of mind.\nBut that 'plenty' quickly became the baseline. 300,000 had somehow become 'today's spending money.'\n\nThat the more he exchanges, the more he loses — no one at the cashier's cage tells him that."
+        "result_text": "{name} got 300,000 won in chips. Heavy.\n\nHe figured having plenty meant playing with peace of mind.\nBut that 'plenty' quickly became the baseline. 300,000 had somehow become 'today's spending money.'\n\nThat the more he exchanges, the more he loses — no one at the cashier's cage tells him that."
       }
     ]
   },
@@ -47,7 +47,7 @@
   {
     "id": "holdem_all_in_stranger",
     "title": "A Stranger's All-In",
-    "description": "A noise came from the next table.\n\nA man in his late thirties pushed all his chips in. All-in.\nHis hands were shaking. He'd been losing for a while.\n\nThe opponent called. The cards turned over.\n\nThe man lost. He stared at the cards a long time, then slowly stood.\nSaid nothing. Just grabbed his jacket and climbed the stairs.\n\n{name} watched him go. It was a familiar back.",
+    "description": "A noise came from the next table.\n\nA man in his late thirties pushed all his chips in. All-in.\nHis hands were shaking. He'd been losing for a while.\n\nThe opponent called. The cards turned over.\n\nThe man lost. He stared at the cards a long time, then slowly stood.\nHe said nothing. Just grabbed his jacket and climbed the stairs.\n\n{name} watched him go. It was a familiar back.",
     "choices": [
       {
         "text": "Call it a night — that could be my future",

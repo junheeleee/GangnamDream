@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Sleep on the floor of the rest hall — cheaper than a motel",
-        "result_text": "Slept curled up on the heated floor. The snoring uncle next to him was the BGM.\n\nA foreign friend would gasp, 'You sleep HERE?' —\nBut to a Korean this is just good value. Cheaper than a motel, warmer than a spa."
+        "result_text": "{name} slept curled up on the heated floor. The snoring uncle next to him was the BGM.\n\nA foreign friend would gasp, 'You sleep HERE?' —\nBut to a Korean this is just good value. Cheaper than a motel, warmer than a spa."
       },
       {
         "text": "Just enjoy the eggs and sikhye and thaw out",
@@ -21,11 +21,11 @@
     "choices": [
       {
         "text": "Camp out all day and binge the whole series",
-        "result_text": "Cooked a bowl of ramyeon and read all twenty volumes.\n\nDidn't even notice the sun set. His neck was stiff but his heart was light.\nFor a two-thousand-won-an-hour hideout, it was perfect."
+        "result_text": "{name} cooked a bowl of ramyeon and read all twenty volumes.\n\nDidn't even notice the sun set. His neck was stiff but his heart was light.\nFor a two-thousand-won-an-hour hideout, it was perfect."
       },
       {
         "text": "Read a couple, eat ramyeon, head out",
-        "result_text": "Read two volumes, then made ramyeon.\nWhy does manhwa-cafe ramyeon taste better?\nGot up around when the rain let up."
+        "result_text": "{name} read two volumes, then made ramyeon.\nWhy does manhwa-cafe ramyeon taste better?\nGot up around when the rain let up."
       }
     ]
   },
@@ -59,7 +59,7 @@
       },
       {
         "text": "Burn all the hints and barely make it out",
-        "result_text": "Got five hints before escaping. The staffer smiled, 'So close.'\n\nA success that felt like a failure — but the hour of heads-together was a blast.\nNever could have done it alone."
+        "result_text": "{name} got five hints before escaping. The staffer smiled, 'So close.'\n\nA success that felt like a failure — but the hour of heads-together was a blast.\nNever could have done it alone."
       }
     ]
   }

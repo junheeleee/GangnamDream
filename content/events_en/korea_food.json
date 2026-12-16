@@ -10,7 +10,7 @@
       },
       {
         "text": "Buy a bag and eat alone in my room",
-        "result_text": "Ate the cooled bungeoppang in his goshiwon room.\nSoggy, but the sweetness held.\n\nThat there's comfort even in bungeoppang eaten alone — that's something he learned in Seoul."
+        "result_text": "{name} ate the cooled bungeoppang in his goshiwon room.\nSoggy, but the sweetness held.\n\nThat there's comfort even in bungeoppang eaten alone — that's something he learned in Seoul."
       }
     ]
   },
@@ -36,11 +36,11 @@
     "choices": [
       {
         "text": "Malatang spicy, tanghulu for dessert",
-        "result_text": "Tried spice level 2 and set my mouth on fire.\nThe candied tanghulu barely put it out. Spicy then sweet, a chaotic combo.\n\nFollowed the trend once. Next month it'll be something else, sure."
+        "result_text": "{name} tried spice level 2 and set my mouth on fire.\nThe candied tanghulu barely put it out. Spicy then sweet, a chaotic combo.\n\nFollowed the trend once. Next month it'll be something else, sure."
       },
       {
         "text": "Skip the trend, just hit Kimbap Heaven",
-        "result_text": "Ended up at the familiar Kimbap Heaven. Ramyeon and a roll of kimbap.\n\nTrends pass fast, but the bunsik-shop ramyeon has been in the same spot for ten years.\nThere's a steadiness in things that don't change."
+        "result_text": "{name} ended up at the familiar Kimbap Heaven. Ramyeon and a roll of kimbap.\n\nTrends pass fast, but the bunsik-shop ramyeon has been in the same spot for ten years.\nThere's a steadiness in things that don't change."
       }
     ]
   },
@@ -55,7 +55,7 @@
       },
       {
         "text": "The fee feels wasteful — head to the convenience store",
-        "result_text": "Closed the app in the end. A convenience-store lunchbox and cup ramyeon.\n\nSaving the 3,500-won fee felt satisfying and a little sad at once.\nThese small calculations add up to Gangnam, he told himself."
+        "result_text": "{name} closed the app in the end. A convenience-store lunchbox and cup ramyeon.\n\nSaving the 3,500-won fee felt satisfying and a little sad at once.\nThese small calculations add up to Gangnam, he told himself."
       }
     ]
   },
@@ -70,7 +70,7 @@
       },
       {
         "text": "Eat a reasonable amount and leave early",
-        "result_text": "Stopped at two plates. A little wistful about the 'value,' but his stomach was at ease.\n\nRestraint in front of a buffet is a skill too.\nOvereating and overreaching — he's the one who pays for both the next day."
+        "result_text": "{name} stopped at two plates. A little wistful about the 'value,' but his stomach was at ease.\n\nRestraint in front of a buffet is a skill too.\nOvereating and overreaching — he's the one who pays for both the next day."
       }
     ]
   }

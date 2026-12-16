@@ -53,7 +53,7 @@
       },
       {
         "text": "\"Understood. I trust you.\" Step back.",
-        "result_text": "{name} chose to believe the manager. Kept things smooth.\nRelationship intact — but {name} knows the expiration date on 'I'll take care of you next time.'\nUsually, that next time never comes."
+        "result_text": "{name} chose to believe the manager. He kept things smooth.\nRelationship intact — but {name} knows the expiration date on 'I'll take care of you next time.'\nUsually, that next time never comes."
       }
     ]
   }

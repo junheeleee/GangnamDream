@@ -182,7 +182,7 @@
   {
     "id": "callback_frugal_pride_echo",
     "title": "Saying Proudly: I Have a Goal",
-    "description": "Asked why they were frugal, {name} once answered proudly, 'because I have a goal.'\n\nThat pride comes back sometimes.\n\nToday someone again puzzles over {name}'s thriftiness.",
+    "description": "{name} asked why they were frugal, {name} once answered proudly, 'because I have a goal.'\n\nThat pride comes back sometimes.\n\nToday someone again puzzles over {name}'s thriftiness.",
     "choices": [
       {
         "text": "Still proud — it's strategy, not penny-pinching",

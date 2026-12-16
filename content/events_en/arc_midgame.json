@@ -462,7 +462,7 @@
       },
       {
         "text": "Taking today off.",
-        "result_text": "Closed the laptop. Today, just live as someone with a billion. Start chasing 3 billion again tomorrow."
+        "result_text": "{name} closed the laptop. Today, just live as someone with a billion. Start chasing 3 billion again tomorrow."
       },
       {
         "text": "3 billion looked even further away.",
@@ -593,7 +593,7 @@
     "choices": [
       {
         "text": "Pushed the thought away",
-        "result_text": "He pushed the thought away.\nTold Hyunsu, \"Sure, let's meet him.\" Meaning to genuinely help.\n\nBut walking out of the café, the calculation was already done.\n"
+        "result_text": "He pushed the thought away.\nHe told Hyunsu, \"Sure, let's meet him.\" Meaning to genuinely help.\n\nBut walking out of the café, the calculation was already done.\n"
       },
       {
         "text": "(Is this so wrong? Everyone lives like this)",
@@ -673,7 +673,7 @@
       },
       {
         "text": "Learning the roads was satisfying.",
-        "result_text": "Blocked alleys, fast elevators, awnings that kept off the rain: they settled into a map in his head. For the first time, Seoul began to make sense beneath his feet."
+        "result_text": "{name} blocked alleys, fast elevators, awnings that kept off the rain: they settled into a map in his head. For the first time, Seoul began to make sense beneath his feet."
       },
       {
         "text": "Check the payout again",
@@ -773,17 +773,17 @@
     "choices": [
       {
       "text": "This routine is my reality right now. Something will change if I keep going.",
-      "result_text": "Finished the ramyeon and walked home. 20 minutes until the last subway. How many more years will I be walking this path?",
+      "result_text": "{name} finished the ramyeon and walked home. 20 minutes until the last subway. How many more years will I be walking this path?",
       "bridge_summary": "After overtime, he ate ramyeon and walked for the last train. For now, this routine was his reality."
       },
       {
       "text": "If overtime keeps up like this, this job isn't my answer. Find another direction.",
-      "result_text": "Took out the phone and searched job sites. Even if not changing right now, collecting options is different from not collecting them.",
+      "result_text": "{name} took out the phone and searched job sites. Even if not changing right now, collecting options is different from not collecting them.",
       "bridge_summary": "Waiting for the last train, he saved job listings and began collecting ways out of the same overtime."
       },
       {
       "text": "Overtime builds career. This time isn't wasted.",
-      "result_text": "Folded the ramyeon lid and organized what was learned today. Numbers usable in salary negotiations. Overtime is also strategy.",
+      "result_text": "{name} folded the ramyeon lid and organized what was learned today. Numbers usable in salary negotiations. Overtime is also strategy.",
       "bridge_summary": "He turned what he learned in overtime into career numbers, saving the hours for his next negotiation."
       }
     ]
@@ -842,7 +842,7 @@
       },
       {
         "text": "Closed the notification. Something complicated lingered.",
-        "result_text": "Closed the notification. Something complicated lingered. Knowing he's not wrong doesn't make the feeling easy."
+        "result_text": "{name} closed the notification. Something complicated lingered. Knowing he's not wrong doesn't make the feeling easy."
       },
       {
         "text": "Deleted the app",
@@ -1019,7 +1019,7 @@
       },
       {
         "text": "Take today off",
-        "result_text": "Closed the planner. That day he slept in without an alarm and had a birthday bowl of noodles at the neighborhood noodle shop."
+        "result_text": "{name} closed the planner. That day he slept in without an alarm and had a birthday bowl of noodles at the neighborhood noodle shop."
       },
       {
         "text": "Called dad",

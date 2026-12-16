@@ -29,7 +29,7 @@
       },
       {
         "text": "Congratulate but create some distance.",
-        "result_text": "Sent a \"Happy for you\" and kept away for the day.\nWaited for the feelings to settle before reconnecting."
+        "result_text": "{name} sent a \"Happy for you\" and kept away for the day.\nWaited for the feelings to settle before reconnecting."
       }
     ]
   },
@@ -67,7 +67,7 @@
       },
       {
         "text": "Write nothing. The goal lives in my head.",
-        "result_text": "Closed the notebook.\nWriting never helped anyway — decided to just move.\nThis year: only action."
+        "result_text": "{name} closed the notebook.\nWriting never helped anyway — decided to just move.\nThis year: only action."
       }
     ]
   },
@@ -112,11 +112,11 @@
     "choices": [
       {
         "text": "Move on. Separate lives now.",
-        "result_text": "Looked away.\nThe face stayed around for a while anyway."
+        "result_text": "{name} looked away.\nThe face stayed around for a while anyway."
       },
       {
         "text": "Send a quick 'how are you.'",
-        "result_text": "Sent it.\nResponse came after a while: \"Doing well. You?\"\nNot a long exchange. Fine though."
+        "result_text": "{name} sent it.\nResponse came after a while: \"Doing well. You?\"\nNot a long exchange. Fine though."
       },
       {
         "text": "Block. Clean break.",
@@ -154,7 +154,7 @@
       },
       {
         "text": "Just endure it. Conflict isn't worth it.",
-        "result_text": "Put in earphones and forced sleep.\nWoke up heavy.\nNoise is a constant in Korean apartment living — learning to tune it out or not."
+        "result_text": "{name} put in earphones and forced sleep.\nHe woke up heavy.\nNoise is a constant in Korean apartment living — learning to tune it out or not."
       }
     ]
   },
@@ -165,7 +165,7 @@
     "choices": [
       {
         "text": "Eat and leave. Comfortable silence.",
-        "result_text": "Finished and walked out.\nThe rain had stopped."
+        "result_text": "{name} finished and walked out.\nThe rain had stopped."
       },
       {
         "text": "Say something. Felt like talking tonight.",
@@ -184,7 +184,7 @@
       },
       {
         "text": "Toss it. The past is past.",
-        "result_text": "Put it in the recycling bag.\nLighter. Forward only."
+        "result_text": "{name} put it in the recycling bag.\nLighter. Forward only."
       }
     ]
   },
@@ -210,11 +210,11 @@
     "choices": [
       {
         "text": "Head to a café. Finish it there.",
-        "result_text": "Grabbed the laptop and went.\nSame café as others in the same situation.\nOne Americano, two hours — deadline met."
+        "result_text": "{name} grabbed the laptop and went.\nSame café as others in the same situation.\nOne Americano, two hours — deadline met."
       },
       {
         "text": "Call it a forced rest day.",
-        "result_text": "Lay in the dark and looked at the phone.\nPower came back an hour later.\nActually — needed the pause."
+        "result_text": "{name} lay in the dark and looked at the phone.\nPower came back an hour later.\nActually — needed the pause."
       }
     ]
   },
@@ -225,7 +225,7 @@
     "choices": [
       {
         "text": "Buy an AC unit. Health first.",
-        "result_text": "Got a secondhand unit installed.\nSlept properly that night for the first time in weeks.\nElectricity bill will go up. Worth it."
+        "result_text": "{name} got a secondhand unit installed.\nHe slept properly that night for the first time in weeks.\nElectricity bill will go up. Worth it."
       },
       {
         "text": "Use public cooling centers.",
@@ -233,7 +233,7 @@
       },
       {
         "text": "Endure it. Autumn comes.",
-        "result_text": "Made it through somehow.\nBody felt worn out by the time autumn arrived."
+        "result_text": "{name} made it through somehow.\nBody felt worn out by the time autumn arrived."
       }
     ]
   },
@@ -248,7 +248,7 @@
       },
       {
         "text": "Get home early.",
-        "result_text": "Went straight under the blanket.\nWarm. That was enough."
+        "result_text": "{name} went straight under the blanket.\nWarm. That was enough."
       }
     ]
   }

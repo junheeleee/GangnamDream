@@ -17,7 +17,7 @@
     "choices": [
       {
         "text": "Contact the Legal Aid Corporation and fight for what you can recover",
-        "result_text": "Went to the Legal Aid Corporation. No fixed-date stamp means he's a junior creditor.\n\nOnly part of the deposit came back. The loss was 5 million won.\nNow he knows in his bones what that one document was worth."
+        "result_text": "{name} went to the Legal Aid Corporation. No fixed-date stamp means he's a junior creditor.\n\nOnly part of the deposit came back. The loss was 5 million won.\nNow he knows in his bones what that one document was worth."
       }
     ]
   },

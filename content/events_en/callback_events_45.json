@@ -55,7 +55,7 @@
     "choices": [
       {
         "text": "That same mindset: make money work",
-        "result_text": "Knew from the first payday that salary alone can't reach Gangnam.\n\nMoney making money. {name} grasped it early, started early.\nThat one month's head start becomes a large gap five years out."
+        "result_text": "{name} knew from the first payday that salary alone can't reach Gangnam.\n\nMoney making money. {name} grasped it early, started early.\nThat one month's head start becomes a large gap five years out."
       },
       {
         "text": "Now I watch risk over speed",
@@ -89,7 +89,7 @@
       },
       {
         "text": "This time, set the stop-loss line in advance",
-        "result_text": "Cut by emotion and he's always late.\n\n{name} drew the exit line before entering."
+        "result_text": "{name} cut by emotion and he's always late.\n\n{name} drew the exit line before entering."
       }
     ]
   },

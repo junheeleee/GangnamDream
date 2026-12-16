@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "Accept it as time to yourself",
-        "result_text": "Walked through a Seoul with no one in it.\n\nThe riverside was empty. Han River bridges in the distance.\nOnce a year, this city breathes."
+        "result_text": "{name} walked through a Seoul with no one in it.\n\nThe riverside was empty. Han River bridges in the distance.\nOnce a year, this city breathes."
       },
       {
         "text": "Reach out to a friend who also stayed — grab a meal",

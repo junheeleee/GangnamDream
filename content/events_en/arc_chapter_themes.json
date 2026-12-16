@@ -48,7 +48,7 @@
     "choices": [
       {
         "text": "Knew the cost going in. See it through.",
-        "result_text": "Nothing's free. {name} knew that starting out. Folded the bill. Stop here and everything paid so far becomes sunk cost."
+        "result_text": "Nothing's free. {name} knew that starting out. He folded the bill. Stop here and everything paid so far becomes sunk cost."
       },
       {
         "text": "Decided to reclaim one of the things lost",

@@ -10,7 +10,7 @@
       },
       {
         "text": "Let one train go and take the next",
-        "result_text": "Let one train pass. The next was packed too, but a little better.\n\nDecided to be two minutes late rather than be crushed.\nSometimes those two minutes save the whole day's sanity."
+        "result_text": "{name} let one train pass. The next was packed too, but a little better.\n\nDecided to be two minutes late rather than be crushed.\nSometimes those two minutes save the whole day's sanity."
       }
     ]
   },
@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "Handle it all properly — including the fixed-date stamp",
-        "result_text": "Filed the move-in report and got the fixed-date stamp.\nIt's the first step to protecting a jeonse deposit — skip it, and it can burn you later.\n\nLearned one more grown-up task. Surviving in Seoul is the sum of paperwork like this."
+        "result_text": "{name} filed the move-in report and got the fixed-date stamp.\nIt's the first step to protecting a jeonse deposit — skip it, and it can burn you later.\n\nLearned one more grown-up task. Surviving in Seoul is the sum of paperwork like this."
       },
       {
         "text": "Do the essentials quickly and leave",

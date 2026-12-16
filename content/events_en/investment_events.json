@@ -14,7 +14,7 @@
       },
       {
         "text": "Move to a cheaper place. Lower fixed costs.",
-        "result_text": "Found a cheaper room and moved.\nMoving costs: 350,000 won.\nBreak-even in seven months."
+        "result_text": "{name} found a cheaper room and moved.\nMoving costs: 350,000 won.\nBreak-even in seven months."
       }
     ]
   },
@@ -48,11 +48,11 @@
       },
       {
         "text": "Watch and wait for now.",
-        "result_text": "Closed the screen.\nReopened it two hours later.\nMarket whipped around and ended up back where it started."
+        "result_text": "{name} closed the screen.\nReopened it two hours later.\nMarket whipped around and ended up back where it started."
       },
       {
         "text": "Move fast into policy-benefit sectors.",
-        "result_text": "Bought a real estate ETF.\nUp 3.2% on the day.\nDown 1.8% the next. Still in the green."
+        "result_text": "{name} bought a real estate ETF.\nUp 3.2% on the day.\nDown 1.8% the next. Still in the green."
       }
     ]
   },
@@ -63,7 +63,7 @@
     "choices": [
       {
         "text": "Buy early, before the rumor spreads.",
-        "result_text": "Got in ahead of the noise. Being quick to read the room beats having the information."
+        "result_text": "{name} got in ahead of the noise. Being quick to read the room beats having the information."
       },
       {
         "text": "Ignore the election plays.",
@@ -86,7 +86,7 @@
     "choices": [
       {
         "text": "Coolheadedly assess the situation first.",
-        "result_text": "Checked whether it's rumor or fact before anything else. Getting the facts before the feelings matters."
+        "result_text": "{name} checked whether it's rumor or fact before anything else. Getting the facts before the feelings matters."
       },
       {
         "text": "Too anxious to do anything.",
@@ -94,7 +94,7 @@
       },
       {
         "text": "Reverse the rumor — take a position.",
-        "result_text": "Went in bold while others panic-sold. The moment fear became opportunity."
+        "result_text": "{name} went in bold while others panic-sold. The moment fear became opportunity."
       }
     ]
   },
@@ -120,15 +120,15 @@
     "choices": [
       {
         "text": "Ignore the link. Leave the group chat.",
-        "result_text": "Left the chat.\nNever found out how the week turned out.\nSometimes not knowing is the better deal."
+        "result_text": "{name} left the chat.\nNever found out how the week turned out.\nSometimes not knowing is the better deal."
       },
       {
         "text": "Peek at it for a second.",
-        "result_text": "Clicked the link.\nA sign-up form appeared.\nHit back. Just looked this time."
+        "result_text": "{name} clicked the link.\nA sign-up form appeared.\nHit back. Just looked this time."
       },
       {
         "text": "Try it once. Tiny amount.",
-        "result_text": "Put in 10,000 won.\nGot it wrong."
+        "result_text": "Put in 10,000 won.\nHe got it wrong."
       }
     ]
   },
@@ -139,15 +139,15 @@
     "choices": [
       {
         "text": "Pay off the card in full. Invest what's left.",
-        "result_text": "Got to the investable amount.\nSmaller than expected.\nStill bigger than zero. Decided to cut more next month."
+        "result_text": "{name} got to the investable amount.\nSmaller than expected.\nStill bigger than zero. Decided to cut more next month."
       },
       {
         "text": "Minimum payment only. Put the rest into the market.",
-        "result_text": "Transferred the minimum.\nMoved the rest to the investment account.\nInterest started accumulating. Card interest."
+        "result_text": "{name} transferred the minimum.\nHe moved the rest to the investment account.\nInterest started accumulating. Card interest."
       },
       {
         "text": "Skip investing this month.",
-        "result_text": "Took a break this month.\nPaid off the card completely.\nBalance was higher than usual. Didn't feel good."
+        "result_text": "{name} took a break this month.\nHe paid off the card completely.\nBalance was higher than usual. Didn't feel good."
       }
     ]
   },
@@ -158,19 +158,19 @@
     "choices": [
       {
         "text": "Deposit and cover it today.",
-        "result_text": "Reached out to someone.\nBorrowed the money.\nDeposited it that evening. The negative disappeared."
+        "result_text": "{name} reached out to someone.\nHe borrowed the money.\nHe deposited it that evening. The negative disappeared."
       },
       {
         "text": "Turn off the notifications. Let it sit.",
-        "result_text": "Went into notification settings.\nTurned them off.\nDecided not to calculate how much the daily interest was."
+        "result_text": "{name} went into notification settings.\nHe turned them off.\nHe decided not to calculate how much the daily interest was."
       },
       {
         "text": "Liquidate part of the portfolio to cover it.",
-        "result_text": "Sold part of a profitable position.\nAfter tax it was just enough.\nAccount went to zero. Felt like starting over."
+        "result_text": "{name} sold part of a profitable position.\nAfter tax it was just enough.\nAccount went to zero. Felt like starting over."
       },
       {
         "text": "Deepen the overdraft. Use it for investing.",
-        "result_text": "Pulled to the limit.\nTransferred to the investment account.\nRecalculated interest rate vs. expected return. Razor thin."
+        "result_text": "{name} pulled to the limit.\nHe transferred to the investment account.\nRecalculated interest rate vs. expected return. Razor thin."
       }
     ]
   },
@@ -181,15 +181,15 @@
     "choices": [
       {
         "text": "More downside likely — wait and watch.",
-        "result_text": "Kept hands off.\nNext day brought more selling.\nRebound started on day three. The wait was right."
+        "result_text": "{name} kept hands off.\nNext day brought more selling.\nRebound started on day three. The wait was right."
       },
       {
         "text": "Start staged buying into the panic sell zone.",
-        "result_text": "Bought a third.\nDown another 2% the next day.\nBought another third. That's why you stage it."
+        "result_text": "{name} bought a third.\nDown another 2% the next day.\nBought another third. That's why you stage it."
       },
       {
         "text": "Sell the existing position. Cut losses.",
-        "result_text": "Stopped out.\n-6.3%.\nPainful number — but it fell further. Called this one right."
+        "result_text": "{name} stopped out.\n-6.3%.\nPainful number — but it fell further. Called this one right."
       }
     ]
   },
@@ -204,11 +204,11 @@
       },
       {
         "text": "Get sucked into the online debate.",
-        "result_text": "Started an argument online. Burned all the energy. Got nothing in return."
+        "result_text": "{name} started an argument online. Burned all the energy. Got nothing in return."
       },
       {
         "text": "Put the subsidy to work as seed money.",
-        "result_text": "Deposited the cash straight into the investment account. Even handouts compound when you invest them."
+        "result_text": "{name} deposited the cash straight into the investment account. Even handouts compound when you invest them."
       },
       {
         "text": "Ignore the whole thing.",
@@ -254,7 +254,7 @@
       },
       {
         "text": "Turn the screenshot trend into content for the channel.",
-        "result_text": "Made the flow itself into content rather than riding it. Reading the times opened a different door."
+        "result_text": "{name} made the flow itself into content rather than riding it. Reading the times opened a different door."
       }
     ]
   },
@@ -273,14 +273,14 @@
       },
       {
         "text": "Reverse the rumor — wait for the dip and buy.",
-        "result_text": "Bought when everyone was selling. Fear is often just another name for opportunity."
+        "result_text": "{name} bought when everyone was selling. Fear is often just another name for opportunity."
       }
     ]
   },
   {
     "id": "inv_rebalancing_dilemma",
     "title": "Portfolio Rebalancing Dilemma",
-    "description": "Opened the investment app and stopped. One position is glowing blue alone, now over 60% of the whole portfolio. The gains are sweet — but leaving it there means one swing could take everything down. {name} stared at the screen, finger frozen in the air.",
+    "description": "{name} opened the investment app and stopped. One position is glowing blue alone, now over 60% of the whole portfolio. The gains are sweet — but leaving it there means one swing could take everything down. {name} stared at the screen, finger frozen in the air.",
     "choices": [
       {
         "text": "Rebalance now",
@@ -292,7 +292,7 @@
       },
       {
         "text": "Watch a few expert YouTube videos first.",
-        "result_text": "Closed three hours of videos with no conclusion — but at least understood the principles of rebalancing. Knowledge speeds up future decisions."
+        "result_text": "{name} closed three hours of videos with no conclusion — but at least understood the principles of rebalancing. Knowledge speeds up future decisions."
       }
     ]
   },
@@ -307,11 +307,11 @@
       },
       {
         "text": "Ignore it. Close the app.",
-        "result_text": "Muted the group chat. Confirmed once again: good information doesn't come to group chats first."
+        "result_text": "{name} muted the group chat. Confirmed once again: good information doesn't come to group chats first."
       },
       {
         "text": "Verify the source directly.",
-        "result_text": "Searched the disclosures. No basis whatsoever. The fact-checking habit protected the wallet again."
+        "result_text": "{name} searched the disclosures. No basis whatsoever. The fact-checking habit protected the wallet again."
       }
     ]
   },
@@ -341,7 +341,7 @@
     "choices": [
       {
         "text": "Reinvest the dividend immediately.",
-        "result_text": "Put the money right back into the same stock. The magic of compounding starts with exactly this small action."
+        "result_text": "{name} put the money right back into the same stock. The magic of compounding starts with exactly this small action."
       },
       {
         "text": "Set it aside for dinner",
@@ -390,11 +390,11 @@
     "choices": [
       {
         "text": "Start studying ETFs seriously right now.",
-        "result_text": "Spent a week digging into ETF structure, expense ratios, and currency exposure. The more it made sense, the less the fear."
+        "result_text": "{name} spent a week digging into ETF structure, expense ratios, and currency exposure. The more it made sense, the less the fear."
       },
       {
         "text": "Stick to what's already known",
-        "result_text": "Closed the video and opened the usual watchlist. Familiar comfort felt better tonight."
+        "result_text": "{name} closed the video and opened the usual watchlist. Familiar comfort felt better tonight."
       }
     ]
   },
@@ -405,7 +405,7 @@
     "choices": [
       {
         "text": "Reduce real estate exposure",
-        "result_text": "Sold some REITs and raised cash. Whether the bubble bursts or not — the peace of mind came first."
+        "result_text": "{name} sold some REITs and raised cash. Whether the bubble bursts or not — the peace of mind came first."
       },
       {
         "text": "Buy more",
@@ -439,7 +439,7 @@
     "choices": [
       {
         "text": "Commit to becoming a principles-based investor.",
-        "result_text": "Turned off about half the app notifications. Started opening annual reports instead of the daily chart. For the first time, investing felt enjoyable."
+        "result_text": "{name} turned off about half the app notifications. He started opening annual reports instead of the daily chart. For the first time, investing felt enjoyable."
       },
       {
         "text": "Close the book",
@@ -462,7 +462,7 @@
       },
       {
         "text": "Research it independently. Do it legally.",
-        "result_text": "Took only the hint and dug into the disclosures and news independently. Found sufficient grounds from public information alone. Made the call the clean way."
+        "result_text": "{name} took only the hint and dug into the disclosures and news independently. He found sufficient grounds from public information alone. He made the call the clean way."
       }
     ]
   },
@@ -488,7 +488,7 @@
     "choices": [
       {
         "text": "Set the auto-transfer and forget about it.",
-        "result_text": "Checked it six months later — returns were ordinary, but the balance had been building steadily. Consistency never betrays."
+        "result_text": "{name} checked it six months later — returns were ordinary, but the balance had been building steadily. Consistency never betrays."
       },
       {
         "text": "Wait for the right moment",
@@ -518,11 +518,11 @@
   {
     "id": "inv_overseas_stock",
     "title": "First Overseas Stock",
-    "description": "Bought Orca stock for the first time. Paying in dollars, waking up at 3 AM for US market close, and having to self-report capital gains tax above 2.5 million won — {name} found all of this out today. More complex than expected. {name} sat with the currency converter open, staring blankly.",
+    "description": "{name} bought Orca stock for the first time. Paying in dollars, waking up at 3 AM for US market close, and having to self-report capital gains tax above 2.5 million won — {name} found all of this out today. More complex than expected. {name} sat with the currency converter open, staring blankly.",
     "choices": [
       {
         "text": "Study all of it — exchange rate, taxes, time zones.",
-        "result_text": "Spent a month digging into everything about overseas investing. Complex — but now the global market feels like home turf."
+        "result_text": "{name} spent a month digging into everything about overseas investing. Complex — but now the global market feels like home turf."
       },
       {
         "text": "Small amount first. Learn by doing.",
@@ -541,7 +541,7 @@
     "choices": [
       {
         "text": "Analyze the data and revise the strategy.",
-        "result_text": "Went through what dragged the numbers down and what calls were right."
+        "result_text": "{name} went through what dragged the numbers down and what calls were right."
       },
       {
         "text": "Celebrate surviving without losing",
@@ -556,11 +556,11 @@
   {
     "id": "etf_drip_discovery",
     "title": "Discovering DCA Investing",
-    "description": "Learned something watching YouTube.\n'Just putting a fixed amount into an ETF every month generates long-term gains.'\n\nNo complex stock analysis needed. No timing required.\nJust set up an auto-transfer and put money in every month.\n\nSimple. Which somehow made it harder to believe.",
+    "description": "{name} learned something watching YouTube.\n'Just putting a fixed amount into an ETF every month generates long-term gains.'\n\nNo complex stock analysis needed. No timing required.\nJust set up an auto-transfer and put money in every month.\n\nSimple. Which somehow made it harder to believe.",
     "choices": [
       {
         "text": "Start DCA investing in ETFs right away.",
-        "result_text": "Set the auto-transfer. The same amount flows into the market every month.\nBoring. That's the strategy.\nGiven enough time, the market does the work."
+        "result_text": "{name} set the auto-transfer. The same amount flows into the market every month.\nBoring. That's the strategy.\nGiven enough time, the market does the work."
       },
       {
         "text": "Study more before deciding.",
@@ -568,7 +568,7 @@
       },
       {
         "text": "Individual stocks are more interesting than ETFs.",
-        "result_text": "Picked a stock. If it goes up, credit the insight. If it falls, blame the market.\nFun. And risky.\nBoth statements were true."
+        "result_text": "{name} picked a stock. If it goes up, credit the insight. If it falls, blame the market.\nFun. And risky.\nBoth statements were true."
       }
     ]
   },
@@ -621,7 +621,7 @@
       },
       {
         "text": "Do nothing. Stick to the plan.",
-        "result_text": "Kept to the principle. Patience is the long-term investor's sharpest weapon."
+        "result_text": "{name} kept to the principle. Patience is the long-term investor's sharpest weapon."
       }
     ]
   },
@@ -632,11 +632,11 @@
     "choices": [
       {
         "text": "Rebalance back to the original allocation.",
-        "result_text": "Realized some gains and filled out the other assets. Principles bring comfort."
+        "result_text": "{name} realized some gains and filled out the other assets. Principles bring comfort."
       },
       {
         "text": "Keep holding the winner.",
-        "result_text": "Went higher. Of course — it would also fall harder when it falls. Already knew that."
+        "result_text": "{name} went higher. Of course — it would also fall harder when it falls. Already knew that."
       }
     ]
   },
@@ -651,7 +651,7 @@
       },
       {
         "text": "Too busy right now. Decline.",
-        "result_text": "Turned it down. They weren't offended.\nSomeone who's walked the straight road earns that kind of latitude.\nOpportunity comes again. For people with principles it does."
+        "result_text": "{name} turned it down. They weren't offended.\nSomeone who's walked the straight road earns that kind of latitude.\nOpportunity comes again. For people with principles it does."
       }
     ]
   },
@@ -666,7 +666,7 @@
       },
       {
         "text": "Thank you, but I want to decide on my own.",
-        "result_text": "Chose to trust {name}'s own judgment.\nThe contact was disappointed but understanding.\n\"Call if you change your mind.\"\nThat card stayed in the wallet."
+        "result_text": "{name} chose to trust {name}'s own judgment.\nThe contact was disappointed but understanding.\n\"Call if you change your mind.\"\nThat card stayed in the wallet."
       }
     ]
   },
@@ -677,7 +677,7 @@
     "choices": [
       {
         "text": "Act on the information. Take a position.",
-        "result_text": "Got into position. Right or wrong, he couldn't tell.\nIf the man is right: profit. If not: loss.\nThe order history now read 'AI chip theme.'"
+        "result_text": "{name} got into position. Right or wrong, he couldn't tell.\nIf the man is right: profit. If not: loss.\nThe order history now read 'AI chip theme.'"
       },
       {
         "text": "Ignore it. Rumors are rumors.",
@@ -700,7 +700,7 @@
       },
       {
         "text": "Won't go any deeper than this.",
-        "result_text": "Closed the link. This far and no further.\nAlready crossed several lines — but not this one.\n{name} still had one last line left."
+        "result_text": "{name} closed the link. This far and no further.\nAlready crossed several lines — but not this one.\n{name} still had one last line left."
       }
     ]
   },
@@ -711,7 +711,7 @@
     "choices": [
       {
         "text": "Go big",
-        "result_text": "Applied for the subscription. The days with capital frozen feel long.\nFind out on listing day.\n{name} waited, watching numbers dance on the screen."
+        "result_text": "{name} applied for the subscription. The days with capital frozen feel long.\nFind out on listing day.\n{name} waited, watching numbers dance on the screen."
       },
       {
         "text": "Small amount only",
@@ -760,11 +760,11 @@
   {
     "id": "sangchul_tip_redev",
     "title": "Sangchul's Tip — A Distress Sale",
-    "description": "Pushed open the real estate office door. Sangchul waved {name} over.\n\n\"This isn't something I tell just anyone.\"\n\nStation-adjacent commercial building share, distress sale. Owner needs cash fast — listed way below market.\n\n\"In 30 years of looking, this is one I can count on my fingers. But money — nothing's certain. Know that before you go in.\"\n\nSangchul said only that much and drank his coffee. He didn't say buy, and he didn't say don't.",
+    "description": "{name} pushed open the real estate office door. Sangchul waved {name} over.\n\n\"This isn't something I tell just anyone.\"\n\nStation-adjacent commercial building share, distress sale. Owner needs cash fast — listed way below market.\n\n\"In 30 years of looking, this is one I can count on my fingers. But money — nothing's certain. Know that before you go in.\"\n\nSangchul said only that much and drank his coffee. He didn't say buy, and he didn't say don't.",
     "choices": [
       {
         "text": "Trust Sangchul's eye. Go in big.",
-        "result_text": "Signed the contract.\nSangchul clapped a shoulder. \"Now the job is waiting.\""
+        "result_text": "{name} signed the contract.\nSangchul clapped a shoulder. \"Now the job is waiting.\""
       },
       {
         "text": "Try a small amount.",
@@ -783,7 +783,7 @@
     "choices": [
       {
         "text": "Take the advice. Review the risk exposure.",
-        "result_text": "Went back through the portfolio that night.\nSaw the places too heavily loaded.\nNext to that position, {name} penciled a small note: 'Sangchul.'"
+        "result_text": "{name} went back through the portfolio that night.\nHe saw the places too heavily loaded.\nNext to that position, {name} penciled a small note: 'Sangchul.'"
       },
       {
         "text": "\"This time is different.\" Go with my own judgment.",

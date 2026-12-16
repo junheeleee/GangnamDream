@@ -32,7 +32,7 @@
   {
     "id": "callback_job_change_outcome",
     "title": "Did He Switch?",
-    "description": "There was a moment he decided to leave.\n\nHe's not sure how long ago that was now. He updated his resume. Applied places. Did interviews.\n\nIs he sitting somewhere new, or still in the same chair?",
+    "description": "There was a moment he decided to leave.\n\nHe's not sure how long ago that was now. He updated his resume. He applied places. Did interviews.\n\nIs he sitting somewhere new, or still in the same chair?",
     "choices": [
       {
         "text": "He switched. First month at the new place.",

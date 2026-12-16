@@ -47,7 +47,7 @@
   {
     "id": "father_old_photo",
     "title": "One Photo",
-    "description": "Helping Dad tidy up — an old album surfaced.\n\nFlipping through it, {name} stopped at one photo.\n\nDad in his twenties.\nStanding somewhere.\nIn front of a building. Somewhere in Seoul.\n\nHe was smiling.\nA different expression from the one he has now.\n\n{name} had never asked where this was, or why it was taken.\nPicked up the album and went to find Dad.",
+    "description": "Helping Dad tidy up — an old album surfaced.\n\nFlipping through it, {name} stopped at one photo.\n\nDad in his twenties.\nStanding somewhere.\nIn front of a building. Somewhere in Seoul.\n\nHe was smiling.\nA different expression from the one he has now.\n\n{name} had never asked where this was, or why it was taken.\nHe picked up the album and went to find Dad.",
     "choices": [
       {
         "text": "Ask where this was.",
@@ -55,7 +55,7 @@
       },
       {
         "text": "Close the album. Too hard to bring it up.",
-        "result_text": "Closed the album.\n\nDad may have noticed.\n\nThought: I'll ask someday.\nDidn't set a date for that someday.\n\nThe expression on that young Dad's face stayed\nall the way home."
+        "result_text": "{name} closed the album.\n\nDad may have noticed.\n\nThought: I'll ask someday.\nDidn't set a date for that someday.\n\nThe expression on that young Dad's face stayed\nall the way home."
       }
     ]
   },
@@ -165,7 +165,7 @@
     "choices": [
       {
         "text": "Send whatever you can right now",
-        "result_text": "Transferred 300,000 won. Taken from the investment savings. Mother said 'thank you.' Those two words stayed a long time."
+        "result_text": "{name} transferred 300,000 won. Taken from the investment savings. Mother said 'thank you.' Those two words stayed a long time."
       },
       {
         "text": "Be honest about your own financial situation",
@@ -173,7 +173,7 @@
       },
       {
         "text": "Take out a loan and send it anyway",
-        "result_text": "Sent 1 million won. Pulled from the overdraft account. Decided not to calculate the interest."
+        "result_text": "{name} sent 1 million won. He pulled from the overdraft account. He decided not to calculate the interest."
       }
     ]
   },
@@ -264,7 +264,7 @@
   {
     "id": "family_016",
     "title": "Sibling's Résumé",
-    "description": "A KakaoTalk notification.\n\nHis sibling sent a photo.\nA résumé.\n'Hey, can you look at this? I need to submit it tomorrow.'\n\n{name} hasn't fully found their footing either.\nOpened the photo.",
+    "description": "A KakaoTalk notification.\n\nHis sibling sent a photo.\nA résumé.\n'Hey, can you look at this? I need to submit it tomorrow.'\n\n{name} hasn't fully found their footing either.\nHe opened the photo.",
     "choices": [
       {
         "text": "Review it sincerely and thoroughly",
@@ -333,7 +333,7 @@
     "choices": [
       {
         "text": "Don't click",
-        "result_text": "He put his finger down. Scrolled to the next feed. That face stayed in his mind all afternoon."
+        "result_text": "He put his finger down. He scrolled to the next feed. That face stayed in his mind all afternoon."
       },
       {
         "text": "Click and watch to the end",

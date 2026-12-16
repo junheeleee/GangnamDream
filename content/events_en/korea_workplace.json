@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "'You're absolutely right' — let it wash over you",
-        "result_text": "Agreed along. The team leader looked satisfied.\n\nHe thought differently — but he held it back today.\nWhether this is pragmatism or surrender — he still doesn't know where the line is."
+        "result_text": "{name} agreed along. The team leader looked satisfied.\n\nHe thought differently — but he held it back today.\nWhether this is pragmatism or surrender — he still doesn't know where the line is."
       },
       {
         "text": "Politely say what you actually think",
@@ -55,7 +55,7 @@
       },
       {
         "text": "Decide to get out of this dynamic through performance",
-        "result_text": "Chose not to spend energy on the faction war.\n\nFocused on results instead. Strong work survives any faction.\nThat wasn't wrong — at least for now."
+        "result_text": "{name} chose not to spend energy on the faction war.\n\nFocused on results instead. Strong work survives any faction.\nThat wasn't wrong — at least for now."
       }
     ]
   },

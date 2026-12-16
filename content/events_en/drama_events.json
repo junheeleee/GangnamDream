@@ -10,11 +10,11 @@
       },
       {
         "text": "Just 500,000 won — test the waters",
-        "result_text": "Decided to try just a little.\n500,000 won. An amount that could be lost. How this moved, it seemed, could only be learned by putting money in."
+        "result_text": "{name} decided to try just a little.\n500,000 won. An amount that could be lost. How this moved, it seemed, could only be learned by putting money in."
       },
       {
         "text": "Stare at the chart. Close it.",
-        "result_text": "Closed the chat. Will find out the result in the morning. No idea if it was the right call."
+        "result_text": "{name} closed the chat. Will find out the result in the morning. No idea if it was the right call."
       }
     ]
   },
@@ -25,7 +25,7 @@
     "choices": [
       {
         "text": "Join them — quit the current job",
-        "result_text": "Put in the resignation. The account will drain fast. But if this works — everything changes."
+        "result_text": "{name} put in the resignation. The account will drain fast. But if this works — everything changes."
       },
       {
         "text": "Decline — stability first",
@@ -33,7 +33,7 @@
       },
       {
         "text": "Negotiate: part-time only",
-        "result_text": "Agreed to join on weekends. Keep the day job, keep the option open."
+        "result_text": "{name} agreed to join on weekends. Keep the day job, keep the option open."
       }
     ]
   },
@@ -63,7 +63,7 @@
       },
       {
         "text": "Can't cover the deposit right now. Pass.",
-        "result_text": "Sent the forfeit notice. Another chance will come someday. Someday."
+        "result_text": "{name} sent the forfeit notice. Another chance will come someday. Someday."
       }
     ]
   },
@@ -78,7 +78,7 @@
       },
       {
         "text": "Side with the GM. Play the politics.",
-        "result_text": "Got the team leader position. Salary went up. Assistant Manager Kim's eyes went cold. This industry — he takes what comes with it."
+        "result_text": "{name} got the team leader position. Salary went up. Assistant Manager Kim's eyes went cold. This industry — he takes what comes with it."
       },
       {
         "text": "Pretend not to care. Start looking for other jobs.",
@@ -97,11 +97,11 @@
       },
       {
         "text": "Try to recover — open another position",
-        "result_text": "Made a bigger bet with reason shut off. That got liquidated too. The account balance looked different from the last time it was checked."
+        "result_text": "{name} made a bigger bet with reason shut off. That got liquidated too. The account balance looked different from the last time it was checked."
       },
       {
         "text": "Close the chart and go to the convenience store",
-        "result_text": "Bought a triangle kimbap. Tasted like nothing. Felt keenly, at this hour, that there's no one to call."
+        "result_text": "{name} bought a triangle kimbap. Tasted like nothing. Felt keenly, at this hour, that there's no one to call."
       }
     ]
   },
@@ -112,7 +112,7 @@
     "choices": [
       {
         "text": "Cut losses and forget it",
-        "result_text": "Withdrew 250,000 won. Lost 250,000 won."
+        "result_text": "{name} withdrew 250,000 won. He lost 250,000 won."
       },
       {
         "text": "Buy more — average down the cost",
@@ -131,11 +131,11 @@
     "choices": [
       {
         "text": "Put in 1 million won",
-        "result_text": "Sent a message confirming the transfer, but no reply. Three days later the account was gone. A classic scam."
+        "result_text": "{name} sent a message confirming the transfer, but no reply. Three days later the account was gone. A classic scam."
       },
       {
         "text": "Suspicious — report and block",
-        "result_text": "Reported and blocked. A reminder to never fall for this kind of thing."
+        "result_text": "{name} reported and blocked. A reminder to never fall for this kind of thing."
       },
       {
         "text": "Alert others to prevent damage",
@@ -165,15 +165,15 @@
     "choices": [
       {
         "text": "Lend 5 million won",
-        "result_text": "Transferred the money. The friend was grateful. What happens in a year, nobody knows."
+        "result_text": "{name} transferred the money. The friend was grateful. What happens in a year, nobody knows."
       },
       {
         "text": "Help with 1 million won only",
-        "result_text": "Said could only help a little. The friend was disappointed but accepted."
+        "result_text": "{name} said could only help a little. The friend was disappointed but accepted."
       },
       {
         "text": "Decline — don't want money to mess up the friendship",
-        "result_text": "Declined. A brief silence. The friend said okay, but something shifted."
+        "result_text": "{name} declined. A brief silence. The friend said okay, but something shifted."
       }
     ]
   },
@@ -184,11 +184,11 @@
     "choices": [
       {
         "text": "Become his student",
-        "result_text": "Started meeting once a week. He spoke in the language of the wealthy. Slowly starting to understand it."
+        "result_text": "{name} started meeting once a week. He spoke in the language of the wealthy. Slowly starting to understand it."
       },
       {
         "text": "Just take his card and keep watching",
-        "result_text": "Took the card. Hard to fully trust what this person says yet. Decided to watch for a while."
+        "result_text": "{name} took the card. Hard to fully trust what this person says yet. Decided to watch for a while."
       }
     ]
   },
@@ -218,7 +218,7 @@
       },
       {
         "text": "Push through anyway",
-        "result_text": "Drank more coffee and held on. End-of-month numbers came through. On the subway stairs home, his knee buckled."
+        "result_text": "{name} drank more coffee and held on. End-of-month numbers came through. On the subway stairs home, his knee buckled."
       },
       {
         "text": "Take two days off and reset",
@@ -233,11 +233,11 @@
     "choices": [
       {
         "text": "Sign. Finally my own space.",
-        "result_text": "Got the key. Small, worn down, but it's mine. Unpacking the bags, eyes got wet for no reason."
+        "result_text": "{name} got the key. Small, worn down, but it's mine. Unpacking the bags, eyes got wet for no reason."
       },
       {
         "text": "Save a little more and aim for something better",
-        "result_text": "Decided to hold out. Not yet. Just hope the definition of 'enough' doesn't keep moving up."
+        "result_text": "{name} decided to hold out. Not yet. Just hope the definition of 'enough' doesn't keep moving up."
       },
       {
         "text": "Sign a shared house instead",
@@ -252,7 +252,7 @@
     "choices": [
       {
         "text": "Commit to growing the channel",
-        "result_text": "Posted consistently for three months. 10,000 subscribers. Side income started coming in."
+        "result_text": "{name} posted consistently for three months. 10,000 subscribers. Side income started coming in."
       },
       {
         "text": "Let it pass as a fluke",
@@ -275,7 +275,7 @@
       },
       {
         "text": "Find a new place fast",
-        "result_text": "Moved within two months. Rushed, so not ideal — but there's a place to live."
+        "result_text": "{name} moved within two months. Rushed, so not ideal — but there's a place to live."
       },
       {
         "text": "Negotiate for moving cost compensation",
@@ -298,7 +298,7 @@
       },
       {
         "text": "Negotiate the terms one more time",
-        "result_text": "Tried salary negotiation. The startup went up 500,000 won. Can't get it without asking."
+        "result_text": "{name} tried salary negotiation. The startup went up 500,000 won. Can't get it without asking."
       }
     ]
   },
@@ -309,11 +309,11 @@
     "choices": [
       {
         "text": "Realize the gains and diversify again",
-        "result_text": "Sold. Felt good. Then started studying again."
+        "result_text": "{name} sold. He felt good. Then started studying again."
       },
       {
         "text": "Hold — feels like it'll go higher",
-        "result_text": "Went up another 10%, then fell 15%. Learned where greed's ceiling should be."
+        "result_text": "It went up another 10%, then fell 15%. {name} learned where greed's ceiling should be."
       },
       {
         "text": "Cash out half, keep half",
@@ -332,11 +332,11 @@
       },
       {
         "text": "Look into legal options",
-        "result_text": "Found out an idea alone is hard to patent. Decided to document everything going forward."
+        "result_text": "{name} found out an idea alone is hard to patent. He decided to document everything going forward."
       },
       {
         "text": "Let it go and find a better idea",
-        "result_text": "Felt burned, but decided not to spend energy there. This experience became fuel instead."
+        "result_text": "{name} felt burned, but decided not to spend energy there. This experience became fuel instead."
       }
     ]
   },
@@ -351,11 +351,11 @@
       },
       {
         "text": "Reconsider career direction based on this",
-        "result_text": "Found out there's something to be good at. Started reconsidering the path."
+        "result_text": "{name} found out there's something to be good at. He started reconsidering the path."
       },
       {
         "text": "Take the prize and stay the course",
-        "result_text": "Got the money. A month of living expenses handled. That's valuable enough."
+        "result_text": "{name} got the money. A month of living expenses handled. That's valuable enough."
       }
     ]
   },
@@ -389,11 +389,11 @@
       },
       {
         "text": "Wait for resale eligibility and flip it",
-        "result_text": "Sold with a premium. Thirty million won profit. Investment sense sharpened."
+        "result_text": "{name} sold with a premium. Thirty million won profit. Investment sense sharpened."
       },
       {
         "text": "Pass on it — too much right now",
-        "result_text": "Made a cold, clear call. Not now. There's a pace to keep."
+        "result_text": "{name} made a cold, clear call. Not now. There's a pace to keep."
       }
     ]
   },
@@ -412,14 +412,14 @@
       },
       {
         "text": "Reach out to the colleagues who left",
-        "result_text": "Bought them a meal. Said 'you worked hard.' Tried not to forget that people come first."
+        "result_text": "{name} bought them a meal. He said 'you worked hard.' Tried not to forget that people come first."
       }
     ]
   },
   {
     "id": "drama_mentor_intro",
     "title": "Big Name in the Industry",
-    "description": "Posted something on LinkedIn. A well-known figure in the industry sent a DM. 'I'd like to meet.' Need to verify it's real first.",
+    "description": "{name} posted something on LinkedIn. A well-known figure in the industry sent a DM. 'I'd like to meet.' Need to verify it's real first.",
     "choices": [
       {
         "text": "Agree to meet somewhere public",
@@ -442,11 +442,11 @@
     "choices": [
       {
         "text": "Accept the acquisition — cash out now",
-        "result_text": "Signed. 80 million won into the account.\n\nHad one last drink with the team. Nobody said much.\nNot sure if it was the right call. But numbers don't lie."
+        "result_text": "{name} signed. 80 million won into the account.\n\nHad one last drink with the team. Nobody said much.\nNot sure if it was the right call. But numbers don't lie."
       },
       {
         "text": "Decline — grow it bigger",
-        "result_text": "Declined. The VC rep looked surprised.\n\nThere's a bigger picture. Not time to sell yet."
+        "result_text": "{name} declined. The VC rep looked surprised.\n\nThere's a bigger picture. Not time to sell yet."
       }
     ]
   },
@@ -476,7 +476,7 @@
     "choices": [
       {
         "text": "Help as much as possible",
-      "result_text": "Sent 3 million won. The account was emptied. But the family's voice changed. That was enough."
+      "result_text": "{name} sent 3 million won. The account was emptied. But the family's voice changed. That was enough."
       },
       {
         "text": "Help within limits only",
@@ -484,7 +484,7 @@
       },
       {
         "text": "Be honest — things are hard on this end too",
-      "result_text": "Said 'I'm struggling too' for the first time. The family ended up apologizing. Honesty can sometimes save a relationship."
+      "result_text": "{name} said 'I'm struggling too' for the first time. The family ended up apologizing. Honesty can sometimes save a relationship."
       }
     ]
   },
@@ -529,11 +529,11 @@
     "choices": [
       {
         "text": "Post more often and overhaul the thumbnails.",
-        "result_text": "Posted three videos a week for a month. The body's fading but the algorithm started responding little by little."
+        "result_text": "{name} posted three videos a week for a month. The body's fading but the algorithm started responding little by little."
       },
       {
         "text": "Completely change the format. Follow the trends.",
-        "result_text": "Lost some identity, but the numbers started coming back. On YouTube, trends beat branding."
+        "result_text": "{name} lost some identity, but the numbers started coming back. On YouTube, trends beat branding."
       },
       {
         "text": "Run another platform (shorts/Instagram) in parallel.",
@@ -548,7 +548,7 @@
     "choices": [
       {
         "text": "Post a public apology and take down the video.",
-        "result_text": "Went quiet after the apology. Lost 5,000 subscribers, but the haters moved to the next target."
+        "result_text": "{name} went quiet after the apology. He lost 5,000 subscribers, but the haters moved to the next target."
       },
       {
         "text": "Post a rebuttal. I'm right.",
@@ -575,7 +575,7 @@
       },
       {
         "text": "Decline. I'll go my own way.",
-        "result_text": "Sent a polite decline. Decided identity matters more than growth at this stage."
+        "result_text": "{name} sent a polite decline. He decided identity matters more than growth at this stage."
       }
     ]
   },
@@ -601,7 +601,7 @@
   {
     "id": "drama_addiction_debt",
     "title": "The Hole",
-    "description": "Opened the banking app and checked the balance.\n\nMuch lower than expected.\n\nLooked back over the last two months. The bets.\nThe days of big losses. The days of betting more to try to recover.\n\n{name} stared at the numbers for a long time, then put down the phone.\nA few minutes later, {name} picked the phone back up.",
+    "description": "{name} opened the banking app and checked the balance.\n\nMuch lower than expected.\n\nLooked back over the last two months. The bets.\nThe days of big losses. The days of betting more to try to recover.\n\n{name} stared at the numbers for a long time, then put down the phone.\nA few minutes later, {name} picked the phone back up.",
     "choices": [
       {
         "text": "Stop for now — delete every betting and gambling app",
@@ -635,7 +635,7 @@
   {
     "id": "creator_first_income",
     "title": "First Payout",
-    "description": "Opened the YouTube Studio dashboard.\n\nEstimated earnings: 23,400 won\n\nFirst payout.\n23,400 won.\nTwo days of goshiwon food money.\nBut for some reason — this felt different from any money earned before.\nBecause something made became money.",
+    "description": "{name} opened the YouTube Studio dashboard.\n\nEstimated earnings: 23,400 won\n\nFirst payout.\n23,400 won.\nTwo days of goshiwon food money.\nBut for some reason — this felt different from any money earned before.\nBecause something made became money.",
     "choices": [
       {
         "text": "Triple this number next month",
@@ -643,7 +643,7 @@
       },
       {
         "text": "This is enough. Keep it as a hobby.",
-        "result_text": "Accepted the 23,400 won and stepped back from the strategy.\nHobbies last longer when kept as hobbies.\n{name} had another path."
+        "result_text": "{name} accepted the 23,400 won and stepped back from the strategy.\nHobbies last longer when kept as hobbies.\n{name} had another path."
       }
     ]
   },
@@ -658,7 +658,7 @@
       },
       {
         "text": "The exposure feels like too much — want to live quietly",
-        "result_text": "Closed the comments, turned off notifications.\nThis is enough.\nToo slow for Gangnam money,\nand life getting too public.\n{name} put the camera in a drawer."
+        "result_text": "{name} closed the comments, turned off notifications.\nThis is enough.\nToo slow for Gangnam money,\nand life getting too public.\n{name} put the camera in a drawer."
       },
       {
         "text": "Negotiate monetization and sponsors",
@@ -673,18 +673,18 @@
     "choices": [
       {
         "text": "Write it down — so as not to forget today's {name}",
-        "result_text": "Wrote in the notes: 'Day 21. Remaining: OO0,000 won.'\nThe number was surprisingly big.\nMoney that went to betting this month — was in the account instead.\nA small recovery became the first savings."
+        "result_text": "{name} wrote in the notes: 'Day 21. Remaining: OO0,000 won.'\nThe number was surprisingly big.\nMoney that went to betting this month — was in the account instead.\nA small recovery became the first savings."
       },
       {
         "text": "Still hard — replace it with something else",
-        "result_text": "Started running.\nNeeded something to replace the betting.\nClumsy exercise. But no money lost."
+        "result_text": "{name} started running.\nNeeded something to replace the betting.\nClumsy exercise. But no money lost."
       }
     ]
   },
   {
     "id": "addiction_clean_hands_echo",
     "title": "Clean Hands",
-    "description": "Ran into a familiar face at the convenience store.\nSomeone often seen at the same horse racing cafe.\n\nTheir eyes were different from before. Empty, like something lost.\n\n\"You still doing it?\" they asked.\n\"No.\" {name} answered.\n\nThat one word was a confirmation — to {name} as much as anyone.",
+    "description": "{name} ran into a familiar face at the convenience store.\nSomeone often seen at the same horse racing cafe.\n\nTheir eyes were different from before. Empty, like something lost.\n\n\"You still doing it?\" they asked.\n\"No.\" {name} answered.\n\nThat one word was a confirmation — to {name} as much as anyone.",
     "choices": [
       {
         "text": "\"I quit too.\" Say it honestly.",
@@ -692,7 +692,7 @@
       },
       {
         "text": "Just quietly leave",
-        "result_text": "Walked out of the convenience store. Their eyes followed.\nThat look — that was probably {name}'s own eyes three months ago.\n{name} carried that thought for a long time."
+        "result_text": "{name} walked out of the convenience store. Their eyes followed.\nThat look — that was probably {name}'s own eyes three months ago.\n{name} carried that thought for a long time."
       }
     ]
   }

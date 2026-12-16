@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "Lend it. Trust Hyunsu.",
-        "result_text": "Sent the transfer. Hyunsu was grateful.\nA month passed. Hyunsu paid it back a little late, with a convenience-store coupon on top."
+        "result_text": "{name} sent the transfer. Hyunsu was grateful.\nA month passed. Hyunsu paid it back a little late, with a convenience-store coupon on top."
       },
       {
         "text": "Can't do it. Not in a position to right now.",
@@ -44,7 +44,7 @@
       },
       {
         "text": "Nod along, but stay the course.",
-        "result_text": "Nodded — but inside, stood firm.\nSangchul's path and {name}'s path are different."
+        "result_text": "{name} nodded — but inside, stood firm.\nSangchul's path and {name}'s path are different."
       }
     ]
   },
@@ -59,7 +59,7 @@
       },
       {
         "text": "Just eat. This kind of quiet is familiar.",
-        "result_text": "Finished the meal and parted ways.\nWatched Dad's back at the bus stop.\nShould have said something — next time."
+        "result_text": "{name} finished the meal and parted ways.\nHe watched Dad's back at the bus stop.\nShould have said something — next time."
       }
     ]
   },
@@ -85,7 +85,7 @@
     "choices": [
       {
         "text": "Stay until late. That's the whole thing.",
-        "result_text": "Stayed until past midnight.\nFriend cried a lot.\n{name} called a taxi at the end.\nFriend said \"thank you\" — two words that covered everything."
+        "result_text": "{name} stayed until past midnight.\nFriend cried a lot.\n{name} called a taxi at the end.\nFriend said \"thank you\" — two words that covered everything."
       },
       {
         "text": "Stay two hours, then head out.",
@@ -119,7 +119,7 @@
     "choices": [
       {
         "text": "Write it down. Won't forget this.",
-        "result_text": "Typed it in the notes app on the walk home.\n'Nowhere to spend it alone.'\nThe 3 billion won goal stands — but someone to share it with has to exist too."
+        "result_text": "{name} typed it in the notes app on the walk home.\n'Nowhere to spend it alone.'\nThe 3 billion won goal stands — but someone to share it with has to exist too."
       },
       {
         "text": "\"Work comes first for me, still.\" Say it honestly.",
@@ -134,11 +134,11 @@
     "choices": [
       {
         "text": "Pretend it wasn't heard. Wait for the official announcement.",
-        "result_text": "Walked past as if nothing happened.\nThe information refused to leave anyway."
+        "result_text": "{name} walked past as if nothing happened.\nThe information refused to leave anyway."
       },
       {
         "text": "Quietly verify with the colleague.",
-        "result_text": "Colleague was flustered — then confirmed.\n{name} could prepare early.\nGot a little closer to that colleague in the process."
+        "result_text": "Colleague was flustered — then confirmed.\n{name} could prepare early.\nHe got a little closer to that colleague in the process."
       },
       {
         "text": "Use the information to quietly prepare.",
@@ -149,7 +149,7 @@
   {
     "id": "rel_childhood_rival",
     "title": "Same Starting Line",
-    "description": "Found them on social media by accident.\nSame neighborhood, growing up — competed at everything.\nNow: executive at a major conglomerate.\n\nDoes that person still remember those years?",
+    "description": "{name} found them on social media by accident.\nSame neighborhood, growing up — competed at everything.\nNow: executive at a major conglomerate.\n\nDoes that person still remember those years?",
     "choices": [
       {
         "text": "Reach out. It's been a while.",
@@ -157,7 +157,7 @@
       },
       {
         "text": "Just watch from a distance.",
-        "result_text": "Followed the account.\nWatching quietly — what they're doing, where they're going."
+        "result_text": "{name} followed the account.\nWatching quietly — what they're doing, where they're going."
       }
     ]
   }

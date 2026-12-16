@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Find the friend. First check if he ran",
-        "result_text": "The friend hadn't run. He was alone in a half-basement office.\n\n\"I'm sorry. Sorry is all I can say.\"\n\nHeard how the business collapsed. He'd been scammed. Him too.\n\nDrafted a installment repayment agreement together. {name} absorbed part of it.\n\nThought of Dad. That man back then — did he have this same face?"
+        "result_text": "The friend hadn't run. He was alone in a half-basement office.\n\n\"I'm sorry. Sorry is all I can say.\"\n\nHeard how the business collapsed. He'd been scammed. Him too.\n\nDrafted a installment repayment agreement together. {name} absorbed part of it.\n\nHe thought of Dad. That man back then — did he have this same face?"
       },
       {
         "text": "Find a lawyer. Reduce it legally first",
@@ -25,7 +25,7 @@
       },
       {
         "text": "Don't reach out. Distance protects both",
-        "result_text": "Wrote several messages. Deleted them all.\n\nAnything sent would read as 'glad it wasn't me.'\n\nThe friend quietly left the group chat.\n\nNo telling if it was the right call.\nOnly one thing became certain — that night's refusal was correct."
+        "result_text": "{name} wrote several messages. He deleted them all.\n\nAnything sent would read as 'glad it wasn't me.'\n\nThe friend quietly left the group chat.\n\nNo telling if it was the right call.\nOnly one thing became certain — that night's refusal was correct."
       }
     ]
   },
@@ -51,7 +51,7 @@
       },
       {
         "text": "Track down the landlord personally. Grab him by the collar if needed",
-        "result_text": "Went to the landlord's registered address. Already empty.\n\nLearned there that there were seventeen victims.\nJoined the class action — but recovery odds were low, they said.\n\nWhile chasing rage, the distribution demand deadline passed.\nAnger ate the procedure.\n\n12 million won. Seoul's lessons always cost this much."
+        "result_text": "{name} went to the landlord's registered address. Already empty.\n\nLearned there that there were seventeen victims.\nJoined the class action — but recovery odds were low, they said.\n\nWhile chasing rage, the distribution demand deadline passed.\nAnger ate the procedure.\n\n12 million won. Seoul's lessons always cost this much."
       }
     ]
   },
@@ -66,7 +66,7 @@
       },
       {
         "text": "Just take the IV and leave again. Can't stop now",
-        "result_text": "The doctor objected. The nurse took a consent form.\n'Discharge against medical advice.'\n\nLegs wobbled slightly walking out the hospital door.\n\nA warning ignored twice — isn't a warning the third time.\n{name} knew that. Knew it and walked.\n\nSeoul doesn't teach him how to stop.\nUntil the body teaches him directly."
+        "result_text": "The doctor objected. The nurse took a consent form.\n'Discharge against medical advice.'\n\nLegs wobbled slightly walking out the hospital door.\n\nA warning ignored twice — isn't a warning the third time.\n{name} knew that. He knew it and walked.\n\nSeoul doesn't teach him how to stop.\nUntil the body teaches him directly."
       }
     ]
   },

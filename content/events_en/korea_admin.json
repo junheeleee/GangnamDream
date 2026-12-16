@@ -40,7 +40,7 @@
       },
       {
         "text": "Look into an installment payment plan",
-        "result_text": "Opened the health insurance app. Installment payment: available.\nCan split into three payments.\n\nThat one application bought a month of breathing room.\nThe system gives him as much as he knows to ask for."
+        "result_text": "{name} opened the health insurance app. Installment payment: available.\nCan split into three payments.\n\nThat one application bought a month of breathing room.\nThe system gives him as much as he knows to ask for."
       }
     ]
   },
@@ -51,7 +51,7 @@
     "choices": [
       {
         "text": "Get the fixed-date stamp and register the lease — cover all bases",
-        "result_text": "Pulled the registry, checked for prior claims, got the fixed-date stamp — the legal record that protects your deposit if the landlord goes bankrupt — and registered the leasehold.\nThe agent said 'you really know your stuff.'\n\nIf the tenant doesn't protect themselves, this money can vanish overnight.\nIn Korea's jeonse system, knowing the rules is survival."
+        "result_text": "{name} pulled the registry, checked for prior claims, got the fixed-date stamp — the legal record that protects your deposit if the landlord goes bankrupt — and registered the leasehold.\nThe agent said 'you really know your stuff.'\n\nIf the tenant doesn't protect themselves, this money can vanish overnight.\nIn Korea's jeonse system, knowing the rules is survival."
       },
       {
         "text": "Trust the agent and sign",
@@ -70,7 +70,7 @@
       },
       {
         "text": "Hold out for something better",
-        "result_text": "Thought about it, then said no.\n\nOn this hourly rate, he'd barely breathe. He needs something that builds toward something.\nHe doesn't have that yet. And while he looks, the bank account shrinks."
+        "result_text": "{name} thought about it, then said no.\n\nOn this hourly rate, he'd barely breathe. He needs something that builds toward something.\nHe doesn't have that yet. And while he looks, the bank account shrinks."
       }
     ]
   }

@@ -17,7 +17,7 @@
   {
     "id": "arc_minseo_02_real",
     "title": "Beyond Gangnam",
-    "description": "Ran into Lee Minseo at a café near the seminar venue. Different face than on stage.\n\n\"Oh — you were at the seminar, weren't you?\"\n\nCoffee together. She said things she didn't say at the talk.\n\n\"Honestly, I got more exhausted after buying the apartment. There's the mortgage. Kids' tutoring costs. And even though the price went up, I can't sell — I live there.\"\n\nGot Gangnam, and Gangnam got her.",
+    "description": "{name} ran into Lee Minseo at a café near the seminar venue. Different face than on stage.\n\n\"Oh — you were at the seminar, weren't you?\"\n\nCoffee together. She said things she didn't say at the talk.\n\n\"Honestly, I got more exhausted after buying the apartment. There's the mortgage. Kids' tutoring costs. And even though the price went up, I can't sell — I live there.\"\n\nGot Gangnam, and Gangnam got her.",
     "choices": [
       {
         "text": "\"But you reached your goal.\"",

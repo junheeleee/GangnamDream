@@ -25,7 +25,7 @@
       },
       {
         "text": "Film it — I'll watch it forever",
-        "result_text": "Watched it through his phone. Half the footage came out too shaky to use.\n\nStill fine. Even in that shaky video, that version of him is still there."
+        "result_text": "{name} watched it through his phone. Half the footage came out too shaky to use.\n\nStill fine. Even in that shaky video, that version of him is still there."
       }
     ]
   },
@@ -55,7 +55,7 @@
       },
       {
         "text": "Stop after two and sleep — holding onto reason",
-        "result_text": "Stopped at two episodes. Surprised himself with the restraint.\n\nLights off, lying down, too curious about the next one to sleep.\nStill, he held back for the sake of tomorrow. Maybe small restraints like this are what make five years."
+        "result_text": "{name} stopped at two episodes. Surprised himself with the restraint.\n\nLights off, lying down, too curious about the next one to sleep.\nStill, he held back for the sake of tomorrow. Maybe small restraints like this are what make five years."
       }
     ]
   }

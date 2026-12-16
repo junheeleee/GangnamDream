@@ -130,11 +130,11 @@
     "choices": [
       {
         "text": "Delete the betting app",
-        "result_text": "Deleted.\nChasing losses — the longer he waits to stop, the more expensive it gets.\nToday was the cheapest day it could be."
+        "result_text": "{name} deleted.\nChasing losses — the longer he waits to stop, the more expensive it gets.\nToday was the cheapest day it could be."
       },
       {
         "text": "Go back next weekend and recover it",
-        "result_text": "He went back.\nLost more.\nChasing a loss always ends in a bigger loss."
+        "result_text": "He went back.\nHe lost more.\nChasing a loss always ends in a bigger loss."
       }
     ]
   },
@@ -194,7 +194,7 @@
       },
       {
         "text": "Not the right time yet",
-        "result_text": "Decided it wasn't time yet.\nKept the number saved.\nA small kindness became a small possibility. Unclear when it'll be used."
+        "result_text": "{name} decided it wasn't time yet.\nHe kept the number saved.\nA small kindness became a small possibility. Unclear when it'll be used."
       }
     ]
   },
@@ -224,7 +224,7 @@
       },
       {
         "text": "Declined",
-        "result_text": "Declined.\nIncome slightly over the threshold.\nDisappointing — but he has to apply to find out.\nWent back and looked for other support programs."
+        "result_text": "{name} declined.\nIncome slightly over the threshold.\nDisappointing — but he has to apply to find out.\nWent back and looked for other support programs."
       }
     ]
   },
