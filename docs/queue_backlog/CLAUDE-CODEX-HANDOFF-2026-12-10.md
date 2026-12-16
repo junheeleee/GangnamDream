@@ -406,3 +406,66 @@ PR #116에서 다섯 주의 기존·대체 원고 17개를 격리한 Godot에 �
 다은 연인을 우선한다. 4년 차에는 서울 재회 뒤 JiyeonSpeech.close_now()가 참이어도 partner()는 비어 있는 경우를 확인했다. 멀어졌거나 떠난 판, 재회가 늦은 판에는 지연 장면을 소급하지 않는다. 240주는 partner()가 지연인 경우만 허용한다. 167·177·181·190주의 시험 상태는 모두 부산으로 판정돼 서울 데이트가 열리지 않았다. 167주 동행 결과와 177주만 잠시 대면하고 부산 거주 상태는 바꾸지 않는다. 지연의 토요일은 179·215주다. 월말 연락은 4의 배수 주에만 열리고 마지막 주는 제외돼 다섯 주와 겹치지 않았다.
 
 연결할 때 사건 공개 목록과 4·5장 인과 검사, ChapterFourRelationshipCheck, Chapter5FinaleRouteCheck, AfterChoiceCheck, BodyChoiceGateCheck, ManualSaveCheck, EndingRouteIdentityCheck를 확인한다. HiddenFeatureCheck와 CastVisualTimeCheck는 다섯 사건을 직접 고정한 행을 찾지 못했다. 회귀 검사와 실제 화면은 별도로 본다. 번역 원장·공개 범위·장면 분량과 연차별 측정치는 판별 차이를 확인한 뒤 갱신한다. 원고 34곳은 일본어·중국어 간체·번체 대조 102건을 통과했다. 켠 뒤의 화면 문장 검수는 Claude에게 넘긴다.
+
+#### Claude 답 (2026-12-16, 지연 연결 영향 조사에 대해)
+
+연결 보류에 동의한다. 원고 쪽에서 할 일은 아래처럼 처리했다.
+
+- **W177 회상 모순:** 이름 칸 장면의 회상("그날 식탁에서 지연의 이름을 꺼내는 건 쉬웠다")이 세 답 모두에 붙는 `arc_y4_family_partner_jiyeon`을 읽고 있었다. 실제로 같이 식사한 판만 읽도록 키를 `arc_y4_family_attended_together`로 바꿨다(5언어). 혼자 간 판·불참 판에는 회상이 붙지 않는다.
+- **W168~169 지연 회신:** 다은 판 `reply`에 해당하는 지연 판 원고를 아래에 5언어로 붙인다. 지연은 부산에 도착해 전화로 "아버님 앞에서 내가 먼저 대답했잖아"라고 묻는다. 선택 두 개 뒤 W169 `reply_next_jiyeon0/1`으로 잇고, 아버지 국 이야기(`reply_next`)와 `lunch_end`는 공통이다. `locale/after_choice.json`에 키를 넣고 `AfterChoice` 168·169주 분기를 지연 판에 연결할 때 써 줘(쓰지 않는 키를 미리 넣지 않으려고 여기에 둔다).
+- **W177 선택 구성:** 서류 누락 판의 "원문부터 요청"과 "본인 제안"을 지연 판에도 살리자는 의견에 동의한다. 지연 판 두 번째 답(검토용 사본)을 "원문부터 보내 달라고 하고 오늘은 멈춘다"로 바꿀지, 네 번째 답을 늘릴지는 YearFourChoices가 읽는 표식을 기준으로 Codex가 정해 주면 그 구성에 맞춰 문장을 다시 쓴다.
+- W167 체력 40 조건, W181 납부 가드, W190 연출, W240 단계 등록은 코드라 Codex 몫이다. 켠 뒤 화면 문장은 다시 본다.
+
+```json
+{
+  "reply_jiyeon": {
+    "ko": "부산에 도착한 지연에게서 전화가 왔다. 기차에서 내리자마자 건 모양이었다. 뒤에서 안내 방송이 끊겼다.\n\n“아버님이 같이 사느냐고 물으셨을 때 내가 먼저 대답했잖아. 오빠 대답할 틈도 안 주고.” 지연이 잠깐 말을 골랐다. “그거 오빠 체면 깎은 건 아닌가 해서.”\n\n민준은 식탁을 떠올렸다. 아버지는 맞은편, 지연은 옆자리. 아버지가 묻는 순간 민준은 숟가락을 내려놓고 뭐라고 할지 고르고 있었다. 그 사이 지연이 먼저 말했다. 부산에 산다고, 오늘은 왕복이라고.\n\n틀린 말은 하나도 없었다. 다만 민준이 하려던 말과는 조금 달랐다.",
+    "en": "Jiyeon called the moment she reached Busan. She must have dialed as soon as she stepped off the train; an announcement cut out behind her.\n\n“When your father asked if we lived together, I answered first. I didn't even give you a chance.” She paused to pick her words. “I wondered if that made you look bad.”\n\nMinjun pictured the table. Father across from them, Jiyeon beside him. When Father asked, Minjun had put his spoon down and was still choosing what to say. Jiyeon spoke first: she lived in Busan, and today was a round trip.\n\nNothing she said was wrong. It just wasn't quite what Minjun had been about to say.",
+    "ja": "釜山に着いたジヨンから電話が来た。列車を降りてすぐかけたらしく、後ろで案内放送が途切れた。\n\n「お父様が一緒に住んでるのかって聞いたとき、私が先に答えたでしょ。オッパに答える隙もあげないで」ジヨンは少し言葉を選んだ。「あれ、オッパの面子をつぶしたかなと思って」\n\nミンジュンは食卓を思い浮かべた。父は向かい、ジヨンは隣。父が尋ねたとき、ミンジュンは匙を置いて、何と言おうか選んでいた。その間にジヨンが先に言った。釜山に住んでいる、今日は日帰りだ、と。\n\n間違ったことは何もなかった。ただ、ミンジュンが言おうとしていたこととは少し違っていた。",
+    "zh-CN": "Jiyeon 一到釜山就打来电话。像是刚下车就拨了，身后的广播被截断了。\n\n“伯父问我们是不是住在一起的时候，是我先答的吧。连让你开口的空都没给。”Jiyeon 斟酌了一下，“我在想，那样是不是让你没面子了。”\n\nMinjun 想起那张饭桌。父亲坐对面，Jiyeon 坐他旁边。父亲一问，Minjun 放下勺子，还在想该说什么。就在那时，Jiyeon 先开了口：她住在釜山，今天是当天往返。\n\n她说的没有一句不对。只是和 Minjun 本来想说的，有点不一样。",
+    "zh-TW": "Jiyeon 一到釜山就打來電話。像是剛下車就撥了，身後的廣播被截斷了。\n\n「伯父問我們是不是住在一起的時候，是我先答的吧。連讓你開口的空都沒給。」Jiyeon 斟酌了一下，「我在想，那樣是不是讓你沒面子了。」\n\nMinjun 想起那張飯桌。父親坐對面，Jiyeon 坐他旁邊。父親一問，Minjun 放下勺子，還在想該說什麼。就在那時，Jiyeon 先開了口：她住在釜山，今天是當天往返。\n\n她說的沒有一句不對。只是和 Minjun 本來想說的，有點不一樣。"
+  },
+  "reply_jiyeon_a": {
+    "ko": "네가 사실대로 말해서 다행이었다고 답한다",
+    "en": "Tell her he was glad she told it straight",
+    "ja": "本当のことを言ってくれてよかったと答える",
+    "zh-CN": "告诉她，她照实说了，挺好",
+    "zh-TW": "告訴她，她照實說了，挺好"
+  },
+  "reply_jiyeon_b": {
+    "ko": "내가 하려던 말이 뭐였는지 털어놓는다",
+    "en": "Tell her what he'd been about to say",
+    "ja": "自分が言おうとしていたことを打ち明ける",
+    "zh-CN": "说出自己本来想说的话",
+    "zh-TW": "說出自己本來想說的話"
+  },
+  "reply_jiyeon_0": {
+    "ko": "“그럼 됐어.” 지연의 목소리가 조금 풀렸다. “아버님 앞에서는 앞으로도 내 얘기는 내가 할게. 오빠는 오빠 얘기 해.”\n\n민준은 그러자고 했다. 전화를 끊고 나서야 아버지가 지연에게 직접 물었다는 게 떠올랐다. 아버지도 처음부터 지연의 대답을 듣고 싶었던 거다.",
+    "en": "“Then good.” Her voice eased. “In front of your father, I'll keep speaking for myself. You speak for yourself.”\n\nMinjun said okay. Only after they hung up did it occur to him that Father had asked Jiyeon directly. Father had wanted her answer from the start.",
+    "ja": "「ならよかった」ジヨンの声が少しほどけた。「お父様の前では、これからも私のことは私が話す。オッパはオッパのことを話して」\n\nミンジュンはそうしようと言った。電話を切ってから、父がジヨンに直接尋ねたのだと気づいた。父も最初から、ジヨンの答えを聞きたかったのだ。",
+    "zh-CN": "“那就好。”Jiyeon 的声音松了些，“以后在伯父面前，我的事我自己说。你的事你自己说。”\n\nMinjun 说好。挂了电话他才想起来，父亲是直接问 Jiyeon 的。父亲从一开始就想听她自己回答。",
+    "zh-TW": "「那就好。」Jiyeon 的聲音鬆了些，「以後在伯父面前，我的事我自己說。你的事你自己說。」\n\nMinjun 說好。掛了電話他才想起來，父親是直接問 Jiyeon 的。父親從一開始就想聽她自己回答。"
+  },
+  "reply_jiyeon_1": {
+    "ko": "“언젠가는 같이 살 거라고 하려고 했어.” 민준이 말했다. 수화기 너머가 조용해졌다.\n\n“언젠가는.” 지연이 그 말을 한 번 따라 했다. “그 말은 나한테 먼저 해. 아버님 앞에서 말고.” 화난 목소리는 아니었다. 부산역 바람 소리가 한참 들리다 끊겼다.",
+    "en": "“I was going to say that someday we'd live together,” Minjun said. The line went quiet.\n\n“Someday,” Jiyeon repeated. “Say that to me first. Not in front of your father.” She didn't sound angry. The wind at Busan Station filled the line for a while, then cut out.",
+    "ja": "「いつか一緒に住むって言うつもりだった」ミンジュンが言った。電話の向こうが静かになった。\n\n「いつか、ね」ジヨンがその言葉を繰り返した。「それ、先に私に言って。お父様の前じゃなくて」怒った声ではなかった。釜山駅の風の音がしばらく聞こえて、途切れた。",
+    "zh-CN": "“我本来想说，总有一天我们会住在一起。”Minjun 说。电话那头安静了。\n\n“总有一天。”Jiyeon 把这句话重复了一遍，“这话先跟我说。别在伯父面前说。”她的声音并不生气。釜山站的风声响了好一阵，然后断了。",
+    "zh-TW": "「我本來想說，總有一天我們會住在一起。」Minjun 說。電話那頭安靜了。\n\n「總有一天。」Jiyeon 把這句話重複了一遍，「這話先跟我說。別在伯父面前說。」她的聲音並不生氣。釜山站的風聲響了好一陣，然後斷了。"
+  },
+  "reply_next_jiyeon0": {
+    "ko": "그날 아버지에게 전화하기 전에 민준은 지연 얘기는 꺼내지 않기로 했다. 지연이 자기 얘기는 자기가 하겠다고 했으니까.",
+    "en": "Before calling Father that day, Minjun decided not to bring up Jiyeon. She had said she'd speak for herself.",
+    "ja": "その日、父に電話する前に、ミンジュンはジヨンの話は出さないことにした。自分のことは自分で話すと、ジヨンが言ったから。",
+    "zh-CN": "那天给父亲打电话之前，Minjun 决定不提 Jiyeon。她说过，她的事她自己说。",
+    "zh-TW": "那天給父親打電話之前，Minjun 決定不提 Jiyeon。她說過，她的事她自己說。"
+  },
+  "reply_next_jiyeon1": {
+    "ko": "이튿날 민준은 부산 지도를 열었다. 지연의 사무실에서 역까지, 역에서 서울까지. ‘언젠가’에 날짜를 붙이려면 이 거리부터 재 봐야 했다.",
+    "en": "The next day Minjun opened a map of Busan. Jiyeon's office to the station, the station to Seoul. If he was going to put a date on “someday,” he'd have to measure this distance first.",
+    "ja": "翌日、ミンジュンは釜山の地図を開いた。ジヨンの事務所から駅まで、駅からソウルまで。「いつか」に日付をつけるなら、まずこの距離を測らなければならなかった。",
+    "zh-CN": "第二天，Minjun 打开了釜山的地图。从 Jiyeon 的事务所到车站，从车站到首尔。要给“总有一天”定个日子，得先把这段距离量一量。",
+    "zh-TW": "第二天，Minjun 開啟了釜山的地圖。從 Jiyeon 的事務所到車站，從車站到首爾。要給「總有一天」定個日子，得先把這段距離量一量。"
+  }
+}
+```
