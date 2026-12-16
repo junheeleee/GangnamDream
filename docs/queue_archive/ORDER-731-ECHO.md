@@ -9,3 +9,5 @@
 [~] 착수 — 만지는 파일: `systems/LifePaths.gd` `systems/CareerAfterword.gd` · 강남대로에서 수첩에 쓰는 장면 전용 그림을 후일담에 재사용하지 않는다.
 
 [~] 착수 — 만지는 파일: `content/events/arc_chapter_themes.json` `content/events_en/arc_chapter_themes.json` `content/events_ja/arc_chapter_themes.json` `content/events_zh-CN/arc_chapter_themes.json` `content/events_zh-TW/arc_chapter_themes.json` `content/events/arc_year_close.json` `content/events_en/arc_year_close.json` `content/events_ja/arc_year_close.json` `content/events_zh-CN/arc_year_close.json` `content/events_zh-TW/arc_year_close.json` `content/meta/full_game_localization.json` `locale/jiyeon_speech.json` · 지연과 떨어져 지내는 동안의 저녁과 연말 회상에서 설명 문장을 덜고 기존 아버지 회상을 쓴다.
+
+[~] 착수 — 만지는 파일: `tools/full_game_volume_baseline.json` `content/meta/release_content_inventory.json` `docs/CONTENT_RATING_INVENTORY.md` · 4년 차 중반 159자, 후반 96자 감소와 검색 대상 불변을 대조한다.
