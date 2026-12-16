@@ -128,7 +128,7 @@
       },
       {
         "text": "Try it once. Tiny amount.",
-        "result_text": "Put in 10,000 won.\nGot it wrong.\nCalled it 10,000 won in tuition."
+        "result_text": "Put in 10,000 won.\nGot it wrong."
       }
     ]
   },
@@ -526,7 +526,7 @@
       },
       {
         "text": "Small amount first. Learn by doing.",
-        "result_text": "Didn't fully understand — but got a foot in the water. A $100 experience will protect $1,000 later."
+        "result_text": "Didn't fully understand — but got a foot in the water."
       },
       {
         "text": "Stick to domestic stocks",
@@ -617,7 +617,7 @@
       },
       {
         "text": "Ride the momentum. Buy more.",
-        "result_text": "Timing was poor. Bought near the top."
+        "result_text": "Timing was poor."
       },
       {
         "text": "Do nothing. Stick to the plan.",

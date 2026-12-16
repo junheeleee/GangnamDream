@@ -208,7 +208,7 @@
       },
       {
         "text": "Give the answer he wants: 'Seoul is worth it. There are so many opportunities.'",
-        "result_text": "The friend replied, 'Seriously, that's impressive.'\n\nThe word felt wrong.\nAfter the call, {name} wondered whether he stayed because Seoul was good, or because leaving felt impossible.\n\nOne of those had to be true."
+        "result_text": "The friend replied, 'Seriously, that's impressive.'\n\nThe word felt wrong.\nAfter the call, {name} wondered whether he stayed because Seoul was good, or because leaving felt impossible."
       }
     ]
   },
@@ -1151,7 +1151,7 @@
       },
       {
         "text": "Resolve to create an emergency fund",
-        "result_text": "He set up a 50,000 won monthly auto-transfer. Small, but it's a start."
+        "result_text": "He set up a 50,000 won monthly auto-transfer."
       },
       {
         "text": "Trust that next month will be different",
@@ -1223,7 +1223,7 @@
       },
       {
         "text": "Decline — the risk is too high right now",
-        "result_text": "He declined politely. His current situation can't absorb that kind of risk. Another opportunity will come."
+        "result_text": "He declined politely. His current situation can't absorb that kind of risk."
       }
     ]
   },
@@ -1401,7 +1401,7 @@
       },
       {
         "text": "Resolve to increase income through a side gig or investments",
-        "result_text": "A resolution alone creates direction. Next month might look a little different."
+        "result_text": "{name} wrote “look into side work” in next month's box on the calendar."
       }
     ]
   },
@@ -1464,8 +1464,8 @@
         "result_text": "Not losing is also a strategy.\nHe decided to spend the final year reinforcing what he'd built."
       },
       {
-        "text": "You're starting to think Gangnam isn't everything",
-        "result_text": "There are things he only sees after running five years.\nWhere the finish line is — maybe that was his to decide."
+        "text": "Begin to think Gangnam isn't everything",
+        "result_text": "At the top of his phone notes, {name} found “38, three billion won” and added a question mark."
       }
     ]
   },
@@ -1608,7 +1608,7 @@
       },
       {
         "text": "I don't know.",
-        "result_text": "He doesn't know.\n\nHe's not sure what happiness is. No reference point.\nWill he know once he's hit his goal? Or will he still not know then?\n\nNot knowing was the most honest answer tonight."
+        "result_text": "He doesn't know.\n\nHe's not sure what happiness is. No reference point.\nWill he know once he's hit his goal? Or will he still not know then?"
       },
       {
         "text": "No.",

@@ -139,7 +139,7 @@
       },
       {
         "text": "Take a half-day. Need to stop.",
-        "result_text": "Took a half-day. Stayed home and didn't go anywhere.\nJust that. And it was enough — more than expected."
+        "result_text": "Took a half-day. Stayed home and didn't go anywhere.\nJust that."
       }
     ]
   },
@@ -165,7 +165,7 @@
     "choices": [
       {
         "text": "File a formal complaint. Put it on record.",
-        "result_text": "{name} submitted the situation to HR in writing.\nThe organization got uncomfortable. But the record existed.\nThe name won't be erased from the next one."
+        "result_text": "{name} submitted the situation to HR in writing.\nThe organization got uncomfortable. But the record existed."
       },
       {
         "text": "Hand in the resignation.",

@@ -48,14 +48,14 @@
         "effects": { "mental": 5, "intelligence": 1, "tint": 2 },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "한 길만 고집했으면 어땠을지 모른다. 방향을 틀 줄 안 게 {name}을 여기까지 데려왔다. 그것도 실력이라면 실력이었다."
+        "result_text": "한 길만 고집했으면 어땠을지 모른다. 방향을 틀 줄 안 게 {name}을 여기까지 데려왔다."
       },
       {
         "text": "그때 안 틀었으면 더 벌었을까, 잠깐 생각했다",
         "effects": { "mental": -2, "intelligence": 2 },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "가지 않은 길은 항상 더 좋아 보인다. {name}은 그걸 알았다. 안 틀었으면 잠을 못 잤을 거다. 잠도 자산이다."
+        "result_text": "가지 않은 길은 항상 더 좋아 보인다. {name}은 그걸 알았다. 안 틀었으면 잠을 못 잤을 거다."
       }
     ]
   },

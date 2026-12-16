@@ -21,11 +21,11 @@
     "choices": [
       {
         "text": "Being flexible is what protected me",
-        "result_text": "No telling how it'd have gone, locked onto one road. Knowing when to turn brought {name} this far. If that's a skill, it was a skill."
+        "result_text": "No telling how it'd have gone, locked onto one road. Knowing when to turn brought {name} this far."
       },
       {
         "text": "Wondered for a second if he'd have earned more without turning",
-        "result_text": "The road not taken always looks better. {name} knew that. Without turning, he wouldn't have slept. Sleep is an asset too."
+        "result_text": "The road not taken always looks better. {name} knew that. Without turning, he wouldn't have slept."
       }
     ]
   },

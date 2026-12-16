@@ -323,7 +323,7 @@
           "addiction_tendency": 10,
           "tint": -1
         },
-        "result_text": "1만원을 걸었다.\n결과는 틀렸다.\n1만원짜리 수업료라고 생각하기로 했다.",
+        "result_text": "1만원을 걸었다.\n결과는 틀렸다.",
         "investment_effects": {
           "market_bias": "bubble",
           "asset_tag": "real_estate",
@@ -1331,7 +1331,7 @@
           "money": -200000,
           "investment_skill": 3
         },
-        "result_text": "잘 모르지만 일단 발을 담갔다. 100달러짜리 경험이 앞으로 1000달러를 지켜줄 것이다."
+        "result_text": "잘 모르지만 일단 발을 담갔다."
       },
       {
         "text": "국내 주식에 집중한다",
@@ -1575,7 +1575,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "타이밍이 좋지 않았다. 높은 곳에서 산 것이었다."
+        "result_text": "타이밍이 좋지 않았다."
       },
       {
         "text": "아무것도 하지 않는다. 내 계획대로 간다",

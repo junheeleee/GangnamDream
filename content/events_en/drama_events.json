@@ -82,7 +82,7 @@
       },
       {
         "text": "Pretend not to care. Start looking for other jobs.",
-        "result_text": "Stepped out of the race. Quietly opened a job listing site. Something better is out there."
+        "result_text": "Stepped out of the race. Quietly opened a job listing site."
       }
     ]
   },
@@ -112,7 +112,7 @@
     "choices": [
       {
         "text": "Cut losses and forget it",
-        "result_text": "Withdrew 250,000 won. Lost 250,000 won. Decided to count it as good tuition."
+        "result_text": "Withdrew 250,000 won. Lost 250,000 won."
       },
       {
         "text": "Buy more — average down the cost",
@@ -120,7 +120,7 @@
       },
       {
         "text": "Just hold and wait",
-        "result_text": "Figured it would go up eventually. As long as the position is open, the chart gets checked ten times a day."
+        "result_text": "Figured it would go up eventually."
       }
     ]
   },
@@ -309,7 +309,7 @@
     "choices": [
       {
         "text": "Realize the gains and diversify again",
-        "result_text": "Sold. Felt good. Then started studying again. This cycle will repeat."
+        "result_text": "Sold. Felt good. Then started studying again."
       },
       {
         "text": "Hold — feels like it'll go higher",

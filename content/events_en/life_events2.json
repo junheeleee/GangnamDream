@@ -139,7 +139,7 @@
       },
       {
         "text": "Just save it. That's the real gift.",
-        "result_text": "{name} hit the transfer button.\nTo savings. No fanfare — just the first investment in himself."
+        "result_text": "{name} hit the transfer button.\nTo savings."
       },
       {
         "text": "Spend some on yourself. Just this once.",
@@ -233,7 +233,7 @@
     "choices": [
       {
         "text": "Stop and listen a while.",
-        "result_text": "Stayed for two songs. When the second one ended, someone clapped. {name} did too.\nA stranger's song — the best moment of the day."
+        "result_text": "Stayed for two songs. When the second one ended, someone clapped. {name} did too."
       },
       {
         "text": "Drop 1,000 won in the case.",
@@ -358,7 +358,7 @@
       },
       {
         "text": "Just save it. That's the real gift.",
-        "result_text": "{name} hit the transfer button.\nTo savings. No fanfare — just the first investment in himself."
+        "result_text": "{name} hit the transfer button.\nTo savings."
       },
       {
         "text": "Spend some on yourself. Just this once.",

@@ -914,7 +914,7 @@
     "choices": [
       {
         "text": "\"I knew. Even so, thank you for telling me yourself.\"",
-        "result_text": "\"...You knew?\"\nJiyeon was lost for words for a moment.\n\"Then why are you still here?\"\n{name} answered by taking a sip of coffee instead.\nThat silence was the answer."
+        "result_text": "\"...You knew?\"\nJiyeon was lost for words for a moment.\n\"Then why are you still here?\"\n{name} answered by taking a sip of coffee instead."
       },
       {
         "text": "\"Thank you for telling me. But — what if you'd been honest from the start?\"",
@@ -1052,7 +1052,7 @@
     "choices": [
       {
         "text": "\"It's all right. This wasn't your fault.\"",
-        "result_text": "\"It's all right. This wasn't your fault.\"\n\nThe words came easily, though his hand tightened around the blanket. He did not want her to hear him break, nor did he want to turn the tremor in her voice into something to blame.\n\nAfter the call, the room looked smaller. Gangnam was farther away and the deposit was still gone. At least the last sentence had been his own choice."
+        "result_text": "\"It's all right. This wasn't your fault.\"\n\nThe words came easily, though his hand tightened around the blanket. He did not want her to hear him break, nor did he want to turn the tremor in her voice into something to blame.\n\nAfter the call, the room looked smaller. Gangnam was farther away and the deposit was still gone."
       },
       {
         "text": "\"I should never have trusted you.\"",
