@@ -182,6 +182,50 @@ static func _answered(reads: Dictionary, first: int, ids: Dictionary) -> Diction
 	return {}
 
 
+# Two independent offers. A save made after the first summer can still start the second.
+const FIRST_NIGHTS := [
+	{"offer": 170, "reply": 182, "start": {"room": "arc_y4_first_room"},
+		"answers": {"window": "arc_y4_first_window", "list": "arc_y4_first_list"}},
+	{"offer": 210, "reply": 218, "start": {"table": "arc_y5_first_table"},
+		"answers": {"call": "arc_y5_first_call", "map": "arc_y5_first_map"}},
+]
+
+
+static func first_night(week: int) -> String:
+	if not FILM.FLOW.is_full_run():
+		return ""
+	for pair in FIRST_NIGHTS:
+		var offer: bool = week >= pair.offer and week < pair.offer + 3
+		if not offer and (week < pair.reply or week >= pair.reply + 3):
+			continue
+		var reads: Dictionary = FILM.FLOW.snapshot().get("read_receipts", {})
+		if not reads.get(str(week), []).is_empty():
+			return ""
+		var sent := _answered(reads, pair.offer, pair.start)
+		if offer:
+			return pair.start.values()[0] if sent.is_empty() else ""
+		if sent.is_empty() or not _answered(reads, pair.reply, pair.answers).is_empty():
+			return ""
+		return pair.answers.values()[sent.pick]
+	return ""
+
+
+static func first_night_pages() -> PackedStringArray:
+	var pages := PackedStringArray()
+	if not FILM.FLOW.is_full_run() or GameState.turn < FIRST_NIGHTS[0].reply:
+		return pages
+	var reads: Dictionary = FILM.FLOW.snapshot().get("read_receipts", {})
+	for pair in FIRST_NIGHTS:
+		if GameState.turn < pair.reply:
+			continue
+		var sent := _answered(reads, pair.offer, pair.start)
+		var done := _answered(reads, pair.reply, pair.answers)
+		if sent.is_empty() or done.is_empty() or pair.answers.keys()[sent.pick] != done.key:
+			continue
+		pages.append(WORDS.data["first_" + done.key + str(done.pick)][LocaleManager.language])
+	return pages
+
+
 static func autumn(week: int) -> String:
 	if week not in [226, 227, 228, 230, 231, 232] or not FILM.FLOW.is_full_run():
 		return ""

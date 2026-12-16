@@ -207,7 +207,7 @@
     "choices": [
       {
         "text": "\"That's great. Genuinely. You made it happen.\"",
-        "result_text": "\"That's wonderful. You carried it from beginning to end.\"\n\nThe line went quiet for a moment. Jiyeon laughed softly. \"It finally feels real when you say it, oppa. I didn't call just anyone tonight.\"\n\n{name} watched rain travel down the window instead of answering. A first contract in Busan and a night in Seoul occupied the same call. For a moment, the year's distance narrowed to the width of a voice."
+        "result_text": "\"That's wonderful. You carried it from beginning to end.\"\n\nThe line went quiet for a moment. Jiyeon laughed softly. \"It finally feels real when you say it. I didn't call just anyone tonight.\"\n\n{name} watched the rain run down the window. Her first contract in Busan, a rainy evening in Seoul. It had been a year since he’d heard her laugh."
       },
       {
         "text": "\"Can I say I've missed you? After this long?\"",
@@ -222,11 +222,11 @@
   {
     "id": "arc_jiyeon_year4_seoul",
     "title": "Briefly in Seoul",
-    "description": "Jiyeon came up to Seoul for two days of continuing education. A KTX ticket back to Busan the next morning was folded into the side pocket of her bag.\n\nThey met not in some glittering Cheongdam café, but in a small place near {name}'s neighborhood.\n\nJiyeon watched the street for a long time. \"Seoul feels strangely unfamiliar. It's only been a year.\" She took two sips without setting down the cup.\n\n\"Still, having you here makes it feel like Seoul again, oppa.\"\n\nShe kept the line light, but one finger slowly traced the paper cup's seam. Tomorrow, she would be back in Busan.",
+    "description": "Jiyeon came up to Seoul for two days of continuing education. A KTX ticket back to Busan the next morning was folded into the side pocket of her bag.\n\nThey met not in some glittering Cheongdam café, but in a small place near {name}'s neighborhood.\n\nJiyeon watched the street for a long time. \"Seoul feels strangely unfamiliar. It's only been a year.\" She took two sips without setting down the cup.\n\n\"Still, having you here makes it feel like Seoul again.\"\n\nShe kept the line light, but one finger slowly traced the paper cup's seam. Tomorrow, she would be back in Busan.",
     "choices": [
       {
-        "text": "\"Come often then. I'll be waiting.\"",
-        "result_text": "\"Then come often. I'll be waiting.\"\n\nJiyeon looked up. She began with her usual poised smile, then let it soften half a beat later. \"May I come whenever I want?\" \"Whenever.\"\n\nThey walked together to the subway after leaving the café. The silence was not awkward. At the gate, Jiyeon adjusted the bag holding her Busan ticket. The promise to wait settled quietly on the shoulders of someone who still had to return."
+        "text": "\"Come back soon. I’ll be waiting.\"",
+        "result_text": "\"Come back soon. I’ll be waiting.\"\n\nJiyeon slowed down twice on the walk from the café to the station. At the turnstile she finally spoke.\n\n\"Say that last part again.\"\n\"I’ll be waiting?\"\n\"Just for me, this time. You can drop the polite ending.\"\n\nShe adjusted her bag and met his eyes.\n\n\"I’ll wait for you.\"\n\n\"Can I come again?\"\n\"My turn. I’ll come to you.\"\n\nShe pulled her card back from the reader. \"Then I’ll wait for you at Busan Station.\""
       },
       {
         "text": "\"Don't let this dismantle what you built in Busan. That's real, what you made there.\"",
@@ -241,15 +241,15 @@
   {
     "id": "arc_jiyeon_year5_return",
     "title": "Back to Seoul",
-    "description": "A photograph arrived from Jiyeon in Busan: the key to a new office, tagged with an address in Gangnam-gu, Seoul. Her message followed.\n\n\"I've decided to open a Seoul branch next month. The Busan office will keep operating.\"\n\nOne more line appeared. \"I wanted to tell you first, oppa.\"\n\n{name} reread the part that said she was not closing Busan to return. Jiyeon had built a name there and was carrying that name into a wider city.\n\nThough the key could not touch his hand, its metal looked cold. Their directions might meet again in the same place.",
+    "description": "Jiyeon sent a photo from Busan. The tag on a key bore an address in Gangnam, Seoul.\n\n\"I’m opening a Seoul branch next month. I’m keeping the Busan office too.\"\n\nA second shot followed. Her hand had shaken and half the address was a blur.\n\n\"I wanted you to see it first, oppa. Looks like I sent it twice.\"\n\n{name} zoomed in on the second photo. Someone had drawn a tiny star in the corner of the tag.",
     "choices": [
       {
-        "text": "\"See you in Gangnam. I'm on my way there too.\"",
-        "result_text": "\"See you in Gangnam. I'm on my way there too.\"\n\nAfter the read receipt, Jiyeon's answer arrived. \"Then I'll see you in Gangnam, oppa. For sure.\" The formality disappeared for the first time. The sentence was short, and therefore unmistakable.\n\n{name} saved the office address on his map. The familiar map of Seoul looked, for a moment, like another city."
+        "text": "\"See you in Gangnam. I’m heading that way too.\"",
+        "result_text": "\"See you in Gangnam. I’m heading that way too.\"\n\n\"It’s a date, oppa. Don’t forget.\"\n\nWhile {name} was saving the new address on the map, one more message came in.\n\n\"My turn to wait for you.\""
       },
       {
-        "text": "\"The decision has to be for you. It cannot be because of me.\"",
-        "result_text": "\"The decision has to be for you. It cannot be because of me.\"\n\nJiyeon answered after a pause. \"I know. It is for me. I'm more certain because I built something in Busan first. But you are one of the reasons, oppa.\"\n\n{name} did not try to correct the sentence. Her time in Busan had proved the difference between including someone in a reason and abandoning herself for him. The key in the photograph still rested beneath her own name."
+        "text": "\"You’re not coming to Seoul just for me, are you?\"",
+        "result_text": "\"You’re not coming to Seoul just for me, are you?\"\n\nIt took her a while to answer. \"I’m doing it because I want to. I just wanted you to be happy for me, oppa.\"\n\n{name} typed a line and erased it. Her profile picture changed to the new office key."
       }
     ]
   },
@@ -275,11 +275,11 @@
   {
     "id": "arc_jiyeon_year4_seoul_daeun",
     "title": "Briefly in Seoul (Two Hearts)",
-    "description": "Jiyeon came to Seoul. Two-day continuing education for licensed brokers.\n\nThe same café. Jiyeon spoke first. \"Seoul feels strangely unfamiliar. It's only been a year.\"\n\nAfter two sips of coffee, she added: \"Having you here makes it feel like Seoul again, oppa.\"\n\n{name} paused.\nKnew the weight of those words. And also — knew there was already someone else.",
+    "description": "Jiyeon came to Seoul. Two-day continuing education for licensed brokers.\n\nThe same café. Jiyeon spoke first. \"Seoul feels strangely unfamiliar. It's only been a year.\"\n\nAfter two sips of coffee, she added: \"Having you here makes it feel like Seoul again.\"\n\n{name} paused.\nKnew the weight of those words. And also — knew there was already someone else.",
     "choices": [
       {
         "text": "“I'm seeing someone.”",
-        "result_text": "Jiyeon set her cup down. “I know, oppa. I just meant seeing you makes it feel like I’m back in Seoul.”\n\n“Do you have class tomorrow too?” She nodded. There was a little coffee left. They both picked up their cups again."
+        "result_text": "Jiyeon set her cup down. “I know. I just meant seeing you makes it feel like I’m back in Seoul.”\n\n“Do you have class tomorrow too?” She nodded. There was a little coffee left. They both picked up their cups again."
       },
       {
         "text": "(Said nothing. Let her misread it.)",

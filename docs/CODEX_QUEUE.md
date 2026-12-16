@@ -67,7 +67,7 @@
 |---:|:---:|---|---|---|
 | 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | [x] 패드·저장·복장·두컷·답장·Mac 보관·[장면](ART_AI_AUDIT.md#컷-연결)·[장소](ART_AI_AUDIT.md#장소-배경)·이동·[가족CG23](ART_AI_AUDIT.md#가족-방문과-식탁) |
 | 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | W93 후속 대조 · F3 판정·F4 원고 |
-| 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 10경로 검수 · 3플랫폼 · 외부 플레이 대기 |
+| 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 10경로·첫 선택 패드 확인 · 3플랫폼 · 외부 플레이 대기 |
 | 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | 10월 8판 · 사람 감상 |
 | 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | 공개 UI 검수 · 서울 금색 포커스 |
 | 6 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | 영어 감수·CJK·회상 · 후반 경로 |
@@ -77,7 +77,7 @@
 | 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 18판 7결말 · D3 2회차 guardian |
 | 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 10경로 완료 · 실적 판독 체감 |
 | 12 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 16경로 완료 · 첫 대면 체감 |
-| 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | [~] 착수 — 지연 말투 / M5 사람 플레이 |
+| 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | 지연 말투 완료 / M5 사람 플레이 |
 | 14 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 맥 데모 12.01.2 · 감상은 843 |
 | 15 | [~] | ORDER-157 · 본편 일본어·중국어 전체 번역 | [157](queue_active/ORDER-157.md) | 새 번역 일시 중지 |
 | 16 | [~] | ORDER-149 · 프롤로그 세 비트의 강조·리듬 | [149](queue_active/ORDER-149.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
@@ -95,7 +95,7 @@
 
 [활성 L3 검수 대기 행 이어보기](CODEX_QUEUE_L3_PENDING.md) <!-- queue-index-include -->
 
-| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [x] [가을 약속](CHOICE_CONSEQUENCE_SYSTEM.md#p731) · Claude 검수 대기 |
+| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [~] [수첩과 결말](CHOICE_CONSEQUENCE_SYSTEM.md#book731) |
 
 ### legacy V2 보존선과 본편 M07~M60 관리선
 

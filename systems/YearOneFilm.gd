@@ -178,6 +178,39 @@ static func has_opened_broker() -> bool:
 	return preload("res://systems/GambleSettlement.gd").sessions(GameState.flags, ["trading_floor"]) > 0
 
 
+const FIRST_PAGE := "story_prologue_goal"
+const MOTIVES := {"notebook_motive_family": "open_family", "notebook_motive_proof": "open_proof",
+	"notebook_motive_survival": "open_survival"}
+
+
+static func opening_result(id: String, idx: int, source: String) -> String:
+	if id == FIRST_PAGE and idx in [0, 1, 2]:
+		return source + "\n\n" + line("open_date")
+	if id == "arc_y5_first_call" and idx == 0:
+		var meal: Variant = choice_receipt("story_prologue_meal").get("choice_index", -1)
+		if meal == 0 or meal == 1:
+			return source + " " + line("answer_meal_" + str(int(meal)))
+	return source
+
+
+# Live story only. A gallery replay must never borrow the current save's cash or motive.
+static func opening_page(id: String, source: String) -> String:
+	if id == "story_pressure":
+		var meal: Variant = choice_receipt("story_prologue_meal").get("choice_index", -1)
+		var gap := roundi(GameState.get_housing_expense() - GameState.money)
+		if gap > 0 and (meal == 0 or meal == 1):
+			return source + "\n\n" + line("open_paid" if meal == 0 else "open_pass") % preload("res://systems/LifeDecisions.gd").won(gap)
+	if id == "arc_intro_02_dad_call":
+		# Keep the calculation and incoming call on their original beats.
+		var beats := source.split("\n\n")
+		if beats.size() == 7:
+			for flag in MOTIVES:
+				if GameState.flags.get(flag, false):
+					beats[4] = line(MOTIVES[flag])
+					return "\n\n".join(beats)
+	return source
+
+
 static func first_broker_conversation(event_id: String, source: String) -> String:
 	if event_id != BROKER_CONVERSATION:
 		return source

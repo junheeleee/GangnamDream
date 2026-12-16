@@ -1,4 +1,5 @@
 extends Node
+const JIYEON_SPEECH := preload("res://systems/JiyeonSpeech.gd")
 
 const BUILD_FLAVOR := preload("res://systems/BuildFlavor.gd")
 const DEMO_CORE_LOOP_V2 := preload("res://systems/DemoCoreLoopV2.gd")
@@ -537,6 +538,9 @@ func _dictionary_has_only_string_keys(
 
 func _gallery_authored_selector_ids(event: Dictionary) -> Dictionary:
 	var authored: Dictionary = {}
+	for reading in JIYEON_SPEECH.READINGS:
+		if JIYEON_SPEECH.WORDS.data[reading].has(str(event.get("id", ""))):
+			authored[reading] = true
 	for map_key in [
 		"portrait_if_known", "cg_if_known", "description_if_known",
 		"description_if_held", "description_memory_if_known",

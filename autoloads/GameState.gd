@@ -1,4 +1,5 @@
 extends Node
+const JIYEON_SPEECH := preload("res://systems/JiyeonSpeech.gd")
 
 const PORTFOLIO_MATH := preload("res://systems/BranchBeats.gd")
 
@@ -2581,6 +2582,11 @@ func apply_choice(event, authored_choice) -> bool:
 	var cash_before_choice: float = money
 	var deposit_before_choice := housing_deposit(housing)
 	var id := str(event.get("id", ""))
+	# The goodbye choice itself can end the relationship. Bind the spoken
+	# register before applying effects and preserve it only on a valid receipt.
+	var speech := JIYEON_SPEECH.live(id) if receipt_choice_index >= 0 else ""
+	if not speech.is_empty():
+		choice = JIYEON_SPEECH.spoken_choice(id, receipt_choice_index, choice, speech)
 	var payment := {}
 	if id in ["recovery_relapse_test", "recovery_one_month_clean"] and _full_story_run():
 		choice = choice.duplicate(true)
@@ -2747,6 +2753,8 @@ func apply_choice(event, authored_choice) -> bool:
 		"language": LocaleManager.language,
 		"result": format_event_text(str(choice.get("result_text", ""))),
 	}
+	if not speech.is_empty():
+		event_entry[speech] = true
 	if workday_employed:
 		event_entry["workday_employed"] = true
 	if offer_phone_choice:

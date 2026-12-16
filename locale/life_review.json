@@ -1293,5 +1293,89 @@
     "ja": "式の夜、その手を握って、僕も緊張してると打ち明けた。",
     "zh-CN": "新婚那晚，我握着那只手，坦白说我也很紧张。",
     "zh-TW": "新婚那晚，我握著那隻手，坦白說我也很緊張。"
+  },
+  "unsent": {
+    "ko": "취직 축하한다는 말 한마디를 썼다 지우던 내가, 이젠 다은이 좋은 소식을 꺼내기도 전에 얼굴부터 알아본다.",
+    "en": "I used to type and erase a simple congratulations. Now I can tell Daeun has good news before she says a word.",
+    "ja": "就職おめでとう、と書いては消していた僕が、今ではダウンが口を開く前に、いい知らせだと顔でわかる。",
+    "zh-CN": "那时一句恭喜找到工作，我写了又删。如今多恩还没开口，我看她的脸就知道有好消息。",
+    "zh-TW": "那時一句恭喜找到工作，我寫了又刪。如今多恩還沒開口，我看她的表情就知道有好消息。"
+  },
+  "teaRing": {
+    "ko": "신혼 첫날 상자에서 꺼낸 컵 두 개. 어느 쪽이 내 건지 아직도 다은한테 물어본다.",
+    "en": "We still have the two mugs I unpacked on our wedding night. I still have to ask Daeun which is mine.",
+    "ja": "結婚した晩に箱から出したマグカップが二つ。どっちが僕のか、今もダウンに聞いている。",
+    "zh-CN": "新婚那晚从箱子里拿出的两个杯子，哪个是我的，我到现在还得问多恩。",
+    "zh-TW": "新婚那晚從箱子裡拿出來的兩個杯子，哪個是我的，我到現在還得問多恩。"
+  },
+  "newToMe": {
+    "ko": "결혼식 날 밤, 나도 낯설다고 털어놓자 다은이 참던 웃음을 터뜨렸다. 그제야 나도 웃었다.",
+    "en": "On our wedding night I admitted it felt strange to me too. Daeun let out a laugh. Then I could laugh too.",
+    "ja": "式の晩、僕も慣れないと言うとダウンがこらえていた笑いをこぼした。やっと僕も笑えた。",
+    "zh-CN": "新婚那晚，我说我也不习惯，多恩终于忍不住笑了。我这才跟着笑了起来。",
+    "zh-TW": "新婚那晚，我說我也不習慣，多恩終於忍不住笑了。我這才跟著笑了起來。"
+  },
+  "stamped": {
+    "ko": "지연이 부산에서 첫 계약을 따낸 날, 통화 내내 종이 넘기는 소리가 났다. 그날 찍은 도장이 어디쯤인지 이제는 안다.",
+    "en": "I could hear pages turning when Jiyeon called about her first deal in Busan. Now I know where on the page her seal went.",
+    "ja": "ジヨンが釜山で初めて契約を取った日、受話器の向こうでずっと紙をめくる音がした。今はどこに判を押したかもわかる。",
+    "zh-CN": "智妍在釜山签下第一单那天，电话里一直有翻纸的声音。如今我知道她的章盖在哪儿了。",
+    "zh-TW": "智妍在釜山簽下第一筆生意那天，電話裡一直有翻紙的聲音。如今我知道她的章蓋在哪裡了。"
+  },
+  "waitingGate": {
+    "ko": "부산행 표를 가방에 넣고 떠나던 지연에게 기다리겠다고 했다. 그때 서 있던 개찰구를 아직도 먼저 찾는다.",
+    "en": "I told Jiyeon I’d wait when she left with that ticket to Busan. I still look for the same turnstile first.",
+    "ja": "釜山行きの切符をかばんにしまったジヨンに、待ってると言った。今もあの改札を真っ先に探す。",
+    "zh-CN": "智妍把回釜山的车票收进包里那天，我说我会等她。如今我还是先找那道闸机。",
+    "zh-TW": "智妍把回釜山的車票收進包裡那天，我說我會等她。如今我還是先找那道閘門。"
+  },
+  "pillTime": {
+    "ko": "그 토요일엔 아버지 약 봉투에 적힌 시각을 다 읽어 드렸다. 정작 내 진료 시간은 놓쳤다.",
+    "en": "That Saturday I read Dad every time on his packets of pills. I missed my own appointment.",
+    "ja": "あの土曜は父の薬の袋に書かれた時間を一つずつ読み上げた。僕の診察には間に合わなかった。",
+    "zh-CN": "那个周六，我把药袋上的服药时间一一念给爸听。自己却没赶上看病。",
+    "zh-TW": "那個週六，我把藥袋上的服藥時間一一念給爸聽。自己卻沒趕上看診。"
+  },
+  "clinicTime": {
+    "ko": "떨리는 손으로 신분증을 내밀던 토요일. 대기 번호가 뜰 때까지 아버지 병동에 걸 시간을 세고 있었다.",
+    "en": "That Saturday my hand shook as I handed over my ID. Until my number came up, I kept counting the minutes left to call Dad’s ward.",
+    "ja": "土曜日、震える手で身分証を出した。番号が出るまで父の病棟に電話できる時間を数えていた。",
+    "zh-CN": "那个周六，我的手抖着递上证件。等叫号时，我一直算着还能不能赶上给爸的病房打电话。",
+    "zh-TW": "那個週六，我的手抖著遞上證件。等叫號時，我一直算著還能不能趕上打電話到爸爸的病房。"
+  },
+  "contractTime": {
+    "ko": "그 토요일에 계약서를 다 읽고 나니 병동 통화 시간이 지나 있었다. 빈 보증인 칸이 자꾸 눈에 밟혔다.",
+    "en": "By the time I finished reading the contract that Saturday, calling hours were over. I kept seeing the empty guarantor line.",
+    "ja": "あの土曜、契約書を読み終えると病棟の電話の時間は過ぎていた。空いた保証人欄が目に残った。",
+    "zh-CN": "那个周六，读完合同已经过了病房的通话时间。眼前总是浮现空着的担保人一栏。",
+    "zh-TW": "那個週六，讀完合約已經過了病房的通話時間。眼前總是浮現空白的保證人欄。"
+  },
+  "firstBite": {
+    "ko": "서울에 온 날엔 참치마요 하나를 들고 포장지 뜯는 순서부터 찾았다.",
+    "en": "My first day in Seoul I had to find the little numbers on a rice ball wrapper.",
+    "ja": "上京した日はツナマヨのおにぎりを手に、袋の開け方を探した。",
+    "zh-CN": "刚到首尔那天，我拿着金枪鱼饭团，找包装上标的拆封顺序。",
+    "zh-TW": "剛到首爾那天，我拿著鮪魚飯糰，找包裝上標的拆封順序。"
+  },
+  "noBite": {
+    "ko": "서울에 온 날 참치마요를 도로 올려놓은 진열대가 이 지도 한가운데 있었다.",
+    "en": "Right in the middle of the map was the shop where I put that rice ball back on my first day in Seoul.",
+    "ja": "地図の真ん中に、上京した日ツナマヨのおにぎりを棚に戻した店があった。",
+    "zh-CN": "地图正中间，就是我到首尔那天把饭团放回货架的那家店。",
+    "zh-TW": "地圖正中央，就是我到首爾那天把飯糰放回架上的那家店。"
+  },
+  "openAgain": {
+    "ko": "수첩에 적은 5년이 지났다. 첫 줄부터 다시 읽었다.",
+    "en": "The five years in my notebook were up. I started again at the first line.",
+    "ja": "手帳に書いた五年が過ぎた。一行目から読み返した。",
+    "zh-CN": "本子上写的五年过去了。我又从第一行读起。",
+    "zh-TW": "筆記本上寫的五年過去了。我又從第一行讀起。"
+  },
+  "firstCafe": {
+    "ko": "강남 카페에서 다은이 창밖을 보던 날엔 내가 여기 앉아도 되나 싶었다. 결혼식 날 밤에야 나도 낯설다고 말할 줄 알게 됐다.",
+    "en": "At that café in Gangnam, Daeun looked out the window and I wondered if I belonged there. It took me until our wedding night to say I felt out of place too.",
+    "ja": "江南のカフェでダウンが窓の外を見ていた日、僕はここに座っていいのかと思った。僕も慣れない、と口にできたのは結婚した晩だった。",
+    "zh-CN": "那天在江南的咖啡馆，多恩望着窗外，我却在想，自己能坐在这儿吗？直到新婚那晚，我才说出了那句“我也不习惯”。",
+    "zh-TW": "那天在江南的咖啡館，多恩望著窗外，我卻在想，自己可以坐在這裡嗎？直到新婚那晚，我才說出那句「我也不習慣」。"
   }
 }

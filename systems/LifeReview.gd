@@ -167,6 +167,40 @@ static func time_record(through: int) -> Dictionary:
 
 
 # Pair the keepsake with one concrete decision from the same thread.
+# The same photograph can open on a different moment. Use the scene actually
+# played, never a seed, an affection score or the player's job at graduation.
+static func _opening(page: String, ending_id: String) -> Dictionary:
+	match page:
+		"daeunEnd0":
+			if ending_id != "with_daeun" or GameState.flags.get("daeun_divorced", false):
+				return {}
+			if pick("arc_daeun_year4_together") == 1:
+				return {"line": LIFE.line("unsent"), "place": "subway"}
+			match pick("arc_daeun_wedding_night"):
+				0: return {"line": LIFE.line("teaRing"), "place": "daeun_newlywed_home"}
+				1:
+					if pick("callback_daeun_gangnam_first_echo") == 0:
+						return {"line": LIFE.line("firstCafe"), "place": "cafe"}
+					return {"line": LIFE.line("newToMe"), "place": "daeun_newlywed_home"}
+		"jiyeonEnd0":
+			if ending_id != "jiyeon_man":
+				return {}
+			if pick("arc_jiyeon_wedding_gap_decision") == 0 and pick("arc_jiyeon_year4_call") == 0:
+				return {"line": LIFE.line("stamped"), "place": "office"}
+			if pick("arc_jiyeon_year4_seoul") == 0:
+				return {"line": LIFE.line("waitingGate"), "place": "jiyeon_seoul_cafe_two_coffees"}
+		"familyEnd0":
+			match pick("arc_y4_three_promises_deal_only"):
+				0: return {"line": LIFE.line("pillTime"), "place": "changwon_hospital_room_empty"}
+				1: return {"line": LIFE.line("clinicTime"), "place": "hospital_night_intake_w164"}
+				2: return {"line": LIFE.line("contractTime"), "place": "meeting"}
+		"freeEnd0":
+			match pick("story_prologue_meal"):
+				0: return {"line": LIFE.line("firstBite"), "place": "convenience_night"}
+				1: return {"line": LIFE.line("noBite"), "place": "convenience_night"}
+	return {}
+
+
 static func _margin(road: String, page: String, ending_id: String, father: String) -> String:
 	if road == "jiyeon" and ending_id == "jiyeon_man":
 		match pick("arc_jiyeon_wedding_gap_decision"):
@@ -222,7 +256,9 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		shown.title = LIFE.line(focus + "Title")
 	var title: String = shown.get("title", "")
 	var after := PackedStringArray()
-	var autumn := preload("res://systems/YearFiveFilm.gd").autumn_memory()
+	const LAST_YEAR := preload("res://systems/YearFiveFilm.gd")
+	after.append_array(LAST_YEAR.first_night_pages())
+	var autumn := LAST_YEAR.autumn_memory()
 	if not autumn.is_empty():
 		_push(work, autumn.line, BOOK if autumn.place == "current_housing" else autumn.place, autumn.title)
 		after.append(autumn.after)
@@ -281,8 +317,11 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		shown.description = LIFE.line("bank") + "\n\n" + LIFE.line("jog")
 	const PATHS := preload("res://systems/LifePaths.gd")
 	var chosen := PATHS._chosen()
-	if chosen != "" and PATHS.book().get("pin", {}).get("road") == chosen:
-		work["margin"] = _margin(chosen, PATHS._page(chosen), id, father)
+	if chosen != "":
+		var page := PATHS._page(chosen)
+		work["opening"] = _opening(page, id)
+		if PATHS.book().get("pin", {}).get("road") == chosen:
+			work["margin"] = _margin(chosen, page, id, father)
 	PATHS.present(shown, work)
 	return shown
 

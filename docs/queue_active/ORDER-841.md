@@ -1,6 +1,6 @@
 # ORDER-841 — 연애: 다은·지연 루트 완성 기준(초안)과 측정 계획
 
-[~] 착수 — [지연 말투](../queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md#speech841)
+[x] [지연 말투·서울](../queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md#speech841)
 
 [x] 12/14 월말 만남·부산 5언어
 

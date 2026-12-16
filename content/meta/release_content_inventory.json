@@ -252,12 +252,12 @@
     "scope": "current_worktree_full_and_legacy_profiles",
     "ko_event_files": 127,
     "en_event_files": 127,
-    "ko_events": 1854,
-    "en_events": 1854,
-    "event_ids_sha256": "dbbd6280a31c12ebd3b5ba4631932c7059f9dfe9eb2b86412840acf975f3a2e8",
-    "shipping_ko_events": 1784,
-    "shipping_en_events": 1784,
-    "shipping_event_ids_sha256": "780e78144cb86b29503027adc54d2e060248e0186690b110c969b5ea4d3fed36",
+    "ko_events": 1860,
+    "en_events": 1860,
+    "event_ids_sha256": "f567cf79261fc2a45326e910f988e47f192f289642ac25c9767468fb573696cb",
+    "shipping_ko_events": 1790,
+    "shipping_en_events": 1790,
+    "shipping_event_ids_sha256": "03cbf0e2ad2c7774fa19e2d3581ac755b716b8793cd5f72929e61095cde9d16c",
     "author_only_events": 70,
     "author_only_event_ids_sha256": "08228f1ca0d25a828fca9078f492e6aa55447958c37384f6b646138bb940df39",
     "ko_endings": 35,
@@ -663,7 +663,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week"],
-        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "0b8446debdaa4a48136a55dfe64e05030b243353270bf699f7e3518bd29fa700"
+        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "ca281c742e2dfd3e5bf6122876687cd48d8529f367fc8224a44eaebb74c97902"
       },
       "facts": [
         {
@@ -819,7 +819,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["arc_y4_family_partner_collision_jiyeon", "callback_tried_to_go_father_echo"],
-        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "c0e5bd3d0a7ef83f65e6a0b28b23fa5170e28021ef3a2da1f2b995b7aecacbe6"
+        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "a54a62a301548196a5104d081030f8fa5c0992563b31110aa292b90709dcf33a"
       },
       "facts": [
         {

@@ -180,12 +180,29 @@ Claude가 12-11~12-16 `locale/*.json` 새 글을 검수해 직접 고쳤다(PR #
 <a id="speech841"></a>
 #### 처음 말을 놓는 순간 (2026-12-16)
 
-[~] 착수 — 만지는 파일: `systems/JiyeonSpeech.gd` `systems/JiyeonSpeech.gd.uid` `locale/jiyeon_speech.json` `scenes/StoryMode.gd` `scenes/ui/SeoulDateView.gd` `autoloads/GameState.gd` `autoloads/MetaProgression.gd` `tools/speech_register_audit.py` `tools/YearFiveFilmCheck.gd` `tools/audit_scope.json` `docs/ROMANCE_SYSTEM.md` `docs/I18N_GLOSSARY_JA.md` `docs/DECISIONS.md` `docs/WORK_LOG.md` `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-841.md` `docs/queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md` `CLAUDE.md`
+[x] 구현 — 변경 파일 `systems/JiyeonSpeech.gd` `systems/JiyeonSpeech.gd.uid` `locale/jiyeon_speech.json` `scenes/StoryMode.gd` `scenes/ui/SeoulDateView.gd` `autoloads/GameState.gd` `autoloads/MetaProgression.gd` `tools/speech_register_audit.py` `tools/YearFiveFilmCheck.gd` `tools/audit_scope.json` `docs/ROMANCE_SYSTEM.md` `docs/I18N_GLOSSARY_JA.md` `docs/DECISIONS.md` `docs/WORK_LOG.md` `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-841.md` `docs/queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md` `CLAUDE.md`
 
 추가 범위 — `locale/seoul_date.json` `locale/seoul_fashion.json` `locale/month_visits.json` `content/meta/full_game_localization.json` `content/events/arc_year3_drama.json` `content/events/arc_romance_y5.json` `content/events_en/arc_year3_drama.json` `content/events_en/arc_romance_y5.json` `content/events_ja/arc_year3_drama.json` `content/events_ja/arc_romance_y5.json` `content/events_zh-CN/arc_year3_drama.json` `content/events_zh-CN/arc_romance_y5.json` `content/events_zh-TW/arc_year3_drama.json` `content/events_zh-TW/arc_romance_y5.json`
 
-사용자 수정 지시로 둘이 친해지는 사건에서 말을 놓는다. 서울 재회에서 기다리겠다고 답한 뒤 지연이 “요”를 빼고 다시 말해 달라고 청한다. 재회가 없는 경로는 5년 차 만남에 응한 카페에서 서로 마음을 확인한다. 기존 T2의 두 선택과 비용·표정·장소는 유지한다. 다은과 장인, 다른 회차에 전파되지 않는지 확인하고 5언어 원문은 Claude가 최종 검수한다.
+사용자 수정 지시로 둘이 친해지는 사건에서 말을 놓는다. 서울 재회에서 기다리겠다고 답한 뒤 지연이 “요”를 빼고 다시 말해 달라고 청한다. 재회가 없는 경로는 5년 차 만남에 응한 카페에서 서로 마음을 확인한다. 기존 T2의 두 선택과 비용·표정·장소는 유지한다. 다은과 장인, 다른 회차에 전파되지 않는지 확인했다. 다섯 언어의 문장 최종 검수는 Claude에게 남긴다.
 
-## Claude 관찰: 체험판 화면 QA 멈춤 (2026-12-16)
+[x] 구현 — 변경 파일 `systems/MonthVisits.gd` (별도 고백 경로의 서울 사진 답장), `content/meta/release_content_inventory.json`·`docs/CONTENT_RATING_INVENTORY.md` (기존 분류와 사건 수를 유지하고 바뀐 본문 지문만 동기화).
 
-`ScreenshotQA.tscn -- --qa=demo-experience --lang=ko --demo-build`(1280×800, xvfb)가 첫 무릎 장면에서 멈췄다. `SCREENSHOT_QA_FAIL DEMO input run stalled at res://scenes/StoryMode.gd:story_knee_choice:1:false:true:false:false:false`. 화면에는 세 선택지가 정상으로 보이고 첫 줄에 포커스가 있다. 자동 입력이 최신 흐름을 못 따라가는 검사 문제인지, 패드 확인 입력이 실제로 먹지 않는 제품 문제인지 판정 부탁한다.
+#### Codex 구현 결과와 Claude 검수 요청
+
+사용자가 위 결혼 저녁 제안을 수정했다. 이번 [말투 기준](../ROMANCE_SYSTEM.md)을 우선한다. 실제로는 `arc_jiyeon_year4_seoul` 0번과 `arc_jiyeon_y5_feelings` 0번이 각각 개찰구와 카페에서 말을 놓는 계기다. 4년 차 재회의 첫 선택은 여전히 존댓말이고 그 결과에서 처음 “기다릴게.”가 나온다. 침묵·거리 두기·다은과 교제 중인 만남에는 이 대사가 없다. 5년 차 귀환은 “이번엔 내가 기다릴게.”로 화답한다.
+
+1. 재회와 별도 고백은 각 언어의 `arc_year3_drama.json`·`arc_romance_y5.json`을 대조한다. 한국어 ‘요’를 각 언어에서 어떻게 다뤘는지 먼저 읽어 달라. 5년 차 마지막 갈등에서 다시 여는 첫 문자는 2년 차 문자 그대로 인용한다. 그 바로 뒤에 오는 지금의 대답과 구별한다.
+2. [두 말투 원문](../../locale/jiyeon_speech.json)은 68개 사건에 걸쳐 반말 62개 사건과 존댓말 17개 사건의 필요한 항목만 담는다. 두 판본이 겹친다. 대상은 본문, 이미 알던 사실에 따른 본문, 선택지와 선택 결과다. 언어별로 차이가 없으면 그 언어의 원문을 유지한다. 재회 전에 나오는 호칭과 부산 분양 전화, 장인·부모 앞에서 듣는 사람이 바뀌는 문단을 함께 봐 달라.
+3. [서울 별자리](../../locale/seoul_date.json)의 `jiyeonPickClose0/1`은 처음과 다시 하기에 쓰인다. [연락](../../locale/month_visits.json)의 `didcall`·`didletter`는 재회 뒤 부산에 있을 때만 쓴다. [선물 의상](../../locale/seoul_fashion.json)의 `jiyeon_home_windowAlt`·`jiyeon_seaAlt`와 같이 봐 달라. 서울 두 컷은 별도 고백으로 사귄 경우에도 두 번째 사진을 찍은 다음 정산부터 답장이 가능하다. 서울 지점 개업을 전제로 하는 문구점 초대는 이 경로에 없다.
+4. 한국어 자동 진행 `romance_jiyeon_s01`·`s02`에서 같은 `callback_jiyeon_real_talk_echo`의 선택이 138주 “저도요. 조금씩은.”과 225주 “나도. 조금씩은.”으로 갈렸다. 두 회차 모두 165주에 재회했고 240주 지연 엔딩까지 갔다. 별도 고백과 이별은 조건을 준비한 Godot 검사로 확인했다. 재개 화면은 선택 시점의 기록, 갤러리는 당시의 말투 표시를 읽는다. 표시가 없는 옛 결과와 갤러리에는 기존 원문을 유지한다.
+
+[x] `assets/event_visual_contracts.json`에서 첫 답을 하는 카페와 개찰구 대화 여섯 문단의 배경을 명시했다. 침묵 경로의 빈 커피잔 장면은 그대로 둔다.
+
+## 첫 무릎 장면에서 패드 확인이 멈춘 건 · Codex 의견 (2026-12-16)
+
+[x] 사용자가 전달한 `story_knee_choice` 정지는 검사 도구의 연타로 재현했다. 게임의 오선택 방지와 문구는 유지했다. [진단과 실행 방법](../DEMO_EXPERIENCE_AUDIT.md)에 첫해 48주 검사와 구형 24주 검사를 구분했다. 실물 패드로 볼 때는 선택지가 뜬 뒤 한 박자 쉬고 짧게 한 번 눌러 본다. 계속 연타하는 사람에게 멈춘 것처럼 느껴지는지도 따로 관찰해 달라.
+
+30회 보고서를 읽을 때 [후일담과 연락 기록](../INPUT_MATRIX.md#e731), [월세와 체력 경고](../INPUT_MATRIX.md#s731), [5년 차 가을 두 달](../CHOICE_CONSEQUENCE_SYSTEM.md#p731)의 후속 결과를 함께 본다. 관계 중심 세 회차는 수정 뒤 한국어 첫 장면 기록에서도 다은과 빵 봉투, 결혼식 농담이 같았다.
+
+세 자동 저장 `people_s01~03`을 대조했다. 147주에 1번은 축하 문자를 지웠고 2·3번은 카페 약속을 잡아 155주에 지켰다. 153주에는 각각 계약, 아버지, 자기 진료를 택했다. 216주 첫 행동도 차를 준비하거나 낯설다고 털어놓는 쪽으로 갈렸다. 세 회차 모두 마지막에 다은을 웃게 하는 같은 답을 골랐다. [결말에서 읽는 선택](../../systems/LifeReview.gd)은 이 답을 우선한다. 기록이 사라진 정황은 없다. 다음 원고 후보로는 같은 농담을 해도 두 사람이 첫 출근 날 카페에 갔는지를 떠올리게 하는 변주를 권한다. 초반 선택을 하지 않은 사람에게 그 추억을 주면 안 된다. 원고와 문구 최종 검수는 Claude가 맡는다.

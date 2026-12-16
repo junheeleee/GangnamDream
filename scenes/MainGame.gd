@@ -7632,6 +7632,10 @@ func _begin_month_story_and_render():
 			_go_story_mode([career_source])
 			return
 		# The verdict, petition, health scenes and contracts keep their reserved weeks.
+		var night := YEAR_FIVE_FILM.first_night(GameState.turn)
+		if not night.is_empty() and FULL_STORY_FLOW.ready_to_advance():
+			_go_story_mode([night])
+			return
 		var morning := YEAR_FIVE_FILM.autumn(GameState.turn)
 		if not morning.is_empty() and FULL_STORY_FLOW.ready_to_advance():
 			_go_story_mode([morning])
@@ -22416,7 +22420,7 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	if _ending_finale_beat_index < _ending_work.get("beats", []).size():
 		art = ImageRegistry.get_background(_ending_work.images[_ending_finale_beat_index])
 		title = _ending_work.titles[_ending_finale_beat_index]
-	var keepsake: String = _ending_work.get("keepsake", "") if _ending_finale_beat_index == 0 else ""
+	var keepsake: String = _ending_work.get("keepsake", "") if _ending_finale_beat_index == _ending_work.get("keepsake_index", 0) else ""
 	if _fifth_print() != "": keepsake = _fifth_print()
 	if keepsake != "":
 		var print_view := TextureRect.new()

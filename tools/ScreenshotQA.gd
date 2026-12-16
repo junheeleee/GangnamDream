@@ -725,6 +725,7 @@ func _ready() -> void:
 		var pad_options := _apply_first_30_qa_options()
 		if str(pad_options.get("pad", "keyboard")) == "keyboard":
 			ControllerHints.force_brand_for_qa(ControllerHints.Brand.XBOX)
+		print("DEMO_EXPERIENCE legacy 24-week route. For the current 48-week demo run tools/run_year_one_demo.py.")
 		await _run_demo_input_route(lang, "gamepad", false, true)
 		return
 	if scope == QA_SCOPE_DEMO_KEYBOARD:
@@ -10198,6 +10199,13 @@ func _run_demo_input_route(
 					_record_demo_route_input(
 						reading_input_counts, reading_week_inputs, "story:tutorial")
 				elif bool(scene.get("_showing_choices")):
+					# Rapid prose confirms renew the accidental-choice guard. Leave a
+					# fresh press like FullGameRuntimeTrace, without bypassing input.
+					if input_mode != "mouse":
+						await get_tree().create_timer(0.25).timeout
+						if not is_instance_valid(scene) or scene != get_tree().current_scene \
+								or not scene.get("_showing_choices") or scene.get("_current") != current:
+							continue
 					var route_choice: Control = null
 					if full_run and FULL_ROUTE_STORY_CHOICE_OVERRIDES.has(event_id):
 						var choice_index := int(FULL_ROUTE_STORY_CHOICE_OVERRIDES[event_id])
@@ -10221,7 +10229,11 @@ func _run_demo_input_route(
 								await get_tree().process_frame
 						route_choice = get_viewport().gui_get_focus_owner() as Control
 					if route_choice != null:
-						await _activate_route_control(route_choice, input_mode)
+						var hold := float(route_choice.get_meta("hold_choice_seconds", 0.0))
+						if hold > 0.0 and input_mode != "mouse":
+							await _hold_route_accept(input_mode, hold)
+						else:
+							await _activate_route_control(route_choice, input_mode)
 						if full_run and FULL_ROUTE_STORY_CHOICE_OVERRIDES.has(event_id) \
 								and not bool(GameState.flags.get(
 									FULL_ROUTE_EXPECTED_PRODUCER_FLAG, false)):
@@ -11155,6 +11167,7 @@ func _run_demo_input_route(
 	MetaProgression.data = original_meta
 	_print_demo_route_input_profile(route_input_counts, route_week_inputs)
 	_print_required_route_input_profile(required_input_counts, required_week_inputs)
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	print("DEMO_INPUT_RUN_OK device=%s weeks=24 fast_inputs=%d required_inputs=%d events=%d start_job=unemployed end_job=%s axes=%d/%d exact_echo=%d bridges=%d key_events=%d mouse_events=%d gamepad_events=%d cutoff=cta" % [
 		input_mode, input_count, required_input_count, seen_events.size(),
 		str(GameState.current_job.get("id", "unemployed")),
@@ -11369,9 +11382,9 @@ func _demo_scene_flow_error(
 			return "Demo scene flow retained %d %s." % [count, str(defect_fields[field])]
 	var expected_weeks := {
 		"arc_first_job_week_convenience": 3,
-		# The route-specific first resume scene and the fixed Sangchul/Daeun roots
-		# own weeks 10-12; Hyunsu's quieter study beat returns before Jaehyuk.
-		"hyunsu_study_together": 18,
+		# MainGame permits W11–18. On this seeded no-holdings route the cafe
+		# callback and father's call occupy W13–14, leaving W15 for Hyunsu.
+		"hyunsu_study_together": 15,
 		"arc_hyunsu_night_talk": 20,
 	}
 	for event_id in expected_weeks:
@@ -12134,10 +12147,6 @@ func _run_core_loop_v2_input_route(
 							await _send_route_gamepad_axis(JOY_AXIS_LEFT_X, 1.0, 2.6)
 						else:
 							await _send_route_key(KEY_RIGHT, 2.6)
-					elif beat.get_script() == preload("res://scenes/fx/FeedBeat.gd") and (beat.get("params") as Dictionary).get("delete", false):
-						await _hold_route_accept(input_mode, float((beat.get("params") as Dictionary).get("seconds", 1.0)))
-					elif beat.name == &"TypeReplyBeat" and not (beat.get("_send") as Button).disabled:
-						await _hold_route_accept(input_mode, preload("res://scenes/fx/TypeReplyBeat.gd").SEND_SECONDS)
 					else:
 						await _advance_route_story(scene, input_mode)
 				elif bool(scene.get("_showing_choices")):
@@ -17356,7 +17365,23 @@ func _seoul_cycle_has_resolved_world_receipt(
 			return true
 	return false
 
-func _advance_route_story(_story: Node, input_mode: String) -> void:
+func _advance_route_story(story: Node, input_mode: String) -> void:
+	var beat := story.get("_interaction_beat") as Control
+	if is_instance_valid(beat) and input_mode != "mouse":
+		if bool(beat.get("_done")):
+			return
+		if is_instance_of(beat, preload("res://scenes/fx/HoldToAct.gd")):
+			await _hold_route_accept(input_mode, 2.6)
+			return
+		if beat.get_script() == preload("res://scenes/fx/FeedBeat.gd"):
+			var params: Dictionary = beat.get("params")
+			if params.get("delete", false):
+				await _hold_route_accept(input_mode, float(params.get("seconds", 1.0)))
+				return
+		if beat.get_script() == preload("res://scenes/fx/TypeReplyBeat.gd") \
+				and not (beat.get("_send") as Button).disabled:
+			await _hold_route_accept(input_mode, preload("res://scenes/fx/TypeReplyBeat.gd").SEND_SECONDS)
+			return
 	if input_mode == "mouse":
 		await _send_route_mouse_click(get_viewport().get_visible_rect().size * Vector2(0.5, 0.42))
 	elif input_mode == "keyboard":

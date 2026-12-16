@@ -1,4 +1,5 @@
 extends Control
+const JIYEON_SPEECH := preload("res://systems/JiyeonSpeech.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## StoryMode — 전체화면 비주얼노벨 화면
 ##
@@ -4107,6 +4108,23 @@ func _fail_closed_chapter5_language_refresh(event_id: String) -> bool:
 		call_deferred("_finish_all")
 	return true
 
+func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
+	var id := str(source.get("id", ""))
+	if not JIYEON_SPEECH.owns(id):
+		return source
+	var reading := ""
+	if _read_only_replay:
+		for key in JIYEON_SPEECH.READINGS:
+			if _gallery_selector_matches(id, key):
+				reading = key
+				break
+	elif result_page:
+		reading = JIYEON_SPEECH.at_result(id)
+	else:
+		reading = JIYEON_SPEECH.live(id)
+	return JIYEON_SPEECH.spoken_event(source, reading)
+
+
 func _localized_story_event(event_id: String) -> Dictionary:
 	if event_id.is_empty():
 		return {}
@@ -4117,8 +4135,8 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	if curation_year > 0:
 		localized = localized.duplicate(true)
 		localized["choices"] = GameState.build_year_scene_choices(curation_year)
-	return _chapter5_finale_event_with_reads(
-		_chapter5_causal_event_with_reads(localized))
+	return _spoken_event(_chapter5_finale_event_with_reads(
+		_chapter5_causal_event_with_reads(localized)), _pending_after_result)
 
 func _has_result_location_cut(event_id: String, choice_index: int) -> bool:
 	return (event_id == W8_FALLOUT and choice_index in [0, 1]) \
@@ -4267,6 +4285,7 @@ func _introduce_at_bus_stop(id: String, idx: int) -> bool:
 
 func _decision_result(id: String, idx: int, source: String) -> String:
 	if not _read_only_replay:
+		source = YEAR_ONE_CONTINUITY.opening_result(id, idx, source)
 		if id == YEAR_ONE_CONTINUITY.TEMPTATION_CLEAN and idx == 0 and GameState.turn == 8:
 			return source.get_slice("\n\n", 0)
 		if id == RECRUIT.OFFER and idx == 0 and GameState.flags.has(RECRUIT.PREP):
@@ -5236,6 +5255,9 @@ func _live_gallery_selector_matches(event: Dictionary) -> Array[String]:
 	var matches: Array[String] = []
 	var id := str(event.get("id", ""))
 	var recorded := _w157_recorded_selector(id)
+	var reading := JIYEON_SPEECH.live(id)
+	if not reading.is_empty():
+		_append_gallery_selector(matches, reading)
 	for map_key in ["portrait_if_known", "cg_if_known", "description_if_known"]:
 		var raw_map: Variant = event.get(map_key, {})
 		if not raw_map is Dictionary:
@@ -5795,7 +5817,9 @@ func _load_next_event():
 			_next_transition_mode = ""
 			_next_transition_contract = {}
 			continue
-		_current = finale_event
+		var resuming_result: bool = _pending_restore_context.get("phase") == "result" \
+			and _pending_restore_context.get("event_id") == event_id
+		_current = _spoken_event(finale_event, resuming_result)
 		# Every stateful result resume, not only a state-variant migration,
 		# must be bound to the exact applied option before any result prose is
 		# rendered. A mismatched save is skipped rather than reopened for choice.
@@ -6267,6 +6291,7 @@ func _resolved_story_description(event: Dictionary) -> String:
 	var desc_raw: String = str(event.get("description", ""))
 	var event_id := str(event.get("id", ""))
 	if not _read_only_replay:
+		desc_raw = YEAR_ONE_CONTINUITY.opening_page(event_id, desc_raw)
 		desc_raw = YEAR_ONE_CONTINUITY.first_broker_conversation(event_id, desc_raw)
 		if event_id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and not YEAR_ONE_CONTINUITY.has_first_name():
 			var paragraphs := desc_raw.split("\n\n")

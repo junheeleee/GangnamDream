@@ -21,6 +21,7 @@ func _ready() -> void:
 	AudioManager.sfx_enabled = false
 	_check_receipts()
 	_check_time_record()
+	_check_notebook()
 	_check_shifts()
 	_check_couple()
 	_check_markets()
@@ -37,6 +38,48 @@ func _ready() -> void:
 	if _failures.is_empty():
 		print("LIFE_REVIEW_OK locales=5 dated_family=2 contract=3 idempotent mastery losses wedding founder")
 	get_tree().quit(0 if _failures.is_empty() else 1)
+
+
+func _check_notebook() -> void:
+	const OPEN := preload("res://systems/YearOneFilm.gd")
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		reset_life(1)
+		var echoes := {}
+		for choice in 3:
+			var motive: String = ["notebook_motive_family", "notebook_motive_proof", "notebook_motive_survival"][choice]
+			GameState.flags[motive] = true
+			var source := str(DataRegistry.find_event("arc_intro_02_dad_call").description)
+			var revised := OPEN.opening_page("arc_intro_02_dad_call", source)
+			_expect(revised != source and revised.ends_with(source.split("\n\n")[-1]), "lost calculation or call " + lang)
+			echoes[revised] = true
+			GameState.flags.erase(motive)
+		_expect(echoes.size() == 3, "same reason for three wishes")
+		for meal in 2:
+			GameState.event_log = [{"event_id":"story_prologue_meal", "turn":1, "choice_index":meal}]
+			GameState.money = 498800 if meal == 0 else 500000
+			var gap := 151200 if meal == 0 else 150000
+			_expect(LIFE.won(gap) in OPEN.opening_page("story_pressure", "rent"), "wrong rent gap " + lang)
+			_expect(OPEN.line("answer_meal_" + str(meal)) in OPEN.opening_result("arc_y5_first_call", 0, "meal"), "wrong supper " + lang)
+			_expect(OPEN.opening_result("arc_y5_first_call", 1, "bye") == "bye", "conversation after hanging up")
+		reset_life(240)
+		var places := {}
+		for scenario in 3:
+			GameState.event_log = [{"event_id":"arc_daeun_year4_together","turn":147,"choice_index":int(scenario==0)},
+				{"event_id":"arc_daeun_wedding_night","turn":216,"choice_index":int(scenario==1)}]
+			if scenario == 1:
+				GameState.event_log.append({"event_id":"callback_daeun_gangnam_first_echo","turn":155,"choice_index":0})
+			var scene := REVIEW._opening("daeunEnd0","with_daeun")
+			_expect(not scene.is_empty() and not scene.line.is_empty(), "Daeun opening missing " + lang)
+			places[scene.place] = true
+			_expect(REVIEW._opening("daeunEnd0","ordinary_life").is_empty(), "wrong ending")
+		_expect(places.size()==3, "Daeun opening repeated")
+		GameState.flags.daeun_divorced = true
+		_expect(REVIEW._opening("daeunEnd0","with_daeun").is_empty(), "divorced couple")
+		GameState.event_log = []
+		_expect(REVIEW._opening("familyEnd0","ordinary_life").is_empty(), "invented memory")
+	LocaleManager.set_language("ko")
+	print("NOTEBOOK_OK rent=2 wishes=3 places=3 locales=5")
 
 
 func _check_time_record() -> void:
