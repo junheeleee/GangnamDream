@@ -76,8 +76,8 @@ func _promises() -> void:
 				var start := AFTER.text("saturday").split("\n\n", false).size()
 				var middle := "clinic" if family.ends_with("_only") else "date"
 				var memory: String = ["ward", middle, "deal"][option]
-				var location: String = ["changwon_hospital_room_empty",
-					"hospital_night_intake_w164" if middle == "clinic" else "convenience_rear_table_clear", "meeting"][option]
+				var location: String = ["park_bench_day",
+					"hospital_night_intake_w164" if middle == "clinic" else "convenience_afternoon_exterior", "meeting"][option]
 				var finish := start + AFTER.text(memory).split("\n\n", false).size()
 				_expect(day.places.get(start) == location and day.places.get(finish) == day.bg, "Saturday cut " + lang)
 				_expect(day.text.split("\n\n", false)[finish] == AFTER.text("saturday_end").split("\n\n")[0], "late cue " + lang)

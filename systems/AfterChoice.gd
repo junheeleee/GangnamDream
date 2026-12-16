@@ -178,8 +178,8 @@ static func _day(week: int) -> Dictionary:
 			if choice in [0, 1, 2]:
 				var memory: String = ["ward", middle, "deal"][choice]
 				return _scene("saturday", ["saturday", memory, "saturday_end"], "street_day", {
-					"clinic": "hospital_night_intake_w164", "date": "convenience_rear_table_clear",
-					"deal": "meeting", "ward": "changwon_hospital_room_empty"})
+					"clinic": "hospital_night_intake_w164", "date": "convenience_afternoon_exterior",
+					"deal": "meeting", "ward": "park_bench_day"})
 		158:
 			if answer("hold") >= 0:
 				return _scene("friend", [_part("hold", "return_help", "return_no"), "return_end"])
