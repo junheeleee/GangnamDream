@@ -1,5 +1,7 @@
 # ORDER-839 — 투자 매매 화면: 장면에서 여는 월간 운용
 
+[~] [투자 차트](../queue_archive/ORDER-839-CHART.md)
+
 [x] 첫해 경마 · macOS 2026.12.12.5. W33 관전 0원/마권 −1만원, W34 한 방문 3경주, W41 3번 말. W48 「3번 마권」·「전적 게시판」·「분식집 창가」. 홀덤·정선 기록 보존. 5언어 W48→본편 W49. ~/Downloads/GangnamDream-YearOne-Racing-2026-12-12/playthroughs-final/index.html.
 
 
