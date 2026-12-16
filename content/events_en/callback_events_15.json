@@ -2,30 +2,30 @@
   {
     "id": "callback_jiyeon_apology_made_echo",
     "title": "After the Apology to Jiyeon",
-    "description": "Two months since you apologized to Jiyeon.\nShe said 'It's fine.'\nToday Jiyeon reached out to ask to meet.",
+    "description": "Two months since he apologized to Jiyeon.\nShe said 'It's fine.'\nToday Jiyeon reached out to ask to meet.",
     "choices": [
       {
         "text": "Meet her",
-        "result_text": "You met.\nThe first meeting after an apology — was different."
+        "result_text": "They met.\nThe first meeting after an apology — was different."
       },
       {
         "text": "Still a bit awkward. Suggest next time.",
-        "result_text": "You said 'Let's meet soon.'\nShe said 'Sure.'\nAwkwardness doesn't go away by avoiding it."
+        "result_text": "He said 'Let's meet soon.'\nShe said 'Sure.'\nAwkwardness doesn't go away by avoiding it."
       }
     ]
   },
   {
     "id": "callback_jiyeon_mentor_track_echo",
     "title": "Jiyeon's Network",
-    "description": "Three months since you started treating Jiyeon as a kind of mentor.\nSince then, someone she introduced you to had stayed in touch.\nToday they brought a proposal.",
+    "description": "Three months since he started treating Jiyeon as a kind of mentor.\nSince then, someone she introduced him to had stayed in touch.\nToday they brought a proposal.",
     "choices": [
       {
         "text": "Hear the proposal",
-        "result_text": "You heard it.\nIt had come through Jiyeon."
+        "result_text": "He heard it.\nIt had come through Jiyeon."
       },
       {
         "text": "Ask Jiyeon about it first before deciding",
-        "result_text": "You asked Jiyeon first.\nShe replied 'They're trustworthy.'"
+        "result_text": "He asked Jiyeon first.\nShe replied 'They're trustworthy.'"
       }
     ]
   },
@@ -36,11 +36,11 @@
     "choices": [
       {
         "text": "Listen quietly",
-        "result_text": "You listened for a long time.\nJiyeon kept talking — as she talked, more came out.\nTrust takes a long time to build — and a moment to spend."
+        "result_text": "He listened for a long time.\nJiyeon kept talking — as she talked, more came out."
       },
       {
         "text": "Think through it with her",
-        "result_text": "You talked it through together.\nJiyeon said 'There aren't many people I can say this to.'"
+        "result_text": "They talked it through together.\nJiyeon said 'There aren't many people I can say this to.'"
       }
     ]
   },
@@ -51,11 +51,11 @@
     "choices": [
       {
         "text": "Listen well this time too",
-        "result_text": "You listened.\nJiyeon said, 'Talking to you is easy, oppa.'"
+        "result_text": "He listened.\nJiyeon said, 'Talking to you is easy, oppa.'"
       },
       {
         "text": "Open up honestly yourself too",
-        "result_text": "You were honest too.\nWhen one side opens — the other does too. That's conversation."
+        "result_text": "He was honest too."
       }
     ]
   },
@@ -107,52 +107,52 @@
   {
     "id": "callback_jiyeon_gratitude_returned_echo",
     "title": "Gratitude Returned",
-    "description": "What you'd done for Jiyeon — came back in an unexpected way.\nToday Jiyeon did something for you first.",
+    "description": "What he'd done for Jiyeon — came back in an unexpected way.\nToday Jiyeon did something for him first.",
     "choices": [
       {
         "text": "Receive it with gratitude",
-        "result_text": "You received it gratefully.\nThe timing of when giving comes back — can't be predicted."
+        "result_text": "He received it gratefully.\nThe timing of when giving comes back — can't be predicted."
       },
       {
         "text": "\"You didn't have to.\"",
-        "result_text": "'You didn't need to do this,' you said.\nJiyeon said 'I wanted to.'"
+        "result_text": "'You didn't need to do this,' he said.\nJiyeon said 'I wanted to.'"
       }
     ]
   },
   {
     "id": "callback_daeun_bond_deepened_echo",
     "title": "The Deepened Connection",
-    "description": "Two months since you felt the bond with Daeun had deepened.\nToday Daeun called, voice heavy.\n\"Minjun-ssi. I'm having a rough time right now.\"",
+    "description": "Two months since he felt the bond with Daeun had deepened.\nToday Daeun called, voice heavy.\n\"Minjun-ssi. I'm having a rough time right now.\"",
     "choices": [
       {
         "text": "\"I can come out now. Where are you?\"",
-        "result_text": "You went.\nDaeun said 'You didn't have to come out.'\n'I did,' you said."
+        "result_text": "He went.\nDaeun said 'You didn't have to come out.'\n'I did,' he said."
       },
       {
         "text": "Listen over the phone",
-        "result_text": "You listened on the phone.\nAn hour passed.\nAt the end Daeun said 'Thank you.'"
+        "result_text": "He listened on the phone.\nAn hour passed.\nAt the end Daeun said 'Thank you.'"
       }
     ]
   },
   {
     "id": "callback_daeun_second_date_echo",
     "title": "The Second Time",
-    "description": "A month since you met Daeun alone for the second time.\nToday Daeun proposed a third.",
+    "description": "A month since he met Daeun alone for the second time.\nToday Daeun proposed a third.",
     "choices": [
       {
         "text": "\"Sure.\" Reply right away.",
-        "result_text": "You said 'Sure.' right away.\nA third one became real."
+        "result_text": "He said 'Sure.' right away.\nA third one became real."
       },
       {
         "text": "\"Let me check my schedule and get back to you.\"",
-        "result_text": "You checked.\nYou were free.\nYou replied."
+        "result_text": "He checked.\nHe was free.\nHe replied."
       }
     ]
   },
   {
     "id": "callback_daeun_honest_echo",
     "title": "Being Honest with Daeun",
-    "description": "Two months since you told Daeun something honestly.\nIt wasn't easy to say.\nToday Daeun looked back on that day.",
+    "description": "Two months since he told Daeun something honestly.\nIt wasn't easy to say.\nToday Daeun looked back on that day.",
     "choices": [
       {
         "text": "\"It wasn't easy to say.\"",
@@ -160,7 +160,7 @@
       },
       {
         "text": "\"I just felt like I had to.\"",
-        "result_text": "'I felt like I should say it,' you said.\nDaeun replied 'Not many people are like that.'"
+        "result_text": "'I felt like I should say it,' he said.\nDaeun replied 'Not many people are like that.'"
       }
     ]
   }

@@ -66,7 +66,7 @@
       },
       {
         "text": "Just take the IV and leave again. Can't stop now",
-        "result_text": "The doctor objected. The nurse took a consent form.\n'Discharge against medical advice.'\n\nLegs wobbled slightly walking out the hospital door.\n\nA warning ignored twice — isn't a warning the third time.\n{name} knew that. Knew it and walked.\n\nSeoul doesn't teach you how to stop.\nUntil the body teaches you directly."
+        "result_text": "The doctor objected. The nurse took a consent form.\n'Discharge against medical advice.'\n\nLegs wobbled slightly walking out the hospital door.\n\nA warning ignored twice — isn't a warning the third time.\n{name} knew that. Knew it and walked.\n\nSeoul doesn't teach him how to stop.\nUntil the body teaches him directly."
       }
     ]
   },
@@ -88,7 +88,7 @@
   {
     "id": "callback_happy_yes",
     "title": "That Night's Answer — Yes",
-    "description": "The question came again. No particular reason. At night.\n\nAre you happy?\n\nAnswered it once before. That night, the answer was 'yes.'\n\nTime has passed since. The bank account, the body, the people — all different now.\n\nAnd now?",
+    "description": "The question came again. No particular reason. At night.\n\nIs he happy?\n\nAnswered it once before. That night, the answer was 'yes.'\n\nTime has passed since. The bank account, the body, the people — all different now.\n\nAnd now?",
     "choices": [
       {
         "text": "Still yes",
@@ -96,14 +96,14 @@
       },
       {
         "text": "...Now I don't know",
-        "result_text": "Back then the answer was yes.\n\nTallied what had changed. More money than back then. And yet.\n\nFelt like something got left behind somewhere.\nWhere — finding that became the homework for the time that's left."
+        "result_text": "Back then the answer was yes.\n\nTallied what had changed. More money than back then. And yet.\n\nFelt like something got left behind somewhere."
       }
     ]
   },
   {
     "id": "callback_happy_no",
     "title": "That Night's Answer — No",
-    "description": "The question came again. No particular reason. At night.\n\nAre you happy?\n\nAnswered it once before. That night, the answer was 'no.'\n\nGave that answer and kept running anyway. Didn't stop.\n\nAnd now?",
+    "description": "The question came again. No particular reason. At night.\n\nIs he happy?\n\nAnswered it once before. That night, the answer was 'no.'\n\nGave that answer and kept running anyway. Didn't stop.\n\nAnd now?",
     "choices": [
       {
         "text": "Now — it's a little different",
@@ -126,7 +126,7 @@
       },
       {
         "text": "Now there's an answer — no",
-        "result_text": "'Don't know' became 'no.'\n\nStrangely — it was a relief.\n\n'Don't know' was fog. 'No' is a coordinate.\nWith a coordinate, you can set a direction.\n\nWhat's wrong is visible now.\nThe remaining time is for fixing it.\n\n'No' — turned out to be a usable starting point."
+        "result_text": "'Don't know' became 'no.'\n\nStrangely — it was a relief.\n\n'Don't know' was fog. 'No' is a coordinate.\nWith a coordinate, you can set a direction.\n\nWhat's wrong is visible now.\nThe remaining time is for fixing it."
       }
     ]
   },

@@ -39,7 +39,7 @@
     "choices": [
       {
         "text": "예상했던 결과다",
-        "result_text": "예상했다.\n파헤쳐봤기 때문에 보였던 것이다.",
+        "result_text": "예상했다.",
         "effects": {
           "mental": 3,
           "investment_skill": 2
@@ -124,7 +124,7 @@
     "choices": [
       {
         "text": "계속 키워나가다",
-        "result_text": "계속 했다.\n안정적인 의뢰처 하나—가장 중요한 토대가 된다.",
+        "result_text": "계속 했다.",
         "effects": {
           "mental": 3,
           "money": 200000,
@@ -154,7 +154,7 @@
     "choices": [
       {
         "text": "계속하다",
-        "result_text": "계속하기로 했다.\n한 명—이 시작이다.",
+        "result_text": "계속하기로 했다.",
         "effects": {
           "mental": 3,
           "reputation": 1
@@ -241,7 +241,7 @@
     "choices": [
       {
         "text": "만나다",
-        "result_text": "만났다.\n다시 이어진 것—두 사람 모두 원했기 때문이다.",
+        "result_text": "만났다.",
         "effects": {
           "mental": 3
         },
@@ -308,7 +308,7 @@
     "choices": [
       {
         "text": "앞질렀다는 걸 확인하다",
-        "result_text": "앞질렀다.\n시기를 연료로 쓰기로 했을 때—이 결과가 목적지였다.",
+        "result_text": "앞질렀다.",
         "effects": {
           "mental": 4,
           "intelligence": 1

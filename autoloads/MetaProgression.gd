@@ -113,7 +113,7 @@ const ALL_TITLES := [
 	{"id":"burnout_survivor",   "name":"번아웃 생존자",     "cat":"메타", "rare":"common",
 	 "desc":"번아웃 엔딩을 경험했다. 열심히 사는 것의 대가를 배웠다."},
 	{"id":"ordinary_end_title", "name":"평범한 행복",       "cat":"메타", "rare":"uncommon",
-	 "desc":"ordinary_life 엔딩. 평범함도 하나의 성취다."},
+	 "desc":"'그냥 사람' 엔딩을 경험했다. 평범함도 하나의 성취다."},
 	# ── 미니게임 마스터리 ──
 	{"id":"holdem_master_title","name":"홀덤 무법자",       "cat":"미니게임", "rare":"rare",
 	 "desc":"지하 홀덤 클럽 15판 이상. 이제 패를 읽는다기보다, 상대를 읽는다."},
@@ -184,13 +184,13 @@ const TITLE_EN := {
 	"social_king_title": {"name":"Familiar Seats", "cat":"Relationships", "desc":"Around Seoul, people began greeting you first and making room when you arrived."},
 	"loner_title": {"name":"Evenings Walked Alone", "cat":"Relationships", "desc":"Even on evenings when no one came to mind to call, walking alone had become familiar."},
 	"stress_survivor": {"name":"The Next Morning", "cat":"Lifestyle", "desc":"A night when it was hard to hold yourself together passed, and the next morning still came."},
-	"first_10m_title": {"name":"First KRW 10M", "cat":"Assets", "desc":"KRW 10 million cash. For the first time in Seoul, you could breathe."},
-	"first_100m_title": {"name":"First KRW 100M", "cat":"Assets", "desc":"KRW 100 million net worth. Something changed. Or maybe nothing did."},
+	"first_10m_title": {"name":"First KRW 10M", "cat":"Assets", "desc":"Ten million won in cash. For the first time in Seoul, you could breathe."},
+	"first_100m_title": {"name":"First KRW 100M", "cat":"Assets", "desc":"A hundred million won in net worth. Something changed. Or maybe nothing did."},
 	"five_runs_title": {"name":"Five Lives", "cat":"Meta", "desc":"Lived five lives all the way through. Each one was different."},
 	"ten_runs_title": {"name":"Ten Lives", "cat":"Meta", "desc":"Lived ten lives. The city's recurring patterns are starting to show."},
-	"gangnam_dream_title": {"name":"Gangnam Dream Achiever", "cat":"Meta", "desc":"KRW 3 billion net worth. You achieved the Gangnam Dream. What do you dream of next?"},
+	"gangnam_dream_title": {"name":"Gangnam Dream Achiever", "cat":"Meta", "desc":"Three billion won in net worth. You achieved the Gangnam Dream. What do you dream of next?"},
 	"burnout_survivor": {"name":"Burnout Survivor", "cat":"Meta", "desc":"Experienced the burnout ending. You learned the price of trying too hard."},
-	"ordinary_end_title": {"name":"Ordinary Happiness", "cat":"Meta", "desc":"Ordinary Life ending. Even normalcy can be an achievement."},
+	"ordinary_end_title": {"name":"Ordinary Happiness", "cat":"Meta", "desc":"Reached the 'Just a Person' ending. Even an ordinary life is an achievement."},
 	"holdem_master_title": {"name":"Hold'em Outlaw", "cat":"Mini-Games", "desc":"Played 15 or more underground hold'em games. You read people now, not cards."},
 	"racetrack_master_title": {"name":"Racetrack Ghost", "cat":"Mini-Games", "desc":"Bet on 15 or more races. Form lies sometimes. Now you know that too."},
 	"scalping_master_title": {"name":"Scalper", "cat":"Mini-Games", "desc":"Scalped 15 or more times. Buy and sell within a minute. Your hands remember."},
@@ -761,10 +761,10 @@ func _localized_title(title: Dictionary) -> Dictionary:
 			localized["desc"] = LocaleManager.ui("잔고가 마이너스까지 내려갔다 돌아왔다.", "Your balance went below zero and came back.")
 		"first_10m_title":
 			localized["name"] = LocaleManager.ui("첫 1000만원", "First KRW 10M")
-			localized["desc"] = LocaleManager.ui("현금 1000만원. 서울에서 처음으로 숨이 트이는 느낌이었다.", "KRW 10 million cash. For the first time in Seoul, you could breathe.")
+			localized["desc"] = LocaleManager.ui("현금 1000만원. 서울에서 처음으로 숨이 트이는 느낌이었다.", "Ten million won in cash. For the first time in Seoul, you could breathe.")
 		"first_100m_title":
 			localized["name"] = LocaleManager.ui("첫 1억", "First KRW 100M")
-			localized["desc"] = LocaleManager.ui("총자산 1억. 뭔가 달라지는 것 같기도 하고 아닌 것 같기도 하다.", "KRW 100 million net worth. Something changed. Or maybe nothing did.")
+			localized["desc"] = LocaleManager.ui("총자산 1억. 뭔가 달라지는 것 같기도 하고 아닌 것 같기도 하다.", "A hundred million won in net worth. Something changed. Or maybe nothing did.")
 		"five_runs_title":
 			localized["name"] = LocaleManager.ui("다섯 번의 인생", "Five Lives")
 			localized["desc"] = LocaleManager.ui("다섯 번의 삶을 끝까지 살아냈다. 매번 달랐다.", "Lived five lives all the way through. Each one was different.")
@@ -773,13 +773,13 @@ func _localized_title(title: Dictionary) -> Dictionary:
 			localized["desc"] = LocaleManager.ui("열 번을 살았다. 이제 이 도시의 반복되는 얼굴이 보이기 시작한다.", "Lived ten lives. The city's recurring patterns are starting to show.")
 		"gangnam_dream_title":
 			localized["name"] = LocaleManager.ui("강남드림 달성자", "Gangnam Dream Achiever")
-			localized["desc"] = LocaleManager.ui("총자산 30억. 강남드림을 이뤘다. 다음엔 뭘 꿈꿔야 할까.", "KRW 3 billion net worth. You achieved the Gangnam Dream. What do you dream of next?")
+			localized["desc"] = LocaleManager.ui("총자산 30억. 강남드림을 이뤘다. 다음엔 뭘 꿈꿔야 할까.", "Three billion won in net worth. You achieved the Gangnam Dream. What do you dream of next?")
 		"burnout_survivor":
 			localized["name"] = LocaleManager.ui("번아웃 생존자", "Burnout Survivor")
 			localized["desc"] = LocaleManager.ui("번아웃 엔딩을 경험했다. 열심히 사는 것의 대가를 배웠다.", "Experienced the burnout ending. You learned the price of trying too hard.")
 		"ordinary_end_title":
 			localized["name"] = LocaleManager.ui("평범한 행복", "Ordinary Happiness")
-			localized["desc"] = LocaleManager.ui("ordinary_life 엔딩. 평범함도 하나의 성취다.", "Ordinary Life ending. Even normalcy can be an achievement.")
+			localized["desc"] = LocaleManager.ui("'그냥 사람' 엔딩을 경험했다. 평범함도 하나의 성취다.", "Reached the 'Just a Person' ending. Even an ordinary life is an achievement.")
 		"holdem_master_title":
 			localized["name"] = LocaleManager.ui("홀덤 무법자", "Hold'em Outlaw")
 			localized["desc"] = LocaleManager.ui("지하 홀덤 클럽 15판 이상. 이제 패를 읽는다기보다, 상대를 읽는다.", "Played 15 or more underground hold'em games. You read people now, not cards.")

@@ -2,7 +2,7 @@
   "1": {
     "background": "goshiwon_hallway",
     "ko": "밤 열한 시, 고시원 공용 냉장고 문을 열었다. 칸마다 이름을 쓴 테이프가 붙어 있었다. {name}의 칸에는 반쯤 남은 김치통과 달걀 두 개가 있었다.\n\n복도 끝 방에서 누군가 라디오를 작게 틀어 놓았다. 내일 아침은 영하 9도라고 했다. {name}은 달걀 하나를 꺼냈다가 도로 넣었다. 내일 아침 몫이었다.\n\n냉장고 문이 닫히자 복도 형광등이 한 번 깜빡였다.",
-    "en": "At eleven at night, he opened the shared refrigerator in the gosiwon. Every shelf had a strip of tape with a name on it. On {name}'s shelf: a half-empty kimchi tub and two eggs.\n\nSomeone at the end of the hall had a radio on low. Tomorrow morning would be minus nine. {name} took out an egg, then put it back. That one was for tomorrow.\n\nWhen the refrigerator door shut, the hallway light flickered once.",
+    "en": "At eleven at night, he opened the shared refrigerator in the goshiwon. Every shelf had a strip of tape with a name on it. On {name}'s shelf: a half-empty kimchi tub and two eggs.\n\nSomeone at the end of the hall had a radio on low. Tomorrow morning would be minus nine. {name} took out an egg, then put it back. That one was for tomorrow.\n\nWhen the refrigerator door shut, the hallway light flickered once.",
     "ja": "夜十一時、コシウォンの共用冷蔵庫を開けた。段ごとに名前を書いたテープが貼ってあった。{name}の段には、半分残ったキムチの容器と卵が二つ。\n\n廊下の奥の部屋で、誰かがラジオを小さくつけていた。明日の朝は氷点下9度だという。{name}は卵を一つ取り出しかけて、元に戻した。明日の朝の分だった。\n\n冷蔵庫の扉が閉まると、廊下の蛍光灯が一度ちらついた。",
     "zh-CN": "晚上十一点，他打开考试院的公用冰箱。每一层都贴着写了名字的胶带。{name}那层放着半盒泡菜和两个鸡蛋。\n\n走廊尽头的房间里，有人把收音机开得很小声。说明天早上零下9度。{name}拿出一个鸡蛋，又放了回去。那是明天早上的份。\n\n冰箱门一关，走廊的日光灯闪了一下。",
     "zh-TW": "晚上十一點，他打開考試院的公用冰箱。每一層都貼著寫了名字的膠帶。{name}那層放著半盒泡菜和兩顆雞蛋。\n\n走廊盡頭的房間裡，有人把收音機開得很小聲。說明天早上零下9度。{name}拿出一顆雞蛋，又放了回去。那是明天早上的份。\n\n冰箱門一關，走廊的日光燈閃了一下。"
@@ -18,7 +18,7 @@
   "7": {
     "background": "goshiwon_hallway",
     "ko": "장마 셋째 날, 고시원 복도 벽을 따라 젖은 우산이 줄지어 서 있었다. 방마다 하나씩, 펴지 못한 채 물을 떨궜다.\n\n{name}은 자기 우산을 맨 끝에 세웠다. 바닥에 고인 물이 앞 우산들의 물과 이어져 문 쪽으로 흘렀다.\n\n누군가 휴지 몇 장을 물길 위에 깔아 두었다. 휴지는 금세 투명해졌다.",
-    "en": "On the third day of the monsoon, wet umbrellas stood in a row along the gosiwon hallway. One for each room, all dripping, none opened to dry.\n\n{name} stood his at the end of the line. The water pooling beneath it joined the water from the others and ran toward the door.\n\nSomeone had laid a few tissues across the little stream. They went clear almost at once.",
+    "en": "On the third day of the monsoon, wet umbrellas stood in a row along the goshiwon hallway. One for each room, all dripping, none opened to dry.\n\n{name} stood his at the end of the line. The water pooling beneath it joined the water from the others and ran toward the door.\n\nSomeone had laid a few tissues across the little stream. They went clear almost at once.",
     "ja": "梅雨に入って三日目、コシウォンの廊下の壁に沿って濡れた傘が並んでいた。部屋ごとに一本ずつ、広げて乾かされることもなく水を垂らしていた。\n\n{name}は自分の傘を列の端に立てた。足もとにたまった水が前の傘の水とつながり、ドアのほうへ流れていった。\n\n誰かがその細い流れの上にティッシュを何枚か敷いていた。ティッシュはすぐに透き通った。",
     "zh-CN": "雨季的第三天，考试院走廊的墙边排着一排湿伞。每个房间一把，都没撑开晾，只是往下滴水。\n\n{name}把自己的伞立在最末尾。伞下积的水和前面那些伞的水连在一起，往门口流去。\n\n有人在那条细细的水流上铺了几张纸巾。纸巾很快就变得透明。",
     "zh-TW": "雨季的第三天，考試院走廊的牆邊排著一排濕傘。每個房間一把，都沒撐開晾，只是往下滴水。\n\n{name}把自己的傘立在最末尾。傘下積的水和前面那些傘的水連在一起，往門口流去。\n\n有人在那條細細的水流上鋪了幾張衛生紙。衛生紙很快就變得透明。"

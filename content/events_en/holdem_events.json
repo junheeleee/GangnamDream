@@ -77,7 +77,7 @@
   {
     "id": "holdem_strategy_talk",
     "title": "The Poker Philosopher",
-    "description": "Break time.\n\nWhile getting coffee from the vending machine, you caught the eye of the old man next to you.\n\nIn his sixties. A man who never once flinched at the table.\n\n\"How long's it been for you?\" he asked first.",
+    "description": "Break time.\n\nWhile getting coffee from the vending machine, he caught the eye of the old man next to him.\n\nIn his sixties. A man who never once flinched at the table.\n\n\"How long's it been for you?\" he asked first.",
     "choices": [
       {
         "text": "\"Not long. I'm still learning.\"",
@@ -85,7 +85,7 @@
       },
       {
         "text": "Just focus on the next hand",
-        "result_text": "You drank your coffee and went back to your seat.\nThe feeling you got each time a hand came in was shifting, little by little.\nA feeling you still couldn't put into words."
+        "result_text": "He drank his coffee and went back to his seat.\nThe feeling he got each time a hand came in was shifting, little by little.\nA feeling he still couldn't put into words."
       }
     ]
   },

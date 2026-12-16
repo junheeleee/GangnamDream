@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Consider it done",
-        "result_text": "Done.\nExposing it hadn't been easy — but it was the right direction."
+        "result_text": "Done."
       },
       {
         "text": "The feelings are still complicated",
@@ -25,70 +25,70 @@
       },
       {
         "text": "Think about why you were able to win",
-        "result_text": "Preparation is what won it.\nFighting on emotion alone — the outcome would have been different."
+        "result_text": "Preparation is what won it."
       }
     ]
   },
   {
     "id": "callback_jaehyuk_testified_echo",
     "title": "After Testifying",
-    "description": "Two months since you testified in the Jaehyuk matter.\nIt wasn't an easy decision.\nToday the result came in.",
+    "description": "Two months since he testified in the Jaehyuk matter.\nIt wasn't an easy decision.\nToday the result came in.",
     "choices": [
       {
         "text": "Check the outcome",
-        "result_text": "It was resolved.\nTestifying had made the outcome.\nIf you hadn't spoken — nothing would have changed."
+        "result_text": "It was resolved.\nTestifying had made the outcome."
       }
     ]
   },
   {
     "id": "callback_father_warm_moment_echo",
     "title": "After the Warm Moment",
-    "description": "Two months since the first moment something genuine passed between you and your father.\nThat feeling had stayed.\nToday an unexpected text from him.\n'Minjun. Have you eaten.'",
+    "description": "Two months since the first moment something genuine passed between him and his father.\nThat feeling had stayed.\nToday an unexpected text from him.\n'Minjun. Have you eaten.'",
     "choices": [
       {
         "text": "\"Yes, I have. Did you, Dad?\"",
-        "result_text": "He said 'I did too.'\nA short text.\nBut it was a continuation of that day."
+        "result_text": "He said 'I did too.'\nA short text."
       },
       {
         "text": "Send an emoji",
-        "result_text": "You sent an emoji.\nHe didn't know how to reply with one so he sent just 'ok'."
+        "result_text": "He sent an emoji.\nHe didn't know how to reply with one so he sent just 'ok'."
       }
     ]
   },
   {
     "id": "callback_father_reconciliation_deepened_echo",
     "title": "The Deepened Reconciliation",
-    "description": "Three months since the reconciliation with your father had deepened further.\nToday, for the first time, he said 'I miss you.'",
+    "description": "Three months since the reconciliation with his father had deepened further.\nToday, for the first time, he said 'I miss you.'",
     "choices": [
       {
         "text": "\"Me too. I'll come soon.\"",
-        "result_text": "'Me too. I'll come this weekend,' you said.\nHe just said 'Okay.'"
+        "result_text": "'Me too. I'll come this weekend,' he said.\nHe just said 'Okay.'"
       },
       {
         "text": "\"Me too. Dad.\"",
-        "result_text": "You said 'Me too.'\nShort — but it was the first time you'd said that to him."
+        "result_text": "He said 'Me too.'\nShort — but it was the first time he'd said that to him."
       }
     ]
   },
   {
     "id": "callback_parent_bond_deepened_echo",
     "title": "The Deepened Bond with Your Parents",
-    "description": "Three months since the relationship with your parents deepened.\nToday your mother called.\nShe talked for a long time.",
+    "description": "Three months since the relationship with his parents deepened.\nToday his mother called.\nShe talked for a long time.",
     "choices": [
       {
         "text": "Happily stay on the phone for a long time",
-        "result_text": "You talked for an hour.\nHer talking longer — was evidence the relationship had changed."
+        "result_text": "He talked for an hour."
       },
       {
         "text": "Wrap it up and say you'll call again soon",
-        "result_text": "'I'll call again soon,' you said.\nShe asked 'Are you busy?'\n'No, just,' you said."
+        "result_text": "'I'll call again soon,' he said.\nShe asked 'Are you busy?'\n'No, just,' he said."
       }
     ]
   },
   {
     "id": "callback_parents_debt_repaid_echo",
     "title": "After Paying Off Your Parents' Debt",
-    "description": "Two months since you paid off your parents' debt for them.\nToday your mother called.",
+    "description": "Two months since he paid off his parents' debt for them.\nToday his mother called.",
     "choices": [
       {
         "text": "Answer warmly",
@@ -96,22 +96,22 @@
       },
       {
         "text": "\"It was the natural thing.\"",
-        "result_text": "'It's the natural thing,' you said.\nShe said 'It's not.'"
+        "result_text": "'It's the natural thing,' he said.\nShe said 'It's not.'"
       }
     ]
   },
   {
     "id": "callback_sangchul_deal_regret_echo",
     "title": "Regretting the Sangchul Deal",
-    "description": "Two months since you started regretting not taking Sangchul's offer.\nToday you ran into Sangchul.",
+    "description": "Two months since he started regretting not taking Sangchul's offer.\nToday he ran into Sangchul.",
     "choices": [
       {
         "text": "Say honestly that you regretted it",
-        "result_text": "'I regret not going in on that,' you said.\nSangchul replied 'Still — you had your reasons.'"
+        "result_text": "'I regret not going in on that,' he said.\nSangchul replied 'Still — you had your reasons.'"
       },
       {
         "text": "Let it slide",
-        "result_text": "You let it go.\nSo did Sangchul.\nRegret is something you carry."
+        "result_text": "He let it go.\nSo did Sangchul."
       }
     ]
   },
@@ -122,48 +122,48 @@
     "choices": [
       {
         "text": "Listen quietly",
-        "result_text": "You listened.\nSangchul said 'I only tell you this.'\nThe deep trust — had made this conversation possible."
+        "result_text": "He listened.\nSangchul said 'I only tell you this.'"
       },
       {
         "text": "Think it through with him",
-        "result_text": "You thought it through together.\nSangchul said 'Thanks.'"
+        "result_text": "They thought it through together.\nSangchul said 'Thanks.'"
       }
     ]
   },
   {
     "id": "callback_chain_exec_hired_echo",
     "title": "After Being Hired Through the Chain",
-    "description": "Two months since you got the job through the franchise owner's introduction.\nToday you reached out to thank the person who made it happen.",
+    "description": "Two months since he got the job through the franchise owner's introduction.\nToday he reached out to thank the person who made it happen.",
     "choices": [
       {
         "text": "Let them know you've settled in well",
-        "result_text": "'Thanks to you, things are going well,' you said.\nThey replied 'Glad to hear it.'"
+        "result_text": "'Thanks to you, things are going well,' he said.\nThey replied 'Glad to hear it.'"
       },
       {
         "text": "Say it's still tough but you're learning",
-        "result_text": "'Still learning,' you said.\nThey said 'That's the right attitude.'"
+        "result_text": "'Still learning,' he said.\nThey said 'That's the right attitude.'"
       }
     ]
   },
   {
     "id": "callback_credit_recovery_started_echo",
     "title": "Credit Recovery in Progress",
-    "description": "Three months since you started the credit recovery.\nKeeping up with the payments.\nToday you checked your credit score.",
+    "description": "Three months since he started the credit recovery.\nKeeping up with the payments.\nToday he checked his credit score.",
     "choices": [
       {
         "text": "See the score rise",
-        "result_text": "It had gone up.\nA little.\nBut the direction had changed.\nCredit takes a long time to build and a moment to collapse."
+        "result_text": "It had gone up.\nA little.\nBut the direction had changed."
       },
       {
         "text": "Still not enough — look for a faster way",
-        "result_text": "You looked for shortcuts.\nConclusion: there was none other than consistent payments."
+        "result_text": "He looked for shortcuts.\nConclusion: there was none other than consistent payments."
       }
     ]
   },
   {
     "id": "callback_loan_payoff_planned_echo",
     "title": "When the Plan Becomes Reality",
-    "description": "Half a year since you made the loan repayment plan.\nToday — by the plan's timeline — half should be paid off.",
+    "description": "Half a year since he made the loan repayment plan.\nToday — by the plan's timeline — half should be paid off.",
     "choices": [
       {
         "text": "On track",
@@ -178,22 +178,22 @@
   {
     "id": "callback_lie_forgiven_echo",
     "title": "When the Lie Was Forgiven",
-    "description": "Two months since you lied — and were forgiven.\nToday you saw that person again.",
+    "description": "Two months since he lied — and was forgiven.\nToday he saw that person again.",
     "choices": [
       {
         "text": "Resolve to never lie to them again",
-        "result_text": "You talked naturally.\nForgiveness didn't reset the relationship.\nBut you knew — there wouldn't be a second time."
+        "result_text": "He talked naturally.\nForgiveness didn't reset the relationship.\nBut he knew — there wouldn't be a second time."
       },
       {
         "text": "Treat them naturally",
-        "result_text": "You acted naturally.\nSo did they.\nSomeone who forgives — can still be natural afterward."
+        "result_text": "He acted naturally.\nSo did they.\nSomeone who forgives — can still be natural afterward."
       }
     ]
   },
   {
     "id": "callback_lie_full_confession_echo",
     "title": "After Coming Fully Clean",
-    "description": "A month since you laid everything out honestly.\nThe time since — had been different.",
+    "description": "A month since he laid everything out honestly.\nThe time since — had been different.",
     "choices": [
       {
         "text": "You feel lighter",

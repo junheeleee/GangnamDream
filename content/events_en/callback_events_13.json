@@ -2,22 +2,22 @@
   {
     "id": "callback_father_apology_made_echo",
     "title": "After the Apology",
-    "description": "A month since you apologized to your father.\nHe said 'It's fine.'\nToday a call came from him.",
+    "description": "A month since he apologized to his father.\nHe said 'It's fine.'\nToday a call came from him.",
     "choices": [
       {
         "text": "Answer warmly",
-        "result_text": "He didn't say much — just asked how you were.\nBut the fact that he called — was the answer in itself."
+        "result_text": "He didn't say much — just asked how he was."
       },
       {
         "text": "Keep it short",
-        "result_text": "You talked briefly.\nHe talked about his health."
+        "result_text": "He talked briefly.\nHe talked about his health."
       }
     ]
   },
   {
     "id": "callback_father_story_heard_echo",
     "title": "Your Dad's Story",
-    "description": "Two months since you heard your father's story of his younger days.\nFor the first time then, he felt like a person — not just a father.\nToday he brought up a similar story again.",
+    "description": "Two months since he heard his father's story of his younger days.\nFor the first time then, he felt like a person — not just a father.\nToday he brought up a similar story again.",
     "choices": [
       {
         "text": "Ask deeper this time",
@@ -25,22 +25,22 @@
       },
       {
         "text": "Just listen quietly",
-        "result_text": "You listened quietly.\nHis expression changed while he talked."
+        "result_text": "He listened quietly.\nHis expression changed while he talked."
       }
     ]
   },
   {
     "id": "callback_went_home_for_father_echo",
     "title": "After Going Home",
-    "description": "Two months since you rushed home for your father.\nSince then, something in him shifted.\nToday your mother called.\n'He still talks about you coming that day.'",
+    "description": "Two months since he rushed home for his father.\nSince then, something in he shifted.\nToday his mother called.\n'He still talks about you coming that day.'",
     "choices": [
       {
         "text": "Decide to go more often",
-        "result_text": "You put the next visit on the calendar.\nThe fact that he still remembered — was the answer that going was right."
+        "result_text": "He put the next visit on the calendar."
       },
       {
         "text": "Tell your mother to look after him",
-        "result_text": "'Make sure he's taking care of himself,' you said.\nMom said 'You should come by sometimes.'"
+        "result_text": "'Make sure he's taking care of himself,' he said.\nMom said 'You should come by sometimes.'"
       }
     ]
   },
@@ -62,15 +62,15 @@
   {
     "id": "callback_sent_money_instead_echo",
     "title": "Sending Money Instead",
-    "description": "Two and a half months since you sent money instead of going in person.\nToday a short text from your father.\n'Got it. Thank you.'",
+    "description": "Two and a half months since he sent money instead of going in person.\nToday a short text from his father.\n'Got it. Thank you.'",
     "choices": [
       {
         "text": "Say you'll come in person soon",
-        "result_text": "'I'll come in person next time,' you replied. He said, 'Don't worry if you're busy.'\nYou opened the calendar, then closed it without choosing a date."
+        "result_text": "'I'll come in person next time,' he replied. He said, 'Don't worry if you're busy.'\nHe opened the calendar, then closed it without choosing a date."
       },
       {
         "text": "At least he's grateful",
-        "result_text": "You left a short reply and rested your thumb over the call button.\nThe button stayed lit until the screen dimmed on its own."
+        "result_text": "He left a short reply and rested his thumb over the call button.\nThe button stayed lit until the screen dimmed on its own."
       }
     ]
   },
@@ -92,56 +92,56 @@
   {
     "id": "callback_saw_father_medical_echo",
     "title": "Being There for the Appointment",
-    "description": "Two months since you went into the consultation room with your father.\nYou heard what the doctor said directly.\nToday the results of the next test came in.",
+    "description": "Two months since he went into the consultation room with his father.\nHe heard what the doctor said directly.\nToday the results of the next test came in.",
     "choices": [
       {
         "text": "Check the results together with him",
-        "result_text": "You heard 'Better this time' together.\nYour father said quietly 'I see.'"
+        "result_text": "He heard 'Better this time' together.\nHis father said quietly 'I see.'"
       },
       {
         "text": "Let him check on his own",
-        "result_text": "He checked it himself.\nLater he told you briefly: 'They said it's fine.'"
+        "result_text": "He checked it himself.\nLater he told him briefly: 'They said it's fine.'"
       }
     ]
   },
   {
     "id": "callback_mlm_debt_closed_echo",
     "title": "The Day It Was All Paid Off",
-    "description": "A month since you paid off the MLM debt completely.\nToday the person you'd borrowed from reached out.\n'Took long enough.'",
+    "description": "A month since he paid off the MLM debt completely.\nToday the person he'd borrowed from reached out.\n'Took long enough.'",
     "choices": [
       {
         "text": "\"Thanks for waiting this long.\"",
-        "result_text": "'Thanks for waiting,' you said.\nThey replied: 'People who actually pay back are rarer than you'd think.'"
+        "result_text": "'Thanks for waiting,' he said.\nThey replied: 'People who actually pay back are rarer than you'd think.'"
       },
       {
         "text": "\"Yeah — it's done now.\"",
-        "result_text": "You kept it short: 'Done now.'\nThey kept it short too: 'Good for you.'"
+        "result_text": "He kept it short: 'Done now.'\nThey kept it short too: 'Good for you.'"
       }
     ]
   },
   {
     "id": "callback_mlm_refused_echo",
     "title": "The Weight of Having Said No",
-    "description": "Three months since you turned down the MLM.\nToday the acquaintance who pitched it sent a quiet message.\n'I'm out. Lost everything.'",
+    "description": "Three months since he turned down the MLM.\nToday the acquaintance who pitched it sent a quiet message.\n'I'm out. Lost everything.'",
     "choices": [
       {
         "text": "\"Are you okay?\"",
-        "result_text": "'Must be rough,' you said.\nThey replied: 'Glad you didn't get in. Sorry for trying.'\nYou were right to say no — and they weren't to blame."
+        "result_text": "'Must be rough,' he said.\nThey replied: 'Glad you didn't get in. Sorry for trying.'\nHe was right to say no — and they weren't to blame."
       },
       {
         "text": "Just offer quiet support",
-        "result_text": "You said 'That must've been hard.'\nThey went quiet for a moment."
+        "result_text": "He said 'That must've been hard.'\nThey went quiet for a moment."
       }
     ]
   },
   {
     "id": "callback_addiction_boundary_held_echo",
     "title": "After Holding the Line",
-    "description": "Two months since you held the line when you felt yourself being pulled in.\nToday the urge came back.",
+    "description": "Two months since he held the line when he felt himself being pulled in.\nToday the urge came back.",
     "choices": [
       {
         "text": "Hold it again",
-        "result_text": "You held it.\nHold it twice — and you can hold it a third time."
+        "result_text": "He held it.\nHold it twice — and he can hold it a third time."
       },
       {
         "text": "Just this once is fine",
@@ -152,41 +152,41 @@
   {
     "id": "callback_addiction_recovering_echo",
     "title": "Recovery in Progress",
-    "description": "You've been trying to stop.\nToday marks two months.\nIt's not easy.",
+    "description": "He's been trying to stop.\nToday marks two months.\nIt's not easy.",
     "choices": [
       {
         "text": "Record the two months",
-        "result_text": "You wrote the date down.\nTwo months.\nSeems small — but it was the product of a decision made every day."
+        "result_text": "He wrote the date down.\nTwo months."
       },
       {
         "text": "Feels like there's still so far to go",
-        "result_text": "Still so far to go.\nBut you held yesterday and today.\n'Still so far' doesn't mean giving up."
+        "result_text": "Still so far to go.\nBut he held yesterday and today.\n'Still so far' doesn't mean giving up."
       }
     ]
   },
   {
     "id": "callback_health_ignored_twice_consequence",
     "title": "The Result of Putting It Off Twice",
-    "description": "You've put off the doctor twice.\nToday your body got worse.\nYou couldn't put it off anymore.",
+    "description": "He's put off the doctor twice.\nToday his body got worse.\nHe couldn't put it off anymore.",
     "choices": [
       {
         "text": "Book an appointment right now",
-        "result_text": "You booked it.\nThe doctor said 'Why did it take this long?'\nDelaying twice had made it worse."
+        "result_text": "He booked it.\nThe doctor said 'Why did it take this long?'\nDelaying twice had made it worse."
       },
       {
         "text": "Hold out a bit longer",
-        "result_text": "You held out.\nA week later it got worse.\nSome things aren't about toughness."
+        "result_text": "He held out.\nA week later it got worse.\nSome things aren't about toughness."
       }
     ]
   },
   {
     "id": "callback_mlm_friend_recovered_echo",
     "title": "The Friend's Recovery",
-    "description": "Three months since you heard your friend who'd been wiped out by MLM was recovering.\nToday a call directly from them.\n'I'm doing better these days.'",
+    "description": "Three months since he heard his friend who'd been wiped out by MLM was recovering.\nToday a call directly from them.\n'I'm doing better these days.'",
     "choices": [
       {
         "text": "\"That's great. Really.\"",
-        "result_text": "'Really glad,' you said.\nThey said 'Thanks for not judging and waiting.'"
+        "result_text": "'Really glad,' he said.\nThey said 'Thanks for not judging and waiting.'"
       },
       {
         "text": "\"That's amazing. How did you do it?\"",
@@ -197,11 +197,11 @@
   {
     "id": "callback_jeonse_insurance_saved_echo",
     "title": "What the Insurance Protected",
-    "description": "The jeonse deposit insurance you'd signed up for — when the landlord couldn't return the deposit, it came through.\nThe insurer stepped in and covered it.\nYou got the full deposit back.",
+    "description": "The jeonse deposit insurance he'd signed up for — when the landlord couldn't return the deposit, it came through.\nThe insurer stepped in and covered it.\nHe got the full deposit back.",
     "choices": [
       {
         "text": "Sign up for insurance first on the next place too",
-        "result_text": "You put insurance registration as the first item on the list.\nA policy costing tens of thousands protected hundreds of millions."
+        "result_text": "He put insurance registration as the first item on the list.\nA policy costing tens of thousands protected hundreds of millions."
       },
       {
         "text": "What a relief. I got lucky.",
@@ -212,7 +212,7 @@
   {
     "id": "callback_jeonse_planning_move_echo",
     "title": "Preparing to Move",
-    "description": "With the lease expiring, you've been looking for a new place.\nToday you visited three real estate offices.\nThe gap between near-Gangnam and the outskirts felt stark.",
+    "description": "With the lease expiring, he's been looking for a new place.\nToday he visited three real estate offices.\nThe gap between near-Gangnam and the outskirts felt stark.",
     "choices": [
       {
         "text": "Go a little closer to Gangnam",
@@ -220,7 +220,7 @@
       },
       {
         "text": "Now is the time to save",
-        "result_text": "You went further out.\nYou'd save more."
+        "result_text": "He went further out.\nHe'd save more."
       }
     ]
   }

@@ -55,11 +55,11 @@
   {
     "id": "drama_housing_lottery",
     "title": "Housing Lottery Win",
-    "description": "The housing subscription account you'd forgotten about.\n\nA text arrived. 'You have been selected in the public housing offering you applied for.'\n\nYour hands trembled. A deposit is needed. With what you have now, it's barely possible.\n\nThis is a real opportunity.",
+    "description": "The housing subscription account he'd forgotten about.\n\nA text arrived. 'You have been selected in the public housing offering you applied for.'\n\nHis hands trembled. A deposit is needed. With what he has now, it's barely possible.\n\nThis is a real opportunity.",
     "choices": [
       {
         "text": "Pay the deposit. Sign the contract.",
-        "result_text": "Stamped the contract. Move-in in two years. Hands wouldn't stop shaking. It didn't feel real — your own apartment."
+        "result_text": "Stamped the contract. Move-in in two years. Hands wouldn't stop shaking. It didn't feel real — his own apartment."
       },
       {
         "text": "Can't cover the deposit right now. Pass.",
@@ -78,7 +78,7 @@
       },
       {
         "text": "Side with the GM. Play the politics.",
-        "result_text": "Got the team leader position. Salary went up. Assistant Manager Kim's eyes went cold. This industry — you take what comes with it."
+        "result_text": "Got the team leader position. Salary went up. Assistant Manager Kim's eyes went cold. This industry — he takes what comes with it."
       },
       {
         "text": "Pretend not to care. Start looking for other jobs.",
@@ -180,7 +180,7 @@
   {
     "id": "drama_mentor_encounter",
     "title": "Life Mentor",
-    "description": "A middle-aged man seated next to you at a lecture. By chance.\n\nAfter the talk, he spoke first.\n'Feels like yesterday when I came to Seoul at twenty, living in a gosiwon. What do you do?'\n\nHe said he started in the exact same position twenty years ago and now has assets worth billions.\nSays he takes on a student now and then.",
+    "description": "A middle-aged man seated next to him at a lecture. By chance.\n\nAfter the talk, he spoke first.\n'Feels like yesterday when I came to Seoul at twenty, living in a goshiwon. What do you do?'\n\nHe said he started in the exact same position twenty years ago and now has assets worth billions.\nSays he takes on a student now and then.",
     "choices": [
       {
         "text": "Become his student",
@@ -362,7 +362,7 @@
   {
     "id": "drama_health_scare",
     "title": "Warning Signs",
-    "description": "Blood test results showed abnormalities. The doctor recommends further testing. Still in your early thirties. The body suddenly feels heavy.",
+    "description": "Blood test results showed abnormalities. The doctor recommends further testing. Still in his early thirties. The body suddenly feels heavy.",
     "choices": [
       {
         "text": "Get the detailed testing done now",
@@ -408,7 +408,7 @@
       },
       {
         "text": "Start preparing to change jobs",
-        "result_text": "No knowing when it'll be your turn. Learned to always be ready."
+        "result_text": "No knowing when it'll be his turn. Learned to always be ready."
       },
       {
         "text": "Reach out to the colleagues who left",
@@ -446,7 +446,7 @@
       },
       {
         "text": "Decline — grow it bigger",
-        "result_text": "Declined. The VC rep looked surprised.\n\nThere's a bigger picture. Not time to sell yet.\nWhether this was right — time will tell."
+        "result_text": "Declined. The VC rep looked surprised.\n\nThere's a bigger picture. Not time to sell yet."
       }
     ]
   },
@@ -480,7 +480,7 @@
       },
       {
         "text": "Help within limits only",
-        "result_text": "One million won. Not everything, but what was possible. Knowing your limits is also maturity."
+        "result_text": "One million won. Not everything, but what was possible. Knowing his limits is also maturity."
       },
       {
         "text": "Be honest — things are hard on this end too",
@@ -635,7 +635,7 @@
   {
     "id": "creator_first_income",
     "title": "First Payout",
-    "description": "Opened the YouTube Studio dashboard.\n\nEstimated earnings: 23,400 won\n\nFirst payout.\n23,400 won.\nTwo days of gosiwon food money.\nBut for some reason — this felt different from any money earned before.\nBecause something made became money.",
+    "description": "Opened the YouTube Studio dashboard.\n\nEstimated earnings: 23,400 won\n\nFirst payout.\n23,400 won.\nTwo days of goshiwon food money.\nBut for some reason — this felt different from any money earned before.\nBecause something made became money.",
     "choices": [
       {
         "text": "Triple this number next month",
@@ -650,7 +650,7 @@
   {
     "id": "creator_breakout_video",
     "title": "The Video That Popped",
-    "description": "Notifications wouldn't stop.\n\n\"The Real Route from Gosiwon to 3 billion won\" — just a video that got uploaded.\n\nViews: 420,000\nSubscribers: +8,200\n\nA link appeared in portal news.\n\"2030 relatable content goes viral\"\n\n{name}'s face — spreading across the internet.",
+    "description": "Notifications wouldn't stop.\n\n\"The Real Route from Goshiwon to 3 billion won\" — just a video that got uploaded.\n\nViews: 420,000\nSubscribers: +8,200\n\nA link appeared in portal news.\n\"2030 relatable content goes viral\"\n\n{name}'s face — spreading across the internet.",
     "choices": [
       {
         "text": "Ride the momentum and post a follow-up right away",

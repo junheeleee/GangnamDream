@@ -22,7 +22,7 @@
     "title": "积累起来的信任",
     "description": "和Jiyeon积累起信任，用了很久。\n而今天——Jiyeon第一次真正说起了心里话。",
     "choices": [
-      {"text": "静静地听", "result_text": "听了很久。\nJiyeon说着说着——又说出了更多。\n信任积累起来要很久——用上它，却只在一瞬间。"},
+      {"text": "静静地听", "result_text": "听了很久。\nJiyeon说着说着——又说出了更多。"},
       {"text": "陪她一起想办法", "result_text": "一起聊了聊。\nJiyeon说：“能让我说这些的人，没几个。”"}
     ]
   },
@@ -32,7 +32,7 @@
     "description": "Jiyeon第一次敞开心扉说话，是一个月前的事。\n那之后，和Jiyeon的对话变了。\n今天，也是Jiyeon先开了口。",
     "choices": [
       {"text": "这次也好好听她说", "result_text": "听了她的话。\nJiyeon说：“和Minjun哥说话，能很顺畅地说出来。”"},
-      {"text": "自己也坦诚地说了", "result_text": "彼此坦诚地聊了聊。\n一方敞开了——另一方也会敞开，这就是交谈。"}
+      {"text": "自己也坦诚地说了", "result_text": "彼此坦诚地聊了聊。"}
     ]
   },
   {

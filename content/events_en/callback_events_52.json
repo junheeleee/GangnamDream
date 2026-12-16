@@ -40,7 +40,7 @@
     "choices": [
       {
         "text": "Only what I can bear — that's how you last",
-        "result_text": "Investing beyond your means collapses at one swing.\n\nBecause {name} moved within what they could handle, they held to the end.\nKnowing your limits was, in the end, skill too."
+        "result_text": "Investing beyond his means collapses at one swing.\n\nBecause {name} moved within what they could handle, they held to the end."
       },
       {
         "text": "Now — that range of means has widened",
@@ -130,7 +130,7 @@
     "choices": [
       {
         "text": "That hunger — kept complacency away",
-        "result_text": "Get drunk on small wins and you stop there.\n\n{name} always went further with an 'not yet' mindset.\nThe hunger of deferring satisfaction ultimately made the distance."
+        "result_text": "Get drunk on small wins and he stops there.\n\n{name} always went further with an 'not yet' mindset.\nThe hunger of deferring satisfaction ultimately made the distance."
       },
       {
         "text": "Now — balance hunger with self-acknowledgment",
@@ -160,11 +160,11 @@
     "choices": [
       {
         "text": "Speaking up then — protected me",
-        "result_text": "Only endure, and the credit-thief alone wins.\n\n{name} learned to justly claim their own share.\nSpeaking up and fighting were different — it was self-respect."
+        "result_text": "Only endure, and the credit-thief alone wins.\n\n{name} learned to justly claim their own share."
       },
       {
         "text": "Refine the manner — but don't stay silent",
-        "result_text": "Speak up, but how you do it matters too."
+        "result_text": "Speak up, but how he does it matters too."
       }
     ]
   },
@@ -179,7 +179,7 @@
       },
       {
         "text": "Also re-saw — the value of my current place",
-        "result_text": "You have to look outside to see the value within.\n\nExploring a move, {name} rediscovered the merits of the present."
+        "result_text": "He has to look outside to see the value within.\n\nExploring a move, {name} rediscovered the merits of the present."
       }
     ]
   },
@@ -190,7 +190,7 @@
     "choices": [
       {
         "text": "Knowing my value — is the start of all negotiation",
-        "result_text": "Not knowing your market value, you can't get your worth.\n\n{name} built the habit of regularly checking their position.\nOnly one holding the information negotiated unshaken."
+        "result_text": "Not knowing his market value, he can't get his worth.\n\n{name} built the habit of regularly checking their position.\nOnly one holding the information negotiated unshaken."
       },
       {
         "text": "Find ways — to raise that value further",

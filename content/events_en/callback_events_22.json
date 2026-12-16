@@ -2,11 +2,11 @@
   {
     "id": "callback_creator_started_echo",
     "title": "After Starting as a Content Creator",
-    "description": "Two months since you started posting content.\nYou'd been consistent but the response had been small.\nToday your follower count hit 100 for the first time.",
+    "description": "Two months since he started posting content.\nHe'd been consistent but the response had been small.\nToday his follower count hit 100 for the first time.",
     "choices": [
       {
         "text": "Keep going",
-        "result_text": "100 people.\nThe number looked small — but it had been zero when you started."
+        "result_text": "100 people.\nThe number looked small — but it had been zero when he started."
       },
       {
         "text": "The pace feels too slow",
@@ -17,7 +17,7 @@
   {
     "id": "callback_creator_monetized_echo",
     "title": "After Monetizing",
-    "description": "Two months since your content first became eligible for revenue.\nThe first earnings had come in.\nThe amount was small — but it felt different.",
+    "description": "Two months since his content first became eligible for revenue.\nThe first earnings had come in.\nThe amount was small — but it felt different.",
     "choices": [
       {
         "text": "Check the first earnings",
@@ -25,7 +25,7 @@
       },
       {
         "text": "Think about scaling it",
-        "result_text": "You thought about growing it.\nThat might be right."
+        "result_text": "He thought about growing it.\nThat might be right."
       }
     ]
   },
@@ -36,48 +36,48 @@
     "choices": [
       {
         "text": "Prepare what comes next",
-        "result_text": "The heat had cooled.\nViral is a moment — what comes after is skill."
+        "result_text": "The heat had cooled."
       },
       {
         "text": "Try to go viral again",
-        "result_text": "You tried to aim for it.\nViral doesn't come from aiming."
+        "result_text": "He tried to aim for it.\nViral doesn't come from aiming."
       }
     ]
   },
   {
     "id": "callback_freelance_started_echo",
     "title": "After Starting to Freelance",
-    "description": "Two months since you went independent.\nWork had been uneven.\nToday the first steady client reached out.",
+    "description": "Two months since he went independent.\nWork had been uneven.\nToday the first steady client reached out.",
     "choices": [
       {
         "text": "Sign the contract",
-        "result_text": "You signed.\nThe first hard part of freelancing — is getting through the uneven stretch."
+        "result_text": "He signed."
       },
       {
         "text": "Check the terms first",
-        "result_text": "You looked at the terms first.\nThey were fine.\nYou signed."
+        "result_text": "He looked at the terms first.\nThey were fine.\nHe signed."
       }
     ]
   },
   {
     "id": "callback_etf_study_mode_echo",
     "title": "After Getting into ETF Research",
-    "description": "Two months since you started studying ETF investing.\nThe concepts had felt foreign at first.\nToday for the first time you felt like you could make a judgment on your own.",
+    "description": "Two months since he started studying ETF investing.\nThe concepts had felt foreign at first.\nToday for the first time he felt like he could make a judgment on his own.",
     "choices": [
       {
         "text": "Decide to invest",
-        "result_text": "You decided to go in.\nThe studying had made the judgment possible."
+        "result_text": "He decided to go in.\nThe studying had made the judgment possible."
       },
       {
         "text": "Keep studying",
-        "result_text": "You decided to keep studying."
+        "result_text": "He decided to keep studying."
       }
     ]
   },
   {
     "id": "callback_started_etf_echo",
     "title": "After Starting ETF Investments",
-    "description": "Three months since you started putting money into ETFs.\nYou'd been consistent.\nToday you checked the return for the first time.",
+    "description": "Three months since he started putting money into ETFs.\nHe'd been consistent.\nToday he checked the return for the first time.",
     "choices": [
       {
         "text": "Check the return",
@@ -85,18 +85,18 @@
       },
       {
         "text": "Stay in even if it's negative",
-        "result_text": "In the red.\nBut you didn't stop."
+        "result_text": "In the red.\nBut he didn't stop."
       }
     ]
   },
   {
     "id": "callback_mystery_info_bought_echo",
     "title": "After Buying the Inside Information",
-    "description": "Two months since you paid for insider information.\nYou'd made a decision based on it.\nToday the outcome came in.",
+    "description": "Two months since he paid for insider information.\nHe'd made a decision based on it.\nToday the outcome came in.",
     "choices": [
       {
         "text": "The information was right",
-        "result_text": "It was right.\nBut information you paid for — could have legal exposure."
+        "result_text": "It was right.\nBut information he paid for — could have legal exposure."
       },
       {
         "text": "The information was wrong",
@@ -107,7 +107,7 @@
   {
     "id": "callback_mystery_info_reported_echo",
     "title": "After Reporting the Suspicious Information",
-    "description": "Two months since you reported the suspicious insider tip.\nThings had been quiet since.\nToday the result came in.",
+    "description": "Two months since he reported the suspicious insider tip.\nThings had been quiet since.\nToday the result came in.",
     "choices": [
       {
         "text": "Good call to report it",
@@ -115,29 +115,29 @@
       },
       {
         "text": "Had wondered if it was worth the trouble",
-        "result_text": "You'd worried about it.\nBut the result came in.\nIt resolved in the right direction."
+        "result_text": "He'd worried about it.\nBut the result came in.\nIt resolved in the right direction."
       }
     ]
   },
   {
     "id": "callback_opened_mystery_usb_echo",
     "title": "After Opening the Mystery USB",
-    "description": "Two months since you opened the unknown USB drive.\nWhat was on it had stayed in your mind.\nToday something connected to its contents surfaced.",
+    "description": "Two months since he opened the unknown USB drive.\nWhat was on it had stayed in his mind.\nToday something connected to its contents surfaced.",
     "choices": [
       {
         "text": "Knowing helped",
-        "result_text": "Because you knew — you saw this differently.\nOpening the USB had given you information."
+        "result_text": "Because he knew — he saw this differently."
       },
       {
         "text": "Wish you hadn't known",
-        "result_text": "You wished you hadn't opened it.\nKnowing isn't always lighter."
+        "result_text": "He wished he hadn't opened it.\nKnowing isn't always lighter."
       }
     ]
   },
   {
     "id": "callback_credit_damaged_echo",
     "title": "After Your Credit Was Damaged",
-    "description": "Three months since the credit damage.\nRecovery was underway.\nToday you checked for the first time whether a loan was possible.",
+    "description": "Three months since the credit damage.\nRecovery was underway.\nToday he checked for the first time whether a loan was possible.",
     "choices": [
       {
         "text": "Not yet",
@@ -152,11 +152,11 @@
   {
     "id": "callback_credit_drew_line_echo",
     "title": "After Drawing a Line on Credit",
-    "description": "Two months since you decided not to take it anymore and drew a line on the credit issue.\nToday you checked how things had gone since.",
+    "description": "Two months since he decided not to take it anymore and drew a line on the credit issue.\nToday he checked how things had gone since.",
     "choices": [
       {
         "text": "The line had an effect",
-        "result_text": "It worked.\nDrawing a line — is telling the other side where you stand."
+        "result_text": "It worked."
       },
       {
         "text": "They ignored the line",
@@ -167,60 +167,60 @@
   {
     "id": "callback_fomo_invested_echo",
     "title": "After a FOMO Investment",
-    "description": "Two months since you got swept up in the atmosphere and invested.\nYou'd seen how it turned out.\nNow a similar wave was building.",
+    "description": "Two months since he got swept up in the atmosphere and invested.\nHe'd seen how it turned out.\nNow a similar wave was building.",
     "choices": [
       {
         "text": "Hold back this time",
-        "result_text": "You held back.\nThe last FOMO investment had taught you."
+        "result_text": "He held back."
       },
       {
         "text": "Go in again",
-        "result_text": "You went in again.\n'This time is different' — that was what you'd thought last time."
+        "result_text": "He went in again.\n'This time is different' — that was what he'd thought last time."
       }
     ]
   },
   {
     "id": "callback_stranger_helped_echo",
     "title": "After Helping a Stranger",
-    "description": "Two months since you helped someone you had no connection to.\nYou'd mostly forgotten about it.\nToday you ran into that person again somewhere unexpected.",
+    "description": "Two months since he helped someone he had no connection to.\nHe'd mostly forgotten about it.\nToday he ran into that person again somewhere unexpected.",
     "choices": [
       {
         "text": "Say hello warmly",
-        "result_text": "You said hello.\nThey still remembered."
+        "result_text": "He said hello.\nThey still remembered."
       },
       {
         "text": "Wondered if they'd remember",
-        "result_text": "They remembered.\nSomeone whose name you hadn't known — had turned into a connection."
+        "result_text": "They remembered.\nSomeone whose name he hadn't known — had turned into a connection."
       }
     ]
   },
   {
     "id": "callback_got_promoted_orthodox_echo",
     "title": "After Getting Promoted the Right Way",
-    "description": "Two months since you were promoted on the strength of your performance.\nYou'd been settling into the role.\nToday a junior colleague came asking for advice.",
+    "description": "Two months since he was promoted on the strength of his performance.\nHe'd been settling into the role.\nToday a junior colleague came asking for advice.",
     "choices": [
       {
         "text": "Be honest with them",
-        "result_text": "You were straight with them.\nThe promotion had made this conversation possible."
+        "result_text": "He was straight with them.\nThe promotion had made this conversation possible."
       },
       {
         "text": "Share your approach",
-        "result_text": "You shared how you'd done it.\nHaving gotten there the orthodox way — means the method can be repeated."
+        "result_text": "He shared how he'd done it."
       }
     ]
   },
   {
     "id": "callback_has_certification_echo",
     "title": "After Earning the Certification",
-    "description": "Three months since you got the certification.\nYou'd been waiting for a chance to actually use it.\nToday you found a listing that had it as a requirement.",
+    "description": "Three months since he got the certification.\nHe'd been waiting for a chance to actually use it.\nToday he found a listing that had it as a requirement.",
     "choices": [
       {
         "text": "Apply",
-        "result_text": "You applied.\nThe certification had opened a door."
+        "result_text": "He applied.\nThe certification had opened a door."
       },
       {
         "text": "Check that you meet the other requirements first",
-        "result_text": "You checked the rest of the requirements.\nYou qualified.\nYou applied."
+        "result_text": "He checked the rest of the requirements.\nHe qualified.\nHe applied."
       }
     ]
   }

@@ -44,7 +44,7 @@
       },
       {
         "text": "\"I'm good for now.\" (stay put)",
-        "result_text": "He hung up. There's still work to do here.\n\nBut after he hung up, he paused. Why am I still here? Choosing to stay when you have options is different from staying without any."
+        "result_text": "He hung up. There's still work to do here.\n\nBut after he hung up, he paused. Why am I still here? Choosing to stay when he has options is different from staying without any."
       },
       {
         "text": "\"Can you tell me more about the role?\" (just gather intel)",
@@ -59,7 +59,7 @@
     "choices": [
       {
         "text": "Formally request a salary renegotiation with HR.",
-        "result_text": "He booked an HR meeting. Prepared market data and a performance summary.\n\nWhatever the outcome — asking and not asking are two completely different ways of becoming who you are."
+        "result_text": "He booked an HR meeting. Prepared market data and a performance summary.\n\nWhatever the outcome — asking and not asking are two completely different ways of becoming who he is."
       },
       {
         "text": "Say nothing. Work harder instead.",

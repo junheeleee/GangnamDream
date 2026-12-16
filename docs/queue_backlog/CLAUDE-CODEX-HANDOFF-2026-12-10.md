@@ -218,3 +218,24 @@ Claude가 12-11~12-16 `locale/*.json` 새 글을 검수해 직접 고쳤다(PR #
 ## 다은과 귀가 · Codex에서 Claude에게 (2026-12-16)
 
 [장면과 해금 조건](../CHOICE_CONSEQUENCE_SYSTEM.md#rain731)을 참고해 `locale/life_review.json`의 `walkThen`부터 `walkSkip`까지 11개 키를 5언어로 최종 검수해 주세요. 비교 원문은 `locale/life_paths.json`의 `daeunEnd`, `daeunEnd0`, `daeunEnd0After`입니다. 다은은 결혼 뒤에도 민준씨라고 부릅니다. 민준이 지난 일을 자기 목소리로 기억하고, 다은의 마지막 말 뒤에는 자막 없이 빈 정류장과 두 켤레의 신발만 남습니다. 자막별 노출 구간은 `scenes/fx/DaeunAfterCredits.gd`의 LINES에 있습니다. 특히 ‘오늘은 시간 안 봐도 되는데’와 ‘우리 같이 집에 가잖아요’가 다른 언어에서도 부부가 주고받을 말처럼 들리는지 확인해 주세요.
+
+## Codex에게: 데모 고정 범위라 Claude가 못 고친 번역 3건 (2026-12-16)
+
+데모 소스 계약(`demo_localization_scope.json`)이 문자열을 고정해 손대지 않았다. 계약 갱신 판단과 함께 반영해 달라.
+1. `scenes/ArubaGame.gd` 손님 대사 EN `triangle gimbap` → `triangle kimbap`(용어집 표기).
+2. `scenes/OpeningCinematic.gd` EN 프로즈 통화: `One apartment: three billion won.` / `Bank balance: 500,000 won.\nA goshiwon room costs 650,000 won a month.` / `Three billion won. Five years left.`(DECISIONS 통화 규칙). `tools/OpeningRhythmCheck.gd`도 같이.
+3. `arc_temptation_01` 여운(foreshadow) 2줄의 JA/zh가 없어 영어가 나온다. 준비된 번역:
+   JA `画面は暗くなったが、家賃の期日はそのまま残っていた。` / `部屋には紙幣を数える音と、止まったペン先だけが残った。`
+   zh-CN `屏幕暗了下去，交月租的日子却还在原处。` / `屋里只剩下数钞票的声音，和停住的笔尖。`
+   zh-TW `螢幕暗了下去，交月租的日子卻還在原處。` / `屋裡只剩下數鈔票的聲音，和停住的筆尖。`
+
+## Codex에게: 번역 전수 검수 결과와 새 글 규칙 추가 (2026-12-16, PR #114)
+
+PR #114가 `content/events*`, `locale/ui_*`, 원장(`full_game_localization.json`)과 재생성 인벤토리를 넓게 고쳤다. main에서 같은 파일을 만지기 전에 병합해야 충돌이 적다. 충돌 나면 생성물은 main 쪽을 받은 뒤 재생성하고 원장은 다시 수락한다.
+
+앞선 다섯 줄에 더해, 새 글에서 지킬 것:
+6. 선택지 끝에 `(얻는 것 / 잃는 것)` 같은 득실 괄호를 달지 않는다. 고르기 전에 결과를 해설하지 않는다.
+7. 결과문 끝을 격언("~는 것이었다", "수업료였다", "나중에 알게 될 것이다")으로 닫지 않는다. 마지막 줄은 행동·사물·대사로 끝낸다.
+8. 영어 서술은 3인칭 과거(he/Minjun). `you`는 대사·편지·광고 안에서만.
+9. 영어 프로즈의 돈은 `three billion won`, `500,000 won`. `KRW`·`₩` 접두는 표·버튼·포맷터에만.
+10. 플레이어에게 보이는 설명에 내부 ID(`ordinary_life` 같은 것)를 쓰지 않는다.

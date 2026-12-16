@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "Even now — I live at my own pace",
-      "result_text": "Live to others' expectations and it stops being your life.\n\n{name} still keeps that firmness.\nLoving your family and living on their timetable were different things."
+      "result_text": "Live to others' expectations and it stops being his life.\n\n{name} still keeps that firmness.\nLoving his family and living on their timetable were different things."
       },
       {
       "text": "Mind Mother's feelings too — say it gently again",
@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "That was — a rational conclusion for my situation",
-        "result_text": "Not coveting what you can't bear is responsibility too.\n\n{name} knows that calculation was realism, not pessimism.\nBut they left it open — if the situation changes, the conclusion can too."
+        "result_text": "Not coveting what he can't bear is responsibility too.\n\n{name} knows that calculation was realism, not pessimism.\nBut they left it open — if the situation changes, the conclusion can too."
       },
       {
         "text": "Not a thing to decide by math alone — keep it open",
@@ -81,7 +81,7 @@
     "choices": [
       {
         "text": "Like then — filter out the suspicious",
-        "result_text": "The more desperate you are, the easier prey for scammers.\n\n{name} knows to doubt tempting offers once more.\nThat hung-up call may have dodged some trap."
+        "result_text": "The more desperate he is, the easier prey for scammers.\n\n{name} knows to doubt tempting offers once more.\nThat hung-up call may have dodged some trap."
       },
       {
         "text": "Filter — but know how to vet a legitimate chance",
@@ -96,7 +96,7 @@
     "choices": [
       {
         "text": "That was risky — now I don't even step in",
-        "result_text": "Some things are hard to leave the moment you meet.\n\n{name} knows the risk of stepping in out of curiosity.\nSome doors are best not opened at all."
+        "result_text": "Some things are hard to leave the moment he meets.\n\n{name} knows the risk of stepping in out of curiosity."
       },
       {
         "text": "Having met them — I know the playbook",
@@ -111,11 +111,11 @@
     "choices": [
       {
         "text": "Rumors — eventually vanish before results",
-        "result_text": "Respond to every rumor and you get tied down by it.\n\n{name} chose to answer with results, not words.\nGo quietly forward and the rumor tired itself out and faded."
+        "result_text": "Respond to every rumor and he gets tied down by it.\n\n{name} chose to answer with results, not words.\nGo quietly forward and the rumor tired itself out and faded."
       },
       {
         "text": "Ignore — but correct what needs correcting",
-        "result_text": "You can't ignore every rumor. Some must be set straight.\n\n{name} learned to tell what to let pass from what to address."
+        "result_text": "He can't ignore every rumor. Some must be set straight.\n\n{name} learned to tell what to let pass from what to address."
       }
     ]
   },
@@ -141,11 +141,11 @@
     "choices": [
       {
         "text": "Doing it together — made possible what I couldn't alone",
-        "result_text": "Go alone and you go fast; go together and you go far.\n\n{name} saw, in that collaboration, a path they couldn't have seen alone.\nGoing with people has risk, but matching possibility too."
+        "result_text": "Go alone and he goes fast; go together and he goes far.\n\n{name} saw, in that collaboration, a path they couldn't have seen alone.\nGoing with people has risk, but matching possibility too."
       },
       {
         "text": "Collaborate carefully — choose the people",
-        "result_text": "Not every collaboration works. People were everything.\n\n{name} learned that who you partner with decides the result."
+        "result_text": "Not every collaboration works. People were everything.\n\n{name} learned that who he partner with decides the result."
       }
     ]
   },

@@ -200,7 +200,7 @@
     "en": "A receipt lay face down at the till. It listed rice ball orders for every night I worked.\n\n“Want to set the order next month?” Get it wrong and I finish my shift facing an empty shelf.",
     "ja": "レジに裏返しのレシート。夜勤のたびのおにぎり発注数だ。\n\n「来月から数を決めてみる？」読み違えたら、朝に空の棚を見るのは僕だ。",
     "zh-CN": "柜台上反扣着一张小票，记着我每晚值班的饭团订货量。\n\n“下个月你来定数量？”猜错了，交班时就得面对空货架。",
-    "zh-TW": "櫃台上反扣著一張小票，記著我每晚值班的飯團訂貨量。\n\n“下個月你來定數量？”猜錯了，交班時就得面對空貨架。"
+    "zh-TW": "櫃台上反扣著一張小票，記著我每晚值班的飯團訂貨量。\n\n「下個月你來定數量？」猜錯了，交班時就得面對空貨架。"
   },
   "deliveryTrial": {
     "ko": "배달 가방 안감에서 찢긴 지도가 나왔다. 비 오면 잠기는 지하도 위로 단골이 건너는 계단이 연필로 그려져 있었다.\n\n기사 단톡에 고정 노선 시험 공지가 떴다. 한 번 맡으면 비 오는 날도 내 몫이다.",
@@ -869,10 +869,10 @@
   },
   "intro": {
     "ko": "서른셋, 통장에 50만 원. 민준은 첫 장에 ‘5년. 30억.’을 적었다.\n\n가게를 이어받을까, 사람과 시간을 나눌까, 강남까지 갈까. 수첩의 다음 줄은 살아가며 쓴다.",
-    "en": "At 33 with ₩500,000, Minjun writes “Five years. Three billion won.”\n\nRun a shop, make time for someone or reach Gangnam. Your next line comes from how you live.",
+    "en": "At thirty-three, with ₩500,000 in the bank, Minjun wrote “Five years. Three billion won.” on the first page.\n\nTake over a shop? Share his time with someone? Go all the way to Gangnam? The next line of the notebook gets written by living it.",
     "ja": "33歳、50万ウォン。「五年、三十億」と書いた。\n\n店を継ぐか、人と過ごすか、江南へ行くか。次の一行は日々の中で書く。",
     "zh-CN": "三十三岁，存款五十万韩元。敏俊写下“五年，三十亿”。\n\n接手店铺、陪伴他人、走进江南。下一行由你过的日子来写。",
-    "zh-TW": "三十三歲，存款五十萬韓元。敏俊寫下“五年，三十億”。\n\n接手店鋪、陪伴他人、走進江南。下一行由你過的日子來寫。"
+    "zh-TW": "三十三歲，存款五十萬韓元。敏俊寫下「五年，三十億」。\n\n接手店鋪、陪伴他人、走進江南。下一行由你過的日子來寫。"
   },
   "moneyHelp": {
     "ko": "순자산은 투자금의 현재 가치와 보증금을 포함하고 빚을 뺀 금액입니다. 바로 쓸 수 있는 돈은 현금입니다.\n\n통장에서 월세와 생활비를 확인하고, 퇴근할 때 한 번 더 일하면 월말 잔액이 얼마나 달라질지 비교하세요. 주 5회는 선택 도전입니다.\n\n30억은 처음 품은 꿈입니다. 지금 준비하는 일은 자산 위에 표시됩니다.",
@@ -1488,7 +1488,7 @@
     "en": "“Door and step. Your mother's cart always caught there.” A tape snapped shut over the phone.",
     "ja": "「扉と段差だ。母さんのカートが引っかかってな」電話の向こうで巻尺が戻った。",
     "zh-CN": "“门宽和门槛。你妈的买菜车老卡住。”电话那头卷尺弹了回去。",
-    "zh-TW": "“門寬和門檻。你媽的買菜車老卡住。”電話那頭捲尺彈了回去。"
+    "zh-TW": "「門寬和門檻。你媽的買菜車老卡住。」電話那頭捲尺彈了回去。"
   },
   "familyStart1": {
     "ko": "도면에 그려진 작은 바퀴가 문턱 바로 앞에서 멈춰 있었다.",
@@ -1502,7 +1502,7 @@
     "en": "A photo came from Changwon. Wheel tracks remained. Dad asked if I could still measure it.",
     "ja": "昌原の玄関の写真に車輪の跡。「まだ測れるか」と父が聞いた。",
     "zh-CN": "昌原寄来门口照片，轮印还在。父亲问：“现在还能量吗？”",
-    "zh-TW": "昌原寄來門口照片，輪印還在。父親問：“現在還能量嗎？”"
+    "zh-TW": "昌原寄來門口照片，輪印還在。父親問：「現在還能量嗎？」"
   },
   "familyEndA": {
     "ko": "내려가서 함께 고친다",
@@ -1558,7 +1558,7 @@
     "en": "One bump was gone from the recording. I wrote “clear” next to the figures.",
     "ja": "録音の音が一回減った。数字の横に「通過」と書いた。",
     "zh-CN": "录音里少了一声颠簸。我在数字旁写下“通过”。",
-    "zh-TW": "錄音里少了一聲顛簸。我在數字旁寫下“通過”。"
+    "zh-TW": "錄音里少了一聲顛簸。我在數字旁寫下「通過」。"
   },
   "daeunGoal": {
     "ko": "다은의 달력",
@@ -1593,21 +1593,21 @@
     "en": "“Then I can catch the last bus, Minjun.” She sent the new time.",
     "ja": "「じゃあ最終でも間に合いますね」ダウンが時刻を送り直した。",
     "zh-CN": "“那我就能坐末班车了。”多恩重新发来时间。",
-    "zh-TW": "“那我就能坐末班車了。”多恩重新發來時間。"
+    "zh-TW": "「那我就能坐末班車了。」多恩重新發來時間。"
   },
   "daeunStart1": {
     "ko": "“이번엔 혼자 갈게요. 돌아오는 날은 같이 걸어요.”",
     "en": "“I’ll go alone this time. Walk me home when I get back?”",
     "ja": "「今回は一人で。帰りに一緒に歩きましょう」",
     "zh-CN": "“这次我自己去。回来时一起走吧。”",
-    "zh-TW": "“這次我自己去。回來時一起走吧。”"
+    "zh-TW": "「這次我自己去。回來時一起走吧。」"
   },
   "daeunEnd": {
     "ko": "다은이 돌아오는 길에 버스 시간표를 찍어 보냈다. 내가 일을 마치고 정류장에 가면 둘이 만날 수 있는 시간은 딱 17분이었다. “민준씨, 우리 그때 잠깐 볼까요?”",
     "en": "A photo from the bus. My shift and her way home overlapped by seventeen minutes. “Does that count as a date?”",
     "ja": "バスから写真。「この十七分もデートにします？」僕の勤務と帰り道が重なる。",
     "zh-CN": "车上发来照片。我的班和她回来的路重叠十七分钟。“这也算约会吗？”",
-    "zh-TW": "車上發來照片。我的班和她回來的路重疊十七分鐘。“這也算約會嗎？”"
+    "zh-TW": "車上發來照片。我的班和她回來的路重疊十七分鐘。「這也算約會嗎？」"
   },
   "daeunEndA": {
     "ko": "정류장에 두 사람 몫의 빵을 들고 간다",
@@ -1628,14 +1628,14 @@
     "en": "“One is enough. Can't we spare a moment to split it?”",
     "ja": "「一個でいいですよ。半分にする時間も惜しいですか？」",
     "zh-CN": "“一个就够了。掰一半的时间也舍不得吗？”",
-    "zh-TW": "“一個就夠了。掰一半的時間也捨不得嗎？”"
+    "zh-TW": "「一個就夠了。掰一半的時間也捨不得嗎？」"
   },
   "daeunEnd1": {
     "ko": "“그날은 제가 먼저 기다릴게요.” 달력에 파란 동그라미가 생겼다.",
     "en": "“I'll be there first.” A blue circle appeared.",
     "ja": "「その日は私が先に待ってます」青い丸がついた。",
     "zh-CN": "“那天我先到。”多了一个蓝圈。",
-    "zh-TW": "“那天我先到。”多了一個藍圈。"
+    "zh-TW": "「那天我先到。」多了一個藍圈。"
   },
   "daeunEnd0Title": {
     "ko": "17분의 데이트",
@@ -1663,7 +1663,7 @@
     "en": "We booked nothing for the day. Daeun wrote one word for the meeting place. “Here.”",
     "ja": "何も予約しなかった一日。待ち合わせ欄には「ここ」とだけあった。",
     "zh-CN": "那天空无安排。多恩只写了两个字的见面地点。“这里”。",
-    "zh-TW": "那天空無安排。多恩只寫了兩個字的見面地點。“這裡”。"
+    "zh-TW": "那天空無安排。多恩只寫了兩個字的見面地點。「這裡」。"
   },
   "jiyeonGoal": {
     "ko": "지연의 명함",
@@ -1677,7 +1677,7 @@
     "en": "Jiyeon sent a proof. Without her father's firm the right side looked bare. “What would you put there, oppa?”",
     "ja": "ジヨンの名刺案。父の社名を抜くと右側が空いた。「オッパなら何入れる？」",
     "zh-CN": "智妍发来名片样稿。拿掉父亲的公司名，右边空了。“哥，你会填什么？”",
-    "zh-TW": "智妍發來名片樣稿。拿掉父親的公司名，右邊空了。“哥，你會填什麼？”"
+    "zh-TW": "智妍發來名片樣稿。拿掉父親的公司名，右邊空了。「哥，你會填什麼？」"
   },
   "jiyeonStartA": {
     "ko": "직접 발로 잰 지도를 제안한다",
@@ -1698,21 +1698,21 @@
     "en": "“I haven't walked that lane yet.” She asked me the way for once.",
     "ja": "「この道、まだ歩いてない」ジヨンが道を聞いた。",
     "zh-CN": "“这条巷子我还没走过。”智妍先问起了路。",
-    "zh-TW": "“這條巷子我還沒走過。”智妍先問起了路。"
+    "zh-TW": "「這條巷子我還沒走過。」智妍先問起了路。"
   },
   "jiyeonStart1": {
     "ko": "“그래. 다음에 내가 정하지.” 두 번째 시안은 오지 않았다.",
     "en": "“Fine. I'll decide later.” No second proof came.",
     "ja": "「そうね。あとは私が決める」二稿は来なかった。",
     "zh-CN": "“好，之后我自己定。”没再发第二稿。",
-    "zh-TW": "“好，之後我自己定。”沒再發第二稿。"
+    "zh-TW": "「好，之後我自己定。」沒再發第二稿。"
   },
   "jiyeonEnd": {
     "ko": "첫 손님이 회사 이름부터 묻더라는 메시지가 왔다. “오빠, 내 소개 한 줄만 써 줄래? 가족 얘기 없이.”",
     "en": "Her first caller asked about the firm. “Write me one line, oppa. Leave my family out.”",
     "ja": "最初の客が社名を聞いたそうだ。「一行だけ書いて。家の話は抜きで」",
     "zh-CN": "第一位客人先问了公司名。“哥，帮我写一句介绍吧。别提我家。”",
-    "zh-TW": "第一位客人先問了公司名。“哥，幫我寫一句介紹吧。別提我家。”"
+    "zh-TW": "第一位客人先問了公司名。「哥，幫我寫一句介紹吧。別提我家。」"
   },
   "jiyeonEndA": {
     "ko": "함께 걸은 골목 얘기를 쓴다",
@@ -1733,14 +1733,14 @@
     "en": "“Wrong street.” She laughed and fixed it herself.",
     "ja": "「道が違うよ」笑って自分で直した。",
     "zh-CN": "“路写错了。”她笑着自己改了。",
-    "zh-TW": "“路寫錯了。”她笑著自己改了。"
+    "zh-TW": "「路寫錯了。」她笑著自己改了。"
   },
   "jiyeonEnd1": {
     "ko": "“오빠까지 내 보증인이 될 필요는 없지.”",
     "en": "“You don't have to vouch for me too, oppa.”",
     "ja": "「オッパまで保証人にならなくていいよね」",
     "zh-CN": "“哥，你也不用替我担保。”",
-    "zh-TW": "“哥，你也不用替我擔保。”"
+    "zh-TW": "「哥，你也不用替我擔保。」"
   },
   "jiyeonEnd0Title": {
     "ko": "명함 뒷면",
@@ -1866,7 +1866,7 @@
     "en": "“Why stop there that day?” My first reader never asked how much I made. My reply took three nights.",
     "ja": "最初の質問は「なぜあの日そこで止めたの？」返事に三晩かかった。",
     "zh-CN": "首个问题是“那天为什么在那儿停手？”我用了三晚才写完回信。",
-    "zh-TW": "首個問題是“那天為什麼在那兒停手？”我用了三晚才寫完回信。"
+    "zh-TW": "首個問題是「那天為什麼在那兒停手？」我用了三晚才寫完回信。"
   },
   "tradeEnd1After": {
     "ko": "봉투를 열었을 때 가장 낯선 건 가격이 아니라 손글씨였다. 주문을 넣던 날마다 끝 글자가 비스듬했다.",
@@ -1922,7 +1922,7 @@
     "en": "Someone wanted to buy my story. They'd written the first line. “The last round saved me.”",
     "ja": "勝負の話を買いたいと連絡。「最後の勝負に救われた」と冒頭はもう決まっていた。",
     "zh-CN": "有人要买我的故事，开头都写好了。“最后一把救了我。”",
-    "zh-TW": "有人要買我的故事，開頭都寫好了。“最後一把救了我。”"
+    "zh-TW": "有人要買我的故事，開頭都寫好了。「最後一把救了我。」"
   },
   "betEndA": {
     "ko": "환전 내역 원본을 보낸다",
@@ -2188,7 +2188,7 @@
     "en": "I printed the first reply. “Now I know who to call.”",
     "ja": "一件目の返信を印刷した。「これで電話する相手がわかりました」",
     "zh-CN": "我打印了第一条回复。“这下知道该给谁打电话了。”",
-    "zh-TW": "我列印了第一條回復。“這下知道該給誰打電話了。”"
+    "zh-TW": "我列印了第一條回復。「這下知道該給誰打電話了。」"
   },
   "storeTrialA": {
     "ko": "일을 맡아 독립을 준비한다",
@@ -3147,7 +3147,7 @@
     "en": "A regular on my first bus handed me a lunch bag. “Every Friday I see you running on an empty stomach.” The one who ran beside me looked away.",
     "ja": "いつも始発が一緒の常連さんが保温バッグをくれた。「金曜はいつも、食べる暇もなく走ってるから」隣を走っていた仲間が横を向いた。",
     "zh-CN": "每天一起坐头班车的老顾客递来一个保温袋。“你每周五都空着肚子跑。”跟我一起跑的同事把头转了过去。",
-    "zh-TW": "每天一起坐首班車的老顧客遞來一個保溫袋。“你每週五都空著肚子跑。”跟我一起跑的同事把頭轉了過去。"
+    "zh-TW": "每天一起坐首班車的老顧客遞來一個保溫袋。「你每週五都空著肚子跑。」跟我一起跑的同事把頭轉了過去。"
   },
   "lunchMeetA": {
     "ko": "동료 몫을 반 덜어 준다",
@@ -3196,7 +3196,7 @@
     "en": "My coworker put two coffees on the bench. “If I could start an hour later on Fridays, I could take my kid to school.”",
     "ja": "バス停のベンチに仲間がコーヒーを二つ置いた。「金曜だけ一時間遅く入れたら、子どもを送ってやれるのに」",
     "zh-CN": "同事把两杯咖啡放在车站长椅上。“要是周五能晚来一小时，我就能亲自送孩子上学了。”",
-    "zh-TW": "同事把兩杯咖啡放在車站長椅上。“要是週五能晚來一小時，我就能親自送孩子上學了。”"
+    "zh-TW": "同事把兩杯咖啡放在車站長椅上。「要是週五能晚來一小時，我就能親自送孩子上學了。」"
   },
   "busMeetA": {
     "ko": "내 첫 한 시간과 바꾼다",
@@ -3245,7 +3245,7 @@
     "en": "The supervisor slid a blank roster over. “Can you take the Friday crew next month?” Five neat squares.",
     "ja": "班長が白いシフト表を差し出した。「来月から金曜の班を任せてもいい？」空欄が五つ並んでいた。",
     "zh-CN": "领班推来一张空白排班表。“下个月起，周五这组交给你行吗？”五个空格排得整整齐齐。",
-    "zh-TW": "領班推來一張空白排班表。“下個月起，週五這組交給你行嗎？”五個空格排得整整齊齊。"
+    "zh-TW": "領班推來一張空白排班表。「下個月起，週五這組交給你行嗎？」五個空格排得整整齊齊。"
   },
   "planShiftA": {
     "ko": "금요일 조를 맡는다",
@@ -3336,42 +3336,42 @@
     "en": "The new hire rubbed the edge of the roster.\n“Boss, could I take this Friday off?”",
     "ja": "新人がシフト表の端をいじっていた。\n「社長、今度の金曜、休んでもいいですか」",
     "zh-CN": "新来的员工捏着排班表的一角。\n“老板，这周五我能休息一天吗？”",
-    "zh-TW": "新來的員工捏著排班表的一角。\n“老闆，這週五我能休息一天嗎？”"
+    "zh-TW": "新來的員工捏著排班表的一角。\n「老闆，這週五我能休息一天嗎？」"
   },
   "answerOwner": {
     "ko": "“그럼요. 하루쯤은 비워 둬야죠.”\n지우개를 건넸다. 내 수첩에도 금요일 저녁을 비웠다.",
     "en": "“Of course. You've got to leave a day open.”\nI passed the eraser over and cleared Friday evening in my own book too.",
     "ja": "「もちろん。一日くらい空けとかなきゃ」\n消しゴムを渡した。僕の手帳も金曜の夜を空けた。",
     "zh-CN": "“当然。总得留一天空着啊。”\n我递过橡皮，也把自己本子上的周五晚上空了出来。",
-    "zh-TW": "“當然。總得留一天空著啊。”\n我遞過橡皮，也把自己本子上的週五晚上空了出來。"
+    "zh-TW": "「當然。總得留一天空著啊。」\n我遞過橡皮，也把自己本子上的週五晚上空了出來。"
   },
   "askLead": {
     "ko": "금요일 조에 새로 온 친구가 내 옆에 앉았다.\n“조장님, 이번 금요일은 좀 쉬어도 될까요?”",
     "en": "The new member of my Friday crew sat beside me.\n“Could I take this Friday off?”",
     "ja": "金曜の班の新人が隣に座った。\n「班長、今度の金曜、休んでもいいですか」",
     "zh-CN": "周五组的新人坐到我身边。\n“组长，这周五我能休息一天吗？”",
-    "zh-TW": "週五組的新人坐到我身邊。\n“組長，這週五我能休息一天嗎？”"
+    "zh-TW": "週五組的新人坐到我身邊。\n「組長，這週五我能休息一天嗎？」"
   },
   "answerLead": {
     "ko": "“그럼요. 하루쯤은 비워 둬야죠.”\n교대할 사람이 손을 들었다. 나도 처음으로 쉬고 싶은 날에 동그라미를 쳤다.",
     "en": "“Of course. You've got to leave a day open.”\nSomeone offered to swap. I circled my own day off for the first time.",
     "ja": "「もちろん。一日くらい空けとかなきゃ」\n交代できる人が手を挙げた。僕も初めて休みたい日に丸をつけた。",
     "zh-CN": "“当然。总得留一天空着啊。”\n有人举手说能换班。我第一次圈出了自己想休息的日子。",
-    "zh-TW": "“當然。總得留一天空著啊。”\n有人舉手說能換班。我第一次圈出了自己想休息的日子。"
+    "zh-TW": "「當然。總得留一天空著啊。」\n有人舉手說能換班。我第一次圈出了自己想休息的日子。"
   },
   "askPeer": {
     "ko": "전에 같이 일하던 동료가 근무표를 보여 줬다.\n“이번 금요일은 좀 쉬어도 될까? 다들 꽉 채우던데.”",
     "en": "An old coworker showed me the roster.\n“Think I could take Friday off? Everyone else is doing all five.”",
     "ja": "昔の仲間がシフト表を見せてきた。\n「今度の金曜、休んでもいいかな。みんな埋めてるけど」",
     "zh-CN": "以前一起干活的同事给我看排班表。\n“这周五我能歇一天吗？大家都填满了。”",
-    "zh-TW": "以前一起幹活的同事給我看排班表。\n“這週五我能歇一天嗎？大家都填滿了。”"
+    "zh-TW": "以前一起幹活的同事給我看排班表。\n「這週五我能歇一天嗎？大家都填滿了。」"
   },
   "answerPeer": {
     "ko": "“그럼요. 하루쯤은 비워 둬야죠.”\n남한테는 이렇게 쉽게 해 주는 말을, 내게도 한번 해 봤다.",
     "en": "“Of course. You've got to leave a day open.”\nFunny how easy it was to say that to someone else. I tried telling myself.",
     "ja": "「もちろん。一日くらい空けとかなきゃ」\n人にはこんなに簡単に言える。その言葉を自分にも言ってみた。",
     "zh-CN": "“当然。总得留一天空着啊。”\n这句话对别人说起来这么容易。我试着也对自己说了一遍。",
-    "zh-TW": "“當然。總得留一天空著啊。”\n這句話對別人說起來這麼容易。我試著也對自己說了一遍。"
+    "zh-TW": "「當然。總得留一天空著啊。」\n這句話對別人說起來這麼容易。我試著也對自己說了一遍。"
   },
   "chairStart": {
     "ko": "후배가 어떻게 했는지 보여 달란다. 옆자리 하나를 비울까.",
@@ -3714,7 +3714,7 @@
     "en": "I made a choice that day. My finger caught on the line where I'd written “%s”.",
     "ja": "自分で決めたこともある。「%s」と書いたところに指が止まった。",
     "zh-CN": "那天也有我自己做的决定。手指停在写着“%s”的那一行。",
-    "zh-TW": "那天也有我自己做的決定。手指停在寫著“%s”的那一行。"
+    "zh-TW": "那天也有我自己做的決定。手指停在寫著「%s」的那一行。"
   },
   "nightCash": {
     "ko": "계좌를 닫아도, 매달 얼마까지 잃어도 되는지는 아직 정하지 못했다.",

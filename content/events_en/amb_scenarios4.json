@@ -5,15 +5,15 @@
     "description": "Under a bench at a bus stop. A wallet.\nPick it up. Inside — 300,000 won in cash, an ID, a few cards.\nNobody nearby. No CCTV in sight.\n\n{name}'s account barely covers this month's rent.\n300,000 won would buy a few days of breathing room.\nConscience and hunger are sitting on the same palm.",
     "choices": [
       {
-        "text": "Take it to the police.  (clear conscience + reputation / time + no cash)",
+        "text": "Take it to the police.",
         "result_text": "{name} walked out of the police station with a receipt. The way back felt strangely light."
       },
       {
-        "text": "Keep the cash. Drop the wallet in a mailbox.  (300,000 won / guilt)",
+        "text": "Keep the cash. Drop the wallet in a mailbox.",
         "result_text": "{name} pocketed the cash and pushed the wallet into the nearest mailbox.\nThe ID would get back to its owner — that was the justification.\n300,000 won appeared. That night, the food didn't go down well.\nCrossing a small line once makes the next line easier."
       },
       {
-        "text": "Walk past. Don't touch it either way.  (do nothing / unease)",
+        "text": "Walk past. Don't touch it either way.",
         "result_text": "{name} moved on without looking back.\n{name} took neither the money nor the burden of choosing.\nOn the bus, that wallet would not leave {name}'s mind."
       }
     ]
@@ -24,11 +24,11 @@
     "description": "Left the wallet at the station and walked away. A few days later, a call.\nThe owner — a middle-aged business owner, grateful, asking to meet.\n\"In this day and age, there are still people like you. Let me at least buy you a meal.\"",
     "choices": [
       {
-        "text": "Accept the gesture graciously.  (connection + token / awkward meeting)",
+        "text": "Accept the gesture graciously.",
         "result_text": "Awkward — but {name} showed up.\nThe owner pressed a thank-you into {name}'s hand and offered a business card.\n\"Character is an asset. If you ever need anything, call.\"\nAn honest pair of hands brought an unexpected connection."
       },
       {
-        "text": "\"It was the right thing to do\" — politely decline.  (self-respect / connection + cash)",
+        "text": "\"It was the right thing to do\" — politely decline.",
         "result_text": "{name} waved off the reward. It was just the right thing.\nThe owner was more moved than before — but the connection stayed light.\nKept the conscience. Nothing to hold in the hand. Still felt light."
       }
     ]
@@ -39,15 +39,15 @@
     "description": "A message from an old coworker.\n\"Come to our startup. 1.5x your current salary.\nWe just closed Series A — if it works out, the stock options could change everything.\nOf course — fifty-fifty chance of folding in two years, but.\"\n\nCurrent job is dull but stable.\n{name}'s 3 billion won is impossibly far on this dull monthly paycheck.",
     "choices": [
       {
-        "text": "Take the leap. Leave stability behind.  (higher pay + opportunity / risk + stability)",
+        "text": "Take the leap. Leave stability behind.",
         "result_text": "I held out my resignation letter. The team lead was silent for a moment, then just said, \"Understood.\""
       },
       {
-        "text": "Decline. Hold this position.  (stability / opportunity + regret)",
+        "text": "Decline. Hold this position.",
         "result_text": "{name} chose the safe option. The reassurance of a reliable paycheck each month.\nBut months later, when that startup hit the news with a new funding round —\n'Should I have gone?' followed {name} around for days.\nThe cost of the safe road is the lingering what-if."
       },
       {
-        "text": "Ask for more time to decide.  (careful / risk of losing the slot)",
+        "text": "Ask for more time to decide.",
         "result_text": "{name} said \"let me think for a few days.\"\nPulled the financials, asked around about their reputation. Thorough.\nIn the meantime — the spot went to someone else.\nLook before you leap — but too much looking and you never cross."
       }
     ]
@@ -58,12 +58,12 @@
     "description": "{name} handed in the resignation. Gave up a steady paycheck by choice.\nThe new office was energetic; everyone's eyes were alive.\nAnd — twice the late nights. The future in a fog.\nThat sheet of stock options: will it become kindling or a new life?",
     "choices": [
       {
-        "text": "Go all in. Day and night, no holding back.  (growth + equity / health + burnout)",
+        "text": "Go all in. Day and night, no holding back.",
         "result_text": "{name} ground through it. The company grew fast, and so did the equity value.\nBut health bottomed out, and the face in the mirror was always exhausted.\nThe price of limitless opportunity is always paid in body and time."
       },
       {
-        "text": "Keep a sustainable pace.  (sustainable / drift from core)",
-        "result_text": "{name} decided not to overextend. Kept health intact, kept showing up steadily.\nAvoided burnout — but drifted slightly from the core team over time.\nTo last, you have to protect something — and that means giving something up too."
+        "text": "Keep a sustainable pace.",
+        "result_text": "{name} decided not to overextend. Kept health intact, kept showing up steadily.\nAvoided burnout — but drifted slightly from the core team over time.\nTo last, he has to protect something — and that means giving something up too."
       }
     ]
   }

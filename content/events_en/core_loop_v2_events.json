@@ -121,7 +121,7 @@
         "result_text": "\"You remembered my name. Yes, I'm here until dawn again.\"\n\nDaeun sets down the price tags in her hand. {name} asks whether working this late is hard, and she says it is manageable once the busiest hour passes."
       },
       {
-        "text": "\"I enjoyed the extra gimbap last time. Thanks again.\"",
+        "text": "\"I enjoyed the extra kimbap last time. Thanks again.\"",
         "result_text": "\"It was two-for-one. I was just letting you know.\"\n\nDaeun smiles. \"Still, I'm glad you enjoyed it.\"\n\n{name} thanks her once more and finishes paying. As he opens the door to leave, Daeun says, \"Check the sale tags first next time, {name}.\"\n\n{name} laughs. \"I will, Daeun.\""
       }
     ]
@@ -524,7 +524,7 @@
       },
       {
         "text": "Go to Daeun's store and ask whether she ate",
-        "result_text": "{name} left his room at once. After changing subway lines, he reached the store during the night shift he'd heard about.\n\n{name}: \"My turn to ask first. Daeun, did you eat?\"\nDaeun: \"I had a gimbap before my shift. What about you?\"\n\nBefore {name} could say not yet, a customer walked in. Once the sale and a parcel drop-off were done, Daeun nodded toward the triangle-gimbap shelf.\n\nDaeun: \"If you came to make sure I ate, get something for yourself too.\"\n{name}: \"Then I'll believe you ate.\"\nDaeun: \"Only halfway. I only ate half.\"\n\n{name} bought one and ate by the window, where he could still see the counter. Their conversation stopped whenever another customer came in, then picked up again. He checked the last train and stood to leave. Daeun waved from behind the register."
+        "result_text": "{name} left his room at once. After changing subway lines, he reached the store during the night shift he'd heard about.\n\n{name}: \"My turn to ask first. Daeun, did you eat?\"\nDaeun: \"I had a kimbap before my shift. What about you?\"\n\nBefore {name} could say not yet, a customer walked in. Once the sale and a parcel drop-off were done, Daeun nodded toward the triangle-kimbap shelf.\n\nDaeun: \"If you came to make sure I ate, get something for yourself too.\"\n{name}: \"Then I'll believe you ate.\"\nDaeun: \"Only halfway. I only ate half.\"\n\n{name} bought one and ate by the window, where he could still see the counter. Their conversation stopped whenever another customer came in, then picked up again. He checked the last train and stood to leave. Daeun waved from behind the register."
       },
       {
         "text": "Message Jaehyuk first and ask about his week",

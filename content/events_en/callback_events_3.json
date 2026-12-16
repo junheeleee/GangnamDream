@@ -2,15 +2,15 @@
   {
     "id": "callback_cafe_jackpot_greed",
     "title": "The Broker Returns",
-    "description": "You went all-in and it worked. Luck or skill — who knows.\nManager Kim calls again.\n'This time it's real. Three times bigger and way more certain than last time.\nYou made it before. No reason it won't work again, right?'",
+    "description": "He went all-in and it worked. Luck or skill — who knows.\nManager Kim calls again.\n'This time it's real. Three times bigger and way more certain than last time.\nYou made it before. No reason it won't work again, right?'",
     "choices": [
       {
         "text": "Verify it first",
-        "result_text": "Three days of digging. This one was pure markup.\n'Last time was luck — you can't spend it again.' You hung up."
+        "result_text": "Three days of digging. This one was pure markup.\n'Last time was luck — you can't spend it again.' He hung up."
       },
       {
         "text": "Go all-in again",
-        "result_text": "You pushed all your chips in. This time, you were sure, it couldn't miss."
+        "result_text": "He pushed all his chips in. This time, he was sure, it couldn't miss."
       },
       {
         "text": "Decline",
@@ -21,15 +21,15 @@
   {
     "id": "callback_cafe_burned_crisis",
     "title": "Rock Bottom",
-    "description": "Two months since you lost everything on that stolen number from the café.\nThe goshiwon landlord knocked on your door today.\n'This month's rent — still outstanding.'",
+    "description": "Two months since he lost everything on that stolen number from the café.\nThe goshiwon landlord knocked on his door today.\n'This month's rent — still outstanding.'",
     "choices": [
       {
         "text": "Find a part-time job",
-        "result_text": "Night shifts at a convenience store. 10,320 won per hour.\nThree weeks later you paid the rent.\nBack to zero. But — this time you know exactly where you lost it."
+        "result_text": "Night shifts at a convenience store. 10,320 won per hour.\nThree weeks later he paid the rent.\nBack to zero. But — this time he knows exactly where he lost it."
       },
       {
       "text": "Call your mother",
-        "result_text": "You called.\nYour mother sent the money without asking questions.\nThat was the hardest part."
+        "result_text": "He called.\nHis mother sent the money without asking questions.\nThat was the hardest part."
       }
     ]
   },
@@ -55,7 +55,7 @@
     "choices": [
       {
         "text": "Accept the introduction",
-        "result_text": "The introduction was to a tax accountant.\n'Let me show you how to do this cleanly.'\nAfter that, the investment structure changed.\nStarting honestly — that's what got you here."
+        "result_text": "The introduction was to a tax accountant.\n'Let me show you how to do this cleanly.'\nAfter that, the investment structure changed."
       },
       {
         "text": "Still too early — want to learn more",
@@ -66,30 +66,30 @@
   {
     "id": "callback_cafe_honest_trust_return",
     "title": "A Year and a Half Later",
-    "description": "'Not ready yet. I'll contact you once I've learned more.'\nThat's what you said.\nToday that number called. After a year and a half.\n'Still studying?'",
+    "description": "'Not ready yet. I'll contact you once I've learned more.'\nThat's what he said.\nToday that number called. After a year and a half.\n'Still studying?'",
     "choices": [
       {
         "text": "\"Yes. I'm ready now.\"",
-        "result_text": "'...You're here.'\nHe laughed briefly.\n'Someone who knew to say not yet — when they show up, they're actually ready.'\nWhat he handed over that day was the most solid thing you'd ever received."
+        "result_text": "'...You're here.'\nHe laughed briefly.\n'Someone who knew to say not yet — when they show up, they're actually ready.'\nWhat he handed over that day was the most solid thing he'd ever received."
       },
       {
         "text": "\"Thank you, but I've been doing it on my own now.\"",
-        "result_text": "'That works too.'\nHe hung up.\nYou'd learned to stand on your own. That was his gift too."
+        "result_text": "'That works too.'\nHe hung up.\nHe'd learned to stand on his own. That was his gift too."
       }
     ]
   },
   {
     "id": "callback_cafe_humble_lesson_payoff",
     "title": "What You Learned That Day",
-    "description": "Facing an investment decision, something suddenly came back.\nWhat that man in the Gangnam café said.\n'The most expensive thing in a market is something being sold in a hurry.'\nThis deal in front of you is exactly that.",
+    "description": "Facing an investment decision, something suddenly came back.\nWhat that man in the Gangnam café said.\n'The most expensive thing in a market is something being sold in a hurry.'\nThis deal in front of he is exactly that.",
     "choices": [
       {
         "text": "Follow what you learned — walk away",
-        "result_text": "You stepped back.\nLater you found out it was a classic 'distressed sale' scam.\nKeeping your ears open in that café protected millions today."
+        "result_text": "He stepped back.\nLater he found out it was a classic 'distressed sale' scam.\nKeeping his ears open in that café protected millions today."
       },
       {
         "text": "Check more carefully because of what you heard",
-        "result_text": "You pulled the registration and compared prices.\nYou entered at fair value.\nThe difference between knowing and not knowing shows up in moments like this."
+        "result_text": "He pulled the registration and compared prices.\nHe entered at fair value.\nThe difference between knowing and not knowing shows up in moments like this."
       }
     ]
   },
@@ -111,7 +111,7 @@
   {
     "id": "callback_coin_jackpot_trap",
     "title": "Taeho's Second Offer",
-    "description": "After winning big on the coin, Taeho contacts you.\n'Hey, you've got something even more certain this time.\nLast time doubled, right? This one triples. For real.'\nThat 'for real' is nagging at you.",
+    "description": "After winning big on the coin, Taeho contacts him.\n'Hey, you've got something even more certain this time.\nLast time doubled, right? This one triples. For real.'\nThat 'for real' is nagging at him.",
     "choices": [
       {
         "text": "\"Not this time.\" Decline.",
@@ -119,7 +119,7 @@
       },
       {
         "text": "Go in again",
-        "result_text": "You opened your wallet. This is the last time, you told yourself — just this once."
+        "result_text": "He opened his wallet. This is the last time, he told himself — just this once."
       }
     ]
   },
@@ -130,63 +130,63 @@
     "choices": [
       {
         "text": "\"Stop. Please.\"",
-        "result_text": "'Both of us lost. This time, please stop.'\nTaeho said '...Okay.'\nDon't know if you can believe it. But you said what needed saying."
+        "result_text": "'Both of us lost. This time, please stop.'\nTaeho said '...Okay.'\nHe didn't know if he could believe it. But he had said what needed saying."
       },
       {
         "text": "Block him",
-        "result_text": "Blocked.\nEven getting the messages was draining energy.\nYou feel bad — but right now, you have to look after yourself first."
+        "result_text": "Blocked.\nEven getting the messages was draining energy.\nHe felt bad — but right now, he had to look after himself first."
       }
     ]
   },
   {
     "id": "callback_quit_theft_blacklist",
     "title": "A Text from an Old Colleague",
-    "description": "Three months since you quit after having your idea stolen.\nA KakaoTalk from a former colleague.\n'Hey, just so you know — the team lead has been talking about you. Not good stuff.'",
+    "description": "Three months since he quit after having his idea stolen.\nA KakaoTalk from a former colleague.\n'Hey, just so you know — the team lead has been talking about you. Not good stuff.'",
     "choices": [
       {
         "text": "Document the evidence",
-        "result_text": "You saved the email and messenger logs.\nMight never use it. But having it is different from not having it.\nBeing prepared for when it's needed."
+        "result_text": "He saved the email and messenger logs.\nMight never use it. But having it is different from not having it.\nBeing prepared for when it's needed."
       },
       {
         "text": "Don't let it bother you — already gone",
-        "result_text": "You didn't want to spend energy on that person.\nBut every time a job interview brought up the old job, there was a small tightening in the chest."
+        "result_text": "He didn't want to spend energy on that person.\nBut every time a job interview brought up the old job, there was a small tightening in the chest."
       }
     ]
   },
   {
     "id": "callback_quit_planned_reference",
     "title": "A Message from a Former Boss",
-    "description": "The job you left carefully, with everything wrapped up properly.\nToday a message from your former team lead.\n'Minjun, would it be okay if I wrote you a reference?\nSomeone's been asking about you.'",
+    "description": "The job he left carefully, with everything wrapped up properly.\nToday a message from his former team lead.\n'Minjun, would it be okay if I wrote you a reference?\nSomeone's been asking about you.'",
     "choices": [
       {
         "text": "\"Of course. Thank you.\"",
-        "result_text": "How you finish becomes the foundation for coming back.\n'Someone who left cleanly' — that phrase became a network.\nThe way you leave is the way you return."
+        "result_text": "How you finish becomes the foundation for coming back.\n'Someone who left cleanly' — that phrase became a network.\nThe way he leaves is the way him return."
       },
       {
         "text": "\"I'm a bit tied up right now\" — politely decline",
-        "result_text": "'Sure, let me know another time.'\nThe relationship wasn't broken.\nNot doing it when you have no bandwidth is also the right call."
+        "result_text": "'Sure, let me know another time.'\nThe relationship wasn't broken.\nNot doing it when he has no bandwidth is also the right call."
       }
     ]
   },
   {
     "id": "callback_parent_loan_pressure",
     "title": "Payment Due",
-    "description": "A year since you took a loan for your father's surgery.\nAuto-transfer notification. This month: 197,000 won.\nThe principal hasn't been touched.",
+    "description": "A year since he took a loan for his father's surgery.\nAuto-transfer notification. This month: 197,000 won.\nThe principal hasn't been touched.",
     "choices": [
       {
         "text": "Set up an early repayment plan",
-      "result_text": "You opened a spreadsheet. Eighteen months to pay it off.\nDebt with a plan is different from debt without one.\nThe surgery had gone safely then, preserving more time with Dad. That fact was enough."
+      "result_text": "He opened a spreadsheet. Eighteen months to pay it off.\nDebt with a plan is different from debt without one.\nThe surgery had gone safely then, preserving more time with Dad. That fact was enough."
       },
       {
         "text": "Just pay the interest for now — no bandwidth",
-        "result_text": "You paid the interest.\nWhen do I pay the principal.\nYou know every month you delay, the total interest climbs — but still."
+        "result_text": "He paid the interest.\nWhen do I pay the principal.\nHe knows every month he delays, the total interest climbs — but still."
       }
     ]
   },
   {
     "id": "callback_parent_refused_aftermath",
     "title": "Mom's Words",
-    "description": "Eight months since you couldn't give the money for your father's surgery.\nYour mother called.\n'Minjun. We borrowed the surgery money from a relative.\nWe've paid it all back. You don't have to worry.'\nHer voice was strangely flat.",
+    "description": "Eight months since he couldn't give the money for his father's surgery.\nHis mother called.\n'Minjun. We borrowed the surgery money from a relative.\nWe've paid it all back. You don't have to worry.'\nHer voice was strangely flat.",
     "choices": [
       {
         "text": "\"Mom, I'm sorry. I'll pay it back.\"",
@@ -201,30 +201,30 @@
   {
     "id": "callback_parent_paid_full_response",
     "title": "Dad's Text",
-    "description": "Five months since you emptied your savings for your father's surgery.\nA text from Dad.\n'Minjun. Dad's really sorry. And thank you.'\nThis might be the first time Dad ever texted you first.",
+    "description": "Five months since he emptied his savings for his father's surgery.\nA text from Dad.\n'Minjun. Dad's really sorry. And thank you.'\nThis might be the first time Dad ever texted him first.",
     "choices": [
       {
         "text": "\"It's fine, Dad. Of course I would.\"",
-        "result_text": "You sent it and held the phone for a while.\nOne phrase — 'I'm sorry, and thank you' —\nstrangely carried the whole day."
+        "result_text": "He sent it and held the phone for a while.\nOne phrase — 'I'm sorry, and thank you' —\nstrangely carried the whole day."
       },
       {
         "text": "Call him",
-        "result_text": "Dad picked up.\nNot many words were said. From either of you.\nBut some calls are enough just like that."
+        "result_text": "Dad picked up.\nNot many words were said. From either of them.\nBut some calls are enough just like that."
       }
     ]
   },
   {
     "id": "callback_told_dad_truth_response",
     "title": "Dad's Reply",
-    "description": "A month since you first said 'Dad, things have been hard lately.'\nA text from Dad today.\n'Minjun. Thank you for telling me. Dad is here.'",
+    "description": "A month since he first said 'Dad, things have been hard lately.'\nA text from Dad today.\n'Minjun. Thank you for telling me. Dad is here.'",
     "choices": [
       {
         "text": "\"I know, Dad.\"",
-        "result_text": "You sent it and sat with the phone for a moment.\nThose words — 'I'm here' —\nstrangely got you through the rest of the day."
+        "result_text": "He sent it and sat with the phone for a moment.\nThose words — 'I'm here' —\nstrangely got him through the rest of the day."
       },
       {
         "text": "Don't reply — too moved to write anything",
-        "result_text": "You couldn't find the words.\nJust left the read receipt.\nDad seemed like that was enough."
+        "result_text": "He couldn't find the words.\nJust left the read receipt.\nDad seemed like that was enough."
       }
     ]
   },
@@ -235,11 +235,11 @@
     "choices": [
       {
         "text": "\"I think it makes me more careful.\"",
-        "result_text": "Sangchul nodded.\n'That carefulness is actually a strength. You're not in a rush.'\nThat day he made an introduction.\nShowing your real self had built real trust."
+        "result_text": "Sangchul nodded.\n'That carefulness is actually a strength. You're not in a rush.'\nThat day he made an introduction.\nShowing his real self had built real trust."
       },
       {
         "text": "\"It's just become a goal now. I don't think about Dad anymore.\"",
-        "result_text": "Sangchul looked at you for a moment, then scooped some broth.\n'...That's actually the scarier version, you know.'\nYou thought about what that meant through the whole meal."
+        "result_text": "Sangchul looked at him for a moment, then scooped some broth.\n'...That's actually the scarier version, you know.'\nHe thought about what that meant through the whole meal."
       }
     ]
   }

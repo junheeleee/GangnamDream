@@ -70,11 +70,11 @@
     "choices": [
       {
         "text": "Scrape together money to hold it — selling here ends everything",
-        "result_text": "Card loans, emergency cash, everything he could pull together.\n\nHe barely met the collateral. The liquidation was stopped.\n\nBut stopping it wasn't the end.\nIf the price keeps falling, he has to stop it again. And again. And again.\n\nOnly then did {name} understand.\nLeverage isn't something you hold off — it's something you escape.\nLate, but next time he'd remember."
+        "result_text": "Card loans, emergency cash, everything he could pull together.\n\nHe barely met the collateral. The liquidation was stopped.\n\nBut stopping it wasn't the end.\nIf the price keeps falling, he has to stop it again. And again. And again.\n\nOnly then did {name} understand.\nLeverage isn't something he holds off — it's something you escape.\nLate, but next time he'd remember."
       },
       {
         "text": "Accept the liquidation — cutting losses is skill too",
-        "result_text": "{name} didn't make the deposit.\n\nThe next morning, the stocks were force-liquidated at market price.\nThe loss was big. His account staggered.\n\nBut strangely, his mind felt lighter.\nHe'd stopped pouring water into a bottomless jar.\n\nThe first lesson of leverage — what you bought with debt was never yours.\nAn expensive lesson, but he ended it in one stroke."
+        "result_text": "{name} didn't make the deposit.\n\nThe next morning, the stocks were force-liquidated at market price.\nThe loss was big. His account staggered.\n\nBut strangely, his mind felt lighter.\nHe'd stopped pouring water into a bottomless jar.\n\nThe first lesson of leverage — what he bought with debt was never his.\nAn expensive lesson, but he ended it in one stroke."
       }
     ]
   },

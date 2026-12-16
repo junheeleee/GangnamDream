@@ -117,7 +117,7 @@
     "choices": [
       {
         "text": "거절하다",
-        "result_text": "거절했다.\n끊은 것은—연락에 응하지 않는 것부터 시작된다.",
+        "result_text": "거절했다.",
         "effects": {
           "mental": 5
         }
@@ -246,7 +246,7 @@
     "choices": [
       {
         "text": "내용을 확인하다",
-        "result_text": "연체 알림이었다.\n보증을 선 순간—그 사람의 신용이 내 신용이 됐다.",
+        "result_text": "연체 알림이었다.",
         "effects": {
           "mental": -3,
           "intelligence": 1
@@ -303,7 +303,7 @@
     "choices": [
       {
         "text": "내용을 확인하다",
-        "result_text": "보증금 반환이 어렵다는 말이었다.\n보험에 들지 않은 것—이 순간을 위한 것이었다.",
+        "result_text": "보증금 반환이 어렵다는 말이었다.",
         "effects": {
           "mental": -4,
           "intelligence": 1
@@ -381,7 +381,7 @@
     "choices": [
       {
         "text": "무슨 연락인지 보다",
-        "result_text": "\"그때 솔직하게 말하는 거 멋있었어\"라고 했다.\n솔직함—이 인상이 됐다.",
+        "result_text": "\"그때 솔직하게 말하는 거 멋있었어\"라고 했다.",
         "effects": {
           "mental": 4,
           "reputation": 2,

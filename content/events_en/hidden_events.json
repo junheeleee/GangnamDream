@@ -25,7 +25,7 @@
     "choices": [
       {
         "text": "Read the results. Start with diet.",
-        "result_text": "Saw the numbers and cleaned out the fridge the same day. Health is something you protect before it breaks."
+        "result_text": "Saw the numbers and cleaned out the fridge the same day."
       },
       {
         "text": "Can't face it. Stuff the printout in a drawer.",
@@ -55,72 +55,72 @@
   {
     "id": "hidden_002",
     "title": "Two A.M., the Heart",
-    "description": "You woke from sleep.\n\nYour chest was pounding.\nNot in a steady rhythm.\n\nYou had three coffees yesterday. You haven't been sleeping well lately.\nOr is something else going on?\n\nIt was two in the morning.",
+    "description": "He woke from sleep.\n\nHis chest was pounding.\nNot in a steady rhythm.\n\nHe had three coffees yesterday. He hasn't been sleeping well lately.\nOr is something else going on?\n\nIt was two in the morning.",
     "choices": [
       {
         "text": "Book a hospital appointment for tomorrow",
-        "result_text": "You found an internal medicine clinic in the app.\nBooked it. 10 a.m., the day after tomorrow.\nThat night, at least, you think you slept a little better."
+        "result_text": "He found an internal medicine clinic in the app.\nBooked it. 10 a.m., the day after tomorrow.\nThat night, at least, he thinks he slept a little better."
       },
       {
         "text": "Brush it off as nothing and lie back down",
-        "result_text": "You pulled the blanket up.\nClosed your eyes.\nThe pounding stopped twenty minutes later."
+        "result_text": "He pulled the blanket up.\nClosed his eyes.\nThe pounding stopped twenty minutes later."
       },
       {
         "text": "Search whether I should go to the ER",
-        "result_text": "You searched 'heart palpitations ER guidelines.'\nRead through the symptom checklist.\nNone of it applied. Still, you stayed awake for thirty minutes."
+        "result_text": "He searched 'heart palpitations ER guidelines.'\nRead through the symptom checklist.\nNone of it applied. Still, he stayed awake for thirty minutes."
       }
     ]
   },
   {
     "id": "hidden_003",
     "title": "A Night of Service Memories",
-    "description": "When life grinds you down, military memories suddenly surface. A senior's face, night guard duty, the hours you endured for no reason. You still don't know whether it made you who you are now, or just wore you down.",
+    "description": "When life grinds him down, military memories suddenly surface. A senior's face, night guard duty, the hours he endured for no reason. He still doesn't know whether it made him who he is now, or just wore him down.",
     "choices": [
       {
         "text": "Pick out only the good memories and look back with gratitude",
-        "result_text": "You thought of what you learned rather than what was hard. How you edit your memories can change your future."
+        "result_text": "He thought of what he learned rather than what was hard. How you edit your memories can change your future."
       },
       {
         "text": "Pour the bottled-up feelings into a journal",
-        "result_text": "You picked up a pen at dawn. The feelings you poured out went quiet on the paper."
+        "result_text": "He picked up a pen at dawn. The feelings he poured out went quiet on the paper."
       },
       {
         "text": "Call an old comrade and talk about those days",
-        "result_text": "You called a comrade you hadn't spoken to in ages. Knowing someone shares the same memories was a comfort."
+        "result_text": "He called a comrade he hadn't spoken to in ages. Knowing someone shares the same memories was a comfort."
       }
     ]
   },
   {
     "id": "hidden_004",
     "title": "Spiderweb Screen",
-    "description": "You slipped on the third step of the stairs.\n\nYour phone hit the floor.\nThere was a sound.\n\nWhen you picked it up, the screen was webbed with cracks.\nAn important call might come today.\nYou compared two repair shops with the price of a do-it-yourself screen kit.",
+    "description": "He slipped on the third step of the stairs.\n\nHis phone hit the floor.\nThere was a sound.\n\nWhen he picked it up, the screen was webbed with cracks.\nAn important call might come today.\nHe compared two repair shops with the price of a do-it-himself screen kit.",
     "choices": [
       {
         "text": "Head straight to a repair shop",
-        "result_text": "You went to a nearby repair shop.\n120,000 won.\nWaited an hour. Good as new."
+        "result_text": "He went to a nearby repair shop.\n120,000 won.\nWaited an hour. Good as new."
       },
       {
         "text": "Replace the screen with a do-it-yourself kit",
-        "result_text": "You ordered a 60,000-won screen kit.\nA shard nicked your fingertip, but you replaced the screen on the same device that night."
+        "result_text": "He ordered a 60,000-won screen kit.\nA shard nicked his fingertip, but he replaced the screen on the same device that night."
       },
       {
         "text": "Repair it with a used screen assembly",
-        "result_text": "You found a used screen assembly for 70,000 won.\nLabor cost 30,000 won.\nThe screen worked, though the colors stayed slightly yellow."
+        "result_text": "He found a used screen assembly for 70,000 won.\nLabor cost 30,000 won.\nThe screen worked, though the colors stayed slightly yellow."
       }
     ]
   },
   {
     "id": "hidden_005",
     "title": "Five Resignation Vlogs",
-    "description": "It was a stranger's channel.\nThe algorithm caught it for you at dawn.\n\nYou watched one. Autoplay kicked in. You watched another.\nBy the fifth video you checked the subscriber count. 81,000.\n\nThere was even an ad-revenue receipt video.\n{name} has no subscribers.",
+    "description": "It was a stranger's channel.\nThe algorithm caught it for him at dawn.\n\nHe watched one. Autoplay kicked in. He watched another.\nBy the fifth video he checked the subscriber count. 81,000.\n\nThere was even an ad-revenue receipt video.\n{name} has no subscribers.",
     "choices": [
       {
         "text": "Subscribe and close the window",
-        "result_text": "You hit the subscribe button.\nThe algorithm served up even more videos.\nClosing the window took another twenty minutes."
+        "result_text": "He hit the subscribe button.\nThe algorithm served up even more videos.\nClosing the window took another twenty minutes."
       },
       {
         "text": "Leave one line of encouragement in the comments",
-        "result_text": "'Enjoyed watching this.'\nAfter posting it, you looked at your own profile.\nZero subscribers. No uploaded videos."
+        "result_text": "'Enjoyed watching this.'\nAfter posting it, he looked at his own profile.\nZero subscribers. No uploaded videos."
       },
       {
         "text": "Close the window and sleep",
@@ -131,42 +131,42 @@
   {
     "id": "hidden_007",
     "title": "Breaking Policy Announcement",
-    "description": "A news alert went off. The government announced new finance and real estate policies. You can't tell whether to move before the market reacts, or whether a rash decision will sink you.",
+    "description": "A news alert went off. The government announced new finance and real estate policies. He can't tell whether to move before the market reacts, or whether a rash decision will sink him.",
     "choices": [
       {
         "text": "Analyze the announcement and adjust related assets",
-        "result_text": "You read the policy text carefully and reworked your portfolio.\nYou left the related tickers open and waited for the next announcement."
+        "result_text": "He read the policy text carefully and reworked his portfolio.\nHe left the related tickers open and waited for the next announcement."
       },
       {
         "text": "Tune it out and carry on as usual",
-        "result_text": "Figuring it wouldn't change anything for you anyway, you ignored it. Whether it was an opportunity, you'll find out later."
+        "result_text": "Figuring it wouldn't change anything for him anyway, he ignored it."
       },
       {
         "text": "Dive boldly into the policy-beneficiary stocks",
-        "result_text": "You bought the stocks expected to benefit from the policy.\nYou could not turn off the breaking-news alerts until the market closed."
+        "result_text": "He bought the stocks expected to benefit from the policy.\nHe could not turn off the breaking-news alerts until the market closed."
       }
     ]
   },
   {
     "id": "hidden_008",
     "title": "Unsaved Number",
-    "description": "An unknown number rang.\nThree times.\nYou hung up.\n\nIt came again.\n\nFive seconds of not knowing whether it was spam.",
+    "description": "An unknown number rang.\nThree times.\nHe hung up.\n\nIt came again.\n\nFive seconds of not knowing whether it was spam.",
     "choices": [
       {
         "text": "Answer it",
-        "result_text": "You answered.\nIt was a college classmate. Five years since we last spoke.\nThey said 'let's grab a meal.' Unexpected."
+        "result_text": "He answered.\nIt was a college classmate. Five years since we last spoke.\nThey said 'let's grab a meal.' Unexpected."
       },
       {
         "text": "Hang up first and search the number",
-        "result_text": "The search returned 'carrier customer service.'\nIt wasn't. You sent a text. 'Who is this?' An old acquaintance."
+        "result_text": "The search returned 'carrier customer service.'\nIt wasn't. He sent a text. 'Who is this?' An old acquaintance."
       },
       {
         "text": "Don't answer; confirm by text",
-        "result_text": "You sent 'Sorry, who's this?'\nNo reply.\nThe next day you saw a 'beware of voice phishing' article."
+        "result_text": "He sent 'Sorry, who's this?'\nNo reply.\nThe next day he saw a 'beware of voice phishing' article."
       },
       {
         "text": "Refuse to answer to the end",
-        "result_text": "You didn't answer.\nBlocked the number.\nLater you learned it had been a college friend's number."
+        "result_text": "He didn't answer.\nBlocked the number.\nLater he learned it had been a college friend's number."
       }
     ]
   },
@@ -177,22 +177,22 @@
     "choices": [
       {
         "text": "Like the result and save it",
-        "result_text": "Result: entrepreneur face.\nYou took a screenshot.\nYou don't believe it, but it felt good."
+        "result_text": "Result: entrepreneur face.\nHe took a screenshot.\nHe doesn't believe it, but it felt good."
       },
       {
         "text": "Hate the result and do it again",
-        "result_text": "It came back office-worker face.\nYou retook the photo.\nThe third try was office-worker face too."
+        "result_text": "It came back office-worker face.\nHe retook the photo.\nThe third try was office-worker face too."
       },
       {
         "text": "Share the result in the group chat",
-        "result_text": "You posted it.\nFriends reacted. 'Yep, that's spot on.'\nThe group chat buzzed for ten minutes."
+        "result_text": "He posted it.\nFriends reacted. 'Yep, that's spot on.'\nThe group chat buzzed for ten minutes."
       }
     ]
   },
   {
     "id": "hidden_010",
     "title": "Haggling on 'No Haggling'",
-    "description": "An item you'd listed on the secondhand market.\nYou clearly wrote it in the last line of the description.\n'No haggling, please.'\n\nA message came.\n'Could you maybe knock it down to 30,000? ^^'\n\nThey must have read it.",
+    "description": "An item he'd listed on the secondhand market.\nHe clearly wrote it in the last line of the description.\n'No haggling, please.'\n\nA message came.\n'Could you maybe knock it down to 30,000? ^^'\n\nThey must have read it.",
     "choices": [
       {
         "text": "Politely say the price stands",
@@ -200,7 +200,7 @@
       },
       {
         "text": "Get annoyed and refuse the deal",
-        "result_text": "You replied, 'You saw the read receipt, right?'\nThey left a bad review.\nOne star."
+        "result_text": "He replied, 'You saw the read receipt, right?'\nThey left a bad review.\nOne star."
       },
       {
         "text": "Counter-haggle in turn",
@@ -211,11 +211,11 @@
   {
     "id": "hidden_011",
     "title": "LinkedIn Message",
-    "description": "A LinkedIn notification.\n\n'Hello, you're reaching out after seeing {name}'s profile. Our company is looking for someone like you.'\n\nAn HR rep from a company you didn't know.\nNo salary info.\nNo way to tell if it was better or worse than your current job.",
+    "description": "A LinkedIn notification.\n\n'Hello, you're reaching out after seeing {name}'s profile. Our company is looking for someone like you.'\n\nAn HR rep from a company he didn't know.\nNo salary info.\nNo way to tell if it was better or worse than his current job.",
     "choices": [
       {
         "text": "Research the company first",
-        "result_text": "You searched the company name.\nA two-year-old startup. Thirty employees.\nReviews were mixed. You read them once more."
+        "result_text": "He searched the company name.\nA two-year-old startup. Thirty employees.\nReviews were mixed. He read them once more."
       },
       {
         "text": "Reply that I'm interested",
@@ -230,7 +230,7 @@
   {
     "id": "hidden_012",
     "title": "A Forgotten Account",
-    "description": "While tidying up your banking apps, you found it.\n\nAn account you'd opened long ago.\nBalance: 47,200 won.\n\nYou couldn't even remember the last time you'd looked at it.\nMaybe it had been even longer.",
+    "description": "While tidying up his banking apps, he found it.\n\nAn account he'd opened long ago.\nBalance: 47,200 won.\n\nHe couldn't even remember the last time he'd looked at it.\nMaybe it had been even longer.",
     "choices": [
       {
         "text": "Transfer it to the investment account",
@@ -238,11 +238,11 @@
       },
       {
         "text": "Spend it on dinner tonight",
-        "result_text": "You went to a barbecue place.\nAlone, but it didn't matter.\nAte 47,200 won's worth. For the first time in a while, you were full."
+        "result_text": "He went to a barbecue place.\nAlone, but it didn't matter.\nAte 47,200 won's worth. For the first time in a while, he was full."
       },
       {
         "text": "Just leave it",
-        "result_text": "Closed the app.\nDecided to forget it.\nIf you find it again next time, you'll think about it then."
+        "result_text": "Closed the app.\nDecided to forget it.\nIf he finds it again next time, he'll think about it then."
       },
       {
         "text": "Decide not to touch it for now",
@@ -253,7 +253,7 @@
   {
     "id": "hidden_013",
     "title": "Ex-Boss on the Subway",
-    "description": "Subway Line 4.\nThe doors opened.\n\nYou saw who came in.\nIt was your old team lead.\n\nThey saw you too.\nOur eyes met.",
+    "description": "Subway Line 4.\nThe doors opened.\n\nHe saw who came in.\nIt was his old team lead.\n\nThey saw him too.\nTheir eyes met.",
     "choices": [
       {
         "text": "Greet them first",
@@ -261,26 +261,26 @@
       },
       {
         "text": "Move to another car",
-        "result_text": "You slipped into the next car before the doors closed.\nAvoided the awkwardness.\nYou think they saw."
+        "result_text": "He slipped into the next car before the doors closed.\nAvoided the awkwardness.\nHe was fairly sure he'd been seen."
       },
       {
         "text": "Pretend to be on my phone and ignore them",
-        "result_text": "You lowered your head.\nThe screen was off.\nThey got off at the next station."
+        "result_text": "He lowered his head.\nThe screen was off.\nThey got off at the next station."
       }
     ]
   },
   {
     "id": "hidden_014",
     "title": "Card Statement",
-    "description": "The statement arrived.\n\n87,000 won more than you expected.\nYou went through the items one by one.\n\nTwo subscriptions. No memory of signing up.\nThree online purchases. You remembered buying only one.\n\nThe other two, {name} couldn't recall.",
+    "description": "The statement arrived.\n\n87,000 won more than he expected.\nHe went through the items one by one.\n\nTwo subscriptions. No memory of signing up.\nThree online purchases. He remembered buying only one.\n\nThe other two, {name} couldn't recall.",
     "choices": [
       {
         "text": "Check each item and cancel everything",
-        "result_text": "You found the subscription services.\nCanceled both.\n23,000 won saved per month. 276,000 a year."
+        "result_text": "He found the subscription services.\nCanceled both.\n23,000 won saved per month. 276,000 a year."
       },
       {
         "text": "Keep only what I need and clear out the rest",
-        "result_text": "One you were using.\nOne you'd forgotten.\nYou canceled only the one you'd forgotten."
+        "result_text": "One he was using.\nOne he'd forgotten.\nHe canceled only the one he'd forgotten."
       },
       {
         "text": "Just pay it this month",
@@ -291,19 +291,19 @@
   {
     "id": "hidden_015",
     "title": "Mail from the Military Manpower Administration",
-    "description": "An envelope from the Military Manpower Administration was stuck in the mailbox. A white envelope with a red stamp. Your heart sank before you even opened it. You knew it was the kind of mail you can't ignore.",
+    "description": "An envelope from the Military Manpower Administration was stuck in the mailbox. A white envelope with a red stamp. His heart sank before he even opened it. He knew it was the kind of mail he can't ignore.",
     "choices": [
       {
         "text": "Read it carefully and respond properly",
-        "result_text": "You opened the envelope and read it line by line. Better to know and handle it than to let it slide unaware."
+        "result_text": "He opened the envelope and read it line by line. Better to know and handle it than to let it slide unaware."
       },
       {
         "text": "Put off opening it and miss the deadline",
-        "result_text": "You kept saying 'you'll open it later' and missed the deadline. You learned you can't ignore mail from the MMA."
+        "result_text": "He kept saying 'you'll open it later' and missed the deadline. He learned he can't ignore mail from the MMA."
       },
       {
         "text": "Look into legal exceptions",
-        "result_text": "Every rule has exceptions. You have to read the rules to defend your rights."
+        "result_text": "Every rule has exceptions. He has to read the rules to defend his rights."
       }
     ]
   },
@@ -314,19 +314,19 @@
     "choices": [
       {
         "text": "Listen calmly and ask how to improve",
-        "result_text": "You listened.\nIt was about performance targets.\nYou asked, 'What would you suggest I do?' It turned into a conversation."
+        "result_text": "He listened.\nIt was about performance targets.\nHe asked, 'What would you suggest I do?' It turned into a conversation."
       },
       {
         "text": "Swallow it inside and nod along",
-        "result_text": "You nodded.\nManaged your expression.\nLeft the meeting room and went to the bathroom."
+        "result_text": "He nodded.\nManaged his expression.\nLeft the meeting room and went to the bathroom."
       },
       {
         "text": "Push back and state my own view",
-        "result_text": "You started with, 'From my side, that part...'\nThe team lead's face hardened.\nIt turned into a ten-minute argument."
+        "result_text": "He started with, 'From my side, that part...'\nThe team lead's face hardened.\nIt turned into a ten-minute argument."
       },
       {
         "text": "Step away to collect my emotions",
-        "result_text": "You needed some air.\nWent down the stairwell.\nCame back up five minutes later."
+        "result_text": "He needed some air.\nWent down the stairwell.\nCame back up five minutes later."
       }
     ]
   },
@@ -337,15 +337,15 @@
     "choices": [
       {
         "text": "Decline politely",
-        "result_text": "'No thank you.'\nYou bowed your head and walked past.\nBehind you you heard them start in on the next person."
+        "result_text": "'No thank you.'\nHe bowed his head and walked past.\nBehind him he heard them start in on the next person."
       },
       {
         "text": "Listen for just ten minutes",
-        "result_text": "We went to a nearby cafe.\nThe business model came out.\nWhen the pitch crossed the fifteen-minute mark, you stood up."
+        "result_text": "We went to a nearby cafe.\nThe business model came out.\nWhen the pitch crossed the fifteen-minute mark, he stood up."
       },
       {
         "text": "Film it and post it on SNS",
-        "result_text": "You quietly turned on the camera.\nPosted it.\nA comment read, 'Got got by them too.'"
+        "result_text": "He quietly turned on the camera.\nPosted it.\nA comment read, 'Got got by them too.'"
       }
     ]
   },
@@ -356,34 +356,34 @@
     "choices": [
       {
         "text": "Check the rumor's source first",
-        "result_text": "You searched for articles.\nNo official announcement was scheduled.\nThe community post got edited. 'Some say it's been canceled.'"
+        "result_text": "He searched for articles.\nNo official announcement was scheduled.\nThe community post got edited. 'Some say it's been canceled.'"
       },
       {
         "text": "Bet on deregulation and buy",
-        "result_text": "You bought in.\nFriday came with no announcement at all.\nMonday's market was flat."
+        "result_text": "He bought in.\nFriday came with no announcement at all.\nMonday's market was flat."
       },
       {
         "text": "Trim my holdings just in case",
-        "result_text": "You sold off a portion.\nFriday, deregulation was announced.\nThe part you sold rose by exactly that much."
+        "result_text": "He sold off a portion.\nFriday, deregulation was announced.\nThe part he sold rose by exactly that much."
       }
     ]
   },
   {
     "id": "hidden_019",
     "title": "Instagram Comparison Hell",
-    "description": "You opened Instagram before bed. A friend posted vacation photos abroad. Another, housewarming photos. Another, news of a promotion. The more you scrolled, the shabbier your own feed looked.",
+    "description": "He opened Instagram before bed. A friend posted vacation photos abroad. Another, housewarming photos. Another, news of a promotion. The more he scrolled, the shabbier his own feed looked.",
     "choices": [
       {
         "text": "Close the app and focus on my own goals",
-        "result_text": "You stopped scrolling and got to work. Comparison feeds on energy and grows."
+        "result_text": "He stopped scrolling and got to work. Comparison feeds on energy and grows."
       },
       {
         "text": "Wear myself down, blaming myself again and again",
-        "result_text": "The more you looked at the feed, the smaller you felt. You knew it, and still couldn't stop."
+        "result_text": "The more he looked at the feed, the smaller he felt. He knew it, and still couldn't stop."
       },
       {
         "text": "Analyze the popular accounts' strategies and copy them",
-        "result_text": "You turned jealousy into analysis. You're learning to use envy as motivation."
+        "result_text": "He turned jealousy into analysis. He's learning to use envy as motivation."
       }
     ]
   },
@@ -398,7 +398,7 @@
       },
       {
         "text": "Congratulate them sincerely",
-        "result_text": "'Man, that's huge.'\nWe toasted.\nOn the way home you searched the name of that stock."
+        "result_text": "'Man, that's huge.'\nWe toasted.\nOn the way home he searched the name of that stock."
       },
       {
         "text": "Drink more beer",
@@ -413,11 +413,11 @@
   {
     "id": "hidden_screen_time",
     "title": "Weekly Usage Time",
-    "description": "A notification popped up on your phone.\n\n'Your weekly screen time report'\n\n{name} tapped it.\n\nDaily average: 5 hours 14 minutes.\n\nIt broke it down by category.\nYouTube. Stock app. Real estate app. News.\nAnd — search history.\n\n'Average price of a Gangnam apartment'\n'Average net worth at 33'\n'Minimum monthly living cost in Seoul'\n\nThe phone knew what {name} wanted.\nIn numbers.",
+    "description": "A notification popped up on his phone.\n\n'Your weekly screen time report'\n\n{name} tapped it.\n\nDaily average: 5 hours 14 minutes.\n\nIt broke it down by category.\nYouTube. Stock app. Real estate app. News.\nAnd — search history.\n\n'Average price of a Gangnam apartment'\n'Average net worth at 33'\n'Minimum monthly living cost in Seoul'\n\nThe phone knew what {name} wanted.\nIn numbers.",
     "choices": [
       {
         "text": "Decide to cut back. There's time to spend elsewhere.",
-        "result_text": "You set an app limit. One hour a day.\n\nThree days later you removed the limit.\n\nStill, just learning something about yourself meant something.\nSeeing what you want laid out in numbers was strangely honest."
+        "result_text": "He set an app limit. One hour a day.\n\nThree days later he removed the limit.\n\nStill, just learning something about himself meant something.\nSeeing what he wants laid out in numbers was strangely honest."
       },
       {
         "text": "Just let it slide. Everyone probably lives like this.",
@@ -428,15 +428,15 @@
   {
     "id": "hidden_bull_market_fomo",
     "title": "The Whole Country Is Buying Stocks",
-    "description": "The group chat came alive.\n\nPeople who were usually quiet suddenly had a lot to say.\nEveryone was posting profit screenshots.\n\n'Made 3% yesterday'\n'I really hit it big this time'\n'Hey, why aren't you in yet?'\n\nYou looked at the KOSPI chart. It kept rising.\nThe news said 'retail investors at an all-time high.'\n\nThat feeling that if you don't ride this wave, you'll be the only one left behind.\nExactly that feeling.",
+    "description": "The group chat came alive.\n\nPeople who were usually quiet suddenly had a lot to say.\nEveryone was posting profit screenshots.\n\n'Made 3% yesterday'\n'I really hit it big this time'\n'Hey, why aren't you in yet?'\n\nHe looked at the KOSPI chart. It kept rising.\nThe news said 'retail investors at an all-time high.'\n\nThat feeling that if he doesn't ride this wave, he'll be the only one left behind.\nExactly that feeling.",
     "choices": [
       {
         "text": "Decide to ride it. The chance is now.",
-        "result_text": "You put in 300,000 won.\n\nThe first two days it rose. You thought you'd called it right.\nThe next week a correction came.\n\nThe group chat went quiet.\nNobody posts screenshots of their losses.\n\nFOMO runs both ways.\nThe fear of buying in and the fear of falling weighed the same."
+        "result_text": "He put in 300,000 won.\n\nThe first two days it rose. He thought he'd called it right.\nThe next week a correction came.\n\nThe group chat went quiet.\nNobody posts screenshots of their losses.\n\nFOMO runs both ways.\nThe fear of buying in and the fear of falling weighed the same."
       },
       {
         "text": "Just watch. This could be the top.",
-        "result_text": "You watched.\n\nThree weeks later the chart turned down.\nThe group chat went quiet.\n\nMaybe you did the right thing. Maybe not.\nHad it risen, you'd have said, 'you should've gotten in after all.'"
+        "result_text": "He watched.\n\nThree weeks later the chart turned down.\nThe group chat went quiet.\n\nMaybe he did the right thing. Maybe not.\nHad it risen, he'd have said, 'you should've gotten in after all.'"
       }
     ]
   }

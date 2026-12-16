@@ -33,7 +33,7 @@
     "choices": [
       {
         "text": "반갑게 대화하다",
-        "result_text": "반갑게 얘기를 나눴다.\n단골—이 된다는 건 그 공간에 속한다는 것이다.",
+        "result_text": "반갑게 얘기를 나눴다.",
         "effects": {"mental": 3, "social_skill": 1}
       },
       {
@@ -61,7 +61,7 @@
       },
       {
         "text": "이번엔 더 나은 조건을 요구하다",
-        "result_text": "조건을 협상했다.\n경험이 쌓이면—무조건 받아들이지 않아도 된다.",
+        "result_text": "조건을 협상했다.",
         "effects": {"mental": 3, "money": 600000, "intelligence": 1}
       }
     ],
@@ -79,7 +79,7 @@
     "choices": [
       {
         "text": "직접 판단하다",
-        "result_text": "직접 판단했다.\n맞는지 틀린지는 나중에 알게 될 것이다.",
+        "result_text": "직접 판단했다.",
         "effects": {"mental": 3, "intelligence": 1, "reputation": 1}
       },
       {
@@ -171,7 +171,7 @@
     "choices": [
       {
         "text": "약속했던 것을 먼저 하다",
-        "result_text": "약속했던 것부터 했다.\n당선 전 말했던 것—이 당선 후 기준이 된다.",
+        "result_text": "약속했던 것부터 했다.",
         "effects": {"mental": 3, "reputation": 3, "social_skill": 1}
       },
       {

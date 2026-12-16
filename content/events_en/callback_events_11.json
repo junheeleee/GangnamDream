@@ -6,11 +6,11 @@
     "choices": [
       {
         "text": "Attend the assembly",
-        "result_text": "The hall was full of unit holders. Management approval, additional assessments, and a possible bulk purchase by the developer were read out in order. Real estate was not only numbers but time you agreed to carry. {name} recorded the stake and the date of the next decision."
+        "result_text": "The hall was full of unit holders. Management approval, additional assessments, and a possible bulk purchase by the developer were read out in order. Real estate was not only numbers but time he agreed to carry. {name} recorded the stake and the date of the next decision."
       },
       {
         "text": "Skip it. Just wait for the outcome.",
-        "result_text": "You skipped the meeting but read and kept the resolution and assessment table. Absence did not erase responsibility. If a sale offer came, this table would be the basis for the decision."
+        "result_text": "He skipped the meeting but read and kept the resolution and assessment table. Absence did not erase responsibility. If a sale offer came, this table would be the basis for the decision."
       }
     ]
   },
@@ -21,37 +21,37 @@
     "choices": [
       {
         "text": "Recognize the loss and exit",
-        "result_text": "You put the contract, notice, and returned amount into one file. Renaming it tuition did not shrink the loss. Writing that the trade was over at least left room for the next line."
+        "result_text": "He put the contract, notice, and returned amount into one file. Renaming it tuition did not shrink the loss. Writing that the trade was over at least left room for the next line."
       },
       {
         "text": "Compare the notice against every contract term",
-        "result_text": "You marked what the contract had never guaranteed instead of who had called it certain. There was no money to recover, but there were sentences to strike from the next agreement."
+        "result_text": "He marked what the contract had never guaranteed instead of who had called it certain. There was no money to recover, but there were sentences to strike from the next agreement."
       }
     ]
   },
   {
     "id": "callback_quant_vindicated_echo",
     "title": "The Quant Was Right",
-    "description": "That day you decided to strip out emotion and run on math alone.\nA year has passed.\nYou tallied up the returns.\nSlightly above market average.",
+    "description": "That day he decided to strip out emotion and run on math alone.\nA year has passed.\nHe tallied up the returns.\nSlightly above market average.",
     "choices": [
       {
         "text": "Refine this approach further",
-        "result_text": "You added two more variables.\nThe backtest improved a bit.\nCutting emotion doesn't guarantee profit.\nBut it does cut mistakes — that was right."
+        "result_text": "He added two more variables.\nThe backtest improved a bit.\nCutting emotion doesn't guarantee profit.\nBut it does cut mistakes — that was right."
       },
       {
         "text": "It worked — scale up the bet",
-        "result_text": "You scaled up.\nThe market wobbled next quarter.\nEven when the math is right — sizing up lets psychology back in.\nQuant can lose big too."
+        "result_text": "He scaled up.\nThe market wobbled next quarter.\nEven when the math is right — sizing up lets psychology back in.\nQuant can lose big too."
       }
     ]
   },
   {
     "id": "callback_bought_tip_sheet_result",
     "title": "The Value of Paid Information",
-    "description": "Three months since you subscribed to the stock tip sheet.\n30,000 won a month.\nYou followed the picks for three months.\nTime to add up the results.",
+    "description": "Three months since he subscribed to the stock tip sheet.\n30,000 won a month.\nHe followed the picks for three months.\nTime to add up the results.",
     "choices": [
       {
         "text": "Cancel the subscription",
-        "result_text": "Three months: 2 wins, 3 losses.\nIncluding the subscription fee — it was negative.\nPeople who sell information make money from subscriptions, not the picks.\nNow you knew the difference."
+        "result_text": "Three months: 2 wins, 3 losses.\nIncluding the subscription fee — it was negative.\nPeople who sell information make money from subscriptions, not the picks.\nNow he knew the difference."
       },
       {
         "text": "Watch a bit longer",
@@ -62,15 +62,15 @@
   {
     "id": "callback_racetrack_chased_win_ending",
     "title": "The End of a Winning Day",
-    "description": "That day at the track when you won but didn't stop.\nYou ended up giving back the whole day's profit before you left.\nOn the subway home you replayed it.",
+    "description": "That day at the track when he won but didn't stop.\nHe ended up giving back the whole day's profit before he left.\nOn the subway home he replayed it.",
     "choices": [
       {
         "text": "Make \"stop when you're up\" a rule",
-        "result_text": "You wrote it down.\n'Walk out when you're winning.'\nGiving back profits after a win — that's the most common pattern in gambling.\nNo rule means emotions decide."
+        "result_text": "He wrote it down.\n'Walk out when you're winning.'"
       },
       {
         "text": "Just an unlucky day",
-        "result_text": "You called it an unlucky day.\nBut the same pattern repeated.\nCall a pattern luck — and it never changes."
+        "result_text": "He called it an unlucky day.\nBut the same pattern repeated.\nCall a pattern luck — and it never changes."
       }
     ]
   },
@@ -92,26 +92,26 @@
   {
     "id": "callback_startup_joined_verdict",
     "title": "Six Months at the Startup",
-    "description": "Six months since you joined the startup.\nToday the founder asked:\n\"How is it? Glad you came?\"",
+    "description": "Six months since he joined the startup.\nToday the founder asked:\n\"How is it? Glad you came?\"",
     "choices": [
       {
         "text": "Be honest. \"Hard — but I'm learning.\"",
-        "result_text": "The founder smiled. 'Everyone says that at six months.'\nStrangely reassuring.\nIf six months is the hardest part — it also meant you should keep going."
+        "result_text": "The founder smiled. 'Everyone says that at six months.'\nStrangely reassuring.\nIf six months is the hardest part — it also meant he should keep going."
       },
       {
         "text": "Just say \"It's good.\"",
-        "result_text": "The founder said '...Really?'\n'Sort of,' you said.\nIt had been a place where you could have been honest."
+        "result_text": "The founder said '...Really?'\n'Sort of,' he said.\nIt had been a place where he could have been honest."
       }
     ]
   },
   {
     "id": "callback_salary_negotiation_outcome",
     "title": "Negotiation Result",
-    "description": "Two months since you brought up the salary negotiation first.\nNo conclusion at the time.\nToday HR sent the final answer.",
+    "description": "Two months since he brought up the salary negotiation first.\nNo conclusion at the time.\nToday HR sent the final answer.",
     "choices": [
       {
         "text": "It went up — small but it means something",
-        "result_text": "200,000 won/month increase.\nA number that wouldn't have existed if you hadn't asked.\nNo one raises it without you speaking up."
+        "result_text": "200,000 won/month increase.\nA number that wouldn't have existed if he hadn't asked.\nNo one raises it without him speaking up."
       },
       {
         "text": "No — but asking was right",
@@ -122,30 +122,30 @@
   {
     "id": "callback_quit_for_better_job_check",
     "title": "Was Leaving Right?",
-    "description": "Three months since you left thinking something better was out there.\nStill haven't landed a new position.\nToday your old colleague reached out.\n\"Hey — the team lead changed. The whole vibe is different now.\"",
+    "description": "Three months since he left thinking something better was out there.\nStill haven't landed a new position.\nToday his old colleague reached out.\n\"Hey — the team lead changed. The whole vibe is different now.\"",
     "choices": [
       {
         "text": "\"Is it? I kind of regret leaving.\"",
-        "result_text": "You felt the pang.\nBut there was no way to know the team lead would change back then.\nRegretting a decision made without information, once the information arrives — that's not fair to yourself."
+        "result_text": "He felt the pang.\nBut there was no way to know the team lead would change back then.\nRegretting a decision made without information, once the information arrives — that's not fair to himself."
       },
       {
         "text": "\"The team lead wasn't the only reason I left.\"",
-        "result_text": "'It wasn't just the team lead,' you said.\nYour colleague said '...Fair enough.'\nEven if conditions change — the reasons you left remain."
+        "result_text": "'It wasn't just the team lead,' he said.\nHis colleague said '...Fair enough.'\nEven if conditions change — the reasons he left remain."
       }
     ]
   },
   {
     "id": "callback_junk_sale_connection_echo",
     "title": "The Flea Market Connection",
-    "description": "Half a year since you chatted with the person at the next stall at the flea market.\nYou exchanged numbers — but the contact has just been sitting in your phone.\nToday their name crossed your mind.",
+    "description": "Half a year since he chatted with the person at the next stall at the flea market.\nHe exchanged numbers — but the contact has just been sitting in his phone.\nToday their name crossed his mind.",
     "choices": [
       {
         "text": "Reach out. \"How have you been?\"",
-        "result_text": "They were glad to hear from you.\nYou had a short call.\nA small message kept a small connection alive.\nRelationships stay with the people who tend them."
+        "result_text": "They were glad to hear from him.\nHe had a short call.\nA small message kept a small connection alive.\nRelationships stay with the people who tend them."
       },
       {
         "text": "Leave it. Everyone's busy living.",
-        "result_text": "You left it.\nThe number stayed unsaved.\nIt became a contact that might get a call someday — or might not."
+        "result_text": "He left it.\nThe number stayed unsaved.\nIt became a contact that might get a call someday — or might not."
       }
     ]
   },
@@ -156,101 +156,101 @@
     "choices": [
       {
         "text": "Use it as a compass for this decision",
-        "result_text": "You decided not to give up.\nYou didn't want to be in a cab someday saying the same thing.\nThat remark had become a compass."
+        "result_text": "He decided not to give up.\nHe didn't want to be in a cab someday saying the same thing.\nThat remark had become a compass."
       },
       {
         "text": "He and I are different.",
-        "result_text": "Different.\nDifferent situation, different era.\nBut the ending of giving up — looked the same either way."
+        "result_text": "Different.\nDifferent situation, different era."
       }
     ]
   },
   {
     "id": "callback_health_treated_followup",
     "title": "Three Months After Treatment",
-    "description": "Three months since you went to the doctor when your body wasn't right.\nYou kept up with the medication.\nToday you went in for the follow-up.",
+    "description": "Three months since he went to the doctor when his body wasn't right.\nHe kept up with the medication.\nToday he went in for the follow-up.",
     "choices": [
       {
         "text": "Improved — keep managing it",
-        "result_text": "The doctor said 'Much better.'\nKeeping it up was right.\nYour body stays with the people who look after it."
+        "result_text": "The doctor said 'Much better.'\nKeeping it up was right.\nHis body stays with the people who look after it."
       },
       {
         "text": "Not quite there — more care needed",
-        "result_text": "A bit more was needed, apparently.\nYou decided to keep going.\nYour body has to hold up for everything else to happen."
+        "result_text": "A bit more was needed, apparently.\nHe decided to keep going.\nHis body has to hold up for everything else to happen."
       }
     ]
   },
   {
     "id": "callback_visited_gangnam_open_house_echo",
     "title": "That Floor Plan and Now",
-    "description": "A year since you went to the Gangnam apartment open house.\nThe unit you saw then. The asking price you heard.\nToday you looked up the actual transaction price for that complex.",
+    "description": "A year since he went to the Gangnam apartment open house.\nThe unit he saw then. The asking price he heard.\nToday he looked up the actual transaction price for that complex.",
     "choices": [
       {
         "text": "Calculate how much the gap has closed",
-        "result_text": "The asking price went up. Your assets went up.\nWhether the gap closed or widened — it cut both ways.\nBut a year ago you couldn't even run the calculation.\nBeing able to calculate — meant getting closer."
+        "result_text": "The asking price went up. His assets went up.\nWhether the gap closed or widened — it cut both ways.\nBut a year ago he couldn't even run the calculation."
       },
       {
         "text": "Still too far. Just close it.",
-        "result_text": "You closed it.\nStill far.\nBut a year ago you were thinking the same thing.\nA year passed anyway."
+        "result_text": "He closed it.\nStill far.\nBut a year ago he was thinking the same thing.\nA year passed anyway."
       }
     ]
   },
   {
     "id": "callback_motivated_by_neighbor_check",
     "title": "What Became of That Neighbor",
-    "description": "The neighbor at the gosiwon who motivated you.\nHalf a year later, their room is empty.\nYou heard from the ajumma in the shared kitchen:\n\"That person moved out. Got a new place.\"",
+    "description": "The neighbor at the goshiwon who motivated him.\nHalf a year later, their room is empty.\nHe heard from the ajumma in the shared kitchen:\n\"That person moved out. Got a new place.\"",
     "choices": [
       {
         "text": "Think about the day you'll leave this room too",
-        "result_text": "You passed the room.\nIt was empty.\nGosiwon is a place you pass through.\nThey passed through first — and you'd pass through too."
+        "result_text": "He passed the room.\nIt was empty.\nGoshiwon is a place people pass through.\nThey passed through first — and he'd pass through too."
       },
       {
         "text": "Wish I'd had their number",
-        "result_text": "No number.\nNot even a name.\nThat's what gosiwon was.\nBut the fact that they'd been a source of drive — that stayed."
+        "result_text": "No number.\nNot even a name.\nThat's what goshiwon was.\nBut the fact that they'd been a source of drive — that stayed."
       }
     ]
   },
   {
     "id": "callback_envelope_returned_late_response",
     "title": "The Late Return",
-    "description": "A month since you finally returned the envelope, late as it was.\nToday a short text from them:\n'Thank you. I think I'll remember this for a long time.'",
+    "description": "A month since he finally returned the envelope, late as it was.\nToday a short text from them:\n'Thank you. I think I'll remember this for a long time.'",
     "choices": [
       {
         "text": "Reply: \"I'm sorry it was so late.\"",
-        "result_text": "'I'm sorry it took so long.'\nThey replied 'No — you returned it.'\nLate and not at all — are different things."
+        "result_text": "'I'm sorry it took so long.'\nThey replied 'No — you returned it.'"
       },
       {
         "text": "Just send an emoji",
-        "result_text": "You sent an emoji.\nThey sent one back.\nNo words needed — some things were understood between you."
+        "result_text": "He sent an emoji.\nThey sent one back.\nNo words needed — some things were understood between them."
       }
     ]
   },
   {
     "id": "callback_envelope_kept_final_weight",
     "title": "That Envelope",
-    "description": "Four months since you kept the envelope.\nToday you spotted a similar-looking one on the street.\nJust a passing envelope — but the memory surfaced.",
+    "description": "Four months since he kept the envelope.\nToday he spotted a similar-looking one on the street.\nJust a passing envelope — but the memory surfaced.",
     "choices": [
       {
         "text": "It's not too late. Return it.",
-        "result_text": "You tracked down their contact and sent it.\n'About that envelope. Late, but here it is.'\nThey went quiet a moment, then: '...Thank you.'\nLate was still the right call."
+        "result_text": "He tracked down their contact and sent it.\n'About that envelope. Late, but here it is.'\nThey went quiet a moment, then: '...Thank you.'\nLate was still the right call."
       },
       {
         "text": "Too late now. Live with it.",
-        "result_text": "You called it too late."
+        "result_text": "He called it too late."
       }
     ]
   },
   {
     "id": "callback_got_lucky_call_followup",
     "title": "After the Lucky Call",
-    "description": "A call came at exactly the right moment.\nThanks to it, an opportunity opened up.\nToday you met that person for the second time.",
+    "description": "A call came at exactly the right moment.\nThanks to it, an opportunity opened up.\nToday he met that person for the second time.",
     "choices": [
       {
         "text": "Build on this connection",
-        "result_text": "The second meeting promised a third.\nLuck opened the first door.\nAfter that, skill and attitude opened the rest.\nThat order was right."
+        "result_text": "The second meeting promised a third.\nThat order was right."
       },
       {
         "text": "Use this opportunity and leave it there",
-        "result_text": "You used the opportunity and didn't extend it further."
+        "result_text": "He used the opportunity and didn't extend it further."
       }
     ]
   }

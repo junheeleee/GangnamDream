@@ -2,15 +2,15 @@
   {
     "id": "callback_shadow_burned_echo",
     "title": "After Getting Burned by Gray Investing",
-    "description": "Two months since you got burned by the gray-market investment.\nThinking back still stung.\nToday a similar offer came in.",
+    "description": "Two months since he got burned by the gray-market investment.\nThinking back still stung.\nToday a similar offer came in.",
     "choices": [
       {
         "text": "Decline immediately",
-        "result_text": "You declined right away.\nGetting burned once had sharpened the response."
+        "result_text": "He declined right away.\nGetting burned once had sharpened the response."
       },
       {
         "text": "At least hear it out",
-        "result_text": "You listened.\nThe structure was the same as before."
+        "result_text": "He listened.\nThe structure was the same as before."
       }
     ]
   },
@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "Saw it coming",
-        "result_text": "He'd seen it coming.\nBecause he'd looked into it, he'd seen it."
+        "result_text": "He'd seen it coming."
       },
       {
         "text": "Still feels bitter",
@@ -32,7 +32,7 @@
   {
     "id": "callback_guarantee_confronted_echo",
     "title": "After Confronting the Guarantee Problem",
-    "description": "Two months since you faced the loan guarantee issue head-on.\nThat conversation had not been easy.\nToday the outcome came in.",
+    "description": "Two months since he faced the loan guarantee issue head-on.\nThat conversation had not been easy.\nToday the outcome came in.",
     "choices": [
       {
         "text": "Check the result",
@@ -47,15 +47,15 @@
   {
     "id": "callback_guarantee_legal_route_echo",
     "title": "After Taking the Legal Route",
-    "description": "Three months since you chose the legal route on the guarantee issue.\nIt had been a slow fight.\nToday there was an update on how it was going.",
+    "description": "Three months since he chose the legal route on the guarantee issue.\nIt had been a slow fight.\nToday there was an update on how it was going.",
     "choices": [
       {
         "text": "Keep going",
-        "result_text": "You kept going.\nLegal routes are slow."
+        "result_text": "He kept going.\nLegal routes are slow."
       },
       {
         "text": "Getting worn out",
-        "result_text": "You were getting worn out.\nYou hadn't expected it to take this long.\nBut stopping meant everything so far evaporated."
+        "result_text": "He was getting worn out.\nHe hadn't expected it to take this long.\nBut stopping meant everything so far evaporated."
       }
     ]
   },
@@ -66,97 +66,97 @@
     "choices": [
       {
         "text": "Keep building it",
-        "result_text": "You kept going.\nOne reliable client — becomes the most important foundation."
+        "result_text": "He kept going."
       },
       {
         "text": "Consider going back to full-time",
-        "result_text": "You thought about full-time.\nOnce stability arrived — bigger stability pulled at you."
+        "result_text": "He thought about full-time.\nOnce stability arrived — bigger stability pulled at him."
       }
     ]
   },
   {
     "id": "callback_sns_content_started_echo",
     "title": "After Starting to Post Content",
-    "description": "Two months since you started posting on social media.\nAlmost no response.\nToday — for the first time, a stranger left a comment.",
+    "description": "Two months since he started posting on social media.\nAlmost no response.\nToday — for the first time, a stranger left a comment.",
     "choices": [
       {
         "text": "Keep going",
-        "result_text": "You decided to keep going.\nOne person — is a start."
+        "result_text": "He decided to keep going."
       },
       {
         "text": "Think about changing direction",
-        "result_text": "You thought about changing direction.\nYou used that comment as a hint."
+        "result_text": "He thought about changing direction.\nHe used that comment as a hint."
       }
     ]
   },
   {
     "id": "callback_startup_going_solo_echo",
     "title": "After Deciding to Go It Alone",
-    "description": "Two months since you decided to keep the startup going solo.\nIt had been lonely without a team.\nToday, for the first time, someone offered to help.",
+    "description": "Two months since he decided to keep the startup going solo.\nIt had been lonely without a team.\nToday, for the first time, someone offered to help.",
     "choices": [
       {
         "text": "Give it a try together",
-        "result_text": "You tried it together.\nA collaborator found while going alone — was possible because you'd held on alone."
+        "result_text": "He tried it together.\nA collaborator found while going alone — was possible because he'd held on alone."
       },
       {
         "text": "Watch and see for now",
-        "result_text": "You watched first.\nSomeone appearing right away — was too soon to trust."
+        "result_text": "He watched first.\nSomeone appearing right away — was too soon to trust."
       }
     ]
   },
   {
     "id": "callback_jeonse_chased_landlord_echo",
     "title": "After Going After the Landlord",
-    "description": "Two months since you tracked down the landlord over the jeonse issue.\nContact had gone dark after that.\nToday documents arrived from the court.",
+    "description": "Two months since he tracked down the landlord over the jeonse issue.\nContact had gone dark after that.\nToday documents arrived from the court.",
     "choices": [
       {
         "text": "Follow the process",
-        "result_text": "You followed the steps.\nGoing there in person had created a record."
+        "result_text": "He followed the steps.\nGoing there in person had created a record."
       },
       {
         "text": "Worn out but pressing on",
-        "result_text": "You were worn out.\nBut stopping meant losing everything."
+        "result_text": "He was worn out.\nBut stopping meant losing everything."
       }
     ]
   },
   {
     "id": "callback_daeun_reconnected_echo",
     "title": "After Reconnecting with Daeun",
-    "description": "Two months since you reconnected with Daeun after a long distance.\nAt first it had been awkward.\nToday she suggested meeting first.",
+    "description": "Two months since he reconnected with Daeun after a long distance.\nAt first it had been awkward.\nToday she suggested meeting first.",
     "choices": [
       {
         "text": "Meet her",
-        "result_text": "You met.\nReconnecting — was because both of you had wanted it."
+        "result_text": "They met."
       },
       {
         "text": "Ask what kind of meeting it is first",
-        "result_text": "You asked what kind of meeting.\nShe said 'Just.'"
+        "result_text": "He asked what kind of meeting.\nShe said 'Just.'"
       }
     ]
   },
   {
     "id": "callback_helped_failed_friend_echo",
     "title": "After Helping a Friend Who Failed",
-    "description": "Two months since you helped a friend whose business had failed.\nYou'd been thinking about how they were doing.\nToday they reached out.",
+    "description": "Two months since he helped a friend whose business had failed.\nHe'd been thinking about how they were doing.\nToday they reached out.",
     "choices": [
       {
         "text": "Ask how things are going",
-        "result_text": "You said 'How are things?'\nThey said 'Slowly starting to rebuild.'"
+        "result_text": "He said 'How are things?'\nThey said 'Slowly starting to rebuild.'"
       },
       {
         "text": "Say hello first",
-        "result_text": "You reached out first.\nThey said 'Thanks. I got through it because of you.'"
+        "result_text": "He reached out first.\nThey said 'Thanks. I got through it because of you.'"
       }
     ]
   },
   {
     "id": "callback_envy_fuel_shifted_echo",
     "title": "After Turning Envy into Fuel",
-    "description": "Three months since you decided to use the envy as energy.\nThe comparisons had been painful at first.\nToday you found a place where you'd moved ahead.",
+    "description": "Three months since he decided to use the envy as energy.\nThe comparisons had been painful at first.\nToday he found a place where he'd moved ahead.",
     "choices": [
       {
         "text": "Confirm you've pulled ahead",
-        "result_text": "You had.\nWhen you'd decided to use envy as fuel — this was the destination."
+        "result_text": "He had."
       },
       {
         "text": "Still a long way to go",
@@ -167,60 +167,60 @@
   {
     "id": "callback_hoesik_boundary_set_echo",
     "title": "After Drawing the Line",
-    "description": "Two months since you held a line at a work dinner for the first time.\nSome awkwardness had stayed.\nToday the same situation came around again.",
+    "description": "Two months since he held a line at a work dinner for the first time.\nSome awkwardness had stayed.\nToday the same situation came around again.",
     "choices": [
       {
         "text": "Draw the line again",
-        "result_text": "You held the line again.\nOnce is harder than twice — twice starts to feel natural."
+        "result_text": "He held the line again.\nOnce is harder than twice — twice starts to feel natural."
       },
       {
         "text": "Give in this time",
-        "result_text": "This time you gave in.\nHaving a boundary doesn't mean being inflexible."
+        "result_text": "This time he gave in.\nHaving a boundary doesn't mean being inflexible."
       }
     ]
   },
   {
     "id": "callback_holiday_reconciled_echo",
     "title": "After the Holiday Reconciliation",
-    "description": "Two months since you reconciled with estranged family at a holiday gathering.\nThe awkwardness of that day still sat in memory.\nToday a message came from them.",
+    "description": "Two months since he reconciled with estranged family at a holiday gathering.\nThe awkwardness of that day still sat in memory.\nToday a message came from them.",
     "choices": [
       {
         "text": "Answer warmly",
-        "result_text": "You answered warmly.\nThe holiday reconciliation had made this message possible."
+        "result_text": "He answered warmly.\nThe holiday reconciliation had made this message possible."
       },
       {
         "text": "Not fully comfortable yet, but you answer",
-        "result_text": "Not fully at ease yet — but you answered.\nComfort takes time."
+        "result_text": "Not fully at ease yet — but he answered.\nComfort takes time."
       }
     ]
   },
   {
     "id": "callback_declared_dream_echo",
     "title": "After Declaring the Dream",
-    "description": "Three months since you declared Gangnam as your goal.\nSometimes saying it out loud had made it feel heavier.\nToday you ran into someone who'd heard it.",
+    "description": "Three months since he declared Gangnam as his goal.\nSometimes saying it out loud had made it feel heavier.\nToday he ran into someone who'd heard it.",
     "choices": [
       {
         "text": "Say things are going well",
-        "result_text": "You said 'Things are moving.'\nThey said 'I remembered that.'"
+        "result_text": "He said 'Things are moving.'\nThey said 'I remembered that.'"
       },
       {
         "text": "Honestly say you've still got a long way",
-        "result_text": "You said honestly 'Still a long way to go.'\nThey said 'But you're still going.'"
+        "result_text": "He said honestly 'Still a long way to go.'\nThey said 'But you're still going.'"
       }
     ]
   },
   {
     "id": "callback_deleted_sns_echo",
     "title": "After Deleting Social Media",
-    "description": "Two months since you deleted social media because the comparisons were hurting.\nThe first days had felt empty.\nToday you looked back on the time since.",
+    "description": "Two months since he deleted social media because the comparisons were hurting.\nThe first days had felt empty.\nToday he looked back on the time since.",
     "choices": [
       {
         "text": "Good call to delete it",
-        "result_text": "Your focus had shifted.\nNo feed meant time had opened up."
+        "result_text": "His focus had shifted.\nNo feed meant time had opened up."
       },
       {
         "text": "Sometimes think about putting it back",
-        "result_text": "Sometimes you thought about putting it back.\nBut you remembered why you'd deleted it."
+        "result_text": "Sometimes he thought about putting it back.\nBut he remembered why he'd deleted it."
       }
     ]
   }

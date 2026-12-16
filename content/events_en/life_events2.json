@@ -2,18 +2,18 @@
   {
     "id": "sns_compare_00",
     "title": "Still No Word",
-    "description": "Scrolling Instagram before sleep.\nCollege classmate — promoted to team lead. Old friend — engagement announcement. Elementary school kid who sat behind you — launched a business.\nNumbers accumulate. Likes, congratulations, 'so inspiring's.\n{name} turns off the screen and stares at the ceiling.",
+    "description": "Scrolling Instagram before sleep.\nCollege classmate — promoted to team lead. Old friend — engagement announcement. Elementary school kid who sat behind him — launched a business.\nNumbers accumulate. Likes, congratulations, 'so inspiring's.\n{name} turns off the screen and stares at the ceiling.",
     "choices": [
       {
-        "text": "Move on. Everyone has their own pace.  (acceptance / numbness)",
+        "text": "Move on. Everyone has their own pace.",
         "result_text": "{name} placed the phone face-down and tried to sleep.\nEveryone has their own speed — knowing that didn't make the night shorter."
       },
       {
-        "text": "Leave genuine congratulations on each post.  (relationship / self-comparison)",
+        "text": "Leave genuine congratulations on each post.",
         "result_text": "{name} read every post and left real comments. Meant it.\nHappy for them — and something else underneath that was hard to name."
       },
       {
-        "text": "Delete the app. For now.  (self-protection / isolation)",
+        "text": "Delete the app. For now.",
         "result_text": "{name} held down the icon and pressed delete.\nInstantly lighter. Some connections might thin out — right now, that was fine."
       }
     ]
@@ -24,15 +24,15 @@
     "description": "1 a.m. Hungry.\nOpen the fridge — half a bag of frozen dumplings, gochujang, two old eggs.\nSomewhere along the way, {name} stopped doing proper grocery runs.\nNot sure if this counts as frugality or giving up.",
     "choices": [
       {
-        "text": "Microwave the dumplings.  (just deal with it / health)",
+        "text": "Microwave the dumplings.",
         "result_text": "{name} pulled out the dumplings and hit start.\nThe skin came out rubbery. Still warm.\nNot rice, not anything special — just the end of another day."
       },
       {
-        "text": "Walk to the convenience store. Eat something real.  (comfort / expense)",
+        "text": "Walk to the convenience store. Eat something real.",
         "result_text": "Two triangle kimbap, one cup noodle. The staff said 'enjoy your meal.'\nRamen at 1 a.m. under fluorescent lights — it was comfort in its own way."
       },
       {
-        "text": "Just sleep. Eat tomorrow morning.  (save money / sleep disrupted)",
+        "text": "Just sleep. Eat tomorrow morning.",
         "result_text": "{name} shut the fridge and lay down.\nStomach said no. Delivery fee said no louder.\nSleep came late."
       }
     ]
@@ -43,15 +43,15 @@
     "description": "The forecast said clear.\nThe moment {name} steps outside, it starts pouring.\nUmbrella at home. Important documents in the bag.\n{name} stands under the overhang, watching other people walk past with umbrellas.",
     "choices": [
       {
-        "text": "Just run. Getting wet is better.  (fast solution / health)",
+        "text": "Just run. Getting wet is better.",
         "result_text": "{name} put the bag over their head and sprinted.\nArrived half-soaked. Documents survived. Pants did not.\nEmbarrassing — also kind of funny."
       },
       {
-        "text": "Buy a convenience store umbrella.  (solution / expense)",
+        "text": "Buy a convenience store umbrella.",
         "result_text": "3,000 won vinyl umbrella. Felt disposable — but stayed dry.\nSpending 3,000 won to not get rained on is not a bad trade."
       },
       {
-        "text": "Wait it out. Watch the rain.  (patience / time)",
+        "text": "Wait it out. Watch the rain.",
         "result_text": "{name} stood under the overhang and watched.\nFor a moment, the world stopped pressing. Just the sound of rain.\nIt cleared in an hour."
       }
     ]
@@ -59,18 +59,18 @@
   {
     "id": "reunion_rsvp_00",
     "title": "Class Reunion Invite",
-    "description": "A notification from the high school group chat.\n\"Reunion — third Saturday next month. Restaurant in Gangnam. 50,000 won per person.\"\n\nHow do you explain your situation to these people right now?\nSkip and it's weird. Go and it's comparisons.",
+    "description": "A notification from the high school group chat.\n\"Reunion — third Saturday next month. Restaurant in Gangnam. 50,000 won per person.\"\n\nHow does he explain his situation to these people right now?\nSkip and it's weird. Go and it's comparisons.",
     "choices": [
       {
-        "text": "Go. You'll run into them eventually.  (connection / expense + stress)",
+        "text": "Go. You'll run into them eventually.",
         "result_text": "{name} went. Uncomfortable at first.\nBut then someone passed makgeolli and the conversation just happened — a flash of the old days.\n50,000 won well spent."
       },
       {
-        "text": "Quietly decline.  (save / social distance)",
-        "result_text": "\"Can't make it\" — one line and close the chat.\nA few people asked where you were going. Gave a vague answer.\nRelieved not to go — and slightly hollow at the same time."
+        "text": "Quietly decline.",
+        "result_text": "\"Can't make it\" — one line and close the chat.\nA few people asked where he was going. Gave a vague answer.\nRelieved not to go — and slightly hollow at the same time."
       },
       {
-        "text": "Show up briefly and leave early.  (compromise / half-measure)",
+        "text": "Show up briefly and leave early.",
         "result_text": "{name} stayed an hour. Said hello to a few people, matched the energy, slipped out.\nNot quite there, not quite absent."
       }
     ]
@@ -81,15 +81,15 @@
     "description": "A call from the landlord.\n\"Prices have gone up everywhere, so I'll need to raise the rent at renewal.\nJust 150,000 won more. Everywhere's the same.\"\n\n150,000 won. More than the monthly electric bill.\nMoving costs money too — and cheap options have dried up.",
     "choices": [
       {
-        "text": "Accept it. Moving is harder.  (realistic / expense)",
+        "text": "Accept it. Moving is harder.",
         "result_text": "{name} agreed.\nDeposit, moving costs — the raise was easier.\nJust 150,000 won more to earn each month."
       },
       {
-        "text": "Negotiate. Suggest 50,000 won instead.  (pushback / relationship awkwardness)",
+        "text": "Negotiate. Suggest 50,000 won instead.",
         "result_text": "{name} carefully said, \"150,000 won is difficult — would 50,000 won work?\"\nThe landlord paused. \"How about 70,000 won?\"\nAwkward, but less of an increase."
       },
       {
-        "text": "Find a new place. Look for something cheaper.  (freedom / moving cost)",
+        "text": "Find a new place. Look for something cheaper.",
         "result_text": "Decided to move. Three weeks of searching.\nFound something slightly farther and slightly smaller for roughly the same money.\nMoving cost more. Still felt like a choice."
       }
     ]
@@ -100,11 +100,11 @@
     "description": "Three apartments today.\nFirst — bathroom next to the kitchen. Second — no natural light. Third — decent conditions, but for that price in that neighborhood, the money could go elsewhere.\n\nThe agent said, \"You won't find better at this price range.\"\n{name} stood in each empty room, trying to picture living there.",
     "choices": [
       {
-        "text": "Sign the third one. Best conditions.  (move / expense)",
+        "text": "Sign the third one. Best conditions.",
         "result_text": "Signed.\nMoving day — surprisingly little stuff. The empty room looked bigger than expected.\nMine."
       },
       {
-        "text": "Keep looking. No need to rush.  (patience / opportunity cost)",
+        "text": "Keep looking. No need to rush.",
         "result_text": "{name} told the agent, \"I'll think about it.\"\nA few days later, someone else signed that apartment.\nDidn't love it — but losing it stung anyway."
       }
     ]
@@ -131,18 +131,18 @@
   {
     "id": "first_paycheck_00",
     "title": "First Payday",
-    "description": "The deposit came through.\nStaring at the number — it didn't feel real.\nPeople say you're supposed to take your parents out for a meal on your first paycheck.\n{name} looked at the account screen for a long time.",
+    "description": "The deposit came through.\nStaring at the number — it didn't feel real.\nPeople say he's supposed to take his parents out for a meal on his first paycheck.\n{name} looked at the account screen for a long time.",
     "choices": [
       {
-        "text": "Take the parents out for dinner. Small gesture.  (filial duty / expense)",
+        "text": "Take the parents out for dinner. Small gesture.",
         "result_text": "A nearby BBQ place. The three of them ate.\nDad asked, \"How's the food?\" Same as always.\nOn the walk home, {name} nearly cried."
       },
       {
-        "text": "Just save it. That's the real gift.  (frugality / goal)",
-        "result_text": "{name} hit the transfer button.\nTo savings. No fanfare — just the first investment in yourself."
+        "text": "Just save it. That's the real gift.",
+        "result_text": "{name} hit the transfer button.\nTo savings. No fanfare — just the first investment in himself."
       },
       {
-        "text": "Spend some on yourself. Just this once.  (self-reward / expense)",
+        "text": "Spend some on yourself. Just this once.",
         "result_text": "{name} bought something long put off. Nothing extravagant.\nBut the first thing bought with earned money — that felt different."
       }
     ]
@@ -150,14 +150,14 @@
   {
     "id": "colleague_resign_00",
     "title": "Take Care",
-    "description": "A senior colleague announced they're leaving. 40% salary increase at a new company.\nFarewell dinner — everyone drank. Genuinely happy for them.\n\n{name} watched the colleague's retreating figure and thought:\nWhen is your turn? Or — do you choose to stay?",
+    "description": "A senior colleague announced they're leaving. 40% salary increase at a new company.\nFarewell dinner — everyone drank. Genuinely happy for them.\n\n{name} watched the colleague's retreating figure and thought:\nWhen is his turn? Or — does he choose to stay?",
     "choices": [
       {
-        "text": "Seriously start looking for other options.  (opportunity / uncertainty)",
+        "text": "Seriously start looking for other options.",
         "result_text": "{name} opened LinkedIn that night.\nTwo positions worth noting. Wrote applications instead of closing the tab.\nMaking a choice — more nerve-wracking than expected."
       },
       {
-        "text": "Stay focused on the current role. The time will come.  (stability / inertia)",
+        "text": "Stay focused on the current role. The time will come.",
         "result_text": "{name} saved the colleague's number and went to sleep.\nConnections carry forward. There's work to do here for now."
       }
     ]
@@ -168,11 +168,11 @@
     "description": "Late again. 8 p.m.\nNeed to eat. Open the delivery app — delivery fee stares back.\nChicken: 20,000 won + 4,000 won delivery fee. Cup ramyeon from downstairs: 1,200 won.\n\n{name} sits with phone in hand.",
     "choices": [
       {
-        "text": "Order the chicken. Overtime deserves some reward.  (self-reward / expense)",
+        "text": "Order the chicken. Overtime deserves some reward.",
         "result_text": "Chicken arrived and a coworker said, \"Smells amazing.\"\n{name} offered a piece. Eating together made the overtime feel less grim."
       },
       {
-        "text": "Cup ramyeon from the corridor machine.  (save / health)",
+        "text": "Cup ramyeon from the corridor machine.",
         "result_text": "Ate alone in the hallway.\nSalty, far from delivery, but hunger was handled.\nAnother day somehow passed."
       }
     ]
@@ -183,11 +183,11 @@
     "description": "Dropped everything on the subway.\nDocuments, coins scattered.\n\nThe person standing next to {name} — without a word, bent down and started picking things up.\nCouldn't make eye contact properly. Said 'thank you' — they were already walking away.",
     "choices": [
       {
-        "text": "Nothing special — go back to the phone.  (move on / missed moment)",
+        "text": "Nothing special — go back to the phone.",
         "result_text": "{name} gathered the papers and put in the earphones.\nBut that moment stayed in mind for a while."
       },
       {
-        "text": "Decide to do the same for someone else today.  (resolve / growth)",
+        "text": "Decide to do the same for someone else today.",
         "result_text": "{name} helped an elderly man who was studying a map that afternoon.\nSomething connected in a chain."
       }
     ]
@@ -198,15 +198,15 @@
     "description": "Public library reading room.\nFound a seat. Computer hum, pages turning, someone's keyboard clicks.\nEveryone here is heading somewhere.\n{name} opened a notebook.",
     "choices": [
       {
-        "text": "Focus. Study until it gets dark.  (growth / time)",
+        "text": "Focus. Study until it gets dark.",
         "result_text": "Outside darkened before {name} noticed.\nUnderstood something today. Not completely — but a little."
       },
       {
-        "text": "Can't concentrate. Just sit here anyway.  (inertia / time spent)",
+        "text": "Can't concentrate. Just sit here anyway.",
         "result_text": "An hour later — only the screen changed. Wanted to leave.\n{name} packed up. At least came."
       },
       {
-        "text": "Talk to the person sitting next to you.  (connection / social risk)",
+        "text": "Talk to the person sitting next to you.",
         "result_text": "Studying for the Grade 9 civil service exam. Been in Seoul for three years from a smaller city.\n\"Me too, something like that.\" {name} said.\nA brief encounter — but the same direction."
       }
     ]
@@ -217,11 +217,11 @@
     "description": "A book picked up at a secondhand store.\nOpened it without much thought — and stopped at one page.\nA sentence that saw straight through {name}'s current situation.\n\nRead it cover to cover, right there.",
     "choices": [
       {
-        "text": "Buy it. Going to read this again.  (investment / expense)",
+        "text": "Buy it. Going to read this again.",
         "result_text": "Three passages underlined.\nOne stayed in {name}'s head for days."
       },
       {
-        "text": "Photograph the key pages and put it back.  (frugal / shallow)",
+        "text": "Photograph the key pages and put it back.",
         "result_text": "{name} snapped the essential pages.\nKnew even then that photos and reading are different."
       }
     ]
@@ -232,15 +232,15 @@
     "description": "A busker in the subway corridor.\nOne guitar, one mic, small speaker on a cardboard box.\nThe music was better than expected.\nPeople mostly walked past. Some stopped.",
     "choices": [
       {
-        "text": "Stop and listen a while.  (pause / time)",
+        "text": "Stop and listen a while.",
         "result_text": "Stayed for two songs. When the second one ended, someone clapped. {name} did too.\nA stranger's song — the best moment of the day."
       },
       {
-        "text": "Drop 1,000 won in the case.  (support / expense)",
+        "text": "Drop 1,000 won in the case.",
         "result_text": "Put a bill in. The busker nodded once.\nNot quite gratitude — closer to respect."
       },
       {
-        "text": "Keep walking. Running late.  (brisk pace / missed)",
+        "text": "Keep walking. Running late.",
         "result_text": "{name} stepped onto the escalator.\nThe music faded. Didn't look back."
       }
     ]
@@ -251,15 +251,15 @@
     "description": "The weekend is ending.\nWork tomorrow.\nNothing actually bad happened — but there's a tightness in the chest.\n{name} learned the name for this feeling later: the Sunday blues.",
     "choices": [
       {
-        "text": "Try to sleep early. For tomorrow.  (health / suppression)",
+        "text": "Try to sleep early. For tomorrow.",
         "result_text": "{name} put the phone down and lay there.\nSleep didn't come easily. Eyes stayed shut anyway.\nTomorrow comes."
       },
       {
-        "text": "Watch videos until early morning.  (escape / health)",
+        "text": "Watch videos until early morning.",
         "result_text": "Past midnight. Not even interesting — kept scrolling anyway.\nWoke up heavy the next morning."
       },
       {
-        "text": "Do something enjoyable. Cleaning, exercise, anything.  (self-care / energy)",
+        "text": "Do something enjoyable. Cleaning, exercise, anything.",
         "result_text": "{name} did the cleaning that had been sitting undone.\nThe room felt better. A small sense of control.\nGood enough."
       }
     ]
@@ -270,15 +270,15 @@
     "description": "A KakaoTalk message from a friend.\nBaby photo. Newborn.\n\"This is my daughter. Isn't she beautiful?\"\n\n{name} stared at the screen for a long moment.\nWhat does it feel like to become someone's parent at this age?",
     "choices": [
       {
-        "text": "Congratulate them sincerely. Send a gift.  (relationship / expense)",
+        "text": "Congratulate them sincerely. Send a gift.",
         "result_text": "Navigated the baby department at the department store, a little lost — but found something decent.\nFriend said, \"Thanks, this is actually the most practical thing.\"\nThere are many ways to grow up."
       },
       {
-        "text": "Send a congratulations message for now.  (compromise / relationship)",
+        "text": "Send a congratulations message for now.",
         "result_text": "\"She's beautiful — wishing her health and happiness.\" Sent.\nFriend sent back a heart.\nBrought the gift a month later when they met."
       },
       {
-        "text": "Feel strangely distant. Not quite your story yet.  (distance / introspection)",
+        "text": "Feel strangely distant. Not quite your story yet.",
         "result_text": "Liked the photo. But it felt far away.\nSomeone who used to be in the same world had stepped into a different one.\n{name} put the phone down and sat for a moment."
       }
     ]
@@ -289,11 +289,11 @@
     "description": "Nothing major.\nA phone call put off for too long, a form that needed filing, a task left unfinished.\n{name} got it done today.\n\nNo one knows. But — a quiet satisfaction.",
     "choices": [
       {
-        "text": "Move on. It was just the bare minimum.  (modesty / self-dismissal)",
+        "text": "Move on. It was just the bare minimum.",
         "result_text": "Added the next item to the list.\nStill — today felt slightly different."
       },
       {
-        "text": "Give yourself a small reward. Coffee.  (self-recognition / expense)",
+        "text": "Give yourself a small reward. Coffee.",
         "result_text": "{name} ordered from a favorite café.\nA small acknowledgment. That felt right."
       }
     ]
@@ -304,11 +304,11 @@
     "description": "Walking through a familiar neighborhood.\nThe old pojangmacha is gone — an interior design shop in its place.\nThe gopchang joint became a craft burger bar.\nA real estate agency window shows new listings — prices higher than a few months ago.\n\nRedevelopment, people are saying. Where did the original residents go?",
     "choices": [
       {
-        "text": "Look into nearby property carefully.  (information gathering / speculation)",
+        "text": "Look into nearby property carefully.",
         "result_text": "Asked the agent. \"You're thinking of getting in?\"\nWatching lines drawn on a map — {name} wasn't sure how much to trust any of it."
       },
       {
-        "text": "Walk on. That money's not mine yet.  (resignation / opportunity passed)",
+        "text": "Walk on. That money's not mine yet.",
         "result_text": "Did a full loop past the old snack shop site.\nSomewhere out there was the taste of the tteokbokki from years ago.\nGone now."
       }
     ]
@@ -319,15 +319,15 @@
     "description": "A notebook surfaced while tidying up.\nSeems to be from second year of university.\n\"By the time I'm 30, I want to be this kind of person\" — a list.\n\n{name} read it line by line.\nSome were done. Some still weren't. And some — {name} had no idea when they were given up.",
     "choices": [
       {
-        "text": "It's not too late.  (resolve / motivation)",
+        "text": "It's not too late.",
         "result_text": "{name} added one more item: 'Enter Gangnam by 38.'\nThe old notebook came back to life."
       },
       {
-        "text": "That was then. Let it be.  (acceptance / resignation)",
+        "text": "That was then. Let it be.",
         "result_text": "Closed the notebook. The self who wrote those things and the self now are different people.\nNot bad — just a little lonely."
       },
       {
-        "text": "Do one item on the list right now.  (action / small courage)",
+        "text": "Do one item on the list right now.",
         "result_text": "Something long put off — picked the one that could be done today.\nNot remarkable. But moving that one thing moved something else too."
       }
     ]
@@ -335,33 +335,33 @@
   {
     "id": "late_taxi_driver_00",
     "title": "The Driver",
-    "description": "You caught a taxi late at night.\nThe driver glanced at you in the rearview mirror and struck up a conversation.\n\"You're young. What kind of work do you do?\"\n\nThe talk went on for a while.\n\"Back when I was young, I said I'd make it to Gangnam someday too.\"\nThe driver said no more.\nThe city slid by outside the window.",
+    "description": "He caught a taxi late at night.\nThe driver glanced at him in the rearview mirror and struck up a conversation.\n\"You're young. What kind of work do you do?\"\n\nThe talk went on for a while.\n\"Back when I was young, I said I'd make it to Gangnam someday too.\"\nThe driver said no more.\nThe city slid by outside the window.",
     "choices": [
       {
-        "text": "\"I don't think it's too late for you, even now\"  (comfort / empathy)",
-        "result_text": "The driver smiled. \"Haven't heard that in a long time.\"\nGetting out, {name} wondered whether those words applied to you, too."
+        "text": "\"I don't think it's too late for you, even now\"",
+        "result_text": "The driver smiled. \"Haven't heard that in a long time.\"\nGetting out, {name} wondered whether those words applied to him, too."
       },
       {
-        "text": "Quietly look out the window.  (silence / reflection)",
-        "result_text": "{name} couldn't say a word.\nGetting out at the destination, the line kept echoing in your ears.\n\"I said I'd make it to Gangnam someday.\""
+        "text": "Quietly look out the window.",
+        "result_text": "{name} couldn't say a word.\nGetting out at the destination, the line kept echoing in his ears.\n\"I said I'd make it to Gangnam someday.\""
       }
     ]
   },
   {
     "id": "first_paycheck_00_father_passed",
     "title": "First Payday",
-    "description": "The deposit came through.\nStaring at the number — it didn't feel real.\n{name} had grown up hearing that your first paycheck was for taking your parents out to dinner. That promise could no longer be kept in the same way.\n{name} studied the account screen, wondering who to share this day with and how.",
+    "description": "The deposit came through.\nStaring at the number — it didn't feel real.\n{name} had grown up hearing that his first paycheck was for taking his parents out to dinner. That promise could no longer be kept in the same way.\n{name} studied the account screen, wondering who to share this day with and how.",
     "choices": [
       {
-        "text": "Take Mother out for dinner, and remember the empty seat.  (filial duty / expense)",
+        "text": "Take Mother out for dinner, and remember the empty seat.",
         "result_text": "At a nearby BBQ place, {name} and Mother ate together.\nTurning over a piece of meat, she said, \"Your father would have waited for this day too.\"\n{name} showed her the first-paycheck deposit on the screen. On the way home, the fact that there was one fewer person to celebrate with finally caught in {name}'s throat."
       },
       {
-        "text": "Just save it. That's the real gift.  (frugality / goal)",
-        "result_text": "{name} hit the transfer button.\nTo savings. No fanfare — just the first investment in yourself."
+        "text": "Just save it. That's the real gift.",
+        "result_text": "{name} hit the transfer button.\nTo savings. No fanfare — just the first investment in himself."
       },
       {
-        "text": "Spend some on yourself. Just this once.  (self-reward / expense)",
+        "text": "Spend some on yourself. Just this once.",
         "result_text": "{name} bought something long put off. Nothing extravagant.\nBut the first thing bought with earned money — that felt different."
       }
     ]

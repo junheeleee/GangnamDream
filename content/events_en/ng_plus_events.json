@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "(He played dumb and sat down. He needs this man.)",
-        "result_text": "Minjun took the card as if seeing the name for the first time. He didn't realize how draining it was to treat someone you know like a stranger. But this man is the key to the network.",
+        "result_text": "Minjun took the card as if seeing the name for the first time. He didn't realize how draining it was to treat someone he knows like a stranger. But this man is the key to the network.",
         "foreshadow": "He knew what kind of man Sangchul was. He needed Sangchul’s help. He told himself he could live with both."
       },
       {
@@ -26,7 +26,7 @@
       },
       {
         "text": "(He walked past her, just like before)",
-        "result_text": "He walked past her again. The door closed, and only then did he feel the weight of that choice settle back in. There are some people you can't afford to let slip by twice — and he knew it."
+        "result_text": "He walked past her again. The door closed, and only then did he feel the weight of that choice settle back in. There are some people he can't afford to let slip by twice — and he knew it."
       }
     ]
   },
@@ -94,7 +94,7 @@
     "choices": [
       {
         "text": "Pour that discipline into building assets",
-        "result_text": "What gambling taught him wasn't the 'one big hit' — it was compounding. Only now did {name} understand.\n\nLike the circles he drew one a day, the money stacked little by little each month began to curve upward.\n\nSlow. Boring. And — it never once collapsed.\nThe patience of someone who quit was the strongest asset of all before the market."
+        "result_text": "What gambling taught him wasn't the 'one big hit' — it was compounding. Only now did {name} understand.\n\nLike the circles he drew one a day, the money stacked little by little each month began to curve upward.\n\nSlow. Boring. And — it never once collapsed."
       },
       {
         "text": "Grow impatient — he wants to win it back fast",

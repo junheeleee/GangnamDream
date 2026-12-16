@@ -2,7 +2,7 @@
   {
     "id": "callback_sangchul_tip_win_payoff",
     "title": "Sangchul's Verdict",
-    "description": "You went in on Sangchul's tip and it paid off.\nToday Sangchul called.\n\"Minjun. See? What did I tell you.\"\nThere was pride in his voice.",
+    "description": "He went in on Sangchul's tip and it paid off.\nToday Sangchul called.\n\"Minjun. See? What did I tell you.\"\nThere was pride in his voice.",
     "choices": [
       {
         "text": "\"It worked out, thanks to you.\"",
@@ -10,14 +10,14 @@
       },
       {
         "text": "\"I think I got lucky.\"",
-        "result_text": "Sangchul paused and said 'Luck is skill too.'\nWhether that's true or not — the next one will decide."
+        "result_text": "Sangchul paused and said 'Luck is skill too.'"
       }
     ]
   },
   {
     "id": "callback_sangchul_tip_lose_awkward",
     "title": "Since That Tip",
-    "description": "You followed Sangchul's tip and took a loss.\nToday you ran into Sangchul at another gathering.\nYour eyes met.\nFor a moment, it was awkward.",
+    "description": "He followed Sangchul's tip and took a loss.\nToday he ran into Sangchul at another gathering.\nTheir eyes met.\nFor a moment, it was awkward.",
     "choices": [
       {
         "text": "Speak first. \"That call was my decision.\"",
@@ -25,7 +25,7 @@
       },
       {
         "text": "Pretend you didn't see each other",
-        "result_text": "You both looked away.\nThe awkwardness kept coming back later.\nLosing the money was less uncomfortable than the damaged connection."
+        "result_text": "They both looked away.\nThe awkwardness kept coming back later.\nLosing the money was less uncomfortable than the damaged connection."
       }
     ]
   },
@@ -36,26 +36,26 @@
     "choices": [
       {
         "text": "Record the return and subscription ratio",
-        "result_text": "You wrote down both the luck and the exact amount tied up for the return. Keeping more than the result made it clearer what to repeat and what not to repeat next time."
+        "result_text": "He wrote down both the luck and the exact amount tied up for the return. Keeping more than the result made it clearer what to repeat and what not to repeat next time."
       },
       {
         "text": "Set the principal aside first, then close the screen",
-        "result_text": "You separated the principal and looked only at the profit left over. Once the risk was removed, the number returned to its proper size."
+        "result_text": "He separated the principal and looked only at the profit left over. Once the risk was removed, the number returned to its proper size."
       }
     ]
   },
   {
     "id": "callback_inv_ipo_hot_tip_lose_listing",
     "title": "The Loss on Listing Day",
-    "description": "On listing morning, the chart broke downward. The shares had been allocated, but the price slid and the account showed the loss first. Neither the senior's confidence nor the institutional rumor would carry that number for you.",
+    "description": "On listing morning, the chart broke downward. The shares had been allocated, but the price slid and the account showed the loss first. Neither the senior's confidence nor the institutional rumor would carry that number for him.",
     "choices": [
       {
         "text": "Record the loss and the reason without editing either",
-        "result_text": "You wrote why you entered, not who recommended it. Borrowed conviction had become a loss; next time, you would need grounds of your own."
+        "result_text": "He wrote why he entered, not who recommended it. Borrowed conviction had become a loss; next time, he would need grounds of his own."
       },
       {
         "text": "Check what remains and do not average down",
-        "result_text": "You opened the buy-more order, then closed it. Refusing to turn tuition already paid into a larger bill was also a decision."
+        "result_text": "He opened the buy-more order, then closed it."
       }
     ]
   },
@@ -92,22 +92,22 @@
   {
     "id": "callback_daeun_understood_closeness",
     "title": "What Daeun Remembers",
-    "description": "There was that conversation where Daeun understood your situation.\nToday you ran into her at the same café by coincidence.\nDaeun smiled and waved first.",
+    "description": "There was that conversation where Daeun understood his situation.\nToday he ran into her at the same café by coincidence.\nDaeun smiled and waved first.",
     "choices": [
       {
         "text": "Sit down together",
-        "result_text": "You talked for an hour.\nDaeun said 'I appreciated that you were honest with me back then.'\nBeing understood then — brought this moment."
+        "result_text": "He talked for an hour.\nDaeun said 'I appreciated that you were honest with me back then.'\nBeing understood then — brought this moment."
       },
       {
         "text": "Just say hello and go back to your seat",
-        "result_text": "You exchanged a greeting.\nWent back to your own tables.\nYou knew she was a good person."
+        "result_text": "He exchanged a greeting.\nWent back to his own tables.\nHe knew she was a good person."
       }
     ]
   },
   {
     "id": "callback_daeun_deflected_last_chance",
     "title": "Daeun's Last Question",
-    "description": "You'd brushed off Daeun's words several times.\nToday Daeun asked directly.\n\"Minjun. Am I bothering you?\nYou can be honest with me.\"",
+    "description": "He'd brushed off Daeun's words several times.\nToday Daeun asked directly.\n\"Minjun. Am I bothering you?\nYou can be honest with me.\"",
     "choices": [
       {
         "text": "\"It's not that. I just don't have the bandwidth right now.\"",
@@ -122,7 +122,7 @@
   {
     "id": "callback_wallet_job_taken_result",
     "title": "The Job from That Introduction",
-    "description": "You returned the wallet, and that person offered a job referral.\nYou ended up reaching out and did the interview.\nToday is three months since joining that company.",
+    "description": "He returned the wallet, and that person offered a job referral.\nHe ended up reaching out and did the interview.\nToday is three months since joining that company.",
     "choices": [
       {
         "text": "It's a good fit. Keep going.",
@@ -130,14 +130,14 @@
       },
       {
         "text": "It's not a good fit. Start looking elsewhere.",
-        "result_text": "It wasn't a good fit.\nBut the referral became a line on the resume.\nConnections leave traces even when the result isn't what you hoped."
+        "result_text": "It wasn't a good fit.\nBut the referral became a line on the resume.\nConnections leave traces even when the result isn't what he hoped."
       }
     ]
   },
   {
     "id": "callback_wallet_job_declined_echo",
     "title": "That Contact",
-    "description": "When you returned the wallet, you turned down the job offer.\nYou'd probably deleted the contact — but on a whim you searched.\nThe company name came up.\nIt looked pretty decent.",
+    "description": "When he returned the wallet, he turned down the job offer.\nHe'd probably deleted the contact — but on a whim he searched.\nThe company name came up.\nIt looked pretty decent.",
     "choices": [
       {
         "text": "Reach out again",
@@ -145,33 +145,33 @@
       },
       {
         "text": "Close it. Do well with what you have.",
-        "result_text": "You closed the tab.\nThere was a reason you said no back then.\nThat reason still holds."
+        "result_text": "He closed the tab.\nThere was a reason he said no back then.\nThat reason still holds."
       }
     ]
   },
   {
     "id": "callback_credit_backed_down_consequence",
     "title": "Another Nameless Report",
-    "description": "Back then you'd pushed back on the credit claim and ended up backing down.\nToday the same situation came up again.\nThe team lead submitted the whole team's work under their own name.",
+    "description": "Back then he'd pushed back on the credit claim and ended up backing down.\nToday the same situation came up again.\nThe team lead submitted the whole team's work under their own name.",
     "choices": [
       {
         "text": "This time, say it clearly.",
-        "result_text": "'Team lead, this material was mine — I'd appreciate it if my name was included.'\nThe team lead stiffened for a moment. '...Fine.'\nIf you back down once, you keep backing down. Now you know."
+        "result_text": "'Team lead, this material was mine — I'd appreciate it if my name was included.'\nThe team lead stiffened for a moment. '...Fine.'\nIf you back down once, you keep backing down. Now he knows."
       },
       {
         "text": "Let it slide again.",
-        "result_text": "You let it go again.\nThe team lead will do it next time too.\nIf you don't draw a line, there is no line."
+        "result_text": "He let it go again.\nThe team lead will do it next time too.\nIf he doesn't draw a line, there is no line."
       }
     ]
   },
   {
     "id": "callback_credit_went_over_head_result",
     "title": "Team Lead's 1:1",
-    "description": "A month ago you went over your team lead's head to claim credit.\nToday the team lead requested a 1:1 meeting.",
+    "description": "A month ago he went over his team lead's head to claim credit.\nToday the team lead requested a 1:1 meeting.",
     "choices": [
       {
         "text": "Walk in and take it head-on",
-        "result_text": "The team lead was cold. 'Going forward, please go through me.'\nBut after that, your name wasn't left off.\nThere was a cost — but something was gained too."
+        "result_text": "The team lead was cold. 'Going forward, please go through me.'\nBut after that, his name wasn't left off.\nThere was a cost — but something was gained too."
       },
       {
         "text": "Apologize to the team lead first",
@@ -182,37 +182,37 @@
   {
     "id": "callback_coin_let_go_space",
     "title": "Six Months Without Taeho",
-    "description": "Half a year since you cut the gambling connection with Taeho.\nToday Taeho posted in a group chat.\n'I got a job. Completely done with betting.'\nAn unfamiliar company name.",
+    "description": "Half a year since he cut the gambling connection with Taeho.\nToday Taeho posted in a group chat.\n'I got a job. Completely done with betting.'\nAn unfamiliar company name.",
     "choices": [
       {
         "text": "Hit 'like'",
-        "result_text": "You pressed like.\nTaeho sent a short reply. 'You doing okay too?'\nYou just said 'Yeah.'\nThe distance that grew between you seemed to suit both of you."
+        "result_text": "He pressed like.\nTaeho sent a short reply. 'You doing okay too?'\nHe just said 'Yeah.'\nThe distance that grew between them seemed to suit both of them."
       },
       {
         "text": "Don't reach out separately",
-        "result_text": "You didn't do anything.\nYou were genuinely glad Taeho was doing well.\nSome relationships don't need to be close to be good."
+        "result_text": "He didn't do anything.\nHe was genuinely glad Taeho was doing well.\nSome relationships don't need to be close to be good."
       }
     ]
   },
   {
     "id": "callback_hoesik_pushed_through_cost",
     "title": "The Morning After",
-    "description": "You stayed at the company dinner until 2 AM.\nThe next morning the alarm went off and your eyes wouldn't open.\nTen minutes before you had to leave.",
+    "description": "He stayed at the company dinner until 2 AM.\nThe next morning the alarm went off and his eyes wouldn't open.\nTen minutes before he had to leave.",
     "choices": [
       {
         "text": "Force yourself up and go in",
-        "result_text": "You barely made it to your seat.\nThe team lead walked by and said 'Good work last night.'\nBody felt awful, face relaxed."
+        "result_text": "He barely made it to his seat.\nThe team lead walked by and said 'Good work last night.'\nBody felt awful, face relaxed."
       },
       {
         "text": "Take a half-day",
-        "result_text": "You filed for half a day.\nThe team lead said 'Last night was rough, huh.'\nBody first. Figured it out late."
+        "result_text": "He filed for half a day.\nThe team lead said 'Last night was rough, huh.'\nBody first. Figured it out late."
       }
     ]
   },
   {
     "id": "callback_hoesik_halfday_outcome",
     "title": "The Atmosphere Since Then",
-    "description": "Two weeks since you took a half-day instead of going to the dinner.\nThe team dynamic seems subtly different.\nNot sure exactly what changed.",
+    "description": "Two weeks since he took a half-day instead of going to the dinner.\nThe team dynamic seems subtly different.\nNot sure exactly what changed.",
     "choices": [
       {
         "text": "Ask directly. \"Did I make things weird?\"",
@@ -220,14 +220,14 @@
       },
       {
         "text": "Don't think about it",
-        "result_text": "You stopped thinking about it.\nSomething did shift.\nBut that's not your fault."
+        "result_text": "He stopped thinking about it.\nSomething did shift.\nBut that's not his fault."
       }
     ]
   },
   {
     "id": "callback_hoesik_dodged_noticed",
     "title": "The Team Lead Knew",
-    "description": "The day you slipped out of the company dinner early.\nToday the team lead stopped you in the hallway.\n\"Minjun. You left early last time, right?\"",
+    "description": "The day he slipped out of the company dinner early.\nToday the team lead stopped him in the hallway.\n\"Minjun. You left early last time, right?\"",
     "choices": [
       {
         "text": "\"Yes, something came up. I'm sorry.\"",
@@ -242,22 +242,22 @@
   {
     "id": "callback_father_going_soon_visit",
     "title": "Dad's Time",
-    "description": "You found out your father's health had gotten much worse.\nYour aunt told you to see him often while he was still doing all right.\nYou searched the bus schedule to your hometown.",
+    "description": "He found out his father's health had gotten much worse.\nHis aunt told him to see him often while he was still doing all right.\nHe searched the bus schedule to his hometown.",
     "choices": [
       {
         "text": "Go down this week",
-        "result_text": "Your father was waiting at the door.\nYou had two bowls of rice.\n\nOn the bus back, you couldn't do anything for a long time.\nVisiting often is right. That's right."
+        "result_text": "His father was waiting at the door.\nHe had two bowls of rice.\n\nOn the bus back, he couldn't do anything for a long time.\nVisiting often is right. That's right."
       },
       {
         "text": "Plan to go next month",
-        "result_text": "You marked it on the calendar.\nNext month.\nThe words 'while it's still a good time' kept running through your head."
+        "result_text": "He marked it on the calendar.\nNext month.\nThe words 'while it's still a good time' kept running through his head."
       }
     ]
   },
   {
     "id": "callback_father_reconciled_started_progress",
     "title": "The Pace of Reconciliation",
-    "description": "Eight months since you started making things right with your father.\nIt was awkward at first; now 'Father' shows up often in the call log.\nToday your father called first.\nNo reason in particular.",
+    "description": "Eight months since he started making things right with his father.\nIt was awkward at first; now 'Father' shows up often in the call log.\nToday his father called first.\nNo reason in particular.",
     "choices": [
       {
         "text": "Talk for a long time",
@@ -265,7 +265,7 @@
       },
       {
         "text": "\"Dad, I'm a bit busy right now. I'll call you back.\"",
-        "result_text": "Dad said 'Okay, you're busy' and hung up.\nYou called back later.\nHe picked up immediately.\nYou realized he'd been waiting."
+        "result_text": "Dad said 'Okay, you're busy' and hung up.\nHe called back later.\nHe picked up immediately.\nHe realized he'd been waiting."
       }
     ]
   }

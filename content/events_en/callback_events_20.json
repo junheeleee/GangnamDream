@@ -17,11 +17,11 @@
   {
     "id": "callback_startup_exit_echo",
     "title": "After Exiting the Startup",
-    "description": "Two months since you pulled out of the startup entirely.\nThe decision hadn't been easy.\nToday you heard news about the company.",
+    "description": "Two months since he pulled out of the startup entirely.\nThe decision hadn't been easy.\nToday he heard news about the company.",
     "choices": [
       {
         "text": "Good call to get out",
-        "result_text": "Things hadn't gone well there.\nGetting out when you did was right."
+        "result_text": "Things hadn't gone well there.\nGetting out when he did was right."
       },
       {
         "text": "Still have some regrets",
@@ -32,15 +32,15 @@
   {
     "id": "callback_startup_founded_echo",
     "title": "Two Months Since Founding",
-    "description": "Two months since you started the company.\nIt had been quieter than expected.\nToday, for the first time, someone reached out from outside.",
+    "description": "Two months since he started the company.\nIt had been quieter than expected.\nToday, for the first time, someone reached out from outside.",
     "choices": [
       {
         "text": "Set up a meeting",
-        "result_text": "You set one up.\nFrom a state where no one knew — someone now did."
+        "result_text": "He set one up.\nFrom a state where no one knew — someone now did."
       },
       {
         "text": "Check who they are first",
-        "result_text": "You looked into them first.\nPeople who approach early-stage founders — have their reasons."
+        "result_text": "He looked into them first.\nPeople who approach early-stage founders — have their reasons."
       }
     ]
   },
@@ -51,33 +51,33 @@
     "choices": [
       {
         "text": "Take the meeting",
-        "result_text": "You met.\nThe growth had brought this contact."
+        "result_text": "They met.\nThe growth had brought this contact."
       },
       {
         "text": "Decide it's too early",
-        "result_text": "You said it was too early.\nTaking investment isn't always better the faster it comes."
+        "result_text": "He said it was too early.\nTaking investment isn't always better the faster it comes."
       }
     ]
   },
   {
     "id": "callback_jobswitch_took_echo",
     "title": "After Taking the New Job",
-    "description": "Two months since you made the move and joined the new company.\nIt had been an unfamiliar environment.\nToday a colleague from the old place reached out.",
+    "description": "Two months since he made the move and joined the new company.\nIt had been an unfamiliar environment.\nToday a colleague from the old place reached out.",
     "choices": [
       {
         "text": "Answer warmly",
-        "result_text": "You answered warmly.\nThey asked 'How's it going?'"
+        "result_text": "He answered warmly.\nThey asked 'How's it going?'"
       },
       {
         "text": "Say things are going well",
-        "result_text": "You said 'Things are good.'"
+        "result_text": "He said 'Things are good.'"
       }
     ]
   },
   {
     "id": "callback_jobswitch_declined_echo",
     "title": "After Turning Down the Offer",
-    "description": "Two months since you turned down the job offer.\nYou'd been wondering if that was right.\nToday news came about that company.",
+    "description": "Two months since he turned down the job offer.\nHe'd been wondering if that was right.\nToday news came about that company.",
     "choices": [
       {
         "text": "Good call to decline",
@@ -85,18 +85,18 @@
       },
       {
         "text": "Still feel like you might have missed out",
-        "result_text": "You still wondered.\nEven if things went badly there — the possibility of something better remained."
+        "result_text": "He still wondered.\nEven if things went badly there — the possibility of something better remained."
       }
     ]
   },
   {
     "id": "callback_jobswitch_hesitated_echo",
     "title": "After Hesitating and Staying",
-    "description": "Two months since you hesitated and decided to stay.\nThe offer had come back to mind sometimes.\nToday you heard how that company had done.",
+    "description": "Two months since he hesitated and decided to stay.\nThe offer had come back to mind sometimes.\nToday he heard how that company had done.",
     "choices": [
       {
         "text": "Staying was the right call",
-        "result_text": "Things hadn't gone well there.\nThe hesitation had kept you — and that turned out right."
+        "result_text": "Things hadn't gone well there.\nThe hesitation had kept him — and that turned out right."
       },
       {
         "text": "Should've pushed harder",
@@ -107,71 +107,71 @@
   {
     "id": "callback_headhunted_echo",
     "title": "After Being Headhunted",
-    "description": "Two months since the headhunting offer came in.\nYou'd made a decision.\nToday the outcome of that decision came through.",
+    "description": "Two months since the headhunting offer came in.\nHe'd made a decision.\nToday the outcome of that decision came through.",
     "choices": [
       {
         "text": "It worked out",
-        "result_text": "It worked out.\nBeing headhunted — means the market has recognized you."
+        "result_text": "It worked out."
       },
       {
         "text": "Look back regardless of what you decided",
-        "result_text": "You looked back.\nA headhunting offer creates options."
+        "result_text": "He looked back.\nA headhunting offer creates options."
       }
     ]
   },
   {
     "id": "callback_lied_at_reunion_echo",
     "title": "After Exaggerating at the Reunion",
-    "description": "Two months since you stretched the truth at the class reunion.\nThat night came back to you sometimes.\nToday you ran into someone who was there.",
+    "description": "Two months since he stretched the truth at the class reunion.\nThat night came back to him sometimes.\nToday he ran into someone who was there.",
     "choices": [
       {
         "text": "Talk naturally",
-        "result_text": "You talked naturally.\nThey likely still remembered."
+        "result_text": "He talked naturally.\nThey likely still remembered."
       },
       {
         "text": "Only build on the parts that were true",
-        "result_text": "You kept to what was actually true.\nPulling gradually from the exaggeration toward the real thing."
+        "result_text": "He kept to what was actually true.\nPulling gradually from the exaggeration toward the real thing."
       }
     ]
   },
   {
     "id": "callback_came_clean_to_friend_echo",
     "title": "After Coming Clean to a Friend",
-    "description": "A month since you came clean with a friend.\nThings had felt different since.\nToday they reached out.",
+    "description": "A month since he came clean with a friend.\nThings had felt different since.\nToday they reached out.",
     "choices": [
       {
         "text": "Meet them",
-        "result_text": "You met.\nBeing honest had made this meeting possible."
+        "result_text": "They met.\nBeing honest had made this meeting possible."
       },
       {
         "text": "Ask what the message is about first",
-        "result_text": "You asked what was going on.\nThey said 'Nothing. Just missed you.'"
+        "result_text": "He asked what was going on.\nThey said 'Nothing. Just missed you.'"
       }
     ]
   },
   {
     "id": "callback_deleted_gambling_apps_echo",
     "title": "After Deleting the Gambling Apps",
-    "description": "Two months since you deleted all the gambling apps.\nYour hand had reached for them at first.\nToday you looked back at the two months.",
+    "description": "Two months since he deleted all the gambling apps.\nHis hand had reached for them at first.\nToday he looked back at the two months.",
     "choices": [
       {
         "text": "Good call to delete them",
-        "result_text": "You hadn't touched them in two months.\nDeleting them had created a barrier."
+        "result_text": "He hadn't touched them in two months.\nDeleting them had created a barrier."
       },
       {
         "text": "There were moments of temptation",
-        "result_text": "There had been moments.\nBut the apps weren't there.\nDeleting them — had stopped you at the moments of wavering."
+        "result_text": "There had been moments.\nBut the apps weren't there.\nDeleting them — had stopped him at the moments of wavering."
       }
     ]
   },
   {
     "id": "callback_hit_rock_bottom_echo",
     "title": "After Hitting Rock Bottom",
-    "description": "Three months since you hit rock bottom.\nLooking back still felt heavy.\nToday you compared then to now.",
+    "description": "Three months since he hit rock bottom.\nLooking back still felt heavy.\nToday he compared then to now.",
     "choices": [
       {
         "text": "A lot has changed",
-        "result_text": "Things had changed.\nKnowing where the bottom is — means knowing you can't go further down."
+        "result_text": "Things had changed.\nKnowing where the bottom is — means knowing he can't go further down."
       },
       {
         "text": "Don't feel fully recovered yet",
@@ -182,30 +182,30 @@
   {
     "id": "callback_promised_father_gangnam_echo",
     "title": "The Promise to Your Dad",
-    "description": "Three months since you promised your father you'd make it to Gangnam.\nThat promise had stayed heavy.\nToday a text came from him. 'How are you doing.'",
+    "description": "Three months since he promised his father he'd make it to Gangnam.\nThat promise had stayed heavy.\nToday a text came from him. 'How are you doing.'",
     "choices": [
       {
         "text": "\"Yeah, I'm working hard.\"",
-        "result_text": "You said 'Yeah — working hard.'\nHe said 'Good.'"
+        "result_text": "He said 'Yeah — working hard.'\nHe said 'Good.'"
       },
       {
         "text": "Give him a progress update",
-        "result_text": "You told him specifically how far you'd come.\nHe took a long time reading it."
+        "result_text": "He told him specifically how far he'd come.\nHe took a long time reading it."
       }
     ]
   },
   {
     "id": "callback_took_gray_tip_echo",
     "title": "After Acting on the Gray Tip",
-    "description": "Two months since you used the borderline information and made a profit.\nThe result had been good.\nToday a similar tip came in again.",
+    "description": "Two months since he used the borderline information and made a profit.\nThe result had been good.\nToday a similar tip came in again.",
     "choices": [
       {
         "text": "Turn it down this time",
-        "result_text": "You turned it down.\nOnce was luck. Twice becomes habit."
+        "result_text": "He turned it down.\nOnce was luck. Twice becomes habit."
       },
       {
         "text": "Use it again",
-        "result_text": "You used it again.\nA good result doesn't mean the method was right."
+        "result_text": "He used it again.\nA good result doesn't mean the method was right."
       }
     ]
   },

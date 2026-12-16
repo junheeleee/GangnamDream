@@ -2,11 +2,11 @@
   {
     "id": "kx_subway_hell",
     "title": "Line 9 Hell Train",
-    "description": "Rush-hour express on Line 9.\nCrammed between bodies, your feet lift slightly off the floor.\n\n\"The next station is...\" Nobody can get off, and more pile on.\nYour bag is crushed, no free hand for your phone.",
+    "description": "Rush-hour express on Line 9.\nCrammed between bodies, his feet lift slightly off the floor.\n\n\"The next station is...\" Nobody can get off, and more pile on.\nHis bag is crushed, no free hand for his phone.",
     "choices": [
       {
         "text": "Endure it — this is part of the commute too",
-        "result_text": "By the time you reached the office you were already drained.\n\nIf a foreign friend filmed this, they'd say 'unbelievable' —\nBut to a Korean office worker it's just Tuesday. A day's energy spent before work even starts."
+        "result_text": "By the time he reached the office he was already drained.\n\nIf a foreign friend filmed this, they'd say 'unbelievable' —\nBut to a Korean office worker it's just Tuesday. A day's energy spent before work even starts."
       },
       {
         "text": "Let one train go and take the next",
@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "Ride the Han River bike path",
-        "result_text": "Rode along the Han River. Wind, glittering water, shade under the bridges.\n\nNo freedom like it for a thousand won.\nWhile you're pedaling, even the 3 billion and the deadline fall behind you."
+        "result_text": "Rode along the Han River. Wind, glittering water, shade under the bridges.\n\nNo freedom like it for a thousand won.\nWhile he's pedaling, even the 3 billion and the deadline fall behind him."
       },
       {
         "text": "Commute by bike to save the bus fare",
@@ -32,11 +32,11 @@
   {
     "id": "kx_jumin_center",
     "title": "At the Community Center",
-    "description": "At the dong (neighborhood) community center to register my address.\nTake a number and wait. Resident registration, fixed-date stamp, move-in report...\n\n[The fixed-date stamp, called Hwakjeong Ilcha in Korean, is a 600 won legal stamp that records the exact date of your lease at the community center. If your landlord goes bankrupt or disappears, this stamp is what legally protects your deposit in foreclosure proceedings. Without it, you're last in line to get your money back. Thousands of Koreans have lost their entire jeonse deposits (sometimes 100 million won+) for skipping this one step.]\n\nThe clerk kindly walks me through each one.",
+    "description": "At the dong (neighborhood) community center to register my address.\nTake a number and wait. Resident registration, fixed-date stamp, move-in report...\n\n[The fixed-date stamp, called Hwakjeong Ilcha in Korean, is a 600 won legal stamp that records the exact date of his lease at the community center. If his landlord goes bankrupt or disappears, this stamp is what legally protects his deposit in foreclosure proceedings. Without it, he's last in line to get his money back. Thousands of Koreans have lost their entire jeonse deposits (sometimes 100 million won+) for skipping this one step.]\n\nThe clerk kindly walks me through each one.",
     "choices": [
       {
         "text": "Handle it all properly — including the fixed-date stamp",
-        "result_text": "Filed the move-in report and got the fixed-date stamp.\nIt's the first step to protecting a jeonse deposit — skip it and you can get burned later, I learned.\n\nLearned one more grown-up task. Surviving in Seoul is the sum of paperwork like this."
+        "result_text": "Filed the move-in report and got the fixed-date stamp.\nIt's the first step to protecting a jeonse deposit — skip it, and it can burn you later.\n\nLearned one more grown-up task. Surviving in Seoul is the sum of paperwork like this."
       },
       {
         "text": "Do the essentials quickly and leave",
@@ -47,7 +47,7 @@
   {
     "id": "kx_parcel_locker",
     "title": "The Parcel Locker",
-    "description": "The package you ordered yesterday is already in the parcel locker.\nPunch in the code from the text and a compartment clicks open.\n\nKorean delivery is fast. Ordered last night, here this morning.",
+    "description": "The package he ordered yesterday is already in the parcel locker.\nPunch in the code from the text and a compartment clicks open.\n\nKorean delivery is fast. Ordered last night, here this morning.",
     "choices": [
       {
         "text": "Open the package — a small thrill",
@@ -55,7 +55,7 @@
       },
       {
         "text": "Don't like it — free return",
-        "result_text": "Wrong size, so you requested a return. Free return, picked up at the door.\n\nWhen even returns are this easy, you keep buying.\nConvenience always has its eye on your wallet — you shouldn't forget that."
+        "result_text": "Wrong size, so he requested a return. Free return, picked up at the door.\n\nWhen even returns are this easy, he keeps buying.\nConvenience always has its eye on his wallet — he shouldn't forget that."
       }
     ]
   },
@@ -66,11 +66,11 @@
     "choices": [
       {
         "text": "Sort it all carefully, by the rules",
-        "result_text": "Peeled the PET-bottle labels, rinsed them, put them out separately.\nThe lady next door said 'well done' as she passed.\n\nMaybe this small order is part of what keeps Korea running.\nAn invisible promise — everyone keeps it, so you do too."
+        "result_text": "Peeled the PET-bottle labels, rinsed them, put them out separately.\nThe lady next door said 'well done' as she passed.\n\nMaybe this small order is part of what keeps Korea running.\nAn invisible promise — everyone keeps it, so he does too."
       },
       {
         "text": "Bundle it loosely and head back in",
-        "result_text": "Too tired, so you bundled it loosely.\nThe building guard probably re-sorted it the next day.\n\nFelt a little guilty. You know there's convenience that runs on someone else's labor."
+        "result_text": "Too tired, so he bundled it loosely.\nThe building guard probably re-sorted it the next day.\n\nFelt a little guilty. He knows there's convenience that runs on someone else's labor."
       }
     ]
   }

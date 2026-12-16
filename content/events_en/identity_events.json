@@ -2,7 +2,7 @@
   {
     "id": "identity_midnight_question",
     "title": "The Question at 3 AM",
-    "description": "Ceiling of the gosiwon. 3 AM. The fan whirring.\n\nHe did something today. Worked on a resume, checked stocks, ran an errand. But he can't quite say what.\n\n\"Is this right?\"",
+    "description": "Ceiling of the goshiwon. 3 AM. The fan whirring.\n\nHe did something today. Worked on a resume, checked stocks, ran an errand. But he can't quite say what.\n\n\"Is this right?\"",
     "choices": [
       {
         "text": "It is. This is the best I can do right now.",
@@ -51,7 +51,7 @@
     "choices": [
       {
         "text": "He wrote out what comes after 38. Not an ending — a checkpoint.",
-        "result_text": "A few lines. Rough, but better than nothing.\n\nWhen you can see past the finish line, the run changes. The moment Gangnam became a waypoint instead of a destination, the road he was on looked different."
+        "result_text": "A few lines. Rough, but better than nothing.\n\nWhen he can see past the finish line, the run changes. The moment Gangnam became a waypoint instead of a destination, the road he was on looked different."
       },
       {
         "text": "After 38, he'll figure it out. Right now comes first.",

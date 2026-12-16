@@ -222,7 +222,7 @@
     "choices": [
       {
         "text": "결과를 확인하다",
-        "result_text": "그쪽 사람이 먼저 문제를 인정했다.\n물러섰기 때문에 싸움이 없었고—그래서 협의가 됐다.",
+        "result_text": "그쪽 사람이 먼저 문제를 인정했다.",
         "effects": {
           "mental": 3,
           "reputation": 1
@@ -259,7 +259,7 @@
       },
       {
         "text": "관계가 어색해졌다",
-        "result_text": "결과는 됐지만 관계가 어색해졌다.\n맞는 방법이었다.",
+        "result_text": "결과는 됐지만 관계가 어색해졌다.",
         "effects": {
           "mental": 1,
           "reputation": 1,
@@ -310,7 +310,7 @@
     "choices": [
       {
         "text": "무슨 일인지 듣다",
-        "result_text": "\"요즘 열심히 하는 거 보인다\"고 했다.\n버텼던 회식—보인 것이다.",
+        "result_text": "\"요즘 열심히 하는 거 보인다\"고 했다.",
         "effects": {
           "mental": 3,
           "reputation": 2
@@ -318,7 +318,7 @@
       },
       {
         "text": "별거 아닌 것이었다",
-        "result_text": "별 얘기 아니었다.\n하지만 불린 것 자체가 달라진 것이다.",
+        "result_text": "별 얘기 아니었다.",
         "effects": {
           "mental": 2,
           "reputation": 1
