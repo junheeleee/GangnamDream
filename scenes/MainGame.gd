@@ -7290,6 +7290,7 @@ var _planning := false
 
 
 const SHIFT_SCENE := preload("res://scenes/ui/WorkShift.gd")
+const CONSEQUENCES := preload("res://systems/AfterChoice.gd")
 const FIELD_READING := preload("res://scenes/fx/YearOneReading.gd")
 
 
@@ -7326,12 +7327,28 @@ func _field_reading(text: String, options: Array = [], backdrop := "current_hous
 const SERVICE_SCENE := preload("res://scenes/ui/ServiceShift.gd")
 
 
+func _read_consequence(week: int) -> void:
+	var day := CONSEQUENCES.scene(week)
+	if day.is_empty(): return
+	_planning = true
+	var decision := await _field_reading(day.text, day.choices, day.bg)
+	var result := CONSEQUENCES.commit(week, day.id, decision)
+	if day.id == "short" and decision == 0 and result != "":
+		var confirm := await _field_reading(result, [CONSEQUENCES.text("short_yes"), CONSEQUENCES.text("short_no")])
+		result = CONSEQUENCES.confirm_job(confirm)
+	if not result.is_empty():
+		await _field_reading(result, [], day.bg)
+	_planning = false
+	SceneTransition.cover_card_exit()
+
+
 func _finish_fieldwork(week: int) -> bool:
 	var previous: Dictionary = GameState.flags.get(LIVING.BOOK, {}).get(str(week), {})
 	if previous.get("settled", false) or FULL_STORY_FLOW.snapshot().routine_receipts.has(str(week)):
 		return true
 	if not previous.is_empty() and FULL_STORY_FLOW.fieldwork_due(week).is_empty():
 		return true
+	await _read_consequence(week)
 	# W2 and W6 are one two-date agreement. No pay or experience for booking.
 	if week == 2 and not GameState.flags.has("extra_dispatch_pair") and not GameState.flags.get(LIVING.BOOK, {}).has("2"):
 		_planning = true
@@ -23735,10 +23752,11 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	var hs := GameState.get_cast_stage("jaehyuk")
 	var hf := GameState.flags
 	if hs == "betrayed":
-		if hf.get("jaehyuk_stood_up", false):
-			lines.append(_tr("최재혁에게 배신당했다. 통장이 비었고, 바닥이었다. 그 뒤 그가 했던 말들을 노트에 받아 적었다 — 배신한 사람에게서 남은 유일한 것이었다. 거기서 다시 시작했다.", "Betrayed by Choi Jaehyuk. Account empty. Rock bottom. Afterward, I wrote down the things he used to say — the only thing left from someone who betrayed me. Started again from there."))
-		elif hf.get("jaehyuk_night_was_real", false):
-			lines.append(_tr("최재혁의 번호는 없는 번호가 됐다. 그 돈도, 그 사람도. 하지만 그날 밤 찍은 사진은 지우지 않았다. 진짜였다고 믿기로 했다.", "Choi Jaehyuk's number became a dead line. The money, and the man, both gone. But I kept the photo from that night. Chose to believe it was real."))
+		var recovery := CONSEQUENCES.pick("arc_jaehyuk_04c_stand_up")
+		if hf.get("jaehyuk_night_was_real", false):
+			lines.append(CONSEQUENCES.text("memory_photo"))
+		elif recovery in [0, 1]:
+			lines.append(CONSEQUENCES.text("memory_note" if recovery == 0 else "memory_alarm"))
 		else:
 			lines.append(_tr("최재혁의 번호는 없는 번호가 됐다. 그 돈도, 그 사람도.", "Choi Jaehyuk's number became a dead line. The money, and the man, both gone."))
 	elif hs == "reported":

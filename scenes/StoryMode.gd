@@ -1,4 +1,5 @@
 extends Control
+const CONSEQUENCES := preload("res://systems/AfterChoice.gd")
 const JIYEON_SPEECH := preload("res://systems/JiyeonSpeech.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## StoryMode — 전체화면 비주얼노벨 화면
@@ -4110,6 +4111,8 @@ func _fail_closed_chapter5_language_refresh(event_id: String) -> bool:
 
 func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 	var id := str(source.get("id", ""))
+	if id == "story_four_year" and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
+		return CONSEQUENCES.morning(source)
 	if not JIYEON_SPEECH.owns(id):
 		return source
 	var reading := ""

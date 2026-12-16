@@ -2,6 +2,7 @@ extends RefCounted
 ## The first choice leaves evidence. A second request depends on that evidence,
 ## and only the person who stayed for the assignment can take pay or time off.
 ## The final decision belongs to both the lead and the person who handed over.
+const CONSEQUENCES := preload("res://systems/AfterChoice.gd")
 const CODA := preload("res://locale/career_afterword.json")
 const PREMIUM := 180000
 const TEXT := preload("res://locale/career_years.json")
@@ -18,7 +19,31 @@ static func words(key: String) -> String:
 	return TEXT.data[key][LocaleManager.language]
 
 
+# Keep the signature chapter intact for the job ending. A published signature
+# remembers its own prompt, even when revisited in another language.
+const THREADS := {"job_03": ["lane", "slot"], "job_01": ["till", "clock"]}
+
+
+static func _thread(job: String) -> String:
+	if not THREADS.has(job) or chapter(2) != job + "_3": return ""
+	var opening := row(job + "_2")
+	var done := row(job + "_2_close")
+	if opening.get("chapter") != job + "_2" or done.get("chapter") != "mentor": return ""
+	if done.get("week", 999) >= GameState.turn or assignment(1).get("pick") != 0: return ""
+	return THREADS[job][int(opening.pick)]
+
+
 static func extra(key: String) -> String:
+	var job := key.left(6)
+	if THREADS.has(job):
+		var close := row(job + "_3_close")
+		var follow := str(close.get("follow", ""))
+		if follow in THREADS[job] and close.get("week", 999) <= GameState.turn:
+			match key.trim_prefix(job):
+				"_signature_a": return CONSEQUENCES.text(follow + "_a")
+				"_signature_b": return CONSEQUENCES.text(follow + "_b")
+				"_end0", "_end1", "_after0", "_after1":
+					return CONSEQUENCES.text(follow + key.trim_prefix(job))
 	return CODA.data[key][LocaleManager.language]
 
 
@@ -191,6 +216,7 @@ static func closing(year: int, reply: Dictionary) -> String:
 static func scene(week: int, key: String, terms: String, bg: String) -> Dictionary:
 	var body := ""
 	var prose := key
+	var follow := ""
 	var story := ""
 	var cards := []
 	var year := floori(float(week - 97) / 48)
@@ -249,7 +275,8 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 				body += extra("mentor") % amount
 			2:
 				prose = str(task.job) + "_signature"
-				body += extra(prose) + "\n"
+				follow = _thread(str(task.job))
+				body += (extra(prose) if follow == "" else CONSEQUENCES.text(follow).replace("\n\n", "\n")) + "\n"
 				if task.pick == 0: body += extra("fee") % amount
 				elif plan.relay: body += CLOCK.text("relay_pay") % LocaleManager.format_whole_won(task.get("pay", 0))
 				else: body += CLOCK.text("paid_back") if task.get("pay", 0) > 0 else extra("no_fee")
@@ -261,7 +288,10 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 		bg = "office_night"
 	if cards.is_empty(): story = body
 	body += "\n" + words("body") % [GameState.health, GameState.mental]
-	return {"id": key, "bg": bg, "story": story, "terms": cards, "text": body, "choices": [label(prose, 0), label(prose, 1)], "chapter": prose}
+	var options := [label(prose, 0), label(prose, 1)]
+	if follow != "":
+		options = [CONSEQUENCES.text(follow + "_a"), CONSEQUENCES.text(follow + "_b")]
+	return {"id": key, "bg": bg, "story": story, "terms": cards, "text": body, "choices": options, "chapter": prose}
 
 
 static func resolve(week: int, pick: int, entry: Dictionary) -> String:
@@ -307,6 +337,10 @@ static func resolve(week: int, pick: int, entry: Dictionary) -> String:
 		var pay: int = assignment(year).get("pay", 0)
 		if year == 2:
 			entry["gain"] = pay
+			var follow := _thread(entry.job)
+			if follow != "":
+				entry["follow"] = follow
+				return CONSEQUENCES.text(follow + "_" + str(pick))
 			return result
 		if year == 1:
 			entry["gain"] = pay + (PREMIUM if a else 0)

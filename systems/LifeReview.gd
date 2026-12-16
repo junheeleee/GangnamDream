@@ -1,6 +1,7 @@
 extends RefCounted
 ## Rebuild the personal edition from this run, including old saves.
 ## Never mutate ending definitions, unlock IDs, decisions or cast state.
+const CONSEQUENCES := preload("res://systems/AfterChoice.gd")
 const LIFE := preload("res://systems/LifeDecisions.gd")
 const FILM := preload("res://systems/YearOneFilm.gd")
 const BOOK := "gangnam_boulevard_final_notebook"
@@ -326,6 +327,9 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		after.append(CREW.word("relay") % dispatch.links)
 	elif int(dispatch.get("runs", 0)) >= 4:
 		after.append(CREW.word("memory") % dispatch.runs)
+	var newcomer := CONSEQUENCES.answer("visitor")
+	if newcomer in [0, 1]:
+		after.append(CONSEQUENCES.text("visitorOpen" + str(newcomer)))
 	work["aftermath"] = after
 	for i in range(verses.size() - 1, -1, -1):
 		var key := verses[i]
@@ -345,7 +349,8 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	var chosen := PATHS._chosen()
 	if chosen != "":
 		var page := PATHS._page(chosen)
-		work["opening"] = _opening(page, id)
+		var returned := CONSEQUENCES.opening(page, id)
+		work["opening"] = returned if not returned.is_empty() else _opening(page, id)
 		if PATHS.book().get("pin", {}).get("road") == chosen:
 			work["margin"] = _margin(chosen, page, id, father)
 	PATHS.present(shown, work)

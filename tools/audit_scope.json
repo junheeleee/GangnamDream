@@ -4985,6 +4985,18 @@
       ]
     },
     {
+      "tool": "tools/AfterChoiceCheck.tscn",
+      "pre_autoload_qa": true,
+      "godot": true,
+      "success_marker": "AFTER_CHOICE_OK",
+      "why": "승계 후 실제 선택, 사별, 재취업, 인계, 후일담의 일치",
+      "paths": [
+        "systems/AfterChoice.gd*", "locale/after_choice.json", "systems/CareerYears.gd",
+        "systems/LifeReview.gd", "scenes/MainGame.gd", "scenes/StoryMode.gd",
+        "tools/AfterChoiceCheck.*"
+      ]
+    },
+    {
       "tool": "tools/LifeReviewCheck.tscn",
       "pre_autoload_qa": true,
       "godot": true,
