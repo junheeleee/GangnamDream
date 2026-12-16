@@ -820,7 +820,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo"],
-        "expected_event_count": 73, "expected_file_count": 41, "expected_ids_sha256": "31785c6ccfdff4a01d8ca4d8059b98d62f3395b82fed14273ce8adead63d0f98", "expected_content_sha256": "a3d74313c3fdeecb8c6ce3132f84a671991a7950078b720fe13c2970544cd85b"
+        "expected_event_count": 73, "expected_file_count": 41, "expected_ids_sha256": "31785c6ccfdff4a01d8ca4d8059b98d62f3395b82fed14273ce8adead63d0f98", "expected_content_sha256": "e0ac2a85b85ec7f5e9ba6b25d201e8a28f6ed263439853d6697cca218cf3d053"
       },
       "facts": [
         {

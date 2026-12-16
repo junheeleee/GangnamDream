@@ -856,7 +856,7 @@
       ]
     },
     "choices": [
-      {"text": "Move the original request and PDF into a separate folder and preserve their arrival time", "result_text": "{name} placed Jaehyuk's message and attachment in the same locked folder. He added only the received date and time to the filename, no verdict such as safe or fraud.\n\nInside the folder, the request sat above the empty signature line. No message bubble of his own appeared in the chat. When he closed the screen, the download bar vanished and one lock symbol remained beside the new PDF."}
+      {"text": "Move Jaehyuk's message and the PDF into a separate folder", "result_text": "{name} placed Jaehyuk's message and attachment in the same locked folder. He added only the received date and time to the filename, no verdict such as safe or fraud.\n\nInside the folder, the request sat above the empty signature line. No message bubble of his own appeared in the chat. When he closed the screen, the download bar vanished and one lock symbol remained beside the new PDF."}
     ]
   },
   {
@@ -890,7 +890,7 @@
       ]
     },
     "choices": [
-      {"text": "Align the name fields and liability clauses in a separate comparison copy", "result_text": "{name} set the guarantor field on Dad's document level with the empty signature line in Jaehyuk's PDF. On the next screen he marked only where each liability clause began and ended.\n\nHe added neither conclusion nor arrow. Dad's settled name remained on the left; his own empty field remained on the right. The cursor blinked once between them and stopped."}
+      {"text": "Lay the name fields and liability clauses of both papers side by side and copy them onto one sheet", "result_text": "{name} set the guarantor field on Dad's document level with the empty signature line in Jaehyuk's PDF. On the next screen he marked only where each liability clause began and ended.\n\nHe added neither conclusion nor arrow. Dad's settled name remained on the left; his own empty field remained on the right. The cursor blinked once between them and stopped."}
     ]
   },
   {

@@ -480,7 +480,7 @@
     "choices": [
       {"text": "Write only the verified difference between the two name fields", "result_text": "{name} took out a sheet of paper. He wrote “Guarantor” and copied his father’s name beside it. On the same line he copied the name field from the meeting papers exactly as it appeared.\n\nHe hadn’t added a mark to either document. He laid his sheet between them, leaving a finger’s width on each side so the pages didn’t overlap."},
       {"text": "Fold one unasked question beside the final-contact record", "result_text": "On a small sheet, {name} wrote, ‘What did you trust when you put down your name?’ Beneath it he added only the act he had chosen at the four-person meeting and its date. He folded the sheet behind the final-contact record, hiding the question while leaving the date in view."},
-      {"text": "Seal the medicine bag, contact record, and meeting copy in date order", "result_text": "{name} wrote down the capture times of the medicine-bag photo, final-contact record, and meeting copy. He placed a divider between each item and closed the clear file. Only the oldest date and today's date remained side by side on its cover."}
+      {"text": "Put the medicine bag, the contact record, and the meeting papers into one envelope in date order", "result_text": "{name} wrote down the capture times of the medicine-bag photo, final-contact record, and meeting copy. He placed a divider between each item and closed the clear file. Only the oldest date and today's date remained side by side on its cover."}
     ]
   },
   {
@@ -531,7 +531,7 @@
         "result_text": "On a small sheet, {name} wrote, ‘What did you trust when you put down your name?’ Beneath it he added only the act he had chosen at the four-person meeting and its date. He folded the sheet beneath the final-contact record. No new bubble appeared in the chat with Dad."
       },
       {
-        "text": "Seal the guarantee, final-contact record, and meeting copy in date order",
+        "text": "Put the guarantee papers, the last contact record, and the meeting papers into one envelope in date order",
         "result_text": "{name} wrote down the dates on the guarantee, final-contact record, and meeting copy. He placed a thin divider between the three pages and closed the clear file.\n\nDad's contact remained open on the screen, but {name} sent nothing tonight. Only the oldest date and today's date remained side by side on the cover."
       }
     ]
@@ -617,7 +617,7 @@
         "result_text": "Facing the chair, {name} read Dad's name in the guarantor field, the state left on today's paper, and the time he sent the notice to Sangchul.\n\n‘Father, this time I stopped here.’\n\nThe chair stayed empty through the refrigerator's next cycle. {name} said nothing more and closed the notebook."
       },
       {
-        "text": "Place the guarantee and non-transfer notice in the same record file without adding words",
+        "text": "Instead of words, put the guarantee papers and the 'no transfer made' notice in the same file",
         "result_text": "{name} placed the non-transfer notice behind Dad's guarantee and wrote today's date on the divider between them. He put the medicine bag first and closed the clear file. He left no sentence, but the order of the three objects had changed."
       }
     ]
