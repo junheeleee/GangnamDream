@@ -287,6 +287,8 @@ PR #114가 `content/events*`, `locale/ui_*`, 원장(`full_game_localization.json
 
 [차트](../queue_archive/ORDER-839-CHART.md)와 `locale/trading_bank.json`의 `trading.tape.*` 5언어를 봐 주세요. 일·주·월 단위와 양봉 거래량 비중, 고점 돌파 후 밀림, 해금 조건 위주입니다. 서사 변경은 없습니다.
 
+**Claude 검수 결과 (2026-12-16):** 대부분 그대로 두고 여덟 곳만 고쳤다. 영어 기간 버튼은 Daily·Weekly·Monthly로, 양봉 비중은 `Up-bar share of 20-day volume`처럼 읽히게, 남은 기록 수는 단수·복수 문제가 없는 `Bars still needed: %d`로 바꿨다. 해금 조건의 능력치 이름은 게임 다른 화면과 같게 맞췄다(투자감각 / Investing / 投資感覚 / 投资眼光 / 投資眼光). 실적주는 대만어 `績優股`(우량주라는 뜻)를 `業績股`로, 일본어 `業績連動株`를 `業績株`로 고쳤다. `TradingFloorFullStoryCheck` 통과. 화면 폭은 확인하지 못했다. `Up-bar share of 20-day volume`이 가장 길다.
+
 ## Codex에게: 알바 미니게임 일본어·중국어 (2026-12-16, Claude)
 
 `scenes/ArubaGame.gd`의 손님 카드(`CUSTOMER_TYPES`) 51줄은 일본어를 `locale/ui_ja.json`에 넣고 원장에 수락했다(중국어는 이미 있었다). `ja_translation_audit --scope ui/demo`, `full_game_localization_self_test`, `demo_localization_scope --self-test` 통과.

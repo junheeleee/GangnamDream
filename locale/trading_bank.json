@@ -442,21 +442,21 @@
   },
   "trading.tape.day": {
     "ko": "일봉",
-    "en": "Day",
+    "en": "Daily",
     "ja": "日足",
     "zh-CN": "日线",
     "zh-TW": "日線"
   },
   "trading.tape.week": {
     "ko": "주봉",
-    "en": "Week",
+    "en": "Weekly",
     "ja": "週足",
     "zh-CN": "周线",
     "zh-TW": "週線"
   },
   "trading.tape.month": {
     "ko": "월봉",
-    "en": "Month",
+    "en": "Monthly",
     "ja": "月足",
     "zh-CN": "月线",
     "zh-TW": "月線"
@@ -575,24 +575,24 @@
   },
   "trading.tape.share": {
     "ko": "최근 %s 양봉 거래량 비중",
-    "en": "%s share of volume on up bars",
+    "en": "Up-bar share of %s volume",
     "ja": "直近%sの陽線の出来高比率",
     "zh-CN": "近%s阳线成交量占比",
     "zh-TW": "近%s陽線成交量占比"
   },
   "trading.tape.study": {
-    "ko": "투자 수업 또는 투자 감각 25",
-    "en": "Investment lesson or investing skill 25",
-    "ja": "投資の授業か投資センス25",
-    "zh-CN": "投资课程或投资直觉25",
-    "zh-TW": "投資課程或投資直覺25"
+    "ko": "투자 수업 또는 투자감각 25",
+    "en": "Investment lesson or Investing 25",
+    "ja": "投資の授業か投資感覚25",
+    "zh-CN": "投资课程或投资眼光25",
+    "zh-TW": "投資課程或投資眼光25"
   },
   "trading.tape.work": {
-    "ko": "애널리스트 또는 투자 감각 40",
-    "en": "Analyst or investing skill 40",
-    "ja": "アナリストか投資センス40",
-    "zh-CN": "分析师或投资直觉40",
-    "zh-TW": "分析師或投資直覺40"
+    "ko": "애널리스트 또는 투자감각 40",
+    "en": "Analyst or Investing 40",
+    "ja": "アナリストか投資感覚40",
+    "zh-CN": "分析师或投资眼光40",
+    "zh-TW": "分析師或投資眼光40"
   },
   "trading.tape.network": {
     "ko": "PB 상담 또는 투자 정보 입수",
@@ -604,9 +604,9 @@
   "trading.tape.earnings": {
     "ko": "실적주",
     "en": "Earnings",
-    "ja": "業績連動株",
+    "ja": "業績株",
     "zh-CN": "业绩股",
-    "zh-TW": "績優股"
+    "zh-TW": "業績股"
   },
   "trading.tape.theme": {
     "ko": "테마주",
@@ -687,7 +687,7 @@
   },
   "trading.tape.warmup": {
     "ko": "기록 %d개 더 필요",
-    "en": "More bars needed · %d",
+    "en": "Bars still needed: %d",
     "ja": "あと%d本必要",
     "zh-CN": "还需%d根K线",
     "zh-TW": "還需%d根K線"
