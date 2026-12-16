@@ -75,7 +75,7 @@
 | 8 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 창업 77/1000 · 투자 상한·체험판 실플레이 |
 | 9 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | W240 직장 소진·은퇴 실런 · E1·감상 |
 | 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 18판 7결말 · D3 2회차 guardian |
-| 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 일·주·월봉 완료 · 판독 체감 |
+| 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | [~] 시세 복원 |
 | 12 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 16경로·저장 보호 완료 |
 | 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | 지연 말투 완료 / M5 사람 플레이 |
 | 14 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 맥 데모 12.01.2 · 감상은 843 |
