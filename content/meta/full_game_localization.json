@@ -243193,7 +243193,7 @@
       }
     }
   },
-  "accepted_sha256": "341e95027824de5b370d13f794787a235055aa26a46b7dd034e83079bd06cd25",
+  "accepted_sha256": "90b0cff2959454341c93ae19fbe7ae43982c4dda37640348420abe45c23d7b1b",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
@@ -243395,5 +243395,5 @@
       }
     }
   },
-  "retired_ui_receipts_sha256": "94f7d8656498df474ce227098ebb88fd0775b67e36f3a66e1772aa3504ebbcac"
+  "retired_ui_receipts_sha256": "1891c0feb3a27fa8380c5841965c90caae48ad4262ac40dd55f1cf4beeb187c6"
 }
