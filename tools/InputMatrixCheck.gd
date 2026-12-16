@@ -92,9 +92,10 @@ func _check_display_contract() -> void:
 
 func _check_controller_glyphs() -> void:
 	var cases: Array = [
+		[ControllerHints.Brand.GENERIC, ["South", "East", "West", "North", "RB", "Menu", "LB", "LT", "RT"]],
 		[ControllerHints.Brand.XBOX, ["A", "B", "X", "Y", "RB", "Menu", "LB", "LT", "RT"]],
-		[ControllerHints.Brand.PLAYSTATION, ["✕", "○", "□", "△", "R1", "Options", "L1", "L2", "R2"]],
-		[ControllerHints.Brand.NINTENDO, ["B", "A", "Y", "X", "R", "+", "L", "ZL", "ZR"]],
+		[ControllerHints.Brand.PLAYSTATION, ["Cross", "Circle", "Square", "Triangle", "R1", "Options", "L1", "L2", "R2"]],
+		[ControllerHints.Brand.NINTENDO, ["MonoB", "MonoA", "MonoY", "MonoX", "R", "+", "L", "ZL", "ZR"]],
 	]
 	for data in cases:
 		ControllerHints.force_brand_for_qa(data[0])
@@ -104,7 +105,36 @@ func _check_controller_glyphs() -> void:
 			ControllerHints.start_btn(), ControllerHints.shoulder_l(),
 			ControllerHints.trigger_l(), ControllerHints.trigger_r(),
 		]
-		_expect(actual == data[1], "%s glyph layout is %s" % [ControllerHints.brand_name(), actual])
+		var atlas := ControllerHints.PICTURES.sheet()
+		var image := atlas.get_texture_image(0, Vector2i(ControllerHints.PICTURES.EM, 0), 0)
+		_expect(image != null, "no artwork in input atlas")
+		actual.append(ControllerHints.r3())
+		var expected: Array = data[1].duplicate()
+		expected.append("R3" if data[0] == ControllerHints.Brand.PLAYSTATION else "RS")
+		for i in actual.size():
+			var id := actual[i].unicode_at(0)
+			_expect(actual[i] == ControllerHints.PICTURES.picture(expected[i]) and atlas.has_char(id),
+				"wrong or missing button picture %s" % expected[i])
+			if image != null:
+				var rect := atlas.get_glyph_uv_rect(0, Vector2i(ControllerHints.PICTURES.EM, 0), id)
+				_expect(image.get_region(Rect2i(rect)).get_used_rect().has_area(), "empty control artwork")
+		_expect(ControllerHints.legend("[b][%s][/b] [10]" % actual[0]) == "[b]%s[/b] [10]" % actual[0], "markup")
+		_expect(ControllerHints.directions("horizontal") != ControllerHints.directions("vertical"), "axis hints")
+	for model in ["Generic USB Gamepad", "8BitDo Pro Controller", "Wireless Controller", ""]:
+		_expect(ControllerHints.brand_from_device_name(model) == ControllerHints.Brand.GENERIC, "ambiguous name " + model)
+	_expect(ControllerHints.identify("Wireless Controller", {"vendor_id":"1356","product_id":"3302"}) == "DualSense",
+		"DualSense Bluetooth device id")
+	_expect(ControllerHints.identify("Xbox 360 Controller", {"raw_name":"Switch Pro Controller"}) == "Xbox 360 Controller",
+		"virtual pad must use exposed layout")
+	_expect(ControllerHints.brand_from_device_name("8BitDo Ultimate XInput") == ControllerHints.Brand.XBOX, "XInput mode")
+	_expect(ControllerHints.brand_from_device_name("8BitDo Switch Mode") == ControllerHints.Brand.NINTENDO, "Switch mode")
+	ControllerHints.force_brand_for_qa(ControllerHints.Brand.PLAYSTATION, "DualSense Wireless Controller")
+	_expect(ControllerHints.south() == ControllerHints.PICTURES.picture("SenseCross"), "PS5 white cap")
+	ControllerHints.force_brand_for_qa(ControllerHints.Brand.PLAYSTATION, "DualShock 4")
+	_expect(ControllerHints.south() == ControllerHints.PICTURES.picture("Cross"), "PS4 blue cross")
+	ControllerHints.force_brand_for_qa(ControllerHints.Brand.XBOX, "Steam Deck")
+	_expect(ControllerHints.south() == ControllerHints.PICTURES.picture("MonoA") and
+		ControllerHints.trigger_r() == ControllerHints.PICTURES.picture("R2"), "Steam Deck face and trigger")
 	_expect(ControllerHints.brand_from_device_name("DualSense Wireless Controller") \
 		== ControllerHints.Brand.PLAYSTATION, "DualSense detection failed")
 	_expect(ControllerHints.brand_from_device_name("Nintendo Switch Pro Controller") \
@@ -112,10 +142,34 @@ func _check_controller_glyphs() -> void:
 	_expect(ControllerHints.brand_from_device_name("Steam Deck") \
 		== ControllerHints.Brand.XBOX, "Steam Deck physical layout detection failed")
 	ControllerHints.clear_qa_override()
-	if Input.get_connected_joypads().is_empty():
-		_expect(ControllerHints.trigger_l() == "PageUp" \
-				and ControllerHints.trigger_r() == "PageDown",
-			"keyboard trigger hints do not match PageUp/PageDown")
+	for name in ["ROG Ally X","Legion Go Controller","MSI Claw A8"]:
+		_expect(ControllerHints.brand_from_device_name(name) == ControllerHints.Brand.XBOX, name)
+	_expect(ControllerHints.brand_from_device_name("Legion Go Left") == ControllerHints.Brand.GENERIC, "single controller")
+	var motion := InputEventMouseMotion.new()
+	motion.relative = Vector2(11,0)
+	ControllerHints.track_input_source(motion)
+	_expect(not ControllerHints.is_pad_active(), "desktop did not restore desktop glyphs")
+	var keyboard := [ControllerHints.south(), ControllerHints.east(), ControllerHints.west(), ControllerHints.north(),
+		ControllerHints.shoulder_r(), ControllerHints.start_btn(), ControllerHints.shoulder_l(),
+		ControllerHints.trigger_l(), ControllerHints.trigger_r(), ControllerHints.r3()]
+	var expected_keys := ["Enter","Esc","X","Y","E","F10","Q","PageUp","PageDown","N"]
+	for i in keyboard.size():
+		_expect(keyboard[i] == ControllerHints.keycap(expected_keys[i]), "wrong keyboard image " + expected_keys[i])
+	var prompt := ControllerHints.advance_inputs()
+	_expect(ControllerHints.click() in prompt and ControllerHints.keycap("Space") in prompt and ControllerHints.south() in prompt, "advance")
+	_expect(ControllerHints.legend("[b][%s][/b] [10]" % prompt) == "[b]%s[/b] [10]" % prompt, "keyboard markup")
+	_expect(ControllerHints.legend("← →") == ControllerHints.directions("horizontal"), "arrow keys")
+	for template in ["▼  Enter 또는 클릭","▼  Enter or click","▼  Enterまたはクリック","▼  Enter或点击","▼  Enter 或點擊"]:
+		var localized := ControllerHints.desktop_caption(template)
+		_expect(ControllerHints.click() in localized and ControllerHints.confirm_keys() in localized, "missing key or mouse")
+	_expect(ControllerHints.keycap("P") in ControllerHints.phone_caption("P / %s"), "phone key")
+	var sheet := ControllerHints.PICTURES.sheet()
+	var pixels := sheet.get_texture_image(0, Vector2i(ControllerHints.PICTURES.EM, 0), 0)
+	for name in ControllerHints.PICTURES._ordered():
+		var code := ControllerHints.PICTURES.picture(name).unicode_at(0)
+		var region := sheet.get_glyph_uv_rect(0, Vector2i(ControllerHints.PICTURES.EM, 0), code)
+		_expect(sheet.has_char(code) and pixels.get_region(Rect2i(region)).get_used_rect().has_area(), "empty " + name)
+	ControllerHints.clear_qa_override()
 
 func _check_input_actions() -> void:
 	for action in [

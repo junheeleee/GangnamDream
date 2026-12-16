@@ -4,6 +4,7 @@ extends RefCounted
 const LINES := preload("res://locale/after_choice.json")
 const FILM := preload("res://systems/YearOneFilm.gd")
 const BUDGET := preload("res://systems/LivingBudget.gd")
+const FOUR := preload("res://systems/FourthYear.gd")
 const BOOK := "after_choice_v1"
 const MORNING_EVENT := "story_four_year"
 const HOME := "current_housing"
@@ -70,6 +71,7 @@ static func _scene(key: String, keys: Array, bg := HOME, locations := {}) -> Dic
 
 static func result_place(day: Dictionary, option: int) -> String:
 	match day.id:
+		FOUR.PLAN, FOUR.ACT, FOUR.RETURN: return FOUR.place(day, option)
 		"meal": return "family_soup_restaurant_w167" if option == 0 else HOME
 		"lift": return "subway"
 		"stairs": return "subway_station_stairs"
@@ -186,6 +188,8 @@ static func _day(week: int) -> Dictionary:
 		159:
 			if answer("walk") >= 0:
 				return _scene("walkback", [_part("walk", "walkback_tail", "walkback_park"), "walkback_end"], "park_bench_day")
+		163, 176, 179, 215, 219:
+			return FOUR.scene(week, GameState.flags.get(BOOK, {}))
 		165:
 			for suffix in ["", "_hyunsu", "_jiyeon"]:
 				var visit := pick("arc_y4_body_witness" + suffix)
@@ -369,6 +373,8 @@ static func commit(week: int, key: String, option: int) -> String:
 		next = text("short_0") + "\n\n" + text("short_confirm") + "\n\n" + text("short_pay") + "   " \
 			+ BUDGET.won(preload("res://systems/CareerLife.gd").starting_salary(DataRegistry.get_job("job_01")))
 		record["pending"] = true
+	elif key in [FOUR.PLAN, FOUR.ACT, FOUR.RETURN]:
+		next = FOUR.result(day, option, record)
 	elif not silent:
 		var suffix := "r" if key in ["other", "meal", "keys", "outside", "fine", "signal", "walk"] else ""
 		next = text(key + "_" + str(option) + suffix)

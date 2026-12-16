@@ -1160,6 +1160,7 @@ func _build_ui() -> void:
 	_pad_hint_lbl.add_theme_font_size_override("normal_font_size", 16)
 	_pad_hint_lbl.add_theme_color_override("default_color", Color("#aeb6ca"))
 	_f(_pad_hint_lbl, true)
+	ControllerHints.table_strip(_pad_hint_lbl)
 	deck_inner.add_child(_pad_hint_lbl)
 
 	deck_inner.add_child(_sep())
@@ -1303,7 +1304,7 @@ func _refresh_pad_hint() -> void:
 	_pad_hint_lbl.visible = show_hint
 	if not show_hint:
 		return
-	_pad_hint_lbl.text = _tr(
+	_pad_hint_lbl.text = ControllerHints.legend(_tr(
 		"[b]SPIN[/b]  [%s] 돌리기  [%s/%s] 금액 −/+  [%s] 금액 +  [%s] 규칙  [%s] 나가기",
 		"[b]SPIN[/b]  [%s] Spin  [%s/%s] Stake −/+  [%s] Stake +  [%s] Rules  [%s] Exit"
 	) % [
@@ -1313,7 +1314,7 @@ func _refresh_pad_hint() -> void:
 		ControllerHints.west(),
 		ControllerHints.north(),
 		ControllerHints.east(),
-	]
+	])
 
 func _refresh_spin_button_surface() -> void:
 	if not is_instance_valid(_spin_btn):

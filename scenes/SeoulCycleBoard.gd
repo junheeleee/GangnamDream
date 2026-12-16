@@ -1038,7 +1038,7 @@ func _refresh_world_clock() -> void:
 
 
 func _refresh_hint() -> void:
-	_effort_hint_label.text = (
+	_effort_hint_label.text = ControllerHints.legend((
 		_tr(
 			"방향키/스틱 이동\n[%s] 선택·확정\n[%s] 닫기",
 			"D-PAD / STICK MOVE\n[%s] SELECT / COMMIT\n[%s] CLOSE")
@@ -1046,7 +1046,7 @@ func _refresh_hint() -> void:
 		_tr(
 			"방향키/스틱 이동\n[%s] 선택·확정\n[%s] 선택 해제",
 			"D-PAD / STICK MOVE\n[%s] SELECT / COMMIT\n[%s] UNDO SELECTION")
-	) % [ControllerHints.south(), ControllerHints.east()]
+	) % [ControllerHints.south(), ControllerHints.east()])
 
 
 func _on_die_pressed(die_id: String) -> void:

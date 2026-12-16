@@ -321,19 +321,27 @@ def check_ui_scope(actual: Any, errors: list[str]) -> int:
                         pair.source, CATEGORY)
             errors.extend(f"{pair.owner}: {error}"
                           for error in translation_errors(leaf, "ja", actual[key]))
-    # Consumed-finale cards are a separate full-game provider. Missing targets
+    # Ending and general shift cards have full-game providers. Missing targets
     # remain INCOMPLETE in that inventory; they do not change the retail static
     # denominator or weaken any of its existing mandatory groups.
-    from full_game_localization import ContractError, ending_coda_ui_leaves, translation_errors
+    from full_game_localization import (
+        ContractError, aruba_general_ui_leaves, ending_coda_ui_leaves, translation_errors,
+    )
+    owned = (static_keys | {entry.source for entry in rows} | dynamic_keys
+             | set(notice_entries) | set(tutorial_entries))
     coda_entries = {}
     try:
         coda_entries = {leaf.owner: leaf for leaf in ending_coda_ui_leaves(
-            static_keys | {entry.source for entry in rows} | dynamic_keys
-            | set(notice_entries) | set(tutorial_entries), story_demo_keys,
-            allow_partial_static=True)}
+            owned, story_demo_keys, allow_partial_static=True)}
     except ContractError as exc:
         errors.append(f"ui ending coda source: {exc}")
-    for key, leaf in coda_entries.items():
+    aruba_entries = {}
+    try:
+        aruba_entries = {leaf.owner: leaf for leaf in aruba_general_ui_leaves(
+            owned | set(coda_entries), story_demo_keys, allow_partial_static=True)}
+    except ContractError as exc:
+        errors.append(f"ui Aruba cards source: {exc}")
+    for key, leaf in (coda_entries | aruba_entries).items():
         if key in actual:
             check_text(Entry("ui::" + key, key, leaf.source_path), actual[key], errors)
             errors.extend(f"{leaf.id}: {error}"
@@ -344,7 +352,7 @@ def check_ui_scope(actual: Any, errors: list[str]) -> int:
     unknown_extra = (
         extra_keys - set(DIALOGUE_NAMEPLATES["ja"]) - dynamic_keys - story_demo_exclusive_keys
         - premature_context - set(retired_entries) - set(notice_entries)
-        - set(tutorial_entries) - set(coda_entries)
+        - set(tutorial_entries) - set(coda_entries) - set(aruba_entries)
     )
     if unknown_extra:
         errors.append(
@@ -387,6 +395,7 @@ def check_ui_scope(actual: Any, errors: list[str]) -> int:
         f"story_demo_extra={story_demo_exclusive_present}/"
         f"{len(story_demo_exclusive_keys)} "
         f"notice_chrome={len(set(notice_entries) & set(actual))}/{len(notice_entries)} "
+        f"aruba_general={len(set(aruba_entries) & set(actual))}/{len(aruba_entries)} "
         f"holdem_tutorial={len(set(tutorial_entries) & set(actual))}/{len(tutorial_entries)} "
         f"errors={len(errors)-before}"
     )

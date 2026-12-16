@@ -635,6 +635,7 @@ func _notification(what: int) -> void:
 
 func _text(value: String, x: float, y: float, width: float, px: int, tint: Color, align := HORIZONTAL_ALIGNMENT_CENTER, bold := false) -> void:
 	var font := FontKit.ui_semibold() if bold else FontKit.ui_regular()
+	value = ControllerHints.legend(value)
 	while px > 14 and font.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width:
 		px -= 1
 	draw_string(font, Vector2(x, y), value, align, width, px, tint)

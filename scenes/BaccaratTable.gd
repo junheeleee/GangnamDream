@@ -1071,18 +1071,18 @@ func _add_pad_hint(parent: VBoxContainer) -> void:
 
 func _chip_legend() -> String:
 	if _phase == Phase.RESULT:
-		return "[%s] %s      [%s] %s" % [ControllerHints.south(), (wallet.Sheet.line("invite") if wallet.stamped else _tr("다음 라운드", "Next Round")), ControllerHints.east(), _tr("나가기", "Exit")]
+		return "%s %s      %s %s" % [ControllerHints.south(), (wallet.Sheet.line("invite") if wallet.stamped else _tr("다음 라운드", "Next Round")), ControllerHints.east(), _tr("나가기", "Exit")]
 	if _choosing_chip:
-		return _tr("칩 %s · ← → 금액 · [%s] 완료", "Chip %s · ← → amount · [%s] Done") % [wallet.label(_active_stake), ControllerHints.south()]
+		return ControllerHints.legend(_tr("칩 %s · ← → 금액 · [%s] 완료", "Chip %s · ← → amount · [%s] Done") % [wallet.label(_active_stake), ControllerHints.south()])
 	else:
 		var chip_amount: String = wallet.label(_active_stake)
 		if ControllerHints.is_pad_active():
 			chip_amount += " [%s −]" % ControllerHints.trigger_l()
-		return _tr("%s · [%s] 칩 놓기/딜 · [%s] 칩 %s · %s딜 %s · [%s] 규칙 · [%s] 취소",
+		return ControllerHints.legend(_tr("%s · [%s] 칩 놓기/딜 · [%s] 칩 %s · %s딜 %s · [%s] 규칙 · [%s] 취소",
 			"%s · [%s] Bet/Deal · [%s] Chip %s · %sDeal %s · [%s] Rules · [%s] Undo") % [
 			_pad_target_label(), ControllerHints.south(), ControllerHints.west(), chip_amount,
 			("[%s] " % ControllerHints.trigger_r()) if ControllerHints.is_pad_active() else "",
-			wallet.amount(_total_bet()), ControllerHints.north(), ControllerHints.east()]
+			wallet.amount(_total_bet()), ControllerHints.north(), ControllerHints.east()])
 
 func _get_bet_for_type(type: String) -> int:
 	match type:

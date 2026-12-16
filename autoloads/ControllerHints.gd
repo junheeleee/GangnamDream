@@ -1,6 +1,6 @@
 extends Node
 ## ControllerHints — 연결된 패드 브랜드를 감지해 올바른 버튼 레이블을 반환한다.
-## Xbox A/B/X/Y · PS ✕/○/□/△ · Nintendo B/A/Y/X · Steam Deck(= Xbox 레이블)
+## Face buttons follow south/east/west/north. An unknown layout shows physical positions.
 
 enum Brand { GENERIC, XBOX, PLAYSTATION, NINTENDO }
 enum InputMode { KEYBOARD_MOUSE, GAMEPAD }
@@ -9,6 +9,9 @@ signal input_mode_changed(mode: InputMode, brand: Brand)
 
 var _brand: Brand = Brand.GENERIC
 var _last_pad_device := -1
+var _art_row := PICTURES.NEUTRAL
+var _qa_art_row := -1
+var _published_row := -1
 var _published_brand: Brand = Brand.GENERIC
 var _input_mode: InputMode = InputMode.KEYBOARD_MOUSE
 var _qa_brand_override: int = -1
@@ -18,15 +21,7 @@ var _major_last_direction: int = 0
 var _major_last_consumed: bool = true
 
 # [south, east, west, north, r_shoulder, start, l_shoulder, l_trigger, r_trigger]
-const _LABELS: Dictionary = {
-	Brand.XBOX:        ["A",  "B",  "X",  "Y",  "RB", "Menu",    "LB", "LT", "RT"],
-	Brand.PLAYSTATION: ["✕",  "○",  "□",  "△",  "R1", "Options", "L1", "L2", "R2"],
-	Brand.NINTENDO:    ["B",  "A",  "Y",  "X",  "R",  "+",       "L",  "ZL", "ZR"],
-	Brand.GENERIC:     ["A",  "B",  "X",  "Y",  "RB", "Menu",    "LB", "LT", "RT"],
-}
-const _KEYBOARD_LABELS := [
-	"Enter", "Esc", "X", "Y", "E", "F10", "Q", "PageUp", "PageDown",
-]
+const PICTURES := preload("res://autoloads/PadPictures.gd")
 const _KEYBOARD_ACTIONS: Dictionary = {
 	"gd_tab_prev": KEY_Q,
 	"gd_tab_next": KEY_E,
@@ -175,20 +170,61 @@ func _detect() -> void:
 	if connected.is_empty():
 		_last_pad_device = -1
 		_brand = Brand.GENERIC
+		_art_row = PICTURES.NEUTRAL
 		return
 	if not connected.has(_last_pad_device):
 		_last_pad_device = connected[0]
-	_brand = brand_from_device_name(Input.get_joy_name(_last_pad_device))
+	_read_device(_last_pad_device)
+
+
+func _read_device(device: int) -> void:
+	var model := identify(Input.get_joy_name(device), Input.get_joy_info(device))
+	_brand = brand_from_device_name(model)
+	_art_row = artwork_for(model, _brand)
+
+
+# Steam Input and dongles can expose a different, virtual layout. Prefer the
+# mapped device in that case. Use raw identity to refine an ambiguous name.
+static func identify(mapped: String, info: Dictionary) -> String:
+	var raw: String = str(info.get("raw_name",""))
+	var brand := brand_from_device_name(mapped)
+	if brand == Brand.XBOX and artwork_for(raw, Brand.XBOX) == PICTURES.DECK:
+		return raw
+	if brand == Brand.GENERIC and brand_from_device_name(raw) != Brand.GENERIC:
+		return raw
+	if brand in [Brand.GENERIC, Brand.PLAYSTATION] and int(info.get("vendor_id",0)) == 0x054c:
+		if int(info.get("product_id",0)) in [0x0ce6,0x0df2]: return "DualSense"
+		return mapped + " Sony " + raw
+	if brand == Brand.GENERIC and int(info.get("vendor_id",0)) == 0x057e: return "Nintendo"
+	if brand == Brand.PLAYSTATION: return mapped + " " + raw
+	return mapped
+
+
+static func artwork_for(model: String, brand: Brand) -> int:
+	if brand == Brand.GENERIC: return PICTURES.NEUTRAL
+	var n := model.to_lower()
+	if brand == Brand.PLAYSTATION and ("dualsense" in n or "ps5" in n or "playstation 5" in n):
+		return PICTURES.DUALSENSE
+	if brand == Brand.XBOX and ("steam deck" in n or "steamdeck" in n):
+		return PICTURES.DECK
+	return maxi(0, int(brand) - 1)
+
 
 static func brand_from_device_name(device_name: String) -> Brand:
-	var name := device_name.to_lower()
+	var name := device_name.to_lower().strip_edges()
 	if "playstation" in name or "dualshock" in name or "dualsense" in name or "sony" in name \
 			or "ps3" in name or "ps4" in name or "ps5" in name:
 		return Brand.PLAYSTATION
-	if "nintendo" in name or "switch" in name or "pro controller" in name or "joycon" in name:
+	# Match controller names, never the host PC. External controllers on a
+	# handheld keep their own layout. Detached single halves are ambiguous.
+	if "legion go" in name and ("left" in name or "right" in name): return Brand.GENERIC
+	if "rog ally" in name or "legion go" in name or "msi claw" in name: return Brand.XBOX
+	if "xbox" in name or "x-box" in name or "xinput" in name or "x-input" in name \
+			or "steam deck" in name or "steamdeck" in name:
+		return Brand.XBOX
+	if "nintendo" in name or "switch" in name or name == "pro controller" or "joycon" in name or "joy-con" in name:
 		return Brand.NINTENDO
-	# Xbox, Steam Deck, XInput, and unknown standard pads use the physical Xbox layout.
-	return Brand.XBOX
+	return Brand.GENERIC
 
 func is_pad_active() -> bool:
 	if _qa_brand_override >= 0:
@@ -198,12 +234,14 @@ func is_pad_active() -> bool:
 func input_mode_name() -> String:
 	return "gamepad" if is_pad_active() else "keyboard_mouse"
 
-func force_brand_for_qa(brand: Brand) -> void:
+func force_brand_for_qa(brand: Brand, model := "") -> void:
+	_qa_art_row = artwork_for(model, brand)
 	_qa_brand_override = int(brand)
 	_set_input_mode(InputMode.GAMEPAD)
 
 func clear_qa_override() -> void:
 	_qa_brand_override = -1
+	_qa_art_row = -1
 	_detect()
 	_set_input_mode(
 		InputMode.GAMEPAD if not Input.get_connected_joypads().is_empty() else InputMode.KEYBOARD_MOUSE)
@@ -357,38 +395,76 @@ func reset_major_input_state() -> void:
 	_major_last_consumed = true
 
 func _active_labels() -> Array:
-	return _LABELS[_active_brand()] if is_pad_active() else _KEYBOARD_LABELS
+	return PICTURES.LABELS[_qa_art_row if _qa_art_row >= 0 else _art_row]
+
+func keycap(key: String) -> String:
+	return PICTURES.picture("Key" + key)
+
+
+func click() -> String:
+	return PICTURES.picture("MouseLeft")
+
+
+func wheel() -> String:
+	return PICTURES.picture("MouseWheel")
+
+
+func _button(index: int) -> String:
+	if not is_pad_active(): return keycap(PICTURES.DESKTOP[index])
+	return PICTURES.picture(_active_labels()[index])
+
+func directions(axis := "D-pad") -> String:
+	return PICTURES.picture(axis) if is_pad_active() else keycap(axis)
+
 
 ## 확인 버튼 (South): A / ✕ / B
 # Both keys are bound to ui_accept. Keep the shorter glyph on narrow
 # controls and advertise the alternative on onboarding and dialogue.
 func confirm_keys() -> String:
-	return south() if is_pad_active() else "Enter/Space"
+	return south() if is_pad_active() else south() + " " + keycap("Space")
 
-func south()     -> String: return _active_labels()[0]
+func south()     -> String: return _button(0)
 ## 취소 버튼 (East): B / ○ / A
-func east()      -> String: return _active_labels()[1]
+func east()      -> String: return _button(1)
 ## 보조 버튼 (West): X / □ / Y
-func west()      -> String: return _active_labels()[2]
+func west()      -> String: return _button(2)
 ## 상세/규칙 버튼 (North): Y / △ / X
-func north()     -> String: return _active_labels()[3]
+func north()     -> String: return _button(3)
 ## 오른쪽 어깨 (RB/R1/R)
-func shoulder_r()-> String: return _active_labels()[4]
+func shoulder_r()-> String: return _button(4)
 ## 스타트/옵션/+ 버튼
-func start_btn() -> String: return _active_labels()[5]
+func start_btn() -> String: return _button(5)
 ## 왼쪽 어깨 (LB/L1/L)
-func shoulder_l()-> String: return _active_labels()[6]
+func shoulder_l()-> String: return _button(6)
 ## 왼쪽 트리거 (LT/L2/ZL)
-func trigger_l() -> String: return _active_labels()[7]
+func trigger_l() -> String: return _button(7)
 ## 오른쪽 트리거 (RT/R2/ZR)
-func trigger_r() -> String: return _active_labels()[8]
+func trigger_r() -> String: return _button(8)
 ## 오른쪽 스틱 클릭 (R3 — 모든 패드 동일)
-func r3()        -> String: return "R3" if is_pad_active() else "N"
+func r3()        -> String: return _button(9)
+
+func advance_inputs() -> String:
+	return south() if is_pad_active() else confirm_keys() + " " + click()
+
+
+# The public demo owns these translations. Resolve the control names in its
+# short template before the caller inserts any story or action text.
+func desktop_caption(template: String) -> String:
+	var out := template.trim_prefix("▼").strip_edges().replace("Enter", confirm_keys())
+	for word in ["클릭", "click", "クリック", "点击", "點擊"]:
+		if word in out: return out.replace(word, click())
+	return out
+
+
+func phone_caption(template: String) -> String:
+	var keys := "" if is_pad_active() else keycap("P") + "/"
+	return template.replace("P / ",keys).replace("P/",keys)
+
 
 func navigation_hint(include_back: bool = false) -> String:
-	var hint := "↔ ↕    [%s] %s" % [south(), LocaleManager.ui("선택", "Select")]
+	var hint := directions() + "    %s %s" % [advance_inputs(), LocaleManager.ui("선택", "Select")]
 	if include_back:
-		hint += "    [%s] %s" % [east(), LocaleManager.ui("뒤로", "Back")]
+		hint += "    %s %s" % [east(), LocaleManager.ui("뒤로", "Back")]
 	return hint
 
 ## 현재 브랜드 이름 (UI 디버그용)
@@ -412,7 +488,7 @@ func track_input_source(event: InputEvent) -> void:
 			(event is InputEventJoypadMotion and absf(event.axis_value) >= 0.5):
 		if event.device != _last_pad_device and Input.get_connected_joypads().has(event.device):
 			_last_pad_device = event.device
-			_brand = brand_from_device_name(Input.get_joy_name(event.device))
+			_read_device(event.device)
 		_set_input_mode(InputMode.GAMEPAD)
 		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	elif (event is InputEventMouseButton and event.pressed) or \
@@ -425,15 +501,18 @@ func track_input_source(event: InputEvent) -> void:
 
 func _set_input_mode(mode: InputMode) -> void:
 	var brand := _active_brand()
-	if _input_mode == mode and _published_brand == brand:
+	var art := _qa_art_row if _qa_art_row >= 0 else _art_row
+	if _input_mode == mode and _published_brand == brand and _published_row == art:
 		return
 	_input_mode = mode
 	_published_brand = brand
+	_published_row = art
 	input_mode_changed.emit(mode, brand)
 
 # Betting panels are frequently replaced. Reformat just the live label on a
 # hot swap and drop its subscription as soon as the panel leaves the tree.
 func bind_table_hint(label: RichTextLabel, caption: Callable, visible_now: Callable) -> void:
+	table_strip(label)
 	var refresh := func(_mode, _brand):
 		if not is_instance_valid(label) or not caption.is_valid() or not visible_now.is_valid():
 			return
@@ -443,3 +522,32 @@ func bind_table_hint(label: RichTextLabel, caption: Callable, visible_now: Calla
 	input_mode_changed.connect(refresh)
 	label.tree_exiting.connect(input_mode_changed.disconnect.bind(refresh), CONNECT_ONE_SHOT)
 	refresh.call(_input_mode, _active_brand())
+
+
+# Only format control captions after localization. Keep
+# amount brackets, inline RichText tags and ordinary story text intact.
+var _caps := RegEx.create_from_string("\\[([\uE900-\uE97F](?:[/ ][\uE900-\uE97F−])*)\\]")
+
+func legend(caption: String) -> String:
+	var output := caption
+	if not ("[" in output or "←" in output or "↑" in output or "↔" in output or "↕" in output or "D-" in output or "LB/RB" in output):
+		return caption
+	if "LB/RB" in output:
+		output = output.replace("LB/RB", shoulder_l() + "/" + shoulder_r())
+	for prompt in ["D-pad", "D-PAD", "←   ↑   ↓   →", "← ↑ ↓ →", "↔ ↕"]:
+		output = output.replace(prompt, directions())
+	for prompt in ["←→","← →","←  →","←   →","↔"]:
+		output = output.replace(prompt, directions("horizontal"))
+	for prompt in ["↑↓","↑ ↓","↕"]:
+		output = output.replace(prompt, directions("vertical"))
+	return _caps.sub(output, "$1", true) if "[" in output else output
+
+
+# Consistent contrast over felt, timber, slot lights and race footage.
+func table_strip(label: RichTextLabel) -> void:
+	const Palette := preload("res://assets/branding/GangnamPalette.gd")
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.focus_mode = Control.FOCUS_NONE
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UIStyle.override_color(label, "default_color", Palette.PAPER.lightened(0.7))
+	UIStyle.override_stylebox(label, "normal", UIStyle.beat_surface(Color(Palette.INK,0.9), Vector4(5,2,5,2)))

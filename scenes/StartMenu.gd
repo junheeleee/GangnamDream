@@ -741,29 +741,36 @@ func _notice_legend() -> String:
 	return _tr("방향키로 이동·스크롤  ·  Esc 닫기", "Move and scroll with arrow keys  ·  Esc closes")
 
 
+func _notice_controls(caption: String) -> String:
+	if ControllerHints.is_pad_active(): return ControllerHints.legend(caption)
+	return ControllerHints.directions() + "  " + caption.replace("Esc", ControllerHints.east())
+
+
 func _refresh_input_hints() -> void:
 	if is_instance_valid(_notices_overlay):
 		var notice := _notices_overlay.find_child("NoticeHint", true, false) as Label
 		if is_instance_valid(notice):
-			notice.text = _notice_legend()
+			notice.text = _notice_controls(_notice_legend())
 	if is_instance_valid(_splash_prompt):
-		_splash_prompt.text = ("[%s]  " % ControllerHints.south() + _tr("시작", "START")) \
-			if ControllerHints.is_pad_active() else _tr("아무 키나 누르세요", "PRESS ANY KEY")
+		_splash_prompt.text = ControllerHints.legend(("[%s]  " % ControllerHints.south() + _tr("시작", "START")) \
+			if ControllerHints.is_pad_active() else ControllerHints.click() + "  " + _tr("아무 키나 누르세요", "PRESS ANY KEY"))
 	if is_instance_valid(_title_hint):
-		_title_hint.text = ControllerHints.navigation_hint() \
-			if ControllerHints.is_pad_active() else _tr(
-				"방향키 이동  ·  Enter 선택  ·  Esc 뒤로",
-				"Arrows move  ·  Enter selects  ·  Esc back").replace("Enter", ControllerHints.confirm_keys())
+		var keyboard := not ControllerHints.is_pad_active()
+		_title_hint.text = ControllerHints.navigation_hint(keyboard)
+		# Screen readers cannot pronounce the private glyphs in the keycap font.
+		_title_hint.accessibility_name = _tr(
+			"방향키 이동  ·  Enter 선택  ·  Esc 뒤로",
+			"Arrows move  ·  Enter selects  ·  Esc back").replace("Enter", "Enter / Space") if keyboard else ""
 	if is_instance_valid(_load_prev_button) and is_instance_valid(_load_next_button):
-		_load_prev_button.text = "[%s]  %s" % [ControllerHints.trigger_l(), _tr("‹  슬롯 1–5", "‹  Slots 1–5")]
-		_load_next_button.text = "%s  [%s]" % [_tr("슬롯 6–10  ›", "Slots 6–10  ›"), ControllerHints.trigger_r()]
+		_load_prev_button.text = ControllerHints.legend("[%s]  %s" % [ControllerHints.trigger_l(), _tr("‹  슬롯 1–5", "‹  Slots 1–5")])
+		_load_next_button.text = ControllerHints.legend("%s  [%s]" % [_tr("슬롯 6–10  ›", "Slots 6–10  ›"), ControllerHints.trigger_r()])
 	if is_instance_valid(_archive_hint) and is_instance_valid(_archive_next_button):
-		_archive_hint.text = "[%s/%s] %s  ·  [%s/%s] %s" % [
+		_archive_hint.text = ControllerHints.legend("[%s/%s] %s  ·  [%s/%s] %s" % [
 			ControllerHints.shoulder_l(), ControllerHints.shoulder_r(), _tr("탭 이동", "Change tab"),
-			ControllerHints.trigger_l(), ControllerHints.trigger_r(), _tr("페이지", "Page")]
-		_archive_prev_button.text = "[%s] %s" % [ControllerHints.trigger_l(),
-			LocaleManager.ui_context("ui.archive.previous_page", "이전", "Previous")]
-		_archive_next_button.text = "%s [%s]" % [_tr("다음", "Next"), ControllerHints.trigger_r()]
+			ControllerHints.trigger_l(), ControllerHints.trigger_r(), _tr("페이지", "Page")])
+		_archive_prev_button.text = ControllerHints.legend("[%s] %s" % [ControllerHints.trigger_l(),
+			LocaleManager.ui_context("ui.archive.previous_page", "이전", "Previous")])
+		_archive_next_button.text = ControllerHints.legend("%s [%s]" % [_tr("다음", "Next"), ControllerHints.trigger_r()])
 
 func _wire_title_command_focus() -> void:
 	# Dynamic title buttons do not always receive a stable geometric neighbour
@@ -2798,6 +2805,7 @@ func _set_third_party_notice_scroll_focus_visual(focused: bool) -> void:
 		UIStyle.apply_notice_scroll_frame(_notices_scroll_frame, focused)
 
 func _wire_third_party_notice_focus(close_button: Button) -> void:
+	_refresh_input_hints()
 	if not is_instance_valid(_notices_scroll) or _notices_tabs.is_empty():
 		return
 	var controls: Array[Control] = [close_button]

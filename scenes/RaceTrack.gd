@@ -164,8 +164,8 @@ func _toggle_speed() -> void:
 
 
 func _speed_caption() -> void:
-	var key := ControllerHints.shoulder_r() if ControllerHints.is_pad_active() else "F"
-	_speed_button.text = "[%s]   %s  ×%s" % [key, day_text("pace"), str(_speed).trim_suffix(".0")]
+	var key := ControllerHints.shoulder_r() if ControllerHints.is_pad_active() else ControllerHints.keycap("F")
+	_speed_button.text = ControllerHints.legend("[%s]   %s  ×%s" % [key, day_text("pace"), str(_speed).trim_suffix(".0")])
 
 
 func _silk(index: int) -> Color:
@@ -177,7 +177,7 @@ func _silk(index: int) -> Color:
 
 
 func _review_caption() -> void:
-	_review_button.text = "[%s]  %s" % [ControllerHints.west(), day_text("return" if _replaying else "replay")]
+	_review_button.text = ControllerHints.legend("[%s]  %s" % [ControllerHints.west(), day_text("return" if _replaying else "replay")])
 
 
 func _review() -> void:
@@ -428,7 +428,7 @@ func _stand_report(parent: Container, horses: Array) -> void:
 
 func _study_caption() -> void:
 	if is_instance_valid(_study_button):
-		_study_button.text = "[%s]  %s" % [ControllerHints.r3(), Sheet.line("study_title")]
+		_study_button.text = ControllerHints.legend("[%s]  %s" % [ControllerHints.r3(), Sheet.line("study_title")])
 
 
 func _study_pair() -> Array:
@@ -736,7 +736,7 @@ func _refresh_top() -> void:
 		_speed_caption()
 	_seat_button.visible = _seats.size() > 1 and _phase == Phase.BETTING
 	if _seat_button.visible:
-		_seat_button.text = "[%s]  %s  ▾" % [ControllerHints.west(), Sheet.line(_seat)]
+		_seat_button.text = ControllerHints.legend("[%s]  %s  ▾" % [ControllerHints.west(), Sheet.line(_seat)])
 		_style(_seat_button, "#162032" if _seat != "private" else "#41232b", _seat_color().to_html(false))
 		if _race_tools == 2:
 			_mark_pad_button(_seat_button)
@@ -1467,7 +1467,7 @@ func _draw_live_board(order: Array, f: Font, sz: Vector2, left: float) -> void:
 	_track.draw_rect(Rect2(left, board.position.y, width, 3), _seat_color())
 	_track.draw_string(f, Vector2(left + 16, 49), _board_caption,
 		HORIZONTAL_ALIGNMENT_LEFT, width - 32, 19, Readout.Brand.GOLD)
-	_track.draw_string(f, Vector2(board.end.x - 158, 48), "↑↓  " + day_text("switch"),
+	_track.draw_string(f, Vector2(board.end.x - 158, 48), ControllerHints.legend("↑↓  " + day_text("switch")),
 		HORIZONTAL_ALIGNMENT_RIGHT, 142, 16, Readout.Brand.PAPER)
 	_watch_rows.resize(order.size())
 	for rank in order.size():
@@ -2088,18 +2088,18 @@ func _race_legend() -> String:
 		"↑↓ 말 · ←→/%s/%s 종류 · %s/%s 금액 −/+ · %s 제보/패스 · %s 선택/베팅 · %s 취소 · %s 규칙",
 		"↑↓ Horse · ←→/%s/%s Type · %s/%s Stake −/+ · %s Tip/Skip · %s Pick/Bet · %s Undo · %s Rules"
 	)
-	return base % [
+	return ControllerHints.legend(base % [
 		ControllerHints.shoulder_l(), ControllerHints.shoulder_r(),
 		ControllerHints.trigger_l(), ControllerHints.trigger_r(),
 		ControllerHints.west(), "[%s]" % ControllerHints.south(),
 		ControllerHints.east(), ControllerHints.north(),
-	]
+	])
 
 func _result_legend() -> String:
-	return _tr(
+	return ControllerHints.legend(_tr(
 		"←→ 이동 · %s 선택 · %s 나가기 · %s 규칙",
 		"←→ Move · %s Confirm · %s Leave · %s Rules"
-	) % ["[%s]" % ControllerHints.south(), ControllerHints.east(), ControllerHints.north()]
+	) % ["[%s]" % ControllerHints.south(), ControllerHints.east(), ControllerHints.north()])
 
 func _add_pad_hint(parent: Container, caption: Callable) -> void:
 	var hint := RichTextLabel.new()

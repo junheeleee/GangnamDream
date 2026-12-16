@@ -6308,7 +6308,7 @@ func _shot_third_party_notices(lang: String) -> void:
 		_check_third_party_notice_chrome(overlay, viewport, index)
 	if ControllerHints.is_pad_active():
 		var pad_text := _collect_control_text(overlay)
-		if "[%s]" % ControllerHints.east() not in pad_text or "East closes" in pad_text:
+		if ControllerHints.east() not in pad_text or "East closes" in pad_text:
 			_fail("Third-party notice hint did not use the active controller East glyph.")
 	var focus_frame := _find_meta_control(
 		overlay, "third_party_notice_focus_frame") as Panel
@@ -9338,7 +9338,7 @@ func _shot_controller_brand_titles(lang: String, prefix: String) -> void:
 		if menu.has_method("_dismiss_splash"):
 			menu.call("_dismiss_splash")
 		await _settle(0.45)
-		var expected_hint := "[%s]" % ControllerHints.south()
+		var expected_hint := ControllerHints.south()
 		if not _collect_control_text(menu).contains(expected_hint):
 			_fail("%s title surface is missing its South-button glyph." % ControllerHints.brand_name())
 			return
@@ -15061,6 +15061,7 @@ func _assert_core_loop_v2_completion_autosave_state(
 		if expected_ok else
 		_tr("[%s] 자동 저장 다시 시도", "[%s] Retry Autosave")
 	) % ControllerHints.south()
+	required_cta = ControllerHints.legend(required_cta)
 	var boundary_candidates: Array[String] = []
 	if expected_ok:
 		boundary_candidates = [

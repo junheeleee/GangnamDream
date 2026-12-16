@@ -659,6 +659,7 @@ func _build_ui() -> void:
 	_pad_hint_lbl.add_theme_font_size_override("normal_font_size", 16)
 	_pad_hint_lbl.add_theme_color_override("default_color", Color("#aeb6ca"))
 	_f(_pad_hint_lbl, true)
+	ControllerHints.table_strip(_pad_hint_lbl)
 	table.add_child(_pad_hint_lbl)
 
 	_history_box = HBoxContainer.new()
@@ -973,9 +974,9 @@ func _refresh_pad_hint() -> void:
 	if not show_hint:
 		return
 	if _phase != Phase.IDLE:
-		_pad_hint_lbl.text = ("[%s] " % ControllerHints.south() + _tr("다음 라운드", "Next Round")) if _phase == Phase.RESULT else _tr("주사위가 굴러갑니다...", "Dice rolling...")
+		_pad_hint_lbl.text = ControllerHints.legend(("[%s] " % ControllerHints.south() + _tr("다음 라운드", "Next Round")) if _phase == Phase.RESULT else _tr("주사위가 굴러갑니다...", "Dice rolling..."))
 		return
-	_pad_hint_lbl.text = _tr(
+	_pad_hint_lbl.text = ControllerHints.legend(_tr(
 		"[b]%s[/b] · %s  [%s/%s] 모드  [%s] 선택/굴림  [%s/%s] 칩 −/+  [%s] 칩 +  [%s] 규칙  [%s] 뒤로",
 		"[b]%s[/b] · %s  [%s/%s] Mode  [%s] Select/Roll  [%s/%s] Stake −/+  [%s] Stake +  [%s] Rules  [%s] Back"
 	) % [
@@ -989,12 +990,12 @@ func _refresh_pad_hint() -> void:
 		ControllerHints.west(),
 		ControllerHints.north(),
 		ControllerHints.east(),
-	]
+	])
 	if _phase == Phase.IDLE:
 		var bet := _pad_current_bet()
 		if _bet_type == int(bet.type) and _selected == int(bet.selected):
-			_pad_hint_lbl.text = _tr("[%s] %s 걸고 굴림", "[%s] Wager %s and roll") % [
-				ControllerHints.south(), wallet.amount(_stake)] + "  ·  " + _pad_hint_lbl.text
+			_pad_hint_lbl.text = ControllerHints.legend(_tr("[%s] %s 걸고 굴림", "[%s] Wager %s and roll") % [
+				ControllerHints.south(), wallet.amount(_stake)] + "  ·  " + _pad_hint_lbl.text)
 
 
 func _refresh_history() -> void:

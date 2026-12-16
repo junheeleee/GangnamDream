@@ -14,93 +14,6 @@ const BASE_PAY := 90_000
 const BASE_SHIFT_HEALTH_DELTA := -3
 
 # ── 상황 카드 데이터 ──────────────────────────────────────────────
-const SCENARIOS_CONVENIENCE = [
-	{
-		"scene": "밤 11시. 술 취한 손님이 계산대에 기대며 시비를 건다.",
-		"scene_en": "11 PM. A drunk customer leans on the counter and starts picking a fight.",
-		"choices": [
-			{"text": "조용히 계산만 빠르게 끝낸다", "text_en": "Stay quiet and finish the checkout quickly.", "money": 0, "stress": 3, "health": 0, "tip": "별 탈 없이 넘어갔다.", "tip_en": "You got through it without trouble."},
-			{"text": "\"금방 계산해드릴게요\" 차분하게 대응한다", "text_en": "\"I'll ring that up right away.\" Respond calmly.", "money": 3000, "stress": 0, "health": 0, "tip": "손님이 고맙다며 팁을 남겼다.", "tip_en": "The customer thanked you and left a tip."},
-			{"text": "점장에게 메시지를 보낸다", "text_en": "Text the store manager.", "money": 0, "stress": -2, "health": 0, "tip": "점장이 나와줬다. 짧게 훈수만 들었다.", "tip_en": "The manager came out and gave you a short lecture."},
-		]
-	},
-	{
-		"scene": "새벽 2시. 재고 정리 도중 냉동고 문이 고장났다. 혼자다.",
-		"scene_en": "2 AM. While organizing stock, the freezer door breaks. You are alone.",
-		"choices": [
-			{"text": "응급처치 테이프로 임시 고정한다", "text_en": "Patch it temporarily with emergency tape.", "money": 0, "stress": 2, "health": -1, "tip": "아침에 점장이 솜씨를 칭찬했다.", "tip_en": "In the morning, the manager praised your handiwork."},
-			{"text": "점장에게 즉시 전화한다", "text_en": "Call the manager immediately.", "money": 0, "stress": 5, "health": 0, "tip": "심야에 불러냈다. 눈치가 보인다.", "tip_en": "You dragged them out at night. It feels awkward."},
-			{"text": "보고서를 꼼꼼하게 남겨두고 계속 일한다", "text_en": "Leave a detailed report and keep working.", "money": 5000, "stress": -1, "health": 0, "tip": "다음날 점장이 보너스를 줬다.", "tip_en": "The manager gave you a bonus the next day."},
-		]
-	},
-	{
-		"scene": "손님이 유통기한 지난 샌드위치를 들고 왔다.",
-		"scene_en": "A customer brings back an expired sandwich.",
-		"choices": [
-			{"text": "죄송하다며 즉시 교환해준다", "text_en": "Apologize and exchange it immediately.", "money": 0, "stress": 2, "health": 0, "tip": "손님은 만족했다.", "tip_en": "The customer was satisfied."},
-			{"text": "점장 오기 전에 조용히 처리한다", "text_en": "Handle it quietly before the manager arrives.", "money": 0, "stress": -2, "health": 0, "tip": "아무도 모르게 넘어갔다.", "tip_en": "No one ever found out."},
-			{"text": "솔직하게 내 실수였다고 인정한다", "text_en": "Admit honestly that it was your mistake.", "money": -5000, "stress": 4, "health": 0, "tip": "점장은 정직함을 높이 샀다.", "tip_en": "The manager valued your honesty."},
-		]
-	},
-	{
-		"scene": "단골 할머니가 계산이 틀렸다며 화를 낸다. 실제로 계산은 맞다.",
-		"scene_en": "A regular elderly customer says the checkout was wrong. The total is actually correct.",
-		"choices": [
-			{"text": "영수증을 보여드리며 차분히 설명한다", "text_en": "Show the receipt and explain calmly.", "money": 2000, "stress": 2, "health": 0, "tip": "오해가 풀렸다.", "tip_en": "The misunderstanding cleared up."},
-			{"text": "그냥 200원을 돌려드린다", "text_en": "Just give back 200 won.", "money": -200, "stress": -3, "health": 0, "tip": "갈등은 사라졌다.", "tip_en": "The conflict disappeared."},
-			{"text": "모른 척 묻어간다", "text_en": "Pretend not to know and let it slide.", "money": 0, "stress": 1, "health": -1, "tip": "기분이 영 안 좋다.", "tip_en": "It leaves a bad taste."},
-		]
-	},
-	{
-		"scene": "복권 당첨자가 나왔다! 5만원 당첨. 손님이 현금으로 즉시 달라고 한다.",
-		"scene_en": "A lottery ticket wins 50,000 won. The customer wants cash immediately.",
-		"choices": [
-			{"text": "절차대로 본사 처리를 안내한다", "text_en": "Follow procedure and direct them to headquarters processing.", "money": 0, "stress": 2, "health": 0, "tip": "규정대로 처리됐다.", "tip_en": "It was handled by the book."},
-			{"text": "점장에게 먼저 확인한다", "text_en": "Check with the manager first.", "money": 0, "stress": -1, "health": 0, "tip": "문제없이 마무리됐다.", "tip_en": "It ended without any problem."},
-			{"text": "내 돈으로 먼저 주고 정산한다", "text_en": "Pay with your own money first and settle it later.", "money": -50000, "stress": -2, "health": 0, "tip": "나중에 돌려받았다.", "tip_en": "You got reimbursed later."},
-		]
-	},
-]
-
-const SCENARIOS_DELIVERY = [
-	{
-		"scene": "비가 쏟아진다. 포장이 젖을 것 같다.",
-		"scene_en": "Rain is pouring down. The packaging may get soaked.",
-		"choices": [
-			{"text": "속도를 올려 빠르게 배달한다", "text_en": "Speed up and deliver it quickly.", "money": 3000, "stress": 3, "health": -2, "tip": "음식은 겨우 살았다.", "tip_en": "The food barely survived."},
-			{"text": "편의점에서 봉지를 사서 싼다", "text_en": "Buy a plastic bag at a convenience store and wrap it.", "money": -1000, "stress": -1, "health": 0, "tip": "손님이 별 5개를 줬다.", "tip_en": "The customer gave you five stars."},
-			{"text": "배달 앱에 상황을 알린다", "text_en": "Report the situation through the delivery app.", "money": 0, "stress": 1, "health": 0, "tip": "아무 일 없이 넘어갔다.", "tip_en": "It passed without incident."},
-		]
-	},
-	{
-		"scene": "손님이 주소를 틀리게 써놨다. 전화가 안 된다.",
-		"scene_en": "The customer entered the wrong address and will not answer the phone.",
-		"choices": [
-			{"text": "인근을 돌며 찾아본다", "text_en": "Circle the area and search nearby.", "money": 0, "stress": 4, "health": -1, "tip": "10분 뒤 손님이 다시 전화했다.", "tip_en": "Ten minutes later, the customer called back."},
-			{"text": "배달 앱 고객센터에 연락한다", "text_en": "Contact customer support through the delivery app.", "money": 5000, "stress": -1, "health": 0, "tip": "고객센터가 처리비를 줬다.", "tip_en": "Customer support paid a handling fee."},
-			{"text": "입구에 두고 사진 찍어 알린다", "text_en": "Leave it at the entrance, take a photo, and notify them.", "money": 0, "stress": 0, "health": 0, "tip": "별점 3개.", "tip_en": "Three stars."},
-		]
-	},
-	{
-		"scene": "오토바이 접촉사고가 났다. 작은 긁힘이고 상대방이 그냥 가자고 한다.",
-		"scene_en": "A minor scooter accident leaves a small scratch. The other driver says to forget it.",
-		"choices": [
-			{"text": "번호판 찍어두고 보험 처리한다", "text_en": "Photograph the plate and file an insurance report.", "money": -10000, "stress": 3, "health": 0, "tip": "정식 처리. 시간이 걸렸다.", "tip_en": "Officially handled. It took time."},
-			{"text": "상대방 말대로 그냥 넘어간다", "text_en": "Do as they say and let it go.", "money": 0, "stress": -2, "health": -2, "tip": "나중에 찜찜했다.", "tip_en": "It bothers you later."},
-			{"text": "현장에서 합의금을 받는다", "text_en": "Take a cash settlement on the spot.", "money": 30000, "stress": 1, "health": 0, "tip": "빠르게 해결됐다.", "tip_en": "It was resolved quickly."},
-		]
-	},
-	{
-		"scene": "같은 구역 배달 기사가 콜을 가로채는 것 같다.",
-		"scene_en": "Another rider in the same area seems to be snatching orders.",
-		"choices": [
-			{"text": "증거를 모아 신고한다", "text_en": "Gather evidence and report them.", "money": 0, "stress": 3, "health": 0, "tip": "플랫폼에서 패널티가 부과됐다.", "tip_en": "The platform issued a penalty."},
-			{"text": "직접 말을 건다", "text_en": "Confront them directly.", "money": 10000, "stress": 1, "health": 0, "tip": "이후로 달라졌다.", "tip_en": "Things changed after that."},
-			{"text": "무시하고 더 빠르게 치고 나간다", "text_en": "Ignore it and beat them with speed.", "money": 5000, "stress": 2, "health": -1, "tip": "속도로 따돌렸다.", "tip_en": "You outran the competition."},
-		]
-	},
-]
-
 const SCENARIOS_GENERAL = [
 	{
 		"scene": "내일 마감인 보고서가 있는데 부장이 야근을 부탁했다.",
@@ -508,14 +421,7 @@ func _set_scene_surface(path: String, ambience_key: String) -> void:
 # CARDS 모드
 # ══════════════════════════════════════════════════════════════════
 func _start_cards() -> void:
-	var job_id: String = GameState.current_job.get("id", "")
-	var pool: Array
-	match job_id:
-		"job_01": pool = SCENARIOS_CONVENIENCE
-		"job_02": pool = SCENARIOS_DELIVERY
-		_:        pool = SCENARIOS_GENERAL
-
-	var shuffled := pool.duplicate()
+	var shuffled := SCENARIOS_GENERAL.duplicate()
 	shuffled.shuffle()
 	var mastery := MetaProgression.get_mastery("aruba")
 	var count := 3

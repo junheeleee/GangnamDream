@@ -85,8 +85,8 @@ func _paint_button(button: Button, active: bool) -> void:
 
 
 func _hints(_mode = null, _brand = null) -> void:
-	_latest.text = "%s  [%s]" % [word("latest"), ControllerHints.south()]
-	_back.text = "%s  [%s]" % [LocaleManager.ui("닫기", "Close"), ControllerHints.east()]
+	_latest.text = ControllerHints.legend("%s  [%s]" % [word("latest"), ControllerHints.south()])
+	_back.text = ControllerHints.legend("%s  [%s]" % [LocaleManager.ui("닫기", "Close"), ControllerHints.east()])
 	queue_redraw()
 
 
@@ -369,8 +369,9 @@ func _draw_notes() -> void:
 		var heading := word(["rel","high","share"][j]) % word("span_" + FRAMES[_frame])
 		_text(x+16,size.y-99,heading,width-32,NOTE,17)
 		_text(x+16,size.y-66,values[j],width-32,PAPER,20,true)
-	var hints := "%s / %s   %s        ← →   %s        %s / %s   %s" % [
+	var hints := ControllerHints.legend("%s %s  %s     ← →  %s     %s %s  %s" % [
 		ControllerHints.shoulder_l(), ControllerHints.shoulder_r(), word("period"),word("move"),
-		ControllerHints.trigger_l(),ControllerHints.trigger_r(),word("page")]
+		ControllerHints.trigger_l(),ControllerHints.trigger_r(),word("page")])
+	if not ControllerHints.is_pad_active(): hints += "     " + ControllerHints.wheel() + "  ±10"
 	_text(30,size.y-18,hints,size.x-690,NOTE,17)
 	_text(size.x-660,size.y-18,"●  %s   ·   ▲  %s    ▼  %s   ·   MA5 / 20" % [word("spike"),word("gold"),word("dead")],630,NOTE,17,false,HORIZONTAL_ALIGNMENT_RIGHT)

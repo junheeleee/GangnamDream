@@ -737,6 +737,7 @@ func _build_ui() -> void:
 	_pad_hint_lbl.add_theme_font_size_override("normal_font_size", 16)
 	_pad_hint_lbl.add_theme_color_override("default_color", Color("#aeb6ca"))
 	_f(_pad_hint_lbl, true)
+	ControllerHints.table_strip(_pad_hint_lbl)
 	root_vbox.add_child(_pad_hint_lbl)
 
 	# ── 잔액 ──
@@ -1015,10 +1016,10 @@ func _refresh_pad_hint() -> void:
 	if not show_hint:
 		return
 	if _phase != Phase.IDLE:
-		_pad_hint_lbl.text = ("[%s] " % ControllerHints.south() + _tr("다음 라운드", "Next Round")) if _phase == Phase.RESULT else "SPIN"
+		_pad_hint_lbl.text = ControllerHints.legend(("[%s] " % ControllerHints.south() + _tr("다음 라운드", "Next Round")) if _phase == Phase.RESULT else "SPIN")
 		return
 	var target := "SPIN" if _pad_focus_spin else _segment_display_label(_pad_seg_idx)
-	_pad_hint_lbl.text = _tr(
+	_pad_hint_lbl.text = ControllerHints.legend(_tr(
 		"[b]%s[/b]  [%s/%s] 구역  [%s] 선택/스핀  [%s/%s] 금액 −/+  [%s] 금액 +  [%s] 규칙  [%s] 취소",
 		"[b]%s[/b]  [%s/%s] Segment  [%s] Select/Spin  [%s/%s] Stake −/+  [%s] Stake +  [%s] Rules  [%s] Cancel"
 	) % [
@@ -1031,7 +1032,7 @@ func _refresh_pad_hint() -> void:
 		ControllerHints.west(),
 		ControllerHints.north(),
 		ControllerHints.east(),
-	]
+	])
 
 func _refresh_history() -> void:
 	for c in _history_box.get_children():

@@ -252,9 +252,9 @@ func _speed() -> void:
 func _captions() -> void:
 	for i in 4:
 		_actions[i].disabled = _duration <= 0
-	_actions[2].text = "[%s]  %s" % [ControllerHints.west(), word("pause" if _playing else "play")]
+	_actions[2].text = ControllerHints.legend("[%s]  %s" % [ControllerHints.west(), word("pause" if _playing else "play")])
 	_actions[3].text = "%s   ×%s" % [word("speed"), "0.5" if _slow else "1"]
-	_actions[4].text = "[%s]  %s" % [ControllerHints.east(), word("back")]
+	_actions[4].text = ControllerHints.legend("[%s]  %s" % [ControllerHints.east(), word("back")])
 	var focus := get_viewport().gui_get_focus_owner()
 	var arrow: int = _rows[0].find(focus)
 	var key := "select"
@@ -274,9 +274,9 @@ func _captions() -> void:
 	var args := [ControllerHints.confirm_keys(), word(key)]
 	if _duration > 0:
 		args.append(ControllerHints.north())
-		_hint.text = word("hint") % args
+		_hint.text = ControllerHints.legend(word("hint") % args)
 	else:
-		_hint.text = word("empty_hint") % args
+		_hint.text = ControllerHints.legend(word("empty_hint") % args)
 
 
 func _process(delta: float) -> void:

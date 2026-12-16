@@ -359,8 +359,7 @@ func _refresh_footer_hint() -> void:
 		[
 			ControllerHints.shoulder_l(), ControllerHints.shoulder_r(),
 			ControllerHints.east(), ControllerHints.north()])
-	if ControllerHints.is_pad_active():
-		_footer_hint.text = _footer_hint.text.replace("P/", "")
+	_footer_hint.text = ControllerHints.phone_caption(_footer_hint.text)
 
 
 func _update_tab_copy_and_style() -> void:

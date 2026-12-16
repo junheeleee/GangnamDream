@@ -333,6 +333,48 @@ class ExchangeTests(unittest.TestCase):
         with self.assertRaises(tool.ContractError):
             tool.ending_coda_ui_leaves(set(), set(), sources=invalid, allow_partial_static=True)
 
+    def test_general_shift_cards_are_full_game_ui_only(self):
+        import demo_localization_scope as demo
+
+        source = (tool.ROOT / tool.ARUBA_SOURCE).read_text(encoding="utf-8")
+        block = demo._gd_const_array_block(source, "SCENARIOS_GENERAL")
+        keys = {json.loads(m.group("ko")) for m in demo.GD_SUFFIX_PAIR.finditer(block)}
+        self.assertEqual(len(keys), 28)
+        inventory = tool.collect()
+        self.assertEqual(inventory["source_counts"]["ui_aruba_general"], len(keys))
+        found = [leaf for leaf in inventory["leaves"] if leaf.owner in keys]
+        self.assertCountEqual(found, [tool.Leaf("ui", key, tool.ARUBA_SOURCE, (key,),
+                                                key, "ui_aruba_general") for key in keys])
+        for locale in ("ja", "zh-CN", "zh-TW"):
+            self.assertTrue(tool.translation_errors(found[0], locale, ""))
+        for owned, protected in ((keys, set()), (set(), keys)):
+            with self.assertRaisesRegex(tool.ContractError, "overlap"):
+                tool.aruba_general_ui_leaves(owned, protected)
+        self.assertEqual(tool.aruba_general_ui_leaves(set(), set(), allow_partial_static=True), [])
+
+    def test_general_shift_cards_reject_bad_pairs_and_disconnected_readers(self):
+        source = (tool.ROOT / tool.ARUBA_SOURCE).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / tool.ARUBA_SOURCE
+            path.parent.mkdir()
+            for old, new in (
+                ("const SCENARIOS_GENERAL", "const SCENARIOS_OTHER"),
+                ('"scene_en":', '"other_en":'),
+                ('"text_en":', '"text_en": "duplicate", "text_en":'),
+                ('"tip_en":', '"tip_en": get_translation(), "unused":'),
+                ('"choices": [', '"choices": [], "not_choices": ['),
+                ("SCENARIOS_GENERAL.duplicate()", "another_pool.duplicate()"),
+                ('_loc(sc, "scene")', 'sc.scene # _loc(sc, "scene")'),
+                ('_loc(sc["choices"][ci], "text")', 'sc["choices"][ci].text'),
+                ('_loc(choice, "tip")', 'choice.tip'),
+                ("LocaleManager.ui(korean, english)", "LocaleManager.ui(english, korean)"),
+            ):
+                with self.subTest(old=old):
+                    self.assertIn(old, source)
+                    path.write_text(source.replace(old, new, 1), encoding="utf-8")
+                    with self.assertRaises(tool.ContractError):
+                        tool.aruba_general_ui_leaves(set(), set(), Path(tmp))
+
     def test_ending_coda_real_collector_moves_only_eight_candidates(self):
         with patch.object(tool, "ending_coda_ui_leaves", return_value=[]):
             before = tool.collect()
@@ -356,8 +398,9 @@ class ExchangeTests(unittest.TestCase):
         self.assertEqual(after["source_counts"], {**before["source_counts"], "ui_ending_coda": 8})
         self.assertEqual(len(before["leaves"]), len(after["leaves"]))
 
-    def _ending_coda_regional_seam(self, language, actual, *, strict=False,
-                                   validator_errors=(), source_error=False, additions=True):
+    def _card_regional_seam(self, language, actual, *, strict=False,
+                            validator_errors=(), source_error=False, additions=True,
+                            provider_name="ending_coda_ui_leaves"):
         import contextlib
         import io
         from types import SimpleNamespace
@@ -368,11 +411,14 @@ class ExchangeTests(unittest.TestCase):
         import story_demo_localization_audit as public
 
         # These fixtures replace the entire UI map. Keep the unrelated
-        # required speaker labels so failures isolate the coda mutations.
+        # required speaker labels so failures isolate the card mutations.
         actual = {**ja.DIALOGUE_NAMEPLATES[language], **actual}
-        leaves = [tool.Leaf("ui", f"후일담 시험 {index}", "systems/EndingSystem.gd",
-                            (f"후일담 시험 {index}",), f"후일담 시험 {index}", "ui_ending_coda")
-                  for index in range(8)]
+        if provider_name == "aruba_general_ui_leaves":
+            leaves = tool.aruba_general_ui_leaves(set(), set())
+        else:
+            leaves = [tool.Leaf("ui", f"후일담 시험 {index}", "systems/EndingSystem.gd",
+                                (f"후일담 시험 {index}",), f"후일담 시험 {index}", "ui_ending_coda")
+                      for index in range(8)]
         inventory = SimpleNamespace(errors=[], entries=[], calls=[], blueprint={},
                                     legacy_entries=[], planned_context_entries=[],
                                     legacy_blueprint={}, planned_context_blueprint={},
@@ -381,8 +427,10 @@ class ExchangeTests(unittest.TestCase):
             stack.enter_context(patch.object(notices, "notice_ui_additions", return_value={}))
             stack.enter_context(patch.object(holdem, "holdem_tutorial_ui_additions", return_value={}))
             stack.enter_context(patch.object(public, "ui_pairs", return_value=({}, [], {})))
+            if provider_name == "aruba_general_ui_leaves":
+                stack.enter_context(patch.object(tool, "ending_coda_ui_leaves", return_value=[]))
             provider = stack.enter_context(patch.object(
-                tool, "ending_coda_ui_leaves", return_value=leaves if additions else [],
+                tool, provider_name, return_value=leaves if additions else [],
                 side_effect=tool.ContractError("fixture source changed") if source_error else None))
             validate = stack.enter_context(patch.object(tool, "translation_errors",
                                                         return_value=list(validator_errors)))
@@ -409,21 +457,39 @@ class ExchangeTests(unittest.TestCase):
         for language, target in (("ja", "後日談"), ("zh-CN", "后日谈"), ("zh-TW", "後日談")):
             actual = {f"후일담 시험 {index}": f"{target} {index}" for index in range(8)}
             with self.subTest(language=language):
-                self.assertEqual(self._ending_coda_regional_seam(language, actual, strict=True), [])
-                self.assertEqual(self._ending_coda_regional_seam(language, {}, strict=False), [])
-                missing = self._ending_coda_regional_seam(language, {}, strict=True)
+                self.assertEqual(self._card_regional_seam(language, actual, strict=True), [])
+                self.assertEqual(self._card_regional_seam(language, {}, strict=False), [])
+                missing = self._card_regional_seam(language, {}, strict=True)
                 self.assertEqual(len(missing), 0 if language == "ja" else 8)
                 self.assertTrue(all("strict ending coda UI missing" in error for error in missing))
-                rejected = self._ending_coda_regional_seam(
+                rejected = self._card_regional_seam(
                     language, actual, validator_errors=("fixture target invalid",))
                 self.assertEqual(len(rejected), 8)
                 self.assertTrue(all("fixture target invalid" in error for error in rejected))
-                self.assertTrue(self._ending_coda_regional_seam(
+                self.assertTrue(self._card_regional_seam(
                     language, {**actual, "unregistered coda": target}))
-                self.assertTrue(self._ending_coda_regional_seam(language, actual, additions=False))
-                broken = self._ending_coda_regional_seam(language, actual, source_error=True)
+                self.assertTrue(self._card_regional_seam(language, actual, additions=False))
+                broken = self._card_regional_seam(language, actual, source_error=True)
                 self.assertTrue(any("fixture source changed" in error for error in broken))
                 self.assertTrue(any("unknown" in error for error in broken))
+
+    def test_general_shift_cards_regional_ui_ownership(self):
+        leaves = tool.aruba_general_ui_leaves(set(), set())
+        for language, target in (("ja", "勤務"), ("zh-CN", "工作"), ("zh-TW", "工作")):
+            def audit(actual, **kwargs):
+                return self._card_regional_seam(
+                    language, actual, provider_name="aruba_general_ui_leaves", **kwargs)
+
+            with self.subTest(language=language):
+                actual = {leaf.owner: target for leaf in leaves}
+                self.assertEqual(audit(actual, strict=True), [])
+                self.assertEqual(audit({}), [])
+                missing = audit({}, strict=True)
+                self.assertEqual(len(missing), 0 if language == "ja" else 28)
+                self.assertTrue(all("strict Aruba cards UI missing" in e for e in missing))
+                self.assertEqual(len(audit(actual, validator_errors=("invalid",))), 28)
+                self.assertTrue(any("unknown" in e for e in audit({**actual, "extra": target})))
+                self.assertTrue(any("unknown" in e for e in audit(actual, source_error=True)))
 
     def test_order367_ui_resume_four_answer_quantity(self):
         """Two actual targets, equivalent numerals and fail-closed boundaries."""

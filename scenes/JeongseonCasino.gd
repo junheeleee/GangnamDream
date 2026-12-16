@@ -368,8 +368,8 @@ func _refresh_balance() -> void:
 		UIStyle.override_color(_session_lbl, "font_color", Readout.sign_color(wallet.money - Wallet.Book.START))
 		_tip.text = Sheet.line("trial") if not wallet.book.dirty else Sheet.line("failed")
 	elif not wallet.row.is_empty():
-		_session_lbl.text = Readout.won(wallet.row.net, true)
-		UIStyle.override_color(_session_lbl, "font_color", Readout.cash_color(wallet.row.net))
+		_session_lbl.text = Readout.word("net") + "   " + Readout.won(wallet.row.net, true)
+		UIStyle.override_color(_session_lbl, "font_color", Readout.sign_color(wallet.row.net))
 		_tip.text = Sheet.line("cap") + "  " + Readout.won(wallet.row.limit) + "     /     "
 		_tip.text += Sheet.line("margin") % Readout.won(maxi(0, wallet.row.limit + wallet.row.net))
 		if wallet.row.over > 0:
@@ -390,7 +390,7 @@ func _refresh_pad_cursor(update_selection := true) -> void:
 	if is_instance_valid(_pad_hint_lbl):
 		_pad_hint_lbl.visible = show_cursor
 		if show_cursor:
-			_pad_hint_lbl.text = _tr(
+			_pad_hint_lbl.text = ControllerHints.legend(_tr(
 				"[%s] 입장  [D-pad/%s/%s] 게임 선택  [%s] 규칙  [%s] 용어집  [%s] 나가기",
 				"[%s] Enter  [D-pad/%s/%s] Select Game  [%s] Rules  [%s] Glossary  [%s] Exit"
 			) % [
@@ -400,7 +400,7 @@ func _refresh_pad_cursor(update_selection := true) -> void:
 				ControllerHints.north(),
 				ControllerHints.west(),
 				ControllerHints.east(),
-			]
+			])
 	if not wallet.practice:
 		_record_button.visible = _has_card()
 		if _record_button.visible:
@@ -619,7 +619,9 @@ func _build_ui() -> void:
 	_pad_hint_lbl.visible = false
 	_pad_hint_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_pad_hint_lbl.add_theme_font_size_override("font_size", 17)
-	_pad_hint_lbl.add_theme_color_override("font_color", Color("#aeb6ca"))
+	UIStyle.override_color(_pad_hint_lbl, "font_color", Color.WHITE)
+	UIStyle.override_stylebox(_pad_hint_lbl, "normal", UIStyle.beat_surface(Color(Readout.Brand.INK,0.94), Vector4(8,5,8,5)))
+	_pad_hint_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_f(_pad_hint_lbl, true)
 	root.add_child(_pad_hint_lbl)
 

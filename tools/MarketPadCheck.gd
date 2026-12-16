@@ -242,9 +242,9 @@ func _study_controls() -> void:
 	expect(box._duration > 0 and box._playing, "archive missing prior races")
 	for brand in [ControllerHints.Brand.PLAYSTATION, ControllerHints.Brand.NINTENDO, ControllerHints.Brand.XBOX]:
 		ControllerHints.force_brand_for_qa(brand)
-		expect(box._actions[2].text.begins_with("[%s]" % ControllerHints.west())
-			and box._actions[4].text.begins_with("[%s]" % ControllerHints.east())
-			and box._hint.text.contains("[%s]" % ControllerHints.north()), "wrong archive button hints")
+		expect(box._actions[2].text.begins_with(ControllerHints.west())
+			and box._actions[4].text.begins_with(ControllerHints.east())
+			and box._hint.text.contains(ControllerHints.north()), "wrong archive button hints")
 	ControllerHints.clear_qa_override()
 	await capture("private_archive")
 	await _walk_replay(box)

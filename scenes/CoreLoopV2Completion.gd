@@ -881,11 +881,11 @@ func _on_input_mode_changed(
 
 func _refresh_hints() -> void:
 	if is_instance_valid(_details_button):
-		_details_button.text = _tr(
+		_details_button.text = ControllerHints.legend(_tr(
 			"[%s] %d개월 기록 보기", "[%s] View %d-Month Record") \
-			% [ControllerHints.north(), _month_count()]
+			% [ControllerHints.north(), _month_count()])
 	if is_instance_valid(_finish_button):
-		_finish_button.text = (
+		_finish_button.text = ControllerHints.legend((
 			_tr("[%s] 자동 저장 다시 시도", "[%s] Retry Autosave")
 			% ControllerHints.south()
 			if not bool(_model.get("autosave_ok", false)) else
@@ -893,16 +893,16 @@ func _refresh_hints() -> void:
 				"[%s] 데모를 마치고 시작 화면으로",
 				"[%s] Finish Demo · Return to Title")
 			% ControllerHints.south()
-		)
+		))
 	if is_instance_valid(_detail_hint):
-		_detail_hint.text = _tr(
+		_detail_hint.text = ControllerHints.legend(_tr(
 			"[%s/%s] 페이지 이동  ·  ↑↓ 기록 선택  ·  [%s] 결산으로",
 			"[%s/%s] Change Page  ·  ↑↓ Select Record  ·  [%s] Recap"
 		) % [
 			ControllerHints.trigger_l(),
 			ControllerHints.trigger_r(),
 			ControllerHints.east(),
-			]
+			])
 
 
 func _input(event: InputEvent) -> void:
