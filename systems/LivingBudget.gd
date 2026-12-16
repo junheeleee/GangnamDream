@@ -244,12 +244,14 @@ static func immediate_body(effects: Dictionary, hp: int, mind: int) -> Dictionar
 			"health": body = clampi(body + int(effects[key]), 0, 100)
 			"mental": mood = clampi(mood + int(effects[key]), 0, 100)
 			"stress": mood = clampi(mood - int(effects[key]), 0, 100)
-	var risk := ""
+	var risks := {}
 	if body < hp and Bands.band_of(body) == Bands.BAND_COLLAPSE:
-		risk = "push_risk"
-	elif mood < mind and Bands.band_of(mood) == Bands.BAND_COLLAPSE:
-		risk = "mind_risk"
-	return {"health": body, "mental": mood, "risk": risk,
+		risks["hp"] = "push_risk"
+	if mood < mind and Bands.band_of(mood) == Bands.BAND_COLLAPSE:
+		risks["mind"] = "mind_risk"
+	# Keep the original primary warning for readers that accept one reason.
+	return {"health": body, "mental": mood, "risks": risks,
+		"risk": risks.get("hp", risks.get("mind", "")),
 		"pay": maxi(0, roundi(GameState.settle_cash(float(effects.get("money", 0)))))}
 
 

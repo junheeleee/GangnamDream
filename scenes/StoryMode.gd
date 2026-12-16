@@ -336,6 +336,7 @@ var _hud_label: Label  # 남은 시간
 
 var _text_panel: Panel           # 하단 텍스트 박스 (챕터 카드 시 숨김)
 var _result_record_card: Control = null
+var _body_change_line: HBoxContainer
 var _chapter_overlay: Control = null  # 챕터 카드 전용 오버레이
 var _is_chapter_card: bool = false    # 챕터 카드 모드 플래그
 var _current_uses_cg: bool = false
@@ -1216,6 +1217,9 @@ func _build_ui():
 
 	_cash_slip = STORY_CASH_SLIP.new()
 	text_panel.add_child(_cash_slip)
+	# A clipped, wrapping Label reports a one-pixel minimum in a VBox.
+	# Let the translated receipt caption reserve its own one or two lines.
+	_cash_slip.action.clip_text = false
 	_register_story_font(_cash_slip.action, "font_size", 16)
 	_register_story_font(_cash_slip.amount, "font_size", 27)
 	_apply_font(_cash_slip.action)
@@ -4078,6 +4082,8 @@ func _set_story_language(raw_language: String) -> void:
 			localized_page_data, source_paragraph_index, source_page_progress,
 			was_typing, type_ratio, hint_was_visible, beat_was_waiting)
 		_refresh_story_choice_language()
+		if is_instance_valid(_body_change_line):
+			_show_body_changes(_body_change_line.get_meta("delta"))
 		_refresh_story_speaker_language()
 		if _is_chapter_card:
 			_refresh_chapter_card_language()
@@ -4837,15 +4843,15 @@ func _refresh_story_choice_language() -> void:
 			if choice_index < 0 or choice_index >= choices.size():
 				continue
 			var choice: Dictionary = choices[choice_index]
-			var base_text := str(choice.get("text", _tr("선택", "Choose")))
-			var perceived: String = _moral_perception_text(choice.get("text_if_moral", {}), base_text)
-			# UI 재질 원칙: 선택지는 번호 접두 없이 말과 행동만 보인다(순서는 메타에 남는다).
-			button.text = "  %s" % _fmt(perceived)
-			var strip := group.get_node_or_null("BodyPreview")
-			if strip != null:
-				group.remove_child(strip)
-				strip.queue_free()
-				_add_choice_budget(group, button, choice, choice_index)
+			button.text = _choice_caption(choice, choice_index)
+			if _showing_choices and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
+				for part in ["BodyPreview", "ChoiceAmounts"]:
+					var strip := button.get_node_or_null(part)
+					if strip != null:
+						button.remove_child(strip)
+						strip.queue_free()
+				button.accessibility_description = ""
+				_add_choice_budget(button, choice, choice_index)
 	if is_instance_valid(_choice_countdown_label) and _choice_countdown_deadline_msec > 0:
 		var remaining := maxf(
 			0.0, float(_choice_countdown_deadline_msec - Time.get_ticks_msec()) / 1000.0)
@@ -8682,6 +8688,8 @@ func _sync_story_cash_slip(source_index: int) -> void:
 func _refresh_story_paragraph_presentation(
 		source_paragraph_index: int, force_refresh: bool = false) -> void:
 	var event_id := str(_current.get("id", ""))
+	if _para_index > 0 or not _pending_after_result:
+		_clear_body_changes()
 	_refresh_activities_label()
 	_object_insert.present(event_id, source_paragraph_index, _pending_after_result)
 	_sync_shuttle_window(source_paragraph_index)
@@ -10940,17 +10948,18 @@ func _refresh_auto_button(force: bool = false) -> void:
 
 # ── 선택지 ────────────────────────────────────────────────────
 func _clear_result_record_card() -> void:
+	_clear_body_changes()
 	if _result_record_card != null and is_instance_valid(_result_record_card):
 		_result_record_card.queue_free()
 	_result_record_card = null
 
 func _show_story_result_record(
 		_choice: Dictionary, _play_feedback: bool = true) -> void:
-	# The authored result_text is the sole post-choice player surface.
+	# Keep the prose free of scorecards and relationship values.
 	_clear_result_record_card()
 
 func _story_choice_has_visible_result(_choice: Dictionary) -> bool:
-	# Numerical effects stay in state; authored result_text carries the result.
+	# A receipt or a change in condition never opens a result card.
 	return false
 
 func _choice_effect_preview(choice: Dictionary) -> String:
@@ -10988,8 +10997,8 @@ func _blocked_choice_text(choice: Dictionary) -> String:
 	var line := preload("res://systems/StoryChoiceConditions.gd").blocked_line(choice)
 	return "%s  ·  %s" % [_fmt(str(choice.get("text", ""))), line]
 
-# Stay within the authored physical/mental warnings. Other story choices
-# keep their existing cost-only hints and do not expose hidden outcomes.
+# Only the dedicated body scenes compare all options and quote earnings.
+# Elsewhere flag immediate danger without giving away other effects.
 func _is_body_decision(id: String) -> bool:
 	if id == W161_BODY_SIGNAL: return true
 	const Bands := preload("res://systems/BodyBandScenes.gd")
@@ -10999,34 +11008,95 @@ func _is_body_decision(id: String) -> bool:
 	return false
 
 
-func _body_choice_band(group: Container, band: HFlowContainer, choice: Dictionary) -> void:
+# Both columns belong to the actual button. A click on a figure, a hold,
+# and a controller confirmation all pass through the same input guards.
+func _choice_condition_line(button: Button, view: Dictionary, compare: bool, extra: String) -> PanelContainer:
 	var backing := PanelContainer.new()
 	backing.name = "BodyPreview"
 	backing.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UIStyle.beat_panel(backing, Color(Readout.Brand.INK, 0.91), Vector4(14, 4, 14, 4))
-	group.add_child(backing)
-	backing.add_child(band)
-	band.alignment = FlowContainer.ALIGNMENT_BEGIN
-	UIStyle.override_constant(band, "h_separation", 20)
-	var view: Dictionary = LIVING.immediate_body(choice.get("effects", {}), GameState.health, GameState.mental)
-	var timing := UIStyle.make_label(LIVING.phrase("immediate"), 16, Readout.MUTED.to_html())
-	timing.clip_text = false
-	timing.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	band.add_child(timing)
-	for stat in [["hp", GameState.health, view.health], ["mind", GameState.mental, view.mental]]:
-		Readout.inline_value(band, Readout.title(stat[0]), "%d → %d" % [stat[1], stat[2]],
-				Readout.sign_color(stat[2] - stat[1]), 20)
-	if view.risk != "":
-		var warning := UIStyle.make_label(LIVING.phrase(view.risk), 18, Readout.LOSS.to_html(), true)
-		warning.name = "BodyWarning"
-		warning.clip_text = false
-		warning.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		band.add_child(warning)
-	if view.pay > 0:
-		Readout.inline_value(band, LIVING.phrase("pay_now"), "+" + LIVING.won(view.pay), Readout.Brand.PAPER)
+	UIStyle.beat_panel(backing, Color.TRANSPARENT, Vector4.ZERO)
+	button.add_child(backing)
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UIStyle.apply_notice_spacing(column, 2)
+	backing.add_child(column)
+	if compare or not view.risks.is_empty():
+		var band := HFlowContainer.new()
+		band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UIStyle.override_constant(band, "h_separation", 20)
+		UIStyle.override_constant(band, "v_separation", 2)
+		column.add_child(band)
+		for stat in [["hp", GameState.health, view.health], ["mind", GameState.mental, view.mental]]:
+			if not compare and not view.risks.has(stat[0]): continue
+			var pair := Readout.row(band)
+			pair.custom_minimum_size.x = 124
+			Readout.inline_value(pair, "%s  %d →" % [Readout.title(stat[0]), stat[1]], str(stat[2]),
+					Readout.sign_color(stat[2] - stat[1]), 18)
+		if not view.risks.is_empty():
+			var messages := PackedStringArray()
+			for risk in view.risks.values():
+				messages.append(LIVING.phrase(risk))
+			var warning := UIStyle.make_label("  ·  ".join(messages), 16, Readout.LOSS.to_html(), true)
+			warning.name = "BodyWarning"
+			warning.clip_text = false
+			warning.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			band.add_child(warning)
+	if not extra.is_empty():
+		var time := UIStyle.make_wrap_label(extra, 16, Readout.MUTED.to_html())
+		time.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_child(time)
+	return backing
 
 
-func _add_choice_budget(group: Container, button: Button, choice: Dictionary, index: int) -> void:
+func _choice_amounts(button: Button, quote: Dictionary, pay: int) -> VBoxContainer:
+	var cash := VBoxContainer.new()
+	cash.name = "ChoiceAmounts"
+	cash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UIStyle.apply_notice_spacing(cash, 0)
+	cash.alignment = BoxContainer.ALIGNMENT_CENTER
+	button.add_child(cash)
+	if pay > 0:
+		Readout.field(Readout.row(cash), LIVING.phrase("pay_now"), "+" + LIVING.won(pay), Readout.GAIN, 19)
+	if quote.get("room", false):
+		for key in ["cost", "left"]:
+			var delta: int = quote[key]
+			Readout.field(Readout.row(cash), Readout.word("deposit" if key == "cost" else "more_rent"),
+					("+" if delta > 0 else "") + LIVING.won(delta), Readout.sign_color(-delta), 18)
+	elif not quote.is_empty():
+		Readout.field(Readout.row(cash), Readout.word("paid"), "−" + LIVING.won(quote.cost), Readout.Brand.PAPER, 19)
+		var caption := str(quote.get("caption", Readout.word("short" if quote.left < 0 else "paid_left")))
+		Readout.field(Readout.row(cash), caption, LIVING.won(absi(quote.left)),
+				Readout.LOSS if quote.left < 0 else UIStyle.Brand.GOLD, 18)
+	return cash
+
+
+func _layout_choice_details(button: Button) -> void:
+	var cash := button.get_node_or_null("ChoiceAmounts") as VBoxContainer
+	var line := button.get_node_or_null("BodyPreview") as PanelContainer
+	var cash_size := cash.get_combined_minimum_size() if cash else Vector2.ZERO
+	var reserve := maxf(248, cash_size.x) + 48 if cash else 18.0
+	if cash:
+		cash.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
+		cash.offset_left = -reserve + 24
+		cash.offset_right = -24
+		cash.offset_top = 0
+		cash.offset_bottom = 0
+	var below := 0.0
+	if line:
+		line.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		line.offset_left = 27
+		line.offset_right = -reserve
+		below = line.get_combined_minimum_size().y + 4
+		line.offset_top = -below - 7
+		line.offset_bottom = -11
+	for state in ["normal", "focus", "pressed"]:
+		var style := button.get_theme_stylebox(state) as StyleBoxFlat
+		style.content_margin_right = reserve
+		style.content_margin_bottom = below + (8 if state == "pressed" else 9)
+	button.custom_minimum_size.y = maxf(52 + below, cash_size.y + 20)
+
+
+func _add_choice_budget(button: Button, choice: Dictionary, index: int) -> void:
 	const Career := preload("res://systems/CareerLife.gd")
 	var quote: Dictionary = Career.wedding_terms(_current, index) if _current.get("id") == Career.WEDDING else LIVING.choice_note(choice)
 	var extra := ""
@@ -11039,33 +11109,36 @@ func _add_choice_budget(group: Container, button: Button, choice: Dictionary, in
 			var deposit := int(next.deposit) - int(home.deposit)
 			var rent := int(next.expense) - int(home.expense)
 			quote = {"room": true, "cost": deposit, "left": rent}
-	var body := _is_body_decision(str(_current.get("id", "")))
+	var compare := _is_body_decision(str(_current.get("id", "")))
+	# Without a losing holding, this choice just closes the quote in apply_choice.
+	var observe_only: bool = GameState.is_expression_choice(choice) or (
+			_current.get("id") == YEAR_TWO.LOSS and index == 1 and YEAR_TWO.instrument().is_empty())
+	var view: Dictionary = LIVING.immediate_body({} if observe_only else choice.get("effects", {}), GameState.health, GameState.mental)
+	var body: bool = compare or not view.risks.is_empty()
 	if not body and quote.is_empty() and extra.is_empty(): return
-	var band := HFlowContainer.new()
-	band.alignment = FlowContainer.ALIGNMENT_END
-	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UIStyle.override_constant(band, "h_separation", 24)
-	if body:
-		_body_choice_band(group, band, choice)
-	else:
-		group.add_child(band)
-	if not quote.is_empty():
-		if quote.get("room", false):
-			for key in ["cost", "left"]:
-				var delta: int = quote[key]
-				Readout.inline_value(band, Readout.word("deposit" if key == "cost" else "more_rent"), ("+" if delta > 0 else "") + LIVING.won(delta), Readout.sign_color(-delta))
-		else:
-			Readout.inline_value(band, Readout.word("paid"), "−" + LIVING.won(quote.cost), Readout.LOSS)
-			var caption := str(quote.get("caption", Readout.word("short" if quote.left < 0 else "paid_left")))
-			Readout.inline_value(band, caption, LIVING.won(absi(quote.left)), Readout.LOSS if quote.left < 0 else UIStyle.Brand.GOLD)
-	if not extra.is_empty():
-		var time := UIStyle.make_wrap_label(extra, 16, Readout.MUTED.to_html())
-		time.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		time.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		group.add_child(time)
+	_choice_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	var words := PackedStringArray()
-	for label in group.find_children("*", "Label", true, false): words.append(label.text)
+	if body or not extra.is_empty():
+		var line := _choice_condition_line(button, view, compare, extra)
+		# A second language or a narrow phone can require a second row.
+		line.minimum_size_changed.connect(_layout_choice_details.bind(button))
+		if body: words.append(LIVING.phrase("immediate"))
+	if not quote.is_empty() or (compare and view.pay > 0):
+		_choice_amounts(button, quote, view.pay if compare else 0)
+	_layout_choice_details(button)
+	for label in button.find_children("*", "Label", true, false): words.append(label.text)
 	button.accessibility_description = " ".join(words)
+
+
+func _choice_caption(ch: Dictionary, i: int) -> String:
+	var base_text := str(ch.get("text", _tr("선택", "Choose")))
+	if not _read_only_replay:
+		base_text = YEAR_FOUR.choice_text(_current, i, YEAR_TWO.choice_text(str(_current.get("id")), i, base_text))
+		base_text = LATER_OUTINGS.choice(str(_current.get("id")), i, YEAR_FIVE.quoted_choice(_current, i, base_text))
+		if not FULL_STORY_FLOW.is_full_run():
+			base_text = preload("res://systems/CareerLife.gd").wedding_label(_current, i, base_text)
+	var perceived_text: String = _moral_perception_text(ch.get("text_if_moral", {}), base_text)
+	return _fmt(perceived_text)
 
 
 func _show_choices():
@@ -11111,9 +11184,8 @@ func _show_choices():
 	_choice_box.visible = true
 	_choice_box.modulate = Color(1, 1, 1, 0)
 	_choice_click_guard.open(get_viewport().get_mouse_position())
-	# Long amounts can wrap the comparison. Keep the last option above
-	# the bottom margin and let the rail grow into the empty space above.
-	_choice_box.grow_vertical = Control.GROW_DIRECTION_BEGIN if _is_body_decision(str(_current.get("id", ""))) else Control.GROW_DIRECTION_END
+	# A warning can grow upwards. Reset the dock for each new decision.
+	_choice_box.grow_vertical = Control.GROW_DIRECTION_END
 	_set_portrait_choice_focus(true)
 	# 유물 제시(역전재판식): requires_item 게이팅 — 보유한 유물만 선택지로 노출.
 	# 표시 번호는 순차, 바인딩은 원래 인덱스 유지(_on_choice가 choices[idx]를 씀).
@@ -11130,19 +11202,12 @@ func _show_choices():
 		group.modulate = Color(1, 1, 1, 0)
 		group.scale = Vector2(0.986, 0.986)
 		_choice_box.add_child(group)
-		var base_text := str(ch.get("text", _tr("선택", "Choose")))
-		if not _read_only_replay:
-			base_text = YEAR_FOUR.choice_text(_current, i, YEAR_TWO.choice_text(str(_current.get("id")), i, base_text))
-			base_text = LATER_OUTINGS.choice(str(_current.get("id")), i, YEAR_FIVE.quoted_choice(_current, i, base_text))
-			if not FULL_STORY_FLOW.is_full_run():
-				base_text = preload("res://systems/CareerLife.gd").wedding_label(_current, i, base_text)
-		var perceived_text: String = _moral_perception_text(ch.get("text_if_moral", {}), base_text)
 		var hold_seconds := 0.0 if _read_only_replay \
 			else _hold_choice_seconds(str(_current.get("id", "")), i)
-		var btn = _make_choice_button(_fmt(perceived_text), i, display_n, hold_seconds)
+		var btn = _make_choice_button(_choice_caption(ch, i), i, display_n, hold_seconds)
 		group.add_child(btn)
 		if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
-			_add_choice_budget(group, btn, ch, i)
+			_add_choice_budget(btn, ch, i)
 		if first_choice == null:
 			first_choice = btn
 		# Buttons overlap until the first container sort. A D-pad step in
@@ -11181,7 +11246,7 @@ func _show_choices():
 			for button in _choice_box.find_children("*", "Button", true, false):
 				if button.has_meta("choice_index"):
 					var idx := int(button.get_meta("choice_index"))
-					button.text = "%d.  %s" % [button.get_meta("choice_display_num"), YEAR_TWO.choice_text(YEAR_TWO.LOSS, idx, _current.choices[idx].text)])
+					button.text = _choice_caption(_current.choices[idx], idx))
 		_choice_box.add_child(picker)
 	var tw := create_tween()
 	tw.tween_property(_choice_box, "modulate:a", 1.0, 0.12)
@@ -11420,7 +11485,7 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1,
 	if not _suppress_choice_sound():
 		btn.focus_entered.connect(AudioManager.play_paper_focus)
 	var shown := display_num if display_num > 0 else idx + 1
-	btn.text = "  %s" % text
+	btn.text = text
 	btn.custom_minimum_size = Vector2(0, 52)
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -11434,9 +11499,10 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1,
 	# a dark translucent veil that keeps the moral palette's hue.
 	var veil := choice_bg.darkened(0.55)
 	veil.a = _choice_backing_alpha()
-	var veil_focus := choice_hover.darkened(0.35)
-	veil_focus.a = 0.72
+	var veil_focus := choice_hover.darkened(0.35).lerp(UIStyle.Brand.GOLD, 0.10)
+	veil_focus.a = 0.91
 	var normal = _story_panel_style(veil, panel_border, 6, 18, 9, 3)
+	normal.content_margin_left = 27
 	var focus = normal.duplicate()
 	focus.bg_color = veil_focus
 	normal.set_border_width_all(0)
@@ -11456,7 +11522,7 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1,
 	btn.add_theme_color_override("font_color", text_col)
 	btn.add_theme_color_override("font_hover_color", text_col)
 	btn.add_theme_color_override("font_focus_color", text_col)
-	_register_story_font(btn, "font_size", 18)
+	_register_story_font(btn, "font_size", 19)
 	btn.set_meta("choice_index", idx)
 	btn.set_meta("choice_display_num", shown)
 	if _font:
@@ -11830,12 +11896,7 @@ func _on_choice(idx: int):
 	var has_result_record: bool = not _read_only_replay \
 		and result != "" and _story_choice_has_visible_result(choice)
 
-	# 변화 스냅샷 (노출용) — 스탯 + 인물 관계
-	var before: Dictionary = {} if _read_only_replay else _snapshot_stats()
-	var cast_before: Dictionary = {}
-	if not _read_only_replay and not expression_choice:
-		for pid in choice.get("cast_effects", {}):
-			cast_before[str(pid)] = GameState.get_cast_affinity(str(pid))
+	var before := Vector2i(GameState.health, GameState.mental)
 	if not _read_only_replay:
 		# Capture the offer before the chosen effects change cash, items or gates.
 		var record_offer := not expression_choice and FULL_STORY_FLOW.is_full_run()
@@ -11916,11 +11977,6 @@ func _on_choice(idx: int):
 			GameState.record_story_weekly_commitment(
 				current_event_id, idx, commitment_baseline,
 				forgone_choice_indexes, commitment_contract)
-		# 서사 결과를 범용 튜토리얼로 가리지 않는다. 자원·AP 설명은 첫 AP 화면이 맡는다.
-		# 결과 기록판이 있는 선택은 같은 변화를 우측 토스트로 반복 노출하지 않는다.
-		if not has_result_record:
-			_show_change_toasts(before)
-			_show_cast_toasts(cast_before)
 		if current_event_id == DEMO_CORE_LOOP_V2.FIRST_BILL_DECISION_ID:
 			_capture_first_bill_replay_snapshot(idx)
 
@@ -11947,6 +12003,8 @@ func _on_choice(idx: int):
 		_refresh_story_paragraph_presentation(
 			_story_source_paragraph_index(_para_index))
 		_apply_authored_result_location(true)
+		if not _read_only_replay and not expression_choice and FULL_STORY_FLOW.is_full_run():
+			_show_body_changes(Vector2i(GameState.health, GameState.mental) - before)
 		if current_event_id == _object_insert.CLERK:
 			_object_insert.scan()
 		if current_event_id == "arc_father_passing_hospital_room":
@@ -12442,16 +12500,30 @@ func _refresh_chapter_card_language() -> void:
 		hint.text = _advance_legend()
 
 # ── 스탯 변화 노출 ────────────────────────────────────────────
-func _snapshot_stats() -> Dictionary:
-	return {
-		"money": GameState.money,
-		"health": GameState.health,
-		"mental": GameState.mental,
-		"intelligence": GameState.intelligence,
-		"social_skill": GameState.social_skill,
-		"investment_skill": GameState.investment_skill,
-		"luck": GameState.luck,
-	}
+# First result page only. Cash already has a settled receipt on the last
+# paragraph. No extra advance, timer, dialogue entry or saved state.
+func _show_body_changes(delta: Vector2i) -> void:
+	_clear_body_changes()
+	if delta == Vector2i.ZERO: return
+	_body_change_line = Readout.row(_text_panel, 22)
+	_body_change_line.name = "BodyChanges"
+	_body_change_line.set_meta("delta", delta)
+	_body_change_line.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_body_change_line.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_body_change_line.offset_top = -32
+	_body_change_line.offset_bottom = -5
+	for key in ["hp", "mind"]:
+		var amount := delta.x if key == "hp" else delta.y
+		if amount == 0: continue
+		Readout.inline_value(_body_change_line, Readout.title(key), "%+d" % amount, Readout.sign_color(amount))
+
+
+func _clear_body_changes() -> void:
+	if is_instance_valid(_body_change_line):
+		_text_panel.remove_child(_body_change_line)
+		_body_change_line.queue_free()
+		_body_change_line = null
+
 
 # 스탯 표시 정보: 한글/영문 이름
 const STAT_INFO = {
@@ -12473,13 +12545,6 @@ const STAT_INFO = {
 func _stat_display_name(key: String, ko_name: String) -> String:
 	return LocaleManager.ui(
 		ko_name, str(STAT_INFO.get(key, {}).get("name_en", key)))
-
-func _show_change_toasts(_before: Dictionary):
-	pass
-
-## 관계 수치는 숨긴다. 변화는 같은 장면의 연기와 후속 사건이 회수한다.
-func _show_cast_toasts(_before: Dictionary):
-	pass
 
 # Explicit public-demo package gate. It uses the real StoryMode lifecycle,
 # including a manual-slot roundtrip, authored choice application, result prose,

@@ -47,6 +47,7 @@ func _ready() -> void:
 		if not _failures.is_empty():
 			break
 	if _failures.is_empty():
+		await _check_immediate_warning(checkpoint)
 		await _check_inputs_and_cold_save(checkpoint)
 		await _check_skill_trade_save(checkpoint)
 		_check_referral(checkpoint)
@@ -57,7 +58,7 @@ func _ready() -> void:
 	for error in _failures:
 		push_error("BODY_CHOICE_GATE_FAIL " + error)
 	if _failures.is_empty():
-		print("BODY_CHOICE_GATE_OK chapters=5 body=13 skill=7 locales=5 thresholds=both input=keyboard/pad save=choices/result legacy=unmarked gallery=frozen")
+		print("BODY_CHOICE_GATE_OK chapters=5 body=13 skill=7 immediate=9 locales=5 thresholds=both input=keyboard/pad save=choices/result legacy=unmarked gallery=frozen")
 	get_tree().quit(0 if _failures.is_empty() else 1)
 
 
@@ -135,6 +136,84 @@ func _check_story_gate(id: String, index: int, stat: String, threshold: int) -> 
 		_expect(GameState.money == 300000 and GameState.portfolio.has("kospi_etf"), "eligible purchase failed to settle 200,000 won")
 
 
+# A warning is part of one action, never an extra controller stop. These
+# are isolated story scenes with prepared history, not seven campaign runs.
+func _check_immediate_warning(checkpoint: Dictionary) -> void:
+	const Budget := preload("res://systems/LivingBudget.gd")
+	const Readout := preload("res://scenes/ui/StatusReadout.gd")
+	LocaleManager.set_language("ko")
+	for sample in [
+		["amb_hoesik_00", 0, 16], ["amb_hoesik_drink", 0, 19], ["amb_hoesik_dodge", 1, 19],
+		["amb_health_00", 1, 14], ["amb_jobswitch_in", 0, 14],
+		["amb_mlm_aftermath", 0, 16], ["amb_mlm_aftermath_father_passed", 0, 16],
+		["amb_wallet_00", 1, 24], ["amb_health_00", 0, 100],
+	]:
+		var id: String = sample[0]
+		var index: int = sample[1]
+		var wallet := id == "amb_wallet_00"
+		var capped := id == "amb_health_00" and index == 0
+		_production_prepared_owner(checkpoint, 203 if id.ends_with("father_passed") else 37)
+		GameState.current_job = DataRegistry.get_job("job_07").duplicate(true)
+		GameState.flags["mlm_trapped"] = true
+		if id.ends_with("father_passed"):
+			GameState.flags["father_passed"] = true
+			GameState.flags["arc_father_passing_seen"] = true
+		GameState.health = 98 if capped else 24
+		GameState.mental = 22 if wallet else 66
+		GameState.money = 1058250
+		_expect(FULL_STORY_FLOW.begin_chain([id]), id + " warning chain")
+		if not await _spawn_story(id): return
+		_show_current_story_choices()
+		var box: Control = _story.get("_choice_box")
+		var buttons := box.find_children("*", "Button", true, false)
+		var target := buttons[index] as Button
+		target.grab_focus()
+		# At 22 the three wallet options lead to 19, 12, 20 respectively.
+		for i in buttons.size():
+			var warned: bool = buttons[i].find_child("BodyWarning", true, false) != null
+			var expected: bool = i in [0, 1] if wallet else (not capped and i == index)
+			_expect(warned == expected, "%s/%d threshold" % [id, i])
+		if not capped:
+			_expect(target.accessibility_description.contains(Budget.phrase("mind_risk" if wallet else "push_risk")), id + " risk on wrong option")
+		if wallet:
+			_expect(not target.accessibility_description.contains("300") and not target.accessibility_description.contains(Readout.title("hp")), "wallet gave away rewards")
+		if id.begins_with("amb_mlm"):
+			_expect(target.accessibility_description.contains(Budget.won(1500000)), id + " risk displaced payment")
+		if capped:
+			_story.call("_set_story_language", "en")
+			_expect(target.accessibility_description.contains(Budget.won(200000)), "cost did not relocalize")
+		await get_tree().process_frame
+		await get_tree().process_frame
+		for button: Button in buttons:
+			for label: Label in button.find_children("*", "Label", true, false):
+				_expect(label.focus_mode == Control.FOCUS_NONE and label.mouse_filter == Control.MOUSE_FILTER_IGNORE, id + " interactive hint")
+				_expect(button.get_global_rect().grow(1).encloses(label.get_global_rect()), id + " detail outside button")
+		_expect(target.has_focus() and GameState.money == 1058250, id + " preview stole focus or spent money")
+		_story.call("_on_choice", index)
+		_expect(GameState.health == sample[2], id + " actual cost")
+		var line := _story.find_child("BodyChanges", true, false)
+		_expect(line != null, id + " missing first-page result")
+		if line != null:
+			var pieces := PackedStringArray()
+			for label: Label in line.find_children("*", "Label", true, false):
+				pieces.append(label.text)
+			if wallet:
+				_expect(pieces == PackedStringArray([Readout.title("mind"), "-10"]), "unchanged or hidden values on wallet receipt")
+			if capped:
+				_expect(pieces == PackedStringArray([Readout.title("hp"), "+2", Readout.title("mind"), "+6"]), "quoted gain replaced actual gain")
+				_story.call("_set_story_language", "ko")
+				var tracked: Control = _story.get("_body_change_line")
+				_expect(is_instance_valid(tracked) and tracked.find_children("*", "Label", true, false)[0].text == Readout.title("hp"), "stale receipt language")
+				_story.call("_complete_typing")
+				for frame in 4: await get_tree().process_frame
+				var slip: Control = _story.get("_cash_slip")
+				var action: Label = slip.get("action")
+				var amount: Label = slip.get("amount")
+				_expect(action.is_visible_in_tree() and action.get_visible_line_count() > 0
+					and not action.get_global_rect().intersects(amount.get_global_rect()), "payment lost its caption")
+		await _free_story()
+
+
 func _check_inputs_and_cold_save(checkpoint: Dictionary) -> void:
 	const ID := "goshiwon_invest_night"
 	LocaleManager.set_language("ko")
@@ -194,6 +273,7 @@ func _check_inputs_and_cold_save(checkpoint: Dictionary) -> void:
 		if not await _spawn_loaded_story():
 			return
 		_expect(_story.get("_pending_result_choice_index") == target and GameState.events_seen == seen, "cold result replayed effects")
+		_expect(_story.find_child("BodyChanges", true, false) == null, "cold result replayed change line")
 		await _free_story()
 	GameState.start_new_game()
 	GameState.mental = 15

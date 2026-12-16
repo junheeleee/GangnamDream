@@ -1,7 +1,35 @@
 # 선택 직전의 몸 상태와 선택 직후의 변화
 
-[~] 착수 — 만지는 파일: `docs/CODEX_QUEUE.md` `docs/queue_archive/ORDER-731-BODY.md` `CLAUDE.md` `docs/INPUT_MATRIX.md` `docs/WORK_LOG.md` `scenes/StoryMode.gd` `systems/LivingBudget.gd` `tools/BodyChoiceGateCheck.gd` `tools/BodyBandScenesCheck.gd`
+[x] 완료 — 만진 파일: `docs/CODEX_QUEUE.md` `docs/queue_archive/ORDER-731-BODY.md` `CLAUDE.md` `docs/INPUT_MATRIX.md` `docs/WORK_LOG.md` `scenes/StoryMode.gd` `systems/LivingBudget.gd` `tools/BodyChoiceGateCheck.gd` `tools/BodyBandScenesCheck.gd`
 
 [이전 검증](ORDER-731-ECHO.md) · [월세와 과로](../INPUT_MATRIX.md#s731)
 
 회식·응급실·다단계·이직의 일곱 장면에서 체력 24로 확인한 경고 누락을 공통 표시에서 고친다. 선택 직후 실제로 바뀐 잔액·체력·멘탈만 알려 준다. 37주 경고, 비용, 저장과 다시 보기, 본문과 다섯 언어를 대조한다. 평가·호감·확률·미래의 결과는 숨긴다. Claude가 맡은 원고와 번역은 건드리지 않는다.
+
+## 확인한 장면
+
+각 사건에서 왼쪽부터 1번이다. 체력 24, 멘탈 66에서 시작했다. 미리보기에서는 해당 선택으로 위험해지는 수치만 보이고, 선택 후에는 적용된 변화가 보인다.
+
+| 사건 | 선택 | 직후 체력 |
+|---|---|---|
+| `amb_hoesik_00` | 1 | 16 |
+| `amb_hoesik_drink` | 1 | 19 |
+| `amb_hoesik_dodge` | 2 | 19 |
+| `amb_health_00` | 2 | 14 |
+| `amb_mlm_aftermath` | 1 | 16 |
+| `amb_mlm_aftermath_father_passed` | 1 | 16 |
+| `amb_jobswitch_in` | 1 | 14 |
+
+## 검증 범위
+
+- L1. 기존 20 경계와 소진 범위, 동시 위험, 스트레스 처리 순서, 상한과 하한을 확인했다. `amb_wallet_00`에서 멘탈 22라면 직후 19·12·20 중 앞 두 선택에만 경고한다. 지갑 속 30만 원을 선택의 수입으로 미리 표시하지 않는다.
+- L2. Godot 4.6.2의 격리 저장에서 사건과 상태를 준비했다. 실제 선택 화면과 적용 결과를 13조건 × 5언어 × 2화면 설정(1280×800 기본 글자, 960×600 큰 글자)으로 촬영했다. 130쌍에서 설명의 버튼 영역 이탈·겹침과 첫 결과 쪽 증감 누락이 없었다. 응급실에서 체력 98이면 치료 후 100으로 실제 증가는 2다. 영수증은 행동과 20만 원을 함께 표시했다.
+- L2. 응급실에서 방향키 아래와 확인, Enter, 경고 클릭, 금액 클릭을 각각 주입해 1건씩 적용됐다. 화면이 뜨자마자 누른 클릭 2건은 실행되지 않았다. 복원과 언어 변경은 `tools/run_story_nameplate_check.py --body-choice`에서 확인한다.
+- 일회성. 별도로 체력·멘탈 19와 큰 글자, 폭 844에서 비용 또는 몸 상태 악화가 있는 839개 사건의 선택지 2,050개를 5언어로 배치했다. 10,250개 버튼에서 설명끼리 겹치거나 밖으로 나가거나 포커스를 받는 경우는 없었다. 출현 조건과 전후 스토리를 생략한 배치 검사다.
+- L3. 실제 패드 감각과 사람이 읽는 속도, 자연 진행 중의 체감은 미확인이다.
+
+승격: [입력 기준의 월세와 건강 선택](../INPUT_MATRIX.md#s731).
+
+## Claude 검수 요청
+
+득실 해석을 붙이지 않는 원칙에 동의한다. 일곱 장면은 공통 표시로 처리했다. 선택 문구에 평가와 수치를 붙일 필요는 없다. 위 사건과 `amb_wallet_00`의 `result_text` 중 “때로는 멈추는 게 가장 빠른 길이다”, “관계를 산 값은, 늘 몸으로 치른다”, “작은 선을 한 번 넘으면, 다음 선은 더 쉬워진다”처럼 마지막에 교훈을 덧붙이는 문장을 다섯 언어로 검토해 달라. `locale/after_choice.json`은 변경하지 않았다.
