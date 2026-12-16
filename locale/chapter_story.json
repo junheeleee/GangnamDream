@@ -124,7 +124,7 @@
     "previous": 6,
     "body": {
       "ko": "“아직 서울에서 맛있는 걸 못 찾았나?”\n\n엄마한테 반찬 사진을 보낸 걸 잊고 있었다. 빈 통도 사진 구석에 나왔다. 이번 달 식비를 적은 종이가 뚜껑 너머로 비쳤다.\n\n“너 저 돈으로 몇 끼 먹니?”",
-      "en": "“Still haven’t found anything good in Seoul?”\n\nI’d forgotten the photo I’d sent. Through the empty lid in one corner she could read my food budget.\n\n“How many meals does that cover?”",
+      "en": "“Still haven’t found anything good in Seoul?”\n\nI’d forgotten I sent Mom a photo of the side dishes. The empty tub showed in one corner. Through its lid you could see the slip where I’d written this month’s food budget.\n\n“How many meals do you get out of that?”",
       "ja": "「まだソウルでうまいもの見つからない？」\n\n送った写真の隅に空の容器が写っていた。蓋越しに食費のメモが透けている。\n\n「あれで何食分なの？」",
       "zh-CN": "“还没找到首尔的好东西？”\n\n我忘了发过一张照片。角落里空盒子的盖子是透明的，底下压着这个月的伙食账。\n\n“那点钱要吃几顿啊？”",
       "zh-TW": "「還沒找到首爾的好東西？」\n\n我忘了傳過一張照片。角落裡空盒子的蓋子是透明的，底下壓著這個月的伙食帳。\n\n「那點錢要吃幾頓啊？」"
@@ -316,17 +316,17 @@
     },
     "shopb": {
       "ko": "명찰 뒤에 끼운 시계가 반쯤 삐져나왔다. 작은 바늘이 하나 생겼다.\n\n“한 시에 가고 싶다는 뜻이에요. 두 시가 되면 다시 그려요.” 지우개 끝에 검은 가루가 뭉쳤다.",
-      "en": "One hand now poked out behind her badge.\n\n“It means I’d like to leave at one. At two I draw it again.” Black crumbs clung to her eraser.",
-      "ja": "名札の裏の時計に針が一本。\n\n「一時に帰りたいって意味。二時になったら描き直します」消しゴムの端が黒かった。",
-      "zh-CN": "工牌后面露出的钟上多了一根指针。\n\n“意思是想一点走。到两点再重画。”橡皮上粘着黑屑。",
-      "zh-TW": "工牌後面露出的鐘上多了一根指針。\n\n“意思是想一點走。到兩點再重畫。”橡皮上粘著黑屑。"
+      "en": "The clock tucked behind her badge was poking halfway out. It had grown a short hand.\n\n“It means I’d like to leave at one. At two I draw it again.” Black crumbs clung to the end of her eraser.",
+      "ja": "名札の裏に挟んだ時計が半分はみ出していた。短い針が一本増えている。\n\n「一時に帰りたいって意味です。二時になったら描き直します」消しゴムの先に黒いかすが固まっていた。",
+      "zh-CN": "别在工牌后面的钟露出了一半，上面多了一根短针。\n\n“意思是想一点走。到了两点再重画。”橡皮头上粘着一团黑屑。",
+      "zh-TW": "別在工牌後面的鐘露出了一半，上面多了一根短針。\n\n「意思是想一點走。到了兩點再重畫。」橡皮頭上粘著一團黑屑。"
     },
     "homea": {
       "ko": "일요일 여섯 시, 전화를 못 받았다. 여섯 시 이 분에 걸었더니 통화 중이었다.\n\n두 사람 다 늦었다고 생각해서 서로에게 전화를 걸고 있었다.",
-      "en": "I missed six by two minutes. The line was busy.\n\nWe both thought we were late. We were calling each other.",
-      "ja": "二分遅れてかけたら話し中だった。\n\n二人とも遅れたと思って同時にかけていた。",
-      "zh-CN": "晚两分钟打过去，占线。\n\n我们都以为自己迟到了，同时拨了电话。",
-      "zh-TW": "晚兩分鐘打過去，佔線。\n\n我們都以為自己遲到了，同時撥了電話。"
+      "en": "Sunday at six, I missed her call. I called back at 6:02 and the line was busy.\n\nWe had both thought we were late. We were calling each other.",
+      "ja": "日曜の六時、電話に出られなかった。六時二分にかけ直すと話し中だった。\n\n二人とも遅れたと思って、互いにかけていたのだ。",
+      "zh-CN": "周日六点，我没接到电话。六点零二分打回去，占线。\n\n我们都以为自己迟到了，正在给对方打电话。",
+      "zh-TW": "週日六點，我沒接到電話。六點零二分打回去，佔線。\n\n我們都以為自己遲到了，正在給對方打電話。"
     },
     "homeb": {
       "ko": "‘밥’이 왔을 때는 열 시였다. 왜 이렇게 늦었냐고 물었더니 영화가 길었다고 했다.\n\n엄마가 극장 다니는 걸 처음 알았다.",
@@ -358,10 +358,10 @@
     },
     "shopb": {
       "ko": "“오늘은 몇 시예요?” 다은 씨가 시계를 꺼내 보여 줬다. 바늘 두 개가 나란히 위를 보고 있었다.\n\n“오늘은 진짜예요. 교대할 분이 벌써 오셨거든요.”",
-      "en": "“What time today?” She showed me two hands pointing straight up.\n\n“It’s real this time. My cover’s already here.”",
-      "ja": "「今日は何時ですか？」二本の針が真上を指していた。\n\n「今日は本当。交代の人がもう来てるんです」",
-      "zh-CN": "“今天几点？”两根针都朝上。\n\n“今天是真的。接班的人已经到了。”",
-      "zh-TW": "“今天幾點？”兩根針都朝上。\n\n“今天是真的。接班的人已經到了。”"
+      "en": "“What time today?” Daeun took the clock out and showed me. Both hands pointed straight up, side by side.\n\n“It’s real this time. My relief’s already here.”",
+      "ja": "「今日は何時ですか？」ダウンさんが時計を取り出して見せた。二本の針がそろって真上を向いていた。\n\n「今日は本当です。交代の人がもう来てるんです」",
+      "zh-CN": "“今天几点？”Daeun 把钟拿出来给我看。两根指针并排朝上。\n\n“今天是真的。接班的人已经到了。”",
+      "zh-TW": "「今天幾點？」Daeun 把鍾拿出來給我看。兩根指標並排朝上。\n\n「今天是真的。接班的人已經到了。」"
     },
     "homea": {
       "ko": "이번 주엔 다섯 시 오십팔 분에 걸었다. 엄마가 말했다. “밥 먹을 때까지 이 분만 있어 봐라.” 귀 옆에서 젓가락 찾는 소리가 났다.",
@@ -581,10 +581,10 @@
     "week": 99,
     "body": {
       "ko": "이사할 때마다 버리려다 도로 챙기는 군용 수첩이 있다. 맨 뒤에는 제대하면 받을 돈, 줄 돈이 적혀 있다.\n\n‘재혁. 물 한 컵.’ 취침 점호 뒤 기침을 참던 밤이었다. 돈 빌린 애들 이름엔 다 줄이 그어져 있는데 거기만 깨끗했다.",
-      "en": "In my old army notebook I kept a list of debts to settle after discharge.\n\n“Jaehyuk. A glass of water.” The night I tried not to cough after lights out. The only entry never crossed out.",
-      "ja": "兵役中の手帳の最後に、除隊後に返すものを書いていた。\n\n「ジェヒョク、水一杯」消灯後、咳をこらえた夜だ。そこだけ線が引いてない。",
-      "zh-CN": "旧军用本子最后一页，记着退伍后要还的债。\n\n“Jaehyuk，一杯水。”熄灯后忍着咳嗽的那夜。只有这行没划掉。",
-      "zh-TW": "舊軍用本子最後一頁，記著退伍後要還的債。\n\n“Jaehyuk，一杯水。”熄燈後忍著咳嗽的那夜。只有這行沒划掉。"
+      "en": "Every time I move, I almost throw out my old army notebook, then pack it again. At the back is a list of what I’d collect and what I’d owe after discharge.\n\n“Jaehyuk. A glass of water.” The night I tried not to cough after lights-out. Every name that had borrowed money was crossed out. Only that line was clean.",
+      "ja": "引っ越すたびに捨てかけては、また荷物に戻す兵役時代の手帳がある。最後のページには、除隊したら受け取る金と返す金が書いてある。\n\n「ジェヒョク。水一杯」消灯点呼のあと、咳をこらえていた夜だ。金を借りた連中の名前には全部線が引いてあるのに、そこだけがきれいだった。",
+      "zh-CN": "有个军用笔记本，每次搬家都想扔，最后又收回箱子里。最后一页记着退伍后要收的钱和要还的钱。\n\n“Jaehyuk。一杯水。”那是熄灯点名后忍着咳嗽的夜里。借过钱的人名都划掉了，只有这一行干干净净。",
+      "zh-TW": "有個軍用筆記本，每次搬家都想扔，最後又收回箱子裡。最後一頁記著退伍後要收的錢和要還的錢。\n\n「Jaehyuk。一杯水。」那是熄燈點名後忍著咳嗽的夜裡。借過錢的人名都劃掉了，只有這一行乾乾淨淨。"
     },
     "left": {
       "ko": "값 옆에 그날 일을 써 둔다",
@@ -1215,7 +1215,7 @@
     },
     "b": {
       "ko": "파일 이름이 ‘저녁 진짜 마지막 7’이었다. 엄마는 연습하지 말라더니 일곱 번이나 다시 하셨다.\n\n재생 버튼을 누르지 않고 내일 들을 목록 맨 위로 옮겼다.",
-      "en": "The file said “Dinner final really final 7.” She’d told me not to rehearse.\n\nI put it first in tomorrow’s queue without listening.",
+      "en": "The file was named “Dinner really final 7.” She had told me not to rehearse, then redid it seven times.\n\nI didn’t press play. I moved it to the top of tomorrow’s list.",
       "ja": "「夕飯 本当の最後 7」。練習するなと言った母が七回も。\n\n再生せず明日のリストの先頭に置いた。",
       "zh-CN": "文件名叫“晚餐真的最后一版7”。叫我别练的人自己录了七次。\n\n没按播放，留到明天第一个听。",
       "zh-TW": "文件名叫“晚餐真的最後一版7”。叫我別練的人自己錄了七次。\n\n沒按播放，留到明天第一個聽。"
