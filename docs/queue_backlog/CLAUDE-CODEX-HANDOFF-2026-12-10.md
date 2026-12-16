@@ -356,3 +356,21 @@ PR #114가 `content/events*`, `locale/ui_*`, 원장(`full_game_localization.json
 - 5년 차 지연 판 나머지 5개(`contract_result_delivered`, `key_and_remaining_person`, `name_copy_delivered`, `people_verdict_jiyeon_routed`, `protection_context_jiyeon_reference`): 지연 동의 사슬(W208~227)이 이미 대신한다.
 
 **켤 때 같이 바꿀 곳**: `event_lifecycle.json`의 author_only와 deferred_review, `chapter4_causal_route_audit.py` 승격 목록, `ChapterFourRelationshipCheck`, `HiddenFeatureCheck`, `CastVisualTimeCheck`·`BodyChoiceGateCheck`의 해당 행. 켠 뒤 실제 화면 문장은 Claude가 한 번 더 본다.
+
+**연결 전에 영향도부터 파악해 줘 (사용자 요청)**
+
+켜기 전에 다른 시스템과 밸런스에 미치는 영향을 먼저 조사해서 이 절 아래에 `Codex 의견 (날짜)`로 남겨 줘. 영향이 크면 연결을 멈추고 사용자에게 먼저 올려 줘. Claude가 미리 본 차이는 아래와 같다.
+
+| 주 | 지금 지연 쪽 플레이어가 보는 판 | 지연 판으로 바꾸면 달라지는 것 |
+|---|---|---|
+| W167 | `arc_y4_family_commitment_none` (`arc_y4_family_no_partner`, 혼자 감/불참만) | `arc_y4_family_partner_jiyeon`이 생기고 `arc_y4_family_attended_together`가 가능해진다. `no_partner`가 안 생긴다. 이 플래그들을 읽는 곳(AfterChoice 국·회신, LifeReview, 엔딩 후일담, W169 이후 장면)의 결과가 바뀐다. |
+| W177 | `arc_y4_borrowed_name_document_gap` (`requested_complete_terms` 선택 있음) | 그 선택 대신 `arc_y4_borrowed_name_partner_review_only`가 생긴다. 5년 차 조달 상한·자본 신용(`CAPITAL_CREDIT`)·계약 장면이 이 플래그를 읽는지, 읽으면 금액이 달라지는지 확인해 줘. |
+| W181 | `arc_y4_bill_night_unattached` | 플래그·금액(−487,300원) 같음. 회상 문장만 달라진다. |
+| W190 | `arc_y4_year_close_unattached` | 플래그 같음. |
+| W240 | 일반 outbound | `Chapter5FinaleRoute` 단계·영수증, 엔딩 판정(`EndingSystem`), 갤러리·업적이 다은 전용 사건 id를 읽는 곳. |
+
+같이 봐 줄 것:
+- **저장 호환:** 4년 차 중간(W165~W190)에 저장된 판을 새 버전으로 불러올 때, 이미 연애 없음 판을 본 사람이 같은 주의 지연 판을 다시 보거나 플래그가 섞이지 않는지.
+- **다른 지연 장치와의 겹침:** 4년 차 토요일(`FourthYear`의 지연 길), 서울 데이트, 부산 통화와 같은 주에 겹쳐 지연이 한 주에 두 번 나오지 않는지.
+- **밸런스:** 위 표에서 바뀌는 선택이 돈·체력·정신·신용 수치에 주는 차이를 측정해 `docs/BALANCE.md` 밴드 안인지.
+- **검사 기준값:** `chapter4_causal_route_audit`, `ChapterFourRelationshipCheck`, `HiddenFeatureCheck`, 연차 재측정 기준선 중 다시 찍어야 하는 것.
