@@ -118510,6 +118510,118 @@
       "ui:찾아갔다.:/찾아갔다.": {
         "source_sha256": "f1621e4984b2a21c55ccbe44d9f439e0823520909793625170d87182c8bf153a",
         "target_sha256": "19dd0486ad94925a9581dca54c7a209582ccbf2b72a010287a42c251ac77d44b"
+      },
+      "ui:내일 마감인 보고서가 있는데 부장이 야근을 부탁했다.:/내일 마감인 보고서가 있는데 부장이 야근을 부탁했다.": {
+        "source_sha256": "71d3b3665d82080e00c0fc98a91b85aeab42677a0b1fb66361d541bcd411d826",
+        "target_sha256": "b59e4d3be06ed02cd90e66ca8390706c780fbfbeb1e795477f8057d32ffd4cdf"
+      },
+      "ui:자정까지 남아서 끝낸다:/자정까지 남아서 끝낸다": {
+        "source_sha256": "d9f37c3d9ace20e8bfadc93265f333753764c7a05cdb50bb4458649afff55999",
+        "target_sha256": "b6f4f6dcf220506f7154c583ef95d9728e98a321c7f9d7d4baf2f7d4be62969b"
+      },
+      "ui:초과 수당이 붙었다.:/초과 수당이 붙었다.": {
+        "source_sha256": "66a91fbf894e4e2162f35df8cd0197ae41d6e4818fc30b48bf704a09cf0e74d6",
+        "target_sha256": "9ff19e5525a881c5093fab72c22fdc0287131176858544be3c0747bfa7963e2a"
+      },
+      "ui:내 업무만 끝내고 퇴근한다:/내 업무만 끝내고 퇴근한다": {
+        "source_sha256": "64f2fd6d7a6e6b93d2aaaf65712815e5032f7e1f9ea7a68fa7c9e578d5412255",
+        "target_sha256": "0ec2c134e3b62d64775b136e4d67d23e640ec85d4b5452342b88de3bc7e15d9d"
+      },
+      "ui:원칙적이다.:/원칙적이다.": {
+        "source_sha256": "ec5c2a0303074a945b9c7edeb227e76858da317ecedb7dfb1d0f733d5c392e5f",
+        "target_sha256": "147a66101b93f0dcf03497259f9cbd624be73ff6f687a8dab33625a3c27c9114"
+      },
+      "ui:다음날 일찍 나와서 마무리하겠다 제안한다:/다음날 일찍 나와서 마무리하겠다 제안한다": {
+        "source_sha256": "ba4478b395ba2ae19bf1e5b7533c5468c105306366cacacb1a54bb78032bb126",
+        "target_sha256": "3dab4c155bcdd80e7c36d3deb61073993a4ce2754590133c1060ab8a2b10d451"
+      },
+      "ui:상사가 만족했다.:/상사가 만족했다.": {
+        "source_sha256": "853b889d80ebd1fdad344351a117578c1b08b3f0d301513b18a37c45c31add8c",
+        "target_sha256": "2beb196f894d76645ccff66496425d94c3b105b1e9b984e5f72ab4ece0d93f9f"
+      },
+      "ui:카페 마감 청소 중. 손님이 15분 전에 들어와 자리를 잡았다.:/카페 마감 청소 중. 손님이 15분 전에 들어와 자리를 잡았다.": {
+        "source_sha256": "bc5b43556c9f8d8e13dd9f890856dbbad6824990016dc3a2e889f8e1d8168a01",
+        "target_sha256": "cc4f54a049f83245dd251079df9a9fc37abea6a3e48c69467a673c144e670dcb"
+      },
+      "ui:영업시간 종료를 정중히 알린다:/영업시간 종료를 정중히 알린다": {
+        "source_sha256": "7b4559d9a7989c06d3f0e298a991ff608df6ee5e98b2759629a04a230c23e3f6",
+        "target_sha256": "f8c6bd240b76f961efa6b9a946925f76f39b01ffcc504424af16abbcb7e7b446"
+      },
+      "ui:손님이 이해하고 나갔다.:/손님이 이해하고 나갔다.": {
+        "source_sha256": "9a00fa8147848abc3d17f5fbcdab066ddfb45c6154a246eadce4e0cea8cf1157",
+        "target_sha256": "662b0a4d60fa439b9873792764b23fbf9da2cb702029d64403662d1ea3daa48d"
+      },
+      "ui:그냥 청소하면서 눈치를 준다:/그냥 청소하면서 눈치를 준다": {
+        "source_sha256": "416f892a57e97493e0fa003a73e656365d2f19ea785d5c5bc73672c0eb96a91b",
+        "target_sha256": "2f2138bf01ddcac323cd40701255115d0c48b53817bd4b768d8c2831ab5409a2"
+      },
+      "ui:분위기가 어색해졌다.:/분위기가 어색해졌다.": {
+        "source_sha256": "70cad595e3a7157506aa9dc53d542644ca80836de05156f1be4066e8af4a243b",
+        "target_sha256": "712576b87cb3e6ecf45017afaf184e819b31970d547d61b9dd39b1c2629f8b34"
+      },
+      "ui:청소를 미루고 손님이 갈 때까지 기다린다:/청소를 미루고 손님이 갈 때까지 기다린다": {
+        "source_sha256": "f6b51a2a7ea15556110e98242d8540c2d09f21338d36ef12d503d3cb3ebd1c9c",
+        "target_sha256": "b9374d001829201aa438dd8ab23d65051c0f464c7510b2e42ac8332e723a884d"
+      },
+      "ui:손님이 팁을 남기고 갔다.:/손님이 팁을 남기고 갔다.": {
+        "source_sha256": "c36422e5f49adf507accad175e1be4c45562a0f2ec0a786e4887cb41afa359c0",
+        "target_sha256": "feda2bb0c09fdc0880c01d73ad441a098102f833509ce53a10fa8bce72ab75c7"
+      },
+      "ui:오전 오픈 담당인데 키를 잃어버렸다. 30분 뒤 오픈이다.:/오전 오픈 담당인데 키를 잃어버렸다. 30분 뒤 오픈이다.": {
+        "source_sha256": "1b855296803580ca7e2c190ff8294cf93bda8ea286f462d0eaf60ae4fe282c09",
+        "target_sha256": "758eca1165b5f8120f58792af9b996e99cf7d16f337779a5855312e815342609"
+      },
+      "ui:사장에게 즉시 연락한다:/사장에게 즉시 연락한다": {
+        "source_sha256": "27f85a2dbde059e437a46ba686009eb482813cedc413aadcd6e7f593e5247d7b",
+        "target_sha256": "a57d90ec0fb45d505daf58243c2c292a0f252e31a608b23440dd5f5f15ce9cad"
+      },
+      "ui:잔소리를 들었다.:/잔소리를 들었다.": {
+        "source_sha256": "3a7a15984722905395957ccb7edbe9c3e6bcefca223e087d10c4891ed5ace7fa",
+        "target_sha256": "2952cb490d8b2e69d97ececcbf40efcc1798693fcfdc8be4f69992deaf0b24b0"
+      },
+      "ui:가방을 샅샅이 다시 뒤진다:/가방을 샅샅이 다시 뒤진다": {
+        "source_sha256": "efef59d3b6bbf842f3cffd111738f3b69d3ba1eeff0d2b6aa1c988b268407e70",
+        "target_sha256": "88389d2a753e1ac305205d8d660ff45e02bc7b77ddb812b85877b7149b0dd65b"
+      },
+      "ui:사물함 안에 있었다.:/사물함 안에 있었다.": {
+        "source_sha256": "d5301dfda3ef409d08f6b362a2b13970a997023a0608f9c5f0192536a5430181",
+        "target_sha256": "c7d9446f405cd08ee0930632ed55de9ba0707867e8668600785b42bb5fbf2110"
+      },
+      "ui:인근 직원에게 부탁한다:/인근 직원에게 부탁한다": {
+        "source_sha256": "676988db33e91170276cf5b2b289d983be7e66f27252b61cf7974e94b7462a63",
+        "target_sha256": "45294da0e060916a6bd76dc564fcfd59d54da2af50d4eea7d7a7dcd44f2cb433"
+      },
+      "ui:저녁에 커피 한 잔 샀다.:/저녁에 커피 한 잔 샀다.": {
+        "source_sha256": "afa3895ac1705912e71fdbe3f8b5dddf344a2556689d2d581799724957362914",
+        "target_sha256": "0b5a14163b70078ffb304259821be250f7d971a586269f47f8d9b9854de4633e"
+      },
+      "ui:월급날인데 사장이 이번 달 하루 늦는다고 한다. 두 번째다.:/월급날인데 사장이 이번 달 하루 늦는다고 한다. 두 번째다.": {
+        "source_sha256": "0fbe24195cdac5a824cf220a64f36cc0e0b6419cec25630a4571d95c9719d449",
+        "target_sha256": "81d745d4c109000c0b5ad1a3e9a07b8e18a86e949771746587812ed70e4c37f4"
+      },
+      "ui:그러시겠냐고 넘어간다:/그러시겠냐고 넘어간다": {
+        "source_sha256": "c43114eb1bad3c4ccb5eb7f44e837ef5e82145d8b25bb3a6ad5761d2ec91339d",
+        "target_sha256": "443123354cffc06626cb53fd419c2f8ebc138035b219084ddfb5e1bd567f499f"
+      },
+      "ui:속이 쓰리다.:/속이 쓰리다.": {
+        "source_sha256": "fac992b5c21a61deff7956da4c43d21bf728b845c248795303c3adfdc92718d9",
+        "target_sha256": "5eb247fb199d4f81f51f91edbba349809d1225e262231b7e98281745d8eb1d43"
+      },
+      "ui:근로계약서 조항을 언급하며 부탁한다:/근로계약서 조항을 언급하며 부탁한다": {
+        "source_sha256": "86cf0551ebbb35558c844b1559d43e3809b0708ebfc83981324915ac48a7acd9",
+        "target_sha256": "073b4703afd619af32d6b519c1c6d467c340c25b19f42bf3b65e836ce732db0d"
+      },
+      "ui:다음날 입금됐다.:/다음날 입금됐다.": {
+        "source_sha256": "5ae927cae5e76276b71b23d3a0aa2d42f424939d155c4350500b089233061156",
+        "target_sha256": "090d4694a01244f2524cf3d2a7cb6cd4e4e54a56c9c49c0204f9135e9fd3a6a3"
+      },
+      "ui:노동부 신고를 검토한다:/노동부 신고를 검토한다": {
+        "source_sha256": "c9747eb58746ea79ef9cbf2e600bddde529a1d3674ac5afcf8c903f7ee611f0a",
+        "target_sha256": "ee1505fe8e6ebc2af3ee760ca6dfcaec7f94ffe033315f313c2ae80a10ab1409"
+      },
+      "ui:결국 제때 입금됐다.:/결국 제때 입금됐다.": {
+        "source_sha256": "3448ab8eb89b51ed7e5f1cae6492c480fe913cfb0e6129bf64ad3ad0371821f3",
+        "target_sha256": "4774f28c18185ae564aaba932bbafacfcf9223584d2d46134704605392e56798"
       }
     },
     "zh-CN": {
@@ -180904,6 +181016,118 @@
       "events:arc_y5_first_table:/title": {
         "source_sha256": "3b2fd455c69d230e67948046c8342aab378980362c78b2976bce1c7efe7e97ea",
         "target_sha256": "1df73dae75d42d2710e98d3aa63b80916d3cdd91b8d9f0fb62095e9d8845b8f0"
+      },
+      "ui:내일 마감인 보고서가 있는데 부장이 야근을 부탁했다.:/내일 마감인 보고서가 있는데 부장이 야근을 부탁했다.": {
+        "source_sha256": "71d3b3665d82080e00c0fc98a91b85aeab42677a0b1fb66361d541bcd411d826",
+        "target_sha256": "c132989b752cc9364beadf27f03fcad97c964deee1b234d4483700a0110b8ad0"
+      },
+      "ui:자정까지 남아서 끝낸다:/자정까지 남아서 끝낸다": {
+        "source_sha256": "d9f37c3d9ace20e8bfadc93265f333753764c7a05cdb50bb4458649afff55999",
+        "target_sha256": "cbd8f9d79ccf5f3732a708d6b7f5f8bda9b3b994478d33bbef3eb29473c48e9c"
+      },
+      "ui:초과 수당이 붙었다.:/초과 수당이 붙었다.": {
+        "source_sha256": "66a91fbf894e4e2162f35df8cd0197ae41d6e4818fc30b48bf704a09cf0e74d6",
+        "target_sha256": "541acf47bc09d971a759ae50447b1f32a1885f4a222916cdd213de6532faa5a3"
+      },
+      "ui:내 업무만 끝내고 퇴근한다:/내 업무만 끝내고 퇴근한다": {
+        "source_sha256": "64f2fd6d7a6e6b93d2aaaf65712815e5032f7e1f9ea7a68fa7c9e578d5412255",
+        "target_sha256": "74a15711af0dbe15f969bdd0f5415b950881d5ae3dcfe93740668243dee37c24"
+      },
+      "ui:원칙적이다.:/원칙적이다.": {
+        "source_sha256": "ec5c2a0303074a945b9c7edeb227e76858da317ecedb7dfb1d0f733d5c392e5f",
+        "target_sha256": "10896a0daab7f2fd2e135f1d6821ef5022dcdfc3eeb9115e8368e6c0317ac7ca"
+      },
+      "ui:다음날 일찍 나와서 마무리하겠다 제안한다:/다음날 일찍 나와서 마무리하겠다 제안한다": {
+        "source_sha256": "ba4478b395ba2ae19bf1e5b7533c5468c105306366cacacb1a54bb78032bb126",
+        "target_sha256": "c191e02d110692c530614e6d8db24e750336e0192ed8bbcbddcdac113fcd47d9"
+      },
+      "ui:상사가 만족했다.:/상사가 만족했다.": {
+        "source_sha256": "853b889d80ebd1fdad344351a117578c1b08b3f0d301513b18a37c45c31add8c",
+        "target_sha256": "6bd2d6b6006ef0388d034b2ab51d6d30ac8b19d9ba8524e2546bec9b0c6ddcd6"
+      },
+      "ui:카페 마감 청소 중. 손님이 15분 전에 들어와 자리를 잡았다.:/카페 마감 청소 중. 손님이 15분 전에 들어와 자리를 잡았다.": {
+        "source_sha256": "bc5b43556c9f8d8e13dd9f890856dbbad6824990016dc3a2e889f8e1d8168a01",
+        "target_sha256": "a57dca0b46840f9bc06b153de605cd23a946cbe8c1e90dc6bfe25207d46de282"
+      },
+      "ui:영업시간 종료를 정중히 알린다:/영업시간 종료를 정중히 알린다": {
+        "source_sha256": "7b4559d9a7989c06d3f0e298a991ff608df6ee5e98b2759629a04a230c23e3f6",
+        "target_sha256": "3503e4faa09461d9d05fbfc348a0506316b8469d57426c873417dda5dd4ed6b2"
+      },
+      "ui:손님이 이해하고 나갔다.:/손님이 이해하고 나갔다.": {
+        "source_sha256": "9a00fa8147848abc3d17f5fbcdab066ddfb45c6154a246eadce4e0cea8cf1157",
+        "target_sha256": "4d5558836245baa8af7d348eed1e9c154a699a9c3826da5af7e74f0cb33cef07"
+      },
+      "ui:그냥 청소하면서 눈치를 준다:/그냥 청소하면서 눈치를 준다": {
+        "source_sha256": "416f892a57e97493e0fa003a73e656365d2f19ea785d5c5bc73672c0eb96a91b",
+        "target_sha256": "6002d3141b207541fb50a3b189da717c4f6445200e634a0ff035d71cb7774ba4"
+      },
+      "ui:분위기가 어색해졌다.:/분위기가 어색해졌다.": {
+        "source_sha256": "70cad595e3a7157506aa9dc53d542644ca80836de05156f1be4066e8af4a243b",
+        "target_sha256": "dc5c84321d52f6f512fe08980f28d32def8bdee323da3b3889a601db5ce6b2ec"
+      },
+      "ui:청소를 미루고 손님이 갈 때까지 기다린다:/청소를 미루고 손님이 갈 때까지 기다린다": {
+        "source_sha256": "f6b51a2a7ea15556110e98242d8540c2d09f21338d36ef12d503d3cb3ebd1c9c",
+        "target_sha256": "e57afec8b87982bd3ec70f87f8af81f7f201026335850f4cd7d2a19ccdc1fcb1"
+      },
+      "ui:손님이 팁을 남기고 갔다.:/손님이 팁을 남기고 갔다.": {
+        "source_sha256": "c36422e5f49adf507accad175e1be4c45562a0f2ec0a786e4887cb41afa359c0",
+        "target_sha256": "3c1937cb1262ac5aebb8573d2fc353dc7ad2503801e9b857d1a3c332fd851825"
+      },
+      "ui:오전 오픈 담당인데 키를 잃어버렸다. 30분 뒤 오픈이다.:/오전 오픈 담당인데 키를 잃어버렸다. 30분 뒤 오픈이다.": {
+        "source_sha256": "1b855296803580ca7e2c190ff8294cf93bda8ea286f462d0eaf60ae4fe282c09",
+        "target_sha256": "c5b6040bac9ffd6c55d2768b5c52310a5fd04fad2aaf741c903448fca4908c73"
+      },
+      "ui:사장에게 즉시 연락한다:/사장에게 즉시 연락한다": {
+        "source_sha256": "27f85a2dbde059e437a46ba686009eb482813cedc413aadcd6e7f593e5247d7b",
+        "target_sha256": "c5f18dc5995059518319ec200e7d0e233154045d810531b52981a3da3f0c6156"
+      },
+      "ui:잔소리를 들었다.:/잔소리를 들었다.": {
+        "source_sha256": "3a7a15984722905395957ccb7edbe9c3e6bcefca223e087d10c4891ed5ace7fa",
+        "target_sha256": "d0a4bc6f7113fea5648d7fa9b796cd98722485e4772b28474f78d9744ad3877f"
+      },
+      "ui:가방을 샅샅이 다시 뒤진다:/가방을 샅샅이 다시 뒤진다": {
+        "source_sha256": "efef59d3b6bbf842f3cffd111738f3b69d3ba1eeff0d2b6aa1c988b268407e70",
+        "target_sha256": "01097e11db0c609f1198bb47710e5711301e6eb33bdf0af5af185e92787ea1a8"
+      },
+      "ui:사물함 안에 있었다.:/사물함 안에 있었다.": {
+        "source_sha256": "d5301dfda3ef409d08f6b362a2b13970a997023a0608f9c5f0192536a5430181",
+        "target_sha256": "3e0446f67c4b4f0f19da782f90f858bbe398f1e3e2ac033ac215f7de1f6b6b41"
+      },
+      "ui:인근 직원에게 부탁한다:/인근 직원에게 부탁한다": {
+        "source_sha256": "676988db33e91170276cf5b2b289d983be7e66f27252b61cf7974e94b7462a63",
+        "target_sha256": "977a909344be972e8da6b5aa60522b1c39507c798ca7335bca0d5e22ba15598b"
+      },
+      "ui:저녁에 커피 한 잔 샀다.:/저녁에 커피 한 잔 샀다.": {
+        "source_sha256": "afa3895ac1705912e71fdbe3f8b5dddf344a2556689d2d581799724957362914",
+        "target_sha256": "24355206ac91b2ad437c7205e6d6050c53ada8d74104a2c7321eab0a20a4737d"
+      },
+      "ui:월급날인데 사장이 이번 달 하루 늦는다고 한다. 두 번째다.:/월급날인데 사장이 이번 달 하루 늦는다고 한다. 두 번째다.": {
+        "source_sha256": "0fbe24195cdac5a824cf220a64f36cc0e0b6419cec25630a4571d95c9719d449",
+        "target_sha256": "a17831d39aae1a720360ad9c6287924080b0cb8f142eadd571783a3bfcad4503"
+      },
+      "ui:그러시겠냐고 넘어간다:/그러시겠냐고 넘어간다": {
+        "source_sha256": "c43114eb1bad3c4ccb5eb7f44e837ef5e82145d8b25bb3a6ad5761d2ec91339d",
+        "target_sha256": "970e39f91380648778c2dd4346dc8df9a00542260520369ae45d59bf75430f9f"
+      },
+      "ui:속이 쓰리다.:/속이 쓰리다.": {
+        "source_sha256": "fac992b5c21a61deff7956da4c43d21bf728b845c248795303c3adfdc92718d9",
+        "target_sha256": "905f753600469619d12a695bd06e4bc627b85a267001ec1d3b35c8709c1b6bc0"
+      },
+      "ui:근로계약서 조항을 언급하며 부탁한다:/근로계약서 조항을 언급하며 부탁한다": {
+        "source_sha256": "86cf0551ebbb35558c844b1559d43e3809b0708ebfc83981324915ac48a7acd9",
+        "target_sha256": "e2f4fa68a99d838c85f81fd05e19cca44cf116f1f0c49666a6d3aacbfa48202d"
+      },
+      "ui:다음날 입금됐다.:/다음날 입금됐다.": {
+        "source_sha256": "5ae927cae5e76276b71b23d3a0aa2d42f424939d155c4350500b089233061156",
+        "target_sha256": "61c3bf10e65997273d6783ff4ac684c363e415af84bdee5ebe00efbd657e582d"
+      },
+      "ui:노동부 신고를 검토한다:/노동부 신고를 검토한다": {
+        "source_sha256": "c9747eb58746ea79ef9cbf2e600bddde529a1d3674ac5afcf8c903f7ee611f0a",
+        "target_sha256": "60beac9bca3e4ba5a6681bb9ea944d1f3c7ef575a6194bc17ef1df12af36ae00"
+      },
+      "ui:결국 제때 입금됐다.:/결국 제때 입금됐다.": {
+        "source_sha256": "3448ab8eb89b51ed7e5f1cae6492c480fe913cfb0e6129bf64ad3ad0371821f3",
+        "target_sha256": "b0879a48e66e71275273d3683bde2cd641b76e9028cd5176133b884b5677669d"
       }
     },
     "zh-TW": {
@@ -243298,10 +243522,122 @@
       "events:arc_y5_first_table:/title": {
         "source_sha256": "3b2fd455c69d230e67948046c8342aab378980362c78b2976bce1c7efe7e97ea",
         "target_sha256": "4095fb4153443e7df34c3787177e16cb376b91d794d37aa5b2d93a87700a1ae3"
+      },
+      "ui:내일 마감인 보고서가 있는데 부장이 야근을 부탁했다.:/내일 마감인 보고서가 있는데 부장이 야근을 부탁했다.": {
+        "source_sha256": "71d3b3665d82080e00c0fc98a91b85aeab42677a0b1fb66361d541bcd411d826",
+        "target_sha256": "8f4dc8bdff862cde1178a680ddfad56f3eab8a822b774636d686e277a01f45b5"
+      },
+      "ui:자정까지 남아서 끝낸다:/자정까지 남아서 끝낸다": {
+        "source_sha256": "d9f37c3d9ace20e8bfadc93265f333753764c7a05cdb50bb4458649afff55999",
+        "target_sha256": "cbd8f9d79ccf5f3732a708d6b7f5f8bda9b3b994478d33bbef3eb29473c48e9c"
+      },
+      "ui:초과 수당이 붙었다.:/초과 수당이 붙었다.": {
+        "source_sha256": "66a91fbf894e4e2162f35df8cd0197ae41d6e4818fc30b48bf704a09cf0e74d6",
+        "target_sha256": "ff0da368c3445bd673e7d37eac33c277ec68b8d1bf9c85e1254b0fe75ebd6e4e"
+      },
+      "ui:내 업무만 끝내고 퇴근한다:/내 업무만 끝내고 퇴근한다": {
+        "source_sha256": "64f2fd6d7a6e6b93d2aaaf65712815e5032f7e1f9ea7a68fa7c9e578d5412255",
+        "target_sha256": "74a15711af0dbe15f969bdd0f5415b950881d5ae3dcfe93740668243dee37c24"
+      },
+      "ui:원칙적이다.:/원칙적이다.": {
+        "source_sha256": "ec5c2a0303074a945b9c7edeb227e76858da317ecedb7dfb1d0f733d5c392e5f",
+        "target_sha256": "ebe72f1e049bb5c433a9e0c1c0fec69267d9b0997e1b678dd5dd6f4a70a9cf27"
+      },
+      "ui:다음날 일찍 나와서 마무리하겠다 제안한다:/다음날 일찍 나와서 마무리하겠다 제안한다": {
+        "source_sha256": "ba4478b395ba2ae19bf1e5b7533c5468c105306366cacacb1a54bb78032bb126",
+        "target_sha256": "a13379e18c0974dca6dfd5781161c2994ed51402be576fe4816cac36aa40a380"
+      },
+      "ui:상사가 만족했다.:/상사가 만족했다.": {
+        "source_sha256": "853b889d80ebd1fdad344351a117578c1b08b3f0d301513b18a37c45c31add8c",
+        "target_sha256": "ce32c033bffa158e584c34eb9a149b36378cb1957febf33612c2fe230c21ec1e"
+      },
+      "ui:카페 마감 청소 중. 손님이 15분 전에 들어와 자리를 잡았다.:/카페 마감 청소 중. 손님이 15분 전에 들어와 자리를 잡았다.": {
+        "source_sha256": "bc5b43556c9f8d8e13dd9f890856dbbad6824990016dc3a2e889f8e1d8168a01",
+        "target_sha256": "16e28ca7174a0b990d17d1788d83b4860e7d96e6da1c9d5b91259f59d4da29e8"
+      },
+      "ui:영업시간 종료를 정중히 알린다:/영업시간 종료를 정중히 알린다": {
+        "source_sha256": "7b4559d9a7989c06d3f0e298a991ff608df6ee5e98b2759629a04a230c23e3f6",
+        "target_sha256": "20058ad2ea5b40bad2d7202691e56f91b0550765c900898e8ece75c0e7b3cb97"
+      },
+      "ui:손님이 이해하고 나갔다.:/손님이 이해하고 나갔다.": {
+        "source_sha256": "9a00fa8147848abc3d17f5fbcdab066ddfb45c6154a246eadce4e0cea8cf1157",
+        "target_sha256": "7a79ebcbc1eb6ff780f80fdad97a0a78574efe73472925613f14c3128bb3cfe5"
+      },
+      "ui:그냥 청소하면서 눈치를 준다:/그냥 청소하면서 눈치를 준다": {
+        "source_sha256": "416f892a57e97493e0fa003a73e656365d2f19ea785d5c5bc73672c0eb96a91b",
+        "target_sha256": "50ad8e91f1d9d05ecfb343e04e57f714461d31e602f6e5a0545f3bdc5e62afc8"
+      },
+      "ui:분위기가 어색해졌다.:/분위기가 어색해졌다.": {
+        "source_sha256": "70cad595e3a7157506aa9dc53d542644ca80836de05156f1be4066e8af4a243b",
+        "target_sha256": "e805bba97b3d9d8bd69c5e491ad9d6aa920d12acc59068ccac88f288c2dfac16"
+      },
+      "ui:청소를 미루고 손님이 갈 때까지 기다린다:/청소를 미루고 손님이 갈 때까지 기다린다": {
+        "source_sha256": "f6b51a2a7ea15556110e98242d8540c2d09f21338d36ef12d503d3cb3ebd1c9c",
+        "target_sha256": "f357f3d816e9477356af34f9b242196a65ac77a19add52334f48f771c746e1d1"
+      },
+      "ui:손님이 팁을 남기고 갔다.:/손님이 팁을 남기고 갔다.": {
+        "source_sha256": "c36422e5f49adf507accad175e1be4c45562a0f2ec0a786e4887cb41afa359c0",
+        "target_sha256": "7075d98acd86513b4b74ab44f090b340e414195efad4c8559c66ef3812889619"
+      },
+      "ui:오전 오픈 담당인데 키를 잃어버렸다. 30분 뒤 오픈이다.:/오전 오픈 담당인데 키를 잃어버렸다. 30분 뒤 오픈이다.": {
+        "source_sha256": "1b855296803580ca7e2c190ff8294cf93bda8ea286f462d0eaf60ae4fe282c09",
+        "target_sha256": "dd4c727861f430a1155e7591889a16037d4068eff477bb24cfc1a549ccb11806"
+      },
+      "ui:사장에게 즉시 연락한다:/사장에게 즉시 연락한다": {
+        "source_sha256": "27f85a2dbde059e437a46ba686009eb482813cedc413aadcd6e7f593e5247d7b",
+        "target_sha256": "3ab4d8596dd62fb3fc9db546bc1099fd40c4fc0c9be29b9219b0e0d957cb8a99"
+      },
+      "ui:잔소리를 들었다.:/잔소리를 들었다.": {
+        "source_sha256": "3a7a15984722905395957ccb7edbe9c3e6bcefca223e087d10c4891ed5ace7fa",
+        "target_sha256": "534a6430a7988f89ccf2c12f9ff9f261cf84e42ed7c660eb4d655d65db6adf07"
+      },
+      "ui:가방을 샅샅이 다시 뒤진다:/가방을 샅샅이 다시 뒤진다": {
+        "source_sha256": "efef59d3b6bbf842f3cffd111738f3b69d3ba1eeff0d2b6aa1c988b268407e70",
+        "target_sha256": "68edd624612f3bfbf8539665bc12c5717e11b361bb779a741cddc64e63773d11"
+      },
+      "ui:사물함 안에 있었다.:/사물함 안에 있었다.": {
+        "source_sha256": "d5301dfda3ef409d08f6b362a2b13970a997023a0608f9c5f0192536a5430181",
+        "target_sha256": "c22c55d96eb1ba59735d4a5129bebce5915fa6f2c3d7ad055d116353c4a5dc59"
+      },
+      "ui:인근 직원에게 부탁한다:/인근 직원에게 부탁한다": {
+        "source_sha256": "676988db33e91170276cf5b2b289d983be7e66f27252b61cf7974e94b7462a63",
+        "target_sha256": "15ea86678c7060f52f9701afc442492ce357e2a96a57afbff05f4703a1651aad"
+      },
+      "ui:저녁에 커피 한 잔 샀다.:/저녁에 커피 한 잔 샀다.": {
+        "source_sha256": "afa3895ac1705912e71fdbe3f8b5dddf344a2556689d2d581799724957362914",
+        "target_sha256": "f471205958b85047a9e6576de791866a3af59626135af82465058e9b95bbd527"
+      },
+      "ui:월급날인데 사장이 이번 달 하루 늦는다고 한다. 두 번째다.:/월급날인데 사장이 이번 달 하루 늦는다고 한다. 두 번째다.": {
+        "source_sha256": "0fbe24195cdac5a824cf220a64f36cc0e0b6419cec25630a4571d95c9719d449",
+        "target_sha256": "390c3bdbfc1dd766c95d8691e0b664138b4ff47548b59824b81bca86f04dd9f6"
+      },
+      "ui:그러시겠냐고 넘어간다:/그러시겠냐고 넘어간다": {
+        "source_sha256": "c43114eb1bad3c4ccb5eb7f44e837ef5e82145d8b25bb3a6ad5761d2ec91339d",
+        "target_sha256": "6b585e9d103934e948750720919f5f1d44f2939d2f8ab0d5aa7fefd0e7e85c33"
+      },
+      "ui:속이 쓰리다.:/속이 쓰리다.": {
+        "source_sha256": "fac992b5c21a61deff7956da4c43d21bf728b845c248795303c3adfdc92718d9",
+        "target_sha256": "af3bd8d60b272da69bca1fdd653620eb6161cc302db689b5854fdee6a123503d"
+      },
+      "ui:근로계약서 조항을 언급하며 부탁한다:/근로계약서 조항을 언급하며 부탁한다": {
+        "source_sha256": "86cf0551ebbb35558c844b1559d43e3809b0708ebfc83981324915ac48a7acd9",
+        "target_sha256": "f78f56a7a0895973694aeb304c8763f348957751d90c5a1609642691cd1762f4"
+      },
+      "ui:다음날 입금됐다.:/다음날 입금됐다.": {
+        "source_sha256": "5ae927cae5e76276b71b23d3a0aa2d42f424939d155c4350500b089233061156",
+        "target_sha256": "7b2ba061aea134cf8ad6e55047d390c5fab04106e174c516f853e64f8f29a987"
+      },
+      "ui:노동부 신고를 검토한다:/노동부 신고를 검토한다": {
+        "source_sha256": "c9747eb58746ea79ef9cbf2e600bddde529a1d3674ac5afcf8c903f7ee611f0a",
+        "target_sha256": "f1a819bca3e4591ce53bf91221c091ba7bcd7c56928451150c862d314c14a098"
+      },
+      "ui:결국 제때 입금됐다.:/결국 제때 입금됐다.": {
+        "source_sha256": "3448ab8eb89b51ed7e5f1cae6492c480fe913cfb0e6129bf64ad3ad0371821f3",
+        "target_sha256": "2acb71309fe9227db3dde71bfebf83a6c76b9dbe12291d9f1629de0badddfad3"
       }
     }
   },
-  "accepted_sha256": "58c540f5b73277f55756a694f784dc72d0bb17564d5cc1498a7a8b57000a5700",
+  "accepted_sha256": "dba305e204d53264eb02cfda3a00a07c25573ca3b9ad1c0fa5601ea3af0ac94b",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
