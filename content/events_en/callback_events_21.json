@@ -32,7 +32,7 @@
   {
     "id": "callback_holdem_big_win_echo",
     "title": "After Winning Big at Poker",
-    "description": "I was thinking about that big pot when a message came in. A seat had opened up.",
+    "description": "He was thinking about that big pot when a message came in. A seat had opened up.",
     "choices": [
       {
         "text": "Turn it down",
@@ -40,7 +40,7 @@
       },
       {
         "text": "Ask them to call next time",
-        "result_text": "I saved the number. I checked the name three times before I got home."
+        "result_text": "He saved the number. He checked the name three times before he got home."
       }
     ]
   },

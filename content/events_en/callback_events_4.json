@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Go for it",
-        "result_text": "I pushed all my chips in. There was no turning back now."
+        "result_text": "He pushed all his chips in. There was no turning back now."
       },
       {
         "text": "Go with what you've built",
@@ -25,7 +25,7 @@
       },
       {
         "text": "One more — since it's the end",
-        "result_text": "I couldn't remember how many times I'd called it the last time."
+        "result_text": "He couldn't remember how many times he'd called it the last time."
       }
     ]
   },
@@ -47,7 +47,7 @@
   {
     "id": "callback_holdem_tilted_reckoning",
     "title": "The Tilt Invoice",
-    "description": "I thought of nothing but winning it back. In the subway window I looked more excited than the winner.",
+    "description": "He thought of nothing but winning it back. In the subway window he looked more excited than the winner.",
     "choices": [
       {
         "text": "Make a rule: tilt means leave",
@@ -85,7 +85,7 @@
       },
       {
         "text": "Just offer comfort",
-        "result_text": "Replied 'Hang in there.'\nSomebody collapsed in the seat he'd vacated.\nLeaving was right."
+        "result_text": "{name} replied 'Hang in there.'\nSomebody collapsed in the seat he'd vacated.\nLeaving was right."
       }
     ]
   },
@@ -96,7 +96,7 @@
     "choices": [
       {
         "text": "\"I think so. I'm learning a lot.\"",
-        "result_text": "50% genuine, 50% survival mode.\nBut actually learning more than a year at the old job would've taught.\nThe switch was right."
+        "result_text": "50% genuine, 50% survival mode.\nBut he really was learning a lot."
       },
       {
         "text": "\"Honestly I don't know. It's tough.\"",
@@ -141,11 +141,11 @@
     "choices": [
       {
         "text": "Focus on rebuilding credit",
-        "result_text": "Got advice from a credit specialist.\n'Keep it clean for six months and your grade goes up.'\nSix months. Can't get it now.\nBut there's a path."
+        "result_text": "{name} got advice from a credit specialist.\n'Keep it clean for six months and your grade goes up.'\nSix months. Can't get it now.\nBut there's a path."
       },
       {
         "text": "Look into a Tier 2 lender",
-        "result_text": "Got it at a Tier 2 bank. Monthly rate 1.6%.\nTwice the Tier 1 rate.\nGot the money. But the interest calculation was frightening."
+        "result_text": "{name} got it at a Tier 2 bank. Monthly rate 1.6%.\nTwice the Tier 1 rate.\nGot the money. But the interest calculation was frightening."
       }
     ]
   },
@@ -171,7 +171,7 @@
     "choices": [
       {
         "text": "Record this change",
-        "result_text": "Wrote it down. 'Day 30. Better than before.'\nNot completely clean. But watching it.\nAdmitting it was step one. Step one happened."
+        "result_text": "{name} wrote it down. 'Day 30. Better than before.'\nNot completely clean. But watching it.\nAdmitting it was step one. Step one happened."
       },
       {
         "text": "Not complete yet. Stay careful.",
@@ -186,7 +186,7 @@
     "choices": [
       {
         "text": "\"I'm quitting right now. Don't even bring it up.\"",
-        "result_text": "Said it honestly for the first time.\nFriend said 'Oh sorry, I didn't know.'\n21 days held."
+        "result_text": "{name} said it honestly for the first time.\nFriend said 'Oh sorry, I didn't know.'\n21 days held."
       },
       {
         "text": "Just this once",
@@ -216,7 +216,7 @@
     "choices": [
       {
         "text": "Leave some money for food",
-        "result_text": "Left 200,000 won.\nDad said 'It's fine' but didn't refuse it.\nOn the bus back, something felt lighter than it should have."
+        "result_text": "{name} left 200,000 won.\nDad said 'It's fine' but didn't refuse it.\nOn the bus back, something felt lighter than it should have."
       },
       {
         "text": "Just eat together",
@@ -231,7 +231,7 @@
     "choices": [
       {
         "text": "Set a profit target rule going forward",
-        "result_text": "Made the rule. '+40% — sell half.'\n8.2 million won is the tuition for greed.\nExpensive — but some people pay more."
+        "result_text": "{name} made the rule. '+40% — sell half.'\n8.2 million won is the tuition for greed.\nExpensive — but some people pay more."
       },
       {
         "text": "Nothing to do. Find the next opportunity.",

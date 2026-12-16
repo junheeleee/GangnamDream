@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Fill the prescription and grab some vitamins while you're there",
-        "result_text": "Pharmacy: 4,800 won. Consultation: 4,500 won. Vitamins: 8,000 won.\n\nForeign friends wouldn't believe these prices.\nNational health insurance makes it possible. I use it like it's nothing — but it isn't."
+        "result_text": "Pharmacy: 4,800 won. Consultation: 4,500 won. Vitamins: 8,000 won.\n\nForeign friends wouldn't believe these prices.\nNational health insurance makes it possible. He used it like it was nothing — but it wasn't."
       },
       {
         "text": "Just get the prescription — minimize cost",
@@ -25,7 +25,7 @@
       },
       {
         "text": "Assume the company handles it — submit the basics",
-        "result_text": "Just filed the basics. Refund estimate: 0 won.\n\nFound out later — just claiming the rent credit would have gotten back hundreds of thousands.\nNext year, I'll do it properly."
+        "result_text": "Just filed the basics. Refund estimate: 0 won.\n\nFound out later — just claiming the rent credit would have gotten back hundreds of thousands.\nNext year, he'd do it properly."
       }
     ]
   },
@@ -40,7 +40,7 @@
       },
       {
         "text": "Look into an installment payment plan",
-        "result_text": "Opened the health insurance app. Installment payment: available.\nCan split into three payments.\n\nThat one application bought a month of breathing room.\nThe system gives him as much as he knows to ask for."
+        "result_text": "{name} opened the health insurance app. Installment payment: available.\nCan split into three payments.\n\nThat one application bought a month of breathing room.\nThe system gives him as much as he knows to ask for."
       }
     ]
   },
@@ -51,11 +51,11 @@
     "choices": [
       {
         "text": "Get the fixed-date stamp and register the lease — cover all bases",
-        "result_text": "Pulled the registry, checked for prior claims, got the fixed-date stamp — the legal record that protects your deposit if the landlord goes bankrupt — and registered the leasehold.\nThe agent said 'you really know your stuff.'\n\nIf the tenant doesn't protect themselves, this money can vanish overnight.\nIn Korea's jeonse system, knowing the rules is survival."
+        "result_text": "{name} pulled the registry, checked for prior claims, got the fixed-date stamp — the legal record that protects your deposit if the landlord goes bankrupt — and registered the leasehold.\nThe agent said 'you really know your stuff.'\n\nIf the tenant doesn't protect themselves, this money can vanish overnight.\nIn Korea's jeonse system, knowing the rules is survival."
       },
       {
         "text": "Trust the agent and sign",
-        "result_text": "The agent handled it. I signed the documents.\n\nChecked afterward — the fixed-date stamp had to be obtained separately at the community center. Without it, your deposit has no legal protection if the landlord defaults.\nLuckily caught it in time. Jeonse fraud has wiped out thousands of Koreans."
+        "result_text": "The agent handled it. He signed the documents.\n\nChecked afterward — the fixed-date stamp had to be obtained separately at the community center. Without it, your deposit has no legal protection if the landlord defaults.\nLuckily caught it in time. Jeonse fraud has wiped out thousands of Koreans."
       }
     ]
   },
@@ -70,7 +70,7 @@
       },
       {
         "text": "Hold out for something better",
-        "result_text": "Thought about it, then said no.\n\nOn this hourly rate, he'd barely breathe. He needs something that builds toward something.\nHe doesn't have that yet. And while he looks, the bank account shrinks."
+        "result_text": "{name} thought about it, then said no.\n\nOn this hourly rate, he'd barely breathe. He needs something that builds toward something.\nHe doesn't have that yet. And while he looks, the bank account shrinks."
       }
     ]
   }

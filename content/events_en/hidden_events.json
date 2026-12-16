@@ -6,11 +6,11 @@
     "choices": [
       {
         "text": "Speak first. Made it this far.",
-        "result_text": "'Do you come to this building often?' The words came out.\n\nThe man glanced over. 'Oh — yes.' Short.\n\nHanded over a card. He took it. Glanced at it.\nFloor 18. The doors opened. 'Take care.' Gone.\n\nA week later, {name} sent a text:\n'This is the person you met in the elevator...'\n\nRead. No reply.\n\nThe card is still in the inside pocket of the wallet."
+        "result_text": "'Do you come to this building often?' The words came out.\n\nThe man glanced over. 'Oh — yes.' Short.\n\nHanded over a card. He took it. He glanced at it.\nFloor 18. The doors opened. 'Take care.' Gone.\n\nA week later, {name} sent a text:\n'This is the person you met in the elevator...'\n\nRead. No reply.\n\nThe card is still in the inside pocket of the wallet."
       },
       {
         "text": "Hand over a card.",
-        "result_text": "Held out the card.\n\nHe took it. Looked once. Put it in his pocket.\nSeemed about to say something. Didn't.\n\nFloor 18. Doors opened.\n\nWhere that card is now — wonders sometimes.\nThrown away, or passed to someone, or just — forgotten."
+        "result_text": "{name} held out the card.\n\nHe took it. He looked once. He put it in his pocket.\nSeemed about to say something. Didn't.\n\nFloor 18. Doors opened.\n\nWhere that card is now — wonders sometimes.\nThrown away, or passed to someone, or just — forgotten."
       },
       {
         "text": "Pretend not to notice. Different worlds anyway.",
@@ -25,7 +25,7 @@
     "choices": [
       {
         "text": "Read the results. Start with diet.",
-        "result_text": "Saw the numbers and cleaned out the fridge the same day."
+        "result_text": "{name} saw the numbers and cleaned out the fridge the same day."
       },
       {
         "text": "Can't face it. Stuff the printout in a drawer.",
@@ -33,14 +33,14 @@
       },
       {
         "text": "The test is wrong. Demand a retest.",
-        "result_text": "Refused to accept it. Went to a different hospital. Denial is a defense mechanism too."
+        "result_text": "{name} refused to accept it. He went to a different hospital. Denial is a defense mechanism too."
       }
     ]
   },
   {
     "id": "hidden_gangnam_open_house",
     "title": "Gangnam Open House",
-    "description": "Saw a listing and walked in on impulse.\n\nNew construction in Gangnam. Open house.\n\n109 square meters. Listed at 1.85 billion won.\n\nSeoul was visible through the living room windows.\nA staff member gave the pitch. Han River view. School district. Transit links.\n\nThe couple standing nearby was nodding.\nThey were people who could live here.\n\n{name} was standing in that living room.\nFeet touching the floor.\nThat, strangely, felt very real.",
+    "description": "{name} saw a listing and walked in on impulse.\n\nNew construction in Gangnam. Open house.\n\n109 square meters. Listed at 1.85 billion won.\n\nSeoul was visible through the living room windows.\nA staff member gave the pitch. Han River view. School district. Transit links.\n\nThe couple standing nearby was nodding.\nThey were people who could live here.\n\n{name} was standing in that living room.\nFeet touching the floor.\nThat, strangely, felt very real.",
     "choices": [
       {
         "text": "Ask the staff about financing. Might come back someday.",
@@ -48,7 +48,7 @@
       },
       {
         "text": "Just look around. Leave.",
-        "result_text": "Walked out.\n\nHeading toward the subway, {name} kept thinking about the living room just left behind.\nThat floor. That window. That height.\n\n1.85 billion won came out of the building attached.\n\nGot on the subway.\nSat down. Closed eyes.\n\nThe feeling of standing in that room stayed for a long time.\nThe soles of the feet still seemed to remember the floor."
+        "result_text": "{name} walked out.\n\nHeading toward the subway, {name} kept thinking about the living room just left behind.\nThat floor. That window. That height.\n\n1.85 billion won came out of the building attached.\n\nGot on the subway.\nSat down. Closed eyes.\n\nThe feeling of standing in that room stayed for a long time.\nThe soles of the feet still seemed to remember the floor."
       }
     ]
   },
@@ -59,11 +59,11 @@
     "choices": [
       {
         "text": "Book a hospital appointment for tomorrow",
-        "result_text": "He found an internal medicine clinic in the app.\nBooked it. 10 a.m., the day after tomorrow.\nThat night, at least, he thinks he slept a little better."
+        "result_text": "He found an internal medicine clinic in the app.\nHe booked it. 10 a.m., the day after tomorrow.\nThat night, at least, he thinks he slept a little better."
       },
       {
         "text": "Brush it off as nothing and lie back down",
-        "result_text": "He pulled the blanket up.\nClosed his eyes.\nThe pounding stopped twenty minutes later."
+        "result_text": "He pulled the blanket up.\nHe closed his eyes.\nThe pounding stopped twenty minutes later."
       },
       {
         "text": "Search whether I should go to the ER",
@@ -124,7 +124,7 @@
       },
       {
         "text": "Close the window and sleep",
-        "result_text": "Turned it off.\nLay down.\nTomorrow's alarm was set for 6:30."
+        "result_text": "{name} turned it off.\nHe lay down.\nTomorrow's alarm was set for 6:30."
       }
     ]
   },
@@ -166,7 +166,7 @@
       },
       {
         "text": "Refuse to answer to the end",
-        "result_text": "He didn't answer.\nBlocked the number.\nLater he learned it had been a college friend's number."
+        "result_text": "He didn't answer.\nHe blocked the number.\nLater he learned it had been a college friend's number."
       }
     ]
   },
@@ -223,7 +223,7 @@
       },
       {
         "text": "Ignore it and close",
-        "result_text": "Turned off the notification.\nClosed LinkedIn.\nThe next day a text came from the same number."
+        "result_text": "{name} turned off the notification.\nHe closed LinkedIn.\nThe next day a text came from the same number."
       }
     ]
   },
@@ -234,7 +234,7 @@
     "choices": [
       {
         "text": "Transfer it to the investment account",
-        "result_text": "Transferred.\n47,200 won joined the investment account.\nEven small money has its place."
+        "result_text": "{name} transferred.\n47,200 won joined the investment account.\nEven small money has its place."
       },
       {
         "text": "Spend it on dinner tonight",
@@ -242,11 +242,11 @@
       },
       {
         "text": "Just leave it",
-        "result_text": "Closed the app.\nDecided to forget it.\nIf he finds it again next time, he'll think about it then."
+        "result_text": "{name} closed the app.\nHe decided to forget it.\nIf he finds it again next time, he'll think about it then."
       },
       {
         "text": "Decide not to touch it for now",
-        "result_text": "Checked the balance, then closed the banking app.\nThe 47,200 won will stay where it is.\nTomorrow's {name} can decide."
+        "result_text": "{name} checked the balance, then closed the banking app.\nThe 47,200 won will stay where it is.\nTomorrow's {name} can decide."
       }
     ]
   },
@@ -284,7 +284,7 @@
       },
       {
         "text": "Just pay it this month",
-        "result_text": "Paid it.\nDecided to sort it out next month.\nWhen next month's statement came, the same items were there."
+        "result_text": "{name} paid it.\nHe decided to sort it out next month.\nWhen next month's statement came, the same items were there."
       }
     ]
   },
@@ -326,7 +326,7 @@
       },
       {
         "text": "Step away to collect my emotions",
-        "result_text": "He needed some air.\nWent down the stairwell.\nCame back up five minutes later."
+        "result_text": "He needed some air.\nHe went down the stairwell.\nHe came back up five minutes later."
       }
     ]
   },
@@ -345,7 +345,7 @@
       },
       {
         "text": "Film it and post it on SNS",
-        "result_text": "He quietly turned on the camera.\nPosted it.\nA comment read, 'Got got by them too.'"
+        "result_text": "He quietly turned on the camera.\nHe posted it.\nA comment read, 'Got got by them too.'"
       }
     ]
   },
@@ -402,11 +402,11 @@
       },
       {
         "text": "Drink more beer",
-        "result_text": "Took a sip.\nChanged the subject.\nDecided tonight would just be a drinking night."
+        "result_text": "{name} took a sip.\nHe changed the subject.\nHe decided tonight would just be a drinking night."
       },
       {
         "text": "Copy them and buy in right now",
-        "result_text": "Opened the app.\nFound the stock.\nBought. The friend said, 'Hey, don't do that.'"
+        "result_text": "{name} opened the app.\nHe found the stock.\nHe bought. The friend said, 'Hey, don't do that.'"
       }
     ]
   },
@@ -421,7 +421,7 @@
       },
       {
         "text": "Just let it slide. Everyone probably lives like this.",
-        "result_text": "Let it slide.\n\nAnd five minutes later, opened YouTube.\n'Average net worth in your 30s is 100 million? Here's the reality.'\n\nThe algorithm is always a step ahead."
+        "result_text": "{name} let it slide.\n\nAnd five minutes later, opened YouTube.\n'Average net worth in your 30s is 100 million? Here's the reality.'\n\nThe algorithm is always a step ahead."
       }
     ]
   },

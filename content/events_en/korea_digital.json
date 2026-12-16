@@ -25,7 +25,7 @@
       },
       {
         "text": "Laugh and move on — a meme isn't reality",
-        "result_text": "Laughed. Put the phone down.\n\nHe related — but opening social media for comfort just pulls him deeper in.\nDopamine is too cheap these days."
+        "result_text": "{name} laughed. He put the phone down.\n\nHe related — but opening social media for comfort just pulls him deeper in.\nDopamine is too cheap these days."
       }
     ]
   },
@@ -40,7 +40,7 @@
       },
       {
         "text": "Turn it off and sleep — just makes you hungrier",
-        "result_text": "Turned it off and closed my eyes.\n\nStill hungry. At least I'm not hungrier.\nRestraint is something you practice on small things first."
+        "result_text": "{name} turned it off and closed his eyes.\n\nStill hungry. At least he wasn't any hungrier.\nRestraint is something you practice on small things first."
       }
     ]
   },
@@ -51,11 +51,11 @@
     "choices": [
       {
         "text": "Buy one and reply in kind",
-        "result_text": "Bought a 2,200 won emoticon. A waving cat.\n\n'Haha, cute,' they replied.\nIn this country, relationships are maintained less by words, more by emoticons — he keeps learning this."
+        "result_text": "{name} bought a 2,200 won emoticon. A waving cat.\n\n'Haha, cute,' they replied.\nIn this country, relationships are maintained less by words, more by emoticons — he keeps learning this."
       },
       {
         "text": "Reply with text instead",
-        "result_text": "Sent 'haha same' in text.\n\nThe vibe was slightly different. Text has no warmth.\nA 2,200 won gap makes a temperature difference in relationships. Weird and also accurate."
+        "result_text": "{name} sent 'haha same' in text.\n\nThe vibe was slightly different. Text has no warmth.\nA 2,200 won gap makes a temperature difference in relationships. Weird and also accurate."
       }
     ]
   },
@@ -66,7 +66,7 @@
     "choices": [
       {
         "text": "Start reading it regularly",
-        "result_text": "Started reading 30 minutes a day.\n\nThree months later, he was using 'location value,' 'school zone,' 'subway proximity' without thinking.\nKnowledge accumulates as fast as he's willing to read."
+        "result_text": "{name} started reading 30 minutes a day.\n\nThree months later, he was using 'location value,' 'school zone,' 'subway proximity' without thinking.\nKnowledge accumulates as fast as he's willing to read."
       },
       {
         "text": "Skim it and close the tab — this isn't my world yet",

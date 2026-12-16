@@ -10,7 +10,7 @@
       },
       {
         "text": "Ignore him and keep walking",
-        "result_text": "Walked past. The man said nothing from behind.\n\nThree blocks later, glanced back.\nAlready gone.\n\nWhat that was — will never be known."
+        "result_text": "{name} walked past. The man said nothing from behind.\n\nThree blocks later, glanced back.\nAlready gone.\n\nWhat that was — will never be known."
       }
     ]
   },
@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "Pay 500,000 won",
-        "result_text": "Took the envelope. Dense with district names and lot numbers.\n\nThe man handed it over and walked away without looking back.\n\n{name} put the envelope in the bag. The answer comes in three months."
+        "result_text": "{name} took the envelope. Dense with district names and lot numbers.\n\nThe man handed it over and walked away without looking back.\n\n{name} put the envelope in the bag. The answer comes in three months."
       },
       {
         "text": "Still feels like a scam. Don't buy it",
@@ -47,7 +47,7 @@
   {
     "id": "butterfly_mystery_info_result_scam",
     "title": "3 Months Later — Nothing Happened",
-    "description": "Searched Mapo redevelopment.\n\nNothing. The lots were still in a greenbelt zone.\n\nThe man was just a scammer.\n\n500,000 won.",
+    "description": "{name} searched Mapo redevelopment.\n\nNothing. The lots were still in a greenbelt zone.\n\nThe man was just a scammer.\n\n500,000 won.",
     "choices": [
       {
         "text": "Call it tuition",
@@ -55,7 +55,7 @@
       },
       {
         "text": "Report him to the police",
-        "result_text": "Went to the station. Filed a statement.\n\nBut without better identifying information, tracking him would be difficult.\nSimilar cases on record, they said.\n\nGetting the 500,000 won back was unlikely.\nBut said something."
+        "result_text": "{name} went to the station. He filed a statement.\n\nBut without better identifying information, tracking him would be difficult.\nSimilar cases on record, they said.\n\nGetting the 500,000 won back was unlikely.\nBut said something."
       }
     ]
   },
@@ -115,7 +115,7 @@
       },
       {
         "text": "Forge the transcript and submit it",
-        "result_text": "Found a method online. Modified the file.\n\nSubmitted. Passed.\n\nDrank that evening. Couldn't get drunk.\nNow one more person knows about this.\nThat person is {name}."
+        "result_text": "{name} found a method online. Modified the file.\n\nSubmitted. Passed.\n\nDrank that evening. Couldn't get drunk.\nNow one more person knows about this.\nThat person is {name}."
       }
     ]
   },
@@ -145,7 +145,7 @@
       },
       {
         "text": "Forget it. Not my problem.",
-        "result_text": "Put the USB in a drawer and forgot about it.\n\nTwo months later, that competitor was in the news.\nAlleged trade secret leak.\n\n{name} opened the drawer. The USB was there.\nThrew it out."
+        "result_text": "{name} put the USB in a drawer and forgot about it.\n\nTwo months later, that competitor was in the news.\nAlleged trade secret leak.\n\n{name} opened the drawer. The USB was there.\nThrew it out."
       }
     ]
   },
@@ -160,7 +160,7 @@
       },
       {
         "text": "Leave it on read. Why now.",
-        "result_text": "Read it. Didn't reply.\n\nThey didn't reach out again.\n\nA week later, saw on SNS they'd co-founded some company.\n{name} closed the post without hitting like."
+        "result_text": "{name} read it. Didn't reply.\n\nThey didn't reach out again.\n\nA week later, saw on SNS they'd co-founded some company.\n{name} closed the post without hitting like."
       }
     ]
   }

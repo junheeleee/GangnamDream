@@ -59,12 +59,12 @@
     "choices": [
       {
         "text": "미팅을 잡다",
-        "result_text": "잡았다.\n아무도 모르는 상태에서—알게 된 사람이 생겼다.",
+        "result_text": "잡았다.\n아무도 모르는 상태에서 알게 된 사람이 생겼다.",
         "effects": {"mental": 3, "reputation": 1, "social_skill": 1}
       },
       {
         "text": "일단 어떤 사람인지 확인하다",
-        "result_text": "확인했다.\n초기 창업자에게 다가오는 사람—이유가 있다.",
+        "result_text": "확인했다.\n초기 창업자에게 다가오는 사람에게는 이유가 있다.",
         "effects": {"mental": 3, "intelligence": 1}
       }
     ],
@@ -133,7 +133,7 @@
       },
       {
         "text": "아쉬운 마음이 든다",
-        "result_text": "아쉬운 마음이 들었다.\n상황이 좋지 않아도—더 좋은 일이 있었을 가능성은 남는다.",
+        "result_text": "아쉬운 마음이 들었다.\n상황이 좋지 않아도 더 좋은 일이 있었을 가능성은 남는다.",
         "effects": {"mental": 1}
       }
     ],
@@ -151,7 +151,7 @@
     "choices": [
       {
         "text": "남은 게 맞았다",
-        "result_text": "그 회사 상황이 좋지 않았다.\n망설임이—결국 머물게 했고, 그게 맞았다.",
+        "result_text": "그 회사 상황이 좋지 않았다.\n망설임이 결국 머물게 했고, 그게 맞았다.",
         "effects": {"mental": 3, "intelligence": 1}
       },
       {
@@ -202,7 +202,7 @@
       },
       {
         "text": "사실인 부분만 이어가다",
-        "result_text": "사실인 부분을 이어갔다.\n과장에서 사실로—조금씩 당기는 것.",
+        "result_text": "사실인 부분을 이어갔다.\n과장에서 사실로 조금씩 당기는 것.",
         "effects": {"mental": 2, "intelligence": 1}
       }
     ],
@@ -220,7 +220,7 @@
     "choices": [
       {
         "text": "만나다",
-        "result_text": "만났다.\n솔직하게 말한 것이—이 만남을 만들었다.",
+        "result_text": "만났다.\n솔직하게 말한 것이이 만남을 만들었다.",
         "effects": {"mental": 4, "social_skill": 2, "reputation": 1}
       },
       {
@@ -248,7 +248,7 @@
       },
       {
         "text": "가끔 흔들렸다",
-        "result_text": "가끔 흔들렸다.\n하지만 앱이 없었다.\n앱을 지운 것—흔들렸을 때 막는 역할을 했다.",
+        "result_text": "가끔 흔들렸다.\n하지만 앱이 없었다.\n앱을 지워 둔 덕에 흔들렸을 때 멈출 수 있었다.",
         "effects": {"mental": 3}
       }
     ],
@@ -266,7 +266,7 @@
     "choices": [
       {
         "text": "많이 달라졌다",
-        "result_text": "달라졌다.\n바닥이 어디인지 알면—더 이상 내려갈 수 없다는 것도 안다.",
+        "result_text": "달라졌다.\n바닥이 어디인지 알면 더 이상 내려갈 수 없다는 것도 안다.",
         "effects": {"mental": 5, "intelligence": 1}
       },
       {
@@ -281,7 +281,7 @@
   {
     "id": "callback_promised_father_gangnam_echo",
     "title": "아버지에게 한 약속",
-    "description": "아버지에게 강남에 입성하겠다고 한 지 세 달.\n그 약속이 무겁게 남아 있었다.\n오늘 아버지에게서 문자가 왔다. '잘 지내냐.'",
+    "description": "아버지에게 강남에 입성하겠다고 한 지 세 달.\n그 약속이 무겁게 남아 있었다.\n오늘 아버지에게서 문자가 왔다. '잘 지내나.'",
     "conditions": {
       "flag": "promised_father_gangnam",
       "min_turn": 12,
@@ -289,8 +289,8 @@
     },
     "choices": [
       {
-        "text": "\"응, 열심히 하고 있어\"",
-        "result_text": "\"응, 열심히 하고 있어\"라고 했다.\n아버지가 \"그래\"라고 했다.",
+        "text": "\"네, 열심히 하고 있어요\"",
+        "result_text": "\"네, 열심히 하고 있어요\"라고 했다.\n아버지가 \"그래\"라고 했다.",
         "effects": {"mental": 4},
         "cast_effects": {"father": {"affinity": 5}}
       },
@@ -320,7 +320,7 @@
       },
       {
         "text": "또 쓰다",
-        "result_text": "또 썼다.\n결과가 좋은 것—그 방법이 맞다는 뜻은 아니다.",
+        "result_text": "또 썼다.\n결과가 좋다고 그 방법이 맞다는 뜻은 아니었다.",
         "effects": {"mental": -2, "investment_skill": 1}
       }
     ],

@@ -92,7 +92,7 @@
   {
     "id": "callback_success_undefined_echo",
     "title": "Saying I Don't Know What Success Is",
-    "description": "Asked what success is, {name} answered, 'honestly I don't know yet.'\n\nThat honest not-knowing comes back sometimes.\n\nToday they think again about 'what am I heading toward.'",
+    "description": "{name} asked what success is, {name} answered, 'honestly I don't know yet.'\n\nThat honest not-knowing comes back sometimes.\n\nToday they think again about 'what am I heading toward.'",
     "choices": [
       {
         "text": "Now I know a little — success isn't just a number",

@@ -165,15 +165,15 @@
   {
     "id": "flex_sns_envy",
     "title": "Other People's Highlights",
-    "description": "Opened Instagram absentmindedly before bed.\n\nA classmate was in Bali. A junior bought a new car. Someone at an omakase, someone getting engaged.\n\n{name} swiped through it all in the dark of his room.\n\nEveryone else seemed to have arrived somewhere. Everyone but him.\nBut he knew — that's their highlight reel, and this is his behind-the-scenes.",
+    "description": "{name} opened Instagram absentmindedly before bed.\n\nA classmate was in Bali. A junior bought a new car. Someone at an omakase, someone getting engaged.\n\n{name} swiped through it all in the dark of his room.\n\nEveryone else seemed to have arrived somewhere. Everyone but him.\nBut he knew — that's their highlight reel, and this is his behind-the-scenes.",
     "choices": [
       {
         "text": "Delete the app — comparison is a thief",
-        "result_text": "Deleted Instagram.\n\nThe first few days his hand kept reaching for the empty spot. After a week, sleep came faster.\n\nNot seeing other people's highlights made his own behind-the-scenes feel less shabby.\nQuitting comparison was the biggest savings that cost nothing."
+        "result_text": "{name} deleted Instagram.\n\nThe first few days his hand kept reaching for the empty spot. After a week, sleep came faster.\n\nNot seeing other people's highlights made his own behind-the-scenes feel less shabby.\nQuitting comparison was the biggest savings that cost nothing."
       },
       {
         "text": "Keep watching — maybe envy is motivation",
-        "result_text": "Scrolled the feed till 2 AM.\n\n'I should get there too.' That resolve was brief, and what remained was emptiness.\n\nComparison pretends to be motivation, then eats his drive instead.\nThe next morning, {name} was more tired."
+        "result_text": "{name} scrolled the feed till 2 AM.\n\n'I should get there too.' That resolve was brief, and what remained was emptiness.\n\nComparison pretends to be motivation, then eats his drive instead.\nThe next morning, {name} was more tired."
       }
     ]
   },
@@ -184,18 +184,18 @@
     "choices": [
       {
         "text": "Buy it — my first reward to myself",
-        "result_text": "Swiped the card. The shopping bag was heavy.\n\nFor a few days it felt good every time I held it. After a month, it was just a wallet.\n\nLuxury's utility peaks at the moment of purchase and drops after.\nStill, maybe once, he can buy himself that moment."
+        "result_text": "Swiped the card. The shopping bag was heavy.\n\nFor a few days it felt good every time he held it. After a month, it was just a wallet.\n\nLuxury's utility peaks at the moment of purchase and drops after.\nStill, maybe once, he could buy himself that moment."
       },
       {
         "text": "Just take a photo and leave — not yet",
-        "result_text": "\"I'll come back.\" Walked out of the store.\n\nRiding the escalator down, the wallet kept coming to mind.\nBut the fact that 800,000 won was still in my account outweighed the regret.\n\nMaybe real luxury is the number he keeps by not buying what he wanted."
+        "result_text": "\"I'll come back.\" Walked out of the store.\n\nRiding the escalator down, the wallet kept coming to mind.\nBut the fact that 800,000 won was still in his account outweighed the regret.\n\nMaybe real luxury was the number he kept by not buying what he wanted."
       }
     ]
   },
   {
     "id": "flex_imported_car",
     "title": "Foreign Car Keys",
-    "description": "A friend I hadn't seen in a while plopped his car keys on the table.\n\nA German logo. Couldn't tell if he placed it to be seen, or out of habit.\n\n\"It's a lease, just a lease. No big deal.\" He said it without being asked.\n\n{name} sipped his coffee and smiled. That 'no big deal'",
+    "description": "A friend he hadn't seen in a while plopped his car keys on the table.\n\nA German logo. Couldn't tell if he placed it to be seen, or out of habit.\n\n\"It's a lease, just a lease. No big deal.\" He said it without being asked.\n\n{name} sipped his coffee and smiled. That 'no big deal'",
     "choices": [
       {
         "text": "Congratulate him sincerely — I have my own pace",

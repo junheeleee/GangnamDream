@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "Take it as a good sign — decide to believe it",
-        "result_text": "Decided to believe it. No downside he could think of.\n\nBecame a kind of self-suggestion. He moved through the day a little more confidently than usual.\nWhether the tarot was right or wrong mattered less than the way he showed up."
+        "result_text": "{name} decided to believe it. No downside he could think of.\n\nBecame a kind of self-suggestion. He moved through the day a little more confidently than usual.\nWhether the tarot was right or wrong mattered less than the way he showed up."
       },
       {
         "text": "'It's just an app' — scroll past",
@@ -40,7 +40,7 @@
       },
       {
         "text": "Close the tab — I'll make my own fortune",
-        "result_text": "Closed it.\n\nBetter to spend that time on one more action than reading fortune predictions, he thought.\nThough honestly — part of it might have been that he was afraid to read it."
+        "result_text": "{name} closed it.\n\nBetter to spend that time on one more action than reading fortune predictions, he thought.\nThough honestly — part of it might have been that he was afraid to read it."
       }
     ]
   }

@@ -71,7 +71,7 @@
       },
       {
         "text": "Show up briefly and leave early.",
-        "result_text": "{name} stayed an hour. Said hello to a few people, matched the energy, slipped out.\nNot quite there, not quite absent."
+        "result_text": "{name} stayed an hour. He said hello to a few people, matched the energy, slipped out.\nNot quite there, not quite absent."
       }
     ]
   },
@@ -90,7 +90,7 @@
       },
       {
         "text": "Find a new place. Look for something cheaper.",
-        "result_text": "Decided to move. Three weeks of searching.\nFound something slightly farther and slightly smaller for roughly the same money.\nMoving cost more. Still felt like a choice."
+        "result_text": "{name} decided to move. Three weeks of searching.\nFound something slightly farther and slightly smaller for roughly the same money.\nMoving cost more. Still felt like a choice."
       }
     ]
   },
@@ -101,7 +101,7 @@
     "choices": [
       {
         "text": "Sign the third one. Best conditions.",
-        "result_text": "Signed.\nMoving day — surprisingly little stuff. The empty room looked bigger than expected.\nMine."
+        "result_text": "{name} signed.\nMoving day — surprisingly little stuff. The empty room looked bigger than expected.\nMine."
       },
       {
         "text": "Keep looking. No need to rush.",
@@ -116,11 +116,11 @@
     "choices": [
       {
         "text": "Take it seriously. Change the routine.",
-        "result_text": "{name} started walking in the evenings that same day. Cut late-night snacks.\nNo dramatic changes. The stairs left him a little less winded each week."
+        "result_text": "{name} started walking in the evenings that same day. He cut late-night snacks.\nNo dramatic changes. The stairs left him a little less winded each week."
       },
       {
         "text": "Acknowledge it and forget it. Later.",
-        "result_text": "Filed the results in a drawer.\nThe next checkup, same conversation."
+        "result_text": "{name} filed the results in a drawer.\nThe next checkup, same conversation."
       },
       {
         "text": "Get further testing. Want to know exactly.",
@@ -139,7 +139,7 @@
       },
       {
         "text": "Just save it. That's the real gift.",
-        "result_text": "{name} hit the transfer button.\nTo savings. No fanfare — just the first investment in himself."
+        "result_text": "{name} hit the transfer button.\nTo savings."
       },
       {
         "text": "Spend some on yourself. Just this once.",
@@ -173,14 +173,14 @@
       },
       {
         "text": "Cup ramyeon from the corridor machine.",
-        "result_text": "Ate alone in the hallway.\nSalty, far from delivery, but hunger was handled.\nAnother day somehow passed."
+        "result_text": "{name} ate alone in the hallway.\nSalty, far from delivery, but hunger was handled.\nAnother day somehow passed."
       }
     ]
   },
   {
     "id": "random_kindness_00",
     "title": "Unexpected Kindness",
-    "description": "Dropped everything on the subway.\nDocuments, coins scattered.\n\nThe person standing next to {name} — without a word, bent down and started picking things up.\nCouldn't make eye contact properly. Said 'thank you' — they were already walking away.",
+    "description": "{name} dropped everything on the subway.\nDocuments, coins scattered.\n\nThe person standing next to {name} — without a word, bent down and started picking things up.\nCouldn't make eye contact properly. Said 'thank you' — they were already walking away.",
     "choices": [
       {
         "text": "Nothing special — go back to the phone.",
@@ -222,7 +222,7 @@
       },
       {
         "text": "Photograph the key pages and put it back.",
-        "result_text": "{name} snapped the essential pages.\nKnew even then that photos and reading are different."
+        "result_text": "{name} snapped the essential pages.\nHe knew even then that photos and reading are different."
       }
     ]
   },
@@ -233,11 +233,11 @@
     "choices": [
       {
         "text": "Stop and listen a while.",
-        "result_text": "Stayed for two songs. When the second one ended, someone clapped. {name} did too.\nA stranger's song — the best moment of the day."
+        "result_text": "{name} stayed for two songs. When the second one ended, someone clapped. {name} did too."
       },
       {
         "text": "Drop 1,000 won in the case.",
-        "result_text": "Put a bill in. The busker nodded once.\nNot quite gratitude — closer to respect."
+        "result_text": "{name} put a bill in. The busker nodded once.\nNot quite gratitude — closer to respect."
       },
       {
         "text": "Keep walking. Running late.",
@@ -305,7 +305,7 @@
     "choices": [
       {
         "text": "Look into nearby property carefully.",
-        "result_text": "Asked the agent. \"You're thinking of getting in?\"\nWatching lines drawn on a map — {name} wasn't sure how much to trust any of it."
+        "result_text": "{name} asked the agent. \"You're thinking of getting in?\"\nWatching lines drawn on a map — {name} wasn't sure how much to trust any of it."
       },
       {
         "text": "Walk on. That money's not mine yet.",
@@ -324,7 +324,7 @@
       },
       {
         "text": "That was then. Let it be.",
-        "result_text": "Closed the notebook. The self who wrote those things and the self now are different people.\nNot bad — just a little lonely."
+        "result_text": "{name} closed the notebook. The self who wrote those things and the self now are different people.\nNot bad — just a little lonely."
       },
       {
         "text": "Do one item on the list right now.",
@@ -358,7 +358,7 @@
       },
       {
         "text": "Just save it. That's the real gift.",
-        "result_text": "{name} hit the transfer button.\nTo savings. No fanfare — just the first investment in himself."
+        "result_text": "{name} hit the transfer button.\nTo savings."
       },
       {
         "text": "Spend some on yourself. Just this once.",

@@ -25,14 +25,14 @@
       },
       {
         "text": "Film it — I'll watch it forever",
-        "result_text": "Watched it through his phone. Half the footage came out too shaky to use.\n\nStill fine. Even in that shaky video, that version of him is still there.\nEven if he reaches Gangnam someday, this night will stay its own thing."
+        "result_text": "{name} watched it through his phone. Half the footage came out too shaky to use.\n\nStill fine. Even in that shaky video, that version of him is still there."
       }
     ]
   },
   {
     "id": "kx_photocard",
     "title": "Trading Photocards",
-    "description": "Buy an album, get one random photocard.\nGot the wrong member again.\n\nI post a 'trade/sell' notice online and meet a fan I've never seen at a cafe.\nTotal strangers, connected by a single idol's name.",
+    "description": "Buy an album, get one random photocard.\nGot the wrong member again.\n\nHe posted a 'trade/sell' notice online and met a fan he'd never seen at a café.\nTotal strangers, connected by a single idol's name.",
     "choices": [
       {
         "text": "Trade at face value, politely",
@@ -40,7 +40,7 @@
       },
       {
         "text": "Pay a premium for the card I want",
-        "result_text": "A card with a markup. Expensive, but he wants what he wants.\n\nTucked it in my wallet and felt quietly pleased.\nHe knew now — one small indulgence could carry him through a whole week."
+        "result_text": "A card with a markup. Expensive, but he wants what he wants.\n\nTucked it in his wallet and felt quietly pleased.\nHe knew now — one small indulgence could carry him through a whole week."
       }
     ]
   },
@@ -55,7 +55,7 @@
       },
       {
         "text": "Stop after two and sleep — holding onto reason",
-        "result_text": "Stopped at two episodes. Surprised himself with the restraint.\n\nLights off, lying down, too curious about the next one to sleep.\nStill, he held back for the sake of tomorrow. Maybe small restraints like this are what make five years."
+        "result_text": "{name} stopped at two episodes. Surprised himself with the restraint.\n\nLights off, lying down, too curious about the next one to sleep.\nStill, he held back for the sake of tomorrow. Maybe small restraints like this are what make five years."
       }
     ]
   }

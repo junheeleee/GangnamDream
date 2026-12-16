@@ -44,7 +44,7 @@
     "choices": [
       {
         "text": "Set up a meeting. At least hear them out.",
-        "result_text": "Met the HR contact at a café.\nActually not bad terms. Whether to move — still unclear.\nBut {name} learned something: what the market thinks this experience is worth."
+        "result_text": "{name} met the HR contact at a café.\nActually not bad terms. Whether to move — still unclear.\nBut {name} learned something: what the market thinks this experience is worth."
       },
       {
         "text": "Politely decline. Current role is the right fit.",
@@ -59,7 +59,7 @@
     "choices": [
       {
         "text": "Forget it. Act like it wasn't seen.",
-        "result_text": "{name} closed the screen.\nTried to forget. Couldn't quite.\nThe commute home felt longer."
+        "result_text": "{name} closed the screen.\nHe tried to forget. Couldn't quite.\nThe commute home felt longer."
       },
       {
         "text": "Request a formal salary review.",
@@ -131,7 +131,7 @@
     "choices": [
       {
         "text": "Just endure it. No impulsive moves.",
-        "result_text": "Went in the next morning.\nNothing changed. Another day passed."
+        "result_text": "{name} went in the next morning.\nNothing changed. Another day passed."
       },
       {
         "text": "Start planning an exit. Emotion first, strategy second.",
@@ -139,7 +139,7 @@
       },
       {
         "text": "Take a half-day. Need to stop.",
-        "result_text": "Took a half-day. Stayed home and didn't go anywhere.\nJust that. And it was enough — more than expected."
+        "result_text": "{name} took a half-day. He stayed home and didn't go anywhere.\nJust that."
       }
     ]
   },
@@ -150,7 +150,7 @@
     "choices": [
       {
         "text": "Adapt to the new manager.",
-        "result_text": "{name} started over under the new manager.\nTook time. Different style.\nManaged."
+        "result_text": "{name} started over under the new manager.\nHe took time. Different style.\nManaged."
       },
       {
         "text": "Could be my turn next — time to move.",
@@ -165,7 +165,7 @@
     "choices": [
       {
         "text": "File a formal complaint. Put it on record.",
-        "result_text": "{name} submitted the situation to HR in writing.\nThe organization got uncomfortable. But the record existed.\nThe name won't be erased from the next one."
+        "result_text": "{name} submitted the situation to HR in writing.\nThe organization got uncomfortable. But the record existed."
       },
       {
         "text": "Hand in the resignation.",

@@ -10,7 +10,7 @@
       },
       {
         "text": "Say you'll come next time, for sure.",
-        "result_text": "Said he'd come next time, definitely.\nDad said 'okay, I know you're busy.'\n\nHung up. Opened the calendar. Three days to the investment deadline.\n\nThe optimal choice."
+        "result_text": "{name} said he'd come next time, definitely.\nDad said 'okay, I know you're busy.'\n\nHung up. Opened the calendar. Three days to the investment deadline.\n\nThe optimal choice."
       }
     ]
   },
@@ -21,15 +21,15 @@
     "choices": [
       {
         "text": "Congratulate them and quietly mine for info",
-        "result_text": "Offered congratulations, picked up what I could. Made some money, but felt like I was on the outside looking in."
+        "result_text": "Offered congratulations, picked up what he could. Made some money, but felt like he was on the outside looking in."
       },
       {
         "text": "Just say you're jealous — honestly",
-        "result_text": "Said it straight. The friend actually ended up comforting him. Refreshing and a little bitter at the same time."
+        "result_text": "{name} said it straight. The friend actually ended up comforting him. Refreshing and a little bitter at the same time."
       },
       {
         "text": "Jump in and copy the trade immediately",
-        "result_text": "Followed the friend's move on the spot. People around him are starting to notice him always seem to know something."
+        "result_text": "{name} followed the friend's move on the spot. People around him are starting to notice him always seem to know something."
       },
       {
         "text": "Steer the conversation somewhere else",
@@ -44,11 +44,11 @@
     "choices": [
       {
         "text": "Scam. Block immediately.",
-        "result_text": "Called it a scam and blocked. Counted the avoided loss as a win — and somehow 40,000 won came back around."
+        "result_text": "{name} called it a scam and blocked. He counted the avoided loss as a win — and somehow 40,000 won came back around."
       },
       {
         "text": "Look for more reviews. Think it over.",
-        "result_text": "Spent a long time looking into it. Ended up doing nothing. Head full of noise."
+        "result_text": "{name} spent a long time looking into it. He ended up doing nothing. Head full of noise."
       },
       {
         "text": "Put in a small amount to test it.",
@@ -71,11 +71,11 @@
       },
       {
         "text": "Search for sleep aids.",
-        "result_text": "Looked up sleep aids. Felt a little uneasy leaving that search history behind."
+        "result_text": "{name} looked up sleep aids. He felt a little uneasy leaving that search history behind."
       },
       {
         "text": "Just power through it.",
-        "result_text": "Decided to push through. Knew the body was taking damage. No bandwidth to change it."
+        "result_text": "{name} decided to push through. He knew the body was taking damage. No bandwidth to change it."
       }
     ]
   },
@@ -99,7 +99,7 @@
     "choices": [
       {
         "text": "Focus on what time is left.",
-        "result_text": "Closed the window.\n\nNo time to think. Or rather — thinking won't change anything.\nDo what can be done right now. That's all.\n\n{name} opened the spreadsheet again. He doesn't know until the end."
+        "result_text": "{name} closed the window.\n\nNo time to think. Or rather — thinking won't change anything.\nDo what can be done right now. That's all.\n\n{name} opened the spreadsheet again. He doesn't know until the end."
       },
       {
         "text": "Slowly look back at every choice made.",
@@ -125,7 +125,7 @@
   {
     "id": "parents_bankbook",
     "title": "Their Passbook",
-    "description": "A quick trip home.\n\nDad was rummaging through a drawer and stepped away.\n{name} was tidying absently when a bank passbook appeared.\n\nKnew not to look. Looked anyway.\n\nThe balance appeared.\n\nSmaller than expected. Much smaller.\n{name} had a rough idea of what Dad earned over the years.\nAnd where it had all gone.",
+    "description": "A quick trip home.\n\nDad was rummaging through a drawer and stepped away.\n{name} was tidying absently when a bank passbook appeared.\n\nHe knew not to look. He looked anyway.\n\nThe balance appeared.\n\nSmaller than expected. Much smaller.\n{name} had a rough idea of what Dad earned over the years.\nAnd where it had all gone.",
     "choices": [
       {
         "text": "Put the passbook back. Pretend nothing happened.",
@@ -144,7 +144,7 @@
     "choices": [
       {
         "text": "Send a 'Congrats!' sticker.",
-        "result_text": "Sent the sticker.\nPut the phone down.\nLooked around the room.\n\nJealous. No more accurate word exists.\nJealous, and happy for them, and someday me too.\n\nThat all three of those can be true at the same time felt, somehow, exhausting."
+        "result_text": "{name} sent the sticker.\nHe put the phone down.\nHe looked around the room.\n\nJealous. No more accurate word exists.\nJealous, and happy for them, and someday me too.\n\nThat all three of those can be true at the same time felt, somehow, exhausting."
       },
       {
         "text": "Mute notifications. Flip the phone face-down.",
@@ -163,7 +163,7 @@
       },
       {
         "text": "Pretend not to see him. Keep walking.",
-        "result_text": "Kept walking.\n\nFifty meters on, wondered if he'd looked back.\nDidn't turn around.\n\nThat it was the comfortable choice — felt, somehow, melancholy."
+        "result_text": "{name} kept walking.\n\nFifty meters on, wondered if he'd looked back.\nDidn't turn around.\n\nThat it was the comfortable choice — felt, somehow, melancholy."
       }
     ]
   },
@@ -208,7 +208,7 @@
       },
       {
         "text": "Give the answer he wants: 'Seoul is worth it. There are so many opportunities.'",
-        "result_text": "The friend replied, 'Seriously, that's impressive.'\n\nThe word felt wrong.\nAfter the call, {name} wondered whether he stayed because Seoul was good, or because leaving felt impossible.\n\nOne of those had to be true."
+        "result_text": "The friend replied, 'Seriously, that's impressive.'\n\nThe word felt wrong.\nAfter the call, {name} wondered whether he stayed because Seoul was good, or because leaving felt impossible."
       }
     ]
   },
@@ -234,11 +234,11 @@
     "choices": [
       {
         "text": "Throw it out. No time to be tied to the past.",
-        "result_text": "Closed the box. Put it in recycling.\n\nThose things from before — gone.\n\nNot regretful. A little regretful.\nBoth of those were true at the same time.\n\nLooking forward doesn't mean erasing the past.\nIt just means looking forward."
+        "result_text": "{name} closed the box. He put it in recycling.\n\nThose things from before — gone.\n\nNot regretful. A little regretful.\nBoth of those were true at the same time.\n\nLooking forward doesn't mean erasing the past.\nIt just means looking forward."
       },
       {
         "text": "Take a look. Then put them back.",
-        "result_text": "Put the box in a corner of the new place.\n\nSomeday, these things will come out again.\nWhat will this present moment look like from there?\n\nFor now, just have to live."
+        "result_text": "{name} put the box in a corner of the new place.\n\nSomeday, these things will come out again.\nWhat will this present moment look like from there?\n\nFor now, just have to live."
       }
     ]
   },
@@ -249,11 +249,11 @@
     "choices": [
       {
         "text": "Figure out how to save even a little more.",
-        "result_text": "Decided to cut back on food. One fewer coffee.\n\nSaved 50,000 won.\n\n50,000 won seems small.\nBut that's 600,000 won in a year.\n6 million won in ten.\n\nThe face doing that math — sometimes, felt a little sorry for it."
+        "result_text": "{name} decided to cut back on food. One fewer coffee.\n\nSaved 50,000 won.\n\n50,000 won seems small.\nBut that's 600,000 won in a year.\n6 million won in ten.\n\nThe face doing that math — sometimes, felt a little sorry for it."
       },
       {
         "text": "Eat something good today. Invest in yourself.",
-        "result_text": "Went out. Ate well.\nGood. 30,000 won.\nWorth it. A little not worth it.\n\nBoth of those coexisted through the whole meal.\n\nNext month will be better.\nDecided to believe that."
+        "result_text": "{name} went out. He ate well.\nGood. 30,000 won.\nWorth it. A little not worth it.\n\nBoth of those coexisted through the whole meal.\n\nNext month will be better.\nDecided to believe that."
       }
     ]
   },
@@ -596,7 +596,7 @@
       },
       {
         "text": "Like the post and close the app",
-        "result_text": "He tapped the heart.\nScrolled to the next post.\nThat one post lingered in his mind for two days."
+        "result_text": "He tapped the heart.\nHe scrolled to the next post.\nThat one post lingered in his mind for two days."
       },
       {
         "text": "Open a brokerage account right now",
@@ -995,7 +995,7 @@
     "choices": [
       {
         "text": "Study three hours a day starting today",
-        "result_text": "Passed two weeks later. He hadn't realized how good it would feel to actually accomplish something."
+        "result_text": "{name} passed two weeks later. He hadn't realized how good it would feel to actually accomplish something."
       },
       {
         "text": "Give up on this one and aim for the next exam",
@@ -1090,7 +1090,7 @@
     "choices": [
       {
         "text": "Decide to take the whole day completely off",
-        "result_text": "He did nothing. Turned off YouTube too. The silence felt uncomfortable at first, then peaceful."
+        "result_text": "He did nothing. He turned off YouTube too. The silence felt uncomfortable at first, then peaceful."
       },
       {
         "text": "Push through the to-do list anyway",
@@ -1151,7 +1151,7 @@
       },
       {
         "text": "Resolve to create an emergency fund",
-        "result_text": "He set up a 50,000 won monthly auto-transfer. Small, but it's a start."
+        "result_text": "He set up a 50,000 won monthly auto-transfer."
       },
       {
         "text": "Trust that next month will be different",
@@ -1223,7 +1223,7 @@
       },
       {
         "text": "Decline — the risk is too high right now",
-        "result_text": "He declined politely. His current situation can't absorb that kind of risk. Another opportunity will come."
+        "result_text": "He declined politely. His current situation can't absorb that kind of risk."
       }
     ]
   },
@@ -1340,11 +1340,11 @@
       },
       {
         "text": "Set a moderate goal — cut spending by 50%.",
-        "result_text": "Cut half the usual spending. Not perfect, but sustainable. Small discipline stacks up."
+        "result_text": "{name} cut half the usual spending. Not perfect, but sustainable. Small discipline stacks up."
       },
       {
         "text": "Give up — restricting this much is too stressful.",
-        "result_text": "Decided not to. Frugality that kills morale isn't real frugality."
+        "result_text": "{name} decided not to. Frugality that kills morale isn't real frugality."
       }
     ]
   },
@@ -1401,7 +1401,7 @@
       },
       {
         "text": "Resolve to increase income through a side gig or investments",
-        "result_text": "A resolution alone creates direction. Next month might look a little different."
+        "result_text": "{name} wrote “look into side work” in next month's box on the calendar."
       }
     ]
   },
@@ -1464,8 +1464,8 @@
         "result_text": "Not losing is also a strategy.\nHe decided to spend the final year reinforcing what he'd built."
       },
       {
-        "text": "You're starting to think Gangnam isn't everything",
-        "result_text": "There are things he only sees after running five years.\nWhere the finish line is — maybe that was his to decide."
+        "text": "Begin to think Gangnam isn't everything",
+        "result_text": "At the top of his phone notes, {name} found “38, three billion won” and added a question mark."
       }
     ]
   },
@@ -1487,7 +1487,7 @@
   {
     "id": "lottery_result",
     "title": "Saturday Night, 9 PM",
-    "description": "Saturday night, 9 PM. He opened the lotto app.\nChecked the numbers.\n\n...3 matches. 5th prize. 5,000 won.\n\nAt first he laughed. Then it was just absurd.\nThen funny again.\n\n5,000 won. A 1,000 won investment, 5x return.\nROI of 400%.\n\n{name} couldn't tell anyone that night.\nToo ridiculous.",
+    "description": "Saturday night, 9 PM. He opened the lotto app.\nHe checked the numbers.\n\n...3 matches. 5th prize. 5,000 won.\n\nAt first he laughed. Then it was just absurd.\nThen funny again.\n\n5,000 won. A 1,000 won investment, 5x return.\nROI of 400%.\n\n{name} couldn't tell anyone that night.\nToo ridiculous.",
     "choices": [
       {
         "text": "Get some chicken tomorrow. (+4,000 won net profit)",
@@ -1498,7 +1498,7 @@
   {
     "id": "chapter_break_turn15",
     "title": "15 Months in Seoul",
-    "description": "Fifteen months since he came to Seoul.\n\nToday a hometown friend posted on social media.\n'Finally got the apartment lottery! Moving in two years' — 147 likes.\n\n{name} closed the screen. Opened it again. Closed it again.\n\nThe distance left to Gangnam was a number he knew.\nToday, for the first time, that number felt real.",
+    "description": "Fifteen months since he came to Seoul.\n\nToday a hometown friend posted on social media.\n'Finally got the apartment lottery! Moving in two years' — 147 likes.\n\n{name} closed the screen. He opened it again. He closed it again.\n\nThe distance left to Gangnam was a number he knew.\nToday, for the first time, that number felt real.",
     "choices": [
       {
         "text": "Leave a congratulations comment. Genuinely.",
@@ -1608,7 +1608,7 @@
       },
       {
         "text": "I don't know.",
-        "result_text": "He doesn't know.\n\nHe's not sure what happiness is. No reference point.\nWill he know once he's hit his goal? Or will he still not know then?\n\nNot knowing was the most honest answer tonight."
+        "result_text": "He doesn't know.\n\nHe's not sure what happiness is. No reference point.\nWill he know once he's hit his goal? Or will he still not know then?"
       },
       {
         "text": "No.",
@@ -1646,7 +1646,7 @@
       },
       {
         "text": "Call it a night. Finish the report in the morning.",
-        "result_text": "He shut the computer off.\nMade a plan to come in early.\nThe night air was cold outside."
+        "result_text": "He shut the computer off.\nHe made a plan to come in early.\nThe night air was cold outside."
       }
     ]
   },
@@ -1680,7 +1680,7 @@
       },
       {
         "text": "Pour another drink. Tonight, you just drink.",
-        "result_text": "He refilled the soju glass.\nSat next to the senior and just drank.\nDecided not to think tonight."
+        "result_text": "He refilled the soju glass.\nHe sat next to the senior and just drank.\nHe decided not to think tonight."
       }
     ]
   },
@@ -1807,7 +1807,7 @@
     "choices": [
       {
         "text": "Spray and pray — apply to everything in sight",
-        "result_text": "Applied to 15 listings. Copy-paste cover letters, just changed the company name.\nNot a bad strategy. It's a numbers game.\nResults usually come back about two weeks later."
+        "result_text": "{name} applied to 15 listings. Copy-paste cover letters, just changed the company name.\nNot a bad strategy. It's a numbers game.\nResults usually come back about two weeks later."
       },
       {
         "text": "Focus on one and polish the cover letter",
@@ -1845,7 +1845,7 @@
       },
       {
         "text": "Go, but without any expectations.",
-        "result_text": "Went without expectations, came back without expectations. But the walk home didn't feel like walking alone. Strangely, the mood was good."
+        "result_text": "{name} went without expectations, came back without expectations. But the walk home didn't feel like walking alone. Strangely, the mood was good."
       }
     ]
   },
@@ -1898,7 +1898,7 @@
       },
       {
         "text": "Polish it a bit. Everyone does that, they say.",
-        "result_text": "Made it sound good. Got a match. Already tired before meeting them. Do I have to keep up this version of myself?"
+        "result_text": "{name} made it sound good. He got a match. Already tired before meeting them. Do I have to keep up this version of myself?"
       },
       {
         "text": "Download it, then delete it ten minutes later.",
@@ -1917,11 +1917,11 @@
       },
       {
         "text": "Learn from YouTube for free.",
-        "result_text": "Found a YouTube channel. Fifteen minutes a day. Slower than a school, but free. Right for his situation now."
+        "result_text": "{name} found a YouTube channel. Fifteen minutes a day. Slower than a school, but free. Right for his situation now."
       },
       {
         "text": "Not now. Once you're settled.",
-        "result_text": "Decided later. When exactly 'later' is — unclear. Something else comes first now."
+        "result_text": "{name} decided later. When exactly 'later' is — unclear. Something else comes first now."
       }
     ]
   },
@@ -1932,11 +1932,11 @@
     "choices": [
       {
         "text": "Buy it. 1,900 won investment.",
-        "result_text": "Paid. Got through 3 sessions. It's interesting. Not sure if he'll finish it — but he started."
+        "result_text": "{name} paid. He got through 3 sessions. It's interesting. Not sure if he'll finish it — but he started."
       },
       {
         "text": "Buy it and set a goal to complete it all.",
-        "result_text": "Paid and blocked it in the calendar. 'Complete in one week.' Goals change how he act. Got through 5 sessions."
+        "result_text": "{name} paid and blocked it in the calendar. 'Complete in one week.' Goals change how he act. Got through 5 sessions."
       },
       {
         "text": "You'll probably never finish it anyway. Don't buy.",
@@ -1974,7 +1974,7 @@
       },
       {
         "text": "Delete the app. Pointless notifications.",
-        "result_text": "Deleted. He didn't like being pulled in by badge rewards. If he really needs it, he'll re-download."
+        "result_text": "{name} deleted. He didn't like being pulled in by badge rewards. If he really needs it, he'll re-download."
       },
       {
         "text": "Just do it today. Tomorrow is unknown.",
@@ -1988,7 +1988,7 @@
     "description": "Was up all night doing something. Couldn't sleep.\n\nWoke up with a heavy head.\nThis has been going on for three days now.",
     "choices": [
       {
-        "result_text": "Seven hours. First time in a while.\nNext day my head felt different. So this was the normal state.",
+        "result_text": "Seven hours. First time in a while.\nNext day his head felt different. So this was the normal state.",
         "text": "Tonight I sleep early, no excuses"
       },
       {
@@ -2000,14 +2000,14 @@
   {
     "id": "health_exercise_choice",
     "title": "To Work Out or Not",
-    "description": "Made it all the way to the gym door.\n\nGo in or not. He was tired.\nBut he's lost count of how many times he's used that excuse to skip.",
+    "description": "{name} made it all the way to the gym door.\n\nGo in or not. He was tired.\nBut he's lost count of how many times he's used that excuse to skip.",
     "choices": [
       {
         "result_text": "Thirty minutes. The first ten were the hardest.\nOn the way out he thought — yeah, glad he came.",
         "text": "Go in"
       },
       {
-        "result_text": "Came home. Lay down.\nFigured he'd go next time. Always did.",
+        "result_text": "{name} came home. He lay down.\nFigured he'd go next time. Always did.",
         "text": "Rest today"
       }
     ]
@@ -2022,7 +2022,7 @@
         "text": "Go out and eat something"
       },
       {
-        "result_text": "Decided to eat in the morning instead.\nMaybe his body felt a little lighter, maybe not.",
+        "result_text": "{name} decided to eat in the morning instead.\nMaybe his body felt a little lighter, maybe not.",
         "text": "Just sleep"
       }
     ]
@@ -2030,7 +2030,7 @@
   {
     "id": "health_back_pain",
     "title": "Lower Back",
-    "description": "His lower back hurt.\n\nThought it was odd at first, but now it's stiff every morning.\nThe goshiwon mattress? His posture? His age?\n\nHe's thirty-three.",
+    "description": "His lower back hurt.\n\nHe thought it was odd at first, but now it's stiff every morning.\nThe goshiwon mattress? His posture? His age?\n\nHe's thirty-three.",
     "choices": [
       {
         "result_text": "Orthopedics. X-ray. 50,000 won.\nMuscle tension, they said. Stretch more, they said.\n50,000-won advice, but it put his mind at ease.",
@@ -2041,7 +2041,7 @@
         "text": "Just endure it — too busy"
       },
       {
-        "result_text": "Looked up back stretches on YouTube.\nTen minutes. Felt a little better.",
+        "result_text": "{name} looked up back stretches on YouTube.\nTen minutes. Felt a little better.",
         "text": "At least stretch"
       }
     ]
@@ -2056,7 +2056,7 @@
         "text": "Buy medicine and rest up"
       },
       {
-        "result_text": "Pushed through. It took a week.\nMore things fell apart in the meantime.",
+        "result_text": "{name} pushed through. It took a week.\nMore things fell apart in the meantime.",
         "text": "Push through and keep going"
       }
     ]
@@ -2067,11 +2067,11 @@
     "description": "A text about the national health checkup arrived.\n\nHe was eligible this year. Free.\n\n{name} saw the text and swiped it away. Too much hassle.\nBut he couldn't remember the last time he got checked.",
     "choices": [
       {
-        "result_text": "Booked the hospital. Blood test. Chest X-ray.\nWhen they said 'all clear,' the relief was bigger than expected.\nThought he wasn't worried about his health — turns out he was.",
+        "result_text": "{name} booked the hospital. Blood test. Chest X-ray.\nWhen they said 'all clear,' the relief was bigger than expected.\nThought he wasn't worried about his health — turns out he was.",
         "text": "Make an appointment"
       },
       {
-        "result_text": "Thought, later.\nThe text slid down beneath the ads.",
+        "result_text": "{name} thought, later.\nThe text slid down beneath the ads.",
         "text": "Later"
       }
     ]
@@ -2079,14 +2079,14 @@
   {
     "id": "health_eye_strain",
     "title": "My Eyes Are Killing Me",
-    "description": "Stared at his phone too long and his eyes stung.\n\nA screen-time alert popped up. 7 hours 48 minutes today.\n\nHow did it come to this. He didn't even really do anything.",
+    "description": "{name} stared at his phone too long and his eyes stung.\n\nA screen-time alert popped up. 7 hours 48 minutes today.\n\nHow did it come to this. He didn't even really do anything.",
     "choices": [
       {
-        "result_text": "Turned the phone off at ten and read a book.\nThe first ten minutes his hand kept reaching for the phone.\nThirty minutes later he was just reading.",
+        "result_text": "{name} turned the phone off at ten and read a book.\nThe first ten minutes his hand kept reaching for the phone.\nThirty minutes later he was just reading.",
         "text": "Turn the phone off early tonight"
       },
       {
-        "result_text": "Said he'd do a little more, but nothing useful came of it.\nLay down to sleep and his eyes kept blinking.",
+        "result_text": "{name} said he'd do a little more, but nothing useful came of it.\nHe lay down to sleep and his eyes kept blinking.",
         "text": "Do a little more"
       }
     ]
@@ -2097,7 +2097,7 @@
     "description": "One side of his head throbbed.\n\nA stress migraine. Comes once or twice a month.\n\n{name} knew where the painkillers were. Inner pocket of the bag.",
     "choices": [
       {
-        "result_text": "Lay down for twenty minutes. Felt better when he got up.\nIt was the body's way of telling him to rest.",
+        "result_text": "{name} lay down for twenty minutes. He felt better when he got up.\nIt was the body's way of telling him to rest.",
         "text": "Take medicine and lie down a bit"
       },
       {
@@ -2109,10 +2109,10 @@
   {
     "id": "health_diet_choice",
     "title": "What to Eat",
-    "description": "Lunchtime. {name} stepped outside.\n\nLeft: gukbap, 7,000 won. Right: convenience-store lunchbox, 4,500 won.\nStraight ahead: 24-hour half-and-half chicken, 17,000 won.\n\nNever thought one meal in Seoul could be this complicated.",
+    "description": "Lunchtime. {name} stepped outside.\n\nHe left: gukbap, 7,000 won. Right: convenience-store lunchbox, 4,500 won.\nStraight ahead: 24-hour half-and-half chicken, 17,000 won.\n\nNever thought one meal in Seoul could be this complicated.",
     "choices": [
       {
-        "result_text": "A hot bowl of gukbap.\nWarmed me up. Worth the 7,000 won.",
+        "result_text": "A hot bowl of gukbap.\nWarmed him up. Worth the 7,000 won.",
         "text": "Gukbap — take care of myself"
       },
       {
@@ -2127,7 +2127,7 @@
     "description": "One of those days he didn't want to do anything.\n\nThere were things to do. But his body wouldn't move.\nOutside the blanket felt too far.\n\n{name} thought: is this burnout?",
     "choices": [
       {
-        "result_text": "Spent the whole day under the blanket.\nGuilt at first, then after a while it was okay.\nTomorrow felt like it'd be different.",
+        "result_text": "{name} spent the whole day under the blanket.\nGuilt at first, then after a while it was okay.\nTomorrow felt like it'd be different.",
         "text": "Take the day off. For real"
       },
       {
@@ -2146,7 +2146,7 @@
         "text": "Just pick somewhere and be done"
       },
       {
-        "result_text": "Ended up at the gukbap place and was five minutes late.\nThe team lead saw. Said nothing, because he was late too.",
+        "result_text": "{name} ended up at the gukbap place and was five minutes late.\nThe team lead saw. Said nothing, because he was late too.",
         "text": "Keep debating"
       }
     ]
@@ -2154,14 +2154,14 @@
   {
     "id": "comedy_elevator_awkward",
     "title": "Elevator to the 2nd Floor",
-    "description": "Got on the elevator alone.\n\nPressed the button for the 2nd floor.\n\nThe moment the doors closed, he realized the stairs would've been faster.\nToo late.\n\n{name} faced forward. Waited for the number to change from 1 to 2.",
+    "description": "{name} got on the elevator alone.\n\nHe pressed the button for the 2nd floor.\n\nThe moment the doors closed, he realized the stairs would've been faster.\nToo late.\n\n{name} faced forward. He waited for the number to change from 1 to 2.",
     "choices": [
       {
         "result_text": "2nd floor. Doors opened.\nNo one there. A relief.",
         "text": "Just ride it — already on"
       },
       {
-        "result_text": "Made a vow.\nTook the elevator again the next day.",
+        "result_text": "{name} made a vow.\nHe took the elevator again the next day.",
         "text": "Use the stairs next time (a vow)"
       }
     ]
@@ -2169,7 +2169,7 @@
   {
     "id": "comedy_office_printer",
     "title": "War With the Printer",
-    "description": "The printer wouldn't work.\n\nPower on. Connected. But not working.\n\nOff and on. Reinstalled the driver. Connected by USB. Reconnected by Wi-Fi.\nThirty minutes passed.\n\nThe assistant manager next to me came over. Pressed one button. It worked.",
+    "description": "The printer wouldn't work.\n\nPower on. Connected. But not working.\n\nOff and on. Reinstalled the driver. Connected by USB. Reconnected by Wi-Fi.\nThirty minutes passed.\n\nThe assistant manager next to him came over. Pressed one button. It worked.",
     "choices": [
       {
         "result_text": "The assistant manager grinned and left.\n{name} made a note of that button.",
@@ -2184,14 +2184,14 @@
   {
     "id": "comedy_convenience_1plus1",
     "title": "The 1+1 Trap",
-    "description": "Went to the convenience store.\n\nWent in for one rice ball,\nThen found a buy-one-get-one sale.\n\nSnacks. Drinks. Ice cream. Cup ramyeon.\n\nAt the register he was holding five things.\nOriginally 3,500 won, but it rang up 11,000.",
+    "description": "{name} went to the convenience store.\n\nWent in for one rice ball,\nThen found a buy-one-get-one sale.\n\nSnacks. Drinks. Ice cream. Cup ramyeon.\n\nAt the register he was holding five things.\nOriginally 3,500 won, but it rang up 11,000.",
     "choices": [
       {
         "result_text": "Have to buy it. 1+1 must be bought.\nGot home, opened the fridge. Already had two of the same thing.",
         "text": "Buy it all — 1+1 cannot be refused"
       },
       {
-        "result_text": "Paid just the 3,500 won.\nKept thinking about the 1+1 on the way out.\nNot sure if he did the right thing.",
+        "result_text": "{name} paid just the 3,500 won.\nHe kept thinking about the 1+1 on the way out.\nNot sure if he did the right thing.",
         "text": "Buy only what I came for"
       }
     ]
@@ -2202,7 +2202,7 @@
     "description": "There was an empty seat on the subway.\n\n{name} and the person beside he spotted it at the same time.\n\nA half-second exchange of glances.",
     "choices": [
       {
-        "result_text": "Sat down. The other person sat right next to him.\nBoth pulled out our phones. Seoul.",
+        "result_text": "{name} sat down. The other person sat right next to him.\nBoth pulled out our phones. Seoul.",
         "text": "Sit down"
       },
       {
@@ -2217,7 +2217,7 @@
     "description": "200 messages had piled up in the company group chat.\n\nChecked at lunch — they were all reactions to one notice the team lead posted at 9 AM.\n\n\"Thank you\" \"Noted\" \"Understood\"\n\n198 of them.\n\n{name} wondered if he had to send one too.",
     "choices": [
       {
-        "result_text": "Sent it. The 199th 'Noted.'\nThe team lead replied with an emoji.",
+        "result_text": "{name} sent it. The 199th 'Noted.'\nThe team lead replied with an emoji.",
         "text": "Send 'Noted'"
       },
       {
@@ -2229,14 +2229,14 @@
   {
     "id": "comedy_cafe_seat_war",
     "title": "Café Seat Wars",
-    "description": "Walked into a café.\n\nNo seats. Of the 15 tables, 12 had no people — just belongings.\n\nThe belongings were waiting for their owners.\nProbably.",
+    "description": "{name} walked into a café.\n\nNo seats. Of the 15 tables, 12 had no people — just belongings.\n\nThe belongings were waiting for their owners.\nProbably.",
     "choices": [
       {
-        "result_text": "Waited 30 minutes by a table with stuff on it. The owner came back. Said they'd gone to the bathroom.\nA 30-minute bathroom break.",
+        "result_text": "{name} waited 30 minutes by a table with stuff on it. The owner came back. Said they'd gone to the bathroom.\nA 30-minute bathroom break.",
         "text": "Wait beside a table with belongings"
       },
       {
-        "result_text": "Went to another café. Same situation there.\nBut he snagged a window seat. Felt like a win.",
+        "result_text": "{name} went to another café. Same situation there.\nBut he snagged a window seat. Felt like a win.",
         "text": "Go to another café"
       }
     ]
@@ -2247,11 +2247,11 @@
     "description": "Dozed off on the subway and got off at the wrong stop.\n\nWhen he opened his eyes, the doors were closing.\n\nThe station name was different. Two stops past his.",
     "choices": [
       {
-        "result_text": "Waited six minutes for the next train, smiling. No big deal.\nSome days are like this.",
+        "result_text": "{name} waited six minutes for the next train, smiling. No big deal.\nSome days are like this.",
         "text": "Smile and wait for the next train"
       },
       {
-        "result_text": "Got angry at himself. Figured he'd lost six minutes.\nLater, he never once thought about those six minutes again.",
+        "result_text": "{name} got angry at himself. Figured he'd lost six minutes.\nLater, he never once thought about those six minutes again.",
         "text": "Get angry at myself"
       }
     ]
@@ -2259,14 +2259,14 @@
   {
     "id": "comedy_autocorrect",
     "title": "Betrayed by Autocorrect",
-    "description": "Sent a text, then looked again.\n\n\"Are you free for a meeting tomorrow\"\nwent out as \"Are you free for a meating tomorrow.\"\n\nThe other person had already read it.",
+    "description": "{name} sent a text, then looked again.\n\n\"Are you free for a meeting tomorrow\"\nwent out as \"Are you free for a meating tomorrow.\"\n\nThe other person had already read it.",
     "choices": [
       {
         "result_text": "\"*meeting, sorry T_T\"\nThe other person replied 'lol.'\nMight have come across as human.",
         "text": "Send a correction right away"
       },
       {
-        "result_text": "Said nothing.\nThe other person said nothing either.\nThe meeting got scheduled.",
+        "result_text": "{name} said nothing.\nThe other person said nothing either.\nThe meeting got scheduled.",
         "text": "Let it go — context makes it clear"
       }
     ]

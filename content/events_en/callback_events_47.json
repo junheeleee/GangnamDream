@@ -175,7 +175,7 @@
       },
       {
         "text": "Just a line to check in — send it calmly",
-        "result_text": "Sent a single line asking how she was.\n\nNo telling if a reply comes. But it beat only burying it."
+        "result_text": "{name} sent a single line asking how she was.\n\nNo telling if a reply comes. But it beat only burying it."
       }
     ]
   },

@@ -55,7 +55,7 @@
       },
       {
         "text": "Watch a bit longer",
-        "result_text": "Watched one more month.\nSimilar results."
+        "result_text": "{name} watched one more month.\nSimilar results."
       }
     ]
   },

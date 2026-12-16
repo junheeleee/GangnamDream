@@ -19,7 +19,7 @@
   {
     "id": "arc_pre_ending_winter",
     "title": "The Fifth Winter",
-    "description": "The fifth winter came.\n\n{name} opened the assets screen. Closed it. Didn't open it again.\n\nIt wasn't 3 billion. That much was clear now.\nIt wasn't a number the remaining weeks could turn around.\n\nThe goal he'd set five years ago: Gangnam. Those words felt far away now.\nWas it failure? The question rose, and strangely didn't linger long.\n\nSnow began to fall beyond the window of the room where he now lived.\nTonight this place was unmistakably {name}'s own.\n",
+    "description": "The fifth winter came.\n\n{name} opened the assets screen. He closed it. Didn't open it again.\n\nIt wasn't 3 billion. That much was clear now.\nIt wasn't a number the remaining weeks could turn around.\n\nThe goal he'd set five years ago: Gangnam. Those words felt far away now.\nWas it failure? The question rose, and strangely didn't linger long.\n\nSnow began to fall beyond the window of the room where he now lived.\nTonight this place was unmistakably {name}'s own.\n",
     "description_low_mental": "The fifth winter.\n\n{name} didn't even have the strength to open the assets screen.\n\nNot 3 billion. Gangnam was far.\nThe fact pressed on his chest — and what scared him more was how used to the weight he'd become.\n\nWhen did it get like this.\nA life where just getting up burned all of the day's energy.\n\nOutside, snow fell.\n{name} watched it for a long time. Thinking nothing.",
     "choices": [
       {
@@ -266,11 +266,11 @@
     },
     "choices": [
       {
-        "text": "Keep the original thirty-one seconds and send it to no one",
+        "text": "Keep the thirty-one-second recording as it is and send it to no one",
         "result_text": "{name} checked the filename and its 00:31 runtime, then closed the screen. The original stayed on his phone, untouched.\n\nHe didn't press share. Even after the screen went off, thirty-one seconds of his own voice stayed in his ear."
       },
       {
-        "text": "Delete the original and keep only the deletion time",
+        "text": "Delete the recording and write down only when he deleted it",
         "result_text": "{name} deleted the 00:31 original. In place of the file, he wrote down only the time when he confirmed the deletion."
       }
     ]
@@ -448,7 +448,7 @@
     },
     "choices": [
       {
-        "text": "Compare both files through the final page, then send the same original in order.",
+        "text": "Check both files against each other to the last page, then send the same file to each in turn.",
         "result_text": "After confirming page 7 of 7, {name} sent the file to Sangchul, then the identical file to Daeun two minutes later. To Sangchul he added, 'Record that the proposer and reviewer are the same person.' To Daeun: 'I did not remove the page with your name.'\n\nNo answer appeared. The same filename and two sent times remained beneath the message bubbles. {name} did not slide a blank cover sheet between them."
       }
     ]
@@ -459,7 +459,7 @@
     "description": "On the landing outside the old office, {name} reopened the two documents Sangchul had returned. The red circle joined the guarantee PDF's liability clause to the proposal's consenting-party field; separate the pages, and only half remained on each. No time had been written on the cover. The copier downstairs was already dark.\n\nA paper cup struck the bin behind the door, but Sangchul did not come out again. {name} needed one frame to hold both the dangerous clause and the fact that the man who had identified it was also the proposer.\n\nThe camera square caught both pages and the current capture time. The red line stayed unbroken at the center of the screen.",
     "choices": [
       {
-        "text": "Align both pages and preserve the red circle and current capture time in one frame.",
+        "text": "Lay the two pages side by side and photograph them with the red circle in view.",
         "result_text": "{name} did not tape the guarantee PDF to the proposal. To leave no claim that he had altered the originals, he photographed the pages together, then each original separately.\n\nHe named the file PROPOSER REVIEW — RISK CLAUSE, not SANGCHUL REVIEW. When the stairwell light went out, only the red line and capture time remained bright on the screen."
       }
     ]
@@ -470,7 +470,7 @@
     "description": "Even after the meeting ended, Daeun's handwritten sheet was not attached to the contract. In black ink it held the permitted scope, its end date, and the sentence, 'I do not consent beyond this range.' There were only two figures: 200 million won, and 2.8 million won a month copied from her employment certificate. Under the end date she had written: until the balance is paid. Sangchul's unverified clauses appeared below in a different hand. Jaehyuk's guarantee PDF lay in a separate stack.\n\nDaeun picked up a clear clip. \"Keep this separate from the contract. I wrote down what you can use my name for. The end date is on there, too.\"\n\n{name} matched the page counts on the four copies. One original remained at the center of the table, the rounded back of the clip catching the ceiling light.",
     "choices": [
       {
-        "text": "Keep the handwritten original separate from the contract, preserved by its own clip and capture time.",
+        "text": "Keep the sheet Daeun wrote by hand off the contract, clip it separately, and take a photo of it.",
         "result_text": "{name} wrote the same time at the lower-right corner of Daeun's sheet and on the contract cover, but did not staple them together. Daeun checked the photograph herself with every handwritten line visible. Sangchul initialed only beside the clauses he had not verified. No one added a signature to Jaehyuk's PDF.\n\nAfter four copies disappeared into four bags, one clear clip remained on the empty table, holding the distance between the original and the contract exactly as it was."
       }
     ]
@@ -498,7 +498,7 @@
         "result_text": "{name} did not press Submit. He turned the application back toward the clerk, who stamped WITHDRAWN in red and wrote the time the window closed.\n\nThe queue ticket and the receipt for the copies were still there. Daeun looked at the dry ink of the stamp. “I know you decided not to file it. But we both waited here today.”"
       },
       {
-        "text": "File only a lower limit under his own responsibility",
+        "text": "Apply only for a lower limit he can carry in his own name",
         "result_text": "The clerk removed every field requiring another person's new consent and left only the lower limit {name} would carry. When he signed, the clerk marked the cover LIMITED FILING. The copy held that limit and the submitter's name; Daeun's hand never touched the blue pen."
       },
       {
@@ -532,7 +532,7 @@
   },
   {
     "id": "arc_y5_people_verdict_daeun_exact",
-    "title": "Daeun's Time, Minseo's Procedure",
+    "title": "The Evenings Daeun Gave",
     "description": "Minseo sat down. Daeun counted on her fingers. “There was the evening of the meeting. Oh, and the night I spent just reading all this.”\n\nMinseo pointed to the last mark on the paperwork from the counter. “That’s the last thing I can verify from this.” {name} opened his notebook and looked at them both.",
     "chapter5_finale_reads": {
       "texts": [
@@ -609,7 +609,7 @@
     "choices": [
       {"text": "Fix Jiyeon's liability cap as a number and strike every amount above it.", "result_text": "Jiyeon wrote one joint-liability cap and its end date on the same line, then struck the amounts above it. {name} copied into his notebook the lower limit Sangchul recalculated.\n\nThe amount Sangchul could offer fell, while Jaehyuk's guarantee cap did not change. Minseo checked Jiyeon's figure against the end of the clause and left one gray verification mark. Jiyeon kept the pen before her instead of returning it."},
       {"text": "Make consent valid only after Minseo completes independent review.", "result_text": "Jiyeon wrote ONLY AFTER MINSEO'S REVIEW IS COMPLETE above the name field. Minseo read the three open clauses and the time each required.\n\nThe review could not finish before tonight's lock. Sangchul said the day's terms might disappear, but Jiyeon did not erase the sentence. {name} watched the empty completion time rather than the shrinking clock. The gray boxes remained."},
-      {"text": "Keep Jiyeon's original and Minseo's review copy, and place Sangchul's identical copy within the destruction scope.", "result_text": "Jiyeon allowed only her own copy and one bearing Minseo's review marks to remain. Sangchul's one identical copy went onto a numbered destruction list.\n\n{name} lost one backup document he might have reopened later. Sangchul checked the count, and Minseo wrote down the first and last sentences for comparison before destruction. Jiyeon pressed the sentence refusing anything beyond scope once more."}
+      {"text": "After the review, keep only the sheet Jiyeon wrote and Minseo's reviewed copy, and agree to destroy the identical copy Sangchul holds.", "result_text": "Jiyeon allowed only her own copy and one bearing Minseo's review marks to remain. Sangchul's one identical copy went onto a numbered destruction list.\n\n{name} lost one backup document he might have reopened later. Sangchul checked the count, and Minseo wrote down the first and last sentences for comparison before destruction. Jiyeon pressed the sentence refusing anything beyond scope once more."}
     ]
   },
   {
@@ -617,7 +617,7 @@
     "title": "Gray Marks and Jiyeon's Hand",
     "description": "After the meeting, three kinds of marks remained on the table: Jiyeon's limited consent and refusal beyond it, Minseo's gray boxes separating verified from unverified lines, and a first-and-last-page comparison showing the three copies shared one original. Jiyeon's limited consent held three figures: 300 million won, the balance date, and 4.2 million won a month, documented from her brokerage income.\n\n{name} aligned only the upper corners of Jiyeon's original, Minseo's review sheet, and the matching-copy comparison. Sangchul's calculations and Jaehyuk's guarantee PDF remained open at opposite ends of the table, a handspan from the clear clip.\n\nOne clear clip held only Jiyeon's original, Minseo's review sheet, and that comparison. The wall clock had crossed into the next minute. The final stroke of the refusal remained visible beneath the clip.",
     "choices": [
-      {"text": "Preserve only Jiyeon's original, Minseo's review sheet, and the matching-copy comparison under one clip.", "result_text": "{name} aligned the upper corners and attached the clear clip. Jiyeon's limited consent went first, Minseo's gray-marked review second, and the same-original confirmation with its preservation time last.\n\nThe clip held only the three pages that remained when the meeting ended. Sangchul's calculations and Jaehyuk's PDF returned to their own files. Jiyeon pressed the clip once, then turned the packet until her original faced her."}
+      {"text": "Clip together only the sheet Jiyeon wrote, Minseo's review notes, and the side-by-side check.", "result_text": "{name} aligned the upper corners and attached the clear clip. Jiyeon's limited consent went first, Minseo's gray-marked review second, and the same-original confirmation with its preservation time last.\n\nThe clip held only the three pages that remained when the meeting ended. Sangchul's calculations and Jaehyuk's PDF returned to their own files. Jiyeon pressed the clip once, then turned the packet until her original faced her."}
     ]
   },
   {
@@ -625,9 +625,9 @@
     "title": "Jiyeon's Name at the Filing Counter",
     "description": "The blue pen at the filing counter was tethered by a short metal chain. Jiyeon stood opposite the clerk, not beside {name}, moving between her limited-consent original and Minseo's gray review sheet.\n\n“Oppa, my cap and end date stop here.” Jiyeon pressed a nail beneath her refusal beyond scope. The clerk checked the liability cap, Minseo's verified and unverified marks, and copy-retention terms against the contract. A withdrawal stamp sat on one side, a filing stamp on the other, and an electronic form capable of copying her name beyond the limit glowed on the screen.\n\nThe number sounded again. Today could leave one thing: withdrawal, limited filing, use beyond scope, or a smaller filing in his name alone.",
     "choices": [
-      {"text": "Acknowledge the clauses beyond Jiyeon's scope and withdraw today's filing.", "result_text": "{name} did not lift the blue pen. The clerk stamped WITHDRAWN at the upper right and read the nonrefundable fee and the counter time that would not reopen today.\n\nJiyeon did not thank him. She placed her original and Minseo's review sheet in a clear folder. “Not filing was your choice, Oppa. My name didn't make it clean.” They held opposite ends of the paper until the red ink dried."},
-      {"text": "File only within Jiyeon's written limit and strike every remaining field.", "result_text": "The clerk compared Jiyeon's hand, date, and Minseo's verified and unverified marks, then ruled through every line beyond scope. After hearing the reduced limit, {name} filled his own signature field. Jiyeon signed the limited-consenting-party field once, matching her original.\n\nThe filing stamp and number did not bind her original to the contract. One filed copy slid toward Jiyeon. She left it on the counter and began by reading where her name ended."},
-      {"text": "Attach Jiyeon's original and electronically file her name in the fields beyond its limit.", "result_text": "{name} attached the limited-consent original, then entered Jiyeon's name in fields beyond it. “Did she consent to this line today?” the clerk asked. Jiyeon raised her head first.\n\n“No. That's the line I struck.” Instead of the final stamp, the clerk marked SCOPE CHECK PENDING and issued a temporary number. Jiyeon removed her original. Her entered name and the hold notice remained together on the screen."},
+      {"text": "Admit some clauses go beyond what Jiyeon agreed to, and withdraw today's application.", "result_text": "{name} did not lift the blue pen. The clerk stamped WITHDRAWN at the upper right and read the nonrefundable fee and the counter time that would not reopen today.\n\nJiyeon did not thank him. She placed her original and Minseo's review sheet in a clear folder. “Not filing was your choice, Oppa. My name didn't make it clean.” They held opposite ends of the paper until the red ink dried."},
+      {"text": "Apply only within the limit Jiyeon wrote down, and strike out every other field.", "result_text": "The clerk compared Jiyeon's hand, date, and Minseo's verified and unverified marks, then ruled through every line beyond scope. After hearing the reduced limit, {name} filled his own signature field. Jiyeon signed the limited-consenting-party field once, matching her original.\n\nThe filing stamp and number did not bind her original to the contract. One filed copy slid toward Jiyeon. She left it on the counter and began by reading where her name ended."},
+      {"text": "Attach the sheet Jiyeon wrote and submit it online with her name in the fields beyond its limit too.", "result_text": "{name} attached the limited-consent original, then entered Jiyeon's name in fields beyond it. “Did she consent to this line today?” the clerk asked. Jiyeon raised her head first.\n\n“No. That's the line I struck.” Instead of the final stamp, the clerk marked SCOPE CHECK PENDING and issued a temporary number. Jiyeon removed her original. Her entered name and the hold notice remained together on the screen."},
       {"text": "Remove Jiyeon's materials and switch to the smaller estimate in his name alone.", "result_text": "The new limit stood farther from the goal. {name} removed Jiyeon's original and the personal portions of the review sheet, wrote NOT APPLICABLE in the consenting-party field, and left only his own name in the signature line.\n\nWhile the clerk stamped the smaller filing, Jiyeon read the reduced figure to the end. “Not using my name isn't the same as not using my time.” Each took one copy of the thinner packet."}
     ]
   },
@@ -1081,7 +1081,7 @@
       },
       {
         "text": "Close the contact and write only today's date between the two papers",
-        "result_text": "{name} closed the contact and slipped a blank sheet between Dad's guarantee copy and the contract copy. He wrote today's date and set down the pen.\n\nNo new send time appeared on the phone. By tomorrow evening he would know what to write on that blank sheet."
+        "result_text": "{name} closed the contact and slipped a blank sheet between Dad's guarantee copy and the contract copy. He wrote today's date and set down the pen.\n\nNo new send time appeared on the phone."
       }
     ]
   },

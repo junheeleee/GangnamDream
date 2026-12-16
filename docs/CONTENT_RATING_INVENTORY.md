@@ -131,20 +131,20 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
-| 사행성·도박 | 141 / 41 | `776e7c1ff31fb3b6b8bd0e4a64d2d78d10b46cd656e814b74dbb49e957cbe5c7` | `358db33e870ceaf8f1317023260b01679f3e939a4c27958a33499c3c9cbf3feb` | strong, moderate |
-| 선정성·성적 내용 | 125 / 25 | `6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0` | `e7dc9f30134f9ee86c5471cd0d1b81dc788bbfc09421a990034f8d1338f006c2` | moderate, mild |
-| 폭력성 | 14 / 12 | `dcb3fa821f906a63fb437e8e69a42e75413d40d1d4824c03de314e61652a5fce` | `cc1cb597092ec25561c3279555d6efa05d5f41649dd6b4cf7e2ceb6ea6b3c062` | mild |
-| 공포 | 130 / 46 | `986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c` | `4da70336589ca2742770f8c90cd2b1d340c423f5e9a49b5c0ef9c590724793f2` | moderate |
+| 사행성·도박 | 141 / 41 | `776e7c1ff31fb3b6b8bd0e4a64d2d78d10b46cd656e814b74dbb49e957cbe5c7` | `edd68b636b0e27d31b11349ceb5344801df17864643fe23c8501858a8ba80030` | strong, moderate |
+| 선정성·성적 내용 | 125 / 25 | `6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0` | `d9cdc33daacd3429870ba79c95d6f82c2fbd75c9a8caf1a899e22847b69e22e5` | moderate, mild |
+| 폭력성 | 14 / 12 | `dcb3fa821f906a63fb437e8e69a42e75413d40d1d4824c03de314e61652a5fce` | `4e936b42710b3e597c75a52e07e1c4a55e7587aa0cc86b0d41deff3b652ef91a` | mild |
+| 공포 | 130 / 46 | `986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c` | `bf87e7a41d3b5bbf1e65d91d77a9026cd96acf6be847ceda5bc1fceba57f8033` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `266be45cbf50123295ac1925a6aaa3820ecdcc8de721bde0e4104ecc111f5b00` | mild |
-| 범죄 | 74 / 41 | `7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d` | `848f7dd2ebb42edf9efc1fd5a157a6b13b3bd061360c167dca3f0f7abc234afa` | moderate, strong |
-| 음주·흡연·약물 | 81 / 38 | `67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb` | `24c6790b86997f1ddf675df9a98894fca8d9ba2c7732f3405e2bb05b389b4762` | moderate, mild |
+| 범죄 | 73 / 41 | `31785c6ccfdff4a01d8ca4d8059b98d62f3395b82fed14273ce8adead63d0f98` | `e0ac2a85b85ec7f5e9ba6b25d201e8a28f6ed263439853d6697cca218cf3d053` | moderate, strong |
+| 음주·흡연·약물 | 81 / 38 | `67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb` | `7fddbb875b2c3796a43a85e9ebbcb25e4f75eea65a5801a7151eeac4ae0e3bc6` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 
 명시 검토한 검색 오탐(후보 해시에는 남겨 검색 규칙 변화도 드러낸다):
 - 선정성·성적 내용: `callback_cut_sns_echo`, `arc_y4_father_final_contact_present`, `arc_final_week`
 - 폭력성: `arc_daeun_first_night`, `arc_sangchul_confrontation`, `cafe_bluff_caught`, `callback_ignored_hyunsu_warning_echo`, `callback_recommitted_to_job_echo`, `inv_portfolio_review`, `job_colleague_conflict`, `kx_coin_noraebang`, `startup_team_conflict`, `story_knee_choice`
-- 범죄: `arc_y4_family_partner_collision_jiyeon`, `callback_tried_to_go_father_echo`
+- 범죄: `callback_tried_to_go_father_echo`
 - 음주·흡연·약물: `arc_36_body_signal`, `arc_year3_close`
 
 ## ImageRegistry 외부 source raster 128장

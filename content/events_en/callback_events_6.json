@@ -100,7 +100,7 @@
       },
       {
         "text": "Just say hello and go back to your seat",
-        "result_text": "He exchanged a greeting.\nWent back to his own tables.\nHe knew she was a good person."
+        "result_text": "He exchanged a greeting.\nHe went back to his own tables.\nHe knew she was a good person."
       }
     ]
   },
@@ -115,7 +115,7 @@
       },
       {
         "text": "\"No, I've just been busy.\" Deflect again.",
-        "result_text": "Daeun said 'I see' and stopped asking.\nThat look — it seemed like 'that's enough for me.'"
+        "result_text": "Daeun said 'I see' and stopped asking."
       }
     ]
   },

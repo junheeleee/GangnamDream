@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "Accept it this time",
-        "result_text": "Took the container. Rolled omelette.\n\n\"See? Feels good to receive, doesn't it.\"\n\nBack at the goshiwon, ate it over rice.\nTried to calculate how long it had been since he'd eaten someone's home cooking.\nThe calculation failed.\n\nNext week, took the empty container back to the shop."
+        "result_text": "{name} took the container. Rolled omelette inside.\n\n\"See? Feels good to receive, doesn't it.\"\n\nBack at the goshiwon, ate it over rice.\nTried to calculate how long it had been since he'd eaten someone's home cooking.\nThe calculation failed.\n\nNext week, took the empty container back to the shop."
       },
       {
         "text": "\"The thought is enough\" — decline again",
@@ -32,7 +32,7 @@
   {
     "id": "chain_banchan_son",
     "title": "The Banchan Shop's Son",
-    "description": "Stopped by the shop — an unfamiliar man was there.\n\nEarly 40s. Suit. Helping with his mother's shop.\n\n\"Ah, you're the one Mother talked about. The convenience store.\"\n\nHe pulled out a business card. HR team lead at a mid-sized company.\n\n\"My mother's eye for people is accurate. Thirty years of running a shop.\"",
+    "description": "{name} stopped by the shop — an unfamiliar man was there.\n\nEarly 40s. Suit. Helping with his mother's shop.\n\n\"Ah, you're the one Mother talked about. The convenience store.\"\n\nHe pulled out a business card. HR team lead at a mid-sized company.\n\n\"My mother's eye for people is accurate. Thirty years of running a shop.\"",
     "choices": [
       {
         "text": "Find the courage — \"Are there any open positions?\"",
@@ -130,7 +130,7 @@
       },
       {
         "text": "Pretend not to see it. Too late now.",
-        "result_text": "Walked past the paper to the shift.\n\nA week later it fell off, soaked in rain.\n\nThe 500,000 won was still in the drawer. It had not been spent.\n\nOne dawn after work, the envelope caught on the frame when {name} tried to close the drawer. The handle would not shut on the first try."
+        "result_text": "{name} walked past the paper to the shift.\n\nA week later it fell off, soaked in rain.\n\nThe 500,000 won was still in the drawer. It had not been spent.\n\nOne dawn after work, the envelope caught on the frame when {name} tried to close the drawer. The handle would not shut on the first try."
       }
     ]
   },

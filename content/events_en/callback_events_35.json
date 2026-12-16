@@ -25,7 +25,7 @@
       },
       {
         "text": "Deflect — find a way to change the subject",
-        "result_text": "Got past it. This time.\n\nBut that conversation left a small crack. Trust that gets quietly repaired is still cracked.\nThe lie is still there. Now someone else is close enough to notice."
+        "result_text": "{name} got past it. This time.\n\nBut that conversation left a small crack. Trust that gets quietly repaired is still cracked.\nThe lie is still there. Now someone else is close enough to notice."
       }
     ]
   },
@@ -40,7 +40,7 @@
       },
       {
         "text": "A little reward — earned this",
-        "result_text": "Spent some of it. Felt good.\n\nThere's a version of saving that becomes self-punishment. That's not sustainable either.\nJust don't let 'reward' become the habit that was given up."
+        "result_text": "{name} spent some of it. He felt good.\n\nThere's a version of saving that becomes self-punishment. That's not sustainable either.\nJust don't let 'reward' become the habit that was given up."
       }
     ]
   },
@@ -55,7 +55,7 @@
       },
       {
         "text": "Take the small profit now — better than watching it reverse",
-        "result_text": "Sold early. It went higher afterward.\n\nClassic. But the lesson isn't 'hold forever.' It's 'know your reason.'\nThe real mistake was not having a plan before buying."
+        "result_text": "{name} sold early. It went higher afterward.\n\nClassic. But the lesson isn't 'hold forever.' It's 'know your reason.'\nThe real mistake was not having a plan before buying."
       }
     ]
   },
@@ -70,7 +70,7 @@
       },
       {
         "text": "This tiredness will pass — keep going",
-        "result_text": "Kept going. Tired, but kept going.\n\nJust watch. Those words were still there.\nThat night {name} slept badly, shoulders knotted."
+        "result_text": "{name} kept going. Tired, but kept going.\n\nJust watch. Those words were still there.\nThat night {name} slept badly, shoulders knotted."
       }
     ]
   }

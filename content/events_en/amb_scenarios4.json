@@ -21,7 +21,7 @@
   {
     "id": "amb_wallet_return",
     "title": "After Returning It",
-    "description": "Left the wallet at the station and walked away. A few days later, a call.\nThe owner — a middle-aged business owner, grateful, asking to meet.\n\"In this day and age, there are still people like you. Let me at least buy you a meal.\"",
+    "description": "{name} left the wallet at the station and walked away. A few days later, a call.\nThe owner — a middle-aged business owner, grateful, asking to meet.\n\"In this day and age, there are still people like you. Let me at least buy you a meal.\"",
     "choices": [
       {
         "text": "Accept the gesture graciously.",
@@ -40,7 +40,7 @@
     "choices": [
       {
         "text": "Take the leap. Leave stability behind.",
-        "result_text": "I held out my resignation letter. The team lead was silent for a moment, then just said, \"Understood.\""
+        "result_text": "He held out his resignation letter. The team lead was silent for a moment, then just said, \"Understood.\""
       },
       {
         "text": "Decline. Hold this position.",
@@ -55,7 +55,7 @@
   {
     "id": "amb_jobswitch_in",
     "title": "The Bet",
-    "description": "{name} handed in the resignation. Gave up a steady paycheck by choice.\nThe new office was energetic; everyone's eyes were alive.\nAnd — twice the late nights. The future in a fog.\nThat sheet of stock options: will it become kindling or a new life?",
+    "description": "{name} handed in the resignation. He gave up a steady paycheck by choice.\nThe new office was energetic; everyone's eyes were alive.\nAnd — twice the late nights. The future in a fog.\nThat sheet of stock options: will it become kindling or a new life?",
     "choices": [
       {
         "text": "Go all in. Day and night, no holding back.",
@@ -63,7 +63,7 @@
       },
       {
         "text": "Keep a sustainable pace.",
-        "result_text": "{name} decided not to overextend. Kept health intact, kept showing up steadily.\nAvoided burnout — but drifted slightly from the core team over time."
+        "result_text": "{name} decided not to overextend. He kept health intact, kept showing up steadily.\nAvoided burnout — but drifted slightly from the core team over time."
       }
     ]
   }

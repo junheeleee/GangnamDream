@@ -17,7 +17,7 @@
   {
     "id": "arc_minseo_02_real",
     "title": "Beyond Gangnam",
-    "description": "Ran into Lee Minseo at a café near the seminar venue. Different face than on stage.\n\n\"Oh — you were at the seminar, weren't you?\"\n\nCoffee together. She said things she didn't say at the talk.\n\n\"Honestly, I got more exhausted after buying the apartment. There's the mortgage. Kids' tutoring costs. And even though the price went up, I can't sell — I live there.\"\n\nGot Gangnam, and Gangnam got her.",
+    "description": "{name} ran into Lee Minseo at a café near the seminar venue. Different face than on stage.\n\n\"Oh — you were at the seminar, weren't you?\"\n\nCoffee together. She said things she didn't say at the talk.\n\n\"Honestly, I got more exhausted after buying the apartment. There's the mortgage. Kids' tutoring costs. And even though the price went up, I can't sell — I live there.\"\n\nGot Gangnam, and Gangnam got her.",
     "choices": [
       {
         "text": "\"But you reached your goal.\"",
@@ -86,15 +86,15 @@
     },
     "choices": [
       {
-        "text": "Place the clinic evidence that first made the body's cost visible in the body box",
+        "text": "Put the clinic intake slip in the body box",
         "result_text": "{name} opened the copy from the earlier clinic visit and turned the observation material marked by the doctor toward Minseo. She entered neither its figures nor its times into the calculator.\n\n“That's principal, not yield. If the principal is wearing away while you count only returns, the ledger is lying.”\n\n{name} folded the clinic copy again. The crease ran through the body box, leaving only what the clinic had actually observed on the sheet."
       },
       {
-        "text": "Place the R4-SELF he had opened with Daeun in the people box, turned to the weekend-and-night clause",
+        "text": "Put the fourth draft with only his name, the one he'd opened with Daeun, in the people box, turned to the weekend-and-night clause",
         "result_text": "{name} took out the R4-SELF he had opened with Daeun and set it down with the weekend-and-night clause visible. Minseo read the sentence containing those two words slowly.\n\n“That's not time spent on a person. It's a contract spending the time that belonged to one. Those use different arithmetic.”\n\nMinseo did not say Daeun's name aloud. The cafe light narrowed over the words weekend and night."
       },
       {
-        "text": "Write R3's 70 million won additional-funding figure in the money box",
+        "text": "Write the extra 70 million won to borrow in the money box as it is",
         "result_text": "{name} wrote R3's 70 million won additional-funding figure in the money box and added the Friday deadline. Minseo asked, “When you fill that figure, what goes in the next blank?”\n\n{name} had no immediate answer. Minseo left the napkin open beneath her cup. Only the money box was dark with ink; the body and people boxes remained empty at the edge of the coffee ring."
       }
     ]
@@ -118,7 +118,7 @@
         "result_text": "{name} handed over all fourteen days instead of selecting only the nights he slept well. The doctor circled the nights below four hours and left a field beside them for follow-up.\n\nNo diagnosis was added. The stamped copy held only dense rows of sleep and waking times. {name} folded it in half and placed it in the clear folder."
       },
       {
-        "text": "Show the hand-tremor videos with their timestamps",
+        "text": "Show the videos he took of his shaking hands",
         "result_text": "{name} played three videos of his hand trembling around a water bottle, keeping each timestamp visible. The doctor paused the images to ask about caffeine and meal intervals, leaving unanswered fields blank.\n\nInstead of a confirmed name, three observation times entered the form. When the phone went dark, a steady hand appeared briefly in the black glass."
       },
       {
@@ -130,7 +130,7 @@
   {
     "id": "arc_y5_after_goal_daeun",
     "title": "Not Whatever Day Is Left",
-    "description": "At 7:40 on Sunday evening, the napkin lay open in front of Daeun, with the three boxes Minseo had drawn. {name} held down one edge with his fingertips and asked,\n\n“After three billion won, what kind of day should we still protect together?”\n\nDaeun didn’t answer right away. The fourth revision (R4-SELF) bore only {name}’s name. She set her phone face down and drew the papers alongside the napkin so the clause about weekends and nights was in view.\n\n“{name}, don't give me time left after you've counted all the money. Tell me what time is mine from the beginning. Then I'll tell you what I would give up for it.”\n\n{name} looked at the calendar. “When I have time” wasn’t an answer.",
+    "description": "At 7:40 on Sunday evening, the napkin lay open in front of Daeun, with the three boxes Minseo had drawn. {name} held down one edge with his fingertips and asked,\n\n“After three billion won, what kind of day should we still protect together?”\n\nDaeun didn’t answer right away. The fourth draft, with Daeun's name taken out, bore only {name}’s name. She set her phone face down and drew the papers alongside the napkin so the clause about weekends and nights was in view.\n\n“{name}, don't give me time left after you've counted all the money. Tell me what time is mine from the beginning. Then I'll tell you what I would give up for it.”\n\n{name} looked at the calendar. “When I have time” wasn’t an answer.",
     "chapter5_causal_reads": {
       "texts": [
         [

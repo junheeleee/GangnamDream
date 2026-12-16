@@ -29,7 +29,7 @@
       },
       {
         "text": "300,000 won is too much. Ride it out and hope.",
-        "result_text": "Saved 300,000 won. Something for the seed fund.\nIn exchange, {name} started anxiously checking on the landlord every month."
+        "result_text": "{name} saved 300,000 won. Something for the seed fund.\nIn exchange, {name} started anxiously checking on the landlord every month."
       }
     ]
   },
@@ -44,7 +44,7 @@
       },
       {
         "text": "Trust them anyway.  (save on moving costs)",
-        "result_text": "{name} decided to believe it. Saved the moving costs and the energy.\nBut that 'trust' ate a little into the peace of mind every night."
+        "result_text": "{name} decided to believe it. He saved the moving costs and the energy.\nBut that 'trust' ate a little into the peace of mind every night."
       }
     ]
   },
@@ -78,14 +78,14 @@
       },
       {
         "text": "Can't do it. Take a half-day.",
-        "result_text": "{name} filed for a half-day. Spent it in bed.\nThe next day the manager just said, \"Feeling okay?\" and walked on."
+        "result_text": "{name} filed for a half-day. He spent it in bed.\nThe next day the manager just said, \"Feeling okay?\" and walked on."
       }
     ]
   },
   {
     "id": "amb_hoesik_dodge",
     "title": "Reading the Room",
-    "description": "{name} faked drunk and killed time in the bathroom.\nDrank less — but nerves were on edge the whole time.\nGot back to the table. The manager stares.\n\"Hey, where'd you disappear to? You weren't trying to run, were you?\"",
+    "description": "{name} faked drunk and killed time in the bathroom.\nHe drank less — but nerves were on edge the whole time.\nHe got back to the table. The manager stares.\n\"Hey, where'd you disappear to? You weren't trying to run, were you?\"",
     "choices": [
       {
         "text": "Play it off with a grin.",
@@ -93,7 +93,7 @@
       },
       {
         "text": "End up taking another glass anyway.",
-        "result_text": "Tried to hold out, ended up drinking again.\nDrank while anxious, and was anxious while drinking."
+        "result_text": "Tried to hold out, ended up drinking again.\nHe drank while anxious, and was anxious while drinking."
       }
     ]
   }

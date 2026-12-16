@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Follow the drill — look for the shelter signs",
-        "result_text": "Walked toward the subway station. Yellow shelter signs.\n\nHe knew it was a drill, but his body moved before his mind did.\nThe things you rehearse in peacetime are what save you when it counts."
+        "result_text": "{name} walked toward the subway station. Yellow shelter signs.\n\nHe knew it was a drill, but his body moved before his mind did.\nThe things you rehearse in peacetime are what save you when it counts."
       },
       {
         "text": "It's just a drill — keep drinking my coffee",
@@ -70,7 +70,7 @@
       },
       {
         "text": "Focus on my own life — can't change superpower politics",
-        "result_text": "Turned off the news.\n\nKorea-US relations, exchange rates — things he can't change.\nDecided to focus on what he can change. Got back to today's task."
+        "result_text": "{name} turned off the news.\n\nKorea-US relations, exchange rates — things he can't change.\nDecided to focus on what he can change. Got back to today's task."
       }
     ],
     "conditions": {

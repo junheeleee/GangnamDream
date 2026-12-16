@@ -17,7 +17,7 @@
     "choices": [
       {
         "text": "Contact the Legal Aid Corporation and fight for what you can recover",
-        "result_text": "Went to the Legal Aid Corporation. No fixed-date stamp means he's a junior creditor.\n\nOnly part of the deposit came back. The loss was 5 million won.\nNow he knows in his bones what that one document was worth."
+        "result_text": "{name} went to the Legal Aid Corporation. No fixed-date stamp means he's a junior creditor.\n\nOnly part of the deposit came back. The loss was 5 million won.\nNow he knows in his bones what that one document was worth."
       }
     ]
   },
@@ -69,7 +69,7 @@
     "choices": [
       {
         "text": "Put the refund into savings",
-        "result_text": "150,000 won deposited.\n\nMoney the government owed me. The difference between knowing the system and not.\nPeople who work this every year keep a little more — every year."
+        "result_text": "150,000 won deposited.\n\nMoney the government owed him. The difference between knowing the system and not.\nPeople who work this every year keep a little more — every year."
       }
     ]
   },

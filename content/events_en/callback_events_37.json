@@ -55,7 +55,7 @@
       },
       {
         "text": "Still can't walk past that pojangmacha easily",
-        "result_text": "Took a different route.\n\nWeakness or still being human — either way.\nThis distance will become familiar eventually. Just not yet."
+        "result_text": "{name} took a different route.\n\nWeakness or still being human — either way.\nThis distance will become familiar eventually. Just not yet."
       }
     ]
   },
@@ -66,7 +66,7 @@
     "choices": [
       {
         "text": "That was true — and I'm actually changing",
-        "result_text": "Said it to keep someone. But it stuck.\n\nNow, when no one's watching, {name} is living it differently."
+        "result_text": "{name} said it to keep someone. But it stuck.\n\nNow, when no one's watching, {name} is living it differently."
       },
       {
         "text": "Honestly — not that much has changed",
@@ -85,7 +85,7 @@
       },
       {
         "text": "Just say 'glad to hear it' and pay",
-        "result_text": "Paid and left.\n\nGlad to hear it. Genuinely.\nThe connection had ended with 'take care' — at least it was honest now."
+        "result_text": "{name} paid and left.\n\nGlad to hear it. Genuinely.\nThe connection had ended with 'take care' — at least it was honest now."
       }
     ]
   }

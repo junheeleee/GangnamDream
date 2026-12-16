@@ -279,7 +279,7 @@
     "choices": [
       {
         "text": "Keep pushing",
-        "result_text": "'Let's grow it more. The exit is too early.'\nSalary went up. Equity held.\n120 million won is just the beginning."
+        "result_text": "'Let's grow it more. The exit is too early.'\nSalary went up. Equity held."
       },
       {
         "text": "Sell some equity in a secondary",
@@ -309,11 +309,11 @@
     "choices": [
       {
         "text": "Build on the momentum",
-        "result_text": "It took three months to go from 10 to 100.\nAlone — but alone meant fast.\nEvery decision had a reason. And that reason was yours."
+        "result_text": "It took three months to go from 10 to 100.\nAlone — but alone meant fast."
       },
       {
         "text": "Pace yourself",
-        "result_text": "He held at 10 customers for a month.\nRevenue was small but there were no losses.\nGoing it alone was slow — but it was his."
+        "result_text": "He held at 10 customers for a month.\nRevenue was small but there were no losses."
       }
     ]
   }

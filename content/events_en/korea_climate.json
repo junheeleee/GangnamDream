@@ -25,7 +25,7 @@
       },
       {
         "text": "Just look at them in photos",
-        "result_text": "Saw it on Instagram. Yeouido was all pink.\n\nHe'll go in person next year. He said the same thing last year.\nSomewhere along the way, cherry blossoms became a 'next time' kind of season."
+        "result_text": "{name} saw it on Instagram. Yeouido was all pink.\n\nHe'll go in person next year. He said the same thing last year.\nSomewhere along the way, cherry blossoms became a 'next time' kind of season."
       }
     ]
   },
@@ -36,11 +36,11 @@
     "choices": [
       {
         "text": "Use the monsoon — catch up on studying indoors",
-        "result_text": "Not going out weather anyway. Opened a book.\n\nThe rain became white noise. I concentrated.\nDays he holds the line in — they put him ahead on the sunny ones."
+        "result_text": "Not going out weather anyway. Opened a book.\n\nThe rain became white noise. He concentrated.\nDays he holds the line in — they put him ahead on the sunny ones."
       },
       {
         "text": "Just YouTube the whole day",
-        "result_text": "Picked up my phone, put it down. Picked it up again.\n\nThe monsoon doesn't drain his body — it drains his morale.\nA few days without a single ray of sunlight and something sinks, for no clear reason."
+        "result_text": "{name} picked up his phone, put it down. He picked it up again.\n\nThe monsoon doesn't drain his body — it drains his morale.\nA few days without a single ray of sunlight and something sinks, for no clear reason."
       }
     ]
   },
@@ -55,7 +55,7 @@
       },
       {
         "text": "Public cooling shelter — the community center",
-        "result_text": "The dong community center's cooling shelter. Elderly residents had claimed the good seats.\n\nHe sat quietly in a corner. Got a paper cup of iced barley tea.\nFree air conditioning. He didn't know this service existed."
+        "result_text": "The dong community center's cooling shelter. Elderly residents had claimed the good seats.\n\nHe sat quietly in a corner. He got a paper cup of iced barley tea.\nFree air conditioning. He didn't know this service existed."
       }
     ]
   },

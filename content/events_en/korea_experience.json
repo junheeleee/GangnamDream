@@ -10,7 +10,7 @@
       },
       {
         "text": "Hit record — to listen to later",
-        "result_text": "Saved the file. He'll cringe when he plays it back at home.\n\nBut he wanted to leave today's version of him somewhere.\nA thousand-won time capsule."
+        "result_text": "{name} saved the file. He'll cringe when he plays it back at home.\n\nBut he wanted to leave today's version of him somewhere.\nA thousand-won time capsule."
       },
       {
         "text": "Sing one song and leave",
@@ -33,7 +33,7 @@
       },
       {
         "text": "Just breathe in the smell and leave",
-        "result_text": "In the end he didn't go in. He had to save even fifteen hundred won.\nWalked off into the rain with only the smell of ramyeon to keep."
+        "result_text": "In the end he didn't go in. He had to save even fifteen hundred won.\nHe walked off into the rain with only the smell of ramyeon to keep."
       }
     ]
   },
@@ -48,7 +48,7 @@
       },
       {
         "text": "Until it drops — my pride kicked in",
-        "result_text": "Spent almost ten thousand won. The plushie finally came out.\n\nExcept now it's a ten-thousand-won plushie, not a thousand-won one.\nPride is always expensive. Can't chase Gangnam like this."
+        "result_text": "{name} spent almost ten thousand won. The plushie finally came out.\n\nExcept now it's a ten-thousand-won plushie, not a thousand-won one.\nPride is always expensive. Can't chase Gangnam like this."
       },
       {
         "text": "Just take a photo and move on",
@@ -86,7 +86,7 @@
       },
       {
         "text": "Just watch the river and head home",
-        "result_text": "Sat for an hour without buying a thing.\nThe river was free.\n\nThe most expensive comfort was, today, the cheapest."
+        "result_text": "{name} sat for an hour without buying a thing.\nThe river was free.\n\nThe most expensive comfort was, today, the cheapest."
       }
     ]
   }

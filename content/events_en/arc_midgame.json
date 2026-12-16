@@ -462,7 +462,7 @@
       },
       {
         "text": "Taking today off.",
-        "result_text": "Closed the laptop. Today, just live as someone with a billion. Start chasing 3 billion again tomorrow."
+        "result_text": "{name} closed the laptop. Today, just live as someone with a billion. Start chasing 3 billion again tomorrow."
       },
       {
         "text": "3 billion looked even further away.",
@@ -593,7 +593,7 @@
     "choices": [
       {
         "text": "Pushed the thought away",
-        "result_text": "He pushed the thought away.\nTold Hyunsu, \"Sure, let's meet him.\" Meaning to genuinely help.\n\nBut walking out of the café, the calculation was already done.\n"
+        "result_text": "He pushed the thought away.\nHe told Hyunsu, \"Sure, let's meet him.\" Meaning to genuinely help.\n\nBut walking out of the café, the calculation was already done.\n"
       },
       {
         "text": "(Is this so wrong? Everyone lives like this)",
@@ -673,7 +673,7 @@
       },
       {
         "text": "Learning the roads was satisfying.",
-        "result_text": "Blocked alleys, fast elevators, awnings that kept off the rain: they settled into a map in his head. For the first time, Seoul began to make sense beneath his feet."
+        "result_text": "{name} blocked alleys, fast elevators, awnings that kept off the rain: they settled into a map in his head. For the first time, Seoul began to make sense beneath his feet."
       },
       {
         "text": "Check the payout again",
@@ -773,17 +773,17 @@
     "choices": [
       {
       "text": "This routine is my reality right now. Something will change if I keep going.",
-      "result_text": "Finished the ramyeon and walked home. 20 minutes until the last subway. How many more years will I be walking this path?",
+      "result_text": "{name} finished the ramyeon and walked home. 20 minutes until the last subway. How many more years will I be walking this path?",
       "bridge_summary": "After overtime, he ate ramyeon and walked for the last train. For now, this routine was his reality."
       },
       {
       "text": "If overtime keeps up like this, this job isn't my answer. Find another direction.",
-      "result_text": "Took out the phone and searched job sites. Even if not changing right now, collecting options is different from not collecting them.",
+      "result_text": "{name} took out the phone and searched job sites. Even if not changing right now, collecting options is different from not collecting them.",
       "bridge_summary": "Waiting for the last train, he saved job listings and began collecting ways out of the same overtime."
       },
       {
       "text": "Overtime builds career. This time isn't wasted.",
-      "result_text": "Folded the ramyeon lid and organized what was learned today. Numbers usable in salary negotiations. Overtime is also strategy.",
+      "result_text": "{name} folded the ramyeon lid and organized what was learned today. Numbers usable in salary negotiations. Overtime is also strategy.",
       "bridge_summary": "He turned what he learned in overtime into career numbers, saving the hours for his next negotiation."
       }
     ]
@@ -842,7 +842,7 @@
       },
       {
         "text": "Closed the notification. Something complicated lingered.",
-        "result_text": "Closed the notification. Something complicated lingered. Knowing he's not wrong doesn't make the feeling easy."
+        "result_text": "{name} closed the notification. Something complicated lingered. Knowing he's not wrong doesn't make the feeling easy."
       },
       {
         "text": "Deleted the app",
@@ -1019,7 +1019,7 @@
       },
       {
         "text": "Take today off",
-        "result_text": "Closed the planner. That day he slept in without an alarm and had a birthday bowl of noodles at the neighborhood noodle shop."
+        "result_text": "{name} closed the planner. That day he slept in without an alarm and had a birthday bowl of noodles at the neighborhood noodle shop."
       },
       {
         "text": "Called dad",
@@ -1374,7 +1374,7 @@
     "description": "At 8:42 Monday morning, a property purchase agreement arrived in the contract inbox. The file was called GD-P25-R3. {name} downloaded all eighteen pages. The first listed a purchase price of 2.58 billion won and a 258 million won deposit. Page eleven set a 320 million won equity-loss cap, followed in small type by costs excluded from that cap.\n\nKim Daeun's name was already on the last page under proposed joint liability. The signature box beside it was empty. The deposit was due Friday at 3 p.m. The R3 funding table set aside the money already spoken for. That left 70 million won to find by Friday. {name} zoomed out until he could see the amount and Daeun's name together.",
     "choices": [
       {
-        "text": "Copy the purchase price, deposit, and R3 additional-funding figure onto one line",
+        "text": "Write the purchase price, the deposit, and the extra money the third draft needs on one line",
         "result_text": "{name} wrote down 2.58 billion won, 258 million won, and R3's 70 million won additional-funding figure in order. Beneath them, he copied the document's assumption excluding capital reserved for existing obligations.\n\nOnce every figure was written, the blank looked sharper than before. His pen stopped beside the additional funding while the time left before the deposit deadline kept shrinking on-screen."
       },
       {
@@ -1402,15 +1402,15 @@
     },
     "choices": [
       {
-        "text": "Send the full original with R3's 70 million won additional-funding figure in the first line",
+        "text": "Send the whole file, with the extra 70 million won to borrow in the first line",
         "result_text": "{name} wrote, ‘R3's funding table requires another 70 million won. Please start with that assumption,’ and sent all eighteen pages. At 9:18, the screen recorded one file sent.\n\nThere was no room left to hide the document's funding premise. Sangchul had not answered; only the gap {name} chose to expose remained at the bottom of the chat."
       },
       {
-        "text": "Send the full original and flag the joint-liability language first",
+        "text": "Send the whole file and mark the shared-liability line first",
         "result_text": "{name} wrote, ‘Please read the name field on the last page with the liability range on page eleven,’ then sent the original. The transfer record showed that no page had been cut.\n\nThere was no indication that Sangchul had read it. The time Daeun's name had remained in the draft passed into the chat along with the revision history."
       },
       {
-        "text": "Send the full original and lead with the Friday 3 p.m. deadline",
+        "text": "Send the whole file and lead with the Friday 3 p.m. deadline",
         "result_text": "{name} wrote, ‘The deposit deadline is Friday at 3 p.m.,’ and transmitted the whole file. The timestamp beside its name read 9:19.\n\nNow the other side knew who was short on time. He added no line demanding an answer. A Friday calendar alert vibrated once above the chat he had left open."
       }
     ]
@@ -1430,7 +1430,7 @@
     },
     "choices": [
       {
-        "text": "Disclose R3's additional-funding figure and request one more day",
+        "text": "Say how much more he needs to borrow and ask for one more day",
         "result_text": "{name} entered R3's 70 million won additional-funding figure and the single day he needed, then sent the extension request. A receipt time of 4:37 appeared, but no approval did.\n\nA chance to buy time had placed the document's funding premise in the other side's hands. The monitor held an unanswered request number on one side and the unchanged additional-funding figure on the other."
       },
       {
@@ -1446,7 +1446,7 @@
   {
     "id": "arc_y5_protection_boundary_daeun",
     "title": "Where Her Name Was Removed",
-    "description": "At 8:10 on Saturday night, at a café table by the window, {name} opened the clear folder. R3 was stamped on the cover of the contract. On its last page, Kim Daeun was listed as a prospective co-obligor. The next cover read R4-SELF. The fourth version carried only his name. The same field was blank. The financing ceiling on the first document was 1.18 billion won. On the second it was 760 million.\n\nDaeun looked first at her unsigned name, then at the blank. She set a blue mechanical pencil between the two documents.\n\n“Minjun, am I supposed to say it's all right now that my name is gone? Why didn't you tell me when it went in?”\n\n{name} turned both documents toward Daeun. From under the clear folder the difference came into view. 420 million won.",
+    "description": "At 8:10 on Saturday night, at a café table by the window, {name} opened the clear folder. “Third draft” was printed on the cover of the contract. On its last page, Kim Daeun was listed as a prospective co-obligor. The next cover read “Fourth draft.” It carried only his name. The same field was blank. The financing ceiling on the first document was 1.18 billion won. On the second it was 760 million.\n\nDaeun looked first at her unsigned name, then at the blank. She set a blue mechanical pencil between the two documents.\n\n“Minjun, am I supposed to say it's all right now that my name is gone? Why didn't you tell me when it went in?”\n\n{name} turned both documents toward Daeun. From under the clear folder the difference came into view. 420 million won.",
     "chapter5_causal_reads": {
       "texts": [
         [
@@ -1462,7 +1462,7 @@
         "result_text": "{name} read the old ceiling, the new ceiling, and the difference in order. Daeun drew a short line beneath 420 million won.\n\n“Don't say it like that was the price of my name. If it's money you gave up, tell me in your own words why you gave it up.”\n\n{name} could not erase the figure. The blue line remained under it, and the empty name field looked whiter beside it."
       },
       {
-        "text": "Show the draft's authoring time beside the revised document's modification time",
+        "text": "Show her when he made the draft with her name, and when he took it out",
         "result_text": "{name} placed the R3 authoring time beside the revised document's modification time. Daeun traced the times and the name fields in turn with one finger.\n\n“Keeping me safe and deciding without me aren't the same. During that time, I didn't even know where my name was.”\n\n{name} looked up without turning off the screen. The corners of the two versions sat misaligned inside the clear folder."
       },
       {

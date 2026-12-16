@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Just watch for now",
-        "result_text": "Watched two races. From the stands, the horses rounding the corners were fast and quiet. More to see than expected.\nNo betting."
+        "result_text": "{name} watched two races. From the stands, the horses rounding the corners were fast and quiet. More to see than expected.\nNo betting."
       },
       {
         "text": "Pick a win ticket for yourself",
@@ -25,11 +25,11 @@
     "choices": [
       {
         "text": "Pay 5,000 won and buy it",
-        "result_text": "Followed the sheet and bought Number 3 to win. Number 3 came in 2nd.\nWin tickets only pay for 1st. One place off.\nLooked for the tip guy. Already gone."
+        "result_text": "{name} followed the sheet and bought Number 3 to win. Number 3 came in 2nd.\nWin tickets only pay for 1st. One place off.\nLooked for the tip guy. Already gone."
       },
       {
         "text": "Skip it. Trust my own gut",
-        "result_text": "Picked Number 11 on instinct. Dead last.\nThought about the tip sheet guy. Hard to say whether not buying was the right call."
+        "result_text": "{name} picked Number 11 on instinct. Dead last.\nThought about the tip sheet guy. Hard to say whether not buying was the right call."
       }
     ]
   },
@@ -40,11 +40,11 @@
     "choices": [
       {
         "text": "Number 3 to win — 10,000 won",
-        "result_text": "Took the ticket to the stands."
+        "result_text": "{name} took the ticket to the stands."
       },
       {
         "text": "Ignore him, check the records myself",
-        "result_text": "Stood in front of the race information board for ten minutes.\nJockey weight, last three race rankings, track suitability.\nLooking at the numbers, Number 8 seemed better.\nNumber 8 came in 3rd. Would've paid on an exacta."
+        "result_text": "{name} stood in front of the race information board for ten minutes.\nJockey weight, last three race rankings, track suitability.\nLooking at the numbers, Number 8 seemed better.\nNumber 8 came in 3rd. Would've paid on an exacta."
       }
     ]
   },
@@ -89,7 +89,7 @@
       },
       {
         "text": "Pretend not to see them and move away",
-        "result_text": "Turned away.\nThe coworker played along. Probably noticed anyway.\n\nNext shift, they made eye contact.\nBoth said hello like always.\n\nSeoul has an unspoken rule — what you see on weekends, you didn't see."
+        "result_text": "{name} turned away.\nThe coworker played along. Probably noticed anyway.\n\nNext shift, they made eye contact.\nBoth said hello like always.\n\nSeoul has an unspoken rule — what you see on weekends, you didn't see."
       }
     ]
   },
@@ -122,7 +122,7 @@
       },
       {
         "text": "I can make it back. I actually prepared this week",
-        "result_text": "Spent 80,000 won. No recovery.\n\nCounting the total walking down the station stairs.\n3-week sum: -230,000 won.\n\nWhen the number came out, everything went quiet.\nThat quiet — the worst sign there is. Still didn't know it yet."
+        "result_text": "{name} spent 80,000 won. No recovery.\n\nCounting the total walking down the station stairs.\n3-week sum: -230,000 won.\n\nWhen the number came out, everything went quiet.\nThat quiet — the worst sign there is. Still didn't know it yet."
       }
     ]
   },

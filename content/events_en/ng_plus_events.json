@@ -53,7 +53,7 @@
     "choices": [
       {
         "text": "(Don't go in. He already knows.)",
-        "result_text": "He stopped at the door. Said nothing. Sangchul turned and looked — an expression he couldn't read.\n\n\"Later.\" Just that.\n\nThere's no way to explain that this isn't his first time. Not yet."
+        "result_text": "He stopped at the door. He said nothing. Sangchul turned and looked — an expression he couldn't read.\n\n\"Later.\" Just that.\n\nThere's no way to explain that this isn't his first time. Not yet."
       },
       {
         "text": "(Goes in anyway. This time he can do it differently.)",
@@ -83,7 +83,7 @@
       },
       {
         "text": "Walk past quietly — my own road comes first",
-        "result_text": "{name} just walked past. Wondered if he even had the right to step into another's life.\n\nBut turning the corner, that back kept weighing on him.\nIt felt like turning away from his own past self one more time."
+        "result_text": "{name} just walked past. He wondered if he even had the right to step into another's life.\n\nBut turning the corner, that back kept weighing on him.\nIt felt like turning away from his own past self one more time."
       }
     ]
   },

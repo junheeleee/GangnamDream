@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "Send a good-luck message to anyone you know taking it",
-        "result_text": "Sent 'do well' to his younger cousin.\n\nHe remembered his own exam day. He can still conjure the smell of that morning.\nEvery Korean has a memory of this day."
+        "result_text": "{name} sent 'do well' to his younger cousin.\n\nHe remembered his own exam day. He can still conjure the smell of that morning.\nEvery Korean has a memory of this day."
       },
       {
         "text": "Don't think about the noise — get your own work done",
@@ -40,7 +40,7 @@
       },
       {
         "text": "Walk past without disturbing them",
-        "result_text": "Passed the lit room without stopping.\n\nHow many years has that light been on?\nHave I ever thrown myself into something that completely?"
+        "result_text": "{name} passed the lit room without stopping.\n\nHow many years has that light been on?\nHave I ever thrown myself into something that completely?"
       }
     ]
   },
@@ -51,11 +51,11 @@
     "choices": [
       {
         "text": "Commit to going for three months",
-        "result_text": "Signed up for three months. 300,000 won.\n\nEmbarrassing at first. After a month, words started coming.\nLanguage starts improving the moment he stops being embarrassed."
+        "result_text": "{name} signed up for three months. 300,000 won.\n\nEmbarrassing at first. After a month, words started coming.\nLanguage starts improving the moment he stops being embarrassed."
       },
       {
         "text": "Do it yourself with an app — the tuition isn't worth it",
-        "result_text": "Installed Duolingo. Free.\n\nTen minutes a day became a habit. Slow, but consistent.\nSome things can be done for free."
+        "result_text": "{name} installed Duolingo. Free.\n\nTen minutes a day became a habit. Slow, but consistent.\nSome things can be done for free."
       }
     ]
   }
