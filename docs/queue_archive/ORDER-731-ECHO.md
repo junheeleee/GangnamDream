@@ -7,3 +7,5 @@
 [~] 착수 — 만지는 파일: `locale/after_choice.json` · 사용자가 짚은 “날짜가 남았다”와 반대 선택의 추정 회상을 다섯 언어에서 걷어낸다. 추가 문안은 인계 문서에서 Claude에게 검수를 요청한다.
 
 [~] 착수 — 만지는 파일: `systems/LifePaths.gd` `systems/CareerAfterword.gd` · 강남대로에서 수첩에 쓰는 장면 전용 그림을 후일담에 재사용하지 않는다.
+
+[~] 착수 — 만지는 파일: `content/events/arc_chapter_themes.json` `content/events_en/arc_chapter_themes.json` `content/events_ja/arc_chapter_themes.json` `content/events_zh-CN/arc_chapter_themes.json` `content/events_zh-TW/arc_chapter_themes.json` `content/events/arc_year_close.json` `content/events_en/arc_year_close.json` `content/events_ja/arc_year_close.json` `content/events_zh-CN/arc_year_close.json` `content/events_zh-TW/arc_year_close.json` `content/meta/full_game_localization.json` `locale/jiyeon_speech.json` · 지연과 떨어져 지내는 동안의 저녁과 연말 회상에서 설명 문장을 덜고 기존 아버지 회상을 쓴다.

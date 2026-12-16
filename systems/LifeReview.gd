@@ -4,7 +4,6 @@ extends RefCounted
 const CONSEQUENCES := preload("res://systems/AfterChoice.gd")
 const LIFE := preload("res://systems/LifeDecisions.gd")
 const FILM := preload("res://systems/YearOneFilm.gd")
-const BOOK := "gangnam_boulevard_final_notebook"
 const BUS := "sinchon_bus_stop_distant_bus_night"
 
 
@@ -135,7 +134,7 @@ static func _trade_opening() -> Dictionary:
 	if purchases < 2: return {}
 	var line := PATHS.line("tradeStart")
 	if start.pick == 0: line += " " + PATHS.line("tradeStart0")
-	return {"title": PATHS.line("tradeGoal"), "line": line, "place": BOOK}
+	return {"title": PATHS.line("tradeGoal"), "line": line, "place": "investment_phone"}
 
 
 static func _swing() -> Dictionary:
@@ -258,6 +257,13 @@ static func _memory(key: String, place: String) -> Dictionary:
 # played, never a seed, an affection score or the player's job at graduation.
 static func _opening(page: String, ending_id: String) -> Dictionary:
 	match page:
+		"tradeEnd0", "tradeEnd1":
+			# Quote the rule actually chosen. It says nothing about whether money
+			# changed hands or whether someone eventually answered.
+			var record: Dictionary = GameState.flags.get(CONSEQUENCES.BOOK, {}).get("fine", {})
+			if record.get("week") == 184 and GameState.turn >= 184 and _binary_pick(record.get("pick")):
+				return {"title": date_at(int(record.week)), "place": CONSEQUENCES.HOME,
+					"line": CONSEQUENCES.text("fine_a" if record.pick == 0 else "fine_b")}
 		"daeunEnd0":
 			if ending_id != "with_daeun" or GameState.flags.get("daeun_divorced", false):
 				return {}
@@ -352,7 +358,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	after.append_array(LAST_YEAR.first_night_pages())
 	var autumn := LAST_YEAR.autumn_memory()
 	if not autumn.is_empty():
-		_push(work, autumn.line, BOOK if autumn.place == "current_housing" else autumn.place, autumn.title)
+		_push(work, autumn.line, autumn.place, autumn.title)
 		after.append(autumn.after)
 	work["father_reviewed"] = father != ""
 	var dinner := GameState.FOUNDER_CONTRACT.choice(240)
@@ -362,7 +368,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	for key in [focus, father, couple if focus == "two" else career]:
 		if key.is_empty() or key in verses: continue
 		verses.append(key)
-		var place := BUS if key == father else ("office_night" if key == career else BOOK)
+		var place := BUS if key == father else ("office_night" if key == career else CONSEQUENCES.HOME)
 		if key == "visit": place = "changwon_hospital_room_empty"
 		if key in ["call", "later"]: place = CONSEQUENCES.HOME
 		images.append(place)
@@ -415,11 +421,12 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	if chosen != "":
 		var page := PATHS._page(chosen)
 		var returned := CONSEQUENCES.opening(page, id)
+		if returned.is_empty(): returned = _opening(page, id)
 		if not first.is_empty():
 			work["opening"] = first
-			if not returned.is_empty(): work.aftermath.append(returned.line)
+			if not returned.is_empty(): work.aftermath.append(returned.title + "\n" + returned.line)
 		else:
-			work["opening"] = returned if not returned.is_empty() else _opening(page, id)
+			work["opening"] = returned
 		if PATHS.book().get("pin", {}).get("road") == chosen and not first.has("trade_week"):
 			work["margin"] = _margin(chosen, page, id, father)
 	PATHS.present(shown, work)

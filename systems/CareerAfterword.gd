@@ -137,11 +137,11 @@ static func read() -> Dictionary:
 			break
 	if not years.is_empty():
 		beats.append(_notebook(years))
-		images.append("gangnam_boulevard_final_notebook")
-		titles.append(_line("work"))
-		var cost := _cost(years)
 		var last: Dictionary = years.back()
 		var id: String = last.start.job
+		images.append(BACKDROPS.get(id, "current_housing"))
+		titles.append(_line("work"))
+		var cost := _cost(years)
 		var signed: bool = last.i == 2 and last.close.get("chapter") == id + "_signature"
 		if signed:
 			cost = (cost + " " + _line("own" if last.task.pick == 0 else "sent")).strip_edges()

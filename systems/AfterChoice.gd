@@ -396,8 +396,6 @@ static func opening(page: String, ending: String) -> Dictionary:
 		key = "cross"
 	elif page.begins_with("freeEnd"):
 		key = "photo" if answer("photo") >= 0 else "counter"
-	if page.begins_with("tradeEnd") and answer("fine") >= 0:
-		return {"line": text(_part("fine", "tradeWait", "tradeStay")), "place": HOME, "title": text("tradeStart")}
 	if key.is_empty() or answer(key) < 0: return {}
 	if key == "tune":
 		if pick("arc_daeun_wedding_night_choice") == 0:

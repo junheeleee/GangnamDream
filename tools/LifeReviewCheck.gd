@@ -296,7 +296,8 @@ func _check_trade_memory() -> void:
 		REVIEW.edition(source, work)
 		_expect(work.titles[0] == PATHS.line("tradeGoal") and work.beats[0].contains(PATHS.line("tradeStart0")), "buys only " + lang)
 		_expect(work.keepsake == "tradeEnd0" and work.keepsake_index == 1, "notebook changed the photo")
-		_expect(work.aftermath.has(REVIEW.CONSEQUENCES.text("tradeWait")), "lost document choice")
+		_expect(work.images[0] == "investment_phone" and "gangnam_boulevard_final_notebook" not in work.images, "trading at the crosswalk")
+		_expect(work.aftermath.has(REVIEW.date_at(184) + "\n" + REVIEW.CONSEQUENCES.text("fine_a")), "lost document choice")
 	GameState.flags.free_trade_cash_legs["95"] = {"sale":300000}
 	_expect(REVIEW._trade_opening().is_empty(), "gross proceeds became realized profit or a buy-only story")
 	GameState.flags[LIFE.MARKET].clear()
@@ -321,7 +322,11 @@ func _check_trade_memory() -> void:
 			_expect(REVIEW._trade_opening().is_empty(), "stale settlement")
 	var fallback := GameState.CAREER_AFTERWORD.read()
 	REVIEW.edition(source, fallback)
-	_expect(fallback.beats[0] == REVIEW.CONSEQUENCES.text("tradeWait"), "old save lost its opening")
+	_expect(fallback.beats[0] == REVIEW.CONSEQUENCES.text("fine_a") and fallback.titles[0] == REVIEW.date_at(184), "old save lost its opening")
+	GameState.flags[REVIEW.CONSEQUENCES.BOOK].fine.pick = 1
+	_expect(REVIEW._opening("tradeEnd1", "ordinary_life").line == REVIEW.CONSEQUENCES.text("fine_b"), "wrong rule")
+	GameState.flags[REVIEW.CONSEQUENCES.BOOK].fine.week = 245
+	_expect(REVIEW._opening("tradeEnd1", "ordinary_life").is_empty(), "invented decision")
 	LocaleManager.set_language(old)
 
 

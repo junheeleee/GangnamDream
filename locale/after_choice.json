@@ -3282,27 +3282,6 @@
     "zh-CN": "下次经过地下商业街时，听到了背包轮子滚动的声音。仿佛有人特意告知一般，我在出口处径直走向电梯方向。",
     "zh-TW": "下次經過地下商業街時，聽到了揹包輪子滾動的聲音。彷彿有人特意告知一般，我在出口處徑直走向電梯方向。"
   },
-  "tradeStart": {
-    "ko": "저녁 장부",
-    "en": "Evening ledger",
-    "ja": "夕方の帳簿",
-    "zh-CN": "晚间账簿",
-    "zh-TW": "晚間賬簿"
-  },
-  "tradeWait": {
-    "ko": "그날 서류를 더 기다리지 않겠다고 표시한 자리에 날짜가 남았다. 장부에서 돈이 안 나간 그날도 내겐 오래 생각하고 결정한 하루였다.",
-    "en": "The date remained on the spot where he marked that day he wouldn't wait for more documents. That day in the ledger where no money went out was also a day of long thinking and decision-making for him.",
-    "ja": "その日、書類をさらに待たないと示した場所に日付が残った。帳簿にお金が出ていないその日も、私にとって長く考え、決断を下した一日だった。",
-    "zh-CN": "在那天表示不再等待文件的空白处，留下了日期。在账簿中资金未支出的那一天，也是我深思熟虑、做出决定的一天。",
-    "zh-TW": "在那天表示不再等待檔案的空白處，留下了日期。在賬簿中資金未支出的那一天，也是我深思熟慮、做出決定的一天。"
-  },
-  "tradeStay": {
-    "ko": "언제까지 답을 듣고 싶은지 적어 보낸 뒤 처음으로 전화기를 놓고 저녁을 먹었다. 상대도 어딘가에서 밥을 먹고 있을 시간이었다.",
-    "en": "After writing down how long he wanted an answer and sending it, he put down his phone for the first time to eat dinner. It was also the time when the other party would be eating somewhere.",
-    "ja": "いつまで答えを聞きたいかを書いて送った後、初めて電話機を置き夕食を食べた。相手もどこかで食事をしている時間だった。",
-    "zh-CN": "写下希望何时得到答复后，我首次放下电话去吃晚饭。对方此时也应在某处用餐。",
-    "zh-TW": "寫下希望何時得到答覆後，我首次放下電話去吃晚飯。對方此時也應在某處用餐。"
-  },
   "reply": {
     "ko": "다은이 묻고 싶은 게 있다고 했다. 식당에서 아버지가 하신 말씀, 서울에 계속 살 거냐 민준이 계획에 맞출 거냐고 한 그 말이 나오기 전에, 대체 두 분이 무슨 얘기를 해 놓으신 거냐고.\n\n그걸 물어보려고 어제부터 전화기를 쥐고 있었단다. 민준이 얼른 대답하려는데 다은이 먼저 말을 이었다.\n\n“제가 어제 성질낸 것처럼 들렸을까 봐요. 전 그냥 제 얘기는 제가 하고 싶어서 그런 건데.”\n\n잠깐만요. 민준은 식탁이 어땠는지부터 떠올렸다. 아버지는 맞은편. 다은은 내 옆. 아버지가 물을 때 다은을 한 번 봤다가 내 쪽으로 고개를 돌렸다. 말이 끝나기 전에 벌써 대답을 할 사람을 정한 눈치였다.\n\n나는 그때 아버지한테 섭섭했는데, 다은은 그때 우리 둘이 한편일 거라고 생각했을 수 있겠다.\n\n민준이 기억하는 한 아버지랑 둘이서 다은이 살 곳을 정한 일은 없었다. 다만 예전부터 자기가 강남에 살 거라고 입버릇처럼 말한 건 맞았다. 누굴 만나면 당연히 거기서 같이 살 거라고 생각한 것도.",
     "en": "Daeun said she had something she wanted to ask. Before bringing up what Father had said at the restaurant—whether I planned to stay in Seoul or adjust my plans—she asked what exactly the two of them had discussed.\n\nShe said she’d been holding her phone since yesterday, wanting to ask that. Minjun tried to answer quickly, but Daeun spoke first.\n\n\"I hope I didn’t sound angry yesterday. I just wanted to share my own thoughts.\"\n\nWait a minute. Minjun recalled the dining table setup. Father sat opposite. Daeun was next to me. When Father asked, she glanced at him once before turning her head toward me. It seemed she’d already decided who to answer.\n\nI felt slighted by Father then, but maybe Daeun thought we were on the same side.\n\nAs far as Minjun remembered, he and Father had never decided where Daeun would live. But it was true that Father often said he’d live in Gangnam. He assumed anyone he met would naturally live there too.",

@@ -136,6 +136,7 @@ func _work() -> void:
 			GameState.current_job = {}
 			var past := preload("res://systems/CareerAfterword.gd").read()
 			_expect(AFTER.text(follow + "_end0") in past.beats, "retired beat " + follow)
+			_expect("gangnam_boulevard_final_notebook" not in past.images, "work recap at a crosswalk")
 			_expect(past.people.contains(AFTER.text(follow + "_after0")), "retired reply " + follow)
 			_expect(AFTER.text(follow + "_a") in past.titles, "retired heading " + follow)
 			JOB.appoint(id, "", 2100000)
