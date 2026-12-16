@@ -309,7 +309,7 @@
   {
     "id": "arc_y3_relationship_departure_unattached",
     "title": "The Empty Platform",
-    "description": "At 9:12 p.m., {name} stood alone at the far end of a transfer platform in Seoul Station. Eleven minutes remained until the next train. He had come to see no one off, and no one was waiting for him. Then Dad called from Changwon.\n\n\"Minjun. About that debt. There was a man named Park Sang-jin. A real-estate man named Im in Gangnam introduced him and said he could be trusted.\"\n\nDad paused behind the unfinished name. A platform announcement reported the approaching train; a television murmured through the phone from Changwon. On a night with no departing lover to claim this stretch of time, a family sentence ten years late arrived instead. The question was no longer whom to call, but how much to hear from the person already connected.",
+    "description": "At 9:12 p.m., {name} stood alone at the far end of a transfer platform in Seoul Station. Eleven minutes remained until the next train. He had come to see no one off, and no one was waiting for him. Then Dad called from Changwon.\n\n\"Minjun. About that debt. There was a man named Park Sangjin. A real-estate man named Im in Gangnam introduced him and said he could be trusted.\"\n\nDad paused behind the unfinished name. A platform announcement reported the approaching train; a television murmured through the phone from Changwon. On a night with no departing lover to claim this stretch of time, a family sentence ten years late arrived instead. The question was no longer whom to call, but how much to hear from the person already connected.",
     "choices": [
       {
         "text": "\"Do you remember any more of that man's name?\" — let the train go and ask",
@@ -394,7 +394,7 @@
   {
     "id": "arc_y3_truth_heard_by_father",
     "title": "The Choice Dad Heard",
-    "description": "When Dad answered, {name} did not begin by asking how he was. He named Park Sang-jin, repeated that Sangchul had introduced and vouched for him, described Sangchul's reaction in the café, and said exactly what answer he had given there. He neither softened nor shortened the words he had spoken in the café.\n\nThe television went silent in Changwon. Dad did not interrupt. Even after the last sentence, he said nothing for a long time. Then he asked quietly, \"So are you all right now?\"\n\nIt was not a question about whether {name} had done right or wrong. On his desk lay whatever paper the choice had left. On the line waited the man whose guarantee had begun the debt. Only the focus of the explanation remained to be chosen.",
+    "description": "When Dad answered, {name} did not begin by asking how he was. He named Park Sangjin, repeated that Sangchul had introduced and vouched for him, described Sangchul's reaction in the café, and said exactly what answer he had given there. He neither softened nor shortened the words he had spoken in the café.\n\nThe television went silent in Changwon. Dad did not interrupt. Even after the last sentence, he said nothing for a long time. Then he asked quietly, \"So are you all right now?\"\n\nIt was not a question about whether {name} had done right or wrong. On his desk lay whatever paper the choice had left. On the line waited the man whose guarantee had begun the debt. Only the focus of the explanation remained to be chosen.",
     "choices": [
       {
         "text": "Explain the records and his actions in chronological order",
@@ -406,14 +406,14 @@
       },
       {
         "text": "\"When you wrote your name in the guarantor field, what did Sangchul say?\"",
-        "result_text": "Dad was silent a long time. \"He said Park Sang-jin could be trusted. Said I only had to fill in the guarantor field.\" His voice fell. \"I suppose I wanted to believe him too.\"\n\n{name} pictured the paper at the other end of the line. He finally recovered the sentence spoken over the guarantee, but the words meant to explain his own choice stopped before it. After the call ended, ‘only the guarantor field’ remained in the room."
+        "result_text": "Dad was silent a long time. \"He said Park Sangjin could be trusted. Said I only had to fill in the guarantor field.\" His voice fell. \"I suppose I wanted to believe him too.\"\n\n{name} pictured the paper at the other end of the line. He finally recovered the sentence spoken over the guarantee, but the words meant to explain his own choice stopped before it. After the call ended, ‘only the guarantor field’ remained in the room."
       }
     ]
   },
   {
     "id": "arc_y3_truth_heard_by_hyunsu",
     "title": "The Copies Hyunsu Opened",
-    "description": "At a corner table in the café, Hyunsu aligned the copies {name} had handed him from the first page: the case number on the paid-in-full certificate, Park Sang-jin in the article, and Im Sangchul in the closed registry. {name} had already told him what Sangchul said in the café and what answer he gave. The facts now lay before Hyunsu and could not be redirected to someone else.\n\nHyunsu stared at the papers before speaking. \"Hyung, so that man knew who you were from the beginning?\" When {name} nodded, Hyunsu's fingertips stopped. \"This isn't something that ends because the numbers match.\"\n\nIt was neither comfort nor a verdict. Copies and cooling coffee remained between them. He now had to decide how much of the burden to place in Hyunsu's hands.",
+    "description": "At a corner table in the café, Hyunsu aligned the copies {name} had handed him from the first page: the case number on the paid-in-full certificate, Park Sangjin in the article, and Im Sangchul in the closed registry. {name} had already told him what Sangchul said in the café and what answer he gave. The facts now lay before Hyunsu and could not be redirected to someone else.\n\nHyunsu stared at the papers before speaking. \"Hyung, so that man knew who you were from the beginning?\" When {name} nodded, Hyunsu's fingertips stopped. \"This isn't something that ends because the numbers match.\"\n\nIt was neither comfort nor a verdict. Copies and cooling coffee remained between them. He now had to decide how much of the burden to place in Hyunsu's hands.",
     "choices": [
       {
         "text": "Add nothing and let him review every number and original line",
