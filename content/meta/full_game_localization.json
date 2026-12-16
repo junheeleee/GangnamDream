@@ -118224,8 +118224,8 @@
         "target_sha256": "9fe79acb3a311ecee916f691ef2d63fb71f1210dd5027154ba15e4863fa00f3e"
       },
       "events:arc_y4_first_window:/description": {
-        "source_sha256": "21c0d9992f7c4d672cd6bc871329fe22b0693f9cd5dcefed0c60353d6ecce22a",
-        "target_sha256": "3188da5c37e1aa4215c7e33364472d0b25016ec3904b24d59c6ab6a85825bc7b"
+        "source_sha256": "1d8c37d6f4bbedfa300c8a395fc81b1c5532bac57514cec459dd02b5f5ca625d",
+        "target_sha256": "b726eeee0d3dbac91b17aaf0f9e26fca5224ca755cac4d1f324423331e620c0e"
       },
       "events:arc_y4_first_window:/title": {
         "source_sha256": "c454c5f2bf6058407c3683c7c19fcb011aa6911d9908d83ff63bae62defaf0c0",
@@ -180966,8 +180966,8 @@
         "target_sha256": "ae242146bbe138760d0e0e04936e8480649e14175f3377cf68b6c6da5c904ad6"
       },
       "events:arc_y4_first_window:/description": {
-        "source_sha256": "21c0d9992f7c4d672cd6bc871329fe22b0693f9cd5dcefed0c60353d6ecce22a",
-        "target_sha256": "8683f6d5bad643318286dfda8a8515fe687237ba559ea8bb8d1eb93d30344f41"
+        "source_sha256": "1d8c37d6f4bbedfa300c8a395fc81b1c5532bac57514cec459dd02b5f5ca625d",
+        "target_sha256": "401ec6eb595cb2e78724779eff0c4b96db0a9af60f22720a04626a247e2bfffe"
       },
       "events:arc_y4_first_window:/title": {
         "source_sha256": "c454c5f2bf6058407c3683c7c19fcb011aa6911d9908d83ff63bae62defaf0c0",
@@ -243504,8 +243504,8 @@
         "target_sha256": "b47abe91e2d7508d8eb4f9bb940bf3168f9de08713b2619dce0fadb4dc62d433"
       },
       "events:arc_y4_first_window:/description": {
-        "source_sha256": "21c0d9992f7c4d672cd6bc871329fe22b0693f9cd5dcefed0c60353d6ecce22a",
-        "target_sha256": "6a9e64c34f36c766e851541e5f4f1d524630f3471f981952f919349b1c94c23c"
+        "source_sha256": "1d8c37d6f4bbedfa300c8a395fc81b1c5532bac57514cec459dd02b5f5ca625d",
+        "target_sha256": "71c4f23e5206014aee0c4e11c8f886cd728d7573dded223737ac4c3d3e27e74d"
       },
       "events:arc_y4_first_window:/title": {
         "source_sha256": "c454c5f2bf6058407c3683c7c19fcb011aa6911d9908d83ff63bae62defaf0c0",
@@ -243733,7 +243733,7 @@
       }
     }
   },
-  "accepted_sha256": "7205e5c7e65611fac525dab1a33eb1a9c43fcf932b21a19326b0408a0229d344",
+  "accepted_sha256": "101ae6b09ddcda066cf4da438ed5e04d625949e3b12b7c7bdb187a455a086afa",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

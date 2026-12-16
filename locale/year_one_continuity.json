@@ -3,15 +3,15 @@
     "ko": "“늦었지만 저 {name}이에요.” 장바구니를 고쳐 든 직원이 웃었다. “김다은이에요.”",
     "en": "“I never introduced myself. I’m {name}.” The clerk shifted her shopping bag. “Kim Daeun.”",
     "ja": "「今さらだけど、僕は{name}です」店員が買い物袋を持ち直した。「キム・ダウンです」",
-    "zh-CN": "“对了，我叫{name}。”店员把菜篮换了只手：“我叫金多恩。”",
-    "zh-TW": "「對了，我叫{name}。」店員把菜籃換了隻手：「我叫金多恩。」"
+    "zh-CN": "“对了，我叫{name}。”店员把菜篮换了只手：“我叫金 Daeun。”",
+    "zh-TW": "「對了，我叫{name}。」店員把菜籃換了隻手：「我叫金 Daeun。」"
   },
   "dinner": {
     "ko": "금요일 일곱 시. 각자 계산하기로 한 가게에서 지연은 자기 몫을 먼저 주문했다. “자, 오늘은 무슨 얘기부터 할까요?”",
     "en": "Friday, seven. At the place where they had agreed to split the bill, Jiyeon ordered for herself. “What shall we talk about first?”",
     "ja": "金曜の七時。割り勘の約束をした店でジヨンは自分の分を頼んだ。「今日は何から話しましょうか」",
-    "zh-CN": "周五七点。在约好各付各的那家店，智妍先点了自己的那份。“今天从哪儿聊起？”",
-    "zh-TW": "週五七點。在約好各付各的那家店，智妍先點了自己的那份。「今天從哪裡聊起？」"
+    "zh-CN": "周五七点。在约好各付各的那家店，Jiyeon 先点了自己的那份。“今天从哪儿聊起？”",
+    "zh-TW": "週五七點。在約好各付各的那家店，Jiyeon 先點了自己的那份。「今天從哪裡聊起？」"
   },
   "lesson": {
     "ko": "“처음엔 작게 해. 잃어도 배울 수 있는 돈으로.” 상철의 말이 떠올랐다.",
@@ -45,8 +45,8 @@
     "ko": "지난 금요일엔 가지 않았다. 이번에는 먼저 시간을 물었다. 지연이 잔을 옆으로 옮겨 자리를 냈다. “오늘은 무슨 얘기를 하고 싶었어요?”",
     "en": "He had stayed away last Friday. This time he asked when she was free. She moved her cup aside. “What did you want to talk about today?”",
     "ja": "先週の金曜は行かなかった。今度は自分から都合を聞いた。ジヨンがカップをよけた。「今日は何を話したかったんですか」",
-    "zh-CN": "上次周五他没去。这次他主动问了时间。智妍挪开杯子：“今天想聊什么？”",
-    "zh-TW": "上次週五他沒去。這次他主動問了時間。智妍挪開杯子：「今天想聊什麼？」"
+    "zh-CN": "上次周五他没去。这次他主动问了时间。Jiyeon 挪开杯子：“今天想聊什么？”",
+    "zh-TW": "上次週五他沒去。這次他主動問了時間。Jiyeon 挪開杯子：「今天想聊什麼？」"
   },
   "keep_friday": {
     "ko": "금요일 약속에 간다",
@@ -290,8 +290,8 @@
     "ko": "“다은 씨, 오늘도 야간이에요?”",
     "en": "“Night shift again, Daeun?”",
     "ja": "「ダウンさん、今日も夜勤ですか」",
-    "zh-CN": "“多恩，今天又值夜班？”",
-    "zh-TW": "「多恩，今天又值夜班？」"
+    "zh-CN": "“Daeun，今天又值夜班？”",
+    "zh-TW": "「Daeun，今天又值夜班？」"
   },
   "shop_reply": {
     "ko": "“참치, 기억나요.” 직원이 비뚤게 끼운 종이를 다시 감았다.",
@@ -304,8 +304,8 @@
     "ko": "“네, {name} 씨. 손 좀 빌릴게요.” 다은이 종이 끝을 내밀었다. 그가 잡아 주자 새 영수증이 반듯하게 나왔다.",
     "en": "“Yeah, {name}. Hold this for me?” Daeun passed him the loose end. This time the receipt came out straight.",
     "ja": "「ええ、{name}さん。ここ持ってもらえます？」ダウンが端を差し出した。今度はレシートがまっすぐ出た。",
-    "zh-CN": "“是啊，{name}。帮我拿一下？”多恩递过纸头。他伸手接住，这次小票直直地出来了。",
-    "zh-TW": "「是啊，{name}。幫我拿一下？」多恩遞過紙頭。他伸手接住，這回收據筆直地印了出來。"
+    "zh-CN": "“是啊，{name}。帮我拿一下？”Daeun 递过纸头。他伸手接住，这次小票直直地出来了。",
+    "zh-TW": "「是啊，{name}。幫我拿一下？」Daeun 遞過紙頭。他伸手接住，這回收據筆直地印了出來。"
   },
   "introduce_self": {
     "ko": "“저는 {name}이에요.”",
@@ -318,8 +318,8 @@
     "ko": "“김다은이에요.” 직원이 앞치마 주머니에서 명찰을 꺼내 바로 달았다. “자꾸 뒤집혀서요.”",
     "en": "“Kim Daeun.” She took her badge out of her apron and pinned it straight. “Keeps flipping over.”",
     "ja": "「キム・ダウンです」エプロンのポケットから名札を出して留め直した。「すぐ裏返っちゃって」",
-    "zh-CN": "“我叫金多恩。”她从围裙口袋掏出工牌别好。“老是翻过去。”",
-    "zh-TW": "「我叫金多恩。」她從圍裙口袋掏出名牌別好。「老是翻過去。」"
+    "zh-CN": "“我叫金 Daeun。”她从围裙口袋掏出工牌别好。“老是翻过去。”",
+    "zh-TW": "「我叫金 Daeun。」她從圍裙口袋掏出名牌別好。「老是翻過去。」"
   },
   "leave_store": {
     "ko": "인사하고 돌아간다",
@@ -353,8 +353,8 @@
     "ko": "“{name} 씨.” 다은이 먼저 알아보고 장바구니를 든 손을 조금 올렸다.",
     "en": "“{name}.” Daeun recognized him first and lifted her shopping basket in greeting.",
     "ja": "「{name}さん」ダウンの方が先に気づき、買い物かごを少し持ち上げた。",
-    "zh-CN": "“{name}。”多恩先认出了他，把手里的购物篮抬了抬。",
-    "zh-TW": "「{name}。」多恩先認出了他，把手裡的購物籃抬了抬。"
+    "zh-CN": "“{name}。”Daeun 先认出了他，把手里的购物篮抬了抬。",
+    "zh-TW": "「{name}。」Daeun 先認出了他，把手裡的購物籃抬了抬。"
   },
   "full_store": {
     "ko": "Steam에서 정식판 보기",
@@ -507,8 +507,8 @@
     "ko": "“저녁까지 기다리는 건 안 돼요. 두부도 샀고.” 다은이 장바구니를 들어 보였다. “지금 저기서 먹는 건 어때요? 저 버스는 보내고요.”",
     "en": "“I can’t hang around till dinner. I’ve got tofu in here.” Daeun lifted her shopping bag. “How about eating over there now? I’ll let this bus go.”",
     "ja": "「夕飯まで待てませんよ。お豆腐も買ったし」ダウンが買い物袋を上げた。「今、あそこで食べません？ あのバスは見送って」",
-    "zh-CN": "“我等不到晚饭，还买了豆腐呢。”多恩提了提购物袋。“要不现在去那家吃？这班车我不赶了。”",
-    "zh-TW": "「我等不到晚飯，還買了豆腐呢。」多恩提了提購物袋。「要不現在就去那家吃？這班車我不趕了。」"
+    "zh-CN": "“我等不到晚饭，还买了豆腐呢。”Daeun 提了提购物袋。“要不现在去那家吃？这班车我不赶了。”",
+    "zh-TW": "「我等不到晚飯，還買了豆腐呢。」Daeun 提了提購物袋。「要不現在就去那家吃？這班車我不趕了。」"
   },
   "race_ticket": {
     "ko": "지난번 경마 정산, {net}. 휴대폰에서 그 줄을 닫고 오늘 출주표를 봤다.",
@@ -976,8 +976,8 @@
     "ko": "2년 차에는 오랜 친구를 다시 만나고, 지연과 처음 마주칩니다.",
     "en": "In year two, reconnect with an old friend and meet Jiyeon.",
     "ja": "2年目、懐かしい友人と再会し、ジヨンと出会います。",
-    "zh-CN": "第二年，你将与老友重逢，初次遇见智妍。",
-    "zh-TW": "第二年，你將與老友重逢，初次遇見智妍。"
+    "zh-CN": "第二年，你将与老友重逢，初次遇见 Jiyeon。",
+    "zh-TW": "第二年，你將與老友重逢，初次遇見 Jiyeon。"
   },
   "demo_return": {
     "ko": "타이틀로 돌아가기",
@@ -1018,8 +1018,8 @@
     "ko": "2년 차, 다은 씨가 편의점에 붙여 둔 시계 그림을 뒤집었다.",
     "en": "Year two. Daeun turns over the clock she drew for the store.",
     "ja": "2年目。ダウンさんが店に貼った時計の絵を裏返した。",
-    "zh-CN": "第二年，多恩把贴在便利店里的那张时钟画翻了过来。",
-    "zh-TW": "第二年，多恩把貼在便利商店裡的那張時鐘圖翻了過來。"
+    "zh-CN": "第二年，Daeun 把贴在便利店里的那张时钟画翻了过来。",
+    "zh-TW": "第二年，Daeun 把貼在便利商店裡的那張時鐘圖翻了過來。"
   },
   "transfer_full": {
     "ko": "체험판 완료 기록을 가져올 빈 슬롯이 없습니다. 빈 슬롯을 마련한 뒤 다시 실행하세요.",
@@ -1045,14 +1045,14 @@
   "open_paid": {
     "ko": "포장지를 접으며 통장 잔액을 확인했다. 방값이 %s 모자랐다.",
     "en": "He folded the wrapper and checked his balance. He was %s short on rent.",
-    "ja": "包みを畳みながら口座の残高を見た。家賃まであと%s足りない。",
+    "ja": "包みを畳みながら口座の残高を見た。家賃にはあと%s足りなかった。",
     "zh-CN": "他叠好包装纸，看了眼余额。房租还差%s。",
     "zh-TW": "他把包裝紙摺好，瞄了一眼帳戶餘額。房租還差%s。"
   },
   "open_pass": {
     "ko": "가게 앞에서 통장 잔액을 확인했다. 한 끼를 걸러도 방값이 %s 모자랐다.",
     "en": "Outside, he checked his balance. Even skipping dinner left him %s short on rent.",
-    "ja": "店を出て残高を確かめた。一食抜いても家賃には%s足りない。",
+    "ja": "店を出て残高を確かめた。一食抜いても、家賃には%s足りなかった。",
     "zh-CN": "出了店，他查了查余额。省下一顿饭，房租还是差%s。",
     "zh-TW": "出了店，他查了查帳戶餘額。省下一頓飯，房租還是差%s。"
   },

@@ -657,3 +657,9 @@ PR #116에서 다섯 주의 기존·대체 원고 17개를 격리한 Godot에 �
 2. `arc_year_two_pressure` 본문(KO). `tools/zh_translation_audit.py`의 `MIDGAME_SOURCE_KIND`가 KO 원문 해시로 고정한다. 3인칭 서술에 1인칭 “또 내 형편과”가 섞였고 현재형 “올라온다/켠다”가 과거 서술과 어긋난다. 바꿀 문장: “아파트 사진도 단톡방에 올라왔다.”, “계산기부터 켰다.”, “또 자기 형편과”. 일본어 “上がってくる。”도 “上がってきた。”로. 다른 언어는 이미 과거형이다.
 
 남은 것(사별 판만 보는 변주라 이번엔 손대지 않음): `arc_year4_close_father_passed`의 `protected_family`(“가족 청구의 발행처·금액·기한과 대응 한도”), `sangchul_truth_known`(“4년치 선택들이 지금의 민준이다”), `crossed_line`(“그냥 이 사람이 나다”). 사별 없는 판의 같은 변주는 이번에 고쳤으니 같은 방향으로 맞추면 된다. Claude가 다음 묶음에서 한다.
+
+## Claude 검수 결과: 첫 수첩·다은 귀갓길·편의점 손님 (2026-12-16)
+
+- 첫 수첩(`year_one_continuity` open_*·answer_meal_*), `arc_y4_first_*`·`arc_y5_first_*` 6장면, `year_five_choices` first_*, `life_review` unsent부터 끝까지, 다은 귀갓길 11키를 5언어로 봤다. 대부분 그대로다.
+- 고친 것: `daeunEnd`의 네 언어가 바뀐 한국어(시간표 사진·“우리 그때 잠깐 볼까요?”)를 따라오지 않아 다시 옮겼다. 17분·12초는 다섯 언어 모두 숫자로 맞췄다. 중국어 부가 문구 9개 파일의 한자 인명 113곳을 본편과 같은 로마자로 통일했다. 일본어 `open_paid`·`open_pass` 시제, 영어 `pillTime`, 간체 `walkAlbum` 따옴표, `daeunEndB` 축약 번역을 고쳤다.
+- 일본어 `lost` 「すみません、三角おにぎりはどこですか？」는 같은 화면의 「ツナマヨおにぎり」와 맞아 그대로 둔다.
