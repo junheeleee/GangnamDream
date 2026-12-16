@@ -1564,15 +1564,15 @@
     "ko": "다은의 달력",
     "en": "Daeun's calendar",
     "ja": "ダウンの暦",
-    "zh-CN": "多恩的日历",
-    "zh-TW": "多恩的日曆"
+    "zh-CN": "Daeun 的日历",
+    "zh-TW": "Daeun 的日曆"
   },
   "daeunStart": {
     "ko": "다은이 달력 사진을 보냈다. 어머니를 보러 가는 날마다 빨간 동그라미. 둘이 만나기로 한 토요일에만 빨간 선이 두 번 겹쳤다.",
     "en": "Daeun sent her calendar. Red circles for trips to see her mother. Two overlapped on our Saturday.",
     "ja": "ダウンの暦に母を訪ねる赤丸。二人で会う土曜だけ線が重なる。",
-    "zh-CN": "多恩发来日历。看妈妈的日子有红圈，我们约好的周六画了两遍。",
-    "zh-TW": "多恩發來日曆。看媽媽的日子有紅圈，我們約好的週六畫了兩遍。"
+    "zh-CN": "Daeun 发来日历。看妈妈的日子有红圈，我们约好的周六画了两遍。",
+    "zh-TW": "Daeun 發來日曆。看媽媽的日子有紅圈，我們約好的週六畫了兩遍。"
   },
   "daeunStartA": {
     "ko": "토요일을 바꾸자고 먼저 말한다",
@@ -1592,8 +1592,8 @@
     "ko": "“민준씨, 그럼 제일 늦은 버스도 괜찮겠네요.” 다은이 시간을 고쳐 보냈다.",
     "en": "“Then I can catch the last bus, Minjun.” She sent the new time.",
     "ja": "「じゃあ最終でも間に合いますね」ダウンが時刻を送り直した。",
-    "zh-CN": "“那我就能坐末班车了。”多恩重新发来时间。",
-    "zh-TW": "「那我就能坐末班車了。」多恩重新發來時間。"
+    "zh-CN": "“那我就能坐末班车了。”Daeun 重新发来时间。",
+    "zh-TW": "「那我就能坐末班車了。」Daeun 重新發來時間。"
   },
   "daeunStart1": {
     "ko": "“이번엔 혼자 갈게요. 돌아오는 날은 같이 걸어요.”",
@@ -1604,10 +1604,10 @@
   },
   "daeunEnd": {
     "ko": "다은이 돌아오는 길에 버스 시간표를 찍어 보냈다. 내가 일을 마치고 정류장에 가면 둘이 만날 수 있는 시간은 딱 17분이었다. “민준씨, 우리 그때 잠깐 볼까요?”",
-    "en": "A photo from the bus. My shift and her way home overlapped by seventeen minutes. “Does that count as a date?”",
-    "ja": "バスから写真。「この十七分もデートにします？」僕の勤務と帰り道が重なる。",
-    "zh-CN": "车上发来照片。我的班和她回来的路重叠十七分钟。“这也算约会吗？”",
-    "zh-TW": "車上發來照片。我的班和她回來的路重疊十七分鐘。「這也算約會嗎？」"
+    "en": "On her way home, Daeun sent me a photo of the bus timetable. If I went to the stop after my shift, we'd have exactly 17 minutes together. “Minjun, shall we see each other then, just for a bit?”",
+    "ja": "ダウンが帰り道に、バスの時刻表を撮って送ってきた。仕事を終えて僕が停留所に行けば、二人で会えるのはちょうど17分だった。「ミンジュンさん、そのとき少し会いませんか？」",
+    "zh-CN": "Daeun 在回家路上拍了公交时刻表发给我。我下班后去车站的话，两个人能见面的时间正好17分钟。“Minjun，那时候我们见一会儿好吗？”",
+    "zh-TW": "Daeun 在回家路上拍了公車時刻表傳給我。我下班後去站牌的話，兩個人能見面的時間剛好17分鐘。「Minjun，那時候我們見一下好嗎？」"
   },
   "daeunEndA": {
     "ko": "정류장에 두 사람 몫의 빵을 들고 간다",
@@ -1619,30 +1619,30 @@
   "daeunEndB": {
     "ko": "다음 달에 하루를 통째로 비운다",
     "en": "Clear a whole day next month",
-    "ja": "来月一日空ける",
-    "zh-CN": "下月空出整天",
-    "zh-TW": "下月空出整天"
+    "ja": "来月、まる一日空ける",
+    "zh-CN": "下个月空出一整天",
+    "zh-TW": "下個月空出一整天"
   },
   "daeunEnd0": {
     "ko": "“빵 하나면 돼요. 반 나누는 시간도 아까워요?”",
-    "en": "“One is enough. Can't we spare a moment to split it?”",
+    "en": "“One's enough. Is even splitting it in half too much time to spare?”",
     "ja": "「一個でいいですよ。半分にする時間も惜しいですか？」",
     "zh-CN": "“一个就够了。掰一半的时间也舍不得吗？”",
     "zh-TW": "「一個就夠了。掰一半的時間也捨不得嗎？」"
   },
   "daeunEnd1": {
     "ko": "“그날은 제가 먼저 기다릴게요.” 달력에 파란 동그라미가 생겼다.",
-    "en": "“I'll be there first.” A blue circle appeared.",
-    "ja": "「その日は私が先に待ってます」青い丸がついた。",
-    "zh-CN": "“那天我先到。”多了一个蓝圈。",
-    "zh-TW": "「那天我先到。」多了一個藍圈。"
+    "en": "“That day, I'll be the one waiting first.” A blue circle appeared on the calendar.",
+    "ja": "「その日は私が先に待ってます」カレンダーに青い丸がついた。",
+    "zh-CN": "“那天我先等你。”日历上多了一个蓝圈。",
+    "zh-TW": "「那天我先等你。」行事曆上多了一個藍圈。"
   },
   "daeunEnd0Title": {
     "ko": "17분의 데이트",
-    "en": "Seventeen Minutes",
-    "ja": "十七分のデート",
-    "zh-CN": "十七分钟的约会",
-    "zh-TW": "十七分鐘的約會"
+    "en": "17 Minutes Together",
+    "ja": "17分のデート",
+    "zh-CN": "17分钟的约会",
+    "zh-TW": "17分鐘的約會"
   },
   "daeunEnd1Title": {
     "ko": "파란 동그라미",
@@ -1653,31 +1653,31 @@
   },
   "daeunEnd0After": {
     "ko": "다은이 빵 봉투에 버스 도착 시각과 출발 시각을 적었다. 그 17분 동안 내 소매에 묻은 설탕을 세 번이나 털어 줬다.",
-    "en": "Arrival and departure on a bakery bag. In that small gap Daeun brushed sugar off my sleeve three times.",
-    "ja": "パンの袋に着発時刻。その間にダウンは袖の砂糖を三度も払った。",
-    "zh-CN": "面包袋上写着到发时刻。就那么一会儿，多恩拍了三次我袖口的糖。",
-    "zh-TW": "麵包袋上寫著到發時刻。就那麼一會兒，多恩拍了三次我袖口的糖。"
+    "en": "Daeun wrote the bus's arrival and departure times on the bakery bag. In those 17 minutes, she brushed the sugar off my sleeve three times.",
+    "ja": "ダウンはパンの袋に、バスの到着時刻と発車時刻を書いた。その17分のあいだに、僕の袖の砂糖を三度も払ってくれた。",
+    "zh-CN": "Daeun 在面包袋上写下公交的到站和发车时间。那17分钟里，她帮我掸了三次袖口的糖。",
+    "zh-TW": "Daeun 在麵包袋上寫下公車的到站和發車時間。那17分鐘裡，她替我撢了三次袖口的糖。"
   },
   "daeunEnd1After": {
     "ko": "아무것도 예약하지 않은 하루였다. 다은이 적은 약속 장소는 딱 두 글자였다. ‘여기’.",
     "en": "We booked nothing for the day. Daeun wrote one word for the meeting place. “Here.”",
-    "ja": "何も予約しなかった一日。待ち合わせ欄には「ここ」とだけあった。",
-    "zh-CN": "那天空无安排。多恩只写了两个字的见面地点。“这里”。",
-    "zh-TW": "那天空無安排。多恩只寫了兩個字的見面地點。「這裡」。"
+    "ja": "何も予約しなかった一日だった。ダウンが書いた待ち合わせ場所は、たった二文字。「ここ」。",
+    "zh-CN": "那天什么也没预约。Daeun 写的见面地点只有两个字：“这里”。",
+    "zh-TW": "那天什麼也沒預約。Daeun 寫的見面地點只有兩個字：「這裡」。"
   },
   "jiyeonGoal": {
     "ko": "지연의 명함",
     "en": "Jiyeon's card",
     "ja": "ジヨンの名刺",
-    "zh-CN": "智妍的名片",
-    "zh-TW": "智妍的名片"
+    "zh-CN": "Jiyeon 的名片",
+    "zh-TW": "Jiyeon 的名片"
   },
   "jiyeonStart": {
     "ko": "지연이 명함 시안을 보냈다. 아버지 회사 이름을 빼니 오른쪽이 휑해졌다. “오빠라면 여기 뭐 넣을래?”",
     "en": "Jiyeon sent a proof. Without her father's firm the right side looked bare. “What would you put there, oppa?”",
     "ja": "ジヨンの名刺案。父の社名を抜くと右側が空いた。「オッパなら何入れる？」",
-    "zh-CN": "智妍发来名片样稿。拿掉父亲的公司名，右边空了。“哥，你会填什么？”",
-    "zh-TW": "智妍發來名片樣稿。拿掉父親的公司名，右邊空了。「哥，你會填什麼？」"
+    "zh-CN": "Jiyeon 发来名片样稿。拿掉父亲的公司名，右边空了。“哥，你会填什么？”",
+    "zh-TW": "Jiyeon 發來名片樣稿。拿掉父親的公司名，右邊空了。「哥，你會填什麼？」"
   },
   "jiyeonStartA": {
     "ko": "직접 발로 잰 지도를 제안한다",
@@ -1697,8 +1697,8 @@
     "ko": "“이 골목, 나도 아직 안 가 봤어.” 지연이 먼저 길을 물었다.",
     "en": "“I haven't walked that lane yet.” She asked me the way for once.",
     "ja": "「この道、まだ歩いてない」ジヨンが道を聞いた。",
-    "zh-CN": "“这条巷子我还没走过。”智妍先问起了路。",
-    "zh-TW": "「這條巷子我還沒走過。」智妍先問起了路。"
+    "zh-CN": "“这条巷子我还没走过。”Jiyeon 先问起了路。",
+    "zh-TW": "「這條巷子我還沒走過。」Jiyeon 先問起了路。"
   },
   "jiyeonStart1": {
     "ko": "“그래. 다음에 내가 정하지.” 두 번째 시안은 오지 않았다.",
@@ -1760,8 +1760,8 @@
     "ko": "지연이 보낸 명함 뒷면을 뒤집었다. 내가 틀린 골목에 작은 별표가 찍혀 있었다. 길을 잃으면 여기서 만나자던 자리였다.",
     "en": "On Jiyeon's card a star marked the street I got wrong. Our meeting point if we got lost.",
     "ja": "名刺の裏、間違えた道に星。迷ったら会おうと決めた場所だった。",
-    "zh-CN": "智妍的名片背面，我写错的巷口印了星号。那是约好迷路时碰头的地方。",
-    "zh-TW": "智妍的名片背面，我寫錯的巷口印了星號。那是約好迷路時碰頭的地方。"
+    "zh-CN": "Jiyeon 的名片背面，我写错的巷口印了星号。那是约好迷路时碰头的地方。",
+    "zh-TW": "Jiyeon 的名片背面，我寫錯的巷口印了星號。那是約好迷路時碰頭的地方。"
   },
   "jiyeonEnd1After": {
     "ko": "추천란에는 처음 보는 이름이 있었다. 내 번호는 지연의 전화를 받고 싶은 사람 칸에만 있으면 됐다.",

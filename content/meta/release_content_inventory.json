@@ -663,8 +663,8 @@
         "categories": [], "tags": ["romance"],
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
-        "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week"],
-        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "d9cdc33daacd3429870ba79c95d6f82c2fbd75c9a8caf1a899e22847b69e22e5"
+        "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost"],
+        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "990d3eb47c371bcccff7f4a37c2d5e6792440bedc2b859830eacb41814faf4ae"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 130, "expected_file_count": 46, "expected_ids_sha256": "986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c", "expected_content_sha256": "bf87e7a41d3b5bbf1e65d91d77a9026cd96acf6be847ceda5bc1fceba57f8033"
+        "expected_event_count": 129, "expected_file_count": 46, "expected_ids_sha256": "6e3e0eb33c8181d75364888ea1c9411e2e6fb7864d02193a8db5f2f33866256e", "expected_content_sha256": "47e4c7f650e88bc02b91cb1a7cbb2921c26e99b9916c550d3aceb7d4e0fee9ea"
       },
       "facts": [
         {
@@ -820,7 +820,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo"],
-        "expected_event_count": 73, "expected_file_count": 41, "expected_ids_sha256": "31785c6ccfdff4a01d8ca4d8059b98d62f3395b82fed14273ce8adead63d0f98", "expected_content_sha256": "e0ac2a85b85ec7f5e9ba6b25d201e8a28f6ed263439853d6697cca218cf3d053"
+        "expected_event_count": 73, "expected_file_count": 41, "expected_ids_sha256": "31785c6ccfdff4a01d8ca4d8059b98d62f3395b82fed14273ce8adead63d0f98", "expected_content_sha256": "10ba06a930ca845cb7f4e27a7d40b445e3a250d2d1e95f3669c20762fca43326"
       },
       "facts": [
         {

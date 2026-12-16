@@ -185,22 +185,22 @@
     "ko": "지연에게 답장을 보내고 편의점 뒷문으로 갔다. 직원이 손수레 앞을 들었다. {name}은 뒤에서 두 손으로 밀었다.",
     "en": "After replying to Jiyeon, he went to the back of the shop. The clerk lifted the front of the cart. {name} pushed from behind with both hands.",
     "ja": "ジヨンに返信してコンビニの裏口に向かった。店員が台車の前を持ち上げた。{name}は後ろから両手で押した。",
-    "zh-CN": "给智妍回完消息，他去了便利店后门。店员抬起推车前端，{name}从后面用双手推。",
-    "zh-TW": "回完智妍的訊息，他去了便利商店後門。店員抬起推車前端，{name}從後面用雙手推。"
+    "zh-CN": "给 Jiyeon 回完消息，他去了便利店后门。店员抬起推车前端，{name}从后面用双手推。",
+    "zh-TW": "回完 Jiyeon 的訊息，他去了便利商店後門。店員抬起推車前端，{name}從後面用雙手推。"
   },
   "decision.cart_bus": {
     "ko": "19:00 편의점 뒷문, 19:10 지연의 출발. 지금 버스를 타면 두 곳 모두 늦는다.",
     "en": "The shop at 19:00. Jiyeon leaves at 19:10. Taking this bus means missing both.",
     "ja": "19:00にコンビニ裏口。ジヨンは19:10に出る。今バスに乗ればどちらにも間に合わない。",
-    "zh-CN": "19:00便利店后门，智妍19:10离开。现在上车，两边都赶不上。",
-    "zh-TW": "19:00便利商店後門，智妍19:10離開。現在搭車，兩邊都趕不上。"
+    "zh-CN": "19:00便利店后门，Jiyeon19:10离开。现在上车，两边都赶不上。",
+    "zh-TW": "19:00便利商店後門，Jiyeon19:10離開。現在搭車，兩邊都趕不上。"
   },
   "decision.cart_bus_missed": {
     "ko": "서울 터미널에서 지연의 답장을 읽었다. 편의점에서도 사진 한 장이 와 있었다. 빈 손수레가 이미 뒷문 안에 들어가 있었다.",
     "en": "Back at the Seoul terminal he read Jiyeon’s reply. The shop had sent a photo too. The empty cart was already inside the back door.",
     "ja": "ソウルのバスターミナルでジヨンの返信を読んだ。店からも写真が来ていた。空の台車はもう裏口の中だった。",
-    "zh-CN": "回到首尔客运站，他读了智妍的回复。店里也发来一张照片，空推车已经收进后门了。",
-    "zh-TW": "回到首爾客運站，他讀了智妍的回覆。店裡也傳來一張照片，空推車已經收進後門了。"
+    "zh-CN": "回到首尔客运站，他读了 Jiyeon 的回复。店里也发来一张照片，空推车已经收进后门了。",
+    "zh-TW": "回到首爾客運站，他讀了 Jiyeon 的回覆。店裡也傳來一張照片，空推車已經收進後門了。"
   },
   "decision.late": {
     "ko": "부재중 · 19:10",

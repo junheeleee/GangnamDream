@@ -1053,8 +1053,8 @@
     "ko": "다은과 보낸 저녁  ·  자정까지 %d건",
     "en": "Evening with Daeun  ·  %d parcels by midnight",
     "ja": "ダウンと過ごした夜  ·  0時までに%d件",
-    "zh-CN": "和多恩共度的夜晚  ·  零点前%d件",
-    "zh-TW": "和多恩共度的夜晚  ·  午夜前%d件"
+    "zh-CN": "和 Daeun 共度的夜晚  ·  零点前%d件",
+    "zh-TW": "和 Daeun 共度的夜晚  ·  午夜前%d件"
   },
   "effort": {
     "ko": "몸 %s  마음 %s",

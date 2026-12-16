@@ -512,3 +512,276 @@ PR #116에서 다섯 주의 기존·대체 원고 17개를 격리한 Godot에 �
 - **검증 범위**. 1280×800에서 5언어로 장면을 직접 불러와 25개 화면의 버튼 수·이동·배치를 확인했다. 잔액 부족 화면 10개는 선택창에서 언어도 바꿨다. 격리 실행으로 원고를 지정했다. 자연 진행을 통한 지연 루트 완주 기록으로 세지 않는다. 문서 검사를 포함한 변경 영향 검사 157개는 수정 뒤 재검사를 포함해 통과했다.
 
 다음 원고는 위 177주 기준에 따른 완비 4개·누락 3개다. 168~169주 회신, 178주 후속, 220주 계약 회상과 240주 경로 연결은 사용자와 합의한 보류가 풀린 뒤 별도 검증한다.
+
+## Codex에게: 해시 고정 때문에 되돌린 문장 두 곳 (2026-12-16)
+
+많이 보이는 장면 다듬기 중 두 곳이 검사 해시로 고정돼 있어 되돌렸다. 둘 다 문장만 바꾸고 선택 수·효과·플래그·배경은 그대로다. 판단해서 해시를 갱신하고 적용해 줘.
+
+1. `arc_y4_year_close_unattached` 본문·선택 3개(5언어). `tools/chapter4_causal_route_audit.py`의 `W190_PRESERVED_SHA256`이 고정한다. 71판 중 55판이 보는 4년 차 연말인데 선택지가 “사람에게 내줄 다음 주 한 시간을 비우고 그 칸에 새 일정을 잡지 않는다”, “자기 이름으로 몸의 후속을 예약하고”, “가족 청구의 발행처·금액·기한을 확인하고 감당할 대응 한도를 회신한다”처럼 서류 말투다. 청구서는 W181에 나온 창원 성심병원 원무과 병원비라 그 이름으로 바꿨다. 아버지 사별 판 변주(`father_passed`)는 고정 밖이라 이미 반영했다. 아래 old→new를 같은 위치에 넣으면 된다.
+
+```json
+{
+ "ko": [
+  {
+   "old": "늦은 밤, {name}은 현재 방 책상에 올해의 기록을 펼쳤다. 끝낸 일과 놓친 일을 적은 수첩, 후속 진료 안내문, 가족 쪽에서 온 청구서가 펼쳐져 있었다.",
+   "new": "늦은 밤, {name}은 방 책상에 올해의 기록을 펼쳤다. 끝낸 일과 놓친 일을 적은 수첩, 다시 오라는 병원 안내문, 창원 병원에서 온 청구서."
+  },
+  {
+   "old": "사람에게 내줄 다음 주 한 시간을 비우고 그 칸에 새 일정을 잡지 않는다",
+   "new": "다음 주에 사람 몫으로 한 시간을 비워 둔다"
+  },
+  {
+   "old": "자기 이름으로 몸의 후속을 예약하고 그 앞뒤 시간을 비워 둔다",
+   "new": "병원 재검을 예약하고 그 앞뒤를 비워 둔다"
+  },
+  {
+   "old": "가족 청구의 발행처·금액·기한을 확인하고 감당할 대응 한도를 회신한다",
+   "new": "창원 병원비를 다시 확인하고 낼 수 있는 만큼을 알린다"
+  },
+  {
+   "old": "{name}은 안내서의 번호로 들어가 가장 이른 후속 시각을 자기 이름으로 예약했다. 확인 문자가 오자 달력에 예약 전후로 비워 둘 시간을 표시했다.",
+   "new": "{name}은 안내문에 적힌 번호로 전화해 가장 이른 재검 날짜를 잡았다. 예약 확인 문자가 오자 달력에 그날 앞뒤 시간을 비워 두었다."
+  },
+  {
+   "old": "{name}은 청구서 발행처에 전화해 원문·금액·기한을 다시 확인했다. 확인한 원문 아래에 지금 감당할 수 있는 한도를 적어 회신했다.",
+   "new": "{name}은 원무과에 전화해 남은 금액과 납부 기한을 다시 물었다. 받아 적은 숫자 아래에 지금 자기가 낼 수 있는 금액을 적어 창원 집에 문자로 보냈다."
+  }
+ ],
+ "en": [
+  {
+   "old": "Late at night, {name} opened the year's records at the desk in his current room. The notebook of what he had finished and missed, the follow-up notice, and the bill from his family's side lay open.",
+   "new": "Late at night, {name} spread the year's records across his desk. The notebook of what he had finished and missed, the clinic notice asking him to come back, the bill from the hospital in Changwon."
+  },
+  {
+   "old": "Leave one hour next week for another person and keep it free of new plans",
+   "new": "Keep one hour free next week for someone"
+  },
+  {
+   "old": "Book the physical follow-up in his own name and keep time free around it",
+   "new": "Book the follow-up checkup and keep the time around it free"
+  },
+  {
+   "old": "Verify the family bill's issuer, amount, and deadline, then answer with the limit he can bear",
+   "new": "Recheck the Changwon hospital bill and say how much he can pay"
+  },
+  {
+   "old": "{name} used the number on the notice to book the earliest follow-up in his own name. When the confirmation arrived, he marked the time he would keep free before and after the appointment.",
+   "new": "{name} called the number on the notice and took the earliest checkup slot. When the confirmation text arrived, he cleared the hours around it on his calendar."
+  },
+  {
+   "old": "{name} called the issuer and confirmed the wording, amount, and due date again. Beneath the confirmed text, he wrote the limit he could carry now and sent it back.",
+   "new": "{name} called the hospital billing office and asked again about the remaining balance and the due date. Under the figures he'd written down, he added how much he could pay now and texted it home to Changwon."
+  }
+ ],
+ "ja": [
+  {
+   "old": "夜遅く、{name}は今の部屋の机に今年の記録を広げた。終えたことと逃したことを書いた手帳、フォローアップ診療の案内、家族から来た請求書が広げられていた。",
+   "new": "夜遅く、{name}は机に今年の記録を広げた。終えたことと逃したことを書いた手帳、再診を勧める病院の案内、チャンウォンの病院から来た請求書。"
+  },
+  {
+   "old": "来週、人に渡す一時間を空け、その枠に新しい予定を入れない",
+   "new": "来週、誰かのために一時間を空けておく"
+  },
+  {
+   "old": "自分の名前で体のフォローアップ診療を予約し、その前後の時間を空けておく",
+   "new": "病院の再検査を予約し、その前後を空けておく"
+  },
+  {
+   "old": "家族の請求の発行元・金額・期限を確認し、負える対応限度を返信する",
+   "new": "チャンウォンの病院代を確かめ直し、払える分を伝える"
+  },
+  {
+   "old": "{name}は案内の番号から手続きを進め、最も早いフォローアップ診療の時刻を自分の名前で予約した。確認メッセージが来ると、予約の前後に空けておく時間をカレンダーに印した。",
+   "new": "{name}は案内に書かれた番号に電話し、いちばん早い再検査の日を取った。予約確認のメッセージが届くと、カレンダーのその日の前後を空けた。"
+  },
+  {
+   "old": "{name}は請求書の発行元に電話し、原文・金額・期限をもう一度確かめた。確認した原文の下に、今負える限度を書いて返信した。",
+   "new": "{name}は病院の会計窓口に電話し、残りの金額と納付期限をもう一度尋ねた。書きとめた数字の下に、今自分が払える額を書き、チャンウォンの家にメッセージで送った。"
+  }
+ ],
+ "zh-CN": [
+  {
+   "old": "深夜，{name}在现住房间的书桌上摊开今年的记录。记下办完和错过的事的笔记本、后续就诊说明，以及家人那边送来的账单，都摊开着。",
+   "new": "深夜，{name}在书桌上摊开今年的记录。记着办完和错过的事的笔记本、让他回去复诊的医院通知，还有昌原医院寄来的账单。"
+  },
+  {
+   "old": "下周空出留给人的一小时，不往那一格里添新安排",
+   "new": "下周为某个人空出一小时"
+  },
+  {
+   "old": "以自己的名字预约身体的后续就诊，把前后的时间空出来",
+   "new": "预约医院复查，把前后的时间空出来"
+  },
+  {
+   "old": "确认家人账单的开具方、金额和期限，回复能承担的应对限度",
+   "new": "重新核对昌原的医药费，说清自己能付多少"
+  },
+  {
+   "old": "{name}通过说明单上的号码，以自己的名字预约了最早的后续就诊时间。确认短信一到，就在日历上标出预约前后要空出的时间。",
+   "new": "{name}拨打通知上的号码，约了最早的复查日期。确认短信一到，他就把日历上那天前后的时间空了出来。"
+  },
+  {
+   "old": "{name}给账单开具方打电话，重新核对原文、金额和期限。在确认过的原文下面写上现在能承担的限度，回复过去。",
+   "new": "{name}打电话到医院收费处，再问了一遍剩余金额和缴费期限。他在记下的数字下面，写上自己现在能付的金额，用短信发回昌原家里。"
+  }
+ ],
+ "zh-TW": [
+  {
+   "old": "深夜，{name}在目前房間的書桌上攤開今年的紀錄。記下完成與錯過的事的筆記本、後續診療說明單，以及家人那邊送來的帳單都攤在桌上。",
+   "new": "深夜，{name}在書桌上攤開今年的紀錄。記著完成與錯過的事的筆記本、要他回去複診的醫院通知，還有昌原醫院寄來的帳單。"
+  },
+  {
+   "old": "下週空出要留給人的一小時，不在那一格排進新行程",
+   "new": "下週為某個人空出一小時"
+  },
+  {
+   "old": "以自己的名字預約身體的後續診療，空出前後的時間",
+   "new": "預約醫院複查，空出前後的時間"
+  },
+  {
+   "old": "確認家人帳單的開立單位、金額與期限，回覆能承擔的處理限度",
+   "new": "重新核對昌原的醫藥費，說清楚自己能付多少"
+  },
+  {
+   "old": "{name}透過說明單上的號碼，以自己的名字預約最早的後續診療時段。確認簡訊一來，便在行事曆上標出預約前後要空下來的時間。",
+   "new": "{name}撥打通知上的號碼，約了最早的複查日期。確認簡訊一來，他就把行事曆上那天前後的時間空了出來。"
+  },
+  {
+   "old": "{name}打給帳單開立單位，重新確認原文、金額與期限。在確認過的原文下，寫下現在能承擔的限度，回覆過去。",
+   "new": "{name}打電話到醫院批價櫃台，再問了一次剩餘金額和繳費期限。他在記下的數字下面，寫上自己現在能付的金額，用簡訊傳回昌原家裡。"
+  }
+ ]
+}
+```
+
+2. `arc_year_two_pressure` 본문(KO). `tools/zh_translation_audit.py`의 `MIDGAME_SOURCE_KIND`가 KO 원문 해시로 고정한다. 3인칭 서술에 1인칭 “또 내 형편과”가 섞였고 현재형 “올라온다/켠다”가 과거 서술과 어긋난다. 바꿀 문장: “아파트 사진도 단톡방에 올라왔다.”, “계산기부터 켰다.”, “또 자기 형편과”. 일본어 “上がってくる。”도 “上がってきた。”로. 다른 언어는 이미 과거형이다.
+
+남은 것(사별 판만 보는 변주라 이번엔 손대지 않음): `arc_year4_close_father_passed`의 `protected_family`(“가족 청구의 발행처·금액·기한과 대응 한도”), `sangchul_truth_known`(“4년치 선택들이 지금의 민준이다”), `crossed_line`(“그냥 이 사람이 나다”). 사별 없는 판의 같은 변주는 이번에 고쳤으니 같은 방향으로 맞추면 된다. Claude가 다음 묶음에서 한다.
+
+## Claude 검수 결과: 첫 수첩·다은 귀갓길·편의점 손님 (2026-12-16)
+
+- 첫 수첩(`year_one_continuity` open_*·answer_meal_*), `arc_y4_first_*`·`arc_y5_first_*` 6장면, `year_five_choices` first_*, `life_review` unsent부터 끝까지, 다은 귀갓길 11키를 5언어로 봤다. 대부분 그대로다.
+- 고친 것: `daeunEnd`의 네 언어가 바뀐 한국어(시간표 사진·“우리 그때 잠깐 볼까요?”)를 따라오지 않아 다시 옮겼다. 17분·12초는 다섯 언어 모두 숫자로 맞췄다. 중국어 부가 문구 9개 파일의 한자 인명 113곳을 본편과 같은 로마자로 통일했다. 일본어 `open_paid`·`open_pass` 시제, 영어 `pillTime`, 간체 `walkAlbum` 따옴표, `daeunEndB` 축약 번역을 고쳤다.
+- 일본어 `lost` 「すみません、三角おにぎりはどこですか？」는 같은 화면의 「ツナマヨおにぎり」와 맞아 그대로 둔다.
+
+## Claude 원고: 177주 지연의 이름 칸 (2026-12-16, Codex 요청)
+
+[Codex 기준](#codex-의견-2026-12-16-w177-선택지와-회상-기준)대로 썼다. 연결이 보류라 사건 파일에는 넣지 않고 5언어 원고만 둔다.
+
+- 완비 판 `arc_y4_borrowed_name_jiyeon`: 네 번째 선택만 더한다. 지연에게 서명이나 책임을 묻지 않고, 접수번호는 받았지만 승인은 아직이다. 기존 두 번째 답(검토용 사본)은 그대로다.
+- 누락 판 `arc_y4_borrowed_name_jiyeon_document_gap`: 새 사건. 둘이 세 장의 종이에서 네 항목을 함께 찾다가 대주 칸에서 멈춘다. 세 답은 표 순서(원문 요청 → 본인 조건만 접수 → 철회)다. 본인 조건을 내도 원래 빈칸은 그대로이고, 완전한 사본이나 확정 견적은 나오지 않는다.
+- 두 원고 모두 말을 놓은 뒤의 지연이다(반말, “오빠”). 식탁 이야기는 `arc_y4_family_partner_jiyeon&arc_y4_family_attended_together` 회상에만 둔다.
+- 금액은 다섯 언어 모두 9천만원·2천만원 단위를 지켰다(영어 90 million·20 million won, 중국어 9千万·2千万韩元).
+
+```json
+{
+ "arc_y4_borrowed_name_jiyeon.choices[3]": {
+  "flags": [
+   "arc_y4_borrowed_name_seen",
+   "arc_y4_borrowed_name_own_name_counteroffer"
+  ],
+  "text": {
+   "ko": "원금 9천만원, 손실 2천만원까지만 내 이름으로 적어 접수한다",
+   "en": "File his own terms: 90 million won principal, 20 million won max loss, his name only",
+   "ja": "元金9千万ウォン、損失2千万ウォンまでを自分の名前だけで書いて提出する",
+   "zh-CN": "只用自己的名字，写上本金9千万韩元、损失上限2千万韩元后递交",
+   "zh-TW": "只用自己的名字，寫上本金9千萬韓元、損失上限2千萬韓元後遞交"
+  },
+  "result_text": {
+   "ko": "{name}은 공동 채무자 칸을 비워 둔 채, 자기 이름 아래에 원금 상한 9천만원과 손실 상한 2천만원을 적었다. 담당자가 접수번호를 불러 줬다. 승인은 심사가 끝나야 나온다고 했다.\n\n지연은 접수증을 받아 숫자 두 개를 손가락으로 짚었다. \"이건 오빠가 정한 선이네.\" 지연은 서명란이 빈 사본을 접지 않고 탁자에 내려놓은 채 부산행 시간을 확인했다.",
+   "en": "Leaving the co-borrower line blank, {name} wrote a principal cap of 90 million won and a loss cap of 20 million won under his own name. The officer read out a filing number. Approval would come only after review.\n\nJiyeon took the receipt and touched the two figures with her finger. \"So this is the line you drew.\" She set the copy with its empty signature line on the table without folding it and checked the time of her train to Busan.",
+   "ja": "{name}は共同債務者の欄を空けたまま、自分の名前の下に元金の上限9千万ウォンと損失の上限2千万ウォンを書いた。担当者が受付番号を読み上げた。承認は審査が終わってから出るという。\n\nジヨンは受付票を受け取り、二つの数字を指でなぞった。「これはオッパが決めた線だね」ジヨンは署名欄が空いた写しを折らずにテーブルに置き、釜山行きの時間を確かめた。",
+   "zh-CN": "{name}让共同债务人那一栏空着，在自己的名字下面写上本金上限9千万韩元、损失上限2千万韩元。负责人报出了受理编号，说要等审查结束才会批下来。\n\nJiyeon 接过受理单，用手指点了点那两个数字。“这是你自己划的线。”她没把签名栏空着的副本折起来，就那样放在桌上，看了看回釜山的车次时间。",
+   "zh-TW": "{name}讓共同債務人那一欄空著，在自己的名字下面寫上本金上限9千萬韓元、損失上限2千萬韓元。承辦人報出了受理編號，說要等審查結束才會核准。\n\nJiyeon 接過受理單，用手指點了點那兩個數字。「這是你自己劃的線。」她沒把簽名欄空著的副本摺起來，就那樣放在桌上，看了看回釜山的車次時間。"
+  }
+ },
+ "arc_y4_borrowed_name_jiyeon_document_gap": {
+  "copy_from": "arc_y4_borrowed_name_document_gap (background·portrait·category·rarity·weight·hidden·conditions·tags·cooldown 동일)",
+  "title": {
+   "ko": "지연과 본 빈칸",
+   "en": "The Blanks Jiyeon Saw",
+   "ja": "ジヨンと見た空欄",
+   "zh-CN": "和 Jiyeon 一起看的空栏",
+   "zh-TW": "和 Jiyeon 一起看的空欄"
+  },
+  "description": {
+   "ko": "지연이 부산에서 첫 기차로 올라왔다. {name}의 책상에는 공개 약관 화면, 거래 책임자의 요약, 직접 적은 계산 메모가 놓여 있었다. 지연은 세 장을 나란히 펴고 대주, 원금, 만기, 담보를 한 줄씩 찾았다. 어느 종이에도 네 항목이 한꺼번에 적혀 있지 않았다.\n\n\"오빠, 이거 원본은 어디 있어? 이름 칸은 있는데 누가 빌려주는지가 없잖아.\" 지연이 볼펜 끝으로 대주 칸을 두 번 두드렸다.\n\n{name}은 대답 대신 세 장을 다시 넘겼다. 대주 칸에서 손가락이 세 번 다 멈췄다.",
+   "en": "Jiyeon came up from Busan on the first train. On {name}'s desk lay a printout of the public terms, the deal manager's summary, and his own calculation notes. She spread the three sheets side by side and looked for the lender, principal, maturity, and collateral, line by line. No single sheet listed all four.\n\n\"Oppa, where's the original? There's a line for my name, but nothing says who's lending.\" She tapped the lender line twice with the tip of her pen.\n\n{name} didn't answer. He went through the three sheets again. His finger stopped at the lender line on all three.",
+   "ja": "ジヨンが釜山から始発で上ってきた。{name}の机には、公開されている約款の画面、取引責任者の要約、自分で書いた計算メモが置いてあった。ジヨンは三枚を並べ、貸し手、元金、満期、担保を一行ずつ探した。四つの項目がそろって書かれた紙は一枚もなかった。\n\n「オッパ、これの原本はどこ？名前の欄はあるのに、誰が貸すのかが書いてないじゃない」ジヨンはボールペンの先で貸し手の欄を二度叩いた。\n\n{name}は答える代わりに、三枚をもう一度めくった。貸し手の欄で、指は三度とも止まった。",
+   "zh-CN": "Jiyeon 坐头班车从釜山上来了。{name}的书桌上放着公开条款的页面、交易负责人的摘要，还有他自己写的计算笔记。Jiyeon 把三张纸并排摊开，一行行找贷款方、本金、到期日和担保。没有哪一张把四项都写全。\n\n“你这个原件在哪儿？有填我名字的栏，却没写谁来放贷。”Jiyeon 用圆珠笔尖在贷款方那一栏敲了两下。\n\n{name}没回答，又把三张纸翻了一遍。三次，手指都停在贷款方那一栏。",
+   "zh-TW": "Jiyeon 搭首班車從釜山上來了。{name}的書桌上放著公開條款的頁面、交易負責人的摘要，還有他自己寫的計算筆記。Jiyeon 把三張紙並排攤開，一行行找貸款方、本金、到期日和擔保。沒有哪一張把四項都寫齊。\n\n「你這個正本在哪裡？有填我名字的欄位，卻沒寫誰來放款。」Jiyeon 用原子筆尖在貸款方那一欄敲了兩下。\n\n{name}沒回答，又把三張紙翻了一遍。三次，手指都停在貸款方那一欄。"
+  },
+  "description_memory_if_known": {
+   "arc_y4_family_partner_jiyeon&arc_y4_family_attended_together": {
+    "ko": "그날 식탁에서 지연의 이름을 꺼내는 건 쉬웠다. 빈칸투성이 종이 옆에 그 이름을 두는 건 다른 일이었다.",
+    "en": "At that family dinner, saying Jiyeon's name had been easy. Putting it next to a page full of blanks was something else.",
+    "ja": "あの日の食卓でジヨンの名前を出すのは簡単だった。空欄だらけの紙の横にその名前を置くのは、別のことだった。",
+    "zh-CN": "那天在饭桌上提起 Jiyeon 的名字很容易。把这个名字放在满是空栏的纸旁边，却是另一回事。",
+    "zh-TW": "那天在飯桌上提起 Jiyeon 的名字很容易。把這個名字放在滿是空欄的紙旁邊，卻是另一回事。"
+   }
+  },
+  "choices": [
+   {
+    "flags": [
+     "arc_y4_borrowed_name_seen",
+     "arc_y4_borrowed_name_requested_complete_terms"
+    ],
+    "text": {
+     "ko": "네 항목이 다 있는 원문을 달라고 하고 멈춘다",
+     "en": "Ask for an original that lists all four terms, and stop there",
+     "ja": "四項目がそろった原本を求めて、そこで止める",
+     "zh-CN": "要一份四项齐全的原件，先停下",
+     "zh-TW": "要一份四項齊全的正本，先停下"
+    },
+    "result_text": {
+     "ko": "{name}은 지연이 보는 앞에서 담당자에게 문자를 보냈다. 대주, 원금, 만기, 담보 네 줄에 번호를 붙이고, 원문이 오기 전에는 이름도 서명도 진행하지 않는다고 적었다.\n\n답장은 오지 않았다. 지연은 이름 칸이 빈 종이를 반으로 접어 {name}에게 돌려줬다. \"원문 오면 그때 같이 보자. 그 전엔 여기 아무것도 안 써.\"",
+     "en": "With Jiyeon watching, {name} texted the officer. He numbered four lines, lender, principal, maturity, collateral, and wrote that nothing would move forward, no name and no signature, until the original arrived.\n\nNo reply came. Jiyeon folded the page with the empty name line in half and handed it back. \"When the original comes, we'll read it together. Until then, nothing gets written here.\"",
+     "ja": "{name}はジヨンの目の前で担当者にメッセージを送った。貸し手、元金、満期、担保の四行に番号を振り、原本が届くまでは名前も署名も進めないと書いた。\n\n返事は来なかった。ジヨンは名前の欄が空いた紙を半分に折って{name}に返した。「原本が来たら、そのとき一緒に見よう。それまでここには何も書かない」",
+     "zh-CN": "{name}当着 Jiyeon 的面给负责人发了短信。他给贷款方、本金、到期日、担保四行编上号，写明原件到之前，名字和签名都不进行。\n\n没有回复。Jiyeon 把名字栏空着的那张纸对折，还给了{name}。“原件来了，到时候一起看。在那之前，这里什么都不写。”",
+     "zh-TW": "{name}當著 Jiyeon 的面傳訊息給承辦人。他替貸款方、本金、到期日、擔保四行編上號，寫明正本來之前，名字和簽名都不進行。\n\n沒有回覆。Jiyeon 把名字欄空著的那張紙對摺，還給了{name}。「正本來了，到時候一起看。在那之前，這裡什麼都不寫。」"
+    }
+   },
+   {
+    "flags": [
+     "arc_y4_borrowed_name_seen",
+     "arc_y4_borrowed_name_own_name_counteroffer"
+    ],
+    "text": {
+     "ko": "지연 이름은 빼고 내 조건만 따로 적어 접수한다",
+     "en": "Leave Jiyeon's name out and file only his own terms",
+     "ja": "ジヨンの名前は外し、自分の条件だけを書いて提出する",
+     "zh-CN": "不写 Jiyeon 的名字，只把自己的条件写下递交",
+     "zh-TW": "不寫 Jiyeon 的名字，只把自己的條件寫下遞交"
+    },
+    "result_text": {
+     "ko": "{name}은 첫 줄에 ‘타인 명의 없음’이라고 쓰고, 자기 이름으로 원금 상한 9천만원과 손실 상한 2천만원만 적어 보냈다. 접수번호가 문자로 왔다. 원래 서류의 빈칸은 그대로였고, 승인 여부도 아직 몰랐다.\n\n지연이 접수번호를 소리 내어 한 번 읽었다. \"번호는 생겼네. 근데 오빠, 저쪽 빈칸은 이걸로 안 채워져.\" {name}은 고개를 끄덕였다.",
+     "en": "On the first line {name} wrote “No other person's name,” then sent only his own terms: a principal cap of 90 million won and a loss cap of 20 million won. A filing number came back by text. The blanks in the original papers were still blank, and he didn't know yet whether it would be approved.\n\nJiyeon read the filing number aloud once. \"Well, you've got a number. But Oppa, this doesn't fill in the blanks on their side.\" {name} nodded.",
+     "ja": "{name}は一行目に「他人名義なし」と書き、自分の名前で元金の上限9千万ウォンと損失の上限2千万ウォンだけを書いて送った。受付番号がメッセージで届いた。元の書類の空欄はそのままで、承認されるかどうかもまだわからなかった。\n\nジヨンが受付番号を一度声に出して読んだ。「番号はできたね。でもオッパ、向こうの空欄はこれじゃ埋まらないよ」{name}はうなずいた。",
+     "zh-CN": "{name}在第一行写上“无他人名义”，只用自己的名字写了本金上限9千万韩元和损失上限2千万韩元，发了过去。受理编号用短信发了回来。原来文件上的空栏还是空着，批不批也还不知道。\n\nJiyeon 把受理编号念了一遍。“编号是有了。可是，那边的空栏靠这个填不上。”{name}点了点头。",
+     "zh-TW": "{name}在第一行寫上「無他人名義」，只用自己的名字寫了本金上限9千萬韓元和損失上限2千萬韓元，傳了過去。受理編號用簡訊傳了回來。原本文件上的空欄還是空著，會不會核准也還不知道。\n\nJiyeon 把受理編號念了一遍。「編號是有了。可是，那邊的空欄靠這個填不上。」{name}點了點頭。"
+    }
+   },
+   {
+    "flags": [
+     "arc_y4_borrowed_name_seen",
+     "arc_y4_borrowed_name_withdrew_request"
+    ],
+    "text": {
+     "ko": "이름을 빌리자던 말을 거두고 창구를 닫는다",
+     "en": "Take back the request for her name and close the deal window",
+     "ja": "名前を借りたいという話を取り下げ、窓口を閉じる",
+     "zh-CN": "收回借她名字的话，关掉这个窗口",
+     "zh-TW": "收回借她名字的話，關掉這個窗口"
+    },
+    "result_text": {
+     "ko": "{name}은 담당자에게 네 항목을 한 번에 확인할 수 없어 진행하지 않겠다고 보냈다. 지연의 이름이 들어갈 칸은 끝까지 비어 있었다.\n\n지연은 종이 세 장을 가지런히 모아 {name} 쪽으로 밀었다. \"아쉬운 거 알아. 그래도 빈칸에 내 이름 넣는 것보단 나아.\" 지연은 부산행 표를 확인하고 가방을 멨다.",
+     "en": "{name} told the officer he would not proceed, since the four terms could not be confirmed together. The line where Jiyeon's name would have gone stayed empty to the end.\n\nJiyeon squared the three sheets and slid them toward {name}. \"I know it stings. Still better than putting my name in a blank.\" She checked her ticket to Busan and shouldered her bag.",
+     "ja": "{name}は担当者に、四項目を一度に確認できないので進めないと送った。ジヨンの名前が入るはずの欄は、最後まで空いたままだった。\n\nジヨンは三枚の紙をそろえて{name}のほうへ押しやった。「惜しいのはわかってる。それでも、空欄に私の名前を入れるよりはいい」ジヨンは釜山行きの切符を確かめ、かばんを肩にかけた。",
+     "zh-CN": "{name}告诉负责人，四项无法一起确认，所以不再进行。原本要写 Jiyeon 名字的那一栏，到最后都空着。\n\nJiyeon 把三张纸理齐，推到{name}面前。“我知道你觉得可惜。可总比在空栏里填我的名字好。”她看了看回釜山的车票，背上了包。",
+     "zh-TW": "{name}告訴承辦人，四項無法一起確認，所以不再進行。原本要寫 Jiyeon 名字的那一欄，到最後都空著。\n\nJiyeon 把三張紙理齊，推到{name}面前。「我知道你覺得可惜。可總比在空欄裡填我的名字好。」她看了看回釜山的車票，背上了包。"
+    }
+   }
+  ]
+ }
+}
+```
