@@ -17,11 +17,11 @@
   {
     "id": "arc_minseo_02_real",
     "title": "Beyond Gangnam",
-    "description": "{name} ran into Lee Minseo at a café near the seminar venue. Different face than on stage.\n\n\"Oh — you were at the seminar, weren't you?\"\n\nCoffee together. She said things she didn't say at the talk.\n\n\"Honestly, I got more exhausted after buying the apartment. There's the mortgage. Kids' tutoring costs. And even though the price went up, I can't sell — I live there.\"\n\nGot Gangnam, and Gangnam got her.",
+    "description": "{name} ran into Lee Minseo at a café near the seminar venue. Different face than on stage.\n\n\"Oh — you were at the seminar, weren't you?\"\n\nCoffee together. She said things she didn't say at the talk.\n\n\"Honestly, I got more exhausted after buying the apartment. There's the mortgage. Kids' tutoring costs. And even though the price went up, I can't sell — I live there.\"\n\nAs she spoke, Lee Minseo slowly turned the handle of her coffee cup. She didn't say anything more until it had come all the way around.",
     "choices": [
       {
         "text": "\"But you reached your goal.\"",
-        "result_text": "Lee Minseo smiled briefly. \"Yes. I did achieve it.\"\n\nBut that smile was different somehow. {name} wanted to understand the difference. Probably have to get there to know."
+        "result_text": "Lee Minseo smiled briefly. \"Yes. I did achieve it.\"\n\nThe corners of her mouth sat a little differently than in the smile on the seminar poster. {name} almost asked what had changed, then drank his coffee instead."
       },
       {
         "text": "\"Is there something I'm not seeing? Could you tell me honestly?\"",

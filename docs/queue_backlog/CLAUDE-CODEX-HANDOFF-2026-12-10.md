@@ -512,3 +512,148 @@ PR #116에서 다섯 주의 기존·대체 원고 17개를 격리한 Godot에 �
 - **검증 범위**. 1280×800에서 5언어로 장면을 직접 불러와 25개 화면의 버튼 수·이동·배치를 확인했다. 잔액 부족 화면 10개는 선택창에서 언어도 바꿨다. 격리 실행으로 원고를 지정했다. 자연 진행을 통한 지연 루트 완주 기록으로 세지 않는다. 문서 검사를 포함한 변경 영향 검사 157개는 수정 뒤 재검사를 포함해 통과했다.
 
 다음 원고는 위 177주 기준에 따른 완비 4개·누락 3개다. 168~169주 회신, 178주 후속, 220주 계약 회상과 240주 경로 연결은 사용자와 합의한 보류가 풀린 뒤 별도 검증한다.
+
+## Codex에게: 해시 고정 때문에 되돌린 문장 두 곳 (2026-12-16)
+
+많이 보이는 장면 다듬기 중 두 곳이 검사 해시로 고정돼 있어 되돌렸다. 둘 다 문장만 바꾸고 선택 수·효과·플래그·배경은 그대로다. 판단해서 해시를 갱신하고 적용해 줘.
+
+1. `arc_y4_year_close_unattached` 본문·선택 3개(5언어). `tools/chapter4_causal_route_audit.py`의 `W190_PRESERVED_SHA256`이 고정한다. 71판 중 55판이 보는 4년 차 연말인데 선택지가 “사람에게 내줄 다음 주 한 시간을 비우고 그 칸에 새 일정을 잡지 않는다”, “자기 이름으로 몸의 후속을 예약하고”, “가족 청구의 발행처·금액·기한을 확인하고 감당할 대응 한도를 회신한다”처럼 서류 말투다. 청구서는 W181에 나온 창원 성심병원 원무과 병원비라 그 이름으로 바꿨다. 아버지 사별 판 변주(`father_passed`)는 고정 밖이라 이미 반영했다. 아래 old→new를 같은 위치에 넣으면 된다.
+
+```json
+{
+ "ko": [
+  {
+   "old": "늦은 밤, {name}은 현재 방 책상에 올해의 기록을 펼쳤다. 끝낸 일과 놓친 일을 적은 수첩, 후속 진료 안내문, 가족 쪽에서 온 청구서가 펼쳐져 있었다.",
+   "new": "늦은 밤, {name}은 방 책상에 올해의 기록을 펼쳤다. 끝낸 일과 놓친 일을 적은 수첩, 다시 오라는 병원 안내문, 창원 병원에서 온 청구서."
+  },
+  {
+   "old": "사람에게 내줄 다음 주 한 시간을 비우고 그 칸에 새 일정을 잡지 않는다",
+   "new": "다음 주에 사람 몫으로 한 시간을 비워 둔다"
+  },
+  {
+   "old": "자기 이름으로 몸의 후속을 예약하고 그 앞뒤 시간을 비워 둔다",
+   "new": "병원 재검을 예약하고 그 앞뒤를 비워 둔다"
+  },
+  {
+   "old": "가족 청구의 발행처·금액·기한을 확인하고 감당할 대응 한도를 회신한다",
+   "new": "창원 병원비를 다시 확인하고 낼 수 있는 만큼을 알린다"
+  },
+  {
+   "old": "{name}은 안내서의 번호로 들어가 가장 이른 후속 시각을 자기 이름으로 예약했다. 확인 문자가 오자 달력에 예약 전후로 비워 둘 시간을 표시했다.",
+   "new": "{name}은 안내문에 적힌 번호로 전화해 가장 이른 재검 날짜를 잡았다. 예약 확인 문자가 오자 달력에 그날 앞뒤 시간을 비워 두었다."
+  },
+  {
+   "old": "{name}은 청구서 발행처에 전화해 원문·금액·기한을 다시 확인했다. 확인한 원문 아래에 지금 감당할 수 있는 한도를 적어 회신했다.",
+   "new": "{name}은 원무과에 전화해 남은 금액과 납부 기한을 다시 물었다. 받아 적은 숫자 아래에 지금 자기가 낼 수 있는 금액을 적어 창원 집에 문자로 보냈다."
+  }
+ ],
+ "en": [
+  {
+   "old": "Late at night, {name} opened the year's records at the desk in his current room. The notebook of what he had finished and missed, the follow-up notice, and the bill from his family's side lay open.",
+   "new": "Late at night, {name} spread the year's records across his desk. The notebook of what he had finished and missed, the clinic notice asking him to come back, the bill from the hospital in Changwon."
+  },
+  {
+   "old": "Leave one hour next week for another person and keep it free of new plans",
+   "new": "Keep one hour free next week for someone"
+  },
+  {
+   "old": "Book the physical follow-up in his own name and keep time free around it",
+   "new": "Book the follow-up checkup and keep the time around it free"
+  },
+  {
+   "old": "Verify the family bill's issuer, amount, and deadline, then answer with the limit he can bear",
+   "new": "Recheck the Changwon hospital bill and say how much he can pay"
+  },
+  {
+   "old": "{name} used the number on the notice to book the earliest follow-up in his own name. When the confirmation arrived, he marked the time he would keep free before and after the appointment.",
+   "new": "{name} called the number on the notice and took the earliest checkup slot. When the confirmation text arrived, he cleared the hours around it on his calendar."
+  },
+  {
+   "old": "{name} called the issuer and confirmed the wording, amount, and due date again. Beneath the confirmed text, he wrote the limit he could carry now and sent it back.",
+   "new": "{name} called the hospital billing office and asked again about the remaining balance and the due date. Under the figures he'd written down, he added how much he could pay now and texted it home to Changwon."
+  }
+ ],
+ "ja": [
+  {
+   "old": "夜遅く、{name}は今の部屋の机に今年の記録を広げた。終えたことと逃したことを書いた手帳、フォローアップ診療の案内、家族から来た請求書が広げられていた。",
+   "new": "夜遅く、{name}は机に今年の記録を広げた。終えたことと逃したことを書いた手帳、再診を勧める病院の案内、チャンウォンの病院から来た請求書。"
+  },
+  {
+   "old": "来週、人に渡す一時間を空け、その枠に新しい予定を入れない",
+   "new": "来週、誰かのために一時間を空けておく"
+  },
+  {
+   "old": "自分の名前で体のフォローアップ診療を予約し、その前後の時間を空けておく",
+   "new": "病院の再検査を予約し、その前後を空けておく"
+  },
+  {
+   "old": "家族の請求の発行元・金額・期限を確認し、負える対応限度を返信する",
+   "new": "チャンウォンの病院代を確かめ直し、払える分を伝える"
+  },
+  {
+   "old": "{name}は案内の番号から手続きを進め、最も早いフォローアップ診療の時刻を自分の名前で予約した。確認メッセージが来ると、予約の前後に空けておく時間をカレンダーに印した。",
+   "new": "{name}は案内に書かれた番号に電話し、いちばん早い再検査の日を取った。予約確認のメッセージが届くと、カレンダーのその日の前後を空けた。"
+  },
+  {
+   "old": "{name}は請求書の発行元に電話し、原文・金額・期限をもう一度確かめた。確認した原文の下に、今負える限度を書いて返信した。",
+   "new": "{name}は病院の会計窓口に電話し、残りの金額と納付期限をもう一度尋ねた。書きとめた数字の下に、今自分が払える額を書き、チャンウォンの家にメッセージで送った。"
+  }
+ ],
+ "zh-CN": [
+  {
+   "old": "深夜，{name}在现住房间的书桌上摊开今年的记录。记下办完和错过的事的笔记本、后续就诊说明，以及家人那边送来的账单，都摊开着。",
+   "new": "深夜，{name}在书桌上摊开今年的记录。记着办完和错过的事的笔记本、让他回去复诊的医院通知，还有昌原医院寄来的账单。"
+  },
+  {
+   "old": "下周空出留给人的一小时，不往那一格里添新安排",
+   "new": "下周为某个人空出一小时"
+  },
+  {
+   "old": "以自己的名字预约身体的后续就诊，把前后的时间空出来",
+   "new": "预约医院复查，把前后的时间空出来"
+  },
+  {
+   "old": "确认家人账单的开具方、金额和期限，回复能承担的应对限度",
+   "new": "重新核对昌原的医药费，说清自己能付多少"
+  },
+  {
+   "old": "{name}通过说明单上的号码，以自己的名字预约了最早的后续就诊时间。确认短信一到，就在日历上标出预约前后要空出的时间。",
+   "new": "{name}拨打通知上的号码，约了最早的复查日期。确认短信一到，他就把日历上那天前后的时间空了出来。"
+  },
+  {
+   "old": "{name}给账单开具方打电话，重新核对原文、金额和期限。在确认过的原文下面写上现在能承担的限度，回复过去。",
+   "new": "{name}打电话到医院收费处，再问了一遍剩余金额和缴费期限。他在记下的数字下面，写上自己现在能付的金额，用短信发回昌原家里。"
+  }
+ ],
+ "zh-TW": [
+  {
+   "old": "深夜，{name}在目前房間的書桌上攤開今年的紀錄。記下完成與錯過的事的筆記本、後續診療說明單，以及家人那邊送來的帳單都攤在桌上。",
+   "new": "深夜，{name}在書桌上攤開今年的紀錄。記著完成與錯過的事的筆記本、要他回去複診的醫院通知，還有昌原醫院寄來的帳單。"
+  },
+  {
+   "old": "下週空出要留給人的一小時，不在那一格排進新行程",
+   "new": "下週為某個人空出一小時"
+  },
+  {
+   "old": "以自己的名字預約身體的後續診療，空出前後的時間",
+   "new": "預約醫院複查，空出前後的時間"
+  },
+  {
+   "old": "確認家人帳單的開立單位、金額與期限，回覆能承擔的處理限度",
+   "new": "重新核對昌原的醫藥費，說清楚自己能付多少"
+  },
+  {
+   "old": "{name}透過說明單上的號碼，以自己的名字預約最早的後續診療時段。確認簡訊一來，便在行事曆上標出預約前後要空下來的時間。",
+   "new": "{name}撥打通知上的號碼，約了最早的複查日期。確認簡訊一來，他就把行事曆上那天前後的時間空了出來。"
+  },
+  {
+   "old": "{name}打給帳單開立單位，重新確認原文、金額與期限。在確認過的原文下，寫下現在能承擔的限度，回覆過去。",
+   "new": "{name}打電話到醫院批價櫃台，再問了一次剩餘金額和繳費期限。他在記下的數字下面，寫上自己現在能付的金額，用簡訊傳回昌原家裡。"
+  }
+ ]
+}
+```
+
+2. `arc_year_two_pressure` 본문(KO). `tools/zh_translation_audit.py`의 `MIDGAME_SOURCE_KIND`가 KO 원문 해시로 고정한다. 3인칭 서술에 1인칭 “또 내 형편과”가 섞였고 현재형 “올라온다/켠다”가 과거 서술과 어긋난다. 바꿀 문장: “아파트 사진도 단톡방에 올라왔다.”, “계산기부터 켰다.”, “또 자기 형편과”. 일본어 “上がってくる。”도 “上がってきた。”로. 다른 언어는 이미 과거형이다.
+
+남은 것(사별 판만 보는 변주라 이번엔 손대지 않음): `arc_year4_close_father_passed`의 `protected_family`(“가족 청구의 발행처·금액·기한과 대응 한도”), `sangchul_truth_known`(“4년치 선택들이 지금의 민준이다”), `crossed_line`(“그냥 이 사람이 나다”). 사별 없는 판의 같은 변주는 이번에 고쳤으니 같은 방향으로 맞추면 된다. Claude가 다음 묶음에서 한다.

@@ -110,7 +110,7 @@
   {
     "id": "callback_jaehyuk_exploited_retaliate",
     "title": "Jaehyuk's Counteroffer",
-    "description": "A call from Jaehyuk, out on bail.\n'Hey. I thought about it. This isn't fair.\nI want some of what I paid you back. Don't forget I've got leverage on you too.'\nCan't tell if he's bluffing.",
+    "description": "A call from Jaehyuk, out on bail.\n'Hey. I thought about it. This isn't fair.\nI want some of what I paid you back. Don't forget I've got leverage on you too.'\n{name} couldn't tell if he was bluffing.",
     "choices": [
       {
         "text": "\"I'm keeping the evidence.\" Return 3 million won and refuse any further demands.",

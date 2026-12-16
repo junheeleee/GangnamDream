@@ -25,7 +25,7 @@
     "choices": [
       {
         "text": "Closed the calculator, opened another tab.",
-        "result_text": "Excitement overtook the fear. Playing it safe now would mean regret later.\n\nLucky to have made it this far. Now the real game begins."
+        "result_text": "{name} closed the calculator and opened his trading app. The weekly figure was still in his head. Playing it safe would never reach it.\n\nAs he scrolled to the bottom of his watchlist, his fingertips felt a little hot."
       },
       {
         "text": "Set the phone down. Just today, nothing more.",
@@ -33,7 +33,7 @@
       },
       {
         "text": "Took out a blank page and started over.",
-        "result_text": "He went back over his decisions one by one. This time he could see a few he’d change."
+        "result_text": "At the top of the blank page he wrote the date he came to Seoul, then listed every big decision since, in order. Beside a few lines, in small letters, he wrote what he would do differently."
       }
     ]
   },
@@ -842,7 +842,7 @@
       },
       {
         "text": "Closed the notification. Something complicated lingered.",
-        "result_text": "{name} closed the notification. Something complicated lingered. Knowing he's not wrong doesn't make the feeling easy."
+        "result_text": "{name} closed the notification. The photo of the new living room lingered on the dark screen for a moment, then faded. He decided to send his congratulations tomorrow."
       },
       {
         "text": "Deleted the app",
@@ -1008,14 +1008,14 @@
   {
     "id": "arc_35_birthday",
     "title": "Thirty-Five",
-    "description": "Thirty-five.\n\nOn the first page of the notebook was his handwriting at thirty-three. He could feel the dents on the page behind it.\n\nHis hand was still resting there when his phone buzzed.\n\nA text from Dad: \"Don't push yourself to come down. Have you eaten?\"\n\n{name} holds the phone for a moment.",
+    "description": "Thirty-five.\n\nOn the first page of the notebook was his handwriting at thirty-three. He could feel the dents on the page behind it.\n\nHis hand was still resting there when his phone buzzed.\n\nA text from Dad: \"Don't push yourself to come down. Have you eaten?\"\n\n{name} held the phone for a moment.",
     "description_if_known": {
-      "daeun_daily_life": "Thirty-five.\nTwo rice bowls sat stacked in the cupboard. Ever since he and Daeun had cooked together, his hand kept reaching for the second one.\n\nOn the first page of the notebook was his handwriting at thirty-three. He could feel the dents on the page behind it.\n\nHis hand was still resting there when his phone buzzed.\n\nA text from Dad: \"Don't push yourself to come down. Have you eaten?\"\n\n{name} holds the phone for a moment."
+      "daeun_daily_life": "Thirty-five.\nTwo rice bowls sat stacked in the cupboard. Ever since he and Daeun had cooked together, his hand kept reaching for the second one.\n\nOn the first page of the notebook was his handwriting at thirty-three. He could feel the dents on the page behind it.\n\nHis hand was still resting there when his phone buzzed.\n\nA text from Dad: \"Don't push yourself to come down. Have you eaten?\"\n\n{name} held the phone for a moment."
     },
     "choices": [
       {
         "text": "Replied \"Thank you\" and opened the planner",
-        "result_text": "Thirty-five is just a number. He counted the time left until thirty-eight. The plan exists. {name} rewrote tomorrow's task list."
+        "result_text": "He counted the months left until thirty-eight and wrote the number in a corner of the plan. {name} rewrote tomorrow's task list from the top."
       },
       {
         "text": "Take today off",
@@ -1023,7 +1023,7 @@
       },
       {
         "text": "Called dad",
-        "result_text": "\"Getting along okay?\" Dad asked. Said yes. It wasn't a lie.\n\nHis voice sounded a little older. That stayed with {name}."
+        "result_text": "\"Getting along okay?\" Dad asked. {name} said he was. It wasn't a lie.\n\nDad's voice on the line was a little lower than before. It stayed in his ear after they hung up."
       }
     ]
   },
@@ -1079,11 +1079,11 @@
       },
       {
         "text": "Left one hour free in tomorrow's schedule.",
-        "result_text": "He left one hour free in tomorrow's schedule and decided not to fill it with another task. Looking at the empty space, his thoughts felt a little clearer. The routine had started to become the point."
+        "result_text": "He left one hour free in tomorrow's schedule and decided not to fill it with another task. He wrote nothing in the blank and capped his pen."
       },
       {
         "text": "Made time to exercise. Need to move.",
-        "result_text": "He took out his running shoes. Three kilometers left him out of breath. Still, it didn't feel bad. He could still feel the run in his body."
+        "result_text": "He took out his running shoes. Three kilometers left him out of breath. His thighs felt heavy all the way up the stairs. That night he fell asleep before opening the notebook."
       }
     ],
     "description_if_known": {

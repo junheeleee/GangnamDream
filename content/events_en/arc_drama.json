@@ -417,7 +417,7 @@
   {
     "id": "arc_36_father_comes_to_seoul",
     "title": "Dad Comes to Seoul",
-    "description": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.",
+    "description": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nSaturday on his calendar already read ‘Confirm buy.’ The line beneath it was empty.",
     "choices": [
       {
         "text": "Make time for a meal with Dad.",
@@ -425,17 +425,17 @@
       },
       {
         "text": "Focus on the investment this weekend. Ask Dad to meet another time.",
-        "result_text": "The investment worked out. Money came in.\n\nDad said \"Alright, let's meet later.\"\n\nThat voice lingered for a moment after the call ended.\n{name} just opened the next chart."
+        "result_text": "The buy went through as planned. Over the weekend, a gain showed up in his account.\n\nDad said \"Alright, let's meet later.\"\n\nThat voice lingered for a moment after the call ended.\n{name} just opened the next chart."
       },
       {
         "text": "Meet Dad at Seoul Station for just an hour.",
-        "result_text": "Coffee in Seoul Station's waiting area.\nOne hour.\n\nDad said \"You must be busy.\" {name} said \"No, not really.\"\n\nWatched him get on the subway. Wished they'd stayed a little longer."
+        "result_text": "Coffee in Seoul Station's waiting area.\nOne hour.\n\nDad said \"You must be busy.\" {name} said \"No, not really.\"\n\n{name} watched Dad's back pass through the ticket gate. He wished they'd stayed a little longer."
       }
     ],
     "description_if_known": {
-      "father_promised_visit": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.\n\nHe remembered the promise made when he skipped the holiday — next time, he'd go down.\nBefore that \"next time\" ever came, his father came up first.",
-      "visited_father_going_soon": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.\n\nOnce, he had gone down to Changwon unannounced.\nThis time it was his father coming up unannounced. It took years for the direction to reverse.",
-      "family_gave_money": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.\n\nOnce, he'd slid grocery money onto the hometown table before leaving.\nNow his father is coming up, fully intending to pay for dinner in Seoul.\nThe direction of giving kept switching."
+      "father_promised_visit": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nSaturday on his calendar already read ‘Confirm buy.’ The line beneath it was empty.\n\nHe remembered the promise made when he skipped the holiday — next time, he'd go down.\nBefore that \"next time\" ever came, his father came up first.",
+      "visited_father_going_soon": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nSaturday on his calendar already read ‘Confirm buy.’ The line beneath it was empty.\n\nOnce, he had gone down to Changwon unannounced.\nThis time it was his father coming up unannounced. It took years for the direction to reverse.",
+      "family_gave_money": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nSaturday on his calendar already read ‘Confirm buy.’ The line beneath it was empty.\n\nOnce, he'd slid grocery money onto the hometown table before leaving.\nNow his father is coming up, fully intending to pay for dinner in Seoul.\nThe direction of giving kept switching."
     }
   },
   {

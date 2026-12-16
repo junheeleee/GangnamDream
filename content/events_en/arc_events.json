@@ -1408,11 +1408,11 @@
   {
     "id": "arc_sangchul_card_at_confrontation",
     "title": "One Business Card",
-    "description": "Ten minutes before the appointment, in the same café. Sangchul had not arrived yet.\n\n{name} looked at the empty chair opposite him, then took the business card from his pocket. Sangchul had handed it to him on the day they met. The private number on the back was still in Sangchul's own handwriting.\n\n'I don't give this to people. This is only for you, Minjun.'\n\n{name} turned the card over.\nSame handwriting. Same person. A different story.",
+    "description": "Ten minutes before the appointment, in the same café. Sangchul had not arrived yet.\n\n{name} looked at the empty chair opposite him, then took the business card from his pocket. Sangchul had handed it to him on the day they met. The private number on the back was still in Sangchul's own handwriting.\n\n'I don't give this to people. This is only for you, Minjun.'\n\n{name} turned the card over.\nEven the long tail he gave every 7 was just as it had been that day.",
     "choices": [
       {
         "text": "Put the card back in the pocket and wait for Sangchul",
-        "result_text": "Did not throw it away.\nSomewhere between knowing and pretending not to know,\n{name} slipped the card back into the pocket.\n\nA moment later, the café's glass door opened."
+        "result_text": "{name} did not throw it away.\nHe slipped the card back into his pocket and kept his hand over it, watching the door.\n\nA moment later, the café's glass door opened."
       },
       {
         "text": "Put the card deep in the bag. Keep it off the table",

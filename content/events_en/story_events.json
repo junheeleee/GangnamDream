@@ -359,7 +359,7 @@
   {
     "id": "story_one_half_year",
     "title": "A Year and a Half",
-    "description": "The job app asked whether to delete an old résumé. Last edited the year he came to Seoul.\n\n\n\n{name} stopped at “I’ll do any work you give me.” Back then he’d had nothing to add.\n\n\n\nThis time he looked for the end of the shift. What time would he be home? Who could he still have dinner with?",
+    "description": "The job app asked whether to delete an old résumé. Last edited the year he came to Seoul.\n\n{name} stopped at “I’ll do any work you give me.” Back then he’d had nothing to add.\n\nThis time he looked for the end of the shift. What time would he be home? Who could he still have dinner with?",
     "choices": [
       {
         "text": "Now's the time. Prepare to look for a new job.",
@@ -367,7 +367,7 @@
       },
       {
         "text": "Give it a little longer. Keep the same routine.",
-        "result_text": "He could look for another job later. He wanted to give this life a little more time. {name} went about his day as usual."
+        "result_text": "He could look for another job later. He didn't delete the résumé; he tapped ‘Later.’ {name} went about his day as usual."
       },
       {
         "text": "Decide not to think about it now. Just live today.",
