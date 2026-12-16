@@ -990,20 +990,20 @@
   },
   {
     "id": "arc_y5_final_week_jiyeon_outbound",
-    "title": "Reaching Out to Jiyeon First",
-    "description": "At 12:11 a.m. Tuesday of the final week, {name} set the key envelope and execution copy on his desk, then opened the conversation he had shared with Jiyeon. The screen held only their earlier words.\n\nWhat Jiyeon had said before the broker returned: ‘On the next document, don't make my place before waiting for my answer.’ Her voice returned in {name}'s handwriting in the execution copy's margin.\n\nThe time {name} had postponed answering stretched above the input box. He touched it without posting the goal figure or a key photograph. Rather than wait for Jiyeon to decide the relationship, he would send one present act: a meal, an overdue apology, or the distance he needed and his next contact time.",
+    "title": "What He Sent Jiyeon First",
+    "description": "A few minutes had passed since the final signature. {name} looked at his own name at the bottom of the notebook for a moment, then closed it. He opened his chat with Jiyeon. Scrolling up, years of short messages were stacked there. The input box was empty.\n\nHe didn't want to send the three billion won, or a photo of the keys. This time he wanted to start with what he had to say to her.",
     "choices": [
       {
-        "text": "Propose a date and place for dinner next week",
-        "result_text": "{name} wrote, ‘I would like to have dinner with you next Sunday at seven, near the office where we first opened the papers. Please tell me later if another day is better.’\n\nHe added nothing about reaching the goal or sharing the key. When he sent it, 12:16 appeared beneath his bubble. He had offered one concrete table; the apology he had postponed remained outside the message box."
+        "text": "Propose a date and place for dinner next week first",
+        "result_text": "{name} sent, ‘How about next Sunday at seven? Let's eat near that street in Sinchon where we first met. If another day's better, tell me.’\n\nThe screen showed only his message and the time it was sent."
       },
       {
-        "text": "Apologize first for waiting on her answer only after calculating with her name",
-        "result_text": "‘I calculated the place your name could occupy before I waited for your answer. I am sorry. This apology is not a demand for a reply.’\n\n{name} sent the sentence without shortening it. No read mark or new bubble appeared. Beside the execution copy, the apology gained a real time, while where they might meet next week remained unset."
+        "text": "Apologize for counting with her name before hearing her answer",
+        "result_text": "{name} wrote, ‘I worked out where your name would go on the papers before I even heard your answer. I'm sorry. Take your time.’ He read it once and sent it as it was."
       },
       {
-        "text": "Send the distance he needs tonight and the time he will contact her again",
-        "result_text": "{name} sent, ‘I want to read this executed copy alone again tonight. I will call you first tomorrow at eight thirty.’ He placed the time of his own action after the request for distance.\n\nJust before he turned the phone over, only the sent time remained beneath his own bubble. Metal shifted inside the key envelope when the phone went face down. Tonight's silence and the next contact time sat inside the same bubble."
+        "text": "Send the distance he needs tonight and when he'll call",
+        "result_text": "{name} sent, ‘I want to put the papers away and be alone tonight. I'll call you first tomorrow at eight.’\n\nHe looked at the time it was sent and turned the phone face down."
       }
     ]
   },

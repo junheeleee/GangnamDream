@@ -533,20 +533,20 @@
   },
   {
     "id": "arc_y4_family_partner_collision_jiyeon",
-    "title": "Three People's Right to Correct",
-    "description": "At 12:40 on Saturday, Dad had come up to Seoul again. His restaurant reservation was for six, and the last train that gave Jiyeon comfortable time to travel from Busan left at 1:10. She wrote, \"If you confirm by 12:55 that you want me there, I will buy my own ticket.\"\n\nAt the same time, a notice offered {name} paid on-site work from five to ten. He could ask Jiyeon to travel and attend together, meet family alone, or go to the paid site.",
+    "title": "The Ten-Past-One Train",
+    "description": "Twenty to one on Saturday afternoon. Father had come up to Seoul and booked a restaurant for six that evening. The last train that could get Jiyeon up from Busan in time left at ten past one.\n\nA message from her was waiting. ‘If you ask me to come by five to one, I'll buy my ticket. If I don't hear from you, I'll take it as a no and open the office.’\n\nHis phone also showed a paid site job looking for someone from five to ten that evening. {name} had to decide whether to sit across from his father with Jiyeon, go alone, or go to the site.",
     "choices": [
       {
-        "text": "Confirm with Jiyeon and let her book the trip from Busan to Seoul",
-        "result_text": "At 12:50, {name} wrote, ‘I want us to go together.’ Jiyeon bought a Busan departure under her own name and shared the seat number. At 6:03, they met outside the restaurant and entered together.\n\nWhen Dad asked whether they would live in Seoul, Jiyeon corrected him first. \"I still live in Busan. I made a round trip today.\""
+        "text": "Text Jiyeon to come with him",
+        "result_text": "At ten to one, {name} sent, ‘Come with me.’ Three minutes later Jiyeon sent a photo of her seat number. She'd paid for the ticket with her own card.\n\nAt three past six they met at the restaurant door and went in together. When Father asked whether they lived together in Seoul, Jiyeon answered first. \"No, sir. I live in Busan. Today's a round trip.\""
       },
       {
-        "text": "Do not ask Jiyeon to travel; go to the family table alone",
-        "result_text": "Before 12:55, {name} wrote, ‘I will go alone today.’ Jiyeon replied, \"Do not say that I refused,\" and remained in Busan.\n\n{name} reached the restaurant before six. Instead of explaining why Jiyeon was absent, he named his own decision to come alone."
+        "text": "Tell her he's going alone today",
+        "result_text": "Before ten to one, {name} sent, ‘I'll go alone today.’ Her reply came quickly. ‘Okay. Just don't tell your father I was the one who said no.’\n\nHe reached the restaurant before six. When Father asked, \"What about her, then? Came on your own?\", {name} only said he had decided to come alone today."
       },
       {
-        "text": "Close the restaurant and travel plan; go to the paid site at five",
-        "result_text": "Before Jiyeon bought a ticket, {name} withdrew the travel request and canceled the restaurant. He separately told Jiyeon and Dad that he would not speak as if they had met.\n\nHis site entry was recorded at five. He sent a request to confirm the fee."
+        "text": "Cancel the restaurant and Jiyeon's trip, and go to the five o'clock job",
+        "result_text": "Before Jiyeon could buy her ticket, {name} sent, ‘I can't make it today. Don't come up,’ and canceled the reservation. He told Father only that something had come up.\n\nAt five, his entry was logged at the site. On his break he checked his phone. Jiyeon's reply was one line. ‘Okay. I opened the office.’"
       }
     ]
   },
@@ -615,23 +615,23 @@
   },
   {
     "id": "arc_y4_borrowed_name_jiyeon",
-    "title": "A Deadline Before the Name",
-    "description": "Before Jiyeon, who had traveled up from Busan, lay a proposed co-obligor agreement. It named Hangang First Finance as lender, 180 million won as principal, November 30, 2030 as maturity, and the project interest plus any deposit-return claim {name} held as collateral. Jiyeon matched page numbers and issue times without touching the blank name box.\n\n\"If my name preserves the scale, first say who retains ownership and control,\" she said. Her travel from Busan did not become a duty to answer today.\n\n{name} could reduce the agreement to his name, guarantee the full copy and independent review time while asking only whether she wished to continue, or withdraw the name request and close the window. No signature or consent existed yet.",
+    "title": "Jiyeon's Name Line",
+    "description": "Jiyeon had come up from Busan on the first train. A proposed co-obligor agreement lay open on the review room table. Lender: Hangang First Finance. Principal: 180 million won. Maturity: November 30, 2030. Collateral: the project interest and {name}'s deposit-return claim, if he held one. The line where Jiyeon's name would go was blank.\n\nShe turned every page before she said anything, and left the name line alone. They were the hands of someone who read contracts every day in Busan.\n\n\"Oppa, if this only gets this big with my name on it, tell me first who ends up holding it. I came up here to listen, not to sign.\"",
     "description_memory_if_known": {
-      "arc_y4_family_partner_jiyeon": "The earlier family-table record identified Jiyeon in Busan as the person in the relationship route. It did not decide whether she attended the Seoul table, and long-distance travel was not consent to use her name or signature now."
+      "arc_y4_family_partner_jiyeon": "At the family table, saying Jiyeon's name had been easy. Writing it on a form was something else."
     },
     "choices": [
       {
-        "text": "Delete the co-obligor box and reduce the agreement to his name",
-        "result_text": "{name} deleted Jiyeon's proposed box and requested a revision under his name alone. The principal ceiling fell to 110 million won, and the document restated that voting control remained with {name}.\n\nJiyeon checked the revision time. \"Removing my name makes clear not only the scale, but who controls it.\" Her Busan round trip was not priced as consideration."
+        "text": "Strike the co-obligor line and scale down to his own name",
+        "result_text": "{name} asked for a revision with Jiyeon's name line removed. The principal cap fell to 110 million won, and the voting rights were rewritten to rest with {name} alone.\n\nJiyeon read the revision to the last page. \"Take my name out and it's not just smaller. You can see who's responsible.\" She finished her coffee and checked her ticket back to Busan."
       },
       {
-        "text": "Give the full copy and independent review time; ask only about review",
-        "result_text": "{name} gave Jiyeon the copy containing the four fields and the voting-control schedule. \"Review it separately in Busan. In three days, tell me only whether you wish to keep reading. I will not ask for a name or signature.\"\n\nJiyeon confirmed the receipt time and return method. Today's deal seat narrowed. Her travel and class background did not become consent."
+        "text": "Give her a copy and ask her to answer after reading it in Busan",
+        "result_text": "{name} handed Jiyeon a copy that included the voting-rights schedule. \"Read it in Busan and tell me in three days whether you want to keep looking. I won't ask for your name or your signature.\"\n\nShe put the copy in her bag. \"Three days. Okay.\" For three days the deal held on reduced terms."
       },
       {
-        "text": "Withdraw the request for Jiyeon's name and close the proposal",
-        "result_text": "{name} withdrew the co-obligor proposal and received a closure record containing no Jiyeon name. The lead said the same rate and scale would not reopen.\n\nJiyeon read the record and closed her bag. She kept control of her name; {name} lost today's deal window."
+        "text": "Take back the request for her name and close the proposal",
+        "result_text": "{name} withdrew the co-obligor proposal and got a closing confirmation with no mention of Jiyeon's name. The officer said it would not reopen at the same rate or size.\n\nJiyeon read the confirmation and closed her bag. \"I'm not going to say you did great. You lost something too, oppa.\""
       }
     ]
   },
@@ -708,7 +708,7 @@
   {
     "id": "arc_y4_bill_night_jiyeon",
     "title": "Three Timestamps",
-    "description": "11:47 p.m. The virtual account the billing office at Changwon Sungsim Hospital had sent was due by 11:59 tonight. 487,300 won. Miss it, and he'd have to request a new account.\n\n{name}'s fingertips had been trembling since evening. Seoul East After-Hours Clinic stopped taking patients at midnight. And the night nurse on his father's ward had left a text: at 11:50, before shift change, she wanted to go over the medication list, transfer hospital, and contact order with family.\n\nFrom Busan, Jiyeon watched his face through the video call. She wrote the three times down on paper. \"Minjun, pick one. Try all three and you'll finish none.\"\n\nJiyeon held the paper up to the camera. At the top she had written 11:50.",
+    "description": "11:47 p.m. The virtual account the billing office at Changwon Sungsim Hospital had sent was due by 11:59 tonight. 487,300 won. Miss it, and he'd have to request a new account.\n\n{name}'s fingertips had been trembling since evening. Seoul East After-Hours Clinic stopped taking patients at midnight. And the night nurse on his father's ward had left a text: at 11:50, before shift change, she wanted to go over the medication list, transfer hospital, and contact order with family.\n\nFrom Busan, Jiyeon watched his face through the video call. She wrote the three times down on paper. \"Oppa, pick one. Try all three and you'll finish none.\"\n\nJiyeon held the paper up to the camera. At the top she had written 11:50.",
     "description_memory_if_known": {
       "arc_y4_borrowed_name_reduced_to_self": "Earlier, {name} had struck the other names from the documents and left only a reduced proposal in his own name. He lowered his trembling hand beside tonight's bill.",
       "arc_y4_borrowed_name_partner_review_only": "Earlier, he had handed over only a review copy of the loan papers, and asked for neither name nor signature.",

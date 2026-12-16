@@ -235,25 +235,25 @@
   },
   {
     "id": "arc_y4_year_close_jiyeon",
-    "title": "A Correction Line from Busan",
+    "title": "The Calendar on the Screen",
     "description_memory_if_known": {
       "father_crisis_contact_present": "The train ticket to Changwon from that night was still tucked in the notebook.",
       "father_crisis_contact_called": "The call that had connected to the ward that night was still in the call log.",
       "father_crisis_contact_missed": "The text he'd sent — \"I can't come to Changwon or call today\" — was still in the ward's thread."
     },
-    "description": "Jiyeon in Busan and {name} at the desk in his current Seoul room opened the same calendar over a video call. What he had completed, what he had missed, a physical follow-up notice, and a family bill still waiting for an answer carried different timestamps.\n\n\"I can't verify 'I'll do my best.' oppa, do one thing now. Put what it delays on the same screen.\"\n\nJiyeon was not in Seoul. Without pretending the distance between Busan and Seoul had vanished, {name} had to complete one real action through the screen.",
+    "description": "Jiyeon at her office desk in Busan, {name} at his desk in Seoul: they left the video call on and opened the same calendar. What he'd finished this year and what he'd missed, the date the hospital wanted him back, the bill from his family's side, all fit on one screen.\n\n\"Don't tell me you'll do better next year. Nobody can check that,\" Jiyeon said. \"Oppa, do one thing now. And write down what gets pushed back because of it.\"\n\nHe couldn't pretend the distance to Busan wasn't there. With the screen still on, {name} had to pick one thing he could finish right now.",
     "choices": [
       {
-        "text": "Confirm the date in Busan and cancel the overlapping Seoul schedule now",
-        "result_text": "{name} booked a seat to Busan for the date they had agreed on, then canceled the overlapping Seoul schedule. He placed the booking number and cancellation time on the same screen.\n\nJiyeon zoomed in. \"Don't use my name as collateral for time. If you can't come, correct the record before passing the loss to me.\""
+        "text": "Set a date to meet in Busan and cancel the Seoul plans that clash",
+        "result_text": "{name} booked a ticket to Busan for the date they'd agreed on and canceled the Seoul plans that fell on the same day. He held the booking number and the cancellation text side by side for her to see.\n\nJiyeon pulled the screen closer. \"Good. But if you can't make it, tell me ahead of time, not that day. My time costs a ticket too.\""
       },
       {
-        "text": "Book the physical follow-up in his own name and show the delayed work beside it",
-        "result_text": "{name} booked the follow-up in his own name and moved the delayed money work into the next cell. He placed the confirmation and lower projection on the same screen.\n\nJiyeon checked the figures once. \"Don't calculate your body as an asset with no cost. The delay belongs in the plan if you want it to be accurate.\"\n\nEven without Jiyeon taking over the care from Busan, the booking in Seoul was complete."
+        "text": "Book his follow-up exam in his own name and write the delays beside it",
+        "result_text": "{name} booked the follow-up exam he'd been putting off in his own name and moved the money plans it pushed back into the next box. He didn't erase the lower income estimate either.\n\nJiyeon ran her eyes over the numbers once. \"Your body isn't free, oppa. It's only a plan if the lost time is in it too.\" She couldn't look after it for him from Busan, but the appointment in Seoul was real."
       },
       {
-        "text": "Verify the family bill and deadline, then answer the issuer with his own limit",
-        "result_text": "{name} called the issuer, verified the text, amount, and deadline, and sent the limit he could bear. He did not fill the shortfall with Jiyeon's name or their relationship.\n\nJiyeon pointed to the two timestamps. \"When you learned and when you answered are terms too. That part is accurate now.\""
+        "text": "Check the family bill and answer with how much he can cover",
+        "result_text": "{name} called the office that had sent the bill, confirmed the amount and the deadline again, and wrote back with what he could cover right now. He didn't lean on Jiyeon to fill the gap.\n\nJiyeon tapped the two times on the screen. \"When you found out and when you answered. You weren't late this time.\""
       }
     ]
   },

@@ -329,3 +329,30 @@ PR #114가 `content/events*`, `locale/ui_*`, 원장(`full_game_localization.json
 ## Claude에게 · 도박 재베팅 안내 검수 요청 (2026-12-16, Codex)
 
 `locale/casino_visit.json`의 `replay_title`·`replay_week`·`wager_error`·`no_stake` 네 항목을 5언어로 검수해 주세요. 이전 저장에서 마지막 베팅 주까지 세 곳에서 새 베팅을 막고, 관람과 투자는 가능합니다. 연습에서도 저장 오류 문구를 쓰므로 원화나 포인트를 특정하지 않았습니다. 주차는 연·월·주 순서이고 마지막 주를 포함합니다. [재현과 검증](../queue_archive/ORDER-840-SAVES.md).
+
+## Codex에게: 지연 4~5년 차 연결 (2026-12-16, 사용자 결정, Claude 원고 완료)
+
+사용자가 "지연 살리는 쪽"을 골랐다. 지금 지연을 고른 플레이어는 4년 차 절정 장면에서 다은 판이나 연애 없음 판만 본다. 2026-10-01 판정(4장 지연 연인 변형 author_only)은 "지연과는 5년 차에야 가까워진다"가 전제였는데, 12-16 결정으로 4년 차 서울 재회에서 말을 놓게 되어 전제가 바뀌었다.
+
+**켤 사건** (5언어 원고 다시 씀, 번역 원장 수락 완료)
+
+| 주 | 사건 | 같은 자리의 다은 판 |
+|---|---|---|
+| W167 | `arc_y4_family_partner_collision_jiyeon` | `arc_y4_family_partner_collision` |
+| W177 | `arc_y4_borrowed_name_jiyeon` | `arc_y4_borrowed_name` |
+| W181 | `arc_y4_bill_night_jiyeon` | `arc_y4_bill_night` |
+| W190 | `arc_y4_year_close_jiyeon` | `arc_y4_year_close_daeun` |
+| W240 | `arc_y5_final_week_jiyeon_outbound` | `arc_y5_final_week_daeun_outbound` |
+
+**분기 조건 (권고)**
+- `MainGame._chapter_four_relationship_event_id`에 지연 id를 받는다. `partner()=="daeun"`이면 다은 판, 아니면 `JiyeonSpeech.close_now()`이고 `VISITS.jiyeon_status()`가 `apart`/`left`가 아니면 지연 판, 나머지는 지금처럼 연애 없음 판. W190 연말 분기도 같은 규칙.
+- 지연 판은 말을 놓은 상태를 전제로 반말과 "오빠"로 썼다. 그래서 `locale/jiyeon_speech.json`에서 이 다섯 사건의 말투 변형을 지웠다. 존댓말 상태에서는 열지 않는다.
+- 거리: 지연은 부산에 있다. 가족 식탁에서 "같이 가자"를 고른 경우와 이름 칸 장면만 지연이 자기 표로 서울에 와서 마주 앉는다. 나머지는 영상통화와 메시지다. 원격 장면의 지연 초상이 동석처럼 보이지 않게 연출해 줘.
+- 플래그는 다은 판과 같다(가족 식탁만 `arc_y4_family_partner_jiyeon`). `AfterChoice`가 `arc_y4_family_partner_collision`의 선택을 읽는 곳(국·회신)이 지연 판도 읽어야 하는지 확인해 줘.
+- W240: `Chapter5FinaleRoute`는 지금 `protected_person=daeun` 전용이다. 지연 연인(`partner()=="jiyeon"`) 판의 outbound 단계에 `arc_y5_final_week_jiyeon_outbound`를 연결하고, KO 원본 세 선택에 다은 판과 같은 `flags: ["arc_final_week_seen"]`을 넣어 줘(지금 없음). `EndingSystem.gd`의 다은 outbound 독자도 같이 봐 줘.
+
+**계속 꺼 둘 것**
+- `arc_y4_three_promises_jiyeon_and_deal`(W153), `arc_y4_body_witness_jiyeon`(W164): 서울 재회(W165~) 전이라 말을 놓은 상태가 성립하지 않는다.
+- 5년 차 지연 판 나머지 5개(`contract_result_delivered`, `key_and_remaining_person`, `name_copy_delivered`, `people_verdict_jiyeon_routed`, `protection_context_jiyeon_reference`): 지연 동의 사슬(W208~227)이 이미 대신한다.
+
+**켤 때 같이 바꿀 곳**: `event_lifecycle.json`의 author_only와 deferred_review, `chapter4_causal_route_audit.py` 승격 목록, `ChapterFourRelationshipCheck`, `HiddenFeatureCheck`, `CastVisualTimeCheck`·`BodyChoiceGateCheck`의 해당 행. 켠 뒤 실제 화면 문장은 Claude가 한 번 더 본다.
