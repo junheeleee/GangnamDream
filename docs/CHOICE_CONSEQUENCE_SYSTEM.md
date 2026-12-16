@@ -511,3 +511,10 @@ write-once 영수증 저장까지 제품에 연결됐다. 47선택 전부가 cho
 - 기존 완주 24판의 한국어 첫 화면을 대조했다. 제목 6→13종, 숫자와 쉼표를 치환한 본문 포함 화면 11→14종이다. 다은 people 세 판은 축하 문자를 지운 전철, 함께 간 카페, 첫날 꺼낸 컵으로 갈렸다. 첫 장면의 조합 수이며 새 엔딩의 개수가 아니다.
 - 기존 30개와 추가 8개 저장을 다섯 언어로 열고 패드 입력을 모사해 각 6면의 순서·포커스·스크롤을 확인했다. 190회 모두 마지막 면까지 도달했다. 정류장 사진과 회상 제목 분리, 한국어 첫 끼 양쪽과 결말은 1280×800에서 별도 확인했다. 첫해 새 게임 5언어 W48→본편 W49도 통과했다.
 - 자동 검사 177종은 작업 도중 범위별로 실행하고 실패 항목과 연관 검사를 재실행했다. 전체 출시 심사와 초면 플레이, Claude 최종 검수는 별도다.
+
+<a id="rain731"></a>
+## ORDER-731 · 정류장 뒤의 저녁
+
+[~] 착수 — 만지는 파일: `locale/life_review.json` `systems/LifeReview.gd` `systems/LifePrints.gd` `scenes/MainGame.gd` `scenes/StartMenu.gd` `scenes/fx/DaeunAfterCredits.gd` `scenes/fx/DaeunAfterCredits.gd.uid` `autoloads/MetaProgression.gd` `autoloads/BGMPlayer.gd` `autoloads/ImageRegistry.gd` `tools/LifeReviewCheck.gd` `tools/ControllerSemanticCheck.gd` `tools/audit_scope.json` `assets/cg/life/daeun_rain.png` `assets/cg/life/daeun_rain.png.import` `assets/ENDING_COMPLETE_VISUAL_BIBLE.md` `docs/CHOICE_CONSEQUENCE_SYSTEM.md` `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-731.md` `docs/WORK_LOG.md` `CLAUDE.md` `docs/queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md`. 새 원화 채택 시 해상도·수록 목록도 갱신한다.
+
+정류장 빵과 결혼, 함께 사는 장면을 직접 겪은 다은 결말 한 편의 크레딧 뒤 연출. 결말의 후속 비트로 연애·생활 판정을 바꾸지 않는다. 실제 정류장·부부 그림, 비·버스·실내 소리, 음악과 무음, 짧은 대화와 귀가를 잇고 사진첩에서 다시 볼 수 있게 한다. 지연 서랍과 기존 6면은 보존한다. 5언어, 동작 감소, 입력과 저장 격리를 확인한다.

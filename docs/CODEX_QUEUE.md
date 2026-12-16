@@ -95,7 +95,7 @@
 
 [활성 L3 검수 대기 행 이어보기](CODEX_QUEUE_L3_PENDING.md) <!-- queue-index-include -->
 
-| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [x] [수첩과 결말](CHOICE_CONSEQUENCE_SYSTEM.md#book731) · Claude 검수 대기 |
+| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [~] [정류장 뒤의 저녁](CHOICE_CONSEQUENCE_SYSTEM.md#rain731) |
 
 ### legacy V2 보존선과 본편 M07~M60 관리선
 
