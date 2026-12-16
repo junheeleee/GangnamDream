@@ -1,7 +1,8 @@
 extends RefCounted
 ## Versioned replay of settled sessions. The monthly auction sets the endpoint.
 ## Store its inputs once, materialize ticks only when a player studies a symbol.
-## No use of the campaign RNG, next month's news or the hidden market phase.
+## Reconstructing old candles never advances the campaign or the next edition.
+const RUN_SEED := "market_seed_v1"
 const KEY := "tape_v1"
 const DAYS := 20
 const TICKS := 6
@@ -12,6 +13,21 @@ const STYLES := {
 	"bitcoin":"crypto", "ethereum":"crypto", "kospi_3x":"leverage", "nasdaq_3x":"leverage",
 	"kospi_etf":"index", "sp500":"index", "nasdaq":"index",
 }
+
+
+# The issue number advances once per close. Other systems, player orders and
+# opening the chart must not consume the next edition's random draws.
+static func stream(domain: String) -> RandomNumberGenerator:
+	var context: Dictionary = GameState.market_context
+	var number := int(context.get("desk_issue", {}).get("number", 0))
+	if not context.has(RUN_SEED):
+		# A pre-seed save must migrate identically every time it is opened.
+		context[RUN_SEED] = hash([number, int(context.get("fear_greed", 50)),
+			roundi(float(GameState.market_prices.get("kospi_etf", 0)) * 100),
+			roundi(float(GameState.market_prices.get("samsung", 0)) * 100)])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([int(context[RUN_SEED]), number, domain])
+	return rng
 
 
 static func record(asset: Dictionary, opening: float, closing: float, news: float, pressure: float, limit: int) -> void:

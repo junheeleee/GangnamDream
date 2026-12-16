@@ -63,7 +63,7 @@ func initialize():
 			GameState.market_prices[asset.get("id", "")] = float(asset.get("initial_price", asset.get("base_price", 10_000.0)))
 	_restore_cycle_timer()
 	if uninitialized_market:
-		_roll_cycle()
+		_roll_cycle(TAPE.stream("opening") if FULL_STORY_FLOW.is_full_run() else null)
 
 func _market_is_uninitialized() -> bool:
 	# start_new_game already fills prices. Only the untouched first-week market
@@ -74,7 +74,9 @@ func _market_is_uninitialized() -> bool:
 			or not GameState.news_log.is_empty() \
 			or not GameState.price_history.is_empty():
 		return false
-	if GameState.market_context != {
+	var context: Dictionary = GameState.market_context.duplicate()
+	context.erase(TAPE.RUN_SEED)
+	if context != {
 		"fear_greed": 50,
 		"cycle": "neutral",
 		"bubble_assets": [],
@@ -123,9 +125,13 @@ static func publish_desk(context: Dictionary, prices: Dictionary, publications: 
 	var last: Dictionary = context.get("desk_issue", {})
 	var number := int(last.get("number", 0)) + 1
 	var rng := RandomNumberGenerator.new()
-	# Use already closed quotes, never a future candle or the global RNG.
-	rng.seed = hash([number, roundi(float(prices.get("kospi_etf", 0)) * 100),
-		roundi(float(prices.get("samsung", 0)) * 100)])
+	# The edition belongs to the playthrough, not to sub-won rounding in
+	# a previous quote. Keep imported pre-seed reports reproducible.
+	if context.has(TAPE.RUN_SEED):
+		rng.seed = hash([int(context[TAPE.RUN_SEED]), number, "desk"])
+	else:
+		rng.seed = hash([number, roundi(float(prices.get("kospi_etf", 0)) * 100),
+			roundi(float(prices.get("samsung", 0)) * 100)])
 	var issue := {"number":number, "fx":rng.randi_range(-1, 1),
 		"rates":rng.randi_range(-1, 1), "spending":rng.randi_range(-1, 1), "companies":{}}
 	# Use the exact subject of this month's filing. Sector spillover never
@@ -188,14 +194,16 @@ static func public_note(id: String, context: Dictionary) -> Dictionary:
 
 
 func process_month(news_items):
+	var rng: RandomNumberGenerator
 	if FULL_STORY_FLOW.is_full_run():
+		rng = TAPE.stream("settlement")
 		_steady_full_run_market(news_items)
-		_crypto_bubble_month()
-		_gangnam_boom_month()
+		_crypto_bubble_month(rng)
+		_gangnam_boom_month(rng)
 	_restore_cycle_timer()
 	cycle_timer -= 1
 	if cycle_timer <= 0:
-		_roll_cycle()
+		_roll_cycle(rng)
 	else:
 		GameState.market_context["cycle_timer"] = cycle_timer
 	# ORDER-835 E5: in a full run this month's headlines move next month's
@@ -207,7 +215,7 @@ func process_month(news_items):
 		GameState.market_context["news_lead"] = _lead_items(news_items)
 		publish_desk(GameState.market_context, GameState.market_prices, news_items)
 	for asset in DataRegistry.assets:
-		_update_asset(asset, price_news, FULL_STORY_FLOW.is_full_run())
+		_update_asset(asset, price_news, FULL_STORY_FLOW.is_full_run(), rng)
 	_record_price_history()
 	_apply_dividends()
 	_check_margin_calls()
@@ -384,11 +392,15 @@ func get_asset_rows():
 		})
 	return rows
 
-func _roll_cycle():
-	cycle_timer = randi_range(5, 11)
+# Legacy scenarios still use their original global draws in the same order.
+static func _draw(rng: RandomNumberGenerator) -> float:
+	return rng.randf() if rng else randf()
+
+func _roll_cycle(rng: RandomNumberGenerator = null):
+	cycle_timer = rng.randi_range(5, 11) if rng else randi_range(5, 11)
 	GameState.market_context["cycle_timer"] = cycle_timer
 	var fear_greed = int(GameState.market_context.get("fear_greed", 50))
-	var roll = randf()
+	var roll = _draw(rng)
 	var cycle = "neutral"
 	if roll < 0.25 or fear_greed < 30:
 		cycle = "bear"
@@ -400,7 +412,7 @@ func _roll_cycle():
 	if not FULL_STORY_FLOW.is_full_run():
 		GameState.add_log(LocaleManager.ui("시장 국면 전환: %s", "Market cycle shifted: %s") % _cycle_display_name(cycle), "market")
 
-func _update_asset(asset, news_items, record_session := false):
+func _update_asset(asset, news_items, record_session := false, rng: RandomNumberGenerator = null):
 	var id = str(asset.get("id", ""))
 	var old_price = float(GameState.market_prices.get(id, asset.get("initial_price", 10_000.0)))
 	var volatility = float(asset.get("volatility", 0.1))
@@ -416,7 +428,7 @@ func _update_asset(asset, news_items, record_session := false):
 		# at 1.0x cycle reading beat the index by ~15% only, inside salary noise.
 		cycle_bias *= FULL_RUN_CYCLE_BIAS_SCALE
 	var greed_bias = (fear_greed - 50.0) / 1000.0 * float(asset.get("fear_greed_sensitivity", 0.1))
-	var random_move = (randf() + randf() + randf() - 1.5) * volatility
+	var random_move = (_draw(rng) + _draw(rng) + _draw(rng) - 1.5) * volatility
 	var news_bias = _news_bias_for_asset(asset, news_items)
 	# Independent market-wide centring is not an article's direct effect.
 	var market_drift := 0.0
@@ -427,8 +439,8 @@ func _update_asset(asset, news_items, record_session := false):
 		bubble_bonus = volatility * 0.6
 	var crash = 0.0
 	# 크래시: 확률 소폭 완화, 피해 범위 축소 (-12~38% → 예전 -18~45%)
-	if randf() < float(GameState.market_context.get("crash_risk", 0.05)) * volatility * 1.0:
-		crash = -randf_range(0.12, 0.38)
+	if _draw(rng) < float(GameState.market_context.get("crash_risk", 0.05)) * volatility * 1.0:
+		crash = -rng.randf_range(0.12, 0.38) if rng else -randf_range(0.12, 0.38)
 	# 장기적 양의 드리프트 +0.6%/월 (연 7.2% 기대수익 — 실제 주식 시장 평균에 근접)
 	var drift = 0.006
 	var burst_range: Array = []
@@ -453,9 +465,14 @@ func _update_asset(asset, news_items, record_session := false):
 		listed_effect = float(GameState.market_context.get("desk_effects", {}).get(id, 0.0))
 	var total_change = clamp(cycle_bias + greed_bias + random_move + news_bias + market_drift + bubble_bonus + crash + drift + listed_effect, -0.65, 0.95)
 	if not burst_range.is_empty():
-		total_change = -randf_range(float(burst_range[0]), float(burst_range[1]))
+		var low := float(burst_range[0])
+		var high := float(burst_range[1])
+		total_change = -rng.randf_range(low, high) if rng else -randf_range(low, high)
 	var new_price = max(10.0, old_price * (1.0 + total_change))
 	if record_session:
+		# Keep sub-won precision without compounding JSON float drift across
+		# a reload. The chart, holdings and the next session share this close.
+		new_price = roundf(new_price * 10000.0) / 10000.0
 		TAPE.record(asset, old_price, new_price, news_bias, cycle_bias + greed_bias + listed_effect, FULL_RUN_PRICE_HISTORY_MONTHS)
 	GameState.market_prices[id] = new_price
 	price_updated.emit(id, new_price, (new_price - old_price) / max(old_price, 0.01))
@@ -537,20 +554,20 @@ static func crypto_bulletin(state: Variant) -> String:
 
 
 ## ORDER-835 E5 3: start, run, end or cool this month's Gangnam boom.
-func _gangnam_boom_month() -> void:
+func _gangnam_boom_month(rng: RandomNumberGenerator = null) -> void:
 	var boom: Dictionary = GameState.market_context.get("gangnam_boom", {}).duplicate()
 	boom["started_now"] = false
 	boom["ended_now"] = false
 	if bool(boom.get("active", false)):
 		boom["months"] = int(boom.get("months", 0)) + 1
-		if int(boom["months"]) >= GANGNAM_BOOM_MIN_MONTHS and randf() < GANGNAM_BOOM_END_HAZARD:
+		if int(boom["months"]) >= GANGNAM_BOOM_MIN_MONTHS and _draw(rng) < GANGNAM_BOOM_END_HAZARD:
 			boom["active"] = false
 			boom["ended_now"] = true
 			boom["cool"] = GANGNAM_BOOM_COOL_MONTHS
 			GameState.add_log(gangnam_bulletin(boom), "market")
 	elif int(boom.get("cool", 0)) > 0:
 		boom["cool"] = int(boom["cool"]) - 1
-	elif randf() < GANGNAM_BOOM_START_CHANCE:
+	elif _draw(rng) < GANGNAM_BOOM_START_CHANCE:
 		boom["active"] = true
 		boom["started_now"] = true
 		boom["months"] = 0
@@ -561,13 +578,13 @@ func _gangnam_boom_month() -> void:
 
 ## ORDER-835 E5: start, feed or break this month's crypto mania. Runs after the
 ## news and before prices, so the board shows the climb the same month.
-func _crypto_bubble_month() -> void:
+func _crypto_bubble_month(rng: RandomNumberGenerator = null) -> void:
 	var mania: Dictionary = GameState.market_context.get("crypto_bubble", {}).duplicate()
 	mania["burst_now"] = false
 	mania["started_now"] = false
 	if not bool(mania.get("active", false)):
 		if str(GameState.market_context.get("cycle", "neutral")) == "bull" \
-				and randf() < CRYPTO_BUBBLE_START_CHANCE:
+				and _draw(rng) < CRYPTO_BUBBLE_START_CHANCE:
 			mania["active"] = true
 			mania["started_now"] = true
 			mania["count"] = int(mania.get("count", 0)) + 1
@@ -578,7 +595,7 @@ func _crypto_bubble_month() -> void:
 		var hazard := CRYPTO_BUBBLE_HAZARD + maxf(0.0, float(fear_greed - 75)) * CRYPTO_BUBBLE_HAZARD_PER_GREED
 		if fear_greed >= CRYPTO_BUBBLE_TOP_GREED:
 			hazard = 1.0
-		if not bool(mania["started_now"]) and randf() < hazard:
+		if not bool(mania["started_now"]) and _draw(rng) < hazard:
 			mania["active"] = false
 			mania["burst_now"] = true
 			GameState.market_context["fear_greed"] = maxi(0, fear_greed - CRYPTO_BUBBLE_PANIC)
@@ -725,7 +742,7 @@ func apply_market_shock():
 	GameState.market_context["fear_greed"] = max(10, int(GameState.market_context.get("fear_greed", 50)) - 25)
 	if str(GameState.market_context.get("cycle", "neutral")) != "bear":
 		GameState.market_context["cycle"] = "bear"
-		cycle_timer = randi_range(2, 4)
+		cycle_timer = TAPE.stream("shock").randi_range(2, 4) if FULL_STORY_FLOW.is_full_run() else randi_range(2, 4)
 		GameState.market_context["cycle_timer"] = cycle_timer
 
 func get_market_forecast() -> String:

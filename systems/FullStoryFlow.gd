@@ -63,6 +63,10 @@ static func initialize_fresh_run() -> bool:
 			or OS.get_cmdline_user_args().has(THIRD_MONTH_ARG) \
 			or not _environment_allowed(PROFILE_FULL) or not _pristine_start(PROFILE_FULL):
 		return false
+	# Decided before the first possible save, including the public year-one demo.
+	const MARKET := preload("res://systems/MarketTape.gd")
+	if not GameState.market_context.has(MARKET.RUN_SEED):
+		GameState.market_context[MARKET.RUN_SEED] = randi()
 	_store({
 		"schema": SCHEMA_VERSION,
 		"profile": PROFILE_FULL,

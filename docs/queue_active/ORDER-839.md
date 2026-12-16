@@ -1,6 +1,6 @@
 # ORDER-839 — 투자 매매 화면: 장면에서 여는 월간 운용
 
-[~] [투자 시세 복원](../queue_archive/ORDER-839-MARKET-SAVE.md)
+[x] [투자 시세 복원](../queue_archive/ORDER-839-MARKET-SAVE.md). 새 게임에서 정한 값과 공시 호수로 시장을 계산한다. 같은 저장과 같은 사건이면 뉴스·시세도 같다.
 
 [x] [투자 차트 14종과 동일 시장 400판 비교](../queue_archive/ORDER-839-CHART.md). 다음은 실적·차트를 함께 읽고 주문하는 사람 플레이.
 
