@@ -183,6 +183,29 @@ func _check_missed_saturday(story: Node, language: String) -> void:
 	GameState.flags = old_flags
 	GameState.event_log = old_log
 
+# W177 refers to dinner with Jiyeon, not merely an invitation or a shared table.
+func _check_jiyeon_dinner_memory(story: Node, language: String) -> void:
+	var name_scene: Dictionary = DataRegistry.find_event("arc_y4_borrowed_name_jiyeon")
+	var memories: Dictionary = name_scene.get("description_memory_if_known", {})
+	if memories.size() != 1 or str(memories.values()[0]).strip_edges().is_empty():
+		failures.append(language + "/W177 missing Jiyeon dinner memory")
+		return
+	var original: Dictionary = GameState.flags
+	const JIYEON := "arc_y4_family_partner_collision_jiyeon"
+	for dinner: String in [JIYEON, "arc_y4_family_partner_collision", "arc_y4_family_commitment_none"]:
+		var choices: Array = DataRegistry.find_event(dinner).get("choices", [])
+		if choices.size() != 3:
+			failures.append(language + "/W167 missing choices for " + dinner)
+		for index in choices.size():
+			GameState.flags = {}
+			for flag in choices[index].get("flags", []):
+				GameState.flags[flag] = true
+			var text: String = story.call("_resolved_story_description", name_scene)
+			var recalled := text.contains(str(memories.values()[0]))
+			if recalled != (dinner == JIYEON and index == 0):
+				failures.append("%s/W177 Jiyeon memory after %s/%d" % [language, dinner, index])
+	GameState.flags = original
+
 func _check_person_deal_locales(game: Node, story: Node) -> void:
 	var relationships: Array = RELATIONSHIPS.duplicate(true)
 	relationships.append_array(PERSON_DEAL_EXTRA_RELATIONSHIPS)
@@ -190,6 +213,7 @@ func _check_person_deal_locales(game: Node, story: Node) -> void:
 		LocaleManager.language = language
 		DataRegistry.reload()
 		_check_missed_saturday(story, language)
+		_check_jiyeon_dinner_memory(story, language)
 		var event: Dictionary = DataRegistry.find_event(PERSON_DEAL_ID)
 		var known: Dictionary = {}
 		if event.get("description_if_known") is Dictionary:
