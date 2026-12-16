@@ -2,7 +2,7 @@
   "replay_title": {
     "ko": "이전 저장을 불러왔어요",
     "en": "You loaded an earlier save",
-    "ja": "以前のセーブデータです",
+    "ja": "以前のセーブを読み込みました",
     "zh-CN": "你读取了较早的存档",
     "zh-TW": "你讀取了較早的存檔"
   },
