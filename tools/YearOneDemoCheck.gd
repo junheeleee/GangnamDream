@@ -5,6 +5,8 @@ const FLAVOR = preload("res://systems/BuildFlavor.gd")
 const FLOW = preload("res://systems/FullStoryFlow.gd")
 var checked_warehouse_contact := false
 var checked_initial_venues := false
+var driving_knee_pad := false
+var checked_knee_pad := false
 var free_visits_checked := false
 var cash_beats_checked := {}
 var check_cash := OS.get_environment("STORY_CASH_CHECK") == "1"
@@ -220,7 +222,36 @@ func _drive_story(story: Node) -> void:
 	if story.can_manual_save_story() and story._available_outing().is_empty() and is_instance_valid(story._activities_button) and story._activities_button.visible:
 		_fail("free venues interrupted a story")
 		return
+	driving_knee_pad = story._current.get("id") == "story_knee_choice" and OS.get_environment("YEAR_ONE_CHECK_CONFIRM") == "pad"
 	await super(story)
+	driving_knee_pad = false
+
+
+# Use South both to reveal the answers and to confirm. Let the normal story
+# driver pause after prose, select the policy and check the product receipt.
+func _send_key(keycode: Key, hold_seconds: float = 0.0) -> void:
+	if driving_knee_pad and keycode == KEY_ENTER and hold_seconds == 0.0:
+		await _press_pad(JOY_BUTTON_A)
+	else:
+		await super(keycode, hold_seconds)
+
+
+func _activate_button(button_raw: Variant) -> void:
+	if not driving_knee_pad or not _button_is_usable(button_raw) or not button_raw.has_meta("choice_index"):
+		await super(button_raw)
+		return
+	# Never repair a missing focus with grab_focus in this regression.
+	var buttons := _visible_choice_buttons(get_tree().current_scene)
+	if buttons.size() != 3 or not buttons[0].has_focus() or button_raw not in buttons:
+		_fail("knee choice must open on the first of three answers")
+		return
+	for step in range(buttons.find(button_raw)):
+		await _press_pad(JOY_BUTTON_DPAD_DOWN)
+	if not button_raw.has_focus():
+		_fail("D-pad did not reach the requested knee choice")
+		return
+	await _press_pad(JOY_BUTTON_A)
+	checked_knee_pad = true
 
 
 func _check_free_visits(main: Node, desk: Node) -> bool:
@@ -644,6 +675,9 @@ func _drive_main(main: Node) -> bool:
 				_fail("cash beats differ: %s expected %s" % [cash_beats_checked, expected])
 				return false
 			print("STORY_CASH_BEATS_OK device=%s amounts=%s" % [device, cash_beats_checked])
+		if device == "pad" and not checked_knee_pad:
+			_fail("missing first decision via gamepad")
+			return false
 		if device == "pad" and receipts_checked != [4, 8, 12]:
 			_fail("missing monthly pad checks")
 			return false

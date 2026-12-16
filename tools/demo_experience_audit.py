@@ -325,8 +325,20 @@ def analyze_report(report: dict[str, Any]) -> tuple[ExperienceMetrics, list[str]
         )
     if not 40 <= metrics.events <= 60:
         errors.append(f"event count outside 40..60: {metrics.events}")
-    if metrics.roots != 25 or len(sequences) != 25:
-        errors.append(f"root sequence count must be 25: runtime={metrics.roots} actual={len(sequences)}")
+    # The legacy replay makes no purchase. The former 25th root requires
+    # an actual losing position (ORDER-476). Never forgive a missing core root.
+    losses = [event for event in events if event.get("id") == "arc_invest_first_loss"]
+    if len(losses) > 1 or any(
+        event.get("follow_up") or not 15 <= int(event.get("week", 0)) <= 18
+        for event in losses
+    ):
+        errors.append("first investment loss must be a single root in weeks 15–18")
+    expected_roots = 24 + int(bool(losses))
+    if metrics.roots != expected_roots or len(sequences) != expected_roots:
+        errors.append(
+            f"root sequence count must be {expected_roots}: "
+            f"runtime={metrics.roots} actual={len(sequences)}"
+        )
     if metrics.meaningful_choices < MIN_MEANINGFUL_CHOICES:
         errors.append(
             f"meaningful choices {metrics.meaningful_choices} < {MIN_MEANINGFUL_CHOICES}"
@@ -498,6 +510,7 @@ def _synthetic_report(language: str) -> dict[str, Any]:
             "authored_music_keys": [f"music_{index % 10}"] if scored else [],
         }
         events.append(event)
+    events[28]["id"] = "arc_invest_first_loss"  # Week 15 plus its follow-up.
     events[-1]["id"] = EXPECTED_LAST_STORY_EVENT_ID
     return {
         "schema_version": SCHEMA_VERSION,
@@ -565,6 +578,21 @@ def run_self_test() -> int:
             return 1
     if parity_errors(ko, en):
         print("DEMO_EXPERIENCE_SELF_TEST_FAIL valid parity fixture", file=sys.stderr)
+        return 1
+
+    no_holding = copy.deepcopy(ko)
+    del no_holding["events"][28:30]
+    no_holding["runtime"]["scene_flow_summary"] = {"events": 48, "roots": 24, "followups": 24}
+    _, errors = analyze_report(no_holding)
+    if errors:
+        print(f"DEMO_EXPERIENCE_SELF_TEST_FAIL no holding: {errors}", file=sys.stderr)
+        return 1
+    missing_core = copy.deepcopy(ko)
+    del missing_core["events"][30:32]
+    missing_core["runtime"]["scene_flow_summary"] = no_holding["runtime"]["scene_flow_summary"]
+    _, errors = analyze_report(missing_core)
+    if not any("root sequence count" in error for error in errors):
+        print("DEMO_EXPERIENCE_SELF_TEST_FAIL missing core root escaped", file=sys.stderr)
         return 1
 
     broken_music = copy.deepcopy(ko)
