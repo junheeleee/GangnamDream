@@ -80,7 +80,8 @@ static func _day(week: int) -> Dictionary:
 		99:
 			if answer("coat") >= 0:
 				return _scene("parcel", ["parcel", "parcel_" + str(answer("coat")), "parcel_end"])
-		102: return _scene("birthday", ["birthday"], "cafe")
+		102:
+			if pick("arc_35_birthday") >= 0: return _scene("birthday", ["birthday"], "cafe")
 		103:
 			if answer("cup") >= 0:
 				return _scene("name", ["cup_return" + str(answer("cup")), "name"])
@@ -88,8 +89,15 @@ static func _day(week: int) -> Dictionary:
 			var pitch := pick("arc_jaehyuk_03_pitch")
 			if pitch in [0, 1, 2]:
 				return _scene("envelope", ["envelope", "envelope_wait" if pitch == 2 else "envelope_paid", "envelope_end"])
+		109:
+			if pick("arc_jaehyuk_03_pitch") in [0, 1, 2]:
+				var paid := pick("arc_jaehyuk_03_pitch") != 2
+				return _scene("window", ["window", "window_paid" if paid else "window_wait", "window_end"])
 		113:
 			if pick("arc_father_06_confession") >= 0: return _scene("ring", ["ring"])
+		121:
+			if pick("arc_jaehyuk_aftermath") >= 0:
+				return _scene("manual", ["manual", _part("name", "manual_no", "manual_yes"), "manual_end"])
 		126:
 			var stood := pick("arc_jaehyuk_04c_stand_up")
 			if stood in [0, 1] and pick("arc_jaehyuk_04a_ghost") >= 0:
@@ -103,6 +111,10 @@ static func _day(week: int) -> Dictionary:
 				var shared := answer("lost") == 0 or answer("other") == 1
 				return _scene("bill", ["bill", _part("envelope", "bill_phone", "bill_water"),
 					"bill_share" if shared else "bill_private", "bill_end"])
+		130:
+			if answer("manual") >= 0 and answer("window") >= 0:
+				return _scene("pen", ["pen", _part("window", "pen_guide", "pen_self"),
+					_part("manual", "pen_show", "pen_hide"), "pen_end"])
 		134:
 			var reply := pick("arc_sangchul_reckoning")
 			if reply < 0:
@@ -115,6 +127,18 @@ static func _day(week: int) -> Dictionary:
 			if told or pick("arc_y3_truth_heard_by_none") >= 0:
 				return _scene("box", ["box", "box_told" if told else "box_silent",
 					_part("outside", "box_chair", "box_tape"), "box_end"])
+		143:
+			var day := pick("arc_35_birthday")
+			if day in [0, 1, 2]:
+				return _scene("winter", ["winter", ["winter_plan", "winter_rest", "winter_dad"][day], "winter_end"])
+		149:
+			var cost := pick("arc_35_path_cost")
+			if cost in [0, 1, 2]:
+				return _scene("walk", ["walk", "walk_" + str(cost), "walk_end"], "park_bench_day")
+		152:
+			if answer("outside") >= 0:
+				return _scene("hold", ["hold", _part("outside", "hold_chair", "hold_door"),
+					"hold_end"], "sinchon_bus_stop_distant_bus_night")
 		154:
 			var choice := pick("arc_y4_three_promises_deal_only")
 			var middle := "clinic"
@@ -123,49 +147,124 @@ static func _day(week: int) -> Dictionary:
 				middle = "date"
 			if choice in [0, 1, 2]:
 				return _scene("saturday", ["saturday", ["ward", middle, "deal"][choice], "saturday_end"], "street_day")
+		158:
+			if answer("hold") >= 0:
+				return _scene("friend", [_part("hold", "return_help", "return_no"), "return_end"])
+		159:
+			if answer("walk") >= 0:
+				return _scene("walkback", [_part("walk", "walkback_tail", "walkback_park"), "walkback_end"], "park_bench_day")
+		165:
+			for suffix in ["", "_hyunsu", "_jiyeon"]:
+				var visit := pick("arc_y4_body_witness" + suffix)
+				if visit not in [0, 1, 2]: continue
+				var witness := "signal_d" if suffix == "" else ("signal_j" if suffix == "_jiyeon" else "signal_h")
+				return _scene("signal", ["signal", "signal_" + str(visit), witness, "signal_end"], "convenience_night")
 		168:
 			var dinner := pick("arc_y4_family_table_missed")
 			if dinner in [0, 1, 2]:
 				return _scene("meal", ["meal", "meal_" + str(dinner), "meal_end"])
+			if pick("arc_y4_family_partner_collision") == 0:
+				return _scene("reply", ["reply"])
 		169:
+			if answer("reply") >= 0:
+				return _scene("lunch", ["reply_next" + str(answer("reply")), "reply_next", "lunch_end"])
 			if answer("meal") >= 0:
 				return _scene("lunch", [_part("meal", "lunch_got", "lunch_left"), "lunch_end"])
 		172:
 			var room := pick("arc_y4_first_room")
 			if room in [0, 1]:
 				return _scene("door", ["door", "door_visit" if room == 0 else "door_post", "door_end"])
+		175:
+			var answered := pick("arc_y4_father_call_answered_on_ktx") >= 0
+			if answered or pick("arc_y4_father_call_missed_on_ktx") >= 0:
+				return _scene("lift", ["lift", "lift_heard" if answered else "lift_missed", "lift_end"], "subway")
+		178:
+			for suffix in ["_document_gap", "_self", "", "_jiyeon"]:
+				var deal := pick("arc_y4_borrowed_name" + suffix)
+				if deal not in [0, 1, 2]: continue
+				var reaction := "who_signed"
+				if suffix == "_document_gap": reaction = "borrow" + str(deal)
+				elif suffix == "_self": reaction = ["borrow_solo", "borrow_offer", "who_signed"][deal]
+				elif suffix == "": reaction = ["borrow_solo", "borrow_wait", "who_signed"][deal]
+				return _scene("borrow", ["borrow", reaction, "borrow_end"])
+		181:
+			if answer("coat") >= 0 and answer("lift") >= 0:
+				return _scene("pocket", ["pocket", _part("coat", "pocket_sew", "pocket_name"), "pocket_end"])
 		183:
 			var visit := pick("arc_y4_first_window")
 			var list := pick("arc_y4_first_list")
 			if visit in [0, 1] or list in [0, 1]:
 				return _scene("keys", ["keys", "keys_" + str(visit if visit >= 0 else list + 2), "keys_end"])
+		184:
+			if answer("borrow") >= 0:
+				return _scene("fine", ["fine", _part("borrow", "fine_0", "fine_1"),
+					_part("pen", "fine_quote", "fine_ask"), "fine_end"])
+		190:
+			if _morning() != "" and answer("lift") >= 0 and pick("story_four_year") >= 0:
+				return _scene("stairs", ["stairs", "stairs_" + _morning(),
+					_part("lift", "stairs_elevator", "stairs_noodle"), "stairs_end"], "subway")
 		193:
 			if answer("lunch") >= 0 and _morning() != "":
-				return _scene("second", ["second", "second_" + _morning(), "second_end"])
+				return _scene("second", ["second", "second_live" if _morning() == "stable" else "second_pass", "second_end"])
+		197:
+			if answer("door") >= 0:
+				return _scene("floor", ["floor", _part("winter", "floor_key", "floor_tape"), "floor_end"])
 		203:
 			if answer("keys") >= 0:
 				return _scene("measure", ["measure", _part("keys", "measure_call", "measure_post"), "measure_end"])
+		205:
+			var call := pick("hyunsu_year5_call_father_passed") if _morning() == "pass" else pick("hyunsu_year5_call")
+			if call in [0, 1] and answer("rice") >= 0:
+				return _scene("home", ["home", "home" + str(call), "home_end"])
+		208:
+			if answer("home") >= 0:
+				return _scene("eat", [_part("home", "eat_me", "eat_mom"), "eat_end"],
+					"gukbap_restaurant_night" if answer("home") == 0 else HOME)
 		211:
 			var table := pick("arc_y5_first_table")
 			if table in [0, 1]:
 				return _scene("table", ["table", "table_phone" if table == 0 else "table_map", "table_end"])
+		214:
+			if answer("table") >= 0:
+				return _scene("firstnight", ["firstnight"], "street_day")
+		217:
+			if answer("firstnight") >= 0:
+				return _scene("ice", ["firstnight_later", _part("firstnight", "firstnight_road", "firstnight_house"),
+					"firstnight_reply"])
 		221:
 			var phone := pick("arc_y5_first_call")
 			var map := pick("arc_y5_first_map")
 			if phone in [0, 1] or map in [0, 1]:
 				var part := "visitor_phone" + str(phone) if phone >= 0 else "visitor_map" + str(map)
 				return _scene("visitor", ["visitor", part, "visitor_end", _part("table", "visitor_cold", "visitor_hot")])
+		224:
+			if pick("arc_37_ending_peace") >= 0:
+				var means: bool = GameState.get_total_asset_value() >= 3000000000.0
+				return _scene("change", ["change", "change_yes" if means else "change_no", "change_end"], "gangnam_night")
+		225:
+			if answer("change") >= 0:
+				return _scene("change_return", ["change_return" + str(answer("change")), "change_return"])
 		230:
 			var petition := pick("arc_y5_sangchul_petition")
 			if petition in [0, 1, 2] and answer("outside") >= 0:
 				return _scene("petition", ["petition", ["petition_done", "petition_no", "petition_wait"][petition],
 					_part("box", "petition_self", "petition_dad")], "cafe")
+		232:
+			if pick("arc_y5_october_counter") >= 0 or pick("arc_y5_october_photo") >= 0:
+				return _scene("place", ["place", _part("walk", "place_park", "place_back"), "place_end"], "library")
 		233:
 			for kind in OCTOBER:
 				var i := pick("arc_y5_october_" + kind)
 				if i not in [0, 1]: continue
 				var key: String = OCTOBER[kind]
 				return _scene(key, [key, key + str(i), key + "_end"], "library" if key == "counter" else HOME)
+		234:
+			if answer("place") >= 0:
+				return _scene("place_last", ["place_last"], "library")
+		237:
+			if answer("pocket") >= 0 and answer("change_return") >= 0 and _morning() != "":
+				return _scene("closing", ["closing", _part("pocket", "closing_lining", "closing_button"), "closing_end",
+					"closing_" + _morning(), "closing_last"])
 	return {}
 
 
@@ -211,7 +310,7 @@ static func commit(week: int, key: String, option: int) -> String:
 			+ BUDGET.won(preload("res://systems/CareerLife.gd").starting_salary(DataRegistry.get_job("job_01")))
 		record["pending"] = true
 	elif not silent:
-		var suffix := "r" if key in ["other", "meal", "keys", "outside"] else ""
+		var suffix := "r" if key in ["other", "meal", "keys", "outside", "fine", "signal", "walk"] else ""
 		next = text(key + "_" + str(option) + suffix)
 	var book: Dictionary = GameState.flags.get(BOOK, {})
 	book[key] = record
@@ -237,7 +336,14 @@ static func opening(page: String, ending: String) -> Dictionary:
 		key = "cross"
 	elif page.begins_with("freeEnd"):
 		key = "photo" if answer("photo") >= 0 else "counter"
+	if page.begins_with("tradeEnd") and answer("fine") >= 0:
+		return {"line": text(_part("fine", "tradeWait", "tradeStay")), "place": HOME, "title": text("tradeStart")}
 	if key.is_empty() or answer(key) < 0: return {}
+	if key == "tune":
+		if pick("arc_daeun_wedding_night_choice") == 0:
+			return {"line": text("tuneNight" + str(answer(key))), "place": HOME, "title": text("tuneNight")}
+		if pick("arc_y4_body_witness") >= 0 and answer("signal") >= 0:
+			return {"line": text("tuneTogether" + str(answer(key))), "place": HOME, "title": text("tuneTogether")}
 	var bg := "park_bench_day" if key == "tune" and answer(key) == 1 else HOME
 	if key == "counter": bg = "library"
 	return {"line": text(key + "Open" + str(answer(key))), "place": bg, "title": text(key + "Title")}

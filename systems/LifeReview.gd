@@ -329,7 +329,9 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		after.append(CREW.word("memory") % dispatch.runs)
 	var newcomer := CONSEQUENCES.answer("visitor")
 	if newcomer in [0, 1]:
-		after.append(CONSEQUENCES.text("visitorOpen" + str(newcomer)))
+		after.append(CONSEQUENCES.text("photoGate" if newcomer == 0 else "photoTail"))
+	var light := CONSEQUENCES.answer("closing")
+	if light in [0, 1]: after.append(CONSEQUENCES.text("closeDoor" if light == 0 else "closeLight"))
 	work["aftermath"] = after
 	for i in range(verses.size() - 1, -1, -1):
 		var key := verses[i]

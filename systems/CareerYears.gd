@@ -276,7 +276,11 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 			2:
 				prose = str(task.job) + "_signature"
 				follow = _thread(str(task.job))
-				body += (extra(prose) if follow == "" else CONSEQUENCES.text(follow).replace("\n\n", "\n")) + "\n"
+				if follow == "":
+					body += extra(prose) + "\n"
+				else:
+					if body != "": body += "\n"
+					body += CONSEQUENCES.text(follow) + "\n\n"
 				if task.pick == 0: body += extra("fee") % amount
 				elif plan.relay: body += CLOCK.text("relay_pay") % LocaleManager.format_whole_won(task.get("pay", 0))
 				else: body += CLOCK.text("paid_back") if task.get("pay", 0) > 0 else extra("no_fee")

@@ -14,6 +14,7 @@ func _ready() -> void:
 		for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
 	_continuity()
+	_routes()
 	_work()
 	await _release_audio_for_exit()
 	for failure in _failures: push_error(failure)
@@ -47,6 +48,10 @@ func _continuity() -> void:
 		var key := "pass" if event == "arc_father_passing" else "stable"
 		_expect(changed.description.begins_with(AFTER.text(key)) and original.description == "old", "morning body")
 		_expect(changed.choices[1].result_text == AFTER.text(key + "_1"), "morning result")
+		GameState.turn = 193
+		GameState.flags[AFTER.BOOK]["lunch"] = {"week": 169, "pick": 0}
+		_expect(AFTER.scene(193).get("text", "").contains(AFTER.text("second_pass" if key == "pass" else "second_live")), "new year")
+		GameState.turn = 189
 	GameState.turn = 233
 	GameState.event_log.append(_applied("arc_y5_october_sound", 230, 1))
 	_expect(AFTER.commit(233, "tune", 1) == AFTER.text("tune_1"), "song")
@@ -74,3 +79,41 @@ func _work() -> void:
 			_expect(JOB.YEARS.extra(id + "_end0") == AFTER.text(follow + "_end0"), "ending " + follow)
 			GameState.flags.job_started_turn = 225
 			_expect(JOB.YEARS._thread(id) == "" and JOB.YEARS.extra(id + "_end0") != AFTER.text(follow + "_end0"), "changed employer")
+
+
+func _routes() -> void:
+	# Replay both answers through the live weekly resolver, including a
+	# serialized receipt round trip. Empty slots must remain empty.
+	for option in 2:
+		GameState.start_new_game()
+		var events := {
+			50:"arc_jaehyuk_01_reunion", 82:"arc_y2_hyunsu_night_bus", 101:"arc_35_birthday",
+			104:"arc_jaehyuk_03_pitch", 112:"arc_father_06_confession", 117:"arc_jaehyuk_aftermath",
+			132:"arc_sangchul_reckoning", 137:"arc_y3_truth_heard_by_none", 147:"arc_35_path_cost",
+			153:"arc_y4_three_promises_deal_only", 164:"arc_y4_body_witness_hyunsu", 171:"arc_y4_first_room",
+			174:"arc_y4_father_call_answered_on_ktx", 177:"arc_y4_borrowed_name_document_gap",
+			189:"story_four_year", 210:"arc_y5_first_table", 222:"arc_37_ending_peace", 229:"arc_y5_sangchul_petition"}
+		if option == 0:
+			events.merge({116:"arc_jaehyuk_04a_ghost", 125:"arc_jaehyuk_04c_stand_up",
+				167:"arc_y4_family_partner_collision", 182:"arc_y4_first_window",
+				188:"arc_father_passing", 201:"hyunsu_year5_call_father_passed", 218:"arc_y5_first_call",
+				230:"arc_y5_october_counter"})
+		else:
+			events.merge({116:"arc_jaehyuk_04b_counter", 167:"arc_y4_family_table_missed",
+				182:"arc_y4_first_list", 188:"arc_y4_father_crisis_stabilized", 200:"hyunsu_year5_call",
+				218:"arc_y5_first_map", 231:"arc_y5_october_photo"})
+		var count := 0
+		for week in range(49, 241):
+			GameState.turn = week
+			if week == 193:
+				GameState.flags[AFTER.BOOK] = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+			if events.has(week):
+				GameState.event_log.append(_applied(events[week], week, option))
+			var day := AFTER.scene(week)
+			if day.is_empty(): continue
+			count += 1
+			var reply := AFTER.commit(week, day.id, option)
+			_expect(not day.text.is_empty() and (day.choices.is_empty() or not reply.is_empty()), day.id)
+			_expect(AFTER.scene(week).is_empty(), "repeated " + day.id)
+		_expect(count >= 40 and AFTER.answer("closing") == option, "incomplete route")
+		_expect(AFTER.answer("meal") == (-1 if option == 0 else 1), "missed dinner on shared evening")
