@@ -11,6 +11,7 @@ func _ready() -> void:
 		return
 	AudioManager.sfx_enabled = false
 	for row in AFTER.LINES.data.values():
+		_expect("ダエン" not in str(row.get("ja", "")), "Daeun name differs from the Japanese cast")
 		for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
 	_continuity()
