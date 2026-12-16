@@ -136,7 +136,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 | 폭력성 | 15 / 13 | `ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86` | `ac8c8d76b1c2baeaa4ab22152088ede70ae6906ead837930d01c6dd6a30b6df5` | mild |
 | 공포 | 130 / 46 | `986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c` | `556b90c1bd17b6cc79e815e2644c6f71733f934d79249e169361002d16a5ff64` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `266be45cbf50123295ac1925a6aaa3820ecdcc8de721bde0e4104ecc111f5b00` | mild |
-| 범죄 | 74 / 41 | `7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d` | `fa4199231ad4fe7b788a778bb8b486c8960224adfae2944db9002ccbb42529fd` | moderate, strong |
+| 범죄 | 74 / 41 | `7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d` | `ca7c26f1b2e866e001f0192026893c0092fc576c0d5e7832f0350f6406f4b298` | moderate, strong |
 | 음주·흡연·약물 | 81 / 38 | `67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb` | `43a5e9510568b63b88ad6c33ea010afb3929191a17a30a5498374746a6394eff` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |

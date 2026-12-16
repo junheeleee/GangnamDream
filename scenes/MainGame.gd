@@ -12878,7 +12878,7 @@ func _month_narration() -> String:
 	if GameState.current_job.is_empty() and me > 2:
 		if me > 20:
 			return _tr("아직도 직업이 없다. 서울은 기다려주지 않는다.", "Still no job. Seoul doesn't wait for anyone.")
-		return _tr("수입은 0원. 통장은 매일 조금씩 줄어든다.", "Income is KRW 0. The bank account shrinks a little each day.")
+		return _tr("수입은 0원. 통장은 매일 조금씩 줄어든다.", "No income. The bank balance shrinks a little every day.")
 
 	# ── 아버지 아크 ──────────────────────────────────
 	if _father_death_is_monotonic(f):
@@ -12913,11 +12913,11 @@ func _month_narration() -> String:
 	if total >= 2_500_000_000.0:
 		return _tr("강남이 손에 잡힐 것 같다. 진짜 될 것 같다.", "Gangnam feels within reach. It might actually happen.")
 	if total >= 1_000_000_000.0:
-		return _tr("10억을 넘었다. 이 숫자가 현실인지 아직 믿기지 않는다.", "Passed KRW 1B. I still can't believe this number is real.")
+		return _tr("10억을 넘었다. 이 숫자가 현실인지 아직 믿기지 않는다.", "Past one billion won. I still can't believe this number is real.")
 	if total >= 500_000_000.0:
-		return _tr("5억. 서울에서 이 숫자가 이렇게 무거울 줄 몰랐다.", "KRW 500M. I never knew this number could feel so heavy in Seoul.")
+		return _tr("5억. 서울에서 이 숫자가 이렇게 무거울 줄 몰랐다.", "Five hundred million won. I never knew a number could feel this heavy in Seoul.")
 	if total >= 100_000_000.0:
-		return _tr("1억을 넘었다. 작은 것 같지만, 여기서부터가 진짜다.", "Passed KRW 100M. It seems small, but the real game starts here.")
+		return _tr("1억을 넘었다. 작은 것 같지만, 여기서부터가 진짜다.", "Past a hundred million won. It looks small, but this is where it really starts.")
 
 	# ── 경과 개월 기반 내레이션 (마일스톤 / 후반 긴장) ────
 	if me >= 60:
@@ -16429,7 +16429,7 @@ func _side_shift_title(job_id_override: String = "") -> String:
 func _open_cat_money():
 	var has_paycheck: bool = GameState.flags.get("has_received_paycheck", false)
 	_open_modal(_tr("돈 · 투자", "Money · Invest"), true)
-	modal_body.add_child(_wrap_label(_tr("월급만으론 30억에 닿을 수 없다. 돈이 돈을 벌게 해야 한다.", "A salary alone won't reach KRW 3B. Make money work for you."), 13, "#7a8496"))
+	modal_body.add_child(_wrap_label(_tr("월급만으론 30억에 닿을 수 없다. 돈이 돈을 벌게 해야 한다.", "A salary alone won't reach three billion won. Make money work for you."), 13, "#7a8496"))
 	if GameState.flags.get("arc_invest_guidance_seen", false):
 		_cat_modal_button(_tr("투자 집중  —  차트를 들여다본다", "Focus on investing  —  study the charts"), "#3a8a5a", "_ap_invest")
 		if GameState.investment_skill >= 50:
@@ -23576,11 +23576,11 @@ func _ending_run_summary(ending_id: String) -> String:
 		"reputation_legend":
 			return _tr("자산보다 이름이 먼저 강남에 닿았다", "His name reached Gangnam before his assets did.")
 		"empty_house":
-			return _tr("30억을 쥐었다. 입성한 강남 아파트에 아무도 없었다.", "He held KRW 3B. But the Gangnam apartment he entered was empty.")
+			return _tr("30억을 쥐었다. 입성한 강남 아파트에 아무도 없었다.", "He held three billion won. But the Gangnam apartment he walked into was empty.")
 		"jaehyuk_way":
 			return _tr("최재혁의 방식으로 강남에 입성했다. 거울을 자주 피하게 됐다.", "He entered Gangnam the Choi Jaehyuk way. He started avoiding mirrors.")
 		"with_daeun":
-			return _tr("30억보다 소중한 것을 알게 됐다. 그게 다은이었다.", "He learned what mattered more than KRW 3B. It was Daeun.")
+			return _tr("30억보다 소중한 것을 알게 됐다. 그게 다은이었다.", "He learned what mattered more than three billion won. It was Daeun.")
 		"jiyeon_man":
 			return _tr("다른 세계의 사람이 그를 선택했다. 강남은 그렇게 왔다.", "Someone from another world chose him. That was how Gangnam came to him.")
 		"orthodox_pinnacle":
@@ -24473,7 +24473,7 @@ func _show_month_summary(snap: Dictionary):
 		"#8892a4"))
 	if bool(snap.get("subsidy", false)):
 		modal_body.add_child(_wrap_label(
-			_tr("정착 지원금 +30만원이 이번 달 생존을 잠시 밀어줬다.", "The KRW 300K settlement subsidy quietly kept this month afloat."),
+			_tr("정착 지원금 +30만원이 이번 달 생존을 잠시 밀어줬다.", "The 300,000 won settlement subsidy quietly kept this month afloat."),
 			11, "#7f8798"))
 
 	var base_bar := Color("#00c896" if rung_progress >= 0.5 else ("#f0b429" if rung_progress >= 0.2 else "#c9a227"))
@@ -24771,15 +24771,15 @@ func _get_month_narrative() -> String:
 
 	# 자산 이정표
 	if assets >= 1_000_000_000.0:
-		return _tr("10억. 그 숫자가 이제 현실로 느껴진다.", "KRW 1B. That number feels real now.")
+		return _tr("10억. 그 숫자가 이제 현실로 느껴진다.", "One billion won. The number feels real now.")
 	if assets >= 500_000_000.0:
-		return _tr("5억. 강남이 조금씩 가까워지는 것 같다.", "KRW 500M. Gangnam feels a little closer.")
+		return _tr("5억. 강남이 조금씩 가까워지는 것 같다.", "Five hundred million won. Gangnam feels a little closer.")
 	if assets >= 100_000_000.0 and not f.get("narrative_100m_noted", false):
 		GameState.flags["narrative_100m_noted"] = true
-		return _tr("1억을 넘었다. 처음 시작했을 때 상상도 못 했던 숫자다.", "Crossed KRW 100M. A number I couldn't have imagined when I started.")
+		return _tr("1억을 넘었다. 처음 시작했을 때 상상도 못 했던 숫자다.", "Past a hundred million won. A number I couldn't have imagined when I started.")
 	if assets >= 10_000_000.0 and not f.get("narrative_10m_noted", false):
 		GameState.flags["narrative_10m_noted"] = true
-		return _tr("총자산 1천만원. 50만원에서 시작한 게 맞나 싶다.", "Total assets KRW 10M. Hard to believe I started with KRW 500K.")
+		return _tr("총자산 1천만원. 50만원에서 시작한 게 맞나 싶다.", "Ten million won in total assets. Hard to believe I started with 500,000.")
 
 	# 인물 관계 메아리
 	if f.get("arc_sangchul_02_seen", false) and not f.get("narrative_sangchul_noted", false) and t <= 20:

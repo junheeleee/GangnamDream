@@ -3680,7 +3680,7 @@
       "order": "ORDER-248",
       "group": "ui",
       "roots": [
-        "ordinary_life 엔딩. 평범함도 하나의 성취다.",
+        "'그냥 사람' 엔딩을 경험했다. 평범함도 하나의 성취다.",
         "강남드림 달성자",
         "다섯 번의 삶을 끝까지 살아냈다. 매번 달랐다.",
         "다섯 번의 인생",
@@ -95236,8 +95236,8 @@
         "target_sha256": "488d0f2586ac08bf611c9d570616b91b1fcba5d837c634ceaf8857e510044f5f"
       },
       "events:callback_mindset_investor_echo:/choices/0/result_text": {
-        "source_sha256": "81767fa251dc17c46e76861fa4085712843ef307d874b77d39577e7b5a08c42e",
-        "target_sha256": "e3a6c9710ec66710f806eb8243739879fe888495189d0868eb090374e673a489"
+        "source_sha256": "eb722047bbb0006427efa1c16bb7c9744ed3525e582afefef1d2ae4e169cf644",
+        "target_sha256": "9fa8890a469ef8e4d3fc2d9738bcc4619ef238f48d2107586b39d7b0bba8169e"
       },
       "events:callback_mindset_investor_echo:/choices/0/text": {
         "source_sha256": "46e6377790378d2ee59d42db2f1fa2aa66cdec01c95d989bbcd6621e2b5ffea2",
@@ -113895,9 +113895,9 @@
         "source_sha256": "36ad41364f53900ad7ce6a9951da7aca2e64b4d0e9b3482c9702161a02a2cca2",
         "target_sha256": "97f174fc3a80feaf3d78abb485f81ec99611794f00ba099bf4132bac0c53b718"
       },
-      "ui:ordinary_life 엔딩. 평범함도 하나의 성취다.:/ordinary_life 엔딩. 평범함도 하나의 성취다.": {
-        "source_sha256": "dc5695cb58841adc1c4639fde1bf0802dd35751c986ed1f86b40737c978539fd",
-        "target_sha256": "c1461a7028c750caed6f55b9a9d34a4a40cfbe99949c4b19e5b8ab8c553ebbb8"
+      "ui:'그냥 사람' 엔딩을 경험했다. 평범함도 하나의 성취다.:/'그냥 사람' 엔딩을 경험했다. 평범함도 하나의 성취다.": {
+        "source_sha256": "2fbcb435e648bef8e3ac0a4e1836e6c6ec0c4422e1d865e59ab9484c5ebfca74",
+        "target_sha256": "35fe649715b01cc9098669917bd26fe1f0b9081014f368cd5889a2e8c55323ad"
       },
       "ui:강남드림 달성자:/강남드림 달성자": {
         "source_sha256": "f53eaee9eb697ddebe9a3f670c0009d41e3178481b8223ad91f19619af2c1fb4",
@@ -151222,8 +151222,8 @@
         "target_sha256": "f7b099339c564e5cddd22a59d5aac406272f2c171598adf619fb8a7795cf0a64"
       },
       "events:callback_mindset_investor_echo:/choices/0/result_text": {
-        "source_sha256": "81767fa251dc17c46e76861fa4085712843ef307d874b77d39577e7b5a08c42e",
-        "target_sha256": "7a282e057b38c6b095c5d7496ff50c3235f251cd69be68e907d3e65f7581ae9b"
+        "source_sha256": "eb722047bbb0006427efa1c16bb7c9744ed3525e582afefef1d2ae4e169cf644",
+        "target_sha256": "c02fd4c24e3becdedae8750e3333cd4646497f8d7c5f79e62ed2cc79f577ca9a"
       },
       "events:callback_mindset_investor_echo:/choices/0/text": {
         "source_sha256": "46e6377790378d2ee59d42db2f1fa2aa66cdec01c95d989bbcd6621e2b5ffea2",
@@ -169889,9 +169889,9 @@
         "source_sha256": "36ad41364f53900ad7ce6a9951da7aca2e64b4d0e9b3482c9702161a02a2cca2",
         "target_sha256": "c53b9806d7117d862ca5d28fe3e6edbf2d3123722e7e0dd23d2a1c5dc1f379ec"
       },
-      "ui:ordinary_life 엔딩. 평범함도 하나의 성취다.:/ordinary_life 엔딩. 평범함도 하나의 성취다.": {
-        "source_sha256": "dc5695cb58841adc1c4639fde1bf0802dd35751c986ed1f86b40737c978539fd",
-        "target_sha256": "7ed9eff31768a4ff2663495b1e94ffb600e02d0fdcfea4cc84b8ad2fa92f0488"
+      "ui:'그냥 사람' 엔딩을 경험했다. 평범함도 하나의 성취다.:/'그냥 사람' 엔딩을 경험했다. 평범함도 하나의 성취다.": {
+        "source_sha256": "2fbcb435e648bef8e3ac0a4e1836e6c6ec0c4422e1d865e59ab9484c5ebfca74",
+        "target_sha256": "715df68ed2b44a7987e66c132028bb3579ffe5083855de9e7b86c6f42385b2a9"
       },
       "ui:강남드림 달성자:/강남드림 달성자": {
         "source_sha256": "f53eaee9eb697ddebe9a3f670c0009d41e3178481b8223ad91f19619af2c1fb4",
@@ -213668,8 +213668,8 @@
         "target_sha256": "3ec9bbb79e0eed20aa1e7b7a47ed5f4f917b98953b20f863aba3dd45f57fee67"
       },
       "events:callback_mindset_investor_echo:/choices/0/result_text": {
-        "source_sha256": "81767fa251dc17c46e76861fa4085712843ef307d874b77d39577e7b5a08c42e",
-        "target_sha256": "845794da58090d7c04e5a3deefe024c21249435d073ca473bc002f54b1324b32"
+        "source_sha256": "eb722047bbb0006427efa1c16bb7c9744ed3525e582afefef1d2ae4e169cf644",
+        "target_sha256": "f271cc52549aac70698c99ef01faf94df40261751b6a729493ec36607ebd7705"
       },
       "events:callback_mindset_investor_echo:/choices/0/text": {
         "source_sha256": "46e6377790378d2ee59d42db2f1fa2aa66cdec01c95d989bbcd6621e2b5ffea2",
@@ -232335,9 +232335,9 @@
         "source_sha256": "36ad41364f53900ad7ce6a9951da7aca2e64b4d0e9b3482c9702161a02a2cca2",
         "target_sha256": "106a3e15f60ddd95fb50b95f7f3c33c070c0f4da76e095c7f6ef1f0e2b23456d"
       },
-      "ui:ordinary_life 엔딩. 평범함도 하나의 성취다.:/ordinary_life 엔딩. 평범함도 하나의 성취다.": {
-        "source_sha256": "dc5695cb58841adc1c4639fde1bf0802dd35751c986ed1f86b40737c978539fd",
-        "target_sha256": "171c7e61ce9fde8297ff18f32b9072f0c28ea9ab3755465523a3742d382f424d"
+      "ui:'그냥 사람' 엔딩을 경험했다. 평범함도 하나의 성취다.:/'그냥 사람' 엔딩을 경험했다. 평범함도 하나의 성취다.": {
+        "source_sha256": "2fbcb435e648bef8e3ac0a4e1836e6c6ec0c4422e1d865e59ab9484c5ebfca74",
+        "target_sha256": "d49ab524c3bf1e9aafb68faeae30b70f9502cc8a0f8ebcc3ca670bc3e43e71b8"
       },
       "ui:강남드림 달성자:/강남드림 달성자": {
         "source_sha256": "f53eaee9eb697ddebe9a3f670c0009d41e3178481b8223ad91f19619af2c1fb4",
@@ -243213,7 +243213,7 @@
       }
     }
   },
-  "accepted_sha256": "b194d43d99e6d7f5a8a4cc386813b7eb3c1f59483d2313feb49e37da01f1245b",
+  "accepted_sha256": "8512c0e030d147ed53fd07a37752c4ae663c0bcfb2fbee00926935f2a5da7ebe",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
