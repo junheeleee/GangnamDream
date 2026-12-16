@@ -86,7 +86,7 @@
     "description_if_known": {
       "arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person": "{name} recognized his underlining. The review room was where he’d gone at half past four that day. He hadn’t checked his father’s medication. By the time he looked up from the papers, he’d missed his next appointment too.\n\nOn Monday morning he pulled up the ward number and opened his calendar. He had time to reschedule one appointment this week.",
       "arc_y4_three_promises_protected_deal&daeun_romance_started": "{name} recognized the lines he’d marked on the contract. By the time he closed the last page that day, no one was picking up at the ward. Daeun had texted to say she was leaving the convenience store.\n\nOn Monday morning he found her text and the ward number again. He could clear one day this week.",
-      "arc_y4_three_promises_protected_deal": "On the contract {name} had brought back from the review room, he’d marked the issuer and the extra fees. He’d left the guarantor line blank. He hadn’t called the ward that day, and the clinic had closed before he could have his shaking hand seen to.\n\nOn Monday morning he wrote the clinic’s check-in time beside the time to call the ward. This week he could make one appointment."
+      "arc_y4_three_promises_protected_deal": "On the contract {name} had brought back from the review room, he’d marked who was lending and the extra fees. He’d left the guarantor line blank. He hadn’t called the ward that day, and the clinic had closed before he could have his shaking hand seen to.\n\nOn Monday morning he wrote the clinic’s check-in time beside the time to call the ward. This week he could make one appointment."
     },
     "choices": [
       {
@@ -110,7 +110,7 @@
       },
       {
         "text": "Confirm a new time to read the source contract in the review room",
-        "result_text": "{name} asked the deal lead to send the issuer and shortfall table before they met again. He confirmed a Wednesday six o'clock seat and put the added deposit and liability-end-date check in the same note.\n\nHe did not reschedule the ward call. No time was written beside the ward number."
+        "result_text": "{name} asked the deal lead to send, before they met again, where the document came from and how much money was still short. He confirmed a Wednesday six o'clock seat and put the added deposit and liability-end-date check in the same note.\n\nHe did not reschedule the ward call. No time was written beside the ward number."
       }
     ]
   },
