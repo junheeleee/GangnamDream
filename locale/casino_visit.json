@@ -1,4 +1,32 @@
 {
+  "replay_title": {
+    "ko": "이전 저장을 불러왔어요",
+    "en": "You loaded an earlier save",
+    "ja": "以前のセーブデータです",
+    "zh-CN": "你读取了较早的存档",
+    "zh-TW": "你讀取了較早的存檔"
+  },
+  "replay_week": {
+    "ko": "마지막 베팅    %d년 %d월 %d주 차\n그 주까지는 경마·홀덤·카지노에서 다시 돈을 걸 수 없어요.",
+    "en": "Last bet    %d/%02d, week %d\nBetting on races, in hold’em and at the casino resumes after that week.",
+    "ja": "最後のベット　%d年%d月の第%d週\nその週が終わるまで、競馬、ホールデム、カジノでは賭けられません。",
+    "zh-CN": "上次下注　%d年%d月第%d周\n那一周结束前，赛马、德州扑克和赌场都不能再下注。",
+    "zh-TW": "上次下注　%d年%d月第%d週\n那一週結束前，賽馬、德州撲克和賭場都不能再下注。"
+  },
+  "wager_error": {
+    "ko": "베팅 기록을 저장할 수 없어요",
+    "en": "Couldn’t save your bet",
+    "ja": "ベットを記録できません",
+    "zh-CN": "无法保存下注记录",
+    "zh-TW": "無法儲存下注紀錄"
+  },
+  "no_stake": {
+    "ko": "이번에는 판돈이 나가지 않았어요. 저장 공간을 확인한 뒤 다시 시도해 주세요.",
+    "en": "No stake was taken. Check your storage space and try again.",
+    "ja": "今回の賭け金は引かれていません。空き容量を確認して、もう一度お試しください。",
+    "zh-CN": "本次未扣除赌注。请检查存储空间后重试。",
+    "zh-TW": "這次未扣除賭注。請檢查儲存空間後再試。"
+  },
   "budget": {
     "ko": "오늘 얼마까지 잃어도 될까?",
     "en": "How much can I afford to lose tonight?",

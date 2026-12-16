@@ -203,6 +203,7 @@ func _run() -> void:
 	_check_chapter5_general_finale_disk_save_contract()
 	GameState.start_new_game()
 	_check_slot_and_legacy_contract()
+	_check_wager_rewind()
 	if not _failures.is_empty():
 		await _finish()
 		return
@@ -610,6 +611,71 @@ func _check_discovery_missing_fields_on_load() -> void:
 					"legacy deduction fields inherited or lost; omitted=%s complete=%s" % [absent, completed])
 			_expect(not saved_hash.is_empty() and FileAccess.get_sha256(path) == saved_hash,
 					"reading a legacy deduction slot changed its bytes")
+
+func _check_wager_rewind() -> void:
+	const Wallet := preload("res://systems/CasinoWallet.gd")
+	GameState.start_new_game()
+	var cash := float(GameState.money)
+	var marker := SaveManager._wager_path()
+	_expect(SaveManager.save_game(TEST_SLOT, {"event_id": "before_bet"}), "pre-bet save")
+	GameState.turn = 8
+	_expect(SaveManager.autosave(), "second slot before a bet")
+	var blocked_temp := ProjectSettings.globalize_path(marker + ".tmp")
+	if DirAccess.make_dir_absolute(blocked_temp) == OK:
+		_expect(SaveManager.wager_barrier(true) < 0 and not FileAccess.file_exists(marker),
+			"failed write still accepted a wager")
+		DirAccess.remove_absolute(blocked_temp)
+	else:
+		_expect(false, "could not stage a failed wager write")
+	var wallet := Wallet.new()
+	_expect(wallet.authorize(null, 1000, Callable()), "first stake refused")
+	_expect(FileAccess.file_exists(marker), "stake exposed before guard reached disk")
+	_expect(SaveManager.load_game(0) and SaveManager.wager_barrier() == 8, "quit before settlement allowed a reroll")
+	_expect(not wallet.authorize(null, 1000, Callable()) and GameState.money == cash, "blocked bet changed money")
+	_expect(SaveManager.load_game(TEST_SLOT) and GameState.turn == 1 and GameState.money == cash
+		and SaveManager.peek_loaded_resume_context().get("event_id") == "before_bet", "earlier story changed")
+	_expect(SaveManager.save_game(CONTRACT_SLOT) and SaveManager.load_game(CONTRACT_SLOT)
+		and SaveManager.wager_barrier(true) == 8, "save-as bypassed a future bet")
+	GameState.turn = 8
+	_expect(SaveManager.wager_barrier(true) == 8, "last betting week not protected")
+	GameState.turn = 9
+	_expect(SaveManager.wager_barrier(true) == 0 and SaveManager.wager_barrier(true) == 0, "new week or next hand blocked")
+	GameState.add_money(-1000)
+	SaveManager.close_wager_visit()
+	_expect(SaveManager.autosave() and SaveManager.load_game(0) and GameState.money == cash - 1000
+		and SaveManager.wager_barrier() == 0, "latest settlement locked or undone")
+	_expect(SaveManager.wager_barrier(true) == 0, "legitimate second visit refused")
+	SaveManager.close_wager_visit()
+	_expect(SaveManager.load_game(0) and SaveManager.wager_barrier() == 9, "same-week earlier visit replayed")
+	var primary := SaveManager.slot_path(0)
+	_expect(SaveManager._write_exact_bytes(primary, "{}".to_utf8_buffer()) == OK
+		and SaveManager.load_game(0) and GameState.turn == 8 and SaveManager.wager_barrier() == 9,
+		"backup recovery bypassed the latest bet")
+	GameState.start_new_game()
+	_expect(SaveManager._wager_path() != marker and SaveManager.wager_barrier() == 0, "new run inherited a lock")
+	_expect(SaveManager.load_game(TEST_SLOT) and SaveManager.wager_barrier() == 9, "loading another run lost the guard")
+	var file := FileAccess.open(marker, FileAccess.WRITE)
+	if file != null:
+		file.store_string("{}")
+		file.close()
+		_expect(SaveManager.wager_barrier(true) < 0, "damaged guard permitted a new wager")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(marker))
+	var legacy: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SaveManager.slot_path(TEST_SLOT)))
+	legacy.erase("wager_run")
+	legacy.erase("wager_receipt")
+	legacy.slot = LEGACY_SLOT
+	# A fresh fixture has no ledger. Reloading the same old file must not
+	# generate a different identity each time.
+	legacy.state.money = 876543
+	_expect(SaveManager._write_save_payload(SaveManager.slot_path(LEGACY_SLOT), legacy, LEGACY_SLOT)
+		and SaveManager.load_game(LEGACY_SLOT), "legacy slot import")
+	var legacy_marker := SaveManager._wager_path()
+	if not FileAccess.file_exists(legacy_marker):
+		_expect(SaveManager.wager_barrier(true) == 0 and SaveManager.load_game(LEGACY_SLOT)
+			and SaveManager.wager_barrier() == 1, "legacy save reroll")
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(legacy_marker))
+	GameState.start_new_game()
+
 
 func _check_slot_and_legacy_contract() -> void:
 	_expect(SaveManager.SLOT_COUNT == 10, "manual slot count is not 10")
