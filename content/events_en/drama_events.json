@@ -180,7 +180,7 @@
   {
     "id": "drama_mentor_encounter",
     "title": "Life Mentor",
-    "description": "A middle-aged man seated next to you at a lecture. By chance.\n\nAfter the talk, he spoke first.\n'Feels like yesterday when I came to Seoul at twenty, living in a gosiwon. What do you do?'\n\nHe said he started in the exact same position twenty years ago and now has assets worth billions.\nSays he takes on a student now and then.",
+    "description": "A middle-aged man seated next to you at a lecture. By chance.\n\nAfter the talk, he spoke first.\n'Feels like yesterday when I came to Seoul at twenty, living in a goshiwon. What do you do?'\n\nHe said he started in the exact same position twenty years ago and now has assets worth billions.\nSays he takes on a student now and then.",
     "choices": [
       {
         "text": "Become his student",
@@ -635,7 +635,7 @@
   {
     "id": "creator_first_income",
     "title": "First Payout",
-    "description": "Opened the YouTube Studio dashboard.\n\nEstimated earnings: 23,400 won\n\nFirst payout.\n23,400 won.\nTwo days of gosiwon food money.\nBut for some reason — this felt different from any money earned before.\nBecause something made became money.",
+    "description": "Opened the YouTube Studio dashboard.\n\nEstimated earnings: 23,400 won\n\nFirst payout.\n23,400 won.\nTwo days of goshiwon food money.\nBut for some reason — this felt different from any money earned before.\nBecause something made became money.",
     "choices": [
       {
         "text": "Triple this number next month",
@@ -650,7 +650,7 @@
   {
     "id": "creator_breakout_video",
     "title": "The Video That Popped",
-    "description": "Notifications wouldn't stop.\n\n\"The Real Route from Gosiwon to 3 billion won\" — just a video that got uploaded.\n\nViews: 420,000\nSubscribers: +8,200\n\nA link appeared in portal news.\n\"2030 relatable content goes viral\"\n\n{name}'s face — spreading across the internet.",
+    "description": "Notifications wouldn't stop.\n\n\"The Real Route from Goshiwon to 3 billion won\" — just a video that got uploaded.\n\nViews: 420,000\nSubscribers: +8,200\n\nA link appeared in portal news.\n\"2030 relatable content goes viral\"\n\n{name}'s face — spreading across the internet.",
     "choices": [
       {
         "text": "Ride the momentum and post a follow-up right away",

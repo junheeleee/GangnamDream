@@ -215,11 +215,11 @@
   {
     "id": "convenience_extra_kimbap",
     "title": "Night Shift Kindness",
-    "description": "2 AM. {name} stopped at an unfamiliar convenience store two blocks from home.\n\nHe put a triangle gimbap on the counter. The night clerk scanned it, then paused.\n\n'There's another one that expires in thirty minutes. Want it? We have to throw it out anyway.'\n\nThe kindness had no particular reason. That was why it lingered.",
+    "description": "2 AM. {name} stopped at an unfamiliar convenience store two blocks from home.\n\nHe put a triangle kimbap on the counter. The night clerk scanned it, then paused.\n\n'There's another one that expires in thirty minutes. Want it? We have to throw it out anyway.'\n\nThe kindness had no particular reason. That was why it lingered.",
     "choices": [
       {
         "text": "Say thanks. Take it.",
-        "result_text": "{name} walked out with two triangle gimbap and ate them on the bench outside.\n\nMaybe the clerk was holding on through the night too. Maybe it was simply a shift.\nEither way, an unasked-for kindness was the warmest thing in the city that night."
+        "result_text": "{name} walked out with two triangle kimbap and ate them on the bench outside.\n\nMaybe the clerk was holding on through the night too. Maybe it was simply a shift.\nEither way, an unasked-for kindness was the warmest thing in the city that night."
       },
       {
         "text": "It's okay. Leave it.",

@@ -197,15 +197,15 @@
   {
     "id": "callback_motivated_by_neighbor_check",
     "title": "What Became of That Neighbor",
-    "description": "The neighbor at the gosiwon who motivated him.\nHalf a year later, their room is empty.\nHe heard from the ajumma in the shared kitchen:\n\"That person moved out. Got a new place.\"",
+    "description": "The neighbor at the goshiwon who motivated him.\nHalf a year later, their room is empty.\nHe heard from the ajumma in the shared kitchen:\n\"That person moved out. Got a new place.\"",
     "choices": [
       {
         "text": "Think about the day you'll leave this room too",
-        "result_text": "He passed the room.\nIt was empty.\nGosiwon is a place people pass through.\nThey passed through first — and he'd pass through too."
+        "result_text": "He passed the room.\nIt was empty.\nGoshiwon is a place people pass through.\nThey passed through first — and he'd pass through too."
       },
       {
         "text": "Wish I'd had their number",
-        "result_text": "No number.\nNot even a name.\nThat's what gosiwon was.\nBut the fact that they'd been a source of drive — that stayed."
+        "result_text": "No number.\nNot even a name.\nThat's what goshiwon was.\nBut the fact that they'd been a source of drive — that stayed."
       }
     ]
   },

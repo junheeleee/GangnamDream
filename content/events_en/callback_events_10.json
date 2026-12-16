@@ -92,14 +92,14 @@
   {
     "id": "callback_daeun_first_kind_memory",
     "title": "The Night He First Asked Her Name",
-    "description": "On another night at the convenience store, Daeun spoke while straightening the triangle-gimbap shelf.\n\"{name}, remember when I pointed out the buy-one-get-one offer? You asked my name right away.\"",
+    "description": "On another night at the convenience store, Daeun spoke while straightening the triangle-kimbap shelf.\n\"{name}, remember when I pointed out the buy-one-get-one offer? You asked my name right away.\"",
     "choices": [
       {
         "text": "\"I remember. I had completely missed the offer.\"",
         "result_text": "Daeun laughed. \"You were the first customer who asked my name that night.\"\nThe short exchange at the register remained between them exactly as it happened."
       },
       {
-        "text": "\"Those two gimbap covered two meals.\"",
+        "text": "\"Those two kimbap covered two meals.\"",
         "result_text": "Daeun laughed as she replaced the red sale tag. \"Then I told you in time.\"\nEven after paying, {name} stayed at the counter and talked a little longer."
       }
     ]
