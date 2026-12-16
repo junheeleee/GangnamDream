@@ -663,3 +663,125 @@ PR #116에서 다섯 주의 기존·대체 원고 17개를 격리한 Godot에 �
 - 첫 수첩(`year_one_continuity` open_*·answer_meal_*), `arc_y4_first_*`·`arc_y5_first_*` 6장면, `year_five_choices` first_*, `life_review` unsent부터 끝까지, 다은 귀갓길 11키를 5언어로 봤다. 대부분 그대로다.
 - 고친 것: `daeunEnd`의 네 언어가 바뀐 한국어(시간표 사진·“우리 그때 잠깐 볼까요?”)를 따라오지 않아 다시 옮겼다. 17분·12초는 다섯 언어 모두 숫자로 맞췄다. 중국어 부가 문구 9개 파일의 한자 인명 113곳을 본편과 같은 로마자로 통일했다. 일본어 `open_paid`·`open_pass` 시제, 영어 `pillTime`, 간체 `walkAlbum` 따옴표, `daeunEndB` 축약 번역을 고쳤다.
 - 일본어 `lost` 「すみません、三角おにぎりはどこですか？」는 같은 화면의 「ツナマヨおにぎり」와 맞아 그대로 둔다.
+
+## Claude 원고: 177주 지연의 이름 칸 (2026-12-16, Codex 요청)
+
+[Codex 기준](#codex-의견-2026-12-16-w177-선택지와-회상-기준)대로 썼다. 연결이 보류라 사건 파일에는 넣지 않고 5언어 원고만 둔다.
+
+- 완비 판 `arc_y4_borrowed_name_jiyeon`: 네 번째 선택만 더한다. 지연에게 서명이나 책임을 묻지 않고, 접수번호는 받았지만 승인은 아직이다. 기존 두 번째 답(검토용 사본)은 그대로다.
+- 누락 판 `arc_y4_borrowed_name_jiyeon_document_gap`: 새 사건. 둘이 세 장의 종이에서 네 항목을 함께 찾다가 대주 칸에서 멈춘다. 세 답은 표 순서(원문 요청 → 본인 조건만 접수 → 철회)다. 본인 조건을 내도 원래 빈칸은 그대로이고, 완전한 사본이나 확정 견적은 나오지 않는다.
+- 두 원고 모두 말을 놓은 뒤의 지연이다(반말, “오빠”). 식탁 이야기는 `arc_y4_family_partner_jiyeon&arc_y4_family_attended_together` 회상에만 둔다.
+- 금액은 다섯 언어 모두 9천만원·2천만원 단위를 지켰다(영어 90 million·20 million won, 중국어 9千万·2千万韩元).
+
+```json
+{
+ "arc_y4_borrowed_name_jiyeon.choices[3]": {
+  "flags": [
+   "arc_y4_borrowed_name_seen",
+   "arc_y4_borrowed_name_own_name_counteroffer"
+  ],
+  "text": {
+   "ko": "원금 9천만원, 손실 2천만원까지만 내 이름으로 적어 접수한다",
+   "en": "File his own terms: 90 million won principal, 20 million won max loss, his name only",
+   "ja": "元金9千万ウォン、損失2千万ウォンまでを自分の名前だけで書いて提出する",
+   "zh-CN": "只用自己的名字，写上本金9千万韩元、损失上限2千万韩元后递交",
+   "zh-TW": "只用自己的名字，寫上本金9千萬韓元、損失上限2千萬韓元後遞交"
+  },
+  "result_text": {
+   "ko": "{name}은 공동 채무자 칸을 비워 둔 채, 자기 이름 아래에 원금 상한 9천만원과 손실 상한 2천만원을 적었다. 담당자가 접수번호를 불러 줬다. 승인은 심사가 끝나야 나온다고 했다.\n\n지연은 접수증을 받아 숫자 두 개를 손가락으로 짚었다. \"이건 오빠가 정한 선이네.\" 지연은 서명란이 빈 사본을 접지 않고 탁자에 내려놓은 채 부산행 시간을 확인했다.",
+   "en": "Leaving the co-borrower line blank, {name} wrote a principal cap of 90 million won and a loss cap of 20 million won under his own name. The officer read out a filing number. Approval would come only after review.\n\nJiyeon took the receipt and touched the two figures with her finger. \"So this is the line you drew.\" She set the copy with its empty signature line on the table without folding it and checked the time of her train to Busan.",
+   "ja": "{name}は共同債務者の欄を空けたまま、自分の名前の下に元金の上限9千万ウォンと損失の上限2千万ウォンを書いた。担当者が受付番号を読み上げた。承認は審査が終わってから出るという。\n\nジヨンは受付票を受け取り、二つの数字を指でなぞった。「これはオッパが決めた線だね」ジヨンは署名欄が空いた写しを折らずにテーブルに置き、釜山行きの時間を確かめた。",
+   "zh-CN": "{name}让共同债务人那一栏空着，在自己的名字下面写上本金上限9千万韩元、损失上限2千万韩元。负责人报出了受理编号，说要等审查结束才会批下来。\n\nJiyeon 接过受理单，用手指点了点那两个数字。“这是你自己划的线。”她没把签名栏空着的副本折起来，就那样放在桌上，看了看回釜山的车次时间。",
+   "zh-TW": "{name}讓共同債務人那一欄空著，在自己的名字下面寫上本金上限9千萬韓元、損失上限2千萬韓元。承辦人報出了受理編號，說要等審查結束才會核准。\n\nJiyeon 接過受理單，用手指點了點那兩個數字。「這是你自己劃的線。」她沒把簽名欄空著的副本摺起來，就那樣放在桌上，看了看回釜山的車次時間。"
+  }
+ },
+ "arc_y4_borrowed_name_jiyeon_document_gap": {
+  "copy_from": "arc_y4_borrowed_name_document_gap (background·portrait·category·rarity·weight·hidden·conditions·tags·cooldown 동일)",
+  "title": {
+   "ko": "지연과 본 빈칸",
+   "en": "The Blanks Jiyeon Saw",
+   "ja": "ジヨンと見た空欄",
+   "zh-CN": "和 Jiyeon 一起看的空栏",
+   "zh-TW": "和 Jiyeon 一起看的空欄"
+  },
+  "description": {
+   "ko": "지연이 부산에서 첫 기차로 올라왔다. {name}의 책상에는 공개 약관 화면, 거래 책임자의 요약, 직접 적은 계산 메모가 놓여 있었다. 지연은 세 장을 나란히 펴고 대주, 원금, 만기, 담보를 한 줄씩 찾았다. 어느 종이에도 네 항목이 한꺼번에 적혀 있지 않았다.\n\n\"오빠, 이거 원본은 어디 있어? 이름 칸은 있는데 누가 빌려주는지가 없잖아.\" 지연이 볼펜 끝으로 대주 칸을 두 번 두드렸다.\n\n{name}은 대답 대신 세 장을 다시 넘겼다. 대주 칸에서 손가락이 세 번 다 멈췄다.",
+   "en": "Jiyeon came up from Busan on the first train. On {name}'s desk lay a printout of the public terms, the deal manager's summary, and his own calculation notes. She spread the three sheets side by side and looked for the lender, principal, maturity, and collateral, line by line. No single sheet listed all four.\n\n\"Oppa, where's the original? There's a line for my name, but nothing says who's lending.\" She tapped the lender line twice with the tip of her pen.\n\n{name} didn't answer. He went through the three sheets again. His finger stopped at the lender line on all three.",
+   "ja": "ジヨンが釜山から始発で上ってきた。{name}の机には、公開されている約款の画面、取引責任者の要約、自分で書いた計算メモが置いてあった。ジヨンは三枚を並べ、貸し手、元金、満期、担保を一行ずつ探した。四つの項目がそろって書かれた紙は一枚もなかった。\n\n「オッパ、これの原本はどこ？名前の欄はあるのに、誰が貸すのかが書いてないじゃない」ジヨンはボールペンの先で貸し手の欄を二度叩いた。\n\n{name}は答える代わりに、三枚をもう一度めくった。貸し手の欄で、指は三度とも止まった。",
+   "zh-CN": "Jiyeon 坐头班车从釜山上来了。{name}的书桌上放着公开条款的页面、交易负责人的摘要，还有他自己写的计算笔记。Jiyeon 把三张纸并排摊开，一行行找贷款方、本金、到期日和担保。没有哪一张把四项都写全。\n\n“你这个原件在哪儿？有填我名字的栏，却没写谁来放贷。”Jiyeon 用圆珠笔尖在贷款方那一栏敲了两下。\n\n{name}没回答，又把三张纸翻了一遍。三次，手指都停在贷款方那一栏。",
+   "zh-TW": "Jiyeon 搭首班車從釜山上來了。{name}的書桌上放著公開條款的頁面、交易負責人的摘要，還有他自己寫的計算筆記。Jiyeon 把三張紙並排攤開，一行行找貸款方、本金、到期日和擔保。沒有哪一張把四項都寫齊。\n\n「你這個正本在哪裡？有填我名字的欄位，卻沒寫誰來放款。」Jiyeon 用原子筆尖在貸款方那一欄敲了兩下。\n\n{name}沒回答，又把三張紙翻了一遍。三次，手指都停在貸款方那一欄。"
+  },
+  "description_memory_if_known": {
+   "arc_y4_family_partner_jiyeon&arc_y4_family_attended_together": {
+    "ko": "그날 식탁에서 지연의 이름을 꺼내는 건 쉬웠다. 빈칸투성이 종이 옆에 그 이름을 두는 건 다른 일이었다.",
+    "en": "At that family dinner, saying Jiyeon's name had been easy. Putting it next to a page full of blanks was something else.",
+    "ja": "あの日の食卓でジヨンの名前を出すのは簡単だった。空欄だらけの紙の横にその名前を置くのは、別のことだった。",
+    "zh-CN": "那天在饭桌上提起 Jiyeon 的名字很容易。把这个名字放在满是空栏的纸旁边，却是另一回事。",
+    "zh-TW": "那天在飯桌上提起 Jiyeon 的名字很容易。把這個名字放在滿是空欄的紙旁邊，卻是另一回事。"
+   }
+  },
+  "choices": [
+   {
+    "flags": [
+     "arc_y4_borrowed_name_seen",
+     "arc_y4_borrowed_name_requested_complete_terms"
+    ],
+    "text": {
+     "ko": "네 항목이 다 있는 원문을 달라고 하고 멈춘다",
+     "en": "Ask for an original that lists all four terms, and stop there",
+     "ja": "四項目がそろった原本を求めて、そこで止める",
+     "zh-CN": "要一份四项齐全的原件，先停下",
+     "zh-TW": "要一份四項齊全的正本，先停下"
+    },
+    "result_text": {
+     "ko": "{name}은 지연이 보는 앞에서 담당자에게 문자를 보냈다. 대주, 원금, 만기, 담보 네 줄에 번호를 붙이고, 원문이 오기 전에는 이름도 서명도 진행하지 않는다고 적었다.\n\n답장은 오지 않았다. 지연은 이름 칸이 빈 종이를 반으로 접어 {name}에게 돌려줬다. \"원문 오면 그때 같이 보자. 그 전엔 여기 아무것도 안 써.\"",
+     "en": "With Jiyeon watching, {name} texted the officer. He numbered four lines, lender, principal, maturity, collateral, and wrote that nothing would move forward, no name and no signature, until the original arrived.\n\nNo reply came. Jiyeon folded the page with the empty name line in half and handed it back. \"When the original comes, we'll read it together. Until then, nothing gets written here.\"",
+     "ja": "{name}はジヨンの目の前で担当者にメッセージを送った。貸し手、元金、満期、担保の四行に番号を振り、原本が届くまでは名前も署名も進めないと書いた。\n\n返事は来なかった。ジヨンは名前の欄が空いた紙を半分に折って{name}に返した。「原本が来たら、そのとき一緒に見よう。それまでここには何も書かない」",
+     "zh-CN": "{name}当着 Jiyeon 的面给负责人发了短信。他给贷款方、本金、到期日、担保四行编上号，写明原件到之前，名字和签名都不进行。\n\n没有回复。Jiyeon 把名字栏空着的那张纸对折，还给了{name}。“原件来了，到时候一起看。在那之前，这里什么都不写。”",
+     "zh-TW": "{name}當著 Jiyeon 的面傳訊息給承辦人。他替貸款方、本金、到期日、擔保四行編上號，寫明正本來之前，名字和簽名都不進行。\n\n沒有回覆。Jiyeon 把名字欄空著的那張紙對摺，還給了{name}。「正本來了，到時候一起看。在那之前，這裡什麼都不寫。」"
+    }
+   },
+   {
+    "flags": [
+     "arc_y4_borrowed_name_seen",
+     "arc_y4_borrowed_name_own_name_counteroffer"
+    ],
+    "text": {
+     "ko": "지연 이름은 빼고 내 조건만 따로 적어 접수한다",
+     "en": "Leave Jiyeon's name out and file only his own terms",
+     "ja": "ジヨンの名前は外し、自分の条件だけを書いて提出する",
+     "zh-CN": "不写 Jiyeon 的名字，只把自己的条件写下递交",
+     "zh-TW": "不寫 Jiyeon 的名字，只把自己的條件寫下遞交"
+    },
+    "result_text": {
+     "ko": "{name}은 첫 줄에 ‘타인 명의 없음’이라고 쓰고, 자기 이름으로 원금 상한 9천만원과 손실 상한 2천만원만 적어 보냈다. 접수번호가 문자로 왔다. 원래 서류의 빈칸은 그대로였고, 승인 여부도 아직 몰랐다.\n\n지연이 접수번호를 소리 내어 한 번 읽었다. \"번호는 생겼네. 근데 오빠, 저쪽 빈칸은 이걸로 안 채워져.\" {name}은 고개를 끄덕였다.",
+     "en": "On the first line {name} wrote “No other person's name,” then sent only his own terms: a principal cap of 90 million won and a loss cap of 20 million won. A filing number came back by text. The blanks in the original papers were still blank, and he didn't know yet whether it would be approved.\n\nJiyeon read the filing number aloud once. \"Well, you've got a number. But Oppa, this doesn't fill in the blanks on their side.\" {name} nodded.",
+     "ja": "{name}は一行目に「他人名義なし」と書き、自分の名前で元金の上限9千万ウォンと損失の上限2千万ウォンだけを書いて送った。受付番号がメッセージで届いた。元の書類の空欄はそのままで、承認されるかどうかもまだわからなかった。\n\nジヨンが受付番号を一度声に出して読んだ。「番号はできたね。でもオッパ、向こうの空欄はこれじゃ埋まらないよ」{name}はうなずいた。",
+     "zh-CN": "{name}在第一行写上“无他人名义”，只用自己的名字写了本金上限9千万韩元和损失上限2千万韩元，发了过去。受理编号用短信发了回来。原来文件上的空栏还是空着，批不批也还不知道。\n\nJiyeon 把受理编号念了一遍。“编号是有了。可是，那边的空栏靠这个填不上。”{name}点了点头。",
+     "zh-TW": "{name}在第一行寫上「無他人名義」，只用自己的名字寫了本金上限9千萬韓元和損失上限2千萬韓元，傳了過去。受理編號用簡訊傳了回來。原本文件上的空欄還是空著，會不會核准也還不知道。\n\nJiyeon 把受理編號念了一遍。「編號是有了。可是，那邊的空欄靠這個填不上。」{name}點了點頭。"
+    }
+   },
+   {
+    "flags": [
+     "arc_y4_borrowed_name_seen",
+     "arc_y4_borrowed_name_withdrew_request"
+    ],
+    "text": {
+     "ko": "이름을 빌리자던 말을 거두고 창구를 닫는다",
+     "en": "Take back the request for her name and close the deal window",
+     "ja": "名前を借りたいという話を取り下げ、窓口を閉じる",
+     "zh-CN": "收回借她名字的话，关掉这个窗口",
+     "zh-TW": "收回借她名字的話，關掉這個窗口"
+    },
+    "result_text": {
+     "ko": "{name}은 담당자에게 네 항목을 한 번에 확인할 수 없어 진행하지 않겠다고 보냈다. 지연의 이름이 들어갈 칸은 끝까지 비어 있었다.\n\n지연은 종이 세 장을 가지런히 모아 {name} 쪽으로 밀었다. \"아쉬운 거 알아. 그래도 빈칸에 내 이름 넣는 것보단 나아.\" 지연은 부산행 표를 확인하고 가방을 멨다.",
+     "en": "{name} told the officer he would not proceed, since the four terms could not be confirmed together. The line where Jiyeon's name would have gone stayed empty to the end.\n\nJiyeon squared the three sheets and slid them toward {name}. \"I know it stings. Still better than putting my name in a blank.\" She checked her ticket to Busan and shouldered her bag.",
+     "ja": "{name}は担当者に、四項目を一度に確認できないので進めないと送った。ジヨンの名前が入るはずの欄は、最後まで空いたままだった。\n\nジヨンは三枚の紙をそろえて{name}のほうへ押しやった。「惜しいのはわかってる。それでも、空欄に私の名前を入れるよりはいい」ジヨンは釜山行きの切符を確かめ、かばんを肩にかけた。",
+     "zh-CN": "{name}告诉负责人，四项无法一起确认，所以不再进行。原本要写 Jiyeon 名字的那一栏，到最后都空着。\n\nJiyeon 把三张纸理齐，推到{name}面前。“我知道你觉得可惜。可总比在空栏里填我的名字好。”她看了看回釜山的车票，背上了包。",
+     "zh-TW": "{name}告訴承辦人，四項無法一起確認，所以不再進行。原本要寫 Jiyeon 名字的那一欄，到最後都空著。\n\nJiyeon 把三張紙理齊，推到{name}面前。「我知道你覺得可惜。可總比在空欄裡填我的名字好。」她看了看回釜山的車票，背上了包。"
+    }
+   }
+  ]
+ }
+}
+```
