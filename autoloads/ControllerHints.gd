@@ -447,6 +447,20 @@ func advance_inputs() -> String:
 	return south() if is_pad_active() else confirm_keys() + " " + click()
 
 
+# The public demo owns these translations. Resolve the control names in its
+# short template before the caller inserts any story or action text.
+func desktop_caption(template: String) -> String:
+	var out := template.trim_prefix("▼").strip_edges().replace("Enter", confirm_keys())
+	for word in ["클릭", "click", "クリック", "点击", "點擊"]:
+		if word in out: return out.replace(word, click())
+	return out
+
+
+func phone_caption(template: String) -> String:
+	var keys := "" if is_pad_active() else keycap("P") + "/"
+	return template.replace("P / ",keys).replace("P/",keys)
+
+
 func navigation_hint(include_back: bool = false) -> String:
 	var hint := directions() + "    %s %s" % [advance_inputs(), LocaleManager.ui("선택", "Select")]
 	if include_back:

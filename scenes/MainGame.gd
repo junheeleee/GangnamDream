@@ -6145,10 +6145,10 @@ func _build_top_bar(parent):
 	_phone_button.custom_minimum_size = Vector2(64, 40)
 	_phone_button.add_theme_font_size_override("font_size", 14)
 	_phone_button.size_flags_horizontal = Control.SIZE_SHRINK_END
-	_phone_button.tooltip_text = _tr(
+	_phone_button.tooltip_text = ControllerHints.phone_caption(_tr(
 		"문자·통화 기록과 연락처를 연다 (P / %s)",
 		"Open messages, call history, and contacts (P / %s)"
-	) % ControllerHints.north()
+	) % ControllerHints.north())
 	_phone_button.pressed.connect(_core_loop_v2_open_phone)
 	_phone_button.visible = false
 	row.add_child(_phone_button)
@@ -11088,10 +11088,10 @@ func _refresh_all():
 		_planner_button.visible = _core_loop_v2_can_open_planner()
 	if is_instance_valid(_phone_button):
 		_phone_button.text = _tr("휴대폰", "Phone")
-		_phone_button.tooltip_text = _tr(
+		_phone_button.tooltip_text = ControllerHints.phone_caption(_tr(
 			"문자·통화 기록과 연락처를 연다 (P / %s)",
 			"Open messages, call history, and contacts (P / %s)"
-		) % ControllerHints.north()
+		) % ControllerHints.north())
 		_phone_button.visible = _core_loop_v2_can_open_phone()
 	if is_instance_valid(_title_collection_button):
 		_title_collection_button.text = _title_collection_button_text()

@@ -159,6 +159,10 @@ func _check_controller_glyphs() -> void:
 	_expect(ControllerHints.click() in prompt and ControllerHints.keycap("Space") in prompt and ControllerHints.south() in prompt, "advance")
 	_expect(ControllerHints.legend("[b][%s][/b] [10]" % prompt) == "[b]%s[/b] [10]" % prompt, "keyboard markup")
 	_expect(ControllerHints.legend("← →") == ControllerHints.directions("horizontal"), "arrow keys")
+	for template in ["▼  Enter 또는 클릭","▼  Enter or click","▼  Enterまたはクリック","▼  Enter或点击","▼  Enter 或點擊"]:
+		var localized := ControllerHints.desktop_caption(template)
+		_expect(ControllerHints.click() in localized and ControllerHints.confirm_keys() in localized, "missing key or mouse")
+	_expect(ControllerHints.keycap("P") in ControllerHints.phone_caption("P / %s"), "phone key")
 	var sheet := ControllerHints.PICTURES.sheet()
 	var pixels := sheet.get_texture_image(0, Vector2i(ControllerHints.PICTURES.EM, 0), 0)
 	for name in ControllerHints.PICTURES._ordered():

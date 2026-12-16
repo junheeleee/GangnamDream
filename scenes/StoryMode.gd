@@ -1557,7 +1557,9 @@ func _return_from_free_activities() -> void:
 
 
 func _advance_legend() -> String:
-	return ControllerHints.legend(_tr("[%s] 진행", "[%s] Advance") % ControllerHints.advance_inputs())
+	if ControllerHints.is_pad_active():
+		return ControllerHints.legend(_tr("[%s] 진행", "[%s] Advance") % ControllerHints.south())
+	return ControllerHints.desktop_caption(_tr("▼  Enter 또는 클릭", "▼  Enter or click"))
 
 
 func _refresh_story_input_hints() -> void:
@@ -4895,7 +4897,8 @@ func _refresh_continue_hint_text() -> void:
 		else:
 			_continue_hint.text = ControllerHints.legend(_tr("[%s] 진행", "[%s] Advance") % ControllerHints.south())
 	elif not direct_action.is_empty():
-		_continue_hint.text = ControllerHints.advance_inputs() + "  " + direct_action
+		_continue_hint.text = ControllerHints.desktop_caption(_tr(
+				"Enter/클릭 · {action}", "Enter/click · {action}")).format({"action": direct_action})
 	else:
 		_continue_hint.text = _advance_legend()
 
