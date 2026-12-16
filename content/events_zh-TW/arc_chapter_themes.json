@@ -390,7 +390,7 @@
     "title": "Jiyeon 名字的那一欄",
     "description": "Jiyeon 坐頭班車從釜山上來。審閱室的桌上攤著共同債務人提案。貸款方是漢江第一金融，本金1億8千萬韓元，到期日2030年11月30日。擔保物為合同標的份額，以及{name}的押金返還請求權（如持有）。該寫 Jiyeon 名字的那一欄空著。\n\nJiyeon 把每一頁都翻到最後，沒有碰那一欄。那是在釜山天天翻合同的人的手。\n\n「Minjun哥，要是非得寫上我的名字才能做到這個規模，你先告訴我，最後是誰握著它。我上來是來聽的，不是來籤的。」",
     "description_memory_if_known": {
-      "arc_y4_family_attended_together": "在那張飯桌上提起 Jiyeon 的名字很容易。把那個名字寫進表格的空欄裡，是另一回事。"
+      "arc_y4_family_partner_jiyeon&arc_y4_family_attended_together": "在那張飯桌上提起 Jiyeon 的名字很容易。把那個名字寫進表格的空欄裡，是另一回事。"
     },
     "choices": [
       {

@@ -117888,8 +117888,8 @@
         "target_sha256": "a2f3c94012889f469960179687fe40873aeb4acc401ae50280618b94801d60a8"
       },
       "events:arc_y5_october_commute:/description": {
-        "source_sha256": "31f4beaa49ad072ce8a750a8c62d5540a06a7d1923220b8f2e0cacf3b897919c",
-        "target_sha256": "08a7516d6bd5bf893e997243ccea18cb82fc68415bbbbc0112e05f6fb312a32b"
+        "source_sha256": "ce9e662f3830ede3f5abe94a62b4c02ae066f07d56d3c1177fabbe89b172ad7a",
+        "target_sha256": "89d90edf0c060fe798227221d2b27df83a08ef71d25d890b98539a356b0ded6a"
       },
       "events:arc_y5_october_commute:/title": {
         "source_sha256": "760eff1f4a9c3232fcb50d2f123b66c7ef4199a60aaa12079b0df73f1684c063",
@@ -118120,8 +118120,8 @@
         "target_sha256": "8dd26d6b322452fe02245c26fb451795f454ba20adeaa0bbe10f99ee479989de"
       },
       "events:arc_y5_saturday_jiyeon:/choices/1/result_text": {
-        "source_sha256": "16450c4d1878f085f54ef8e8dc47636e2728f2eaa1538b649dd115ebd659016d",
-        "target_sha256": "cb2aef48d926e6dc14e3d02832071bdcd5e917b7276e8e44092f9ee52c399761"
+        "source_sha256": "18f4ec88c409255f58ebf9498c0dcf27ea3cefa18defbbd1f6954b52580493d7",
+        "target_sha256": "15f99ae77845ad55dc2f2cfe9e9b7883a0fa3167ce5f75f08cdcdd75e1545f11"
       },
       "events:arc_y5_saturday_jiyeon:/choices/1/text": {
         "source_sha256": "3c49319a5d760232dd9698b11b462d5dd51bfd9426c107584e3bc87108f33a47",
@@ -118651,8 +118651,8 @@
         "source_sha256": "f854222e1fe316f9394cf2aa9fc635d06217bb9123e4107322b28b0b2df46234",
         "target_sha256": "4dcf3a749a4fe569b85fc0c9be335fcd6b7f1a080138d693426c1c1f7bcef95b"
       },
-      "events:arc_y4_borrowed_name_jiyeon:/description_memory_if_known/arc_y4_family_attended_together": {
-        "source_sha256": "ec2ffd8748e30b8d892b6830b116d53bf06ba1e3b3a37f0f9d9a827f57bcdd25",
+      "events:arc_y4_borrowed_name_jiyeon:/description_memory_if_known/arc_y4_family_partner_jiyeon&arc_y4_family_attended_together": {
+        "source_sha256": "4ab346a1f75af10c1f963b01198d63a26af76087b7f64336c9314cfe249213fd",
         "target_sha256": "f09368fee077caca7433beb2480419f012abd4b6822525db31545d579416cfdb"
       }
     },
@@ -180630,7 +180630,7 @@
         "target_sha256": "217115249f86adf046924db99c795313e0a47166262fe152123b0b5838b3abe1"
       },
       "events:arc_y5_october_commute:/description": {
-        "source_sha256": "31f4beaa49ad072ce8a750a8c62d5540a06a7d1923220b8f2e0cacf3b897919c",
+        "source_sha256": "ce9e662f3830ede3f5abe94a62b4c02ae066f07d56d3c1177fabbe89b172ad7a",
         "target_sha256": "bf4d1d2c95024214c5da89eac1054ac441f20e4b01042a2fb4422f65a932dae9"
       },
       "events:arc_y5_october_commute:/title": {
@@ -180862,7 +180862,7 @@
         "target_sha256": "d778822ccfb70da690d8b06391bc261192c3e396f2b4ba1dcc6d9de6256824d4"
       },
       "events:arc_y5_saturday_jiyeon:/choices/1/result_text": {
-        "source_sha256": "16450c4d1878f085f54ef8e8dc47636e2728f2eaa1538b649dd115ebd659016d",
+        "source_sha256": "18f4ec88c409255f58ebf9498c0dcf27ea3cefa18defbbd1f6954b52580493d7",
         "target_sha256": "6c75fe6e588d67192b1aa6460fd09035a90cee97b1e4625be0ee853364a9abdb"
       },
       "events:arc_y5_saturday_jiyeon:/choices/1/text": {
@@ -181189,8 +181189,8 @@
         "source_sha256": "f854222e1fe316f9394cf2aa9fc635d06217bb9123e4107322b28b0b2df46234",
         "target_sha256": "7ee73ed6270ebb406600093713eeb5886124c84bc2970fa3facab41c6d64823d"
       },
-      "events:arc_y4_borrowed_name_jiyeon:/description_memory_if_known/arc_y4_family_attended_together": {
-        "source_sha256": "ec2ffd8748e30b8d892b6830b116d53bf06ba1e3b3a37f0f9d9a827f57bcdd25",
+      "events:arc_y4_borrowed_name_jiyeon:/description_memory_if_known/arc_y4_family_partner_jiyeon&arc_y4_family_attended_together": {
+        "source_sha256": "4ab346a1f75af10c1f963b01198d63a26af76087b7f64336c9314cfe249213fd",
         "target_sha256": "1fff9c32c5ef214236e4cdb342546023adf597dbdd3a145ba4dc99efea1e3161"
       }
     },
@@ -243168,7 +243168,7 @@
         "target_sha256": "234dcbd5f139853ba446d4ece20cce75d1179e05807c793272a704dba1f7f7bc"
       },
       "events:arc_y5_october_commute:/description": {
-        "source_sha256": "31f4beaa49ad072ce8a750a8c62d5540a06a7d1923220b8f2e0cacf3b897919c",
+        "source_sha256": "ce9e662f3830ede3f5abe94a62b4c02ae066f07d56d3c1177fabbe89b172ad7a",
         "target_sha256": "63a390535b88a8fef06c4696cfc455fe60d17f40c9748a0ace13709286e8103c"
       },
       "events:arc_y5_october_commute:/title": {
@@ -243400,7 +243400,7 @@
         "target_sha256": "a826a8861b421175635410e9f092a70548d8eb64f50a5dda7e8f78aea98dccd9"
       },
       "events:arc_y5_saturday_jiyeon:/choices/1/result_text": {
-        "source_sha256": "16450c4d1878f085f54ef8e8dc47636e2728f2eaa1538b649dd115ebd659016d",
+        "source_sha256": "18f4ec88c409255f58ebf9498c0dcf27ea3cefa18defbbd1f6954b52580493d7",
         "target_sha256": "49f389f63cee1c9e560a0cfb4c1c94557315f6b30f573cb4665837dbfdaad2e6"
       },
       "events:arc_y5_saturday_jiyeon:/choices/1/text": {
@@ -243727,13 +243727,13 @@
         "source_sha256": "f854222e1fe316f9394cf2aa9fc635d06217bb9123e4107322b28b0b2df46234",
         "target_sha256": "78122fe47da2d111c134faea690ceac4405bbe0f5ba48c5250ddae99b4f630d2"
       },
-      "events:arc_y4_borrowed_name_jiyeon:/description_memory_if_known/arc_y4_family_attended_together": {
-        "source_sha256": "ec2ffd8748e30b8d892b6830b116d53bf06ba1e3b3a37f0f9d9a827f57bcdd25",
+      "events:arc_y4_borrowed_name_jiyeon:/description_memory_if_known/arc_y4_family_partner_jiyeon&arc_y4_family_attended_together": {
+        "source_sha256": "4ab346a1f75af10c1f963b01198d63a26af76087b7f64336c9314cfe249213fd",
         "target_sha256": "995e94b9798a4bfef8cff2609fc856d40af03705ec4bd101fa7893e846510723"
       }
     }
   },
-  "accepted_sha256": "a12d9473d07ba6a87f2c53fddadcde90395fabcc4e1da099994dc88657cfda35",
+  "accepted_sha256": "772947d9a521d4e293267ebe39a0c888a4ada42917135a82153ee57b5d063831",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
