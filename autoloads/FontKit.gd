@@ -154,6 +154,7 @@ static func configure_language(language: String) -> void:
 			role.base_font = pretendard
 			role.variation_opentype = {}
 			fallbacks.append(_get_jp_variation(weight))
+		fallbacks.append(preload("res://autoloads/PadPictures.gd").sheet())
 		var emoji := _get_emoji_font()
 		if emoji != null:
 			fallbacks.append(emoji)

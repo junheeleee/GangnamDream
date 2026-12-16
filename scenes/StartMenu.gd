@@ -747,23 +747,23 @@ func _refresh_input_hints() -> void:
 		if is_instance_valid(notice):
 			notice.text = _notice_legend()
 	if is_instance_valid(_splash_prompt):
-		_splash_prompt.text = ("[%s]  " % ControllerHints.south() + _tr("시작", "START")) \
-			if ControllerHints.is_pad_active() else _tr("아무 키나 누르세요", "PRESS ANY KEY")
+		_splash_prompt.text = ControllerHints.legend(("[%s]  " % ControllerHints.south() + _tr("시작", "START")) \
+			if ControllerHints.is_pad_active() else _tr("아무 키나 누르세요", "PRESS ANY KEY"))
 	if is_instance_valid(_title_hint):
 		_title_hint.text = ControllerHints.navigation_hint() \
 			if ControllerHints.is_pad_active() else _tr(
 				"방향키 이동  ·  Enter 선택  ·  Esc 뒤로",
 				"Arrows move  ·  Enter selects  ·  Esc back").replace("Enter", ControllerHints.confirm_keys())
 	if is_instance_valid(_load_prev_button) and is_instance_valid(_load_next_button):
-		_load_prev_button.text = "[%s]  %s" % [ControllerHints.trigger_l(), _tr("‹  슬롯 1–5", "‹  Slots 1–5")]
-		_load_next_button.text = "%s  [%s]" % [_tr("슬롯 6–10  ›", "Slots 6–10  ›"), ControllerHints.trigger_r()]
+		_load_prev_button.text = ControllerHints.legend("[%s]  %s" % [ControllerHints.trigger_l(), _tr("‹  슬롯 1–5", "‹  Slots 1–5")])
+		_load_next_button.text = ControllerHints.legend("%s  [%s]" % [_tr("슬롯 6–10  ›", "Slots 6–10  ›"), ControllerHints.trigger_r()])
 	if is_instance_valid(_archive_hint) and is_instance_valid(_archive_next_button):
-		_archive_hint.text = "[%s/%s] %s  ·  [%s/%s] %s" % [
+		_archive_hint.text = ControllerHints.legend("[%s/%s] %s  ·  [%s/%s] %s" % [
 			ControllerHints.shoulder_l(), ControllerHints.shoulder_r(), _tr("탭 이동", "Change tab"),
-			ControllerHints.trigger_l(), ControllerHints.trigger_r(), _tr("페이지", "Page")]
-		_archive_prev_button.text = "[%s] %s" % [ControllerHints.trigger_l(),
-			LocaleManager.ui_context("ui.archive.previous_page", "이전", "Previous")]
-		_archive_next_button.text = "%s [%s]" % [_tr("다음", "Next"), ControllerHints.trigger_r()]
+			ControllerHints.trigger_l(), ControllerHints.trigger_r(), _tr("페이지", "Page")])
+		_archive_prev_button.text = ControllerHints.legend("[%s] %s" % [ControllerHints.trigger_l(),
+			LocaleManager.ui_context("ui.archive.previous_page", "이전", "Previous")])
+		_archive_next_button.text = ControllerHints.legend("%s [%s]" % [_tr("다음", "Next"), ControllerHints.trigger_r()])
 
 func _wire_title_command_focus() -> void:
 	# Dynamic title buttons do not always receive a stable geometric neighbour

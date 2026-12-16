@@ -8,6 +8,10 @@ var photo := ""
 var _photo_view: TextureRect
 var work: Dictionary = {}
 var _center: CenterContainer
+var _stack: VBoxContainer
+var memory := ""
+var _heading: Label
+var _page_stamp: Label
 var pages: PackedStringArray
 var page_backgrounds: Dictionary = {}
 var _backdrop: TextureRect
@@ -44,7 +48,15 @@ func present(text: String, background: String = "", arm_immediately: bool = true
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center.offset_bottom = -48
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	center.add_child(mat)
+	if has_meta("year_close"):
+		center.add_child(mat)
+	else:
+		_stack = VBoxContainer.new()
+		_stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UIStyle.override_constant(_stack, "separation", 14)
+		center.add_child(_stack)
+		_stack.add_child(mat)
+		center.offset_bottom = 0
 	mat.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var paper := UIStyle.beat_surface(Color("#151619e8"), Vector4(32, 24, 32, 24))
 	paper.border_color = Color("#a79b8185")
@@ -55,33 +67,67 @@ func present(text: String, background: String = "", arm_immediately: bool = true
 	if photo != "":
 		_mount_photo()
 	elif work.is_empty():
-		mat.add_child(passage)
+		if _stack == null:
+			mat.add_child(passage)
+		else:
+			var sheet := VBoxContainer.new()
+			UIStyle.apply_notice_spacing(sheet, 15)
+			mat.add_child(sheet)
+			if not memory.is_empty():
+				_heading = UIStyle.make_wrap_label(memory, 18, Work.Brand.GOLD.to_html(), true)
+				_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				sheet.add_child(_heading)
+			sheet.add_child(passage)
 	else:
 		Work.mount(mat, passage, work.get("facts", []))
-		center.offset_bottom = -24 - Work.height(work.get("terms", []))
+
 	passage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	resized.connect(_fit_passage)
 	_fit_passage()
-	passage.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	passage.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if work.is_empty() and photo == "" and _stack != null else HORIZONTAL_ALIGNMENT_CENTER
 	passage.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	passage.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	passage.add_theme_font_override("font", FontKit.ui_regular())
 	passage.add_theme_color_override("font_color", Color("#f4eee4"))
 	passage.add_theme_constant_override("line_spacing", 5)
 	passage.text = pages[0]
-	add_child(advance)
-	advance.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	advance.offset_top = -76
-	advance.offset_bottom = -28
-	advance.offset_left = -80
-	advance.offset_right = 80
+	if _stack == null:
+		add_child(advance)
+		advance.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+		advance.offset_top = -76
+		advance.offset_bottom = -28
+		advance.offset_left = -92
+		advance.offset_right = 92
+	else:
+		_stack.add_child(advance)
+		Work.decorate(advance, {}, mat.custom_minimum_size.x, 56)
+		if pages.size() > 1:
+			_page_stamp = UIStyle.make_label("", 17, Work.MUTED.to_html())
+			_page_stamp.mouse_filter = MOUSE_FILTER_IGNORE
+			advance.add_child(_page_stamp)
+			_page_stamp.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+			_page_stamp.offset_left = 22
+			_page_stamp.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	advance.text = LocaleManager.ui("계속", "Continue")
+	ControllerHints.input_mode_changed.connect(_refresh_prompt.unbind(2))
+	_refresh_prompt()
 	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
 		advance.set_focus_neighbor(side, NodePath("."))
 	advance.pressed.connect(_next_page)
 	advance.disabled = true
 	if arm_immediately:
 		_arm_advance()
+
+func _refresh_prompt() -> void:
+	if _page_stamp:
+		_page_stamp.text = "%d  /  %d" % [mini(page_index + 1, pages.size()), pages.size()]
+	if _stack != null:
+		var key := ControllerHints.south() + "   " if ControllerHints.is_pad_active() else ""
+		advance.text = key + LocaleManager.ui("계속", "Continue")
+	for button in choice_buttons:
+		var marker := button.get_node("AcceptPicture") as Label
+		marker.text = ControllerHints.south() if ControllerHints.is_pad_active() and button.has_focus() else ""
+
 
 func _mount_photo() -> void:
 	var stack := VBoxContainer.new()
@@ -102,7 +148,7 @@ func _mount_photo() -> void:
 	_photo_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	stack.add_child(_photo_view)
 	stack.add_child(passage)
-	_center.offset_bottom = -100
+	_center.offset_bottom = 0
 
 
 func _fit_passage() -> void:
@@ -114,10 +160,19 @@ func _fit_passage() -> void:
 		mat.custom_minimum_size.x = span
 		UIStyle.override_font_size(passage, "font_size", 25 if viewport_width >= 1100 else 21)
 		for button in choice_buttons:
-			button.custom_minimum_size.x = (span - Work.GAP) / 2.0
-		return
-	mat.custom_minimum_size.x = minf(850.0, viewport_width * 0.86)
-	passage.add_theme_font_size_override("font_size", 24 if viewport_width >= 1100 else 21)
+			button.custom_minimum_size.x = (span - Work.GAP * (choices.size() - 1)) / choices.size()
+	else:
+		mat.custom_minimum_size.x = minf(880.0, viewport_width * 0.88)
+		UIStyle.override_font_size(passage, "font_size", 24 if viewport_width >= 1100 else 21)
+		for button in choice_buttons:
+			button.custom_minimum_size.x = _choice_width()
+	if _stack != null:
+		advance.custom_minimum_size.x = mat.custom_minimum_size.x
+
+
+func _choice_width() -> float:
+	var gap := 12 if work.is_empty() else Work.GAP
+	return floorf((mat.custom_minimum_size.x - gap * (choices.size() - 1)) / maxi(1, choices.size()))
 
 
 func _arm_advance() -> void:
@@ -141,6 +196,7 @@ func _next_page() -> void:
 		if page_backgrounds.has(page_index) and is_instance_valid(_backdrop):
 			_backdrop.texture = load(ImageRegistry.get_background(page_backgrounds[page_index]))
 		passage.text = pages[page_index]
+		_refresh_prompt()
 
 # A second reading can open synchronously during finished.emit(). Free up
 # its node name before invoking the next owner, not at the end of the frame.
@@ -163,12 +219,7 @@ func _offer_choices() -> void:
 	_choice_row = row
 	_choice_click_guard.open(get_viewport().get_mouse_position())
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	add_child(row)
-	row.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)
-	row.offset_left = 30
-	row.offset_right = -30
-	row.offset_bottom = -24
-	row.grow_vertical = GROW_DIRECTION_BEGIN
+	_stack.add_child(row)
 	var terms: Array = work.get("terms", [])
 	var detailed := terms.size() == choices.size()
 	UIStyle.override_constant(row, "separation", 12 if work.is_empty() else Work.GAP)
@@ -176,10 +227,18 @@ func _offer_choices() -> void:
 		var button := Button.new()
 		button.text = choices[i]
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		button.custom_minimum_size = Vector2(minf(440, (get_viewport_rect().size.x - 80) / 2.0), 64)
-		UIStyle.override_font_size(button, "font_size", 18)
-		if not work.is_empty():
-			Work.decorate(button, terms[i] if detailed else {}, (mat.custom_minimum_size.x - Work.GAP) / 2.0, Work.height(terms))
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		Work.decorate(button, terms[i] if detailed else {}, _choice_width(), 72 if work.is_empty() else Work.height(terms))
+		var marker := UIStyle.make_label("", 18, Work.Brand.GOLD.to_html())
+		marker.name = "AcceptPicture"
+		marker.mouse_filter = MOUSE_FILTER_IGNORE
+		button.add_child(marker)
+		marker.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+		marker.offset_left = 12
+		marker.offset_bottom = -(Work.height(terms) - 64) if detailed else 0
+		marker.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		button.focus_entered.connect(_refresh_prompt)
+		button.focus_exited.connect(_refresh_prompt)
 		button.disabled = true
 		row.add_child(button)
 		choice_buttons.append(button)
@@ -188,10 +247,6 @@ func _offer_choices() -> void:
 				return
 			selected_option = i
 			_release_page())
-	row.offset_top = -24 - row.get_combined_minimum_size().y
-	if not work.is_empty():
-		_center.offset_bottom = row.offset_top
-		row.resized.connect(func(): _center.offset_bottom = -24 - row.size.y)
 	await get_tree().process_frame
 	while Input.is_action_pressed("ui_accept") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		await get_tree().process_frame

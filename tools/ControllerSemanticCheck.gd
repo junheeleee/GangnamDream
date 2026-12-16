@@ -628,7 +628,7 @@ func _check_open_legends() -> void:
 		for brand in [ControllerHints.Brand.XBOX, ControllerHints.Brand.PLAYSTATION, ControllerHints.Brand.NINTENDO]:
 			ControllerHints.force_brand_for_qa(brand)
 			var found := false
-			var token := "[" + ControllerHints.south() + "]"
+			var token := ControllerHints.south()
 			for control in surface.find_children("*", "RichTextLabel", true, false):
 				if control.is_visible_in_tree() and token in control.text:
 					found = true

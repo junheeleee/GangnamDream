@@ -257,7 +257,7 @@ func _check_pad_title_menu() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var visible_text := _collect_text(menu)
-	_expect("[%s]  START" % ControllerHints.south() in visible_text,
+	_expect("%s  START" % ControllerHints.south() in visible_text,
 		"PlayStation title gate does not expose the South-button start prompt.")
 	_expect("PRESS ANY KEY" not in visible_text,
 		"Pad title gate still asks for a keyboard key.")

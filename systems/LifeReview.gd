@@ -356,6 +356,9 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	var after := PackedStringArray()
 	const LAST_YEAR := preload("res://systems/YearFiveFilm.gd")
 	after.append_array(LAST_YEAR.first_night_pages())
+	var saturday := CONSEQUENCES.FOUR.memory(GameState.flags.get(CONSEQUENCES.BOOK, {}))
+	if not saturday.is_empty():
+		_push(work, saturday.line, saturday.place, saturday.title)
 	var autumn := LAST_YEAR.autumn_memory()
 	if not autumn.is_empty():
 		_push(work, autumn.line, autumn.place, autumn.title)

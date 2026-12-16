@@ -1968,7 +1968,7 @@ func _make_btn(text: String, callback: Callable, bg_color: String) -> Button:
 	return btn
 
 func _buyin_legend() -> String:
-	return _tr(
+	return ControllerHints.legend(_tr(
 		"[%s] 시작  [%s/%s] 바이인 −/+  [%s] 바이인 +  [%s] 규칙  [%s] 나가기",
 		"[%s] Start  [%s/%s] Buy-In −/+  [%s] Buy-In +  [%s] Rules  [%s] Leave"
 	) % [
@@ -1978,10 +1978,10 @@ func _buyin_legend() -> String:
 		ControllerHints.west(),
 		ControllerHints.north(),
 		ControllerHints.east(),
-	]
+	])
 
 func _action_legend() -> String:
-	return _tr(
+	return ControllerHints.legend(_tr(
 		"[%s/%s/%s/%s] 액션  [%s] 확정  [%s] 규칙  [%s] 나가기",
 		"[%s/%s/%s/%s] Action  [%s] Confirm  [%s] Rules  [%s] Leave"
 	) % [
@@ -1992,19 +1992,19 @@ func _action_legend() -> String:
 		ControllerHints.south(),
 		ControllerHints.north(),
 		ControllerHints.east(),
-	]
+	])
 
 func _showdown_legend() -> String:
-	return _tr(
+	return ControllerHints.legend(_tr(
 		"[%s] 다음 핸드  [%s] 규칙  [%s] 나가기",
 		"[%s] Next Hand  [%s] Rules  [%s] Leave"
-	) % [ControllerHints.south(), ControllerHints.north(), ControllerHints.east()]
+	) % [ControllerHints.south(), ControllerHints.north(), ControllerHints.east()])
 
 func _result_legend() -> String:
-	return _tr(
+	return ControllerHints.legend(_tr(
 		"[%s] 돌아가기  [%s] 나가기",
 		"[%s] Return  [%s] Exit"
-	) % [ControllerHints.south(), ControllerHints.east()]
+	) % [ControllerHints.south(), ControllerHints.east()])
 
 func _add_pad_hint(parent: Container, caption: Callable) -> void:
 	var hint := RichTextLabel.new()

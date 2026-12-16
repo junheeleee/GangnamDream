@@ -390,7 +390,7 @@ func _refresh_pad_cursor(update_selection := true) -> void:
 	if is_instance_valid(_pad_hint_lbl):
 		_pad_hint_lbl.visible = show_cursor
 		if show_cursor:
-			_pad_hint_lbl.text = _tr(
+			_pad_hint_lbl.text = ControllerHints.legend(_tr(
 				"[%s] 입장  [D-pad/%s/%s] 게임 선택  [%s] 규칙  [%s] 용어집  [%s] 나가기",
 				"[%s] Enter  [D-pad/%s/%s] Select Game  [%s] Rules  [%s] Glossary  [%s] Exit"
 			) % [
@@ -400,7 +400,7 @@ func _refresh_pad_cursor(update_selection := true) -> void:
 				ControllerHints.north(),
 				ControllerHints.west(),
 				ControllerHints.east(),
-			]
+			])
 	if not wallet.practice:
 		_record_button.visible = _has_card()
 		if _record_button.visible:

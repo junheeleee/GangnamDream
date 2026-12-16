@@ -62,7 +62,7 @@ func _ready() -> void:
 	page.add_child(close_button)
 	close_button.pressed.connect(func(): dismissed.emit())
 	ControllerHints.input_mode_changed.connect(func(_mode, _brand):
-		close_button.text = B.phrase("close") + "   [" + ControllerHints.east() + "]")
+		close_button.text = ControllerHints.legend(B.phrase("close") + "   [" + ControllerHints.east() + "]"))
 	roster.link_close(close_button)
 	close_button.call_deferred("grab_focus")
 

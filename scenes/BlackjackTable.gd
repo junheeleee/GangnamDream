@@ -1216,7 +1216,7 @@ func _make_btn(label: String, cb: Callable, bg: String, border: String) -> Butto
 	return btn
 
 func _stake_legend() -> String:
-	return _tr(
+	return ControllerHints.legend(_tr(
 		"[%s] 딜  [%s/%s] 금액 −/+  [%s] 금액 +  [%s] 규칙  [%s] 나가기",
 		"[%s] Deal  [%s/%s] Stake −/+  [%s] Stake +  [%s] Rules  [%s] Exit"
 	) % [
@@ -1226,10 +1226,10 @@ func _stake_legend() -> String:
 		ControllerHints.west(),
 		ControllerHints.north(),
 		ControllerHints.east(),
-	]
+	])
 
 func _hand_legend() -> String:
-	return _tr(
+	return ControllerHints.legend(_tr(
 		"[%s/%s/%s/%s] 액션  [%s] 확정  [%s] 규칙  [%s] 나가기",
 		"[%s/%s/%s/%s] Action  [%s] Confirm  [%s] Rules  [%s] Exit"
 	) % [
@@ -1240,15 +1240,15 @@ func _hand_legend() -> String:
 		ControllerHints.south(),
 		ControllerHints.north(),
 		ControllerHints.east(),
-	]
+	])
 
 func _result_legend() -> String:
 	if wallet.stamped:
-		return "[%s] %s" % [ControllerHints.south(), wallet.Sheet.line("invite")]
-	return _tr(
+		return ControllerHints.legend("[%s] %s" % [ControllerHints.south(), wallet.Sheet.line("invite")])
+	return ControllerHints.legend(_tr(
 		"[%s] 다음 핸드  [%s] 규칙  [%s] 나가기",
 		"[%s] Next Hand  [%s] Rules  [%s] Exit"
-	) % [ControllerHints.south(), ControllerHints.north(), ControllerHints.east()]
+	) % [ControllerHints.south(), ControllerHints.north(), ControllerHints.east()])
 
 func _add_pad_hint(parent: VBoxContainer, caption: Callable) -> void:
 	var hint := RichTextLabel.new()

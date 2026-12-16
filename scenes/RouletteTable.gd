@@ -1352,9 +1352,9 @@ func _refresh_pad_hint() -> void:
 	if not show_hint:
 		return
 	if _phase != Phase.IDLE:
-		_pad_hint_lbl.text = ("[%s] " % ControllerHints.south() + _tr("다음 라운드", "Next Round")) if _phase == Phase.RESULT else _status_caption("NO MORE BETS")
+		_pad_hint_lbl.text = ControllerHints.legend(("[%s] " % ControllerHints.south() + _tr("다음 라운드", "Next Round")) if _phase == Phase.RESULT else _status_caption("NO MORE BETS"))
 		return
-	_pad_hint_lbl.text = _tr(
+	_pad_hint_lbl.text = ControllerHints.legend(_tr(
 		"[b]%s[/b] · %s  [%s/%s] 모드  [%s] 칩/스핀  [%s/%s] 금액 −/+  [%s] 금액 +  [%s] 규칙  [%s] 취소",
 		"[b]%s[/b] · %s  [%s/%s] Mode  [%s] Bet/Spin  [%s/%s] Stake −/+  [%s] Stake +  [%s] Rules  [%s] Cancel"
 	) % [
@@ -1368,7 +1368,7 @@ func _refresh_pad_hint() -> void:
 		ControllerHints.west(),
 		ControllerHints.north(),
 		ControllerHints.east(),
-	]
+	])
 
 func _refresh_number_picker() -> void:
 	_number_picker_grid.visible = true
@@ -1421,7 +1421,7 @@ func _refresh_bet_info() -> void:
 		var payout: float = _roulette.payout_multiplier(_bet_type)
 		var prompt := _tr("→   BET 버튼 클릭", "→   Press BET")
 		if _should_show_pad_cursor():
-			prompt = _tr("→   [%s] 칩 놓기", "→   [%s] place chip") % ControllerHints.south()
+			prompt = ControllerHints.legend(_tr("→   [%s] 칩 놓기", "→   [%s] place chip") % ControllerHints.south())
 		_bet_info_lbl.text = _tr("배당률: %.0f:1   |   베팅 금액: %s   %s", "Payout: %.0f:1   |   Stake: %s   %s") % [
 			payout,
 			wallet.label(float(_stake)),

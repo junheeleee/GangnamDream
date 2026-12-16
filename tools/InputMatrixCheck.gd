@@ -93,7 +93,7 @@ func _check_display_contract() -> void:
 func _check_controller_glyphs() -> void:
 	var cases: Array = [
 		[ControllerHints.Brand.XBOX, ["A", "B", "X", "Y", "RB", "Menu", "LB", "LT", "RT"]],
-		[ControllerHints.Brand.PLAYSTATION, ["✕", "○", "□", "△", "R1", "Options", "L1", "L2", "R2"]],
+		[ControllerHints.Brand.PLAYSTATION, ["Cross", "Circle", "Square", "Triangle", "R1", "Options", "L1", "L2", "R2"]],
 		[ControllerHints.Brand.NINTENDO, ["B", "A", "Y", "X", "R", "+", "L", "ZL", "ZR"]],
 	]
 	for data in cases:
@@ -104,7 +104,21 @@ func _check_controller_glyphs() -> void:
 			ControllerHints.start_btn(), ControllerHints.shoulder_l(),
 			ControllerHints.trigger_l(), ControllerHints.trigger_r(),
 		]
-		_expect(actual == data[1], "%s glyph layout is %s" % [ControllerHints.brand_name(), actual])
+		var atlas := ControllerHints.PICTURES.sheet()
+		var image := atlas.get_texture_image(0, Vector2i(ControllerHints.PICTURES.EM, 0), 0)
+		_expect(image != null, "no artwork in input atlas")
+		actual.append(ControllerHints.r3())
+		var expected: Array = data[1].duplicate()
+		expected.append("R3" if data[0] == ControllerHints.Brand.PLAYSTATION else "RS")
+		for i in actual.size():
+			var id := actual[i].unicode_at(0)
+			_expect(actual[i] == ControllerHints.PICTURES.picture(expected[i]) and atlas.has_char(id),
+				"wrong or missing button picture %s" % expected[i])
+			if image != null:
+				var rect := atlas.get_glyph_uv_rect(0, Vector2i(ControllerHints.PICTURES.EM, 0), id)
+				_expect(image.get_region(Rect2i(rect)).get_used_rect().has_area(), "empty control artwork")
+		_expect(ControllerHints.legend("[b][%s][/b] [10]" % actual[0]) == "[b]%s[/b] [10]" % actual[0], "markup")
+		_expect(ControllerHints.directions("horizontal") != ControllerHints.directions("vertical"), "axis hints")
 	_expect(ControllerHints.brand_from_device_name("DualSense Wireless Controller") \
 		== ControllerHints.Brand.PLAYSTATION, "DualSense detection failed")
 	_expect(ControllerHints.brand_from_device_name("Nintendo Switch Pro Controller") \

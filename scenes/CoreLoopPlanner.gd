@@ -2635,13 +2635,13 @@ func _refresh_footer() -> void:
 		})
 	if not ready and _active_tab != 1:
 		if _active_tab == 3 and _workflow_step == 1:
-			_hint_label.text = LocaleManager.ui(
+			_hint_label.text = ControllerHints.legend(LocaleManager.ui(
 				"좌우·위아래 매주 할 일 이동 · %s 선택 · %s/%s 단계",
 				"D-pad Weekly Activities · %s Select · %s/%s Steps") % [
 					ControllerHints.south(),
 					ControllerHints.shoulder_l(),
 					ControllerHints.shoulder_r(),
-				]
+				])
 		elif _active_tab == 3 and _workflow_step == 2:
 			_status_label.text = _plan_error_text(validation)
 			_fit_status_label_height(72.0)
@@ -2751,11 +2751,11 @@ func _refresh_episode_footer() -> void:
 		_set_button_disabled(_confirm_button, false)
 		_confirm_button.text = LocaleManager.ui("닫기", "CLOSE")
 		_apply_button_style(_confirm_button, false, true)
-		_hint_label.text = LocaleManager.ui(
+		_hint_label.text = ControllerHints.legend(LocaleManager.ui(
 			"방향키로 약속과 네 주 확인 · %s 닫기",
 			"D-pad Review promises and weeks · %s Close") % [
 				ControllerHints.east(),
-			]
+			])
 		return
 	var ready := _episode_plan_ready()
 	_set_button_disabled(
@@ -2765,11 +2765,11 @@ func _refresh_episode_footer() -> void:
 	_apply_button_style(
 		_confirm_button, false, ready and not _episode_commit_in_flight)
 	if _episode_commitments.is_empty():
-		_hint_label.text = LocaleManager.ui(
+		_hint_label.text = ControllerHints.legend(LocaleManager.ui(
 			"방향키로 약속 이동 · %s 중심 약속 고르기",
 			"D-pad Move · %s Choose the center promise") % [
 				ControllerHints.south(),
-			]
+			])
 	elif _episode_commitments.size() < _episode_selection_count():
 		_hint_label.text = LocaleManager.ui(
 			"%s 함께 챙길 약속 고르기 · %s 최근 선택 취소",

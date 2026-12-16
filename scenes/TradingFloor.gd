@@ -856,7 +856,7 @@ func _layout() -> void:
 	if not visible or _tabs == null:
 		return
 	var compact := minf(size.x, get_window().size.x) < 1100 or OS.get_environment("SteamDeck") == "1"
-	_chart_button.text = "%s  [%s]" % [DetailChart.word("open"), ControllerHints.north()]
+	_chart_button.text = ControllerHints.legend("%s  [%s]" % [DetailChart.word("open"), ControllerHints.north()])
 	_tabs.visible = compact
 	_order_position.visible = compact and _basis.visible and _position.visible
 	_quotes_panel.visible = not compact or _tab == "quotes"
@@ -866,7 +866,7 @@ func _layout() -> void:
 	_news_panel.visible = not compact or _tab == "news"
 	_news_heading.text = _word("news") + ("   ·   " + _name_of(_selected) if compact else "")
 	if not compact and ControllerHints.is_pad_active():
-		_news_heading.text += "   [" + ControllerHints.shoulder_l() + "]"
+		_news_heading.text += ControllerHints.legend("   [" + ControllerHints.shoulder_l() + "]")
 	for button: Button in _tabs.get_children():
 		var key := str(button.get_meta("trading_focus_key")).trim_prefix("tab:")
 		button.text = _word(key)

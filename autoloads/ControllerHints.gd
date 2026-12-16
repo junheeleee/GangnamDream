@@ -18,12 +18,7 @@ var _major_last_direction: int = 0
 var _major_last_consumed: bool = true
 
 # [south, east, west, north, r_shoulder, start, l_shoulder, l_trigger, r_trigger]
-const _LABELS: Dictionary = {
-	Brand.XBOX:        ["A",  "B",  "X",  "Y",  "RB", "Menu",    "LB", "LT", "RT"],
-	Brand.PLAYSTATION: ["✕",  "○",  "□",  "△",  "R1", "Options", "L1", "L2", "R2"],
-	Brand.NINTENDO:    ["B",  "A",  "Y",  "X",  "R",  "+",       "L",  "ZL", "ZR"],
-	Brand.GENERIC:     ["A",  "B",  "X",  "Y",  "RB", "Menu",    "LB", "LT", "RT"],
-}
+const PICTURES := preload("res://autoloads/PadPictures.gd")
 const _KEYBOARD_LABELS := [
 	"Enter", "Esc", "X", "Y", "E", "F10", "Q", "PageUp", "PageDown",
 ]
@@ -357,7 +352,15 @@ func reset_major_input_state() -> void:
 	_major_last_consumed = true
 
 func _active_labels() -> Array:
-	return _LABELS[_active_brand()] if is_pad_active() else _KEYBOARD_LABELS
+	return PICTURES.LABELS[maxi(0, int(_active_brand()) - 1)]
+
+func _button(index: int) -> String:
+	if not is_pad_active(): return _KEYBOARD_LABELS[index]
+	return PICTURES.picture(_active_labels()[index])
+
+func directions(axis := "D-pad") -> String:
+	return PICTURES.picture(axis) if is_pad_active() else "↔ ↕"
+
 
 ## 확인 버튼 (South): A / ✕ / B
 # Both keys are bound to ui_accept. Keep the shorter glyph on narrow
@@ -365,30 +368,30 @@ func _active_labels() -> Array:
 func confirm_keys() -> String:
 	return south() if is_pad_active() else "Enter/Space"
 
-func south()     -> String: return _active_labels()[0]
+func south()     -> String: return _button(0)
 ## 취소 버튼 (East): B / ○ / A
-func east()      -> String: return _active_labels()[1]
+func east()      -> String: return _button(1)
 ## 보조 버튼 (West): X / □ / Y
-func west()      -> String: return _active_labels()[2]
+func west()      -> String: return _button(2)
 ## 상세/규칙 버튼 (North): Y / △ / X
-func north()     -> String: return _active_labels()[3]
+func north()     -> String: return _button(3)
 ## 오른쪽 어깨 (RB/R1/R)
-func shoulder_r()-> String: return _active_labels()[4]
+func shoulder_r()-> String: return _button(4)
 ## 스타트/옵션/+ 버튼
-func start_btn() -> String: return _active_labels()[5]
+func start_btn() -> String: return _button(5)
 ## 왼쪽 어깨 (LB/L1/L)
-func shoulder_l()-> String: return _active_labels()[6]
+func shoulder_l()-> String: return _button(6)
 ## 왼쪽 트리거 (LT/L2/ZL)
-func trigger_l() -> String: return _active_labels()[7]
+func trigger_l() -> String: return _button(7)
 ## 오른쪽 트리거 (RT/R2/ZR)
-func trigger_r() -> String: return _active_labels()[8]
+func trigger_r() -> String: return _button(8)
 ## 오른쪽 스틱 클릭 (R3 — 모든 패드 동일)
-func r3()        -> String: return "R3" if is_pad_active() else "N"
+func r3()        -> String: return _button(9) if is_pad_active() else "N"
 
 func navigation_hint(include_back: bool = false) -> String:
-	var hint := "↔ ↕    [%s] %s" % [south(), LocaleManager.ui("선택", "Select")]
+	var hint := directions() + "    %s %s" % [south(), LocaleManager.ui("선택", "Select")]
 	if include_back:
-		hint += "    [%s] %s" % [east(), LocaleManager.ui("뒤로", "Back")]
+		hint += "    %s %s" % [east(), LocaleManager.ui("뒤로", "Back")]
 	return hint
 
 ## 현재 브랜드 이름 (UI 디버그용)
@@ -443,3 +446,21 @@ func bind_table_hint(label: RichTextLabel, caption: Callable, visible_now: Calla
 	input_mode_changed.connect(refresh)
 	label.tree_exiting.connect(input_mode_changed.disconnect.bind(refresh), CONNECT_ONE_SHOT)
 	refresh.call(_input_mode, _active_brand())
+
+
+# Only format control captions after localization. Keep keyboard brackets,
+# amount brackets, inline RichText tags and ordinary story text intact.
+var _caps := RegEx.create_from_string("\\[([\uE900-\uE91F](?:[/ ][\uE900-\uE91F−])*)\\]")
+
+func legend(caption: String) -> String:
+	if not is_pad_active(): return caption
+	var output := caption
+	if "LB/RB" in output:
+		output = output.replace("LB/RB", shoulder_l() + "/" + shoulder_r())
+	for prompt in ["D-pad", "D-PAD", "←   ↑   ↓   →", "← ↑ ↓ →", "↔ ↕"]:
+		output = output.replace(prompt, directions())
+	for prompt in ["←→","← →","←  →","←   →","↔"]:
+		output = output.replace(prompt, directions("horizontal"))
+	for prompt in ["↑↓","↑ ↓","↕"]:
+		output = output.replace(prompt, directions("vertical"))
+	return _caps.sub(output, "$1", true)

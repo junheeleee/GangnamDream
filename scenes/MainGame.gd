@@ -6736,19 +6736,19 @@ func _refresh_open_legends() -> void:
 	_refresh_invest_pad_hint()
 	if is_instance_valid(modal_pad_hint_label):
 		modal_pad_hint_label.visible = _modal_cancelable and ControllerHints.is_pad_active()
-		modal_pad_hint_label.text = _tr("[%s] 뒤로", "[%s] Back") % ControllerHints.east()
+		modal_pad_hint_label.text = ControllerHints.legend(_tr("[%s] 뒤로", "[%s] Back") % ControllerHints.east())
 	for button in [_save_load_prev_button, _save_load_next_button]:
 		if not is_instance_valid(button) or not button.is_visible_in_tree():
 			continue
 		if button == _save_load_prev_button:
-			button.text = "[%s]  %s" % [ControllerHints.trigger_l(), _tr("1–5", "1–5")]
+			button.text = ControllerHints.legend("[%s]  %s" % [ControllerHints.trigger_l(), _tr("1–5", "1–5")])
 		else:
-			button.text = "%s  [%s]" % [_tr("6–10", "6–10"), ControllerHints.trigger_r()]
+			button.text = ControllerHints.legend("%s  [%s]" % [_tr("6–10", "6–10"), ControllerHints.trigger_r()])
 	for button in modal_layer.find_children("*", "Button", true, false):
 		if button.has_meta("ending_back_hint"):
-			button.text = "[%s] %s" % [ControllerHints.trigger_l(), _tr("이전", "Back")]
+			button.text = ControllerHints.legend("[%s] %s" % [ControllerHints.trigger_l(), _tr("이전", "Back")])
 		if button.has_meta("ending_next_hint"):
-			button.text = "%s [%s]" % [button.get_meta("ending_next_hint"), ControllerHints.trigger_r()]
+			button.text = ControllerHints.legend("%s [%s]" % [button.get_meta("ending_next_hint"), ControllerHints.trigger_r()])
 
 
 func _refresh_info_panel_hint() -> void:
@@ -7313,12 +7313,13 @@ func _path_choice(path: Dictionary) -> int:
 
 
 func _field_reading(text: String, options: Array = [], backdrop := "current_housing",
-		work: Dictionary = {}, photo := "", places: Dictionary = {}) -> int:
+		work: Dictionary = {}, photo := "", places: Dictionary = {}, memory := "") -> int:
 	var reading := FIELD_READING.new()
 	add_child(reading)
 	reading.choices.assign(options)
 	reading.work = work
 	reading.photo = photo
+	reading.memory = memory
 	reading.page_backgrounds = places
 	reading.present(text, backdrop)
 	SceneTransition.fade_in()
@@ -7333,7 +7334,7 @@ func _read_consequence(week: int) -> void:
 	var day := CONSEQUENCES.scene(week)
 	if day.is_empty(): return
 	_planning = true
-	var decision: int = await _field_reading(day.text, day.choices, day.bg, {}, "", day.get("places", {}))
+	var decision: int = await _field_reading(day.text, day.choices, day.bg, {}, "", day.get("places", {}), day.get("memory", ""))
 	var result := CONSEQUENCES.commit(week, day.id, decision)
 	if day.id == "short" and decision == 0 and result != "":
 		var confirm := await _field_reading(result, [CONSEQUENCES.text("short_yes"), CONSEQUENCES.text("short_no")])
@@ -12356,15 +12357,15 @@ func _add_ap_controller_hint_strip(ap_empty: bool) -> void:
 
 	var body_text: String
 	if ap_empty:
-		body_text = _tr(
+		body_text = ControllerHints.legend(_tr(
 			"[%s] 확인 · [%s] 다음 주 · [%s] 메뉴",
 			"[%s] Confirm · [%s] Next Week · [%s] Menu"
-		) % [ControllerHints.south(), ControllerHints.r3(), ControllerHints.start_btn()]
+		) % [ControllerHints.south(), ControllerHints.r3(), ControllerHints.start_btn()])
 	else:
-		body_text = _tr(
+		body_text = ControllerHints.legend(_tr(
 			"방향키 행동 선택 · [%s] 결정 · [%s/%s] 탭 · [%s] 메뉴",
 			"D-PAD Choose Action · [%s] Confirm · [%s/%s] Tabs · [%s] Menu"
-		) % [ControllerHints.south(), ControllerHints.shoulder_l(), ControllerHints.shoulder_r(), ControllerHints.start_btn()]
+		) % [ControllerHints.south(), ControllerHints.shoulder_l(), ControllerHints.shoulder_r(), ControllerHints.start_btn()])
 	var body := _label(body_text, 12, "#aeb6c8")
 	body.set_meta("moral_role", "hint_text")
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -16909,10 +16910,10 @@ func _refresh_people_pad_hint() -> void:
 	_people_pad_hint_label.visible = true
 	var action := _people_selected_action()
 	var title := str(action.get("title", _tr("행동 없음", "No action")))
-	_people_pad_hint_label.text = _tr(
+	_people_pad_hint_label.text = ControllerHints.legend(_tr(
 		"[b]패드[/b]  LB/RB 페이지 · ↑↓ 행동 · %s 선택 · %s 뒤로  —  %s",
 		"[b]Pad[/b]  LB/RB Page · ↑↓ Action · %s Select · %s Back  —  %s"
-	).replace("LB/RB", "%s/%s" % [ControllerHints.shoulder_l(), ControllerHints.shoulder_r()]) % [ControllerHints.south(), ControllerHints.east(), title]
+	).replace("LB/RB", "%s/%s" % [ControllerHints.shoulder_l(), ControllerHints.shoulder_r()]) % [ControllerHints.south(), ControllerHints.east(), title])
 
 func _handle_people_modal_input(event: InputEvent) -> bool:
 	if event is InputEventKey and (event as InputEventKey).echo:
@@ -20193,10 +20194,10 @@ func _refresh_job_pad_hint() -> void:
 	var job := _job_selected_job()
 	var role := GameState.get_job_display_name(job) if not job.is_empty() else _tr("직업 없음", "No role")
 	var action := _tr("지원", "Apply") if not job.is_empty() and _job_can_apply(job) else _tr("조건 확인", "Check")
-	_job_pad_hint_label.text = _tr(
+	_job_pad_hint_label.text = ControllerHints.legend(_tr(
 		"[b]패드[/b]  LB/RB 티어 · ↑↓ 후보 · %s %s · %s 뒤로  —  %s",
 		"[b]Pad[/b]  LB/RB Tier · ↑↓ Role · %s %s · %s Back  —  %s"
-	).replace("LB/RB", "%s/%s" % [ControllerHints.shoulder_l(), ControllerHints.shoulder_r()]) % [ControllerHints.south(), action, ControllerHints.east(), role]
+	).replace("LB/RB", "%s/%s" % [ControllerHints.shoulder_l(), ControllerHints.shoulder_r()]) % [ControllerHints.south(), action, ControllerHints.east(), role])
 
 func _handle_job_modal_input(event: InputEvent) -> bool:
 	if event is InputEventKey and (event as InputEventKey).echo:
@@ -20993,24 +20994,24 @@ func _refresh_invest_pad_hint() -> void:
 			if str(page.get("id", "")) == page_id:
 				page_label = str(page.get("label", ""))
 				break
-		_invest_pad_hint_label.text = _tr(
+		_invest_pad_hint_label.text = ControllerHints.legend(_tr(
 			"[b]패드[/b]  LB/RB 페이지 · %s 뒤로  —  %s",
 			"[b]Pad[/b]  LB/RB Page · %s Back  —  %s"
-		) % [ControllerHints.east(), page_label]
+		) % [ControllerHints.east(), page_label])
 		return
 	var asset_id := _invest_selected_asset_id()
 	if asset_id.is_empty():
-		_invest_pad_hint_label.text = _tr("[b]패드[/b]  LB/RB 페이지 · 거래 가능한 자산 없음", "[b]Pad[/b]  LB/RB Page · No tradable assets")
+		_invest_pad_hint_label.text = ControllerHints.legend(_tr("[b]패드[/b]  LB/RB 페이지 · 거래 가능한 자산 없음", "[b]Pad[/b]  LB/RB Page · No tradable assets"))
 		return
 	var actions := _invest_pad_actions(asset_id)
 	var action_label := _tr("거래 불가", "No trade")
 	if not actions.is_empty():
 		_invest_pad_action_idx = clampi(_invest_pad_action_idx, 0, actions.size() - 1)
 		action_label = str(actions[_invest_pad_action_idx].get("label", action_label))
-	_invest_pad_hint_label.text = _tr(
+	_invest_pad_hint_label.text = ControllerHints.legend(_tr(
 		"[b]패드[/b]  LB/RB 페이지 · ↑↓ 자산 · ←→ 행동 · %s %s · %s 뒤로  —  %s",
 		"[b]Pad[/b]  LB/RB Page · ↑↓ Asset · ←→ Action · %s %s · %s Back  —  %s"
-	) % [ControllerHints.south(), action_label, ControllerHints.east(), _invest_asset_display_name(asset_id)]
+	) % [ControllerHints.south(), action_label, ControllerHints.east(), _invest_asset_display_name(asset_id)])
 
 func _build_investment_asset_card(row: Dictionary) -> Control:
 	var asset_id: String = str(row.get("id", ""))
@@ -21816,7 +21817,7 @@ func _open_modal(title, cancelable: bool = false, kind: String = ""):
 	_people_pad_hint_label = null
 	if is_instance_valid(modal_pad_hint_label):
 		modal_pad_hint_label.visible = cancelable and ControllerHints.is_pad_active()
-		modal_pad_hint_label.text = _tr("[%s] 뒤로", "[%s] Back") % ControllerHints.east()
+		modal_pad_hint_label.text = ControllerHints.legend(_tr("[%s] 뒤로", "[%s] Back") % ControllerHints.east())
 	if is_instance_valid(modal_header):
 		modal_header.visible = true
 	if is_instance_valid(modal_close_button):

@@ -1217,7 +1217,7 @@ func _check_planner_surface() -> void:
 	planner._step_buttons[1].pressed.emit()
 	await get_tree().process_frame
 	surface_samples.append(_collect_surface_text(planner))
-	_expect(planner._hint_label.text.find("D-pad Weekly Activities") >= 0 \
+	_expect(planner._hint_label.text.find(ControllerHints.legend("D-pad Weekly Activities")) >= 0 \
 			and planner._hint_label.text.find("Remove on Week") < 0,
 		"incomplete Routine advertised a Calendar-only action")
 	var last_incomplete_routine_control: Control = (

@@ -350,14 +350,14 @@ func _check_accept_hold_boundary() -> bool:
 		return false
 	for hint_fixture in [
 			[ControllerHints.Brand.XBOX, "A"],
-			[ControllerHints.Brand.PLAYSTATION, "✕"],
+			[ControllerHints.Brand.PLAYSTATION, "Cross"],
 			[ControllerHints.Brand.NINTENDO, "B"],
 	]:
 		ControllerHints.force_brand_for_qa(hint_fixture[0])
-		var south_label := str(hint_fixture[1])
+		var south_label := ControllerHints.PICTURES.picture(hint_fixture[1])
 		LocaleManager.set_language("en")
 		_story.call("_refresh_continue_hint_text")
-		if continue_hint.text != "[%s] Advance · Hold to read" % south_label:
+		if continue_hint.text != "%s Advance · Hold to read" % south_label:
 			_fail("English gamepad hold hint is missing or mislabeled for %s" % south_label)
 			return false
 		if not _hint_fits(continue_hint):
@@ -365,7 +365,7 @@ func _check_accept_hold_boundary() -> bool:
 			return false
 		LocaleManager.set_language("ko")
 		_story.call("_refresh_continue_hint_text")
-		if continue_hint.text != "[%s] 진행 · 길게 읽기" % south_label:
+		if continue_hint.text != "%s 진행 · 길게 읽기" % south_label:
 			_fail("Korean gamepad hold hint is missing or mislabeled for %s" % south_label)
 			return false
 		if not _hint_fits(continue_hint):
@@ -389,7 +389,7 @@ func _check_accept_hold_boundary() -> bool:
 		_fail("held accept crossed the prose boundary")
 		return false
 	_story.call("_refresh_continue_hint_text")
-	if continue_hint.text != "[A] Advance":
+	if continue_hint.text != ControllerHints.PICTURES.picture("A") + " Advance":
 		_fail("final paragraph still advertises a hold that cannot cross the boundary")
 		return false
 	await _send_accept_action(false)
@@ -807,13 +807,13 @@ func _check_direct_continue_contract() -> bool:
 			_set_direct_fixture_state(localized)
 			for hint_fixture in [
 				[ControllerHints.Brand.XBOX, "A"],
-				[ControllerHints.Brand.PLAYSTATION, "✕"],
+				[ControllerHints.Brand.PLAYSTATION, "Cross"],
 				[ControllerHints.Brand.NINTENDO, "B"],
 			]:
 				ControllerHints.force_brand_for_qa(hint_fixture[0])
 				_story.call("_refresh_continue_hint_text")
 				var action_text := str(_story.call("_direct_continue_action_text"))
-				var expected := "[%s] %s" % [hint_fixture[1], action_text]
+				var expected := "%s %s" % [ControllerHints.PICTURES.picture(hint_fixture[1]), action_text]
 				if continue_hint.text != expected:
 					_fail("direct action hint drifted for %s/%s" % [language, event_id])
 					return false
@@ -837,7 +837,7 @@ func _check_direct_continue_contract() -> bool:
 	_set_direct_fixture_state(DataRegistry.find_event("story_pressure"))
 	_story.call("_set_auto_mode", true, false, false)
 	_story.call("_refresh_continue_hint_text")
-	if continue_hint.text != "[A] Continue":
+	if continue_hint.text != ControllerHints.PICTURES.picture("A") + " Continue":
 		_fail("the single-action job-app scene lost its Continue hint")
 		return false
 
@@ -859,7 +859,7 @@ func _check_direct_continue_contract() -> bool:
 		CORE_LOOP.OPENING_APPLICATION_EVENT_ID))
 	_story.call("_set_auto_mode", true, false, false)
 	_story.call("_refresh_continue_hint_text")
-	if continue_hint.text != "[A] Send an application to Mirae Industrial Tech":
+	if continue_hint.text != ControllerHints.PICTURES.picture("A") + " Send an application to Mirae Industrial Tech":
 		_fail("V2 direct action does not state the committed Send")
 		return false
 

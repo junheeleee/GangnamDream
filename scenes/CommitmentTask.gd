@@ -463,7 +463,7 @@ func _refresh_hint() -> void:
 	_hint_label.text = LocaleManager.ui(
 		"%s  ·  %s 선택/완료  ·  %s 마지막 선택 취소",
 		"%s  ·  %s SELECT/FINISH  ·  %s UNDO LAST") % [
-		movement_hint,
+		ControllerHints.directions() if ControllerHints.is_pad_active() else movement_hint,
 		ControllerHints.south(),
 		ControllerHints.east(),
 	]

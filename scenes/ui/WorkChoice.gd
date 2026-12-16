@@ -56,11 +56,11 @@ static func _night_mind(shifts: Array) -> String:
 static func decorate(button: Button, terms: Dictionary, width: float, card_height: int) -> void:
 	var inset := card_height - 64 if not terms.is_empty() else 16
 	button.custom_minimum_size = Vector2(width, card_height)
-	UIStyle.override_font_size(button, "font_size", 22)
+	UIStyle.override_font_size(button, "font_size", 20 if width < 460 else 22)
 	UIStyle.apply_font(button, true)
 	for state in ["normal", "disabled", "hover", "pressed", "hover_pressed"]:
 		var shade := Brand.INK.lightened(0.10 if state == "hover" else 0.04)
-		var paper := UIStyle.beat_surface(Color(shade, 0.97), Vector4(18, 12, 18, inset))
+		var paper := UIStyle.beat_surface(Color(shade, 0.97), Vector4(44, 12, 44, inset))
 		paper.border_color = LINE
 		paper.set_border_width_all(1)
 		UIStyle.override_stylebox(button, state, paper)
