@@ -1,0 +1,5 @@
+# 약속을 지킨 자리와 매도한 날
+
+[~] 착수 — 만지는 파일: `CLAUDE.md` `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-731.md` `docs/queue_archive/ORDER-731-ECHO.md` `docs/WORK_LOG.md` `docs/history/WORK_LOG_2026-12-07_day.md` `docs/queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md` `systems/AfterChoice.gd` `systems/LifeReview.gd` `scenes/MainGame.gd` `scenes/fx/YearOneReading.gd` `tools/AfterChoiceCheck.gd` `tools/LifeReviewCheck.gd`
+
+[열 판에서 확인한 반복](ORDER-731-DEPTH.md)을 줄인다. 4년 차 약속과 식사 뒤에 실제 간 곳과 대화한 사람을 구분한다. 투자 첫 장면은 정산과 그 뒤 내린 결정이 맞아야 열리게 한다. 기존 다섯 언어 원문만 사용한다. 선택 비용·정산·결말 판정·사진 해금은 보존한다. 다른 경로, 구 저장, 언어 변경, 반복 표시를 대조하고 데모 저장에서 본편을 잇는다.

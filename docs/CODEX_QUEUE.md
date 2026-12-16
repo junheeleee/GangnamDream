@@ -95,7 +95,7 @@
 
 [활성 L3 검수 대기 행 이어보기](CODEX_QUEUE_L3_PENDING.md) <!-- queue-index-include -->
 
-| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [x] [후반 심화](queue_archive/ORDER-731-DEPTH.md) |
+| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [~] [약속과 매도](queue_archive/ORDER-731-ECHO.md) |
 
 ### legacy V2 보존선과 본편 M07~M60 관리선
 
