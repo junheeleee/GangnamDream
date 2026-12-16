@@ -14,10 +14,16 @@ static func text(key: String) -> String:
 	return LINES.data[key][LocaleManager.language]
 
 
+static func _passage(key: String) -> String:
+	if key in ["visit", "call", "later"]:
+		return preload("res://systems/LifeDecisions.gd").line(key)
+	return text(key)
+
+
 static func _words(keys: Array) -> String:
 	var parts := PackedStringArray()
 	for key in keys:
-		if key != "": parts.append(text(key))
+		if key != "": parts.append(_passage(key))
 	return "\n\n".join(parts)
 
 
@@ -40,11 +46,34 @@ static func _part(key: String, first: String, second: String) -> String:
 	return ""
 
 
-static func _scene(key: String, keys: Array, bg := HOME) -> Dictionary:
+# A cut belongs to a complete localized passage, not to a fixed page number.
+# The next passage returns to the present unless it has its own location.
+static func _scene(key: String, keys: Array, bg := HOME, locations := {}) -> Dictionary:
 	var choices := []
 	if LINES.data.has(key + "_a"):
 		choices = [text(key + "_a"), text(key + "_b")]
-	return {"id": key, "text": _words(keys), "bg": bg, "choices": choices}
+	var day := {"id": key, "text": _words(keys), "bg": bg, "choices": choices}
+	if not locations.is_empty():
+		var places := {}
+		var current := bg
+		var start := 0
+		for part in keys:
+			if part == "": continue
+			var place: String = locations.get(part, bg)
+			if place != current:
+				places[start] = place
+				current = place
+			start += _passage(part).split("\n\n", false).size()
+		day["places"] = places
+	return day
+
+
+static func result_place(day: Dictionary, option: int) -> String:
+	match day.id:
+		"meal": return "family_soup_restaurant_w167" if option == 0 else HOME
+		"lift": return "subway"
+		"stairs": return "subway_station_stairs"
+	return day.bg
 
 
 static func _vacancy() -> bool:
@@ -147,7 +176,10 @@ static func _day(week: int) -> Dictionary:
 				choice = pick("arc_y4_three_promises")
 				middle = "date"
 			if choice in [0, 1, 2]:
-				return _scene("saturday", ["saturday", ["ward", middle, "deal"][choice], "saturday_end"], "street_day")
+				var memory: String = ["ward", middle, "deal"][choice]
+				return _scene("saturday", ["saturday", memory, "saturday_end"], "street_day", {
+					"clinic": "hospital_night_intake_w164", "date": "convenience_rear_table_clear",
+					"deal": "meeting", "ward": "changwon_hospital_room_empty"})
 		158:
 			if answer("hold") >= 0:
 				return _scene("friend", [_part("hold", "return_help", "return_no"), "return_end"])
@@ -163,14 +195,21 @@ static func _day(week: int) -> Dictionary:
 		168:
 			var dinner := pick("arc_y4_family_table_missed")
 			if dinner in [0, 1, 2]:
-				return _scene("meal", ["meal", "meal_" + str(dinner), "meal_end"])
+				return _scene("meal", ["meal", "meal_" + str(dinner), "meal_end"], HOME,
+					{"meal_0": "family_soup_restaurant_w167"})
 			if pick("arc_y4_family_partner_collision") == 0:
 				return _scene("reply", ["reply"])
 		169:
 			if answer("reply") >= 0:
 				return _scene("lunch", ["reply_next" + str(answer("reply")), "reply_next", "lunch_end"])
+			# The father can bring up the soup only if they actually ate together.
+			# No errand, taxi or conversation with Daeun on an on-time solo visit.
 			if answer("meal") >= 0:
-				return _scene("lunch", [_part("meal", "lunch_got", "lunch_left"), "lunch_end"])
+				var soup := "reply_next" if pick("arc_y4_family_table_missed") == 0 else ""
+				return _scene("lunch", [_part("meal", "lunch_got", "lunch_left"), soup, "lunch_end"],
+					HOME, {"lunch_left": "street_day"})
+			if pick("arc_y4_family_partner_collision") == 1 or pick("arc_y4_family_commitment_none") == 0:
+				return _scene("lunch", ["reply_next", "lunch_end"])
 		172:
 			var room := pick("arc_y4_first_room")
 			if room in [0, 1]:
@@ -178,7 +217,8 @@ static func _day(week: int) -> Dictionary:
 		175:
 			var answered := pick("arc_y4_father_call_answered_on_ktx") >= 0
 			if answered or pick("arc_y4_father_call_missed_on_ktx") >= 0:
-				return _scene("lift", ["lift", "lift_heard" if answered else "lift_missed", "lift_end"], "subway")
+				return _scene("lift", ["lift", "lift_heard" if answered else "lift_missed", "lift_end"],
+					"ktx_window", {"lift_missed": HOME, "lift_end": "subway"})
 		178:
 			for suffix in ["_document_gap", "_self", "", "_jiyeon"]:
 				var deal := pick("arc_y4_borrowed_name" + suffix)
@@ -202,8 +242,7 @@ static func _day(week: int) -> Dictionary:
 					_part("pen", "fine_quote", "fine_ask"), "fine_end"])
 		190:
 			if _morning() != "" and answer("lift") >= 0 and pick(MORNING_EVENT) >= 0:
-				return _scene("stairs", ["stairs", "stairs_" + _morning(),
-					_part("lift", "stairs_elevator", "stairs_noodle"), "stairs_end"], "subway")
+				return _stairs()
 		193:
 			if answer("lunch") >= 0 and _morning() != "":
 				return _scene("second", ["second", "second_live" if _morning() == "stable" else "second_pass", "second_end"])
@@ -267,6 +306,26 @@ static func _day(week: int) -> Dictionary:
 				return _scene("closing", ["closing", _part("pocket", "closing_lining", "closing_button"), "closing_end",
 					"closing_" + _morning(), "closing_last"])
 	return {}
+
+
+# If Dad recovered, this memory already belongs to his ending. After a
+# funeral the ending recalls the trip or the meeting instead. Bring the
+# earlier contact back on the stairs, without changing how the story ends.
+static func _stairs() -> Dictionary:
+	var key := _morning()
+	var parts := ["stairs", "stairs_" + key]
+	var places := {"stairs_end": "subway_station_stairs"}
+	var contact := pick("arc_y4_father_crisis_contact")
+	if key == "pass" and contact in [0, 1, 2]:
+		var suffix: String = ["present", "called", "missed"][contact]
+		var follow := pick("arc_y4_father_final_contact_" + suffix)
+		if follow >= 0 and follow <= (3 if contact == 2 else 2):
+			var memory: String = ["visit", "call", "later"][contact]
+			parts.append(memory)
+			places[memory] = "changwon_hospital_room_empty" if contact == 0 else HOME
+	parts.append(_part("lift", "stairs_elevator", "stairs_noodle"))
+	parts.append("stairs_end")
+	return _scene("stairs", parts, "subway", places)
 
 
 static func _morning() -> String:

@@ -78,10 +78,65 @@ static func _work() -> String:
 	return ""
 
 
+static func _response(row: Dictionary) -> String:
+	var week := int(row.week)
+	var id := str(week) + str(row.kind)
+	var decision: Dictionary = LIFE.notes().get(id, {})
+	if decision.get("id") != id or decision.get("kind") != row.kind or decision.get("net") != row.net:
+		return ""
+	var when := int(decision.get("week", 0))
+	var answer: Variant = decision.get("pick")
+	if when <= week or when > mini(week + 3, GameState.turn) or answer not in [0, 1]:
+		return ""
+	return LIFE.line(("repay" if row.net < 0 else "windfall") + str(int(answer)))
+
+
+static func _market_memory(row: Dictionary) -> String:
+	var key: String = row.kind + ("Loss" if row.net < 0 else "Win")
+	var line := LIFE.line(key) % LIFE.won(absi(row.net))
+	var response := _response(row)
+	return line if response.is_empty() else line + " " + response
+
+
+# Prefer a realized result followed by an actual choice that evening.
+# Gross proceeds, estimates and the casino wallet cannot establish a profit.
+static func _trade_opening() -> Dictionary:
+	var chosen := {}
+	var sold := false
+	for row in LIFE.market().values():
+		if row.kind != "trade" or row.week <= 0 or row.week > GameState.turn or row.net == 0: continue
+		sold = true
+		if _response(row).is_empty(): continue
+		var best := absi(chosen.get("net", 0))
+		if absi(row.net) > best or (absi(row.net) == best and row.week < chosen.week):
+			chosen = row
+	if not chosen.is_empty():
+		return {"title": LIFE.line("downTitle" if chosen.net < 0 else "upTitle"),
+			"line": _market_memory(chosen), "place": CONSEQUENCES.HOME, "trade_week": int(chosen.week)}
+	# A purchase-only run has no sale to remember. Recall the notebook the
+	# player actually started. Do not infer an unfilled order from a purchase.
+	const PATHS := preload("res://systems/LifePaths.gd")
+	var start: Dictionary = PATHS.book().get("trade1", {})
+	var week := int(start.get("week", 0))
+	if sold or start.get("road") != "trade" or start.get("page") != "tradeStart" \
+			or start.get("pick") not in [0, 1] or week < 1 or week > GameState.turn:
+		return {}
+	var purchases := 0
+	var legs: Dictionary = GameState.flags.get("free_trade_cash_legs", {})
+	for date in legs:
+		if int(date) <= 0 or int(date) > GameState.turn: continue
+		if legs[date].get("sale", 0) != 0: return {}
+		if legs[date].get("purchase", 0) < 0: purchases += 1
+	if purchases < 2: return {}
+	var line := PATHS.line("tradeStart")
+	if start.pick == 0: line += " " + PATHS.line("tradeStart0")
+	return {"title": PATHS.line("tradeGoal"), "line": line, "place": BOOK}
+
+
 static func _swing() -> Dictionary:
 	var most: Dictionary = {}
 	for row in LIFE.market().values():
-		if absi(row.net) > absi(most.get("net", 0)):
+		if row.week > 0 and row.week <= GameState.turn and absi(row.net) > absi(most.get("net", 0)):
 			most = row
 	return most
 
@@ -248,19 +303,24 @@ static func _margin(road: String, page: String, ending_id: String, father: Strin
 	if road in ["trade", "bet"]:
 		var biggest := 0
 		for row in LIFE.market().values():
-			if row.kind == road and absi(row.net) > absi(biggest): biggest = int(row.net)
+			if row.kind == road and row.week > 0 and row.week <= GameState.turn and absi(row.net) > absi(biggest):
+				biggest = int(row.net)
 		if biggest != 0:
 			return LIFE.line("lossMargin" if biggest < 0 else "gainMargin") % LIFE.won(absi(biggest))
 	return ""
 
 
 static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
+	const PATHS := preload("res://systems/LifePaths.gd")
+	var chosen := PATHS._chosen()
+	var first := _trade_opening() if chosen == "trade" else {}
 	var shown := ending.duplicate(true)
 	var id: String = shown.get("id", "")
 	var father := _father()
 	var couple := _couple()
 	var career := _work()
 	var money := _swing()
+	var opening_is_swing: bool = first.has("trade_week") and money.get("kind") == "trade" and money.get("week") == first.trade_week
 	var focus := career
 	var record := time_record(mini(GameState.turn, GameState.RUN_TURN_LIMIT))
 	var shifts := int(record.shifts)
@@ -297,19 +357,17 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	for key in [focus, father, couple if focus == "two" else career]:
 		if key.is_empty() or key in verses: continue
 		verses.append(key)
-		images.append(BUS if key == father else ("office_night" if key == career else BOOK))
+		var place := BUS if key == father else ("office_night" if key == career else BOOK)
+		if key == "visit": place = "changwon_hospital_room_empty"
+		if key in ["call", "later"]: place = CONSEQUENCES.HOME
+		images.append(place)
 		if LIFE.COPY.data.has(key + "After"):
 			after.append(LIFE.line(key + "After"))
 	if couple != "" and couple != "promise":
 		var home := _home()
 		if home != "": after.append(home)
-	if not money.is_empty():
-		var key: String = money.kind + ("Loss" if money.net < 0 else "Win")
-		var note := LIFE.line(key) % LIFE.won(absi(money.net))
-		var decision: Dictionary = LIFE.notes().get(str(int(money.week)) + str(money.kind), {})
-		if not decision.is_empty() and decision.net == money.net:
-			note += " " + LIFE.line(("repay" if money.net < 0 else "windfall") + str(int(decision.pick)))
-		after.append(note)
+	if not money.is_empty() and not opening_is_swing:
+		after.append(_market_memory(money))
 	var last: Dictionary = LIFE.notes().get("last", {})
 	if not last.is_empty():
 		var kept := 0
@@ -336,7 +394,9 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	for i in range(verses.size() - 1, -1, -1):
 		var key := verses[i]
 		var prose := LIFE.line(key)
-		if key in ["up", "down"]: prose = prose % LIFE.won(absi(money.net))
+		if key in ["up", "down"]:
+			if opening_is_swing: continue
+			prose = prose % LIFE.won(absi(money.net))
 		if key == "shift": prose = prose % shifts
 		_push(work, prose, images[i], title)
 	# Keep authored conditionals and the signature / hospital coda. Replace
@@ -347,13 +407,15 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		shown.description_if_known["daeun_married"] = LIFE.line("waiting")
 	if id == "healthy_retirement" and contract() >= 0:
 		shown.description = LIFE.line("bank") + "\n\n" + LIFE.line("jog")
-	const PATHS := preload("res://systems/LifePaths.gd")
-	var chosen := PATHS._chosen()
 	if chosen != "":
 		var page := PATHS._page(chosen)
 		var returned := CONSEQUENCES.opening(page, id)
-		work["opening"] = returned if not returned.is_empty() else _opening(page, id)
-		if PATHS.book().get("pin", {}).get("road") == chosen:
+		if not first.is_empty():
+			work["opening"] = first
+			if not returned.is_empty(): work.aftermath.append(returned.line)
+		else:
+			work["opening"] = returned if not returned.is_empty() else _opening(page, id)
+		if PATHS.book().get("pin", {}).get("road") == chosen and not first.has("trade_week"):
 			work["margin"] = _margin(chosen, page, id, father)
 	PATHS.present(shown, work)
 	return shown

@@ -9,6 +9,8 @@ var _photo_view: TextureRect
 var work: Dictionary = {}
 var _center: CenterContainer
 var pages: PackedStringArray
+var page_backgrounds: Dictionary = {}
+var _backdrop: TextureRect
 var page_index := 0
 var choices: Array[String] = []
 var choice_buttons: Array[Button] = []
@@ -28,7 +30,8 @@ func present(text: String, background: String = "", arm_immediately: bool = true
 	pages = text.split("\n\n", false)
 	if not background.is_empty():
 		var image := TextureRect.new()
-		image.texture = load(ImageRegistry.get_background(background))
+		_backdrop = image
+		image.texture = load(ImageRegistry.get_background(page_backgrounds.get(0, background)))
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -135,6 +138,8 @@ func _next_page() -> void:
 			return
 		_release_page()
 	else:
+		if page_backgrounds.has(page_index) and is_instance_valid(_backdrop):
+			_backdrop.texture = load(ImageRegistry.get_background(page_backgrounds[page_index]))
 		passage.text = pages[page_index]
 
 # A second reading can open synchronously during finished.emit(). Free up
