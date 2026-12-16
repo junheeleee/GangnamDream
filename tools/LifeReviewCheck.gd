@@ -70,8 +70,15 @@ func _check_notebook() -> void:
 			if scenario == 1:
 				GameState.event_log.append({"event_id":"callback_daeun_gangnam_first_echo","turn":155,"choice_index":0})
 			var scene := REVIEW._opening("daeunEnd0","with_daeun")
-			_expect(not scene.is_empty() and not scene.line.is_empty(), "Daeun opening missing " + lang)
+			_expect(not scene.is_empty() and not scene.line.is_empty() and not scene.title.is_empty(), "Daeun opening missing " + lang)
 			places[scene.place] = true
+			var photos := {"beats":[], "images":[], "titles":[], "aftermath":[], "opening":scene}
+			GameState.flags["daeun_romance_started"] = true
+			GameState.cast["daeun"] = {"met":true,"stage":"honest_together"}
+			const PAGES := preload("res://systems/LifePaths.gd")
+			GameState.flags[PAGES.BOOK] = {"daeun2":{"week":212,"pick":0}}
+			PAGES._notebook({"id":"with_daeun","title":"base"}, photos)
+			_expect(photos.get("keepsake_index", 0) == 1 and photos.titles == [scene.title, PAGES.title("daeun")], "photo title leaked onto the preceding memory")
 			_expect(REVIEW._opening("daeunEnd0","ordinary_life").is_empty(), "wrong ending")
 		_expect(places.size()==3, "Daeun opening repeated")
 		GameState.flags.daeun_divorced = true

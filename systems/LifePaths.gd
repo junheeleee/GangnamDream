@@ -320,7 +320,7 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 	if chosen != "":
 		lead = line(_page(chosen)+"After")
 		if not str(work.get("margin", "")).is_empty():
-			lead += " " + work.margin
+			lead += "\n" + work.margin
 		# A named ending still owns its story and unlock. The player titles
 		# the notebook. A sale, a collapse or a rare finale keeps its headline.
 		if neutral or ending.id in ["with_daeun","jiyeon_man","late_call","sangchul_reckoning",
@@ -354,7 +354,7 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 			work["keepsake_index"] = 1
 			work.beats.push_front(opening.line)
 			work.images.push_front(opening.place)
-			work.titles.push_front(ending.title)
+			work.titles.push_front(opening.title)
 	if book().has("open"):
 		work.aftermath.append(line("sign") % [line(trade()+("Role" if pick("open")==0 else "PartnerRole")), LocaleManager.format_whole_won(earnings())])
 		if working(): work.aftermath.append(line("margin") % LocaleManager.format_whole_won(equity_value()))
