@@ -608,6 +608,27 @@ func _check_full_run_session() -> void:
 		inv.process_month(NewsManager.generate_monthly_news())
 	_expect((GameState.price_history.get("kospi_etf", []) as Array).size() == 30,
 		"the full-run chart does not keep its months")
+	board._select("kospi_etf")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_expect(board._chart_button.visible, "missing detailed chart")
+	var before := _focus_key()
+	var funds: float = GameState.money
+	await _pad_press(JOY_BUTTON_Y)
+	if board._detail != null:
+		var detail: Control = board._detail
+		_expect(detail.has_focus() and detail._cursor == 599, "chart did not open on the last close")
+		await _pad_press(JOY_BUTTON_DPAD_LEFT)
+		_expect(detail._cursor == 598, "candle cursor")
+		await _pad_press(JOY_BUTTON_RIGHT_SHOULDER)
+		_expect(detail._bars.size() == 120 and detail._cursor == 119, "weekly cursor")
+		await _pad_press(JOY_BUTTON_RIGHT_SHOULDER)
+		_expect(detail._bars.size() == 30 and detail._cursor == 29, "monthly cursor")
+		await _pad_press(JOY_BUTTON_B)
+		_expect(board._detail == null and board.visible and before == _focus_key(), "focus after chart close")
+	else:
+		_expect(false, "chart shortcut")
+	_expect(GameState.money == funds and board.filled_orders() == 4, "chart submitted an order")
 	var cancel := InputEventAction.new()
 	cancel.action = "ui_cancel"
 	cancel.pressed = true

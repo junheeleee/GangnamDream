@@ -432,5 +432,264 @@
     "ja": "仲介の現場では、金利が動くとまず月々の利息を計算し直す。",
     "zh-CN": "在中介门店，利率一变就得重算买家每月的利息。",
     "zh-TW": "在仲介門市，利率一變就得重算買家每月的利息。"
+  },
+  "trading.tape.open": {
+    "ko": "차트 분석",
+    "en": "Chart",
+    "ja": "チャート",
+    "zh-CN": "图表",
+    "zh-TW": "圖表"
+  },
+  "trading.tape.day": {
+    "ko": "일봉",
+    "en": "Day",
+    "ja": "日足",
+    "zh-CN": "日线",
+    "zh-TW": "日線"
+  },
+  "trading.tape.week": {
+    "ko": "주봉",
+    "en": "Week",
+    "ja": "週足",
+    "zh-CN": "周线",
+    "zh-TW": "週線"
+  },
+  "trading.tape.month": {
+    "ko": "월봉",
+    "en": "Month",
+    "ja": "月足",
+    "zh-CN": "月线",
+    "zh-TW": "月線"
+  },
+  "trading.tape.latest": {
+    "ko": "최근 시세",
+    "en": "Latest",
+    "ja": "直近",
+    "zh-CN": "最新行情",
+    "zh-TW": "最新行情"
+  },
+  "trading.tape.period": {
+    "ko": "기간",
+    "en": "Period",
+    "ja": "期間",
+    "zh-CN": "周期",
+    "zh-TW": "週期"
+  },
+  "trading.tape.move": {
+    "ko": "이동",
+    "en": "Move",
+    "ja": "移動",
+    "zh-CN": "移动",
+    "zh-TW": "移動"
+  },
+  "trading.tape.page": {
+    "ko": "한 화면씩",
+    "en": "Page",
+    "ja": "ページ",
+    "zh-CN": "翻页",
+    "zh-TW": "翻頁"
+  },
+  "trading.tape.o": {
+    "ko": "시가",
+    "en": "Open",
+    "ja": "始値",
+    "zh-CN": "开盘",
+    "zh-TW": "開盤"
+  },
+  "trading.tape.h": {
+    "ko": "고가",
+    "en": "High",
+    "ja": "高値",
+    "zh-CN": "最高",
+    "zh-TW": "最高"
+  },
+  "trading.tape.l": {
+    "ko": "저가",
+    "en": "Low",
+    "ja": "安値",
+    "zh-CN": "最低",
+    "zh-TW": "最低"
+  },
+  "trading.tape.c": {
+    "ko": "종가",
+    "en": "Close",
+    "ja": "終値",
+    "zh-CN": "收盘",
+    "zh-TW": "收盤"
+  },
+  "trading.tape.v": {
+    "ko": "거래량",
+    "en": "Volume",
+    "ja": "出来高",
+    "zh-CN": "成交量",
+    "zh-TW": "成交量"
+  },
+  "trading.tape.gold": {
+    "ko": "골든크로스",
+    "en": "Golden cross",
+    "ja": "ゴールデンクロス",
+    "zh-CN": "金叉",
+    "zh-TW": "黃金交叉"
+  },
+  "trading.tape.dead": {
+    "ko": "데드크로스",
+    "en": "Death cross",
+    "ja": "デッドクロス",
+    "zh-CN": "死叉",
+    "zh-TW": "死亡交叉"
+  },
+  "trading.tape.failure": {
+    "ko": "전고점 돌파 후 밀림",
+    "en": "Back below prior high",
+    "ja": "高値更新後に反落",
+    "zh-CN": "突破前高后回落",
+    "zh-TW": "突破前高後回落"
+  },
+  "trading.tape.panic": {
+    "ko": "매도 급증",
+    "en": "Heavy selling",
+    "ja": "売り急増",
+    "zh-CN": "抛压陡增",
+    "zh-TW": "賣壓驟增"
+  },
+  "trading.tape.spike": {
+    "ko": "거래량 급증",
+    "en": "Volume spike",
+    "ja": "出来高急増",
+    "zh-CN": "放量",
+    "zh-TW": "爆量"
+  },
+  "trading.tape.rel": {
+    "ko": "직전 %s 평균 대비 거래량",
+    "en": "Volume vs. prior %s average",
+    "ja": "直前%sの平均出来高比",
+    "zh-CN": "较前%s平均成交量",
+    "zh-TW": "相對前%s平均成交量"
+  },
+  "trading.tape.high": {
+    "ko": "최근 %s 최고가 대비",
+    "en": "Distance from %s high",
+    "ja": "直近%sの高値比",
+    "zh-CN": "较近%s最高价",
+    "zh-TW": "相對近%s最高價"
+  },
+  "trading.tape.share": {
+    "ko": "최근 %s 양봉 거래량 비중",
+    "en": "%s share of volume on up bars",
+    "ja": "直近%sの陽線の出来高比率",
+    "zh-CN": "近%s阳线成交量占比",
+    "zh-TW": "近%s陽線成交量占比"
+  },
+  "trading.tape.study": {
+    "ko": "투자 수업 또는 투자 감각 25",
+    "en": "Investment lesson or investing skill 25",
+    "ja": "投資の授業か投資センス25",
+    "zh-CN": "投资课程或投资直觉25",
+    "zh-TW": "投資課程或投資直覺25"
+  },
+  "trading.tape.work": {
+    "ko": "애널리스트 또는 투자 감각 40",
+    "en": "Analyst or investing skill 40",
+    "ja": "アナリストか投資センス40",
+    "zh-CN": "分析师或投资直觉40",
+    "zh-TW": "分析師或投資直覺40"
+  },
+  "trading.tape.network": {
+    "ko": "PB 상담 또는 투자 정보 입수",
+    "en": "Meet a banker or get a stock tip",
+    "ja": "PBに相談か投資情報を入手",
+    "zh-CN": "咨询私人银行家或获得投资消息",
+    "zh-TW": "諮詢私人銀行家或取得投資訊息"
+  },
+  "trading.tape.earnings": {
+    "ko": "실적주",
+    "en": "Earnings",
+    "ja": "業績連動株",
+    "zh-CN": "业绩股",
+    "zh-TW": "績優股"
+  },
+  "trading.tape.theme": {
+    "ko": "테마주",
+    "en": "Thematic",
+    "ja": "テーマ株",
+    "zh-CN": "题材股",
+    "zh-TW": "題材股"
+  },
+  "trading.tape.value": {
+    "ko": "가치주",
+    "en": "Value",
+    "ja": "バリュー株",
+    "zh-CN": "价值股",
+    "zh-TW": "價值股"
+  },
+  "trading.tape.squeeze": {
+    "ko": "수급 급변",
+    "en": "Speculative",
+    "ja": "需給急変",
+    "zh-CN": "资金异动",
+    "zh-TW": "籌碼異動"
+  },
+  "trading.tape.index": {
+    "ko": "지수 추종",
+    "en": "Index",
+    "ja": "指数連動",
+    "zh-CN": "指数跟踪",
+    "zh-TW": "指數追蹤"
+  },
+  "trading.tape.crypto": {
+    "ko": "가상자산",
+    "en": "Crypto",
+    "ja": "暗号資産",
+    "zh-CN": "加密资产",
+    "zh-TW": "加密資產"
+  },
+  "trading.tape.income": {
+    "ko": "배당형",
+    "en": "Income",
+    "ja": "分配型",
+    "zh-CN": "分红型",
+    "zh-TW": "配息型"
+  },
+  "trading.tape.leverage": {
+    "ko": "레버리지",
+    "en": "Leveraged",
+    "ja": "レバレッジ",
+    "zh-CN": "杠杆",
+    "zh-TW": "槓桿"
+  },
+  "trading.tape.empty": {
+    "ko": "다음 시세 갱신부터 일별 기록이 쌓입니다.",
+    "en": "Daily records start at the next price update.",
+    "ja": "次の価格更新から日々の取引を記録します。",
+    "zh-CN": "下次行情更新时开始记录每日交易。",
+    "zh-TW": "下次行情更新時開始記錄每日交易。"
+  },
+  "trading.tape.span_day": {
+    "ko": "20일",
+    "en": "20-day",
+    "ja": "20日",
+    "zh-CN": "20日",
+    "zh-TW": "20日"
+  },
+  "trading.tape.span_week": {
+    "ko": "20주",
+    "en": "20-week",
+    "ja": "20週",
+    "zh-CN": "20周",
+    "zh-TW": "20週"
+  },
+  "trading.tape.span_month": {
+    "ko": "20개월",
+    "en": "20-month",
+    "ja": "20か月",
+    "zh-CN": "20个月",
+    "zh-TW": "20個月"
+  },
+  "trading.tape.warmup": {
+    "ko": "기록 %d개 더 필요",
+    "en": "More bars needed · %d",
+    "ja": "あと%d本必要",
+    "zh-CN": "还需%d根K线",
+    "zh-TW": "還需%d根K線"
   }
 }

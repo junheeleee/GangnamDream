@@ -14,6 +14,7 @@ var _asset_id := ""
 var _closes := PackedFloat64Array()
 var _avg_price := 0.0
 var _title := Label.new()
+var _head := HBoxContainer.new()
 var _plot := Control.new()
 var _legend := HFlowContainer.new()
 
@@ -25,7 +26,9 @@ func _ready() -> void:
 	add_theme_constant_override("separation", 6)
 	_title.add_theme_font_size_override("font_size", 16)
 	_title.add_theme_color_override("font_color", CLOSE)
-	add_child(_title)
+	add_child(_head)
+	_title.size_flags_horizontal = SIZE_EXPAND_FILL
+	_head.add_child(_title)
 	_plot.custom_minimum_size = Vector2(224, 104)
 	_plot.size_flags_vertical = SIZE_EXPAND_FILL
 	_plot.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -97,10 +100,14 @@ func _price(value: float) -> String:
 	return LocaleManager.format_whole_won(roundi(value))
 
 
-func _month(index: int) -> String:
+func last_month() -> int:
 	var last_update := int(GameState.flags.get("monthly_economy_turn", GameState.turn))
 	var age_months := floori((GameState.turn - 1) / 4.0) - floori((last_update - 1) / 4.0)
-	var month_index := int(GameState.year) * 12 + int(GameState.month) - 1 - age_months - (_closes.size() - 1 - index)
+	return int(GameState.year) * 12 + int(GameState.month) - 1 - age_months
+
+
+func _month(index: int) -> String:
+	var month_index := last_month() - (_closes.size() - 1 - index)
 	return "%04d.%02d" % [floori(month_index / 12.0), posmod(month_index, 12) + 1]
 
 

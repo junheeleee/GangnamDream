@@ -259,3 +259,7 @@ PR #114가 `content/events*`, `locale/ui_*`, 원장(`full_game_localization.json
 |`tradeStart`, `tradeStart0`|매수만 47주, 확정 매도 없음. “첫 주문 옆에도, 마지막 주문 옆에도 기사 제목을 적어 놨다. 언제 팔지는 안 적었다.”를 검토해 주세요.|
 |`date`, `signal_d`, `rice_0`, `rice_1`, `cross_1`|검토 자료 알림 뒤 행동이 “화면을 뒤집었다”로 번역됩니다. 휴대폰을 주머니에 넣는 동작이 맞을지, 사과하는 상대와 일본어 형 호칭까지 확인해 주세요.|
 |`arc_y4_family_partner_collision`, `arc_y4_year_close_jiyeon`|본편에서 ‘오늘은 내가 혼자 답할 자리로 남기겠다’는 ‘오늘은 나 혼자 다녀올게요’가 더 자연스러워 보입니다. 보관 원고의 ‘검증할 수 없어요’와 ‘실제 행동’도 재사용 전 다듬어 주세요. 현재 지연 전용 4년 차 초안 다섯 건은 발동시키지 않습니다.|
+
+## 투자 화면 용어 검수 요청 · 2026-12-16
+
+[차트](../queue_archive/ORDER-839-CHART.md)와 `locale/trading_bank.json`의 `trading.tape.*` 5언어를 봐 주세요. 일·주·월 단위와 양봉 거래량 비중, 고점 돌파 후 밀림, 해금 조건 위주입니다. 서사 변경은 없습니다.

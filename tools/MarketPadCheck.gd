@@ -56,6 +56,7 @@ func _ready() -> void:
 	await rooms()
 	await lobby()
 	await vip_match()
+	await chart_analysis()
 	await frames(35)
 	await _release_audio_for_exit()
 	await preload("res://tools/AudioMixClock.gd").drain(get_tree())
@@ -924,3 +925,52 @@ func vip_match() -> void:
 	GameState.turn = turn
 	GameState.year = date[0]
 	GameState.month = date[1]
+
+
+func chart_analysis() -> void:
+	seed(7004)
+	GameState.start_new_game()
+	GameState.flags[FLOW_PAD.STATE_KEY] = {"profile": FLOW_PAD.PROFILE_FULL}
+	GameState.flags["investment_lesson_1"] = true
+	await open_surface("TradingFloor", 31_000_000)
+	var market: Node = surface.inv
+	for i in 60:
+		GameState.turn = i*4 + 4
+		GameState.week_of_month = 4
+		GameState.year = 2026 + floori(i/12.0)
+		GameState.month = i%12+1
+		market.process_month(NewsManager.generate_monthly_news())
+		if i == 42: market.buy_asset("samsung", 5_000_000)
+	GameState.current_job = {"id":"job_07"}
+	GameState.flags["pb_access"] = true
+	surface._select("samsung")
+	await frames(8)
+	var original := key()
+	var money: float = GameState.money
+	expect(surface._chart_button.is_visible_in_tree(), "chart access")
+	await capture("broker")
+	await press(JOY_BUTTON_Y)
+	var detail: Control = surface._detail
+	if detail == null:
+		expect(false, "chart did not open")
+		return
+	expect(detail.has_focus() and detail._cursor == 1199, "end of chart")
+	await capture("daily")
+	await wobble(JOY_AXIS_LEFT_X)
+	await press(LEFT)
+	expect(detail._cursor == 1198, "chart step")
+	await wobble(JOY_AXIS_TRIGGER_LEFT)
+	expect(detail._cursor == 1126, "chart page")
+	await press(JOY_BUTTON_RIGHT_SHOULDER)
+	expect(detail._cursor == 225, "week containing day")
+	await capture("weekly")
+	await press(JOY_BUTTON_RIGHT_SHOULDER)
+	expect(detail._cursor == 56 and detail.has_focus(), "month containing week")
+	await press(OK_PAD)
+	expect(detail._cursor == 59, "jump to latest")
+	await capture("monthly")
+	await press(BACK)
+	expect(surface._detail == null and key() == original and surface.visible, "chart focus return")
+	expect(surface.filled_orders() == 0 and GameState.money == money, "chart placed order")
+	surface._on_close()
+	await close_surface()

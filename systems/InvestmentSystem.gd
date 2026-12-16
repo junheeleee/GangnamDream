@@ -1,5 +1,6 @@
 extends Node
 
+const TAPE := preload("res://systems/MarketTape.gd")
 const PORTFOLIO_MATH := preload("res://systems/BranchBeats.gd")
 
 const TRADING_SESSION := preload("res://systems/TradingSession.gd")
@@ -206,7 +207,7 @@ func process_month(news_items):
 		GameState.market_context["news_lead"] = _lead_items(news_items)
 		publish_desk(GameState.market_context, GameState.market_prices, news_items)
 	for asset in DataRegistry.assets:
-		_update_asset(asset, price_news)
+		_update_asset(asset, price_news, FULL_STORY_FLOW.is_full_run())
 	_record_price_history()
 	_apply_dividends()
 	_check_margin_calls()
@@ -399,7 +400,7 @@ func _roll_cycle():
 	if not FULL_STORY_FLOW.is_full_run():
 		GameState.add_log(LocaleManager.ui("시장 국면 전환: %s", "Market cycle shifted: %s") % _cycle_display_name(cycle), "market")
 
-func _update_asset(asset, news_items):
+func _update_asset(asset, news_items, record_session := false):
 	var id = str(asset.get("id", ""))
 	var old_price = float(GameState.market_prices.get(id, asset.get("initial_price", 10_000.0)))
 	var volatility = float(asset.get("volatility", 0.1))
@@ -454,6 +455,8 @@ func _update_asset(asset, news_items):
 	if not burst_range.is_empty():
 		total_change = -randf_range(float(burst_range[0]), float(burst_range[1]))
 	var new_price = max(10.0, old_price * (1.0 + total_change))
+	if record_session:
+		TAPE.record(asset, old_price, new_price, news_bias, cycle_bias + greed_bias + listed_effect, FULL_RUN_PRICE_HISTORY_MONTHS)
 	GameState.market_prices[id] = new_price
 	price_updated.emit(id, new_price, (new_price - old_price) / max(old_price, 0.01))
 
