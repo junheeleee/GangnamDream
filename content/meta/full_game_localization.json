@@ -118306,6 +118306,210 @@
       "events:arc_y5_first_table:/title": {
         "source_sha256": "3b2fd455c69d230e67948046c8342aab378980362c78b2976bce1c7efe7e97ea",
         "target_sha256": "2d662fce159997d5be1212b3befa02f347e51726b0ebe752b3e28865ab546f30"
+      },
+      "ui:계산 손님:/계산 손님": {
+        "source_sha256": "9576a660943924dd5a5759ab58cab9fccac6cf6f5118e9b58af37cc6a348c6ed",
+        "target_sha256": "f8f3832818126d5f437ed7cd47847f6a9aecfeeaed4e39d9aa5d6e160ccd9b73"
+      },
+      "ui:저기요, 계산이요.:/저기요, 계산이요.": {
+        "source_sha256": "87952952924fcb171a481c4219842c1d6ec14d316336c361c688596d6d9ebc70",
+        "target_sha256": "6782db914dae5d8917adc7e6835797946b27b19797a57b0185a27e3ac0eb628e"
+      },
+      "ui:빠르게 스캔한다:/빠르게 스캔한다": {
+        "source_sha256": "da346f742622dfa987b3c07a7c75ec58b78901074c1ceef9bfd3c4014a1d3362",
+        "target_sha256": "db15d40d47b3ef6cb467d8990bf2b38097a0d6cd04eaeaddacbf508a14ef6940"
+      },
+      "ui:점장이 빠른 응대 기록을 보고 성과수당 2천 원을 붙였다.:/점장이 빠른 응대 기록을 보고 성과수당 2천 원을 붙였다.": {
+        "source_sha256": "f70c6bf6614a0edc78fe6b16bc522f60ed19eb8315405a1e9fb4acf2c4051e35",
+        "target_sha256": "2e094c1427542c7cb98ffead8c1fbd6b400188d32970f27e4e26707df643b901"
+      },
+      "ui:\"잠깐만요\" 다른 손님 먼저:/\"잠깐만요\" 다른 손님 먼저": {
+        "source_sha256": "faa3c3db36a9a9bad340fbff7a245e38aadf2c2bd86d18452ec3911802e7aa15",
+        "target_sha256": "32b28e449fee72fa496bd18b1ae5ec254a892e25e55a5cfb44f79ef1624898d0"
+      },
+      "ui:손님은 한숨을 쉬며 기다렸다.:/손님은 한숨을 쉬며 기다렸다.": {
+        "source_sha256": "d16869be312c8ce0b5c019838bbe93e0051418d5be5fa94aa9f900bcfd8f4116",
+        "target_sha256": "5b0fb67097e25770a0281d36f9a75a1b2789879243cdd7b8d30d008c5ad0fe06"
+      },
+      "ui:화를 내는 손님:/화를 내는 손님": {
+        "source_sha256": "2f00e9a49bceef162588c6192e9bf238f5c5db183fa86b7c7326b70c7d81dcaf",
+        "target_sha256": "1f27ea03f331c45894367d74aa14acd2c5bdec095854f960558b405cc8de153f"
+      },
+      "ui:야! 왜 이렇게 느려!:/야! 왜 이렇게 느려!": {
+        "source_sha256": "e1f250750f6c1eb10bb71fafd27f21641fdffcd2f91fe7e9ef54828ac8ee9e7b",
+        "target_sha256": "c63c6d67b1f6352443b0e3e3925c71b884623c7ad2020ef9e34282275a88635b"
+      },
+      "ui:\"죄송합니다\" 차분히 대응:/\"죄송합니다\" 차분히 대응": {
+        "source_sha256": "749020042139e42cb1b05e464af8fb94ffa075c3cba98fa59f67e5cf86b8f709",
+        "target_sha256": "42857a6caaf01b84823416523130ac8205895611120b4a138e832fc7ebcc9c50"
+      },
+      "ui:간신히 진정됐다.:/간신히 진정됐다.": {
+        "source_sha256": "577cdc407c933db31d537b974f926fcf056b97c6e0533d6c97c0c880b6e601b7",
+        "target_sha256": "336433735951fe9594b301a64915918e202c7c99ac0fa910bbcf2f5babbafc74"
+      },
+      "ui:\"많이 기다리셨죠. 바로 계산해 드릴게요\":/\"많이 기다리셨죠. 바로 계산해 드릴게요\"": {
+        "source_sha256": "7b2fda2979d203577ffe3c3ce3bd1be145fc258e5702e1c94c9b55cf603c9017",
+        "target_sha256": "8284c225250d84db8e0d541c0d971cf0024665bbb20fb0630a99246c3a70799b"
+      },
+      "ui:손님은 미안했다며 팁 천 원을 계산대에 두고 갔다.:/손님은 미안했다며 팁 천 원을 계산대에 두고 갔다.": {
+        "source_sha256": "f8c7c6ffe929666a97117c7d74e5ac9d5f4eee1b6d5eee415485f5d3d47d8093",
+        "target_sha256": "862d98dff7ad4ac9cc6dcd1f8087280fd016f1467cf0948f92f79badb7c8f1a0"
+      },
+      "ui:무시하고 다른 손님 먼저:/무시하고 다른 손님 먼저": {
+        "source_sha256": "fcf8a18db931fac667ef265480063f2ce6baa50ea58bb7a1250a47be2c580674",
+        "target_sha256": "1a153ba1498d8b9896e71a9cf7ec6923f80940c0ae89e59e29e621ba3a4fcb80"
+      },
+      "ui:손님은 점장에게 항의하겠다고 했다.:/손님은 점장에게 항의하겠다고 했다.": {
+        "source_sha256": "e469911936d1e88bc45a93932bfe3eafbbe263c517fd3fe41e1a5424b6880ebe",
+        "target_sha256": "25aa41c4c5aaae943ff0c2dd483c799b56da22e044f092d097d24e1f437e9db3"
+      },
+      "ui:단골 할머니:/단골 할머니": {
+        "source_sha256": "9b44a0877ad5a8ca81380c32773a8a04a2ca0b714ab6b14ef3b9096e9bcc2d03",
+        "target_sha256": "1d0d1220c89a31ff5ddee85c9c5511a3dc6e6f9df85b14364a6897354c4d7f09"
+      },
+      "ui:총각, 오늘 대타예요? 나는 매일 이 시간에 오는데.:/총각, 오늘 대타예요? 나는 매일 이 시간에 오는데.": {
+        "source_sha256": "77702553ae8794312b39c1b9c5eb32136eaa48a712ba5f6168d0eb3d255c0570",
+        "target_sha256": "fe14e945f788861cc245bc4756ce052e92f9ab9098150b4678236ede8b78a6c0"
+      },
+      "ui:반갑게 인사하며 응대한다:/반갑게 인사하며 응대한다": {
+        "source_sha256": "ab6ffb6a207fe4dbbb360909f8ed65434b5af26a7a65869c06da2eea034eb15a",
+        "target_sha256": "3d6cadff3071006b72ee20d14699abdb25da2ea3d68ef1b2f6ea55c5bc101e25"
+      },
+      "ui:세뱃돈 같은 거라며 주셨다.:/세뱃돈 같은 거라며 주셨다.": {
+        "source_sha256": "95fe330e68547d06db7d21dd0c1b5ecbed5bb2076c45171f97b4cf058b98709c",
+        "target_sha256": "8728a4ef132106164df09f5849e4ed8509df840b543e126af9cd818fa5d41e4c"
+      },
+      "ui:바쁜 척 빠르게 처리한다:/바쁜 척 빠르게 처리한다": {
+        "source_sha256": "55febb45583012ba61c57b5bd176b58ee303a04c84af3c0e8efe84f0c0746e29",
+        "target_sha256": "0bc39f80a1d23ddcc03abd831de24e8db68ea58fb5acd00669a5c6033c35cdf8"
+      },
+      "ui:섭섭해하셨다.:/섭섭해하셨다.": {
+        "source_sha256": "3a57935e56c05f8480caf20f7652472bc60ebc3bd33dbb30813880c9d7257dc9",
+        "target_sha256": "de6f2f313b3be449ee1ab1fb50b2e9b60b03ef8711f37a34d697d17ba095b78d"
+      },
+      "ui:취한 손님:/취한 손님": {
+        "source_sha256": "5fec7309be2fc936645888b4af16f35e98b4e64ba32b064aa23914a81c1344dd",
+        "target_sha256": "8d520e215657bf368b658fc6b5fb8a39d034c945c545edfdb7d96bda65a17b82"
+      },
+      "ui:야... 소주 어디 있어요?:/야... 소주 어디 있어요?": {
+        "source_sha256": "c2f79f104fb13a2a52920bb368d46f2df96ac7e670cbec56b28605e829229845",
+        "target_sha256": "597702d3fda4fa6fe1e7e9ba044b635993bfd869df0ed691d19bfbc240b04a77"
+      },
+      "ui:친절하게 안내한다:/친절하게 안내한다": {
+        "source_sha256": "21f22bf0ebefff047b09aa2b9a264812dd576e24a726d5f138d9e4693af9d81c",
+        "target_sha256": "de50ed3d7ef59a163a6c40466558b58406cb5547a1370c29c7094db68caa76ac"
+      },
+      "ui:고맙다며 갔다.:/고맙다며 갔다.": {
+        "source_sha256": "88a70509800ece0141b83ce065ec56766f629aa0d9d44ed409125b5ad083fdda",
+        "target_sha256": "2896e956e2a6ab1686ca1bdb6c3c6b979edfbffa86922b2044dbabf023c681cb"
+      },
+      "ui:\"많이 드신 것 같은데, 물도 같이 찾으세요?\":/\"많이 드신 것 같은데, 물도 같이 찾으세요?\"": {
+        "source_sha256": "a76d829f5a01e07ed276951b411cc54713c654be9cad1b497828beda7bb73647",
+        "target_sha256": "f8002189d4630f1bf309449aa02254224292f8d99d0280b1bf38e264e7655675"
+      },
+      "ui:손님은 고맙다며 2천 원을 계산대에 두고 갔다.:/손님은 고맙다며 2천 원을 계산대에 두고 갔다.": {
+        "source_sha256": "b63d3535530dc955a1ab5206fba91a17e2b5723e5cb3d774ce2d9fbe0b829e13",
+        "target_sha256": "65d7b3150faec6bffbeb2f3bea03a9f0fd5055b984a397f02983cacb86314b76"
+      },
+      "ui:못 본 척한다:/못 본 척한다": {
+        "source_sha256": "429e82596400eb525ada05b052cb487913d02af787ad662a52ab5eb3d9c04aa9",
+        "target_sha256": "2a878a7599f671e191c9cf60818018a073a07740a32c96633bebfa9de22f7684"
+      },
+      "ui:손님은 혼자 한참 매장을 헤맸다.:/손님은 혼자 한참 매장을 헤맸다.": {
+        "source_sha256": "51b81140111991978479734315476bb7d67eb77654a1b33c88baa5c2b477f3e5",
+        "target_sha256": "31482ace6fdfc960dc6faf357b024bbf0414511aa72d11cf91d5a7baa3199ecd"
+      },
+      "ui:교환 손님:/교환 손님": {
+        "source_sha256": "dcc415e73696a9253aaf21517f52069174b6a59e5263269b7c39440ef794b005",
+        "target_sha256": "c9d4f8c74a039a796b04fc29eac77a61b8bbe5a2a0a3e618a83164ff3f569c6e"
+      },
+      "ui:이거 어제 샀는데 불량이에요.:/이거 어제 샀는데 불량이에요.": {
+        "source_sha256": "03e1a032aae78d197f5aed00726c1f0b49c2618d3e0e0e6336f1296f52606a2b",
+        "target_sha256": "ae0662ecd4c9b145fa010dbfd447786d9f16ed678712dab9047129a1b0be6272"
+      },
+      "ui:영수증 확인 후 즉시 교환:/영수증 확인 후 즉시 교환": {
+        "source_sha256": "32fcfed3cd6d67d0869fabe7132700cbb674136faa4254da8342c0865c5a4084",
+        "target_sha256": "2ceded7dd05f555e96efdcfccc757848eb9e83f647f2aa357d7bd9cc1cf7106e"
+      },
+      "ui:점장이 교환 기록을 확인하고 성과수당 2천 원을 붙였다.:/점장이 교환 기록을 확인하고 성과수당 2천 원을 붙였다.": {
+        "source_sha256": "cda236f9c8a0893536060ac35bf96f83488d77915aabac8c4862a99c98beaf53",
+        "target_sha256": "c2f4c9a6e832febb4ea257846358bf695fb44f9d67192adca23f1775022993dc"
+      },
+      "ui:점장에게 물어봐야 한다고 설명:/점장에게 물어봐야 한다고 설명": {
+        "source_sha256": "d9dfd66f3eebec3741dc63cd3be79e0e564589044157d44b42a9f9cd7deb5162",
+        "target_sha256": "02bb28b7e9a52b8534fe86d231a0a2633e15799d5b9e2d1a9bc37458531c0fcb"
+      },
+      "ui:손님은 기다려야 한다며 불만을 보였다.:/손님은 기다려야 한다며 불만을 보였다.": {
+        "source_sha256": "3680be76977f08f16492e9c7ac05e3f3fa6960defafbf76b2ec055cd873fc632",
+        "target_sha256": "23f80c02e1fa97a8336a07872b4bdeb4e704cbb9536cf1208b3cc4b26a19ff3c"
+      },
+      "ui:택배 손님:/택배 손님": {
+        "source_sha256": "6b41f9ea07e7ebdb2dd40468a6b35fc8771e2ccceabc8dac1ba5e5480f5cd7b4",
+        "target_sha256": "f9ba642e3a8e21b852df9713b5aa5d978f688d47d5a9314efc58115d829fcdf0"
+      },
+      "ui:택배 여기 맡겼는데요.:/택배 여기 맡겼는데요.": {
+        "source_sha256": "71d0bceed0816137224c724baff0b5073d59f8a3c461ce3f46aae1a5d01faa62",
+        "target_sha256": "124787c4c86d39f80315fbf3ecaba3ca8721ab21a56a0f75aafa299d3267a627"
+      },
+      "ui:등록번호 확인 후 찾아준다:/등록번호 확인 후 찾아준다": {
+        "source_sha256": "a89591fc2b2a4885cc19828d3a3180e319dbd72674a716d62b793d28d14d3ec2",
+        "target_sha256": "1318a79031636e2267b5427352c017cf46d373f6e5529281ee9ee91ab39976ba"
+      },
+      "ui:손님은 고맙다며 팁 천 원을 두고 갔다.:/손님은 고맙다며 팁 천 원을 두고 갔다.": {
+        "source_sha256": "6c6ef1a12dd3e342b111da9f09cc397115324646712851f2d54c7d059e2b9e3b",
+        "target_sha256": "0fa5a0c591dff8ddf692f85dde6ed0b05a03235ddd5d3b7b8781ccfaa85aad56"
+      },
+      "ui:뒤에 있을 거라고 알아서 찾으라 한다:/뒤에 있을 거라고 알아서 찾으라 한다": {
+        "source_sha256": "cbe7b8273da1532b44c4317af50a7ba4ff4075c5a0c90467690bfc0ec8d0ca02",
+        "target_sha256": "4b05686c112e4e2d54218c1fd4328e174692c6f187515581ac6542c112b0038a"
+      },
+      "ui:손님은 불만스러운 표정으로 택배를 찾았다.:/손님은 불만스러운 표정으로 택배를 찾았다.": {
+        "source_sha256": "aee5769d4a4e87b0ce511ed3f1d56c674259f97f572af2b0914a47dbd3158a00",
+        "target_sha256": "74a5ceaa14e690535cd1ffc7b2e1b25f931a39a26a20f7e07ed225a4d8599ca1"
+      },
+      "ui:포인트 손님:/포인트 손님": {
+        "source_sha256": "3f8f98ec2e13b49a1957debc50c2609fc528d54e15f114d18157b8a949b74a90",
+        "target_sha256": "b33f8a15f0c7f49e1c90f44ce1f0af82d43b7d0b0d207e5fb89a83bdfc2147bc"
+      },
+      "ui:포인트 카드요! 이거 적립됐어요?:/포인트 카드요! 이거 적립됐어요?": {
+        "source_sha256": "0cc1d945986904db0a72c9e455afaed3dbc9cc99f2b47b44782b2e769c2fa765",
+        "target_sha256": "5972a478e40c2c8ed457d4fa1ba518a607526f9365ca1856e4f6c4125c3a3c5a"
+      },
+      "ui:영수증 보고 재적립 처리:/영수증 보고 재적립 처리": {
+        "source_sha256": "f01e4db79277c497417de0cb99748fdc7560360f7ece26b2e0aa71e51a219d81",
+        "target_sha256": "971e068ac2c2e5c644c0cb127ac979420bf7a8973f00c64ce90d6c444f94668a"
+      },
+      "ui:점장이 사후 적립 기록을 보고 성과수당 천 원을 붙였다.:/점장이 사후 적립 기록을 보고 성과수당 천 원을 붙였다.": {
+        "source_sha256": "ebf8122c163df089affe7ceff42ccaae504ed636b166f671115031a14926a80e",
+        "target_sha256": "4d3b2c02cbd4f3ec2a83ea9b7f5ca9c02fd700ca0dab078e5eaeea73f141d2df"
+      },
+      "ui:\"계산 전에 말씀해 주셔야 해요\":/\"계산 전에 말씀해 주셔야 해요\"": {
+        "source_sha256": "8593bd2cf2f23cc5bd848d3fe781dc38614e13f3e35939d80b2fd6ed443f0473",
+        "target_sha256": "109d703bc5d7436a41bed62d01a561ecfbff6c2f94527f76dec18aa2ef427955"
+      },
+      "ui:손님은 다시 오지 않겠다며 나갔다.:/손님은 다시 오지 않겠다며 나갔다.": {
+        "source_sha256": "a96a4e611ee338afc481cfedb43428de94d07f87e4a419b3a323939e23ec085a",
+        "target_sha256": "7795ff79f3cd3c5f0bceccd5ffce96127f454d77e5ab8bb4b3d59f4d013266ce"
+      },
+      "ui:상품 위치를 묻는 손님:/상품 위치를 묻는 손님": {
+        "source_sha256": "a1a0605f1e2854ed12d2d17ad1e3155937d01eb7703df47e4ab4a04f57b37046",
+        "target_sha256": "f79b3d64fea212134ed966d2959800ded048f00b76f24eac2ad27cf64719854b"
+      },
+      "ui:저기, 삼각김밥 어디 있어요?:/저기, 삼각김밥 어디 있어요?": {
+        "source_sha256": "1267fe34e62e1c4e19a5ef0fe380a25c327fb3e78efd901b9bc0665fbd5360d8",
+        "target_sha256": "7e25924f9b9fe1f5ebf49b3d1a83e318b005bd013674357ecd86325ca6c05290"
+      },
+      "ui:진열대까지 함께 가서 안내한다:/진열대까지 함께 가서 안내한다": {
+        "source_sha256": "116a89150f080f8dc68dca6c64aecd72e2e22b80f84f70742462b94278ba3661",
+        "target_sha256": "e9cd3380c0b6d214b5d6fb5ec8cd92b32073db2e77738962b2484c1f08f79cde"
+      },
+      "ui:방향만 손으로 가리킨다:/방향만 손으로 가리킨다": {
+        "source_sha256": "0949d0dbd63878d75c4bcbeb4fdb2aea69dde9ebcb2e5ca6ad720ecf6fac31dd",
+        "target_sha256": "da92a55a118691d61c273769e19b3222e4e036d052334744dab7b9cf9d540922"
+      },
+      "ui:찾아갔다.:/찾아갔다.": {
+        "source_sha256": "f1621e4984b2a21c55ccbe44d9f439e0823520909793625170d87182c8bf153a",
+        "target_sha256": "19dd0486ad94925a9581dca54c7a209582ccbf2b72a010287a42c251ac77d44b"
       }
     },
     "zh-CN": {
@@ -243097,7 +243301,7 @@
       }
     }
   },
-  "accepted_sha256": "288c778cfba3e5722a14894ba1e406243c8677d6781d5421144628cadd806712",
+  "accepted_sha256": "58c540f5b73277f55756a694f784dc72d0bb17564d5cc1498a7a8b57000a5700",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
