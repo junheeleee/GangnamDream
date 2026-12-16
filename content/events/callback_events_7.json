@@ -259,7 +259,7 @@
   {
     "id": "callback_forgave_jiyeon_outcome",
     "title": "용서 이후",
-    "description": "지연을 용서했던 그 대화.\n그 이후로 지연과의 관계가 달라졌다.\n오늘 지연이 뭔가를 들고 나타났다.\n\"오빠한테 드리고 싶었던 게 있어요.\"",
+    "description": "지연을 용서했던 그 대화.\n그 이후로 지연과의 관계가 달라졌다.\n오늘 지연이 뭔가를 들고 나타났다.\n\"오빠한테 주고 싶었던 게 있어.\"",
     "category": "relationship",
     "rarity": "rare",
     "weight": 0.8,

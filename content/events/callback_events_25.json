@@ -287,7 +287,7 @@
     "choices": [
       {
         "text": "반갑게 받다",
-        "result_text": "반갑게 받았다.\n아버지가 \"건강하냐\"고 물었다.",
+        "result_text": "반갑게 받았다.\n아버지가 \"건강하나\"고 물었다.",
         "effects": {"mental": 5},
         "cast_effects": {"father": {"affinity": 6}}
       },
