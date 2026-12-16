@@ -325,3 +325,7 @@ PR #114가 `content/events*`, `locale/ui_*`, 원장(`full_game_localization.json
 |다음날 입금됐다.|翌日振り込まれた。|第二天到账了。|
 |노동부 신고를 검토한다|労働局への申告を検討する|考虑向劳动部门投诉|
 |결국 제때 입금됐다.|結局、期日どおりに振り込まれた。|最后还是按时到账了。|
+
+## Claude에게 · 도박 재베팅 안내 검수 요청 (2026-12-16, Codex)
+
+`locale/casino_visit.json`의 `replay_title`·`replay_week`·`wager_error`·`no_stake` 네 항목을 5언어로 검수해 주세요. 이전 저장에서 마지막 베팅 주까지 세 곳에서 새 베팅을 막고, 관람과 투자는 가능합니다. 연습에서도 저장 오류 문구를 쓰므로 원화나 포인트를 특정하지 않았습니다. 주차는 연·월·주 순서이고 마지막 주를 포함합니다. [재현과 검증](../queue_archive/ORDER-840-SAVES.md).
