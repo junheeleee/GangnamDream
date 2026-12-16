@@ -54,23 +54,23 @@ FATHER_P0_YEAR_CLOSE = (
 W190_PRESERVED_SHA256 = {
     "ko": {
         "arc_y4_year_close_daeun": "2d5557cbc1f5e23e068db2ef2081d9d68eeae9b42cc3f9db86540422aaf28609",
-        "arc_y4_year_close_unattached": "19a9abf51425bc2e11c52d86cad4e9cf383c2e6ad960d722c139b4bedad3dae7",
+        "arc_y4_year_close_unattached": "485acffd53980dc3c916fea379b6e7402b6c815589f15f151e63808c1b1d42eb",
     },
     "en": {
         "arc_y4_year_close_daeun": "d21486841305cd7e5bf836e96fa7db2e74542c01ead20f435651aa078280d93e",
-        "arc_y4_year_close_unattached": "7c34e21e676329e1a4be86192468467d057e27dfe98b7728b44f0063f44e98b5",
+        "arc_y4_year_close_unattached": "2c26669b321f5ad07ef0d934c7e35fb2a540c3b9310275a6ccdeabc5927f04fc",
     },
     "ja": {
         "arc_y4_year_close_daeun": "a1d233746b280721ce777772a925fc8fd66127610e0b5ea0997f480c9d02da0b",
-        "arc_y4_year_close_unattached": "ea99ba03c05ca70ad43faf01cd5b73933dda1995d8899ee8abaf673465839f2f",
+        "arc_y4_year_close_unattached": "56803089556514501d5ca161f3c605f1769e4f5a45db2da3cb46e9c411516946",
     },
     "zh-CN": {
         "arc_y4_year_close_daeun": "6dc42817453f819b2ce43e8ec519d009144e02d1a1ef12bac8b6891f5265933e",
-        "arc_y4_year_close_unattached": "1caeaca8d131313180734e32e336dc04db1cf7a295d2fad461f5a7ace2644a03",
+        "arc_y4_year_close_unattached": "39507809d3c5c10f792e0a5c2a7ee327dd9e6e21a029cf0c474105b347508f14",
     },
     "zh-TW": {
         "arc_y4_year_close_daeun": "1e9df176cec9ea97d911ec060f2927e0472d00b60777c0ed29d635e32e266cf3",
-        "arc_y4_year_close_unattached": "0ade994149964945fac1bc9e13c56465cbb24fa57a1c2381e33d4b80684280c6",
+        "arc_y4_year_close_unattached": "423cc04ba6538d69266d0434ac3e5f48e25ebaa7a11e503624cff4be1a936232",
     },
 }
 

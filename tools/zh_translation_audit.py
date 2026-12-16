@@ -7689,6 +7689,7 @@ MIDGAME_SOURCE_KIND = {
     "7714592166adcfbfc7aa7332632dbc66d1664706507014e723deda952a8dd400": "mingi_send",
     "6d75c197890bbd733a12fe284084d2d12c3acc6a5a5e6fd4d983342c643f61af": "mingi_invite",
     "28c3ebcb7932ca1c95902380122471c8241d05a8fe50bcd4de5efb7a674d96e1": "mingi_invite",
+    "9f73f9e5ef207aa6cc7b2e3ed80a61df345505665de5ad2976db5c79aa0ef223": "mingi_invite",
     "f6ff3209f37b64b8bede8a6e151ab2e2adf602f6d013cfb56b576636055c6d60": "mingi_invite_title",
     "f66faca22a524b1b64a2d01a94fc1ef8be466175c674efe14e1a23765a1a1985": "win_title",
     "9a56b269fb481cfbae250df1ab9fa1756391c4b3f3c5acd218e551b39804e7cb": "one_move",
