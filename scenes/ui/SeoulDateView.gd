@@ -1,4 +1,5 @@
 extends Control
+const JIYEON_SPEECH := preload("res://systems/JiyeonSpeech.gd")
 ## The fair owns the return focus. Only the active page handles navigation.
 signal closed
 const MODEL:=preload("res://systems/SeoulDate.gd")
@@ -159,10 +160,10 @@ func _start(focus: String="mine") -> void:
 	_label(MODEL.t(pid+"Rule"),18,DIM)
 	if now.get("at",0)==week:
 		focus="again" if focus in ["mine","hers"] else focus
-		_button("again",CITY.line("again")+"    ·    "+MODEL.t(pid+"Pick"+str(now.lead)),_play.bind(now.lead))
+		_button("again",CITY.line("again")+"    ·    "+MODEL.t(JIYEON_SPEECH.pick_key(pid,int(now.lead))),_play.bind(now.lead))
 	else:
-		_button("mine",MODEL.t(pid+"Pick0"),_play.bind(0))
-		_button("hers",MODEL.t(pid+"Pick1"),_play.bind(1))
+		_button("mine",MODEL.t(JIYEON_SPEECH.pick_key(pid,0)),_play.bind(0))
+		_button("hers",MODEL.t(JIYEON_SPEECH.pick_key(pid,1)),_play.bind(1))
 	_collection()
 	_button("back",K.line("back"),_back)
 	buttons.get(focus,buttons.back).grab_focus()

@@ -1,6 +1,10 @@
 extends Node
 ## 5년차 영화 편성(목표에서 먼 판): 실제로 남은 사람만 M53 국밥집·M55 병실에 앉는지 확인한다.
 
+const SPEECH := preload("res://systems/JiyeonSpeech.gd")
+const VISITS := preload("res://systems/StoryVisits.gd")
+const MONTH := preload("res://systems/MonthVisits.gd")
+const SEOUL_DATE := preload("res://systems/SeoulDate.gd")
 const MainGameScript = preload("res://scenes/MainGame.gd")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const Y5 := preload("res://systems/YearFiveFilm.gd")
@@ -23,12 +27,13 @@ func _ready() -> void:
 	_check_localized()
 	_check_sinchon_walk()
 	_check_autumn()
+	_check_speech()
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("YEAR_FIVE_FILM_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("YEAR_FIVE_FILM_CHECK_OK hyunsu=4 father=4 petition=5 near_goal=1 route=2 readers=5 coda=5 localized=15 walk_endings=20 autumn=13 memories=20x5")
+	print("YEAR_FIVE_FILM_CHECK_OK hyunsu=4 father=4 petition=5 near_goal=1 route=2 readers=5 coda=5 localized=15 walk_endings=20 autumn=13 memories=20x5 speech=gate,cafe,remote,Seoul,replay")
 	get_tree().quit(0)
 
 
@@ -336,3 +341,126 @@ func _first_key(id: String) -> String:
 
 func _fail(message: String) -> void:
 	_failures.append(message)
+
+
+func _speak_at(week: int, id: String, option: int) -> void:
+	GameState.turn = week
+	var event: Dictionary = DataRegistry.find_event(id)
+	if not GameState.apply_choice(event, event.choices[option]):
+		_fail("speech choice could not be applied " + id)
+
+
+func _check_speech() -> void:
+	var story := preload("res://scenes/StoryMode.gd").new()
+	const DATE_LINE := "arc_jiyeon_wedding_night_choice"
+	const TALK := "arc_y4_marriage_talk"
+	_fresh()
+	var base: Dictionary = DataRegistry.find_event(DATE_LINE)
+	var original: Dictionary = base.duplicate(true)
+	var early: Dictionary = story._localized_story_event("jiyeon_world_gap")
+	if not "오늘 좀 멋있었어요." in early.choices[0].result_text:
+		_fail("Jiyeon spoke too soon")
+	_speak_at(95, "arc_jiyeon_05_epilogue", 0)
+	if not GameState.event_log.back().get(SPEECH.POLITE, false):
+		_fail("missing early message register")
+	GameState.flags.arc_y4_marriage_talk_seen = true
+	GameState.turn = 220
+	if SPEECH.close_now() or SPEECH.pick_key("jiyeon", 1) != "jiyeonPick1":
+		_fail("year or future talk alone changed speech")
+	for option in [1, 2]:
+		_fresh()
+		_speak_at(165, VISITS.SEOUL, option)
+		if SPEECH.close_now() or story._spoken_event(base, false) != original:
+			_fail("distance or silence opened the intimate reading")
+	_fresh()
+	_speak_at(193, VISITS.FEELINGS, 1)
+	if SPEECH.close_now():
+		_fail("ignored invitation")
+	_fresh()
+	_speak_at(193, VISITS.FEELINGS, 0)
+	if not SPEECH.close_now() or VISITS.local_partner(196) != "jiyeon":
+		_fail("café late start")
+	# The café route has no office relocation. It can still produce a genuine pair of photos.
+	if MONTH.offer("jiyeon", 196) != "":
+		_fail("late start borrowed the office visit")
+	GameState.flags[MONTH.TRAILS.KEY] = {
+		MONTH.TRAILS.key("jiyeon", 0, 0): [196, 0],
+		MONTH.TRAILS.key("jiyeon", 0, 1): [200, 0],
+	}
+	if MONTH.offer("jiyeon", 200) != "" or MONTH.offer("jiyeon", 204) != MONTH.TRAILS.prompt("jiyeon", 0):
+		_fail("late start missing the following month's photo invitation")
+	GameState.flags.jiyeon_left = true
+	if MONTH.offer("jiyeon", 204) != "":
+		_fail("photo invitation after breakup")
+	_fresh()
+	_speak_at(110, VISITS.DEPART, 0)
+	_speak_at(145, VISITS.CALL, 1)
+	if SPEECH.close_now() or MONTH.offer("jiyeon", 148) != "hello":
+		_fail("phone call opened speech before reunion")
+	var before: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize()))
+	_speak_at(165, VISITS.SEOUL, 2)
+	GameState.load_from_dict(before)
+	if SPEECH.close_now():
+		_fail("restored pre-reunion")
+	_speak_at(165, VISITS.SEOUL, 0)
+	var reunion: Dictionary = GameState.event_log.back().duplicate(true)
+	if not SPEECH.close_now() or not "기다릴게." in reunion.result:
+		_fail("no transition at the gate")
+	if MONTH.offer("jiyeon", 168) != "sound" or VISITS.local_partner(168) != "" or not "들려?" in MONTH.line("didcall"):
+		_fail("distance and speech must be independent")
+	_speak_at(193, VISITS.RETURN, 0)
+	if VISITS.local_partner(196) != "" or VISITS.local_partner(200) != "jiyeon":
+		_fail("Seoul date opened in announcement month or never opened")
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		for lead in 2:
+			var key := SPEECH.pick_key("jiyeon", lead)
+			if key != "jiyeonPickClose" + str(lead) or SEOUL_DATE.t(key).is_empty():
+				_fail("date lead or replay " + lang)
+			if SPEECH.pick_key("daeun", lead) != "daeunPick" + str(lead):
+				_fail("Daeun date inherited Jiyeon register")
+		var local: Dictionary = story._localized_story_event(DATE_LINE)
+		var tease: String = local.choices[1].text
+		if (lang == "ko" and "없네." not in tease) or (lang == "ja" and "静かだね" not in tease):
+			_fail("switching language during an intimate scene " + lang)
+	LocaleManager.set_language("ko")
+	var echo: Dictionary = story._localized_story_event(VISITS.VERDICT)
+	if "저 좀 이상한 사람이죠?" not in echo.choices[2].result_text:
+		_fail("old text rewritten by intimacy")
+	if not "기다려 줘" in story._localized_story_event(TALK).choices[1].text:
+		_fail("marriage follow-up")
+	if not SPEECH.live(VISITS.WEDDING).is_empty() or base != original:
+		_fail("father-in-law or shared source changed")
+	var verdict: Dictionary = DataRegistry.find_event(VISITS.VERDICT)
+	var captured: Array = story._live_gallery_selector_matches(verdict)
+	var projected: Dictionary = story._spoken_event(verdict, false)
+	GameState.turn = 228
+	if not GameState.apply_choice(projected, projected.choices[1]):
+		_fail("leave choice")
+	var after: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize()))
+	GameState.load_from_dict(after)
+	var last: Dictionary = GameState.event_log.back()
+	if SPEECH.close_now() or not last.get(SPEECH.RECORD, false) or last.get("choice_index") != 1:
+		_fail("goodbye lost choice or continued intimacy")
+	if story._spoken_event(verdict, true) != projected or story._spoken_event(verdict, false) != verdict:
+		_fail("resumed result and subsequent encounters")
+	if not GameState.event_log.any(func(row): return row.event_id == VISITS.SEOUL and row.result == reunion.result):
+		_fail("history changed")
+	story._read_only_replay = true
+	story._gallery_replay_snapshot = {"selector_matches":{VISITS.VERDICT:captured}}
+	if story._spoken_event(verdict, false) != projected:
+		_fail("replay lost intimacy after separation")
+	_fresh()
+	if SPEECH.close_now():
+		_fail("new game inherited speech")
+	GameState.flags.jiyeon_romance_started = true
+	if not SPEECH.close_now():
+		_fail("legacy save without receipts")
+	story._gallery_replay_snapshot = {}
+	if story._spoken_event(verdict, false) != verdict:
+		_fail("old gallery inferred register from current save")
+	story._read_only_replay = false
+	GameState.flags.daeun_romance_started = true
+	if SPEECH.close_now() or story._localized_story_event(TALK) != DataRegistry.find_event(TALK):
+		_fail("Daeun marriage scene")
+	story.free()

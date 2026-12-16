@@ -114,7 +114,7 @@ static func offer(pid: String, week: int, include_prints:=true) -> String:
 	if not rows.is_empty() and rows.back().week==week: return ""
 	if pid=="jiyeon":
 		if channel=="busan": return _distance(week,rows)
-		if V.partner()!="jiyeon" or not GameState.flags.get("arc_jiyeon_year5_return_seen",false): return ""
+		if V.partner()!="jiyeon": return ""
 	if pid=="daeun" and not V.daeun_live(): return ""
 	if pid=="father" and not GameState.flags.get("arc_minjun_first_call_seen",false): return ""
 	if pid=="mother" and week<=24: return ""
@@ -126,6 +126,9 @@ static func offer(pid: String, week: int, include_prints:=true) -> String:
 	if include_prints and channel=="local" and pid in ["jiyeon","daeun"]:
 		var invitation:=TRAILS.invitation(pid,week)
 		if invitation!="": return invitation
+	# The café route can share prints too, but only the office route has the
+	# stationery-shop errand. Its invitation mentions moving the office.
+	if pid=="jiyeon" and not GameState.flags.get("arc_jiyeon_year5_return_seen",false): return ""
 	var page := pid
 	if channel=="phone" and pid in ["daeun","hyunsu","jaehyuk","sangchul"]: page += "Phone"
 	if channel=="care": page="care"

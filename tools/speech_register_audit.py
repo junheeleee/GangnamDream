@@ -295,9 +295,9 @@ CONTRACTS: dict[str, dict[str, Any]] = {
         "file": "arc_year3_drama.json",
         "required": [
             "그럼 강남에서 봐, 오빠. 꼭.",
-            "처음으로 존댓말이 사라진 문장",
+            "이번엔 내가 기다릴게.",
         ],
-        "forbidden": [],
+        "forbidden": ["처음으로 존댓말이 사라진 문장"],
     },
     "arc_jiyeon_father_records": {
         "file": "arc_web_crossbeams.json",
@@ -364,6 +364,85 @@ ENDING_CONTRACTS: dict[tuple[str, str], dict[str, list[str]]] = {
 }
 
 
+def check_intimate_lines(events: dict, errors: list[str]) -> None:
+    """Check authored variants without treating all Jiyeon scenes as intimate."""
+    locale = ROOT / "locale"
+
+    def read(name: str) -> dict:
+        return json.loads((locale / (name + ".json")).read_text(encoding="utf-8"))
+
+    readings = read("jiyeon_speech")
+    close = readings["jiyeon_plain_speech"]
+    polite = readings["jiyeon_polite_speech"]
+    if "오늘 좀 멋있었어요." not in polite.get("jiyeon_world_gap", {}).get("result_text0", {}).get("ko", ""):
+        errors.append("rooftop: missing early register")
+    for lang, question in (("ko", "저 좀 이상한 사람이죠?"), ("ja", "私、ちょっと変わった人ですよね？")):
+        first = polite["arc_jiyeon_05_epilogue"]["description"][lang]
+        quote = close["arc_jiyeon_verdict_decision"]["result_text2"][lang]
+        if question not in first or question not in quote:
+            errors.append(f"{lang}: old message must be quoted in its original voice")
+    languages = {"ko", "ja", "en", "zh-CN", "zh-TW"}
+    for event_id, fields in (*close.items(), *polite.items()):
+        if event_id not in events or not fields or not isinstance(fields, dict):
+            errors.append(f"invalid speech event {event_id}")
+            continue
+        base = events[event_id][1]
+        allowed = {"description": base["description"]}
+        for key, text in base.get("description_if_known", {}).items():
+            allowed[f"known/{key}"] = text
+        for n, choice in enumerate(base["choices"]):
+            for name in ("text", "result_text"):
+                if name in choice:
+                    allowed[f"{name}{n}"] = choice[name]
+        for key, translations in fields.items():
+            if key not in allowed or not isinstance(translations, dict) or not translations:
+                errors.append(f"{event_id}: unknown or empty speech field {key}")
+                continue
+            for lang, text in translations.items():
+                if lang not in languages or not isinstance(text, str) or not text.strip():
+                    errors.append(f"{event_id}.{key}: invalid {lang} line")
+                elif text.count("{name}") != allowed[key].count("{name}"):
+                    errors.append(f"{event_id}.{key}: {lang} lost speaker placeholder")
+
+    for event_id, key, token in (
+        ("arc_y4_marriage_talk", "text1", "기다려 줘"),
+        ("arc_jiyeon_wedding_guest_list", "known/hyunsu_reconnected", "없어?"),
+        ("arc_jiyeon_wedding_guest_list_father_passed", "description", "없어?"),
+        ("arc_jiyeon_wedding_night_choice", "text1", "말이 없네."),
+        ("arc_jiyeon_wedding_night_choice", "result_text1", "말이 없네."),
+        ("arc_jiyeon_verdict_decision", "text1", "미안해."),
+        ("arc_jiyeon_verdict_decision", "result_text2", "지금도 그래."),
+        ("arc_y5_saturday_jiyeon", "result_text1", "살게."),
+        ("arc_y5_october_commute", "description", "뛰었어."),
+    ):
+        if token not in close.get(event_id, {}).get(key, {}).get("ko", ""):
+            errors.append(f"{event_id}.{key}: missing close reading {token}")
+    for untouched in ("arc_jiyeon_wedding_gap_decision", "jiyeon_mother",
+                      "arc_jiyeon_year4_seoul_daeun", "arc_jiyeon_year4_call"):
+        if untouched in close or polite.get(untouched, {}).get("description"):
+            errors.append(f"{untouched}: wrong recipient or before reunion")
+    for event_id, answer in (("arc_jiyeon_year4_seoul", "기다릴게."),
+                             ("arc_jiyeon_y5_feelings", "보고 싶었어.")):
+        for n, choice in enumerate(events[event_id][1]["choices"]):
+            if (answer in choice.get("result_text", "")) != (n == 0):
+                errors.append(f"{event_id}[{n}]: first reply on wrong route")
+    for field in flatten_strings(polite):
+        if any(word in field for word in ("오빠", "オッパ", "Oppa", "oppa")):
+            errors.append("premature intimate address in the polite reading")
+    date = read("seoul_date")
+    for n in range(2):
+        key = f"jiyeonPickClose{n}"
+        if set(date.get(key, {})) != languages or not all(date[key].values()):
+            errors.append(f"missing date choice {key}")
+        elif "요." in date[key]["ko"] or "지연 씨" not in date[f"jiyeonPick{n}"]["ko"]:
+            errors.append(f"{key}: date registers mixed")
+    phone = read("month_visits")
+    for key, token in (("askhello", "나네요."), ("didbag", "아직이요."),
+                       ("didcall", "들려?"), ("didletter", "그랬어.")):
+        if token not in phone[key]["ko"]:
+            errors.append(f"{key}: distance contact register changed")
+
+
 def main() -> int:
     try:
         events = load_events(EVENT_ROOT)
@@ -428,6 +507,7 @@ def main() -> int:
                     f"{language}:{ending_id}: forbidden fragment remains: {fragment}"
                 )
 
+    check_intimate_lines(events, errors)
     if errors:
         print("SPEECH_REGISTER_AUDIT_FAIL")
         for error in errors:
@@ -439,7 +519,7 @@ def main() -> int:
         f"events_ko={len(events)} events_en={len(events_en)} "
         f"event_contracts={len(CONTRACTS)} "
         f"ending_contracts={len(ENDING_CONTRACTS)} "
-        "daeun=polite jiyeon=staged minjun=polite"
+        "daeun=polite jiyeon=staged minjun=mutual_after_acceptance"
     )
     return 0
 
