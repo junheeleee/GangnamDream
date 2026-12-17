@@ -489,7 +489,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 			work.titles.append(note.title)
 			work.images.append(CONSEQUENCES.HOME)
 		CONSEQUENCES.FIFTH.close(shown, decisions)
-		var extra := CONSEQUENCES.VISIT.ending(shown.get("id",""),decisions)
+		var extra: Dictionary = CONSEQUENCES.VISIT.ending(shown.get("id",""),decisions)
 		if not extra.is_empty():
 			work.beats.append(extra.text)
 			work.titles.append(extra.title)

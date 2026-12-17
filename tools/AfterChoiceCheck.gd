@@ -15,6 +15,7 @@ func _ready() -> void:
 		for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
 	_saturday()
+	_coat()
 	_check_threads()
 	_night_calls()
 	_jiyeon_week()
@@ -219,6 +220,7 @@ func _saturday() -> void:
 			var slot := 1 if road == "solo" else 0
 			_expect(AFTER.commit(163,FOUR.PLAN,slot) == FOUR.line(road+"_start"), "plan " + road)
 			_expect(AFTER.commit(163,FOUR.PLAN,slot) == "", "duplicate plan")
+			_returns(road,pick)
 			if road == "job":
 				# A pre-update Saturday keeps its generic instructions and result.
 				GameState.flags[AFTER.BOOK][FOUR.PLAN].erase("case")
@@ -636,3 +638,107 @@ func _jiyeon_week() -> void:
 		_expect(not GameState._chapter4_bill_payment_available(bill,bill.choices[0]), "already paid")
 	LocaleManager.set_language(old)
 	DataRegistry.reload()
+
+
+# Each pass starts with an actual Saturday selection. No later contact or
+# notebook entry can be inferred just from a matching job or ending ID.
+func _returns(road: String, act: int) -> void:
+	const V := AFTER.VISIT
+	const FOUR := AFTER.FOUR
+	var snapshot := GameState.flags.duplicate(true)
+	var log_copy := GameState.event_log.duplicate(true)
+	var cash: float = GameState.money
+	var path := road
+	if road == "trade": path = "proof" if act == 0 else "rent"
+	if road == "bet": path = "bus"
+	var at: int = V.START[path]
+	if road in ["trade","bet","job"]:
+		GameState.turn = FOUR.WEEKS[road][0]
+		_expect(AFTER.commit(GameState.turn,FOUR.ACT,act) != "","missing paid or job origin "+path)
+	if road in ["trade","job"]:
+		GameState.turn = 180
+		_expect(AFTER.commit(180,AFTER.SUNDAY.INVITE,act) != "", "missing invitation "+path)
+	var start: Dictionary = GameState.flags[AFTER.BOOK].duplicate(true)
+	var ending := "late_call"
+	for first in 2:
+		for second in 2:
+			GameState.turn = at
+			GameState.flags[AFTER.BOOK] = JSON.parse_string(JSON.stringify(start))
+			var day := AFTER.scene(at)
+			_expect(day.get("route") == path and day.get("id") == V.OFFER,"wrong offer "+path)
+			_expect(AFTER.commit(at,V.OFFER,2) == "", "invalid pick")
+			_expect(AFTER.commit(at,V.OFFER,first) == V.line(path+str(first)+"Did"), "wrong first reply "+path)
+			_expect(AFTER.commit(at,V.OFFER,first) == "", "repeated offer "+path)
+			GameState.turn = 197
+			var b: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+			GameState.flags[AFTER.BOOK] = b
+			if not b.has(V.OFFER): continue
+			if road in ["trade","bet"]:
+				b[FOUR.PLAN].history[act].net += 1
+				_expect(AFTER.scene(197).get("id") != V.REPLY,"wrong settlement "+path)
+				b[FOUR.PLAN].history[act].net -= 1
+			if road == "job":
+				GameState.flags.job_started_turn = 191
+				_expect(AFTER.scene(197).get("id") != V.REPLY,"staff from a previous job")
+				GameState.flags.job_started_turn = 55
+			if road == "jiyeon":
+				GameState.event_log.append(_applied(FOUR.VISITS.RETURN,194,0))
+				GameState.flags.jiyeon_romance_started = true
+			if road in ["jiyeon","daeun"]:
+				var end_flag := "jiyeon_left" if road == "jiyeon" else "daeun_divorced"
+				GameState.flags[end_flag] = true
+				_expect(AFTER.scene(197).get("id") != V.REPLY,"called former partner "+road)
+				GameState.flags.erase(end_flag)
+			var item := path+str(first if second == 0 else 2)
+			_expect(AFTER.scene(197).get("choices",[]) == [V.line(path+str(first)+"Do"),V.line(path+"Other")], "no follow-up "+path)
+			_expect(AFTER.commit(197,V.REPLY,second) == V.line(item+"Reply"),"wrong outcome "+path)
+			GameState.turn = 232
+			_expect(AFTER.scene(232).get("id") != V.FINAL, "assumed a first page")
+			var goal := (first+second+act)%3
+			GameState.event_log.append(_applied(AFTER.FILM.FIRST_PAGE,1,goal))
+			var knee := (first+act)%3
+			GameState.event_log.append(_applied("story_knee_choice",1,knee))
+			for i in 3:
+				_expect((V.line("knee"+str(i)) in AFTER.scene(232).get("text","")) == (goal == 2 and knee == i),"false prologue memory")
+			_expect(AFTER.scene(232).get("text","").begins_with(V.line(item+"Later")),"missing memory "+item)
+			_expect(AFTER.commit(232,V.FINAL,act) == V.line("page"+str(goal)+str(act)), "wrong last action")
+			GameState.flags.full_story_ending_id = ending
+			_expect(V.ending(ending,b).is_empty(), "premature ending")
+			GameState.turn = 240
+			var saved: Dictionary = JSON.parse_string(JSON.stringify(b))
+			var final := V.ending(ending,saved)
+			_expect(final.get("text","").begins_with(V.line(item+"End")) and final.get("title") == V.line("page"+str(goal)+str(act)+"Title"), "wrong ending "+path)
+			_expect(V.ending("other",saved).is_empty(),"leaked ending "+path)
+			if saved.has(V.REPLY):
+				saved[V.REPLY].pick = 1-second
+				_expect(V.ending(ending,saved).is_empty(),"unearned keepsake "+path)
+			GameState.event_log.assign(log_copy)
+			GameState.flags.erase("full_story_ending_id")
+			if road == "jiyeon": GameState.flags.erase("jiyeon_romance_started")
+	_expect(GameState.money == cash, "replayed cash "+path)
+	GameState.flags = snapshot
+	GameState.turn = 163
+	_calendar()
+
+
+func _coat() -> void:
+	const V := AFTER.VISIT
+	for row in V.WORDS.data.values():
+		for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+			_expect(not str(row.get(lang,"")).strip_edges().is_empty(), "missing reply "+lang)
+	GameState.start_new_game()
+	GameState.flags[AFTER.BOOK] = {"door":{"week":77,"pick":0},"pocket":{"week":170,"pick":0}}
+	GameState.turn = 197
+	_expect(AFTER.scene(197).get("id") == "floor", "lost the older laundry visit")
+	GameState.turn = 232
+	GameState.event_log.append(_applied("arc_y5_october_counter",230,1))
+	_expect(AFTER.scene(232).get("id") == "place","lost the older library visit")
+	GameState.turn = 237
+	GameState.event_log.append(_applied("arc_y4_father_crisis_stabilized",188,0))
+	GameState.flags.father_passed = true
+	for pick in 2:
+		GameState.flags[AFTER.BOOK].change_return = {"week":225,"pick":pick}
+		var card := AFTER.scene(237)
+		_expect(AFTER.text("closing_quiet") in card.text and not AFTER.text("closing_stable") in card.text, "impossible reply")
+		_expect(card.text.ends_with(AFTER.text("closing_inside" if pick == 0 else "closing_outside")), "wrong side of door")
+

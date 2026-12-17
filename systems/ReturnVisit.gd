@@ -73,59 +73,65 @@ static func _goal() -> int:
 
 static func scene(week: int, book: Dictionary) -> Dictionary:
 	if week != GameState.turn or (week not in [197,232] and not START.values().has(week)): return {}
-	var f := _source(book)
-	if f.is_empty(): return {}
-	var path: String = f.route
+	var facts := _source(book)
+	if facts.is_empty(): return {}
+	var path: String = facts.route
 	var at: int = START[path]
 	if week == at:
-		if not FOUR._available(f.road,book[FOUR.PLAN],week): return {}
+		if not FOUR._available(facts.road,book[FOUR.PLAN],week): return {}
 		var memory := ""
-		if f.has("net"): memory = FOUR._caption({"week":f.at,"net":f.net})
-		if f.has("job"): memory = FOUR.THREAD.line(f.job+("a" if f.invite == "sheet" else "b"))
+		if facts.has("net"): memory = FOUR._caption({"week":facts.at,"net":facts.net})
+		if facts.has("job"): memory = FOUR.THREAD.line(facts.job+("a" if facts.invite == "sheet" else "b"))
 		var prompt := path+"Start"
-		if path == "bus": prompt += str(f.act)
-		if path == "job": prompt += str(f.answer)
-		return _day(OFFER,f,line(prompt),path+"A",path+"B",memory)
+		if path == "bus": prompt += str(facts.act)
+		if path == "job": prompt += str(facts.answer)
+		return _day(OFFER,facts,line(prompt),path+"A",path+"B",memory)
 	if week not in [197,232]: return {}
-	f.first = _read(book,OFFER,at,f)
-	if f.first < 0: return {}
+	facts.first = _read(book,OFFER,at,facts)
+	if facts.first < 0: return {}
 	if week == 197:
-		if not FOUR._available(f.road,book[FOUR.PLAN],week): return {}
-		var next := path+str(f.first)
-		return _day(REPLY,f,line(next+"Back"),next+"Do",path+"Other")
-	f.second = _read(book,REPLY,197,f)
-	if f.second < 0: return {}
-	f.goal = _goal()
-	if f.goal < 0: return {}
-	var page := "page"+str(f.goal)
-	var item := path+str(f.first if f.second == 0 else 2)
-	return _day(FINAL,f,line(item+"Later")+"\n\n"+line(page),page+"A",page+"B")
+		if not FOUR._available(facts.road,book[FOUR.PLAN],week): return {}
+		var next := path+str(facts.first)
+		return _day(REPLY,facts,line(next+"Back"),next+"Do",path+"Other")
+	facts.second = _read(book,REPLY,197,facts)
+	if facts.second < 0: return {}
+	facts.goal = _goal()
+	if facts.goal < 0: return {}
+	var page := "page"+str(facts.goal)
+	var item := path+str(facts.first if facts.second == 0 else 2)
+	var paragraphs := [line(item+"Later")]
+	if facts.goal == 2:
+		var knee := P.FILM.choice_receipt("story_knee_choice")
+		var action := P._index(knee.get("choice_index"),3)
+		if knee.get("turn") == 1 and action >= 0: paragraphs.append(line("knee"+str(action)))
+	paragraphs.append(line(page))
+	return _day(FINAL,facts,"\n\n".join(paragraphs),page+"A",page+"B")
 
 
 static func result(day: Dictionary, pick: int, record: Dictionary) -> String:
-	var f: Dictionary = day.source
-	record.merge(f)
+	var facts: Dictionary = day.source
+	record.merge(facts)
 	match day.id:
-		OFFER: return line(f.route+str(pick)+"Did")
-		REPLY: return line(f.route+str(f.first if pick == 0 else 2)+"Reply")
-		FINAL: return line("page"+str(f.goal)+str(pick))
+		OFFER: return line(facts.route+str(pick)+"Did")
+		REPLY: return line(facts.route+str(facts.first if pick == 0 else 2)+"Reply")
+		FINAL: return line("page"+str(facts.goal)+str(pick))
 	return ""
 
 
 static func ending(id: String, book: Dictionary) -> Dictionary:
 	if GameState.turn < 240 or id == "" or GameState.flags.get("full_story_ending_id") != id: return {}
-	var f := _source(book)
-	if f.is_empty(): return {}
-	f.first = _read(book,OFFER,START[f.route],f)
-	if f.first < 0: return {}
-	f.second = _read(book,REPLY,197,f)
-	f.goal = _goal()
-	if f.goal < 0 or f.second < 0: return {}
-	var last := _read(book,FINAL,232,f)
+	var facts := _source(book)
+	if facts.is_empty(): return {}
+	facts.first = _read(book,OFFER,START[facts.route],facts)
+	if facts.first < 0: return {}
+	facts.second = _read(book,REPLY,197,facts)
+	facts.goal = _goal()
+	if facts.goal < 0 or facts.second < 0: return {}
+	var last := _read(book,FINAL,232,facts)
 	if last < 0: return {}
-	var path: String = f.route
-	var page := "page"+str(f.goal)+str(last)
-	var echo := line(path+str(f.first if f.second == 0 else 2)+"End")
+	var path: String = facts.route
+	var page := "page"+str(facts.goal)+str(last)
+	var echo := line(path+str(facts.first if facts.second == 0 else 2)+"End")
 	var partner := S.VISITS.partner()
 	if not S._couple(book,id).is_empty():
 		echo += "\n"+line(partner+"Home")
