@@ -938,11 +938,11 @@
     "zh-TW": "一頁放不下，他刪去一半說明。“那段我看得最多了。”後輩又把它補了回來。"
   },
   "guide_end0": {
-    "ko": "맨 아래엔 민준이 헤맨 곳에만 밑줄이 남았다.",
-    "en": "The only underline left was where Minjun had stumbled.",
-    "ja": "下線が残ったのはミンジュンが迷った所だけだった。",
-    "zh-CN": "只在 Minjun 当初卡住的地方留着一道下划线。",
-    "zh-TW": "只在 Minjun 當初卡住的地方留著一道下划線。"
+    "ko": "후배가 고친 업무 순서표를 다시 펴 봤다. 밑줄 친 곳마다 민준이 두 번씩 물어본 기억이 났다.",
+    "en": "He opened the checklist his coworker had revised. Every underlined step was one he’d had to ask about twice.",
+    "ja": "あの日後輩が直した手順書を開いた。下線はどれもミンジュンが説明を聞いてもなお聞き返したところに引いてあった。",
+    "zh-CN": "他翻开后辈修改过的操作步骤。画了线的地方，全是 Minjun 听完还得再问一遍的地方。",
+    "zh-TW": "他翻開後輩改過的作業流程。畫線的地方，全是 Minjun 聽完還得再問一次的步驟。"
   },
   "guide_end1": {
     "ko": "민준이 지웠다 후배가 살린 문장만 글씨가 작았다.",
@@ -994,11 +994,11 @@
     "zh-TW": "影片下一條條多出回答。他把自己的也寫在最後。"
   },
   "try_end1": {
-    "ko": "재생을 누르면 민준이 헛기침하는 소리부터 났다.",
-    "en": "On playback the first sound was Minjun clearing his throat.",
-    "ja": "再生すると、まずミンジュンの咳払いが聞こえた。",
-    "zh-CN": "一点播放，先听到 Minjun 清了清嗓子。",
-    "zh-TW": "一點播放，先聽到 Minjun 清了清嗓子。"
+    "ko": "신입 교육 영상을 틀었다. 설명을 시작하기 전에 민준이 헛기침하는 소리부터 났다.",
+    "en": "The training video began with the sound of Minjun clearing his throat, just before his first line.",
+    "ja": "新人研修の動画を再生した。説明が始まる前に、まずミンジュンの咳払いが聞こえた。",
+    "zh-CN": "点开新员工培训视频，还没开始讲解，先听见 Minjun 清了清嗓子。",
+    "zh-TW": "點開新人訓練影片，還沒開始解說，就先聽見 Minjun 清了清喉嚨。"
   },
   "job_01": {
     "ko": "야간에 첫 손님이 택배를 찾으러 왔을 때였다. 이름은 같은데 박스가 두 개였다. 손님은 위에 있는 게 본인 거라고 했다.",
@@ -1043,11 +1043,11 @@
     "zh-TW": "又來了兩個同名包裹。這次後輩先把兩個箱子遠遠分開。"
   },
   "job_01_end": {
-    "ko": "후배가 새벽에 보낸 사진에는 빈 상자가 세 개였다. ‘이번엔 세 분이세요.’",
-    "en": "The dawn photo showed three empty boxes. “Three of them this time.”",
-    "ja": "明け方に届いた写真には空き箱が三つ。「今度は三人です」",
-    "zh-CN": "凌晨收到的照片里有三个空箱子。“这回是三位。”",
-    "zh-TW": "凌晨收到的照片里有三個空箱子。“這回是三位。”"
+    "ko": "후배가 택배 상자 셋을 나란히 놓고 사진을 찍어 보냈다. 받는 사람 이름은 셋 다 같았다. ‘선배님, 이번엔 세 분이에요. 수령 번호 다 확인했어요.’",
+    "en": "His coworker sent a photo of three parcels in a row, all bearing the same name. “Three different customers this time. I checked every pickup code.”",
+    "ja": "後輩が荷物を三つ並べた写真を送ってきた。宛名は全部同じだった。『先輩、今度は三人とも別人です。受取番号、全部確認しました』",
+    "zh-CN": "后辈发来一张照片，三个包裹摆成一排，收件人同名同姓。“前辈，这回是三个同名的客人。取件码我都核对过了。”",
+    "zh-TW": "後輩傳來一張照片，三件包裹排成一列，收件人同名同姓。「前輩，這次有三位客人同名。取件編號我都核對過了。」"
   },
   "job_03": {
     "ko": "거래처 두 곳에서 같은 날 같은 금액을 보냈다. 입금표엔 사장님 성만 달랑 찍혔다. 그 성도 같았다.",
@@ -1092,11 +1092,11 @@
     "zh-TW": "後輩第一次自己做完月結。就算總數對了，也要打電話跟客戶確認才敢走。"
   },
   "job_03_end": {
-    "ko": "후배가 입금표 대신 퇴근길 버스 창문을 찍어 보냈다. 아직 밖이 밝았다.",
-    "en": "Instead of a slip, the junior sent a view from the bus home. It was still light.",
-    "ja": "入金票の代わりに帰りのバスの窓が送られてきた。まだ外は明るかった。",
-    "zh-CN": "这次后辈发来的是下班路上的车窗。外面天还亮着。",
-    "zh-TW": "這次後輩發來的是下班路上的車窗。外面天還亮著。"
+    "ko": "‘월말 마감 끝났어요.’ 후배가 퇴근길 버스에서 창밖을 찍어 보냈다. 첫 마감 땐 거래처에 확인 전화를 하느라 늦었다더니, 오늘은 아직 해가 떠 있었다.",
+    "en": "“Just closed the books for the month.” The first time, his coworker had been stuck at work calling clients to check payments. In the photo from the bus home, the sun was still up.",
+    "ja": "『月末の締め、終わりました』。初めての締めの日は取引先に確認の電話をするまで帰れなかった後輩だ。添えられた帰りのバスの車窓の写真には、まだ日が差していた。",
+    "zh-CN": "“月底的账结完了。”第一次独自结账时，后辈得给客户打电话核实收款，迟迟下不了班。这回还发来一张从公交车上拍的照片，太阳还没落山。",
+    "zh-TW": "「月底的帳結完了。」第一次自己結帳時，後輩得打電話給客戶確認款項，遲遲下不了班。這回還傳來一張從公車上拍的照片，太陽還沒下山。"
   },
   "job_02": {
     "ko": "길 안내는 늘 아파트 뒤쪽에서 끝났다. 경비실에 물어보니 그 문은 밤 열 시면 잠긴다고 했다.",
@@ -1239,11 +1239,11 @@
     "zh-TW": "下次試卷上印了一行字，演算過程不用擦。"
   },
   "job_05_end": {
-    "ko": "연습 문제 한 장이 왔다. 마지막 줄만 유난히 넓었다.",
-    "en": "A practice sheet arrived. Its last line was unusually deep.",
-    "ja": "練習問題が届いた。最後の行だけやけに広かった。",
-    "zh-CN": "发来的练习卷最后一行留得格外宽。",
-    "zh-TW": "發來的練習卷最後一行留得格外寬。"
+    "ko": "후배가 만든 연습 문제 밑에 풀이를 적을 자리가 한 뼘이나 남아 있었다. ‘틀린 풀이도 지우지 마세요.’",
+    "en": "His colleague had left a hand’s breadth of space for students to show their work. “Even if you got it wrong, please don’t erase it.”",
+    "ja": "後輩の作った練習問題の下には、途中の計算を書く広い余白があった。『間違えた式も消さないでください』",
+    "zh-CN": "后辈出的练习题下留了一大块空白，专门给学生写解题过程。“算错了也请别擦掉。”",
+    "zh-TW": "後輩出的練習題下方留了一大塊空白，給學生寫解題過程。「算錯了也請別擦掉。」"
   },
   "job_06": {
     "ko": "오래된 휴대폰에서 결제 버튼을 두 번 누르면 주문서가 두 장 생겼다. 회사 컴퓨터에선 멀쩡했다.",
@@ -1288,11 +1288,11 @@
     "zh-TW": "新支付頁面上線前，後輩先翻出了舊手機。"
   },
   "job_06_end": {
-    "ko": "깨진 액정 위로 주문 한 건만 떴다. 사진 밑엔 ‘스무 번 눌렀어요’라고 적혀 있었다.",
-    "en": "One order on a cracked screen. The caption read, “I tapped twenty times.”",
-    "ja": "ひびの入った画面に注文は一件。「二十回押しました」とあった。",
-    "zh-CN": "裂开的屏幕上只有一笔订单。照片下写着“我按了二十次”。",
-    "zh-TW": "裂開的螢幕上只有一筆訂單。照片下寫著“我按了二十次”。"
+    "ko": "후배가 테스트하던 구형 휴대폰을 찍어 보냈다. ‘결제 버튼 스무 번 눌렀어요.’ 주문은 딱 한 건이었다.",
+    "en": "His teammate sent a photo of the old test phone. “I tapped Pay twenty times.” The screen showed a single order.",
+    "ja": "後輩がテストに使った古いスマホの写真を送ってきた。『決済ボタン、二十回押しました』。注文は一件だけだった。",
+    "zh-CN": "后辈把用来测试的旧手机拍给他看。“支付按钮我按了二十次。”屏幕上只有一笔订单。",
+    "zh-TW": "後輩傳來一張測試用舊手機的照片。「付款鍵我按了二十次。」螢幕上只有一筆訂單。"
   },
   "job_07": {
     "ko": "주가가 급락한 날, 보고서 첫 장엔 목표가가 그대로 남았다. 실적 전망을 고친 건 어제였다.",
@@ -1435,11 +1435,11 @@
     "zh-TW": "後輩站到隊尾一看，小字一個也看不清。"
   },
   "job_09_end": {
-    "ko": "새 안내문 앞장은 딱 세 줄이었다. 뒷장에도 글이 있다고 그중 한 줄을 썼다.",
-    "en": "The new cover had three lines. One told readers to turn over.",
-    "ja": "表は三行だけ。一行を「裏面もご覧ください」に使った。",
-    "zh-CN": "新版正面只有三行。有一行提醒大家翻面。",
-    "zh-TW": "新版正面只有三行。有一行提醒大家翻面。"
+    "ko": "후배가 고친 안내문은 맨 뒤에 서서도 첫 줄이 보였다. ‘뒷면에 준비 서류가 더 있습니다.’",
+    "en": "He could read the first line of his coworker’s new notice from the back of the room. “Please turn over for the rest of the documents you’ll need.”",
+    "ja": "後輩が直した案内は、一番後ろに立っても最初の一行が読めた。『必要書類の続きは裏面をご覧ください』",
+    "zh-CN": "后辈改过的告示，站在大厅最后面也能看清第一行。“所需材料还有几项，请翻到背面。”",
+    "zh-TW": "後輩改過的公告，站在大廳最後面也看得清楚第一行。「應備文件清單還有下頁，請翻面。」"
   },
   "job_10": {
     "ko": "햇빛이 잘 든다던 방에 오후 네 시가 되자 옆 건물 간판 그림자가 들이쳤다.",
@@ -1484,11 +1484,11 @@
     "zh-TW": "客戶把後輩的號碼給了朋友。對方問天黑後能不能看房。"
   },
   "job_10_end": {
-    "ko": "후배의 매물 사진엔 시계가 하나씩 찍혀 있었다.",
-    "en": "A clock appeared in each of the junior’s listings.",
-    "ja": "後輩の物件写真には必ず時計が写っていた。",
-    "zh-CN": "后辈的每张房源照片里都有一只钟。",
-    "zh-TW": "後輩的每張房源照片里都有一隻鐘。"
+    "ko": "후배가 보낸 방 사진이 두 장이었다. 같은 창문인데 오후 네 시 사진엔 옆 건물 간판 그림자가 방 안까지 길게 들어와 있었다.",
+    "en": "His colleague sent two photos of the same window. In the one taken at four, the sign next door cast a long shadow across the room.",
+    "ja": "後輩が送ってきた部屋の写真は二枚。同じ窓なのに、午後四時の一枚には隣のビルの看板の影が部屋の奥まで伸びていた。",
+    "zh-CN": "后辈发来两张房间的照片。拍的是同一扇窗，下午四点那张里，隔壁楼招牌的影子一直伸到房间深处。",
+    "zh-TW": "後輩傳來兩張房間的照片。拍的是同一扇窗，下午四點那張裡，隔壁大樓招牌的影子一路延伸到房裡。"
   },
   "job_11": {
     "ko": "첫 거래처가 새벽에 연락했다. 민준이 늘 직접 받던 번호로 이번엔 새 직원이 답해야 했다.",
@@ -1533,11 +1533,11 @@
     "zh-TW": "客戶指名找那個員工。轉完電話，他還在旁邊站了一會兒。"
   },
   "job_11_end": {
-    "ko": "새벽 연락처 맨 위에서 빠진 자기 이름을 민준은 한참 들여다봤다.",
-    "en": "He lingered over the gap where his name used to lead the night list.",
-    "ja": "夜間連絡先の先頭から自分の名が消えた跡を見つめた。",
-    "zh-CN": "他看了很久，夜班联系名单头一行不再是自己的名字。",
-    "zh-TW": "他看了很久，夜班聯繫名單頭一行不再是自己的名字。"
+    "ko": "새벽에 문제가 생기면 맨 먼저 민준에게 전화하던 거래처였다. 새 연락망 첫 줄엔 이제 그 직원 이름이 있었다.",
+    "en": "That client used to call Minjun first whenever something went wrong before dawn. His employee’s name was now at the top of their contact list.",
+    "ja": "明け方に何かあると真っ先にミンジュンに電話をくれた取引先だ。新しい連絡網の一番上には、あの社員の名前があった。",
+    "zh-CN": "那家客户以前凌晨出了状况，第一个电话总是打给 Minjun。现在，新联络表上排第一的是那位员工。",
+    "zh-TW": "那家客戶以前凌晨一出狀況，第一通電話總是打給 Minjun。現在新聯絡表上排第一的是那位員工。"
   },
   "job_12": {
     "ko": "영수증을 읽는 프로그램이 접힌 종이의 8을 3으로 읽었다. 담당자는 매달 같은 숫자를 손으로 고쳤다.",
@@ -1582,11 +1582,11 @@
     "zh-TW": "客戶問：“我每個月改的那些，現在去哪兒了？”後輩打開了頁面。"
   },
   "job_12_end": {
-    "ko": "후배의 시연은 언제나 영수증을 반으로 접는 데서 시작했다.",
-    "en": "The junior always began the demo by folding a receipt in half.",
-    "ja": "後輩の実演はいつも紙を二つ折りにする所から始まった。",
-    "zh-CN": "后辈每次演示都先把小票对折。",
-    "zh-TW": "後輩每次演示都先把小票對折。"
+    "ko": "후배는 시연할 때마다 영수증의 8 한가운데를 접었다 폈다. 화면에 3이 뜨는지 8이 뜨는지 민준도 몸을 앞으로 기울여 봤다.",
+    "en": "For every demo, his teammate creased the receipt right through the middle of an 8. Minjun leaned in to see whether the screen would show a 3 or an 8.",
+    "ja": "後輩は実演のたびにレシートの８の真ん中に折り目をつけて広げた。画面に出るのは３か８か。ミンジュンも身を乗り出した。",
+    "zh-CN": "每次演示，后辈都沿着小票上数字 8 的正中间折一下，再展开。屏幕上会显示 3 还是 8？Minjun 也凑近了看。",
+    "zh-TW": "每次示範，後輩都沿著收據上數字 8 的正中間摺一下，再攤開。螢幕上會顯示 3 還是 8？Minjun 也湊近了看。"
   },
   "job_13": {
     "ko": "길거리 인터뷰를 편집하다 보니 출연자 뒤로 교복 입은 학생 얼굴이 계속 잡혔다.",
@@ -1680,11 +1680,11 @@
     "zh-TW": "有位客戶簽字前起身走了。後輩勸他帶回家和家人再讀一遍。"
   },
   "job_14_end": {
-    "ko": "후배가 건넨 연습용 서류의 서명 칸에는 작은 물음표가 하나 찍혀 있었다.",
-    "en": "The sample policy had a tiny question mark on the signature line.",
-    "ja": "練習用の署名欄には小さな疑問符があった。",
-    "zh-CN": "练习用的签名栏里，有个小小的问号。",
-    "zh-TW": "練習用的簽名欄里，有個小小的問號。"
+    "ko": "후배가 연습용 서류에서 서명 칸을 짚었다. “여기 사인하시기 전에 보험금 안 나오는 경우부터 같이 볼까요?”",
+    "en": "His colleague pointed to the signature line on the practice form. “Before you sign here, shall we go over what the policy won’t cover?”",
+    "ja": "後輩が練習用の書類の署名欄を指した。「ここにサインする前に、保険金が出ない場合を一緒に確認しませんか」",
+    "zh-CN": "后辈指着练习表格上的签名栏。“签字之前，咱们先看看哪些情况保险公司不赔，好吗？”",
+    "zh-TW": "後輩指著練習表格上的簽名欄。「簽名前，我們先一起看有哪些情況不理賠，好嗎？」"
   },
   "job_15": {
     "ko": "거래처가 금요일 오전 아홉 시라고만 적어 보냈다. 서울에선 이미 목요일 밤이었다.",
@@ -1729,11 +1729,11 @@
     "zh-TW": "後輩安排的下一次會議，給兩邊都留出了午飯時間。"
   },
   "job_15_end": {
-    "ko": "후배의 메일 서명 밑에 서울 시각이 분 단위로 적혀 있었다.",
-    "en": "The junior’s email signature gave Seoul time to the minute.",
-    "ja": "後輩の署名の下にはソウルの時刻が分まで書かれていた。",
-    "zh-CN": "后辈的邮件签名下，首尔时间精确到分。",
-    "zh-TW": "後輩的郵件簽名下，首爾時間精確到分。"
+    "ko": "후배의 회의 안내 메일에는 이제 시각이 두 개씩 적혀 왔다. 서울 시간과 거래처 현지 시간.",
+    "en": "His colleague’s meeting invites now gave both times, one for Seoul and one for the client’s city.",
+    "ja": "後輩からの会議の案内には、ソウルと取引先の現地の時刻が並ぶようになった。",
+    "zh-CN": "后辈现在发会议通知，都会把首尔时间和客户当地时间并排写上。",
+    "zh-TW": "後輩現在寄會議通知，都會並列首爾時間和客戶當地時間。"
   },
   "job_01_first": {
     "ko": "첫 야간 근무 때 거스름돈을 두 번씩 셌다. 줄이 길어질수록 계산대 단추가 더 작아 보였다.",

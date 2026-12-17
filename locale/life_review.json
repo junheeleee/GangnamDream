@@ -21,11 +21,11 @@
     "zh-TW": "末班車開走後，外送員和夜班工人還會來這家小飯館吃飯。"
   },
   "map": {
-    "ko": "“새벽 두 시에도 밥을 줘요?” 문 앞에서 망설이는 사람들을 위해 길 안내를 붙이고 싶다고 했다.",
-    "en": "“You serve food at two?” The owner wants signs for people who hesitate at the door.",
-    "ja": "「夜中の二時でも？」入口で戸惑う人のため道案内を出したいそうだ。",
-    "zh-CN": "“凌晨两点还有饭吗？”老板想给门口犹豫的人挂块路牌。",
-    "zh-TW": "「凌晨兩點還有飯嗎？」老闆想給門口猶豫的人掛塊路牌。"
+    "ko": "“새벽 두 시에도 밥 먹을 수 있어요?” 골목까지 찾아와 놓고도 가게가 닫힌 줄 알고 돌아가는 손님이 있었다. 사장님이 길목에 안내판을 하나 달자고 했다.",
+    "en": "“Can I still get a meal at two in the morning?” Some people got as far as the alley and turned back, thinking the place was closed. The owner wanted a sign at the corner.",
+    "ja": "「夜中の二時でも食べられますか？」路地まで来て、もう閉まったと思って引き返す人もいた。店主が道の角に案内を出そうと言った。",
+    "zh-CN": "“凌晨两点还能吃上饭吗？”有客人都走到巷口了，以为店关了门，又折回去。老板想在路口立块牌子。",
+    "zh-TW": "「凌晨兩點還有飯吃嗎？」有客人都走到巷口了，以為店打烊了，又折回去。老闆想在路口立塊牌子。"
   },
   "map0": {
     "ko": "내가 그린 화살표 끝에 누가 국그릇을 그려 놨다.",
@@ -42,11 +42,11 @@
     "zh-TW": "街角多了一塊飯碗形的路牌。"
   },
   "proof": {
-    "ko": "그런데 늦게 온 손님들은 두 번이나 빈솥을 봤다. 사장님이 마지막 차 시간을 알아봐 달란다.",
-    "en": "Late customers found an empty pot twice. The owner needs the last bus times checked.",
-    "ja": "遅い客には二度も空の釜。店主が終バスの時刻を調べてほしいと言う。",
-    "zh-CN": "晚来的客人两次扑空。老板想找人核对末班车时间。",
-    "zh-TW": "晚來的客人兩次撲空。老闆想找人核對末班車時間。"
+    "ko": "막차 운행을 마친 기사님들이 왔을 땐 벌써 밥이 다 떨어졌다. 두 번이나 빈손으로 돌려보낸 사장님이 막차가 차고지에 몇 시에 들어오는지 알아봐 달라고 했다.",
+    "en": "Twice the drivers on the last run had arrived after the rice ran out. The owner asked what time the last bus pulled into the depot.",
+    "ja": "終バスの運転手さんたちが来たときには、ご飯がもうなかった。二度も手ぶらで帰してしまった店主に、終バスが車庫に入る時刻を調べてほしいと頼まれた。",
+    "zh-CN": "跑末班车的司机来吃饭时，米饭已经卖完了。连着两次让人白跑，老板托我打听末班车几点回车场。",
+    "zh-TW": "開末班車的司機來吃飯時，白飯已經賣完了。讓人白跑了兩次，老闆託我打聽末班車幾點回到車場。"
   },
   "proof0": {
     "ko": "정류장에서 재 보니 차고지까지 걸어서 17분이었다.",
@@ -63,11 +63,11 @@
     "zh-TW": "新時刻表的末班車下面用鉛筆寫著「步行十七分鐘」。"
   },
   "route": {
-    "ko": "“그 17분에 한 끼를 더 팔 수 있겠네.” 차고지까지 도시락을 나를 사람이 필요해졌다.",
-    "en": "“That’s time for one more meal.” Someone needs to take supper to the depot.",
-    "ja": "「その間にもう一食出せるね」車庫まで弁当を届ける人が要る。",
-    "zh-CN": "“这时间够再卖一份饭了。”车库的盒饭得有人送。",
-    "zh-TW": "「這時間夠再賣一份飯了。」車庫的便當得有人送。"
+    "ko": "“차고지에서 정류장까지 걷는 데만 17분이라고요? 그럼 아예 우리가 갖다 드리죠.”\n막차 운행을 마친 기사님들한테 도시락을 배달할 사람이 필요했다.",
+    "en": "“Seventeen minutes just to walk from the depot to the stop? Let’s take dinner to them.”\nSomeone had to deliver the drivers’ meals after the last run.",
+    "ja": "「車庫からバス停まで歩くだけで十七分？　じゃあ、こっちから届けましょうよ」\n終バスの運転手さんたちに弁当を届ける人が必要になった。",
+    "zh-CN": "“从车场走到车站就得十七分钟？那咱们给送过去吧。”\n得有人给跑完末班车的司机送饭了。",
+    "zh-TW": "「光從車場走到公車站就要十七分鐘？那我們送過去吧。」\n得找人幫剛跑完末班車的司機送便當了。"
   },
   "route0": {
     "ko": "빈 도시락을 받으러 갔더니 귤이 두 개 들어 있었다.",
@@ -168,11 +168,11 @@
     "zh-TW": "餐券上寫著座位。窗邊、角落、門旁。"
   },
   "staff": {
-    "ko": "‘창가’가 첫 월급을 받았다며 설거지를 배우러 왔다. 첫 달은 옆에서 마감을 도와야 한다.",
-    "en": "“Window” got a first paycheck and came to learn the dishes. Closing will take two for the first month.",
-    "ja": "「窓際」が初給料をもらい皿洗いを習いに来た。最初の月は二人で店を閉める。",
-    "zh-CN": "“窗边”领了第一份工资，来学洗碗。第一个月要有人陪着打烊。",
-    "zh-TW": "「窗邊」領了第一份薪水，來學洗碗。第一個月要有人陪著打烊。"
+    "ko": "늘 창가에 앉던 손님이 첫 월급을 받았다며 설거지를 거들러 왔다. 혼자 마감할 수 있을 때까지 한 달은 옆에서 같이 일할 사람이 필요하다.",
+    "en": "The regular who always sat by the window got a first paycheck and came to help with the dishes. Someone would need to work alongside the new hand at closing for the first month.",
+    "ja": "いつも窓際に座っていた常連が、初給料が出たと言って皿洗いを手伝いに来た。一人で店を閉められるようになるまで、最初のひと月は一緒に働く人が必要だ。",
+    "zh-CN": "常坐窗边的那位客人说刚领了第一份工资，来帮忙洗碗。头一个月得有人带着，直到能独自打烊。",
+    "zh-TW": "常坐窗邊的那位客人說剛領到第一份薪水，來幫忙洗碗。頭一個月得有人帶著，直到能自己打烊。"
   },
   "staff0": {
     "ko": "마지막 날 내 앞치마를 빨아 널어 둔 건 그 친구였다.",
