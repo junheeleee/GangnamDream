@@ -379,7 +379,7 @@
     "title": "Im Sangchul第一次说起",
     "description": "烧酒已经喝到第二瓶。\n\nIm Sangchul第一次说起自己的事。\n\n“我起初也失去过一切。生意搞砸了，妻子也离开了。”\n\n他望向窗外江南的灯光。\n“知道吗，不是到了那里，人人就都幸福了。”\n随后看向{name}。“不过，总要去过才知道。”",
     "description_if_known": {
-      "sangchul_truth_known": "烧酒喝到第二瓶。\nIm Sangchul开了口。“我起初也失去过一切。”\n\n父亲起初，也失去了一切。\nMinjun低头看着杯子。\n\n失去一切之后，是怎样爬上来的——两个故事，在那里朝向了彼此。\n\nIm Sangchul望向江南的灯光。“不过，总要去过才知道。”\nMinjun也望向江南。\n知道自己得去。以和这个人不同的方式。"
+      "sangchul_truth_known": "烧酒喝到第二瓶。\nIm Sangchul开了口。“我起初也失去过一切。”\n\n父亲起初，也失去了一切。\nMinjun低头看着杯子。\n\n失去一切之后，是怎样爬上来的——这两段故事，在那里朝向了彼此。\n\nIm Sangchul望向江南的灯光。“不过，总要去过才知道。”\nMinjun也望向江南。\n知道自己得去。以和这个人不同的方式。"
     },
     "choices": [
       {"text": "坦诚地说：“即便如此，我还是想去看看。”", "result_text": "Im Sangchul笑了。\n“好。那就说一件事。”\n\n他把烧酒杯倒满，说道。\n“去的路上，别把身边的人弄丢了。我就没做到。”"},

@@ -10,7 +10,7 @@
     "choices": [
       {
         "text": "계속하다",
-        "result_text": "100명.\n숫자가 작아 보였지만—시작할 때는 0이었다.",
+        "result_text": "100명.\n숫자가 작아 보였지만, 시작할 때는 0이었다.",
         "effects": {
           "mental": 3,
           "reputation": 1
@@ -18,7 +18,7 @@
       },
       {
         "text": "속도가 너무 느리다",
-        "result_text": "느리다고 느꼈다.\n하지만 두 달에 100명—이 속도가 나쁜 게 아니었다.",
+        "result_text": "느리다고 느꼈다.\n하지만 두 달에 100명, 이 속도가 나쁜 게 아니었다.",
         "effects": {
           "mental": 2,
           "intelligence": 1

@@ -718,7 +718,7 @@
     "title": "Im Sangchul 第一次提起",
     "description": "燒酒喝到第二瓶了。\n\nIm Sangchul 第一次說起自己的事。\n\n「我一開始，也全都失去了。生意搞砸了，妻子也走了。」\n\n他看著窗外江南的燈火。\n「你知道嗎？人在那裡，不代表都幸福。」\n接著看向{name}。「不過，還是得去過才知道。」",
     "description_if_known": {
-      "sangchul_truth_known": "燒酒喝到第二瓶。\nIm Sangchul 開口：「我一開始，也全都失去了。」\n\n父親一開始，也全都失去了。\nMinjun 低頭望著杯子。\n\n失去一切後，是怎麼爬上來的——兩個故事，就在那個地方，朝向了彼此。\n\nIm Sangchul 看著江南的燈火。「不過，還是得去過才知道。」\nMinjun 也望向江南。\n知道自己得去。用和這個人不同的方式。"
+      "sangchul_truth_known": "燒酒喝到第二瓶。\nIm Sangchul 開口：「我一開始，也全都失去了。」\n\n父親一開始，也全都失去了。\nMinjun 低頭望著杯子。\n\n失去一切後，是怎麼爬上來的——這兩段故事，就在那個地方，朝向了彼此。\n\nIm Sangchul 看著江南的燈火。「不過，還是得去過才知道。」\nMinjun 也望向江南。\n知道自己得去。用和這個人不同的方式。"
     },
     "choices": [
       {

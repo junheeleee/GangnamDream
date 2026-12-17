@@ -131,13 +131,13 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
-| 사행성·도박 | 141 / 41 | `776e7c1ff31fb3b6b8bd0e4a64d2d78d10b46cd656e814b74dbb49e957cbe5c7` | `709892f684ab8207a69a58917dbae7dcdd3db0ac1fcb80266b1d601539f21c1e` | strong, moderate |
+| 사행성·도박 | 141 / 41 | `776e7c1ff31fb3b6b8bd0e4a64d2d78d10b46cd656e814b74dbb49e957cbe5c7` | `bf32b773dddfad6cd201536b6fe0117312513631c5772ffb6a1816547e0091c6` | strong, moderate |
 | 선정성·성적 내용 | 127 / 25 | `5d2a6c654313aabda718a21bd7f5c79913232015b4abec9b2cf0438778b44b1d` | `971009e6bfd585582a14ae4c51912b37f5130cf4573166b79bb3210651564427` | moderate, mild |
-| 폭력성 | 14 / 12 | `dcb3fa821f906a63fb437e8e69a42e75413d40d1d4824c03de314e61652a5fce` | `b5afe9705acbabbd6f4b7591fb8cc38332bd9514c4b5e615978fa0cef0ddd2a2` | mild |
-| 공포 | 129 / 46 | `6e3e0eb33c8181d75364888ea1c9411e2e6fb7864d02193a8db5f2f33866256e` | `b4619743e278a7568c444ad48c33f313791ca7eae3e542bd2c476f6a8060cb51` | moderate |
+| 폭력성 | 14 / 12 | `dcb3fa821f906a63fb437e8e69a42e75413d40d1d4824c03de314e61652a5fce` | `739b9fff0b718ddd557642b16dc58abcb5e56644ea4fd143a57c70776c9bb3d3` | mild |
+| 공포 | 129 / 46 | `6e3e0eb33c8181d75364888ea1c9411e2e6fb7864d02193a8db5f2f33866256e` | `182527418dbdfead355eb0e92c8cea86e3aada548abad58c95eafe8576559be6` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `266be45cbf50123295ac1925a6aaa3820ecdcc8de721bde0e4104ecc111f5b00` | mild |
-| 범죄 | 73 / 41 | `31785c6ccfdff4a01d8ca4d8059b98d62f3395b82fed14273ce8adead63d0f98` | `d9fd58270fb9c303ea8a7b2a90f71f9b278dc279a98bf11d566f8c6cfd0ea66e` | moderate, strong |
-| 음주·흡연·약물 | 81 / 38 | `67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb` | `4d024123286ede548548dd861e52c6f98a49e861c0a21ed78fec91dcbacdb66b` | moderate, mild |
+| 범죄 | 73 / 41 | `31785c6ccfdff4a01d8ca4d8059b98d62f3395b82fed14273ce8adead63d0f98` | `fe52e61c803e50731c736c4007b96abc5bda6e6f95e8266cf20a196fce33f41d` | moderate, strong |
+| 음주·흡연·약물 | 81 / 38 | `67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb` | `6bcd67cddf8337de9ae769a8386aeaa44d5726021d37ed1a91bec2efab918271` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 
