@@ -204,6 +204,16 @@ func _check_story_titles() -> void:
 	GameState.cast.clear()
 	if not MetaProgression._check_title_condition("loner_title"):
 		_fail("isolated month 30")
+	# At the end of month 29 the calendar has already advanced to month 30.
+	# Revisiting the closing bill must not pay out or backdate the next month.
+	GameState.turn = 117
+	for receipt in [116, 116, 117, 118]:
+		MetaProgression.check_and_unlock_titles(receipt)
+		var earned := MetaProgression.get_unlocked_titles().has("loner_title")
+		if earned != (receipt >= 117):
+			_fail("isolated month 30 used next week's calendar at week " + str(receipt))
+		if receipt >= 117 and MetaProgression.title_week("loner_title", true) != 117:
+			_fail("isolated title lost first eligible week")
 	GameState.cast["daeun"] = {"met":true, "affinity":60}
 	if MetaProgression._check_title_condition("loner_title"):
 		_fail("close story relationship ignored")

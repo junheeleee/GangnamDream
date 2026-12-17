@@ -946,12 +946,12 @@ func check_and_unlock_titles(week := -1, ending := "") -> Array:
 		var tid: String = title["id"]
 		if owned.has(tid):
 			continue
-		var classic := _check_title_condition(tid)
+		var classic := _check_title_condition(tid, through)
 		if (classic or story.get(tid,false)) and unlock_title(tid,week,not classic):
 			newly.append(get_title_info(tid))
 	return newly
 
-func _check_title_condition(tid: String) -> bool:
+func _check_title_condition(tid: String, receipt_week := -1) -> bool:
 	match tid:
 		"gosiwon_survivor":   return GameState.housing_months.get("gosiwon", 0) >= 12
 		"long_gosiwon":       return GameState.housing_months.get("gosiwon", 0) >= 24
@@ -983,7 +983,11 @@ func _check_title_condition(tid: String) -> bool:
 			return false
 		"social_king_title":  return GameState.relationships.size() >= 5
 		"loner_title":
-			return GameState.relationships.is_empty() and (GameState.age - 33) * 12 + GameState.month >= 30 \
+			# A committed week can precede the calendar shown by a loaded payday.
+			var month: int = (GameState.age - 33) * 12 + GameState.month
+			if receipt_week > 0 and TITLE_EVIDENCE.FLOW.is_full_run():
+				month = (receipt_week - 1) / 4 + 1
+			return GameState.relationships.is_empty() and month >= 30 \
 				and (not TITLE_EVIDENCE.FLOW.is_full_run() or (not GameState.has_any_close_relationship() \
 				and GameState.contact_counts.is_empty() \
 				and TITLE_EVIDENCE.VISITS.partner()==""))
