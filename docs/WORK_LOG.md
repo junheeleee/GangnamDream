@@ -2,8 +2,8 @@
 
 ## 2026-12-17
 
-- [후반 선택](queue_archive/ORDER-731-PATHS.md). 10판 수첩 10종, 1,920주 대조. `6413352b0` 검수 대기.
-- [원고](queue_archive/ORDER-731-PROSE.md) 310곳과 [앞선 검수](queue_archive/ORDER-731-READ.md) 80곳은 5언어로 Claude 검수 대기.
+- [두 번째 판](queue_archive/ORDER-731-REPLAY-LATE.md) 10쌍·5언어 382항목 `8c6da4dd1`. 종목명 `8c2303175`.
+- [후반 선택](queue_archive/ORDER-731-PATHS.md) 10판·1,920주 `6413352b0`, [원고](queue_archive/ORDER-731-PROSE.md) 310곳·[검수](queue_archive/ORDER-731-READ.md) 80곳과 함께 Claude 검수 대기.
 - [주말과 결말](queue_archive/ORDER-731-SUNDAY.md). 주말 선택과 크레딧 뒤 사진 4장. 데모 10판 완주, 1,920주 수치 일치. 본문 10종, 결말 5종. 화면 320건. 5년 차 투자 두 판 75% 중복. 지연 영어 호칭 검사 기준 갱신.
 
 - [지연과 마지막 대화](queue_archive/ORDER-731-PROMISES.md). 167주 전화, 부산 회신, 서류, 병동, 연말과 240주 연락을 연결했다. 발령·탄원서·식탁의 선택을 마지막 대화에 반영했다. 지연 연락 후 정지와 체력 부족 시 강제 출근을 고쳤다. 같은 데모 저장 10판과 신규 10판 완주. 비교판 마지막 장면 본문 7→10종, 마지막 문단 7→8종. 5언어 두 해상도에서 900건 확인. 새 한국어 장면만 다섯 표현을 경고한다. 문구는 Claude 검수 대기.
