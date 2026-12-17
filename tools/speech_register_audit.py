@@ -259,12 +259,13 @@ CONTRACTS: dict[str, dict[str, Any]] = {
             # 6b174219: Daeun addresses the player's chosen name, still polite.
             "{name}씨, 그때 돈 얘기 했잖아요.",
             "보여 줘서 고마워요. {name}씨가 뭘 걱정했는지 이제 조금 알 것 같아요.",
-            "네, 천천히 말해도 돼요.",
+            "그럼 가끔 이렇게 안부만 물어봐도 돼요?",
         ],
         "forbidden": [
             "너 그때 돈 얘기 했었잖아.",
             "말해줘서 고마워. 네 세계가 조금 보여서 좋아.",
             "응, 천천히 말해도 돼.",
+            "그럼 가끔 이렇게 안부만 물어봐도 돼?",
         ],
     },
     "callback_heeded_sangchul_warning_result": {
