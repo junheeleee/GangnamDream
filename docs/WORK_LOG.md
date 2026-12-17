@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [다은 취직](queue_archive/ORDER-731-TITLES.md) `697cfa5bf` 대기.
+- [다은 교제](queue_archive/ORDER-731-TITLES.md) `7ab8a65fa`.
 
 ## 2026-12-17
 
