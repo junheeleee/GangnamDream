@@ -189,19 +189,27 @@ func _career_evidence() -> void:
 	check(GameState.tendency.career == 0, "alternative to overtime counted")
 	GameState.load_from_dict(prior)
 	LIFE.commit(60, "office_case0", 0)
-	check(GameState.tendency.career == 4, "missing voluntary project")
+	check(GameState.tendency.career == 4 and LIFE.book().office_case0.get("career_points") == 4,
+			"missing voluntary project")
 	GameState.load_from_dict(GameState.serialize().duplicate(true))
 	check(LIFE.commit(60, "office_case0", 0).is_empty() and GameState.tendency.career == 4,
 			"reloaded project awarded twice")
 	GameState.turn = 83
 	LIFE.commit(83, "office_junior", 0)
 	check(GameState.tendency.career == 8 and GameState.tendency_realized == "", "two decisions are not three")
+	# Crossing the threshold during the result page must not queue the
+	# legacy modal: closing that modal advances a second calendar.
+	var main := MAIN.new()
+	main._full_story_advancing = true
+	main._planning = true
+	GameState.tendency_awakened.connect(main._on_tendency_awakened)
 	GameState.turn = 98
 	LIFE.commit(98, "office_transfer", 1)
+	check(main._pending_tendency_kind.is_empty(), "career result queued a second modal")
+	GameState.tendency_awakened.disconnect(main._on_tendency_awakened)
 	check(GameState.tendency.career == 12 and GameState.tendency_realized == "career"
 			and GameState.flags.get("pending_spec_career", false), "third decision did not queue specialization")
 	check(not MetaProgression._check_title_condition("spec_elite_title"), "awarded before the specialization choice")
-	var main := MAIN.new()
 	GameState.flags["career_months_total"] = 11
 	check(not main._career_specialization_ready(GameState.flags), "short tenure bypassed")
 	GameState.flags["career_months_total"] = 12
@@ -530,6 +538,8 @@ func _career_years() -> void:
 				check(day.choices[0] != YEARS.words(key + "_take" + str(1 - route)), "identical offers " + key)
 				var before: float = GameState.money
 				LIFE.commit(start, day.id, 0)
+				var eligible := n not in [1, 2, 11, 13]
+				check(GameState.tendency.career == (4 * (y + 1) if eligible else 0), "career assignment evidence " + key)
 				check(before == GameState.money, "premature pay")
 				var duty := Vector2i(3, 6) if route == 0 else Vector2i(2, 5)
 				if route == 1 and y == 2: duty = Vector2i(2, 4)
