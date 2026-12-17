@@ -9780,7 +9780,8 @@ func _next_arc_id(
 	if t >= 193 \
 			and f.get("arc_final_stretch_seen", false) \
 			and (f.get("arc_daeun_04_seen", false) or f.get("arc_daeun_ghost_seen", false)) \
-			and not f.get("arc_daeun_later_echo_seen", false):
+			and not f.get("arc_daeun_later_echo_seen", false) \
+			and VISITS.daeun_recall_ready(VISITS.DA_STORE_MEMORY, t):
 		return "arc_daeun_later_echo"
 
 	# ── 현수 — 새 길 (턴 35~50, 불합격 이후) ──
@@ -9978,7 +9979,8 @@ func _next_arc_id(
 			or f.get("daeun_breakup_begged", false)
 	if t >= 100 and daeun_apart_path \
 			and daeun_apart_departure_seen \
-			and not f.get("arc_daeun_year3_apart_seen", false):
+			and not f.get("arc_daeun_year3_apart_seen", false) \
+			and VISITS.daeun_photo_ready(t):
 		return "arc_daeun_year3_apart"
 	# ── 다은 특별 스토리 「시골의 이틀」 (7-A, Y3 이후 여름) ──
 	# 임계 시점을 놓쳐도 다음 여름으로 이월하며, 시작된 이틀은 월 경계와 무관하게 마친다.
@@ -10078,7 +10080,8 @@ func _next_arc_id(
 		return "arc_daeun_year5_ending"
 	# 김다은 Year 5 — 강남대로에서 혼자 (이별 궤적)
 	if t >= 193 and f.get("arc_daeun_year3_apart_seen", false) \
-			and not f.get("arc_daeun_year5_apart_seen", false):
+			and not f.get("arc_daeun_year5_apart_seen", false) \
+			and VISITS.daeun_recall_ready(VISITS.DA_CROSSING, t):
 		return "arc_daeun_year5_apart"
 
 	# ── 엔딩 직전 씬 (t>=234, 궤적별 분기) — 진짜 마지막 감정 비트 ──

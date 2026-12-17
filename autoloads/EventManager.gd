@@ -11,6 +11,7 @@ var narrative_bridge_results: Array = []
 var director_rules: Dictionary = {}
 var _follow_up_target_ids: Dictionary = {}
 
+const VISITS := preload("res://systems/StoryVisits.gd")
 const YEAR_ONE_FILM := preload("res://systems/YearOneFilm.gd")
 # These callbacks play a current conversation, date or shared routine.
 # Memories, chance sightings, goodbye messages and wedding news stay eligible.
@@ -876,7 +877,9 @@ func _event_passes_hard_state_contracts(event: Dictionary) -> bool:
 		return false
 	if not preload("res://systems/GambleBranchBeats.gd").story_available_in_build(id) or not YEAR_ONE_FILM.race_story_matches_history(id):
 		return false
-	if DAEUN_CURRENT_CONTACT.has(id) and preload("res://systems/StoryVisits.gd").daeun_ended():
+	if id in [VISITS.DA_MOVE, VISITS.DA_PHOTO_ECHO] and not VISITS.daeun_recall_ready(id, GameState.turn):
+		return false
+	if DAEUN_CURRENT_CONTACT.has(id) and VISITS.daeun_ended():
 		return false
 	if id == "callback_daeun_first_kind_memory" and (
 			YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN) or YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN_REGULAR)):

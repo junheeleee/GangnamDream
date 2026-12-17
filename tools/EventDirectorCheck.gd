@@ -152,8 +152,9 @@ func _check_daeun_present_tense() -> void:
 		for id in ["callback_daeun_deferred_silence", "callback_daeun_married_echo",
 				"callback_daeun_breakup_accepted_echo", "arc_daeun_year5_apart"]:
 			var memory: Dictionary = DataRegistry.find_event(id)
-			_expect(not memory.is_empty() and EventManager._event_passes_hard_state_contracts(memory),
-					"lost news or memory " + id)
+			var stale_move: bool = key == "arc_daeun_year3_apart_seen" and id == "callback_daeun_deferred_silence"
+			_expect(not memory.is_empty() and EventManager._event_passes_hard_state_contracts(memory) == (not stale_move),
+					"wrong news or memory after " + key + " " + id)
 		GameState.flags.erase(key)
 	_expect(EventManager.deferred_event_is_eligible(SHOP), "shop was locked across histories")
 
