@@ -52,7 +52,7 @@ static func earlier_paper() -> String:
 		if paper.is_empty(): continue
 		var terms: Variant = paper.get("contract_terms")
 		if not terms is Dictionary: return ""
-		var index := FOUR.contract_index(id, int(paper.get("choice_index", -1)))
+		var index: int = FOUR.contract_index(id, int(paper.get("choice_index", -1)))
 		if index == 1 and terms.get("stage") == "filed" and terms.get("owner") == "self" \
 				and terms.get("principal") == FOUR.COUNTER_PRINCIPAL and terms.get("loss_cap") == FOUR.LOSS_CAP:
 			return line("old_counter")

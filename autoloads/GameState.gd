@@ -2584,7 +2584,7 @@ func apply_choice(event, authored_choice) -> bool:
 			choice["effects"] = {}
 			choice["flags"] = ["arc_invest_first_loss_seen"]
 	var contract_terms := {}
-	var terms_index := YEAR_FOUR.contract_index(str(event.get("id", "")), receipt_choice_index)
+	var terms_index: int = YEAR_FOUR.contract_index(str(event.get("id", "")), receipt_choice_index)
 	if terms_index >= 0:
 		contract_terms = YEAR_FOUR.terms(terms_index)
 	if not contract_terms.is_empty() or (event.get("id") in YEAR_FOUR.BOTTOM and receipt_choice_index == 2):
