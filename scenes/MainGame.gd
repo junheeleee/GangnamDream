@@ -24033,7 +24033,10 @@ func _run_card_text(ending_id: String) -> String:
 	var lines: PackedStringArray = PackedStringArray()
 	lines.append(_tr("[강남드림 마지막 기록]", "[Gangnam Dream Final Record]"))
 	lines.append("━━━━━━━━━━━━━━━━━━")
-	lines.append(_tr("플레이어: %s  |  33세 → %d세  |  %d개월", "Player: %s  |  age 33 → %d  |  %d months") % [GameState.player_name, GameState.age, (GameState.age - 33) * 12 + GameState.month])
+	# The calendar may already show January of year six when the record opens.
+	var months := DEMO_CORE_LOOP_V2.month_for_turn(_ending_weeks_lived())
+	lines.append(_tr("플레이어: %s  |  33세 → %d세  |  %d개월", "Player: %s  |  age 33 → %d  |  %d months") % [
+		GameState.player_name, GameState.age, months])
 	lines.append(_tr("최종 자산", "Final Assets") + "  " + GameState.format_money(total))
 	var occupation := LIVING.PATHS.occupation()
 	if occupation != "": lines.append(_tr("마지막 일", "Final Work") + "  " + occupation)

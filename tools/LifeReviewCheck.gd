@@ -26,6 +26,7 @@ func _ready() -> void:
 	await _check_caption_bounds()
 	_check_receipts()
 	_check_time_record()
+	_check_run_card_months()
 	_check_notebook()
 	_check_walk_home()
 	_check_shifts()
@@ -165,6 +166,24 @@ func _check_notebook() -> void:
 		_expect(REVIEW._opening("familyEnd0","ordinary_life").is_empty(), "invented memory")
 	LocaleManager.set_language("ko")
 	print("NOTEBOOK_OK rent=2 wishes=3 places=3 locales=5")
+
+
+func _check_run_card_months() -> void:
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var old := LocaleManager.language
+	reset_life(1)
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		var header := LocaleManager.ui("플레이어: %s  |  33세 → %d세  |  %d개월", "Player: %s  |  age 33 → %d  |  %d months")
+		for row in [[4,33,1,1], [5,33,2,2], [121,35,7,31], [240,37,12,60], [241,38,1,60]]:
+			GameState.turn = row[0]
+			GameState.age = row[1]
+			GameState.month = row[2]
+			var card: String = game.call("_run_card_text", "ordinary_life")
+			var expected := header % [GameState.player_name, row[1], row[3]]
+			_expect(card.split("\n").has(expected), "wrong copied duration " + lang + str(row[0]))
+	LocaleManager.set_language(old)
+	game.free()
 
 
 func _check_time_record() -> void:
