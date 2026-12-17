@@ -4,6 +4,10 @@ const VISITS := preload("res://systems/StoryVisits.gd")
 const WORDS := preload("res://locale/year_five_choices.json")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const WEDDING := "arc_jiyeon_wedding_gap_decision"
+const HY_VIDEO := "hyunsu_year5_call"
+const HY_BEREAVED := "hyunsu_year5_call_father_passed"
+const HY_HELP := "arc_hyunsu_lifeline_call"
+const HY_MEET := "hyunsu_reunion_meet"
 const NO_RECORD := -1
 const UNCERTAIN := -2
 const OFFER := "arc_opp_jiyeon_bunyang"
@@ -228,7 +232,7 @@ static func dating_ending(ending_id: String) -> bool:
 	return true
 
 
-static func _marriage_choice(id: String, earliest: int) -> int:
+static func _dated_choice(id: String, earliest: int) -> int:
 	var fact := VISITS.fact(id)
 	if fact.is_empty() or (fact.get("last_week") == null and fact.get("choice") == null): return NO_RECORD
 	var week: Variant = fact.get("last_week")
@@ -246,7 +250,7 @@ static func _marriage_choice(id: String, earliest: int) -> int:
 # about how the couple answered that later question.
 static func married_afterword() -> String:
 	if jiyeon_status() != "together": return ""
-	var verdict := _marriage_choice(VISITS.VERDICT, 228)
+	var verdict := _dated_choice(VISITS.VERDICT, 228)
 	var changed: bool = is_same(GameState.flags.get("jiyeon_kept_by_diminishing"), true)
 	var showed_text: bool = is_same(GameState.flags.get("jiyeon_stayed_as_selves"), true)
 	if verdict == 1: return ""
@@ -261,7 +265,7 @@ static func married_afterword() -> String:
 	if verdict == 0: return line("fatherOffice")
 	if verdict == 2: return line("firstTextTogether")
 	if GameState.flags.get("arc_jiyeon_verdict_seen", false): return line("notebookEdge")
-	match _marriage_choice(WEDDING, 205):
+	match _dated_choice(WEDDING, 205):
 		0: return line("groomGuests")
 		1: return line("guestList")
 	return line("notebookEdge") if GameState.uses_jiyeon_shared_home_presentation() else ""
@@ -295,3 +299,44 @@ static func dating_finale() -> String:
 	var opening := talk if not talk.is_empty() else "talkUnknown"
 	var closing: String = ["dinnerPlace", "nameOnPaper", "callFirst"][sent] if sent >= 0 else "beforeCalling"
 	return line(opening) + "\n\n" + line(closing)
+
+
+# The bereavement belongs to the call, even if Father died later on another
+# route. A later attempt to ask for help can supersede either video call.
+static func hyunsu_afterword() -> String:
+	var video := _dated_choice(HY_VIDEO, 200)
+	var bereaved := _dated_choice(HY_BEREAVED, 200)
+	var help := _dated_choice(HY_HELP, 145)
+	var met := _dated_choice(HY_MEET, 73)
+	var call_id := HY_BEREAVED if bereaved in [0, 1] else HY_VIDEO
+	var reply := bereaved if call_id == HY_BEREAVED else video
+	# These versions are mutually exclusive. Never guess which one was seen.
+	if video in [0, 1] and bereaved in [0, 1]: reply = UNCERTAIN
+	var week := VISITS.when(call_id) if reply in [0, 1] else 0
+	if help in [0, 1] and VISITS.when(HY_HELP) >= week:
+		if help == 1: return line("hyNoCall")
+		var promised := met == 1 and VISITS.when(HY_MEET) < VISITS.when(HY_HELP)
+		return line("hyKeptCall" if promised else "hyHelp")
+	if reply in [0, 1]:
+		if call_id == HY_BEREAVED:
+			return line("hyBereaved" if reply == 0 else "hyBereavedSoon")
+		if reply == 1: return line("hySoon")
+		# Recall the exchange itself, not just the choice to start it.
+		if _dated_choice("hyunsu_reunion_memory", 73) == 0 and VISITS.when("hyunsu_reunion_memory") < week:
+			return line("hyDoor")
+		if _dated_choice("hyunsu_reunion_photo", 73) == 0 and VISITS.when("hyunsu_reunion_photo") < week:
+			return line("hyPhoto")
+		return line("hyKitchen" if _dated_choice("arc_hyunsu_night_talk", 1) >= 0 else "hyThanks")
+	if help == NO_RECORD and is_same(GameState.flags.get("called_hyunsu_for_help"), true):
+		return line("hyHelp")
+	# Passing the exam, receiving a posting, and taking a private job are
+	# different events. Friendship alone proves none of them.
+	var news := _dated_choice("hyunsu_pass_news", 80)
+	if news in [0, 1]: return line("hySoup" if news == 0 else "hyBoxes")
+	if met in [0, 1]: return line("hyCard")
+	if _dated_choice("hyunsu_reunion_later", 73) in [0, 1]: return line("hyFirstJob")
+	var exam := _dated_choice("hyunsu_result_pass", 25)
+	if exam == 0 or (exam == NO_RECORD and is_same(GameState.flags.get("hyunsu_passed"), true)):
+		return line("hyExam")
+	if met == NO_RECORD and is_same(GameState.flags.get("hyunsu_reconnected"), true): return line("hyCard")
+	return ""

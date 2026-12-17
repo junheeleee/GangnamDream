@@ -23901,15 +23901,8 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	elif hs != "unknown":
 		lines.append(_tr("최재혁에게서 가끔 연락이 온다. 받을지 말지는 그때그때 다르다.", "Choi Jaehyuk reaches out now and then. Whether I answer depends on the day."))
 
-	# 강현수 — 고시원 옆방, 자기 길을 간 사람
-	var hyunsu_stage := GameState.get_cast_stage("hyunsu")
-	if hyunsu_stage in ["passed", "deployed", "friend"] or GameState.flags.get("hyunsu_reconnected", false):
-		if GameState.flags.get("called_hyunsu_for_help", false):
-			lines.append(_tr("바닥이었을 때 현수에게 전화했다. 그는 그냥 들어줬다. 말 없이 들어주는 사람이 그때 필요했다.", "I called Hyunsu when I'd hit bottom. He just listened. A person who could listen without words — that was what I needed."))
-		elif GameState.flags.get("hyunsu_passed", false):
-			lines.append(_tr("현수는 공무원이 됐다. 서로 잘 살고 있다. 그 이상도, 이하도 아니다.", "Hyunsu became a civil servant. We're both doing all right. No more, no less."))
-		else:
-			lines.append(_tr("현수는 회계법인에 자리를 잡았다. 서로 잘 살고 있다. 그 이상도, 이하도 아니다.", "Hyunsu landed a job at an accounting firm. We're both doing all right. No more, no less."))
+	var hyunsu := YEAR_FIVE.hyunsu_afterword()
+	if not hyunsu.is_empty(): lines.append(hyunsu)
 
 	# ORDER-840 G4: the year-5 gambling choices and the hold'em regulars.
 	if FULL_STORY_FLOW.is_full_run():

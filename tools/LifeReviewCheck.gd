@@ -41,6 +41,7 @@ func _ready() -> void:
 	_check_last_message()
 	_check_jiyeon_dating_ending()
 	_check_jiyeon_married_afterword()
+	_check_hyunsu_afterword()
 	_check_fifth()
 	_check_seoul()
 	_check_outing_records()
@@ -651,6 +652,63 @@ func _check_jiyeon_married_afterword() -> void:
 	GameState.story_facts.scenes[VERDICT].last_week = 228
 	GameState.story_facts.scenes[VERDICT].choice = 0.5
 	_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "fractional decision")
+	reset_life(1)
+
+
+func _check_hyunsu_afterword() -> void:
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	const FACTS := preload("res://systems/StoryFacts.gd")
+	var original := LocaleManager.language
+	# The second call can come before or after the video call. Neither
+	# Father's present status nor a phone number proves what was said.
+	var cases := [
+		["hyPhoto", ["hyunsu_reunion_photo", 0, 73], [YEAR.HY_VIDEO, 0, 200]],
+		["hyDoor", ["hyunsu_reunion_memory", 0, 73], [YEAR.HY_VIDEO, 0, 200]],
+		["hyKitchen", ["arc_hyunsu_night_talk", 2, 12], [YEAR.HY_VIDEO, 0, 200]],
+		["hyThanks", [YEAR.HY_VIDEO, 0, 200]],
+		["hySoon", [YEAR.HY_HELP, 1, 163], [YEAR.HY_VIDEO, 1, 200]],
+		["hyBereaved", [YEAR.HY_BEREAVED, 0, 200]],
+		["hyBereavedSoon", [YEAR.HY_BEREAVED, 1, 200]],
+		["hyKeptCall", [YEAR.HY_MEET, 1, 73], [YEAR.HY_VIDEO, 0, 200], [YEAR.HY_HELP, 0, 223]],
+		["hyHelp", [YEAR.HY_MEET, 0, 73], [YEAR.HY_HELP, 0, 223]],
+		["hyNoCall", [YEAR.HY_VIDEO, 0, 200], [YEAR.HY_HELP, 1, 223]],
+		["hyCard", [YEAR.HY_MEET, 0, 73]],
+		["hyFirstJob", ["hyunsu_reunion_later", 1, 73]],
+		["hyExam", ["hyunsu_result_pass", 0, 27]],
+		["hySoup", ["hyunsu_pass_news", 0, 81]],
+		["hyBoxes", ["hyunsu_pass_news", 1, 81]],
+		["", [YEAR.HY_VIDEO, 1, 199]],
+		["", [YEAR.HY_VIDEO, 0, 200], [YEAR.HY_BEREAVED, 1, 200]],
+		["", [YEAR.HY_HELP, 2, 223]],
+	]
+	for scenario in cases:
+		reset_life(241)
+		for event in scenario.slice(1):
+			FACTS.record(GameState.story_facts, event[0], event[1], event[2])
+		if scenario[0] == "hyNoCall": GameState.flags.called_hyunsu_for_help = true
+		if scenario[0] == "hyThanks": GameState.flags.father_passed = true
+		_cold_load()
+		var before := JSON.stringify([GameState.story_facts, GameState.flags, GameState.money])
+		for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+			LocaleManager.set_language(lang)
+			var expected := "" if scenario[0] == "" else YEAR.line(scenario[0])
+			_expect(YEAR.hyunsu_afterword() == expected, "Hyunsu " + lang + " " + str(scenario))
+		_expect(before == JSON.stringify([GameState.story_facts, GameState.flags, GameState.money]), "Hyunsu history changed")
+	LocaleManager.set_language(original)
+	reset_life(240)
+	GameState.flags.hyunsu_pivoted = true
+	_expect(YEAR.hyunsu_afterword().is_empty(), "career change alone became a hiring notice")
+	GameState.event_log.append({"event_id":YEAR.HY_VIDEO, "choice_index":1, "turn":200})
+	_cold_load()
+	_expect(YEAR.hyunsu_afterword() == YEAR.line("hySoon"), "lost legacy video call")
+	FACTS.record(GameState.story_facts, YEAR.HY_VIDEO, 0, 200)
+	_expect(YEAR.hyunsu_afterword().is_empty(), "contradictory call")
+	GameState.event_log.clear()
+	GameState.story_facts.scenes[YEAR.HY_VIDEO].choice = 0.5
+	_expect(YEAR.hyunsu_afterword().is_empty(), "rounded a damaged answer")
+	GameState.story_facts.scenes[YEAR.HY_VIDEO].choice = 0
+	GameState.turn = 199
+	_expect(YEAR.hyunsu_afterword().is_empty(), "future call")
 	reset_life(1)
 
 
