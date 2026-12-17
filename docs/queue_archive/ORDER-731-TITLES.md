@@ -123,3 +123,5 @@
 재현 후 범위 추가. 84주 정산 뒤 획득한 바카라 칭호가 85주, 96주 정산에서 얻은 블랙잭 칭호가 97주로 찍혔다. 후자는 2년 차 12월에 받은 칭호가 도감에서 3년 차 1월로 보인다. 정산 완료를 저장하는 scenes/MainGame.gd와 월말 저장 또는 칭호 검사에서 획득일을 대조한다. 진행 주, 기존 획득 이력, 보상 수치는 바꾸지 않는다.
 
 추가 재현. 영문 칭호 데이터를 받아 그리는 알림과 결말에서 일부 문양이 사라진다. scenes/ui/TitleSeal.gd의 분류명 의존을 없애고 tools/AchievementPathCheck.gd에서 도감에 있는 모든 칭호의 문양을 검사한다. 공식 원고와 과거 고정 검수 자료는 보존한다.
+
+8회차에서 경마장에 가지 못한 원인도 확인한다. 지난 결말에 따라 편의점 첫 만남이 바뀌면 첫 방문 기간 내내 입장 항목이 사라진다. systems/YearOneFilm.gd의 직접 방문 조건과 tools/CasinoDepthCheck.gd를 대상으로 한다. 첫 회차와 기존 초대 거절은 그대로 두고 다은과의 연애 장면은 추가하지 않는다. 패드 관측은 tools/HandsOnPlaybackCheck.gd, tools/SeoulTrailsCheck.gd, tools/run_hands_on_pad_check.py에서 도감을 열고 목록·분류·탭·복귀까지 확인한다.
