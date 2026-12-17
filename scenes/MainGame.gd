@@ -10427,6 +10427,10 @@ func _on_stat_threshold_crossed(stat_name: String, threshold: int):
 
 # ── 성향 자각 (직장/투자/창업) ─────────────────────────────────
 func _on_tendency_awakened(kind: String):
+	# The career answer already has a result page and queues arc_spec_career.
+	# A legacy modal here advances the calendar before this week's receipt.
+	if kind == "career" and _full_story_advancing and _planning and FULL_STORY_FLOW.is_full_run():
+		return
 	# 액션 중 동기 호출이면 그 액션의 _close_modal에 닫힐 수 있어 다음 idle로 미룬다
 	_pending_tendency_kind = kind
 	call_deferred("_present_tendency_realization", kind)
