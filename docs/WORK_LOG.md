@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [상철의 탄원서](queue_archive/ORDER-731-TITLES.md) `d8c83ae3d`.
+- [재혁 후일담](queue_archive/ORDER-731-TITLES.md) `911c25011`.
 
 ## 2026-12-17
 
