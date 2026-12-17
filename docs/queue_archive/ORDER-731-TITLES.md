@@ -227,3 +227,9 @@
 - **기존 저장.** 예전 240주와 수정한 121주 자동 저장의 복사본을 각각 불러온 뒤 수동 저장하고 다시 읽었다. 진행 기록, 만남 여부, 호감이 일치했다. 20주에 이미 호감 10을 받은 옛 선택은 별도 조건 시험에서 35주에 직접 방문해도 10을 유지했고 39주부터 다음 만남이 가능했다. 지난 35주를 되감지는 않는다. 혼자 경마장에 가는 길과 멘토가 이미 있는 경우도 따로 검사했다.
 - **범위와 검수.** 진행 비교는 `112c9cdf9`, 현재 대화 재검은 `aad366e83`이다. 이후 중복된 입장 서술과 자동문 손잡이를 정리했다. 다섯 언어 모두 첫 회차는 원문 네 문단, 다회차 입장 직후는 계산대부터 세 문단으로 읽히는지 별도로 검사했다. 프롤로그부터 데모 이관, 원장 자체 검사 474건은 별도 자동 검사다. 사람 감상과 원격 전체 CI를 대신하지 않는다. Claude 최종 확인 대상은 `arc_daeun_ng_meet` 본문, 두 선택지와 결과 5언어다. 제품은 `codex/titles-731`에서 검수를 기다린다.
 - **다음 확인.** 헤어진 판에서 102주에 부산에 내려간다는 문자, 103주에 부산 결혼식 사진이 이어졌다. 실제로 읽은 주차를 기준으로 두 소식이 자연스러운 간격을 두는지, 이별 경로별로 비교한다. 근거는 `build/reunion838`과 `build/career731`에 둔다.
+
+### 다은의 부산 소식과 결혼 사진
+
+[~] 2026-12-18 착수. [사실 장부](../queue_active/ORDER-846.md)와 다회차 경로의 후속 확인이다. 92주에 포장마차에서 헤어진 두 판 모두 102주 부산에 간다는 문자 뒤 103주에 결혼 사진이 나왔다. 서먹해져 연락이 끊긴 판은 92주 뒤 102주였다. 앞선 선택으로 사진에 하트를 남겨도 몇 달 뒤 누르지 않았다고 말할 수 있었다. 실제로 읽은 주차를 기준으로 사진과 회상을 배치하고, 5년 차에 두 번 연속 같은 사람을 돌아보지 않도록 검사한다. 연인·기존 저장·미열람 및 소식의 순서를 보존한다. 결말 판정과 보상은 유지한다.
+
+대상은 scenes/MainGame.gd, autoloads/EventManager.gd, systems/StoryVisits.gd, 필요하면 systems/YearOneFilm.gd, tools/DaeunMarriedMeaningCheck.gd, tools/EventDirectorCheck.gd, 관련 검사와 생성물, content/events{,_en,_ja,_zh-CN,_zh-TW}/{arc_daeun_extension,callback_events_2,callback_events_39}.json의 해당 네 장면, locale/year_one_continuity.json의 부산 두 항목, content/meta/full_game_localization.json, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/queue_active/ORDER-846.md와 이 기록이다. 기존 T2 관계 장면과 짧은 회수에서 민준 혼자 휴대폰을 확인하거나 강남에서 걷는다. 기존 야간·거처·강남 배경과 주인공 초상, 환경음과 장면 연출을 확인한다. 5언어 원고는 Claude 검수 전 main에 합치지 않는다.
