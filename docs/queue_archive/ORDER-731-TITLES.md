@@ -287,3 +287,9 @@
 - 최종 문구로 수정 전 저장 24개를 별도 슬롯에 복사하고 다시 저장·로드해 다섯 언어 본문과 선택 결과를 대조했다. 120건 중 다섯 건은 102주 저장으로 사과 후 회상 조건과 문장을 따로 불러 본 경우다. 사과한 판에 그 사건이 자연 발생했다는 뜻이 아니다. 별도 2년 차 검사 90건은 기록이 없거나 두 갈래가 섞인 경우를 포함한다. 새 한국어 경고 0, 대표 흐름 중단 0. 원본 실행 로그·기준·검사 내역은 로컬 `build/saturday846/`에 둔다.
 - `8c56047fe`에서 낡은 인용 여섯 곳과 분량·심의 목록을 고쳐 실패한 세 검사를 다시 통과했다. 60개월 중 2년 차만 달라졌다. 한국어 본문 322자 감소, 단락 17개 증가, 선택 수와 기존 24개 분량 지적은 동일하다. 소주 언급 두 건과 불안 언급 한 건이 빠졌다. ‘집을 사기까지’가 범죄 검색어에 걸린 건 오탐으로 기록했다.
 - 다음 확인 대상은 95주 커피 결제, 98주 저녁, 102주 관계 대화, 107주 투자 답변과 110주 달걀이다. 고시원인 love 판에서 다은이 거의 함께 살며 냉장고 한 칸을 쓴다. daily와 love 모두 안경테를 만진다는 서술이 나온다. 실제 집·착장과 연인 여부, 훗날 고향 밥상에서 기억하는 달걀까지 대조한다. 지금 확인한 두 판에서 98주 교제 여부 자체는 구별됐다.
+
+### 커피값과 다은이 들고 온 달걀 · 2026-12-18
+
+[~] 착수 — [846](../queue_active/ORDER-846.md) F3·C6. 이전 두 판의 95주 커피값과 107주 돈 얘기, 98주 방과 102주 대화 및 110주 반찬, 고향 밥상의 달걀을 대조한다. 다은이 들은 금액과 실제 교제·주거·투자 이력만 쓴다. 말할지 결정할 때의 부담과 저녁을 같이 보내는 대가를 유지한다. 두 사람이 한집에 산다거나 안경을 썼다고 단정하지 않는다. 기존 카페와 민준이 사는 곳의 배경·초상·환경음에 맞춰 대화와 행동을 고친다. 선택·회수로 이어지는 T2 일상 장면이라 기존 분기, 수치, 약속 간격은 그대로 두고 장면마다 연출을 확인한다.
+
+만지는 파일은 content/events{,_en,_ja,_zh-CN,_zh-TW}/{arc_midgame,arc_daeun,arc_daeun_extension,callback_events_37,callback_events_43,callback_events_44,callback_events_53}.json의 해당 사건, systems/YearThreeChoices.gd, locale/year_three_choices.json, tools/{StoryBackgroundContextCheck.gd,speech_register_audit.py} 등 관련 검사, content/meta/{full_game_localization,scene_presuppositions,exposed_event_state_contracts,release_content_inventory,story_rules}.json 및 변경에 따른 분량·심의·장면 생성물, CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 기존 저장과 5언어를 함께 확인한다. Claude 검수 전 제품은 main에 넣지 않는다.
