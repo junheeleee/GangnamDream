@@ -25,3 +25,5 @@
 [~] 2026-12-17 착수. 사용자가 요청한 다음 묶음으로 10·25·50종 보상과 획득 연출을 만든다. 첫 5종 보상, 기존 칭호와 보유 기록을 유지하고 본편에서 얻을 수 있는지 확인한다. C1 엔딩과 C3 조작에서 독서와 포커스를 보호한다.
 
 만지는 파일은 검수 브랜치의 autoloads/MetaProgression.gd, 필요시 GameState.gd, scenes/MainGame.gd, scenes/ui/TitleBook.gd, TitleSeal.gd, EveningInsignia.gd, EveningRoom.gd, RoomMenu.gd, 월말·자유시간의 진입부와 새 획득 연출 모듈, systems/EveningFashion.gd, EveningKeepsakes.gd, locale/title_book.json, 관련 tools/ 검사와 uid, 작업 기록이다. 새 5언어 문구는 앞선 도감과 함께 검수한다.
+
+본편 기록과 기존 조건을 대조한 뒤 systems/TitleEvidence.gd, scenes/ui/TitleAward.gd, scenes/ui/JanuaryReceipt.gd, scenes/ui/FreeActivities.gd를 명시한다. 취업·서울 산책·연락·체결·도박과 결말의 확정 내역을 읽고 승진 때 초기화되는 근속 수치와 예전 시작 테마의 누락을 보완한다. 주식은 같은 방문에서 매수 뒤 매도한 같은 종목이 있는 달만 기록한다.
