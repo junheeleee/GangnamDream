@@ -176,7 +176,7 @@ static func scene(week: int, free: int) -> Dictionary:
 		if week - row.week < 4: return {}
 	var job_scene := _work(week,free)
 	if not job_scene.is_empty(): return job_scene
-	if _move_week(week) and not GameState.uses_daeun_shared_home_presentation():
+	if _move_week(week) and not GameState.uses_shared_home_presentation():
 		var home: String = GameState.housing
 		var next: String = GameState.get_housing_info().get("next","")
 		var move_id := "move"+next
@@ -325,6 +325,8 @@ static func _moving_day() -> String:
 	var wedding := 0
 	if GameState.uses_daeun_shared_home_presentation():
 		wedding = GameState._daeun_choice_week("arc_daeun_wedding_day", [0])
+	elif GameState.uses_jiyeon_shared_home_presentation():
+		wedding = VISITS.when(VISITS.WEDDING)
 	var latest := 0
 	var memory := ""
 	for home in MOVE_MEMORIES:

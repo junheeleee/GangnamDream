@@ -833,23 +833,40 @@ def validate_housing_projection(model: AuditModel, errors: list[str]) -> None:
     if re.search(r"(?m)^\s*housing\s*=", gate):
         errors.append("presentation-home predicate mutates economic housing")
 
+    _require_tokens(
+        "uses_shared_home_presentation",
+        _function_block(source, "uses_shared_home_presentation"),
+        ("uses_daeun_shared_home_presentation()", "uses_jiyeon_shared_home_presentation()"),
+        errors,
+    )
+    _require_tokens(
+        "uses_jiyeon_shared_home_presentation",
+        _function_block(source, "uses_jiyeon_shared_home_presentation"),
+        ('flags.get("arc_jiyeon_wedding_gap_seen")', 'flags.get("arc_jiyeon_wedding_night_seen")',
+         'VISITS.jiyeon_status() == "together"'),
+        errors,
+    )
     expected_blocks = {
         "get_presentation_home_background_id": (
+            "uses_jiyeon_shared_home_presentation()", 'JIYEON_SHARED_HOME_BACKGROUND_ID',
             "DAEUN_SHARED_HOME_BACKGROUND_ID",
             "uses_daeun_shared_home_presentation()",
         ),
         "get_presentation_home_ambience_housing_id": (
+            "uses_jiyeon_shared_home_presentation()", 'JIYEON_SHARED_HOME_AMBIENCE_HOUSING_ID',
             "DAEUN_SHARED_HOME_AMBIENCE_HOUSING_ID",
             "uses_daeun_shared_home_presentation()",
             "else housing",
         ),
         "get_presentation_home_name": (
+            "uses_jiyeon_shared_home_presentation()", 'jiyeonHome"',
             "uses_daeun_shared_home_presentation()",
             "다은과 사는 작은 서울 신혼집",
             "small Seoul newlywed home with Daeun",
             "return get_housing_name()",
         ),
         "get_presentation_home_display_name": (
+            "uses_jiyeon_shared_home_presentation()", 'jiyeonHomeShort"',
             "uses_daeun_shared_home_presentation()",
             "다은과 사는 신혼집",
             "Shared Home with Daeun",
@@ -982,7 +999,7 @@ def validate_housing_projection(model: AuditModel, errors: list[str]) -> None:
             errors.append(f"MainGame retired AP surface returned: {retired}")
     shared_surface_contracts = {
         "_open_cat_life": (
-            "var shared_home := GameState.uses_daeun_shared_home_presentation()",
+            "var shared_home := GameState.uses_shared_home_presentation()",
             "GameState.get_presentation_home_display_name()",
             "지금 사는 신혼집과 내 이름으로 남겨 두는 주거 계약은 따로 표시된다.",
             "The newlywed home you share and the housing contract kept in your name are shown separately.",
@@ -994,14 +1011,14 @@ def validate_housing_projection(model: AuditModel, errors: list[str]) -> None:
         "_ap_move_housing": (
             "var keepsake_event_id := _housing_keepsake_event_id()",
             "GameState.upgrade_housing()",
-            "GameState.uses_daeun_shared_home_presentation()",
+            "GameState.uses_shared_home_presentation()",
             "✓ 내 주거 계약",
             "✓ My housing contract",
             "내 주거 계약을 %s 단계로 갱신했다.",
             "Updated my housing contract to the %s tier.",
         ),
         "_get_month_advice": (
-            "if not GameState.uses_daeun_shared_home_presentation()",
+            "if not GameState.uses_shared_home_presentation()",
             "and GameState.can_upgrade_housing()",
             "이사할 자금이 생겼습니다",
             "You can afford to move",
@@ -1021,7 +1038,7 @@ def validate_housing_projection(model: AuditModel, errors: list[str]) -> None:
     recommend_block = _function_block(model.main_game, "_recommend_action")
     shared_recommend_block = _gdscript_child_block(
         recommend_block,
-        "if not GameState.uses_daeun_shared_home_presentation():",
+        "if not GameState.uses_shared_home_presentation():",
     )
     if not shared_recommend_block:
         errors.append("MainGame recommendations lack the shared-home exclusion block")
@@ -1058,7 +1075,7 @@ def validate_housing_projection(model: AuditModel, errors: list[str]) -> None:
     narration_block = _function_block(model.main_game, "_month_narration")
     shared_narration_block = _gdscript_child_block(
         narration_block,
-        "if not GameState.uses_daeun_shared_home_presentation():",
+        "if not GameState.uses_shared_home_presentation():",
     )
     raw_narration_tokens = (
         'if housing == "gosiwon":',
@@ -1091,7 +1108,7 @@ def validate_housing_projection(model: AuditModel, errors: list[str]) -> None:
         "MainGame shared-home housing closure exclusion",
         housing_closure,
         (
-            "and not GameState.uses_daeun_shared_home_presentation()",
+            "and not GameState.uses_shared_home_presentation()",
             'f.get("arc_goshiwon_goodbye_seen", false)',
             'not f.get("arc_housing_new_life_seen", false)',
             'return "arc_housing_new_life"',
@@ -1099,7 +1116,7 @@ def validate_housing_projection(model: AuditModel, errors: list[str]) -> None:
         errors,
     )
     closure_order = tuple(housing_closure.find(token) for token in (
-        "and not GameState.uses_daeun_shared_home_presentation()",
+        "and not GameState.uses_shared_home_presentation()",
         'f.get("arc_goshiwon_goodbye_seen", false)',
         'not f.get("arc_housing_new_life_seen", false)',
         'return "arc_housing_new_life"',
@@ -1117,7 +1134,7 @@ def validate_housing_projection(model: AuditModel, errors: list[str]) -> None:
         "MainGame shared-home goshiwon-goodbye exclusion",
         housing_ingress,
         (
-            "and not GameState.uses_daeun_shared_home_presentation()",
+            "and not GameState.uses_shared_home_presentation()",
             'not f.get("arc_goshiwon_goodbye_seen", false)',
             'not f.get("arc_housing_new_life_seen", false)',
             'return "arc_goshiwon_goodbye"',
@@ -1125,7 +1142,7 @@ def validate_housing_projection(model: AuditModel, errors: list[str]) -> None:
         errors,
     )
     ingress_order = tuple(housing_ingress.find(token) for token in (
-        "and not GameState.uses_daeun_shared_home_presentation()",
+        "and not GameState.uses_shared_home_presentation()",
         'not f.get("arc_goshiwon_goodbye_seen", false)',
         'not f.get("arc_housing_new_life_seen", false)',
         'return "arc_goshiwon_goodbye"',
@@ -1141,14 +1158,14 @@ def validate_housing_projection(model: AuditModel, errors: list[str]) -> None:
         "MainGame married keepsake bypass",
         keepsake_gate,
         (
-            "if GameState.uses_daeun_shared_home_presentation():",
+            "if GameState.uses_shared_home_presentation():",
             'return ""',
             "GameState.prepare_housing_keepsake()",
         ),
         errors,
     )
     shared_gate_index = keepsake_gate.find(
-        "if GameState.uses_daeun_shared_home_presentation():")
+        "if GameState.uses_shared_home_presentation():")
     empty_return_index = keepsake_gate.find('return ""', shared_gate_index)
     prepare_index = keepsake_gate.find("GameState.prepare_housing_keepsake()")
     if not (0 <= shared_gate_index < empty_return_index < prepare_index):

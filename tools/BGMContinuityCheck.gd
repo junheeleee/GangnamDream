@@ -1592,7 +1592,7 @@ func _check_presentation_home_contract() -> bool:
 		_fail("Daeun presentation home rewrote apartment economics")
 		return false
 
-	# 이혼과 지연 경로는 원래 raw housing 해석으로 돌아간다.
+	# 이혼하면 기존 경제 계약에 맞는 배경과 생활음으로 돌아간다.
 	GameState.housing = "gosiwon"
 	GameState.flags = {
 		"arc_daeun_wedding_day_seen": true,
@@ -1604,16 +1604,37 @@ func _check_presentation_home_contract() -> bool:
 			or BGMPlayer._resolve_dynamic_ambience_key("current_housing") != "room":
 		_fail("Daeun divorce kept the shared-home presentation active")
 		return false
-	GameState.flags = {
-		"jiyeon_romance_started": true,
-		"arc_jiyeon_wedding_gap_seen": true,
-		"arc_jiyeon_wedding_night_seen": true,
-	}
-	if GameState.uses_daeun_shared_home_presentation() \
-			or ImageRegistry.resolve_contextual_background_id("current_housing") \
-			!= "goshiwon_room" \
+	# 지연과도 결혼식 전에는 따로 산다. 신혼집은 지연 명의로 얻은 서울 집이다.
+	GameState.flags = {"jiyeon_romance_started": true, "arc_jiyeon_wedding_guest_list_seen": true}
+	if GameState.uses_shared_home_presentation() \
+			or ImageRegistry.resolve_contextual_background_id("current_housing") != "goshiwon_room" \
 			or BGMPlayer._resolve_dynamic_ambience_key("current_housing") != "room":
-		_fail("Jiyeon route borrowed Daeun's shared-home presentation")
+		_fail("Jiyeon moved in before the wedding")
+		return false
+	GameState.flags["arc_jiyeon_wedding_gap_seen"] = true
+	GameState.flags["arc_jiyeon_wedding_night_seen"] = true
+	economic_before = _presentation_home_economic_bytes()
+	if GameState.uses_daeun_shared_home_presentation() \
+			or not GameState.uses_jiyeon_shared_home_presentation() \
+			or ImageRegistry.resolve_contextual_background_id("current_housing") != "jiyeon_newlywed_home" \
+			or BGMPlayer._active_housing_id() != "apartment" \
+			or BGMPlayer._resolve_dynamic_ambience_key("current_housing") != "apartment" \
+			or _presentation_home_economic_bytes() != economic_before:
+		_fail("Jiyeon's apartment was missing or changed Minjun's lease")
+		return false
+	if not BGMPlayer.begin_gallery_replay({"turn": 36, "housing": "gosiwon", "moral_tint": 0.0}):
+		_fail("Jiyeon route could not replay the old room")
+		return false
+	var old_room := BGMPlayer._resolve_dynamic_ambience_key("current_housing")
+	BGMPlayer.end_gallery_replay()
+	if old_room != "room" or BGMPlayer._resolve_dynamic_ambience_key("current_housing") != "apartment":
+		_fail("gallery and current housing did not keep separate room tones")
+		return false
+	GameState.flags["jiyeon_left"] = true
+	if GameState.uses_shared_home_presentation() \
+			or ImageRegistry.resolve_contextual_background_id("current_housing") != "goshiwon_room" \
+			or BGMPlayer._resolve_dynamic_ambience_key("current_housing") != "room":
+		_fail("Jiyeon's apartment persisted after separation")
 		return false
 
 	# 갤러리는 저장 당시 raw housing을 계속 고정한다.

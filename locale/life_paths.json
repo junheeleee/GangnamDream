@@ -1679,6 +1679,20 @@
     "zh-CN": "那天什么也没预约。Daeun 写的见面地点只有两个字：“这里”。",
     "zh-TW": "那天什麼也沒預約。Daeun 寫的見面地點只有兩個字：「這裡」。"
   },
+  "jiyeonHome": {
+    "ko": "지연이 서울에 마련한 신혼집",
+    "en": "the home Jiyeon found for them in Seoul",
+    "ja": "ジヨンがソウルに用意した新居",
+    "zh-CN": "Jiyeon 在首尔置办的新房",
+    "zh-TW": "Jiyeon 在首爾準備的新婚住處"
+  },
+  "jiyeonHomeShort": {
+    "ko": "지연과 사는 신혼집",
+    "en": "Shared Home with Jiyeon",
+    "ja": "ジヨンとの新居",
+    "zh-CN": "和 Jiyeon 的婚房",
+    "zh-TW": "與 Jiyeon 的新婚住處"
+  },
   "jiyeonGoal": {
     "ko": "지연의 명함",
     "en": "Jiyeon's card",

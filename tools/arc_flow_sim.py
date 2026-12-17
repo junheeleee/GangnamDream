@@ -320,6 +320,11 @@ class State:
     def uses_daeun_shared_home_presentation(s):
         return bool(s.flags.get("arc_daeun_wedding_day_seen")) \
             and not bool(s.flags.get("daeun_divorced"))
+    def uses_shared_home_presentation(s):
+        return s.uses_daeun_shared_home_presentation() or (
+            (s.flags.get("arc_jiyeon_wedding_gap_seen") is True
+             or s.flags.get("arc_jiyeon_wedding_night_seen") is True)
+            and not s.flags.get("jiyeon_left"))
     def has_item(s, item_id): return item_id in s.items
     def add_deferred_event(s, event_id, delay):
         trigger_turn = s.t + max(int(delay), 0)
@@ -1156,7 +1161,7 @@ def story_graph_contract_event(S):
     f = S.flags
     father_is_passed = father_death_is_monotonic(S)
     if 25 <= t <= 240 \
-            and not S.uses_daeun_shared_home_presentation() \
+            and not S.uses_shared_home_presentation() \
             and f.get("arc_goshiwon_goodbye_seen") \
             and not f.get("arc_housing_new_life_seen"):
         return "arc_housing_new_life"

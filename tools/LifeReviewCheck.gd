@@ -37,6 +37,8 @@ func _ready() -> void:
 	_check_contract()
 	_check_paths()
 	_check_moving_day()
+	_check_jiyeon_home()
+	_check_last_message()
 	_check_fifth()
 	_check_seoul()
 	_check_outing_records()
@@ -463,6 +465,84 @@ func _path_choice(week: int, id: String, option: int) -> void:
 	_expect(not PATHS.commit(offer,option,cash).is_empty(), "empty response " + id)
 	var paid: float = GameState.money
 	_expect(PATHS.commit(offer,option,cash) == "" and GameState.money == paid, "duplicate " + id)
+
+
+func _check_jiyeon_home() -> void:
+	var original := LocaleManager.language
+	reset_life(213)
+	GameState.money = 8200000
+	GameState.flags.jiyeon_romance_started = true
+	GameState.flags.arc_y4_marriage_talk_seen = true
+	GameState.flags.arc_jiyeon_wedding_guest_list_seen = true
+	var cash: int = BUDGET.position().free
+	var before: float = GameState.get_total_asset_value()
+	var expense := GameState.get_housing_info().duplicate(true)
+	_expect(not GameState.uses_shared_home_presentation() and PATHS.scene(213, cash).get("id") == "moveoneroom",
+		"planning the guest list moved Minjun")
+	GameState.flags.arc_jiyeon_wedding_gap_seen = true
+	preload("res://systems/StoryFacts.gd").record(GameState.story_facts, "arc_jiyeon_wedding_gap_decision", 1, 205)
+	_cold_load()
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		_expect(GameState.uses_shared_home_presentation() and not GameState.uses_daeun_shared_home_presentation(), "wrong spouse " + lang)
+		_expect(GameState.get_presentation_home_name() == PATHS.line("jiyeonHome")
+			and GameState.get_presentation_home_display_name() == PATHS.line("jiyeonHomeShort")
+			and GameState.get_presentation_home_display_name() != GameState.get_housing_display_name(), "lease shown as home " + lang)
+		for place in ["current_housing", "current_home_cooking"]:
+			_expect(ImageRegistry.resolve_contextual_background_id(place) == "jiyeon_newlywed_home", "wrong home backdrop " + lang)
+		_expect(GameState.get_presentation_home_ambience_housing_id() == "apartment" and PATHS.scene(213,cash).get("road") != "move",
+			"asked to leave the shared home " + lang)
+	_expect(GameState.housing == "gosiwon" and GameState.money == 8200000 and GameState.get_total_asset_value() == before
+		and GameState.get_housing_info() == expense, "marriage changed the economic contract")
+	GameState.turn = 204
+	_expect(not GameState.uses_shared_home_presentation(), "future ceremony")
+	GameState.turn = 229
+	preload("res://systems/StoryFacts.gd").record(GameState.story_facts, "arc_jiyeon_verdict_decision", 1, 228)
+	_cold_load()
+	_expect(not GameState.uses_shared_home_presentation() and GameState.get_presentation_home_display_name() == GameState.get_housing_display_name()
+		and ImageRegistry.resolve_contextual_background_id("current_home_cooking") == "goshiwon_shared_kitchen", "stale home after separation")
+	GameState.story_facts = {}
+	GameState.flags.jiyeon_left = true
+	_expect(not GameState.uses_shared_home_presentation(), "legacy separation")
+	GameState.flags.erase("jiyeon_left")
+	GameState.flags.erase("arc_jiyeon_wedding_gap_seen")
+	GameState.flags.arc_jiyeon_wedding_night_seen = true
+	_expect(GameState.uses_jiyeon_shared_home_presentation(), "legacy wedding night")
+	GameState.flags.arc_daeun_wedding_day_seen = true
+	_expect(GameState.get_presentation_home_background_id() == "daeun_newlywed_home" and not GameState.uses_jiyeon_shared_home_presentation(),
+		"conflicting save changed Daeun's home")
+	LocaleManager.set_language(original)
+
+
+func _check_last_message() -> void:
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	const PERSONAL := preload("res://systems/Chapter5FinaleRoute.gd").JIYEON_OUTBOUND
+	var original := LocaleManager.language
+	for event in [PERSONAL, "arc_final_week"]:
+		for index in 3:
+			reset_life(240)
+			GameState.flags.arc_final_week_seen = true
+			GameState.event_log.append({"turn": 240, "event_id": event, "choice_index": index})
+			var key: String = ["jiyeon_meal" if event == PERSONAL else "meal", "sorry", "eight"][index]
+			_expect(YEAR.final_message() == YEAR.line(key), "last message before save " + key)
+			_cold_load()
+			for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+				LocaleManager.set_language(lang)
+				_expect(YEAR.final_message() == YEAR.line(key) and YEAR.final_message() != "", "last message on disk " + lang + key)
+			for invalid in [-1, 3, 0.5, 1.5, "1", true, null, NAN, INF]:
+				GameState.event_log.back().choice_index = invalid
+				_expect(YEAR.final_message() == "", "invalid message " + str(invalid))
+	reset_life(240)
+	GameState.event_log.append({"turn": 240, "event_id": PERSONAL, "choice_index": 1.0})
+	_expect(YEAR.final_message() == "", "uncommitted message")
+	GameState.flags.arc_final_week_seen = true
+	GameState.r3_property_settlement = {"status": "registered"}
+	GameState.flags[GameState.R3_READS] = {"outbound": {"event_id": PERSONAL, "choice_index": 2}}
+	_expect(YEAR.final_message() == "", "wrong receipt for the last message")
+	GameState.event_log.back().choice_index = 2.0
+	_expect(YEAR.final_message() == YEAR.line("eight"), "matching last message")
+	reset_life(1)
+	LocaleManager.set_language(original)
 
 
 func _check_moving_day() -> void:

@@ -181,13 +181,23 @@ static func jiyeon_status() -> String:
 	return VISITS.jiyeon_status()
 
 
+# JSON returns a float for a saved choice. Array membership distinguishes
+# 1.0 from 1, while int() alone would turn a damaged 1.5 into an apology.
+static func _message_choice(row: Dictionary) -> int:
+	var raw: Variant = row.get("choice_index")
+	if typeof(raw) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(raw): return -1
+	if raw < 0 or raw > 2 or raw != int(raw): return -1
+	return int(raw)
+
+
 static func final_message() -> String:
 	const FINALE := preload("res://systems/Chapter5FinaleRoute.gd")
 	var personal := receipt(FINALE.JIYEON_OUTBOUND, 240)
 	if not personal.is_empty():
-		var index: Variant = personal.get("choice_index")
-		if index not in [0, 1, 2] or not GameState.flags.get("arc_final_week_seen", false): return ""
-		if GameState.chapter5_finale_is_owned_event(FINALE.JIYEON_OUTBOUND) and not GameState.chapter5_finale_receipt_matches(FINALE.JIYEON_OUTBOUND, int(index), 240): return ""
-		return line(["jiyeon_meal", "sorry", "eight"][int(index)])
-	var idx := int(receipt("arc_final_week", 240).get("choice_index", -1))
-	return line(["meal", "sorry", "eight"][idx]) if idx >= 0 and idx < 3 else ""
+		var index := _message_choice(personal)
+		if index < 0 or not GameState.flags.get("arc_final_week_seen", false): return ""
+		if GameState.chapter5_finale_is_owned_event(FINALE.JIYEON_OUTBOUND) \
+				and not GameState.chapter5_finale_receipt_matches(FINALE.JIYEON_OUTBOUND, index, 240): return ""
+		return line(["jiyeon_meal", "sorry", "eight"][index])
+	var idx := _message_choice(receipt("arc_final_week", 240))
+	return line(["meal", "sorry", "eight"][idx]) if idx >= 0 else ""

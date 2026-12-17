@@ -8449,7 +8449,7 @@ func _story_graph_contract_event_id(
 	# Required same-scene closures recover before deferred/route owners can
 	# consume the final week of their exact window.
 	if t >= 25 and t <= 240 \
-			and not GameState.uses_daeun_shared_home_presentation() \
+			and not GameState.uses_shared_home_presentation() \
 			and f.get("arc_goshiwon_goodbye_seen", false) \
 			and not f.get("arc_housing_new_life_seen", false):
 		return "arc_housing_new_life"
@@ -8925,7 +8925,7 @@ func _next_arc_id(
 			return YEAR_ONE_FILM.REENTRY
 		# 원룸 자격이 생긴 뒤 첫 빈 주에 방을 직접 본다. 45주 절정과 연말은 비워 둔다.
 		if t >= 25 and t <= 43 and GameState.housing == "gosiwon" and GameState.can_upgrade_housing() \
-				and not GameState.uses_daeun_shared_home_presentation() \
+				and not GameState.uses_shared_home_presentation() \
 				and not f.get("arc_y1_room_viewing_seen", false) and not YEAR_ONE_FILM.week_has_choice(t):
 			return YEAR_ONE_FILM.ROOM_VIEWING
 		if t == 45 and not YEAR_ONE_FILM.week_has_choice(t) and not YEAR_ONE_FILM.options(YEAR_ONE_FILM.DOOR).is_empty():
@@ -9062,7 +9062,7 @@ func _next_arc_id(
 
 	# ══ 고시원 탈출 — 이사한 첫 턴에 감정 장면 (어느 턴이든) ══
 	if GameState.housing != "gosiwon" \
-			and not GameState.uses_daeun_shared_home_presentation() \
+			and not GameState.uses_shared_home_presentation() \
 			and not f.get("arc_goshiwon_goodbye_seen", false) \
 			and not f.get("arc_housing_new_life_seen", false):
 		return "arc_goshiwon_goodbye"
@@ -12725,7 +12725,7 @@ func _recommend_action() -> String:
 		return _tr("일 시작  →  첫 월급 수령 전까지 투자 계좌가 열리지 않습니다", "Start Working  →  Investing stays locked until your first paycheck")
 
 	# ── 주거 업그레이드 힌트 ──
-	if not GameState.uses_daeun_shared_home_presentation():
+	if not GameState.uses_shared_home_presentation():
 		if housing == "gosiwon" and total >= 8_000_000:
 			return _tr("이사 고려  →  자산 %s, 원룸 이사 구간에 들어왔습니다 (AP 주거 메뉴)", "Consider Moving  →  Assets %s, you can move to a one-room (AP housing menu)") % GameState.format_money(total)
 		if housing == "oneroom" and total >= 40_000_000:
@@ -12981,7 +12981,7 @@ func _month_narration() -> String:
 
 	# ── 주거 기반 ──────────────────────────────────
 	var housing = GameState.housing
-	if not GameState.uses_daeun_shared_home_presentation():
+	if not GameState.uses_shared_home_presentation():
 		if housing == "gosiwon":
 			if me > 24:
 				return _tr("1평 반에서 2년이 넘었다. 이 방이 익숙해지는 게 무서워졌다.", "Over two years in 1.5 pyeong. It scares me how used to this room I've become.")
@@ -14656,7 +14656,7 @@ func _build_seoul_map_strip() -> Control:
 			or GameState.flags.get("casino_club_introduced", false)
 	var work_label: String = _tr("일터", "Work") if not GameState.current_job.is_empty() else _tr("구인", "Jobs")
 	var housing_label: String
-	if GameState.uses_daeun_shared_home_presentation():
+	if GameState.uses_shared_home_presentation():
 		housing_label = _tr("신혼집", "Shared Home")
 	else:
 		match GameState.housing:
@@ -16957,7 +16957,7 @@ func _handle_people_modal_input(event: InputEvent) -> bool:
 func _open_cat_life():
 	_open_modal(_tr("생활", "Living"), true)
 	modal_body.add_child(_wrap_label(_tr("주거는 삶의 질이다. 더 나은 곳으로 갈수록 정신력에 여유가 생긴다.", "Housing is quality of life. A better place eases your Mental."), 13, "#7a8496"))
-	var shared_home := GameState.uses_daeun_shared_home_presentation()
+	var shared_home := GameState.uses_shared_home_presentation()
 	if shared_home:
 		modal_body.add_child(_wrap_label(_tr(
 			"지금 사는 신혼집과 내 이름으로 남겨 두는 주거 계약은 따로 표시된다.",
@@ -19564,14 +19564,14 @@ func _ap_move_housing():
 		var info = result["housing"]
 		var housing_name = GameState.get_housing_name(GameState.housing)
 		var expense = GameState.format_money(float(info.get("expense", 0.0)))
-		if GameState.uses_daeun_shared_home_presentation():
+		if GameState.uses_shared_home_presentation():
 			turn_action_log.append(_tr(
 				"✓ 내 주거 계약 → %s (월 %s)",
 				"✓ My housing contract → %s (monthly %s)") % [housing_name, expense])
 		else:
 			turn_action_log.append(_tr("✓ 이사 → %s (월 %s)", "✓ Moved → %s (monthly %s)") % [housing_name, expense])
 		AudioManager.play("housing_up")
-		if GameState.uses_daeun_shared_home_presentation():
+		if GameState.uses_shared_home_presentation():
 			_show_toast(_tr(
 				"내 주거 계약을 %s 단계로 갱신했다.",
 				"Updated my housing contract to the %s tier.") % housing_name, Color("#f0b429"))
@@ -19585,7 +19585,7 @@ func _ap_move_housing():
 
 func _housing_keepsake_event_id() -> String:
 	# 결혼 뒤에는 공동 생활지를 떠나는 이사처럼 연출하지 않는다. 경제 주거 단계만 갱신한다.
-	if GameState.uses_daeun_shared_home_presentation():
+	if GameState.uses_shared_home_presentation():
 		return ""
 	return "arc_housing_keepsake" if GameState.prepare_housing_keepsake() != "" else ""
 
@@ -25576,7 +25576,7 @@ func _get_month_advice() -> String:
 		return _tr("직업이 없으면 매달 수입이 0원입니다. 생활비만큼 계속 줄어들어요. [구직활동]을 최우선으로 하세요.", "Without a job, monthly income is zero. Living costs will keep draining you. Prioritize Job Hunt.")
 	if GameState.money < 0:
 		return _tr("잔고가 마이너스입니다 (%s). 알바나 투자 수익으로 메우세요. 순자산이 마이너스 1억 아래로 내려가면 파산 엔딩입니다.", "Your balance is negative (%s). Cover it with gigs or investment gains. Net worth below negative 100 million won triggers bankruptcy.") % GameState.format_money(GameState.money)
-	if not GameState.uses_daeun_shared_home_presentation() \
+	if not GameState.uses_shared_home_presentation() \
 			and GameState.can_upgrade_housing() and GameState.housing == "gosiwon":
 		var next_id = str(GameState.get_housing_info().get("next", ""))
 		return _tr("🏠 %s으로 이사할 자금이 생겼습니다 (현금 %s). 이사하면 정신력 패시브가 개선돼요!", "🏠 You can afford to move to a %s (cash %s). Moving improves your passive Mental pressure.") % [

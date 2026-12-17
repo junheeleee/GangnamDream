@@ -72,6 +72,8 @@ const HOUSING_DATA = {
 # 아래 ID는 배경/생활음만 고르며 월세·보증금·소유권은 계속 housing이 소유한다.
 const DAEUN_SHARED_HOME_BACKGROUND_ID := "daeun_newlywed_home"
 const DAEUN_SHARED_HOME_AMBIENCE_HOUSING_ID := "oneroom"
+const JIYEON_SHARED_HOME_BACKGROUND_ID := "jiyeon_newlywed_home"
+const JIYEON_SHARED_HOME_AMBIENCE_HOUSING_ID := "apartment"
 
 var housing: String = "gosiwon"
 
@@ -2051,17 +2053,36 @@ func uses_daeun_shared_home_presentation() -> bool:
 	return bool(flags.get("arc_daeun_wedding_day_seen", false)) \
 			and not bool(flags.get("daeun_divorced", false))
 
+## The ceremony is a decision, not the guest list, proposal or an ending ID.
+## Old slots can retain the wedding night but lack a dated choice.
+func uses_jiyeon_shared_home_presentation() -> bool:
+	if uses_daeun_shared_home_presentation(): return false
+	if not is_same(flags.get("arc_jiyeon_wedding_gap_seen"), true) \
+			and not is_same(flags.get("arc_jiyeon_wedding_night_seen"), true):
+		return false
+	var day: Variant = story_facts.get("scenes", {}).get(VISITS.WEDDING, {}).get("last_week")
+	if day != null and (typeof(day) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(day) \
+			or day != int(day) or day < 1 or day > turn):
+		return false
+	return VISITS.jiyeon_status() == "together"
+
+func uses_shared_home_presentation() -> bool:
+	return uses_daeun_shared_home_presentation() or uses_jiyeon_shared_home_presentation()
+
 ## 빈 문자열은 소비자가 기존 housing 기반 배경 해석을 그대로 사용하라는 뜻이다.
 func get_presentation_home_background_id() -> String:
+	if uses_jiyeon_shared_home_presentation(): return JIYEON_SHARED_HOME_BACKGROUND_ID
 	return DAEUN_SHARED_HOME_BACKGROUND_ID \
 			if uses_daeun_shared_home_presentation() else ""
 
 ## 생활음 분류용 ID다. 경제 계산은 이 값을 읽지 않는다.
 func get_presentation_home_ambience_housing_id() -> String:
+	if uses_jiyeon_shared_home_presentation(): return JIYEON_SHARED_HOME_AMBIENCE_HOUSING_ID
 	return DAEUN_SHARED_HOME_AMBIENCE_HOUSING_ID \
 			if uses_daeun_shared_home_presentation() else housing
 
 func get_presentation_home_name() -> String:
+	if uses_jiyeon_shared_home_presentation(): return preload("res://systems/LifePaths.gd").line("jiyeonHome")
 	if uses_daeun_shared_home_presentation():
 		return LocaleManager.ui(
 			"다은과 사는 작은 서울 신혼집",
@@ -2070,6 +2091,7 @@ func get_presentation_home_name() -> String:
 
 ## HUD·상태 카드용 짧은 표시명. 문장 속 서술형 이름과 분리해 기존 EN 표기를 보존한다.
 func get_presentation_home_display_name() -> String:
+	if uses_jiyeon_shared_home_presentation(): return preload("res://systems/LifePaths.gd").line("jiyeonHomeShort")
 	if uses_daeun_shared_home_presentation():
 		return LocaleManager.ui("다은과 사는 신혼집", "Shared Home with Daeun")
 	return get_housing_display_name()
