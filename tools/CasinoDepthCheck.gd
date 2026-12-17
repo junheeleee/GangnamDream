@@ -198,7 +198,7 @@ func _check_first_track_window() -> void:
 	_expect(not FILM.first_track_outing(), "mentor receipt ignored")
 
 	_fresh(true, {}, 20, 500000)
-	var doorway := DataRegistry.find_event(FILM.DAEUN_RETURN)
+	var doorway: Dictionary = DataRegistry.find_event(FILM.DAEUN_RETURN)
 	if doorway.get("choices", []).size() != 2:
 		_expect(false, "missing repeat shop decision")
 		return
@@ -207,7 +207,7 @@ func _check_first_track_window() -> void:
 	_expect(FLOW._follow_up_id(enter) == FILM.DAEUN_FIRST, "shop skipped the counter")
 	_expect(not GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 0,
 		"opening the door alone granted a relationship")
-	var counter := DataRegistry.find_event(FILM.DAEUN_FIRST)
+	var counter: Dictionary = DataRegistry.find_event(FILM.DAEUN_FIRST)
 	_expect(GameState.apply_choice(counter, counter.choices[0]), "counter introduction")
 	_expect(GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 8,
 		"counter reward was missing or doubled")
