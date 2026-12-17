@@ -119,8 +119,8 @@ static func _site(road: String) -> String:
 # A job chosen before the new cases shipped keeps the original question.
 # A completed handover survives retirement, but a new hire cannot finish it.
 static func _case(plan: Dictionary) -> String:
-	var id: String = plan.get("case", "")
-	if plan.get("road") != "job" or id != plan.get("job") or not THREAD.COPY.data.has(id): return ""
+	var id: Variant = plan.get("case", "")
+	if not id is String or plan.get("road") != "job" or id != plan.get("job") or not THREAD.COPY.data.has(id): return ""
 	return id
 
 
@@ -150,6 +150,7 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 	if not _valid(plan, 163) or not WEEKS.has(road) or week not in WEEKS[road]: return {}
 	if not _available(road, plan, week): return {}
 	var task := _case(plan)
+	if plan.has("case") and task == "": return {}
 	if task != "": return _assignment(task, week, book)
 	var ledger := road in ["trade","bet"]
 	var rows := _history(plan) if ledger else []
@@ -158,7 +159,7 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 		var labels := [_caption(rows[0]),_caption(rows[1])] if ledger else [line(road+"_left"),line(road+"_right")]
 		return {"id":ACT, "road":road, "text":line(road+"_open"), "bg":_site(road), "choices":labels}
 	var act: Dictionary = book.get(ACT, {})
-	if not _valid(act, WEEKS[road][0]) or act.get("road") != road: return {}
+	if not _valid(act, WEEKS[road][0]) or act.get("road") != road or act.has("case"): return {}
 	var choice := int(act.pick)
 	var intro := _caption(rows[choice]) if ledger else line(road + ("_left" if choice == 0 else "_right"))
 	var follow := "trade_again1" if road == "trade" and choice == 1 else road+"_again"
@@ -192,11 +193,13 @@ static func memory(book: Dictionary) -> Dictionary:
 	if not _valid(act,WEEKS[road][0]) or not _valid(last,WEEKS[road][1]): return {}
 	if act.get("road") != road or last.get("road") != road: return {}
 	var task := _case(plan)
+	if plan.has("case") and task == "": return {}
 	if task != "":
 		if act.get("case") != task or last.get("case") != task: return {}
 		var method := "guide" if act.pick == 0 else "try"
 		return {"title":THREAD.line(task+("a" if act.pick == 0 else "b")), "place":HOME,
 			"line":THREAD.line(task+"_end") + " " + THREAD.line(method+"_end"+str(int(last.pick)))}
+	if act.has("case") or last.has("case"): return {}
 	var title := ""
 	if road in ["trade","bet"]:
 		var rows := _history(plan)

@@ -87,7 +87,7 @@ static func _vacancy() -> bool:
 
 static func scene(week: int) -> Dictionary:
 	if week != GameState.turn or GameState.is_game_over or week < 49: return {}
-	var day := THREAD.scene(week, GameState.flags.get(BOOK, {}))
+	var day: Dictionary = THREAD.scene(week, GameState.flags.get(BOOK, {}))
 	if day.is_empty(): day = _day(week)
 	if day.is_empty() or GameState.flags.get(BOOK, {}).has(day.id): return {}
 	return day

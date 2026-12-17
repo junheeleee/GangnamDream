@@ -329,7 +329,7 @@ static func _photograph() -> Dictionary:
 	# Use only per-save prints. Never pair an ex with a new partner.
 	var partner := CONSEQUENCES.FOUR.VISITS.partner()
 	var best := {}
-	var pin := ALBUM.book().get("display", "") as String
+	var pin: Variant = ALBUM.book().get("display", "")
 	for photo in ALBUM.pages(240):
 		if photo.pid != "" and photo.pid != partner: continue
 		if photo.code == pin: return photo
@@ -451,13 +451,12 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	PATHS.present(shown, work)
 	# These are the last two notebook beats, before the uninterrupted finale.
 	# Add them after the optional fifth-shift prints to preserve image indices.
-	var thread := CONSEQUENCES.THREAD.ending(GameState.flags.get(CONSEQUENCES.BOOK, {}))
+	var thread: Array = CONSEQUENCES.THREAD.ending(GameState.flags.get(CONSEQUENCES.BOOK, {}))
 	if not thread.is_empty():
 		var photo := _photograph()
 		if not photo.is_empty():
 			work["thread_photo"] = photo.code
 			work["thread_at"] = work.beats.size()
-			thread[0].title = ALBUM.date(photo.week) + "   " + ALBUM.place(photo.id)
 		for beat in thread:
 			work.beats.append(beat.line)
 			work.images.append(CONSEQUENCES.HOME)

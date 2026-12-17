@@ -108,6 +108,12 @@ static func _happened(id: String, week: int) -> bool:
 	return number(row.get("turn")) and row.turn == 188 and row.turn < week and number(row.get("choice_index")) and int(row.choice_index) in [0,1]
 
 
+# The question Minjun can now answer is the one he learned to ask.
+static func _subject(picks: Array) -> String:
+	if picks[3] == 0: return "bowl" if picks[4] == 0 else "cup"
+	return "call" if picks[4] == 0 else "post"
+
+
 static func scene(week: int, book: Dictionary) -> Dictionary:
 	var i := 2 if week == 161 else (4 if week == 210 else DATES.find(week))
 	if i < 0 or book.has(STEPS[i]): return {}
@@ -163,15 +169,16 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 			var first_meal := _opening("story_prologue_meal", 2)
 			if first_meal >= 0: pages.append(line("meal" + str(first_meal)))
 			pages.append(line("return"))
-			stem = "post"
+			stem = _subject(p)
 	return {"id":STEPS[i], "bg":HOME, "memory":heading, "text":"\n\n".join(pages),
-		"choices":[line(stem+"0"),line(stem+"1")], "stem":stem,"source":facts,"prior":p}
+		"choices":[line(stem+"0"),line("post1" if i == 5 else stem+"1")], "stem":stem,"source":facts,"prior":p}
 
 
 static func result(day: Dictionary, pick: int, record: Dictionary) -> String:
 	if day.id == STEPS[0]: record.source = day.source.duplicate(true)
 	record.topic = day.source.topic
 	record.prior = day.prior.duplicate()
+	if day.id == STEPS[5] and pick == 1: return line("post_did1")
 	return line(day.stem + "_did" + str(pick))
 
 
@@ -186,5 +193,5 @@ static func ending(book: Dictionary) -> Array:
 	var reply: String = [["print_note","taken_down"],["private_note","private_room"]][p[1]][p[2]]
 	return [
 		{"title":line("caption"+str(p[1])), "line":line(past.facts.topic + "_end" + str(p[0])) + "\n" + line(reply)},
-		{"title":line(last+"_title"+str(p[4])), "line":first + "\n" + line("post_end"+str(p[5]))},
+		{"title":line(last+"_title"+str(p[4])), "line":first + "\n" + line(_subject(p)+"_end"+str(p[5]))},
 	]

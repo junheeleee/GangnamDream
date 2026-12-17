@@ -20,6 +20,7 @@ func _ready() -> void:
 		return
 	AudioManager.sfx_enabled = false
 	_check_saturday()
+	_check_photographs()
 	_check_receipts()
 	_check_time_record()
 	_check_notebook()
@@ -935,3 +936,28 @@ func _check_saturday() -> void:
 	REVIEW.edition(original,work)
 	_expect(work.beats.count(words) == 1 and AFTER.FOUR.line("mother_right") in work.titles, "Saturday missing after reload")
 	_expect(original.title == "base", "Saturday mutated original ending")
+
+func _check_photographs() -> void:
+	const ALBUM := REVIEW.ALBUM
+	reset_life(240)
+	var pos := ALBUM.spot("leather","a")
+	var solo := ALBUM.key("leather","","a")
+	var couple := ALBUM.key("leather","daeun","a")
+	var walks := {"48":{"leather_":"a"}, "52":{"leather_daeun":"a"}}
+	GameState.flags[ALBUM.CITY.WALKS] = walks
+	GameState.flags.daeun_romance_started = true
+	_expect(REVIEW._photograph().is_empty(), "walk alone supplied a photo")
+	GameState.flags[ALBUM.STORE] = {solo:[48,pos.x,pos.y],couple:[52,pos.x,pos.y]}
+	_expect(REVIEW._photograph().get("code") == solo, "earliest photo")
+	GameState.flags[ALBUM.STORE].display = couple
+	_cold_load()
+	var frame := REVIEW._photograph()
+	_expect(frame.get("code") == couple, "lost pinned photograph")
+	if not frame.is_empty(): _expect(ALBUM.crop(frame.id,frame.pos) != null, "invalid crop")
+	GameState.flags.daeun_divorced = true
+	_expect(REVIEW._photograph().get("code") == solo, "ex in the notebook")
+	GameState.flags[ALBUM.STORE][solo][0] = 244
+	_expect(REVIEW._photograph().is_empty(), "future photo")
+	GameState.flags[ALBUM.STORE][solo][0] = 48
+	GameState.flags[ALBUM.CITY.WALKS].erase("48")
+	_expect(REVIEW._photograph().is_empty(), "missing outing")

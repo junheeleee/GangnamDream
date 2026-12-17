@@ -15,6 +15,7 @@ func _ready() -> void:
 		for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
 	_saturday()
+	_check_threads()
 	_continuity()
 	_promises()
 	_routes()
@@ -257,3 +258,113 @@ func _calendar() -> void:
 	GameState.year = 2026 + floori(week / 48.0)
 	GameState.month = floori((week % 48) / 4.0) + 1
 	GameState.week_of_month = week % 4 + 1
+
+func _check_threads() -> void:
+	const THREAD := AFTER.THREAD
+	var old := LocaleManager.language
+	GameState.start_new_game()
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		for key in THREAD.COPY.data:
+			_expect(not THREAD.line(key).strip_edges().is_empty(), "empty %s %s" % [lang,key])
+		_check_handover()
+		for topic in ["bet","trade","buy","room","work"]:
+			_check_letters(topic)
+	LocaleManager.set_language(old)
+
+
+func _check_handover() -> void:
+	const FOUR := AFTER.FOUR
+	const THREAD := AFTER.THREAD
+	GameState.flags.erase(FOUR.LIFE.MARKET)
+	GameState.flags.erase("free_trade_cash_legs")
+	for n in range(1,16):
+		var job := "job_%02d" % n
+		GameState.current_job = DataRegistry.get_job(job)
+		for mask in 4:
+			var first := mask & 1
+			var last := mask >> 1
+			var action := job + ("a" if first == 0 else "b")
+			var method := "guide" if first == 0 else "try"
+			GameState.turn = 163
+			GameState.flags.job_started_turn = 55
+			GameState.flags[AFTER.BOOK] = {"saturday":{"week":154,"pick":0}}
+			_expect(AFTER.commit(163, FOUR.PLAN, 0) == FOUR.line("job_start"), "work plan " + job)
+			GameState.turn = 176
+			GameState.flags.job_started_turn = 170
+			_expect(AFTER.scene(176).is_empty(), "rehire kept a trainee")
+			GameState.flags.job_started_turn = 55
+			_expect(THREAD.line(job) in AFTER.scene(176).get("text",""), "wrong assignment " + job)
+			_expect(AFTER.commit(176, FOUR.ACT, first) == THREAD.line(action+"_done"), action)
+			GameState.flags[AFTER.BOOK] = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+			GameState.turn = 215
+			_expect(AFTER.scene(215).get("memory") == THREAD.line(action), "method lost " + action)
+			_expect(AFTER.commit(215, FOUR.RETURN, last) == THREAD.line(method+"_did"+str(last)), method)
+			GameState.turn = 240
+			var book: Dictionary = GameState.flags[AFTER.BOOK]
+			var ending := FOUR.memory(book)
+			_expect(ending.get("title") == THREAD.line(action), "wrong job ending " + job)
+			_expect(ending.get("line") == THREAD.line(job+"_end")+" "+THREAD.line(method+"_end"+str(last)), "work ending")
+			book[FOUR.PLAN]["case"] = "unknown_job"
+			_expect(FOUR.memory(book).is_empty(), "unknown assignment treated as legacy")
+			book[FOUR.PLAN]["case"] = job
+			book[FOUR.ACT].erase("case")
+			_expect(FOUR.memory(book).is_empty(), "lost assignment still recalled")
+
+
+func _check_letters(topic: String) -> void:
+	const T := AFTER.THREAD
+	var flags := GameState.flags
+	var cash: float = GameState.money
+	flags[T.LIFE.MARKET] = {"future":{"kind":"bet","week":117,"net":100}}
+	flags["free_trade_cash_legs"] = {"65":{"purchase":-500},"124":{"sale":100}}
+	if topic in ["bet","trade"]: flags[T.LIFE.MARKET].early = {"kind":topic,"week":81,"net":-36000}
+	if topic == "buy": flags.free_trade_cash_legs["89"] = {"purchase":-650}
+	flags.job_started_turn = 55
+	for mask in 64:
+		var meal := mask & 1
+		var wish := mask % 3
+		var public_copy := (mask & 2) == 0
+		var night := (mask & 8) != 0
+		var gone := (mask & 16) != 0
+		var answer := mask >> 5
+		var subject: String = [["bowl","cup"],["call","post"]][(mask >> 3) & 1][(mask >> 4) & 1]
+		flags[AFTER.BOOK] = {}
+		GameState.current_job = DataRegistry.get_job("job_03") if topic == "work" else {}
+		GameState.event_log.clear()
+		GameState.event_log.append(_applied(T.FILM.FIRST_PAGE, 1, wish))
+		GameState.event_log.append(_applied("story_prologue_meal", 1, meal))
+		var dates := [117,138,156 if public_copy else 161,182,206 if (mask & 4) == 0 else 210,222]
+		for i in T.STEPS.size():
+			GameState.turn = dates[i]
+			if i == 2 and topic == "work": GameState.current_job = {}
+			if i == 4:
+				flags.father_passed = gone
+				GameState.event_log.append(_applied("arc_father_passing" if gone else "arc_y4_father_crisis_stabilized",188,1))
+			var day := AFTER.scene(GameState.turn)
+			if day.get("id") != T.STEPS[i]:
+				_expect(false, "missing %s %d %d" % [topic,mask,i])
+				return
+			_expect(day.source.topic == topic and day.choices.size() == 2, "wrong letter source " + topic)
+			if topic == "buy": _expect(day.source.get("total") == 1150, "purchase treated as a loss")
+			if i == 2:
+				_expect(day.stem == ("print" if public_copy else "private"), "privacy")
+				_expect((T.line("former") in day.text) == (topic == "work"), "former job")
+			if i == 4:
+				_expect((T.line("fatherGone") in day.text) == (night and gone), "bereavement")
+				_expect((T.line("fatherHere") in day.text) == (night and not gone), "hospital")
+			if i == 5:
+				_expect(T.line("meal"+str(meal)) in day.text, "wrong first meal")
+				_expect(day.choices == [T.line(subject+"0"),T.line("post1")], "wrong question")
+			var pick := (mask >> i) & 1
+			_expect(AFTER.commit(GameState.turn,day.id,pick) == T.line("post_did1" if i == 5 and pick == 1 else day.stem+"_did"+str(pick)), "letter result")
+			_expect(AFTER.commit(GameState.turn,day.id,1-pick).is_empty(), "duplicate letter")
+			if i == 2: flags[AFTER.BOOK] = JSON.parse_string(JSON.stringify(flags[AFTER.BOOK]))
+		var book: Dictionary = flags[AFTER.BOOK]
+		_expect(T.ending(book).is_empty(), "early notebook")
+		GameState.turn = 240
+		var end := T.ending(book)
+		_expect(end.size() == 2 and T.line("wish"+str(wish)) in end[1].line and T.line(subject+"_end"+str(answer)) in end[1].line, "notebook")
+		book[T.STEPS[1]].pick = 1 - book[T.STEPS[1]].pick
+		_expect(T.ending(book).is_empty(), "changed privacy still recalled")
+	_expect(GameState.money == cash, "letters changed wallet")

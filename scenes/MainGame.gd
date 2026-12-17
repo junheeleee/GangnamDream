@@ -22446,13 +22446,12 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	var photograph := {}
 	if _ending_finale_beat_index == _ending_work.get("thread_at", -1):
 		photograph = LIFE_REVIEW.ALBUM.read(_ending_work.thread_photo, 240)
-	if keepsake != "" or not photograph.is_empty():
+	if not photograph.is_empty():
+		_ending_add_finale_cg(canvas, art)
+		_ending_add_album_print(canvas, photograph)
+	elif keepsake != "":
 		var print_view := TextureRect.new()
-		if not photograph.is_empty():
-			_ending_add_finale_cg(canvas, art)
-			print_view.texture = LIFE_REVIEW.ALBUM.crop(photograph.id, photograph.pos)
-		else:
-			print_view.texture = LIVING.PATHS.PRINTS.picture(keepsake, true)
+		print_view.texture = LIVING.PATHS.PRINTS.picture(keepsake, true)
 		print_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		print_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		print_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -22499,6 +22498,39 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	text_box.add_child(_wrap_label(
 			beat_text, 17,
 			_moral_hex(_moral_text_accent(Color(UIStyle.C_TEXT_SECONDARY), 0.01))))
+
+# Keep the date on the print, separate from the title of the letter.
+func _ending_add_album_print(canvas: Control, photo: Dictionary) -> void:
+	var mount := CenterContainer.new()
+	mount.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(mount)
+	mount.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mount.anchor_bottom = 0.68
+	var frame := PanelContainer.new()
+	var paper := StyleBoxFlat.new()
+	paper.bg_color = Color("#efe5cf")
+	paper.set_content_margin_all(13.0)
+	paper.shadow_color = Color(0, 0, 0, 0.55)
+	paper.shadow_size = 12
+	paper.shadow_offset = Vector2(1,6)
+	frame.add_theme_stylebox_override("panel", paper)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mount.add_child(frame)
+	var print_box := VBoxContainer.new()
+	print_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	print_box.add_theme_constant_override("separation", 10)
+	frame.add_child(print_box)
+	var view := TextureRect.new()
+	view.texture = LIFE_REVIEW.ALBUM.crop(photo.id, photo.pos)
+	view.custom_minimum_size = Vector2(386, 386 / view.texture.get_size().aspect())
+	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	print_box.add_child(view)
+	var caption := _label(LIFE_REVIEW.ALBUM.date(photo.week) + "    " + LIFE_REVIEW.ALBUM.place(photo.id), 18, "#30291f")
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	print_box.add_child(caption)
+
 
 func _ending_caption_scrim_material() -> ShaderMaterial:
 	var material := ShaderMaterial.new()
