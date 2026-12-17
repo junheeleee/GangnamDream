@@ -12,6 +12,9 @@ const YEAR_TWO := "arc_year2_close"
 const HYUNSU := "hyunsu_year5_call"
 const HYUNSU_PASSED := "hyunsu_year5_call_father_passed"
 const ENDING := "arc_daeun_year5_ending"
+const FLOW := preload("res://systems/FullStoryFlow.gd")
+const FILM := preload("res://systems/YearOneFilm.gd")
+const PHOTO := "arc_daeun_year3_apart"
 const APART := "arc_daeun_year5_apart"
 const DAEUN_READER := "arc_y4_body_witness"
 const HYUNSU_READER := "arc_y4_body_witness_hyunsu"
@@ -39,7 +42,7 @@ const PRODUCERS := [
 	{"id": "arc_36_unexpected_hand", "choice": 1, "missed": "father"},
 	{"id": "arc_36_unexpected_hand_person_deal", "choice": 0, "missed": "deal"},
 ]
-const POPULATION := {"loaded": 40, "body": 185, "memory": 50, "choice": 14,
+const POPULATION := {"busan": 30, "loaded": 40, "body": 185, "memory": 50, "choice": 14,
 	"route": 36, "father": 6, "callback": 3, "followup": 3}
 const TRANSIENTS := ["pending_story_queue", "story_return_scene", "returning_from_story",
 	"pending_tint_vignette", "pending_scar_vignette"]
@@ -250,6 +253,36 @@ func _body_case(story: Node, event_id: String, label: String,
 		"expected_sha256": expected.sha256_text(), "actual_sha256": actual.sha256_text(),
 		"paragraphs": actual.split("\n\n", false).size(), "state_unchanged": unchanged,
 	})
+
+
+func _check_busan_memory(story: Node) -> void:
+	var event: Dictionary = DataRegistry.find_event(APART)
+	story.set("_current", event)
+	story.set("_read_only_replay", false)
+	for origin: String in ["receipt", "log", "fact"]:
+		for choice: int in [0, 1]:
+			_prepare(204)
+			GameState.flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
+			GameState.flags["arc_daeun_year3_apart_seen"] = true
+			var row := {"event_id": PHOTO, "choice_index": choice, "turn": 126}
+			match origin:
+				"receipt":
+					GameState.flags[FLOW.STATE_KEY]["read_receipts"] = {"126": [row]}
+				"log":
+					GameState.event_log.append(row)
+				"fact":
+					GameState.story_facts = {"scenes": {PHOTO: {"last_week": 126, "choice": choice}}}
+			var before: Dictionary = GameState.serialize().duplicate(true)
+			var paragraphs := str(event.description).split("\n\n")
+			var key := "busan_heart" if choice == 0 else "busan_closed"
+			var memory: String = FILM.LINES.data[key].get(LocaleManager.language, "")
+			if paragraphs.size() == 3:
+				paragraphs[1] = memory
+			var expected: String = story.call("_fmt", "\n\n".join(paragraphs))
+			var actual: String = story.call("_resolved_story_description", event)
+			_case("busan", origin + "/" + key, paragraphs.size() == 3 and not memory.is_empty()
+				and actual == expected and GameState.serialize() == before,
+				{"key": key, "origin": origin, "actual": actual, "expected": expected})
 
 
 func _check_bodies(story: Node) -> void:
@@ -482,7 +515,11 @@ func _check_routes(game: Node) -> void:
 	_route_case(game, "hyunsu/no_echo", 200,
 		{"hyunsu_year4_echo_seen": false, "hyunsu_year5_call_seen": false}, "", HYUNSU)
 	_route_case(game, "hyunsu/seen", 200, {"hyunsu_year5_call_seen": true}, "", HYUNSU)
+	# The blanket "_seen" fixture also marks every separation as read.
+	# Keep those out of the couple cases, even with enough money.
 	var ending: Dictionary = {"daeun_romance_started": true,
+		"arc_daeun_05_breaking_seen": false, "arc_daeun_ghost_seen": false,
+		"arc_daeun_year3_apart_seen": false, "arc_daeun_year5_apart_seen": false,
 		"arc_daeun_year4_together_seen": true, "arc_daeun_year5_seen": false}
 	_route_case(game, "ending/192", 192, ending, "", ENDING, 2_900_000_000.0)
 	_route_case(game, "ending/under", 193, ending, "", ENDING, 2_899_999_999.0)
@@ -511,7 +548,7 @@ func _check_routes(game: Node) -> void:
 	_route_case(game, "apart/seen", 193, {"arc_daeun_year5_apart_seen": true}, "", APART)
 	var both: Dictionary = ending.duplicate(true)
 	both.merge(apart, true)
-	_route_case(game, "apart/ending_priority", 193, both, ENDING, "", 2_900_000_000.0)
+	_route_case(game, "apart/photo_after_old_romance", 193, both, APART, "", 2_900_000_000.0)
 
 
 func _check_father() -> void:
@@ -671,6 +708,7 @@ func _run() -> void:
 			continue
 		_check_loaded(ko, _source_events(language))
 		_check_bodies(story)
+		_check_busan_memory(story)
 		_check_memories(game, story)
 	LocaleManager.language = "ko"
 	DataRegistry.reload()
@@ -698,7 +736,7 @@ func _run() -> void:
 		failures.append("singleton restoration failed")
 	var expected_population: Dictionary = {"crossroads_loaded": 5,
 		"crossroads_memory": 180, "crossroads_producer": 15} if crossroads_only else POPULATION
-	if counts != expected_population or case_ids.size() != (200 if crossroads_only else 337):
+	if counts != expected_population or case_ids.size() != (200 if crossroads_only else 367):
 		failures.append("case population drift: " + JSON.stringify(counts))
 	print("PROSE_RECALL_POPULATION=" + JSON.stringify(counts))
 	if not failures.is_empty():
@@ -709,5 +747,5 @@ func _run() -> void:
 	if crossroads_only:
 		print("PROSE_RECALL_CROSSROADS_CHECK_OK locales=5 cases=200 loaded=5 memory=180 producer=15 prepared_component_only=true")
 	else:
-		print("PROSE_RECALL_CHECK_OK locales=5 cases=337 loaded=40 body=185 memory=50 choice=14 route=36 father=6 callback=3 followup=3 prepared_component_only=true")
+		print("PROSE_RECALL_CHECK_OK locales=5 cases=367 busan=30 loaded=40 body=185 memory=50 choice=14 route=36 father=6 callback=3 followup=3 prepared_component_only=true")
 	get_tree().quit(0)
