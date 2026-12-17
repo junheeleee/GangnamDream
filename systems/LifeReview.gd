@@ -397,6 +397,42 @@ static func _last_notes(ending: Dictionary, work: Dictionary) -> void:
 		work.images.append(CONSEQUENCES.HOME)
 
 
+# Count commitments, not shifts. A free alternative can be an afternoon
+# errand or declining the shift. Neither is a payment for a replacement.
+static func _diner_memory(missed: int) -> PackedStringArray:
+	var notes := LIFE.notes()
+	var kept := 0
+	var paid := 0
+	var last := -1
+	for start in LIFE.MEALS:
+		var id: String = LIFE.MEALS[start]
+		var row: Variant = notes.get(id)
+		if not row is Dictionary or row.get("id") != id or not _binary_pick(row.get("pick")):
+			continue
+		var week: Variant = row.get("week")
+		if typeof(week) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(week) or week != int(week) \
+				or week < start or week > mini(start + 3, GameState.turn):
+			continue
+		if id == "last": last = int(row.pick)
+		if row.pick == 0:
+			kept += 1
+		elif LIFE.COST.has(id):
+			var cost: Variant = row.get("cost", 0)
+			if typeof(cost) in [TYPE_INT, TYPE_FLOAT] and is_finite(cost) and cost > 0 and cost == int(cost):
+				paid += int(cost)
+	var result := PackedStringArray()
+	if last < 0: return result
+	var memory := LIFE.line("chair" + str(last))
+	if kept > 0:
+		memory += " " + (LIFE.line("firstHelp") if kept == 1 else LIFE.line("tally") % kept)
+	if paid > 0:
+		memory += " " + LIFE.line("paidHelp") % LIFE.won(paid)
+	result.append(memory)
+	if missed > 0 and last == 0:
+		result.append(LIFE.line("fedAgain"))
+	return result
+
+
 static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	const PATHS := preload("res://systems/LifePaths.gd")
 	var chosen := PATHS._chosen()
@@ -458,17 +494,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		if home != "": after.append(home)
 	if not money.is_empty() and not opening_is_swing:
 		after.append(_market_memory(money))
-	var last: Dictionary = LIFE.notes().get("last", {})
-	if not last.is_empty():
-		var kept := 0
-		var paid := 0
-		for row in LIFE.notes().values():
-			if row.id in LIFE.MEALS.values():
-				kept += int(row.pick == 0)
-				paid += int(row.cost)
-		after.append(LIFE.line("chair" + str(int(last.pick))) + " " + LIFE.line("tally") % [kept, LIFE.won(paid)])
-	if missed > 0 and last.get("pick") == 0:
-		after.append(LIFE.line("fedAgain"))
+	after.append_array(_diner_memory(missed))
 	const CREW := preload("res://systems/DispatchCrew.gd")
 	var dispatch := CREW.state()
 	if int(dispatch.get("links", 0)) > 0:

@@ -33,6 +33,7 @@ func _ready() -> void:
 	_check_daeun_evenings()
 	_check_markets()
 	_check_trade_memory()
+	_check_diner_memory()
 	_check_contract()
 	_check_paths()
 	_check_fifth()
@@ -340,6 +341,34 @@ func _check_markets() -> void:
 	GameState.add_settled_cash(LIFE.FEE)
 	LIFE.commit(201, "audit", 0, LIFE.FEE)
 	_expect(GameState.FOUNDER_CONTRACT.reserved() and GameState.FOUNDER_CONTRACT.next_event(207) != "", "earned reservation")
+
+
+func _check_diner_memory() -> void:
+	var old := LocaleManager.language
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		reset_life(231)
+		LIFE.commit(231, "last", 1, 0)
+		_cold_load()
+		var opening := LIFE.line("chair1")
+		_expect(REVIEW._diner_memory(1) == PackedStringArray([opening]), "declined was counted " + lang)
+		LIFE.notes()["rain"] = {"id":"rain", "week":151.0, "pick":0.0, "cost":0.0}
+		_expect(REVIEW._diner_memory(0)[0] == opening + " " + LIFE.line("firstHelp"), "single commitment " + lang)
+		LIFE.notes()["staff"] = {"id":"staff", "week":214.0, "pick":1.0, "cost":1200000.0}
+		LIFE.notes()["seat"] = {"id":"seat", "week":199, "pick":1, "afternoon":true, "cost":0}
+		LIFE.notes()["map"] = {"id":"map", "week":105, "pick":0, "weeks":2, "cost":0}
+		LIFE.notes()["other"] = {"id":"map", "week":105, "pick":0, "cost":300000}
+		var expected := opening + " " + LIFE.line("tally") % 2 + " " + LIFE.line("paidHelp") % LIFE.won(1200000)
+		_expect(REVIEW._diner_memory(0)[0] == expected, "diner time and spending " + lang)
+		GameState.turn = 230
+		_expect(REVIEW._diner_memory(0).is_empty(), "premature opening " + lang)
+		GameState.turn = 241
+		LIFE.notes().last.pick = 0.0
+		var served := REVIEW._diner_memory(1)
+		_expect(served.size() == 2 and served[1] == LIFE.line("fedAgain") and served[0].begins_with(LIFE.line("chair0")), "shared dinner " + lang)
+		LIFE.notes().last.week = 231.5
+		_expect(REVIEW._diner_memory(0).is_empty(), "invalid opening " + lang)
+	LocaleManager.set_language(old)
 
 
 func _check_trade_memory() -> void:

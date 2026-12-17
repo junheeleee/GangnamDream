@@ -770,18 +770,18 @@
     "zh-TW": "想起爬樓梯都喘的日子。今天跑到了江邊。"
   },
   "tradeLoss": {
-    "ko": "한 주에 확정한 매도 손실 %s. 그 줄에는 아직도 밑줄이 두 개다.",
-    "en": "A week’s realized trading loss of %s is still underlined twice.",
-    "ja": "一週間の売却損%s。今も二重線が引いてある。",
-    "zh-CN": "那周卖出亏损%s。下面还画着两条线。",
-    "zh-TW": "那週賣出虧損%s。下面還畫著兩條線。"
+    "ko": "그 주에 매도한 내역을 합쳐 보니 손실이 %s이었다. 가계부에 그 금액을 적고 밑줄을 두 번 그었다.",
+    "en": "I lost %s in all on the sales I made that week. I underlined the figure twice in my ledger.",
+    "ja": "その週に売って出た損は合わせて%s。家計簿のその数字に二度も下線を引いた。",
+    "zh-CN": "那周卖出后一共亏了%s。我在账本上那个数字下面画了两道线。",
+    "zh-TW": "那週賣出後一共虧了%s。我在帳本上那個數字底下畫了兩條線。"
   },
   "tradeWin": {
-    "ko": "한 주 매도 이익 %s. 월급과 다른 칸에 적어 뒀다.",
-    "en": "I put that week’s %s trading profit in its own column, apart from pay.",
-    "ja": "その週の売却益%sは給料と別の欄に書いた。",
-    "zh-CN": "那周卖出赚的%s，我和工资分栏记。",
-    "zh-TW": "那週賣出賺的%s，我和薪水分欄記。"
+    "ko": "그 주에 매도한 내역을 정리해 보니 %s을 벌었다. 가계부에 투자 수익 칸을 따로 만들었다.",
+    "en": "The sales that week left me %s in profit. I added a column to my ledger for investment income.",
+    "ja": "その週に売って得た利益は合わせて%s。家計簿に投資の利益を書く欄を作った。",
+    "zh-CN": "那周卖出后一共赚了%s。我在账本上加了一栏，专门记投资收益。",
+    "zh-TW": "那週賣出後一共賺了%s。我在帳本上加了一欄，專門記投資收益。"
   },
   "betLoss": {
     "ko": "그 주에 잃은 %s을 일당으로 나눠 보다 계산기를 닫았다.",
@@ -826,25 +826,39 @@
     "zh-TW": "當時先留在了帳上。"
   },
   "chair0": {
-    "ko": "새벽 식당 의자를 뒤집었다. 내 이름이 있었다.",
-    "en": "I turned over a diner chair. My name was there.",
-    "ja": "食堂の椅子の裏に僕の名前があった。",
-    "zh-CN": "翻过饭馆的椅子，下面有我的名字。",
-    "zh-TW": "翻過飯館的椅子，下面有我的名字。"
+    "ko": "새벽 식당에 들여놓을 의자를 나르다가 의자 다리 밑에 적힌 내 이름을 봤다.",
+    "en": "As I moved a chair into the new diner, I spotted my name underneath one of the legs.",
+    "ja": "新しい食堂に椅子を運んでいて、脚の裏に自分の名前を見つけた。",
+    "zh-CN": "往新店搬椅子时，我看见椅子腿底下写着我的名字。",
+    "zh-TW": "搬椅子進新店時，我看見椅腳底下寫著我的名字。"
   },
   "chair1": {
-    "ko": "새벽 식당에서 첫 손님으로 앉았다. 정말로 창가였다.",
-    "en": "I was the first customer. It really was the window seat.",
-    "ja": "一番客の席は本当に窓際だった。",
-    "zh-CN": "我是第一位客人。果然坐在窗边。",
-    "zh-TW": "我是第一位客人。果然坐在窗邊。"
+    "ko": "새벽 식당이 문을 여는 날, 사장님이 나를 창가로 불렀다. “첫 손님 자리는 여기예요.”",
+    "en": "On opening day the owner waved me over to the window. “This seat’s for our first customer.”",
+    "ja": "新しい食堂の開店日、店主が窓際で手招きした。「最初のお客さんの席はここですよ」",
+    "zh-CN": "新店开张那天，老板在窗边朝我招手。“第一位客人的座位在这儿呢。”",
+    "zh-TW": "新店開張那天，老闆在窗邊朝我招手。「第一位客人的位子在這裡。」"
   },
   "tally": {
-    "ko": "직접 맡은 약속 %d번, 일손을 구한 돈 %s.",
-    "en": "Nights volunteered on %d occasions. Help funded, %s.",
-    "ja": "自分で引き受けた約束%d回。人を頼んだ費用%s。",
-    "zh-CN": "亲自帮忙%d次，请人花了%s。",
-    "zh-TW": "親自幫忙%d次，請人花了%s。"
+    "ko": "수첩을 보니 식당 일을 맡겠다고 나선 게 %d번이었다.",
+    "en": "I went back through my notebook. I’d volunteered to help at the diner %d times.",
+    "ja": "手帳を見返すと、店の手伝いを引き受けたのは%d回だった。",
+    "zh-CN": "我翻了翻记事本，一共答应去店里帮忙%d次。",
+    "zh-TW": "我翻了翻記事本，一共答應去店裡幫忙%d次。"
+  },
+  "firstHelp": {
+    "ko": "수첩을 보니 식당 일을 맡겠다고 나선 건 딱 한 번이었다.",
+    "en": "My notebook had just one entry for the time I volunteered at the diner.",
+    "ja": "手帳に店を手伝うと書き込んだのは一度だけだった。",
+    "zh-CN": "记事本上只写过一次要去店里帮忙。",
+    "zh-TW": "記事本上只寫過一次要去店裡幫忙。"
+  },
+  "paidHelp": {
+    "ko": "식당에서 사람을 구할 때 내가 보탠 돈은 모두 %s이었다.",
+    "en": "In all, I’d put %s toward hiring help for the diner.",
+    "ja": "店が人を雇うのに私が出したお金は全部で%sだった。",
+    "zh-CN": "店里请人帮忙，我一共出了%s。",
+    "zh-TW": "店裡請人幫忙，我一共出了%s。"
   },
   "hungry": {
     "ko": "식비가 모자란 적이 %d번 있었다. 아직도 밥을 시킬 땐 통장부터 확인한다.",
