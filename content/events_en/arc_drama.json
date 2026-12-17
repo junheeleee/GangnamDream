@@ -329,12 +329,12 @@
         "result_text": "He tapped the first train to Changwon. Ticket still on screen, he shoved his arms into his coat. One cuff came out inside out."
       },
       {
-        "text": "Open the meeting address",
+        "text": "Go to the investment meeting",
         "text_if_moral": {
-          "black": "Open the deal alert. This chance also disappears if he waits.",
-          "white": "Open the deal reminder. Call the ward after the deal."
+          "black": "Go to the investment meeting. I could lose the deal if I miss it.",
+          "white": "Go to the investment meeting and call the ward as soon as it’s over."
         },
-        "result_text": "The investment meeting address sat over the ward number. Twenty-eight minutes until it began. Reaching Changwon could not change the confirmed time. He might still reach the meeting room.\n\nMinjun picked up his bag. Without closing the ward call screen, he gave the driver the meeting-room address first."
+        "result_text": "The meeting was due to start in twenty-eight minutes. Minjun looked up the venue on his phone and picked up his bag.\n\nThe cabdriver asked where he was headed. Minjun slowly read out the address on the screen."
       }
     ]
   },

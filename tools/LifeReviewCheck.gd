@@ -571,12 +571,22 @@ func _check_contract() -> void:
 		_expect(titles.size() == 3, "three contracts shared title")
 		GameState.career_contract_receipts.clear()
 		GameState.flags["father_passed"] = true
-		for i in 2:
+		for route in [
+			[0, -1, "train", "toDeal"], [1, -1, "deal", "toTrain"],
+			[0, 2, "train", "toDeal"], [1, 2, "deal", "toTrain"],
+			[0, 0, "train", "toDeal"], [0, 1, "leftPlatform", "toTrain"],
+			[1, 0, "train", "toTrain"], [1, 1, "deal", "toTrain"],
+		]:
 			GameState.event_log.clear()
-			GameState.event_log.append({"event_id": "arc_father_passing", "turn": 188, "choice_index": i})
+			GameState.event_log.append({"event_id": "arc_father_passing", "turn": 188, "choice_index": route[0]})
+			if route[1] >= 0:
+				var next := "arc_father_passing_platform" if route[0] == 0 else "arc_father_passing_deal_room"
+				GameState.event_log.append({"event_id": next, "turn": 188, "choice_index": route[1]})
 			var work := GameState.CAREER_AFTERWORD.read()
 			var edition := REVIEW.edition({"id": "ordinary_life"}, work)
-			var key := "train" if i == 0 else "deal"
+			var key: String = route[2]
+			var hints := REVIEW.hints()
+			_expect(hints.has(LIFE.line(route[3])) and hints.has(LIFE.line("toDeal")) != hints.has(LIFE.line("toTrain")), "father alternative " + str(route))
 			_check_father_note(work, LIFE.line(key + "After"))
 			_expect(edition.title == LIFE.line(key + "Title") and work.beats[0] == LIFE.line(key) and work.aftermath.has(LIFE.line(key + "After")), "father receipt")
 

@@ -1008,18 +1008,18 @@
     "zh-TW": "辦完葬禮回到首爾的第一天，他站在平時坐的那節車廂門口。要回家，換乘時得走到最前面。帶父親來的那次，坐的是有電梯的這一頭。\n\n後面排起了隊。有人在打電話說，再坐一站就到。大家都上車了，Minjun還站在黃線外面。"
   },
   "pass_train": {
-    "ko": "창원으로 내려갈 때 산 표가 지갑에 있었다. 타기 전에 확인하고, 앉아서 또 확인하고, 내린 뒤엔 하도 들여다봐서 접힌 자리가 갈라졌다.",
-    "en": "The ticket he'd bought to go down to Changwon was in his wallet. He'd checked it before boarding, checked it again in his seat, and looked at it so many times after getting off that it had split along the fold.",
-    "ja": "昌原へ下るときに買った切符が財布に入っていた。乗る前に確かめ、座ってまた確かめ、降りてからもあまりに何度も見たので、折り目が裂けていた。",
-    "zh-CN": "回昌原时买的车票还在钱包里。上车前看一遍，坐下又看一遍，下车后翻来覆去看了太多次，折痕处都裂开了。",
-    "zh-TW": "回昌原時買的車票還在錢包裡。上車前看一遍，坐下又看一遍，下車後翻來覆去看了太多次，摺痕處都裂開了。"
+    "ko": "휴대폰에 그날 산 창원행 승차권이 남아 있었다. 승강장에서 민준은 같은 칸 번호를 몇 번이나 확인했다.",
+    "en": "The ticket to Changwon was still on his phone. On the platform, Minjun had checked the carriage number over and over.",
+    "ja": "あの日買った昌原行きの切符がスマホに残っていた。ホームでミンジュンは何度も号車を確かめた。",
+    "zh-CN": "那天买的去昌原的车票还在手机里。在站台上，Minjun反复核对了好几遍车厢号。",
+    "zh-TW": "那天買的昌原車票還在手機裡。在月台上，Minjun一遍又一遍地確認車廂號碼。"
   },
   "pass_deal": {
-    "ko": "회의실 주소가 최근 검색에 아직 있었다. 아버지가 돌아가셨다는 말을 듣고 그다음에 내가 찾은 곳이 여기였다. 민준은 검색을 지우지 않았다.",
-    "en": "The meeting room's address was still in his recent searches. After hearing his father had died, that was the next place he'd looked up. Minjun didn't delete the search.",
-    "ja": "会議室の住所が、まだ最近の検索に残っていた。父が亡くなったと聞いて、そのあと僕が調べたのがここだった。ミンジュンは検索履歴を消さなかった。",
-    "zh-CN": "会议室的地址还留在最近搜索里。听说父亲去世后，他接下来查的就是这里。Minjun没有删掉这条搜索记录。",
-    "zh-TW": "會議室的地址還留在最近搜尋裡。聽說父親去世後，他接下來查的就是這裡。Minjun沒有刪掉這條搜尋記錄。"
+    "ko": "민준이 지도 앱을 켰다. 최근 검색 목록에 그날 미팅을 했던 건물 이름이 남아 있었다. 지우려다가 그냥 뒀다.",
+    "en": "Minjun opened the map on his phone. The building where he’d gone for the meeting was still in his recent searches. He almost deleted it, then left it there.",
+    "ja": "ミンジュンは地図アプリを開いた。検索履歴に、あの日打ち合わせをしたビルの名前が残っていた。消しかけて、やめた。",
+    "zh-CN": "Minjun打开手机地图。搜索记录里还留着那天谈投资的那栋楼的名字。他本想删掉，最后还是留了下来。",
+    "zh-TW": "Minjun打開手機地圖。搜尋紀錄裡還留著那天談投資的那棟大樓的名字。他本來想刪掉，最後還是留了下來。"
   },
   "pass_end": {
     "ko": "다음 차가 들어왔다. 민준이 맨 앞까지 걸었다. 계단을 올라가다 두 번을 쉬었다. 오늘 저녁엔 뭔가를 정해 두지 않으면 내일도 여기서 못 움직일 것 같았다.",

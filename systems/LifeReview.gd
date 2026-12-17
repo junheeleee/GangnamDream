@@ -20,9 +20,11 @@ static func contract() -> int:
 
 static func _father() -> String:
 	if GameState.flags.get("father_passed", false):
+		# Older saves allowed a change of mind at the platform or in the meeting.
+		# Today's continuation (index 2) keeps the original destination.
 		match pick("arc_father_passing"):
-			0: return "train"
-			1: return "deal"
+			0: return "leftPlatform" if pick("arc_father_passing_platform") == 1 else "train"
+			1: return "train" if pick("arc_father_passing_deal_room") == 0 else "deal"
 	elif pick("arc_y4_father_crisis_stabilized") >= 0:
 		match pick("arc_y4_father_crisis_contact"):
 			0: return "visit"
@@ -337,7 +339,7 @@ static func _margin(road: String, page: String, ending_id: String, father: Strin
 		if pick("arc_daeun_wedding_prep") == 2: return LIFE.line("twoAccounts")
 	if road == "family":
 		if father == "train": return LIFE.line("dadTrain")
-		if father == "deal" and page == "familyEnd0":
+		if father in ["deal", "leftPlatform"] and page == "familyEnd0":
 			return LIFE.line("dadMeeting")
 	if road in ["trade", "bet"]:
 		var biggest := 0
@@ -564,7 +566,11 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 static func hints() -> Array:
 	var paths := []
 	if contract() >= 0: paths.append(LIFE.line("otherOffice" if contract() == 0 else "otherTeam"))
-	if _father() in ["deal", "train"]: paths.append(LIFE.line("toTrain" if _father() == "deal" else "toDeal"))
+	var father := _father()
+	if father in ["deal", "train", "leftPlatform"]:
+		# Even if he left the meeting for Changwon, he could have gone straight there.
+		var direct_train := father == "train" and pick("arc_father_passing") == 0
+		paths.append(LIFE.line("toDeal" if direct_train else "toTrain"))
 	if pick("drama_startup_offer") >= 0: paths.append(LIFE.line("stay" if pick("drama_startup_offer") == 0 else "move"))
 	if _couple() in ["fear", "tomorrow"]: paths.append(LIFE.line("earlier"))
 	if LIFE.notes().has("audit"): paths.append(LIFE.line("otherSale"))

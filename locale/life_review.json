@@ -608,12 +608,33 @@
     "zh-CN": "手机还留着去昌原的车票。在车上背下的父亲病房号，我至今记得。",
     "zh-TW": "手機還留著去昌原的車票。在車上背下的父親病房號，我至今記得。"
   },
+  "leftPlatformTitle": {
+    "ko": "승강장에서 건 전화",
+    "en": "The Call from the Platform",
+    "ja": "ホームからの電話",
+    "zh-CN": "在站台上打的那通电话",
+    "zh-TW": "在月台上打的那通電話"
+  },
+  "leftPlatform": {
+    "ko": "“오늘은 창원에 못 내려갑니다.” 승강장에서 병동에 전화했을 때, 그 말을 하고도 한참을 못 끊었다.",
+    "en": "“I can’t make it to Changwon today.” I said it to the nurse from the platform. It took me a long time to hang up.",
+    "ja": "「今日は昌原に帰れません」。ホームから病棟にそう伝えたあとも、しばらく電話を切れなかった。",
+    "zh-CN": "“我今天去不了昌原了。”那天我在站台上给病房打了电话。说完这句话，我久久没挂断。",
+    "zh-TW": "「我今天沒辦法回昌原了。」那天我在月台上打電話到病房。話說完了，過了好一會兒才掛電話。"
+  },
+  "leftPlatformAfter": {
+    "ko": "아버지 기일 아침엔 기차에 올랐다. 문이 닫힐 때까지 승강장을 바라봤다.",
+    "en": "On the anniversary of Dad’s death, I boarded the train and watched the platform until the doors closed.",
+    "ja": "父の命日の朝、列車に乗った。ドアが閉まるまで、ホームを見ていた。",
+    "zh-CN": "父亲忌日那天早上，我上了火车。直到车门关上，我一直望着站台。",
+    "zh-TW": "父親忌日那天早上，我上了火車。直到車門關上，我一直望著月台。"
+  },
   "deal": {
-    "ko": "지도 앱이 그날의 회의실을 다시 띄웠다. 아버지 소식을 듣고도 내가 먼저 열어 본 주소. 이번에는 지우지 않았다.",
-    "en": "Maps offered the meeting room again. The address I opened first when the news about Dad came. I left it there.",
-    "ja": "地図にあの日の会議室が出た。父の知らせを聞いて最初に開いた住所。今度は消さなかった。",
-    "zh-CN": "地图又跳出那间会议室。得知父亲的消息后，我先打开的地址。这次没删。",
-    "zh-TW": "地圖又跳出那間會議室。得知父親的消息後，我先打開的地址。這次沒刪。"
+    "ko": "지도 앱에 그날 미팅을 했던 건물 이름이 떴다. 택시 기사한테 그 주소를 읽어 주던 내 목소리까지 생각났다.",
+    "en": "The name of the building where we’d met that day came up on the map. I could hear my own voice reading the address to the cabdriver.",
+    "ja": "地図アプリに、あの日打ち合わせをしたビルの名前が出た。タクシーの運転手に住所を読み上げたときの、自分の声まで思い出した。",
+    "zh-CN": "地图上又出现了那天谈投资的那栋楼的名字。我连自己给出租车司机念地址时的声音都还记得。",
+    "zh-TW": "地圖上又出現了那天談投資的那棟大樓的名字。我連自己念地址給計程車司機聽時的聲音都還記得。"
   },
   "trainAfter": {
     "ko": "기일에 같은 열차를 탔다. 그때 못 본 논밭이 창밖에 펼쳐졌다.",
@@ -931,18 +952,18 @@
     "zh-TW": "如果接受調令呢？"
   },
   "toTrain": {
-    "ko": "병원 소식을 듣고 창원행 표부터 샀다면.",
-    "en": "What if I bought the ticket to Changwon first?",
-    "ja": "昌原行きの切符を先に買ったら。",
-    "zh-CN": "如果先买去昌原的票呢？",
-    "zh-TW": "如果先買去昌原的票呢？"
+    "ko": "그날 미팅에 가지 않고 곧장 창원으로 내려갔다면 어땠을까?",
+    "en": "What if I’d skipped the meeting and gone straight to Changwon?",
+    "ja": "あの日、打ち合わせに行かずにまっすぐ昌原に帰っていたら、どうなっていただろう。",
+    "zh-CN": "那天要是没去谈投资，直接回了昌原，会怎么样？",
+    "zh-TW": "那天要是沒去談投資，直接回昌原，會怎麼樣？"
   },
   "toDeal": {
-    "ko": "창원행 표 대신 회의실 주소를 열었다면.",
-    "en": "What if I opened the meeting address first?",
-    "ja": "会議室の住所を先に開いたら。",
-    "zh-CN": "如果先打开会议地址呢？",
-    "zh-TW": "如果先打開會議地址呢？"
+    "ko": "그날 창원에 내려가지 않고 투자 미팅에 갔다면 어땠을까?",
+    "en": "What if I’d gone to the investment meeting instead of taking the train to Changwon?",
+    "ja": "あの日、昌原に帰らずに投資の打ち合わせに行っていたら、どうなっていただろう。",
+    "zh-CN": "那天要是没回昌原，而是去谈投资了，会怎么样？",
+    "zh-TW": "那天要是沒回昌原，而是去談投資，會怎麼樣？"
   },
   "stay": {
     "ko": "창업팀의 제안을 거절하고 남았다면.",
