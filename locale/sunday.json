@@ -525,11 +525,11 @@
     "zh-TW": "後輩上了捷運，坐到旁邊，從便當袋裡掏出一張皺紙。「今天我在這裡停了，大家問我幹嘛做到一半不做了。」"
   },
   "bag1Back0": {
-    "ko": "그때 내가 한 말을 적어 준다",
-    "en": "Write down the advice he gave",
-    "ja": "あのときの言葉を書き添える",
-    "zh-CN": "把当时说过的话写下来",
-    "zh-TW": "把當時說過的話寫下來"
+    "ko": "여기서 나한테 먼저 확인받으라고 적어 준다",
+    "en": "Write down that they should check with you before going any further",
+    "ja": "ここから先は自分に確認を取るように書いて渡す",
+    "zh-CN": "写下来，做到这一步要先找我确认",
+    "zh-TW": "寫下來，做到這一步要先找我確認"
   },
   "bag1Back1": {
     "ko": "후배가 뭐라고 대답했는지 묻는다",
@@ -539,11 +539,11 @@
     "zh-TW": "問後輩怎麼回答的"
   },
   "bag1BackDid0": {
-    "ko": "후배가 펜을 돌려줬다. “밑에 이름도요.” 민준이 무릎에 종이를 대고 서명했다.",
-    "en": "The pen came back. “Your name too.” He signed against his knee.",
-    "ja": "ペンが戻ってきた。「下に名前も」膝に紙を置いて署名した。",
-    "zh-CN": "后辈把笔递回来。“下面也签个名吧。”他垫着膝盖签了。",
-    "zh-TW": "後輩把筆遞回來。「下面也簽個名吧。」他墊著膝蓋簽了。"
+    "ko": "“선배님, 밑에 이름도 써 주실래요? 제가 멋대로 멈춘 줄 알아서요.”\n민준은 무릎에 종이를 대고 서명했다. 마지막 글자를 쓰는데 전철이 덜컹했다.",
+    "en": "“Could you sign it too? They think I just decided to stop on my own.”\nMinjun balanced the paper on his knee and signed. The train jolted as he wrote the last letter.",
+    "ja": "「先輩、下に名前も書いてもらえますか。私が勝手に止めたと思われてて」\nミンジュンは膝に紙を置いて署名した。最後の一文字で電車がガタンと揺れた。",
+    "zh-CN": "“前辈，能在下面再签个名吗？他们都以为是我擅自停下来的。”\nMinjun 把纸放在膝盖上签名。写到最后一笔，地铁猛地晃了一下。",
+    "zh-TW": "「前輩，可以在下面也簽個名嗎？他們都以為是我自己決定停下來的。」\nMinjun 把紙放在膝蓋上簽名。寫到最後一筆時，地鐵忽然晃了一下。"
   },
   "bag1BackDid1": {
     "ko": "“십 분만 기다려 달라고 했어요. 그러고는 화장실에 가서 선배님한테 전화했어요.” 민준은 부재중 전화 한 통을 확인했다.",
@@ -553,11 +553,11 @@
     "zh-TW": "「我說等十分鐘，然後躲到洗手間給您打了電話。」他看見一通未接來電。"
   },
   "bag1BackEnd0": {
-    "ko": "후배가 사진을 보내왔다. 덜컹거리는 전철에서 쓴 이름 석 자가 반듯하게 오려져 있었다.",
-    "en": "The junior sent a photo. Someone had neatly cut out his shaky subway signature.",
-    "ja": "後輩から写真が届いた。揺れる電車で書いた署名がきれいに切り抜かれていた。",
-    "zh-CN": "后辈发来照片。地铁上写得歪歪扭扭的签名被工整地剪了下来。",
-    "zh-TW": "後輩傳來照片。捷運上寫得歪歪扭扭的簽名被工整地剪了下來。"
+    "ko": "후배가 전철에서 받아 간 쪽지를 찍어 보냈다. ‘여기서부터는 저한테 먼저 확인해 주세요. 김민준.’ 끝에 ‘준’ 자만 삐뚤었다.\n‘이거 보여 드렸더니 기다려 주시네요.’",
+    "en": "His coworker sent a photo of the note from the train. “Check with me before going any further. Kim Minjun.” Only the last letter was crooked.\n“I showed them this. They’re giving me time to check with you now.”",
+    "ja": "後輩から、電車で渡したメモの写真が届いた。『ここから先は私に確認を取ってください。キム・ミンジュン』。最後の一文字だけが斜めになっていた。\n『これを見せたら、待ってくれるようになりました』",
+    "zh-CN": "后辈发来一张照片，是那天在地铁上写的纸条。“做到这一步，请先找我确认。Kim Minjun。”只有最后一笔写歪了。\n“给他们看了这个，他们就肯等了。”",
+    "zh-TW": "後輩傳來一張照片，是那天在地鐵上寫的紙條。「做到這一步，請先找我確認。Kim Minjun。」只有最後一筆寫歪了。\n「給他們看了這張，他們就肯等了。」"
   },
   "bag1BackEnd1": {
     "ko": "가방 속 전화가 한 번 울리기도 전에 받았다. “아, 선배님. 이번엔 그냥 밥 드셨나 해서요.”",
