@@ -175,7 +175,7 @@
         "effects": { "mental": 3, "intelligence": 1 },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "이해하는 것과 다 받아주는 건 다르다. {name}은 이제 그 경계를 안다. 믿되, 전부를 맡기지는 않는다. 그것도 1년이 가르쳐준 거였다."
+        "result_text": "{name}은 이제 그 경계를 안다. 믿되, 전부를 맡기지는 않는다."
       }
     ]
   },

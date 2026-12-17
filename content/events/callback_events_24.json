@@ -92,7 +92,7 @@
   {
     "id": "callback_jaehyuk_trusted_fully_echo",
     "title": "재혁을 완전히 믿었던 뒤",
-    "description": "재혁을 완전히 믿고 모든 것을 공유한 지 두 달.\n그 이후 관계가 달라졌다.\n오늘 재혁이 그 신뢰에 대해 어떻게 대응하는지 봤다.",
+    "description": "재혁을 완전히 믿고 모든 것을 공유한 지 두 달.\n그 이후 관계가 달라졌다.\n오늘 재혁이 그 믿음에 어떻게 답하는지 봤다.",
     "conditions": {
       "flag": "jaehyuk_trusted_fully",
       "min_turn": 8
@@ -203,7 +203,7 @@
   {
     "id": "callback_daeun_chose_her_echo",
     "title": "다은을 선택했던 뒤",
-    "description": "무언가를 포기하고 다은을 선택한 지 두 달.\n그 선택이 관계를 바꿨다.\n오늘 다은이 그 선택에 대해 말을 꺼냈다.",
+    "description": "무언가를 포기하고 다은을 선택한 지 두 달.\n그 선택이 관계를 바꿨다.\n오늘 다은이 그 선택 이야기를 꺼냈다.",
     "conditions": {
       "flag": "daeun_chose_her",
       "min_turn": 8

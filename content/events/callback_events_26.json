@@ -61,7 +61,7 @@
       },
       {
         "text": "지금이라도 솔직하게 말하다",
-        "result_text": "솔직하게 말했다.\n예상보다 반응이 크지 않았다.\n거짓말은 실제보다 폭로에 대한 두려움이 더 크다.",
+        "result_text": "솔직하게 말했다.\n예상보다 반응이 크지 않았다.",
         "effects": {"mental": 4, "reputation": 2, "social_skill": 1}
       }
     ],

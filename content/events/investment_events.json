@@ -1771,7 +1771,7 @@
         "result_text": "그냥 마셨다. 좋은 소주였다.\n남자는 먼저 자리를 떴다.\n{name}은 그가 남긴 소주 반병을 마저 비웠다."
       },
       {
-        "text": "그 사람에 대해 더 알아본다",
+        "text": "그 사람을 더 알아본다",
         "effects": {
           "intelligence": 5,
           "investment_skill": 2,
@@ -2436,7 +2436,7 @@
           "mental": -9,
           "investment_skill": 2
         },
-        "result_text": "버텼다. 그게 전부였다.\n앱을 지우지는 않고, 알림만 껐다."
+        "result_text": "버티기만 했다.\n앱을 지우지는 않고, 알림만 껐다."
       }
     ]
   },

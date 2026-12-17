@@ -1603,7 +1603,7 @@
         "result_text": "커피가 식어갔다. 멘토도 더 묻지 않았다. 괜찮다는 말이 항상 사실은 아니다."
       },
       {
-        "text": "지금 하는 일과 목표에 대해 솔직히 이야기한다",
+        "text": "지금 하는 일과 목표를 솔직히 이야기한다",
         "effects": {
           "mental": 8,
           "intelligence": 2,
@@ -1652,7 +1652,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "걱정시키기 싫었다. 그것도 하나의 배려다."
+        "result_text": "걱정시키기 싫었다."
       },
       {
         "cash_purpose": "family_medical",

@@ -485,7 +485,7 @@
     },
     "tags": ["callback", "romance", "story"],
     "cooldown": 999,
-    "description": "한때 {name}은 옛 연인의 연락에 '만나자'고 했었다.\n\n그 만남이 가끔 떠오른다.\n\n오늘 또 지나간 인연에 대한 생각이 스친다.",
+    "description": "한때 {name}은 옛 연인의 연락에 '만나자'고 했었다.\n\n그 만남이 가끔 떠오른다.\n\n오늘 또 지나간 인연이 생각났다.",
     "choices": [
       {
         "text": "만나보길 잘했다. 매듭이 필요했으니까",

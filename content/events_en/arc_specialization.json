@@ -62,7 +62,7 @@
   {
     "id": "arc_spec_climber_result",
     "title": "The Door People Open",
-    "description": "The team lead pulled {name} aside.\n\"There's a spot opening up in the HQ task force next month.\nIf I put your name in from our side, you can get in.\"\n\nThe relationships {name} had built bore fruit — not through numbers, but another way.\nIt wasn't recognition first. It was trust first.\nHe'd learned that when trust accumulates, opportunity finds him.\n\nBut on the other hand — he also knew that a colleague with better results had been passed over.",
+    "description": "The team lead pulled {name} aside.\n\"There's a spot opening up in the HQ task force next month.\nIf I put your name in from our side, you can get in.\"\n\nThe relationships {name} had built bore fruit — not through numbers, but another way.\n\nBut on the other hand — he also knew that a colleague with better results had been passed over.",
     "choices": [
       {
         "text": "Take the opportunity — this is what my method looks like when it pays off",
