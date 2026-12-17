@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [현수의 전화](queue_archive/ORDER-731-TITLES.md) `469822b91`.
+- [상철의 탄원서](queue_archive/ORDER-731-TITLES.md) `d8c83ae3d`.
 
 ## 2026-12-17
 
