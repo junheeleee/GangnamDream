@@ -489,8 +489,9 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 			work.titles.append(note.title)
 			work.images.append(CONSEQUENCES.HOME)
 		CONSEQUENCES.FIFTH.close(shown, decisions)
-		for extra in [CONSEQUENCES.LATE.ending(shown.get("id",""),decisions),
-				CONSEQUENCES.VISIT.ending(shown.get("id",""),decisions)]:
+		for extra in [CONSEQUENCES.LATE.saturday(id,decisions),
+				CONSEQUENCES.LATE.ending(id,decisions),
+				CONSEQUENCES.VISIT.ending(id,decisions)]:
 			if extra.is_empty(): continue
 			work.beats.append(extra.text)
 			work.titles.append(extra.title)

@@ -13,6 +13,10 @@ const AT := {
 	228:"name", 238:"cash", 239:"key",
 }
 const WORK := ["office","shop","store","field"]
+const RETURN_BY_ROAD := {
+	"job":"relief","trade":"cashout","bet":"ride","daeun":"date","jiyeon":"listen",
+	"mother":"dinner","solo":"alone",
+}
 const NIGHT := "arc_36_night_doubt"
 const CROSSING := "arc_37_ending_peace"
 const LAST := "arc_final_week"
@@ -121,9 +125,7 @@ static func _return(book: Dictionary) -> Dictionary:
 	if not present: return _prompt(195,"away",["leftJob" if road == "job" else "leftChat"])
 	if road == "job" and CAREER.answer("buy_shop") == 0 and CAREER.field() == "store":
 		return _prompt(195,"owner",[lead])
-	var branch: String = {"job":"relief","trade":"cashout","bet":"ride","daeun":"date","jiyeon":"listen",
-		"mother":"dinner","solo":"alone"}[road]
-	return _prompt(195,branch,[lead])
+	return _prompt(195,RETURN_BY_ROAD[road],[lead])
 
 
 static func _train() -> String:
@@ -261,7 +263,7 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 		213:
 			var bed := _past(book,191)
 			if bed.is_empty() or bed.get("bill") != _bill() or bed.get("call") != _train() or bed.get("action") != P._choice(book,_id(177),177): return {}
-			if not bed.is_empty() and (bed.branch == "loss") == EventManager.father_death_is_monotonic():
+			if (bed.branch == "loss") == EventManager.father_death_is_monotonic():
 				return _prompt(week,"voice" if bed.branch == "ward" else "quiet",[str(bed.branch)+"Back"+str(int(bed.pick))],
 					{"at_bed":int(bed.pick)})
 		220: return _review(book)
@@ -315,8 +317,20 @@ static func ending(id: String, book: Dictionary) -> Dictionary:
 	var last := _past(book,239)
 	if last.is_empty() or room.is_empty() or last.get("room") != _room() or last.get("side") != room.pick \
 			or last.branch != ("bell" if room.pick==0 else "steps"): return {}
-	var text := line(str(last.branch)+"End"+str(int(last.pick)))
+	var tail := line(str(last.branch)+"End"+str(int(last.pick)))
+	return {"title":line("title"),"text":tail}
+
+
+# A memory of a Saturday belongs to its own page, even for an older
+# save that never chose a room. No meeting is implied by the snapshot.
+static func saturday(id: String, book: Dictionary) -> Dictionary:
+	if GameState.turn < 240 or id == "" or GameState.flags.get("full_story_ending_id") != id: return {}
 	var reply := _past(book,195)
-	if not reply.is_empty() and WORDS.data.has(str(reply.branch)+"End0"):
-		text += "\n"+line(str(reply.branch)+"End"+str(int(reply.pick)))
-	return {"title":line("title"),"text":text}
+	var old := _past(book,171)
+	if reply.is_empty() or not _valid_hour(old,book): return {}
+	var kind: String = reply.branch
+	if kind != "away":
+		if kind == "owner":
+			if old.branch != "store": return {}
+		elif kind != RETURN_BY_ROAD[old.road]: return {}
+	return {"title":line("saturdayTitle"), "text":line(kind+"End"+str(int(reply.pick)))}

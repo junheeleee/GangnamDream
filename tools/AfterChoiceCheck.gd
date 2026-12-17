@@ -791,6 +791,18 @@ func _late() -> void:
 	for b in L.BRANCHES[171]:
 		for a in 2:
 			_expect(L.WORDS.data.has(b+"Night"+str(a)),"lost night " + b)
+	GameState.flags[AFTER.BOOK] = {
+		L.FOUR.PLAN:{"week":163,"road":"solo","pick":1},
+		"late_hour":{"week":171,"road":"solo","branch":"solo","pick":1},
+		"late_return":{"week":195,"branch":"alone","pick":0}}
+	GameState.flags.full_story_ending_id = "late_call"
+	GameState.turn = 240
+	_cold_load()
+	var sat: Dictionary = GameState.flags[AFTER.BOOK]
+	_expect(L.saturday("late_call",sat).get("text") == L.line("aloneEnd0"),"Saturday without room")
+	_expect(L.saturday("other",sat).is_empty() and L.ending("late_call",sat).is_empty(),"invented visit")
+	sat.late_return.branch="listen"
+	_expect(L.saturday("late_call",sat).is_empty(),"wrong return for solo path")
 	for choice in 2:
 		for first in 2:
 			GameState.start_new_game()

@@ -939,7 +939,7 @@
   },
   "cashout_a": {
     "ko": "생활비 통장에서 나갈 돈부터 센다",
-    "en": "Add up what’s due from the household account",
+    "en": "Add up the household bills",
     "ja": "生活費の口座から引かれる分を足す",
     "zh-CN": "先算生活费账户要扣多少钱",
     "zh-TW": "先算生活費帳戶要扣多少錢"
@@ -1016,7 +1016,7 @@
   },
   "date_b": {
     "ko": "다음엔 통화하면서 같이 출발하자고 한다",
-    "en": "Suggest leaving together on the phone next time",
+    "en": "Call as we both leave next time",
     "ja": "今度は電話しながら同時に出ようと誘う",
     "zh-CN": "约好下次通着电话一起出门",
     "zh-TW": "約好下次通著電話一起出門"
@@ -2030,11 +2030,11 @@
     "zh-TW": "他划掉車費。上一次打算在家睡上一整天是什麼時候？"
   },
   "night": {
-    "ko": "밤에 방을 봐 주고 사례비를 받았던 사람이 연락해 왔다. 「그때 간판 깜빡이던 방 기억하세요?」",
-    "en": "The person who’d paid him to check the room at night got in touch. “Remember that room with the flashing sign?”",
-    "ja": "夜に部屋を見て謝礼をくれた人からだ。「あの看板が点滅する部屋、覚えてますか」",
-    "zh-CN": "上次付钱请他晚上看房的人发来消息。“还记得招牌一直闪的那间吗？”",
-    "zh-TW": "上次付錢請他晚上看房的人傳來訊息。「還記得招牌一直閃的那間嗎？」"
+    "ko": "예전에 민준이 밤에 방을 대신 봐 주고 2만 원을 받은 적이 있었다. 그때 방을 부탁한 사람이 문자를 보냈다. 「간판 깜빡이던 방 기억하세요?」",
+    "en": "A message came from the person who’d paid Minjun 20,000 won to check a room at night. “Remember that room with the flashing sign?”",
+    "ja": "以前、ミンジュンが夜に部屋を見に行ったとき、謝礼に二万ウォンをくれた人から連絡が来た。「あの看板が点滅する部屋、覚えてますか」",
+    "zh-CN": "上次花两万韩元请 Minjun 晚上去看房的人发来消息。“还记得招牌一直闪的那间吗？”",
+    "zh-TW": "上次花兩萬韓元請 Minjun 晚上去看房的人傳來訊息。「還記得招牌一直閃的那間嗎？」"
   },
   "morning": {
     "ko": "그때 아침에 한 번 더 봐 준 방 얘기가 나왔다. 「아침 영상 보다가 또 졸았어요. 제가 낮에 자잖아요.」",
@@ -2156,7 +2156,7 @@
     "zh-TW": "說不知道樓上幾點出門的那個人，又聊起了聲音。"
   },
   "bell_ask": {
-    "ko": "사진 속 택배 보관대에 종이가 붙어 있었다. ‘주무시는 분이 많습니다. 문자 부탁드립니다.’\n\n「밑에 한 줄 남았는데 뭐 더 쓸까요?」 민준은 종이 끝까지 자로 줄을 그은 자국을 봤다. ",
+    "ko": "사진 속 택배 보관대에 종이가 붙어 있었다. ‘주무시는 분이 많습니다. 문자 부탁드립니다.’\n\n「밑에 한 줄 남았는데 뭐 더 쓸까요?」 민준은 종이 끝까지 자로 줄을 그은 자국을 봤다.",
     "en": "A sign on the parcel shelf read, “People are sleeping. Please text.”\n\n“One line left. Any ideas?” He could see a faint pencil line across the page, straight to the edge.",
     "ja": "宅配棚の貼り紙に「寝ている人が多いです。ご連絡はメールでお願いします」とあった。\n\n「あと一行、何を書きましょう？」紙の端まで定規で引いた跡があった。",
     "zh-CN": "快递架上贴着“很多人在睡觉，请发短信”。\n\n“还剩一行，加点什么好？”他看见纸上用尺子画的细线一直划到了边。",
@@ -2233,32 +2233,32 @@
     "zh-TW": "在首爾找房的人"
   },
   "bellEnd0": {
-    "ko": "마지막 사진에선 ‘감사합니다’ 밑에 다른 글씨로 ‘네’가 적혀 있었다.",
-    "en": "In the last photo, below “thank you,” a different hand had written “Sure.”",
-    "ja": "最後の写真の「ありがとう」の下に、別の字で「はい」とあった。",
-    "zh-CN": "最后一张照片里，道谢的话下面多了个别人写的“好”。",
-    "zh-TW": "最後一張照片里，道謝的話下面多了個別人寫的「好」。"
+    "ko": "택배 보관대 사진이 한 장 더 왔다. ‘조용히 와 주셔서 감사합니다’ 아래에 누가 볼펜으로 ‘네’라고 적었다.",
+    "en": "Another photo of the parcel shelf came through. Under “Thanks for keeping it down,” someone had written “Will do” in ballpoint.",
+    "ja": "宅配便の棚の写真がもう一枚届いた。「静かに届けてくださってありがとうございます」の下に、誰かがボールペンで「はい」と書いていた。",
+    "zh-CN": "又收到一张快递架的照片。“谢谢您轻手轻脚送来”下面，有人用圆珠笔写了个“好”。",
+    "zh-TW": "又收到一張包裹架的照片。「謝謝您輕手輕腳送來」底下，有人用原子筆寫了個「好」。"
   },
   "bellEnd1": {
-    "ko": "낮에는 답장을 안 했다. 저녁에 눈을 떴다는 문자를 받고서야 ‘잘 잤어요?’ 하고 보냈다.",
-    "en": "He waited until the message that evening. “Did you sleep well?”",
-    "ja": "昼には返さなかった。夕方、起きたと連絡が来てから「眠れましたか」と送った。",
-    "zh-CN": "白天他没回。傍晚收到睡醒的消息，才发了句“睡得好吗？”",
-    "zh-TW": "白天他沒回。傍晚收到睡醒的訊息，才發了句「睡得好嗎？」"
+    "ko": "‘저 지금 진짜 자요.’ 그날 낮에는 답장을 안 했다. 저녁에 눈을 떴다는 문자를 받고서야 ‘잘 잤어요?’ 하고 보냈다.",
+    "en": "“I really am going to sleep now.” He’d waited all afternoon. When a message came that evening saying they were up, he finally sent his reply. “Sleep well?”",
+    "ja": "「今度こそ寝ますね」その日の昼は返事をしなかった。夜に起きたと連絡が来て、やっと「よく眠れましたか」と送った。",
+    "zh-CN": "“我这回真睡了。”那天白天他一直没回。晚上收到对方说睡醒了的消息，才发了句“睡得好吗？”",
+    "zh-TW": "「我這回真睡了。」那天白天他一直沒回。晚上收到對方說睡醒了的訊息，才傳了句「睡得好嗎？」"
   },
   "stepsEnd0": {
-    "ko": "한참 걸려 온 쪽지에는 이렇게 적혀 있었다. ‘처음 방 구할 때, 그때 저 진짜 막막했어요.’",
-    "en": "The note finally came. “When I was looking for that first room, I was so lost.”",
-    "ja": "ようやく届いた手紙にあった。「最初の部屋を探してた時、本当に心細かったんです」",
-    "zh-CN": "等了好久才收到那张纸条。“第一次找房的时候，我真不知道该怎么办。”",
-    "zh-TW": "等了好久才收到那張紙條。「第一次找房的時候，我真不知道該怎麼辦。」"
+    "ko": "한참 만에 쪽지가 왔다. ‘처음 방 구할 때 저 진짜 막막했어요. 그때 모르는 분한테 문자 한 통 오는데 얼마나 반갑던지요.’",
+    "en": "The note took a while. “I was so lost looking for my first room. You have no idea how glad I was to hear from you. We didn’t even know each other.”",
+    "ja": "しばらくしてメッセージが届いた。「最初の部屋探しは本当に心細かったです。会ったこともない人から連絡が来て、どんなにうれしかったか」",
+    "zh-CN": "过了好一阵才收到留言。“第一次租房时，我真不知道从哪儿下手。那时候咱俩素不相识，收到你的消息，我别提有多高兴了。”",
+    "zh-TW": "過了好一陣子才收到留言。「第一次租屋時，我真的不知道從哪裡下手。那時我們連面都沒見過，收到你的訊息，我好高興。」"
   },
   "stepsEnd1": {
-    "ko": "첫차 기다리는 두 켤레의 신발 사진이 왔다. 같은 정류장에서 이제 같이 출근한다고 했다.",
-    "en": "A photo came of two pairs of shoes waiting for the first bus. They went to work together now.",
-    "ja": "始発を待つ靴が二足写っていた。今は同じ停留所から一緒に出勤しているそうだ。",
-    "zh-CN": "照片里，两双鞋在等首班车。现在他们从同一站一起上班了。",
-    "zh-TW": "照片里，兩雙鞋在等首班車。現在他們從同一站一起上班了。"
+    "ko": "버스 정류장에서 찍은 신발 두 켤레가 나란히 보였다. 발소리가 큰지 묻던 옆집 사람과 요즘엔 같이 출근한다고 했다.",
+    "en": "The photo showed two pairs of shoes at a bus stop. These days the neighbor who’d worried about noisy footsteps went to work with them.",
+    "ja": "バス停で撮った写真に、靴が二足並んでいた。足音が響かないかと気にしていた隣の人と、今では一緒に出勤するそうだ。",
+    "zh-CN": "照片里，两双鞋并排停在公交站。听说最近他们一起上班了，同行的正是那位担心脚步声太响的邻居。",
+    "zh-TW": "照片裡，兩雙鞋並排停在公車站。聽說最近他們一起上班了，同行的正是那位擔心腳步聲太響的鄰居。"
   },
   "reliefEnd0": {
     "ko": "민준은 다음 근무표에서 바꿔 받은 시간에 작게 ‘늦잠’이라고 썼다.",
@@ -2289,11 +2289,11 @@
     "zh-TW": "店裡排班表旁並排貼了兩張公車時刻表。"
   },
   "cashoutEnd0": {
-    "ko": "그달 생활비에는 토요일 아침값도 한 번만 들어갔다.",
-    "en": "Saturday breakfast appeared just once in that month’s expenses.",
-    "ja": "その月の生活費に土曜の朝食代は一度だけ入った。",
-    "zh-CN": "那个月的生活费里，周六早饭只算了一次。",
-    "zh-TW": "那個月的生活費里，週六早飯只算了一次。"
+    "ko": "한 달 치 지출을 다시 더하던 날, ‘토요일 아침’ 옆에 메뉴도 써 놨다. 두 번 먹은 적 없는 달걀밥이었다.",
+    "en": "Going back over his bills, he wrote down what he’d had for Saturday breakfast. Rice with an egg. He was certain he hadn’t eaten it twice.",
+    "ja": "一か月の支出を足し直して、「土曜の朝食」の横に献立も書いた。卵ご飯。二回も食べた覚えはない。",
+    "zh-CN": "重新算那个月的开销时，他在“周六早餐”旁写下了吃的东西。鸡蛋拌饭。怎么也不记得吃过两回。",
+    "zh-TW": "重算那個月的開銷時，他在「週六早餐」旁寫下吃了什麼。雞蛋拌飯。怎麼也不記得吃過兩回。"
   },
   "cashoutEnd1": {
     "ko": "달력에는 주식을 판 날과 돈을 꺼낼 수 있는 날을 따로 표시했다.",
@@ -2317,11 +2317,11 @@
     "zh-TW": "母親每次深夜打電話都問他還有沒有車回家。"
   },
   "dateEnd0": {
-    "ko": "길에서 팔을 몸에 붙이고 걸어 봤다. 다은에게 보여 주려고 찍은 영상이 온통 흔들렸다.",
-    "en": "He tried walking with his arms pinned to his sides. The video he made for Daeun shook all the way down the street.",
-    "ja": "両腕をぴたりと体につけて歩いてみた。ダウンに見せようと撮った動画はずっと揺れていた。",
-    "zh-CN": "他试着夹紧胳膊走路。想拍给 Daeun 看的视频从头晃到尾。",
-    "zh-TW": "他試著夾緊胳膊走路。想拍給 Daeun 看的影片從頭晃到尾。"
+    "ko": "‘팔 흔들면 실격.’ 다은과 정한 규칙대로 걸어 봤다. 팔을 옆구리에 붙이고 걷자니 자꾸 발까지 모였다.",
+    "en": "“Swing your arms and you’re out.” He tried walking by Daeun’s rules. With his arms pressed to his sides, his feet kept coming together too.",
+    "ja": "「腕を振ったら失格」ダウンと決めたとおりに歩いてみた。腕を脇につけると、なぜか足までそろってしまった。",
+    "zh-CN": "“摆臂就算出局。”他照着和 Daeun 定的规矩走了几步。胳膊夹紧了，连两只脚也不由得往一块儿靠。",
+    "zh-TW": "「擺臂就算出局。」他照著和 Daeun 定的規矩走了幾步。胳膊夾緊了，連兩隻腳也不由得往一塊兒靠。"
   },
   "dateEnd1": {
     "ko": "다은이 입으로 내던 문 닫는 소리가 생각나서, 현관에 서서 혼자 한 번 더 해 봤다.",
@@ -2623,5 +2623,12 @@
     "ja": "画面が消えていた。手帳を何枚か戻ると、指先に何かが引っかかった。江南で家を買うと力いっぱい書いた跡が、次の紙にまで残っていた。\n\n何歳までにと書いたっけ。その歳になったら、真っ先に何をしたかったんだろう。\n\n「江南じゃなきゃだめかな」\n\n眠気が飛ばないように小声で言って、自分で笑った。もう二時間も起きていた。",
     "zh-CN": "屏幕暗了。他把笔记本往前翻了几页，指尖碰到一道凸痕。那句“在江南买房”，用力大得下一页都能摸到笔痕。\n\n那时说好几岁之前来着？到了那个年纪，头一件想做的事是什么？\n\n“非得是江南吗？”\n\n怕说大声了赶跑睡意，他压低声音，自己又笑了。都醒了两个钟头了。",
     "zh-TW": "螢幕暗了。他把筆記本往前翻了幾頁，指尖碰到一道凸痕。那句「在江南買房」，用力大得下一頁都能摸到筆痕。\n\n那時說好幾歲之前來著？到了那個年紀，頭一件想做的事是什麼？\n\n「非得是江南嗎？」\n\n怕說大聲了趕跑睡意，他壓低聲音，自己又笑了。都醒了兩個鐘頭了。"
+  },
+  "saturdayTitle": {
+    "ko": "토요일에 하던 일",
+    "en": "On Saturdays",
+    "ja": "土曜日にしていたこと",
+    "zh-CN": "每到周六",
+    "zh-TW": "每到週六"
   }
 }
