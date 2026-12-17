@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [다은·식당·이사](queue_archive/ORDER-731-TITLES.md) `2bc54d8e1`.
+- [다은·지연·집](queue_archive/ORDER-731-TITLES.md) `d92212e49`.
 
 ## 2026-12-17
 
