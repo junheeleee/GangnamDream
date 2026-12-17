@@ -211,7 +211,10 @@ func _check_first_track_window() -> void:
 	_expect(not GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 0,
 		"opening the door alone granted a relationship")
 	var inside: String = FILM.opening_page(FILM.DAEUN_FIRST, original)
-	_expect(inside != original and original.ends_with(inside) and "1+1" in inside,
+	# The offer occupies the third paragraph. Its wording varies by locale.
+	var paragraphs := original.split("\n\n")
+	_expect(paragraphs.size() == 4 and inside == "\n\n".join(paragraphs.slice(1))
+			and not paragraphs[2].is_empty(),
 		"repeat introduction entered twice or skipped the offer")
 	_expect(GameState.apply_choice(counter, counter.choices[0]), "counter introduction")
 	_expect(GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 8,
