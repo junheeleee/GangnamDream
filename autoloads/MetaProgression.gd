@@ -963,7 +963,12 @@ func _check_title_condition(tid: String) -> bool:
 		"three_year_worker":  return GameState.job_tenure >= 36
 		"long_unemployed":    return GameState.flags.get("unemployed_months", 0) >= 12
 		"first_investment":   return GameState.flags.get("had_first_investment", false)
-		"margin_called":      return GameState.flags.get("margin_called_happened", false)
+		"margin_called":
+			# A broker liquidation or the completed forced sale in 반대매매 D-1.
+			# Paying the collateral shortfall prevents the sale.
+			return GameState.flags.get("margin_called_happened", false) or (
+				GameState.flags.get("accepted_margin_call", false)
+				and TITLE_EVIDENCE.VISITS.chose("debt_invest_margin_call") == 1)
 		"invest_master_title":return GameState.investment_skill >= 70
 		"survived_broke":     return GameState.money >= 0 and GameState.flags.get("was_broke_once", false)
 		"steady_youth":       return GameState.route_orthodox >= 10

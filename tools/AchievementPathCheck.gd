@@ -54,6 +54,7 @@ func _ready() -> void:
 	_check_unknown_and_legacy_ids()
 	_check_summary_paths()
 	_check_story_titles()
+	_check_margin_title()
 	_check_flag_paths()
 	_check_direct_hidden_paths()
 	_check_evening()
@@ -202,6 +203,31 @@ func _check_story_titles() -> void:
 	GameState.cast["daeun"] = {"met":true, "affinity":60}
 	if MetaProgression._check_title_condition("loner_title"):
 		_fail("close story relationship ignored")
+
+
+func _check_margin_title() -> void:
+	var notice: Dictionary = DataRegistry.find_event("debt_invest_margin_call")
+	if notice.get("choices", []).size() != 2:
+		_fail("missing margin decision")
+		return
+	for idx in [0, 1]:
+		_reset_progression()
+		GameState.turn = 64
+		GameState.money = 10000000
+		GameState.investment_skill = 20
+		if not GameState.apply_choice(notice, notice.choices[idx]):
+			_fail("margin choice refused")
+			continue
+		if MetaProgression._check_title_condition("margin_called") != (idx == 1):
+			_fail("only actual liquidation should count, decision " + str(idx))
+	_reset_progression()
+	GameState.flags["accepted_margin_call"] = true
+	if MetaProgression._check_title_condition("margin_called"):
+		_fail("missing liquidation decision")
+	GameState.flags.erase("accepted_margin_call")
+	GameState.flags["margin_called_happened"] = true
+	if not MetaProgression._check_title_condition("margin_called"):
+		_fail("market liquidation lost")
 
 
 func _check_flag_paths() -> void:
