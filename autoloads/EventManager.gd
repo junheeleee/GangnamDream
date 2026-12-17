@@ -12,6 +12,30 @@ var director_rules: Dictionary = {}
 var _follow_up_target_ids: Dictionary = {}
 
 const YEAR_ONE_FILM := preload("res://systems/YearOneFilm.gd")
+# These callbacks play a current conversation, date or shared routine.
+# Memories, chance sightings, goodbye messages and wedding news stay eligible.
+const DAEUN_CURRENT_CONTACT := {
+	"callback_daeun_first_kind_memory": true,
+	YEAR_ONE_FILM.DAEUN_WARMTH: true,
+	"callback_daeun_first_date_next": true,
+	"callback_daeun_second_date_echo": true,
+	"callback_daeun_chose_her_echo": true,
+	"callback_daeun_committed_echo": true,
+	"callback_daeun_committed_gangnam_eve": true,
+	"callback_daeun_daily_life_echo": true,
+	"callback_daeun_together_late_night": true,
+	"callback_daeun_together_echo": true,
+	"callback_daeun_year3_stable_echo": true,
+	"callback_daeun_gangnam_first_echo": true,
+	"callback_daeun_honest_together_echo": true,
+	"callback_daeun_knows_struggle_echo": true,
+	"callback_daeun_bond_deepened_echo": true,
+	"callback_daeun_reconnected_echo": true,
+	"callback_daeun_supportive_echo": true,
+	"callback_daeun_texted_response": true,
+	"callback_told_daeun_everything_echo": true,
+	"callback_told_daeun_investing_echo": true,
+}
 const EVENT_DIRECTOR_PATH := "res://content/meta/event_director.json"
 # The foreground schedules these six internal story beats through authored choices.
 # Their turn-9999 condition keeps every unscheduled consumer out.
@@ -851,6 +875,11 @@ func _event_passes_hard_state_contracts(event: Dictionary) -> bool:
 	if id in preload("res://systems/CasinoRisk.gd").RECOVERY_SCENES and GameState.flags.get("relapsed", false):
 		return false
 	if not preload("res://systems/GambleBranchBeats.gd").story_available_in_build(id) or not YEAR_ONE_FILM.race_story_matches_history(id):
+		return false
+	if DAEUN_CURRENT_CONTACT.has(id) and preload("res://systems/StoryVisits.gd").daeun_ended():
+		return false
+	if id == "callback_daeun_first_kind_memory" and (
+			YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN) or YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN_REGULAR)):
 		return false
 	# October may have already paid off the dinner invitation. Old saves can
 	# still hold its original reservation; only an actual read spends it.

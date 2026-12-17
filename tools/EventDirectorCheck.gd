@@ -116,6 +116,7 @@ func _ready() -> void:
 	_check_full_run_pacing()
 	_check_rhythm_save_migration()
 	_check_father_life_contracts()
+	_check_daeun_present_tense()
 	if _failures.is_empty():
 		print("EVENT_DIRECTOR_CHECK_OK directed=998 foreground=65 bridge=19 bridge_roots=6 causal_roots=7 auto_multi=0 once=995 repeatable=3 callbacks=37/32 chains=14/12 chapters=5 asset_bands=5 demo=9/2/4/3 authored=7 generic=2 full=77/6/19/21 save=legacy+demo+deferred")
 		get_tree().quit(0)
@@ -123,6 +124,38 @@ func _ready() -> void:
 	for failure in _failures:
 		push_error("EVENT_DIRECTOR_CHECK_FAIL: %s" % failure)
 	get_tree().quit(1)
+
+func _check_daeun_present_tense() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	const SHOP := "callback_daeun_first_kind_memory"
+	GameState.start_new_game()
+	GameState.turn = 109
+	GameState.flags["daeun_first_kind"] = true
+	var store: Dictionary = DataRegistry.find_event(SHOP)
+	_expect(EventManager._event_passes_hard_state_contracts(store)
+			and EventManager.deferred_event_is_eligible(SHOP), "missed her first kindness")
+	for root in [FILM.DAEUN, FILM.DAEUN_REGULAR]:
+		FILM.pass_invitation(root)
+		_expect(not EventManager.deferred_event_is_eligible(SHOP)
+				and not EventManager._is_event_eligible(store), "forced visit after passing " + root)
+		GameState.flags.erase("year_one_passed_invitations")
+	for id in [FILM.DAEUN_WARMTH, "callback_daeun_first_date_next",
+			"callback_daeun_daily_life_echo", "callback_told_daeun_investing_echo"]:
+		_expect(EventManager.DAEUN_CURRENT_CONTACT.has(id), "missing live contact " + id)
+	for key in ["daeun_breakup_accepted", "daeun_breakup_begged", "arc_daeun_year3_apart_seen"]:
+		GameState.flags[key] = true
+		for id: String in EventManager.DAEUN_CURRENT_CONTACT:
+			var card: Dictionary = DataRegistry.find_event(id)
+			_expect(not card.is_empty() and not EventManager._event_passes_hard_state_contracts(card),
+					"present-day meeting after " + key + " " + id)
+		_expect(not EventManager.deferred_event_is_eligible(SHOP), "stale reservation " + key)
+		for id in ["callback_daeun_deferred_silence", "callback_daeun_married_echo",
+				"callback_daeun_breakup_accepted_echo", "arc_daeun_year5_apart"]:
+			var memory: Dictionary = DataRegistry.find_event(id)
+			_expect(not memory.is_empty() and EventManager._event_passes_hard_state_contracts(memory),
+					"lost news or memory " + id)
+		GameState.flags.erase(key)
+	_expect(EventManager.deferred_event_is_eligible(SHOP), "shop was locked across histories")
 
 func _check_reserved_midpoint_chain() -> void:
 	var game: Node = load("res://scenes/MainGame.gd").new()
