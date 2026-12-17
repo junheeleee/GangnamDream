@@ -541,6 +541,12 @@
 
 ### 부고를 들은 날 민준이 어디로 갔는지 · 2026-12-18
 
-[~] 착수 — [846](../queue_active/ORDER-846.md) F5·C6. 사용자가 지적한 ‘창원행 표 대신 회의실 주소를 열었다면’과 W188의 투자 미팅 선택, 직후 행동과 다음 날·엔딩 회상을 다섯 언어에서 대조한다. 부고와 결정, 가던 길을 바꿀 수 있던 구 저장의 차이를 지킨다. 첫 선택과 회상에서 장소 또는 행동이 어긋나지 않게 한다. 판정·금액·시점·연출·옛 선택과 저장은 유지한다.
+[x] [846](../queue_active/ORDER-846.md) F5·C6. 사용자가 지적한 ‘창원행 표 대신 회의실 주소를 열었다면’과 W188의 투자 미팅 선택, 직후 행동과 다음 날·엔딩 회상을 다섯 언어에서 대조한다. 부고와 결정, 가던 길을 바꿀 수 있던 구 저장의 차이를 지킨다. 첫 선택과 회상에서 장소 또는 행동이 어긋나지 않게 한다. 판정·금액·시점·연출·옛 선택과 저장은 유지한다.
 
 대상은 locale/{life_review,after_choice}.json의 해당 문구, content/events{,_en,_ja,_zh-CN,_zh-TW}/arc_drama.json 중 arc_father_passing 선택 문구, content/meta/full_game_localization.json과 원문 변경에 따라 필요한 인용 생성물(content/meta/{release_content_inventory,story_rules,scene_presuppositions,exposed_event_state_contracts}.json, docs/CONTENT_RATING_INVENTORY.md, tools/full_game_volume_baseline.json), 필요시 systems/LifeReview.gd, tools/LifeReviewCheck.gd, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 바뀐 글은 Claude 검수용으로 남긴다.
+
+- `41af16f43` · 846 F5·C6 · W188 및 엔딩 6/6 · T1 · 일회성 문장·회상 수리. 전화로 부고를 들은 뒤의 일이다. “투자 미팅에 간다”를 고르면 지도 앱에서 장소를 확인하고 택시 기사에게 주소를 읽어 준다. 표를 산 날과 장례 뒤에 민준이 확인하는 승차권은 모두 휴대폰에 있다. 사건의 선택 순서·도덕성 조건·후속 사건·금액·저장 형식은 그대로다.
+- `systems/LifeReview.gd:21,566` · 회의실에서 계약을 포기하고 열차를 탄 옛 판은 열차를 회상하고, 미팅을 건너뛰고 바로 내려갔을 경우를 묻는다. 표를 샀어도 승강장에서 돌아선 판에는 병동에 건 전화와 기일의 승강장이 남는다. 첫 선택만 남은 판과 현행 계속(2)을 구분해 확인했다.
+- Claude 최종 검수 대기 · 5언어 공통 `arc_father_passing.choices[1]`의 text, text_if_moral.black·white, result_text와 `locale/after_choice.json`의 pass_train·pass_deal, `locale/life_review.json`의 deal·toDeal·toTrain·leftPlatform·leftPlatformTitle·leftPlatformAfter. 선택지 4개 필드 외 사건 데이터 차이 0. 번역 원장 12쌍을 갱신했다. 심의 인벤토리는 fear 128건·46개 파일의 지문만, 분량 기준선은 한국어 본문 25자 감소에 따른 집계와 한영 즉시 결과 지문만 달라졌다. 기존 분량 보류 24건은 그대로다.
+- `tools/LifeReviewCheck.gd:557` 조건 8개 × 5언어에서 제목·첫 단락·아버지 후일담·다시 시작 안내를 확인했다. 별도로 종료 저장과 해당 프로필 17쌍(창원 11·미팅 6)을 다시 불렀다. 1280×800 85건 중 안내 70건, 다은과 귀갓길 우선 15건. 960×600에서 4쌍 20건 추가. 문장 잘림·초점 이상 0, 새 자동 완주 0. 근거 `build/changwon846`의 verified·compact, results, passed. 영향 후보 100개 중 관련 검사 47개.
+- 다음은 `build/endingHints846`에서 따로 재현한 첫 엔딩 발견 표시와 다른 판을 불러올 때 남는 새 표시다.

@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [끝 기록·재시작](queue_archive/ORDER-731-TITLES.md) `ec407ed26`.
+- [부고와 선택](queue_archive/ORDER-731-TITLES.md) `41af16f43`.
 
 ## 2026-12-17
 
