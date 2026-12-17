@@ -361,22 +361,22 @@
   {
     "id": "arc_y3_cost_after_repaid",
     "title": "The Dates on Two Sheets",
-    "description": "{name} fed Dad's old passbook into the bank kiosk, and the updated transaction history came out carrying the heat of fresh toner. It was the passbook he had carried for six years while paying off the debt. One line read \"Sender: Im Sangchul\" beside the returned amount. {name} took Dad's old paid-in-full certificate from the inner pocket of his wallet. The red stamp had cracked along every fold, and repeated handling had rounded the corners.\n\nUnder the kiosk's white lamp, the amounts overlapped when he held the pages together; the dates remained far apart. The statement printed today showed exactly when the money had arrived. The old certificate held the time his son had already finished paying. A prompt sounded for the next customer. In {name}'s hands were two matching numbers and two dates that no column could combine.",
+    "description": "At the bank, {name} printed a statement for his father's account. Sender, Im Sangchul. When he saw the amount beside the name, he pulled the payoff certificate from the back of his wallet.\n\nIt had taken six years to clear the debt. On the day of the final payment, {name} had folded the certificate and tucked it away. The red stamp had worn pale along the crease.\n\nThe machine beeped. {name} looked down at the papers. The new statement showed the date Sangchul had sent the money.",
     "choices": [
       {
-        "text": "Align the transaction record and certificate beneath the kiosk light",
-        "result_text": "{name} matched the final digits on both sheets. The numbers occupied one line, but the cracks in the paid stamp would not match the smooth new statement.\n\nSomeone sorting coins behind him coughed, and {name} cleared the kiosk. He placed the fresh page at the front of a clear folder and Dad's certificate behind it. Even after the folder closed, the white distance between the two dates showed through."
+        "text": "Compare the payoff date with the date of Sangchul's transfer",
+        "result_text": "{name} put his left index finger on the payoff date and his right on the date of the transfer. The amounts matched.\n\nSomeone behind him coughed. {name} stepped aside. He filed the new statement, folded the certificate along its old crease and put it back in his wallet."
       }
     ]
   },
   {
     "id": "arc_y3_cost_after_buried",
     "title": "A New Seat Outside the List",
-    "description": "At the entrance to a small redevelopment briefing, registered guests collected QR badges. {name}'s name was absent from the reception tablet. While the clerk searched again, an usher emerged from a side door and handed him a seat slip marked B-17 in pen and a white introduction card. It had no issue number or stamp, only the words \"Introduced by Im Sangchul.\"\n\n\"Your name stays off the list. We only held the seat.\" The usher pointed to the closed side door, not the registration desk. The silence in which {name} had agreed to ask no more about the truth had been used first as permission for an unrecorded favor. Chairs scraped inside. Among guests wearing printed badges, B-17 waited with only a paper seat slip.",
+    "description": "{name} gave his name at the redevelopment briefing. The clerk checked the tablet and asked him to repeat it. Before {name} could answer, a side door opened.\n\nAn usher held out a white card and a slip marked B-17 in pen. No serial number on the card, no stamp. Just “Introduced by Im Sangchul.”\n\n“We held a seat for you without putting you on the list.”\n\nThe usher held the side door open. At the main entrance, registered guests filed in wearing QR badges.",
     "choices": [
       {
         "text": "Place the introduction card under the program and sit in B-17",
-        "result_text": "{name} passed the registration tablet and walked to the marked row. Unlike the other chairs, B-17 had no printed badge on its back. He slid the introduction card under the program, leaving only the last letters of Sangchul's name visible.\n\nThe folding chair gave a short cry when {name} sat. The official list remained blank while one real body entered the room. The usher removed the handwritten seat slip, put it in a pocket, and returned through the side door."
+        "result_text": "{name} went in through the side door and found B-17. The other chairs had name tags. His had only a handwritten seat number.\n\nAs {name} sat down, the usher peeled the slip off the chair back. He pushed the white card farther under his program until Sangchul's name disappeared."
       }
     ]
   },

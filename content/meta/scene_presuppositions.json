@@ -3547,11 +3547,11 @@
    "checks": []
   },
   "callback_daeun_married_echo": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-17",
    "checks": [
     {
      "kind": "time",
-     "quote": "몇 달이 지났다",
+     "quote": "부산 예식장에서 찍은 다은의 사진이 문득 떠올랐다",
      "require": [
       {
        "path": "week",
@@ -3996,11 +3996,11 @@
    ]
   },
   "arc_y3_cost_after_buried": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-17",
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "진실을 더 묻지 않겠다고 한 침묵",
+     "quote": "명단에는 안 올리고 자리만 잡아 둔 겁니다.",
      "require": [
       {
        "path": "chose",
@@ -4310,11 +4310,11 @@
    "checks": []
   },
   "arc_daeun_year4_together": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-17",
    "checks": [
     {
      "kind": "met",
-     "quote": "다은에게서 사진 한 장이 왔다",
+     "quote": "다은이 새 명함을 찍어 보냈다",
      "require": [
       {
        "path": "seen",

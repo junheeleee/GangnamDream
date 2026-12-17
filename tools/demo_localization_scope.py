@@ -833,7 +833,7 @@ CURRENT_CONTRACT_TEXT_PINS = (
     # 2026-12-16: include the two existing arc_temptation_01 choice epilogues.
     (39678, "e039a0e06d5d27cb14d564ad46132ed85eefd710f5e56a53f7db2bbc8c6297f3"),
     # Actual question, answer and first-month expenses in both apartment visits.
-    (39500, "59afb40c06f35392456522e7cfc434e0be4da29fba0fe4c7b1a40a1297da5cc1"),
+    (39508, "31f35c5f8192d18146b1e1ce36223b6bb1442727c6c57a5b812daefc8832ca62"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -869,7 +869,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("2026-12-09 names instead of 그녀", "ccb4701a22ee6eef8b7a6b12ee4564d5eb8d6f21851e6cb5e10eb810e9bd5b34"),
     ("2026-12-10 consistency ledger", "5a428020f31c2419fd9d58fb76afa0b775be97b553a3f74af40ff2767740cebb"),
     ("2026-12-12 opening phone handoff", "1e720fb3204608435e5e9c740765e6a240769cee9e1f92aba77b52127eb2e4fc"),
-    ("2026-12-17 Sangchul conversation", "5f04e1bca7906f1cc8399f46a1904e302d89c2beca3d58b75fd6938c20faca28"),
+    ("2026-12-17 Sangchul conversation", "2fe79f08c4725e332c5cb7862511b98d299f29859be81a69f8d389b73038b1c9"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (

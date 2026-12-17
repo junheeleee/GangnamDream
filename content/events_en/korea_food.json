@@ -2,15 +2,15 @@
   {
     "id": "kx_street_food",
     "title": "Winter Bungeoppang",
-    "description": "On the way home, a bungeoppang cart on the corner — fish-shaped pastries filled with red bean.\nThree for a thousand won. The paper bag warms his hands as he blows on them.\n\nThese days there's even an app that maps where they're being sold.\n— Korea's winter streets smell different.",
+    "description": "As he turned the corner, he caught the smell of fresh bungeoppang, fish-shaped pastries filled with red bean. Three for 1,000 won. Skewers of fish cake simmered beside the griddle.\n\n“Fresh off the iron. Careful, they're hot.”",
     "choices": [
       {
-        "text": "Bungeoppang plus free fish-cake broth — thaw out the cold",
-        "result_text": "Head first or tail first — that silly little dilemma felt good.\nThe fish-cake broth is free. He cupped the paper cup in both hands.\n\nA thousand won of warmth. Gangnam's far, but this alley was warm tonight."
+        "text": "Get a bag and a 1,000 won fish cake skewer",
+        "result_text": "He bit into the head of a pastry. The bean filling was so hot he had to keep his mouth open.\n\n“I told you they were hot.”\nThe vendor laughed and ladled him a cup of broth. This time he let it cool before taking a sip."
       },
       {
-        "text": "Buy a bag and eat alone in my room",
-        "result_text": "{name} ate the cooled bungeoppang in his goshiwon room.\nSoggy, but the sweetness held.\n\nThat there's comfort even in bungeoppang eaten alone — that's something he learned in Seoul."
+        "text": "Take just a bag of pastries home",
+        "result_text": "Back in his room, {name} opened the bag. Steam had dampened the paper. He bit into a pastry, head first. He'd thought it was cold, but the filling was still warm."
       }
     ]
   },

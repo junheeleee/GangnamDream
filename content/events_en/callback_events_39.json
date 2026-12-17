@@ -17,30 +17,30 @@
   {
     "id": "callback_daeun_married_echo",
     "title": "The Feed",
-    "description": "Months later.\n\nThe photo still surfaces sometimes. The wedding dress. The bright smile.\n\n{name} does not resent her. It is simply strange that the smile now belongs to a life outside his memories.\n\nWill a day come when he can smile like that too?",
+    "description": "He thought of Daeun's wedding photo from Busan, the way her eyes crinkled beneath the white veil.\n\n{name} picked up his phone. Did he want to see the photo again, or did he just want to know how she was doing?",
     "choices": [
       {
-        "text": "Genuinely glad for her",
-        "result_text": "{name} had kept asking whether it was sincere. Today it seemed to be.\n\nDifferent destinations. She reached hers.\n{name} is still moving toward theirs."
+        "text": "Find the photo again",
+        "result_text": "{name} found the photo Daeun's friend had posted. Looking at her smile, {name} spoke softly.\n“Be happy, Daeun.”"
       },
       {
-        "text": "Just close the app",
-        "result_text": "Did it. No like, no comment.\n\nShe's living her life. {name} is living theirs.\nJust a pause. Then keep going."
+        "text": "Put the phone down without looking",
+        "result_text": "{name} said her name silently instead of typing it in the search box. The screen went dark before he entered a thing."
       }
     ]
   },
   {
     "id": "callback_daeun_gangnam_first_echo",
-    "title": "The Café Promise",
-    "description": "Daeun finished her first day at the Gangnam office.\n\n'How was it?' {name} asked.\n'Everyone walks so fast there.' She laughed.\n\nHe remembered the map pin he had saved. 'When you're in Gangnam, let's go to that café nearby.'",
+    "title": "The Café Daeun Picked",
+    "description": "“I used to wonder why everyone here walked so fast.”\n\nDaeun laughed when they met after work.\n\n“Today I caught myself overtaking them all.”\n\nShe pointed across the street. “See that café? The one I sent you.”\n\n{name} pulled up the spot he’d saved on his phone.",
     "choices": [
       {
-        "text": "\"Let's go this weekend. I'll buy.\"",
-        "result_text": "Gangnam café. Daeun looked out the window.\n'I can't believe I work here now.'\n\n{name} was still on the outside of this neighborhood.\nBut at least he was sitting here today with coffee. A first."
+        "text": "“Want to go now? It’s my treat.”",
+        "result_text": "As soon as she sat down, Daeun looked out the window.\n\n“I could see this table from over there every morning. I wanted us to sit right here.”\n\n{name} still had his coat on his lap. Ever since they’d walked in, he’d wondered whether he belonged here.\n\n“What’s wrong? Are you leaving?”\n\n“No.” Only then did he hang his coat on the chair."
       },
       {
-        "text": "\"I'll be there soon. Then we'll go.\"",
-        "result_text": "'I know,' she said.\n\nThe promise still stands.\nThe day {name} walks through that neighborhood as a resident rather than a visitor — then the café."
+        "text": "“Coffee another time? Let’s walk a bit today.”",
+        "result_text": "“Then can I walk at my usual speed?”\n\n“Of course.”\n\nDaeun grinned and strode ahead. By the time {name} slipped his phone into his pocket, he was already three steps behind."
       }
     ]
   },

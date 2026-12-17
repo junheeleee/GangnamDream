@@ -263,7 +263,7 @@
     "ko_endings": 35,
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
-    "ending_content_sha256": "d566c099a10ba814bacd512b7c1d45b6dc24f18a51595ae9f724e63258342520",
+    "ending_content_sha256": "53fd3e2d89c975ec2a61da9d7b5a0eb30cec098c8f6b3470898a5596de93fcff",
     "active_art_assets": 470,
     "source_raster_assets": 598,
     "packaged_raster_assets": 590,
@@ -588,10 +588,10 @@
         "tags": ["gambling", "addiction"],
         "tokens_ko": ["도박", "베팅", "카지노", "경마", "마권", "바카라", "블랙잭", "룰렛", "슬롯", "홀덤", "다이사이", "식보"],
         "tokens_en": ["gambl", "betting", "casino", "racetrack", "baccarat", "blackjack", "roulette", "slot machine", "hold'em", "sic bo"],
-        "expected_event_count": 141,
-        "expected_file_count": 41,
-        "expected_ids_sha256": "776e7c1ff31fb3b6b8bd0e4a64d2d78d10b46cd656e814b74dbb49e957cbe5c7",
-        "expected_content_sha256": "edd68b636b0e27d31b11349ceb5344801df17864643fe23c8501858a8ba80030"
+        "expected_event_count": 140,
+        "expected_file_count": 40,
+        "expected_ids_sha256": "53729d04b2b9ca9e5fa86378729776e9d9a7973db791a7b81a28ca4a3519cc44",
+        "expected_content_sha256": "e08633aecf8dbd2296716c17861de20f18e54fe026f0cc2ecb1330a56cde2764"
       },
       "facts": [
         {
@@ -664,7 +664,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost"],
-        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "56711a46b0d3e8a576a35424077afcb79472de3f79dd6fe14412073a2b301907"
+        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "4b063e4669d6be3fc72203e23f0bd181e0dcd9aea6dc6f939af890a8a6ffc72f"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 129, "expected_file_count": 46, "expected_ids_sha256": "6e3e0eb33c8181d75364888ea1c9411e2e6fb7864d02193a8db5f2f33866256e", "expected_content_sha256": "47e4c7f650e88bc02b91cb1a7cbb2921c26e99b9916c550d3aceb7d4e0fee9ea"
+        "expected_event_count": 126, "expected_file_count": 44, "expected_ids_sha256": "3218526aa338d00182291c2f8e37816335013897c005eb45c3b3b1059d8098a7", "expected_content_sha256": "d5e4184c79e0e1ef5f4b456bd1276416038f31de2dc345063742cbd12cf2dfc5"
       },
       "facts": [
         {
@@ -820,7 +820,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo"],
-        "expected_event_count": 73, "expected_file_count": 41, "expected_ids_sha256": "31785c6ccfdff4a01d8ca4d8059b98d62f3395b82fed14273ce8adead63d0f98", "expected_content_sha256": "10ba06a930ca845cb7f4e27a7d40b445e3a250d2d1e95f3669c20762fca43326"
+        "expected_event_count": 73, "expected_file_count": 41, "expected_ids_sha256": "31785c6ccfdff4a01d8ca4d8059b98d62f3395b82fed14273ce8adead63d0f98", "expected_content_sha256": "b15c165a1dbf6433725cdf8382ca3c0a2e74a82b61d784cd713f0d09ccf84949"
       },
       "facts": [
         {
@@ -878,7 +878,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "7fddbb875b2c3796a43a85e9ebbcb25e4f75eea65a5801a7151eeac4ae0e3bc6"
+        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "48d13b0d1895e60e698403806db0c8479e304ca2285e8e563709942f61a54de7"
       },
       "facts": [
         {

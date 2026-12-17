@@ -839,19 +839,19 @@
   {
     "id": "market_crash_panic",
     "title": "The Crash",
-    "description": "The market was collapsing.\n\nShock from U.S. jobs data. Circuit breakers triggered.\n\nSocial media was flooded with 'I sold everything' and 'It's already too late.'\n{name}'s portfolio was a wall of bright red numbers too.",
+    "description": "Share prices plunged after the U.S. jobs report.\n\n“I just sold everything.”\n“It's too late to sell.”\n\nEach time a new message came in, {name} switched back to his portfolio to check the latest prices.",
     "choices": [
       {
         "text": "Place a buy order for the Korean index ETF",
         "result_text": "He pressed Buy on the Korean index ETF. A group chat message slid across the top of the screen. He swiped it away and went back to the quotes."
       },
       {
-        "text": "Sell everything. Protect the principal",
-        "result_text": "He sold. He locked in the loss.\nAfter that he didn't look at the market for a while."
+        "text": "Sell all holdings",
+        "result_text": "He placed the order to sell everything. Another chat notification popped up. This time he didn't open it."
       },
       {
-        "text": "Do nothing. Don't be shaken",
-        "result_text": "He held. That was all.\nHe didn't delete the app. He only turned the alerts off."
+        "text": "Hold on to everything",
+        "result_text": "He muted the chat. Even after setting the phone down, he kept his hand on it. Soon he was checking prices again."
       }
     ]
   },

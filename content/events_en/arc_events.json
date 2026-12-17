@@ -134,7 +134,7 @@
     "choices": [
       {
         "text": "\"Yes. I'd like to stay in Seoul.\"",
-        "result_text": "\"I’d like to stay.\" {name} let go of the cup.\n\n\"Then let's start with the neighborhood.\"\n\nSangchul took out a sheet of paper. {name} added the first month's rent to the deposit. That was before maintenance. He'd have to see what he had left at the end of the month before setting a date."
+        "result_text": "\"Yes. I'd like to stay in Seoul.\" {name} let go of the cup.\n\n\"Then let's start with the neighborhood.\"\n\nSangchul took out a sheet of paper. {name} added the first month's rent to the deposit. That was before maintenance. He'd have to see what he had left at the end of the month before setting a date."
       }
     ]
   },
@@ -1125,7 +1125,7 @@
       },
       {
         "text": "Ask Sangchul whether he knows anyone at a hospital",
-        "result_text": "Sangchul picked up and within minutes had connected a doctor he knew near Changwon.\nFast. No questions.\n\"This is the kind of thing you have to handle,\" was all he said.\n\nDad was moved to a better room.\nMom asked what had happened.\n{name} just said, \"Someone I know helped out.\""
+        "result_text": "Sangchul said he knew a doctor in Changwon and made a call right away.\n“Of course I'll take care of it.”\n\nHis mother called to say Dad had been moved to a better room. How had he arranged it?\n“Someone I know helped out,” was all {name} told her."
       }
     ],
     "description_unorthodox": "Four days after his parents returned from Seoul, Mom called.\n\n\"Minjun.\"\n\nDad had collapsed. The doctors said it could be a warning sign of a stroke. He was at Changwon Sungsim Hospital.\n\nThe first thing {name} thought about was when he'd have to leave, what the fare would cost, and how much cash he had to spend. Only then did he picture Dad's face at their last dinner.\n\nHe hated that the numbers had come first.",

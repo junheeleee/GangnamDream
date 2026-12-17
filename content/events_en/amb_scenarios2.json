@@ -5,23 +5,23 @@
     "description": "Taeho gets in touch after a long silence. Voice buzzing with excitement.\n\"Hyung, this one is real. Inside info.\nThis coin's listing catalyst drops next week. I pulled my jeonse deposit.\nGet in now — let's change our lives together.\"\n\n{name} thought of the account balance, and of the 3 billion won written on the notebook's first page.",
     "choices": [
       {
-        "text": "Trust Taeho. Bet what's on hand.  (jackpot or bust)",
-        "result_text": "The die is cast. {name} put the account on the line on Taeho's 'inside info.'"
+        "text": "Put 70% of my cash into the coin Taeho mentioned",
+        "result_text": "{name} checked the name of the coin Taeho had mentioned one more time and tapped Buy."
       },
       {
-        "text": "Decline. Won't gamble.",
+        "text": "Tell him, “That's gambling. I'm out.”",
         "result_text": "{name} said no. Taeho called it cowardice and hung up.\nFor days after, kept secretly checking the coin's price. It stung every time it went up.\nUnsure whether it was a loss dodged or a gain missed, {name} left the coin on the watchlist for weeks."
       },
       {
-        "text": "Try to stop Taeho. \"That's dangerous.\"",
-        "result_text": "Taeho's voice hardens. \"You're always like this, hyung,\" he shoots back."
+        "text": "Tell Taeho to leave his housing deposit alone",
+        "result_text": "“I've done my homework, you know.” Taeho was talking faster now."
       }
     ]
   },
   {
     "id": "amb_coin_warn",
     "title": "A Hand That Holds Back",
-    "description": "\"Taeho, you pulled your jeonse deposit? That's not right.\"\n{name} means every word. Taeho's voice turns sharp.\n\"You're always like this, hyung. You can't see an opportunity when it's right there.\nDon't come crying when I'm in Gangnam.\"\n\nBetween friendship and money — what more is there to say?",
+    "description": "“Taeho, if you lose that money, how are you going to put down a deposit on your next place?”\nTaeho raised his voice at {name}'s question.\n“Every time you get a chance, you let it slip by. Don't say I didn't tell you when I buy a place in Gangnam.”",
     "choices": [
       {
         "text": "Keep trying to get through to him. Until the end.",
@@ -29,7 +29,7 @@
       },
       {
         "text": "Let it go. His money, his call.",
-        "result_text": "\"It's your money, do what you want.\" {name} backed off.\nEasier not to fight about it.\nBut when word came back about Taeho a few weeks later — that ease turned into regret."
+        "result_text": "“It's your money. Do what you want.”\n{name} hung up. Should he have tried a little longer? Taeho's name was still at the top of his call history."
       }
     ]
   },

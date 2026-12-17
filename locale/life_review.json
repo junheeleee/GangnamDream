@@ -1295,11 +1295,11 @@
     "zh-TW": "新婚那晚，我握著那隻手，坦白說我也很緊張。"
   },
   "unsent": {
-    "ko": "취직 축하한다는 말 한마디를 썼다 지우던 내가, 이젠 다은이 좋은 소식을 꺼내기도 전에 얼굴부터 알아본다.",
-    "en": "I used to type and erase a simple congratulations. Now I can tell Daeun has good news before she says a word.",
-    "ja": "就職おめでとう、と書いては消していた僕が、今ではダウンが口を開く前に、いい知らせだと顔でわかる。",
-    "zh-CN": "那时一句恭喜找到工作，我写了又删。如今 Daeun 还没开口，我看她的脸就知道有好消息。",
-    "zh-TW": "那時一句恭喜找到工作，我寫了又刪。如今 Daeun 還沒開口，我看她的表情就知道有好消息。"
+    "ko": "다은이 취직했을 땐 ‘축하해요’라고 썼다가 끝내 지웠다. 요즘은 다은이 싱글벙글하며 들어오면 내가 먼저 묻는다. “무슨 좋은 일 있어요?”",
+    "en": "When Daeun got the job, I typed “Congratulations” and ended up erasing it. These days, when she walks in grinning, I’m the one who asks, “What’s the good news?”",
+    "ja": "ダウンの就職が決まったときは「おめでとう」と打っては消した。今はダウンがにこにこして帰ってくると、僕のほうから「何かいいことありました？」と聞く。",
+    "zh-CN": "Daeun 找到工作那天，我打了句“恭喜你”又删了。现在看她笑眯眯地进门，我会先问她：“有什么好事啊？”",
+    "zh-TW": "Daeun 找到工作那天，我打了句「恭喜妳」又刪了。現在看她笑咪咪地進門，我會先問她：「有什麼好事啊？」"
   },
   "teaRing": {
     "ko": "신혼 첫날 상자에서 꺼낸 컵 두 개. 어느 쪽이 내 건지 아직도 다은한테 물어본다.",
@@ -1316,18 +1316,18 @@
     "zh-TW": "新婚那晚，我說我也不習慣，Daeun 終於忍不住笑了。我這才跟著笑了起來。"
   },
   "stamped": {
-    "ko": "지연이 부산에서 첫 계약을 따낸 날, 통화 내내 종이 넘기는 소리가 났다. 그날 찍은 도장이 어디쯤인지 이제는 안다.",
-    "en": "I could hear pages turning when Jiyeon called about her first deal in Busan. Now I know where on the page her seal went.",
-    "ja": "ジヨンが釜山で初めて契約を取った日、受話器の向こうでずっと紙をめくる音がした。今はどこに判を押したかもわかる。",
-    "zh-CN": "Jiyeon 在釜山签下第一单那天，电话里一直有翻纸的声音。如今我知道她的章盖在哪儿了。",
-    "zh-TW": "Jiyeon 在釜山簽下第一筆生意那天，電話裡一直有翻紙的聲音。如今我知道她的章蓋在哪裡了。"
+    "ko": "지연이 부산에서 처음 혼자 계약을 마친 날, 전화로 한참 도장 얘기를 했다. 집값은 잊어버렸는데 서류 넘기던 소리는 아직도 귀에 선하다.",
+    "en": "The day Jiyeon closed her first deal on her own in Busan, she called and told me all about putting her seal on the contract. I’ve forgotten the price. I can still hear her turning the pages.",
+    "ja": "ジヨンが釜山で初めて一人で契約をまとめた日、電話で判を押したときの話をずっとしていた。物件の値段は忘れたのに、書類をめくる音は今も耳に残っている。",
+    "zh-CN": "Jiyeon 在釜山第一次独自谈成一笔买卖那天，打来电话，光是盖章那一刻就讲了好久。房价我早忘了，翻动文件的声音却还记得清清楚楚。",
+    "zh-TW": "Jiyeon 在釜山第一次獨力談成一筆買賣那天，打電話來，光是蓋章那一刻就講了好久。房價我早忘了，翻動文件的聲音卻還記得清清楚楚。"
   },
   "waitingGate": {
-    "ko": "부산행 표를 가방에 넣고 떠나던 지연에게 기다리겠다고 했다. 그때 서 있던 개찰구를 아직도 먼저 찾는다.",
-    "en": "I told Jiyeon I’d wait when she left with that ticket to Busan. I still look for the same turnstile first.",
-    "ja": "釜山行きの切符をかばんにしまったジヨンに、待ってると言った。今もあの改札を真っ先に探す。",
-    "zh-CN": "Jiyeon 把回釜山的车票收进包里那天，我说我会等她。如今我还是先找那道闸机。",
-    "zh-TW": "Jiyeon 把回釜山的車票收進包裡那天，我說我會等她。如今我還是先找那道閘門。"
+    "ko": "개찰구 앞에서 지연한테 처음으로 “기다릴게” 하고 말을 놨다. 다음엔 내가 가겠다고 하자 지연은 찍으려던 교통카드를 도로 거뒀다.",
+    "en": "At the turnstile, I finally dropped the formalities and told Jiyeon, “I’ll wait for you.” When I said I’d come to see her next time, she pulled her card back from the reader.",
+    "ja": "改札の前で初めて敬語をやめて、ジヨンに「待ってるよ」と言った。今度は僕が行くよと言ったら、ジヨンはかざしかけたカードを引っ込めた。",
+    "zh-CN": "在闸机前，我第一次没跟 Jiyeon 客气，说了句“等你”。我说下回换我去找她，她把正要刷的卡收了回来。",
+    "zh-TW": "在閘門前，我第一次沒跟 Jiyeon 客套，說了句「等妳」。我說下次換我去找她，她把正要刷的卡收了回來。"
   },
   "pillTime": {
     "ko": "그 토요일엔 아버지 약 봉투에 적힌 시각을 다 읽어 드렸다. 정작 내 진료 시간은 놓쳤다.",
@@ -1372,11 +1372,11 @@
     "zh-TW": "筆記本上寫的五年過去了。我又從第一行讀起。"
   },
   "firstCafe": {
-    "ko": "강남 카페에서 다은이 창밖을 보던 날엔 내가 여기 앉아도 되나 싶었다. 결혼식 날 밤에야 나도 낯설다고 말할 줄 알게 됐다.",
-    "en": "At that café in Gangnam, Daeun looked out the window and I wondered if I belonged there. It took me until our wedding night to say I felt out of place too.",
-    "ja": "江南のカフェでダウンが窓の外を見ていた日、僕はここに座っていいのかと思った。僕も慣れない、と口にできたのは結婚した晩だった。",
-    "zh-CN": "那天在江南的咖啡馆，Daeun 望着窗外，我却在想，自己能坐在这儿吗？直到新婚那晚，我才说出了那句“我也不习惯”。",
-    "zh-TW": "那天在江南的咖啡館，Daeun 望著窗外，我卻在想，自己可以坐在這裡嗎？直到新婚那晚，我才說出那句「我也不習慣」。"
+    "ko": "강남 카페에서 외투를 못 벗고 있을 땐 여기 앉아도 되나 싶었다. 결혼식 날 밤엔 다은한테 말할 수 있었다. “저도 오늘은 낯설어요.”",
+    "en": "At that café in Gangnam, I kept my coat on my lap and wondered if I belonged there. On our wedding night I could tell Daeun it felt new to me, too.",
+    "ja": "カンナムのカフェで上着を膝にのせたまま、僕がここに座っていいのかと思っていた。結婚式の夜は、僕も慣れないんだとダウンに言えた。",
+    "zh-CN": "在江南那家咖啡馆，我把外套搁在膝上，心想，我坐在这儿合适吗？到了新婚那晚，我能跟 Daeun 说，我也有点不习惯。",
+    "zh-TW": "在江南那間咖啡館，我把外套擱在膝上，心想，我坐在這裡合適嗎？到了新婚那晚，我能告訴 Daeun，我也有點不習慣。"
   },
   "unsentTitle": {
     "ko": "지웠던 축하 인사",
@@ -1400,11 +1400,11 @@
     "zh-TW": "我也是第一次"
   },
   "firstCafeTitle": {
-    "ko": "강남에서 마신 첫 커피",
-    "en": "My first coffee in Gangnam",
-    "ja": "江南で初めて飲んだコーヒー",
-    "zh-CN": "在江南喝的第一杯咖啡",
-    "zh-TW": "在江南喝的第一杯咖啡"
+    "ko": "다은이 골라 둔 창가 자리",
+    "en": "The window seat Daeun picked",
+    "ja": "ダウンが選んだ窓際の席",
+    "zh-CN": "Daeun 选的窗边座位",
+    "zh-TW": "Daeun 選的窗邊座位"
   },
   "stampedTitle": {
     "ko": "부산에서 온 전화",

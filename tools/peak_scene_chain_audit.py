@@ -916,8 +916,8 @@ def validate_first_kiss_contracts(events: dict[str, dict[str, Any]]) -> None:
             "flag": "arc_jiyeon_first_kiss_seen",
             "actor": "jiyeon",
             "texts": (
-                "그 0.5초에, 다가간다.",
-                "웃고 만다 — \"아무것도.\"",
+                "지연에게 천천히 다가간다",
+                "“아무것도.” 웃고 만다",
             ),
         },
     )
@@ -2246,9 +2246,9 @@ def validate_breakup_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
             "buildup_cgs": {"arc_jiyeon_verdict_voice": "cg_romance_married_window"},
             "actor": "jiyeon",
             "texts": (
-                '"바뀔게요. 당신 세계에 맞출게요. 뭐든 할게요." (지연을 붙잡는다)',
-                '"이게 나예요. 못 바꿔요. ...미안해요." (지연을 보낸다)',
-                "(폰을 꺼낸다 — 지연의 첫 문자를, 아직 지우지 않았다)",
+                '"바뀔게요. 당신 세계에 맞출게요. 뭐든 할게요."',
+                '"이게 나예요. 못 바꾸겠어요. 미안해요."',
+                "지연이 속마음을 털어놓고 이튿날 보낸 문자를 보여 준다",
             ),
             "effects": (
                 {"mental": -12, "tint": -8},

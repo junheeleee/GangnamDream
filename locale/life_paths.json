@@ -1624,11 +1624,11 @@
     "zh-TW": "下個月空出一整天"
   },
   "daeunEnd0": {
-    "ko": "“빵 하나면 돼요. 반 나누는 시간도 아까워요?”",
-    "en": "“One's enough. Is even splitting it in half too much time to spare?”",
-    "ja": "「一個でいいですよ。半分にする時間も惜しいですか？」",
-    "zh-CN": "“一个就够了。掰一半的时间也舍不得吗？”",
-    "zh-TW": "「一個就夠了。掰一半的時間也捨不得嗎？」"
+    "ko": "“하나만 꺼내요. 반씩 먹고 나머진 제가 버스에서 먹을게요.”",
+    "en": "“Just take one out. We can split it and I’ll have the rest on the bus.”",
+    "ja": "「一つだけ出してください。半分こして、残りは私がバスで食べますね」",
+    "zh-CN": "“先拿一个出来吧，咱俩一人一半。剩下的我上车再吃。”",
+    "zh-TW": "「先拿一個出來吧，我們一人一半。剩下的我上車再吃。」"
   },
   "daeunEnd1": {
     "ko": "“그날은 제가 먼저 기다릴게요.” 달력에 파란 동그라미가 생겼다.",
@@ -1659,11 +1659,11 @@
     "zh-TW": "Daeun 在麵包袋上寫下公車的到站和發車時間。那17分鐘裡，她替我撢了三次袖口的糖。"
   },
   "daeunEnd1After": {
-    "ko": "아무것도 예약하지 않은 하루였다. 다은이 적은 약속 장소는 딱 두 글자였다. ‘여기’.",
-    "en": "We booked nothing for the day. Daeun wrote one word for the meeting place. “Here.”",
-    "ja": "何も予約しなかった一日だった。ダウンが書いた待ち合わせ場所は、たった二文字。「ここ」。",
-    "zh-CN": "那天什么也没预约。Daeun 写的见面地点只有两个字：“这里”。",
-    "zh-TW": "那天什麼也沒預約。Daeun 寫的見面地點只有兩個字：「這裡」。"
+    "ko": "정류장에 도착하니 다은이 먼저 와 있었다. 버스 한 대를 그냥 보내고도 둘 다 시계를 안 봤다.",
+    "en": "Daeun was already at the stop when I got there. We let a bus go by. Neither of us checked the time.",
+    "ja": "バス停に着くと、ダウンはもう来ていた。バスを一本見送っても、二人とも時計を見なかった。",
+    "zh-CN": "我到车站时，Daeun 已经在等了。我们看着一辆公交车开走，谁都没看时间。",
+    "zh-TW": "我到站牌時，Daeun 已經在等了。我們看著一班公車開走，誰也沒看時間。"
   },
   "jiyeonGoal": {
     "ko": "지연의 명함",
@@ -1834,11 +1834,11 @@
     "zh-TW": "拒絕並封存"
   },
   "tradeEnd0": {
-    "ko": "신청은 취소됐다. 빈 구독란에 첫 질문이 올라왔다.",
-    "en": "They withdrew. A question appeared under the empty list.",
-    "ja": "依頼は消え、空の購読欄に質問がついた。",
-    "zh-CN": "申请撤回了。空白订阅栏里有人提了问题。",
-    "zh-TW": "申請撤回了。空白訂閱欄里有人提了問題。"
+    "ko": "손실과 수수료까지 올리자 구독 신청이 취소됐다. 그날 밤, 매매 일지에 첫 댓글이 달렸다.",
+    "en": "When he posted the losses and fees too, the subscription request was withdrawn. That night his trading journal got its first comment.",
+    "ja": "損失と手数料も載せると、購読の申し込みは取り消された。その夜、売買日誌に初めてコメントがついた。",
+    "zh-CN": "他把亏损和手续费也贴了出来，订阅申请随即被撤回。当晚，交易日志下有了第一条留言。",
+    "zh-TW": "他把虧損和手續費也貼了出來，訂閱申請隨即被撤回。當晚，交易日誌下有了第一則留言。"
   },
   "tradeEnd1": {
     "ko": "알림을 껐다. 봉투에 다시 열 날짜를 썼다.",

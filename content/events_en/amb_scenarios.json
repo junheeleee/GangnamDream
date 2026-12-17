@@ -2,18 +2,18 @@
   {
     "id": "amb_jeonse_00",
     "title": "The Landlord's Debt",
-    "description": "The neighbor grabs {name} and whispers.\n\"That landlord — I heard he's buried in debt beyond this building too.\nHave you checked the registry? Jeonse fraud is everywhere these days.\"\n\n{name}'s deposit — every won saved over years —\nis locked inside that apartment. The phrase 'hollow jeonse' circles the mind.",
+    "description": "The woman next door stopped {name} and lowered her voice.\n“I hear our landlord owes money all over town. All these deposit scams scare me. Have you checked the property register?”\n\nUnder the jeonse lease, {name} had put down a large deposit in place of monthly rent. If he didn't get it back when the lease expired, how was he going to pay for his next place?",
     "choices": [
       {
-        "text": "Pull the registry right now.  (fee + time)",
+        "text": "Pay 1,000 won for a copy of the property register",
         "result_text": "{name} pulled the documents from the machine at the district office. A dense list of mortgage liens jumped out at him."
       },
       {
         "text": "Surely not. Unsettling, but leave it for now.",
-        "result_text": "{name} pushed the thought away. Easier in the moment.\nBut every night after, 'buried in debt' floated back up and killed the sleep.\nIs not knowing better — or is looking away the real poison? No way to tell."
+        "result_text": "{name} put it out of his mind during the day. At night, as he lay in bed, he remembered how the woman next door had lowered her voice."
       },
       {
-        "text": "Call the landlord. Confront them directly.  (stress)",
+        "text": "Call the landlord and ask if I'll get my deposit back on time",
         "result_text": "It rang three times. The landlord cut him short — \"There's no problem at all.\""
       }
     ]
@@ -21,7 +21,7 @@
   {
     "id": "amb_jeonse_check",
     "title": "80%",
-    "description": "The registry confirms it — the mortgage is at 80% of market value.\nIf the landlord goes under, not a single won of the deposit comes back.\nLuckily, the threshold for lease deposit insurance hasn't quite been crossed yet.\n\nInsurance premium: 300,000 won. More than {name}'s monthly food budget.",
+    "description": "The maximum secured amount on the register came to 80% of the property's value. It didn't say how much the landlord still owed.\n\n{name} checked the cost of insuring his jeonse deposit. The premium was 300,000 won.",
     "choices": [
       {
         "text": "Pay 300,000 won. Get the deposit insurance.",
@@ -36,22 +36,22 @@
   {
     "id": "amb_jeonse_confront",
     "title": "Don't Worry",
-    "description": "The landlord only repeated 'don't worry.' No real answer.\nGot defensive — \"How dare you imply something like that.\"\nAfter hanging up, {name}'s hand was clammy with cold sweat.\nTrust them and stay, or cut losses and run?",
+    "description": "“Can I count on getting it back the day my lease ends?”\n“Don't worry. What kind of person do you take me for?”\n\nWhen {name} hung up, his palm was damp. The landlord still hadn't given him a date.",
     "choices": [
       {
-        "text": "Start looking for a new place before the lease ends.  (moving costs + agent fees)",
-        "result_text": "{name} decided to move first. Cost legwork and fees — but better than being trapped in an uncertain building.\nThose who want to avoid the worst always move before it arrives."
+        "text": "Spend 150,000 won on moving expenses and start looking now",
+        "result_text": "{name} started looking at other places, adding in the broker's fee each time. His first question at every viewing was how soon he could move in."
       },
       {
-        "text": "Trust them anyway.  (save on moving costs)",
-        "result_text": "{name} decided to believe it. He saved the moving costs and the energy.\nBut that 'trust' ate a little into the peace of mind every night."
+        "text": "Take the landlord at his word and wait until the lease ends",
+        "result_text": "{name} didn't look for another place. He kept counting the days until the lease was up."
       }
     ]
   },
   {
     "id": "amb_hoesik_00",
     "title": "One More Round",
-    "description": "Department dinner, third round already. The manager refills {name}'s glass.\n\"Can't have the new one bailing on us. Drink up, drink up.\"\n\nImportant thing tomorrow morning. Already queasy.\nBut leaving now means being the one with no team spirit.\nIn Korean companies, your real evaluation happens at the table, not at the desk.",
+    "description": "It was the third stop of the office night out. As {name} reached for his bag, the department head filled his empty glass with soju.\n“Where are you going? One more before you head out.”\n\nHe had an early start tomorrow and his stomach was already churning. His boss was waiting, glass raised.",
     "choices": [
       {
         "text": "Drink to the end.",

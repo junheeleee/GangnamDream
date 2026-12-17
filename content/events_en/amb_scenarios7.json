@@ -108,15 +108,15 @@
   {
     "id": "amb_office_faction",
     "title": "Which Side",
-    "description": "An invisible line has appeared in the team.\nTeam Lead A's camp vs. Senior Manager B's camp.\nSeparate lunches, separate positions.\n\nBoth have texted {name} to join them for lunch.\nWhere he sits may determine next month's performance review.",
+    "description": "Ever since the team lead and the senior manager had stopped eating together, the team had split into two lunch groups.\n\n“Lunch today?”\nWhile {name} was typing a reply to the team lead, the senior manager messaged him too.\n“Got plans for lunch?”",
     "choices": [
       {
-        "text": "Go with the team lead. Follow the hierarchy.",
-        "result_text": "{name} sat with the team lead's side.\nThe senior manager's expression was neutral — but noted.\nChoosing a direction in an organization closes the other ones."
+        "text": "Have lunch with the team lead",
+        "result_text": "{name} sat beside the team lead. Across the room, the senior manager caught his eye and looked away first."
       },
       {
-        "text": "Go with the senior manager. Follow the competent one.",
-        "result_text": "{name} sat with the senior manager's group.\nThe manager appreciated it. The team lead turned a few degrees colder the next day.\nDoing the right thing isn't always the strategically safe thing."
+        "text": "Have lunch with the senior manager",
+        "result_text": "The senior manager smiled and set out cutlery for {name}. The next morning, the team lead barely returned his greeting."
       },
       {
         "text": "Skip both. Eat alone.",

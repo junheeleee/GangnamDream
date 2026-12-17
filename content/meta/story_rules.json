@@ -903,7 +903,7 @@
     "arc_jiyeon_05_epilogue": {"body": {"lines": ["", "jiyeon", "", ""]}},
     "arc_jiyeon_verdict_voice": {"body": {"lines": ["jiyeon", "jiyeon", ""], "acting": {"1": {"turns": ["", "jiyeon"], "pause": true}}}},
     "arc_jiyeon_verdict_fear": {"body": {"lines": ["jiyeon", "jiyeon"], "acting": {"1": {"turns": ["", "jiyeon"], "expression": "jiyeon_home_hesitate", "frame": "close", "pause": true}}}},
-    "arc_jiyeon_verdict_decision": {"0": {"lines": ["", "", ""]}, "1": {"lines": ["", "jiyeon", "", ""]}, "body": {"lines": ["", "", ""], "acting": {"0": {"expression": "jiyeon_home_window", "frame": "apart"}, "1": {"expression": "jiyeon_home_hesitate"}, "2": {"frame": "close", "pause": true}}}},
+    "arc_jiyeon_verdict_decision": {"0": {"lines": ["", "", "jiyeon"]}, "1": {"lines": ["", "jiyeon", "", ""]}, "body": {"lines": ["", "jiyeon"], "acting": {"0": {"expression": "jiyeon_home_window", "frame": "apart"}, "1": {"expression": "jiyeon_home_hesitate", "frame": "close", "pause": true}}}, "2": {"lines": ["", "", "jiyeon", "", "player", "", "jiyeon"]}},
     "arc_jiyeon_wedding_night_window": {"0": {"lines": ["", "jiyeon"]}, "body": {"lines": ["", "", "", "jiyeon"], "acting": {"1": {"turns": ["jiyeon", "player", "jiyeon"]}, "3": {"frame": "close", "pause": true}}}},
     "arc_season_sea_daeun_horizon": {"0": {"lines": ["", "daeun"]}, "body": {"lines": ["", "", ""]}},
     "cafe_00": {"body": {"lines": ["", "cafe_investor", ""], "acting": {"1": {"turns": ["", "cafe_investor"]}}}},

@@ -31,91 +31,91 @@
   },
   {
     "id": "cb_cost_embraced_echo",
-    "title": "The Bill He Chose to Pay",
-    "description": "Two years ago, {name} saw the bill and folded it anyway. He knew the cost going in, he'd said, and he'd see it through.\n\nTwo years have passed. The bill is thicker now. The face in the mirror, the people drifted away, the body put off.\n\nWith the end in sight, {name} unfolded that bill again.",
+    "title": "The Folded Note",
+    "description": "{name} took a folded slip of paper from the back of his wallet. He'd written “Bill” at the top and filled the lines below with question marks.\n\nWhen had he last taken a weekend off?\n\nHe hadn't been able to remember then, either. {name} went back a month on his calendar and checked the Saturdays first.",
     "choices": [
       {
-        "text": "Coming this far means the price is paid",
-        "result_text": "Regret is a luxury. {name} chose to think so. It's the final stretch. Stop now and everything paid loses its meaning."
+        "text": "Put it away and check this month's target",
+        "result_text": "{name} pressed his thumb along the crease and slipped the note back into his wallet. He opened his budget app and worked out how much more he needed to save that month."
       },
       {
-        "text": "When it's all over, reclaim what was lost, one by one",
-        "result_text": "Reach the goal or not, there's an after — {name} pictured it for the first time. {name} taped a blank sheet behind the notebook's last page."
+        "text": "Pick a weekend he'd like to take off",
+        "result_text": "{name} wrote the dates of a Saturday and Sunday side by side in his notebook. In small letters, {name} added “Both days.”"
       }
     ]
   },
   {
     "id": "cb_cost_reclaimed_echo",
-    "title": "The Weight of What Was Reclaimed",
-    "description": "Two years ago, {name} decided to reclaim one of the things lost. The put-off call, the put-off checkup, the put-off person.\n\nThat small decision grew quietly over those two years. A reconnected relationship, a body looked after. He chased the goal but never let go of that thread.\n\nStarting the last year now, {name} knows how lucky that was.",
+    "title": "Have You Eaten?",
+    "description": "Once, when he couldn't remember the last time he'd called home to Changwon, he'd put a question mark on a slip of paper. {name} had called right then.\n\nTwo rings, then a familiar voice. “Have you eaten?”\n\n{name} had even written the date beside the question mark. He'd never thought to ask what they'd had back home.",
     "choices": [
       {
-        "text": "Keeping balance is what held me up",
-        "result_text": "Not betting everything wasn't a weakness — it was strength. {name} knows that now. Those who chase only money arrive alone. {name} wasn't alone."
+        "text": "Ask if they've eaten first",
+        "result_text": "{name} dialed home. While the phone rang, he tried the words under his breath.\n“Have you eaten?”\n{name} smiled. His old Changwon accent was back."
       },
       {
-        "text": "Still, give the last year everything",
-        "result_text": "What needed reclaiming was reclaimed. Now the final sprint. {name} picked up the pace again — without letting the thread go."
+        "text": "Finish the calculations first",
+        "result_text": "{name} went back to the calculator. Where had he left off? He started again from the first amount."
       }
     ]
   },
   {
     "id": "cb_crack_hardened_echo",
     "title": "After the Cut",
-    "description": "Last year, {name} cut off a cracked relationship. Not out of resolve — out of exhaustion.\n\nAfter that, the door for letting people in got a little heavier. Safer, and narrower for it. In the last year, counting who was left beside him, {name} paused for a moment.",
+    "description": "Walking down the street, {name} spotted a familiar number in an old text thread. He'd recognized it even after deleting the name.\n\nIt belonged to the man who'd slid an envelope across the table at the street stall and asked him to cover his share. {name} had handed it back and deleted the contact.",
     "choices": [
       {
-        "text": "Narrow but solid is better",
-        "result_text": "A few proven people was enough. {name} settled it that way. Loneliness is a cost; betrayal is a loss. The cost is better."
+        "text": "Close the thread and keep walking",
+        "result_text": "{name} switched off the screen and pocketed his phone just as the light changed."
       },
       {
-        "text": "Maybe open the door again, for just one person",
-        "result_text": "Cutting off was easy; reopening was hard. Still, {name} stared at one contact a long while."
+        "text": "Check in on a friend he hasn't seen in a while",
+        "result_text": "{name} scrolled farther down. Under the photos he'd traded with a friend, he typed “Hey, what've you been up to?” and hit send."
       }
     ]
   },
   {
     "id": "cb_crack_softened_echo",
     "title": "After Choosing to Understand",
-    "description": "Last year, {name} chose not to cut off the cracked relationship, but to understand it — even thinking he might be a sucker for it.\n\nA year on, the person hadn't changed. But {name} had learned how to live without hating them. Maybe he took a loss. Still, his heart was light.",
+    "description": "As he moved his water glass aside at the café, {name} remembered the man across the table at the street stall. An envelope had taken the place of a glass that night, too.\n\n{name} had heard him out about the money he was short. But he'd never gotten an answer to his question. Why did it have to be in his name?",
     "choices": [
       {
-        "text": "Living on the side of trusting people is right",
-        "result_text": "Living in suspicion wrecks a person more than being used does. {name} chose to believe that. So what if he took a loss. He slept well."
+        "text": "Feel glad he stayed to listen",
+        "result_text": "“Don't you trust me?” If he'd left then, he'd never have heard the rest. {name} finished his coffee. It had gone cold."
       },
       {
-        "text": "This time, he drew a line",
-        "result_text": "Understanding and accepting everything are different. {name} knows that boundary now. Trust, but don't hand over everything. The year taught him that too."
+        "text": "Next time, say up front he won't sign",
+        "result_text": "“I'll hear you out. But I won't put my name on it.” That was what {name} would say if he was ever asked again."
       }
     ]
   },
   {
     "id": "cb_crack_distanced_echo",
     "title": "Exactly That Much Distance",
-    "description": "Last year, {name} neither cut off nor held on to the person who'd cracked. He kept exactly that much distance.\n\nThat distance somehow became the default for every relationship. With everyone, just enough. Only as much as won't hurt. In the last year, {name} couldn't tell if that was comfort or loneliness.",
+    "description": "{name} stopped scrolling through his contacts. There was the man who'd asked him to cover his share at the street stall.\n\n{name} had given back the envelope but kept the number. What if he asked how things were going and the man brought it up again?",
     "choices": [
       {
-        "text": "This distance is the adult way",
-        "result_text": "No expectation, no disappointment. {name} survived four years on that formula. It was efficient. Sometimes so efficient it frightened him."
+        "text": "Scroll past the name",
+        "result_text": "{name} lifted his finger from the call button. He'd say hello if they ran into each other."
       },
       {
-        "text": "With one person, decided to close the gap",
-        "result_text": "No need to keep everyone at arm's length. {name} picked one and stepped closer. He might get hurt. But living only to avoid hurt would leave him with nothing."
+        "text": "Just ask how he's doing",
+        "result_text": "{name} typed “About that night” and erased it. He sent a shorter message. “How've you been?”"
       }
     ]
   },
   {
     "id": "cb_grace_echo",
-    "title": "Opening One Slot Again",
-    "description": "Last year, {name} sent a person or clinic he had missed two times he could actually keep instead of writing ‘any time.’ Only the sent time on his side remained on the screen. The earlier wait did not disappear.\n\nIn the final year, someone—a junior, perhaps, or an old friend—had missed a commitment and was editing the same apology over and over. {name} remembered putting forward a time he could keep instead of repeating the word sorry.\n\nNow he had to decide whether to offer one slot from his side again.",
+    "title": "His Turn to Wait",
+    "description": "The message came long after he'd finished his coffee.\n“I don't think I can make it today. I should've told you sooner. I'm so sorry.”\n\nLast year it was {name} who'd missed an appointment. He'd opened his calendar, picked two times he could make and sent them over. He'd allowed for the trip both ways.\n\nAs {name} was typing a reply, another message came in.\n“Have you been waiting long?”",
     "choices": [
       {
-        "text": "Send two times I can actually keep first",
-        "result_text": "{name} did not write ‘any time.’ He sent two hours he could truly clear plus the travel time. Only a sent time remained beneath his bubble.\n\nNo read receipt, reply, or confirmed time appeared. He locked no appointment into the calendar. The only record he could verify was that he had made the first offer."
+        "text": "Send two times he could meet this week",
+        "result_text": "{name} worked out how long it had taken him to get here and sent two times he could come back this week.\n\nHe returned his cup and checked his phone. The message was still unread. He'd wait for a reply before putting anything on his calendar."
       },
       {
-        "text": "It's the last year. Had to look after myself first.",
-        "result_text": "There was no room. {name} left the input field open and moved to the next appointment. No one was there to label the choice wrong.\n\nFor a moment he remembered the two times he had sent last year and their sent time. This screen held neither a new offer nor a time of refusal."
+        "text": "Leave the café without replying for now",
+        "result_text": "{name} typed “It’s fine.” He’d finished his coffee so long ago that all the ice had melted. A puddle of water sat at the bottom of the cup.\n\n“Have you been waiting long?”\n\nHe read it again. He couldn’t bring himself to say it was fine. He deleted his reply and stood up with his cup."
       }
     ]
   }

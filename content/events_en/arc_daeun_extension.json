@@ -28,30 +28,30 @@
     "choices": [
       {
         "text": "Liked it. Genuinely glad for her.",
-        "result_text": "{name} pressed the heart. The count rose by one; Daeun kept smiling in the photograph. He said, \"I'm glad,\" under his breath and closed the app.\n\nOnce, it would have taken longer to produce those words. This time the congratulations arrived first and the ache followed.\n\nThe phone went dark, but the white dress lingered in his palm for a moment."
+        "result_text": "The count went up by one when {name} tapped the heart. “I'm glad,” he murmured, looking at the photo.\n\nThe pang came only after he closed the app. He'd meant what he said."
       },
       {
         "text": "Closed the screen. Better not to see it.",
-        "result_text": "{name} scrolled past the photograph. The next post advertised impossible returns on a coin. He tried to read the figures as usual, but the words would not settle.\n\nHe closed the app and laid the phone facedown. It did not ring again for a while. Life would continue, and so would he.\n\nBefore he reopened the calculator, the dark screen belonged to no one's destination."
+        "result_text": "He scrolled past the photo. Next came an ad for a cryptocurrency. {name} read the promised return over and over, but the number wouldn't stick.\n\nHe closed the app and set his phone facedown. He kept seeing the way Daeun's eyes crinkled when she smiled."
       }
     ]
   },
   {
     "id": "arc_daeun_year4_together",
     "title": "She Got There First",
-    "description": "As the train rattled, a photograph arrived from Daeun: a new business card, its corners still perfectly sharp. A message followed beneath it.\n\n\"I got a job! It's a small company in Gangnam.\"\n\n{name} began typing congratulations, then stopped. He had spent more than three years naming Gangnam as his destination.\n\nDaeun would be the first to commute there. The news was unquestionably good, yet something heavy followed the happiness into his chest.\n\nThe train window reflected a smile that had not quite formed. Even joy for someone else could carry a piece of his own story.",
+    "description": "The train lurched and his hand knocked against the window. Daeun had sent him a photo of her new business card.\n\n“I got the job! It’s a little company in Gangnam.”\n\n{name} typed “Congratulations!” and tapped the photo again. Just below Daeun’s name was the office address. Gangnam-gu, Seoul.\n\nWhen he closed the photo, the word he’d typed was still waiting to be sent.",
     "choices": [
       {
         "text": "“That's great. Let's try a café near work once you start.”",
-        "result_text": "\"That's wonderful. Find us a café near the office after your first day.\"\n\nHer reply came at once. \"I already found one. When you get here, that's our first stop. Promise.\" A map pin followed.\n\n{name} studied the saved location. On the map he had climbed alone, there was now a table where two people might sit."
+        "result_text": "“That’s great. Once you start, let’s get coffee near your office.”\n\n“I’ve already picked a place. That’s our first stop when you come over, Minjun. Promise?”\n\nDaeun sent him a pin. {name} saved it and checked how long it would take to walk there from her office."
       },
       {
         "text": "Type a congratulation, then delete it",
-        "result_text": "As {name} typed and erased his congratulations, the typing indicator appeared and vanished several times. Daeun sent another message first. \"You must be busy. We can talk later.\" She seemed to have noticed.\n\nHe finally sent a brief \"That's great.\" He could not explain why her reaching the place he had promised to take her should brush against him like defeat.\n\nThe business card was bright on the screen. Looking directly at that brightness was harder than it should have been."
+        "result_text": "“Congratulations.” He deleted the period, added an exclamation mark, then erased the whole thing.\n\n“Busy, huh? Let’s talk later.”\n\nOnly then did {name} send “That’s great.” He hadn’t asked Daeun a single question yet. He’d already looked up where in Gangnam her office was twice."
       }
     ],
     "description_if_known": {
-      "daeun_romance_started": "Daeun found a job at a small company in Gangnam. At dinner, she offered her new business card with both hands. It still carried the smell of fresh coating.\n\nThey had been together through several seasons, long enough to know each other's morning faces and tired footsteps. Daeun smiled. \"Looks like I reached Gangnam first, Minjun.\"\n\n\"Cheater.\" {name} laughed, but the card's edge remained against his fingertip. Daeun could build a life anywhere without him. He was grateful that someone like that still chose to stay, and a little afraid that one day the choice might change."
+      "daeun_romance_started": "On the subway, he opened a photo from Daeun. It was her new business card.\n\n“Minjun, we can finally stop asking each other when they’ll let me know.”\n\nAt first Daeun had been the one asking. “I still haven’t heard back. You think I didn’t get it?” For the last few days, {name} had been beating her to it. Did they call today?\n\nAnother photo came through. This time she was holding the card against her cheek, grinning."
     }
   },
   {
