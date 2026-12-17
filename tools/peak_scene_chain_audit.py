@@ -1015,6 +1015,18 @@ def validate_daeun_first_night_contract(events: dict[str, dict[str, Any]]) -> No
             or final_event.get("cg") \
             or (final_event.get("living_scene") or {}).get("effect") != "city_light":
         raise ValueError("Daeun first-night decision visual changed")
+    job = "arc_daeun_year4_together_seen"
+    for event_id in (root_id, *branches, final_id):
+        event = events[event_id]
+        look = "daeun_wedding_night" if event_id == final_id else "daeun_home_calculator"
+        if event.get("portrait_if_known") != {job: look}:
+            raise ValueError(f"Daeun post-hire costume drifted at {event_id}")
+        if event_id != final_id:
+            office = event.get("description_if_known", {}).get(job, "")
+            if not office or any(word in office for word in ("편의점 근무복", "점장", "취객", "근무표")):
+                raise ValueError(f"Daeun post-hire text missing or still at the store: {event_id}")
+    if "안경" in str(final_event.get("choices", [])):
+        raise ValueError("Daeun first-night morning introduces glasses she never wore")
     expected_choices = (
         {
             "text": "떨리는 그 손을 마주 잡는다.",
@@ -1023,7 +1035,7 @@ def validate_daeun_first_night_contract(events: dict[str, dict[str, Any]]) -> No
             "cast_effects": {"daeun": {"affinity": 18, "stage": "lover"}},
         },
         {
-            "text": '"...오늘은 그냥 옆에 있어요." (다은을 안고 잠든다)',
+            "text": "“오늘은 그냥 안고 자요.”",
             "effects": {"mental": 10, "tint": 5},
             "flags": ["arc_daeun_first_night_seen"],
             "cast_effects": {"daeun": {"affinity": 14}},

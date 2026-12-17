@@ -37,6 +37,7 @@ func _run() -> void:
 	await _check_frozen_runtime_surfaces()
 	_check_frozen_narrative_names()
 	_check_album_dates()
+	_check_daeun_rain()
 	await _finish()
 
 
@@ -95,7 +96,7 @@ func _check_catalog_and_authored_closure() -> void:
 		"turn-dependent portrait event count drifted: %d" % portrait_events)
 	_expect(housing_events == 4,
 		"current-housing event count drifted: %d" % housing_events)
-	_expect(selector_events == 6,
+	_expect(selector_events == 10,
 		"selector-bearing event count drifted: %d" % selector_events)
 	_expect(choice_count == 86,
 		"ordinary gallery authored choice count drifted: %d" % choice_count)
@@ -493,6 +494,70 @@ func _check_frozen_narrative_names() -> void:
 	print("GALLERY_REPLAY_NARRATIVE_NAME_DETAIL locales=5 frozen-default/live-custom+frozen-custom/live-default ordinary/FirstBill=20 ui=full custom=literal snapshots/state/meta=inert prepared=1")
 
 
+# The job announcement is shared by both replies. Accepting a coffee invite
+# and already having visited the café are different, later facts.
+func _check_daeun_rain() -> void:
+	var original_language := LocaleManager.language
+	var prior_flags := GameState.flags.duplicate(true)
+	var story := STORY_MODE_SCRIPT.new()
+	var job := "arc_daeun_year4_together_seen"
+	var invitation := "daeun_gangnam_first"
+	var visited := "daeun_shared_first_work_cafe"
+	var final := FROZEN_SURFACE_ROOT + "_decision"
+	for language in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(language)
+		DataRegistry.reload()
+		for state in range(4):
+			var employed := state > 0
+			GameState.flags[job] = employed
+			GameState.flags[invitation] = state >= 2
+			GameState.flags[visited] = state == 3
+			GameState.flags.erase("jiyeon_respectfully_distanced")
+			story.set("_read_only_replay", false)
+			if employed:
+				var cafe: Dictionary = DataRegistry.find_event("arc_daeun_year4_quiet")
+				story.set("_current", cafe)
+				var selector := visited if state == 3 else invitation if state == 2 else ""
+				var body: String = cafe.description_if_known.get(selector, cafe.description)
+				_expect(story.call("_resolved_story_description", cafe) == story.call("_fmt", body),
+					"wrong café memory %s/%s" % [language, state])
+			var snapshot := _build_generic_snapshot(story, FROZEN_SURFACE_ROOT)
+			var frozen := MetaProgression.validate_scene_replay_snapshot(FROZEN_SURFACE_ROOT, snapshot)
+			_expect(not frozen.is_empty(), "invalid rainy night snapshot")
+			if frozen.is_empty():
+				continue
+			GameState.flags[job] = not employed
+			GameState.flags[invitation] = state < 2
+			story.set("_read_only_replay", true)
+			story.set("_gallery_replay_snapshot", frozen)
+			for id in MetaProgression.gallery_replay_closure_ids(FROZEN_SURFACE_ROOT):
+				var event: Dictionary = DataRegistry.find_event(id)
+				story.set("_current", event)
+				var context := "%s/%s/%s" % [language, state, id]
+				var expected: String = event.description
+				if employed and id != final:
+					expected = event.get("description_if_known", {}).get(job, "")
+					_expect(not expected.is_empty() and expected != event.description, "missing job story " + context)
+				_expect(frozen.selector_matches[id].has(job) == employed, "job snapshot " + context)
+				_expect(story.call("_resolved_story_description", event) == story.call("_fmt", expected),
+					"job story changed on replay " + context)
+				var portrait: String = story.call("_resolved_event_portrait_id")
+				var look := "daeun_wedding_night" if id == final else "daeun_home_calculator"
+				_expect(portrait == (look if employed else event.portrait), "job costume changed " + context)
+				for index in range(event.choices.size()):
+					story.set("_pending_after_result", true)
+					story.set("_pending_result_choice_index", index)
+					_expect(story.call("_resolved_choice_result_portrait_id", event.choices[index]) == portrait,
+						"job costume changed on reply " + context)
+					story.set("_pending_after_result", false)
+					story.set("_pending_result_choice_index", -1)
+	story.free()
+	GameState.flags = prior_flags
+	LocaleManager.set_language(original_language)
+	DataRegistry.reload()
+	print("GALLERY_RAIN_DETAIL locales=5 histories=4 scenes=4 cafe=3")
+
+
 func _prepare_generic_frozen_state() -> void:
 	GameState.start_new_game()
 	GameState.player_name = "최초기록이름"
@@ -702,7 +767,7 @@ func _finish() -> void:
 	print(
 		"GALLERY_REPLAY_SNAPSHOT_CHECK_OK "
 		+ "roots=20 authored_closure=51 runtime_max=52 "
-		+ "name=44 portraits=12 moral=48 housing=4 selectors=6 choices=86 "
+		+ "name=44 portraits=12 moral=48 housing=4 selectors=10 choices=86 "
 		+ "write_once=20 fail_closed=seen_only+orphan+corrupt+direct "
 		+ "frozen=7 hud=0 mutation=0 m3=3+legacy")
 	get_tree().quit(0)

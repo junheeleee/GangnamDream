@@ -31,16 +31,16 @@
   },
   {
     "id": "callback_daeun_gangnam_first_echo",
-    "title": "The Café Promise",
-    "description": "Daeun finished her first day at the Gangnam office.\n\n'How was it?' {name} asked.\n'Everyone walks so fast there.' She laughed.\n\nHe remembered the map pin he had saved. 'When you're in Gangnam, let's go to that café nearby.'",
+    "title": "Across from Daeun’s Office",
+    "description": "Daeun waved from the crowd heading home after work.\n\n“Don’t people around here walk fast?”\n\n{name} stifled a laugh. She’d just outpaced everyone on the sidewalk.\n\n“See it? The place I sent you on the map.” She pointed to the café across the street.",
     "choices": [
       {
-        "text": "\"Let's go this weekend. I'll buy.\"",
-        "result_text": "Gangnam café. Daeun looked out the window.\n'I can't believe I work here now.'\n\n{name} was still on the outside of this neighborhood.\nBut at least he was sitting here today with coffee. A first."
+        "text": "“Shall we go now? My treat.”",
+        "result_text": "Daeun looked out the café window. “See those lights? That’s where I work.”\n\n{name} tugged at his collar, wondering if he belonged here. Daeun offered him the window seat. “Come sit over here. You can see it better.”"
       },
       {
-        "text": "\"I'll be there soon. Then we'll go.\"",
-        "result_text": "'I know,' she said.\n\nThe promise still stands.\nThe day {name} walks through that neighborhood as a resident rather than a visitor — then the café."
+        "text": "“Want to walk to the station together today?”",
+        "result_text": "“Sure. I do walk pretty fast, though.”\n\nDaeun took a few steps and glanced back. {name} lengthened his stride to catch up."
       }
     ]
   },

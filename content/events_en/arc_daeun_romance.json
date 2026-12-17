@@ -2,26 +2,32 @@
   {
     "id": "arc_daeun_first_night",
     "title": "That Night",
-    "description": "Rain fell. Beyond the drops gathering on the window, Seoul's lights stretched into long smears.\n\nIt was after eleven when someone knocked. Daeun stood outside in her navy convenience-store polo and beige cardigan, a small plastic bag in one hand. The wet ends of her hair clung to her cheek.\n\n\"Sorry it's so late.\"\nShe started to smile, then stopped. \"For some reason, I didn't want to go straight home tonight.\"\n\n{name} stepped aside and Daeun entered carefully. A bottle of soju and convenience-store snacks tapped together inside the bag. She wiped her wet hair with her cardigan sleeve and looked out the window as if nothing were wrong.",
+    "description": "Rain streaked the window, blurring the lights of Seoul.\n\nThere was a knock at the door a little after eleven. Daeun stood outside. The shoulders of the beige cardigan she wore over her convenience store uniform were soaked through.\n\n“Sorry it’s so late.”\nShe tried to smile and gave up. “When my shift ended, I just couldn’t go straight home tonight.”\n\n{name} stepped aside to let her in. Daeun took a bottle of soju and a packet of peanuts out of a plastic bag. For a long time she kept folding and unfolding the empty bag.",
+    "description_if_known": {
+      "arc_daeun_year4_together_seen": "Rain streaked the window, blurring the lights of Seoul.\n\nThere was a knock at the door a little after eleven. Daeun stood outside. The rain had darkened the shoulders of her pink cardigan.\n\n“Sorry it’s so late.”\nShe tried to smile and gave up. “When I left the office, I just couldn’t go straight home tonight.”\n\n{name} stepped aside to let her in. Daeun took a bottle of soju and a packet of peanuts out of a plastic bag. For a long time she kept folding and unfolding the empty bag."
+    },
     "choices": [
       {
         "text": "Hand her a towel, and do not ask why she came.",
         "result_text": "{name} handed her a towel and sat across from her. He did not ask why she had come or what had happened.\n\nDaeun slowly pressed the towel to her hair. After listening to the rain for a while, she said, \"It's strange. I came here to talk, but right now I wanted you not to ask.\"\n\n\"Then I won't.\"\n\nA little of the tension left her shoulders."
       },
       {
-        "text": "\"Did something happen?\" Ask slowly enough that she can decline.",
-        "result_text": "{name} took out the glasses first, making it clear he would not rush her answer. Daeun watched the rain run down the window for a long time.\n\n\"Tonight, I didn't want to say I was fine.\"\n\nIt was a short sentence, but from Daeun it sounded like a long confession. {name} only nodded and waited while she chose her next words."
+        "text": "Ask, “Did something happen?”",
+        "result_text": "As {name} set out the glasses, he glanced up at Daeun. She opened her mouth, then closed it again.\n\n“I’ve been trying to tell you I’m fine.”\n\nShe let out a long breath. “I can’t seem to get the words out tonight.”"
       }
     ]
   },
   {
     "id": "arc_daeun_first_night_silence",
     "title": "What He Did Not Ask",
-    "description": "Even after her hair was dry, Daeun kept the towel folded across her knees. The refrigerator motor and rain against the window took turns filling the silence.\n\n\"{name}, sometimes you wait too long for me.\"\n\"Do you hate it?\"\n\"No. That's why I end up saying more.\"\n\nIn fragments, Daeun told him about the convenience store: the things a drunk customer had knocked over, another shift change, the words she had swallowed with an untroubled face. None of it was a major incident. That was why it had accumulated for so long.\n\nWhen her last sentence ended and {name} was still beside her, Daeun let her hands relax on the folded towel.",
+    "description": "Daeun rested the towel on her lap and wound one corner around her finger.\n\n“Sometimes you wait too long for me, {name}.”\n“Does that bother you?”\n“No. It makes me want to tell you more.”\n\n“A customer knocked everything off a shelf earlier. I was down there picking it all up, and he kept asking me to ring him up first.”\n\n“Then he asked if I was done yet.” She unwound the towel. “I couldn’t say a thing. On the way home I kept thinking of things I should’ve said.”",
+    "description_if_known": {
+      "arc_daeun_year4_together_seen": "Daeun rested the towel on her lap and wound one corner around her finger.\n\n“Sometimes you wait too long for me, {name}.”\n“Does that bother you?”\n“No. It makes me want to tell you more.”\n\n“I sent out yesterday’s file by mistake at work today. All I had to do was send the right one. But I was so afraid I’d get it wrong again, I kept opening it, closing it, opening it…”\n\nThe towel unwound. Daeun looked down at her hand. “I sent the right one in the end. I still want to check.”"
+    },
     "choices": [
       {
         "text": "Stay beside her until she is ready to look up.",
-        "result_text": "The level in the soju glasses barely changed. Instead, the words between them grew a little lighter.\n\nAt last Daeun looked up. \"I'm all right now. Not the automatic answer. I mean it.\"\n\nThis time, her eyes stayed on his."
+        "result_text": "Daeun picked up her glass and set it down without drinking.\n\n“I’m okay now.” She looked up. “I mean it this time.”\n\n{name} smiled, and she smiled back."
       }
     ]
   },
@@ -29,6 +35,9 @@
     "id": "arc_daeun_first_night_truth",
     "title": "A Place Where She Could Be Not Fine",
     "description": "\"It was nothing serious.\"\n\nThat was how Daeun began. The words a drunk had thrown at her, the manager changing next week's shifts again, having to smile at home so no one would worry. One by one, the things she called nothing serious came to rest on the table.\n\n\"Maybe I'm allowed to say I'm not fine sometimes. When I'm with you, {name}.\"\n\"You don't have to be fine tonight.\"\n\nDaeun pressed her lips together and nodded once. Her eyes were wet, but she did not cry. Light blurred by the rain moved slowly across her face.",
+    "description_if_known": {
+      "arc_daeun_year4_together_seen": "“I sent the wrong attachment.”\n\nDaeun ran a finger around the rim of her glass. “Yesterday’s file and today’s have the same name. I got it right the second time. But I kept going back to my sent mail until I left work.”\n\n“Even now I want to check one more time, {name}.”\n“Want me to take a look with you?”\n\nAfter a moment she turned her phone facedown. “No. I didn’t come all this way to open it again.”"
+    },
     "choices": [
       {
         "text": "Clear the glasses away and move a little closer instead of answering.",
@@ -39,15 +48,15 @@
   {
     "id": "arc_daeun_first_night_decision",
     "title": "Before the Light Went Out",
-    "description": "Under the low light, the soju glasses went back and forth a couple of times. They laughed, then talked less, until only the rain beyond the window remained.\n\nDaeun looked at {name} for a long moment. She did not put on a smile first or turn her eyes away. Neither did he.\n\nBetween two people past thirty, there was a distance that no longer needed explaining. It closed one handspan at a time.\n\nDaeun's fingertips touched the back of his hand. He had expected them to be cold. They were warm, and trembling just slightly.\n\n\"...{name}.\"\n\nDaeun rested her hand on the light switch and waited.",
+    "description": "Over the rain, he heard a soju glass touch the table.\n\nDaeun held {name}’s gaze. He didn’t look away.\n\nShe slid the glass between them to one side. The hand that had been resting on her knee reached slowly toward him.\n\nHer fingertips brushed the back of {name}’s hand. He’d expected them to be cold. They were warm and trembling just a little.\n\n“{name}.”\n\nDaeun rested her other hand on the light switch and waited.",
     "choices": [
       {
         "text": "Take that trembling hand in his.",
-        "result_text": "{name} took that trembling hand in his. In the dark, Daeun's breath came closer.\nThe rain filled the world beyond the window, and the rest of that night belonged to the two of them alone.\n\nMorning. He woke as grey light came through the window. Two people lay on the bed.\nDaeun was still asleep with her head on his arm, her face undisturbed by a single turn in the night. Her glasses lay beside the pillow where she had taken them off. That one small thing said it plainly: this was no longer a place for one.\n\nGangnam and three billion won were very far away that morning."
+        "result_text": "The light went out as {name} took her hand. Before his eyes adjusted to the dark, her forehead touched his.\n\nWhen he woke the next morning, Daeun was still asleep with her head on {name}’s arm. His fingers tingled. As he tried to ease his arm free, she murmured without opening her eyes.\n\n“Just a little longer.”\n\n{name} turned off the alarm on his phone with his free hand."
       },
       {
-        "text": "\"...Just stay next to me tonight.\" (Falls asleep holding her)",
-        "result_text": "{name} held her hand, then pulled the blanket up over her damp shoulders.\n\"...Let's just stay like this tonight.\"\nDaeun looked startled for a second, then smiled quietly. \"...You really are tender in the strangest places, {name}.\"\n\nThey lay side by side and listened to the rain against the window. Daeun's breathing slowed until she fell asleep against {name}'s shoulder. {name} counted her breaths until the rain eased, and fell asleep."
+        "text": "“Can we just hold each other tonight?”",
+        "result_text": "“I was about to ask you the same thing.” Daeun took her hand off the switch.\n\nWhen {name} spread out the covers, she lay down first and opened her arms. “Come here.”\n\nShe patted his back gently. Later, {name} couldn’t remember which of them had fallen asleep first."
       }
     ]
   },

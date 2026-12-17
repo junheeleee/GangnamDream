@@ -344,6 +344,7 @@
       "relationship"
     ],
     "arc_daeun_first_night": [
+      "employment",
       "housing",
       "location",
       "relationship"
@@ -354,6 +355,7 @@
       "relationship"
     ],
     "arc_daeun_first_night_silence": [
+      "employment",
       "housing",
       "location",
       "relationship"
