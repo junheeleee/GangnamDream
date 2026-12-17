@@ -950,5 +950,75 @@
     "ja": "来週の日曜、夜七時。ミンジュンはカレンダーに「新村」と書いて、その後ろに「？」をつけた。",
     "zh-CN": "下周日晚上七点。Minjun 在日历上写下“新村”，又在后面加了个问号。",
     "zh-TW": "下週日晚上七點。Minjun 在日曆上寫下「新村」，又在後面加了個問號。"
+  },
+  "talkLater": {
+    "ko": "그날 카페에서 민준은 지연에게 올해가 끝나면 같이 살자고 했다. 그러고는 식은 커피를 옆으로 밀고 한 잔을 더 시켰다.\n\n같이 살자는 말은 했으면서, 조금만 더 있다 가라는 말은 어쩐지 쑥스러웠다.",
+    "en": "That day at the café, Minjun had asked Jiyeon to move in with him at the end of the year. Then he’d pushed his cold coffee aside and ordered another.\n\nSomehow, after asking her to live with him, he’d been too shy to ask her to stay a little longer.",
+    "ja": "あの日、カフェでミンジュンはジヨンに、今年が終わったら一緒に暮らそうと言った。それから冷めたコーヒーを脇に寄せて、もう一杯頼んだ。\n\n一緒に暮らそうとは言えたのに、もう少しいてほしいと言うのは、なぜか照れくさかった。",
+    "zh-CN": "那天在咖啡馆，Minjun 跟 Jiyeon 说，等今年过完就一起住吧。说完，他把凉了的咖啡往旁边一推，又点了一杯。\n\n一起住这样的话都说出口了，可要他开口留她多坐一会儿，他反倒不好意思了。",
+    "zh-TW": "那天在咖啡廳，Minjun 跟 Jiyeon 說，等今年過完就一起住吧。說完，他把涼掉的咖啡推到一旁，又點了一杯。\n\n一起住這種話都說出口了，想請她再多坐一會兒，他反倒不好意思開口。"
+  },
+  "talkWait": {
+    "ko": "카페에서 민준이 조금만 더 기다려 달라고 했을 때, 지연은 알겠다며 가방 끈을 고쳐 멨다.\n\n문을 나서기 전에 한 번 더. 그날 지연이 어떤 표정이었는지는 잘 생각나지 않는데 가방 끈을 쥔 손은 또렷했다.",
+    "en": "When Minjun had asked Jiyeon to wait a little longer at the café, she’d said okay and adjusted her bag strap.\n\nThen she’d adjusted it again before they left. He could barely remember the look on her face, but he could still picture her hand gripping the strap.",
+    "ja": "カフェでミンジュンがもう少しだけ待ってほしいと言うと、ジヨンはわかったと言ってバッグを肩にかけ直した。\n\n店を出る前に、もう一度。あの日のジヨンの顔はよく思い出せないのに、バッグの紐を握る手ははっきり覚えていた。",
+    "zh-CN": "在咖啡馆里，Minjun 请 Jiyeon 再等他一阵子。她说好，把肩上的包带往上提了提。\n\n出门前，她又提了一次。那天她脸上是什么表情，他已经记不清了，唯独她攥着包带的那只手，他还记得清清楚楚。",
+    "zh-TW": "在咖啡廳裡，Minjun 請 Jiyeon 再等他一陣子。她說好，把肩上的背帶往上拉了拉。\n\n走出店門前，她又拉了一次。那天她臉上是什麼表情，他已經記不太清楚了，倒是她握著背帶的那隻手，他還記得一清二楚。"
+  },
+  "talkYear": {
+    "ko": "카페에서 지연과 결혼 얘기를 하던 날, 민준은 올해가 끝나면 어떻겠냐고 했다.\n\n지연이 고개를 끄덕였다. 그때는 연말까지 한참 남은 줄 알았다.",
+    "en": "At the café, when the talk had turned to marriage, Minjun had suggested the end of the year.\n\nJiyeon had nodded. December had seemed so far away.",
+    "ja": "カフェでジヨンと結婚の話をした日、ミンジュンは今年が終わったらどうかと言った。\n\nジヨンはうなずいた。あの頃は年末なんてまだずっと先だと思っていた。",
+    "zh-CN": "那天在咖啡馆聊到结婚，Minjun 问 Jiyeon，等今年过完怎么样。\n\nJiyeon 点了点头。那时他总觉得离年底还早。",
+    "zh-TW": "那天在咖啡廳聊到結婚，Minjun 問 Jiyeon，等今年過完好不好。\n\nJiyeon 點了點頭。那時他總覺得離年底還久。"
+  },
+  "talkUnknown": {
+    "ko": "민준은 지연을 처음 만난 날을 떠올리다 피식 웃었다.\n\n그날 누가 우리 둘이 사귀게 된다고 했으면 내가 뭐라고 했을까.",
+    "en": "Minjun smiled as he thought back to the day he met Jiyeon.\n\nWhat would he have said if someone had told him that day they’d end up dating?",
+    "ja": "ジヨンと初めて会った日を思い出して、ミンジュンは思わず笑った。\n\nあの日、二人はそのうち付き合うよって誰かに言われたら、なんて答えただろう。",
+    "zh-CN": "想起第一次见到 Jiyeon 的那天，Minjun 忍不住笑了。\n\n要是那天有人告诉他，以后他俩会在一起，他会怎么回答呢？",
+    "zh-TW": "想起第一次見到 Jiyeon 的那天，Minjun 忍不住笑了。\n\n要是那天有人告訴他，以後他們兩個會交往，他會怎麼回答呢？"
+  },
+  "dinnerPlace": {
+    "ko": "민준은 신촌에서 일요일에도 문을 여는 식당을 찾았다. 사진을 몇 장 넘기자 정류장이 내다보이는 창가 자리가 나왔다.\n\n저기 앉으면 버스 오는 게 다 보이겠네.\n한 대쯤은 그냥 보내도 되겠다.",
+    "en": "Minjun found a restaurant in Sinchon that was open on Sundays. A few photos in, he spotted a table by the window overlooking the bus stop.\n\nFrom there they’d see the bus coming.\nMaybe they could let the first one go by.",
+    "ja": "ミンジュンは新村で日曜も開いている店を見つけた。写真を何枚かめくると、バス停が見える窓際の席があった。\n\nあそこなら、バスが来るのもよく見えるな。\n一本くらい、見送ってもいいか。",
+    "zh-CN": "Minjun 在新村找到一家周日也营业的餐馆。往后翻了几张照片，他看见一张靠窗的桌子，窗外就是公交站。\n\n坐那儿，车一来就能看见。\n让它先开走，坐下一班也行。",
+    "zh-TW": "Minjun 在新村找到一家星期天也有開的餐廳。往後翻了幾張照片，他看見一張靠窗的桌子，窗外就是公車站。\n\n坐那裡，車一來就看得見。\n讓它先開走，搭下一班也好。"
+  },
+  "nameOnPaper": {
+    "ko": "지연이 괜찮다고 한마디만 해 줬으면 좋겠어서 자꾸 휴대폰에 손이 갔다.\n\n민준은 충전기를 뽑아 침대에서 제일 먼 콘센트에 꽂았다. 휴대폰도 거기 뒀다.",
+    "en": "Minjun kept reaching for his phone. He wanted so badly to hear Jiyeon say it was okay.\n\nHe unplugged the charger and plugged it into the outlet farthest from his bed. He left his phone there, too.",
+    "ja": "ジヨンにひと言、大丈夫と言ってほしくて、何度もスマホに手が伸びた。\n\nミンジュンは充電器を抜いて、ベッドからいちばん遠いコンセントに差し替えた。スマホもそこに置いた。",
+    "zh-CN": "Minjun 就盼着 Jiyeon 说声没事，手总忍不住去摸手机。\n\n他拔下充电器，换到了离床最远的那个插座上。手机也留在了那儿。",
+    "zh-TW": "Minjun 好想聽 Jiyeon 說一聲沒關係，總忍不住伸手去拿手機。\n\n他拔下充電器，改插在離床最遠的插座上。手機也留在那裡。"
+  },
+  "callFirst": {
+    "ko": "민준은 내일 지연에게 전화해서 할 말을 작은 소리로 연습했다. 한참을 혼자 떠들었다. 지연이 대답할 틈도 없었다.\n\n두 번째엔 오늘 하루 어땠냐고 묻고 입을 다물었다.",
+    "en": "Minjun quietly rehearsed what he’d say when he called Jiyeon tomorrow. He went on so long he hadn’t left her a moment to answer.\n\nThe second time, he asked how her day had been and stopped to listen.",
+    "ja": "明日ジヨンに電話したら何を話そうか。ミンジュンは小声で練習してみた。ひとりでずいぶんしゃべった。これじゃジヨンが返事をする暇もない。\n\n二度目は、今日はどんな一日だったかと聞いて、そこで口を閉じた。",
+    "zh-CN": "Minjun 小声练习明天给 Jiyeon 打电话时要说的话。一个人说了好半天，连个让她接话的空当都没留。\n\n第二遍，他问她今天过得怎么样，问完就停了下来。",
+    "zh-TW": "Minjun 小聲練習明天打電話給 Jiyeon 時要說的話。一個人講了老半天，連讓她接話的空檔都沒留。\n\n第二遍，他問她今天過得怎麼樣，問完就停了下來。"
+  },
+  "beforeCalling": {
+    "ko": "지연한테 처음 서울에 왔을 때 살던 방 얘기를 했던가.\n\n민준은 양팔을 벌려 봤다. 그때 그 방이 딱 이만했는데. 잠깐 생각하다 팔을 조금 오므렸다.",
+    "en": "Had he ever told Jiyeon about his first room in Seoul?\n\nMinjun spread his arms. It had been about that wide. He thought for a moment and brought his hands a little closer together.",
+    "ja": "ソウルに来て最初に住んだ部屋のこと、ジヨンに話したっけ。\n\nミンジュンは両腕を広げてみた。ちょうどこれくらいだったな。少し考えてから、両手の幅をほんの少し狭めた。",
+    "zh-CN": "刚来首尔时住的那间屋子，跟 Jiyeon 提过吗？\n\nMinjun 张开双臂。那间屋子差不多就这么宽。他想了想，又把两只手往回收了收。",
+    "zh-TW": "剛到首爾時住的那間房，跟 Jiyeon 提過嗎？\n\nMinjun 張開雙臂。那間房差不多就這麼寬。他想了想，又把雙手往回收了一點。"
+  },
+  "datingAfter": {
+    "ko": "민준은 수첩 맨 뒷장에 지연에게 물어보고 싶은 걸 적었다. 강남 다음엔 뭘 하고 싶은지.",
+    "en": "On the last page of his notebook, Minjun wrote down what he wanted to ask Jiyeon. What did she want to do after Gangnam?",
+    "ja": "ミンジュンは手帳の最後のページに、ジヨンに聞きたいことを書いた。「カンナムの次は、何がしたい？」",
+    "zh-CN": "Minjun 在记事本的最后一页写下了一个想问 Jiyeon 的问题。“江南之后，你想做什么？”",
+    "zh-TW": "Minjun 在記事本的最後一頁寫下一個想問 Jiyeon 的問題。「江南之後，妳想做什麼？」"
+  },
+  "datingRecord": {
+    "ko": "다섯 해가 끝날 무렵, 민준은 지연과 만나고 있었다.",
+    "en": "At the end of those five years, Minjun and Jiyeon were dating.",
+    "ja": "五年目の終わり、ミンジュンはジヨンと付き合っていた。",
+    "zh-CN": "第五年快结束时，Minjun 和 Jiyeon 正在交往。",
+    "zh-TW": "第五年快結束時，Minjun 和 Jiyeon 正在交往。"
   }
 }

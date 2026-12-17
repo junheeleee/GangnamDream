@@ -39,6 +39,7 @@ func _ready() -> void:
 	_check_moving_day()
 	_check_jiyeon_home()
 	_check_last_message()
+	_check_jiyeon_dating_ending()
 	_check_fifth()
 	_check_seoul()
 	_check_outing_records()
@@ -541,6 +542,60 @@ func _check_last_message() -> void:
 	_expect(YEAR.final_message() == "", "wrong receipt for the last message")
 	GameState.event_log.back().choice_index = 2.0
 	_expect(YEAR.final_message() == YEAR.line("eight"), "matching last message")
+	reset_life(1)
+	LocaleManager.set_language(original)
+
+
+func _check_jiyeon_dating_ending() -> void:
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	const TALK := "arc_y4_marriage_talk"
+	const SENT := preload("res://systems/Chapter5FinaleRoute.gd").JIYEON_OUTBOUND
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var original := LocaleManager.language
+	var ending := {"id":"jiyeon_man", "cg":"cg_ending_jiyeon_man", "description":"base",
+		"description_if_known":{"jiyeon_gangnam_together":"married"}}
+	for talk in 2:
+		for message in 3:
+			reset_life(240)
+			GameState.flags.merge({"jiyeon_romance_started":true, "jiyeon_gangnam_together":true,
+				"arc_y4_marriage_talk_seen":true, "arc_final_week_seen":true})
+			GameState.event_log.append({"event_id":TALK, "turn":197, "choice_index":talk, "jiyeon_plain_speech":true})
+			GameState.event_log.append({"event_id":SENT, "turn":240, "choice_index":message})
+			var before: String = game._resolved_ending_description(ending)
+			_cold_load()
+			_expect(game._resolved_ending_description(ending) == before, "saved couple lost their last evening")
+			for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+				LocaleManager.set_language(lang)
+				var start := YEAR.line(["talkLater", "talkWait"][talk])
+				var finish := YEAR.line(["dinnerPlace", "nameOnPaper", "callFirst"][message])
+				var prose: String = game._resolved_ending_description(ending)
+				_expect(prose == start + "\n\n" + finish and game._ending_description_beats(prose).size() == 2,
+					"wrong café memory or letter " + lang)
+				_expect(game._get_ending_cg_path(ending) == ImageRegistry.get_background("current_housing")
+					and game._ending_run_summary("jiyeon_man") == YEAR.line("datingRecord")
+					and not game._should_show_drawer_truth(), "wrong setting before wedding " + lang)
+	GameState.event_log.clear()
+	GameState.event_log.append({"event_id":TALK, "turn":181, "choice_index":0})
+	_expect(YEAR.jiyeon_talk().is_empty() and YEAR.dating_finale().ends_with(YEAR.line("beforeCalling")),
+		"assumed Jiyeon attended a shared conversation or got a letter")
+	GameState.event_log.back().turn = 197
+	_expect(YEAR.jiyeon_talk() == "talkYear", "inferred the plain speech proposal")
+	GameState.event_log.back().choice_index = 0.5
+	_expect(YEAR.jiyeon_talk().is_empty(), "fractional talk")
+	GameState.event_log.clear()
+	for flag in ["arc_jiyeon_wedding_gap_seen", "arc_jiyeon_wedding_night_seen",
+			"jiyeon_kept_by_diminishing", "jiyeon_stayed_as_selves"]:
+		GameState.flags[flag] = true
+		_expect(game._resolved_ending_description(ending) == "married"
+			and game._get_ending_cg_path(ending) == ImageRegistry.get_cg(ending.cg), "lost marriage " + flag)
+		GameState.flags.erase(flag)
+	for event in [YEAR.WEDDING, YEAR.VISITS.VERDICT]:
+		GameState.event_log.append({"event_id":event, "turn":228, "choice_index":0})
+		_expect(not YEAR.dating_ending("jiyeon_man"), "lost dated choice " + event)
+		GameState.event_log.clear()
+	GameState.flags.jiyeon_left = true
+	_expect(not YEAR.dating_ending("jiyeon_man") and not YEAR.dating_ending("ordinary_life"), "reunited after leaving")
+	game.free()
 	reset_life(1)
 	LocaleManager.set_language(original)
 

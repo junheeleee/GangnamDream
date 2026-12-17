@@ -22187,7 +22187,9 @@ func _show_ending(ending_id: String) -> void:
 			ending_direction.get("reveal_seconds", 0.52))
 	set_meta("scene_direction_ending_contract", ending_direction.duplicate(true))
 	var ending_cg_id := str(_ending_data.get("cg", ""))
-	BGMPlayer.on_ending(ending_id, ending_cg_id)
+	# The shared ending still earns its gallery print. Only the married
+	# scene uses the apartment ambience behind the score.
+	BGMPlayer.on_ending(ending_id, "" if YEAR_FIVE.dating_ending(ending_id) else ending_cg_id)
 	AudioManager.play_ending_stinger(ending_id)
 	_ending_cg_path = _get_ending_cg_path(_ending_data)
 	_ending_finale_beat_index = 0
@@ -22469,6 +22471,9 @@ func _ending_add_finale_stage(parent: VBoxContainer, shot: Dictionary = {}) -> v
 	if _ending_finale_beat_index < _ending_work.get("beats", []).size():
 		art = ImageRegistry.get_background(_ending_work.images[_ending_finale_beat_index])
 		title = _ending_work.titles[_ending_finale_beat_index]
+	elif _ending_finale_beat_index == _ending_work.get("beats", []).size() \
+			and YEAR_FIVE.dating_ending(_ending_id) and not YEAR_FIVE.jiyeon_talk().is_empty():
+		art = ImageRegistry.get_background("cafe")
 	var keepsake: String = _ending_work.get("keepsake", "") if _ending_finale_beat_index == _ending_work.get("keepsake_index", 0) else ""
 	if _fifth_print() != "": keepsake = _fifth_print()
 	var photograph := {}
@@ -22902,6 +22907,8 @@ func _ending_description_with_year_five(ending: Dictionary) -> String:
 
 
 func _resolved_ending_description(ending: Dictionary) -> String:
+	if YEAR_FIVE.dating_ending(ending.get("id", "")):
+		return YEAR_FIVE.dating_finale()
 	var ending_desc := str(ending.get("description", ""))
 	var ending_know = ending.get("description_if_known", null)
 	var evening: String = LIFE_REVIEW.daeun_evening() if ending.get("id") == "with_daeun" else ""
@@ -23333,6 +23340,8 @@ func _ending_card_signal_line(ending_id: String) -> String:
 	return LIVING.PATHS.line("last") if GameState.turn >= 240 else LIVING.PATHS.line("record")
 
 func _get_ending_cg_path(ending: Dictionary) -> String:
+	if YEAR_FIVE.dating_ending(ending.get("id", "")):
+		return ImageRegistry.get_background("current_housing")
 	var cg_id := str(ending.get("cg", ""))
 	if cg_id == "":
 		return ""
@@ -23653,6 +23662,7 @@ func _ending_run_summary(ending_id: String) -> String:
 	var f = GameState.flags
 	if not str(_ending_work.get("summary", "")).is_empty():
 		return _ending_work.summary
+	if YEAR_FIVE.dating_ending(ending_id): return YEAR_FIVE.line("datingRecord")
 	match ending_id:
 		"gangnam_dream_white":
 			return _tr("30억에 도착한 뒤에도 자기 손을 돌아봤다. 사람으로 남으려 한 강남입성.", "Reached ₩3B and still looked back at what those hands had done. Made it to Gangnam still trying to remain human.")
@@ -23797,7 +23807,10 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		if city_memory!="": lines.append(city_memory)
 		var remembered := MONTH_VISITS.memory(true)
 		if remembered!="": lines.append(remembered)
-		if bad:
+		if YEAR_FIVE.dating_ending(ending_id):
+			# The personal message above has no reply yet.
+			lines.append(YEAR_FIVE.line("datingAfter"))
+		elif bad:
 			lines.append(_tr("다 무너진 날에도 한지연은 떠나지 않았다. 「처음부터 돈 보고 만난 거 아니잖아.」", "Even the day everything collapsed, Jiyeon didn't leave. \"I never came for the money in the first place.\""))
 		else:
 			lines.append(_tr("한지연은 「그러게, 내 눈이 맞았지」라며 웃었다. 그 옆자리가 강남보다 좋다.", "Jiyeon smiled, \"See, my eye was right.\" That seat beside her is better than Gangnam."))

@@ -183,21 +183,74 @@ static func jiyeon_status() -> String:
 
 # JSON returns a float for a saved choice. Array membership distinguishes
 # 1.0 from 1, while int() alone would turn a damaged 1.5 into an apology.
-static func _message_choice(row: Dictionary) -> int:
-	var raw: Variant = row.get("choice_index")
+static func _choice_index(row: Dictionary, field := "choice_index") -> int:
+	var raw: Variant = row.get(field)
 	if typeof(raw) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(raw): return -1
 	if raw < 0 or raw > 2 or raw != int(raw): return -1
 	return int(raw)
+
+
+# Both the ending scene and the receipt card read the same validated message.
+static func _jiyeon_message(personal: Dictionary) -> int:
+	const FINALE := preload("res://systems/Chapter5FinaleRoute.gd")
+	var index := _choice_index(personal)
+	if index < 0 or not GameState.flags.get("arc_final_week_seen", false): return -1
+	if GameState.chapter5_finale_is_owned_event(FINALE.JIYEON_OUTBOUND) \
+			and not GameState.chapter5_finale_receipt_matches(FINALE.JIYEON_OUTBOUND, index, 240): return -1
+	return index
 
 
 static func final_message() -> String:
 	const FINALE := preload("res://systems/Chapter5FinaleRoute.gd")
 	var personal := receipt(FINALE.JIYEON_OUTBOUND, 240)
 	if not personal.is_empty():
-		var index := _message_choice(personal)
-		if index < 0 or not GameState.flags.get("arc_final_week_seen", false): return ""
-		if GameState.chapter5_finale_is_owned_event(FINALE.JIYEON_OUTBOUND) \
-				and not GameState.chapter5_finale_receipt_matches(FINALE.JIYEON_OUTBOUND, index, 240): return ""
-		return line(["jiyeon_meal", "sorry", "eight"][index])
-	var idx := _message_choice(receipt("arc_final_week", 240))
+		var index := _jiyeon_message(personal)
+		return line(["jiyeon_meal", "sorry", "eight"][index]) if index >= 0 else ""
+	var idx := _choice_index(receipt("arc_final_week", 240))
 	return line(["meal", "sorry", "eight"][idx]) if idx >= 0 else ""
+
+
+# The branch keys are shared by dating and married endings. Older slots
+# sometimes have only the wedding choice, first night or the later verdict.
+static func dating_ending(ending_id: String) -> bool:
+	if ending_id != "jiyeon_man" or jiyeon_status() != "together": return false
+	if GameState.uses_jiyeon_shared_home_presentation(): return false
+	if VISITS.any_flag(["jiyeon_kept_by_diminishing", "jiyeon_stayed_as_selves"]): return false
+	for id in [WEDDING, VISITS.VERDICT]:
+		var row := VISITS.fact(id)
+		var week: Variant = row.get("last_week")
+		if typeof(week) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(week) \
+				or week < 1 or week > GameState.turn or week != int(week): continue
+		var choice := _choice_index(row, "choice")
+		if choice in ([0, 1] if id == WEDDING else [0, 2]): return false
+	return true
+
+
+# The earlier conversation also exists on Daeun's route. Only the year-five
+# catch-up scene belongs exclusively to Jiyeon. In year four require the
+# actual speech marker, never the identity of the partner at the end.
+static func jiyeon_talk() -> String:
+	const TALK := "arc_y4_marriage_talk"
+	if not GameState.flags.get("arc_y4_marriage_talk_seen", false): return ""
+	var row := VISITS.fact(TALK)
+	var week: Variant = row.get("last_week")
+	if typeof(week) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(week) \
+			or week < 175 or week > mini(GameState.turn, 240) or week != int(week): return ""
+	var choice := _choice_index(row, "choice")
+	if choice not in [0, 1]: return ""
+	var read := receipt(TALK, int(week))
+	if not read.is_empty() and _choice_index(read) != choice: return ""
+	var spoke_plainly: bool = is_same(read.get("jiyeon_plain_speech"), true)
+	if week < 193 and not spoke_plainly: return ""
+	if choice == 1: return "talkWait"
+	# Only the spoken variant explicitly proposed moving in.
+	return "talkLater" if spoke_plainly else "talkYear"
+
+
+static func dating_finale() -> String:
+	const FINALE := preload("res://systems/Chapter5FinaleRoute.gd")
+	var talk := jiyeon_talk()
+	var sent := _jiyeon_message(receipt(FINALE.JIYEON_OUTBOUND, 240)) if GameState.turn >= 240 else -1
+	var opening := talk if not talk.is_empty() else "talkUnknown"
+	var closing: String = ["dinnerPlace", "nameOnPaper", "callFirst"][sent] if sent >= 0 else "beforeCalling"
+	return line(opening) + "\n\n" + line(closing)
