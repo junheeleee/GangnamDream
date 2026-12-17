@@ -53,6 +53,7 @@ func _ready() -> void:
 	_check_catalog_contract()
 	_check_unknown_and_legacy_ids()
 	_check_summary_paths()
+	_check_replayed_finish()
 	_check_story_titles()
 	_check_margin_title()
 	_check_flag_paths()
@@ -166,6 +167,40 @@ func _check_summary_paths() -> void:
 	_assert_record_run("reputation_legend", {"ending_id": "reputation_legend"}, ["reputation_legend"])
 	_assert_record_run("five_lives", {}, ["five_lives"], 4)
 	_assert_record_run("ten_lives", {}, ["five_lives", "ten_lives"], 9)
+
+func _check_replayed_finish() -> void:
+	# The same slot may be finished again, even after restarting the app.
+	# It can open another ending without granting another completed life.
+	for threshold in [5, 10]:
+		_reset_progression(threshold - 2)
+		var award := "five_lives" if threshold == 5 else "ten_lives"
+		var title := "five_runs_title" if threshold == 5 else "ten_runs_title"
+		var key := SaveManager.title_run_key()
+		var first := {"ending_id":"ordinary_life", "total_assets":9000000}
+		MetaProgression.record_run(first)
+		MetaProgression.load_meta()
+		MetaProgression.record_run(first)
+		MetaProgression.record_run({"ending_id":"burnout", "total_assets":9500000})
+		var meta := MetaProgression.data
+		if int(meta.total_runs) != threshold - 1 or meta.run_history.size() != 1 \
+				or meta.run_history[0].ending_id != "ordinary_life":
+			_fail("replaying one slot inflated run count or replaced its first finish")
+		if title in meta.unlocked_titles or award in meta.achievements:
+			_fail("replay granted milestone %s" % title)
+		if not MetaProgression.has_discovered_ending("burnout") or int(meta.best_asset) != 9500000 \
+				or not "burnout_survivor" in meta.unlocked_titles:
+			_fail("replay lost a different ending, title or best assets")
+		# The recent-history window is not the identity of a completed life.
+		meta.run_history.clear()
+		MetaProgression.record_run(first)
+		if int(meta.total_runs) != threshold - 1:
+			_fail("replayed finish counted again outside history window")
+		GameState.start_new_game()
+		if key == SaveManager.title_run_key():
+			_fail("new run kept old identity")
+		MetaProgression.record_run(first)
+		if int(meta.total_runs) != threshold or title not in meta.unlocked_titles or award not in meta.achievements:
+			_fail("genuine new run lost milestone %s" % title)
 
 func _check_story_titles() -> void:
 	const SEAL := preload("res://scenes/ui/TitleSeal.gd")

@@ -1090,13 +1090,24 @@ func get_new_unlocks() -> Dictionary:
 func record_run(summary):
 	# 이번 런 해금 목록 초기화
 	_new_this_run = {"achievements": []}
-	data["total_runs"] = int(data.get("total_runs", 0)) + 1
+	# All slots of one life share the same key. Keep the first finish even
+	# after it leaves the 50-row history. Older summaries cannot identify a
+	# slot reliably, so retain their count without guessing from outcome or date.
+	var key := SaveManager.title_run_key()
+	var completed: Variant = data.get("completed_run_keys", {})
+	if not completed is Dictionary:
+		completed = {}
+	if not completed.has(key):
+		completed[key] = true
+		data["completed_run_keys"] = completed
+		data["total_runs"] = int(data.get("total_runs", 0)) + 1
+		var history: Array = data.get("run_history", [])
+		history.append(summary)
+		if history.size() > 50:
+			history.pop_front()
+		data["run_history"] = history
+	# A different choice in the same save can still earn its own ending.
 	data["best_asset"] = max(float(data.get("best_asset", 0.0)), float(summary.get("total_assets", 0.0)))
-	var history: Array = data.get("run_history", [])
-	history.append(summary)
-	if history.size() > 50:
-		history.pop_front()
-	data["run_history"] = history
 
 	# ── 엔딩 도감 — 발견한 엔딩 영구 누적 (run_history 50캡과 무관하게 보존) ──
 	var eid = str(summary.get("ending_id", ""))
