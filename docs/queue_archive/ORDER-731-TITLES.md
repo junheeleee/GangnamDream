@@ -210,3 +210,7 @@
 [~] 2026-12-18 착수. [엔딩 재플레이 D3](../queue_active/ORDER-838.md)와 연결해 18회차 프로필에서 별도로 진행했다. 20주 편의점에서 `arc_daeun_ng_meet` 첫 답을 골랐다. 호감 10, `ng_committed_to_daeun`과 `arc_daeun_met`은 기록됐지만 인물 기록의 `met`은 거짓이었다. 35주에 다시 연락할 사람을 고를 때 다은이 빠졌고 240주까지 다은의 후속 장면이 없었다. 연애를 시작하거나 결정을 미루는 두 선택을 비교하려 했지만 선택지까지 가지 못해 230장면과 선택이 전부 같았다. 이 두 실행은 수집 기록에 더하지 않았다.
 
 재회 뒤에도 시간을 두고 다시 찾을 기회를 주는지 확인한다. 첫 만남을 지나치거나 나중에 거절한 경우, 처음 만나는 회차, 기존 저장, 혼자 경마장에 가는 길과의 충돌을 대조한다. 연애·약속·이름 교환을 자동으로 성립시키지 않는다. 결말 우선순위나 자산 조건은 바꾸지 않는다. 다음 범위는 scenes/MainGame.gd, systems/YearOneFilm.gd, 필요하면 autoloads/GameState.gd와 content/events/ng_plus_events.json의 인물 만남 기록, tools/YearOneDemoCheck.gd, tools/StoryBackgroundContextCheck.gd, tools/CasinoDepthCheck.gd 및 관련 검사·생성물과 작업 기록이다. 재현 자료는 `build/arrival731/routes.json`과 `build/career731/together19`에 있다.
+
+**[~] 12월 18일 추가 범위.** 첫 만남에서 본 행사와 참치 김밥을 전제하는 장면이 있어 다회차 도입에서 실제 ‘1+1’ 장면으로 이어질 기회를 준다. 만남 기록을 꾸며 내거나 호감을 이중으로 지급하지 않는다. 다은에게 이름을 묻고, 나중에 편의점을 다시 찾고, 연인이 될지는 각각 플레이어가 결정한다. 초면에 지난 회차를 아는 사람은 민준뿐이다. 재회 도입부는 결말을 확정하지 않는 T2로, 편의점 앞과 계산대의 두 장면을 잇는다. 기존 배경, 다은의 근무 중 초상, 첫 친절 CG와 매장 환경음을 사용한다. 첫해를 이미 보낸 저장에는 과거 장면을 끼워 넣지 않는다.
+
+위 범위에 content/events{,_en,_ja,_zh-CN,_zh-TW}/ng_plus_events.json 중 다은 도입, content/meta/full_game_localization.json 및 필요한 생성물, 필요시 scenes/fx/YearOneInvitation.gd와 관련 검사, docs/queue_active/ORDER-838.md를 포함한다. 언어별 원고 최종 검수 전에는 검수 브랜치에만 둔다.
