@@ -1,0 +1,268 @@
+extends RefCounted
+## Decisions made at home. Keep the prompt and its evidence in the book,
+## never a translated answer, a new loan or a second hospital payment.
+const WORDS := preload("res://locale/late_choices.json")
+const P := preload("res://systems/FifthPromises.gd")
+const FOUR := P.FOUR
+const V := FOUR.VISITS
+const PAPER := preload("res://systems/YearFourChoices.gd")
+const CAREER := preload("res://systems/CareerLife.gd")
+const AT := {
+	150:"copy", 155:"south", 160:"reader", 166:"ring", 171:"hour", 177:"train",
+	191:"bed", 195:"return", 200:"room", 209:"offer", 213:"voice", 220:"review",
+	228:"name", 238:"cash", 239:"key",
+}
+const WORK := ["office","shop","store","field"]
+const TIES := ["jiyeon","daeun","mother"]
+const ROOM := ["morning","night","blur","ask"]
+
+
+static func line(key: String) -> String:
+	return WORDS.data[key][LocaleManager.language]
+
+
+static func _read(event: String, lo: int, hi: int, count: int) -> int:
+	var row := P.FILM.choice_receipt(event)
+	var when := P._index(row.get("turn"), hi + 1)
+	if when < lo or when > GameState.turn: return -1
+	return P._index(row.get("choice_index"), count)
+
+
+static func _id(week: int) -> String:
+	return "late_" + AT[week]
+
+
+# A return is tied to the actual prior version and answer. A save without
+# that evening stays on the older path. Never guess from the current job.
+static func _past(book: Dictionary, week: int) -> Dictionary:
+	var key := _id(week)
+	var choice := P._choice(book, key, week)
+	if choice < 0 or week >= GameState.turn: return {}
+	var row: Dictionary = book[key]
+	var branch: Variant = row.get("branch")
+	if not branch is String or not WORDS.data.has(branch + "_ask"): return {}
+	return row
+
+
+static func _prompt(week: int, branch: String, lead: Array = [], facts := {}) -> Dictionary:
+	var lines := PackedStringArray()
+	for word in lead:
+		if word != "": lines.append(line(word))
+	lines.append(line(branch + "_ask"))
+	return {"id":_id(week), "branch":branch, "facts":facts, "bg":FOUR.HOME,
+		"text":"\n\n".join(lines), "choices":[line(branch+"_a"),line(branch+"_b")]}
+
+
+static func result(day: Dictionary, option: int, record: Dictionary) -> String:
+	record.branch = day.branch
+	record.merge(day.facts)
+	return line(day.branch + str(option))
+
+
+static func _source() -> String:
+	if _read("arc_minjun_first_call",129,144,3) == 1 and V.channel("hyunsu",GameState.turn) != "":
+		return "friend"
+	if _read("arc_jaehyuk_04a_ghost",110,144,3) >= 0 or V.any_flag(V.BLOCKED.jaehyuk):
+		return "address"
+	if _read("arc_jaehyuk_04b_counter",110,144,3) >= 0 or _read("arc_minjun_first_call",129,144,3) >= 0:
+		return "pencil"
+	return ""
+
+
+static func _south() -> bool:
+	return V.channel("jiyeon",GameState.turn) == "busan" and FOUR._available("jiyeon",{},GameState.turn) \
+		and _read(V.CALL,145,154,3) in [0,1] and _read("arc_y4_three_promises_deal_only",153,153,3) >= 0
+
+
+static func _hour(book: Dictionary) -> Dictionary:
+	if P._choice(book,FOUR.PLAN,163) < 0 or P._choice(book,"saturday",154) < 0: return {}
+	var plan: Dictionary = book[FOUR.PLAN]
+	var road: Variant = plan.get("road")
+	if not road is String or not FOUR.WEEKS.has(road) or not FOUR._available(road,plan,171): return {}
+	if road in ["trade","bet"] and FOUR._history(plan).is_empty(): return {}
+	var branch: String = road
+	var facts := {"road":road}
+	if road == "job":
+		branch = "office" if GameState.CAREER_CONTRACT.corporate() else "field"
+		if CAREER.field() == "store": branch = "store"
+		if CAREER.founder() and not GameState.flags.get("startup_exit",false): branch = "shop"
+		facts.job = plan.job
+		facts.started = plan.started
+	return _prompt(171,branch,[],facts)
+
+
+static func _return(book: Dictionary) -> Dictionary:
+	var old := _past(book,171)
+	if old.is_empty() or P._choice(book,FOUR.PLAN,163) < 0: return {}
+	var plan: Dictionary = book[FOUR.PLAN]
+	var road: Variant = old.get("road")
+	if not road is String or not FOUR.WEEKS.has(road) or plan.get("road") != road: return {}
+	if road == "job":
+		if old.branch not in WORK or old.get("job","") != plan.get("job") or old.get("started") != plan.get("started"): return {}
+	elif old.branch != road: return {}
+	if road in ["trade","bet"] and FOUR._history(plan).is_empty(): return {}
+	var present := FOUR._available(road,plan,195)
+	if old.branch == "shop" and (not CAREER.founder() or GameState.flags.get("startup_exit",false)): present = false
+	var lead := str(old.branch)+"Back"+str(int(old.pick))
+	if not present: return _prompt(195,"away",["leftJob" if road == "job" else "leftChat"])
+	if road == "job" and CAREER.answer("buy_shop") == 0 and CAREER.field() == "store":
+		return _prompt(195,"owner",[lead])
+	var branch: String = {"job":"relief","trade":"cashout","bet":"ride","daeun":"date","jiyeon":"listen",
+		"mother":"dinner","solo":"alone"}[road]
+	return _prompt(195,branch,[lead])
+
+
+static func _train() -> String:
+	var call := _read("arc_father_call_on_ktx_number",174,174,2)
+	var heard := _read("arc_y4_father_call_answered_on_ktx",174,174,3)
+	var missed := _read("arc_y4_father_call_missed_on_ktx",174,174,4)
+	if call == 0 and heard >= 0 and missed < 0: return "heard"+str(heard)
+	if call == 1 and missed >= 0 and heard < 0: return "missed"+str(missed)
+	return ""
+
+
+static func _bill() -> int:
+	for id in ["arc_y4_bill_night_unattached","arc_y4_bill_night","arc_y4_bill_night_jiyeon"]:
+		var i := _read(id,181,181,3)
+		if i >= 0: return i
+	return -1
+
+
+static func _bed(book: Dictionary) -> Dictionary:
+	var train := _past(book,177)
+	var due := _bill()
+	if due < 0 or train.is_empty() or train.get("call","") != _train() or _train() == "": return {}
+	var lost := _read("arc_father_passing",188,188,2) >= 0
+	var stable := _read("arc_y4_father_crisis_stabilized",188,188,2) >= 0
+	if lost == stable or lost != EventManager.father_death_is_monotonic(): return {}
+	return _prompt(191,"loss" if lost else "ward",["bill"+str(due),str(train.branch)+"Back"+str(int(train.pick))],
+		{"bill":due,"call":train.call,"action":int(train.pick)})
+
+
+static func _room() -> String:
+	var first := _read("arc_y4_first_room",170,172,2)
+	var window := _read("arc_y4_first_window",182,184,2)
+	var list := _read("arc_y4_first_list",182,184,2)
+	if first == 0 and window >= 0 and list < 0: return "night" if window == 0 else "morning"
+	if first == 1 and list >= 0 and window < 0: return "blur" if list == 0 else "ask"
+	return ""
+
+
+# W177 is an old counterproposal. A copy, an offer and a receipt are
+# different things. None of them certifies that money moved.
+static func _paper() -> String:
+	for id in [PAPER.SEOUL,PAPER.SEOUL_GAP,PAPER.CONTRACT,PAPER.DOCUMENT_GAP,"arc_y4_borrowed_name"]:
+		var index := _read(id,177,177,4)
+		if index < 0: continue
+		var terms: Variant = P.FILM.choice_receipt(id).get("contract_terms")
+		if not terms is Dictionary: return "copyOnly"
+		var kind := PAPER.contract_index(id,index)
+		if kind == 1 and terms.get("stage") == "filed" and terms.get("owner") == "self" \
+				and terms.get("principal") == PAPER.COUNTER_PRINCIPAL and terms.get("loss_cap") == PAPER.LOSS_CAP:
+			return "filed"
+		if kind == 0 and terms.get("stage") == "quote" and terms.get("owner") == "self" \
+				and terms.get("principal") == PAPER.STANDALONE: return "quote"
+		return "copyOnly"
+	return ""
+
+
+static func _offer(book: Dictionary) -> Dictionary:
+	var reader := _past(book,160)
+	var note := _past(book,150)
+	var paper := _paper()
+	if reader.is_empty() or note.is_empty() or paper == "" or reader.get("origin") != note.branch \
+			or reader.get("side") != note.pick: return {}
+	# The seven-page offer, Jiyeon's reference, and the startup have their own meetings.
+	if not GameState.chapter5_causal_entry_snapshot().is_empty() or _read("arc_y5_final_offer_jiyeon_reference",208,208,4) >= 0 \
+			or CAREER.founder(): return {}
+	var branch := "direct"
+	if V.any_flag(V.BLOCKED.sangchul) or GameState.flags.get("sangchul_truth_buried",false): branch = "closed"
+	elif PAPER.negotiation() == "network": branch = "network"
+	elif paper == "filed": branch = "receipt"
+	return _prompt(209,branch,[str(reader.branch)+"Back"+str(int(reader.pick)),paper],{"paper":paper})
+
+
+static func _review(book: Dictionary) -> Dictionary:
+	var offer := _past(book,209)
+	if offer.is_empty() or offer.get("paper") != _paper() or offer.branch not in ["direct","closed","network","receipt"]: return {}
+	var alone := V.any_flag(V.BLOCKED.jaehyuk)
+	return _prompt(220,"blocked" if alone else "cost",[str(offer.branch)+"Back"+str(int(offer.pick))],
+		{"paper":offer.paper,"offer":offer.branch,"answer":int(offer.pick)})
+
+
+static func _name(book: Dictionary) -> Dictionary:
+	var last := _past(book,220)
+	var offer := _past(book,209)
+	if last.is_empty() or offer.is_empty() or last.get("paper") != _paper() or last.get("offer") != offer.branch \
+			or last.get("answer") != offer.pick or last.branch not in ["blocked","cost"]: return {}
+	var lead := str(last.branch)+"Back"+str(int(last.pick))
+	return _prompt(228,"myName" if V.partner()=="" else "together",[lead],{"paper":last.paper,
+		"method":last.branch,"answer":int(last.pick)})
+
+
+static func _cash(book: Dictionary) -> Dictionary:
+	var last := _past(book,228)
+	var review := _past(book,220)
+	if last.is_empty() or last.get("paper") != _paper() or review.is_empty() or last.get("method") != review.branch \
+			or last.get("answer") != review.pick or last.branch not in ["myName","together"]: return {}
+	var lead := [str(last.branch)+"Back"+str(int(last.pick))]
+	var job := P._job(235)
+	if job >= 0: lead.append("post"+str(job))
+	return _prompt(238,"pending" if last.paper=="filed" else "own",lead,{"paper":last.paper})
+
+
+static func scene(week: int, book: Dictionary) -> Dictionary:
+	if week != GameState.turn or not AT.has(week) or book.has(_id(week)): return {}
+	match week:
+		150:
+			var source := _source()
+			if source != "": return _prompt(week,source)
+		155:
+			if _south(): return _prompt(week,"south",["clash"+str(_read("arc_y4_three_promises_deal_only",153,153,3))])
+		160:
+			var old := _past(book,150)
+			if old.get("branch","") in ["friend","address","pencil"]:
+				return _prompt(week,"private" if old.pick == 0 else "public",
+					[str(old.branch)+"Back"+str(int(old.pick))],{"origin":old.branch,"side":int(old.pick)})
+		166:
+			var south := _past(book,155)
+			var signaled := _read("arc_y4_body_witness_hyunsu",164,164,3)
+			if south.get("branch")=="south" and _south() and signaled >= 0:
+				return _prompt(week,"ring",["signal"+str(signaled),"southBack"+str(int(south.pick))])
+		171: return _hour(book)
+		177:
+			var call := _train()
+			if call != "": return _prompt(week,"answered" if call.begins_with("heard") else "silent",[call],{"call":call})
+		191: return _bed(book)
+		195: return _return(book)
+		200:
+			var room := _room()
+			if room != "": return _prompt(week,"lamp" if room in ["morning","night"] else "rent",[room],{"room":room})
+		209: return _offer(book)
+		213:
+			var bed := _past(book,191)
+			if bed.is_empty() or bed.get("bill") != _bill() or bed.get("call") != _train() or bed.get("action") != P._choice(book,_id(177),177): return {}
+			if bed.branch in ["ward","loss"]:
+				return _prompt(week,"voice" if bed.branch == "ward" else "quiet",[str(bed.branch)+"Back"+str(int(bed.pick))])
+		220: return _review(book)
+		228: return _name(book)
+		238: return _cash(book)
+		239:
+			var room := _past(book,200)
+			if room.is_empty() or room.get("room") != _room() or room.branch not in ["lamp","rent"]: return {}
+			return _prompt(week,"bell" if room.pick==0 else "steps",[str(room.branch)+"Back"+str(int(room.pick))],
+				{"room":room.room,"side":int(room.pick)})
+	return {}
+
+
+static func ending(id: String, book: Dictionary) -> Dictionary:
+	if GameState.turn < 240 or id == "" or GameState.flags.get("full_story_ending_id") != id: return {}
+	var room := _past(book,200)
+	var last := _past(book,239)
+	if last.is_empty() or room.is_empty() or last.get("room") != _room() or last.get("side") != room.pick \
+			or last.branch != ("bell" if room.pick==0 else "steps"): return {}
+	var text := line(str(last.branch)+"End"+str(int(last.pick)))
+	var reply := _past(book,195)
+	if not reply.is_empty() and WORDS.data.has(str(reply.branch)+"End0"):
+		text += "\n"+line(str(reply.branch)+"End"+str(int(reply.pick)))
+	return {"title":line("title"),"text":text}

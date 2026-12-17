@@ -8,6 +8,7 @@ const THREAD := preload("res://systems/LifeThreads.gd")
 const FOUR := preload("res://systems/FourthYear.gd")
 const FIFTH := preload("res://systems/FifthPromises.gd")
 const SUNDAY := preload("res://systems/Sunday.gd")
+const LATE := preload("res://systems/LateChoices.gd")
 const VISIT := preload("res://systems/ReturnVisit.gd")
 const BOOK := "after_choice_v1"
 const MORNING_EVENT := "story_four_year"
@@ -104,6 +105,7 @@ static func scene(week: int) -> Dictionary:
 	if day.is_empty(): day = VISIT.scene(week,book)
 	if day.is_empty(): day = _day(week)
 	if day.is_empty(): day = SUNDAY.scene(week,book)
+	if day.is_empty(): day = LATE.scene(week,book)
 	if day.is_empty() or book.has(day.id): return {}
 	return day
 
@@ -428,6 +430,8 @@ static func commit(week: int, key: String, option: int) -> String:
 		next = text("short_0") + "\n\n" + text("short_confirm") + "\n\n" + text("short_pay") + "   " \
 			+ BUDGET.won(preload("res://systems/CareerLife.gd").starting_salary(DataRegistry.get_job("job_01")))
 		record["pending"] = true
+	elif key.begins_with("late_"):
+		next = LATE.result(day,option,record)
 	elif key in VISIT.KEYS:
 		next = VISIT.result(day,option,record)
 	elif key in SUNDAY.KEYS:
