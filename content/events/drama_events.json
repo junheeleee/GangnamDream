@@ -174,7 +174,7 @@
     "cooldown": 18,
     "choices": [
       {
-        "text": "합류한다 — 현 직장을 그만둔다",
+        "text": "합류한다. 지금 직장을 그만둔다",
         "effects": {
           "monthly_income": -1500000,
           "intelligence": 5,
@@ -188,7 +188,7 @@
         ]
       },
       {
-        "text": "거절한다 — 안정이 먼저",
+        "text": "거절한다. 안정이 먼저다",
         "effects": {
           "mental": 5,
           "reputation": 2

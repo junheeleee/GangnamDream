@@ -4194,7 +4194,7 @@
    "checks": [
     {
      "kind": "alive",
-     "quote": "오늘 아버지가 그 통화를 꺼내셨다",
+     "quote": "오늘 아버지가 그 통화 이야기를 꺼냈다",
      "require": [
       {
        "path": "flags",

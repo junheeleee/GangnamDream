@@ -66,7 +66,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "알아본다 — 구조를 먼저 파악한다",
+        "text": "알아본다. 구조를 먼저 파악한다",
         "effects": {
           "intelligence": 3,
           "investment_skill": 2,
