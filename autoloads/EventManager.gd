@@ -15,6 +15,7 @@ const VISITS := preload("res://systems/StoryVisits.gd")
 const YEAR_ONE_FILM := preload("res://systems/YearOneFilm.gd")
 # These callbacks play a current conversation, date or shared routine.
 # Memories, chance sightings, goodbye messages and wedding news stay eligible.
+const DAEUN_WALK_CALLBACKS := ["callback_daeun_guarded_distance", "callback_daeun_guarded_echo"]
 const DAEUN_CURRENT_CONTACT := {
 	"callback_daeun_first_kind_memory": true,
 	YEAR_ONE_FILM.DAEUN_WARMTH: true,
@@ -878,6 +879,11 @@ func _event_passes_hard_state_contracts(event: Dictionary) -> bool:
 	if not preload("res://systems/GambleBranchBeats.gd").story_available_in_build(id) or not YEAR_ONE_FILM.race_story_matches_history(id):
 		return false
 	if id in [VISITS.DA_MOVE, VISITS.DA_PHOTO_ECHO] and not VISITS.daeun_recall_ready(id, GameState.turn):
+		return false
+	# A guarded walk can lead to news only while the two are still acquaintances.
+	# Old runs can have the relationship outcome without its original fork flag.
+	if id in DAEUN_WALK_CALLBACKS and (GameState.flags.get("arc_daeun_fork_seen", false) \
+			or GameState.flags.get("daeun_chose_her", false) or VISITS.daeun_ended() or VISITS.daeun_live()):
 		return false
 	if DAEUN_CURRENT_CONTACT.has(id) and VISITS.daeun_ended():
 		return false

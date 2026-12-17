@@ -142,6 +142,18 @@ func _check_daeun_present_tense() -> void:
 	for id in [FILM.DAEUN_WARMTH, "callback_daeun_first_date_next",
 			"callback_daeun_daily_life_echo", "callback_told_daeun_investing_echo"]:
 		_expect(EventManager.DAEUN_CURRENT_CONTACT.has(id), "missing live contact " + id)
+	GameState.flags["daeun_guarded"] = true
+	for id: String in ["callback_daeun_guarded_distance", "callback_daeun_guarded_echo"]:
+		var news: Dictionary = DataRegistry.find_event(id)
+		_expect(not news.is_empty() and EventManager._event_passes_hard_state_contracts(news),
+				"unresolved walk lost an available follow-up " + id)
+		for flag: String in ["arc_daeun_fork_seen", "daeun_chose_her", "daeun_romance_started",
+				"daeun_let_her_go", "daeun_breakup_begged", "daeun_let_drift", "arc_daeun_year3_apart_seen"]:
+			GameState.flags[flag] = true
+			_expect(not EventManager._event_passes_hard_state_contracts(news)
+					and not EventManager.deferred_event_is_eligible(id), "obsolete walk after " + flag + " " + id)
+			GameState.flags.erase(flag)
+	GameState.flags.erase("daeun_guarded")
 	for key in ["daeun_breakup_accepted", "daeun_breakup_begged", "arc_daeun_year3_apart_seen"]:
 		GameState.flags[key] = true
 		for id: String in EventManager.DAEUN_CURRENT_CONTACT:

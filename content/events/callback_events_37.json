@@ -153,7 +153,8 @@
   },
   {
     "id": "callback_daeun_breakup_accepted_echo",
-    "title": "잘 됐으면 좋겠다는 말",
+    "direction": {"amb": "duck"},
+    "title": "포장마차 앞에서",
     "background": "late_night",
     "portrait": "player_tired",
     "category": "story",
@@ -170,33 +171,34 @@
       "story"
     ],
     "cooldown": 999,
-    "description": "헤어진 뒤 몇 주가 지났다.\n\n오늘 그 포장마차 앞을 지나쳤다.\n\n다은이 일어서면서 했던 말이 떠올랐다.\n\"잘 됐으면 좋겠어요. 진짜로.\"\n\n그게 진심이었다는 걸 안다.\n그래서 더 오래 남는다.",
+    "description": "포장마차 앞을 지나다 천막이 걷히는 소리에 고개를 돌렸다. 모르는 사람이 허리를 숙이고 나왔다.\n\n‘잘됐으면 좋겠어요. 진짜로.’\n\n다은이 자리에서 일어설 때 {name}은 물만 마셨다. 이제 와서야 대답이 생각났다.",
     "choices": [
       {
-        "text": "그 말대로 잘 돼야겠다고 생각한다",
+        "text": "“다은씨도요.” 혼잣말로 대답한다",
         "effects": {
           "mental": 5,
           "social_skill": 1
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "원망하기 쉬웠다. 아쉬워하기도 쉬웠다.\n\n근데 그 '잘 됐으면 좋겠다'가 진심이었으면,\n{name}도 진심으로 잘 돼야 한다."
+        "result_text": "앞서 걷던 사람이 뒤를 돌아봤다.\n\n{name}은 멋쩍어서 꾸벅 인사를 했다. 그 사람도 얼떨결에 고개를 숙였다."
       },
       {
-        "text": "아직 그 앞을 지나치기가 쉽지 않다",
+        "text": "입 밖에 내지 않고 골목으로 돌아간다",
         "effects": {
           "mental": -4,
           "health": -2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "포장마차를 돌아서 다른 길로 갔다.\n\n그게 약한 건지, 아직 사람인 건지.\n\n이 거리도 익숙해질 거라는 걸 알면서도, 아직은 좀 더 돌아가도 된다."
+        "result_text": "‘다은씨도 잘됐으면 좋겠어요.’\n\n골목을 다 빠져나갈 때까지 {name}은 그 짧은 말을 속으로 몇 번이나 고쳐 봤다. 결국 처음 생각한 그대로였다."
       }
     ]
   },
   {
     "id": "callback_daeun_breakup_begged_echo",
-    "title": "바뀔 수 있다고 했던 말",
+    "direction": {"amb": "duck"},
+    "title": "토요일 근무표",
     "background": "current_housing",
     "portrait": "player_tired",
     "category": "story",
@@ -213,27 +215,27 @@
       "story"
     ],
     "cooldown": 999,
-    "description": "\"지금이라도 나 바뀔 수 있어요.\"\n\n그날 했던 말이 가끔 떠오른다.\n\n다은의 대답이 더 오래 남는다.\n\"민준씨가 바뀌는 게 문제가 아니에요. 나도 기다리는 걸 선택한 거잖아요. 그게 지쳤어요.\"\n\n그 말에는 {name}이 할 수 있는 대답이 없었다.",
+    "description": "토요일에 뭘 할지 적으려다 다은이 계산대에 펼쳐 놓았던 근무표가 생각났다. 토요일에도 일요일에도 다은의 이름이 있었다.\n\n포장마차에서 바뀌겠다고 했을 때, {name}은 바로 그 주 토요일에 뭘 다르게 할 건지도 몰랐다.\n\n다음 토요일은 어땠지.",
     "choices": [
       {
-        "text": "그래도 그 말은 진심이었다 — 나는 실제로 바뀌고 있다",
+        "text": "그 뒤로 약속이 있으면 시간부터 정한다",
         "effects": {
           "intelligence": 2,
           "mental": 3
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "바꾸겠다는 말이 사람을 잡는 말이 될 줄 몰랐다.\n\n근데 지금은 그 말이 나한테 남아 있다.\n아무도 보지 않아도, {name}은 조금씩 다르게 살고 있다."
+        "result_text": "{name}은 지난주에 보낸 문자를 찾아봤다.\n\n‘몇 시가 편하세요? 저는 두 시부터 돼요.’\n\n전 같았으면 ‘주말에 봐요’ 하고 말았을 텐데."
       },
       {
-        "text": "솔직히 — 나는 그다지 바뀌지 않았다",
+        "text": "아직도 입버릇처럼 다음에 보자고 한다",
         "effects": {
           "mental": -5,
           "social_skill": 1
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "그 말을 하던 순간의 나는 진심이었다.\n하지만 사람이 그렇게 빨리 바뀌지는 않는다는 걸 — 지금은 안다.\n\n그게 위로가 되지는 않았다.\n그냥 정확한 거였다."
+        "result_text": "{name}은 문자함에 ‘다음에’를 쳐 봤다.\n\n‘다음에 꼭 갈게요.’ ‘다음엔 제가 살게요.’ ‘다음에 시간 될 때요.’\n\n전부 자기가 보낸 문자였다."
       }
     ]
   },
