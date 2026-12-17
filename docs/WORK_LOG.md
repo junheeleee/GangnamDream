@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [다은·지연·집](queue_archive/ORDER-731-TITLES.md) `d92212e49`.
+- [지연의 약속](queue_archive/ORDER-731-TITLES.md) `5fd328c5f`.
 
 ## 2026-12-17
 
