@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [수첩·약속·제목](queue_archive/ORDER-731-TITLES.md) `dbc4f8291`.
+- [지연과의 결혼](queue_archive/ORDER-731-TITLES.md) `dcc8be15a`.
 
 ## 2026-12-17
 
