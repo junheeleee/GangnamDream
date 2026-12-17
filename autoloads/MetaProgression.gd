@@ -657,7 +657,8 @@ func unlock_achievement(achievement_id: String) -> bool:
 # ── 칭호 시스템 ───────────────────────────────────────────────────
 # A title is earned once per profile. Origin is optional for older profiles.
 # End-of-run checks can happen before MainGame receives game_over.
-const TITLE_PIN_COUNT := 5
+const TITLE_EVIDENCE := preload("res://systems/TitleEvidence.gd")
+const TITLE_COPY := preload("res://locale/title_book.json")
 
 func get_unlocked_titles() -> Array:
 	var saved: Variant = data.get("unlocked_titles")
@@ -710,7 +711,7 @@ func feature_title(id: String) -> bool:
 	return false
 
 
-func unlock_title(title_id: String, week := -1) -> bool:
+func unlock_title(title_id: String, week := -1, story := false) -> bool:
 	var previous: Variant = data.get("unlocked_titles")
 	var titles: Array = previous.duplicate() if previous is Array else []
 	if title_id in titles or _get_title_info_raw(title_id).is_empty(): return false
@@ -718,6 +719,9 @@ func unlock_title(title_id: String, week := -1) -> bool:
 	var records: Dictionary = history.duplicate() if history is Dictionary else {}
 	records[title_id] = {
 		"run": SaveManager.title_run_key(),
+		"ordinal":get_unlocked_titles().size()+1,
+		"unseen":true,
+		"story":story,
 		"week": clampi(GameState.turn if week < 1 else week, 1, GameState.RUN_TURN_LIMIT),
 	}
 	titles.append(title_id)
@@ -731,9 +735,34 @@ func unlock_title(title_id: String, week := -1) -> bool:
 	return false
 
 
+func title_origin(id: String) -> Dictionary:
+	var records: Variant = data.get("title_origins")
+	if records is Dictionary and records.get(id) is Dictionary: return records[id]
+	return {}
+
+
+func pending_titles() -> Array:
+	return run_titles().filter(func(t): return title_origin(t.id).get("unseen",false)==true)
+
+
+func acknowledge_titles(batch: Array) -> void:
+	var changed := []
+	for t in batch:
+		var record := title_origin(t.id)
+		if record.get("unseen",false)==true and title_week(t.id,true)>0:
+			record.erase("unseen")
+			changed.append(record)
+	if not changed.is_empty() and not save_meta():
+		for record in changed: record["unseen"]=true
+
+
 func get_title_info(title_id: String) -> Dictionary:
-	var raw := _get_title_info_raw(title_id)
-	return _localized_title(raw)
+	var info := _localized_title(_get_title_info_raw(title_id))
+	var key := "story_"+title_id
+	if title_origin(title_id).get("story",false) and TITLE_COPY.data.has(key):
+		info=info.duplicate()
+		info.desc=TITLE_COPY.data[key][LocaleManager.language]
+	return info
 
 func _get_title_info_raw(title_id: String) -> Dictionary:
 	for t in ALL_TITLES:
@@ -906,16 +935,20 @@ func _localized_title(title: Dictionary) -> Dictionary:
 			localized["desc"] = LocaleManager.ui("30억과 강남의 등기를 손에 쥔 뒤, 하지 않았던 일들을 돌아보며 오래된 수첩의 다음 장을 폈다.", "With 3 billion won and a Gangnam deed in hand, you looked back on what you had refused to do and opened the old notebook to its next page.")
 	return localized
 
-func check_and_unlock_titles(week := -1) -> Array:
+func check_and_unlock_titles(week := -1, ending := "") -> Array:
 	var newly: Array = []
 	var owned := get_unlocked_titles()
+	var through := clampi(GameState.turn if week<1 else week,1,GameState.RUN_TURN_LIMIT)
+	if ending.is_empty() and GameState.is_game_over:
+		ending = str(GameState.flags.get("full_story_ending_id",""))
+	var story := TITLE_EVIDENCE.earned(through,ending)
 	for title in ALL_TITLES:
 		var tid: String = title["id"]
 		if owned.has(tid):
 			continue
-		if _check_title_condition(tid):
-			if unlock_title(tid, week):
-				newly.append(_localized_title(title))
+		var classic := _check_title_condition(tid)
+		if (classic or story.get(tid,false)) and unlock_title(tid,week,not classic):
+			newly.append(get_title_info(tid))
 	return newly
 
 func _check_title_condition(tid: String) -> bool:
@@ -944,7 +977,10 @@ func _check_title_condition(tid: String) -> bool:
 				if rel.get("type","") == "romantic": return true
 			return false
 		"social_king_title":  return GameState.relationships.size() >= 5
-		"loner_title":        return GameState.relationships.is_empty() and (GameState.age - 33) * 12 + GameState.month >= 30
+		"loner_title":
+			return GameState.relationships.is_empty() and (GameState.age - 33) * 12 + GameState.month >= 30 \
+				and (not TITLE_EVIDENCE.FLOW.is_full_run() or (GameState.contact_counts.is_empty() \
+				and TITLE_EVIDENCE.VISITS.partner()==""))
 		"stress_survivor":    return GameState.flags.get("reached_max_stress", false)
 		"first_10m_title":    return GameState.money >= 10_000_000
 		"first_100m_title":   return GameState.get_total_asset_value() >= 100_000_000
@@ -1194,4 +1230,4 @@ func _check_progression_unlocks(summary):
 		unlock_achievement("ten_lives")
 
 	# 런 종료 시점 칭호 체크 (메타 칭호)
-	check_and_unlock_titles()
+	check_and_unlock_titles(-1, ending_id)

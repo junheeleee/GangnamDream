@@ -126,6 +126,7 @@ func _ready() -> void:
 		header.add_child(progress)
 	else:
 		column.add_child(title)
+	if closing_turn>0: preload("res://scenes/ui/TitleAward.gd").mount(title)
 	var caption := Label.new()
 	caption.text = LocaleManager.ui("월세 메모가 영수증 밑으로 밀려 나와 있었다.", "The rent note poked out from under the receipts.")
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

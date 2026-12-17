@@ -195,7 +195,7 @@ func _home() -> void:
 	look = K.outfit()
 	_portrait()
 	var badge := K.ornament("badge")
-	if badge != "" or TITLE_BOOK.active_name() != "": _nameplate(self,badge)
+	if badge != "" or TITLE_BOOK.active_name() != "" or K.lapel() in [F.SUNSET,F.SKYLINE]: _nameplate(self,badge)
 	_desk()
 	preload("res://scenes/ui/RoomMenu.gd").build(self)
 
@@ -618,6 +618,8 @@ func _refresh_look() -> void:
 	var desc := _name_of(look[0])+"   /   "+_name_of(look[1])
 	if pin_choice != "noPin": desc += "\n"+F.line("pins")+"   ·   "+_name_of(pin_choice)
 	hint.text = K.line("worn" if same else "preview")+"   ·   "+desc
+	if rail==4 and pin_choice in [F.SUNSET,F.SKYLINE]:
+		hint.text += "\n"+TITLE_BOOK.word("plate")
 	if rail==0 and look==["auto","none"] and pin_choice=="noPin": hint.text += "\n"+F.line("automatic")
 	if rail==4 and not show_all and _visible_rack().size()==1: hint.text = F.line("tenure")
 
@@ -1587,8 +1589,15 @@ func _nameplate(parent: Control,id: String) -> void:
 	var plate := P.line(id) if id!="" else ""
 	if not title.is_empty():
 		plate=title if plate.is_empty() else plate+"   ·   "+title
-	var label := _text(panel,plate+"    /    "+name_text,21,GOLD,true)
-	preload("res://scenes/ui/RoomMenu.gd")._fit(label,475,21)
+	var decorated:=parent==self and K.lapel() in [F.SUNSET,F.SKYLINE]
+	if decorated:
+		panel.draw.connect(preload("res://scenes/ui/EveningInsignia.gd").plate.bind(panel,K.lapel()))
+	var label := UIStyle.make_label(name_text if plate.is_empty() else plate+"    /    "+name_text,21,GOLD,true)
+	label.name="RoomNameplate"
+	panel.add_child(label)
+	label.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	preload("res://scenes/ui/RoomMenu.gd")._fit(label,430 if decorated else 475,21)
+	label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 

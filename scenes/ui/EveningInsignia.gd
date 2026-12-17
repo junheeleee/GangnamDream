@@ -25,6 +25,9 @@ static func paint(canvas: CanvasItem, job: String, center: Vector2, ratio: float
 	if "pin_" + job == F.LAUREL:
 		laurel(canvas, center, ratio)
 		return
+	if "pin_" + job in F.TITLE_PINS:
+		city(canvas, center, ratio, "pin_" + job)
+		return
 	if "pin_" + job in F.SOUVENIRS:
 		spade(canvas, center, ratio, "pin_" + job == F.GOLD)
 		return
@@ -98,3 +101,62 @@ static func laurel(canvas: CanvasItem, center: Vector2, ratio: float) -> void:
 			canvas.draw_line(leaf-tip,leaf+tip,Color("f1d491"),1.8,true)
 	canvas.draw_colored_polygon(PackedVector2Array([Vector2(0,-4),Vector2(2,0),Vector2(0,3),Vector2(-2,0)]),Color("fff1c2"))
 	canvas.draw_set_transform(Vector2.ZERO)
+
+
+# All three pins share the wardrobe's existing lapel anchors. The silhouette
+# stays legible at 22 px, and the collection uses the same enamel at 2x.
+static func city(c: CanvasItem, center: Vector2, s: float, pin: String) -> void:
+	var metal := Color("cef3fa") if pin==F.RIVER else Color("ffd588")
+	var enamel := Color("133a51") if pin==F.RIVER else Color("532632" if pin==F.SUNSET else "111826")
+	c.draw_set_transform(center)
+	if pin==F.SKYLINE:
+		var points := PackedVector2Array()
+		for i in 24:
+			points.append(Vector2.from_angle(i*TAU/24)*(13.0 if i%2==0 else 10.7)*s)
+		c.draw_colored_polygon(points,metal)
+	c.draw_circle(Vector2(.4,1.1)*s,11.4*s,Color(0,0,0,.52),true,-1,true)
+	c.draw_circle(Vector2.ZERO,11*s,metal,true,-1,true)
+	c.draw_circle(Vector2.ZERO,9.65*s,enamel,true,-1,true)
+	if pin==F.RIVER:
+		c.draw_circle(Vector2(-1,-3)*s,4.8*s,metal,true,-1,true)
+		c.draw_circle(Vector2(1,-4.5)*s,4.15*s,enamel,true,-1,true)
+		for offset in [3,6]:
+			var w := 7 if offset==3 else 5
+			c.draw_polyline(PackedVector2Array([Vector2(-w,offset)*s,Vector2(-2,offset-.7)*s,
+				Vector2(2,offset+.7)*s,Vector2(w,offset)*s]),metal,1.3*s,true)
+	elif pin==F.SUNSET:
+		c.draw_circle(Vector2(4,-2)*s,3.2*s,Color("f78658"),true,-1,true)
+		c.draw_line(Vector2(-2,-8)*s,Vector2(-2,4)*s,metal,1.5*s,true)
+		c.draw_rect(Rect2(Vector2(-5,-5)*s,Vector2(6,3)*s),metal)
+		c.draw_polyline(PackedVector2Array([Vector2(-8,4)*s,Vector2(-2,2)*s,Vector2(7,5)*s]),metal,1.5*s,true)
+		c.draw_line(Vector2(-5,6)*s,Vector2(5,6)*s,metal,1.1*s,true)
+	else:
+		for i in 5:
+			var x := (i-2)*3
+			var h: float = [3,7,12,6,4][i]
+			c.draw_rect(Rect2(Vector2(x-1,5-h)*s,Vector2(2,h)*s),metal)
+		c.draw_line(Vector2(-5,6.5)*s,Vector2(5,6.5)*s,metal,s,true)
+		for side in [-1,1]:
+			c.draw_circle(Vector2(side*5,-4)*s,s,Color("fff3cb"),true,-1,true)
+	c.draw_arc(Vector2.ZERO,10.2*s,PI,PI*1.6,18,Color("fff3d9"),s,true)
+	c.draw_set_transform(Vector2.ZERO)
+
+
+static func plate(c: Control, pin: String) -> void:
+	var gold := Color("e4ba78")
+	var sky := pin==F.SKYLINE
+	for side in [0,1]:
+		var towards := 1 if side==0 else -1
+		c.draw_set_transform(Vector2(c.size.x*side,c.size.y*.5),0,Vector2(towards,1))
+		for offset in [-1,1]:
+			var h: float = offset*(c.size.y*.5-3)
+			c.draw_line(Vector2(2,h),Vector2(c.size.x*.5,h),Color(gold,.72 if sky else .4),1.2,true)
+		if sky:
+			for i in 6:
+				var y: int = [16,8,-6,4,-12,10][i]
+				c.draw_line(Vector2(5+i*5,y),Vector2(5+i*5,24),Color(gold,.72),3.3)
+			c.draw_circle(Vector2(11,-14),4,gold,true,-1,true)
+		else:
+			c.draw_circle(Vector2(18,-4),10,Color("ce744e"),true,-1,true)
+			c.draw_polyline(PackedVector2Array([Vector2(3,9),Vector2(17,4),Vector2(31,10)]),gold,2,true)
+	c.draw_set_transform(Vector2.ZERO)

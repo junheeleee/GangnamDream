@@ -499,6 +499,7 @@ func _post_visit(key: String, result: Dictionary) -> void:
 	preload("res://systems/LifeDecisions.gd").record_visit(key, result, entry_week)
 	var net := roundi(GameState.money - entry_cash)
 	if key == "trading" and result.has("trade_book"):
+		preload("res://systems/TitleEvidence.gd").record_trades(entry_week,result.trade_book.get("orders",[]))
 		var by_week: Dictionary = GameState.flags.get("free_trade_cash_legs", {})
 		var week := str(entry_week)
 		var legs: Dictionary = by_week.get(week, {})

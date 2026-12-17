@@ -24376,6 +24376,27 @@ func _shot_title_collection_surface(lang: String = "en", prefix: String = "title
 		if not is_instance_valid(book) or not book.visible:
 			_fail("Title collection did not expose its player-facing list.")
 			return
+		var milestones = book.find_child("TitleMilestones", true, false)
+		if not milestones or milestones.get_child_count()!=4:
+			_fail("Missing title milestones.")
+		const Rack := preload("res://systems/EveningKeepsakes.gd")
+		const Pins := preload("res://systems/EveningFashion.gd")
+		for id in Pins.TITLE_PINS:
+			if Rack.available(id) != (Pins.TITLE_PINS[id] <= 15):
+				_fail("Incorrect title reward for 15 titles: "+id)
+		const Evidence := preload("res://systems/TitleEvidence.gd")
+		var receipts := {}
+		for week in range(1,145):
+			receipts[str(week)] = {"status":"applied", "job_id":"job_03"}
+		var flags := {Evidence.FLOW.STATE_KEY:{"routine_receipts":receipts}}
+		if Evidence.tenure(flags,143)!=35 or Evidence.tenure(flags,144)!=36:
+			_fail("Service must follow completed work months even after promotion.")
+		receipts["73"]["job_id"]="job_02"
+		if Evidence.tenure(flags,144)!=18:
+			_fail("A change of employer must interrupt the title streak.")
+		receipts.erase("73")
+		if Evidence.tenure(flags,144)!=18:
+			_fail("A missing week must interrupt the title streak.")
 		book._switch(0)
 		await _settle(0.25)
 		var title_text := ""

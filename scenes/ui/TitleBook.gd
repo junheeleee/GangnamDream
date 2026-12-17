@@ -1,11 +1,12 @@
 extends CanvasLayer
 ## One collection, wherever it was opened. Only the active list has focus.
 ## No photos, CG, title checks, new-run bonuses or story advances on browse.
+const AWARD := preload("res://scenes/ui/TitleAward.gd")
 const SEAL := preload("res://scenes/ui/TitleSeal.gd")
 const WORDS := preload("res://locale/title_book.json")
 const CATS := ["","주거","직업","투자","성향","관계","생활","자산","메타","미니게임","이야기"]
-const PAPER := "#f2eada"
-const GOLD := "#edbb61"
+const PAPER := preload("res://assets/branding/GangnamPalette.gd").PAPER_HEX
+const GOLD := "#edbb51"
 const MUTED := "#c1c4c8"
 const PAGE := 5
 const TABS := ["all","this","have","missing"]
@@ -99,7 +100,8 @@ func _ready() -> void:
 	page.offset_bottom=-30
 	UIStyle.override_constant(page,"separation",15)
 	var header := _row(page)
-	_text(header,word("book"),34,PAPER,true)
+	var heading:=_text(header,word("book"),34,PAPER,true)
+	if from_run: AWARD.mount(heading)
 	var progress := _column(header)
 	progress.size_flags_horizontal = Control.SIZE_SHRINK_END
 	progress.custom_minimum_size.x=248
@@ -151,8 +153,14 @@ func _ready() -> void:
 	var foot:=_row(page,25)
 	featured=_text(foot,"",18,PAPER,true)
 	var reward:=_text(foot,"",18,MUTED,false,HORIZONTAL_ALIGNMENT_RIGHT)
-	var goal:=MetaProgression.TITLE_PIN_COUNT
-	reward.text=word("pinIn") if owned.size()>=goal else word("pin")+"   %d / %d"%[owned.size(),goal]
+	reward.text=word("allPins")
+	for id in AWARD.F.TITLE_PINS:
+		var n: int=AWARD.F.TITLE_PINS[id]
+		if owned.size()<n:
+			reward.text=word("nextPin")+"    "+AWARD.F.name_of(id)+"    %d / %d"%[owned.size(),n]
+			break
+	_fit(reward,410)
+	AWARD.milestones(foot,owned.size())
 	back=_button(foot,"",_close)
 	back.size_flags_horizontal=Control.SIZE_SHRINK_END
 	back.custom_minimum_size.x=155
@@ -205,7 +213,7 @@ func _text(parent: Control, copy: String, px:int, color: String, bold:=false, al
 
 func _button(parent: Control, caption:String, callback:Callable) -> Button:
 	var b:=UIStyle.make_button(caption,"#282b31",19)
-	UIStyle.override_color(b,"font_disabled_color",Color("#999da6"))
+	UIStyle.override_color(b,"font_disabled_color",Color(MUTED))
 	b.focus_mode=Control.FOCUS_NONE
 	b.pressed.connect(callback)
 	parent.add_child(b)
@@ -353,7 +361,7 @@ func _show_detail() -> void:
 	notice.text=""
 	var featured_id:=MetaProgression.featured_title()
 	featured.text=word("featured")+"    "+(active_name() if featured_id!="" else "·")
-	_fit(featured,450)
+	_fit(featured,385)
 	if entries.is_empty():
 		_text(detail,word(tabs[tab]),23,MUTED,true)
 		var message: String = {"this":"empty","missing":"complete","have":"noneYet"}.get(tabs[tab],"noneYet")
@@ -480,6 +488,7 @@ static func profile(header:HBoxContainer) -> void:
 static func summary(parent:Control, titles:Array) -> void:
 	var caption:=UIStyle.make_label(word("titles")+"   ·   "+word("this")+"   "+str(titles.size()),19,GOLD,true)
 	parent.add_child(caption)
+	AWARD.mount(caption)
 	for t in titles:
 		var row:=HBoxContainer.new()
 		row.name="EarnedTitle_"+str(t.id)

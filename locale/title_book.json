@@ -217,11 +217,11 @@
     "zh-TW": "搬進公寓。"
   },
   "gangnam_resident": {
-    "ko": "강남 아파트로 이사하세요.",
-    "en": "Move into an apartment in Gangnam.",
-    "ja": "江南のマンションに引っ越す。",
-    "zh-CN": "搬进江南的公寓。",
-    "zh-TW": "搬進江南的公寓。"
+    "ko": "강남에 내 집을 마련하세요.",
+    "en": "Get a home of your own in Gangnam.",
+    "ja": "江南にマイホームを手に入れましょう。",
+    "zh-CN": "在江南拥有自己的家。",
+    "zh-TW": "在江南擁有自己的家。"
   },
   "first_paycheck": {
     "ko": "첫 월급을 받으세요.",
@@ -264,5 +264,96 @@
     "ja": "総資産1億ウォンを達成する。",
     "zh-CN": "总资产达到1亿韩元。",
     "zh-TW": "總資產達到1億韓元。"
+  },
+  "pin_riverMoon": {
+    "ko": "한강 달빛 핀",
+    "en": "Han River Moon Pin",
+    "ja": "漢江の月のピン",
+    "zh-CN": "汉江月色胸针",
+    "zh-TW": "漢江月色胸針"
+  },
+  "pin_namsan": {
+    "ko": "남산 노을 핀",
+    "en": "Namsan Sunset Pin",
+    "ja": "南山の夕焼けのピン",
+    "zh-CN": "南山晚霞胸针",
+    "zh-TW": "南山晚霞胸針"
+  },
+  "pin_seoul": {
+    "ko": "서울의 밤 핀",
+    "en": "Seoul by Night Pin",
+    "ja": "ソウルの夜のピン",
+    "zh-CN": "首尔夜景胸针",
+    "zh-TW": "首爾夜景胸針"
+  },
+  "nextPin": {
+    "ko": "다음 보상",
+    "en": "Next reward",
+    "ja": "次の報酬",
+    "zh-CN": "下一项奖励",
+    "zh-TW": "下一項獎勵"
+  },
+  "allPins": {
+    "ko": "핀 4종을 모두 모았어요.",
+    "en": "All four pins collected.",
+    "ja": "ピンを4種類すべて集めました。",
+    "zh-CN": "已集齐四款胸针。",
+    "zh-TW": "已集齊四款胸針。"
+  },
+  "added": {
+    "ko": "새 칭호",
+    "en": "Title earned",
+    "ja": "称号獲得",
+    "zh-CN": "获得称号",
+    "zh-TW": "獲得稱號"
+  },
+  "moreTitles": {
+    "ko": "외 %d개",
+    "en": "and %d more",
+    "ja": "ほか%d件",
+    "zh-CN": "另有%d个称号",
+    "zh-TW": "另有%d個稱號"
+  },
+  "inRack": {
+    "ko": "옷장에 추가",
+    "en": "Added to wardrobe",
+    "ja": "衣装に追加",
+    "zh-CN": "已放入衣柜",
+    "zh-TW": "已放入衣櫃"
+  },
+  "plate": {
+    "ko": "착용하면 내 방 이름표도 바뀌어요.",
+    "en": "Wear it to change the nameplate in your room.",
+    "ja": "着けると自室のネームプレートも変わります。",
+    "zh-CN": "佩戴后，房间里的名牌也会改变。",
+    "zh-TW": "佩戴後，房間裡的名牌也會改變。"
+  },
+  "story_clean_run_title": {
+    "ko": "5년 동안 한 번도 돈을 걸지 않았다. 마지막 정산 때 총자산은 30억 원 이상이었다.",
+    "en": "He went five years without placing a bet and finished with at least 3 billion won in assets.",
+    "ja": "5年間、一度もお金を賭けなかった。最後に数えた資産は30億ウォン以上だった。",
+    "zh-CN": "五年里，他一次也没下注。最后算下来，资产至少有30亿韩元。",
+    "zh-TW": "五年裡，他一次也沒下注。最後算下來，資產至少有30億韓元。"
+  },
+  "story_network_run_title": {
+    "ko": "강남으로 이사한 날, 새 주소를 알려 줄 사람이 다섯은 됐다.",
+    "en": "When he moved to Gangnam, he had at least five people to send his new address to.",
+    "ja": "江南に引っ越した日、新しい住所を知らせたい人が少なくとも5人いた。",
+    "zh-CN": "搬到江南那天，光是想把新地址发给的人，他就数出了五个。",
+    "zh-TW": "搬到江南那天，光是想把新地址傳給的人，他就數出了五個。"
+  },
+  "story_scalping_master_title": {
+    "ko": "거래 내역에서 그날 사서 그날 판 종목만 골라 봤다. 열다섯 달치가 나왔다.",
+    "en": "He checked his trading history. He had made same-day trades in fifteen different months.",
+    "ja": "取引履歴を見返した。デイトレードをした月は、合わせて15か月あった。",
+    "zh-CN": "他翻了翻交易记录，有十五个月做过当日买入、当日卖出的交易。",
+    "zh-TW": "他翻了翻交易紀錄，有十五個月做過當天買進、當天賣出的交易。"
+  },
+  "story_gangnam_resident": {
+    "ko": "이사할 집 주소를 적었다. 서울특별시 강남구.",
+    "en": "He wrote down the address of his new home. Gangnam-gu, Seoul.",
+    "ja": "引っ越し先の住所を書いた。ソウル特別市江南区。",
+    "zh-CN": "他写下了新家的地址。首尔特别市江南区。",
+    "zh-TW": "他寫下了新家的地址。首爾特別市江南區。"
   }
 }
