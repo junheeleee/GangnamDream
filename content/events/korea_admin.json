@@ -31,7 +31,7 @@
       },
       {
         "cash_purpose": "family_medical",
-        "text": "약만 타서 나온다 — 비용 최소화",
+        "text": "약만 타서 나온다. 비용 최소화",
         "effects": {
           "money": -9300,
           "health": 3

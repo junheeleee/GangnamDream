@@ -130,7 +130,7 @@
   {
     "id": "callback_jiyeon_came_clean_result",
     "title": "솔직함의 무게",
-    "description": "지연에게 솔직하게 털어놨던 게 두 달 전이다.\n오늘 지연이 말했다.\n\"오빠 그때 저한테 말해줘서 — 계속 생각하고 있었어요.\"",
+    "description": "지연에게 솔직하게 털어놨던 게 두 달 전이다.\n오늘 지연이 말했다.\n\"오빠 그때 저한테 말해줘서, 계속 생각하고 있었어요.\"",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -231,7 +231,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "\"그때 거절했던 거 — 미안해요\"",
+        "text": "\"그때 거절했던 거… 미안해요\"",
         "effects": {
           "mental": 8,
           "social_skill": 2
@@ -616,7 +616,7 @@
           "mlm_debt_closed"
         ],
         "follow_up_event": "",
-        "result_text": "날짜와 함께 적었다.\n'오늘로 끝났다.'\n빌린 사람 이름도, 이유도 안 썼다.\n그냥 — 끝났다."
+        "result_text": "날짜와 함께 적었다.\n'오늘로 끝났다.'\n빌린 사람 이름도, 이유도 안 썼다.\n그냥 끝났다."
       },
       {
         "text": "조용히 넘긴다",
@@ -632,7 +632,7 @@
   {
     "id": "callback_holiday_endured_cost",
     "title": "명절 다음 날",
-    "description": "버티고 버텨서 명절을 넘겼다.\n친척들 질문들. 비교들. 다 지나갔다.\n오늘 아침 — 피로는 있는데 이상하게 홀가분했다.",
+    "description": "버티고 버텨서 명절을 넘겼다.\n친척들 질문들. 비교들. 다 지나갔다.\n오늘 아침, 피로는 있는데 이상하게 홀가분했다.",
     "category": "family",
     "rarity": "common",
     "weight": 1.0,

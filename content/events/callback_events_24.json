@@ -139,7 +139,7 @@
     "choices": [
       {
         "text": "받다",
-        "result_text": "받았다.\n재혁이 말했다. \"그때 직접 말해줘서—고맙다.\"",
+        "result_text": "받았다.\n재혁이 말했다. \"그때 직접 말해줘서, 고맙다.\"",
         "effects": {
           "mental": 4,
           "social_skill": 1

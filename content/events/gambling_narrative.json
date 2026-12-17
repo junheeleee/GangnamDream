@@ -169,7 +169,7 @@
     "cooldown": 10,
     "choices": [
       {
-        "text": "오늘은 여기까지 한다 — 저게 내 미래일 수 있다",
+        "text": "오늘은 여기까지 한다. 저게 내 미래일 수 있다",
         "effects": {
           "mental": 9,
           "intelligence": 2,
@@ -183,7 +183,7 @@
         "follow_up_event": ""
       },
       {
-        "text": "남 일이다 — 나는 저렇게 안 한다",
+        "text": "남 일이다. 나는 저렇게 안 한다",
         "effects": {
           "mental": -3,
           "addiction_tendency": 6,
@@ -216,7 +216,7 @@
     "cooldown": 12,
     "choices": [
       {
-        "text": "그 감각을 일에 쓴다 — 테이블은 줄인다",
+        "text": "그 감각을 일에 쓴다. 테이블은 줄인다",
         "effects": {
           "social_skill": 2,
           "intelligence": 2,
@@ -232,7 +232,7 @@
         "follow_up_event": ""
       },
       {
-        "text": "역시 테이블이 제일 정직하다 — 더 자주 간다",
+        "text": "역시 테이블이 제일 정직하다. 더 자주 간다",
         "effects": {
           "mental": -2,
           "addiction_tendency": 10,

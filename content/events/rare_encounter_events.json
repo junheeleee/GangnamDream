@@ -280,7 +280,7 @@
   {
     "id": "rare_interview_pivot",
     "title": "면접관의 제안",
-    "description": "면접이 완전히 망했다.\n\n답변이 꼬였고, 말이 길어졌고, 마지막 질문에서 공백이 10초였다.\n\n면접관이 서류를 정리하다가 멈췄다.\n\n\"저희 공고는 아니지만 — 혹시 다른 포지션에 관심 있으세요?\"",
+    "description": "면접이 완전히 망했다.\n\n답변이 꼬였고, 말이 길어졌고, 마지막 질문에서 공백이 10초였다.\n\n면접관이 서류를 정리하다가 멈췄다.\n\n\"저희 공고는 아니지만, 혹시 다른 포지션에 관심 있으세요?\"",
     "category": "jobs",
     "rarity": "rare",
     "weight": 0.3,
@@ -559,7 +559,7 @@
   {
     "id": "rare_lottery_result",
     "title": "긁어본 결과",
-    "description": "편의점 벤치에 앉아 긁었다.\n\n첫 번째 칸: 꽝.\n두 번째 칸: 꽝.\n세 번째 칸 —",
+    "description": "편의점 벤치에 앉아 긁었다.\n\n첫 번째 칸: 꽝.\n두 번째 칸: 꽝.\n세 번째 칸…",
     "category": "gambling",
     "rarity": "uncommon",
     "weight": 0,
