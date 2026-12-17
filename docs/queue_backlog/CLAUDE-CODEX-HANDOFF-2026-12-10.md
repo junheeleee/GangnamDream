@@ -943,3 +943,110 @@ PR #116에서 다섯 주의 기존·대체 원고 17개를 격리한 Godot에 �
  ]
 }
 ```
+
+## Codex에게: 4년 차 연말 책상 선택지 문장 교체 (2026-12-17, 사용자 플레이 화면 지적)
+
+사용자가 `arc_y4_year_close_unattached` 선택 화면을 캡처해 보냈다(당시 빌드는 "사람 몫으로 한 시간을 비워 둔다"). ORDER-833에서 첫 줄은 고쳐졌지만 세 줄 모두 아직 서류 말투다("그 앞뒤를 비워 둔다", "낼 수 있는 만큼을 알린다"). 다은 판 `arc_y4_year_close_daeun`은 더 심하다("자기 이름으로 몸의 후속을 예약", "가족 청구의 발행처·금액·기한", "자기 대응 한도를 회신").
+
+**권고:** 아래 원고로 두 사건의 해당 필드를 교체하고 `tools/chapter4_causal_route_audit.py`의 `W190_PRESERVED_SHA256` 10개를 새 값으로 갱신해 줘. Claude는 이 해시 고정을 직접 바꾸지 않았다(검사 소유자는 Codex). 안 하면 4년 차 연말에 모든 판이 이 서류 말투 선택지를 그대로 본다.
+
+- 바뀌는 것: 선택 문장·결과 문장·다은 판 본문. 플래그·효과·배경·초상·기억 접두는 그대로.
+- 다은 판의 청구서를 "가족 쪽 청구서"에서 "창원 병원 청구서"로 맞췄다. 192주 옥상 회수(`arc_year4_close` protected_family)가 두 판 모두에 "원무과에 다시 물어 받아 적은 병원비"를 읽기 때문이다.
+- 몸 결과는 "그 앞뒤로는 달력에 다른 일정을 적지 않았다"로 남겨 옥상 회수의 "그 앞뒤로 비워 둔 시간"과 맞췄다.
+- 사람 결과의 "한 시간"은 "목요일 저녁 동그라미"로 바꿨다. 옥상 회수는 "따로 표시해 둔 시간 … 몇 시부터 몇 시까지"라서 그대로 맞는다.
+- Claude가 로컬에서 적용했을 때 번역 원장 수락 오류 0이었다(36필드). 붙인 뒤 원장 수락을 같이 해 줘.
+
+필드 키: `d`=description, `cNt`=choices[N].text, `cNr`=choices[N].result_text.
+
+```json
+{
+ "arc_y4_year_close_unattached": {
+  "c0t": {
+   "ko": "다음 주 저녁 하나를 누군가 만날 시간으로 비워 둔다",
+   "en": "Keep one evening next week free to see someone",
+   "ja": "来週の夜を一つ、誰かと会うために空けておく",
+   "zh-CN": "下周空出一个晚上，留给要见的人",
+   "zh-TW": "下週空出一個晚上，留給要見的人"
+  },
+  "c0r": {
+   "ko": "{name}은 달력을 다음 주로 넘겨 목요일 저녁에 동그라미를 쳤다.\n\n누구에게 연락할지는 아직 정하지 않았다.",
+   "en": "{name} turned his calendar to next week and circled Thursday evening.\n\nHe hadn't decided yet who to call.",
+   "ja": "{name}はカレンダーを来週にめくり、木曜の夜に丸をつけた。\n\n誰に連絡するかは、まだ決めていなかった。",
+   "zh-CN": "{name}把日历翻到下周，圈出了周四晚上。\n\n要联系谁，他还没想好。",
+   "zh-TW": "{name}把行事曆翻到下週，圈出了星期四晚上。\n\n要聯絡誰，他還沒想好。"
+  },
+  "c1t": {
+   "ko": "병원에 전화해 재검 날짜를 잡는다",
+   "en": "Call the hospital and book the recheck",
+   "ja": "病院に電話して再検査の日を取る",
+   "zh-CN": "打电话给医院，约好复查日期",
+   "zh-TW": "打電話給醫院，約好複查日期"
+  },
+  "c1r": {
+   "ko": "{name}은 안내문에 적힌 번호로 전화해 가장 빠른 재검 날짜를 잡았다. 예약 문자가 오자 그 앞뒤로는 달력에 다른 일정을 적지 않았다.",
+   "en": "{name} called the number on the notice and took the earliest recheck date. When the confirmation text came, he kept the hours around it empty on his calendar.",
+   "ja": "{name}は案内に書かれた番号に電話し、いちばん早い再検査の日を取った。予約のメッセージが届くと、その前後にはカレンダーにほかの予定を書かなかった。",
+   "zh-CN": "{name}拨打通知上的号码，约了最早的复查日期。预约短信一到，他就没在日历上那段时间的前后再写别的安排。",
+   "zh-TW": "{name}撥打通知上的號碼，約了最早的複查日期。預約簡訊一來，他就沒在行事曆上那段時間的前後再寫別的安排。"
+  },
+  "c2t": {
+   "ko": "창원 병원비를 다시 물어보고, 낼 수 있는 금액을 집에 알린다",
+   "en": "Ask about the Changwon hospital bill again and tell home what he can pay",
+   "ja": "チャンウォンの病院代を問い合わせ直し、払える額を家に伝える",
+   "zh-CN": "再问问昌原的医药费，告诉家里自己能付多少",
+   "zh-TW": "再問問昌原的醫藥費，告訴家裡自己能付多少"
+  }
+ },
+ "arc_y4_year_close_daeun": {
+  "d": {
+   "ko": "연말 카페의 마감 방송이 두 번 나간 뒤에도 다은은 코트를 입은 채 맞은편에 앉아 있었다. 테이블에는 올해 끝낸 일과 놓친 일을 적은 수첩, 다시 오라는 병원 안내문, 창원 병원에서 온 청구서가 나란히 놓여 있었다.\n\n\"민준씨, 올해는 말로만 정하지 말아요. 지금 하나만 해요. 달력에 적어서요.\"",
+   "en": "The cafe had played its year-end closing announcement twice, but Daeun still sat across from {name} in her coat. On the table lay the notebook of what he had finished and missed this year, the hospital's notice asking him to come back, and the bill from the hospital in Changwon.\n\n\"Minjun, don't just say it this year. Do one thing now. Put it on the calendar.\"",
+   "ja": "年末のカフェで閉店の放送が二度流れたあとも、ダウンはコートを着たまま向かいに座っていた。テーブルには、今年終えたことと逃したことを書いた手帳、もう一度来るようにという病院の案内、チャンウォンの病院から来た請求書が並んでいた。\n\n「ミンジュンさん、今年は口で決めるだけにしないで。今、一つだけやりましょう。カレンダーに書いて」",
+   "zh-CN": "年末，咖啡馆的打烊广播已经响了两次，Daeun 仍穿着外套坐在对面。桌上并排放着记下今年办完和错过的事的笔记本、医院让他回去复诊的通知，以及昌原医院寄来的账单。\n\n“Minjun，今年别只是嘴上说说。现在就做一件事，写进日历里。”",
+   "zh-TW": "年末咖啡館的打烊廣播播了兩次後，Daeun 仍穿著大衣坐在對面。桌上並排放著記下今年完成與錯過的事的筆記本、醫院要他回診的通知，以及昌原醫院寄來的帳單。\n\n「Minjun 先生，今年不要只是嘴上說說。現在就做一件事，寫進行事曆裡。」"
+  },
+  "c0t": {
+   "ko": "다은과 토요일 저녁을 잡고, 그날은 다른 약속을 받지 않는다",
+   "en": "Set Saturday evening with Daeun and take no other plans that night",
+   "ja": "ダウンと土曜の夜を約束し、その日はほかの予定を入れない",
+   "zh-CN": "和 Daeun 约好周六晚上，那天不再接别的约",
+   "zh-TW": "和 Daeun 約好星期六晚上，那天不再接別的約"
+  },
+  "c0r": {
+   "ko": "{name}은 토요일 저녁을 달력에 적어 다은에게 보여 줬다. 그날은 다른 약속을 잡지 않겠다고 했다.\n\n다은은 웃기 전에 날짜부터 확인했다. \"못 오게 되면, 제가 기다리기 전에 먼저 말해 줘요.\"",
+   "en": "{name} wrote Saturday evening on his calendar and showed it to Daeun. He said he wouldn't make other plans that night.\n\nBefore smiling, Daeun checked the date. \"If you can't make it, tell me before I start waiting.\"",
+   "ja": "{name}は土曜の夜をカレンダーに書き込み、ダウンに見せた。その日はほかの約束を入れないと言った。\n\nダウンは笑う前に、まず日付を確かめた。「来られなくなったら、私が待ち始める前に言ってくださいね」",
+   "zh-CN": "{name}把周六晚上写进日历，拿给 Daeun 看，说那天不再约别人。\n\nDaeun 没先笑，先看了看日期。“要是来不了，在我开始等之前先告诉我。”",
+   "zh-TW": "{name}把星期六晚上寫進行事曆，拿給 Daeun 看，說那天不再約別人。\n\nDaeun 沒先笑，先看了看日期。「要是不能來，請在我開始等之前先告訴我。」"
+  },
+  "c1t": {
+   "ko": "병원에 전화해 재검 날짜를 잡는다",
+   "en": "Call the hospital and book the recheck",
+   "ja": "病院に電話して再検査の日を取る",
+   "zh-CN": "打电话给医院，约好复查日期",
+   "zh-TW": "打電話給醫院，約好複查日期"
+  },
+  "c1r": {
+   "ko": "{name}은 안내문에 적힌 번호로 전화해 가장 빠른 재검 날짜를 잡았다. 예약 문자가 오자 그 앞뒤로는 달력에 다른 일정을 적지 않았다.\n\n다은이 말했다. \"다녀와서 저한테 보고 안 해도 돼요. 민준씨 몸이니까요.\"",
+   "en": "{name} called the number on the notice and took the earliest recheck date. When the confirmation text came, he kept the hours around it empty on his calendar.\n\nDaeun said, \"You don't have to report back to me, Minjun. It's your body.\"",
+   "ja": "{name}は案内に書かれた番号に電話し、いちばん早い再検査の日を取った。予約のメッセージが届くと、その前後にはカレンダーにほかの予定を書かなかった。\n\nダウンが言った。「行ってきたあと、私に報告しなくてもいいですよ。ミンジュンさんの体ですから」",
+   "zh-CN": "{name}拨打通知上的号码，约了最早的复查日期。预约短信一到，他就没在日历上那段时间的前后再写别的安排。\n\nDaeun 说：“去完不用向我汇报。那是你自己的身体，Minjun。”",
+   "zh-TW": "{name}撥打通知上的號碼，約了最早的複查日期。預約簡訊一來，他就沒在行事曆上那段時間的前後再寫別的安排。\n\nDaeun 說：「看完不用向我報告。這是 Minjun 先生自己的身體。」"
+  },
+  "c2t": {
+   "ko": "창원 병원비를 다시 물어보고, 낼 수 있는 금액을 집에 알린다",
+   "en": "Ask about the Changwon hospital bill again and tell home what he can pay",
+   "ja": "チャンウォンの病院代を問い合わせ直し、払える額を家に伝える",
+   "zh-CN": "再问问昌原的医药费，告诉家里自己能付多少",
+   "zh-TW": "再問問昌原的醫藥費，告訴家裡自己能付多少"
+  },
+  "c2r": {
+   "ko": "{name}은 원무과에 전화해 남은 금액과 납부 기한을 다시 물었다. 받아 적은 숫자 아래에 지금 낼 수 있는 금액을 적어 창원 집에 보냈다.\n\n다은은 그가 적은 숫자를 잠깐 들여다봤다. \"이제 돈 보냈다는 말 한마디로 넘어가지는 못하겠네요.\"",
+   "en": "{name} called the hospital billing office and asked again about the remaining balance and the due date. Under the figures he wrote down, he added what he could pay now and sent it home to Changwon.\n\nDaeun looked at the number he had written for a moment. \"So now you can't just say 'I sent money' and leave it there.\"",
+   "ja": "{name}は病院の会計窓口に電話し、残りの金額と納付期限をもう一度尋ねた。書きとめた数字の下に今払える額を書き、チャンウォンの家に送った。\n\nダウンは彼が書いた数字を少しの間見つめた。「これでもう、お金は送ったの一言では済ませられませんね」",
+   "zh-CN": "{name}打电话到医院收费处，再问了一遍剩余金额和缴费期限。他在记下的数字下面写上自己现在能付的金额，发回昌原家里。\n\nDaeun 看了一会儿他写下的数字。“这下，不能再用一句‘钱打过去了’就算了吧。”",
+   "zh-TW": "{name}打電話到醫院批價櫃台，再問了一次剩餘金額和繳費期限。他在記下的數字下面寫上自己現在能付的金額，傳回昌原家裡。\n\nDaeun 看了一會兒他寫下的數字。「這下，不能再用一句『錢匯過去了』就算了吧。」"
+  }
+ }
+}
+```
