@@ -3564,6 +3564,13 @@
       "reduced_motion": "static_update",
       "from_surface": "daeun_mother_home_dining"
     },
+    "arc_daeun_ng_meet->arc_daeun_01_meet": {
+      "mode": "explicit_move",
+      "to_surface": "convenience_night",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "convenience_night_steps"
+    },
     "arc_daeun_proposal->arc_daeun_proposal_last_cup": {
       "mode": "same_location",
       "to_surface": "cafe",

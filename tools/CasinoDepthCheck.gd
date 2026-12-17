@@ -171,8 +171,8 @@ func _fresh(full: bool, flags: Dictionary, turn: int, cash: float) -> void:
 	GameState.add_settled_cash(cash - float(GameState.money))
 
 
-# On repeat lives the alternate shop scene replaces the first visit and its
-# later receipt. It gives access to a solo outing, not a mentor or a romance.
+# Passing the shop on a repeat life still permits a solo track visit.
+# Entering it must record the actual counter choice before a return invitation.
 func _check_first_track_window() -> void:
 	const FILM := preload("res://systems/YearOneFilm.gd")
 	_fresh(true, {}, 29, 500000)
@@ -196,6 +196,44 @@ func _check_first_track_window() -> void:
 	GameState.flags.erase("racetrack_mentor_done")
 	reads["30"] = [{"event_id":"racetrack_mentor_meet"}]
 	_expect(not FILM.first_track_outing(), "mentor receipt ignored")
+
+	_fresh(true, {}, 20, 500000)
+	var doorway := DataRegistry.find_event(FILM.DAEUN_RETURN)
+	if doorway.get("choices", []).size() != 2:
+		_expect(false, "missing repeat shop decision")
+		return
+	var enter: Dictionary = doorway.choices[0]
+	_expect(GameState.apply_choice(doorway, enter), "enter shop")
+	_expect(FLOW._follow_up_id(enter) == FILM.DAEUN_FIRST, "shop skipped the counter")
+	_expect(not GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 0,
+		"opening the door alone granted a relationship")
+	var counter := DataRegistry.find_event(FILM.DAEUN_FIRST)
+	_expect(GameState.apply_choice(counter, counter.choices[0]), "counter introduction")
+	_expect(GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 8,
+		"counter reward was missing or doubled")
+	GameState.flags[FLOW.STATE_KEY]["read_receipts"] = {"20": [
+		{"turn":20, "event_id":FILM.DAEUN_RETURN, "choice_index":0},
+		{"turn":20, "event_id":FILM.DAEUN_FIRST, "choice_index":0}]}
+	GameState.turn = 35
+	_expect(FILM.options(FILM.REENTRY).has(FILM.DAEUN), "no opportunity to return")
+	FILM.pass_invitation(FILM.DAEUN)
+	_expect(not FILM.options(FILM.REENTRY).values().has("daeun"), "declined shop reopened")
+
+	# Older saves have a closed doorway receipt and already received affinity.
+	_fresh(true, {"ng_committed_to_daeun":true, "arc_daeun_met":true, "arc_daeun_ng_seen":true}, 35, 500000)
+	GameState.apply_cast_effect("daeun", {"stage":"warm", "affinity":10})
+	var legacy := {"20":[{"turn":20, "event_id":FILM.DAEUN_RETURN, "choice_index":0}]}
+	GameState.flags[FLOW.STATE_KEY]["read_receipts"] = legacy
+	_expect(FLOW._follow_up_id(enter).is_empty(), "old closed chain gained a pending event")
+	_expect(FILM.options(FILM.REENTRY).has(FILM.DAEUN_FIRST), "old shop visit stranded")
+	_expect(GameState.apply_choice(counter, counter.choices[0]), "old counter introduction")
+	_expect(GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 10,
+		"old shop introduction double counted")
+	legacy["35"] = [{"turn":35, "event_id":FILM.DAEUN_FIRST, "choice_index":0}]
+	GameState.turn = 38
+	_expect(not FILM.ready_for_daeun_invitation(), "old shop reunion rushed")
+	GameState.turn = 39
+	_expect(FILM.ready_for_daeun_invitation(), "old shop reunion lost")
 
 
 func _check_slot_result() -> void:

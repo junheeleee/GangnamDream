@@ -2564,6 +2564,13 @@ func apply_choice(event, authored_choice) -> bool:
 		return false
 	if is_expression_choice(choice):
 		return true
+	# Early repeat saves already received the introduction's stat changes.
+	# Preserve them and only register the actual meeting and chosen facts.
+	if event.get("id") == "arc_daeun_01_meet" and turn == 35 \
+			and preload("res://systems/YearOneFilm.gd").legacy_shop_choice():
+		choice = choice.duplicate()
+		choice["effects"] = {}
+		choice["cast_effects"] = {"daeun": {"met": true}}
 	# Applying a choice can change its flags before its read receipt is closed.
 	# Verify the calendar owner while both sides of that receipt still agree.
 	var market_owner_at_choice_start: bool = choice.get("market_buy") is Dictionary \
@@ -5376,8 +5383,7 @@ func check_game_over():
 	# second_love: 다은 경험 후 재도전, 다은과 함께 + 자산 10억
 	if _mp_meta.get("daeun_ending_ever_seen", false) \
 			and flags.get("ng_committed_to_daeun", false) \
-			and (flags.get("daeun_married", false) or flags.get("daeun_romance_started", false)) \
-			and not flags.get("daeun_divorced", false) \
+			and VISITS.daeun_live() \
 			and flags.get("arc_daeun_04b_seen", false) \
 			and total_now >= 1_000_000_000.0:
 		finish_run("second_love"); return

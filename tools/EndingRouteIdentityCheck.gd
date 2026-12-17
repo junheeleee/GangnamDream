@@ -92,6 +92,7 @@ func _ready() -> void:
 	_check_first_year_gangnam_is_instant_legend()
 	_check_generic_gangnam_waits_for_final_week()
 	_check_full_circle_waits_for_final_week()
+	_check_second_love_needs_current_partner()
 	_check_father_passed_gangnam_is_empty_house()
 	_check_father_passed_blocks_late_call()
 	_check_married_daeun_time_limit()
@@ -659,6 +660,26 @@ func _check_full_circle_waits_for_final_week() -> void:
 	GameState.age = 37
 	GameState.flags["arc_final_week_seen"] = true
 	_expect_route("full-circle finale", "full_circle")
+
+func _check_second_love_needs_current_partner() -> void:
+	# An old romance flag can survive a later parting in the same save.
+	const Visits := preload("res://systems/StoryVisits.gd")
+	for exit_flag in [""] + GameState.DAEUN_CHOICE_SEPARATION_FLAGS + Visits.DA_END:
+		_prepare_case(35)
+		GameState.turn = 121
+		GameState.money = 1_000_000_000.0
+		MetaProgression.data["daeun_ending_ever_seen"] = true
+		for key in ["ng_committed_to_daeun", "arc_daeun_04b_seen", "daeun_romance_started"]:
+			GameState.flags[key] = true
+		if exit_flag == "":
+			GameState.money -= 1.0
+			_expect_no_route("second love below target")
+			GameState.money += 1.0
+			_expect_route("second love at target", "second_love")
+		else:
+			GameState.flags[exit_flag] = true
+			_expect_no_route("second love after " + exit_flag)
+
 
 func _check_father_passed_gangnam_is_empty_house() -> void:
 	_prepare_case(34)

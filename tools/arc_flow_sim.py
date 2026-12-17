@@ -1260,7 +1260,7 @@ def story_graph_contract_event(S):
         return "arc_career_ceiling"
     if t == 95 \
             and f.get("daeun_chose_her") \
-            and not f.get("daeun_let_her_go") \
+            and not VisitFacts(S).daeun_ended() \
             and not f.get("arc_daeun_money_gap_seen"):
         return "arc_daeun_money_gap"
     if t == 96:
@@ -2169,6 +2169,14 @@ state = graph_contract_fixture(95, {
 })
 story_graph_cases.append(("M24 Daeun money cost survives moved fork", state,
                           "arc_daeun_money_gap"))
+
+for separation in sorted(VisitFacts.daeun_exits):
+    state = graph_contract_fixture(95, {
+        "daeun_chose_her": True,
+        "arc_career_ceiling_seen": True,
+        separation: True,
+    })
+    story_graph_cases.append((f"M24 no coffee after {separation}", state, ""))
 
 state = graph_contract_fixture(96, {"arc_father_03_seen": True})
 story_graph_cases.append(("W96 hospital door is Ch2 boss", state,

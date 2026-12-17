@@ -8611,7 +8611,7 @@ func _story_graph_contract_event_id(
 	# mirror/career facts; the let-go route cannot enter this scene.
 	if t == 95 \
 			and f.get("daeun_chose_her", false) \
-			and not f.get("daeun_let_her_go", false) \
+			and not VISITS.daeun_ended() \
 			and not f.get("arc_daeun_money_gap_seen", false):
 		return "arc_daeun_money_gap"
 	if t == 96:
