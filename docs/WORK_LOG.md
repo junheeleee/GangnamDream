@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [다은 교제·결말](queue_archive/ORDER-731-TITLES.md) `155e73c2b`.
+- [다은·새벽 식당](queue_archive/ORDER-731-TITLES.md) `c102b7494`.
 
 ## 2026-12-17
 
