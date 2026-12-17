@@ -1025,6 +1025,25 @@ func _check_ending_replies() -> void:
 		LocaleManager.set_language(lang)
 		reset_life(241)
 		var flags := GameState.flags
+		flags.full_story_ending_id = "jiyeon_man"
+		flags.jiyeon_stayed_as_selves = true
+		var reply := "old message\n" + P.line("oldReply") + "\nrest"
+		var saved := {"id":"jiyeon_man","description_if_known":{"jiyeon_stayed_as_selves":reply, "other":reply}}
+		for speech in [-1, 1, 0]:
+			GameState.event_log.clear()
+			if speech >= 0:
+				GameState.event_log.append(_applied(P.FOUR.VISITS.SEOUL, 165, speech))
+			var display := saved.duplicate(true)
+			P.close(display,{})
+			var answer := P.line("closeReply" if speech == 0 else "oldReply")
+			_expect(display.description_if_known.jiyeon_stayed_as_selves == "old message\n"+answer+"\nrest", "Seoul speech at ending "+lang)
+			_expect(display.description_if_known.other == reply, "changed other Jiyeon ending")
+		flags.jiyeon_left = true
+		var apart := saved.duplicate(true)
+		P.close(apart,{})
+		_expect(apart == saved, "speech after separation")
+		reset_life(241)
+		flags = GameState.flags
 		flags.full_story_ending_id = "with_daeun"
 		flags.daeun_married = true
 		flags.arc_daeun_wedding_day_seen = true

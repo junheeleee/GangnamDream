@@ -186,6 +186,15 @@ static func close(ending: Dictionary, book: Dictionary) -> void:
 	if GameState.turn < 240 or GameState.flags.get("full_story_ending_id") != id: return
 	var variants: Variant = ending.get("description_if_known")
 	if not variants is Dictionary: return
+	if id == "jiyeon_man":
+		const SPEECH := preload("res://systems/JiyeonSpeech.gd")
+		const TOGETHER := "jiyeon_stayed_as_selves"
+		if not GameState.flags.get(TOGETHER, false) or not SPEECH.close_now(): return
+		var reply: String = variants.get(TOGETHER, "")
+		var before := "\n" + line("oldReply") + "\n"
+		if reply.count(before) == 1:
+			variants[TOGETHER] = reply.replace(before, "\n" + line("closeReply") + "\n")
+		return
 	if id == "late_call":
 		var call := _call(book,_petition())
 		if call < 0 or EventManager.father_death_is_monotonic(): return
