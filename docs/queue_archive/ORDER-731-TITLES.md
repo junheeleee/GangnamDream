@@ -216,3 +216,5 @@
 위 범위에 content/events{,_en,_ja,_zh-CN,_zh-TW}/ng_plus_events.json 중 다은 도입, content/meta/full_game_localization.json 및 필요한 생성물, 필요시 scenes/fx/YearOneInvitation.gd와 관련 검사, docs/queue_active/ORDER-838.md를 포함한다. 언어별 원고 최종 검수 전에는 검수 브랜치에만 둔다.
 
 진행 중 두 곳을 더 재현했다. 과거 저장의 닫힌 장면을 보호하는 조건을 넣자 20주 문 앞에서 후속 장면을 기다리며 멈췄다. scenes/StoryMode.gd에서 현재 선택이 바꾼 표식을 읽는 시점을 FullStoryFlow와 일치시킨다. 92주에 헤어진 판에서 95주 카페 대화와 107주 회상까지 나와, 기존 범위의 재회·현재 연인 판정과 tools/arc_flow_sim.py, tools/EndingRouteIdentityCheck.gd에서 검증한다. 결말 순서와 금액은 유지한다.
+
+**[~] 12월 18일 후속 대화.** 수정해 다시 돌린 판에서 부산 예식장 사진을 본 103주 뒤 109주 서울 매장에 다은이 다시 출근했다. 24주에 재방문을 거절한 판도 81주에 같은 장면으로 들어갔다. 제목과 달리 현재 두 사람이 마주 보고 대화하는 사건이다. autoloads/EventManager.gd에서 이미 헤어졌거나 방문을 거절한 상태에 맞지 않는 후속 대화를 거르고 tools/EventDirectorCheck.gd에서 바로 뽑는 장면과 예약된 장면을 대조한다. 이별 소식, 결혼 사진, 혼자 떠올리는 기억은 보존한다.
