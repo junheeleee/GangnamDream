@@ -8,7 +8,7 @@ const BUS := "sinchon_bus_stop_distant_bus_night"
 
 
 static func pick(id: String) -> int:
-	return int(FILM.choice_receipt(id).get("choice_index", -1))
+	return CONSEQUENCES.pick(id)
 
 
 static func contract() -> int:
@@ -321,6 +321,22 @@ static func _margin(road: String, page: String, ending_id: String, father: Strin
 	return ""
 
 
+const ALBUM := preload("res://systems/SeoulAlbum.gd")
+
+
+static func _photograph() -> Dictionary:
+	# The player’s framed photo first, otherwise the earliest eligible shot.
+	# Use only per-save prints. Never pair an ex with a new partner.
+	var partner := CONSEQUENCES.FOUR.VISITS.partner()
+	var best := {}
+	var pin := ALBUM.book().get("display", "") as String
+	for photo in ALBUM.pages(240):
+		if photo.pid != "" and photo.pid != partner: continue
+		if photo.code == pin: return photo
+		best = photo
+	return best
+
+
 static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	const PATHS := preload("res://systems/LifePaths.gd")
 	var chosen := PATHS._chosen()
@@ -433,6 +449,19 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		if PATHS.book().get("pin", {}).get("road") == chosen and not first.has("trade_week"):
 			work["margin"] = _margin(chosen, page, id, father)
 	PATHS.present(shown, work)
+	# These are the last two notebook beats, before the uninterrupted finale.
+	# Add them after the optional fifth-shift prints to preserve image indices.
+	var thread := CONSEQUENCES.THREAD.ending(GameState.flags.get(CONSEQUENCES.BOOK, {}))
+	if not thread.is_empty():
+		var photo := _photograph()
+		if not photo.is_empty():
+			work["thread_photo"] = photo.code
+			work["thread_at"] = work.beats.size()
+			thread[0].title = ALBUM.date(photo.week) + "   " + ALBUM.place(photo.id)
+		for beat in thread:
+			work.beats.append(beat.line)
+			work.images.append(CONSEQUENCES.HOME)
+			work.titles.append(beat.title)
 	return shown
 
 

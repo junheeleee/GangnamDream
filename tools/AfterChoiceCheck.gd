@@ -216,6 +216,9 @@ func _saturday() -> void:
 			var slot := 1 if road == "solo" else 0
 			_expect(AFTER.commit(163,FOUR.PLAN,slot) == FOUR.line(road+"_start"), "plan " + road)
 			_expect(AFTER.commit(163,FOUR.PLAN,slot) == "", "duplicate plan")
+			if road == "job":
+				# A pre-update Saturday keeps its generic instructions and result.
+				GameState.flags[AFTER.BOOK][FOUR.PLAN].erase("case")
 			GameState.turn = FOUR.WEEKS[road][0]
 			if road == "job":
 				GameState.flags.job_started_turn = 165

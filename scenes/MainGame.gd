@@ -22443,9 +22443,16 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 		title = _ending_work.titles[_ending_finale_beat_index]
 	var keepsake: String = _ending_work.get("keepsake", "") if _ending_finale_beat_index == _ending_work.get("keepsake_index", 0) else ""
 	if _fifth_print() != "": keepsake = _fifth_print()
-	if keepsake != "":
+	var photograph := {}
+	if _ending_finale_beat_index == _ending_work.get("thread_at", -1):
+		photograph = LIFE_REVIEW.ALBUM.read(_ending_work.thread_photo, 240)
+	if keepsake != "" or not photograph.is_empty():
 		var print_view := TextureRect.new()
-		print_view.texture = LIVING.PATHS.PRINTS.picture(keepsake, true)
+		if not photograph.is_empty():
+			_ending_add_finale_cg(canvas, art)
+			print_view.texture = LIFE_REVIEW.ALBUM.crop(photograph.id, photograph.pos)
+		else:
+			print_view.texture = LIVING.PATHS.PRINTS.picture(keepsake, true)
 		print_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		print_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		print_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
