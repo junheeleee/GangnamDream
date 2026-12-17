@@ -2,15 +2,15 @@
   {
     "id": "callback_daeun_deferred_silence",
     "title": "Daeun's Last Message",
-    "description": "He once said 'I'll treat you better once I'm in Gangnam.' When was that, exactly?\nToday a text arrived from Daeun.\n'I'm moving back to Busan next month. Met someone good. Take care of yourself.'",
+    "description": "Daeun sent him a text.\n\n“I’m moving back to Busan this month. I’m seeing someone now. Take care, {name}.”\n\n“I can do more for you once I get to Gangnam.”\n\nWhen he’d said that, he’d been relieved she hadn’t asked how much longer he wanted her to wait.",
     "choices": [
       {
-        "text": "Send a congratulatory reply",
-        "result_text": "'Good for you. Be happy.'\nAfter sending it, he stared at the screen for a long time.\nGangnam is still far. And Daeun is in Busan."
+        "text": "Congratulate her",
+        "result_text": "“I’m glad to hear it. Have a safe trip back.”\n\nOnly after he’d sent it did he notice he’d left out the part he meant to say. He sent one more line.\n\n“Congratulations, Daeun.”"
       },
       {
         "text": "Call her",
-        "result_text": "It rang three times.\nNo answer.\nA text came. 'Take care :)'\nThat little emoji stayed in his eyes longer than it should have."
+        "result_text": "It rang three times before the call cut out. Another text came through.\n\n“Take care :)”\n\nThe same goodbye, this time with a smiley at the end."
       }
     ]
   },

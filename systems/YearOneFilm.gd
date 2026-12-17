@@ -337,6 +337,9 @@ static func with_busan_memory(id: String, source: String) -> String:
 	if id != "arc_daeun_year5_apart":
 		return source
 	var choice := int(choice_receipt("arc_daeun_year3_apart").get("choice_index", -1))
+	# A long-running save may retain only the compact fact for this scene.
+	if choice not in [0, 1]:
+		choice = preload("res://systems/StoryVisits.gd").chose("arc_daeun_year3_apart")
 	var paragraphs := source.split("\n\n")
 	if choice not in [0, 1] or paragraphs.size() < 3:
 		return source

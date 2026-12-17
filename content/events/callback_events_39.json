@@ -49,7 +49,8 @@
   },
   {
     "id": "callback_daeun_married_echo",
-    "title": "SNS에서 봤다",
+    "direction": {"amb": "duck"},
+    "title": "그날 사진",
     "background": "current_housing",
     "portrait": "player_tired",
     "category": "story",
@@ -62,26 +63,26 @@
     },
     "tags": ["callback", "daeun", "story"],
     "cooldown": 999,
-  "description": "몇 달이 지났다.\n\n그 사진이 가끔 떠오른다. 웨딩드레스. 환하게 웃는 얼굴.\n\n{name}은 그 사람을 미워하지는 않는다.\n그냥 그 웃음이 이제 자기 기억 바깥의 삶에 속한다는 사실이 낯설었다.\n\n자기도 그렇게 웃을 수 있는 날이 올까.",
+  "description": "부산 예식장 사진을 본 지 몇 달이 지났다.\n\n불을 끄고 누운 {name}은 사진 속 다은을 떠올렸다. 흰 면사포 밑에서 웃던 얼굴이 눈을 감아도 또렷했다.\n\n신랑은 어떻게 생겼더라.\n\n다은 옆에 서 있던 사람인데 얼굴이 영 생각나지 않았다.",
     "choices": [
       {
-        "text": "잘 됐다. 진심으로.",
+        "text": "다은이 잘 지내길 빈다",
         "effects": {
           "mental": 4,
           "social_skill": 1
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "진심인지 계속 스스로 물어봤는데, 오늘은 진심인 것 같았다.\n\n각자의 종착지가 다른 거다.\n그 사람이 거기 닿은 거고, {name}은 아직 가는 중이다."
+        "result_text": "“저렇게 자주 웃게 해 줘요.”\n\n{name}은 말을 해 놓고 피식 웃었다. 얼굴도 기억 안 나는 신랑한테 부탁까지 하고 있었다."
       },
       {
-        "text": "그냥 폰을 닫았다",
+        "text": "사진을 다시 찾아보려다 그만둔다",
         "effects": {
           "mental": -5
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "그게 전부였다.\n\n좋아요도 안 눌렀고, 댓글도 안 달았다. 닫았다.\n\n그 사람은 잘 살고 있다. {name}도 살고 있다. 지금은 그것만 생각하기로 했다."
+        "result_text": "{name}은 휴대폰을 켰다. 어두운 방에서 화면이 유난히 밝았다.\n\n검색창에 손가락을 대자 자판이 올라왔다. 한 글자도 치지 않고 화면을 껐다."
       }
     ]
   },

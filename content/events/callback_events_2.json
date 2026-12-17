@@ -1,8 +1,11 @@
 [
   {
     "id": "callback_daeun_deferred_silence",
+    "background": "current_housing",
+    "portrait": "player_tired",
+    "direction": {"amb": "duck"},
     "title": "다은의 마지막 메시지",
-    "description": "\"강남 가면 더 잘해줄 수 있다\"고 했던 말이 있다. 그게 언제였더라.\n오늘 다은에게서 문자가 왔다.\n'저 이번 달에 부산 내려가요. 좋은 사람 생겼어요. 잘 지내세요.'",
+    "description": "다은에게서 문자가 왔다.\n\n“저 이번 달에 부산 내려가요. 요즘 만나는 사람이 있어요. {name}씨도 잘 지내세요.”\n\n‘강남 가면 더 잘해 줄 수 있어요.’\n\n그 말을 했을 때 다은이 얼마나 더 기다려야 하냐고 묻지 않아서 다행이라고 생각했다.",
     "category": "relationship",
     "rarity": "rare",
     "weight": 0.8,
@@ -19,7 +22,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "축하 답장을 보낸다",
+        "text": "축하한다고 답한다",
         "effects": {
           "mental": -13
         },
@@ -27,7 +30,7 @@
           "daeun_moved_on_accepted"
         ],
         "follow_up_event": "",
-        "result_text": "'잘됐네요. 잘 살아요.'\n보내고 나서 한참 폰을 내려다봤다.\n강남은 아직 멀다. 그리고 다은은 부산에 있다."
+        "result_text": "“잘됐네요. 부산 조심히 내려가요.”\n\n보내고 보니 축하한다는 말을 빼먹었다. 한 줄 더 보냈다.\n\n“축하해요, 다은씨.”"
       },
       {
         "text": "전화를 건다",
@@ -38,7 +41,7 @@
           "daeun_last_call"
         ],
         "follow_up_event": "",
-        "result_text": "신호가 세 번 갔다.\n받지 않았다.\n문자가 왔다. '잘 지내요 :)'\n그 이모티콘이 이상하게 오래 눈에 남았다."
+        "result_text": "신호가 세 번 가고 전화가 끊겼다. 곧 문자가 한 통 더 왔다.\n\n“잘 지내세요 :)”\n\n아까와 같은 인사였다. 이번엔 끝에 웃는 얼굴이 하나 붙었다."
       }
     ]
   },

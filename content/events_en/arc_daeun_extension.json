@@ -24,15 +24,15 @@
   {
     "id": "arc_daeun_year3_apart",
     "title": "Wedding Photo",
-    "description": "A social-media alert appeared late at night. One of Daeun's friends had posted photographs from a wedding hall in Busan. {name} scrolled without thinking, then stopped at the second image.\n\nDaeun stood at the center of the flowers in a wedding dress. She was not a guest beside the bride. She was the bride. When he enlarged the image, the familiar narrowing of her eyes when she smiled met the unfamiliar white veil.\n\nWhen they first met, she had handed him triangle kimbap across a convenience-store counter in Seoul. Now she stood at the center of a life he did not know.",
+    "description": "A notification popped up late that night. A friend of Daeun’s had posted photos from a wedding hall in Busan.\n\nThe first was a group shot. {name} looked for Daeun in the back row. When he saw the second photo, he went back to the first.\n\nThere she was in the front, in a white wedding dress.\n\nIn the second, a friend had slipped under Daeun’s veil. Their foreheads touched, and they were laughing so hard their eyes had squeezed shut.",
     "choices": [
       {
-        "text": "Liked it. Genuinely glad for her.",
-        "result_text": "{name} pressed the heart. The count rose by one; Daeun kept smiling in the photograph. He said, \"I'm glad,\" under his breath and closed the app.\n\nOnce, it would have taken longer to produce those words. This time the congratulations arrived first and the ache followed.\n\nThe phone went dark, but the white dress lingered in his palm for a moment."
+        "text": "Like the photo",
+        "result_text": "The heart under the photo turned red.\n\n“I’m happy for her.”\n\n{name} zoomed in a little. When Daeun laughed, one eye still closed a moment before the other."
       },
       {
-        "text": "Closed the screen. Better not to see it.",
-        "result_text": "{name} scrolled past the photograph. The next post advertised impossible returns on a coin. He tried to read the figures as usual, but the words would not settle.\n\nHe closed the app and laid the phone facedown. It did not ring again for a while. Life would continue, and so would he.\n\nBefore he reopened the calculator, the dark screen belonged to no one's destination."
+        "text": "Close the app",
+        "result_text": "{name} closed the app and put his phone face down.\n\nA few minutes later he reached for it to check the time. The moment his fingers touched it, he knew he’d go looking for that photo again. He tucked his hand back under the covers."
       }
     ]
   },
@@ -76,16 +76,16 @@
   },
   {
     "id": "arc_daeun_year5_apart",
-    "title": "Separate Arrivals",
-    "description": "When the light changed on Gangnam-daero, the crowd crossed all at once. Looking up at apartment lights reflected in a glass façade, {name} suddenly wondered what Daeun would say if she were here.\n\nThe voice that had offered him triangle kimbap across that convenience-store counter, years ago. The white dress in a Busan wedding photograph.\n\nThe time between belonged to each of them without explanation. Daeun was probably sharing a different dinner with someone else now.\n\nThe crossing signal ended. {name} stepped into the street half a beat after everyone else.",
+    "title": "The Crossing on Gangnam-daero",
+    "description": "At a crossing on Gangnam-daero, {name} caught his reflection in a shop window. His hair was sticking to his forehead. He brushed it back.\n\nHe remembered the glass door of the convenience store where he’d gone to buy triangle kimbap before dawn, and Daeun’s face on the other side.\n\nThe light turned green. {name} crossed with the crowd.",
     "choices": [
       {
-        "text": "Each got there. Glad she's okay.",
-        "result_text": "They had simply arrived in different places. His road led here; Daeun's continued somewhere beyond a screen. Neither was wrong because they no longer crossed.\n\n{name} waited for the light to change. He hoped she was doing well. A figure passed across the glass door on the far side of the street.\n\nAs he walked beyond the signal, the apartment lights disappeared behind the buildings."
+        "text": "Say hello to her silently",
+        "result_text": "How have you been, Daeun?\n\nIt had been so long since he’d said her name that it felt strange even in his head.\n\nOn the other side of the street, {name} tried it again. This time his lips moved a little."
       },
       {
-        "text": "Thought about reaching out for a second, then didn't.",
-        "result_text": "{name} found Daeun's name in his contacts. Her profile photograph had changed several times since the wedding. He typed, \"How have you been?\" and erased it.\n\nA greeting sent while looking at Gangnam might arrive as a request to be admired. More than that, he no longer knew whether this was a door he had the right to open.\n\nHe pocketed the phone and stood alone. For a moment, the unsent sentence had weight inside his coat."
+        "text": "Draft a message to Daeun",
+        "result_text": "{name} stepped aside and opened his notes app.\n\n“Daeun, I’m in Gangnam right now.”\n\nHe’d meant to ask how she was. Instead he’d started by talking about himself.\n\nHe erased the line and put his phone away."
       }
     ]
   },
