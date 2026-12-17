@@ -129,8 +129,6 @@ func open() -> void:
 	AudioManager.play("card_shuffle")
 
 func _on_exit() -> void:
-	if not visible:
-		return
 	if wallet.pending:
 		return
 	if _phase == Phase.DEALING:
@@ -141,7 +139,8 @@ func _on_exit() -> void:
 	if commission_due > 0.0:
 		wallet.add_money(-commission_due)
 		wallet.add_log(_tr("바카라 커미션 정산 -%s", "Baccarat commission paid -%s") % wallet.amount(commission_due), "money")
-	if _rounds > 0:
+	# closed is emitted per exit request. Only a live table owns a visit.
+	if visible and _rounds > 0:
 		wallet.record_minigame_play("baccarat", _rounds)
 	set_process(false)
 	visible = false

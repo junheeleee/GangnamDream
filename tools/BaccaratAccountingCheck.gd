@@ -167,6 +167,7 @@ func _run_case(fixture: Dictionary) -> void:
 		var final_round: Dictionary = fixture["rounds"].back()
 		last_bets = (final_round["bets"] as Array).size() * CHIP
 	var last_phase: int = RESULT if not reopen else BETTING
+	var previous_rounds := MetaProgression.title_rounds("baccarat")
 	var due: float = _commission
 	_cash -= due
 	_commission = 0.0
@@ -179,7 +180,8 @@ func _run_case(fixture: Dictionary) -> void:
 	_table.call("_on_exit")
 	_record_step("repeat_exit", last_phase, last_bets, [])
 	_expect(_commission_logs() == commission_logs, "repeat exit added commission payment log")
-	# closed emits twice in the existing API; mastery re-recording is not repaired here.
+	# Keep both notifications, but only credit the rounds that were played.
+	_expect(MetaProgression.title_rounds("baccarat") == previous_rounds + _rounds, "repeat exit credited extra rounds")
 	_expect(_closed_signals == 2, "existing closed signal count changed")
 	var expected_logs: Array = []
 	if due > 0:
