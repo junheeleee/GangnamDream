@@ -118,10 +118,11 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 	if week in [229,231,236]:
 		var paper := _petition()
 		if paper.get("night") != week or FOUR.VISITS.channel("mother", week) == "": return {}
+		var variant := "" if paper.source == 0 else str(paper.source)
 		var opening := line("ink"+str(paper.source))
 		if paper.at != week: opening = line("later")+"\n\n"+opening
 		return {"id":FAMILY, "bg":"current_housing", "source":paper.source, "at":paper.at,
-			"text":opening+"\n\n"+line("voice"), "choices":[line("say"),line("keep")]}
+			"text":opening+"\n\n"+line("voice"+variant), "choices":[line("say"+variant),line("keep"+variant)]}
 	if week == 235:
 		var offer := _job(235)
 		var contact := _contact(book)
@@ -143,7 +144,8 @@ static func result(day: Dictionary, pick: int, record: Dictionary) -> String:
 			return line("directDone" if pick == 0 else "logDone")
 		FAMILY:
 			record.at = day.at
-			return line("sayDone" if pick == 0 else "keepDone")
+			var variant := "" if day.source == 0 else str(day.source)
+			return line(("sayDone" if pick == 0 else "keepDone")+variant)
 		HANDOVER:
 			record.via = day.via
 			return line(("handDone" if day.via == 0 else "countDone")+str(pick))

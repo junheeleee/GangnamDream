@@ -397,5 +397,75 @@
     "ja": "「何も見てないよ」",
     "zh-CN": "“没看什么。”",
     "zh-TW": "「沒看什麼。」"
+  },
+  "voice1": {
+    "ko": "“누가 니 아버지 얘기 하더나? 목소리가 꼭 그때 같다.”",
+    "en": "“Did somebody bring up your dad? You sound just like you did back then.”",
+    "ja": "「誰かお父さんの話でもしたの。あの頃と同じ声だよ」",
+    "zh-CN": "“有人提你爸了？你这声音跟那时候一模一样。”",
+    "zh-TW": "「有人提你爸了？你這聲音跟那時候一模一樣。」"
+  },
+  "say1": {
+    "ko": "내가 서명을 거절했다고 말한다",
+    "en": "Tell Mom he refused to sign",
+    "ja": "署名を断ったと伝える",
+    "zh-CN": "告诉妈妈自己拒绝签字了",
+    "zh-TW": "告訴媽媽自己拒絕簽名了"
+  },
+  "keep1": {
+    "ko": "아버지 얘기는 끊고 나서 혼자 녹음한다",
+    "en": "Hang up before recording the part about Dad",
+    "ja": "父の話は切った後で録音する",
+    "zh-CN": "挂了再自己录下爸爸那段",
+    "zh-TW": "掛了再自己錄下爸爸那段"
+  },
+  "sayDone1": {
+    "ko": "“안 된다고 했어요. 근데 그 사람이 아버지는…”\n“잠깐만. 니가 뭐라 캤는지부터 좀 들어 보자.”",
+    "en": "“I said no. But he said Dad…”\n“Wait. Tell me what you said first.”",
+    "ja": "「断ったよ。でもあの人が父さんはって…」\n「待って。あんたが何て言ったか先に聞かせて」",
+    "zh-CN": "“我说不行。可他说爸……”\n“等一下。先让妈听听你是怎么说的。”",
+    "zh-TW": "「我說不行。可是他說爸……」\n「等一下。先讓媽聽聽你是怎麼說的。」"
+  },
+  "keepDone1": {
+    "ko": "녹음을 켠 지 사십 초가 지나서야 그 사람 말을 그대로 옮겼다. 아버지 흉내를 내는 것 같아서 다시 듣지는 못했다.",
+    "en": "Forty seconds into the recording he repeated the man’s words. He sounded too much like Dad to play it back.",
+    "ja": "録音を始めて四十秒後にやっとあの言葉を繰り返した。父のまねをしているようで聞き返せなかった。",
+    "zh-CN": "录了四十秒他才复述出那人的原话。听着像在学爸爸说话，他没敢回放。",
+    "zh-TW": "錄了四十秒他才複述出那人的原話。聽著像在學爸爸說話，他沒敢重播。"
+  },
+  "voice2": {
+    "ko": "“내일 저녁에 전화해도 되나?”\n봉투를 식탁에 올려놓자 안에서 펜이 굴렀다.",
+    "en": "“Can I call tomorrow evening?”\nA pen rolled inside the envelope as he put it on the table.",
+    "ja": "「明日の晩、電話してもいい？」\n食卓に置いた封筒の中でペンが転がった。",
+    "zh-CN": "“明晚能给你打电话吗？”\n信封放上桌，里面的笔滚了一下。",
+    "zh-TW": "「明晚能打給你嗎？」\n信封放上桌，裡面的筆滾了一下。"
+  },
+  "say2": {
+    "ko": "아직 답을 못 한 탄원서 얘기를 한다",
+    "en": "Explain why he hasn’t answered the petition",
+    "ja": "嘆願書の返事を保留したと話す",
+    "zh-CN": "说起还没答复的请愿书",
+    "zh-TW": "說起還沒答覆的陳情書"
+  },
+  "keep2": {
+    "ko": "내일 통화하기로 하고 할 말을 녹음해 본다",
+    "en": "Arrange a call and record what to say",
+    "ja": "明日の約束をして話す内容を録音する",
+    "zh-CN": "约好明天再聊，先录下想说的话",
+    "zh-TW": "約好明天再聊，先錄下想說的話"
+  },
+  "sayDone2": {
+    "ko": "“엄마, 제가 결정하기 전에 한 번만 같이 읽어 주실래요?”\n“지금 읽어도 된다. 안경 옆에 있다.”",
+    "en": "“Mom, could you read it with me before I decide?”\n“Now’s fine. My glasses are right here.”",
+    "ja": "「決める前に一緒に読んでくれる？」\n「今でもいいよ。眼鏡もここにあるし」",
+    "zh-CN": "“妈，我决定之前，能陪我读一遍吗？”\n“现在就行。眼镜在手边呢。”",
+    "zh-TW": "「媽，我決定之前，能陪我讀一遍嗎？」\n「現在就行。眼鏡就在旁邊。」"
+  },
+  "keepDone2": {
+    "ko": "녹음 시간이 사십 초를 넘겼다. “엄마, 저 아직 이름 안 썼어요.”\n그 말부터 해 두면 엄마도 놀라지 않을 것 같았다.",
+    "en": "Forty seconds ticked by. “Mom, I haven’t signed anything yet.”\nMaybe she wouldn’t be so alarmed if he led with that.",
+    "ja": "録音が四十秒を過ぎた。「母さん、まだ署名してないよ」\nそう切り出せば驚かせずに済みそうだった。",
+    "zh-CN": "录音过了四十秒。“妈，我还没签呢。”\n先说这个，妈妈应该就不会吓一跳了。",
+    "zh-TW": "錄音過了四十秒。「媽，我還沒簽呢。」\n先說這個，媽媽應該就不會嚇一跳了。"
   }
 }

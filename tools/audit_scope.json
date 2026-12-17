@@ -4997,7 +4997,7 @@
       "why": "승계 후 실제 선택, 사별, 재취업, 인계, 후일담의 일치",
       "paths": [
         "systems/AfterChoice.gd*", "systems/FourthYear.gd*", "locale/fourth_year.json", "systems/LifeThreads.gd*", "locale/life_threads.json",
-        "systems/FifthPromises.gd*", "locale/fifth_promises.json", "systems/YearFiveChoices.gd", "locale/after_choice.json", "systems/CareerYears.gd",
+        "systems/Sunday.gd*", "locale/sunday.json", "systems/FifthPromises.gd*", "locale/fifth_promises.json", "systems/YearFiveChoices.gd", "locale/after_choice.json", "systems/CareerYears.gd",
         "systems/LifeReview.gd", "scenes/MainGame.gd", "scenes/StoryMode.gd",
         "tools/AfterChoiceCheck.*"
       ]
@@ -5011,11 +5011,11 @@
       "paths": [
         "systems/LifeReview.gd", "systems/LifeDecisions.gd", "locale/life_review.json", "assets/shaders/ending_caption_scrim.gdshader",
         "systems/FourthYear.gd*", "locale/fourth_year.json", "systems/LifeThreads.gd*", "locale/life_threads.json",
-        "systems/FifthPromises.gd*", "locale/fifth_promises.json", "systems/YearFiveChoices.gd",
+        "systems/Sunday.gd*", "locale/sunday.json", "systems/FifthPromises.gd*", "locale/fifth_promises.json", "systems/YearFiveChoices.gd",
         "systems/LifePaths.gd", "locale/life_paths.json",
         "scenes/ui/JanuaryReceipt.gd", "scenes/ui/Evening*.gd", "assets/shaders/evening_eyewear.gdshader", "assets/shaders/evening_eyewear.gdshader.uid", "scenes/ui/Seoul*.gd", "systems/Seoul*.gd", "locale/seoul*.json", "systems/Evening*.gd", "locale/evening.json",
         "systems/LivingBudget.gd", "scenes/ui/FreeActivities.gd", "scenes/MainGame.gd",
-        "scenes/fx/DaeunAfterCredits.gd*", "systems/LifePrints.gd", "assets/cg/life/daeun_rain.png*", "assets/cg/life/daeun_sleeve.png*",
+        "scenes/fx/DaeunAfterCredits.gd*", "systems/LifePrints.gd", "assets/cg/life/sunday.png*", "assets/cg/life/daeun_rain.png*", "assets/cg/life/daeun_sleeve.png*",
         "autoloads/GameState.gd", "tools/LifeReviewCheck.*"
       ]
     },

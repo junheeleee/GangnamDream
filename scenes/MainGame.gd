@@ -22218,6 +22218,7 @@ func _show_ending(ending_id: String) -> void:
 func _ending_show_page(page_index: int) -> void:
 	if _ending_data.is_empty():
 		return
+	_ending_postscript = false
 	_ending_page_index = clampi(page_index, 0, ENDING_PAGE_COUNT - 1)
 	if _ending_work.has("fifth_start"):
 		BGMPlayer.ending_interlude(_ending_page_index == 0 and _fifth_print() != "", _ending_data.id)
@@ -22410,7 +22411,9 @@ func _ending_change_major(delta: int) -> void:
 				_ending_finale_beat_index -= 1
 				_ending_show_page(0)
 			return
-		if _ending_page_index == 1:
+		if _ending_postscript:
+			_ending_show_page(1)
+		elif _ending_page_index == 1:
 			_ending_finale_beat_index = maxi(0, _ending_finale_beats.size() - 1)
 			_ending_show_page(0)
 		else:
@@ -22430,7 +22433,7 @@ func _fifth_print() -> String:
 	return _ending_work.fifth_images[offset] if offset >= 0 and offset < _ending_work.fifth_images.size() else ""
 
 
-func _ending_add_finale_stage(parent: VBoxContainer) -> void:
+func _ending_add_finale_stage(parent: VBoxContainer, shot: Dictionary = {}) -> void:
 	var frame := PanelContainer.new()
 	frame.custom_minimum_size = Vector2(0, 600)
 	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -22454,7 +22457,26 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	var photograph := {}
 	if _ending_finale_beat_index == _ending_work.get("thread_at", -1):
 		photograph = LIFE_REVIEW.ALBUM.read(_ending_work.thread_photo, 240)
-	if not photograph.is_empty():
+	if not shot.is_empty():
+		title = shot.title
+		var photo := TextureRect.new()
+		var crop := AtlasTexture.new()
+		crop.atlas = preload("res://assets/cg/life/sunday.png")
+		var cell: int = shot.cell
+		var size := crop.atlas.get_size() * 0.5
+		crop.region = Rect2(Vector2(cell % 2, cell >> 1) * size, size).grow(-3)
+		crop.filter_clip = true
+		photo.texture = crop
+		photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		photo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		canvas.add_child(photo)
+		photo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		photo.anchor_bottom = 0.78
+		if not SaveManager.get_setting("reduce_motion", false):
+			photo.modulate.a = 0.0
+			photo.create_tween().tween_property(photo, "modulate:a", 1.0, 0.48)
+	elif not photograph.is_empty():
 		_ending_add_finale_cg(canvas, art)
 		_ending_add_album_print(canvas, photograph)
 	elif keepsake != "":
@@ -22506,6 +22528,7 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	text_box.add_child(title_label)
 	var beat_text := _ending_finale_beats[_ending_finale_beat_index] \
 			if not _ending_finale_beats.is_empty() else ""
+	if not shot.is_empty(): beat_text = shot.text
 	text_box.add_child(_wrap_label(
 			beat_text, 20,
 			_moral_hex(_moral_text_accent(Color(UIStyle.C_TEXT_PRIMARY), 0.01))))
@@ -22628,9 +22651,21 @@ func _ending_build_credits_page() -> void:
 
 const WALK_HOME_FILM := preload("res://scenes/fx/DaeunAfterCredits.gd")
 var _walk_home_shown := false
+var _ending_postscript := false
 
 func _ending_leave_credits() -> void:
 	if has_node("DaeunAfterCredits"): return
+	# The still is part of the credits. Keep all six page numbers and the
+	# same confirm/trigger handler, including when returning from the ledger.
+	if not _ending_postscript:
+		var shot := CONSEQUENCES.SUNDAY.cookie(_ending_id, GameState.flags.get(CONSEQUENCES.BOOK, {}))
+		if not shot.is_empty():
+			_ending_postscript = true
+			_clear_box(modal_body)
+			var page := _ending_page_root("ending_postscript")
+			_ending_add_finale_stage(page, shot)
+			_ending_add_navigation(page, _tr("장면 계속", "Continue Scene"), _ending_leave_credits, false, "", false)
+			return
 	if _should_show_drawer_truth():
 		_drawer_truth_shown = true
 		_play_drawer_truth_cut(_ending_resume_after_credits)
@@ -22639,7 +22674,7 @@ func _ending_leave_credits() -> void:
 		_walk_home_shown = true
 		WALK_HOME_FILM.play(self, _ending_finish_walk_home)
 		return
-	_ending_show_page(2)
+	_ending_resume_after_credits()
 
 func _ending_finish_walk_home() -> void:
 	if LIFE_REVIEW.walk_home(_ending_id):

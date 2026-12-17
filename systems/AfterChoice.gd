@@ -7,6 +7,7 @@ const BUDGET := preload("res://systems/LivingBudget.gd")
 const THREAD := preload("res://systems/LifeThreads.gd")
 const FOUR := preload("res://systems/FourthYear.gd")
 const FIFTH := preload("res://systems/FifthPromises.gd")
+const SUNDAY := preload("res://systems/Sunday.gd")
 const BOOK := "after_choice_v1"
 const MORNING_EVENT := "story_four_year"
 const HOME := "current_housing"
@@ -99,6 +100,7 @@ static func scene(week: int) -> Dictionary:
 			day.places = {0:crossing.bg, crossing.text.split("\n\n",false).size():day.bg}
 			day.text = crossing.text + "\n\n" + day.text
 	if day.is_empty(): day = _day(week)
+	if day.is_empty(): day = SUNDAY.scene(week,book)
 	if day.is_empty() or book.has(day.id): return {}
 	return day
 
@@ -408,6 +410,8 @@ static func commit(week: int, key: String, option: int) -> String:
 		next = text("short_0") + "\n\n" + text("short_confirm") + "\n\n" + text("short_pay") + "   " \
 			+ BUDGET.won(preload("res://systems/CareerLife.gd").starting_salary(DataRegistry.get_job("job_01")))
 		record["pending"] = true
+	elif key in SUNDAY.KEYS:
+		next = SUNDAY.result(day,option,record)
 	elif key in FIFTH.KEYS:
 		next = FIFTH.result(day, option, record)
 		if key == FIFTH.FAMILY and day.has("places"):
