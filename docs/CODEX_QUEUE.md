@@ -66,7 +66,7 @@
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
 | 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | [x] 패드·저장·복장·두컷·답장·Mac 보관·[장면](ART_AI_AUDIT.md#컷-연결)·[장소](ART_AI_AUDIT.md#장소-배경)·이동·[가족CG23](ART_AI_AUDIT.md#가족-방문과-식탁) |
-| 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | W93·부산 사진 · F3·F4 검수 |
+| 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | W85·W93·부산 · F3·F4 검수 |
 | 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 10경로·첫 선택 패드 확인 · 3플랫폼 · 외부 플레이 대기 |
 | 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | 10월 8판 · 사람 감상 |
 | 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | 공개 UI 검수 · 서울 금색 포커스 |
