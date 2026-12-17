@@ -43,8 +43,8 @@
     },
     "choices": [
       {
-        "text": "\"Dad, I never said it — but it was okay. All of it.\"",
-        "result_text": "The other end went quiet.\n\nFor a long time.\n\nThen Dad said something he'd never said in his life.\n\"...Thank you. And I'm sorry. Both.\"\n\n{name} looked at the ceiling. His eyes burned.\n\n\"Dad. Gangnam or not, I'm coming down soon. Let's eat together.\"\n\"...Yeah. Let's do that.\""
+        "text": "“Dad, I never got to tell you. I'm okay now.”",
+        "result_text": "For a while there was no answer.\n\n“Thank you. And I'm sorry.”\n\n{name} looked up at the ceiling. His eyes stung.\n\n“Dad, I'll come down soon. Let's have a meal together.”\n“Yeah. Let's do that.”"
       },
       {
         "text": "\"Is something wrong? Your voice sounds...\"",
@@ -378,39 +378,39 @@
   {
     "id": "arc_final_countdown",
     "title": "The Last Signature",
-    "description": "The last month of the fifth year. A few late lights were on outside the window, and {name} sat alone at the desk with the notebook open.\n\nThe first page held the 500,000 won he had started with and the 3 billion won goal, side by side. The asset screen already showed whether the current number was above or below it. {name} turned the screen face down and leafed through the notebook.\n\nBetween the amounts and dates were names. Money added and subtracted in a single column, but the time beside each name fit in no column at all.\n\nOne blank line was left on the last page. {name} looked down at it for a long time. Only one of three things could go there. \"I take responsibility.\" \"I count the names too.\" \"People come first.\"\n\nWriting one left no room for the other two. {name} was alone in the room.\n\n{name} held the tip of the black pen just above the blank line. A round bead of ink formed at the tip.",
+    "description": "The last month of the fifth year. A few windows were still lit outside. {name} sat at his desk with the notebook open.\n\nHe knew the two amounts on the first page by heart. The 500,000 won he'd arrived in Seoul with. “That's all I had when I came here.” Beside it, the goal of 3 billion won. {name} compared his balance on the asset screen with that goal, then turned the phone face down.\n\nAs {name} leafed through the notebook, he saw a date, an amount, a name. He could tell at a glance how much money had changed hands. “What did we talk about that day?”\n\nHow should he finish the book? He could sign his own name and take responsibility, or work out the gain or cost beside each name. A few people came to mind whose names he wanted to write before his own.\n\n{name} was alone in the room. The last page was empty. Leaving space at the bottom for a signature, {name} held the tip of the black pen just above the blank line.\n\nA round bead of ink formed at the tip.",
     "description_memory_if_known": {
       "m3_ledger_reasons_named": "The reasons written beside the figures on that first March page returned as people's names on the final page.",
       "m3_ledger_totals_only": "He reconciled the total first, as he had that first March. The names on the final page fit no column."
     },
     "description_if_moral": {
-      "black": "The last month of the fifth year. A few late lights were on outside the window, and {name} sat alone at the desk with the notebook open.\n\nThe first page held the 500,000 won he had started with and the 3 billion won goal, side by side. The asset screen already showed whether the current number was above or below it. {name} turned the screen face down and leafed through the notebook.\n\nBetween the amounts and dates were names. Money added and subtracted in a single column, but the time beside each name fit in no column at all.\n\nOne blank line was left on the last page. {name} looked down at it for a long time. Only one of three things could go there. \"The outcome is mine.\" \"The names entered here become costs too.\" \"I put people first.\" Under the second meaning, even a person's voice slid into the cost column.\n\nWriting one left no room for the other two. {name} was alone in the room.\n\n{name} held the tip of the black pen just above the blank line. A round bead of ink formed at the tip.",
-      "white": "The last month of the fifth year. A few late lights were on outside the window, and {name} sat alone at the desk with the notebook open.\n\nThe first page held the 500,000 won he had started with and the 3 billion won goal, side by side. The asset screen already showed whether the current number was above or below it. {name} turned the screen face down and leafed through the notebook.\n\nBetween the amounts and dates were names. Money added and subtracted in a single column, but the time beside each name fit in no column at all.\n\nOne blank line was left on the last page. {name} looked down at it for a long time. Only one of three things could go there. \"I take responsibility.\" \"I price the names too.\" \"I put people first.\" If the help he had received remained visible, the first and third could resemble each other, but they put the names in a different order.\n\nWriting one left no room for the other two. {name} was alone in the room.\n\n{name} held the tip of the black pen just above the blank line. A round bead of ink formed at the tip."
+      "black": "The last month of the fifth year. A few windows were still lit outside. {name} sat at his desk with the notebook open.\n\nHe knew the two amounts on the first page by heart. The 500,000 won he'd arrived in Seoul with. “That's all I had when I came here.” Beside it, the goal of 3 billion won. {name} compared his balance on the asset screen with that goal, then turned the phone face down.\n\nAs {name} leafed through the notebook, he saw a date, an amount, a name. He could tell at a glance how much money had changed hands. “What did we talk about that day?”\n\nThe outcome was his. Why sign anyone else's name? Even so, he kept adding up the gains and costs beside each name. Even his list of people to call came out in order of profit.\n\n{name} was alone in the room. The last page was empty. Leaving space at the bottom for a signature, {name} held the tip of the black pen just above the blank line.\n\nA round bead of ink formed at the tip.",
+      "white": "The last month of the fifth year. A few windows were still lit outside. {name} sat at his desk with the notebook open.\n\nHe knew the two amounts on the first page by heart. The 500,000 won he'd arrived in Seoul with. “That's all I had when I came here.” Beside it, the goal of 3 billion won. {name} compared his balance on the asset screen with that goal, then turned the phone face down.\n\nAs {name} leafed through the notebook, he saw a date, an amount, a name. He could tell at a glance how much money had changed hands. “What did we talk about that day?”\n\nThe decisions had been his and so was the responsibility. But he wanted the names of the people who had helped him in there too. He'd kept track of every cost he'd paid. Where should he put the hours they'd given him?\n\n{name} was alone in the room. The last page was empty. Leaving space at the bottom for a signature, {name} held the tip of the black pen just above the blank line.\n\nA round bead of ink formed at the tip."
     },
     "choices": [
       {
-        "text": "Sign only his own name, including responsibility for every choice.",
+        "text": "Sign my name and take responsibility for my decisions",
         "text_if_moral": {
-          "black": "Leave only his name. An outcome has one owner.",
-          "white": "Write his name without erasing the time he borrowed."
+          "black": "I did this. Sign my name alone",
+          "white": "Leave their names where they are and sign my own"
         },
         "result_text": "{name} slowly wrote his own name on the blank line. The old paper drank the ink a little at a time.\n\nHe didn't erase the dates and names on the earlier pages. He left the people who had helped him where they were, and took only the responsibility for the path that help had let him choose.\n\n{name} set down the pen and waited for the ink to dry. A few of the lights outside went out in the meantime."
       },
       {
-        "text": "Price even the names he borrowed. Push once more for the goal.",
+        "text": "Work out what I gained or lost from each relationship",
         "text_if_moral": {
-          "black": "Names are capital too. Use every remaining value.",
-          "white": "Write down the cost of what he borrowed, then push once more."
+          "black": "Write how much each person made me next to their name",
+          "white": "Include the time others gave me when I tally the costs"
         },
         "result_text": "{name} moved the names in the notebook into columns of gain and cost. Beside each name he wrote what he had gained, what he had lost, and the time he had borrowed.\n\nHe drew every arrow at the end of every line toward the 3 billion. Once different circumstances became the same unit, the voices grew small between the numbers.\n\n{name} wrote his own name large on the last line. When he closed the notebook, the arrows showed faintly through the cover."
       },
       {
-        "text": "Write the names of the people who called him back to himself.",
+        "text": "Write their names first and mine last",
         "text_if_moral": {
-          "black": "List the remaining contacts in the order they must be settled.",
-          "white": "Write the names that kept calling him back as a person."
+          "black": "List people in the order I'll call them, then sign my name",
+          "white": "Write the names of those who helped me before my own"
         },
-        "result_text": "{name} switched off the asset screen and copied the names from the earlier pages, one by one, beneath the blank line. Each time he copied a name, the last words he had shared with that person came to him first.\n\nHe wrote his own name last. It was an order that didn't pretend he had come alone.\n\n{name} put down the pen. Beside the silent phone, the page of names caught the lamplight."
+        "result_text": "{name} switched off the asset screen and copied the names from the earlier pages onto the last page. Each name brought back the last words he had shared with that person.\n\nHe wrote his own name last. He kept the side of his hand off the paper so he wouldn't smudge the name above it.\n\n{name} put down the pen. Beside the silent phone, the page of names caught the lamplight."
       }
     ]
   },

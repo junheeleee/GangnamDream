@@ -858,7 +858,7 @@
     "callback_shared_doubt_echo": {"body": {"lines": ["", "hyunsu", "", "hyunsu"]}},
     "callback_said_bye_hyunsu_echo": {"0": {"lines": ["hyunsu", ""]}, "1": {"lines": ["hyunsu", ""]}, "body": {"lines": ["", "", "hyunsu"]}},
     "callback_asked_hyunsu_next_echo": {"0": {"lines": ["hyunsu", ""]}, "1": {"lines": [""]}, "body": {"lines": ["", "", "hyunsu"]}},
-    "callback_asked_hyunsu_plan_echo": {"0": {"lines": ["hyunsu", ""]}, "1": {"lines": ["", ""]}, "body": {"lines": ["", "", "hyunsu"]}},
+    "callback_asked_hyunsu_plan_echo": {"0": {"lines": ["hyunsu", "", "hyunsu"]}, "1": {"lines": ["hyunsu", ""]}, "body": {"lines": ["", "hyunsu", "", "hyunsu"]}},
     "callback_called_hyunsu_scam_echo": {"0": {"lines": ["hyunsu"]}, "1": {"lines": [""]}, "body": {"lines": ["", "", "hyunsu"]}},
     "callback_rejected_rescue_job_echo": {"0": {"lines": ["player", ""]}, "1": {"lines": ["", "player"]}, "body": {"lines": ["", "", "goshiwon_owner"]}},
     "arc_job_vs_invest": {"0": {"lines": [""]}, "1": {"lines": ["boss"]}, "2": {"lines": ["boss"]}, "body": {"lines": ["", "boss", "", "boss", ""]}},

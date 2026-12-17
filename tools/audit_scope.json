@@ -3212,6 +3212,7 @@
         "tools/fixtures/minutes_digits_previous_fields.json",
         "tools/fixtures/geunyeo_names_previous_fields.json",
         "tools/fixtures/consistency_y1_previous_fields.json",
+        "tools/fixtures/sangchul_first_conversation_previous_fields.json",
         "content/meta/demo_localization_scope.json",
         "content/meta/demo_core_loop_v2.json",
         "content/meta/narrative_spine.json",

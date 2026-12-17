@@ -89,7 +89,7 @@
   },
   {
     "id": "callback_asked_hyunsu_plan_echo",
-    "title": "뭐 할 건지 물어본 것",
+    "title": "현수가 처음 맡은 장부",
     "background": "goshiwon_hallway",
     "portrait": "hyunsu",
     "category": "relationship",
@@ -102,10 +102,10 @@
     },
     "tags": ["callback", "hyunsu", "story"],
     "cooldown": 999,
-    "description": "현수가 고시원을 떠나던 날, {name}은 '뭐 할 건지 생각은 있어?'라고 물었었다.\n\n오늘 현수에게서 소식이 왔다.\n\n\"형, 그때 형이 물어봐준 거 생각하면서 — 진짜 계획을 세웠어요. 지금 그거 하고 있어요.\"",
+    "description": "현수에게서 문자가 왔다.\n\n“형, 저 고시원 나온다고 전화했을 때 기억나요? 장부 언제부터 맡냐고 물어보셨잖아요.”\n\n월요일부터라고 했다. 그날 밤 {name}은 수화기 너머로 프린터 돌아가는 소리를 들었다.\n\n“저 그날 연습하던 거 생각나서요.”",
     "choices": [
       {
-        "text": "\"잘됐다. 너 계획 세우는 거 보면 잘 풀릴 거야.\"",
+        "text": "“그때 프린터 소리까지 기억나.”",
         "effects": {
           "mental": 6,
           "social_skill": 1
@@ -117,10 +117,10 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"형 덕분에 막연한 걸 구체적으로 만들었어요.\"\n\n질문 하나가 누군가의 방향을 바꾼다.\n{name}은 그날 그냥 보내지 않고 물어본 게 다행이었다."
+        "result_text": "“그거 형한테도 들렸어요?”\n\n{name}이 그렇다고 하자 곧 답이 왔다.\n\n“저 그날 같은 거 몇 장을 뽑았는지 몰라요. 틀리면 또 뽑고, 또 틀리고.”"
       },
       {
-        "text": "\"나도 네 소식 들으니까 자극된다.\"",
+        "text": "“첫날엔 어땠어?”",
         "effects": {
           "mental": 5,
           "investment_skill": 1
@@ -132,7 +132,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "각자 다른 길에서, 서로의 전진이 동력이 됐다.\n\n현수가 자기 길을 찾았다는 소식이 {name}에게도 박차가 됐다."
+        "result_text": "“남의 돈이라 그런가, 금액 하나 입력하고 한참을 못 넘어갔어요.”\n\n{name}이 그다음은 좀 빨랐냐고 물었다. “더 걸렸죠. 위에 쓴 것부터 다시 읽었거든요.”"
       }
     ]
   },

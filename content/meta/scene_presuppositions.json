@@ -2536,7 +2536,7 @@
    "checks": [
     {
      "kind": "happened",
-     "quote": "아버지는 아직 입원 중이었고",
+     "quote": "아버지는 아직 입원 중이었다.",
      "require": [
       {
        "path": "seen",
@@ -4936,7 +4936,7 @@
    "checks": [
     {
      "kind": "alive",
-     "quote": "아버지의 짧은 숨이",
+     "quote": "아버지가 숨을 들이켜는 소리",
      "require": [
       {
        "path": "flags",
