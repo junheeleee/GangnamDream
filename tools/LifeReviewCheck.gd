@@ -34,6 +34,7 @@ func _ready() -> void:
 	_check_markets()
 	_check_trade_memory()
 	_check_diner_memory()
+	_check_ending_work()
 	_check_contract()
 	_check_paths()
 	_check_moving_day()
@@ -430,6 +431,66 @@ func _check_trade_memory() -> void:
 	GameState.flags[REVIEW.CONSEQUENCES.BOOK].fine.week = 245
 	_expect(REVIEW._opening("tradeEnd1", "ordinary_life").is_empty(), "invented decision")
 	LocaleManager.set_language(old)
+
+
+func _check_ending_work() -> void:
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var old := LocaleManager.language
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		reset_life(241)
+		GameState.investment_skill = 0
+		GameState.housing = "gosiwon"
+		GameState.current_job = {}
+		_check_work_panel(game, "", false, false)
+		var book := {"trial": {"road": "store"}, "open": {"pick": 0, "cost": PATHS.FEE.store, "week": 144}}
+		GameState.flags[PATHS.BOOK] = book
+		_check_work_panel(game, PATHS.line("storeRole"), false, false)
+		book.open.pick = 1
+		book.open.cost = 3000000
+		_check_work_panel(game, PATHS.line("storePartnerRole"), false, false)
+		book.exit = {"pick": 1}
+		_check_work_panel(game, PATHS.line("handoff"), true, false)
+		book.erase("exit")
+		book.closed = {"week": 190}
+		_check_work_panel(game, PATHS.line("handoff"), true, false)
+		GameState.current_job = DataRegistry.get_job("job_03").duplicate(true)
+		GameState.current_job.work_title = "mentor_office"
+		_check_work_panel(game, GameState.get_job_display_name(), false, false)
+		book.clear()
+		GameState.current_job = DataRegistry.get_job("job_11").duplicate(true)
+		book.transfer = {"pick": 0}
+		_check_work_panel(game, PATHS.line("handoff"), true, true)
+		book.clear()
+		GameState.flags.startup_exit = true
+		_check_work_panel(game, PATHS.line("earlyVenture"), true, true)
+		GameState.current_job = {}
+		_check_work_panel(game, PATHS.line("earlyVenture"), true, false)
+	LocaleManager.set_language(old)
+	game.free()
+
+
+func _check_work_panel(game: Object, value: String, result: bool, keep_job: bool) -> void:
+	var before: Dictionary = GameState.serialize().duplicate(true)
+	var record := PATHS.occupation_record()
+	var page := VBoxContainer.new()
+	game.call("_ending_stat_grid", page, record)
+	var pair := page.get_child(0).get_child(1)
+	var title := LocaleManager.ui("결과", "Result") if result else LocaleManager.ui("마지막 일", "Final Work")
+	var display := LocaleManager.ui("다음 일을 찾는 중", "Between jobs") if value.is_empty() else value
+	var context := LocaleManager.language + " " + display
+	_expect(PATHS.occupation() == value and pair.get_child(0).text == title and pair.get_child(1).text == display,
+		"lost work or mixed up the outcome " + context)
+	game.call("_ending_milestones", page, record.is_result)
+	var listed := 0
+	var job := LocaleManager.ui("마지막 일: %s", "Final work: %s") % GameState.get_job_display_name()
+	for label in page.find_children("*", "Label", true, false):
+		if label.text.ends_with(job): listed += 1
+	_expect(listed == int(keep_job), "repeated or omitted position " + context)
+	if not keep_job and not GameState.flags.get("startup_exit", false):
+		_expect(page.get_child_count() == 1, "empty milestones section " + context)
+	_expect(before == GameState.serialize(), "record changed save " + context)
+	page.free()
 
 
 func _check_contract() -> void:

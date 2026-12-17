@@ -22753,8 +22753,9 @@ func _ending_build_record_page() -> void:
 	page.add_child(_wrap_label(
 			_quote_ui(_ending_run_summary(_ending_id)), 14,
 			_moral_hex(_moral_text_accent(Color("#c8d0df"), 0.04))))
-	_ending_stat_grid(page)
-	_ending_milestones(page)
+	var occupation := LIVING.PATHS.occupation_record()
+	_ending_stat_grid(page, occupation)
+	_ending_milestones(page, occupation.is_result)
 	_ending_playstyle(page)
 	_ending_add_navigation(page, _tr("마지막 기록", "Final Record"), _ending_show_page.bind(5), true)
 
@@ -24101,7 +24102,7 @@ func _ending_record_observation() -> String:
 		"서울에 들고 온 50만원과 지난 5년의 선택이 이 마지막 장에 함께 남았다.",
 		"The 500,000 won he brought to Seoul and the choices he made over five years now share this final page.")
 
-func _ending_stat_grid(parent: Control):
+func _ending_stat_grid(parent: Control, occupation: Dictionary = LIVING.PATHS.occupation_record()):
 	var total = GameState.get_total_asset_value()
 	var reward_col := _moral_hex(_moral_text_accent(Color("#f0b429"), 0.05))
 	var good_col := _moral_hex(_moral_text_accent(Color("#34d399"), 0.04))
@@ -24110,11 +24111,11 @@ func _ending_stat_grid(parent: Control):
 		"body", GameState.health, condition_note)
 	var nights_metric := _core_loop_v2_condition_metric(
 		"nights", GameState.mental, condition_note)
-	var job_value := LIVING.PATHS.occupation()
+	var job_value: String = occupation.value
 	if job_value.is_empty(): job_value = _tr("다음 일을 찾는 중", "Between jobs")
 	var stats = [
 		[_tr("최종 자산", "Final Assets"), GameState.format_money(total), reward_col],
-		[_tr("마지막 일", "Final Work"), job_value, good_col],
+		[_tr("결과", "Result") if occupation.is_result else _tr("마지막 일", "Final Work"), job_value, good_col],
 		[_tr("살던 곳", "Home"),
 			GameState.get_presentation_home_display_name(), "#aab3c5"],
 		[str(body_metric.get("label", "")),
@@ -24130,32 +24131,35 @@ func _ending_stat_grid(parent: Control):
 	var grid = GridContainer.new()
 	grid.columns = 2
 	grid.set_meta("ending_record_facts", true)
-	grid.add_theme_constant_override("h_separation", 16)
-	grid.add_theme_constant_override("v_separation", 5)
+	grid.add_theme_constant_override("h_separation", 32)
+	grid.add_theme_constant_override("v_separation", 10)
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(grid)
+	var keys: Array[Label] = []
+	var key_width := 0.0
 	for s in stats:
-		var cell = HBoxContainer.new()
-		cell.add_theme_constant_override("separation", 6)
+		var cell := HBoxContainer.new()
+		cell.add_theme_constant_override("separation", 18)
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cell.custom_minimum_size = Vector2(0, 24)
+		cell.custom_minimum_size.y = 24
 		grid.add_child(cell)
-		var key_lbl = _label(str(s[0]), 14, "#9faebe")
+		var key_lbl := _label(str(s[0]), 16, UIStyle.Brand.GOLD)
 		key_lbl.clip_text = false
-		key_lbl.custom_minimum_size = Vector2(100, 0)
 		cell.add_child(key_lbl)
-		var value_lbl := _wrap_label(str(s[1]), 16, str(s[2]))
-		value_lbl.clip_text = false
-		value_lbl.custom_minimum_size = Vector2(96, 0)
-		value_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		value_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		keys.append(key_lbl)
+		key_width = maxf(key_width, key_lbl.get_combined_minimum_size().x)
+		var value_lbl := _wrap_label(str(s[1]), 17, str(s[2]))
+		value_lbl.custom_minimum_size.x = 96
 		cell.add_child(value_lbl)
+	for key in keys:
+		key.custom_minimum_size.x = key_width
 
-func _ending_milestones(parent: Control):
+
+func _ending_milestones(parent: Control, has_business_result: bool):
 	var f = GameState.flags
 	var milestones: Array = []
 	var job_name: String = GameState.get_job_display_name() if not GameState.current_job.is_empty() else ""
-	if not job_name.is_empty():
+	if has_business_result and not job_name.is_empty():
 		milestones.append(_tr("마지막 일: %s", "Final work: %s") % job_name)
 	var housing_labels = {
 		"oneroom": _tr("원룸 이사 성공", "Moved into a one-room"),
@@ -24184,23 +24188,17 @@ func _ending_milestones(parent: Control):
 		milestones.append(_tr("정계 진출", "Entered politics"))
 	if milestones.is_empty():
 		return
-	var ms_sep = HSeparator.new()
-	ms_sep.add_theme_color_override("color", Color("#252535"))
-	parent.add_child(ms_sep)
 	var heading := _tr("5년의 발자취", "Footsteps Across Five Years")
 	if FULL_STORY_FLOW.is_full_run() and GameState.turn < GameState.RUN_TURN_LIMIT:
 		heading = _tr("시간의 기록", "The Time Ledger")
-	parent.add_child(_label(heading, 12, "#aab3bf"))
+	_ending_notes_heading(parent, heading)
 	for m in milestones:
-		parent.add_child(_wrap_label("  · %s" % m, 12, "#7a8496"))
+		parent.add_child(_wrap_label("  · %s" % m, 16, UIStyle.Brand.PAPER))
 
 func _ending_playstyle(parent: Control):
 	# Meta archive progress and factual asset history remain visible here. Hidden
 	# route/tendency/stat classifiers never become a verdict on the player's life.
-	var ps_sep = HSeparator.new()
-	ps_sep.add_theme_color_override("color", Color("#252535"))
-	parent.add_child(ps_sep)
-	parent.add_child(_label(_tr("다시 볼 기록", "Records to Revisit"), 12, "#5a6075"))
+	_ending_notes_heading(parent, _tr("다시 볼 기록", "Records to Revisit"))
 	# 엔딩 도감 진행도 — 컴플리션 후크
 	var coll: Dictionary = MetaProgression.get_ending_collection_progress()
 	var coll_found: int = int(coll.get("found", 0))

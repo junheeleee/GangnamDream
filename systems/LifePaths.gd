@@ -414,11 +414,25 @@ static func earnings() -> int:
 
 
 static func occupation() -> String:
-	if pick("transfer") == 0: return line("handoff")
-	if working(): return line(trade()+("Role" if pick("open") == 0 else "PartnerRole"))
-	if GameState.flags.get("startup_exit",false): return line("earlyVenture")
-	if not GameState.current_job.is_empty(): return GameState.get_job_display_name()
-	if book().has("closed") or pick("exit") == 1: return line("handoff")
+	return occupation_record().value
+
+
+# A sale or handoff can take precedence while the last position is still on file.
+static func occupation_record() -> Dictionary:
+	if pick("transfer") == 0:
+		return {"value": line("handoff"), "is_result": true}
+	if working():
+		return {"value": line(trade()+("Role" if pick("open") == 0 else "PartnerRole")), "is_result": false}
+	if GameState.flags.get("startup_exit",false):
+		return {"value": line("earlyVenture"), "is_result": true}
+	if not GameState.current_job.is_empty():
+		return {"value": GameState.get_job_display_name(), "is_result": false}
+	if book().has("closed") or pick("exit") == 1:
+		return {"value": line("handoff"), "is_result": true}
+	return {"value": _independent_work(), "is_result": false}
+
+
+static func _independent_work() -> String:
 	if pick("trade2") >= 0 and _chosen() == "trade":
 		return line("tradeRole" if pick("trade2") == 0 else "marketRole")
 	if int(CREW.state().get("runs",0)) >= 4 and int(CREW.state().get("week",0)) >= GameState.turn - 12: return line("crewRole")
