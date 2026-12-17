@@ -417,3 +417,9 @@
 - 1280×800에서 두 대화와 세 연락을 조합한 장면 60건의 문구·그림·줄 잘림을 확인했다. 그중 실제 저장의 두 장면은 다섯 언어로 렌더링했다. 별도 ScreenshotQA ending-p0 한국어·영어 28장, LifeReviewCheck 저장 복원, 새 한국어 장면 검사와 영어 누출 검사 통과. 근거는 `build/jiyeonEvening846`의 `proved`, `stage.*`, `screens.*`, `p0ko.*`, `p0en.*`에 있다. 음악 전환은 코드와 조건 검증까지이며 연속 청취는 하지 않았다.
 
 다음 문제 두 가지를 재현했다. 투자 일지 제목 `tradeEnd0Title`이 지연과 대화하는 두 장면에도 붙어 있었다. 또 `race8`의 228주 선택 0과 첫 문자를 보여 주는 선택 2를 비교하니 본문은 달랐지만 다섯 언어에서 후일담 화면의 문구 25개가 전부 같았다. `family.json`의 save는 기존 저장, text는 조건 시험이다.
+
+### 매매 일지와 마지막 장면의 제목 · 2026-12-18
+
+[~] 착수 — [846](../queue_active/ORDER-846.md) F5·C6. 플레이어가 고른 수첩 제목은 투자 일지와 완주 기록에 유지하고, 독립된 결말 장면은 각자 원래의 제목을 쓰게 한다. ‘붉은 날까지’는 수익만 보여 달라는 요구를 거부하고 손실까지 공개한 선택이 드러나게 다섯 언어로 정리한다. 엔딩·업적·경제·저장 형식과 고정한 기념품은 바꾸지 않는다.
+
+만지는 파일은 locale/life_paths.json, systems/LifePaths.gd, scenes/MainGame.gd, tools/LifeReviewCheck.gd, CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 이번 묶음도 Claude 최종 문구 검수 전 main에 합치지 않는다.
