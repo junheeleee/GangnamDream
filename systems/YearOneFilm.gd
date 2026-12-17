@@ -213,6 +213,12 @@ static func opening_result(id: String, idx: int, source: String) -> String:
 
 # Live story only. A gallery replay must never borrow the current save's cash or motive.
 static func opening_page(id: String, source: String) -> String:
+	# The repeat visit already showed the doorway. In all five scripts the
+	# remaining three paragraphs start at the counter, with the 1+1 offer.
+	if id == DAEUN_FIRST and GameState.flags.get("daeun_entered_shop", false):
+		var counter := source.split("\n\n")
+		if counter.size() == 4:
+			return "\n\n".join(counter.slice(1))
 	if id == "story_pressure":
 		var meal: Variant = choice_receipt("story_prologue_meal").get("choice_index", -1)
 		var gap := roundi(GameState.get_housing_expense() - GameState.money)

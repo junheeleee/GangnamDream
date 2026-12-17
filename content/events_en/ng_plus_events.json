@@ -22,7 +22,7 @@
     "choices": [
       {
         "text": "Go inside",
-        "result_text": "A bell rang above the door as he pulled it open.\n\n“Welcome.”"
+        "result_text": "“Welcome.”\n\nThis time he tucked both hands into his pockets and gave a small nod."
       },
       {
         "text": "Walk past",

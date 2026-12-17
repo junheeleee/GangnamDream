@@ -202,12 +202,17 @@ func _check_first_track_window() -> void:
 	if doorway.get("choices", []).size() != 2:
 		_expect(false, "missing repeat shop decision")
 		return
+	var counter: Dictionary = DataRegistry.find_event(FILM.DAEUN_FIRST)
+	var original := str(counter.description)
+	_expect(FILM.opening_page(FILM.DAEUN_FIRST, original) == original, "first visit lost its opening")
 	var enter: Dictionary = doorway.choices[0]
 	_expect(GameState.apply_choice(doorway, enter), "enter shop")
 	_expect(FLOW._follow_up_id(enter) == FILM.DAEUN_FIRST, "shop skipped the counter")
 	_expect(not GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 0,
 		"opening the door alone granted a relationship")
-	var counter: Dictionary = DataRegistry.find_event(FILM.DAEUN_FIRST)
+	var inside: String = FILM.opening_page(FILM.DAEUN_FIRST, original)
+	_expect(inside != original and original.ends_with(inside) and "1+1" in inside,
+		"repeat introduction entered twice or skipped the offer")
 	_expect(GameState.apply_choice(counter, counter.choices[0]), "counter introduction")
 	_expect(GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 8,
 		"counter reward was missing or doubled")

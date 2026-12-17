@@ -111556,8 +111556,8 @@
         "target_sha256": "453b996f5751ce804c40693f77f1daae6810ce9916fc3f433ff07953bb7c17b6"
       },
       "events:arc_daeun_ng_meet:/choices/0/result_text": {
-        "source_sha256": "d2a2575da271f47248a53f5e5e181287c9060f2a332ea23e050946c362db6227",
-        "target_sha256": "44acc16af2c213fb3df21fcaad1f665044f7585db4d7a760700090c159012453"
+        "source_sha256": "d85b273ae1cac26bf978cbba6061aa2e2d947b2ea8080c99edd0ffbefa50e9a7",
+        "target_sha256": "94a1655f78fc6f2dff0bb1b46df73bf2f2e898a65ddab8321c5409090cde7303"
       },
       "events:arc_daeun_ng_meet:/choices/0/text": {
         "source_sha256": "8ca0648926f1d50d325d85ed16024ea678fc8ed5a282dcb58f5448fde7115987",
@@ -167930,8 +167930,8 @@
         "target_sha256": "3de691dcc59984bd017d9551d19283b219646d1071c747ce52c45fba26d83bb9"
       },
       "events:arc_daeun_ng_meet:/choices/0/result_text": {
-        "source_sha256": "d2a2575da271f47248a53f5e5e181287c9060f2a332ea23e050946c362db6227",
-        "target_sha256": "4437509225be613cc76f7ba6afd98783df1d8f3c4b1730f54a57f5a600b4cc60"
+        "source_sha256": "d85b273ae1cac26bf978cbba6061aa2e2d947b2ea8080c99edd0ffbefa50e9a7",
+        "target_sha256": "7a4c44abde69d51cd4f636d046ed57d92a9308b3c248ff750c0ce52a3bd28f42"
       },
       "events:arc_daeun_ng_meet:/choices/0/text": {
         "source_sha256": "8ca0648926f1d50d325d85ed16024ea678fc8ed5a282dcb58f5448fde7115987",
@@ -230512,8 +230512,8 @@
         "target_sha256": "946b55eacd8a7af655c3bee567d787a459e62ec7a72f1433269b0b1e69df3a9e"
       },
       "events:arc_daeun_ng_meet:/choices/0/result_text": {
-        "source_sha256": "d2a2575da271f47248a53f5e5e181287c9060f2a332ea23e050946c362db6227",
-        "target_sha256": "9d6c28f2c6a86bf791a32c16c0fb768ce7c1c43ea062a769463dfdd5113d42d9"
+        "source_sha256": "d85b273ae1cac26bf978cbba6061aa2e2d947b2ea8080c99edd0ffbefa50e9a7",
+        "target_sha256": "88f39483b9b32e1498e995ec06c078560374dd7b76c0e981e1ee1a6675874e46"
       },
       "events:arc_daeun_ng_meet:/choices/0/text": {
         "source_sha256": "8ca0648926f1d50d325d85ed16024ea678fc8ed5a282dcb58f5448fde7115987",
@@ -243865,7 +243865,7 @@
       }
     }
   },
-  "accepted_sha256": "9f60830c2844dfabbcff94e5f9e22f8452c1db1390ded61b12faee43b0dcb629",
+  "accepted_sha256": "dc57d808740420f6a9f86e0279a59c42787b3cf0e3ccb704a9bc85467e91e8f2",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

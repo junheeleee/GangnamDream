@@ -81,7 +81,7 @@
           "ng_committed_to_daeun",
           "daeun_entered_shop"
         ],
-        "result_text": "손잡이를 당기자 문 위에 달린 종이 울렸다.\n\n“어서 오세요.”",
+        "result_text": "“어서 오세요.”\n\n이번엔 두 손을 주머니에 넣고 고개만 살짝 숙였다.",
         "follow_up_event": "arc_daeun_01_meet",
         "follow_up_requires_flags": ["daeun_entered_shop"]
       },
