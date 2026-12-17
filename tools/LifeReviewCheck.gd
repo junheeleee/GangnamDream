@@ -22,6 +22,7 @@ func _ready() -> void:
 	_check_saturday()
 	_check_photographs()
 	_check_final_conversation()
+	_check_ending_replies()
 	await _check_caption_bounds()
 	_check_receipts()
 	_check_time_record()
@@ -1015,3 +1016,57 @@ func _check_caption_bounds() -> void:
 	_expect(shade_top > 0.0 and shade_top < 0.69, "shade did not follow long caption")
 	page.free()
 	game.free()
+
+func _check_ending_replies() -> void:
+	const A := REVIEW.CONSEQUENCES
+	const P := A.FIFTH
+	var old := LocaleManager.language
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		reset_life(241)
+		var flags := GameState.flags
+		flags.full_story_ending_id = "with_daeun"
+		flags.daeun_married = true
+		flags.arc_daeun_wedding_day_seen = true
+		flags.arc_daeun_wedding_night_seen = true
+		var original := {"id":"with_daeun","description_if_known":{"daeun_married":"question\n\nanswer"}}
+		for road in ["mother","daeun"]:
+			for pick in 2:
+				var book := {"saturday":{"week":154,"pick":0},"sat_plan":{"week":163,"pick":0,"road":road},
+					"sat_act":{"week":P.FOUR.WEEKS[road][0],"pick":1,"road":road},
+					"sat_return":{"week":219,"pick":pick,"road":road}}
+				var copy := original.duplicate(true)
+				P.close(copy,book)
+				var expected := P.line(("stove" if road == "mother" else "kitchen")+str(pick))
+				_expect(copy.description_if_known.daeun_married == "question\n\n"+expected, "changed marriage question "+road)
+				for marker in ["arc_daeun_wedding_day_seen","arc_daeun_wedding_night_seen","daeun_married"]:
+					flags[marker] = false
+					copy = original.duplicate(true)
+					P.close(copy,book)
+					_expect(copy == original,"marriage before "+marker)
+					flags[marker] = true
+				book.sat_return.week = 242
+				copy = original.duplicate(true)
+				P.close(copy,book)
+				_expect(copy == original,"future kitchen")
+		reset_life(241)
+		flags = GameState.flags
+		flags.full_story_ending_id = "late_call"
+		flags.sangchul_used_fully = true
+		flags.y5_far_refused_petition = true
+		GameState.event_log.append(_applied(P.YEAR.PETITION,229,1))
+		var train := {"id":"late_call","description_if_known":{"sangchul_used_fully":"train"}}
+		for call in 2:
+			var book := {P.FAMILY:{"week":229,"pick":call,"at":229,"source":1}}
+			var shown := train.duplicate(true)
+			P.close(shown,book)
+			_expect(shown.description_if_known.sangchul_used_fully == "train\n\n"+P.line("ride"+str(call)),"late call")
+			flags.father_passed = true
+			shown = train.duplicate(true)
+			P.close(shown,book)
+			_expect(shown == train, "late call after death")
+			flags.erase("father_passed")
+			book[P.FAMILY].source = 2
+			P.close(shown,book)
+			_expect(shown == train, "other petition in train")
+	LocaleManager.set_language(old)

@@ -16,6 +16,7 @@ func _ready() -> void:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
 	_saturday()
 	_check_threads()
+	_night_calls()
 	_continuity()
 	_promises()
 	_routes()
@@ -368,3 +369,87 @@ func _check_letters(topic: String) -> void:
 		book[T.STEPS[1]].pick = 1 - book[T.STEPS[1]].pick
 		_expect(T.ending(book).is_empty(), "changed privacy still recalled")
 	_expect(GameState.money == cash, "letters changed wallet")
+
+func _night_calls() -> void:
+	const P := AFTER.FIFTH
+	var old := LocaleManager.language
+	GameState.start_new_game()
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		for row in P.WORDS.data.values():
+			_expect(not str(row.get(lang,"")).strip_edges().is_empty(), "missing promise "+lang)
+		for mask in 36:
+			var offer := floori(mask / 4.0) % 3
+			var meeting := floori(mask / 12.0)
+			var method := mask & 1
+			var reply := (mask >> 1) & 1
+			var stem := "hand" if method == 0 else "count"
+			GameState.turn = 207
+			GameState.current_job = DataRegistry.get_job("job_03").duplicate(true)
+			GameState.flags.job_started_turn = 25
+			GameState.flags[AFTER.BOOK] = {}
+			GameState.career_contract_receipts = {"207":{"event_id":P.COVER,"choice_index":meeting}}
+			var first := AFTER.scene(207)
+			_expect(first.get("id") == P.CONTACT and P.line("meet"+str(meeting)) in first.get("text",""),"temporary role")
+			_expect(not AFTER.commit(207,P.CONTACT,method).is_empty() and AFTER.scene(207).is_empty(),"duplicate contact")
+			var book: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+			GameState.flags[AFTER.BOOK] = book
+			GameState.turn = 235
+			_expect(AFTER.scene(235).is_empty(),"premature handover")
+			GameState.career_contract_receipts["235"] = {"event_id":P.OFFER,"choice_index":offer}
+			GameState.flags.job_started_turn = 222
+			_expect(AFTER.scene(235).is_empty(),"new employer inherited a call list")
+			GameState.flags.job_started_turn = 25
+			if offer == 2: GameState.current_job = {}
+			var last := AFTER.scene(235)
+			_expect(last.get("choices") == [P.line(stem+"0"),P.line(stem+"1")],"wrong evidence "+stem)
+			_expect(P.line("door"+str(offer)) in last.get("text",""), "wrong job result")
+			_expect(AFTER.commit(235,P.HANDOVER,reply) == P.line(stem+"Done"+str(reply)), "wrong handover")
+			GameState.turn = 240
+			var notes := P.notes(book)
+			_expect(notes.size() == 1 and notes[0].text == P.line(stem+"End"+str(reply)),"lost handover")
+			if not book.has(P.CONTACT): continue
+			book[P.CONTACT].pick = 1-method
+			_expect(P.notes(book).is_empty(), "history changed underneath the answer")
+			book.erase(P.CONTACT)
+			_expect(P.notes(book).is_empty(), "old save acquired a handover")
+		_petition_call()
+	LocaleManager.set_language(old)
+	GameState.start_new_game()
+
+
+func _petition_call() -> void:
+	const P := AFTER.FIFTH
+	var prose: String = DataRegistry.find_event(P.YEAR.PETITION).description
+	for at in P.YEAR.PETITION_WEEKS:
+		for choice in 3:
+			for answer in 2:
+				for flag in P.YEAR.PETITION_FLAGS: GameState.flags.erase(flag)
+				GameState.event_log.clear()
+				GameState.event_log.append(_applied(P.YEAR.PETITION, at, choice))
+				var book := {"outside":{"week":134,"pick":1},"box":{"week":140,"pick":answer}}
+				GameState.flags[AFTER.BOOK] = book
+				GameState.turn = at
+				var extra := "earlier\n\n"+prose+"\n\nlater"
+				var changed := P.description(P.YEAR.PETITION,extra,book)
+				_expect(changed.begins_with("earlier") and changed.ends_with("later") and P.line("name" if answer == 0 else "question") in changed,"petition with earlier memory")
+				_expect(P.scene(at,book).is_empty(),"petition missing its actual decision")
+				GameState.flags[P.YEAR.PETITION_FLAGS[choice]] = true
+				var night: int = {229:229,230:231,231:231,232:236}[at]
+				GameState.turn = night
+				var day := AFTER.scene(night)
+				_expect(day.get("id") == P.FAMILY and P.line("ink"+str(choice)) in day.get("text",""),"petition day")
+				if at == 229:
+					_expect(day.get("places",{}).get(0) == "cafe" and AFTER.text("petition") in day.get("text",""),"missing crossing")
+				_expect(not AFTER.commit(night,P.FAMILY,answer).is_empty(),"missing phone reply")
+				if at == 229:
+					GameState.turn = 230
+					_expect(AFTER.scene(230).is_empty(),"return to cafe after going home")
+				GameState.turn = 240
+				var saved: Dictionary = JSON.parse_string(JSON.stringify(book))
+				var notes := P.notes(saved)
+				_expect(notes.size() == 1 and notes[0].text == P.line("unheard" if answer == 1 else "heard"+str(choice)), "wrong speaker after reload")
+				GameState.flags[P.YEAR.PETITION_FLAGS[(choice+1)%3]] = true
+				_expect(P.notes(saved).is_empty(),"contradictory petitions")
+	GameState.event_log.clear()
+	for flag in P.YEAR.PETITION_FLAGS: GameState.flags.erase(flag)
