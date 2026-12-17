@@ -489,6 +489,11 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 			work.titles.append(note.title)
 			work.images.append(CONSEQUENCES.HOME)
 		CONSEQUENCES.FIFTH.close(shown, decisions)
+		var extra := CONSEQUENCES.VISIT.ending(shown.get("id",""),decisions)
+		if not extra.is_empty():
+			work.beats.append(extra.text)
+			work.titles.append(extra.title)
+			work.images.append(CONSEQUENCES.HOME)
 		shown["notes_in_book"] = true
 	# These are the last two notebook beats, before the uninterrupted finale.
 	# Add them after the optional fifth-shift prints to preserve image indices.

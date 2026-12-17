@@ -8,6 +8,7 @@ const THREAD := preload("res://systems/LifeThreads.gd")
 const FOUR := preload("res://systems/FourthYear.gd")
 const FIFTH := preload("res://systems/FifthPromises.gd")
 const SUNDAY := preload("res://systems/Sunday.gd")
+const VISIT := preload("res://systems/ReturnVisit.gd")
 const BOOK := "after_choice_v1"
 const MORNING_EVENT := "story_four_year"
 const HOME := "current_housing"
@@ -100,6 +101,7 @@ static func scene(week: int) -> Dictionary:
 		if not crossing.is_empty():
 			day.places = {0:crossing.bg, crossing.text.split("\n\n",false).size():day.bg}
 			day.text = crossing.text + "\n\n" + day.text
+	if day.is_empty(): day = VISIT.scene(week,book)
 	if day.is_empty(): day = _day(week)
 	if day.is_empty(): day = SUNDAY.scene(week,book)
 	if day.is_empty() or book.has(day.id): return {}
@@ -341,11 +343,13 @@ static func _day(week: int) -> Dictionary:
 				return _scene(key, [key, key + str(i), key + "_end"], "library" if key == "counter" else HOME)
 		234:
 			if answer("place") >= 0:
-				return _scene("place_last", ["place_last"], "library")
+				return _scene("place_last", ["place_recall", "place_last"], "library")
 		237:
 			if answer("pocket") >= 0 and answer("change_return") >= 0 and _morning() != "":
+				var father := _morning()
+				if father == "stable" and FOUR.VISITS.channel("father",week) == "": father = "quiet"
 				return _scene("closing", ["closing", _part("pocket", "closing_lining", "closing_button"), "closing_end",
-					"closing_" + _morning(), "closing_last"])
+					"closing_" + father, "closing_last", _part("change_return", "closing_inside", "closing_outside")])
 	return {}
 
 
@@ -411,6 +415,8 @@ static func commit(week: int, key: String, option: int) -> String:
 		next = text("short_0") + "\n\n" + text("short_confirm") + "\n\n" + text("short_pay") + "   " \
 			+ BUDGET.won(preload("res://systems/CareerLife.gd").starting_salary(DataRegistry.get_job("job_01")))
 		record["pending"] = true
+	elif key in VISIT.KEYS:
+		next = VISIT.result(day,option,record)
 	elif key in SUNDAY.KEYS:
 		next = SUNDAY.result(day,option,record)
 	elif key in FIFTH.KEYS:
