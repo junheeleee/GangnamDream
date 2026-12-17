@@ -22790,6 +22790,7 @@ func _ending_build_collection_page() -> void:
 				WALK_HOME_FILM.PRINTS.label("album"), WALK_HOME_FILM.PRINTS.label("daeunEnd0Title")], 17, "#e9c889"))
 	else:
 		_ending_next_run_hints(right)
+		right.visible = right.get_child_count() > 0
 	var actions := HBoxContainer.new()
 	actions.custom_minimum_size = Vector2(0, 48)
 	actions.add_theme_constant_override("separation", 10)
@@ -24072,9 +24073,10 @@ func _ending_next_run_hints(parent: Control):
 	if total < 1_000_000_000.0 and GameState.investment_skill < 50:
 		hints.append(_tr("투자 기술을 먼저 키웠다면 결과가 달랐을까요?", "Would the result differ if you grew your investing skill first?"))
 
-	# NG+ 힌트 — 1회차에서 특정 경험을 하면 2회차 암시
-	var rc = MetaProgression.data.get("runs_completed", 0)
-	if rc == 0:
+	# The profile already counts this ending. A repeat save may also be
+	# opened without the original profile, so keep its own starting flags.
+	var runs := int(MetaProgression.data.get("total_runs", 0))
+	if runs <= 1 and not f.get("is_repeat_run", false) and not f.get("is_veteran_run", false):
 		if f.get("sangchul_truth_known", false) or f.get("father_confession_heard", false):
 			hints.append(_tr("다시 시작한다면, 임상철을 처음부터 다르게 대할 수 있을지 모른다...", "If you start over, maybe you can treat Im Sangchul differently from the start..."))
 		if _father_death_is_monotonic(f):

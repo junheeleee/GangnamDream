@@ -27,6 +27,7 @@ func _ready() -> void:
 	_check_receipts()
 	_check_time_record()
 	_check_run_card_months()
+	_check_first_run_hints()
 	_check_notebook()
 	_check_walk_home()
 	_check_shifts()
@@ -166,6 +167,47 @@ func _check_notebook() -> void:
 		_expect(REVIEW._opening("familyEnd0","ordinary_life").is_empty(), "invented memory")
 	LocaleManager.set_language("ko")
 	print("NOTEBOOK_OK rent=2 wishes=3 places=3 locales=5")
+
+
+func _check_first_run_hints() -> void:
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var original: Dictionary = MetaProgression.data.duplicate(true)
+	var language := LocaleManager.language
+	MetaProgression.data.total_runs = 0
+	reset_life(241)
+	GameState.investment_skill = 100
+	var flags := GameState.flags
+	flags.sangchul_truth_known = true
+	flags.father_passed = true
+	flags.daeun_let_her_go = true
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		# record_run has already counted the current life before the UI opens.
+		for row in [[1, false, 4], [2, true, 0], [2, false, 0], [0, true, 0], [0, false, 4]]:
+			MetaProgression.data.total_runs = row[0]
+			if row[1]: flags.is_repeat_run = true
+			else: flags.erase("is_repeat_run")
+			var box := VBoxContainer.new()
+			game.call("_ending_next_run_hints", box)
+			_expect(box.find_children("*", "Label", true, false).size() == row[2],
+				"first-run hint boundary " + lang + str(row))
+			box.free()
+		flags.is_veteran_run = true
+		var veteran := VBoxContainer.new()
+		game.call("_ending_next_run_hints", veteran)
+		_expect(veteran.get_child_count() == 0, "lost veteran flag " + lang)
+		flags.erase("is_veteran_run")
+		veteran.free()
+		flags.is_repeat_run = true
+		GameState.investment_skill = 0
+		var repeat := VBoxContainer.new()
+		game.call("_ending_next_run_hints", repeat)
+		_expect(repeat.find_children("*", "Label", true, false).size() == 2, "lost investment hint " + lang)
+		repeat.free()
+		GameState.investment_skill = 100
+	MetaProgression.data = original
+	LocaleManager.set_language(language)
+	game.free()
 
 
 func _check_run_card_months() -> void:
