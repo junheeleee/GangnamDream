@@ -102,7 +102,7 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 	var paragraphs := [line(item+"Later")]
 	if facts.goal == 2:
 		var knee := P.FILM.choice_receipt("story_knee_choice")
-		var action := P._index(knee.get("choice_index"),3)
+		var action: int = P._index(knee.get("choice_index"),3)
 		if knee.get("turn") == 1 and action >= 0: paragraphs.append(line("knee"+str(action)))
 	paragraphs.append(line(page))
 	return _day(FINAL,facts,"\n\n".join(paragraphs),page+"A",page+"B")
