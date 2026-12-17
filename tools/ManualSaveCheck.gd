@@ -3225,6 +3225,7 @@ func _check_full_story_cash_summary() -> void:
 		_expect(bool(main_game.call("_full_story_cash_has_pending")) \
 				and main_game.call("_full_story_pending_month_cash") == first_payload,
 			"calendar retry lost/doubled its frozen summary")
+		_check_payday_title_week(main_game, 4)
 	await _free_monthly_economy_main(main_game)
 	GameState.call("_restore_serialized_snapshot_exact", original)
 	for key in events_before:
@@ -3232,6 +3233,36 @@ func _check_full_story_cash_summary() -> void:
 	SaveManager.clear_loaded_resume_context()
 	LocaleManager.set_language(language_before)
 	_full_story_cash_summary_checked = _failures.size() == failures_before
+
+
+# Reuse the settled month after the calendar retry. Seed only the profile's
+# round count. The venue itself is tested by CasinoDepthCheck.
+func _check_payday_title_week(main_game: Control, closed: int) -> void:
+	const TITLE := "baccarat_master_title"
+	var original := MetaProgression.data.duplicate(true)
+	MetaProgression.data = DataRegistry.default_meta.duplicate(true)
+	MetaProgression.data["title_rounds_baccarat"] = 15
+	var hub := preload("res://scenes/ui/FreeActivities.gd").new()
+	hub.save_warning = Label.new()
+	hub.add_child(hub.save_warning)
+	main_game.set("_payday_broker", hub)
+	SaveManager.set_meta("_qa_fail_next_primary_replacement", true)
+	main_game.call("_save_payday_visit")
+	_expect(hub.save_warning.visible and TITLE not in MetaProgression.get_unlocked_titles(),
+		"failed payday save granted a title")
+	main_game.call("_save_payday_visit")
+	var earned := MetaProgression.title_origin(TITLE).duplicate()
+	_expect(not hub.save_warning.visible and GameState.turn == closed + 1
+			and MetaProgression.title_week(TITLE, true) == closed,
+		"payday title used next month instead of the closing week")
+	main_game.call("_save_payday_visit")
+	MetaProgression.load_meta()
+	_expect(not earned.is_empty() and MetaProgression.title_origin(TITLE) == _json_round_trip_dictionary(earned),
+		"payday retry or profile reload changed the original award")
+	main_game.set("_payday_broker", null)
+	hub.free()
+	MetaProgression.data = original
+	_expect(MetaProgression.save_meta(), "could not restore the payday title fixture")
 
 
 func _ack_year_one_prompts(main_game: Control) -> void:

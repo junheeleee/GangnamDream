@@ -1200,7 +1200,10 @@ func _save_payday_visit() -> void:
 	else:
 		_payday_broker.save_warning.hide()
 		_payday_broker.commit_awards()
-		MetaProgression.check_and_unlock_titles(int(view.get("closing_turn",GameState.turn)))
+		# The calendar is already on the next week. Use the same validated
+		# receipt as the month-end screen, including after a failed save.
+		var receipt := _full_story_pending_month_cash()
+		MetaProgression.check_and_unlock_titles(int(receipt.get("closing_turn", GameState.turn)))
 
 
 func _return_from_payday_visit() -> void:
