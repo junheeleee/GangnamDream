@@ -99,6 +99,7 @@ var _account_close: Button
 var _macro: Label
 var _review_order_button: Button
 var _mortgage_button: Button
+var _credit_button: Button
 var _side := "buy"
 var _tab := "quotes"
 var _ratio_index := 0
@@ -294,6 +295,8 @@ func _build_ui() -> void:
 	order.add_child(_review_order_button)
 	_mortgage_button = _button("", "buy:mortgage", _open_order.bind("mortgage", 0.5))
 	order.add_child(_mortgage_button)
+	_credit_button = _button("", "buy:credit", _review_credit)
+	order.add_child(_credit_button)
 	_previous_button = _button("", "last_decision", _read_price_review)
 	order.add_child(_previous_button)
 	_macro = _label("", 15)
@@ -420,6 +423,23 @@ func _build_order_review() -> void:
 	_review.hide()
 
 
+func _has_credit() -> bool:
+	return float(GameState.portfolio.get(_selected, {}).get("leveraged_amount", 0)) > 0
+
+
+func _credit_open() -> bool:
+	if not FULL_STORY_FLOW.is_full_run() or GameState.investment_skill < 30 \
+			or _selected not in MARKET.ISSUERS or GameState.portfolio.has(_selected):
+		return false
+	var listed := _asset_ids()
+	return _selected in listed and "kospi_3x" in listed
+
+
+func _review_credit() -> void:
+	if _side == "buy" and _credit_open():
+		_open_order("credit", BUY_RATIOS[_ratio_index])
+
+
 func _order_quote(side: String, ratio: float) -> Dictionary:
 	var loan := 0
 	var spend := floori(GameState.money * ratio)
@@ -440,13 +460,20 @@ func _order_quote(side: String, ratio: float) -> Dictionary:
 		if side == "mortgage":
 			loan = mortgage_loan_for(spend)
 			gross += loan
-		fee = inv.buy_fee(gross)
+		if side == "credit":
+			loan = spend
+			gross += loan
+			fee = spend * MARKET.TRADING_SESSION.CREDIT_FEE
+		else:
+			fee = inv.buy_fee(gross)
 	return {"asset": _selected, "side": side, "ratio": ratio, "gross": gross,
 		"fee": fee, "cash_change": cash_change, "loan": loan, "repaid": repaid, "balance": GameState.money, "sale": sale}
 
 
 func _open_order(side: String, ratio: float) -> void:
 	if _review.visible or _account.visible:
+		return
+	if side == "credit" and (not _credit_open() or _credit_button.disabled or not _credit_button.is_visible_in_tree()):
 		return
 	_pending_order = _order_quote(side, ratio)
 	var order := _pending_order
@@ -474,7 +501,14 @@ func _open_order(side: String, ratio: float) -> void:
 		_review_amounts.text = FULL_STORY_FLOW.TRADING_SESSION.sale_line(order.sale)
 		_review_amounts.add_theme_color_override("font_color", Readout.sign_color(order.sale.profit))
 		_review_amounts.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	if order.loan > 0 or order.repaid > 0:
+	if side == "credit":
+		var limit := ceili(order.gross * MARKET.TRADING_SESSION.LIQUIDATION_FRACTION)
+		_review_amounts.text = _word("credit_loan", {"amount":_quote_price(order.loan)}) + "\n" \
+			+ _word("credit_warning", {"amount":_quote_price(limit)})
+		_review_amounts.add_theme_color_override("font_color", Readout.LOSS)
+	elif selling and order.sale.get("principal",0) > 0:
+		_review_amounts.text += "\n" + _word("credit_repay", {"amount":_quote_price(order.repaid)})
+	elif order.loan > 0 or order.repaid > 0:
 		_review_amounts.text += "\n" + _bank_copy("trading.order.loan" if order.loan > 0 else "trading.order.repay", "",
 			{"amount": _quote_price(maxi(order.loan, order.repaid))})
 	if side == "mortgage":
@@ -484,7 +518,11 @@ func _open_order(side: String, ratio: float) -> void:
 	_confirm.text = _bank_copy("trading.order.confirm_sell" if selling else "trading.order.confirm_buy", "", {})
 	_cancel.text = _tr("취소", "Cancel")
 	_review.show()
-	_confirm.grab_focus()
+	if side == "credit":
+		_confirm.text = _word("credit_confirm")
+		_cancel.grab_focus()
+	else:
+		_confirm.grab_focus()
 
 
 func _dismiss_order() -> void:
@@ -512,11 +550,16 @@ func _confirm_order() -> void:
 		return
 	var order := _pending_order.duplicate()
 	_dismiss_order()
+	if order.asset != _selected:
+		return
 	if _order_quote(order.side, order.ratio) != order:
 		_open_order(order.side, order.ratio)
 		return
 	match order.side:
 		"buy": _do_buy(roundi(order.gross))
+		"credit":
+			if _credit_open() and _side == "buy" and order.ratio == BUY_RATIOS[_ratio_index]:
+				_do_buy(order.loan, 0, true)
 		"mortgage": _do_mortgage_buy(-int(order.cash_change), order.loan)
 		"sell": _do_sell(order.ratio)
 
@@ -548,6 +591,7 @@ func open() -> void:
 	for control in [_side_tabs, _basis, _quote_grid, _review_order_button]:
 		control.visible = product
 	_mortgage_button.hide()
+	_credit_button.hide()
 	if not product:
 		TutorialOverlay.maybe_show("trading", self)
 	_refresh()
@@ -795,6 +839,8 @@ func _restore_focus() -> void:
 	# A full sale or a purchase below the next minimum disables Review.
 	# The quotes list can be hidden on Deck, so stay on the ticket side.
 	var preferred := _focus_key
+	if preferred == "buy:credit" and (not _credit_button.visible or _credit_button.disabled):
+		preferred = "side:sell" if _has_credit() else "side:buy"
 	if preferred in ["review_order", "buy:mortgage"] and _review_order_button.disabled:
 		preferred = "side:" + _side
 	var fallback: Control = null
@@ -954,6 +1000,8 @@ func _refresh_ticket() -> void:
 	var reason := ""
 	if price <= 0:
 		reason = _word("noquote")
+	elif buying and _has_credit():
+		reason = _word("credit_exit")
 	elif buying and floori(cash * ratio) < minimum:
 		reason = _word("minimum", {"amount": _quote_price(minimum)})
 	elif not buying and qty <= 0:
@@ -988,6 +1036,15 @@ func _refresh_ticket() -> void:
 	_review_order_button.text = _word("review_buy" if buying else "review_sell")
 	_review_order_button.disabled = not reason.is_empty()
 	_review_order_button.focus_mode = Control.FOCUS_NONE if _review_order_button.disabled else Control.FOCUS_ALL
+	if _has_credit():
+		_trade_label.text = _word("credit_due", {"amount":_quote_price(GameState.portfolio[_selected].leveraged_amount)})
+		if buying:
+			_trade_label.text += "\n" + reason
+	_credit_button.visible = buying and _credit_open()
+	if _credit_button.visible:
+		_credit_button.text = _word("credit_review")
+		_credit_button.disabled = not reason.is_empty()
+		_credit_button.focus_mode = Control.FOCUS_NONE if _credit_button.disabled else Control.FOCUS_ALL
 	_mortgage_button.visible = buying and _selected == "gangnam_share"
 	if _mortgage_button.visible:
 		var own := floori(cash * 0.5)
@@ -1409,7 +1466,11 @@ func _do_mortgage_buy(own: int, loan: int) -> void:
 	_do_buy(own + loan, loan)
 
 
-func _do_buy(krw: int, mortgage: int = 0) -> void:
+func _do_buy(krw: int, mortgage: int = 0, credit := false) -> void:
+	if credit and (not _credit_open() or mortgage != 0 or krw < _min_invest(_selected, GameState.market_prices.get(_selected, 0.0))):
+		return
+	if _has_credit() and FULL_STORY_FLOW.is_full_run():
+		return
 	var full_run := FULL_STORY_FLOW.is_full_run()
 	if not full_run and GameState.action_points <= 0:
 		_flash(_tr("⚡ 시간이 없다", "⚡ No time left"), "#ff5252"); return
@@ -1419,7 +1480,7 @@ func _do_buy(krw: int, mortgage: int = 0) -> void:
 	if price <= 0:
 		_flash(_tr("가격 데이터 없음", "No price data"), "#ff5252"); return
 	if full_run:
-		var bought: Dictionary = inv.buy_asset(_selected, float(krw))
+		var bought: Dictionary = inv.buy_asset_leveraged(_selected, krw) if credit else inv.buy_asset(_selected, float(krw))
 		if not bool(bought.get("success", false)):
 			_flash(str(bought.get("message", "")), "#ff5252"); return
 		if mortgage > 0:

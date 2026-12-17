@@ -29,6 +29,7 @@ func _ready() -> void:
 	await _check_last_decision_review()
 	await _check_full_run_session()
 	await _check_pad_order_path()
+	await _check_credit_trade()
 	await _check_bank_steps()
 	await _check_visible_cycle_orders()
 	await _check_reader_funding()
@@ -668,6 +669,66 @@ func _pad_activate_key(board: Control, key: String) -> bool:
 	button.grab_focus()
 	await _pad_press(JOY_BUTTON_A)
 	return true
+
+
+func _check_credit_trade() -> void:
+	var pair := _fresh(true)
+	var inv: Node = pair[0]
+	var board: Control = pair[1]
+	var stock := "samsung"
+	GameState.investment_skill = 30
+	GameState.money = 8_000_000
+	GameState.market_prices[stock] = 100000.0
+	board.open()
+	board._select(stock, true)
+	board._choose_tab("orders")
+	await get_tree().process_frame
+	_expect(_board_button(board, "buy:credit") == null, "credit before the leverage lesson")
+	GameState.event_log.append({"event_id":"leverage_temptation"})
+	board._select("kospi_3x", true)
+	_expect(_board_button(board, "buy:credit") == null, "stacked credit on a triple ETF")
+	board._select(stock, true)
+	await get_tree().process_frame
+	await _pad_activate_key(board, "buy:1")
+	if not await _pad_activate_key(board, "buy:credit"):
+		_failures.append("credit order unreachable for an eligible stock")
+	else:
+		_expect(board._review.visible and board._cancel.has_focus(), "credit default did not protect cash")
+		await _pad_press(JOY_BUTTON_B)
+		_expect(GameState.money == 8_000_000 and board.filled_orders() == 0 and _focus_key()=="buy:credit", "credit cancel changed state")
+		await _pad_activate_key(board, "buy:credit")
+		await _pad_press(JOY_BUTTON_DPAD_RIGHT)
+		await _pad_press(JOY_BUTTON_A)
+		var book: Dictionary = board.get_session_summary().trade_book
+		_expect(FLOW.TRADING_SESSION.valid(book,1), "credit fill did not survive settlement")
+		if book.orders.size()==1 and GameState.portfolio.has(stock):
+			var legs := {}
+			FLOW.TRADING_SESSION.add_cash_legs(legs,book)
+			_expect(legs.get("borrowed")==2_000_000 and legs.get("fees")==-30_000 and legs.get("purchase")==-3_970_000, "broker credit cash legs")
+			_expect(GameState.money==6_000_000 and roundi(GameState.get_total_asset_value())==7_970_000, "credit inflated cash or equity")
+			_expect(FLOW.TRADING_SESSION.valid(JSON.parse_string(JSON.stringify(book)),1), "credit JSON roundtrip")
+			var fake := book.duplicate(true)
+			fake.orders[0].margin_borrowed += 1
+			_expect(not FLOW.TRADING_SESSION.valid(fake,1), "invalid credit receipt accepted")
+			_expect(not MetaProgression._check_title_condition("margin_called"), "credit alone earned a liquidation title")
+			_expect(_board_button(board, "buy:credit")==null and board._review_order_button.disabled, "mixed cash and credit")
+			var quote: Dictionary = inv.sale_quote(stock, 0.25)
+			_expect(quote.principal==500_000 and quote.cost_won==500_000, "incorrect partial credit principal")
+			board._do_sell(0.25)
+			_expect(GameState.portfolio[stock].leveraged_amount==1_500_000 and FLOW.TRADING_SESSION.valid(board.get_session_summary().trade_book,2), "partial credit close")
+			var cash: float = GameState.money
+			GameState.market_prices[stock]=36_000
+			inv._check_margin_calls()
+			_expect(GameState.portfolio.has(stock) and not MetaProgression._check_title_condition("margin_called"), "premature liquidation")
+			GameState.market_prices[stock]=35_000
+			inv._check_margin_calls()
+			_expect(not GameState.portfolio.has(stock) and MetaProgression._check_title_condition("margin_called"), "forced sale did not unlock")
+			var mental: int = GameState.mental
+			inv._check_margin_calls()
+			_expect(GameState.mental==mental and GameState.money==cash, "double liquidation")
+	board.queue_free()
+	inv.queue_free()
+	await get_tree().process_frame
 
 
 func _check_pad_order_path() -> void:

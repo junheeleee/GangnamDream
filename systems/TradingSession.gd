@@ -2,6 +2,10 @@ extends RefCounted
 
 const PORTFOLIO_MATH := preload("res://systems/BranchBeats.gd")
 ## Settled fills and closing positions for the next visit to the brokerage app.
+# The broker lends against individual listed shares, never the 3x funds.
+const CREDIT_STOCKS := ["samsung", "kakao", "hyundai", "nvidia"]
+const CREDIT_FEE := 0.015
+const LIQUIDATION_FRACTION := 0.35
 const REGULAR := "habit_portfolio_regular"
 const COPY := preload("res://locale/trading_bank.json")
 
@@ -160,7 +164,7 @@ static func fill(asset_id: String, side: String, result: Dictionary) -> Dictiona
 		if result.has("cost_won"):
 			order["cost_won"] = result.cost_won
 			order["cost_estimated"] = result.cost_estimated
-	for key in ["principal", "mortgage_repaid", "mortgage_borrowed"]:
+	for key in ["principal", "mortgage_repaid", "mortgage_borrowed", "margin_borrowed"]:
 		if result.get(key, 0) > 0:
 			order[key] = int(result[key])
 	return order
@@ -172,7 +176,11 @@ static func add_cash_legs(totals: Dictionary, book: Dictionary) -> void:
 		var cash := roundi(order.cash)
 		var buying: bool = order.side == "buy"
 		var fee := roundi(order.fee) if buying else sale_fee(order)
-		var borrowed := int(order.get("mortgage_borrowed", 0))
+		# The mortgage arrives as cash. Share credit goes directly to the
+		# broker so the buy receipt only debits the investor's own cash.
+		var credit := int(order.get("margin_borrowed", 0))
+		var borrowed := int(order.get("mortgage_borrowed", 0)) + credit
+		cash -= credit
 		var repaid := int(order.get("mortgage_repaid", 0))
 		var principal := int(order.get("principal", 0))
 		if borrowed > 0:
@@ -246,6 +254,13 @@ static func valid(book: Variant, rounds: int) -> bool:
 				return false
 			if (key == "mortgage_borrowed") != (row.side == "buy"):
 				return false
+		if row.has("margin_borrowed"):
+			var margin: Variant = row.margin_borrowed
+			if row.side != "buy" or row.has("mortgage_borrowed") or row.asset_id not in CREDIT_STOCKS \
+					or not _number(margin) or margin <= 0 or floorf(margin) != margin or margin != -row.cash \
+					or not is_equal_approx(row.fee, margin * CREDIT_FEE):
+				return false
+			gross -= float(margin)
 		if row["side"] == "sell":
 			if row.has("cost_won") and (not _number(row.cost_won) or row.cost_won < 0 \
 					or floorf(row.cost_won) != float(row.cost_won) or not row.get("cost_estimated") is bool \
