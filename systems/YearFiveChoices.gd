@@ -301,6 +301,58 @@ static func dating_finale() -> String:
 	return line(opening) + "\n\n" + line(closing)
 
 
+# The notebook covers the hearing. Here the same answer can mean something
+# different depending on what actually happened two years earlier.
+static func petition_afterword() -> String:
+	const FILM := preload("res://systems/YearFiveFilm.gd")
+	if GameState.turn < FILM.PETITION_WEEKS[0] or GameState.flags.get("sangchul_reported", false):
+		return ""
+	var reply := _dated_choice(FILM.PETITION, FILM.PETITION_WEEKS[0])
+	var marked := _single_marker(FILM.PETITION_FLAGS)
+	if reply == NO_RECORD:
+		# Older saves may only have the same marker the notebook reads.
+		if marked < 0: return ""
+		reply = marked
+	else:
+		if VISITS.when(FILM.PETITION) not in FILM.PETITION_WEEKS: return ""
+		if reply == UNCERTAIN or (marked != NO_RECORD and marked != reply):
+			return line("petitionCafe")
+	var past := _petition_memory()
+	return line(past + ["Signed", "Declined", "Waited"][reply])
+
+
+static func _single_marker(keys: Array) -> int:
+	var found := NO_RECORD
+	for i in keys.size():
+		var value: Variant = GameState.flags.get(keys[i], false)
+		if is_same(value, false): continue
+		if not is_same(value, true) or found != NO_RECORD: return UNCERTAIN
+		found = i
+	return found
+
+
+static func _petition_memory() -> String:
+	const FILM := preload("res://systems/YearFiveFilm.gd")
+	const Y3 := preload("res://systems/YearThreeFilm.gd")
+	const IMAGES := {
+		Y3.COST_REPAID: "deposit", Y3.COST_FORGIVEN: "coffee",
+		Y3.COST_LEVERAGED: "badge", Y3.COST_BURIED: "seat", Y3.COST_DISTANCED: "mail",
+	}
+	var memory := "petition"
+	var marked := _single_marker(FILM.PETITION_SOURCES)
+	# An old relationship flag by itself doesn't put Minjun at the bank,
+	# in the priority line, or in seat B-17.
+	for i in FILM.PETITION_COSTS.size():
+		var id: String = FILM.PETITION_COSTS[i]
+		var choice := _dated_choice(id, Y3.COST_WEEKS[0])
+		if choice == NO_RECORD: continue
+		if memory != "petition" or choice != 0 or VISITS.when(id) not in Y3.COST_WEEKS \
+				or (marked != NO_RECORD and marked != i):
+			return "petition"
+		memory = IMAGES[id]
+	return memory
+
+
 # The bereavement belongs to the call, even if Father died later on another
 # route. A later attempt to ask for help can supersede either video call.
 static func hyunsu_afterword() -> String:

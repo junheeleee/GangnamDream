@@ -1160,5 +1160,138 @@
     "ja": "会計事務所に就職が決まったと、ヒョンスが写真を送ってきた。拡大してみると、ヒョンスは満面の笑みで両肩をすくめていた。",
     "zh-CN": "Hyunsu 发来照片，说自己进了会计师事务所。Minjun 放大照片一看，Hyunsu 笑得很开心，双肩却耸得高高的。",
     "zh-TW": "Hyunsu 傳來照片，說自己進了會計師事務所。Minjun 放大照片一看，Hyunsu 笑得很開心，雙肩卻聳得高高的。"
+  },
+  "coffeeSigned": {
+    "ko": "상철의 탄원서에 서명할 때는 망설이지 않았다. 그런데 헤어질 때 “다음에 커피 한잔하시죠” 하는 인사 한마디는 끝내 입에서 안 나왔다.",
+    "en": "Minjun hadn’t hesitated to sign Sangchul’s petition. But when it came time to say goodbye, he couldn’t manage even a casual “Let’s get coffee sometime.”",
+    "ja": "サンチョルの嘆願書に署名するときは迷わなかった。なのに別れ際、いつもの挨拶のように「またコーヒーでも」とは、どうしても言えなかった。",
+    "zh-CN": "给 Sangchul 的求情书签名时，Minjun 没犹豫。可临走时，连句客套的“改天一起喝杯咖啡吧”都没能说出口。",
+    "zh-TW": "替 Sangchul 簽陳情書時，Minjun 一點也沒猶豫。到了要道別的時候，卻連一句「改天再喝杯咖啡吧」都說不出口。"
+  },
+  "coffeeDeclined": {
+    "ko": "상철의 사과를 받아 주던 날엔 민준이 커피를 반쯤 남겼다. 서명을 거절한 날엔 상철이 식은 커피를 다 마실 때까지 자리에 앉아 있었다.",
+    "en": "Minjun had left half his coffee the day he accepted Sangchul’s apology. The day he refused to sign, he sat there until Sangchul finished every last drop of his cold coffee.",
+    "ja": "サンチョルの謝罪を受け入れた日、ミンジュンはコーヒーを半分残した。署名を断った日は、サンチョルが冷めたコーヒーを飲み干すのを見ていた。",
+    "zh-CN": "接受 Sangchul 道歉那天，Minjun 剩了半杯咖啡。拒绝签名那天，他看着 Sangchul 把凉透的咖啡喝得一滴不剩。",
+    "zh-TW": "接受 Sangchul 道歉那天，Minjun 留了半杯咖啡沒喝。拒絕簽名那天，他看著 Sangchul 把冷掉的咖啡喝到一滴不剩。"
+  },
+  "coffeeWaited": {
+    "ko": "사과는 받겠지만 예전처럼 지낼 수는 없다고, 그때는 상철 앞에서 분명히 말했다. 이번엔 생각해 보겠다고 해 놓고 집에 와서도 답장을 썼다 지웠다 했다.",
+    "en": "Minjun had told Sangchul to his face that he accepted the apology but couldn’t go back to the way things were. This time he’d said he’d think it over. Back home, he kept typing a reply and erasing it.",
+    "ja": "あのときは、謝罪は受け入れても以前のようには付き合えないと、サンチョルにはっきり言えた。今度は「考えてみます」と答え、家に帰ってからも返事を書いては消した。",
+    "zh-CN": "上回 Minjun 当着 Sangchul 的面把话说得很清楚。道歉他接受，可两个人回不到从前了。这回只说了句“我考虑一下”，回到家还在反反复复地写了又删。",
+    "zh-TW": "上次 Minjun 當面跟 Sangchul 說得很清楚。道歉他接受，但兩人沒辦法再像以前那樣相處了。這次只說了句「我再想想」，回到家，回覆的簡訊寫了又刪。"
+  },
+  "badgeSigned": {
+    "ko": "상철에게 서명해 주고 나오는 길에 민준은 셔츠 앞섶을 한 번 쓸었다. 우대 배지 모서리에 가슴을 긁혔던 자리가 꼭 그쯤이었다.",
+    "en": "On his way out after signing for Sangchul, Minjun brushed his hand over the front of his shirt. That was about where the corner of the priority badge had scratched his chest.",
+    "ja": "サンチョルのために署名して店を出るとき、ミンジュンはシャツの胸元を手でなでた。あの優待バッジの角が引っかかったのは、ちょうどその辺りだった。",
+    "zh-CN": "替 Sangchul 签完名走出咖啡馆，Minjun 用手抚了抚衬衫前襟。当年那枚优待胸牌的一角就刮在这个位置。",
+    "zh-TW": "替 Sangchul 簽完名走出咖啡店時，Minjun 伸手撫過襯衫胸前。當年優待胸牌的一角就是刮到這個地方。"
+  },
+  "badgeDeclined": {
+    "ko": "상철한테 이름을 빌려줄 수는 없다고 했다. 민준은 돌아오는 길에 예전 우대 배지를 떠올렸다. 자기 이름 밑에 조그맣게 적혀 있던 임상철 석 자까지.",
+    "en": "Minjun had told Sangchul he couldn’t lend him his name. On the way home he pictured his old priority badge, right down to the small print under his own name. Im Sangchul.",
+    "ja": "名前は貸せません、とサンチョルに言った。帰り道、ミンジュンはあの優待バッジを思い出した。自分の名前の下に小さく印刷されていた、イム・サンチョルの名前まで。",
+    "zh-CN": "Minjun 对 Sangchul 说，自己的名字不能借给他。回家路上，那张优待胸牌又浮现在眼前。自己名字底下那行小字，他也记得。Im Sangchul。",
+    "zh-TW": "Minjun 告訴 Sangchul，他不能把自己的名字借給他。回家的路上，他想起那張優待胸牌，連自己名字底下那一行小字都記得。Im Sangchul。"
+  },
+  "badgeWaited": {
+    "ko": "상철한테는 생각해 보겠다고 했다. 그러고는 집에 오는 내내 상철 이름을 대고 상담 수수료를 얼마나 아꼈는지 계산했다.",
+    "en": "Minjun had told Sangchul he’d think about it. He spent the whole way home working out how much he’d saved on the consultation fee by using Sangchul’s name.",
+    "ja": "サンチョルには「考えてみます」と言った。帰り道、ミンジュンがずっと計算していたのは、サンチョルの名前を出して相談料がいくら浮いたかだった。",
+    "zh-CN": "Minjun 跟 Sangchul 说他会考虑一下。结果回家这一路，他都在算当初借 Sangchul 的名头省了多少咨询费。",
+    "zh-TW": "Minjun 跟 Sangchul 說他會再想想。結果回家這一路，他都在算當初靠 Sangchul 的名字省了多少諮詢費。"
+  },
+  "seatSigned": {
+    "ko": "상철 덕에 설명회에 들어갔을 땐 명단에 민준의 이름이 없었다. 상철한테 서명을 해 주고 돌아온 밤, 민준은 그 자리 번호까지 기억해 냈다. B-17.",
+    "en": "Minjun’s name hadn’t been on the list when Sangchul got him into the briefing. The night he came home after signing for Sangchul, even the seat number came back to him. B-17.",
+    "ja": "サンチョルの口利きで説明会に入ったとき、名簿にミンジュンの名前はなかった。サンチョルのために署名して帰った夜、あのときの席の番号まで思い出した。B-17。",
+    "zh-CN": "当初靠 Sangchul 的关系进说明会，名单上根本没有 Minjun 的名字。这晚他替 Sangchul 签完名回到家，连当年的座位号都想起来了。B-17。",
+    "zh-TW": "當初靠 Sangchul 的關係進了說明會，名單上根本沒有 Minjun 的名字。替 Sangchul 簽名回家的那晚，他連當年的座位號碼都想起來了。B-17。"
+  },
+  "seatDeclined": {
+    "ko": "설명회에서 ‘임상철 소개’가 적힌 카드를 받아 놓고도 민준은 서명을 거절했다. 그날 옆문으로 들어가 앉았던 자리 번호가 아직도 생각났다. B-17.",
+    "en": "Minjun had refused to sign, though he’d taken the card that said “Referred by Im Sangchul” at the briefing. He could still remember his seat number after he slipped in through the side door. B-17.",
+    "ja": "説明会で「イム・サンチョルの紹介」と書かれたカードを受け取っておきながら、ミンジュンは署名を断った。あの日、脇の扉から入って座った席の番号を今も覚えていた。B-17。",
+    "zh-CN": "说明会上那张写着“Im Sangchul 介绍”的卡片，Minjun 收下了。可这次他拒绝了签名。那天从侧门进去坐的几号座，他至今都记得。B-17。",
+    "zh-TW": "說明會上那張寫著「Im Sangchul 介紹」的卡片，Minjun 收下了。這次他卻拒絕簽名。他還記得那天從側門進去坐的是幾號。B-17。"
+  },
+  "seatWaited": {
+    "ko": "상철에게 생각해 보겠다고 한 뒤로 민준은 가끔 설명회 날을 떠올렸다. 그날도 이렇게 오래 망설였던가. 옆문이 열리자마자 들어가 놓고.",
+    "en": "After telling Sangchul he’d think it over, Minjun kept remembering the briefing. Had he taken this long to make up his mind then? He’d walked straight in as soon as the side door opened.",
+    "ja": "サンチョルに「考えてみます」と答えてから、ミンジュンはときどき説明会の日を思い出した。あの日もこんなに迷っただろうか。脇の扉が開いたとたんに入っていったくせに。",
+    "zh-CN": "跟 Sangchul 说了“我考虑一下”以后，Minjun 时不时想起那场说明会。那天自己也犹豫了这么久吗？明明侧门一开就进去了。",
+    "zh-TW": "跟 Sangchul 說了「我再想想」之後，Minjun 不時想起說明會那天。那時也猶豫了這麼久嗎？明明側門一開就走進去了。"
+  },
+  "depositSigned": {
+    "ko": "상철에게 서명해 준 날 밤, 민준은 아버지 통장을 꺼냈다. 상철이 돈을 보낸 날부터 거꾸로 넘겨 보다가 처음으로 빚을 갚은 날을 찾았다.",
+    "en": "The night he signed for Sangchul, Minjun took out his father’s bankbook. He turned back from the day Sangchul sent the money until he found the first payment on the debt.",
+    "ja": "サンチョルのために署名した夜、ミンジュンは父の通帳を取り出した。サンチョルから振り込みがあった日からさかのぼって、最初に借金を返した日を探し当てた。",
+    "zh-CN": "替 Sangchul 签名那晚，Minjun 拿出了父亲的存折。从 Sangchul 把钱打来的那天往前翻，一直翻到第一次还钱的那天。",
+    "zh-TW": "替 Sangchul 簽名那晚，Minjun 拿出父親的存摺，從 Sangchul 匯錢來的那天往回翻，找到了第一次還款的日子。"
+  },
+  "depositDeclined": {
+    "ko": "갚을 건 갚았잖아. 서명을 거절하고 돌아와서도 상철의 목소리가 들리는 것 같았다. 민준은 아버지 통장을 펴고 여섯 해 동안 돈이 빠져나간 날짜를 하나씩 짚었다.",
+    "en": "“I paid what I owed.” Minjun could still hear Sangchul’s voice after he’d refused to sign and gone home. He opened his father’s bankbook and ran a finger down six years of payments.",
+    "ja": "「返すものは返しただろう」。署名を断って帰ってからも、サンチョルの声が耳に残った。ミンジュンは父の通帳を開き、六年分の引き落としの日付を一つずつ指でたどった。",
+    "zh-CN": "“该还的我都还了。”拒绝签名回到家，Minjun 耳边仿佛还响着 Sangchul 的声音。他翻开父亲的存折，手指挨个点过六年来每一次扣款的日期。",
+    "zh-TW": "「該還的我都還了。」拒絕簽名回到家，Minjun 耳邊彷彿還有 Sangchul 的聲音。他翻開父親的存摺，沿著這六年來每一筆扣款的日期，慢慢往下摸。"
+  },
+  "depositWaited": {
+    "ko": "상철에게 뭐라고 대답할지 고민하는 동안 민준은 거래내역과 아버지의 완납확인서를 몇 번이나 꺼내 봤다. 어느 쪽을 먼저 읽느냐에 따라 마음이 달라졌다.",
+    "en": "While Sangchul waited for an answer, Minjun kept taking out the bank statement and his father’s proof of payment. Whether he felt like signing depended on which one he read first.",
+    "ja": "返事を先延ばしにしたまま、ミンジュンはサンチョルの振込明細と父の完済証明書を何度も取り出した。どちらを先に読むかで、署名しようという気になったり、やめたくなったりした。",
+    "zh-CN": "迟迟没给 Sangchul 答复的那些天，Minjun 一次次翻出转账记录和父亲的结清证明。先看哪一张，竟会左右他愿不愿意签名。",
+    "zh-TW": "遲遲沒給 Sangchul 答覆的那陣子，Minjun 一再拿出匯款明細和父親的清償證明。先看哪一張，竟會影響他想不想簽名。"
+  },
+  "mailSigned": {
+    "ko": "예전에 상철이 집으로 보낸 봉투는 뜯지도 않았다. 정작 얼굴을 마주하고 부탁을 받으니 민준은 그 자리에서 서명을 해 줬다.",
+    "en": "Minjun had never even opened the envelope Sangchul sent to his home. When Sangchul asked him face to face, he’d signed on the spot.",
+    "ja": "以前サンチョルが家に届けさせた封筒は、開けもしなかった。それが、顔を合わせて頼まれると、ミンジュンはその場で署名していた。",
+    "zh-CN": "上回 Sangchul 派人送到家里的信封，Minjun 连拆都没拆。可一坐到对面，听 Sangchul 当面开口求他，他当场就签了名。",
+    "zh-TW": "上回 Sangchul 派人送到家裡的信，Minjun 連拆都沒拆。這回見了面，聽 Sangchul 親口拜託他，卻當場就簽了名。"
+  },
+  "mailDeclined": {
+    "ko": "상철의 부탁을 거절한 날, 민준은 관리실 장부에 제 이름을 적던 순간을 떠올렸다. 누가 보냈는지 뻔히 알면서도 그 봉투는 받아 뒀다.",
+    "en": "The day he refused to sign for Sangchul, Minjun remembered signing the building log for that envelope. He’d taken it knowing full well who’d sent it.",
+    "ja": "サンチョルに署名を断った日、ミンジュンは管理室の台帳に自分の名前を書いたときのことを思い出した。誰が届けさせたか知っていて、あの封筒は受け取った。",
+    "zh-CN": "拒绝替 Sangchul 签名那天，Minjun 想起上次在管理处的登记簿上签名的情景。明知道是谁送来的，他还是收下了那个信封。",
+    "zh-TW": "拒絕替 Sangchul 簽名那天，Minjun 想起上回在管理室的簽收簿上簽名的情景。明明知道是誰送來的，那個信封他還是收下了。"
+  },
+  "mailWaited": {
+    "ko": "민준은 상철이 예전에 보낸 봉투를 서랍에서 꺼냈다. 봉투는 여전히 뜯지 않은 채였다. 이번엔 무슨 부탁인지 다 듣고도 대답을 미뤘다.",
+    "en": "Minjun took Sangchul’s old envelope out of the drawer. It was still sealed. This time he’d heard Sangchul out and still put off giving him an answer.",
+    "ja": "ミンジュンは引き出しから、前にサンチョルが届けさせた封筒を出した。封は切っていなかった。今度は頼みを最後まで聞いたのに、返事を先延ばしにした。",
+    "zh-CN": "Minjun 从抽屉里拿出 Sangchul 以前送来的信封。封口还好好的。这回他把 Sangchul 的请求从头听到尾，还是没给个准话。",
+    "zh-TW": "Minjun 從抽屜裡拿出 Sangchul 以前送來的信封，封口依然黏得好好的。這次他聽完了 Sangchul 的請求，卻還是沒給個答覆。"
+  },
+  "petitionSigned": {
+    "ko": "서명을 해 주면 상철이 고맙다고 할 줄 알았다. 정작 상철은 그 말을 안 하겠다고 했다. 집에 와서도 민준은 듣지 못한 그 한마디가 아쉬웠다.",
+    "en": "Minjun had expected a thank you for signing. Sangchul had said he wouldn’t give him one. Only when he got home did Minjun notice how much he’d wanted to hear it.",
+    "ja": "署名すれば礼を言われると思っていた。ところがサンチョルは、礼は言わないと言った。家に帰ってようやく、ミンジュンは自分がその一言を待っていたことに気づいた。",
+    "zh-CN": "Minjun 本以为签了名，Sangchul 会道声谢。没想到对方偏说不道谢。回到家，他才发现自己一直在等那声“谢谢”。",
+    "zh-TW": "Minjun 以為簽了名，Sangchul 會道聲謝。沒想到對方偏說不道謝。回到家，他才發現自己一直在等那聲「謝謝」。"
+  },
+  "petitionDeclined": {
+    "ko": "민준이 거절하자 상철은 아버지도 그때 그랬어야 했다고 했다. 계산대 앞에 서서야 묻고 싶은 말이 떠올랐다. 그때 왜 아버지한테는 그렇게 말 안 하셨어요?",
+    "en": "When Minjun refused to sign, Sangchul said his father should have done the same. Only at the register did Minjun think of the question he’d wanted to ask. “Why didn’t you tell my father that back then?”",
+    "ja": "断ると、君のお父さんもあのときそうすればよかった、とサンチョルは言った。レジに立って、ようやく聞きたいことが浮かんだ。あのとき、どうして父にはそう言ってくれなかったんですか。",
+    "zh-CN": "Minjun 拒绝后，Sangchul 说他父亲当年也该这么做。站到收银台前，Minjun 才想起自己想问什么。当年您怎么不这么劝我爸呢？",
+    "zh-TW": "Minjun 拒絕後，Sangchul 說他父親當年也該這麼做。站到櫃檯前，Minjun 才想到自己想問什麼。當年您怎麼不這樣勸我爸呢？"
+  },
+  "petitionWaited": {
+    "ko": "상철은 다음 달 셋째 주에 선고가 난다고 했다. 생각해 보겠다고 대답한 뒤로 민준은 달력을 볼 때마다 그 주부터 찾았다.",
+    "en": "After telling Sangchul he’d think about it, Minjun’s eyes went straight to the third week whenever he looked at the calendar. That was when Sangchul had said the sentence would come down.",
+    "ja": "サンチョルに「考えてみます」と答えてから、ミンジュンはカレンダーを見るたびに三週目に目がいった。カフェで聞いた、判決が出る週だった。",
+    "zh-CN": "自从跟 Sangchul 说了“我考虑一下”，Minjun 每次看日历，第一眼总看第三周。那是 Sangchul 在咖啡馆里说的宣判时间。",
+    "zh-TW": "自從跟 Sangchul 說了「我再想想」，Minjun 每次看月曆，總是先看第三週。Sangchul 在咖啡店裡說，那週要宣判。"
+  },
+  "petitionCafe": {
+    "ko": "민준은 신촌 카페에서 상철과 마주 앉았던 저녁을 떠올렸다. 창밖으로 우산들이 지나가고 탁자엔 머그잔이 하나뿐이었다.",
+    "en": "Minjun remembered the evening he sat across from Sangchul in the café in Sinchon. Umbrellas went past the window. There was just one mug on the table.",
+    "ja": "ミンジュンは新村のカフェでサンチョルと向かい合った夕方のことを思い出した。窓の外をいくつもの傘が通り過ぎ、テーブルにはマグカップが一つだけあった。",
+    "zh-CN": "Minjun 想起那天傍晚，他和 Sangchul 面对面坐在新村的咖啡馆里。窗外一把把雨伞经过，桌上只有一个马克杯。",
+    "zh-TW": "Minjun 想起那天傍晚，和 Sangchul 在新村的咖啡店裡面對面坐著。窗外一把把雨傘經過，桌上只有一只馬克杯。"
   }
 }

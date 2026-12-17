@@ -42,6 +42,7 @@ func _ready() -> void:
 	_check_jiyeon_dating_ending()
 	_check_jiyeon_married_afterword()
 	_check_hyunsu_afterword()
+	_check_petition_afterword()
 	_check_fifth()
 	_check_seoul()
 	_check_outing_records()
@@ -709,6 +710,74 @@ func _check_hyunsu_afterword() -> void:
 	GameState.story_facts.scenes[YEAR.HY_VIDEO].choice = 0
 	GameState.turn = 199
 	_expect(YEAR.hyunsu_afterword().is_empty(), "future call")
+	reset_life(1)
+
+
+func _check_petition_afterword() -> void:
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	const Y5 := preload("res://systems/YearFiveFilm.gd")
+	const FACTS := preload("res://systems/StoryFacts.gd")
+	const PAST := {
+		"arc_y3_cost_after_repaid": ["cleared_father_debt_from_sangchul", "deposit"],
+		"arc_y3_cost_after_forgiven": ["sangchul_forgiven", "coffee"],
+		"arc_y3_cost_after_leveraged": ["sangchul_leveraged", "badge"],
+		"arc_y3_cost_after_buried": ["sangchul_truth_buried", "seat"],
+		"arc_y3_cost_after_distanced": ["sangchul_quietly_distanced", "mail"],
+	}
+	const ANSWERS := ["Signed", "Declined", "Waited"]
+	var language := LocaleManager.language
+	var seen := {}
+	for id: String in PAST:
+		for i in ANSWERS.size():
+			reset_life(241)
+			GameState.flags[PAST[id][0]] = true
+			if id == "arc_y3_cost_after_leveraged": GameState.flags.sangchul_used_fully = true
+			FACTS.record(GameState.story_facts, id, 0, 133 + i)
+			_expect(YEAR.petition_afterword().is_empty(), "year three invented a later meeting")
+			GameState.flags[Y5.PETITION_FLAGS[i]] = true
+			FACTS.record(GameState.story_facts, Y5.PETITION, i, 229 + i)
+			_cold_load()
+			var before := JSON.stringify([GameState.flags, GameState.story_facts, GameState.money])
+			for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+				LocaleManager.set_language(lang)
+				var notebook := Y5.ending_coda(GameState.flags)
+				var card := YEAR.petition_afterword()
+				_expect(card == YEAR.line(PAST[id][1] + ANSWERS[i]), "petition " + id + lang + str(i))
+				_expect(not card.is_empty() and not seen.has(card) and card != notebook, "repeated petition " + id)
+				seen[card] = true
+			_expect(before == JSON.stringify([GameState.flags, GameState.story_facts, GameState.money]), "petition state changed")
+	LocaleManager.set_language(language)
+	for i in ANSWERS.size():
+		reset_life(241)
+		GameState.flags[Y5.PETITION_FLAGS[i]] = true
+		GameState.flags.sangchul_forgiven = true
+		_cold_load()
+		_expect(YEAR.petition_afterword() == YEAR.line("petition" + ANSWERS[i]), "flag invented coffee")
+	reset_life(241)
+	GameState.event_log.append({"turn":232, "event_id":Y5.PETITION, "choice_index":1})
+	_cold_load()
+	_expect(YEAR.petition_afterword() == YEAR.line("petitionDeclined"), "legacy refusal")
+	FACTS.record(GameState.story_facts, Y5.PETITION, 0, 232)
+	_expect(YEAR.petition_afterword() == YEAR.line("petitionCafe"), "conflicting receipt")
+	GameState.event_log.clear()
+	GameState.flags.y5_far_refused_petition = true
+	_expect(YEAR.petition_afterword() == YEAR.line("petitionCafe"), "contradictory petition")
+	GameState.flags.y5_far_signed_petition = true
+	_expect(YEAR.petition_afterword() == YEAR.line("petitionCafe"), "two answers")
+	GameState.flags.erase("y5_far_refused_petition")
+	FACTS.record(GameState.story_facts, Y5.Y3.COST_BURIED, 0, 136)
+	_expect(YEAR.petition_afterword() == YEAR.line("seatSigned"), "dated visit lost")
+	FACTS.record(GameState.story_facts, Y5.Y3.COST_REPAID, 0, 133)
+	_expect(YEAR.petition_afterword() == YEAR.line("petitionSigned"), "contradictory earlier visits")
+	for week in [228, 233]:
+		GameState.story_facts.scenes[Y5.PETITION].last_week = week
+		_expect(YEAR.petition_afterword().is_empty(), "out of window petition")
+	GameState.story_facts.scenes[Y5.PETITION].last_week = 232
+	GameState.turn = 121
+	_expect(YEAR.petition_afterword().is_empty(), "early ending")
+	GameState.turn = 241
+	GameState.flags.sangchul_reported = true
+	_expect(YEAR.petition_afterword().is_empty(), "reported Sangchul sought signature")
 	reset_life(1)
 
 
