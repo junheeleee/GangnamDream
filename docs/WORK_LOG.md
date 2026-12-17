@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [인물별 후일담](queue_archive/ORDER-731-TITLES.md) `6b0de236a`.
+- [마지막 일](queue_archive/ORDER-731-TITLES.md) `ade8d5056`.
 
 ## 2026-12-17
 
