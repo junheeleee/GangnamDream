@@ -23,6 +23,7 @@ var _failures: Array[String] = []
 func _ready() -> void:
 	await get_tree().process_frame
 	AudioManager.sfx_enabled = false
+	_check_first_track_window()
 	_check_floor_memory()
 	_check_table_navigation()
 	_check_distributions()
@@ -168,6 +169,33 @@ func _fresh(full: bool, flags: Dictionary, turn: int, cash: float) -> void:
 		GameState.flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
 	GameState.turn = turn
 	GameState.add_settled_cash(cash - float(GameState.money))
+
+
+# On repeat lives the alternate shop scene replaces the first visit and its
+# later receipt. It gives access to a solo outing, not a mentor or a romance.
+func _check_first_track_window() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	_fresh(true, {}, 29, 500000)
+	GameState.flags["full_story_month_cash_view"] = {"pending":{"closing_turn":28}}
+	var reads := {"20":[{"event_id":"arc_daeun_01_meet"}]}
+	GameState.flags[FLOW.STATE_KEY]["read_receipts"] = reads
+	_expect(not FILM.first_track_outing(), "ordinary first meeting bypassed the return visit")
+	reads["24"] = [{"event_id":FILM.DAEUN}]
+	_expect(FILM.first_track_outing(), "first life lost the track")
+	reads.erase("24")
+	reads["20"] = [{"event_id":"arc_daeun_ng_meet"}]
+	for week in [24, 28, 32, 36, 40, 44, 48]:
+		GameState.turn = week + 1
+		GameState.flags.full_story_month_cash_view.pending.closing_turn = week
+		_expect(FILM.first_track_outing() == (week >= 28 and week <= 44), "repeat track window %d" % week)
+	GameState.turn = 33
+	GameState.flags.full_story_month_cash_view.pending.closing_turn = 32
+	_expect(not FILM.read(FILM.DAEUN), "repeat visit forged a relationship scene")
+	GameState.flags["racetrack_mentor_done"] = true
+	_expect(not FILM.first_track_outing(), "declined invitation reopened")
+	GameState.flags.erase("racetrack_mentor_done")
+	reads["30"] = [{"event_id":"racetrack_mentor_meet"}]
+	_expect(not FILM.first_track_outing(), "mentor receipt ignored")
 
 
 func _check_slot_result() -> void:

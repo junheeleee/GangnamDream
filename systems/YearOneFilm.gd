@@ -86,7 +86,10 @@ static func first_track_outing() -> bool:
 	var week := int(closing.get("closing_turn", 0))
 	if week < 28 or week > 44 or week % 4 != 0 or GameState.turn != week + 1 or not FLOW.is_full_run():
 		return false
-	return read(DAEUN) and not read("racetrack_mentor_meet") and not GameState.flags.get("racetrack_mentor_done", false)
+	# In a repeat life the shop reunion replaces the introduction that
+	# schedules DAEUN. Do not invent that second conversation or a date.
+	var returned_to_shop := read(DAEUN) or read("arc_daeun_ng_meet")
+	return returned_to_shop and not read("racetrack_mentor_meet") and not GameState.flags.get("racetrack_mentor_done", false)
 
 
 static func shop_regular_can_meet_mentor(week: int) -> bool:
