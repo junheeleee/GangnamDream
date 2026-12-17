@@ -531,6 +531,16 @@
 
 ### 여러 번 끝낸 뒤에도 나오는 첫 회 안내 · 2026-12-18
 
-[~] 착수 — [846](../queue_active/ORDER-846.md) F5·C6. 끝낸 횟수 3~19회, 재시작 표식이 있는 저장과 프로필 19쌍에서 마지막 6/6을 확인했다. 다은의 별도 컷이 나오는 세 판을 제외한 16판에 모두 처음부터 임상철을 다르게 대해 보라는 첫 회 안내가 나왔다. 그중 세 판에는 아버지 전화 안내도 반복됐다. 기록하는 쪽과 읽는 쪽의 횟수 이름이 다르다.
+[x] [846](../queue_active/ORDER-846.md) F5·C6. 끝낸 횟수 3~19회, 재시작 표식이 있는 저장과 프로필 19쌍에서 마지막 6/6을 확인했다. 다은의 별도 컷이 나오는 세 판을 제외한 16판에 모두 처음부터 임상철을 다르게 대해 보라는 첫 회 안내가 나왔다. 그중 세 판에는 아버지 전화 안내도 반복됐다. 기록하는 쪽과 읽는 쪽의 횟수 이름이 다르다.
 
 만지는 파일은 scenes/MainGame.gd, tools/LifeReviewCheck.gd, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 첫 회의 세 조건, 이번 판의 선택에 따른 안내·투자 안내·다은의 별도 컷, 칭호·업적·복사와 이동은 유지한다. 반복 안내를 빼서 오른쪽에 아무것도 남지 않을 때는 빈 열도 접는다. 다섯 언어의 기존 원문·저장·해금·판정을 바꾸지 않는다.
+
+- `ec407ed26` · 846 F5·C6 · 엔딩 6/6 · T3 · 일회성 회차 판독 수리. `autoloads/GameState.gd:1588`과 `autoloads/MetaProgression.gd:1103` → `scenes/MainGame.gd:24068`. 종료 수에 이번 판이 이미 들어간다. 첫 완료 1회 보존. 신규 규범·원고·저장 변경 없음.
+- `tools/LifeReviewCheck.gd:172` · 첫 판·다회차·메타 없는 반복·투자 등 7조건 × 5언어. `HINTS_OK` · 종료 저장 19쌍 × 5언어. 1280×800에서 반복 95줄 → 0, 판별 선택 안내 65줄과 다은의 귀갓길 15건 유지, 빈 열 20개 접음. 960×600 20건 추가. 버튼과 최초 초점 차이 0. 모의 종료 화면, 새 완주 0. 관련 검사 25개와 기본 화면 28장. 근거 `build/endingHints846`의 original·after·small, results, passed.
+- 독립 조건 시험에서 도감에 처음 들어간 엔딩과 ‘새로 열린 기록 없음’이 동시에 표시됐다. `discovery.*/out`의 건강한 은퇴 첫 발견·반복과 `stale.*/out`의 다른 회차 복원 참고. 아래 사용자 문구 작업 뒤에 살핀다.
+
+### 부고를 들은 날 민준이 어디로 갔는지 · 2026-12-18
+
+[~] 착수 — [846](../queue_active/ORDER-846.md) F5·C6. 사용자가 지적한 ‘창원행 표 대신 회의실 주소를 열었다면’과 W188의 투자 미팅 선택, 직후 행동과 다음 날·엔딩 회상을 다섯 언어에서 대조한다. 부고와 결정, 가던 길을 바꿀 수 있던 구 저장의 차이를 지킨다. 첫 선택과 회상에서 장소 또는 행동이 어긋나지 않게 한다. 판정·금액·시점·연출·옛 선택과 저장은 유지한다.
+
+대상은 locale/{life_review,after_choice}.json의 해당 문구, content/events{,_en,_ja,_zh-CN,_zh-TW}/arc_drama.json 중 arc_father_passing 선택 문구, content/meta/full_game_localization.json과 원문 변경에 따라 필요한 인용 생성물(content/meta/{release_content_inventory,story_rules,scene_presuppositions,exposed_event_state_contracts}.json, docs/CONTENT_RATING_INVENTORY.md, tools/full_game_volume_baseline.json), 필요시 systems/LifeReview.gd, tools/LifeReviewCheck.gd, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 바뀐 글은 Claude 검수용으로 남긴다.

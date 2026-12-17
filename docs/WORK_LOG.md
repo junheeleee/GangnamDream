@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [직업·60개월](queue_archive/ORDER-731-TITLES.md) `b35849146`.
+- [끝 기록·재시작](queue_archive/ORDER-731-TITLES.md) `ec407ed26`.
 
 ## 2026-12-17
 
