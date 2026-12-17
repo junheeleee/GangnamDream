@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [다은 저녁](queue_archive/ORDER-731-TITLES.md) `e4ea683ca` 대기.
+- [다은 취직](queue_archive/ORDER-731-TITLES.md) `697cfa5bf` 대기.
 
 ## 2026-12-17
 
