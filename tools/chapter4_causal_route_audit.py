@@ -53,24 +53,24 @@ FATHER_P0_YEAR_CLOSE = (
 # base prose, existing memory prefixes, three choices, effects, and results.
 W190_PRESERVED_SHA256 = {
     "ko": {
-        "arc_y4_year_close_daeun": "2d5557cbc1f5e23e068db2ef2081d9d68eeae9b42cc3f9db86540422aaf28609",
-        "arc_y4_year_close_unattached": "485acffd53980dc3c916fea379b6e7402b6c815589f15f151e63808c1b1d42eb",
+        "arc_y4_year_close_daeun": "815c7099d16a792c1a9c5561724cc378d78dfdc41ec9ac02ef0627beec7fe7c7",
+        "arc_y4_year_close_unattached": "6cecdca0637270e0b3123b0695c941750f6f063e69b01667aeefef356869fa70",
     },
     "en": {
-        "arc_y4_year_close_daeun": "d21486841305cd7e5bf836e96fa7db2e74542c01ead20f435651aa078280d93e",
-        "arc_y4_year_close_unattached": "2c26669b321f5ad07ef0d934c7e35fb2a540c3b9310275a6ccdeabc5927f04fc",
+        "arc_y4_year_close_daeun": "034a1f271f596808dd1f9da039a1baabfae738049380a29495024420539cc038",
+        "arc_y4_year_close_unattached": "b8bb569113ea810502fb7b10670e1b7b914c8c5b70b892d1678beb1d55921629",
     },
     "ja": {
-        "arc_y4_year_close_daeun": "a1d233746b280721ce777772a925fc8fd66127610e0b5ea0997f480c9d02da0b",
-        "arc_y4_year_close_unattached": "56803089556514501d5ca161f3c605f1769e4f5a45db2da3cb46e9c411516946",
+        "arc_y4_year_close_daeun": "d6f16c7853480a7e7000a8f015e760c5008ba1afc7dc22d50bd2c77499574f4d",
+        "arc_y4_year_close_unattached": "5a6862b0fa941f06c0446d49bbaa41c3d8ea1e57d26c9b0941a722450a5c57d6",
     },
     "zh-CN": {
-        "arc_y4_year_close_daeun": "6dc42817453f819b2ce43e8ec519d009144e02d1a1ef12bac8b6891f5265933e",
-        "arc_y4_year_close_unattached": "39507809d3c5c10f792e0a5c2a7ee327dd9e6e21a029cf0c474105b347508f14",
+        "arc_y4_year_close_daeun": "5208902fa4d0e3b83ebbb2042cfe12b4df04cf4b40992e4ea070083570423107",
+        "arc_y4_year_close_unattached": "baeb3650f5bf6d16bfdf335fa69bce2d9eed20400bb47b43b1329dfeecbfee54",
     },
     "zh-TW": {
-        "arc_y4_year_close_daeun": "1e9df176cec9ea97d911ec060f2927e0472d00b60777c0ed29d635e32e266cf3",
-        "arc_y4_year_close_unattached": "423cc04ba6538d69266d0434ac3e5f48e25ebaa7a11e503624cff4be1a936232",
+        "arc_y4_year_close_daeun": "1cfa340fc0438a24d797266cc32ff41e60d068e0dbcbf90678a49bc132cb2250",
+        "arc_y4_year_close_unattached": "fe38129ffe302954826286c4e28f40b320022ae92ad81474aa7b5910f9677a1d",
     },
 }
 
