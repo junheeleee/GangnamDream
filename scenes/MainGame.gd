@@ -22824,7 +22824,7 @@ func _ending_add_unlocks(parent: VBoxContainer) -> void:
 		details.add_child(_wrap_label(_tr("난이도: %s", "Difficulty: %s") %
 			str(GameState.get_difficulty_data().get("name", GameState.difficulty)), 11, "#9a8f7d"))
 	var mastery: Array[String] = []
-	var mastery_names: Dictionary = _minigame_mastery_names() if LocaleManager.language in ["ja", "zh-CN", "zh-TW"] else {}
+	var mastery_names: Dictionary = _minigame_mastery_names()
 	for game_id in ["holdem", "racetrack", "scalping", "aruba"]:
 		var grade := MetaProgression.get_mastery(game_id)
 		if grade >= 1:
