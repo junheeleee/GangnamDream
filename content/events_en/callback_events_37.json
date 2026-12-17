@@ -31,16 +31,16 @@
   },
   {
     "id": "callback_daeun_daily_life_echo",
-    "title": "Salty Again",
-    "description": "Daeun came over again.\n\nOpened the fridge, said 'no eggs,' went out — came back with tofu.\n\n'Where are the eggs?'\n'I don't know. The tofu just ended up in my hand.' She laughed.\n\nThis had become the routine. Wrong ingredients and all.",
+    "title": "Tofu Instead of Eggs",
+    "description": "Daeun came back from buying eggs with a block of tofu instead.\n\n“What happened to the eggs?”\n\n“They only had trays of thirty. When would we eat all those?”\n\nShe held out the tofu. “How about stew? Let’s make a little less this time.”\n\n{name} remembered the evening they’d taken turns adding water because the stew was too salty.",
     "choices": [
       {
-        "text": "Cook together tonight — that's enough for today",
-        "result_text": "Salty again. Daeun blamed {name}. {name} blamed Daeun.\nBoth were lying. Both laughed.\n\nThe 3 billion won could wait until tomorrow."
+        "text": "Make tofu stew together.",
+        "result_text": "“Who’s tasting it today?”\n\nThey pointed at each other at the same time. Daeun put down the salt.\n\n{name} blew on a spoonful of broth. Daeun tasted it and nodded.\n\nThis time they added rice instead of water."
       },
       {
-        "text": "After she's asleep — keep working",
-        "result_text": "The screen lit up the room. Daeun's breathing was steady.\n\n{name} looked at charts, numbers, tomorrow's plan.\nWhether keeping her in this room was fair, he didn't know. He went on anyway."
+        "text": "Tell her I need some time to work after dinner.",
+        "result_text": "“I’ll head out right after dinner, then. You’re on dish duty.”\n\nSure enough, Daeun picked up her bag as soon as she put down her spoon.\n\n{name} washed up and opened his laptop. After writing out his to-do list, he still had time to spare.\n\nHe wished he’d told her she could stay a little longer."
       }
     ]
   },

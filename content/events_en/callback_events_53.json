@@ -1,16 +1,16 @@
 [
   {
     "id": "callback_daeun_honest_together_echo",
-    "title": "Asking If It Was Okay with Nothing to Offer",
-    "description": "The day he and Daeun decided to be together, {name} asked Daeun honestly, 'I have nothing to offer yet — is that okay?'\n\nThat honest confession comes back sometimes.\n\nToday Daeun brought up that day.",
+    "title": "Next Time, Together",
+    "description": "Daeun put a folded shopping bag in his hand.\n\n“Remember how you said you didn’t do much for me?”\n\n{name} unfolded it. The handles were wide and padded.\n\n“Then how about taking this one when we go shopping today?”",
     "choices": [
       {
-        "text": "\"Glad I was honest back then.\"",
-        "result_text": "'You said you had nothing to offer — but the honesty was the biggest thing.'\n\nA relationship begun without pretense stayed sturdy even when shaken.\n{name} knows the honesty of that starting point protected them both."
+        "text": "“Put the heavy things in this one.”",
+        "result_text": "“Then can we get potatoes too?”\n\n“How many were you thinking?”\n\nDaeun made a big circle with both arms. {name} spread the bottom of the bag out again."
       },
       {
-        "text": "\"Now I've become someone who can offer a little.\"",
-        "result_text": "'I had enough back then too.'\n\nHe had been empty-handed then, but the heart was real."
+        "text": "“Where to first? I’ll follow your lead today.”",
+        "result_text": "Daeun opened a note on her phone. She’d listed two shops next to spinach.\n\n“Let’s check the price here and compare it with the other place.”\n\n“Why?”\n\n“I think I overpaid last time. I want to check.”"
       }
     ]
   },

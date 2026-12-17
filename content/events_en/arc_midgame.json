@@ -522,19 +522,19 @@
   {
     "id": "arc_daeun_money_gap",
     "title": "What Daeun Doesn't Know",
-    "description": "Daeun tried to pay for the coffee.\n\n{name} paid first. At that moment, the charge for the coffee popped up on his phone as a card alert.\n\nDaeun didn't notice. {name} quickly turned off the screen.\n\nCould he show this person his bank account someday? It doesn't feel like they're at that stage yet.",
+    "description": "Daeun reached for her wallet, but {name} handed over his card first.\n\nThe payment notification showed the price of two coffees and, just below it, his bank balance. As she leaned over to put down the buzzer, he turned off the screen.\n\n“I didn’t look.” Daeun set the buzzer at the edge of the table.\n\n“Oh, I don’t mind if you see it…”\n\nEven as he said it, {name} laid his phone face down.",
     "choices": [
       {
-        "text": "Change the subject",
-        "result_text": "Daeun said, \"I'll buy the coffee next time.\" {name} smiled and said \"Sure.\" It wasn't a lie, but it left a feeling like something was hidden."
+        "text": "“Daeun, do you take syrup in your coffee?”",
+        "result_text": "“No. The next coffee’s on me.”\n\nDaeun got up to fetch their drinks. She left a packet of syrup next to his cup."
       },
       {
-        "text": "\"Money has been on my mind a lot lately.\"",
-        "result_text": "“What’s been on your mind?” Daeun asked.\n“What I’m going to do next,” {name} said.\nThey left it there. He hadn’t given her a single figure, but it felt like he’d told her something."
+        "text": "“Money’s been on my mind. I keep checking my balance.”",
+        "result_text": "“Even when you’re buying coffee?”\n\n{name} nodded. “I checked before bed last night. Then I checked again when I woke up.”\n\nDaeun asked, “Had anything changed overnight?”\n\n“No.”\n\nThey both laughed. She didn’t ask how much was in the account."
       },
       {
-        "text": "Tell her how much I've saved",
-        "result_text": "{name} told her the amount. Daeun was quiet for a while. “That's a lot.”\n\n“I've got a long way to go.” He'd answered too quickly."
+        "text": "Tell Daeun my bank balance.",
+        "result_text": "{name} told her the balance he’d just seen, down to the last won.\n\n“You know it down to the last digit?”\n\n“I look at it every day.”\n\nHis palms were damp. Daeun sat beside him until the buzzer went off.\n\n“Thank you for telling me.”"
       }
     ]
   },

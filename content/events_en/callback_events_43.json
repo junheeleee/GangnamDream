@@ -136,16 +136,16 @@
   },
   {
     "id": "callback_told_daeun_everything_echo",
-    "title": "Telling Her Everything",
-    "description": "He'd told Daeun everything that day: he wanted to save 3 billion won, and he'd started with just 500,000 won in the bank.\n\nToday she brought it up herself.\n\n“Honestly, {name}, I was surprised. But I was glad you told me. You trusted me enough to tell me all of it.”",
+    "title": "The Balance He Told Her",
+    "description": "Daeun set down her coffee and brought up their last conversation.\n\n“When you told me how much was in your account, I had no idea what to say.”\n\n“Why?”\n\n“I thought you’d ask how much was in mine. But you didn’t.”\n\n{name} hadn’t realized how nervous she’d been.",
     "choices": [
       {
-        "text": "\"I didn't want to hide anything from you.\"",
-      "result_text": "Daeun turned her cup between her hands.\n\n“That's why I wanted to go with you, {name}. I know what you're hoping for now. Even if it is a wild dream.”\n\nHe smiled. If he ever lost money, he'd have to tell her about that too."
+        "text": "“I wanted to tell you. You don’t have to tell me.”",
+      "result_text": "“What a relief. The first thing I did on my way home was open my banking app.”\n\nDaeun laughed.\n\n“I thought you were nervous about telling me.”\n\n“I was. But I figured I should at least know how much I had.”\n\n{name} laughed and took a sip of his coffee. It had gone cold."
       },
       {
-        "text": "\"You were the only one I had who'd believe it.\"",
-      "result_text": "'Then stand by those words. Don't tell me only the good numbers.'\n\nDaeun said it like a joke, but her eyes were serious. {name} wondered whether the same promise would hold next month."
+        "text": "“I’d like to keep talking to you about this.”",
+      "result_text": "“Then don’t just tell me when it goes up.”\n\nDaeun traced two arrows on the table with a fingertip. One went up, the other down.\n\n“Even when it drops?”\n\n“Yes. I think that’s when I’d want to hear from you most.”\n\n{name} looked down at her finger pointing toward the floor and nodded."
       }
     ]
   },

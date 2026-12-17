@@ -2,23 +2,23 @@
   {
     "id": "arc_daeun_year3_together",
     "title": "Still Beside Me",
-    "description": "They sat side by side with the calendar between them. A corner of the page bent slightly under {name}'s thumb.\n\n\"Do you remember when we first met?\" Daeun asked.\n\nTriangular kimbap, buy-one-get-one. Across the convenience store counter. He had not imagined then that they would become this close.\n\n{name} took his hand away from the dates that were still empty. Daeun spent more time watching his face than looking at the calendar.\n\n\"...We're okay like this, right?\" She slowly smoothed the bent corner with a fingertip.",
+    "description": "Daeun opened the calendar and pointed to her day off. “Want to have dinner again that day?”\n\nAs {name} circled it, she brought up the day they met.\n\n“You came in for something to eat that day too. You were holding a rice ball.”\n\nIt was the buy-one-get-one deal on triangular rice balls. He remembered turning back toward the shelf when she told him to grab another one.\n\nDaeun ran a fingertip around the circle. “You don’t mind me asking to see you this often, do you?”",
     "choices": [
       {
-        "text": "\"We're okay. It means a lot that you're here.\"",
-        "result_text": "Daeun looked at {name} for a long moment. \"I know. I just like to check sometimes.\"\n\nThe words were plain. Proof that this thing hadn't started to shake yet."
+        "text": "“Let me call you first next time.”",
+        "result_text": "“When?”\n\n{name} took out his phone and sent a text.\n\n“Dinner together?”\n\nThe reply came from right beside him.\n\n“Yes. But not tonight. We’re already together tonight.”"
       },
       {
-        "text": "\"I still think about that day. I never thought we'd get this close.\"",
-        "result_text": "Daeun laughed. \"Me neither.\"\n\nSomehow they had come this far. Moving along in a way that was not bad at all."
+        "text": "“I still remember that day. I had no idea we’d get this close.”",
+        "result_text": "“Which rice ball did you eat first that day?”\n\n“The tuna.”\n\n“I knew it.”\n\nDaeun gave her knee a little slap. “I was curious because I picked that one out for you.”"
       },
       {
-        "text": "\"Honestly — things have been really hard lately.\"",
-        "result_text": "Daeun listened quietly. The 3 billion won, the time.\n\n\"I know. I just... want to struggle with you.\"\n\nThat was oddly comforting."
+        "text": "“I’ve been having a hard time lately. Can I talk to you about it?”",
+        "result_text": "“Of course. What’s going on?”\n\n{name} told her he didn’t know how far he’d get before he turned thirty-eight. Whenever he had a moment to himself, he started counting the years.\n\n“Can I ask you something? Were you doing that while you were waiting for me today?”\n\nHe thought about it before answering. Today he’d only been counting the minutes until Daeun arrived."
       }
     ],
     "description_if_known": {
-      "daeun_romance_started": "Steam rose from the pot of ramyeon.\n\nThey sat side by side, sharing the ramyeon from the same pot.\n{name} started to bring up money, then stopped. Daeun served him a little more.\n\n\"What'll we do once we reach Gangnam?\" Daeun asked.\n\"No idea. But more than getting there — I wish this evening with you could last a little longer.\"\n\nDaeun rested her head on his shoulder. The words he had just spoken lingered in that weight."
+      "daeun_romance_started": "Daeun peeled the lid halfway off her cup of noodles and laughed. “This reminds me of the day we met. It was a rice ball back then.”\n\n{name} poured hot water into her cup first. That day he’d gone back and forth between the counter and the fridge choosing a second rice ball.\n\n“What are we going to do when we get to Gangnam?”\n“I don’t know. Right now I just wish this evening with you could last a little longer.”\n\nDaeun set a timer on her phone and leaned against his shoulder. “Let’s stay like this until the noodles are ready, then.”"
     }
   },
   {

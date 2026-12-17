@@ -72,6 +72,9 @@ static func left_cafe(id: String, result: bool, choice: int, paragraph: int) -> 
 
 
 static func opening(id: String, source: String) -> String:
+	# This is the room on the night of the visit. Later memories use food_visit_home.
+	if id == DAEUN_EVENING and GameState.housing == "gosiwon":
+		return source + "\n" + line("daeun_hall")
 	if id != THREE_YEAR or GameState.turn != 141:
 		return source
 	var state := FLOW.snapshot()

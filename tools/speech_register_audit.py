@@ -244,20 +244,21 @@ CONTRACTS: dict[str, dict[str, Any]] = {
         "required": [
             "다음 커피는 제가 살게요",
             "저 요즘 돈 생각이 많아요",
-            "진짜 대단하네요.",
+            "끝자리까지 외우세요?",
         ],
         "forbidden": [
             "다음 커피는 내가 살게",
             "나 요즘 돈 생각이 많아",
             "진짜 대단하다.",
+            "끝자리까지 외워?",
         ],
     },
     "callback_told_daeun_investing_echo": {
         "file": "callback_events_44.json",
         "required": [
             # 6b174219: Daeun addresses the player's chosen name, still polite.
-            "{name} 씨, 그때 돈 얘기 했잖아요.",
-            "보여 줘서 고마워요. {name} 씨가 뭘 걱정했는지 이제 조금 알 것 같아요.",
+            "{name}씨, 그때 돈 얘기 했잖아요.",
+            "보여 줘서 고마워요. {name}씨가 뭘 걱정했는지 이제 조금 알 것 같아요.",
             "네, 천천히 말해도 돼요.",
         ],
         "forbidden": [

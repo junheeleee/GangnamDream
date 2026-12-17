@@ -3070,11 +3070,11 @@
    "checks": []
   },
   "arc_daeun_05_together": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "다은이 자주 들렀다",
+     "quote": "다은이 종이봉투를 내밀었다",
      "require": [
       {
        "path": "seen",
@@ -3387,11 +3387,11 @@
    "checks": []
   },
   "callback_told_daeun_investing_echo": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "오늘 다은 씨가 조심스레 물었다",
+     "quote": "오늘 다은이 조심스레 물었다",
      "require": [
       {
        "path": "seen",
@@ -3403,11 +3403,11 @@
    ]
   },
   "callback_told_daeun_everything_echo": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "다은 씨가 먼저 그 얘기를",
+     "quote": "다은이 커피를 내려놓고 지난번 일을 꺼냈다",
      "require": [
       {
        "path": "seen",
@@ -3475,11 +3475,11 @@
    ]
   },
   "callback_daeun_daily_life_echo": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "오늘도 다은이 왔다",
+     "quote": "달걀을 사러 갔던 다은이 두부를 들고 돌아왔다",
      "require": [
       {
        "path": "seen",

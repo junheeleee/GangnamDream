@@ -18022,10 +18022,23 @@ func _check_year_three_workday() -> bool:
 					return false
 	return _failures == 0
 
+func _same_dinner_holdings(before: Dictionary, restored: bool) -> bool:
+	# JSON decodes whole won as floats. Keep every key, quantity and price exact.
+	if not restored or before.is_empty():
+		return GameState.portfolio == before
+	var expected := before.duplicate(true)
+	for symbol in expected:
+		var position: Dictionary = GameState.portfolio.get(symbol, {})
+		var cost: Variant = position.get("cost_won")
+		if typeof(cost) not in [TYPE_INT, TYPE_FLOAT] or cost != before[symbol].cost_won:
+			return false
+		expected[symbol].cost_won = cost
+	return GameState.portfolio == expected
+
 func _check_daeun_evening() -> bool:
 	var words := {
 		"ko": ["노트북 화면", "투자 화면", "투자 화면"],
-		"en": ["his laptop screen", "an investment screen", "the trading screen"],
+		"en": ["his laptop screen", "an investment screen", "an investment screen"],
 		"ja": ["ノートパソコンの画面", "投資の画面", "投資の画面"],
 		"zh-CN": ["盯着笔记本电脑屏幕", "看着投资页面", "看着投资页面"],
 		"zh-TW": ["盯著筆電螢幕", "看投資畫面", "看投資畫面"],
@@ -18040,6 +18053,7 @@ func _check_daeun_evening() -> bool:
 				if not _prepare_full_owner_history(98, [[15, "arc_daeun_01_meet", 0],
 						[93, "arc_daeun_04b_future", 3 if romance else 0]], 300000):
 					return false
+				GameState.housing = "oneroom" if history == "sold" else "gosiwon"
 				var market := preload("res://systems/InvestmentSystem.gd").new()
 				var ok := true
 				if history != "never":
@@ -18060,6 +18074,8 @@ func _check_daeun_evening() -> bool:
 					await _wait_stable()
 				var source: Dictionary = DataRegistry.find_event(event_id)
 				var original: String = source.description_if_known.daeun_romance_started if romance else source.description
+				if GameState.housing == "gosiwon":
+					original += "\n" + preload("res://systems/YearThreeChoices.gd").line("daeun_hall")
 				var expected: String = _story.call("_fmt", original)
 				var screen: String = words[language][0]
 				if history == "holding":
@@ -18074,8 +18090,8 @@ func _check_daeun_evening() -> bool:
 					if not _m23_same_prose(_story.get("_paragraphs"), expected) or not shown.contains(screen):
 						_fail("evening text after restore=%s: %s" % [restored, shown])
 						return false
-					if GameState.portfolio != holdings or GameState.money != cash:
-						_fail("reading the dinner changed cash or holdings")
+					if not _same_dinner_holdings(holdings, restored) or GameState.money != cash:
+						_fail("dinner restore=%s cash %s -> %s holdings %s -> %s" % [restored, cash, GameState.money, holdings, GameState.portfolio])
 						return false
 					if restored:
 						print("DAEUN_EVENING_PAGE %s %s" % [_context, shown.get_slice("\n", 0)])

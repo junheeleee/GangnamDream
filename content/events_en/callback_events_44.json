@@ -46,16 +46,16 @@
   },
   {
     "id": "callback_told_daeun_investing_echo",
-    "title": "Saying Just a Little",
-  "description": "All he'd told Daeun that day was that money had been on his mind. He hadn't said how much he had or what he'd spent it on.\n\nToday she brought it up gently.\n\n“{name}, I remember you saying you were worried about money. How have things been? You don't have to tell me if you'd rather not.”",
+    "title": "He Kept the Number to Himself",
+  "description": "At the café last time, he’d said he was worried about money and left it at that.\n\nToday Daeun broached the subject again.\n\n“You mentioned money the other day. How have you been doing?”\n\nWhen {name} reached for his phone, she waved a hand.\n\n“You don’t have to show me anything. I just wondered if you were worrying a little less.”",
     "choices": [
       {
-        "text": "Be a little more honest this time",
-      "result_text": "He showed her his bank balance and his recent spending. Daeun looked at the screen for a while.\n\n“Thanks for showing me, {name}. I think I understand a little better now what was worrying you.”\n\nWhen she handed the phone back, his eyes kept going back to the figures he'd shown her."
+        "text": "Show her my balance and recent spending.",
+      "result_text": "{name} turned the screen toward her. He showed her his balance and went through the recent payments one by one.\n\n“Thanks for showing me. I think I understand a little better what’s been worrying you.”\n\nDaeun handed back his phone. This time he set it down face up."
       },
       {
-      "text": "Draw a line and say you do not want to talk about it yet",
-      "result_text": "'It's okay. You can tell me when you're ready. I won't press.'\n\nDaeun meant it. From then on, she stopped bringing up money first. It was easier, and a new unasked space appeared between them."
+      "text": "“I’m still not ready to talk about the numbers.”",
+      "result_text": "“Of course. Take your time.”\n\nDaeun sipped her coffee. {name} slipped his phone back into his pocket.\n\n“Thanks for asking, though.”\n\n“Is it okay if I check in once in a while?”\n\n“Yes. I’d like that.”"
       }
     ]
   },

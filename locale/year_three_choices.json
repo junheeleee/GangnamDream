@@ -139,8 +139,7 @@
       "노트북 화면": "투자 화면"
     },
     "en": {
-      "staring at his laptop screen": "staring at an investment screen",
-      "stares at his laptop screen": "stares at the trading screen"
+      "staring at his laptop screen": "staring at an investment screen"
     },
     "ja": {
       "ノートパソコンの画面": "投資の画面"
@@ -300,5 +299,12 @@
         "room": "Daeun 來他住處時，手上也總拎著點什麼。"
       }
     }
+  },
+  "daeun_hall": {
+    "ko": "복도에서 기침 소리가 들렸다. 둘은 저도 모르게 목소리를 낮췄다.",
+    "en": "Someone coughed in the hall. Both of them instinctively lowered their voices.",
+    "ja": "廊下で咳が聞こえた。二人ともつい声を落とした。",
+    "zh-CN": "走廊里传来咳嗽声，两人不约而同地压低了声音。",
+    "zh-TW": "走廊上傳來咳嗽聲，兩人不約而同地壓低了音量。"
   }
 }
