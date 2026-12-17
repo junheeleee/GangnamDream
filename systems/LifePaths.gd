@@ -18,6 +18,8 @@ const EXPANSION_DEPOSIT := 2000000
 const FIT_OUT := 120000
 const FIFTH_WEEKS := 96
 const FIFTH_YEARS := 3
+const RESERVED_WEEKS := [47,48,91,95,96,139,143,144,187,188,189,191,192,207,219,227,235]
+const MOVE_MEMORIES := {"oneroom":"movedStudio", "villa":"movedVilla", "apartment":"movedApartment"}
 const CAREER := preload("res://systems/CareerYears.gd")
 const OPEN := {"office":76,"pro":79,"free":70,"trade":92,"bet":102,"family":61,
 	"daeun":125,"jiyeon":128,"found":152,"crew":115}
@@ -147,6 +149,10 @@ static func _work(week: int, free: int) -> Dictionary:
 	return {}
 
 
+static func _move_week(week: int) -> bool:
+	return week >= 53 and week <= 215 and week % 8 == 5 and week not in RESERVED_WEEKS
+
+
 static func scene(week: int, free: int) -> Dictionary:
 	if GameState.turn != week or week < 39 or week > 239 or not GameState._full_story_run(): return {}
 	if GameState.flags.get("living_weeks",{}).has(str(week)): return {}
@@ -165,12 +171,12 @@ static func scene(week: int, free: int) -> Dictionary:
 			page.choices.clear()
 			for road in roads: page.choices.append(title(road))
 			return page
-	if week >= 236 or week in [47,48,91,95,96,139,143,144,187,188,189,191,192,207,219,227,235]: return {}
+	if week >= 236 or week in RESERVED_WEEKS: return {}
 	for row in log.values():
 		if week - row.week < 4: return {}
 	var job_scene := _work(week,free)
 	if not job_scene.is_empty(): return job_scene
-	if week >= 53 and week <= 215 and week % 8 == 5 and not GameState.uses_daeun_shared_home_presentation():
+	if _move_week(week) and not GameState.uses_daeun_shared_home_presentation():
 		var home: String = GameState.housing
 		var next: String = GameState.get_housing_info().get("next","")
 		var move_id := "move"+next
@@ -312,6 +318,33 @@ static func present(ending: Dictionary, work: Dictionary) -> void:
 	_last_shift(ending, work)
 
 
+# A past lease can outlive a change of household. Keep the day of the
+# move, without turning the economic housing tier into today's address.
+static func _moving_day() -> String:
+	var log := book()
+	var wedding := 0
+	if GameState.uses_daeun_shared_home_presentation():
+		wedding = GameState._daeun_choice_week("arc_daeun_wedding_day", [0])
+	var latest := 0
+	var memory := ""
+	for home in MOVE_MEMORIES:
+		var row: Variant = log.get("move" + home)
+		if not row is Dictionary: continue
+		# Older saves can have only week and pick. JSON numbers may be floats.
+		if row.get("road", "move") != "move" or row.get("page", "move") != "move": continue
+		var answer: Variant = row.get("pick")
+		if typeof(answer) not in [TYPE_INT, TYPE_FLOAT] or answer != 0: continue
+		var when: Variant = row.get("week")
+		if typeof(when) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(when) \
+				or when <= latest or when > GameState.turn or when != int(when):
+			continue
+		var week := int(when)
+		if not _move_week(week) or (wedding > 0 and week >= wedding): continue
+		latest = week
+		memory = MOVE_MEMORIES[home]
+	return line(memory) if memory != "" else ""
+
+
 static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 	if book().is_empty(): return
 	var chosen := _chosen()
@@ -334,10 +367,6 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 			work["summary"] = line("datedEntry") % [when,line(_page(chosen))]
 		for road in _achievements():
 			if road != chosen: work.aftermath.append(line(_page(road)+"After"))
-		for key in ["apartment","villa","oneroom"]:
-			if pick("move"+key) == 0:
-				work.aftermath.append(line("moved") % GameState.get_housing_name(key))
-				break
 		if neutral:
 			# The pinned page answers the opening wish. Keep the separate
 			# father / contract / hospital beats from the actual playthrough.
@@ -355,6 +384,8 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 			work.beats.push_front(opening.line)
 			work.images.push_front(opening.place)
 			work.titles.push_front(opening.title)
+	var move := _moving_day()
+	if move != "": work.aftermath.append(move)
 	if book().has("open"):
 		work.aftermath.append(line("sign") % [line(trade()+("Role" if pick("open")==0 else "PartnerRole")), LocaleManager.format_whole_won(earnings())])
 		if working(): work.aftermath.append(line("margin") % LocaleManager.format_whole_won(equity_value()))

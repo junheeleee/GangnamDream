@@ -36,6 +36,7 @@ func _ready() -> void:
 	_check_diner_memory()
 	_check_contract()
 	_check_paths()
+	_check_moving_day()
 	_check_fifth()
 	_check_seoul()
 	_check_outing_records()
@@ -462,6 +463,52 @@ func _path_choice(week: int, id: String, option: int) -> void:
 	_expect(not PATHS.commit(offer,option,cash).is_empty(), "empty response " + id)
 	var paid: float = GameState.money
 	_expect(PATHS.commit(offer,option,cash) == "" and GameState.money == paid, "duplicate " + id)
+
+
+func _check_moving_day() -> void:
+	var original := LocaleManager.language
+	reset_life(53)
+	GameState.money = 8200000
+	_path_choice(53, "moveoneroom", 1)
+	_expect(PATHS._moving_day().is_empty(), "declined move recalled")
+	_path_choice(101, "moveoneroom", 0)
+	_cold_load()
+	var ledger := PATHS.book()
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		GameState.turn = 241
+		GameState.flags.erase("arc_daeun_wedding_day_seen")
+		GameState.flags.erase("daeun_divorced")
+		ledger.erase("movevilla")
+		ledger.erase("moveapartment")
+		var studio := PATHS.line("movedStudio")
+		var villa := PATHS.line("movedVilla")
+		var flat := PATHS.line("movedApartment")
+		var work := {"aftermath":[]}
+		PATHS._notebook({"id":"ordinary_life"}, work)
+		_expect(work.aftermath == [studio], "retry without another notebook page " + lang)
+		for bad in [false, 0.5, "0", 1, null]:
+			ledger.movevilla = {"week":165.0, "pick":bad}
+			_expect(PATHS._moving_day() == studio, "invalid move choice " + lang)
+		for bad in [53.5, 164, 189, 237, "165", null]:
+			ledger.movevilla = {"week":bad, "pick":0.0}
+			_expect(PATHS._moving_day() == studio, "invalid move week " + lang)
+		ledger.movevilla = {"week":165.0, "pick":0.0}
+		GameState.turn = 164
+		_expect(PATHS._moving_day() == studio, "future address " + lang)
+		GameState.turn = 241
+		GameState.flags.arc_daeun_wedding_day_seen = true
+		GameState.story_facts = {}
+		preload("res://systems/StoryFacts.gd").record(GameState.story_facts, "arc_daeun_wedding_day", 0, 200)
+		var home := GameState.get_presentation_home_name()
+		_expect(PATHS._moving_day() == villa and home != GameState.get_housing_name(), "pre-wedding letter " + lang)
+		ledger.moveapartment = {"week":205, "pick":0, "road":"move", "page":"move"}
+		_expect(PATHS._moving_day() == villa and GameState.get_presentation_home_name() == home, "shared home " + lang)
+		GameState.flags.daeun_divorced = true
+		_expect(PATHS._moving_day() == flat, "later apartment " + lang)
+		ledger.moveapartment.road = "trade"
+		_expect(PATHS._moving_day() == villa, "unrelated move " + lang)
+	LocaleManager.set_language(original)
 
 
 func _check_paths() -> void:
