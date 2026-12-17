@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [칭호](queue_archive/ORDER-731-TITLES.md) `7ac302981` 검수 전.
+- [칭호](queue_archive/ORDER-731-TITLES.md) 42/50 `c2e27de60` 검수 전.
 
 ## 2026-12-17
 
