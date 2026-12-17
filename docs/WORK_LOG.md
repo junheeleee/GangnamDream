@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [지연의 약속](queue_archive/ORDER-731-TITLES.md) `5fd328c5f`.
+- [수첩·약속·제목](queue_archive/ORDER-731-TITLES.md) `dbc4f8291`.
 
 ## 2026-12-17
 
