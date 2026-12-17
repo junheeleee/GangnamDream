@@ -783,6 +783,11 @@ func _late() -> void:
 	for w in L.AT:
 		GameState.turn=w
 		_expect(L.scene(w,{}).is_empty(), "invented history %s" % w)
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	for i in 3:
+		_expect(YEAR.result(L.NIGHT,i,"old")==L.line("nightAnswer"+str(i)),"night answer")
+		_expect(YEAR.result(L.CROSSING,i,"old")==L.line("crossAnswer"+str(i)),"crossing answer")
+	_expect(YEAR.result(L.CROSSING,-1,"old")=="old","unknown answer")
 	var suffix := "\n\n[color=#9aa4b2]memory[/color]"
 	_expect(L.opening(L.NIGHT,"original",{})=="original","old save invented a Saturday")
 	_expect(L.opening(L.CROSSING,"original"+suffix,{}).ends_with(L.line("crossEnd")+suffix),"lost memory")

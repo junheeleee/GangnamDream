@@ -146,6 +146,9 @@ static func description(id: String, original: String) -> String:
 
 
 static func result(id: String, idx: int, original: String) -> String:
+	const LATE := preload("res://systems/LateChoices.gd")
+	if idx in [0,1,2] and id in [LATE.NIGHT,LATE.CROSSING]:
+		return LATE.line(("nightAnswer" if id == LATE.NIGHT else "crossAnswer") + str(idx))
 	if id == "recovery_relapse_test" and idx == 1:
 		return line("run_slip" if SETTLEMENT.ran(GameState.flags) else "pen_slip")
 	if id == "recovery_one_month_clean" and SETTLEMENT.ran(GameState.flags):
