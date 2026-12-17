@@ -449,3 +449,5 @@
 [~] 착수 — [846](../queue_active/ORDER-846.md) F5·C6. 기존 19판 가운데 18판은 마지막 통화가 달라도 현수가 회계법인에 다닌다는 같은 후일담이 나왔다. 5년 차 영상통화에서 민준이 고른 대답, 아버지를 떠나보낸 뒤의 통화, 힘들 때 명함을 꺼낸 선택을 구분한다. 수험 시절과 재회 장면을 대조하고 합격·발령, 취업 소식, 통화가 없는 판과 구형 저장도 확인한다. 다음 연락이나 성공을 미리 정하지 않는다.
 
 만지는 파일은 scenes/MainGame.gd, systems/YearFiveChoices.gd, locale/year_five_choices.json, tools/LifeReviewCheck.gd, CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 장면 발생, 경제·업적·관계 판정, 엔딩 본문, 다른 인물의 카드는 보존한다. 새 문구는 다섯 언어로 작성하고 Claude 검수 전까지 검수 브랜치에 둔다.
+
+[~] 착수 — 같은 작업의 번역 원장 정리. 실사용이 끝난 현수 문구 세 개를 일본어와 중국어 간체·번체 UI 검사에서 미사용으로 검출했다. `locale/ui_ja.json`, `locale/ui_zh-CN.json`, `locale/ui_zh-TW.json`, `content/meta/full_game_localization.json`을 범위에 추가한다. 사용하지 않는 키만 정리하고 기존 수락 기록은 보관한다.
