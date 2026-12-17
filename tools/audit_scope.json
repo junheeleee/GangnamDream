@@ -3243,6 +3243,11 @@
       ]
     },
     {
+      "tool": "tools/new_scene_korean_audit.py --self-test",
+      "why": "새 사건·엔딩·한국어 원고에만 표현 다섯 가지를 경고한다",
+      "paths": ["tools/new_scene_korean_audit.py", "content/events/**", "content/endings.json", "locale/*.json"]
+    },
+    {
       "tool": "tools/demo_prose_style_audit.py --self-test",
       "why": "실제 24주 한국어 표면의 숫자 시각·근거 있는 분 정밀도·첫 청구서 17:52/18:00 앵커",
       "paths": [
