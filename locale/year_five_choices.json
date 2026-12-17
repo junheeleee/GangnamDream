@@ -1293,5 +1293,152 @@
     "ja": "ミンジュンは新村のカフェでサンチョルと向かい合った夕方のことを思い出した。窓の外をいくつもの傘が通り過ぎ、テーブルにはマグカップが一つだけあった。",
     "zh-CN": "Minjun 想起那天傍晚，他和 Sangchul 面对面坐在新村的咖啡馆里。窗外一把把雨伞经过，桌上只有一个马克杯。",
     "zh-TW": "Minjun 想起那天傍晚，和 Sangchul 在新村的咖啡店裡面對面坐著。窗外一把把雨傘經過，桌上只有一只馬克杯。"
+  },
+  "jhCourt": {
+    "ko": "증언을 마치고 법원을 나서는데 하늘이 참 맑았다. 민준은 하마터면 재혁한테 “야, 날씨 죽인다” 하고 문자를 보낼 뻔했다. 방금 법정에서 자기 눈을 피한 녀석한테.",
+    "en": "The sky was so clear when Minjun came out of the courthouse after testifying that he nearly texted Jaehyuk. “Man, what a day.” Jaehyuk, who’d just looked away when their eyes met in court.",
+    "ja": "証言を終えて裁判所を出ると、よく晴れていた。ミンジュンは危うく「なあ、すげえいい天気だぞ」とジェヒョクに送るところだった。ついさっき法廷で目をそらした、あいつに。",
+    "zh-CN": "作完证走出法院，天晴得出奇。Minjun 差点就给 Jaehyuk 发了条消息：“哎，今天天气真好。”明明刚才在法庭上，才一对上眼，那家伙就移开了视线。",
+    "zh-TW": "作完證走出法院，天空一片晴朗。Minjun 差點就傳訊息給 Jaehyuk：「欸，今天天氣真好。」明明剛才在法庭上，兩人一對上眼，那傢伙就撇開了視線。"
+  },
+  "jhStatement": {
+    "ko": "법정에는 못 가도 진술서는 내겠다고 했다. 그날 밤 민준은 뉴스 검색창에 최재혁 석 자를 썼다가 검색을 누르기 전에 지웠다.",
+    "en": "Minjun had said he couldn’t come to court but would send a written statement. That night he typed Choi Jaehyuk into a news search and erased the name before he hit Search.",
+    "ja": "出廷はできませんが、陳述書は出します。そう答えた夜、ミンジュンはニュースの検索欄にチェ・ジェヒョクと打ち込んだ。検索ボタンを押す前に消した。",
+    "zh-CN": "Minjun 说自己没法出庭，但会交一份书面证词。那天晚上，他在新闻搜索框里打出 Choi Jaehyuk，没按搜索就把名字删了。",
+    "zh-TW": "Minjun 說他沒辦法出庭，但會交一份書面陳述。當晚，他在新聞搜尋欄輸入 Choi Jaehyuk，還沒按下搜尋就把名字刪了。"
+  },
+  "jhReportNo": {
+    "ko": "재혁을 신고하려고 한 달 동안 자료를 모았다. 그 뒤 재혁이 보증을 부탁했을 때 민준이 보낸 답장은 두 글자였다. “못 해.”",
+    "en": "Minjun had spent a month gathering evidence to take to the police. Later, when Jaehyuk asked him to stand as guarantor, he sent back one word. “No.”",
+    "ja": "ジェヒョクを警察に訴えるために、ミンジュンはひと月かけて資料を集めた。その後、保証人になってくれと頼まれたときの返事は「無理だ」の一言だった。",
+    "zh-CN": "为了向警方举报 Jaehyuk，Minjun 花了一个月搜集证据。后来 Jaehyuk 找他做担保，他只回了两个字。“不行。”",
+    "zh-TW": "為了向警方檢舉 Jaehyuk，Minjun 花了一個月蒐集證據。後來 Jaehyuk 拜託他當保證人，他只回了兩個字。「不行。」"
+  },
+  "jhReportUnread": {
+    "ko": "경찰서에 재혁을 신고하러 갈 때도 이렇게까지 망설이진 않았다. 보증을 서 달라는 문자를 보고 민준은 답장 대신 다른 앱을 열었다.",
+    "en": "Minjun hadn’t hesitated this long even on his way to report Jaehyuk to the police. When he saw the message asking him to stand as guarantor, he opened another app instead of answering.",
+    "ja": "ジェヒョクのことを警察に届けに行くときも、これほど迷わなかった。保証人になってくれというメッセージを見て、ミンジュンは返事をせずに別のアプリを開いた。",
+    "zh-CN": "去警局举报 Jaehyuk 时，Minjun 都没这么犹豫过。看到那条请他做担保的消息，他没回，点开了另一个应用。",
+    "zh-TW": "去警局檢舉 Jaehyuk 時，Minjun 都沒這麼猶豫。看到那則請他當保證人的訊息，他沒有回覆，點開了別的 App。"
+  },
+  "jhReportSigned": {
+    "ko": "재혁을 신고할 때 냈던 자료의 사본을 다시 꺼냈다. 민준은 한참을 읽다가 휴대폰에서 보증 서류를 열었다. 맨 끝에 자기가 쓴 이름이 있었다.",
+    "en": "Minjun took out his copies of the evidence he’d handed to the police. After a long read he opened Jaehyuk’s guarantee form on his phone. There at the bottom was his own signature.",
+    "ja": "ミンジュンはジェヒョクの件で警察に出した資料の控えを取り出した。しばらく読み返してから、スマホで保証の書類を開いた。一番下に自分の署名があった。",
+    "zh-CN": "Minjun 翻出举报 Jaehyuk 时交给警方的那份材料的副本。看了好一会儿，又在手机上打开担保文件。最底下签的是自己的名字。",
+    "zh-TW": "Minjun 拿出檢舉 Jaehyuk 時交給警方的資料影本。看了好一會兒，又用手機打開保證文件。最下方是他親手簽的名字。"
+  },
+  "jhReport": {
+    "ko": "경찰에 낸 자료의 사본을 봉투에 넣고 겉에 최재혁이라고 썼다. 군대 동기 이름을 이렇게 성까지 붙여 써 보는 게 얼마 만인지 몰랐다.",
+    "en": "Minjun put his copies of the evidence he’d handed to the police in an envelope and wrote Choi Jaehyuk on it. He couldn’t remember the last time he’d written his old army buddy’s name out in full.",
+    "ja": "警察に出した資料の控えを封筒に入れ、表にチェ・ジェヒョクと書いた。兵役時代の同期の名前を名字から書いたのは、いつ以来だろう。",
+    "zh-CN": "Minjun 把交给警方的材料副本装进信封，在上面写下 Choi Jaehyuk。上一次连名带姓写下这位老战友的名字，他都不记得是什么时候了。",
+    "zh-TW": "Minjun 把交給警方的資料影本收進信封，寫上 Choi Jaehyuk。上次連名帶姓寫下這位老戰友的名字，他已經不記得是什麼時候了。"
+  },
+  "jhTransfer": {
+    "ko": "재혁에게 300만 원을 돌려보낸 내역을 증거 자료와 함께 보관했다. 그날 민준이 두 번 확인한 건 송금인 칸에 적힌 자기 이름이었다.",
+    "en": "Minjun filed the receipt for the 3 million won he’d sent back to Jaehyuk with the evidence. The part he checked twice was his own name in the sender field.",
+    "ja": "ジェヒョクに三百万ウォンを返した振込明細は、ほかの証拠と一緒に保管した。ミンジュンが二度確かめたのは、振込人の欄にある自分の名前だった。",
+    "zh-CN": "退给 Jaehyuk 的三百万韩元，Minjun 把转账凭证和证据放在了一起。那天他看了两遍的，是付款人一栏里自己的名字。",
+    "zh-TW": "Minjun 把匯還 Jaehyuk 三百萬韓元的明細和其他證據收在一起。當天他看了兩遍的，是匯款人那一欄自己的名字。"
+  },
+  "jhSettledNo": {
+    "ko": "보증을 부탁했을 땐 재혁한테 “못 해”라고 보냈다. 돈을 돌려달라는 전화엔 “여기서 끝내”라고 했다. 민준은 전화를 끊고 한참 만에야 쥐고 있던 주먹을 폈다.",
+    "en": "When Jaehyuk asked for a guarantee, Minjun had texted back “No.” When he called asking for money back, Minjun said, “We end this here.” Long after the call, he finally unclenched his fist.",
+    "ja": "保証人を頼まれたときは「無理だ」と送った。金を返せと電話してきたジェヒョクには「ここで終わりにしろ」と言った。電話を切ってしばらくしてから、ミンジュンはようやく握りしめていた拳を開いた。",
+    "zh-CN": "Jaehyuk 请他做担保时，Minjun 回了句“不行”。后来电话里要他退钱，他说“到此为止”。挂了电话好一阵子，他才松开攥紧的拳头。",
+    "zh-TW": "Jaehyuk 拜託他當保證人時，Minjun 回了句「不行」。電話裡要他還錢時，他說「就在這裡結束」。掛了電話好一會兒，他才鬆開緊握的拳頭。"
+  },
+  "jhSettledSigned": {
+    "ko": "더는 돈을 주고받지 않기로 하고 재혁과 전화를 끊었다. 민준은 송금 화면 대신 보증 서류를 다시 열었다. 손가락으로 그어 넣은 서명이 그대로 있었다.",
+    "en": "Minjun and Jaehyuk agreed no more money would change hands. After the call, Minjun opened the guarantee form instead of his banking app. His signature was still there, traced with a fingertip.",
+    "ja": "もう金のやり取りはしない。そう決めてジェヒョクとの電話を切った。ミンジュンが開いたのは送金画面ではなく、保証の書類だった。指で書いた署名がそのまま残っていた。",
+    "zh-CN": "跟 Jaehyuk 说好不再有钱款往来，Minjun 挂了电话。他没打开转账页面，又点开了担保文件。手指写下的签名还在。",
+    "zh-TW": "跟 Jaehyuk 說好不再有金錢往來，Minjun 掛了電話。他沒開匯款畫面，卻又點開了保證文件。用手指簽下的名字還在。"
+  },
+  "jhSettledUnread": {
+    "ko": "보증을 서 달라는 문자는 못 본 척했다. 돈을 돌려달라는 전화는 받았다. 재혁이 “그래, 그게 낫겠다” 하고 순순히 물러나자 민준은 준비해 둔 말을 다 잊었다.",
+    "en": "Minjun had pretended he hadn’t seen the request for a guarantee. He did answer the call about the money. When Jaehyuk agreed to leave it there without a fight, every word Minjun had rehearsed went out of his head.",
+    "ja": "保証人になってくれというメッセージは見なかったふりをした。金を返せという電話には出た。ジェヒョクが「ああ、そのほうがいいな」とあっさり引き下がると、ミンジュンは用意していた言葉を全部忘れた。",
+    "zh-CN": "请他做担保的消息，Minjun 装作没看见。要他退钱的电话，他接了。Jaehyuk 痛快地答应就这么算了，他反倒把准备好的话忘了个干净。",
+    "zh-TW": "要他當保證人的訊息，Minjun 假裝沒看見。要他還錢的電話，他接了。Jaehyuk 乾脆地說「好，那樣比較好」，他反而把準備好的話全忘了。"
+  },
+  "jhSettled": {
+    "ko": "재혁과 더는 돈을 주고받지 않기로 했다. 통화가 끝날 때까지 민준은 송금 화면을 한 번도 열지 않았다.",
+    "en": "Minjun and Jaehyuk agreed to leave the money where it was. After he hung up, Minjun realized he hadn’t opened the transfer screen once during the call.",
+    "ja": "ジェヒョクとはもう金のやり取りをしないことにした。電話を切ってみると、ミンジュンは結局一度も送金画面を開いていなかった。",
+    "zh-CN": "Minjun 和 Jaehyuk 说好不再有钱款往来。挂了电话才发现，刚才他一次都没打开转账页面。",
+    "zh-TW": "Minjun 和 Jaehyuk 說好不再有金錢往來。掛掉電話才發現，剛才他連一次匯款畫面都沒開過。"
+  },
+  "jhDemand": {
+    "ko": "재혁에게 800만 원을 보내라고 한 건 민준이었다. 입금 알림이 뜬 뒤에도 민준은 자기가 마지막에 덧붙인 한마디를 자꾸 되뇌었다. “지금.”",
+    "en": "Minjun had told Jaehyuk to send him 8 million won. Even after the deposit alert came through, he kept hearing the last word he’d tacked on. “Now.”",
+    "ja": "ジェヒョクに八百万ウォンを振り込めと言ったのはミンジュンだった。入金の通知が来ても、最後に自分が付け足した一言が耳に残った。「今すぐ」",
+    "zh-CN": "是 Minjun 开口让 Jaehyuk 转八百万韩元的。到账通知都来了，耳边还回响着自己最后补的那两个字。“现在。”",
+    "zh-TW": "是 Minjun 開口要 Jaehyuk 匯八百萬韓元的。入帳通知都收到了，他耳邊還響著自己最後補的那兩個字。「現在。」"
+  },
+  "jhRecording": {
+    "ko": "약속한 몫을 받으려고 재혁 앞에서 녹음을 틀었다. 1,500만 원이 들어온 뒤 민준은 녹음 첫머리를 다시 들었다. 돈 얘기를 꺼내기 전, 아직 둘 다 웃고 있을 때였다.",
+    "en": "Minjun played the recording for Jaehyuk to get the share they’d agreed on. After the 15 million won came through, he listened to the beginning again, before the talk turned to money, when they were both still laughing.",
+    "ja": "約束の取り分を受け取るために、ミンジュンはジェヒョクの前で録音を再生した。千五百万ウォンが振り込まれたあと、もう一度冒頭を聞いた。金の話になる前で、まだ二人とも笑っていた。",
+    "zh-CN": "为了拿到说好的那份钱，Minjun 当着 Jaehyuk 的面放了录音。一千五百万韩元到账后，他又听了一遍开头。那时还没谈到钱，两个人都在笑。",
+    "zh-TW": "為了拿到說好的那一份，Minjun 當著 Jaehyuk 的面播放錄音。一千五百萬韓元入帳後，他又聽了一次開頭。那時還沒談到錢，兩個人都在笑。"
+  },
+  "jhShort": {
+    "ko": "약속보다 700만 원 적게 받고도 민준은 됐다고 했다. 손을 두 번이나 씻고 나오다 문득 재혁이 두드린 건 어깨였다는 생각이 들었다.",
+    "en": "Minjun accepted 7 million won less than they’d agreed on. On his way out, after washing his hands twice, it struck him that it was his shoulder Jaehyuk had patted.",
+    "ja": "約束より七百万ウォン少なかったのに、ミンジュンはもういいと言った。二度も手を洗って出るとき、ふと思った。ジェヒョクが叩いたのは肩だった。",
+    "zh-CN": "比说好的少了七百万韩元，Minjun 还是说了算了。洗了两遍手，出门时他忽然想起，Jaehyuk 拍的明明是自己的肩膀。",
+    "zh-TW": "比說好的少了七百萬韓元，Minjun 還是說算了。洗了兩次手，走出去時才突然想起，Jaehyuk 拍的是他的肩膀。"
+  },
+  "jhPartner": {
+    "ko": "민준은 한 달 동안 모은 자료를 재혁 쪽으로 밀며 같이 하자고 했다. 재혁이 안도하는 걸 보고서야 민준도 숨을 내쉬었다.",
+    "en": "Minjun slid the evidence across the table to Jaehyuk and offered to work with him. Only when he saw the relief on Jaehyuk’s face did he let out his own breath.",
+    "ja": "ミンジュンは集めた資料をジェヒョクのほうへ押しやり、一緒にやろうと持ちかけた。ジェヒョクがほっとした顔を見せて、ようやく自分も息を吐いた。",
+    "zh-CN": "Minjun 把搜集的材料推到 Jaehyuk 面前，提议两人一起干。看到 Jaehyuk 一脸如释重负，他才跟着松了口气。",
+    "zh-TW": "Minjun 把蒐集來的資料推到 Jaehyuk 面前，提議兩個人一起做。看到 Jaehyuk 如釋重負的表情，他才跟著鬆了口氣。"
+  },
+  "jhPhotoNote": {
+    "ko": "재혁이 했던 말은 노트에 몇 쪽이나 적었다. 그런데 포장마차 앞에서 둘이 무슨 얘기를 하다 저렇게 웃었는지, 민준은 사진을 한참 들여다봐도 생각이 안 났다.",
+    "en": "Minjun had filled pages with things Jaehyuk had said. He stared at the picture they’d taken by the street stall for a long time, but he couldn’t remember what they’d been talking about that made them laugh so hard.",
+    "ja": "ジェヒョクの言葉をノートに何ページも書き留めた。なのに屋台の前で二人が何の話をしてあんなに笑ったのか、ミンジュンは写真をいくら眺めても思い出せなかった。",
+    "zh-CN": "Jaehyuk 说过的话，Minjun 在本子上记了好几页。可在路边摊前两个人到底聊了什么，笑成那个样子，他盯着照片看了半天也想不起来。",
+    "zh-TW": "Jaehyuk 說過的話，Minjun 在筆記本上寫了好幾頁。可是在路邊攤前兩個人到底聊了什麼，笑成那樣，他盯著照片看了好久也想不起來。"
+  },
+  "jhPhotoAlarm": {
+    "ko": "새벽 여섯 시에 알람을 끄고 민준은 이불 속에서 사진첩을 넘겼다. 포장마차 앞에서 재혁과 찍은 사진이 나왔다. 그 한 장을 보고 나서야 이불을 걷었다.",
+    "en": "Minjun switched off the six o’clock alarm and scrolled through his photos under the covers. There he was with Jaehyuk by the street stall. He lingered over that one before throwing back the covers.",
+    "ja": "朝六時のアラームを止め、ミンジュンは布団の中で写真をめくった。屋台の前でジェヒョクと撮った一枚が出てきた。それをしばらく見てから、ようやく布団をはねのけた。",
+    "zh-CN": "早上六点，Minjun 关掉闹钟，缩在被窝里翻相册。翻到了和 Jaehyuk 在路边摊前拍的那张合影。他看了一会儿，才掀开被子。",
+    "zh-TW": "早上六點，Minjun 關掉鬧鐘，窩在被子裡翻相簿。翻到和 Jaehyuk 在路邊攤前拍的那張合照，他看了一會兒，才掀開被子。"
+  },
+  "jhDeleted": {
+    "ko": "포장마차 앞에서 재혁과 찍은 사진을 지웠다. 민준은 휴대폰을 엎어 놓고 재혁이 팔을 걸쳤던 쪽 어깨를 한 번 주물렀다.",
+    "en": "Minjun deleted the photo they’d taken by the street stall. He set his phone face down and rubbed the shoulder Jaehyuk had slung an arm around.",
+    "ja": "屋台の前でジェヒョクと撮った写真を消した。ミンジュンはスマホを伏せ、ジェヒョクが腕を回していたほうの肩をもんだ。",
+    "zh-CN": "Minjun 删掉了在路边摊前和 Jaehyuk 拍的合影。他把手机扣在桌上，揉了揉 Jaehyuk 搭过胳膊的那边肩膀。",
+    "zh-TW": "Minjun 刪掉了在路邊攤前和 Jaehyuk 拍的合照。他把手機翻過來，螢幕朝下，揉了揉 Jaehyuk 搭過手的那邊肩膀。"
+  },
+  "jhLoss": {
+    "ko": "민준은 재혁에게 보낸 돈을 다시 더해 봤다. 다 더하고 나니 연락처에서 재혁의 이름을 찾아 놓고도 무슨 말을 해야 할지 몰랐다.",
+    "en": "Minjun added up what he’d sent Jaehyuk all over again. He found Jaehyuk in his contacts and sat there, unable to think of a thing to say.",
+    "ja": "ミンジュンはジェヒョクに送った金をもう一度足し直した。連絡先からジェヒョクの名前を探し出したものの、何を言えばいいのかわからなかった。",
+    "zh-CN": "Minjun 又把转给 Jaehyuk 的钱加了一遍。算完后在通讯录里翻到了 Jaehyuk 的名字，却不知道能说什么。",
+    "zh-TW": "Minjun 把匯給 Jaehyuk 的錢又加了一遍。在通訊錄裡找到了 Jaehyuk 的名字，卻不知道該說什麼。"
+  },
+  "jhTable": {
+    "ko": "민준은 재혁에게 자료를 내밀던 날을 떠올렸다. 종이 모서리에 손끝이 살짝 닿았다 떨어졌다. 재혁이 그렇게 말이 없는 건 처음 봤다.",
+    "en": "Minjun remembered laying the papers in front of Jaehyuk. A fingertip brushed the corner of a page and drew back. He’d never seen Jaehyuk so quiet.",
+    "ja": "ジェヒョクの前に資料を広げた日のことを、ミンジュンは思い出した。指先が紙の角にかすかに触れて離れた。あんなに無口なジェヒョクは初めてだった。",
+    "zh-CN": "Minjun 想起把材料摆到 Jaehyuk 面前的那天。指尖轻轻碰了一下纸角，又缩了回去。他头一回见 Jaehyuk 这么安静。",
+    "zh-TW": "Minjun 想起把資料攤在 Jaehyuk 面前的那天。指尖輕輕碰了碰紙角，又縮了回去。他第一次看到 Jaehyuk 這麼安靜。"
+  },
+  "jhKept": {
+    "ko": "재혁과 포장마차 앞에서 찍은 사진은 증거 자료에 넣지 않았다. 민준은 그 사진을 원래 있던 자리에 그냥 뒀다.",
+    "en": "The photo of Minjun and Jaehyuk by the street stall never went into the evidence folder. Minjun left it right where it was.",
+    "ja": "屋台の前でジェヒョクと撮った写真だけは、証拠のフォルダに入れなかった。ミンジュンはもとの場所にそのまま残した。",
+    "zh-CN": "在路边摊前和 Jaehyuk 拍的那张合影，Minjun 没有放进证据文件夹。他让那张照片留在了原来的位置。",
+    "zh-TW": "在路邊攤前和 Jaehyuk 拍的那張合照，Minjun 沒有放進證據資料夾。他把照片留在原來的地方。"
   }
 }

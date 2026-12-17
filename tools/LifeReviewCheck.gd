@@ -43,6 +43,7 @@ func _ready() -> void:
 	_check_jiyeon_married_afterword()
 	_check_hyunsu_afterword()
 	_check_petition_afterword()
+	_check_jaehyuk_afterword()
 	_check_fifth()
 	_check_seoul()
 	_check_outing_records()
@@ -778,6 +779,79 @@ func _check_petition_afterword() -> void:
 	GameState.turn = 241
 	GameState.flags.sangchul_reported = true
 	_expect(YEAR.petition_afterword().is_empty(), "reported Sangchul sought signature")
+	reset_life(1)
+
+
+func _check_jaehyuk_afterword() -> void:
+	const Y := preload("res://systems/YearFiveChoices.gd")
+	const FACTS := preload("res://systems/StoryFacts.gd")
+	const AFTER := preload("res://systems/AfterChoice.gd")
+	var original := LocaleManager.language
+	var cases := [
+		["reported", "jhReport"],
+		["reported", "jhCourt", [Y.JH_WITNESS, 0, 237]],
+		["reported", "jhStatement", [Y.JH_WITNESS, 1, 233]],
+		["reported", "jhReportNo", [Y.JH_MIRROR, 0, 209]],
+		["reported", "jhReportSigned", [Y.JH_MIRROR, 1, 119]],
+		["reported", "jhReportUnread", [Y.JH_MIRROR, 2, 118]],
+		["blackmailed", "jhDemand"],
+		["blackmailed", "jhTransfer", [Y.JH_RETURN, 0, 128]],
+		["blackmailed", "jhSettled", [Y.JH_RETURN, 1, 128], [Y.JH_MIRROR, 1, 209]],
+		["blackmailed", "jhSettledNo", [Y.JH_MIRROR, 0, 119], [Y.JH_RETURN, 1, 128]],
+		["blackmailed", "jhSettledSigned", [Y.JH_MIRROR, 1, 119], [Y.JH_RETURN, 1, 128]],
+		["blackmailed", "jhSettledUnread", [Y.JH_MIRROR, 2, 118], [Y.JH_RETURN, 1, 128]],
+		["partner_in_crime", "jhPartner"],
+		["partner_in_crime", "jhRecording", [Y.JH_PARTNER, 0, 130]],
+		["partner_in_crime", "jhShort", [Y.JH_PARTNER, 1, 130]],
+		["betrayed", "jhLoss"],
+		["betrayed", "jhDeleted", [Y.JH_PHOTO, 1, 116]],
+		["betrayed", "jhKept", [Y.JH_PHOTO, 0, 116]],
+		["betrayed", "jhPhotoNote", [Y.JH_PHOTO, 0, 116], [Y.JH_RECOVERY, 0, 125]],
+		["betrayed", "jhPhotoAlarm", [Y.JH_PHOTO, 0, 116], [Y.JH_RECOVERY, 1, 125]],
+		["reported", "jhTable", [Y.JH_COUNTER, 2, 116]],
+	]
+	var seen := {}
+	for c in cases:
+		reset_life(241)
+		var branch := ["reported", "blackmailed", "partner_in_crime"].find(c[0])
+		if branch >= 0: FACTS.record(GameState.story_facts, Y.JH_COUNTER, branch, 116)
+		for event in c.slice(2):
+			FACTS.record(GameState.story_facts, event[0], event[1], event[2])
+		_cold_load()
+		var before := JSON.stringify([GameState.story_facts, GameState.flags, GameState.money])
+		for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+			LocaleManager.set_language(lang)
+			var card := Y.jaehyuk_afterword(c[0])
+			_expect(not card.is_empty() and card == Y.line(c[1]), "Jaehyuk " + lang + " " + str(c))
+			_expect(not seen.has(card), "same Jaehyuk memory " + str(c))
+			seen[card] = true
+		_expect(before == JSON.stringify([GameState.story_facts, GameState.flags, GameState.money]), "Jaehyuk changed save")
+	LocaleManager.set_language(original)
+	reset_life(121)
+	FACTS.record(GameState.story_facts, Y.JH_COUNTER, 0, 116)
+	FACTS.record(GameState.story_facts, Y.JH_WITNESS, 0, 237)
+	_expect(Y.jaehyuk_afterword("reported") == Y.line("jhReport"), "future testimony")
+	GameState.turn = 241
+	GameState.event_log.append({"event_id":Y.JH_WITNESS, "turn":237, "choice_index":1})
+	_cold_load()
+	_expect(Y.jaehyuk_afterword("reported") == Y.line("jhReport"), "witness receipt conflict")
+	reset_life(241)
+	GameState.flags.jaehyuk_exploited = true
+	GameState.flags.vouched_jaehyuk_guarantee = true
+	_expect(Y.jaehyuk_afterword("reported") == Y.line("jhReportSigned"), "guarantee became extortion")
+	_expect(Y.jaehyuk_afterword("unknown").is_empty(), "invented a meeting")
+	FACTS.record(GameState.story_facts, Y.JH_RETURN, 0, 128)
+	_expect(Y.jaehyuk_afterword("partner_in_crime") == Y.line("jhPartner"), "confused settlement with refund")
+	reset_life(241)
+	GameState.flags.jaehyuk_night_was_real = true
+	GameState.flags.deleted_jaehyuk_photo = true
+	GameState.flags[FULL.STATE_KEY].read_receipts = {"125":[{"event_id":Y.JH_RECOVERY, "turn":125, "choice_index":1}]}
+	_cold_load()
+	_expect(Y.jaehyuk_afterword("betrayed") == AFTER.text("memory_alarm"), "old alarm or disputed photo")
+	GameState.flags.erase("jaehyuk_night_was_real")
+	GameState.flags[FULL.STATE_KEY].read_receipts.clear()
+	FACTS.record(GameState.story_facts, Y.JH_RECOVERY, 0, 125)
+	_expect(Y.jaehyuk_afterword("betrayed") == AFTER.text("memory_note"), "deleted photo returned")
 	reset_life(1)
 
 

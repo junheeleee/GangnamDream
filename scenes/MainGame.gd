@@ -23879,18 +23879,9 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	# 최재혁 — 그 제안의 끝
 	var hs := GameState.get_cast_stage("jaehyuk")
 	var hf := GameState.flags
-	if hs == "betrayed":
-		var recovery := CONSEQUENCES.pick("arc_jaehyuk_04c_stand_up")
-		if hf.get("jaehyuk_night_was_real", false):
-			lines.append(CONSEQUENCES.text("memory_photo"))
-		elif recovery in [0, 1]:
-			lines.append(CONSEQUENCES.text("memory_note" if recovery == 0 else "memory_alarm"))
-		else:
-			lines.append(_tr("최재혁의 번호는 없는 번호가 됐다. 그 돈도, 그 사람도.", "Choi Jaehyuk's number became a dead line. The money, and the man, both gone."))
-	elif hs == "reported":
-		lines.append(_tr("최재혁이 결국 구속됐다는 기사를 봤다. 통쾌하지도, 슬프지도 않았다.", "I read that Choi Jaehyuk was finally arrested. I felt neither satisfaction nor sorrow."))
-	elif hs in ["partner_in_crime", "blackmailed"]:
-		lines.append(_tr("최재혁과의 일은 아무에게도 말하지 않았다. 앞으로도 그럴 것이다.", "I never told anyone about Choi Jaehyuk. I never will."))
+	var jaehyuk := YEAR_FIVE.jaehyuk_afterword(hs)
+	if not jaehyuk.is_empty():
+		lines.append(jaehyuk)
 	elif hs == "trusted":
 		if hf.get("felt_jaehyuk_kindness", false):
 			lines.append(_tr("최재혁이 조건 없이 명함을 내밀던 날이 있었다. 그게 진심이었는지는 모른다. 그래도 그날의 그 마음만은 — 진짜였다고 생각한다.", "There was a day Choi Jaehyuk handed me his card, no strings attached. I don't know if it was sincere. But I think that gesture, in that moment, was real."))

@@ -8,6 +8,15 @@ const HY_VIDEO := "hyunsu_year5_call"
 const HY_BEREAVED := "hyunsu_year5_call_father_passed"
 const HY_HELP := "arc_hyunsu_lifeline_call"
 const HY_MEET := "hyunsu_reunion_meet"
+# One flag, jaehyuk_exploited, can come from either the demand for money
+# or the later guarantee. Only the counteroffer distinguishes those paths.
+const JH_COUNTER := "arc_jaehyuk_04b_counter"
+const JH_MIRROR := "arc_jaehyuk_mirror_decision"
+const JH_WITNESS := "callback_jaehyuk_reported_witness"
+const JH_RETURN := "callback_jaehyuk_exploited_retaliate"
+const JH_PARTNER := "callback_jaehyuk_partnered_reckoning"
+const JH_PHOTO := "arc_jaehyuk_photo_in_dark"
+const JH_RECOVERY := "arc_jaehyuk_04c_stand_up"
 const NO_RECORD := -1
 const UNCERTAIN := -2
 const OFFER := "arc_opp_jiyeon_bunyang"
@@ -392,3 +401,67 @@ static func hyunsu_afterword() -> String:
 		return line("hyExam")
 	if met == NO_RECORD and is_same(GameState.flags.get("hyunsu_reconnected"), true): return line("hyCard")
 	return ""
+
+
+static func _jaehyuk_answer(id: String, earliest: int, markers: Array = []) -> int:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var answer := _dated_choice(id, earliest)
+	# Some saves retain only the read receipt. Never let an older receipt
+	# override a damaged choice or a different answer in the story history.
+	var row := FILM.choice_receipt(id)
+	if not row.is_empty():
+		var week: Variant = row.get("turn")
+		var recorded := _choice_index(row)
+		if typeof(week) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(week) \
+				or week != int(week) or week < earliest or week > mini(GameState.turn, 240) or recorded < 0:
+			return UNCERTAIN
+		if answer != NO_RECORD and (answer != recorded or VISITS.when(id) != int(week)):
+			return UNCERTAIN
+		answer = recorded
+	if markers.is_empty() or answer == UNCERTAIN: return answer
+	var marked := _single_marker(markers)
+	if marked == NO_RECORD: return answer
+	if GameState.turn < earliest or (answer != NO_RECORD and marked != answer): return UNCERTAIN
+	return marked
+
+
+static func _jaehyuk_loss() -> String:
+	const AFTER := preload("res://systems/AfterChoice.gd")
+	var photo := _jaehyuk_answer(JH_PHOTO, 116, ["jaehyuk_night_was_real", "deleted_jaehyuk_photo"])
+	var recovery := _jaehyuk_answer(JH_RECOVERY, 124)
+	if recovery in [0, 1]:
+		if photo == 0: return line("jhPhotoNote" if recovery == 0 else "jhPhotoAlarm")
+		return AFTER.text("memory_note" if recovery == 0 else "memory_alarm")
+	if photo == 0:
+		return AFTER.text("memory_photo") if _dated_choice("arc_jaehyuk_aftermath", 116) >= 0 else line("jhKept")
+	return line("jhDeleted" if photo == 1 else "jhLoss")
+
+
+static func jaehyuk_afterword(stage: String) -> String:
+	const STAGES := ["reported", "blackmailed", "partner_in_crime"]
+	if stage == "betrayed": return _jaehyuk_loss()
+	if stage not in STAGES: return ""
+	var counter := _jaehyuk_answer(JH_COUNTER, 116)
+	if counter != NO_RECORD and counter != STAGES.find(stage): return line("jhTable")
+	var week := maxi(116, VISITS.when(JH_COUNTER))
+	if stage == "partner_in_crime":
+		var share := _jaehyuk_answer(JH_PARTNER, week + 14)
+		if share in [0, 1]: return line("jhRecording" if share == 0 else "jhShort")
+		return line("jhPartner")
+	var guarantee := _jaehyuk_answer(JH_MIRROR, week, [
+		"refused_jaehyuk_guarantee", "vouched_jaehyuk_guarantee", "blocked_jaehyuk_guarantee"])
+	if stage == "reported":
+		var witness := _jaehyuk_answer(JH_WITNESS, week, ["jaehyuk_testified"])
+		if witness in [0, 1]: return line("jhCourt" if witness == 0 else "jhStatement")
+		if guarantee == 0: return line("jhReportNo")
+		if guarantee == 1: return line("jhReportSigned")
+		if guarantee == 2: return line("jhReportUnread")
+		return line("jhReport")
+	var refund := _jaehyuk_answer(JH_RETURN, week + 12, ["jaehyuk_standoff_won"])
+	if refund == 0: return line("jhTransfer")
+	if refund != 1: return line("jhDemand")
+	# The request may arrive in year five, long after the phone call.
+	var asked := VISITS.when(JH_MIRROR)
+	if guarantee in [0, 1, 2] and asked >= week and asked < VISITS.when(JH_RETURN):
+		return line(["jhSettledNo", "jhSettledSigned", "jhSettledUnread"][guarantee])
+	return line("jhSettled")
