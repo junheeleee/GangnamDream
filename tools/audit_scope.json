@@ -5003,7 +5003,7 @@
       "success_marker": "LIFE_REVIEW_OK",
       "why": "다섯 해의 선택, 부친·발령·교제 간격과 생활·손익 복원",
       "paths": [
-        "systems/LifeReview.gd", "systems/LifeDecisions.gd", "locale/life_review.json",
+        "systems/LifeReview.gd", "systems/LifeDecisions.gd", "locale/life_review.json", "assets/shaders/ending_caption_scrim.gdshader",
         "systems/FourthYear.gd*", "locale/fourth_year.json", "systems/LifeThreads.gd*", "locale/life_threads.json",
         "systems/LifePaths.gd", "locale/life_paths.json",
         "scenes/ui/JanuaryReceipt.gd", "scenes/ui/Evening*.gd", "assets/shaders/evening_eyewear.gdshader", "assets/shaders/evening_eyewear.gdshader.uid", "scenes/ui/Seoul*.gd", "systems/Seoul*.gd", "locale/seoul*.json", "systems/Evening*.gd", "locale/evening.json",

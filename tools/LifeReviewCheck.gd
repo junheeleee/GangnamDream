@@ -22,6 +22,7 @@ func _ready() -> void:
 	_check_saturday()
 	_check_photographs()
 	_check_final_conversation()
+	await _check_caption_bounds()
 	_check_receipts()
 	_check_time_record()
 	_check_notebook()
@@ -988,4 +989,29 @@ func _check_final_conversation() -> void:
 		_expect(notes.size() == 1 and work.beats.count(notes[0]) == 1, "contract displaced ending")
 		_expect(work.beats.size() == work.titles.size() and work.images.size() == work.beats.size(), "note art")
 	LocaleManager.set_language(previous)
+	game.free()
+
+
+func _check_caption_bounds() -> void:
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	game._load_fonts()
+	game._ending_data = {"title":"A conversation"}
+	game._ending_finale_beats.append("1\n2\n3\n4\n5\n6\n7")
+	var page := VBoxContainer.new()
+	page.size = Vector2(1208,620)
+	add_child(page)
+	game._ending_add_finale_stage(page)
+	for i in 5:
+		await get_tree().process_frame
+	var frame: Control = page.get_child(0)
+	var labels := frame.find_children("*","Label",true,false)
+	_expect(labels.size() >= 2, "missing title or caption")
+	for label in labels:
+		_expect(frame.get_global_rect().grow(1).encloses(label.get_global_rect()), "ending caption clipped")
+	var shade_top := 1.0
+	for layer in frame.find_children("*","ColorRect",true,false):
+		if layer.material is ShaderMaterial:
+			shade_top = layer.material.get_shader_parameter("caption_top")
+	_expect(shade_top > 0.0 and shade_top < 0.69, "shade did not follow long caption")
+	page.free()
 	game.free()

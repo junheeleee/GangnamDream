@@ -22476,6 +22476,8 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	var caption := MarginContainer.new()
 	caption.anchor_left = 0.035
 	caption.anchor_top = 0.69
+	# Keep the bottom fixed when translated text needs more than two lines.
+	caption.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	caption.anchor_right = 0.965
 	caption.anchor_bottom = 1.0
 	UIStyle.override_constant(caption, "margin_left", 22)
@@ -22483,6 +22485,7 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	UIStyle.override_constant(caption, "margin_top", 16)
 	UIStyle.override_constant(caption, "margin_bottom", 16)
 	canvas.add_child(caption)
+	caption.item_rect_changed.connect(_fit_ending_shade.bind(caption, shade.material))
 	var text_box := VBoxContainer.new()
 	UIStyle.override_constant(text_box, "separation", 7)
 	caption.add_child(text_box)
@@ -22495,8 +22498,15 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	var beat_text := _ending_finale_beats[_ending_finale_beat_index] \
 			if not _ending_finale_beats.is_empty() else ""
 	text_box.add_child(_wrap_label(
-			beat_text, 17,
-			_moral_hex(_moral_text_accent(Color(UIStyle.C_TEXT_SECONDARY), 0.01))))
+			beat_text, 20,
+			_moral_hex(_moral_text_accent(Color(UIStyle.C_TEXT_PRIMARY), 0.01))))
+
+
+func _fit_ending_shade(caption: Control, material: ShaderMaterial) -> void:
+	var height := caption.get_parent_area_size().y
+	if height > 0:
+		material.set_shader_parameter("caption_top", clampf(caption.position.y / height, 0.0, 1.0))
+
 
 # Keep the date on the print, separate from the title of the letter.
 func _ending_add_album_print(canvas: Control, photo: Dictionary) -> void:
