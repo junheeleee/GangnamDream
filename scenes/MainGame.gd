@@ -22173,8 +22173,7 @@ func _show_ending(ending_id: String) -> void:
 		LIVING.PATHS.record_special(_ending_work)
 	_ending_finale_beats = _ending_description_beats(
 			_fmt(_ending_description_with_year_five(_ending_data)))
-	# Play the notebook first so that the relationship finale, its CG and
-	# the final hospital line stay together. The six page controls are unchanged.
+	# Finish the notebook before the final conversation and its CG.
 	if not _ending_work.is_empty():
 		_ending_finale_beats = _ending_work.beats + _ending_finale_beats
 	if not _ending_cg_path.is_empty() and ImageRegistry.has_texture(_ending_cg_path):
@@ -22507,18 +22506,16 @@ func _ending_add_album_print(canvas: Control, photo: Dictionary) -> void:
 	mount.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mount.anchor_bottom = 0.68
 	var frame := PanelContainer.new()
-	var paper := StyleBoxFlat.new()
-	paper.bg_color = Color("#efe5cf")
-	paper.set_content_margin_all(13.0)
-	paper.shadow_color = Color(0, 0, 0, 0.55)
-	paper.shadow_size = 12
-	paper.shadow_offset = Vector2(1,6)
-	frame.add_theme_stylebox_override("panel", paper)
+	var paper := UIStyle.beat_surface(Readout.Brand.PAPER, Vector4.ONE * 13)
+	paper.shadow_color = Color(0, 0, 0, 0.41)
+	paper.shadow_size = 9
+	paper.shadow_offset = Vector2(2, 5)
+	UIStyle.override_stylebox(frame, "panel", paper)
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mount.add_child(frame)
 	var print_box := VBoxContainer.new()
 	print_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	print_box.add_theme_constant_override("separation", 10)
+	UIStyle.override_constant(print_box, "separation", 10)
 	frame.add_child(print_box)
 	var view := TextureRect.new()
 	view.texture = LIFE_REVIEW.ALBUM.crop(photo.id, photo.pos)
@@ -22527,7 +22524,7 @@ func _ending_add_album_print(canvas: Control, photo: Dictionary) -> void:
 	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	print_box.add_child(view)
-	var caption := _label(LIFE_REVIEW.ALBUM.date(photo.week) + "    " + LIFE_REVIEW.ALBUM.place(photo.id), 18, "#30291f")
+	var caption := _label(LIFE_REVIEW.ALBUM.date(photo.week) + "    " + LIFE_REVIEW.ALBUM.place(photo.id), 18, Readout.Brand.INK_HEX)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	print_box.add_child(caption)
 
@@ -22824,7 +22821,7 @@ func _gamble_ending_display(ending: Dictionary) -> Dictionary:
 const LIFE_REVIEW := preload("res://systems/LifeReview.gd")
 const YEAR_FIVE := preload("res://systems/YearFiveChoices.gd")
 
-# 5년차 M55 병실 선택은 결말 마지막 문단 앞 한 줄로 읽는다(라우팅·변주 해석은 그대로).
+# 수첩이 없는 단독 미리보기는 기존 문단 구성을 유지한다.
 func _ending_description_with_year_five(ending: Dictionary) -> String:
 	var prose := _resolved_ending_description(ending)
 	if FULL_STORY_FLOW.is_full_run():
@@ -22834,15 +22831,9 @@ func _ending_description_with_year_five(ending: Dictionary) -> String:
 				prose = CAREER_LIFE.YEARS.extra("ladder") + "\n\n" + CAREER_LIFE.YEARS.extra("climb")
 			elif family == "balanced_life" and GameState.CAREER_AFTERWORD.route() == family and GameState.get_total_asset_value() >= 100_000_000:
 				prose = CAREER_LIFE.YEARS.extra("space") + "\n\n" + CAREER_LIFE.YEARS.extra("balance_end")
-		var key: String = GameState.CAREER_CONTRACT.ending_key(str(ending.get("id", "")), GameState.career_contract_receipts)
-		if not key.is_empty():
-			var coda: String = ending.get("description_if_known", {}).get(key, "")
-			if not coda.is_empty():
-				prose += "\n\n" + coda
-		if GameState.current_job.has("career_contract_start"):
-			var weeks_left := int(GameState.current_job.career_contract_start) + GameState.CAREER_CONTRACT.TERM_WEEKS - int(GameState.turn)
-			if weeks_left > 0:
-				prose += "\n\n" + CAREER_LIFE.line("term") % weeks_left
+		if ending.get("notes_in_book", false): return prose
+		for paragraph in LIFE_REVIEW.contract_notes(ending):
+			prose += "\n\n" + paragraph
 		prose = YEAR_FIVE_FILM.with_ending_coda(prose, GameState.flags)
 	return prose
 

@@ -337,6 +337,38 @@ static func _photograph() -> Dictionary:
 	return best
 
 
+# Keep the hospital, petition and job contract in the notebook. Inserting
+# them at the last paragraph break can separate a question from its reply.
+static func contract_notes(ending: Dictionary) -> PackedStringArray:
+	const CAREER := preload("res://systems/CareerLife.gd")
+	var notes := PackedStringArray()
+	var key: String = GameState.CAREER_CONTRACT.ending_key(str(ending.get("id","")), GameState.career_contract_receipts)
+	if not key.is_empty():
+		var coda: String = ending.get("description_if_known",{}).get(key,"")
+		if not coda.is_empty(): notes.append(coda)
+	if GameState.current_job.has("career_contract_start"):
+		var remaining := int(GameState.current_job.career_contract_start) + GameState.CAREER_CONTRACT.TERM_WEEKS - int(GameState.turn)
+		if remaining > 0: notes.append(CAREER.line("term") % remaining)
+	return notes
+
+
+static func _last_notes(ending: Dictionary, work: Dictionary) -> void:
+	const Y5 := preload("res://systems/YearFiveFilm.gd")
+	for event in [Y5.TRAY, Y5.PETITION]:
+		var flags := {}
+		for key in (Y5.TRAY_FLAGS if event == Y5.TRAY else Y5.PETITION_FLAGS):
+			if GameState.flags.get(key, false): flags[key] = true
+		if flags.is_empty(): continue
+		var scene: Dictionary = DataRegistry.find_event(event)
+		work.beats.append(GameState.format_event_text(Y5.ending_coda(flags)))
+		work.titles.append(str(scene.get("title", ending.get("title",""))))
+		work.images.append(CONSEQUENCES.HOME)
+	for paragraph in contract_notes(ending):
+		work.beats.append(GameState.format_event_text(paragraph))
+		work.titles.append(LIFE.line("timeTitle"))
+		work.images.append(CONSEQUENCES.HOME)
+
+
 static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	const PATHS := preload("res://systems/LifePaths.gd")
 	var chosen := PATHS._chosen()
@@ -449,6 +481,9 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		if PATHS.book().get("pin", {}).get("road") == chosen and not first.has("trade_week"):
 			work["margin"] = _margin(chosen, page, id, father)
 	PATHS.present(shown, work)
+	if GameState.turn >= 240 and GameState._full_story_run():
+		_last_notes(shown, work)
+		shown["notes_in_book"] = true
 	# These are the last two notebook beats, before the uninterrupted finale.
 	# Add them after the optional fifth-shift prints to preserve image indices.
 	var thread: Array = CONSEQUENCES.THREAD.ending(GameState.flags.get(CONSEQUENCES.BOOK, {}))

@@ -21,6 +21,7 @@ func _ready() -> void:
 	AudioManager.sfx_enabled = false
 	_check_saturday()
 	_check_photographs()
+	_check_final_conversation()
 	_check_receipts()
 	_check_time_record()
 	_check_notebook()
@@ -961,3 +962,30 @@ func _check_photographs() -> void:
 	GameState.flags[ALBUM.STORE][solo][0] = 48
 	GameState.flags[ALBUM.CITY.WALKS].erase("48")
 	_expect(REVIEW._photograph().is_empty(), "missing outing")
+
+
+func _check_final_conversation() -> void:
+	const Y5 := preload("res://systems/YearFiveFilm.gd")
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var previous := LocaleManager.language
+	reset_life(241)
+	GameState.flags.y5_far_father_told = true
+	GameState.flags.y5_far_signed_petition = true
+	GameState.current_job = DataRegistry.get_job("job_03").duplicate(true)
+	GameState.current_job.career_contract_start = 235
+	_cold_load()
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		var work := GameState.CAREER_AFTERWORD.read()
+		var source := {"id":"with_daeun","title":"scene","description":"question\n\nanswer"}
+		var shown := REVIEW.edition(source,work)
+		var closing: String = game._ending_description_with_year_five(shown)
+		_expect(closing == source.description and not source.has("notes_in_book"), "interrupted dialogue "+lang)
+		for marker in ["y5_far_father_told","y5_far_signed_petition"]:
+			var note := GameState.format_event_text(Y5.ending_coda({marker:true}))
+			_expect(work.beats.count(note) == 1 and "{name}" not in note, "missing or repeated note "+lang)
+		var notes := REVIEW.contract_notes(source)
+		_expect(notes.size() == 1 and work.beats.count(notes[0]) == 1, "contract displaced ending")
+		_expect(work.beats.size() == work.titles.size() and work.images.size() == work.beats.size(), "note art")
+	LocaleManager.set_language(previous)
+	game.free()
