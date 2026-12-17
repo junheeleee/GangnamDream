@@ -1208,6 +1208,7 @@ func _ready() -> void:
 		await _shot_title_collection_surface(lang, "title_en_" if lang == "en" else "title_ko_")
 		if _qa_failed:
 			return
+		await _finish_ending_capture()
 		print("SCREENSHOT_QA_DONE scope=title-en lang=%s dir=%s" % [lang, OUT_DIR])
 		get_tree().quit(0)
 		return
@@ -24371,11 +24372,13 @@ func _shot_title_collection_surface(lang: String = "en", prefix: String = "title
 	if _mg.has_method("_open_title_collection"):
 		_mg._open_title_collection()
 		await _settle(0.8)
-		var title_modal := _mg.get("modal_panel") as Control
-		if not is_instance_valid(title_modal):
-			_fail("Title collection did not expose its player-facing modal.")
+		var book = _mg.get_node_or_null("TitleBook")
+		if not is_instance_valid(book) or not book.visible:
+			_fail("Title collection did not expose its player-facing list.")
 			return
-		var title_text := _collect_control_text(title_modal)
+		book._switch(0)
+		await _settle(0.25)
+		var title_text := ""
 		var expected_titles := {
 			"invest_master_title": [
 				_tr("닫힌 노트북", "The Closed Laptop"),
@@ -24452,8 +24455,8 @@ func _shot_title_collection_surface(lang: String = "en", prefix: String = "title
 			"clean_run_title": [
 				_tr("청렴한 강남행", "Clean Road to Gangnam"),
 				_tr(
-					"도박 없이 30억에 도달했다. 이 도시에서 끝까지 원칙을 지켰다.",
-					"Reached 3 billion won without gambling and held to your principles in this city."),
+					"도박판에서 손을 떼겠다고 시작한 인생. 마지막에 남은 자산은 30억 이상이었다.",
+					"You began that life intending to leave gambling behind. It ended with at least 3 billion won in assets."),
 			],
 			"network_run_title": [
 				_tr("서울 인맥왕", "Seoul Network King"),
@@ -24469,9 +24472,22 @@ func _shot_title_collection_surface(lang: String = "en", prefix: String = "title
 			],
 		}
 		for raw_title_id in expected_titles:
+			var selected: int = book.entries.find_custom(func(t): return t.id == raw_title_id)
+			if selected < 0:
+				_fail("Title collection lost entry %s." % raw_title_id)
+				return
+			book.index = selected
+			book._list_page()
+			await get_tree().process_frame
+			await get_tree().process_frame
+			if not book.list.is_ancestor_of(get_viewport().gui_get_focus_owner()):
+				_fail("Title collection lost its cursor.")
+				return
+			var visible_entry := _collect_control_text(book.detail)
+			title_text += "\n" + visible_entry + "\n" + _collect_control_text(book.list)
 			var expected_pair: Array = expected_titles.get(raw_title_id, [])
 			for expected_copy in expected_pair:
-				if str(expected_copy) not in title_text:
+				if str(expected_copy) not in visible_entry:
 					_fail("Title collection lost the exact observational copy for %s: %s." % [
 						raw_title_id, str(expected_copy)])
 					return
@@ -24495,19 +24511,35 @@ func _shot_title_collection_surface(lang: String = "en", prefix: String = "title
 				_fail("Title collection restored a hidden classifier/stat/run verdict: %s." % [
 					str(forbidden_copy)])
 				return
-		await _save(prefix + "01_title_collection")
-		var title_scroll := _mg.get("modal_scroll") as ScrollContainer
-		if not is_instance_valid(title_scroll):
-			_fail("Title collection lost its scroll owner.")
-			return
-		var title_scroll_bar := title_scroll.get_v_scroll_bar()
-		for scroll_step in [[0.46, "02_title_collection_middle"], [0.82, "03_title_collection_late"]]:
-			title_scroll.scroll_vertical = int(
-				float(title_scroll_bar.max_value) * float(scroll_step[0]))
-			await _settle(0.25)
-			await _save(prefix + str(scroll_step[1]))
+		for step in [[0, "01_title_collection"], [7, "02_title_collection_middle"], [14, "03_title_collection_late"]]:
+			book.index = step[0]
+			book._list_page()
+			await _save(prefix + str(step[1]))
+		# No account writes for this check. Browse the real locked list and
+		# confirm that even a direct activation cannot reveal a story title.
+		var ownership := MetaProgression.get_unlocked_titles()
+		var featured := MetaProgression.featured_title()
+		book._switch(book.tabs.find("missing"))
+		for id in ["first_move","father_peace_title"]:
+			var locked: int = book.entries.find_custom(func(t): return t.id == id)
+			if locked < 0:
+				_fail("Locked title disappeared from the collection.")
+				return
+			book.index = locked
+			book._list_page()
+			book._activate()
+			var copy := _collect_control_text(book.detail)
+			if str(MetaProgression.get_title_info(id).name) in copy or book.shown_hint != (id=="first_move"):
+				_fail("Locked title revealed a name or showed the wrong hint.")
+			if id=="first_move" and book.word(id) not in copy:
+				_fail("Title hint was not drawn.")
+		if ownership != MetaProgression.get_unlocked_titles() or featured != MetaProgression.featured_title():
+			_fail("Browsing locked titles changed the profile.")
+		book._close()
+		await get_tree().process_frame
 	else:
-		print("SKIP title collection (no _open_title_collection)")
+		_fail("Title collection is missing.")
+
 
 func _shot_tutorial_surfaces(lang: String = "en", prefix: String = "tutorial_en_") -> void:
 	_set_qa_language(lang)

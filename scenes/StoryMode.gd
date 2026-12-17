@@ -2544,6 +2544,7 @@ func _create_story_save_popup() -> void:
 	if _font:
 		note.add_theme_font_override("font", _font)
 	titles.add_child(note)
+	preload("res://scenes/ui/TitleBook.gd").profile(header)
 	var page_label := Label.new()
 	page_label.text = "%d–%d / %d" % [
 		_story_save_page * 5 + 1,

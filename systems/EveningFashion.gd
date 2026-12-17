@@ -5,7 +5,8 @@ const TABS := ["basics","eyes","shops","work","pins","finale"]
 # Optional souvenirs are not part of the job catalogue or completion totals.
 const SILVER := "pin_spadeSilver"
 const GOLD := "pin_spadeGold"
-const SOUVENIRS := [SILVER, GOLD]
+const LAUREL := "pin_laurel"
+const SOUVENIRS := [SILVER, GOLD, LAUREL]
 const SHOP := {
 	"linenBlue":[1,79000], "kiln":[1,129000],
 	"mint":[2,29000], "plum":[2,49000],
@@ -65,6 +66,7 @@ static func recipe(id: String) -> Array:
 
 
 static func name_of(id: String) -> String:
+	if id == LAUREL: return preload("res://locale/title_book.json").data.pin[LocaleManager.language]
 	if id in STREET or id == "noPin" or id in SOUVENIRS: return line(id)
 	if ending(id) in ENDINGS: return str(DataRegistry.get_ending(ending(id)).get("title",""))
 	var job := id if id in JOBS else badge(id)

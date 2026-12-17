@@ -1,0 +1,268 @@
+{
+  "titles": {
+    "ko": "칭호",
+    "en": "Titles",
+    "ja": "称号",
+    "zh-CN": "称号",
+    "zh-TW": "稱號"
+  },
+  "all": {
+    "ko": "전체",
+    "en": "All",
+    "ja": "すべて",
+    "zh-CN": "全部",
+    "zh-TW": "全部"
+  },
+  "groups": {
+    "ko": "전체 분야",
+    "en": "All categories",
+    "ja": "すべての分野",
+    "zh-CN": "全部分类",
+    "zh-TW": "全部分類"
+  },
+  "noneYet": {
+    "ko": "아직 얻은 칭호가 없어요.",
+    "en": "You haven’t earned any titles yet.",
+    "ja": "まだ称号を獲得していません。",
+    "zh-CN": "还没有获得称号。",
+    "zh-TW": "還沒有獲得稱號。"
+  },
+  "complete": {
+    "ko": "칭호를 모두 모았어요.",
+    "en": "You’ve earned every title.",
+    "ja": "すべての称号を獲得しました。",
+    "zh-CN": "已收集全部称号。",
+    "zh-TW": "已收集所有稱號。"
+  },
+  "this": {
+    "ko": "이번 회차",
+    "en": "This run",
+    "ja": "今回",
+    "zh-CN": "本轮",
+    "zh-TW": "本輪"
+  },
+  "have": {
+    "ko": "보유",
+    "en": "Earned",
+    "ja": "獲得済み",
+    "zh-CN": "已获得",
+    "zh-TW": "已獲得"
+  },
+  "missing": {
+    "ko": "미획득",
+    "en": "Locked",
+    "ja": "未獲得",
+    "zh-CN": "未获得",
+    "zh-TW": "未獲得"
+  },
+  "secret": {
+    "ko": "비밀 칭호",
+    "en": "Secret title",
+    "ja": "シークレット称号",
+    "zh-CN": "隐藏称号",
+    "zh-TW": "隱藏稱號"
+  },
+  "hide": {
+    "ko": "획득하면 이름과 설명을 볼 수 있어요.",
+    "en": "The name and description appear when you earn this title.",
+    "ja": "獲得すると名前と説明が表示されます。",
+    "zh-CN": "获得后可查看名称和说明。",
+    "zh-TW": "獲得後可查看名稱和說明。"
+  },
+  "hint": {
+    "ko": "힌트 보기",
+    "en": "Show hint",
+    "ja": "ヒントを見る",
+    "zh-CN": "查看提示",
+    "zh-TW": "查看提示"
+  },
+  "hideHint": {
+    "ko": "힌트 닫기",
+    "en": "Hide hint",
+    "ja": "ヒントを閉じる",
+    "zh-CN": "收起提示",
+    "zh-TW": "收起提示"
+  },
+  "pin": {
+    "ko": "월계수 핀",
+    "en": "Laurel pin",
+    "ja": "月桂樹のピン",
+    "zh-CN": "月桂别针",
+    "zh-TW": "月桂別針"
+  },
+  "pinIn": {
+    "ko": "옷장에 월계수 핀이 있어요.",
+    "en": "The laurel pin is in your wardrobe.",
+    "ja": "クローゼットに月桂樹のピンがあります。",
+    "zh-CN": "月桂别针已放入衣柜。",
+    "zh-TW": "月桂別針已放入衣櫃。"
+  },
+  "featured": {
+    "ko": "대표 칭호",
+    "en": "Featured title",
+    "ja": "お気に入りの称号",
+    "zh-CN": "展示称号",
+    "zh-TW": "展示稱號"
+  },
+  "use": {
+    "ko": "대표 칭호로 지정",
+    "en": "Set as featured",
+    "ja": "お気に入りに設定",
+    "zh-CN": "设为展示称号",
+    "zh-TW": "設為展示稱號"
+  },
+  "remove": {
+    "ko": "대표 칭호 해제",
+    "en": "Remove featured title",
+    "ja": "お気に入りから外す",
+    "zh-CN": "取消展示",
+    "zh-TW": "取消展示"
+  },
+  "saveFail": {
+    "ko": "저장하지 못했어요. 다시 시도해 주세요.",
+    "en": "Couldn’t save. Please try again.",
+    "ja": "保存できませんでした。もう一度お試しください。",
+    "zh-CN": "保存失败，请重试。",
+    "zh-TW": "儲存失敗，請重試。"
+  },
+  "earned": {
+    "ko": "첫 획득",
+    "en": "First earned",
+    "ja": "初獲得",
+    "zh-CN": "首次获得",
+    "zh-TW": "首次獲得"
+  },
+  "when": {
+    "ko": "%d년 차 %d월",
+    "en": "Year %d · Month %d",
+    "ja": "%d年目の%d月",
+    "zh-CN": "第%d年%d月",
+    "zh-TW": "第%d年%d月"
+  },
+  "new": {
+    "ko": "신규",
+    "en": "New",
+    "ja": "新着",
+    "zh-CN": "新增",
+    "zh-TW": "新增"
+  },
+  "close": {
+    "ko": "닫기",
+    "en": "Close",
+    "ja": "閉じる",
+    "zh-CN": "关闭",
+    "zh-TW": "關閉"
+  },
+  "back": {
+    "ko": "이전",
+    "en": "Back",
+    "ja": "前へ",
+    "zh-CN": "上一页",
+    "zh-TW": "上一頁"
+  },
+  "next": {
+    "ko": "다음",
+    "en": "Next",
+    "ja": "次へ",
+    "zh-CN": "下一页",
+    "zh-TW": "下一頁"
+  },
+  "empty": {
+    "ko": "이번 회차에 새로 얻은 칭호가 없어요.",
+    "en": "No new titles this run.",
+    "ja": "今回、新たに獲得した称号はありません。",
+    "zh-CN": "本轮没有新称号。",
+    "zh-TW": "本輪沒有新稱號。"
+  },
+  "성향": {
+    "ko": "생활 방식",
+    "en": "Lifestyle",
+    "ja": "生き方",
+    "zh-CN": "生活方式",
+    "zh-TW": "生活方式"
+  },
+  "메타": {
+    "ko": "여러 회차",
+    "en": "Milestones",
+    "ja": "歩み",
+    "zh-CN": "里程碑",
+    "zh-TW": "里程碑"
+  },
+  "gosiwon_survivor": {
+    "ko": "고시원에서 12개월을 지내세요.",
+    "en": "Live in a gosiwon for 12 months.",
+    "ja": "コシウォンで12か月暮らす。",
+    "zh-CN": "在考试院住满12个月。",
+    "zh-TW": "在考試院住滿12個月。"
+  },
+  "long_gosiwon": {
+    "ko": "고시원에서 24개월을 지내세요.",
+    "en": "Live in a gosiwon for 24 months.",
+    "ja": "コシウォンで24か月暮らす。",
+    "zh-CN": "在考试院住满24个月。",
+    "zh-TW": "在考試院住滿24個月。"
+  },
+  "first_move": {
+    "ko": "처음으로 이사하세요.",
+    "en": "Move to a new home for the first time.",
+    "ja": "初めて引っ越す。",
+    "zh-CN": "第一次搬家。",
+    "zh-TW": "第一次搬家。"
+  },
+  "apartment_life": {
+    "ko": "아파트로 이사하세요.",
+    "en": "Move into an apartment.",
+    "ja": "マンションに引っ越す。",
+    "zh-CN": "搬进公寓。",
+    "zh-TW": "搬進公寓。"
+  },
+  "gangnam_resident": {
+    "ko": "강남 아파트로 이사하세요.",
+    "en": "Move into an apartment in Gangnam.",
+    "ja": "江南のマンションに引っ越す。",
+    "zh-CN": "搬进江南的公寓。",
+    "zh-TW": "搬進江南的公寓。"
+  },
+  "first_paycheck": {
+    "ko": "첫 월급을 받으세요.",
+    "en": "Get your first paycheck.",
+    "ja": "初めて給料をもらう。",
+    "zh-CN": "领到第一笔工资。",
+    "zh-TW": "領到第一筆薪水。"
+  },
+  "one_year_worker": {
+    "ko": "한 직장에서 1년을 채우세요.",
+    "en": "Work at the same company for a year.",
+    "ja": "同じ会社で1年働く。",
+    "zh-CN": "在同一家公司工作满一年。",
+    "zh-TW": "在同一家公司工作滿一年。"
+  },
+  "three_year_worker": {
+    "ko": "한 직장에서 3년을 채우세요.",
+    "en": "Work at the same company for three years.",
+    "ja": "同じ会社で3年働く。",
+    "zh-CN": "在同一家公司工作满三年。",
+    "zh-TW": "在同一家公司工作滿三年。"
+  },
+  "first_investment": {
+    "ko": "첫 주식을 사세요.",
+    "en": "Buy your first stock.",
+    "ja": "初めて株を買う。",
+    "zh-CN": "第一次买入股票。",
+    "zh-TW": "第一次買進股票。"
+  },
+  "first_10m_title": {
+    "ko": "현금 1천만 원을 모으세요.",
+    "en": "Save 10 million won in cash.",
+    "ja": "現金で1,000万ウォン貯める。",
+    "zh-CN": "存够1,000万韩元现金。",
+    "zh-TW": "存夠1,000萬韓元現金。"
+  },
+  "first_100m_title": {
+    "ko": "총자산 1억 원을 달성하세요.",
+    "en": "Reach 100 million won in total assets.",
+    "ja": "総資産1億ウォンを達成する。",
+    "zh-CN": "总资产达到1亿韩元。",
+    "zh-TW": "總資產達到1億韓元。"
+  }
+}

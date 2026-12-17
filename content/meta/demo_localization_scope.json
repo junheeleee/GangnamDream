@@ -909,8 +909,8 @@
         ],
         "callsites": [
           {
-            "path": "scenes/MainGame.gd",
-            "function": "_open_title_collection",
+            "path": "scenes/ui/TitleBook.gd",
+            "function": "word",
             "en": "Career",
             "count": 1
           }
@@ -924,8 +924,8 @@
         ],
         "callsites": [
           {
-            "path": "scenes/MainGame.gd",
-            "function": "_open_title_collection",
+            "path": "scenes/ui/TitleBook.gd",
+            "function": "word",
             "en": "Lifestyle",
             "count": 1
           }

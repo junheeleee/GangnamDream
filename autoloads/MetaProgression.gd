@@ -655,17 +655,81 @@ func unlock_achievement(achievement_id: String) -> bool:
 	return false
 
 # ── 칭호 시스템 ───────────────────────────────────────────────────
-func get_unlocked_titles() -> Array:
-	return data.get("unlocked_titles", [])
+# A title is earned once per profile. Origin is optional for older profiles.
+# End-of-run checks can happen before MainGame receives game_over.
+const TITLE_PIN_COUNT := 5
 
-func unlock_title(title_id: String) -> bool:
-	var titles: Array = data.get("unlocked_titles", [])
-	if titles.has(title_id):
-		return false
+func get_unlocked_titles() -> Array:
+	var saved: Variant = data.get("unlocked_titles")
+	var owned := []
+	if saved is Array:
+		for entry in ALL_TITLES:
+			if entry.id in saved:
+				owned.append(entry.id)
+	return owned
+
+
+func title_week(title_id: String, this_run := false) -> int:
+	var records: Variant = data.get("title_origins")
+	if not records is Dictionary: return 0
+	var origin: Variant = records.get(title_id)
+	if not origin is Dictionary: return 0
+	var week: Variant = origin.get("week")
+	if not _valid_integral_number(week, 1, GameState.RUN_TURN_LIMIT): return 0
+	if this_run and (origin.get("run") != SaveManager.title_run_key() or int(week) > GameState.turn):
+		return 0
+	return int(week)
+
+
+func run_titles() -> Array:
+	var titles := []
+	for id in get_unlocked_titles():
+		if title_week(id, true) > 0:
+			titles.append(get_title_info(id))
+	titles.sort_custom(func(a, b):
+		var first := title_week(a.id)
+		var second := title_week(b.id)
+		return first > second if first != second else a.id < b.id)
+	return titles
+
+
+func featured_title() -> String:
+	var id: Variant = data.get("featured_title", "")
+	if id is String and not id.is_empty() and id in get_unlocked_titles():
+		return id
+	return ""
+
+
+func feature_title(id: String) -> bool:
+	if not id.is_empty() and id not in get_unlocked_titles(): return false
+	var previous: Variant = data.get("featured_title")
+	data["featured_title"] = id
+	if save_meta(): return true
+	if previous == null: data.erase("featured_title")
+	else: data["featured_title"] = previous
+	return false
+
+
+func unlock_title(title_id: String, week := -1) -> bool:
+	var previous: Variant = data.get("unlocked_titles")
+	var titles: Array = previous.duplicate() if previous is Array else []
+	if title_id in titles or _get_title_info_raw(title_id).is_empty(): return false
+	var history: Variant = data.get("title_origins")
+	var records: Dictionary = history.duplicate() if history is Dictionary else {}
+	records[title_id] = {
+		"run": SaveManager.title_run_key(),
+		"week": clampi(GameState.turn if week < 1 else week, 1, GameState.RUN_TURN_LIMIT),
+	}
 	titles.append(title_id)
 	data["unlocked_titles"] = titles
-	save_meta()
-	return true
+	data["title_origins"] = records
+	if save_meta(): return true
+	for key in ["unlocked_titles","title_origins"]:
+		var prior: Variant = previous if key == "unlocked_titles" else history
+		if prior == null: data.erase(key)
+		else: data[key] = prior
+	return false
+
 
 func get_title_info(title_id: String) -> Dictionary:
 	var raw := _get_title_info_raw(title_id)
@@ -842,14 +906,15 @@ func _localized_title(title: Dictionary) -> Dictionary:
 			localized["desc"] = LocaleManager.ui("30억과 강남의 등기를 손에 쥔 뒤, 하지 않았던 일들을 돌아보며 오래된 수첩의 다음 장을 폈다.", "With 3 billion won and a Gangnam deed in hand, you looked back on what you had refused to do and opened the old notebook to its next page.")
 	return localized
 
-func check_and_unlock_titles() -> Array:
+func check_and_unlock_titles(week := -1) -> Array:
 	var newly: Array = []
+	var owned := get_unlocked_titles()
 	for title in ALL_TITLES:
 		var tid: String = title["id"]
-		if get_unlocked_titles().has(tid):
+		if owned.has(tid):
 			continue
 		if _check_title_condition(tid):
-			if unlock_title(tid):
+			if unlock_title(tid, week):
 				newly.append(_localized_title(title))
 	return newly
 

@@ -1200,6 +1200,7 @@ func _save_payday_visit() -> void:
 	else:
 		_payday_broker.save_warning.hide()
 		_payday_broker.commit_awards()
+		MetaProgression.check_and_unlock_titles(int(view.get("closing_turn",GameState.turn)))
 
 
 func _return_from_payday_visit() -> void:
@@ -1342,6 +1343,10 @@ func _full_story_save_calendar(expected_turn: int) -> bool:
 		_full_story_seal_surface()
 		push_warning("Full story preview paused after a failed calendar save")
 		return false
+	# The durable week is the source, including a successful retry. Browsing
+	# free time and loading the collection never grant anything.
+	if FULL_STORY_FLOW.is_full_run() and not GameState.is_game_over:
+		MetaProgression.check_and_unlock_titles(expected_turn)
 	_refresh_all()
 	return true
 
@@ -21561,6 +21566,7 @@ func _build_save_load_section(parent: Control):
 	var header = _label(_tr("저장 / 불러오기", "Save / Load"), 12, "#5a6075")
 	header.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header_row.add_child(header)
+	TITLE_BOOK.profile(header_row)
 	_save_load_page_label = _label(_tr("슬롯 1–5", "Slots 1–5"), 11, "#7a8496")
 	_save_load_page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_save_load_page_label.custom_minimum_size = Vector2(128, 0)
@@ -22188,7 +22194,8 @@ func _show_ending(ending_id: String) -> void:
 	if not _ending_cg_path.is_empty() and ImageRegistry.has_texture(_ending_cg_path):
 		MetaProgression.record_cg_unlocked(ending_cg_id)
 	_ending_new_achievements = Array(MetaProgression.get_new_unlocks().get("achievements", [])).duplicate()
-	_ending_new_titles = MetaProgression.check_and_unlock_titles().duplicate(true)
+	MetaProgression.check_and_unlock_titles()
+	_ending_new_titles = MetaProgression.run_titles()
 	_hide_ap_action_commit()
 	_clear_feedback_flash()
 	if is_instance_valid(_toast_container):
@@ -22784,6 +22791,10 @@ func _ending_build_collection_page() -> void:
 		replay.name = "ReplayWalkHome"
 		replay.pressed.connect(func(): WALK_HOME_FILM.play(self, replay.grab_focus))
 		actions.add_child(replay)
+	var titles := _button(TITLE_BOOK.word("titles")+"   %d / %d" % [MetaProgression.get_unlocked_titles().size(),MetaProgression.ALL_TITLES.size()], "#503c24")
+	titles.name = "EndingTitles"
+	titles.pressed.connect(TITLE_BOOK.open.bind(self, true, titles))
+	actions.add_child(titles)
 	_ending_share_section(actions, _ending_id)
 	var restart_btn := _button(_tr("다시 시작", "Begin Again"), "#172a22")
 	restart_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -22806,13 +22817,8 @@ func _ending_add_unlocks(parent: VBoxContainer) -> void:
 		parent.add_child(_wrap_label(
 			_tr("업적: %s", "Achievement: %s") % _achievement_display_name(str(achievement_id)),
 			12, "#d8dde4"))
-	var rare_colors := {"common": "#8892a4", "uncommon": "#c9a227", "rare": "#f0b429", "legendary": "#f97316"}
-	for title_data in _ending_new_titles:
-		var col: String = rare_colors.get(str(title_data.get("rare", "common")), "#8892a4")
-		parent.add_child(_wrap_label(
-			_tr("칭호: 「%s」  %s", "Title: \"%s\"  %s") % [
-				str(title_data.get("name", "")), str(title_data.get("desc", ""))],
-			12, col))
+	if not _ending_new_titles.is_empty():
+		TITLE_BOOK.summary(parent, _ending_new_titles)
 	var details := VBoxContainer.new()
 	details.add_theme_constant_override("separation", 4)
 	parent.add_child(details)
@@ -25575,155 +25581,10 @@ func _check_title_unlocks(record_game_log: bool = true):
 		if record_game_log:
 			GameState.add_log(_tr("칭호 해금: %s", "Title Unlocked: %s") % t.get("name", ""), "system")
 
-func _title_collection_badge(text: String, color: String, muted: bool = false) -> PanelContainer:
-	var badge := PanelContainer.new()
-	badge.custom_minimum_size = Vector2(98, 24)
-	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color("#11131a", 0.90) if not muted else Color("#090a0e", 0.80)
-	st.border_color = Color(color, 0.62 if not muted else 0.26)
-	st.set_border_width_all(1)
-	st.set_corner_radius_all(5)
-	st.content_margin_left = 8
-	st.content_margin_right = 8
-	st.content_margin_top = 3
-	st.content_margin_bottom = 3
-	badge.add_theme_stylebox_override("panel", st)
-	var lbl := _label(text, 10, color if not muted else "#4f5665")
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	if _font_bold and not muted:
-		lbl.add_theme_font_override("font", _font_bold)
-	badge.add_child(lbl)
-	return badge
-
-func _title_collection_row(name_text: String, desc_text: String, rare_label: String, rare_color: String, is_unlocked: bool) -> PanelContainer:
-	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.custom_minimum_size = Vector2(0, 62 if is_unlocked else 46)
-	card.set_meta("moral_role", "info_card")
-	card.set_meta("moral_accent", rare_color if is_unlocked else "#3a3f4f")
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color("#101116", 0.96) if is_unlocked else Color("#08090d", 0.82)
-	st.border_color = Color(rare_color, 0.52) if is_unlocked else Color("#252935", 0.72)
-	st.set_border_width_all(1)
-	st.border_width_left = 3 if is_unlocked else 1
-	st.set_corner_radius_all(7)
-	st.content_margin_left = 12
-	st.content_margin_right = 12
-	st.content_margin_top = 8
-	st.content_margin_bottom = 8
-	card.add_theme_stylebox_override("panel", st)
-
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	card.add_child(row)
-
-	var text_col := VBoxContainer.new()
-	text_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	text_col.add_theme_constant_override("separation", 2)
-	row.add_child(text_col)
-
-	var top_row := HBoxContainer.new()
-	top_row.add_theme_constant_override("separation", 8)
-	text_col.add_child(top_row)
-
-	var name_lbl := _label(name_text, 13, "#e8eaf0" if is_unlocked else "#5b6372")
-	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	if _font_bold and is_unlocked:
-		name_lbl.add_theme_font_override("font", _font_bold)
-	top_row.add_child(name_lbl)
-	top_row.add_child(_title_collection_badge(rare_label, rare_color, not is_unlocked))
-
-	if is_unlocked and not desc_text.is_empty():
-		var desc_lbl := _wrap_label(desc_text, 11, "#7f8794")
-		text_col.add_child(desc_lbl)
-
-	var status_text := _tr("획득", "OWNED") if is_unlocked else _tr("미발견", "HIDDEN")
-	row.add_child(_title_collection_badge(status_text, "#c8d0df" if is_unlocked else "#4f5665", not is_unlocked))
-	return card
+const TITLE_BOOK := preload("res://scenes/ui/TitleBook.gd")
 
 func _open_title_collection():
-	_open_modal(_tr("칭호 도감", "Title Collection"), true)
-	if modal_panel:
-		modal_panel.custom_minimum_size = Vector2(680, 600)
-		modal_panel.offset_left  = -340
-		modal_panel.offset_right =  340
-		modal_panel.offset_top   = -300
-		modal_panel.offset_bottom =  300
-
-	var unlocked = MetaProgression.get_unlocked_titles()
-	var total = MetaProgression.ALL_TITLES.size()
-	modal_body.add_child(_wrap_label(
-		_tr("해금 %d / %d  —  플레이를 거듭할수록 칭호가 늘어납니다.", "Unlocked %d / %d  —  More titles appear with each playthrough.") % [unlocked.size(), total],
-		13, "#8892a4"))
-
-	# 칭호 보유 보너스 (다음 런 시작 시 적용)
-	var perk_bonus: Dictionary = MetaProgression.get_run_start_bonus()
-	if not perk_bonus.is_empty():
-		var stat_display: Dictionary = {
-			"investment_skill": _tr("투자감각", "Invest Skill"), "intelligence": _tr("지력", "Intelligence"),
-			"social_skill": _tr("사교력", "Social"), "luck": _tr("운", "Luck"),
-			"mental": _tr("정신력", "Mental"), "money": _tr("자금", "Money"),
-		}
-		var perk_parts: PackedStringArray = PackedStringArray()
-		for stat in perk_bonus:
-			var amount = int(perk_bonus[stat])
-			if amount == 0:
-				continue
-			if str(stat) == "money":
-				perk_parts.append(_tr("자금 +%s", "Money +%s") % GameState.format_money(float(amount)))
-			else:
-				perk_parts.append("%s %+d" % [stat_display.get(str(stat), str(stat)), amount])
-		if not perk_parts.is_empty():
-			modal_body.add_child(_wrap_label(
-				_tr("다음 시작 보너스:  ", "Next Start Bonus:  ") + " · ".join(perk_parts), 12, "#dce5ee"))
-
-	var rare_colors = {"common": "#8892a4", "uncommon": "#b8c0cc", "rare": "#dce5ee", "legendary": "#f8fbff"}
-	var rare_labels = {
-		"common": _tr("일반", "COMMON"), "uncommon": _tr("희귀", "UNCOMMON"),
-		"rare": _tr("레어", "RARE"), "legendary": _tr("전설", "LEGENDARY")
-	}
-	var cat_names: Dictionary = {
-		"주거": _tr("주거", "Housing"), "직업": LocaleManager.ui_context(
-			"ui.meta.career_category", "직업", "Career"), "투자": _tr("투자", "Investment"),
-		"성향": _tr("성향", "Tendencies"), "관계": _tr("관계", "Relationships"), "생활": LocaleManager.ui_context(
-			"ui.meta.lifestyle_category", "생활", "Lifestyle"),
-		"자산": _tr("자산", "Assets"), "메타": _tr("메타", "Meta"), "미니게임": _tr("미니게임", "Mini-Games"),
-		"이야기": _tr("이야기", "Story"),
-	}
-	for cat in ["주거", "직업", "투자", "성향", "관계", "생활", "자산", "메타", "미니게임", "이야기"]:
-		var cat_titles: Array = []
-		for t in MetaProgression.ALL_TITLES:
-			if t.get("cat", "") == cat:
-				cat_titles.append(t)
-		if cat_titles.is_empty():
-			continue
-		var sep = HSeparator.new()
-		sep.add_theme_color_override("color", Color("#252535"))
-		modal_body.add_child(sep)
-		var cat_text := str(cat_names.get(cat, cat))
-		if LocaleManager.is_english():
-			cat_text = cat_text.to_upper()
-		modal_body.add_child(_label(cat_text, 12, "#7f8794"))
-		for t in cat_titles:
-			var tid: String = t["id"]
-			var display_t: Dictionary = MetaProgression.get_title_info(tid)
-			var is_unlocked: bool = unlocked.has(tid)
-			var rare: String = t.get("rare", "common")
-			var color: String = rare_colors.get(rare, "#8892a4")
-			var name_text: String = str(display_t.get("name", tid)) if is_unlocked else _tr("미발견 칭호", "Undiscovered Title")
-			var desc_text: String = str(display_t.get("desc", "")) if is_unlocked else ""
-			modal_body.add_child(_title_collection_row(name_text, desc_text, str(rare_labels.get(rare, rare)), color, is_unlocked))
-
-	var sep_end = HSeparator.new()
-	sep_end.add_theme_color_override("color", Color("#252535"))
-	modal_body.add_child(sep_end)
-	var close_btn = _button(_tr("닫기", "Close"), "#2a2a3a")
-	close_btn.pressed.connect(_close_modal)
-	modal_body.add_child(close_btn)
-
+	TITLE_BOOK.open(self, true, _title_collection_button)
 
 
 ## A-4: 금융 용어 설명 모달

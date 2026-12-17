@@ -161,6 +161,9 @@ RETIRED_FINANCE_HUD_UI_KEYS = frozenset((
 # Retained by the append-only dictionaries after the goal / ending UI
 # changed. They cannot supply coverage for any live source.
 RETIRED_LIFE_PATH_UI_KEYS = frozenset((
+    # The title book replaces the flat list and the inline end-of-run paragraph.
+    '메타', '미발견', '미발견 칭호', '성향', '자금', '칭호: 「%s」  %s',
+    '해금 %d / %d  —  플레이를 거듭할수록 칭호가 늘어납니다.', '획득',
     '%.3f%% 달성',
     '33세, 통장 50만 원. 5년 안에 자산 30억을 만들고 강남에 입성하세요.',
     '강남까지 {gap} · 곁에는 {name}',

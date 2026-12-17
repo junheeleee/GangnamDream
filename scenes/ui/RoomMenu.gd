@@ -63,13 +63,14 @@ static func build(room) -> void:
 	rows.append(["records","prizes"])
 	var footer: HBoxContainer=room._row(column)
 	UIStyle.override_constant(footer,"separation",12)
-	var hint: Label=room._text(footer,line("free"),16,room.MUTED)
-	hint.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	var book:=preload("res://scenes/ui/TitleBook.gd")
+	var titles: Button=room._button(footer,"titles",book.word("titles")+"   %d / %d"%[MetaProgression.get_unlocked_titles().size(),MetaProgression.ALL_TITLES.size()],room._titles)
+	UIStyle.override_font_size(titles,"font_size",18)
 	var back: Button=room._button(footer,"bill",ControllerHints.east()+"    "+K.line("bill"),room._back)
 	back.size_flags_horizontal=Control.SIZE_SHRINK_END
 	back.custom_minimum_size.x=235
 	UIStyle.override_font_size(back,"font_size",18)
-	rows.append(["bill"])
+	rows.append(["titles","bill"])
 	_neighbors(room.items,rows)
 	var active: String=ORDER[room.section]
 	room._focus(active if room.items.has(active) else "walk")

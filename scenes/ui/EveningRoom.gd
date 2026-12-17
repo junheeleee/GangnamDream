@@ -177,13 +177,25 @@ func _portrait() -> void:
 	mirror.show_look(week,look[0],look[1])
 
 
+const TITLE_BOOK := preload("res://scenes/ui/TitleBook.gd")
+
+func _titles() -> void:
+	TITLE_BOOK.open(self,true,items.titles,_titles_closed)
+
+
+func _titles_closed() -> void:
+	if is_inside_tree() and page=="home" and not is_queued_for_deletion():
+		_home()
+		_focus("titles")
+
+
 func _home() -> void:
 	snapshot.clear()
 	_begin("home")
 	look = K.outfit()
 	_portrait()
 	var badge := K.ornament("badge")
-	if badge != "": _nameplate(self,badge)
+	if badge != "" or TITLE_BOOK.active_name() != "": _nameplate(self,badge)
 	_desk()
 	preload("res://scenes/ui/RoomMenu.gd").build(self)
 
@@ -1571,7 +1583,12 @@ func _nameplate(parent: Control,id: String) -> void:
 		_position(panel,.052,top,.464,top+.084)
 	else: _position(panel,.1,.80,.90,.94)
 	var name_text := LocaleManager.localize_player_name(str(GameState.player_name))
-	var label := _text(panel,P.line(id)+"    /    "+name_text,21,GOLD,true)
+	var title := TITLE_BOOK.active_name() if parent==self else ""
+	var plate := P.line(id) if id!="" else ""
+	if not title.is_empty():
+		plate=title if plate.is_empty() else plate+"   ·   "+title
+	var label := _text(panel,plate+"    /    "+name_text,21,GOLD,true)
+	preload("res://scenes/ui/RoomMenu.gd")._fit(label,475,21)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 

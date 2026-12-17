@@ -1004,6 +1004,7 @@ func _open_load_overlay() -> void:
 	title.add_theme_font_size_override("font_size", 24)
 	title.add_theme_color_override("font_color", Color("#eef1f4"))
 	titles.add_child(title)
+	preload("res://scenes/ui/TitleBook.gd").profile(header)
 	var close_btn := Button.new()
 	close_btn.text = _tr("닫기", "Close")
 	close_btn.custom_minimum_size = Vector2(72, 44)
@@ -1147,6 +1148,11 @@ func _open_archive_overlay() -> void:
 	_archive_progress_label.custom_minimum_size = Vector2(210, 0)
 	_archive_progress_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	header.add_child(_archive_progress_label)
+	var book := preload("res://scenes/ui/TitleBook.gd")
+	var titles := _archive_nav_button(book.word("titles")+"   %d / %d" % [MetaProgression.get_unlocked_titles().size(),MetaProgression.ALL_TITLES.size()],172)
+	titles.name = "ArchiveTitles"
+	titles.pressed.connect(book.open.bind(self,false,titles))
+	header.add_child(titles)
 	var close_button := _archive_nav_button(_tr("닫기", "Close"), 92)
 	close_button.pressed.connect(_close_archive_overlay)
 	header.add_child(close_button)

@@ -22,6 +22,9 @@ const SYMBOLS := [
 
 
 static func paint(canvas: CanvasItem, job: String, center: Vector2, ratio: float) -> void:
+	if "pin_" + job == F.LAUREL:
+		laurel(canvas, center, ratio)
+		return
 	if "pin_" + job in F.SOUVENIRS:
 		spade(canvas, center, ratio, "pin_" + job == F.GOLD)
 		return
@@ -79,3 +82,19 @@ static func spade(canvas: CanvasItem, center: Vector2, ratio: float, gold: bool)
 		canvas.draw_polygon(jewel,PackedColorArray([Color("ffd8ad"),Color("761724"),Color("b02431"),Color("d53948")]))
 		canvas.draw_line(jewel[0],jewel[2],Color("771826"),.22*ratio,true)
 	canvas.draw_set_transform(origin)
+
+
+static func laurel(canvas: CanvasItem, center: Vector2, ratio: float) -> void:
+	canvas.draw_set_transform(center, -.09, Vector2.ONE * ratio)
+	canvas.draw_circle(Vector2(.5,1), 11.5, Color(0,0,0,.5), true, -1, true)
+	canvas.draw_circle(Vector2.ZERO, 11, Color("976136"), true, -1, true)
+	canvas.draw_circle(Vector2(0,-.4), 10.6, Color("edcb8a"), true, -1, true)
+	canvas.draw_circle(Vector2.ZERO, 9.5, Color("133434"), true, -1, true)
+	for side in [-1,1]:
+		for i in 5:
+			var angle := .25 + i * .55
+			var leaf := Vector2(sin(angle)*side,cos(angle))*6.3
+			var tip := Vector2(cos(angle-.52)*side,-sin(angle-.52))*1.75
+			canvas.draw_line(leaf-tip,leaf+tip,Color("f1d491"),1.8,true)
+	canvas.draw_colored_polygon(PackedVector2Array([Vector2(0,-4),Vector2(2,0),Vector2(0,3),Vector2(-2,0)]),Color("fff1c2"))
+	canvas.draw_set_transform(Vector2.ZERO)
