@@ -455,7 +455,30 @@ func _check_contract() -> void:
 			var work := GameState.CAREER_AFTERWORD.read()
 			var edition := REVIEW.edition({"id": "ordinary_life"}, work)
 			var key := "train" if i == 0 else "deal"
+			_check_father_note(work, LIFE.line(key + "After"))
 			_expect(edition.title == LIFE.line(key + "Title") and work.beats[0] == LIFE.line(key) and work.aftermath.has(LIFE.line(key + "After")), "father receipt")
+
+
+func _check_father_note(work: Dictionary, expected: String) -> void:
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var original := work.duplicate(true)
+	game.set("_ending_work", work)
+	for opening in 2:
+		var page := VBoxContainer.new()
+		game.call("_ending_cast_epilogue", page, "ordinary_life", true)
+		var cards := 0
+		var matches := 0
+		for node in page.find_children("*", "VBoxContainer", true, false):
+			if node.get_meta("ending_person", "") != "father": continue
+			cards += 1
+			var labels := node.find_children("*", "Label", true, false)
+			_expect(labels.size() == 2 and labels[0].text == ImageRegistry.get_person_info("father").name
+				and labels[1].text == expected, "father's actual choice under his own name")
+		for label in page.find_children("*", "Label", true, false):
+			if label.text == expected: matches += 1
+		_expect(cards == 1 and matches == 1 and original == work, "lost or repeated father note on open %d" % opening)
+		page.free()
+	game.free()
 
 
 const PATHS := preload("res://systems/LifePaths.gd")

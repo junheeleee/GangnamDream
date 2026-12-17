@@ -436,6 +436,11 @@ func _check_main_game_pages() -> void:
 	_expect(is_instance_valid(people_page),
 		"MainGame people page did not expose its semantic surface")
 	if is_instance_valid(people_page):
+		var father := _find_meta_value_control(people_page, "ending_person", "father")
+		_expect(is_instance_valid(father) and _visible_control_text(father).contains(
+				ImageRegistry.get_person_info("father").name), "Missing localized father heading")
+		for note in people_page.find_children("*", "Control", true, false):
+			_expect(note.focus_mode == Control.FOCUS_NONE, "Reading the afterword added a focus target")
 		var coda_count := 0
 		var coda_index := -1
 		var cast_grid_index := -1

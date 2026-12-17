@@ -476,6 +476,8 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		_push(work, autumn.line, autumn.place, autumn.title)
 		after.append(autumn.after)
 	work["father_reviewed"] = father != ""
+	# Identify this paragraph at its source, before more memories are appended.
+	work["father_after_index"] = -1
 	var dinner := GameState.FOUNDER_CONTRACT.choice(240)
 	if career == "sold" and dinner in [0, 1, 2]: after.append(LIFE.line("dinner" + str(dinner)))
 	var verses: Array[String] = []
@@ -488,6 +490,8 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		if key in ["call", "later"]: place = CONSEQUENCES.HOME
 		images.append(place)
 		if LIFE.COPY.data.has(key + "After"):
+			if key == father:
+				work["father_after_index"] = after.size()
 			after.append(LIFE.line(key + "After"))
 	if couple != "" and couple != "promise":
 		var home := _home()

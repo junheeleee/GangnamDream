@@ -23766,12 +23766,17 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		"writer", "career_climber", "career_burnout",
 	]
 	var bad := ending_id in ["burnout", "mental_break", "bankruptcy", "crypto_ghost", "debt_spiral"]
-	var lines: Array = []
+	# Keep each person's paragraphs together even if an earlier entry is absent.
+	var people := {
+		"father": [], "mother": [], "jiyeon": [], "daeun": [],
+		"sangchul": [], "jaehyuk": [], "hyunsu": [],
+	}
+	var lines: Array = people.father
 
 	# 아버지 — 화해했는가 (아버지는 항상 존재하는 인물이라 무조건 한 줄)
 	var fs := "passed" if _father_death_is_monotonic(GameState.flags,false) else GameState.get_cast_stage("father")
 	if compact and _ending_work.get("father_reviewed", false):
-		pass # A dated visit or call already supplies this card.
+		pass # The dated paragraph is moved out of the memories below.
 	elif fs in ["reconciled", "connected", "hopeful", "close"]:
 		if good:
 			lines.append(_tr("아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.", "Just before hanging up, his father always asked, “Oh, have you eaten?” That day Minjun beat him to it."))
@@ -23792,6 +23797,7 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		lines.append(_tr("창원에는 끝내 한 번도 내려가지 못했다.", "I never once made it down to Changwon."))
 
 	# 어머니 — 아버지 곁의 또 한 사람 (화해했을 때만 한 줄)
+	lines = people.mother
 	if GameState.flags.get("mother_reconciled", false) or GameState.flags.get("mother_reconnected", false):
 		if good and _father_death_is_monotonic(GameState.flags, false):
 			lines.append(_tr("어머니는 「니 아버지가 봤으면 좋아했을 텐데」라고 하셨다. 이제는 그 말이 아프지 않다.", "Mother said, \"Your father would have loved to see this.\" The words don't sting anymore."))
@@ -23799,6 +23805,7 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 			lines.append(_tr("어머니와는 이제 길게 통화한다. 별 내용은 없다. 근데 그게 필요한 통화라는 걸 안다.", "Mother and I have long calls now. Nothing much to them. But I know they're the calls I needed."))
 
 	# 한지연 — 세계가 다른 사람과 어디까지 갔는가
+	lines = people.jiyeon
 	var js := GameState.get_cast_stage("jiyeon")
 	var jiyeon := YEAR_FIVE.jiyeon_status()
 	if jiyeon=="apart" and VISITS.chose(VISITS.RETURN)==1:
@@ -23830,6 +23837,7 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		lines.append(_tr("한지연과는 그 이상 가까워지지 못했다. 인연은 거기까지였다.", "Jiyeon and I never grew closer than that. The connection ended there."))
 
 	# 김다은
+	lines = people.daeun
 	var ds := GameState.get_cast_stage("daeun")
 	if VISITS.daeun_ended():
 		ds = "distant"
@@ -23853,6 +23861,7 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		lines.append(_tr("민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.", "In front of a convenience store, Minjun saw someone who looked like Daeun from behind. When the light changed, he crossed the street."))
 
 	# 임상철 — 멘토였는가 / 도구였는가
+	lines = people.sangchul
 	var ss := GameState.get_cast_stage("sangchul")
 	# 탄원서에 대한 대답이 있으면 그 자리에서의 선택을 먼저 읽는다.
 	var petition := YEAR_FIVE.petition_afterword()
@@ -23877,6 +23886,7 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		lines.append(_tr("부동산 앞을 지나면 임상철 사장이 보인다. 목례만 하는 사이로 남았다.", "When I pass the realty office, I see Boss Im Sangchul. We remain people who only nod."))
 
 	# 최재혁 — 그 제안의 끝
+	lines = people.jaehyuk
 	var hs := GameState.get_cast_stage("jaehyuk")
 	var hf := GameState.flags
 	var jaehyuk := YEAR_FIVE.jaehyuk_afterword(hs)
@@ -23894,34 +23904,105 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	elif hs != "unknown":
 		lines.append(_tr("최재혁에게서 가끔 연락이 온다. 받을지 말지는 그때그때 다르다.", "Choi Jaehyuk reaches out now and then. Whether I answer depends on the day."))
 
+	lines = people.hyunsu
 	var hyunsu := YEAR_FIVE.hyunsu_afterword()
 	if not hyunsu.is_empty(): lines.append(hyunsu)
 
-	# ORDER-840 G4: the year-5 gambling choices and the hold'em regulars.
+	var memories: Array = []
 	if FULL_STORY_FLOW.is_full_run():
-		lines.append_array(GAMBLE_SETTLEMENT.aftermath(GameState.flags))
-		if compact and not str(_ending_work.get("people", "")).is_empty():
-			lines.push_front(_ending_work.people)
 		if compact:
-			lines = Array(_ending_work.get("aftermath", [])) + lines
+			# LifeReview already wrote the dated call, loss or visit. Move it
+			# once for display without consuming the list when reopening 3/6.
+			memories.append_array(Array(_ending_work.get("aftermath", [])))
+			var father_index := int(_ending_work.get("father_after_index", -1))
+			if father_index >= 0 and father_index < memories.size():
+				people.father.append(memories.pop_at(father_index))
+			if not str(_ending_work.get("people", "")).is_empty():
+				memories.append(_ending_work.people)
+		memories.append_array(GAMBLE_SETTLEMENT.aftermath(GameState.flags))
 
 	if compact:
-		var grid := GridContainer.new()
-		grid.columns = 2
-		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		grid.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		grid.add_theme_constant_override("h_separation", 10)
-		grid.add_theme_constant_override("v_separation", 10)
-		parent.add_child(grid)
-		for line in lines:
-			grid.add_child(_ending_epilogue_card(_ending_plain_text(str(line))))
+		_ending_people_notes(parent, people, memories)
 		return
+	lines = []
+	for paragraphs in people.values():
+		lines.append_array(paragraphs)
+	lines.append_array(memories)
 	var sep := HSeparator.new()
 	sep.add_theme_color_override("color", Color("#252535"))
 	parent.add_child(sep)
 	parent.add_child(_label(_tr("그 사람들은", "As for Them"), 15, _moral_hex(_moral_text_accent(Color("#c8a060"), 0.04))))
 	for line in lines:
 		parent.add_child(_wrap_label(_ending_plain_text(str(line)), 12, "#8a93a6"))
+
+
+func _ending_notes_grid(parent: Control, entries: Array[Control]) -> void:
+	if entries.is_empty(): return
+	var grid := GridContainer.new()
+	grid.columns = mini(2, entries.size())
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	grid.add_theme_constant_override("h_separation", 30)
+	grid.add_theme_constant_override("v_separation", 12)
+	parent.add_child(grid)
+	# Give an unpaired entry the whole line, including long career epilogues.
+	var paired := entries.size() if entries.size() == 1 else entries.size() - entries.size() % 2
+	for index in paired:
+		grid.add_child(entries[index])
+	if paired < entries.size():
+		parent.add_child(entries.back())
+
+
+func _ending_notes_heading(parent: Control, caption: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	var title := _label(caption, 17, UIStyle.Brand.GOLD)
+	title.set_meta("ending_heading", true)
+	title.clip_text = false
+	if _font_bold:
+		title.add_theme_font_override("font", _font_bold)
+	row.add_child(title)
+	var rule := ColorRect.new()
+	rule.color = Color(UIStyle.Brand.GOLD, 0.26)
+	rule.custom_minimum_size.y = 1
+	rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rule.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(rule)
+	parent.add_child(row)
+
+
+func _ending_people_notes(parent: Control, people: Dictionary, memories: Array) -> void:
+	var entries: Array[Control] = []
+	for person in people:
+		var paragraphs: Array = people[person]
+		if paragraphs.is_empty(): continue
+		var entry := VBoxContainer.new()
+		entry.set_meta("ending_person", person)
+		entry.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		entry.add_theme_constant_override("separation", 4)
+		_ending_notes_heading(entry, ImageRegistry.get_person_info(person).name)
+		for paragraph in paragraphs:
+			entry.add_child(_wrap_label(_ending_plain_text(str(paragraph)), 16, UIStyle.Brand.PAPER))
+		entries.append(entry)
+	_ending_notes_grid(parent, entries)
+	if memories.is_empty(): return
+	_ending_notes_heading(parent, _tr("기억", "Memory"))
+	var archive: Array[Control] = []
+	var edge := StyleBoxFlat.new()
+	edge.draw_center = false
+	edge.border_width_left = 2
+	edge.border_color = Color(UIStyle.Brand.GOLD, 0.40)
+	edge.content_margin_left = 12
+	for memory in memories:
+		var note := PanelContainer.new()
+		note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		note.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		note.add_theme_stylebox_override("panel", edge)
+		note.add_child(_wrap_label(_ending_plain_text(str(memory)), 16, Color(UIStyle.Brand.PAPER, 0.88)))
+		archive.append(note)
+	_ending_notes_grid(parent, archive)
+
 
 func _ending_epilogue_card(text: String) -> Control:
 	var card := PanelContainer.new()
