@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [재혁 후일담](queue_archive/ORDER-731-TITLES.md) `911c25011`.
+- [인물별 후일담](queue_archive/ORDER-731-TITLES.md) `6b0de236a`.
 
 ## 2026-12-17
 
