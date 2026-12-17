@@ -697,11 +697,13 @@ func _new_race() -> void:
 	_render()
 
 func _on_exit() -> void:
+	if not visible:
+		return
 	if _phase == Phase.RACE:
 		return
 	_stop_hooves()
 	if _completed_races > 0:
-		MetaProgression.record_minigame_play("racetrack")
+		MetaProgression.record_minigame_play("racetrack", _completed_races)
 	set_process(false)
 	BGMPlayer.leave_activity_ambience("racetrack", true)
 	visible = false

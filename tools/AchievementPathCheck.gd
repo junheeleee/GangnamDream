@@ -53,6 +53,7 @@ func _ready() -> void:
 	_check_catalog_contract()
 	_check_unknown_and_legacy_ids()
 	_check_summary_paths()
+	_check_story_titles()
 	_check_flag_paths()
 	_check_direct_hidden_paths()
 	_check_evening()
@@ -164,6 +165,44 @@ func _check_summary_paths() -> void:
 	_assert_record_run("reputation_legend", {"ending_id": "reputation_legend"}, ["reputation_legend"])
 	_assert_record_run("five_lives", {}, ["five_lives"], 4)
 	_assert_record_run("ten_lives", {}, ["five_lives", "ten_lives"], 9)
+
+func _check_story_titles() -> void:
+	_reset_progression()
+	MetaProgression.record_run({"ending_id": "mental_break"})
+	if MetaProgression.get_unlocked_titles().has("burnout_survivor"):
+		_fail("mental break awarded a different ending's title")
+	MetaProgression.record_run({"ending_id": "burnout"})
+	if not MetaProgression.get_unlocked_titles().has("burnout_survivor"):
+		_fail("missing burnout title")
+	MetaProgression.data["run_history"] = []
+	if not MetaProgression._check_title_condition("burnout_survivor"):
+		_fail("permanent ending book lost to history cap")
+	_reset_progression()
+	GameState.flags["was_broke_once"] = true
+	GameState.money = -1
+	if MetaProgression._check_title_condition("survived_broke"):
+		_fail("still below zero")
+	GameState.money = 0
+	if not MetaProgression._check_title_condition("survived_broke"):
+		_fail("missing recovery at zero")
+	GameState.flags["reached_max_stress"] = true
+	GameState.mental = 0
+	if MetaProgression._check_title_condition("stress_survivor"):
+		_fail("no next morning after a terminal loss")
+	GameState.mental = 1
+	if not MetaProgression._check_title_condition("stress_survivor"):
+		_fail("surviving with one point should count")
+	const Flow := preload("res://systems/FullStoryFlow.gd")
+	GameState.flags[Flow.STATE_KEY] = {"profile": Flow.PROFILE_FULL}
+	GameState.age = 35
+	GameState.month = 6
+	GameState.cast.clear()
+	if not MetaProgression._check_title_condition("loner_title"):
+		_fail("isolated month 30")
+	GameState.cast["daeun"] = {"met":true, "affinity":60}
+	if MetaProgression._check_title_condition("loner_title"):
+		_fail("close story relationship ignored")
+
 
 func _check_flag_paths() -> void:
 	_reset_progression()

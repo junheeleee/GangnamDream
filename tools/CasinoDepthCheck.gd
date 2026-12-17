@@ -29,6 +29,7 @@ func _ready() -> void:
 	_check_opening_and_peak()
 	await _check_limits()
 	await _check_pending_tables()
+	await _check_title_rounds()
 	_check_ledger()
 	await _check_blackjack()
 	await _check_baccarat()
@@ -42,7 +43,7 @@ func _ready() -> void:
 			push_error("CASINO_DEPTH_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("CASINO_DEPTH_CHECK_OK ledger=1 blackjack=1 baccarat=1 tipster=1 slot_motion=2 roulette=3 showdown=96")
+	print("CASINO_DEPTH_CHECK_OK title_rounds=4 ledger=1 blackjack=1 baccarat=1 tipster=1 slot_motion=2 roulette=3 showdown=96")
 	get_tree().quit(0)
 
 
@@ -291,6 +292,8 @@ func _check_baccarat() -> void:
 
 func _check_tipster() -> void:
 	_fresh(true, {}, 60, 5_000_000.0)
+	var before := MetaProgression.title_rounds("racetrack")
+	var visits := int(MetaProgression.data.get("mg_plays_racetrack", 0))
 	var track: Control = TRACK.new()
 	add_child(track)
 	await get_tree().process_frame
@@ -344,6 +347,10 @@ func _check_tipster() -> void:
 		if right > 0 and asked > right: break
 	_expect(right > 0 and asked > right, "the test must see an actual hit and miss")
 	track._on_exit()
+	track._on_exit()
+	_expect(MetaProgression.title_rounds("racetrack") == before + track._completed_races
+			and int(MetaProgression.data.mg_plays_racetrack) == visits + 1,
+			"race titles count finished races, mastery only one paid visit")
 	track.open()
 	var persisted: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[TRACK.TIP_RECORD_FLAG]))
 	GameState.flags[TRACK.TIP_RECORD_FLAG] = persisted
@@ -491,6 +498,53 @@ func _check_distributions() -> void:
 				_expect(result.player.size() == 2 + int(draw_player) and result.banker.size() == 2 + int(draw_bank),
 					"baccarat draw %d/%d/%d" % [pv, bv, third])
 	print("CASINO_RULE_WITNESS roulette=1702 wheel=54 sicbo=216 baccarat=1000 slots=46656 paid=", paid)
+
+# Legacy profiles only know visits. Preserve them, then count actual rounds
+# without increasing mastery, including when settlement or exit is repeated.
+func _check_title_rounds() -> void:
+	var original := MetaProgression.data.duplicate(true)
+	for game in ["blackjack", "baccarat", "holdem", "racetrack"]:
+		var key := "mg_plays_" + str(game)
+		var title := str(game) + "_master_title"
+		MetaProgression.data.erase("title_rounds_" + str(game))
+		MetaProgression.data[key] = 12
+		MetaProgression.record_minigame_play(game, 0)
+		_expect(MetaProgression.title_rounds(game) == 12, game + " empty visit")
+		if game in ["blackjack", "baccarat"]:
+			_fresh(true, {}, 60, 1000000)
+			var table = (preload("res://scenes/BlackjackTable.gd") if game == "blackjack" else BACT).new()
+			add_child(table)
+			await get_tree().process_frame
+			table.open()
+			for n in range(2):
+				if game == "blackjack":
+					if n: table._pad_next_hand()
+					table._shoe = [9, 9, 8, 6] + table._shoe
+					table._set_stake_and_deal(10000)
+					table._stand()
+					table._resolve_hand()
+				else:
+					if n: table._next_round()
+					table._shoe = [1, 3, 1, 4] + table._shoe
+					table._set_stake(10000)
+					table._add_bet("B")
+					table._deal()
+					table._finish_result()
+					table._finish_result()
+			table._on_exit()
+			table._on_exit()
+			table.queue_free()
+			await get_tree().process_frame
+		else:
+			MetaProgression.record_minigame_play(game, 2)
+		_expect(MetaProgression.title_rounds(game) == 14 and not MetaProgression._check_title_condition(title)
+				and int(MetaProgression.data[key]) == 13, game + " round 14 or mastery")
+		MetaProgression.record_minigame_play(game, 1)
+		_expect(MetaProgression.title_rounds(game) == 15 and MetaProgression._check_title_condition(title)
+				and int(MetaProgression.data[key]) == 14, game + " round 15 or mastery")
+	MetaProgression.data = original
+	MetaProgression.save_meta()
+
 
 func _check_pending_tables() -> void:
 	for path in ["BigWheelGame", "RouletteTable", "DaiSaiTable", "BlackjackTable", "BaccaratTable"]:

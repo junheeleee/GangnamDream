@@ -965,7 +965,7 @@ func _check_title_condition(tid: String) -> bool:
 		"first_investment":   return GameState.flags.get("had_first_investment", false)
 		"margin_called":      return GameState.flags.get("margin_called_happened", false)
 		"invest_master_title":return GameState.investment_skill >= 70
-		"survived_broke":     return GameState.flags.get("was_broke_once", false)
+		"survived_broke":     return GameState.money >= 0 and GameState.flags.get("was_broke_once", false)
 		"steady_youth":       return GameState.route_orthodox >= 10
 		"elite_course":       return GameState.route_orthodox >= 20
 		"outsider_title":     return GameState.route_unorthodox >= 10
@@ -979,25 +979,30 @@ func _check_title_condition(tid: String) -> bool:
 		"social_king_title":  return GameState.relationships.size() >= 5
 		"loner_title":
 			return GameState.relationships.is_empty() and (GameState.age - 33) * 12 + GameState.month >= 30 \
-				and (not TITLE_EVIDENCE.FLOW.is_full_run() or (GameState.contact_counts.is_empty() \
+				and (not TITLE_EVIDENCE.FLOW.is_full_run() or (not GameState.has_any_close_relationship() \
+				and GameState.contact_counts.is_empty() \
 				and TITLE_EVIDENCE.VISITS.partner()==""))
-		"stress_survivor":    return GameState.flags.get("reached_max_stress", false)
+		"stress_survivor":
+			return GameState.health > 0 and GameState.mental > 0 and GameState.flags.get("reached_max_stress", false)
 		"first_10m_title":    return GameState.money >= 10_000_000
 		"first_100m_title":   return GameState.get_total_asset_value() >= 100_000_000
 		"five_runs_title":    return int(data.get("total_runs", 0)) >= 5
 		"ten_runs_title":     return int(data.get("total_runs", 0)) >= 10
 		"gangnam_dream_title":return data.get("achievements", []).has("gangnam_dream")
-		"burnout_survivor":   return data.get("achievements", []).has("survived_burnout")
-		"ordinary_end_title":
+		"burnout_survivor", "ordinary_end_title":
+			# The shared achievement also covers a mental break. These titles
+			# name specific endings, including ones outside the last 50 runs.
+			var expected := "burnout" if tid == "burnout_survivor" else "ordinary_life"
+			if has_discovered_ending(expected): return true
 			for run in data.get("run_history", []):
-				if run.get("ending_id","") == "ordinary_life": return true
+				if run.get("ending_id","") == expected: return true
 			return false
 		# ── 미니게임 마스터리 칭호 ──
-		"holdem_master_title":    return int(data.get("mg_plays_holdem", 0)) >= 15
-		"racetrack_master_title": return int(data.get("mg_plays_racetrack", 0)) >= 15
+		"holdem_master_title":    return title_rounds("holdem") >= 15
+		"racetrack_master_title": return title_rounds("racetrack") >= 15
 		"scalping_master_title":  return int(data.get("mg_plays_scalping", 0)) >= 15
-		"baccarat_master_title":   return int(data.get("mg_plays_baccarat", 0)) >= 15
-		"blackjack_master_title":  return int(data.get("mg_plays_blackjack", 0)) >= 15
+		"baccarat_master_title":   return title_rounds("baccarat") >= 15
+		"blackjack_master_title":  return title_rounds("blackjack") >= 15
 		"slot_master_title":       return int(data.get("mg_plays_slot", 0)) >= 20
 		"roulette_master_title":   return int(data.get("mg_plays_roulette", 0)) >= 15
 		"bigwheel_master_title":   return int(data.get("mg_plays_bigwheel", 0)) >= 15
@@ -1036,9 +1041,17 @@ func is_starting_profile_unlocked(profile_id: String) -> bool:
 # 등급: 0(입문) → 1(숙련) → 2(고급) → 3(마스터)
 const MASTERY_THRESHOLDS := [0, 5, 15, 30]  # 플레이 횟수 → 해당 등급 해금
 
-func record_minigame_play(game_id: String) -> int:
-	## 미니게임 플레이를 기록하고 현재 마스터리 등급을 반환한다.
-	## game_id: "holdem" | "racetrack" | "scalping" | "aruba"
+# These four venues grant mastery per visit, but the collection asks for
+# completed rounds. Older profiles only recorded one play per paid visit.
+func title_rounds(game_id: String) -> int:
+	return int(data.get("title_rounds_" + game_id, data.get("mg_plays_" + game_id, 0)))
+
+
+func record_minigame_play(game_id: String, completed_rounds := 1) -> int:
+	if completed_rounds <= 0:
+		return get_mastery(game_id)
+	if game_id in ["holdem", "racetrack", "baccarat", "blackjack"]:
+		data["title_rounds_" + game_id] = title_rounds(game_id) + completed_rounds
 	var key: String = "mg_plays_" + game_id
 	var plays: int = int(data.get(key, 0)) + 1
 	data[key] = plays

@@ -1743,7 +1743,7 @@ func _show_result_screen() -> void:
 		if not FULL_STORY_FLOW.is_full_run() and net < -200_000:
 			GameState.modify_hidden_stat("addiction_tendency", 4)
 	# 마스터리 기록
-	MetaProgression.record_minigame_play("holdem")
+	MetaProgression.record_minigame_play("holdem", _hands_played)
 	_record_regulars_visit(vb)
 
 	var close_btn := _make_btn(_tr("돌아가기", "Return"), _leave, "#1a2a3a")

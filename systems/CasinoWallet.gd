@@ -124,9 +124,9 @@ func add_log(message: String, kind: String) -> void:
 		GameState.add_log(message, kind)
 
 
-func record_minigame_play(id: String) -> void:
+func record_minigame_play(id: String, completed_rounds := 1) -> void:
 	if not practice:
-		MetaProgression.record_minigame_play(id)
+		MetaProgression.record_minigame_play(id, completed_rounds)
 
 
 func settle(id: String, stake: int, net: float) -> void:
