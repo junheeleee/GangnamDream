@@ -1,6 +1,6 @@
 {
   "board": {
-    "ko": "방을 구하거나 일자리를 알아보는 사람들이 모이는 게시판이었다. 민준도 한때 거기서 글을 쓰다 지운 적이 있었다. 보증금이 없다고 쓰자니 누가 알아볼까 겁이 났다.\n\n오늘은 제목에 오타가 하나 있었다. ‘서울 온 지 사흘됬어요.’ 조회 수는 마흔둘, 답은 하나도 없었다.",
+    "ko": "방을 구하거나 일자리를 알아보는 사람들이 모이는 게시판이었다. 민준도 한때 거기서 글을 쓰다 지운 적이 있었다. 보증금이 없다고 쓰자니 누가 알아볼까 겁이 났다.\n\n오늘은 제목에 오타가 하나 있었다. ‘서을 온 지 사흘째예요.’ 조회 수는 마흔둘, 답은 하나도 없었다.",
     "en": "On a board for newcomers to Seoul, people asked about rooms and jobs. Minjun had deleted a draft there once, afraid someone would recognize him if he admitted he couldn’t afford a deposit.\n\nTonight he noticed a typo in a title. “My thrid day in Seoul.” Forty-two views. No replies.",
     "ja": "上京したばかりの人が部屋や仕事を探す掲示板だった。ミンジュンも一度、保証金がないと書きかけて消した。誰かに自分だと気づかれそうで怖かった。\n\n今夜、題名に一つ誤字があった。「上京して三日めでず」。閲覧数は四十二。返事は一つもない。",
     "zh-CN": "刚到首尔的人常在这个论坛找房子、问工作。Minjun 也曾写到一半就删了。他怕写出自己凑不齐押金，会被熟人认出来。\n\n今晚有个标题打错了一个字。“来首尔弟三天了。”四十二人看过，一个回复也没有。",
@@ -672,11 +672,11 @@
     "zh-TW": "“我第一條貼文還有個錯別字。想改，後來又沒改。”\n\nMinjun 打開論壇，一個陌生的名字寫道：“我也剛來三天。”"
   },
   "post0": {
-    "ko": "새 글에 먼저 안부를 묻는다",
-    "en": "Ask how the newcomer is doing",
-    "ja": "新しい人に声をかける",
-    "zh-CN": "先问问新人过得怎么样",
-    "zh-TW": "先問問新人過得怎麼樣"
+    "ko": "방은 구했는지 먼저 묻는다",
+    "en": "Ask if they’ve found a room",
+    "ja": "部屋は見つかったか聞く",
+    "zh-CN": "问问找到房了没",
+    "zh-TW": "問問找到房子沒"
   },
   "post1": {
     "ko": "처음 답을 주고받은 사람에게 새 글을 보낸다",
@@ -714,11 +714,11 @@
     "zh-TW": "只給彼此看的話"
   },
   "work_end0": {
-    "ko": "‘화장실에 간다는 얘기요. 그날 제가 처음 웃은 게 그 대목이었어요.’",
-    "en": "“That bit about hiding in the bathroom. That was my first laugh that day.”",
-    "ja": "「トイレの話、あの日初めて笑えたのはあそこでした」",
-    "zh-CN": "“你躲到厕所那段，是我那天第一次笑出来。”",
-    "zh-TW": "“你躲到廁所那段，是我那天第一次笑出來。”"
+    "ko": "‘오늘 신입이 물어볼 게 있대서 옆에 앉았어요. 제가 첫날에 뭘 몰랐는지 얘기하다 보니 둘 다 점심시간을 놓쳤네요.’",
+    "en": "“The new hire had a question, so I pulled up a chair. By the time I’d gone through everything I got wrong on my first day, we’d both missed lunch.”",
+    "ja": "「新人さんが聞きたいことがあるって言うから、隣に座ったんです。私が初日に何が分からなかったか話してたら、二人ともお昼を食べそびれました」",
+    "zh-CN": "“今天新人有事要问，我就坐到了旁边。光说我第一天上班有多少事不懂，就说得我俩都错过了午饭。”",
+    "zh-TW": "「今天新人有事想問我，我就坐到他旁邊。聊起我第一天上班有多少事不懂，聊到兩個人都錯過了午餐。」"
   },
   "work_end1": {
     "ko": "‘여기까지는 해 봤는데요.’ 민준은 하도 여러 번 써서 이제 ‘여기’만 쳐도 휴대폰이 나머지를 알아서 붙였다.",
@@ -1839,5 +1839,89 @@
     "ja": "初のオンライン会議で挨拶を言い終えてからミュートに気づいた。",
     "zh-CN": "第一次视频会议，背完开场白才发现自己还开着静音。",
     "zh-TW": "第一次影片會議，背完開場白才發現自己還開著靜音。"
+  },
+  "bowl0": {
+    "ko": "저녁은 먹었는지 먼저 묻는다",
+    "en": "Ask if they’ve had dinner",
+    "ja": "夕飯は食べたか聞く",
+    "zh-CN": "问问吃过晚饭没",
+    "zh-TW": "問問吃過晚餐沒"
+  },
+  "bowl_did0": {
+    "ko": "‘저녁은 드셨어요?’ 보내고 나서야 배가 고팠다. 밥을 데우는 동안 휴대폰을 전자레인지 위에 뒀다.",
+    "en": "“Have you had dinner?” Only after he sent it did he realize he was hungry. He set his phone on the microwave while the rice heated up.",
+    "ja": "「夕飯は食べましたか」。送ってから、お腹がすいていることに気づいた。ご飯を温める間、スマホをレンジの上に置いた。",
+    "zh-CN": "“吃过晚饭了吗？”发完才觉得饿。热饭的时候，他把手机放在了微波炉上。",
+    "zh-TW": "「吃過晚餐了嗎？」傳出去才覺得餓。熱飯的時候，他把手機擱在微波爐上。"
+  },
+  "bowl_end0": {
+    "ko": "‘그날은 저녁 못 먹었는데요. 오늘은 자랑 좀 할게요.’ 뚜껑에 밥풀이 잔뜩 붙은 도시락 사진이 왔다.",
+    "en": "“I hadn’t eaten that night. Mind if I show off today?” A photo came through of a lunch box with rice stuck all over the lid.",
+    "ja": "「あの日は食べそびれました。今日はちょっと自慢していいですか」。ふたにご飯粒がいっぱいついたお弁当の写真が届いた。",
+    "zh-CN": "“那天没吃上。今天让我显摆一下。”对方发来一张便当的照片，盒盖上粘满了饭粒。",
+    "zh-TW": "「那天沒吃到。今天讓我炫耀一下。」對方傳來一張便當的照片，盒蓋上黏滿了飯粒。"
+  },
+  "bowl_end1": {
+    "ko": "낯익은 아이디가 ‘저녁은 드셨어요?’ 하고 물었다. 이번엔 밥그릇 사진이 세 장 나란히 올라왔다.",
+    "en": "A familiar name asked, “Have you had dinner?” This time there were three photos of rice bowls in a row.",
+    "ja": "見覚えのある名前で「夕飯は食べましたか」と書き込まれていた。今度は茶碗の写真が三枚並んだ。",
+    "zh-CN": "熟悉的名字问了一句：“吃过晚饭了吗？”这回帖子里并排多了三张饭碗的照片。",
+    "zh-TW": "熟悉的名字問了一句：「吃過晚餐了嗎？」這次貼文底下並排多了三張飯碗的照片。"
+  },
+  "cup0": {
+    "ko": "혼자 가도 편한 식당을 알려 준다",
+    "en": "Recommend a place to eat alone",
+    "ja": "一人でも入りやすい店を教える",
+    "zh-CN": "推荐一家适合独自吃饭的小店",
+    "zh-TW": "推薦一家適合一個人吃飯的小店"
+  },
+  "cup_did0": {
+    "ko": "‘거긴 몇 분이냐고 안 물어요. 문 열면 바로 뭐 드실 거냐고 해요.’ 가게 이름이 바뀌었나 싶어 지도를 한 번 더 봤다.",
+    "en": "“They never ask how many. You walk in and they ask what you’d like.” He checked the map again in case the place had changed its name.",
+    "ja": "「何名様ですかって聞かれませんよ。入るとすぐ、何にしますかって」。店名が変わっていないか、もう一度地図を見た。",
+    "zh-CN": "“那家店不问几位，进门就问吃点什么。”怕店名改了，他又看了一遍地图。",
+    "zh-TW": "「那家店不問幾位，一進門就問想吃什麼。」怕店名改了，他又看了一遍地圖。"
+  },
+  "cup_end0": {
+    "ko": "‘거기서 오늘은 늘 먹던 거냐고 물어봤어요.’ 민준은 그 집 벽에 붙은 메뉴판을 떠올렸다. 뭘 시켰을까.",
+    "en": "“Today they asked if I wanted my usual.” Minjun pictured the menu on the wall. He wondered what they always ordered.",
+    "ja": "「今日、いつもの？って聞かれました」。ミンジュンはあの店の壁のメニューを思い浮かべた。何を頼んでいるんだろう。",
+    "zh-CN": "“今天老板问我，还是老样子吗？”他想起店里墙上贴的菜单。点的是什么呢？",
+    "zh-TW": "「今天老闆問我，照舊嗎？」他想起店裡牆上貼的菜單。點的是什麼呢？"
+  },
+  "cup_end1": {
+    "ko": "낯익은 아이디 밑에 식당 가는 길이 그려져 있었다. 약국에서 오른쪽으로 꺾는 자리엔 물컵이 두 개였다.",
+    "en": "Under a familiar name was a hand-drawn map to a restaurant. Two water cups marked the right turn at the pharmacy.",
+    "ja": "見覚えのある名前の下に、食堂までの手描きの地図があった。薬局を右に曲がるところにコップが二つ描いてあった。",
+    "zh-CN": "熟悉的名字下面有张手绘的路线图，画的是去饭馆的路。药店右拐的地方画了两个水杯。",
+    "zh-TW": "熟悉的名字底下有張手繪地圖，畫的是去小吃店的路。藥局右轉的地方畫了兩個水杯。"
+  },
+  "call0": {
+    "ko": "집에 도착했다고 전화는 했는지 묻는다",
+    "en": "Ask if they’ve called home yet",
+    "ja": "着いたと家に電話したか聞く",
+    "zh-CN": "问问有没有给家里报平安",
+    "zh-TW": "問問有沒有打電話回家報平安"
+  },
+  "call_did0": {
+    "ko": "‘도착했다고 집에는 전화하셨어요?’ 민준은 전송을 누르고 통화 목록을 열었다. 어머니한테 마지막으로 전화를 건 게 언제였더라.",
+    "en": "“Did you call home to say you’d arrived?” Minjun opened his call log. When had he last called his mother?",
+    "ja": "「着いたって、家に電話しましたか」。送ってから通話履歴を開いた。母に最後に電話したのはいつだったっけ。",
+    "zh-CN": "“到了以后给家里打电话了吗？”他发完打开通话记录。上一次给母亲打电话是什么时候来着？",
+    "zh-TW": "「到了以後有打電話回家嗎？」他傳完打開通話紀錄。上次打給媽媽是什麼時候了？"
+  },
+  "call_end0": {
+    "ko": "‘그때 집에 전화했어요. 아빠가 서울 날씨를 벌써 다 아시던데요.’ 민준도 날씨 앱을 열었다. 서울 아래 창원이 있었다.",
+    "en": "“I called home that night. Dad already knew the whole forecast for Seoul.” Minjun opened his weather app. Below Seoul was Changwon.",
+    "ja": "「あの晩、家に電話しました。父がソウルの天気を全部知ってて」。ミンジュンも天気アプリを開いた。ソウルの下に昌原があった。",
+    "zh-CN": "“那天晚上我给家里打了电话。我爸连首尔的天气都知道。”他也打开了天气应用。首尔下面是昌原。",
+    "zh-TW": "「那天晚上我打了電話回家。我爸連首爾的天氣都知道。」他也打開天氣 App。首爾下面是昌原。"
+  },
+  "call_end1": {
+    "ko": "‘밤이라도 그냥 걸어요. 우리 엄마는 모른 채 잔 게 더 속상하대요.’ 민준은 쪽지함에서 전에 자기가 받은 답을 찾아봤다.",
+    "en": "“Call even if it’s late. Mum says it hurts more to sleep through it and find out in the morning.” Minjun knew the words from his own inbox.",
+    "ja": "「夜でもかけていいですよ。うちの母は知らずに寝てたほうがつらいって」。前に自分に届いたのとよく似た返事だった。",
+    "zh-CN": "“再晚也打吧。我妈说一觉睡到天亮才知道，心里更难受。”这话他在自己的私信里也读过。",
+    "zh-TW": "「再晚也打吧。我媽說一覺睡到天亮才知道，心裡更難受。」這句話他在自己的私訊裡也讀過。"
   }
 }
