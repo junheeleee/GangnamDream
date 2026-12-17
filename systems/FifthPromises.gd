@@ -5,8 +5,6 @@ const WORDS := preload("res://locale/fifth_promises.json")
 const FOUR := preload("res://systems/FourthYear.gd")
 const FILM := preload("res://systems/YearOneFilm.gd")
 const YEAR := preload("res://systems/YearFiveFilm.gd")
-const COVER := "arc_y5_contract_cover_career"
-const OFFER := "arc_y5_contract_execution_career"
 const CONTACT := "night_contact"
 const FAMILY := "petition_phone"
 const HANDOVER := "night_handover"
@@ -29,8 +27,10 @@ static func _choice(book: Dictionary, key: String, at: int) -> int:
 
 
 static func _job(at: int) -> int:
+	var spec: Dictionary = GameState.CAREER_CONTRACT.STORY.data
+	if at != spec.offer_week and at != spec.execution_week: return -1
+	var id: String = spec.offer if at == spec.offer_week else spec.execution
 	var row: Variant = GameState.career_contract_receipts.get(str(at))
-	var id := COVER if at == 207 else OFFER
 	if not row is Dictionary or row.get("event_id") != id: return -1
 	var choice := _index(row.get("choice_index"), 3)
 	var read := FILM.choice_receipt(id)
@@ -82,28 +82,28 @@ static func _meeting(book: Dictionary) -> String:
 # terms, original choices, and the actor's reply in the localized event.
 static func description(id: String, original: String, book: Dictionary) -> String:
 	var parts := original.split("\n\n")
-	match id:
-		COVER:
-			if GameState.turn == 207 and parts.size() == 3:
-				parts[2] = line(_meeting(book))
-		OFFER:
-			if GameState.turn == 235 and parts.size() == 3:
-				var contact := _contact(book)
-				if contact >= 0 and _same_team(book):
-					parts[2] = line("hand" if contact == 0 else "count")
-		YEAR.PETITION:
-			if int(GameState.turn) not in YEAR.PETITION_WEEKS or original.is_empty(): return original
-			# A prior encounter can insert a paragraph before the signature
-			# and a separate memory after it. Only touch the actual pen beat.
-			var event: Dictionary = DataRegistry.find_event(YEAR.PETITION)
-			var pen := str(event.get("description","")).rsplit("\n\n",false,1)
-			var slot := parts.find(pen[1]) if pen.size() == 2 else -1
-			if slot < 0: return original
-			var box := _choice(book, "box", 140)
-			if box >= 0:
-				parts[slot] = line("name" if box == 0 else "question")
-			if GameState.flags.get("sangchul_used_fully", false):
-				parts[slot] += "\n" + line("used")
+	var spec: Dictionary = GameState.CAREER_CONTRACT.STORY.data
+	if id == spec.offer:
+		if GameState.turn == spec.offer_week and parts.size() == 3:
+			parts[2] = line(_meeting(book))
+	elif id == spec.execution:
+		if GameState.turn == spec.execution_week and parts.size() == 3:
+			var contact := _contact(book)
+			if contact >= 0 and _same_team(book):
+				parts[2] = line("hand" if contact == 0 else "count")
+	elif id == YEAR.PETITION:
+		if int(GameState.turn) not in YEAR.PETITION_WEEKS or original.is_empty(): return original
+		# A prior encounter can insert a paragraph before the signature
+		# and a separate memory after it. Only touch the actual pen beat.
+		var event: Dictionary = DataRegistry.find_event(YEAR.PETITION)
+		var pen := str(event.get("description","")).rsplit("\n\n",false,1)
+		var slot := parts.find(pen[1]) if pen.size() == 2 else -1
+		if slot < 0: return original
+		var box := _choice(book, "box", 140)
+		if box >= 0:
+			parts[slot] = line("name" if box == 0 else "question")
+		if GameState.flags.get("sangchul_used_fully", false):
+			parts[slot] += "\n" + line("used")
 	return "\n\n".join(parts)
 
 

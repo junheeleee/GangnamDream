@@ -388,7 +388,7 @@ func _night_calls() -> void:
 			GameState.current_job = DataRegistry.get_job("job_03").duplicate(true)
 			GameState.flags.job_started_turn = 25
 			GameState.flags[AFTER.BOOK] = {}
-			GameState.career_contract_receipts = {"207":{"event_id":P.COVER,"choice_index":meeting}}
+			GameState.career_contract_receipts = {"207":{"event_id":GameState.CAREER_CONTRACT.STORY.data.offer,"choice_index":meeting}}
 			var first := AFTER.scene(207)
 			_expect(first.get("id") == P.CONTACT and P.line("meet"+str(meeting)) in first.get("text",""),"temporary role")
 			_expect(not AFTER.commit(207,P.CONTACT,method).is_empty() and AFTER.scene(207).is_empty(),"duplicate contact")
@@ -396,7 +396,7 @@ func _night_calls() -> void:
 			GameState.flags[AFTER.BOOK] = book
 			GameState.turn = 235
 			_expect(AFTER.scene(235).is_empty(),"premature handover")
-			GameState.career_contract_receipts["235"] = {"event_id":P.OFFER,"choice_index":offer}
+			GameState.career_contract_receipts["235"] = {"event_id":GameState.CAREER_CONTRACT.STORY.data.execution,"choice_index":offer}
 			GameState.flags.job_started_turn = 222
 			_expect(AFTER.scene(235).is_empty(),"new employer inherited a call list")
 			GameState.flags.job_started_turn = 25
