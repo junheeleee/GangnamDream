@@ -92,6 +92,7 @@ static func scene(week: int) -> Dictionary:
 	var day: Dictionary = THREAD.scene(week, GameState.flags.get(BOOK, {}))
 	if day.is_empty() and week >= 207: day = FIFTH.scene(week, GameState.flags.get(BOOK, {}))
 	var book: Dictionary = GameState.flags.get(BOOK, {})
+	if day.get("id") == FIFTH.FAMILY: SUNDAY.phone(day,book)
 	if day.get("id") == FIFTH.FAMILY and week == 229 and not book.has("petition"):
 		# Leave the cafe before going home. Previously the player answered
 		# the call at home and was back on the same crossing the next week.

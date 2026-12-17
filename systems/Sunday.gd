@@ -8,7 +8,8 @@ const WORDS := preload("res://locale/sunday.json")
 const INVITE := "sunday_invite"
 const REPLY := "sunday_reply"
 const HOME := "sunday_home"
-const KEYS := [INVITE, REPLY, HOME]
+const PRACTICE := "sunday_paper"
+const KEYS := [INVITE, REPLY, HOME, PRACTICE]
 
 
 static func line(key: String) -> String:
@@ -64,13 +65,32 @@ static func _home(book: Dictionary) -> String:
 	return "eggs" if road == "mother" else "sink"
 
 
+# Only the live conversation is changed. A missed or delayed call keeps
+# its original timing and never mentions a visit from another playthrough.
+static func phone(day: Dictionary, book: Dictionary) -> void:
+	if day.source != 1 or day.at != 229 or GameState.turn != 229: return
+	var home := _home(book)
+	if home not in ["sink","eggs"] or _pick(book,HOME,226,home) < 0: return
+	day.text = P.line("ink1")+"\n\n"+line(home+"Call")
+
+
+static func _paper(book: Dictionary) -> String:
+	var logbook := P._choice(book,FOUR.RETURN,215)
+	if logbook < 0 or book[FOUR.RETURN].get("road") != "trade": return ""
+	return "edition" if logbook == 0 else "rentDay"
+
+
+static func _paper_week(route: String) -> int:
+	return 218 if route == "edition" else 223
+
+
 static func scene(week: int, book: Dictionary) -> Dictionary:
 	if week == 226:
 		var home := _home(book)
 		if home == "": return {}
 		var road: String = book[FOUR.PLAN].road
 		return _day(HOME,home,FOUR.HOME,FOUR.line(road+("_a" if book[FOUR.RETURN].pick == 0 else "_b")))
-	if week not in [180,199,202,212,216]: return {}
+	if week not in [180,199,202,212,216,218,223]: return {}
 	var route := _source(book)
 	if route == "": return {}
 	var plan: Dictionary = book[FOUR.PLAN]
@@ -83,11 +103,18 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 			return day
 		return _day(INVITE,route,FOUR.HOME,FOUR.THREAD.line(plan.job+("a" if route == "sheet" else "b")))
 	var next := _follow(book,route)
-	if next.get("week") != week: return {}
+	if next.is_empty(): return {}
+	if week in [218,223]:
+		var paper := _paper(book)
+		if plan.road != "trade" or paper == "" or _paper_week(paper) != week: return {}
+		if _pick(book,REPLY,next.week,next.route) < 0: return {}
+		return _day(PRACTICE,paper,"library" if paper == "edition" else FOUR.HOME,
+			FOUR.line("trade_a" if paper == "edition" else "trade_b"))
+	if next.week != week: return {}
 	if plan.road == "job" and week == 212 and not P._same_team(book): return {}
 	var reply := _day(REPLY,next.route,next.place,line(route+str(int(book[INVITE].pick))))
 	if plan.road == "job":
-		reply.text = FOUR.THREAD.line(plan.job+"_first")+"\n\n"+reply.text
+		reply.text = line(plan.job)+"\n\n"+reply.text
 	return reply
 
 
@@ -135,10 +162,13 @@ static func cookie(ending: String, book: Dictionary) -> Dictionary:
 		var echo := line(next.route+"End"+str(last))
 		if route in ["clock","bill"]:
 			var note := line("note"+str(int(book[FOUR.RETURN].pick)))
+			var paper := _paper(book)
+			var action := _pick(book,PRACTICE,_paper_week(paper),paper)
+			if action >= 0: note = line(paper+"End"+str(action))
 			return _shot(2,"pencil",note+"\n"+echo)
 		return _shot(3,"bus",echo)
 	if book[FOUR.PLAN].road != "bet": return {}
 	var meal := P.FILM.choice_receipt("story_prologue_meal")
-	var first := P._index(meal.get("choice_index"),2)
+	var first: int = P._index(meal.get("choice_index"),2)
 	if first < 0 or meal.get("turn") != 1: return {}
 	return _shot(3,"bus",line("meal"+str(first))+"\n"+line("alarm"+str(int(book[FOUR.RETURN].pick))))

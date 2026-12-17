@@ -22218,7 +22218,6 @@ func _show_ending(ending_id: String) -> void:
 func _ending_show_page(page_index: int) -> void:
 	if _ending_data.is_empty():
 		return
-	_ending_postscript = false
 	_ending_page_index = clampi(page_index, 0, ENDING_PAGE_COUNT - 1)
 	if _ending_work.has("fifth_start"):
 		BGMPlayer.ending_interlude(_ending_page_index == 0 and _fifth_print() != "", _ending_data.id)
@@ -22242,6 +22241,7 @@ func _ending_show_page(page_index: int) -> void:
 	call_deferred("_focus_first_in_modal_body")
 
 func _ending_page_root(surface_id: String) -> VBoxContainer:
+	_ending_postscript = surface_id == "ending_postscript"
 	var page := VBoxContainer.new()
 	page.set_meta("qa_surface", surface_id)
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -22460,13 +22460,7 @@ func _ending_add_finale_stage(parent: VBoxContainer, shot: Dictionary = {}) -> v
 	if not shot.is_empty():
 		title = shot.title
 		var photo := TextureRect.new()
-		var crop := AtlasTexture.new()
-		crop.atlas = preload("res://assets/cg/life/sunday.png")
-		var cell: int = shot.cell
-		var size := crop.atlas.get_size() * 0.5
-		crop.region = Rect2(Vector2(cell % 2, cell >> 1) * size, size).grow(-3)
-		crop.filter_clip = true
-		photo.texture = crop
+		photo.texture = LIVING.PATHS.PRINTS.panel("sunday", shot.cell, 240)
 		photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		photo.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -22658,9 +22652,8 @@ func _ending_leave_credits() -> void:
 	# The still is part of the credits. Keep all six page numbers and the
 	# same confirm/trigger handler, including when returning from the ledger.
 	if not _ending_postscript:
-		var shot := CONSEQUENCES.SUNDAY.cookie(_ending_id, GameState.flags.get(CONSEQUENCES.BOOK, {}))
+		var shot: Dictionary = CONSEQUENCES.SUNDAY.cookie(_ending_id, GameState.flags.get(CONSEQUENCES.BOOK, {}))
 		if not shot.is_empty():
-			_ending_postscript = true
 			_clear_box(modal_body)
 			var page := _ending_page_root("ending_postscript")
 			_ending_add_finale_stage(page, shot)

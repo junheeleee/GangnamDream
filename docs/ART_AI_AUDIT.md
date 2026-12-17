@@ -628,7 +628,9 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 184 CG / 109 portraits / 176 backgrounds / 469 total.
+Inventory: 185 CG / 109 portraits / 176 backgrounds / 470 total.
+
+2026-12-17 · `assets/cg/life/sunday.png` (1536×1024, e00a6bf55ec1) 한 장에 크레딧 뒤 사물 네 컷. 이미지 생성 도구로 제작하고 머리를 먼저 먹은 붕어빵 한 개가 접시에 온전히 놓이도록 수정했다. 나머지는 물기를 빼는 두 그릇, 도서관의 연필과 차트, 버스의 도시락 가방이다. 게임에서는 한 칸씩 가장자리 5px을 덜어 표시한다. 신규 사람 판정은 받지 않았다.
 
 2026-12-16 · 다은과 정류장에서 함께 귀가하는 장면 두 장을 추가했다. 두 파일은 전용 연출에서만 읽으며 아래 기존 표와 연차별 시트 집계는 그대로 둔다. 새 원화와 적용 화면에서 5년 차 가르마, 다은의 핀과 외투, 같은 빵 두 개, 민준 왼손 약지의 가는 금반지, 소매와 설탕, 자막 위치를 대조했다. 원화와 해시는 [그림 기록](../assets/IMAGE_PROMPTS.md#walk731)에 있다. 독립 검수와 사용자 판정은 남아 있다.
 

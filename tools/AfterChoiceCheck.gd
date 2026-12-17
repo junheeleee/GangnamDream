@@ -241,6 +241,7 @@ func _saturday() -> void:
 			if day.get("road") != road: continue
 			_expect(AFTER.commit(GameState.turn,FOUR.ACT,pick) == FOUR.line(road+"_mark"+str(pick)), "act " + road)
 			GameState.flags[AFTER.BOOK] = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+			if road == "trade": _sunday_trades(pick)
 			GameState.turn = FOUR.WEEKS[road][1]
 			if road == "jiyeon":
 				GameState.event_log.append(_applied(FOUR.VISITS.RETURN,194,0))
@@ -250,9 +251,124 @@ func _saturday() -> void:
 			_expect(revisit.get("memory") == day.choices[pick], "lost choice " + road)
 			_expect(AFTER.commit(GameState.turn,FOUR.RETURN,pick) == FOUR.line(road+"_"+str(pick)), "revisit " + road)
 			_expect(FOUR.memory(GameState.flags[AFTER.BOOK]).is_empty(), "early ending")
+			if road in ["jiyeon","daeun","mother"]: _sunday_couple(road,pick)
 			GameState.turn = 240
 			_expect(FOUR.memory(GameState.flags[AFTER.BOOK]).get("line") == FOUR.line(road+"_end"+str(pick)), "ending " + road)
 			_expect(GameState.money == money, "Saturday changed balance")
+
+
+func _sunday_trades(act: int) -> void:
+	const S := AFTER.SUNDAY
+	const FOUR := AFTER.FOUR
+	var original: Dictionary = GameState.flags[AFTER.BOOK].duplicate(true)
+	var follow := 199 if act == 0 else 202
+	for first in 2:
+		GameState.turn = 180
+		GameState.flags[AFTER.BOOK] = original.duplicate(true)
+		var day := AFTER.scene(180)
+		_expect(day.get("id") == S.INVITE and S.line("loss" if act == 0 else "gain") in day.get("text",""), "wrong transaction")
+		_expect(AFTER.commit(180,S.INVITE,2) == "", "accepted out of range option")
+		_expect(not AFTER.commit(180,S.INVITE,first).is_empty() and AFTER.scene(180).is_empty(),"repeat study")
+		var book: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+		GameState.flags[AFTER.BOOK] = book
+		GameState.turn = 401 - follow
+		_expect(AFTER.scene(GameState.turn).is_empty(), "attended both meetings")
+		GameState.turn = follow
+		var reply := AFTER.scene(follow)
+		_expect(reply.get("id") == S.REPLY and reply.get("bg") == ("library" if first == 0 else FOUR.HOME), "lost appointment")
+		book[FOUR.PLAN].history[act].net += 1
+		_expect(AFTER.scene(follow).is_empty(), "changed settlement")
+		book[FOUR.PLAN].history[act].net -= 1
+		_expect(not AFTER.commit(follow,S.REPLY,1-first).is_empty(), "missing trade reply")
+		GameState.turn = 215
+		AFTER.commit(215,FOUR.RETURN,act)
+		GameState.turn = 218 if act == 0 else 223
+		_expect(AFTER.scene(GameState.turn).get("route") == ("edition" if act == 0 else "rentDay"),"wrong investment exercise")
+		_expect(not AFTER.commit(GameState.turn,S.PRACTICE,first).is_empty(),"missing study result")
+		_finish_sunday(book,"late_call",2)
+		_expect(S.line(("editionEnd" if act == 0 else "rentDayEnd")+str(first)) in S.cookie("late_call",book).get("text",""),"study not remembered")
+		book[S.INVITE].pick = 1-first
+		_expect(S.cookie("late_call",book).is_empty(),"rewritten invitation")
+		_reset_sunday()
+	GameState.flags[AFTER.BOOK] = original
+
+
+func _finish_sunday(book: Dictionary, ending: String, cell: int) -> void:
+	const S := AFTER.SUNDAY
+	const FLOW := AFTER.FILM.FLOW
+	GameState.turn = 240
+	GameState.flags.full_story_ending_id = ending
+	GameState.flags[FLOW.STATE_KEY] = {"profile":FLOW.PROFILE_FULL}
+	_expect(S.cookie(ending,book).is_empty(),"postscript while still playing")
+	GameState.is_game_over = true
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(book))
+	var shot := S.cookie(ending,saved)
+	_expect(shot.get("cell") == cell and not shot.get("text","").is_empty(), "postscript lost on reload "+ending)
+	_expect(S.cookie("other",saved).is_empty(),"postscript leaked into gallery")
+	GameState.turn = 239
+	_expect(S.cookie(ending,saved).is_empty(),"early postscript")
+	GameState.turn = 240
+	saved.erase(S.REPLY)
+	saved.erase(S.HOME)
+	_expect(S.cookie(ending,saved).is_empty(),"invented postscript for old save")
+
+
+func _reset_sunday() -> void:
+	GameState.is_game_over = false
+	GameState.flags.erase("full_story_ending_id")
+	GameState.flags.erase(AFTER.FILM.FLOW.STATE_KEY)
+
+
+func _sunday_couple(road: String, pick: int) -> void:
+	const S := AFTER.SUNDAY
+	var flags := GameState.flags
+	var who := "jiyeon" if road == "jiyeon" else "daeun"
+	flags[who+"_romance_started"] = true
+	GameState.turn = 226
+	var block := "daeun_divorced" if who == "daeun" else "jiyeon_left"
+	flags[block] = true
+	_expect(AFTER.scene(226).is_empty(),"invited former partner")
+	flags.erase(block)
+	var route := "rain" if who == "jiyeon" else ("sink" if road == "daeun" else "eggs")
+	_expect(AFTER.scene(226).get("route") == route,"wrong partner "+road)
+	_expect(AFTER.commit(226,S.HOME,pick) == S.line(route+"Did"+str(pick)), "wrong reply "+road)
+	if who == "daeun":
+		flags.daeun_married = true
+		flags.arc_daeun_wedding_day_seen = true
+		flags.arc_daeun_wedding_night_seen = true
+		_finish_sunday(flags[AFTER.BOOK],"with_daeun",1)
+		flags[block] = true
+		_expect(S.cookie("with_daeun",flags[AFTER.BOOK]).is_empty(),"divorce ignored")
+		flags.erase(block)
+		flags.erase("arc_daeun_wedding_night_seen")
+		_expect(S.cookie("with_daeun",flags[AFTER.BOOK]).is_empty(),"incomplete wedding")
+		_reset_sunday()
+
+
+func _sunday_trainee(first: int, last: int) -> void:
+	const S := AFTER.SUNDAY
+	const P := AFTER.FIFTH
+	GameState.turn = 180
+	_expect(not AFTER.commit(180,S.INVITE,first).is_empty(), "trainee invite")
+	var book: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+	GameState.flags[AFTER.BOOK] = book
+	GameState.career_contract_receipts = {}
+	GameState.turn = 212
+	_expect(AFTER.scene(212).is_empty(),"invented offer")
+	if last == 0:
+		GameState.turn = 207
+		GameState.career_contract_receipts = {"207":{"event_id":GameState.CAREER_CONTRACT.STORY.data.offer,"choice_index":0}}
+		AFTER.commit(207,P.CONTACT,first)
+	GameState.turn = 212 if last == 0 else 216
+	GameState.flags.job_started_turn = 181
+	_expect(AFTER.scene(GameState.turn).is_empty(),"trainee transferred across jobs")
+	GameState.flags.job_started_turn = 55
+	var day := AFTER.scene(GameState.turn)
+	_expect(day.get("bg") == ("office" if last == 0 else "subway"), "wrong trainee meeting")
+	_expect(S.line(GameState.current_job.id) in day.get("text",""),"wrong trainee case")
+	_expect(not AFTER.commit(GameState.turn,S.REPLY,last).is_empty(), "trainee answer")
+	GameState.career_contract_receipts = {}
+
 
 
 func _calendar() -> void:
@@ -269,6 +385,8 @@ func _check_threads() -> void:
 		LocaleManager.set_language(lang)
 		for key in THREAD.COPY.data:
 			_expect(not THREAD.line(key).strip_edges().is_empty(), "empty %s %s" % [lang,key])
+		for key in AFTER.SUNDAY.WORDS.data:
+			_expect(not AFTER.SUNDAY.line(key).strip_edges().is_empty(), "missing postscript "+key+" "+lang)
 		_check_handover()
 		for topic in ["bet","trade","buy","room","work"]:
 			_check_letters(topic)
@@ -299,6 +417,7 @@ func _check_handover() -> void:
 			_expect(THREAD.line(job) in AFTER.scene(176).get("text",""), "wrong assignment " + job)
 			_expect(AFTER.commit(176, FOUR.ACT, first) == THREAD.line(action+"_done"), action)
 			GameState.flags[AFTER.BOOK] = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+			_sunday_trainee(first,last)
 			GameState.turn = 215
 			_expect(AFTER.scene(215).get("memory") == THREAD.line(action), "method lost " + action)
 			_expect(AFTER.commit(215, FOUR.RETURN, last) == THREAD.line(method+"_did"+str(last)), method)
@@ -442,7 +561,9 @@ func _petition_call() -> void:
 				_expect(day.get("id") == P.FAMILY and P.line("ink"+str(choice)) in day.get("text",""),"petition day")
 				if at == 229:
 					_expect(day.get("places",{}).get(0) == "cafe" and AFTER.text("petition") in day.get("text",""),"missing crossing")
-				_expect(not AFTER.commit(night,P.FAMILY,answer).is_empty(),"missing phone reply")
+				var suffix := "" if choice == 0 else str(choice)
+				_expect(day.get("choices") == [P.line("say"+suffix),P.line("keep"+suffix)],"petition action")
+				_expect(AFTER.commit(night,P.FAMILY,answer) == P.line(("sayDone" if answer == 0 else "keepDone")+suffix),"wrong phone reply")
 				if at == 229:
 					GameState.turn = 230
 					_expect(AFTER.scene(230).is_empty(),"return to cafe after going home")

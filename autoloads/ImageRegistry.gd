@@ -528,6 +528,7 @@ const LIFE_PRINTS = {
 	"join": "res://assets/cg/life/join.png",
 	"friday": "res://assets/cg/life/friday.png",
 	"return": "res://assets/cg/life/return.png",
+	"sunday": "res://assets/cg/life/sunday.png",
 }
 
 const CG = {
