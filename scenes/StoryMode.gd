@@ -11915,11 +11915,9 @@ func _on_choice(idx: int):
 	_play_story_ink_transition("choice", 0.65)
 	_pulse_story_choice_commit()
 
-	# follow_up_event를 직접 읽어 큐에 이어붙임 (StoryMode는 자체 큐 사용)
-	_pending_follow_up = _choice_follow_up_id(
-		choice, current_event_id, idx)
-	if _read_only_replay and _first_bill_replay_fatal_choice:
-		_pending_follow_up = ""
+	_pending_follow_up = ""
+	if _read_only_replay and not _first_bill_replay_fatal_choice:
+		_pending_follow_up = _choice_follow_up_id(choice, current_event_id, idx)
 	var result: String = _fmt(_decision_result(current_event_id, idx, str(choice.get("result_text", ""))))
 	var has_result_record: bool = not _read_only_replay \
 		and result != "" and _story_choice_has_visible_result(choice)
@@ -11944,6 +11942,9 @@ func _on_choice(idx: int):
 					"_restore_serialized_snapshot_exact",
 					chapter5_finale_choice_snapshot)
 			return
+		# As in FullStoryFlow, follow-up requirements see the successful
+		# choice's own flags. Gallery replay above uses its frozen selectors.
+		_pending_follow_up = _choice_follow_up_id(choice, current_event_id, idx)
 		if current_event_id in [YEAR_TWO.LOSS, YEAR_TWO.JANUARY, YEAR_FIVE.WEDDING, YEAR_FIVE.OFFER] or current_event_id in YEAR_FOUR.BOTTOM:
 			result = _fmt(_decision_result(current_event_id, idx, str(choice.get("result_text", ""))))
 		if record_offer:
