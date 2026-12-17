@@ -101,7 +101,7 @@
       },
       {
         "text": "Still lonely though. Wish someone was here.",
-        "result_text": "He admitted it honestly. Lonely is lonely.\n\nThis loneliness can also be a compass — pointing toward what he truly wants."
+        "result_text": "He admitted it honestly. Lonely is lonely."
       },
       {
         "text": "Call family or a friend.",
@@ -120,7 +120,7 @@
       },
       {
         "text": "The value of a shared life can't be calculated in money.",
-        "result_text": "He closed the calculator.\n\nLife isn't all about ROI. There's something beyond the numbers. He decided to think a little more tonight about what that something is."
+        "result_text": "He closed the calculator. Tonight he decided to think a little longer about something other than that number."
       },
       {
         "text": "This should be shared. Friends need to see this.",
@@ -233,7 +233,7 @@
       },
       {
         "text": "Sit it out — that table isn't my game",
-        "result_text": "\"I've got no talent for golf, honestly.\" He waved it off with a smile.\n\nHe'll never know what was discussed on that course over the weekend.\n\nNot stepping into the world of connections bought with money — could be a regret, could be a relief.\n{name} decided to go his own way. For now."
+        "result_text": "\"I've got no talent for golf, honestly.\" He waved it off with a smile.\n\nHe'll never know what was discussed on that course over the weekend.\n\n{name} decided to go his own way. For now."
       }
     ]
   },

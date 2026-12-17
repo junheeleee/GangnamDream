@@ -135,7 +135,7 @@
       },
       {
         "text": "Face it head-on and set your limits",
-        "result_text": "He declared he wouldn't be walking on eggshells anymore. He realized his own life comes before his family's gaze."
+        "result_text": "He declared he wouldn't be walking on eggshells anymore. The clink of chopsticks over the table stopped."
       }
     ]
   },
@@ -439,15 +439,15 @@
   {
     "id": "rel_family_visit_seoul",
     "title": "Parents Visit Seoul",
-    "description": "Mom texted. “Dad and I were thinking of coming up to Seoul on Saturday. Are you free for dinner? We miss you.”\n\nI stopped typing and looked around my goshiwon room. Sitting on the edge of the bed, my knees touched the desk. How much was I ready to show?",
+    "description": "A text came from his mother. “Your father and I are thinking of coming up to Seoul Saturday. Can you have dinner with us? Want to see your face.”\n\n{name} stopped halfway through a reply and looked around his goshiwon room. Sitting on the edge of the bed, his knees touched the desk. How much should he let them see?",
     "choices": [
       {
         "text": "Show them the reality honestly",
-        "result_text": "I waved from the platform on Saturday evening. Mom spotted me and walked over with a smile. Dad hung back by the benches, fiddling with his used bus ticket.\n\nI opened my door at the end of the goshiwon hall and told them what it was like living here. Neither spoke for a while. Dad stopped on the threshold. “It’s been hard on you, hasn’t it?” I had to swallow."
+        "result_text": "On Saturday evening, {name} waved from the terminal. His mother spotted him first and walked over smiling. His father stood by the benches, fiddling with his used bus ticket.\n\nAt the end of the goshiwon hall, he opened his door. Once he had told them how he lived here, neither of them spoke for a long while. His father stopped halfway over the threshold. “Hard going, this.” {name}'s throat tightened."
       },
       {
         "text": "Show only the good side",
-        "result_text": "I waved from the platform on Saturday evening. Mom spotted me and walked over with a smile. Dad hung back by the benches, fiddling with his used bus ticket.\n\nI took them to a nice restaurant. I was still smiling and telling them how well I was doing when the bill came. My heart sank.\n\nJust before they boarded the bus home, Dad asked, “So, is your place far from here?” All I did was wave till the bus pulled away."
+        "result_text": "On Saturday evening, {name} waved from the terminal. His mother spotted him first and walked over smiling. His father stood by the benches, fiddling with his used bus ticket.\n\n{name} took them to a nice restaurant. He was still smiling, telling them how well he was doing, when the bill came. His heart dropped.\n\nJust before they boarded the bus home, his father asked, “So is your place far from here, then?” {name} only waved until the bus pulled away."
       },
       {
         "text": "Postpone — say you're busy",
@@ -618,7 +618,7 @@
       },
       {
         "text": "Quietly just listen to the talks and leave",
-        "result_text": "He sat in the back and focused on the presentation. He filled his notepad. He didn't interact with people but learned a lot."
+        "result_text": "He sat in the back and focused on the talk. He filled his notepad. He didn't leave his seat even during the break."
       },
       {
         "text": "Think there'll be other chances and just leave",

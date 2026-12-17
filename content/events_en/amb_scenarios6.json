@@ -19,7 +19,7 @@
       },
       {
         "text": "\"I can't sign, but I'll help another way.\" Offer a middle ground.",
-        "result_text": "{name} proposed helping in a smaller way instead of signing.\nThe friend was lukewarm. Not entirely satisfied, not entirely pushed away.\nA compromise to hold the line without breaking the bond — both sides ended up somewhere in between."
+        "result_text": "{name} proposed helping in a smaller way instead of signing.\nThe friend was lukewarm. Not entirely satisfied, not entirely pushed away.\nFrom that day, the friend went noticeably quiet in the group chat."
       }
     ]
   },
@@ -30,7 +30,7 @@
     "choices": [
       {
         "text": "Swallow it quietly. Wait for the right moment.",
-        "result_text": "{name} managed the expression and swallowed it whole. No point making an enemy of the manager.\nKept the atmosphere. No grudge held.\nBut that night, couldn't look at their own reflection for long.\nSometimes swallowing becomes who he is."
+        "result_text": "{name} managed the expression and swallowed it whole. No point making an enemy of the manager.\nKept the atmosphere. No grudge held.\nBut that night, couldn't look at their own reflection for long."
       },
       {
         "text": "Take it up with the manager, quietly, after the meeting.",
