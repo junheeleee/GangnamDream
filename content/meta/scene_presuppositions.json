@@ -3869,11 +3869,11 @@
    "checks": []
   },
   "arc_jiyeon_father_records": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-17",
    "checks": [
     {
      "kind": "knows",
-     "quote": "그 시절 기사 맨 아래, 관련 업체 목록",
+     "quote": "관련 업체 목록",
      "require": [
       {
        "path": "seen",
@@ -3883,7 +3883,7 @@
      ]
     }
    ],
-   "note": "12-10 수정: 민준→지연 존댓말 정본인데 “네 아버지 회사가… 얽혀 있어” 반말"
+   "note": "상철과 나눈 대화를 거친 뒤 기사의 관련 업체 목록을 떠올린다. 민준이 기사를 보여 줬는지는 선택으로 갈린다."
   },
   "callback_jaehyuk_exploited_retaliate": {
    "reviewed": "2026-12-10",

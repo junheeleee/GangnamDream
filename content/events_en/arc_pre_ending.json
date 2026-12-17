@@ -147,11 +147,11 @@
   {
     "id": "arc_y5_three_in_room_decision",
     "title": "Who Owns the Line",
-    "description": "9:47 p.m. The corners of the papers before the four of them had worn in different directions.\n\nSangchul spoke first. \"The limit drops without Daeun's name. Those are the terms I brought. But a red line from me doesn't make them safe.\" Jaehyuk pressed his guarantee PDF flat with one palm. \"My name is on the line too. You aren't the only one using somebody else's.\"\n\nDaeun ignored the figure and looked at {name}. \"I'm not asking how much you make. I'm asking how far you meant to use my name and my time before you asked me.\"\n\n{name} opened the transfer-lock screen. Thirteen minutes remained. Sangchul put down the red pen. For the first time, Jaehyuk took his hand off the calculator. There was one blank on the page and three people waiting for an answer.",
+    "description": "It was 9:47 p.m. He had 13 minutes left to make the transfer.\n\nSangchul pointed to the line he had marked in red. \"Take Daeun’s name off and the limit drops. That much I know. I can’t vouch for everything I didn’t underline.\"\n\nJaehyuk pressed the printed guarantee flat with his palm. \"My name’s here too. Remember when I asked you to sign for me?\"\n\nDaeun looked straight at {name}. \"How did my name get all the way onto this page without anyone asking me? Have you already decided what I'll do and how much time it'll take?\"\n\n{name} brought up the transfer lock screen. Sangchul put down his red pen.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "The offer, addendum, and guarantee PDF still lay in one row after Sangchul, Jaehyuk, and Daeun had read the amount, liability term, and name field aloud. With {name}'s calculator dark, no figure could answer for any of them now.",
+          "Sangchul read the amount on the offer aloud. Jaehyuk read out the liability period on the guarantee he had printed, and Daeun read the name on the addendum. {name} turned off the calculator.",
           "Sangchul had asked the first question and set down the red pen, while Daeun had kept her gaze on {name}. The proposer had asked but could not verify the answer, and that conflict remained on the table.",
           "After Sangchul placed the blank sheet before Daeun, her question—WHAT DO I GET TO CHOOSE—became the meeting's first record, ahead of the projected return. It now demanded {name}'s answer."
         ]
@@ -164,11 +164,11 @@
       },
       {
         "text": "Postpone the decision. Let the consenting person write the limits and deadline.",
-        "result_text": "The transfer alert sounded once. {name} turned the screen facedown.\n\nDaeun wrote the permitted scope and an end date in her own hand. At the bottom she added, I DO NOT CONSENT BEYOND THESE TERMS. Sangchul listed the clauses he had not verified below it. Jaehyuk stood holding his guarantee PDF, unable to fold it. No one took an original. Each of the four left with only a copy."
+        "result_text": "The transfer alert sounded once. {name} turned the screen facedown.\n\nDaeun wrote the permitted scope and an end date in her own hand. At the bottom she added, I DO NOT CONSENT BEYOND THESE TERMS. Sangchul listed the clauses he had not verified below it. Jaehyuk held his printout of the guarantee flat in his hands. No one took an original. Each of the four left with only a copy."
       },
       {
         "text": "Declare the review finished and resume signing on the original terms.",
-        "result_text": "When {name} released the transfer lock, the figures began moving again. Sangchul pushed the offer toward him but said, \"Reading it isn't consent from me.\"\n\nJaehyuk swallowed a breath of relief and slid his guarantee PDF beneath the contract. Daeun did not take the pen. She tucked away her copy. \"My name is still inside my answer.\"\n\nNo one stormed out. That made the second hand and the distance between the four of them sound even louder."
+        "result_text": "{name} unlocked the transfer. Sangchul pushed the offer toward him. \"I read it. I never said I agreed to it.\"\n\nJaehyuk breathed out and slipped his copy of the guarantee under the contract. Daeun picked up her copy instead of the pen. \"Leave the space next to my name blank until I sign it myself.\"\n\nNobody got up. All he could hear was the ticking of the wall clock."
       }
     ]
   },

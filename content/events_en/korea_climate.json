@@ -50,8 +50,8 @@
     "description": "August — feels like 40°C.\nA notice is posted at the subway station: the AC is broken.\n\nAsphalt heat outside, humidity inside.\nThe goshiwon room's AC has been making noise with no cold air since last night.",
     "choices": [
       {
-        "text": "Refuge in a café — buy air conditioning with a coffee",
-        "result_text": "A wave of cold hit as he opened the café door. He stood in it for a moment.\n\nIced Americano, two hours. Six thousand won for AC.\nBut today, that was the whole plan — and it was enough."
+        "text": "Order a 6,000 won iced Americano at a café",
+        "result_text": "Cool air hit the back of his neck as he entered the café. He spent two hours over his iced Americano. On his way out he lingered in the doorway for a last breath of cool air."
       },
       {
         "text": "Public cooling shelter — the community center",

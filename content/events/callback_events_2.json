@@ -575,7 +575,7 @@
   {
     "id": "callback_holiday_skipped_rift",
     "title": "아버지의 명절 전화",
-    "description": "설날 저녁.\n전화가 왔다. 아버지다.\n\"밥은 먹었냐.\"\n그게 전부였다. 다른 말은 없었다.",
+    "description": "설날 저녁, 아버지에게 전화가 왔다.\n\n“밥은 먹었냐?”\n\n전화기 너머로 수저 부딪히는 소리가 났다.",
     "category": "family",
     "rarity": "uncommon",
     "weight": 1.0,

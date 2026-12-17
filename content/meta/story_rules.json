@@ -822,7 +822,7 @@
     "arc_daeun_families_meet": {"body": {"lines": ["", "", "", "father", ""], "voices": ["father"], "acting": {"3": {"turns": ["", "father"], "pause": true}}}},
     "arc_daeun_hometown_1": {"body": {"lines": ["daeun", "", "daeun", ""], "acting": {"0": {"turns": ["", "daeun"]}, "2": {"turns": ["", "daeun", "daeun"], "frame": "close", "pause": true}}}},
     "arc_y5_three_in_room": {"0": {"lines": ["", "daeun"]}, "1": {"lines": ["sangchul", "jaehyuk", "sangchul"]}, "2": {"lines": ["", "daeun", "sangchul"]}, "body": {"lines": ["", "", "daeun", ""], "preface": true}},
-    "arc_y5_three_in_room_decision": {"0": {"lines": ["", "daeun", ""]}, "1": {"lines": ["", ""]}, "2": {"lines": ["sangchul", "daeun", ""]}, "body": {"lines": ["", "", "daeun", ""], "preface": true}},
+    "arc_y5_three_in_room_decision": {"0": {"lines": ["", "daeun", ""]}, "1": {"lines": ["", ""]}, "2": {"lines": ["sangchul", "daeun", ""]}, "body": {"lines": ["", "sangchul", "jaehyuk", "daeun", ""], "preface": true}},
     "arc_y5_room_consent_receipt": {"body": {"lines": ["", "daeun", ""]}},
     "arc_y5_people_verdict_daeun_exact": {"0": {"lines": ["", ""]}, "1": {"lines": ["minseo", ""]}, "2": {"lines": ["", ""]}, "body": {"lines": ["daeun", "minseo"], "preface": true}},
     "arc_intro_04_hyunsu": {"0": {"lines": ["hyunsu", ""]}, "1": {"lines": ["hyunsu", "hyunsu"]}, "body": {"lines": ["", "", "", "", "hyunsu"], "variants": {"6": {"lines": ["", "", "", "", "hyunsu", ""], "offstage": [0]}}, "offstage": [0, 1]}},

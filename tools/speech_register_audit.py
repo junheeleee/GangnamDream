@@ -302,12 +302,12 @@ CONTRACTS: dict[str, dict[str, Any]] = {
     "arc_jiyeon_father_records": {
         "file": "arc_web_crossbeams.json",
         "required": [
-            "그게 무슨 말이에요.",
-            "저는... 그냥 아빠 회사인 줄 알았어요.",
+            "그게 무슨 말이에요?",
+            "이 기사, 저한테도 보내 줄래요?",
         ],
         "forbidden": [
-            "그게 무슨 말이야.",
-            "나는... 그냥 아빠 회사인 줄 알았어.",
+            "그게 무슨 말이야?",
+            "이 기사, 나한테도 보내 줄래?",
         ],
     },
 }

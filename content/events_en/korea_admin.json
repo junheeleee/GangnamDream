@@ -2,15 +2,15 @@
   {
     "id": "kx_hospital_visit",
     "title": "The Local Clinic",
-    "description": "Sore throat for a few days.\nENT clinic down the street. Checked in, waited ten minutes.\n\nThree-minute consultation, prescription in hand, straight to the pharmacy next door.\nKorean healthcare is fast. And cheap.",
+    "description": "His throat had been sore for days. He waited ten minutes at the local ENT clinic. The appointment took three.\n\nHe carried the prescription to the pharmacy next door. There were vitamins by the register.",
     "choices": [
       {
         "text": "Fill the prescription and grab some vitamins while you're there",
-        "result_text": "Pharmacy: 4,800 won. Consultation: 4,500 won. Vitamins: 8,000 won.\n\nForeign friends wouldn't believe these prices.\nNational health insurance makes it possible. He used it like it was nothing — but it wasn't."
+        "result_text": "The visit cost 4,500 won, the medicine 4,800 won and the vitamins 8,700 won. That came to 18,000 won. Side by side on the receipts, the vitamins were the most expensive item."
       },
       {
-        "text": "Just get the prescription — minimize cost",
-        "result_text": "Consultation 4,500 won, meds 4,800 won — 9,300 won total.\n\nLearned something: in this country, go to the clinic immediately when he's sick.\nWaiting it out costs more."
+        "text": "Pick up just the prescription",
+        "result_text": "The visit cost 4,500 won and the medicine 4,800 won. He logged 9,300 won on his phone and tucked the receipt into the pharmacy bag."
       }
     ]
   },

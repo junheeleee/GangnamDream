@@ -61,16 +61,16 @@
   },
   {
     "id": "arc_spec_climber_result",
-    "title": "The Door People Open",
-    "description": "The team lead pulled {name} aside.\n\"There's a spot opening up in the HQ task force next month.\nIf I put your name in from our side, you can get in.\"\n\nThe relationships {name} had built bore fruit — not through numbers, but another way.\nIt wasn't recognition first. It was trust first.\nHe'd learned that when trust accumulates, opportunity finds him.\n\nBut on the other hand — he also knew that a colleague with better results had been passed over.",
+    "title": "A Nomination for HQ",
+    "description": "The team lead took {name} aside.\n“There’s an opening on a task force at headquarters next month. A recommendation from us will get you in.”\n\n{name} thought of the colleague who’d come back to his desk earlier and switched off his monitor without a word. He’d been turned down, even though his numbers were better.\n\n“So, can I put your name forward?”",
     "choices": [
       {
-        "text": "Take the opportunity — this is what my method looks like when it pays off",
-        "result_text": "He joined the task force. The colleague's name never came up.\nFor the first time, {name} looked squarely at the fact\nthat the road to Gangnam has moments that aren't clean."
+        "text": "Accept without bringing up his colleague",
+        "result_text": "“Yes, please.”\n\nThe next month, {name} joined the task force at headquarters. He never managed to tell his colleague about the conversation with their team lead."
       },
       {
-        "text": "That colleague is sitting on his mind — is this really the right way",
-        "result_text": "He thought about it for a long time. In the end, he joined anyway.\nBut he bought that colleague lunch. Without saying anything.\nAs long as he kept rising this way — he'd decided to carry at least that much debt."
+        "text": "Accept and take his colleague out for a meal",
+        "result_text": "The evening before he joined the task force, he had dinner with his colleague. They stood at the register a long time arguing over who’d pay. Finally his colleague put his wallet away. Neither had mentioned headquarters all evening."
       }
     ]
   },

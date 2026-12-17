@@ -22959,8 +22959,8 @@ func _play_drawer_truth_cut(next_action: Callable) -> void:
 	black.mouse_filter = Control.MOUSE_FILTER_STOP
 	layer.add_child(black)
 	var text := _label(_tr(
-		"서랍 깊은 곳. 오래된 등기부등본 한 장.\n\n지연이 그것을 접어, 다시 넣었다.\n\n— 그녀는 처음부터 알고 있었다.",
-		"Deep in a drawer. One old property register.\n\nJiyeon folded it, and put it back.\n\n— She had known from the very beginning."), 20, "#c8ccd4")
+		"지연은 오래된 등기부등본을 접어 서랍에 넣었다.\n\n민준은 끝내 묻지 못했다.\n\n그 기사에 아버지 회사 이름이 실린 걸 지연은 처음부터 알고 있었다.",
+		"Jiyeon folded the old property record and put it back in the drawer.\n\nMinjun had never asked.\n\nShe’d known all along that the article named her father’s company."), 20, "#c8ccd4")
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -22969,9 +22969,9 @@ func _play_drawer_truth_cut(next_action: Callable) -> void:
 	black.add_child(text)
 	_drawer_truth_tween = create_tween()
 	_drawer_truth_tween.tween_property(black, "color:a", 1.0, 0.6)           # 암전
-	_drawer_truth_tween.tween_interval(3.0)                                   # 3초의 정적
+	_drawer_truth_tween.tween_interval(1.0)                                   # 암전 뒤 잠시 정지
 	_drawer_truth_tween.tween_property(text, "modulate:a", 1.0, 1.4)          # 무음의 한 컷
-	_drawer_truth_tween.tween_interval(3.4)
+	_drawer_truth_tween.tween_interval(7.2)
 	_drawer_truth_tween.tween_property(text, "modulate:a", 0.0, 1.0)
 	_drawer_truth_tween.tween_interval(0.6)
 	_drawer_truth_tween.tween_callback(func():
@@ -23297,17 +23297,23 @@ func _ending_plain_text(text: String) -> String:
 func _ending_card_signal_line(ending_id: String) -> String:
 	match ending_id:
 		"jaehyuk_way":
-			return _tr("강남은 왔지만, 화면은 닫힌다.", "He reached Gangnam, but the screen closes in.")
-		"full_circle", "guardian", "gangnam_dream_white":
-			return _tr("돈보다 먼저 지킨 것들이 남았다.", "What he kept matters before what he earned.")
-		"with_daeun", "second_love":
-			return _tr("목적지가 아니라 함께 있는 장면으로 끝난다.", "It ends not at a destination, but beside someone.")
+			return _tr("거실 창가에서, 커튼에 손을 얹고", "At the window, a hand on the curtains")
+		"full_circle":
+			return _tr("강남에서 창원으로 건 전화", "A call from Gangnam to Changwon")
+		"guardian":
+			return _tr("아버지가 퇴원하던 날", "The day Dad came home from the hospital")
+		"gangnam_dream_white":
+			return _tr("강남으로 이사 온 날", "Moving day in Gangnam")
+		"with_daeun":
+			return _tr("다은과 마주 앉은 저녁", "Across the table from Daeun")
+		"second_love":
+			return _tr("강 건너 불빛과 커피 두 잔", "Lights across the river and two cups of coffee")
 		"jiyeon_man":
-			return _tr("아름다운 승리와 위험한 공허가 같은 거울에 비친다.", "A beautiful victory and a dangerous emptiness share the mirror.")
+			return _tr("거울 앞에 나란히 선 두 사람", "Side by side at the mirror")
 		"sangchul_reckoning":
-			return _tr("마지막 사다리를 치우고, 빚보다 무거운 것을 내려놓았다.", "He removed the last ladder and laid down something heavier than debt.")
+			return _tr("박상진과 임상철", "Park Sangjin and Im Sangchul")
 		"gambling_recovery":
-			return _tr("오늘도 동그라미 하나. 작지만 가장 어려운 승리.", "One more circle today. Small, and the hardest victory.")
+			return _tr("달력에 동그라미를 그린 날들", "The days he circled on the calendar")
 	return LIVING.PATHS.line("last") if GameState.turn >= 240 else LIVING.PATHS.line("record")
 
 func _get_ending_cg_path(ending: Dictionary) -> String:
