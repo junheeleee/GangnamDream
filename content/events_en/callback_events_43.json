@@ -145,7 +145,7 @@
       },
       {
         "text": "“I’d like to keep talking to you about this.”",
-      "result_text": "“Then don’t just tell me when it goes up.”\n\nDaeun traced two arrows on the table with a fingertip. One went up, the other down.\n\n“Even when it drops?”\n\n“Yes. I think that’s when I’d want to hear from you most.”\n\n{name} looked down at her finger pointing toward the floor and nodded."
+      "result_text": "“Then tell me when your balance drops, too. That’s when I worry about you most.”\n\n“I will. Even then.” {name} met her eyes as he answered."
       }
     ]
   },

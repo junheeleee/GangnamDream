@@ -55,7 +55,7 @@
       },
       {
       "text": "“I’m still not ready to talk about the numbers.”",
-      "result_text": "“Of course. Take your time.”\n\nDaeun sipped her coffee. {name} slipped his phone back into his pocket.\n\n“Thanks for asking, though.”\n\n“Is it okay if I check in once in a while?”\n\n“Yes. I’d like that.”"
+      "result_text": "“Would it be okay if I just asked how you were doing once in a while?”\n\n“Yes. I’d like that.” {name} slipped his phone back into his pocket."
       }
     ]
   },
