@@ -692,6 +692,11 @@ func _returns(road: String, act: int) -> void:
 			var item := path+str(first if second == 0 else 2)
 			_expect(AFTER.scene(197).get("choices",[]) == [V.line(path+str(first)+"Do"),V.line(path+"Other")], "no follow-up "+path)
 			_expect(AFTER.commit(197,V.REPLY,second) == V.line(item+"Reply"),"wrong outcome "+path)
+			GameState.turn = 198
+			_expect(AFTER.scene(198).is_empty(), "invented the old room")
+			b.door = {"week":172,"pick":0}
+			b.winter = {"week":143,"pick":1}
+			_expect((AFTER.scene(198).get("id") == "floor") == (path in ["daeun","rent"]), "wrong room callback "+path)
 			GameState.turn = 232
 			_expect(AFTER.scene(232).get("id") != V.FINAL, "assumed a first page")
 			var goal := (first+second+act)%3
@@ -702,6 +707,13 @@ func _returns(road: String, act: int) -> void:
 				_expect((V.line("knee"+str(i)) in AFTER.scene(232).get("text","")) == (goal == 2 and knee == i),"false prologue memory")
 			_expect(AFTER.scene(232).get("text","").begins_with(V.line(item+"Later")),"missing memory "+item)
 			_expect(AFTER.commit(232,V.FINAL,act) == V.line("page"+str(goal)+str(act)), "wrong last action")
+			GameState.turn = 234
+			_expect(AFTER.scene(234).is_empty(),"invented a lecture")
+			GameState.event_log.append(_applied("arc_y5_october_counter",230,0))
+			_expect(AFTER.scene(234).is_empty(),"invented a library visit")
+			b.counter = {"week":233,"pick":act}
+			_expect(AFTER.commit(234,"place",second).ends_with(AFTER.text("place_last")), "lost late arrival")
+			_expect(AFTER.scene(234).is_empty(),"duplicate late arrival")
 			GameState.flags.full_story_ending_id = ending
 			_expect(V.ending(ending,b).is_empty(), "premature ending")
 			GameState.turn = 240

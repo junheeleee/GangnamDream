@@ -295,6 +295,15 @@ static func _day(week: int) -> Dictionary:
 		197:
 			if answer("door") >= 0:
 				return _scene("floor", ["floor", _part("winter", "floor_key", "floor_tape"), "floor_end"])
+		198:
+			# Make room for the earlier suitcase and winter letter when
+			# the player has just faced a related question about housing.
+			var book: Dictionary = GameState.flags.get(BOOK,{})
+			if FIFTH._choice(book,"door",172) >= 0 and FIFTH._choice(book,"winter",143) >= 0:
+				for path in ["daeun","rent"]:
+					if SUNDAY._pick(book,VISIT.REPLY,197,path) >= 0:
+						return _scene("floor", ["floor", _part("winter", "floor_key", "floor_tape"),
+							"floor_end", "floor_kitchen" if path == "daeun" else "floor_rent"])
 		203:
 			if answer("keys") >= 0:
 				return _scene("measure", ["measure", _part("keys", "measure_call", "measure_post"), "measure_end"])
@@ -342,8 +351,12 @@ static func _day(week: int) -> Dictionary:
 				var key: String = OCTOBER[kind]
 				return _scene(key, [key, key + str(i), key + "_end"], "library" if key == "counter" else HOME)
 		234:
-			if answer("place") >= 0:
+			var book: Dictionary = GameState.flags.get(BOOK,{})
+			if FIFTH._choice(book,"place",232) >= 0:
 				return _scene("place_last", ["place_recall", "place_last"], "library")
+			if FIFTH._choice(book,VISIT.FINAL,232) >= 0 and FIFTH._choice(book,"counter",233) >= 0 \
+					and pick("arc_y5_october_counter") in [0,1] and not book.has("place_last"):
+				return _scene("place", ["place_visit", "place", _part("walk","place_park","place_back"), "place_end"], "library")
 		237:
 			if answer("pocket") >= 0 and answer("change_return") >= 0 and _morning() != "":
 				var father := _morning()
@@ -430,6 +443,9 @@ static func commit(week: int, key: String, option: int) -> String:
 	elif not silent:
 		var suffix := "r" if key in ["other", "meal", "keys", "outside", "fine", "signal", "walk"] else ""
 		next = text(key + "_" + str(option) + suffix)
+		if key == "place" and week == 234:
+			# The late arrival is part of this lecture, before the player leaves.
+			next += "\n\n"+text("place_last")
 	book[key] = record
 	GameState.flags[BOOK] = book
 	return next
