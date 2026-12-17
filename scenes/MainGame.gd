@@ -8761,6 +8761,12 @@ func _chapter_four_causal_arc_id(
 		var unattached_family_id := "arc_y4_family_commitment_none"
 		if f.get("arc_y4_three_promises_missed_father", false):
 			unattached_family_id = "arc_y4_family_table_missed"
+			# Both ways to attend with Jiyeon require the last taxi. Keep
+			# the call to reschedule when neither is available.
+			var taxi: Dictionary = DataRegistry.find_event(unattached_family_id).choices[0]
+			if not EventManager._check_conditions(taxi.conditions):
+				return _chapter_four_relationship_event_id(
+						"arc_y4_family_partner_collision", unattached_family_id)
 		return _chapter_four_relationship_event_id(
 			"arc_y4_family_partner_collision",
 			unattached_family_id, "arc_y4_family_partner_collision_jiyeon")

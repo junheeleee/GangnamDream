@@ -1389,7 +1389,7 @@ def validate_model(
     }:
         errors.append(f"father death writer set drifted: {sorted(death_writers)}")
 
-    # Preserved author-only manuscripts, not a live Chapter 4 romance route.
+    # Busan must remain explicit in the pre-reunion drafts and live scenes.
     jiyeon_reference_text = json.dumps(
         [ko[event_id] for event_id in (
             "arc_y4_three_promises_jiyeon_and_deal",

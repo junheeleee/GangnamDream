@@ -96,6 +96,22 @@ func _check(game: Node, slot: Dictionary, relationship: Dictionary,
 			190: expected = "arc_y4_year_close_jiyeon"
 	var actual: String = game.call("_chapter_four_causal_arc_id",
 		int(slot["turn"]), GameState.flags, false)
+	if slot.turn == 167 and relationship.partner == "jiyeon":
+		var old_health: int = GameState.health
+		for points in [39, 40]:
+			GameState.health = points
+			var route: String = game.call("_chapter_four_causal_arc_id", 167, GameState.flags, false)
+			var target: String = slot.missed_event if missed and points < 40 else expected
+			if route != target:
+				failures.append("W167/%d/missed=%s got %s" % [points, missed, route])
+			var available := 0
+			for ch in DataRegistry.find_event(route).choices:
+				var requirement := preload("res://systems/YearFourChoices.gd").dinner_requirement(ch)
+				if EventManager._check_conditions(requirement.get("conditions", {})):
+					available += 1
+			if available < 2:
+				failures.append("W167/%d left no alternative to work" % points)
+		GameState.health = old_health
 	var partner: String = game.call("_romance_partner_id")
 	var state_unchanged: bool = GameState.flags == before
 	var passed: bool = actual == expected and state_unchanged \
