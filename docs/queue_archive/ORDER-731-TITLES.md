@@ -550,3 +550,9 @@
 - Claude 최종 검수 대기 · 5언어 공통 `arc_father_passing.choices[1]`의 text, text_if_moral.black·white, result_text와 `locale/after_choice.json`의 pass_train·pass_deal, `locale/life_review.json`의 deal·toDeal·toTrain·leftPlatform·leftPlatformTitle·leftPlatformAfter. 선택지 4개 필드 외 사건 데이터 차이 0. 번역 원장 12쌍을 갱신했다. 심의 인벤토리는 fear 128건·46개 파일의 지문만, 분량 기준선은 한국어 본문 25자 감소에 따른 집계와 한영 즉시 결과 지문만 달라졌다. 기존 분량 보류 24건은 그대로다.
 - `tools/LifeReviewCheck.gd:557` 조건 8개 × 5언어에서 제목·첫 단락·아버지 후일담·다시 시작 안내를 확인했다. 별도로 종료 저장과 해당 프로필 17쌍(창원 11·미팅 6)을 다시 불렀다. 1280×800 85건 중 안내 70건, 다은과 귀갓길 우선 15건. 960×600에서 4쌍 20건 추가. 문장 잘림·초점 이상 0, 새 자동 완주 0. 근거 `build/changwon846`의 verified·compact, results, passed. 영향 후보 100개 중 관련 검사 47개.
 - 다음은 `build/endingHints846`에서 따로 재현한 첫 엔딩 발견 표시와 다른 판을 불러올 때 남는 새 표시다.
+
+### 첫 발견과 불러온 결말 · 2026-12-18
+
+[~] 착수 — [846](../queue_active/ORDER-846.md) F5·C6. 조건 시험에서 처음 본 엔딩이 도감에 들어갔는데 마지막 장에서는 열린 기록이 없다고 했다. 또 다른 저장의 엔딩에 이전 판의 새 표시가 붙었다. 같은 판과 다른 판, 다른 결말과 같은 결말, 다시 끝냈을 때와 불러왔을 때를 나눠 확인한다. 그 판에서 새로 본 엔딩은 그 화면의 제목으로 알아볼 수 있게 한다. 기존 칭호·업적·다은의 귀갓길·5언어·초점과 기존 저장·판정·부여 조건을 보존한다.
+
+만지는 파일은 autoloads/MetaProgression.gd, scenes/MainGame.gd, tools/LifeReviewCheck.gd, 필요시 tools/HiddenFeatureCheck.gd, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 저장에 필드를 추가하지 않는다. 도감 해금과 finish_run 라우팅은 그대로 둔다.
