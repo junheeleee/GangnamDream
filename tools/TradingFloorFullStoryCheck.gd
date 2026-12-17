@@ -55,7 +55,7 @@ func _ready() -> void:
 			push_error("TRADING_FLOOR_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 pad_order=select/quote/fill unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=2 templates=79 aligned_topics=553 mortgage=5 bank=keyboard/pad/mouse/limits/receipt/monthly-interest reader_funding=locked/liquidate/fill/low-cash-exit" % [
+	print("TRADING_FLOOR_CHECK_OK tiers=%d credit=1 ledger=1 source=1 pad_order=select/quote/fill unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=2 templates=79 aligned_topics=553 mortgage=5 bank=keyboard/pad/mouse/limits/receipt/monthly-interest reader_funding=locked/liquidate/fill/low-cash-exit" % [
 		(BOARD.ledger().get("tiers", []) as Array).size()])
 	get_tree().quit(0)
 
@@ -685,8 +685,13 @@ func _check_credit_trade() -> void:
 	await get_tree().process_frame
 	_expect(_board_button(board, "buy:credit") == null, "credit before the leverage lesson")
 	GameState.event_log.append({"event_id":"leverage_temptation"})
-	board._select("kospi_3x", true)
-	_expect(_board_button(board, "buy:credit") == null, "stacked credit on a triple ETF")
+	GameState.investment_skill = 29
+	board._refresh()
+	_expect(_board_button(board, "buy:credit") == null, "credit below required skill")
+	GameState.investment_skill = 30
+	for id in ["kospi_3x", "bitcoin", "gangnam_share", "kospi_etf"]:
+		board._select(id, true)
+		_expect(_board_button(board, "buy:credit") == null, "credit on " + id)
 	board._select(stock, true)
 	await get_tree().process_frame
 	await _pad_activate_key(board, "buy:1")
@@ -695,27 +700,33 @@ func _check_credit_trade() -> void:
 	else:
 		_expect(board._review.visible and board._cancel.has_focus(), "credit default did not protect cash")
 		await _pad_press(JOY_BUTTON_B)
-		_expect(GameState.money == 8_000_000 and board.filled_orders() == 0 and _focus_key()=="buy:credit", "credit cancel changed state")
+		_expect(GameState.money == 8_000_000 and board.filled_orders() == 0 and _focus_key() == "buy:credit", "credit cancel changed state")
 		await _pad_activate_key(board, "buy:credit")
 		await _pad_press(JOY_BUTTON_DPAD_RIGHT)
 		await _pad_press(JOY_BUTTON_A)
 		var book: Dictionary = board.get_session_summary().trade_book
-		_expect(FLOW.TRADING_SESSION.valid(book,1), "credit fill did not survive settlement")
-		if book.orders.size()==1 and GameState.portfolio.has(stock):
+		_expect(FLOW.TRADING_SESSION.valid(book, 1), "credit fill did not survive settlement")
+		if book.orders.size() == 1 and GameState.portfolio.has(stock):
 			var legs := {}
 			FLOW.TRADING_SESSION.add_cash_legs(legs,book)
-			_expect(legs.get("borrowed")==2_000_000 and legs.get("fees")==-30_000 and legs.get("purchase")==-3_970_000, "broker credit cash legs")
-			_expect(GameState.money==6_000_000 and roundi(GameState.get_total_asset_value())==7_970_000, "credit inflated cash or equity")
-			_expect(FLOW.TRADING_SESSION.valid(JSON.parse_string(JSON.stringify(book)),1), "credit JSON roundtrip")
+			_expect(legs.get("borrowed") == 2_000_000 and legs.get("fees") == -30_000 and legs.get("purchase") == -3_970_000, "broker credit cash legs")
+			_expect(GameState.money == 6_000_000 and roundi(GameState.get_total_asset_value()) == 7_970_000, "credit inflated cash or equity")
+			_expect(FLOW.TRADING_SESSION.valid(JSON.parse_string(JSON.stringify(book)), 1), "credit JSON roundtrip")
 			var fake := book.duplicate(true)
 			fake.orders[0].margin_borrowed += 1
-			_expect(not FLOW.TRADING_SESSION.valid(fake,1), "invalid credit receipt accepted")
+			_expect(not FLOW.TRADING_SESSION.valid(fake, 1), "invalid credit receipt accepted")
 			_expect(not MetaProgression._check_title_condition("margin_called"), "credit alone earned a liquidation title")
-			_expect(_board_button(board, "buy:credit")==null and board._review_order_button.disabled, "mixed cash and credit")
+			_expect(_board_button(board, "buy:credit") == null and board._review_order_button.disabled, "mixed cash and credit")
+			var snapshot: Dictionary = GameState.serialize().duplicate(true)
+			GameState.start_new_game()
+			GameState.call("_restore_serialized_snapshot_exact", snapshot)
+			_expect(GameState.portfolio[stock].leveraged_amount == 2_000_000
+				and GameState.money == 6_000_000 and roundi(GameState.get_total_asset_value()) == 7_970_000,
+				"save restoration lost the collateral or counted borrowed money as income")
 			var quote: Dictionary = inv.sale_quote(stock, 0.25)
-			_expect(quote.principal==500_000 and quote.cost_won==500_000, "incorrect partial credit principal")
+			_expect(quote.principal == 500_000 and quote.cost_won == 500_000, "incorrect partial credit principal")
 			board._do_sell(0.25)
-			_expect(GameState.portfolio[stock].leveraged_amount==1_500_000 and FLOW.TRADING_SESSION.valid(board.get_session_summary().trade_book,2), "partial credit close")
+			_expect(GameState.portfolio[stock].leveraged_amount == 1_500_000 and FLOW.TRADING_SESSION.valid(board.get_session_summary().trade_book, 2), "partial credit close")
 			var cash: float = GameState.money
 			GameState.market_prices[stock]=36_000
 			inv._check_margin_calls()
@@ -725,7 +736,7 @@ func _check_credit_trade() -> void:
 			_expect(not GameState.portfolio.has(stock) and MetaProgression._check_title_condition("margin_called"), "forced sale did not unlock")
 			var mental: int = GameState.mental
 			inv._check_margin_calls()
-			_expect(GameState.mental==mental and GameState.money==cash, "double liquidation")
+			_expect(GameState.mental == mental and GameState.money == cash, "double liquidation")
 	board.queue_free()
 	inv.queue_free()
 	await get_tree().process_frame

@@ -48,6 +48,27 @@
     "zh-CN": "持仓总市值低于{amount}时，券商会强制卖出全部持股。你可能损失全部本金。",
     "zh-TW": "持股總市值低於{amount}時，券商會強制賣出全部持股。你可能損失全部本金。"
   },
+  "credit_balance": {
+    "ko": "증권사 신용 잔액",
+    "en": "Margin loans",
+    "ja": "信用取引の借入残高",
+    "zh-CN": "融资负债",
+    "zh-TW": "融資負債"
+  },
+  "credit_tag": {
+    "ko": "신용",
+    "en": "Margin",
+    "ja": "信用",
+    "zh-CN": "融资",
+    "zh-TW": "融資"
+  },
+  "credit_fee": {
+    "ko": "내 돈의 {rate}",
+    "en": "{rate} of your cash stake",
+    "ja": "自己資金の{rate}",
+    "zh-CN": "自有资金的 {rate}",
+    "zh-TW": "自有資金的 {rate}"
+  },
   "title": {
     "ko": "민준의 증권계좌",
     "en": "Minjun Securities",

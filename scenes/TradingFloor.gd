@@ -457,14 +457,14 @@ func _order_quote(side: String, ratio: float) -> Dictionary:
 		repaid = mortgage + mini(int(sale.get("principal", 0)), roundi(inv.sale_proceeds(gross)))
 		cash_change -= mortgage
 	else:
-		if side == "mortgage":
-			loan = mortgage_loan_for(spend)
-			gross += loan
 		if side == "credit":
 			loan = spend
 			gross += loan
 			fee = spend * MARKET.TRADING_SESSION.CREDIT_FEE
 		else:
+			if side == "mortgage":
+				loan = mortgage_loan_for(spend)
+				gross += loan
 			fee = inv.buy_fee(gross)
 	return {"asset": _selected, "side": side, "ratio": ratio, "gross": gross,
 		"fee": fee, "cash_change": cash_change, "loan": loan, "repaid": repaid, "balance": GameState.money, "sale": sale}
@@ -503,7 +503,9 @@ func _open_order(side: String, ratio: float) -> void:
 		_review_amounts.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	if side == "credit":
 		var limit := ceili(order.gross * MARKET.TRADING_SESSION.LIQUIDATION_FRACTION)
+		var basis := _word("credit_fee", {"rate":"%.1f%%" % (MARKET.TRADING_SESSION.CREDIT_FEE * 100)})
 		_review_amounts.text = _word("credit_loan", {"amount":_quote_price(order.loan)}) + "\n" \
+			+ _word("fee") + "  " + basis + "\n" \
 			+ _word("credit_warning", {"amount":_quote_price(limit)})
 		_review_amounts.add_theme_color_override("font_color", Readout.LOSS)
 	elif selling and order.sale.get("principal",0) > 0:
@@ -953,10 +955,18 @@ func _refresh() -> void:
 	Readout.entry(_hud, _word("net"), _quote_price(GameState.get_total_asset_value()), Readout.Brand.PAPER, 22)
 	Readout.entry(_hud, _word("cash"), _quote_price(cash), Readout.cash_color(cash), 22)
 	Readout.entry(_hud, _word("debt"), _quote_price(GameState.get_loan_total()), Readout.sign_color(-GameState.get_loan_total()), 22)
+	# Share credit is netted against that position and is not a bank loan.
+	var broker_debt := 0
+	for holding in GameState.portfolio.values():
+		broker_debt += roundi(holding.get("leveraged_amount", 0))
+	if broker_debt > 0:
+		Readout.entry(_hud, _word("credit_balance"), _quote_price(broker_debt), Readout.LOSS, 22)
 	_list_head.text = "%s    %d" % [_word("watch"), _asset_ids().size()]
 	_asset_title.text = _name_of(_selected)
 	var asset_tags: Array = DataRegistry.get_asset(_selected).get("tags", [])
 	_asset_scope.text = str(asset_tags.back()) if not asset_tags.is_empty() else ""
+	if _has_credit():
+		_asset_scope.text = _word("credit_tag")
 	_asset_scope.visible = not _asset_scope.text.is_empty()
 	var hist: Array = GameState.price_history.get(_selected, [])
 	var change := _quote_change(_selected) + "  " + _word("month_change") if hist.size() >= 2 else _word("no_history")
@@ -1403,6 +1413,8 @@ func _make_asset_row(aid: String) -> Button:
 	row.offset_right = -9
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var name_label := _label(_name_of(aid), 16, true)
+	if float(GameState.portfolio.get(aid, {}).get("leveraged_amount", 0)) > 0:
+		name_label.text += "\n" + _word("credit_tag")
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(name_label)
 	var numbers := VBoxContainer.new()
@@ -1467,7 +1479,8 @@ func _do_mortgage_buy(own: int, loan: int) -> void:
 
 
 func _do_buy(krw: int, mortgage: int = 0, credit := false) -> void:
-	if credit and (not _credit_open() or mortgage != 0 or krw < _min_invest(_selected, GameState.market_prices.get(_selected, 0.0))):
+	if credit and (not _credit_open() or mortgage != 0
+			or krw < _min_invest(_selected, GameState.market_prices.get(_selected, 0.0))):
 		return
 	if _has_credit() and FULL_STORY_FLOW.is_full_run():
 		return
