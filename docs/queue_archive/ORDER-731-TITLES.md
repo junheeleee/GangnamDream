@@ -251,3 +251,9 @@
 - 수정 전 18개 자동 저장을 읽고 다른 슬롯에 다시 저장해 불러왔다. 장부·대기 사건·이른 노출 검사 위반 18→0. 이 중 14개는 5개 언어로 본문과 두 선택의 결과를 불러와 70건 확인했다. `9990fb28c`의 `ProseRecallCheck`는 연인 조건에도 이별 표식이 들어가던 검사 자료를 분리했다. 실제로 사진을 본 과거 연애 판은 혼자 걷는다. 367건 중 30건은 주차별 읽기·사건 기록·사실 장부에 각각 남은 하트와 닫기 두 선택을 5개 언어로 대조했다. `c8502ef68`에서 문자 장면의 거처·위치 분류를 원장에 등록하고, 이별 함수 뒤의 설명을 날짜 함수 안으로 옮겼다. 이별 조건 검사가 주석까지 본문으로 읽던 문제를 확인했다. 두 검사 재실행 후 영향 검사 153종과 추가 검사 5종 통과. 근거는 로컬 `build/departure846/`에 있다.
 - **Claude 검수 요청.** `d54321111`의 `callback_daeun_deferred_silence`, `arc_daeun_year3_apart`, `callback_daeun_married_echo`, `arc_daeun_year5_apart`와 `locale/year_one_continuity.json`의 `busan_heart`·`busan_closed` 5개 언어. 친구가 올린 사진에 누른 하트와 앱을 닫은 밤을 구별한다. 민준이 적은 메모는 보내지 않는다. 제품은 `codex/titles-731`에서 검수 대기한다.
 - 다음은 85주 `arc_daeun_03_fork_hold_receipt`에서 토요일 두 시와 고향행 첫차 두 자리를 약속하는 두 선택이다. 86주 `arc_daeun_03b_date`는 둘의 첫 약속이라고 말한다. 1년 차에 같이 먹은 저녁, 85주에 정한 일과 순서가 맞는지 실제 선택별로 확인한다. 90주에 한 대답도 92주 이별과 104주 회상까지 대조한다.
+
+### 다은의 토요일 약속
+
+[~] 착수 — 2026-12-18. [사실 장부](../queue_active/ORDER-846.md)에서 읽은 선택으로 85주에 다은과 정한 토요일 두 시와 부산 첫차, 보내 줬을 때의 마지막 대화를 구별한다. 1년 차 저녁과 산책, 86주 포장마차와 87주 연락, 90주 대답과 92주 및 104주 회상이 서로 맞는지 확인한다. 동행·연락·연애가 이뤄졌다고 추정하지 않는다. 기존 저장의 미상 선택, 관계 판정과 비용은 유지한다.
+
+만지는 파일은 content/events{,_en,_ja,_zh-CN,_zh-TW}/{arc_daeun,callback_events_37}.json의 해당 사건, content/meta/{full_game_localization,story_rules,exposed_event_state_contracts}.json 및 관련 생성물, systems/YearTwoChoices.gd, locale/year_two_choices.json, 필요하면 systems/YearOneFilm.gd, tools/YearTwoFilmCheck.gd 등 관련 검사, CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 85주 편의점은 기존 T1 갈림길로 두 결정과 두 종이, 명찰, 야간 계산대와 다은의 표정을 이어 간다. 이후는 T2 관계 장면 및 짧은 회상으로 포장마차·집·거리·야간 배경과 기존 초상·환경음, 대사 화자와 연출을 맞춘다. 다섯 언어를 함께 고치고 Claude 검수 전 제품은 main에 넣지 않는다.
