@@ -168,6 +168,10 @@ func _check_summary_paths() -> void:
 	_assert_record_run("ten_lives", {}, ["five_lives", "ten_lives"], 9)
 
 func _check_story_titles() -> void:
+	const SEAL := preload("res://scenes/ui/TitleSeal.gd")
+	for title in MetaProgression.ALL_TITLES:
+		if not SEAL.MARKS.has(title.id):
+			_fail("missing language-independent seal for %s" % title.id)
 	_reset_progression()
 	MetaProgression.record_run({"ending_id": "mental_break"})
 	if MetaProgression.get_unlocked_titles().has("burnout_survivor"):

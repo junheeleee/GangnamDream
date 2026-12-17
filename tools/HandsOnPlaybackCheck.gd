@@ -38,7 +38,7 @@ func _activity(suite: String) -> void:
 
 
 func _watch_control(node: Node) -> void:
-	if not node is Control or node.get_script()==null: return
+	if not (node is Control or node is CanvasLayer) or node.get_script()==null: return
 	var path:=str(node.get_script().resource_path)
 	if path.begins_with("res://scenes/ui/"):
 		_surfaces.append(weakref(node))
@@ -47,11 +47,12 @@ func _watch_control(node: Node) -> void:
 func _pad_press(event: InputEvent) -> void:
 	if not event is InputEventJoypadButton or not event.pressed: return
 	for i in range(_surfaces.size()-1,-1,-1):
-		var widget:=_surfaces[i].get_ref() as Control
+		var widget:=_surfaces[i].get_ref() as Node
 		if widget==null:
 			_surfaces.remove_at(i)
 			continue
-		if not widget.is_visible_in_tree(): continue
+		if widget is Control and not widget.is_visible_in_tree(): continue
+		if widget is CanvasLayer and (not widget.visible or not widget.is_inside_tree()): continue
 		var path:=str(widget.get_script().resource_path)
 		_report_surface(path)
 		# The dispatch board is painted by WorkShift. It has no node.

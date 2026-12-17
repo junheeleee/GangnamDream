@@ -115,6 +115,24 @@ func _browse_trails(person: String) -> void:
 		_pick(193,SV.RETURN,0)
 	elif person!="": GameState.flags.daeun_romance_started=true
 	var room:=_room(200)
+	if person=="daeun":
+		await get_tree().process_frame
+		room.items.titles.grab_focus()
+		await _tap_pad(JOY_BUTTON_A)
+		var book:=room.get_node_or_null("TitleBook") as ROOM.TITLE_BOOK
+		_expect(is_instance_valid(book) and book.visible,"room to title book")
+		if is_instance_valid(book):
+			# Start on All even if the fixture has earned titles this run.
+			if book.tab!=0: await _tap_pad(JOY_BUTTON_LEFT_SHOULDER)
+			await _tap_pad(JOY_BUTTON_DPAD_DOWN)
+			_expect(book.tab==0 and book.index==1,"one title per press")
+			await _tap_pad(JOY_BUTTON_DPAD_RIGHT)
+			_expect(book.group==1 and book.index==0,"title category")
+			await _tap_pad(JOY_BUTTON_RIGHT_SHOULDER)
+			_expect(book.tab==1 and book.group==0,"title tab")
+			await _tap_pad(JOY_BUTTON_B)
+			await get_tree().process_frame
+			_expect(not room.has_node("TitleBook") and room.items.titles.has_focus(),"title return focus")
 	room.items.walk.pressed.emit()
 	var guide:=room.trip
 	if person=="daeun":
