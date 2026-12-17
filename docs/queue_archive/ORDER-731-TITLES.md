@@ -460,3 +460,9 @@
 - 일본어·중국어 UI 감사가 잡은 옛 문구 3개씩을 정리했다. 수락 기록 7건은 원장 안에서 보관 항목으로 옮겼다. 영향 검사 후보 125개 중 관련 61개를 선별했다. 근거는 `build/hyunsuVoice846`의 `compare.json`, `verified.json`, `pictures3.*`, `passed`다. Claude 검수 대상은 `locale/year_five_choices.json`의 `hyPhoto`부터 `hyFirstJob`까지 15개 키와 다섯 언어다. 검수 전 main에 합치지 않는다.
 
 다음은 상철이 내민 탄원서다. `followup.json`에서 229주에 서명한 여섯 판 가운데 네 판은 “그 일 이후 연락이 끊겼다”로 끝난다. 나머지 두 판과 답을 미룬 한 판은 모두 “필요하면 또 쓸 것이다”로 끝난다. 세 선택의 의미를 먼저 확인하고, 판결과 이후 연락을 임의로 정하지 않는다.
+
+### 신촌에서 상철에게 한 대답 · 2026-12-18
+
+[~] 착수 — [846](../queue_active/ORDER-846.md) F5·C6. 229주에 상철이 내민 탄원서에 서명한 판과 결정을 미룬 판이 인물 후일담에서 같은 대사로 끝난다. 3년 차에 상철이 사과하거나 아버지의 빚을 갚은 일, 상철의 소개를 이용하거나 진실을 묻지 않은 일, 거리를 둔 일을 5년 차 대답과 맞춰 본다. 거절, 미방문, 조기 종료, 구형 저장과 기록 충돌을 구분한다. 기존 수첩과 신호를 기다리는 장면은 유지하고 이후 연락이나 재판 결과를 덧붙이지 않는다.
+
+만지는 파일은 scenes/MainGame.gd, systems/YearFiveChoices.gd, locale/year_five_choices.json, tools/LifeReviewCheck.gd, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 사건 배치·판정, 경제, 업적, 기존 저장 형식과 다른 인물은 그대로 둔다. 다섯 언어 모두 Claude 검수 전까지 검수 브랜치에서 확인한다.
