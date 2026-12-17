@@ -1,8 +1,11 @@
 # WORK_LOG.md — 강남드림 작업 기록
 
+## 2026-12-18
+
+- [칭호](queue_archive/ORDER-731-TITLES.md) `7ac302981` 검수 전.
+
 ## 2026-12-17
 
-- [칭호](queue_archive/ORDER-731-TITLES.md) 수집 `f2636eea6` 검수 전.
 - [두 번째 판](queue_archive/ORDER-731-REPLAY-LATE.md) 10쌍·382건 `8c6da4dd1`. 종목명 `8c2303175`.
 - [후반 선택](queue_archive/ORDER-731-PATHS.md) 10판·1,920주 `6413352b0`, [원고](queue_archive/ORDER-731-PROSE.md) 310·[검수](queue_archive/ORDER-731-READ.md) 80곳 Claude 검수 대기.
 - [주말과 결말](queue_archive/ORDER-731-SUNDAY.md) 사진 4장·데모 10판·1,920주 일치. 본문 10종·결말 5종·화면 320건. 5년 차 투자 2판 75% 중복. 지연 영문 호칭 갱신.
