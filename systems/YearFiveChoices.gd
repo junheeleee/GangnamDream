@@ -95,6 +95,9 @@ static func quoted_choice(event: Dictionary, idx: int, original: String) -> Stri
 
 
 static func description(id: String, original: String) -> String:
+	const AFTER := preload("res://systems/AfterChoice.gd")
+	if id in [AFTER.FIFTH.COVER, AFTER.FIFTH.OFFER, AFTER.FIFTH.YEAR.PETITION]:
+		return AFTER.FIFTH.description(id, original, GameState.flags.get(AFTER.BOOK, {}))
 	if id==VISITS.RETURN:
 		var memory := preload("res://systems/MonthVisits.gd").memory()
 		if memory!="": return original+"\n\n"+memory

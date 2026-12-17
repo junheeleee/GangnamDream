@@ -6,6 +6,7 @@ const FILM := preload("res://systems/YearOneFilm.gd")
 const BUDGET := preload("res://systems/LivingBudget.gd")
 const THREAD := preload("res://systems/LifeThreads.gd")
 const FOUR := preload("res://systems/FourthYear.gd")
+const FIFTH := preload("res://systems/FifthPromises.gd")
 const BOOK := "after_choice_v1"
 const MORNING_EVENT := "story_four_year"
 const HOME := "current_housing"
@@ -88,6 +89,7 @@ static func _vacancy() -> bool:
 static func scene(week: int) -> Dictionary:
 	if week != GameState.turn or GameState.is_game_over or week < 49: return {}
 	var day: Dictionary = THREAD.scene(week, GameState.flags.get(BOOK, {}))
+	if day.is_empty() and week >= 207: day = FIFTH.scene(week, GameState.flags.get(BOOK, {}))
 	if day.is_empty(): day = _day(week)
 	if day.is_empty() or GameState.flags.get(BOOK, {}).has(day.id): return {}
 	return day
@@ -375,6 +377,8 @@ static func commit(week: int, key: String, option: int) -> String:
 		next = text("short_0") + "\n\n" + text("short_confirm") + "\n\n" + text("short_pay") + "   " \
 			+ BUDGET.won(preload("res://systems/CareerLife.gd").starting_salary(DataRegistry.get_job("job_01")))
 		record["pending"] = true
+	elif key in FIFTH.KEYS:
+		next = FIFTH.result(day, option, record)
 	elif key in THREAD.STEPS:
 		next = THREAD.result(day, option, record)
 	elif key in [FOUR.PLAN, FOUR.ACT, FOUR.RETURN]:
