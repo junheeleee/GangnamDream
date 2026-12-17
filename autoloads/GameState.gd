@@ -2341,6 +2341,13 @@ const JAEHYUK_CHOICE_FACT_FLAGS := [
 	"jaehyuk_reported", "took_high_road", "jaehyuk_exploited",
 	"jaehyuk_partnered", "jaehyuk_scammed", "jaehyuk_trusted_fully", "jaehyuk_partial", "jaehyuk_refused",
 ]
+# These invitations also run on the friendship path. Their "close" effect
+# is a floor for a friend, not a breakup for a couple.
+const DAEUN_SHARED_INVITATIONS := {
+	"arc_daeun_05_together": [0, 1],
+	"arc_daeun_year3_together": [0, 1, 2],
+	"arc_daeun_year4_together": [0],
+}
 const DAEUN_CHOICE_SEPARATION_FLAGS := [
 	"daeun_let_her_go", "daeun_breakup_accepted", "daeun_breakup_begged",
 	"daeun_let_drift", "daeun_asked_finally", "daeun_romance_blocked",
@@ -2740,7 +2747,13 @@ func apply_choice(event, authored_choice) -> bool:
 	# 스토리 인물 관계 변화 (cast_effects)
 	# 예: "cast_effects": { "jiyeon": { "affinity": 10, "stage": "interest", "met": true } }
 	for person_id in choice.get("cast_effects", {}):
-		apply_cast_effect(str(person_id), choice["cast_effects"][person_id])
+		var cast_effect: Dictionary = choice["cast_effects"][person_id]
+		if person_id == "daeun" and receipt_choice_index in DAEUN_SHARED_INVITATIONS.get(event.get("id"), []) \
+				and cast_effect.get("stage") == "close" and get_cast_stage("daeun") in ["lover", "together"] \
+				and VISITS.daeun_live():
+			cast_effect = cast_effect.duplicate()
+			cast_effect.erase("stage")
+		apply_cast_effect(str(person_id), cast_effect)
 	# 결정적 기회 — 큰 베팅 (인물이 제공하는 30억 경로의 핵심)
 	if choice.has("opportunity"):
 		_resolve_opportunity(choice["opportunity"])
@@ -5655,6 +5668,46 @@ func serialize():
 		"peak_asset": peak_asset,
 	}
 
+# Old slots can contain "close" after a date. Require the actual romantic
+# choice first and a later invitation that used to overwrite it. A seen
+# flag, a gallery unlock or the date on the calendar cannot prove either.
+func _daeun_choice_week(id: String, indices: Array) -> int:
+	var row: Dictionary = story_facts.get("scenes", {}).get(id, {})
+	var week: Variant = row.get("last_week")
+	var index: Variant = row.get("choice")
+	if not (week is int or week is float) or not (index is int or index is float):
+		return 0
+	if not is_finite(week) or week < 1 or week > turn or int(week) != week \
+			or not is_finite(index) or int(index) != index or int(index) not in indices:
+		return 0
+	return int(week)
+
+
+func _restore_daeun_after_invitation() -> void:
+	var daeun: Variant = cast.get("daeun")
+	var jiyeon: Variant = cast.get("jiyeon", {})
+	if not daeun is Dictionary or daeun.get("stage") != "close" or not is_same(daeun.get("met"), true):
+		return
+	if not jiyeon is Dictionary or jiyeon.get("stage") in ["lover", "honest_together"] \
+			or VISITS.any_flag(["jiyeon_romance_started", "jiyeon_lovers_acknowledged", "jiyeon_together"]) \
+			or VISITS.daeun_ended():
+		return
+	var started := 0
+	if is_same(flags.get("daeun_romance_started"), true):
+		started = maxi(_daeun_choice_week("arc_daeun_04b_future", [3]),
+			_daeun_choice_week("arc_daeun_y5_feelings", [0]))
+	if is_same(flags.get("daeun_married"), true):
+		started = maxi(started, _daeun_choice_week("arc_daeun_proposal_answer", [0]))
+	if started == 0 or _daeun_choice_week("arc_daeun_y5_feelings", [1]) > 0:
+		return
+	for id in DAEUN_SHARED_INVITATIONS:
+		if _daeun_choice_week(id, DAEUN_SHARED_INVITATIONS[id]) > started:
+			cast = cast.duplicate()
+			cast.daeun = daeun.duplicate()
+			cast.daeun.stage = "lover"
+			return
+
+
 func load_from_dict(data):
 	# Missing legacy identity keys must never inherit the previously loaded slot.
 	# Sanitize them before the generic allowlisted assignment, then migrate below.
@@ -5773,6 +5826,8 @@ func load_from_dict(data):
 	# 구버전 세이브 호환 — cast 없으면 기본값 채움
 	if cast == null or cast.is_empty():
 		cast = _default_cast()
+	if data.get("cast") is Dictionary and data.get("flags") is Dictionary and data.has("turn"):
+		_restore_daeun_after_invitation()
 	# 구 저장은 자동 반복 점수와 직접 행동 점수를 구분할 수 없다. 확정된
 	# 레거시 경로만 보존하고, 미확정 점수는 새 증거 버전에서 fail-closed로 시작한다.
 	_normalize_loaded_tendency_identity(data, saved_tendency_evidence_version)

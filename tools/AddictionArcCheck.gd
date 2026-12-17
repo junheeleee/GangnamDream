@@ -227,7 +227,49 @@ func _check_mirror_partner() -> void:
 			stage.set("_gallery_replay_snapshot", {"selector_matches": {event.id: selectors}})
 			_expect(rendered == stage.call("_resolved_story_description", event), "mirror replay changed " + locale + "/" + scenario)
 			played += 1
+		_check_daeun_invitations(stage, event, locale)
 	stage.free()
 	GameState.call("_restore_serialized_snapshot_exact", saved)
 	LocaleManager.set_language(lang)
-	print("ADDICTION_MIRROR_ROUTE cases=%d locales=5" % played)
+	print("ADDICTION_MIRROR_ROUTE cases=%d locales=5 invitations=105" % played)
+
+
+func _check_daeun_invitations(stage: Control, mirror: Dictionary, locale: String) -> void:
+	var weeks := {"arc_daeun_05_together": 98, "arc_daeun_year3_together": 102, "arc_daeun_year4_together": 162}
+	var first: Dictionary = DataRegistry.find_event("arc_daeun_04b_future")
+	var goodbye: Dictionary = DataRegistry.find_event("arc_daeun_ghost")
+	var key := "gambling_partner:daeun"
+	for id in weeks:
+		var invitation: Dictionary = DataRegistry.find_event(id)
+		for index in invitation.choices.size():
+			var choice: Dictionary = invitation.choices[index]
+			var original := choice.duplicate(true)
+			for path in ["lover", "friend", "apart"]:
+				GameState.start_new_game()
+				GameState.flags.clear()
+				GameState.cast.clear()
+				GameState.turn = 90
+				GameState.apply_choice(first, first.choices[0 if path == "friend" else 3])
+				if path == "apart":
+					GameState.apply_choice(goodbye, goodbye.choices[0])
+				GameState.turn = weeks[id]
+				var label := "%s/%s/%s/%d" % [locale, path, id, index]
+				var expected: bool = path == "lover"
+				var affinity := GameState.get_cast_affinity("daeun")
+				var gain := int(original.cast_effects.daeun.affinity)
+				_expect(GameState.apply_choice(invitation, choice), "invitation rejected " + label)
+				_expect(choice == original and GameState.get_cast_affinity("daeun") == clampi(
+					affinity + gain, -100, 100), "invitation effects changed " + label)
+				if path != "apart":
+					_expect(GameState.get_cast_stage("daeun") == ("lover" if expected else "close"),
+						"wrong stage after invitation " + label)
+				stage.set("_read_only_replay", false)
+				var text: String = stage.call("_resolved_story_description", mirror)
+				var matches: Array = stage.call("_live_gallery_selector_matches", mirror)
+				_expect(matches.has(key) == expected and text.contains(
+					mirror.description_memory_if_known[key]) == expected, "mirror after invitation " + label)
+				GameState.flags.clear()
+				GameState.cast.clear()
+				stage.set("_read_only_replay", true)
+				stage.set("_gallery_replay_snapshot", {"selector_matches": {mirror.id: matches}})
+				_expect(text == stage.call("_resolved_story_description", mirror), "invitation replay " + label)
