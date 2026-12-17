@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [다은 교제](queue_archive/ORDER-731-TITLES.md) `7ab8a65fa`.
+- [다은 교제·결말](queue_archive/ORDER-731-TITLES.md) `155e73c2b`.
 
 ## 2026-12-17
 
