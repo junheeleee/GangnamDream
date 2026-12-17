@@ -322,3 +322,9 @@
 - 옛 저장 24개를 각 언어로 불러와 다른 칸에 저장한 뒤 다시 읽었다. 120건에서 장면 이력과 읽음 기록, 소지금과 주거, 본문 및 선택 결과를 검사했다. 별도 조건 시험으로 98주 친구·연인과 미거래·전량 매도·보유를 조합한 30건, 진입 뒤 매도와 옛 저장, 밥상·첫날밤 4장면과 방문 이력 4종의 80건을 확인했다. 저장 뒤 원가가 70000에서 70000.0으로 읽히는 등 값이 같은 경우에만 검사에서 정수·실수 표현을 허용했다. 수량·가격·나머지 항목과 값은 그대로 대조한다.
 - 60개월 분량표의 3년 차 시작 부분만 한국어 124자·6단락 늘었다. 선택 수와 기존 분량 지적 24건은 그대로다. 심의 분류는 달라지지 않았다. 자동 실행으로 화면의 가독성이나 사람의 감상은 판단하지 않았다. 근거는 `build/supper846`의 `report-final`, `results.json`, `three-proof`, `finaltext.*/out`, `after.*/out`, `family.*/out`이다.
 - 다음 문제도 별도 세 판에서 재현했다. `beforeRainoffice`와 `beforeRainpause` 모두 149주 다은이 강남 회사에 취직한 뒤 197주에는 다시 편의점 근무복 차림으로 찾아와 점장과 근무표 얘기를 한다. `beforeRainearly`의 116주에는 아직 취직 전이었다. `build/supper846/rain.json`에 당시 문단과 복장, 조건을 남겼다. 명함을 받은 사실과 카페 약속 여부를 같은 조건으로 쓰지 않는다.
+
+### 강남 회사 명함과 비 오는 밤 · 2026-12-18
+
+[~] 착수 — [846](../queue_active/ORDER-846.md) F3·C6. 149주 명함 사진, 강남 카페 약속과 방문, 취직 전후에 도착한 다은의 비 오는 밤을 고친다. 취직은 두 답에 공통이고 카페 제안과 만남은 별개다. 116주와 197주는 재현 시점이며 시기에 따라 직장을 추정하지 않는다. 관계의 정점인 비 오는 밤은 기존 방, 빗소리, 초상 연기와 결정 뒤 아침을 잇고, T2 명함·카페는 메시지의 발신 장소와 민준이 답하는 장소를 구별한다. 누가 먼저 말을 꺼낼지, 묻지 않고 기다릴지, 거리와 약속을 어떻게 정할지는 플레이어에게 남긴다. 호감·시간·보상·연애 조건은 유지한다.
+
+만지는 파일은 content/events{,_en,_ja,_zh-CN,_zh-TW}/{arc_daeun_romance,arc_daeun_extension,callback_events_39}.json의 해당 사건, content/meta/{full_game_localization,scene_presuppositions,story_rules,exposed_event_state_contracts,release_content_inventory}.json 및 관련 분량·연출·심의 생성물, 필요시 scenes/StoryMode.gd, autoloads/{ImageRegistry,MetaProgression}.gd, systems/YearThreeChoices.gd, tools/{StoryBackgroundContextCheck,GalleryReplaySnapshotCheck}.gd 및 관련 대사·화면 검사, CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 기존 저장과 회상, 5언어와 두 선택을 확인한다. Claude 최종 검수 전 main에는 기록만 반영한다.
