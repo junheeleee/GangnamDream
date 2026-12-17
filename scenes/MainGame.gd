@@ -22467,10 +22467,15 @@ func _ending_add_finale_stage(parent: VBoxContainer, shot: Dictionary = {}) -> v
 	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(canvas)
 	var art := _ending_cg_path
-	var title: String = _fmt(str(_ending_data.get("title", _tr("엔딩", "Ending"))))
+	var title: String = _fmt(str(_ending_data.get("finale_title",
+			_ending_data.get("title", _tr("엔딩", "Ending")))))
 	if _ending_finale_beat_index < _ending_work.get("beats", []).size():
 		art = ImageRegistry.get_background(_ending_work.images[_ending_finale_beat_index])
 		title = _ending_work.titles[_ending_finale_beat_index]
+	elif _ending_id == "with_daeun":
+		# A deferred proposal can leave a job title on the review even
+		# before the player picks a notebook page. This is Daeun's scene.
+		title = _fmt(str(EndingSystem.get_ending(_ending_id).get("title", title)))
 	elif _ending_finale_beat_index == _ending_work.get("beats", []).size() \
 			and YEAR_FIVE.dating_ending(_ending_id) and not YEAR_FIVE.jiyeon_talk().is_empty():
 		art = ImageRegistry.get_background("cafe")

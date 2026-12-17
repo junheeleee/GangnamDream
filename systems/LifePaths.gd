@@ -361,6 +361,9 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 		if neutral or ending.id in ["with_daeun","jiyeon_man","late_call","sangchul_reckoning",
 				"career_climber","early_retirement","writer","reputation_legend","investment_master","stable_success"]:
 			if not neutral and ending.get("title","") != "" and ending.title != title(chosen):
+				# A pinned page names the notebook and the run. The separate
+				# scene that follows still has its own localized heading.
+				ending["finale_title"] = ending.title
 				work.aftermath.append(line("otherTitle") % ending.title)
 			ending.title = title(chosen)
 		# Leave living costs in the ledger so the selected answer closes the notebook.

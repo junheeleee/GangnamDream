@@ -1876,11 +1876,11 @@
     "zh-TW": "我關掉通知，寫上拆封日期。"
   },
   "tradeEnd0Title": {
-    "ko": "붉은 날까지",
-    "en": "Even the Red Days",
-    "ja": "赤い日まで",
-    "zh-CN": "连同亏损日",
-    "zh-TW": "連同虧損日"
+    "ko": "손실까지 공개한 매매 일지",
+    "en": "Trading Log, Losses Included",
+    "ja": "損失も公開した売買日誌",
+    "zh-CN": "亏损也公开的交易日记",
+    "zh-TW": "連虧損也公開的交易日誌"
   },
   "tradeEnd1Title": {
     "ko": "봉인한 매매장",

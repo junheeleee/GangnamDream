@@ -736,6 +736,7 @@ func _check_paths() -> void:
 			var work := GameState.CAREER_AFTERWORD.read()
 			var edition := REVIEW.edition({"id":"ordinary_life","title":"initial"},work)
 			_expect(edition.title == PATHS.title(trade) and edition.id == "ordinary_life" and work.beats[0]==PATHS.line(PATHS._page(trade)+"After"),"route echo")
+			_expect(not edition.has("finale_title"), "ordinary ending lost its notebook heading")
 		reset_life(53)
 		GameState.money = 8200000
 		var assets: float = GameState.get_total_asset_value()
@@ -780,6 +781,8 @@ func _check_paths() -> void:
 		var paired := REVIEW.edition({"id":"jiyeon_man","title":"relationship","description":"original"},work)
 		_expect(work.get("keepsake","")==PATHS._page(PATHS._chosen()),"lost photo")
 		_expect(paired.title == PATHS.title(PATHS._chosen()) and paired.description=="original" and paired.id=="jiyeon_man","relationship masked chosen page")
+		_expect(paired.get("finale_title") == "relationship" and work.titles[work.get("keepsake_index", 0)] == paired.title,
+			"notebook heading replaced the couple's closing scene " + lang)
 	LocaleManager.set_language("ko")
 	print("LIFE_PATHS_CHECKED languages=5 industries=3 alternatives=3")
 
