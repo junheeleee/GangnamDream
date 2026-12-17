@@ -1164,7 +1164,7 @@ static func _ledger_for_profile(profile_id: String) -> Dictionary:
 static func _ledger_for_state(state: Dictionary) -> Dictionary:
 	var raw_entry: Variant = state.get("entry", {})
 	if raw_entry is Dictionary and not (raw_entry as Dictionary).is_empty():
-		var ledger := _ledger_for_profile(str((raw_entry as Dictionary).get("profile_id", "")))
+		var ledger: Dictionary = _ledger_for_profile(str((raw_entry as Dictionary).get("profile_id", "")))
 		if state.get("receipts", {}).has(JIYEON_OUTBOUND):
 			return _addressed(ledger, JIYEON_OUTBOUND)
 		return ledger

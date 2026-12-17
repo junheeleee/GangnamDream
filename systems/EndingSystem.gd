@@ -202,9 +202,6 @@ func chapter5_finale_outbound_coda(
 		canonical, "outbound")
 	var event_id := str(receipt.get("event_id", ""))
 	var coda_by_choice: Dictionary = {}
-	# A personal message has its own localized card in YearFiveChoices.
-	# Never add the Minseo or Daeun response on top of it.
-	if event_id == CHAPTER5_FINALE_ROUTE.JIYEON_OUTBOUND: return {}
 	if event_id == "arc_y5_final_week_daeun_outbound":
 		coda_by_choice = CHAPTER5_FINALE_OUTBOUND_CODA_BY_CHOICE
 	elif event_id == "arc_y5_final_week_general_people_outbound":

@@ -17,6 +17,7 @@ func _ready() -> void:
 	_saturday()
 	_check_threads()
 	_night_calls()
+	_jiyeon_week()
 	_continuity()
 	_promises()
 	_routes()
@@ -453,3 +454,64 @@ func _petition_call() -> void:
 				_expect(P.notes(saved).is_empty(),"contradictory petitions")
 	GameState.event_log.clear()
 	for flag in P.YEAR.PETITION_FLAGS: GameState.flags.erase(flag)
+
+func _jiyeon_week() -> void:
+	const FOUR := preload("res://systems/YearFourChoices.gd")
+	const FIVE := preload("res://systems/YearFiveChoices.gd")
+	const DINNER := "arc_y4_family_partner_collision_jiyeon"
+	var old := LocaleManager.language
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		DataRegistry.reload()
+		for dinner in 3:
+			for reply in 2:
+				GameState.start_new_game()
+				GameState.turn = 168
+				GameState.event_log.append(_applied(DINNER,167,dinner))
+				var day := AFTER.scene(168)
+				if dinner == 0:
+					_expect(day.get("id") == "reply_jiyeon", "Busan call missing")
+					_expect(AFTER.commit(168,"reply_jiyeon",reply) == AFTER.text("reply_jiyeon_"+str(reply)), "wrong caller")
+					_cold_load()
+					_expect(AFTER.scene(168).is_empty(), "repeated call")
+				else:
+					_expect(day.is_empty(), "no shared table")
+				GameState.turn = 169
+				var lunch: String = AFTER.scene(169).get("text","")
+				_expect((AFTER.text("reply_next") in lunch) == (dinner != 2), "soup without dinner")
+				for ix in 2:
+					_expect((AFTER.text("reply_next_jiyeon"+str(ix)) in lunch) == (dinner == 0 and ix == reply), "wrong train memory")
+		for id in [FOUR.SEOUL, FOUR.SEOUL_GAP]:
+			var data: Dictionary = DataRegistry.find_event(id)
+			var responses: Array = ["borrow0","borrow_offer","who_signed"] if id == FOUR.SEOUL_GAP else ["borrow_solo","borrow_wait","who_signed","borrow_offer"]
+			_expect(data.choices.size() == responses.size(), "name paper count")
+			for ix in responses.size():
+				GameState.start_new_game()
+				GameState.turn = 177
+				GameState.money = 10000000
+				var choice: Dictionary = data.choices[ix]
+				var original: String = choice.result_text
+				_expect(GameState.apply_choice(data,choice), "filed response rejected")
+				_cold_load()
+				var record := FIVE.receipt(id,177)
+				_expect(record.get("choice_index") == ix and GameState.money == 10000000, "filing paid cash or lost decision")
+				var filed: bool = responses[ix] == "borrow_offer"
+				var expected := FOUR.terms(1) if filed else (FOUR.terms(0) if responses[ix] == "borrow_solo" else {})
+				_expect(record.get("contract_terms",{}) == JSON.parse_string(JSON.stringify(expected)), "wrong terms "+id+" "+str(ix)+" "+str(record.get("contract_terms")))
+				_expect(FOUR.result(id,ix,original) == original, "lost Seoul dialogue")
+				GameState.turn = 178
+				_expect(AFTER.text(responses[ix]) in AFTER.scene(178).get("text",""), "wrong paper next day")
+				GameState.turn = 220
+				_expect((FIVE.earlier_paper() == FIVE.line("old_counter")) == filed, "copy became filed proposal")
+		GameState.start_new_game()
+		GameState.turn = 181
+		var bill: Dictionary = DataRegistry.find_event("arc_y4_bill_night_jiyeon")
+		GameState.money = 487299
+		_expect(not GameState._chapter4_bill_payment_available(bill,bill.choices[0]), "short by one won")
+		GameState.money += 1
+		_expect(GameState.apply_choice(bill,bill.choices[0]) and GameState.money == 0, "exact payment")
+		_cold_load()
+		GameState.money = 1000000
+		_expect(not GameState._chapter4_bill_payment_available(bill,bill.choices[0]), "already paid")
+	LocaleManager.set_language(old)
+	DataRegistry.reload()

@@ -677,6 +677,8 @@ def run_self_test() -> None:
     var partner_id := _romance_partner_id()
     if partner_id == "daeun":
         return daeun_id
+    if not jiyeon_id.is_empty() and preload("res://systems/JiyeonSpeech.gd").close_now():
+        return jiyeon_id
     return unattached_id
 func next(): pass\n''')
     model_source = '''def chapter_four_causal_event(S):
@@ -693,24 +695,27 @@ func next(): pass\n''')
         if f.get("arc_y4_three_promises_missed_father"):
             unattached_id = "arc_y4_family_table_missed"
         return chapter_four_relationship_event(
-            S, "arc_y4_family_partner_collision", unattached_id)
-def chapter_four_relationship_event(S, daeun_id, unattached_id):
+            S, "arc_y4_family_partner_collision", unattached_id, "arc_y4_family_partner_collision_jiyeon")
+def chapter_four_relationship_event(S, daeun_id, unattached_id, jiyeon_id=""):
     partner_id = chapter_four_partner_id(S)
     if partner_id == "daeun":
         return daeun_id
+    if jiyeon_id and jiyeon_close(S):
+        return jiyeon_id
     return unattached_id
 def next(): pass
 '''
     members = chapter4_body_chain_members(body_events, body_source, model_source)
-    if len(members) != 6:
-        raise AssertionError("receipt chain must contain exactly its six runtime roots")
+    if len(members) != 7:
+        raise AssertionError("receipt chain must contain exactly its seven runtime roots")
     mutations = []
     missing = copy.deepcopy(body_events)
     missing.pop("arc_y4_body_witness_hyunsu")
     mutations.append((missing, body_source))
     for event_id, index in (("arc_36_body_signal", 0),
                             ("arc_y4_body_witness_hyunsu", 2),
-                            ("arc_y4_family_table_missed", 1)):
+                            ("arc_y4_family_table_missed", 1),
+                            ("arc_y4_family_partner_collision_jiyeon", 2)):
         damaged = copy.deepcopy(body_events)
         damaged[event_id]["choices"][index]["flags"] = []
         mutations.append((damaged, body_source))
