@@ -62392,32 +62392,32 @@
         "target_sha256": "9928661de4f2c176df9cea02b65dceddb924dabc0e51b0f345164e726a070696"
       },
       "endings:with_daeun:/description": {
-        "source_sha256": "f8f1a1c8d0d2df8a1ea65266c08dca54bdc597f1d5fd0af5e46182043b948130",
-        "target_sha256": "0a62c2cf1f05bc1ae3d838d2a5b9622bfd7e8122bf68cfe637730387fdbce507"
+        "source_sha256": "e74c9cc396046f51c7a7bf9de60fae5d669b93c9a3b0efe36855ddcc071e78dd",
+        "target_sha256": "06f09ecf96ebd027a40a45e2ca9b22160a5ff3708cd21c79e1d8c28abc8050d1"
       },
       "endings:with_daeun:/description_if_known/beat_addiction": {
-        "source_sha256": "76138ad1aa179ab5f1006520adca2b00ea2588334303c20da56b891c541cb2ba",
-        "target_sha256": "d6e12e59c1335737a72e1481a8e80c4d2182f10f5165d38e9f64090a19abfd5b"
+        "source_sha256": "e926ad65fe2787d641fa7e3355029fb990c8b6298fbb47e767c07f54e2671bef",
+        "target_sha256": "4a64b668f7cd7dda67cc40068a10cf3f2b3b7b5f9399d4dfaba8cd95f6b3968d"
       },
       "endings:with_daeun:/description_if_known/daeun_final_together": {
-        "source_sha256": "2ec45146cd0675f8204ab772f7bcb56da8098cae41ea53dc3d316aec9b627c1d",
-        "target_sha256": "6c0a8a14f9bc81e55816a2ba970fd4bfd8e44fe876e782848238c27f90514050"
+        "source_sha256": "a0ae87e3eb0dd291608053f39468094eff67025834a15948c6d7894defacb0a5",
+        "target_sha256": "34221059d725af99ed2e8f632cb665eefae84f5dd1cc503a2b07965da60abfef"
       },
       "endings:with_daeun:/description_if_known/daeun_married": {
-        "source_sha256": "90ad5f62442205afb0b48725250cd97e15279ffded8ff7111d186c89d63f7ab3",
-        "target_sha256": "f672d7b3e9e7e42a390f03f057e34b4eb08922002e7f1de75d1a681e5a8a76fe"
+        "source_sha256": "34c6ca17167d3ef6cf1bc546ff45f42ca358582274d558ac0a313324dfc75ba5",
+        "target_sha256": "5019a7ef3f466ef3ba846ec9da2d3a1d4111d66f58c3b7afe2042a138e141e8a"
       },
       "endings:with_daeun:/description_if_known/father_reconciled": {
-        "source_sha256": "b216d3fb329523275a923b1eeac9bce8ec92e4cd40b90c99fa765d4fdb1c7d71",
-        "target_sha256": "a5265c5019abbcf7e4f32755f5e3c88edf8765729f2cc1d059b3ea45e1a817b9"
+        "source_sha256": "6f275a5779cff9093394a3b9daebc423f0515199cdc419b2baec4f9db78e6609",
+        "target_sha256": "c9557fd1e4ffe574df8e207fbf701ff492652fd2eacea257a0408858e40f323b"
       },
       "endings:with_daeun:/description_if_known/told_parents_later": {
-        "source_sha256": "7bc9919b3c7f5efae1b600bb0c968a7691de22c3dfe5c7120baf1575ef9d6d49",
-        "target_sha256": "a2f3070b1cfc5a8c2c59d7f39002b08a185b4beed2aae2eb69798dfcbef865fc"
+        "source_sha256": "8381acd18cee1446443c8173e08afd5268206fee0158c70459fc64f53fff731a",
+        "target_sha256": "5ec0edaf6040ee6e2773b38c68c2dc812128f37eda40c394b9eaeca5f87e9c4e"
       },
       "endings:with_daeun:/description_if_known/went_blind_date": {
-        "source_sha256": "3ee86a156bc36dda86ff246be355fe98f7cf8d5d4a4a97217bc9355fcf6ff9a6",
-        "target_sha256": "889fbd41b05c9a3262b9b795be29afba75c5fa24d1499ab4843ecd5c4b55a02f"
+        "source_sha256": "208334ff21982aec4ae9109a5efc4aaa48008f3ee7bcc6463110491c18262951",
+        "target_sha256": "40bb7ac6ea74cf0cd2c7ce852fbdfbadbdc113f4692aaf4b24f78907eb28cb98"
       },
       "endings:with_daeun:/title": {
         "source_sha256": "81863da30d4b413952ab287447e21c29ee1e3108397fdffe2038465c59502847",
@@ -113391,10 +113391,6 @@
         "source_sha256": "fd300b1ebe5f7054e78bf6255a10ea4630333a77d966d246d7447edfddd4d990",
         "target_sha256": "5a34bca704e673f6f5eee819cabc98c700f2593a22b4c21ec3a70087d2cede63"
       },
-      "ui:칭호: 「%s」  %s:/칭호: 「%s」  %s": {
-        "source_sha256": "1c84824da6e11b6ec38389446599febb94fd9ce7d8dd446fd92fd1f7c0fe7270",
-        "target_sha256": "6cd224dc139d1c45dcf7d4e5a22df2d1e74a14c641995cff9e72b93b259f322d"
-      },
       "ui:크레딧 뒤로:/크레딧 뒤로": {
         "source_sha256": "3209412eaac8c1dfc073bcb70c86a08cb6d0d2aa9f661de561baa608fa9b5056",
         "target_sha256": "de528530fb57ff56c5d467de29dfffc8fdb7d996c1351100ab1de3a034cc8c99"
@@ -114063,25 +114059,9 @@
         "source_sha256": "320a5143e809406a9426b741e0f2b5ae0c2cd453c1db23599fc98ba6aaa3fb7d",
         "target_sha256": "1397cac71d424ee9d2d023e975ce3f5b4b281130aafe8bfdc958e98f07e3349b"
       },
-      "ui:메타:/메타": {
-        "source_sha256": "79b56dd6b2decee8f96bd2b1bd3e731ec4340b0415409aeab5374aec23b3f956",
-        "target_sha256": "07510e31ec75d3bce909461224d34b12cb670b439825e2ed17aeb05706d56e81"
-      },
       "ui:미니게임:/미니게임": {
         "source_sha256": "feba7a0381a7213c93ca13bafdfd913f6db61982467ea540063eaa213e05d96c",
         "target_sha256": "d95970f8916619968d66692045023e22cd249cba554c5f14e657513dc70b85f3"
-      },
-      "ui:미발견 칭호:/미발견 칭호": {
-        "source_sha256": "40486961832722c1fec4e5298637daa263f44d904990144d1c2172a954ce785a",
-        "target_sha256": "e1c2249fc6e7c04c562d46e488d4db1a65f9c903114185e5c8b3c3295ca1e30f"
-      },
-      "ui:미발견:/미발견": {
-        "source_sha256": "37e579217368f26e247e6419c722e893c0cfaf856b88c518e809169096915f79",
-        "target_sha256": "1c8cbfb552c451ab3cf552fa7dd01fd286dcd01ccf36a0ce9b30e017da1838f1"
-      },
-      "ui:성향:/성향": {
-        "source_sha256": "e2d84042c488075a19603123587efd034c889118780c0c7d6b6a9b3aecc8ad2b",
-        "target_sha256": "a8c494ac2a2157b5fa630c41798b9ae1caa769fb8f456e829a256e632726b89f"
       },
       "ui:이야기:/이야기": {
         "source_sha256": "541f50965ccc95d37f6f4f032df606f7885e5e2c470aac836240906e2b27fd66",
@@ -114118,14 +114098,6 @@
       "ui:투자:/투자": {
         "source_sha256": "fb5770a56a48cd0365625aba2c621cbc563e533219f93221b0964af69ef938bc",
         "target_sha256": "3e94ddbbe1389709f8cbaa346c71aa3eedc90558b321a5b7a5fa38bf4745c55c"
-      },
-      "ui:해금 %d / %d  —  플레이를 거듭할수록 칭호가 늘어납니다.:/해금 %d ~1 %d  —  플레이를 거듭할수록 칭호가 늘어납니다.": {
-        "source_sha256": "55e5483439d57fdd162a348c6a851b170930c0f4357ef01c635758b9a0986f91",
-        "target_sha256": "c72c52af594290e984111f918344119a7f71749de5d079e578cf0732b6010ef3"
-      },
-      "ui:획득:/획득": {
-        "source_sha256": "896342e2889db7f7d9c82bde011bdd9f90780965d5f19e18133849790d3ffe48",
-        "target_sha256": "2d6835e4e62029da40fecfa6bebb378303183d9c4a4fa4644bcd1862269756cc"
       },
       "ui:희귀:/희귀": {
         "source_sha256": "cb0665fd003fb62516cdf3d82b7bb6336102b393afd8c751f0dc2ea66862f1b5",
@@ -115043,9 +115015,9 @@
         "source_sha256": "8842c466f77f827d4ca9af9c6834cb57f6ffe472decc34c928e4afe8b87f3029",
         "target_sha256": "05eaa16524d33e9b681e1e2b40172bff43c7285182a7de6118e7ccf626537a9d"
       },
-      "ui:다 잃었다고 말했을 때, 아버지는 「내려와서 밥이나 먹자」고만 하셨다.:/다 잃었다고 말했을 때, 아버지는 「내려와서 밥이나 먹자」고만 하셨다.": {
-        "source_sha256": "ccb181301e209cd718cb3b797e03aeda3e5ffcf3aa894ffda6f9dae91bcc8ef3",
-        "target_sha256": "f00593dcdf9f37ff9d25864dd9218321a8e24a12915f685ae92e8f443905a5eb"
+      "ui:아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.:/아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.": {
+        "source_sha256": "b74ae216b3d96058e4cf6bb44f74f356e3ac514da09c311a7a9763c4ff958245",
+        "target_sha256": "03f7e09467e03a1bfb863d3d77caedaa4661a333a56c55f3cdf7ada54acf6a19"
       },
       "ui:아버지가 떠난 후 창원에 한 번 내려갔다. 아무것도 없는 방에 한참 앉아 있었다.:/아버지가 떠난 후 창원에 한 번 내려갔다. 아무것도 없는 방에 한참 앉아 있었다.": {
         "source_sha256": "b30f5cd8456a6b3659cff90e3a79ec3bbbecbdf3e9b7de407517296e08f97a55",
@@ -118718,6 +118690,30 @@
       "events:arc_daeun_year4_quiet:/description_if_known/daeun_gangnam_first": {
         "source_sha256": "a81d557b1436af3038657f7ec5f0da7df6aab649629b90818f551d5606a8d157",
         "target_sha256": "e30465a5be093f142d4183376c1ad7c9ec1395c5582cb6ef998b743e09705bc6"
+      },
+      "ui:아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.:/아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.": {
+        "source_sha256": "f67a939a9e252ef2b7062a69c374a9b2d36d580f93db994f0691c2f8555fdea5",
+        "target_sha256": "5ad74892485772a0a48f397ecfe75aaae7378bae53a52a4029d44b1b0db5ccd2"
+      },
+      "ui:다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.:/다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.": {
+        "source_sha256": "c24b75c6928d1a83f3fa962c2bc96caccd87c1bfdec1bbeb55a462744156ec7a",
+        "target_sha256": "c987945e96b1a4ec35b12953690c0cc7b72bb1625a688e1bd8378c8061098558"
+      },
+      "ui:다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.:/다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.": {
+        "source_sha256": "e5112d1b8ca3dcd7206b83fbe01572f53d9decf4713e2c72151ba51ab2fa7e8e",
+        "target_sha256": "bd822135ce2137d4d4f37425e2011058f503de834d5e014f1bf11deee296b521"
+      },
+      "ui:민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.:/민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.": {
+        "source_sha256": "d974e9c835fbae57948eaafc6bce262aeee83e1abd13393ad84324ea75996bb7",
+        "target_sha256": "12f031c2605ef4d01808923c09429102ae1ba3e6b8f909db23614a383bb43ee3"
+      },
+      "ui:민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.:/민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.": {
+        "source_sha256": "1d74bd2e6d2966e2c8a8b01323ac1f1b5b694542ee066be9833241a5480cdd6e",
+        "target_sha256": "452a9d458f0095563679a6abcc80a517d978668e89d3454c7241839490130042"
+      },
+      "ui:민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
+        "source_sha256": "d4cd1b55a18f0e23596c000e24131274d051f913845bb4c179f98af0ab904f52",
+        "target_sha256": "c28adca4c450182b6d27b24ca0cd4a13c168ebcb7b21c46954325eab92c08251"
       }
     },
     "zh-CN": {
@@ -118778,32 +118774,32 @@
         "target_sha256": "725dd9610409608b64db7ff788ecd7635839896974c090537ddf04b985779e76"
       },
       "endings:with_daeun:/description": {
-        "source_sha256": "f8f1a1c8d0d2df8a1ea65266c08dca54bdc597f1d5fd0af5e46182043b948130",
-        "target_sha256": "666c8df9c16ada881332adebf0f4a19401abeced3bc94032cfa42dc7ac9c27aa"
+        "source_sha256": "e74c9cc396046f51c7a7bf9de60fae5d669b93c9a3b0efe36855ddcc071e78dd",
+        "target_sha256": "0c940d9c86e93b7db9f4e4b374d6701d9a8c4ebf917623b75b2a55945599baa8"
       },
       "endings:with_daeun:/description_if_known/beat_addiction": {
-        "source_sha256": "76138ad1aa179ab5f1006520adca2b00ea2588334303c20da56b891c541cb2ba",
-        "target_sha256": "5750a6299b315fd886375c149cc9dabdc149cec7c5c75976c77da899cbe72969"
+        "source_sha256": "e926ad65fe2787d641fa7e3355029fb990c8b6298fbb47e767c07f54e2671bef",
+        "target_sha256": "3cebdd2b99b1922d94eed75bb87845c3055bb4f31bc21946f507815fa8960d69"
       },
       "endings:with_daeun:/description_if_known/daeun_final_together": {
-        "source_sha256": "2ec45146cd0675f8204ab772f7bcb56da8098cae41ea53dc3d316aec9b627c1d",
-        "target_sha256": "88279c2ebe295bf60c1593c78d86959687c929391aeec9f715f734c884eaf399"
+        "source_sha256": "a0ae87e3eb0dd291608053f39468094eff67025834a15948c6d7894defacb0a5",
+        "target_sha256": "1ca7ca56e62015979bf7a7eed4cef1f0391170a1d6523bb7b3c0b62da1e88fc2"
       },
       "endings:with_daeun:/description_if_known/daeun_married": {
-        "source_sha256": "90ad5f62442205afb0b48725250cd97e15279ffded8ff7111d186c89d63f7ab3",
-        "target_sha256": "c6ce4eea1920805298fffa41e86ad73a023137bff5ac8d1633854f8048b9317e"
+        "source_sha256": "34c6ca17167d3ef6cf1bc546ff45f42ca358582274d558ac0a313324dfc75ba5",
+        "target_sha256": "8e34c5edfc8e56650d493948ba27da70d67ff52de9f3aa7603847685014c3949"
       },
       "endings:with_daeun:/description_if_known/father_reconciled": {
-        "source_sha256": "b216d3fb329523275a923b1eeac9bce8ec92e4cd40b90c99fa765d4fdb1c7d71",
-        "target_sha256": "4818c14627c6682287a20ff26e23aa812efcd9b9b4c43c2e6db27eea1cc1acf7"
+        "source_sha256": "6f275a5779cff9093394a3b9daebc423f0515199cdc419b2baec4f9db78e6609",
+        "target_sha256": "e854c692893ec13d0ce49b78ad4e0343129400c424b2c933dfd990d578c5e0b2"
       },
       "endings:with_daeun:/description_if_known/told_parents_later": {
-        "source_sha256": "7bc9919b3c7f5efae1b600bb0c968a7691de22c3dfe5c7120baf1575ef9d6d49",
-        "target_sha256": "b0e05aabda0d7557f2c2b6d02c7cbba807bdac637decd4c7d35cfc5823035ca8"
+        "source_sha256": "8381acd18cee1446443c8173e08afd5268206fee0158c70459fc64f53fff731a",
+        "target_sha256": "c76c2becb77339835282e9f74996bfb33364356afba72256f8a56d3e94a25942"
       },
       "endings:with_daeun:/description_if_known/went_blind_date": {
-        "source_sha256": "3ee86a156bc36dda86ff246be355fe98f7cf8d5d4a4a97217bc9355fcf6ff9a6",
-        "target_sha256": "292b3a10ae311594ac0216efcccb81035ac68d4118928ee09d52b2fca25a8a89"
+        "source_sha256": "208334ff21982aec4ae9109a5efc4aaa48008f3ee7bcc6463110491c18262951",
+        "target_sha256": "58977fccde0039129625302a6947bebb8c5c6f8595881c1076a1eaa03c5c8444"
       },
       "endings:with_daeun:/title": {
         "source_sha256": "81863da30d4b413952ab287447e21c29ee1e3108397fdffe2038465c59502847",
@@ -169785,10 +169781,6 @@
         "source_sha256": "fd300b1ebe5f7054e78bf6255a10ea4630333a77d966d246d7447edfddd4d990",
         "target_sha256": "701af33c6ad6f11d6268e6d86ceeaa25417025a40bcccbb106d8006055783a61"
       },
-      "ui:칭호: 「%s」  %s:/칭호: 「%s」  %s": {
-        "source_sha256": "1c84824da6e11b6ec38389446599febb94fd9ce7d8dd446fd92fd1f7c0fe7270",
-        "target_sha256": "055bae0247ea429f99a3d22d12f119df44a4c84a4678815c19431de5ad7399f7"
-      },
       "ui:크레딧 뒤로:/크레딧 뒤로": {
         "source_sha256": "3209412eaac8c1dfc073bcb70c86a08cb6d0d2aa9f661de561baa608fa9b5056",
         "target_sha256": "ab547c29a48604e51a6f0dbf2875dd56c91903303afa3b9f213e76d1d4de65c9"
@@ -170457,25 +170449,9 @@
         "source_sha256": "320a5143e809406a9426b741e0f2b5ae0c2cd453c1db23599fc98ba6aaa3fb7d",
         "target_sha256": "d38bb9a37f2639cb2688690843284571b7994b58817231e13787674e37c6d5b7"
       },
-      "ui:메타:/메타": {
-        "source_sha256": "79b56dd6b2decee8f96bd2b1bd3e731ec4340b0415409aeab5374aec23b3f956",
-        "target_sha256": "9bd311b4fe9d4af3967d35f09b55db437c95861244c3dd74ba922f9b65442002"
-      },
       "ui:미니게임:/미니게임": {
         "source_sha256": "feba7a0381a7213c93ca13bafdfd913f6db61982467ea540063eaa213e05d96c",
         "target_sha256": "0e00d1d4d3154f412a49be7098f6d524ea2ca0a493148060ad7643e1ff914de9"
-      },
-      "ui:미발견 칭호:/미발견 칭호": {
-        "source_sha256": "40486961832722c1fec4e5298637daa263f44d904990144d1c2172a954ce785a",
-        "target_sha256": "3c89723fcbc675455c4e4b3f09d7dcccd41cb8c67dfc4875272d98b06ed2a400"
-      },
-      "ui:미발견:/미발견": {
-        "source_sha256": "37e579217368f26e247e6419c722e893c0cfaf856b88c518e809169096915f79",
-        "target_sha256": "254ab2d0de309be4a05929db024be4a52533c6f4ce20c5764979b59dda86a4c7"
-      },
-      "ui:성향:/성향": {
-        "source_sha256": "e2d84042c488075a19603123587efd034c889118780c0c7d6b6a9b3aecc8ad2b",
-        "target_sha256": "65fb5262b8dfae4a9a8524ce1a066e41b730ef61e53eb4a9cac5900f9c3b9fe9"
       },
       "ui:이야기:/이야기": {
         "source_sha256": "541f50965ccc95d37f6f4f032df606f7885e5e2c470aac836240906e2b27fd66",
@@ -170512,14 +170488,6 @@
       "ui:투자:/투자": {
         "source_sha256": "fb5770a56a48cd0365625aba2c621cbc563e533219f93221b0964af69ef938bc",
         "target_sha256": "0dae27abd9be139e189c7cc37cc89bf00cabf86a27dfb81d46711c4bcc6fb064"
-      },
-      "ui:해금 %d / %d  —  플레이를 거듭할수록 칭호가 늘어납니다.:/해금 %d ~1 %d  —  플레이를 거듭할수록 칭호가 늘어납니다.": {
-        "source_sha256": "55e5483439d57fdd162a348c6a851b170930c0f4357ef01c635758b9a0986f91",
-        "target_sha256": "ee43bfe12bde63b31d81c82974072e52381c1f51d9fb917c8d76b3fd2ad02819"
-      },
-      "ui:획득:/획득": {
-        "source_sha256": "896342e2889db7f7d9c82bde011bdd9f90780965d5f19e18133849790d3ffe48",
-        "target_sha256": "630a2ff51ba51efe6ea8a22332c799aebdd36b3f4ba69a365a5a6ff1a6d1dc63"
       },
       "ui:희귀:/희귀": {
         "source_sha256": "cb0665fd003fb62516cdf3d82b7bb6336102b393afd8c751f0dc2ea66862f1b5",
@@ -171205,25 +171173,25 @@
         "source_sha256": "4c4dedb3c6ff39c2cd23fca73a916509e71a76e8426aea318f2db43625e35c10",
         "target_sha256": "cffe2a5629ddd89868a9299c6d2176d1b21687c883ce60532582d6e5493e3e4f"
       },
-      "ui:다은은 「강남 가도 커피는 우리 집 와서 마셔」라고 했다. 그러기로 했다.:/다은은 「강남 가도 커피는 우리 집 와서 마셔」라고 했다. 그러기로 했다.": {
-        "source_sha256": "76717dd1b5b744e492f352a89b3ce4fb29b060ad08fc030df70e60c97cd27943",
-        "target_sha256": "45b712dfb9979048b7811428bbf2ba276c5bd67a8aae4bf0de01994773b2a05b"
+      "ui:다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.:/다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.": {
+        "source_sha256": "c24b75c6928d1a83f3fa962c2bc96caccd87c1bfdec1bbeb55a462744156ec7a",
+        "target_sha256": "4fc3c6633bce303d67a9ac163a118a814f8b7227f90021daff3f400b7fd636c4"
       },
-      "ui:통장이 비어도 다은의 카페 구석 자리는 비어 있지 않았다.:/통장이 비어도 다은의 카페 구석 자리는 비어 있지 않았다.": {
-        "source_sha256": "801401c2c90f0564d9879d55d6e18c0a75264f7e6bf304df613b4b36a6d48760",
-        "target_sha256": "36db4e25d9483652a105cdf98e0863708a3339f2a71c90f79506b4bbe1b1a8fc"
+      "ui:다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.:/다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.": {
+        "source_sha256": "e5112d1b8ca3dcd7206b83fbe01572f53d9decf4713e2c72151ba51ab2fa7e8e",
+        "target_sha256": "b83ea807c95e61c90f5770bb3a35858f8af97240ceb859fd647bdf0d0e2c2b93"
       },
-      "ui:다은의 카페는 이제 단골집이 아니라 돌아가는 곳이 됐다.:/다은의 카페는 이제 단골집이 아니라 돌아가는 곳이 됐다.": {
-        "source_sha256": "7717ec38085bad4e7501a7ffaecc5764a352a668127d0722fb33a7f4fa86f364",
-        "target_sha256": "b2e52715e6bf692a1a92e187e272d7f5ebb96b441108d0756b33a61317f1b1ad"
+      "ui:민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.:/민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.": {
+        "source_sha256": "d974e9c835fbae57948eaafc6bce262aeee83e1abd13393ad84324ea75996bb7",
+        "target_sha256": "86dfc40b7eb36cc9f8c7b94c6c85a9c6f91a785e92fe816b758d2ee3c2e270b0"
       },
-      "ui:다은의 카페에는 지금도 가끔 간다. 주문하지 않아도 나오는 메뉴가 있다.:/다은의 카페에는 지금도 가끔 간다. 주문하지 않아도 나오는 메뉴가 있다.": {
-        "source_sha256": "5a5266e6c3a75bf3a7f4671f3050e9700aa95c2db958ad62648f9258a4428dfa",
-        "target_sha256": "93372d0d39f3da71b5308dcb5e452faca1418b3b047bb4f8aa2e4fa0eeaa17ad"
+      "ui:민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.:/민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.": {
+        "source_sha256": "1d74bd2e6d2966e2c8a8b01323ac1f1b5b694542ee066be9833241a5480cdd6e",
+        "target_sha256": "5ee3c586ce7706f1e13aae50708adcc315111459c0c7ca301d0168b45e933e2e"
       },
-      "ui:그 카페 앞을 지날 때면 걸음이 조금 빨라진다.:/그 카페 앞을 지날 때면 걸음이 조금 빨라진다.": {
-        "source_sha256": "1ac4b80c3fb5a2d93ac50191b02ce71ce5b7f5a4290bf108f242f5c124045a5b",
-        "target_sha256": "61dc6d400f59726b779ee71a299e26680c95b3fc4cab075120811f73d4ff7ed0"
+      "ui:민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
+        "source_sha256": "d4cd1b55a18f0e23596c000e24131274d051f913845bb4c179f98af0ab904f52",
+        "target_sha256": "5e3c71936785fd998d834607dcbefbd63a1e86c632f7bcd7b769d3a29bd9ac11"
       },
       "ui:임상철과는 아직도 연락한다. 필요하면 또 쓸 것이다. 그는 그걸 알면서도 전화를 받는다.:/임상철과는 아직도 연락한다. 필요하면 또 쓸 것이다. 그는 그걸 알면서도 전화를 받는다.": {
         "source_sha256": "9fdec91e3cecdebbc7e2a6fab5e4a650f1ec64107179a21ade4d10b6424134ff",
@@ -176665,9 +176633,9 @@
         "source_sha256": "5da5b7741f8c3adb051d0af5b4f94e09464f8e476d04186f3fcb606f8d552c90",
         "target_sha256": "fb1042ac73768ead3e5d0ca5eea66a82c578e0e0ae7c246442be1399fdffbd5b"
       },
-      "ui:다 잃었다고 말했을 때, 아버지는 「내려와서 밥이나 먹자」고만 하셨다.:/다 잃었다고 말했을 때, 아버지는 「내려와서 밥이나 먹자」고만 하셨다.": {
-        "source_sha256": "ccb181301e209cd718cb3b797e03aeda3e5ffcf3aa894ffda6f9dae91bcc8ef3",
-        "target_sha256": "f19e601d77ab94009f95bfd3a35e894c36d30512ddd3887994ef0583e07f1330"
+      "ui:아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.:/아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.": {
+        "source_sha256": "b74ae216b3d96058e4cf6bb44f74f356e3ac514da09c311a7a9763c4ff958245",
+        "target_sha256": "7ead5b17f1372063457acb2435cae743aa3197d1f3e3504f44abcc35346439b0"
       },
       "ui:다시 시작한다면, 다은을 처음부터 놓치지 않을 수 있을지 모른다...:/다시 시작한다면, 다은을 처음부터 놓치지 않을 수 있을지 모른다...": {
         "source_sha256": "a7f0a6cf97f4c679764726e3ff7bd544f44522e2a4a1cd713a6080a3f22b0253",
@@ -176685,9 +176653,9 @@
         "source_sha256": "b30f5cd8456a6b3659cff90e3a79ec3bbbecbdf3e9b7de407517296e08f97a55",
         "target_sha256": "8a94537a737289cafeb3444757bb302546b1e9f4475e3f8d4b11324f561ab06b"
       },
-      "ui:아버지는 새 집 거실에 어색하게 앉아 「방이 너무 크다」고 하셨다. 그게 칭찬이라는 걸 안다.:/아버지는 새 집 거실에 어색하게 앉아 「방이 너무 크다」고 하셨다. 그게 칭찬이라는 걸 안다.": {
-        "source_sha256": "7fa7aa539d901262f4a639d93e34047a96e6c0da660601316ab1462c656789a6",
-        "target_sha256": "14d04885df0eccce4df9507c32074f037624e5ea474671b5976e9e122f61fb2c"
+      "ui:아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.:/아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.": {
+        "source_sha256": "f67a939a9e252ef2b7062a69c374a9b2d36d580f93db994f0691c2f8555fdea5",
+        "target_sha256": "73e6bce41ca493a1727f7539fdcb54a3577ea7a251d9d53c1538a199ea1f10ee"
       },
       "ui:아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.:/아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.": {
         "source_sha256": "535fc4c0c26efa1edf563b9911c416619f194047b567551920c7cacc4b340e5b",
@@ -181380,32 +181348,32 @@
         "target_sha256": "e5b8a17edfd7f3f4d6a08862a77e2d628dd82b20617ae25f4618b437854f6dbb"
       },
       "endings:with_daeun:/description": {
-        "source_sha256": "f8f1a1c8d0d2df8a1ea65266c08dca54bdc597f1d5fd0af5e46182043b948130",
-        "target_sha256": "28f8961cd7bbaeb5afd1abc0cc7d53e5b77091755c9ba6ff893d602f1a5473a1"
+        "source_sha256": "e74c9cc396046f51c7a7bf9de60fae5d669b93c9a3b0efe36855ddcc071e78dd",
+        "target_sha256": "8e7192d9f2c69968146dd687f90020613366d637d11d10262c9a906e7b7effb7"
       },
       "endings:with_daeun:/description_if_known/beat_addiction": {
-        "source_sha256": "76138ad1aa179ab5f1006520adca2b00ea2588334303c20da56b891c541cb2ba",
-        "target_sha256": "c083b29901a72399572d4f62e45a08a6f5e012581e3ff2cac28c69788e7a6959"
+        "source_sha256": "e926ad65fe2787d641fa7e3355029fb990c8b6298fbb47e767c07f54e2671bef",
+        "target_sha256": "67f1e919471097b949a57821194c832250f67c3bc43abb1783d001bf00ca86c6"
       },
       "endings:with_daeun:/description_if_known/daeun_final_together": {
-        "source_sha256": "2ec45146cd0675f8204ab772f7bcb56da8098cae41ea53dc3d316aec9b627c1d",
-        "target_sha256": "ab61aefbf893b85ef9646652e79d43f3f622d6414f86dff045b92eaa7a0a348d"
+        "source_sha256": "a0ae87e3eb0dd291608053f39468094eff67025834a15948c6d7894defacb0a5",
+        "target_sha256": "5dd8e1adbab76fd0623320bceeb79679fcd77b0639493973642918b376a5ff56"
       },
       "endings:with_daeun:/description_if_known/daeun_married": {
-        "source_sha256": "90ad5f62442205afb0b48725250cd97e15279ffded8ff7111d186c89d63f7ab3",
-        "target_sha256": "7a1ce7deefc53240f05e435d5b538f620a546b5c16d0f254ea538d2d82ad1e80"
+        "source_sha256": "34c6ca17167d3ef6cf1bc546ff45f42ca358582274d558ac0a313324dfc75ba5",
+        "target_sha256": "5c8514c804479fa7f989867e4e8cf8f4cce7f3a4502d7bfb5efe2e5a4e6888bc"
       },
       "endings:with_daeun:/description_if_known/father_reconciled": {
-        "source_sha256": "b216d3fb329523275a923b1eeac9bce8ec92e4cd40b90c99fa765d4fdb1c7d71",
-        "target_sha256": "62e9bea0fbc92917e91d3f827c31a31b8af4043de2928f61b7de5892cae4f693"
+        "source_sha256": "6f275a5779cff9093394a3b9daebc423f0515199cdc419b2baec4f9db78e6609",
+        "target_sha256": "3d5b82c4fff19d8ef03c5d9333c41b719dbd8c0319027967a11ad92349c80de3"
       },
       "endings:with_daeun:/description_if_known/told_parents_later": {
-        "source_sha256": "7bc9919b3c7f5efae1b600bb0c968a7691de22c3dfe5c7120baf1575ef9d6d49",
-        "target_sha256": "c880c9be102a1d4a734ca70902c8e567b66e9fb81b74a5db431993bb0dbe3ad9"
+        "source_sha256": "8381acd18cee1446443c8173e08afd5268206fee0158c70459fc64f53fff731a",
+        "target_sha256": "e0b49db36c3960d53e3765a3b01febe84a0141684797df6a6eb5a168afa31a23"
       },
       "endings:with_daeun:/description_if_known/went_blind_date": {
-        "source_sha256": "3ee86a156bc36dda86ff246be355fe98f7cf8d5d4a4a97217bc9355fcf6ff9a6",
-        "target_sha256": "f4bbe9758b280fd2a507ee2c1706c55ac675d21c81066dcde6a4e9e4fdefa1c2"
+        "source_sha256": "208334ff21982aec4ae9109a5efc4aaa48008f3ee7bcc6463110491c18262951",
+        "target_sha256": "b20e329bd60941fc9d1199d729cccc18b8b1c518e9bb66916d4b9259818f5fc4"
       },
       "endings:with_daeun:/title": {
         "source_sha256": "81863da30d4b413952ab287447e21c29ee1e3108397fdffe2038465c59502847",
@@ -232387,10 +232355,6 @@
         "source_sha256": "fd300b1ebe5f7054e78bf6255a10ea4630333a77d966d246d7447edfddd4d990",
         "target_sha256": "5a34bca704e673f6f5eee819cabc98c700f2593a22b4c21ec3a70087d2cede63"
       },
-      "ui:칭호: 「%s」  %s:/칭호: 「%s」  %s": {
-        "source_sha256": "1c84824da6e11b6ec38389446599febb94fd9ce7d8dd446fd92fd1f7c0fe7270",
-        "target_sha256": "e3ddd38937ea6f01a7470d9d0ed56431e6a36e09c87d01225809b2c6aa22d9a4"
-      },
       "ui:크레딧 뒤로:/크레딧 뒤로": {
         "source_sha256": "3209412eaac8c1dfc073bcb70c86a08cb6d0d2aa9f661de561baa608fa9b5056",
         "target_sha256": "6d32e25377755e9e742dc9cabcf653b748f15d391d6228975fcd0b0a35c706a0"
@@ -233059,25 +233023,9 @@
         "source_sha256": "320a5143e809406a9426b741e0f2b5ae0c2cd453c1db23599fc98ba6aaa3fb7d",
         "target_sha256": "d38bb9a37f2639cb2688690843284571b7994b58817231e13787674e37c6d5b7"
       },
-      "ui:메타:/메타": {
-        "source_sha256": "79b56dd6b2decee8f96bd2b1bd3e731ec4340b0415409aeab5374aec23b3f956",
-        "target_sha256": "228355e3d61ab7db03e471f23ae07592dba08a26a5201034c1421385394e97cc"
-      },
       "ui:미니게임:/미니게임": {
         "source_sha256": "feba7a0381a7213c93ca13bafdfd913f6db61982467ea540063eaa213e05d96c",
         "target_sha256": "24fe8e8a731e42638475c820aa9a2786b0fdb8d93c90570a02fa3655ecc56d2e"
-      },
-      "ui:미발견 칭호:/미발견 칭호": {
-        "source_sha256": "40486961832722c1fec4e5298637daa263f44d904990144d1c2172a954ce785a",
-        "target_sha256": "67a25c54688f52d0cae423e6097d2f12e475289689a4ec19c6d2de95e3e7ef0a"
-      },
-      "ui:미발견:/미발견": {
-        "source_sha256": "37e579217368f26e247e6419c722e893c0cfaf856b88c518e809169096915f79",
-        "target_sha256": "6b06a32f1920a0dd28abcf5a5b71122df69aee916650eb2e498019fd268b14e6"
-      },
-      "ui:성향:/성향": {
-        "source_sha256": "e2d84042c488075a19603123587efd034c889118780c0c7d6b6a9b3aecc8ad2b",
-        "target_sha256": "a8c494ac2a2157b5fa630c41798b9ae1caa769fb8f456e829a256e632726b89f"
       },
       "ui:이야기:/이야기": {
         "source_sha256": "541f50965ccc95d37f6f4f032df606f7885e5e2c470aac836240906e2b27fd66",
@@ -233114,14 +233062,6 @@
       "ui:투자:/투자": {
         "source_sha256": "fb5770a56a48cd0365625aba2c621cbc563e533219f93221b0964af69ef938bc",
         "target_sha256": "3e94ddbbe1389709f8cbaa346c71aa3eedc90558b321a5b7a5fa38bf4745c55c"
-      },
-      "ui:해금 %d / %d  —  플레이를 거듭할수록 칭호가 늘어납니다.:/해금 %d ~1 %d  —  플레이를 거듭할수록 칭호가 늘어납니다.": {
-        "source_sha256": "55e5483439d57fdd162a348c6a851b170930c0f4357ef01c635758b9a0986f91",
-        "target_sha256": "3b436334a93d8f72a40938e3b3a53ac3007a45932231e83484ea34cdf30910c0"
-      },
-      "ui:획득:/획득": {
-        "source_sha256": "896342e2889db7f7d9c82bde011bdd9f90780965d5f19e18133849790d3ffe48",
-        "target_sha256": "a7a9331bd98f95240646f6b90a6d83d164fcae28cec15fe769742bfcb14c446d"
       },
       "ui:희귀:/희귀": {
         "source_sha256": "cb0665fd003fb62516cdf3d82b7bb6336102b393afd8c751f0dc2ea66862f1b5",
@@ -233807,25 +233747,25 @@
         "source_sha256": "4c4dedb3c6ff39c2cd23fca73a916509e71a76e8426aea318f2db43625e35c10",
         "target_sha256": "c34179843f2fc1542f8411906615e654251205ffc4f0324d72c4a1b6edcbf271"
       },
-      "ui:다은은 「강남 가도 커피는 우리 집 와서 마셔」라고 했다. 그러기로 했다.:/다은은 「강남 가도 커피는 우리 집 와서 마셔」라고 했다. 그러기로 했다.": {
-        "source_sha256": "76717dd1b5b744e492f352a89b3ce4fb29b060ad08fc030df70e60c97cd27943",
-        "target_sha256": "5291bab6d63c34d2e626d5355e65079bffe8317836a93e8fa9f50bab09cf9199"
+      "ui:다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.:/다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.": {
+        "source_sha256": "c24b75c6928d1a83f3fa962c2bc96caccd87c1bfdec1bbeb55a462744156ec7a",
+        "target_sha256": "52a8a29280c12182c385b394333f430d90e9a384e2e04ffe58cdcf1ff1c74c76"
       },
-      "ui:통장이 비어도 다은의 카페 구석 자리는 비어 있지 않았다.:/통장이 비어도 다은의 카페 구석 자리는 비어 있지 않았다.": {
-        "source_sha256": "801401c2c90f0564d9879d55d6e18c0a75264f7e6bf304df613b4b36a6d48760",
-        "target_sha256": "7474f3c854adf7db467eda538b33c94bd1dd2747a5612be7a5a93fa9b368590d"
+      "ui:다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.:/다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.": {
+        "source_sha256": "e5112d1b8ca3dcd7206b83fbe01572f53d9decf4713e2c72151ba51ab2fa7e8e",
+        "target_sha256": "6993b050f19ae40068004f5a008f0073927a12e1bdeabed6e51d3458733763e3"
       },
-      "ui:다은의 카페는 이제 단골집이 아니라 돌아가는 곳이 됐다.:/다은의 카페는 이제 단골집이 아니라 돌아가는 곳이 됐다.": {
-        "source_sha256": "7717ec38085bad4e7501a7ffaecc5764a352a668127d0722fb33a7f4fa86f364",
-        "target_sha256": "8a2de0206aecbbfa896b1e85377b151207af34a6a73dd5687b6ac1b33289a4ec"
+      "ui:민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.:/민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.": {
+        "source_sha256": "d974e9c835fbae57948eaafc6bce262aeee83e1abd13393ad84324ea75996bb7",
+        "target_sha256": "2223793d6abe2e191f663ecf3fdebc3e36b9c5a3d9be666b604cf2bc9b306dd7"
       },
-      "ui:다은의 카페에는 지금도 가끔 간다. 주문하지 않아도 나오는 메뉴가 있다.:/다은의 카페에는 지금도 가끔 간다. 주문하지 않아도 나오는 메뉴가 있다.": {
-        "source_sha256": "5a5266e6c3a75bf3a7f4671f3050e9700aa95c2db958ad62648f9258a4428dfa",
-        "target_sha256": "eb81045a4d79667cefeb628c323703f10dcb61b6d953fd5b6f95ba06a4b88c10"
+      "ui:민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.:/민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.": {
+        "source_sha256": "1d74bd2e6d2966e2c8a8b01323ac1f1b5b694542ee066be9833241a5480cdd6e",
+        "target_sha256": "ac04b17aa4b616fdbd91b3277516ddc2af24c712d5bb74f355a5ba1621a7118b"
       },
-      "ui:그 카페 앞을 지날 때면 걸음이 조금 빨라진다.:/그 카페 앞을 지날 때면 걸음이 조금 빨라진다.": {
-        "source_sha256": "1ac4b80c3fb5a2d93ac50191b02ce71ce5b7f5a4290bf108f242f5c124045a5b",
-        "target_sha256": "7d4c5ead09ea415a3a0f7b5157b0a9bda4af3de23de1262668638b5a0fbe587b"
+      "ui:민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
+        "source_sha256": "d4cd1b55a18f0e23596c000e24131274d051f913845bb4c179f98af0ab904f52",
+        "target_sha256": "637e8c03af3decf5619c5ce5a9e8c39c1148b76e01bab4f12c6510561a1be670"
       },
       "ui:임상철과는 아직도 연락한다. 필요하면 또 쓸 것이다. 그는 그걸 알면서도 전화를 받는다.:/임상철과는 아직도 연락한다. 필요하면 또 쓸 것이다. 그는 그걸 알면서도 전화를 받는다.": {
         "source_sha256": "9fdec91e3cecdebbc7e2a6fab5e4a650f1ec64107179a21ade4d10b6424134ff",
@@ -239267,9 +239207,9 @@
         "source_sha256": "5da5b7741f8c3adb051d0af5b4f94e09464f8e476d04186f3fcb606f8d552c90",
         "target_sha256": "2042268ef651c92f3e7ac637b5c06f096427ae73a4894a0330ed7ed784d55fb4"
       },
-      "ui:다 잃었다고 말했을 때, 아버지는 「내려와서 밥이나 먹자」고만 하셨다.:/다 잃었다고 말했을 때, 아버지는 「내려와서 밥이나 먹자」고만 하셨다.": {
-        "source_sha256": "ccb181301e209cd718cb3b797e03aeda3e5ffcf3aa894ffda6f9dae91bcc8ef3",
-        "target_sha256": "b3905ed40a7e49bdf28539485f86df9a93fb227fbf1d407b51cc6069fdda35cb"
+      "ui:아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.:/아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.": {
+        "source_sha256": "b74ae216b3d96058e4cf6bb44f74f356e3ac514da09c311a7a9763c4ff958245",
+        "target_sha256": "874c2045ba590081ee707f3c63cedf07505dc89141df8f7a649b88bb76d7f52f"
       },
       "ui:다시 시작한다면, 다은을 처음부터 놓치지 않을 수 있을지 모른다...:/다시 시작한다면, 다은을 처음부터 놓치지 않을 수 있을지 모른다...": {
         "source_sha256": "a7f0a6cf97f4c679764726e3ff7bd544f44522e2a4a1cd713a6080a3f22b0253",
@@ -239287,9 +239227,9 @@
         "source_sha256": "b30f5cd8456a6b3659cff90e3a79ec3bbbecbdf3e9b7de407517296e08f97a55",
         "target_sha256": "74ec13f025172453a6d7c96bad37ba6b6df2cd5611887340ec8c8d3a29d2d918"
       },
-      "ui:아버지는 새 집 거실에 어색하게 앉아 「방이 너무 크다」고 하셨다. 그게 칭찬이라는 걸 안다.:/아버지는 새 집 거실에 어색하게 앉아 「방이 너무 크다」고 하셨다. 그게 칭찬이라는 걸 안다.": {
-        "source_sha256": "7fa7aa539d901262f4a639d93e34047a96e6c0da660601316ab1462c656789a6",
-        "target_sha256": "032e2928fe23decc9b5b0367dbfd714912fa3fe92d158528d0526b84f0e1a56a"
+      "ui:아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.:/아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.": {
+        "source_sha256": "f67a939a9e252ef2b7062a69c374a9b2d36d580f93db994f0691c2f8555fdea5",
+        "target_sha256": "298bc91f211da0b13de31d33ad34e8fe5b55e80dec69fc1cc09eedfe2e2eed3e"
       },
       "ui:아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.:/아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.": {
         "source_sha256": "535fc4c0c26efa1edf563b9911c416619f194047b567551920c7cacc4b340e5b",
@@ -243925,7 +243865,7 @@
       }
     }
   },
-  "accepted_sha256": "5130fdc57f1dbff0a4f4c3df24718dc6ba7a84b0f626eb26bb6e9ce5e6ed878d",
+  "accepted_sha256": "01238631ec3799723a2ebd505590adbd6770315cb590c711b27b7b0f179bf376",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
@@ -244000,6 +243940,34 @@
       "ui:내 [b]2장[/b] + 공개 [b]5장[/b] 중 최강 [b]5장[/b] 조합!\n\n[b][콜][/b]  상대방 베팅에 맞추기\n[b][레이즈][/b]  더 많이 베팅하기\n[b][체크][/b]  그냥 넘기기 (베팅 없을 때만)\n[b][폴드][/b]  포기 (베팅금 포기)\n\n[color=#aaffaa]💡 팟 오즈 힌트를 확인해보세요.\n   [b]+EV[/b]가 표시되면 콜/레이즈가 유리해요![/color]:/내 [b]2장[~1b] + 공개 [b]5장[~1b] 중 최강 [b]5장[~1b] 조합!\n\n[b][콜][~1b]  상대방 베팅에 맞추기\n[b][레이즈][~1b]  더 많이 베팅하기\n[b][체크][~1b]  그냥 넘기기 (베팅 없을 때만)\n[b][폴드][~1b]  포기 (베팅금 포기)\n\n[color=#aaffaa]💡 팟 오즈 힌트를 확인해보세요.\n   [b]+EV[~1b]가 표시되면 콜~1레이즈가 유리해요![~1color]": {
         "source_sha256": "1a44ab080fc3cd9293700c38231ad806ba2cf07c7aade184bba9cc02d775cbd6",
         "target_sha256": "4555611236dd21d4f82afe8257ff2caa471782692713366ede5edb2dde03e1ef"
+      },
+      "ui:칭호: 「%s」  %s:/칭호: 「%s」  %s": {
+        "source_sha256": "1c84824da6e11b6ec38389446599febb94fd9ce7d8dd446fd92fd1f7c0fe7270",
+        "target_sha256": "6cd224dc139d1c45dcf7d4e5a22df2d1e74a14c641995cff9e72b93b259f322d"
+      },
+      "ui:메타:/메타": {
+        "source_sha256": "79b56dd6b2decee8f96bd2b1bd3e731ec4340b0415409aeab5374aec23b3f956",
+        "target_sha256": "07510e31ec75d3bce909461224d34b12cb670b439825e2ed17aeb05706d56e81"
+      },
+      "ui:미발견 칭호:/미발견 칭호": {
+        "source_sha256": "40486961832722c1fec4e5298637daa263f44d904990144d1c2172a954ce785a",
+        "target_sha256": "e1c2249fc6e7c04c562d46e488d4db1a65f9c903114185e5c8b3c3295ca1e30f"
+      },
+      "ui:미발견:/미발견": {
+        "source_sha256": "37e579217368f26e247e6419c722e893c0cfaf856b88c518e809169096915f79",
+        "target_sha256": "1c8cbfb552c451ab3cf552fa7dd01fd286dcd01ccf36a0ce9b30e017da1838f1"
+      },
+      "ui:성향:/성향": {
+        "source_sha256": "e2d84042c488075a19603123587efd034c889118780c0c7d6b6a9b3aecc8ad2b",
+        "target_sha256": "a8c494ac2a2157b5fa630c41798b9ae1caa769fb8f456e829a256e632726b89f"
+      },
+      "ui:해금 %d / %d  —  플레이를 거듭할수록 칭호가 늘어납니다.:/해금 %d ~1 %d  —  플레이를 거듭할수록 칭호가 늘어납니다.": {
+        "source_sha256": "55e5483439d57fdd162a348c6a851b170930c0f4357ef01c635758b9a0986f91",
+        "target_sha256": "c72c52af594290e984111f918344119a7f71749de5d079e578cf0732b6010ef3"
+      },
+      "ui:획득:/획득": {
+        "source_sha256": "896342e2889db7f7d9c82bde011bdd9f90780965d5f19e18133849790d3ffe48",
+        "target_sha256": "2d6835e4e62029da40fecfa6bebb378303183d9c4a4fa4644bcd1862269756cc"
       }
     },
     "zh-CN": {
@@ -244110,6 +244078,34 @@
       "ui:선두 교체 — %s!:/선두 교체 — %s!": {
         "source_sha256": "e68f7afea1f0a75fcc125eb59bb9577ae42ff1dff69ee1b1cfaaa659614ddf0d",
         "target_sha256": "f75c89fef0566240a9b96ba642fd6a4a66946a5a25b7fafe8d37b7877142cd60"
+      },
+      "ui:칭호: 「%s」  %s:/칭호: 「%s」  %s": {
+        "source_sha256": "1c84824da6e11b6ec38389446599febb94fd9ce7d8dd446fd92fd1f7c0fe7270",
+        "target_sha256": "055bae0247ea429f99a3d22d12f119df44a4c84a4678815c19431de5ad7399f7"
+      },
+      "ui:메타:/메타": {
+        "source_sha256": "79b56dd6b2decee8f96bd2b1bd3e731ec4340b0415409aeab5374aec23b3f956",
+        "target_sha256": "9bd311b4fe9d4af3967d35f09b55db437c95861244c3dd74ba922f9b65442002"
+      },
+      "ui:미발견 칭호:/미발견 칭호": {
+        "source_sha256": "40486961832722c1fec4e5298637daa263f44d904990144d1c2172a954ce785a",
+        "target_sha256": "3c89723fcbc675455c4e4b3f09d7dcccd41cb8c67dfc4875272d98b06ed2a400"
+      },
+      "ui:미발견:/미발견": {
+        "source_sha256": "37e579217368f26e247e6419c722e893c0cfaf856b88c518e809169096915f79",
+        "target_sha256": "254ab2d0de309be4a05929db024be4a52533c6f4ce20c5764979b59dda86a4c7"
+      },
+      "ui:성향:/성향": {
+        "source_sha256": "e2d84042c488075a19603123587efd034c889118780c0c7d6b6a9b3aecc8ad2b",
+        "target_sha256": "65fb5262b8dfae4a9a8524ce1a066e41b730ef61e53eb4a9cac5900f9c3b9fe9"
+      },
+      "ui:해금 %d / %d  —  플레이를 거듭할수록 칭호가 늘어납니다.:/해금 %d ~1 %d  —  플레이를 거듭할수록 칭호가 늘어납니다.": {
+        "source_sha256": "55e5483439d57fdd162a348c6a851b170930c0f4357ef01c635758b9a0986f91",
+        "target_sha256": "ee43bfe12bde63b31d81c82974072e52381c1f51d9fb917c8d76b3fd2ad02819"
+      },
+      "ui:획득:/획득": {
+        "source_sha256": "896342e2889db7f7d9c82bde011bdd9f90780965d5f19e18133849790d3ffe48",
+        "target_sha256": "630a2ff51ba51efe6ea8a22332c799aebdd36b3f4ba69a365a5a6ff1a6d1dc63"
       }
     },
     "zh-TW": {
@@ -244220,8 +244216,36 @@
       "ui:선두 교체 — %s!:/선두 교체 — %s!": {
         "source_sha256": "e68f7afea1f0a75fcc125eb59bb9577ae42ff1dff69ee1b1cfaaa659614ddf0d",
         "target_sha256": "b2d7226515429aab2c9750c699957805403c63f877ca7ef2940fbce72ba24257"
+      },
+      "ui:칭호: 「%s」  %s:/칭호: 「%s」  %s": {
+        "source_sha256": "1c84824da6e11b6ec38389446599febb94fd9ce7d8dd446fd92fd1f7c0fe7270",
+        "target_sha256": "e3ddd38937ea6f01a7470d9d0ed56431e6a36e09c87d01225809b2c6aa22d9a4"
+      },
+      "ui:메타:/메타": {
+        "source_sha256": "79b56dd6b2decee8f96bd2b1bd3e731ec4340b0415409aeab5374aec23b3f956",
+        "target_sha256": "228355e3d61ab7db03e471f23ae07592dba08a26a5201034c1421385394e97cc"
+      },
+      "ui:미발견 칭호:/미발견 칭호": {
+        "source_sha256": "40486961832722c1fec4e5298637daa263f44d904990144d1c2172a954ce785a",
+        "target_sha256": "67a25c54688f52d0cae423e6097d2f12e475289689a4ec19c6d2de95e3e7ef0a"
+      },
+      "ui:미발견:/미발견": {
+        "source_sha256": "37e579217368f26e247e6419c722e893c0cfaf856b88c518e809169096915f79",
+        "target_sha256": "6b06a32f1920a0dd28abcf5a5b71122df69aee916650eb2e498019fd268b14e6"
+      },
+      "ui:성향:/성향": {
+        "source_sha256": "e2d84042c488075a19603123587efd034c889118780c0c7d6b6a9b3aecc8ad2b",
+        "target_sha256": "a8c494ac2a2157b5fa630c41798b9ae1caa769fb8f456e829a256e632726b89f"
+      },
+      "ui:해금 %d / %d  —  플레이를 거듭할수록 칭호가 늘어납니다.:/해금 %d ~1 %d  —  플레이를 거듭할수록 칭호가 늘어납니다.": {
+        "source_sha256": "55e5483439d57fdd162a348c6a851b170930c0f4357ef01c635758b9a0986f91",
+        "target_sha256": "3b436334a93d8f72a40938e3b3a53ac3007a45932231e83484ea34cdf30910c0"
+      },
+      "ui:획득:/획득": {
+        "source_sha256": "896342e2889db7f7d9c82bde011bdd9f90780965d5f19e18133849790d3ffe48",
+        "target_sha256": "a7a9331bd98f95240646f6b90a6d83d164fcae28cec15fe769742bfcb14c446d"
       }
     }
   },
-  "retired_ui_receipts_sha256": "1eac6790b2fe589dbf6c0f2ac390452973ceffa23afc638eda58f55a69d96ee0"
+  "retired_ui_receipts_sha256": "7ac204773c44a8dd26372cef4a289c49f24fe5080b0a89d8015c62f8bd5835f9"
 }

@@ -53,9 +53,37 @@ static func walk_home(ending_id: String) -> bool:
 			and receipt.week < GameState.RUN_TURN_LIMIT and receipt.week == int(receipt.week)
 
 
+# Only the choice at the café distinguishes keeping the box in his
+# pocket from never bringing it. Old slots can have just the reading log.
+static func _kept_ring() -> bool:
+	const ANSWER := "arc_daeun_proposal_answer"
+	var scenes: Variant = GameState.story_facts.get("scenes", {})
+	if not scenes is Dictionary: return false
+	var receipt := FILM.choice_receipt(ANSWER)
+	var week := 0
+	if scenes.has(ANSWER):
+		if not scenes[ANSWER] is Dictionary: return false
+		week = GameState._daeun_choice_week(ANSWER, [1])
+		if week == 0: return false
+	if receipt.is_empty(): return week > 0
+	var at: Variant = receipt.get("turn")
+	var pick_index: Variant = receipt.get("choice_index")
+	return (_binary_pick(pick_index) and pick_index == 1
+		and typeof(at) in [TYPE_INT, TYPE_FLOAT] and at > 0 and at <= GameState.turn
+		and at == int(at) and (week == 0 or week == at))
+
+
+# Both the last conversation and the later character card use this run.
+static func daeun_evening() -> String:
+	if not CONSEQUENCES.FOUR.VISITS.daeun_live(): return ""
+	if GameState.uses_daeun_shared_home_presentation(): return "wed"
+	if GameState.flags.get("daeun_married", false): return "vow"
+	return "held" if _kept_ring() else ""
+
+
 static func _couple() -> String:
-	if GameState.flags.get("daeun_divorced", false): return ""
-	if not GameState.flags.get("arc_daeun_wedding_day_seen", false):
+	if CONSEQUENCES.FOUR.VISITS.daeun_ended(): return ""
+	if not GameState.uses_daeun_shared_home_presentation():
 		return "promise" if GameState.flags.get("daeun_married", false) else ""
 	if pick("arc_daeun_y5_feelings") == 0:
 		return "fear" if pick("arc_daeun_proposal") == 1 else "tomorrow"
@@ -465,8 +493,6 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	# only generic prose that guesses the rent, employer or wedding status.
 	if id == "ordinary_life":
 		shown.description = LIFE.line("room") + "\n\n" + LIFE.line("gig" if gigs else "evening") + "\n\n" + LIFE.line("rainEnd")
-	if id == "with_daeun" and couple == "promise" and shown.has("description_if_known"):
-		shown.description_if_known["daeun_married"] = LIFE.line("waiting")
 	if id == "healthy_retirement" and contract() >= 0:
 		shown.description = LIFE.line("bank") + "\n\n" + LIFE.line("jog")
 	if chosen != "":

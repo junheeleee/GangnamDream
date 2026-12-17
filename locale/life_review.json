@@ -483,11 +483,11 @@
     "zh-TW": "Daeun 的明天"
   },
   "promiseTitle": {
-    "ko": "아직 비워 둔 날짜",
-    "en": "An Open Date",
-    "ja": "空けておいた日付",
-    "zh-CN": "留白的日期",
-    "zh-TW": "留白的日期"
+    "ko": "결혼식 날 저녁엔",
+    "en": "Dinner After the Wedding",
+    "ja": "式が終わったら",
+    "zh-CN": "婚礼那天晚上",
+    "zh-TW": "婚禮那天晚上"
   },
   "upTitle": {
     "ko": "남은 돈의 쓸모",
@@ -700,11 +700,11 @@
     "zh-TW": "我和 Daeun 並肩翻開日曆。婚禮還在前面。"
   },
   "waiting": {
-    "ko": "강남에 닿지 못한 해의 마지막 저녁. 다은이 내 손바닥에 반지를 하나 그렸다.",
-    "en": "On the last evening of the year, short of Gangnam, Daeun drew a ring on my palm.",
-    "ja": "江南に届かなかった年の暮れ、ダウンが僕の手のひらに指輪を描いた。",
-    "zh-CN": "没到江南的年末，Daeun 在我手心画了枚戒指。",
-    "zh-TW": "沒到江南的年末，Daeun 在我手心畫了枚戒指。"
+    "ko": "결혼할 날짜를 얘기하다 말고 다은이 라면 그릇을 민준 앞에 밀어 줬다.\n“민준씨, 우리 나중에 식 올리고 나서요.”\n“네.”\n\n“그날 저녁에도 이거 먹을까요?”\n민준이 젓가락을 들다 말고 웃었다.\n“그날은 제가 끓일게요.”",
+    "en": "They were talking about wedding dates when Daeun slid a bowl of noodles across to Minjun.\n“Minjun, after the wedding…”\n“Yes?”\n\n“How about this for dinner that night?”\nMinjun paused with his chopsticks in the air and smiled.\n“That night I’ll cook.”",
+    "ja": "式の日取りを話していたダウンが、ミンジュンの前にラーメンの器を置いた。\n「ミンジュンさん、結婚式が終わったら……」\n「はい」\n\n「その日の晩もこれにしませんか？」\nミンジュンは箸を持ちかけて笑った。\n「その日は僕が作ります」",
+    "zh-CN": "聊着婚期，Daeun 把一碗面推到 Minjun 面前。\n“Minjun，等咱们办完婚礼……”\n“嗯？”\n\n“那天晚上，咱们还吃这个好不好？”\nMinjun 拿起筷子，笑了。\n“那天我来煮。”",
+    "zh-TW": "聊到婚期，Daeun 把一碗麵推到 Minjun 面前。\n「Minjun，等我們辦完婚禮……」\n「嗯？」\n\n「那天晚上，我們也吃這個好不好？」\nMinjun 拿起筷子，笑了。\n「那天換我煮。」"
   },
   "room0": {
     "ko": "다은과 집을 보러 갈 때면 부모님이 쓰실 방부터 그려 본다.",
@@ -1531,5 +1531,33 @@
     "ja": "スキップ",
     "zh-CN": "跳过",
     "zh-TW": "跳過"
+  },
+  "heldDinner": {
+    "ko": "다은이 젓가락을 내려놨다.\n“민준씨, 그날 카페에서 저한테 무슨 말 하려고 했어요?”\n\n그날 민준은 주머니 속 반지 상자를 만지작거리다가 밥이나 먹자고 했다.\n“결혼해 달라고 하려고 했어요.”\n“근데 왜 안 하셨어요?”\n“집도 못 구해 놓고 그런 말 해도 되나 싶어서요.”\n\n“전 헤어지자는 얘긴 줄 알았어요.”\n민준이 고개를 들었다.\n“그래서 그날 밥 먹으러 가자는 말이 그렇게 반가웠어요.”",
+    "en": "Daeun put down her chopsticks.\n“Minjun, what were you going to tell me at the café that night?”\n\nThat night Minjun had fiddled with the ring box in his pocket, then suggested they get something to eat.\n“I was going to ask you to marry me.”\n“Why didn’t you?”\n“I didn’t know if I could ask when I hadn’t even found us a place to live.”\n\n“I thought you were going to break up with me.”\nMinjun looked up.\n“You have no idea how glad I was when you asked me to dinner.”",
+    "ja": "ダウンが箸を置いた。\n「ミンジュンさん、あの日、カフェで私に何を言おうとしたんですか？」\n\nあの日、ミンジュンはポケットの中の指輪の箱をいじった末に、何か食べに行きましょうと言った。\n「結婚してくださいって言うつもりでした」\n「どうして言わなかったんですか？」\n「住む家も決まってないのに、そんなこと言っていいのかなって」\n\n「私、別れ話かと思ってました」\nミンジュンが顔を上げた。\n「だから、ご飯に行こうって言われて、すごくうれしかったんです」",
+    "zh-CN": "Daeun 放下筷子。\n“Minjun，那天在咖啡馆，你本来想跟我说什么？”\n\n那天，Minjun 在口袋里摸了半天戒指盒，最后却只说了句去吃饭吧。\n“我想问你愿不愿意嫁给我。”\n“那你怎么没问？”\n“我连咱们住的地方都没找好，怎么好意思开口呢？”\n\n“我还以为你要跟我分手。”\nMinjun 抬起头。\n“所以听你说去吃饭吧，我才那么高兴。”",
+    "zh-TW": "Daeun 放下筷子。\n「Minjun，那天在咖啡廳，你本來想跟我說什麼？」\n\n那天，Minjun 在口袋裡摸著戒指盒，最後卻只說了句去吃飯吧。\n「我想問妳願不願意嫁給我。」\n「那你怎麼沒問？」\n「我連我們要住的地方都沒找好，怎麼好意思開口？」\n\n「我還以為你要跟我分手。」\nMinjun 抬起頭。\n「所以聽你說去吃飯吧，我才那麼高興。」"
+  },
+  "heldAfter": {
+    "ko": "집에 도착하자마자 민준이 다은에게 전화했다. “이 말도 또 미룰까 봐요. 사랑해요, 다은씨.” 수화기 너머로 다은이 웃었다. “저 아직 집에 다 못 갔는데.”",
+    "en": "Minjun called Daeun as soon as he got home. “I didn’t want to put this off too. I love you, Daeun.” She laughed softly. “I’m not even home yet.”",
+    "ja": "家に着くなりミンジュンはダウンに電話をかけた。「これもまた言いそびれそうで。ダウンさん、愛してます」。電話の向こうでダウンが笑った。「私、まだ家にも着いてませんよ」",
+    "zh-CN": "Minjun 一到家就给 Daeun 打了电话。“我怕这句话又拖着没说。Daeun，我爱你。”电话那头的 Daeun 笑了。“我都还没到家呢。”",
+    "zh-TW": "Minjun 一到家就打給 Daeun。「我怕這句話又拖著沒說。Daeun，我愛妳。」電話那頭的 Daeun 笑了。「我都還沒到家呢。」"
+  },
+  "vowAfter": {
+    "ko": "다은은 청첩장에 들어갈 두 사람의 이름을 종이에 써 봤다. 민준은 이름 사이에 그려 놓은 작은 하트를 손끝으로 짚었다. “이것도 넣어요.”",
+    "en": "Daeun tried writing their names as they might look on a wedding invitation. Minjun pointed to the little heart she’d drawn between them. “Let’s keep that, too.”",
+    "ja": "ダウンは招待状に載せる二人の名前を紙に書いてみた。ミンジュンが名前の間の小さなハートを指さした。「これも入れましょう」",
+    "zh-CN": "Daeun 在纸上试写了请柬上两个人的名字。Minjun 指了指名字中间那颗小爱心。“这个也印上吧。”",
+    "zh-TW": "Daeun 在紙上試寫喜帖上兩個人的名字。Minjun 指著名字中間的小愛心。「這個也印上去吧。」"
+  },
+  "wedAfter": {
+    "ko": "현관에서 열쇠 돌아가는 소리가 났다. 다은이 “다녀왔어요” 하고, 민준이 주방에서 “손부터 씻고 와요” 하고 대답했다.",
+    "en": "A key turned in the lock. “I’m home,” Daeun called. “Wash your hands first,” Minjun called back from the kitchen.",
+    "ja": "玄関で鍵が回った。「ただいま」とダウンの声がした。「先に手を洗ってきてくださいね」とミンジュンが台所から答えた。",
+    "zh-CN": "门口传来钥匙转动的声音。“我回来了。”Daeun 说。Minjun 在厨房里应了一声：“先去洗手吧。”",
+    "zh-TW": "玄關傳來鑰匙轉動的聲音。「我回來了。」Daeun 說。Minjun 在廚房裡回她：「先去洗手吧。」"
   }
 }

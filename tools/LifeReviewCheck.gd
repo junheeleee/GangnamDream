@@ -30,6 +30,7 @@ func _ready() -> void:
 	_check_walk_home()
 	_check_shifts()
 	_check_couple()
+	_check_daeun_evenings()
 	_check_markets()
 	_check_trade_memory()
 	_check_contract()
@@ -43,7 +44,7 @@ func _ready() -> void:
 	await _release_audio_for_exit()
 	for failure in _failures: push_error(failure)
 	if _failures.is_empty():
-		print("LIFE_REVIEW_OK locales=5 dated_family=2 contract=3 idempotent mastery losses wedding founder")
+		print("LIFE_REVIEW_OK locales=5 dated_family=2 contract=3 idempotent mastery losses wedding proposal_cards founder")
 	get_tree().quit(0 if _failures.is_empty() else 1)
 
 
@@ -255,6 +256,65 @@ func _check_couple() -> void:
 	_expect(before.title != after.title and after.title == LIFE.line("sharedTitle"), "family finances")
 	GameState.flags["daeun_divorced"] = true
 	_expect(REVIEW._couple() == "", "restored a divorce")
+
+
+# Verify the final conversation and the separate character cards against
+# the same record. No ending or relationship is unlocked by this check.
+func _check_daeun_evenings() -> void:
+	const ANSWER := "arc_daeun_proposal_answer"
+	var game: Node = load("res://scenes/MainGame.gd").new()
+	var old := LocaleManager.language
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		reset_life(241)
+		var saved: Dictionary = EndingSystem.get_ending("with_daeun")
+		var before := saved.duplicate(true)
+		var flags := GameState.flags
+		flags.daeun_romance_started = true
+		flags.arc_daeun_proposal_seen = true
+		flags.father_reconciled = true
+		var dinner: String = game.call("_resolved_ending_description", saved)
+		_expect(dinner == saved.description_if_known.father_reconciled, "assumed proposal from seen flag " + lang)
+		GameState.event_log.append(_applied(ANSWER, 201, 1))
+		var later := dinner + "\n\n" + LIFE.line("heldDinner")
+		_expect(game.call("_resolved_ending_description", saved) == later, "lost old choice " + lang)
+		var scenes := {ANSWER: {"last_week": 201.0, "choice": 1.0}}
+		GameState.story_facts["scenes"] = scenes
+		GameState.event_log[0].choice_index = 0
+		_expect(REVIEW.daeun_evening() == "", "conflicting history " + lang)
+		GameState.event_log.clear()
+		for invalid in [[201,0], [242,1], [201,1.5], [201.5,1], [0,1], [201,true]]:
+			scenes[ANSWER] = {"last_week":invalid[0], "choice":invalid[1]}
+			_expect(REVIEW.daeun_evening() == "", "invalid proposal " + lang + str(invalid))
+		scenes[ANSWER] = {"last_week":201.0, "choice":1.0}
+		_expect(game.call("_resolved_ending_description", saved) == later, "lost dinner memory " + lang)
+		flags.father_passed = true
+		_expect(game.call("_resolved_ending_description", saved) == saved.description + "\n\n" + LIFE.line("heldDinner"),
+			"phone call after father's death " + lang)
+		for stage in ["held", "vow", "wed", "apart", "friend"]:
+			if stage == "vow": flags.daeun_married = true
+			if stage == "wed": flags.arc_daeun_wedding_day_seen = true
+			if stage == "apart": flags.daeun_divorced = true
+			if stage == "friend":
+				for flag in ["daeun_married","arc_daeun_wedding_day_seen","daeun_divorced","daeun_romance_started"]:
+					flags.erase(flag)
+				GameState.cast.daeun.stage = "close"
+			var id := "ordinary_life" if stage in ["apart","friend"] else "with_daeun"
+			if stage == "vow" or stage == "wed":
+				var expected: String = LIFE.line("waiting") if stage == "vow" else saved.description_if_known.daeun_married
+				_expect(game.call("_resolved_ending_description", saved) == expected, "wrong ceremony " + stage + lang)
+			var panel := VBoxContainer.new()
+			game.call("_ending_cast_epilogue", panel, id, true)
+			var cards: Array[String] = []
+			for label in panel.find_children("*", "Label", true, false):
+				cards.append(label.text)
+			panel.free()
+			for variant in ["held","vow","wed"]:
+				_expect(cards.count(LIFE.line(variant + "After")) == int(variant == stage),
+					"wrong card " + stage + " " + variant + " " + lang)
+		_expect(saved == before, "overwrote ending " + lang)
+	LocaleManager.set_language(old)
+	game.free()
 
 
 func _check_markets() -> void:
