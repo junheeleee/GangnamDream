@@ -475,3 +475,9 @@
 - Claude 검수 대상은 `locale/year_five_choices.json`의 coffee, badge, seat, deposit, mail, petition에 Signed, Declined, Waited가 붙은 18개와 petitionCafe다. 같은 파일의 수첩 문구와 구별한다. 다섯 언어 검수 전 main에 합치지 않는다. 이번 검증 절차는 일회성이다.
 
 다음은 재혁이다. `jaehyuk.json`에서 신고한 아홉 판 중 세 판은 법정에서 증언까지 했는데 인물 후일담은 아홉 판 모두 구속 기사를 봤다는 데서 끝난다. 재혁과 합의한 여덟 판도 한 문구다. 배신 뒤 수첩을 택한 판과 알람을 맞춘 판은 같은 사진으로 끝난다. 먼저 실제 대응과 순서를 확인한다.
+
+### 재혁 앞에서 민준이 한 일 · 2026-12-18
+
+[~] 착수 — [846](../queue_active/ORDER-846.md) F5·C6. 신고한 아홉 판에서 직접 법정에 선 세 판도 같은 구속 기사로 끝났다. 800만원을 요구하고 뒤에 합의한 여덟 판과 동업도 같은 문구를 쓴다. 사진을 남긴 두 판은 그 뒤의 노트와 여섯 시 알람이 보이지 않는다. 신고 뒤 증인 출석과 거절, 돌려준 돈과 합의, 동업 정산, 사진을 남기거나 지운 뒤의 회복을 구분한다. 보증을 섰다는 이유로 돈을 받았다고 쓰지 않는다. 구형 저장과 조기 종료, 충돌 기록을 확인한다.
+
+만지는 파일은 scenes/MainGame.gd, systems/YearFiveChoices.gd, locale/year_five_choices.json, tools/LifeReviewCheck.gd, 이전 UI 문구 정리용 locale/ui_{ja,zh-CN,zh-TW}.json과 content/meta/full_game_localization.json, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 다른 인물, 수첩, 사건 배치, 관계·엔딩·경제·업적 판정과 저장 형식을 유지한다. 새 문구는 다섯 언어로 작성하고 Claude 검수 전에는 main에 합치지 않는다.
