@@ -196,18 +196,18 @@
     "zh-TW": "「別走。」在收銀台前，他總覺得這句話後面還得再加點什麼。"
   },
   "daeun_saturday_room": {
-    "ko": "토요일 두 시에 만나 같이 방을 알아봤다. 버스를 두 번씩 갈아타야 하는 곳은 다은이 지웠다. {name}은 월세에 관리비를 더해 보고 하나를 더 지웠다.",
-    "en": "They’d met at two on Saturday to look for a room. Daeun crossed off the places that took three buses to get to. {name} struck out another after adding the building fees to the rent.",
-    "ja": "土曜の二時に待ち合わせて、二人で部屋を探した。バスを二回も乗り継ぐ物件はダウンが消した。{name}は家賃に管理費を足して、もう一件消した。",
-    "zh-CN": "周六两点，两人碰面一起找房。要换两次公交车的，Daeun 都划掉了。{name}把物业费加进月租里一算，又划掉了一间。",
-    "zh-TW": "星期六兩點，兩人碰面一起找房。得轉兩次公車的，Daeun 都劃掉了。{name}把管理費加進月租一算，又劃掉了一間。"
+    "ko": "토요일 두 시에 만나 방을 알아봤다. 버스를 두 번 갈아타야 하는 곳은 다은이 지웠고, {name}은 관리비를 더해 보고 한 곳을 더 지웠다. 저녁엔 다은이 어머니께 전화해 서울에 좀 더 있겠다고 했다.",
+    "en": "They’d met at two on Saturday to look for a room. Daeun ruled out the places that took three buses to reach. {name} crossed off another after adding the building fees. That evening she called her mother to say she’d stay in Seoul a little longer.",
+    "ja": "土曜の二時に待ち合わせて、部屋を探した。バスを二回乗り継ぐ物件はダウンが消し、{name}は管理費を足してもう一件消した。夕方、ダウンは母親に電話して、もう少しソウルにいると伝えた。",
+    "zh-CN": "周六两点，两人碰面一起找房。要换两次公交车的，Daeun 都划掉了。{name}加上物业费一算，又划掉了一间。傍晚，Daeun 打电话告诉妈妈，自己想在首尔再待一阵子。",
+    "zh-TW": "星期六兩點，兩人碰面一起找房。得轉兩次公車的，Daeun 都劃掉了。{name}加上管理費一算，又劃掉了一間。傍晚，Daeun 打電話告訴媽媽，自己想在首爾再待一陣子。"
   },
   "daeun_saturday_bus": {
-    "ko": "토요일 새벽, {name}은 터미널에서 부산행 첫차가 떠날 때까지 손을 흔들었다. 다은은 서울에 돌아오자마자 저녁을 사겠다고 했다.",
-    "en": "Before dawn on Saturday, {name} had stood at the terminal waving until the first bus to Busan pulled away. As soon as Daeun was back in Seoul, she’d offered to buy dinner.",
-    "ja": "土曜の明け方、{name}はターミナルでプサン行きの始発バスが出るまで手を振った。ダウンはソウルに戻るなり、夕飯をごちそうすると言った。",
-    "zh-CN": "周六天还没亮，{name}就在车站挥手，直到开往釜山的首班车驶离。Daeun 一回首尔就说要请他吃晚饭。",
-    "zh-TW": "星期六天還沒亮，{name}就在車站揮手，直到開往釜山的首班車駛離。Daeun 一回首爾就說要請他吃晚餐。"
+    "ko": "토요일 새벽 다섯 시 반, 둘은 터미널에서 만났다. 부산행 첫차로 어머니를 뵈러 간 다은은 서울에 좀 더 남기로 했다. 새벽부터 나와 줘서 고맙다며 저녁을 사겠다고 했다.",
+    "en": "They’d met at the terminal at five thirty on Saturday morning. After taking the first bus to Busan to see her mother, Daeun told him she’d decided to stay in Seoul a little longer. She’d insisted on buying him dinner for coming out so early.",
+    "ja": "土曜の朝五時半、二人はバスターミナルで会った。プサン行きの始発で母親に会いに行ったダウンは、戻ってくると、もう少しソウルにいることにしたと言った。朝早くから来てくれたから、夕飯は自分がおごると。",
+    "zh-CN": "周六清晨五点半，两人在车站见了面。Daeun 坐首班车回釜山看了妈妈，回来后说自己决定在首尔再待一阵子。还说他一大早就赶来，晚饭得由她请。",
+    "zh-TW": "星期六清晨五點半，兩人在車站見了面。Daeun 搭首班車回釜山看了媽媽，回來後說自己決定在首爾再待一陣子。還說他一大早就趕來，晚餐得由她請。"
   },
   "daeun_supper": {
     "ko": "김치전이 나왔다. 분식집에서 같이 저녁을 먹던 날처럼 다은이 물컵 밑에 계산서를 끼워 뒀다.",
