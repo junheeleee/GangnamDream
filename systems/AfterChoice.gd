@@ -90,9 +90,25 @@ static func scene(week: int) -> Dictionary:
 	if week != GameState.turn or GameState.is_game_over or week < 49: return {}
 	var day: Dictionary = THREAD.scene(week, GameState.flags.get(BOOK, {}))
 	if day.is_empty() and week >= 207: day = FIFTH.scene(week, GameState.flags.get(BOOK, {}))
+	var book: Dictionary = GameState.flags.get(BOOK, {})
+	if day.get("id") == FIFTH.FAMILY and week == 229 and not book.has("petition"):
+		# Leave the cafe before going home. Previously the player answered
+		# the call at home and was back on the same crossing the next week.
+		var crossing := _crossing()
+		if not crossing.is_empty():
+			day.places = {0:crossing.bg, crossing.text.split("\n\n",false).size():day.bg}
+			day.text = crossing.text + "\n\n" + day.text
 	if day.is_empty(): day = _day(week)
-	if day.is_empty() or GameState.flags.get(BOOK, {}).has(day.id): return {}
+	if day.is_empty() or book.has(day.id): return {}
 	return day
+
+
+static func _crossing() -> Dictionary:
+	var petition := pick("arc_y5_sangchul_petition")
+	if petition in [0, 1, 2] and answer("outside") >= 0:
+		return _scene("petition", ["petition", ["petition_done", "petition_no", "petition_wait"][petition],
+			_part("box", "petition_self", "petition_dad")], "cafe")
+	return {}
 
 
 static func _day(week: int) -> Dictionary:
@@ -293,10 +309,7 @@ static func _day(week: int) -> Dictionary:
 			if answer("change") >= 0:
 				return _scene("change_return", ["change_return" + str(answer("change")), "change_return"])
 		230:
-			var petition := pick("arc_y5_sangchul_petition")
-			if petition in [0, 1, 2] and answer("outside") >= 0:
-				return _scene("petition", ["petition", ["petition_done", "petition_no", "petition_wait"][petition],
-					_part("box", "petition_self", "petition_dad")], "cafe")
+			return _crossing()
 		232:
 			if pick("arc_y5_october_counter") >= 0 or pick("arc_y5_october_photo") >= 0:
 				return _scene("place", ["place", _part("walk", "place_park", "place_back"), "place_end"], "library")
@@ -371,6 +384,7 @@ static func commit(week: int, key: String, option: int) -> String:
 	if day.get("id") != key: return ""
 	var silent: bool = day.choices.is_empty()
 	if not silent and option not in [0, 1]: return ""
+	var book: Dictionary = GameState.flags.get(BOOK, {})
 	var record := {"week": week, "pick": 0 if silent else option}
 	var next := ""
 	if key == "short" and option == 0:
@@ -379,6 +393,8 @@ static func commit(week: int, key: String, option: int) -> String:
 		record["pending"] = true
 	elif key in FIFTH.KEYS:
 		next = FIFTH.result(day, option, record)
+		if key == FIFTH.FAMILY and day.has("places"):
+			book["petition"] = {"week":week,"pick":0}
 	elif key in THREAD.STEPS:
 		next = THREAD.result(day, option, record)
 	elif key in [FOUR.PLAN, FOUR.ACT, FOUR.RETURN]:
@@ -386,7 +402,6 @@ static func commit(week: int, key: String, option: int) -> String:
 	elif not silent:
 		var suffix := "r" if key in ["other", "meal", "keys", "outside", "fine", "signal", "walk"] else ""
 		next = text(key + "_" + str(option) + suffix)
-	var book: Dictionary = GameState.flags.get(BOOK, {})
 	book[key] = record
 	GameState.flags[BOOK] = book
 	return next

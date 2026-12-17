@@ -92,12 +92,18 @@ static func description(id: String, original: String, book: Dictionary) -> Strin
 				if contact >= 0 and _same_team(book):
 					parts[2] = line("hand" if contact == 0 else "count")
 		YEAR.PETITION:
-			if int(GameState.turn) not in YEAR.PETITION_WEEKS or parts.size() != 6: return original
+			if int(GameState.turn) not in YEAR.PETITION_WEEKS or original.is_empty(): return original
+			# A prior encounter can insert a paragraph before the signature
+			# and a separate memory after it. Only touch the actual pen beat.
+			var event: Dictionary = DataRegistry.find_event(YEAR.PETITION)
+			var pen := str(event.get("description","")).rsplit("\n\n",false,1)
+			var slot := parts.find(pen[1]) if pen.size() == 2 else -1
+			if slot < 0: return original
 			var box := _choice(book, "box", 140)
 			if box >= 0:
-				parts[5] = line("name" if box == 0 else "question")
+				parts[slot] = line("name" if box == 0 else "question")
 			if GameState.flags.get("sangchul_used_fully", false):
-				parts[5] += "\n" + line("used")
+				parts[slot] += "\n" + line("used")
 	return "\n\n".join(parts)
 
 
@@ -112,8 +118,10 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 	if week in [229,231,236]:
 		var paper := _petition()
 		if paper.get("night") != week or FOUR.VISITS.channel("mother", week) == "": return {}
+		var opening := line("ink"+str(paper.source))
+		if paper.at != week: opening = line("later")+"\n\n"+opening
 		return {"id":FAMILY, "bg":"current_housing", "source":paper.source, "at":paper.at,
-			"text":line("ink"+str(paper.source))+"\n\n"+line("voice"), "choices":[line("say"),line("keep")]}
+			"text":opening+"\n\n"+line("voice"), "choices":[line("say"),line("keep")]}
 	if week == 235:
 		var offer := _job(235)
 		var contact := _contact(book)
@@ -149,14 +157,21 @@ static func _call(book: Dictionary, paper: Dictionary) -> int:
 	return response
 
 
-static func notes(book: Dictionary) -> Array:
-	var beats := []
-	if GameState.turn < 240: return beats
+static func _handover(book: Dictionary) -> String:
 	var via := _contact(book)
 	var final := _choice(book,HANDOVER,235)
 	var offer := _job(235)
-	if via >= 0 and final >= 0 and offer >= 0 and book[HANDOVER].get("source") == offer and book[HANDOVER].get("via") == via:
-		beats.append({"title":line("nightTitle"), "text":line(("handEnd" if via == 0 else "countEnd")+str(final))})
+	if via < 0 or final < 0 or offer < 0: return ""
+	if book[HANDOVER].get("source") != offer or book[HANDOVER].get("via") != via: return ""
+	return ("handEnd" if via == 0 else "countEnd")+str(final)
+
+
+static func notes(book: Dictionary) -> Array:
+	var beats := []
+	if GameState.turn < 240: return beats
+	var result := _handover(book)
+	if result != "":
+		beats.append({"title":line("nightTitle"), "text":line(result)})
 	var paper := _petition()
 	var call := _call(book,paper)
 	if call >= 0:
@@ -178,12 +193,17 @@ static func close(ending: Dictionary, book: Dictionary) -> void:
 			if not variants.has(key) or not GameState.flags.get(key,false): continue
 			var prose: String = variants[key]
 			if key == "sangchul_truth_known": prose = prose.rsplit("\n\n",true,1)[0]
+			match _handover(book):
+				"handEnd0": prose += "\n\n" + line("noRing")
+				"countEnd1": prose += "\n\n" + line("noClock")
 			variants[key] = prose + "\n\n" + line("ride"+str(call))
 			return
 	if id != "with_daeun" or not variants.has("daeun_married") or FOUR.VISITS.daeun_ended(): return
 	for key in ["daeun_married","arc_daeun_wedding_day_seen","arc_daeun_wedding_night_seen"]:
 		if not is_same(GameState.flags.get(key),true): return
-	if FOUR.memory(book).is_empty(): return
+	for entry in ["saturday",FOUR.PLAN,FOUR.ACT,FOUR.RETURN]:
+		if not book.get(entry) is Dictionary: return
+	if book[FOUR.PLAN].get("road") not in ["daeun","mother"] or FOUR.memory(book).is_empty(): return
 	var road: String = book[FOUR.RETURN].road
 	if road not in ["daeun","mother"]: return
 	var prefix := "kitchen" if road == "daeun" else "stove"
