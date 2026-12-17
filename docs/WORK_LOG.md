@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [지연과의 결혼](queue_archive/ORDER-731-TITLES.md) `dcc8be15a`.
+- [현수의 전화](queue_archive/ORDER-731-TITLES.md) `469822b91`.
 
 ## 2026-12-17
 
