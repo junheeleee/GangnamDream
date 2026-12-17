@@ -390,3 +390,5 @@
 [~] 착수 — [846](../queue_active/ORDER-846.md) F5·C6. 결혼식과 첫날밤을 보고 지연과 남은 세 판의 경제 계약은 고시원 두 판, 빌라 한 판이다. 결말과 일상 화면에서 이를 지금 함께 사는 집으로 보여 주는지 확인한다. 지연이 자기 명의로 얻은 서울 신혼집과 민준의 경제 계약은 분리하고, 첫날밤 전후·이별·옛 저장·다은과의 혼인을 대조한다. 월세와 보증금, 자산, 결혼 및 결말 판정은 바꾸지 않는다.
 
 만지는 파일은 autoloads/GameState.gd, systems/LifePaths.gd, 필요시 systems/StoryVisits.gd, scenes/MainGame.gd, locale/life_paths.json, tools/LifeReviewCheck.gd, tools/chapter5_human_reject_audit.py, CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 새 문구는 5언어로 맞추고 Claude 검수 전 main 병합은 보류한다.
+
+추가 범위. 검수용 저장 열아홉 개를 다섯 언어로 복원했다. 혼인 관계가 이어진 세 판 모두 마지막 집과 일상 배경이 지연의 신혼집과 달랐다. 지연 연애 결말이지만 식 전인 한 판, 헤어진 열 판은 따로 구분한다. 기존 방을 떠나는 장면의 모의 진행도 같은 조건을 쓰게 tools/arc_flow_sim.py를 포함한다. 공동 주거 쪽 확인은 tools/Chapter5HumanRejectCheck.gd에도 추가할 수 있다. 기존 경제 검사와 사람 검수 상태를 보존한다.
