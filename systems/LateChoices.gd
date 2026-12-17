@@ -20,6 +20,8 @@ const RETURN_BY_ROAD := {
 const NIGHT := "arc_36_night_doubt"
 const CROSSING := "arc_37_ending_peace"
 const LAST := "arc_final_week"
+# Use the recipient selected by the story, including a chain restored from disk.
+const FINAL_LETTERS := [LAST, preload("res://systems/Chapter5FinaleRoute.gd").JIYEON_OUTBOUND]
 const BRANCHES := {
 	150:["friend","address","pencil"],155:["south"],160:["private","public"],166:["ring"],
 	171:["office","shop","store","field","trade","bet","daeun","jiyeon","mother","solo"],
@@ -303,7 +305,7 @@ static func opening(id: String, original: String, book: Dictionary) -> String:
 		if known and echo.is_empty(): return original
 		var start := body if known else line("crossStart")
 		return start+"\n\n"+(line("crossOld") if echo=="" else echo)+"\n\n"+line("crossEnd")+memory
-	if id == LAST:
+	if id in FINAL_LETTERS:
 		var cash := _past(book,238)
 		var paper := _paper()
 		if not cash.is_empty() and paper!="" and cash.get("paper")==paper and (cash.branch=="pending")== (paper=="filed"):

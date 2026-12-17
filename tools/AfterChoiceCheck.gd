@@ -859,7 +859,9 @@ func _late() -> void:
 		_late_pick(238,"own" if index==0 else "pending",index)
 		GameState.turn=240
 		var tail := "ownLast" if index==0 else "pendingLast"
-		_expect(L.opening(L.LAST,"birthday",GameState.flags[AFTER.BOOK]).begins_with(L.line(tail+str(index))),"wrong last ledger")
+		for recipient in L.FINAL_LETTERS:
+			var note := YEAR.description(recipient,"birthday")
+			_expect(note.begins_with(L.line(tail+str(index))) and note.ends_with("birthday"),"wrong last ledger "+recipient)
 	GameState.start_new_game()
 	GameState.flags.arc_jiyeon_year4_call_seen=true
 	GameState.event_log.append(_applied(L.V.CALL,146,0))

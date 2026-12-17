@@ -109,7 +109,7 @@ static func quoted_choice(event: Dictionary, idx: int, original: String) -> Stri
 
 static func description(id: String, original: String) -> String:
 	const AFTER := preload("res://systems/AfterChoice.gd")
-	if id in [AFTER.LATE.NIGHT, AFTER.LATE.CROSSING, AFTER.LATE.LAST]:
+	if id in [AFTER.LATE.NIGHT, AFTER.LATE.CROSSING] or id in AFTER.LATE.FINAL_LETTERS:
 		return AFTER.LATE.opening(id,original,GameState.flags.get(AFTER.BOOK,{}))
 	var spec: Dictionary = GameState.CAREER_CONTRACT.STORY.data
 	if id in [spec.offer, spec.execution, AFTER.FIFTH.YEAR.PETITION]:
