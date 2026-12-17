@@ -2,6 +2,8 @@
 
 ## 2026-12-17
 
+- [5년 원고](queue_archive/ORDER-731-PROSE.md). 5언어 310곳 대조. `a8b41d4ad` Claude 검수 대기.
+
 - [문장 검수](queue_archive/ORDER-731-READ.md). 가족·연인·동료 등 80곳 5언어 교정안은 `codex/read-731`에서 Claude 검수 대기. 화면 430건과 분기 조건 확인.
 - [주말과 결말](queue_archive/ORDER-731-SUNDAY.md). 주말 선택과 크레딧 뒤 사진 4장. 데모 10판 완주, 1,920주 수치 일치. 본문 10종, 결말 5종. 화면 320건. 5년 차 투자 두 판 75% 중복. 지연 영어 호칭 검사 기준 갱신.
 
