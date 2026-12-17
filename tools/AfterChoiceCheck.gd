@@ -741,4 +741,3 @@ func _coat() -> void:
 		var card := AFTER.scene(237)
 		_expect(AFTER.text("closing_quiet") in card.text and not AFTER.text("closing_stable") in card.text, "impossible reply")
 		_expect(card.text.ends_with(AFTER.text("closing_inside" if pick == 0 else "closing_outside")), "wrong side of door")
-
