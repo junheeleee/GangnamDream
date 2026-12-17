@@ -362,5 +362,26 @@
     "ja": "母からの電話",
     "zh-CN": "妈妈的电话",
     "zh-TW": "媽媽的電話"
+  },
+  "noRing": {
+    "ko": "연락망에서 번호를 빼고 나서도 통화 중에 알림이 울리면 얼른 화면부터 봤다. 이번에는 누가 걸었는지 안 봤다.",
+    "en": "Even after his number came off the list, he still checked the screen whenever another call beeped in. This time he didn’t look.",
+    "ja": "連絡網から番号が消えても、通話中に着信音がするとすぐ画面を見た。今日は誰からか確かめなかった。",
+    "zh-CN": "号码从通讯录里删掉以后，一听到来电等待的提示音，他还是会赶紧看屏幕。这次他没看是谁。",
+    "zh-TW": "號碼從通訊錄裡刪掉以後，一聽到插播提示音，他還是會趕快看螢幕。這次他沒看是誰。"
+  },
+  "noClock": {
+    "ko": "서른한 통을 세던 버릇이 남아 통화 시간을 봤다. 민준은 화면을 끄고 전화기를 도로 귀에 댔다.",
+    "en": "Out of habit, he checked the call timer, just as he had when counting those thirty-one calls. He darkened the screen and put the phone back to his ear.",
+    "ja": "三十一件を数えたときの癖で通話時間を見た。画面を消して、もう一度耳に当てた。",
+    "zh-CN": "数那三十一通电话时养成的习惯还在，他又看了一眼通话时长。Minjun 按灭屏幕，把手机重新贴到耳边。",
+    "zh-TW": "數那三十一通電話時養成的習慣還在，他又看了一眼通話時間。Minjun 關掉螢幕，把手機重新貼回耳邊。"
+  },
+  "later": {
+    "ko": "그날 저녁 엄마한테 전화가 왔을 때였다.",
+    "en": "He thought back to his mother’s call that evening.",
+    "ja": "あの晩、母から電話が来たときのことを思い出した。",
+    "zh-CN": "他想起那晚妈妈打来的电话。",
+    "zh-TW": "他想起那晚媽媽打來的電話。"
   }
 }
