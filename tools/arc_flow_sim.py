@@ -1334,6 +1334,10 @@ def chapter_four_causal_event(S):
         unattached_id = "arc_y4_family_commitment_none"
         if f.get("arc_y4_three_promises_missed_father"):
             unattached_id = "arc_y4_family_table_missed"
+            taxi = events[unattached_id]["choices"][0]
+            if getattr(S, "health", 100) < taxi["conditions"]["min_health"]:
+                return chapter_four_relationship_event(
+                    S, "arc_y4_family_partner_collision", unattached_id)
         return chapter_four_relationship_event(
             S, "arc_y4_family_partner_collision", unattached_id, "arc_y4_family_partner_collision_jiyeon")
     if t == 169 and f.get("arc_y4_family_table_seen") \

@@ -76,6 +76,10 @@ CHAPTER4_BODY_GUARDS = (
         var unattached_family_id := "arc_y4_family_commitment_none"
         if f.get("arc_y4_three_promises_missed_father", false):
             unattached_family_id = "arc_y4_family_table_missed"
+            var taxi: Dictionary = DataRegistry.find_event(unattached_family_id).choices[0]
+            if not EventManager._check_conditions(taxi.conditions):
+                return _chapter_four_relationship_event_id(
+                    "arc_y4_family_partner_collision", unattached_family_id)
         return _chapter_four_relationship_event_id(
             "arc_y4_family_partner_collision", unattached_family_id, "arc_y4_family_partner_collision_jiyeon")''',
 )
@@ -222,6 +226,12 @@ def chapter4_body_chain_members(
         model_guard = model_guard.replace('_chapter_four_relationship_event_id(',
                                           'chapter_four_relationship_event(S,')
         model_guard = model_guard.replace('unattached_family_id', 'unattached_id')
+        model_guard = model_guard.replace(
+            'taxi: Dictionary = DataRegistry.find_event(unattached_id).choices[0]',
+            'taxi = events[unattached_id]["choices"][0]')
+        model_guard = model_guard.replace(
+            'not EventManager._check_conditions(taxi.conditions)',
+            'getattr(S, "health", 100) < taxi["conditions"]["min_health"]')
         if compact(model_guard) not in compact(model_function):
             raise ValueError("Chapter 4 body receipt chain lost model guard/selector parity")
     model_selector = model_source.split("def chapter_four_relationship_event", 1)[1].split(
@@ -603,7 +613,7 @@ def _paragraph_fixture(total_chars: int, panels: int = 6) -> str:
     )
 
 
-def run_self_test() -> None:
+def run_self_test() -> int:
     boundary_events = {
         "micro_420": {
             "id": "micro_420",
@@ -694,6 +704,10 @@ func next(): pass\n''')
         unattached_id = "arc_y4_family_commitment_none"
         if f.get("arc_y4_three_promises_missed_father"):
             unattached_id = "arc_y4_family_table_missed"
+            taxi = events[unattached_id]["choices"][0]
+            if getattr(S, "health", 100) < taxi["conditions"]["min_health"]:
+                return chapter_four_relationship_event(
+                    S, "arc_y4_family_partner_collision", unattached_id)
         return chapter_four_relationship_event(
             S, "arc_y4_family_partner_collision", unattached_id, "arc_y4_family_partner_collision_jiyeon")
 def chapter_four_relationship_event(S, daeun_id, unattached_id, jiyeon_id=""):
@@ -724,6 +738,7 @@ def next(): pass
             ('if t == 164 and f.get("arc_36_body_signal_seen", false)',
              'if t == 164 and true'),
             ('and f.get("arc_y4_body_witness_seen", false)', 'and true'),
+            ('not EventManager._check_conditions(taxi.conditions)', 'false'),
             ('"arc_y4_body_witness_hyunsu"', '"unrelated"'),
             ('t == 167', 't == 168')):
         mutations.append((body_events, body_source.replace(old, new, 1)))
@@ -733,14 +748,17 @@ def next(): pass
         except ValueError:
             continue
         raise AssertionError("broken runtime receipt chain was counted as connected")
-    for runtime_source, simulated_source in (
+    selector_mutations = (
             (body_source.replace('if partner_id == "daeun"',
                                  'if partner_id == "jiyeon"'), model_source),
             (body_source, model_source.replace('t == 164', 't == 165')),
+            (body_source, model_source.replace('min_health', 'min_mental')),
             (body_source, model_source.replace('def chapter_four_causal_event(',
                                                'def unrelated_event(')),
             (body_source, model_source.replace('if partner_id == "daeun"',
-                                               'if partner_id == "jiyeon"'))):
+                                               'if partner_id == "jiyeon"'))
+    )
+    for runtime_source, simulated_source in selector_mutations:
         try:
             chapter4_body_chain_members(body_events, runtime_source, simulated_source)
         except ValueError:
@@ -751,6 +769,7 @@ def next(): pass
     short = SceneMetric(1, 1, 6, 6, 1, 1, 0, 0, 403, 417)
     if not is_short_standalone(short) or "unrelated" in members:
         raise AssertionError("receipt proof weakened unrelated micro-scene detection")
+    return len(mutations) + len(selector_mutations)
 
 
 def promise_link_self_test() -> int:
@@ -1117,15 +1136,15 @@ def main() -> int:
     args = parser.parse_args()
     if args.self_test:
         try:
-            run_self_test()
+            receipt_mutations = run_self_test()
             promise_mutations = promise_link_self_test()
         except (AssertionError, ValueError) as exc:
             print(f"NARRATIVE_CONTINUITY_SELF_TEST_FAIL {exc}", file=sys.stderr)
             return 1
         print(
             "NARRATIVE_CONTINUITY_SELF_TEST_OK "
-            f"cases={20 + promise_mutations + 1} boundary=420/421 mixed=420-421 "
-            "runtime_receipt=positive+13_mutations unrelated_micro=preserved "
+            f"cases={7 + receipt_mutations + promise_mutations + 1} boundary=420/421 mixed=420-421 "
+            f"runtime_receipt=positive+{receipt_mutations}_mutations unrelated_micro=preserved "
             f"promise_links=6 promise_mutations={promise_mutations}"
         )
         return 0
