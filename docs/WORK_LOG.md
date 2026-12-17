@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [마지막 일](queue_archive/ORDER-731-TITLES.md) `ade8d5056`.
+- [직업·60개월](queue_archive/ORDER-731-TITLES.md) `b35849146`.
 
 ## 2026-12-17
 
