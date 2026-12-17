@@ -443,3 +443,9 @@
 - Claude 검수 대상은 `locale/year_five_choices.json`의 `fatherOffice`, `firstTextTogether`, `groomGuests`, `guestList`, `notebookEdge` 5개 키다. `arc_jiyeon_verdict_decision`의 0·2, 결정이 없을 때 `arc_jiyeon_wedding_gap_decision`의 0·1, 불명 순이다. 검수 전 main에 합치지 않는다.
 
 다음은 현수의 마지막 통화다. 기존 저장 19판 중 18판의 후일담이 “현수는 회계법인에 자리를 잡았다”로 같았다. `hyunsu.json`을 `verified.json`과 대조하면 고마움을 전한 판, 좋은 소식이 있을 거라고 한 판, 그 통화가 없는 판이 섞여 있다. 시험 합격, 아버지의 생사, 나중에 도움을 청한 223주의 통화는 따로 확인한다.
+
+### 현수에게 끝내 하지 못한 말 · 2026-12-18
+
+[~] 착수 — [846](../queue_active/ORDER-846.md) F5·C6. 기존 19판 가운데 18판은 마지막 통화가 달라도 현수가 회계법인에 다닌다는 같은 후일담이 나왔다. 5년 차 영상통화에서 민준이 고른 대답, 아버지를 떠나보낸 뒤의 통화, 힘들 때 명함을 꺼낸 선택을 구분한다. 수험 시절과 재회 장면을 대조하고 합격·발령, 취업 소식, 통화가 없는 판과 구형 저장도 확인한다. 다음 연락이나 성공을 미리 정하지 않는다.
+
+만지는 파일은 scenes/MainGame.gd, systems/YearFiveChoices.gd, locale/year_five_choices.json, tools/LifeReviewCheck.gd, CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 장면 발생, 경제·업적·관계 판정, 엔딩 본문, 다른 인물의 카드는 보존한다. 새 문구는 다섯 언어로 작성하고 Claude 검수 전까지 검수 브랜치에 둔다.
