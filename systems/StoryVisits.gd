@@ -69,9 +69,9 @@ static func daeun_ended() -> bool:
 	return any_flag(GameState.DAEUN_CHOICE_SEPARATION_FLAGS) or any_flag(DA_END)
 
 
-# Older runs can still have a dated read after the short event log rolled off.
-# A flag by itself is not evidence that a particular week was played.
 static func _read_week(id: String) -> int:
+	# Older runs can still have a dated read after the short event log rolled off.
+	# A flag by itself is not evidence that a particular week was played.
 	var week := when(id)
 	if week > 0:
 		return week
