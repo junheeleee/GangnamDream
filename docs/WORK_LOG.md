@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [칭호](queue_archive/ORDER-731-TITLES.md) 50/50 `3adda09c3` 검수 전.
+- [칭호·다은](queue_archive/ORDER-731-TITLES.md) `7f914807f` 대기.
 
 ## 2026-12-17
 
