@@ -259,3 +259,5 @@
 만지는 파일은 content/events{,_en,_ja,_zh-CN,_zh-TW}/{arc_daeun,callback_events_37}.json의 해당 사건, content/meta/{full_game_localization,story_rules,exposed_event_state_contracts}.json 및 관련 생성물, systems/YearTwoChoices.gd, locale/year_two_choices.json, 필요하면 systems/YearOneFilm.gd, tools/YearTwoFilmCheck.gd 등 관련 검사, CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 85주 편의점은 기존 T1 갈림길로 두 결정과 두 종이, 명찰, 야간 계산대와 다은의 표정을 이어 간다. 이후는 T2 관계 장면 및 짧은 회상으로 포장마차·집·거리·야간 배경과 기존 초상·환경음, 대사 화자와 연출을 맞춘다. 다섯 언어를 함께 고치고 Claude 검수 전 제품은 main에 넣지 않는다.
 
 [~] 착수 추가 — 수정 전 40분만 걸은 두 판에서 다은의 결혼 사진을 읽고도 170·173주에 이사 소식을 듣고 문자를 보내는 `callback_daeun_guarded_distance`가 떴다. 같은 산책에서 나오는 `callback_daeun_guarded_echo`도 갈림길 뒤의 만남을 잘못 여는지 확인한다. autoloads/EventManager.gd와 tools/EventDirectorCheck.gd의 연락 조건과 검사를 이 묶음에 추가한다.
+
+검사에서 원문 수정이 감지되어 content/meta/{scene_presuppositions,release_content_inventory}.json, docs/CONTENT_RATING_INVENTORY.md, tools/full_game_volume_baseline.json의 인용·산출값을 추가 확인한다. 조건과 경고 허용 범위는 유지한다.

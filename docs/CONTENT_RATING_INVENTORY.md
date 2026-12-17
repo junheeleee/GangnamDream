@@ -132,19 +132,19 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
 | 사행성·도박 | 141 / 41 | `776e7c1ff31fb3b6b8bd0e4a64d2d78d10b46cd656e814b74dbb49e957cbe5c7` | `edd68b636b0e27d31b11349ceb5344801df17864643fe23c8501858a8ba80030` | strong, moderate |
-| 선정성·성적 내용 | 126 / 25 | `23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c` | `990d3eb47c371bcccff7f4a37c2d5e6792440bedc2b859830eacb41814faf4ae` | moderate, mild |
+| 선정성·성적 내용 | 126 / 25 | `23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c` | `09fc205d9cc5bcc5c6e6896dffd1b84fbab2d8c5dd5a754b0347d059fce6ae79` | moderate, mild |
 | 폭력성 | 14 / 12 | `dcb3fa821f906a63fb437e8e69a42e75413d40d1d4824c03de314e61652a5fce` | `4e936b42710b3e597c75a52e07e1c4a55e7587aa0cc86b0d41deff3b652ef91a` | mild |
-| 공포 | 129 / 46 | `6e3e0eb33c8181d75364888ea1c9411e2e6fb7864d02193a8db5f2f33866256e` | `47e4c7f650e88bc02b91cb1a7cbb2921c26e99b9916c550d3aceb7d4e0fee9ea` | moderate |
+| 공포 | 128 / 46 | `a091a1dc0b1d39bc5421cbcb1dad15df3ad01a11cafe59a81168b9a14c5120cc` | `63bc2bdfab60baa075d33cc2e81f21c4cc6ef0c004f6e19900617dc10261d0f5` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `266be45cbf50123295ac1925a6aaa3820ecdcc8de721bde0e4104ecc111f5b00` | mild |
-| 범죄 | 73 / 41 | `31785c6ccfdff4a01d8ca4d8059b98d62f3395b82fed14273ce8adead63d0f98` | `10ba06a930ca845cb7f4e27a7d40b445e3a250d2d1e95f3669c20762fca43326` | moderate, strong |
-| 음주·흡연·약물 | 81 / 38 | `67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb` | `7fddbb875b2c3796a43a85e9ebbcb25e4f75eea65a5801a7151eeac4ae0e3bc6` | moderate, mild |
+| 범죄 | 74 / 42 | `17ce280f6809ed31f5649879f1b67621fb94019b58d6019a10c85b049d07666c` | `1e3c3db71bf9622ed70dd2f58d2d5d8a0c9a0c29069d07df9d5c94200d2fe0ac` | moderate, strong |
+| 음주·흡연·약물 | 79 / 38 | `08d28149230f33572abc1c4041f364e4474e103fa55e4c8c6bc2eedc73eb8177` | `f3dd9fced3f926833711b893aefc3c5a19b6ac425e31dc6cf44296eb005fa4ed` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 
 명시 검토한 검색 오탐(후보 해시에는 남겨 검색 규칙 변화도 드러낸다):
 - 선정성·성적 내용: `callback_cut_sns_echo`, `arc_y4_father_final_contact_present`, `arc_final_week`, `arc_35_path_cost`
 - 폭력성: `arc_daeun_first_night`, `arc_sangchul_confrontation`, `cafe_bluff_caught`, `callback_ignored_hyunsu_warning_echo`, `callback_recommitted_to_job_echo`, `inv_portfolio_review`, `job_colleague_conflict`, `kx_coin_noraebang`, `startup_team_conflict`, `story_knee_choice`
-- 범죄: `callback_tried_to_go_father_echo`
+- 범죄: `callback_tried_to_go_father_echo`, `arc_daeun_04b_future`
 - 음주·흡연·약물: `arc_36_body_signal`, `arc_year3_close`
 
 ## ImageRegistry 외부 source raster 128장

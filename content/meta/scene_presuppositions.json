@@ -2335,11 +2335,11 @@
    "checks": []
   },
   "arc_daeun_03_fork": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "다은에게 고향에서 연락이 왔다",
+     "quote": "다은이 계산대에 종이 두 장을 나란히 놓았다",
      "require": [
       {
        "path": "seen",
@@ -2351,11 +2351,11 @@
    ]
   },
   "arc_daeun_03_fork_hold_receipt": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "다은이 서울 쪽 종이를",
+     "quote": "다은이 야간 수당을 빼고",
      "require": [
       {
        "path": "chose",
@@ -2396,11 +2396,11 @@
    ]
   },
   "arc_daeun_03b_date": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "다은이 물었다",
+     "quote": "포장마차에 먼저 온 다은이",
      "require": [
       {
        "path": "seen",
@@ -2512,11 +2512,11 @@
    ]
   },
   "arc_daeun_04b_future": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "방 안 의자에서 졸던 다은이",
+     "quote": "옆에 앉아 있던 다은이",
      "require": [
       {
        "path": "seen",
@@ -2956,11 +2956,11 @@
    "checks": []
   },
   "arc_daeun_regret_draft": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "계산대 앞에서 다은이 돌아서며",
+     "quote": "다은이 올렸던 사진을 다시 찾아봤다",
      "require": [
       {
        "path": "flags",
@@ -3366,11 +3366,11 @@
    "checks": []
   },
   "callback_daeun_breakup_begged_echo": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "지금이라도 나 바뀔 수 있어요",
+     "quote": "포장마차에서 바뀌겠다고 했을 때",
      "require": [
       {
        "path": "chose",

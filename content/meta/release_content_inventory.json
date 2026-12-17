@@ -664,7 +664,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost"],
-        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "990d3eb47c371bcccff7f4a37c2d5e6792440bedc2b859830eacb41814faf4ae"
+        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "09fc205d9cc5bcc5c6e6896dffd1b84fbab2d8c5dd5a754b0347d059fce6ae79"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 129, "expected_file_count": 46, "expected_ids_sha256": "6e3e0eb33c8181d75364888ea1c9411e2e6fb7864d02193a8db5f2f33866256e", "expected_content_sha256": "47e4c7f650e88bc02b91cb1a7cbb2921c26e99b9916c550d3aceb7d4e0fee9ea"
+        "expected_event_count": 128, "expected_file_count": 46, "expected_ids_sha256": "a091a1dc0b1d39bc5421cbcb1dad15df3ad01a11cafe59a81168b9a14c5120cc", "expected_content_sha256": "63bc2bdfab60baa075d33cc2e81f21c4cc6ef0c004f6e19900617dc10261d0f5"
       },
       "facts": [
         {
@@ -819,8 +819,8 @@
         "categories": ["crime"], "tags": ["crime", "illegal"],
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
-        "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo"],
-        "expected_event_count": 73, "expected_file_count": 41, "expected_ids_sha256": "31785c6ccfdff4a01d8ca4d8059b98d62f3395b82fed14273ce8adead63d0f98", "expected_content_sha256": "10ba06a930ca845cb7f4e27a7d40b445e3a250d2d1e95f3669c20762fca43326"
+        "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo", "arc_daeun_04b_future"],
+        "expected_event_count": 74, "expected_file_count": 42, "expected_ids_sha256": "17ce280f6809ed31f5649879f1b67621fb94019b58d6019a10c85b049d07666c", "expected_content_sha256": "1e3c3db71bf9622ed70dd2f58d2d5d8a0c9a0c29069d07df9d5c94200d2fe0ac"
       },
       "facts": [
         {
@@ -878,7 +878,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "7fddbb875b2c3796a43a85e9ebbcb25e4f75eea65a5801a7151eeac4ae0e3bc6"
+        "expected_event_count": 79, "expected_file_count": 38, "expected_ids_sha256": "08d28149230f33572abc1c4041f364e4474e103fa55e4c8c6bc2eedc73eb8177", "expected_content_sha256": "f3dd9fced3f926833711b893aefc3c5a19b6ac425e31dc6cf44296eb005fa4ed"
       },
       "facts": [
         {
