@@ -13,8 +13,17 @@ const AT := {
 	228:"name", 238:"cash", 239:"key",
 }
 const WORK := ["office","shop","store","field"]
-const TIES := ["jiyeon","daeun","mother"]
-const ROOM := ["morning","night","blur","ask"]
+const NIGHT := "arc_36_night_doubt"
+const CROSSING := "arc_37_ending_peace"
+const LAST := "arc_final_week"
+const BRANCHES := {
+	150:["friend","address","pencil"],155:["south"],160:["private","public"],166:["ring"],
+	171:["office","shop","store","field","trade","bet","daeun","jiyeon","mother","solo"],
+	177:["answered","silent"],191:["loss","ward"],
+	195:["away","owner","relief","cashout","ride","date","listen","dinner","alone"],
+	200:["lamp","rent"],209:["direct","closed","network","receipt"],213:["voice","quiet"],
+	220:["blocked","cost"],228:["myName","together"],238:["pending","own"],239:["bell","steps"],
+}
 
 
 static func line(key: String) -> String:
@@ -23,7 +32,7 @@ static func line(key: String) -> String:
 
 static func _read(event: String, lo: int, hi: int, count: int) -> int:
 	var row := P.FILM.choice_receipt(event)
-	var when := P._index(row.get("turn"), hi + 1)
+	var when: int = P._index(row.get("turn"), hi + 1)
 	if when < lo or when > GameState.turn: return -1
 	return P._index(row.get("choice_index"), count)
 
@@ -40,7 +49,7 @@ static func _past(book: Dictionary, week: int) -> Dictionary:
 	if choice < 0 or week >= GameState.turn: return {}
 	var row: Dictionary = book[key]
 	var branch: Variant = row.get("branch")
-	if not branch is String or not WORDS.data.has(branch + "_ask"): return {}
+	if not branch is String or branch not in BRANCHES[week]: return {}
 	return row
 
 
@@ -91,16 +100,21 @@ static func _hour(book: Dictionary) -> Dictionary:
 	return _prompt(171,branch,[],facts)
 
 
-static func _return(book: Dictionary) -> Dictionary:
-	var old := _past(book,171)
-	if old.is_empty() or P._choice(book,FOUR.PLAN,163) < 0: return {}
+static func _valid_hour(old: Dictionary, book: Dictionary) -> bool:
+	if old.is_empty() or P._choice(book,FOUR.PLAN,163) < 0: return false
 	var plan: Dictionary = book[FOUR.PLAN]
 	var road: Variant = old.get("road")
-	if not road is String or not FOUR.WEEKS.has(road) or plan.get("road") != road: return {}
+	if not road is String or not FOUR.WEEKS.has(road) or plan.get("road") != road: return false
 	if road == "job":
-		if old.branch not in WORK or old.get("job","") != plan.get("job") or old.get("started") != plan.get("started"): return {}
-	elif old.branch != road: return {}
-	if road in ["trade","bet"] and FOUR._history(plan).is_empty(): return {}
+		return old.branch in WORK and old.get("job","") == plan.get("job") and old.get("started") == plan.get("started")
+	return old.branch == road and (road not in ["trade","bet"] or not FOUR._history(plan).is_empty())
+
+
+static func _return(book: Dictionary) -> Dictionary:
+	var old := _past(book,171)
+	if not _valid_hour(old,book): return {}
+	var plan: Dictionary = book[FOUR.PLAN]
+	var road: String = old.road
 	var present := FOUR._available(road,plan,195)
 	if old.branch == "shop" and (not CAREER.founder() or GameState.flags.get("startup_exit",false)): present = false
 	var lead := str(old.branch)+"Back"+str(int(old.pick))
@@ -154,7 +168,12 @@ static func _paper() -> String:
 	for id in [PAPER.SEOUL,PAPER.SEOUL_GAP,PAPER.CONTRACT,PAPER.DOCUMENT_GAP,"arc_y4_borrowed_name"]:
 		var index := _read(id,177,177,4)
 		if index < 0: continue
-		var terms: Variant = P.FILM.choice_receipt(id).get("contract_terms")
+		# The per-week read receipt only proves the selection. The event
+		# log has the actual terms. Check that both describe the same answer.
+		var signed := preload("res://systems/YearFiveChoices.gd").receipt(id,177)
+		if signed.get("choice_index") != index or signed.get("turn") != 177: return ""
+		if index == 2: return "withdrawn"
+		var terms: Variant = signed.get("contract_terms")
 		if not terms is Dictionary: return "copyOnly"
 		var kind := PAPER.contract_index(id,index)
 		if kind == 1 and terms.get("stage") == "filed" and terms.get("owner") == "self" \
@@ -232,7 +251,7 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 		171: return _hour(book)
 		177:
 			var call := _train()
-			if call != "": return _prompt(week,"answered" if call.begins_with("heard") else "silent",[call],{"call":call})
+			if call != "" and not EventManager.father_death_is_monotonic(): return _prompt(week,"answered" if call.begins_with("heard") else "silent",[call],{"call":call})
 		191: return _bed(book)
 		195: return _return(book)
 		200:
@@ -242,8 +261,9 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 		213:
 			var bed := _past(book,191)
 			if bed.is_empty() or bed.get("bill") != _bill() or bed.get("call") != _train() or bed.get("action") != P._choice(book,_id(177),177): return {}
-			if bed.branch in ["ward","loss"]:
-				return _prompt(week,"voice" if bed.branch == "ward" else "quiet",[str(bed.branch)+"Back"+str(int(bed.pick))])
+			if not bed.is_empty() and (bed.branch == "loss") == EventManager.father_death_is_monotonic():
+				return _prompt(week,"voice" if bed.branch == "ward" else "quiet",[str(bed.branch)+"Back"+str(int(bed.pick))],
+					{"at_bed":int(bed.pick)})
 		220: return _review(book)
 		228: return _name(book)
 		238: return _cash(book)
@@ -253,6 +273,40 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 			return _prompt(week,"bell" if room.pick==0 else "steps",[str(room.branch)+"Back"+str(int(room.pick))],
 				{"room":room.room,"side":int(room.pick)})
 	return {}
+
+
+# Keep the authored variants for earlier flags and the appended memory.
+# Only the default crossing used to imply every player executed a contract.
+static func opening(id: String, original: String, book: Dictionary) -> String:
+	var split := original.find("\n\n[color=")
+	var memory := original.substr(split) if split >= 0 else ""
+	var body := original.left(split) if split >= 0 else original
+	var variants: Dictionary = DataRegistry.find_event(id).get("description_if_known",{})
+	var known := body in variants.values()
+	if id == NIGHT:
+		var hour := _past(book,171)
+		if hour.is_empty() or not _valid_hour(hour,book): return original
+		var thought := line(str(hour.branch)+"Night"+str(int(hour.pick)))
+		if known: return body+"\n\n"+thought+memory
+		return line("nightStart")+"\n\n"+thought+"\n\n"+line("nightEnd")+memory
+	if id == CROSSING:
+		var voice := _past(book,213)
+		var bed := _past(book,191)
+		var echo := ""
+		var loss := EventManager.father_death_is_monotonic()
+		if not voice.is_empty() and not bed.is_empty() and voice.get("at_bed")==bed.pick \
+				and (voice.branch=="quiet")==loss and (bed.branch=="loss")==loss \
+				and bed.get("call")==_train() and bed.get("bill")==_bill():
+			echo = line(("crossQuiet" if loss else "crossVoice")+str(int(voice.pick)))
+		if known and echo.is_empty(): return original
+		var start := body if known else line("crossStart")
+		return start+"\n\n"+(line("crossOld") if echo=="" else echo)+"\n\n"+line("crossEnd")+memory
+	if id == LAST:
+		var cash := _past(book,238)
+		var paper := _paper()
+		if not cash.is_empty() and paper!="" and cash.get("paper")==paper and (cash.branch=="pending")== (paper=="filed"):
+			return line(str(cash.branch)+"Last"+str(int(cash.pick)))+"\n\n"+original
+	return original
 
 
 static func ending(id: String, book: Dictionary) -> Dictionary:

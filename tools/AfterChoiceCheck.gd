@@ -14,6 +14,7 @@ func _ready() -> void:
 		_expect("ダエン" not in str(row.get("ja", "")), "Daeun name differs from the Japanese cast")
 		for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
+	_late()
 	_saturday()
 	_coat()
 	_check_threads()
@@ -753,3 +754,103 @@ func _coat() -> void:
 		var card := AFTER.scene(237)
 		_expect(AFTER.text("closing_quiet") in card.text and not AFTER.text("closing_stable") in card.text, "impossible reply")
 		_expect(card.text.ends_with(AFTER.text("closing_inside" if pick == 0 else "closing_outside")), "wrong side of door")
+
+
+# Product transitions only. No fixture writes the choice it expects to read.
+func _late_pick(week: int, branch: String, option: int) -> void:
+	const L := AFTER.LATE
+	GameState.turn = week
+	var candidate := AFTER.scene(week)
+	_expect(candidate.get("branch") == branch, "late %s wanted %s, got %s" % [week,branch,candidate.get("branch")])
+	if candidate.is_empty(): return
+	var before := [GameState.money,GameState.health,GameState.mental,GameState.get_total_asset_value()]
+	var key := L._id(week)
+	_expect(AFTER.commit(week,key,3).is_empty(), "out of bounds " + key)
+	_expect(AFTER.commit(week,key,option)==L.line(branch+str(option)), "answer " + branch)
+	_expect(AFTER.commit(week,key,option).is_empty(), "duplicate " + key)
+	_expect(before == [GameState.money,GameState.health,GameState.mental,GameState.get_total_asset_value()], "double settlement " + key)
+
+
+func _late() -> void:
+	const L := AFTER.LATE
+	for key in L.WORDS.data:
+		for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+			_expect(not str(L.WORDS.data[key].get(lang,"")).strip_edges().is_empty(), "missing %s %s" % [lang,key])
+		if key.ends_with("_ask"):
+			for tail in ["_a","_b","0","1"]:
+				_expect(L.WORDS.data.has(key.trim_suffix("_ask")+tail), "missing response " + key + tail)
+	GameState.start_new_game()
+	for w in L.AT:
+		GameState.turn=w
+		_expect(L.scene(w,{}).is_empty(), "invented history %s" % w)
+	var suffix := "\n\n[color=#9aa4b2]memory[/color]"
+	_expect(L.opening(L.NIGHT,"original",{})=="original","old save invented a Saturday")
+	_expect(L.opening(L.CROSSING,"original"+suffix,{}).ends_with(L.line("crossEnd")+suffix),"lost memory")
+	for prose in DataRegistry.find_event(L.CROSSING).get("description_if_known",{}).values():
+		_expect(L.opening(L.CROSSING,prose+suffix,{})==prose+suffix,"lost crossing variant")
+	for b in L.BRANCHES[171]:
+		for a in 2:
+			_expect(L.WORDS.data.has(b+"Night"+str(a)),"lost night " + b)
+	for choice in 2:
+		for first in 2:
+			GameState.start_new_game()
+			GameState.event_log.append(_applied("arc_y4_first_room",172,first))
+			GameState.event_log.append(_applied("arc_y4_first_window" if first==0 else "arc_y4_first_list",183,choice))
+			_late_pick(200,"lamp" if first==0 else "rent",choice)
+			_cold_load()
+			_late_pick(239,"bell" if choice==0 else "steps",first)
+			GameState.turn=240
+			GameState.flags.full_story_ending_id="late_call"
+			var book: Dictionary = GameState.flags.get(AFTER.BOOK,{})
+			_expect(not L.ending("late_call",book).is_empty() and L.ending("other",book).is_empty(),"keepsake owner")
+			if book.has("late_room"):
+				book.late_room.pick=1-choice
+				_expect(L.ending("late_call",book).is_empty(),"lost first room answer")
+			GameState.start_new_game()
+			GameState.event_log.append(_applied("arc_father_call_on_ktx_number",174,choice))
+			GameState.event_log.append(_applied("arc_y4_father_call_answered_on_ktx" if choice==0 else "arc_y4_father_call_missed_on_ktx",174,first))
+			_late_pick(177,"answered" if choice==0 else "silent",first)
+			GameState.event_log.append(_applied("arc_y4_bill_night_unattached",181,choice))
+			GameState.event_log.append(_applied("arc_y4_father_crisis_stabilized" if first==0 else "arc_father_passing",188,0))
+			if first==1: GameState.flags.father_passed=true
+			_late_pick(191,"ward" if first==0 else "loss",choice)
+			_late_pick(213,"voice" if first==0 else "quiet",choice)
+			GameState.turn=222
+			var prefix := "crossVoice" if first==0 else "crossQuiet"
+			_expect(L.line(prefix+str(choice)) in L.opening(L.CROSSING,"old",GameState.flags[AFTER.BOOK]),"wrong father memory")
+			var bad: Dictionary=GameState.flags[AFTER.BOOK].duplicate(true)
+			bad.late_voice.branch="office"
+			_expect(L.line("crossOld") in L.opening(L.CROSSING,"old",bad),"corrupt branch")
+	for index in 2:
+		GameState.start_new_game()
+		GameState.event_log.append(_applied("arc_jaehyuk_04a_ghost",116,1))
+		_late_pick(150,"address",index)
+		_late_pick(160,"private" if index==0 else "public",index)
+		var filed := _applied(L.PAPER.CONTRACT,177,index)
+		filed.contract_terms=L.PAPER.terms(index)
+		GameState.event_log.append(filed)
+		GameState.flags.sangchul_cut_ties=true
+		GameState.flags.blocked_jaehyuk_guarantee=true
+		_late_pick(209,"closed",index)
+		GameState.turn=220
+		if index == 1:
+			filed.contract_terms.loss_cap=1
+			_expect(AFTER.scene(220).is_empty(),"invalid filed cap")
+			filed.contract_terms.loss_cap=L.PAPER.LOSS_CAP
+		_late_pick(220,"blocked",index)
+		_late_pick(228,"myName",index)
+		_late_pick(238,"own" if index==0 else "pending",index)
+		GameState.turn=240
+		var tail := "ownLast" if index==0 else "pendingLast"
+		_expect(L.opening(L.LAST,"birthday",GameState.flags[AFTER.BOOK]).begins_with(L.line(tail+str(index))),"wrong last ledger")
+	GameState.start_new_game()
+	GameState.flags.arc_jiyeon_year4_call_seen=true
+	GameState.event_log.append(_applied(L.V.CALL,146,0))
+	GameState.event_log.append(_applied("arc_y4_three_promises_deal_only",153,1))
+	_late_pick(155,"south",0)
+	GameState.event_log.append(_applied("arc_y4_body_witness_hyunsu",164,1))
+	GameState.turn=166
+	GameState.flags.jiyeon_left=true
+	_expect(AFTER.scene(166).is_empty(),"ex in Busan")
+	GameState.flags.erase("jiyeon_left")
+	_late_pick(166,"ring",0)
