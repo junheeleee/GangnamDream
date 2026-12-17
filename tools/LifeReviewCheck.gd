@@ -40,6 +40,7 @@ func _ready() -> void:
 	_check_jiyeon_home()
 	_check_last_message()
 	_check_jiyeon_dating_ending()
+	_check_jiyeon_married_afterword()
 	_check_fifth()
 	_check_seoul()
 	_check_outing_records()
@@ -598,6 +599,59 @@ func _check_jiyeon_dating_ending() -> void:
 	game.free()
 	reset_life(1)
 	LocaleManager.set_language(original)
+
+
+func _check_jiyeon_married_afterword() -> void:
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	const FACTS := preload("res://systems/StoryFacts.gd")
+	const VERDICT := YEAR.VISITS.VERDICT
+	var original := LocaleManager.language
+	for choice in [0, 1, 2, -1]:
+		reset_life(241)
+		GameState.flags.arc_jiyeon_wedding_night_seen = true
+		FACTS.record(GameState.story_facts, YEAR.WEDDING, 1, 206)
+		if choice >= 0:
+			FACTS.record(GameState.story_facts, VERDICT, choice, 228)
+			GameState.event_log.append({"event_id":VERDICT, "turn":228, "choice_index":choice})
+		_cold_load()
+		var before := JSON.stringify(GameState.story_facts)
+		for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+			LocaleManager.set_language(lang)
+			var expected := "guestList"
+			if choice == 0: expected = "fatherOffice"
+			if choice == 2: expected = "firstTextTogether"
+			_expect(YEAR.married_afterword() == ("" if choice == 1 else YEAR.line(expected)),
+				"marriage memory %s %s" % [choice, lang])
+		_expect(before == JSON.stringify(GameState.story_facts), "reading a memory changed the wedding")
+	LocaleManager.set_language(original)
+	reset_life(240)
+	GameState.flags.jiyeon_romance_started = true
+	_expect(YEAR.married_afterword().is_empty(), "dating implied a wedding")
+	GameState.flags.arc_jiyeon_wedding_gap_seen = true
+	_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "invented an old guest list")
+	GameState.event_log.append({"event_id":YEAR.WEDDING, "turn":205, "choice_index":0})
+	_cold_load()
+	_expect(YEAR.married_afterword() == YEAR.line("groomGuests"), "lost the groom's guests")
+	GameState.flags.jiyeon_kept_by_diminishing = true
+	_cold_load()
+	_expect(YEAR.married_afterword() == YEAR.line("fatherOffice"), "old decision lost")
+	GameState.flags.jiyeon_stayed_as_selves = true
+	_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "contradictory outcomes")
+	GameState.flags.erase("jiyeon_kept_by_diminishing")
+	_expect(YEAR.married_afterword() == YEAR.line("firstTextTogether"), "old text lost")
+	FACTS.record(GameState.story_facts, VERDICT, 0, 228)
+	_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "flag opposed dated verdict")
+	GameState.flags.erase("jiyeon_stayed_as_selves")
+	GameState.event_log.append({"event_id":VERDICT, "turn":228, "choice_index":2})
+	_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "two different verdict receipts")
+	GameState.event_log.pop_back()
+	for week in [227, 228.5, 241]:
+		GameState.story_facts.scenes[VERDICT].last_week = week
+		_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "invalid decision week")
+	GameState.story_facts.scenes[VERDICT].last_week = 228
+	GameState.story_facts.scenes[VERDICT].choice = 0.5
+	_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "fractional decision")
+	reset_life(1)
 
 
 func _check_moving_day() -> void:

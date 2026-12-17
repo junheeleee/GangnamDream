@@ -4,6 +4,8 @@ const VISITS := preload("res://systems/StoryVisits.gd")
 const WORDS := preload("res://locale/year_five_choices.json")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const WEDDING := "arc_jiyeon_wedding_gap_decision"
+const NO_RECORD := -1
+const UNCERTAIN := -2
 const OFFER := "arc_opp_jiyeon_bunyang"
 const TERMS := "arc_y5_three_in_room_decision_other_actor"
 const FILE := "arc_y5_room_consent_receipt_jiyeon"
@@ -224,6 +226,45 @@ static func dating_ending(ending_id: String) -> bool:
 		var choice := _choice_index(row, "choice")
 		if choice in ([0, 1] if id == WEDDING else [0, 2]): return false
 	return true
+
+
+static func _marriage_choice(id: String, earliest: int) -> int:
+	var fact := VISITS.fact(id)
+	if fact.is_empty() or (fact.get("last_week") == null and fact.get("choice") == null): return NO_RECORD
+	var week: Variant = fact.get("last_week")
+	if typeof(week) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(week) \
+			or week != int(week) or week < earliest or week > mini(GameState.turn, 240):
+		return UNCERTAIN
+	var choice := _choice_index(fact, "choice")
+	if choice < 0: return UNCERTAIN
+	var entry := receipt(id, int(week))
+	if not entry.is_empty() and _choice_index(entry) != choice: return UNCERTAIN
+	return choice
+
+
+# The verdict comes after the wedding. A wedding photo alone says nothing
+# about how the couple answered that later question.
+static func married_afterword() -> String:
+	if jiyeon_status() != "together": return ""
+	var verdict := _marriage_choice(VISITS.VERDICT, 228)
+	var changed: bool = is_same(GameState.flags.get("jiyeon_kept_by_diminishing"), true)
+	var showed_text: bool = is_same(GameState.flags.get("jiyeon_stayed_as_selves"), true)
+	if verdict == 1: return ""
+	# Old slots may only have a single outcome flag. Conflicting or
+	# malformed evidence cannot establish which promise the couple made.
+	if verdict == UNCERTAIN or (changed and showed_text) \
+			or (changed and verdict == 2) or (showed_text and verdict == 0):
+		return line("notebookEdge")
+	if verdict == NO_RECORD and GameState.turn >= 228:
+		if changed: verdict = 0
+		if showed_text: verdict = 2
+	if verdict == 0: return line("fatherOffice")
+	if verdict == 2: return line("firstTextTogether")
+	if GameState.flags.get("arc_jiyeon_verdict_seen", false): return line("notebookEdge")
+	match _marriage_choice(WEDDING, 205):
+		0: return line("groomGuests")
+		1: return line("guestList")
+	return line("notebookEdge") if GameState.uses_jiyeon_shared_home_presentation() else ""
 
 
 # The earlier conversation also exists on Daeun's route. Only the year-five

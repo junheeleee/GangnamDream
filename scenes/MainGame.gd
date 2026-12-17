@@ -23812,9 +23812,12 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		if city_memory!="": lines.append(city_memory)
 		var remembered := MONTH_VISITS.memory(true)
 		if remembered!="": lines.append(remembered)
+		var married_after := YEAR_FIVE.married_afterword()
 		if YEAR_FIVE.dating_ending(ending_id):
 			# The personal message above has no reply yet.
 			lines.append(YEAR_FIVE.line("datingAfter"))
+		elif not married_after.is_empty():
+			lines.append(married_after)
 		elif bad:
 			lines.append(_tr("다 무너진 날에도 한지연은 떠나지 않았다. 「처음부터 돈 보고 만난 거 아니잖아.」", "Even the day everything collapsed, Jiyeon didn't leave. \"I never came for the money in the first place.\""))
 		else:

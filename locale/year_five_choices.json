@@ -1020,5 +1020,40 @@
     "ja": "五年目の終わり、ミンジュンはジヨンと付き合っていた。",
     "zh-CN": "第五年快结束时，Minjun 和 Jiyeon 正在交往。",
     "zh-TW": "第五年快結束時，Minjun 和 Jiyeon 正在交往。"
+  },
+  "fatherOffice": {
+    "ko": "아침에 현관에서 지연이 민준의 넥타이를 조금 풀어 줬다. 민준은 장인 사무실 앞에서 매듭을 다시 조였다.",
+    "en": "That morning, Jiyeon loosened Minjun’s tie a little as he left home. Outside his father-in-law’s office, he tightened the knot again.",
+    "ja": "朝、玄関でジヨンがミンジュンのネクタイを少し緩めてくれた。義父の執務室の前で、ミンジュンはもう一度結び目を締めた。",
+    "zh-CN": "早上出门时，Jiyeon 帮 Minjun 把领带松了松。走到岳父办公室门口，Minjun 又把领带紧了紧。",
+    "zh-TW": "早上出門時，Jiyeon 幫 Minjun 把領帶鬆了鬆。到了岳父辦公室門口，Minjun 又把領帶拉緊了。"
+  },
+  "firstTextTogether": {
+    "ko": "민준이 지연한테 처음 받은 문자를 다시 띄웠다. 지연이 베개를 끌고 다가오자 민준은 둘이 같이 보게 휴대폰을 기울였다.",
+    "en": "Minjun pulled up the first text Jiyeon had sent him. She slid her pillow closer, and he tilted the phone so they could read it together.",
+    "ja": "ミンジュンはジヨンから初めてもらったメッセージをもう一度開いた。ジヨンが枕ごと寄ってきたので、二人で読めるようにスマホを傾けた。",
+    "zh-CN": "Minjun 又翻出了 Jiyeon 发给他的第一条短信。Jiyeon 把枕头挪过来，凑到他身边。他把手机斜了斜，两个人一起看。",
+    "zh-TW": "Minjun 又翻出 Jiyeon 傳給他的第一封簡訊。Jiyeon 把枕頭挪過來，湊到他身邊。他稍微轉了轉手機，兩個人一起看。"
+  },
+  "groomGuests": {
+    "ko": "결혼사진을 보며 지연이 회사 사람들 이름을 하나씩 짚어 줬다. 다들 민준 쪽에 서 있었다.",
+    "en": "Jiyeon pointed out her coworkers in the wedding photo and told Minjun their names, one by one. They were all standing on his side.",
+    "ja": "結婚写真を見ながら、ジヨンが会社の人たちを一人ずつ指さして、名前を教えてくれた。みんなミンジュンの側に並んでいた。",
+    "zh-CN": "看婚礼合照时，Jiyeon 指着自己的同事，一个个告诉 Minjun 他们叫什么。那些人全都站在新郎这边。",
+    "zh-TW": "看婚禮合照時，Jiyeon 指著自己的同事，一個個告訴 Minjun 他們的名字。他們全都站在新郎這一邊。"
+  },
+  "guestList": {
+    "ko": "민준은 결혼식 하객 명단을 꺼내 보고 웃었다. 비워 둔 칸에 지연이 장 볼 걸 적어 놨다. 달걀, 대파, 고무장갑.",
+    "en": "Minjun smiled when he pulled out their wedding guest list. Jiyeon had filled the empty spaces with a shopping list. Eggs, green onions, rubber gloves.",
+    "ja": "結婚式の招待客リストを取り出して、ミンジュンは笑った。空けておいた欄にジヨンの買い物メモがあった。卵、長ねぎ、ゴム手袋。",
+    "zh-CN": "Minjun 翻出婚礼宾客名单，忍不住笑了。空着的几栏里，Jiyeon 写下了要买的东西。鸡蛋、大葱、橡胶手套。",
+    "zh-TW": "Minjun 翻出婚禮賓客名單，忍不住笑了。空著的幾欄裡，Jiyeon 寫下了要買的東西。雞蛋、青蔥、橡膠手套。"
+  },
+  "notebookEdge": {
+    "ko": "민준은 지연에게 들려줄 얘기를 수첩 맨 뒷장에 적었다. 자리가 모자라 수첩을 옆으로 돌려 한 줄 더 썼다.",
+    "en": "On the last page of his notebook, Minjun jotted down things he wanted to tell Jiyeon. When he ran out of room, he turned the notebook sideways and squeezed in one more line.",
+    "ja": "ミンジュンはジヨンに話したいことを手帳の最後のページに書き留めた。余白が足りなくなって、手帳を横にしてもう一行書き足した。",
+    "zh-CN": "Minjun 把想讲给 Jiyeon 听的事记在了本子的最后一页。写不下了，他把本子横过来，又挤了一行。",
+    "zh-TW": "Minjun 把想說給 Jiyeon 聽的事記在筆記本的最後一頁。寫不下了，他把本子橫過來，又擠了一行。"
   }
 }
