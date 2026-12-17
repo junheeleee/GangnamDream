@@ -977,6 +977,8 @@ static func year_one_first_line_callback() -> String:
 
 
 static func live_follow_up_id(event_id: String) -> String:
+	if event_id == "arc_final_week" and is_full_run():
+		return preload("res://systems/Chapter5FinaleRoute.gd").live_outbound(event_id)
 	if event_id == "arc_hyunsu_night_talk" and is_full_run():
 		var state := _session_state()
 		for week in range(1, mini(20, GameState.turn)):

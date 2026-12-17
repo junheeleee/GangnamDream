@@ -221,9 +221,16 @@ static func _day(week: int) -> Dictionary:
 			if dinner in [0, 1, 2]:
 				return _scene("meal", ["meal", "meal_" + str(dinner), "meal_end"], HOME,
 					{"meal_0": "family_soup_restaurant_w167"})
+			if pick("arc_y4_family_partner_collision_jiyeon") == 0:
+				return _scene("reply_jiyeon", ["reply_jiyeon"])
 			if pick("arc_y4_family_partner_collision") == 0:
 				return _scene("reply", ["reply"])
 		169:
+			var seoul := pick("arc_y4_family_partner_collision_jiyeon")
+			if seoul in [0, 1]:
+				var reply := answer("reply_jiyeon")
+				var lead := "reply_next_jiyeon" + str(reply) if seoul == 0 and reply in [0, 1] else ""
+				return _scene("lunch", [lead, "reply_next", "lunch_end"])
 			if answer("reply") >= 0:
 				return _scene("lunch", ["reply_next" + str(answer("reply")), "reply_next", "lunch_end"])
 			# The father can bring up the soup only if they actually ate together.
@@ -244,7 +251,17 @@ static func _day(week: int) -> Dictionary:
 				return _scene("lift", ["lift", "lift_heard" if answered else "lift_missed", "lift_end"],
 					"ktx_window", {"lift_missed": HOME, "lift_end": "subway"})
 		178:
-			for suffix in ["_document_gap", "_self", "", "_jiyeon"]:
+			const PAPER := preload("res://systems/YearFourChoices.gd")
+			for id in [PAPER.SEOUL, PAPER.SEOUL_GAP]:
+				var choice := pick(id)
+				var answers: Array = DataRegistry.find_event(id).get("choices", [])
+				if choice < 0 or choice >= answers.size(): continue
+				var response := {"reduced_to_self":"borrow_solo", "partner_review_only":"borrow_wait",
+					"withdrew_request":"who_signed", "own_name_counteroffer":"borrow_offer", "requested_complete_terms":"borrow0"}
+				for suffix in response:
+					if "arc_y4_borrowed_name_" + suffix in answers[choice].get("flags", []):
+						return _scene("borrow", ["borrow", response[suffix], "borrow_end"])
+			for suffix in ["_document_gap", "_self", ""]:
 				var deal := pick("arc_y4_borrowed_name" + suffix)
 				if deal not in [0, 1, 2]: continue
 				var reaction := "who_signed"

@@ -46,6 +46,19 @@ static func filed_condition() -> String:
 
 
 static func earlier_paper() -> String:
+	const FOUR := preload("res://systems/YearFourChoices.gd")
+	for id in [FOUR.SEOUL, FOUR.SEOUL_GAP]:
+		var paper := receipt(id, 177)
+		if paper.is_empty(): continue
+		var terms: Variant = paper.get("contract_terms")
+		if not terms is Dictionary: return ""
+		var index := FOUR.contract_index(id, int(paper.get("choice_index", -1)))
+		if index == 1 and terms.get("stage") == "filed" and terms.get("owner") == "self" \
+				and terms.get("principal") == FOUR.COUNTER_PRINCIPAL and terms.get("loss_cap") == FOUR.LOSS_CAP:
+			return line("old_counter")
+		if index == 0 and terms.get("stage") == "quote" and terms.get("condition") == "direct":
+			return line("old_annex")
+		return ""
 	for id in ["arc_y4_borrowed_name_self", "arc_y4_borrowed_name_document_gap"]:
 		var paper := receipt(id, 177)
 		if int(paper.get("choice_index", -1)) == 1:
@@ -169,5 +182,12 @@ static func jiyeon_status() -> String:
 
 
 static func final_message() -> String:
+	const FINALE := preload("res://systems/Chapter5FinaleRoute.gd")
+	var personal := receipt(FINALE.JIYEON_OUTBOUND, 240)
+	if not personal.is_empty():
+		var index: Variant = personal.get("choice_index")
+		if index not in [0, 1, 2] or not GameState.flags.get("arc_final_week_seen", false): return ""
+		if GameState.chapter5_finale_is_owned_event(FINALE.JIYEON_OUTBOUND) and not GameState.chapter5_finale_receipt_matches(FINALE.JIYEON_OUTBOUND, int(index), 240): return ""
+		return line(["jiyeon_meal", "sorry", "eight"][int(index)])
 	var idx := int(receipt("arc_final_week", 240).get("choice_index", -1))
 	return line(["meal", "sorry", "eight"][idx]) if idx >= 0 and idx < 3 else ""

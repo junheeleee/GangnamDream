@@ -88,6 +88,12 @@ func _check(game: Node, slot: Dictionary, relationship: Dictionary,
 	var before: Dictionary = GameState.flags.duplicate(true)
 	var expected: String = str(slot["daeun"]) if bool(relationship["daeun"]) \
 		else str(slot["missed_event"] if missed else slot["unattached"])
+	if relationship.partner == "jiyeon":
+		match int(slot.turn):
+			167: expected = "arc_y4_family_partner_collision_jiyeon"
+			177: expected = "arc_y4_borrowed_name_jiyeon_document_gap" if missed else "arc_y4_borrowed_name_jiyeon"
+			181: expected = "arc_y4_bill_night_jiyeon"
+			190: expected = "arc_y4_year_close_jiyeon"
 	var actual: String = game.call("_chapter_four_causal_arc_id",
 		int(slot["turn"]), GameState.flags, false)
 	var partner: String = game.call("_romance_partner_id")

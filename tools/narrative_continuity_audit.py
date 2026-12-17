@@ -61,7 +61,7 @@ CHAPTER4_BODY_RECEIPT_GROUPS = (
     (("arc_y4_body_witness", "arc_y4_body_witness_hyunsu"),
      "arc_y4_body_witness_seen"),
     (("arc_y4_family_partner_collision", "arc_y4_family_commitment_none",
-      "arc_y4_family_table_missed"), "arc_y4_family_table_seen"),
+      "arc_y4_family_table_missed", "arc_y4_family_partner_collision_jiyeon"), "arc_y4_family_table_seen"),
 )
 CHAPTER4_BODY_GUARDS = (
     '''if t == 161 and not f.get("arc_36_body_signal_seen", false):
@@ -77,7 +77,7 @@ CHAPTER4_BODY_GUARDS = (
         if f.get("arc_y4_three_promises_missed_father", false):
             unattached_family_id = "arc_y4_family_table_missed"
         return _chapter_four_relationship_event_id(
-            "arc_y4_family_partner_collision", unattached_family_id)''',
+            "arc_y4_family_partner_collision", unattached_family_id, "arc_y4_family_partner_collision_jiyeon")''',
 )
 WEEKS_PER_CHAPTER = 48
 TOTAL_CHAPTERS = 5
@@ -206,6 +206,8 @@ def chapter4_body_chain_members(
     if compact('''var partner_id := _romance_partner_id()
         if partner_id == "daeun":
             return daeun_id
+        if not jiyeon_id.is_empty() and preload("res://systems/JiyeonSpeech.gd").close_now():
+            return jiyeon_id
         return unattached_id''') not in compact(runtime_selector):
         raise ValueError("Chapter 4 body receipt chain lost runtime partner selector")
     if any(marker not in model_source for marker in (
@@ -227,6 +229,8 @@ def chapter4_body_chain_members(
     if compact('''partner_id = chapter_four_partner_id(S)
         if partner_id == "daeun":
             return daeun_id
+        if jiyeon_id and jiyeon_close(S):
+            return jiyeon_id
         return unattached_id''') not in compact(model_selector):
         raise ValueError("Chapter 4 body receipt chain lost model partner selector")
     members: set[str] = set()

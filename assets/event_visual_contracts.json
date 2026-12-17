@@ -102,6 +102,7 @@
     {"id": "arc_y4_borrowed_name", "background": "meeting", "portrait": "player_determined"},
     {"id": "arc_y4_borrowed_name_document_gap", "background": "current_housing", "portrait": "player_determined"},
     {"id": "arc_y4_borrowed_name_jiyeon", "background": "meeting", "portrait": "player_determined"},
+    {"id": "arc_y4_borrowed_name_jiyeon_document_gap", "background": "meeting", "portrait": "player_determined"},
     {"id": "arc_y4_borrowed_name_self", "background": "meeting", "portrait": "player_determined"},
     {"id": "arc_y4_family_commitment_none", "background": "current_housing", "portrait": "player_determined"},
     {"id": "arc_y4_family_partner_collision", "background": null, "portrait": "player_determined"},

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 404,
-    "exposed_count": 561,
-    "root_ids_sha256": "ed3e68d678fb33e09769aae07de405969970961a2d5fc72feb7a082fa79467f9",
-    "exposed_ids_sha256": "db0334aae55bcc99b52a2b920c75d7c68d70ba8c63934b15f0c68b3313bcb59d"
+    "root_count": 410,
+    "exposed_count": 567,
+    "root_ids_sha256": "554acb64ede15bddfe74d1c4d136096eb5b9d31a1478f7d59e74800e56d8260d",
+    "exposed_ids_sha256": "6ccbe2dd29363cdb7f3f5bf618a5de641ed4f551a7cf00dc03bb37018fb02953"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -1404,6 +1404,12 @@
       "location",
       "relationship"
     ],
+    "arc_y4_bill_night_jiyeon": [
+      "father_life",
+      "housing",
+      "location",
+      "relationship"
+    ],
     "arc_y4_bill_night_unattached": [
       "father_life",
       "housing",
@@ -1429,6 +1435,15 @@
       "housing",
       "location"
     ],
+    "arc_y4_borrowed_name_jiyeon": [
+      "location",
+      "relationship"
+    ],
+    "arc_y4_borrowed_name_jiyeon_document_gap": [
+      "employment",
+      "location",
+      "relationship"
+    ],
     "arc_y4_borrowed_name_self": [
       "location"
     ],
@@ -1438,6 +1453,12 @@
       "location"
     ],
     "arc_y4_family_partner_collision": [
+      "father_life",
+      "location",
+      "relationship"
+    ],
+    "arc_y4_family_partner_collision_jiyeon": [
+      "employment",
       "father_life",
       "location",
       "relationship"
@@ -1510,6 +1531,12 @@
       "location",
       "relationship"
     ],
+    "arc_y4_year_close_jiyeon": [
+      "employment",
+      "housing",
+      "location",
+      "relationship"
+    ],
     "arc_y4_year_close_unattached": [
       "father_life",
       "housing",
@@ -1555,6 +1582,11 @@
     ],
     "arc_y5_final_week_general_people_outbound": [
       "father_life",
+      "housing",
+      "location",
+      "relationship"
+    ],
+    "arc_y5_final_week_jiyeon_outbound": [
       "housing",
       "location",
       "relationship"

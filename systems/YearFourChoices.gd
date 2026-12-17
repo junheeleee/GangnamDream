@@ -5,6 +5,8 @@ const BOTTOM := ["gambling_rock_bottom", "gambling_rock_bottom_father_passed"]
 const HOSPITAL_BILL := 487_300
 const CONTRACT := "arc_y4_borrowed_name_self"
 const FATHER_FINAL_PRESENT := "arc_y4_father_final_contact_present"
+const SEOUL := "arc_y4_borrowed_name_jiyeon"
+const SEOUL_GAP := "arc_y4_borrowed_name_jiyeon_document_gap"
 const DOCUMENT_GAP := "arc_y4_borrowed_name_document_gap"
 const COUNTER_PRINCIPAL := 90_000_000
 const LOSS_CAP := 20_000_000
@@ -15,7 +17,7 @@ const STANDALONE := 110_000_000
 # Older saved events may only have their original ID, without tags.
 static func is_hospital_bill(event: Dictionary) -> bool:
 	return "bill_night" in event.get("tags", []) \
-		or event.get("id", "") in ["arc_y4_bill_night", "arc_y4_bill_night_unattached"]
+		or event.get("id", "") in ["arc_y4_bill_night", "arc_y4_bill_night_unattached", "arc_y4_bill_night_jiyeon"]
 
 
 # A missed promise still requires a late trip, with or without Jiyeon.
@@ -75,13 +77,28 @@ static func contract_text(key: String, terms_used: Dictionary) -> String:
 	return line(key).format(amounts)
 
 
+# The second answer in Seoul gives Jiyeon a review copy, not an application.
+# Keep the historical stage indices for the earlier solo receipts.
+static func contract_index(id: String, idx: int) -> int:
+	if id == CONTRACT and idx in [0, 1]: return idx
+	if id == DOCUMENT_GAP and idx == 1: return 1
+	if id not in [SEOUL, SEOUL_GAP]: return -1
+	var answers: Array = DataRegistry.find_event(id).get("choices", [])
+	if idx < 0 or idx >= answers.size(): return -1
+	var flags: Array = answers[idx].get("flags", [])
+	if "arc_y4_borrowed_name_own_name_counteroffer" in flags: return 1
+	if "arc_y4_borrowed_name_reduced_to_self" in flags: return 0
+	return -1
+
+
 static func has_contract_terms(id: String, idx: int) -> bool:
-	return (id == CONTRACT and idx in [0, 1]) or (id == DOCUMENT_GAP and idx == 1)
+	return contract_index(id, idx) >= 0
 
 
 static func choice_text(event: Dictionary, idx: int, original: String) -> String:
 	if event.get("id") in BOTTOM and idx == 2:
 		return line("stake") % LocaleManager.format_whole_won(stake(event.choices[idx]))
+	if event.get("id") in [SEOUL, SEOUL_GAP]: return original
 	if has_contract_terms(str(event.get("id", "")), idx):
 		if idx == 1:
 			return contract_text("counter_gap" if event.id == DOCUMENT_GAP else "counter", terms(idx))
@@ -128,6 +145,7 @@ static func result(id: String, idx: int, original: String) -> String:
 
 
 static func contract_result(id: String, original: String, offer: Dictionary) -> String:
+	if id in [SEOUL, SEOUL_GAP]: return original
 	if id == DOCUMENT_GAP:
 		return contract_text("filed_gap", offer)
 	if offer.stage == "filed":
@@ -142,7 +160,7 @@ static func held_at_scene(id: String, result: bool, idx: int, page: int) -> bool
 	if id == CONTRACT:
 		# After withdrawing, the second result paragraph is already in the corridor.
 		return not (result and idx == 2 and page >= 1)
-	if id == "arc_y4_borrowed_name":
+	if id in ["arc_y4_borrowed_name", SEOUL, SEOUL_GAP]:
 		return true
 	if id.begins_with("arc_y4_body_witness"):
 		# The call/door is dismissed on the first result page; the next is at home alone.

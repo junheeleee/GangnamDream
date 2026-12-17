@@ -180,7 +180,7 @@ chapter_card_index = next_arc_source.find(
 generic_countdown_index = generic_finale_source.find(
     'return "arc_final_countdown"')
 generic_final_week_index = generic_finale_source.find(
-    'return "arc_final_week"')
+    'return CHAPTER5_FINALE_ROUTE.live_outbound("arc_final_week")')
 GENERIC_FINALE_SOURCE_OK = all((
     re.search(
         r"if\s+at_turn\s*!=\s*240\s+or\s+chapter5_finale_locked\s*:",
@@ -288,6 +288,7 @@ class State:
         s.portfolio = {}; s.market_prices = {}
         s.deferred_events = []
         s.dates = {}
+        s.jiyeon_choices = {}
         s.chapter5_receipts = {}
         s.chapter5_order = []
         s.chapter5_entry = {}
@@ -677,6 +678,8 @@ def generic_finale_event(S):
     if not S.flags.get("arc_final_countdown_seen"):
         return "arc_final_countdown"
     if not S.flags.get("arc_final_week_seen"):
+        if chapter_four_partner_id(S) == "jiyeon" and jiyeon_close(S):
+            return "arc_y5_final_week_jiyeon_outbound"
         return "arc_final_week"
     return ""
 
@@ -1074,6 +1077,8 @@ def apply_immediate_choice_state(S, event_id, choice_indices, stack=()):
     choice = choices[index]
     if not story_fact_available(S.flags, events[event_id], choice):
         return
+    if event_id in {"arc_jiyeon_year4_seoul", "arc_jiyeon_y5_feelings", "arc_jiyeon_year5_return"}:
+        S.jiyeon_choices[event_id] = index
     for flag in choice.get("flags", []):
         S.flags[str(flag)] = True
     for cast_id, cast_effect in choice.get("cast_effects", {}).items():
@@ -1096,10 +1101,24 @@ def chapter_four_partner_id(S):
     return ""
 
 
-def chapter_four_relationship_event(S, daeun_id, unattached_id):
+def jiyeon_close(S):
+    facts = VisitFacts(S)
+    if S.flags.get("daeun_romance_started") and not facts.daeun_ended():
+        return False
+    if any(S.flags.get(k) for k in facts.jiyeon_exits):
+        return False
+    for key in ("arc_jiyeon_year4_seoul", "arc_jiyeon_y5_feelings", "arc_jiyeon_year5_return"):
+        if key in S.jiyeon_choices:
+            return S.jiyeon_choices[key] == 0
+    return bool(S.flags.get("jiyeon_lovers_acknowledged") or S.flags.get("jiyeon_romance_started"))
+
+
+def chapter_four_relationship_event(S, daeun_id, unattached_id, jiyeon_id=""):
     partner_id = chapter_four_partner_id(S)
     if partner_id == "daeun":
         return daeun_id
+    if jiyeon_id and jiyeon_close(S):
+        return jiyeon_id
     return unattached_id
 
 
@@ -1316,7 +1335,7 @@ def chapter_four_causal_event(S):
         if f.get("arc_y4_three_promises_missed_father"):
             unattached_id = "arc_y4_family_table_missed"
         return chapter_four_relationship_event(
-            S, "arc_y4_family_partner_collision", unattached_id)
+            S, "arc_y4_family_partner_collision", unattached_id, "arc_y4_family_partner_collision_jiyeon")
     if t == 169 and f.get("arc_y4_family_table_seen") \
             and not f.get("arc_year_three_half_seen"):
         return "arc_year_three_half"
@@ -1332,12 +1351,13 @@ def chapter_four_causal_event(S):
         if f.get("arc_y4_three_promises_missed_deal"):
             unattached_id = "arc_y4_borrowed_name_document_gap"
         return chapter_four_relationship_event(
-            S, "arc_y4_borrowed_name", unattached_id)
+            S, "arc_y4_borrowed_name", unattached_id,
+            "arc_y4_borrowed_name_jiyeon_document_gap" if f.get("arc_y4_three_promises_missed_deal") else "arc_y4_borrowed_name_jiyeon")
     if t == 181 and not father_death_is_monotonic(S) \
             and not f.get("arc_y4_bill_night_seen"):
         return chapter_four_relationship_event(
             S, "arc_y4_bill_night",
-            "arc_y4_bill_night_unattached")
+            "arc_y4_bill_night_unattached", "arc_y4_bill_night_jiyeon")
     if t == 185 and f.get("arc_y4_bill_night_seen") \
             and not father_death_is_monotonic(S) \
             and not f.get("arc_y4_father_crisis_contact_seen"):
@@ -1347,7 +1367,7 @@ def chapter_four_causal_event(S):
     if t == 190 and not f.get("arc_y4_year_close_boundary_seen"):
         return chapter_four_relationship_event(
             S, "arc_y4_year_close_daeun",
-            "arc_y4_year_close_unattached")
+            "arc_y4_year_close_unattached", "arc_y4_year_close_jiyeon")
     return ""
 
 

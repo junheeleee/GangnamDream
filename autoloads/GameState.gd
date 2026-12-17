@@ -641,7 +641,7 @@ func _r3_story_event(event_id: String) -> bool:
 	var ids: Dictionary = R3_STORY.data
 	return event_id in ids.deposit.values() or event_id in ids.signature.values() \
 		or event_id in ids.father.values() or event_id in [ids.forfeited, ids.guarantee] \
-		or (event_id == ids.outbound and _r3_paid_story())
+		or (event_id in [ids.outbound, CHAPTER5_FINALE_ROUTE.JIYEON_OUTBOUND] and _r3_paid_story())
 
 func _r3_pair_released(filing: String) -> bool:
 	var ids: Dictionary = R3_STORY.data
@@ -672,7 +672,7 @@ func _r3_final_event(week: int, original: String) -> String:
 			if r3_property_settlement.status == "deposit_paid":
 				return R3_PROPERTY.signature_id(filing, str(r3_closing_quote().get("status", "")))
 			if not reads.has("outbound"):
-				return str(ids.outbound)
+				return CHAPTER5_FINALE_ROUTE.live_outbound(ids.outbound)
 		return ""
 	if week == 235 and week == turn and not flags.has(R3_DECLINE):
 		var filing := r3_property_filing()
@@ -690,7 +690,7 @@ func _r3_story_receipt(event_id: String, index: int, week: int) -> bool:
 		return decline.get("event_id") == event_id and decline.get("choice_index") == index
 	var ids: Dictionary = R3_STORY.data
 	var reads: Dictionary = flags.get(R3_READS, {})
-	var key := "outbound" if week == 240 and event_id == ids.outbound else str(week)
+	var key := "outbound" if week == 240 and event_id in [ids.outbound, CHAPTER5_FINALE_ROUTE.JIYEON_OUTBOUND] else str(week)
 	var read: Dictionary = reads.get(key, {})
 	if read.get("event_id") == event_id and read.get("choice_index") == index:
 		return true
@@ -723,7 +723,8 @@ func _restore_r3_story_reads() -> void:
 	for item in event_log:
 		if cursor == stages.size():
 			break
-		if not item is Dictionary or item.get("turn") != stages[cursor][0] or item.get("event_id") != stages[cursor][1]:
+		if not item is Dictionary or item.get("turn") != stages[cursor][0]: continue
+		if item.get("event_id") != stages[cursor][1] and not (cursor == 4 and item.get("event_id") == CHAPTER5_FINALE_ROUTE.JIYEON_OUTBOUND):
 			continue
 		var index: Variant = item.get("choice_index")
 		if typeof(index) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(index)) or index != floori(index):
@@ -754,13 +755,15 @@ func _r3_record_story_choice(event_id: String, index: int) -> Dictionary:
 		flags[R3_DECLINE] = {"event_id": event_id, "choice_index": index}
 		return {"ok": true}
 	var ids: Dictionary = R3_STORY.data
-	if turn == 240 and event_id != ids.outbound:
+	if turn == 240 and event_id not in [ids.outbound, CHAPTER5_FINALE_ROUTE.JIYEON_OUTBOUND]:
 		return {"ok": commit_r3_closing(event_id, index)}
 	var key := "outbound" if turn == 240 else str(turn)
 	flags[R3_READS][key] = {"event_id": event_id, "choice_index": index}
 	return {"ok": true}
 
 func chapter5_finale_is_owned_event(event_id: String) -> bool:
+	if event_id == CHAPTER5_FINALE_ROUTE.JIYEON_OUTBOUND:
+		return _r3_paid_story() or not chapter5_finale_entry_snapshot().is_empty()
 	return event_id in FOUNDER_CONTRACT.WEEKS.values() or CAREER_CONTRACT.owns(event_id) or CHAPTER5_FINALE_ROUTE.is_owned_event(event_id) or _r3_story_event(event_id)
 
 func prepare_chapter5_finale_route_entry() -> bool:
@@ -2581,8 +2584,9 @@ func apply_choice(event, authored_choice) -> bool:
 			choice["effects"] = {}
 			choice["flags"] = ["arc_invest_first_loss_seen"]
 	var contract_terms := {}
-	if YEAR_FOUR.has_contract_terms(str(event.get("id", "")), receipt_choice_index):
-		contract_terms = YEAR_FOUR.terms(receipt_choice_index)
+	var terms_index := YEAR_FOUR.contract_index(str(event.get("id", "")), receipt_choice_index)
+	if terms_index >= 0:
+		contract_terms = YEAR_FOUR.terms(terms_index)
 	if not contract_terms.is_empty() or (event.get("id") in YEAR_FOUR.BOTTOM and receipt_choice_index == 2):
 		choice = choice.duplicate(true)
 		choice.text = YEAR_FOUR.choice_text(event, receipt_choice_index, choice.text)

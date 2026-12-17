@@ -136,6 +136,7 @@ GROUPS = {
         "arc_y4_body_witness_hyunsu",
     ),
     "m42": (
+        "arc_y4_family_partner_collision_jiyeon",
         "arc_y4_family_partner_collision",
         "arc_y4_family_commitment_none",
         "arc_y4_family_table_missed",
@@ -145,11 +146,14 @@ GROUPS = {
         "arc_y4_father_call_missed_on_ktx",
     ),
     "m45": (
+        "arc_y4_borrowed_name_jiyeon",
+        "arc_y4_borrowed_name_jiyeon_document_gap",
         "arc_y4_borrowed_name",
         "arc_y4_borrowed_name_self",
         "arc_y4_borrowed_name_document_gap",
     ),
     "m46": (
+        "arc_y4_bill_night_jiyeon",
         "arc_y4_bill_night",
         "arc_y4_bill_night_unattached",
     ),
@@ -159,6 +163,7 @@ GROUPS = {
         "arc_y4_father_final_contact_missed",
     ),
     "m48": (
+        "arc_y4_year_close_jiyeon",
         "arc_y4_year_close_daeun",
         "arc_y4_year_close_unattached",
     ),
@@ -1034,7 +1039,7 @@ def validate_model(
     errors.extend(validate_story_queue_hard_state(ko, story_source))
     errors.extend(validate_event_manager_hard_state_source(event_manager_source))
     errors.extend(validate_w193_handoff_source(source))
-    if len(PROMOTED) != 19 or len(set(PROMOTED)) != 19:
+    if len(PROMOTED) != 24 or len(set(PROMOTED)) != 24:
         errors.append("promoted population must be exactly 19 unique events")
 
     for event_id in (*PROMOTED, *NEW_EVENTS):
@@ -1253,7 +1258,7 @@ def validate_model(
                 if expression(choice):
                     errors.append(f"{event_id}[{index}]: actual action became expression")
 
-    for event_id in (*GROUPS["m46"], "arc_y4_bill_night_jiyeon"):
+    for event_id in GROUPS["m46"]:
         for index, choice in enumerate(ko[event_id]["choices"]):
             if index == 0 and choice.get("effects") != {"money": -487300}:
                 errors.append(f"{event_id}[0]: hospital transfer must debit exactly 487300 won")
@@ -2054,7 +2059,7 @@ def main() -> int:
         return 1
     print(
         "CHAPTER4_CAUSAL_ROUTE_AUDIT_OK "
-        "promoted_events=19 direct=15 owners=12 "
+        "promoted_events=24 direct=15 owners=12 "
         "medical=2-of-3 contact_life_writers=0 person_deal_locales=5 "
         "father_p0_locales=5 w190_passed_variants=10"
     )

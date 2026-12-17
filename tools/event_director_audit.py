@@ -28,7 +28,7 @@ EXPECTED_BRIDGE_RANDOM = 19
 # Core V2's authored hidden beats include the First Bill fragments plus the
 # fresh-only application Send and pre-plan calculation. They are reached by
 # runtime substitution or bundle/story links, never by the random director.
-EXPECTED_REGISTERED_EVENTS = 1790
+EXPECTED_REGISTERED_EVENTS = 1796
 EXPECTED_DIRECT_ONLY_EVENTS = {
     "story_startup_bank_offer",
     "story_month_cash_note",
@@ -390,6 +390,9 @@ def scheduled_arc_ids(events: list[dict[str, Any]]) -> set[str]:
     ):
         scheduled.update(main_game_helper_event_ids(source, helper_name, by_id))
     scheduled.update(year_one_receipt_owned_ids(source))
+    if 'CHAPTER5_FINALE_ROUTE.live_outbound(' in source:
+        finale = (ROOT / "systems/Chapter5FinaleRoute.gd").read_text(encoding="utf-8")
+        scheduled.update(set(re.findall(r'const JIYEON_OUTBOUND := "([a-z_0-9]+)"', finale)) & by_id)
     # A live scheduler root may be replaced by a monotonic-state variant in
     # EventManager. Treat those explicit target literals as product ingress so
     # state/visual/audio audits cannot silently omit the replacement scene.

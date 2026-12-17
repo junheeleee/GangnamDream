@@ -1536,7 +1536,7 @@ func _route_chapter5_finale_week(keep_cover: bool = false) -> bool:
 	if event_id.is_empty() or not GameState.chapter5_finale_is_owned_event(event_id):
 		return false
 	if event_id in [GameState.CAREER_CONTRACT.STORY.data.countdown, GameState.FOUNDER_CONTRACT.DINNER] and not GameState.flags.get("arc_final_week_seen", false):
-		_go_story_mode([event_id, "arc_final_week"], keep_cover)
+		_go_story_mode([event_id, CHAPTER5_FINALE_ROUTE.live_outbound("arc_final_week")], keep_cover)
 	else:
 		_go_story_mode([event_id], keep_cover)
 	return true
@@ -8353,10 +8353,12 @@ func _deferred_foreground_event_id(
 	return ""
 
 func _chapter_four_relationship_event_id(
-		daeun_id: String, unattached_id: String) -> String:
+		daeun_id: String, unattached_id: String, jiyeon_id: String = "") -> String:
 	var partner_id := _romance_partner_id()
 	if partner_id == "daeun":
 		return daeun_id
+	if not jiyeon_id.is_empty() and preload("res://systems/JiyeonSpeech.gd").close_now():
+		return jiyeon_id
 	return unattached_id
 
 func _father_death_is_monotonic(
@@ -8761,7 +8763,7 @@ func _chapter_four_causal_arc_id(
 			unattached_family_id = "arc_y4_family_table_missed"
 		return _chapter_four_relationship_event_id(
 			"arc_y4_family_partner_collision",
-			unattached_family_id)
+			unattached_family_id, "arc_y4_family_partner_collision_jiyeon")
 	if t == 169 and f.get("arc_y4_family_table_seen", false) \
 			and not f.get("arc_year_three_half_seen", false):
 		return "arc_year_three_half"
@@ -8778,12 +8780,13 @@ func _chapter_four_causal_arc_id(
 			unattached_name_id = "arc_y4_borrowed_name_document_gap"
 		return _chapter_four_relationship_event_id(
 			"arc_y4_borrowed_name",
-			unattached_name_id)
+			unattached_name_id,
+			"arc_y4_borrowed_name_jiyeon_document_gap" if f.get("arc_y4_three_promises_missed_deal", false) else "arc_y4_borrowed_name_jiyeon")
 	if t == 181 and not father_is_passed \
 			and not f.get("arc_y4_bill_night_seen", false):
 		return _chapter_four_relationship_event_id(
 			"arc_y4_bill_night",
-			"arc_y4_bill_night_unattached")
+			"arc_y4_bill_night_unattached", "arc_y4_bill_night_jiyeon")
 	if t == 185 and f.get("arc_y4_bill_night_seen", false) \
 			and not father_is_passed \
 			and not f.get("arc_y4_father_crisis_contact_seen", false):
@@ -8793,7 +8796,7 @@ func _chapter_four_causal_arc_id(
 	if t == 190 and not f.get("arc_y4_year_close_boundary_seen", false):
 		return _chapter_four_relationship_event_id(
 			"arc_y4_year_close_daeun",
-			"arc_y4_year_close_unattached")
+			"arc_y4_year_close_unattached", "arc_y4_year_close_jiyeon")
 	return ""
 
 # Other-actor M55 owns its own signed original. These stages never synthesize
@@ -10165,7 +10168,7 @@ func _generic_finale_arc_id(
 	if not f.get("arc_final_countdown_seen", false):
 		return "arc_final_countdown"
 	if not f.get("arc_final_week_seen", false):
-		return "arc_final_week"
+		return CHAPTER5_FINALE_ROUTE.live_outbound("arc_final_week")
 	return ""
 
 
