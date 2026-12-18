@@ -5143,6 +5143,24 @@
       ]
     },
     {
+      "tool": "tools/story_order_check.py --self-test",
+      "why": "240주 경로의 시드, 빈 주, 반복·순서, 선택, 결말과 이관 전 저장 목록 검사",
+      "paths": [
+        "tools/StoryOrder*.gd",
+        "tools/StoryOrder*.tscn",
+        "tools/story_order_check.py",
+        "tools/story_order_reference.json",
+        "tools/FullGameRuntimeTrace.gd",
+        "tools/FullStoryPolicyRun.gd",
+        "tools/RomanceChoiceReplay.gd",
+        "tools/full_story_policy_run.py",
+        "tools/full_story_policy_profiles.json",
+        "content/meta/story_schedule.json",
+        "systems/StoryScheduler.gd",
+        "scenes/MainGame.gd"
+      ]
+    },
+    {
       "tool": "tools/full_story_policy_run.py check",
       "why": "838 D1·839 T4 정책 런 프로필: 커밋된 프로필이 생성기 출력과 같다(정책·매매 전략 추가 뒤 재생성 누락 방지). 측정 도구이며 제품 게이트가 아니다",
       "paths": [

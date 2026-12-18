@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Compare every story entry in fresh, seeded 240-week playthroughs.
+
+Run from an imported clean tree. The checked-in reference is never regenerated
+by a test run. Raw player data and localized prose do not belong in it.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import gzip
+import hashlib
+import json
+import os
+import secrets
+from pathlib import Path
+import subprocess
+import sys
+
+import full_story_policy_run as policy
+
+HERE = Path(__file__).resolve().parent
+REFERENCE = HERE / "story_order_reference.json"
+WEEKS = 240
+FPS = 60
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def fingerprint(value):
+    encoded = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(encoded.encode()).hexdigest()
+
+
+def play(job):
+    """Use a separate bootstrap namespace and empty user directories per game."""
+    key, root, profiles = job
+    folder = root / key
+    folder.mkdir()
+    for name in ("home", "cache", "config", "data"):
+        (folder / name).mkdir()
+    os.environ.update(HOME=str(folder / "home"), XDG_CACHE_HOME=str(folder / "cache"),
+                      XDG_CONFIG_HOME=str(folder / "config"), XDG_DATA_HOME=str(folder / "data"))
+    policy.SCENE = "res://tools/StoryOrderRun.tscn"
+    name, code, error = policy.run_one(key, folder, 3600, profiles_path=profiles, fixed_fps=FPS)
+    require(not code, f"{name}: {error}")
+    return name
+
+
+def capture(destination, profiles, jobs):
+    require(not policy.git("status", "--porcelain", "-uno"), "tracked changes in game checkout")
+    head = policy.git("rev-parse", "HEAD")
+    destination.mkdir(parents=True)
+    source = destination / "profiles.json"
+    source.write_text(json.dumps({"profiles": profiles}, ensure_ascii=False, indent=2) + "\n")
+    pending = [(row["id"], destination, source) for row in profiles]
+    with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:
+        for name in pool.map(play, pending):
+            print("Finished", name, flush=True)
+    require(head == policy.git("rev-parse", "HEAD") and not policy.git("status", "--porcelain", "-uno"),
+            "checkout changed during play")
+
+
+def project(folder, profile, source, commit):
+    """No set/sort operation on story IDs. Empty weeks and repeat visits both matter."""
+    name = profile["id"]
+    report = load(folder / f"{name}.summary.json")
+    trace = folder / f"{name}.jsonl.gz"
+    expected = policy.profile_hash(name, source)
+    require(report.get("engine_verified") is True and report.get("rhythm_trace_complete") is True
+            and report.get("last_week") == WEEKS and report["candidate_commit"] == commit
+            and report.get("profile_id") == name, f"{name}: incomplete run or mixed commits")
+    digest = hashlib.sha256()
+    weeks = [[] for _ in range(WEEKS)]
+    choices = []
+    opened = []
+    closed = []
+    final = None
+    evidence = set()
+    start = False
+    with gzip.open(trace, "rb") as stream:
+        for index, line in enumerate(stream, 1):
+            digest.update(line)
+            row = json.loads(line)
+            week, data, kind = row["week"], row["payload"], row["record_type"]
+            require(row["sequence"] == index and row["candidate_commit"] == commit
+                    and row["profile_hash"] == expected and row["seed"] == profile["seed"]
+                    and row["profile_id"] == name and row["candidate_dirty"] is False
+                    and row["state_injection"] is False and final is None,
+                    f"{name}: invalid trace identity at row {index}")
+            if kind == "run_start":
+                start = index == 1 and data.get("fresh_title") and not data.get("save_loaded")
+            elif kind == "week_open":
+                opened.append(week)
+            elif kind == "week_close":
+                closed.append(week)
+            elif kind == "story_enter":
+                require(1 <= week <= WEEKS and data["event_id"] and opened
+                        and opened[-1] == week, f"{name}: misplaced story W{week}")
+                weeks[week - 1].append(data["event_id"])
+            elif kind == "story_choice":
+                choices.append([week, data["event_id"], data["authored_index"]])
+            elif kind == "trading_order" and data.get("filled"):
+                evidence.add("investment")
+            elif kind == "race_settled" and data["rounds"] > 0:
+                evidence.add("gambling")
+            elif kind == "run_end":
+                require(data["status"] == "pass" and not data["state_injection_detected"],
+                        f"{name}: trace did not pass")
+                final = data["final_state"]
+    require(digest.hexdigest() == report["trace_sha256"], f"{name}: stale trace")
+    require(start and opened == closed == list(range(1, WEEKS + 1)) and final
+            and final["ending_id"] and sum(map(len, weeks)) == report["story_events"],
+            f"{name}: expected a fresh game, all {WEEKS} weeks and an ending")
+    flags = final["flags"]
+    markers = {
+        "job": ("has_job", "arc_first_job_week_seen"),
+        "startup": ("startup_founded", "startup_joined", "startup_launched", "joined_startup"),
+        "daeun": ("daeun_romance_started", "daeun_married"),
+        "jiyeon": ("jiyeon_romance_started", "jiyeon_lovers_acknowledged"),
+        "father_alive": ("father_crisis_stabilized",),
+        "father_passed": ("father_passed",),
+    }
+    for label, keys in markers.items():
+        if any(flags.get(k) for k in keys):
+            evidence.add(label)
+    require(not {"father_alive", "father_passed"}.issubset(evidence),
+            f"{name}: contradictory father outcome")
+    return {"seed": profile["seed"], "policy": fingerprint(profile),
+            "weeks": weeks, "decisions": fingerprint(choices),
+            "ending": final["ending_id"], "observed": sorted(evidence)}
+
+
+def compare(reference, candidate):
+    require(set(reference) == set(candidate), "missing or extra route")
+    for name, prior in reference.items():
+        new = candidate[name]
+        require(len(prior["weeks"]) == len(new["weeks"]) == WEEKS, f"{name}: missing week")
+        for w, (a, b) in enumerate(zip(prior["weeks"], new["weeks"]), 1):
+            require(a == b, f"{name} W{w}: {a!r} -> {b!r}")
+        for key in ("seed", "policy", "decisions", "ending", "observed"):
+            require(prior[key] == new[key], f"{name}: {key} changed")
+
+
+def coverage(routes):
+    required = {"job", "investment", "gambling", "startup", "daeun", "jiyeon",
+                "father_alive", "father_passed"}
+    seen = set().union(*(r["observed"] for r in routes.values()))
+    require(not required - seen, f"unobserved routes: {sorted(required - seen)}")
+    require(len({fingerprint(r["weeks"]) for r in routes.values()}) >= 10,
+            "need at least ten distinct 240-week routes")
+
+
+def profiles_for(reference):
+    source = {p["id"]: p for p in load(policy.PROFILES)["profiles"]}
+    result = []
+    for name, rule in reference["cases"].items():
+        require(name.isascii() and name.replace("_", "").isalnum(), f"bad profile id: {name}")
+        row = source[rule["base"]].copy()
+        row["id"] = name
+        for field, value in rule.items():
+            if field == "choice_policy":
+                row[field] = {**row[field], **value}
+            elif field != "base":
+                row[field] = value
+        result.append(row)
+    return result
+
+
+def validate_reference(reference, profiles):
+    require(reference["fps"] == FPS and len(reference["commit"]) == 40, "baseline identity missing")
+    routes = reference["routes"]
+    require(set(routes) == {p["id"] for p in profiles}, "profile set changed")
+    for p in profiles:
+        record = routes[p["id"]]
+        require(record["policy"] == fingerprint(p) and p["seed"] == record["seed"],
+                f"{p['id']}: policy or seed changed")
+        require(len(record["weeks"]) == WEEKS and all(
+            isinstance(ids, list) and all(isinstance(k, str) and k for k in ids)
+            for ids in record["weeks"]), "malformed reference week")
+        require(record["ending"] and len(record["decisions"]) == 64, "incomplete reference")
+    coverage(routes)
+    years = set()
+    for key, save in reference["saves"].items():
+        week, event = key.split("-", 1)
+        w = int(week)
+        years.add((w - 1) // 48)
+        require(1 <= w <= WEEKS and event in routes["romance_jiyeon_s01"]["weeks"][w - 1]
+                and len(save["sha256"]) == 64 and len(save["choices"]) >= 2
+                and len(set(save["choices"])) == len(save["choices"]),
+                f"invalid original slot: {key}")
+    require(years == set(range(5)), "need original saves from all five years")
+
+
+def verify(root, reference, profiles):
+    source = root / "profiles.json"
+    require(load(source)["profiles"] == profiles, "inputs changed")
+    commit = policy.git("rev-parse", "HEAD")
+    actual = {}
+    for profile in profiles:
+        name = profile["id"]
+        actual[name] = project(root / name, profile, source, commit)
+    observations = root / "observed.json"
+    if observations.exists():
+        require(load(observations) == actual, "observations changed on disk")
+    else:
+        with observations.open("x", encoding="utf-8") as file:
+            json.dump(actual, file, ensure_ascii=False, indent=2)
+    compare(reference["routes"], actual)
+    coverage(actual)
+    print(f"STORY_ORDER_OK {commit} runs={len(actual)} weeks={len(actual)*WEEKS} "
+          f"entries={sum(len(ids) for r in actual.values() for ids in r['weeks'])}")
+
+
+def self_test():
+    from copy import deepcopy
+    # Include repeats, a first-week follow-up, a blank week and a last-week chain.
+    weeks = [["a", "b", "a"]] + [[] for _ in range(238)] + [["c", "d"]]
+    ref = {"test": dict(weeks=weeks, decisions="fixed", seed=42, policy="plan",
+                        ending="finish", observed=["job"])}
+    compare(ref, deepcopy(ref))
+    for mutation in (
+        lambda x: x["weeks"][0].pop(),
+        lambda x: x["weeks"].__setitem__(0, ["a", "a", "b"]),
+        lambda x: x["weeks"][1].append(x["weeks"][0].pop()),
+        lambda x: x["weeks"].pop(1),
+        lambda x: x["weeks"][-1].reverse(),
+        lambda x: x.update(seed=43),
+        lambda x: x.update(decisions="other"),
+        lambda x: x.update(ending="missing"),
+        lambda x: x.update(observed=[]),
+    ):
+        candidate = deepcopy(ref)
+        mutation(candidate["test"])
+        try:
+            compare(ref, candidate)
+        except ValueError:
+            continue
+        raise ValueError("accepted a mutated route")
+    print("STORY_ORDER_SELF_TEST_OK controls=9")
+
+
+def restore(saves, slots, output):
+    output.mkdir(parents=True)
+    for label, expected in slots.items():
+        week, event = label.split("-", 1)
+        require(Path(label).name == label, "invalid slot name")
+        src = saves / (label + ".save")
+        dst = output / label
+        dst.mkdir()
+        for name in ("home", "data", "config", "cache"):
+            (dst / name).mkdir()
+        original = hashlib.sha256(src.read_bytes()).hexdigest()
+        require(original == expected["sha256"], f"{label}: wrong source save")
+        env = dict(os.environ, HOME=str(dst / "home"), XDG_CACHE_HOME=str(dst / "cache"),
+                   XDG_DATA_HOME=str(dst / "data"), XDG_CONFIG_HOME=str(dst / "config"),
+                   STORY_NAMEPLATE_QA_NAMESPACE="GangnamDream_StoryNameplateQA_" + secrets.token_hex(16),
+                   ROMANCE_SOURCE_SAVE=str(src.resolve()), ROMANCE_PROFILE="romance_jiyeon_s01",
+                   ROMANCE_PICK="0", ROMANCE_LANGUAGE="ko")
+        command = [env.get("GODOT", "godot"), "--headless", "--fixed-fps", str(FPS),
+                   "--path", str(policy.ROOT), "--script", "res://tools/StoryNameplateBootstrap.gd",
+                   "--scene", "res://tools/StoryOrderResume.tscn"]
+        log = dst / "replay.log"
+        with log.open("wb") as stream:
+            process = subprocess.run(command, cwd=policy.ROOT, env=env, stdout=stream,
+                                     stderr=subprocess.STDOUT, timeout=120)
+        require(original == hashlib.sha256(src.read_bytes()).hexdigest(), "save was modified")
+        prefix = "STORY_ORDER_RESUME "
+        receipts = [json.loads(line[len(prefix):]) for line in log.read_text().splitlines()
+                    if line.startswith(prefix)]
+        choices = expected["choices"]
+        require(not process.returncode and "ERROR:" not in log.read_text() and receipts == [
+            dict(id=event, week=int(week), choices=choices, picked=choices[0], status="continued")
+        ], f"{label}: restore mismatch {receipts} (see {log})")
+        print(f"RESTORED {label} {choices}", flush=True)
+    print(f"STORY_ORDER_SAVES_OK count={len(slots)}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--self-test", action="store_true")
+    modes.add_argument("--run", type=Path, help="new directory for fresh runs and comparison")
+    modes.add_argument("--verify", type=Path, help="recheck existing traces at their original HEAD")
+    parser.add_argument("--jobs", type=int, default=4, choices=range(1, 9))
+    parser.add_argument("--saves", type=Path, help="directory of pre-migration QA saves")
+    args = parser.parse_args()
+    if args.run and not args.saves:
+        parser.error("--run requires --saves to guard old in-progress stories")
+    reference = load(REFERENCE)
+    profiles = profiles_for(reference)
+    validate_reference(reference, profiles)
+    if args.self_test:
+        self_test()
+        return
+    root = (args.run or args.verify).resolve()
+    if args.run:
+        capture(root, profiles, args.jobs)
+    if args.saves:
+        restore(args.saves, reference["saves"], root / ("restore-" + secrets.token_hex(8)))
+    verify(root, reference, profiles)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        sys.exit(f"STORY_ORDER_FAIL {error}")
