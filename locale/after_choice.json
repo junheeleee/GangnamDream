@@ -1400,10 +1400,10 @@
     "zh-TW": "問候一個人，用不著那麼多理由。上次你說想吃個什麼，吃到了嗎？Minjun發出去，往上翻聊天記錄。所謂的上次，是九個月前。\n\n「你還記得這個？」收到回覆他才想起，那時候他也說過有樣東西想吃。兩個人都還沒吃上。"
   },
   "table": {
-    "ko": "고향 게시판에 쪽지가 와 있었다. 보낸 사람은 ‘보리차’.\n\n「저희 집이 식당 하거든요. 제가 서빙할 때 제일 많이 하는 말이 뭔지 아세요?」\n\n「몇 분이세요?」\n\n「맞아요. 근데 저도 혼자 밥 먹으러 가면 그 말이 제일 무서워요. 저 스물아홉인데 아직도요.」",
-    "en": "A private message was waiting on the hometown board. The sender went by BarleyTea.\n\n“My family runs a restaurant. Know what I say most when I wait tables?”\n\n“How many in your party?”\n\n“Right. And when I go out to eat alone, that’s the question I dread most. I’m twenty-nine and it still scares me.”",
-    "ja": "地元の掲示板に「麦茶」という人からメッセージが届いていた。\n\n「うち、食堂なんです。私が店に出るとき、一番よく言う言葉、わかります？」\n\n「何名様ですか？」\n\n「そう。なのに一人で食べに行くと、私もそのひと言が一番怖いんです。もう二十九なのに」",
-    "zh-CN": "老家论坛上有条私信，发信人叫“大麦茶”。\n\n“我家开饭馆的。你猜我在店里招呼客人，说得最多的是哪句话？”\n\n“请问几位？”\n\n“对。可我自己一个人出去吃饭，最怕听见的也是这句。我都二十九了。”",
+    "ko": "고향 게시판에 새 쪽지가 와 있었다. 보낸 사람의 닉네임은 ‘보리차’였다.\n\n「저희 집이 식당 하거든요. 제가 서빙할 때 제일 많이 하는 말이 뭔지 아세요?」\n\n「몇 분이세요?」\n\n「맞아요. 근데 저도 혼자 밥 먹으러 가면 그 말이 제일 무서워요. 저 스물아홉인데 아직도요.」",
+    "en": "A new message was waiting on the hometown board. The sender went by BarleyTea.\n\n“My family runs a restaurant. Know what I say most when I wait tables?”\n\n“How many in your party?”\n\n“Right. And when I go out to eat alone, that’s the question I dread most. I’m twenty-nine and it still scares me.”",
+    "ja": "地元の掲示板に新しいメッセージが届いていた。送り主のハンドルネームは「麦茶」。\n\n「うち、食堂なんです。私が店に出るとき、一番よく言う言葉、わかります？」\n\n「何名様ですか？」\n\n「そう。なのに一人で食べに行くと、私もそのひと言が一番怖いんです。もう二十九なのに」",
+    "zh-CN": "老家论坛上有条新私信，发信人的网名叫“大麦茶”。\n\n“我家开饭馆的。你猜我在店里招呼客人，说得最多的是哪句话？”\n\n“请问几位？”\n\n“对。可我自己一个人出去吃饭，最怕听见的也是这句。我都二十九了。”",
     "zh-TW": "家鄉的討論區裡多了一封私訊，對方的暱稱是「麥茶」。\n\n「我家開餐館的。你知道我在店裡招呼客人，最常說哪句話嗎？」\n\n「請問幾位？」\n\n「沒錯。可是我自己一個人出去吃飯，最怕聽到的也是這句。我都二十九歲了耶。」"
   },
   "table_phone": {
@@ -1428,18 +1428,18 @@
     "zh-TW": "「所以我都站在外面先數空桌。要是只剩一張四人桌，我就直接走過去。」\n\n「我也是。」\n\n訊息才剛送出，對方就回了。「那你在新村站附近都去哪裡吃？」"
   },
   "table_a": {
-    "ko": "혼자라서 못 들어간 냉면집 얘기를 한다",
-    "en": "Tell them about the naengmyeon place he couldn’t face alone",
-    "ja": "一人で入れなかった冷麺の店の話をする",
-    "zh-CN": "说说一个人没敢进的那家冷面店",
-    "zh-TW": "聊聊那家一個人不敢進去的冷麵店"
+    "ko": "혼자라 못 들어간 냉면집 얘기를 한다",
+    "en": "Mention the noodle place",
+    "ja": "一人で入れなかった店の話をする",
+    "zh-CN": "说说一个人没敢进的冷面店",
+    "zh-TW": "聊聊一個人沒敢進去的冷麵店"
   },
   "table_b": {
-    "ko": "점심때 혼자 먹는 손님이 많은 집을 찾아본다",
-    "en": "Look for a lunch spot popular with solo diners",
-    "ja": "昼に一人客の多い店を探す",
-    "zh-CN": "找家中午单人食客多的店",
-    "zh-TW": "找一家中午很多人獨自用餐的店"
+    "ko": "점심때 혼자 먹기 좋은 집을 찾는다",
+    "en": "Find a spot for a solo lunch",
+    "ja": "昼に一人で入れる店を探す",
+    "zh-CN": "找家适合一个人吃午饭的店",
+    "zh-TW": "找間適合自己吃午餐的店"
   },
   "table_0": {
     "ko": "「역 뒤에 갈비 굽는 집 있잖아요. 거기 냉면도 팔아요.」\n\n「맛있어요?」\n\n「몰라요. 빈자리가 딱 하나였는데 벌써 불판을 올려 놨더라고요. 냉면 한 그릇 달라고 하기가 좀 그래서.」\n\n쓰고 보니 가게 하나 알려 달라는 사람한테 못 들어간 얘기만 실컷 했다.\n\n「그 불판, 둘이 가면 치워 주시겠죠?」",
@@ -1519,18 +1519,18 @@
     "zh-TW": "玻璃門上映出對面餐館的窗戶。就是那扇窗，他數過午餐時間有幾個人獨自在那裡吃飯。"
   },
   "visitor_a": {
-    "ko": "사진을 올려도 될지 가게 주인에게 묻는다",
-    "en": "Ask the owner before posting the photo",
+    "ko": "사진을 올려도 될지 주인에게 묻는다",
+    "en": "Ask the owner for permission",
     "ja": "写真を載せていいか店の人に聞く",
-    "zh-CN": "先问问店主能不能发照片",
-    "zh-TW": "先問店家能不能貼照片"
+    "zh-CN": "问店主能不能发照片",
+    "zh-TW": "問店家能不能貼照片"
   },
   "visitor_b": {
-    "ko": "역에 큰 가방이 들어갈 보관함을 찾으러 간다",
-    "en": "Check the station for large lockers",
+    "ko": "역에 큰 보관함이 있는지 보러 간다",
+    "en": "Look for large station lockers",
     "ja": "駅で大きなロッカーを探す",
-    "zh-CN": "去车站找能放大箱子的寄存柜",
-    "zh-TW": "去車站找放得下大行李箱的置物櫃"
+    "zh-CN": "去车站找大号寄存柜",
+    "zh-TW": "去車站找大置物櫃"
   },
   "visitor_0": {
     "ko": "민준은 사진 속 가게를 찾아갔다. “짐을 맡아 주셨다고 들었어요. 이 사진이랑 같이 게시판에 소개해도 될까요?”\n\n사장님이 손을 내저었다. “그날이야 땀을 뻘뻘 흘리니까 받아 줬죠. 여기 저 혼자 봐요.”\n\n“아, 그럼 안 올릴게요.”\n\n돌아서는데 사장님이 불렀다. “근데 왜 다들 저 계단으로 나와요? 지하 상가 끝에 엘리베이터 있는데.”\n\n민준은 엘리베이터를 타고 올라와 골목 사진을 찍었다. 왼쪽으로 두 걸음 더 가야 가게 유리문이 안 나왔다. 거기서 다시 찍은 사진만 게시판에 올렸다.",
@@ -1757,18 +1757,18 @@
     "zh-TW": "兩輛公車都開走以後，Daeun跟誰說了句話。Minjun把音量調大，倒回去幾秒。\n\n「這裡有位子喔。」\n\n是招呼人坐下，還是替誰留了位子？又聽了兩遍還是聽不出來，他乾脆問了Daeun。\n\n「後來誰坐妳旁邊了？」\n「你希望是誰？」"
   },
   "tune_a": {
-    "ko": "내 자리라고 해 줬으면 좋겠다고 답한다",
-    "en": "Answer that you'd like her to say it's your seat.",
-    "ja": "僕の席だと言ってほしいと答える",
-    "zh-CN": "回答说希望她说那是他的位子",
-    "zh-TW": "回答說希望她說那是他的位子"
+    "ko": "내 자리였으면 좋겠다고 답한다",
+    "en": "Say “I hope it’s my seat”",
+    "ja": "僕の席だとうれしいと答える",
+    "zh-CN": "说希望是留给自己的座",
+    "zh-TW": "說希望是留給自己的位子"
   },
   "tune_b": {
-    "ko": "둘이 조금씩 옆으로 비켜 앉으면 된다고 한다",
-    "en": "Suggest they both scoot over a little",
-    "ja": "二人で少しずつ詰めればいいと言う",
-    "zh-CN": "说两个人往旁边挪挪就行",
-    "zh-TW": "說兩個人往旁邊挪一點就好"
+    "ko": "둘이 조금씩 옆으로 비키자고 한다",
+    "en": "Suggest scooting over together",
+    "ja": "二人で少しずつ詰めようと言う",
+    "zh-CN": "提议两个人都往边上挪挪",
+    "zh-TW": "提議兩個人都往旁邊挪挪"
   },
   "tune_0": {
     "ko": "다은이 짧게 숨 들이켜는 소리를 녹음해서 보냈다. 그 뒤로 “여기 자리 있어요. 우리 민준 씨 자리.” 민준은 두 번 들었다가 그만두고, 다시 침대에 누워 한 번 더 들었다.",
@@ -1813,18 +1813,18 @@
     "zh-TW": "她又傳來街角藥局的照片。白天兩人就是從那條巷子抄的近路。藥局的鐵門一拉下來，巷子裡幾乎什麼都看不見。\n\nMinjun打了句「走了幾分鐘？」又刪掉了。要是有一個人加班，另一個就得自己走那條巷子。"
   },
   "cross_a": {
-    "ko": "혼자 돌아갈 때 걷고 싶은 길을 골라 달라고 한다",
-    "en": "Ask her to choose the way she'd want to walk home alone.",
-    "ja": "一人で帰るとき歩きたい道を選んでほしいと言う",
-    "zh-CN": "请她挑一条一个人回家时想走的路",
-    "zh-TW": "請她挑一條一個人回家時想走的路"
+    "ko": "혼자라면 어느 길로 갈지 묻는다",
+    "en": "Ask which way she’d walk alone",
+    "ja": "一人ならどの道で帰るか聞く",
+    "zh-CN": "问她独自回家会走哪条路",
+    "zh-TW": "問她自己回家會走哪條路"
   },
   "cross_b": {
-    "ko": "내가 늦는 날 어디서부터 연락하면 좋을지 묻는다",
-    "en": "Ask where along the way she'd like you to call on days you're late.",
-    "ja": "自分が遅い日は、どこから連絡すればいいか訊く",
-    "zh-CN": "问他晚回来的日子，该从哪里开始联系她",
-    "zh-TW": "問他晚回來的日子，該從哪裡開始聯絡她"
+    "ko": "늦는 날 언제 연락하면 좋을지 묻는다",
+    "en": "Ask when to text if running late",
+    "ja": "遅い日はいつ連絡するか聞く",
+    "zh-CN": "问她晚归时几点联系比较好",
+    "zh-TW": "問她晚回家時什麼時候聯絡比較好"
   },
   "cross_0": {
     "ko": "지연이 지도에 점을 하나씩 찍어 보냈다. 버스 정류장, 밤늦게까지 하는 빵집, 아파트 정문 앞 편의점. 약국 앞에서 골목으로 꺾지 않고 큰길을 따라가는 길이었다.\n\n민준은 지도를 저장했다. 이번엔 걸리는 시간을 묻지 않았다.",
@@ -1869,17 +1869,17 @@
     "zh-TW": "「要不要改成不裁切，稍微縮小一點？底下空出來的地方可以印上拍攝日期。」\n\nMinjun在手機上看了看兩張照片的日期。這中間他拍了好幾百張照片。只挑一天的話，要挑哪天呢？"
   },
   "photo_a": {
-    "ko": "서울을 떠나고 싶었던 날의 사진을 찾는다",
-    "en": "Look for a photo from a day he wanted to leave Seoul",
-    "ja": "ソウルを離れたかった日の写真を探す",
-    "zh-CN": "找一张想离开首尔那天拍的照片",
+    "ko": "서울을 떠나고 싶던 날의 사진을 찾는다",
+    "en": "Find a day he wanted to leave",
+    "ja": "帰りたかった日の写真を探す",
+    "zh-CN": "找张想离开首尔那天拍的照片",
     "zh-TW": "找一張想離開首爾那天拍的照片"
   },
   "photo_b": {
-    "ko": "처음으로 여길 집이라고 부른 날을 떠올린다",
-    "en": "Think back to the first day you called this place home.",
-    "ja": "初めてここを家と呼んだ日を思い出す",
-    "zh-CN": "想想第一次把这里叫作家的那天",
+    "ko": "여길 처음 집이라고 부른 날을 떠올린다",
+    "en": "Recall first calling Seoul home",
+    "ja": "初めて家と呼んだ日を思い出す",
+    "zh-CN": "想想第一次把这儿叫作家的那天",
     "zh-TW": "想想第一次把這裡叫作家的那天"
   },
   "photo_0": {
@@ -1925,25 +1925,25 @@
     "zh-TW": "「如果是我少找了錢，要等客人等到什麼時候？交班了還沒回來呢？」\n\nMinjun在回覆卡上寫下「等客人回來」，又劃掉了。人家上了一整夜的班，要等到幾點才能走？"
   },
   "counter_a": {
-    "ko": "처음 남긴 답에 교대할 때 할 일을 덧붙인다",
-    "en": "Add a note about what to do at shift change",
-    "ja": "最初の答えに交代時のことを書き足す",
-    "zh-CN": "在原来的回答里补上怎么交班",
-    "zh-TW": "在原來的回答裡補上怎麼交班"
+    "ko": "내 답에 교대할 때 할 일을 덧붙인다",
+    "en": "Add a note about shift change",
+    "ja": "交代するときのことを書き足す",
+    "zh-CN": "补上怎么交班",
+    "zh-TW": "補上怎麼交班"
   },
   "counter_b": {
-    "ko": "다음 근무자라면 뭘 알고 싶을지 물어본다",
-    "en": "Ask what the next person would want to know",
-    "ja": "次の担当なら何を知りたいか聞いてみる",
-    "zh-CN": "问问接班的人想知道什么",
-    "zh-TW": "問問接班的人想知道什麼"
+    "ko": "다음 근무자는 뭐가 궁금할지 묻는다",
+    "en": "Ask what the next shift needs",
+    "ja": "次の人なら何を知りたいか聞く",
+    "zh-CN": "问接班的人想知道什么",
+    "zh-TW": "問接班的人想知道什麼"
   },
   "counter_0": {
-    "ko": "민준은 카드를 뒤집어 다시 썼다.\n\n「저라면 얼마가 남았는지, 손님이 돌아오시면 누구한테 연락할지 다음 근무자한테 적어 놓고 갈게요.」\n\n사서가 먼저 쓴 것도 둘 거냐고 물었다. 민준은 새로 쓴 걸 위에 붙여 달라고 했다.",
-    "en": "Minjun turned the card over and started again.\n\n“I’d leave the next person a note saying how much extra there was and who to call if the customer came back.”\n\nThe librarian asked whether to keep the first version too. Minjun asked for the new one to go above it.",
-    "ja": "ミンジュンはカードを裏返して書き直した。\n\n「僕なら、いくら余ったか、お客さんが戻ったら誰に連絡するか、次の人にメモを残して帰ります」\n\n前のも残しますかと司書に聞かれ、新しい方を上に貼ってほしいと頼んだ。",
-    "zh-CN": "Minjun把卡片翻过来重新写。\n\n“换了我，会给接班的人留张条，写清楚多了多少钱，顾客回来该联系谁。”\n\n管理员问原先那份还留不留，Minjun请对方把新的贴在上面。",
-    "zh-TW": "Minjun把卡片翻過來重寫。\n\n「換作是我，會留張字條給接班的人，寫清楚多了多少錢，客人回來該聯絡誰。」\n\n館員問原來那份還要留嗎，Minjun請對方把新的貼在上面。"
+    "ko": "민준은 새 카드를 한 장 꺼내 다시 썼다.\n\n「저라면 얼마가 남았는지, 손님이 돌아오시면 누구한테 연락할지 다음 근무자한테 적어 놓고 갈게요.」\n\n사서가 먼저 쓴 것도 둘 거냐고 물었다. 민준은 새로 쓴 걸 위에 붙여 달라고 했다.",
+    "en": "Minjun took a fresh card and started again.\n\n“I’d leave the next person a note saying how much extra there was and who to call if the customer came back.”\n\nThe librarian asked whether to keep the first version too. Minjun asked for the new one to go above it.",
+    "ja": "ミンジュンは新しいカードを一枚取って書き直した。\n\n「僕なら、いくら余ったか、お客さんが戻ったら誰に連絡するか、次の人にメモを残して帰ります」\n\n前のも残しますかと司書に聞かれ、新しい方を上に貼ってほしいと頼んだ。",
+    "zh-CN": "Minjun另拿了张卡片，重新写了起来。\n\n“换了我，会给接班的人留张条，写清楚多了多少钱，顾客回来该联系谁。”\n\n管理员问原先那份还留不留，Minjun请对方把新的贴在上面。",
+    "zh-TW": "Minjun拿了張新卡片，重新寫了起來。\n\n「換作是我，會留張字條給接班的人，寫清楚多了多少錢，客人回來該聯絡誰。」\n\n館員問原來那份還要留嗎，Minjun請對方把新的貼在上面。"
   },
   "counter_1": {
     "ko": "옆에서 답변 카드를 읽던 사람이 아침마다 야간 근무자와 교대한다고 했다. 민준이 종이를 내밀었다. “아침에 이거 받으시면 뭐부터 물어보실 것 같아요?”\n\n“얼마 남았냐고요. 아, 그것보다…”\n\n그 사람이 질문 옆에 한 줄 적었다. 「혹시 손님한테 전화 온 거 있었어요?」",
@@ -3444,18 +3444,18 @@
     "zh-TW": "在旁邊收碗的阿姨說：「下次直接說有一碗只要肉就好啦。」\n\n「那下次還是只收一碗的錢嗎？」「下次你們兩個可都是老客人啦。」"
   },
   "firstnight_cold": {
-    "ko": "보리차네 식당이 쉬는 날 저녁, 민준은 신촌역 뒤 갈빗집에서 보리차를 처음 만났다.\n\n“몇 분이세요?”\n\n“두 명이요. 냉면 두 그릇 주세요.”\n\n사장님이 불판을 빼고 그 자리에 물통을 놓았다. 보리차가 민준 쪽으로 몸을 기울였다. “방금 한 명이라고 할 뻔했어요.”",
-    "en": "They met for the first time at the barbecue place behind Sinchon Station, on a night when BarleyTea’s family restaurant was closed.\n\n“How many in your party?”\n\n“Two. Two bowls of cold noodles, please.”\n\nThe owner lifted out the grill plate and set down a pitcher of water. BarleyTea leaned in. “I almost said ‘just me.’”",
-    "ja": "麦茶の家の食堂が休みの日の夜、二人は新村駅裏の焼肉屋で初めて会った。\n\n「何名様ですか？」\n\n「二人です。冷麺を二つお願いします」\n\n店の人が網を外し、そこに水のポットを置いた。麦茶が身を乗り出した。「今、うっかり一人ですって言いそうになりました」",
-    "zh-CN": "趁大麦茶家饭馆歇业的那天晚上，两人在新村站后面的烤肉店第一次见了面。\n\n“几位？”\n\n“两位。来两碗冷面。”\n\n老板撤了烤盘，把水壶放在那儿。大麦茶凑过来小声说：“刚才差点就说一位了。”",
-    "zh-TW": "趁麥茶家餐館公休那天晚上，兩人頭一次見了面，約在新村站後面的烤肉店。\n\n「請問幾位？」\n\n「兩位。麻煩來兩碗冷麵。」\n\n老闆收走烤盤，把水壺擺在那裡。麥茶湊過來小聲說：「剛剛差點就說一位了。」"
+    "ko": "신촌역 뒤 갈빗집에 들어서자 창가에서 누가 손을 흔들었다. 민준이 다가가 물었다. “혹시 고향 게시판에서 쪽지 주신… 보리차 님이세요?”\n\n“네. 오늘 저희 식당 쉬는 날이라 좀 일찍 왔어요.”\n\n사장님이 다가왔다. “몇 분이세요?”\n\n“두 명이요. 냉면 두 그릇 주세요.”\n\n사장님이 불판을 빼고 그 자리에 물통을 놓았다. 보리차가 민준 쪽으로 몸을 기울였다. “방금 한 명이라고 할 뻔했어요.”",
+    "en": "Someone by the window waved as Minjun stepped into the barbecue place behind Sinchon Station. “Are you… BarleyTea? From the hometown board?”\n\n“That’s me. Our restaurant’s closed today, so I got here a bit early.”\n\nThe owner came over. “How many in your party?”\n\n“Two. Two bowls of cold noodles, please.”\n\nThe owner lifted out the grill plate and set down a pitcher of water. BarleyTea leaned in. “I almost said ‘just me.’”",
+    "ja": "新村駅裏の焼肉屋に入ると、窓際から手を振る人がいた。「あの、地元の掲示板でやり取りした…麦茶さんですか？」\n\n「はい。今日はうちの店が休みで、ちょっと早く着きました」\n\n店の人がやって来た。「何名様ですか？」\n\n「二人です。冷麺を二つお願いします」\n\n店の人が網を外し、そこに水のポットを置いた。麦茶が身を乗り出した。「今、うっかり一人ですって言いそうになりました」",
+    "zh-CN": "Minjun走进新村站后面的烤肉店，窗边有人朝他招了招手。“请问……你就是在老家论坛给我发私信的大麦茶吗？”\n\n“是我。今天我家的店休息，我就早点来了。”\n\n老板走过来问：“几位？”\n\n“两位。来两碗冷面。”\n\n老板撤了烤盘，把水壶放在那儿。大麦茶凑过来小声说：“刚才差点就说一位了。”",
+    "zh-TW": "Minjun走進新村站後面的烤肉店，窗邊有人朝他揮了揮手。「請問……你是在家鄉討論區傳私訊給我的麥茶嗎？」\n\n「對啊。今天家裡的店公休，我就早點來了。」\n\n老闆走過來問：「請問幾位？」\n\n「兩位。麻煩來兩碗冷麵。」\n\n老闆收走烤盤，把水壺擺在那裡。麥茶湊過來小聲說：「剛剛差點就說一位了。」"
   },
   "firstnight_hot": {
-    "ko": "보리차네 식당이 쉬는 날 저녁, 둘은 창가에 자리가 여섯 개 있던 그 집에서 처음 만났다. 빈자리가 딱 두 개였다. 이쪽 끝에 하나, 저쪽 끝에 하나.\n\n가운데 앉은 손님이 옆으로 옮기려 하자 보리차가 손을 내저었다. “괜찮아요. 저쪽에 앉을게요.”\n\n민준이 자리에 앉자 반대쪽 끝에서 쪽지가 왔다. 「우리 만나서도 이러네요.」\n\n민준은 고개를 내밀어 보리차와 눈을 맞추고는 답장을 썼다. 「뭐 시키셨어요?」",
-    "en": "They first met on a night when BarleyTea’s family restaurant was closed. At the place with six seats by the window, two were free. One at each end.\n\nA diner started to move over. BarleyTea waved them back. “That’s fine. I’ll sit down there.”\n\nAs Minjun sat down, a message came from the far end. “Look at us. Still doing this even after we’ve met.”\n\nMinjun leaned forward, caught BarleyTea’s eye and typed back. “What did you order?”",
-    "ja": "麦茶の家の食堂が休みの日の夜、二人は窓際に六席あるあの店で初めて会った。空いているのは二席。端と端だった。\n\n真ん中の客が席を詰めようとすると、麦茶が手を振った。「大丈夫です。向こうに座りますから」\n\nミンジュンが腰を下ろすと、反対の端からメッセージが届いた。「会っても結局こうなりますね」\n\nミンジュンは身を乗り出して麦茶と目を合わせ、返事を打った。「何を頼みました？」",
-    "zh-CN": "大麦茶家饭馆休息的那天晚上，两人头一回见面，约在窗边有六个座的那家店。正好空了两个座，一头一个。\n\n中间的客人想往旁边挪，大麦茶连忙摆手。“没事，我坐那头就行。”\n\nMinjun刚坐下，另一头就发来了私信。“咱俩见了面还得这么聊啊。”\n\nMinjun探出头，跟大麦茶对上了眼，低头打了几个字。“你点的什么？”",
-    "zh-TW": "麥茶家餐館公休那天晚上，兩人頭一次見面，約在靠窗有六個位子的那家店。剛好空了兩個位子，一頭一個。\n\n中間的客人正想往旁邊挪，麥茶連忙擺手。「沒關係，我坐那頭就好。」\n\nMinjun才坐下，另一頭就傳來私訊。「我們見了面還是這樣聊耶。」\n\nMinjun探頭和麥茶對上眼，低頭打了幾個字。「你點了什麼？」"
+    "ko": "고향 게시판에서 쪽지를 주고받던 보리차를 신촌역 앞 식당에서 처음 만났다. 마침 보리차네 식당이 쉬는 날이었다. 창가 여섯 자리 중 두 자리가 비었다. 이쪽 끝에 하나, 저쪽 끝에 하나.\n\n가운데 앉은 손님이 옆으로 옮기려 하자 보리차가 손을 내저었다. “괜찮아요. 저쪽에 앉을게요.”\n\n민준이 자리에 앉자 반대쪽 끝에서 쪽지가 왔다. 「우리 만나서도 이러네요.」\n\n민준은 고개를 내밀어 보리차와 눈을 맞추고는 답장을 썼다. 「뭐 시키셨어요?」",
+    "en": "Minjun finally met BarleyTea from the hometown board on a night when the family restaurant was closed. Of the six seats by the window, two were free. One at each end.\n\nA diner started to move over. BarleyTea waved them back. “That’s fine. I’ll sit down there.”\n\nAs Minjun sat down, a message came from the far end. “Look at us. Still doing this even after we’ve met.”\n\nMinjun leaned forward, caught BarleyTea’s eye and typed back. “What did you order?”",
+    "ja": "麦茶の家の食堂が休みの夜、ミンジュンは地元の掲示板でやり取りしていた麦茶と初めて会った。窓際に六席あるあの店だ。空いていたのは両端の二席だった。\n\n真ん中の客が席を詰めようとすると、麦茶が手を振った。「大丈夫です。向こうに座りますから」\n\nミンジュンが腰を下ろすと、反対の端からメッセージが届いた。「会っても結局こうなりますね」\n\nミンジュンは身を乗り出して麦茶と目を合わせ、返事を打った。「何を頼みました？」",
+    "zh-CN": "趁大麦茶家饭馆休息的那天晚上，Minjun终于和老家论坛上一直互发私信的大麦茶见了面。约的是窗边有六个座的那家店。只空了两个座，一头一个。\n\n中间的客人想往旁边挪，大麦茶连忙摆手。“没事，我坐那头就行。”\n\nMinjun刚坐下，另一头就发来了私信。“咱俩见了面还得这么聊啊。”\n\nMinjun探出头，跟大麦茶对上了眼，低头打了几个字。“你点的什么？”",
+    "zh-TW": "趁麥茶家餐館公休那天晚上，Minjun第一次見到在家鄉討論區互傳私訊的麥茶。約的是靠窗有六個位子的那家店。只剩兩個空位，一頭一個。\n\n中間的客人正想往旁邊挪，麥茶連忙擺手。「沒關係，我坐那頭就好。」\n\nMinjun才坐下，另一頭就傳來私訊。「我們見了面還是這樣聊耶。」\n\nMinjun探頭和麥茶對上眼，低頭打了幾個字。「你點了什麼？」"
   },
   "firstnight_map": {
     "ko": "보리차가 휴대폰으로 민준의 지도를 찾아 보여 줬다. “여기요. 의자 밑에 동생 캐리어도 들어갈까요?”\n\n“얼마나 큰데요?”\n\n보리차가 허리에 손을 댔다. “손잡이 접고 이만해요.”\n\n“그럼 의자보다 높은데요.” 민준은 그 자리에서 지도에 쓴 말을 고쳤다. ‘작은 가방만 들어가요.’",
@@ -3472,11 +3472,11 @@
     "zh-TW": "「我弟來的那天晚上我得去店裡幫忙，沒辦法陪他吃第一頓晚餐。」\n\n「那就像我在討論區寫的，吃飯的時候打通電話陪他聊聊……」\n\n麥茶左手假裝托著托盤，右手比了個倒水的動作。「可以幫我接個電話嗎？」\n\n「啊，我居然叫你挑店裡最忙的時候打電話。」"
   },
   "firstnight_ask": {
-    "ko": "보리차가 편의점 유리창을 다시 봤다. “동생 마중 나가서 한 시간은 같이 있을 수 있거든요. 민준 씨는 서울 온 날 뭐가 제일 아쉬웠어요?”",
-    "en": "BarleyTea looked back at the store window. “I’ll have an hour with him when I pick him up. What did you wish you’d had on your first day in Seoul?”",
-    "ja": "麦茶はもう一度コンビニの窓を見た。「弟を迎えに来て、一時間は一緒にいられるんです。ミンジュンさんはソウルに来た日、何があったらよかったと思います？」",
-    "zh-CN": "大麦茶回头看了眼便利店的橱窗。“接到我弟以后，我能陪他一个小时。你刚来首尔那天，最缺的是什么？”",
-    "zh-TW": "麥茶回頭看了看超商的玻璃窗。「接到我弟以後，我能陪他一個小時。你剛來首爾那天，最缺的是什麼？」"
+    "ko": "“마중 나가면 한 시간은 같이 있을 수 있어요. 민준 씨는 서울 온 날 뭐가 제일 아쉬웠어요?”",
+    "en": "“I’ll have an hour with him. What did you wish you’d had on your first day in Seoul?”",
+    "ja": "「迎えに行ったら一時間は一緒にいられます。ミンジュンさんはソウルに来た日、何があったらよかったですか？」",
+    "zh-CN": "“接到我弟，我还能陪他一个小时。你刚来首尔那天，最缺的是什么？”",
+    "zh-TW": "「接到我弟，我還能陪他一個小時。你剛來首爾那天，最缺的是什麼？」"
   },
   "firstnight": {
     "ko": "식당을 나와 역 쪽으로 걷는데 보리차가 편의점 앞에서 걸음을 멈췄다.\n\n“저 서울 처음 온 날 여기서 아이스크림 하나 들었다 놨다 한참 그랬어요. 천 원짜리였는데.”\n\n“차비 모자랄까 봐요?”\n\n“네. 그땐 여기서 방까지 버스로 가는 데 얼마 드는지도 몰랐거든요.”\n\n유리창에 붙은 광고에 같은 아이스크림이 있었다. 두 개를 사면 하나 더 준다고 했다.\n\n“다음 달에 동생도 서울 와요. 여기서 만나면 저거부터 사 주려고요.”",
@@ -3500,18 +3500,18 @@
     "zh-TW": "「我把你的地圖傳給我弟了。他一看到『只能放小包包』，就問這句是不是寫給他看的。」"
   },
   "firstnight_a": {
-    "ko": "동생이 짐을 끌고 가기 편한 길을 찾아본다",
-    "en": "Find a route his suitcase can roll along",
-    "ja": "弟が荷物を引いて歩ける道を一緒に探す",
-    "zh-CN": "一起找条能拖着行李箱走的路",
-    "zh-TW": "一起找條能拖著行李箱走的路"
+    "ko": "짐 끌고 가기 편한 길을 찾아본다",
+    "en": "Find a path without steps",
+    "ja": "荷物を引いて歩ける道を探す",
+    "zh-CN": "找条能拖着行李箱走的路",
+    "zh-TW": "找條能拖著行李箱走的路"
   },
   "firstnight_b": {
-    "ko": "첫날 밤 양치하러 갔을 때 얘기를 한다",
-    "en": "Tell the story of brushing his teeth that first night",
-    "ja": "初日の夜、歯を磨きに行った話をする",
-    "zh-CN": "讲讲第一晚刷牙时的事",
-    "zh-TW": "聊聊第一晚刷牙的事"
+    "ko": "첫날 밤 컵이 없었던 얘기를 한다",
+    "en": "Mention the missing cup",
+    "ja": "コップがなかった夜の話をする",
+    "zh-CN": "说说第一晚没有杯子的事",
+    "zh-TW": "聊聊第一晚沒杯子的事"
   },
   "firstnight_0": {
     "ko": "“전 계단 없는 길이요. 가방 끌고 다니다가 계단만 나오면 한숨부터 났거든요.”\n\n둘은 편의점 앞에 서서 휴대폰으로 골목 사진을 훑었다. 동생이 얻은 방 바로 밑에 계단이 있었다.\n\n“저랑 동생이 양쪽에서 들면 되겠네요.”\n\n“그럼 아이스크림 세 개는 누가 들어요?”\n\n보리차가 웃으며 큰길로 돌아가는 길을 찾아봤다. 십 분 더 걸렸다.\n\n“잠깐, 계단 옆에 비탈길 있네요?”\n\n사진을 키웠더니 화분 세 개가 길을 막고 있었다.",
@@ -3710,11 +3710,11 @@
     "zh-TW": "圖書館晚上有講座，走廊上擺滿了折疊椅。Minjun也提了兩張進去。正忙著把椅子打開，門口有人問了一句。\n\n「這裡幾點結束的？」\n「還沒開始呢。」\n\n來人剛才看教室裡空蕩蕩的，以為已經散場了。下了樓，又一路找了回來。"
   },
   "place_front": {
-    "ko": "동생은 들어오자마자 언니가 벌려 놓은 의자를 도로 붙였다. “언니, 이러면 잘 안 들려.”",
-    "en": "The younger sister immediately closed the gap her sister had left between the chairs. “How am I supposed to hear you from over there?”",
-    "ja": "妹は入ってくるなり、姉が離した椅子をくっつけ直した。「お姉ちゃん、離れてたら聞こえないよ」",
-    "zh-CN": "妹妹一进来就把姐姐分开的椅子又挪到了一块儿。“姐，隔那么远我听不清你说话。”",
-    "zh-TW": "妹妹一進來就把姊姊拉開的椅子又靠在一起。「姊，隔那麼遠我聽不清楚妳說話。」"
+    "ko": "동생은 들어오자마자 언니가 벌려 놓은 의자를 도로 붙였다. “언니, 옆에 앉아야 작게 말하지.”",
+    "en": "The younger sister slid the chairs back together as soon as she came in. “How are we going to whisper from way over there?”",
+    "ja": "妹は入ってくるなり、姉が離した椅子をくっつけ直した。「お姉ちゃん、隣じゃないと小声で話せないでしょ」",
+    "zh-CN": "妹妹一进来就把姐姐挪开的椅子又并在了一起。“姐，挨着坐才能说悄悄话呀。”",
+    "zh-TW": "妹妹一進來就把姊姊拉開的椅子又靠在一起。「姊，坐隔壁才能講悄悄話啊。」"
   },
   "place_door": {
     "ko": "승강기 앞에서 민준의 소매를 잡아당긴 사람은 언니였다. “미안해요. 얘가 계단으로 올라왔대요.”",
@@ -3724,11 +3724,11 @@
     "zh-TW": "在電梯前拉他袖子的是姊姊。「不好意思，她走樓梯上來了。」"
   },
   "place_park": {
-    "ko": "민준은 아침에 걷기 모임에 나갔다가 약사를 따라 약국에 들어갈 뻔한 얘기를 해 줬다. “저는 나중에 다른 사람도 거기서 한 명 구했어요.” 그 말에 문밖에 서 있던 사람이 웃었다.",
-    "en": "Minjun told her how he’d nearly followed someone into a pharmacy on his first walk. “I did rescue another fellow at that very corner later on.” That got a laugh from the doorway.",
-    "ja": "ミンジュンは初めての散歩で薬局までついていきかけた話をした。「あとで同じ角でもう一人、僕が救ったんですけどね」。入り口の人が笑った。",
-    "zh-CN": "Minjun讲起自己头一回参加晨走，差点跟着人家进了药店。“后来我还在那个路口救了一个呢。”门口的人笑了。",
-    "zh-TW": "Minjun說起自己頭一回參加健走，差點跟著人家進了藥局。「後來我還在那個路口救了一個呢。」門口的人笑了。"
+    "ko": "“저도 걷기 모임 처음 나간 날 약국까지 따라 들어갈 뻔했어요. 앞에 빨간 모자 쓴 분이 길 안내하는 줄 알았는데 약사더라고요.”\n\n문밖에 서 있던 사람이 웃었다. “저 말고도 또 있어요?”\n\n“나중엔 제가 거기서 한 분 붙잡았어요. 그쪽 아니라고요.”",
+    "en": "“On my first day with a walking group I almost followed someone into a pharmacy. I thought the red cap meant he was leading us. He was the pharmacist.”\n\nThe woman in the doorway laughed. “So I’m not the only one?”\n\n“I even stopped someone else at the same corner once. Had to tell them we were going the other way.”",
+    "ja": "「僕も散歩の会で初めて歩いた日に、薬局までついていきそうになりました。先頭の赤い帽子の人、案内役かと思ったら薬剤師さんで」\n\n入口の人が笑った。「私だけじゃないんですね」\n\n「ええ。あそこで僕も一人、そっちじゃないですよって引き止めました」",
+    "zh-CN": "“我头一回参加晨走，差点跟着别人进了药店。前面那位戴着红帽子，我以为是领队，结果人家是药剂师。”\n\n站在门口的人笑了。“原来不止我一个啊？”\n\n“可不嘛。后来我还在那个路口叫住过一个人，告诉他走反了。”",
+    "zh-TW": "「我第一次參加健走，差點跟著人家走進藥局。前面那位戴著紅帽子，我以為是領隊，結果人家是藥師。」\n\n站在門口的人笑了。「原來不只我一個啊？」\n\n「對啊。後來我還在那個路口叫住一個人，跟他說走錯邊了。」"
   },
   "place_back": {
     "ko": "“기다리는 분 있으세요?” 묻고 나서 민준은 공원 벤치 생각이 났다. 옆자리까지 닦아 놓으니 고양이가 먼저 앉던 날이었다.",
@@ -3746,14 +3746,14 @@
   },
   "place_a": {
     "ko": "앞줄에 의자 두 개를 붙여 놓는다",
-    "en": "Put two seats together",
+    "en": "Set two seats together up front",
     "ja": "前列に二人分の席を並べる",
     "zh-CN": "在前排并排放两把椅子",
     "zh-TW": "在前排並排放兩張椅子"
   },
   "place_b": {
     "ko": "승강기 앞에서 동생을 기다린다",
-    "en": "Wait by the lift",
+    "en": "Wait for her sister by the lift",
     "ja": "エレベーター前で妹さんを待つ",
     "zh-CN": "去电梯口等妹妹",
     "zh-TW": "去電梯口等妹妹"
@@ -4186,10 +4186,10 @@
     "zh-TW": "繳完房租，再添張床得花多少錢？他想起那陣子，明明已經把一個月的房租轉進另一個帳戶，還是一直查餘額。"
   },
   "place_visit": {
-    "ko": "계산대 얘기를 나눴던 사서가 양손에 접이식 의자를 하나씩 들고 고개로 인사를 했다.",
-    "en": "The librarian he’d talked to about the till nodded hello, a folding chair in each hand.",
-    "ja": "レジの話をした司書が、両手に折り畳み椅子を一脚ずつ提げて会釈した。",
-    "zh-CN": "上次跟他聊收银台的图书管理员一手拎着一把折叠椅，朝他点了点头。",
-    "zh-TW": "上次跟他聊收銀台的圖書館員一手提著一張折疊椅，朝他點了點頭。"
+    "ko": "일주일 만에 도서관에 다시 갔다. 사서가 양손에 접이식 의자를 하나씩 들고 고개로 인사를 했다.",
+    "en": "A week later, Minjun was back at the library. The librarian nodded hello, a folding chair in each hand.",
+    "ja": "一週間ぶりに図書館に行くと、両手に折り畳み椅子を一脚ずつ提げた司書が会釈した。",
+    "zh-CN": "一周后，Minjun又去了图书馆。管理员一手拎着一把折叠椅，朝他点了点头。",
+    "zh-TW": "一週後，Minjun又去了圖書館。館員一手提著一張折疊椅，朝他點了點頭。"
   }
 }
