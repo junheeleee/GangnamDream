@@ -97,6 +97,77 @@ class ExchangeTests(unittest.TestCase):
             edit = ko.replace("—", "…").replace(old, new)
             self.assertEqual(quantity_context(key, edit), edit)
 
+    def test_seven_scene_quantities_after_copy_edits(self):
+        from zh_translation_audit import _QUANTITY_CONTEXTS
+
+        # Fixed examples, independent of the current shipping text or receipts.
+        cases = (
+            ("amb_mlm_00", ("description",), "월 천",
+             "連絡の途絶えていた同級生からカカオトークが来た。懐かしい挨拶。\n"
+             "「元気？　最近どうしてる？　いいビジネスを始めたんだけど、\n"
+             "元手なしで月に1000万ウォンもいけるんだ。お前みたいな人にぴったりでさ。\n"
+             "時間があったら会おうよ。な？」\n\n無職で、口座は底をついている。{name}にも、それが何なのか薄々わかる。\n"
+             "それでも――『月に千万』の4文字が、何度も目にちらついた。",
+             "月に1000万", ("月に100万", "週に1000万")),
+            ("politics_025", ("description",), "조회수 10만",
+             "不動産のコミュニティがざわついている。「来月、融資規制の強化が確実視」――出どころ不明の投稿。\n閲覧数は10万を超えた。\n\n実際に規制が発表される前に、先回りして動く人が出てきた。\n"
+             "{name}の保有資産には、不動産関連のものもある。\n噂を信じて動くか、公式発表まで待つか。",
+             "閲覧数は10万", ("閲覧数は10", "閲覧数は11万", "閲覧数は10万ウォン", "月収は10万")),
+            ("kx_hoesik", ("choices", 1, "text"), "1차까지만",
+             "一次会だけ――早めに抜ける", "一次会", ("二次会", "一時間")),
+            ("callback_lied_interview_surfaces", ("choices", 0, "result_text"), "2차",
+             "二次会が終わってから、チーム長を呼び止めて二人で話した。\n\n"
+             "「本当は事業じゃなくて――父の借金を返していました。6年間」\n\n"
+             "チーム長がソジュを一杯注いだ。しばらく何も言わなかった。\n\n"
+             "「発表は俺が延期させる。ただな――借金を6年返した奴は、事業を準備していた奴より頼もしいぞ。\n"
+             "粘り強さは、嘘じゃ作れないからな」\n\n嘘は消えた。不思議と、自分は前より揺るがなくなっていた。",
+             "二次会", ("三次会", "二時間")),
+            ("kx_gogi_buffet", ("description",), "1인 1만 5천 원",
+             "一人1万5,000ウォンの焼肉食べ放題。\n鉄板の上で、サムギョプサルがじゅうじゅう焼ける。\n\n"
+             "「元は取らなきゃ」という、韓国人の本能が目を覚ます。\nサンチュに肉、ニンニク、サムジャン――口いっぱいに頬張る。",
+             "一人1万5,000", ("二人1万5,000", "一人1万6,000")),
+            ("lottery_last_change", ("choices", 0, "text"), "−1,000원",
+             "買う――一度くらいは（−1,000ウォン）", "−1,000", ("1,000", "+1,000")),
+            ("callback_envelope_kept_final_weight", ("description",), "넉 달",
+             "封筒を返さずに持ち続けて、四か月になった。\n今日、道で似たような封筒を見た。\nあのときのことを思い出した。",
+             "四か月", ("五か月", "四年", "−四か月")),
+        )
+        for owner, path, phrase, target, good, changes in cases:
+            ko = _QUANTITY_CONTEXTS[f"events:{owner}:{tool.pointer(path)}"]
+            self.assertIn(phrase, ko)
+            self.assertIn(good, target)
+            for mark in (", ", ". "):
+                with self.subTest(phrase=phrase, mark=mark):
+                    edited = ko.replace(" — ", mark).replace("— ", mark)
+                    self.assertNotIn("—", edited)
+                    leaf = tool.Leaf("events", owner, "content/events/test.json", path, edited, "event_standard")
+                    self.assertEqual(tool.translation_errors(leaf, "ja", target), [])
+                    for wrong in changes:
+                        self.assertTrue(tool.translation_errors(leaf, "ja", target.replace(good, wrong)), wrong)
+
+    def test_first_meeting_age_banknote_counts_and_total(self):
+        def errors(field, source, target):
+            leaf = tool.Leaf("events", "arc_jiyeon_01_crash", "content/events/test.json",
+                             field, source, "event_standard")
+            return tool.translation_errors(leaf, "ja", target)
+
+        for field in ("description", "description_orthodox", "description_unorthodox"):
+            for age in ("三十代前半", "30代前半", "四十代前半", "30代後半", "三十代前半、三十代前半"):
+                result = errors((field,), "차에서 내린 사람은 30대 초반으로 보였다.", age + "に見えた。")
+                self.assertEqual(bool(result), age not in ("三十代前半", "30代前半"), (field, age, result))
+
+        field = ("choices", 1, "result_text")
+        source = "5만원짜리 한 장과 만원짜리 세 장. {name}은 8만원을 받았다."
+        target = "5万ウォン札を一枚と、1万ウォン札を三枚。{name}は8万ウォンを受け取った。"
+        self.assertEqual(errors(field, source, target), [])
+        self.assertEqual(errors(field, source.replace("과 만", "과 1만"),
+                                target.replace("一枚", "1枚").replace("三枚", "3枚")), [])
+        for old, new in (("5万", "1万"), ("三枚", "二枚"), ("一枚", "三枚"), ("8万", "7万"),
+                         ("8万", "−8万"), ("8万", "8"), ("{name}", ""), ("。", "。9")):
+            self.assertTrue(errors(field, source, target.replace(old, new)), new)
+        self.assertTrue(errors(field, source.replace("세 장", "두 장"), target))
+        self.assertTrue(errors(field, source.replace("과 만", "과 오만"), target))
+
     def test_japanese_event_comparison_tracks_ids_but_preserves_choice_order(self):
         import ja_translation_audit as ja
 
