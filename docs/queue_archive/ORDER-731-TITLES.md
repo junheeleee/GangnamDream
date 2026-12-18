@@ -564,3 +564,9 @@
 - `tools/LifeReviewCheck.gd:173` · 최초·재발견·회차·종료 전·다른 결말·뒤늦은 업적·사진과 같거나 다른 제목. 격리한 Godot에서 실제 finish_run을 거친 조건 시험과 기존 종료 저장 2개를 번갈아 불렀다. 첫 발견 → 같은 결말의 다른 판 → 다른 결말 → 다은 → 원래 판의 5순서 × 2쪽 × 5언어. 1280×800 전후 50건씩, 960×600 수정 뒤 50건. 각 해상도에서 잘못 붙은 새 표시 15건 제거, 발견한 판과 재로딩 10건에 제목 표시, 귀갓길 5건 보존. 게임·프로필 값 변동, 가로 넘침, 초점 누락 0.
 - 다은 저장 사본으로 첫 발견과 업적 1개·칭호 11개·귀갓길 동시 표시를 따로 구성했다. 두 줄에 거듭 나오던 이름을 한 번만 쓴다. 960×600 두 쪽 × 5언어, 본편 한국어·영어 기본 엔딩 화면 28장. 관련 검사 33개. 5년 새 완주 0. 근거 `build/discovery846`의 prior·full·compact·mixed·pair, results, passed.
 - 별도 조건 시험 `pay.*/out`에서 4주 정산으로 얻은 첫 급여 업적이 프로필에 남았지만 종료 때 임시 업적 목록에서는 빠졌다. 다음은 실제 종료 저장과 비교해 이번 회차 표기 범위를 확인한다. 이전 판의 업적을 가져오거나 다시 부여하지 않는다.
+
+### 12월 18일 세 갈래 통합과 출시 전 점검
+
+[~] 착수 — 사용자 우선순위 1. main 5d6c0821e, codex/read-731 8c6da4dd1, codex/titles-731 69d65d075의 이력을 보존해 통합한다. 원본 변경은 세 브랜치의 공통 조상 이후 차이로 한정한다. 다은의 관계와 이전 저장, 후반 선택, 5언어 엔딩과 회상, 칭호·업적 표기를 대조한다. 사람의 최종 검수는 게임 완성과 원고 확정 뒤다.
+
+충돌 수리 대상은 CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,CONTENT_RATING_INVENTORY}.md, docs/queue_active/ORDER-846.md, 이 기록, tools/{DaeunMarriedMeaningCheck.gd,full_game_volume_baseline.json}, content/endings*.json, content/events*/{arc_daeun_extension,callback_events_39}.json, content/meta/{full_game_localization,release_content_inventory}.json이다. 자동 병합한 원고·분기·기존 검사도 검증한다. 검증 후 main을 앞으로 옮기고 해당 커밋의 원격 CI 결과를 확인한다.
