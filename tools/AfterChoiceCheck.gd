@@ -21,6 +21,7 @@ func _ready() -> void:
 	_station()
 	_call_and_viewing()
 	_first_meal()
+	_autumn_answers()
 	_last_evening()
 	_last_plan()
 	_sleep_again()
@@ -1096,13 +1097,24 @@ func _first_meal() -> void:
 					var chat := AFTER.scene(week)
 					var first := "table_map" if post else "table_phone"
 					_expect(chat.get("text") == AFTER._words([first,"table","table_end"]), "post "+code)
+					var start := AFTER.text(first).split("\n\n", false).size()
+					var places := {0:"family_soup_restaurant_w167", start:AFTER.HOME} if post else {}
+					_expect(chat.get("places", {}) == places, "chair check "+code)
+					_expect(AFTER.result_place(chat, seat) == ("family_soup_restaurant_w167" if seat else AFTER.HOME), "table location")
 					_expect(AFTER.commit(week,"table",seat) == AFTER.text("table_"+str(seat)), "seat")
 					GameState.turn = 212
 					_expect(AFTER.scene(212).is_empty(), "repeated the message")
 					GameState.turn = 214
 					var opening := "firstnight_hot" if seat else "firstnight_cold"
 					var worry := "firstnight_map" if post else "firstnight_phone"
-					_expect(AFTER.scene(214).get("text") == AFTER._words([opening,"firstnight",worry,"firstnight_ask"]), "lunch "+code)
+					var dinner := AFTER.scene(214)
+					_expect(dinner.get("text") == AFTER._words([opening,"firstnight",worry,"firstnight_ask"]), "dinner "+code)
+					var restaurant := "gukbap_restaurant_night" if seat else "restaurant"
+					var exit_at := AFTER.text(opening).split("\n\n", false).size()
+					_expect(dinner.get("places") == {0:restaurant, exit_at:"convenience_night_steps"}, "dinner exit "+code)
+					_expect(AFTER.result_place(dinner, plan) == "convenience_night_steps", "planning at store")
+					for place in [restaurant, "convenience_night_steps", "family_soup_restaurant_w167"]:
+						_expect(ImageRegistry.get_background(place) != ImageRegistry.FALLBACK_BG, "missing restaurant "+place)
 					_expect(AFTER.commit(214,"firstnight",plan) == AFTER.text("firstnight_"+str(plan)), "plan")
 					var book: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
 					GameState.flags[AFTER.BOOK] = book
@@ -1110,7 +1122,8 @@ func _first_meal() -> void:
 					_expect(AFTER.scene(221).is_empty(), "unseen arrival sent a photo")
 					GameState.turn = 217
 					var memory := "firstnight_house" if plan else "firstnight_road"
-					_expect(AFTER.scene(217).get("text") == AFTER._words(["firstnight_later",memory,"firstnight_reply"]), "arrival")
+					var update := "firstnight_map_arrival" if post else "firstnight_call_arrival"
+					_expect(AFTER.scene(217).get("text") == AFTER._words(["firstnight_later",memory,update,"firstnight_reply"]), "arrival")
 					AFTER.commit(217,"ice",0)
 					GameState.turn = 221
 					var landmark := "visitor_hot" if seat else "visitor_cold"
@@ -1126,6 +1139,11 @@ func _first_meal() -> void:
 					_expect(AFTER.answer("visitor") == seat and GameState.money == funds and AFTER.scene(221).is_empty(), "duplicate")
 	LocaleManager.set_language(language)
 	GameState.start_new_game()
+	GameState.flags[AFTER.BOOK] = {"firstnight":{"week":214,"pick":1}}
+	GameState.turn = 217
+	_expect(AFTER.scene(217).get("text") == AFTER._words(["firstnight_later","firstnight_house","firstnight_reply"]),
+		"arrival invented a missing post")
+	GameState.start_new_game()
 	GameState.turn = 221
 	GameState.event_log.append(_applied(CALL,219,1))
 	_expect(AFTER.scene(221).get("text") == AFTER._words(["visitor_phone1","visitor","visitor_end"]), "legacy call")
@@ -1138,6 +1156,29 @@ func _first_meal() -> void:
 		GameState.turn = 221
 		GameState.event_log.append(_applied(MAP,week,0))
 		_expect(AFTER.scene(221).is_empty(), "reply outside July")
+
+
+func _autumn_answers() -> void:
+	const FOLLOW := {"sound":"tune", "commute":"cross", "photo":"photo", "counter":"counter"}
+	var language := LocaleManager.language
+	for code in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(code)
+		for kind in FOLLOW:
+			var key: String = FOLLOW[kind]
+			var location := "library" if key == "counter" else AFTER.HOME
+			for picked in 2:
+				for reply in 2:
+					GameState.start_new_game()
+					GameState.turn = 233
+					GameState.event_log.append(_applied("arc_y5_october_"+kind,230+picked+reply,picked))
+					var day := AFTER.scene(233)
+					_expect(day.get("text") == AFTER._words([key,key+str(picked),key+"_end"]), "autumn source "+key+code)
+					_expect(day.get("bg") == location and AFTER.result_place(day,reply) == location, "autumn place "+key)
+					var before := [GameState.money,GameState.health,GameState.mental]
+					_expect(AFTER.commit(233,key,reply) == AFTER.text(key+"_"+str(reply)), "autumn answer "+key)
+					_expect(AFTER.answer(key) == reply and AFTER.scene(233).is_empty(), "autumn repeat "+key)
+					_expect(before == [GameState.money,GameState.health,GameState.mental], "autumn payment repeated")
+	LocaleManager.set_language(language)
 
 
 func _call_and_viewing() -> void:

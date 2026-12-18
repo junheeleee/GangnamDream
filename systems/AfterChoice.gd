@@ -81,7 +81,7 @@ static func result_place(day: Dictionary, option: int) -> String:
 		"window": return "bank_statement_kiosk"
 		"lift": return "seoul_subway_transfer_passage"
 		"stairs": return "subway_station_stairs"
-		"table": return HOME if option == 0 else "street_day"
+		"table": return HOME if option == 0 else "family_soup_restaurant_w167"
 		"visitor": return "street_day" if option == 0 else "subway_station_coin_lockers"
 		"change": return "gangnam_apartment" if option == 0 else "realestate_office_night"
 	return day.bg
@@ -116,7 +116,7 @@ static func scene(week: int) -> Dictionary:
 		var offer := LATE._read("arc_y5_first_table", 210, 212, 2)
 		if offer >= 0:
 			day = _scene("table", ["table_phone" if offer == 0 else "table_map", "table", "table_end"],
-				HOME, {"table_map":"street_day"})
+				HOME, {"table_map":"family_soup_restaurant_w167"})
 	if day.is_empty() or book.has(day.id): return {}
 	return day
 
@@ -467,13 +467,17 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 			if seat >= 0:
 				var offer := LATE._read("arc_y5_first_table", 210, 212, 2)
 				var detail: String = ["firstnight_phone", "firstnight_map"][offer] if offer >= 0 else ""
-				return _scene("firstnight", ["firstnight_cold" if seat == 0 else "firstnight_hot",
-					"firstnight", detail, "firstnight_ask"], "street_day")
+				var opening := "firstnight_cold" if seat == 0 else "firstnight_hot"
+				var restaurant := "restaurant" if seat == 0 else "gukbap_restaurant_night"
+				return _scene("firstnight", [opening, "firstnight", detail, "firstnight_ask"],
+					"convenience_night_steps", {opening:restaurant})
 		217:
 			var plan := FIFTH._choice(book, "firstnight", 214)
 			if plan >= 0:
+				var offer := LATE._read("arc_y5_first_table", 210, 212, 2)
+				var update: String = ["firstnight_call_arrival", "firstnight_map_arrival"][offer] if offer >= 0 else ""
 				return _scene("ice", ["firstnight_later", "firstnight_road" if plan == 0 else "firstnight_house",
-					"firstnight_reply"])
+					update, "firstnight_reply"])
 		221: return _station_photo(book)
 		224: return _viewing()
 		225:
