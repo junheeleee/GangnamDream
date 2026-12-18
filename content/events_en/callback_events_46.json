@@ -31,16 +31,16 @@
   },
   {
     "id": "callback_asked_hyunsu_plan_echo",
-    "title": "Asking About the Plan",
-    "description": "The day Hyunsu left the goshiwon, {name} asked, 'Do you have any idea what you'll do?'\n\nToday word came from Hyunsu.\n\n'Hyung, thinking about you asking me that, I actually made a real plan. I'm doing it now.'",
+    "title": "Hyunsu's First Ledger",
+    "description": "Hyunsu texted.\n\n“Remember when I called to say I was moving out of the gosiwon? You asked when I'd get my first ledger.”\n\nMonday, he'd said. {name} remembered the sound of the printer over the phone that night.\n\n“I was just thinking about practicing that night.”",
     "choices": [
       {
-        "text": "\"Good. Seeing you plan, I know it'll work out.\"",
-        "result_text": "'Thanks to you I turned something vague into something concrete.'\n\nA single question changes someone's direction.\n{name} was glad they'd asked instead of just sending him off."
+        "text": "“I even remember the sound of the printer.”",
+        "result_text": "“You could hear that?”\n\nAs soon as {name} said yes, a reply came.\n\n“I lost count of how many copies I printed that night. Make a mistake, print another one, get it wrong again.”"
       },
       {
-        "text": "\"Hearing your news fires me up too.\"",
-        "result_text": "On separate paths, each other's progress became fuel.\n\nNews that Hyunsu had found his way spurred {name} too."
+        "text": "“How did your first day go?”",
+        "result_text": "“I sat there forever after the first entry. It was somebody else's money.”\n\n{name} asked if the next one went faster. “Took even longer. I went back and checked the first one again.”"
       }
     ]
   },

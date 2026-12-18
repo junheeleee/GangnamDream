@@ -779,19 +779,19 @@
   {
     "id": "arc_y4_father_final_contact_called",
     "title": "One Connected Sentence",
-    "description": "His father was still on the line. {name} stood at the window, holding his phone in both hands. He heard the wheels of a hospital cart, then his father's short breaths. The seconds ticked up on the screen. Changwon was no closer.\n\n\"Son.\"\n\"Yes, Dad.\"\n\n{name} thought of bringing up how he'd decided on his own whether to visit that day or put it off. He could say he couldn't get to Changwon today. Or he could let his father speak first. He didn't want to do all the talking again.\n\nHis father caught his breath. {name} didn't rush to speak.",
+    "description": "{name} stood at the window, holding his phone in both hands. A cart rattled closer and then away.\n\n“Son.”\n“Yes, Dad.”\n\n{name} opened his mouth but stopped when he heard Father draw breath. The hiss of oxygen came through again.\n\n“I'm here. I'm listening.”\n\n{name} pressed the phone closer to his ear.",
     "choices": [
       {
-        "text": "Admit that he decided alone whether to make or postpone the hospital visit",
-        "result_text": "\"I decided alone whether to go to the hospital or postpone it. I didn't ask you.\"\n\nDad did not answer immediately. Only after the cart wheels receded did he say, \"Yes. You did.\"\n\nThey stayed on the line. {name} didn't try to brush it off by saying he'd been busy."
+        "text": "“I should've asked you first, Dad.”",
+        "result_text": "“I decided when to come without even asking you what day would be good.”\n\nThe sound of the cart faded down the hall.\n“Yeah, you did.”\n\n{name} almost told him how busy he'd been. He stopped himself."
       },
       {
-        "text": "State plainly that he cannot reach Changwon today",
-        "result_text": "\"I can't make it to Changwon today. I'm in Seoul.\"\n\nHis father said, very quietly, \"I understand.\" {name} didn't say when he might come.\n\nIt was that quiet reply that made it sink in: he couldn't be with his father today."
+        "text": "“Dad, I can't come down today.”",
+        "result_text": "“Dad, I can't come down today. I'm still in Seoul.”\n\n“All right.”\n\nFather's voice was so faint that {name} turned up the volume. Only Father's breathing got louder."
       },
       {
-        "text": "Listen to Dad without making excuses",
-        "result_text": "{name} said only, \"Go ahead.\"\n\nAfter taking two breaths, Dad said, \"Don't hang up today. Stay a while.\"\n\n{name} asked nothing more. The timer on the screen kept counting. He didn't say what he'd been ready to say."
+        "text": "Wait for Dad to speak again",
+        "result_text": "Father took two breaths before he spoke.\n\n“Stay on the line a little longer today.”\n\n“Okay,” {name} said.\n\n{name} stayed by the window as the call timer ticked on."
       }
     ]
   },

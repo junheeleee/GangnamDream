@@ -182,11 +182,11 @@
   "11": {
     "previous": 10,
     "body": {
-      "ko": "반찬통 모서리에 테이프를 감았다. 받는 사람 칸에 엄마 이름을 썼다.",
-      "en": "I taped the corners and wrote Mom’s name on the parcel.",
-      "ja": "容器の角にテープを貼り、宛名に母の名前を書いた。",
-      "zh-CN": "我封好盒角，收件人写上妈的名字。",
-      "zh-TW": "我封好盒角，收件人寫上媽的名字。"
+      "ko": "멸치볶음을 한 번 더 했다. 이번엔 식자마자 엄마가 보내 준 빈 통에 담고 뚜껑부터 닫았다. 택배 상자에 테이프를 붙이고 받는 사람 칸에 엄마 이름을 썼다.",
+      "en": "I made another batch of stir-fried anchovies. As soon as they cooled, I packed them in the empty container Mom had sent and snapped the lid shut. I taped up the box and wrote her name on the label.",
+      "ja": "もう一度、小魚の炒め物を作った。今度は冷めたらすぐに母さんが送ってきた空の容器に詰めて、ふたを閉めた。箱にテープを貼って、宛名に母さんの名前を書いた。",
+      "zh-CN": "我又炒了一锅小银鱼。这回一放凉就装进妈寄来的空饭盒，先把盖子扣紧了。封好纸箱，在收件人那一栏写上妈的名字。",
+      "zh-TW": "我又炒了一鍋小魚乾。這回一放涼就裝進媽寄來的空保鮮盒，先把蓋子扣緊。封好紙箱，在收件人那一欄寫上媽的名字。"
     }
   },
   "12": {
@@ -231,11 +231,11 @@
   "13": {
     "week": 51,
     "shop": {
-      "ko": "일요일 여섯 시. 편의점에서 엄마랑 통화하는데 다은 씨가 손으로 사각형을 그렸다. 냉장고에 붙이던 그 시계였다.\n\n“다섯 시 반이라고 그렸는데 자꾸 새벽에 와요. 난 오후를 그렸거든요.”\n\n종이 뒷면에도 시계가 있었다. 바늘이 없는 건 자기 퇴근 시간이라고 했다.",
-      "en": "Sunday at six. I was calling Mom when Daeun traced a rectangle. The clock she used to draw for the fridge.\n\n“I drew five thirty. They keep coming at dawn. I meant the afternoon.”\n\nOn the back she’d drawn a clock without hands. “That’s when I get off.”",
-      "ja": "日曜六時。母と通話中、ダウンさんが手で四角を描いた。冷蔵庫に貼っていた時計だ。\n\n「五時半って描いたら、みんな明け方に来るの。午後なのに」\n\n裏には針のない時計。「こっちは私の退勤時間」",
-      "zh-CN": "周日六点。我在便利店给妈打电话，Daeun 比了个方框，是原来贴在冰柜上的钟。\n\n“画了五点半，大家老是凌晨来。我说的是下午。”\n\n背面还画了一只没有指针的钟。“这是我的下班时间。”",
-      "zh-TW": "周日六點。我在便利店給媽打電話，Daeun 比了個方框，是原來貼在冰櫃上的鐘。\n\n「畫了五點半，大家老是凌晨來。我說的是下午。」\n\n背面還畫了一隻沒有指針的鐘。「這是我的下班時間。」"
+      "ko": "일요일 여섯 시. 엄마랑 통화를 마치자 다은 씨가 편의점 냉장고에 붙여 둔 종이 시계를 떼어 보여 줬다.\n“김밥 들어오는 시간이요. 다섯 시 반이라고 그려 놨더니 새벽에 찾아오시는 분이 있어요. 오후 다섯 시 반인데.”\n\n뒷면엔 바늘이 없는 시계가 하나 더 있었다. “이건 제 퇴근 시간이요. 오늘 몇 시에 갈지 저도 몰라서요.”",
+      "en": "Sunday, six o’clock. When I hung up with Mom, Daeun took the paper clock off the fridge at the store and showed me.\n“It’s for the gimbap delivery. I drew five thirty and people started showing up at dawn. I meant five thirty in the afternoon.”\n\nOn the back was another clock with no hands. “That’s when I get off. Your guess is as good as mine.”",
+      "ja": "日曜の六時。母さんとの電話を切ると、ダウンさんがコンビニの冷蔵ケースから紙の時計をはがして見せてくれた。\n「キンパの入荷時間です。五時半って描いたら、朝早く来る人がいるんですよ。夕方の五時半なのに」\n\n裏には針のない時計があった。「こっちは私が上がる時間。今日は何時に帰れるか、私にもわからなくて」",
+      "zh-CN": "星期天六点。刚跟妈通完电话，Daeun 就把便利店冷柜上贴的纸钟揭下来给我看。\n“这是紫菜包饭到货的时间。我画了个五点半，就有人一大早跑来。其实是下午五点半。”\n\n背面还有个没画指针的钟。“这是我下班的时间。今天几点能走，我自己也不知道。”",
+      "zh-TW": "星期天六點。剛跟媽講完電話，Daeun 就把便利商店冷藏櫃上貼的紙時鐘撕下來給我看。\n「這是紫菜飯捲到貨的時間。我畫了五點半，就有人一大早跑來。其實是下午五點半。」\n\n背面還有個沒畫指針的鐘。「這是我下班的時間。今天幾點能走，我自己也不知道。」"
     },
     "shop_left": {
       "ko": "“그럼 해를 하나 그리죠.”",
@@ -392,11 +392,11 @@
     "week": 74,
     "previous": 17,
     "shop": {
-      "ko": "“손님, 오늘 마감입니다.” 다은 씨가 청소 팻말을 내 앞에 세웠다. “농담이에요. 아까부터 시계만 보시길래.”\n\n엄마가 저녁이라고 문자를 보냈다. 다은 씨도 휴대폰을 뒤집었다. 화면에 ‘엄마’가 떴다가 사라졌다.",
-      "en": "“We’re closing, sir.” She planted the cleaning sign in front of me. “Kidding. You keep checking the time.”\n\nMom texted about dinner. Daeun turned her phone over. I caught a glimpse of “Mom” on hers too.",
-      "ja": "「閉店ですよ。冗談です。時計ばかり見るから」彼女が清掃中の札を立てた。\n\n母から夕飯の連絡。彼女が伏せた画面にも「お母さん」と見えた。",
-      "zh-CN": "“客人，打烊了。开玩笑的，看你老看表。”她立起清洁牌。\n\n妈催我吃饭。Daeun 翻过手机，她屏幕上也是一个“妈”字。",
-      "zh-TW": "「客人，打烊了。開玩笑的，看你老看表。」她立起清潔牌。\n\n媽催我吃飯。Daeun 翻過手機，她畫面上也是一個「媽」字。"
+      "ko": "“손님, 오늘 마감입니다.” 다은 씨가 청소 팻말을 내 앞에 세웠다. “농담이에요. 아까부터 시계만 보시길래.”\n\n내 휴대폰이 울렸다. 엄마였다. 다은 씨가 자기 휴대폰을 돌려 보여 줬다. 그쪽 화면에도 ‘엄마’가 떠 있었다.",
+      "en": "“We’re closing, sir.” She planted the cleaning sign in front of me. “Kidding. You keep checking the time.”\n\nMy phone rang. It was Mom. Daeun turned her phone toward me. Her screen said “Mom” too.",
+      "ja": "「閉店ですよ。冗談です。時計ばかり見るから」彼女が清掃中の札を立てた。\n\n携帯が鳴った。母さんだ。ダウンさんが自分の携帯をこちらに向けた。そっちの画面にも「お母さん」と出ていた。",
+      "zh-CN": "“客人，打烊了。开玩笑的，看你老看表。”她立起清洁牌。\n\n我的手机响了，是妈。Daeun 把她的手机转过来，屏幕上也写着“妈妈”。",
+      "zh-TW": "「客人，打烊了。開玩笑的，看你老看表。」她立起清潔牌。\n\n我的手機響了，是媽。Daeun 把她的手機轉過來，螢幕上也顯示著「媽媽」。"
     },
     "shop_left": {
       "ko": "“저도 엄마 전화예요.”",
@@ -587,11 +587,11 @@
       "zh-TW": "有個軍用筆記本，每次搬家都想扔，最後又收回箱子裡。最後一頁記著退伍後要收的錢和要還的錢。\n\n「Jaehyuk。一杯水。」那是熄燈點名後忍著咳嗽的夜裡。借過錢的人名都劃掉了，只有這一行乾乾淨淨。"
     },
     "left": {
-      "ko": "값 옆에 그날 일을 써 둔다",
-      "en": "Write down that night",
-      "ja": "その夜のことを書き足す",
-      "zh-CN": "写下那一夜",
-      "zh-TW": "寫下那一夜"
+      "ko": "‘물 한 컵’ 옆에 그날 일을 적는다",
+      "en": "Write what happened that night next to “a cup of water”",
+      "ja": "「水一杯」の横にあの晩のことを書く",
+      "zh-CN": "在“一杯水”旁边写下那晚的事",
+      "zh-TW": "在「一杯水」旁寫下那晚的事"
     },
     "right": {
       "ko": "물 한 컵에 줄을 긋는다",
@@ -688,11 +688,11 @@
   "30": {
     "previous": 29,
     "body": {
-      "ko": "아버지가 여섯 해 전에 들은 말도 왼쪽에 옮겼다.",
-      "en": "I copied what Dad had been told six years ago onto the left.",
-      "ja": "父がかつて聞いた話も左に写した。",
-      "zh-CN": "父亲当年听来的话，我也抄在左边。",
-      "zh-TW": "父親當年聽來的話，我也抄在左邊。"
+      "ko": "종이 왼쪽, ‘들은 말’ 아래에 아버지가 여섯 해 전에 들었다던 얘기도 적었다.",
+      "en": "On the left, under “What I heard,” I added what Dad said he’d been told six years ago.",
+      "ja": "紙の左側の「聞いたこと」の欄に、六年前に父さんが聞いたという話も書いた。",
+      "zh-CN": "我在纸左边的“听说的事”那一栏，补上了爸说他六年前听到的那番话。",
+      "zh-TW": "我在紙張左邊「聽來的事」那一欄，補上了爸說他六年前聽到的那番話。"
     }
   },
   "31": {
@@ -768,11 +768,11 @@
   "35": {
     "previous": 34,
     "body": {
-      "ko": "오른쪽에 적은 것 중 세 줄을 지웠다.",
-      "en": "I struck three lines off the right.",
-      "ja": "右から三行消した。",
-      "zh-CN": "右边划了三行。",
-      "zh-TW": "右邊划了三行。"
+      "ko": "‘내가 직접 본 것’이라고 적은 쪽을 한 줄씩 짚어 봤다. 이걸 내가 봤던가. 세 줄을 지웠다.",
+      "en": "I went down the column marked “What I saw for myself.” Had I actually seen that? I crossed out three lines.",
+      "ja": "「自分で見たこと」の欄を一行ずつ指で追った。これ、俺が見たんだっけ。三行消した。",
+      "zh-CN": "我指着“亲眼看见的事”那一栏，一行行往下看。这事我亲眼见过吗？我划掉了三行。",
+      "zh-TW": "我指著「親眼看見的事」那一欄，一行一行往下看。這事我親眼見過嗎？我劃掉了三行。"
     }
   },
   "36": {
@@ -817,11 +817,11 @@
   "37": {
     "week": 148,
     "body": {
-      "ko": "휴대폰을 바꾸니 비상 연락처가 비었다. 아버지 번호를 누르다가 지웠다. 전화를 받으려고 아픈 무릎으로 일어날 사람이었다.\n\n나는 누구 번호에 뜨는 사람이지?",
-      "en": "My new phone asked for an emergency contact. I nearly put Dad. He’d get up on that bad knee just to answer.\n\nWhose phone am I in?",
-      "ja": "新しい携帯の緊急連絡先。父の番号を消した。出ようとしてあの膝で立つ人だ。\n\n僕は誰の連絡先だろう。",
-      "zh-CN": "新手机的紧急联系人空着。我删掉刚按的父亲号码。他会撑着病膝起身接电话。\n\n谁的手机里填的是我？",
-      "zh-TW": "新手機的緊急聯絡人空著。我刪掉剛按的父親號碼。他會撐著病膝起身接電話。\n\n誰的手機里填的是我？"
+      "ko": "휴대폰을 바꾸고 비상 연락처에 아버지 번호를 넣으려다 말았다. 한밤중에 전화라도 가면 그 무릎으로 당장 일어나실 텐데.\n\n그러고 보니 누가 비상 연락처에 내 번호를 적어 둔 적은 있을까.",
+      "en": "I nearly put Dad down as the emergency contact on my new phone. If it rang in the middle of the night, he’d be up on that bad knee in a second.\n\nHad anyone ever put me down as theirs?",
+      "ja": "携帯を替えて、緊急連絡先に父さんの番号を入れかけてやめた。夜中に電話がかかったら、あの膝ですぐに起き上がるだろう。\n\n誰かが緊急連絡先に俺の番号を書いたことはあるのかな。",
+      "zh-CN": "换了手机，我差点把爸的号码填进紧急联系人那一栏。半夜要是接到电话，他那膝盖再疼也会马上爬起来。\n\n有谁在紧急联系人那一栏填过我的号码呢？",
+      "zh-TW": "換了手機，我差點把爸的號碼填進緊急聯絡人那一欄。半夜要是接到電話，他膝蓋再痛也會馬上爬起來。\n\n有人在緊急聯絡人那一欄填過我的號碼嗎？"
     }
   },
   "38": {
@@ -838,11 +838,11 @@
     "week": 154,
     "previous": 37,
     "body": {
-      "ko": "“밤에 전화하면 네가 받겠나?”\n\n엄마가 내 번호를 잘못 적었다. 끝자리 둘의 순서가 바뀌었다. 내가 고쳐 읽어 드리자 한참 뒤에 연필 깎는 소리가 들렸다.\n\n“내가 잘못 쓴 거는 고치면 되는데.”",
-      "en": "“Will you pick up at night?”\n\nMom had reversed the last two digits. I corrected her. After a pause I heard a pencil sharpener.\n\n“Well, I can fix my mistake.”",
-      "ja": "「夜中にかけたら出る？」\n\n母は最後の二桁を逆に書いていた。訂正すると鉛筆を削る音がした。\n\n「私の間違いは直せるけどね」",
-      "zh-CN": "“半夜打给你，你会接吗？”\n\n妈把末两位记反了。我念了一遍，半晌听到削铅笔声。\n\n“我写错的倒能改。”",
-      "zh-TW": "「半夜打給你，你會接嗎？」\n\n媽把末兩位記反了。我念了一遍，半晌聽到削鉛筆聲。\n\n「我寫錯的倒能改。」"
+      "ko": "엄마가 지갑에 넣어 뒀다는 내 번호를 불러 주셨다. 끝 두 자리가 바뀌어 있었다. 다시 불러 드리자 연필 깎는 소리가 났다.\n\n“근데 민준아, 밤에 급한 일 생기면 이 번호로 걸면 되나? 자다가도 전화 소리 듣겠나?”",
+      "en": "Mom read out the number she kept in her wallet for me. She’d switched the last two digits. I gave her the right ones and heard her sharpening a pencil.\n\n“Minjun, if something happens at night, can I call this number? Will you hear it if you’re asleep?”",
+      "ja": "母さんが財布に入れている俺の番号を読み上げた。最後の二桁が逆だった。正しい番号を言うと、鉛筆を削る音がした。\n\n「ねえミンジュン、夜中に何かあったら、ここにかけてもいいの？　寝てても着信音、聞こえる？」",
+      "zh-CN": "妈把钱包里记的号码念给我听，最后两位写反了。我把正确的号码报了一遍，听见她在削铅笔。\n\n“Minjun，夜里要是有急事，打这个号能找到你吗？你睡着了能听见铃声吗？”",
+      "zh-TW": "媽把皮夾裡記的號碼唸給我聽，最後兩碼寫反了。我把正確的號碼唸了一遍，聽見她在削鉛筆。\n\n「Minjun，半夜要是有急事，打這支電話找得到你嗎？你睡著了聽得到鈴聲嗎？」"
     },
     "left": {
       "ko": "가족 전화는 무음에서도 울리게 한다",
@@ -862,11 +862,11 @@
   "40": {
     "previous": 39,
     "body": {
-      "ko": "엄마가 새 종이 사진을 보냈다. 번호 밑에 내 출근 시간이 물음표로 남았다.",
-      "en": "In Mom’s new photo my work hours were a question mark.",
-      "ja": "新しい紙の写真。僕の出勤時間だけが疑問符だ。",
-      "zh-CN": "新纸条的照片上，我的上班时间是个问号。",
-      "zh-TW": "新紙條的照片上，我的上班時間是個問號。"
+      "ko": "엄마가 번호를 고쳐 쓴 종이를 찍어 보내셨다. 그 밑에 한 줄이 더 생겼다. ‘민준이 몇 시에 일어나지?’",
+      "en": "Mom sent a photo of the corrected number. Underneath she’d added, “What time does Minjun get up?”",
+      "ja": "母さんが番号を書き直した紙の写真を送ってきた。下に一行増えていた。「ミンジュン、何時に起きる？」",
+      "zh-CN": "妈拍了张照片发给我。号码改好了，下面多了一行字。“Minjun 几点起床？”",
+      "zh-TW": "媽拍了張照片傳給我。號碼改好了，下面多了一行字。「Minjun 幾點起床？」"
     }
   },
   "41": {

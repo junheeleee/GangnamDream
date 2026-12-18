@@ -20,18 +20,18 @@
   {
     "id": "arc_jiyeon_father_records",
     "title": "记录里的名字",
-    "description": "和Han Jiyeon相对而坐。\n说起了她父亲的公司。HanPD 建设。\n\nMinjun早就知道这个名字。压垮父亲的担保诈骗——当年报道最下方，关联企业名单里的名字。\nJiyeon从小到大住的家，那份安逸的根基之下，就有这个名字。\n\nJiyeon什么也不知道。她只是把它当成爸爸的公司。\n\n可以说出来。也可以，咽下去。",
+    "description": "在咖啡馆里，Jiyeon 提起了父亲的公司。HanPD 建设。\n\nMinjun 想起在哪儿见过这个名字了。父亲遭遇担保诈骗时，报上登过一篇报道。文末的关联企业名单里就有 HanPD 建设。\n\nJiyeon 喝着咖啡，等 Minjun 接话。\n\n那篇报道，Jiyeon 也看过吗？",
     "description_if_known": {
-      "warned_about_jiyeon": "和Han Jiyeon相对而坐。\n说起了她父亲的公司。HanPD 建设。\n他问 Sangchul 有什么问题时，对方说到这个名字，停了一下。Jiyeon 却说得很自然。\n\nMinjun早就知道这个名字。压垮父亲的担保诈骗——当年报道最下方，关联企业名单里的名字。\nJiyeon从小到大住的家，那份安逸的根基之下，就有这个名字。\n\nJiyeon什么也不知道。她只是把它当成爸爸的公司。\n\n可以说出来。也可以，咽下去。"
+      "warned_about_jiyeon": "在咖啡馆里，Jiyeon 提起了父亲的公司。HanPD 建设。\n\n上次 Minjun 问 Sangchul 有什么问题时，Sangchul 说到这个名字，停顿了一下。Jiyeon 倒是毫不犹豫。\n\n父亲遭遇担保诈骗时那篇报道的末尾，关联企业名单里就有 HanPD 建设。Minjun 把那一段看了又看。\n\n那篇报道，Jiyeon 也看过吗？"
     },
     "choices": [
       {
-        "text": "“你父亲的公司……和我父亲的事有牵连。”（说了出来）",
-        "result_text": "Jiyeon的脸褪去了血色。\n“……这是什么意思？”\n\nMinjun说了那篇报道、那份名单，还有父亲的名字。Jiyeon久久没有出声。\n\n“我……一直以为，只是爸爸的公司。”\n\n从那天起，Jiyeon变了。那是一个第一次低头看见自己脚下的人才会有的神情。\n安逸不是罪——可如今，她知道了这份安逸从何而来。"
+        "text": "“我爸那件事的报道里，提到了你爸的公司。”",
+        "result_text": "Jiyeon 脸上的笑意消失了。\n“……什么意思？”\n\nMinjun 找到报道，把手机递了过去。Jiyeon 翻到关联企业名单，又滑回开头。\n\n“这篇报道也发给我一份，好吗？”\n\nMinjun 喝完咖啡时，Jiyeon 还在从头重读那篇报道。"
       },
       {
-        "text": "（没有说。这是该由我背负的部分。）",
-        "result_text": "Minjun只是喝着咖啡。\n\n不知道自己有没有资格，动摇Jiyeon一生站立的地面。\n也许只是——不想在她面前成为那样的人而已。\n\n回家路上想到了父亲。父亲大概也是在某个人的沉默里被压垮的。\nMinjun推开了这个念头。"
+        "text": "不提那篇报道",
+        "result_text": "Minjun 喝了一口咖啡。杯子放下好一会儿，他都没说话。Jiyeon 问他：\n\n“凉了吗？”\n\n他点点头。回家的路上，他又打开了那篇报道。他想问 Jiyeon 的其实只有一句。这个，你看过吗？"
       }
     ]
   }

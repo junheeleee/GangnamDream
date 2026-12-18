@@ -133,7 +133,7 @@
       },
       {
         "text": "When Dad comes back, say what you saw.",
-        "result_text": "'you saw it. You're sorry.'\n\nDad was quiet for a long time.\n'Hey. It's fine.' That was all.\n\nBut something shifted after those short words.\nNow neither of them had to pretend not to know.\n\n{name} stared out the window the whole ride back."
+        "result_text": "“Dad, I looked in your bankbook. I’m sorry.”\n\nHis father stood there for a long time with his hand on the drawer.\n\n“It’s all right, son.”\n\n{name} looked out the window all the way back to Seoul. His father hadn’t asked how much he’d seen."
       }
     ]
   },
@@ -451,11 +451,11 @@
       },
       {
         "text": "Feel wronged, but nod anyway",
-        "result_text": "'Yes, understood.'\nIt took two seconds to get those three words out.\nOn the subway home, those words kept echoing. Leaving early, are we."
+        "result_text": "“Yes, understood.”\n\nOn the subway home he finally thought of what he’d wanted to say. Did you see what time I got in this morning?"
       },
       {
         "text": "Say 'I always leave after finishing my work'",
-        "result_text": "The team leader paused for a moment.\n'Alright.' That was all.\nHe felt the other colleagues watching. He wasn't sure if that was the right call."
+        "result_text": "His manager hesitated, said “All right,” and turned away. He caught the eyes of the coworkers standing behind him. Everyone went back to their desks in silence."
       }
     ]
   },

@@ -832,6 +832,8 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (39620, "befe8b8d9a9f44a54ec93090a537ad81a8b989227cee1e6896e81f744d09d505"),
     # 2026-12-16: include the two existing arc_temptation_01 choice epilogues.
     (39678, "e039a0e06d5d27cb14d564ad46132ed85eefd710f5e56a53f7db2bbc8c6297f3"),
+    # Actual question, answer and first-month expenses in both apartment visits.
+    (39508, "31f35c5f8192d18146b1e1ce36223b6bb1442727c6c57a5b812daefc8832ca62"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -867,6 +869,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("2026-12-09 names instead of 그녀", "ccb4701a22ee6eef8b7a6b12ee4564d5eb8d6f21851e6cb5e10eb810e9bd5b34"),
     ("2026-12-10 consistency ledger", "5a428020f31c2419fd9d58fb76afa0b775be97b553a3f74af40ff2767740cebb"),
     ("2026-12-12 opening phone handoff", "1e720fb3204608435e5e9c740765e6a240769cee9e1f92aba77b52127eb2e4fc"),
+    ("2026-12-17 Sangchul conversation", "2fe79f08c4725e332c5cb7862511b98d299f29859be81a69f8d389b73038b1c9"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1575,8 +1578,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | set(CURRENT_CONTRACT_SCENE_PINS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 8,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 26
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 23
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 27
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 24
           and len(CURRENT_CONTRACT_PAIR_PINS) == 6,
           "reviewed pin histories stay explicit")
 
@@ -1647,6 +1650,20 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
+    # Undo only the two branches of the first Sangchul conversation.
+    previous_fields = read_json(ROOT / "tools/fixtures/sangchul_first_conversation_previous_fields.json")
+    check(len(previous_fields) == 5 and {row[0] for row in previous_fields} ==
+          {"arc_sangchul_01_measure", "arc_sangchul_01_coffee"}, "first visit text fields")
+    for event_id, path, prior_value in previous_fields:
+        target = previous_events[event_id]
+        for key in path[:-1]:
+            target = target[key]
+        target[path[-1]] = prior_value
+    check(sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    ) == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-12 opening phone handoff"],
+          "only the first conversation changed after the opening phone handoff")
     # Reverse precisely the four reviewed opening strings. Any additional
     # change to story flags, choices, ordering or prose must still fail.
     opening = previous_events["story_flashforward"]

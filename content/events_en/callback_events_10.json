@@ -77,15 +77,15 @@
   {
     "id": "callback_daeun_declined_date_echo",
     "title": "After the Refusal",
-    "description": "Two months since he turned down Daeun's invitation.\nToday he ran into her unexpectedly.\nShe smiled and said hello first.",
+    "description": "He ran into Daeun. She smiled and said hello first.\n\nHe remembered the time she'd asked him to lunch. He'd told her he was too busy.",
     "choices": [
       {
-        "text": "\"About turning you down — I'm sorry.\"",
-        "result_text": "Daeun said 'It's okay. It wasn't the right time.'\nThat came out warmer than expected.\nA good person doesn't make a refusal into a wound."
+        "text": "“I'm sorry I turned you down for lunch.”",
+        "result_text": "“It's okay. I did ask you out of the blue.”\nDaeun smiled. Only then could he look her in the eye and smile back."
       },
       {
-        "text": "Greet her naturally",
-        "result_text": "'Hello.' That was all.\nDaeun passed naturally too.\nThe refusal hadn't severed anything."
+        "text": "Smile and ask how she's been",
+        "result_text": "“I'm good. How about you?”\n“Me too.”\nDaeun gave him a little wave, and they went their separate ways."
       }
     ]
   },
@@ -107,15 +107,15 @@
   {
     "id": "callback_daeun_texted_response",
     "title": "The Text You Sent First",
-    "description": "A month since he worked up the nerve to text first.\nDaeun had sent a short reply.\nToday Daeun reached out first.\nThis time it was her.",
+    "description": "A text came in from Daeun. “How have you been lately?”\n\nHe'd erased that very question twice before sending it to her. He remembered the smiley at the end of her reply and how all he'd managed to write back was “Me too.”",
     "choices": [
       {
         "text": "Reply right away",
-        "result_text": "He replied immediately.\nTalked for a long time that evening.\nThe text he sent first — made this conversation.\nThe one who goes first gets there first."
+        "result_text": "“I'm doing well.” He added a bit about his day and sent it.\nWhile Daeun was typing, he reread what he'd sent. They both had plenty to say that evening."
       },
       {
-        "text": "Reply a bit later",
-        "result_text": "He replied an hour later.\nDaeun asked 'Were you busy?'\n'No, just.' he said."
+        "text": "Wait a bit before replying",
+        "result_text": "An hour went by as he tried to think of what to write.\n“Were you busy?”\n“No. It just took me a while to write back.”"
       }
     ]
   },
@@ -234,8 +234,8 @@
         "result_text": "He decided something would be different at the next one.\nA different answer. A different way of talking.\nSurviving the same way every year — that's not surviving. It's burning out."
       },
       {
-        "text": "This too shall pass",
-        "result_text": "It passed.\nIt will pass again.\nFor now, that's everything."
+        "text": "Take the day to rest",
+        "result_text": "His phone buzzed. Yesterday’s questions came back to him. He turned the phone face down. He could sleep a little longer."
       }
     ]
   },

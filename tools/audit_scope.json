@@ -3212,6 +3212,7 @@
         "tools/fixtures/minutes_digits_previous_fields.json",
         "tools/fixtures/geunyeo_names_previous_fields.json",
         "tools/fixtures/consistency_y1_previous_fields.json",
+        "tools/fixtures/sangchul_first_conversation_previous_fields.json",
         "content/meta/demo_localization_scope.json",
         "content/meta/demo_core_loop_v2.json",
         "content/meta/narrative_spine.json",
@@ -4997,7 +4998,7 @@
       "why": "승계 후 실제 선택, 사별, 재취업, 인계, 후일담의 일치",
       "paths": [
         "systems/AfterChoice.gd*", "systems/FourthYear.gd*", "locale/fourth_year.json", "systems/LifeThreads.gd*", "locale/life_threads.json",
-        "systems/Sunday.gd*", "locale/sunday.json", "systems/FifthPromises.gd*", "locale/fifth_promises.json", "systems/YearFiveChoices.gd", "locale/after_choice.json", "systems/CareerYears.gd",
+        "systems/ReturnVisit.gd*", "locale/return_visit.json", "systems/LateChoices.gd*", "locale/late_choices.json", "systems/Sunday.gd*", "locale/sunday.json", "systems/FifthPromises.gd*", "locale/fifth_promises.json", "systems/YearFiveChoices.gd", "locale/after_choice.json", "systems/CareerYears.gd",
         "systems/LifeReview.gd", "scenes/MainGame.gd", "scenes/StoryMode.gd",
         "tools/AfterChoiceCheck.*"
       ]
@@ -5011,7 +5012,7 @@
       "paths": [
         "systems/LifeReview.gd", "systems/LifeDecisions.gd", "locale/life_review.json", "assets/shaders/ending_caption_scrim.gdshader",
         "systems/FourthYear.gd*", "locale/fourth_year.json", "systems/LifeThreads.gd*", "locale/life_threads.json",
-        "systems/Sunday.gd*", "locale/sunday.json", "systems/FifthPromises.gd*", "locale/fifth_promises.json", "systems/YearFiveChoices.gd",
+        "systems/ReturnVisit.gd*", "locale/return_visit.json", "systems/LateChoices.gd*", "locale/late_choices.json", "systems/Sunday.gd*", "locale/sunday.json", "systems/FifthPromises.gd*", "locale/fifth_promises.json", "systems/YearFiveChoices.gd",
         "systems/LifePaths.gd", "locale/life_paths.json",
         "scenes/ui/JanuaryReceipt.gd", "scenes/ui/Evening*.gd", "assets/shaders/evening_eyewear.gdshader", "assets/shaders/evening_eyewear.gdshader.uid", "scenes/ui/Seoul*.gd", "systems/Seoul*.gd", "locale/seoul*.json", "systems/Evening*.gd", "locale/evening.json",
         "systems/LivingBudget.gd", "scenes/ui/FreeActivities.gd", "scenes/MainGame.gd",

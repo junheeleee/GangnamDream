@@ -96,19 +96,19 @@
   {
     "id": "arc_jiyeon_verdict_decision",
     "title": "The Kind of Man He'd Be",
-    "description": "Jiyeon was not leaving because the account was small. {name} could not hide behind poverty as an excuse either.\n\nChange himself to fit someone else's measure, let her go while remaining himself, or find a way to remain the two people who had first recognized each other.\n\nThe answer now belonged neither to her father nor to Gangnam, but to the two people sitting face to face.",
+    "description": "Jiyeon was still perched on the edge of the sofa. When {name} shifted to give her more room, she shook her head.\n\n“What do you want our life to look like, oppa?”",
     "choices": [
       {
-        "text": "\"I'll change. I'll fit your world. Anything.\" (Hold on to her)",
-        "result_text": "From that day {name} decided to become someone else. He went into her father's business, learned the rules of that world, did things he never used to.\n\nJiyeon stayed. The marriage held.\n\nBut years later, looking in the mirror — the man standing there wasn't the one who ate triangle kimbap five years ago.\nHe kept her. Only, the man he kept her with was no longer himself."
+        "text": "“I'll change. I'll fit into your world. Whatever it takes.”",
+        "result_text": "“Anything?” Jiyeon asked. {name} nodded.\n\nThat evening he called his father-in-law and asked to work for him. When he hung up, Jiyeon was still in the same spot on the sofa.\n\n“I wanted to hear what you wanted to do, oppa.”"
       },
       {
-        "text": "\"This is me. I can't change it. ...I'm sorry.\" (Let her go)",
+        "text": "“This is who I am. I can't change. I'm sorry.”",
         "result_text": "Jiyeon looked at him for a long time. She didn't get angry. She wasn't the type.\n\n\"...I know. You're a good person, oppa. You're just not from my world.\"\n\nShe went back to her world.\n\nThat night, back in a room he returned to alone, {name} sat a long while without turning on the light."
       },
       {
-        "text": "(Take out the phone — her first text, never deleted.)",
-        "result_text": "Instead of answering, {name} took out his phone and set one old screen in front of her.\nThe first text, sent at dawn: \"Am I kind of strange?\"\n\nJiyeon looked down at the screen. One beat, two. The stern face slowly came undone.\n\"...You still have this?\"\n\"I answered no back then. That answer hasn't changed.\" {name} said. \"You're not a strange person — and I'm not a person who needs to change. We're both just built this way.\"\n\nA long silence. Jiyeon looked out the window, then at the screen, then finally at {name}.\n\"...I'll talk to Dad myself.\" That was her answer.\nGangnam never came. But no one left, and no one changed. That night the two of them remained what they'd been at that dawn — two people who believed each other not strange."
+        "text": "Show Jiyeon the message she sent the day after she told him the truth",
+        "result_text": "{name} tapped the message he'd pinned. A short scroll up brought him to Jiyeon's question.\n\n“I'm kind of strange, aren't I?”\n\n“You still have this?”\n\nJiyeon took the phone from {name} and read on. “That's why I like you.” She read her own last words aloud, then fell quiet.\n\n“I still want to live with you, Jiyeon. I don't want to work for your father.”\n\nJiyeon set the phone down between them and looked at {name}.\n\n“…I'll tell Dad.”"
       }
     ]
   },

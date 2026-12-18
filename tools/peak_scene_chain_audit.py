@@ -916,8 +916,8 @@ def validate_first_kiss_contracts(events: dict[str, dict[str, Any]]) -> None:
             "flag": "arc_jiyeon_first_kiss_seen",
             "actor": "jiyeon",
             "texts": (
-                "그 0.5초에, 다가간다.",
-                "웃고 만다 — \"아무것도.\"",
+                "지연에게 천천히 다가간다",
+                "“아무것도.” 웃고 만다",
             ),
         },
     )
@@ -2258,9 +2258,9 @@ def validate_breakup_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
             "buildup_cgs": {"arc_jiyeon_verdict_voice": "cg_romance_married_window"},
             "actor": "jiyeon",
             "texts": (
-                '"바뀔게요. 당신 세계에 맞출게요. 뭐든 할게요." (지연을 붙잡는다)',
-                '"이게 나예요. 못 바꿔요. ...미안해요." (지연을 보낸다)',
-                "(폰을 꺼낸다 — 지연의 첫 문자를, 아직 지우지 않았다)",
+                '"바뀔게요. 당신 세계에 맞출게요. 뭐든 할게요."',
+                '"이게 나예요. 못 바꾸겠어요. 미안해요."',
+                "지연이 속마음을 털어놓고 이튿날 보낸 문자를 보여 준다",
             ),
             "effects": (
                 {"mental": -12, "tint": -8},
@@ -2889,24 +2889,24 @@ def _validate_finale_meanings(
         "ko": {
             "countdown.independent_opening": ((r"다섯 해의 마지막 달",), (r"수첩을 편 책상",)),
             "countdown.start_and_goal": ((r"50\s*만원",), (r"30\s*억원",), (r"목표",)),
-            "countdown.current_result": ((r"자산 화면",), (r"지금 숫자[^.]{0,30}위인지 아래인지",), (r"화면을 엎어",)),
+            "countdown.current_result": ((r"자산 화면",), (r"지금 가진 돈과 목표 금액을 비교",), (r"휴대폰을 엎어",)),
             "countdown.actual_record": ((r"금액",), (r"날짜",), (r"이름",), (r"수첩을 넘겼",)),
-            "countdown.money_people_ledger": ((r"돈",), (r"한 열[^.]{0,25}더해지고 빠졌",), (r"이름 옆의 시간[^.]{0,30}어느 열에도 들어가지",)),
+            "countdown.money_people_ledger": ((r"얼마를 주고받았는지",), (r"이날 우리 무슨 얘기",)),
             "countdown.notebook_line": ((r"마지막 장",), (r"빈 줄",), (r"수첩",)),
-            "countdown.three_signature_meanings": ((r"책임|결과는 내 것",), (r"이름[^.]{0,20}(?:계산|값|가치)",), (r"사람부터",)),
-            "countdown.mutual_exclusion": ((r"셋 중 하나",), (r"하나를 쓰면 나머지 둘[^.]{0,25}쓸 자리가 없",)),
-            "countdown.single_writer": ((r"방에는 \{name\} 혼자",), (r"\{name\}은 검은 펜 끝",)),
-            "countdown.held_pen": ((r"펜 끝을 빈 줄 바로 위",), (r"잉크가 둥글게 맺혔",)),
+            "countdown.three_signature_meanings": ((r"(?:책임|결과는 내 것)",), (r"(?:손익|벌고 얼마를 잃었|내가 쓴 돈)",), (r"(?:먼저 적어|먼저 연락할|사람들의 이름)",)),
+            "countdown.signature_space": ((r"마지막 장이 비어",), (r"맨 아래에 서명할 자리",), (r"빈 줄 위에",)),
+            "countdown.single_writer": ((r"방에는 \{name\} 혼자",), (r"\{name\}은 맨 아래에 서명할",)),
+            "countdown.held_pen": ((r"빈 줄 위에 검은 펜을 들었",), (r"잉크가 둥글게 맺혔",)),
         },
         "en": {
             "countdown.independent_opening": ((r"last month of the fifth year",), (r"notebook open",)),
             "countdown.start_and_goal": ((r"500,000 won",), (r"3[- ]billion(?:-won)?",), (r"goal",)),
-            "countdown.current_result": ((r"asset screen",), (r"current number[^.]{0,30}above or below",), (r"turned the screen face down",)),
+            "countdown.current_result": ((r"asset screen",), (r"compared his balance",), (r"with that goal",), (r"turned the phone face down",)),
             "countdown.actual_record": ((r"amount",), (r"date",), (r"name",), (r"leafed through the notebook",)),
-            "countdown.money_people_ledger": ((r"money added and subtracted",), (r"single column",), (r"time beside each name[^.]{0,30}fit in no column",)),
+            "countdown.money_people_ledger": ((r"how much money had changed hands",), (r"what did we talk about",)),
             "countdown.notebook_line": ((r"last page",), (r"blank line",), (r"notebook",)),
-            "countdown.three_signature_meanings": ((r"responsibility|outcome is mine",), (r"(?:count|price) the names|names[^.]{0,35}(?:value|cost)",), (r"people (?:come |put )?first|put people first",)),
-            "countdown.mutual_exclusion": ((r"one of three",), (r"writing one left no room for the other two",)),
+            "countdown.three_signature_meanings": ((r"(?:responsibility|outcome was his)",), (r"cost",), (r"(?:people|anyone else)",)),
+            "countdown.signature_space": ((r"last page was empty",), (r"space at the bottom for a signature",), (r"above the blank line",)),
             "countdown.single_writer": ((r"\{name\} was alone in the room",), (r"\{name\} held the tip of the black pen",)),
             "countdown.held_pen": ((r"pen just above the blank line",), (r"round bead of ink formed",)),
         },
@@ -2914,24 +2914,24 @@ def _validate_finale_meanings(
     countdown_route = {
         "ko": {
             "description": {
-                "countdown.base_signature": ((r"내가 책임",), (r"이름[^.]{0,15}계산",), (r"사람부터",)),
+                "countdown.base_signature": ((r"내가 책임",), (r"내 이름만",), (r"이름마다 손익을 계산",), (r"먼저 적어 두고 싶은 사람",)),
             },
             "black": {
-                "countdown.black_signature": ((r"결과는 내 것",), (r"이름[^.]{0,15}(?:값|가치)",), (r"목소리[^.]{0,20}비용",)),
+                "countdown.black_signature": ((r"결과는 내 것",), (r"얼마를 벌고 얼마를 잃었는지",), (r"먼저 연락할 사람",), (r"돈이 된 순서",)),
             },
             "white": {
-                "countdown.white_signature": ((r"도움[^.]{0,25}지우지", r"도움받은[^.]{0,25}지우지"), (r"책임|자기 몫",), (r"순서|같은 문장|달랐",)),
+                "countdown.white_signature": ((r"책임도 내 몫",), (r"도와준 사람들의 이름을 빼고 싶진 않",), (r"내가 쓴 돈",), (r"내준 시간",)),
             },
         },
         "en": {
             "description": {
-                "countdown.base_signature": ((r"take responsibility",), (r"count the names",), (r"people come first",)),
+                "countdown.base_signature": ((r"take responsibility",), (r"gain or cost beside each name",), (r"before his own",)),
             },
             "black": {
-                "countdown.black_signature": ((r"outcome is mine",), (r"names[^.]{0,35}cost",), (r"voices?[^.]{0,35}cost",)),
+                "countdown.black_signature": ((r"outcome was his",), (r"gains and costs beside each name",), (r"people to call",), (r"order of profit",)),
             },
             "white": {
-                "countdown.white_signature": ((r"without erasing help|not erasing help|help[^.]{0,25}remained visible",), (r"responsibility|his share",), (r"same sentence|order|different",)),
+                "countdown.white_signature": ((r"responsibility",), (r"names of the people who had helped",), (r"cost",), (r"hours they",)),
             },
         },
     }
@@ -3172,13 +3172,13 @@ def _validate_finale_choice_and_chain_contract(
              ["arc_pre_ending_summit_seen", "chapter5_general_summit_1"], ""),
         ),
         "arc_final_countdown": (
-            ("마지막 줄에 내 이름만 쓴다. 선택의 책임까지.",
+            ("내가 결정한 일이니 내 이름으로 서명한다",
              {"mental": 4, "intelligence": 2, "tint": 1},
              ["arc_final_countdown_seen", "final_signature_owned"], "arc_final_week"),
-            ("빌려온 이름까지 계산한다. 목표를 위해 한 번 더.",
+            ("사람마다 내게 득이 됐는지 손해가 됐는지 따져 본다",
              {"investment_skill": 2, "mental": -4, "tint": -2},
              ["arc_final_countdown_seen", "final_signature_collateral"], "arc_final_week"),
-            ("나를 불러 준 이름들을 적는다. 사람부터.",
+            ("함께한 사람들의 이름을 먼저 쓰고 내 이름은 맨 뒤에 쓴다",
              {"mental": 6, "tint": 3},
              ["arc_final_countdown_seen", "final_signature_people"], "arc_final_week"),
         ),
@@ -3199,9 +3199,9 @@ def _validate_finale_choice_and_chain_contract(
             "Walk Gangnam-daero alone, slowly",
         ),
         "arc_final_countdown": (
-            "Sign only his own name, including responsibility for every choice.",
-            "Price even the names he borrowed. Push once more for the goal.",
-            "Write the names of the people who called him back to himself.",
+            "Sign my name and take responsibility for my decisions",
+            "Work out what I gained or lost from each relationship",
+            "Write their names first and mine last",
         ),
         "arc_final_week": (
             "Tell yourself \"you held on,\" then ask them to eat together next week",
@@ -3298,6 +3298,11 @@ def run_finale_mutation_self_test(
         lambda ko, _en: ko["arc_final_countdown"].__setitem__(
             "description", str(ko["arc_final_countdown"]["description"])
             .replace("다섯 해의 마지막 달.", "같은 밤, 같은 방.")))
+    add(
+        "signature space erased", "countdown.signature_space",
+        lambda ko, _en: ko["arc_final_countdown"].__setitem__(
+            "description", str(ko["arc_final_countdown"]["description"])
+            .replace("마지막 장이 비어 있었다", "마지막 장에는 빈 줄 하나만 남았다")))
     add(
         "black route collapsed to base", "countdown.black_signature",
         lambda ko, _en: ko["arc_final_countdown"]["description_if_moral"].__setitem__(

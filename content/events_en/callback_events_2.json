@@ -200,7 +200,7 @@
   {
     "id": "callback_holiday_skipped_rift",
     "title": "Dad's Holiday Call",
-    "description": "Lunar New Year evening.\nA call. It's Dad.\n'You eat?'\nThat was it. Nothing else.",
+    "description": "His father called on Lunar New Year’s evening.\n\n“Have you eaten?”\n\nHe could hear cutlery clinking at the other end.",
     "choices": [
       {
         "text": "\"Yeah, I did. What about you, Dad?\"",

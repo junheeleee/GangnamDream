@@ -304,12 +304,12 @@ CONTRACTS: dict[str, dict[str, Any]] = {
     "arc_jiyeon_father_records": {
         "file": "arc_web_crossbeams.json",
         "required": [
-            "그게 무슨 말이에요.",
-            "저는... 그냥 아빠 회사인 줄 알았어요.",
+            "그게 무슨 말이에요?",
+            "이 기사, 저한테도 보내 줄래요?",
         ],
         "forbidden": [
-            "그게 무슨 말이야.",
-            "나는... 그냥 아빠 회사인 줄 알았어.",
+            "그게 무슨 말이야?",
+            "이 기사, 나한테도 보내 줄래?",
         ],
     },
 }
@@ -331,7 +331,7 @@ ENDING_CONTRACTS: dict[tuple[str, str], dict[str, list[str]]] = {
             "오빠, 아직 안 자?",
             "…뭘 봐, 오빠.",
             "왔네, 오빠.",
-            "오빠가 스스로 나올 사람인 걸 알아서야.",
+            "오빠, 이거 아직도 써?",
         ],
         "forbidden": [
             "자, 오빠?",
@@ -355,7 +355,7 @@ ENDING_CONTRACTS: dict[tuple[str, str], dict[str, list[str]]] = {
             "Still awake, oppa?",
             "What are you looking at, oppa?",
             "You made it, oppa.",
-            "walk out on your own, oppa.",
+            "Do you still use this, oppa?",
         ],
         "forbidden": [
             "You up, oppa?",
@@ -413,7 +413,7 @@ def check_intimate_lines(events: dict, errors: list[str]) -> None:
         ("arc_jiyeon_wedding_night_choice", "text1", "말이 없네."),
         ("arc_jiyeon_wedding_night_choice", "result_text1", "말이 없네."),
         ("arc_jiyeon_verdict_decision", "text1", "미안해."),
-        ("arc_jiyeon_verdict_decision", "result_text2", "지금도 그래."),
+        ("arc_jiyeon_verdict_decision", "result_text2", "난 지금도 너랑 살고 싶어."),
         ("arc_y5_saturday_jiyeon", "result_text1", "살게."),
         ("arc_y5_october_commute", "description", "뛰었어."),
     ):

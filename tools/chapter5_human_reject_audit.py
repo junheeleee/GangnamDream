@@ -1738,8 +1738,8 @@ def validate_remote_and_no_reply(model: AuditModel, errors: list[str]) -> None:
             "en_forbidden": ("A read receipt appeared, followed by",),
         },
         "cb_grace_echo": {
-            "ko_required": ("읽음도 답장도, 확정된 시간도 생기지 않았다", "달력에 약속을 잠그지 않은"),
-            "en_required": ("No read receipt, reply, or confirmed time appeared", "locked no appointment into the calendar"),
+            "ko_required": ("문자는 아직 읽지 않은 상태였다", "답장이 오면 그때 달력에 적기로 했다"),
+            "en_required": ("The message was still unread", "wait for a reply before putting anything on his calendar"),
             "ko_forbidden": ("상대가 고른 한 칸만 달력에 잠갔다",),
             "en_forbidden": ("slot the other person chose into his calendar",),
         },

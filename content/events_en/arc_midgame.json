@@ -1055,15 +1055,15 @@
     },
     "choices": [
       {
-        "text": "He reached out first. To anyone.",
+        "text": "Call someone I haven't spoken to in a while",
         "result_text": "Scrolling through his contacts, {name} pressed a name he had not called in a long time. The other person answered after three rings. They spoke about weather, work, and getting together sometime.\n\nThe call was short. No date was set. Still, the café sounded different after it ended.\n\n{name} finished the cold coffee."
       },
       {
-        "text": "He went out alone and walked to the Han River.",
+        "text": "Leave the café and go for a walk alone",
         "result_text": "{name} left the café without a destination. Four hours had passed by the time alleys and avenues opened onto the Han River. His soles burned; river wind cooled the sweat on his back.\n\nFrom a bench he watched bicycles, strollers, and solitary runners. People who had come together and people who had come alone all faced the same direction beside the water.\n\nThe loneliness had not vanished when he turned home. Seoul was simply wide enough that even walking alone did not reach its end."
       },
       {
-        "text": "He stayed alone. This was part of him too.",
+        "text": "Finish my coffee and go home",
         "result_text": "{name} called no one. He finished the coffee, went home, and started the washing machine. He ate a late lunch while clothes turned behind the glass.\n\nAt first, wasting a day made him restless. As the afternoon leaned toward evening, the feeling quieted. Whether solitude was loneliness or peace changed from one day to the next.\n\nHe stretched his arms out. When the washing machine stopped, the room fell abruptly quiet. As he stood with his lunch bowl, the phone stayed on the table."
       }
     ]
@@ -1352,19 +1352,19 @@
   {
     "id": "arc_y2_hospital_door",
     "title": "The Weekend of the Changwon Hospital Room",
-    "description": "On Friday night, a photo from Mother shows the ward and room number at a Changwon hospital. Dad is still an inpatient, with his discharge to be reviewed Monday afternoon. Dad has sent nothing.\n\nThe KTX screen still offers the first train Saturday and a ticket arriving Monday morning. Going Saturday spends the weekend at the hospital. Going Monday leaves {name}'s own arrival two days later. Sending only money to the hospital account requires no ticket, but it also means not opening the room during this admission.\n\nMother's last line says, “If you're coming, just tell me the date.” {name} puts his ID into a bag, then takes it out again.",
+    "description": "On Friday night, Mother sent a photo showing the ward and room number at Changwon Seongsim Hospital. Father was still there. They'd discuss his discharge again on Monday afternoon.\n\n{name} looked up the KTX to Changwon. The first train on Saturday would get him there that morning. Even if he arrived on Monday morning, he'd still be there for the discussion. If he couldn't go this weekend, he could at least send money for the bill.\n\n“Just tell me what day if you're coming.”\n\n{name} read Mother's text, put his ID in his bag, then took it back out.",
     "choices": [
       {
-        "text": "Buy the first KTX on Saturday and open the hospital-room door this weekend",
-          "result_text": "{name} buys the first KTX seat and sends Mother the arrival time. The open hours on the weekend calendar fill with Changwon travel and hospital visiting time.\n\nWhen he opens the room on Saturday morning, Dad turns from the bed by the window. “You came.” {name} takes the ID and ticket from his pocket and sets them on the bedside cabinet. The time he opened the door during this admission remains with those two objects."
+        "text": "Take the first train Saturday to see Dad",
+          "result_text": "{name} booked the first KTX on Saturday and sent Mother his arrival time.\n\nThat morning, when he opened the door, Father turned his head on the bed by the window.\n“You're here.”\n\n{name} emptied his pockets, setting his ID and train ticket on the bedside cabinet. When he left, he took only his ID."
       },
       {
-        "text": "Buy a Monday-morning arrival ticket and send Mother the date",
-        "result_text": "{name} buys a ticket arriving in Changwon on Monday morning and sends it to Mother. “I'll go straight to the room then,” he writes, adding the exact train number.\n\nMother's read receipt appears, but no reply follows. The hospital door stays closed through the weekend. The screen holds the Monday ticket, the room number, and an arrival postponed by two days."
+        "text": "Book a Monday morning arrival and let Mom know",
+        "result_text": "{name} booked a train that would get him to Changwon on Monday morning.\n\n“Mom, I'll be there Monday morning. I'll go straight to the hospital from the station.”\n\nBy the time he sent the train number, Mother had read his first message. No reply came. He sat at his desk looking at the listing for the first train on Saturday."
       },
       {
-        "text": "Send money toward the hospital bill and say he cannot come during this admission",
-        "result_text": "{name} transfers money to the hospital account Mother sent and writes, “I can't come during this admission.” He does not turn the reason for the money and the reason for his absence into the same sentence.\n\nOnce the transfer receipt is saved, he closes the KTX search. The room number moves higher in Mother's chat. Instead of the hospital door, he holds a receipt bearing the recipient's name and the send time."
+        "text": "Send money for the hospital bill and say I can't come this weekend",
+        "result_text": "{name} sent money to the hospital account Mother had given him. Only after sending the transfer receipt did he add a line beneath it.\n\n“Mom, I can't make it home this weekend.”\n\nWhile he waited for her reply, he closed the KTX booking page."
       }
     ]
   },

@@ -707,11 +707,11 @@
     "zh-TW": "他又在紙上把那些數字加了一遍，連個位都一樣。再按一遍計算機的藉口也沒了。他把紙對摺，夾進本子裡。"
   },
   "echo_arc_endgame_sixmonths_2": {
-    "ko": "비가 들어와 창문을 닫았다. 유리에 비친 방을 보다가, 강남 야경 사진을 보던 그날도 자기가 등진 쪽 풍경은 한 번도 안 봤다는 걸 깨달았다. 몸을 돌렸다. 오늘 입은 옷이 의자에 걸려 있었다.",
-    "en": "Rain came in and he shut the window. Looking at the reflected room, he remembered studying that photo of Gangnam without once looking behind him. He turned. Today’s clothes hung over the chair.",
-    "ja": "雨が吹き込んで窓を閉めた。ガラスに映る部屋を見て、江南の夜景の写真を見た日も背後は一度も見なかったと思った。振り向くと今日着た服が椅子に掛かっていた。",
-    "zh-CN": "雨飘进来，他关了窗。看着玻璃映出的房间，他想起看江南夜景照片那天，也没回头看过身后的风景。他转过身，今天穿过的衣服搭在椅子上。",
-    "zh-TW": "雨飄進來，他關了窗。看著玻璃映出的房間，他想起看江南夜景照片那天，也沒回頭看過身後的風景。他轉過身，今天穿過的衣服搭在椅子上。"
+    "ko": "비가 들이쳐 창문을 닫았다. 유리에 등 뒤의 방이 비쳤다. 강남 야경 사진을 들여다보던 날에도 저 의자에 옷을 벗어 놨던가. 돌아보니 오늘 입었던 옷이 등받이에 걸려 있었다.",
+    "en": "He shut the window against the rain. The glass reflected the room behind him. Had he left his clothes on that chair the night he'd sat looking at the photo of Gangnam? He turned. Today's clothes hung over the back.",
+    "ja": "雨が吹き込んできて窓を閉めた。背後の部屋がガラスに映った。江南の夜景の写真に見入っていた日も、あの椅子に服を掛けていたっけ。振り返ると、今日着た服が背もたれに掛かっていた。",
+    "zh-CN": "雨飘进来，他关上窗。玻璃上映出身后的房间。盯着江南夜景照片看的那天，他也把衣服搭在那把椅子上了吗？回头一看，今天穿的衣服就搭在椅背上。",
+    "zh-TW": "雨飄進來，他關上窗。玻璃上映出身後的房間。盯著江南夜景照片看的那天，他也把衣服掛在那張椅子上嗎？回頭一看，今天穿的衣服就掛在椅背上。"
   },
   "counter_clock_0": {
     "ko": "유리문 손잡이 옆에서 시계 그림 한 귀퉁이가 들떠 있었다. {name}은 문을 열면서 그 귀퉁이를 엄지로 눌러 줬다.",
@@ -735,11 +735,11 @@
     "zh-TW": "上次店員繞過去看的那張鐘，往旁邊挪了一個手掌寬。這次在門外也看得見。"
   },
   "note_arc_temptation_01_0": {
-    "ko": "그날의 시각을 적는다",
-    "en": "Write down the time",
-    "ja": "あの日の時刻を書く",
-    "zh-CN": "记下那天的时间",
-    "zh-TW": "記下那天的時間"
+    "ko": "통장을 빌려 달라는 문자가 온 시각을 적는다",
+    "en": "Write down when the message asking to borrow your bank account came in",
+    "ja": "口座を貸してほしいと連絡が来た時刻を書く",
+    "zh-CN": "记下对方发消息来借银行账户的时间",
+    "zh-TW": "記下對方傳訊息來借銀行帳戶的時間"
   },
   "note_arc_temptation_01_1": {
     "ko": "오늘 쓴 돈부터 적는다",
@@ -749,11 +749,11 @@
     "zh-TW": "先寫今天的開銷"
   },
   "note_arc_temptation_01_2": {
-    "ko": "지난달에 적은 시각 옆에는 금액이 없었다. 이번 달 영수증을 정리하다가 그 빈자리에 손목시계를 잠깐 올려놨다. 오래된 유리 위로 초침이 한 바퀴 돌았다. 그날 얼마였는지는 기억이 안 나도 몇 시였는지는 잊기 어려웠다.",
-    "en": "There was no amount beside the time he’d written last month. Sorting receipts, he set his watch on that empty space. The second hand went around once. The sum was hard to recall. The hour wasn’t.",
-    "ja": "先月書いた時刻の横に金額はなかった。領収書を整理する手を止め、余白に腕時計を置いた。秒針が一周した。金額は思い出せなくても、時刻は忘れそうになかった。",
-    "zh-CN": "上个月记下的时间旁没有金额。整理小票时，他把手表搁在空白处，看秒针转了一圈。那天花了多少已经想不起来，几点钟却忘不掉。",
-    "zh-TW": "上個月記下的時間旁沒有金額。整理收據時，他把手錶放在空白處，看秒針轉了一圈。那天花了多少已想不起來，幾點鐘卻忘不了。"
+    "ko": "지난달 수첩에 ‘새벽 두 시’라고만 적혀 있었다. 통장이랑 체크카드를 한 달만 빌려 달라던 문자였다. 얼마를 준다고 했더라. 새벽 두 시였던 건 또렷한데 액수는 가물가물했다.",
+    "en": "All he’d written last month was “2 a.m.” That was when someone had offered to pay him for a month’s use of his bank account and debit card. He could remember the hour, but how much had they offered?",
+    "ja": "先月の手帳には「午前二時」とだけあった。口座とキャッシュカードを一か月貸してほしいとメッセージが来た時刻だ。何時だったかははっきり覚えているのに、いくら払うと言われたか思い出せなかった。",
+    "zh-CN": "上个月的笔记里只写着“凌晨两点”。那时有人发消息，想花钱借他的银行账户和借记卡用一个月。几点收到的，他记得清清楚楚。对方说给多少钱来着？",
+    "zh-TW": "上個月的筆記裡只寫了「凌晨兩點」。那時有人傳訊息，說想付錢借他的銀行帳戶和金融卡用一個月。幾點收到的，他記得很清楚。對方說要給多少錢來著？"
   },
   "note_arc_temptation_01_3": {
     "ko": "지난달 적은 지출을 다시 보니 맨 아래 한 줄만 품목이 빠져 있었다. 영수증을 뒤져도 알아낼 수 없었다. 그는 오늘 산 물건 옆에 금액보다 먼저 물건 이름을 썼다.",
@@ -763,18 +763,18 @@
     "zh-TW": "上個月的開銷，只有最後一筆沒寫品名。翻過收據也想不起來。今天他先寫下買了什麼，再寫價錢。"
   },
   "note_arc_jaehyuk_02b_favor_0": {
-    "ko": "재혁과 돈 이야기가 없던 일을 적는다",
-    "en": "Recall a day with Jaehyuk before money came up",
-    "ja": "金の話をしなかった日のことを書く",
-    "zh-CN": "记下和 Jaehyuk 没谈钱的一天",
-    "zh-TW": "記下和 Jaehyuk 沒談錢的一天"
+    "ko": "군대에서 재혁이랑 먹던 복숭아 통조림 얘기를 적는다",
+    "en": "Write about the canned peaches you shared with Jaehyuk in the army",
+    "ja": "兵役中にジェヒョクと食べた桃の缶詰のことを書く",
+    "zh-CN": "写下当兵时和 Jaehyuk 一起吃桃罐头的事",
+    "zh-TW": "寫下當兵時和 Jaehyuk 一起吃水蜜桃罐頭的事"
   },
   "note_arc_jaehyuk_02b_favor_1": {
-    "ko": "부탁받기 전에 물을 말을 적는다",
-    "en": "Write what to ask before agreeing",
-    "ja": "頼みを引き受ける前に聞くことを書く",
-    "zh-CN": "写下答应帮忙前要问的话",
-    "zh-TW": "寫下答應幫忙前要問的話"
+    "ko": "재혁이 또 부탁해 오면 뭘 먼저 물어볼지 적는다",
+    "en": "Write down what to ask first if Jaehyuk wants another favor",
+    "ja": "またジェヒョクに頼まれたら、まず何を聞くか書いておく",
+    "zh-CN": "写下 Jaehyuk 再来找自己帮忙时要先问什么",
+    "zh-TW": "寫下 Jaehyuk 再來找自己幫忙時要先問什麼"
   },
   "note_arc_jaehyuk_02b_favor_2": {
     "ko": "군대에서 재혁과 함께 다 먹지 못한 복숭아 통조림. 지난달에는 그 말만 적었다. 오늘은 누가 숟가락을 가지러 갔는지까지 떠올랐다.",
@@ -861,11 +861,11 @@
     "zh-TW": "給本子第一頁旁留白"
   },
   "note_arc_endgame_sixmonths_2": {
-    "ko": "‘그때로 돌아가도?’ 지난달 쓴 질문은 주어도 목적어도 없었다. 그는 마침표를 찍으려다가 물음표만 한 번 더 진하게 그렸다. 마지막 날에 어떤 대답이 나올지는 아직 적고 싶지 않았다.",
-    "en": "“If I went back?” Last month’s question didn’t say where, or to what. His pen hovered, then darkened the question mark. He didn’t want to write the last day’s answer yet.",
-    "ja": "「あの時に戻っても？」先月の問いには何をするか書いていない。句点を打ちかけて、疑問符だけ濃くした。最後の日の答えはまだ書きたくなかった。",
-    "zh-CN": "“如果回到那时候呢？”上个月写的问题没说要回到哪一刻。他提笔想收句，只把问号描重。最后一天怎么答，他还不想写。",
-    "zh-TW": "「如果回到那時候呢？」上個月寫的問題沒說要回到哪一刻。他提筆想收句，只把問號描重。最後一天怎麼答，他還不想寫。"
+    "ko": "지난달 수첩에 ‘그때로 돌아가도?’라고 적어 놨다. 무슨 뜻으로 썼는지 잊어버릴까 봐 뒷말을 마저 적었다.\n‘나는 또 서울에 왔을까?’",
+    "en": "Last month he’d written, “If I could go back…” He finished the question before he forgot what he’d meant.\n“Would I still have come to Seoul?”",
+    "ja": "先月の手帳に「あのときに戻れたら」と書いてあった。何を聞きたかったのか忘れないうちに、続きを書いた。\n「それでも俺はソウルに来ただろうか」",
+    "zh-CN": "上个月他在本子上写了半句：“要是能回到那天……”趁还记得当时想问什么，他把后半句补上了。\n“我还会来首尔吗？”",
+    "zh-TW": "上個月他在本子上寫了半句：「要是能回到那天……」趁還記得當時想問什麼，他把後半句補上了。\n「我還會來首爾嗎？」"
   },
   "note_arc_endgame_sixmonths_3": {
     "ko": "첫 장 맞은편은 여전히 비어 있었다. 첫날 적은 문장은 한쪽 종이에서만 눌러 썼는데, 반대쪽에도 자국이 남아 있었다. 손끝으로 그 자국을 따라가다 수첩을 덮었다.",

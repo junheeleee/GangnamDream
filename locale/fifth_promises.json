@@ -238,11 +238,11 @@
     "zh-TW": "回到家，那句話還在耳邊。你爸當初也該那麼做的。媽媽打來了電話。"
   },
   "ink2": {
-    "ko": "옷걸이에 걸어 놓은 재킷이 한쪽으로 기울었다. 봉투를 꺼내려다 엄마 전화를 받았다.",
-    "en": "His jacket hung crooked on the hanger. He was reaching for the envelope when he took his mother’s call.",
-    "ja": "ハンガーの上着が片方に傾いた。封筒を出そうとして母の電話に出た。",
-    "zh-CN": "外套在衣架上歪向一边。Minjun 正要掏出信封，接到了妈妈的电话。",
-    "zh-TW": "外套在衣架上歪向一邊。Minjun 正要掏出信封，接到了媽媽的電話。"
+    "ko": "집에 와서 외투를 벗자 안주머니에서 종이가 바스락거렸다. 탄원서를 꺼내는데 엄마한테서 전화가 왔다.",
+    "en": "The folded petition rustled in Minjun’s pocket as he took off his coat at home. His mother called as he took it out.",
+    "ja": "家でコートを脱ぐと、内ポケットの嘆願書がかさっと鳴った。取り出したところで母から電話がかかってきた。",
+    "zh-CN": "回到家脱大衣时，内袋里折好的求情书沙沙作响。Minjun 刚把它拿出来，妈妈就打来了电话。",
+    "zh-TW": "回家脫下大衣時，內袋裡摺好的陳情書沙沙作響。Minjun 才把它拿出來，媽媽就打電話來了。"
   },
   "voice": {
     "ko": "“니 감기 들었나? 목소리가 와 그라노.”",
@@ -301,11 +301,11 @@
     "zh-TW": "「他說哪天前得答覆？」\n電話裡傳來翻日曆的聲音。「前一天媽再打給你。」"
   },
   "unheard": {
-    "ko": "그날 녹음을 들었다. 사십 초 동안 아무 소리도 없는 줄 알았는데, 이어폰을 끼니 작게 들렸다.\n“엄마.”\n한 번 더 불렀었다.",
-    "en": "He played the recording. With his earphones in, he heard something in those forty seconds of silence.\n“Mom.”\nHe’d called for her twice.",
-    "ja": "あの晩の録音を聞いた。無音だと思っていた四十秒に、イヤホンをつけるとかすかな声が入っていた。\n「母さん」\nもう一度呼んでいた。",
-    "zh-CN": "他又听了一遍录音。戴上耳机才听见，那四十秒里有很轻的一声。\n“妈。”\n原来他又喊了一遍。",
-    "zh-TW": "他又聽了一遍錄音。戴上耳機才聽見，那四十秒裡有很輕的一聲。\n「媽。」\n原來他又喊了一遍。"
+    "ko": "엄마와 통화를 마치고 혼자 녹음한 파일을 다시 들었다. 처음 사십 초는 아무 말도 못 한 줄 알았다.\n이어폰을 끼고 처음부터 다시 틀자 내 목소리가 작게 들렸다. “엄마.”",
+    "en": "Minjun played the recording he’d made after hanging up. He’d thought he hadn’t said a word for the first forty seconds. With his earphones in, he played it from the start and heard his own voice, barely audible. “Mom.”",
+    "ja": "母との電話を切ったあと、一人で録った音声を聞いた。最初の四十秒は何も言えなかったと思っていた。イヤホンをつけて最初から聞き直すと、かすかに自分の声がした。「母さん」",
+    "zh-CN": "Minjun 又听了一遍跟妈妈通完电话后自己录的那段话。他以为前四十秒自己一个字都没说。戴上耳机从头再放，才听见自己轻轻叫了一声：“妈。”",
+    "zh-TW": "Minjun 又聽了一次掛掉媽媽電話後自己錄的那段話。他以為前四十秒自己一個字都沒說。戴上耳機從頭再放，才聽見自己輕輕叫了一聲：「媽。」"
   },
   "kitchen0": {
     "ko": "“가끔은요. 근데 그때 우리, 싱크대 하나 그리는 데 며칠 걸렸잖아요.”\n“세 번은 지웠죠.”\n“나 그거 한 번 더 해도 돼요?”\n다은이 젓가락 끝으로 식탁 위에 네모를 그렸다. “이번엔 어디부터요?”",
@@ -399,11 +399,11 @@
     "zh-TW": "「沒看什麼。」"
   },
   "voice1": {
-    "ko": "“누가 니 아버지 얘기 하더나? 목소리가 꼭 그때 같다.”",
-    "en": "“Did somebody bring up your dad? You sound just like you did back then.”",
-    "ja": "「誰かお父さんの話でもしたの。あの頃と同じ声だよ」",
-    "zh-CN": "“有人提你爸了？你这声音跟那时候一模一样。”",
-    "zh-TW": "「有人提你爸了？你這聲音跟那時候一模一樣。」"
+    "ko": "“민준아, 와 말이 없노? 무슨 일 있었나?”",
+    "en": "“Minjun, you’re awfully quiet. Did something happen?”",
+    "ja": "「ミンジュン、どうして黙ってるの。何かあった？」",
+    "zh-CN": "“Minjun，怎么不说话？出什么事了？”",
+    "zh-TW": "「Minjun，怎麼不說話？發生什麼事了？」"
   },
   "say1": {
     "ko": "내가 서명을 거절했다고 말한다",
@@ -420,11 +420,11 @@
     "zh-TW": "掛了再自己錄下爸爸那段"
   },
   "sayDone1": {
-    "ko": "“안 된다고 했어요. 근데 그 사람이 아버지는…”\n“잠깐만. 니가 뭐라 캤는지부터 좀 들어 보자.”",
-    "en": "“I said no. But he said Dad…”\n“Wait. Tell me what you said first.”",
-    "ja": "「断ったよ。でもあの人が父さんはって…」\n「待って。あんたが何て言ったか先に聞かせて」",
-    "zh-CN": "“我说不行。可他说爸……”\n“等一下。先让妈听听你是怎么说的。”",
-    "zh-TW": "「我說不行。可是他說爸……」\n「等一下。先讓媽聽聽你是怎麼說的。」"
+    "ko": "“엄마, 오늘 상철 씨가 탄원서에 서명 좀 해 달래서 못 한다고 했어요. 그랬더니 아버지도 그때…”\n“잠깐만. 니가 못 한다 캤다고?”",
+    "en": "“Mom, Sangchul asked me to sign a petition for him today. I told him I couldn’t. Then he said Dad should’ve…”\n“Hang on. You told him no?”",
+    "ja": "「母さん、今日サンチョルさんに嘆願書に署名してくれって頼まれて、断ったんだ。そしたら父さんもあのとき……」\n「ちょっと待って。あんた、断ったの？」",
+    "zh-CN": "“妈，今天 Sangchul 找我在求情书上签字。我说我不能签。他就说，当年爸也该……”\n“等等，你跟他说不签了？”",
+    "zh-TW": "「媽，今天 Sangchul 找我在陳情書上簽名。我說我不能簽。他就說，當年爸也該……」\n「等等，你跟他說你不簽了？」"
   },
   "keepDone1": {
     "ko": "녹음을 켠 지 사십 초가 지나서야 그 사람 말을 그대로 옮겼다. 아버지 흉내를 내는 것 같아서 다시 듣지는 못했다.",
@@ -434,18 +434,18 @@
     "zh-TW": "錄了四十秒他才複述出那人的原話。聽著像在學爸爸說話，他沒敢重播。"
   },
   "voice2": {
-    "ko": "“내일 저녁에 전화해도 되나?”\n봉투를 식탁에 올려놓자 안에서 펜이 굴렀다.",
-    "en": "“Can I call tomorrow evening?”\nA pen rolled inside the envelope as he put it on the table.",
-    "ja": "「明日の晩、電話してもいい？」\n食卓に置いた封筒の中でペンが転がった。",
-    "zh-CN": "“明晚能给你打电话吗？”\n信封放上桌，里面的笔滚了一下。",
-    "zh-TW": "「明晚能打給你嗎？」\n信封放上桌，裡面的筆滾了一下。"
+    "ko": "“내일 저녁에 전화해도 되나?”\n민준은 탄원서를 무릎에 올려놓고 접힌 자리를 손바닥으로 폈다.",
+    "en": "“Can I call you tomorrow evening?”\nMinjun laid the petition on his lap and smoothed out the creases with his palm.",
+    "ja": "「明日の晩に電話してもいい？」\nミンジュンは嘆願書を膝にのせ、手のひらで折り目を伸ばした。",
+    "zh-CN": "“明天晚上给你打电话行吗？”\nMinjun 把求情书摊在膝上，用手掌抚平折痕。",
+    "zh-TW": "「明天晚上打給你好嗎？」\nMinjun 把陳情書攤在膝上，用手掌撫平摺痕。"
   },
   "say2": {
-    "ko": "아직 답을 못 한 탄원서 얘기를 한다",
-    "en": "Explain why he hasn’t answered the petition",
-    "ja": "嘆願書の返事を保留したと話す",
-    "zh-CN": "说起还没答复的请愿书",
-    "zh-TW": "說起還沒答覆的陳情書"
+    "ko": "탄원서에 서명할지 아직 못 정했다고 말한다",
+    "en": "Tell Mom you haven’t decided whether to sign",
+    "ja": "嘆願書に署名するかまだ決めていないと話す",
+    "zh-CN": "告诉妈妈还没决定要不要在求情书上签字",
+    "zh-TW": "告訴媽媽還沒決定要不要在陳情書上簽名"
   },
   "keep2": {
     "ko": "내일 통화하기로 하고 할 말을 녹음해 본다",
@@ -455,11 +455,11 @@
     "zh-TW": "約好明天再聊，先錄下想說的話"
   },
   "sayDone2": {
-    "ko": "“엄마, 제가 결정하기 전에 한 번만 같이 읽어 주실래요?”\n“지금 읽어도 된다. 안경 옆에 있다.”",
-    "en": "“Mom, could you read it with me before I decide?”\n“Now’s fine. My glasses are right here.”",
-    "ja": "「決める前に一緒に読んでくれる？」\n「今でもいいよ。眼鏡もここにあるし」",
-    "zh-CN": "“妈，我决定之前，能陪我读一遍吗？”\n“现在就行。眼镜在手边呢。”",
-    "zh-TW": "「媽，我決定之前，能陪我讀一遍嗎？」\n「現在就行。眼鏡就在旁邊。」"
+    "ko": "“엄마, 제가 탄원서 읽어 볼 테니까 한번 들어 봐 주세요. 이거 서명해도 될지 모르겠어요.”\n“그래, 읽어 봐라. 엄마 듣고 있다.”",
+    "en": "“Mom, can I read you this petition? I don’t know if I should sign it.”\n“Go ahead, honey. I’m listening.”",
+    "ja": "「母さん、嘆願書を読むから聞いてくれる？　署名していいかわからないんだ」\n「うん、読んでごらん。聞いてるよ」",
+    "zh-CN": "“妈，我把这份求情书念给你听听行吗？我拿不准该不该签。”\n“念吧，妈听着呢。”",
+    "zh-TW": "「媽，我把這份陳情書唸給妳聽好嗎？我不知道該不該簽。」\n「唸吧，媽聽著呢。」"
   },
   "keepDone2": {
     "ko": "녹음 시간이 사십 초를 넘겼다. “엄마, 저 아직 이름 안 썼어요.”\n그 말부터 해 두면 엄마도 놀라지 않을 것 같았다.",

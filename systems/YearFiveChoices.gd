@@ -124,6 +124,8 @@ static func quoted_choice(event: Dictionary, idx: int, original: String) -> Stri
 
 static func description(id: String, original: String) -> String:
 	const AFTER := preload("res://systems/AfterChoice.gd")
+	if id in [AFTER.LATE.NIGHT, AFTER.LATE.CROSSING] or id in AFTER.LATE.FINAL_LETTERS:
+		return AFTER.LATE.opening(id,original,GameState.flags.get(AFTER.BOOK,{}))
 	var spec: Dictionary = GameState.CAREER_CONTRACT.STORY.data
 	if id in [spec.offer, spec.execution, AFTER.FIFTH.YEAR.PETITION]:
 		return AFTER.FIFTH.description(id, original, GameState.flags.get(AFTER.BOOK, {}))
@@ -159,6 +161,9 @@ static func description(id: String, original: String) -> String:
 
 
 static func result(id: String, idx: int, original: String) -> String:
+	const LATE := preload("res://systems/LateChoices.gd")
+	if idx in [0,1,2] and id in [LATE.NIGHT,LATE.CROSSING]:
+		return LATE.line(("nightAnswer" if id == LATE.NIGHT else "crossAnswer") + str(idx))
 	if id == "recovery_relapse_test" and idx == 1:
 		return line("run_slip" if SETTLEMENT.ran(GameState.flags) else "pen_slip")
 	if id == "recovery_one_month_clean" and SETTLEMENT.ran(GameState.flags):
