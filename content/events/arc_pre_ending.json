@@ -2442,6 +2442,7 @@
     "title": "탄원서 한 장",
     "background": "cafe",
     "portrait": "sangchul_serious",
+    "portrait_reveal_paragraph": 1,
     "category": "story",
     "rarity": "story",
     "weight": 0,

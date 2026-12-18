@@ -4,6 +4,7 @@
     "title": "몇 분 남았나",
     "background": "park_bench_day",
     "portrait": "daeun_amusement",
+    "portrait_reveal_paragraph": 3,
     "category": "story",
     "rarity": "uncommon",
     "weight": 1.0,

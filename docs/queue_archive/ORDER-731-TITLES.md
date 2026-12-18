@@ -635,3 +635,5 @@
 ### 12월 18일 · 서울행 열차와 그 뒤의 선택
 
 [~] 2순위 후속. 174주 전화와 177주 회상, 180주 새벽의 계획, 229주 탄원서와 다은 회상을 대조한다. 다섯 언어의 content/events*/{arc_drama,arc_midgame,arc_pre_ending,callback_events_39}.json, locale/late_choices.json, 필요하면 systems/{LateChoices,LifePaths}.gd, locale/life_paths.json, autoloads/EventManager.gd와 tools/{StoryBackgroundContextCheck,AfterChoiceCheck}.gd, content/meta/{scene_presuppositions,full_game_localization,release_content_inventory}.json, docs/CONTENT_RATING_INVENTORY.md, tools/full_game_volume_baseline.json 및 이 기록과 CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/queue_active/ORDER-846.md의 진행 링크가 범위다. 옛 선택 번호, 지원하는 저장과 효과를 보존하고 전화 전후·대화 중단·결과 복원과 10유형 완주를 확인한다.
+
+[~] 실화면 후속. 1280×800 다섯 언어에서 두 사람이 도착 전부터 보였고 174주 번호 선택 전부터 ‘연결 중’이 켜졌다. 앞에서 밝힌 장면 두 파일에 등장 문단을 지정하고, scenes/StoryMode.gd의 174주 표시와 tools/StoryBackgroundContextCheck.gd의 표시 시점 검사를 추가로 맡는다. 선택 전·거절·실제로 걸 때·연결 뒤·복원 시점의 표시를 대조한다.
