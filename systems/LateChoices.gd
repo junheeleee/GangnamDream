@@ -255,7 +255,7 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 			var south := _past(book,155)
 			var signaled := _read("arc_y4_body_witness_hyunsu",164,164,3)
 			if south.get("branch")=="south" and _south() and signaled >= 0:
-				return _prompt(week,"ring",["signal"+str(signaled),"southBack"+str(int(south.pick))])
+				return _prompt(week,"ring",["southBack"+str(int(south.pick)),"signal"+str(signaled)])
 		171: return _hour(book)
 		177:
 			var call := train_reply()

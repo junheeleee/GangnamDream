@@ -211,6 +211,63 @@ static func _library(book: Dictionary, extra := "") -> Dictionary:
 	return _scene("place", [extra, "place", walk, "place_end"], "library")
 
 
+# The clinic and Daeun share the same middle slot. It belongs to the
+# Saturday the player actually saw, even if they have a different partner now.
+const PROMISE := "arc_y4_three_promises"
+const REPAIR := "arc_36_unexpected_hand"
+const NIGHT := "arc_y4_body_witness"
+
+
+static func _kept_promise() -> String:
+	var clinic := LATE._read(PROMISE + "_deal_only", 153, 153, 3)
+	var date := LATE._read(PROMISE, 153, 153, 3)
+	if (clinic < 0) == (date < 0): return ""
+	return ["ward", "clinic" if clinic >= 0 else "date", "deal"][maxi(clinic, date)]
+
+
+static func _rescheduled_appointment() -> String:
+	var kept := _kept_promise()
+	if kept.is_empty(): return ""
+	var missed := "saturday_date" if LATE._read(PROMISE, 153, 153, 3) >= 0 else "saturday_clinic"
+	var memory := ""
+	for suffix in ["_person_deal", "_father_deal", ""]:
+		var choice := LATE._read(REPAIR + suffix, 157, 157, 2)
+		if choice < 0: continue
+		if memory != "": return ""
+		match suffix:
+			"_person_deal" when kept == "ward":
+				memory = missed if choice == 0 else "saturday_deal"
+			"_father_deal" when kept in ["date", "clinic"]:
+				memory = "saturday_ward" if choice == 0 else "saturday_deal"
+			"" when kept == "deal":
+				memory = "saturday_ward" if choice == 0 else missed
+			_: return ""
+	return memory
+
+
+# Only Daeun was at the door. The late-night call from Busan is video,
+# and on the solo route Hyunsu first hears about it a week later.
+static func _night_record() -> Dictionary:
+	const CALLERS := {"":"signal_d", "_hyunsu":"signal_h", "_jiyeon":"signal_j"}
+	var night := {}
+	for suffix in CALLERS:
+		var choice := LATE._read(NIGHT + suffix, 164, 164, 3)
+		if choice < 0: continue
+		if not night.is_empty(): return {}
+		night = {"caller":CALLERS[suffix], "choice":choice}
+	return night
+
+
+static func _signal() -> Dictionary:
+	var night := _night_record()
+	if night.is_empty(): return {}
+	var caller: String = night.caller
+	var moment := "signal_" if caller == "signal_h" else caller
+	var day := _scene("signal", ["signal", moment + str(night.choice), caller, "signal_end"], "convenience_night")
+	day.caller = caller
+	return day
+
+
 static func _day(week: int, book: Dictionary) -> Dictionary:
 	match week:
 		49:
@@ -302,13 +359,8 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 				return _scene("hold", ["hold", _part("outside", "hold_chair", "hold_door"),
 					"hold_end"], "sinchon_bus_stop_distant_bus_night")
 		154:
-			var choice := pick("arc_y4_three_promises_deal_only")
-			var middle := "clinic"
-			if choice < 0:
-				choice = pick("arc_y4_three_promises")
-				middle = "date"
-			if choice in [0, 1, 2]:
-				var memory: String = ["ward", middle, "deal"][choice]
+			var memory := _kept_promise()
+			if memory != "":
 				return _scene("saturday", ["saturday", memory, "saturday_end"], "street_day", {
 					"clinic": "hospital_night_intake_w164", "date": "convenience_afternoon_exterior",
 					"deal": "meeting", "ward": "park_bench_day"})
@@ -320,14 +372,16 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 			if walk != "":
 				return _scene("walkback", [walk, "walkback_end",
 					_memory(book, "walk", 149, "walk_pair", "walk_seat")], "park_bench_day")
-		163, 176, 179, 215, 219:
-			return FOUR.scene(week, GameState.flags.get(BOOK, {}))
+		163:
+			var plan := FOUR.scene(week, book)
+			if not plan.is_empty():
+				var repair := _rescheduled_appointment()
+				if repair != "": plan.text = text(repair) + "\n\n" + plan.text
+			return plan
+		176, 179, 215, 219:
+			return FOUR.scene(week, book)
 		165:
-			for suffix in ["", "_hyunsu", "_jiyeon"]:
-				var visit := pick("arc_y4_body_witness" + suffix)
-				if visit not in [0, 1, 2]: continue
-				var witness := "signal_d" if suffix == "" else ("signal_j" if suffix == "_jiyeon" else "signal_h")
-				return _scene("signal", ["signal", "signal_" + str(visit), witness, "signal_end"], "convenience_night")
+			return _signal()
 		168:
 			var dinner := pick("arc_y4_family_table_missed")
 			if dinner in [0, 1, 2]:
@@ -593,8 +647,10 @@ static func commit(week: int, key: String, option: int) -> String:
 		next = THREAD.result(day, option, record)
 	elif key in [FOUR.PLAN, FOUR.ACT, FOUR.RETURN]:
 		next = FOUR.result(day, option, record)
+	elif key == "signal":
+		next = _words(["signal_" + str(option) + "r", day.caller + str(option) + "r"])
 	elif not silent:
-		var suffix := "r" if key in ["other", "meal", "keys", "outside", "fine", "signal", "walk"] else ""
+		var suffix := "r" if key in ["other", "meal", "keys", "outside", "fine", "walk"] else ""
 		next = text(key + "_" + str(option) + suffix)
 		if key == "window":
 			next += "\n\n" + text("window_expenses" if pick(PITCH) == 2 else "window_copy")
@@ -628,7 +684,8 @@ static func opening(page: String, ending: String) -> Dictionary:
 	if key == "tune":
 		if pick("arc_daeun_wedding_night_choice") == 0:
 			return {"line": text("tuneNight" + str(answer(key))), "place": HOME, "title": text("tuneNight")}
-		if pick("arc_y4_body_witness") >= 0 and answer("signal") >= 0:
+		if FIFTH._choice(GameState.flags.get(BOOK, {}), "signal", 165) >= 0 \
+				and _night_record().get("caller") == "signal_d":
 			return {"line": text("tuneTogether" + str(answer(key))), "place": HOME, "title": text("tuneTogether")}
 	var bg := "park_bench_day" if key == "tune" and answer(key) == 1 else HOME
 	if key == "counter": bg = "library"

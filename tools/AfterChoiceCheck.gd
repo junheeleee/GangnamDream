@@ -31,6 +31,7 @@ func _ready() -> void:
 	_night_calls()
 	_jiyeon_week()
 	_continuity()
+	_saturday_and_bell()
 	_promises()
 	_routes()
 	_work()
@@ -156,6 +157,67 @@ func _continuity() -> void:
 	_expect(AFTER.opening("jiyeonEnd0", "jiyeon_man").is_empty(), "other partner")
 	GameState.flags.daeun_divorced = true
 	_expect(AFTER.opening("daeunEnd0", "with_daeun").is_empty(), "former partner")
+
+
+func _saturday_and_bell() -> void:
+	const A := AFTER
+	const REPAIRS := ["_person_deal", "_father_deal", ""]
+	const CALLERS := {"_hyunsu":"signal_h", "":"signal_d", "_jiyeon":"signal_j"}
+	var language := LocaleManager.language
+	for lang in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(lang)
+		for family in [A.PROMISE, A.PROMISE + "_deal_only"]:
+			var missed := "saturday_date" if family == A.PROMISE else "saturday_clinic"
+			var memories := [[missed,"saturday_deal"], ["saturday_ward","saturday_deal"], ["saturday_ward",missed]]
+			for kept in 3:
+				for answer in 2:
+					GameState.start_new_game()
+					GameState.turn = 154
+					GameState.event_log = [_applied(family,153,kept)]
+					_expect(A.commit(154,"saturday",answer) == A.text("saturday_"+str(answer)), "Saturday reply")
+					GameState.turn = 163
+					var plan := A.FOUR.line("hour" if answer == 0 else "day")
+					_expect(A.scene(163).get("text") == plan, "invented appointment")
+					GameState.event_log.append(_applied(A.REPAIR + REPAIRS[kept],157,answer))
+					GameState.flags[A.BOOK] = JSON.parse_string(JSON.stringify(GameState.flags[A.BOOK]))
+					var expected := A.text(memories[kept][answer]) + "\n\n" + plan
+					_expect(A.scene(163).get("text") == expected, "repair " + family + str(kept) + lang)
+					GameState.event_log.append(_applied(A.REPAIR + REPAIRS[(kept+1)%3],157,answer))
+					_expect(A.scene(163).get("text") == plan, "contradictory appointment")
+		for suffix in CALLERS:
+			var caller: String = CALLERS[suffix]
+			for visit in 3:
+				for answer in 2:
+					GameState.start_new_game()
+					GameState.flags.arc_intro_hyunsu_seen = true
+					GameState.turn = 165
+					GameState.event_log = [_applied(A.NIGHT + suffix,164,visit)]
+					var key := ("signal_" if suffix == "_hyunsu" else caller) + str(visit)
+					var day := A.scene(165)
+					_expect(day.get("text") == A._words(["signal",key,caller,"signal_end"]), "wrong night "+key+lang)
+					var before := [GameState.money, GameState.health, GameState.mental]
+					var tail := str(answer) + "r"
+					_expect(A.commit(165,"signal",answer) == A._words(["signal_"+tail,caller+tail]), "wrong call "+caller)
+					_expect(A.commit(165,"signal",answer).is_empty() and A.scene(165).is_empty(), "double call")
+					_expect(before == [GameState.money, GameState.health, GameState.mental], "night replay charged")
+					GameState.turn = 240
+					GameState.flags[A.BOOK].tune = {"week":233,"pick":answer}
+					GameState.flags[A.BOOK] = JSON.parse_string(JSON.stringify(GameState.flags[A.BOOK]))
+					var opening := A.opening("daeunEnd0", "with_daeun")
+					var line := "tuneTogether" if suffix == "" else "tuneOpen"
+					_expect(opening.get("line") == A.text(line+str(answer)), "wrong doorbell "+caller)
+					GameState.flags[A.BOOK].signal.week = 166
+					_expect(A.opening("daeunEnd0","with_daeun").get("line") == A.text("tuneOpen"+str(answer)), "wrong week")
+	GameState.start_new_game()
+	for week in [154,165]:
+		GameState.turn = week
+		var source := A.PROMISE if week == 154 else A.NIGHT
+		var other := "_deal_only" if week == 154 else "_hyunsu"
+		for row in [[], [_applied(source,week-2,1)], [_applied(source,week+1,1)], [_applied(source,week-1,3)],
+				[_applied(source,week-1,0), _applied(source+other,week-1,1)]]:
+			GameState.event_log.assign(row)
+			_expect(A.scene(week).is_empty(), "unearned memory "+str(week))
+	LocaleManager.set_language(language)
 
 
 func _promises() -> void:

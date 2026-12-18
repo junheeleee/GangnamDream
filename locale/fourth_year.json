@@ -1,17 +1,17 @@
 {
   "hour": {
-    "ko": "토요일 한 시간만 내겠다고 답했던 대화가 휴대폰에 남아 있었다. 그 뒤로 민준은 약속을 잡을 때 끝나는 시각도 같이 적었다. 이번 주엔 저녁 여섯 시부터 일곱 시까지 비었다.",
-    "en": "Minjun still had the text where he'd offered just one hour on Saturday. Since then he'd put an end time on his plans. This week he had six to seven free.",
-    "ja": "土曜なら一時間だけ、と返したメッセージが残っていた。あれからミンジュンは予定に終わりの時刻も書いている。今週は夕方の六時から七時が空いた。",
-    "zh-CN": "手机里还留着那条回复，说周六只能抽出一小时。从那以后，Minjun记日程也写上了结束时间。这周傍晚六点到七点有空。",
-    "zh-TW": "手機裡還留著那則回覆，說週六只能抽出一小時。從那以後，Minjun排行程也會寫下結束時間。這週傍晚六點到七點有空。"
+    "ko": "토요일엔 한 시간만 된다고 답한 문자가 남아 있었다. 몇 시부터 몇 시까지인지도 적어 뒀다. 이번 토요일엔 저녁 여섯 시부터 일곱 시까지 비어 있다.",
+    "en": "He found the text where he’d offered an hour on a Saturday. He’d given both a start and an end time. This Saturday he was free from six to seven in the evening.",
+    "ja": "土曜に一時間ならと返したメッセージも見つけた。始まりと終わりの時刻が両方書いてあった。今度の土曜は夕方六時から七時まで空いている。",
+    "zh-CN": "他还翻到一条自己发的消息，说周六能抽出一小时，几点开始、几点结束都写了。这周六晚上六点到七点正好有空。",
+    "zh-TW": "他還翻到一則自己傳的訊息，說週六能空出一小時，幾點開始、幾點結束都寫了。這週六晚上六點到七點剛好有空。"
   },
   "day": {
-    "ko": "달력을 넘기다 하루 종일 ‘김민준’이라고만 적힌 날을 찾았다. 그날 몇 시에 일어났더라. 민준은 이번 토요일에도 자기 이름을 썼다. 저녁엔 뭘 할까.",
-    "en": "He came across a whole day marked just “Kim Minjun.” How late had he slept that day? He put his name down for this Saturday too. What would he do that evening?",
-    "ja": "予定表に一日中「キム・ミンジュン」とだけ書いた日があった。あの日、何時に起きたっけ。今度の土曜にも自分の名前を書いた。夜は何をしよう。",
-    "zh-CN": "日历上有一天只写着Kim Minjun三个字。那天睡到了几点来着？他在这周六也写上了自己的名字。晚上做点什么呢？",
-    "zh-TW": "行事曆上有一天只寫著Kim Minjun三個字。那天睡到了幾點來著？他在這週六也寫上了自己的名字。晚上做點什麼呢？"
+    "ko": "토요일 일정에 ‘김민준’만 달랑 적힌 날이 있었다. 눈을 뜨니 거의 점심때였지. 민준은 이번 토요일에도 자기 이름을 썼다. 저녁엔 뭘 할까.",
+    "en": "One Saturday had just his name on it. Kim Minjun. He’d slept till nearly lunchtime. He put his name down for this Saturday too. What did he feel like doing that evening?",
+    "ja": "土曜日の予定が「キム・ミンジュン」だけの日もあった。起きたらもう昼近くだったっけ。今度の土曜にも自分の名前を入れた。夜は何をしよう。",
+    "zh-CN": "有个周六只填了自己的名字，Kim Minjun。那天一觉睡到快中午。他在这周六也填上了自己的名字。晚上做点什么呢？",
+    "zh-TW": "有個週六只填了自己的名字，Kim Minjun。那天一覺睡到快中午。他在這週六也填上自己的名字。晚上做點什麼呢？"
   },
   "trade": {
     "ko": "매도 내역 두 건을 나란히 띄운다",
