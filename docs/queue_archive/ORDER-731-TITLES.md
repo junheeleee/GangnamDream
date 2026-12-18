@@ -897,6 +897,12 @@
 - 5언어로 외출 8종을 키보드와 패드 모의 입력으로 다시 확인했다. 준비한 사건에서 연락한 경우와 지나친 경우, 저장 후 이어하기, 첫해 미노출을 대조했다. 960×600 창의 문자·답장·재방문도 5언어로 확인했다. 로컬 build/dates731/coffee의 first, passPad, passKey, five.log, impact.log와 en.log를 참조한다.
 - 다음 시작점은 111주 서울역이다. 지연과 주고받는 말을 ‘김민준 · 속마음’으로 표시하는 화면이 동행 여부 두 경우에 찍혔다. profileShots/ko/ticket-acted.png와 ticket-skipped.png에서 시작해, 실제로 표시된 본문과 페이지 번호가 맞는지부터 확인한다. 병원과 다른 약속의 시점·화자도 확인한다.
 
-### 2026-12-18 · 서울역의 말과 속마음
+### 2026-12-18 · 서울역의 말과 속마음, 현수와 국밥집에서
 
-[~] 착수 — 만지는 파일: scenes/StoryMode.gd, scenes/ui/{SeoulDateView,FreeActivities}.gd, tools/{LaterOutings,StoryNameplate,StoryPresence,SeoulDate}Check.gd, locale/later_outings.json, docs/{UI_ART_DIRECTION,WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846,queue_archive/ORDER-731-TITLES}.md, CLAUDE.md. 지연을 배웅하는 세 선택과 문자로 답하는 세 선택, 다른 독백 뒤의 화자·재개·언어 전환, 외출의 동석과 말투, 다은의 서울 초상 하단을 확인한다. 본문과 맞지 않는 표시와 문구를 고친다. 분기·연애 전환 시점·저장·경제는 유지한다.
+[x] 확인 — 만지는 파일: scenes/StoryMode.gd, scenes/ui/SeoulDateView.gd, tools/{LaterOutings,StoryPresence,SeoulDate}Check.gd, locale/later_outings.json, docs/{UI_ART_DIRECTION,WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846,queue_archive/ORDER-731-TITLES}.md, CLAUDE.md. 지연을 배웅하는 세 선택과 문자로 답하는 세 선택, 다른 독백 뒤의 화자·재개·언어 전환, 외출의 동석과 말투, 다은의 서울 초상 하단을 확인한다. 본문과 맞지 않는 표시와 문구를 고친다. 분기·연애 전환 시점·저장·경제는 유지한다.
+
+- 2acc4ea21. 선택지를 저장하면 마지막 독백 페이지를 가리켜 결과 첫 줄에도 속마음 이름표가 남았다. 여덟 사건에서 바로 선택한 화면과 불러온 화면을 비교해 네 사건에서 재현했다. 111주 역에 간 판은 대화와 서술이 섞인 결과에 한 사람의 이름을 붙이지 않는다. 가지 않은 판은 지연이 보낸 문자와 주인공의 답장을 구별한다. 독백은 유지했다. 105주 재혁에게 계산을 물어본 뒤에도 검색할 때는 집으로 전환한다.
+- 9da781e02. 다은과 지연의 서울 데이트 첫 화면과 의상 미리보기에서 초상 하단을 설명 칸 뒤로 2px 넣었다. 서울 데이트 330조건, 월말 저장과 별도 조건에서 화면 63장을 기록했다.
+- a6a6602c4, eabfa906e. 209주 국밥집에서 명함을 제외한 상반신을 서 있는 인물의 폭에 맞추느라 얼굴이 내려갔다. 회계법인과 공무원은 잘라 쓰는 범위에 맞춰 눈높이를 맞췄다. 첫 재회의 명함과 공무원 명찰은 남겼다. 선택할 때는 대화창이 내려간 자리에 공통 먹색을 깔아 재킷 끝을 가렸다. 국밥집 위치를 보낸 일과 현수가 맞은편 의자를 비우는 동작을 다섯 언어로 고쳤다.
+- 48주 저장에서 준비한 외출 8종을 5언어로 패드·키보드 각각 자동 입력했다. 한국어 국밥집은 두 직업을 1280×800과 960×600에서 대화·선택까지 확인했다. 첫 재회와 연락 10조건을 별도로 띄웠다. 강제로 연 현수의 사본 전달·카페·정류장은 event_lifecycle.json의 author_only_event_ids에 있어 플레이 결과에서 제외했다. 실기 패드나 5년 재완주 결과는 아니다.
+- 근거는 로컬 build/voice731의 oldgroup·fixedgroup, fixed, live, five.log, final·finalSmall, calls, impact.log, hyun·ink·docs의 영향 검사 기록이다. 다음은 실제로 나오는 밤 통화의 집 배경과 병원 동행의 글·복장·동작을 대조한다.

@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [서울·커피](queue_archive/ORDER-731-TITLES.md) `6a75eb845`.
+- [화자·현수](queue_archive/ORDER-731-TITLES.md) `eabfa906e`.
 
 ## 2026-12-17
 
