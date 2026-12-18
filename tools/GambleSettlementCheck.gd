@@ -185,8 +185,29 @@ func _check_ending() -> void:
 	var source := FileAccess.get_file_as_string("res://scenes/MainGame.gd")
 	_expect(source.contains("_ending_data = _gamble_ending_display(EndingSystem.get_ending(ending_id))"),
 		"the ending screen does not use the gambling display")
-	_expect(source.contains("lines.append_array(GAMBLE_SETTLEMENT.aftermath(GameState.flags))"),
-		"the aftermath page does not read the settlement")
+
+
+func _check_aftermath_page(flags: Dictionary) -> void:
+	var mg: Node = load("res://scenes/MainGame.gd").new()
+	var expected := SET.aftermath(flags)
+	var original := GameState.flags
+	for earned in [true, false]:
+		GameState.flags = _receipts([])
+		if earned:
+			GameState.flags.merge(flags, true)
+		for compact in [true, false]:
+			var page := VBoxContainer.new()
+			mg.call("_ending_cast_epilogue", page, "ordinary_life", compact)
+			var shown: Array[String] = []
+			for label in page.find_children("*", "Label", true, false):
+				shown.append((label as Label).text)
+			for memory in expected:
+				var text := str(mg.call("_ending_plain_text", memory))
+				_expect(shown.count(text) == int(earned),
+					"settlement memory count differs (earned=%s compact=%s): %s" % [earned, compact, text])
+			page.free()
+	GameState.flags = original
+	mg.free()
 
 
 func _check_aftermath() -> void:
@@ -198,6 +219,7 @@ func _check_aftermath() -> void:
 	_expect(bool(flags.get(SET.YOON_LENT_FLAG, false)) and bool(flags.get(SET.HAN_QUIT_FLAG, false)),
 		"the regulars' leaving is not a plain flag")
 	_expect(SET.aftermath(flags).size() == 4, "the aftermath does not read the regulars")
+	_check_aftermath_page(flags)
 	const HW := preload("res://systems/HorseWorld.gd")
 	var world := {}
 	var runners := [{"rid": 0, "name_id": 0, "odds": 4.5}, {"rid": 1, "name_id": 5, "odds": 3.5},
