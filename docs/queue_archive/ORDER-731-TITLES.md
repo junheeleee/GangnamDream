@@ -927,3 +927,7 @@
 - 번역 수량 판정은 검토된 문구의 줄표 자리에서만 쉼표·마침표·말줄임표·띄어쓰기 등을 허용한다. 숫자·단위·부호 및 실제 번역 원장의 해시 검증은 유지한다. 제보 15건 중 현재 원문 13건과 병합 전 kx_street_food에서 재현했다. arc_spec_found는 이미 통과했다. 병합 후보의 13개 사건 20개 문구에 원문 및 네 가지 변경을 적용해 일본어·중국어 간체·번체 300개 조합을 통과했다. 새로 검수한 문구도 원장 재수락은 필요하다.
 - 다음 체험판 갱신 때 계약과 함께 다룰 장면은 arc_father_quiet_call, arc_intro_03_sns, arc_jiyeon_01_crash, cafe_bluff_01, cafe_listen_01, cafe_peek_01, cafe_talk_01이다. 이 7개에 남은 줄표는 25곳이다. 이번에 체험판을 배포하거나 보호를 풀지 않았다.
 - 로컬 근거는 build/call731의 pr-run, pr-ci, scope-pr.txt, combined.log, follow, long, game, second, lang, last-locale, final-check다. 동시에 원고를 편집해 실패한 카지노 검사도 파일을 고정한 뒤 재실행했다. 다음은 병합 후 main 전체 CI 확인과 서울 자유시간·연애의 회상·보상·장소 정합성이다.
+
+### 2026-12-18 · 중국어 인명
+
+[~] 착수 — 만지는 파일: content/{events_zh-*/**,endings_zh-*.json,meta/*localiz*.json}, locale/*.json 중 간체·번체, autoloads/*.gd, systems/*.gd, scenes/**/*.gd의 중국어 이름·기본값, tools/의 중국어·이름·다국어·보호 계약 검사와 자체 검사, 관련 생성물, docs/{I18N_GLOSSARY,WORK_LOG,CODEX_QUEUE,queue_archive/ORDER-731-TITLES}.md, CLAUDE.md. 28bcd7986 기준으로 한자 표기, 원장, 글꼴과 이름표·기록·엔딩을 함께 확인한다. 사용자 이름과 한·일·영 문구를 보존한다.
