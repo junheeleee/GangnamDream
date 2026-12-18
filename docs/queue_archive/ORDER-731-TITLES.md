@@ -646,3 +646,7 @@
 - 같은 입력 열 판의 선택·주별 수치·엔딩·칭호와 업적은 일치했다. 여섯 쪽 후일담 중 두 판에서 바뀐 것은 회상 제목 ‘서울로 가는 23초’가 ‘23초가 지나고’로 바뀐 것뿐이다. 공통 문장 글자 비중 중앙값은 4년 차 60.65%에서 60.3%, 5년 차 51.37%에서 51.22%다. 사람이 느끼는 여운이나 엔딩의 다양성이 늘었다는 증거는 아니다.
 - build/ktx731의 evidence.log, receipt_delta, test.log, final, pages, metrics, controlled, match, skip, Check.hSG4wX, Legacy.jpfa4z, StoryBackgroundContextCheck.fDtUX8와 views·reveal·ringing 참조. 관련 검사 23개, 5언어 본문·선택·결과 75조건, 이전 원고를 주입한 결과 복원 40조건, 1280×800에서 등장과 통화 시점 별도 확인. 초상 등장 변경 뒤 배포 목록 지문 불일치는 원장·보고서 재생성 후 release_rechecked에서 통과했다. 일부 격리 검사 종료 시 Godot 객체 잔존 경고는 남아 있다. 전체 144개 영향 검사를 로컬에서 완주한 것은 아니다.
 - 후속은 175주 열차와 서울역의 시간 순서, 204주 공통 선택 결과와 5년 차 마지막 장면이다. 특히 175주에는 ‘할 말을 고르는 일은 늘 쉬웠다’가 전화하기 망설인 직후에 나오고 집에 왔다가 다시 서울역으로 돌아간다. 기준이 된 회상 제목과 분기, 의도적으로 전화를 걸지 않은 판의 화면을 같이 본다. 문구 최종 검수는 게임 완성 후 한 번에 진행한다.
+
+### 12월 18일 · 서울역에서 마주친 부자와 마지막 주에 돌려 본 하루
+
+[~] 착수. 174주 발신과 미발신의 일곱 답을 175주 귀경 회상으로 잇고 서울역에서 만난 부자의 동선·선택·190주 회상을 맞춘다. T2 결과 회수. 열차 창에서 전철역으로 이어지는 기존 장소와 계단, 선택 2개를 유지한다. 204주 수면·휴식·메모 선택의 결과와 240주 마지막 서명 뒤 본문에서 사라진 기억을 확인한다. T2에서 T1로, 204주 기존 조건·효과·번호, 240주 기존 서명·연락 상대·정산과 엔딩 판정은 유지한다. 범위는 systems/{AfterChoice,LateChoices}.gd, locale/{after_choice,late_choices}.json, content/events*/arc_midgame.json, 필요 시 content/meta/{scene_presuppositions,full_game_localization,release_content_inventory}.json, docs/CONTENT_RATING_INVENTORY.md, tools/{AfterChoiceCheck.gd,full_game_volume_baseline.json}, 이 기록과 CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,queue_active/ORDER-846}.md의 진행 링크다. 다섯 언어·저장 복원·열 유형의 데모 이어하기를 비교한다.
