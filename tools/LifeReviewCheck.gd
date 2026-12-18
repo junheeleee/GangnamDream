@@ -29,6 +29,7 @@ func _ready() -> void:
 	_check_run_card_months()
 	_check_first_run_hints()
 	_check_ending_discovery()
+	_check_play_achievements()
 	_check_notebook()
 	_check_walk_home()
 	_check_shifts()
@@ -224,6 +225,73 @@ func _check_ending_discovery() -> void:
 	_expect(MetaProgression.get_discovered_endings() == [id], "duplicate collection entry")
 	MetaProgression.data = data
 	MetaProgression._new_this_run = receipt
+	MetaProgression.save_meta()
+	LocaleManager.set_language(language)
+	game.free()
+
+
+func _check_play_achievements() -> void:
+	var original := MetaProgression.data.duplicate(true)
+	var previous := MetaProgression._new_this_run.duplicate(true)
+	var language := LocaleManager.language
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var ending := "healthy_retirement"
+	reset_life(4)
+	MetaProgression.data.achievements = DataRegistry.achievements_by_id.keys()
+	for id in ["first_pay", "drawer_truth", "kept_evidence"]:
+		MetaProgression.data.achievements.erase(id)
+	MetaProgression.data.erase("achievement_origins")
+	MetaProgression.data.discovered_endings = []
+	_expect(SaveManager.save_game(8), "before first pay")
+	GameState.flags.living_weeks = {"1":{"settled":true, "short":false, "worked":1, "earned":60000}}
+	var keepsakes := preload("res://systems/EveningKeepsakes.gd")
+	keepsakes.collect(4)
+	_expect(MetaProgression.play_awards() == ["first_pay"], "first pay did not reach this run")
+	_expect(SaveManager.save_game(9), "after first pay")
+	var wallet := MetaProgression.data.duplicate(true)
+	_expect(SaveManager.load_game(8) and MetaProgression.play_awards().is_empty(),
+		"rewound save showed a later award in the same week")
+	_expect(SaveManager.load_game(9) and MetaProgression.play_awards() == ["first_pay"], "lost first pay on load")
+	MetaProgression.restore_play_awards(["first_pay", "first_pay", "month_clear", 1, "unknown"])
+	_expect(MetaProgression.play_awards() == ["first_pay"], "invented, duplicated or pre-existing award")
+	GameState.turn = 3
+	_expect(MetaProgression.play_awards().is_empty(), "award before its week")
+	GameState.turn = 4
+	MetaProgression.restore_play_awards(null)
+	keepsakes.collect(4)
+	_expect(MetaProgression.play_awards() == ["first_pay"] and MetaProgression.data == wallet,
+		"reopening month-end failed to recover a display without granting twice")
+	reset_life(4)
+	MetaProgression.restore_play_awards(["first_pay"])
+	_expect(MetaProgression.play_awards().is_empty(), "another run borrowed first pay")
+	MetaProgression.load_meta()
+	_expect(SaveManager.load_game(9) and MetaProgression.play_awards() == ["first_pay"], "cold restore lost first pay")
+	GameState.turn = 241
+	GameState.flags.full_story_ending_id = ending
+	GameState.flags.presented_artifact_correct = true
+	GameState.finish_run(ending)
+	_expect(SaveManager.save_game(10), "terminal award checkpoint")
+	game.set("_ending_id", ending)
+	game.set("_ending_data", EndingSystem.get_ending(ending))
+	game.call("_unlock_drawer_truth_achievement")
+	var collected := MetaProgression.data.duplicate(true)
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		var lines := _discovery_lines(game)
+		_expect(game.get("_ending_new_achievements") == ["first_pay","kept_evidence","drawer_truth"],
+			"live, final or post-credits award missing " + lang)
+		for id in ["first_pay","kept_evidence","drawer_truth"]:
+			_expect(lines.count(game.call("_achievement_display_name", id)) == 1, "award count " + id + lang)
+		_expect(MetaProgression.get_new_unlocks("second_love").achievements.is_empty(), "wrong ending " + lang)
+	_expect(MetaProgression.data == collected, "display re-granted an achievement")
+	MetaProgression._new_this_run = {"achievements":[]}
+	reset_life(1)
+	_expect(SaveManager.load_game(10) and MetaProgression.get_new_unlocks(ending) == {"achievements":["first_pay"]},
+		"resuming a finished save lost first pay or announced a second discovery")
+	_expect(SaveManager.load_game(8) and MetaProgression.get_new_unlocks().achievements.is_empty(),
+		"old slot inherited ending awards")
+	MetaProgression.data = original
+	MetaProgression._new_this_run = previous
 	MetaProgression.save_meta()
 	LocaleManager.set_language(language)
 	game.free()

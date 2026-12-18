@@ -45,6 +45,9 @@ var meta: Dictionary :
 	get: return data
 # 이번 런에서 새로 해금된 항목 (ending 화면에 표시용)
 var _new_this_run: Dictionary = {"achievements": []}
+# A save can precede an award even within the same week. The slot identifies
+# the played path, while the profile remains the sole authority on ownership.
+var _play_awards: Array[String] = []
 
 const ALL_TITLES := [
 	# ── 주거 ──
@@ -247,6 +250,7 @@ func get_run_start_bonus() -> Dictionary:
 	return bonus
 
 func _ready():
+	GameState.run_started.connect(_play_awards.clear)
 	load_meta()
 
 func load_meta():
@@ -642,19 +646,60 @@ func unlock_achievement(achievement_id: String) -> bool:
 		push_warning("Unknown achievement id rejected: %s" % achievement_id)
 		return false
 	var achievements: Array = data.get("achievements", [])
-	if not achievements.has(achievement_id):
-		achievements.append(achievement_id)
-		data["achievements"] = achievements
-		if not save_meta():
-			achievements.erase(achievement_id)
-			return false
-		# A loaded slot can earn an achievement before its own ending.
+	var during_play: bool = not GameState.is_game_over
+	if achievement_id in achievements:
+		# A month-end checkpoint can be written just before its awards. When
+		# the same action qualifies again, recover the display only.
+		if during_play:
+			_remember_play_award(achievement_id)
+		return false
+	var previous: Variant = data.get("achievement_origins")
+	if during_play:
+		var origins: Dictionary = previous.duplicate() if previous is Dictionary else {}
+		origins[achievement_id] = {"run": SaveManager.title_run_key(), "week": GameState.turn}
+		data["achievement_origins"] = origins
+	achievements.append(achievement_id)
+	data["achievements"] = achievements
+	if not save_meta():
+		achievements.erase(achievement_id)
+		if during_play:
+			if previous == null: data.erase("achievement_origins")
+			else: data["achievement_origins"] = previous
+		return false
+	if during_play:
+		_remember_play_award(achievement_id)
+	else:
 		if not _owns_unlocks():
 			_new_this_run = {"run": SaveManager.title_run_key(), "achievements": []}
 		if not _new_this_run["achievements"].has(achievement_id):
 			_new_this_run["achievements"].append(achievement_id)
-		return true
-	return false
+	return true
+
+
+func _earned_here(id: String) -> bool:
+	var origins: Variant = data.get("achievement_origins")
+	if not origins is Dictionary or not origins.get(id) is Dictionary: return false
+	var origin: Dictionary = origins[id]
+	return DataRegistry.achievements_by_id.has(id) and is_achievement_unlocked(id) \
+		and _valid_integral_number(origin.get("week"), 1, mini(GameState.turn, GameState.RUN_TURN_LIMIT + 1)) \
+		and origin.get("run") == SaveManager.title_run_key()
+
+
+func _remember_play_award(id: String) -> void:
+	if id not in _play_awards and _earned_here(id):
+		_play_awards.append(id)
+
+
+func play_awards() -> Array:
+	return _play_awards.filter(_earned_here)
+
+
+func restore_play_awards(ids: Variant) -> void:
+	_play_awards.clear()
+	if not ids is Array or ids.size() > DataRegistry.achievements_by_id.size(): return
+	for id in ids:
+		if id is String: _remember_play_award(id)
+
 
 # ── 칭호 시스템 ───────────────────────────────────────────────────
 # A title is earned once per profile. Origin is optional for older profiles.
@@ -1098,9 +1143,18 @@ func _owns_unlocks() -> bool:
 
 
 func get_new_unlocks(ending_id: String = "") -> Dictionary:
-	if not _owns_unlocks() or (not ending_id.is_empty() and _new_this_run.get("ending") != ending_id):
-		return {"achievements": []}
-	var visible := {"achievements": _new_this_run.achievements.duplicate()}
+	# Only the opening of an ending can mark its discovery. Restoring an
+	# ended slot may display earned awards but never records the ending again.
+	var owns := _owns_unlocks()
+	if not ending_id.is_empty():
+		var actual: Variant = GameState.flags.get("full_story_ending_id",
+			_new_this_run.get("ending") if owns else null)
+		if not GameState.is_game_over or actual != ending_id:
+			return {"achievements": []}
+	var visible := {"achievements": play_awards()}
+	if not owns or (not ending_id.is_empty() and _new_this_run.get("ending") != ending_id):
+		return visible
+	visible.achievements.append_array(_new_this_run.achievements)
 	if _new_this_run.has("new_ending") and has_discovered_ending(_new_this_run.new_ending):
 		visible["new_ending"] = _new_this_run.new_ending
 	return visible
