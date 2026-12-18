@@ -5,24 +5,27 @@ extends RefCounted
 const TABLE := preload("res://content/meta/story_schedule.json")
 const HANBIT := preload("res://systems/HanbitRecruitment.gd")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
+const FILM := preload("res://systems/YearOneFilm.gd")
+const GAMBLE := preload("res://systems/GambleBranchBeats.gd")
 
 
-static func pick(slot: String, week: int, flags: Dictionary) -> String:
-	return select(TABLE.data.slots[slot], week, flags)
+static func pick(slot: String, week: int, flags: Dictionary, context: Dictionary = {}) -> String:
+	return select(TABLE.data.slots[slot], week, flags, context)
 
 
-static func select(rows: Array, week: int, flags: Dictionary) -> String:
+static func select(rows: Array, week: int, flags: Dictionary, context: Dictionary = {}) -> String:
 	var selected := ""
 	var best := 0
 	# Adjacent bands share one valuation. A resolved bridge can change the
 	# balance, so never retain it between picks, even within the same week.
-	var facts := {}
+	var facts := {"week": week, "context": context}
 	for row: Dictionary in rows:
 		var window: Array = row.weeks
 		if week < window[0] or (window[1] != null and week > window[1]):
 			continue
 		if not selected.is_empty() and row.priority >= best:
 			continue
+		facts.event_id = row.id
 		if not _matches(row.when, flags, facts):
 			continue
 		selected = row.id
@@ -33,6 +36,17 @@ static func select(rows: Array, week: int, flags: Dictionary) -> String:
 
 
 static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionary) -> bool:
+	# Keep the film's cast read ahead of history and seen checks, even on older saves.
+	if conditions.has("first_meeting") and FLOW.is_full_run():
+		if not FILM.first_meeting_due(conditions.first_meeting, facts.week):
+			return false
+	if conditions.get("available_in_build", false) and not GAMBLE.story_available_in_build(facts.event_id):
+		return false
+	if conditions.has("meta") and not MetaProgression.meta.get(conditions.meta, false):
+		return false
+	# Only the director reconciles old death receipts. Missing context never means alive.
+	if conditions.has("father_passed") and facts.context.get("father_passed") != conditions.father_passed:
+		return false
 	# An empty fieldwork dictionary still means that the player opted in.
 	for key in conditions.get("present", []):
 		if not flags.has(key):

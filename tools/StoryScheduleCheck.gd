@@ -22,6 +22,7 @@ func _ready() -> void:
 	_check_route_reactions()
 	_check_row_selection()
 	_check_settlement_and_wall()
+	_check_previous_run()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -149,3 +150,53 @@ func _check_settlement_and_wall() -> void:
 	GameState.housing = saved_home
 	GameState.money = saved_money
 	GameState.loans = saved_loans
+
+
+func _check_previous_run() -> void:
+	var original_meta := MetaProgression.data
+	var demo_key := "application/config/year_one_demo"
+	var original_demo: Variant = ProjectSettings.get_setting(demo_key, null)
+	ProjectSettings.set_setting(demo_key, false)
+	var slot := "new_game_plus"
+	var alive := {"father_passed": false}
+	GameState.flags = {}
+	GameState.cast = {}
+	MetaProgression.data = {}
+	_expect(SCHEDULE.pick(slot, 40, {"beat_addiction_ever": true, "ng_gambling_refused": true}, alive),
+			"", "a save flag is not a previous run")
+	MetaProgression.data = {"sangchul_truth_ever_known": true, "daeun_ending_ever_seen": true}
+	_expect(SCHEDULE.pick(slot, 8, {}, alive), "", "early")
+	_expect(SCHEDULE.pick(slot, 9, {}, alive), "arc_daeun_ng_meet", "old shop window")
+	_expect(SCHEDULE.pick(slot, 10, {}, alive), "arc_sangchul_ng_meet", "agency priority")
+	GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL}, "looked_up_sinchon_room": true}
+	_expect(SCHEDULE.pick(slot, 14, GameState.flags, alive), "", "film waits")
+	_expect(SCHEDULE.pick(slot, 15, GameState.flags, alive), "arc_sangchul_ng_meet", "room listing")
+	GameState.flags.looked_up_sinchon_room = false
+	GameState.flags.mindset_founder = true
+	_expect(SCHEDULE.pick(slot, 15, GameState.flags, alive), "arc_daeun_ng_meet", "shop before agency")
+	GameState.flags = {}
+	MetaProgression.data = {"father_passed_ever": true}
+	_expect(SCHEDULE.pick(slot, 10, {}, alive), "", "not yet time to call")
+	_expect(SCHEDULE.pick(slot, 11, {}, alive), "arc_father_ng_call", "previous loss")
+	_expect(SCHEDULE.pick(slot, 11, {}), "", "missing death context")
+	_expect(SCHEDULE.pick(slot, 11, {}, {"father_passed": true}), "", "old death receipt")
+	_expect(SCHEDULE.pick(slot, 11, {"arc_father_01_seen": true}, alive), "", "already spoke")
+	MetaProgression.data = {"beat_addiction_ever": true}
+	var met := {"arc_sangchul_met_seen": true}
+	_expect(SCHEDULE.pick(slot, 13, met, alive), "", "before invitation")
+	_expect(SCHEDULE.pick(slot, 14, met, alive), "ng_gambling_premonition", "previous recovery")
+	ProjectSettings.set_setting(demo_key, true)
+	_expect(SCHEDULE.pick(slot, 14, met, alive), "", "no casino in demo")
+	ProjectSettings.set_setting(demo_key, original_demo)
+	var refused := {"ng_gambling_refused": true}
+	_expect(SCHEDULE.pick(slot, 19, refused, alive), "", "before mentor")
+	_expect(SCHEDULE.pick(slot, 20, refused, alive), "ng_recovery_mentor_moment", "mentor")
+	refused.ng_recovery_mentor_seen = true
+	_expect(SCHEDULE.pick(slot, 29, refused, alive), "", "before echo")
+	_expect(SCHEDULE.pick(slot, 34, refused, alive), "ng_recovery_echo", "echo before discipline")
+	refused.ng_recovery_maintained = true
+	_expect(SCHEDULE.pick(slot, 33, refused, alive), "", "before discipline")
+	_expect(SCHEDULE.pick(slot, 34, refused, alive), "ng_recovery_discipline", "discipline")
+	refused.ng_recovery_discipline_seen = true
+	_expect(SCHEDULE.pick(slot, 80, refused, alive), "", "no repeat")
+	MetaProgression.data = original_meta

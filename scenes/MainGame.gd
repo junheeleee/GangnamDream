@@ -9184,45 +9184,9 @@ func _next_arc_id(
 		elif t >= 12 and f.get("gambling_tempted", false) and GameState.money >= 1_000_000:
 			return "racetrack_mentor_meet"
 
-	# ══ NG+ 전용 아크 — MetaProgression 조건 체크 (2구간 첫 만남 교체) ══
-	var _mp = MetaProgression.meta
-	# 임상철 첫 만남 교체 (NG+: 상철 진실 알고 시작)
-	if t >= 10 and (not FULL_STORY_FLOW.is_full_run() or YEAR_ONE_FILM.first_meeting_due("sangchul", t)) and _mp.get("sangchul_truth_ever_known", false) \
-			and not f.get("arc_sangchul_ng_seen", false) \
-			and not f.get("arc_sangchul_met_seen", false):
-		return "arc_sangchul_ng_meet"
-	# 다은 첫 만남 교체 (NG+: 다은 엔딩 경험)
-	if t >= 9 and (not FULL_STORY_FLOW.is_full_run() or YEAR_ONE_FILM.first_meeting_due("daeun", t)) and _mp.get("daeun_ending_ever_seen", false) \
-			and not f.get("arc_daeun_ng_seen", false) \
-			and not f.get("arc_daeun_met", false):
-		return "arc_daeun_ng_meet"
-	# 아버지 첫 전화 교체 (NG+: 아버지 잃은 경험)
-	if t >= 11 and _mp.get("father_passed_ever", false) \
-			and not father_is_passed \
-			and not f.get("arc_father_ng_seen", false) \
-			and not f.get("arc_father_01_seen", false):
-		return "arc_father_ng_call"
-	# 도박 중독 회귀 구원 서사 (NG+: 전생에서 중독 극복 경험)
-	# 카지노 첫 입장 장면 교체 — 몸이 기억하는 공포
-	if t >= 14 and GAMBLE_BRANCH_BEATS.story_available_in_build("ng_gambling_premonition") and _mp.get("beat_addiction_ever", false) \
-			and f.get("arc_sangchul_met_seen", false) \
-			and not f.get("gambling_tempted", false):
-		return "ng_gambling_premonition"
-	# 회복 멘토 — 전생에서 중독을 이긴 사람이 다음 사람의 손을 잡는다 (pay it forward)
-	if t >= 20 and _mp.get("beat_addiction_ever", false) \
-			and f.get("ng_gambling_refused", false) \
-			and not f.get("ng_recovery_mentor_seen", false):
-		return "ng_recovery_mentor_moment"
-	# 회복 잔상 — 중독에 빠지지 않은 clean 런에서, 고시원 조용한 밤 씬
-	if t >= 30 and _mp.get("beat_addiction_ever", false) \
-			and f.get("ng_gambling_refused", false) \
-			and not f.get("ng_recovery_maintained", false):
-		return "ng_recovery_echo"
-	# 규율 전이 — 끊은 사람의 인내심이 자산으로 옮겨가는 씬
-	if t >= 34 and _mp.get("beat_addiction_ever", false) \
-			and f.get("ng_recovery_mentor_seen", false) \
-			and not f.get("ng_recovery_discipline_seen", false):
-		return "ng_recovery_discipline"
+	var replay_id := STORY_SCHEDULER.pick("new_game_plus", t, f, {"father_passed": father_is_passed})
+	if not replay_id.is_empty():
+		return replay_id
 
 	# ══ 2구간: 멘토/세계 확장 (턴 9-16) ════════════════
 	if t >= 10 and not f.get("arc_sangchul_met_seen", false) and (not FULL_STORY_FLOW.is_full_run() or YEAR_ONE_FILM.first_meeting_due("sangchul", t)):

@@ -797,12 +797,12 @@ def evalconds(conds, S):
     for r in conds:
         if isinstance(r, tuple):
             slot, expected = r
-            if story_schedule.legacy_pick(slots[slot], S) != expected:
+            if story_schedule.legacy_pick(slots[slot], S,
+                                          father_passed=father_death_is_monotonic(S)) != expected:
                 return False
             continue
         c = r.strip().rstrip(':')
         c = c.replace("LIVING.EVENINGS.ready(", "relationship_ready(")
-        c = re.sub(r'_mp\.get\([^)]*\)', 'False', c)
         c = re.sub(r'MetaProgression\.meta\.get\([^)]*\)', 'False', c)
         # The two representative 240-week traces model the legacy director,
         # not a Core Loop V2 save. V2's receipt-backed Week-27 result has its

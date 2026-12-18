@@ -25,6 +25,15 @@
     ],
     "after_wall": [
       {"id":"arc_rescue_job","weeks":[10,null],"priority":10,"when":{"job":"","none":["arc_rescue_job_seen","startup_intent","creator_started"],"hanbit_rescue":true}}
+    ],
+    "new_game_plus": [
+      {"id":"arc_sangchul_ng_meet","weeks":[10,null],"priority":10,"when":{"meta":"sangchul_truth_ever_known","first_meeting":"sangchul","none":["arc_sangchul_ng_seen","arc_sangchul_met_seen"]}},
+      {"id":"arc_daeun_ng_meet","weeks":[9,null],"priority":20,"when":{"meta":"daeun_ending_ever_seen","first_meeting":"daeun","none":["arc_daeun_ng_seen","arc_daeun_met"]}},
+      {"id":"arc_father_ng_call","weeks":[11,null],"priority":30,"when":{"meta":"father_passed_ever","father_passed":false,"none":["arc_father_ng_seen","arc_father_01_seen"]}},
+      {"id":"ng_gambling_premonition","weeks":[14,null],"priority":40,"when":{"meta":"beat_addiction_ever","available_in_build":true,"all":["arc_sangchul_met_seen"],"none":["gambling_tempted"]}},
+      {"id":"ng_recovery_mentor_moment","weeks":[20,null],"priority":50,"when":{"meta":"beat_addiction_ever","all":["ng_gambling_refused"],"none":["ng_recovery_mentor_seen"]}},
+      {"id":"ng_recovery_echo","weeks":[30,null],"priority":60,"when":{"meta":"beat_addiction_ever","all":["ng_gambling_refused"],"none":["ng_recovery_maintained"]}},
+      {"id":"ng_recovery_discipline","weeks":[34,null],"priority":70,"when":{"meta":"beat_addiction_ever","all":["ng_recovery_mentor_seen"],"none":["ng_recovery_discipline_seen"]}}
     ]
   }
 }

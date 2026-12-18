@@ -7,7 +7,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = ROOT / "content/meta/story_schedule.json"
-CALL = re.compile(r'var (\w+) := STORY_SCHEDULER\.pick\("(\w+)", t, f\)')
+FATHER_CONTEXT = ', {"father_passed": father_is_passed}'
+CALL = re.compile(r'var (\w+) := STORY_SCHEDULER\.pick\("(\w+)", t, f(?:' +
+                  re.escape(FATHER_CONTEXT) + r')?\)')
+META_FLAGS = frozenset(re.findall(r'data\["(\w+)"\] = true',
+                                  (ROOT / "autoloads/MetaProgression.gd").read_text(encoding="utf-8")))
 KEYS = ("present", "all", "none")
 # Each bridge slot can consume a choice and then fall through to the next.
 BRIDGE_SLOTS = ("first_settlement", "thin_wall")
@@ -25,7 +29,16 @@ def name(key):
 def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         *KEYS, "job", "min_money", "max_money", "relationship", "hanbit_rescue",
-        "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing"}, where)
+        "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
+        "meta", "first_meeting", "father_passed", "available_in_build"}, where)
+    if "meta" in conditions:
+        require(name(conditions["meta"]) and conditions["meta"] in META_FLAGS, where + " meta")
+    if "first_meeting" in conditions:
+        require(conditions["first_meeting"] in ("sangchul", "daeun"), where + " first meeting")
+    if "father_passed" in conditions:
+        require(type(conditions["father_passed"]) is bool, where + " father")
+    if "available_in_build" in conditions:
+        require(conditions["available_in_build"] is True, where + " build gate")
     if "housing" in conditions:
         require(name(conditions["housing"]), where + " housing")
     require(type(conditions.get("full_run", False)) is bool, where + " full_run")
@@ -75,7 +88,8 @@ def validate(table, block):
         if slot in BRIDGE_SLOTS:
             bridge = (rf" and not _resolve_demo_narrative_bridge\(\n"
                       rf"\1\t\t{var}, t, preview_only, resolve_bridges\)")
-        pattern = (rf'(?m)^(\t+)var {var} := STORY_SCHEDULER\.pick\("{slot}", t, f\)\n'
+        context = re.escape(FATHER_CONTEXT) if slot == "new_game_plus" else ""
+        pattern = (rf'(?m)^(\t+)var {var} := STORY_SCHEDULER\.pick\("{slot}", t, f{context}\)\n'
                    rf'\1if not {var}\.is_empty\(\){bridge}:\n\1\treturn {var}$')
         require(re.search(pattern, block), slot + " must return the chosen event")
         priorities = set()
@@ -94,10 +108,16 @@ def validate(table, block):
             require(type(first) is int and 1 <= first <= 240 and
                     (last is None or type(last) is int and first <= last <= 240), where + " weeks")
             validate_conditions(row["when"], where)
+            if slot == "new_game_plus":
+                require("meta" in row["when"], where + " missing previous run")
             if "prefer" in row:
                 require(name(row["fallback"]) and row["fallback"] != row["id"]
                         and row["prefer"], where + " fallback")
                 validate_conditions(row["prefer"], where)
+            if not context:
+                for guard in (row["when"], row.get("prefer", {})):
+                    for condition in (guard, *guard.get("any_of", [])):
+                        require("father_passed" not in condition, where + " missing father context")
     return slots
 
 
@@ -124,9 +144,16 @@ def flag_reads():
                             yield flag, f"story_schedule.json [{slot}/{row['id']}]"
 
 
-def legacy_pick(rows, state):
+def legacy_pick(rows, state, *, father_passed=None):
     """arc_flow_sim has no FullStoryFlow session, so Hanbit never blocks rescue."""
     def matches(c):
+        # No first-meeting delay outside FullStoryFlow. A fresh profile has no history.
+        if "meta" in c and not getattr(state, "meta", {}).get(c["meta"]):
+            return False
+        if "father_passed" in c and father_passed != c["father_passed"]:
+            return False
+        if c.get("available_in_build") and getattr(state, "demo_build", False):
+            return False
         if any(key not in state.flags for key in c.get("present", [])):
             return False
         if not all(state.flags.get(k) for k in c.get("all", [])):
