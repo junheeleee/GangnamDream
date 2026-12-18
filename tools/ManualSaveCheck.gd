@@ -7659,8 +7659,11 @@ func _check_father_stale_pending_story_queue() -> void:
 	var replay_event: Dictionary = _story.get("_current")
 	var replay_description := str(_story.call(
 		"_resolved_story_description", replay_event))
-	_expect("부산의 넓은 집을 두고" in replay_description \
-			and not "현재런민준의 좁은 방문" in replay_description,
+	var recorded_variant := str((replay_event.get("description_if_known", {}) as Dictionary).get(
+		"arc_y3_jiyeon_departure_seen", ""))
+	var expected_recording := LocaleManager.format_story_player_name(recorded_variant, "과거기록민준")
+	_expect(replay_description == expected_recording and "부산" in replay_description \
+			and "과거기록민준" in replay_description and "현재런민준" not in replay_description,
 		"historical gallery scene read the inverted live route/name")
 	_show_current_story_choices()
 	_story.call("_on_choice", 1)
