@@ -7,25 +7,25 @@
     "zh-TW": "Jiyeon 的號碼"
   },
   "coffee_0": {
-    "ko": "지난번 커피는 지연이 샀다. 연락처에 엄지가 멈췄다.",
-    "en": "Jiyeon bought the last coffee. My thumb rested on her name.",
-    "ja": "この前のコーヒーはジヨンのおごりだった。連絡先で指が止まった。",
-    "zh-CN": "上次的咖啡是 Jiyeon 请的。拇指停在她名字上。",
-    "zh-TW": "上次的咖啡是 Jiyeon 請的。拇指停在她名字上。"
+    "ko": "지연에게 보낸 마지막 문자는 “다음엔 제가 살게요”였다.",
+    "en": "His last text to Jiyeon read, “My treat next time.”",
+    "ja": "ジヨンに送った最後のメッセージは「次は僕がおごります」だった。",
+    "zh-CN": "他发给 Jiyeon 的最后一条消息是“下次我请”。",
+    "zh-TW": "他傳給 Jiyeon 的最後一則訊息是「下次我請」。"
   },
   "ask_coffee": {
-    "ko": "“이번엔 제가 먼저 물을게요. 커피 한 잔 하실래요?”",
-    "en": "Send “My turn to ask. Coffee sometime?”",
-    "ja": "「今度は僕から。コーヒーでもいかがですか？」と送る",
-    "zh-CN": "发“这回换我来问你。喝杯咖啡吗？”",
-    "zh-TW": "傳「這回換我來問妳。喝杯咖啡嗎？」"
+    "ko": "“지연 씨, 저녁에 커피 한잔할까요?”",
+    "en": "“Would you like to get coffee one evening?”",
+    "ja": "「今度、夜にコーヒーでもどうですか？」",
+    "zh-CN": "“哪天晚上一起喝杯咖啡吗？”",
+    "zh-TW": "「找個晚上一起喝杯咖啡好嗎？」"
   },
   "coffee_1": {
-    "ko": "전송한 말 아래에 답장 한 통이 접혀 있다.",
-    "en": "A reply sits folded beneath my message.",
-    "ja": "送った文の下に返信が一通。",
-    "zh-CN": "发出的消息下有一条未读回复。",
-    "zh-TW": "送出的訊息下有一則未讀回覆。"
+    "ko": "지연한테서 답장이 왔다.",
+    "en": "Jiyeon texted back.",
+    "ja": "ジヨンから返事が来た。",
+    "zh-CN": "Jiyeon 回了消息。",
+    "zh-TW": "Jiyeon 回訊息了。"
   },
   "read_coffee": {
     "ko": "지연의 답장 열기",
@@ -35,11 +35,11 @@
     "zh-TW": "打開回覆"
   },
   "coffee_2": {
-    "ko": "“다음 주부터는 저녁 일곱 시면 가게 앞이에요. 오실 때 연락 주세요.”",
-    "en": "“From next week I’m by the café at seven in the evening. Text me when you come.”",
-    "ja": "「来週から夜七時には店の前にいます。来る時は連絡ください」",
-    "zh-CN": "“下周起我晚上七点都在店门口。来的时候给我发消息。”",
-    "zh-TW": "「下週起我晚上七點都在店門口。來的時候傳訊息給我。」"
+    "ko": "“좋아요. 지난번 그 카페에서 저녁 일곱 시에 봐요.”",
+    "en": "“I’d like that. Same café as last time, at seven?”",
+    "ja": "「いいですね。前に行ったカフェで、夜の七時に会いましょう」",
+    "zh-CN": "“好啊，晚上七点，还是上次那家咖啡馆吧。”",
+    "zh-TW": "「好啊，晚上七點，上次那間咖啡店見。」"
   },
   "visit_coffee": {
     "ko": "저녁 일곱 시, 카페로 간다",
@@ -49,11 +49,11 @@
     "zh-TW": "晚上七點去咖啡店"
   },
   "coffee_3": {
-    "ko": "지연은 먼저 일어나 빈 잔 두 개를 포갰다. “다음엔 제 차례네요.” 문밖에서 서로 반대쪽으로 걸었다.",
-    "en": "Jiyeon stacked the two empty cups. “My turn next time.” Outside, we went our separate ways.",
-    "ja": "ジヨンが空のカップを二つ重ねた。「次は私ですね」。店先で別々の方へ歩いた。",
-    "zh-CN": "Jiyeon 把两个空杯叠起来。“下次轮到我了。”出了门，我们各自走向不同的方向。",
-    "zh-TW": "Jiyeon 把兩個空杯疊起來。「下次輪到我了。」出了門，我們各自走向不同的方向。"
+    "ko": "“라떼 드시죠?”\n지연이 웃었다. “저도 기억해요. 아메리카노 맞죠?”",
+    "en": "“A latte, right?”\nJiyeon smiled. “I remember yours, too. An Americano, right?”",
+    "ja": "「カフェラテでしたよね？」\nジヨンが笑った。「私も覚えてますよ。アメリカーノですよね？」",
+    "zh-CN": "“您喝拿铁，对吧？”\nJiyeon 笑了。“我也记得，您喝美式，对吧？”",
+    "zh-TW": "「您喝拿鐵，對吧？」\nJiyeon 笑了。「我也記得，您喝美式，對吧？」"
   },
   "fees": {
     "ko": "소개비 수취인",
