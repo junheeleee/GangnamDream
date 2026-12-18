@@ -81,10 +81,11 @@ func _paper_and_walk() -> void:
 					_expect(AFTER.scene(184).is_empty() and before == [GameState.money, GameState.health,
 						GameState.mental, GameState.event_log], "stamp altered the filing")
 		for cost in 3:
-			for option in 2:
+			for at in [147,148,149]:
+				var option: int = (at + cost) % 2
 				GameState.start_new_game()
 				GameState.turn = 149
-				GameState.event_log.append(_applied("arc_35_path_cost",147+option,cost))
+				GameState.event_log.append(_applied("arc_35_path_cost",at,cost))
 				_expect(AFTER.scene(149).get("text") == AFTER._words(["walk","walk_"+str(cost),"walk_end"]), "walk origin")
 				_expect(AFTER.commit(149,"walk",option) == AFTER.text("walk_"+str(option)+"r"), "walk reply")
 				GameState.turn = 159

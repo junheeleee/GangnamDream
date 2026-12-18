@@ -293,7 +293,8 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 					_memory(book, "birthday", 102, "winter_crown", "winter_crop"),
 					"winter_letters", ["winter_plan", "winter_rest", "winter_dad"][day], "winter_end"])
 		149:
-			var cost := LATE._read("arc_35_path_cost", 147, 148, 3)
+			# A delayed receipt can precede settlement in the very same week.
+			var cost := LATE._read("arc_35_path_cost", 1, week, 3)
 			if cost in [0, 1, 2]:
 				return _scene("walk", ["walk", "walk_" + str(cost), "walk_end"], "park_bench_day")
 		152:
