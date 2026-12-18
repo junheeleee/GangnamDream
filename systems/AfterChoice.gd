@@ -145,7 +145,7 @@ static func _memory(book: Dictionary, key: String, at: int, first: String, secon
 static func _bank(book: Dictionary) -> Dictionary:
 	var stake := LATE._read(PITCH, 1, 109, 3)
 	if stake < 0: return {}
-	var parts := ["window", ["window_full", "window_paid", "window_wait"][stake]]
+	var parts: Array = ["window", ["window_full", "window_paid", "window_wait"][stake]]
 	if stake != 2:
 		var warning := LATE._read(WARNING, int(FILM.choice_receipt(PITCH).turn), 109, 3)
 		if warning >= 0:
@@ -153,6 +153,11 @@ static func _bank(book: Dictionary) -> Dictionary:
 		parts.append(_memory(book, "envelope", 105, "window_phone", "window_notes"))
 	parts.append_array(["window_end", "window_machine"])
 	return _scene("window", parts, "bank_service_counter_rainy_day", {"window_machine":"bank_statement_kiosk"})
+
+
+static func _laundry(book: Dictionary, extra := "") -> Dictionary:
+	return _scene("floor", ["floor", _memory(book, "winter", 143, "floor_key", "floor_tape"),
+		"floor_end", _memory(book, "door", 172, "floor_case", "floor_coats"), "floor_plan", extra])
 
 
 static func _day(week: int, book: Dictionary) -> Dictionary:
@@ -337,15 +342,14 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 				return _scene("second", ["second", "second_live" if _morning() == "stable" else "second_pass", "second_end"])
 		197:
 			if answer("door") >= 0:
-				return _scene("floor", ["floor", _memory(book, "winter", 143, "floor_key", "floor_tape"), "floor_end"])
+				return _laundry(book)
 		198:
 			# Make room for the earlier suitcase and winter letter when
 			# the player has just faced a related question about housing.
 			if FIFTH._choice(book,"door",172) >= 0 and FIFTH._choice(book,"winter",143) >= 0:
 				for path in ["daeun","rent"]:
 					if SUNDAY._pick(book,VISIT.REPLY,197,path) >= 0:
-						return _scene("floor", ["floor", _part("winter", "floor_key", "floor_tape"),
-							"floor_end", "floor_kitchen" if path == "daeun" else "floor_rent"])
+						return _laundry(book, "floor_kitchen" if path == "daeun" else "floor_rent")
 		203:
 			if answer("keys") >= 0:
 				return _scene("measure", ["measure", _part("keys", "measure_call", "measure_post"), "measure_end"])

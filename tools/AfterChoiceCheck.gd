@@ -834,9 +834,11 @@ func _third_year() -> void:
 				GameState.turn = 172
 				GameState.event_log.append(_applied("arc_y4_first_room",171,1-route))
 				_expect(AFTER.text("door_tape" if route else "door_key") in AFTER.scene(172).get("text",""), "door "+code)
-				AFTER.commit(172,"door",route)
+				AFTER.commit(172,"door",(stake+route)%2)
 				GameState.turn = 197
 				_expect(AFTER.text("floor_tape" if route else "floor_key") in AFTER.scene(197).get("text",""), "quilt "+code)
+				var space := "floor_case" if (stake+route)%2 == 0 else "floor_coats"
+				_expect(AFTER.text(space) in AFTER.scene(197).get("text",""), "unpacked or cleared door "+code)
 				_expect(GameState.money == money, "memory changed money")
 		GameState.start_new_game()
 		GameState.turn = 105

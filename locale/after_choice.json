@@ -322,18 +322,18 @@
     "zh-TW": "角落記著一家餐館的名字。Jaehyuk拿手機給他看照片時，他順手記了下來。一個男人拿著白信封，在Jaehyuk旁邊笑得很開心。\n「這就是老闆。他也把錢交給我了。不信你打電話問問。」\n\n搜了一下那家餐館，還真是那張臉。男人繫著圍裙站在一口大鍋前。照片下方是訂位電話。"
   },
   "envelope_a": {
-    "ko": "식당 사장님께 재혁에게 돈을 맡긴 적이 있는지 묻는다",
-    "en": "Call the owner and ask if he gave Jaehyuk money to invest",
-    "ja": "店主に電話して、ジェヒョクにお金を預けたことがあるか聞く",
-    "zh-CN": "打电话问老板有没有托Jaehyuk投资",
-    "zh-TW": "打電話問老闆有沒有委託Jaehyuk投資"
+    "ko": "식당에 전화해 사실인지 묻는다",
+    "en": "Call the owner to check",
+    "ja": "店主に電話して確かめる",
+    "zh-CN": "打电话向老板求证",
+    "zh-TW": "打電話向老闆求證"
   },
   "envelope_b": {
-    "ko": "내가 재혁에게 들은 말을 종이에 옮겨 적는다",
-    "en": "Write down on paper what Jaehyuk told you.",
-    "ja": "ジェヒョクから聞いた話を紙に書き写す",
-    "zh-CN": "把从Jaehyuk那儿听来的话抄到纸上",
-    "zh-TW": "把從Jaehyuk那兒聽來的話抄到紙上"
+    "ko": "재혁이 한 말을 적어 본다",
+    "en": "Write down what Jaehyuk said",
+    "ja": "ジェヒョクの話を書き出す",
+    "zh-CN": "写下Jaehyuk说过的话",
+    "zh-TW": "寫下Jaehyuk說過的話"
   },
   "envelope_0": {
     "ko": "“돈이요? 아, 동창회 총무 볼 때요?”\n\n민준이 흰 봉투 얘길 하자 사장님이 웃었다. 회식 사진을 아직도 갖고 있느냐고 했다.\n“남은 회비를 걔가 들고 있다가 다음 총무한테 넘겼어요. 사진에 내가 받는 거, 그거요. 투자는 무슨.”\n\n뒤에서 여기 공깃밥 하나요, 하는 소리가 났다. 끊기 직전에 사장님이 한마디 더 했다.\n“재혁이 요즘은 밥 잘 먹고 다녀요?”",
@@ -945,18 +945,18 @@
     "zh-TW": "Minjun把手機立在房間正中間，先拿自己的房間試拍。夠不著就伸長胳膊，背貼著牆往後仰，螢幕裡的房間就一拃一拃地變大了。\n\n中介發來的照片，原來也是這麼拍的。就算是他這樣沒打算騙人的人來拍，只要不是被關在鏡子裡的那個人，就看不出那間房到底有多窄。\n「我就帶一個行李箱過去。放得下嗎？」"
   },
   "door_a": {
-    "ko": "가방을 열고 짐을 꺼낼 자리까지 재 보자고 한다",
-    "en": "Suggest measuring for the space to open the suitcase and unpack too.",
-    "ja": "鞄を開けて荷物を出す場所まで測ってみようと言う",
-    "zh-CN": "提议连打开箱子取东西的空间也量一量",
-    "zh-TW": "提議連開啟箱子取東西的空間也量一量"
+    "ko": "캐리어를 펼 자리부터 재 보자고 한다",
+    "en": "Measure space to unpack",
+    "ja": "スーツケースを広げる場所を測る",
+    "zh-CN": "量量摊开行李箱要多大地方",
+    "zh-TW": "量量攤開行李箱要多大空間"
   },
   "door_b": {
-    "ko": "밤에 급하게 나갈 때부터 거꾸로 해 보자고 한다",
-    "en": "Suggest working backward, starting from having to leave in a hurry at night.",
-    "ja": "夜に急いで出るときから逆にたどってみようと言う",
-    "zh-CN": "提议从夜里急着出门的情形倒推回来",
-    "zh-TW": "提議從夜裡急著出門的情形倒推回來"
+    "ko": "침대에서 문까지 걸어 보라고 한다",
+    "en": "Try walking from bed to door",
+    "ja": "ベッドからドアまで歩いてもらう",
+    "zh-CN": "请对方从床边走到门口试试",
+    "zh-TW": "請對方從床邊走到門口試試"
   },
   "door_0": {
     "ko": "둘이 채팅창에 네모를 그렸다. 책상, 침대, 가방. 가방을 누이는 순간 네모 하나가 꼭 문밖으로 나갔다. 민준은 그러면 침대 위에 올리자고 했다.\n\n「바퀴 닦아서요?」 「아.」 「그럼 신문지 갖고 갈게요.」 민준은 한참 지나, 자기가 쓰던 방에선 맨날 이불을 걷어 옷장에 밀어 넣고 짐을 풀었다고 덧붙였다.",
@@ -2156,18 +2156,18 @@
     "zh-TW": "前排的小孩從媽媽手裡抽走號碼紙，塞進了自己的口袋。\n\nMinjun頭一回去銀行，也從爸爸手裡搶過印章，在手心試著蓋了一下。Kim Minju。名字最後少了個子音。\n\n爸爸掉頭就回了刻印店。「錢我多給一點，麻煩把我兒子的名字刻完整吧。」回來的路上，Minjun一邊嘀咕著自己可以，一邊用原子筆在手心補上了最後一筆。"
   },
   "window_a": {
-    "ko": "처음부터 옆에서 같이 봐 달라고 부탁한다",
-    "en": "Ask her to stand beside you and go through it from the start.",
-    "ja": "最初から横で一緒に見てほしいと頼む",
-    "zh-CN": "请她从头开始在旁边一起看着",
-    "zh-TW": "請她從頭開始在旁邊一起看著"
+    "ko": "처음부터 같이 봐 달라고 한다",
+    "en": "Ask for help from the start",
+    "ja": "最初から一緒に見てもらう",
+    "zh-CN": "请柜员从头教一遍",
+    "zh-TW": "請行員從頭教一遍"
   },
   "window_b": {
-    "ko": "내가 먼저 해 보고 막히는 데서 부르겠다고 한다",
-    "en": "Say you'll try it yourself and call her if you get stuck.",
-    "ja": "まず自分でやってみて、詰まったところで呼ぶと言う",
-    "zh-CN": "说先自己试，卡住了再叫她",
-    "zh-TW": "說先自己試，卡住了再叫她"
+    "ko": "일단 혼자 해 보겠다고 한다",
+    "en": "Try it alone first",
+    "ja": "まずは一人でやってみる",
+    "zh-CN": "先自己试试",
+    "zh-TW": "先自己試試"
   },
   "window_0": {
     "ko": "“여기서부터 한번 해 보세요.”\n\n직원은 손가락으로 짚어만 줬다. 민준이 세 번째 화면에서 멈추자 손가락이 오른쪽으로 조금 움직였다. 그제야 다음 장으로 넘어가는 화살표가 보였다.\n\n“제가 누를 때까지 기다려 주시네요.”\n“다음엔 저 없어도 하셔야죠.”",
@@ -2212,18 +2212,18 @@
     "zh-TW": "Minjun把手指放在句尾，打算刪掉。誰看了都會以為他是來替Jaehyuk說好話的。\n\n他又看了一遍報導下方第一則留言。誰會信這種事？他沒刪，在第一行加了兩個字。\n\n「我信。」"
   },
   "manual_a": {
-    "ko": "내가 믿은 이유만 남겨 다른 사람에게 보여 준다",
-    "en": "Keep only why you believed him, and show it to others.",
-    "ja": "自分が信じた理由だけを残して、他の人に見せる",
-    "zh-CN": "只留下自己相信的理由，给别人看",
-    "zh-TW": "只留下自己相信的理由，給別人看"
+    "ko": "재혁을 믿은 이유를 댓글로 단다",
+    "en": "Post why he trusted Jaehyuk",
+    "ja": "信じた理由をコメントする",
+    "zh-CN": "留言说说为什么信他",
+    "zh-TW": "留言說說為什麼信他"
   },
   "manual_b": {
-    "ko": "누구에게도 안 보이게 나한테 온 제안 아래에 붙인다",
-    "en": "Attach it under the offer you got, where no one else can see.",
-    "ja": "誰にも見えないよう、自分に来た提案の下に貼っておく",
-    "zh-CN": "贴在自己收到的那份提议下面，不给任何人看",
-    "zh-TW": "貼在自己收到的那份提議下面，不給任何人看"
+    "ko": "나만 볼 수 있게 메모해 둔다",
+    "en": "Keep it in a private note",
+    "ja": "自分だけのメモに残す",
+    "zh-CN": "只记在自己的备忘录里",
+    "zh-TW": "只寫在自己的備忘錄裡"
   },
   "manual_0": {
     "ko": "글을 올리고 한참 있다 첫 댓글이 달렸다. ‘여기다 그 사람 미담을 왜 써요?’ 금방 지워질 줄 알았는데 누군가 거기에 또 글을 달았다. ‘아뇨. 저는 이게 제일 이해가 돼요.’\n\n혹시 두 번째 글이 지워질까 봐 민준은 캡처를 했다. 저장하고 보니 첫 번째 글도 나란히 찍혔다. 어느 쪽도 잘라 내지 않았다.",
@@ -2233,11 +2233,11 @@
     "zh-TW": "發出去過了好久，才有了第一條評論：「幹嗎在這裡寫那傢伙的好話？」他以為很快會被刪，結果有人在下面又回了一條：「不。我覺得這條最能理解。」\n\nMinjun怕第二條被刪，截了圖。儲存後一看，第一條評論也並排截了進去。哪一條他都沒裁掉。"
   },
   "manual_1": {
-    "ko": "이름을 뺀 문장을 제안 바로 밑에 붙였다. 재혁의 말을 전혀 모르는 사람 말이라고 생각하고 읽어 봤다. 똑같은 이익을 주겠다고 모르는 사람이 나를 불렀으면 나는 그날 그 호텔에 갔을까.\n\n안 갔을 거라고 쉽게 대답하고 싶었다. 그날 입을 옷까지 미리 골라 놓고 자던 게 생각나서 그럴 수가 없었다.",
-    "en": "He pasted the version with the names removed right under the offer. He read it as if it came from someone who'd never heard Jaehyuk speak. If a stranger had called him promising the same profit, would he have gone to that hotel that day?\n\nHe wanted to answer, easily, that he wouldn't have. He couldn't, remembering that he'd gone to bed with that day's clothes already laid out.",
-    "ja": "名前を抜いた文章を、提案のすぐ下に貼った。ジェヒョクの話しぶりをまったく知らない人の言葉だと思って読んでみた。同じ利益をやると知らない人に呼ばれていたら、僕はあの日あのホテルに行っただろうか。\n\n行かなかったと簡単に答えたかった。あの日着る服まで前もって選んでから寝たのを思い出して、そうはできなかった。",
-    "zh-CN": "他把去掉名字的那段话贴在提议正下方，当作一个完全不了解Jaehyuk说话方式的人写的来读。要是一个陌生人许诺同样的好处来叫他，他那天会去那家酒店吗？\n\n他很想轻松地回答：不会去。可他想起那天连要穿的衣服都提前挑好才睡下，就没法这么说。",
-    "zh-TW": "他把去掉名字的那段話貼在提議正下方，當作一個完全不瞭解Jaehyuk說話方式的人寫的來讀。要是一個陌生人許諾同樣的好處來叫他，他那天會去那家酒店嗎？\n\n他很想輕鬆地回答：不會去。可他想起那天連要穿的衣服都提前挑好才睡下，就沒法這麼說。"
+    "ko": "댓글을 복사해 재혁이 제안한 내용을 적어 둔 메모에 붙였다. 맨 위에 쓴 재혁의 이름을 지우고 처음부터 읽어 봤다.\n\n처음 보는 사람이 똑같이 세 배로 불려 준다고 했어도 그 호텔에 갔을까. 가기 전날 밤에 입고 갈 옷까지 골라 놓고 잤는데.",
+    "en": "He copied his draft into the note he’d made about the offer, deleted Jaehyuk’s name at the top and read it from the beginning.\n\nWould he have gone to the hotel if a stranger had offered to triple his money? He’d even picked out his clothes the night before.",
+    "ja": "書きかけのコメントを勧誘の内容を控えたメモに貼った。冒頭のジェヒョクの名前を消して、最初から読んだ。\n\n知らない人に同じように三倍にすると言われても、あのホテルへ行っただろうか。前の晩には着ていく服まで選んでから寝たのに。",
+    "zh-CN": "他把还没发出去的评论贴进记着投资提议的备忘录里，删掉最上面Jaehyuk的名字，从头读了一遍。\n\n要是换个陌生人说能让他的钱翻到三倍，他也会去那家酒店吗？那天他可是头天晚上就挑好了要穿的衣服。",
+    "zh-TW": "他把還沒送出的留言貼進記著投資提議的備忘錄，刪掉最上面Jaehyuk的名字，從頭讀了一遍。\n\n要是換個陌生人說能讓他的錢變成三倍，他也會去那間飯店嗎？那天他可是前一晚就挑好了要穿的衣服。"
   },
   "pen": {
     "ko": "서랍에서 꺼낸 볼펜이 영 안 나왔다. 종이 귀퉁이에 동그라미를 한참 그리다 손가락으로 펜을 굴렸다. 옆면에 은행 이름이 찍혀 있었다.",
@@ -2366,18 +2366,18 @@
     "zh-TW": "「對了，我們後來有收到信嗎？」\n\n當年的班長回了訊息。畢業第十年，誰回學校來拿就發給誰。沒人領的，搬辦公室時丟了。\n\n「丟得好。」\n「真的寄到家裡我就完了。」\n\nMinjun也傳了個笑臉，又把影片倒回拍到課桌的地方。"
   },
   "winter_a": {
-    "ko": "반장에게 내 편지를 기억하냐고 따로 묻는다",
-    "en": "Ask the class president privately about his letter",
-    "ja": "学級委員に自分の手紙を覚えているか個別に聞く",
-    "zh-CN": "私下问班长还记不记得自己的信",
-    "zh-TW": "私下問班長還記不記得自己的信"
+    "ko": "반장에게 내 편지 얘기를 묻는다",
+    "en": "Ask the class president about the letter",
+    "ja": "学級委員に手紙のことを聞く",
+    "zh-CN": "私下问班长那封信的事",
+    "zh-TW": "私下問班長那封信的事"
   },
   "winter_b": {
-    "ko": "영상을 올린 친구에게 뒷부분도 보내 달라고 한다",
-    "en": "Ask the friend who posted the clip for the rest",
-    "ja": "動画を上げた友達に続きを送ってもらう",
-    "zh-CN": "请发视频的同学把后半段也发来",
-    "zh-TW": "請傳影片的同學把後半段也傳來"
+    "ko": "친구에게 나머지 영상도 부탁한다",
+    "en": "Ask his friend for the rest of the clip",
+    "ja": "友達に動画の続きを頼む",
+    "zh-CN": "请同学发来后半段视频",
+    "zh-TW": "請同學傳來後半段影片"
   },
   "winter_0": {
     "ko": "「니가 봉투에 쓴 건 기억나. 애들이 그거 보고 나한테 자기들도 열쇠 맡겨야 되냐고 계속 물어봤거든」\n\n반장이 기억하는 대로 써 줬다.\n「편지 찾으러 올 때 서울 집 열쇠 가져올 것」\n\n민준은 한참 만에 답을 보냈다.\n「내가 그래서 못 갔네」",
@@ -2926,11 +2926,32 @@
     "zh-TW": "「去了首爾睡哪裡？」他想起畢業影片裡同學問的話。兩人拉著被子站開，比他剛到首爾睡的那間房還寬。"
   },
   "floor_end": {
-    "ko": "한 번 더 접으면 끝인데 상대가 이불을 놓지 않았다. “지금 이만큼이 얼마나 될까요?”\n\n새로 들어갈 집에 뭘 깔아야 되는데, 침대를 살지 이불 놓을 데를 만들지 고민이라고 했다. “이만큼을 아침마다 걷어서 넣어야 되잖아요. 저쪽 벽에 붙박이장이 들어갈지 모르겠어요.”\n\n민준은 전에 남의 방이랑 캐리어를 종이 위에 펴 놓고 계산해 본 적이 있었다. 접히는 가구는 다 접어 놓고 재면 안 된다고 대답했다. 그러고 나니 그 집이 어떻게 생겼는지 궁금해졌다.\n\n가방 앞주머니에서 반듯하게 접힌 도면 한 장이 나왔다. 입구에서 방까지 모서리가 두 개였다. 집을 구한 사람은 손가락으로 침대를 가져다 놓을 자리를 짚었다.\n\n민준은 탁자 위에 이불을 내려놓고 가장 긴 선의 길이를 봤다. 그 사람도 손가락을 가만히 뒀다. 어느 쪽 말을 먼저 해 주는 게 좋을까.",
-    "en": "One more fold and they'd be done, but the other person didn't let go. \"How big would you say this is?\"\n\nThey needed something for the floor in the place they were moving into, they said, and couldn't decide whether to buy a bed or make room to lay out bedding. \"I'd have to fold this much up and put it away every morning. I don't know if a built-in wardrobe will fit on that wall.\"\n\nMinjun had once spread out someone's room and suitcase on paper and done the math. He said you shouldn't measure folding furniture folded up. After that, he wanted to know what the place looked like.\n\nOut of the front pocket of a bag came a neatly folded floor plan. Two corners between the entrance and the room. The person who'd found the place put a finger where the bed would go.\n\nMinjun set the comforter down on the table and looked at the length of the longest line. The other person kept their finger still too. Which should he tell them first?",
-    "ja": "もう一回畳めば終わりなのに、相手は布団を放さなかった。「今のこれで、どれくらいの大きさですかね？」\n\n新しく入る家に何か敷かないといけないのだが、ベッドを買うか、布団を置く場所を作るか迷っているという。「これだけのものを毎朝上げてしまわなきゃいけないでしょう。あっちの壁に作り付けの収納が入るかどうか」\n\nミンジュンは以前、人の部屋とスーツケースを紙の上に広げて計算してみたことがあった。折りたためる家具は、全部畳んだ状態で測っちゃだめだと答えた。そう言ってから、その家がどんな形なのか気になった。\n\n鞄の前ポケットから、きちんと畳まれた図面が一枚出てきた。入口から部屋まで角が二つあった。家を決めた人が、指でベッドを置く場所を押さえた。\n\nミンジュンは机の上に布団を下ろして、いちばん長い線の長さを見た。その人も指をじっと置いたままにしていた。どちらの話を先にしてあげればいいだろう。",
-    "zh-CN": "再叠一次就好了，对方却没松手。“现在这样，大概有多大？”\n\n说是新搬去的房子得铺点什么，正犹豫是买床，还是留块地方铺被褥。“每天早上都得把这么一大堆收起来吧。不知道那面墙放不放得下嵌入式衣柜。”\n\nMinjun以前在纸上摊开过别人的房间和行李箱算过。他说，能折叠的家具不能按折起来的尺寸量。说完，他倒好奇那房子是什么样了。\n\n对方从包的前袋里掏出一张叠得整整齐齐的户型图。从入口到房间要拐两个弯。找好房子的人用手指按住了放床的位置。\n\nMinjun把被子放在桌上，看了看最长那条线有多长。对方也把手指一动不动地按着。该先说哪一边呢？",
-    "zh-TW": "再疊一次就好了，對方卻沒鬆手。「現在這樣，大概有多大？」\n\n說是新搬去的房子得鋪點什麼，正猶豫是買床，還是留塊地方鋪被褥。「每天早上都得把這麼一大堆收起來吧。不知道那面牆放不放得下嵌入式衣櫃。」\n\nMinjun以前在紙上攤開過別人的房間和行李箱算過。他說，能摺疊的傢俱不能按折起來的尺寸量。說完，他倒好奇那房子是什麼樣了。\n\n對方從包的前袋裡掏出一張疊得整整齊齊的戶型圖。從入口到房間要拐兩個彎。找好房子的人用手指按住了放床的位置。\n\nMinjun把被子放在桌上，看了看最長那條線有多長。對方也把手指一動不動地按著。該先說哪一邊呢？"
+    "ko": "한 번 더 접으면 끝인데 상대가 이불을 놓지 않았다. “지금 이만큼이 얼마나 될까요?”\n\n새로 들어갈 집에 뭘 깔아야 되는데, 침대를 살지 이불 놓을 데를 만들지 고민이라고 했다. “이만큼을 아침마다 걷어서 넣어야 되잖아요. 저쪽 벽에 붙박이장이 들어갈지 모르겠어요.”",
+    "en": "One more fold and they'd be done, but the other person didn't let go. \"How big would you say this is?\"\n\nThey needed something for the floor in the place they were moving into, they said, and couldn't decide whether to buy a bed or make room to lay out bedding. \"I'd have to fold this much up and put it away every morning. I don't know if a built-in wardrobe will fit on that wall.\"",
+    "ja": "もう一回畳めば終わりなのに、相手は布団を放さなかった。「今のこれで、どれくらいの大きさですかね？」\n\n新しく入る家に何か敷かないといけないのだが、ベッドを買うか、布団を置く場所を作るか迷っているという。「これだけのものを毎朝上げてしまわなきゃいけないでしょう。あっちの壁に作り付けの収納が入るかどうか」",
+    "zh-CN": "再叠一次就好了，对方却没松手。“现在这样，大概有多大？”\n\n说是新搬去的房子得铺点什么，正犹豫是买床，还是留块地方铺被褥。“每天早上都得把这么一大堆收起来吧。不知道那面墙放不放得下嵌入式衣柜。”",
+    "zh-TW": "再疊一次就好了，對方卻沒鬆手。「現在這樣，大概有多大？」\n\n說是新搬去的房子得鋪點什麼，正猶豫是買床，還是留塊地方鋪被褥。「每天早上都得把這麼一大堆收起來吧。不知道那面牆放不放得下嵌入式衣櫃。」"
+  },
+  "floor_case": {
+    "ko": "고시원 방에 캐리어를 펼 자리가 없어서 침대 위에 신문지를 깔겠다고 하던 사람이 생각났다. 민준이 물었다. “이불장 문 열고도 이만큼 자리가 나요?”",
+    "en": "He remembered the person who’d planned to put newspaper on the bed because the room was too small to unpack a suitcase. “Will you still have this much space with the closet open?”",
+    "ja": "狭い部屋でスーツケースを広げるためにベッドに新聞紙を敷くと言っていた人を思い出した。「押し入れの扉を開けても、これだけ場所がありますか？」",
+    "zh-CN": "他想起那个说房间太小，得在床上铺报纸才能摊开行李箱的人。“放被子的柜门打开，还能空出这么大块地方吗？”",
+    "zh-TW": "他想起那個說房間太小，得在床上鋪報紙才能攤開行李箱的人。「放棉被的櫃子打開門，還有這麼大的空間嗎？」"
+  },
+  "floor_coats": {
+    "ko": "문 뒤에 옷을 걸었다가 방문이 반밖에 안 열리던 고시원 사진이 생각났다. “붙박이장 문도 열어야 되잖아요. 이불 들고 어디 서 계실 거예요?”",
+    "en": "He thought of the tiny room where clothes hanging behind the door had kept it from opening all the way. “You’ll need to open the closet too. Where will you stand with the quilt in your arms?”",
+    "ja": "服を掛けたせいでドアが半分しか開かなかったコシウォンの部屋を思い出した。「クローゼットの扉も開けますよね。布団を抱えてどこに立ちます？」",
+    "zh-CN": "他想起那间考试院的房间，门背后挂了衣服，门就只能开一半。“衣柜的门也得开呀。您抱着被子站哪儿呢？”",
+    "zh-TW": "他想起那間考試院的房間，門後掛了衣服，門就只能開一半。「衣櫃的門也得開啊。您抱著棉被站哪裡呢？」"
+  },
+  "floor_plan": {
+    "ko": "가방 앞주머니에서 반듯하게 접힌 도면 한 장이 나왔다. 입구에서 방까지 모서리가 두 개였다. 집을 구한 사람은 손가락으로 침대를 가져다 놓을 자리를 짚었다.\n\n민준은 탁자 위에 이불을 내려놓고 가장 긴 선의 길이를 봤다. 그 사람도 손가락을 가만히 뒀다. 어느 쪽 말을 먼저 해 주는 게 좋을까.",
+    "en": "Out of the front pocket of a bag came a neatly folded floor plan. Two corners between the entrance and the room. The person who'd found the place put a finger where the bed would go.\n\nMinjun set the comforter down on the table and looked at the length of the longest line. The other person kept their finger still too. Which should he tell them first?",
+    "ja": "鞄の前ポケットから、きちんと畳まれた図面が一枚出てきた。入口から部屋まで角が二つあった。家を決めた人が、指でベッドを置く場所を押さえた。\n\nミンジュンは机の上に布団を下ろして、いちばん長い線の長さを見た。その人も指をじっと置いたままにしていた。どちらの話を先にしてあげればいいだろう。",
+    "zh-CN": "对方从包的前袋里掏出一张叠得整整齐齐的户型图。从入口到房间要拐两个弯。找好房子的人用手指按住了放床的位置。\n\nMinjun把被子放在桌上，看了看最长那条线有多长。对方也把手指一动不动地按着。该先说哪一边呢？",
+    "zh-TW": "對方從包的前袋裡掏出一張疊得整整齊齊的戶型圖。從入口到房間要拐兩個彎。找好房子的人用手指按住了放床的位置。\n\nMinjun把被子放在桌上，看了看最長那條線有多長。對方也把手指一動不動地按著。該先說哪一邊呢？"
   },
   "floor_a": {
     "ko": "방 한가운데를 비워 둔다",
