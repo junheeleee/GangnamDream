@@ -2955,7 +2955,7 @@
       "paths": ["assets/event_visual_contracts.json", "autoloads/BGMPlayer.gd", "autoloads/GameState.gd", "autoloads/ImageRegistry.gd", "content/events/**", "content/events_en/**", "content/meta/exposed_event_state_contracts.json", "content/meta/release_content_inventory.json", "content/meta/story_map.json", "content/meta/story_rules.json", "docs/human_gates.json", "scenes/MainGame.gd", "tools/audit.py", "tools/chapter5_human_reject_audit.py"]
     },
     {
-      "tool": "tools/peak_scene_chain_audit.py",
+      "tool": "tools/peak_scene_chain_audit.py --strict",
       "why": "정점 장면 체인·종막 기능/사실/변형 의미와 허위 계약·회복 차단; 패널 수는 관측값",
       "paths": [
         "content/events/**",
