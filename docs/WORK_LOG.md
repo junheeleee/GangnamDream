@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [세 갈래 통합](queue_archive/ORDER-731-TITLES.md) `039ac2eb3`.
+- [통합·업적](queue_archive/ORDER-731-TITLES.md) `96fda1cf2`.
 
 ## 2026-12-17
 
