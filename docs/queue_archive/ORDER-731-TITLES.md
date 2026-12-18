@@ -915,3 +915,4 @@
 ### 2026-12-18 · #119 병합 전 문장 검사
 
 [~] 착수 — 만지는 파일: tools/{new_scene_korean_audit,peak_scene_chain_audit,full_game_localization,full_game_localization_self_test}.py, locale/{late_choices,return_visit}.json, docs/queue_archive/ORDER-731-TITLES.md. 새 한국어 서술의 말투를 검사하고, 절정 선택지의 효과·플래그를 보존하면서 문장 편집과 숫자 검증을 분리한다. #119의 충돌 정리는 Claude 담당이다. 본문·엔딩·번역 원장과 체험판 계약은 유지한다.
+- 추가 범위: tools/zh_translation_audit.py. 간·번체 수량 판정은 이 파일이 담당한다. 일문 검사와 함께 실제 검토된 숫자 문맥을 재사용한다.
