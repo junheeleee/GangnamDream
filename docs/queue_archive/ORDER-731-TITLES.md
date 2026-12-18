@@ -689,3 +689,5 @@
 ### 12월 18일 · 잠이 모자란 아침과 마지막 반년
 
 [~] 착수. 일회성 T2 생활 사건·남은 돈과 시간의 선택, T1 마감 체인의 기존 마지막 연락. 수면 부족의 전날과 아침, 일찍 눕거나 커피를 마신 결과, 216~237주 계획의 세 답과 240주 연락의 연결을 검증한다. 이미 일어난 일과 실제 선택만 사용하고 지연 수신자·서명·208주 전후의 휴식 회상·저장·수치와 사건 순서를 지킨다. 현재 거처와 기존 초상·방의 음향 및 마감 연출을 사용한다. 만지는 파일은 content/events{,_en,_ja,_zh-CN,_zh-TW}/{life_events,arc_midgame,arc_drama}.json 세 사건, content/meta/full_game_localization.json, tools/full_game_volume_baseline.json, systems/LateChoices.gd, locale/late_choices.json, tools/AfterChoiceCheck.gd, 필요한 경우 content/meta/release_content_inventory.json과 docs/CONTENT_RATING_INVENTORY.md, 이 기록과 CLAUDE.md 및 docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md 링크다. 다섯 언어의 선택 전후와 저장 복귀, 같은 체험판 열 유형의 240주·후일담까지 대조한다.
+
+[~] 착수. 같은 묶음에 locale/minjun_thoughts.json 추가. 12월까지 밀린 사건에 월세가 여섯 번 남았다는 독백이 붙는 문제, 193주 계획과 수면 부족 재발 때의 실제 기록, 마지막 연락의 생일 중복까지 본다.
