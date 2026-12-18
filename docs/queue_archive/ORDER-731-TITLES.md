@@ -567,6 +567,13 @@
 
 ### 12월 18일 세 갈래 통합과 출시 전 점검
 
-[~] 착수 — 사용자 우선순위 1. main 5d6c0821e, codex/read-731 8c6da4dd1, codex/titles-731 69d65d075의 이력을 보존해 통합한다. 원본 변경은 세 브랜치의 공통 조상 이후 차이로 한정한다. 다은의 관계와 이전 저장, 후반 선택, 5언어 엔딩과 회상, 칭호·업적 표기를 대조한다. 사람의 최종 검수는 게임 완성과 원고 확정 뒤다.
+[x] 사용자 우선순위 1. main 5d6c0821e, codex/read-731 8c6da4dd1, codex/titles-731 69d65d075의 이력을 보존해 통합한다. 원본 변경은 세 브랜치의 공통 조상 이후 차이로 한정한다. 다은의 관계와 이전 저장, 후반 선택, 5언어 엔딩과 회상, 칭호·업적 표기를 대조한다. 사람의 최종 검수는 게임 완성과 원고 확정 뒤다.
 
 충돌 수리 대상은 CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,CONTENT_RATING_INVENTORY}.md, docs/queue_active/ORDER-846.md, 이 기록, tools/{DaeunMarriedMeaningCheck.gd,full_game_volume_baseline.json}, content/endings*.json, content/events*/{arc_daeun_extension,callback_events_39}.json, content/meta/{full_game_localization,release_content_inventory}.json이다. 자동 병합한 원고·분기·기존 검사도 검증한다. 검증 후 main을 앞으로 옮기고 해당 커밋의 원격 CI 결과를 확인한다.
+
+**통합본 `039ac2eb3`**. 첫 병합 `2304ca549`에서는 main의 교제 상태와 저장 복원 수정이 이미 있어 결혼 소식의 시점 검사까지 보존했다. 두 번째 병합에서는 다은이 취직한 뒤의 약속, 고향 예식장과 두 회상, 엔딩의 청혼 보류·약혼·예식 구분을 지켰다. 함께 바뀐 다섯 언어 120곳을 원고 단위로 대조했다. 나머지 후반 원고와 선택·결과·후일담의 연결을 함께 반영했다.
+
+- 격리한 Godot에서 5개 언어, 1280×800·960×600의 5·6쪽 100건, 다은 귀갓길·업적·칭호 동시 표시 10건에서 화면 넘침과 포커스 중복, 저장·프로필 변화가 없었다. 이전 저장 사본과 조건 시험이며 240주 새 완주는 없다.
+- 관련 검사 31개 중 219주 회의만 처음 실패했다. 새 원고에서 상철과 재혁의 말을 분리해 217주 회상을 포함한 여섯 문단이 됐다. `tools/Chapter5CausalRouteCheck.gd`의 기대 순서를 맞추고 실제로 표시된 여섯 문단, 15개 회상 조건과 45개 선택 결과의 소리를 재검했다. 나머지 검사와 정적 감사, 밸런스, 문단별 분량과 심의 목록 대조를 통과했다. 분량 판단은 기존 보류 24건을 유지한다.
+- 일회성 근거는 `build/integrate731`의 `bulk-log`, `Chapter5CausalRouteCheck.*/out`, `static.log`, `inv.proof`, `json-ok`, `pair.*/out`, `full.*/out`, `compact.*/out`이다. 원격 CI는 main 반영 후 해당 커밋에서 확인한다.
+- 다음은 4주에 첫 급여를 받아도 마지막 장에서 업적이 사라지는 문제다. 통합본 `pay.*/out`에서 지급 기록이 프로필에 남지만 종료 목록에서는 빠짐을 확인했다. 구 저장에 없는 획득 시점을 추정하지 않는다. 개발 중 문장 검수는 자체 진행하고 외부 최종 검수는 원고 확정 후에 한다.

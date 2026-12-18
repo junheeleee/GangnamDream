@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [엔딩 첫 발견](queue_archive/ORDER-731-TITLES.md) `109f0d347`.
+- [세 갈래 통합](queue_archive/ORDER-731-TITLES.md) `039ac2eb3`.
 
 ## 2026-12-17
 
