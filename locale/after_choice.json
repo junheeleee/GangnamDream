@@ -2758,25 +2758,25 @@
     "zh-TW": "掛衣服時，他碰到昌原寄來的那套面試西裝。有東西沿著下襬滾了一截。手往左邊口袋一伸，手指一下就穿進了夾層。"
   },
   "pocket_night0": {
-    "ko": "아침에 눈을 뜨니 휴대폰에 어젯밤 영수증이 그대로 떠 있었다. 11시 58분. 민준은 영수증 번호를 어머니한테 보내고, 밤새 의자에 걸쳐 둔 옷을 걷었다.",
-    "en": "The receipt was still on his phone when he woke up. 11:58 p.m. He sent his mother the receipt number and gathered up the clothes he’d left on the chair overnight.",
-    "ja": "朝、目を開けるとスマホに昨夜の領収書が出たままだった。午後十一時五十八分。母に領収書の番号を送り、椅子に掛けっぱなしの服を手に取った。",
-    "zh-CN": "早上醒来，手机上还停在昨晚的收据页面。晚上十一点五十八分。Minjun把收据编号发给妈妈，收起在椅背上搭了一夜的衣服。",
-    "zh-TW": "早上醒來，手機畫面還停在昨晚的收據上。晚上十一點五十八分。Minjun把收據編號傳給媽媽，收起掛在椅背上一整晚的衣服。"
+    "ko": "어머니가 영수증 번호를 물으셨다. 어젯밤 11시 58분에 결제한 화면을 보내 드렸다. 문자 목록으로 돌아가니 그때 답을 못 한 병동 문자가 보였다.\n\n민준은 휴대폰을 엎어 놓고 의자에 걸쳐 둔 옷을 걷었다.",
+    "en": "His mother wanted to check the receipt number. He sent her the screenshot. Payment time, 11:58 the night before. Back in his inbox he saw the message from the ward he hadn’t answered in time.\n\nMinjun put his phone facedown and gathered the clothes off the chair.",
+    "ja": "母から領収書の番号を確かめたいと連絡が来た。保存しておいた画面を送った。支払いは昨夜の十一時五十八分。受信一覧に戻ると、返事が間に合わなかった病棟からのメッセージが目に入った。\n\nスマホを伏せ、椅子に掛けてあった服を手に取った。",
+    "zh-CN": "妈妈发来消息，想核对一下收据编号。他把截图发了过去。付款时间是昨晚十一点五十八分。回到收件箱，他看见了那条没来得及回复的病房短信。\n\nMinjun把手机扣在桌上，收起搭在椅背上的衣服。",
+    "zh-TW": "媽媽傳訊息來，想核對收據編號。他把截圖傳了過去。付款時間是昨晚十一點五十八分。回到訊息列表，就看見那則沒來得及回覆的病房簡訊。\n\nMinjun把手機翻面擱下，收起掛在椅背上的衣服。"
   },
   "pocket_night1": {
-    "ko": "아침에 지갑을 열어 보니 신분증 자리가 비었다. 어젯밤 병원에서 접수할 때 꺼낸 게 마지막이었다. 의자에 걸쳐 둔 옷을 털자 신분증이 바닥에 떨어졌다.",
-    "en": "In the morning the ID slot in his wallet was empty. He’d last taken his card out at the clinic the night before. He shook out the clothes he’d left on the chair. The card dropped to the floor.",
-    "ja": "朝、財布を開くと身分証がない。昨夜、夜間診療の受付で出したのが最後だ。椅子に掛けてあった服を振ると、床に身分証が落ちた。",
-    "zh-CN": "早上打开钱包，放身份证的那一格空了。上回拿出来还是昨晚去看夜诊挂号的时候。抖了抖椅背上的衣服，身份证掉在了地上。",
-    "zh-TW": "早上打開皮夾，放身分證的那格空了。上回拿出來還是昨晚去看夜診掛號的時候。抖了抖椅背上的衣服，身分證掉到了地上。"
+    "ko": "지갑에 신분증이 없었다. 어젯밤 병원에서 접수할 때 꺼낸 게 마지막이었다. 병원에 전화하려다 의자에 걸쳐 둔 옷을 털어 봤다. 신분증이 바닥에 떨어졌다.",
+    "en": "His ID wasn’t in his wallet. The last time he’d had it out was at the clinic the night before. He was about to call when he thought to shake out the clothes on the chair. His ID fell to the floor.",
+    "ja": "財布に身分証がない。昨夜、夜間診療の受付で出したのが最後だ。病院に電話をかける前に、椅子に掛けたままの服を振ってみた。床に身分証が落ちた。",
+    "zh-CN": "钱包里没有身份证。上次拿出来还是昨晚看夜诊挂号的时候。正想打电话问问医院，他先抖了抖椅背上的衣服。身份证掉在了地上。",
+    "zh-TW": "皮夾裡找不到身分證。上次拿出來還是昨晚看夜診掛號的時候。正想打電話問醫院，他先抖了抖椅背上的衣服。身分證掉到了地上。"
   },
   "pocket_night2": {
-    "ko": "밤에 병동에서 전화가 오면 못 들을까 봐 벨소리를 끝까지 키워 뒀다. 아침에 알람이 울리자 민준은 벌떡 일어나 휴대폰부터 귀에 댔다.\n\n알람을 끄고 나니 도로 눕기는 틀렸다. 의자에 걸쳐 둔 옷부터 치웠다.",
-    "en": "He’d turned the volume all the way up in case the ward called in the night. When his alarm went off, he sat bolt upright and put the phone to his ear.\n\nNo hope of getting back to sleep now. He started clearing the clothes off the chair.",
-    "ja": "夜中に病棟から電話が来てもいいように、音量を最大にしておいた。朝、アラームが鳴ると飛び起きてスマホを耳に当てた。\n\nアラームを止めても、もう眠れそうになかった。椅子に掛けた服から片づけた。",
-    "zh-CN": "怕半夜听不见病房打来的电话，他把音量调到了最大。早上闹钟一响，Minjun猛地坐起来，抓起手机贴到耳边。\n\n关掉闹钟，睡意全没了。他先收拾起椅背上的衣服。",
-    "zh-TW": "怕半夜沒聽到病房打來的電話，他把音量調到最大。早上鬧鐘一響，Minjun猛地坐起來，抓起手機貼到耳邊。\n\n關掉鬧鐘，睡意全沒了。他先收拾起椅背上的衣服。"
+    "ko": "병동에서 전화가 오면 못 들을까 봐 벨소리를 끝까지 키워 뒀다. 의자에 걸린 옷을 걷다 말고 첫 신호에 전화를 받았다.\n\n“안녕하세요. 고객님께 딱 맞는 요금제를…”\n\n민준은 전화를 끊고 의자에서 흘러내린 옷을 다시 주워 들었다.",
+    "en": "He’d turned his ringer all the way up in case the ward called. Sorting through his clothes, he picked up on the first ring.\n\n“Hello! We have just the phone plan for…”\n\nMinjun hung up and picked up the clothes that had slipped off the chair.",
+    "ja": "病棟からの電話を聞き逃さないよう着信音を最大にしておいた。服を片づけていたら電話が鳴った。一度で出た。\n\n「お客様にぴったりの料金プランを……」\n\nミンジュンは電話を切り、椅子から滑り落ちた服を拾い直した。",
+    "zh-CN": "怕漏接病房的电话，他把铃声音量调到了最大。收拾衣服时手机一响，他立刻接了。\n\n“您好，我们有一款特别适合您的手机套餐……”\n\nMinjun挂了电话，捡起从椅背滑落的衣服。",
+    "zh-TW": "怕漏接病房的電話，他把鈴聲調到最大。收拾衣服時手機才響了一聲，他就接了。\n\n「您好，這裡有個很適合您的資費方案……」\n\nMinjun掛掉電話，撿起從椅背滑落的衣服。"
   },
   "pocket_lift": {
     "ko": "서울역에서 엘리베이터를 거꾸로 탔던 그 아저씨도 이랬다. 그땐 아들이 아버지 손가락을 도로 밀어 넣어 드렸다.",
@@ -3549,11 +3549,11 @@
     "zh-TW": "講座開始前五分鐘，最後一張名牌的主人來了，肩上還扛著一把折疊椅。「我沒借書，這個可以放下來了嗎？」\n\nMinjun說自己也把門口的公告看了兩遍。兩人笑完，找了好一會兒才找到打開椅子的拉桿。\n\n「可以把椅子轉向門口嗎？我在等人，怕他進來找不到我。」\n\nMinjun把椅子轉好，走到門外看了看。那個人朝他揮了揮手。站在走廊盡頭也看得清那張臉。"
   },
   "closing": {
-    "ko": "창원 세탁소 번호표가 아직 달려 있는 양복을 꺼냈다. 주머니를 털고 창가에 잠시 걸어 뒀다. 어깨 끝에 오후 햇빛이 한 줄 비쳤다. 민준은 양복 윗도리를 걸쳐 봤다.",
-    "en": "He took out his interview jacket. The ticket from the cleaner’s in Changwon was still attached. He emptied the pockets and hung it by the window. A strip of afternoon sun fell across one shoulder. He tried it on.",
-    "ja": "昌原のクリーニング屋の番号札がまだついた背広を出した。ポケットを空にして窓際に掛けた。肩先に午後の日が一筋差した。ミンジュンは上着に袖を通した。",
-    "zh-CN": "他取出那件还挂着昌原干洗店号码签的西装，掏空口袋，挂在窗边。午后的阳光斜斜照在一边肩头。Minjun试着穿上了西装。",
-    "zh-TW": "他拿出那件還掛著昌原洗衣店號碼牌的西裝，清空口袋，掛在窗邊。午後的陽光斜斜照在一邊肩頭。Minjun試著穿上西裝外套。"
+    "ko": "창원 세탁소 번호표가 아직 달려 있는 양복을 꺼냈다. 한쪽 어깨에 먼지가 하얗게 앉아 있었다. 손바닥으로 몇 번을 쓸어내리고 양복 윗도리를 걸쳤다.",
+    "en": "He took out the suit with the ticket from the cleaner’s in Changwon still attached. A pale film of dust covered one shoulder. He brushed it off with his palm and put on the jacket.",
+    "ja": "昌原のクリーニング屋の番号札がまだついた背広を出した。片方の肩にうっすらほこりが積もっていた。手のひらで何度か払い、上着に袖を通した。",
+    "zh-CN": "他拿出那套还挂着昌原干洗店号码签的西装。一边肩头落了一层薄灰。他用手掌掸了好几下，穿上了外套。",
+    "zh-TW": "他拿出那套還掛著昌原洗衣店號碼牌的西裝。一邊肩頭積了層薄灰。他用手掌拍了幾下，穿上外套。"
   },
   "closing_lining": {
     "ko": "왼쪽 주머니에 손을 넣었다. 한 번 뜯었다 다시 꿰맨 자리에 손끝이 닿았다. 맨 끝에 지은 매듭은 아직도 손톱에 걸렸다.",
