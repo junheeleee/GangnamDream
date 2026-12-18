@@ -244,7 +244,7 @@ static func autumn(week: int) -> String:
 	return OCTOBER[sent.key] if _companion(week) == sent.key else OCTOBER.changed
 
 
-static func autumn_memory() -> Dictionary:
+static func autumn_answer() -> Dictionary:
 	if not FILM.FLOW.is_full_run() or GameState.turn < 230:
 		return {}
 	var reads: Dictionary = FILM.FLOW.snapshot().get("read_receipts", {})
@@ -260,16 +260,23 @@ static func autumn_memory() -> Dictionary:
 			return {}
 	elif sent.pick != 0:
 		return {}
+	done["after_key"] = "work" if sent.pick == 0 else done.key
+	return done
+
+
+static func autumn_memory() -> Dictionary:
+	var done := autumn_answer()
+	if done.is_empty(): return {}
 	var event: Dictionary = DataRegistry.find_event(OCTOBER[done.key])
 	if event.is_empty():
 		return {}
 	var lang := LocaleManager.language
-	var after_key: String = "work" if sent.pick == 0 else done.key
 	return {
+		"answer": done,
 		"title": event.title,
 		"place": event.background,
 		"line": WORDS.data["autumn_" + done.key + str(done.pick)][lang],
-		"after": WORDS.data["autumn_after_" + after_key + str(done.pick)][lang],
+		"after": WORDS.data["autumn_after_" + done.after_key + str(done.pick)][lang],
 	}
 
 

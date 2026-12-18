@@ -22,6 +22,7 @@ func _ready() -> void:
 	_call_and_viewing()
 	_first_meal()
 	_autumn_answers()
+	_autumn_replies()
 	_last_evening()
 	_last_plan()
 	_sleep_again()
@@ -1178,6 +1179,70 @@ func _autumn_answers() -> void:
 					_expect(AFTER.commit(233,key,reply) == AFTER.text(key+"_"+str(reply)), "autumn answer "+key)
 					_expect(AFTER.answer(key) == reply and AFTER.scene(233).is_empty(), "autumn repeat "+key)
 					_expect(before == [GameState.money,GameState.health,GameState.mental], "autumn payment repeated")
+	LocaleManager.set_language(language)
+
+
+func _autumn_replies() -> void:
+	const YEAR := AFTER.FIFTH.YEAR
+	const FLOW := YEAR.FILM.FLOW
+	const REVIEW := preload("res://systems/LifeReview.gd")
+	var language := LocaleManager.language
+	for code in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(code)
+		var seen := {}
+		for kind in AFTER.AUTUMN_REPLIES:
+			var key := "autumn_" + str(kind)
+			for picked in 2:
+				for reply in 2:
+					GameState.start_new_game()
+					_expect(FLOW.initialize_fresh_run(), "autumn full run")
+					GameState.turn = 233
+					var reads := {}
+					var invitation := 226 + picked + reply
+					var october := 230 + picked + reply
+					var partner := ["daeun", "jiyeon"][reply] as String
+					var plan := int(kind == "changed")
+					reads[str(invitation)] = [_applied(YEAR.SEPTEMBER[partner], invitation, plan)]
+					reads[str(october)] = [_applied(YEAR.OCTOBER[kind], october, picked)]
+					GameState.flags[FLOW.STATE_KEY].read_receipts = JSON.parse_string(JSON.stringify(reads))
+					var day := AFTER.scene(233)
+					_expect(day.get("text") == AFTER._words([key + str(picked), key]), "autumn question " + key)
+					_expect(day.get("choices") == [AFTER.text(key + "_a"), AFTER.text(key + "_b")], "autumn buttons " + key)
+					var before := [GameState.money, GameState.health, GameState.mental]
+					_expect(AFTER.commit(233, key, 2) == "", "invalid autumn reply")
+					_expect(AFTER.commit(233, key, reply) == AFTER.text(key + "_" + str(reply)), "autumn reply " + key)
+					_expect(AFTER.commit(233, key, 1 - reply) == "" and AFTER.scene(233).is_empty(), "repeated reply")
+					_expect(before == [GameState.money, GameState.health, GameState.mental], "repaid autumn fee")
+					GameState.turn = 240
+					var book: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+					GameState.flags[AFTER.BOOK] = book
+					var memory := YEAR.autumn_memory()
+					if memory.is_empty():
+						_expect(false, "missing October choice " + key)
+						continue
+					var after := AFTER.text(key + "_after" + str(reply))
+					var work := GameState.CAREER_AFTERWORD.read()
+					REVIEW.edition({"id":"ordinary_life","title":"test"}, work)
+					_expect(memory.line in work.beats and work.aftermath.count(after) == 1 and memory.after not in work.aftermath, "autumn afterword " + key + code)
+					if picked == 0:
+						_expect(not seen.has(after), "duplicate autumn afterword " + key)
+						seen[after] = true
+					for stale in [{"week":233,"pick":reply}, {"week":234,"pick":reply,"source_pick":picked},
+							{"week":233,"pick":reply,"source_pick":1-picked}, {"week":233,"pick":0.5,"source_pick":picked}]:
+						book[key] = stale
+						_expect(AFTER.autumn_after(memory) == memory.after, "stale autumn afterword " + key)
+					GameState.flags.erase(AFTER.BOOK)
+					_expect(AFTER.autumn_after(memory) == memory.after, "legacy autumn afterword " + key)
+					GameState.turn = 233
+					var row: Dictionary = reads[str(october)][0]
+					GameState.flags[FLOW.STATE_KEY].read_receipts = reads
+					row.turn = 234
+					_expect(AFTER.scene(233).is_empty(), "future autumn answer")
+					row.turn = october
+					reads[str(invitation)][0].choice_index = 1 - plan
+					_expect(AFTER.scene(233).is_empty(), "different autumn plan")
+					reads.erase(str(invitation))
+					_expect(AFTER.scene(233).is_empty(), "no invitation")
 	LocaleManager.set_language(language)
 
 

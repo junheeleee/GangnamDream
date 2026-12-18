@@ -1952,6 +1952,384 @@
     "zh-CN": "旁边看答题卡的人说，自己每天早上都接夜班的班。Minjun递过那张纸。“早上要是收到这个，您头一句会问什么？”\n\n“多了多少钱？啊，等一下……”\n\n那人在问题边上写了一行。“有顾客打电话来问过吗？”",
     "zh-TW": "旁邊看回覆卡的人說，自己每天早上都和夜班的人交班。Minjun遞過那張紙。「早上要是收到這個，您第一句會問什麼？」\n\n「多了多少錢？啊，在那之前……」\n\n那人在問題旁邊寫了一行。「有客人打電話來問過嗎？」"
   },
+  "autumn_office0": {
+    "ko": "도서관에서 질문을 하나 더 보내 왔다. 「열 부나 뽑았다는 데서 저도 웃었어요. 근데 제 것도 벌써 한 부 뽑은 분이 있대요.」",
+    "en": "The library passed along a follow-up. “I laughed at the bit about ten copies. Turns out someone’s printed a copy of mine, too.”",
+    "ja": "図書館から質問の続きが届いた。「十部も印刷されてたってところ、私も笑っちゃいました。そしたら私のも、もう一部印刷した人がいて」",
+    "zh-CN": "图书馆转来了追问。“听您说印了十份，我也笑了。结果我那份也有人打印出来了。”",
+    "zh-TW": "圖書館轉來了後續的提問。「聽您說印了十份，我也笑了。結果我的檔案也有人印了一份。」"
+  },
+  "autumn_office1": {
+    "ko": "도서관에서 민준이 써 붙인 답변 카드 사진을 보내 왔다. 두 줄 아래에 작은 글씨로 답이 달렸다. 「메일은 그대로 보냈어요. 근데 벌써 한 부 뽑으셨대요.」",
+    "en": "The library sent a photo of his unsigned card. Under his two lines someone had squeezed in a note. “I sent the email just as you wrote it. But someone’s already printed a copy.”",
+    "ja": "図書館から、名前を伏せて書いた回答カードの写真が届いた。二行の下に小さな字で続きがあった。「この通りにメールを送りました。でも、もう一部印刷した人がいて」",
+    "zh-CN": "图书馆发来了那张匿名答复卡的照片。两行字下面多了一行小字。“我照着您写的发了邮件。可已经有人打印了一份。”",
+    "zh-TW": "圖書館傳來了那張匿名回覆卡的照片。兩行字下面多了一行小字。「我照著您寫的寄了信。可是已經有人印了一份。」"
+  },
+  "autumn_office": {
+    "ko": "「바꿔 드리러 갔더니 거기다 회의 때 하실 말씀을 다 적어 놓으신 거예요. 그냥 돌아왔는데, 어떡하죠?」\n\n민준도 그날 열 장 중 아홉 장만 걷어 왔다. 한 장은 부장님 손에 있었다.",
+    "en": "“I went to swap it out. They’d written all their notes for the meeting on it. I left it there. What do I do now?”\n\nMinjun had collected only nine copies that day. His boss was holding the tenth.",
+    "ja": "「差し替えに行ったら、会議で話すことがびっしり書き込んであって。そのまま戻ってきたんですけど、どうしましょう」\n\nあの日、ミンジュンも九部しか回収できなかった。残りの一部は部長が手に持っていた。",
+    "zh-CN": "“我去换的时候，发现人家把开会要说的话都写在上面了。我没拿就回来了，现在怎么办？”\n\n那天Minjun也只收回了九份。最后一份还在部长手里。",
+    "zh-TW": "「我去換的時候，才發現人家把開會要講的話全寫在上面了。我沒拿就回來了，現在怎麼辦？」\n\n那天Minjun也只收回了九份。最後一份還在部長手裡。"
+  },
+  "autumn_office_a": {
+    "ko": "달라진 부분만 표시해 보라고 한다",
+    "en": "Suggest marking what changed",
+    "ja": "変更箇所に印をつけるよう勧める",
+    "zh-CN": "建议标出改动的地方",
+    "zh-TW": "建議標出改過的地方"
+  },
+  "autumn_office_b": {
+    "ko": "마지막 한 장을 어떻게 돌려받았는지 쓴다",
+    "en": "Tell them how he got the last copy back",
+    "ja": "最後の一部を返してもらった話を書く",
+    "zh-CN": "说说最后一份是怎么收回来的",
+    "zh-TW": "說說最後一份是怎麼收回來的"
+  },
+  "autumn_office_0": {
+    "ko": "「어디가 달라졌는지 먼저 물어보실 거예요. 새로 뽑은 거에 밑줄 쳐서 가져가 보세요.」 민준은 보내기 전에 한 줄 더 썼다. 「한 군데만 바뀐 거면 좋겠네요. 저는 일곱 군데였어요.」",
+    "en": "“They’ll want to know what changed. Try underlining it on the new copy.” Before he hit send he added, “Hope it’s just one thing. I had seven.”",
+    "ja": "「まず、どこが変わったか聞かれると思います。新しいほうに下線を引いて持っていってみてください」送る前に一言足した。「一か所だといいですね。僕は七か所でした」",
+    "zh-CN": "“对方多半会先问哪里改了。你在新印的那份上把改过的地方画出来，再拿过去试试。”发送前他又加了一句。“希望只有一处。我那次有七处。”",
+    "zh-TW": "「對方大概會先問哪裡改了。你把改過的地方在新印的那份上畫線，再拿過去試試。」送出前他又加了一句。「希望只有一處。我那次有七處。」"
+  },
+  "autumn_office_1": {
+    "ko": "「부장님이 메모를 다 옮겨 적으실 때까지 서 있었어요. 다 쓰셨나 싶어서 손을 내밀면 또 뭐가 생각나시는지, 세 번이나 그랬어요.」",
+    "en": "“I stood there while my boss copied out his notes. Every time I held out my hand he’d think of something else to write. Three times.”",
+    "ja": "「部長が全部書き写すまで立って待ちました。終わったかなと思って手を出すと、また何か思いついて書き始めるんです。それが三回も」",
+    "zh-CN": "“我站在旁边等部长把笔记抄完。每次以为他写完了，刚伸手，他又想起什么接着写。一共伸了三回手。”",
+    "zh-TW": "「我站在旁邊等部長把筆記抄完。每次以為他寫完了，手才剛伸出去，他又想到什麼繼續寫。一共伸了三次手。」"
+  },
+  "autumn_office_after0": {
+    "ko": "도서관 게시판에 답글이 올라왔다. 「두 군데였어요. 두 번째는 그분이 찾아 주셨어요.」",
+    "en": "A reply appeared on the library board. “There were two changes. The person with the printout spotted the second one for me.”",
+    "ja": "図書館の掲示板に返事があった。「二か所でした。二つ目は、印刷したご本人が見つけてくれました」",
+    "zh-CN": "图书馆的留言板上有了回复。“有两处。第二处还是打印的那位帮我找出来的。”",
+    "zh-TW": "圖書館的留言板上有了回覆。「有兩處。第二處還是印出來的那位幫我找到的。」"
+  },
+  "autumn_office_after1": {
+    "ko": "도서관 게시판에 짧은 답이 달렸다. 「저도 기다렸어요. 의자를 주시더라고요.」",
+    "en": "A short reply went up on the library board. “I waited too. They got me a chair.”",
+    "ja": "図書館の掲示板に短い返事があった。「私も待ちました。椅子を出してくれました」",
+    "zh-CN": "图书馆的留言板上多了一句回复。“我也等了。人家还给我搬了把椅子。”",
+    "zh-TW": "圖書館的留言板上多了一句回覆。「我也等了。人家還搬了張椅子給我。」"
+  },
+  "autumn_delivery0": {
+    "ko": "도서관에서 온 메일에 손으로 그린 약도가 붙어 있었다. 「녹음에서 딸깍 소리 나잖아요. 그거 듣고 저도 일단 세우고 전화했어요.」",
+    "en": "The library forwarded a hand-drawn map. “You know that clicking sound in the recording? I remembered it, pulled over and called.”",
+    "ja": "図書館からのメールに手描きの地図がついていた。「録音のカチカチって音、あれを思い出して、私もいったん停めて電話しました」",
+    "zh-CN": "图书馆的邮件里附了张手绘地图。“您录音里那两声嗒嗒，我一想起来就先停好车，打了个电话。”",
+    "zh-TW": "圖書館的信裡附了一張手繪地圖。「您錄音裡那兩聲喀噠，我一想起來就先把車停好，打了通電話。」"
+  },
+  "autumn_delivery1": {
+    "ko": "도서관 게시판에 약도가 한 장 더 올라왔다. 「동그라미가 무슨 뜻인가 했어요. 저도 오늘 길가에 세워 놓고 전화할 데부터 찾았어요.」",
+    "en": "Another map went up on the library board. “I wondered what that circle was for. Today the first thing I looked for was a place to pull over and call.”",
+    "ja": "図書館の掲示板にもう一枚、地図が載った。「丸は何の印かと思ってました。今日は私も、まず停めて電話できる場所を探しました」",
+    "zh-CN": "图书馆的留言板上又多了一张地图。“我还纳闷那个圈是什么意思呢。今天我也先找了个能停车打电话的地方。”",
+    "zh-TW": "圖書館的留言板上又多了一張地圖。「我還在想那個圈是什麼意思。今天我也先找了個能停車打電話的地方。」"
+  },
+  "autumn_delivery": {
+    "ko": "담이 끝나는 곳에 빨간 대문이 두 개였다. 골목을 사이에 두고 서로 마주 보고 있었다. 「전화로 빨간 대문인 집이라고만 하셔서요. 내일 또 여기 가는데, 뭘 물어봐야 할까요?」\n\n민준은 약도를 확대해 봤다. 문마다 우유 주머니가 하나씩 걸려 있었다. 그것까지 똑같았다.",
+    "en": "At the end of the wall were two red gates facing each other across the alley. “All they said was ‘the red one.’ I’m going back tomorrow. What should I ask?”\n\nMinjun zoomed in. Each gate even had the same milk delivery bag.",
+    "ja": "塀の端に赤い門が二つ、路地を挟んで向かい合っていた。「電話で赤いほうとしか言われなくて。明日も行くんですけど、何て聞けばいいですか」\n\n拡大すると、どちらの門にも牛乳受けの袋が下がっていた。そこまで一緒だった。",
+    "zh-CN": "围墙尽头，两扇红门隔着巷子正对着。“电话里只说是红门那家。明天还得去，我该怎么问？”\n\nMinjun放大了图。两扇门上各挂着一个装鲜奶的袋子，连袋子都一样。",
+    "zh-TW": "圍牆盡頭，兩扇紅門隔著巷子正對著。「電話裡只說是紅門那家。明天還得去，我該怎麼問？」\n\nMinjun把圖放大。兩扇門上各掛著一個裝鮮奶的袋子，連袋子都一樣。"
+  },
+  "autumn_delivery_a": {
+    "ko": "문을 나서면 큰길이 어느 쪽인지 묻는다",
+    "en": "Ask from the resident’s side",
+    "ja": "家から見た向きで聞く",
+    "zh-CN": "从屋里往外看的方向问",
+    "zh-TW": "從屋裡往外看的方向問"
+  },
+  "autumn_delivery_b": {
+    "ko": "우유 주머니 얘기를 꺼내 보라고 한다",
+    "en": "Mention the bags on the gates",
+    "ja": "門の袋の話をする",
+    "zh-CN": "说说门上挂的袋子",
+    "zh-TW": "提提門上掛的袋子"
+  },
+  "autumn_delivery_0": {
+    "ko": "「대문 열고 나오시면 큰길이 어느 쪽이에요?」 써 놓고 보니 민준도 잠깐 헷갈렸다. 따라 그린 약도를 뒤집어 창에 대 보니 그제야 방향이 맞았다.",
+    "en": "“When you step out of your gate, which way is the main road?” Even Minjun had to turn his sketch over and hold it to the window to get his bearings.",
+    "ja": "「門を出たら大通りはどっちですか？」書いた本人も一瞬迷った。描いた地図を裏返して窓に透かすと、やっと向きが合った。",
+    "zh-CN": "“您走出大门，大路在哪边？”写完连Minjun也有点糊涂了。他把自己画的图翻过来贴在窗上，方向才对上。",
+    "zh-TW": "「您走出大門，馬路在哪一邊？」寫完連Minjun都有點搞混了。他把自己畫的圖翻過來貼在窗上，方向才對得上。"
+  },
+  "autumn_delivery_1": {
+    "ko": "「저 같으면 우유 주머니가 두 집 다 똑같다고 할 것 같아요. 그걸 매일 보시는 분은 뭐가 다른지 아실 테니까요.」",
+    "en": "“I’d tell them the milk bags look identical. Someone who sees them every day might know the difference.”",
+    "ja": "「僕なら牛乳の袋まで同じですねって言ってみます。毎日見てる人なら、違いがわかるかもしれません」",
+    "zh-CN": "“换了我，就说两家的牛奶袋都一模一样。天天见的人，说不定一眼就能看出区别。”",
+    "zh-TW": "「換成我，就說兩戶的牛奶袋看起來一模一樣。天天看的人，說不定一眼就看得出差別。」"
+  },
+  "autumn_delivery_after0": {
+    "ko": "도서관 게시판에 올라온 약도에 작은 발자국 한 쌍이 그려져 있었다. 발끝은 대문 밖을 향했다. 그 옆에 ‘나오면 오른쪽’이라고 쓰여 있었다.",
+    "en": "Two little footprints appeared on the map, pointing away from the gate. Beside them it said, “Right as you walk out.”",
+    "ja": "地図に小さな足跡が二つ増えた。門を背にして立っている。横に「出たら右」とあった。",
+    "zh-CN": "地图上多了一双小脚印，脚尖朝着门外。旁边写着“出门往右”。",
+    "zh-TW": "地圖上多了一雙小腳印，腳尖朝著門外。旁邊寫著「出門往右」。"
+  },
+  "autumn_delivery_after1": {
+    "ko": "도서관 게시판에 새 약도가 올라왔다. 우유 주머니 하나에만 옷핀이 그려져 있었다. 「이걸 그리려고 오늘은 파란 펜을 사 갔어요.」",
+    "en": "On the new map on the library board, one milk bag had a safety pin. “I bought a blue pen today just to draw that.”",
+    "ja": "図書館の掲示板の新しい地図には、片方の袋にだけ安全ピンがあった。「これを描くために今日は青いペンを買いました」",
+    "zh-CN": "图书馆留言板上的新地图里，只有一个牛奶袋上画了枚别针。“今天特意买了支蓝笔，就为了画这个。”",
+    "zh-TW": "圖書館留言板上的新地圖裡，只有一個牛奶袋上畫了枚別針。「今天特地買了支藍筆，就是為了畫這個。」"
+  },
+  "autumn_team0": {
+    "ko": "도서관 녹음을 다시 듣다가 자기 목소리가 끊긴 데서 멈췄다. 그 밑에 댓글이 하나 달렸다. 「저도 제 몫부터 계산했어요. 동업자한테는 아직 말 못 했어요.」",
+    "en": "He paused the library recording where his voice trailed off. Someone had commented, “I worked out my share first too. I haven’t told my business partner.”",
+    "ja": "図書館の録音で自分が黙り込んだところで再生を止めた。下にコメントが一つあった。「僕も自分の取り分から計算しました。相棒にはまだ言えてません」",
+    "zh-CN": "听图书馆的录音时，他在自己没再出声的地方按了暂停。底下有条留言。“我也先算了自己那份。还没敢告诉合伙人。”",
+    "zh-TW": "重聽圖書館的錄音時，他在自己沒再出聲的地方按了暫停。底下有則留言。「我也先算了自己那份。還沒敢告訴合夥人。」"
+  },
+  "autumn_team1": {
+    "ko": "도서관에서 민준이 종이를 접어 만든 달력 사진을 보내 왔다. 두 날짜 사이에 누가 연필로 물음표를 그려 놨다.",
+    "en": "The library sent a photo of the calendar he’d folded out of paper. Someone had penciled a question mark between the two dates.",
+    "ja": "図書館から、紙を折って作ったカレンダーの写真が届いた。二つの日付の間に、誰かが鉛筆で「？」と書いていた。",
+    "zh-CN": "图书馆发来了他用纸折的日历的照片。两个日期之间，有人用铅笔画了个问号。",
+    "zh-TW": "圖書館傳來他用紙摺成的日曆照片。兩個日期之間，有人用鉛筆畫了個問號。"
+  },
+  "autumn_team": {
+    "ko": "「같이 일하는 친구랑 첫 월급을 얼마씩 가져갈지 정하다가 싸웠어요. 똑같이 나누자고 했는데, 자기는 그 돈으론 못 산대요.」\n\n민준은 쓰던 답을 지웠다. 둘이 얼마를 벌었는지도, 그 친구한테 얼마가 필요한지도 몰랐다.",
+    "en": "“My friend and I had a fight over our first paychecks. I said fifty-fifty. He said he couldn’t live on that.”\n\nMinjun erased his reply. He had no idea what they’d made or how much the friend needed.",
+    "ja": "「一緒に始めた友達と、最初の給料を決めるところでもめました。半分ずつって言ったら、それじゃ暮らせないって」\n\nミンジュンは返事を消した。二人の稼ぎも、友達にいくら必要なのかも知らなかった。",
+    "zh-CN": "“我跟一起创业的朋友商量第一次怎么发工资，吵起来了。我说平分，他说那点钱不够过日子。”\n\nMinjun删了刚写的回复。两人赚了多少，那个朋友需要多少，他都不知道。",
+    "zh-TW": "「我跟一起創業的朋友為了第一筆薪水吵了起來。我說平分，他說那點錢不夠過日子。」\n\nMinjun刪了剛寫的回覆。兩人賺了多少，那個朋友需要多少，他都不知道。"
+  },
+  "autumn_team_a": {
+    "ko": "두 사람이 한 달에 얼마씩 쓰는지 묻는다",
+    "en": "Ask what each of them spends a month",
+    "ja": "ひと月にそれぞれいくら使うか聞く",
+    "zh-CN": "问两人每月各花多少",
+    "zh-TW": "問兩人每個月各花多少"
+  },
+  "autumn_team_b": {
+    "ko": "다음 월급날을 언제로 잡았는지 묻는다",
+    "en": "Ask when the next payday is",
+    "ja": "次の給料日がいつか聞く",
+    "zh-CN": "问下次发薪日是哪天",
+    "zh-TW": "問下次發薪日是哪天"
+  },
+  "autumn_team_0": {
+    "ko": "「저는 그때 월세 얘기부터 꺼내기가 좀 창피했어요. 두 분은 서로 한 달에 얼마 쓰는지 아세요?」 월세 얘기를 뺄까 하다가 그대로 보냈다.",
+    "en": "“Back then I was embarrassed to bring up rent. Do you know what the other spends each month?” He nearly cut the bit about rent. He sent it anyway.",
+    "ja": "「僕はあの頃、家賃の話をするのが少し恥ずかしかったんです。お互い、月にいくら使うか知ってますか？」家賃のくだりを消しかけて、そのまま送った。",
+    "zh-CN": "“那会儿我都不好意思提房租。你们知道对方一个月花多少钱吗？”他差点把房租那句删了，最后还是照原样发了出去。",
+    "zh-TW": "「那時我都不好意思提房租。你們知道對方一個月花多少錢嗎？」他差點把房租那句刪了，最後還是照原樣送出。"
+  },
+  "autumn_team_1": {
+    "ko": "「다음 월급날이 언제라고 생각하세요? 친구분도 같은 날을 생각하고 계실까요?」 민준은 휴대폰 달력을 한 달 넘겨 놓고 답을 기다렸다.",
+    "en": "“Do you both have the same date in mind for the next payday?” He flipped ahead a month on his phone and waited.",
+    "ja": "「次の給料日、お友達も同じ日だと思ってますか？」スマホのカレンダーを翌月に送って返事を待った。",
+    "zh-CN": "“你们俩想的下个发薪日，是同一天吗？”他把手机日历翻到下个月，等着回音。",
+    "zh-TW": "「你們兩個想的下次發薪日，是同一天嗎？」他把手機日曆翻到下個月，等著回音。"
+  },
+  "autumn_team_after0": {
+    "ko": "도서관 게시판에 뒤늦게 답이 달렸다. 「월세 얘기는 친구가 먼저 꺼냈어요. 보증금 올려 달라는 문자를 같이 봤어요.」",
+    "en": "A reply finally appeared on the library board. “My friend brought up rent first. We read the landlord’s text asking for a bigger deposit together.”",
+    "ja": "図書館の掲示板にようやく返事がついた。「家賃の話を切り出したのは友達でした。保証金を上げてほしいっていう大家さんからのメールを一緒に読みました」",
+    "zh-CN": "图书馆的留言板上终于有了回复。“是朋友先提的房租。房东发短信要加押金，我们一起看了那条短信。”",
+    "zh-TW": "圖書館的留言板上終於有了回覆。「是朋友先提房租的。房東傳訊息要求提高押金，我們一起看了那則訊息。」"
+  },
+  "autumn_team_after1": {
+    "ko": "「저는 다음 달 말이요. 친구는 거래처에서 돈이 들어오는 날로 생각하고 있었대요.」 둘이 표시한 달력을 보니 그 사이에 일요일이 세 번 있었다.",
+    "en": "“I meant the end of next month. My friend meant when the client pays.” On their calendar three Sundays fell between the two marks.",
+    "ja": "「僕は来月末、友達は次に代金が振り込まれる日でした」二人が印をつけた日付の間に、日曜日が三つあった。",
+    "zh-CN": "“我想的是下个月底，朋友想的是客户付下一笔款的日子。”两人在日历上标的日期之间隔了三个星期天。",
+    "zh-TW": "「我想的是下個月底，朋友想的是客戶付下一筆款的日子。」兩人在日曆上圈的日期之間隔了三個星期天。"
+  },
+  "autumn_client0": {
+    "ko": "도서관 녹음에 댓글이 달렸다. 「처음에 아무 소리도 안 나서 볼륨을 끝까지 올렸다가 깜짝 놀랐어요.」 민준은 웃다가 다음 줄을 읽었다.",
+    "en": "Someone had commented on his library recording. “It was so quiet at first I turned the volume all the way up. You scared me!” Minjun was still smiling when he read the next line.",
+    "ja": "図書館の録音にコメントがついた。「最初、何も聞こえないから音量を最大にしたら、びっくりしました」ミンジュンは笑いながら次の行を読んだ。",
+    "zh-CN": "图书馆的录音下有条留言。“开头一点声音都没有，我把音量调到最大，吓了一跳。”Minjun笑着往下看。",
+    "zh-TW": "圖書館的錄音底下多了則留言。「開頭一點聲音都沒有，我把音量開到最大，嚇了一跳。」Minjun笑著往下看。"
+  },
+  "autumn_client1": {
+    "ko": "도서관에서 답변 카드 사진을 보내 왔다. 민준이 비워 둔 칸에 누군가 ‘세 시’라고 썼다. 그 밑에는 글씨가 점점 작아졌다.",
+    "en": "The library sent a photo of his reply card. Someone had filled the blank with “three o’clock.” The writing underneath got smaller and smaller.",
+    "ja": "図書館から回答カードの写真が届いた。空けておいた欄に誰かが「三時」と書いた。その下はだんだん字が小さくなっていた。",
+    "zh-CN": "图书馆发来了答复卡的照片。有人在Minjun留的空格里填了“三点”。下面的字越写越小。",
+    "zh-TW": "圖書館傳來了回覆卡的照片。有人在Minjun留的空格裡填了「三點」。底下的字越寫越小。"
+  },
+  "autumn_client": {
+    "ko": "「세 시까지 전화드린다고 했는데 세 시가 다 돼도 저한테 답이 안 오면요? 그래도 전화해요?」\n\n민준은 휴대폰을 귀에 댔다. 아무도 안 듣는데 첫마디부터 죄송하다는 말이 나왔다.",
+    "en": "“If I promise to call by three and I still haven’t heard back by then, do I call anyway?”\n\nMinjun held his phone to his ear. Nobody was listening, but the first words out of his mouth were “I’m sorry.”",
+    "ja": "「三時までに電話すると言ったのに、三時になってもこっちに返事が来なかったら？　それでも電話しますか？」\n\n携帯を耳に当てた。誰も聞いていないのに、真っ先に「申し訳ございません」が出た。",
+    "zh-CN": "“我答应三点前回电话，可都快三点了，还是没人给我答复呢？这时候也得打吗？”\n\nMinjun把手机贴到耳边。明明没人听，开口第一句还是“对不起”。",
+    "zh-TW": "「我答應三點前回電，可是都快三點了，還沒人回覆我怎麼辦？還是要打嗎？」\n\nMinjun把手機貼到耳邊。明明沒人在聽，一開口還是「對不起」。"
+  },
+  "autumn_client_a": {
+    "ko": "세 시에 할 말을 소리 내서 연습한다",
+    "en": "Rehearse the three o’clock call",
+    "ja": "三時の電話を声に出して練習する",
+    "zh-CN": "练习三点回电时怎么说",
+    "zh-TW": "練習三點回電時怎麼說"
+  },
+  "autumn_client_b": {
+    "ko": "전화를 기다려 본 얘기를 해 준다",
+    "en": "Answer as the waiting customer",
+    "ja": "待っている客の立場で答える",
+    "zh-CN": "站在等电话的顾客一边回答",
+    "zh-TW": "站在等電話的客人那邊回答"
+  },
+  "autumn_client_0": {
+    "ko": "“아직 확인 중입니다. 혹시 몇 시까지 통화 괜찮으세요?” 세 번째엔 한 번에 끝까지 말할 수 있었다. 그대로 적어 보냈다.",
+    "en": "“I’m still checking. How late can I call you today?” By the third try he could get through it in one breath. He wrote it down and sent it.",
+    "ja": "「まだ確認中です。今日は何時までお電話してもよろしいですか？」三回目には息継ぎなしで言えた。そのまま書いて送った。",
+    "zh-CN": "“还在帮您确认。今天最晚几点方便接电话？”练到第三遍，他一口气说完了。他照着写下来，发了出去。",
+    "zh-TW": "「還在幫您確認。今天最晚幾點方便接電話？」第三次他一口氣說完了。他照著寫下來，送了出去。"
+  },
+  "autumn_client_1": {
+    "ko": "「저는 전화 주셨으면 좋겠어요. 세 시에 전화 온다고 하면 두 시 반부터 샤워도 못 하거든요.」",
+    "en": "“I’d like you to call. If I’m expecting a call at three, I won’t even risk a shower after two thirty.”",
+    "ja": "「僕なら電話してほしいです。三時にかかってくるとなると、二時半からシャワーも浴びられないので」",
+    "zh-CN": "“要是我，还是希望您能打来。说好三点来电话，我从两点半就不敢去洗澡了。”",
+    "zh-TW": "「換成我，還是希望您打來。說好三點會打來，我從兩點半就不敢去洗澡了。」"
+  },
+  "autumn_client_after0": {
+    "ko": "「네 시까지는 괜찮대요. 제가 그 말을 듣고 나서 어찌나 크게 한숨을 쉬었는지, 손님이 웃으셨어요.」 민준도 읽다가 따라 웃었다.",
+    "en": "“They said four would be fine. I let out such a big sigh the customer laughed.” Minjun laughed too as he read it.",
+    "ja": "「四時までなら大丈夫って。ほっとして大きなため息をついたら、お客さんに笑われました」読んでいたミンジュンもつられて笑った。",
+    "zh-CN": "“对方说四点前都行。我松了好大一口气，顾客都笑了。”Minjun读着也笑了。",
+    "zh-TW": "「對方說四點前都可以。我鬆了好大一口氣，客人都笑了。」Minjun讀著也笑了。"
+  },
+  "autumn_client_after1": {
+    "ko": "「전화했더니 손님이 그러셨어요. 그럼 저 잠깐 은행 좀 다녀올게요.」 그 답을 읽고 나서야 샤워 얘기를 괜히 썼나 싶던 마음이 좀 놓였다.",
+    "en": "“I called. They said, ‘In that case I’ll just pop out to the bank.’” He felt a little less silly about mentioning the shower.",
+    "ja": "「電話したら、お客さんが『じゃあちょっと銀行に行ってきます』って」シャワーの話まで書かなくてもよかったかと気にしていたミンジュンは、少しほっとした。",
+    "zh-CN": "“我打过去了。顾客说，那我就先去趟银行。”读到这儿，他才没再纠结自己是不是不该提洗澡的事。",
+    "zh-TW": "「我打過去了。客人說，那我就先去一趟銀行。」讀到這裡，他才不再介意自己是不是多提了洗澡的事。"
+  },
+  "autumn_shift0": {
+    "ko": "도서관 홈페이지에서 녹음 길이를 확인하려고 재생 버튼을 눌렀다. 다 듣기도 전에 밑에 달린 글이 눈에 들어왔다. 「저도 제 이력서 읽어 봤어요. 19초요.」",
+    "en": "He played the recording on the library site to check the length. Before it ended, a comment caught his eye. “I read my résumé aloud too. Nineteen seconds.”",
+    "ja": "図書館のサイトで録音の長さを確かめようと再生した。終わる前に下の書き込みが目に入った。「私も履歴書を読んでみました。十九秒でした」",
+    "zh-CN": "他点开图书馆网站上的录音，想看看有多长。还没听完就看到了下面的留言。“我也把简历念了一遍。十九秒。”",
+    "zh-TW": "他點開圖書館網站上的錄音，想看看有多長。還沒聽完就看到下面的留言。「我也把履歷念了一遍。十九秒。」"
+  },
+  "autumn_shift1": {
+    "ko": "도서관에서 온 사진을 보니 민준이 적어 놓은 출근 가능일 아래에 날짜가 하나 더 있었다. 「저는 다음 달 3일부터 돼요. 이렇게 쓰고 나니까 그날까지 뭐 했냐고 물을까 봐요.」",
+    "en": "In the photo from the library, someone had added a date below his list of available days. “I can start on the third of next month. Now I’m afraid they’ll ask what I’ve been doing until then.”",
+    "ja": "図書館から届いた写真には、出勤できる日の下に日付が一つ増えていた。「私は来月三日からです。書いたら、それまで何してたのって聞かれそうで」",
+    "zh-CN": "图书馆发来的照片上，他列的到岗日期下面又多了个日子。“我下个月三号能上班。写完又怕人家问，那之前都干什么去了。”",
+    "zh-TW": "圖書館傳來的照片裡，他列出的到職日期下面又多了一個日子。「我下個月三號能上班。寫完又怕人家問，那之前都在做什麼。」"
+  },
+  "autumn_shift": {
+    "ko": "「엄마 가게에서 일 년 동안 매일 아침 김밥을 말았어요. 월급은 안 받았는데 이것도 써요?」\n\n민준은 ‘엄마 가게’를 빼고 읽어 봤다. 매일 아침, 일 년. 면접이라면 자기가 먼저 물어보고 싶은 게 있었다.",
+    "en": "“I rolled gimbap every morning for a year at my mum’s shop. I didn’t get paid. Does that go on there?”\n\nMinjun tried reading it without “my mum’s shop.” Every morning for a year. If he were doing the interview, he knew what he’d ask first.",
+    "ja": "「母の店で一年間、毎朝キンパを巻いてました。給料はもらってないけど、これも書きますか？」\n\n「母の店」を抜いて読んでみた。毎朝、一年間。面接する側なら、まず聞きたいことがあった。",
+    "zh-CN": "“我在妈妈店里每天早上卷紫菜包饭，做了一年。没拿工资，这也写吗？”\n\nMinjun试着略去“妈妈店里”再读了一遍。每天早上，整整一年。要是他来面试，倒有件事想先问问。",
+    "zh-TW": "「我在媽媽店裡每天早上捲紫菜飯捲，做了一年。沒領薪水，這也要寫嗎？」\n\nMinjun試著略過「媽媽店裡」再讀一次。每天早上，整整一年。換他來面試，他倒想先問件事。"
+  },
+  "autumn_shift_a": {
+    "ko": "아침마다 김밥을 몇 줄씩 만들었는지 묻는다",
+    "en": "Ask how many rolls each morning",
+    "ja": "毎朝何本巻いたか聞く",
+    "zh-CN": "问每天早上卷多少条",
+    "zh-TW": "問每天早上捲幾條"
+  },
+  "autumn_shift_b": {
+    "ko": "하루 쉬면 누가 대신했는지 묻는다",
+    "en": "Ask who covered days off",
+    "ja": "休む日は誰に代わってもらったか聞く",
+    "zh-CN": "问休息时谁来顶班",
+    "zh-TW": "問休假時誰來代班"
+  },
+  "autumn_shift_0": {
+    "ko": "「저라면 그 일부터 쓰겠어요. 아침마다 김밥을 몇 줄씩 만드셨어요?」 한 줄에 여덟 조각씩, 민준은 자기도 모르게 손가락을 접어 가며 세고 있었다.",
+    "en": "“I’d put that job first. How many rolls did you make each morning?” Eight slices to a roll. Before he knew it he was counting on his fingers.",
+    "ja": "「僕ならその仕事を最初に書きます。毎朝何本ずつ作ってたんですか？」一本を八切れにして、といつの間にか指を折っていた。",
+    "zh-CN": "“换了我，就把这份活写在最前面。每天早上要做多少条？”一条切八块，Minjun不知不觉掰起了手指。",
+    "zh-TW": "「換成我，就把這份工作寫在最前面。每天早上要做幾條？」一條切八塊，Minjun不知不覺扳起了手指。"
+  },
+  "autumn_shift_1": {
+    "ko": "「하루 쉬려면 누구한테 부탁하셨어요? 그분한테 가르쳐 준 일도 한번 적어 보세요.」 답을 보내고 민준도 처음으로 남한테 일을 가르쳐 주던 날을 떠올려 봤다.",
+    "en": "“Who filled in when you took a day off? Try listing what you showed them.” After he sent it, he tried to remember the first time he’d shown someone the ropes.",
+    "ja": "「休む日は誰に頼みましたか？　その人に教えたことも書き出してみてください」送ってから、自分が初めて誰かに仕事を教えた日を思い出してみた。",
+    "zh-CN": "“休息时您找谁来顶班？教过对方什么，也写写看吧。”发完，他也回想起第一次教人干活那天。",
+    "zh-TW": "「休假時您找誰代班？教過對方什麼，也寫下來看看吧。」送出後，他也想起第一次教人做事那天。"
+  },
+  "autumn_shift_after0": {
+    "ko": "도서관 게시판에 답이 올라왔다. 「마흔 줄이요. 소풍 가는 날은 여든 줄.」 며칠 뒤 김밥을 사러 갔다가 손목에 파스를 붙이고 일하는 아주머니를 봤다.",
+    "en": "“Forty rolls. Eighty on school picnic days,” read the reply on the library board. A few days later he went out for gimbap and noticed the pain patch on the cook’s wrist.",
+    "ja": "図書館の掲示板に返事が来た。「四十本。遠足の日は八十本です」数日後、キンパを買いに行くと、巻いているおばさんの手首に湿布が貼ってあった。",
+    "zh-CN": "图书馆的留言板上有了回复。“四十条，学校春游的时候八十条。”几天后他去买紫菜包饭，看见卷饭的阿姨手腕上贴着膏药。",
+    "zh-TW": "圖書館的留言板上有了回覆。「四十條，學校遠足的時候八十條。」幾天後他去買紫菜飯捲，看見捲飯的阿姨手腕上貼著藥布。"
+  },
+  "autumn_shift_after1": {
+    "ko": "「동생이요. 어제는 동생이 저한테 그랬어요. 새벽 네 시부터 당근 볶는 건 왜 안 쓰냐고.」 도서관 게시판에 달린 답글 끝에 당근 그림이 하나 붙어 있었다.",
+    "en": "“My little brother. Yesterday he asked why I left out the part where I fried carrots at four in the morning.” The reply ended with a little drawing of a carrot.",
+    "ja": "「弟です。昨日、その弟に言われました。朝四時からにんじんを炒めてたこと、なんで書かないのって」返事の最後ににんじんの絵があった。",
+    "zh-CN": "“我弟。昨天他还问我，凌晨四点起来炒胡萝卜的事怎么不写？”回复最后画了根小胡萝卜。",
+    "zh-TW": "「我弟。昨天他還問我，凌晨四點起來炒紅蘿蔔的事怎麼沒寫？」回覆最後畫了根小紅蘿蔔。"
+  },
+  "autumn_changed0": {
+    "ko": "구둣방 앞을 지나던 토요일에 운동화 밑창이 조금 벌어졌다. 방에 돌아와 눌러 붙였는데 손을 떼면 또 벌어졌다.",
+    "en": "On the Saturday he walked past the shoe repair shop, the sole of his sneaker came loose. Back home he pressed it flat. It lifted again the moment he let go.",
+    "ja": "靴の修理屋の前を通った土曜日、スニーカーの底が少しはがれた。部屋に戻って押さえてみても、手を離すとまた浮いた。",
+    "zh-CN": "走过修鞋铺的那个周六，运动鞋底开了点胶。回屋按了按，一松手又翘了起来。",
+    "zh-TW": "走過修鞋店的那個星期六，球鞋底開了點口。回房間壓了壓，一鬆手又翹起來。"
+  },
+  "autumn_changed1": {
+    "ko": "누워서 손등에 해를 받던 토요일 아침, 현관에 벗어 둔 운동화가 눈에 들어왔다. 앞코에 가느다란 틈이 보였다. 눌러 보니 밑창이 벌어져 있었다.",
+    "en": "That Saturday morning, lying in the sun with the light on his hand, he’d noticed a thin gap at the toe of his sneaker by the door. The sole was coming loose.",
+    "ja": "土曜の朝、寝転んで手の甲に日を当てていたら、玄関のスニーカーが目に入った。つま先に細い隙間があった。押してみると底がはがれかけていた。",
+    "zh-CN": "那个周六早上，他躺着晒手背，瞥见门口的运动鞋。鞋尖有条细缝，一按，鞋底开胶了。",
+    "zh-TW": "那個星期六早上，他躺著曬手背，瞥見門口的球鞋。鞋頭有條細縫，一壓，鞋底裂開了。"
+  },
+  "autumn_changed": {
+    "ko": "운동화를 손에 들고 근처 구둣방을 검색했다. 토요일엔 낮 열두 시까지만 문을 열었다.\n\n검색 기록 맨 위엔 그날 둘이 가려던 곳까지 걸어가는 길이 남아 있었다.",
+    "en": "He looked up a local cobbler, sneaker in hand. The shop closed at noon on Saturdays.\n\nStill in his search history was the route he’d looked up for the outing they’d planned together.",
+    "ja": "靴を手に近所の修理屋を検索した。土曜は昼の十二時までだった。\n\n二人で行くはずだった場所まで歩いて何分かかるか、前に調べた経路がまだ残っていた。",
+    "zh-CN": "他拿着鞋查了查附近的修鞋铺，周六只开到中午十二点。\n\n上回查过两人约好要去的地方，步行要多久。那条路线还留在搜索记录里。",
+    "zh-TW": "他拿著鞋查了附近的修鞋店，星期六只開到中午十二點。\n\n上回查過兩人約好要去的地方，走路得花多久。那條路線還留在搜尋紀錄裡。"
+  },
+  "autumn_changed_a": {
+    "ko": "토요일 아침에 구둣방에 맡기기로 한다",
+    "en": "Plan a Saturday trip to the cobbler",
+    "ja": "土曜の朝に修理に出す",
+    "zh-CN": "周六早上送去修",
+    "zh-TW": "星期六早上拿去修"
+  },
+  "autumn_changed_b": {
+    "ko": "집에서 직접 붙여 본다",
+    "en": "Try fixing the sole at home",
+    "ja": "自分で靴底を貼ってみる",
+    "zh-CN": "在家自己粘粘看",
+    "zh-TW": "在家自己黏黏看"
+  },
+  "autumn_changed_0": {
+    "ko": "토요일에 운동화를 들고 나가려면 다른 걸 신고 가야 했다. 현관에서 오랜만에 구두를 신어 봤다. 발뒤꿈치가 닿는 데를 손가락으로 눌러 봤다. 아직도 딱딱했다.",
+    "en": "He’d need another pair to wear there. At the door he tried on his old dress shoes and pressed a finger against the back of one. Still rock hard.",
+    "ja": "持っていくなら、ほかの靴が要る。玄関で久しぶりに革靴を履き、かかとに当たるところを指で押した。まだ硬かった。",
+    "zh-CN": "总得穿双别的鞋去。他在门口试了试好久没穿的皮鞋，伸手按了按鞋后跟。还是硬邦邦的。",
+    "zh-TW": "總得穿雙別的鞋去。他在門口試了試好久沒穿的皮鞋，用手指壓了壓鞋跟。還是硬梆梆的。"
+  },
+  "autumn_changed_1": {
+    "ko": "남은 접착제를 짜서 이쑤시개로 얇게 폈다. 앞코에 고무줄을 몇 번 감았다. 한쪽으로 자꾸 기울어서 다른 한 짝으로 받쳐 뒀다.",
+    "en": "He spread the last of the glue with a toothpick and wound a rubber band around the toe. He nudged the good shoe up against it to keep it upright.",
+    "ja": "残りの接着剤を爪楊枝で薄くのばし、つま先に輪ゴムを何重にも巻いた。傾かないように、もう片方の靴をぴったり寄せた。",
+    "zh-CN": "他用牙签把剩下的胶水薄薄抹开，又拿橡皮筋把鞋尖绕了几圈。怕鞋歪倒，他把另一只鞋紧紧挨在旁边。",
+    "zh-TW": "他用牙籤把剩下的膠薄薄抹開，又用橡皮筋把鞋頭繞了幾圈。怕鞋子歪倒，他把另一隻鞋緊靠在旁邊。"
+  },
+  "autumn_changed_after0": {
+    "ko": "구둣방 아저씨는 운동화를 받아 들고 내 발부터 보셨다. “신고 온 것도 벗어 봐요. 아까 저기서부터 절뚝이던데.”",
+    "en": "The cobbler took his sneakers and looked down at his feet. “Take those off too. I saw you limping all the way up the street.”",
+    "ja": "修理屋のおじさんはスニーカーを受け取ると僕の足元を見た。「履いてきたのも脱いでみて。向こうからずっと足を引きずってたでしょ」",
+    "zh-CN": "修鞋师傅接过运动鞋，低头看了看我的脚。“脚上这双也脱下来看看。打那头过来我就看你一瘸一拐的。”",
+    "zh-TW": "修鞋師傅接過球鞋，低頭看了看我的腳。「腳上這雙也脫下來看看。從那頭走過來，我就看你一跛一跛的。」"
+  },
+  "autumn_changed_after1": {
+    "ko": "혼자 밑창을 붙인 운동화를 신고 그날 둘이 가려던 데까지 걸었다. 돌아오는 길엔 앞코를 한 번도 내려다보지 않았다.",
+    "en": "He walked to the place they’d planned to visit, wearing the sneakers he’d mended. On the way back he didn’t look down at the toe once.",
+    "ja": "自分で底を貼ったスニーカーで、あの日二人で行くはずだった場所まで歩いた。帰りは一度もつま先を見なかった。",
+    "zh-CN": "他穿着自己粘好的鞋，走到了那天两人原本要去的地方。回来的路上，他一次也没低头看鞋尖。",
+    "zh-TW": "他穿著自己黏好的球鞋，走到那天兩人原本要去的地方。回程他一次也沒低頭看鞋頭。"
+  },
   "tuneTitle": {
     "ko": "벤치 끝자리",
     "en": "The End of the Bench",

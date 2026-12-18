@@ -13,6 +13,7 @@ const VISIT := preload("res://systems/ReturnVisit.gd")
 const BOOK := "after_choice_v1"
 const MORNING_EVENT := "story_four_year"
 const HOME := "current_housing"
+const AUTUMN_REPLIES := ["office", "delivery", "team", "client", "shift", "changed"]
 const OCTOBER := {"sound": "tune", "commute": "cross", "counter": "counter", "photo": "photo"}
 
 
@@ -495,6 +496,12 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 				if i not in [0, 1]: continue
 				var key: String = OCTOBER[kind]
 				return _scene(key, [key, key + str(i), key + "_end"], "library" if key == "counter" else HOME)
+			var done := FIFTH.YEAR.autumn_answer()
+			if done.get("key") in AUTUMN_REPLIES:
+				var key := "autumn_" + str(done.key)
+				var day := _scene(key, [key + str(done.pick), key])
+				day.source_pick = done.pick
+				return day
 		234:
 			if FIFTH._choice(book,"place",232) >= 0:
 				return _scene("place_last", ["place_recall",
@@ -633,6 +640,8 @@ static func commit(week: int, key: String, option: int) -> String:
 	if not silent and option not in [0, 1]: return ""
 	var book: Dictionary = GameState.flags.get(BOOK, {})
 	var record := {"week": week, "pick": 0 if silent else option}
+	if day.has("source_pick"):
+		record["source_pick"] = day.source_pick
 	var next := ""
 	if key == "short" and option == 0:
 		next = text("short_0") + "\n\n" + text("short_confirm") + "\n\n" + text("short_pay") + "   " \
@@ -675,6 +684,18 @@ static func confirm_job(option: int) -> String:
 		record["hired"] = true
 		return text("short_started")
 	return text("short_wait")
+
+
+# The recording/card stays in the ending. Replace only the generic afterword
+# when this run also contains the matching decision made back home.
+static func autumn_after(memory: Dictionary) -> String:
+	var done: Dictionary = memory.answer
+	if GameState.turn <= 233 or done.key not in AUTUMN_REPLIES: return memory.after
+	var key := "autumn_" + str(done.key)
+	var book: Dictionary = GameState.flags.get(BOOK, {})
+	var reply := FIFTH._choice(book, key, 233)
+	if reply < 0 or book[key].get("source_pick") != done.pick: return memory.after
+	return text(key + "_after" + str(reply))
 
 
 static func opening(page: String, ending: String) -> Dictionary:

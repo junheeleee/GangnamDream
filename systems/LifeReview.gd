@@ -476,7 +476,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	var autumn := LAST_YEAR.autumn_memory()
 	if not autumn.is_empty():
 		_push(work, autumn.line, autumn.place, autumn.title)
-		after.append(autumn.after)
+		after.append(CONSEQUENCES.autumn_after(autumn))
 	work["father_reviewed"] = father != ""
 	# Identify this paragraph at its source, before more memories are appended.
 	work["father_after_index"] = -1
