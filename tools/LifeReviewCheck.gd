@@ -28,6 +28,7 @@ func _ready() -> void:
 	_check_time_record()
 	_check_run_card_months()
 	_check_first_run_hints()
+	_check_ending_discovery()
 	_check_notebook()
 	_check_walk_home()
 	_check_shifts()
@@ -167,6 +168,76 @@ func _check_notebook() -> void:
 		_expect(REVIEW._opening("familyEnd0","ordinary_life").is_empty(), "invented memory")
 	LocaleManager.set_language("ko")
 	print("NOTEBOOK_OK rent=2 wishes=3 places=3 locales=5")
+
+
+func _check_ending_discovery() -> void:
+	var data := MetaProgression.data.duplicate(true)
+	var receipt := MetaProgression._new_this_run.duplicate(true)
+	var language := LocaleManager.language
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var id := "healthy_retirement"
+	reset_life(241)
+	GameState.flags.full_story_ending_id = id
+	MetaProgression.data.discovered_endings = []
+	MetaProgression.data.achievements = DataRegistry.achievements_by_id.keys()
+	MetaProgression.data.achievements.erase("drawer_truth")
+	GameState.finish_run(id)
+	game.set("_ending_id", id)
+	var original := MetaProgression.data.duplicate(true)
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		var title := LIFE.line("paceTitle")
+		game.set("_ending_data", {"id": id, "title": title})
+		var lines := _discovery_lines(game)
+		var empty := LocaleManager.ui("새로 열린 기록 없음", "No newly opened records")
+		_expect(lines.count(title) == 1 and not lines.contains(empty),
+			"first discovery missing its edition " + lang)
+		var photo := preload("res://systems/LifePrints.gd").label("daeunEnd0Title")
+		game.set("_walk_home_shown", true)
+		for variant in [title, photo]:
+			game.set("_ending_data", {"id": id, "title": variant})
+			var together := _discovery_lines(game)
+			_expect(together.count(variant) == 1 and together.count(photo) == 1
+				and together.count(LIFE.line("walkReplay")) == 1, "duplicate walk title " + lang)
+		game.set("_walk_home_shown", false)
+		game.set("_ending_data", {"id": id, "title": title})
+		game.set("_ending_id", "second_love")
+		var other := _discovery_lines(game)
+		_expect(not other.contains(title) and other.contains(empty), "borrowed a different ending " + lang)
+		game.set("_ending_id", id)
+	_expect(MetaProgression.data == original, "display changed the collection")
+	# A post-credits award happens after the first page has been built.
+	game.call("_unlock_drawer_truth_achievement")
+	_discovery_lines(game)
+	_expect(game.get("_ending_new_achievements") == ["drawer_truth"], "post-credits achievement missing")
+	GameState.is_game_over = false
+	_expect(MetaProgression.get_new_unlocks() == {"achievements": []}, "finished unlocks before ending")
+	GameState.is_game_over = true
+	GameState.flags.full_story_ending_id = "second_love"
+	_expect(MetaProgression.get_new_unlocks() == {"achievements": []}, "other ending in this life")
+	reset_life(241)
+	GameState.flags.full_story_ending_id = id
+	GameState.is_game_over = true
+	_expect(MetaProgression.get_new_unlocks() == {"achievements": []}, "same ending in another life")
+	GameState.finish_run(id)
+	_expect(MetaProgression.get_new_unlocks() == {"achievements": []}, "repeat discovery")
+	_expect(MetaProgression.get_discovered_endings() == [id], "duplicate collection entry")
+	MetaProgression.data = data
+	MetaProgression._new_this_run = receipt
+	MetaProgression.save_meta()
+	LocaleManager.set_language(language)
+	game.free()
+
+
+func _discovery_lines(game: Object) -> String:
+	var panel := VBoxContainer.new()
+	game.call("_ending_playstyle", panel)
+	game.call("_ending_add_unlocks", panel)
+	var lines := PackedStringArray()
+	for label: Label in panel.find_children("*", "Label", true, false):
+		lines.append(label.text)
+	panel.free()
+	return "\n".join(lines)
 
 
 func _check_first_run_hints() -> void:

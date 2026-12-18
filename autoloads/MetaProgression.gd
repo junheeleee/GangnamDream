@@ -648,7 +648,9 @@ func unlock_achievement(achievement_id: String) -> bool:
 		if not save_meta():
 			achievements.erase(achievement_id)
 			return false
-		# 이번 런 해금 목록에 추가
+		# A loaded slot can earn an achievement before its own ending.
+		if not _owns_unlocks():
+			_new_this_run = {"run": SaveManager.title_run_key(), "achievements": []}
 		if not _new_this_run["achievements"].has(achievement_id):
 			_new_this_run["achievements"].append(achievement_id)
 		return true
@@ -1084,16 +1086,33 @@ func get_mastery_label(game_id: String) -> String:
 		3: return LocaleManager.ui("마스터", "Master")
 	return LocaleManager.ui("입문", "Novice")
 
-func get_new_unlocks() -> Dictionary:
-	return _new_this_run.duplicate(true)
+# These receipts are transient. Loading a different slot must not borrow the
+# last ending, even if both lives reached the same entry in the collection.
+func _owns_unlocks() -> bool:
+	if not _new_this_run.has("run") or _new_this_run.run != SaveManager.title_run_key():
+		return false
+	if not _new_this_run.has("ending"):
+		return true
+	return GameState.is_game_over and GameState.flags.get(
+		"full_story_ending_id", _new_this_run.ending) == _new_this_run.ending
+
+
+func get_new_unlocks(ending_id: String = "") -> Dictionary:
+	if not _owns_unlocks() or (not ending_id.is_empty() and _new_this_run.get("ending") != ending_id):
+		return {"achievements": []}
+	var visible := {"achievements": _new_this_run.achievements.duplicate()}
+	if _new_this_run.has("new_ending") and has_discovered_ending(_new_this_run.new_ending):
+		visible["new_ending"] = _new_this_run.new_ending
+	return visible
+
 
 func record_run(summary):
-	# 이번 런 해금 목록 초기화
-	_new_this_run = {"achievements": []}
 	# All slots of one life share the same key. Keep the first finish even
 	# after it leaves the 50-row history. Older summaries cannot identify a
 	# slot reliably, so retain their count without guessing from outcome or date.
 	var key := SaveManager.title_run_key()
+	var eid := str(summary.get("ending_id", ""))
+	_new_this_run = {"run": key, "ending": eid, "achievements": []}
 	var completed: Variant = data.get("completed_run_keys", {})
 	if not completed is Dictionary:
 		completed = {}
@@ -1110,7 +1129,6 @@ func record_run(summary):
 	data["best_asset"] = max(float(data.get("best_asset", 0.0)), float(summary.get("total_assets", 0.0)))
 
 	# ── 엔딩 도감 — 발견한 엔딩 영구 누적 (run_history 50캡과 무관하게 보존) ──
-	var eid = str(summary.get("ending_id", ""))
 	if eid != "":
 		var discovered: Array = data.get("discovered_endings", [])
 		if not discovered.has(eid):

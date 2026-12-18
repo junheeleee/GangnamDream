@@ -22205,7 +22205,6 @@ func _show_ending(ending_id: String) -> void:
 		_ending_finale_beats = _ending_work.beats + _ending_finale_beats
 	if not _ending_cg_path.is_empty() and ImageRegistry.has_texture(_ending_cg_path):
 		MetaProgression.record_cg_unlocked(ending_cg_id)
-	_ending_new_achievements = Array(MetaProgression.get_new_unlocks().get("achievements", [])).duplicate()
 	MetaProgression.check_and_unlock_titles()
 	_ending_new_titles = MetaProgression.run_titles()
 	_hide_ap_action_commit()
@@ -22829,11 +22828,31 @@ func _ending_build_collection_page() -> void:
 	_ending_bind_reader(page, actions, counter)
 	back_btn.call_deferred("grab_focus")
 
+func _ending_unlocks() -> Dictionary:
+	if _ending_id.is_empty(): return {"achievements": []}
+	return MetaProgression.get_new_unlocks(_ending_id)
+
+
 func _ending_add_unlocks(parent: VBoxContainer) -> void:
+	# The drawer scene can award its achievement after the opening page.
+	var unlocked := _ending_unlocks()
+	_ending_new_achievements = unlocked.achievements
 	parent.add_child(_label(_tr("새로 열린 기록", "NEWLY OPENED RECORDS"), 12, "#aab3bf"))
+	var found := ""
+	var highlights := PackedStringArray()
+	if unlocked.has("new_ending"):
+		found = _fmt(str(_ending_data.get("title", _tr("엔딩", "Ending"))))
+		highlights.append(_tr("엔딩: \"%s\"", "Ending: \"%s\"") % found)
 	if _walk_home_shown:
-		parent.add_child(_wrap_label(WALK_HOME_FILM.PRINTS.label("daeunEnd0Title") + "   ·   " + LIFE_REVIEW.LIFE.line("walkReplay"), 17, "#e9c889"))
-	elif _ending_new_achievements.is_empty() and _ending_new_titles.is_empty():
+		var photo := WALK_HOME_FILM.PRINTS.label("daeunEnd0Title")
+		var replay := LIFE_REVIEW.LIFE.line("walkReplay")
+		if not found.is_empty() and found == photo:
+			highlights[0] += "   ·   " + replay
+		else:
+			highlights.append(photo + "   ·   " + replay)
+	for line in highlights:
+		parent.add_child(_wrap_label(line, 17, "#e9c889"))
+	if highlights.is_empty() and _ending_new_achievements.is_empty() and _ending_new_titles.is_empty():
 		parent.add_child(_wrap_label(_tr("새로 열린 기록 없음", "No newly opened records"), 12, "#697386"))
 	for achievement_id in _ending_new_achievements:
 		parent.add_child(_wrap_label(
@@ -24209,7 +24228,7 @@ func _ending_playstyle(parent: Control):
 	var coll_found: int = int(coll.get("found", 0))
 	var coll_total: int = int(coll.get("total", 0))
 	if coll_total > 0:
-		var is_new: bool = (MetaProgression.get_new_unlocks().get("new_ending", "") != "")
+		var is_new := _ending_unlocks().has("new_ending")
 		var coll_text: String = _tr("엔딩 도감  %d / %d 발견", "Ending Collection  %d / %d found") % [coll_found, coll_total]
 		if is_new:
 			var discovery_badge := "NEW"
