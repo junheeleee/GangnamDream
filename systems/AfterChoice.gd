@@ -13,7 +13,10 @@ const VISIT := preload("res://systems/ReturnVisit.gd")
 const BOOK := "after_choice_v1"
 const MORNING_EVENT := "story_four_year"
 const HOME := "current_housing"
-const AUTUMN_REPLIES := ["office", "delivery", "team", "client", "shift", "changed"]
+const AUTUMN_REPLIES := {
+	"office": "library", "delivery": "cafe", "team": HOME, "client": HOME,
+	"shift": "library", "changed": HOME,
+}
 const OCTOBER := {"sound": "tune", "commute": "cross", "counter": "counter", "photo": "photo"}
 
 
@@ -499,7 +502,7 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 			var done := FIFTH.YEAR.autumn_answer()
 			if done.get("key") in AUTUMN_REPLIES:
 				var key := "autumn_" + str(done.key)
-				var day := _scene(key, [key + str(done.pick), key])
+				var day := _scene(key, [key + str(done.pick), key], AUTUMN_REPLIES[done.key])
 				day.source_pick = done.pick
 				return day
 		234:
@@ -687,7 +690,7 @@ static func confirm_job(option: int) -> String:
 
 
 # The recording/card stays in the ending. Replace only the generic afterword
-# when this run also contains the matching decision made back home.
+# when this run also contains the matching decision made in week 233.
 static func autumn_after(memory: Dictionary) -> String:
 	var done: Dictionary = memory.answer
 	if GameState.turn <= 233 or done.key not in AUTUMN_REPLIES: return memory.after

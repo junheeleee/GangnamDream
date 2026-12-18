@@ -1206,6 +1206,8 @@ func _autumn_replies() -> void:
 					reads[str(october)] = [_applied(YEAR.OCTOBER[kind], october, picked)]
 					GameState.flags[FLOW.STATE_KEY].read_receipts = JSON.parse_string(JSON.stringify(reads))
 					var day := AFTER.scene(233)
+					var place: String = {"office":"library","delivery":"cafe","shift":"library"}.get(kind, AFTER.HOME)
+					_expect(day.get("bg") == place and AFTER.result_place(day, reply) == place, "autumn location " + key)
 					_expect(day.get("text") == AFTER._words([key + str(picked), key]), "autumn question " + key)
 					_expect(day.get("choices") == [AFTER.text(key + "_a"), AFTER.text(key + "_b")], "autumn buttons " + key)
 					var before := [GameState.money, GameState.health, GameState.mental]
