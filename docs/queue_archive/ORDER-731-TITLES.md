@@ -665,3 +665,7 @@
 - 관계형에서 204주만 달리 골랐을 때 다음 주 체력은 알람 80, 휴식 86, 수첩 83이었다. 알람 판은 218주, 수첩 판은 220주에 수면 부족이 나왔고 휴식 판은 나오지 않았다. 세 판 모두 결말은 같았다. 45쌍에서 같은 주에 겹친 본문 줄의 글자 비율 중앙값은 4년 차 60.3%에서 59.47%, 5년 차 51.22%에서 51.38%로 바뀌었다. 5년 차의 반복은 줄지 않았다. 사람이 느끼는 여운이나 플레이 시간은 측정하지 않았다.
 - 근거는 build/station731의 delta, beforefix, post의 tests.log·matrix·shotFinal·shotAltFinal·settled·results·pairs.json과 matched·skip·sleep·note의 각 판이다. 이전 것은 build/ktx731의 matched, 관계형은 match와 skip이다. 앞선 b6fe0ec53의 자동 검사 50218069152는 두 항목 통과했다.
 - 다음은 열 판 모두에 나온 205주 현수의 사무실 회상과 224주 집을 보러 간 민준의 발뒤꿈치에 아이가 신고 있던 양말이 붙는 장면이다. 아버지 사별 여부, 통화 직후의 약속, 집을 보지 않고 묻는 경우도 대조한다. 214주 첫날 동선, 수면 부족의 ‘밤새 뭔가를 했다’, 투자형 240주 ‘그때 받아들인 것을 지금도 받아들인다’도 앞 장면과 함께 확인한다.
+
+### 12월 18일 · 현수가 다시 건 전화와 강남에서 본 집
+
+[~] 착수. T2 두 묶음. 200~201주 영상 통화의 말과 84·86주 같이 먹은 반찬을 205주에 이어 208주 민준과의 식사 또는 모자와의 통화로 돌려준다. 사별, 다른 대답, 만나지 않은 경우에 장소나 약속을 지어내지 않는다. 222주 횡단보도에서 남긴 기록을 224주 집을 보거나 이사 사정을 묻는 선택, 225주 그림과 이후 회상으로 잇는다. 집을 보지 않은 판의 시야와 총자산·현금의 차이를 지킨다. 기존 전화 연출, 장소와 배경음, 읽기 화면의 장소 전환, 선택 번호·저장과 수치·엔딩 조건을 유지한다. 범위는 locale/after_choice.json, systems/AfterChoice.gd, tools/AfterChoiceCheck.gd, 필요한 통화 정합 수정은 content/events*/arc_hyunsu.json과 locale/year_five_choices.json, 관련 원장 content/meta/{full_game_localization,scene_presuppositions,release_content_inventory}.json, docs/CONTENT_RATING_INVENTORY.md, 이 기록과 CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,queue_active/ORDER-846}.md의 링크다. 다섯 언어로 저장·화면·갈래와 열 유형의 데모 이어하기를 대조한다.
