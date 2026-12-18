@@ -1225,144 +1225,151 @@
     "zh-TW": "問候一個人，用不著那麼多理由。上次你說想吃個什麼，吃到了嗎？Minjun發出去，往上翻聊天記錄。所謂的上次，是九個月前。\n\n「你還記得這個？」收到回覆他才想起，那時候他也說過有樣東西想吃。兩個人都還沒吃上。"
   },
   "table": {
-    "ko": "고향 게시판에 글을 올린 날 밤, 민준은 괜한 짓을 한 건가 싶어 두 번이나 삭제 버튼까지 갔다. 혼자 서울에 왔을 때 가장 싫었던 게 잘 알지도 못하는 사람이 다 아는 것처럼 구는 일이었다.\n\n첫 답장은 글을 올리고 사흘 뒤에 왔다. 「저 스물아홉인데요. 저도 돼요?」\n\n나이가 무슨 상관이에요, 라고 써 놓고 보니 저 나이엔 그게 얼마나 큰일이었는지 생각났다. 서른이 코앞인데. 아직 누가 옆에 있어 줘야 그깟 밥 한 끼를 먹는 게.",
-    "en": "The night he posted on the hometown board, Minjun twice got as far as the delete button, wondering if he'd done something foolish. When he first came to Seoul alone, what he'd hated most was people he barely knew acting like they knew everything.\n\nThe first reply came three days after he posted. ‘I'm twenty-nine. Does that count?’\n\nHe typed What does age have to do with it, then remembered how big a deal it had been at that age. Thirty right around the corner, and still needing someone beside you just to get through a meal.",
-    "ja": "地元の掲示板に投稿した夜、ミンジュンは余計なことをしたかと、二度も削除ボタンまで行った。一人でソウルに来たとき一番嫌だったのは、よく知りもしない人が何でも知っているようにふるまうことだった。\n\n最初の返事は、投稿して三日後に来た。『私、二十九なんですけど。私でもいいですか？』\n\n年なんか関係ないですよ、と書いてみて、あの年頃にはそれがどんなに大きなことだったかを思い出した。三十が目前なのに。まだ誰かがそばにいてくれないと、たかが一食も食べられないなんて。",
-    "zh-CN": "在老家论坛发帖的那天晚上，Minjun怕自己多事，两次都点到了删除键。一个人来首尔时，他最烦的就是那些不怎么熟的人装作什么都懂。\n\n第一条回复在发帖三天后才来：“我二十九岁。我也可以吗？”\n\n他写下“年龄有什么关系”，才想起那个年纪时这是多大的事。眼看就要三十了，还得有人在身边，才吃得下一顿饭。",
-    "zh-TW": "在老家論壇發帖的那天晚上，Minjun怕自己多事，兩次都點到了刪除鍵。一個人來首爾時，他最煩的就是那些不怎麼熟的人裝作什麼都懂。\n\n第一條回覆在發帖三天後才來：「我二十九歲。我也可以嗎？」\n\n他寫下「年齡有什麼關係」，才想起那個年紀時這是多大的事。眼看就要三十了，還得有人在身邊，才吃得下一頓飯。"
+    "ko": "고향 게시판에 쪽지가 와 있었다. 보낸 사람은 ‘보리차’.\n\n「저희 집이 식당 하거든요. 제가 서빙할 때 제일 많이 하는 말이 뭔지 아세요?」\n\n「몇 분이세요?」\n\n「맞아요. 근데 저도 혼자 밥 먹으러 가면 그 말이 제일 무서워요. 저 스물아홉인데 아직도요.」",
+    "en": "A private message was waiting on the hometown board. The sender went by BarleyTea.\n\n“My family runs a restaurant. Know what I say most when I wait tables?”\n\n“How many in your party?”\n\n“Right. And when I go out to eat alone, that’s the question I dread most. I’m twenty-nine and it still scares me.”",
+    "ja": "地元の掲示板に「麦茶」という人からメッセージが届いていた。\n\n「うち、食堂なんです。私が店に出るとき、一番よく言う言葉、わかります？」\n\n「何名様ですか？」\n\n「そう。なのに一人で食べに行くと、私もそのひと言が一番怖いんです。もう二十九なのに」",
+    "zh-CN": "老家论坛上有条私信，发信人叫“大麦茶”。\n\n“我家开饭馆的。你猜我在店里招呼客人，说得最多的是哪句话？”\n\n“请问几位？”\n\n“对。可我自己一个人出去吃饭，最怕听见的也是这句。我都二十九了。”",
+    "zh-TW": "家鄉的討論區裡多了一封私訊，對方的暱稱是「麥茶」。\n\n「我家開餐館的。你知道我在店裡招呼客人，最常說哪句話嗎？」\n\n「請問幾位？」\n\n「沒錯。可是我自己一個人出去吃飯，最怕聽到的也是這句。我都二十九歲了耶。」"
   },
   "table_phone": {
-    "ko": "전화로 같이 밥 먹자고 한 건 나였는데, 약속을 정하고 보니 무슨 말을 해야 할지 걱정됐다. 내가 말을 너무 많이 하면 저 사람이 못 먹고, 말을 안 하면 또 그게 마음에 걸릴 텐데.",
-    "en": "He had been the one to suggest eating together over the phone, but once it was set, he worried about what to say. If he talked too much, the other person wouldn't get to eat; if he didn't talk, that would bother them too.",
-    "ja": "電話で一緒にご飯を食べようと言ったのは僕のほうなのに、約束が決まってみると、何を話せばいいのか心配になった。僕が話しすぎたらあの人が食べられないし、話さなかったら、それはそれで気にするだろう。",
-    "zh-CN": "在电话里约人一起吃饭的是他，可约定下来后，他又担心该说些什么。他说得太多，对方就吃不上；不说话，对方又会放在心上。",
-    "zh-TW": "在電話里約人一起吃飯的是他，可約定下來後，他又擔心該說些什麼。他說得太多，對方就吃不上；不說話，對方又會放在心上。"
+    "ko": "7월에 전화해도 되냐던 사람에게 답을 보냈다. 「그럼요.」 달력에 적어 둔 날짜를 보며 첫마디를 연습했다.\n\n“저녁 드셨어요?”\n\n민준은 피식 웃었다. 같이 먹자고 해 놓고.",
+    "en": "“Of course,” he wrote back to the person who’d asked about calling in July. Looking at the date on his calendar, Minjun tried out an opening line.\n\n“Have you had dinner?”\n\nHe laughed. He’d just offered to keep them company through it.",
+    "ja": "七月でもいいかと聞いてきた人に「もちろんです」と返した。ミンジュンはカレンダーに書いた日付を見ながら、電話に出て最初に言うことを練習した。\n\n「晩ご飯、もう食べました？」\n\n思わず吹き出した。一緒に食べようと誘っておいて。",
+    "zh-CN": "Minjun给那个问七月能不能打来的人回了句“当然可以”。他看着日历上记下的日期，试着说了句开场白。\n\n“吃过晚饭了吗？”\n\n他扑哧一声笑了。明明是自己约人家一起吃的。",
+    "zh-TW": "有人問七月打來行不行，Minjun回了句「當然可以」。他看著日曆上記下的日期，試著說了一句開場白。\n\n「晚餐吃了嗎？」\n\n他忍不住笑了。明明是自己約人家一起吃的。"
   },
   "table_map": {
-    "ko": "지도를 그리기 시작한 건 전날 밤이었다. 이름만 쓰면 두 곳이 나오는 식당이 있었다. 사진을 비교해 보니 한 곳은 지하에 있고 한 곳은 사거리 건너편이었다. 민준이 갔던 건물은 이미 헐렸다.",
-    "en": "He'd started drawing the map the night before. One restaurant name brought up two places. Comparing photos, one was in a basement and the other across the intersection. The building Minjun had gone to was already torn down.",
-    "ja": "地図を描き始めたのは前の晩だった。名前だけ入れると二か所出てくる食堂があった。写真を比べると、一つは地下に、一つは交差点の向かいにあった。ミンジュンが行った建物は、もう取り壊されていた。",
-    "zh-CN": "画地图是前一天晚上开始的。有一家饭馆，光输名字会跳出两个地方。比对照片，一家在地下，一家在十字路口对面。Minjun去过的那栋楼已经拆了。",
-    "zh-TW": "畫地圖是前一天晚上開始的。有一家飯館，光輸名字會跳出兩個地方。比對照片，一家在地下，一家在十字路口對面。Minjun去過的那棟樓已經拆了。"
+    "ko": "「캐리어는 어디다 놔요?」\n\n민준은 지도에 올린 식당에 다시 갔다. 주방 앞 의자를 빼 보니 등 뒤로 겨우 한 사람이 지나갈 만했다. 가방까지 놓으면 국 들고 지나다니는 분은 어떡하지.\n\n사장님한테 물었더니 대뜸 민준의 발밑을 가리켰다. 의자 밑이 통째로 비어 있었다.",
+    "en": "“Where do I put my suitcase?”\n\nMinjun went back to a restaurant on his map. With a stool pulled out at the counter, there was barely room behind it for one person. How was anyone supposed to get through with hot soup if he put a bag there too?\n\nHe asked the owner, who pointed straight at Minjun’s feet. There was a wide open space under the stool.",
+    "ja": "「スーツケースはどこに置けますか」\n\nミンジュンは地図に載せた店にもう一度行った。カウンターの椅子を引くと、後ろは一人通るのがやっとだ。ここに荷物まで置いたら、熱いスープをどうやって運ぶんだろう。\n\n店の人に聞くと、すぐに足元を指さされた。椅子の下が丸ごと空いていた。",
+    "zh-CN": "“行李箱搁哪儿啊？”\n\nMinjun又去了一趟地图上那家店。吧台前的椅子一拉开，背后就只够一个人过了。再放个箱子，端热汤的人怎么走？\n\n他问了问老板。老板朝他脚下一指，椅子底下空着好大一块地方。",
+    "zh-TW": "「行李箱放哪裡啊？」\n\nMinjun又跑了一趟地圖上那家店。吧檯前的椅子一拉開，後面就只夠一個人過。再擺個行李箱，端熱湯的人要怎麼走？\n\n他問了老闆。老闆往他腳下一指，椅子底下空了一大塊。"
   },
   "table_end": {
-    "ko": "답장을 기다리던 사람이 말을 더 보냈다. 「저희 집이 식당 하거든요. 들어가자마자 주인이 보는 게 뭔지 알아요.」\n\n민준은 숫자라고 대답해 봤다. 몇 명이 들어오는지요. 그 사람이 그렇다고 했다. 혼자 오면 앉을 자리가 몇 군데 안 돼서 제일 먼저 보는 거라고.\n\n「그래서 전 아예 들어가기 전에 네 명 자리가 몇 개나 남았나 세요. 밖에서요.」\n\n민준은 한동안 대답을 못 썼다. 자기도 딱 그랬으니까. 그럴 때는 어딜 가야 되느냐고 묻는 사람에게, 아는 식당보다 먼저 얘기해 주고 싶은 게 떠올랐다.",
-    "en": "The person waiting for his answer sent more. ‘My family runs a restaurant. You know what the owner looks at first when you walk in?’\n\nMinjun guessed: the number. How many people come in. They said yes. If you came alone, there were only a few places to seat you, so it was the first thing they checked.\n\n‘So before I even go in, I count how many four-person tables are left. From outside.’\n\nFor a while Minjun couldn't write back. He'd done exactly the same. To someone asking where to go at times like that, there was something he wanted to tell them before any restaurant he knew.",
-    "ja": "返事を待っていた人が、さらにメッセージを送ってきた。『うち、食堂をやってるんです。入ってすぐ、店主が何を見るかわかります？』\n\nミンジュンは、人数だと答えてみた。何人入ってくるか。その人はそうだと言った。一人で来ると座らせられる席が限られるから、まず最初に見るのだと。\n\n『だから私、入る前に四人席がいくつ空いてるか数えるんです。外から』\n\nミンジュンはしばらく返事が書けなかった。自分もまったく同じだったから。そういうときはどこへ行けばいいのかと訊く人に、知っている食堂より先に話してあげたいことが浮かんだ。",
-    "zh-CN": "等着回复的那个人又发来一段：“我家是开饭馆的。你知道客人一进门，老板先看什么吗？”\n\nMinjun试着回答：人数。进来几个人。对方说对。一个人来的话，能安排的座位就那么几处，所以最先看这个。\n\n“所以我进门之前，会先数还空着几张四人桌。在外面数。”\n\nMinjun好一阵回不出话。他自己也一模一样。对一个问这种时候该去哪儿的人，他想先说的，比他知道的任何一家饭馆都重要。",
-    "zh-TW": "等著回覆的那個人又發來一段：「我家是開飯館的。你知道客人一進門，老闆先看什麼嗎？」\n\nMinjun試著回答：人數。進來幾個人。對方說對。一個人來的話，能安排的座位就那麼幾處，所以最先看這個。\n\n「所以我進門之前，會先數還空著幾張四人桌。在外面數。」\n\nMinjun好一陣回不出話。他自己也一模一樣。對一個問這種時候該去哪兒的人，他想先說的，比他知道的任何一家飯館都重要。"
+    "ko": "「그래서 밖에서 빈 테이블부터 세요. 네 명 앉는 데 하나만 남았으면 그냥 지나가요.」\n\n「저도요.」\n\n답을 보냈더니 쪽지가 금방 하나 더 왔다. 「그럼 신촌역 쪽에선 어디 가세요?」",
+    "en": "“So I count the empty tables from outside. If there’s just one left and it seats four, I keep walking.”\n\n“Me too.”\n\nThe next message came right away. “So where do you eat near Sinchon Station?”",
+    "ja": "「だから外から空いてるテーブルを数えるんです。四人掛けが一つしか空いてなかったら、通り過ぎます」\n\n「僕もです」\n\nすぐに返事が来た。「じゃあ、新村駅の辺りだとどこに行きます？」",
+    "zh-CN": "“所以我站在外面先数空桌。要是只剩一张四人桌，我就直接走过去了。”\n\n“我也是。”\n\n消息刚发出去，对方就回了。“那你在新村站附近都去哪儿吃？”",
+    "zh-TW": "「所以我都站在外面先數空桌。要是只剩一張四人桌，我就直接走過去。」\n\n「我也是。」\n\n訊息才剛送出，對方就回了。「那你在新村站附近都去哪裡吃？」"
   },
   "table_a": {
-    "ko": "내가 끝내 못 들어갔던 집을 얘기한다",
-    "en": "Tell them about the place you never managed to walk into.",
-    "ja": "自分がとうとう入れなかった店の話をする",
-    "zh-CN": "说说他到最后也没能走进去的那家店",
-    "zh-TW": "說說他到最後也沒能走進去的那家店"
+    "ko": "혼자라서 못 들어간 냉면집 얘기를 한다",
+    "en": "Tell them about the naengmyeon place he couldn’t face alone",
+    "ja": "一人で入れなかった冷麺の店の話をする",
+    "zh-CN": "说说一个人没敢进的那家冷面店",
+    "zh-TW": "聊聊那家一個人不敢進去的冷麵店"
   },
   "table_b": {
-    "ko": "제일 붐빌 때 혼자 먹는 사람을 찾아본다",
-    "en": "Look for places where people eat alone at the busiest hour.",
-    "ja": "いちばん混む時間に一人で食べている人を探してみる",
-    "zh-CN": "找找最挤的时候一个人吃饭的人",
-    "zh-TW": "找找最擠的時候一個人吃飯的人"
+    "ko": "점심때 혼자 먹는 손님이 많은 집을 찾아본다",
+    "en": "Look for a lunch spot popular with solo diners",
+    "ja": "昼に一人客の多い店を探す",
+    "zh-CN": "找家中午单人食客多的店",
+    "zh-TW": "找一家中午很多人獨自用餐的店"
   },
   "table_0": {
-    "ko": "냉면집이었다. 불 앞에서 갈비를 굽는 냄새가 골목을 채웠다. 메뉴판에 냉면은 맨 아래 조그맣게 쓰여 있었다. 딱 한 군데 비어 있는 테이블에 불판 하나가 벌써 올라가 있었다.\n\n「그래서요?」 「지나갔죠. 그날 진짜 더웠는데.」 얘기가 거기서 끝날 줄은 몰랐는지 상대가 물었다. 「그 뒤엔 드셨어요?」",
-    "en": "A naengmyeon place. The smell of galbi grilling over flame filled the alley. On the menu, naengmyeon was written small at the very bottom. The one empty table already had a grill set on it.\n\n‘And then?’ ‘I walked past. It was so hot that day, too.’ As if they hadn't expected the story to end there, they asked, ‘Did you ever eat there after?’",
-    "ja": "冷麺屋だった。火の前でカルビを焼く匂いが路地を満たしていた。メニューで冷麺は一番下に小さく書いてあった。一つだけ空いていたテーブルには、もう網が一枚載っていた。\n\n『それで？』『通り過ぎました。あの日、本当に暑かったのに』話がそこで終わるとは思わなかったのか、相手が訊いた。『そのあとは食べに行きました？』",
-    "zh-CN": "是一家冷面馆。炭火上烤排骨的香味飘满了巷子。菜单上，冷面小小地写在最底下。唯一空着的那张桌子，已经架上了一块烤网。\n\n“然后呢？”“走过去了。那天真的很热。”大概没想到故事就这么结束了，对方问：“后来去吃过吗？”",
-    "zh-TW": "是一家冷麵館。炭火上烤排骨的香味飄滿了巷子。選單上，冷麵小小地寫在最底下。唯一空著的那張桌子，已經架上了一塊烤網。\n\n「然後呢？」「走過去了。那天真的很熱。」大概沒想到故事就這麼結束了，對方問：「後來去吃過嗎？」"
+    "ko": "「역 뒤에 갈비 굽는 집 있잖아요. 거기 냉면도 팔아요.」\n\n「맛있어요?」\n\n「몰라요. 빈자리가 딱 하나였는데 벌써 불판을 올려 놨더라고요. 냉면 한 그릇 달라고 하기가 좀 그래서.」\n\n쓰고 보니 가게 하나 알려 달라는 사람한테 못 들어간 얘기만 실컷 했다.\n\n「그 불판, 둘이 가면 치워 주시겠죠?」",
+    "en": "“You know the barbecue place behind the station? They serve cold noodles too.”\n\n“Any good?”\n\n“No idea. The only free table already had a grill set up. I couldn’t bring myself to ask for just one bowl.”\n\nBarleyTea had asked for a recommendation. All he’d done was go on about a place he’d never set foot in.\n\n“Think they’d put the grill away if two of us went?”",
+    "ja": "「駅の裏に焼き肉屋があるでしょう。あそこ、冷麺もあるんですよ」\n\n「おいしいですか？」\n\n「さあ。空いてたのが一卓だけで、もう網が出てたんです。冷麺一つだけって言いづらくて」\n\n店を教えてほしい人に、入れなかった話ばかりしてしまった。\n\n「二人で行ったら、網、片づけてくれますかね？」",
+    "zh-CN": "“车站后面那家烤肉店你知道吧？他家也卖冷面。”\n\n“好吃吗？”\n\n“不知道。就剩一张空桌，烤盘都摆好了。我实在不好意思只点一碗冷面。”\n\n人家请他推荐家店，他倒说了半天自己怎么没敢进去。\n\n“要是咱俩去，能请他们把烤盘撤了吧？”",
+    "zh-TW": "「車站後面那家烤肉店你知道吧？那裡也賣冷麵。」\n\n「好吃嗎？」\n\n「不知道。只剩一張空桌，烤盤都擺好了。我實在不好意思只點一碗冷麵。」\n\n人家請他推薦餐廳，他倒是說了半天自己怎麼沒敢進去。\n\n「要是我們兩個去，可以請他們把烤盤收掉吧？」"
   },
   "table_1": {
-    "ko": "점심시간에 역 앞 식당들을 찬찬히 들여다봤다. 창가를 따라 혼자 앉은 사람이 줄지어 있는 집을 한 곳 찾았다. 그중 한 명이 문을 밀고 나와 민준을 불렀다.\n\n“혹시 줄 서신 거예요? 저 안쪽에 자리 있어요.” 고맙다고 했다. 휴대폰에 적어 놓은 식당 이름 옆에 누가 한마디만 해 주면 되는 경우도 있다고 덧붙였다.",
-    "en": "At lunchtime he took a careful look at the restaurants by the station. He found one with a row of people sitting alone along the window. One of them pushed the door open, came out, and called to Minjun.\n\n\"Are you in line? There's a seat in the back.\" He said thanks. He added to the note on his phone, beside the restaurant's name: sometimes all it takes is one word from someone.",
-    "ja": "昼どきに駅前の食堂をじっくり覗いて回った。窓際にずらりと一人客が並んでいる店を一軒見つけた。その中の一人がドアを押して出てきて、ミンジュンに声をかけた。\n\n「もしかして並んでます？ 奥に席ありますよ」ありがとうと言った。スマホにメモしておいた店の名前の横に、誰かが一言かけてくれればいい場合もある、と書き足した。",
-    "zh-CN": "午饭时间，他把车站前的饭馆挨个仔细看了一遍。找到一家，窗边一溜坐着的都是一个人来的客人。其中一位推门出来，叫住了Minjun。\n\n“您是在排队吗？里面还有座位。”他道了谢。在手机上记下的店名旁边，他又补了一句：有时候，只要有人说一句话就够了。",
-    "zh-TW": "午飯時間，他把車站前的飯館挨個仔細看了一遍。找到一家，窗邊一溜坐著的都是一個人來的客人。其中一位推門出來，叫住了Minjun。\n\n「您是在排隊嗎？裡面還有座位。」他道了謝。在手機上記下的店名旁邊，他又補了一句：有時候，只要有人說一句話就夠了。"
+    "ko": "한창 바쁜 점심때 신촌역 앞 식당들을 기웃거렸다. 어느 집 창가에 혼자 밥 먹는 손님이 다섯이나 앉아 있었다.\n\n안을 더 보려고 목을 빼는데 밥을 다 먹은 손님이 문을 열고 얼굴을 내밀었다. “자리 찾으세요? 저 지금 일어나요.”\n\n민준은 보리차에게 가게 이름을 보냈다. 「창가에 여섯 자리요. 저도 방금 앉았어요.」",
+    "en": "At the height of the lunch rush, Minjun peered into restaurants by Sinchon Station. In one window he counted five people eating alone.\n\nHe leaned in for a better look. A diner leaned out the door. “Need a seat? I’m just leaving.”\n\nHe sent BarleyTea the name of the place. “Six seats by the window. I just sat down myself.”",
+    "ja": "昼の混み合う時間に新村駅前の食堂を覗いて回った。ある店の窓際に、一人客が五人も座っていた。\n\nもう少し中を見ようと首を伸ばすと、食べ終えた客がドアから顔を出した。「席、探してます？　今、空きますよ」\n\nミンジュンは麦茶に店の名前を送った。「窓際に六席。僕も今、座りました」",
+    "zh-CN": "午饭最忙的时候，Minjun到新村站前的饭馆挨家看了看。有一家光是窗边就坐了五个独自吃饭的人。\n\n他正伸着脖子往里看，一个吃完饭的客人探出头来。“找座儿吗？我这就走。”\n\n他把店名发给了大麦茶。“窗边有六个座。我也刚坐下。”",
+    "zh-TW": "午餐時間人潮最多的時候，Minjun在新村站前一家家探頭看。有一家光是靠窗就坐了五個自己來吃飯的客人。\n\n他正伸長脖子往裡看，一位吃飽的客人從門口探出頭來。「在找位子嗎？我正要走。」\n\n他把店名傳給麥茶。「靠窗有六個位子。我也剛坐下。」"
   },
   "visitor": {
-    "ko": "낯선 사람이 신촌역 출구를 찍어 보내왔다. 조그맣게, 세로로 긴 사진이었다. 사진 한구석에 바퀴를 끌고 지나간 자국이 눈에 들어왔다.",
-    "en": "A stranger sent a photo of an exit at Sinchon Station. Small, a tall vertical shot. In one corner of it, Minjun noticed a track where something on wheels had been dragged past.",
-    "ja": "知らない人が新村駅の出口を撮って送ってきた。小さな、縦長の写真だった。写真の片隅に、キャスターを引いて通った跡が目に入った。",
-    "zh-CN": "一个陌生人拍了新村站的出口发过来。小小的一张竖长照片。照片一角，能看到有人拖着轮子走过留下的痕迹。",
-    "zh-TW": "一個陌生人拍了新村站的出口發過來。小小的一張豎長照片。照片一角，能看到有人拖著輪子走過留下的痕跡。"
+    "ko": "신촌역 출구 옆에 가게 유리문이 조금 보였다. 민준은 사진을 확대했다. 손잡이에 빨간 동그라미가 그려져 있었다.",
+    "en": "At the edge of the photo, next to an exit at Sinchon Station, was part of a glass shop door. Minjun zoomed in. Someone had circled the handle in red.",
+    "ja": "新村駅の出口の脇に、店のガラス戸が少し写っていた。ミンジュンが写真を拡大すると、取っ手に赤い丸がついていた。",
+    "zh-CN": "新村站出口旁边露出半扇玻璃店门。Minjun放大照片，门把手上画了个红圈。",
+    "zh-TW": "新村站出口旁邊拍到了一小截店家的玻璃門。Minjun把照片放大，門把上畫了個紅圈。"
   },
   "visitor_phone0": {
-    "ko": "그날 졸린 눈을 비벼 가며 통화했던 사람이었다. 첫날 저녁 얘기를 듣고 자기가 서울에 도착한 날의 일을 잊기 전에 적어 두기로 했단다. 한 장씩 올리는 사진에 설명이 붙어 있었다.",
-    "en": "It was the person he'd talked to that day, rubbing the sleep from his eyes. After hearing about his first evening, they'd decided to write down the day they arrived in Seoul before they forgot it. Each photo they posted came with a caption.",
-    "ja": "あの日、眠い目をこすりながら電話した人だった。最初の夜の話を聞いて、自分がソウルに着いた日のことを忘れないうちに書き留めることにしたという。一枚ずつ上げる写真に説明がついていた。",
-    "zh-CN": "是那天他揉着惺忪睡眼通电话的那个人。听了他第一个晚上的事，对方决定趁还没忘，把自己到首尔那天的事记下来。每发一张照片，都配着说明。",
-    "zh-TW": "是那天他揉著惺忪睡眼通電話的那個人。聽了他第一個晚上的事，對方決定趁還沒忘，把自己到首爾那天的事記下來。每發一張照片，都配著說明。"
+    "ko": "밤 열한 시가 넘어 저녁을 먹으며 통화했던 사람이 사진을 보내왔다.\n\n「그날 참치마요 얘기 하다가 이걸 깜빡했네요. 저녁 먹으러 가기 전에 찍은 거예요.」",
+    "en": "The caller who’d had dinner after eleven sent a photo.\n\n“We got talking about tuna mayo and I forgot to send you this. I took it on my way to dinner that night.”",
+    "ja": "夜の十一時過ぎに、夕飯を食べながら電話をかけてきた人から写真が届いた。\n\n「ツナマヨの話をしてて、これ送るの忘れてました。あの日、ご飯を食べに行く前に撮ったんです」",
+    "zh-CN": "那天夜里十一点多边吃饭边打电话的人发来一张照片。\n\n“那天光顾着聊金枪鱼蛋黄酱饭团，忘了发给你。这是去吃饭前拍的。”",
+    "zh-TW": "那天晚上十一點多邊吃飯邊打電話的人傳來一張照片。\n\n「那天光顧著聊鮪魚美乃滋飯糰，忘了傳給你。這是去吃飯前拍的。」"
   },
   "visitor_phone1": {
-    "ko": "그날 졸려서 먼저 끊었던 전화였다. 잘 먹었느냐고 다음 날 물어보지도 못한 게 맘에 걸렸다. 사진 아래에 답이 와 있었다. 「끊고 밥 더 달라고 했어요. 사장님이 퍼 오라고 국자로 가리키시더라고요.」",
-    "en": "It was the call he'd ended first that day because he was sleepy. It had bothered him that he never even asked the next day whether they'd eaten. The answer was under the photo. ‘After we hung up I asked for more rice. The owner pointed at the pot with the ladle and told me to help myself.’",
-    "ja": "あの日、眠くて先に切ってしまった電話だった。ちゃんと食べたか翌日訊きもしなかったのが気にかかっていた。写真の下に答えがあった。『切ったあと、ご飯をおかわりしたんです。店主さんがお玉で指して、自分でよそってって』",
-    "zh-CN": "是那天他困得先挂断的电话。第二天也没问对方吃好了没有，他一直惦记着。照片下面有了答案：“挂了电话以后我又要了一碗饭。老板拿饭勺指了指，让我自己盛。”",
-    "zh-TW": "是那天他困得先結束通話的電話。第二天也沒問對方吃好了沒有，他一直惦記著。照片下面有了答案：「掛了電話以後我又要了一碗飯。老闆拿飯勺指了指，讓我自己盛。」"
+    "ko": "새벽 한 시에 빈 그릇 사진을 보내 준 사람에게서 이번엔 길 사진이 왔다.\n\n「그날 저녁에 여기서 한참 헤맸어요. 밥이 왜 그렇게 늦었는지 이제 아시겠죠?」",
+    "en": "The person who’d sent the photo of an empty bowl at one in the morning sent another picture. This time it was a street.\n\n“I spent ages going in circles here that night. Now you know why dinner was so late.”",
+    "ja": "午前一時に空の器の写真を送ってきた人から、今度は道の写真が届いた。\n\n「あの晩、ここでずいぶん迷ったんです。夕飯があんなに遅くなったわけ、わかるでしょう？」",
+    "zh-CN": "凌晨一点给他发过空碗照片的那个人，这回发来的是一张街景。\n\n“那天晚上我在这儿绕了半天。现在知道我怎么那么晚才吃饭了吧？”",
+    "zh-TW": "凌晨一點傳來空碗照片的那個人，這回拍的是一條街。\n\n「那天晚上我在這裡繞了好久。現在知道我為什麼那麼晚才吃飯了吧？」"
   },
   "visitor_map0": {
-    "ko": "지도에 광고라고 눈에 띄게 써 뒀는데도 다들 민준이 제일 좋아하는 식당인 줄 알았다. 문턱을 없앴다는 집에 갔다 온 사람이었다. 문 앞에서 찍은 사진에는 가게 입구 옆으로 세워 둔 입간판이 보였다.",
-    "en": "Even though he'd clearly marked it AD on the map, everyone assumed it was Minjun's favorite restaurant. This was someone who'd been to the place that got rid of its doorstep. The photo from the entrance showed a sandwich board standing beside the door.",
-    "ja": "地図に広告と目立つように書いておいたのに、みんなミンジュンのいちばん好きな食堂だと思い込んだ。敷居をなくしたという店に行ってきた人だった。入口で撮った写真には、店の入口の横に立てた看板が写っていた。",
-    "zh-CN": "他在地图上醒目地标了“广告”，可大家还是以为那是Minjun最喜欢的饭馆。这个人去过那家拆掉了门槛的店。门口拍的照片里，入口旁边立着一块立牌。",
-    "zh-TW": "他在地圖上醒目地標了「廣告」，可大家還是以為那是Minjun最喜歡的飯館。這個人去過那家拆掉了門檻的店。門口拍的照片裡，入口旁邊立著一塊立牌。"
+    "ko": "혼밥 지도 표지에 ‘광고’라고 적어 둔 식당을 보고 찾아갔다는 사람이 사진을 보내왔다.\n\n「문턱 없다는 거 보고 갔어요. 근데 제가 가방 놔둔 데는 따로 있어요.」",
+    "en": "A reader who’d gone to the restaurant in the ad on the cover of Minjun’s dining map sent him a photo.\n\n“I picked it because there was no step at the door. But I actually left my suitcase somewhere else.”",
+    "ja": "ひとりご飯マップの表紙に「広告」と入れた店に行った人から、写真が届いた。\n\n「段差がないって書いてあったので行ってみました。でも荷物を預かってもらったのは、別のところなんです」",
+    "zh-CN": "有人照着单人用餐地图封面上的广告去了那家店，回来给Minjun发了张照片。\n\n“我看说是没门槛才去的。不过箱子寄存在了别的地方。”",
+    "zh-TW": "有人看了一人用餐地圖封面上的廣告，去那家店吃了飯，回來傳了張照片給Minjun。\n\n「我是看到門口沒有階梯才去的。不過我把行李寄放在別的地方了。」"
   },
   "visitor_map1": {
-    "ko": "뒷문을 알려 주는 화살표를 그려 올리고 나서 그 길로 온 사람은 처음이었다. 여행 가방을 끌고 온 사람이 보내 준 두 번째 사진에는, 화살표 끝자락에 트럭 한 대가 서 있었다.",
-    "en": "After he drew and posted an arrow pointing to the back entrance, this was the first person who'd actually come that way. In the second photo, sent by someone dragging a suitcase, a truck was parked right at the tip of the arrow.",
-    "ja": "裏口を示す矢印を描いて上げてから、その道を通ってきた人は初めてだった。スーツケースを引いてきた人が送ってくれた二枚目の写真には、矢印の先にトラックが一台停まっていた。",
-    "zh-CN": "他画了指向后门的箭头发出去以后，这是第一个真从那条路走来的人。拖着行李箱的人发来的第二张照片里，箭头尽头停着一辆卡车。",
-    "zh-TW": "他畫了指向後門的箭頭發出去以後，這是第一個真從那條路走來的人。拖著行李箱的人發來的第二張照片裡，箭頭盡頭停著一輛卡車。"
+    "ko": "식당 뒷문까지 세 번째로 그린 길에도 계단이 있었다. 민준이 다시 지도를 펴 놓고 있는데 사진 한 장이 쪽지로 왔다.\n\n「저도 거기서 돌아섰어요. 결국 가방은 근처에 맡겼고요.」",
+    "en": "Even his third route to the back entrance had stairs. He’d just unfolded the map again when a reader sent him a photo.\n\n“I had to turn back there too. I ended up leaving my suitcase nearby.”",
+    "ja": "店の裏口まで三度目に引いた線も階段を通っていた。ミンジュンがまた地図を広げたところに、写真が届いた。\n\n「私もそこで引き返しました。結局、近くで荷物を預かってもらいました」",
+    "zh-CN": "通往餐馆后门的路线画了三遍，还是没绕开台阶。Minjun刚把地图重新摊开，就有人私信发来一张照片。\n\n“我也是走到那儿就折回来了。最后把箱子寄存在了附近。”",
+    "zh-TW": "往餐廳後門的路線畫到第三次，還是碰上了樓梯。Minjun才剛把地圖重新攤開，就收到一張私訊傳來的照片。\n\n「我也是走到那裡就折回去了。後來把行李寄放在附近。」"
+  },
+  "visitor_sibling": {
+    "ko": "보리차가 사진을 한 장 더 보냈다. 「이건 동생이 찍은 건데요. 가방 끌고 오는 분들한테 꼭 보여 드리래요.」",
+    "en": "BarleyTea sent another photo. “My brother took this one. He wants people coming here with luggage to see it.”",
+    "ja": "麦茶がもう一枚写真を送ってきた。「これは弟が撮ったんです。荷物を引いて来る人にぜひ見せてやってくれって」",
+    "zh-CN": "大麦茶又发来一张照片。“这张是我弟拍的。他说一定要给那些拖着箱子来的人看看。”",
+    "zh-TW": "麥茶又傳來一張照片。「這張是我弟拍的。他說一定要給那些拖著行李箱來的人看看。」"
   },
   "visitor_end": {
-    "ko": "「이 사진 써도 돼요. 대신 여기 동그라미 하나만 그려 주세요.」\n\n어디요? 역에서 나와 쭉 내려가면 작은 가게가 하나 있단다. 가방 끄는 소리에 고개를 내밀던 주인이 길을 알려 줬다고 했다. 가게의 유리문이 사진 맨 끝에 빠끔 나와 있었다.\n\n민준은 사진을 확대했다. 자기 가게 앞에 잠깐 놓고 갔다 오라며, 들고 있던 가방을 받아 준 사람이라고 했다. 가방 속엔 서울에서 입을 옷 전부와 노트북 한 대가 들었다.",
-    "en": "‘You can use this photo. Just draw a circle here for me.’\n\nWhere? Out of the station and straight down, there was a small shop. The owner had poked her head out at the sound of a dragging suitcase and given directions, they said. The shop's glass door was just barely in the edge of the photo.\n\nMinjun zoomed in. She was the one who'd taken the bag from them, they said, telling them to leave it in front of her shop for a while and go on. In the bag were every piece of clothing they'd wear in Seoul and a laptop.",
-    "ja": "『この写真、使っていいですよ。その代わり、ここに丸を一つ描いてください』\n\nどこですか？ 駅を出てまっすぐ下ると、小さな店があるという。キャスターを引く音に顔を出した店主が道を教えてくれたのだと。店のガラス戸が、写真の端に少しだけのぞいていた。\n\nミンジュンは写真を拡大した。自分の店の前にちょっと置いて行ってきなさいと、持っていた荷物を預かってくれた人だという。鞄の中には、ソウルで着る服の全部と、ノートパソコンが一台入っていた。",
-    "zh-CN": "“这张照片你可以用。不过请在这里画个圈。”\n\n哪里？说是出了车站一直往下走，有一家小店。店主听见拖行李的声音探出头来，给指了路。照片最边上，露出那家店玻璃门的一角。\n\nMinjun把照片放大。说就是这位店主，让人先把包放在自家店门口再去办事，帮忙看着行李。包里装着那人要在首尔穿的全部衣服，还有一台笔记本电脑。",
-    "zh-TW": "「這張照片你可以用。不過請在這裡畫個圈。」\n\n哪裡？說是出了車站一直往下走，有一家小店。店主聽見拖行李的聲音探出頭來，給指了路。照片最邊上，露出那家店玻璃門的一角。\n\nMinjun把照片放大。說就是這位店主，讓人先把包放在自家店門口再去辦事，幫忙看著行李。包裡裝著那人要在首爾穿的全部衣服，還有一臺膝上型電腦。"
+    "ko": "「여기 사장님이 밥 먹고 올 때까지만 가방을 봐 주셨어요. 게시판에 이 사진도 올려 주실래요?」\n\n민준은 ‘짐 맡길 곳’이라고 썼다가 지웠다. 사장님은 딱 한 번 맡아 준 건지도 모르는데.",
+    "en": "“The owner watched the suitcase just long enough for a meal. Could you put this picture on the board too?”\n\nMinjun typed “Luggage storage,” then erased it. For all he knew, the owner had done someone a favor just that once.",
+    "ja": "「ご飯を食べてくる間だけ、ここの店の人が荷物を見てくれたんです。この写真も掲示板に載せてくれませんか？」\n\nミンジュンは「荷物預かり」と打って、消した。あのとき一度きりの親切だったかもしれない。",
+    "zh-CN": "“这家店的老板帮忙看了一会儿箱子，就吃顿饭的工夫。能把这张照片也发到论坛上吗？”\n\nMinjun打下“行李寄存”，又删掉了。说不定老板就帮过那一次忙。",
+    "zh-TW": "「這家店的老闆幫忙看了一下行李，就吃頓飯的時間。可以把這張照片也貼到討論區嗎？」\n\nMinjun打了「行李寄放」幾個字，又刪掉。說不定老闆只幫過那麼一次忙。"
   },
   "visitor_cold": {
-    "ko": "그날 끝내 못 들어갔던 냉면집이 이렇게 가까웠다. 사진 왼쪽 간판 밑을 돌아 두 블록이면 됐다. 민준은 날이 더워질 때까지 이 답을 남겨 둬야겠다고 생각했다.",
-    "en": "So the naengmyeon place he never managed to walk into that day had been this close. Turn under the sign on the left of the photo, two blocks, and there it was. Minjun decided to keep that answer until the weather turned hot.",
-    "ja": "あの日とうとう入れなかった冷麺屋は、こんなに近かったのか。写真の左の看板の下を曲がって二ブロックだった。ミンジュンは、暑くなるまでこの答えを取っておこうと思った。",
-    "zh-CN": "那天到最后也没能进去的冷面馆，原来这么近。从照片左边招牌下面拐过去，走两个街区就到。Minjun想，这个答案要留到天热的时候再说。",
-    "zh-TW": "那天到最後也沒能進去的冷麵館，原來這麼近。從照片左邊招牌下面拐過去，走兩個街區就到。Minjun想，這個答案要留到天熱的時候再說。"
+    "ko": "사진 한구석에 갈비집 간판이 걸렸다. 보리차한테 혼자서는 냉면 한 그릇도 못 시키겠더라고 털어놨던 집이었다.",
+    "en": "In one corner he recognized the sign of the barbecue place. He’d told BarleyTea how hard it was to go in and order a single bowl of cold noodles.",
+    "ja": "写真の隅に焼き肉屋の看板が見えた。一人で冷麺一つ頼むのもためらったと、麦茶に打ち明けたあの店だ。",
+    "zh-CN": "照片一角露出烤肉店的招牌。就是那家店，他跟大麦茶说过，自己一个人连碗冷面都没好意思点。",
+    "zh-TW": "照片角落有塊烤肉店的招牌。就是他跟麥茶說過的那一家，自己一個人連碗冷麵都不好意思點。"
   },
   "visitor_hot": {
-    "ko": "그때 문을 열고 빈자리 있다고 알려 준 사람 생각이 났다. 나한텐 고마운 사람인데, 그 사람도 매일 문 열어 주고 싶을까.",
-    "en": "He thought of the person who had opened the door that time to tell him there was a seat. That person had done him a kindness, but would they want to be opening the door every day?",
-    "ja": "あのときドアを開けて、空いている席があると教えてくれた人のことを思い出した。僕にとってはありがたい人だけど、あの人も毎日ドアを開けてあげたいだろうか。",
-    "zh-CN": "他想起那次推开门告诉他有空位的人。对他来说是值得感激的人，可那个人也愿意天天替人开门吗？",
-    "zh-TW": "他想起那次推開門告訴他有空位的人。對他來說是值得感激的人，可那個人也願意天天替人開門嗎？"
+    "ko": "가게 유리에 맞은편 식당 창문이 비쳤다. 점심때 혼자 온 손님이 몇이나 되나 세어 봤던 그 창가였다.",
+    "en": "In the glass he recognized the reflection of the restaurant across the street. That was the window where he’d counted the people eating lunch alone.",
+    "ja": "ガラス戸には向かいの食堂の窓が映っていた。昼時に一人客が何人いるか数えたあの窓だ。",
+    "zh-CN": "玻璃门上映出了对面饭馆的窗户。就是那扇窗，他数过午饭时有多少人独自在那儿吃饭。",
+    "zh-TW": "玻璃門上映出對面餐館的窗戶。就是那扇窗，他數過午餐時間有幾個人獨自在那裡吃飯。"
   },
   "visitor_a": {
-    "ko": "가게 주인에게 사진을 보여 주고 묻는다",
-    "en": "Show the shop owner the photo and ask.",
-    "ja": "店主に写真を見せて訊いてみる",
-    "zh-CN": "把照片给店主看，问问她",
-    "zh-TW": "把照片給店主看，問問她"
+    "ko": "사진을 올려도 될지 가게 주인에게 묻는다",
+    "en": "Ask the owner before posting the photo",
+    "ja": "写真を載せていいか店の人に聞く",
+    "zh-CN": "先问问店主能不能发照片",
+    "zh-TW": "先問店家能不能貼照片"
   },
   "visitor_b": {
-    "ko": "직접 가방을 맡길 수 있는 곳까지 걸어 본다",
-    "en": "Walk to a place where they could leave the bag themselves.",
-    "ja": "自分で鞄を預けられる場所まで歩いてみる",
-    "zh-CN": "亲自走到能寄存行李的地方看看",
-    "zh-TW": "親自走到能寄存行李的地方看看"
+    "ko": "역에 큰 가방이 들어갈 보관함을 찾으러 간다",
+    "en": "Check the station for large lockers",
+    "ja": "駅で大きなロッカーを探す",
+    "zh-CN": "去车站找能放大箱子的寄存柜",
+    "zh-TW": "去車站找放得下大行李箱的置物櫃"
   },
   "visitor_0": {
-    "ko": "“그날은 걔가 땀을 그렇게 흘리니까. 나도 이제 장사 혼자 하는데 맨날 어떻게 받아.”\n\n민준은 얼른 사진을 내렸다. 주인이 뒤돌아서는 민준을 불렀다. “대신, 저 골목 끝에서 엘리베이터 타라고 해요. 역사랑 바로 붙어 있어.”\n\n유리문은 사진에서 잘라 냈다. 계단이 가파른 역 앞에서 가방 끌고 가는 사람에게는 작게 남은 길 하나가 더 요긴할 것 같았다.",
-    "en": "\"That day the kid was sweating buckets. I run the shop alone now, how could I take everyone's bags every day?\"\n\nMinjun quickly put the photo away. The owner called after him as he turned. \"But tell them to take the elevator at the end of that alley. It connects straight to the station.\"\n\nHe cropped the glass door out of the photo. For someone dragging a bag up to a station with steep stairs, one small path left open seemed more useful.",
-    "ja": "「あの日はあの子が汗だくだったからね。私ももう一人で店をやってるのに、毎日どうやって預かるの」\n\nミンジュンは急いで写真を引っ込めた。店主が、背を向けたミンジュンを呼び止めた。「その代わり、あの路地の突き当たりでエレベーターに乗れって言ってあげて。駅とすぐつながってるから」\n\nガラス戸は写真から切り取った。階段の急な駅の前で鞄を引いていく人には、小さく残った道がもう一本あるほうが役に立ちそうだった。",
-    "zh-CN": "“那天是那孩子满头大汗的。我现在一个人看店，哪能天天帮人看行李。”\n\nMinjun赶紧收起了照片。他转身要走，店主叫住了他：“不过你跟他们说，到那条巷子尽头坐电梯。跟车站直接连着。”\n\n他把玻璃门从照片里裁掉了。对在楼梯陡峭的车站前拖着行李的人来说，多留一条小路更有用。",
-    "zh-TW": "「那天是那孩子滿頭大汗的。我現在一個人看店，哪能天天幫人看行李。」\n\nMinjun趕緊收起了照片。他轉身要走，店主叫住了他：「不過你跟他們說，到那條巷子盡頭坐電梯。跟車站直接連著。」\n\n他把玻璃門從照片裡裁掉了。對在樓梯陡峭的車站前拖著行李的人來說，多留一條小路更有用。"
+    "ko": "민준이 사진을 보여 주자 사장님은 손부터 내저었다. “그날이야 땀을 그렇게 뻘뻘 흘리니까 받아 줬죠. 여기 저 혼자 봐요.”\n\n“네. 안 올릴게요.”\n\n돌아서는데 사장님이 불렀다. “근데 왜 다들 저 계단으로 나와요? 지하 상가 끝에 엘리베이터 있는데.”\n\n민준은 가게 사진 대신 엘리베이터에서 나오면 보이는 골목을 찍어 올렸다. 유리문이 안 나오게 왼쪽으로 두 걸음 옮겨서.",
+    "en": "The owner waved the photo away. “That poor kid was dripping with sweat. I run this place on my own, you know.”\n\n“I understand. I won’t post it.”\n\nAs Minjun turned to go, the owner called after him. “Why does everyone take those stairs? There’s an elevator at the far end of the underground mall.”\n\nInstead of the shop, he posted a photo of the street from the elevator exit. He took two steps to the left to keep the glass door out of the shot.",
+    "ja": "店の人は写真を見るなり手を振った。「あの日は汗びっしょりだったから預かったのよ。うち、私一人でやってるから」\n\n「わかりました。載せません」\n\n帰りかけたところを呼び止められた。「みんな、なんであの階段から出てくるの？　地下街の奥にエレベーターがあるのに」\n\n店の写真の代わりに、エレベーターを降りた所から路地を撮って載せた。ガラス戸が写らないよう左に二歩ずれた。",
+    "zh-CN": "老板一看照片就连连摆手。“那天看人家满头大汗才帮了一把。我一个人看店，哪儿忙得过来啊。”\n\n“明白了，我不发。”\n\n刚要走，老板又叫住了他。“大家怎么都从那边爬楼梯啊？地下街尽头有电梯。”\n\nMinjun没拍店面，改发了从电梯出口拍的小巷。为了不拍到玻璃门，他往左挪了两步。",
+    "zh-TW": "老闆一看到照片就連忙擺手。「那天是看人家滿頭大汗才幫個忙。店裡只有我一個人啊。」\n\n「好，我不會貼。」\n\nMinjun正要走，老闆又叫住他。「大家怎麼都從那邊爬樓梯出來？地下街走到底就有電梯啊。」\n\nMinjun沒拍店面，改貼從電梯出口拍的巷子。為了避開那扇玻璃門，他往左挪了兩步。"
   },
   "visitor_1": {
-    "ko": "빈 보관함이 있다고 뜨는 쪽으로 걸어갔다. 끝에 조그만 칸이 하나 남았다. 바퀴는커녕 민준의 신발도 겨우 들어갈 것 같았다.\n\n돌아오는 길에 지하 상가 끝에서 큰 가방을 넣고 있는 사람을 만났다. 여기 몇 시까지 여느냐고 물어보자, 자기는 지난주에 열한 시에 왔다가 못 찾아서 옷을 한 벌 샀다고 했다.\n\n빈칸의 크기와 문 닫는 시간부터 찍었다. 다음에 또 바뀌면 알려 달라는 말 옆에 날짜를 붙였다.",
-    "en": "He walked toward where the app showed empty lockers. At the end, one small compartment was left. Forget the wheels; it would barely hold Minjun's shoes.\n\nOn the way back, at the end of the underground arcade, he met someone stuffing in a big bag. When he asked how late the place stayed open, they said they'd come at eleven last week, couldn't find one, and ended up buying a change of clothes.\n\nHe photographed the size of the empty compartments and the closing time first. Beside the line asking people to tell him if it changed again, he added the date.",
-    "ja": "空きロッカーがあると表示された方へ歩いていった。端に小さな一区画が残っていた。キャスターどころか、ミンジュンの靴もやっと入るくらいだった。\n\n帰り道、地下街の端で大きな鞄を押し込んでいる人に会った。ここは何時まで開いているのかと訊くと、先週十一時に来て見つけられず、服を一着買ったのだと言った。\n\n空きの大きさと閉まる時間を、まず撮った。また変わったら教えてほしいという一文の横に、日付を添えた。",
-    "zh-CN": "他朝着显示有空柜的方向走过去。尽头剩下一个小格子。别说轮子了，连Minjun的鞋都勉强才塞得进去。\n\n回来的路上，在地下商街尽头，他碰到一个正往柜子里塞大包的人。问这里开到几点，对方说上周十一点来，没找着，只好买了一身衣服。\n\n他先拍下了空格的大小和关门时间。在“下次要是又变了请告诉我”那句话旁边，写上了日期。",
-    "zh-TW": "他朝著顯示有空櫃的方向走過去。盡頭剩下一個小格子。別說輪子了，連Minjun的鞋都勉強才塞得進去。\n\n回來的路上，在地下商街盡頭，他碰到一個正往櫃子裡塞大包的人。問這裡開到幾點，對方說上週十一點來，沒找著，只好買了一身衣服。\n\n他先拍下了空格的大小和關門時間。在「下次要是又變了請告訴我」那句話旁邊，寫上了日期。"
+    "ko": "역 입구의 보관함엔 빈칸이 다섯 개였다. 전부 작은 칸이었다.\n\n지하 상가 반대쪽 끝에서야 큰 칸을 찾았다. 옆에서 여행 가방을 밀어 넣던 사람이 문을 닫다 말고 민준에게 말을 걸었다. “이거 눕혀야 돼요. 세우면 바퀴가 걸려요.”\n\n민준은 가게 사진 대신 보관함 번호와 크기를 찍어 올렸다. 맨 아래 ‘가방은 옆으로 눕혀서’라고 적었다.",
+    "en": "Five lockers were free at the station entrance. All five were small.\n\nMinjun finally found large ones at the far end of the underground mall. The person sliding a suitcase into the next locker paused before shutting the door. “Lay it on its side. The wheels catch if it’s upright.”\n\nInstead of the shop photo, Minjun posted the locker numbers and dimensions. At the bottom he added, “Lay the suitcase on its side.”",
+    "ja": "駅の入口のロッカーは五つ空いていた。全部小型だった。\n\n地下街の反対の端でやっと大型が見つかった。隣でスーツケースを押し込んでいた人が、扉を閉める手を止めた。「横に寝かせるんですよ。立てると車輪が引っかかるから」\n\nミンジュンは店の写真の代わりにロッカーの番号と寸法を撮って載せた。最後に「スーツケースは横に寝かせて」と添えた。",
+    "zh-CN": "车站入口有五个空柜子，全是小格。\n\n走到地下街另一头才找到大格子。旁边有人刚把行李箱推进去，关门时停下来跟Minjun说：“得放倒了才行，立着放轮子会卡住。”\n\nMinjun没发店面的照片，改发了寄存柜的编号和尺寸，末尾加了一句：“行李箱要放倒。”",
+    "zh-TW": "車站入口有五個空櫃子，全是小格。\n\n走到地下街另一頭才找到大格的。旁邊有人剛把行李箱推進去，關門前停下來對Minjun說：「要放倒才行，直著放輪子會卡住。」\n\nMinjun沒貼店家的照片，改貼了置物櫃的編號和尺寸。最下面加上一句「行李箱要橫放」。"
   },
   "petition": {
     "ko": "카페 앞 횡단보도에 빨간불이 켜져 있었다. 민준은 등 뒤 창가에 앉은 상철이 자기를 보고 있는지 돌아보고 싶었다.",
@@ -2946,68 +2953,103 @@
     "zh-CN": "在旁边收碗的阿姨说：“下回直接说有一碗只要肉就行了。”\n\n“那下回还只收一碗的钱吗？”“下回你俩可都是老顾客了。”",
     "zh-TW": "在旁邊收碗的阿姨說：「下次直接說有一碗只要肉就好啦。」\n\n「那下次還是只收一碗的錢嗎？」「下次你們兩個可都是老客人啦。」"
   },
+  "firstnight_cold": {
+    "ko": "신촌역 뒤 갈빗집에서 보리차와 처음 만났다. 냉면을 두 그릇 시켰더니 사장님이 불판을 빼고 그 자리에 물통을 놔 줬다.\n\n“되네요.”\n\n쪽지를 그렇게 주고받고도, 막상 마주 앉으니 그 말밖에 안 나왔다.",
+    "en": "Minjun met BarleyTea in person for the first time at the barbecue place behind Sinchon Station. They ordered two bowls of cold noodles. The owner took the grill away and set a water jug in its place.\n\n“It worked.”\n\nAfter all those messages, those were the first words they managed face to face.",
+    "ja": "新村駅の裏の焼き肉屋で、麦茶と初めて会った。冷麺を二つ頼むと、店の人が網を下げて、代わりに水のポットを置いてくれた。\n\n「いけましたね」\n\nあんなに長いことやりとりしたのに、顔を合わせての第一声はこれだった。",
+    "zh-CN": "Minjun和大麦茶头一回见面，约在了新村站后面的烤肉店。两人点了两碗冷面，老板撤走烤盘，在原来的位置放了壶水。\n\n“还真行。”\n\n聊了那么久，见了面说的第一句话就这三个字。",
+    "zh-TW": "Minjun跟麥茶第一次見面，約在新村站後面的烤肉店。兩人點了兩碗冷麵，老闆把烤盤收掉，換了壺水放在那裡。\n\n「還真的可以耶。」\n\n來回傳了那麼多訊息，見了面，第一句話卻是這個。"
+  },
+  "firstnight_hot": {
+    "ko": "보리차와 처음 만난 곳은 창가에 자리가 여섯 개 있는 그 식당이었다. 두 자리가 비어 있었는데 양 끝이었다.\n\n가운데 앉은 손님들이 비켜 주려고 하자 보리차가 손을 내저었다. “괜찮아요. 저희 각자 먹으려고 왔어요.”\n\n민준이 한쪽 끝에 앉자 반대쪽에서 쪽지가 왔다. 「여기 진짜 편하네요.」",
+    "en": "He met BarleyTea for the first time at the place with six window seats. Two were free, one at each end.\n\nThe people in the middle started to move over. BarleyTea waved them back. “It’s fine. We came here to eat on our own.”\n\nMinjun sat down and got a message from the far end of the counter. “You were right. I could get used to this.”",
+    "ja": "麦茶と初めて会ったのは、窓際に六席あるあの店だった。二席空いていた。右と左の端に一つずつ。\n\n真ん中の客が詰めようとすると、麦茶は手を振った。「大丈夫です。今日は一人ずつで食べに来たんで」\n\nミンジュンが端の席に座ると、反対の端からメッセージが来た。「ここ、ほんとに気が楽ですね」",
+    "zh-CN": "头一回跟大麦茶见面，约的就是那家窗边有六个座的店。正好空了两个，一头一个。\n\n中间的客人想往旁边挪，大麦茶连忙摆手。“没事儿，我们就是来各吃各的。”\n\nMinjun在一头坐下，另一头就发来了消息。“这儿吃饭还真自在。”",
+    "zh-TW": "第一次跟麥茶碰面，約的就是那家靠窗有六個位子的店。剛好空了兩個，一頭一個。\n\n坐中間的客人正想挪位子，麥茶連忙擺手。「沒關係，我們就是來各吃各的。」\n\nMinjun才在這頭坐下，另一頭就傳來訊息。「在這裡吃飯真的好自在。」"
+  },
+  "firstnight_map": {
+    "ko": "보리차가 민준이 올린 지도를 휴대폰에 띄웠다. “여기 의자 밑에는 동생 가방 안 들어가겠죠?”\n\n“얼마나 큰데요?”\n\n보리차가 허리 높이에 손을 댔다. “손잡이 접고 이만해요.”\n\n민준은 지도에 써 둔 ‘가방 들어감’ 뒤에 ‘작은 것만’이라고 덧붙였다.",
+    "en": "BarleyTea pulled up Minjun’s map. “His suitcase won’t fit under that stool, will it?”\n\n“How big is it?”\n\nBarleyTea held a hand at waist height. “This tall with the handle down.”\n\nMinjun changed “Room for luggage” to “Small bags only.”",
+    "ja": "麦茶がスマホでミンジュンの地図を開いた。「ここの椅子の下、弟の荷物は入らないですよね？」\n\n「どのくらいの大きさですか？」\n\n麦茶は腰の高さに手を当てた。「持ち手を縮めて、これくらい」\n\nミンジュンは地図の「荷物置けます」に「小さいものだけ」と書き足した。",
+    "zh-CN": "大麦茶在手机上点开了Minjun画的地图。“我弟的箱子塞不进这椅子底下吧？”\n\n“有多大？”\n\n大麦茶伸手往腰间比了比。“拉杆收起来还有这么高。”\n\nMinjun在地图上“能放行李”后面加了几个字：“只限小件”。",
+    "zh-TW": "麥茶在手機上點開Minjun做的地圖。「我弟的行李箱應該塞不進這張椅子底下吧？」\n\n「有多大？」\n\n麥茶伸手往腰間比了比。「拉桿收起來還有這麼高。」\n\nMinjun在地圖上「可放行李」後面加了一句「限小件行李」。"
+  },
+  "firstnight_phone": {
+    "ko": "“저녁엔 동생이랑 같이 못 먹어요. 가게 나가야 되거든요.”\n\n“전화로 말동무라도 해 주시면 어때요? 제가 게시판에 쓴 것처럼요.”\n\n“그 시간엔 한 손에 쟁반, 한 손에 물통 들고 있을걸요.”\n\n보리차가 어깨와 귀 사이에 휴대폰을 끼워 봤다. 쭉 미끄러져 내려온 걸 민준이 간신히 받아 냈다.",
+    "en": "“I can’t have dinner with him. I’ve got the evening shift at our restaurant.”\n\n“Could you keep him company on the phone? Like I offered to do on the board?”\n\n“By then I’ll have a tray in one hand and a pitcher of water in the other.”\n\nBarleyTea tried wedging the phone between shoulder and ear. It slipped and Minjun barely caught it.",
+    "ja": "「夜は店に出るから、弟と一緒にご飯を食べられないんです」\n\n「僕が掲示板に書いたみたいに、電話で話し相手になるのはどうですか？」\n\n「その時間は片手にお盆、もう片方に水のポットですよ」\n\n麦茶が肩と耳の間にスマホを挟んでみた。ずるっと滑り落ちたところを、ミンジュンがすんでのところで受け止めた。",
+    "zh-CN": "“晚上得回店里帮忙，没法陪我弟吃饭。”\n\n“要不就像我在论坛上说的，打个电话，陪他聊聊天？”\n\n“那会儿我一手端着托盘，一手还得拎着水壶呢。”\n\n大麦茶试着用肩膀夹住手机。手机一下滑了下去，Minjun险些没接住。",
+    "zh-TW": "「晚上要回店裡幫忙，沒辦法陪我弟吃飯。」\n\n「那就像我在討論區寫的，打通電話陪他聊聊天？」\n\n「那個時間我一手端托盤，一手還得提水壺耶。」\n\n麥茶試著用肩膀夾住手機。手機一滑，Minjun差點沒接住。"
+  },
+  "firstnight_ask": {
+    "ko": "“역에 마중 나가서 한 시간쯤 같이 있을 수 있거든요. 민준 씨는 서울 온 날 누가 뭘 해 줬으면 했어요?”",
+    "en": "“I’ll have about an hour with him when I meet him at the station. Minjun, what do you wish someone had done for you on your first day here?”",
+    "ja": "「駅に迎えに行って、一時間くらいは一緒にいられるんです。ミンジュンさんはソウルに来た日、誰かに何をしてほしかったですか？」",
+    "zh-CN": "“去车站接到他，还能陪他一个小时左右。Minjun，你刚来首尔那天，最希望有人帮你做什么？”",
+    "zh-TW": "「去車站接到他之後，還能陪他一個小時左右。Minjun，你剛來首爾那天，最希望有人幫你做什麼？」"
+  },
   "firstnight": {
-    "ko": "고향 게시판을 통해 알게 된 사람과 약속을 잡았다. 저녁을 못 먹을지 모른다던 사람이 아침에 먼저 허기질 줄은 몰랐다고 했다. 이제 그 사람이 서울에 처음 오는 동생을 마중 나가야 했다.\n\n「저 첨 올라오던 날에 아이스크림이 막 먹고 싶었거든요. 근데 그때 제가 가진 돈으론 두 통은 살 수 있었는데요.」\n\n두 통이면 충분하지 않느냐고 물었다. 「그게 서울 물가가 어느 정도인지 모르니까. 여기서 천 원으로 뭘 더 할 수 있는지 모르는 거잖아요.」\n\n민준은 그 무렵 편의점 진열대에서 따뜻한 물을 공짜로 부어 먹을 수 있는 컵라면만 찾았다. 집에 물 끓일 데가 있는지부터 모르고 올라왔었다.\n\n그 무렵 민준은 편의점에 들어가서도 가격표에 적힌 숫자를 시간으로 바꿔 봤다. 한 시간 일하고 저걸 몇 개나 살 수 있을까. 그 운동화 한 켤레를 사려면 시급 주는 일을 며칠 나가야 할까.\n\n스무 살에 어디 가서 한 끼 때우거나 설탕 든 걸 먹고 싶을 때 그런 식으로 계산하는 사람을 보면 참 피곤하게 산다고 생각했다. 그러고 살겠다고 버스 타고 여기까지 왔나 싶었던 적이 있다.\n\n「동생한테 얼마 갖고 오라고 얘기하셨어요?」\n\n민준은 물어보고 나서 자기 집에서도 똑같은 셈을 했겠구나 싶었다. 차비 빼고, 첫 달치 방값 빼고, 애가 일자리를 당장 구할지는 모르고. 그래도 돌아올 때 쓸 차비는 가져가야지.\n\n답은 간단했다. 「아예 말을 안 해요. 자기 돈 있다고.」",
-    "en": "He made plans with someone he'd met through the hometown board. The person who'd worried about missing dinner said they hadn't expected to be the one starving first, in the morning. Now they had to go meet a younger sibling coming up to Seoul for the first time.\n\n‘The day I first came up, I really wanted ice cream. And I had enough money on me for two tubs.’\n\nWeren't two tubs plenty? Minjun asked. ‘I didn't know what things cost in Seoul. You don't know what else a thousand won can get you here.’\n\nBack then, Minjun had looked only for cup ramyeon on the convenience store shelf, the kind you could fill with hot water for free. He'd come up not even knowing if his place had anywhere to boil water.\n\nBack then, even inside a convenience store, Minjun converted the numbers on price tags into time. How many of those could he buy with an hour's work? How many days of hourly work for that pair of sneakers?\n\nAt twenty, when he saw someone calculating like that just to grab a meal or something sweet, he'd thought what an exhausting way to live. There had been a time he wondered if he'd taken a bus all the way up here to live like that.\n\n‘How much did you tell your sibling to bring?’\n\nAs soon as he asked, he realized his own family would have done the same math. Minus the fare, minus the first month's rent, no telling if the kid would find work right away. Still, they'd have to keep the fare home.\n\nThe answer was simple. ‘I didn't tell them anything. They say they've got their own money.’",
-    "ja": "地元の掲示板で知り合った人と約束をした。夕飯を食べられないかもしれないと言っていた人が、朝のうちに先におなかがすくとは思わなかったという。今度はその人が、初めてソウルに来る弟か妹を迎えに行かなければならなかった。\n\n『私が初めて上京した日、アイスがむしょうに食べたかったんです。でもそのとき持ってたお金で、二個は買えたんですけど』\n\n二個あれば十分じゃないかと訊いた。『ソウルの物価がどれくらいかわからないから。ここで千ウォンで他に何ができるのか、わからないじゃないですか』\n\nミンジュンはあの頃、コンビニの棚で、お湯をただで注いで食べられるカップラーメンばかり探していた。家に湯を沸かす場所があるのかもわからずに上京してきたのだった。\n\nあの頃のミンジュンは、コンビニに入っても値札の数字を時間に置き換えていた。一時間働いて、あれがいくつ買えるか。あのスニーカーを一足買うには、時給の仕事に何日出ればいいか。\n\n二十歳の頃は、どこかで一食済ませたり甘いものが食べたくなったりしたときにそんな計算をする人を見ると、ずいぶん疲れる生き方だと思った。そんなふうに暮らすために、バスに乗ってここまで来たのかと思ったこともあった。\n\n『弟さんたちには、いくら持ってくるように言いました？』\n\nミンジュンは訊いてから、自分の家でもまったく同じ計算をしただろうと思った。交通費を引いて、最初の月の部屋代を引いて、子どもがすぐに仕事を見つけられるかはわからない。それでも帰りの交通費は持たせないと。\n\n答えは簡単だった。『何も言ってないんです。自分のお金があるからって』",
-    "zh-CN": "他和在老家论坛上认识的人约好了见面。那个说可能吃不上晚饭的人，没想到早上就先饿了。现在轮到那个人去接第一次来首尔的弟弟或妹妹了。\n\n“我第一次上来那天，特别想吃冰淇淋。那时候身上的钱，倒是够买两盒的。”\n\n他问，两盒还不够吗？“我不知道首尔的物价是什么样。不知道一千韩元在这里还能干什么啊。”\n\n那时候，Minjun在便利店货架上只找能免费冲热水的杯面。他上首尔时，连住的地方能不能烧水都不知道。\n\n那时候的Minjun，进了便利店也会把价签上的数字换算成时间。干一个小时，能买几个那个？买一双那样的运动鞋，得去打几天时薪工？\n\n二十岁时，看到有人随便吃顿饭、想吃点甜的都要这样算，他觉得那种活法真累。他也曾想过，难道就是为了这样活，才坐车一路来到这里的吗？\n\n“您让弟弟妹妹带多少钱来？”\n\n问完他才想到，自己家里当年肯定也一模一样地算过。扣掉车费，扣掉头一个月的房租，孩子能不能马上找到工作也说不准。可回去的车费总得让他带着。\n\n回答很简单：“我什么都没说。人家说自己有钱。”",
-    "zh-TW": "他和在老家論壇上認識的人約好了見面。那個說可能吃不上晚飯的人，沒想到早上就先餓了。現在輪到那個人去接第一次來首爾的弟弟或妹妹了。\n\n「我第一次上來那天，特別想吃冰淇淋。那時候身上的錢，倒是夠買兩盒的。」\n\n他問，兩盒還不夠嗎？「我不知道首爾的物價是什麼樣。不知道一千韓元在這裡還能幹什麼啊。」\n\n那時候，Minjun在便利商店貨架上只找能免費衝熱水的杯面。他上首爾時，連住的地方能不能燒水都不知道。\n\n那時候的Minjun，進了便利商店也會把價簽上的數字換算成時間。幹一個小時，能買幾個那個？買一雙那樣的運動鞋，得去打幾天時薪工？\n\n二十歲時，看到有人隨便吃頓飯、想吃點甜的都要這樣算，他覺得那種活法真累。他也曾想過，難道就是為了這樣活，才坐車一路來到這裡的嗎？\n\n「您讓弟弟妹妹帶多少錢來？」\n\n問完他才想到，自己家裡當年肯定也一模一樣地算過。扣掉車費，扣掉頭一個月的房租，孩子能不能馬上找到工作也說不準。可回去的車費總得讓他帶著。\n\n回答很簡單：「我什麼都沒說。人家說自己有錢。」"
+    "ko": "식당을 나와 역 쪽으로 걷는데 보리차가 편의점 앞에서 걸음을 멈췄다.\n\n“저 서울 처음 온 날 여기서 아이스크림 하나 들었다 놨다 한참 그랬어요. 천 원짜리였는데.”\n\n“차비 모자랄까 봐요?”\n\n“네. 그땐 여기서 방까지 버스로 가는 데 얼마 드는지도 몰랐거든요.”\n\n유리창에 붙은 광고에 같은 아이스크림이 있었다. 두 개를 사면 하나 더 준다고 했다.\n\n“다음 달에 제 동생도 서울 와요. 여기서 만나기로 했어요.”",
+    "en": "On the walk back to the station, BarleyTea stopped outside a convenience store.\n\n“My first day in Seoul, I stood right here picking up an ice cream and putting it back. It was only a thousand won.”\n\n“Worried you’d be short on bus fare?”\n\n“Yeah. I didn’t even know how much it cost to get from here to my room.”\n\nThe same ice cream was on a poster in the window. Buy two, get one free.\n\n“My little brother’s moving to Seoul next month. We’re meeting right here.”",
+    "ja": "店を出て駅に向かう途中、麦茶はコンビニの前で足を止めた。\n\n「初めてソウルに来た日、ここでアイスを手に取っては戻してたんです。千ウォンのアイス一つですよ」\n\n「バス代が足りなくなるかと思って？」\n\n「ええ。ここから部屋までいくらかかるのかも知らなくて」\n\n窓に貼ってある広告に、同じアイスが載っていた。二つ買うともう一つもらえる。\n\n「来月、弟もソウルに引っ越してくるんです。ここで待ち合わせることにしました」",
+    "zh-CN": "吃完饭往车站走，大麦茶在一家便利店门口停了下来。\n\n“我刚到首尔那天，在这儿拿起一根冰棍又放回去，来来回回好几次。就一千韩元。”\n\n“怕不够坐公交？”\n\n“嗯。那时连从这儿坐车到住处要花多少钱都不知道。”\n\n橱窗的海报上就有那种冰棍。买二送一。\n\n“下个月我弟弟也要搬来首尔了。我俩约好在这儿碰头。”",
+    "zh-TW": "吃完飯往車站走，麥茶在一家超商前停了下來。\n\n「我剛到首爾那天，在這裡拿了支冰棒，拿起來又放回去，好幾次。才一千韓元而已。」\n\n「怕不夠搭公車？」\n\n「對啊。那時候連從這裡搭回住處要多少錢都不知道。」\n\n玻璃窗上的海報印著同一款冰棒，買二送一。\n\n「我弟下個月也要搬來首爾了。我們約好在這裡碰面。」"
   },
   "firstnight_a": {
-    "ko": "동생이 오기 전에 같이 첫날 동선을 걸어 본다",
-    "en": "Walk the first day's route together before the sibling arrives.",
-    "ja": "弟さんが来る前に、最初の日の道を一緒に歩いてみる",
-    "zh-CN": "在弟弟妹妹来之前，一起把第一天要走的路走一遍",
-    "zh-TW": "在弟弟妹妹來之前，一起把第一天要走的路走一遍"
+    "ko": "같이 역에서 동생이 살 집까지 걸어 본다",
+    "en": "Walk the route to the new place together",
+    "ja": "一緒に駅から弟の新居まで歩いてみる",
+    "zh-CN": "一起从车站走到弟弟的新住处",
+    "zh-TW": "一起從車站走到弟弟的新住處"
   },
   "firstnight_b": {
-    "ko": "첫날 나한테 있었으면 좋았을 걸 하나만 고른다",
-    "en": "Pick just one thing you wish you'd had on your first day.",
-    "ja": "最初の日に自分にあればよかったものを、一つだけ選ぶ",
-    "zh-CN": "只挑一样第一天时他希望自己有的东西",
-    "zh-TW": "只挑一樣第一天時他希望自己有的東西"
+    "ko": "서울에 온 날 뭐가 아쉬웠는지 말한다",
+    "en": "Tell them what he missed on his first day",
+    "ja": "初日にしてほしかったことを話す",
+    "zh-CN": "说说自己刚来那天最盼着的事",
+    "zh-TW": "聊聊自己剛來那天最希望有人做的事"
   },
   "firstnight_0": {
-    "ko": "버스에서 내린 자리부터 가방을 끈다고 치고 걸었다. 계단과 오르막길을 빼면 고를 길이 거의 없었다. 생각보다 역이 둘 사이에 오래 남았다. 저 모퉁이만 돌면 역이 안 보일 텐데 하는 데서도 보였다.\n\n동생이 온다는 사람이 가다가 문득 뒤를 돌아봤다. “저 이 근처에서 도로 타고 내려갈까 고민 진짜 많이 했어요.” 민준은 안 그랬던 척 먼저 걸어가다가 고개를 끄덕였다.",
-    "en": "They walked from where the bus let off, pretending to drag a suitcase. Leave out the stairs and the uphill stretches and there were hardly any routes to choose from. The station stayed in sight longer than expected. Even where they thought it would vanish around the corner, it was still there.\n\nThe one whose sibling was coming suddenly looked back. \"Right around here, I seriously thought about getting back on and going home.\" Minjun walked on ahead as if he never had, then nodded.",
-    "ja": "バスを降りた場所から、鞄を引いているつもりで歩いた。階段と上り坂を除くと、選べる道はほとんどなかった。思ったより長く、駅が二人のあいだに残った。あの角を曲がれば駅は見えなくなるだろうと思ったところでも、見えていた。\n\n弟さんが来るという人が、歩きながらふと振り返った。「私、このへんで、乗って帰っちゃおうかって本気で何度も悩んだんです」ミンジュンは、そんなことはなかったふりをして先に歩きながら、うなずいた。",
-    "zh-CN": "他们从下车的地方开始，假装拖着行李箱走。去掉楼梯和上坡，几乎没有路可选。车站在两人之间留得比想象中久。以为拐过那个弯就看不见了，结果还是看得见。\n\n要接弟弟妹妹的那个人走着走着，忽然回头说：“我在这附近，真的好几次都想坐车回去。”Minjun假装自己从没那样想过，先往前走着，点了点头。",
-    "zh-TW": "他們從下車的地方開始，假裝拖著行李箱走。去掉樓梯和上坡，幾乎沒有路可選。車站在兩人之間留得比想象中久。以為拐過那個彎就看不見了，結果還是看得見。\n\n要接弟弟妹妹的那個人走著走著，忽然回頭說：「我在這附近，真的好幾次都想坐車回去。」Minjun假裝自己從沒那樣想過，先往前走著，點了點頭。"
+    "ko": "큰길로 돌아가면 십 분이 더 걸렸다. 골목으로 질러가면 계단이 나왔다.\n\n“둘이 한쪽씩 들면 되지 않을까요?”\n\n“아이스크림은요?”\n\n보리차가 양손을 내려다봤다. “두 개 사면 하나 더 주는구나. 큰길로 가죠.”\n\n돌아서려는데 계단 옆으로 가방 하나는 지나갈 만한 경사로가 보였다. 중간에 화분 세 개가 길을 막고 있었다.",
+    "en": "The main road took ten minutes longer. The shortcut had stairs.\n\n“We could each take one end of the suitcase.”\n\n“What about the ice creams?”\n\nBarleyTea looked down at both hands. “Oh. Buy two, get one free. Main road it is.”\n\nThey turned to go and spotted a ramp beside the stairs, just wide enough for a suitcase. Three flowerpots blocked it halfway up.",
+    "ja": "大通りを回ると十分余計にかかる。路地を抜けると階段があった。\n\n「二人で両側を持てばいいんじゃないですか？」\n\n「アイスは？」\n\n麦茶は両手を見た。「そうか、二つ買うともう一つか。大通りにしましょう」\n\n引き返しかけると、階段の脇に荷物一つ通れそうなスロープが見えた。途中に植木鉢が三つ並んで道をふさいでいた。",
+    "zh-CN": "绕大路要多走十分钟。抄近道得爬楼梯。\n\n“我俩一人抬一头不就行了？”\n\n“冰棍呢？”\n\n大麦茶低头看了看两只手。“对哦，买二送一。还是走大路吧。”\n\n转身要走时，两人发现台阶旁有条斜坡，正好够一个箱子过。坡道当中摆着三个花盆，挡住了去路。",
+    "zh-TW": "繞大路得多走十分鐘，抄近路得爬樓梯。\n\n「我們一人抬一邊不就好了？」\n\n「冰棒呢？」\n\n麥茶低頭看了看雙手。「對喔，買二送一。還是走大路好了。」\n\n正要往回走，兩人發現階梯旁有條斜坡，寬度剛好夠一個行李箱通過。斜坡中間擺了三個花盆，把路給堵住了。"
   },
   "firstnight_1": {
-    "ko": "다음에 와도 되는 곳. 민준이 얘기하자 상대가 공책에 적으려고 했다. 아니, 가게 이름 같은 게 아니고요. 망해도 얼굴 보고 말 한마디 할 수 있는 사람 있잖아요. 누군가한테 잠깐 들렀다 올게, 그럴 수 있는 데.\n\n한참 기다리다 고개를 들었다. 맞은편 사람이 자기를 가리켰다. “제가 여기 있는데요.” 민준은 웃었다. “아, 맞네.”",
-    "en": "A place you can come back to. When Minjun said it, the other person reached for a notebook. No, not like a shop name. You know, someone you can see face to face and say a word to, even if everything goes wrong. A place where you can say I'm going to drop by somewhere for a bit.\n\nAfter waiting a while, he looked up. The person across from him was pointing at themselves. \"I'm right here.\" Minjun laughed. \"Oh. You're right.\"",
-    "ja": "また来てもいい場所。ミンジュンが言うと、相手はノートに書こうとした。いや、店の名前みたいなものじゃなくて。だめになっても、顔を見て一言話せる人がいるでしょう。誰かのところにちょっと寄ってくるね、と言える場所。\n\nしばらく待ってから顔を上げた。向かいの人が自分を指さしていた。「私、ここにいますけど」ミンジュンは笑った。「あ、そうか」",
-    "zh-CN": "可以再来的地方。Minjun这么说，对方就要往本子上记。不，不是店名那种。就算混得不好，也有人能见上一面、说句话的地方。能说一句“我去谁那儿待会儿”的地方。\n\n等了好一会儿，他抬起头。对面的人指着自己：“我不就在这儿嘛。”Minjun笑了：“啊，对哦。”",
-    "zh-TW": "可以再來的地方。Minjun這麼說，對方就要往本子上記。不，不是店名那種。就算混得不好，也有人能見上一面、說句話的地方。能說一句「我去誰那兒待會兒」的地方。\n\n等了好一會兒，他抬起頭。對面的人指著自己：「我不就在這兒嘛。」Minjun笑了：「啊，對哦。」"
+    "ko": "“저는 컵이요.”\n\n“컵이요?”\n\n“서울 올라올 때 칫솔, 치약 다 챙겼거든요. 막상 이 닦으러 가니까 컵이 없는 거예요. 집에서는 항상 칫솔이 컵에 꽂혀 있었는데.”\n\n보리차가 휴대폰을 꺼냈다. 장 볼 목록 맨 위에 ‘컵’이라고 적었다.",
+    "en": "“A cup. That’s what I could’ve used.”\n\n“A cup?”\n\n“I packed a toothbrush, toothpaste, everything. Then I went to brush my teeth and there was no cup. Back home, my toothbrush was always standing in one.”\n\nBarleyTea took out a phone and put “cup” at the top of the shopping list.",
+    "ja": "「僕はコップですね」\n\n「コップ？」\n\n「歯ブラシも歯磨き粉も持ってきたんです。いざ歯を磨こうとしたらコップがなくて。実家じゃいつも歯ブラシがコップに立ててあったのに」\n\n麦茶はスマホを出して、買い物リストの一番上に「コップ」と入れた。",
+    "zh-CN": "“我的话，想要个杯子。”\n\n“杯子？”\n\n“来首尔时，牙刷牙膏我都带上了。真要刷牙了，才发现没杯子。在家时，牙刷一直就插在杯子里。”\n\n大麦茶掏出手机，在购物清单第一行写下了“杯子”。",
+    "zh-TW": "「我要的話，是杯子吧。」\n\n「杯子？」\n\n「來首爾的時候，牙刷、牙膏都帶了。真的要刷牙才發現，怎麼沒有杯子。在家裡，牙刷一直都插在杯子裡。」\n\n麥茶拿出手機，在購物清單第一行打了「杯子」。"
   },
   "firstnight_later": {
-    "ko": "동생이 올라온 날, 역 앞에서 아이스크림을 하나씩 먹었다고 했다. 동생이 제 것도 사고 마중 나온 사람 몫까지 한꺼번에 계산했다.\n「쟤는 내가 한 걱정의 반에 반도 안 하더라고요.」",
-    "en": "On the day the sibling came up, they said, they each had an ice cream in front of the station. The sibling paid for their own and for the one who'd come to meet them, all at once.\n‘They didn't worry a quarter as much as I did.’",
-    "ja": "弟さんが上京した日、駅前でアイスを一つずつ食べたという。弟さんが自分の分も、迎えに来た人の分もまとめて払った。\n『あの子、私がした心配の四分の一もしてなかったんですよ』",
-    "zh-CN": "说弟弟妹妹上来那天，两人在车站前各吃了一个冰淇淋。是弟弟妹妹把自己那份和来接的人那份一起付了。\n“那孩子操的心，连我的四分之一都没有。”",
-    "zh-TW": "說弟弟妹妹上來那天，兩人在車站前各吃了一個冰淇淋。是弟弟妹妹把自己那份和來接的人那份一起付了。\n「那孩子操的心，連我的四分之一都沒有。」"
+    "ko": "보리차에게서 사진이 왔다. 신촌역 앞 편의점에서 찍은 영수증이었다. 아이스크림 세 개, 두 개 값.\n\n「동생이 내렸길래 일단 편의점부터 데려갔어요. 지갑 꺼내는데 벌써 자기가 계산했더라고요.」\n\n「나머지 하나는 누가 먹었어요?」",
+    "en": "BarleyTea sent a photo of a receipt from the convenience store by Sinchon Station. Three ice creams for the price of two.\n\n“I took my brother straight there when he got in. By the time I got my wallet out, he’d already paid.”\n\n“Who got the extra one?”",
+    "ja": "麦茶から写真が届いた。新村駅前のコンビニのレシートだ。アイス三つで二つ分の値段。\n\n「弟が着いて真っ先に連れていきました。財布を出したら、もう弟が払ってて」\n\n「余った一つはどっちが食べたんですか？」",
+    "zh-CN": "大麦茶发来一张照片，拍的是新村站前那家便利店的小票。三根冰棍，收了两根的钱。\n\n“接到我弟就直奔便利店。我钱包刚掏出来，他已经付完钱了。”\n\n“多出来那根谁吃了？”",
+    "zh-TW": "麥茶傳來一張照片，是新村站前那家超商的購物明細。三支冰棒，算兩支的錢。\n\n「接到我弟就直奔超商。我才拿出皮夾，他已經付完錢了。」\n\n「多的那支誰吃了？」"
   },
   "firstnight_road": {
-    "ko": "동생은 처음 올라온 날부터 민준이랑 둘이 봐 둔 길을 놔두고 엉뚱한 데로 가자고 했다. 옛날 노래 제목에 들어가는 동네 간판이 보고 싶었단다. 가방을 끌고 그 언덕을 다 넘어갔다.",
-    "en": "From the very first day, the sibling ignored the route they'd mapped out with Minjun and wanted to go somewhere else entirely. They wanted to see the sign for a neighborhood from an old song title. They dragged the suitcase over that whole hill.",
-    "ja": "弟さんは上京した初日から、ミンジュンと二人で見ておいた道を放って、とんでもない方へ行こうと言った。昔の歌のタイトルに出てくる町の看板が見たかったのだという。鞄を引いて、あの坂を全部越えていった。",
-    "zh-CN": "弟弟妹妹第一天来，就放着他们和Minjun看好的路不走，非要往别处去。说是想看看老歌歌名里那个街区的招牌。拖着行李，把那座坡整个翻了过去。",
-    "zh-TW": "弟弟妹妹第一天來，就放著他們和Minjun看好的路不走，非要往別處去。說是想看看老歌歌名裡那個街區的招牌。拖著行李，把那座坡整個翻了過去。"
+    "ko": "「계단 앞에서 가방을 내려놓고 반씩 나눠 먹었어요.」\n\n「큰길로 안 가셨어요?」\n\n「동생이 자꾸 이쪽이 빠르대서요. 근데 걔가 화분을 옆으로 좀 밀더니 가방을 쓱 끌고 올라가는 거예요.」\n\n곧 동영상도 왔다. 비탈길을 다 올라간 동생이 빈손으로 뛰어 내려와 화분을 도로 갖다 놓았다.",
+    "en": "“We set the suitcase down by the steps and split it.”\n\n“You didn’t take the main road?”\n\n“He insisted the alley was faster. Then he just nudged the flowerpots aside and rolled his case right up the ramp.”\n\nA video followed. At the top, BarleyTea’s brother left the suitcase, ran back down and put the pots back.",
+    "ja": "「階段のところで荷物を下ろして、半分こしました」\n\n「大通りじゃなくて？」\n\n「弟がどうしても路地のほうが早いって。そしたら植木鉢をちょっとどけて、横のスロープをすいすい上がっていくんですよ」\n\n動画も届いた。上まで行った弟が荷物を置いて駆け下りてきて、植木鉢を元に戻した。",
+    "zh-CN": "“在楼梯口放下箱子，一人分了一半。”\n\n“没走大路？”\n\n“我弟非说小巷快。结果他把花盆往边上一挪，拉着箱子顺着旁边的坡道就上去了。”\n\n紧接着是段视频。弟弟到了坡顶，把箱子一放，又跑下来把花盆搬回了原位。",
+    "zh-TW": "「在樓梯口把行李放下來，一人吃一半。」\n\n「沒走大路嗎？」\n\n「我弟堅持走巷子比較快。結果他把花盆往旁邊挪了一下，拉著行李箱沿著斜坡就上去了。」\n\n接著又傳來一段影片。弟弟到了坡頂，放下行李，又跑下來把花盆搬回原位。"
   },
   "firstnight_house": {
-    "ko": "동생이 처음 골라 산 게 컵이었다. 집에서 쓰는 거랑 똑같은 무늬였다. 큰맘 먹고 두 개를 사서 나란히 늘어놓고 보니 이건 어쩐지 고향에서 쓰던 것만 못한 것 같더란다.",
-    "en": "The first thing the sibling picked out and bought was a cup. The same pattern as the ones at home. They splurged on two and set them side by side, and somehow they didn't seem as good as the ones back home, they said.",
-    "ja": "弟さんが初めて選んで買ったのはカップだった。実家で使っているのとそっくりな柄だった。思い切って二つ買って並べてみたら、なんだか地元で使っていたものには及ばない気がしたという。",
-    "zh-CN": "弟弟妹妹第一次自己挑着买的是杯子。跟老家用的花色一模一样。狠下心买了两个并排摆着，却总觉得不如老家用的那些。",
-    "zh-TW": "弟弟妹妹第一次自己挑著買的是杯子。跟老家用的花色一模一樣。狠下心買了兩個並排擺著，卻總覺得不如老家用的那些。"
+    "ko": "「그게 집에 오니까 다 녹았어요.」\n\n사진이 한 장 더 왔다. 싱크대 위에 똑같이 생긴 컵 두 개가 놓여 있었다. 바닥에 초콜릿이 조금씩 고여 있었다.\n\n「제가 컵을 사 갔는데 동생도 집에서 똑같은 걸 챙겨 왔더라고요. 그래서 반씩 부었어요.」",
+    "en": "“It melted on the way home.”\n\nAnother photo arrived. Two identical cups stood on the sink with a little pool of chocolate in each.\n\n“I bought a cup for him. Turns out he brought the exact same one from home. So we poured half into each.”",
+    "ja": "「部屋に着いたら、すっかり溶けてました」\n\nもう一枚、写真が届いた。流しに同じコップが二つ並んで、底にチョコが少しずつたまっていた。\n\n「私が買っていったのとまったく同じコップを弟も実家から持ってきたんです。それで半分ずつ注ぎました」",
+    "zh-CN": "“到家就全化了。”\n\n又来了一张照片。水槽边摆着两个一模一样的杯子，杯底各有一小摊巧克力。\n\n“我给他买了个杯子，他也从家里带了个一模一样的。正好一个杯子倒一半。”",
+    "zh-TW": "「到家就全融了。」\n\n又傳來一張照片。水槽邊擺了兩個一模一樣的杯子，杯底各有一點巧克力。\n\n「我幫他買了一個杯子，結果他也從家裡帶了一個一模一樣的來。剛好一杯倒一半。」"
   },
   "firstnight_reply": {
-    "ko": "서울에 올라온 사람이 다 나 같은 기분으로 온 건 아니었다. 그게 왜 이렇게 좋지. 민준은 두 사람이 보내 준 사진을 옆으로 넘겼다. 하나같이 어딘가를 가리키는 손가락이 들어 있었다.\n\n딱 한 장에는 손 대신 입을 크게 벌리고 웃는 얼굴이 찍혔다. 사진을 두 손가락으로 벌려 보니 앞니 두 개에 검은 게 잔뜩 끼었다. 초콜릿 아이스크림이었구나.",
-    "en": "Not everyone who came up to Seoul came feeling the way he had. Why did that make him so glad? Minjun swiped through the photos the two of them had sent. Every single one had a finger pointing somewhere.\n\nOnly one had, instead of a hand, a face laughing with its mouth wide open. Spreading it with two fingers, he saw both front teeth were full of something dark. Chocolate ice cream, then.",
-    "ja": "ソウルに上京してきた人がみんな、僕みたいな気持ちで来たわけではなかった。それがどうしてこんなに嬉しいんだろう。ミンジュンは二人が送ってくれた写真を横にめくった。どれにも、どこかを指さす指が写っていた。\n\nたった一枚だけ、手の代わりに、口を大きく開けて笑う顔が写っていた。二本の指で広げてみると、前歯二本に黒いものがいっぱい挟まっていた。チョコアイスだったのか。",
-    "zh-CN": "来首尔的人，并不都是带着他那样的心情来的。这为什么让他这么高兴？Minjun往旁边划着两人发来的照片。每一张里，都有一根指着某处的手指。\n\n只有一张，拍的不是手，而是一张张大嘴笑着的脸。用两根手指放大一看，两颗门牙上沾满了黑乎乎的东西。原来是巧克力冰淇淋。",
-    "zh-TW": "來首爾的人，並不都是帶著他那樣的心情來的。這為什麼讓他這麼高興？Minjun往旁邊划著兩人發來的照片。每一張裡，都有一根指著某處的手指。\n\n只有一張，拍的不是手，而是一張張大嘴笑著的臉。用兩根手指放大一看，兩顆門牙上沾滿了黑乎乎的東西。原來是巧克力冰淇淋。"
+    "ko": "민준은 영수증을 다시 봤다. 맨 아래 천 원이 빠져 있었다.\n\n「근데 민준 씨. 저 오늘은 가격 안 보고 골랐어요.」",
+    "en": "Minjun went back to the receipt. There was a thousand won off at the bottom.\n\n“You know what, Minjun? Today I picked one without checking the price.”",
+    "ja": "ミンジュンはもう一度レシートを見た。一番下で千ウォン引かれていた。\n\n「そういえばミンジュンさん。今日は値段を見ないで選びました」",
+    "zh-CN": "Minjun又看了眼小票，最底下减了一千韩元。\n\n“对了，Minjun，我今天挑冰棍的时候没看价钱。”",
+    "zh-TW": "Minjun又看了一眼明細，最底下折了一千韓元。\n\n「對了，Minjun，我今天挑冰棒的時候沒看價錢耶。」"
   },
   "change": {
     "ko": "서울에 처음 왔을 때 강남역 근처 부동산 앞에서 수첩에 집값을 적었다. 간판에 노란 고양이가 그려져 있었는데. 그 고양이를 찾다가 같은 빵집 앞을 세 번째 지났다.\n\n빵집에서 나오던 학생한테 길을 물었다. 학생이 손가락으로 짚어 준 2층 유리창에 작은 고양이가 붙어 있었다.",
@@ -3388,18 +3430,18 @@
     "zh-TW": "原樣接受很難。他請對方先寫清他一個人能承擔的範圍，再把最壞的情況會怎樣也一起寫上。對方乾脆拿出了一張新紙。"
   },
   "photoTail": {
-    "ko": "지하 상가의 보관함을 찍어 둔 사진 아래 낯선 사람이 남긴 댓글이 있었다. ‘덕분에 옷 안 사도 됐어요.’",
-    "en": "Under my photo of the lockers in the underground arcade was a comment from a stranger. ‘Thanks to you, I didn't have to buy clothes.’",
-    "ja": "地下街のロッカーを撮った写真の下に、知らない人のコメントがあった。『おかげで服を買わずにすみました』",
-    "zh-CN": "我拍的地下商街储物柜照片下面，有一条陌生人的留言：“托你的福，不用买衣服了。”",
-    "zh-TW": "我拍的地下商街儲物櫃照片下面，有一條陌生人的留言：「託你的福，不用買衣服了。」"
+    "ko": "보관함 사진 아래에 답글이 달렸다. 「문이 안 닫혀서 울 뻔했는데, 옆으로 눕히니까 들어가요.」",
+    "en": "A reply appeared under the locker photo. “I nearly cried when the door wouldn’t close. It fits on its side!”",
+    "ja": "ロッカーの写真に返事がついた。「扉が閉まらなくて泣きそうだったけど、横にしたら入りました」",
+    "zh-CN": "寄存柜的照片底下有人回复：“柜门怎么也关不上，我都快哭了。把箱子一放倒，放进去了！”",
+    "zh-TW": "置物櫃的照片底下有人回覆：「櫃門一直關不起來，我都快哭了。把行李箱放倒就塞進去了！」"
   },
   "photoGate": {
-    "ko": "다음에 지하 상가를 지나갈 때 가방 바퀴 구르는 소리가 들렸다. 누가 알려 주기라도 한 듯 출구에서 곧장 승강기 쪽으로 갔다.",
-    "en": "The next time I passed through the underground arcade, I heard suitcase wheels rolling. As if someone had told them, they went straight from the exit to the elevator.",
-    "ja": "次に地下街を通ったとき、キャスターの転がる音が聞こえた。誰かに教わりでもしたように、出口からまっすぐエレベーターのほうへ向かっていった。",
-    "zh-CN": "下次路过地下商街时，我听见了行李箱轮子滚动的声音。那人像是有谁指点过一样，出了出口就径直朝电梯走去。",
-    "zh-TW": "下次路過地下商街時，我聽見了行李箱輪子滾動的聲音。那人像是有誰指點過一樣，出了出口就徑直朝電梯走去。"
+    "ko": "신촌역 엘리베이터에서 나와 찍어 올린 사진에 댓글이 달렸다. 「저희 아버지가 이거 보고 혼자 찾아오셨어요.」",
+    "en": "Under the photo he’d posted from the elevator exit at Sinchon Station, someone had written, “My dad used this to find his way here on his own.”",
+    "ja": "新村駅のエレベーターを降りた所で撮って載せた写真に、コメントがついた。「うちの父、これを見て一人でたどり着けました」",
+    "zh-CN": "他在新村站电梯出口拍的照片下多了条评论。“我爸看着这张照片，自己就找过来了。”",
+    "zh-TW": "他在新村站電梯出口拍的照片底下多了一則留言。「我爸看了這張照片，自己就找過來了。」"
   },
   "reply": {
     "ko": "다은이 묻고 싶은 게 있다고 했다. 식당에서 아버지가 하신 말씀, 서울에 계속 살 거냐 민준이 계획에 맞출 거냐고 한 그 말이 나오기 전에, 대체 두 분이 무슨 얘기를 해 놓으신 거냐고.\n\n그걸 물어보려고 어제부터 전화기를 쥐고 있었단다. 민준이 얼른 대답하려는데 다은이 먼저 말을 이었다.\n\n“제가 어제 성질낸 것처럼 들렸을까 봐요. 전 그냥 제 얘기는 제가 하고 싶어서 그런 건데.”\n\n잠깐만요. 민준은 식탁이 어땠는지부터 떠올렸다. 아버지는 맞은편. 다은은 내 옆. 아버지가 물을 때 다은을 한 번 봤다가 내 쪽으로 고개를 돌렸다. 말이 끝나기 전에 벌써 대답을 할 사람을 정한 눈치였다.\n\n나는 그때 아버지한테 섭섭했는데, 다은은 그때 우리 둘이 한편일 거라고 생각했을 수 있겠다.\n\n민준이 기억하는 한 아버지랑 둘이서 다은이 살 곳을 정한 일은 없었다. 다만 예전부터 자기가 강남에 살 거라고 입버릇처럼 말한 건 맞았다. 누굴 만나면 당연히 거기서 같이 살 거라고 생각한 것도.",

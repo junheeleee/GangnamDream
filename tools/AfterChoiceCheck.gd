@@ -17,6 +17,7 @@ func _ready() -> void:
 	_train_and_bench()
 	_station()
 	_call_and_viewing()
+	_first_meal()
 	_last_evening()
 	_late()
 	_saturday()
@@ -370,10 +371,13 @@ func _sunday_trainee(first: int, last: int) -> void:
 	GameState.flags.job_started_turn = 181
 	_expect(AFTER.scene(GameState.turn).is_empty(),"trainee transferred across jobs")
 	GameState.flags.job_started_turn = 55
+	if last == 0:
+		GameState.event_log.append(_applied("arc_y5_first_table",212,1))
 	var day := AFTER.scene(GameState.turn)
 	_expect(day.get("bg") == ("office" if last == 0 else "subway"), "wrong trainee meeting")
 	_expect(S.line(GameState.current_job.id) in day.get("text",""),"wrong trainee case")
 	_expect(not AFTER.commit(GameState.turn,S.REPLY,last).is_empty(), "trainee answer")
+	if last == 0: GameState.event_log.pop_back()
 	GameState.career_contract_receipts = {}
 
 
@@ -773,6 +777,71 @@ func _late_pick(week: int, branch: String, option: int) -> void:
 	_expect(AFTER.commit(week,key,option)==L.line(branch+str(option)), "answer " + branch)
 	_expect(AFTER.commit(week,key,option).is_empty(), "duplicate " + key)
 	_expect(before == [GameState.money,GameState.health,GameState.mental,GameState.get_total_asset_value()], "double settlement " + key)
+
+
+func _first_meal() -> void:
+	const POST := "arc_y5_first_table"
+	const CALL := "arc_y5_first_call"
+	const MAP := "arc_y5_first_map"
+	var language := LocaleManager.language
+	for code in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(code)
+		for post in 2:
+			for seat in 2:
+				for plan in 2:
+					GameState.start_new_game()
+					var offered := 210 + seat + plan
+					var week := maxi(211, offered)
+					GameState.turn = 211
+					GameState.event_log.append(_applied(POST, offered, post))
+					if offered == 212:
+						_expect(AFTER.scene(211).is_empty(), "read a future post")
+					GameState.turn = week
+					var chat := AFTER.scene(week)
+					var first := "table_map" if post else "table_phone"
+					_expect(chat.get("text") == AFTER._words([first,"table","table_end"]), "post "+code)
+					_expect(AFTER.commit(week,"table",seat) == AFTER.text("table_"+str(seat)), "seat")
+					GameState.turn = 212
+					_expect(AFTER.scene(212).is_empty(), "repeated the message")
+					GameState.turn = 214
+					var opening := "firstnight_hot" if seat else "firstnight_cold"
+					var worry := "firstnight_map" if post else "firstnight_phone"
+					_expect(AFTER.scene(214).get("text") == AFTER._words([opening,"firstnight",worry,"firstnight_ask"]), "lunch "+code)
+					_expect(AFTER.commit(214,"firstnight",plan) == AFTER.text("firstnight_"+str(plan)), "plan")
+					var book: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+					GameState.flags[AFTER.BOOK] = book
+					GameState.turn = 221
+					_expect(AFTER.scene(221).is_empty(), "unseen arrival sent a photo")
+					GameState.turn = 217
+					var memory := "firstnight_house" if plan else "firstnight_road"
+					_expect(AFTER.scene(217).get("text") == AFTER._words(["firstnight_later",memory,"firstnight_reply"]), "arrival")
+					AFTER.commit(217,"ice",0)
+					GameState.turn = 221
+					var landmark := "visitor_hot" if seat else "visitor_cold"
+					var photo := AFTER._words(["visitor_sibling","visitor",landmark,"visitor_end"])
+					_expect(AFTER.scene(221).get("text") == photo, "missing reply assumed a call or an ad")
+					var funds: float = GameState.money
+					GameState.event_log.append(_applied(MAP if post else CALL, 218 + seat + plan, plan))
+					var source := ("visitor_map" if post else "visitor_phone") + str(plan)
+					var day := AFTER.scene(221)
+					_expect(day.get("text") == AFTER._words([source,"visitor",landmark,"visitor_end"]), "sender "+code)
+					_expect(AFTER.result_place(day,seat) == ("subway_station_coin_lockers" if seat else "street_day"), "photo location")
+					_expect(AFTER.commit(221,"visitor",seat) == AFTER.text("visitor_"+str(seat)), "photo reply")
+					_expect(AFTER.answer("visitor") == seat and GameState.money == funds and AFTER.scene(221).is_empty(), "duplicate")
+	LocaleManager.set_language(language)
+	GameState.start_new_game()
+	GameState.turn = 221
+	GameState.event_log.append(_applied(CALL,219,1))
+	_expect(AFTER.scene(221).get("text") == AFTER._words(["visitor_phone1","visitor","visitor_end"]), "legacy call")
+	GameState.event_log.append(_applied(POST,210,1))
+	_expect(AFTER.scene(221).is_empty(), "phone reply to map")
+	GameState.event_log.append(_applied(MAP,220,1))
+	_expect(AFTER.scene(221).is_empty(), "conflicting replies")
+	for week in [217,222]:
+		GameState.start_new_game()
+		GameState.turn = 221
+		GameState.event_log.append(_applied(MAP,week,0))
+		_expect(AFTER.scene(221).is_empty(), "reply outside July")
 
 
 func _call_and_viewing() -> void:

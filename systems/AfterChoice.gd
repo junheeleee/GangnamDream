@@ -80,6 +80,8 @@ static func result_place(day: Dictionary, option: int) -> String:
 		"meal": return "family_soup_restaurant_w167" if option == 0 else HOME
 		"lift": return "seoul_subway_transfer_passage"
 		"stairs": return "subway_station_stairs"
+		"table": return HOME if option == 0 else "street_day"
+		"visitor": return "street_day" if option == 0 else "subway_station_coin_lockers"
 		"change": return "gangnam_apartment" if option == 0 else "realestate_office_night"
 	return day.bg
 
@@ -107,6 +109,13 @@ static func scene(week: int) -> Dictionary:
 	if day.is_empty(): day = _day(week, book)
 	if day.is_empty(): day = SUNDAY.scene(week,book)
 	if day.is_empty(): day = LATE.scene(week,book)
+	# The board post can arrive on the last day of its three-week window.
+	# Never take the Sunday appointment's slot to make up a late reply.
+	if day.is_empty() and week in [211, 212] and not book.has("table"):
+		var offer := LATE._read("arc_y5_first_table", 210, 212, 2)
+		if offer >= 0:
+			day = _scene("table", ["table_phone" if offer == 0 else "table_map", "table", "table_end"],
+				HOME, {"table_map":"street_day"})
 	if day.is_empty() or book.has(day.id): return {}
 	return day
 
@@ -319,23 +328,19 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 					if not reply.is_empty(): part = "eat_thanks" if reply.pick == 0 else "eat_soon"
 					return _scene("eat", ["eat_me", "eat_end", part], "gukbap_restaurant_night")
 				1: return _scene("eat", ["eat_mom"])
-		211:
-			var table := pick("arc_y5_first_table")
-			if table in [0, 1]:
-				return _scene("table", ["table", "table_phone" if table == 0 else "table_map", "table_end"])
 		214:
-			if answer("table") >= 0:
-				return _scene("firstnight", ["firstnight"], "street_day")
+			var seat := _table_reply(book)
+			if seat >= 0:
+				var offer := LATE._read("arc_y5_first_table", 210, 212, 2)
+				var detail: String = ["firstnight_phone", "firstnight_map"][offer] if offer >= 0 else ""
+				return _scene("firstnight", ["firstnight_cold" if seat == 0 else "firstnight_hot",
+					"firstnight", detail, "firstnight_ask"], "street_day")
 		217:
-			if answer("firstnight") >= 0:
-				return _scene("ice", ["firstnight_later", _part("firstnight", "firstnight_road", "firstnight_house"),
+			var plan := FIFTH._choice(book, "firstnight", 214)
+			if plan >= 0:
+				return _scene("ice", ["firstnight_later", "firstnight_road" if plan == 0 else "firstnight_house",
 					"firstnight_reply"])
-		221:
-			var phone := pick("arc_y5_first_call")
-			var map := pick("arc_y5_first_map")
-			if phone in [0, 1] or map in [0, 1]:
-				var part := "visitor_phone" + str(phone) if phone >= 0 else "visitor_map" + str(map)
-				return _scene("visitor", ["visitor", part, "visitor_end", _part("table", "visitor_cold", "visitor_hot")])
+		221: return _station_photo(book)
 		224: return _viewing()
 		225:
 			var visit := FIFTH._choice(book, "change", 224)
@@ -385,6 +390,36 @@ static func _stairs() -> Dictionary:
 	parts.append(_part("lift", "stairs_elevator", "stairs_noodle"))
 	parts.append("stairs_end")
 	return _scene("stairs", parts, "seoul_subway_transfer_passage", places)
+
+
+static func _table_reply(book: Dictionary) -> int:
+	var seat := FIFTH._choice(book, "table", 211)
+	return seat if seat >= 0 else FIFTH._choice(book, "table", 212)
+
+
+static func _station_photo(book: Dictionary) -> Dictionary:
+	const CALL := "arc_y5_first_call"
+	const MAP := "arc_y5_first_map"
+	var phone := not FILM.choice_receipt(CALL).is_empty()
+	var map := not FILM.choice_receipt(MAP).is_empty()
+	var offer := LATE._read("arc_y5_first_table", 210, 212, 2)
+	var seat := _table_reply(book)
+	var sender := ""
+	if phone or map:
+		# An old save can retain the actual reply without the initial post.
+		if phone and map: return {}
+		if offer >= 0 and (offer == 0) != phone: return {}
+		var reply := LATE._read(CALL if phone else MAP, 218, 220, 2)
+		if reply < 0: return {}
+		sender = ("visitor_phone" if phone else "visitor_map") + str(reply)
+	else:
+		# All three main-story slots can be occupied. Only a photo already
+		# received from this family can lead here. Do not simulate a call or ad.
+		if offer < 0 or seat < 0: return {}
+		if FIFTH._choice(book, "firstnight", 214) < 0 or FIFTH._choice(book, "ice", 217) != 0: return {}
+		sender = "visitor_sibling"
+	var landmark: String = ["visitor_cold", "visitor_hot"][seat] if seat >= 0 else ""
+	return _scene("visitor", [sender, "visitor", landmark, "visitor_end"])
 
 
 # The phone scene can show the office, a face or a pause. Only the call
