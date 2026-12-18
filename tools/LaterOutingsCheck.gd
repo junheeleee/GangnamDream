@@ -3,6 +3,7 @@ extends "res://tools/FullGameRuntimeTrace.gd"
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const OUT := preload("res://systems/LaterOutings.gd")
 const MENU := preload("res://scenes/ui/FreeActivities.gd")
+const CLICK_GUARD := preload("res://scenes/ui/ChoiceClickGuard.gd")
 const CASES := [
 	["fees", 54, "arc_y2_sangchul_source_review", 0],
 	["coffee", 85, "arc_jiyeon_03_offer", 1],
@@ -15,11 +16,17 @@ const CASES := [
 ]
 var story: Control
 var directory := OS.get_environment("LATER_OUTINGS_EVIDENCE")
+var base_path := OS.get_environment("LATER_OUTINGS_BASE")
 var lang := OS.get_environment("LATER_OUTINGS_LANGUAGE")
 var pad := false
 
 func _ready() -> void:
-	if not OS.get_user_data_dir().get_file().begins_with("GangnamDream_StoryNameplateQA_") or directory.is_empty():
+	if not OS.get_user_data_dir().get_file().begins_with("GangnamDream_StoryNameplateQA_"):
+		push_error("LaterOutingsCheck requires the isolated QA bootstrap")
+		get_tree().quit(2)
+		return
+	if directory.is_empty() or base_path.is_empty() or not FileAccess.file_exists(base_path):
+		push_error("Set LATER_OUTINGS_EVIDENCE and LATER_OUTINGS_BASE (completed year-one save)")
 		get_tree().quit(2)
 		return
 	if lang.is_empty():
@@ -56,13 +63,34 @@ func _drop() -> void:
 	await get_tree().process_frame
 
 
-func _pad(button: JoyButton) -> void:
+func _pad(button: JoyButton, hold_seconds := 0.0) -> void:
 	for down in [true, false]:
 		var event := InputEventJoypadButton.new()
 		event.button_index = button
 		event.pressed = down
 		Input.parse_input_event(event)
 		await get_tree().process_frame
+		if down and hold_seconds > 0.0:
+			await get_tree().create_timer(hold_seconds + 0.1).timeout
+
+
+func _answer(index: int) -> void:
+	# Repeated confirm presses extend the live dialogue guard. Let the
+	# original burst expire, then query the buttons on the settled screen.
+	await get_tree().create_timer(CLICK_GUARD.CONFIRM_PAUSE_SECONDS).timeout
+	await get_tree().process_frame
+	if not story._showing_choices:
+		return
+	for button in _visible_choice_buttons(story):
+		if int(button.get_meta("choice_index")) != index:
+			continue
+		if pad:
+			button.grab_focus()
+			if button.has_focus():
+				await _pad(JOY_BUTTON_A, float(button.get_meta("hold_choice_seconds", 0.0)))
+		else:
+			await _activate_button(button)
+		return
 
 
 func _press(button: Button) -> void:
@@ -116,7 +144,7 @@ func _case(row: Array) -> bool:
 	var id := str(row[2])
 	SaveManager.clear_loaded_resume_context()
 	GameState.start_new_game()
-	var base: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("LATER_OUTINGS_BASE")))
+	var base: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(base_path))
 	GameState.load_from_dict(base.state)
 	while GameState.turn < int(row[1]):
 		var previous := int(GameState.turn)
@@ -142,10 +170,7 @@ func _case(row: Array) -> bool:
 		if is_instance_valid(story._interaction_beat):
 			await _drive_story_beat(story._interaction_beat)
 		elif story._showing_choices and int(row[3]) >= 0:
-			for button in _visible_choice_buttons(story):
-				if button.get_meta("choice_index") == row[3]:
-					await _activate_button(button)
-					break
+			await _answer(int(row[3]))
 		elif not story._showing_choices and not story._transitioning and not story._story_scene_transition_active:
 			await _send_key(KEY_ENTER)
 		await get_tree().create_timer(0.025).timeout
@@ -220,10 +245,7 @@ func _pick(idx: int) -> bool:
 		if is_instance_valid(story._interaction_beat):
 			await _drive_story_beat(story._interaction_beat)
 		elif story._showing_choices:
-			for button in _visible_choice_buttons(story):
-				if int(button.get_meta("choice_index")) == idx:
-					await _activate_button(button)
-					break
+			await _answer(idx)
 		elif not story._transitioning and not story._story_scene_transition_active:
 			await _send_key(KEY_ENTER)
 		await get_tree().create_timer(0.025).timeout
