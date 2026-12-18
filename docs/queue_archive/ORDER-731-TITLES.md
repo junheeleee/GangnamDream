@@ -556,3 +556,5 @@
 [~] 착수 — [846](../queue_active/ORDER-846.md) F5·C6. 조건 시험에서 처음 본 엔딩이 도감에 들어갔는데 마지막 장에서는 열린 기록이 없다고 했다. 또 다른 저장의 엔딩에 이전 판의 새 표시가 붙었다. 같은 판과 다른 판, 다른 결말과 같은 결말, 다시 끝냈을 때와 불러왔을 때를 나눠 확인한다. 그 판에서 새로 본 엔딩은 그 화면의 제목으로 알아볼 수 있게 한다. 기존 칭호·업적·다은의 귀갓길·5언어·초점과 기존 저장·판정·부여 조건을 보존한다.
 
 만지는 파일은 autoloads/MetaProgression.gd, scenes/MainGame.gd, tools/LifeReviewCheck.gd, 필요시 tools/HiddenFeatureCheck.gd, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md, docs/queue_active/ORDER-846.md와 이 기록이다. 저장에 필드를 추가하지 않는다. 도감 해금과 finish_run 라우팅은 그대로 둔다.
+
+12/18 사용자 지시로 docs/I18N_GLOSSARY.md의 ‘새 글과 최종 검수’도 범위에 넣는다. 게임 완성과 원고 확정까지 중간에 Claude 검수를 요청하거나 기다리지 않는다. 기존 원고의 검수 위치는 보존하고 CLAUDE.md와 docs/CODEX_QUEUE.md는 같은 기준을 가리킨다.
