@@ -910,3 +910,4 @@
 ### 2026-12-18 · 아버지의 밤 전화와 병원 동행
 
 [~] 착수 — 만지는 파일: scenes/StoryMode.gd, autoloads/{ImageRegistry,BGMPlayer}.gd, systems/{YearFiveFilm,LaterOutings}.gd, tools/{StoryPresence,YearFiveFilm,LaterOutings}Check.gd, locale/later_outings.json, docs/{STORY_CONSISTENCY_SYSTEM,WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846,queue_archive/ORDER-731-TITLES}.md, CLAUDE.md. 마지막 통화에서 현재 집·결혼·회상·장소 소리와 원격 초상을 검증한다. 같은 야경의 용도를 나눠 보고, 병원에 동행한 다은의 행동과 대화를 다섯 언어 화면에서 확인한다. 사건 개방·선택·관계·돈·기존 저장은 그대로 둔다.
+- 추가 범위: assets/scene_audio_manifest.json. 116주에 자기소개서를 여는 세 판은 이미 원룸인데도 해당 사건의 생활음이 고시원으로 고정됐다. 이 사건의 방 소리만 현재 집을 참조하게 하고 음악과 타자 소리는 유지한다.
