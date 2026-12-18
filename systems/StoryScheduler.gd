@@ -40,6 +40,18 @@ static func _matches(conditions: Dictionary, flags: Dictionary) -> bool:
 	for key in conditions.get("none", []):
 		if flags.get(key, false):
 			return false
+	if conditions.has("full_run") and FLOW.is_full_run() != conditions.full_run:
+		return false
+	if conditions.has("tendency") and GameState.tendency_realized != conditions.tendency:
+		return false
+	if conditions.has("any_of"):
+		var matched := false
+		for branch: Dictionary in conditions.any_of:
+			if _matches(branch, flags):
+				matched = true
+				break
+		if not matched:
+			return false
 	if conditions.has("job"):
 		var job: Dictionary = GameState.current_job
 		if conditions.job == "":

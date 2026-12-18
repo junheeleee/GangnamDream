@@ -8,7 +8,12 @@
     "after_cafe": [
       {"id":"arc_temptation_fallout","weeks":[8,null],"priority":10,"when":{"all":["lent_account"],"none":["arc_temptation_fallout_seen"]}},
       {"id":"arc_temptation_clean","weeks":[8,null],"priority":20,"when":{"all":["kept_clean_hands"],"none":["lent_account","arc_temptation_clean_seen"]}},
-      {"id":"arc_job_first_rejection","weeks":[8,null],"priority":30,"when":{"job":"","none":["arc_job_rejection_seen"]}}
+      {"id":"arc_job_first_rejection","weeks":[8,null],"priority":30,"when":{"job":"","none":["arc_job_rejection_seen"]}},
+      {"id":"arc_ch1_invest_first_chart","weeks":[8,null],"priority":40,"when":{"all":["route_invest"],"none":["arc_ch1_invest_chart_seen"]}},
+      {"id":"arc_ch1_career_first_spec","weeks":[8,null],"priority":50,"when":{"all":["route_career"],"none":["arc_ch1_career_spec_seen"]}},
+      {"id":"arc_ch1_startup_first_idea","weeks":[8,null],"priority":60,"when":{"none":["arc_ch1_startup_idea_seen"],"any_of":[{"all":["route_startup"]},{"all":["mindset_founder"],"full_run":true,"tendency":""}]}},
+      {"id":"arc_ch1_theme_network_first","weeks":[8,null],"priority":70,"when":{"all":["theme_network_run"],"none":["arc_ch1_network_first_seen"]}},
+      {"id":"arc_ch1_theme_invest_deep","weeks":[8,null],"priority":80,"when":{"all":["theme_invest_run"],"none":["arc_ch1_invest_deep_seen"]}}
     ],
     "after_wall": [
       {"id":"arc_rescue_job","weeks":[10,null],"priority":10,"when":{"job":"","none":["arc_rescue_job_seen","startup_intent","creator_started"],"hanbit_rescue":true}}

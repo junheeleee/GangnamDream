@@ -20,9 +20,20 @@ def name(key):
     return isinstance(key, str) and bool(re.fullmatch("[a-zA-Z0-9_]+", key))
 
 
-def validate_conditions(conditions, where):
+def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
-        *KEYS, "job", "min_money", "max_money", "relationship", "hanbit_rescue"}, where)
+        *KEYS, "job", "min_money", "max_money", "relationship", "hanbit_rescue",
+        "full_run", "tendency", "any_of"}, where)
+    require(type(conditions.get("full_run", False)) is bool, where + " full_run")
+    require(conditions.get("tendency", "") in ("", "career", "invest", "found"),
+            where + " tendency")
+    if "any_of" in conditions:
+        branches = conditions["any_of"]
+        require(not alternative and isinstance(branches, list) and len(branches) >= 2,
+                where + " any_of")
+        for branch in branches:
+            require(branch, where + " empty alternative")
+            validate_conditions(branch, where, alternative=True)
     for key in KEYS:
         items = conditions.get(key, [])
         require(type(items) is list and all(name(k) for k in items)
@@ -95,9 +106,10 @@ def flag_reads():
     for slot, rows in read().items():
         for row in rows:
             for guard in (row["when"], row.get("prefer", {})):
-                for field in KEYS:
-                    for flag in guard.get(field, []):
-                        yield flag, f"story_schedule.json [{slot}/{row['id']}]"
+                for branch in (guard, *guard.get("any_of", [])):
+                    for field in KEYS:
+                        for flag in branch.get(field, []):
+                            yield flag, f"story_schedule.json [{slot}/{row['id']}]"
 
 
 def legacy_pick(rows, state):
@@ -108,6 +120,13 @@ def legacy_pick(rows, state):
         if not all(state.flags.get(k) for k in c.get("all", [])):
             return False
         if any(state.flags.get(k) for k in c.get("none", [])):
+            return False
+        # The legacy simulation never enters a FullStoryFlow session.
+        if c.get("full_run", False):
+            return False
+        if "tendency" in c and c["tendency"] != getattr(state, "tendency_realized", ""):
+            return False
+        if "any_of" in c and not any(matches(branch) for branch in c["any_of"]):
             return False
         if "job" in c:
             if not c["job"] and state.current_job:

@@ -19,6 +19,7 @@ func _ready() -> void:
 		return
 	GameState.current_job = {}
 	_check_first_year()
+	_check_route_reactions()
 	_check_row_selection()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
@@ -55,6 +56,46 @@ func _check_first_year() -> void:
 	_expect(SCHEDULE.pick("before_recruitment", 7, flags), "", "employed")
 	_expect(SCHEDULE.pick("after_cafe", 12, {}), "", "employed legacy")
 	_expect(SCHEDULE.pick("after_wall", 12, {}), "", "employed rescue")
+
+
+func _check_route_reactions() -> void:
+	var flags := {
+		"route_invest": true, "route_career": true, "route_startup": true,
+		"theme_network_run": true, "theme_invest_run": true,
+	}
+	GameState.flags = flags
+	GameState.current_job = {}
+	_expect(SCHEDULE.pick("after_cafe", 7, flags), "", "no route before week 8")
+	_expect(SCHEDULE.pick("after_cafe", 8, flags), "arc_job_first_rejection", "mail before route")
+	GameState.current_job = {"id": "job_01"}
+	var order := [
+		["arc_ch1_invest_first_chart", "arc_ch1_invest_chart_seen"],
+		["arc_ch1_career_first_spec", "arc_ch1_career_spec_seen"],
+		["arc_ch1_startup_first_idea", "arc_ch1_startup_idea_seen"],
+		["arc_ch1_theme_network_first", "arc_ch1_network_first_seen"],
+		["arc_ch1_theme_invest_deep", "arc_ch1_invest_deep_seen"],
+	]
+	for pair in order:
+		_expect(SCHEDULE.pick("after_cafe", 8, flags), pair[0], "route priority")
+		_expect(SCHEDULE.pick("after_cafe", 240, flags), pair[0], "late receipt")
+		flags[pair[1]] = true
+	_expect(SCHEDULE.pick("after_cafe", 8, flags), "", "no route repeated")
+	flags = {"mindset_founder": true}
+	GameState.flags = flags
+	GameState.tendency_realized = ""
+	_expect(SCHEDULE.pick("after_cafe", 8, flags), "", "legacy mindset")
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_THIRD_MONTH}
+	_expect(SCHEDULE.pick("after_cafe", 8, flags), "", "preview mindset")
+	flags[FLOW.STATE_KEY].profile = FLOW.PROFILE_FULL
+	var idea := "arc_ch1_startup_first_idea"
+	_expect(SCHEDULE.pick("after_cafe", 8, flags), idea, "uncommitted founder")
+	GameState.tendency_realized = "career"
+	_expect(SCHEDULE.pick("after_cafe", 8, flags), "", "already committed")
+	flags.route_startup = true
+	_expect(SCHEDULE.pick("after_cafe", 8, flags), idea, "explicit route")
+	flags.arc_ch1_startup_idea_seen = true
+	GameState.tendency_realized = ""
+	_expect(SCHEDULE.pick("after_cafe", 8, flags), "", "both paths already seen")
 
 
 func _check_row_selection() -> void:
