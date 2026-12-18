@@ -177,6 +177,40 @@ static func _jacket(book: Dictionary) -> Dictionary:
 		"pocket_lift" if lift == 0 else "pocket_supper", "pocket_end"])
 
 
+# Read the actual offer and choice, even if the relationship changed since.
+# A review copy, a counteroffer and an application for missing terms are distinct.
+static func _paper() -> Dictionary:
+	const P := preload("res://systems/YearFourChoices.gd")
+	const LEADS := {P.SEOUL:"borrow_jiyeon", P.SEOUL_GAP:"borrow_missing",
+		P.DOCUMENT_GAP:"borrow_gap", P.CONTRACT:"borrow_alone", "arc_y4_borrowed_name":"borrow_daeun"}
+	for id in LEADS:
+		var choices: Array = DataRegistry.find_event(id).get("choices", [])
+		var ix := LATE._read(id, 177, 177, choices.size())
+		if ix < 0: continue
+		var gap: bool = id == P.DOCUMENT_GAP
+		# The older incomplete form flags its counteroffer as reduced_to_self.
+		# Use the same filed/quote distinction as the original screen.
+		if P.contract_index(id, ix) == 1:
+			return {"lead":LEADS[id], "result":"borrow1" if gap else "borrow_offer", "later":"fine_offer"}
+		var flags: Array = choices[ix].get("flags", [])
+		if "arc_y4_borrowed_name_reduced_to_self" in flags:
+			return {"lead":LEADS[id], "result":"borrow_solo", "later":"fine_solo"}
+		if "arc_y4_borrowed_name_partner_review_only" in flags:
+			return {"lead":LEADS[id], "result":"borrow_wait", "later":"fine_copy"}
+		if "arc_y4_borrowed_name_withdrew_request" in flags:
+			return {"lead":LEADS[id], "result":"borrow2" if gap else "who_signed", "later":"fine_closed"}
+		if "arc_y4_borrowed_name_requested_complete_terms" in flags:
+			return {"lead":LEADS[id], "result":"borrow0", "later":"fine_missing"}
+	return {}
+
+
+static func _library(book: Dictionary, extra := "") -> Dictionary:
+	var walk := ""
+	if FIFTH._choice(book, "walkback", 159) == 0:
+		walk = _memory(book, "walk", 149, "place_park", "place_back")
+	return _scene("place", [extra, "place", walk, "place_end"], "library")
+
+
 static func _day(week: int, book: Dictionary) -> Dictionary:
 	match week:
 		49:
@@ -259,7 +293,7 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 					_memory(book, "birthday", 102, "winter_crown", "winter_crop"),
 					"winter_letters", ["winter_plan", "winter_rest", "winter_dad"][day], "winter_end"])
 		149:
-			var cost := pick("arc_35_path_cost")
+			var cost := LATE._read("arc_35_path_cost", 147, 148, 3)
 			if cost in [0, 1, 2]:
 				return _scene("walk", ["walk", "walk_" + str(cost), "walk_end"], "park_bench_day")
 		152:
@@ -281,8 +315,10 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 			if answer("hold") >= 0:
 				return _scene("friend", [_part("hold", "return_help", "return_no"), "return_end"])
 		159:
-			if answer("walk") >= 0:
-				return _scene("walkback", [_part("walk", "walkback_tail", "walkback_park"), "walkback_end"], "park_bench_day")
+			var walk := _memory(book, "walk", 149, "walkback_tail", "walkback_park")
+			if walk != "":
+				return _scene("walkback", [walk, "walkback_end",
+					_memory(book, "walk", 149, "walk_pair", "walk_seat")], "park_bench_day")
 		163, 176, 179, 215, 219:
 			return FOUR.scene(week, GameState.flags.get(BOOK, {}))
 		165:
@@ -328,24 +364,9 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 				return _scene("lift", ["lift", part, "lift_end"],
 					"seoul_station_parents_concourse", {"lift_end": "seoul_subway_transfer_passage"})
 		178:
-			const PAPER := preload("res://systems/YearFourChoices.gd")
-			for id in [PAPER.SEOUL, PAPER.SEOUL_GAP]:
-				var choice := pick(id)
-				var answers: Array = DataRegistry.find_event(id).get("choices", [])
-				if choice < 0 or choice >= answers.size(): continue
-				var response := {"reduced_to_self":"borrow_solo", "partner_review_only":"borrow_wait",
-					"withdrew_request":"who_signed", "own_name_counteroffer":"borrow_offer", "requested_complete_terms":"borrow0"}
-				for suffix in response:
-					if "arc_y4_borrowed_name_" + suffix in answers[choice].get("flags", []):
-						return _scene("borrow", ["borrow", response[suffix], "borrow_end"])
-			for suffix in ["_document_gap", "_self", ""]:
-				var deal := pick("arc_y4_borrowed_name" + suffix)
-				if deal not in [0, 1, 2]: continue
-				var reaction := "who_signed"
-				if suffix == "_document_gap": reaction = "borrow" + str(deal)
-				elif suffix == "_self": reaction = ["borrow_solo", "borrow_offer", "who_signed"][deal]
-				elif suffix == "": reaction = ["borrow_solo", "borrow_wait", "who_signed"][deal]
-				return _scene("borrow", ["borrow", reaction, "borrow_end"])
+			var paper := _paper()
+			if not paper.is_empty():
+				return _scene("borrow", ["borrow", paper.lead, paper.result, "borrow_end"], "street_day")
 		181: return _jacket(book)
 		183:
 			var visit := pick("arc_y4_first_window")
@@ -353,9 +374,10 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 			if visit in [0, 1] or list in [0, 1]:
 				return _scene("keys", ["keys", "keys_" + str(visit if visit >= 0 else list + 2), "keys_end"])
 		184:
-			if answer("borrow") >= 0:
-				return _scene("fine", ["fine", _part("borrow", "fine_0", "fine_1"),
-					_part("pen", "fine_quote", "fine_ask"), "fine_end"])
+			var stamp := _memory(book, "borrow", 178, "fine_0", "fine_1")
+			if stamp != "":
+				return _scene("fine", ["fine", stamp, _paper().get("later", ""),
+					_memory(book, "pen", 130, "fine_quote", "fine_ask"), "fine_end"])
 		190:
 			if _morning() != "" and answer("lift") >= 0 and pick(MORNING_EVENT) >= 0:
 				return _stairs()
@@ -406,7 +428,7 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 			return _crossing()
 		232:
 			if pick("arc_y5_october_counter") >= 0 or pick("arc_y5_october_photo") >= 0:
-				return _scene("place", ["place", _part("walk", "place_park", "place_back"), "place_end"], "library")
+				return _library(book)
 		233:
 			for kind in OCTOBER:
 				var i := pick("arc_y5_october_" + kind)
@@ -415,10 +437,11 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 				return _scene(key, [key, key + str(i), key + "_end"], "library" if key == "counter" else HOME)
 		234:
 			if FIFTH._choice(book,"place",232) >= 0:
-				return _scene("place_last", ["place_recall", "place_last"], "library")
+				return _scene("place_last", ["place_recall",
+					_memory(book, "place", 232, "place_front", "place_door"), "place_last"], "library")
 			if FIFTH._choice(book,VISIT.FINAL,232) >= 0 and FIFTH._choice(book,"counter",233) >= 0 \
 					and pick("arc_y5_october_counter") in [0,1] and not book.has("place_last"):
-				return _scene("place", ["place_visit", "place", _part("walk","place_park","place_back"), "place_end"], "library")
+				return _library(book, "place_visit")
 		237:
 			if answer("pocket") >= 0 and answer("change_return") >= 0 and _morning() != "":
 				var father := _morning()
@@ -576,7 +599,7 @@ static func commit(week: int, key: String, option: int) -> String:
 			next += "\n\n" + text("window_expenses" if pick(PITCH) == 2 else "window_copy")
 		if key == "place" and week == 234:
 			# The late arrival is part of this lecture, before the player leaves.
-			next += "\n\n"+text("place_last")
+			next += "\n\n" + _words(["place_front" if option == 0 else "place_door", "place_last"])
 	book[key] = record
 	GameState.flags[BOOK] = book
 	return next

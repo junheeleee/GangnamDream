@@ -14,6 +14,7 @@ func _ready() -> void:
 		_expect("ダエン" not in str(row.get("ja", "")), "Daeun name differs from the Japanese cast")
 		for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
+	_paper_and_walk()
 	_changwon()
 	_third_year()
 	_train_and_bench()
@@ -37,6 +38,84 @@ func _ready() -> void:
 	for failure in _failures: push_error(failure)
 	if _failures.is_empty(): print("AFTER_CHOICE_OK")
 	get_tree().quit(0 if _failures.is_empty() else 1)
+
+
+func _paper_and_walk() -> void:
+	const P := preload("res://systems/YearFourChoices.gd")
+	const FORMS := {
+		P.DOCUMENT_GAP:["borrow_gap", "borrow0", "borrow1", "borrow2"],
+		P.CONTRACT:["borrow_alone", "borrow_solo", "borrow_offer", "who_signed"],
+		"arc_y4_borrowed_name":["borrow_daeun", "borrow_solo", "borrow_wait", "who_signed"],
+		P.SEOUL:["borrow_jiyeon", "borrow_solo", "borrow_wait", "who_signed", "borrow_offer"],
+		P.SEOUL_GAP:["borrow_missing", "borrow0", "borrow_offer", "who_signed"]}
+	const LATER := {"borrow0":"fine_missing", "borrow1":"fine_offer", "borrow2":"fine_closed",
+		"borrow_solo":"fine_solo", "borrow_offer":"fine_offer", "borrow_wait":"fine_copy", "who_signed":"fine_closed"}
+	var language := LocaleManager.language
+	for lang in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(lang)
+		for id in FORMS:
+			var form: Array = FORMS[id]
+			var event: Dictionary = DataRegistry.find_event(id)
+			_expect(event.choices.size() == form.size()-1, "paper count "+id)
+			for i in event.choices.size():
+				for option in 2:
+					GameState.start_new_game()
+					GameState.turn = 177
+					GameState.money = 10000000
+					_expect(GameState.apply_choice(event,event.choices[i]), "paper choice "+id)
+					var before := [GameState.money, GameState.health, GameState.mental, GameState.event_log.duplicate(true)]
+					GameState.turn = 178
+					var reply: String = form[i+1]
+					var shop := AFTER._words(["borrow",form[0],reply,"borrow_end"])
+					_expect(AFTER.scene(178).get("text") == shop, "stamp shop "+id+str(i)+lang)
+					_expect(AFTER.commit(178,"borrow",option) == AFTER.text("borrow_"+str(option)), "sample")
+					var book: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+					GameState.flags[AFTER.BOOK] = book
+					GameState.turn = 184
+					for pen in [-1,0,1]:
+						if pen >= 0: book.pen = {"week":130,"pick":pen}
+						var line: String = "" if pen < 0 else ["fine_quote","fine_ask"][pen]
+						var memory := AFTER._words(["fine","fine_"+str(option),LATER[reply],line,"fine_end"])
+						_expect(AFTER.scene(184).get("text") == memory, "stamp memory "+id+str(i)+lang)
+					_expect(AFTER.commit(184,"fine",option) == AFTER.text("fine_"+str(option)+"r"), "new rule")
+					_expect(AFTER.scene(184).is_empty() and before == [GameState.money, GameState.health,
+						GameState.mental, GameState.event_log], "stamp altered the filing")
+		for cost in 3:
+			for option in 2:
+				GameState.start_new_game()
+				GameState.turn = 149
+				GameState.event_log.append(_applied("arc_35_path_cost",147+option,cost))
+				_expect(AFTER.scene(149).get("text") == AFTER._words(["walk","walk_"+str(cost),"walk_end"]), "walk origin")
+				_expect(AFTER.commit(149,"walk",option) == AFTER.text("walk_"+str(option)+"r"), "walk reply")
+				GameState.turn = 159
+				var walk := AFTER._words([["walkback_tail","walkback_park"][option],"walkback_end",["walk_pair","walk_seat"][option]])
+				_expect(AFTER.scene(159).get("text") == walk, "lost walk "+lang)
+				AFTER.commit(159,"walkback",0)
+				GameState.event_log.append(_applied("arc_y5_october_photo",231,0))
+				GameState.turn = 232
+				var library := AFTER._words(["place",["place_park","place_back"][option],"place_end"])
+				_expect(AFTER.scene(232).get("text") == library, "library walk "+lang)
+				_expect(AFTER.commit(232,"place",1-option) == AFTER.text("place_"+str(1-option)), "premature lecture")
+				GameState.turn = 234
+				var next := AFTER._words(["place_recall",["place_door","place_front"][option],"place_last"])
+				_expect(AFTER.scene(234).get("text") == next, "wrong sisters "+lang)
+				AFTER.commit(234,"place_last",0)
+				_expect(AFTER.scene(234).is_empty(), "repeated lecture")
+	LocaleManager.set_language(language)
+	GameState.start_new_game()
+	GameState.turn = 149
+	GameState.event_log.append(_applied("arc_35_path_cost",150,0))
+	_expect(AFTER.scene(149).is_empty(),"future walk")
+	GameState.turn = 178
+	GameState.event_log.append(_applied(P.SEOUL,177,4))
+	_expect(AFTER.scene(178).is_empty(),"invalid contract")
+	GameState.turn = 184
+	GameState.flags[AFTER.BOOK] = {"borrow":{"week":178,"pick":1},"pen":{"week":131,"pick":0}}
+	_expect(AFTER.scene(184).get("text") == AFTER._words(["fine","fine_1","fine_end"]), "invented paper")
+	GameState.turn = 232
+	GameState.event_log.append(_applied("arc_y5_october_counter",230,1))
+	GameState.flags[AFTER.BOOK].walk = {"week":149,"pick":1}
+	_expect(AFTER.scene(232).get("text") == AFTER._words(["place","place_end"]),"unseen bench")
 
 
 func _continuity() -> void:
@@ -725,7 +804,8 @@ func _returns(road: String, act: int) -> void:
 			GameState.event_log.append(_applied("arc_y5_october_counter",230,0))
 			_expect(AFTER.scene(234).is_empty(),"invented a library visit")
 			b.counter = {"week":233,"pick":act}
-			_expect(AFTER.commit(234,"place",second).ends_with(AFTER.text("place_last")), "lost late arrival")
+			var end := AFTER._words(["place_"+str(second),["place_front","place_door"][second],"place_last"])
+			_expect(AFTER.commit(234,"place",second) == end, "lost late arrival")
 			_expect(AFTER.scene(234).is_empty(),"duplicate late arrival")
 			GameState.flags.full_story_ending_id = ending
 			_expect(V.ending(ending,b).is_empty(), "premature ending")
