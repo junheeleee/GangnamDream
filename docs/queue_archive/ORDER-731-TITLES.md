@@ -811,4 +811,21 @@
 
 ### 12월 18일 · 가을에 남긴 답과 겨울 후일담
 
-[~] 착수. 일회성 T2. 226~232주 실제 약속과 응답을 확인한 뒤 233주 사무·배달·창업·고객·구직·바뀐 약속 여섯 갈래를 보강하고 후일담까지 대조한다. 기존 네 갈래와 선약, 정산과 결말 판정은 보존. 만지는 파일은 systems/{AfterChoice,YearFiveFilm,LifeReview}.gd, locale/after_choice.json, tools/AfterChoiceCheck.gd, 이 기록과 docs/CHOICE_CONSEQUENCE_SYSTEM.md, CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md 연결부.
+[x] 일회성 T2. 226~232주 실제 약속과 응답을 확인한 뒤 233주 사무·배달·창업·고객·구직·바뀐 약속 여섯 갈래를 보강하고 후일담까지 대조한다. 기존 네 갈래와 선약, 정산과 결말 판정은 보존. 만지는 파일은 systems/{AfterChoice,YearFiveFilm,LifeReview}.gd, locale/after_choice.json, tools/AfterChoiceCheck.gd, 이 기록과 docs/CHOICE_CONSEQUENCE_SYSTEM.md, CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md 연결부.
+
+- 615890bd3, 2e9ab0d75. 최종 문장 검수는 locale/after_choice.json의 autumn_office, autumn_delivery, autumn_team, autumn_client, autumn_shift, autumn_changed 여섯 묶음 54개 키와 각 번역. 녹음과 익명 카드에 돌아오는 질문을 구별한다. 사무·구직은 도서관, 배달 약도는 카페 창가, 월급날·통화 연습·구두 수선은 당시 집이다. 둘이 못 만난 날은 동행자를 덧붙이지 않는다. 사무직은 메모를 이미 적은 인쇄물, 배달은 마주 보는 두 대문, 창업은 첫 월급, 고객은 약속한 세 시, 구직은 가족 가게에서 일한 기간을 다룬다.
+- 원래 엔딩 회상은 유지한다. 233주 답과 10월 원본 선택이 일치할 때만 3/6 기억의 공통 문단 한 곳이 달라진다. 기존 네 갈래, 232·234주 강의, 236주 회고와 마지막 주, 연애·결말 판정, 사례비·정산, W153·164 보류분은 그대로다. 233주를 지난 예전 저장에는 기억이 추가되지 않는다.
+- build/autumn731/{results,proof,focused,pairs.json}. 615890bd3에서 sinchon731/matched 체험판 48주 저장 10개를 이어서 자동으로 완주했다. 기존 입력 1,920주 잔액·체력·멘탈·총자산과 엔딩 판정 동일. 이전 글자 수정분은 sinchon731/frame/observed.json으로 대조했다. recovery_s01만 233주 응답 1건과 후일담의 도서관 문단이 달랐다. 45쌍 공통 줄 글자 비율 중앙값 3년 차 51.61%, 4년 차 57.34%, 5년 차 48.86→48.69%. 이번 열 판에 새 여섯 갈래가 모두 등장한 것은 아니다.
+- 사무직 같은 저장으로 녹음·카드와 답 2종을 교차한 나머지 3판을 별도로 완주했다. 2e9ab0d75에서 사무직 네 조합을 48주부터 다시 완주했다. 녹음과 카드의 231~240주 잔액·총자산 차이 매주 60,000원. 같은 출발에서 233주 입력만 바꾸면 3/6 답장만 달라진다. 자동 기록 13+4건은 압축 전후 해시 대조. 최종 10판 대조군은 사무직만 frame/matched, 나머지는 matched.
+- 1280×800 실제 창의 조건 시험으로 다섯 언어 각 6×2×2, 본문·결과 480쪽과 선택 120건, 선택 전후 저장 복원, 후일담 12문단의 표시를 확인했다. 마지막 한국어 두 줄을 조정하고 해당 화면을 다시 검사했다. 233주 시작 기록 13개를 복원한 화면 중 기본 10개는 도서관 3, 원룸과 빌라 공용 4, 다은 집 2, 지연 집 1. 한 판은 신혼집에 살지만 도서관에 있었다. frame/{screen.log,last.log,homes.log,snaps,last,homes,results}. 사용자 실플레이·독해 시간·실물 패드 검증은 별도다.
+- 영향 검사 34개, 문구와 장소 조정 뒤 선별 15개 통과. 두 번 모두 추적 파일로 격리한 컴파일 195개 포함. build/autumn731/{impact.log,compile-proof,frame/impact.log,frame/compile-proof}. 후속으로 원룸과 빌라 전세의 동일한 배경, 이사 이후에도 고시원을 직접 부르는 장면과 회상 예외를 대조한다. 공사 중인 빌라 그림을 생활 배경에 쓰지 않는다.
+
+```
+도달 경로      PAIRS_OK 10 3 · AUTUMN_PATHS_OK · AUTUMN_MATCHED_OK · FINAL_OFFICE_OK · W233_OK
+생산자 ↔ 독자   systems/YearFiveFilm.gd:247,266 ↔ systems/AfterChoice.gd:496,694 · scenes/MainGame.gd:7341,23943 · systems/LifeReview.gd:476 · tools/AfterChoiceCheck.gd:1185
+바꾸는 상태     after_choice_v1의 해당 233주 선택과 source_pick · 새 보상 없음
+포기 시 잃는 것 W226~228의 초대와 W230~232의 응답이 맞지 않거나 233주 기록이 없으면 새 후일담 없음
+서사 위치       5.W226~228/230~233 → 후일담 3/6
+장면 계층       T2
+닫는 것         없음
+```
