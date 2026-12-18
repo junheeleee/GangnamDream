@@ -2457,11 +2457,11 @@
     "zh-TW": "他把划了線的進帳加了三遍。三遍都一樣。下周生日出去吃頓飯，還能剩多少？"
   },
   "lastSleep": {
-    "ko": "알람을 앞당겨 놓고 자던 때가 생각났다. 그때는 잠들기 전마다 지금 자면 몇 시간이나 잘 수 있을지 손가락을 접어 가며 셌다. 방금도 손가락을 두 개나 접었다.",
-    "en": "Back when he’d set his alarm early, he used to count on his fingers how many hours of sleep he could get if he fell asleep right away. Without noticing, he’d already folded two fingers.",
-    "ja": "目覚ましを早めていた頃は、寝る前に今から何時間眠れるか指を折って数えたものだ。気がつくと、今も二本折っていた。",
-    "zh-CN": "那阵子把闹钟调早了，每晚睡前他都要掰着手指数，马上睡还能睡几个小时。刚才不知不觉又数了两根手指。",
-    "zh-TW": "那陣子把鬧鐘調早了，每晚睡前他都會扳著手指算，現在睡還能睡幾個小時。剛才不知不覺又扳了兩根手指。"
+    "ko": "알람을 앞당겨 놓고 자던 때는 밤마다 손가락을 접어 가며 셈을 했다. 지금 자면 몇 시간이나 잘 수 있지? 오늘도 시계를 보자마자 손가락부터 접고 있었다.",
+    "en": "Back when he’d set his alarm early, he used to count on his fingers every night. How many hours could he get if he fell asleep right now? One glance at the clock tonight and he’d caught himself doing it again.",
+    "ja": "目覚ましを早めていた頃は、毎晩指を折って数えていた。今寝れば何時間眠れるだろう。今夜も時計を見たとたん、もう指を折っていた。",
+    "zh-CN": "那阵子把闹钟调早了，他每晚都掰着手指算。现在睡，还能睡几个小时？今晚看了一眼时间，才发现自己又在掰手指了。",
+    "zh-TW": "那陣子把鬧鐘調早了，他每晚都扳著手指算。現在睡，還能睡幾個小時？今晚看了一眼時間，才發現自己又在扳手指了。"
   },
   "lastRest": {
     "ko": "하루를 통째로 쉬던 날, 휴대폰을 서랍에 넣어 두고 한참을 잤다. 잠에서 깨자마자 궁금했던 건 딱 하나였다. 자는 동안 누가 나 찾았을까.",
@@ -2471,11 +2471,11 @@
     "zh-TW": "休息了一整天的那次，他把手機收進抽屜，睡了好久。一醒來，第一個念頭就是，睡著的時候有沒有人找我？"
   },
   "lastNote": {
-    "ko": "잠이 안 와서 수첩에 몇 줄 적고 잤던 밤이 생각났다. 그날 글씨는 뒤로 갈수록 자꾸 작아졌다. 오늘 서명은 유난히 큼직했다.",
-    "en": "He remembered the night he’d filled a few lines in his notebook before he could sleep. His handwriting had got smaller with every line. Tonight’s signature was unusually large.",
-    "ja": "寝つけずに手帳に何行か書いてから眠った夜を思い出した。あの日の字はだんだん小さくなっていた。今夜の署名はずいぶん大きかった。",
-    "zh-CN": "他想起有一晚睡不着，在本子上写了几行才睡。那天的字越写越小。今晚签的名字倒是特别大。",
-    "zh-TW": "他想起有一晚睡不著，在本子上寫了幾行才睡。那天的字越寫越小。今晚簽的名字倒是特別大。"
+    "ko": "수첩에 한 줄 더 쓰려고 글씨를 줄이던 날이 생각났다. 한 장만 넘기면 됐는데, 그날 쓴 건 꼭 한눈에 다 보고 싶었다.",
+    "en": "He remembered squeezing one more line into his notebook in tiny letters. He could have turned the page, but he’d wanted to see everything he’d written that day at a glance.",
+    "ja": "手帳にもう一行書きたくて、字を小さくした日のことを思い出した。ページをめくれば済むのに、その日に書いたことは全部ひと目で見たかった。",
+    "zh-CN": "他想起那天为了在本子上多写一行，特意把字写得很小。明明翻一页就行了，可他偏想一眼就看全那天写的东西。",
+    "zh-TW": "他想起那天為了在筆記本上多寫一行，特地把字寫得很小。明明翻一頁就好了，可他偏想一眼就看到那天寫的全部內容。"
   },
   "ownLast0": {
     "ko": "출금 순서대로 적어 둔 달력에 일주일 뒤 날짜를 짚어 봤다. 그날은 빠져나갈 돈부터 적고 생일은 칸 구석에 작게 써 놨다.",

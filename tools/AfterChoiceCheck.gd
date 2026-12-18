@@ -839,6 +839,14 @@ func _last_evening() -> void:
 				var base: String = original if id == L.LAST else DataRegistry.find_event(id).description
 				var actual := L.opening(id,base+TAIL,{})
 				_expect(actual.count(L.line(KEYS[index])) == 1 and actual.replace("\n"+L.line(KEYS[index]),"") == base+TAIL, "last evening "+id+code)
+			GameState.flags.erase(SIGNED[index])
+			var career: String = event.description_if_known.drama_accepted
+			_expect(L.opening(L.LAST,career,{}) == career,"inactive countdown "+code)
+			GameState.flags.drama_accepted = true
+			var week := L.opening(L.LAST,career+TAIL,{})
+			_expect(week.count(L.line(KEYS[index])) == 1 and week.replace("\n"+L.line(KEYS[index]),"") == career+TAIL, "career countdown "+code)
+			GameState.flags.erase("drama_accepted")
+			GameState.flags[SIGNED[index]] = true
 			var fallback: String = event.description_if_known[FLAGS[index]]
 			_expect(L.opening(L.LAST,fallback,{}) == fallback,"double sleep memory")
 			GameState.flags[FLAGS[(index+1)%3]] = true

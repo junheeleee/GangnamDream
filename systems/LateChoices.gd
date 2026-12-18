@@ -283,21 +283,22 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 	return {}
 
 
-# Signature variants take precedence over the old sleep/rest/note bodies.
-# Carry the earlier decision into that same paragraph, keeping the page
-# source indices, cash prelude and actual recipient of the letter intact.
-static func _after_signature(id: String, body: String, variants: Dictionary) -> String:
+# The final letter can follow a signature or a different countdown.
+# Keep the winning variant and its source paragraphs. The three older
+# sleep/rest/note variants already recall this choice themselves.
+static func _last_evening(id: String, body: String, variants: Dictionary) -> String:
 	if GameState.turn != 240: return body
-	if id == LAST:
-		var signed := false
-		for flag in ["final_signature_owned", "final_signature_collateral", "final_signature_people"]:
-			if variants.get(flag) == body and GameState.flags.get(flag, false):
-				signed = true
-				break
-		if not signed: return body
-	elif id != FINAL_LETTERS[1] or body != DataRegistry.find_event(id).get("description"): return body
 	const FLAGS := ["final_burn","rested_finally","reflected_on_state"]
 	const WORDS := ["lastSleep","lastRest","lastNote"]
+	if id == LAST:
+		var active := false
+		for flag in variants:
+			if variants[flag] == body and GameState.flags.get(flag, false):
+				if flag in FLAGS: return body
+				active = true
+				break
+		if not active: return body
+	elif id != FINAL_LETTERS[1] or body != DataRegistry.find_event(id).get("description"): return body
 	var choice := _read("arc_37_burn_or_light",204,214,3)
 	if choice < 0: return body
 	for i in FLAGS.size():
@@ -334,7 +335,7 @@ static func opening(id: String, original: String, book: Dictionary) -> String:
 		var start := body if known else line("crossStart")
 		return start+"\n\n"+(line("crossOld") if echo=="" else echo)+"\n\n"+line("crossEnd")+memory
 	if id in FINAL_LETTERS:
-		original = _after_signature(id,body,variants)+memory
+		original = _last_evening(id,body,variants)+memory
 		var cash := _past(book,238)
 		var paper := _paper()
 		if not cash.is_empty() and paper!="" and cash.get("paper")==paper and (cash.branch=="pending")== (paper=="filed"):
