@@ -3260,7 +3260,9 @@ func _check_payday_title_week(main_game: Control, closed: int) -> void:
 	_expect(not earned.is_empty() and MetaProgression.title_origin(TITLE) == _json_round_trip_dictionary(earned),
 		"payday retry or profile reload changed the original award")
 	main_game.set("_payday_broker", null)
+	var balance_node := hub.balance
 	hub.free()
+	_expect(not is_instance_valid(balance_node), "unopened payday menu leaked its balance container")
 	MetaProgression.data = original
 	_expect(MetaProgression.save_meta(), "could not restore the payday title fixture")
 

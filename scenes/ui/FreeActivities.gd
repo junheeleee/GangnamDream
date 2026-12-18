@@ -38,7 +38,7 @@ var pending_awards: Array[String] = []
 var visit_number := 0
 var owns_pause := false
 var save_warning: Label
-var balance := VBoxContainer.new()
+@onready var balance := VBoxContainer.new()
 
 const FILM := preload("res://systems/YearOneFilm.gd")
 const LATER := preload("res://systems/LaterOutings.gd")
