@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [맥·후반·잠](queue_archive/ORDER-731-TITLES.md) `d9bcc2633`.
+- [맥·후반·은행](queue_archive/ORDER-731-TITLES.md) `faaea4562`.
 
 ## 2026-12-17
 
