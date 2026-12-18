@@ -767,3 +767,7 @@
 장면 계층       T2
 닫는 것         없음
 ```
+
+### 12월 18일 · 토요일 약속과 새벽 초인종
+
+[~] 착수. 일회성 T2. 153~154주 세 약속과 157주 수습, 163주 토요일, 164~165주 현관과 편의점 통화, 166주 부산 연락과 다은 엔딩의 기억을 대조한다. 범위는 systems/{AfterChoice,FourthYear,LateChoices}.gd, tools/AfterChoiceCheck.gd, locale/{after_choice,fourth_year,late_choices}.json, 이 기록과 CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md의 링크. 미진입 지연 원고는 조건 시험만 한다. 사건 진입·수치·접수·신용·저장 형식·결말은 유지한다.
