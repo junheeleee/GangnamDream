@@ -3547,11 +3547,11 @@
    "checks": []
   },
   "callback_daeun_married_echo": {
-   "reviewed": "2026-12-17",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "time",
-     "quote": "부산 예식장에서 찍은 다은의 사진이 문득 떠올랐다",
+     "quote": "부산 예식장 사진을 본 지 몇 달이 지났다.",
      "require": [
       {
        "path": "week",
@@ -3561,7 +3561,7 @@
      ]
     }
    ],
-   "note": "측정 판 103→115주 등 12주 간격"
+   "note": "사진을 본 뒤 12주가 지나 회상. 통합본 자동 진행에서 111주에 사진, 123주에 회상."
   },
   "arc_35_alone": {
    "reviewed": "2026-12-10",
@@ -4310,11 +4310,22 @@
    "checks": []
   },
   "arc_daeun_year4_together": {
-   "reviewed": "2026-12-17",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "다은이 새 명함을 찍어 보냈다",
+     "quote": "다은에게서 사진 한 장이 왔다. 손바닥 위에 올려놓은 명함이었다.",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    },
+    {
+     "kind": "met",
+     "quote": "지하철에서 다은의 메시지를 열었다. 명함 사진 아래에 한 줄 더 와 있었다.",
      "require": [
       {
        "path": "seen",
