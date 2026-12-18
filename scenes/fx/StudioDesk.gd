@@ -74,11 +74,18 @@ var center := REST
 
 
 func _room(plate: Texture2D) -> void:
-	texture = plate
+	texture = null
 	center = Vector2(640, 355)
-	# The room plate includes a second, oblique book. End its view above
-	# the paper. Only the wood and pen of the portable desk are in frame.
+	# Draw only the room above the desktop. An opaque cover alone lets
+	# the old, cropped book show through during the handwriting fade.
 	const BACK := 247.0
+	var room := Polygon2D.new()
+	room.name = "Room"
+	room.texture = plate
+	room.material = material
+	room.polygon = PackedVector2Array([Vector2.ZERO, Vector2(1280, 0), Vector2(1280, BACK), Vector2(0, BACK)])
+	room.uv = room.polygon
+	add_child(room)
 	var wood := Polygon2D.new()
 	wood.name = "Desktop"
 	wood.texture = DESK

@@ -97,7 +97,13 @@ func _ready() -> void:
 				for close_up in [false, true]:
 					var desk := studio.for_room(id, load(path), year, close_up) as TextureRect
 					var paper := desk.get_node("Spread/HandsOnArtwork") as Polygon2D
-					if desk.texture.resource_path != room_path or paper.texture.resource_path != paper_path \
+					var plate := desk.texture
+					if id != "studio_notebook":
+						var backdrop := desk.get_node("Room") as Polygon2D
+						plate = backdrop.texture
+						if desk.texture != null or backdrop.uv[2].y > 280 or backdrop.polygon[2] != desk.get_node("Desktop").polygon[1]:
+							errors.append("second notebook visible during fade " + path)
+					if plate.resource_path != room_path or paper.texture.resource_path != paper_path \
 							or paper.polygon != studio.outline() or paper.uv != PackedVector2Array(studio.EDGE):
 						errors.append("desk, paper or binding differs for " + path)
 					var spread := paper.get_parent() as Control

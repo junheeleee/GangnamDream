@@ -268,7 +268,7 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 				var stage := 5 if GameState.turn > 192 else 3
 				expected_path = "res://assets/interaction/notebook_wear/%s_y%d.jpg" % [paper_id, stage]
 			if shared and paper_id != "studio_notebook":
-				var room := beat.get_node("StudioDesk") as TextureRect
+				var room := beat.get_node("StudioDesk/Room") as Polygon2D
 				if room.texture.resource_path != expected_path:
 					_fail(row, "wrong room behind the book")
 					return
