@@ -263,7 +263,8 @@ static func _signal() -> Dictionary:
 	if night.is_empty(): return {}
 	var caller: String = night.caller
 	var moment := "signal_" if caller == "signal_h" else caller
-	var day := _scene("signal", ["signal", moment + str(night.choice), caller, "signal_end"], "convenience_night")
+	var day := _scene("signal", ["signal", "signal_step", moment + str(night.choice), caller, "signal_end"],
+			"convenience_night_steps", {"signal":"convenience_night_dry"})
 	day.caller = caller
 	return day
 

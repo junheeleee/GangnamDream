@@ -925,8 +925,8 @@
   },
   "saturday_a": {
     "ko": "내일 두 시부터 한 시간 같이 해 보자고 한다",
-    "en": "Set aside an hour for Mom tomorrow at two",
-    "ja": "明日の二時から一時間、一緒にやろうと返す",
+    "en": "Help Mom from 2 to 3 tomorrow",
+    "ja": "明日の二時から一時間手伝う",
     "zh-CN": "约好明天两点花一小时帮妈妈弄",
     "zh-TW": "約好明天兩點花一小時幫媽媽處理"
   },
@@ -2625,11 +2625,18 @@
     "zh-TW": "到了公園門口，在麵包店認識的那位阿姨想挽住一個年輕人的手臂，撲了個空。\n\n「手借我一下。」\n「媽，我又不是小孩，自己會走啦。」\n「是我走不動。腳踝痛。」\n\n兒子這才看見母親腳踝上的繃帶。他把包包換到另一邊肩上，伸出手臂。母親一挽上來，兩人一起往旁邊歪了一下。"
   },
   "signal": {
-    "ko": "밤에 편의점에서 산 생수병 뚜껑이 안 열렸다. 민준이 손바닥을 바지에 문지르자 뒤에 서 있던 손님이 손을 내밀었다. “제가 해 볼까요?”\n\n딱, 소리가 났다. “저도 이거 잘 못 따요.” 손님은 뚜껑을 살짝 얹어서 돌려줬다.\n\n가게 앞에 나와서도 손바닥이 축축했다. 지난주 새벽에 그랬던 것처럼.",
-    "en": "That night at the convenience store, Minjun couldn’t get the cap off his water. As he wiped his palm on his trousers, the customer behind him held out a hand. “Can I try?”\n\nA little crack. “I have trouble with these too.” The customer handed it back with the cap resting loosely on top.\n\nOutside the store his palm was still damp. Just like that night the week before.",
-    "ja": "夜、コンビニで買った水のふたが開かなかった。ミンジュンがズボンで手のひらをぬぐうと、後ろの客が手を差し出した。「やってみましょうか？」\n\nパキッと音がした。「私もこれ、苦手なんですよ」ふたを軽くのせて返してくれた。\n\n店を出ても手のひらは汗ばんでいた。先週のあの夜中と同じだった。",
-    "zh-CN": "晚上在便利店买了瓶水，瓶盖怎么也拧不开。Minjun 在裤子上蹭了蹭手心，身后的顾客伸出手来。「我试试？」\n\n咔的一声。「这种我也经常拧不开。」那人把瓶盖轻轻搁在瓶口，递了回来。\n\n走到店外，手心还是湿的。跟上周那个凌晨一样。",
-    "zh-TW": "晚上在便利商店買了瓶水，瓶蓋怎麼也轉不開。Minjun 在褲子上擦了擦手心，身後的客人伸出手來。「我試試看？」\n\n喀的一聲。「這種我也常常轉不開。」那人把瓶蓋輕輕擱在瓶口，遞了回來。\n\n走到店外，手心還是濕的。跟上週那天凌晨一樣。"
+    "ko": "밤에 편의점에서 산 생수병 뚜껑이 안 열렸다. 민준이 손바닥을 바지에 문지르자 뒤에 서 있던 손님이 손을 내밀었다. “제가 해 볼까요?”\n\n딱, 소리가 났다. “저도 이거 잘 못 따요.” 손님은 뚜껑을 살짝 얹어서 돌려줬다.",
+    "en": "That night at the convenience store, Minjun couldn’t get the cap off his water. As he wiped his palm on his trousers, the customer behind him held out a hand. “Can I try?”\n\nA little crack. “I have trouble with these too.” The customer handed it back with the cap resting loosely on top.",
+    "ja": "夜、コンビニで買った水のふたが開かなかった。ミンジュンがズボンで手のひらをぬぐうと、後ろの客が手を差し出した。「やってみましょうか？」\n\nパキッと音がした。「私もこれ、苦手なんですよ」ふたを軽くのせて返してくれた。",
+    "zh-CN": "晚上在便利店买了瓶水，瓶盖怎么也拧不开。Minjun 在裤子上蹭了蹭手心，身后的顾客伸出手来。「我试试？」\n\n咔的一声。「这种我也经常拧不开。」那人把瓶盖轻轻搁在瓶口，递了回来。",
+    "zh-TW": "晚上在便利商店買了瓶水，瓶蓋怎麼也轉不開。Minjun 在褲子上擦了擦手心，身後的客人伸出手來。「我試試看？」\n\n喀的一聲。「這種我也常常轉不開。」那人把瓶蓋輕輕擱在瓶口，遞了回來。"
+  },
+  "signal_step": {
+    "ko": "가게 앞에 나와서도 손바닥이 축축했다. 지난주 새벽에 그랬던 것처럼.",
+    "en": "Outside the store his palm was still damp. Just like that night the week before.",
+    "ja": "店を出ても手のひらは汗ばんでいた。先週のあの夜中と同じだった。",
+    "zh-CN": "走到店外，手心还是湿的。跟上周那个凌晨一样。",
+    "zh-TW": "走到店外，手心還是濕的。跟上週那天凌晨一樣。"
   },
   "signal_d0": {
     "ko": "그날 택시를 타러 나갈 때 다은이 민준의 팔꿈치 바로 아래를 잡아 줬다. 진료실에 들어가면서 돌아보니 다은은 문 앞 의자에 앉아 자기 팔꿈치 바로 아래를 꼭 쥐고 있었다.",
@@ -2639,7 +2646,7 @@
     "zh-TW": "去搭計程車時，Daeun 扶著他手肘下方。進診間時他回頭一看，Daeun 坐在門口的椅子上，緊緊握著自己手臂上同一個位置。"
   },
   "signal_d1": {
-    "ko": "다은에게 먼저 가 달라고 했다. 파일만 보내면 바로 연락하겠다고. 파일을 보낸 건 새벽 2시 28분이었다. 다은이 보내 준 야간진료 주소를 읽고도 한참 답을 못 했다.",
+    "ko": "다은에게 먼저 가 달라고 했다. 파일만 보내면 바로 연락하겠다고.\n파일을 보낸 건 새벽 2시 28분이었다. 다은이 보내 준 야간진료 주소를 읽고도 한참 답을 못 했다.",
     "en": "He’d asked Daeun to go home and promised to call as soon as he sent the file. It went through at 2:28 a.m. He’d read the address she sent for the night clinic and left her waiting for an answer.",
     "ja": "帰ってほしい、ファイルを送ったらすぐ連絡するからとダウンに言った。送信が終わったのは午前二時二十八分。送ってくれた夜間診療の住所を見ても、なかなか返事ができなかった。",
     "zh-CN": "他让 Daeun 先回去，说发完文件就联系她。凌晨两点二十八分，文件发出去了。他看了 Daeun 发来的夜间门诊地址，却迟迟没回。",
@@ -2759,8 +2766,8 @@
   },
   "signal_a": {
     "ko": "전화가 끊기면 한 번 더 걸어 달라고 한다",
-    "en": "Ask for a call back if the line goes dead",
-    "ja": "電話が切れたらかけ直してほしいと頼む",
+    "en": "Ask for a call back if cut off",
+    "ja": "切れたらかけ直してと頼む",
     "zh-CN": "请对方在通话中断时再打一次",
     "zh-TW": "請對方在通話中斷時再打一次"
   },

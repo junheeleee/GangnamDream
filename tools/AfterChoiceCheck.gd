@@ -194,7 +194,12 @@ func _saturday_and_bell() -> void:
 					GameState.event_log = [_applied(A.NIGHT + suffix,164,visit)]
 					var key := ("signal_" if suffix == "_hyunsu" else caller) + str(visit)
 					var day := A.scene(165)
-					_expect(day.get("text") == A._words(["signal",key,caller,"signal_end"]), "wrong night "+key+lang)
+					_expect(day.get("text") == A._words(["signal","signal_step",key,caller,"signal_end"]), "wrong night "+key+lang)
+					var exit_page := A.text("signal").split("\n\n",false).size()
+					_expect(day.get("places") == {0:"convenience_night_dry",exit_page:"convenience_night_steps"}
+						and A.result_place(day,answer) == "convenience_night_steps", "store exit "+lang)
+					for place in day.places.values():
+						_expect(ImageRegistry.get_background(place) != ImageRegistry.FALLBACK_BG, "missing store "+place)
 					var before := [GameState.money, GameState.health, GameState.mental]
 					var tail := str(answer) + "r"
 					_expect(A.commit(165,"signal",answer) == A._words(["signal_"+tail,caller+tail]), "wrong call "+caller)
