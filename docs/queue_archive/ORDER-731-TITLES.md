@@ -860,3 +860,7 @@
 [x] 추가 범위. 수동 저장 검사 종료 때 남는 빈 잔액 칸 한 개를 추적했다. 월말 저장 실패와 재시도를 검사하려고 창을 열지 않고 객체만 만들 때 발생한다. scenes/ui/FreeActivities.gd에서 화면을 열 때만 만들고 tools/ManualSaveCheck.gd의 해당 사례와 실제 활동 복귀에서 검증한다. 표시·정산·보상은 그대로 유지한다.
 
 - 29af5287b. 수동 저장에서 월말 재시도용 메뉴를 만들고 열지 않은 채 해제하면 잔액 칸이 하나 남았다. 격리 사본에서 생성 위치를 추적했다. 이제 화면이 열릴 때 칸이 생기며, 메뉴를 버린 뒤에 잔액 칸만 따로 남으면 검사가 실패한다. 격리된 미개봉 200회, 다섯 언어로 열기·갱신·닫기와 잔액·일시정지 복구, 추가 영향 검사 31종 통과. 수동 저장 종료 경고도 사라졌다. build/rooms731/{traceleak,menu.log,balance/impact.log}. 위 10+3판은 잔액 칸의 생성 시점을 바꾸기 전 62fe45f87에서 진행했다.
+
+### 12월 18일 · 계약한 금액과 이사 당일 통장
+
+[~] 착수. C1·C2·C6 일회성 T2. 빌라에서 아파트로 옮길 때 7천만 원만 보이고 로그도 그 금액을 보증금으로 기록했다. 현금·보증금·월 부담을 실제 정산과 맞추고, 거절·구세이브·재진입을 검증한다. 월초 긴급 지출 차이와 전세대출 가정은 별도 조사하며 실제 경제·확률·데모 원고·업적은 유지한다. 만지는 파일은 autoloads/GameState.gd, systems/LifePaths.gd, scenes/{MainGame,fx/YearOneReading,ui/WorkChoice}.gd, locale/{life_paths,year_one_continuity,ui_ja,ui_zh-CN,ui_zh-TW}.json, tools/HousingKeepsakeCheck.gd, 이 기록과 CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,queue_active/ORDER-846}.md 연결부다.
