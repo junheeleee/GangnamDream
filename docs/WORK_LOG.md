@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [맥·후반·양복](queue_archive/ORDER-731-TITLES.md) `74eb44a49`.
+- [맥·후반·도장](queue_archive/ORDER-731-TITLES.md) `5cae2e9f4`.
 
 ## 2026-12-17
 
