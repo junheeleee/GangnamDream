@@ -11,6 +11,7 @@ const DAY:=MODEL.FAIR
 const GOLD:="#edbb51"
 const PAPER:="#e9dfc6"
 const DIM:="#c9c1b2"
+const CAPTION_TOP:=668.0
 var pid: String
 var week: int
 var district: int
@@ -95,7 +96,7 @@ func _base(next: String, drawing: Dictionary = {}) -> void:
 	art.size=Vector2(610,630)
 	var mat:=PanelContainer.new()
 	UIStyle.beat_panel(mat,Color(DRAW.INK,.94),Vector4(16,8,16,8))
-	mat.position=Vector2(65,668)
+	mat.position=Vector2(65,CAPTION_TOP)
 	mat.custom_minimum_size=Vector2(560,58)
 	add_child(mat)
 	legend=UIStyle.make_wrap_label("",18,PAPER)
@@ -105,6 +106,8 @@ func _base(next: String, drawing: Dictionary = {}) -> void:
 
 
 func _portrait(id: String) -> void:
+	# The waist cut belongs behind the caption, even at fractional scale.
+	art.position.y=CAPTION_TOP-art.size.y+2.0
 	art.texture=ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(id,week))
 
 
