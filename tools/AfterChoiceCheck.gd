@@ -14,6 +14,7 @@ func _ready() -> void:
 		_expect("ダエン" not in str(row.get("ja", "")), "Daeun name differs from the Japanese cast")
 		for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
+	_third_year()
 	_train_and_bench()
 	_station()
 	_call_and_viewing()
@@ -779,6 +780,81 @@ func _late_pick(week: int, branch: String, option: int) -> void:
 	_expect(AFTER.commit(week,key,option)==L.line(branch+str(option)), "answer " + branch)
 	_expect(AFTER.commit(week,key,option).is_empty(), "duplicate " + key)
 	_expect(before == [GameState.money,GameState.health,GameState.mental,GameState.get_total_asset_value()], "double settlement " + key)
+
+
+func _third_year() -> void:
+	var language := LocaleManager.language
+	for code in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(code)
+		for stake in 3:
+			for route in 2:
+				GameState.start_new_game()
+				GameState.turn = 105
+				var money: float = GameState.money
+				GameState.event_log.append(_applied("arc_35_birthday",101,stake))
+				GameState.event_log.append(_applied(AFTER.PITCH,104+route,stake))
+				GameState.flags[AFTER.BOOK] = {"name":{"week":103,"pick":route},"birthday":{"week":102,"pick":route}}
+				var first := AFTER.scene(105)
+				var note := AFTER._words(["envelope_today" if route else "envelope",
+					["envelope_full","envelope_paid","envelope_wait"][stake],
+					"envelope_plate" if route else "envelope_loan","envelope_end"])
+				_expect(first.get("text") == note, "napkin "+code)
+				AFTER.commit(105,"envelope",route)
+				GameState.turn = 109
+				var warning := (stake+route)%3
+				GameState.event_log.append(_applied(AFTER.WARNING,108+route,warning))
+				var bank := AFTER.scene(109)
+				var parts := ["window",["window_full","window_paid","window_wait"][stake]]
+				if stake != 2:
+					parts.append(["window_refund","window_defend","window_link"][warning])
+					parts.append("window_notes" if route else "window_phone")
+				parts.append("window_end")
+				var from_page := AFTER._words(parts).split("\n\n",false).size()
+				parts.append("window_machine")
+				_expect(bank.get("text") == AFTER._words(parts) and bank.bg == "bank_service_counter_rainy_day"
+					and bank.places == {from_page:"bank_statement_kiosk"}
+					and AFTER.result_place(bank,route) == "bank_statement_kiosk", "bank "+code)
+				var result := AFTER.commit(109,"window",route)
+				_expect(result.ends_with(AFTER.text("window_expenses" if stake == 2 else "window_copy")), "statement "+code)
+				var book: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+				GameState.turn = 121
+				GameState.event_log.append(_applied("arc_jaehyuk_aftermath",117,route))
+				_expect(AFTER.text("manual_yes" if route else "manual_no") in AFTER.scene(121).get("text",""), "army "+code)
+				book["manual"] = {"week":121,"pick":route}
+				book["other" if stake == 2 else "lost"] = {"week":126,"pick":route}
+				GameState.flags[AFTER.BOOK] = book
+				GameState.turn = 128
+				_expect(AFTER.text("bill_water" if route else "bill_phone") in AFTER.scene(128).get("text",""), "bill "+code)
+				GameState.turn = 130
+				_expect(AFTER.text("pen_self" if route else "pen_guide") in AFTER.scene(130).get("text",""), "kiosk recall "+code)
+				GameState.turn = 143
+				_expect(AFTER.scene(143).get("text") == AFTER._words(["winter","winter_crop" if route else "winter_crown",
+					"winter_letters",["winter_plan","winter_rest","winter_dad"][stake],"winter_end"]), "graduation "+code)
+				AFTER.commit(143,"winter",route)
+				GameState.turn = 172
+				GameState.event_log.append(_applied("arc_y4_first_room",171,1-route))
+				_expect(AFTER.text("door_tape" if route else "door_key") in AFTER.scene(172).get("text",""), "door "+code)
+				AFTER.commit(172,"door",route)
+				GameState.turn = 197
+				_expect(AFTER.text("floor_tape" if route else "floor_key") in AFTER.scene(197).get("text",""), "quilt "+code)
+				_expect(GameState.money == money, "memory changed money")
+		GameState.start_new_game()
+		GameState.turn = 105
+		GameState.event_log.append(_applied(AFTER.PITCH,106,1))
+		_expect(AFTER.scene(105).is_empty(), "future pitch")
+		GameState.turn = 109
+		GameState.event_log.append(_applied(AFTER.WARNING,110,0))
+		GameState.flags[AFTER.BOOK] = {"envelope":{"week":108,"pick":0},"birthday":{"week":102,"pick":4}}
+		_expect(AFTER.scene(109).get("text") == AFTER._words(["window","window_paid","window_end","window_machine"]),
+			"invented warning or restaurant call")
+		GameState.turn = 143
+		GameState.event_log.append(_applied("arc_35_birthday",102,1))
+		_expect(AFTER.scene(143).get("text") == AFTER._words(["winter","winter_letters","winter_rest","winter_end"]),
+			"invented birthday photo")
+		GameState.turn = 172
+		GameState.event_log.append(_applied("arc_y4_first_room",171,0))
+		_expect(AFTER.scene(172).get("text") == AFTER._words(["door","door_visit","door_end"]), "invented graduation answer")
+	LocaleManager.set_language(language)
 
 
 func _first_meal() -> void:

@@ -78,6 +78,7 @@ static func result_place(day: Dictionary, option: int) -> String:
 	match day.id:
 		FOUR.PLAN, FOUR.ACT, FOUR.RETURN: return FOUR.place(day, option)
 		"meal": return "family_soup_restaurant_w167" if option == 0 else HOME
+		"window": return "bank_statement_kiosk"
 		"lift": return "seoul_subway_transfer_passage"
 		"stairs": return "subway_station_stairs"
 		"table": return HOME if option == 0 else "street_day"
@@ -128,6 +129,32 @@ static func _crossing() -> Dictionary:
 	return {}
 
 
+# The pitch may land the same week as the napkin. Only the original
+# receipt distinguishes a partial stake from a partial refund.
+const PITCH := "arc_jaehyuk_03_pitch"
+const WARNING := "arc_jaehyuk_hyunsu_warning"
+
+
+static func _memory(book: Dictionary, key: String, at: int, first: String, second: String) -> String:
+	match FIFTH._choice(book, key, at):
+		0: return first
+		1: return second
+	return ""
+
+
+static func _bank(book: Dictionary) -> Dictionary:
+	var stake := LATE._read(PITCH, 1, 109, 3)
+	if stake < 0: return {}
+	var parts := ["window", ["window_full", "window_paid", "window_wait"][stake]]
+	if stake != 2:
+		var warning := LATE._read(WARNING, int(FILM.choice_receipt(PITCH).turn), 109, 3)
+		if warning >= 0:
+			parts.append(["window_refund", "window_defend", "window_link"][warning])
+		parts.append(_memory(book, "envelope", 105, "window_phone", "window_notes"))
+	parts.append_array(["window_end", "window_machine"])
+	return _scene("window", parts, "bank_service_counter_rainy_day", {"window_machine":"bank_statement_kiosk"})
+
+
 static func _day(week: int, book: Dictionary) -> Dictionary:
 	match week:
 		49:
@@ -155,18 +182,18 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 			if answer("cup") >= 0:
 				return _scene("name", ["cup_return" + str(answer("cup")), "name"])
 		105:
-			var pitch := pick("arc_jaehyuk_03_pitch")
-			if pitch in [0, 1, 2]:
-				return _scene("envelope", ["envelope", "envelope_wait" if pitch == 2 else "envelope_paid", "envelope_end"])
+			var pitch := LATE._read(PITCH, 1, week, 3)
+			if pitch >= 0:
+				var opening := "envelope_today" if FILM.choice_receipt(PITCH).turn == week else "envelope"
+				return _scene("envelope", [opening, ["envelope_full", "envelope_paid", "envelope_wait"][pitch],
+					_memory(book, "name", 103, "envelope_loan", "envelope_plate"), "envelope_end"])
 		109:
-			if pick("arc_jaehyuk_03_pitch") in [0, 1, 2]:
-				var paid := pick("arc_jaehyuk_03_pitch") != 2
-				return _scene("window", ["window", "window_paid" if paid else "window_wait", "window_end"])
+			return _bank(book)
 		113:
 			if pick("arc_father_06_confession") >= 0: return _scene("ring", ["ring"])
 		121:
 			if pick("arc_jaehyuk_aftermath") >= 0:
-				return _scene("manual", ["manual", _part("name", "manual_no", "manual_yes"), "manual_end"])
+				return _scene("manual", ["manual", _memory(book, "name", 103, "manual_no", "manual_yes"), "manual_end"])
 		126:
 			var stood := pick("arc_jaehyuk_04c_stand_up")
 			if stood in [0, 1] and pick("arc_jaehyuk_04a_ghost") >= 0:
@@ -197,9 +224,11 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 				return _scene("box", ["box", "box_told" if told else "box_silent",
 					_part("outside", "box_chair", "box_tape"), "box_end"])
 		143:
-			var day := pick("arc_35_birthday")
+			var day := LATE._read("arc_35_birthday", 1, week, 3)
 			if day in [0, 1, 2]:
-				return _scene("winter", ["winter", ["winter_plan", "winter_rest", "winter_dad"][day], "winter_end"])
+				return _scene("winter", ["winter",
+					_memory(book, "birthday", 102, "winter_crown", "winter_crop"),
+					"winter_letters", ["winter_plan", "winter_rest", "winter_dad"][day], "winter_end"])
 		149:
 			var cost := pick("arc_35_path_cost")
 			if cost in [0, 1, 2]:
@@ -261,7 +290,8 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 		172:
 			var room := pick("arc_y4_first_room")
 			if room in [0, 1]:
-				return _scene("door", ["door", "door_visit" if room == 0 else "door_post", "door_end"])
+				return _scene("door", ["door", _memory(book, "winter", 143, "door_key", "door_tape"),
+					"door_visit" if room == 0 else "door_post", "door_end"])
 		175:
 			var reply := LATE.train_reply(true)
 			if not reply.is_empty():
@@ -307,7 +337,7 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 				return _scene("second", ["second", "second_live" if _morning() == "stable" else "second_pass", "second_end"])
 		197:
 			if answer("door") >= 0:
-				return _scene("floor", ["floor", _part("winter", "floor_key", "floor_tape"), "floor_end"])
+				return _scene("floor", ["floor", _memory(book, "winter", 143, "floor_key", "floor_tape"), "floor_end"])
 		198:
 			# Make room for the earlier suitcase and winter letter when
 			# the player has just faced a related question about housing.
@@ -516,6 +546,8 @@ static func commit(week: int, key: String, option: int) -> String:
 	elif not silent:
 		var suffix := "r" if key in ["other", "meal", "keys", "outside", "fine", "signal", "walk"] else ""
 		next = text(key + "_" + str(option) + suffix)
+		if key == "window":
+			next += "\n\n" + text("window_expenses" if pick(PITCH) == 2 else "window_copy")
 		if key == "place" and week == 234:
 			# The late arrival is part of this lecture, before the player leaves.
 			next += "\n\n"+text("place_last")

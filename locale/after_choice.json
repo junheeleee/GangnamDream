@@ -266,39 +266,67 @@
     "zh-TW": "原本笑著說肯定是誇大其詞的人，聽Minjun把店名和選單一一道來，就不作聲了。反倒是Minjun自己說得少了。\n\n部隊門口那家家常飯館。米飯隨便添，辣炒豬肉只有一開始端上來的那一盤。Jaehyuk總是把盤子轉過來，讓沒動過的那一邊朝著他。"
   },
   "envelope": {
-    "ko": "바지 뒷주머니에서 호텔 냅킨이 나왔다. 재혁은 말을 할 때 자꾸 뭘 그렸다. 평평한 데를 찾다 못해 이 위에도 선을 두 개 그었다. 여기서 시작해서, 여기까지.\n\n민준은 젖은 휴지처럼 뭉친 종이를 펴서 책 위에 올렸다. 한참 있다 보니까 선 밑에 숫자가 하나 더 있었다. 거꾸로 놓고 봐야 읽혔다.\n\n재혁이 자기 쪽을 향해 적은 숫자였다. 민준이 라운지에 도착하기 전부터 쓴 흔적도 있었다. 한 자리에 몇 번이나 볼펜을 문질러 파란 구멍이 났다.",
-    "en": "A hotel napkin turned up in his back pocket. Jaehyuk always drew something while he talked. When he couldn't find a flat surface, he'd drawn two lines on this too. Starts here, goes to here.\n\nMinjun smoothed out the paper, crumpled like a wet tissue, and laid it on a book. After a while he noticed there was another number under the lines. It could only be read upside down.\n\nJaehyuk had written it facing himself. Some of it had been there before Minjun even reached the lounge. He'd gone over one digit so many times that the pen had worn a blue hole through the napkin.",
-    "ja": "ズボンの後ろポケットからホテルのナプキンが出てきた。ジェヒョクは話しながら、いつも何かを描いていた。平らな場所が見つからず、これにも線を二本引いたのだ。ここから始めて、ここまで。\n\nミンジュンは濡れたティッシュのように丸まった紙を広げて、本の上に置いた。しばらくして、線の下にもう一つ数字があるのに気づいた。逆さにしないと読めなかった。\n\nジェヒョクが自分のほうに向けて書いた数字だった。ミンジュンがラウンジに着く前から書いていた跡もあった。同じ一桁を何度もボールペンでなぞって、青い穴が開いていた。",
-    "zh-CN": "裤子后兜里掉出一张酒店餐巾纸。Jaehyuk说话时总爱画点什么。找不到平整的地方，就在这张纸上也画了两条线。从这里开始，到这里。\n\nMinjun把揉成一团、像湿纸巾似的纸摊开，放在书上。过了一会儿才发现，线下面还有一个数字，得倒过来才看得清。\n\n那是Jaehyuk朝着自己写的数字。有些痕迹在Minjun到休息室之前就写下了。同一个数位被圆珠笔反复描了好几遍，戳出了一个蓝色的洞。",
-    "zh-TW": "褲子後兜裡掉出一張酒店餐巾紙。Jaehyuk說話時總愛畫點什麼。找不到平整的地方，就在這張紙上也畫了兩條線。從這裡開始，到這裡。\n\nMinjun把揉成一團、像溼紙巾似的紙攤開，放在書上。過了一會兒才發現，線下面還有一個數字，得倒過來才看得清。\n\n那是Jaehyuk朝著自己寫的數字。有些痕跡在Minjun到休息室之前就寫下了。同一個數位被圓珠筆反覆描了好幾遍，戳出了一個藍色的洞。"
+    "ko": "바지를 세탁기에 넣으려다 뒷주머니에서 종이 냅킨을 꺼냈다. 호텔 라운지에서 재혁이 볼펜을 빌려 뭘 적던 냅킨이었다. 접힌 데를 따라 잉크가 반대쪽에 묻어 있었다.",
+    "en": "Minjun was about to put his trousers in the wash when he found a paper napkin in the back pocket. Jaehyuk had borrowed a pen to write on it at the hotel lounge. The ink had rubbed off on the other side along the fold.",
+    "ja": "ズボンを洗濯機に入れかけて、後ろのポケットから紙ナプキンを取り出した。ホテルのラウンジでジェヒョクがペンを借りて何か書いていた。折り目のところで反対側にインクが移っていた。",
+    "zh-CN": "Minjun正要把裤子扔进洗衣机，从后兜掏出一张餐巾纸。在酒店大堂吧，Jaehyuk借了支笔在上面写过字。折痕那儿的墨水印到了另一面。",
+    "zh-TW": "Minjun正要把褲子丟進洗衣機，從後口袋掏出一張餐巾紙。在飯店大廳酒吧，Jaehyuk借了支筆在上頭寫過字。摺痕那裡的墨水沾到了另一面。"
+  },
+  "envelope_today": {
+    "ko": "호텔에서 돌아와 바지를 갈아입는데 종이 냅킨이 툭 떨어졌다. 아까 라운지에서 재혁이 볼펜을 빌려 뭘 적더니, 나올 때 민준 손에 쥐여 준 거였다.",
+    "en": "A paper napkin fell out as Minjun changed out of his trousers back home. Jaehyuk had borrowed a pen in the lounge and scribbled on the napkin, then pressed it into Minjun’s hand on their way out.",
+    "ja": "ホテルから帰ってズボンをはき替えると、紙ナプキンが落ちた。さっきラウンジでジェヒョクがペンを借りて何か書いたあと、帰り際にミンジュンに握らせたものだ。",
+    "zh-CN": "从酒店回来换裤子时，掉出来一张餐巾纸。刚才在大堂吧，Jaehyuk借了支笔在上面写了几笔，临走塞给了Minjun。",
+    "zh-TW": "從飯店回來換褲子時，掉出來一張餐巾紙。剛才在大廳酒吧，Jaehyuk借了支筆在上頭寫了幾筆，臨走時塞給了Minjun。"
+  },
+  "envelope_full": {
+    "ko": "300에서 900까지 화살표가 길게 그어져 있었다. 900에는 동그라미가 세 겹이었다. 민준은 휴대폰으로 이체 내역을 보고 나서 왼쪽의 300에 동그라미를 하나 쳤다.",
+    "en": "A long arrow ran from 3 million to 9 million. Jaehyuk had circled the nine three times. Minjun checked the transfer on his phone, then drew one circle around the 3 million won on the left.",
+    "ja": "３００から９００まで長い矢印が引いてある。９００のほうは三重丸だ。ミンジュンはスマホで振込履歴を確かめて、左の３００に一つだけ丸をつけた。",
+    "zh-CN": "从300万到900万，画了个长长的箭头。900万圈了三遍。Minjun看了看手机上的转账记录，给左边的300万画了一个圈。",
+    "zh-TW": "從300萬到900萬，畫了個長長的箭頭。900萬圈了三遍。Minjun看了看手機上的轉帳紀錄，給左邊的300萬畫了一個圈。"
+  },
+  "envelope_loan": {
+    "ko": "군대 있을 때 빌린 돈을 언제 갚았는지, 재혁은 날짜까지 기억했다. 정작 이 종이엔 돈이 언제 들어온다는 말이 없었다.",
+    "en": "Jaehyuk remembered the exact day he’d paid Minjun back in the army. Nowhere on the napkin had he put a date for the payout.",
+    "ja": "兵隊の頃に借りた金をいつ返したか、ジェヒョクは日付まで覚えていた。なのにこの紙には、いつ金が入るのか書いてなかった。",
+    "zh-CN": "当兵时借的钱是哪天还的，Jaehyuk连日子都记得。这张纸上却没写什么时候能拿到钱。",
+    "zh-TW": "當兵時借的錢是哪天還的，Jaehyuk連日子都記得。這張紙上卻沒寫什麼時候能拿到錢。"
+  },
+  "envelope_plate": {
+    "ko": "글씨가 민준 쪽을 향하도록 냅킨을 돌려 주던 손이 생각났다. 부대 앞 백반집에서 제육 접시를 꼭 그렇게 돌려 줬다.",
+    "en": "He remembered Jaehyuk turning the napkin so Minjun could read it. He used to turn the plate of spicy pork just like that at the diner outside the base.",
+    "ja": "字がミンジュンのほうを向くように紙を回してくれた手を思い出した。部隊の前の定食屋でも、ああやって豚肉炒めの皿を回してくれた。",
+    "zh-CN": "他想起Jaehyuk把餐巾纸转过来，让字朝着他的那只手。在营区门口的小饭馆，Jaehyuk也是这么把辣炒猪肉那盘菜转过来的。",
+    "zh-TW": "他想起Jaehyuk把餐巾紙轉過來，讓字朝著他的那隻手。在營區門口的小吃店，Jaehyuk也是這麼把那盤辣炒豬肉轉過來的。"
   },
   "envelope_paid": {
-    "ko": "송금 내역에 있는 숫자와는 달랐다. 민준은 그 숫자를 두 배로도 해 보고 반으로도 나눠 봤다. 뭐라도 하나 맞아떨어졌으면 좋겠는데 그러질 않았다.",
-    "en": "It wasn't the number in his transfer history. Minjun tried doubling it, tried halving it. He wanted something, anything, to line up. Nothing did.",
-    "ja": "送金履歴の数字とは違っていた。ミンジュンはその数字を二倍にしてみたり、半分にしてみたりした。何か一つでも合えばいいのに、合わなかった。",
-    "zh-CN": "和转账记录上的数字不一样。Minjun把它乘以二，又除以二。哪怕有一个能对上也好，可就是对不上。",
-    "zh-TW": "和轉賬記錄上的數字不一樣。Minjun把它乘以二，又除以二。哪怕有一個能對上也好，可就是對不上。"
+    "ko": "300에서 900까지 길게 그은 화살표 밑에 민준이 한 줄 더 그었다. 100에서 300까지. 내가 보낸 돈이 세 배로 불어야 겨우 재혁이 처음 부른 액수가 된다.",
+    "en": "Jaehyuk had drawn a long arrow from 3 million to 9 million. Minjun added one below it, from 1 million to 3 million. His million won would have to triple just to get him to Jaehyuk’s starting figure.",
+    "ja": "３００から９００へと伸びた矢印の下に、ミンジュンはもう一本引いた。１００から３００へ。振り込んだ金が三倍になって、やっとジェヒョクが最初に書いた額だ。",
+    "zh-CN": "Jaehyuk从300万到900万画了个长箭头。Minjun在下面又画了一条，从100万到300万。他转出去的钱得翻到三倍，才够Jaehyuk开头写的那个数。",
+    "zh-TW": "Jaehyuk從300萬到900萬畫了個長箭頭。Minjun在下面又畫了一條，從100萬到300萬。他匯出去的錢得變成三倍，才有Jaehyuk一開始寫的那麼多。"
   },
   "envelope_wait": {
-    "ko": "아직 보내지 않은 돈인데도 민준은 어느 통장에서 얼마씩 꺼내야 저 액수가 되는지 금방 알아냈다. 그게 얼른 손을 씻고 싶을 만큼 싫었다.",
-    "en": "He hadn't sent the money yet, but Minjun worked out in no time which accounts he'd have to pull from, and how much from each, to make that figure. He hated it so much he wanted to go wash his hands.",
-    "ja": "まだ送ってもいない金なのに、ミンジュンはどの口座からいくらずつ出せばあの額になるか、すぐに割り出した。それが、すぐに手を洗いたくなるほど嫌だった。",
-    "zh-CN": "钱还没汇出去，Minjun却一下子就算出了从哪个账户各取多少能凑成那个数。这让他厌恶得想马上去洗手。",
-    "zh-TW": "錢還沒匯出去，Minjun卻一下子就算出了從哪個賬戶各取多少能湊成那個數。這讓他厭惡得想馬上去洗手。"
+    "ko": "300에서 900까지 화살표가 길게 그어져 있었다. 돈을 안 보냈는데도 검색창에 회사 이름을 칠 때마다 자꾸 900 쪽으로 눈이 갔다.",
+    "en": "A long arrow ran from 3 million to 9 million. He hadn’t sent a single won, but every time he typed the company name into the search box, his eyes went back to the nine.",
+    "ja": "３００から９００まで長い矢印が引いてある。一銭も振り込んでいないのに、検索欄に会社名を打ち込むたびに９００のほうに目が行った。",
+    "zh-CN": "从300万到900万，画了个长长的箭头。明明一分钱也没转，每次往搜索框里输公司名，他还是忍不住去看那个900万。",
+    "zh-TW": "從300萬到900萬，畫了個長長的箭頭。明明一毛錢也沒匯，每次在搜尋欄裡打公司名，他還是忍不住去看那個900萬。"
   },
   "envelope_end": {
-    "ko": "재혁의 이름을 검색하자 몇 년 전에 올린 동창회 사진 하나가 걸렸다. 뒷줄에 서서 두 사람 어깨에 팔을 두르고 있었다. 가운데 남자가 흰 봉투를 들고 활짝 웃었다.\n\n사진을 올린 사람의 프로필엔 작은 식당의 전화번호가 있었다. 아는 사람이냐고 묻기만 하면 된다. 설명하려면 내 이름도 대야 한다.\n\n다이얼을 누르기 전에 민준은 창문을 닫았다. 방 안에서 하는 말이 밖에까지 들릴 것 같았다.",
-    "en": "Searching Jaehyuk's name brought up a reunion photo posted a few years ago. He stood in the back row with his arms around two men's shoulders. The man in the middle was holding a white envelope and grinning.\n\nThe profile of whoever had posted it listed the number of a small restaurant. All he had to do was ask if they knew him. To explain why, he'd have to give his own name.\n\nBefore dialing, Minjun shut the window. It felt as if anything he said in the room could be heard outside.",
-    "ja": "ジェヒョクの名前を検索すると、何年か前に上げられた同窓会の写真が一枚引っかかった。後ろの列に立って、二人の肩に腕を回していた。真ん中の男が白い封筒を持って、満面の笑みを浮かべていた。\n\n写真を上げた人のプロフィールには、小さな食堂の電話番号が載っていた。知り合いかどうか訊くだけでいい。説明しようとすれば、自分の名前も名乗らなければならない。\n\nダイヤルを押す前に、ミンジュンは窓を閉めた。部屋の中で話すことが、外まで聞こえそうな気がした。",
-    "zh-CN": "搜了一下Jaehyuk的名字，跳出一张几年前发的同学会照片。他站在后排，两只手臂搭在两个人的肩上。中间的男人拿着一个白信封，笑得很开。\n\n发照片的人的主页上，留着一家小饭馆的电话。只要问一句认不认识他就行。可要解释清楚，就得报上自己的名字。\n\n拨号之前，Minjun关上了窗户。他觉得在屋里说的话，外面都听得见。",
-    "zh-TW": "搜了一下Jaehyuk的名字，跳出一張幾年前發的同學會照片。他站在後排，兩隻手臂搭在兩個人的肩上。中間的男人拿著一個白信封，笑得很開。\n\n發照片的人的主頁上，留著一家小飯館的電話。只要問一句認不認識他就行。可要解釋清楚，就得報上自己的名字。\n\n撥號之前，Minjun關上了窗戶。他覺得在屋裡說的話，外面都聽得見。"
+    "ko": "냅킨 귀퉁이에 식당 이름이 있었다. 재혁이 휴대폰으로 사진을 보여 줄 때 받아 적은 거였다. 흰 봉투를 들고 재혁 옆에서 웃던 남자.\n“여기 사장님이야. 이 형도 나한테 맡겼어. 못 믿겠으면 전화해 봐.”\n\n식당을 검색하니 같은 얼굴이 나왔다. 앞치마를 두르고 커다란 솥 앞에 서 있었다. 그 밑에 예약 전화번호가 있었다.",
+    "en": "In one corner he’d jotted down the name of a restaurant while Jaehyuk showed him a photo on his phone. A man stood beside Jaehyuk, grinning, a white envelope in his hand.\n“He owns the place. He let me handle his money too. Call him if you don’t believe me.”\n\nMinjun looked up the restaurant. There was the same man in an apron, standing over a huge pot. Below the photo was a number for reservations.",
+    "ja": "隅に食堂の名前があった。ジェヒョクがスマホで写真を見せてくれたときに書き留めたものだ。白い封筒を持って、ジェヒョクの隣で笑っていた男。\n「ここの店主。この人も俺に預けたんだよ。信じられなきゃ電話してみろよ」\n\n店を検索すると同じ顔が出てきた。エプロン姿で大鍋の前に立っていた。写真の下に予約用の電話番号があった。",
+    "zh-CN": "角上记着一家饭馆的名字。Jaehyuk拿手机给他看照片时，他顺手记了下来。一个男人拿着白信封，在Jaehyuk身边笑得很开心。\n“这就是老板。他也把钱交给我了。不信你打电话问问。”\n\n搜了搜那家饭馆，还真是那张脸。男人系着围裙站在一口大锅前。照片下面是订座电话。",
+    "zh-TW": "角落記著一家餐館的名字。Jaehyuk拿手機給他看照片時，他順手記了下來。一個男人拿著白信封，在Jaehyuk旁邊笑得很開心。\n「這就是老闆。他也把錢交給我了。不信你打電話問問。」\n\n搜了一下那家餐館，還真是那張臉。男人繫著圍裙站在一口大鍋前。照片下方是訂位電話。"
   },
   "envelope_a": {
-    "ko": "식당에 전화해서 사진 속 봉투가 뭐였는지 묻는다",
-    "en": "Call the restaurant and ask what the envelope in the photo was.",
-    "ja": "食堂に電話して、写真の封筒が何だったのか訊く",
-    "zh-CN": "打电话给饭馆，问照片里的信封是什么",
-    "zh-TW": "打電話給飯館，問照片裡的信封是什麼"
+    "ko": "식당 사장님께 재혁에게 돈을 맡긴 적이 있는지 묻는다",
+    "en": "Call the owner and ask if he gave Jaehyuk money to invest",
+    "ja": "店主に電話して、ジェヒョクにお金を預けたことがあるか聞く",
+    "zh-CN": "打电话问老板有没有托Jaehyuk投资",
+    "zh-TW": "打電話問老闆有沒有委託Jaehyuk投資"
   },
   "envelope_b": {
     "ko": "내가 재혁에게 들은 말을 종이에 옮겨 적는다",
@@ -308,18 +336,18 @@
     "zh-TW": "把從Jaehyuk那兒聽來的話抄到紙上"
   },
   "envelope_0": {
-    "ko": "전화를 받은 사람은 처음에 무슨 사진인지도 몰랐다. 찾아보겠다며 수화기를 엎어 놓고 갔다. 접시가 부딪치는 소리 사이로 주문을 두 번 받는 게 들렸다.\n\n“그거? 그날 회비 남은 건데. 다음 모임 때 술값 하라고 나한테 맡긴 거예요.” “아, 예. 제가 괜한 걸 여쭤봤네요.”\n\n“그 친구 요새 잘 지내요? 애들 다 이리 오라고 해도 걔가 한 번을 안 오네.”\n\n민준은 제가 안부 전하겠다고 하고 끊었다. 엉뚱한 사람한테 엉뚱한 걸 약속했다. 종이에 적힌 숫자는 여전히 무슨 뜻인지 몰랐다.",
-    "en": "At first the woman who answered didn't even know which photo he meant. She said she'd look and set the receiver down. Between the clatter of plates, he heard her take two orders.\n\n\"That? That was what was left of the dues that day. They left it with me to cover drinks at the next one.\" \"Oh, I see. Sorry to bother you about it.\"\n\n\"Is he doing all right these days? Everyone else comes round, but that one never shows up once.\"\n\nMinjun said he'd pass on her regards and hung up. He'd promised the wrong person the wrong thing. He still had no idea what the number on the napkin meant.",
-    "ja": "電話に出た人は、最初はどの写真のことかもわからなかった。探してみると言って受話器を伏せていった。皿のぶつかる音の合間に、注文を二回受けるのが聞こえた。\n\n「あれ？ あの日の会費の残りですよ。次の集まりの飲み代にって、私に預けていったんです」「あ、そうでしたか。余計なことを伺いました」\n\n「あの子、最近元気にしてます？ みんなこっちに来いって言っても、あの子だけは一回も来ないのよ」\n\nミンジュンは、よろしく伝えますと言って電話を切った。見当違いの人に、見当違いのことを約束してしまった。紙に書かれた数字の意味は、相変わらずわからなかった。",
-    "zh-CN": "接电话的人一开始连是哪张照片都不知道。说去找找，就把听筒扣在一边走开了。碗碟碰撞的声音里，他听见对方接了两单。\n\n“那个啊？那天会费剩下的钱。说留着下次聚会喝酒用，交给我保管的。”“啊，是这样。我问了不该问的。”\n\n“那孩子最近还好吗？大家都叫他过来，就他一次都没来过。”\n\nMinjun说会替她转达问候，挂了电话。他向不相干的人许了不相干的诺。纸上那个数字是什么意思，他还是不知道。",
-    "zh-TW": "接電話的人一開始連是哪張照片都不知道。說去找找，就把聽筒扣在一邊走開了。碗碟碰撞的聲音裡，他聽見對方接了兩單。\n\n「那個啊？那天會費剩下的錢。說留著下次聚會喝酒用，交給我保管的。」「啊，是這樣。我問了不該問的。」\n\n「那孩子最近還好嗎？大家都叫他過來，就他一次都沒來過。」\n\nMinjun說會替她轉達問候，掛了電話。他向不相干的人許了不相干的諾。紙上那個數字是什麼意思，他還是不知道。"
+    "ko": "“돈이요? 아, 동창회 총무 볼 때요?”\n\n민준이 흰 봉투 얘길 하자 사장님이 웃었다. 회식 사진을 아직도 갖고 있느냐고 했다.\n“남은 회비를 걔가 들고 있다가 다음 총무한테 넘겼어요. 사진에 내가 받는 거, 그거요. 투자는 무슨.”\n\n뒤에서 여기 공깃밥 하나요, 하는 소리가 났다. 끊기 직전에 사장님이 한마디 더 했다.\n“재혁이 요즘은 밥 잘 먹고 다녀요?”",
+    "en": "“Money? Oh, when he was treasurer for our class reunion?”\n\nThe owner laughed when Minjun mentioned the white envelope. Did Jaehyuk still have that picture from dinner?\n“He held on to the leftover dues, then handed them to the next treasurer. That’s me taking the money in the picture. Investing? No.”\n\nIn the background someone called for rice. Just before hanging up, the owner asked one more thing.\n“Has Jaehyuk been eating all right lately?”",
+    "ja": "「金ですか？　ああ、あいつが同窓会の会計をやってた頃の話？」\n\n白い封筒の話をすると、店主は笑った。まだあの飲み会の写真を持ってるのかと。\n「余った会費をあいつが預かって、次の会計に渡したんですよ。写真で私が受け取ってるのがそれ。投資だなんて、まさか」\n\n奥でご飯一つ、と声がした。電話を切る間際、店主が言い添えた。\n「ジェヒョク、最近ちゃんと飯食ってます？」",
+    "zh-CN": "“钱？哦，你说他管同学会的账那会儿？”\n\n一听白信封，老板就笑了，问Jaehyuk怎么还留着那张聚餐的照片。\n“剩下的会费先由他保管，再交给下一任管账的。照片上接钱的就是我。哪儿来的投资啊。”\n\n那头有人喊着加碗米饭。快挂电话时，老板又问了一句。\n“Jaehyuk最近有好好吃饭吗？”",
+    "zh-TW": "「錢？喔，你說他管同學會的帳那時候？」\n\n一聽到白信封，老闆就笑了，問Jaehyuk怎麼還留著那張聚餐的照片。\n「剩下的會費先由他保管，再交給下一個管帳的。照片裡接錢的就是我。哪有什麼投資。」\n\n那頭有人喊著加碗白飯。快掛電話時，老闆又問了一句。\n「Jaehyuk最近有好好吃飯嗎？」"
   },
   "envelope_1": {
-    "ko": "재혁이 설명한 대로 차례로 적어 내려가다 한 줄에서 막혔다. 누구한테서 돈을 돌려받는가. 나는 그날 그걸 안 물었나?\n\n물었다. 틀림없이 물었다. 재혁은 그때 종업원을 불러 물을 한 병 더 시켰다. 민준은 병에 붙은 상표가 어디 말인지 몰라서 휴대폰을 꺼냈고.\n\n나중에 누가 물으면 대답하긴 쉬울 것 같았다. 그때 주문했던 물이 어디서 나온 물인지는.",
-    "en": "He wrote it all down in the order Jaehyuk had explained it, then stalled on one line. Who would the money come back from? Hadn't he asked that, that day?\n\nHe had. He was sure he had. Jaehyuk had called the server over then and ordered another bottle of water. Minjun hadn't been able to tell what language was on the label, so he'd taken out his phone.\n\nIf anyone asked later, that part would be easy to answer: where the water they'd ordered had come from.",
-    "ja": "ジェヒョクが説明した順に書き下ろしていって、一行で詰まった。誰から金が戻ってくるのか。僕はあの日、それを訊かなかったのか？\n\n訊いた。間違いなく訊いた。ジェヒョクはそのとき店員を呼んで、水をもう一本頼んだ。ミンジュンはボトルのラベルがどこの言葉かわからなくて、スマホを取り出して……。\n\nあとで誰かに訊かれたら、答えるのは簡単そうだった。あのとき頼んだ水が、どこの水だったかなら。",
-    "zh-CN": "照着Jaehyuk讲的顺序一条条往下写，写到一行卡住了。钱是从谁那里收回来的？那天他没问吗？\n\n问了。肯定问了。Jaehyuk当时叫来服务员，又点了一瓶水。Minjun看不懂瓶身标签是哪国文字，掏出了手机……\n\n以后要是有人问起，这个倒好回答：那天点的水是哪里产的。",
-    "zh-TW": "照著Jaehyuk講的順序一條條往下寫，寫到一行卡住了。錢是從誰那裡收回來的？那天他沒問嗎？\n\n問了。肯定問了。Jaehyuk當時叫來服務員，又點了一瓶水。Minjun看不懂瓶身標籤是哪國文字，掏出了手機……\n\n以後要是有人問起，這個倒好回答：那天點的水是哪裡產的。"
+    "ko": "재혁이 설명한 대로 적다가 한 줄에서 막혔다. 돈을 돌려주는 게 재혁인가, 회사인가.\n\n“그럼 나중에 돈은 누가 줘?”\n\n물어봤다. 그때 재혁이 지나가던 직원을 불러 세웠다. “저희 물 한 병만 더 주세요.” 직원이 새 병을 따서 빈 잔에 물을 따라 주는 것까지 기억났다. 재혁이 뭐라고 대답했는지는 생각이 안 났다.",
+    "en": "Minjun wrote down Jaehyuk’s explanation until he got stuck. Who would pay him back, Jaehyuk or the company?\n\n“So who pays me back at the end?”\n\nHe had asked. Just then Jaehyuk had flagged down a waiter. “Could we get another bottle of water?” Minjun even remembered the waiter opening the bottle and filling the empty glass. He couldn’t remember Jaehyuk’s answer.",
+    "ja": "ジェヒョクの説明を書き出すうちに、手が止まった。金を返すのはジェヒョクか、会社か。\n\n「で、最後に金をくれるのは誰？」\n\n確かに聞いた。ちょうどそのとき、ジェヒョクが通りかかった店員を呼び止めた。「水をもう一本ください」店員が栓を抜いて空のグラスに水を注いだところまで覚えていた。ジェヒョクが何と答えたのかが思い出せなかった。",
+    "zh-CN": "照着Jaehyuk的说法往下写，Minjun忽然卡住了。到时候钱是Jaehyuk给，还是公司给？\n\n“那最后谁把钱给我？”\n\n他问过。正好那时Jaehyuk叫住了路过的服务员。“麻烦再来瓶水。”他连服务员拧开瓶盖往空杯子里倒水都记得，偏偏想不起Jaehyuk怎么回答的。",
+    "zh-TW": "照著Jaehyuk的說法往下寫，Minjun忽然卡住了。到時候錢是Jaehyuk給，還是公司給？\n\n「那最後誰把錢給我？」\n\n他問過。正好那時Jaehyuk叫住了路過的服務生。「麻煩再來瓶水。」他連服務生轉開瓶蓋往空杯子裡倒水都記得，偏偏想不起Jaehyuk怎麼回答的。"
   },
   "parcel": {
     "ko": "경비실이 없는 집으로 택배를 시키고 나면 꼭 한 번은 이 동네를 새로 익히게 됐다. 사진에 찍힌 대문 손잡이가 어느 집 것인지 찾는 데만 반 시간이었다.\n\n봉투를 건네준 사람은 이제야 가져가느냐고 했다. 민준은 허리를 두 번 굽히고 밖에 나와서야 송장을 확인했다. 받는 사람 김민준. 마지막 숫자가 번져 있었다.",
@@ -469,46 +497,46 @@
     "zh-TW": "我也是去賺錢的。一個認識很久的朋友說，有些話他不跟別人說，只跟我說。\n\n過了很久才有回覆：「我媽也是。」他看見對方在下一行又打了些什麼，又停下了。"
   },
   "bill": {
-    "ko": "카드 명세서를 내려 읽다 호텔 이름에서 멈췄다. 그날은 재혁이 샀는데. 민준은 결제 시각 옆의 작은 화살표를 눌렀다. 서울도시철도. 호텔 이름이 붙은 출구였다.",
-    "en": "Scrolling down his card statement, he stopped at the hotel's name. Jaehyuk had paid that day. Minjun tapped the little arrow next to the transaction time. Seoul Metro. The exit named after the hotel.",
-    "ja": "カードの明細を下へ読んでいって、ホテルの名前で止まった。あの日はジェヒョクがおごったのに。ミンジュンは決済時刻の横の小さな矢印を押した。ソウル交通公社。ホテルの名前がついた出口だった。",
-    "zh-CN": "往下翻信用卡账单，他在酒店的名字那儿停住了。那天明明是Jaehyuk请的客。Minjun点开付款时间旁边的小箭头。首尔交通公社。是带着那家酒店名字的出站口。",
-    "zh-TW": "往下翻信用卡賬單，他在酒店的名字那兒停住了。那天明明是Jaehyuk請的客。Minjun點開付款時間旁邊的小箭頭。首爾交通公社。是帶著那家酒店名字的出站口。"
+    "ko": "호텔에서 재혁을 만난 날 일을 시간순으로 적어 봤다. 몇 시에 만나자는 문자는 남아 있는데 몇 시에 헤어졌는지가 애매했다. 민준은 그날 밤에 탔던 지하철 기록을 찾아봤다.",
+    "en": "Minjun tried to piece together the day at the hotel in order. He still had the text setting a time to meet, but when had they parted? He checked his subway trips for that night.",
+    "ja": "ホテルでジェヒョクに会った日のことを時間順に書き出してみた。待ち合わせのメッセージは残っていたが、別れた時刻があやふやだ。その晩の地下鉄の利用履歴を開いた。",
+    "zh-CN": "Minjun想把在酒店见Jaehyuk那天的事按先后写下来。约几点见的消息还在，几点分开的却记不清了。他查了那晚的地铁乘车记录。",
+    "zh-TW": "Minjun想把在飯店見Jaehyuk那天的事照順序寫下來。約幾點見的訊息還在，幾點分開的卻記不清了。他查了那晚的地鐵搭乘紀錄。"
   },
   "bill_phone": {
-    "ko": "식당에서 부탁한 안부를 결국 전하지 못했다. 전화번호를 찾아 놓은 채 한참 망설였다. 그날 저기서 시작해서 여기까지 오는데, 사람 하나 안부 전할 틈도 없었나.",
-    "en": "In the end he never passed on the regards the woman at the restaurant had asked for. He'd looked up the number and then hesitated a long time. Starting there and getting all the way here, had there really been no moment to pass along one person's hello?",
-    "ja": "食堂で頼まれた伝言は、結局伝えられなかった。電話番号を調べたまま、しばらく迷った。あの日あそこから始まってここまで来るあいだに、人ひとりによろしくと言う暇もなかったのか。",
-    "zh-CN": "饭馆托他转达的问候，最后也没转达到。查到了电话号码，他却犹豫了很久。那天从那儿一路走到这里，难道连替人带句问候的空当都没有吗？",
-    "zh-TW": "飯館託他轉達的問候，最後也沒轉達到。查到了電話號碼，他卻猶豫了很久。那天從那兒一路走到這裡，難道連替人帶句問候的空當都沒有嗎？"
+    "ko": "‘식당 사장님도 투자.’ 여기까지 썼다가 줄을 그었다. 사장님한테 직접 들은 얘기는 동창회비였다. 민준은 문장 앞에 ‘재혁이 말로는’이라고 붙였다.",
+    "en": "“Restaurant owner invested too.” He crossed it out. The owner had told him about reunion dues. Minjun started again with “According to Jaehyuk.”",
+    "ja": "「食堂の店主も投資」。そこまで書いて線を引いた。店主本人から聞いたのは同窓会の会費の話だ。頭に「ジェヒョクの話では」と書き足した。",
+    "zh-CN": "“饭馆老板也投了钱。”写到这儿，他划掉了这句话。老板亲口说的是同学会费。Minjun在句首补上了“据Jaehyuk说”。",
+    "zh-TW": "「餐館老闆也投了錢。」寫到這裡，他劃掉了這句話。老闆親口說的是同學會費。Minjun在開頭補上「照Jaehyuk的說法」。"
   },
   "bill_water": {
-    "ko": "그날 시킨 생수 이름을 종이 한쪽에서 찾아냈다. 이름이 긴 데다 중간에 점까지 찍혀 있었다. 그걸 또 틀릴까 봐 밑에 작게 한 번 더 적어 놨다.",
-    "en": "He found the name of the bottled water they'd ordered on one corner of the paper. It was long, with a dot in the middle. Afraid he'd get it wrong again, he wrote it out once more underneath, small.",
-    "ja": "あの日頼んだミネラルウォーターの名前を、紙の隅に見つけた。名前が長いうえに、途中に点まで打ってあった。また間違えそうで、下に小さくもう一度書いておいた。",
-    "zh-CN": "他在纸的一角找到了那天点的矿泉水名字。名字很长，中间还有一个点。怕又写错，他在下面又小小地抄了一遍。",
-    "zh-TW": "他在紙的一角找到了那天點的礦泉水名字。名字很長，中間還有一個點。怕又寫錯，他在下面又小小地抄了一遍。"
+    "ko": "‘물을 한 병 더 시켰다.’ 전에 적어 둔 메모는 거기서 끝났다. 민준은 그 옆에 ‘누가 돈을 돌려주는지 물었다’고 쓰고, 대답을 적을 자리는 비워 뒀다.",
+    "en": "“Ordered another bottle of water.” That was where his notes ended. He added “Asked who would pay me back” and left room for the answer.",
+    "ja": "「水をもう一本注文した」。前に書いたメモはそこで終わっていた。横に「誰が金を返すのか聞いた」と書いて、答えの欄は空けておいた。",
+    "zh-CN": "“又点了一瓶水。”上次的笔记就记到这儿。Minjun在旁边补了一句“问了谁来还钱”，回答那栏留着没填。",
+    "zh-TW": "「又點了一瓶水。」上次的筆記就記到這裡。Minjun在旁邊補了一句「問了誰來還錢」，回答那欄留著沒填。"
   },
   "bill_share": {
-    "ko": "내가 한 얘기를 어딘가에 그대로 옮겨 적은 사람이 있다. 거기선 내 이름도 모르는 사람에게 내가 한 말이 증거가 될지도 모른다.",
-    "en": "Someone had copied down what he said, word for word, somewhere. There, his words might become evidence for people who didn't even know his name.",
-    "ja": "僕が話したことを、どこかにそのまま書き写した人がいる。そこでは、僕の名前も知らない人たちにとって、僕の言葉が証拠になるかもしれない。",
-    "zh-CN": "有人把他说的话原封不动地抄到了某个地方。在那里，对那些连他名字都不知道的人来说，他的话也许会成为证据。",
-    "zh-TW": "有人把他說的話原封不動地抄到了某個地方。在那裡，對那些連他名字都不知道的人來說，他的話也許會成為證據。"
+    "ko": "얼마 전 모르는 사람한테 그날 얘기를 하면서는 이런 것까지 구분해서 말했나. 민준은 방금 쓴 걸 처음부터 소리 내 읽어 봤다.",
+    "en": "Had he been this careful about the details when he’d told a stranger about that day? He went back to the top and read it aloud.",
+    "ja": "この前、知らない人にあの日の話をしたときも、ここまで区別して話しただろうか。書いたばかりの文を最初から声に出して読んだ。",
+    "zh-CN": "前阵子跟陌生人说起那天的事时，自己也分得这么清楚吗？Minjun从头念了一遍刚写下来的话。",
+    "zh-TW": "前陣子跟陌生人說起那天的事時，自己也分得這麼清楚嗎？Minjun從頭念了一遍剛寫下來的話。"
   },
   "bill_private": {
-    "ko": "그날 대화를 거기서 멈춘 뒤에도 한동안 낯선 번호를 못 받았다. 오늘 놓친 전화 두 통은 같은 국번으로 왔다. 검색해 보니 집 근처 세탁소였다.",
-    "en": "Even after he'd ended that conversation, for a while he couldn't bring himself to answer unknown numbers. The two calls he missed today came from the same exchange. He looked it up: the dry cleaner near his place.",
-    "ja": "あの日の会話をそこで止めてからも、しばらくは知らない番号に出られなかった。今日取れなかった二件の電話は、同じ局番からだった。検索してみると、家の近くのクリーニング店だった。",
-    "zh-CN": "那天的对话停在那里之后，有好一阵子，他都不敢接陌生号码。今天错过的两通电话来自同一个区号。查了一下，是家附近的洗衣店。",
-    "zh-TW": "那天的對話停在那裡之後，有好一陣子，他都不敢接陌生號碼。今天錯過的兩通電話來自同一個區號。查了一下，是家附近的洗衣店。"
+    "ko": "얼마 전 모르는 사람한테 그날 얘기를 하다 말을 아낀 게 다행이었다. 혼자 적는데도 벌써 두 줄이나 고쳤다.",
+    "en": "He was glad he’d kept his account short when a stranger asked about that day. Even by himself he’d already revised two lines.",
+    "ja": "この前、知らない人にあの日のことを聞かれたとき、あまりしゃべらずに済んでよかった。一人で書いていても、もう二行も直した。",
+    "zh-CN": "前阵子有个陌生人问起那天的事，幸好他没多说。自己一个人写，都已经改了两行。",
+    "zh-TW": "前陣子有個陌生人問起那天的事，幸好他沒多說。自己一個人寫，都已經改了兩行。"
   },
   "bill_end": {
-    "ko": "지하철 한 번 탄 값은 따로 표시해 두지 않았다. 나중에 이달에 얼마가 들었는지 계산해 보더라도, 적어도 이건 내가 타고 다닌 값이니까.",
-    "en": "He didn't mark the subway fare separately. Even when he added up what the month had cost, at least this one was a ride he'd taken himself.",
-    "ja": "地下鉄一回分の運賃は、別に印をつけなかった。あとで今月いくらかかったか計算するにしても、少なくともこれは、僕が自分で乗った分なのだから。",
-    "zh-CN": "坐一趟地铁的钱，他没有单独标出来。以后就算要算这个月花了多少，至少这一笔，是他自己坐车的钱。",
-    "zh-TW": "坐一趟地鐵的錢，他沒有單獨標出來。以後就算要算這個月花了多少，至少這一筆，是他自己坐車的錢。"
+    "ko": "맨 위에 적어 둔 ‘헤어진 시각’도 지웠다. ‘개찰구를 지난 시각.’",
+    "en": "He crossed out “Time we parted” at the top, too. “Time I went through the turnstile.”",
+    "ja": "一番上の「別れた時刻」も消した。「改札を通った時刻」。",
+    "zh-CN": "最上面那句“分开的时间”也擦了，改成“过闸机的时间”。",
+    "zh-TW": "最上面那句「分開的時間」也擦了，改成「過閘門的時間」。"
   },
   "memory_photo": {
     "ko": "그날 사진은 아직 있다. 확대하면 둘 다 눈을 감고 웃고 있다. 재혁의 이름이 신문에 실린 뒤에도 지우지 못한 게 있다.",
@@ -880,6 +908,20 @@
     "ja": "地元の掲示板からメッセージが来た。数日前にコシウォンの部屋を載せていた人だった。今度は写真が三枚。小さな机が一つ、壁に折りたたんで付けたベッド、床に斜めに置かれたメジャー。\n\n『あのドア、開きますか？』\n\nベッドを壁に収めれば、部屋のドアは開いた。机の前の椅子を引き出すと、半分しか開かなかった。ベッドを下ろしたまま椅子を出すことがあるだろうかと思ってから、じゃあ鞄はどこに置くんだと思った。\n\nミンジュンは写真を横に回した。照明が映り込んだ鏡の片隅に玄関が見えた。靴を履く前に、背中が取っ手に当たりそうだった。",
     "zh-CN": "老家论坛上来了一条私信。是前几天发考试院房间照片的那个人。这次有三张照片：一张小书桌，一张折起来贴在墙上的床，一把斜放在地上的卷尺。\n\n“那扇门能打开吗？”\n\n把床收进墙里，房门能开。把书桌前的椅子拉出来，门就只能开一半。他心想，床放下来的时候还会把椅子拉出来吗？接着又想，那包放哪儿？\n\nMinjun把照片转了个方向。映着灯光的镜子一角，照出了门口。鞋还没穿上，背就要撞到门把手了。",
     "zh-TW": "老家論壇上來了一條私信。是前幾天發考試院房間照片的那個人。這次有三張照片：一張小書桌，一張折起來貼在牆上的床，一把斜放在地上的捲尺。\n\n「那扇門能開啟嗎？」\n\n把床收進牆裡，房門能開。把書桌前的椅子拉出來，門就只能開一半。他心想，床放下來的時候還會把椅子拉出來嗎？接著又想，那包放哪兒？\n\nMinjun把照片轉了個方向。映著燈光的鏡子一角，照出了門口。鞋還沒穿上，背就要撞到門把手了。"
+  },
+  "door_key": {
+    "ko": "반장이 기억해 낸 그 봉투에는 서울 집 열쇠를 가져오라고만 써 놨다. 열쇠를 돌리면 문이 어디까지 열릴지는 생각도 안 해 봤다.",
+    "en": "All he’d written on the envelope his class president remembered was to bring his key. It had never occurred to him to ask how far the door would open.",
+    "ja": "学級委員が覚えていたあの封筒には、ソウルの家の鍵を持ってこいとだけ書いた。鍵を回して、ドアがどこまで開くかなんて考えもしなかった。",
+    "zh-CN": "班长记得的那个信封上，他只写了要带首尔的家门钥匙。转动钥匙以后，门能开多大，他想都没想过。",
+    "zh-TW": "班長記得的那個信封上，他只寫著要帶首爾的家門鑰匙。轉動鑰匙以後，門能開多大，他想都沒想過。"
+  },
+  "door_tape": {
+    "ko": "“우리 집에서 자야지.” 졸업식 영상에서 큰소리치던 자기 목소리가 들리는 것 같았다. 사진 속 침대를 내리면 방문이 어디까지 열릴까.",
+    "en": "“At my place.” He could almost hear himself boasting in the graduation video. How far would that door open with the bed down?",
+    "ja": "「うちで寝るよ」。卒業式の動画で大口をたたいていた自分の声が聞こえた気がした。写真のベッドを下ろすとドアはどこまで開くだろう。",
+    "zh-CN": "“睡我家啊。”耳边仿佛又响起毕业视频里自己夸口的声音。照片里的床放下来，门还能开多大？",
+    "zh-TW": "「睡我家啊。」耳邊彷彿又響起畢業影片裡自己誇口的聲音。照片裡的床放下來，門還能開多大？"
   },
   "door_visit": {
     "ko": "직접 가서 봐 주겠다고 한 뒤로 줄자를 하나 빌렸다. 가슴팍에 대고 어깨너비를 재다가 어이없어서 웃었다. 내가 들어가 산다고 했나. 방을 보러 가도 이 사람 몸집만큼은 대신할 수 없었다.",
@@ -2023,32 +2065,95 @@
     "zh-TW": "聽說兩個店員第一次碰面，其實是在店外。"
   },
   "window": {
-    "ko": "은행 번호표에 찍힌 대기 인원이 하나 줄었다가 도로 늘어났다. 차례를 놓친 손님이 와서 종이를 흔들자 직원이 먼저 앉으라고 했다.\n\n민준은 옆 의자에 내려놨던 가방을 다시 무릎에 올렸다. 여기 들어온 순서로는 내가 세 번째인데 번호로는 아홉 번째였다. 나보다 일찍 점심을 먹고 온 사람이 이렇게 많았다.",
-    "en": "The waiting count on the bank ticket dropped by one, then went back up. A customer who'd missed their turn came over waving the slip, and the teller told them to sit down first.\n\nMinjun moved his bag from the next chair back onto his lap. By order of arrival he was third; by number, ninth. That many people had finished lunch earlier than he had.",
-    "ja": "銀行の番号札に表示された待ち人数が一人減って、また増えた。順番を逃した客が来て紙を振ると、行員が先にお座りくださいと言った。\n\nミンジュンは隣の椅子に置いていた鞄を、また膝に載せた。ここに入った順なら僕は三番目なのに、番号では九番目だった。僕より早く昼ご飯を済ませてきた人がこんなにいた。",
-    "zh-CN": "银行号码牌上显示的等候人数少了一个，又多了回来。一位错过叫号的客人过来晃着号码纸，柜员让他先坐下。\n\nMinjun把放在旁边椅子上的包又抱回腿上。按进门的先后他是第三个，按号码却是第九个。比他先吃完午饭过来的人，原来有这么多。",
-    "zh-TW": "銀行號碼牌上顯示的等候人數少了一個，又多了回來。一位錯過叫號的客人過來晃著號碼紙，櫃員讓他先坐下。\n\nMinjun把放在旁邊椅子上的包又抱回腿上。按進門的先後他是第三個，按號碼卻是第九個。比他先吃完午飯過來的人，原來有這麼多。"
+    "ko": "은행에서 뽑은 번호표는 84번이었다. 전광판에 83번이 뜨자 민준은 가방을 무릎에 올렸다. 옆자리 손님이 일어나고 나서도 번호표를 두 번 더 들여다봤다.",
+    "en": "Minjun had drawn number 84 at the bank. When 83 lit up on the board, he pulled his bag onto his lap. He checked his ticket twice more after the man beside him got up.",
+    "ja": "銀行で引いた番号札は８４番だった。表示板に８３番が出ると、ミンジュンはかばんを膝に載せた。隣の客が立ってからも、二度、手元の番号を確かめた。",
+    "zh-CN": "Minjun在银行取到的是84号。屏幕上跳出83号，他把包抱到了膝盖上。旁边的人都起身了，他又看了两遍手里的号码。",
+    "zh-TW": "Minjun在銀行抽到的是84號。螢幕跳出83號，他把包抱到膝蓋上。旁邊的人都起身了，他又看了兩遍手裡的號碼。"
+  },
+  "window_full": {
+    "ko": "재혁이 달라는 대로 300만 원을 다 보낸 날의 거래 내역을 뽑으러 왔다. 이체 버튼을 누를 땐 900만 원을 받으면 뭘 할지부터 생각했다.",
+    "en": "He’d come for a statement covering the day he’d sent the full 3 million won Jaehyuk had asked for. While pressing Send he’d been busy spending the 9 million in his head.",
+    "ja": "ジェヒョクに言われたとおり３００万ウォンを全額送った日の明細を出しに来た。振込ボタンを押すときは、９００万ウォンが入ったら何に使うかを考えていた。",
+    "zh-CN": "他来打印转账那天的明细。Jaehyuk开口要300万韩元，他一分没少地转了过去。按下转账键时，他想的已经是拿到900万要怎么花了。",
+    "zh-TW": "他來印轉帳那天的明細。Jaehyuk開口要300萬韓元，他一毛不少地匯了過去。按下轉帳鍵時，他想的已經是拿到900萬要怎麼花了。"
+  },
+  "window_refund": {
+    "ko": "급한 일이 생겼다고 둘러대서 일부는 돌려받았다. 그 돈이 들어온 날까지 한 장에 나오게 뽑을 수 있을까.",
+    "en": "He’d pleaded an emergency and got some of it back. Could he get both dates on the same sheet?",
+    "ja": "急用だと言っていくらかは取り戻した。返金があった日まで一枚に収まるだろうか。",
+    "zh-CN": "他借口急用，要回了一部分。不知道能不能把退款那天的记录也印在同一张纸上。",
+    "zh-TW": "他藉口急用，要回了一部分。不知道能不能把退款那天的紀錄也印在同一張紙上。"
+  },
+  "window_defend": {
+    "ko": "현수한텐 재혁이가 그럴 리 없다고 했다. 은행에 와 있다는 말을 하려니 또 그 얘기부터 해야 할 것 같았다.",
+    "en": "He’d told Hyunsu that Jaehyuk would never do such a thing. How was he going to explain what he was doing at the bank now?",
+    "ja": "ヒョンスにはジェヒョクがそんなことするはずがないと言った。今、銀行にいると言ったら、またあの話になる。",
+    "zh-CN": "他跟Hyunsu说过Jaehyuk不可能干那种事。现在说自己在银行，又得从那句话说起了。",
+    "zh-TW": "他跟Hyunsu說過Jaehyuk不可能幹那種事。現在說自己在銀行，又得從那句話說起了。"
+  },
+  "window_link": {
+    "ko": "현수랑 같이 찾아본 글에는 돈을 보낸 날짜가 적혀 있었다. 민준은 자기 날짜도 옆에 적어 볼 참이었다.",
+    "en": "The posts he and Hyunsu had found listed transfer dates. He meant to put his own alongside them.",
+    "ja": "ヒョンスと一緒に探した書き込みには、振り込んだ日が書いてあった。自分の日付も横に書き込むつもりだった。",
+    "zh-CN": "他和Hyunsu查到的帖子里写着转账日期。他想把自己的也写在旁边比一比。",
+    "zh-TW": "他和Hyunsu查到的貼文裡寫著匯款日期。他想把自己的也寫在旁邊比一比。"
+  },
+  "window_phone": {
+    "ko": "식당 사장님은 그 봉투에 든 돈이 동창회비였다고 했다. 내 돈은 누구 이름으로 들어갔더라.",
+    "en": "The restaurant owner had said that envelope held reunion dues. Whose name had been on Minjun’s transfer?",
+    "ja": "食堂の店主はあの封筒の中身は同窓会の会費だと言っていた。自分の振込先の名義は誰だったっけ。",
+    "zh-CN": "饭馆老板说信封里装的是同学会费。他自己转的那笔钱，收款人叫什么来着？",
+    "zh-TW": "餐館老闆說信封裡裝的是同學會費。他自己匯的那筆錢，收款人叫什麼來著？"
+  },
+  "window_notes": {
+    "ko": "누가 돌려주느냐고 물었을 때 재혁이 뭐라고 했는지는 아직도 기억이 안 났다. 돈을 받은 쪽 이름부터 확인해 보자.",
+    "en": "He still couldn’t recall what Jaehyuk had said about who would pay him back. He could at least check the name on the receiving account.",
+    "ja": "誰が返すのか聞いたときのジェヒョクの答えは、今も思い出せなかった。まず振込先の名義を確かめよう。",
+    "zh-CN": "他还是想不起问到谁来还钱时Jaehyuk说了什么。先核对一下收款人的名字吧。",
+    "zh-TW": "他還是想不起問到誰來還錢時Jaehyuk說了什麼。先核對一下收款人的名字吧。"
+  },
+  "window_machine": {
+    "ko": "“84번 손님.”\n\n민준이 거래 내역을 뽑고 싶다고 하자 직원이 창구 옆 기계까지 데려다줬다. “사용법 알려 드릴까요?”",
+    "en": "“Number 84.”\n\nWhen Minjun asked for a statement, the clerk took him to the machine beside the counter. “Would you like me to walk you through it?”",
+    "ja": "「８４番のお客様」\n\n明細を出したいと言うと、行員が窓口の隣の端末まで案内してくれた。「使い方をご説明しましょうか」",
+    "zh-CN": "“84号。”\n\nMinjun说想打印交易明细，柜员领他到了柜台旁的机器前。“要我教您怎么操作吗？”",
+    "zh-TW": "「84號。」\n\nMinjun說想印交易明細，行員領他到了櫃檯旁的機器前。「需要我教您怎麼操作嗎？」"
+  },
+  "window_expenses": {
+    "ko": "지난달 내역이 두 장 나왔다. 민준은 편의점 이름이 몇 번이나 나오나 세다가 뒷장까지 넘겨 봤다. 같은 날 두 번씩 간 적도 있었다.",
+    "en": "Last month’s statement ran to two pages. He counted the convenience store entries, turning the page to keep going. Some days he’d gone twice.",
+    "ja": "先月の明細は二枚あった。コンビニの名前を数えて二枚目をめくった。一日に二度行った日もあった。",
+    "zh-CN": "上个月的明细打了两张。Minjun数着便利店的名字，翻到了第二张。有时一天就去了两趟。",
+    "zh-TW": "上個月的明細印了兩張。Minjun數著便利商店的名字，翻到了第二張。有時一天就去了兩趟。"
+  },
+  "window_copy": {
+    "ko": "민준은 이체 내역이 적힌 줄에 번호표를 대고 받는 사람 이름부터 금액까지 천천히 읽었다. 종이를 접을 때도 그 줄은 접히지 않게 했다.",
+    "en": "He lined up the ticket under the transfer and read slowly from the recipient’s name to the amount. He folded the statement carefully, keeping the crease off that line.",
+    "ja": "振込の行に番号札を当て、受取人の名前から金額までゆっくり読んだ。紙を折るときもその行に折り目がつかないようにした。",
+    "zh-CN": "Minjun把号码纸对在转账那一行下面，从收款人姓名一路读到金额。折起明细时，还特意避开了那一行。",
+    "zh-TW": "Minjun把號碼紙對在匯款那一行下面，從收款人姓名一路讀到金額。摺起明細時，還特地避開了那一行。"
   },
   "window_paid": {
-    "ko": "송금했던 날을 출력해서 갖고 있고 싶었다. 휴대폰 화면에선 보낸 돈이 얼마든 다 똑같은 한 줄이었다. 화면을 올리면 그날 저녁 편의점에서 쓴 돈에 가려졌다. 꼭 숨겨 둔 것 같았다.",
-    "en": "He wanted a printout of the day he'd made the transfer. On his phone screen, whatever the amount, it was just one more line. Scroll up and it disappeared under what he'd spent at the convenience store that evening. As if he had hidden it.",
-    "ja": "送金した日を印刷して持っていたかった。スマホの画面では、送った金額がいくらでも、同じ一行にすぎなかった。画面を上げると、その日の夜にコンビニで使った金に隠れた。まるで隠しておいたみたいだった。",
-    "zh-CN": "他想把汇款那天的记录打印出来留着。在手机屏幕上，不管汇了多少钱，都只是一模一样的一行。往上一划，就被那天晚上在便利店花的钱盖住了，像是故意藏起来似的。",
-    "zh-TW": "他想把匯款那天的記錄列印出來留著。在手機螢幕上，不管匯了多少錢，都只是一模一樣的一行。往上一劃，就被那天晚上在便利商店花的錢蓋住了，像是故意藏起來似的。"
+    "ko": "100만 원을 보낸 날의 거래 내역을 뽑으러 왔다. ‘100만 원만.’ 재혁한테 그렇게 말해 놓고 나니 돌아오는 내내 200만 원을 아낀 기분이었다.",
+    "en": "He’d come for a statement covering the day he’d sent a million won. “Just a million.” After saying that to Jaehyuk, he’d spent the whole ride home feeling as if he’d saved two million.",
+    "ja": "１００万ウォンを送った日の明細を出しに来た。「１００万ウォンだけな」。ジェヒョクにそう言った帰り道はずっと、２００万ウォン得した気分だった。",
+    "zh-CN": "他来打印转出100万韩元那天的明细。“我只转100万。”跟Jaehyuk说完这话，回去的一路上，他都觉得自己省下了200万。",
+    "zh-TW": "他來印匯出100萬韓元那天的明細。「我只匯100萬。」跟Jaehyuk說完這句話，回去的一路上，他都覺得自己省下了200萬。"
   },
   "window_wait": {
-    "ko": "아직 돈을 보내지도 않았는데 송금 한도부터 확인하러 왔다. 이번 주까지라고 한 재혁이 말이 마음에 걸렸다. 다 알아보고 안 한다고 하는 것과 못 보내는 건 다르니까.",
-    "en": "He hadn't even sent the money yet, and here he was checking his transfer limit. Jaehyuk's by the end of this week was weighing on him. Deciding not to after looking into everything was one thing; not being able to send it was another.",
-    "ja": "まだ送金もしていないのに、送金限度額から確かめに来た。今週中だと言ったジェヒョクの言葉が引っかかっていた。全部調べたうえでやらないと言うのと、送れないのとは違うから。",
-    "zh-CN": "钱还没汇，他倒先来查汇款限额了。Jaehyuk那句“这周之内”让他放不下。打听清楚了再说不干，和汇不出去，是两回事。",
-    "zh-TW": "錢還沒匯，他倒先來查匯款限額了。Jaehyuk那句「這周之內」讓他放不下。打聽清楚了再說不幹，和匯不出去，是兩回事。"
+    "ko": "“월급 모아서 언제 가?”\n\n재혁한테 돈은 안 보냈는데 그 말은 자꾸 생각났다. 재혁이 넣으라던 300만 원이면 서울에서 몇 달을 살 수 있을까. 지난달에 어디에 얼마를 썼는지 뽑아 볼 생각이었다.",
+    "en": "“How long is it going to take you to get there on a salary?”\n\nHe hadn’t sent Jaehyuk any money. The question still bothered him. How many months in Seoul would that 3 million won cover? He wanted a printout of last month’s spending.",
+    "ja": "「給料を貯めてたら、いつになったら行けるんだよ」\n\n金は送らなかったのに、ジェヒョクの言葉が耳に残った。あの３００万ウォンがあればソウルで何か月暮らせるか。先月、何にいくら使ったか明細を出してみるつもりだった。",
+    "zh-CN": "“光靠攒工资，你什么时候才能搬去江南？”\n\n钱没转，这句话却总在耳边响。Jaehyuk让他投的300万韩元，在首尔够过几个月？他想把上个月的开销打出来看看。",
+    "zh-TW": "「光靠存薪水，你什麼時候才能搬去江南？」\n\n錢沒匯，這句話卻一直在耳邊響。Jaehyuk要他投的300萬韓元，在首爾夠過幾個月？他想把上個月的開銷印出來看看。"
   },
   "window_end": {
-    "ko": "앞줄에서 아이가 울었다. 엄마가 대기표를 뽑아 오랬는데 다른 걸 뽑았단다. 종이 끝을 물고 막 우는 애를 직원이 데리고 와서 번호를 바꿔 줬다.\n\n민준은 그 아이 뒤에서 은행에 처음 온 날을 생각했다. 용돈을 모아 백 원짜리로 가득 찬 돼지를 가져갔는데 창구에서 저금통을 도로 밀어 줬다. 갈라서 갖고 와야지.\n\n되도록 티 안 나게 배를 따려고 집에서 칼을 들고 씨름하는 동안, 아버지는 뚜껑을 열면 될 걸 왜 그걸 째느냐고 하셨다. 돼지 코가 돌아갔다. 그걸 나는 몇 년을 키우면서도 몰랐다.\n\n그날 받은 통장엔 내가 가져간 도장이 잘못 찍혀 있었다. 김민준이 아니라 김민주. 아버지는 도장집까지 아이 손을 끌고 가서 주인더러 돈을 더 받으셔도 좋으니까 아들 이름을 끝까지 다 넣어 달라고 했다.\n\n그때 마음 같아서는 은행에 다시는 아버지랑 같이 안 오고 싶었다. 이제 혼자서도 다 할 수 있다고 집에 갈 때까지 열댓 번은 얘기했다.\n\n호출음이 났다. 민준이 일어났다. 직원이 무슨 일로 오셨느냐고 물었다. 준비했던 말을 하자 기계 쪽을 가리키며 혹시 도와드릴까요, 했다.",
-    "en": "In the row ahead, a child was crying. Her mother had told her to take a ticket and she'd taken the wrong one. A teller brought over the little girl, who was sobbing with the end of the paper in her mouth, and swapped her number.\n\nSitting behind her, Minjun thought of his first day at a bank. He'd brought a piggy bank stuffed with hundred-won coins from saving his allowance, and the teller had pushed it back across the counter. You have to break it open and bring the coins.\n\nWhile he wrestled with a knife at home, trying to slit the belly as neatly as he could, his father asked why he was cutting it when the lid came off. The pig's nose twisted open. He'd kept that pig for years and never known.\n\nThe bankbook he got that day had been stamped wrong with the seal he'd brought. Not Kim Minjun but Kim Minju. His father dragged the boy by the hand all the way to the seal maker's and told the owner to charge more if he had to, but to carve his son's whole name.\n\nAt the time, he'd wanted never to come to a bank with his father again. He'd said a dozen times on the way home that he could do it all by himself now.\n\nThe chime sounded. Minjun stood. The teller asked what she could help with. When he said what he'd prepared, she pointed to the machine and asked if he'd like some help.",
-    "ja": "前の列で子どもが泣いていた。母親に番号札を取ってくるよう言われたのに、別のものを取ってしまったのだという。紙の端をくわえて泣きじゃくる子を、行員が連れてきて番号を替えてやった。\n\nミンジュンはその子の後ろで、初めて銀行に来た日のことを思い出した。小遣いを貯めた百ウォン玉でいっぱいの豚の貯金箱を持っていったら、窓口で押し返された。割って持ってこないと。\n\nなるべく目立たないように腹を切ろうと家で包丁と格闘していると、父が、ふたを開ければいいのになんで切るんだと言った。豚の鼻が回って開いた。それを僕は、何年も育てながら知らなかった。\n\nその日もらった通帳には、持っていった印鑑が間違って押されていた。キム・ミンジュンではなく、キム・ミンジュ。父は子どもの手を引いてはんこ屋まで行き、料金は多めに取ってもいいから、息子の名前を最後まで全部入れてくれと店主に言った。\n\nあのときの気持ちでは、もう二度と父と銀行には来たくなかった。もう一人で全部できると、家に着くまで十何回も言った。\n\n呼び出し音が鳴った。ミンジュンは立ち上がった。行員がどんなご用件ですかと訊いた。用意してきたことを話すと、機械のほうを指して、よろしければお手伝いしましょうか、と言った。",
-    "zh-CN": "前排有个孩子在哭。妈妈让她去取号，她取错了。柜员把咬着纸角哭得抽抽搭搭的孩子领过来，给她换了号。\n\nMinjun坐在那孩子后面，想起了第一次来银行的那天。他攒零花钱攒了满满一猪存钱罐的一百韩元硬币，抱去柜台，却被推了回来：得砸开带过来。\n\n他在家拿着刀，想尽量不留痕迹地剖开猪肚子，跟它较了半天劲，父亲说，拧开盖子不就行了，割它干什么。猪鼻子一转，开了。这个罐子他养了好几年，竟一直不知道。\n\n那天拿到的存折上，他带去的印章盖错了。不是Kim Minjun，是Kim Minju。父亲拉着孩子的手一直走到刻章店，对老板说，多收点钱也行，把儿子的名字一个字不落地刻全。\n\n当时他心里想的是，再也不要跟父亲一起来银行了。回家路上说了十几遍，以后自己一个人什么都能办。\n\n叫号声响了。Minjun站起来。柜员问他办什么业务。他把准备好的话说了，柜员指了指机器，问要不要帮他操作。",
-    "zh-TW": "前排有個孩子在哭。媽媽讓她去取號，她取錯了。櫃員把咬著紙角哭得抽抽搭搭的孩子領過來，給她換了號。\n\nMinjun坐在那孩子後面，想起了第一次來銀行的那天。他攢零花錢攢了滿滿一豬存錢罐的一百韓元硬幣，抱去櫃檯，卻被推了回來：得砸開帶過來。\n\n他在家拿著刀，想盡量不留痕跡地剖開豬肚子，跟它較了半天勁，父親說，擰開蓋子不就行了，割它幹什麼。豬鼻子一轉，開了。這個罐子他養了好幾年，竟一直不知道。\n\n那天拿到的存摺上，他帶去的印章蓋錯了。不是Kim Minjun，是Kim Minju。父親拉著孩子的手一直走到刻章店，對老闆說，多收點錢也行，把兒子的名字一個字不落地刻全。\n\n當時他心裡想的是，再也不要跟父親一起來銀行了。回家路上說了十幾遍，以後自己一個人什麼都能辦。\n\n叫號聲響了。Minjun站起來。櫃員問他辦什麼業務。他把準備好的話說了，櫃員指了指機器，問要不要幫他操作。"
+    "ko": "앞줄에 앉은 아이가 엄마 손에서 번호표를 빼내 자기 주머니에 쏙 넣었다.\n\n민준도 처음 은행에 왔을 때 아버지한테서 도장을 뺏어 들었다. 창구에 내밀기 전에 손바닥에 한번 찍어 봤다. 김민주. 끝에 니은이 없었다.\n\n아버지는 곧장 도장집으로 돌아갔다. “돈 더 드릴 테니까 우리 아들 이름 끝까지 좀 넣어 주소.” 민준은 오는 내내 혼자 할 수 있다고 투덜댔다. 손바닥에 찍힌 이름 끝에 볼펜으로 니은을 그려 넣으면서.",
+    "en": "A child in the front row slipped the ticket out of his mother’s hand and into his pocket.\n\nOn his first trip to the bank Minjun had taken his seal from his father and tested it on his palm. Kim Minju. The last consonant of his name was missing.\n\nHis father had marched straight back to the seal maker. “I’ll pay extra. Just get my boy’s whole name on there, will you?” All the way back Minjun had grumbled that he could do it himself, drawing in the missing letter on his palm with a pen.",
+    "ja": "前の席の子が母親の手から番号札を抜き取って、自分のポケットにしまった。\n\nミンジュンも初めて銀行に来たとき、父の手から印鑑を取って手のひらに押してみた。キム・ミンジュ。最後の一文字が足りなかった。\n\n父はすぐにはんこ屋に引き返した。「金なら余計に払うから、息子の名前、最後まで入れてやってよ」帰り道、ミンジュンは手のひらにペンで足りない字を足しながら、一人でできるのにとぶつぶつ言った。",
+    "zh-CN": "前排的小孩从妈妈手里抽走号码纸，塞进了自己的口袋。\n\nMinjun头一回去银行，也从爸爸手里抢过印章，在手心试着盖了一下。Kim Minju。名字最后少了个辅音。\n\n爸爸转头就回了刻章店。“钱我多给点，麻烦把我儿子的名字刻全吧。”回来的路上，Minjun一边嘟囔着自己能行，一边用圆珠笔在手心补上了最后一笔。",
+    "zh-TW": "前排的小孩從媽媽手裡抽走號碼紙，塞進了自己的口袋。\n\nMinjun頭一回去銀行，也從爸爸手裡搶過印章，在手心試著蓋了一下。Kim Minju。名字最後少了個子音。\n\n爸爸掉頭就回了刻印店。「錢我多給一點，麻煩把我兒子的名字刻完整吧。」回來的路上，Minjun一邊嘀咕著自己可以，一邊用原子筆在手心補上了最後一筆。"
   },
   "window_a": {
     "ko": "처음부터 옆에서 같이 봐 달라고 부탁한다",
@@ -2065,18 +2170,18 @@
     "zh-TW": "說先自己試，卡住了再叫她"
   },
   "window_0": {
-    "ko": "처음 두 화면은 다 아는 거였다. 직원도 그걸 아는지 가만히 서 있다가 민준이 세 번째 화면에서 망설이자 조금만 오른쪽으로 보라고 했다. 거기, 다음 장으로 가는 표시가 있었다.\n\n“이거 다른 분들도 많이 못 찾으세요?” “제가 처음에 이걸 못 찾아서 여기 서 있는 거예요.”\n\n민준이 웃었다. 직원이 고개를 끄덕였다. 점심 먹고 들어온 다음부터 여기서만 여덟 번째 같은 얘기를 해 주는 중이란다.",
-    "en": "The first two screens he already knew. The teller seemed to know it too and just stood there, and when Minjun hesitated on the third, she told him to look a little to the right. There it was, the arrow to the next page.\n\n\"Do a lot of people miss this?\" \"I couldn't find it myself at first. That's why I'm standing here.\"\n\nMinjun laughed. The teller nodded. Since coming back from lunch, she said, she'd explained the same thing eight times at this machine alone.",
-    "ja": "最初の二画面は、全部知っていることだった。行員もそれがわかっているのか黙って立っていて、ミンジュンが三つ目の画面で迷うと、もう少し右を見てくださいと言った。そこに、次のページへ進む印があった。\n\n「これ、他の人もよく見つけられないんですか？」「私が最初にこれを見つけられなかったから、ここに立ってるんです」\n\nミンジュンは笑った。行員がうなずいた。昼休みから戻ってきてから、ここだけで同じ話をするのは八回目だという。",
-    "zh-CN": "前两个画面都是他会的。柜员好像也看出来了，只是静静站着，等Minjun在第三个画面犹豫时，才让他往右边看一点。那里有一个翻到下一页的标志。\n\n“这个别人也常找不到吗？”“我当初就是找不到它，才站在这里的。”\n\nMinjun笑了。柜员点点头。说她吃完午饭回来，光在这台机器前就已经讲了八遍同样的话。",
-    "zh-TW": "前兩個畫面都是他會的。櫃員好像也看出來了，只是靜靜站著，等Minjun在第三個畫面猶豫時，才讓他往右邊看一點。那裡有一個翻到下一頁的標誌。\n\n「這個別人也常找不到嗎？」「我當初就是找不到它，才站在這裡的。」\n\nMinjun笑了。櫃員點點頭。說她吃完午飯回來，光在這臺機器前就已經講了八遍同樣的話。"
+    "ko": "“여기서부터 한번 해 보세요.”\n\n직원은 손가락으로 짚어만 줬다. 민준이 세 번째 화면에서 멈추자 손가락이 오른쪽으로 조금 움직였다. 그제야 다음 장으로 넘어가는 화살표가 보였다.\n\n“제가 누를 때까지 기다려 주시네요.”\n“다음엔 저 없어도 하셔야죠.”",
+    "en": "“Start here.”\n\nThe clerk pointed and let him do the tapping. When he hesitated on the third screen, her finger moved a little to the right. Only then did he see the arrow for the next page.\n\n“You wait for me to press it every time.”\n“So you can do it on your own next time.”",
+    "ja": "「ここからやってみてください」\n\n行員は指で示すだけだった。三つ目の画面で迷うと、指が少し右に動いた。そこでやっと次のページへの矢印が見えた。\n\n「僕が押すのを待ってくれるんですね」\n「今度はお一人でもできるように」",
+    "zh-CN": "“从这里开始试试。”\n\n柜员只用手指给他看。到第三个画面他停住了，手指稍稍往右移，他才看到翻页的箭头。\n\n“每次都等我自己按啊。”\n“这样您下回一个人来也会用了。”",
+    "zh-TW": "「從這裡開始試試。」\n\n行員只用手指給他看。到第三個畫面他停住了，手指稍稍往右移，他才看到翻頁的箭頭。\n\n「每次都等我自己按啊。」\n「這樣您下回自己來也會用了。」"
   },
   "window_1": {
-    "ko": "마지막에 기계에서 종이가 반 뼘쯤 나왔다. 민준은 누가 볼까 봐 재빨리 손으로 가렸다. 당겨도 안 나왔다. 다시 당기니까 기계가 삑삑 울었다.\n\n직원이 다가와 아래 뚜껑을 열더니 종이를 한 뭉치 꺼냈다. “앞에서 이만큼 안 가져가셨어요. 그 위에 겹쳤네.”\n\n민준은 제 종이만 받았다. 뒤에 선 사람은 팔짱을 끼고 있었다. 아까 기다리던 내가 저런 얼굴이었겠다.",
-    "en": "At the end, the machine pushed out half a hand's length of paper. Afraid someone would see, Minjun quickly covered it. He pulled; it wouldn't come. When he pulled again, the machine beeped.\n\nThe teller came over, opened the panel underneath, and took out a wad of paper. \"The people before you didn't take this much. It piled up on top.\"\n\nMinjun took only his own. The person behind him stood with arms folded. That must have been his own face, earlier, waiting.",
-    "ja": "最後に、機械から紙が手のひら半分ほど出てきた。ミンジュンは誰かに見られる気がして、急いで手で隠した。引っぱっても出てこなかった。もう一度引くと、機械がピーピー鳴った。\n\n行員が来て下のふたを開け、紙の束を取り出した。「前の方がこれだけ持っていかなかったんですね。その上に重なってたんです」\n\nミンジュンは自分の紙だけを受け取った。後ろに並んだ人が腕を組んでいた。さっき待っていた僕も、ああいう顔をしていたのだろう。",
-    "zh-CN": "最后，机器吐出半拃长的纸。Minjun怕被人看见，赶紧用手捂住。往外拽，拽不出来。再拽，机器嘀嘀叫了起来。\n\n柜员走过来，打开下面的盖子，掏出一沓纸。“前面的人有这么多没拿走。叠在上面了。”\n\nMinjun只拿了自己那张。排在后面的人抱着胳膊。刚才他等着的时候，大概也是那副表情。",
-    "zh-TW": "最後，機器吐出半拃長的紙。Minjun怕被人看見，趕緊用手捂住。往外拽，拽不出來。再拽，機器嘀嘀叫了起來。\n\n櫃員走過來，開啟下面的蓋子，掏出一沓紙。「前面的人有這麼多沒拿走。疊在上面了。」\n\nMinjun只拿了自己那張。排在後面的人抱著胳膊。剛才他等著的時候，大概也是那副表情。"
+    "ko": "혼자서 인쇄 버튼까지 찾았다. 누르려다 보니 화면 맨 위에 오늘 날짜가 두 번 적혀 있었다. 시작일도 오늘, 마지막 날도 오늘.\n\n뒤를 보니 직원은 벌써 다른 손님을 안내하고 있었다. 민준은 한 화면씩 거슬러 올라가 달력에서 날짜를 다시 골랐다.",
+    "en": "He found Print on his own. Just before tapping it, he saw today’s date twice at the top of the screen. The start date and the end date were both today.\n\nThe clerk was already helping someone else. Minjun backed up one screen at a time and picked the dates again on the calendar.",
+    "ja": "一人で印刷ボタンまでたどり着いた。押しかけて、画面の上に今日の日付が二つ並んでいるのに気づいた。開始日も終了日も今日だ。\n\n行員はもう別の客を案内していた。ミンジュンは一画面ずつ戻り、カレンダーで日付を選び直した。",
+    "zh-CN": "他自己找到了打印键。正要按，才发现屏幕上方写了两遍今天的日期。开始是今天，结束也是今天。\n\n柜员已经在招呼别的客人了。Minjun一页页退回去，在日历上重新选了日期。",
+    "zh-TW": "他自己找到了列印鍵。正要按，才發現螢幕上方寫了兩遍今天的日期。開始是今天，結束也是今天。\n\n行員已經在招呼別的客人了。Minjun一頁頁退回去，在日曆上重新選了日期。"
   },
   "manual": {
     "ko": "재혁의 얘기를 담은 기사 밑에 누군가 화가 잔뜩 난 채 글을 달았다. 아니, 그런 걸 누가 믿냐고. 포털 맨 아래까지 내려가 보니 그 말을 조금씩 바꾼 게 대부분이었다.\n\n민준은 첫 문장을 써 봤다. 저 사람은 꼭 돈이 필요한 때에 나타납니다. 지웠다. 내가 언제는 돈이 필요하지 않았나.\n\n군대 얘기를 꺼내 봤다. 누구나 군대에 다녀온 것도 아니고, 거기서 만난 사람은 다 믿어도 되느냐는 말만 들을 것 같았다.",
@@ -2086,25 +2191,25 @@
     "zh-TW": "報道Jaehyuk那件事的新聞底下，有人怒氣衝衝地留言：哎，這種話誰會信啊。一直翻到入口網站最底下，大多是把這句話換個說法而已。\n\nMinjun試著寫第一句：那個人總是在你最需要錢的時候出現。刪掉了。他哪一刻不需要錢？\n\n他又試著提當兵的事。不是人人都當過兵，他覺得只會換來一句：那裡認識的人就都能信嗎？"
   },
   "manual_yes": {
-    "ko": "대신 내가 먼저 옛날 얘길 꺼낸 날을 떠올렸다. 재혁이 남들한테는 나를 먹여 살렸다고 하고 다닌다길래, 그때 밥 사 준 얘기를 신이 나서 해 줬다. 전화기 건너편에 누가 듣고 있었는지도 모르면서.",
-    "en": "Instead he remembered the day he'd been the one to bring up the old days. Jaehyuk had been telling people Minjun kept him fed, so Minjun had gleefully told the story of the meals he bought. Without knowing who was listening on the other end.",
-    "ja": "代わりに、自分から昔の話を持ち出した日を思い出した。ジェヒョクが人には僕に食わせてもらったと言って回っていると聞いて、あの頃ご飯をおごってもらった話を嬉々として聞かせた。電話の向こうで誰が聞いているかも知らずに。",
-    "zh-CN": "他反倒想起了自己先提起往事的那天。听说Jaehyuk逢人就说是他养活了自己，他就兴冲冲地讲起了当年Jaehyuk请他吃饭的事。全然不知道电话那头有谁在听。",
-    "zh-TW": "他反倒想起了自己先提起往事的那天。聽說Jaehyuk逢人就說是他養活了自己，他就興沖沖地講起了當年Jaehyuk請他吃飯的事。全然不知道電話那頭有誰在聽。"
+    "ko": "‘부대 앞 백반집에서 제육을 시키면 꼭 접시를 돌려 줬어요. 자기가 젓가락 안 댄 쪽이 제 앞으로 오게요.’",
+    "en": "“Whenever we ordered spicy pork outside the base, he’d turn the plate so the side he hadn’t touched was in front of me.”",
+    "ja": "「部隊の前の定食屋で豚肉炒めを頼むと、必ず皿を回してくれました。自分の箸が触れていないほうが私の前に来るように」",
+    "zh-CN": "“在营区门口的小饭馆点辣炒猪肉，他总会把盘子转一下，把自己没动过筷子的那边转到我面前。”",
+    "zh-TW": "「在營區門口的小吃店點辣炒豬肉，他總會把盤子轉一下，把自己沒動過筷子的那邊轉到我面前。」"
   },
   "manual_no": {
-    "ko": "전에 외상값 얘기로 농담을 던진 적이 있었다. 재혁은 남들 앞에선 웃고 뒤로는 빌린 걸 다 갚지 않았느냐고 내게만 물었다. 그 사람이 나한테 거짓말을 했다면 어느 쪽이 거짓말이었을까.",
-    "en": "He'd once made a joke about collecting Jaehyuk's tabs. In front of others Jaehyuk laughed, then asked Minjun alone whether he hadn't paid back everything he borrowed. If the man had lied to him, which part was the lie?",
-    "ja": "前に、つけの話で冗談を言ったことがあった。ジェヒョクは人前では笑って、陰では、借りたものは全部返しただろうと僕にだけ訊いた。あの人が僕に嘘をついていたのなら、どっちが嘘だったんだろう。",
-    "zh-CN": "他以前拿赊账的事开过玩笑。Jaehyuk当着别人的面笑着，背地里却只问他：借的不是都还了吗？要是那个人对他撒了谎，撒谎的是哪一句？",
-    "zh-TW": "他以前拿賒賬的事開過玩笑。Jaehyuk當著別人的面笑著，背地裡卻只問他：借的不是都還了嗎？要是那個人對他撒了謊，撒謊的是哪一句？"
+    "ko": "‘군대에서 저한테 빌린 돈을 언제 갚았는지, 빌려준 저는 잊어버렸는데 그 친구는 아직도 날짜를 기억하더라고요.’",
+    "en": "“I’d forgotten when he paid back the money he borrowed from me in the army. He still remembered the exact date.”",
+    "ja": "「兵隊の頃に貸した金をいつ返してもらったか、貸した私は忘れていたのに、あいつは今でも日付まで覚えていました」",
+    "zh-CN": "“当兵时他跟我借的钱是哪天还的，我这个借钱给他的人都忘了，他却连日期都记得。”",
+    "zh-TW": "「當兵時他跟我借的錢是哪天還的，我這個借錢給他的人都忘了，他卻連日期都記得。」"
   },
   "manual_end": {
-    "ko": "상대가 내 취향을 기억합니다. 눈앞에서 물이 반쯤 줄면 물병을 들어 줍니다. 오래전에 나한테 빌린 푼돈을 아직 기억합니다. 그렇게 적으니까 꼭 사람을 소개하는 글 같았다.\n\n옆에서 누가 이 화면을 보면 민준이 지금 친구를 감싸고 있다고 생각할 거다. 민준은 지우려던 손을 뗐다.\n\n이렇게 설명을 못 하면 앞으로도 누가 왜 믿었느냐고 물어볼 때마다 입을 다물 수밖에 없었다.",
-    "en": "He remembers what you like. When your water's half gone, he picks up the bottle for you. He still remembers the small change he borrowed from you years ago. Written out like that, it read like a letter introducing someone.\n\nIf anyone looked over his shoulder at this screen, they'd think Minjun was defending a friend. He took his finger off the delete key.\n\nIf he couldn't explain it, then every time someone asked why he had believed him, he would have to stay silent.",
-    "ja": "相手は僕の好みを覚えています。目の前で水が半分になると、ボトルを持ち上げてくれます。昔僕から借りたはした金を、まだ覚えています。そう書くと、まるで人を紹介する文章のようだった。\n\n横で誰かがこの画面を見たら、ミンジュンが今、友達をかばっていると思うだろう。ミンジュンは消そうとしていた指を離した。\n\nこうやって説明できなければ、この先も、なぜ信じたのかと訊かれるたびに黙るしかなかった。",
-    "zh-CN": "他记得你的喜好。看你的水少了一半，就拿起瓶子给你倒上。多年前跟你借的那点零钱，他到现在还记着。这样写下来，倒像是在介绍一个人。\n\n要是有人在旁边看到这个屏幕，会以为Minjun是在替朋友说话。Minjun把要删的手指收了回来。\n\n要是解释不清楚，往后每次被人问为什么会相信，他都只能闭嘴。",
-    "zh-TW": "他記得你的喜好。看你的水少了一半，就拿起瓶子給你倒上。多年前跟你借的那點零錢，他到現在還記著。這樣寫下來，倒像是在介紹一個人。\n\n要是有人在旁邊看到這個螢幕，會以為Minjun是在替朋友說話。Minjun把要刪的手指收了回來。\n\n要是解釋不清楚，往後每次被人問為什麼會相信，他都只能閉嘴。"
+    "ko": "민준은 지우려고 문장 끝에 손가락을 댔다. 누가 보면 재혁이 좋은 놈이라고 편들러 온 줄 알겠다.\n\n기사 밑에 달린 첫 댓글을 다시 읽었다. 그런 걸 누가 믿냐고. 민준은 지우는 대신 첫 줄에 한마디를 덧붙였다.\n\n‘저요.’",
+    "en": "Minjun put a finger at the end of the sentence, ready to erase it. Anyone reading it would think he’d come to defend Jaehyuk.\n\nHe read the first comment again. Who would fall for that? Instead of deleting the sentence, he added two words at the top.\n\n“I would.”",
+    "ja": "文を消そうと最後の文字に指を置いた。これじゃジェヒョクをかばいに来たみたいだ。\n\n記事の最初のコメントを読み返した。そんな話、誰が信じるんだ。消す代わりに一行目に一言足した。\n\n「私です」",
+    "zh-CN": "Minjun把手指放在句尾，打算删掉。谁看了都会以为他是来替Jaehyuk说好话的。\n\n他又看了一遍报道下面第一条评论。谁会信这种事？他没删，在第一行加了两个字。\n\n“我信。”",
+    "zh-TW": "Minjun把手指放在句尾，打算刪掉。誰看了都會以為他是來替Jaehyuk說好話的。\n\n他又看了一遍報導下方第一則留言。誰會信這種事？他沒刪，在第一行加了兩個字。\n\n「我信。」"
   },
   "manual_a": {
     "ko": "내가 믿은 이유만 남겨 다른 사람에게 보여 준다",
@@ -2135,25 +2240,25 @@
     "zh-TW": "他把去掉名字的那段話貼在提議正下方，當作一個完全不瞭解Jaehyuk說話方式的人寫的來讀。要是一個陌生人許諾同樣的好處來叫他，他那天會去那家酒店嗎？\n\n他很想輕鬆地回答：不會去。可他想起那天連要穿的衣服都提前挑好才睡下，就沒法這麼說。"
   },
   "pen": {
-    "ko": "서랍 안쪽에서 고무가 딱딱하게 굳은 볼펜을 하나 꺼냈다. 잉크가 밑으로 몰리게 몇 번 흔들어 봤다. 서울 오기 전엔 얘 하나로 이력서도 쓰고 시험도 치르고 집 보러 가서 전화번호도 적었다.\n\n볼펜 옆면에 은행 이름이 인쇄돼 있었다. 지금은 이름이 바뀐 데였다. 번호표 뽑는 기계만 고치는 줄 알았더니 사람한테 나눠 주는 펜도 몇 년에 한 번씩 갈아 치우는 모양이었다.",
-    "en": "From the back of the drawer he pulled out a ballpoint pen whose rubber grip had gone hard. He shook it a few times to get the ink down to the tip. Before Seoul, he'd written résumés with this one pen, taken exams, jotted phone numbers when he went to see apartments.\n\nThe side of the pen bore a bank's name. A bank that had since changed its name. He'd thought they only replaced the ticket machines, but apparently the pens they handed out got swapped every few years too.",
-    "ja": "引き出しの奥から、ゴムが硬くなったボールペンを一本取り出した。インクが先に寄るように何度か振ってみた。ソウルに来る前は、これ一本で履歴書も書き、試験も受け、部屋を見に行って電話番号も控えた。\n\nペンの側面に銀行の名前が印刷されていた。今は名前の変わったところだった。番号札の機械だけ替えるのかと思っていたら、人に配るペンも何年かに一度は総入れ替えするらしかった。",
-    "zh-CN": "他从抽屉深处摸出一支橡胶握套已经变硬的圆珠笔，甩了几下，让墨水往笔尖走。来首尔以前，他就靠这一支笔写简历、考试，去看房时记电话号码。\n\n笔身上印着一家银行的名字，那家银行现在已经改名了。他还以为只换取号机，原来连发给人的笔也是隔几年就整批换掉。",
-    "zh-TW": "他從抽屜深處摸出一支橡膠握套已經變硬的圓珠筆，甩了幾下，讓墨水往筆尖走。來首爾以前，他就靠這一支筆寫簡歷、考試，去看房時記電話號碼。\n\n筆身上印著一家銀行的名字，那家銀行現在已經改名了。他還以為只換取號機，原來連發給人的筆也是隔幾年就整批換掉。"
+    "ko": "서랍에서 꺼낸 볼펜이 영 안 나왔다. 종이 귀퉁이에 동그라미를 한참 그리다 손가락으로 펜을 굴렸다. 옆면에 은행 이름이 찍혀 있었다.",
+    "en": "The pen he’d found in the drawer wouldn’t write. After tracing circles in the corner of the page, he rolled it between his fingers. A bank’s name was printed on the barrel.",
+    "ja": "引き出しから出したボールペンはインクが出なかった。紙の隅にしばらく丸を描いてから、指で転がしてみた。軸に銀行の名前が入っていた。",
+    "zh-CN": "从抽屉里翻出的圆珠笔怎么都写不出字。Minjun在纸角画了半天圈，转了转手里的笔。笔杆上印着一家银行的名字。",
+    "zh-TW": "從抽屜翻出的原子筆怎麼都寫不出字。Minjun在紙角畫了半天圈，轉了轉手裡的筆。筆桿上印著一家銀行的名字。"
   },
   "pen_guide": {
-    "ko": "그날 옆에 서 있던 직원이 화면 오른쪽을 짚어 주던 게 생각났다. 본인이 못 찾아서 거기 서 있다던 사람. 그 직원이 재혁의 기사를 읽었다면 뭐라고 했을까.",
-    "en": "He remembered the teller who had stood beside him that day, pointing to the right side of the screen. The one who said she was standing there because she hadn't been able to find it herself. If she had read the article about Jaehyuk, what would she have said?",
-    "ja": "あの日、横に立っていた行員が画面の右側を指してくれたのを思い出した。自分が見つけられなかったからここに立っていると言った人。あの行員がジェヒョクの記事を読んでいたら、何と言っただろう。",
-    "zh-CN": "他想起那天站在旁边的柜员指着屏幕右边。那个说自己当初找不到才站在那儿的人。要是她读了Jaehyuk的报道，会说什么呢？",
-    "zh-TW": "他想起那天站在旁邊的櫃員指著螢幕右邊。那個說自己當初找不到才站在那兒的人。要是她讀了Jaehyuk的報道，會說什麼呢？"
+    "ko": "거래 내역을 뽑던 날, 은행 직원이 손가락으로 화살표를 짚어 줬다. 그 작은 표시 하나 못 찾아서 한참을 서 있었는데. 지금은 눈을 감고도 어디 있는지 알 것 같았다.",
+    "en": "He remembered the clerk pointing to the arrow when he went to print his statement. He’d stood there for ages looking for it. Now he could have found it with his eyes shut.",
+    "ja": "明細を出しに行った日、行員が矢印を指してくれた。あれが見つからず、ずいぶん立ち尽くした。今なら目をつぶっていても指せそうだった。",
+    "zh-CN": "去打印明细那天，柜员指给他看那个小箭头。当时他站了半天都没找到，现在闭着眼睛也能指出来。",
+    "zh-TW": "去印明細那天，行員指給他看那個小箭頭。當時他站了半天都沒找到，現在閉著眼睛也能指出來。"
   },
   "pen_self": {
-    "ko": "기계 속에서 구겨져 나온 남의 종이들을 생각했다. 자기 것만 얼른 챙겨 나오고 이름도 모르는 사람들 것을 거기 놔두고 왔다. 그 사람들은 제 이름이 찍힌 종이를 어디서 찾을까.",
-    "en": "He thought of the other people's papers that had come out crumpled from the machine. He had grabbed his own and hurried out, leaving behind those of people whose names he didn't know. Where would they find the papers with their names on them?",
-    "ja": "機械の中からくしゃくしゃになって出てきた他人の紙を思った。自分の分だけさっさと取って、名前も知らない人たちの分はそこに置いてきた。あの人たちは、自分の名前が刷られた紙をどこで見つけるのだろう。",
-    "zh-CN": "他想起从机器里皱巴巴吐出来的别人的那些纸。他只匆匆拿走了自己的，把那些不知道名字的人的纸留在了那里。那些人要去哪里找印着自己名字的纸呢？",
-    "zh-TW": "他想起從機器裡皺巴巴吐出來的別人的那些紙。他只匆匆拿走了自己的，把那些不知道名字的人的紙留在了那裡。那些人要去哪裡找印著自己名字的紙呢？"
+    "ko": "은행에서 혼자 거래 내역을 뽑겠다고 직원을 돌려보내던 게 생각났다. 그땐 누가 뒤에 서 있기만 해도 내가 뭘 뽑으러 왔는지 들킬 것 같았다.",
+    "en": "He remembered telling the clerk he’d print the statement himself. Back then he’d felt that anyone standing behind him would know what he’d come to print.",
+    "ja": "銀行で明細は自分で出しますと言って、行員に離れてもらったことを思い出した。あのときは後ろに人が立つだけで、何を印刷しに来たか知れてしまいそうだった。",
+    "zh-CN": "他想起在银行说自己来打印明细，请柜员先去忙。那会儿只要背后站着人，就觉得对方会看出他来打印什么。",
+    "zh-TW": "他想起在銀行說自己來印明細，請行員先去忙。那時候只要背後站著人，就覺得對方會看出他來印什麼。"
   },
   "pen_show": {
     "ko": "그날의 댓글을 다시 찾았다. 첫 번째 글이 삭제되고 두 번째만 남았다. ‘아뇨. 저는 이게 제일 이해가 돼요.’ 무슨 말에 대답을 한 건지는 이제 민준의 사진 속에만 남았다.",
@@ -2170,102 +2275,123 @@
     "zh-TW": "他把那段只給自己看的話裡的「那個人」，換成了「我」。想讓別人信任自己時，他最先做的事也在裡面。比如先給人把水杯倒滿。"
   },
   "pen_end": {
-    "ko": "안 나오는 볼펜으로 글씨를 쓰니 종이에 자국만 남았다. 한 장 위에 올리고 연필을 눕혀 색칠하면 뭐라고 썼는지 드러났다. 어릴 때 수업 시간에 짝하고 주고받던 비밀 편지였다.\n\n민준은 휴대폰 달력의 지난 칸들을 세어 봤다. 서울에 머물러 보겠다고 스스로에게 약속한 날들의 절반쯤을 썼다. 남은 절반이 지나도 누구한테는 그날 일을 설명할 수 있어야 할 것 같았다.",
-    "en": "Writing with a pen that no longer worked left only grooves in the paper. Lay another sheet over it and shade with a pencil on its side, and the words came up. The secret notes he'd traded with his deskmate in class as a kid.\n\nMinjun counted back through the squares on his phone calendar. He had used about half the days he'd promised himself he'd try to stay in Seoul. Even after the other half passed, he felt he should be able to explain that day to someone.",
-    "ja": "出ないボールペンで字を書くと、紙に跡だけが残った。一枚上に載せて鉛筆を寝かせて塗ると、何を書いたか浮かび上がった。子どもの頃、授業中に隣の子とやりとりした秘密の手紙だった。\n\nミンジュンはスマホのカレンダーの過ぎた欄を数えた。ソウルで踏ん張ってみると自分に約束した日々の、半分ほどを使った。残りの半分が過ぎても、誰かにはあの日のことを説明できなければならない気がした。",
-    "zh-CN": "用写不出水的圆珠笔写字，纸上只留下压痕。垫上一张纸，把铅笔放平了涂，写的是什么就显出来了。那是小时候上课时和同桌传的秘密纸条。\n\nMinjun数了数手机日历上过去的格子。他答应过自己要在首尔撑下去的日子，已经用掉了一半左右。他觉得就算剩下的一半也过去了，也得能把那天的事讲给某个人听。",
-    "zh-TW": "用寫不出水的圓珠筆寫字，紙上只留下壓痕。墊上一張紙，把鉛筆放平了塗，寫的是什麼就顯出來了。那是小時候上課時和同桌傳的秘密紙條。\n\nMinjun數了數手機日曆上過去的格子。他答應過自己要在首爾撐下去的日子，已經用掉了一半左右。他覺得就算剩下的一半也過去了，也得能把那天的事講給某個人聽。"
+    "ko": "민준은 종이를 비스듬히 들어 봤다. 잉크는 한 방울도 안 나왔는데 동그라미 자국은 뒷장까지 남았다. 어릴 적 짝하고 이러고 놀았다. 윗장을 떼고 아랫장에 연필심을 눕혀 문지르면 비밀 편지가 나타났다.\n\n재혁을 만나러 호텔에 가기 직전의 나한테 딱 한 줄만 보낸다면.",
+    "en": "He tilted the page. Not a drop of ink, but the circles had left dents in the sheet underneath. He and his desk mate used to trade secret notes that way. Take off the top sheet, rub the side of a pencil across the next one, and there was the message.\n\nWhat if he could send one line to himself just before he left for the hotel?",
+    "ja": "紙を傾けた。インクは一滴も出ないのに、丸の跡は下の紙にまで残った。子どもの頃、隣の席の子とこうやって遊んだ。上の紙を外して下の紙を寝かせた鉛筆でこすると、秘密の手紙が浮かんだ。\n\nジェヒョクに会いにホテルへ向かう直前の自分に、一行だけ送れるとしたら。",
+    "zh-CN": "Minjun把纸斜过来。一滴墨都没出，圆圈却印到了下一页。小时候他常跟同桌这么玩。揭掉上面那张，把铅笔放平，在下面那张纸上蹭几下，秘密信件就显出来了。\n\n要是能给出门去酒店见Jaehyuk之前的自己写一句话呢？",
+    "zh-TW": "Minjun把紙斜過來。一滴墨都沒出，圓圈卻印到了下一頁。小時候他常跟同桌這麼玩。拿掉上面那張，把鉛筆放平，在下面那張紙上塗幾下，祕密信件就顯出來了。\n\n如果能給出門去飯店見Jaehyuk之前的自己寫一句話呢？"
   },
   "pen_a": {
-    "ko": "몇 년 뒤 내가 되풀이할까 두려운 말을 눌러 쓴다",
-    "en": "Press out the words you're afraid you'll repeat years from now.",
-    "ja": "何年か後の自分が繰り返しそうで怖い言葉を、押しつけて書く",
-    "zh-CN": "用力写下怕自己几年后还会重复的话",
-    "zh-TW": "用力寫下怕自己幾年後還會重複的話"
+    "ko": "재혁이 재촉할 때 했던 말을 적는다",
+    "en": "Write down how Jaehyuk hurried him",
+    "ja": "ジェヒョクが急かしたときの言葉を書く",
+    "zh-CN": "写下Jaehyuk催他时说的话",
+    "zh-TW": "寫下Jaehyuk催他時說的話"
   },
   "pen_b": {
-    "ko": "그때 내가 듣고 싶었던 질문을 눌러 쓴다",
-    "en": "Press out the question you wanted to hear back then.",
-    "ja": "あのとき自分が聞きたかった問いを、押しつけて書く",
-    "zh-CN": "用力写下那时自己想被问到的问题",
-    "zh-TW": "用力寫下那時自己想被問到的問題"
+    "ko": "누가 먼저 투자 얘기를 꺼냈는지 묻는다",
+    "en": "Ask who brought up the investment first",
+    "ja": "どちらが先に投資の話をしたか聞く",
+    "zh-CN": "问是谁先提起投资的",
+    "zh-TW": "問是誰先提起投資的"
   },
   "pen_0": {
-    "ko": "‘이번 주까지만.’\n\n써 놓고 보니까 아주 흔한 말이었다. 둘이서 했던 말 가운데 그것만큼은 재혁의 목소리를 빌리지 않고도 똑같이 할 수 있었다. 나는 나한테 그 말을 벌써 몇 번이나 했으니까.",
-    "en": "‘Just until the end of this week.’\n\nWritten down, it was an ordinary phrase. Of everything the two of them had said, this was the one line he could say exactly the same without borrowing Jaehyuk's voice. He had already said it to himself more times than he could count.",
-    "ja": "『今週中だけ』\n\n書いてみると、ごくありふれた言葉だった。二人で交わした言葉の中で、これだけはジェヒョクの声を借りなくても同じように言えた。僕は僕に、もう何度もその言葉を言ってきたのだから。",
-    "zh-CN": "“就到这周为止。”\n\n写下来一看，是一句再普通不过的话。两人说过的话里，只有这一句，他不用借Jaehyuk的腔调也能一模一样地说出来。因为这句话，他已经对自己说过好多次了。",
-    "zh-TW": "「就到這周為止。」\n\n寫下來一看，是一句再普通不過的話。兩人說過的話裡，只有這一句，他不用借Jaehyuk的腔調也能一模一樣地說出來。因為這句話，他已經對自己說過好多次了。"
+    "ko": "‘이번 주까지만.’\n\n연필을 눕혀 문지르자 맨 끝의 ‘만’이 제일 먼저 보였다. 민준은 호텔로 나가기 전에 갈아입은 셔츠가 몇 벌이었는지 생각해 봤다. 회사 이름부터 물어볼 시간은 그때도 있었다.",
+    "en": "“Just until the end of this week.”\n\nHe rubbed the pencil sideways. The word “just” came through first. How many shirts had he tried on before leaving for the hotel? He’d had time to ask for the company name.",
+    "ja": "「今週限りだぞ」\n\n鉛筆を寝かせてこすると、「限り」が先に浮かんだ。ホテルへ出かける前に何枚シャツを着替えただろう。会社の名前を聞く時間ならあった。",
+    "zh-CN": "“只到这星期。”\n\n他把铅笔放平蹭了蹭，最先显出来的是那个“只”字。去酒店之前，他试了几件衬衫来着？那会儿他有时间先问一句公司叫什么。",
+    "zh-TW": "「只到這星期。」\n\n他把鉛筆放平塗了塗，最先浮出來的是那個「只」字。去飯店之前，他試了幾件襯衫來著？那時他有時間先問一句公司叫什麼。"
   },
   "pen_1": {
-    "ko": "‘네가 먼저 물어본 거야?’\n\n무슨 얘길 들었느냐는 질문에는 아무리 길어도 대답할 수 있었다. 누가 먼저 그 말을 꺼냈는지는 한참 걸렸다. 민준은 연필을 눕혀 글씨가 시커멓게 나올 때까지 문질렀다.",
-    "en": "‘Did you ask first?’\n\nAsked what he had heard, he could answer, however long it took. Who had brought it up first took him much longer. Minjun laid the pencil on its side and rubbed until the letters came up black.",
-    "ja": "『お前から先に訊いたのか？』\n\n何を聞いたのかという問いには、どんなに長くても答えられた。誰が先にその話を持ち出したのかには、ずいぶん時間がかかった。ミンジュンは鉛筆を寝かせて、字が真っ黒に浮かぶまでこすった。",
-    "zh-CN": "“是你先问的吗？”\n\n问他听到了什么，再长他也答得上来。是谁先提起那件事的，他却想了很久。Minjun把铅笔放平，一直涂到字迹变得漆黑。",
-    "zh-TW": "「是你先問的嗎？」\n\n問他聽到了什麼，再長他也答得上來。是誰先提起那件事的，他卻想了很久。Minjun把鉛筆放平，一直塗到字跡變得漆黑。"
+    "ko": "‘네가 먼저 물어본 거야?’\n\n민준은 재혁이랑 주고받은 문자에서 ‘투자’를 검색했다. 한 건도 없었다. 대화창을 한참 올려 봐도 둘이 언제 밥 한번 먹자는 소리만 번갈아 하고 있었다.",
+    "en": "“Did you ask first?”\n\nMinjun searched his messages with Jaehyuk for “investment.” No results. He scrolled and scrolled. All he could see was the two of them taking turns saying they ought to get dinner sometime.",
+    "ja": "「お前から聞いたのか？」\n\nジェヒョクとのやりとりを「投資」で検索した。該当なし。いくらさかのぼっても、今度飯でも食おうと二人が交互に言っているばかりだった。",
+    "zh-CN": "“是你先问的吗？”\n\nMinjun在和Jaehyuk的聊天记录里搜“投资”。一条也没有。往上翻了半天，只看见两个人轮流说改天一起吃顿饭。",
+    "zh-TW": "「是你先問的嗎？」\n\nMinjun在和Jaehyuk的聊天紀錄裡搜「投資」。一筆也沒有。往上翻了半天，只看見兩個人輪流說改天一起吃頓飯。"
   },
   "winter": {
-    "ko": "연말이 되자 창원 친구들 단체방에 동영상 하나가 올라왔다. 졸업식 날 정문에서 찍은 테이프를 누가 찾아냈다. 화면 한쪽에 날짜와 시간이 주황색으로 깜빡거렸다.\n\n안경을 쓴 아이가 카메라를 피해 옆으로 뛰었다. 작은 꽃다발 두 개를 앞뒤로 흔들며 뛰어가는 뒷모습을 보고서야 민준은 그게 자기라는 걸 알았다.\n\n촬영하던 사람이 민준을 불러 세웠다. 이리 온나. 꽃 한 개 남는다. 아이는 벌써 두 개나 받았다고 소리치고 멀어졌다. 사람들 틈에서 사라졌다가 한참 뒤에 다시 나타났다.\n\n화면이 멎었다. 친구들이 누가 누구냐고 서로 알아본 얼굴에 동그라미를 쳐서 올렸다. 민준이 눈에 들어온 건 정문 옆에 세워 둔 작은 책상이었다. 저런 게 왜 저기 있지.\n\n옆에 달린 풍선이 터지고 나자 책상 앞에 붙여 둔 종이가 잠깐 보였다. 10년 뒤에 뜯어 볼 편지. 민준은 휴대폰을 바짝 당겼다.\n\n그날 거기서 편지를 썼다. 누구는 서울의 어느 회사에 들어갔다고, 누구는 벌써 애가 학교에 들어간다고 썼다. 민준은 쓸 게 많아서 제일 늦게까지 남았다. 지금은 한 줄도 기억 안 났다.",
-    "en": "At the end of the year, a video went up in the Changwon friends' group chat. Someone had found the tape they'd shot at the main gate on graduation day. In one corner of the screen, the date and time blinked in orange.\n\nA kid in glasses dodged the camera and ran sideways. Only when he saw the back of him running off, swinging two small bouquets back and forth, did Minjun realize it was himself.\n\nThe person filming called after him. C'mere. There's one flower left over. The kid shouted that he'd already gotten two and ran off. He disappeared into the crowd and reappeared a good while later.\n\nThe video stopped. His friends posted stills, circling the faces they recognized and asking who was who. What caught Minjun's eye was a small desk set up by the main gate. Why was that there?\n\nOnce the balloon tied to it burst, the paper taped to the front of the desk showed for a moment. Letters to open in ten years. Minjun pulled the phone close.\n\nHe had written a letter there that day. Others wrote that someone had joined some company in Seoul, that someone's kid was already starting school. Minjun had so much to write that he stayed the latest of anyone. Now he couldn't remember a single line.",
-    "ja": "年末になると、昌原の友達のグループトークに動画が一本上がった。卒業式の日に正門で撮ったテープを、誰かが見つけてきたのだ。画面の片隅で、日付と時刻がオレンジ色に点滅していた。\n\n眼鏡をかけた子が、カメラを避けて横へ走った。小さな花束二つを前後に振りながら走っていく後ろ姿を見て、ミンジュンはやっとそれが自分だと気づいた。\n\n撮っていた人がミンジュンを呼び止めた。こっち来い。花が一つ余っとる。その子は、もう二つももらったと叫んで遠ざかった。人混みの中に消えて、しばらくしてまた現れた。\n\n画面が止まった。友達が、誰が誰かと見分けた顔に丸をつけて上げた。ミンジュンの目に入ったのは、正門の横に置かれた小さな机だった。なんであんなものがあそこに。\n\n横につけた風船が割れると、机の前に貼った紙が一瞬見えた。十年後に開ける手紙。ミンジュンはスマホをぐっと引き寄せた。\n\nあの日、あそこで手紙を書いた。誰それはソウルのどこかの会社に入ったとか、誰それはもう子どもが学校に上がるとか書いていた。ミンジュンは書くことが多すぎて、最後まで残っていた。今は一行も思い出せなかった。",
-    "zh-CN": "年底，昌原朋友们的群聊里发来一段视频。有人翻出了毕业典礼那天在校门口拍的录像带。画面一角，日期和时间闪着橙色的光。\n\n一个戴眼镜的孩子躲着镜头往旁边跑。看着那个前后甩着两小束花跑远的背影，Minjun才认出那是自己。\n\n拍摄的人叫住了他：过来。还剩一束花。那孩子喊着说已经拿了两束，跑远了。他消失在人群里，过了好一会儿又冒了出来。\n\n画面定格了。朋友们把认出来的脸圈出来，发到群里问谁是谁。Minjun注意到的，是校门边摆着的一张小桌子。那里怎么会有那个？\n\n系在旁边的气球一炸，桌子前面贴的纸露出来一瞬：十年后拆开的信。Minjun把手机凑到眼前。\n\n那天，他就在那里写了信。有人写谁进了首尔哪家公司，有人写谁的孩子都上学了。Minjun要写的东西太多，留到了最后。如今他一行也想不起来了。",
-    "zh-TW": "年底，昌原朋友們的群聊裡發來一段影片。有人翻出了畢業典禮那天在校門口拍的錄影帶。畫面一角，日期和時間閃著橙色的光。\n\n一個戴眼鏡的孩子躲著鏡頭往旁邊跑。看著那個前後甩著兩小束花跑遠的背影，Minjun才認出那是自己。\n\n拍攝的人叫住了他：過來。還剩一束花。那孩子喊著說已經拿了兩束，跑遠了。他消失在人群裡，過了好一會兒又冒了出來。\n\n畫面定格了。朋友們把認出來的臉圈出來，發到群裡問誰是誰。Minjun注意到的，是校門邊擺著的一張小桌子。那裡怎麼會有那個？\n\n系在旁邊的氣球一炸，桌子前面貼的紙露出來一瞬：十年後拆開的信。Minjun把手機湊到眼前。\n\n那天，他就在那裡寫了信。有人寫誰進了首爾哪家公司，有人寫誰的孩子都上學了。Minjun要寫的東西太多，留到了最後。如今他一行也想不起來了。"
+    "ko": "창원에서 고등학교를 같이 다닌 친구들 단체방에 졸업식 영상이 올라왔다. 집에 있던 테이프를 파일로 옮겼다고 했다.\n「우리 아빠가 나 찍는다고 한 시간이나 들고 다녔는데 정작 나는 딱 두 번 나옴」\n\n화면 구석에서 주황색 숫자가 깜빡였다. 안경 쓴 애가 꽃다발을 양손에 하나씩 들고 카메라 앞을 가로질렀다. 두 번, 세 번. 네 번째는 아예 렌즈를 들여다봤다.\n「김민준 니가 다 나왔네」",
+    "en": "An old classmate posted a graduation video in their high school group chat back in Changwon. He’d had a tape from home digitized.\n“Dad lugged that camera around for an hour to film me. I’m in it twice.”\n\nOrange digits blinked in the corner. A boy in glasses walked across the shot with a bouquet in each hand. Twice, three times. On the fourth pass he peered straight into the lens.\n“Kim Minjun, you got all my screen time.”",
+    "ja": "昌原の高校の同級生がグループチャットに卒業式の動画を上げた。家にあったテープをデータにしてもらったらしい。\n「うちの親父、俺を撮ろうと１時間もカメラ担いでたのに、俺が映るの２回だけ」\n\n画面の隅でオレンジ色の数字が点滅した。眼鏡の男子が両手に花束を一つずつ持ってカメラの前を横切った。二度、三度。四度目にはレンズをのぞき込んだ。\n「キム・ミンジュン、お前ばっかりじゃん」",
+    "zh-CN": "昌原的高中同学群里，有人发了段毕业典礼的视频，说是把家里的录像带转成了电子版。\n“我爸为了拍我，扛着摄像机跑了一个小时，结果我就露了两回脸。”\n\n画面一角闪着橙色的数字。一个戴眼镜的男生两手各拿一束花，从镜头前走过。两次，三次。第四次干脆凑到镜头前往里瞧。\n“Kim Minjun，怎么全是你啊。”",
+    "zh-TW": "昌原的高中同學群組裡，有人傳了段畢業典禮的影片，說是把家裡的錄影帶轉成了數位檔。\n「我爸為了拍我，扛著攝影機跑了一個小時，結果我只露了兩次臉。」\n\n畫面一角閃著橘色的數字。一個戴眼鏡的男生兩手各拿一束花，從鏡頭前走過。兩次，三次。第四次乾脆湊到鏡頭前往裡看。\n「Kim Minjun，怎麼全是你啊。」"
+  },
+  "winter_crown": {
+    "ko": "「그때나 지금이나 사진 욕심은 있어 갖고」\n\n민준은 서른다섯 생일에 카페 직원이 찍어 준 사진을 올렸다. 종이컵에 그려진 왕관이 귓불에 걸린 걸 누가 금세 찾아내서 그 부분만 크게 잘라 올렸다.",
+    "en": "“Still have to get in every picture, huh?”\n\nMinjun sent the photo the café employee had taken on his thirty-fifth birthday. Someone spotted the crown on the cup hanging off his earlobe and posted a close-up.",
+    "ja": "「昔から写真に写りたがるよな」\n\nミンジュンは３５歳の誕生日にカフェの店員に撮ってもらった写真を送った。紙コップの王冠が耳たぶに引っかかっているのを誰かが見つけて、そこだけ拡大して送ってきた。",
+    "zh-CN": "“你还是这么爱抢镜。”\n\nMinjun发了张三十五岁生日那天咖啡店店员帮他拍的照片。马上就有人发现纸杯上的王冠挂在了他耳垂上，把那一小块放大了发到群里。",
+    "zh-TW": "「你還是這麼愛搶鏡。」\n\nMinjun傳了張三十五歲生日那天咖啡店店員幫他拍的照片。馬上就有人發現紙杯上的皇冠掛在了他的耳垂上，把那一小塊放大傳到群組。"
+  },
+  "winter_crop": {
+    "ko": "코앞까지 다가온 열아홉 살 민준은 이마가 잘렸다. 마흔 생일에 찾아보겠다고 달력에 적어 둔 서른다섯 살 사진도 딱 저만큼 잘렸다. 민준은 영상을 멈추고 두 얼굴을 나란히 붙여 봤다.",
+    "en": "Nineteen-year-old Minjun had come so close that the shot cut off his forehead. Just as much was missing in the photo from his thirty-fifth birthday, the one he’d set a reminder to find at forty. He paused the clip and put the faces side by side.",
+    "ja": "１９歳のミンジュンは近づきすぎて額が切れていた。４０歳の誕生日に探そうとカレンダーに書いた３５歳の写真も、ちょうどそこまで切れている。動画を止めて二つの顔を並べた。",
+    "zh-CN": "十九岁的Minjun凑得太近，额头出了画面。三十五岁生日那张照片也刚好切在同一个地方，他还在日历上记着四十岁生日要找出来看。他暂停视频，把两张脸拼在一起。",
+    "zh-TW": "十九歲的Minjun湊得太近，額頭出了畫面。三十五歲生日那張照片也剛好切在同一個地方，他還在行事曆上記著四十歲生日要找出來看。他暫停影片，把兩張臉排在一起。"
+  },
+  "winter_letters": {
+    "ko": "정문 옆에 책상이 하나 있었다. 책상 앞에 붙인 종이를 읽으려고 화면을 키웠다. ‘10년 뒤 나한테 쓰는 편지.’\n\n기억났다. 꽃다발 두 개를 무릎 사이에 끼우고 거기 앉아 편지를 썼다. 애들이 밥 먹으러 가자고 몇 번을 불러도 잠깐만, 한 줄만 더, 했다.",
+    "en": "A desk stood by the school gate. He zoomed in to read the sign taped to the front. “A letter to myself in ten years.”\n\nHe remembered sitting there writing with both bouquets wedged between his knees. His friends kept calling him to lunch, and he kept saying, “Hang on. One more line.”",
+    "ja": "正門の脇に机が一つあった。画面を拡大して、前に貼ってある紙を読んだ。「１０年後の自分への手紙」\n\n思い出した。二つの花束を膝に挟んで、あそこに座って手紙を書いた。みんなに何度ご飯に誘われても、ちょっと待って、あと一行、と言っていた。",
+    "zh-CN": "校门旁摆着一张课桌。他放大画面去看桌前贴的纸。“给十年后的自己写封信。”\n\n想起来了。他把两束花夹在膝盖中间，坐在那儿写信。同学催了好几遍说该去吃饭了，他总说等一下，再写一行。",
+    "zh-TW": "校門旁擺著一張課桌。他放大畫面去看桌前貼的紙。「寫封信給十年後的自己。」\n\n想起來了。他把兩束花夾在膝蓋中間，坐在那裡寫信。同學催了好幾次說該去吃飯了，他總說等一下，再寫一行。"
   },
   "winter_plan": {
-    "ko": "서른다섯 생일에 다시 펼친 계획표는 아직 책상에 있었다. 그땐 뭘 그렇게 적고 싶어서 졸업식 날 집에도 안 갔을까.",
-    "en": "The plan he'd opened again on his thirty-fifth birthday was still on his desk. What had he wanted to write so badly back then that he didn't even go home on graduation day?",
-    "ja": "三十五歳の誕生日にまた開いた計画表は、まだ机の上にあった。あのときは何をそんなに書きたくて、卒業式の日に家にも帰らなかったんだろう。",
-    "zh-CN": "三十五岁生日那天重新翻开的计划表，还在桌上。那时候到底想写什么，毕业那天连家都没回？",
-    "zh-TW": "三十五歲生日那天重新翻開的計劃表，還在桌上。那時候到底想寫什麼，畢業那天連家都沒回？"
+    "ko": "서른다섯 생일에 서른여덟까지 몇 달 남았나 세어 적던 날이 생각났다. 열아홉 살 때도 편지 한구석에 스물아홉까지 몇 달 남았는지 적어 놨을까.",
+    "en": "On his thirty-fifth birthday he’d counted the months until thirty-eight and written the number down. Had he done the same at nineteen, counting down to twenty-nine in a corner of that letter?",
+    "ja": "３５歳の誕生日に３８歳まであと何か月か数えて書いた。１９のときも手紙の隅に２９まであと何か月と書いたんだろうか。",
+    "zh-CN": "三十五岁生日那天，他算了算离三十八岁还有几个月，记在纸上。十九岁那年，他会不会也在信的一角算过离二十九岁还有几个月？",
+    "zh-TW": "三十五歲生日那天，他算了算離三十八歲還有幾個月，記在紙上。十九歲那年，他會不會也在信的一角算過離二十九歲還有幾個月？"
   },
   "winter_rest": {
-    "ko": "서른다섯 생일에 하루 쉬겠다고 마음먹은 일은 또렷이 기억났다. 오늘은 그거 하나만큼은 열아홉 살의 나한테 들키고 싶지 않았다.",
-    "en": "He clearly remembered deciding to take a day off on his thirty-fifth birthday. Today, that one thing at least, he didn't want his nineteen-year-old self to catch him at.",
-    "ja": "三十五歳の誕生日に一日休もうと決めたことは、はっきり覚えていた。今日はそれ一つだけは、十九歳の僕に見つかりたくなかった。",
-    "zh-CN": "三十五岁生日那天决定休息一天，这件事他记得清清楚楚。今天，唯独这一件，他不想被十九岁的自己发现。",
-    "zh-TW": "三十五歲生日那天決定休息一天，這件事他記得清清楚楚。今天，唯獨這一件，他不想被十九歲的自己發現。"
+    "ko": "그날 점심은 학교 앞 중국집에서 먹었다. 누가 짬뽕을 시켰다가 매워서 민준의 짜장면하고 바꿔 먹었다. 서른다섯 생일에 혼자 국수를 먹을 때도 맞은편에 누가 앉았으면 싶었는데. 그날 나랑 그릇을 바꾼 게 누구였더라.",
+    "en": "They’d had lunch at the Chinese place across from school. Someone found his seafood noodles too spicy and swapped bowls with Minjun for his black bean noodles. On his thirty-fifth birthday, eating noodles alone, he’d wished he had someone across the table. Who had he traded with that day?",
+    "ja": "あの昼は学校の前の中華屋だった。誰かがチャンポンを頼んで、辛すぎるとミンジュンのジャージャー麺と取り替えた。３５歳の誕生日に一人で麺をすすったときも、向かいに誰かいてくれたらと思った。あのとき取り替えたの、誰だっけ。",
+    "zh-CN": "那天中午去了校门口的中餐馆。有人点了海鲜辣汤面，嫌辣，跟Minjun换了碗炸酱面。三十五岁生日一个人吃面时，他也想过，要是对面有人就好了。那天跟他换面的是谁来着？",
+    "zh-TW": "那天中午去了校門口的中餐館。有人點了海鮮辣湯麵，嫌太辣，跟Minjun換了碗炸醬麵。三十五歲生日一個人吃麵時，他也想過，要是對面有人就好了。那天跟他換麵的是誰來著？"
   },
   "winter_dad": {
-    "ko": "서른다섯 생일엔 내가 먼저 아버지에게 전화를 걸었다. 저때부터도 지금처럼 첫마디를 주고받기가 어려웠을까. 기억 속에서 목소리만 찾아내기는 힘들었다.",
-    "en": "On his thirty-fifth birthday, he had called his father first. Had it already been this hard to get through the first words, even back then? It was hard to dig out just the voice from memory.",
-    "ja": "三十五歳の誕生日には、僕のほうから父に電話をかけた。あの頃から今みたいに、最初の一言を交わすのが難しかったんだろうか。記憶の中から声だけを探し出すのは難しかった。",
-    "zh-CN": "三十五岁生日那天，是他先给父亲打的电话。从那时起，开头第一句话就像现在这样难说出口吗？从记忆里单单找出声音，太难了。",
-    "zh-TW": "三十五歲生日那天，是他先給父親打的電話。從那時起，開頭第一句話就像現在這樣難說出口嗎？從記憶裡單單找出聲音，太難了。"
+    "ko": "서른다섯 생일에 전화를 걸었을 때 아버지가 물었다. “잘 지내나?” 그 목소리는 지금도 흉내 낼 수 있었다. 편지 첫 줄은 아무리 생각해도 기억이 안 났다.",
+    "en": "“How’ve you been?” his father had asked when Minjun called on his thirty-fifth birthday. He could still do his father’s voice. Try as he might, he couldn’t remember the first line of that letter.",
+    "ja": "３５歳の誕生日に電話をかけたら、父が「元気にしてるか」と聞いた。あの声は今でもまねできる。手紙の書き出しは、いくら考えても思い出せなかった。",
+    "zh-CN": "三十五岁生日他打电话回去，爸爸问：“过得还好吗？”那声音他现在都能学出来。信的第一句却怎么也想不起来。",
+    "zh-TW": "三十五歲生日他打電話回去，爸爸問：「過得好嗎？」那聲音他現在都能學得來。信的第一句卻怎麼也想不起來。"
   },
   "winter_end": {
-    "ko": "아무도 편지를 받아 봤다는 사람이 없었다. 그때 일을 맡았던 반장이 한참 있다 답을 썼다. 찾으러 온 사람들한테만 줬다고. 보관하던 교무실이 이사하면서 나머지는 버렸다고 했다.\n\n그 얘길 듣자마자 다들 한마디씩 했다. 다행이다. 잘 버렸다. 절대 집으로 보내지 마라. 민준도 웃는 얼굴을 하나 붙였다. 그래 놓고 반장 이름을 눌렀다.",
-    "en": "No one said they had ever received their letter. The class president who'd been in charge of it finally wrote back. They'd only given them to people who came to collect. When the teachers' office that kept them moved, the rest were thrown out.\n\nThe moment they heard that, everyone chimed in. Thank god. Good riddance. Don't you dare send it to my house. Minjun added a smiley face too. Then he tapped the class president's name.",
-    "ja": "手紙を受け取ったという人は一人もいなかった。当時その係だった学級委員長が、しばらくして返事を書いた。取りに来た人にだけ渡したのだという。保管していた職員室が引っ越したとき、残りは捨てたらしかった。\n\nそれを聞くなり、みんな口々に言った。よかった。捨ててくれて助かった。絶対に家に送るなよ。ミンジュンも笑顔の絵文字を一つつけた。そうしておいて、学級委員長の名前を押した。",
-    "zh-CN": "没有一个人说收到过信。当年负责这件事的班长过了好一会儿才回复：只给来领的人发了。保管信的教务处搬家时，剩下的都扔了。\n\n一听这话，大家你一言我一语：太好了。扔得好。千万别寄到家里来。Minjun也跟着发了个笑脸。发完，他点开了班长的名字。",
-    "zh-TW": "沒有一個人說收到過信。當年負責這件事的班長過了好一會兒才回復：只給來領的人發了。保管信的教務處搬家時，剩下的都扔了。\n\n一聽這話，大家你一言我一語：太好了。扔得好。千萬別寄到家裡來。Minjun也跟著發了個笑臉。發完，他點開了班長的名字。"
+    "ko": "「근데 우리 저 편지 받았나?」\n\n그때 반장이 답을 달았다. 졸업하고 십 년 되던 해에 학교로 찾으러 온 애들한테 나눠 줬다고 했다. 남은 건 교무실을 옮길 때 버렸다고 했다.\n\n「잘 버렸다」\n「우리 집에 보냈으면 큰일 날 뻔했다」\n\n민준도 웃는 얼굴을 하나 보냈다. 영상은 책상이 나오는 데까지 도로 돌려 놨다.",
+    "en": "“Hey, did we ever get those letters?”\n\nTheir old class president replied. Ten years after graduation, the kids who’d gone back to school had picked theirs up. The rest had been thrown out when the staff moved offices.\n\n“Good riddance.”\n“I’d be dead if mine got sent home.”\n\nMinjun sent a laughing face too. Then he rewound to the shot of the desk.",
+    "ja": "「あの手紙、俺らもらったっけ？」\n\n当時の学級委員が答えた。卒業から１０年目に学校まで取りに来た人に渡したそうだ。残りは職員室を移したときに処分したという。\n\n「捨てて正解」\n「家に送られてたら大変だったわ」\n\nミンジュンも笑顔を一つ送った。動画を机が映るところまで巻き戻した。",
+    "zh-CN": "“对了，咱们后来收到信了吗？”\n\n当年的班长回了话。毕业第十年，谁回学校来取就发给谁。没领走的，搬办公室时扔了。\n\n“扔得好。”\n“真寄到家里我就完了。”\n\nMinjun也发了个笑脸，又把视频倒回拍到课桌的地方。",
+    "zh-TW": "「對了，我們後來有收到信嗎？」\n\n當年的班長回了訊息。畢業第十年，誰回學校來拿就發給誰。沒人領的，搬辦公室時丟了。\n\n「丟得好。」\n「真的寄到家裡我就完了。」\n\nMinjun也傳了個笑臉，又把影片倒回拍到課桌的地方。"
   },
   "winter_a": {
-    "ko": "내 편지를 본 적은 없는지 따로 물어본다",
-    "en": "Ask privately whether they ever saw your letter.",
-    "ja": "自分の手紙を見たことはないか、個別に訊いてみる",
-    "zh-CN": "私下问班长有没有见过自己的信",
-    "zh-TW": "私下問班長有沒有見過自己的信"
+    "ko": "반장에게 내 편지를 기억하냐고 따로 묻는다",
+    "en": "Ask the class president privately about his letter",
+    "ja": "学級委員に自分の手紙を覚えているか個別に聞く",
+    "zh-CN": "私下问班长还记不记得自己的信",
+    "zh-TW": "私下問班長還記不記得自己的信"
   },
   "winter_b": {
-    "ko": "영상을 찍은 사람에게 뒷부분도 보내 달라고 한다",
-    "en": "Ask whoever filmed it to send the rest of the video.",
-    "ja": "動画を撮った人に、続きも送ってほしいと頼む",
-    "zh-CN": "请拍视频的人把后半段也发过来",
-    "zh-TW": "請拍影片的人把後半段也發過來"
+    "ko": "영상을 올린 친구에게 뒷부분도 보내 달라고 한다",
+    "en": "Ask the friend who posted the clip for the rest",
+    "ja": "動画を上げた友達に続きを送ってもらう",
+    "zh-CN": "请发视频的同学把后半段也发来",
+    "zh-TW": "請傳影片的同學把後半段也傳來"
   },
   "winter_0": {
-    "ko": "기억난다는 답이 왔다. 반장이 조심스럽게 한 줄씩 보냈다. 「안은 안 봤어.」 「근데 니 봉투 겉에다가 뭐라고 적었는지 알아?」\n\n거기 돈 들어 있냐고 물어본 애가 하도 많아서 기억한단다. 「받는 사람한테 집 열쇠 꼭 같이 줄 것.」\n\n민준이 자기가 언제 집을 샀다고 열쇠를 주느냐고 하자 반장이 답했다. 「그걸 열아홉 살짜리한테 설명하든가.」",
-    "en": "The reply said they remembered. The class president sent it carefully, one line at a time. ‘I didn't look inside.’ ‘But you know what you wrote on the outside of your envelope?’\n\nThey remembered because so many kids had asked if there was money in it. ‘Be sure to give the recipient the house key with this.’\n\nWhen Minjun asked when he'd ever bought a house to be handing out keys, the class president answered: ‘Try explaining that to a nineteen-year-old.’",
-    "ja": "覚えているという返事が来た。委員長が、慎重に一行ずつ送ってきた。『中は見てない』『でも、お前が封筒の表に何て書いたか知ってる？』\n\n中に金が入っているのかと訊いてくる子があまりに多かったから、覚えているのだという。『受取人に、必ず家の鍵も一緒に渡すこと』\n\nいつ家を買ったっていうんだ、鍵なんか渡して、とミンジュンが言うと、委員長が返した。『それは十九の自分に説明しろよ』",
-    "zh-CN": "回复说记得。班长小心翼翼地一行一行发过来：“里面我没看。”“不过你知道你在信封外面写了什么吗？”\n\n说是因为太多孩子来问里面是不是装了钱，所以记得：“务必把家门钥匙一并交给收信人。”\n\nMinjun说，他什么时候买过房子了，还交钥匙。班长回道：“这话你跟十九岁的自己解释去。”",
-    "zh-TW": "回覆說記得。班長小心翼翼地一行一行發過來：「裡面我沒看。」「不過你知道你在信封外面寫了什麼嗎？」\n\n說是因為太多孩子來問裡面是不是裝了錢，所以記得：「務必把家門鑰匙一併交給收信人。」\n\nMinjun說，他什麼時候買過房子了，還交鑰匙。班長回道：「這話你跟十九歲的自己解釋去。」"
+    "ko": "「니가 봉투에 쓴 건 기억나. 애들이 그거 보고 나한테 자기들도 열쇠 맡겨야 되냐고 계속 물어봤거든」\n\n반장이 기억하는 대로 써 줬다.\n「편지 찾으러 올 때 서울 집 열쇠 가져올 것」\n\n민준은 한참 만에 답을 보냈다.\n「내가 그래서 못 갔네」",
+    "en": "“I remember what you wrote on the envelope. Everybody kept asking me where they should leave their keys.”\n\nThe class president typed it out from memory.\n“Bring the key to my place in Seoul when I come to pick this up.”\n\nIt took Minjun a while to reply.\n“So that’s why I couldn’t make it.”",
+    "ja": "「封筒に書いてあったのは覚えてる。あれを見た連中が、鍵はどこに預けるんだって何度も聞いてきたから」\n\n覚えているとおりに打ってくれた。\n「手紙を取りに来るときはソウルの自宅の鍵を持参すること」\n\nしばらくしてミンジュンは返した。\n「だから俺、行けなかったんだな」",
+    "zh-CN": "“你写在信封上的话我记得。大家看了老来问我，钥匙交哪儿。”\n\n班长凭记忆打了出来。\n“来取信时记得带上自己在首尔的房子的钥匙。”\n\n过了好一会儿，Minjun才回复。\n“难怪我没去成。”",
+    "zh-TW": "「你寫在信封上的話我記得。大家看了老是來問我，鑰匙交去哪裡。」\n\n班長憑記憶打了出來。\n「來拿信時記得帶上自己在首爾的房子的鑰匙。」\n\n過了好一會兒，Minjun才回覆。\n「難怪我沒去成。」"
   },
   "winter_1": {
-    "ko": "영상 뒷부분엔 아무도 없었다. 다른 사람을 찍으러 몸을 틀다가 가방에 든 채로 녹화가 된 모양이었다. 가방 지퍼 틈으로 빛이 비쳤다. 소리만 또렷했다.\n\n“김민준, 너는 그럼 서울 가면 어디서 잘 건데?” “우리 집에서 자야지.” “니네 서울에 집 있어?” “내가 지금부터 사면 되지.”\n\n그러고 웃는 소리가 들렸다. 그 목소리가 스스로 하는 말을 어찌나 믿고 있던지 민준은 한 번 더 틀어 들었다.",
-    "en": "There was no one in the rest of the video. They must have turned to film someone else and kept recording with the camera in the bag. Light came through the gap in the zipper. Only the sound was clear.\n\n\"Kim Minjun, so where are you gonna sleep when you go to Seoul?\" \"At my place.\" \"You've got a place in Seoul?\" \"I'll just buy one, starting now.\"\n\nThen came laughter. That voice believed what it was saying so completely that Minjun played it once more.",
-    "ja": "動画の続きには誰も映っていなかった。別の人を撮ろうと体をひねって、鞄に入れたまま録画されたらしい。鞄のファスナーの隙間から光が漏れていた。音だけがはっきりしていた。\n\n「キム・ミンジュン、お前じゃあソウル行ったらどこで寝るんだよ？」「うちで寝るんだよ」「お前んち、ソウルに家あんの？」「今から俺が買えばいいだろ」\n\nそれから笑い声がした。その声が自分の言うことをあまりにも信じていたので、ミンジュンはもう一度再生して聞いた。",
-    "zh-CN": "视频后半段一个人也没有。大概是转身去拍别人，镜头装在包里还在录。光从包的拉链缝里透进来，只有声音清清楚楚。\n\n“Kim Minjun，那你去了首尔睡哪儿？”“睡我家啊。”“你们家在首尔有房子？”“我从现在开始买不就行了。”\n\n接着是一阵笑声。那个声音对自己说的话深信不疑，Minjun忍不住又放了一遍。",
-    "zh-TW": "影片後半段一個人也沒有。大概是轉身去拍別人，鏡頭裝在包裡還在錄。光從包的拉鍊縫裡透進來，只有聲音清清楚楚。\n\n「Kim Minjun，那你去了首爾睡哪兒？」「睡我家啊。」「你們家在首爾有房子？」「我從現在開始買不就行了。」\n\n接著是一陣笑聲。那個聲音對自己說的話深信不疑，Minjun忍不住又放了一遍。"
+    "ko": "친구가 보내 준 뒷부분엔 교문 앞에 늘어선 차들만 나왔다. 화면 밖에서 누가 민준을 불렀다.\n\n“야, 김민준. 니 서울 가면 어디서 잘 건데?”\n“우리 집에서 자야지.”\n“너거 집 서울에 있나?”\n“내가 사면 되지.”\n\n친구들이 웃었다. 민준은 이어폰을 끼고 다시 들었다. 맨 먼저 웃은 건 자기였다.",
+    "en": "The rest of the clip showed a row of cars outside the school gate. Someone off camera called his name.\n\n“Hey, Kim Minjun. Where are you gonna sleep when you get to Seoul?”\n“At my place.”\n“Your folks have a place in Seoul?”\n“I’ll buy one.”\n\nHis friends laughed. Minjun put in his earbuds and played it again. He’d been the first to laugh.",
+    "ja": "友達が送ってくれた続きには校門前に並ぶ車しか映っていなかった。画面の外で誰かがミンジュンを呼んだ。\n\n「キム・ミンジュン、お前ソウル行ったらどこで寝るんだ？」\n「うちで寝るよ」\n「お前んち、ソウルに家あるの？」\n「俺が買えばいいだろ」\n\n友達が笑った。イヤホンをつけてもう一度聞いた。最初に笑ったのは自分だった。",
+    "zh-CN": "同学发来的后半段只拍到校门前的一排车。画面外有人喊Minjun。\n\n“喂，Kim Minjun，你去了首尔睡哪儿？”\n“睡我家啊。”\n“你家在首尔有房？”\n“我买一套就行了。”\n\n同学们都笑了。Minjun戴上耳机重听了一遍。第一个笑的是他自己。",
+    "zh-TW": "同學傳來的後半段只拍到校門前的一排車。畫面外有人喊Minjun。\n\n「欸，Kim Minjun，你去首爾要睡哪裡？」\n「睡我家啊。」\n「你家在首爾有房子？」\n「我買一間就好啦。」\n\n同學都笑了。Minjun戴上耳機又聽了一遍。第一個笑的是他自己。"
   },
   "walk": {
     "ko": "월요일 아침에 걷는 사람들이 있었다. 역 앞에 모여서 공원 입구까지 걷고 거기서 각자 흩어지는 모임이었다. 회비도 이름표도 없는데 비 오는 날에도 꼭 모여서 걸었다.",
@@ -2786,18 +2912,18 @@
     "zh-TW": "下第一場雪那天，他在社群論壇上發過一個帖子：這一帶住得最久的人，冬天都把衣服晾在哪兒？因為有件厚衣服三天都沒幹，他才問的。\n\n遲遲來了一條回覆：新開了一家通宵營業的自助洗衣店，可有人搬椅子去那兒睡覺，現在椅子全撤了。得靠著摺疊桌站著等。\n\nMinjun裝上週末要洗的衣服，走了過去。除了他，還有三四個人來烘衣服。一個放進衣服就走了，一個正和一床大被子較勁。\n\n對方請他幫忙抬一下被子的一頭。Minjun抓住兩個角。胳膊張到最大，中間還是拖在地上。兩人同時拉的話，大概能不著地疊好。\n\n「等一下。你那邊能往後退一步嗎？」\n\n洗衣機轉得轟轟響，聽不太清。對方用拇指和食指比了比：這麼一點。Minjun退了一步，被子在兩人之間兜滿了風，圓圓地鼓了起來。兩人面對面笑了。"
   },
   "floor_key": {
-    "ko": "졸업할 때 편지에 써 놨다는 집 열쇠가 생각났다. 그땐 당연히 열쇠 한 개면 집이 다 내 거라고 생각했다. 둘이서 잡아야만 접히는 이불 한 장을 펼 자리부터 있어야 되는데.",
-    "en": "He thought of the house key he'd apparently mentioned in the graduation letter. Back then he'd naturally assumed one key meant the whole house was his. When first you needed room to spread a single comforter that took two people to fold.",
-    "ja": "卒業のとき手紙に書いたという家の鍵を思い出した。あの頃は当然、鍵一つあれば家は全部自分のものだと思っていた。二人で持たなければ畳めない布団一枚を広げる場所が、まず必要なのに。",
-    "zh-CN": "他想起毕业时据说写在信封上的那把家门钥匙。那时他理所当然地以为，一把钥匙就意味着整个家都是自己的。可首先得有个地方，能铺开一床要两个人才叠得起来的被子。",
-    "zh-TW": "他想起畢業時據說寫在信封上的那把家門鑰匙。那時他理所當然地以為，一把鑰匙就意味著整個家都是自己的。可首先得有個地方，能鋪開一床要兩個人才疊得起來的被子。"
+    "ko": "졸업식 날 봉투에 서울 집 열쇠를 가져오라고 쓴 녀석이 지금 이 꼴을 보면 뭐랄까. 남의 이불 한쪽을 잡고 뒷걸음질을 치다 건조기에 엉덩이를 찧을 뻔했다.",
+    "en": "What would the kid who’d written himself that reminder about a house key say if he saw this? Minjun had nearly backed into the dryer holding up a stranger’s quilt.",
+    "ja": "卒業式の日、封筒にソウルの家の鍵を持ってこいと書いた自分が見たら、何と言うだろう。人の布団の端を持って後ずさりし、もう少しで乾燥機にお尻をぶつけるところだった。",
+    "zh-CN": "毕业那天在信封上写着要带首尔家门钥匙的那个男生，看到这一幕会说什么？他抓着陌生人的被角往后退，差点一屁股撞上烘干机。",
+    "zh-TW": "畢業那天在信封上寫著要帶首爾家門鑰匙的那個男生，看到這一幕會說什麼？他抓著陌生人的被角往後退，差點一屁股撞上烘衣機。"
   },
   "floor_tape": {
-    "ko": "졸업식 때 목소리가 생각났다. 서울에 집은 내가 사면 된다고 떠들던 그 애가 보면 놀랄 일이다. 남의 이불이 바닥에 안 닿게 접힌 게 요즘 들어 제일 반가운 일이라니.",
-    "en": "He thought of the voice from graduation day. The kid who'd crowed that he'd just buy a place in Seoul would be amazed. That lately, the happiest thing for him was a stranger's comforter folded without touching the floor.",
-    "ja": "卒業式のときの声を思い出した。ソウルの家なんか自分で買えばいいと騒いでいたあの子が見たら、驚くだろう。他人の布団が床につかずに畳めたのが、最近いちばん嬉しかったことだなんて。",
-    "zh-CN": "他想起毕业典礼那天的声音。那个嚷着首尔的房子自己买就行的孩子要是看到了，一定会吃惊。最近最让他高兴的事，竟然是别人的被子没碰着地就叠好了。",
-    "zh-TW": "他想起畢業典禮那天的聲音。那個嚷著首爾的房子自己買就行的孩子要是看到了，一定會吃驚。最近最讓他高興的事，竟然是別人的被子沒碰著地就疊好了。"
+    "ko": "“서울 가면 어디서 잘 건데?” 졸업식 영상에서 친구가 묻던 말이 생각났다. 이불을 잡고 선 두 사람 사이가 민준이 서울에서 처음 잤던 방보다 넓었다.",
+    "en": "“Where are you gonna sleep when you get to Seoul?” His friend’s voice from the graduation tape came back to him. The space between them was wider than the first room Minjun had slept in in Seoul.",
+    "ja": "「ソウル行ったらどこで寝るんだ？」卒業式の動画の友達の声がよみがえった。布団を持つ二人の間は、ソウルで初めて寝た部屋の幅より広かった。",
+    "zh-CN": "“去了首尔睡哪儿？”他想起毕业视频里同学问的话。两人拉着被子站开，比他刚到首尔睡的那间屋子还宽。",
+    "zh-TW": "「去了首爾睡哪裡？」他想起畢業影片裡同學問的話。兩人拉著被子站開，比他剛到首爾睡的那間房還寬。"
   },
   "floor_end": {
     "ko": "한 번 더 접으면 끝인데 상대가 이불을 놓지 않았다. “지금 이만큼이 얼마나 될까요?”\n\n새로 들어갈 집에 뭘 깔아야 되는데, 침대를 살지 이불 놓을 데를 만들지 고민이라고 했다. “이만큼을 아침마다 걷어서 넣어야 되잖아요. 저쪽 벽에 붙박이장이 들어갈지 모르겠어요.”\n\n민준은 전에 남의 방이랑 캐리어를 종이 위에 펴 놓고 계산해 본 적이 있었다. 접히는 가구는 다 접어 놓고 재면 안 된다고 대답했다. 그러고 나니 그 집이 어떻게 생겼는지 궁금해졌다.\n\n가방 앞주머니에서 반듯하게 접힌 도면 한 장이 나왔다. 입구에서 방까지 모서리가 두 개였다. 집을 구한 사람은 손가락으로 침대를 가져다 놓을 자리를 짚었다.\n\n민준은 탁자 위에 이불을 내려놓고 가장 긴 선의 길이를 봤다. 그 사람도 손가락을 가만히 뒀다. 어느 쪽 말을 먼저 해 주는 게 좋을까.",
