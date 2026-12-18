@@ -98,11 +98,11 @@
     "zh-TW": "他在抄了三遍的「方便接電話嗎」旁邊寫上日期。第二次是星期天。"
   },
   "pencil_ask": {
-    "ko": "빚 얘기를 처음부터 다시 적다가 ‘아마’라는 말에서 걸렸다.\n\n아마 그때 알았을 거다. 아마 얘기를 했을 거다. 주어를 빼고 쓰니까 아버지 얘기도 내 얘기처럼 읽혔다.",
-    "en": "Writing out the story of the debt, Minjun got stuck on “probably.”\n\nProbably knew by then. Probably told him. He had left out so many names that his father’s part could have been his own.",
-    "ja": "借金の経緯を書き直して、「たぶん」で止まった。\n\nたぶん知っていた。たぶん話した。主語がないせいで父の話まで自分のことに読めた。",
-    "zh-CN": "从头写起欠债的经过，Minjun卡在了“应该”上。\n\n那时候应该知道。应该提过。省掉了主语，父亲的事读起来也像自己的。",
-    "zh-TW": "從頭寫起欠債的經過，Minjun卡在了「應該」上。\n\n那時候應該知道。應該提過。省掉了主語，父親的事讀起來也像自己的。"
+    "ko": "빚 얘기를 처음부터 다시 적다가 ‘아마’에서 멈췄다.\n\n아마 그때 알았을 거다. 아마 얘기를 했을 거다. 주어를 빼고 쓰니 아버지 얘긴지 자기 얘긴지 구분이 안 됐다.",
+    "en": "He started writing down how the debt had come about and stopped at the word “probably.”\n\nProbably knew by then. Probably said something. He’d left out the names. Even he couldn’t tell which parts were about his father and which were about him.",
+    "ja": "借金の経緯を書き直すうちに、「たぶん」で手が止まった。\n\nたぶんあのときには知っていた。たぶん話した。主語を省いたせいで、父の話なのか自分の話なのか、書いた本人にもわからなかった。",
+    "zh-CN": "他从头写起欠债的经过，写到“应该”就停了笔。\n\n那时候应该已经知道了。应该说过了。没写主语，连他自己都分不清写的是父亲还是自己。",
+    "zh-TW": "他從頭寫起欠債的經過，寫到「應該」就停了筆。\n\n那時候應該已經知道了。應該說過了。省了主詞，連他自己都分不清寫的是父親還是自己。"
   },
   "pencil_a": {
     "ko": "직접 본 대목에만 줄을 긋는다",
@@ -140,11 +140,11 @@
     "zh-TW": "兩道線之間空著。想到可以補上的話，開頭仍是「應該」。"
   },
   "pencilBack1": {
-    "ko": "‘내 생각’이라고 적어 둔 문장을 소리 내 읽었다. 어디서 많이 들어 본 말투였다. 가만 보니 입버릇처럼 하던 말이었다.",
-    "en": "He read the sentence he’d marked “my guess” aloud. It sounded familiar. He said it all the time.",
-    "ja": "「自分の推測」と書き添えた一文を声に出して読んだ。どこかでよく聞いた言い方だと思ったら、自分の口癖だった。",
-    "zh-CN": "他把标着“我猜的”的那句话念了出来。听着耳熟，原来是自己的口头禅。",
-    "zh-TW": "他把註明「我猜的」的那句話念了出來。聽起來很耳熟，原來是自己的口頭禪。"
+    "ko": "‘아마 그때 알았을 거다.’ 누가 한 말인지 보려고 손가락으로 줄을 따라갔다. 이름 대신 ‘내 생각’이라고 적혀 있었다.",
+    "en": "“Probably knew by then.” He ran a finger along the line to see who’d said it. Instead of a name, he’d written “my guess.”",
+    "ja": "「たぶんあのときには知っていた」誰の言葉だったか、指でその行をたどった。名前の代わりに「自分の推測」と書いてあった。",
+    "zh-CN": "“那时候应该已经知道了。”他用手指顺着那行字往下找，想看看是谁说的。该写名字的地方写着“我猜的”。",
+    "zh-TW": "「那時候應該已經知道了。」他用手指順著那行字找，想看看是誰說的。該寫名字的地方寫著「我猜的」。"
   },
   "private_ask": {
     "ko": "한 번은 어머니가 통장을 펴 놓고 손가락으로 줄을 짚어 가며 설명해 준 적이 있었다. 그땐 빨리 듣고 일어나려고 고개만 끄덕였다.\n\n지금 어머니한테 딱 한 줄만 확인할 수 있다면 뭘 물어보지?",
