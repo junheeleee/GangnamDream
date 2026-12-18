@@ -688,8 +688,22 @@
 
 ### 12월 18일 · 잠이 모자란 아침과 마지막 반년
 
-[~] 착수. 일회성 T2 생활 사건·남은 돈과 시간의 선택, T1 마감 체인의 기존 마지막 연락. 수면 부족의 전날과 아침, 일찍 눕거나 커피를 마신 결과, 216~237주 계획의 세 답과 240주 연락의 연결을 검증한다. 이미 일어난 일과 실제 선택만 사용하고 지연 수신자·서명·208주 전후의 휴식 회상·저장·수치와 사건 순서를 지킨다. 현재 거처와 기존 초상·방의 음향 및 마감 연출을 사용한다. 만지는 파일은 content/events{,_en,_ja,_zh-CN,_zh-TW}/{life_events,arc_midgame,arc_drama}.json 세 사건, content/meta/full_game_localization.json, tools/full_game_volume_baseline.json, systems/LateChoices.gd, locale/late_choices.json, tools/AfterChoiceCheck.gd, 필요한 경우 content/meta/release_content_inventory.json과 docs/CONTENT_RATING_INVENTORY.md, 이 기록과 CLAUDE.md 및 docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md 링크다. 다섯 언어의 선택 전후와 저장 복귀, 같은 체험판 열 유형의 240주·후일담까지 대조한다.
+[x] T2 생활 사건·남은 돈과 시간의 선택, T1 마감 체인의 기존 마지막 연락. 수면 부족의 전날과 아침, 일찍 눕거나 커피를 마신 결과, 216~237주 계획의 세 답과 240주 연락의 연결을 검증한다. 이미 일어난 일과 실제 선택만 사용하고 지연 수신자·서명·208주 전후의 휴식 회상·저장·수치와 사건 순서를 지킨다. 현재 거처와 기존 초상·방의 음향 및 마감 연출을 사용한다. 만지는 파일은 content/events{,_en,_ja,_zh-CN,_zh-TW}/{life_events,arc_midgame,arc_drama}.json 세 사건, content/meta/full_game_localization.json, tools/full_game_volume_baseline.json, systems/LateChoices.gd, locale/late_choices.json, tools/AfterChoiceCheck.gd, 필요한 경우 content/meta/release_content_inventory.json과 docs/CONTENT_RATING_INVENTORY.md, 이 기록과 CLAUDE.md 및 docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md 링크다. 다섯 언어의 선택 전후와 저장 복귀, 같은 체험판 열 유형의 240주·후일담까지 대조한다.
 
-[~] 착수. 같은 묶음에 locale/minjun_thoughts.json 추가. 12월까지 밀린 사건에 월세가 여섯 번 남았다는 독백이 붙는 문제, 193주 계획과 수면 부족 재발 때의 실제 기록, 마지막 연락의 생일 중복까지 본다.
+[x] 같은 묶음에 locale/minjun_thoughts.json 추가. 12월까지 밀린 사건에 월세가 여섯 번 남았다는 독백이 붙는 문제, 193주 계획과 수면 부족 재발 때의 실제 기록, 마지막 연락의 생일 중복까지 본다.
 
-[~] 착수. 열 판에서 실제로 지연 판 171~172주에 수면 부족이 연속 발생했다. 현재 회차의 가장 최근 수면 선택에 맞춰 같은 아침의 반복을 막는다. 기존 수면 다음 주 연결을 담당하는 scenes/ui/DecisionPhone.gd와 locale/hands_on.json 두 파일을 추가한다. 사건을 옮기지 않는다.
+[x] 열 판에서 실제로 지연 판 171~172주에 수면 부족이 연속 발생했다. 현재 회차의 가장 최근 수면 선택에 맞춰 같은 아침의 반복을 막는다. 기존 수면 다음 주 연결을 담당하는 scenes/ui/DecisionPhone.gd와 locale/hands_on.json 두 파일을 추가한다. 사건을 옮기지 않는다.
+
+- 8f4b5d013 · 84550d099 · d9bcc2633. 5언어 각 18개 본문·선택·결과와 연결 9개. 193주에 쓴 이름, 잠을 지킨 한 시간, 결정을 미룬 빈칸에 따라 식탁·암막 커튼·밥솥을 먼저 본다. 216~237주의 손실 한도, 둘이 먹을 저녁값, 창밖 웃음소리는 240주에 한 번만 돌아온다. 서명과 지연 수신자, 204~214주 회상과 이전 기록을 보존한다. 체험판 33·38주의 커피도 본편 162·173주에 이어졌다. 171→172주와 별도 217→218주의 두 번째 아침은 직전 답에 따라 바뀐다.
+- 체험판 48주 저장에서 본편 49~240주·후일담 6쪽 자동 입력. 같은 10판에서 수면 부족 9판 11회, 193주 답 2/7/1, 216~217주 답 1/1/8. 마지막 연락의 하반기 계획 회수 1→10판. 수신자·선택·주별 수치·업적·결말·후일담 차이 0. 공통 문장 글자 비율 중앙값 4년 차 59.47→59.17%, 5년 차 48.16→48.07%. 별도 계획 세 판과 커피 한 판은 입력이 달라 수치 불변 비교에서 제외. 마지막 보완은 14판에 없던 공통 생일 첫 줄 13종에만 적용. 보완 뒤 두 판 재주행. 사람 체감·플레이 시간 미측정.
+- 1280×800 실화면 250장 중 언어별 표본 확인. 저장 복원·12월 지연 등 조건 115개 892쪽. 언어별 도입부 조합 2,480건 중 중복 860건만 생일 문장 한 줄 생략. 원장 기존 뉴스 393건·엔딩 1건 차이 그대로. 분량 검사 기존 24건 유지. 등급 목록에서 ‘계절도’의 ‘절도’ 오탐 1건 감소. 영향 검사 110개 통과. 마지막 두 파일 관련 25개 중 격리 복사본의 Git 원본 경로를 찾지 못한 등급 검사 1개는 원본 이력을 연결한 뒤와 실제 작업 폴더 양쪽에서 통과. 추적 파일 격리 컴파일 195개. 검수 위치는 build/night731/final/{results,matched,lookahead,pairs.json}·snaps·matrix. 다음은 3년 차 109·143·105주의 공통 문장과 앞선 선택.
+
+```
+도달 경로      PAIRS_OK 10 4 · NIGHT_OK count=65 pages=491 failures=0 · NIGHT_OK count=50 pages=401 failures=0 · MATRIX_OK total=2480 removed=860 otherwise_exact=1620
+생산자 ↔ 독자   content/events/life_events.json:5015 ↔ scenes/ui/DecisionPhone.gd:43 · content/events/arc_midgame.json:2672,2742 ↔ locale/minjun_thoughts.json:358 · systems/LateChoices.gd:294,303,334 ↔ content/events/arc_drama.json:1616,2187
+바꾸는 상태     마지막 계획 노출 1/10 → 10/10 · 1,920주 수치 차이 0 · 저장 필드 증감 0
+포기 시 잃는 것 health_sleep_debt W172·218 · arc_final_week / arc_y5_final_week_jiyeon_outbound W240
+서사 위치       4.W171–172 · 5.W193/216–237/240
+장면 계층       T2 / T1
+닫는 것         없음
+```
