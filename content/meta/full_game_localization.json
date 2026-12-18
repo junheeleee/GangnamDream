@@ -111620,8 +111620,8 @@
         "target_sha256": "163df4aba860c9f94d3318aadba4ddea209bcf056cffe80853ea57683bcdfa51"
       },
       "events:arc_endgame_sixmonths:/choices/1/result_text": {
-        "source_sha256": "a637213b0a8a1a4fc7ea9ff5db2b230614d9163987b5c61e580cfc6f57b93263",
-        "target_sha256": "54d012f990ec68762b90276c4e4f04940058c4004ea929199391f6397fcab801"
+        "source_sha256": "66ad44277de6cc8db38bfe8ec7f63df35d426684edd3e7b66bed0ff08c7c62b1",
+        "target_sha256": "67860d594f598e7ef2ce3473379e081ca2285f061c8fdbc68b7990210a1c02bc"
       },
       "events:arc_endgame_sixmonths:/choices/1/text": {
         "source_sha256": "fb56fb148665e24a6453f476d4b565bc585c35f876d107a6d6830b19808cea45",
@@ -168002,8 +168002,8 @@
         "target_sha256": "b0c80aee9b31666cc2c738a8d22a7d621c3e9202ca05e1178518304bf115fafa"
       },
       "events:arc_endgame_sixmonths:/choices/1/result_text": {
-        "source_sha256": "a637213b0a8a1a4fc7ea9ff5db2b230614d9163987b5c61e580cfc6f57b93263",
-        "target_sha256": "eb98e69c6e49c7f60102129a6b13a6cc88cdba6a0d8a0efa48ef40ff43caa84a"
+        "source_sha256": "66ad44277de6cc8db38bfe8ec7f63df35d426684edd3e7b66bed0ff08c7c62b1",
+        "target_sha256": "281294a07ce8a99b533539e9c3ff30e50dacc7245dd14191edc970eb67ad5642"
       },
       "events:arc_endgame_sixmonths:/choices/1/text": {
         "source_sha256": "fb56fb148665e24a6453f476d4b565bc585c35f876d107a6d6830b19808cea45",
@@ -230564,8 +230564,8 @@
         "target_sha256": "91365cc987a244b4b5c56ec1cd9998373933d3f0983377689bbd984c25e0efc7"
       },
       "events:arc_endgame_sixmonths:/choices/1/result_text": {
-        "source_sha256": "a637213b0a8a1a4fc7ea9ff5db2b230614d9163987b5c61e580cfc6f57b93263",
-        "target_sha256": "971a78bc6d2587e746b7990dd758fe2abe6c1ca7c986bfe89b78cc9a06cd480f"
+        "source_sha256": "66ad44277de6cc8db38bfe8ec7f63df35d426684edd3e7b66bed0ff08c7c62b1",
+        "target_sha256": "5061d8970a1c15b3daf17fbbb998a947c4d6ac798e2750b4e0b3ada654511637"
       },
       "events:arc_endgame_sixmonths:/choices/1/text": {
         "source_sha256": "fb56fb148665e24a6453f476d4b565bc585c35f876d107a6d6830b19808cea45",
@@ -243833,7 +243833,7 @@
       }
     }
   },
-  "accepted_sha256": "7dac73ea6d207c87c92d006536f00d417d85cce2db8d6c36f8e70c4788bcc189",
+  "accepted_sha256": "8978b73a83abf0d30ef821b7ef629ee320ab8a582e441495bdd430ef0831c7b8",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

@@ -118,6 +118,20 @@
     "zh-CN": "目送车离开",
     "zh-TW": "目送車子離開"
   },
+  "decision.sleep_again": {
+    "ko": "첫 번째 알람을 끄고 나서야 눈이 제대로 떠졌다. 두 번째 알람은 5분 뒤였다.\n\n일곱 시간 푹 잔 날엔 이맘때 벌써 이불을 개고 있었는데.\n\n이불 끝을 잡아 반으로 접었다. 그 위에 잠깐 머리만 대 본다는 게, 귀 바로 옆에서 알람이 울렸다.",
+    "en": "He was only fully awake once he’d turned off the first alarm. Five minutes to the next one.\n\nThe morning he’d slept a full seven hours, he’d already been folding his bedding by now.\n\nHe folded the quilt in half. He’d only meant to rest his head on it for a second. The alarm went off right by his ear.",
+    "ja": "最初のアラームを止めて、ようやく目が覚めた。次に鳴るのは五分後だ。\n\n七時間ぐっすり眠れた日は、今頃もう布団を畳んでたのに。\n\n布団の端をつかんで二つに折った。ちょっと頭をのせるだけのつもりが、耳元でアラームが鳴った。",
+    "zh-CN": "关掉第一个闹钟，他才算醒了。再过五分钟，第二个就要响了。\n\n睡足七个小时的那天，这会儿我都在叠被子了。\n\n他拎起被角，把被子对折。本来只想把头搁上去靠一会儿，闹钟就在耳边响了。",
+    "zh-TW": "關掉第一個鬧鐘，他才醒過來。再過五分鐘，第二個就要響了。\n\n睡飽七個小時的那天，這時候我都在摺被子了。\n\n他拉起被角，把被子對摺。本來只想把頭靠上去一下，鬧鐘就在耳邊響了。"
+  },
+  "decision.coffee_again": {
+    "ko": "휴대폰으로 몇 시인지 봤다. 화면이 꺼지자마자 다시 켰다. 몇 시였더라.\n\n커피 두 잔을 마시고 밀린 일을 끝낸 날도 밤에 이러고 있었다.\n\n그날은 잠이 안 와서 그랬지. 지금은 졸려서 숫자가 눈에 안 들어오는데.\n\n이번엔 시간을 소리 내서 읽었다.",
+    "en": "He checked the time on his phone. As soon as the screen went dark, he turned it back on. What time was it again?\n\nHe’d done this in bed the night he’d caught up on his work with two cups of coffee.\n\nThat night he couldn’t fall asleep. Now he could barely keep his eyes open long enough to read the numbers.\n\nThis time he read the time out loud.",
+    "ja": "スマホで時間を見た。画面が消えるとすぐにつけ直した。何時だったっけ。\n\nコーヒーを二杯飲んで、たまった用事を片づけた日の夜もこうしてた。\n\nあの晩は眠れなかったんだよな。今は眠くて数字が頭に入らないのに。\n\n今度は時刻を声に出して読んだ。",
+    "zh-CN": "他看了眼手机上的时间。屏幕刚暗下去，他又按亮了。刚才是几点来着？\n\n那回喝了两杯咖啡才忙完，晚上躺在床上也是这样。\n\n那晚是睡不着。现在倒好，困得连时间都看不进去。\n\n这回他把时间念出了声。",
+    "zh-TW": "他看了一眼手機上的時間。螢幕才剛暗下來，他又按亮了。剛剛是幾點啊？\n\n那次喝了兩杯咖啡才忙完，晚上躺在床上也是這樣。\n\n那晚是睡不著。現在倒好，睏得連時間都看不進去。\n\n這回他把時間唸了出來。"
+  },
   "decision.rested": {
     "ko": "알람이 울리기 전에 눈이 떠졌다. 운동화를 꺼내 현관에 놓았다.",
     "en": "He woke before the alarm and put his trainers by the door.",

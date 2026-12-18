@@ -357,11 +357,33 @@
   },
   "arc_endgame_sixmonths": {
     "before": {
-      "ko": "여섯 달. 예전 같으면 월세 여섯 번부터 셌을 텐데. 방금 나는 일요일이 몇 번인지 세고 있었다.",
-      "en": "Six months. I used to count rent payments first. Just now I was counting Sundays.",
-      "ja": "半年。昔ならまず家賃六回分って考えた。今、俺は日曜日が何回あるか数えてた。",
-      "zh-CN": "半年。从前我会先算六次房租。刚才我数的却是还有几个星期天。",
-      "zh-TW": "半年。從前我會先算六次房租。剛才我數的卻是還有幾個星期天。"
+      "ko": "올해 일요일이 몇 번 더 남았지? 예전엔 월세 낼 날부터 셌는데.",
+      "en": "How many Sundays are left this year? I used to count rent payments first.",
+      "ja": "今年、日曜はあと何回あるんだろう。前は家賃を払う回数から数えてたのに。",
+      "zh-CN": "今年还剩几个星期天？以前我总是先算还得交几次房租。",
+      "zh-TW": "今年還剩幾個星期天？以前我都先算還要繳幾次房租。"
+    },
+    "recall": "arc_final_year_start",
+    "recall_0": {
+      "ko": "돈 얘긴 안 하고 그냥 잘 지내냐고 전화하면 이상할까?",
+      "en": "Would it be strange if I called just to ask how they were doing and never brought up money?",
+      "ja": "お金の話はしないで、元気かって電話するだけじゃ変かな。",
+      "zh-CN": "不提钱，就打个电话问问最近过得怎么样，会不会有点奇怪？",
+      "zh-TW": "不提錢，就打通電話問問最近過得好不好，會不會很奇怪？"
+    },
+    "recall_1": {
+      "ko": "한 시간만 더 보고 잘까. 연초에도 딱 한 시간이 모자랐는데.",
+      "en": "One more hour of looking before bed? I was an hour short back in January, too.",
+      "ja": "あと一時間だけ見てから寝ようかな。年明けも、ちょうど一時間足りなかったんだよな。",
+      "zh-CN": "再看一个小时就睡？年初那会儿，差的也正好是一个小时。",
+      "zh-TW": "再看一個小時就睡？年初那時候，也是剛好差一個小時。"
+    },
+    "recall_2": {
+      "ko": "오늘 날짜까지 지우면 내일 또 이 칸부터 보겠지.",
+      "en": "If I erase today’s date too, I bet this is the first box I’ll look at tomorrow.",
+      "ja": "今日の日付まで消したら、明日もまたここから見るんだろうな。",
+      "zh-CN": "要是连今天的日期也删了，明天我一打开表格，准又先看这一格。",
+      "zh-TW": "要是連今天的日期都刪了，明天一打開表格，我八成又會先看這一格。"
     }
   },
   "arc_y5_sangchul_petition": {

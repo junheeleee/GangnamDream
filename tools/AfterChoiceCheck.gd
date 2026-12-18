@@ -20,6 +20,7 @@ func _ready() -> void:
 	_first_meal()
 	_last_evening()
 	_last_plan()
+	_sleep_again()
 	_late()
 	_saturday()
 	_coat()
@@ -999,6 +1000,27 @@ func _last_evening() -> void:
 	LocaleManager.set_language(language)
 
 
+func _sleep_again() -> void:
+	const PHONE := preload("res://scenes/ui/DecisionPhone.gd")
+	const ID := "health_sleep_debt"
+	var language := LocaleManager.language
+	for code in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(code)
+		GameState.start_new_game()
+		GameState.turn = 172
+		var body: String = DataRegistry.find_event(ID).description
+		GameState.event_log = [_applied(ID,172,0), _applied(ID,173,1)]
+		_expect(PHONE.scene_opening(ID,body)==body,"future morning "+code)
+		GameState.event_log = [_applied(ID,126,0)]
+		_expect(PHONE.scene_opening(ID,body)==PHONE.line("sleep_again"),"slept "+code)
+		GameState.event_log.append(_applied(ID,171,1))
+		_expect(PHONE.scene_opening(ID,body)==PHONE.line("coffee_again"),"coffee "+code)
+		_expect(PHONE.scene_opening("health_checkup_reminder",body).begins_with(PHONE.line("strained")),"checkup "+code)
+		GameState.event_log = [_applied(ID,171,3)]
+		_expect(PHONE.scene_opening(ID,body)==body,"invalid morning "+code)
+	LocaleManager.set_language(language)
+
+
 func _last_plan() -> void:
 	const L := AFTER.LATE
 	const PLAN := "arc_endgame_sixmonths"
@@ -1023,7 +1045,11 @@ func _last_plan() -> void:
 			GameState.event_log.append(_applied("arc_37_burn_or_light",204,0))
 			GameState.event_log.append(_applied(PLAN,week,ix))
 			_expect(L.opening(L.LAST,own+TAIL,{}) == own+TAIL,"plan repeated in its own text")
+			var variants: Dictionary = DataRegistry.find_event(L.LAST).description_if_known
+			var rest_of_plan := own.substr(own.find("\n\n")+2)
+			_expect(L._last_evening(L.LAST,own,variants,true)==rest_of_plan,"birthday repeated "+code)
 			GameState.flags.final_burn = true
+			_expect(L._last_evening(L.LAST,own,variants,true)==L.line("lastSleep")+"\n\n"+rest_of_plan,"lost rest "+code)
 			for id in L.FINAL_LETTERS:
 				var base: String = signed_text if id == L.LAST else DataRegistry.find_event(id).description
 				var shown := L.opening(id,base+TAIL,{})

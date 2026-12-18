@@ -300,7 +300,7 @@ static func _recall(event: String, first: int, last: int, flags: Array, words: A
 	return line(words[choice])
 
 
-static func _last_evening(id: String, body: String, variants: Dictionary) -> String:
+static func _last_evening(id: String, body: String, variants: Dictionary, birthday_shown := false) -> String:
 	if GameState.turn != 240: return body
 	var lead := ""
 	if id == LAST:
@@ -314,6 +314,9 @@ static func _last_evening(id: String, body: String, variants: Dictionary) -> Str
 	if cut < 0: return body
 	var opening := body.left(cut)
 	var rest := _recall("arc_37_burn_or_light",204,214,REST_FLAGS,REST_WORDS,lead)
+	# The three plan variants open with just the birthday countdown.
+	if birthday_shown and lead in PLAN_FLAGS:
+		return rest+body.substr(cut) if rest != "" else body.substr(cut+2)
 	if rest != "": opening += "\n"+rest
 	if GameState.flags.get("arc_endgame_sixmonths_seen",false) == true:
 		var plan := _recall("arc_endgame_sixmonths",216,237,PLAN_FLAGS,PLAN_WORDS,lead)
@@ -348,11 +351,13 @@ static func opening(id: String, original: String, book: Dictionary) -> String:
 		var start := body if known else line("crossStart")
 		return start+"\n\n"+(line("crossOld") if echo=="" else echo)+"\n\n"+line("crossEnd")+memory
 	if id in FINAL_LETTERS:
-		original = _last_evening(id,body,variants)+memory
+		var calendar := ""
 		var cash := _past(book,238)
 		var paper := _paper()
 		if not cash.is_empty() and paper!="" and cash.get("paper")==paper and (cash.branch=="pending")== (paper=="filed"):
-			return line(str(cash.branch)+"Last"+str(int(cash.pick)))+"\n\n"+original
+			calendar = line(str(cash.branch)+"Last"+str(int(cash.pick)))
+		original = _last_evening(id,body,variants,not calendar.is_empty())+memory
+		if not calendar.is_empty(): return calendar+"\n\n"+original
 	return original
 
 
