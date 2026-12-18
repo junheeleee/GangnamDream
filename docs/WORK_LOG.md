@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [맥·후반·은행](queue_archive/ORDER-731-TITLES.md) `faaea4562`.
+- [맥·후반·양복](queue_archive/ORDER-731-TITLES.md) `74eb44a49`.
 
 ## 2026-12-17
 
