@@ -20,6 +20,7 @@ from pathlib import Path
 
 from event_director_audit import MAIN_GAME, year_one_receipt_owned_ids
 from event_lifecycle import audit_author_only
+import story_schedule
 from event_schedule import DeferredFollowUpError, deferred_follow_ups
 from story_choice_fact_audit import story_fact_layout_errors
 
@@ -649,6 +650,9 @@ def check_flags():
                 ev = {**ev, "description_if_known": {k: v for k, v in variants.items() if k not in career_keys}}
             _walk_event_flags(ev, game_sets, game_reads_json,
                               cast_sets, cast_reads_json, where)
+
+    for flag, location in story_schedule.flag_reads():
+        game_reads_json.setdefault(flag, []).append(location)
 
     beat_path = os.path.join(content_dir, "meta", "hands_on_beats.json")
     for beat in load_events(beat_path):
@@ -1443,6 +1447,8 @@ def check_dead_arc_events(author_only_exempt=frozenset()):
                         follow_targets.add(root_id)
         except Exception:
             pass
+    for rows in story_schedule.read().values():
+        follow_targets.update(story_schedule.targets(rows))
     follow_targets.update(_r3_direct_receipt_owned_ids())
     for eid, p in trigger_only:
         if not eid:
@@ -1538,7 +1544,7 @@ def _gather_game_flags():
     write-only 오탐(정상 배선된 플래그를 죽었다고 잘못 잡는 것)을 막기 위해
     참조 판정을 넓게 잡는다: JSON 조건(flag/no_flag) + GD 코드의 모든 문자열
     리터럴(f.get/match/배열 등 간접 읽기까지 포함)."""
-    game_sets, reads = set(), set()
+    game_sets, reads = set(), {flag for flag, _ in story_schedule.flag_reads()}
     # 게임플레이 플래그는 이벤트 파일에서만 set/조건읽기 된다 (설정 JSON 제외 — 오탐 방지)
     for p in glob.glob(os.path.join(ROOT, "content", "events", "*.json")):
         try:

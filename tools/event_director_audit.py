@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from event_lifecycle import audit_author_only
+import story_schedule
 from event_schedule import deferred_follow_ups, deferred_target_ids
 
 
@@ -379,6 +380,11 @@ def scheduled_arc_ids(events: list[dict[str, Any]]) -> set[str]:
         for event_id in re.findall(r'\breturn\s+"([^"]+)"', block)
         if event_id in by_id
     }
+    for rows in story_schedule.read().values():
+        for event_id in story_schedule.targets(rows):
+            if event_id not in by_id:
+                raise ValueError(f"Unregistered story schedule target: {event_id}")
+            scheduled.add(event_id)
     # Chapter 4 uses small typed routers so its relationship and medical
     # variants remain readable. Their literal event IDs are product ingress,
     # even though _next_arc_id returns the helper result rather than a literal.

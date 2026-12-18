@@ -1,0 +1,64 @@
+extends RefCounted
+## Read-only weekly selection. The caller still owns bridges and receipt writes.
+## Lower priority numbers win inside a slot. A null end keeps late saves eligible.
+
+const TABLE := preload("res://content/meta/story_schedule.json")
+const HANBIT := preload("res://systems/HanbitRecruitment.gd")
+const FLOW := preload("res://systems/FullStoryFlow.gd")
+
+
+static func pick(slot: String, week: int, flags: Dictionary) -> String:
+	return select(TABLE.data.slots[slot], week, flags)
+
+
+static func select(rows: Array, week: int, flags: Dictionary) -> String:
+	var selected := ""
+	var best := 0
+	for row: Dictionary in rows:
+		var window: Array = row.weeks
+		if week < window[0] or (window[1] != null and week > window[1]):
+			continue
+		if not selected.is_empty() and row.priority >= best:
+			continue
+		if not _matches(row.when, flags):
+			continue
+		selected = row.id
+		if row.has("prefer") and not _matches(row.prefer, flags):
+			selected = row.fallback
+		best = int(row.priority)
+	return selected
+
+
+static func _matches(conditions: Dictionary, flags: Dictionary) -> bool:
+	# An empty fieldwork dictionary still means that the player opted in.
+	for key in conditions.get("present", []):
+		if not flags.has(key):
+			return false
+	for key in conditions.get("all", []):
+		if not flags.get(key, false):
+			return false
+	for key in conditions.get("none", []):
+		if flags.get(key, false):
+			return false
+	if conditions.has("job"):
+		var job: Dictionary = GameState.current_job
+		if conditions.job == "":
+			if not job.is_empty():
+				return false
+		elif job.get("id", "") != conditions.job:
+			return false
+	if conditions.has("min_money") and GameState.money < conditions.min_money:
+		return false
+	if conditions.has("max_money") and GameState.money > conditions.max_money:
+		return false
+	if conditions.has("relationship"):
+		# Cast getters may initialize a record. Previews must not write one.
+		var relation: Dictionary = conditions.relationship
+		var person: Dictionary = GameState.cast.get(relation.person, {})
+		if relation.has("stages") and person.get("stage", "unknown") not in relation.stages:
+			return false
+		if relation.has("min_affinity") and int(person.get("affinity", 0)) < relation.min_affinity:
+			return false
+	if conditions.get("hanbit_rescue", false) and FLOW.is_full_run():
+		return HANBIT.allows_rescue(flags, flags.get(FLOW.STATE_KEY, {}))
+	return true

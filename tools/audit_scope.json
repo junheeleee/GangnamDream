@@ -2979,6 +2979,9 @@
       "tool": "tools/event_director_audit.py",
       "why": "디렉터 풀·콜백 도달성·체인",
       "paths": [
+        "content/meta/story_schedule.json",
+        "systems/StoryScheduler.gd",
+        "tools/story_schedule.py",
         "content/events/**",
         "content/meta/chapter5_finale_ledger.json",
         "content/meta/chapter5_general_finale_ledger.json",
@@ -3538,6 +3541,9 @@
       "tool": "tools/arc_flow_sim.py",
       "why": "아크 예약 간격·이정표 순서",
       "paths": [
+        "content/meta/story_schedule.json",
+        "systems/StoryScheduler.gd",
+        "tools/story_schedule.py",
         "content/events/**",
         "content/meta/chapter5_causal_ledger.json",
         "content/meta/chapter5_finale_ledger.json",
@@ -5140,6 +5146,21 @@
         "tools/full_story_policy_metrics_self_test.py",
         "systems/RhythmRecall.gd",
         "systems/BodyBandScenes.gd"
+      ]
+    },
+    {
+      "tool": "tools/StoryScheduleCheck.tscn",
+      "godot": true,
+      "pre_autoload_qa": true,
+      "why": "주간 일정과 기존 저장의 한빛 취업, 계좌 선택, 우선순위와 대체 장면 판정",
+      "paths": [
+        "content/meta/story_schedule.json",
+        "systems/StoryScheduler.gd",
+        "tools/story_schedule.py",
+        "tools/StoryScheduleCheck.*",
+        "systems/HanbitRecruitment.gd",
+        "systems/FullStoryFlow.gd",
+        "scenes/MainGame.gd"
       ]
     },
     {

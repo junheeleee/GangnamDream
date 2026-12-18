@@ -1,0 +1,131 @@
+"""The weekly table is executable only where the director returns its choice."""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TABLE = ROOT / "content/meta/story_schedule.json"
+CALL = re.compile(r'var (\w+) := STORY_SCHEDULER\.pick\("(\w+)", t, f\)')
+KEYS = ("present", "all", "none")
+
+
+def require(ok, where):
+    if not ok:
+        raise ValueError("invalid story schedule: " + where)
+
+
+def name(key):
+    return isinstance(key, str) and bool(re.fullmatch("[a-zA-Z0-9_]+", key))
+
+
+def validate_conditions(conditions, where):
+    require(isinstance(conditions, dict) and set(conditions) <= {
+        *KEYS, "job", "min_money", "max_money", "relationship", "hanbit_rescue"}, where)
+    for key in KEYS:
+        items = conditions.get(key, [])
+        require(type(items) is list and all(name(k) for k in items)
+                and len(set(items)) == len(items), where)
+    require(not set(conditions.get("all", [])) & set(conditions.get("none", [])), where)
+    job = conditions.get("job", "")
+    require(job == "" or name(job), where)
+    for key in ("min_money", "max_money"):
+        require(type(conditions.get(key, 0)) is int, where)
+    if {"min_money", "max_money"} <= conditions.keys():
+        require(conditions["min_money"] <= conditions["max_money"], where)
+    require(conditions.get("hanbit_rescue", True) is True, where)
+    if "relationship" in conditions:
+        r = conditions["relationship"]
+        require(isinstance(r, dict) and set(r) <= {"person", "min_affinity", "stages"}
+                and name(r.get("person")) and len(r) > 1, where)
+        require(type(r.get("min_affinity", 0)) is int, where)
+        if "stages" in r:
+            require(type(r["stages"]) is list and r["stages"] and all(map(name, r["stages"])), where)
+
+
+def validate(table, block):
+    require(set(table) == {"schema_version", "slots"} and table["schema_version"] == 1,
+            "schema")
+    slots = table["slots"]
+    calls = CALL.findall(block)
+    require(isinstance(slots, dict) and slots and len(slots) == len(calls)
+            and set(slots) == {slot for _, slot in calls}, "unwired or duplicate slot")
+    for var, slot in calls:
+        pattern = (rf'(?m)^(\t+)var {var} := STORY_SCHEDULER\.pick\("{slot}", t, f\)\n'
+                   rf'\1if not {var}\.is_empty\(\):\n\1\treturn {var}$')
+        require(re.search(pattern, block), slot + " must return the chosen event")
+        priorities = set()
+        require(isinstance(slots[slot], list) and slots[slot], slot)
+        for row in slots[slot]:
+            core = {"id", "weeks", "priority", "when"}
+            require(set(row) in (core, core | {"prefer", "fallback"}), slot)
+            where = slot + "/" + str(row["id"])
+            require(name(row["id"]), where)
+            priority = row["priority"]
+            require(type(priority) is int and priority not in priorities, where + " priority")
+            priorities.add(priority)
+            weeks = row["weeks"]
+            require(type(weeks) is list and len(weeks) == 2, where)
+            first, last = weeks
+            require(type(first) is int and 1 <= first <= 240 and
+                    (last is None or type(last) is int and first <= last <= 240), where + " weeks")
+            validate_conditions(row["when"], where)
+            if "prefer" in row:
+                require(name(row["fallback"]) and row["fallback"] != row["id"]
+                        and row["prefer"], where + " fallback")
+                validate_conditions(row["prefer"], where)
+    return slots
+
+
+def read():
+    main = (ROOT / "scenes/MainGame.gd").read_text(encoding="utf-8")
+    block = main.split("func _next_arc_id(", 1)[1].split("\nfunc ", 1)[0]
+    return validate(json.loads(TABLE.read_text(encoding="utf-8")), block)
+
+
+def targets(rows):
+    for row in rows:
+        yield row["id"]
+        if "fallback" in row:
+            yield row["fallback"]
+
+
+def flag_reads():
+    for slot, rows in read().items():
+        for row in rows:
+            for guard in (row["when"], row.get("prefer", {})):
+                for field in KEYS:
+                    for flag in guard.get(field, []):
+                        yield flag, f"story_schedule.json [{slot}/{row['id']}]"
+
+
+def legacy_pick(rows, state):
+    """arc_flow_sim has no FullStoryFlow session, so Hanbit never blocks rescue."""
+    def matches(c):
+        if any(key not in state.flags for key in c.get("present", [])):
+            return False
+        if not all(state.flags.get(k) for k in c.get("all", [])):
+            return False
+        if any(state.flags.get(k) for k in c.get("none", [])):
+            return False
+        if "job" in c:
+            if not c["job"] and state.current_job:
+                return False
+            if c["job"] and c["job"] != state.current_job.get("id"):
+                return False
+        if not c.get("min_money", state.money) <= state.money <= c.get("max_money", state.money):
+            return False
+        if "relationship" in c:
+            r = c["relationship"]
+            if "stages" in r and state.get_cast_stage(r["person"]) not in r["stages"]:
+                return False
+            if "min_affinity" in r and state.get_cast_affinity(r["person"]) < r["min_affinity"]:
+                return False
+        return True
+
+    for row in sorted(rows, key=lambda r: r["priority"]):
+        first, last = row["weeks"]
+        if first <= state.t and (last is None or state.t <= last) and matches(row["when"]):
+            return row["id"] if matches(row.get("prefer", {})) else row["fallback"]
+    return ""

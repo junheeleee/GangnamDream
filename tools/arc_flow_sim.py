@@ -19,6 +19,7 @@
 """
 import re, json, glob, sys, os, math
 
+import story_schedule
 from event_schedule import deferred_follow_ups
 from story_choice_fact_audit import (
     STORY_FACT_SLOTS, representative_story_fact_index, story_fact_available,
@@ -245,6 +246,7 @@ while i < len(raw):
     merged.append((ind, tx))
     i += 1
 
+slots = story_schedule.read()
 triggers = []  # (arc_id, [conditions])
 stack = []
 for ind, tx in merged:
@@ -253,6 +255,11 @@ for ind, tx in merged:
     m_if = re.match(r'(if|elif)\s+(.*):$', tx)
     m_else = re.match(r'else\s*:$', tx)
     m_ret = re.search(r'return "((?:arc_|hyunsu_)[a-z0-9_]+)"', tx)
+    call = story_schedule.CALL.fullmatch(tx)
+    if call:
+        slot = call.group(2)
+        for event_id in story_schedule.targets(slots[slot]):
+            triggers.append((event_id, [c for _, c in stack] + [(slot, event_id)]))
     if m_ret:
         conds = [c for _, c in stack]
         inl = re.match(r'if\s+(.*):\s*return', tx)
@@ -790,6 +797,11 @@ class VisitFacts:
 
 def evalconds(conds, S):
     for r in conds:
+        if isinstance(r, tuple):
+            slot, expected = r
+            if story_schedule.legacy_pick(slots[slot], S) != expected:
+                return False
+            continue
         c = r.strip().rstrip(':')
         c = c.replace("LIVING.EVENINGS.ready(", "relationship_ready(")
         c = re.sub(r'_mp\.get\([^)]*\)', 'False', c)

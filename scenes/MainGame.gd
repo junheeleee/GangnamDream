@@ -11,6 +11,7 @@ const STEAM_APP_ID := "STEAM_APP_ID"  # TODO: Steamworks 등록 후 실제 App I
 const STEAM_FALLBACK_URL := "https://store.steampowered.com/search/?term=Gangnam%20Dream"
 const SEOUL_MAP_STRIP_SCRIPT = preload("res://ui_components/SeoulMapStrip.gd")
 const DEMO_CORE_LOOP_V2 = preload("res://systems/DemoCoreLoopV2.gd")
+const STORY_SCHEDULER := preload("res://systems/StoryScheduler.gd")
 const HANBIT = preload("res://systems/HanbitRecruitment.gd")
 const YEAR_ONE_FILM := preload("res://systems/YearOneFilm.gd")
 const YEAR_TWO_FILM := preload("res://systems/YearTwoFilm.gd")
@@ -8892,10 +8893,9 @@ func _next_arc_id(
 		return generic_finale_id
 
 	if FULL_STORY_FLOW.is_full_run():
-		if t == 7 and f.has(HANBIT.PREP) and not f.get("arc_job_rejection_seen", false) and GameState.current_job.is_empty():
-			return "arc_job_first_rejection"
-		if t == 10 and f.has(HANBIT.PREP) and GameState.current_job.is_empty() and not f.get("arc_rescue_job_seen", false) and not f.get("startup_intent", false) and not f.get("creator_started", false):
-			return "arc_rescue_job"
+		var before_recruitment_id := STORY_SCHEDULER.pick("before_recruitment", t, f)
+		if not before_recruitment_id.is_empty():
+			return before_recruitment_id
 		var recruitment := HANBIT.scheduled_event(t, f)
 		if not recruitment.is_empty() and not f.get(HANBIT.RECEIPT[recruitment], false):
 			return recruitment
@@ -9139,20 +9139,9 @@ func _next_arc_id(
 		# 세 플래그 모두 없으면 카페 씬을 안 본 것 — 재검사 방지
 		if not preview_only:
 			GameState.flags["cafe_callback_seen"] = true
-	# ★ 첫 유혹의 후폭풍/보상 (턴 8) — 선택에 따라 갈림
-	if f.get("lent_account", false) and not f.get("arc_temptation_fallout_seen", false) and t >= 8:
-		return "arc_temptation_fallout"
-	# Legacy polluted saves may still contain both kept_clean_hands and
-	# lent_account. The concrete account-lending history must win so those saves
-	# never replay prose claiming the card/account was never handed over.
-	if f.get("kept_clean_hands", false) \
-			and not f.get("lent_account", false) \
-			and not f.get("arc_temptation_clean_seen", false) and t >= 8:
-		return "arc_temptation_clean"
-	# 불합격 메일 — 구직 2주차(t>=8), 아직 무직, 첫 탈락 경험
-	if t >= 8 and GameState.current_job.is_empty() \
-			and not f.get("arc_job_rejection_seen", false):
-		return "arc_job_first_rejection"
+	var after_cafe_id := STORY_SCHEDULER.pick("after_cafe", t, f)
+	if not after_cafe_id.is_empty():
+		return after_cafe_id
 
 	# ── 챕터1 루트·테마별 반응 (t>=8) — 프롤로그 선택이 씬을 만든다 ──
 	if t >= 8 and f.get("route_invest", false) \
@@ -9193,14 +9182,9 @@ func _next_arc_id(
 				"arc_gosiwon_wall", t, preview_only, resolve_bridges):
 			return "arc_gosiwon_wall"
 
-	# ★ 신규 유저 안전망 (턴 10+) — 아직 무직이면 고시원 주인이 일자리를 소개한다.
-	#   거절 가능. 창업/크리에이터 의도가 있으면 안 뜸.
-	if t >= 10 and GameState.current_job.is_empty() \
-			and not f.get("arc_rescue_job_seen", false) \
-			and (not FULL_STORY_FLOW.is_full_run() or HANBIT.allows_rescue(f, f.get(FULL_STORY_FLOW.STATE_KEY, {}))) \
-			and not f.get("startup_intent", false) \
-			and not f.get("creator_started", false):
-		return "arc_rescue_job"
+	var after_wall_id := STORY_SCHEDULER.pick("after_wall", t, f)
+	if not after_wall_id.is_empty():
+		return after_wall_id
 
 	# ── 전문화 분기 이벤트 — 성향 자각 직후 1회 ──
 	if _career_specialization_ready(f):

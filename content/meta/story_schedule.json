@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "slots": {
+    "before_recruitment": [
+      {"id":"arc_job_first_rejection","weeks":[7,7],"priority":10,"when":{"present":["hanbit_fieldwork"],"none":["arc_job_rejection_seen"],"job":""}},
+      {"id":"arc_rescue_job","weeks":[10,10],"priority":20,"when":{"present":["hanbit_fieldwork"],"none":["arc_rescue_job_seen","startup_intent","creator_started"],"job":""}}
+    ],
+    "after_cafe": [
+      {"id":"arc_temptation_fallout","weeks":[8,null],"priority":10,"when":{"all":["lent_account"],"none":["arc_temptation_fallout_seen"]}},
+      {"id":"arc_temptation_clean","weeks":[8,null],"priority":20,"when":{"all":["kept_clean_hands"],"none":["lent_account","arc_temptation_clean_seen"]}},
+      {"id":"arc_job_first_rejection","weeks":[8,null],"priority":30,"when":{"job":"","none":["arc_job_rejection_seen"]}}
+    ],
+    "after_wall": [
+      {"id":"arc_rescue_job","weeks":[10,null],"priority":10,"when":{"job":"","none":["arc_rescue_job_seen","startup_intent","creator_started"],"hanbit_rescue":true}}
+    ]
+  }
+}

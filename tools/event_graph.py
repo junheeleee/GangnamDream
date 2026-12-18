@@ -6,7 +6,27 @@ event_graph.py — 강남드림 이벤트 흐름도 (CDN 불필요, file:// 로�
 """
 import json, glob, os, sys, html as html_mod
 
+import story_schedule
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def scheduled_sections():
+    # One card can have both a dated slot and a later recovery window.
+    windows = {}
+    for slot, rows in story_schedule.read().items():
+        for row in rows:
+            first, last = row["weeks"]
+            label = f"{first}주" if first == last else (
+                f"{first}주부터" if last is None else f"{first}~{last}주")
+            if row["when"].get("job") == "":
+                label += " 무직"
+            if "hanbit_fieldwork" in row["when"].get("present", []):
+                label += " 한빛 준비"
+            for target in story_schedule.targets([row]):
+                windows.setdefault(target, []).append((first, label))
+    for event_id in sorted(windows, key=lambda key: min(windows[key])[0]):
+        yield event_id, None, "schedule", " / ".join(label for _, label in windows[event_id])
+
 
 # 아크 이벤트 순서 (MainGame._next_arc_id 기준 — 직접 관리하는 주요 분기점)
 ARC_SEQUENCE = [
@@ -22,9 +42,7 @@ ARC_SEQUENCE = [
     ("arc_intro_03_sns",       "인트로: SNS",                     "intro",      "t≥5"),
     ("cafe_00",                "★ 카페 분기 시나리오",            "cafe",       "t≥6"),
     ("arc_intro_04_hyunsu",    "인트로: 현수",                    "intro",      "t≥7"),
-    ("arc_temptation_fallout", "유혹 후폭풍 (lent_account)",      "temptation", "t≥8"),
-    ("arc_temptation_clean",   "유혹 보상 (kept_clean_hands)",    "temptation", "t≥8"),
-    ("arc_rescue_job",         "안전망: 무직 구조",               "rescue",     "t≥5 무직"),
+    *scheduled_sections(),
     ("arc_spec_career",        "전문화: 커리어",                  "spec",       "pending_spec_career"),
     ("arc_spec_invest",        "전문화: 투자",                    "spec",       "pending_spec_invest"),
     ("arc_spec_found",         "전문화: 창업",                    "spec",       "pending_spec_found"),
@@ -82,7 +100,7 @@ ARC_COLOR = {
     "jaehyuk":     ("#d19a66", "#1a1008"),
     "sangchul":    ("#56b6c2", "#081214"),
     "spec":        ("#61afef", "#080f1a"),
-    "rescue":      ("#61afef", "#080f1a"),
+    "schedule":    ("#61afef", "#080f1a"),
     "milestone":   ("#f0b429", "#1a1400"),
 }
 
@@ -270,7 +288,8 @@ def generate(events, out_path):
         if arc_type != prev_type:
             sections_html.append(f'<div class="section-title">{arc_type}</div>')
             prev_type = arc_type
-        sections_html.append(render_arc_section(arc_id, arc_label, arc_type, condition, events))
+        label = arc_label or events.get(arc_id, {}).get("title") or arc_id
+        sections_html.append(render_arc_section(arc_id, label, arc_type, condition, events))
 
     page = f"""<!DOCTYPE html>
 <html lang="ko">
