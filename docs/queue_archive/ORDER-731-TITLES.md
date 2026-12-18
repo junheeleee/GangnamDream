@@ -829,3 +829,7 @@
 장면 계층       T2
 닫는 것         없음
 ```
+
+### 12월 18일 · 이사 뒤에도 같은 방인지
+
+[~] 착수. 일회성 T1·T2. 10판의 이사·결혼, 지연의 방문과 현수의 연락, 거울과 반환점 메모를 현재 집·과거 기억·전용 삽화로 나눠 확인한다. 보증금 차액과 월 고정비도 확인하며 경제·연애·해금 판정은 유지한다. 만지는 파일은 content/events{,_en,_ja,_zh-CN,_zh-TW}/{arc_romance_specials,callback_events_40,callback_events_41,callback_events_46,drama_events}.json 중 해당 사건, content/meta/{story_rules,full_game_localization}.json, locale/jiyeon_speech.json, scenes/StoryMode.gd, assets/{scene_audio_manifest,event_visual_contracts}.json, assets/GOSHIWON_VISUAL_BIBLE.md, tools/{CGRuntimeCheck,GalleryReplaySnapshotCheck,HousingKeepsakeCheck}.gd, tools/peak_scene_chain_audit.py, 이 기록과 CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md 연결부.
