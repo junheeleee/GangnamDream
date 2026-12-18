@@ -16060,7 +16060,7 @@ func _check_w174_father_call() -> bool:
 					direct += 1
 				if not await _w174_read_to_choices(W174_NUMBER):
 					return false
-				var cold_resume := int(route["root_choice"]) < 0 and decision == 0
+				var cold_resume := int(route["root_choice"]) < 0
 				if cold_resume:
 					if not await _reload_prechoice("choices", W174_NUMBER) \
 							or not _w174_surface(W174_NUMBER, true, "cold choices"):
@@ -16093,8 +16093,8 @@ func _check_w174_father_call() -> bool:
 	print("W174_FATHER_CALL_OK paths=%d remembered=%d direct=%d connected=%d missed=%d choice_v4=%d result_v4=%d ending_choices=%d" % [
 		paths, remembered, direct, connected, missed, choice_v4, result_v4, ending_choices])
 	return paths == 30 and remembered == 10 and direct == 20 \
-		and connected == 15 and missed == 15 and choice_v4 == 5 \
-		and result_v4 == 5 and ending_choices == 30
+		and connected == 15 and missed == 15 and choice_v4 == 10 \
+		and result_v4 == 10 and ending_choices == 30
 
 func _missed_contact_direct(event_id: String, home: String = "") -> bool:
 	var event: Dictionary = _story.get("_current")
