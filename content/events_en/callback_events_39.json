@@ -1,16 +1,16 @@
 [
   {
     "id": "callback_daeun_knows_struggle_echo",
-    "title": "Hard Times, Together",
-    "description": "Another hard day.\n\nHe was sitting on a park bench on the way home when Daeun came and sat down beside him without asking anything.\n\n\"How was today?\"\n\nThose few words brought back the day {name} first said it out loud.\n\"Honestly, things have been really hard lately.\"",
+    "title": "How Many Minutes?",
+    "description": "{name} checked his phone from the park bench. He was a little early to meet Daeun.\n\nHe’d once told her he kept counting the days until he turned thirty-eight.\n\n“Did you do that while you were waiting for me today?” she’d asked. He’d only been counting the minutes till she arrived.\n\n“Been waiting long?” Daeun was standing beside the bench. {name} moved his bag onto his lap. She sat down and asked how he’d been lately.",
     "choices": [
       {
-        "text": "\"Still hard. But better with you here.\"",
-        "result_text": "Daeun laughed a little, then said nothing.\nShe just stayed beside {name}.\n\n\"I want to go through the hard part with you.\" {name} didn't bring up what she had said that day. Her shoulder was there again today."
+        "text": "Say it’s still hard, but you liked waiting for her today",
+        "result_text": "He admitted he still counted the days sometimes. Daeun smiled when he said today he’d been checking the time to see when she’d get there.\n\n“Me too. I thought that light over there would never change.” Daeun pointed to the crossing. People were just starting to cross again."
       },
       {
-        "text": "\"It got better. Don't worry.\"",
-        "result_text": "She looked skeptical. Didn't push.\n\nBetter or just numb — she probably couldn't tell.\nNeither could {name}, honestly."
+        "text": "Say you’ve been doing better lately",
+        "result_text": "These days he forgot to count more often than he remembered. “What about today?” Daeun asked.\n\n{name} reached for his phone and laughed. He’d have to check what day it was first. Daeun laughed too."
       }
     ]
   },

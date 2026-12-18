@@ -4824,27 +4824,38 @@
    "note": "12-10 수정: 민준→현수 반말, 현수→민준 존댓말이 뒤바뀌어 있었다"
   },
   "arc_y4_father_call_answered_on_ktx": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "alive",
-     "quote": "아버지와 연결된 통화가",
+     "quote": "다시 귀에 대자 아버지 목소리가 들렸다",
      "require": [
       {
        "path": "flags",
        "op": "lacks",
        "value": "father_passed"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "다시 귀에 대자 아버지 목소리가 들렸다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "called_father_on_ktx"
       }
      ]
     }
    ]
   },
   "arc_y4_father_call_missed_on_ktx": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "alive",
-     "quote": "아버지에게서 온 부재중 전화도 없었다",
+     "quote": "아버지한테 전화가 온 것도 아닌데",
      "require": [
       {
        "path": "flags",
@@ -4852,11 +4863,22 @@
        "value": "father_passed"
       }
      ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "아버지한테 전화가 온 것도 아닌데",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "did_not_call_father_on_ktx"
+      }
+     ]
     }
    ]
   },
   "arc_father_call_on_ktx": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "alive",
@@ -4876,11 +4898,11 @@
    "checks": []
   },
   "arc_father_call_on_ktx_number": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "alive",
-     "quote": "연락처 화면 한가운데 아버지 이름이",
+     "quote": "병원에 다시 들어가시고",
      "require": [
       {
        "path": "flags",
@@ -4936,8 +4958,31 @@
    "checks": []
   },
   "arc_36_night_doubt": {
-   "reviewed": "2026-12-10",
-   "checks": []
+   "reviewed": "2026-12-18",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "그때는 낮에도 대답이 같았다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "daytime_conviction"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "달력하고 결제 내역을 대조해 가며",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "arc_y4_midpoint_receipt_seen"
+      }
+     ]
+    }
+   ]
   },
   "arc_y4_bill_night_unattached": {
    "reviewed": "2026-12-10",
@@ -5125,8 +5170,53 @@
    "checks": []
   },
   "arc_37_burn_or_light": {
-   "reviewed": "2026-12-10",
-   "checks": []
+   "reviewed": "2026-12-18",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "강남이 아니어도 좋겠다고 생각한 날",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "opened_other_door"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "강남에 집을 사겠다고 다시 마음먹던 날",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "reaffirmed_motive"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "아침까지 미룬 질문이",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "deferred_question"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "작년에 한 정거장 먼저 내려서",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "improved_diet"
+      }
+     ]
+    }
+   ]
   },
   "arc_37_ending_peace": {
    "reviewed": "2026-12-10",
@@ -5480,7 +5570,7 @@
    ]
   },
   "arc_y5_sangchul_petition": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "relation",
@@ -5490,6 +5580,61 @@
        "path": "flags",
        "op": "lacks",
        "value": "sangchul_reported"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "아버지 통장에 돈 넣어 주셨을 때요",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "cleared_father_debt_from_sangchul"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "사과 받아들인다고 했잖아요",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "sangchul_forgiven"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "내 이름 대고 사람 만나러 다닐 때는",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "sangchul_leveraged"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "그 얘긴 묻어 두기로 했잖아요",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "sangchul_truth_buried"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "그날 제가 나가고 먼저 연락드린 적 없죠",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "sangchul_quietly_distanced"
       }
      ]
     }
@@ -5540,8 +5685,20 @@
    "checks": []
   },
   "callback_daeun_knows_struggle_echo": {
-   "reviewed": "2026-12-10",
-   "checks": []
+   "reviewed": "2026-12-18",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "다은이 오기까지 남은 몇 분뿐이었다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "daeun_knows_struggle"
+      }
+     ]
+    }
+   ]
   },
   "callback_daeun_year3_stable_echo": {
    "reviewed": "2026-12-10",

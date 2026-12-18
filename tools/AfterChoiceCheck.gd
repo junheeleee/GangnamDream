@@ -14,6 +14,7 @@ func _ready() -> void:
 		_expect("ダエン" not in str(row.get("ja", "")), "Daeun name differs from the Japanese cast")
 		for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
+	_train_and_bench()
 	_late()
 	_saturday()
 	_coat()
@@ -769,6 +770,59 @@ func _late_pick(week: int, branch: String, option: int) -> void:
 	_expect(AFTER.commit(week,key,option)==L.line(branch+str(option)), "answer " + branch)
 	_expect(AFTER.commit(week,key,option).is_empty(), "duplicate " + key)
 	_expect(before == [GameState.money,GameState.health,GameState.mental,GameState.get_total_asset_value()], "double settlement " + key)
+
+
+func _train_and_bench() -> void:
+	const L := AFTER.LATE
+	const LIFE := preload("res://systems/LifePaths.gd")
+	const BURN := "arc_37_burn_or_light"
+	const PLANS := ["reaffirmed_motive", "deferred_question", "opened_other_door"]
+	const RECALLS := ["nightKeep", "nightLater", "nightHome"]
+	var language := LocaleManager.language
+	for lang in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(lang)
+		for called in [true, false]:
+			for answer in (3 if called else 4):
+				GameState.start_new_game()
+				GameState.turn = 177
+				GameState.event_log.append(_applied("arc_father_call_on_ktx_number", 174, 0 if called else 1))
+				_expect(L.scene(177, {}).is_empty(), "invented train reply")
+				var follow := "arc_y4_father_call_answered_on_ktx" if called else "arc_y4_father_call_missed_on_ktx"
+				GameState.event_log.append(_applied(follow, 174, answer))
+				var recall := ("heard" if called else "missed") + str(answer)
+				var seen := L.scene(177, {})
+				_expect(str(seen.get("text", "")).begins_with(L.line(recall) + "\n\n"), "train " + recall)
+				GameState.flags.father_passed = true
+				_expect(L.scene(177, {}).is_empty(), "train after loss")
+		for i in 3:
+			GameState.start_new_game()
+			GameState.turn = 204
+			GameState.flags[PLANS[i]] = true
+			GameState.flags.improved_diet = true
+			_expect(LIFE.thought(BURN).is_empty(), "invented night from flags")
+			GameState.event_log.append(_applied(L.NIGHT, 180, i))
+			_expect(LIFE.thought(BURN) == LIFE.line(RECALLS[i]), "lost night at dinner")
+			GameState.flags[LIFE.BOOK] = {"lunch":{"pick":0}}
+			_expect(LIFE.thought(BURN).begins_with(LIFE.line("lightMeal") + "\n"), "lost lunch")
+			GameState.flags.erase(LIFE.BOOK)
+			GameState.flags[PLANS[(i + 1) % 3]] = true
+			_expect(LIFE.thought(BURN).is_empty(), "contradictory night")
+			GameState.flags.erase(PLANS[(i + 1) % 3])
+			GameState.flags.erase("improved_diet")
+			_expect(LIFE.thought(BURN).is_empty(), "night repeated after main paragraph")
+	LocaleManager.set_language(language)
+	GameState.start_new_game()
+	GameState.turn = 140
+	var bench: Dictionary = DataRegistry.find_event("callback_daeun_knows_struggle_echo")
+	GameState.flags.daeun_knows_struggle = true
+	GameState.flags.daeun_romance_started = true
+	_expect(EventManager._event_passes_hard_state_contracts(bench), "blocked local bench")
+	GameState.flags.arc_daeun_hometown_1_seen = true
+	_expect(not EventManager._event_passes_hard_state_contracts(bench), "bench during hometown visit")
+	GameState.flags.arc_daeun_hometown_2_seen = true
+	_expect(EventManager._event_passes_hard_state_contracts(bench), "no bench after return")
+	GameState.flags.daeun_ended = true
+	_expect(not EventManager._event_passes_hard_state_contracts(bench), "bench after breakup")
 
 
 func _late() -> void:

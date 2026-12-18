@@ -664,7 +664,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost"],
-        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "c1c23cc6d455ebc47ba282c61d34f7bef9fbab4631e2ee0a5816fc751948e158"
+        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "cec75d2c07ab9e704c2736ac7f6abddd91d036a7c3ca96e4876a0ace0590dedc"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 125, "expected_file_count": 45, "expected_ids_sha256": "008e9465f893f8576fc96c5fde42ec88c79bae0810830172f080dbfb88080871", "expected_content_sha256": "71a2a5a243804eb1ecaece1247cda05d2f8989c446e241d85360895d0413a40c"
+        "expected_event_count": 123, "expected_file_count": 45, "expected_ids_sha256": "2687826caddb4b48f21d44d4e033722c6317f6eb34debb3a4842a1f0ad63564b", "expected_content_sha256": "31bd728318b60cb98a14c60250132f35fa19fa495aeed92c018e8b9fe0bcc6b2"
       },
       "facts": [
         {
@@ -820,7 +820,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo", "arc_daeun_04b_future"],
-        "expected_event_count": 74, "expected_file_count": 42, "expected_ids_sha256": "17ce280f6809ed31f5649879f1b67621fb94019b58d6019a10c85b049d07666c", "expected_content_sha256": "7373d6dd8425d379f063b265c12173a1a99968eafe80a7b5adfa74099e0ea009"
+        "expected_event_count": 74, "expected_file_count": 42, "expected_ids_sha256": "17ce280f6809ed31f5649879f1b67621fb94019b58d6019a10c85b049d07666c", "expected_content_sha256": "e7036fcc28f3b0c15ebf4c92730078375a18fdda53739549bba84664154b785f"
       },
       "facts": [
         {

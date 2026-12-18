@@ -887,6 +887,9 @@ func _event_passes_hard_state_contracts(event: Dictionary) -> bool:
 		return false
 	if DAEUN_CURRENT_CONTACT.has(id) and VISITS.daeun_ended():
 		return false
+	# The bench is a present-day meeting. Defer it on phone-only days.
+	if id == "callback_daeun_knows_struggle_echo" and VISITS.channel("daeun", GameState.turn) != "local":
+		return false
 	if id == "callback_daeun_first_kind_memory" and (
 			YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN) or YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN_REGULAR)):
 		return false

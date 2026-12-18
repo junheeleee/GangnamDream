@@ -1190,25 +1190,25 @@
     "zh-TW": "改了標題，地點還在。他把那裡也清空了。"
   },
   "heard0": {
-    "ko": "열차에서 아버지한테 어디가 아프냐고 물어 놓고, 대답이 끝날 때까지 기다렸다. 그때 길게 들리던 숨소리가 자꾸 생각났다.",
-    "en": "On the train he’d asked his father how he felt and waited for the whole answer. That long breath kept coming back to him.",
-    "ja": "電車で父に具合を聞き、話し終えるまで待った。あの長い息が何度も耳によみがえった。",
-    "zh-CN": "在列车上，他问父亲身体怎么样，等着父亲慢慢说完。那一声长长的呼吸总在耳边响起。",
-    "zh-TW": "在列車上，他問父親身體怎麼樣，等著父親慢慢說完。那一聲長長的呼吸總在耳邊響起。"
+    "ko": "아버지가 숨이 차다고 하셨을 때였다. 괜찮으시냐고 한 번 더 물어보려다가, 대답하시려면 또 숨이 차실 것 같아서 기다렸다.",
+    "en": "When his father said he was short of breath, Minjun almost asked if he was all right. Answering would cost him another breath. He waited.",
+    "ja": "父が息が切れると言ったときのことだ。大丈夫かと聞きかけたが、答えるのにまた息が切れそうで、黙って待った。",
+    "zh-CN": "爸爸说喘不上气的时候，Minjun差点又问了一句还好吗。想到爸爸还得费力气回答，他就静静等着。",
+    "zh-TW": "爸爸說會喘的時候，Minjun差點又問了一句還好嗎。想到爸爸還得費力氣回答，他便靜靜等著。"
   },
   "heard1": {
-    "ko": "병원에 못 들렀다고 말씀드리기까지 터널을 몇 개나 지났더라. 아버지 목소리보다 기차 소리가 더 잘 떠올랐다.",
-    "en": "How many tunnels before he’d told Dad he hadn’t stopped at the hospital? He could hear the train more clearly than his father’s voice.",
-    "ja": "病院に寄れなかったと言うまでに、いくつトンネルを抜けたろう。父の声より列車の音がはっきり残っていた。",
-    "zh-CN": "穿过几个隧道才告诉父亲自己没去医院？比起父亲的声音，他记得更清楚的是列车的响声。",
-    "zh-TW": "穿過幾個隧道才告訴父親自己沒去醫院？比起父親的聲音，他記得更清楚的是列車的響聲。"
+    "ko": "병원에 안 들렀다고 말씀드렸을 때 아버지는 한참 만에 “그래” 하셨다. 내가 창원 간다고 미리 말씀드렸으면 기다리셨을까.",
+    "en": "When Minjun admitted he’d skipped the visit, it took his father a while to say, “I see.” Would he have waited for him if he’d known Minjun was coming to Changwon?",
+    "ja": "病院に寄らなかったと打ち明けたとき、父はしばらくして「そうか」と言った。昌原に行くと先に伝えていたら、待っていたかな。",
+    "zh-CN": "听他说没去医院，爸爸隔了好一会儿才应了声“哦”。要是事先告诉爸爸自己要去昌原，他会等着吗？",
+    "zh-TW": "聽他說沒去醫院，爸爸隔了好一會兒才應了聲「喔」。要是早點告訴爸爸自己要去昌原，他會等著嗎？"
   },
   "heard2": {
-    "ko": "서울 도착 시각을 분 단위로 불러 드리면서 민준은 전광판만 쳐다봤다. 아버지는 그 숫자를 어디다 적으셨을까.",
-    "en": "He’d read the arrival time down to the minute, eyes fixed on the display. He wondered if his father had written it down.",
-    "ja": "電光掲示板を見つめて、ソウル到着を分まで伝えた。父はどこかに書き留めただろうか。",
-    "zh-CN": "他盯着电子屏，把到首尔的时间报到了分。父亲有没有找张纸记下来？",
-    "zh-TW": "他盯著電子屏，把到首爾的時間報到了分。父親有沒有找張紙記下來？"
+    "ko": "그날 기차가 몇 시에 도착했는지 아직도 기억났다. 아버지가 전화로 그 시각을 되풀이하셨다. “여덟 시 십이 분.”",
+    "en": "Minjun still remembered when the train was due in. His father had repeated the time back to him over the phone. “Twelve past eight.”",
+    "ja": "あの日の汽車の到着時刻を今も覚えている。電話の向こうで父が一度繰り返した。「八時十二分」",
+    "zh-CN": "那趟火车几点到站，Minjun还记得。爸爸在电话里跟着念了一遍。“八点十二分。”",
+    "zh-TW": "那班火車幾點到站，Minjun還記得。爸爸在電話裡跟著念了一遍。「八點十二分。」"
   },
   "missed0": {
     "ko": "휴대폰 사진첩에 아버지 번호와 열차 편명이 나란히 남아 있었다. 그날 누르지 않은 통화 버튼도 같이 찍혔다.",
@@ -1218,11 +1218,11 @@
     "zh-TW": "相冊里，父親的號碼和公車路線並排放著。那個沒按下去的通話鍵也在。"
   },
   "missed1": {
-    "ko": "창원에서 기차가 출발한 시각 옆에 짧게 적혀 있었다. ‘안 걸었다.’",
-    "en": "Beside the departure time from Changwon he’d written, “Didn’t call.”",
-    "ja": "昌原の発車時刻の横に「かけなかった」とだけあった。",
-    "zh-CN": "昌原发车时间旁边只写着“没打电话”。",
-    "zh-TW": "昌原發車時間旁邊只寫著「沒打電話」。"
+    "ko": "창원에서 출발한 시각 옆에 전화를 안 했다고 적어 뒀다. 기차에서 내리면 금방 걸 줄 알았는데.",
+    "en": "Beside the departure time from Changwon, Minjun had noted that he hadn’t called. He’d thought he would as soon as he got off the train.",
+    "ja": "昌原を出た時刻の横に、電話しなかったと書いておいた。汽車を降りたらすぐにかけるつもりだったのに。",
+    "zh-CN": "从昌原发车的时间旁边，Minjun记下了自己没打电话的事。当时还以为一下车就会打。",
+    "zh-TW": "從昌原發車的時間旁邊，Minjun記下了自己沒打電話的事。當時還以為一下車就會打。"
   },
   "missed2": {
     "ko": "열차에서 아버지한테 쓰다 만 줄 알았던 문자는 마침표까지 다 찍혀 있었다. 전송만 안 했다.",
@@ -1232,18 +1232,18 @@
     "zh-TW": "他以為在車上給父親寫的簡訊沒寫完。連句號都有，只差沒發。"
   },
   "missed3": {
-    "ko": "아버지한테 전화를 안 하고 창밖만 봤다. 어두워진 유리창에 비친 맞은편 승객의 책 제목까지 기억났다.",
-    "en": "Instead of calling Dad he’d looked out the window. He even remembered the other passenger’s book title reflected in the dark glass.",
-    "ja": "父に電話せず車窓を見ていた。暗いガラスに映った向かいの人の本の題名まで覚えている。",
-    "zh-CN": "没给父亲打电话，他一直望着窗外。连暗下来的车窗里映出的那本书的书名，他都记得。",
-    "zh-TW": "沒給父親打電話，他一直望著窗外。連暗下來的車窗里映出的那本書的書名，他都記得。"
+    "ko": "창원에서 올라오던 기차 안에서 전화를 걸지는 않았다. 대신 창밖을 보면서 혼자 “아버지” 하고 불러 봤다.",
+    "en": "Minjun hadn’t called on the way back from Changwon. He’d looked out the train window and whispered, “Dad.”",
+    "ja": "昌原からの帰りの汽車で電話はかけなかった。窓の外を見ながら一人で「父さん」と呼んでみた。",
+    "zh-CN": "从昌原回来的火车上，Minjun没打电话。他望着窗外，轻轻叫了声“爸”。",
+    "zh-TW": "從昌原回來的火車上，Minjun沒打電話。他望著窗外，輕輕喊了聲「爸」。"
   },
   "answered_ask": {
-    "ko": "통화 기록에서 아버지 이름을 길게 눌렀다. 자주 쓰는 연락처로 올릴 수도 있고, 따로 벨소리를 정할 수도 있었다. 늘 전화를 거는 쪽은 아버지였다. 내 이름은 저쪽 화면에서 어디쯤에 있을까.",
-    "en": "He held down Dad’s name. He could pin the number or give it a ringtone. Dad usually called first. Where did his own name sit on the other screen?",
-    "ja": "父の名前を長押しした。よく使う連絡先にするか、着信音を変えるか。いつも先にかけるのは父だ。向こうでは自分の名前はどの辺だろう。",
-    "zh-CN": "长按父亲的名字，可以置顶，也可以单独设铃声。平时多是父亲先打过来。自己的名字在父亲那边排在哪儿呢？",
-    "zh-TW": "長按父親的名字，可以置頂，也可以單獨設鈴聲。平時多是父親先打過來。自己的名字在父親那邊排在哪兒呢？"
+    "ko": "민준은 연락처에서 아버지 이름을 꾹 눌렀다. 맨 위에 고정할 수도 있고, 아버지 전화에만 벨소리를 따로 정할 수도 있었다. 아버지 전화기엔 내가 뭐라고 저장돼 있을까.",
+    "en": "Minjun held down his father’s name in his contacts. He could pin it to the top or give his father a ringtone of his own. What name did Dad have him under?",
+    "ja": "ミンジュンは連絡先の父の名前を長押しした。一番上に固定することも、父専用の着信音を選ぶこともできた。父さんは俺を何て登録してるんだろう。",
+    "zh-CN": "Minjun长按通讯录里爸爸的名字。可以置顶，也可以单独给爸爸设个铃声。爸爸手机里给我存的是什么名字呢？",
+    "zh-TW": "Minjun長按通訊錄裡爸爸的名字。可以置頂，也可以單獨幫爸爸設個鈴聲。爸爸手機裡把我存成什麼名字呢？"
   },
   "answered_a": {
     "ko": "아버지 번호를 맨 위에 둔다",
@@ -1274,11 +1274,11 @@
     "zh-TW": "試聽了二十來種，選了最像老家座機的那個。又放了一遍，差點脫口而出一聲「餵」。"
   },
   "silent_ask": {
-    "ko": "그날 집에 와서도 전화가 안 온 게 차라리 다행이라고 생각했다. 막상 통화 기록을 보니 같은 날 저녁에 번호를 몇 번이나 검색했다.\n\n이번엔 뭐라고 시작할까.",
-    "en": "He’d been relieved that the phone stayed quiet when he got home. His search history showed how many times he’d looked up the number that evening.\n\nHow could he start?",
-    "ja": "あの晩、帰っても電話が鳴らずほっとした。検索履歴にはその晩だけで何度も父の名があった。\n\n今度はどう切り出そう。",
-    "zh-CN": "那晚回到家电话没响，他松了口气。再看搜索记录，光那晚他就查了好几次父亲的号码。\n\n这次该怎么开口？",
-    "zh-TW": "那晚回到家電話沒響，他松了口氣。再看搜索記錄，光那晚他就查了好幾次父親的號碼。\n\n這次該怎麼開口？"
+    "ko": "민준은 문자 입력창에 ‘아버지’라고 썼다. 평소 같으면 전화를 걸어서 “저예요” 하면 될 텐데.\n\n그다음엔 뭐라고 하지?",
+    "en": "Minjun typed “Dad” into a text. On the phone he could usually just say, “It’s me.”\n\nWhat would he say next?",
+    "ja": "ミンジュンはメールに「父さん」と打った。いつもなら電話で「俺だよ」と言えば済むのに。\n\nそのあと、何て言おう。",
+    "zh-CN": "Minjun在短信里打了个“爸”字。平时打电话，说句“是我”就行了。\n\n接下来该说什么呢？",
+    "zh-TW": "Minjun在簡訊裡打了個「爸」字。平常打電話，說句「是我」就好了。\n\n接下來該說什麼呢？"
   },
   "silent_a": {
     "ko": "기차에서 못 한 말을 문자로 보낸다",
@@ -2618,11 +2618,11 @@
     "zh-TW": "電影還沒放完就有人起身，他決定等到片尾最後一個名字過去再走。可現在能寫進筆記本的名字，只有主演一個。"
   },
   "nightEnd": {
-    "ko": "계산기가 꺼져 있었다. 수첩을 앞으로 몇 장 넘기다가 손끝에 뭔가 걸렸다. 강남에 집을 사겠다고 꾹꾹 눌러 쓴 자국이 뒷장까지 패여 있었다.\n\n그때 이걸 쓰면서 몇 살까지라고 했더라. 그 나이가 되면 당장 어디서 뭘 하고 싶었더라.\n\n“꼭 강남이어야 되나?”\n\n잠이 깰까 봐 작게 말해 놓고 혼자 웃었다. 두 시간째 깨어 있었다.",
-    "en": "His screen had gone dark. His fingertip caught on a ridge as he turned back through his notebook. He’d pressed so hard writing about buying a place in Gangnam that he could feel it on the next sheet.\n\nHow old had he said he’d be by then? What had he wanted to do the minute he got there?\n\n“Does it have to be Gangnam?”\n\nHe’d whispered for fear of waking himself up. That made him laugh. He’d been awake for two hours.",
-    "ja": "画面が消えていた。手帳を何枚か戻ると、指先に何かが引っかかった。江南で家を買うと力いっぱい書いた跡が、次の紙にまで残っていた。\n\n何歳までにと書いたっけ。その歳になったら、真っ先に何をしたかったんだろう。\n\n「江南じゃなきゃだめかな」\n\n眠気が飛ばないように小声で言って、自分で笑った。もう二時間も起きていた。",
-    "zh-CN": "屏幕暗了。他把笔记本往前翻了几页，指尖碰到一道凸痕。那句“在江南买房”，用力大得下一页都能摸到笔痕。\n\n那时说好几岁之前来着？到了那个年纪，头一件想做的事是什么？\n\n“非得是江南吗？”\n\n怕说大声了赶跑睡意，他压低声音，自己又笑了。都醒了两个钟头了。",
-    "zh-TW": "螢幕暗了。他把筆記本往前翻了幾頁，指尖碰到一道凸痕。那句「在江南買房」，用力大得下一頁都能摸到筆痕。\n\n那時說好幾歲之前來著？到了那個年紀，頭一件想做的事是什麼？\n\n「非得是江南嗎？」\n\n怕說大聲了趕跑睡意，他壓低聲音，自己又笑了。都醒了兩個鐘頭了。"
+    "ko": "휴대폰 화면이 꺼졌다. 수첩을 펴고 종이를 비스듬히 기울여 봤다. ‘강남에 집 한 채.’ 꾹꾹 눌러 쓴 자국이 뒷장까지 나 있었다.\n\n그때는 매물 사진을 밤새 넘겨 봤다. 거실 바닥에 햇빛이 길게 드는 집을 골라 따로 저장해 뒀다.\n\n“꼭 강남이어야 되나?”\n\n민준은 저장해 둔 사진을 찾아 동네 이름을 손가락으로 가리고 봤다.",
+    "en": "His phone went dark. He opened his notebook and tilted the page. “A place in Gangnam.” He’d pressed so hard he could still see the words on the next sheet.\n\nBack then, he’d spent whole nights looking through listings. He’d saved the ones with long stretches of sunlight across the living room floor.\n\n“Does it have to be Gangnam?”\n\nMinjun found one of the photos and covered the name of the neighborhood with his finger.",
+    "ja": "スマホの画面が消えた。手帳を開いて紙を斜めにしてみた。「江南に家を買う」。力を込めて書いた跡が次のページにも残っていた。\n\nあのころは一晩中物件の写真を見ていた。居間の床に日が奥まで差し込む部屋を選んで保存していた。\n\n「江南じゃなきゃだめかな」\n\nミンジュンは保存した写真を探し出し、地名を指で隠して見た。",
+    "zh-CN": "手机屏幕暗了。他摊开笔记本，斜着看了看纸面。“在江南买一套房。”当时下笔太重，下一页都留下了印子。\n\n那时候他整夜翻房源照片，专挑阳光能照进客厅深处的房子存下来。\n\n“非得是江南吗？”\n\nMinjun翻出存下的照片，用手指挡住地名再看。",
+    "zh-TW": "手機螢幕暗了。他攤開筆記本，斜著看了看紙面。「在江南買一套房。」當時下筆太重，下一頁都留下了壓痕。\n\n那時他整晚翻房屋照片，專挑陽光能照進客廳深處的房子存下來。\n\n「非得是江南嗎？」\n\nMinjun翻出存下的照片，用手指遮住地名再看。"
   },
   "saturdayTitle": {
     "ko": "토요일에 하던 일",
@@ -2632,25 +2632,25 @@
     "zh-TW": "每到週六"
   },
   "nightAnswer0": {
-    "ko": "다 갚았다고 처음 적은 날을 찾았다. 그 밑에 ‘다음 달부터 내가 쓴 돈만 갚으면 됨’이라고 써 놨다.\n\n그때는 그게 좋아서 버스 안에서 몇 번이고 통장을 열어 봤다. 출금 내역에 꼬박꼬박 찍히던 이자 두 글자가 다음 달엔 안 찍힐 거라서.\n\n민준은 30억에 다시 동그라미를 쳤다. 내일은 한 달에 얼마씩 모아야 하는지, 토요일에 쉬어도 그만큼 모을 수 있는지 따져 볼 생각이었다.",
-    "en": "He found the day he’d written “Paid in full.” Underneath it he’d added, “From next month I only owe what I spend.”\n\nHe’d been so pleased he’d checked his bank account over and over on the bus. Next month, for once, there’d be no line marked “Interest.”\n\nMinjun circled three billion again. Tomorrow he’d work out what he needed to save each month and whether he could still do it with Saturdays off.",
-    "ja": "「完済」と初めて書いた日を探した。その下に「来月からは自分が使った分だけ返せばいい」とあった。\n\nあのときはうれしくて、バスの中で何度も口座を開いた。毎月引き落とし欄に並んでいた「利息」の二文字が、来月からは消える。\n\nミンジュンは三十億にもう一度丸をつけた。明日、毎月いくら貯めればいいか、土曜に休んでもそれだけ貯められるか計算してみよう。",
-    "zh-CN": "他翻到第一次写下“还清了”的那天。下面还有一句，“从下个月起，只用还自己花的钱了。”\n\n那天他高兴得在公交车上反复查账户。每个月扣款明细里都有的“利息”两个字，下个月就看不到了。\n\nMinjun 又把三十亿圈了起来。明天算算每个月要存多少，周六休息的话，还能不能存够。",
-    "zh-TW": "他翻到第一次寫下「還清了」的那天。下面還有一句，「從下個月起，只用還自己花的錢了。」\n\n那天他高興得在公車上反復查帳戶。每個月扣款明細里都有的「利息」兩個字，下個月就看不到了。\n\nMinjun 又把三十億圈了起來。明天算算每個月要存多少，週六休息的話，還能不能存夠。"
+    "ko": "마지막으로 빚을 갚은 날 수첩에 적어 둔 글을 찾았다. ‘다음 달부터는 내가 쓴 돈만 갚으면 됨.’\n\n버스 안에서 통장을 몇 번이나 들여다봤다. 이자가 빠져나간 자리에 다음 달엔 아무것도 안 찍힐 거라서.\n\n‘강남에 집 한 채’ 밑에 다시 줄을 그었다. 이번에는 옆에 한 줄 더 적었다. ‘토요일을 쉬면 매달 얼마나 모을 수 있지?’",
+    "en": "He found the note he’d made on the day of the last payment. “Starting next month, all I have to pay back is what I spent.”\n\nOn the bus that day he’d checked his bank statement over and over. Next month there’d be a gap where the interest payment used to be.\n\nHe underlined “A place in Gangnam” again. This time he added a question beside it. “How much could I save each month if I took Saturdays off?”",
+    "ja": "最後の返済をした日の書き込みを見つけた。「来月からは自分で使った分だけ返せばいい」\n\nあの日はバスの中で何度も通帳を開いた。毎月利息が引かれていたところが来月は空く。それがうれしかった。\n\n「江南に家を買う」にもう一度線を引いた。今度は隣に「土曜に休んだら、月にいくら貯められる？」と書き足した。",
+    "zh-CN": "他找到了还清债务那天写的几句话。“从下个月起，只用还自己花的钱。”\n\n那天在公交车上，他把存折看了又看。每个月扣利息的地方，下个月就空出来了。\n\n他又给“在江南买一套房”下面画了道线，旁边添了一句：“要是周六休息，每个月能攒多少？”",
+    "zh-TW": "他找到了還清債務那天寫下的幾句話。「從下個月起，只要還自己花的錢。」\n\n那天在公車上，他把存摺看了又看。每個月扣利息的地方，下個月就空出來了。\n\n他又在「在江南買一套房」下面畫了條線，旁邊添了一句：「要是週六休息，每個月能存多少？」"
   },
   "nightAnswer1": {
-    "ko": "‘아침에 한 번 더.’ 수첩에 써 놓고 휴대폰을 엎었다.\n\n잠깐, 아침에 뭘 한 번 더 하라고?\n\n이대로 두면 아침에 또 계산부터 할 게 뻔했다. 몇 번을 두드려도 똑같이 나올 텐데.\n\n민준은 화면을 다시 켰다. ‘강남에 꼭 가야 하는지, 맨정신일 때 생각해 볼 것.’ 글씨가 커져서 마지막 두 글자는 아랫줄에 썼다.",
-    "en": "“Once more in the morning.” He wrote it in his notebook and turned his phone face down.\n\nWait. Do what once more?\n\nIf he left it at that, he knew he’d do the sums again first thing. He could punch those numbers in a hundred times and get the same answer.\n\nMinjun lit the screen again. “Think about whether it has to be Gangnam when I’m wide awake.” His writing got so big he had to put the last two words on the next line.",
-    "ja": "「朝もう一回」と手帳に書いて、スマホを伏せた。\n\n待てよ。朝、何をもう一回？\n\nこれじゃ朝一番にまた計算してしまう。何度やったって同じ数字が出るのに。\n\nミンジュンは画面をもう一度つけた。「頭がはっきりしているときに、江南じゃなきゃだめなのか考える」字がだんだん大きくなって、最後の二文字は次の行に書いた。",
-    "zh-CN": "他在笔记本里写下“早上再来一次”，把手机扣了过去。\n\n等等，早上再来一次什么？\n\n只写这几个字，明早起来肯定又得先算一遍。算多少遍不都是那个数吗？\n\nMinjun 重新点亮屏幕。“等脑子清醒了再想想，是不是非得去江南。”字越写越大，最后两个字只好挤到下一行。",
-    "zh-TW": "他在筆記本里寫下「早上再來一次」，把手機扣了過去。\n\n等等，早上再來一次什麼？\n\n只寫這幾個字，明早起來肯定又得先算一遍。算多少遍不都是那個數嗎？\n\nMinjun 重新點亮螢幕。「等腦子清醒了再想想，是不是非得去江南。」字越寫越大，最後兩個字只好擠到下一行。"
+    "ko": "‘아침에 한 번 더.’ 수첩에 써 놓고 휴대폰을 엎었다.\n\n잠깐, 아침에 뭘 한 번 더 하라고?\n\n이대로 두면 아침에 또 계산부터 할 게 뻔했다. 몇 번을 두드려도 똑같이 나올 텐데.\n\n‘강남에 꼭 가야 하는지, 잠 깨고 나서 생각해 볼 것.’ 자리가 모자라 끝에 두 글자는 아랫줄에 썼다.",
+    "en": "“Try again in the morning.” He wrote it in his notebook and laid his phone facedown.\n\nWait. Try what again?\n\nIf he left it at that, he’d reach straight for the calculator in the morning. He knew what number he’d get.\n\n“When I’m wide awake, think about whether it has to be Gangnam.” He ran out of space and put the last two words on the next line.",
+    "ja": "「朝、もう一度」。手帳に書いて、スマホを伏せた。\n\n待てよ。朝、何をもう一度やるんだ？\n\nこれじゃ朝になったらまた電卓をたたくに決まってる。何度やっても同じ数字が出るのに。\n\n「目が覚めてから、どうしても江南に行きたいのか考えること」。入りきらず、最後の二文字は次の行に書いた。",
+    "zh-CN": "“早上再来一次。”他在笔记本上写完，把手机扣在一旁。\n\n等等，早上再来一次什么？\n\n就这么写着，早上一准又从算账开始。算几遍结果都一样。\n\n“睡醒了再想想，到底是不是非得去江南。”一行写不下，最后两个字挤到了下一行。",
+    "zh-TW": "「早上再來一次。」他在筆記本上寫完，把手機翻過去。\n\n等等，早上再來一次什麼？\n\n就這麼寫著，早上肯定又先拿起計算機。算幾次結果都一樣。\n\n「睡醒了再想想，到底是不是非得去江南。」一行寫不下，最後兩個字擠到下一行。"
   },
   "nightAnswer2": {
-    "ko": "민준은 수첩 한쪽에 30억을 쓰고 옆에 집을 그렸다. 방 두 개에 부엌 하나. 어머니가 오면 어느 방에서 주무실까. 창문 큰 쪽에 베개를 하나 그려 넣었다.\n\n다 그리고 보니 현관이 없었다. 벽 한쪽을 지우고 문을 달았다. 신발 벗을 자리도 조금 넓혔다.\n\n주소를 쓸 차례가 됐을 때 연필을 내려놨다. 오늘은 저 집이 강남에 있는지까지 정하고 싶진 않았다.",
-    "en": "Minjun wrote down three billion and drew a home beside it. Two rooms and a kitchen. Where would Mom sleep if she came to stay? He drew a pillow in the room with the bigger window.\n\nHe’d forgotten the front door. He rubbed out a bit of wall and drew one in. He made a little more room for shoes too.\n\nWhen he got to the address, he put down the pencil. Tonight he was happy to leave open the question of whether that home was in Gangnam.",
-    "ja": "ミンジュンは手帳に三十億と書き、隣に家を描いた。二部屋と台所。母が泊まりに来たらどっちで寝てもらおう。窓の大きい方に枕を一つ描き込んだ。\n\n描き終えてみると玄関がなかった。壁を少し消してドアをつけた。靴を脱ぐ所も少し広げた。\n\n住所を書くところで鉛筆を置いた。その家が江南にあるかどうかは、今日は決めずにおきたかった。",
-    "zh-CN": "Minjun 在笔记本上写下三十亿，旁边画了一套房。两个房间，一个厨房。妈妈来住的话，睡哪间呢？他在窗户大的那间添了个枕头。\n\n画完才发现没有门。他擦掉一截墙，添了扇门，又把换鞋的地方画宽了点。\n\n该写地址了，他放下铅笔。今晚还不想定下来，这套房是不是一定得在江南。",
-    "zh-TW": "Minjun 在筆記本上寫下三十億，旁邊畫了一套房。兩個房間，一個廚房。媽媽來住的話，睡哪間呢？他在窗戶大的那間添了個枕頭。\n\n畫完才發現沒有門。他擦掉一截牆，添了扇門，又把換鞋的地方畫寬了點。\n\n該寫地址了，他放下鉛筆。今晚還不想定下來，這套房是不是一定得在江南。"
+    "ko": "수첩 한쪽에 방 두 개와 부엌을 그렸다. 어머니가 오시면 어느 방에서 주무실까. 창문 큰 쪽에 베개를 하나 그려 넣었다.\n\n다 그리고 보니 현관이 없었다. 벽 한쪽을 지우고 문을 달았다.\n\n문을 안으로 열어 보니 신발을 벗을 자리가 없었다. 지우개 가루를 털어 내고 현관을 조금 더 넓혔다.",
+    "en": "He sketched two bedrooms and a kitchen in his notebook. Which room would his mother sleep in when she visited? He drew a pillow in the room with the bigger window.\n\nWhen he finished, he noticed there was no front door. He rubbed out part of a wall and drew one in.\n\nIf the door swung inward there’d be nowhere to take off his shoes. He brushed away the eraser crumbs and made the entryway a little wider.",
+    "ja": "手帳の隅に部屋を二つと台所を描いた。母さんが来たらどっちの部屋で寝るかな。窓の大きいほうに枕を一つ描き入れた。\n\n描き終えてみると玄関がない。壁を少し消してドアをつけた。\n\n内開きだと靴を脱ぐ場所がない。消しゴムのかすを払って玄関を少し広げた。",
+    "zh-CN": "他在笔记本上画了两间卧室和一个厨房。妈妈来了睡哪间呢？他在窗户大的那间添了一个枕头。\n\n画完才发现没有大门。他擦掉一小段墙，添了扇门。\n\n门往里一开，就没地方脱鞋了。他拂去橡皮屑，把玄关又画宽了些。",
+    "zh-TW": "他在筆記本上畫了兩間臥室和一間廚房。媽媽來了睡哪間呢？他在窗戶大的那間添了一個枕頭。\n\n畫完才發現沒有大門。他擦掉一小段牆，添了扇門。\n\n門往裡一開，就沒地方脫鞋了。他撥掉橡皮擦屑，把玄關又畫寬了些。"
   },
   "crossAnswer0": {
     "ko": "‘이름부터 적고 나중에 물어보지 말 것.’\n\n민준은 그 밑에 한 줄을 덧붙였다. ‘싫다고 하면 다시 묻지 말 것.’\n\n메모를 잠그고 고개를 들었다. 신호가 19초 남았다. 먼저 건너간 사람들은 벌써 길 한가운데쯤 가 있었다. 민준도 첫 번째 흰 줄을 밟았다.",

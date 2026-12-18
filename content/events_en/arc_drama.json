@@ -625,42 +625,42 @@
   },
   {
     "id": "arc_father_call_on_ktx",
-    "title": "Eleven Minutes Ago",
-    "description": "The Seoul-bound KTX had pulled out of Changwon Jungang Station eleven minutes ago.\n{name} was returning from an errand in South Gyeongsang that might, eventually, turn into money. The hospital where Dad had been admitted again was a fifteen-minute taxi ride from the station. {name} had paused on the platform, then taken his assigned seat for Seoul.\n\nThe phone on the tray table shifted a little whenever the train curved. On its screen was a call-log screenshot he had saved years ago.\nDad. Twenty-three seconds.\n\n\"You doing all right?\" \"Yeah.\" \"Okay. Hang up, then.\"\nSince moving to Seoul, every call between father and son could be cleared with a few strokes of a thumb. Who had hung up first had blurred. The number had not.\n\nAs the train neared a tunnel, {name}'s reflection deepened in the glass. His finger stopped between the screenshot and Father's contact.",
+    "title": "Leaving Changwon Jungang",
+    "description": "It had been 11 minutes since the KTX to Seoul pulled out of Changwon Jungang. He was on his way back from a work trip to South Gyeongsang.\n\nHis father was back in the hospital, a 15-minute cab ride from the station. Cabs had lined up outside. {name} had walked right past the first one and headed for the platform.\n\nHe’d be almost at the hospital by now.\n\n{name} found an old screenshot of his call history in his photos. In small print under “Dad” it said “23 seconds.”",
     "choices": [
       {
-        "text": "Open the saved twenty-three-second screenshot",
-        "result_text": "{name} enlarged the screenshot. Beneath the contact name were only the time of the call and the number twenty-three.\n\nRubbing a thumb across the glass brought back none of the words he had failed to say. Instead, the goshiwon ceiling returned, along with Dad's breath arriving one beat late through the phone."
+        "text": "Think back to what they said that day",
+        "result_text": "How much could they have said in 23 seconds? Hello, have you eaten, and that was about it.\n\n{name} remembered lying there staring at the ceiling long after the call ended. That much he was sure of."
       },
       {
-        "text": "Close it and find Dad's contact",
-        "result_text": "He closed the photo app and opened his contacts. Dad was only a few swipes down.\n\nIt had taken eleven minutes to get from Changwon Jungang Station to this seat. It took less than a second to find the name again."
+        "text": "Close the photo and look up Dad’s number",
+        "result_text": "{name} closed his photos and typed the first letter of “Dad” into his contacts.\n\nHis father came up first. Before calling, he glanced at the man next to him. He was asleep with his arms folded."
       }
     ]
   },
   {
     "id": "arc_father_call_on_ktx_memory",
     "title": "Twenty-Three Seconds",
-    "description": "The goshiwon ceiling from that night returned. The lights had been off; only the phone had lit his face. Dad was at home in Changwon. {name} was in a one-pyeong room in Seoul.\n\n\"You doing all right?\"\n\"Yeah.\"\n\"You eating?\"\n\"I am.\"\n\nA television murmured somewhere behind Dad's voice. While Dad searched for something more to say, {name} had watched the end-call button. As if having no achievement to report meant having nothing to ask.\n\n\"Okay. Hang up, then.\"\n\nTwenty-three seconds was short. The last silence had been strangely long.",
+    "description": "What came back first was the sound of a TV. Someone kept laughing on his father’s end.\n\n“You doing all right?” “Yeah.”\n\nHis father had asked if he was eating properly. He’d said yes. {name} had been about to ask him the same thing.\n\nAnother burst of laughter came from the TV.\n\n“All right. I’ll let you go.”",
     "choices": [
       {
-        "text": "Leave the memory and face the number now",
-        "result_text": "The train announcement stripped away the goshiwon ceiling. The KTX seat and {name}'s face returned in the window.\n\nDad's contact was still open. So was the call button beneath his name."
+        "text": "Look up Dad’s number",
+        "result_text": "Why hadn’t he asked? All he’d wanted to know was whether his dad had eaten.\n\nAn announcement came over the speakers. {name} closed his photos and found his father in his contacts."
       }
     ]
   },
   {
     "id": "arc_father_call_on_ktx_number",
     "title": "Call",
-    "description": "Dad's name sat at the center of the contact screen. Beneath it, the green call button trembled with the train.\n\n{name} tried the first words silently. \"Dad, it's me.\" Obvious words, yet no second sentence came. He wanted to ask if Dad had slept much since he was readmitted. Then how would {name} tell him he'd boarded the train to Seoul at Changwon Jungang without stopping by the hospital? What had he done in Seoul that was so important, anyway? Starting anywhere felt like avoiding everything else.\n\nThe train entered a tunnel. Hand, face, and call button appeared together in the black window. Saying he would think again after reaching Seoul was not yet a promise made to anyone. Whether to call was an action he could choose only here.",
+    "description": "On the KTX to Seoul, {name} held his thumb over the call button under his father’s name.\n\n“Have you been getting any sleep since you went back into the hospital?” And if Dad asked where he was now?\n\nThe train entered a tunnel. How was he going to tell his father he’d come all the way to Changwon Jungang and left without stopping by the hospital?",
     "choices": [
       {
-        "text": "Call him",
-        "result_text": "{name} pressed the number.\n\nIt rang twice. Between the vibration of wheels crossing rail joints came a short breath.\n\n\"Yeah. You on the train?\"\n\nDad had answered. The call timer began again at one second. The fact of the connection and everything still unsaid remained on the same screen."
+        "text": "Call Dad",
+        "result_text": "{name} tapped the call button.\n\nIt rang twice.\n\n“Hello?”\n\nHe cupped a hand over his ear to make out his father’s voice. “Dad, it’s me.”"
       },
       {
-        "text": "Do not call",
-        "result_text": "The train swayed, and his thumb shifted over the call button. Without pressing it, {name} curled his thumb around the edge of the phone.\n\nThe screen went dark on its own, and his face appeared in the black glass. The train moved farther from Changwon."
+        "text": "Hold off for now",
+        "result_text": "{name} drew his thumb back. The passenger asleep next to him stirred.\n\nHe pressed the button on the side of his phone to turn off the screen."
       }
     ]
   },
@@ -685,39 +685,39 @@
   },
   {
     "id": "arc_y4_father_call_answered_on_ktx",
-    "title": "Twenty-Three Seconds Toward Seoul",
-    "description": "The Seoul-bound KTX had emerged from its first tunnel after leaving Changwon Jungang Station. The water bottle on the tray trembled at every rail joint. Dad's call had been connected for twenty-three seconds.\n\n\"You on the train?\"\n\"Yes. I'm heading up to Seoul.\"\n\nA carriage announcement filled the pause. From Dad's end came cloth shifting and a short breath. The hospital was a fifteen-minute taxi ride from the station. {name} had taken the train to Seoul instead.\n\n\"Say it if you have something to say,\" Dad said. \"I'm listening.\" The call kept running, but {name} could give only one thing the whole of his attention.",
+    "title": "Past 23 Seconds",
+    "description": "The train came out of the tunnel. As soon as the announcement ended, his father spoke.\n\n“You on the train?” “Yeah. Heading back to Seoul.”\n\nHis father drew a breath. {name} lowered his voice so he wouldn’t wake the passenger next to him. “Dad, listen…”\n\nHe pulled the phone away to check if they’d been cut off. The timer ticked from 23 seconds to 24. He put it back to his ear. “Go on. I’m listening.”",
     "choices": [
       {
-        "text": "Ask how Dad's body feels now, and do not interrupt before the answer ends",
-        "result_text": "\"What hurts most right now?\"\n\nDad did not answer at once. As the next tunnel came into view, he said, \"A little short of breath today.\" {name} did not say it was fine or tell him what to do.\n\nListening to one answer left no room for the explanation {name} had prepared. In return, he heard exactly where Dad's breathing shortened."
+        "text": "Ask what’s bothering him most",
+        "result_text": "“What’s giving you the most trouble right now?”\n\n“I’m all right as long as I sit still, but…” His father paused. {name} waited.\n\n“See that sink over there? Oh, what am I saying, you can’t see it. I’m out of breath by the time I get there.”"
       },
       {
-        "text": "Tell Dad he took the train to Seoul without visiting him",
-        "result_text": "\"I knew how close the hospital was to the station, Dad. I got on the train to Seoul without coming to see you.\"\n\nSomething rang softly against Dad's bed rail. After a long pause, he said only, \"All right.\" Forgiveness or acknowledgment—{name} could not tell.\n\n{name} did not explain how important the errand in South Gyeongsang had been. The Seoul arrival time did not change, but the face he could have saved until then was already gone."
+        "text": "Tell him you left without stopping by the hospital",
+        "result_text": "“Dad, I was in Changwon today. I got on the train without coming to see you.”\n\n“I see.” His father went quiet for a long time. {name} picked at the label on his water bottle.\n\n“Call ahead next time.” “I will.” “Sometimes they take me down for tests and I’m not here.”"
       },
       {
-        "text": "Give the Seoul arrival time to the exact minute and do not hide where he is",
-        "result_text": "\"I arrive at Seoul Station at 8:12. Right now I'm moving farther from Changwon.\"\n\nDad repeated, \"Eight twelve,\" slowly. A number describing the present route, not a feeling, became the clearest thing on the call screen.\n\n{name} left Dad's condition and the hospital visit unspoken. He did not hide where he was going. That precision did not reduce the distance created by not being there."
+        "text": "Tell him when the train gets to Seoul",
+        "result_text": "“I get to Seoul Station at twelve past eight.”\n\n“Twelve past eight.” His father repeated it once. “And from there to your place?”\n\n{name} smiled down at his ticket. “I’ll have to let you know when I get there.” “That’s what I’m saying. Text me when you’re home.”"
       }
     ]
   },
   {
     "id": "arc_y4_father_call_missed_on_ktx",
     "title": "The Number He Did Not Dial",
-    "description": "The Seoul-bound KTX came out of a tunnel beyond Changwon Jungang Station. {name} still had his phone in his hand. He checked his call log. No call out just now. No missed call from Dad, either.\n\nDaylight washed his reflection off the glass. I can call when I get to Seoul. He mouthed the words.\n\nHis thumb found Dad’s name again. He opened his hand without tapping it.",
+    "description": "The KTX to Seoul emerged from the tunnel. {name} woke his phone again.\n\nIf Dad called first, he could just say he was on the train. Dad wouldn’t ask whether he’d got on in Changwon or somewhere else.\n\nHis father hadn’t called. Funny how easily the words came when all he had to do was answer.",
     "choices": [
       {
-        "text": "Save Dad's contact screen and the Seoul-bound train number at the same time",
-        "result_text": "{name} saved Dad's contact and the Seoul-bound train number in sequence, giving both the same time. Today's call log held no outgoing call."
+        "text": "Save screenshots of Dad’s contact and the ticket",
+        "result_text": "{name} took a screenshot of his father’s contact details, then one of his ticket.\n\nAt the bottom of his photos, his father’s number sat next to the number of the train to Seoul. The time stamps matched."
       },
       {
-        "text": "Write only the Changwon departure time and the fact that he did not call",
-        "result_text": "{name} wrote, \"After leaving Changwon Jungang Station, I opened Father's number and did not press call.\" He added neither reason nor forecast.\n\nThe sentence was short. The hospital's fifteen-minute taxi distance and the Seoul arrival time remained outside the note. Those blanks did not turn the choice into a better story."
+        "text": "Note beside the departure time that you didn’t call",
+        "result_text": "{name} noted the departure time from Changwon Jungang and wrote “Couldn’t call” next to it.\n\nHe erased “Couldn’t” and wrote “Didn’t.”"
       },
       {
-        "text": "Finish the line to Dad, but do not send it",
-        "result_text": "{name} completed the line: \"Dad, I'm on a train from Changwon to Seoul. I opened your number and did not call.\" He added the time, then kept the send window closed.\n\nThe sentence was complete but did not reach Dad. The original remained, preventing him from later claiming that he had sent it."
+        "text": "Finish the text without sending it",
+        "result_text": "“Dad, I got on the train in Changwon. I’m sorry I didn’t come by the hospital.”\n\n{name} added the final period. The cursor blinked beside the send button. He left the text unsent."
       },
       {
         "text": "Look out the window",

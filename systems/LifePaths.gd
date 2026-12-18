@@ -620,6 +620,22 @@ static func record_special(work: Dictionary) -> void:
 
 # Return only memories already seen on this run. Never alter the authored
 # choice list or the source indices used by sound, art and dialogue history.
+static func _night_plan() -> String:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	const FLAGS := ["reaffirmed_motive", "deferred_question", "opened_other_door"]
+	const WORDS := ["nightKeep", "nightLater", "nightHome"]
+	var row := FILM.choice_receipt("arc_36_night_doubt")
+	var choice: Variant = row.get("choice_index")
+	if GameState.turn <= 180 or row.get("turn") != 180 or (not choice is int and not choice is float):
+		return ""
+	if choice != 0 and choice != 1 and choice != 2:
+		return ""
+	for i in FLAGS.size():
+		if bool(GameState.flags.get(FLAGS[i], false)) != (i == choice):
+			return ""
+	return line(WORDS[int(choice)])
+
+
 static func thought(id: String) -> String:
 	match id:
 		"arc_35_path_cost":
@@ -636,7 +652,14 @@ static func thought(id: String) -> String:
 			if pick("case4") >= 0: return line("newNote") % line(book().case4.page + str(pick("case4")))
 			if working() and pick("staff") == 0: return line("newRisk")
 		"arc_37_burn_or_light":
-			if pick("lunch") == 0: return line("lightMeal")
+			var meal := line("lightMeal") if pick("lunch") == 0 else ""
+			# The earlier dinner takes precedence in description_if_known.
+			# Restore the night decision only when that dinner displaced it.
+			if GameState.flags.get("improved_diet", false):
+				var plan := _night_plan()
+				if not plan.is_empty():
+					return plan if meal.is_empty() else meal + "\n" + plan
+			return meal
 		"arc_37_ending_peace":
 			if pick("roster") >= 0: return line("peaceFriday")
 			if pick("case5") >= 0: return line("peaceWork") % line(book().case5.job+"Replay")

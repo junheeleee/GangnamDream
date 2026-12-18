@@ -16386,7 +16386,11 @@ func _w174_surface(event_id: String, overlay: bool, label: String) -> bool:
 					or not badge.visible or not portrait.visible or bool(_story.get("_portrait_remote_inset")):
 				return _w174_surface_fail(label, "connected local-portrait contract")
 		W174_MISSED:
-			if badge.visible or not portrait.visible:
+			# StoryMode hides unstaged Minjun portraits on narrated pages.
+			# No call took place, including during the direct continuation.
+			if badge.visible or portrait.visible or (_story.get("_name_panel") as Control).visible \
+					or presentation.get("channel", "narration") != "narration" \
+					or _story.call("_resolved_story_surface_portrait_id") != "player_tired":
 				return _w174_surface_fail(label, "missed-call narration contract")
 	return true
 
@@ -16398,6 +16402,16 @@ func _w174_public_state() -> Dictionary:
 	var state: Dictionary = GameState.serialize().duplicate(true)
 	var flags: Dictionary = state.get("flags", {}).duplicate(true)
 	flags.erase(FULL_STORY_FLOW.STATE_KEY)
+	if GameState.turn == 174 and flags.get("last_story_sting_month") == 43:
+		flags.erase("last_story_sting_month") # The number scene plays a cold sting.
+	# A result can promote the same train still from 0 to 1. Only exact
+	# still records are presentation metadata. Keep all other flags in the diff.
+	var cuts: Dictionary = flags.get("later_year_memory_cuts", {}).get("4", {})
+	for id: String in W174_SOURCE_COUNTS:
+		var cut: Variant = cuts.get(id)
+		if cut is Dictionary and cut.size() == 2 and cut.get("path") == W174_KTX_PATH \
+				and (cut.get("priority") == 0 or cut.get("priority") == 1):
+			cuts.erase(id)
 	# Scene visitation/read-series metadata is allowed to advance when the
 	# follow-on opens. Expression choices must instead preserve the actual run:
 	# economy/stats, authored flags and receipts, AP ownership, relationships,

@@ -3737,19 +3737,40 @@
     "zh-CN": "说好有空就休息，真有一晚空下来，我又点开了招聘信息。",
     "zh-TW": "說好有空就休息，真有一晚空下來，我又打開了徵才資訊。"
   },
+  "nightKeep": {
+    "ko": "그날 새벽에 강남에 집을 사겠다고 다시 마음먹었을 땐, 밥 먹는 시간까지 아끼면서 살 생각은 없었는데.",
+    "en": "That night I decided I still wanted a place in Gangnam. I didn’t figure I’d be cutting into dinner to get there.",
+    "ja": "あの夜、やっぱり江南に家を買うって決めたとき、飯の時間まで削るつもりはなかったんだけどな。",
+    "zh-CN": "那晚我还是决定要在江南买房。可我也没想过连吃饭的时间都要省啊。",
+    "zh-TW": "那晚我還是決定要在江南買房。可我也沒想過連吃飯的時間都要省啊。"
+  },
+  "nightLater": {
+    "ko": "꼭 강남이어야 하냐고, 그날은 아침에 다시 생각하자고 했지. 오늘은 밥 먹고 나서 생각해 볼까.",
+    "en": "Did it have to be Gangnam? Last time I put that off till morning. Maybe tonight I’ll give it some thought over dinner.",
+    "ja": "江南じゃなきゃだめなのか。あの日は朝になったら考えようって決めた。今日は飯を食べてから考えてみるか。",
+    "zh-CN": "非得是江南吗？那天我说等天亮再想。今天吃完饭再想想吧。",
+    "zh-TW": "非得是江南嗎？那天我說等天亮再想。今天吃完飯再想想吧。"
+  },
+  "nightHome": {
+    "ko": "강남이 아니어도 괜찮겠다 싶었던 날이 있었지. 집 근처에 늦게까지 밥 먹을 데가 있는지도 좀 알아볼걸.",
+    "en": "I remember thinking I could live somewhere other than Gangnam. Should’ve checked which places had somewhere to eat late nearby.",
+    "ja": "江南じゃなくてもいいかと思った日があったっけ。家の近くに遅くまで飯が食える店があるかも調べとけばよかった。",
+    "zh-CN": "有一天我觉得，不住江南也行。早知道该打听一下，家附近有没有开到很晚的饭馆。",
+    "zh-TW": "有一天我覺得，不住江南也好。早知道就該打聽一下，家附近有沒有開到很晚的飯館。"
+  },
   "nightJob": {
-    "ko": "그날 내 손으로 정한 일도 있었다. ‘%s’라고 적어 놓은 줄에 손가락이 걸렸다.",
-    "en": "I made a choice that day. My finger caught on the line where I'd written “%s”.",
-    "ja": "自分で決めたこともある。「%s」と書いたところに指が止まった。",
-    "zh-CN": "那天也有我自己做的决定。手指停在写着“%s”的那一行。",
-    "zh-TW": "那天也有我自己做的決定。手指停在寫著「%s」的那一行。"
+    "ko": "일할 때는 어땠더라. ‘%s’ 그때 그렇게 하기로 마음먹기까지 얼마나 걸렸지?",
+    "en": "What about work? “%s” How long had it taken him to make that decision?",
+    "ja": "仕事のときはどうだったっけ。「%s」あのとき、そう決めるまでにどれくらいかかっただろう。",
+    "zh-CN": "工作时呢？“%s”那时候下这个决定，他想了多久？",
+    "zh-TW": "工作時呢？「%s」那時候做這個決定，他想了多久？"
   },
   "nightCash": {
-    "ko": "계좌를 닫아도, 매달 얼마까지 잃어도 되는지는 아직 정하지 못했다.",
-    "en": "Even after closing the account screen I couldn't put a number on how much I could afford to lose each month.",
-    "ja": "口座を閉じても、毎月どこまでなら失えるのか決められない。",
-    "zh-CN": "关了账户页面，我还是说不准每月能承受多少损失。",
-    "zh-TW": "關了帳戶頁面，我還是說不準每月能承受多少損失。"
+    "ko": "이번 달에 쓸 돈은 따로 빼 놨던가. 민준은 계산기 대신 통장 잔액부터 확인했다.",
+    "en": "Had he set aside enough to live on this month? Minjun checked his bank balance before doing any more sums.",
+    "ja": "今月の生活費はよけておいたっけ。ミンジュンは計算を続ける前に口座の残高を確かめた。",
+    "zh-CN": "这个月的生活费留足了吗？Minjun没接着算，先看了眼账户余额。",
+    "zh-TW": "這個月的生活費有留夠嗎？Minjun沒繼續算，先看了眼帳戶餘額。"
   },
   "nightCrew": {
     "ko": "새벽에 커피 두 잔을 들고 오던 사람이 떠올랐다. 그 시간까지 깨어 있는 게 나뿐인 줄 알았는데.",
