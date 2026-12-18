@@ -16378,9 +16378,17 @@ func _w174_surface(event_id: String, overlay: bool, label: String) -> bool:
 					or not portrait.visible or not bool(_story.get("_portrait_remote_inset")):
 				return _w174_surface_fail(label, "remote memory contract")
 		W174_NUMBER:
+			var called := bool(_story.get("_pending_after_result")) and int(_story.get("_pending_result_choice_index")) == 0
 			if presentation.get("channel") != "phone" or presentation.get("state") != "dialing" \
-					or not badge.visible or portrait.visible:
-				return _w174_surface_fail(label, "dialing contract")
+					or badge.visible != called or portrait.visible:
+				return _w174_surface_fail(label, "call only after dialing")
+			var source := int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index"))))
+			var expected := ""
+			if called:
+				expected = str(_story.call("_tr", "연결 중", "CALLING")) if source < 2 \
+					else str(_story.call("_tr", "통화 중", "VOICE CALL"))
+			if (_story.get("_communication_label") as Label).text != expected:
+				return _w174_surface_fail(label, "ringing before answer")
 		W174_ANSWERED:
 			if presentation.get("channel") != "phone" or presentation.get("state") != "connected" \
 					or not badge.visible or not portrait.visible or bool(_story.get("_portrait_remote_inset")):

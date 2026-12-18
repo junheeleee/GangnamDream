@@ -7678,6 +7678,7 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 				_story_presence.configure("")
 			return
 	if event_id == W174_FATHER_NUMBER:
+		_update_communication_badge("phone", "dialing")
 		_sync_w174_tunnel_panes()
 		return
 	if event_id == W161_BODY_SIGNAL:
@@ -9092,6 +9093,13 @@ func _sync_dialogue_band_speaker() -> bool:
 func _update_communication_badge(channel: String, state: String) -> void:
 	if not is_instance_valid(_communication_badge) or not is_instance_valid(_communication_label):
 		return
+	# The contact screen precedes the choice. Only the call result rings,
+	# and the father answers in its third authored paragraph.
+	if _current.get("id") == W174_FATHER_NUMBER and channel == "phone":
+		if not _pending_after_result or _pending_result_choice_index != 0:
+			channel = ""
+		elif _story_source_paragraph_index(_para_index) >= 2:
+			state = "connected"
 	var label := ""
 	match channel:
 		"phone":
