@@ -620,4 +620,14 @@
 
 ### 12월 18일 · 4년 차 지하철과 5년 차 첫날
 
-[~] 2순위 첫 구간. 161주와 193주의 세 사건에서 앞서 정한 일과·목표·횡단보도 선택에 따라 민준이 지금 하는 일을 구체화한다. 다섯 언어의 content/events*/arc_midgame.json, content/meta/scene_presuppositions.json과 해당 번역 원장 full_game_localization.json을 맞추고 필요한 경우 release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md, tools/full_game_volume_baseline.json을 확인한다. 이 기록과 CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/queue_active/ORDER-846.md의 진행 링크를 갱신한다. 선택 효과·주차·저장 규칙은 유지한다. 조건별 본문과 실제 화면, 복원, 같은 데모 저장 열 판을 대조한다.
+[x] 2순위 첫 구간. 161주와 193주의 세 사건에서 앞서 정한 일과·목표·횡단보도 선택에 따라 민준이 지금 하는 일을 구체화한다. 다섯 언어의 content/events*/arc_midgame.json, content/meta/scene_presuppositions.json과 해당 번역 원장 full_game_localization.json을 맞추고 필요한 경우 release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md, tools/full_game_volume_baseline.json을 확인한다. 이 기록과 CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/queue_active/ORDER-846.md의 진행 링크를 갱신한다. 선택 효과·주차·저장 규칙은 유지한다. 조건별 본문과 실제 화면, 복원, 같은 데모 저장 열 판을 대조한다.
+
+**제품 c28b9bffe**. 161주에는 민준이 열차 시간을 다시 찾아보거나, 내일 할 일을 복사한 자리에 오늘 증상을 적거나, 3킬로를 뛰었던 날과 오늘을 비교한다. 백반집 결과는 세 문단뿐이라 네 번째 문단에서 보여야 하는 빈 그릇이 나오지 않았다. 다섯 언어 모두 식사가 끝난 뒤 다음 방문 시간을 묻는 장면에서 빈 그릇을 보여 준다.
+
+193주에는 작년에 그은 밑줄과 잉크 점, 올려 잡은 목표액이 그날 밤의 셈을 바꾼다. 잠자리에 들고도 계산을 끝내지 못한 판, 노트를 전부 간직한 판, 실제 지출로 계획을 다시 짠 판은 이튿날 각각 베개와 계산, 접어 둔 이름, 아침 식비로 이어진다. 횡단보도에서 계획을 줄인 판에만 그때의 물음표를 다시 짚는다.
+
+- 내용 확정 뒤 최종 검수할 곳은 다섯 언어 arc_midgame.json의 arc_36_body_signal 10곳, arc_37_reckoning 10곳, arc_final_year_start 13곳이다. 5언어 모두 같은 33곳만 달라졌다. 사건 발생 조건·선택 순서·효과·기억 표식은 그대로다. 전제 인용 13개 및 일본어·중국어 99건을 대조했다. 기존 원장 차이 394건은 뉴스 393건과 엔딩 1건으로 통합 때와 같다. 이번 변경과 무관한 기존 수락 이력은 유지했다.
+- 격리한 Godot에서 161주 60경로와 결과 복원 40건이 통과했다. 별도 5언어 조건 시험 70건에서 본문·선택 직전·결과를 각각 디스크에 저장해 다시 읽었다. 조건별 본문·회상·결과 160건이 원문과 일치했다. 이전 버전의 결과 문구로 마지막 문단에 저장한 시험 15건도 새 문단까지 진행되며 비용과 사건 횟수가 중복되지 않았다. 1280×800 실제 화면 40장을 남기고 언어별로 표본을 봤다.
+- 같은 데모 저장 10개에서 49~240주까지 자동 진행했다. 일반 자동 선택에서는 무리형이 ‘진료를 받는다’의 ‘받는다’에 점수를 줘 161주에 병원을 택했다. 162주부터 수치가 갈렸다. 나머지 아홉 판은 입력과 결과가 모두 같았다. 무리형은 바뀐 세 사건에서 종전과 같은 버튼을 누르도록 별도로 한 판 더 진행했다. 이 비교에서 열 판 모두 매주 잔액·체력·멘탈·총자산, 사건 선택, 결말, 후일담 여섯 쪽, 업적과 칭호가 일치했다. 백반집을 고른 일곱 판에서 모두 세 장면이 네 장면이 됐다.
+- 종전 입력 기준으로 같은 주에 똑같이 나온 문장을 글자 수로 비교한 45쌍의 중앙값은 4년 차 60.80%에서 60.65%, 5년 차 52.36%에서 52.27%로 바뀌었다. 열 판 전부에 공통인 글자 수는 161주 235자에서 37자, 193주 164자에서 79자다. 실제 몰입도·소요 시간과 엔딩 다양성 증가는 이 시험으로 판정하지 않았다.
+- 근거는 build/signals731 안의 matched, repeat, pairs.json, control.json, finalmetrics, fixedmetrics, receipt_delta, evidence.log, views, Check.yGEUu7, Legacy.o0Il43, StoryBackgroundContextCheck.GWW7xt, test.log에 있다. 관련 정적 검사 23건 통과. 기존 분량 관찰의 보류 24건과 사람 검증은 열려 있다. 다음 차례는 174주 아버지 통화, 180주 새벽의 선택과 229주 탄원서다. 특히 180주는 locale/late_choices.json과 systems/LateChoices.gd의 171주 회상, systems/LifePaths.gd의 추가 독백을 함께 확인한다.

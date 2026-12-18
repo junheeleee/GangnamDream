@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [맥·통합·업적](queue_archive/ORDER-731-TITLES.md) `4b8084c7a`.
+- [맥·161·193주](queue_archive/ORDER-731-TITLES.md) `c28b9bffe`.
 
 ## 2026-12-17
 
