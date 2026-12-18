@@ -770,4 +770,20 @@
 
 ### 12월 18일 · 토요일 약속과 새벽 초인종
 
-[~] 착수. 일회성 T2. 153~154주 세 약속과 157주 수습, 163주 토요일, 164~165주 현관과 편의점 통화, 166주 부산 연락과 다은 엔딩의 기억을 대조한다. 범위는 systems/{AfterChoice,FourthYear,LateChoices}.gd, tools/AfterChoiceCheck.gd, locale/{after_choice,fourth_year,late_choices}.json, 이 기록과 CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md의 링크. 미진입 지연 원고는 조건 시험만 한다. 사건 진입·수치·접수·신용·저장 형식·결말은 유지한다.
+[x] 일회성 T2. 153~154주 세 약속과 157주 수습, 163주 토요일, 164~165주 현관과 편의점 통화, 166주 부산 연락과 다은 엔딩의 기억을 대조한다. 범위는 systems/{AfterChoice,FourthYear,LateChoices}.gd, tools/AfterChoiceCheck.gd, locale/{after_choice,fourth_year,late_choices}.json, 이 기록과 CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md의 링크. 미진입 지연 원고는 조건 시험만 한다. 사건 진입·수치·접수·신용·저장 형식·결말은 유지한다.
+
+- a058fba1a, 71c892bc7. 최종 문장 검수는 locale/after_choice.json의 saturday·ward·clinic·date·deal·signal, fourth_year.json의 hour·day, late_choices.json의 clash·southBack·signal·ring_ask. 5개 언어 각각 50항목, 그중 신규 17항목. 금요일에 셔츠를 찾은 민준이 지난 토요일을 떠올린다. 아버지가 거른 저녁 약, 다은이 마시지 못한 캔커피, 접수대에 놓인 신분증, 계약서의 작은 글씨가 각각 다른 기억이다. 어머니의 사진 정리를 내일 두 시로 잡거나 지금 도와드리고 토요일을 비운다.
+- 153주 약속과 157주에 다시 잡은 일정이 맞는 경우에만 163주 달력에 어느 약속을 잡았는지 나온다. 원래 만날 사람이 다은이었는지 야간진료였는지 지금 연애 상태로 추측하지 않는다. 오래된 저장에 154주 답만 있다면 그 답은 보인다. 현수는 방에 없었다. 다은은 초인종을 세 번 눌렀고 파일을 택한 판에서 전송은 2시 28분, 혼자였던 판은 2시 29분이다. 진료를 택한 다은 판에서 택시를 타고, 혼자 신고한 판에서 구급대원이 온다. 지연의 153·164주 미진입 원고는 열지 않았다. 부산 영상통화의 조건 시험과 본편의 155·166주 통화는 별개다.
+- build/bell731의 results, proof, focused, pairs.json. 직전 열 판 중 overreach_s03은 stamp731/delay의 보완판으로 맞췄다. 48주 체험판 저장에서 49~240주까지 자동 진행한 같은 입력 열 판에서 돈·건강·멘탈·총자산 1,920주, 업적·칭호·결말과 후일담 60쪽 차이 0. 별도 세 판은 154·165주에 두 번째 답을 골라 후일담 각 6쪽까지 진행했다. 사람·다은·투자 세 판에서 163주 두 번째 선택이 후배 일 순서에서 혼자 영화 보기로 바뀌었다. 45쌍의 공통 문장 글자 비율 중앙값은 4년 차 57.96%에서 57.33%, 3년 차 51.61%와 5년 차 48.26%는 유지했다. 165주에서 열 판에 공통으로 나온 글자 수는 604에서 280으로 줄었다. 사람의 플레이 시간이나 재미를 측정한 수치는 아니다.
+- 영향 검사 31개 통과. 첫 1280×800 창에서 편의점을 나와서도 매대 배경이 남았고, 일본어 선택지 한 글자가 다음 줄로 내려갔다. 편의점 안에서 뚜껑을 열고 계단 앞으로 나가 전화를 건다. 전송 시각과 버튼의 줄바꿈도 손봤다. 이 후속 수정은 같은 13판의 출력과 한국어 대조, 별도 검사 13개, 추적분 컴파일 195개, 다섯 언어 저장 복귀·본문·선택·결과 시험으로 확인했다. 화면 없는 시험 90개에서 본문과 결과 1,980쪽, 선택 270회. 수정 뒤 1280×800 실제 창 10개에서 225쪽, 선택 30회, 캡처 70장 중 언어별 표본을 육안 대조했다. 근거는 build/bell731/{impact.log,compile-proof,screen.log,snaps,frame/{impact.log,compile-proof,focused,ui.log,screen.log,snaps}}. 13판의 원래 저장·화면 글·결과는 그대로 두고 이번에 만든 추적 파일만 압축한 뒤 해시를 대조했다.
+- 다음은 214주 신촌 식사, 217주 동생 도착과 221주 사진, 233주 도서관 밖의 선택. build/bell731/handoff의 두 조건 시험에서 갈빗집과 창가 식당 모두 주택가 배경이었다. snaps와 paths.json, decisions.json, 210-221, 230-235를 대조한다.
+
+```
+도달 경로      PAIRS_OK 10 3 · BELL_PATHS_OK · BELL_MATCHED_OK · BELL_OK inputs=90 · BORI_OK inputs=2
+생산자 ↔ 독자   systems/AfterChoice.gd:221,228,250,261,362,376,384,651 ↔ scenes/MainGame.gd:7342,7346,7351 · systems/LateChoices.gd:248,258 · tools/AfterChoiceCheck.gd:162
+바꾸는 상태     기존 주차와 답 번호만 저장 · 수치·보상·일정·결말 분기 그대로
+포기 시 잃는 것 W153·157 → W163 약속의 기억 / W164 → W165 사람별 통화 / W155·164 → W166 지연의 영상통화
+서사 위치       4.W154/155/163/165/166 · 5.다은 후일담 초인종 조건
+장면 계층       T2
+닫는 것         없음
+```
