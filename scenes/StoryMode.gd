@@ -9389,7 +9389,7 @@ func _shade_seated_choice(active: bool) -> void:
 		fade.fill_to = Vector2(0, 0.46)
 		fade.gradient = Gradient.new()
 		fade.gradient.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CUBIC
-		fade.gradient.colors = PackedColorArray([Color("#0e111700"), Color("#0e1117")])
+		fade.gradient.colors = PackedColorArray([Color(UIStyle.Brand.INK, 0.0), UIStyle.Brand.INK])
 		_bust_shade = TextureRect.new()
 		_bust_shade.texture = fade
 		_bust_shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
