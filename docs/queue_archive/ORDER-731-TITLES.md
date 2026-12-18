@@ -906,3 +906,7 @@
 - a6a6602c4, eabfa906e. 209주 국밥집에서 명함을 제외한 상반신을 서 있는 인물의 폭에 맞추느라 얼굴이 내려갔다. 회계법인과 공무원은 잘라 쓰는 범위에 맞춰 눈높이를 맞췄다. 첫 재회의 명함과 공무원 명찰은 남겼다. 선택할 때는 대화창이 내려간 자리에 공통 먹색을 깔아 재킷 끝을 가렸다. 국밥집 위치를 보낸 일과 현수가 맞은편 의자를 비우는 동작을 다섯 언어로 고쳤다.
 - 48주 저장에서 준비한 외출 8종을 5언어로 패드·키보드 각각 자동 입력했다. 한국어 국밥집은 두 직업을 1280×800과 960×600에서 대화·선택까지 확인했다. 첫 재회와 연락 10조건을 별도로 띄웠다. 강제로 연 현수의 사본 전달·카페·정류장은 event_lifecycle.json의 author_only_event_ids에 있어 플레이 결과에서 제외했다. 실기 패드나 5년 재완주 결과는 아니다.
 - 근거는 로컬 build/voice731의 oldgroup·fixedgroup, fixed, live, five.log, final·finalSmall, calls, impact.log, hyun·ink·docs의 영향 검사 기록이다. 다음은 실제로 나오는 밤 통화의 집 배경과 병원 동행의 글·복장·동작을 대조한다.
+
+### 2026-12-18 · 아버지의 밤 전화와 병원 동행
+
+[~] 착수 — 만지는 파일: scenes/StoryMode.gd, autoloads/{ImageRegistry,BGMPlayer}.gd, systems/{YearFiveFilm,LaterOutings}.gd, tools/{StoryPresence,YearFiveFilm,LaterOutings}Check.gd, locale/later_outings.json, docs/{STORY_CONSISTENCY_SYSTEM,WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846,queue_archive/ORDER-731-TITLES}.md, CLAUDE.md. 마지막 통화에서 현재 집·결혼·회상·장소 소리와 원격 초상을 검증한다. 같은 야경의 용도를 나눠 보고, 병원에 동행한 다은의 행동과 대화를 다섯 언어 화면에서 확인한다. 사건 개방·선택·관계·돈·기존 저장은 그대로 둔다.
