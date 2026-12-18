@@ -80,12 +80,18 @@ const OBJECTS := ["storeSecond", "proEnd0", "freeEnd0", "foundEnd1"]
 static func picture(key: String, finale := false, at: int = -1) -> Texture2D:
 	var name := "objects" if finale and key in OBJECTS else sheet(key)
 	if name.is_empty(): return null
-	var atlas := AtlasTexture.new()
 	if at < 0:
 		at = GameState.turn if finale else MetaProgression.art_turn(ALBUM + "/" + key, 240 if "End" in key else 1)
+	var index: int = OBJECTS.find(key) if name == "objects" else SHEETS[name].find(key)
+	return panel(name, index, at)
+
+
+# A single frame from an atlas. Post-credit frames carry no album unlock.
+static func panel(name: String, index: int, at: int) -> Texture2D:
+	if not ImageRegistry.LIFE_PRINTS.has(name) or index < 0 or index > 3: return null
+	var atlas := AtlasTexture.new()
 	atlas.atlas = ImageRegistry.load_texture(ImageRegistry.LIFE_PRINTS[name], at)
 	if not atlas.atlas: return null
-	var index: int = OBJECTS.find(key) if name == "objects" else SHEETS[name].find(key)
 	var cell := atlas.atlas.get_size() / 2.0
 	atlas.region = Rect2(Vector2(index % 2, floori(index / 2.0)) * cell, cell).grow(-5)
 	atlas.filter_clip = true

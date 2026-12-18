@@ -682,7 +682,7 @@ func _build_ui():
 		practice.pressed.connect(_practice.bind(practice))
 		menu.add_child(practice)
 	var quit_btn := _title_command_button(_tr("게임 종료", "Quit"), true)
-	quit_btn.pressed.connect(func(): get_tree().quit())
+	quit_btn.pressed.connect(_quit_from_title, CONNECT_ONE_SHOT)
 	menu.add_child(quit_btn)
 
 	var hint := Label.new()
@@ -701,6 +701,22 @@ func _build_ui():
 		continue_btn.call_deferred("grab_focus")
 	else:
 		new_btn.call_deferred("grab_focus")
+
+func _quit_from_title() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED
+	BGMPlayer.stop()
+	AudioManager.stop_sound("publisher_sting")
+	# Allow the mixer to consume both the stop and the release before teardown.
+	# A fixed frame count can finish before the next audio buffer is processed.
+	var remaining := maxf(0.0, AudioServer.get_time_to_next_mix())
+	var elapsed := maxf(0.0, AudioServer.get_time_since_last_mix())
+	var wait := clampf(elapsed + 2.0 * remaining + 0.025, 0.04, 0.2)
+	var deadline := Time.get_ticks_usec() + int(ceil(wait * 1_000_000.0))
+	var tree := get_tree()
+	while Time.get_ticks_usec() < deadline:
+		await tree.process_frame
+	tree.quit()
+
 
 func _practice(source: Button) -> void:
 	if _practice_open or not BuildFlavorScript.venue_available_in_build("jeongseon_casino") or not CasinoWallet.Book.unlocked():
@@ -1004,6 +1020,7 @@ func _open_load_overlay() -> void:
 	title.add_theme_font_size_override("font_size", 24)
 	title.add_theme_color_override("font_color", Color("#eef1f4"))
 	titles.add_child(title)
+	preload("res://scenes/ui/TitleBook.gd").profile(header)
 	var close_btn := Button.new()
 	close_btn.text = _tr("닫기", "Close")
 	close_btn.custom_minimum_size = Vector2(72, 44)
@@ -1147,6 +1164,11 @@ func _open_archive_overlay() -> void:
 	_archive_progress_label.custom_minimum_size = Vector2(210, 0)
 	_archive_progress_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	header.add_child(_archive_progress_label)
+	var book := preload("res://scenes/ui/TitleBook.gd")
+	var titles := _archive_nav_button(book.word("titles")+"   %d / %d" % [MetaProgression.get_unlocked_titles().size(),MetaProgression.ALL_TITLES.size()],172)
+	titles.name = "ArchiveTitles"
+	titles.pressed.connect(book.open.bind(self,false,titles))
+	header.add_child(titles)
 	var close_button := _archive_nav_button(_tr("닫기", "Close"), 92)
 	close_button.pressed.connect(_close_archive_overlay)
 	header.add_child(close_button)

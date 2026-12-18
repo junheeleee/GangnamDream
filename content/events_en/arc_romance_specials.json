@@ -68,77 +68,77 @@
   },
   {
     "id": "arc_jiyeon_narrow_room_1",
-    "title": "Three Days of Silence",
-    "description": "Three days, and no word from Jiyeon.\n\nShe was never one to reach out first. Still, three days was long.\n\nEleven at night. A knock at the door — Jiyeon, standing outside it.\nNo makeup, eyes that hadn't slept in days.\n\n\"...Oppa.\" She searched for the words a moment.\n\"Turns out tonight, this was the only place I had to go.\"\n\nThe woman who always looked down from the height of her own world stood, for the first time, lowered — outside {name}'s narrow door.",
+    "title": "A Knock at Eleven",
+    "description": "It was nearly eleven that night when Jiyeon texted.\n\n“Are you home, oppa?”\n\nAs {name} typed a reply, he heard two knocks. He opened the door to find Jiyeon standing there, phone in hand.\n\n“I should’ve asked sooner. I only thought to text when I got to your door.”\n\nJiyeon wiped under one eye with her coat sleeve. “Can I stay here a while?”",
     "choices": [
       {
-        "text": "Ask nothing, and open the door.",
-        "result_text": "{name} asked nothing and stepped aside.\nJiyeon took off her shoes and came in. She looked once around the narrow room, then just sat on the floor.\n\n\"...You're not even going to ask.\"\n\"Do I have to?\" When {name} said that, Jiyeon let the tension out of her shoulders for the first time."
+        "text": "Open the door wide without a word",
+        "result_text": "{name} held the door wide and stepped aside. Jiyeon paused with one shoe off.\n\n“Can I tell you why I came later?”\nWhen {name} nodded, she slipped off the other shoe."
       },
       {
-        "text": "\"What happened?\" Ask without hiding the worry.",
-        "result_text": "\"What happened?\" When {name} asked, Jiyeon let out a small laugh.\n\"...Of course that's the first thing you'd ask, oppa.\"\nShe didn't answer. Instead she took off her shoes, came in, and sat on the narrow room's floor.\n\"I'll stay a bit. ...That okay?\"\n{name} nodded."
+        "text": "Invite her in and ask what happened",
+        "result_text": "{name} held the door and asked what had happened.\n“It’s my family…” Jiyeon stopped. “Let me get my shoes off first.”\n{name} offered his arm for her to lean on."
       }
     ],
     "description_if_known": {
-      "arc_y3_jiyeon_departure_seen": "Three days, and no word from Jiyeon. With her down in Busan, contact was always sparse to begin with.\n\nStill, three days was long.\n\nEleven at night. A knock at the door — Jiyeon, standing outside it.\nThe face of someone who'd taken the last late-night KTX up from Busan. No makeup, eyes that hadn't slept in days.\n\n\"...Oppa.\" She searched for the words a moment.\n\"Turns out tonight, this was the only place I had to go.\"\n\nShe'd left the wide house in Busan, caught the last train up, and the place she ended up standing was outside {name}'s narrow door.\nThe woman who always looked down from the height of her own world stood, for the first time, lowered."
+      "arc_y3_jiyeon_departure_seen": "It was nearly eleven that night when Jiyeon texted.\n\n“Are you home, oppa?”\n\nBack in Busan she used to text that just before she called. While {name} waited for the phone to ring, someone knocked twice. He opened the door. Jiyeon stood there, phone in hand.\n\n“I nearly called you out of habit.”\n\nShe wiped under one eye with her coat sleeve. “Can I stay here a while?”"
     }
   },
   {
     "id": "arc_jiyeon_narrow_room_2",
-    "title": "The Narrow Room",
-    "description": "She sat in the narrow room, designer coat tossed off to one side, knees drawn up.\n\n{name} poured water into two cup ramyeon. There was nothing else to offer.\n\nJiyeon looked slowly around the room. A few books, a folded blanket, one window. By the standards of her world, a room with nothing in it.\n\n\"This room is like you, oppa,\" she said.\n\"It's narrow... but all of it is real. My house is wide, and there's barely anything real in it.\"\n\nSteam rose off the cup ramyeon and fogged the window pale.",
+    "title": "Two Cups of Ramyeon",
+    "description": "That night Jiyeon took off her coat and sat on the floor, hugging her knees.\n\n{name} poured hot water into two cups of ramyeon.\n\n“You know I’ve had dinner, right?”\n\nShe wrapped both hands around her cup.\n\n“At dinner tonight all my family talked about was what I should do. Nobody asked me a single question.”",
     "choices": [
       {
         "text": "Swallow the question and lay the chopsticks across the ramyeon lid.",
         "result_text": "{name} pinned down the lifting lid with the chopsticks.\n\nJiyeon watched his fingertips, then raised her face a little from between her knees."
       },
       {
-        "text": "\"What was false in that big house today?\"",
-        "result_text": "Jiyeon's eyes went straight to {name}. Her lips stopped just before the edge she would normally have put on them.\n\n\"I really hate that question.\"\nShe did not look away. \"But it isn't the wrong one.\""
+        "text": "“What happened at home?”",
+        "result_text": "Jiyeon looked up at {name}. “That’s what I came here to tell you.”\n\n“But now that you’ve asked, I don’t know where to start.”"
       }
     ],
     "description_if_known": {
-      "told_jiyeon_about_records": "She sat in the narrow room, designer coat tossed off to one side, knees drawn up.\n\n{name} poured water into two cup ramyeon. There was nothing else to offer.\n\nJiyeon looked slowly around the room. She knows now — whose son the owner of this room is, that the name was on the list her own father had ruined.\n\n\"...It's funny.\" Jiyeon said, looking down at the cup ramyeon.\n\"I'm eating ramyeon in the room of a man my dad ruined.\"\n\nA cruelly honest thing to say. She didn't look away from it.\n\"But this room is like you, oppa. Narrow, and all of it real. My house is wide, and barely anything in it is.\""
+      "told_jiyeon_about_records": "That night Jiyeon took off her coat and sat on the floor, hugging her knees.\n\n{name} poured hot water into two cups of ramyeon.\n\n“Oppa, remember that article you showed me? About how your dad got tricked into guaranteeing that loan?”\n\nShe wrapped both hands around her cup.\n\n“I asked Dad over dinner why our company’s name was in it.”"
     }
   },
   {
     "id": "arc_jiyeon_narrow_room_silence",
-    "title": "The Right Not to Speak",
-    "description": "A door closed somewhere down the corridor. The electric kettle clicked off, leaving only the sound of two cups of ramyeon softening in the little room.\n\n\"Why aren't you asking?\" Jiyeon broke the silence first.\n\"Tell me when you want to.\"\n\nShe gave a short laugh. \"Everyone says that. They say they'll wait, but they've already decided what answer they want.\"\n\n\"Then tonight doesn't need an answer.\"\n\n{name} did not press her after that, either. Jiyeon's raised knees lowered by the smallest amount.",
+    "title": "A Pair of Chopsticks",
+    "description": "Jiyeon rolled the chopsticks across the lid with a fingertip.\n\n“Aren’t you going to ask me anything else?”\n\n{name} didn’t want to rush her. It was a while before she spoke again.\n\n“At home, if I take too long to answer, someone always does it for me. ‘Jiyeon’ll be fine with that.’”\n\nShe stopped the chopsticks just before they rolled off the edge.",
     "choices": [
       {
-        "text": "Let the silence stay, even as the ramyeon goes soft.",
-        "result_text": "The longer neither of them spoke, the room grew quieter instead of smaller.\n\nFor the first time, Jiyeon breathed like someone who would not be thrown out for having no answer."
+        "text": "Wait for Jiyeon to go on",
+        "result_text": "“Today I said no.”\n\nJiyeon tapped the lid with the tips of her chopsticks. “My voice shook a little, though.”"
       }
     ]
   },
   {
     "id": "arc_jiyeon_narrow_room_truth",
-    "title": "The Lie in the Big House",
-    "description": "Jiyeon looked at the coat she had thrown aside. It was the most expensive thing in the room, crumpled on the floor.\n\n\"Everyone at home talked about me today. Where I'll live, who I'll see, what I'll inherit.\"\n\"What about you?\"\n\n\"That's the joke. It was my life, and I wasn't in the conversation.\"\n\nShe ran a fingertip through the beads of water on the ramyeon lid. \"Even the things I thought I chose — Dad had already narrowed the range. School. Work. The house.\"\n\nShe had walked out of that wide home carrying only a phone and the coat on the floor.",
+    "title": "At Dinner",
+    "description": "Jiyeon smoothed a crease in her coat sleeve.\n\n“Where I’ll live, who I’ll date, what I’ll do at the company. They settled all of it over dinner.”\n\n“What did you say?”\n\n“I said I needed time to think. Dad laughed. ‘But you already agreed to all of it.’”\n\nHer hand went still. “I almost nodded. That’s what I always do.”",
     "choices": [
       {
-        "text": "Look at Jiyeon, not the coat she left on the floor.",
-        "result_text": "{name} did not look at the coat, or at her father's name. He looked at the person who had reached this room with nothing chosen.\n\nJiyeon held his gaze for a long time, then blinked first."
+        "text": "Ask what she wants to do right now",
+        "result_text": "When {name} asked what she wanted to do right now, Jiyeon blinked.\n\n“For now I’d like to stay a little longer. Is that okay?”"
       }
     ],
     "description_if_known": {
-      "told_jiyeon_about_records": "Jiyeon looked at the coat she had thrown aside. It was the most expensive thing in the room, crumpled on the floor.\n\n\"Now we know why my house is so wide. Its size came from taking rooms away from other people. Your father's name was on that list too, oppa.\"\n\nShe did not cover the sentence with an apology. She did not ask to be forgiven.\n\"Everyone at home talked about me today. Where I'll live, what I'll inherit. But in that house, I couldn't tell which part of my life had ever really been mine.\"\n\nJiyeon traced the beads of water on the ramyeon lid. She had walked out of that wide home carrying only a phone and the coat on the floor."
+      "told_jiyeon_about_records": "Jiyeon woke her phone. On the screen was the article they’d read at the café.\n\n“Oppa, I showed Dad this. First thing he asked was whether I was still seeing you.”\n\nShe scrolled to the bottom and stopped at the list of companies.\n\n“I ended up talking about you for ages. It wasn’t until I got outside that I realized he’d never answered my question.”"
     }
   },
   {
     "id": "arc_jiyeon_narrow_room_decision",
-    "title": "A Room for Exactly Two",
-    "description": "The last heat left the kettle. The edges of both ramyeon lids were beginning to curl pale.\n\nJiyeon was no longer looking around the room. In the wide house, an answer had always been prepared in her place. This narrow room held no answer at all. It held one person who had waited without leaving.\n\nShe did not ask to be comforted. She did not ask to be left alone.\n\n{name} had to choose what to offer before he chose the words for it.",
+    "title": "Before the Noodles Go Soft",
+    "description": "Jiyeon turned her phone face down.\n\n“Can I call you on my way home?”\n\n{name} tilted his head. Jiyeon smiled.\n\n“Not now. Later, when I leave. I don’t want to go home alone tonight.”",
     "choices": [
       {
         "text": "Say nothing, and hold her.",
-        "result_text": "Instead of words, {name} held her. Jiyeon was stiff at first, then pressed her forehead into his shoulder.\n\n\"...The ramyeon's going soft,\" she said, but for a long while neither of them moved.\nThat night, the narrow room was exactly two people wide."
+        "result_text": "{name} nodded and put his arms around her. Jiyeon rested her forehead on {name}’s shoulder.\n\n“The noodles are going to go soggy.”\nIt was a long time before she let go."
       },
       {
-        "text": "Say nothing, and finish cooking the ramyeon, and set it down.",
-        "result_text": "Instead of answering, {name} set the ramyeon in front of her. \"Eat it before it goes soft.\"\nJiyeon split the wooden chopsticks. One bite, and she snorted a laugh.\n\"...It's good. Why is this good.\"\nA night sharing two cup ramyeon in a narrow room — for her, it was the first."
+        "text": "Peel off the lid and slide the ramyeon over to her",
+        "result_text": "{name} nodded and slid the cup over to Jiyeon. “Eat up before the noodles go soft.”\nJiyeon smiled after the first bite. “I could barely swallow a thing at dinner.”"
       }
     ]
   },

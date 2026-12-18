@@ -355,7 +355,7 @@ ALLOWLIST: tuple[AllowRule, ...] = (
         "dynamic_grade_composition", "ending title/achievement meta summary",
     ),
     AllowRule(
-        "scenes/MainGame.gd", "_open_title_collection",
+        "scenes/ui/TitleBook.gd", "_bonus_label",
         "dynamic_stat_composition", "title collection gallery",
     ),
     AllowRule(

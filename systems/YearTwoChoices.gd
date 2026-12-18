@@ -4,6 +4,10 @@ const PORTFOLIO_MATH := preload("res://systems/BranchBeats.gd")
 
 const WORDS := preload("res://locale/year_two_choices.json")
 const FILM := preload("res://systems/YearOneFilm.gd")
+const VISITS := preload("res://systems/StoryVisits.gd")
+const HOLD := "arc_daeun_03_fork_hold_receipt"
+const RELEASE := "arc_daeun_03_fork_release_receipt"
+const DINNER_DATE := "arc_daeun_03b_date"
 const OFFER := "arc_jiyeon_03_offer"
 const LOSS := "arc_invest_first_loss"
 const JANUARY := "arc_year_one_mark"
@@ -51,8 +55,40 @@ static func contact_receipt() -> Dictionary:
 			return row
 	return {}
 
+# The two branches share a seen flag. Only an actual choice identifies the promise.
+static func _remember(id: String) -> int:
+	var choice: Variant = FILM.choice_receipt(id).get("choice_index")
+	return int(choice) if choice is int or choice is float else VISITS.chose(id)
+
+static func _daeun_evening(source: String) -> String:
+	var parts := source.split("\n\n")
+	if parts.size() != 5 or GameState.flags.get("daeun_let_her_go", false) or _remember(RELEASE) >= 0:
+		return source
+	var saturday := _remember(HOLD)
+	if saturday in [0, 1]:
+		parts[1] = line("daeun_saturday_room" if saturday == 0 else "daeun_saturday_bus")
+	var previous := _remember(FILM.DAEUN_REGULAR)
+	if previous in [0, 1]:
+		parts[2] = line("daeun_supper" if previous == 0 else "daeun_walk")
+	return "\n\n".join(parts)
+
 static func opening(id: String, source: String) -> String:
 	match id:
+		DINNER_DATE:
+			return _daeun_evening(source)
+		"arc_daeun_ghost":
+			var farewell := _remember(RELEASE)
+			if farewell in [0, 1] and not GameState.flags.get("daeun_chose_her", false) and _remember(HOLD) < 0:
+				var parts := source.split("\n\n")
+				if parts.size() == 4:
+					parts.insert(3, line("daeun_left_seoul" if farewell == 0 else "daeun_left_first"))
+					return "\n\n".join(parts)
+		"arc_daeun_04_morning":
+			# An old save can have the text without the preceding dinner.
+			if _remember(DINNER_DATE) not in [0, 1]:
+				var parts := source.split("\n\n")
+				if parts.size() == 4:
+					return "\n\n".join(parts.slice(2))
 		LOSS:
 			if losses().is_empty():
 				return line("flat")

@@ -31,7 +31,7 @@
 **작업 단위 규격**: 판정 가능한 한 단위·깊이3문·증거·배치·독립 검수·권한과 인간 증거의 구분은 [WORK_UNIT.md](WORK_UNIT.md)가 소유한다.
 
 **Codex 사전 승인 대기 항목**(오더 없이 착수 금지): 정본 규칙 변경 / finish_run·엔딩 라우팅 / 밸런스 밴드 밖 수치 / 오더에 없는 신규 시스템 / **반쪽 기능의 완성 또는 제거**. 반쪽을 자기 판단으로 완성하는 것은 수리처럼 보이는 오더 밖 신규 작업이며, 이 저장소가 반쪽을 쌓아 온 경로다. 만들 근거도 지울 근거도 정본 인용이어야 하고, 인용할 정본이 없으면 판단이 아니라 의견이므로 `POST_LAUNCH_NOTES.md`에 기록만 한다. 그 외(표면·아트·QA·기존 큐 항목)는 기존처럼 자율.
-**Tier1 정점 산문**(§8 레지스트리)은 Codex가 초안 작성까지, 커밋 후 Claude 판정·리터치를 받는다(불합격 시 리라이트).
+**Tier1 정점 산문**(§8)도 [글 검수 시점](I18N_GLOSSARY.md#새-글과-최종-검수)을 따른다.
 
 ### 출시 기준 실행 필터 (2026-10-15)
 
@@ -66,15 +66,15 @@
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
 | 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | [x] 패드·저장·복장·두컷·답장·Mac 보관·[장면](ART_AI_AUDIT.md#컷-연결)·[장소](ART_AI_AUDIT.md#장소-배경)·이동·[가족CG23](ART_AI_AUDIT.md#가족-방문과-식탁) |
-| 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | W93 후속 대조 · F3 판정·F4 원고 |
+| 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | 다은 관계 · F3·F4 검수 |
 | 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 10경로·첫 선택 패드 확인 · 3플랫폼 · 외부 플레이 대기 |
 | 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | 10월 8판 · 사람 감상 |
 | 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | 공개 UI 검수 · 서울 금색 포커스 |
-| 6 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | [x] 청첩장·연말 검수 · 후반 경로 |
+| 6 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | [x] 청첩장·연말 약속과 재검 · 후반 경로 |
 | 7 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | W22 수업·W52 책 경로 확인 · 연차 선택 공백 |
 | 8 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 창업 77/1000 · 투자 상한·체험판 실플레이 |
 | 9 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | W240 직장 소진·은퇴 실런 · E1·감상 |
-| 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 18판 7결말 · D3 2회차 guardian |
+| 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 18판 7결말 · D3 guardian·다은 |
 | 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 시세 복원 완료 / 매매 체감 확인 |
 | 12 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 16경로·저장 보호 완료 |
 | 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | 지연 말투 완료 / M5 사람 플레이 |
@@ -95,7 +95,7 @@
 
 [활성 L3 검수 대기 행 이어보기](CODEX_QUEUE_L3_PENDING.md) <!-- queue-index-include -->
 
-| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [x] [4년·입력](queue_archive/ORDER-731-FOUR.md) |
+| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [x] [통합·맥 .2·97~240주·이사·서울·화자·현수 12/18](queue_archive/ORDER-731-TITLES.md) |
 
 ### legacy V2 보존선과 본편 M07~M60 관리선
 

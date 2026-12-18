@@ -18,6 +18,8 @@ const EXPANSION_DEPOSIT := 2000000
 const FIT_OUT := 120000
 const FIFTH_WEEKS := 96
 const FIFTH_YEARS := 3
+const RESERVED_WEEKS := [47,48,91,95,96,139,143,144,187,188,189,191,192,207,219,227,235]
+const MOVE_MEMORIES := {"oneroom":"movedStudio", "villa":"movedVilla", "apartment":"movedApartment"}
 const CAREER := preload("res://systems/CareerYears.gd")
 const OPEN := {"office":76,"pro":79,"free":70,"trade":92,"bet":102,"family":61,
 	"daeun":125,"jiyeon":128,"found":152,"crew":115}
@@ -98,7 +100,7 @@ static func _active(road: String) -> bool:
 
 static func _offer(id: String, road: String, page: String, cost := 0, alt := 0) -> Dictionary:
 	var choices := [line(page+"A"),line(page+"B")]
-	if cost != 0: choices[0] += "  " + _money(-cost)
+	if cost != 0 and road != "move": choices[0] += "  " + _money(-cost)
 	if alt != 0: choices[1] += "  " + _money(-alt)
 	return {"id":id, "road":road, "page":page, "text":line(page),
 		"choices":choices,"costs":[cost,alt],"bg":PLACES.get(road,"current_housing"),
@@ -147,6 +149,10 @@ static func _work(week: int, free: int) -> Dictionary:
 	return {}
 
 
+static func _move_week(week: int) -> bool:
+	return week >= 53 and week <= 215 and week % 8 == 5 and week not in RESERVED_WEEKS
+
+
 static func scene(week: int, free: int) -> Dictionary:
 	if GameState.turn != week or week < 39 or week > 239 or not GameState._full_story_run(): return {}
 	if GameState.flags.get("living_weeks",{}).has(str(week)): return {}
@@ -165,22 +171,21 @@ static func scene(week: int, free: int) -> Dictionary:
 			page.choices.clear()
 			for road in roads: page.choices.append(title(road))
 			return page
-	if week >= 236 or week in [47,48,91,95,96,139,143,144,187,188,189,191,192,207,219,227,235]: return {}
+	if week >= 236 or week in RESERVED_WEEKS: return {}
 	for row in log.values():
 		if week - row.week < 4: return {}
 	var job_scene := _work(week,free)
 	if not job_scene.is_empty(): return job_scene
-	if week >= 53 and week <= 215 and week % 8 == 5 and not GameState.uses_daeun_shared_home_presentation():
-		var home: String = GameState.housing
-		var next: String = GameState.get_housing_info().get("next","")
+	if _move_week(week) and not GameState.uses_shared_home_presentation():
+		var lease := GameState.next_housing_quote()
+		var next: String = lease.get("id","")
 		var move_id := "move"+next
 		var revisit: bool = pick(move_id)==1 and week >= int(log[move_id].week)+48
 		if next != "" and (not log.has(move_id) or revisit) and GameState.can_upgrade_housing():
-			var price: int = GameState.housing_deposit(next) - GameState.housing_deposit(home)
-			var rent := int(GameState.HOUSING_DATA[next].expense)
-			if free >= price + rent * 2:
-				var move := _offer("move"+next,"move","move", price)
-				move.text = line("move") % [GameState.get_housing_name(next),LocaleManager.format_whole_won(rent)]
+			if free >= lease.due + lease.monthly * 2:
+				var move := _offer(move_id,"move","move",lease.due)
+				move["lease"] = lease
+				move.text = line("move") % GameState.get_housing_display_name(next)
 				if revisit: move.text = line("secondroom") + "\n\n" + move.text
 				return move
 	for k in RETURN:
@@ -247,7 +252,10 @@ static func commit(day: Dictionary, choice: int, free: int) -> String:
 	if id == "trial" and choice == 0: response += "\n\n" + line("brief")
 	if id == "training": response += "\n" + line("qualify") % mini(36,int(_proof()[live.road]))
 	if id == "bid" and choice == 1 and pick("partner") < 0: response += "\n" + line("joint")
-	if cost != 0: response += "\n" + line("spent" if cost > 0 else "sold") % LocaleManager.format_whole_won(absi(cost))
+	if live.road == "move" and choice == 0:
+		response += "\n" + line("leaseReceipt") % [
+			LocaleManager.format_whole_won(cost), LocaleManager.format_whole_won(roundi(GameState.money))]
+	elif cost != 0: response += "\n" + line("spent" if cost > 0 else "sold") % LocaleManager.format_whole_won(absi(cost))
 	if live.road == "move" and choice == 1 and week >= 168: response = line("movePass")
 	if id == "risk" and choice == 1 and live.page != "rescue":
 		response = line("shut" if log.has("closed") else "slow")
@@ -312,6 +320,35 @@ static func present(ending: Dictionary, work: Dictionary) -> void:
 	_last_shift(ending, work)
 
 
+# A past lease can outlive a change of household. Keep the day of the
+# move, without turning the economic housing tier into today's address.
+static func _moving_day() -> String:
+	var log := book()
+	var wedding := 0
+	if GameState.uses_daeun_shared_home_presentation():
+		wedding = GameState._daeun_choice_week("arc_daeun_wedding_day", [0])
+	elif GameState.uses_jiyeon_shared_home_presentation():
+		wedding = VISITS.when(VISITS.WEDDING)
+	var latest := 0
+	var memory := ""
+	for home in MOVE_MEMORIES:
+		var row: Variant = log.get("move" + home)
+		if not row is Dictionary: continue
+		# Older saves can have only week and pick. JSON numbers may be floats.
+		if row.get("road", "move") != "move" or row.get("page", "move") != "move": continue
+		var answer: Variant = row.get("pick")
+		if typeof(answer) not in [TYPE_INT, TYPE_FLOAT] or answer != 0: continue
+		var when: Variant = row.get("week")
+		if typeof(when) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(when) \
+				or when <= latest or when > GameState.turn or when != int(when):
+			continue
+		var week := int(when)
+		if not _move_week(week) or (wedding > 0 and week >= wedding): continue
+		latest = week
+		memory = MOVE_MEMORIES[home]
+	return line(memory) if memory != "" else ""
+
+
 static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 	if book().is_empty(): return
 	var chosen := _chosen()
@@ -326,6 +363,9 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 		if neutral or ending.id in ["with_daeun","jiyeon_man","late_call","sangchul_reckoning",
 				"career_climber","early_retirement","writer","reputation_legend","investment_master","stable_success"]:
 			if not neutral and ending.get("title","") != "" and ending.title != title(chosen):
+				# A pinned page names the notebook and the run. The separate
+				# scene that follows still has its own localized heading.
+				ending["finale_title"] = ending.title
 				work.aftermath.append(line("otherTitle") % ending.title)
 			ending.title = title(chosen)
 		# Leave living costs in the ledger so the selected answer closes the notebook.
@@ -334,10 +374,6 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 			work["summary"] = line("datedEntry") % [when,line(_page(chosen))]
 		for road in _achievements():
 			if road != chosen: work.aftermath.append(line(_page(road)+"After"))
-		for key in ["apartment","villa","oneroom"]:
-			if pick("move"+key) == 0:
-				work.aftermath.append(line("moved") % GameState.get_housing_name(key))
-				break
 		if neutral:
 			# The pinned page answers the opening wish. Keep the separate
 			# father / contract / hospital beats from the actual playthrough.
@@ -355,6 +391,8 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 			work.beats.push_front(opening.line)
 			work.images.push_front(opening.place)
 			work.titles.push_front(opening.title)
+	var move := _moving_day()
+	if move != "": work.aftermath.append(move)
 	if book().has("open"):
 		work.aftermath.append(line("sign") % [line(trade()+("Role" if pick("open")==0 else "PartnerRole")), LocaleManager.format_whole_won(earnings())])
 		if working(): work.aftermath.append(line("margin") % LocaleManager.format_whole_won(equity_value()))
@@ -378,11 +416,25 @@ static func earnings() -> int:
 
 
 static func occupation() -> String:
-	if pick("transfer") == 0: return line("handoff")
-	if working(): return line(trade()+("Role" if pick("open") == 0 else "PartnerRole"))
-	if GameState.flags.get("startup_exit",false): return line("earlyVenture")
-	if not GameState.current_job.is_empty(): return GameState.get_job_display_name()
-	if book().has("closed") or pick("exit") == 1: return line("handoff")
+	return occupation_record().value
+
+
+# A sale or handoff can take precedence while the last position is still on file.
+static func occupation_record() -> Dictionary:
+	if pick("transfer") == 0:
+		return {"value": line("handoff"), "is_result": true}
+	if working():
+		return {"value": line(trade()+("Role" if pick("open") == 0 else "PartnerRole")), "is_result": false}
+	if GameState.flags.get("startup_exit",false):
+		return {"value": line("earlyVenture"), "is_result": true}
+	if not GameState.current_job.is_empty():
+		return {"value": GameState.get_job_display_name(), "is_result": false}
+	if book().has("closed") or pick("exit") == 1:
+		return {"value": line("handoff"), "is_result": true}
+	return {"value": _independent_work(), "is_result": false}
+
+
+static func _independent_work() -> String:
 	if pick("trade2") >= 0 and _chosen() == "trade":
 		return line("tradeRole" if pick("trade2") == 0 else "marketRole")
 	if int(CREW.state().get("runs",0)) >= 4 and int(CREW.state().get("week",0)) >= GameState.turn - 12: return line("crewRole")
@@ -570,6 +622,22 @@ static func record_special(work: Dictionary) -> void:
 
 # Return only memories already seen on this run. Never alter the authored
 # choice list or the source indices used by sound, art and dialogue history.
+static func _night_plan() -> String:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	const FLAGS := ["reaffirmed_motive", "deferred_question", "opened_other_door"]
+	const WORDS := ["nightKeep", "nightLater", "nightHome"]
+	var row := FILM.choice_receipt("arc_36_night_doubt")
+	var choice: Variant = row.get("choice_index")
+	if GameState.turn <= 180 or row.get("turn") != 180 or (not choice is int and not choice is float):
+		return ""
+	if choice != 0 and choice != 1 and choice != 2:
+		return ""
+	for i in FLAGS.size():
+		if bool(GameState.flags.get(FLAGS[i], false)) != (i == choice):
+			return ""
+	return line(WORDS[int(choice)])
+
+
 static func thought(id: String) -> String:
 	match id:
 		"arc_35_path_cost":
@@ -586,7 +654,14 @@ static func thought(id: String) -> String:
 			if pick("case4") >= 0: return line("newNote") % line(book().case4.page + str(pick("case4")))
 			if working() and pick("staff") == 0: return line("newRisk")
 		"arc_37_burn_or_light":
-			if pick("lunch") == 0: return line("lightMeal")
+			var meal := line("lightMeal") if pick("lunch") == 0 else ""
+			# The earlier dinner takes precedence in description_if_known.
+			# Restore the night decision only when that dinner displaced it.
+			if GameState.flags.get("improved_diet", false):
+				var plan := _night_plan()
+				if not plan.is_empty():
+					return plan if meal.is_empty() else meal + "\n" + plan
+			return meal
 		"arc_37_ending_peace":
 			if pick("roster") >= 0: return line("peaceFriday")
 			if pick("case5") >= 0: return line("peaceWork") % line(book().case5.job+"Replay")

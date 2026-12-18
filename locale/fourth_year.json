@@ -1,17 +1,17 @@
 {
   "hour": {
-    "ko": "토요일 한 시간만 내겠다고 답했던 대화가 휴대폰에 남아 있었다. 그 뒤로 민준은 약속을 잡을 때 끝나는 시각도 같이 적었다. 이번 주엔 저녁 여섯 시부터 일곱 시까지 비었다.",
-    "en": "Minjun still had the text where he'd offered just one hour on Saturday. Since then he'd put an end time on his plans. This week he had six to seven free.",
-    "ja": "土曜なら一時間だけ、と返したメッセージが残っていた。あれからミンジュンは予定に終わりの時刻も書いている。今週は夕方の六時から七時が空いた。",
-    "zh-CN": "手机里还留着那条回复，说周六只能抽出一小时。从那以后，Minjun记日程也写上了结束时间。这周傍晚六点到七点有空。",
-    "zh-TW": "手機裡還留著那則回覆，說週六只能抽出一小時。從那以後，Minjun排行程也會寫下結束時間。這週傍晚六點到七點有空。"
+    "ko": "토요일엔 한 시간만 된다고 답한 문자가 남아 있었다. 몇 시부터 몇 시까지인지도 적어 뒀다. 이번 토요일엔 저녁 여섯 시부터 일곱 시까지 비어 있다.",
+    "en": "He found the text where he’d offered an hour on a Saturday. He’d given both a start and an end time. This Saturday he was free from six to seven in the evening.",
+    "ja": "土曜に一時間ならと返したメッセージも見つけた。始まりと終わりの時刻が両方書いてあった。今度の土曜は夕方六時から七時まで空いている。",
+    "zh-CN": "他还翻到一条自己发的消息，说周六能抽出一小时，几点开始、几点结束都写了。这周六晚上六点到七点正好有空。",
+    "zh-TW": "他還翻到一則自己傳的訊息，說週六能空出一小時，幾點開始、幾點結束都寫了。這週六晚上六點到七點剛好有空。"
   },
   "day": {
-    "ko": "달력을 넘기다 하루 종일 ‘김민준’이라고만 적힌 날을 찾았다. 그날 몇 시에 일어났더라. 민준은 이번 토요일에도 자기 이름을 썼다. 저녁엔 뭘 할까.",
-    "en": "He came across a whole day marked just “Kim Minjun.” How late had he slept that day? He put his name down for this Saturday too. What would he do that evening?",
-    "ja": "予定表に一日中「キム・ミンジュン」とだけ書いた日があった。あの日、何時に起きたっけ。今度の土曜にも自分の名前を書いた。夜は何をしよう。",
-    "zh-CN": "日历上有一天只写着Kim Minjun三个字。那天睡到了几点来着？他在这周六也写上了自己的名字。晚上做点什么呢？",
-    "zh-TW": "行事曆上有一天只寫著Kim Minjun三個字。那天睡到了幾點來著？他在這週六也寫上了自己的名字。晚上做點什麼呢？"
+    "ko": "토요일 일정에 ‘김민준’만 달랑 적힌 날이 있었다. 눈을 뜨니 거의 점심때였지. 민준은 이번 토요일에도 자기 이름을 썼다. 저녁엔 뭘 할까.",
+    "en": "One Saturday had just his name on it. Kim Minjun. He’d slept till nearly lunchtime. He put his name down for this Saturday too. What did he feel like doing that evening?",
+    "ja": "土曜日の予定が「キム・ミンジュン」だけの日もあった。起きたらもう昼近くだったっけ。今度の土曜にも自分の名前を入れた。夜は何をしよう。",
+    "zh-CN": "有个周六只填了自己的名字，Kim Minjun。那天一觉睡到快中午。他在这周六也填上了自己的名字。晚上做点什么呢？",
+    "zh-TW": "有個週六只填了自己的名字，Kim Minjun。那天一覺睡到快中午。他在這週六也填上自己的名字。晚上做點什麼呢？"
   },
   "trade": {
     "ko": "매도 내역 두 건을 나란히 띄운다",
@@ -105,11 +105,11 @@
     "zh-TW": "收據比想像中多。他忘了過了零點還得查隔天。先查哪週的回家時間？"
   },
   "bet_again": {
-    "ko": "밤 열한 시에 맞춰 둔 알람이 집에서 울렸다. ‘이제 그만 일어나기.’ 민준은 우유를 마시다 웃었다. 침대에 걸터앉아 알람 이름을 고쳤다.",
-    "en": "The alarm went off at eleven while he was home. “Time to get up and leave.” He laughed into his milk and sat on the bed to rename it.",
-    "ja": "家で夜十一時のアラームが鳴った。「そろそろ席を立つ」。牛乳を飲みながら笑い、ベッドに腰かけてアラームの名前を変えた。",
-    "zh-CN": "晚上十一点，闹钟在家里响了。“该起身走了。”他喝着牛奶笑了，坐在床边给闹钟改名。",
-    "zh-TW": "晚上十一點，鬧鐘在家裡響了。「該起身走了。」他喝著牛奶笑了，坐在床邊幫鬧鐘改名。"
+    "ko": "밤 열한 시, 침대에 걸터앉아 우유를 마시는데 알람이 울렸다. ‘이제 그만 일어나기.’ 돈을 걸다 시간 가는 줄 몰라서 맞춰 둔 알람이었다. 민준은 웃으며 알람 이름을 눌렀다.",
+    "en": "At eleven that night, Minjun was sitting on his bed drinking milk when his alarm went off. “Time to go home.” He’d set it because he kept losing track of time when he bet. He smiled and tapped the label.",
+    "ja": "夜十一時、ベッドに腰かけて牛乳を飲んでいるとアラームが鳴った。『そろそろ席を立つ』。賭けていると時間を忘れるのでセットしておいたのだ。ミンジュンは笑ってアラームの名前をタップした。",
+    "zh-CN": "晚上十一点，Minjun 坐在床边喝牛奶，闹钟响了。“该起身回家了。”他一下注就忘了时间，才特意设了这个闹钟。他笑着点了一下闹钟的名称。",
+    "zh-TW": "晚上十一點，Minjun 坐在床沿喝牛奶，鬧鐘響了。「該起身回家了。」他一下注就忘了時間，才特地設了這個鬧鐘。他笑著點了一下鬧鐘的名稱。"
   },
   "bet_a": {
     "ko": "‘휴대폰 챙겼어?’로 바꾼다",
@@ -294,11 +294,11 @@
     "zh-TW": "剛掛斷就收到了一張照片。洗衣店門前，Jiyeon的一雙鞋尖。「我也到了。」"
   },
   "jiyeon_mark1": {
-    "ko": "지연도 한 바퀴 더 돌겠다고 했다. 건조기가 다 돌아갔다는 멜로디가 들렸다. 민준이 서 있는 쪽에서 한 번, 수화기에서 조금 늦게 한 번.",
-    "en": "Jiyeon said she'd do another lap too. A dryer played its little tune. First beside him, then a beat later over the phone.",
-    "ja": "ジヨンも、もう一周すると言った。乾燥機の終了音がした。すぐ横で一度、少し遅れて電話の向こうでもう一度。",
-    "zh-CN": "Jiyeon说她也再走一圈。烘干机的提示曲在身旁响了一遍，过了一拍，听筒里又响了一遍。",
-    "zh-TW": "Jiyeon說她也再走一圈。烘衣機的提示音在身旁響了一遍，慢了一拍，聽筒裡又響了一遍。"
+    "ko": "지연도 한 바퀴 더 돌겠다고 했다. 빨래방 앞을 지날 때 건조기가 다 됐다는 소리가 났다. 민준이 그 앞을 한 번 더 지날 때까지 둘은 통화를 했다.",
+    "en": "Jiyeon said she’d walk another lap too. A dryer chimed as Minjun passed the laundromat. They were still talking when he came around to it again.",
+    "ja": "ジヨンももう一周すると言った。コインランドリーの前を通ったとき、乾燥機の終了音が鳴った。もう一度その前を通るころも、二人はまだ話していた。",
+    "zh-CN": "Jiyeon 说她也再走一圈。Minjun 经过自助洗衣店时，烘干机响了。等他绕回来，两人还在聊。",
+    "zh-TW": "Jiyeon 說她也再走一圈。Minjun 經過自助洗衣店時，烘衣機響了。等他繞回來，兩人還在聊。"
   },
   "jiyeon_again": {
     "ko": "지연이 작년 대화창을 캡처해 보냈다. 지연이 보낸 말풍선이 거의 다 같은 말이었다. ‘도착?’ 민준은 답장을 쓰다 밖으로 나갔다. 신호가 마침 바뀌었다.",
@@ -329,11 +329,11 @@
     "zh-TW": "他先聽了一遍，自己的喘氣聲蓋過了提示音。他又過了一次馬路，這次站穩了才錄。"
   },
   "jiyeon_1": {
-    "ko": "두 번 재서 느린 쪽을 보냈다. 답장이 왔다. ‘사 먹은 시간도 포함?’",
-    "en": "He timed it twice and sent the slower one. “Snack stop included?” she wrote back.",
-    "ja": "二度計って遅いほうを送った。「買い食いの時間も込み？」と返ってきた。",
-    "zh-CN": "他走了两次，把慢的那次发过去。她回：“买吃的时间也算进去了？”",
-    "zh-TW": "他走了兩次，把慢的那次傳過去。她回：「買吃的時間也算進去了？」"
+    "ko": "큰길로 한 번, 빨래방을 끼고 한 번. 민준은 오래 걸린 쪽만 캡처해서 보냈다.\n지연한테 바로 답이 왔다. ‘큰길로 가면 몇 분?’",
+    "en": "Minjun timed both walks home, straight up the main road and around by the laundromat. He sent her a screenshot of the longer time.\n“How long the other way?”",
+    "ja": "大通りをまっすぐ一度、コインランドリーを回ってもう一度。ミンジュンは時間のかかったほうだけスクショして送った。\n『大通りだと何分？』",
+    "zh-CN": "Minjun 走了一趟大路，又绕着自助洗衣店走了一趟。他只把用时长的那次截屏发了过去。\n“走大路要几分钟？”",
+    "zh-TW": "Minjun 走了一趟大路，又繞過自助洗衣店走了一趟。他只把花比較久的那次截圖傳了過去。\n「走大路要幾分鐘？」"
   },
   "jiyeon_end0": {
     "ko": "녹음 두 개 중에 민준이 남겨 둔 건 처음 것이었다. 숨을 고른 다음 자기도 모르게 “도착.” 하고 웃는 소리가 거기 들어 있었다.",
@@ -343,11 +343,11 @@
     "zh-TW": "他留下了第一段錄音。喘勻了氣，他在裡面笑著說了聲「到了」。"
   },
   "jiyeon_end1": {
-    "ko": "초시계에 두 기록이 그대로 있었다. 느린 쪽에 지연이 보낸 붕어빵 사진을 붙여 뒀다.",
-    "en": "Both times were still on his stopwatch. He'd saved Jiyeon's photo of a fish-shaped pastry beside the slower one.",
-    "ja": "ストップウォッチにはまだ二つの記録があった。遅いほうにはジヨンが送ったたい焼きの写真を添えておいた。",
-    "zh-CN": "秒表上还留着两次记录。慢的那次旁边，他放了Jiyeon发来的鲫鱼饼照片。",
-    "zh-TW": "碼錶上還留著兩次紀錄。慢的那次旁邊，他放了Jiyeon傳來的鯽魚餅照片。"
+    "ko": "큰길로는 오 분. 빨래방을 끼고 돌아가면 이십 분. 지연한테는 이십 분이 찍힌 화면만 보냈다. 십오 분이라도 더 통화하고 싶었다.",
+    "en": "It took five minutes to walk home along the main road, twenty by way of the laundromat. Minjun kept the shorter time to himself. He wanted fifteen more minutes on the phone with Jiyeon.",
+    "ja": "大通りなら五分。コインランドリーを回れば二十分。ジヨンとあと十五分話していたくて、五分のほうは送らなかった。",
+    "zh-CN": "走大路回家要五分钟，绕过自助洗衣店要二十分钟。想跟 Jiyeon 多聊十五分钟，Minjun 就没把走大路的计时截图发给她。",
+    "zh-TW": "走大路回家要五分鐘，繞過自助洗衣店要二十分鐘。Minjun 想跟 Jiyeon 多聊十五分鐘，就沒傳走大路的那張計時截圖。"
   },
   "job": {
     "ko": "후배가 처음 맡을 일의 순서를 짠다",

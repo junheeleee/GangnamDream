@@ -2,56 +2,56 @@
   {
     "id": "arc_daeun_year3_together",
     "title": "Still Beside Me",
-    "description": "They sat side by side with the calendar between them. A corner of the page bent slightly under {name}'s thumb.\n\n\"Do you remember when we first met?\" Daeun asked.\n\nTriangular kimbap, buy-one-get-one. Across the convenience store counter. He had not imagined then that they would become this close.\n\n{name} took his hand away from the dates that were still empty. Daeun spent more time watching his face than looking at the calendar.\n\n\"...We're okay like this, right?\" She slowly smoothed the bent corner with a fingertip.",
+    "description": "Daeun opened the calendar and pointed to her day off. “Want to have dinner again that day?”\n\nAs {name} circled it, she brought up the day they met.\n\n“You came in for something to eat that day too. You were holding a rice ball.”\n\nIt was the buy-one-get-one deal on triangular rice balls. He remembered turning back toward the shelf when she told him to grab another one.\n\nDaeun ran a fingertip around the circle. “You don’t mind me asking to see you this often, do you?”",
     "choices": [
       {
-        "text": "\"We're okay. It means a lot that you're here.\"",
-        "result_text": "Daeun looked at {name} for a long moment. \"I know. I just like to check sometimes.\"\n\nThe words were plain. Proof that this thing hadn't started to shake yet."
+        "text": "“Let me call you first next time.”",
+        "result_text": "“When?”\n\n{name} took out his phone and sent a text.\n\n“Dinner together?”\n\nThe reply came from right beside him.\n\n“Yes. But not tonight. We’re already together tonight.”"
       },
       {
-        "text": "\"I still think about that day. I never thought we'd get this close.\"",
-        "result_text": "Daeun laughed. \"Me neither.\"\n\nSomehow they had come this far. Moving along in a way that was not bad at all."
+        "text": "“I still remember that day. I had no idea we’d get this close.”",
+        "result_text": "“Which rice ball did you eat first that day?”\n\n“The tuna.”\n\n“I knew it.”\n\nDaeun gave her knee a little slap. “I was curious because I picked that one out for you.”"
       },
       {
-        "text": "\"Honestly — things have been really hard lately.\"",
-        "result_text": "Daeun listened quietly. The 3 billion won, the time.\n\n\"I know. I just... want to struggle with you.\"\n\nThat was oddly comforting."
+        "text": "“I’ve been having a hard time lately. Can I talk to you about it?”",
+        "result_text": "“Of course. What’s going on?”\n\n{name} told her he didn’t know how far he’d get before he turned thirty-eight. Whenever he had a moment to himself, he started counting the years.\n\n“Can I ask you something? Were you doing that while you were waiting for me today?”\n\nHe thought about it before answering. Today he’d only been counting the minutes until Daeun arrived."
       }
     ],
     "description_if_known": {
-      "daeun_romance_started": "Steam rose from the pot of ramyeon.\n\nThey sat side by side, sharing the ramyeon from the same pot.\n{name} started to bring up money, then stopped. Daeun served him a little more.\n\n\"What'll we do once we reach Gangnam?\" Daeun asked.\n\"No idea. But more than getting there — I wish this evening with you could last a little longer.\"\n\nDaeun rested her head on his shoulder. The words he had just spoken lingered in that weight."
+      "daeun_romance_started": "Daeun peeled the lid halfway off her cup of noodles and laughed. “This reminds me of the day we met. It was a rice ball back then.”\n\n{name} poured hot water into her cup first. That day he’d gone back and forth between the counter and the fridge choosing a second rice ball.\n\n“What are we going to do when we get to Gangnam?”\n“I don’t know. Right now I just wish this evening with you could last a little longer.”\n\nDaeun set a timer on her phone and leaned against his shoulder. “Let’s stay like this until the noodles are ready, then.”"
     }
   },
   {
     "id": "arc_daeun_year3_apart",
     "title": "Wedding Photo",
-    "description": "A social-media alert appeared late at night. One of Daeun's friends had posted photographs from a wedding hall in Busan. {name} scrolled without thinking, then stopped at the second image.\n\nDaeun stood at the center of the flowers in a wedding dress. She was not a guest beside the bride. She was the bride. When he enlarged the image, the familiar narrowing of her eyes when she smiled met the unfamiliar white veil.\n\nWhen they first met, she had handed him triangle kimbap across a convenience-store counter in Seoul. Now she stood at the center of a life he did not know.",
+    "description": "A notification popped up late that night. A friend of Daeun’s had posted photos from a wedding hall in Busan.\n\nThe first was a group shot. {name} looked for Daeun in the back row. When he saw the second photo, he went back to the first.\n\nThere she was in the front, in a white wedding dress.\n\nIn the second, a friend had slipped under Daeun’s veil. Their foreheads touched, and they were laughing so hard their eyes had squeezed shut.",
     "choices": [
       {
-        "text": "Liked it. Genuinely glad for her.",
-        "result_text": "{name} pressed the heart. The count rose by one; Daeun kept smiling in the photograph. He said, \"I'm glad,\" under his breath and closed the app.\n\nOnce, it would have taken longer to produce those words. This time the congratulations arrived first and the ache followed.\n\nThe phone went dark, but the white dress lingered in his palm for a moment."
+        "text": "Like the photo",
+        "result_text": "The heart under the photo turned red.\n\n“I’m happy for her.”\n\n{name} zoomed in a little. When Daeun laughed, one eye still closed a moment before the other."
       },
       {
-        "text": "Closed the screen. Better not to see it.",
-        "result_text": "{name} scrolled past the photograph. The next post advertised impossible returns on a coin. He tried to read the figures as usual, but the words would not settle.\n\nHe closed the app and laid the phone facedown. It did not ring again for a while. Life would continue, and so would he.\n\nBefore he reopened the calculator, the dark screen belonged to no one's destination."
+        "text": "Close the app",
+        "result_text": "{name} closed the app and put his phone face down.\n\nA few minutes later he reached for it to check the time. The moment his fingers touched it, he knew he’d go looking for that photo again. He tucked his hand back under the covers."
       }
     ]
   },
   {
     "id": "arc_daeun_year4_together",
     "title": "She Got There First",
-    "description": "As the train rattled, a photograph arrived from Daeun: a new business card, its corners still perfectly sharp. A message followed beneath it.\n\n\"I got a job! It's a small company in Gangnam.\"\n\n{name} began typing congratulations, then stopped. He had spent more than three years naming Gangnam as his destination.\n\nDaeun would be the first to commute there. The news was unquestionably good, yet something heavy followed the happiness into his chest.\n\nThe train window reflected a smile that had not quite formed. Even joy for someone else could carry a piece of his own story.",
+    "description": "As the subway crossed the bridge, Daeun sent a photo of a business card resting on her palm.\n\n“I got a job! It’s a small company in Gangnam.”\n\n{name} zoomed in. Kim Daeun. Halfway through the address under her name, he turned to the window.\n\nSomewhere across the river was the building on that card. He looked back at his screen. He hadn’t typed a word of congratulations.",
     "choices": [
       {
         "text": "“That's great. Let's try a café near work once you start.”",
-        "result_text": "\"That's wonderful. Find us a café near the office after your first day.\"\n\nHer reply came at once. \"I already found one. When you get here, that's our first stop. Promise.\" A map pin followed.\n\n{name} studied the saved location. On the map he had climbed alone, there was now a table where two people might sit."
+        "result_text": "“I’ve already picked one out. Here.”\n\nThe pin on the map was right across the street from the office on the card.\n\n{name} saved it to his favorites. When the app asked for a name, he typed “Across from Daeun’s office.”"
       },
       {
         "text": "Type a congratulation, then delete it",
-        "result_text": "As {name} typed and erased his congratulations, the typing indicator appeared and vanished several times. Daeun sent another message first. \"You must be busy. We can talk later.\" She seemed to have noticed.\n\nHe finally sent a brief \"That's great.\" He could not explain why her reaching the place he had promised to take her should brush against him like defeat.\n\nThe business card was bright on the screen. Looking directly at that brightness was harder than it should have been."
+        "result_text": "“Congratulations.” He erased it. “That’s great news.” He erased that, too.\n\n“Are you busy? We can talk later.”\n\nDaeun’s message came first. Only then did {name} send “That’s great.”\n\nHe looked at the photo again. The address was the first thing he noticed. He wished he could apologize to her for that."
       }
     ],
     "description_if_known": {
-      "daeun_romance_started": "Daeun found a job at a small company in Gangnam. At dinner, she offered her new business card with both hands. It still carried the smell of fresh coating.\n\nThey had been together through several seasons, long enough to know each other's morning faces and tired footsteps. Daeun smiled. \"Looks like I reached Gangnam first, Minjun.\"\n\n\"Cheater.\" {name} laughed, but the card's edge remained against his fingertip. Daeun could build a life anywhere without him. He was grateful that someone like that still chose to stay, and a little afraid that one day the choice might change."
+      "daeun_romance_started": "On the subway, {name} opened a message from Daeun. Under a photo of her business card, she’d added a line.\n\n“I got the job. I wanted you to see it first.”\n\nHe traced her name on the card with one finger. Kim Daeun. Just below it, Gangnam-gu, Seoul.\n\nHe saved the photo and opened it again. The train pulled into the next station while he was still thinking of a reply."
     }
   },
   {
@@ -76,16 +76,16 @@
   },
   {
     "id": "arc_daeun_year5_apart",
-    "title": "Separate Arrivals",
-    "description": "When the light changed on Gangnam-daero, the crowd crossed all at once. Looking up at apartment lights reflected in a glass façade, {name} suddenly wondered what Daeun would say if she were here.\n\nThe voice that had offered him triangle kimbap across that convenience-store counter, years ago. The white dress in a Busan wedding photograph.\n\nThe time between belonged to each of them without explanation. Daeun was probably sharing a different dinner with someone else now.\n\nThe crossing signal ended. {name} stepped into the street half a beat after everyone else.",
+    "title": "The Crossing on Gangnam-daero",
+    "description": "At a crossing on Gangnam-daero, {name} caught his reflection in a shop window. His hair was sticking to his forehead. He brushed it back.\n\nHe remembered the glass door of the convenience store where he’d gone to buy triangle kimbap before dawn, and Daeun’s face on the other side.\n\nThe light turned green. {name} crossed with the crowd.",
     "choices": [
       {
-        "text": "Each got there. Glad she's okay.",
-        "result_text": "They had simply arrived in different places. His road led here; Daeun's continued somewhere beyond a screen. Neither was wrong because they no longer crossed.\n\n{name} waited for the light to change. He hoped she was doing well. A figure passed across the glass door on the far side of the street.\n\nAs he walked beyond the signal, the apartment lights disappeared behind the buildings."
+        "text": "Say hello to her silently",
+        "result_text": "How have you been, Daeun?\n\nIt had been so long since he’d said her name that it felt strange even in his head.\n\nOn the other side of the street, {name} tried it again. This time his lips moved a little."
       },
       {
-        "text": "Thought about reaching out for a second, then didn't.",
-        "result_text": "{name} found Daeun's name in his contacts. Her profile photograph had changed several times since the wedding. He typed, \"How have you been?\" and erased it.\n\nA greeting sent while looking at Gangnam might arrive as a request to be admired. More than that, he no longer knew whether this was a door he had the right to open.\n\nHe pocketed the phone and stood alone. For a moment, the unsent sentence had weight inside his coat."
+        "text": "Draft a message to Daeun",
+        "result_text": "{name} stepped aside and opened his notes app.\n\n“Daeun, I’m in Gangnam right now.”\n\nHe’d meant to ask how she was. Instead he’d started by talking about himself.\n\nHe erased the line and put his phone away."
       }
     ]
   },
@@ -94,7 +94,9 @@
     "title": "Today's Seoul",
     "description": "A photo from Daeun came in at lunchtime. It was a café near her office in Gangnam. There was a coffee on the table by the window. The chair across from it was empty.\n\n\"Next time you're over this way, want to have coffee here with me?\"\n\n{name} spread two fingers on the photo to get a closer look.\n\nJust beside the handle of the cup, he could see the tips of her fingers.",
     "description_if_known": {
-      "jiyeon_respectfully_distanced": "At lunchtime Daeun sent a photo of a window seat at a café near work. \"Next time you're over this way, want to have coffee here with me?\"\n\n{name} remembered telling Jiyeon, on her visit to Seoul, that he was seeing someone. He'd never told Daeun about that conversation.\n\n{name} took another look at the empty chair and tapped the reply box."
+      "jiyeon_respectfully_distanced": "At lunchtime Daeun sent a photo of a window seat at a café near work. \"Next time you're over this way, want to have coffee here with me?\"\n\n{name} remembered telling Jiyeon, on her visit to Seoul, that he was seeing someone. He'd never told Daeun about that conversation.\n\n{name} took another look at the empty chair and tapped the reply box.",
+      "daeun_shared_first_work_cafe": "At lunchtime Daeun sent a photo of the café they’d been to together. The chair by the window was tucked halfway under the table.\n\n“Remember where we sat last time?”\n\nAnother photo arrived. Through the window he could see the building across the street.\n\n“I’m in that seat today. Let’s come back together.”",
+      "daeun_gangnam_first": "At lunchtime Daeun sent a photo of the café he’d saved on his map.\n\n“It’s surprisingly quiet at lunchtime.”\n\nThere was a cup of coffee by the window. The chair opposite was empty. “When can we go together?”"
     },
     "choices": [
       {
@@ -102,8 +104,8 @@
         "result_text": "\"I'll let you know when I'm in the area. Let's go together.\"\n\nDaeun sent another photo. She was pointing to the empty chair beside her cup. \"Then I'll save you this seat.\"\n\n{name} grinned at the photo, pocketed his phone and walked on."
       },
       {
-        "text": "\"...Let's talk about it then. It's still a ways off.\"",
-        "result_text": "\"Let's talk when I get there. It still feels too far away.\"\n\nDaeun replied after a pause. \"Okay. Just don't spend too long calculating by yourself.\" It was neither a promise to wait nor an attempt to hurry him.\n\n{name} did not save the café photograph. The empty window seat remained in his mind anyway."
+        "text": "“Can we pick a day later?”",
+        "result_text": "“Let me know when you’re free, then.”\n\n{name} opened his calendar. Several days were empty.\n\nInstead of replying, he opened the photo again."
       }
     ]
   },

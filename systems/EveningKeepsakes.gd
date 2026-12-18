@@ -162,6 +162,7 @@ static func lapel() -> String:
 
 static func available(id: String) -> bool:
 	if id == "noPin": return true
+	if id in F.TITLE_PINS: return MetaProgression.get_unlocked_titles().size() >= F.TITLE_PINS[id]
 	if id == F.SILVER: return preload("res://systems/CasinoPractice.gd").owns_silver_pin()
 	if id == F.GOLD:
 		# lastChip reads the highest single-table profit already on the personal record.

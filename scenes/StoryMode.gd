@@ -310,6 +310,8 @@ var _communication_label: Label
 var _current_presentation: Dictionary = {}
 var _portrait_remote_inset: bool = false
 var _wide_prop := false
+var _bust_width := 0
+var _bust_shade: TextureRect
 var _portrait_target_alpha: float = 1.0
 var _portrait_motion: Tween
 var _visible_portrait_id := ""
@@ -873,17 +875,19 @@ func _apply_story_portrait_surface() -> void:
 		_portrait_frame.scale = Vector2.ONE * focus_scale
 
 func _portrait_base_left() -> int:
+	if _bust_width > 0:
+		return _portrait_base_right() - _bust_width
 	if _wide_prop:
 		return PORTRAIT_OFFSET_LEFT - 18
 	return REMOTE_PORTRAIT_OFFSET_LEFT if _portrait_remote_inset else PORTRAIT_OFFSET_LEFT
 
 func _portrait_base_right() -> int:
-	if _wide_prop:
+	if _wide_prop or _bust_width > 0:
 		return PORTRAIT_OFFSET_RIGHT - 18
 	return REMOTE_PORTRAIT_OFFSET_RIGHT if _portrait_remote_inset else PORTRAIT_OFFSET_RIGHT
 
 func _portrait_choice_shift() -> int:
-	if _wide_prop:
+	if _wide_prop or _bust_width > 0:
 		return 12
 	return REMOTE_PORTRAIT_CHOICE_SHIFT_X if _portrait_remote_inset else PORTRAIT_CHOICE_SHIFT_X
 
@@ -2544,6 +2548,7 @@ func _create_story_save_popup() -> void:
 	if _font:
 		note.add_theme_font_override("font", _font)
 	titles.add_child(note)
+	preload("res://scenes/ui/TitleBook.gd").profile(header)
 	var page_label := Label.new()
 	page_label.text = "%d–%d / %d" % [
 		_story_save_page * 5 + 1,
@@ -4081,6 +4086,9 @@ func _set_story_language(raw_language: String) -> void:
 		if is_instance_valid(_body_change_line):
 			_show_body_changes(_body_change_line.get_meta("delta"))
 		_refresh_story_speaker_language()
+		# Rebinding a portrait must not put a speaker over the choice dock.
+		if _showing_choices and not _text_panel.visible:
+			_name_panel.hide()
 		if _is_chapter_card:
 			_refresh_chapter_card_language()
 
@@ -4444,9 +4452,9 @@ func _result_page_data(choice_index: int) -> Dictionary:
 		return pages
 	if event_id == M27_JAEHYUK_PITCH:
 		var anchors: Dictionary = M27_JAEHYUK_CUTS.get_meta("home_anchors", {})
-		if raw.split("\n\n").size() == 2:
-			return _split_formatted_story_page(_fmt(raw), 0, str(anchors.get(LocaleManager.language, "")))
-		return _story_page_data(_fmt(raw))
+		# Asking for the calculation adds a notebook paragraph at home.
+		# The same unique cut still belongs to the first source in both routes.
+		return _split_formatted_story_page(_fmt(raw), 0, str(anchors.get(LocaleManager.language, "")))
 	if event_id == M23_PARENTS:
 		var ride_anchors: Dictionary = M23_PARENTS_CUTS.get_meta("ride_anchors", {})
 		if raw.split("\n\n").size() == 3:
@@ -6050,8 +6058,17 @@ func _resolved_story_surface_portrait_id() -> String:
 		return ""
 	return _resolved_event_portrait_id()
 
+func _uses_goshiwon_art() -> bool:
+	return _resolve_story_background_id(CURRENT_HOUSING_ID) == "goshiwon_room"
+
 func _resolved_event_cg_id() -> String:
 	var cg_id := str(_current.get("cg", ""))
+	# The two-shot includes the gosiwon bed, desk and high window. At a
+	# later address use Jiyeon's indoor portrait over the actual room.
+	# Resolve through the same frozen address as the door scene on replay.
+	if cg_id == "cg_romance_narrow_room_jiyeon" \
+			and not _uses_goshiwon_art():
+		return ""
 	var known_map: Variant = _current.get("cg_if_known", null)
 	if known_map is Dictionary:
 		# Use the same first-known ordering as description and portrait variants.
@@ -7677,6 +7694,7 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 				_story_presence.configure("")
 			return
 	if event_id == W174_FATHER_NUMBER:
+		_update_communication_badge("phone", "dialing")
 		_sync_w174_tunnel_panes()
 		return
 	if event_id == W161_BODY_SIGNAL:
@@ -8559,6 +8577,7 @@ func _maybe_reveal_event_portrait(paragraph_index: int) -> void:
 	_show_portrait(_resolved_event_portrait_id(), bool(_current.get("bg_focus", false)))
 
 func _configure_portrait_presentation() -> void:
+	_bust_width = 0
 	var channel := str(_current_presentation.get("channel", "in_person"))
 	var portrait_role := str(_current_presentation.get("portrait_role", "present"))
 	_portrait_remote_inset = portrait_role == "remote" and channel in [
@@ -9022,12 +9041,33 @@ func _sync_ensemble(thought: bool) -> bool:
 	return true
 
 
+# The contact in the inset is not necessarily the author of this line.
+# Before the choice only the second source is a direct message from Jiyeon.
+# At the station each result combines a reply and narration in the same source.
+func _sync_departure_speaker() -> void:
+	var source := _story_source_paragraph_index(_para_index)
+	var message: bool = _current_presentation.get("channel", "") == "message"
+	var speaker := ""
+	if message and not _showing_choices and not _story_nameplate_hidden():
+		if _pending_after_result and source == 0:
+			speaker = LocaleManager.localize_player_name(_story_player_display_name())
+		elif not _pending_after_result and source == 1:
+			speaker = str(ImageRegistry.get_person_info("jiyeon_normal").get("name", ""))
+	_place_story_name(false)
+	_name_tag.text = speaker
+	_name_panel.visible = not speaker.is_empty()
+	_update_communication_badge("message" if message else "", "")
+
+
 func _sync_dialogue_band_speaker() -> bool:
 	if not is_instance_valid(_story_handset):
 		return false
 	_story_handset.hide()
-	var thought := _thought_source >= 0 and not _showing_choices and _para_index < _paragraphs.size() \
-			and _story_source_paragraph_index(_para_index) == _thought_source
+	# During the portrait cut the choice is committed, but the prose pages
+	# still belong to the prompt. A restored choice can point at its last thought.
+	var in_choice_cut := _pending_result_choice_index >= 0 and not _pending_after_result
+	var thought := _thought_source >= 0 and not _showing_choices and not in_choice_cut \
+			and _para_index < _paragraphs.size() and _story_source_paragraph_index(_para_index) == _thought_source
 	if _sync_ensemble(thought):
 		return true
 	if thought:
@@ -9035,6 +9075,9 @@ func _sync_dialogue_band_speaker() -> bool:
 			MINJUN_THOUGHTS.data.label[LocaleManager.language]]
 		_name_panel.show()
 		_communication_badge.hide()
+		return true
+	if _current.get("id") == LATER_OUTINGS.JIYEON_DEPARTURE:
+		_sync_departure_speaker()
 		return true
 	if not _uses_dialogue_band():
 		var portrait_id := _resolved_story_surface_portrait_id()
@@ -9091,6 +9134,13 @@ func _sync_dialogue_band_speaker() -> bool:
 func _update_communication_badge(channel: String, state: String) -> void:
 	if not is_instance_valid(_communication_badge) or not is_instance_valid(_communication_label):
 		return
+	# The contact screen precedes the choice. Only the call result rings,
+	# and the father answers in its third authored paragraph.
+	if _current.get("id") == W174_FATHER_NUMBER and channel == "phone":
+		if not _pending_after_result or _pending_result_choice_index != 0:
+			channel = ""
+		elif _story_source_paragraph_index(_para_index) >= 2:
+			state = "connected"
 	var label := ""
 	match channel:
 		"phone":
@@ -9157,12 +9207,16 @@ func _frame_hyunsu_portrait(image: Texture2D, portrait_id: String) -> Texture2D:
 		# The upper chest is the bottom of the phone frame.
 		shot.region = Rect2(size.x * .19, 0, size.x * .62, size.y * .50)
 	else:
-		# Keep both sleeve contours. Seat him lower with the table edge
-		# below the dialogue band. The next shot resets both offsets.
-		var depth := .67 if portrait_id == "hyunsu_civil_service" else .565
-		shot.region = Rect2(0, 0, size.x, size.y * depth)
+		# The accounting portrait ends just above the card. The longer civil
+		# service portrait keeps its badge. Match their eye lines instead of
+		# fitting both crops into the width of a standing figure.
+		var civil := portrait_id == "hyunsu_civil_service"
+		shot.region = Rect2(0, 0, size.x, size.y * (.67 if civil else .58))
+		_bust_width = 444 if civil else 532
+		_portrait_frame.offset_left = _portrait_base_left()
+		_portrait_frame.offset_right = _portrait_base_right()
 		_portrait_frame.offset_bottom = -184
-		_portrait_frame.offset_top = _portrait_frame.offset_bottom - _portrait_frame.size.x / shot.region.size.aspect()
+		_portrait_frame.offset_top = _portrait_frame.offset_bottom - _bust_width / shot.region.size.aspect()
 	return shot
 
 
@@ -9221,6 +9275,7 @@ func _show_portrait(portrait_id: String, bg_only: bool = false):
 		_portrait.texture = null
 		_portrait_frame.visible = false
 
+	_shade_seated_choice(_showing_choices)
 	# 이름표 — 인물 정보가 있으면 표시 (이미지 없어도 누구 대사인지 알려줌)
 	if not _story_nameplate_hidden() \
 			and not info.is_empty() and str(info.get("name", "")) != "":
@@ -9320,7 +9375,33 @@ func _present_decision_phone(reply := "", answer := "", reading := false) -> voi
 		_choice_box.anchor_bottom = 0.905
 		_choice_box.offset_bottom = -8
 
+# The dialogue band normally covers the lower edge of a seated portrait.
+# Choices remove that band, so carry the table into shadow under the buttons.
+func _shade_seated_choice(active: bool) -> void:
+	if not active or _bust_width == 0 or not _portrait_frame.visible:
+		if _bust_shade:
+			_bust_shade.hide()
+		return
+	if not _bust_shade:
+		var fade := GradientTexture2D.new()
+		fade.width = 1
+		fade.height = 256
+		fade.fill_to = Vector2(0, 0.46)
+		fade.gradient = Gradient.new()
+		fade.gradient.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CUBIC
+		fade.gradient.colors = PackedColorArray([Color(UIStyle.Brand.INK, 0.0), UIStyle.Brand.INK])
+		_bust_shade = TextureRect.new()
+		_bust_shade.texture = fade
+		_bust_shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_bust_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_bust_shade)
+		move_child(_bust_shade, _portrait_frame.get_index() + 1)
+		_bust_shade.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		_bust_shade.offset_top = -360
+	_bust_shade.show()
+
 func _set_choice_dock_active(active: bool) -> void:
+	_shade_seated_choice(active)
 	_clear_decision_phone()
 	if active:
 		_present_decision_phone()
@@ -9559,8 +9640,7 @@ func _w239_empty_chair_active() -> bool:
 func _w239_empty_chair_cg_id(stage: int) -> String:
 	if stage not in [1, 2]:
 		return ""
-	var home := _resolve_story_background_id("current_housing")
-	var family := "goshiwon" if home == "goshiwon_room" else "general"
+	var family := "goshiwon" if _uses_goshiwon_art() else "general"
 	return str(W239_PASSED_EMPTY_CHAIR.get_meta(
 		"%s_%s_cg" % [family, "closed" if stage == 2 else "open"], ""))
 
@@ -11193,8 +11273,13 @@ func _show_choices():
 		_body_lbl.text = LATER_OUTINGS.page("ticket")
 	_refresh_activities_label()
 	_sync_ward_home_page()
-	_sync_dialogue_band_speaker()
-	_sync_w125_cafe_nameplate()
+	# A choice save restores the last readable page, bypassing the advance
+	# that normally restores the portrait identity and the call/message badge.
+	if _thought_source >= 0 and _story_source_paragraph_index(_para_index) == _thought_source:
+		_refresh_story_speaker_language()
+	else:
+		_sync_dialogue_band_speaker()
+		_sync_w125_cafe_nameplate()
 	_sync_w239_empty_chair()
 	if str(_current.get("id", "")) == M23_PARENTS:
 		_apply_m23_parents_surface()
@@ -11914,11 +11999,9 @@ func _on_choice(idx: int):
 	_play_story_ink_transition("choice", 0.65)
 	_pulse_story_choice_commit()
 
-	# follow_up_event를 직접 읽어 큐에 이어붙임 (StoryMode는 자체 큐 사용)
-	_pending_follow_up = _choice_follow_up_id(
-		choice, current_event_id, idx)
-	if _read_only_replay and _first_bill_replay_fatal_choice:
-		_pending_follow_up = ""
+	_pending_follow_up = ""
+	if _read_only_replay and not _first_bill_replay_fatal_choice:
+		_pending_follow_up = _choice_follow_up_id(choice, current_event_id, idx)
 	var result: String = _fmt(_decision_result(current_event_id, idx, str(choice.get("result_text", ""))))
 	var has_result_record: bool = not _read_only_replay \
 		and result != "" and _story_choice_has_visible_result(choice)
@@ -11943,6 +12026,9 @@ func _on_choice(idx: int):
 					"_restore_serialized_snapshot_exact",
 					chapter5_finale_choice_snapshot)
 			return
+		# As in FullStoryFlow, follow-up requirements see the successful
+		# choice's own flags. Gallery replay above uses its frozen selectors.
+		_pending_follow_up = _choice_follow_up_id(choice, current_event_id, idx)
 		if current_event_id in [YEAR_TWO.LOSS, YEAR_TWO.JANUARY, YEAR_FIVE.WEDDING, YEAR_FIVE.OFFER] or current_event_id in YEAR_FOUR.BOTTOM:
 			result = _fmt(_decision_result(current_event_id, idx, str(choice.get("result_text", ""))))
 		if record_offer:

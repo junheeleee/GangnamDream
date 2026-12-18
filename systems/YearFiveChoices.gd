@@ -4,6 +4,21 @@ const VISITS := preload("res://systems/StoryVisits.gd")
 const WORDS := preload("res://locale/year_five_choices.json")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const WEDDING := "arc_jiyeon_wedding_gap_decision"
+const HY_VIDEO := "hyunsu_year5_call"
+const HY_BEREAVED := "hyunsu_year5_call_father_passed"
+const HY_HELP := "arc_hyunsu_lifeline_call"
+const HY_MEET := "hyunsu_reunion_meet"
+# One flag, jaehyuk_exploited, can come from either the demand for money
+# or the later guarantee. Only the counteroffer distinguishes those paths.
+const JH_COUNTER := "arc_jaehyuk_04b_counter"
+const JH_MIRROR := "arc_jaehyuk_mirror_decision"
+const JH_WITNESS := "callback_jaehyuk_reported_witness"
+const JH_RETURN := "callback_jaehyuk_exploited_retaliate"
+const JH_PARTNER := "callback_jaehyuk_partnered_reckoning"
+const JH_PHOTO := "arc_jaehyuk_photo_in_dark"
+const JH_RECOVERY := "arc_jaehyuk_04c_stand_up"
+const NO_RECORD := -1
+const UNCERTAIN := -2
 const OFFER := "arc_opp_jiyeon_bunyang"
 const TERMS := "arc_y5_three_in_room_decision_other_actor"
 const FILE := "arc_y5_room_consent_receipt_jiyeon"
@@ -46,6 +61,19 @@ static func filed_condition() -> String:
 
 
 static func earlier_paper() -> String:
+	const FOUR := preload("res://systems/YearFourChoices.gd")
+	for id in [FOUR.SEOUL, FOUR.SEOUL_GAP]:
+		var paper := receipt(id, 177)
+		if paper.is_empty(): continue
+		var terms: Variant = paper.get("contract_terms")
+		if not terms is Dictionary: return ""
+		var index: int = FOUR.contract_index(id, int(paper.get("choice_index", -1)))
+		if index == 1 and terms.get("stage") == "filed" and terms.get("owner") == "self" \
+				and terms.get("principal") == FOUR.COUNTER_PRINCIPAL and terms.get("loss_cap") == FOUR.LOSS_CAP:
+			return line("old_counter")
+		if index == 0 and terms.get("stage") == "quote" and terms.get("condition") == "direct":
+			return line("old_annex")
+		return ""
 	for id in ["arc_y4_borrowed_name_self", "arc_y4_borrowed_name_document_gap"]:
 		var paper := receipt(id, 177)
 		if int(paper.get("choice_index", -1)) == 1:
@@ -95,6 +123,12 @@ static func quoted_choice(event: Dictionary, idx: int, original: String) -> Stri
 
 
 static func description(id: String, original: String) -> String:
+	const AFTER := preload("res://systems/AfterChoice.gd")
+	if id in [AFTER.LATE.NIGHT, AFTER.LATE.CROSSING] or id in AFTER.LATE.FINAL_LETTERS:
+		return AFTER.LATE.opening(id,original,GameState.flags.get(AFTER.BOOK,{}))
+	var spec: Dictionary = GameState.CAREER_CONTRACT.STORY.data
+	if id in [spec.offer, spec.execution, AFTER.FIFTH.YEAR.PETITION]:
+		return AFTER.FIFTH.description(id, original, GameState.flags.get(AFTER.BOOK, {}))
 	if id==VISITS.RETURN:
 		var memory := preload("res://systems/MonthVisits.gd").memory()
 		if memory!="": return original+"\n\n"+memory
@@ -127,6 +161,9 @@ static func description(id: String, original: String) -> String:
 
 
 static func result(id: String, idx: int, original: String) -> String:
+	const LATE := preload("res://systems/LateChoices.gd")
+	if idx in [0,1,2] and id in [LATE.NIGHT,LATE.CROSSING]:
+		return LATE.line(("nightAnswer" if id == LATE.NIGHT else "crossAnswer") + str(idx))
 	if id == "recovery_relapse_test" and idx == 1:
 		return line("run_slip" if SETTLEMENT.ran(GameState.flags) else "pen_slip")
 	if id == "recovery_one_month_clean" and SETTLEMENT.ran(GameState.flags):
@@ -164,6 +201,272 @@ static func jiyeon_status() -> String:
 	return VISITS.jiyeon_status()
 
 
+# JSON returns a float for a saved choice. Array membership distinguishes
+# 1.0 from 1, while int() alone would turn a damaged 1.5 into an apology.
+static func _choice_index(row: Dictionary, field := "choice_index") -> int:
+	var raw: Variant = row.get(field)
+	if typeof(raw) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(raw): return -1
+	if raw < 0 or raw > 2 or raw != int(raw): return -1
+	return int(raw)
+
+
+# Both the ending scene and the receipt card read the same validated message.
+static func _jiyeon_message(personal: Dictionary) -> int:
+	const FINALE := preload("res://systems/Chapter5FinaleRoute.gd")
+	var index := _choice_index(personal)
+	if index < 0 or not GameState.flags.get("arc_final_week_seen", false): return -1
+	if GameState.chapter5_finale_is_owned_event(FINALE.JIYEON_OUTBOUND) \
+			and not GameState.chapter5_finale_receipt_matches(FINALE.JIYEON_OUTBOUND, index, 240): return -1
+	return index
+
+
 static func final_message() -> String:
-	var idx := int(receipt("arc_final_week", 240).get("choice_index", -1))
-	return line(["meal", "sorry", "eight"][idx]) if idx >= 0 and idx < 3 else ""
+	const FINALE := preload("res://systems/Chapter5FinaleRoute.gd")
+	var personal := receipt(FINALE.JIYEON_OUTBOUND, 240)
+	if not personal.is_empty():
+		var index := _jiyeon_message(personal)
+		return line(["jiyeon_meal", "sorry", "eight"][index]) if index >= 0 else ""
+	var idx := _choice_index(receipt("arc_final_week", 240))
+	return line(["meal", "sorry", "eight"][idx]) if idx >= 0 else ""
+
+
+# The branch keys are shared by dating and married endings. Older slots
+# sometimes have only the wedding choice, first night or the later verdict.
+static func dating_ending(ending_id: String) -> bool:
+	if ending_id != "jiyeon_man" or jiyeon_status() != "together": return false
+	if GameState.uses_jiyeon_shared_home_presentation(): return false
+	if VISITS.any_flag(["jiyeon_kept_by_diminishing", "jiyeon_stayed_as_selves"]): return false
+	for id in [WEDDING, VISITS.VERDICT]:
+		var row := VISITS.fact(id)
+		var week: Variant = row.get("last_week")
+		if typeof(week) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(week) \
+				or week < 1 or week > GameState.turn or week != int(week): continue
+		var choice := _choice_index(row, "choice")
+		if choice in ([0, 1] if id == WEDDING else [0, 2]): return false
+	return true
+
+
+static func _dated_choice(id: String, earliest: int) -> int:
+	var fact := VISITS.fact(id)
+	if fact.is_empty() or (fact.get("last_week") == null and fact.get("choice") == null): return NO_RECORD
+	var week: Variant = fact.get("last_week")
+	if typeof(week) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(week) \
+			or week != int(week) or week < earliest or week > mini(GameState.turn, 240):
+		return UNCERTAIN
+	var choice := _choice_index(fact, "choice")
+	if choice < 0: return UNCERTAIN
+	var entry := receipt(id, int(week))
+	if not entry.is_empty() and _choice_index(entry) != choice: return UNCERTAIN
+	return choice
+
+
+# The verdict comes after the wedding. A wedding photo alone says nothing
+# about how the couple answered that later question.
+static func married_afterword() -> String:
+	if jiyeon_status() != "together": return ""
+	var verdict := _dated_choice(VISITS.VERDICT, 228)
+	var changed: bool = is_same(GameState.flags.get("jiyeon_kept_by_diminishing"), true)
+	var showed_text: bool = is_same(GameState.flags.get("jiyeon_stayed_as_selves"), true)
+	if verdict == 1: return ""
+	# Old slots may only have a single outcome flag. Conflicting or
+	# malformed evidence cannot establish which promise the couple made.
+	if verdict == UNCERTAIN or (changed and showed_text) \
+			or (changed and verdict == 2) or (showed_text and verdict == 0):
+		return line("notebookEdge")
+	if verdict == NO_RECORD and GameState.turn >= 228:
+		if changed: verdict = 0
+		if showed_text: verdict = 2
+	if verdict == 0: return line("fatherOffice")
+	if verdict == 2: return line("firstTextTogether")
+	if GameState.flags.get("arc_jiyeon_verdict_seen", false): return line("notebookEdge")
+	match _dated_choice(WEDDING, 205):
+		0: return line("groomGuests")
+		1: return line("guestList")
+	return line("notebookEdge") if GameState.uses_jiyeon_shared_home_presentation() else ""
+
+
+# The earlier conversation also exists on Daeun's route. Only the year-five
+# catch-up scene belongs exclusively to Jiyeon. In year four require the
+# actual speech marker, never the identity of the partner at the end.
+static func jiyeon_talk() -> String:
+	const TALK := "arc_y4_marriage_talk"
+	if not GameState.flags.get("arc_y4_marriage_talk_seen", false): return ""
+	var row := VISITS.fact(TALK)
+	var week: Variant = row.get("last_week")
+	if typeof(week) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(week) \
+			or week < 175 or week > mini(GameState.turn, 240) or week != int(week): return ""
+	var choice := _choice_index(row, "choice")
+	if choice not in [0, 1]: return ""
+	var read := receipt(TALK, int(week))
+	if not read.is_empty() and _choice_index(read) != choice: return ""
+	var spoke_plainly: bool = is_same(read.get("jiyeon_plain_speech"), true)
+	if week < 193 and not spoke_plainly: return ""
+	if choice == 1: return "talkWait"
+	# Only the spoken variant explicitly proposed moving in.
+	return "talkLater" if spoke_plainly else "talkYear"
+
+
+static func dating_finale() -> String:
+	const FINALE := preload("res://systems/Chapter5FinaleRoute.gd")
+	var talk := jiyeon_talk()
+	var sent := _jiyeon_message(receipt(FINALE.JIYEON_OUTBOUND, 240)) if GameState.turn >= 240 else -1
+	var opening := talk if not talk.is_empty() else "talkUnknown"
+	var closing: String = ["dinnerPlace", "nameOnPaper", "callFirst"][sent] if sent >= 0 else "beforeCalling"
+	return line(opening) + "\n\n" + line(closing)
+
+
+# The notebook covers the hearing. Here the same answer can mean something
+# different depending on what actually happened two years earlier.
+static func petition_afterword() -> String:
+	const FILM := preload("res://systems/YearFiveFilm.gd")
+	if GameState.turn < FILM.PETITION_WEEKS[0] or GameState.flags.get("sangchul_reported", false):
+		return ""
+	var reply := _dated_choice(FILM.PETITION, FILM.PETITION_WEEKS[0])
+	var marked := _single_marker(FILM.PETITION_FLAGS)
+	if reply == NO_RECORD:
+		# Older saves may only have the same marker the notebook reads.
+		if marked < 0: return ""
+		reply = marked
+	else:
+		if VISITS.when(FILM.PETITION) not in FILM.PETITION_WEEKS: return ""
+		if reply == UNCERTAIN or (marked != NO_RECORD and marked != reply):
+			return line("petitionCafe")
+	var past := _petition_memory()
+	return line(past + ["Signed", "Declined", "Waited"][reply])
+
+
+static func _single_marker(keys: Array) -> int:
+	var found := NO_RECORD
+	for i in keys.size():
+		var value: Variant = GameState.flags.get(keys[i], false)
+		if is_same(value, false): continue
+		if not is_same(value, true) or found != NO_RECORD: return UNCERTAIN
+		found = i
+	return found
+
+
+static func _petition_memory() -> String:
+	const FILM := preload("res://systems/YearFiveFilm.gd")
+	const Y3 := preload("res://systems/YearThreeFilm.gd")
+	const IMAGES := {
+		Y3.COST_REPAID: "deposit", Y3.COST_FORGIVEN: "coffee",
+		Y3.COST_LEVERAGED: "badge", Y3.COST_BURIED: "seat", Y3.COST_DISTANCED: "mail",
+	}
+	var memory := "petition"
+	var marked := _single_marker(FILM.PETITION_SOURCES)
+	# An old relationship flag by itself doesn't put Minjun at the bank,
+	# in the priority line, or in seat B-17.
+	for i in FILM.PETITION_COSTS.size():
+		var id: String = FILM.PETITION_COSTS[i]
+		var choice := _dated_choice(id, Y3.COST_WEEKS[0])
+		if choice == NO_RECORD: continue
+		if memory != "petition" or choice != 0 or VISITS.when(id) not in Y3.COST_WEEKS \
+				or (marked != NO_RECORD and marked != i):
+			return "petition"
+		memory = IMAGES[id]
+	return memory
+
+
+# The bereavement belongs to the call, even if Father died later on another
+# route. A later attempt to ask for help can supersede either video call.
+static func hyunsu_afterword() -> String:
+	var video := _dated_choice(HY_VIDEO, 200)
+	var bereaved := _dated_choice(HY_BEREAVED, 200)
+	var help := _dated_choice(HY_HELP, 145)
+	var met := _dated_choice(HY_MEET, 73)
+	var call_id := HY_BEREAVED if bereaved in [0, 1] else HY_VIDEO
+	var reply := bereaved if call_id == HY_BEREAVED else video
+	# These versions are mutually exclusive. Never guess which one was seen.
+	if video in [0, 1] and bereaved in [0, 1]: reply = UNCERTAIN
+	var week := VISITS.when(call_id) if reply in [0, 1] else 0
+	if help in [0, 1] and VISITS.when(HY_HELP) >= week:
+		if help == 1: return line("hyNoCall")
+		var promised := met == 1 and VISITS.when(HY_MEET) < VISITS.when(HY_HELP)
+		return line("hyKeptCall" if promised else "hyHelp")
+	if reply in [0, 1]:
+		if call_id == HY_BEREAVED:
+			return line("hyBereaved" if reply == 0 else "hyBereavedSoon")
+		if reply == 1: return line("hySoon")
+		# Recall the exchange itself, not just the choice to start it.
+		if _dated_choice("hyunsu_reunion_memory", 73) == 0 and VISITS.when("hyunsu_reunion_memory") < week:
+			return line("hyDoor")
+		if _dated_choice("hyunsu_reunion_photo", 73) == 0 and VISITS.when("hyunsu_reunion_photo") < week:
+			return line("hyPhoto")
+		return line("hyKitchen" if _dated_choice("arc_hyunsu_night_talk", 1) >= 0 else "hyThanks")
+	if help == NO_RECORD and is_same(GameState.flags.get("called_hyunsu_for_help"), true):
+		return line("hyHelp")
+	# Passing the exam, receiving a posting, and taking a private job are
+	# different events. Friendship alone proves none of them.
+	var news := _dated_choice("hyunsu_pass_news", 80)
+	if news in [0, 1]: return line("hySoup" if news == 0 else "hyBoxes")
+	if met in [0, 1]: return line("hyCard")
+	if _dated_choice("hyunsu_reunion_later", 73) in [0, 1]: return line("hyFirstJob")
+	var exam := _dated_choice("hyunsu_result_pass", 25)
+	if exam == 0 or (exam == NO_RECORD and is_same(GameState.flags.get("hyunsu_passed"), true)):
+		return line("hyExam")
+	if met == NO_RECORD and is_same(GameState.flags.get("hyunsu_reconnected"), true): return line("hyCard")
+	return ""
+
+
+static func _jaehyuk_answer(id: String, earliest: int, markers: Array = []) -> int:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var answer := _dated_choice(id, earliest)
+	# Some saves retain only the read receipt. Never let an older receipt
+	# override a damaged choice or a different answer in the story history.
+	var row := FILM.choice_receipt(id)
+	if not row.is_empty():
+		var week: Variant = row.get("turn")
+		var recorded := _choice_index(row)
+		if typeof(week) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(week) \
+				or week != int(week) or week < earliest or week > mini(GameState.turn, 240) or recorded < 0:
+			return UNCERTAIN
+		if answer != NO_RECORD and (answer != recorded or VISITS.when(id) != int(week)):
+			return UNCERTAIN
+		answer = recorded
+	if markers.is_empty() or answer == UNCERTAIN: return answer
+	var marked := _single_marker(markers)
+	if marked == NO_RECORD: return answer
+	if GameState.turn < earliest or (answer != NO_RECORD and marked != answer): return UNCERTAIN
+	return marked
+
+
+static func _jaehyuk_loss() -> String:
+	const AFTER := preload("res://systems/AfterChoice.gd")
+	var photo := _jaehyuk_answer(JH_PHOTO, 116, ["jaehyuk_night_was_real", "deleted_jaehyuk_photo"])
+	var recovery := _jaehyuk_answer(JH_RECOVERY, 124)
+	if recovery in [0, 1]:
+		if photo == 0: return line("jhPhotoNote" if recovery == 0 else "jhPhotoAlarm")
+		return AFTER.text("memory_note" if recovery == 0 else "memory_alarm")
+	if photo == 0:
+		return AFTER.text("memory_photo") if _dated_choice("arc_jaehyuk_aftermath", 116) >= 0 else line("jhKept")
+	return line("jhDeleted" if photo == 1 else "jhLoss")
+
+
+static func jaehyuk_afterword(stage: String) -> String:
+	const STAGES := ["reported", "blackmailed", "partner_in_crime"]
+	if stage == "betrayed": return _jaehyuk_loss()
+	if stage not in STAGES: return ""
+	var counter := _jaehyuk_answer(JH_COUNTER, 116)
+	if counter != NO_RECORD and counter != STAGES.find(stage): return line("jhTable")
+	var week := maxi(116, VISITS.when(JH_COUNTER))
+	if stage == "partner_in_crime":
+		var share := _jaehyuk_answer(JH_PARTNER, week + 14)
+		if share in [0, 1]: return line("jhRecording" if share == 0 else "jhShort")
+		return line("jhPartner")
+	var guarantee := _jaehyuk_answer(JH_MIRROR, week, [
+		"refused_jaehyuk_guarantee", "vouched_jaehyuk_guarantee", "blocked_jaehyuk_guarantee"])
+	if stage == "reported":
+		var witness := _jaehyuk_answer(JH_WITNESS, week, ["jaehyuk_testified"])
+		if witness in [0, 1]: return line("jhCourt" if witness == 0 else "jhStatement")
+		if guarantee == 0: return line("jhReportNo")
+		if guarantee == 1: return line("jhReportSigned")
+		if guarantee == 2: return line("jhReportUnread")
+		return line("jhReport")
+	var refund := _jaehyuk_answer(JH_RETURN, week + 12, ["jaehyuk_standoff_won"])
+	if refund == 0: return line("jhTransfer")
+	if refund != 1: return line("jhDemand")
+	# The request may arrive in year five, long after the phone call.
+	var asked := VISITS.when(JH_MIRROR)
+	if guarantee in [0, 1, 2] and asked >= week and asked < VISITS.when(JH_RETURN):
+		return line(["jhSettledNo", "jhSettledSigned", "jhSettledUnread"][guarantee])
+	return line("jhSettled")

@@ -149,7 +149,7 @@
       },
       {
         "text": "\"Just.\" Let it go.",
-        "result_text": "'Just.' That was it.\nThe friend didn't push.\n{name} put the phone back in his pocket."
+        "result_text": "“No particular reason.”\nHis friend let it go. {name} put his phone back in his pocket."
       }
     ]
   },

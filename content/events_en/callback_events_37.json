@@ -31,46 +31,46 @@
   },
   {
     "id": "callback_daeun_daily_life_echo",
-    "title": "Salty Again",
-    "description": "Daeun came over again.\n\nOpened the fridge, said 'no eggs,' went out — came back with tofu.\n\n'Where are the eggs?'\n'I don't know. The tofu just ended up in my hand.' She laughed.\n\nThis had become the routine. Wrong ingredients and all.",
+    "title": "Tofu Instead of Eggs",
+    "description": "Daeun came back from buying eggs with a block of tofu instead.\n\n“What happened to the eggs?”\n\n“They only had trays of thirty. When would we eat all those?”\n\nShe held out the tofu. “How about stew? Let’s make a little less this time.”\n\n{name} remembered the evening they’d taken turns adding water because the stew was too salty.",
     "choices": [
       {
-        "text": "Cook together tonight — that's enough for today",
-        "result_text": "Salty again. Daeun blamed {name}. {name} blamed Daeun.\nBoth were lying. Both laughed.\n\nThe 3 billion won could wait until tomorrow."
+        "text": "Make tofu stew together.",
+        "result_text": "“Who’s tasting it today?”\n\nThey pointed at each other at the same time. Daeun put down the salt.\n\n{name} blew on a spoonful of broth. Daeun tasted it and nodded.\n\nThis time they added rice instead of water."
       },
       {
-        "text": "After she's asleep — keep working",
-        "result_text": "The screen lit up the room. Daeun's breathing was steady.\n\n{name} looked at charts, numbers, tomorrow's plan.\nWhether keeping her in this room was fair, he didn't know. He went on anyway."
+        "text": "Tell her I need some time to work after dinner.",
+        "result_text": "“I’ll head out right after dinner, then. You’re on dish duty.”\n\nSure enough, Daeun picked up her bag as soon as she put down her spoon.\n\n{name} washed up and opened his laptop. After writing out his to-do list, he still had time to spare.\n\nHe wished he’d told her she could stay a little longer."
       }
     ]
   },
   {
     "id": "callback_daeun_breakup_accepted_echo",
-    "title": "\"I Hope You Do Well\"",
-    "description": "Weeks after the breakup.\n\nPassed the pojangmacha today.\n\nHer last words at that table came back.\n'I hope you do well. Really.'\n\nKnowing it was genuine made it stay longer.",
+    "title": "Outside the Street Stall",
+    "description": "As he passed the street stall, the rustle of the tent flap made him turn. A stranger ducked out.\n\n“I hope things work out for you. I really do.”\n\nAll {name} had done when Daeun got up was sip his water. Only now did he think of what to say.",
     "choices": [
       {
-        "text": "Use that as fuel — do well, as she said",
-        "result_text": "It would be easy to resent it. Easy to dwell.\n\nBut if she meant it — then doing well was the right response."
+        "text": "Say it under my breath. “You too, Daeun.”",
+        "result_text": "The person ahead of him turned around.\n\nEmbarrassed, {name} gave a little bow. Startled, the stranger bowed back."
       },
       {
-        "text": "Still can't walk past that pojangmacha easily",
-        "result_text": "{name} took a different route.\n\nWeakness or still being human — either way.\nThis distance will become familiar eventually. Just not yet."
+        "text": "Keep it to myself and take the side street.",
+        "result_text": "“I hope things work out for you too, Daeun.”\n\nBy the time he reached the end of the alley, {name} had tried a dozen ways of saying it. He came back to the first one."
       }
     ]
   },
   {
     "id": "callback_daeun_breakup_begged_echo",
-    "title": "\"I Can Change\"",
-    "description": "'I can change right now.'\n\nSaid it that night. It comes back sometimes.\n\nHer answer stays longer:\n'It's not about you changing. I chose to wait too. I'm just tired of it.'\n\nThere was nothing to counter.",
+    "title": "Saturday’s Schedule",
+    "description": "As he went to jot down his plans for Saturday, he remembered the schedule Daeun had spread out on the counter. Her name was there on Saturdays and Sundays.\n\nWhen he’d promised to change at the street stall, {name} hadn’t even known what he’d do differently that Saturday.\n\nWhat had he done the Saturday after that?",
     "choices": [
       {
-        "text": "That was true — and I'm actually changing",
-        "result_text": "{name} said it to keep someone. But it stuck.\n\nNow, when no one's watching, {name} is living it differently."
+        "text": "Since then, I’ve made a point of setting a time first.",
+        "result_text": "{name} found a text he’d sent the week before.\n\n“What time works for you? I’m free after two.”\n\nHe used to leave it at “See you this weekend.”"
       },
       {
-        "text": "Honestly — not that much has changed",
-        "result_text": "True. People don't shift that fast.\n\nAt least now {name} knows the difference between meaning it and performing it.\nThat's accurate. It's not comfort. But it's accurate."
+        "text": "I still catch myself saying, “Some other time.”",
+        "result_text": "{name} searched his messages for “next time.”\n\n“I’ll be there next time, I promise.” “Next time it’s on me.” “Maybe next time I’m free.”\n\nHe’d sent every one of them."
       }
     ]
   },

@@ -822,7 +822,7 @@
     "arc_daeun_families_meet": {"body": {"lines": ["", "", "", "father", ""], "voices": ["father"], "acting": {"3": {"turns": ["", "father"], "pause": true}}}},
     "arc_daeun_hometown_1": {"body": {"lines": ["daeun", "", "daeun", ""], "acting": {"0": {"turns": ["", "daeun"]}, "2": {"turns": ["", "daeun", "daeun"], "frame": "close", "pause": true}}}},
     "arc_y5_three_in_room": {"0": {"lines": ["", "daeun"]}, "1": {"lines": ["sangchul", "jaehyuk", "sangchul"]}, "2": {"lines": ["", "daeun", "sangchul"]}, "body": {"lines": ["", "", "daeun", ""], "preface": true}},
-    "arc_y5_three_in_room_decision": {"0": {"lines": ["", "daeun", ""]}, "1": {"lines": ["", ""]}, "2": {"lines": ["sangchul", "daeun", ""]}, "body": {"lines": ["", "", "daeun", ""], "preface": true}},
+    "arc_y5_three_in_room_decision": {"0": {"lines": ["", "daeun", ""]}, "1": {"lines": ["", ""]}, "2": {"lines": ["sangchul", "daeun", ""]}, "body": {"lines": ["", "sangchul", "jaehyuk", "daeun", ""], "preface": true}},
     "arc_y5_room_consent_receipt": {"body": {"lines": ["", "daeun", ""]}},
     "arc_y5_people_verdict_daeun_exact": {"0": {"lines": ["", ""]}, "1": {"lines": ["minseo", ""]}, "2": {"lines": ["", ""]}, "body": {"lines": ["daeun", "minseo"], "preface": true}},
     "arc_intro_04_hyunsu": {"0": {"lines": ["hyunsu", ""]}, "1": {"lines": ["hyunsu", "hyunsu"]}, "body": {"lines": ["", "", "", "", "hyunsu"], "variants": {"6": {"lines": ["", "", "", "", "hyunsu", ""], "offstage": [0]}}, "offstage": [0, 1]}},
@@ -858,7 +858,7 @@
     "callback_shared_doubt_echo": {"body": {"lines": ["", "hyunsu", "", "hyunsu"]}},
     "callback_said_bye_hyunsu_echo": {"0": {"lines": ["hyunsu", ""]}, "1": {"lines": ["hyunsu", ""]}, "body": {"lines": ["", "", "hyunsu"]}},
     "callback_asked_hyunsu_next_echo": {"0": {"lines": ["hyunsu", ""]}, "1": {"lines": [""]}, "body": {"lines": ["", "", "hyunsu"]}},
-    "callback_asked_hyunsu_plan_echo": {"0": {"lines": ["hyunsu", ""]}, "1": {"lines": ["", ""]}, "body": {"lines": ["", "", "hyunsu"]}},
+    "callback_asked_hyunsu_plan_echo": {"0": {"lines": ["hyunsu", "", "hyunsu"]}, "1": {"lines": ["hyunsu", ""]}, "body": {"lines": ["", "hyunsu", "", "hyunsu"]}},
     "callback_called_hyunsu_scam_echo": {"0": {"lines": ["hyunsu"]}, "1": {"lines": [""]}, "body": {"lines": ["", "", "hyunsu"]}},
     "callback_rejected_rescue_job_echo": {"0": {"lines": ["player", ""]}, "1": {"lines": ["", "player"]}, "body": {"lines": ["", "", "goshiwon_owner"]}},
     "arc_job_vs_invest": {"0": {"lines": [""]}, "1": {"lines": ["boss"]}, "2": {"lines": ["boss"]}, "body": {"lines": ["", "boss", "", "boss", ""]}},
@@ -903,7 +903,7 @@
     "arc_jiyeon_05_epilogue": {"body": {"lines": ["", "jiyeon", "", ""]}},
     "arc_jiyeon_verdict_voice": {"body": {"lines": ["jiyeon", "jiyeon", ""], "acting": {"1": {"turns": ["", "jiyeon"], "pause": true}}}},
     "arc_jiyeon_verdict_fear": {"body": {"lines": ["jiyeon", "jiyeon"], "acting": {"1": {"turns": ["", "jiyeon"], "expression": "jiyeon_home_hesitate", "frame": "close", "pause": true}}}},
-    "arc_jiyeon_verdict_decision": {"0": {"lines": ["", "", ""]}, "1": {"lines": ["", "jiyeon", "", ""]}, "body": {"lines": ["", "", ""], "acting": {"0": {"expression": "jiyeon_home_window", "frame": "apart"}, "1": {"expression": "jiyeon_home_hesitate"}, "2": {"frame": "close", "pause": true}}}},
+    "arc_jiyeon_verdict_decision": {"0": {"lines": ["", "", "jiyeon"]}, "1": {"lines": ["", "jiyeon", "", ""]}, "body": {"lines": ["", "jiyeon"], "acting": {"0": {"expression": "jiyeon_home_window", "frame": "apart"}, "1": {"expression": "jiyeon_home_hesitate", "frame": "close", "pause": true}}}, "2": {"lines": ["", "", "jiyeon", "", "player", "", "jiyeon"]}},
     "arc_jiyeon_wedding_night_window": {"0": {"lines": ["", "jiyeon"]}, "body": {"lines": ["", "", "", "jiyeon"], "acting": {"1": {"turns": ["jiyeon", "player", "jiyeon"]}, "3": {"frame": "close", "pause": true}}}},
     "arc_season_sea_daeun_horizon": {"0": {"lines": ["", "daeun"]}, "body": {"lines": ["", "", ""]}},
     "cafe_00": {"body": {"lines": ["", "cafe_investor", ""], "acting": {"1": {"turns": ["", "cafe_investor"]}}}},
@@ -929,10 +929,10 @@
     "callback_cafe_jackpot_greed": {"presentation": {"channel": "phone", "scene_location": "current_housing", "remote_actor": "cafe_broker_kim", "remote_location": "cafe_broker_kim_current_location", "portrait_role": "remote", "state": "connected", "expected_portrait": "cafe_broker_kim", "result_channels": {"0": "narration", "1": "narration"}}},
     "arc_jiyeon_05_epilogue": {"presentation": {"channel": "message", "scene_location": "cafe", "remote_actor": "jiyeon", "remote_location": "jiyeon_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "jiyeon_warm"}},
     "arc_opp_jiyeon_win": {"presentation": {"channel": "message", "scene_location": "gangnam_day", "remote_actor": "jiyeon", "remote_location": "jiyeon_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "jiyeon_warm"}},
-    "callback_shared_doubt_echo": {"presentation": {"channel": "message", "scene_location": "goshiwon_hallway", "remote_actor": "hyunsu", "remote_location": "hyunsu_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "hyunsu"}},
+    "callback_shared_doubt_echo": {"presentation": {"channel": "message", "scene_location": "current_housing", "remote_actor": "hyunsu", "remote_location": "hyunsu_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "hyunsu"}},
     "callback_said_bye_hyunsu_echo": {"presentation": {"channel": "message", "scene_location": "late_night", "remote_actor": "hyunsu", "remote_location": "hyunsu_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "hyunsu"}},
     "callback_asked_hyunsu_next_echo": {"presentation": {"channel": "message", "scene_location": "goshiwon", "remote_actor": "hyunsu", "remote_location": "hyunsu_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "hyunsu"}},
-    "callback_asked_hyunsu_plan_echo": {"presentation": {"channel": "message", "scene_location": "goshiwon_hallway", "remote_actor": "hyunsu", "remote_location": "hyunsu_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "hyunsu"}},
+    "callback_asked_hyunsu_plan_echo": {"presentation": {"channel": "message", "scene_location": "current_housing", "remote_actor": "hyunsu", "remote_location": "hyunsu_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "hyunsu"}},
     "callback_hyunsu_relationship_close_echo": {"presentation": {"channel": "message", "scene_location": "goshiwon_room", "remote_actor": "hyunsu", "remote_location": "hyunsu_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "hyunsu"}},
     "callback_rejected_rescue_job_echo": {"presentation": {"channel": "message", "scene_location": "goshiwon_hallway", "remote_actor": "goshiwon_owner", "remote_location": "goshiwon_owner_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "goshiwon_owner"}},
     "arc_opp_jiyeon_lose": {"presentation": {"channel": "phone", "scene_location": "current_housing", "remote_actor": "jiyeon", "remote_location": "jiyeon_current_location", "portrait_role": "remote", "state": "connected", "expected_portrait": "jiyeon_cold"}},
@@ -3998,7 +3998,7 @@
     "arc_jiyeon_narrow_room_1": {
       "presentation": {
         "channel": "in_person",
-        "scene_location": "goshiwon_hallway",
+        "scene_location": "current_housing",
         "participants": ["player", "jiyeon"],
         "portrait_role": "present"
       }

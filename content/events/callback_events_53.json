@@ -1,8 +1,9 @@
 [
   {
     "id": "callback_daeun_honest_together_echo",
-    "title": "해줄 게 없는데 괜찮냐던 것",
-    "background": "goshiwon_room",
+    "direction": {"amb": "duck"},
+    "title": "다음엔 같이",
+    "background": "current_housing",
     "portrait": "daeun_wedding_night",
     "category": "relationship",
     "rarity": "uncommon",
@@ -19,10 +20,10 @@
       "story"
     ],
     "cooldown": 999,
-    "description": "다은과 함께하기로 한 날, {name}은 '제가 아직 해 드릴 수 있는 게 없는데, 그래도 괜찮아요?'라고 솔직하게 물었었다.\n\n그 솔직한 고백이 가끔 떠오른다.\n\n오늘 다은이 그날을 꺼냈다.",
+    "description": "다은이 장바구니를 접어 {name}의 손에 쥐여 줬다.\n\n“전에 저한테 해 줄 게 별로 없다고 하셨잖아요.”\n\n두 손으로 펴 보니 손잡이가 넓고 두툼했다.\n\n“그럼 오늘 장 보러 갈 때 이쪽은 맡아 주세요.”",
     "choices": [
       {
-        "text": "\"그때 솔직하게 말하길 잘했어요.\"",
+        "text": "“무거운 건 여기다 담아요.”",
         "effects": {
           "mental": 7
         },
@@ -33,10 +34,10 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"해 줄 게 없다고 했지만, 그 솔직함이 제일 컸어요.\"\n\n포장하지 않고 시작한 관계라, 흔들려도 단단했다.\n{name}은 그 출발점의 정직함이 둘을 지켰다는 걸 안다."
+        "result_text": "“그럼 감자도 사도 돼요?”\n\n“얼마나 사실 건데요?”\n\n다은이 대답 대신 양손을 동그랗게 벌렸다. {name}은 장바구니 바닥을 한 번 더 펴 봤다."
       },
       {
-        "text": "\"이젠 조금은 해 드릴 수 있는 사람이 됐어요.\"",
+        "text": "“어디부터 가요? 오늘은 제가 따라갈게요.”",
         "effects": {
           "mental": 6,
           "social_skill": 1
@@ -48,7 +49,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"전 그때도 충분했는데요.\"\n\n그때는 빈손이었지만, 마음만은 진짜였다."
+        "result_text": "다은이 휴대폰 메모를 보여 줬다. 시금치 옆에 가게 이름이 나란히 적혀 있었다.\n\n“일단 두 군데 다 가 봐요. 저번에 좀 비싸게 산 것 같아서요.”"
       }
     ]
   },

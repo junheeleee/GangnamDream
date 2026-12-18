@@ -72,6 +72,8 @@ const HOUSING_DATA = {
 # 아래 ID는 배경/생활음만 고르며 월세·보증금·소유권은 계속 housing이 소유한다.
 const DAEUN_SHARED_HOME_BACKGROUND_ID := "daeun_newlywed_home"
 const DAEUN_SHARED_HOME_AMBIENCE_HOUSING_ID := "oneroom"
+const JIYEON_SHARED_HOME_BACKGROUND_ID := "jiyeon_newlywed_home"
+const JIYEON_SHARED_HOME_AMBIENCE_HOUSING_ID := "apartment"
 
 var housing: String = "gosiwon"
 
@@ -641,7 +643,7 @@ func _r3_story_event(event_id: String) -> bool:
 	var ids: Dictionary = R3_STORY.data
 	return event_id in ids.deposit.values() or event_id in ids.signature.values() \
 		or event_id in ids.father.values() or event_id in [ids.forfeited, ids.guarantee] \
-		or (event_id == ids.outbound and _r3_paid_story())
+		or (event_id in [ids.outbound, CHAPTER5_FINALE_ROUTE.JIYEON_OUTBOUND] and _r3_paid_story())
 
 func _r3_pair_released(filing: String) -> bool:
 	var ids: Dictionary = R3_STORY.data
@@ -672,7 +674,7 @@ func _r3_final_event(week: int, original: String) -> String:
 			if r3_property_settlement.status == "deposit_paid":
 				return R3_PROPERTY.signature_id(filing, str(r3_closing_quote().get("status", "")))
 			if not reads.has("outbound"):
-				return str(ids.outbound)
+				return CHAPTER5_FINALE_ROUTE.live_outbound(ids.outbound)
 		return ""
 	if week == 235 and week == turn and not flags.has(R3_DECLINE):
 		var filing := r3_property_filing()
@@ -690,7 +692,7 @@ func _r3_story_receipt(event_id: String, index: int, week: int) -> bool:
 		return decline.get("event_id") == event_id and decline.get("choice_index") == index
 	var ids: Dictionary = R3_STORY.data
 	var reads: Dictionary = flags.get(R3_READS, {})
-	var key := "outbound" if week == 240 and event_id == ids.outbound else str(week)
+	var key := "outbound" if week == 240 and event_id in [ids.outbound, CHAPTER5_FINALE_ROUTE.JIYEON_OUTBOUND] else str(week)
 	var read: Dictionary = reads.get(key, {})
 	if read.get("event_id") == event_id and read.get("choice_index") == index:
 		return true
@@ -723,7 +725,8 @@ func _restore_r3_story_reads() -> void:
 	for item in event_log:
 		if cursor == stages.size():
 			break
-		if not item is Dictionary or item.get("turn") != stages[cursor][0] or item.get("event_id") != stages[cursor][1]:
+		if not item is Dictionary or item.get("turn") != stages[cursor][0]: continue
+		if item.get("event_id") != stages[cursor][1] and not (cursor == 4 and item.get("event_id") == CHAPTER5_FINALE_ROUTE.JIYEON_OUTBOUND):
 			continue
 		var index: Variant = item.get("choice_index")
 		if typeof(index) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(index)) or index != floori(index):
@@ -754,13 +757,15 @@ func _r3_record_story_choice(event_id: String, index: int) -> Dictionary:
 		flags[R3_DECLINE] = {"event_id": event_id, "choice_index": index}
 		return {"ok": true}
 	var ids: Dictionary = R3_STORY.data
-	if turn == 240 and event_id != ids.outbound:
+	if turn == 240 and event_id not in [ids.outbound, CHAPTER5_FINALE_ROUTE.JIYEON_OUTBOUND]:
 		return {"ok": commit_r3_closing(event_id, index)}
 	var key := "outbound" if turn == 240 else str(turn)
 	flags[R3_READS][key] = {"event_id": event_id, "choice_index": index}
 	return {"ok": true}
 
 func chapter5_finale_is_owned_event(event_id: String) -> bool:
+	if event_id == CHAPTER5_FINALE_ROUTE.JIYEON_OUTBOUND:
+		return _r3_paid_story() or not chapter5_finale_entry_snapshot().is_empty()
 	return event_id in FOUNDER_CONTRACT.WEEKS.values() or CAREER_CONTRACT.owns(event_id) or CHAPTER5_FINALE_ROUTE.is_owned_event(event_id) or _r3_story_event(event_id)
 
 func prepare_chapter5_finale_route_entry() -> bool:
@@ -2048,17 +2053,36 @@ func uses_daeun_shared_home_presentation() -> bool:
 	return bool(flags.get("arc_daeun_wedding_day_seen", false)) \
 			and not bool(flags.get("daeun_divorced", false))
 
+## The ceremony is a decision, not the guest list, proposal or an ending ID.
+## Old slots can retain the wedding night but lack a dated choice.
+func uses_jiyeon_shared_home_presentation() -> bool:
+	if uses_daeun_shared_home_presentation(): return false
+	if not is_same(flags.get("arc_jiyeon_wedding_gap_seen"), true) \
+			and not is_same(flags.get("arc_jiyeon_wedding_night_seen"), true):
+		return false
+	var day: Variant = story_facts.get("scenes", {}).get(VISITS.WEDDING, {}).get("last_week")
+	if day != null and (typeof(day) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(day) \
+			or day != int(day) or day < 1 or day > turn):
+		return false
+	return VISITS.jiyeon_status() == "together"
+
+func uses_shared_home_presentation() -> bool:
+	return uses_daeun_shared_home_presentation() or uses_jiyeon_shared_home_presentation()
+
 ## 빈 문자열은 소비자가 기존 housing 기반 배경 해석을 그대로 사용하라는 뜻이다.
 func get_presentation_home_background_id() -> String:
+	if uses_jiyeon_shared_home_presentation(): return JIYEON_SHARED_HOME_BACKGROUND_ID
 	return DAEUN_SHARED_HOME_BACKGROUND_ID \
 			if uses_daeun_shared_home_presentation() else ""
 
 ## 생활음 분류용 ID다. 경제 계산은 이 값을 읽지 않는다.
 func get_presentation_home_ambience_housing_id() -> String:
+	if uses_jiyeon_shared_home_presentation(): return JIYEON_SHARED_HOME_AMBIENCE_HOUSING_ID
 	return DAEUN_SHARED_HOME_AMBIENCE_HOUSING_ID \
 			if uses_daeun_shared_home_presentation() else housing
 
 func get_presentation_home_name() -> String:
+	if uses_jiyeon_shared_home_presentation(): return preload("res://systems/LifePaths.gd").line("jiyeonHome")
 	if uses_daeun_shared_home_presentation():
 		return LocaleManager.ui(
 			"다은과 사는 작은 서울 신혼집",
@@ -2067,17 +2091,26 @@ func get_presentation_home_name() -> String:
 
 ## HUD·상태 카드용 짧은 표시명. 문장 속 서술형 이름과 분리해 기존 EN 표기를 보존한다.
 func get_presentation_home_display_name() -> String:
+	if uses_jiyeon_shared_home_presentation(): return preload("res://systems/LifePaths.gd").line("jiyeonHomeShort")
 	if uses_daeun_shared_home_presentation():
 		return LocaleManager.ui("다은과 사는 신혼집", "Shared Home with Daeun")
 	return get_housing_display_name()
 
+## Read-only. Only the difference changes hands and the deposit remains an asset.
+func next_housing_quote() -> Dictionary:
+	var next_id := str(get_housing_info().get("next", ""))
+	if next_id.is_empty(): return {}
+	var target: Dictionary = HOUSING_DATA[next_id]
+	var returned := housing_deposit(housing)
+	var total := housing_deposit(next_id)
+	var due := total - returned
+	return {"id":next_id, "deposit":total, "returned":returned, "due":due,
+		"balance":roundi(money), "after":roundi(money) - due,
+		"monthly":int(target.expense), "required_cash":int(target.req_cash)}
+
 func can_upgrade_housing() -> bool:
-	var info = get_housing_info()
-	var next_id = str(info.get("next", ""))
-	if next_id.is_empty():
-		return false
-	var next_info = HOUSING_DATA.get(next_id, {})
-	return money >= float(next_info.get("req_cash", 0.0))
+	var quote := next_housing_quote()
+	return not quote.is_empty() and money >= quote.required_cash
 
 ## 이사 직전, 획득 순서가 가장 오래된 유물 하나를 선택 비트에 예약한다.
 ## inventory 배열은 획득 순서를 보존하므로 별도 시각/턴 카운터를 만들지 않는다.
@@ -2115,21 +2148,24 @@ func resolve_housing_keepsake(decision: String) -> Dictionary:
 	return result
 
 func upgrade_housing() -> Dictionary:
-	var info = get_housing_info()
-	var current_id := housing
-	var next_id = str(info.get("next", ""))
-	if next_id.is_empty():
+	var quote := next_housing_quote()
+	if quote.is_empty():
 		return {"success": false, "message": LocaleManager.ui("이미 최고 등급 주거입니다.", "You already have the best available housing.")}
-	var next_info = HOUSING_DATA.get(next_id, {})
-	if money < float(next_info.get("req_cash", 0.0)):
-		return {"success": false, "message": LocaleManager.ui("자금이 부족합니다.", "Not enough cash.")}
-	var deposit_diff = float(next_info.get("deposit", 0.0)) - float(info.get("deposit", 0.0))
-	add_money(-deposit_diff)
+	if money < quote.required_cash:
+		var message := preload("res://systems/LifePaths.gd").line("moveShort") % [
+			LocaleManager.format_whole_won(quote.required_cash),
+			LocaleManager.format_whole_won(ceili(quote.required_cash - money))]
+		return {"success": false, "message": message}
+	var current_id := housing
+	var next_id: String = quote.id
+	var next_info: Dictionary = HOUSING_DATA[next_id]
+	add_money(-quote.due)
 	housing = next_id
 	fixed_expense = get_housing_expense()
 	flags["housing_moved_once"] = true
-	add_log(LocaleManager.ui("이사: %s → %s (보증금 %s)", "Moved: %s → %s (deposit %s)") % [
-		get_housing_name(current_id), get_housing_name(next_id), format_money(deposit_diff)
+	add_log(LocaleManager.ui("이사 %s → %s · 새 보증금 %s · 추가 납부 %s", "%s → %s · New deposit %s · Paid today %s") % [
+		get_housing_name(current_id), get_housing_name(next_id),
+		LocaleManager.format_whole_won(quote.deposit), LocaleManager.format_whole_won(quote.due)
 	], "system")
 	stats_changed.emit()
 	return {"success": true, "housing": next_info}
@@ -2338,6 +2374,13 @@ const JAEHYUK_CHOICE_FACT_FLAGS := [
 	"jaehyuk_reported", "took_high_road", "jaehyuk_exploited",
 	"jaehyuk_partnered", "jaehyuk_scammed", "jaehyuk_trusted_fully", "jaehyuk_partial", "jaehyuk_refused",
 ]
+# These invitations also run on the friendship path. Their "close" effect
+# is a floor for a friend, not a breakup for a couple.
+const DAEUN_SHARED_INVITATIONS := {
+	"arc_daeun_05_together": [0, 1],
+	"arc_daeun_year3_together": [0, 1, 2],
+	"arc_daeun_year4_together": [0],
+}
 const DAEUN_CHOICE_SEPARATION_FLAGS := [
 	"daeun_let_her_go", "daeun_breakup_accepted", "daeun_breakup_begged",
 	"daeun_let_drift", "daeun_asked_finally", "daeun_romance_blocked",
@@ -2561,6 +2604,13 @@ func apply_choice(event, authored_choice) -> bool:
 		return false
 	if is_expression_choice(choice):
 		return true
+	# Early repeat saves already received the introduction's stat changes.
+	# Preserve them and only register the actual meeting and chosen facts.
+	if event.get("id") == "arc_daeun_01_meet" and turn == 35 \
+			and preload("res://systems/YearOneFilm.gd").legacy_shop_choice():
+		choice = choice.duplicate()
+		choice["effects"] = {}
+		choice["cast_effects"] = {"daeun": {"met": true}}
 	# Applying a choice can change its flags before its read receipt is closed.
 	# Verify the calendar owner while both sides of that receipt still agree.
 	var market_owner_at_choice_start: bool = choice.get("market_buy") is Dictionary \
@@ -2581,8 +2631,9 @@ func apply_choice(event, authored_choice) -> bool:
 			choice["effects"] = {}
 			choice["flags"] = ["arc_invest_first_loss_seen"]
 	var contract_terms := {}
-	if YEAR_FOUR.has_contract_terms(str(event.get("id", "")), receipt_choice_index):
-		contract_terms = YEAR_FOUR.terms(receipt_choice_index)
+	var terms_index: int = YEAR_FOUR.contract_index(str(event.get("id", "")), receipt_choice_index)
+	if terms_index >= 0:
+		contract_terms = YEAR_FOUR.terms(terms_index)
 	if not contract_terms.is_empty() or (event.get("id") in YEAR_FOUR.BOTTOM and receipt_choice_index == 2):
 		choice = choice.duplicate(true)
 		choice.text = YEAR_FOUR.choice_text(event, receipt_choice_index, choice.text)
@@ -2736,7 +2787,13 @@ func apply_choice(event, authored_choice) -> bool:
 	# 스토리 인물 관계 변화 (cast_effects)
 	# 예: "cast_effects": { "jiyeon": { "affinity": 10, "stage": "interest", "met": true } }
 	for person_id in choice.get("cast_effects", {}):
-		apply_cast_effect(str(person_id), choice["cast_effects"][person_id])
+		var cast_effect: Dictionary = choice["cast_effects"][person_id]
+		if person_id == "daeun" and receipt_choice_index in DAEUN_SHARED_INVITATIONS.get(event.get("id"), []) \
+				and cast_effect.get("stage") == "close" and get_cast_stage("daeun") in ["lover", "together"] \
+				and VISITS.daeun_live():
+			cast_effect = cast_effect.duplicate()
+			cast_effect.erase("stage")
+		apply_cast_effect(str(person_id), cast_effect)
 	# 결정적 기회 — 큰 베팅 (인물이 제공하는 30억 경로의 핵심)
 	if choice.has("opportunity"):
 		_resolve_opportunity(choice["opportunity"])
@@ -5372,8 +5429,7 @@ func check_game_over():
 	# second_love: 다은 경험 후 재도전, 다은과 함께 + 자산 10억
 	if _mp_meta.get("daeun_ending_ever_seen", false) \
 			and flags.get("ng_committed_to_daeun", false) \
-			and (flags.get("daeun_married", false) or flags.get("daeun_romance_started", false)) \
-			and not flags.get("daeun_divorced", false) \
+			and VISITS.daeun_live() \
 			and flags.get("arc_daeun_04b_seen", false) \
 			and total_now >= 1_000_000_000.0:
 		finish_run("second_love"); return
@@ -5651,6 +5707,46 @@ func serialize():
 		"peak_asset": peak_asset,
 	}
 
+# Old slots can contain "close" after a date. Require the actual romantic
+# choice first and a later invitation that used to overwrite it. A seen
+# flag, a gallery unlock or the date on the calendar cannot prove either.
+func _daeun_choice_week(id: String, indices: Array) -> int:
+	var row: Dictionary = story_facts.get("scenes", {}).get(id, {})
+	var week: Variant = row.get("last_week")
+	var index: Variant = row.get("choice")
+	if not (week is int or week is float) or not (index is int or index is float):
+		return 0
+	if not is_finite(week) or week < 1 or week > turn or int(week) != week \
+			or not is_finite(index) or int(index) != index or int(index) not in indices:
+		return 0
+	return int(week)
+
+
+func _restore_daeun_after_invitation() -> void:
+	var daeun: Variant = cast.get("daeun")
+	var jiyeon: Variant = cast.get("jiyeon", {})
+	if not daeun is Dictionary or daeun.get("stage") != "close" or not is_same(daeun.get("met"), true):
+		return
+	if not jiyeon is Dictionary or jiyeon.get("stage") in ["lover", "honest_together"] \
+			or VISITS.any_flag(["jiyeon_romance_started", "jiyeon_lovers_acknowledged", "jiyeon_together"]) \
+			or VISITS.daeun_ended():
+		return
+	var started := 0
+	if is_same(flags.get("daeun_romance_started"), true):
+		started = maxi(_daeun_choice_week("arc_daeun_04b_future", [3]),
+			_daeun_choice_week("arc_daeun_y5_feelings", [0]))
+	if is_same(flags.get("daeun_married"), true):
+		started = maxi(started, _daeun_choice_week("arc_daeun_proposal_answer", [0]))
+	if started == 0 or _daeun_choice_week("arc_daeun_y5_feelings", [1]) > 0:
+		return
+	for id in DAEUN_SHARED_INVITATIONS:
+		if _daeun_choice_week(id, DAEUN_SHARED_INVITATIONS[id]) > started:
+			cast = cast.duplicate()
+			cast.daeun = daeun.duplicate()
+			cast.daeun.stage = "lover"
+			return
+
+
 func load_from_dict(data):
 	# Missing legacy identity keys must never inherit the previously loaded slot.
 	# Sanitize them before the generic allowlisted assignment, then migrate below.
@@ -5769,6 +5865,8 @@ func load_from_dict(data):
 	# 구버전 세이브 호환 — cast 없으면 기본값 채움
 	if cast == null or cast.is_empty():
 		cast = _default_cast()
+	if data.get("cast") is Dictionary and data.get("flags") is Dictionary and data.has("turn"):
+		_restore_daeun_after_invitation()
 	# 구 저장은 자동 반복 점수와 직접 행동 점수를 구분할 수 없다. 확정된
 	# 레거시 경로만 보존하고, 미확정 점수는 새 증거 버전에서 fail-closed로 시작한다.
 	_normalize_loaded_tendency_identity(data, saved_tendency_evidence_version)

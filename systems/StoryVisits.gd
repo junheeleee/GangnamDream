@@ -10,6 +10,11 @@ const NEWS := "arc_jiyeon_year5_news"
 const FEELINGS := "arc_jiyeon_y5_feelings"
 const WEDDING := "arc_jiyeon_wedding_gap_decision"
 const VERDICT := "arc_jiyeon_verdict_decision"
+const DA_MOVE := "callback_daeun_deferred_silence"
+const DA_PHOTO := "arc_daeun_year3_apart"
+const DA_PHOTO_ECHO := "callback_daeun_married_echo"
+const DA_STORE_MEMORY := "arc_daeun_later_echo"
+const DA_CROSSING := "arc_daeun_year5_apart"
 const DA_END := ["daeun_ended", "daeun_moved_on_accepted", "arc_daeun_05_breaking_seen"]
 const J_END := ["jiyeon_left", "jiyeon_beautifully_apart", "jiyeon_respectfully_distanced",
 	"jiyeon_hidden_feelings", "arc_jiyeon_year5_news_seen"]
@@ -62,6 +67,55 @@ static func evening() -> int:
 
 static func daeun_ended() -> bool:
 	return any_flag(GameState.DAEUN_CHOICE_SEPARATION_FLAGS) or any_flag(DA_END)
+
+
+static func _read_week(id: String) -> int:
+	# Older runs can still have a dated read after the short event log rolled off.
+	# A flag by itself is not evidence that a particular week was played.
+	var week := when(id)
+	if week > 0:
+		return week
+	var flow: Variant = GameState.flags.get(preload("res://systems/FullStoryFlow.gd").STATE_KEY)
+	if flow is Dictionary and flow.get("read_receipts") is Dictionary:
+		for rows in flow.read_receipts.values():
+			if not rows is Array:
+				continue
+			for row in rows:
+				if row is Dictionary and row.get("event_id") == id:
+					var turn: Variant = row.get("turn")
+					if turn is int or turn is float:
+						return int(turn)
+	return 0
+
+
+static func daeun_photo_ready(week: int) -> bool:
+	# Only the waiting path sends the Busan text. Don't let the photo race a
+	# reservation that was pushed back by a fixed scene or a month boundary.
+	if GameState.has_deferred_event(DA_MOVE):
+		return false
+	var departure := "arc_daeun_05_breaking"
+	if GameState.flags.get("daeun_let_her_go", false):
+		departure = "arc_daeun_ghost"
+	elif GameState.flags.get("daeun_let_drift", false):
+		departure = "arc_daeun_05_uncertain"
+	var last_news := maxi(_read_week(departure), _read_week(DA_MOVE))
+	# Six in-game months from the actual news. With only old flags left, use
+	# the second half of year three without writing a date into the save.
+	return week >= last_news + 24 if last_news > 0 else week >= 121
+
+
+static func daeun_recall_ready(id: String, week: int) -> bool:
+	if id == DA_MOVE:
+		return not any_flag(["arc_daeun_year3_apart_seen", "daeun_last_call", "daeun_moved_on_accepted"]) and _read_week(id) == 0
+	if id == DA_PHOTO_ECHO:
+		var photo := _read_week(DA_PHOTO)
+		return (photo == 0 or week >= photo + 12) and _read_week(id) == 0
+	# Either fifth-year memory may have come first on a resumed run.
+	var previous := DA_STORE_MEMORY if id == DA_CROSSING else DA_CROSSING
+	if not GameState.flags.get(previous + "_seen", false):
+		return true
+	var last := _read_week(previous)
+	return last == 0 or week >= last + 8
 
 
 static func daeun_live() -> bool:

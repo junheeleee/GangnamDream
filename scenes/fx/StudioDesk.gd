@@ -1,6 +1,20 @@
 extends TextureRect
-## The studio has one desk. The three illustrations share the same sewn binding
-## and page coordinates. Keep those coordinates for both the ink and the paper.
+## Minjun keeps the same ruled book and pen when he moves. The room is
+## selected by the lease, the pages by date, the ink by those same pages.
+const HOMES := preload("res://content/meta/hands_on_locations.json")
+const ROOMS := ["studio_notebook", "villa_notebook", "apartment_notebook", "gangnam_notebook", "newlywed_notebook"]
+
+
+static func paper_for_year(year: int) -> String:
+	return ImageRegistry.notebook_art_for_year(HOMES.data.home_surfaces.notebook.oneroom, year)
+
+
+static func for_room(id: String, plate: Texture2D, year: int, close_up: bool, grade: Material = null) -> Control:
+	var room: Texture2D = null if id == "studio_notebook" else plate
+	var pages: Texture2D = plate if room == null else ImageRegistry.load_texture(paper_for_year(year))
+	return new(pages, close_up, grade, room)
+
+
 const DESK := preload("res://assets/interaction/studio_desk_clear_v1.png")
 const CANVAS := Vector2(1280, 800)
 const BOOK_CENTER := Vector2(640, 494)
@@ -56,9 +70,42 @@ static func writing_page(source: Dictionary) -> Dictionary:
 var spread := Control.new()
 var book := Polygon2D.new()
 var writing := false
+var center := REST
 
 
-func _init(art: Texture2D, close_up: bool, grade: Material = null) -> void:
+func _room(plate: Texture2D) -> void:
+	texture = null
+	center = Vector2(640, 355)
+	# Draw only the room above the desktop. An opaque cover alone lets
+	# the old, cropped book show through during the handwriting fade.
+	const BACK := 247.0
+	var room := Polygon2D.new()
+	room.name = "Room"
+	room.texture = plate
+	room.material = material
+	room.polygon = PackedVector2Array([Vector2.ZERO, Vector2(1280, 0), Vector2(1280, BACK), Vector2(0, BACK)])
+	room.uv = room.polygon
+	add_child(room)
+	var wood := Polygon2D.new()
+	wood.name = "Desktop"
+	wood.texture = DESK
+	wood.material = material
+	wood.polygon = PackedVector2Array([Vector2(0, BACK), Vector2(1280, BACK), CANVAS, Vector2(0, 800)])
+	var source := DESK.get_size()
+	wood.uv = PackedVector2Array([Vector2(0.058, 0.404) * source, Vector2(1, 0.404) * source,
+			Vector2(1, 0.876) * source, Vector2(0.058, 0.876) * source])
+	var dark := plate.resource_path.get_file().begins_with("apartment") or plate.resource_path.get_file().begins_with("gangnam")
+	wood.color = Color(0.53, 0.61, 0.72) if dark else Color(0.82, 0.81, 0.79)
+	add_child(wood)
+	var lip := ColorRect.new()
+	lip.color = Color(0.84, 0.65, 0.47, 0.32)
+	lip.position.y = BACK
+	lip.size = Vector2(CANVAS.x, 2)
+	lip.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(lip)
+
+
+func _init(art: Texture2D, close_up: bool, grade: Material = null, plate: Texture2D = null) -> void:
 	name = "StudioDesk"
 	texture = DESK
 	material = grade
@@ -66,11 +113,12 @@ func _init(art: Texture2D, close_up: bool, grade: Material = null) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	size = CANVAS
+	if plate: _room(plate)
 	spread.name = "Spread"
 	spread.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	spread.size = CANVAS
 	spread.scale = Vector2.ONE * BOOK_SCALE
-	spread.position = REST - BOOK_CENTER * BOOK_SCALE
+	spread.position = center - BOOK_CENTER * BOOK_SCALE
 	add_child(spread)
 	var cover := outline()
 	# The task lamp is on the left. A narrow contact shadow follows the cover.
@@ -119,4 +167,4 @@ func _frame() -> void:
 	# Center the fold, keeping both leaves in view even at the writing distance.
 	var zoom := maxf(cover, minf(area.x / 1510.0, area.y / 720.0) / BOOK_SCALE)
 	scale = Vector2.ONE * zoom
-	position = (area * Vector2(0.5, 0.475) - REST * zoom).clamp(area - CANVAS * zoom, Vector2.ZERO)
+	position = (area * Vector2(0.5, 0.475) - center * zoom).clamp(area - CANVAS * zoom, Vector2.ZERO)

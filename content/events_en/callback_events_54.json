@@ -65,12 +65,12 @@
     "description": "At a moment of big decision, {name} put down a deposit and signed for a home.\n\nThat trembling moment comes back sometimes.\n\nToday they look back on that decision.",
     "choices": [
       {
-        "text": "That decision — became a foothold for assets",
-        "result_text": "The hand signing trembled, but that one decision made a big flow.\n\n{name} knows the choice made after hesitation was right.\nSometimes there are moments he must decide even without perfect certainty."
+        "text": "Remember the relief after sending the deposit",
+        "result_text": "As soon as the transfer cleared, {name} read the address on the contract again. He could finally put away the notebook he’d taken to every viewing."
       },
       {
-        "text": "The bigger the decision — the more careful the vetting",
-        "result_text": "The decision was good, but so was the risk."
+        "text": "Go back over the plan for paying the balance",
+        "result_text": "{name} checked the figures he’d written down the day he signed. He’d listed the deposit down to the last won. Beside the balance he’d written only “loan.”"
       }
     ]
   },

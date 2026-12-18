@@ -119,22 +119,22 @@
   {
     "id": "arc_sangchul_01_measure",
     "title": "The Measure of a Person",
-    "description": "The man turned the calculator toward {name}. The nameplate on the desk read Im Sangchul.\n\n\"You asked about the deposit first. You checked the utilities twice. You looked at the rent before the windows.\"\n\n\"And that tells you everything?\"\n\n\"People with money ask which way to go. People trying to survive ask where the exits are.\"\nSangchul tapped the cold numbers once with his fingertip.\n\n{name} drew the worn toes of his sneakers back beneath the chair.\n\"Do you measure everyone like that?\"\n\n\"No. That's why I offered coffee.\"\n\nIt was an odd amount of certainty from a stranger. Sangchul didn't press for an answer. He waited until the steam above the paper cup had nearly disappeared.",
+    "description": "The man turned the calculator toward {name}. The nameplate on the desk read Im Sangchul.\n\n\"You got up as soon as I told you the deposit and the rent.\"\n\n\"And that tells you everything about me?\"\n\n\"Just that this place costs too much for you.\"\nSangchul tapped the display.\n\n{name} tucked his worn sneakers under the chair.\n\"You looked at my shoes, too.\"\n\n\"That was rude of me. I'm sorry.\"\n\nWith the apology so readily given, it felt awkward to walk out. He pulled up his chair and sat back down.",
     "choices": [
       {
         "text": "\"Then how far do you think I can go?\"",
-        "result_text": "\"Then how far do you think I can go?\" {name} asked.\nSangchul's faint smile vanished.\n\n\"That isn't mine to decide.\"\n\nSangchul turned the slip over, uncovering the calculator. 10.70 million won for the first month, before maintenance fees. On the last day of the month in his phone calendar, {name} wrote “Check what’s left.” He left the move undated."
+        "result_text": "\"Then how far do you think I can go?\" {name} asked.\n\n\"That I couldn't tell you,\" Sangchul said.\n\nHe set the calculator aside and took out a sheet of paper. Even before maintenance, the deposit and the first month's rent were more than he could scrape together just now. In his phone calendar {name} wrote “Check balance” on the last day of the month. He left the moving date blank."
       }
     ]
   },
   {
     "id": "arc_sangchul_01_coffee",
     "title": "One Paper Cup",
-    "description": "Sangchul moved the stack of contracts aside. He cleared a spot on the desk for the coffee.\n\n\"Everyone who comes to Seoul looking for a room starts with numbers. How much to move in. How much to earn to survive.\"\n\n\"Those aren't the wrong questions.\"\n\n\"No. But when people choose a room on numbers alone, they tend to give it up first when their circumstances change.\"\n\nSangchul nudged the paper cup toward {name}. Its thin base scraped briefly across the desk. He went on when the sound stopped.\n\n\"You ask everyone looking for a room why they want to endure Seoul?\"\n\n\"I do. If all I do is open the door, I haven't really done my job as a broker.\"\n\n{name} couldn't tell whether it was kindness or a sales pitch. But Sangchul hadn't reached for a listing. He was waiting for an answer.",
+    "description": "Sangchul pushed a stack of contracts aside. {name} set his hot cup down in the space he'd cleared.\n\n\"You got up pretty fast. Didn't like the room?\"\n\n\"It's not the room. The deposit…\"\n\n\"Let's put that aside for a minute. Are you planning to stay in Seoul?\"\n\n{name} looked down at his coffee. He'd come in to see if he could move out of the gosiwon. Now the man wanted to know if he'd stay in Seoul.\n\n\"Do you ask everyone who comes in here that?\"\n\n\"Some people take a place with a low deposit and move right back out because they can't afford the rent. If you're staying, we can skip those.\"\n\nSangchul left the listings closed and waited for an answer.",
     "choices": [
       {
-        "text": "\"That one I can answer.\"",
-        "result_text": "\"That one I can answer.\" {name} broke the silence.\nSangchul lined up a blank memo sheet with the edge of the stack of contracts. No price. No address.\n\n\"Good. Then we can talk about rooms afterward.\"\n\n{name} lifted his cup and looked at the listing on the glass door again. “First month from 10.70 million won. Maintenance extra.” His finger hovered over a moving date in his phone calendar, then slid to the last day of the month. He’d check his balance first."
+        "text": "\"Yes. I'd like to stay in Seoul.\"",
+        "result_text": "\"Yes. I'd like to stay in Seoul.\" {name} let go of the cup.\n\n\"Then let's start with the neighborhood.\"\n\nSangchul took out a sheet of paper. {name} added the first month's rent to the deposit. That was before maintenance. He'd have to see what he had left at the end of the month before setting a date."
       }
     ]
   },
@@ -1125,7 +1125,7 @@
       },
       {
         "text": "Ask Sangchul whether he knows anyone at a hospital",
-        "result_text": "Sangchul picked up and within minutes had connected a doctor he knew near Changwon.\nFast. No questions.\n\"This is the kind of thing you have to handle,\" was all he said.\n\nDad was moved to a better room.\nMom asked what had happened.\n{name} just said, \"Someone I know helped out.\""
+        "result_text": "Sangchul said he knew a doctor in Changwon and made a call right away.\n“Of course I'll take care of it.”\n\nHis mother called to say Dad had been moved to a better room. How had he arranged it?\n“Someone I know helped out,” was all {name} told her."
       }
     ],
     "description_unorthodox": "Four days after his parents returned from Seoul, Mom called.\n\n\"Minjun.\"\n\nDad had collapsed. The doctors said it could be a warning sign of a stroke. He was at Changwon Sungsim Hospital.\n\nThe first thing {name} thought about was when he'd have to leave, what the fare would cost, and how much cash he had to spend. Only then did he picture Dad's face at their last dinner.\n\nHe hated that the numbers had come first.",
@@ -1318,12 +1318,12 @@
     "description": "The goshiwon light was off, and only the laptop lit the desk. Three videos on indicators, moving averages, and trading volume ended one after another.\n\nLines that had meant nothing seemed slightly more legible. Then the next chart broke the rule he had just learned. Understanding and illusion grew at the same pace.\n\nThe taskbar clock had passed two in the morning. One more video seemed likely to connect everything, while tomorrow's body was already asking him to stop tonight.",
     "choices": [
       {
-        "text": "Keep watching — something's about to click",
-        "result_text": "{name} played the next video. His notes gained golden crosses and the MACD formula; the clock reached four. Whenever he blinked, the lines on the screen briefly doubled.\n\nSolving the final question produced a clear sensation of learning. Red and blue candles remained after he closed the laptop. He had put tomorrow's concentration into tonight's lesson too."
+        "text": "Keep watching until 4 a.m.",
+        "result_text": "{name} played the next video. He sketched the chart with the golden cross and wrote the MACD formula underneath.\n\nHe paused on the last question and worked it out himself. When he pressed play, the instructor pointed to the same candle. He'd got it right.\n\nIt was already four in the morning. Even with the laptop shut and his eyes closed, he could still see the red and blue candles."
       },
       {
-        "text": "Sleep — fresh mind tomorrow",
-        "result_text": "{name} saved the unplayed video and closed the laptop. In the sudden darkness, the mini-fridge sounded louder.\n\nThe strength to sit down again tomorrow mattered more than one term memorized tonight. He set his alarm an hour early and lay down. The chart remained unsolved, but he knew exactly where to reopen it."
+        "text": "Save the next video for tomorrow morning",
+        "result_text": "{name} saved the next video to his playlist and closed the laptop. In the dark the hum of the fridge seemed unusually loud.\n\nHe set his alarm an hour earlier and went to bed, leaving his notes open to the chart he wanted to go over in the morning."
       }
     ]
   },

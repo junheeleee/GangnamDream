@@ -1,6 +1,7 @@
 extends RefCounted
 ## The free Saturday from week 154. Store facts rather than translated
 ## paragraphs. Never infer an old answer from the current job or balance.
+const THREAD := preload("res://systems/LifeThreads.gd")
 const COPY := preload("res://locale/fourth_year.json")
 const VISITS := preload("res://systems/StoryVisits.gd")
 const LIFE := preload("res://systems/LifeDecisions.gd")
@@ -60,7 +61,7 @@ static func _available(road: String, source: Dictionary, week: int) -> bool:
 		"job":
 			var job: String = GameState.current_job.get("id","")
 			var start := int(GameState.flags.get("job_started_turn",0))
-			return job != "" and job == source.get("job") and start == source.get("started") and start <= 151
+			return job != "" and job == source.get("job") and start == source.get("started") and start > 0 and start <= 151
 		"mother": return VISITS.channel("mother", week) != ""
 	return road in WEEKS
 
@@ -87,7 +88,9 @@ static func _plan(first: int) -> Dictionary:
 	if partner != "" and _available(partner, {}, 163):
 		options.append({"road":partner})
 	if _available("job", source, 163):
-		options.append({"road":"job","job":source.job,"started":source.started})
+		var assignment := {"road":"job","job":source.job,"started":source.started}
+		if THREAD.COPY.data.has(source.job): assignment["case"] = source.job
+		options.append(assignment)
 	if _available("mother", {}, 163):
 		options.append({"road":"mother"})
 	options.append({"road":"solo"})
@@ -100,16 +103,42 @@ static func _plan(first: int) -> Dictionary:
 static func _history(plan: Dictionary) -> Array:
 	var entries: Array = plan.get("history", [])
 	if entries.size() != 2 or not entries[0] is Dictionary or not entries[1] is Dictionary: return []
-	var prev := 0
-	for entry in entries:
-		var w := int(entry.get("week", 0))
-		if w <= prev or w >= 163 or int(entry.get("net",0)) == 0: return []
-		prev = w
-	return entries
+	var settled := _pair(plan.road)
+	if settled.size() != 2: return []
+	# Compare individual numbers. JSON reloads ints as floats and container
+	# equality would silently lose real decisions made before a save.
+	for i in 2:
+		if entries[i].get("week") != settled[i].week or entries[i].get("net") != settled[i].net: return []
+	return settled
 
 
 static func _site(road: String) -> String:
 	return "street_day" if road in ["jiyeon","solo"] else HOME
+
+
+# A job chosen before the new cases shipped keeps the original question.
+# A completed handover survives retirement, but a new hire cannot finish it.
+static func _case(plan: Dictionary) -> String:
+	var id: Variant = plan.get("case", "")
+	if not id is String or plan.get("road") != "job" or id != plan.get("job") or not THREAD.COPY.data.has(id): return ""
+	return id
+
+
+static func _assignment(id: String, week: int, book: Dictionary) -> Dictionary:
+	var day := {"id":ACT, "road":"job", "bg":HOME, "case":id}
+	if week == WEEKS.job[0]:
+		day.text = THREAD.line("handoff") + "\n\n" + THREAD.line(id)
+		day.choices = [THREAD.line(id+"a"), THREAD.line(id+"b")]
+		return day
+	var act: Dictionary = book.get(ACT, {})
+	if not _valid(act, WEEKS.job[0]) or act.get("road") != "job" or act.get("case") != id: return {}
+	var method := "guide" if act.pick == 0 else "try"
+	day.id = RETURN
+	day.method = method
+	day.memory = THREAD.line(id+("a" if act.pick == 0 else "b"))
+	day.text = THREAD.line(id+"_later") + "\n\n" + THREAD.line(method)
+	day.choices = [THREAD.line(method+"0"), THREAD.line(method+"1")]
+	return day
 
 
 static func scene(week: int, book: Dictionary) -> Dictionary:
@@ -120,6 +149,9 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 	var road: String = plan.get("road", "")
 	if not _valid(plan, 163) or not WEEKS.has(road) or week not in WEEKS[road]: return {}
 	if not _available(road, plan, week): return {}
+	var task := _case(plan)
+	if plan.has("case") and task == "": return {}
+	if task != "": return _assignment(task, week, book)
 	var ledger := road in ["trade","bet"]
 	var rows := _history(plan) if ledger else []
 	if ledger and rows.is_empty(): return {}
@@ -127,7 +159,7 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 		var labels := [_caption(rows[0]),_caption(rows[1])] if ledger else [line(road+"_left"),line(road+"_right")]
 		return {"id":ACT, "road":road, "text":line(road+"_open"), "bg":_site(road), "choices":labels}
 	var act: Dictionary = book.get(ACT, {})
-	if not _valid(act, WEEKS[road][0]) or act.get("road") != road: return {}
+	if not _valid(act, WEEKS[road][0]) or act.get("road") != road or act.has("case"): return {}
 	var choice := int(act.pick)
 	var intro := _caption(rows[choice]) if ledger else line(road + ("_left" if choice == 0 else "_right"))
 	var follow := "trade_again1" if road == "trade" and choice == 1 else road+"_again"
@@ -140,6 +172,10 @@ static func result(day: Dictionary, pick: int, record: Dictionary) -> String:
 		record.merge(day.records[pick])
 		return line(record.road+"_start")
 	record.road = day.road
+	if day.has("case"):
+		record.case = day.case
+		if day.id == ACT: return THREAD.line(day.case+("a" if pick == 0 else "b")+"_done")
+		return THREAD.line(day.method+"_did"+str(pick))
 	return line(day.road + ("_mark" if day.id == ACT else "_") + str(pick))
 
 
@@ -156,6 +192,14 @@ static func memory(book: Dictionary) -> Dictionary:
 	if not WEEKS.has(road) or not _valid(book.get("saturday",{}),154) or not _valid(plan,163): return {}
 	if not _valid(act,WEEKS[road][0]) or not _valid(last,WEEKS[road][1]): return {}
 	if act.get("road") != road or last.get("road") != road: return {}
+	var task := _case(plan)
+	if plan.has("case") and task == "": return {}
+	if task != "":
+		if act.get("case") != task or last.get("case") != task: return {}
+		var method := "guide" if act.pick == 0 else "try"
+		return {"title":THREAD.line(task+("a" if act.pick == 0 else "b")), "place":HOME,
+			"line":THREAD.line(task+"_end") + " " + THREAD.line(method+"_end"+str(int(last.pick)))}
+	if act.has("case") or last.has("case"): return {}
 	var title := ""
 	if road in ["trade","bet"]:
 		var rows := _history(plan)

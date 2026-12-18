@@ -37,14 +37,14 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 435,
+  "inventory_count": 436,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
         "light": 120,
         "medium": 0,
-        "heavy": 19,
+        "heavy": 20,
         "severe": 11
       },
       "Portrait": {
@@ -68,7 +68,7 @@
         "light": 0,
         "medium": 0,
         "heavy": 120,
-        "severe": 30
+        "severe": 31
       },
       "Portrait": {
         "native": 48,
@@ -4267,6 +4267,23 @@
       "kind": "CG",
       "ids": [
         "stakes"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/sunday.png": {
+      "kind": "CG",
+      "ids": [
+        "sunday"
       ],
       "width": 1536,
       "height": 1024,

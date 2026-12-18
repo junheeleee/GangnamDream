@@ -140,12 +140,12 @@
     "description": "When an old acquaintance proposed a startup collaboration, {name} said 'let's do it together.'\n\nThat promise comes back sometimes.\n\nToday they consider where that collaboration is headed.",
     "choices": [
       {
-        "text": "Doing it together — made possible what I couldn't alone",
-        "result_text": "Go alone and he goes fast; go together and he goes far.\n\n{name} saw, in that collaboration, a path they couldn't have seen alone.\nGoing with people has risk, but matching possibility too."
+        "text": "Think back to where he’d have gotten stuck alone",
+        "result_text": "While {name} was on the phone, his partner could revise the estimate. On his own, he wouldn’t even have opened the file until he’d hung up."
       },
       {
-        "text": "Collaborate carefully — choose the people",
-        "result_text": "Not every collaboration works. People were everything."
+        "text": "Recall whether they’d agreed on who would do what",
+        "result_text": "{name} found “Let’s do it together” in their old messages. He scrolled down a long way. Neither of them had spelled out who would do what."
       }
     ]
   },

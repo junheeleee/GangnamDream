@@ -39,7 +39,7 @@ var _debt_scene_open := false
 var _debt_choice_idx := 1
 var _visit_recorded := false
 var _debt_after := ""
-const FACES := preload("res://assets/ui/holdem_regulars.png")
+var _faces: Texture2D
 var _pushed := false
 var _river_push := false
 var _player_all_in := false
@@ -960,8 +960,11 @@ func _add_face(row: HBoxContainer, seat: int, folded: bool, preview := false) ->
 	var col := REGULARS.ids().find(rid)
 	if col < 0:
 		return
+	# FreeActivities also loads this script in the year-one demo, which omits the portrait sheet.
+	if _faces == null:
+		_faces = load("res://assets/ui/holdem_regulars.png") as Texture2D
 	var page := AtlasTexture.new()
-	page.atlas = FACES
+	page.atlas = _faces
 	page.region = Rect2(col * 443 + 3, 445 if reacts else 0, 438, 428)
 	page.filter_clip = true
 	var face := TextureRect.new()
@@ -1743,7 +1746,7 @@ func _show_result_screen() -> void:
 		if not FULL_STORY_FLOW.is_full_run() and net < -200_000:
 			GameState.modify_hidden_stat("addiction_tendency", 4)
 	# 마스터리 기록
-	MetaProgression.record_minigame_play("holdem")
+	MetaProgression.record_minigame_play("holdem", _hands_played)
 	_record_regulars_visit(vb)
 
 	var close_btn := _make_btn(_tr("돌아가기", "Return"), _leave, "#1a2a3a")

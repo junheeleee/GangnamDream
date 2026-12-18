@@ -14,6 +14,8 @@ assets/shaders/ui_material.gdshader
 assets/shaders/ui_material.gdshader.uid
 autoloads/FontKit.gd
 autoloads/FontKit.gd.uid
+autoloads/PadPictures.gd
+autoloads/PadPictures.gd.uid
 assets/fonts/Pretendard-Regular.ttf
 assets/fonts/Pretendard-SemiBold.ttf
 assets/fonts/Pretendard-Bold.ttf

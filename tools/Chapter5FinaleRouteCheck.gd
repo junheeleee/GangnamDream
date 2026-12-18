@@ -136,6 +136,7 @@ func _ready() -> void:
 	_check_game_state_wrapper_save_and_single_release()
 	_check_property_filing_endings()
 	_check_general_ledger_and_reducer_contract()
+	_check_jiyeon_last_week()
 	_check_general_game_state_contract()
 	_check_general_w211_source_contract()
 	_check_general_w220_callbacks_to_v2_route()
@@ -4087,3 +4088,34 @@ func _expect(condition: bool, message: String) -> void:
 
 func _same(left: Variant, right: Variant) -> bool:
 	return JSON.stringify(left, "", true) == JSON.stringify(right, "", true)
+
+func _check_jiyeon_last_week() -> void:
+	var saved: Dictionary = GameState.serialize().duplicate(true)
+	for branch in 2:
+		var events := _general_events(branch)
+		var pending := _general_state_through(branch,events.size()-1)
+		var id := ROUTE.JIYEON_OUTBOUND
+		GameState.start_new_game()
+		GameState.turn = 240
+		_expect(ROUTE.event_stage(id) == "outbound" and ROUTE.choice_count_for_event(id) == 3, "Busan outbound stage")
+		_expect(not ROUTE.choice_commit_available(pending,id,0,240), "no partner")
+		GameState.flags.jiyeon_romance_started = true
+		_expect(ROUTE.next_event_for_turn(pending,240) == id, "last message to Jiyeon")
+		_expect(not ROUTE.choice_commit_available(pending,id,3,240), "fourth message")
+		for index in 3:
+			_expect(ROUTE.choice_commit_available(pending,id,index,240), "outbound disabled")
+			var sent := ROUTE.commit_choice(pending,id,index,240)
+			_expect(sent.get("ok",false), "outbound failed")
+			if not sent.get("ok",false): continue
+			var disk: Dictionary = JSON.parse_string(JSON.stringify(sent.state))
+			var restored := ROUTE.state_from_save(disk,true,240)
+			_expect(ROUTE.ending_ready(restored) and ROUTE.route_complete(restored), "lost last message")
+			_expect(ROUTE.receipt_matches(restored,id,index,240), "wrong recipient")
+			_expect(not ROUTE.choice_commit_available(restored,events.back(),index,240), "second recipient")
+			var release := ROUTE.consume_ending_check(restored)
+			_expect(release.get("ok",false) and not ROUTE.ending_ready(release.state), "ending latch")
+			disk.receipts[id].actors.protected_person = "daeun"
+			_expect(not ROUTE.route_complete(ROUTE.state_from_save(disk,true,240)), "different person")
+		GameState.flags.jiyeon_left = true
+		_expect(ROUTE.next_event_for_turn(pending,240) == events.back(), "contact after split")
+	GameState.load_from_dict(saved)

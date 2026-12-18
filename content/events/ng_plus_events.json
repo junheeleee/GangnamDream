@@ -66,47 +66,37 @@
     "rarity": "story",
     "weight": 0,
     "hidden": true,
-    "background": "convenience_night",
-    "portrait": "daeun_normal",
+    "background": "convenience_night_steps",
     "conditions": {
       "min_turn": 9999
     },
     "cooldown": 9999,
-    "description": "편의점에서 다은을 또 만났다. 지난번에는 무심코 지나쳤지만 이번에는 그 끝을 안다. 그때 어떻게 됐는지, 그리고 어떻게 됐을 수 있었는지를 안다. 지난번과 같은 실수를 반복하지 않으려면 지금 결정해야 한다.",
+    "description": "유리문 너머로 다은이 보였다. 계산대에서 고개를 드는 순간, {name}은 반가워서 한 손을 번쩍 들었다.\n\n아차.\n\n다은한테는 오늘 처음 보는 손님일 텐데. 얼른 그 손으로 앞머리를 쓸어 넘겼다.",
     "choices": [
       {
-        "text": "(이번엔 처음부터 진심으로 대했다)",
-        "effects": {
-          "mental": 3
-        },
-        "flags": [
-          "arc_daeun_ng_seen",
-          "arc_daeun_met",
-          "ng_committed_to_daeun"
-        ],
-        "cast_effects": {
-          "daeun": {
-            "affinity": 10,
-            "stage": "warm"
-          }
-        },
-        "result_text": "민준은 이번엔 바쁜 척하지 않았다. 다은이 놀란 것 같았다. 처음 보는 사람한테 이렇게 진지하게 구는 사람은 흔치 않으니까. 하지만 민준은 이 시작이 얼마나 중요한지를 안다."
-      },
-      {
-        "text": "(지난번처럼 그냥 지나쳤다)",
+        "text": "편의점에 들어간다",
         "effects": {},
         "flags": [
           "arc_daeun_ng_seen",
-          "arc_daeun_met"
+          "ng_committed_to_daeun",
+          "daeun_entered_shop"
         ],
-        "cast_effects": {
-          "daeun": {
-            "affinity": 3
-          }
-        },
-        "result_text": "민준은 또 그냥 지나쳤다. 문이 닫히고 나서야 그 선택이 얼마나 무거운 건지 다시 느꼈다. 두 번 다 이러면 안 되는 사람이 있다는 걸 알면서도."
+        "result_text": "“어서 오세요.”\n\n이번엔 두 손을 주머니에 넣고 고개만 살짝 숙였다.",
+        "follow_up_event": "arc_daeun_01_meet",
+        "follow_up_requires_flags": ["daeun_entered_shop"]
+      },
+      {
+        "text": "그냥 지나간다",
+        "effects": {},
+        "flags": [
+          "arc_daeun_ng_seen"
+        ],
+        "result_text": "뒤에서 오던 사람에게 길을 비켜 줬다.\n\n“어서 오세요.”\n\n등 뒤로 문이 닫혔다."
       }
-    ]
+    ],
+    "direction": {
+      "amb": "duck"
+    }
   },
   {
     "id": "arc_father_ng_call",

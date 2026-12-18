@@ -102,7 +102,7 @@ func _restore_cycle_timer() -> void:
 
 # These are fictional indicators. Prices consume only the previous publication.
 # Drawing from a separate stream keeps the event, crypto and housing clocks intact.
-const ISSUERS := ["samsung", "kakao", "hyundai", "nvidia"]
+const ISSUERS := TRADING_SESSION.CREDIT_STOCKS
 const REPORT_ASSETS := ["samsung", "kakao", "hyundai", "nvidia", "kospi_etf", "reits", "gangnam_share", "officetel",
 	"sp500", "nasdaq", "ai_chip", "kospi_3x", "nasdaq_3x"]
 
@@ -681,7 +681,7 @@ func buy_asset_leveraged(asset_id: String, amount_krw: float) -> Dictionary:
 		return {"success": false, "message": LocaleManager.ui("가격 정보 없음", "No price data")}
 	if cash_committed > GameState.money:
 		return {"success": false, "message": LocaleManager.ui("잔액 부족", "Insufficient balance")}
-	var fee = cash_committed * 0.015
+	var fee := cash_committed * TRADING_SESSION.CREDIT_FEE
 	# 2배 수량으로 매수 (레버리지 효과)
 	var quantity = (cash_committed * 2.0 - fee) / current_price
 	_add_position(asset_id, quantity, current_price, cash_committed)
@@ -706,6 +706,7 @@ func buy_asset_leveraged(asset_id: String, amount_krw: float) -> Dictionary:
 		"fee": fee,
 		"cash_committed": cash_committed,
 		"exposure": cash_committed * 2.0,
+		"margin_borrowed": cash_committed,
 	}
 
 func _check_margin_calls():
@@ -719,7 +720,7 @@ func _check_margin_calls():
 		var position_value = float(holding.get("quantity", 0.0)) * current_price
 		var total_exposure = leveraged_amount * 2.0
 		# 마진콜: 포지션 가치가 전체 노출액의 35% 아래로 하락 시 강제 청산
-		if position_value < total_exposure * 0.35:
+		if position_value < total_exposure * TRADING_SESSION.LIQUIDATION_FRACTION:
 			var liquidation_value := maxf(0.0, GameState.settle_cash(position_value * 0.85) - leveraged_amount)
 			if liquidation_value >= 1.0:
 				GameState.add_settled_cash(liquidation_value)

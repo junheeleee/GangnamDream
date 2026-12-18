@@ -32,8 +32,8 @@ VISUAL_PATH = ROOT / "assets" / "event_visual_contracts.json"
 AUDIO_PATH = ROOT / "assets" / "scene_audio_manifest.json"
 EVENT_EN_DIR = ROOT / "content" / "events_en"
 
-EXPECTED_ROOT_COUNT = 404
-EXPECTED_EXPOSED_COUNT = 561
+EXPECTED_ROOT_COUNT = 410
+EXPECTED_EXPOSED_COUNT = 567
 ALLOWED_DOMAINS = {
     "employment",
     "housing",

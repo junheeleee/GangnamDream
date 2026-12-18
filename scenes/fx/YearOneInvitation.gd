@@ -57,7 +57,7 @@ func present(root: String, options: Dictionary) -> void:
 	for id: String in options:
 		var button := Button.new()
 		button.text = FILM.label(options[id])
-		if id in [FILM.DAEUN, FILM.DAEUN_REGULAR] or (root == FILM.REENTRY and id == "arc_daeun_02_regular" and not FILM.has_first_name()):
+		if id in [FILM.DAEUN_FIRST, FILM.DAEUN, FILM.DAEUN_REGULAR]:
 			button.text = LocaleManager.ui("편의점에 들른다", "Stop by the convenience store")
 		if options[id] == "close":
 			button.text = FILM.line("stay_home" if root in [FILM.DAEUN, FILM.DAEUN_REGULAR] else "leave_phone")

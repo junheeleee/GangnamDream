@@ -156,8 +156,8 @@ CONTRACTS: dict[str, dict[str, Any]] = {
     },
     "arc_jiyeon_narrow_room_2": {
         "file": "arc_romance_specials.json",
-        "required": ["오늘은 뭐가 거짓이었어요?"],
-        "forbidden": ["오늘은 뭐가 거짓이었어?"],
+        "required": ["집에서 무슨 일 있었어요?"],
+        "forbidden": ["집에서 무슨 일 있었어?"],
     },
     "arc_jiyeon_narrow_room_decision": {
         "file": "arc_romance_specials.json",
@@ -244,26 +244,28 @@ CONTRACTS: dict[str, dict[str, Any]] = {
         "required": [
             "다음 커피는 제가 살게요",
             "저 요즘 돈 생각이 많아요",
-            "진짜 대단하네요.",
+            "끝자리까지 외우세요?",
         ],
         "forbidden": [
             "다음 커피는 내가 살게",
             "나 요즘 돈 생각이 많아",
             "진짜 대단하다.",
+            "끝자리까지 외워?",
         ],
     },
     "callback_told_daeun_investing_echo": {
         "file": "callback_events_44.json",
         "required": [
             # 6b174219: Daeun addresses the player's chosen name, still polite.
-            "{name} 씨, 그때 돈 얘기 했잖아요.",
-            "보여 줘서 고마워요. {name} 씨가 뭘 걱정했는지 이제 조금 알 것 같아요.",
-            "네, 천천히 말해도 돼요.",
+            "{name}씨, 그때 돈 얘기 했잖아요.",
+            "보여 줘서 고마워요. {name}씨가 뭘 걱정했는지 이제 조금 알 것 같아요.",
+            "그럼 가끔 이렇게 안부만 물어봐도 돼요?",
         ],
         "forbidden": [
             "너 그때 돈 얘기 했었잖아.",
             "말해줘서 고마워. 네 세계가 조금 보여서 좋아.",
             "응, 천천히 말해도 돼.",
+            "그럼 가끔 이렇게 안부만 물어봐도 돼?",
         ],
     },
     "callback_heeded_sangchul_warning_result": {
@@ -302,12 +304,12 @@ CONTRACTS: dict[str, dict[str, Any]] = {
     "arc_jiyeon_father_records": {
         "file": "arc_web_crossbeams.json",
         "required": [
-            "그게 무슨 말이에요.",
-            "저는... 그냥 아빠 회사인 줄 알았어요.",
+            "그게 무슨 말이에요?",
+            "이 기사, 저한테도 보내 줄래요?",
         ],
         "forbidden": [
-            "그게 무슨 말이야.",
-            "나는... 그냥 아빠 회사인 줄 알았어.",
+            "그게 무슨 말이야?",
+            "이 기사, 나한테도 보내 줄래?",
         ],
     },
 }
@@ -329,7 +331,7 @@ ENDING_CONTRACTS: dict[tuple[str, str], dict[str, list[str]]] = {
             "오빠, 아직 안 자?",
             "…뭘 봐, 오빠.",
             "왔네, 오빠.",
-            "오빠가 스스로 나올 사람인 걸 알아서야.",
+            "오빠, 이거 아직도 써?",
         ],
         "forbidden": [
             "자, 오빠?",
@@ -353,7 +355,7 @@ ENDING_CONTRACTS: dict[tuple[str, str], dict[str, list[str]]] = {
             "Still awake, oppa?",
             "What are you looking at, oppa?",
             "You made it, oppa.",
-            "walk out on your own, oppa.",
+            "Do you still use this, oppa?",
         ],
         "forbidden": [
             "You up, oppa?",
@@ -411,7 +413,7 @@ def check_intimate_lines(events: dict, errors: list[str]) -> None:
         ("arc_jiyeon_wedding_night_choice", "text1", "말이 없네."),
         ("arc_jiyeon_wedding_night_choice", "result_text1", "말이 없네."),
         ("arc_jiyeon_verdict_decision", "text1", "미안해."),
-        ("arc_jiyeon_verdict_decision", "result_text2", "지금도 그래."),
+        ("arc_jiyeon_verdict_decision", "result_text2", "난 지금도 너랑 살고 싶어."),
         ("arc_y5_saturday_jiyeon", "result_text1", "살게."),
         ("arc_y5_october_commute", "description", "뛰었어."),
     ):

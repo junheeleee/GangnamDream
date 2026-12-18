@@ -74,15 +74,15 @@
   {
     "id": "drama_birthday_00",
     "title": "It Was Today",
-    "description": "Today was the birthday.\nMom sent a KakaoTalk message. A couple of others.\n{name} bought a convenience store cake — one 600 won candle pressed in.\n\nNot a bad day. Just quiet.",
+    "description": "There was a birthday message from his mother when he woke up. A few more greetings trickled in that afternoon.\n\n{name} bought a small cake at the convenience store. At home he unwrapped it and put in a candle that had cost 600 won.",
     "choices": [
       {
         "text": "Celebrate alone. This is enough.",
-        "result_text": "{name} ate the cake alone.\nNo candles blown, no singing — still here another year.\nThat was enough."
+        "result_text": "{name} lit the candle and took pictures to send his mother. While he was choosing one, wax dripped onto the cream."
       },
       {
         "text": "Reach out to an old friend. Grab food.",
-        "result_text": "Friend said \"Wait — today's your birthday?\" and came right out.\nTwo people, BBQ, that was all.\nBetter than alone."
+        "result_text": "“Wait, it’s your birthday?”\n\nHis friend came right over. As they grilled the meat, he offered to pick up a cake. Minjun told him there was one at home, candle and all."
       }
     ]
   },

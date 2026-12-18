@@ -53,6 +53,9 @@ func _ready() -> void:
 	_check_catalog_contract()
 	_check_unknown_and_legacy_ids()
 	_check_summary_paths()
+	_check_replayed_finish()
+	_check_story_titles()
+	_check_margin_title()
 	_check_flag_paths()
 	_check_direct_hidden_paths()
 	_check_evening()
@@ -164,6 +167,117 @@ func _check_summary_paths() -> void:
 	_assert_record_run("reputation_legend", {"ending_id": "reputation_legend"}, ["reputation_legend"])
 	_assert_record_run("five_lives", {}, ["five_lives"], 4)
 	_assert_record_run("ten_lives", {}, ["five_lives", "ten_lives"], 9)
+
+func _check_replayed_finish() -> void:
+	# The same slot may be finished again, even after restarting the app.
+	# It can open another ending without granting another completed life.
+	for threshold in [5, 10]:
+		_reset_progression(threshold - 2)
+		var award := "five_lives" if threshold == 5 else "ten_lives"
+		var title := "five_runs_title" if threshold == 5 else "ten_runs_title"
+		var key := SaveManager.title_run_key()
+		var first := {"ending_id":"ordinary_life", "total_assets":9000000}
+		MetaProgression.record_run(first)
+		MetaProgression.load_meta()
+		MetaProgression.record_run(first)
+		MetaProgression.record_run({"ending_id":"burnout", "total_assets":9500000})
+		var meta := MetaProgression.data
+		if int(meta.total_runs) != threshold - 1 or meta.run_history.size() != 1 \
+				or meta.run_history[0].ending_id != "ordinary_life":
+			_fail("replaying one slot inflated run count or replaced its first finish")
+		if title in meta.unlocked_titles or award in meta.achievements:
+			_fail("replay granted milestone %s" % title)
+		if not MetaProgression.has_discovered_ending("burnout") or int(meta.best_asset) != 9500000 \
+				or not "burnout_survivor" in meta.unlocked_titles:
+			_fail("replay lost a different ending, title or best assets")
+		# The recent-history window is not the identity of a completed life.
+		meta.run_history.clear()
+		MetaProgression.record_run(first)
+		if int(meta.total_runs) != threshold - 1:
+			_fail("replayed finish counted again outside history window")
+		GameState.start_new_game()
+		if key == SaveManager.title_run_key():
+			_fail("new run kept old identity")
+		MetaProgression.record_run(first)
+		if int(meta.total_runs) != threshold or title not in meta.unlocked_titles or award not in meta.achievements:
+			_fail("genuine new run lost milestone %s" % title)
+
+func _check_story_titles() -> void:
+	const SEAL := preload("res://scenes/ui/TitleSeal.gd")
+	for title in MetaProgression.ALL_TITLES:
+		if not SEAL.MARKS.has(title.id):
+			_fail("missing language-independent seal for %s" % title.id)
+	_reset_progression()
+	MetaProgression.record_run({"ending_id": "mental_break"})
+	if MetaProgression.get_unlocked_titles().has("burnout_survivor"):
+		_fail("mental break awarded a different ending's title")
+	MetaProgression.record_run({"ending_id": "burnout"})
+	if not MetaProgression.get_unlocked_titles().has("burnout_survivor"):
+		_fail("missing burnout title")
+	MetaProgression.data["run_history"] = []
+	if not MetaProgression._check_title_condition("burnout_survivor"):
+		_fail("permanent ending book lost to history cap")
+	_reset_progression()
+	GameState.flags["was_broke_once"] = true
+	GameState.money = -1
+	if MetaProgression._check_title_condition("survived_broke"):
+		_fail("still below zero")
+	GameState.money = 0
+	if not MetaProgression._check_title_condition("survived_broke"):
+		_fail("missing recovery at zero")
+	GameState.flags["reached_max_stress"] = true
+	GameState.mental = 0
+	if MetaProgression._check_title_condition("stress_survivor"):
+		_fail("no next morning after a terminal loss")
+	GameState.mental = 1
+	if not MetaProgression._check_title_condition("stress_survivor"):
+		_fail("surviving with one point should count")
+	const Flow := preload("res://systems/FullStoryFlow.gd")
+	GameState.flags[Flow.STATE_KEY] = {"profile": Flow.PROFILE_FULL}
+	GameState.age = 35
+	GameState.month = 6
+	GameState.cast.clear()
+	if not MetaProgression._check_title_condition("loner_title"):
+		_fail("isolated month 30")
+	# At the end of month 29 the calendar has already advanced to month 30.
+	# Revisiting the closing bill must not pay out or backdate the next month.
+	GameState.turn = 117
+	for receipt in [116, 116, 117, 118]:
+		MetaProgression.check_and_unlock_titles(receipt)
+		var earned := MetaProgression.get_unlocked_titles().has("loner_title")
+		if earned != (receipt >= 117):
+			_fail("isolated month 30 used next week's calendar at week " + str(receipt))
+		if receipt >= 117 and MetaProgression.title_week("loner_title", true) != 117:
+			_fail("isolated title lost first eligible week")
+	GameState.cast["daeun"] = {"met":true, "affinity":60}
+	if MetaProgression._check_title_condition("loner_title"):
+		_fail("close story relationship ignored")
+
+
+func _check_margin_title() -> void:
+	var notice: Dictionary = DataRegistry.find_event("debt_invest_margin_call")
+	if notice.get("choices", []).size() != 2:
+		_fail("missing margin decision")
+		return
+	for idx in [0, 1]:
+		_reset_progression()
+		GameState.turn = 64
+		GameState.money = 10000000
+		GameState.investment_skill = 20
+		if not GameState.apply_choice(notice, notice.choices[idx]):
+			_fail("margin choice refused")
+			continue
+		if MetaProgression._check_title_condition("margin_called") != (idx == 1):
+			_fail("only actual liquidation should count, decision " + str(idx))
+	_reset_progression()
+	GameState.flags["accepted_margin_call"] = true
+	if MetaProgression._check_title_condition("margin_called"):
+		_fail("missing liquidation decision")
+	GameState.flags.erase("accepted_margin_call")
+	GameState.flags["margin_called_happened"] = true
+	if not MetaProgression._check_title_condition("margin_called"):
+		_fail("market liquidation lost")
+
 
 func _check_flag_paths() -> void:
 	_reset_progression()
@@ -323,7 +437,7 @@ func _check_evening() -> void:
 	_assert_id_set("unsaved visit",_unlocked_ids(),old)
 	broker.commit_awards()
 	broker.commit_awards()
-	broker.balance.free()
+	if is_instance_valid(broker.balance): _fail("collecting awards created an unopened cash panel")
 	broker.free()
 	if not KEEPSAKES.dress("part_time","ink"): _fail("earned outfit")
 	for id in KEEPSAKES.SUBJECTS:

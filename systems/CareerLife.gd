@@ -314,6 +314,21 @@ static func _on_product_payroll() -> bool:
 	return GameState.current_job.get("work_title") == "builder"
 
 
+# The weekly work receipts in the full story replaced the old action panel.
+# Only credit an extra assignment the player accepted. The actual offer
+# still needs twelve months of paid work and its own specialization choice.
+static func _career_commitment(id: String, pick: int) -> bool:
+	if founder() or not GameState.tendency_realized.is_empty(): return false
+	var accepted := pick == 0 and (id in ["office_case0", "case0", "office_junior", "office_offer"]
+		or (id.begins_with("job_") and id.contains("_take")))
+	if not accepted and not (id == "office_transfer" and pick == 1): return false
+	var rule := DataRegistry.find_story_rule("arc_spec_career")
+	for clause in rule.get("logic", {}).get("prerequisites", {}).get("all", []):
+		if clause.get("path") == "player.job.id" and clause.get("op") == "in":
+			return GameState.current_job.get("id", "") in clause.value
+	return false
+
+
 static func commit(week: int, id: String, pick: int) -> String:
 	var day := scene(week)
 	if pick not in [0, 1] or id.is_empty() or day.get("id") != id:
@@ -388,6 +403,9 @@ static func commit(week: int, id: String, pick: int) -> String:
 			if not a and week not in PROJECT_WEEKS: GameState.modify_stat("mental", 2)
 	if gain > 0: GameState.add_settled_cash(gain)
 	records[id]["gain"] = gain
+	if _career_commitment(id, pick):
+		records[id]["career_points"] = GameState.TENDENCY_DELIBERATE_ACTION_WEIGHT
+		GameState.add_deliberate_tendency("career")
 	var selected := id + ("_a" if a else "_b")
 	var result := "result_" + selected
 	var outcome := personal if not personal.is_empty() else (line(result) if WORDS.data.has(result) else line(selected))

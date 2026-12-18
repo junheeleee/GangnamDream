@@ -161,6 +161,9 @@ RETIRED_FINANCE_HUD_UI_KEYS = frozenset((
 # Retained by the append-only dictionaries after the goal / ending UI
 # changed. They cannot supply coverage for any live source.
 RETIRED_LIFE_PATH_UI_KEYS = frozenset((
+    # The title book replaces the flat list and the inline end-of-run paragraph.
+    '메타', '미발견', '미발견 칭호', '성향', '자금', '칭호: 「%s」  %s',
+    '해금 %d / %d  —  플레이를 거듭할수록 칭호가 늘어납니다.', '획득',
     '%.3f%% 달성',
     '33세, 통장 50만 원. 5년 안에 자산 30억을 만들고 강남에 입성하세요.',
     '강남까지 {gap} · 곁에는 {name}',
@@ -339,7 +342,7 @@ EXACT_TRANSLATIONS = {
     "다시 시작한다면, 다은을 처음부터 놓치지 않을 수 있을지 모른다...": (
         "やり直せるなら、今度は最初からダウンを手放さずに済むかもしれない……"
     ),
-    "강남은 왔지만, 화면은 닫힌다.": "カンナムにはたどり着いた。だが、画面は閉じる。",
+    "거실 창가에서, 커튼에 손을 얹고": "リビングの窓辺で、カーテンに手をかけて",
     "최재혁의 방식으로 강남에 입성했다. 거울을 자주 피하게 됐다.": (
         "チェ・ジェヒョクのやり方でカンナムにたどり着いた。鏡を避けることが増えた。"
     ),
@@ -1083,12 +1086,13 @@ def _month_cash_money_errors(
     balance_source = _gd_function_source(source, "_show_full_story_month_cash")
     detailed = 'line("spend_arrears")' in balance_source or 'line("lease_held")' in balance_source
     for owner in MONTH_CASH_MONEY_OWNERS:
-        expected = 4 if detailed and owner[1] == "_show_full_story_month_cash" else 1
+        expected = 5 if detailed and owner[1] == "_show_full_story_month_cash" else 1
         if functions.count(owner[1]) != 1 or observed.get(owner, 0) != expected:
             errors.append(f"source: month cash whole-won owner/count differs {owner!r}")
     if detailed:
         for expression in ("format_whole_won(-int(snap[key]))", "format_whole_won(0)",
-                           "format_whole_won(snap.lease_deposit)"):
+                           "format_whole_won(snap.lease_deposit)",
+                           "format_whole_won(int(snap.lease_deposit)-deposit_delta)"):
             if _normalize_gd_expression(balance_source).count("LocaleManager." + expression) != 1:
                 errors.append("source: arrears or lease deposit differs from month snapshot")
     signed = _normalize_gd_expression(
@@ -2379,7 +2383,10 @@ def validate_ui_parameterized_contract(
     # Whole-won amounts on the evening, work and city surfaces. Preserve
     # multiplicity when a checkout shows cash both before and after a purchase.
     for owner_source, function, amounts in (
+        ("autoloads/GameState.gd", "upgrade_housing", (
+            "quote.required_cash", "ceili(quote.required_cash-money)", "quote.deposit", "quote.due")),
         ("scenes/MainGame.gd", "_path_choice", ("LIVING.position().free",)),
+        ("scenes/ui/WorkChoice.gd", "mount_lease", ("quote[item[0]]",)),
         ("scenes/ui/DispatchBoard.gd", "_won", ("amount",)),
         ("scenes/ui/EveningRoom.gd", "_apply_style", ("price", "cash", "cash-price")),
         ("scenes/ui/EveningRoom.gd", "_preview", ("price", "price", "cash")),
@@ -2399,9 +2406,9 @@ def validate_ui_parameterized_contract(
         ("systems/LifePaths.gd", "_money", ("absi(amount)",)),
         ('systems/LifePaths.gd', '_notebook', ('earnings()', 'equity_value()', '800000000ifpick("equity")==0else160000000')),
         ("systems/LifePaths.gd", "_work", ("EXPANSION_DEPOSIT", "FIT_OUT")),
-        ("systems/LifePaths.gd", "commit", ("absi(cost)",)),
+        ("systems/LifePaths.gd", "commit", ("cost", "roundi(GameState.money)", "absi(cost)")),
         ("systems/LifePaths.gd", "preview", ("earnings()",)),
-        ("systems/LifePaths.gd", "scene", ("rent", "quote")),
+        ("systems/LifePaths.gd", "scene", ("quote",)),
         ('systems/LifePaths.gd', 'tooltip', ('equity_value()', 'margin(trade(),1)', 'FEE[trade()]+1000000-(500000ifpick("training")==0else0)')),
         ("systems/MonthVisits.gd", "lead", ("COST.walk",)),
         ("systems/SeoulPrizes.gd", "progress", ("n",)),

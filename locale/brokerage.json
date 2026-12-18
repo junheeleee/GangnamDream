@@ -1,4 +1,74 @@
 {
+  "credit_review": {
+    "ko": "신용 매수 검토  2배",
+    "en": "Review 2× margin buy",
+    "ja": "信用買いの確認  2倍",
+    "zh-CN": "查看 2 倍融资买入",
+    "zh-TW": "查看 2 倍融資買進"
+  },
+  "credit_confirm": {
+    "ko": "신용 매수",
+    "en": "Buy on margin",
+    "ja": "信用買い",
+    "zh-CN": "融资买入",
+    "zh-TW": "融資買進"
+  },
+  "credit_loan": {
+    "ko": "증권사에서 빌리는 돈  {amount}",
+    "en": "Broker loan  {amount}",
+    "ja": "証券会社からの借入額  {amount}",
+    "zh-CN": "券商融资金额  {amount}",
+    "zh-TW": "券商融資金額  {amount}"
+  },
+  "credit_due": {
+    "ko": "신용 매수 잔액  {amount}",
+    "en": "Margin debt  {amount}",
+    "ja": "信用買い残高  {amount}",
+    "zh-CN": "融资余额  {amount}",
+    "zh-TW": "融資餘額  {amount}"
+  },
+  "credit_repay": {
+    "ko": "증권사에 갚는 돈  {amount}",
+    "en": "Repaid to broker  {amount}",
+    "ja": "証券会社への返済額  {amount}",
+    "zh-CN": "偿还券商  {amount}",
+    "zh-TW": "償還券商  {amount}"
+  },
+  "credit_exit": {
+    "ko": "신용으로 산 주식을 먼저 매도하세요.",
+    "en": "Sell the margin position first.",
+    "ja": "先に信用建玉を売却してください。",
+    "zh-CN": "请先卖出融资买入的股票。",
+    "zh-TW": "請先賣出融資買進的股票。"
+  },
+  "credit_warning": {
+    "ko": "평가액이 {amount} 미만으로 떨어지면 증권사가 전량 매도합니다. 투자금 전액을 잃을 수 있습니다.",
+    "en": "If the shares fall below {amount} in total, the broker sells them all. You could lose your entire stake.",
+    "ja": "評価額が{amount}を下回ると、証券会社が全株を強制売却します。投資した資金をすべて失うおそれがあります。",
+    "zh-CN": "持仓总市值低于{amount}时，券商会强制卖出全部持股。你可能损失全部本金。",
+    "zh-TW": "持股總市值低於{amount}時，券商會強制賣出全部持股。你可能損失全部本金。"
+  },
+  "credit_balance": {
+    "ko": "증권사 신용 잔액",
+    "en": "Margin loans",
+    "ja": "信用取引の借入残高",
+    "zh-CN": "融资负债",
+    "zh-TW": "融資負債"
+  },
+  "credit_tag": {
+    "ko": "신용",
+    "en": "Margin",
+    "ja": "信用",
+    "zh-CN": "融资",
+    "zh-TW": "融資"
+  },
+  "credit_fee": {
+    "ko": "내 돈의 {rate}",
+    "en": "{rate} of your cash stake",
+    "ja": "自己資金の{rate}",
+    "zh-CN": "自有资金的 {rate}",
+    "zh-TW": "自有資金的 {rate}"
+  },
   "title": {
     "ko": "민준의 증권계좌",
     "en": "Minjun Securities",

@@ -164,48 +164,48 @@
     "choices": [
       {
         "text": "Do not rush her. Watch the windshield with her.",
-        "result_text": "{name} looked ahead too. Their reflections on the glass faded and returned with the changing traffic lights.\n\nWith someone beside her who did not break the silence, Jiyeon took a few measured breaths. Then she spoke first."
+        "result_text": "{name} looked ahead too. With each change of the traffic light, Jiyeon's profile came and went in the windshield.\n\nJiyeon took a short breath and spoke first."
       },
       {
         "text": "\"You're quiet tonight.\" Smile first.",
-        "result_text": "One eyebrow lifted. Jiyeon looked caught for half a second, then her usual expression returned.\n\n\"I'm not allowed to be quiet?\" She tried for cold. The end of the sentence did not quite make it."
+        "result_text": "Jiyeon raised an eyebrow.\n\n“Am I not allowed to be quiet?”\n\nHe could hear a hint of laughter in the last word."
       }
     ]
   },
   {
     "id": "arc_jiyeon_first_kiss_silence",
     "title": "Engine Off",
-    "description": "\"Uncomfortable?\"\n\"No.\"\n\"Then why are you sitting so still?\"\n\n{name} watched her profile reflected in the windshield. \"Because being quiet together is fine.\"\n\nJiyeon's fingertips tapped the center console once and stopped. She could have laughed at the answer or brushed it aside. She did neither. Instead, she turned slowly toward him. The crack in her composure did not last long. This time, {name} was there to see it.",
+    "description": "“Uncomfortable?”\n“No.”\n“Then why are you so quiet?”\n\n{name} watched Jiyeon's reflection in the windshield. “I like that we can sit here without saying anything.”\n\nJiyeon tapped the armrest once. When {name} looked away from the glass, she was already looking at him.",
     "choices": [
       {
         "text": "Hold her gaze when she turns.",
-        "result_text": "In the close cabin, not looking away felt a great deal like moving closer.\n\nJiyeon drew a breath. Her lips shifted as if she meant to get some line out first."
+        "result_text": "Their eyes met. Jiyeon drew a breath and parted her lips."
       }
     ]
   },
   {
     "id": "arc_jiyeon_first_kiss_speak",
     "title": "You Notice Everything",
-    "description": "\"I'm not used to you being quiet.\"\n\"You notice everything.\"\n\nThe answer came quickly, but Jiyeon did not start the engine. Her finger rested at the edge of the button while light from the windshield crossed the back of her hand.\n\n\"So you hate it?\"\n\"No. I like this side too.\"\n\nThe corner of her mouth moved as if she might scoff. She never quite managed it. Instead, she turned toward {name}.",
+    "description": "“I'm just not used to you being this quiet.”\n“You notice everything.”\n\nHer answer came quickly. Her finger still rested on the ignition button.\n\n“So you don't like it?”\n“No, I like being here with you like this, too.”\n\nJiyeon turned to {name} with the beginnings of a smile.",
     "choices": [
       {
         "text": "Do not cover it with a joke. Look at her.",
-        "result_text": "Jiyeon's eyes reached his first. It was not the look she used when she meant to win.\n\nWith no words left between them, the distance inside the car became suddenly exact."
+        "result_text": "He expected a comeback. Jiyeon just held his gaze."
       }
     ]
   },
   {
     "id": "arc_jiyeon_first_kiss_choice",
-    "title": "Half a Second",
-    "description": "Jiyeon turned all the way toward him. Between the driver's seat and the passenger seat, the center console that usually looked broad had narrowed to the width of one resting hand.\n\n\"...What are you looking at?\"\n\nA cool line, but the end of her voice wavered for half a second. Her eyes did not leave his. Only the fingers above the console flinched once. Before another sentence could cover the crack, there was a single beat left for either of them to choose.",
+    "title": "Before She Started the Car",
+    "description": "Jiyeon smiled first.\n\n“…What are you looking at?”\n\nShe held his gaze as she said it. Their fingertips touched on the armrest.",
     "choices": [
       {
-        "text": "In that half-second, close the distance.",
-        "result_text": "{name} did not let that half-second pass. In the narrow car, one beat was enough to close the distance. The kiss was brief. Jiyeon neither closed her eyes nor pulled away; her shoulders only tensed, then softened.\n\nWhen they parted, she faced the windshield at once. \"...Eyes front.\" Her voice had lost nearly all of its usual edge.\n\nJiyeon pressed the ignition button. Each passing streetlight caught the red at the tips of her ears. She pretended to see only the road ahead. No one spoke before the car began moving again — but the air had already changed completely."
+        "text": "Lean in slowly",
+        "result_text": "As {name} leaned in, Jiyeon tilted her head toward him. They kissed briefly.\n\n“…Eyes front.”\n\nJiyeon faced the windshield and started the car. As they drove off, each passing streetlight lit up her flushed earlobes."
       },
       {
-        "text": "Just smile — \"Nothing.\"",
-        "result_text": "\"Nothing.\" {name} smiled. Jiyeon shot him a look. \"...You're no fun.\" She tried to toss it off, but she left the engine off, her hand hovering above the ignition button.\n\nIn the narrow car, they watched the lights blur across the windshield. Even without rushing, the silence did not feel wasted.\n\nWhen Jiyeon finally pressed the button, she murmured, \"...Next time, I won't let you off.\" Neither of them said what she had let him off for. Neither needed to."
+        "text": "Smile and say, “Nothing.”",
+        "result_text": "“Nothing.”\nJiyeon gave {name} a sidelong look when he smiled. “…You're no fun.”\n\nHer hand rested on the ignition button for a long while. They sat side by side, watching the lights blur across the windshield.\n\n“…You're not getting off that easily next time,” Jiyeon murmured as she started the car."
       }
     ]
   },

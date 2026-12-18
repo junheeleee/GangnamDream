@@ -116,14 +116,14 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 ## 현재 개발 소스 코퍼스 (공개 후보 아님)
 
-- KO/EN 사건: 각각 127파일 · 1860건, ID 일치
-- 패키지 사건: 1860건 · 현재 shipping 사건: 1790건 · author-only reference 원고: 70건
+- KO/EN 사건: 각각 127파일 · 1861건, ID 일치
+- 패키지 사건: 1861건 · 현재 shipping 사건: 1796건 · author-only reference 원고: 65건
 - KO/EN 엔딩: 각각 35건
-- 활성 스토리 이미지: 469장 · source raster: 597장
-- 게임 pack 대상 raster: 589장 · ImageRegistry 외부 pack 대상: 120장
+- 활성 스토리 이미지: 470장 · source raster: 598장
+- 게임 pack 대상 raster: 590장 · ImageRegistry 외부 pack 대상: 120장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 169개
-- 사건 ID SHA-256: `f567cf79261fc2a45326e910f988e47f192f289642ac25c9767468fb573696cb`
-- KO/EN 엔딩 본문 SHA-256: `773f7fe74d79646f3de809a1663cb2c53323f63bce9df46fe8381e0514776737`
+- 사건 ID SHA-256: `2ee9bd2512de535b65a14464010cd5239c196459434b5ea77bfb4827dbc3f657`
+- KO/EN 엔딩 본문 SHA-256: `fe8a805387b1361c0d386f762334dd239372ff5e72072f1ce8f0526d2f172498`
 
 아래 current-source fingerprint는 표현의 최종 등급이 아니라 개발 코퍼스가 조용히 바뀌는 것을
 막는 자동검색 래칫이다. fact의 사건 ID는 결정적 증거 앵커이지 후보 전부의 1:1
@@ -131,21 +131,21 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
-| 사행성·도박 | 141 / 41 | `776e7c1ff31fb3b6b8bd0e4a64d2d78d10b46cd656e814b74dbb49e957cbe5c7` | `bf32b773dddfad6cd201536b6fe0117312513631c5772ffb6a1816547e0091c6` | strong, moderate |
-| 선정성·성적 내용 | 127 / 25 | `5d2a6c654313aabda718a21bd7f5c79913232015b4abec9b2cf0438778b44b1d` | `8186e78fe2d7721ea4da6cf9d217e6be74b2fba1e8d5daa83d755a0c511c858f` | moderate, mild |
-| 폭력성 | 14 / 12 | `dcb3fa821f906a63fb437e8e69a42e75413d40d1d4824c03de314e61652a5fce` | `739b9fff0b718ddd557642b16dc58abcb5e56644ea4fd143a57c70776c9bb3d3` | mild |
-| 공포 | 128 / 45 | `a545c71b3df02b642c030a9d5d867f3f209e20796f01bf04429830db5cd656ce` | `b5aebf808423c8fb2fda387a5a4f2250ec765141ae80bef99576574ba0b7490b` | moderate |
+| 사행성·도박 | 140 / 40 | `53729d04b2b9ca9e5fa86378729776e9d9a7973db791a7b81a28ca4a3519cc44` | `028f61b1b926f088fbfeeefd3c80c55034d391fab2762b757fb80891e88afbc9` | strong, moderate |
+| 선정성·성적 내용 | 126 / 25 | `23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c` | `f738acdfa1d48ef62138b92d3068452abbfe92d95bae22e4f1ef80227b8c2f23` | moderate, mild |
+| 폭력성 | 13 / 11 | `5d6826b62ea06ac6a987c3c12b57073c5f9816750002688e3092280e59b09ee8` | `c4db45faf9097918ebf2050aac0f761ac70f7da20c76680880c4dc443aff0e02` | mild |
+| 공포 | 121 / 44 | `4300e8be2ad04b09cd5b872a4293472634465fb5e1c337d9de29e14efc1803a5` | `9ae59c501e79a370b44624fd00309fb4fe1fc7a910a2e82d3bf3944441a3c61c` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `266be45cbf50123295ac1925a6aaa3820ecdcc8de721bde0e4104ecc111f5b00` | mild |
-| 범죄 | 73 / 41 | `31785c6ccfdff4a01d8ca4d8059b98d62f3395b82fed14273ce8adead63d0f98` | `be0a0cf854032bb5a52ea4e6d55b591394e26918ed47d124e9dc32af43735de7` | moderate, strong |
-| 음주·흡연·약물 | 81 / 38 | `67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb` | `f692ff609612db79d8e8108f4791ade1ca0f110a400a4dd81b34210acf4ba6cb` | moderate, mild |
+| 범죄 | 74 / 43 | `fb46fae59d483f32846b6864508c1e79f9f51e1c4497c2bdd3bd522ca1bb0479` | `a310dcc537310ad0926c6788a800b49dc9bcd1f8b404bc9ff6b1c70345b22c0d` | moderate, strong |
+| 음주·흡연·약물 | 78 / 38 | `4c549735af4b7c9a2b211ee3c80068088c2a7d1aacf0534de6330b2822ccd9fb` | `45b7a3270fee193098b1eb1b6dadb09330e88b020efb8082ec35a0660eb0afb9` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 
 명시 검토한 검색 오탐(후보 해시에는 남겨 검색 규칙 변화도 드러낸다):
-- 선정성·성적 내용: `callback_cut_sns_echo`, `arc_y4_father_final_contact_present`, `arc_final_week`, `arc_35_path_cost`, `health_sleep_debt`
-- 폭력성: `arc_daeun_first_night`, `arc_sangchul_confrontation`, `cafe_bluff_caught`, `callback_ignored_hyunsu_warning_echo`, `callback_recommitted_to_job_echo`, `inv_portfolio_review`, `job_colleague_conflict`, `kx_coin_noraebang`, `startup_team_conflict`, `story_knee_choice`
-- 범죄: `callback_tried_to_go_father_echo`
-- 음주·흡연·약물: `arc_36_body_signal`, `arc_year3_close`
+- 선정성·성적 내용: `callback_cut_sns_echo`, `arc_y4_father_final_contact_present`, `arc_final_week`, `arc_35_path_cost`
+- 폭력성: `arc_sangchul_confrontation`, `cafe_bluff_caught`, `callback_ignored_hyunsu_warning_echo`, `callback_recommitted_to_job_echo`, `inv_portfolio_review`, `job_colleague_conflict`, `kx_coin_noraebang`, `startup_team_conflict`, `story_knee_choice`
+- 범죄: `callback_tried_to_go_father_echo`, `arc_daeun_04b_future`
+- 음주·흡연·약물: `arc_year3_close`
 
 ## ImageRegistry 외부 source raster 128장
 
@@ -222,7 +222,7 @@ M01~M06 fresh-start 도달은 아래 세 프로필의 도달 판정으로 대신
   - `retail_full`: 패키지 포함 / 부팅 등록 / fresh-start 정적 가능 — Later relationship routes can enter these registered chains.
   - `legacy_demo`: 패키지 포함 / 부팅 등록 / fresh-start 차단 — The 24-week demo contains introductions, not kissing/intimacy milestones.
   - `v2_playtest`: 패키지 포함 / 부팅 등록 / fresh-start 차단 — V2 weeks 1-24 stop before romantic intimacy; text and CG resources remain packaged.
-  - `story_demo_rc`: frozen 후보에도 동일 사실이 적용됨 / M01~M06 도달은 전용 route audit 소유 — exact source 근거와 1,806사건·PCK JSON/import roster를 분리 대조했다.
+  - `story_demo_rc`: 동일 ID의 frozen 후보 정의만 적용 — 현재 개발 정의를 공개 후보에 소급하지 않는다.
 - **adult_swimwear_beach_dates · mild** — 본편의 성인 연애 해변 장면에서 다은과 지연이 원피스형 수영복과 커버업을 입은 초상·CG가 나온다. 지연 CG는 파라솔 아래 앉은 글래머 촬영 구도지만 나체·성행위·성적 신체 클로즈업은 없다.
   - 소유: `content/events/arc_season_dates.json`, `assets/characters/npc_daeun_sea_v2.png`, `assets/characters/npc_jiyeon_sea_v2.png`, `assets/cg/romance/sea_daeun_v3.png`, `assets/cg/romance/sea_jiyeon_v2.png`, `autoloads/ImageRegistry.gd`, `assets/ASSET_INDEX.md`
   - 사건: `arc_season_sea_daeun_decision`, `arc_season_sea_jiyeon_decision`

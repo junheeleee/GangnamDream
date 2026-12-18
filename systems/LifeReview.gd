@@ -8,7 +8,7 @@ const BUS := "sinchon_bus_stop_distant_bus_night"
 
 
 static func pick(id: String) -> int:
-	return int(FILM.choice_receipt(id).get("choice_index", -1))
+	return CONSEQUENCES.pick(id)
 
 
 static func contract() -> int:
@@ -20,9 +20,11 @@ static func contract() -> int:
 
 static func _father() -> String:
 	if GameState.flags.get("father_passed", false):
+		# Older saves allowed a change of mind at the platform or in the meeting.
+		# Today's continuation (index 2) keeps the original destination.
 		match pick("arc_father_passing"):
-			0: return "train"
-			1: return "deal"
+			0: return "leftPlatform" if pick("arc_father_passing_platform") == 1 else "train"
+			1: return "train" if pick("arc_father_passing_deal_room") == 0 else "deal"
 	elif pick("arc_y4_father_crisis_stabilized") >= 0:
 		match pick("arc_y4_father_crisis_contact"):
 			0: return "visit"
@@ -53,9 +55,37 @@ static func walk_home(ending_id: String) -> bool:
 			and receipt.week < GameState.RUN_TURN_LIMIT and receipt.week == int(receipt.week)
 
 
+# Only the choice at the café distinguishes keeping the box in his
+# pocket from never bringing it. Old slots can have just the reading log.
+static func _kept_ring() -> bool:
+	const ANSWER := "arc_daeun_proposal_answer"
+	var scenes: Variant = GameState.story_facts.get("scenes", {})
+	if not scenes is Dictionary: return false
+	var receipt := FILM.choice_receipt(ANSWER)
+	var week := 0
+	if scenes.has(ANSWER):
+		if not scenes[ANSWER] is Dictionary: return false
+		week = GameState._daeun_choice_week(ANSWER, [1])
+		if week == 0: return false
+	if receipt.is_empty(): return week > 0
+	var at: Variant = receipt.get("turn")
+	var pick_index: Variant = receipt.get("choice_index")
+	return (_binary_pick(pick_index) and pick_index == 1
+		and typeof(at) in [TYPE_INT, TYPE_FLOAT] and at > 0 and at <= GameState.turn
+		and at == int(at) and (week == 0 or week == at))
+
+
+# Both the last conversation and the later character card use this run.
+static func daeun_evening() -> String:
+	if not CONSEQUENCES.FOUR.VISITS.daeun_live(): return ""
+	if GameState.uses_daeun_shared_home_presentation(): return "wed"
+	if GameState.flags.get("daeun_married", false): return "vow"
+	return "held" if _kept_ring() else ""
+
+
 static func _couple() -> String:
-	if GameState.flags.get("daeun_divorced", false): return ""
-	if not GameState.flags.get("arc_daeun_wedding_day_seen", false):
+	if CONSEQUENCES.FOUR.VISITS.daeun_ended(): return ""
+	if not GameState.uses_daeun_shared_home_presentation():
 		return "promise" if GameState.flags.get("daeun_married", false) else ""
 	if pick("arc_daeun_y5_feelings") == 0:
 		return "fear" if pick("arc_daeun_proposal") == 1 else "tomorrow"
@@ -309,7 +339,7 @@ static func _margin(road: String, page: String, ending_id: String, father: Strin
 		if pick("arc_daeun_wedding_prep") == 2: return LIFE.line("twoAccounts")
 	if road == "family":
 		if father == "train": return LIFE.line("dadTrain")
-		if father == "deal" and page == "familyEnd0":
+		if father in ["deal", "leftPlatform"] and page == "familyEnd0":
 			return LIFE.line("dadMeeting")
 	if road in ["trade", "bet"]:
 		var biggest := 0
@@ -319,6 +349,90 @@ static func _margin(road: String, page: String, ending_id: String, father: Strin
 		if biggest != 0:
 			return LIFE.line("lossMargin" if biggest < 0 else "gainMargin") % LIFE.won(absi(biggest))
 	return ""
+
+
+const ALBUM := preload("res://systems/SeoulAlbum.gd")
+
+
+static func _photograph() -> Dictionary:
+	# The player’s framed photo first, otherwise the earliest eligible shot.
+	# Use only per-save prints. Never pair an ex with a new partner.
+	var partner := CONSEQUENCES.FOUR.VISITS.partner()
+	var best := {}
+	var pin: Variant = ALBUM.book().get("display", "")
+	for photo in ALBUM.pages(240):
+		if photo.pid != "" and photo.pid != partner: continue
+		if photo.code == pin: return photo
+		best = photo
+	return best
+
+
+# Keep the hospital, petition and job contract in the notebook. Inserting
+# them at the last paragraph break can separate a question from its reply.
+static func contract_notes(ending: Dictionary) -> PackedStringArray:
+	const CAREER := preload("res://systems/CareerLife.gd")
+	var notes := PackedStringArray()
+	var key: String = GameState.CAREER_CONTRACT.ending_key(str(ending.get("id","")), GameState.career_contract_receipts)
+	if not key.is_empty():
+		var coda: String = ending.get("description_if_known",{}).get(key,"")
+		if not coda.is_empty(): notes.append(coda)
+	if GameState.current_job.has("career_contract_start"):
+		var remaining := int(GameState.current_job.career_contract_start) + GameState.CAREER_CONTRACT.TERM_WEEKS - int(GameState.turn)
+		if remaining > 0: notes.append(CAREER.line("term") % remaining)
+	return notes
+
+
+static func _last_notes(ending: Dictionary, work: Dictionary) -> void:
+	const Y5 := preload("res://systems/YearFiveFilm.gd")
+	for event in [Y5.TRAY, Y5.PETITION]:
+		var flags := {}
+		for key in (Y5.TRAY_FLAGS if event == Y5.TRAY else Y5.PETITION_FLAGS):
+			if GameState.flags.get(key, false): flags[key] = true
+		if flags.is_empty(): continue
+		var scene: Dictionary = DataRegistry.find_event(event)
+		work.beats.append(GameState.format_event_text(Y5.ending_coda(flags)))
+		work.titles.append(str(scene.get("title", ending.get("title",""))))
+		work.images.append(CONSEQUENCES.HOME)
+	for paragraph in contract_notes(ending):
+		work.beats.append(GameState.format_event_text(paragraph))
+		work.titles.append(LIFE.line("timeTitle"))
+		work.images.append(CONSEQUENCES.HOME)
+
+
+# Count commitments, not shifts. A free alternative can be an afternoon
+# errand or declining the shift. Neither is a payment for a replacement.
+static func _diner_memory(missed: int) -> PackedStringArray:
+	var notes := LIFE.notes()
+	var kept := 0
+	var paid := 0
+	var last := -1
+	for start in LIFE.MEALS:
+		var id: String = LIFE.MEALS[start]
+		var row: Variant = notes.get(id)
+		if not row is Dictionary or row.get("id") != id or not _binary_pick(row.get("pick")):
+			continue
+		var week: Variant = row.get("week")
+		if typeof(week) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(week) or week != int(week) \
+				or week < start or week > mini(start + 3, GameState.turn):
+			continue
+		if id == "last": last = int(row.pick)
+		if row.pick == 0:
+			kept += 1
+		elif LIFE.COST.has(id):
+			var cost: Variant = row.get("cost", 0)
+			if typeof(cost) in [TYPE_INT, TYPE_FLOAT] and is_finite(cost) and cost > 0 and cost == int(cost):
+				paid += int(cost)
+	var result := PackedStringArray()
+	if last < 0: return result
+	var memory := LIFE.line("chair" + str(last))
+	if kept > 0:
+		memory += " " + (LIFE.line("firstHelp") if kept == 1 else LIFE.line("tally") % kept)
+	if paid > 0:
+		memory += " " + LIFE.line("paidHelp") % LIFE.won(paid)
+	result.append(memory)
+	if missed > 0 and last == 0:
+		result.append(LIFE.line("fedAgain"))
+	return result
 
 
 static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
@@ -362,8 +476,10 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	var autumn := LAST_YEAR.autumn_memory()
 	if not autumn.is_empty():
 		_push(work, autumn.line, autumn.place, autumn.title)
-		after.append(autumn.after)
+		after.append(CONSEQUENCES.autumn_after(autumn))
 	work["father_reviewed"] = father != ""
+	# Identify this paragraph at its source, before more memories are appended.
+	work["father_after_index"] = -1
 	var dinner := GameState.FOUNDER_CONTRACT.choice(240)
 	if career == "sold" and dinner in [0, 1, 2]: after.append(LIFE.line("dinner" + str(dinner)))
 	var verses: Array[String] = []
@@ -376,23 +492,15 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		if key in ["call", "later"]: place = CONSEQUENCES.HOME
 		images.append(place)
 		if LIFE.COPY.data.has(key + "After"):
+			if key == father:
+				work["father_after_index"] = after.size()
 			after.append(LIFE.line(key + "After"))
 	if couple != "" and couple != "promise":
 		var home := _home()
 		if home != "": after.append(home)
 	if not money.is_empty() and not opening_is_swing:
 		after.append(_market_memory(money))
-	var last: Dictionary = LIFE.notes().get("last", {})
-	if not last.is_empty():
-		var kept := 0
-		var paid := 0
-		for row in LIFE.notes().values():
-			if row.id in LIFE.MEALS.values():
-				kept += int(row.pick == 0)
-				paid += int(row.cost)
-		after.append(LIFE.line("chair" + str(int(last.pick))) + " " + LIFE.line("tally") % [kept, LIFE.won(paid)])
-	if missed > 0 and last.get("pick") == 0:
-		after.append(LIFE.line("fedAgain"))
+	after.append_array(_diner_memory(missed))
 	const CREW := preload("res://systems/DispatchCrew.gd")
 	var dispatch := CREW.state()
 	if int(dispatch.get("links", 0)) > 0:
@@ -417,8 +525,6 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	# only generic prose that guesses the rent, employer or wedding status.
 	if id == "ordinary_life":
 		shown.description = LIFE.line("room") + "\n\n" + LIFE.line("gig" if gigs else "evening") + "\n\n" + LIFE.line("rainEnd")
-	if id == "with_daeun" and couple == "promise" and shown.has("description_if_known"):
-		shown.description_if_known["daeun_married"] = LIFE.line("waiting")
 	if id == "healthy_retirement" and contract() >= 0:
 		shown.description = LIFE.line("bank") + "\n\n" + LIFE.line("jog")
 	if chosen != "":
@@ -433,13 +539,45 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		if PATHS.book().get("pin", {}).get("road") == chosen and not first.has("trade_week"):
 			work["margin"] = _margin(chosen, page, id, father)
 	PATHS.present(shown, work)
+	if GameState.turn >= 240 and GameState._full_story_run():
+		_last_notes(shown, work)
+		var decisions: Dictionary = GameState.flags.get(CONSEQUENCES.BOOK, {})
+		for note in CONSEQUENCES.FIFTH.notes(decisions):
+			work.beats.append(note.text)
+			work.titles.append(note.title)
+			work.images.append(CONSEQUENCES.HOME)
+		CONSEQUENCES.FIFTH.close(shown, decisions)
+		for extra in [CONSEQUENCES.LATE.saturday(id,decisions),
+				CONSEQUENCES.LATE.ending(id,decisions),
+				CONSEQUENCES.VISIT.ending(id,decisions)]:
+			if extra.is_empty(): continue
+			work.beats.append(extra.text)
+			work.titles.append(extra.title)
+			work.images.append(CONSEQUENCES.HOME)
+		shown["notes_in_book"] = true
+	# These are the last two notebook beats, before the uninterrupted finale.
+	# Add them after the optional fifth-shift prints to preserve image indices.
+	var thread: Array = CONSEQUENCES.THREAD.ending(GameState.flags.get(CONSEQUENCES.BOOK, {}))
+	if not thread.is_empty():
+		var photo := _photograph()
+		if not photo.is_empty():
+			work["thread_photo"] = photo.code
+			work["thread_at"] = work.beats.size()
+		for beat in thread:
+			work.beats.append(beat.line)
+			work.images.append(CONSEQUENCES.HOME)
+			work.titles.append(beat.title)
 	return shown
 
 
 static func hints() -> Array:
 	var paths := []
 	if contract() >= 0: paths.append(LIFE.line("otherOffice" if contract() == 0 else "otherTeam"))
-	if _father() in ["deal", "train"]: paths.append(LIFE.line("toTrain" if _father() == "deal" else "toDeal"))
+	var father := _father()
+	if father in ["deal", "train", "leftPlatform"]:
+		# Even if he left the meeting for Changwon, he could have gone straight there.
+		var direct_train := father == "train" and pick("arc_father_passing") == 0
+		paths.append(LIFE.line("toDeal" if direct_train else "toTrain"))
 	if pick("drama_startup_offer") >= 0: paths.append(LIFE.line("stay" if pick("drama_startup_offer") == 0 else "move"))
 	if _couple() in ["fear", "tomorrow"]: paths.append(LIFE.line("earlier"))
 	if LIFE.notes().has("audit"): paths.append(LIFE.line("otherSale"))

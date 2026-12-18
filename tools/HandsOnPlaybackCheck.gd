@@ -38,7 +38,7 @@ func _activity(suite: String) -> void:
 
 
 func _watch_control(node: Node) -> void:
-	if not node is Control or node.get_script()==null: return
+	if not (node is Control or node is CanvasLayer) or node.get_script()==null: return
 	var path:=str(node.get_script().resource_path)
 	if path.begins_with("res://scenes/ui/"):
 		_surfaces.append(weakref(node))
@@ -47,11 +47,12 @@ func _watch_control(node: Node) -> void:
 func _pad_press(event: InputEvent) -> void:
 	if not event is InputEventJoypadButton or not event.pressed: return
 	for i in range(_surfaces.size()-1,-1,-1):
-		var widget:=_surfaces[i].get_ref() as Control
+		var widget:=_surfaces[i].get_ref() as Node
 		if widget==null:
 			_surfaces.remove_at(i)
 			continue
-		if not widget.is_visible_in_tree(): continue
+		if widget is Control and not widget.is_visible_in_tree(): continue
+		if widget is CanvasLayer and (not widget.visible or not widget.is_inside_tree()): continue
 		var path:=str(widget.get_script().resource_path)
 		_report_surface(path)
 		# The dispatch board is painted by WorkShift. It has no node.
@@ -242,7 +243,9 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 				_fail(row, "wrong place for %s in %s" % [event_id, location])
 				return
 		var paper_id := str(beat.get_meta("hands_on_art_path", "")).get_file().get_basename()
-		var base := "StudioDesk/Spread/" if paper_id == "studio_notebook" else ""
+		const DESK := preload("res://scenes/fx/StudioDesk.gd")
+		var shared := paper_id in DESK.ROOMS
+		var base := "StudioDesk/Spread/" if shared else ""
 		var paper := beat.get_node_or_null(base + "NotebookPage") as Control
 		var notebook_pages: Dictionary = preload("res://content/meta/hands_on_locations.json").data.notebook_pages
 		if notebook_pages.has(paper_id):
@@ -250,20 +253,26 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 				_fail(row, "ruled artwork opened without registered handwriting")
 				return
 			var page: Dictionary = notebook_pages[paper_id]
-			if paper_id == "studio_notebook":
-				page = preload("res://scenes/fx/StudioDesk.gd").writing_page(page)
+			if shared:
+				page = DESK.writing_page(notebook_pages.studio_notebook)
 			var baseline: Transform2D = paper.call("_row_transform", 0)
 			var finish: Array = page.baselines[0][1]
 			var end := Vector2(finish[0], finish[1]) * paper.size
 			var along := end - baseline.origin
 			var art := beat.get_node_or_null(base + "HandsOnArtwork") as CanvasItem
-			if paper_id == "studio_notebook" and (not art is Polygon2D or not art.get_global_transform().is_equal_approx(paper.get_global_transform())):
+			if shared and (not art is Polygon2D or not art.get_global_transform().is_equal_approx(paper.get_global_transform())):
 				_fail(row, "studio handwriting and page transforms differ")
 				return
 			var expected_path := str(beat.get_meta("hands_on_art_path"))
 			if GameState.turn > 96:
 				var stage := 5 if GameState.turn > 192 else 3
 				expected_path = "res://assets/interaction/notebook_wear/%s_y%d.jpg" % [paper_id, stage]
+			if shared and paper_id != "studio_notebook":
+				var room := beat.get_node("StudioDesk/Room") as Polygon2D
+				if room.texture.resource_path != expected_path:
+					_fail(row, "wrong room behind the book")
+					return
+				expected_path = expected_path.replace(paper_id, "studio_notebook")
 			var lines: TextParagraph = paper.get("_paragraph")
 			if baseline.x.dot(along.normalized()) < 0.999 or absf(paper.call("drag_fraction", along.orthogonal())) > 0.001 \
 					or lines.get_line_count() > page.baselines.size() or art == null or art.get("texture") == null or art.get("texture").resource_path != expected_path:

@@ -103,15 +103,15 @@
   {
     "id": "callback_lotto_5th_prize_echo",
     "title": "After Winning 5th Place",
-    "description": "A month since the lotto 5th prize win.\n5,000 won in winnings.\nToday he bought another ticket.",
+    "description": "He slowed down outside the lottery shop. Last time, a single 1,000 won entry had won fifth prize.\nHow many entries would the 5,000 won prize cover?",
     "choices": [
       {
-        "text": "Just one. Don't let it become a habit.",
-        "result_text": "He bought one.\n5,000 won brought 1,000 won profit."
+        "text": "One entry would be enough next time",
+        "result_text": "If he played again, he'd stop at 1,000 won. He walked past the shop with his hands in his pockets."
       },
       {
-        "text": "Maybe I should buy more this time",
-        "result_text": "He bought five.\nAll blanks.\nThe 5th prize win — made him buy five more."
+        "text": "What if he played all five?",
+        "result_text": "If all five lost, the whole 5,000 won would be gone. He was still picking numbers in his head as he walked away."
       }
     ]
   },

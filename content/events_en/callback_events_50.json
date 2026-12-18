@@ -50,8 +50,8 @@
     "description": "Looking at the calendar at home, {name} remembers the casino's earlier room offer. That time, he chose to decline.\n\nThe time it took to decide is clearer than the promise that it was free.\n\nHow does he remember that choice now?",
     "choices": [
       {
-        "text": "Even without a price, it asked for my time",
-        "result_text": "An empty square on the calendar always seemed to ask to be filled.\n\n{name} realizes that the room offer found the same opening. The promise of paying nothing briefly pushed aside the question of where he wanted his time to go.\n\nThis time, he closes the calendar with the square still empty."
+        "text": "The trip would have cost him too much time",
+        "result_text": "{name} opened his calendar and worked out how long the trip to the casino and back would have taken. The room was free. He’d have spent his rare day off on the road."
       },
       {
         "text": "I did not need a long explanation to say no",

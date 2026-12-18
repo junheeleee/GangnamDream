@@ -2335,11 +2335,11 @@
    "checks": []
   },
   "arc_daeun_03_fork": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "다은에게 고향에서 연락이 왔다",
+     "quote": "다은이 계산대에 종이 두 장을 나란히 놓았다",
      "require": [
       {
        "path": "seen",
@@ -2351,11 +2351,11 @@
    ]
   },
   "arc_daeun_03_fork_hold_receipt": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "다은이 서울 쪽 종이를",
+     "quote": "다은이 야간 수당을 빼고",
      "require": [
       {
        "path": "chose",
@@ -2396,11 +2396,11 @@
    ]
   },
   "arc_daeun_03b_date": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "다은이 물었다",
+     "quote": "포장마차에 먼저 온 다은이",
      "require": [
       {
        "path": "seen",
@@ -2512,11 +2512,11 @@
    ]
   },
   "arc_daeun_04b_future": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "방 안 의자에서 졸던 다은이",
+     "quote": "옆에 앉아 있던 다은이",
      "require": [
       {
        "path": "seen",
@@ -2536,7 +2536,7 @@
    "checks": [
     {
      "kind": "happened",
-     "quote": "아버지는 아직 입원 중이었고",
+     "quote": "아버지는 아직 입원 중이었다.",
      "require": [
       {
        "path": "seen",
@@ -2956,11 +2956,11 @@
    "checks": []
   },
   "arc_daeun_regret_draft": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "계산대 앞에서 다은이 돌아서며",
+     "quote": "다은이 올렸던 사진을 다시 찾아봤다",
      "require": [
       {
        "path": "flags",
@@ -3070,11 +3070,11 @@
    "checks": []
   },
   "arc_daeun_05_together": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "다은이 자주 들렀다",
+     "quote": "다은이 종이봉투를 내밀었다",
      "require": [
       {
        "path": "seen",
@@ -3366,11 +3366,11 @@
    "checks": []
   },
   "callback_daeun_breakup_begged_echo": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "지금이라도 나 바뀔 수 있어요",
+     "quote": "포장마차에서 바뀌겠다고 했을 때",
      "require": [
       {
        "path": "chose",
@@ -3387,11 +3387,11 @@
    "checks": []
   },
   "callback_told_daeun_investing_echo": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "오늘 다은 씨가 조심스레 물었다",
+     "quote": "오늘 다은이 조심스레 물었다",
      "require": [
       {
        "path": "seen",
@@ -3403,11 +3403,11 @@
    ]
   },
   "callback_told_daeun_everything_echo": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "다은 씨가 먼저 그 얘기를",
+     "quote": "다은이 커피를 내려놓고 지난번 일을 꺼냈다",
      "require": [
       {
        "path": "seen",
@@ -3475,11 +3475,11 @@
    ]
   },
   "callback_daeun_daily_life_echo": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "오늘도 다은이 왔다",
+     "quote": "달걀을 사러 갔던 다은이 두부를 들고 돌아왔다",
      "require": [
       {
        "path": "seen",
@@ -3547,11 +3547,11 @@
    "checks": []
   },
   "callback_daeun_married_echo": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "time",
-     "quote": "몇 달이 지났다",
+     "quote": "부산 예식장 사진을 본 지 몇 달이 지났다.",
      "require": [
       {
        "path": "week",
@@ -3561,7 +3561,7 @@
      ]
     }
    ],
-   "note": "측정 판 103→115주 등 12주 간격"
+   "note": "사진을 본 뒤 12주가 지나 회상. 통합본 자동 진행에서 111주에 사진, 123주에 회상."
   },
   "arc_35_alone": {
    "reviewed": "2026-12-10",
@@ -3869,11 +3869,11 @@
    "checks": []
   },
   "arc_jiyeon_father_records": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-17",
    "checks": [
     {
      "kind": "knows",
-     "quote": "그 시절 기사 맨 아래, 관련 업체 목록",
+     "quote": "관련 업체 목록",
      "require": [
       {
        "path": "seen",
@@ -3883,7 +3883,7 @@
      ]
     }
    ],
-   "note": "12-10 수정: 민준→지연 존댓말 정본인데 “네 아버지 회사가… 얽혀 있어” 반말"
+   "note": "상철과 나눈 대화를 거친 뒤 기사의 관련 업체 목록을 떠올린다. 민준이 기사를 보여 줬는지는 선택으로 갈린다."
   },
   "callback_jaehyuk_exploited_retaliate": {
    "reviewed": "2026-12-10",
@@ -3996,11 +3996,11 @@
    ]
   },
   "arc_y3_cost_after_buried": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-17",
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "진실을 더 묻지 않겠다고 한 침묵",
+     "quote": "명단에는 안 올리고 자리만 잡아 둔 겁니다.",
      "require": [
       {
        "path": "chose",
@@ -4310,11 +4310,22 @@
    "checks": []
   },
   "arc_daeun_year4_together": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "met",
-     "quote": "다은에게서 사진 한 장이 왔다",
+     "quote": "다은에게서 사진 한 장이 왔다. 손바닥 위에 올려놓은 명함이었다.",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    },
+    {
+     "kind": "met",
+     "quote": "지하철에서 다은의 메시지를 열었다. 명함 사진 아래에 한 줄 더 와 있었다.",
      "require": [
       {
        "path": "seen",
@@ -4579,8 +4590,42 @@
    ]
   },
   "arc_36_body_signal": {
-   "reviewed": "2026-12-10",
-   "checks": []
+   "reviewed": "2026-12-18",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "한 시간을 비워 두고",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "changed_routine"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "내일 칸에 순서까지",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "maintained_routine"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "러닝화를 꺼내 3킬로를 뛴 날",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "restarted_exercise"
+      }
+     ]
+    }
+   ]
   },
   "arc_gangnam_real_estate": {
    "reviewed": "2026-12-10",
@@ -4779,27 +4824,38 @@
    "note": "12-10 수정: 민준→현수 반말, 현수→민준 존댓말이 뒤바뀌어 있었다"
   },
   "arc_y4_father_call_answered_on_ktx": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "alive",
-     "quote": "아버지와 연결된 통화가",
+     "quote": "다시 귀에 대자 아버지 목소리가 들렸다",
      "require": [
       {
        "path": "flags",
        "op": "lacks",
        "value": "father_passed"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "다시 귀에 대자 아버지 목소리가 들렸다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "called_father_on_ktx"
       }
      ]
     }
    ]
   },
   "arc_y4_father_call_missed_on_ktx": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "alive",
-     "quote": "아버지에게서 온 부재중 전화도 없었다",
+     "quote": "아버지한테 전화가 온 것도 아닌데",
      "require": [
       {
        "path": "flags",
@@ -4807,11 +4863,22 @@
        "value": "father_passed"
       }
      ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "아버지한테 전화가 온 것도 아닌데",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "did_not_call_father_on_ktx"
+      }
+     ]
     }
    ]
   },
   "arc_father_call_on_ktx": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "alive",
@@ -4831,11 +4898,11 @@
    "checks": []
   },
   "arc_father_call_on_ktx_number": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "alive",
-     "quote": "연락처 화면 한가운데 아버지 이름이",
+     "quote": "병원에 다시 들어가시고",
      "require": [
       {
        "path": "flags",
@@ -4891,8 +4958,31 @@
    "checks": []
   },
   "arc_36_night_doubt": {
-   "reviewed": "2026-12-10",
-   "checks": []
+   "reviewed": "2026-12-18",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "그때는 낮에도 대답이 같았다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "daytime_conviction"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "달력하고 결제 내역을 대조해 가며",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "arc_y4_midpoint_receipt_seen"
+      }
+     ]
+    }
+   ]
   },
   "arc_y4_bill_night_unattached": {
    "reviewed": "2026-12-10",
@@ -4936,7 +5026,7 @@
    "checks": [
     {
      "kind": "alive",
-     "quote": "아버지의 짧은 숨이",
+     "quote": "아버지가 숨을 들이켜는 소리",
      "require": [
       {
        "path": "flags",
@@ -5080,16 +5170,106 @@
    "checks": []
   },
   "arc_37_burn_or_light": {
-   "reviewed": "2026-12-10",
-   "checks": []
+   "reviewed": "2026-12-18",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "강남이 아니어도 좋겠다고 생각한 날",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "opened_other_door"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "강남에 집을 사겠다고 다시 마음먹던 날",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "reaffirmed_motive"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "아침까지 미룬 질문이",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "deferred_question"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "작년에 한 정거장 먼저 내려서",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "improved_diet"
+      }
+     ]
+    }
+   ]
   },
   "arc_37_ending_peace": {
    "reviewed": "2026-12-10",
    "checks": []
   },
   "arc_37_reckoning": {
-   "reviewed": "2026-12-10",
-   "checks": []
+   "reviewed": "2026-12-18",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "월 목표액을 올려 잡은 날",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "year3_doubled_down"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "목표 금액을 고칠까 말까",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "year3_questioned_path"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "계산기를 덮고 그 밑줄만",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "year3_steady_path"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "카페 구석에 앉아 계획을",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "vision_revised"
+      }
+     ]
+    }
+   ]
   },
   "arc_daeun_hometown_table_hands": {
    "reviewed": "2026-12-10",
@@ -5164,8 +5344,90 @@
    "checks": []
   },
   "arc_final_year_start": {
-   "reviewed": "2026-12-10",
-   "checks": []
+   "reviewed": "2026-12-18",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "지난 4년간 쓴 노트를",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "final_year_resolve"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "식비 옆에 ‘다음 달에 비교’라고 써",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "final_year_realistic"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "어젯밤에 하다 만 곱셈",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "final_year_open"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "계획을 그대로 밀고 가기로",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "arc_year_three_crossroads_seen"
+      },
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "never_stop"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "횡단보도 앞에서 무리다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "arc_year_three_crossroads_seen"
+      },
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "pivoted_to_safe"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "접어 넣은 목록",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "arc_year_three_crossroads_seen"
+      },
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "plays_hand"
+      }
+     ]
+    }
+   ]
   },
   "arc_jiyeon_narrow_room_1": {
    "reviewed": "2026-12-10",
@@ -5308,7 +5570,7 @@
    ]
   },
   "arc_y5_sangchul_petition": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-18",
    "checks": [
     {
      "kind": "relation",
@@ -5318,6 +5580,61 @@
        "path": "flags",
        "op": "lacks",
        "value": "sangchul_reported"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "아버지 통장에 돈 넣어 주셨을 때요",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "cleared_father_debt_from_sangchul"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "사과 받아들인다고 했잖아요",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "sangchul_forgiven"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "내 이름 대고 사람 만나러 다닐 때는",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "sangchul_leveraged"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "그 얘긴 묻어 두기로 했잖아요",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "sangchul_truth_buried"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "그날 제가 나가고 먼저 연락드린 적 없죠",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "sangchul_quietly_distanced"
       }
      ]
     }
@@ -5368,8 +5685,20 @@
    "checks": []
   },
   "callback_daeun_knows_struggle_echo": {
-   "reviewed": "2026-12-10",
-   "checks": []
+   "reviewed": "2026-12-18",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "다은이 오기까지 남은 몇 분뿐이었다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "daeun_knows_struggle"
+      }
+     ]
+    }
+   ]
   },
   "callback_daeun_year3_stable_echo": {
    "reviewed": "2026-12-10",

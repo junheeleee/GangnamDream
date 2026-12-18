@@ -36,6 +36,7 @@ func _ready() -> void:
 		_startup()
 		_work_history()
 		_work_years()
+		_career_evidence()
 		_second_shop()
 		_calendars()
 		_saved_calendar()
@@ -47,7 +48,7 @@ func _ready() -> void:
 	for failure in failures:
 		push_error(failure)
 	if failures.is_empty():
-		print("CAREER_LIFE_OK languages=5 wedding store startup save shortage holdem annual=15x4 second_shop=8 tiers=3 cases=45x2 night=3on1off relay=15 incidents=5 duty_save=disk signature=15x2 calendars=15x4x5 patterns=6 legacy handoff history")
+		print("CAREER_LIFE_OK languages=5 career_evidence=1 wedding store startup save shortage holdem annual=15x4 second_shop=8 tiers=3 cases=45x2 night=3on1off relay=15 incidents=5 duty_save=disk signature=15x2 calendars=15x4x5 patterns=6 legacy handoff history")
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 
@@ -167,6 +168,78 @@ func _work_years() -> void:
 			GameState.load_from_dict(state)
 			LIFE.commit(week, beat.id, 1 - pick)
 			check(LIFE.year_memory(LIFE.RETURNS[i], "...") != memory, "same return " + job)
+
+
+func _office() -> void:
+	begin(25, 5000000)
+	LIFE.appoint("job_03", "", 2200000)
+	GameState.flags["hanbit_fieldwork"] = {"started": 25}
+
+
+func _career_evidence() -> void:
+	_office()
+	GameState.turn = 54
+	LIFE.commit(54, "office_letter", 0)
+	check(GameState.tendency.career == 0, "ordinary office work counted as specialization")
+	GameState.turn = 60
+	check(LIFE.commit(60, "office_junior", 0).is_empty() and LIFE.commit(60, "office_case0", -1).is_empty(),
+			"stale or cancelled project accepted")
+	var prior: Dictionary = GameState.serialize().duplicate(true)
+	LIFE.commit(60, "office_case0", 1)
+	check(GameState.tendency.career == 0, "alternative to overtime counted")
+	GameState.load_from_dict(prior)
+	LIFE.commit(60, "office_case0", 0)
+	check(GameState.tendency.career == 4 and LIFE.book().office_case0.get("career_points") == 4,
+			"missing voluntary project")
+	GameState.load_from_dict(GameState.serialize().duplicate(true))
+	check(LIFE.commit(60, "office_case0", 0).is_empty() and GameState.tendency.career == 4,
+			"reloaded project awarded twice")
+	GameState.turn = 83
+	LIFE.commit(83, "office_junior", 0)
+	check(GameState.tendency.career == 8 and GameState.tendency_realized == "", "two decisions are not three")
+	# Crossing the threshold during the result page must not queue the
+	# legacy modal: closing that modal advances a second calendar.
+	var main := MAIN.new()
+	main._full_story_advancing = true
+	main._planning = true
+	GameState.tendency_awakened.connect(main._on_tendency_awakened)
+	GameState.turn = 98
+	LIFE.commit(98, "office_transfer", 1)
+	check(main._pending_tendency_kind.is_empty(), "career result queued a second modal")
+	GameState.tendency_awakened.disconnect(main._on_tendency_awakened)
+	check(GameState.tendency.career == 12 and GameState.tendency_realized == "career"
+			and GameState.flags.get("pending_spec_career", false), "third decision did not queue specialization")
+	check(not MetaProgression._check_title_condition("spec_elite_title"), "awarded before the specialization choice")
+	GameState.flags["career_months_total"] = 11
+	check(not main._career_specialization_ready(GameState.flags), "short tenure bypassed")
+	GameState.flags["career_months_total"] = 12
+	check(main._career_specialization_ready(GameState.flags), "eligible office route missing")
+	var event: Dictionary = DataRegistry.find_event("arc_spec_career")
+	GameState.reputation = 20
+	var unlocked: Dictionary = GameState.serialize().duplicate(true)
+	for i in [0, 1]:
+		GameState.load_from_dict(unlocked.duplicate(true))
+		check(GameState.apply_choice(event, event.choices[i]), "specialization refused")
+		check(not main._career_specialization_ready(GameState.flags), "choice offered twice")
+		check(MetaProgression._check_title_condition("spec_elite_title") == (i == 0), "specialization title mismatch")
+	main.free()
+	for kind in ["found", "invest"]:
+		_office()
+		for step in 3: GameState.add_deliberate_tendency(kind)
+		GameState.turn = 60
+		LIFE.commit(60, "office_case0", 0)
+		check(GameState.tendency_realized == kind and not GameState.flags.has("pending_spec_career")
+				and GameState.tendency.career == 0, "changed settled route " + kind)
+	_office()
+	GameState.add_tendency("career", 8)
+	GameState.add_tendency("invest", 9)
+	GameState.turn = 60
+	LIFE.commit(60, "office_case0", 0)
+	check(GameState.tendency.career == 12 and GameState.tendency_realized == "", "three point lead is not four")
+	begin(60, 5000000)
+	LIFE.appoint("job_01", "", 1600000)
+	LIFE.commit(60, "store_case0", 0)
+	check(GameState.tendency.career == 0, "non-office work forced office specialization")
 
 
 func _second_shop() -> void:
@@ -465,6 +538,8 @@ func _career_years() -> void:
 				check(day.choices[0] != YEARS.words(key + "_take" + str(1 - route)), "identical offers " + key)
 				var before: float = GameState.money
 				LIFE.commit(start, day.id, 0)
+				var eligible := n not in [1, 2, 11, 13]
+				check(GameState.tendency.career == (4 * (y + 1) if eligible else 0), "career assignment evidence " + key)
 				check(before == GameState.money, "premature pay")
 				var duty := Vector2i(3, 6) if route == 0 else Vector2i(2, 5)
 				if route == 1 and y == 2: duty = Vector2i(2, 4)

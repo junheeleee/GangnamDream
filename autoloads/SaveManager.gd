@@ -48,6 +48,12 @@ func _wager_run_id() -> String:
 	return _wager_run
 
 
+# The slot already carries a stable per-playthrough nonce. Use a separate
+# namespace so the collection never needs wager receipts or a ledger path.
+func title_run_key() -> String:
+	return ("titles/v1/" + _wager_run_id()).sha256_text()
+
+
 func _wager_path(run := "") -> String:
 	var id := _wager_run_id() if run.is_empty() else run
 	return _slot_path(AUTOSAVE_SLOT).get_basename() + "." + id + ".wager"
@@ -167,6 +173,9 @@ func save_game(
 		"resume": resume_context.duplicate(true),
 		"metadata": metadata.duplicate(true),
 	}
+	var awards := MetaProgression.play_awards()
+	if not awards.is_empty():
+		payload["play_awards"] = awards
 	payload.merge(save_identity_fields(), true)
 	var saved := _write_save_payload(_slot_path(slot), payload, slot)
 	save_completed.emit(saved, slot)
@@ -210,6 +219,7 @@ func load_game(slot: int) -> bool:
 	var state := migrate_narrative_rhythm_state(
 			state_value, int(parsed.get("narrative_rhythm_version", 0)))
 	GameState.load_from_dict(state)
+	MetaProgression.restore_play_awards(parsed.get("play_awards"))
 	GameState.pending_story_queue.clear()
 	GameState.story_return_scene = ""
 	GameState.returning_from_story = false

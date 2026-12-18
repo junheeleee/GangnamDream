@@ -20,18 +20,18 @@
   {
     "id": "arc_jiyeon_father_records",
     "title": "A Name in the Records",
-    "description": "He sat across from Han Jiyeon.\nHer father's company came up. HanPD Construction.\n\nMinjun already knows that name. The guarantee-fraud case that destroyed his father — at the bottom of that article from back then, in the list of associated firms, that name was there.\nThe home Jiyeon had lived in her whole life, the floor beneath her comfort — that name was in it.\n\nJiyeon knows nothing. She just thinks it's her dad's company.\n\nHe could tell her. Or he could swallow it.",
+    "description": "At the café, Jiyeon mentioned her father’s company. HanPD Construction.\n\nMinjun remembered where he’d seen that name. It was in an article about the guarantee scam his father had fallen victim to. HanPD Construction was on the list of companies at the bottom.\n\nJiyeon sipped her coffee and waited for him to say something.\n\nHad she read the article too?",
     "description_if_known": {
-      "warned_about_jiyeon": "He sat across from Han Jiyeon.\nHer father's company came up. HanPD Construction.\nWhen he’d asked Sangchul what was wrong, the man had paused over that name. Jiyeon said it without a hitch.\n\nMinjun already knows that name. The guarantee-fraud case that destroyed his father — at the bottom of that article from back then, in the list of associated firms, that name was there.\nThe home Jiyeon had lived in her whole life, the floor beneath her comfort — that name was in it.\n\nJiyeon knows nothing. She just thinks it's her dad's company.\n\nHe could tell her. Or he could swallow it."
+      "warned_about_jiyeon": "At the café, Jiyeon mentioned her father’s company. HanPD Construction.\n\nWhen Minjun had asked Sangchul what was wrong, he’d paused over that name. Jiyeon said it without hesitation.\n\nHanPD Construction was on the list of companies at the bottom of an article about the guarantee scam that had cost Minjun’s father so much. Minjun had read that part over and over.\n\nHad Jiyeon read it too?"
     },
     "choices": [
       {
-        "text": "\"Your father's company... it's tangled up with what happened to mine.\" (He told her)",
-        "result_text": "The color drained from Jiyeon's face.\n\"...What are you saying.\"\n\nMinjun told her about the article, the list, his father's name. Jiyeon was silent for a long time.\n\n\"I... I thought it was just my dad's company.\"\n\nShe was different after that day. The face of someone looking down at the ground beneath her feet for the first time.\nComfort isn't a crime — but now she knows where hers came from."
+        "text": "“Your dad’s company is mentioned in the article about what happened to my father.”",
+        "result_text": "Jiyeon’s smile faded.\n“What do you mean?”\n\nMinjun found the article and passed her his phone. She scrolled down to the list of companies, then back to the top.\n\n“Can you send me this article, too?”\n\nBy the time Minjun finished his coffee, Jiyeon was reading the article again from the beginning."
       },
       {
-        "text": "(He didn't tell her. This is mine to carry.)",
-        "result_text": "Minjun just drank his coffee.\n\nHe didn't know if he had the right to shake the ground Jiyeon had stood on her whole life.\nOr maybe — he just didn't want to be that kind of man in front of her.\n\nOn the way home he thought of his father. His father, too, had probably fallen inside someone's silence.\nMinjun pushed the thought away."
+        "text": "Keep the article to himself",
+        "result_text": "Minjun took a sip of coffee. He put the cup down and sat there in silence until Jiyeon asked,\n\n“Has it gone cold?”\n\nHe nodded. On the way home he opened the article again. All he’d wanted to ask her was, Have you seen this before?"
       }
     ]
   }

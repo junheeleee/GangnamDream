@@ -252,21 +252,21 @@
     "scope": "current_worktree_full_and_legacy_profiles",
     "ko_event_files": 127,
     "en_event_files": 127,
-    "ko_events": 1860,
-    "en_events": 1860,
-    "event_ids_sha256": "f567cf79261fc2a45326e910f988e47f192f289642ac25c9767468fb573696cb",
-    "shipping_ko_events": 1790,
-    "shipping_en_events": 1790,
-    "shipping_event_ids_sha256": "03cbf0e2ad2c7774fa19e2d3581ac755b716b8793cd5f72929e61095cde9d16c",
-    "author_only_events": 70,
-    "author_only_event_ids_sha256": "08228f1ca0d25a828fca9078f492e6aa55447958c37384f6b646138bb940df39",
+    "ko_events": 1861,
+    "en_events": 1861,
+    "event_ids_sha256": "2ee9bd2512de535b65a14464010cd5239c196459434b5ea77bfb4827dbc3f657",
+    "shipping_ko_events": 1796,
+    "shipping_en_events": 1796,
+    "shipping_event_ids_sha256": "5a1cbd8a2c704558eb4705bf1dadf1e2d7caa5b3ce46a3e7c52d08e9847a7d6a",
+    "author_only_events": 65,
+    "author_only_event_ids_sha256": "813426b77d9496cc9b99b858521c715c77d8ea13e9c9a911763b85228684e0f2",
     "ko_endings": 35,
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
-    "ending_content_sha256": "773f7fe74d79646f3de809a1663cb2c53323f63bce9df46fe8381e0514776737",
-    "active_art_assets": 469,
-    "source_raster_assets": 597,
-    "packaged_raster_assets": 589,
+    "ending_content_sha256": "fe8a805387b1361c0d386f762334dd239372ff5e72072f1ce8f0526d2f172498",
+    "active_art_assets": 470,
+    "source_raster_assets": 598,
+    "packaged_raster_assets": 590,
     "registry_external_source_raster_assets": 128,
     "registry_external_packaged_raster_assets": 120,
     "source_only_gdignored_raster_assets": 8,
@@ -588,10 +588,10 @@
         "tags": ["gambling", "addiction"],
         "tokens_ko": ["도박", "베팅", "카지노", "경마", "마권", "바카라", "블랙잭", "룰렛", "슬롯", "홀덤", "다이사이", "식보"],
         "tokens_en": ["gambl", "betting", "casino", "racetrack", "baccarat", "blackjack", "roulette", "slot machine", "hold'em", "sic bo"],
-        "expected_event_count": 141,
-        "expected_file_count": 41,
-        "expected_ids_sha256": "776e7c1ff31fb3b6b8bd0e4a64d2d78d10b46cd656e814b74dbb49e957cbe5c7",
-        "expected_content_sha256": "bf32b773dddfad6cd201536b6fe0117312513631c5772ffb6a1816547e0091c6"
+        "expected_event_count": 140,
+        "expected_file_count": 40,
+        "expected_ids_sha256": "53729d04b2b9ca9e5fa86378729776e9d9a7973db791a7b81a28ca4a3519cc44",
+        "expected_content_sha256": "028f61b1b926f088fbfeeefd3c80c55034d391fab2762b757fb80891e88afbc9"
       },
       "facts": [
         {
@@ -663,8 +663,8 @@
         "categories": [], "tags": ["romance"],
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
-        "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost", "health_sleep_debt"],
-        "expected_event_count": 127, "expected_file_count": 25, "expected_ids_sha256": "5d2a6c654313aabda718a21bd7f5c79913232015b4abec9b2cf0438778b44b1d", "expected_content_sha256": "8186e78fe2d7721ea4da6cf9d217e6be74b2fba1e8d5daa83d755a0c511c858f"
+        "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost"],
+        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "f738acdfa1d48ef62138b92d3068452abbfe92d95bae22e4f1ef80227b8c2f23"
       },
       "facts": [
         {
@@ -675,7 +675,7 @@
           "media": ["text", "visual"],
           "owner_paths": ["content/events/arc_daeun_romance.json", "content/events/arc_date_milestones.json", "content/events/arc_romance_specials.json", "assets/cg"],
           "event_ids": ["arc_daeun_first_night_decision", "arc_daeun_first_kiss_choice", "arc_jiyeon_first_kiss_choice", "arc_daeun_wedding_night_choice", "arc_jiyeon_wedding_night_choice"],
-          "evidence_tokens": ["밤의 나머지", "first_kiss"],
+          "evidence_tokens": ["그 손을 감싸 쥐자 불이 꺼졌다", "first_kiss"],
           "per_profile": {
             "retail_full": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "static_possible", "basis": "Later relationship routes can enter these registered chains."},
             "legacy_demo": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "blocked", "basis": "The 24-week demo contains introductions, not kissing/intimacy milestones."},
@@ -722,8 +722,8 @@
         "categories": [], "tags": [],
         "tokens_ko": ["폭행", "폭력", "구타", "뺨", "주먹", "피투성이", "선혈", "살해", "칼로 찔", "목을 졸", "무릎에 피", "앞바퀴를 쳤", "충돌"],
         "tokens_en": ["assault", "violence", "beaten", "slapped", "punched", "bloodied", "murder", "stabbed", "strangled", "knee was bleeding", "clipped the front wheel"],
-        "reviewed_search_noise_ids": ["arc_daeun_first_night", "arc_sangchul_confrontation", "cafe_bluff_caught", "callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
-        "expected_event_count": 14, "expected_file_count": 12, "expected_ids_sha256": "dcb3fa821f906a63fb437e8e69a42e75413d40d1d4824c03de314e61652a5fce", "expected_content_sha256": "739b9fff0b718ddd557642b16dc58abcb5e56644ea4fd143a57c70776c9bb3d3"
+        "reviewed_search_noise_ids": ["arc_sangchul_confrontation", "cafe_bluff_caught", "callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
+        "expected_event_count": 13, "expected_file_count": 11, "expected_ids_sha256": "5d6826b62ea06ac6a987c3c12b57073c5f9816750002688e3092280e59b09ee8", "expected_content_sha256": "c4db45faf9097918ebf2050aac0f761ac70f7da20c76680880c4dc443aff0e02"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 128, "expected_file_count": 45, "expected_ids_sha256": "a545c71b3df02b642c030a9d5d867f3f209e20796f01bf04429830db5cd656ce", "expected_content_sha256": "b5aebf808423c8fb2fda387a5a4f2250ec765141ae80bef99576574ba0b7490b"
+        "expected_event_count": 121, "expected_file_count": 44, "expected_ids_sha256": "4300e8be2ad04b09cd5b872a4293472634465fb5e1c337d9de29e14efc1803a5", "expected_content_sha256": "9ae59c501e79a370b44624fd00309fb4fe1fc7a910a2e82d3bf3944441a3c61c"
       },
       "facts": [
         {
@@ -819,8 +819,8 @@
         "categories": ["crime"], "tags": ["crime", "illegal"],
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
-        "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo"],
-        "expected_event_count": 73, "expected_file_count": 41, "expected_ids_sha256": "31785c6ccfdff4a01d8ca4d8059b98d62f3395b82fed14273ce8adead63d0f98", "expected_content_sha256": "be0a0cf854032bb5a52ea4e6d55b591394e26918ed47d124e9dc32af43735de7"
+        "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo", "arc_daeun_04b_future"],
+        "expected_event_count": 74, "expected_file_count": 43, "expected_ids_sha256": "fb46fae59d483f32846b6864508c1e79f9f51e1c4497c2bdd3bd522ca1bb0479", "expected_content_sha256": "a310dcc537310ad0926c6788a800b49dc9bcd1f8b404bc9ff6b1c70345b22c0d"
       },
       "facts": [
         {
@@ -877,8 +877,8 @@
         "categories": [], "tags": [],
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
-        "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "f692ff609612db79d8e8108f4791ade1ca0f110a400a4dd81b34210acf4ba6cb"
+        "reviewed_search_noise_ids": ["arc_year3_close"],
+        "expected_event_count": 78, "expected_file_count": 38, "expected_ids_sha256": "4c549735af4b7c9a2b211ee3c80068088c2a7d1aacf0534de6330b2822ccd9fb", "expected_content_sha256": "45b7a3270fee193098b1eb1b6dadb09330e88b020efb8082ec35a0660eb0afb9"
       },
       "facts": [
         {

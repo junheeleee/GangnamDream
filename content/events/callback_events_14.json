@@ -279,7 +279,7 @@
   {
     "id": "callback_lotto_5th_prize_echo",
     "title": "5등 당첨 이후",
-    "description": "로또 5등에 당첨됐던 게 한 달 전이다.\n당첨금 5천원.\n오늘 또 로또를 샀다.",
+    "description": "로또 판매점 앞에서 걸음을 늦췄다. 지난번엔 천 원짜리 한 게임이 5등에 당첨됐다.\n당첨금 5,000원이면 몇 게임을 할 수 있더라?",
     "category": "gambling",
     "rarity": "common",
     "weight": 1.0,
@@ -296,23 +296,23 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "1장만 산다. 습관이 안 되게.",
+        "text": "다음에도 한 게임이면 됐지",
         "effects": {
           "mental": 5,
           "intelligence": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "1장을 샀다.\n5천원이 1천원 이익을 불렀다."
+        "result_text": "또 사더라도 천 원까지만. 주머니에 손을 넣은 채로 가게 앞을 지나쳤다."
       },
       {
-        "text": "이번엔 더 살까",
+        "text": "5게임을 다 해 본다면?",
         "effects": {
           "mental": -5
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "5장을 샀다.\n전부 꽝이었다.\n5등 당첨이 5장을 더 사게 했다."
+        "result_text": "5게임이 다 꽝이면 5,000원이 한꺼번에 날아간다. 가게를 지나서도 머릿속으로 번호를 고르고 있었다."
       }
     ]
   },

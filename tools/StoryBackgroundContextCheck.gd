@@ -16060,7 +16060,7 @@ func _check_w174_father_call() -> bool:
 					direct += 1
 				if not await _w174_read_to_choices(W174_NUMBER):
 					return false
-				var cold_resume := int(route["root_choice"]) < 0 and decision == 0
+				var cold_resume := int(route["root_choice"]) < 0
 				if cold_resume:
 					if not await _reload_prechoice("choices", W174_NUMBER) \
 							or not _w174_surface(W174_NUMBER, true, "cold choices"):
@@ -16093,8 +16093,8 @@ func _check_w174_father_call() -> bool:
 	print("W174_FATHER_CALL_OK paths=%d remembered=%d direct=%d connected=%d missed=%d choice_v4=%d result_v4=%d ending_choices=%d" % [
 		paths, remembered, direct, connected, missed, choice_v4, result_v4, ending_choices])
 	return paths == 30 and remembered == 10 and direct == 20 \
-		and connected == 15 and missed == 15 and choice_v4 == 5 \
-		and result_v4 == 5 and ending_choices == 30
+		and connected == 15 and missed == 15 and choice_v4 == 10 \
+		and result_v4 == 10 and ending_choices == 30
 
 func _missed_contact_direct(event_id: String, home: String = "") -> bool:
 	var event: Dictionary = _story.get("_current")
@@ -16378,15 +16378,27 @@ func _w174_surface(event_id: String, overlay: bool, label: String) -> bool:
 					or not portrait.visible or not bool(_story.get("_portrait_remote_inset")):
 				return _w174_surface_fail(label, "remote memory contract")
 		W174_NUMBER:
+			var called := bool(_story.get("_pending_after_result")) and int(_story.get("_pending_result_choice_index")) == 0
 			if presentation.get("channel") != "phone" or presentation.get("state") != "dialing" \
-					or not badge.visible or portrait.visible:
-				return _w174_surface_fail(label, "dialing contract")
+					or badge.visible != called or portrait.visible:
+				return _w174_surface_fail(label, "call only after dialing")
+			var source := int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index"))))
+			var expected := ""
+			if called:
+				expected = str(_story.call("_tr", "연결 중", "CALLING")) if source < 2 \
+					else str(_story.call("_tr", "통화 중", "VOICE CALL"))
+			if (_story.get("_communication_label") as Label).text != expected:
+				return _w174_surface_fail(label, "ringing before answer")
 		W174_ANSWERED:
 			if presentation.get("channel") != "phone" or presentation.get("state") != "connected" \
 					or not badge.visible or not portrait.visible or bool(_story.get("_portrait_remote_inset")):
 				return _w174_surface_fail(label, "connected local-portrait contract")
 		W174_MISSED:
-			if badge.visible or not portrait.visible:
+			# StoryMode hides unstaged Minjun portraits on narrated pages.
+			# No call took place, including during the direct continuation.
+			if badge.visible or portrait.visible or (_story.get("_name_panel") as Control).visible \
+					or presentation.get("channel", "narration") != "narration" \
+					or _story.call("_resolved_story_surface_portrait_id") != "player_tired":
 				return _w174_surface_fail(label, "missed-call narration contract")
 	return true
 
@@ -16398,6 +16410,16 @@ func _w174_public_state() -> Dictionary:
 	var state: Dictionary = GameState.serialize().duplicate(true)
 	var flags: Dictionary = state.get("flags", {}).duplicate(true)
 	flags.erase(FULL_STORY_FLOW.STATE_KEY)
+	if GameState.turn == 174 and flags.get("last_story_sting_month") == 43:
+		flags.erase("last_story_sting_month") # The number scene plays a cold sting.
+	# A result can promote the same train still from 0 to 1. Only exact
+	# still records are presentation metadata. Keep all other flags in the diff.
+	var cuts: Dictionary = flags.get("later_year_memory_cuts", {}).get("4", {})
+	for id: String in W174_SOURCE_COUNTS:
+		var cut: Variant = cuts.get(id)
+		if cut is Dictionary and cut.size() == 2 and cut.get("path") == W174_KTX_PATH \
+				and (cut.get("priority") == 0 or cut.get("priority") == 1):
+			cuts.erase(id)
 	# Scene visitation/read-series metadata is allowed to advance when the
 	# follow-on opens. Expression choices must instead preserve the actual run:
 	# economy/stats, authored flags and receipts, AP ownership, relationships,
@@ -18022,10 +18044,23 @@ func _check_year_three_workday() -> bool:
 					return false
 	return _failures == 0
 
+func _same_dinner_holdings(before: Dictionary, restored: bool) -> bool:
+	# JSON decodes whole won as floats. Keep every key, quantity and price exact.
+	if not restored or before.is_empty():
+		return GameState.portfolio == before
+	var expected := before.duplicate(true)
+	for symbol in expected:
+		var position: Dictionary = GameState.portfolio.get(symbol, {})
+		var cost: Variant = position.get("cost_won")
+		if typeof(cost) not in [TYPE_INT, TYPE_FLOAT] or cost != before[symbol].cost_won:
+			return false
+		expected[symbol].cost_won = cost
+	return GameState.portfolio == expected
+
 func _check_daeun_evening() -> bool:
 	var words := {
 		"ko": ["노트북 화면", "투자 화면", "투자 화면"],
-		"en": ["his laptop screen", "an investment screen", "the trading screen"],
+		"en": ["his laptop screen", "an investment screen", "an investment screen"],
 		"ja": ["ノートパソコンの画面", "投資の画面", "投資の画面"],
 		"zh-CN": ["盯着笔记本电脑屏幕", "看着投资页面", "看着投资页面"],
 		"zh-TW": ["盯著筆電螢幕", "看投資畫面", "看投資畫面"],
@@ -18040,6 +18075,7 @@ func _check_daeun_evening() -> bool:
 				if not _prepare_full_owner_history(98, [[15, "arc_daeun_01_meet", 0],
 						[93, "arc_daeun_04b_future", 3 if romance else 0]], 300000):
 					return false
+				GameState.housing = "oneroom" if history == "sold" else "gosiwon"
 				var market := preload("res://systems/InvestmentSystem.gd").new()
 				var ok := true
 				if history != "never":
@@ -18060,6 +18096,8 @@ func _check_daeun_evening() -> bool:
 					await _wait_stable()
 				var source: Dictionary = DataRegistry.find_event(event_id)
 				var original: String = source.description_if_known.daeun_romance_started if romance else source.description
+				if GameState.housing == "gosiwon":
+					original += "\n" + preload("res://systems/YearThreeChoices.gd").line("daeun_hall")
 				var expected: String = _story.call("_fmt", original)
 				var screen: String = words[language][0]
 				if history == "holding":
@@ -18074,8 +18112,8 @@ func _check_daeun_evening() -> bool:
 					if not _m23_same_prose(_story.get("_paragraphs"), expected) or not shown.contains(screen):
 						_fail("evening text after restore=%s: %s" % [restored, shown])
 						return false
-					if GameState.portfolio != holdings or GameState.money != cash:
-						_fail("reading the dinner changed cash or holdings")
+					if not _same_dinner_holdings(holdings, restored) or GameState.money != cash:
+						_fail("dinner restore=%s cash %s -> %s holdings %s -> %s" % [restored, cash, GameState.money, holdings, GameState.portfolio])
 						return false
 					if restored:
 						print("DAEUN_EVENING_PAGE %s %s" % [_context, shown.get_slice("\n", 0)])

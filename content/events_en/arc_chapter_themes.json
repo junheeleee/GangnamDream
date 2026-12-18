@@ -632,6 +632,32 @@
       {
         "text": "Take back the request for her name and close the proposal",
         "result_text": "{name} withdrew the co-obligor proposal and got a closing confirmation with no mention of Jiyeon's name. The officer said it would not reopen at the same rate or size.\n\nJiyeon read the confirmation and closed her bag. \"I'm not going to say you did great. You lost something too, oppa.\""
+      },
+      {
+        "text": "File his own terms: 90 million won principal, 20 million won max loss, his name only",
+        "result_text": "Leaving the co-borrower line blank, {name} wrote a principal cap of 90 million won and a loss cap of 20 million won under his own name. The officer read out a filing number. Approval would come only after review.\n\nJiyeon took the receipt and touched the two figures with her finger. \"So this is where you drew the line, oppa.\" She set the copy with its empty signature line on the table without folding it and checked the time of her train to Busan."
+      }
+    ]
+  },
+  {
+    "id": "arc_y4_borrowed_name_jiyeon_document_gap",
+    "title": "The Blanks Jiyeon Saw",
+    "description": "Jiyeon came up from Busan on the first train. On {name}'s desk lay a printout of the public terms, the deal manager's summary, and his own calculation notes. She spread the three sheets side by side and looked for the lender, principal, maturity, and collateral, line by line. No single sheet listed all four.\n\n\"Oppa, where's the original? There's a line for my name, but nothing says who's lending.\" She tapped the lender line twice with the tip of her pen.\n\n{name} didn't answer. He went through the three sheets again. His finger stopped at the lender line on all three.",
+    "description_memory_if_known": {
+      "arc_y4_family_partner_jiyeon&arc_y4_family_attended_together": "At that family dinner, saying Jiyeon's name had been easy. Putting it next to a page full of blanks was something else."
+    },
+    "choices": [
+      {
+        "text": "Ask for an original that lists all four terms, and stop there",
+        "result_text": "With Jiyeon watching, {name} texted the officer. He numbered four lines, lender, principal, maturity, collateral, and wrote that nothing would move forward, no name and no signature, until the original arrived.\n\nNo reply came. Jiyeon folded the page with the empty name line in half and handed it back. \"When the original comes, we'll read it together. Until then, nothing gets written here.\""
+      },
+      {
+        "text": "Leave Jiyeon's name out and file only his own terms",
+        "result_text": "On the first line {name} wrote “No other person's name,” then sent only his own terms: a principal cap of 90 million won and a loss cap of 20 million won. A filing number came back by text. The blanks in the original papers were still blank, and he didn't know yet whether it would be approved.\n\nJiyeon read the filing number aloud once. \"Well, you've got a number. But Oppa, this doesn't fill in the blanks on their side.\" {name} nodded."
+      },
+      {
+        "text": "Take back the request for her name and close the deal window",
+        "result_text": "{name} told the officer he would not proceed, since the four terms could not be confirmed together. The line where Jiyeon's name would have gone stayed empty to the end.\n\nJiyeon squared the three sheets and slid them toward {name}. \"I know it stings. Still better than putting my name in a blank.\" She checked her ticket to Busan and shouldered her bag."
       }
     ]
   },

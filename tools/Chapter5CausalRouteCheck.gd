@@ -1231,15 +1231,16 @@ func _check_w219_decision_audio_alignment() -> void:
 			GameState.chapter5_causal_state = state.duplicate(true)
 			var resolved: Dictionary = story.call("_chapter5_causal_event_with_reads", raw_event)
 			var description := str(resolved.get("description", ""))
+			# W217 회상, 마감 시각, 상철, 재혁, 다은, 민준의 이체 화면 순서다.
 			var sources := description.split("\n\n")
 			var source_indices := _rendered_source_indices(story, description)
 			_expect(not resolved.is_empty() and description == _expected_read_description(raw_event, state) \
-				and sources.size() == 5 and source_indices == [0, 1, 2, 3, 4] \
+				and sources.size() == 6 and source_indices == [0, 1, 2, 3, 4, 5] \
 				and sources[0] == str((rows[0] as Array)[meeting_choice]).strip_edges() \
 				and str(resolved.get("background", "")) == "meeting_night" \
 				and str(resolved.get("portrait", "")).is_empty() and str(resolved.get("cg", "")) == cg_id \
 				and _same(resolved.get("choices", []), raw_event.get("choices", [])),
-				"%s W219 receipt%d changed its selected prefix, five sources or ensemble choices" % [language, meeting_choice])
+				"%s W219 receipt%d changed its selected prefix, six sources or ensemble choices" % [language, meeting_choice])
 			var choices: Array = resolved.get("choices", [])
 			var result_sources: Array = []
 			_expect(choices.size() == 3, "%s W219 lost its three authored choices" % language)

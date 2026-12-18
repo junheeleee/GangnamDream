@@ -40,6 +40,19 @@ static func scene_opening(id: String, original: String) -> String:
 		return line("sns_open")
 	if id == SHIFT and int(GameState.flags.get("casino_shift_travel_week", -1)) == 4:
 		return line("journey_echo") + "\n\n" + original
+	if id == "health_sleep_debt":
+		# A band warning and a crisis can put the same scene in adjacent weeks.
+		# Read the latest prior answer, even after resuming an older save.
+		for i in range(GameState.event_log.size() - 1, -1, -1):
+			var row: Dictionary = GameState.event_log[i]
+			if row.get("event_id") != id:
+				continue
+			var week = row.get("turn")
+			if not (week is int or week is float) or week < 1 or week >= GameState.turn or int(week) != week:
+				continue
+			if row.get("choice_index") == 0: return line("sleep_again")
+			if row.get("choice_index") == 1: return line("coffee_again")
+			return original
 	if id in ["health_exercise_choice", "health_checkup_reminder"]:
 		for entry in GameState.event_log:
 			if int(entry.get("turn", -1)) == GameState.turn - 1 and entry.get("event_id") == "health_sleep_debt":

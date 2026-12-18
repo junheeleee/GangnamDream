@@ -122,6 +122,17 @@ func _epilogue(pid: String, key: String) -> void:
 	_expect(DATE.epilogue(pid)==DATE.t(key) and has_echo,"missing epilogue "+key)
 
 
+func _check_portrait(ui: VIEW, tag: String) -> void:
+	var image:=ui.art.texture
+	if image==null:
+		_expect(false,"missing portrait "+tag)
+		return
+	var height:=minf(ui.art.size.y,ui.art.size.x*image.get_height()/image.get_width())
+	var bottom:=ui.art.position.y+(ui.art.size.y+height)/2.0
+	var caption:=ui.legend.get_parent() as PanelContainer
+	_expect(bottom>=caption.position.y and bottom<caption.get_rect().end.y,"floating portrait "+tag)
+
+
 func _show(node: Node, tag: String) -> void:
 	if LocaleManager.language=="ko" or (LocaleManager.language=="en" and tag.ends_with("play")):
 		await _view(node,tag)
@@ -174,6 +185,7 @@ func _run_date(lang: String, pid: String) -> void:
 			return
 		var ui: VIEW=fair.get_child(0)
 		await _show(room,tag+"intro")
+		_check_portrait(ui,tag+"intro")
 		if i%2: await _tap_pad(JOY_BUTTON_DPAD_DOWN)
 		await _tap_pad(JOY_BUTTON_A)
 		if ui.page!="play":
@@ -211,11 +223,13 @@ func _run_date(lang: String, pid: String) -> void:
 		if i==1:
 			ui.buttons.gift.pressed.emit()
 			await _show(room,tag+"gift")
+			_check_portrait(ui,tag+"gift")
 			var item:=WALLET.styles(pid)[7]
 			ui.buttons[item].pressed.emit()
 			_expect(ui.gift==item and not WALLET.owned(pid,item),"preview")
 			ui.buttons.confirm.pressed.emit()
 			await _show(room,tag+"claimed")
+			_check_portrait(ui,tag+"claimed")
 			ui.buttons.wear.pressed.emit()
 			_expect(WALLET.selected(pid)==item and not ui.buttons.has("gift"),"wear")
 		if i==3:
@@ -224,9 +238,14 @@ func _run_date(lang: String, pid: String) -> void:
 			for month in 6:
 				ui.buttons[str(month)].pressed.emit()
 				_expect(ui.art.texture!=null and not ui.buttons[str(month)].disabled,"album")
+				var row:=DATE.drawing(pid,month)
+				var header: String=ui.column.get_child(0).text
+				_expect(ui.has_node("SketchMap") and header.begins_with(BOOK.date(row.at)) and header.contains(CITY.line(CITY.IDS[row.place])),"sketch date/place")
 				await _show(room,tag+"album"+str(month))
 			await _tap_pad(JOY_BUTTON_B)
 			_expect(ui.page=="result" and ui.buttons.album.has_focus(),"album focus")
+			var restored: String=ui.column.get_child(0).text
+			_expect(not ui.has_node("SketchMap") and restored.begins_with(room.stamp) and restored.contains(CITY.line(CITY.IDS[i])),"lost live date/place")
 		await _tap_pad(JOY_BUTTON_B)
 		_expect(ui.page=="intro" and ui.buttons.has("again"),"monthly replay")
 		await _show(room,tag+"repeat")

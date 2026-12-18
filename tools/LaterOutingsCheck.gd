@@ -3,6 +3,7 @@ extends "res://tools/FullGameRuntimeTrace.gd"
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const OUT := preload("res://systems/LaterOutings.gd")
 const MENU := preload("res://scenes/ui/FreeActivities.gd")
+const CLICK_GUARD := preload("res://scenes/ui/ChoiceClickGuard.gd")
 const CASES := [
 	["fees", 54, "arc_y2_sangchul_source_review", 0],
 	["coffee", 85, "arc_jiyeon_03_offer", 1],
@@ -15,11 +16,17 @@ const CASES := [
 ]
 var story: Control
 var directory := OS.get_environment("LATER_OUTINGS_EVIDENCE")
+var base_path := OS.get_environment("LATER_OUTINGS_BASE")
 var lang := OS.get_environment("LATER_OUTINGS_LANGUAGE")
 var pad := false
 
 func _ready() -> void:
-	if not OS.get_user_data_dir().get_file().begins_with("GangnamDream_StoryNameplateQA_") or directory.is_empty():
+	if not OS.get_user_data_dir().get_file().begins_with("GangnamDream_StoryNameplateQA_"):
+		push_error("LaterOutingsCheck requires the isolated QA bootstrap")
+		get_tree().quit(2)
+		return
+	if directory.is_empty() or base_path.is_empty() or not FileAccess.file_exists(base_path):
+		push_error("Set LATER_OUTINGS_EVIDENCE and LATER_OUTINGS_BASE (completed year-one save)")
 		get_tree().quit(2)
 		return
 	if lang.is_empty():
@@ -56,13 +63,34 @@ func _drop() -> void:
 	await get_tree().process_frame
 
 
-func _pad(button: JoyButton) -> void:
+func _pad(button: JoyButton, hold_seconds := 0.0) -> void:
 	for down in [true, false]:
 		var event := InputEventJoypadButton.new()
 		event.button_index = button
 		event.pressed = down
 		Input.parse_input_event(event)
 		await get_tree().process_frame
+		if down and hold_seconds > 0.0:
+			await get_tree().create_timer(hold_seconds + 0.1).timeout
+
+
+func _answer(index: int) -> void:
+	# Repeated confirm presses extend the live dialogue guard. Let the
+	# original burst expire, then query the buttons on the settled screen.
+	await get_tree().create_timer(CLICK_GUARD.CONFIRM_PAUSE_SECONDS).timeout
+	await get_tree().process_frame
+	if not story._showing_choices:
+		return
+	for button in _visible_choice_buttons(story):
+		if int(button.get_meta("choice_index")) != index:
+			continue
+		if pad:
+			button.grab_focus()
+			if button.has_focus():
+				await _pad(JOY_BUTTON_A, float(button.get_meta("hold_choice_seconds", 0.0)))
+		else:
+			await _activate_button(button)
+		return
 
 
 func _press(button: Button) -> void:
@@ -116,7 +144,7 @@ func _case(row: Array) -> bool:
 	var id := str(row[2])
 	SaveManager.clear_loaded_resume_context()
 	GameState.start_new_game()
-	var base: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("LATER_OUTINGS_BASE")))
+	var base: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(base_path))
 	GameState.load_from_dict(base.state)
 	while GameState.turn < int(row[1]):
 		var previous := int(GameState.turn)
@@ -136,21 +164,43 @@ func _case(row: Array) -> bool:
 	if key == "soup":
 		GameState.flags["hyunsu_reconnected"] = true
 	await _fixture(id)
+	var restored_coffee := false
+	var saw_message := false
+	var saw_thought := false
 	for frame in 600:
+		if key == "ticket" and not story._showing_choices:
+			var source: int = story._story_source_paragraph_index(story._para_index)
+			if source == 1 and story._name_panel.visible:
+				saw_message = story._name_tag.text == ImageRegistry.get_person_info("jiyeon_normal").name
+			if source == story._thought_source and story._name_panel.visible:
+				saw_thought = story._name_tag.text.ends_with(story.MINJUN_THOUGHTS.data.label[lang])
 		if story._available_outing() == key and story.can_manual_save_story() and not story._typing:
 			break
 		if is_instance_valid(story._interaction_beat):
 			await _drive_story_beat(story._interaction_beat)
 		elif story._showing_choices and int(row[3]) >= 0:
-			for button in _visible_choice_buttons(story):
-				if button.get_meta("choice_index") == row[3]:
-					await _activate_button(button)
-					break
+			if key == "coffee" and not restored_coffee:
+				# A restored choice is on the final thought, not one page past it.
+				if not await _save_and_resume(id):
+					return false
+				restored_coffee = true
+				story._set_story_language("ko" if lang == "en" else "en")
+				if story._name_panel.visible:
+					return false
+				story._set_story_language(lang)
+			await _answer(int(row[3]))
 		elif not story._showing_choices and not story._transitioning and not story._story_scene_transition_active:
 			await _send_key(KEY_ENTER)
 		await get_tree().create_timer(0.025).timeout
 	if story._available_outing() != key:
 		print("MISSING ", story._current.get("id"), " choice=",story._showing_choices," post=",story._pending_after_result," idx=",story._pending_result_choice_index)
+		return false
+	if key == "ticket" and not (saw_message and saw_thought):
+		print("Missing incoming message or inner voice ",saw_message," ",saw_thought)
+		return false
+	if key == "coffee" and (not restored_coffee or not story._name_panel.visible \
+			or story._name_tag.text != ImageRegistry.get_person_info("jiyeon_warm").name):
+		print("Wrong café identity after choice restore ",story._name_tag.text)
 		return false
 	var context: Dictionary = story.build_save_resume_context()
 	if context.is_empty() or not SaveManager.save_game(1, context):
@@ -201,9 +251,10 @@ func _case(row: Array) -> bool:
 		return false
 	print("RELOAD ", key, " ", end, " cash=", cash)
 	for acted in [false, true]:
-		if not await _follow(row, acted):
-			print("FOLLOW FAILED ", key, " acted=", acted)
-			return false
+		for answer in (3 if key == "ticket" else 1):
+			if not await _follow(row, acted, answer):
+				print("FOLLOW FAILED ", key, " acted=", acted, " answer=",answer)
+				return false
 	return true
 
 func _resume_open(key: String) -> bool:
@@ -220,16 +271,91 @@ func _pick(idx: int) -> bool:
 		if is_instance_valid(story._interaction_beat):
 			await _drive_story_beat(story._interaction_beat)
 		elif story._showing_choices:
-			for button in _visible_choice_buttons(story):
-				if int(button.get_meta("choice_index")) == idx:
-					await _activate_button(button)
-					break
+			await _answer(idx)
 		elif not story._transitioning and not story._story_scene_transition_active:
 			await _send_key(KEY_ENTER)
 		await get_tree().create_timer(0.025).timeout
 	return false
 
-func _follow(row: Array, acted: bool) -> bool:
+func _save_and_resume(id: String) -> bool:
+	for frame in 180:
+		if story.can_manual_save_story() and not story._typing:
+			break
+		await get_tree().process_frame
+	var context: Dictionary = story.build_save_resume_context()
+	if context.is_empty() or not SaveManager.save_game(2, context):
+		return false
+	await _drop()
+	if not SaveManager.load_game(2):
+		return false
+	await _fixture(id)
+	return true
+
+
+func _departure_line(at_station: bool, answer: int) -> bool:
+	if not story._pending_after_result or story._pending_result_choice_index != answer:
+		return false
+	if story._current_presentation.get("channel") != ("in_person" if at_station else "message") \
+			or story._portrait_remote_inset == at_station or story._communication_badge.visible == at_station:
+		return false
+	var source: int = story._story_source_paragraph_index(story._para_index)
+	if at_station or source > 0:
+		return not story._name_panel.visible
+	return story._name_panel.visible and story._name_tag.text == LocaleManager.localize_player_name(GameState.player_name)
+
+
+func _verify_departure(acted: bool, answer: int) -> bool:
+	if not _departure_line(acted, answer):
+		return false
+	if not await _save_and_resume(OUT.JIYEON_DEPARTURE) or not _departure_line(acted, answer):
+		return false
+	for locale in ["ko" if lang == "en" else "en", lang]:
+		story._set_story_language(locale)
+		await get_tree().process_frame
+		if LocaleManager.language != locale or not _departure_line(acted, answer):
+			return false
+	if not acted:
+		# The reply and subsequent narration must not inherit the sender's name.
+		for frame in 80:
+			if story._story_source_paragraph_index(story._para_index) == 2:
+				return _departure_line(false, answer)
+			await _send_key(KEY_ENTER)
+			await get_tree().create_timer(0.05).timeout
+			if not _departure_line(false, answer):
+				return false
+		return false
+	return true
+
+
+func _at_home_after_pitch() -> bool:
+	return story._is_m27_pitch_home_result() and not story._current_uses_cg \
+		and story._event_background_id == story._resolve_story_background_id("current_housing") \
+		and not story._portrait_frame.visible and not story._name_panel.visible
+
+
+func _verify_pitch_cut(tag: String) -> bool:
+	var cut: int = story._result_location_cut_page
+	if cut < 1 or story._is_m27_pitch_home_result() or not story._current_uses_cg:
+		return false
+	for frame in 80:
+		if story._para_index >= cut:
+			break
+		await _send_key(KEY_ENTER)
+		await get_tree().create_timer(0.05).timeout
+	if story._para_index != cut or not _at_home_after_pitch():
+		return false
+	await _capture(tag + "-home")
+	if not await _save_and_resume("arc_jaehyuk_03_pitch") or not _at_home_after_pitch():
+		return false
+	for locale in ["ko" if lang == "en" else "en", lang]:
+		story._set_story_language(locale)
+		await get_tree().process_frame
+		if LocaleManager.language != locale or not _at_home_after_pitch():
+			return false
+	return true
+
+
+func _follow(row: Array, acted: bool, answer: int) -> bool:
 	var key := str(row[0])
 	var filename := key + ("-after.json" if acted else "-before.json")
 	var slot := 0 if acted else 1
@@ -239,15 +365,18 @@ func _follow(row: Array, acted: bool) -> bool:
 	var suffix := "-acted" if acted else "-skipped"
 	if key in ["ticket", "pitch"]:
 		await _fixture(id)
-		var idx := 0 if key == "ticket" else 2
+		var idx := answer if key == "ticket" else 2
 		if not await _pick(idx):
 			return false
-		if key == "ticket" and (story._current_presentation.get("channel") == "in_person") != acted:
-			return false
 		var result_text := _runtime_story_pages(story)
-		var expected := OUT.line("gate_text_0" if key == "ticket" else "pitch_home")
+		var expected := OUT.line("gate_text_" + str(answer) if key == "ticket" else "pitch_home")
 		print("FOLLOW ",key,suffix," ",result_text)
-		await _capture(key + suffix)
+		await _capture(key + suffix + ("" if answer == 0 else str(answer)))
+		if key == "ticket" and not await _verify_departure(acted, answer):
+			return false
+		if key == "pitch" and not await _verify_pitch_cut(key + suffix):
+			print("Pitch cut failed page=",story._para_index," cut=",story._result_location_cut_page," background=",story._event_background_id)
+			return false
 		await _drop()
 		return result_text.contains(expected) == acted
 	if key == "clinic":

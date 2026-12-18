@@ -522,19 +522,19 @@
   {
     "id": "arc_daeun_money_gap",
     "title": "What Daeun Doesn't Know",
-    "description": "Daeun tried to pay for the coffee.\n\n{name} paid first. At that moment, the charge for the coffee popped up on his phone as a card alert.\n\nDaeun didn't notice. {name} quickly turned off the screen.\n\nCould he show this person his bank account someday? It doesn't feel like they're at that stage yet.",
+    "description": "Daeun reached for her wallet, but {name} handed over his card first.\n\nThe payment notification showed the price of two coffees and, just below it, his bank balance. As she leaned over to put down the buzzer, he turned off the screen.\n\n“I didn’t look.” Daeun set the buzzer at the edge of the table.\n\n“Oh, I don’t mind if you see it…”\n\nEven as he said it, {name} laid his phone face down.",
     "choices": [
       {
-        "text": "Change the subject",
-        "result_text": "Daeun said, \"I'll buy the coffee next time.\" {name} smiled and said \"Sure.\" It wasn't a lie, but it left a feeling like something was hidden."
+        "text": "“Daeun, do you take syrup in your coffee?”",
+        "result_text": "“No. The next coffee’s on me.”\n\nDaeun got up to fetch their drinks. She left a packet of syrup next to his cup."
       },
       {
-        "text": "\"Money has been on my mind a lot lately.\"",
-        "result_text": "“What’s been on your mind?” Daeun asked.\n“What I’m going to do next,” {name} said.\nThey left it there. He hadn’t given her a single figure, but it felt like he’d told her something."
+        "text": "“Money’s been on my mind. I keep checking my balance.”",
+        "result_text": "“Even when you’re buying coffee?”\n\n{name} nodded. “I checked before bed last night. Then I checked again when I woke up.”\n\nDaeun asked, “Had anything changed overnight?”\n\n“No.”\n\nThey both laughed. She didn’t ask how much was in the account."
       },
       {
-        "text": "Tell her how much I've saved",
-        "result_text": "{name} told her the amount. Daeun was quiet for a while. “That's a lot.”\n\n“I've got a long way to go.” He'd answered too quickly."
+        "text": "Tell Daeun my bank balance.",
+        "result_text": "{name} told her the balance he’d just seen, down to the last won.\n\n“You know it down to the last digit?”\n\n“I look at it every day.”\n\nHis palms were damp. Daeun sat beside him until the buzzer went off.\n\n“Thank you for telling me.”"
       }
     ]
   },
@@ -877,54 +877,54 @@
   {
     "id": "arc_final_year_start",
     "title": "The Morning After",
-    "description": "The morning after the reckoning, the calculator and notebook remained open on the desk.\n\nThe figures were unchanged.\n\nBefore starting the day, he opened a blank page. On the first line, he wrote how much he was still willing to put at stake.",
+    "description": "The morning after he went over his accounts, the first thing {name} looked at was the notebook on his desk.\n\nHe was about to key in last night’s figures again. He pushed the calculator aside.\n\nHe turned to a fresh page and wrote the date. What needed deciding today?",
     "description_if_known": {
-      "final_year_resolve": "The morning after the reckoning, the notebook cover still seemed solid against {name}'s palm.\n\nThe night before, he had decided not to erase a single page between 500,000 won and today's figure.\n\nIn the morning light, he opened a blank page. On the first line, he wrote the size of choice he could carry to the end.",
-      "final_year_realistic": "The morning after the reckoning, the plan file was on the screen, stamped with the new save time.\n\nLowering the expected rate of return and entering his actual expenses had reduced his chance of reaching the goal. But for the first time he could see where the plan might go wrong. The numbers offered no comfort, which made them useful.\n\n{name} opened a blank page. Now he had to write down how much he could risk in the year he had left.",
-      "final_year_open": "The morning after the reckoning, {name} remembered the calculator display fading in the dark.\n\nHe had not forced an answer. He had admitted only that the largest turns of the past four years had come from beyond the calculation.\n\n{name} opened a blank page. Even without writing the ending in advance, he still had to decide what to put at stake today."
+      "final_year_resolve": "When he woke, he thought again of the name he had seen in the notebook last night.\n\nHe was glad he had kept all four years. {name} found the name again and folded down the corner of the page.\n\nOn a new page he wrote the date and left plenty of space beside the column for amounts. This time he wanted room to say what the money was for.",
+      "final_year_realistic": "The next morning {name} opened the file he had saved last night. Beside food costs he had written “Compare next month.”\n\nMeals looked like the easiest place to cut back. Halfway through working out how much to save on each meal, he wondered what to have for breakfast.\n\nHe checked the fridge and came back. He dated a page in his planner and drew three boxes for breakfast, lunch and dinner.",
+      "final_year_open": "As soon as he woke, he did the multiplication he had left unfinished last night. Adding up all twelve months gave him the same answer.\n\n{name} buried his face in the pillow and laughed a little. Last night he had thought that if he just got up and checked, he would know what to do.\n\nAt his desk he opened his planner. He started to unfold the calendar through December, then folded it back to show just this week. He circled today."
     },
     "description_memory_if_known": {
-      "arc_year_three_crossroads_seen&never_stop": "He remembered choosing not to change his plan at the crosswalk. On this blank page, he had to decide again whether to follow that choice today.",
-      "arc_year_three_crossroads_seen&pivoted_to_safe": "At the crosswalk, he had chosen to change direction. What had improved since then was a separate question to check. Writing down what to protect today meant looking again at that earlier choice.",
-      "arc_year_three_crossroads_seen&plays_hand": "At the crosswalk, he had listed money, skills, and people to contact under separate headings. Before carrying those entries onto this blank page, he had to check whether they still held true today."
+      "arc_year_three_crossroads_seen&never_stop": "In Gangnam he had let one green light pass and crossed on the next. He had decided to stick to the plan. {name} paused before copying today’s tasks. He could still picture the spot where he had stood alone after everyone else had crossed.",
+      "arc_year_three_crossroads_seen&pivoted_to_safe": "He took out the plan he had scaled back at the crossing in Gangnam. The old words still showed through. {name} tried fitting the smaller task, the one he had marked with a question mark, into today’s schedule. There was time left for dinner.",
+      "arc_year_three_crossroads_seen&plays_hand": "He unfolded the list he had tucked into his wallet at the crossing in Gangnam. Money, skills, people to call. {name} set his phone next to that last heading and scrolled through his call history. Who had he been calling first lately?"
     },
     "choices": [
       {
-        "text": "List everything I can put at stake",
-        "result_text": "He listed his cash, what he could sell and the people he could ask. He started to write a phone number beside the last name, then closed the notebook."
+        "text": "List the money on hand and who to ask for help",
+        "result_text": "He listed his remaining cash, anything he could sell and the people he could turn to in a pinch. At the bottom he wrote his own name.\n\nBefore {name} wrote down how much to ask for, he worked out how much he could pay back if things went wrong."
       },
       {
-        "text": "Decide what to protect first",
-        "result_text": "He marked the money he would not touch, the calls he would not postpone, and the sleep he would not cut further. The plan grew smaller when only choices inside those lines remained.\n\n{name} felt relief and regret at once. He saved the file without erasing either."
+        "text": "Set aside living expenses and time to sleep first",
+        "result_text": "He entered the money he would keep for living expenses and the minimum hours of sleep he needed each night. He marked the people he didn’t want to put off calling.\n\nEven after trimming his schedule, he was an hour short. {name} considered sleeping less, then picked a task that could wait until tomorrow. He changed the date and saved the file."
       },
       {
-        "text": "Do not move today",
-        "result_text": "He left today's space blank. Tomorrow's was empty too. {name} shut the laptop and went out."
+        "text": "Leave the decision for another day",
+        "result_text": "{name} opened this year’s plan on his laptop. Next to today’s date he typed “Decide tomorrow,” then deleted it.\n\nHe saved it with the cell still blank, closed his laptop and went out."
       }
     ]
   },
   {
     "id": "arc_endgame_sixmonths",
     "title": "The Final Year's Second Half",
-    "description": "The final year was in its second half. {name} moved between a nighttime photo of Gangnam, the total assets on his phone, and the price of an apartment listing. He knew the exact shortfall now. It looked smaller than it had when unknown, and far more cruel.\n\nUntil now, every choice had led into another month. Now there were few months left to recover from one loss, few seasons in which to call the people he had postponed. How he spent the end would remain as clearly as the result.\n\nWhen the screen went dark, his face overlapped the light in the room. Numbers might decide the ending. They did not have to decide the shape of the time still left.",
+    "description": "{name} was scrolling through an apartment listing in Gangnam when he stopped at the kitchen. There was a shelf under the counter just for the rice cooker.\n\nHe used to go straight to the view from the living room.\n\nHe put the asking price next to what he had now. Below that he started listing the months left in the year. He was already at December.",
     "choices": [
       {
-        "text": "Leave the stop line blank and save a high-risk plan",
-        "result_text": "He filled in the money he would use and the loss he would accept. At the last line, \"Stop here,\" the pen hovered for a long time. {name} left it blank and pressed save. His hand shook, but he pressed it.\n\nWhen he reopened the saved plan, the one empty line sat white at the bottom of the screen. {name} turned the phone facedown without touching it.\n\nHis fingertips were still shaking. For the days he had left, the plan still didn't say when he'd stop."
+        "text": "Plan a big bet and leave the stopping point blank.",
+        "result_text": "{name} wrote down how much he’d put at stake. It was easy to fill in what he stood to win, too.\n\n“How much would I have to lose before I stopped?”\n\nPutting down a figure made it sound as though he was fine with losing that much. He backspaced through the digits one by one.\n\n{name} left the question in place and tapped Save. When he opened the plan again, it was the only line without an answer."
       },
       {
-        "text": "He ran the numbers again. This, too, was an ending.",
-        "result_text": "{name} calculated everything again from the beginning, separating what he could still reach from what he could not afford to lose. A life did not end without 3 billion won. He stared at that sentence until it no longer sounded like an excuse for defeat.\n\nHe erased the reckless cells and kept a plan he could honor. The goal remained, but he would not let it speak for his entire life.\n\nWhen he saved the file, the screen stamped a time onto the final plan."
+        "text": "Work out what’s left to save after living expenses.",
+        "result_text": "{name} entered his expenses for the rest of the year. He could put more away if he spent a little less on food.\n\nHe worked out what he’d have to save each day. Treating someone to dinner would mean cutting back for days.\n\nHe put the food money back. At the bottom he typed “My treat” and set aside enough for two to eat together.\n\nHis savings estimate fell by that much. This time he saved the plan with the lower figure."
       },
       {
-        "text": "He turned off the phone and opened the window.",
-        "result_text": "{name} shut down the phone and opened the window. Seoul's night wind displaced the heated air in the room. Headlights flowed in the distance; someone passed laughing in the alley below.\n\nHe rested his fingertips on the cool edge of the window frame. The wind lifted his shirt sleeve, then let it fall. {name} kept his arm there for the next gust.\n\nFor a while he calculated nothing. He stood at the window until the laughter faded down the alley."
+        "text": "Put the phone down for tonight and open the window.",
+        "result_text": "{name} put down his phone and opened the window. Somewhere outside, people were laughing.\n\nOne of them finally caught their breath and tried to speak. They started laughing again before they could get a word out.\n\nWhat was so funny?\n\n{name} laughed along. He never did find out what the joke was. Even after he shut the window, he kept breaking into a grin."
       }
     ],
     "description_if_known": {
-      "final_year_all_in": "The final year was in its second half. With a nighttime photo of Gangnam open on his phone, {name} moved between his total assets and apartment prices. He knew the exact shortfall now.\n\nWhen the final year began, he had listed the cards, the cash, and the names he could still call on one page. He had written his own name at the end and checked who would pay if it failed. Whether today's balance followed that plan was a separate question. Pulling back and pushing farther both made his hand tremble.\n\nHe darkened the screen and saw his face in the glass. The time still left was no longer a test of courage, but a choice about which tremor to follow.",
-      "final_year_conservative": "The final year was in its second half. With a nighttime photo of Gangnam open on his phone, {name} moved between his total assets and apartment prices. He now knew the exact difference between his current assets and the goal.\n\nWhen the final year began, he had marked the money he would not touch, the calls he would not postpone, and the sleep he would not cut further. Keeping only choices within those lines had made the plan smaller. He opened the file now; the marked entries fitted on one screen. His finger moved to erase a line, then stopped over \"sleep.\"\n\nHe darkened the screen and saw his face in the glass. Even after rubbing his eyes, {name} kept the phone in his hand.",
-      "final_year_waiting": "The final year was in its second half. With a nighttime photo of Gangnam open on his phone, {name} moved between his total assets and apartment prices. He now knew the exact difference between his current assets and the goal.\n\nWhen the final year began, he had left one cell blank. He had not labeled whether it was for an opportunity still to come or a decision he was avoiding. He tapped that cell now, and the cursor blinked. {name} typed one character and deleted it. Only the cursor remained.\n\nHe darkened the screen and saw his face in the glass. The thumb that had begun to type stayed against the glass."
+      "final_year_all_in": "A dining table caught his eye as he scrolled through photos of a Gangnam apartment. Plenty of room for six.\n\n{name} went back to the names he’d written down early in the year, people he might ask for a loan. Beside his own name at the bottom, he’d started with how much he could pay back.\n\nHe’d love to have them all over for dinner at that table, his treat.\n\nA moment ago he’d been about to write down how much to ask each of them for.",
+      "final_year_conservative": "{name} enlarged a photo of the bedroom in a Gangnam apartment listing. Blackout curtains.\n\nWith those drawn, he could sleep in pitch darkness even at noon.\n\nHe opened his plan from the start of the year. Living expenses, hours of sleep, people to call. He remembered coming up an hour short and moving a task to the next day.\n\n{name} tapped the asking price into his phone’s calculator. His usual bedtime reminder popped up at the top of the screen.",
+      "final_year_waiting": "{name} saved a photo of the kitchen from a Gangnam apartment listing on his phone. There was no obvious spot for a rice cooker. He’d been trying to work out where he’d put his.\n\nHe opened the plan he’d made on his laptop early in the year. The cell where he’d typed “Decide tomorrow” and then deleted it was still empty.\n\n{name} tried entering today’s date. The next cell showed how many months were left.\n\nAt least he’d settled on a spot for the rice cooker."
     }
   },
   {
@@ -1055,15 +1055,15 @@
     },
     "choices": [
       {
-        "text": "He reached out first. To anyone.",
+        "text": "Call someone I haven't spoken to in a while",
         "result_text": "Scrolling through his contacts, {name} pressed a name he had not called in a long time. The other person answered after three rings. They spoke about weather, work, and getting together sometime.\n\nThe call was short. No date was set. Still, the café sounded different after it ended.\n\n{name} finished the cold coffee."
       },
       {
-        "text": "He went out alone and walked to the Han River.",
+        "text": "Leave the café and go for a walk alone",
         "result_text": "{name} left the café without a destination. Four hours had passed by the time alleys and avenues opened onto the Han River. His soles burned; river wind cooled the sweat on his back.\n\nFrom a bench he watched bicycles, strollers, and solitary runners. People who had come together and people who had come alone all faced the same direction beside the water.\n\nThe loneliness had not vanished when he turned home. Seoul was simply wide enough that even walking alone did not reach its end."
       },
       {
-        "text": "He stayed alone. This was part of him too.",
+        "text": "Finish my coffee and go home",
         "result_text": "{name} called no one. He finished the coffee, went home, and started the washing machine. He ate a late lunch while clothes turned behind the glass.\n\nAt first, wasting a day made him restless. As the afternoon leaned toward evening, the feeling quieted. Whether solitude was loneliness or peace changed from one day to the next.\n\nHe stretched his arms out. When the washing machine stopped, the room fell abruptly quiet. As he stood with his lunch bowl, the phone stayed on the table."
       }
     ]
@@ -1114,100 +1114,100 @@
   {
     "id": "arc_36_body_signal",
     "title": "The Body Speaks",
-    "description": "His breathing had not settled even after the subway doors closed. Two stops had passed since the transfer stairs, and the palm gripping the strap was still wet.\n\n{name} let go of the strap and pressed a thumb to the inside of his wrist. He tried to count ten beats, but lost the number each time the train rounded a curve. His throat was dry, and the cold sweat beneath his shirt would not cool.\n\nA seated passenger stood, leaving an empty place. Trying to look fine, {name} remained on his feet for another stop. He sat only before the next announcement, his bag rising and falling on his knees with every breath.\n\nHe tried to count back through meals and sleep, but his breath caught. {name} parted his lips and waited for the next breath. Beneath the hand pressing down on his bag, his knees trembled.\n\nStation names slipped past behind his reflection in the dark window. His phone still showed what he had finished today and what was due tomorrow. There was no line for the breath he had just lost.\n\nThe doors opened at the next station. Unsure whether to step out, {name} planted both feet against the floor. His body had finished speaking. Only his answer remained.",
+    "description": "{name} had run up the stairs and just caught his train. Two stops later he was still out of breath.\n\nHis grip on the strap slipped. He wiped his palm on his trousers and put two fingers to his other wrist.\n\nA lurch of the train sent him grabbing for the strap. What number had he got to?\n\nThe seat in front of him came free. He stepped aside for the passenger next to him, who stepped back too.\n\nHe nodded his thanks and sat down. The bag on his lap rose with every breath.\n\nThe doors opened at the next stop. {name} hugged the bag to his chest and looked for a free seat on the platform.",
     "choices": [
       {
-        "text": "Went to the doctor. Need to know.",
-        "result_text": "{name} got off at the next station and sat on a platform bench. Once his breathing returned to its usual pace, he opened the appointment screen and chose the earliest slot. He copied the appointment time into his notebook.\n\nA few days later, he described the transfer stairs, two stops, and cold sweat in that order. The doctor looked at his face before the monitor and asked about sleep and meals. The basic tests showed nothing acute.\n\n\"Nothing acute does not mean you can keep living this way. Get some exercise, and start by fixing a bedtime.\"\n\nWhen he folded the payment receipt into his wallet, the time cleared for the appointment felt more expensive than the bill. He came away with a medical record of that day's symptoms, not only his own guess."
+        "text": "Book an appointment and see a doctor",
+        "result_text": "{name} got off at the next stop and sat on a bench on the platform. He waited until his breathing had settled before taking out his phone and booking the earliest appointment he could get.\n\nA few days later he told the doctor he had still been winded two stops after climbing the stairs. He nearly forgot to mention the cold sweat.\n\nThe doctor pulled the chair closer again. “I don’t see anything urgent in these results. How much sleep have you been getting?” It took {name} a while just to remember when he had gone to bed the night before.\n\nAfter paying, he tucked the receipt into his wallet. Then he took it back out and wrote on the back, “Check the time before bed tonight.”"
       },
       {
-        "text": "Decided to start eating properly, at least.",
-        "result_text": "{name} got off one stop before home and opened the door of a baekban place. It was near closing. Half the side-dish trays were empty, and the owner reheated the soup before bringing it out.\n\nThe first spoonful filled his mouth with warm soup. As the warmth moved from his throat to his chest, the dry breath from the train began to loosen. His eyes stung over something this small.\n\nHe rested the spoon on the rim of the bowl and noted the restaurant's closing time and one evening next week when he could actually return. When he darkened the phone and picked up the spoon again, it still held the soup's warmth."
+        "text": "Get off a stop early for dinner",
+        "result_text": "He got off one stop early on the way home. The owner of a little restaurant was about to turn the sign to Closed when she spotted {name} and opened the door for him.\n\n“There’s rice left. I just need to heat up the soup.”\n\nHe meant to tip the rice into the soup, gulp it down and go. Then the owner sat at the next table and took her time polishing the cutlery. {name} set the tilted bowl back down and tried the side dishes one by one.\n\nWhen the bowls were empty, he asked, “How late can I come by next time?” He noted the closing time on his phone and set a reminder for one evening the following week."
       },
       {
-        "text": "Can't stop now. Will rest later.",
-        "result_text": "The doors opened, but {name} stayed aboard. He turned the deadline alert back on and leaned a shoulder against the wall beside the doors instead of gripping the strap. His breathing returned, and he treated that as proof the incident was over.\n\nAt the station convenience store, he bought a strong coffee. The first sip was bitter. By the second, it had no taste. The hand around the cup trembled slightly, but enlarging the figures on his screen made it disappear.\n\nAt the bottom of tomorrow's list, {name} wrote REST. When another deadline arrived, he moved that line to the following day. A sentence postponed once slid across the calendar too easily.\n\nHe knew his body had said something. He decided that stopping now would cost more. \"I can rest later\" became something he read again as an order, not evidence."
+        "text": "Finish the work first and rest later",
+        "result_text": "While the doors stood open, {name} leaned against the wall beside them. Breathing was a little easier. He stepped aside to let someone off and leaned back in the same spot.\n\nAt his usual stop he bought a coffee at the station convenience store. When he lifted the cup, drops spattered through the hole in the lid. He set it down and saw his hand shaking.\n\nHe put “Rest” on tomorrow’s calendar. When he checked the deadline, he saw he had booked both for the same time.\n\nHe moved “Rest” to the day after. When the calendar asked for a start time, he tapped “All day.” Then he picked up the coffee with both hands."
       }
     ],
     "description_if_known": {
-      "changed_routine": "His breathing had not settled even after the subway doors closed.\n\nTwo stops had passed since the transfer stairs, and the palm gripping the strap was still wet.\n\nHe tried to count back through meals and sleep, but his breath caught. {name} parted his lips and waited for the next breath. Each sway of the train made his wet palm slip on the strap.\n\nHis reflection kept trying to catch its breath. The body was saying something.\n\nHe had left an hour free in the following day's notebook entry and decided not to add another task. {name} wiped his palm on his trousers. Until the announcement came, he kept his fingers open instead of reaching for the strap again.",
-      "maintained_routine": "His breathing had not settled even after the subway doors closed.\n\nTwo stops had passed since the transfer stairs, and the palm gripping the strap was still wet.\n\nHe tried to count back through meals and sleep, but his breath caught. {name} parted his lips and waited for the next breath. Each sway of the train made his wet palm slip on the strap.\n\nHis reflection kept trying to catch its breath. The body was saying something.\n\nHe remembered copying the day’s tasks into his notebook so he could do them in the same order the next day. {name} let go of the strap and opened a note on his phone. Beside today’s date he wrote, “Two stops. Still out of breath.”",
-      "restarted_exercise": "His breathing had not settled even after the subway doors closed.\n\nTwo stops had passed since the transfer stairs, and the palm gripping the strap was still wet.\n\nHe tried to count back through meals and sleep, but his breath caught. {name} parted his lips and waited for the next breath. Each sway of the train made his wet palm slip on the strap.\n\nHis reflection kept trying to catch its breath. The body was saying something.\n\nHe had been out of breath after taking out his running shoes and running three kilometers, too. Now he was standing with one hand on a strap. {name} uncurled his fingers one by one, then closed them again. Between station announcements, he heard his own breathing."
+      "changed_routine": "On the stairs between lines, {name} had thought he would catch his breath as soon as he got on the train.\n\nTwo stops had gone by. His sweaty hand kept slipping on the strap. He still had to breathe through his mouth.\n\nOne night he had left an hour free in his planner. Even if more work came in, he had decided, that hour was his.\n\nHe could have done with that hour right now. He looked up trains due in an hour on his phone.\n\nAs soon as he saw the arrival time, he tapped the train before it. He kept going back until he was looking at the train he was on.",
+      "maintained_routine": "A drop hit the screen as {name} listed tomorrow’s tasks on the train. He wiped his chin with the back of his hand.\n\nIt had been two stops since he climbed the stairs to change lines. He was still out of breath. Even the palm gripping the strap was wet.\n\nHe remembered the night his fingers had gone stiff copying the day’s tasks into the space for tomorrow, right down to their order.\n\nThis time he had copied the whole list in one go. He inserted a line at the top.\n\n“Two stops since the stairs. Still out of breath.” Then he noticed tomorrow’s date. {name} moved just that line back to today.",
+      "restarted_exercise": "In the subway window {name} saw himself panting, mouth open. He closed it and had to open it again almost at once.\n\nHe thought of the day he had dug out his running shoes and run three kilometres. His thighs had ached on every step up the stairs on his way home.\n\nToday all he had done was climb the stairs to change lines. That was already two stops ago.\n\nHis hand slipped on the strap. He switched hands and tapped his thigh with his free hand.\n\nHis legs felt fine. The announcement gave the name of the next station twice. He was still trying to catch his breath."
     }
   },
   {
     "id": "arc_36_night_doubt",
     "title": "3 AM",
-    "description": "3 a.m. Sleep would not come. Without turning on the light in his current room, {name} let the calculator screen glow by itself. He entered the distance to his goal, erased it, and left three billion won as the only sharp object in the room.\n\nThere had been a clear reason at first: Dad's guarantee fraud, the day he knelt, and the six years spent repaying the debt. On the morning it was finally gone and nothing of his own remained, {name} had decided to build a life no longer shaped by someone else's debt. Three billion won was the form that sentence took.\n\nHe entered his current balance and the time remaining again. The answer was correct, but the longer he looked, the less clear it became what the calculation was proving. There was a distance between reaching Gangnam and believing that he had to reach it. No figure marked it.\n\nThe last taxi passed outside. The small sounds of the room returned. In daylight, the next task and next deadline pushed the question aside. Here, with no one to answer, it stayed until the end.\n\nDid Gangnam have to happen? Spoken aloud, the question sounded like surrender. Read silently, it sounded like the first time he had placed his own goal back in his own hands.\n\nHe could not tell fatigue from maturity or fear. But before closing the calculator tonight, he had to choose which sentence would remain.",
+    "description": "It was 3 a.m. {name} keyed 3 billion won into his phone calculator and dimmed the screen.\n\nHe’d lain awake doing the same thing the night he paid off his father’s debt. How much had he paid in principal and interest over those 6 years? How old would he be when he could buy a home if he saved that much every month?\n\nBack then, he’d spent whole nights scrolling through listings without booking a single viewing. In the sunny apartments he could trace the window frames in the shadows on the living room floor.\n\nHe looked through a few listings for the first time in ages, then opened his notebook. “A place in Gangnam.” He’d pressed so hard the letters had left dents on the next page.\n\n“Does it have to be Gangnam?”\n\n{name} found the photo he’d just been looking at. This time he covered the name of the neighborhood with his finger.",
     "choices": [
       {
-        "text": "Go back to the reason I started.",
-        "result_text": "{name} pulled the notebook from beneath the calculator and opened its first page. The sentence written after the final repayment was more crooked than the figures, and the corners of the paper had worn smooth under years of handling.\n\nDad. Six years. A guarantee that put someone else's debt under Father's own name. Reading the three again did not tell him whether he felt anger or resolve. So instead of naming the feeling, he wrote down one calculation to verify tomorrow and one block of time to clear for his body.\n\nBeneath three billion won, {name} wrote, \"Do not forget why this began,\" then drew a line to make sure that sentence could not excuse the people he had missed.\n\nWhen he switched off the calculator, the room went dark. Certainty had not returned. But he knew what he would carry when he stood again."
+        "text": "Stick to the plan to buy a home in Gangnam",
+        "result_text": "He found the note he’d made on the day of the last payment.\n\n“Starting next month, all I have to pay back is what I spent.”\n\nOn the bus that day he’d checked his bank statement over and over. Next month there’d be a gap where the interest payment used to be.\n\nHe underlined “A place in Gangnam” again. This time he added a question beside it. “How much could I save each month if I took Saturdays off?”"
       },
       {
-        "text": "Leave the question for tomorrow.",
-        "result_text": "{name} wrote no answer. Instead, he captured the screen with the calculation and question visible together, then set the phone facedown.\n\nHe left the notebook open beside the calculator. If the question vanished when he saw the same figures in daylight, it had been exhaustion. If it remained, it belonged to the day as well.\n\nHe set the alarm later and drank a glass of water. The figures stayed against the back of his eyelids for a while, but this time he did not build a new plan to push sleep away.\n\nThe notebook lay open beside the calculator. {name} fell asleep like that."
+        "text": "Sleep on it",
+        "result_text": "“Try again in the morning.” He wrote it in his notebook and laid his phone facedown.\n\nWait. Try what again?\n\nIf he left it at that, he’d reach straight for the calculator in the morning. He knew what number he’d get.\n\n“When I’m wide awake, think about whether it has to be Gangnam.” He ran out of space and put the last two words on the next line."
       },
       {
-        "text": "Consider, for the first time, stopping short of three billion won.",
-        "result_text": "{name} drew a vertical line in the notebook. On the left he wrote THREE BILLION WON. On the right: WHAT MUST STILL REMAIN AFTERWARD. As he began filling the second column, time withheld from his body and promises that had closed came first.\n\nThe thought was less frightening than he had expected.\n\n{name} crossed out the word MUST and left three billion won untouched. The goal became slightly smaller. The shape of the person who might reach it became more concrete.\n\nHe closed the calculator before the sky outside grew light. He left the notebook open."
+        "text": "Sketch a home without picking a price or a neighborhood",
+        "result_text": "He sketched two bedrooms and a kitchen in his notebook. Which room would his mother sleep in when she visited?\n\nHe drew a pillow in the room with the bigger window.\n\nWhen he finished, he noticed there was no front door. He rubbed out part of a wall and drew one in.\n\nIf the door swung inward there’d be nowhere to take off his shoes. He brushed away the eraser crumbs and made the entryway a little wider."
       }
     ],
     "description_if_known": {
-      "daytime_conviction": "Three in the morning. He still couldn’t sleep.\n\nA strange thought surfaced. Does Gangnam actually have to happen?\n\nIn the beginning, there was a clear reason. Dad's guarantee fraud. Six years. After paying off that debt, he needed to build something of his own. Three billion was the symbol of that.\n\nBut sometimes, three billion looks like just a number now. Whether this is fatigue, maturity, or surrender, he couldn't tell.\n\nOnce before, he had carried a three-in-the-morning conviction into daylight to test it.\nIt held in daylight too.\n{name} opened the note he had written that day. His handwriting was as steady as if he’d written it by daylight."
+      "daytime_conviction": "It was 3 a.m. {name} typed 3 billion won into his phone calculator. After staring at it for a while, he opened his notebook.\n\nOnce before, he’d made up his mind in the middle of the night. Over lunch he’d asked himself if he still felt the same way.\n\nThat time the answer had been yes.\n\nHe read the line “A place in Gangnam” in his notebook. “Does it have to be Gangnam?” he heard himself say.\n\nWould he still be asking himself that at lunch tomorrow?"
     },
     "description_memory_if_known": {
-      "arc_y4_midpoint_receipt_seen": "He unfolded the long sheet he'd tucked inside the front of the notebook and laid it beside the calculator. The display showed how far he still had to go. The paper held the times he'd finished things and the dates he'd missed."
+      "arc_y4_midpoint_receipt_seen": "A folded note slipped out of the front of the notebook onto his lap. He’d checked his calendar against his payments to fill out those three rows. Where he couldn’t find a date, he’d put a slash."
     }
   },
   {
     "id": "arc_37_reckoning",
     "title": "Final Accounting",
-    "description": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone on the phone in cold, new digits.\n\nHe wrote down the distance to the goal, the time remaining, and the loss he could still bear. As he dated the entry beneath the original target, the last digit crossed the old, blurred ink. {name} lifted the pen and looked at that spot. Did he still want this goal, or was he pretending to want it because he no longer knew how to stop?\n\nThe calculator left warmth in his palm. Tonight's answer would set the temperature of the final year.",
+    "description": "It was late when {name} got out the notebook from four years ago. On the first page, the gap between 500,000 won and 3 billion won was just wide enough for one finger.\n\nHe tried to squeeze in what he had now, at thirty-seven. It wouldn’t fit. He wrote it on the line below.\n\nHe keyed 3 billion into the calculator. Only then did he wonder how much he would put there if he were opening this notebook for the first time today.",
     "choices": [
       {
-        "text": "Trace a finger from the 500,000 won on the first page to today's number",
-      "result_text": "{name} traced a line from 500,000 won on the first page to today's figure. It was not straight. Losses, detours, and pages bearing people's names broke the route.\n\nHe decided not to erase a single one. Whether he reached the target or missed it, the path would not become someone else's failure or success.\n\nWhen he closed the notebook, its cover felt solid beneath his palm."
+        "text": "Read back through the years, starting with the first 500,000 won",
+      "result_text": "He started with the 500,000 won on page one. The days his balance had fallen took longer to read. The notes in the margins were tiny.\n\nOn one page there was just a name next to the amount. Try as he might, he couldn’t remember what he had spent the money on. The voice came back to him at once.\n\nWhen he reached today, {name} turned back to that page. He gave up the idea of copying just the balances into a new notebook. He would keep all four years, every page."
       },
       {
         "text": "Revise the plan with a lower expected rate of return and actual expenses",
-      "result_text": "{name} lowered the expected rate of return and entered his actual expenses. The new figures gave him a slimmer chance of reaching his goal. The numbers offered no comfort, which made them useful.\n\nHe marked where the plan might go wrong and revised it once more.\n\nHe closed the file, now stamped with the time he had saved it."
+      "result_text": "He lowered the projected return and replaced his monthly spending target with what he had actually spent last month.\n\nThe year-end projection fell. {name} hit Undo once. There was the figure that had made it look possible a moment ago.\n\nHe put last month’s spending back in. Food costs varied from month to month. He typed “Compare next month” beside them and saved the file."
       },
       {
-        "text": "He closed the calculator. Only the end could answer.",
-      "result_text": "{name} closed the calculator. Making the figures more precise would not make the ending arrive early. The greatest deviations of the last four years had come from beyond the calculation. So had the things that remained longest.\n\nHe left only the notebook on the desk and turned out the light.\n\nThe calculator display faded slowly in the dark."
+        "text": "Close the calculator and leave it undecided tonight",
+      "result_text": "He closed the calculator and switched off the light. Even in bed he kept doing the sums as he stared at the ceiling. So much a month, times twelve.\n\nHad he got the multiplication wrong? {name} propped himself up on one elbow. His desk was two steps away.\n\nHe stayed like that for a while. Then he turned the pillow over and laid his cheek on the cool side."
       }
     ],
     "description_if_known": {
-      "year3_doubled_down": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nLast year, at the calculator, he had redrawn the plan on a larger scale. Tonight, his pen touched the paper to write another figure. {name} stopped before the final stroke. Ink spread from the tip in a small dot.\n\nWarmth lingered in the palm holding the calculator. Asking whether he still wanted this goal or only pretended because he could not stop, {name} waited for the ink to dry.",
-      "year3_questioned_path": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nLast year, he had finally asked whether this road was right. The question never left; it sat beside him each time he opened the plan. He no longer believed anxiety had to disappear before he could move.\n\nHe wrote down the distance and the time remaining. At the bottom of the notebook, {name} wrote the same question once more.",
-      "year3_steady_path": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nLast year, when he closed the calculator, he noticed the line he’d drawn on his note. This time he lifted his palm and saw the marks the keys had left. With that hand, {name} wrote down today’s figure.\n\nHe followed the ledger's rows with one finger. His hand stopped beside what he meant to protect in the final year. Before moving to the next row, he read that entry once more.",
-      "vision_revised": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nSomewhere along the way, he had revised how he would reach the goal. The old line remained faint beneath the erased plan. {name} did not erase that line.\n\nHe wrote down the distance and the time remaining. In the final year, remembering why he changed course mattered more than preserving the straight line he first drew."
+      "year3_doubled_down": "The day he had raised his monthly target last year, {name} had worked out how much he needed to earn each week. His fingers had stayed curled even after he put the calculator down.\n\nTonight, at thirty-seven, he reached for the calculator first again. On the first page of his notebook from four years ago were the 500,000 won he had started with and his goal of 3 billion won.\n\nThis time he listed last month’s earnings week by week. He circled the best week, then went back through his calendar to see how many days off he had taken that week.",
+      "year3_questioned_path": "The first thing {name} looked for on last year’s note was the dot of ink. He had held the tip of his pen there, unable to decide whether to change his goal.\n\nIt was late. The first page of the notebook from four years ago read 500,000 won and 3 billion won, side by side. At thirty-seven he could still write down 3 billion won without looking.\n\nHe turned the note over and wrote, “First thing I’d do with 3 billion won.” He wanted just one answer. The tip of his pen was resting on the paper again.",
+      "year3_steady_path": "Late that night a loose note caught on his fingertip as {name} turned the pages. He took it out. He had poked a hole in it last year while underlining his target.\n\nBack then he had closed the calculator and stared at the line. This time, beside last year’s net worth at the top of the note, he wrote today’s.\n\nThe notebook’s first page still showed the 500,000 won and 3 billion won from four years ago. {name} laid the note over them and worked out the difference between last year and this one. That was the number he underlined this time.",
+      "vision_revised": "Late that night {name} opened the notebook from four years ago. Start with 500,000 won, reach 3 billion won by thirty-eight. Those were the figures he had read first when he revised his plan in the corner of a café.\n\nNow, at thirty-seven, he went through the changes to see how many he had tried.\n\nHis finger stopped. Nothing on the page told him when he had meant to do this one. He opened his calendar beside the notebook."
     }
   },
   {
     "id": "arc_37_burn_or_light",
-    "title": "Ember or Ash",
-    "description": "Lately, focus came easily. Too easily. {name} could stare into the center of the screen until the coffee went cold and hunger disappeared. He read messages without answering, revised the same sentence three times, then could not remember what had changed.\n\nThe approaching end seemed to sharpen everything. Yet the only thing in focus was the goal. Fear had receded along with every signal from his body. Certainty and numbness carried nearly the same temperature from the inside.\n\n{name} lifted the cold cup. He still could not tell whether what remained was a final ember or merely the heat left after everything had burned.",
+    "title": "Before Bed",
+    "description": "Only when he took a sip did {name} notice his coffee was cold. He checked the clock in the corner of the screen. Two hours ago he’d got up for dinner, then sat back down to fix one number.\n\nWhich number had he changed? He opened the previous file beside it and went through both line by line. Even the last row matched.\n\nIf he went to bed now, he’d start here again in the morning. {name} stood up with his cup. This time he pushed the chair under the desk.",
     "choices": [
       {
-        "text": "He cut his sleep. He only had to survive this stretch.",
-        "result_text": "{name} set the alarm earlier and replaced meals with packaged food. At the bottom of his schedule, he wrote that he would rest when this stretch was over.\n\nFor the first few days, output grew with the added hours. Then letters began to shift and saved files had to be reopened. He corrected each mistake and said he could still endure.\n\nHis face in the dawn window looked like a man concentrating. Even after the lights went out, the screen remained lit behind his eyes."
+        "text": "Sleep an hour less and finish in the morning",
+        "result_text": "{name} set his alarm an hour earlier. The next morning he sat down at his desk before he’d even washed his face.\n\nHe’d checked a whole month’s figures and still had ten minutes to spare before his usual wake-up time. He could do this again tomorrow.\n\nOn the third morning the total wouldn’t come out right. He’d counted one line twice. He cleared the sum and tried again. This time he’d skipped that line entirely."
       },
       {
-        "text": "He cleared a day and did nothing.",
-        "result_text": "{name} cleared one day and put his phone in a drawer. For the first few hours, his hand kept searching an empty pocket. He napped, cooked a meal, and walked the neighborhood at sunset.\n\nBy evening, postponed thoughts began to return. Faces and voices unrelated to the goal came with them. \n\nHe set the next morning's alarm to its old time. In the drawer, a few missed-call alerts had piled up on his phone."
+        "text": "Keep the next day off free",
+        "result_text": "On his day off, {name} silenced the alarm and put his phone in a drawer. He crawled back under the covers and patted the empty spot beside his pillow.\n\nAfter a late breakfast he lay down for a minute. When he opened his eyes, the patch of sunlight that had touched his toes was on his face.\n\nThat evening {name} opened the drawer and reached to put the phone back beside his pillow. He paused, took out the charger instead and plugged it in across the room."
       },
       {
-        "text": "He sat with it: burnout, or focus?",
-        "result_text": "{name} opened the notebook to the page where the goal first appeared. He reread the first line, the one above 3 billion won. He added the reasons that had come later, and the reasons he had lost.\n\nHe could not separate burnout from focus with certainty. He could feel whether remembering the purpose tightened his body or let it loosen.\n\n{name} set down the pen. The answer was not enough, but enough of him had returned to ask again."
+        "text": "Look back over the late nights",
+        "result_text": "{name} opened his notebook and picked out the nights he’d stayed up late. The space under each date was packed with things he’d done.\n\nOn one page he’d underlined the same amount three times. That night he’d got out of bed twice, convinced he’d made a mistake.\n\nThere was a figure beside today’s date too. {name} squeezed a note into the margin, his letters getting smaller as he went. “11:20 p.m. Checked.”"
       }
     ],
     "description_if_known": {
-      "improved_diet": "Lately, focus came too easily. {name} could stare into the center of the screen until the coffee went cold. The approaching end seemed to sharpen everything, yet the only thing in focus was the goal.\n\nStill, the body whose diet he had changed last year announced hunger on time. Prepared food waited in the refrigerator, and his hands shook less than before. These were small proofs that his body remained on his side.\n\n{name} set down the cold cup and heated a meal first. Ember or ash, at least he was no longer burning his body in place of fuel.",
-      "deferred_question": "Lately, focus came too easily. {name} could stare into the center of the screen until the coffee went cold and hunger disappeared. It troubled him that the goal was the only thing still sharp.\n\nAt three in the morning last year, he had begun a question and set it aside: what had brought him this far, and what would remain if he arrived like this? The unanswered sentence kept blinking at the edge of his focus.\n\n{name} lifted the cold cup, then put it down. This time, before opening another file, he would read the question to its end.",
-      "opened_other_door": "Lately, focus came too easily. {name} could stare into the center of the screen until the coffee went cold and hunger disappeared. It troubled him that the goal was the only thing still sharp.\n\nOne early morning last year, he had left open a door leading somewhere other than the goal. He did not know whether it led back or somewhere new, but the knowledge that it had not closed allowed one deeper breath.\n\n{name} set down the cold cup. The strength to endure the final stretch did not come only from what waited ahead. Remembering that he could still step sideways held him too.",
-      "reaffirmed_motive": "Lately, focus came too easily. {name} could stare into the center of the screen until the coffee went cold and hunger disappeared. It troubled him that the goal was the only thing still sharp.\n\nAt three in the morning last year, he had returned to the reasons he began. He read the sentence on the notebook's first page and the reasons added since. Several lines remained clear in his memory.\n\n{name} set down the cold cup. Whether that memory was fuel or an excuse could be known only at the end. Today, at least, he could look away from the screen and read the reasons again."
+      "improved_diet": "He’d been staring at the screen so long his coffee had gone cold. His stomach growled. {name} picked up his phone. Could he still get to that little diner before it closed?\n\nIt was the place he’d got off a stop early for last year. It had been about this time of evening then, too.\n\nThey’d be closing before he could finish. {name} saved his work and stood up. Tonight he’d heat up some rice at home.",
+      "deferred_question": "He picked up his coffee and blew on it before realizing it was cold. {name} set it down and read the figures on the screen from the top.\n\nHe thought of the question he’d put off till morning one night last year. Did it have to be Gangnam?\n\nHe’d only just checked those figures. {name} switched off the screen and opened his notebook. This time he left plenty of room for an answer.",
+      "opened_other_door": "Coffee dripped onto a corner of his notebook. He blotted it with a tissue and turned the page. It had soaked through.\n\nIt was the notebook he’d pored over one night last year, when he’d first let himself consider living somewhere other than Gangnam.\n\n{name} smoothed the stained corner and wrote in the margin, “What’s the first thing I want to do when I get home?” The answer came at once. “Shower and lie down for a bit.”",
+      "reaffirmed_motive": "His coffee had gone cold while he worked out next month’s savings. The total looked wrong. He went down the list and found a blank.\n\nHe remembered the night last year when he’d decided to stick with buying a home in Gangnam. He’d even looked up the note he’d made when he paid off his father’s debt.\n\nThe blank was for food. Halfway through entering the amount, {name} checked the time. He still hadn’t had dinner."
     }
   },
   {
@@ -1352,19 +1352,19 @@
   {
     "id": "arc_y2_hospital_door",
     "title": "The Weekend of the Changwon Hospital Room",
-    "description": "On Friday night, a photo from Mother shows the ward and room number at a Changwon hospital. Dad is still an inpatient, with his discharge to be reviewed Monday afternoon. Dad has sent nothing.\n\nThe KTX screen still offers the first train Saturday and a ticket arriving Monday morning. Going Saturday spends the weekend at the hospital. Going Monday leaves {name}'s own arrival two days later. Sending only money to the hospital account requires no ticket, but it also means not opening the room during this admission.\n\nMother's last line says, “If you're coming, just tell me the date.” {name} puts his ID into a bag, then takes it out again.",
+    "description": "On Friday night, Mother sent a photo showing the ward and room number at Changwon Seongsim Hospital. Father was still there. They'd discuss his discharge again on Monday afternoon.\n\n{name} looked up the KTX to Changwon. The first train on Saturday would get him there that morning. Even if he arrived on Monday morning, he'd still be there for the discussion. If he couldn't go this weekend, he could at least send money for the bill.\n\n“Just tell me what day if you're coming.”\n\n{name} read Mother's text, put his ID in his bag, then took it back out.",
     "choices": [
       {
-        "text": "Buy the first KTX on Saturday and open the hospital-room door this weekend",
-          "result_text": "{name} buys the first KTX seat and sends Mother the arrival time. The open hours on the weekend calendar fill with Changwon travel and hospital visiting time.\n\nWhen he opens the room on Saturday morning, Dad turns from the bed by the window. “You came.” {name} takes the ID and ticket from his pocket and sets them on the bedside cabinet. The time he opened the door during this admission remains with those two objects."
+        "text": "Take the first train Saturday to see Dad",
+          "result_text": "{name} booked the first KTX on Saturday and sent Mother his arrival time.\n\nThat morning, when he opened the door, Father turned his head on the bed by the window.\n“You're here.”\n\n{name} emptied his pockets, setting his ID and train ticket on the bedside cabinet. When he left, he took only his ID."
       },
       {
-        "text": "Buy a Monday-morning arrival ticket and send Mother the date",
-        "result_text": "{name} buys a ticket arriving in Changwon on Monday morning and sends it to Mother. “I'll go straight to the room then,” he writes, adding the exact train number.\n\nMother's read receipt appears, but no reply follows. The hospital door stays closed through the weekend. The screen holds the Monday ticket, the room number, and an arrival postponed by two days."
+        "text": "Book a Monday morning arrival and let Mom know",
+        "result_text": "{name} booked a train that would get him to Changwon on Monday morning.\n\n“Mom, I'll be there Monday morning. I'll go straight to the hospital from the station.”\n\nBy the time he sent the train number, Mother had read his first message. No reply came. He sat at his desk looking at the listing for the first train on Saturday."
       },
       {
-        "text": "Send money toward the hospital bill and say he cannot come during this admission",
-        "result_text": "{name} transfers money to the hospital account Mother sent and writes, “I can't come during this admission.” He does not turn the reason for the money and the reason for his absence into the same sentence.\n\nOnce the transfer receipt is saved, he closes the KTX search. The room number moves higher in Mother's chat. Instead of the hospital door, he holds a receipt bearing the recipient's name and the send time."
+        "text": "Send money for the hospital bill and say I can't come this weekend",
+        "result_text": "{name} sent money to the hospital account Mother had given him. Only after sending the transfer receipt did he add a line beneath it.\n\n“Mom, I can't make it home this weekend.”\n\nWhile he waited for her reply, he closed the KTX booking page."
       }
     ]
   },
@@ -1658,26 +1658,26 @@
   {
     "id": "arc_36_night_doubt_father_passed",
     "title": "3 AM",
-    "description": "3 AM. Sleep would not come.\n\nA folded medicine packet lay at one side of the desk. Dad was younger in the photograph than he had sounded on their last call. Minjun kept his eyes on the calculator so he would not look at the empty chair.\n\nThere had been a clear reason at first. Dad's guarantee fraud. Six years. After paying off that debt, he needed to build something of his own. Three billion won had been the symbol.\n\nBut if he was still chasing the same number now that Dad was gone, who was he trying to show it to? Exhaustion, grief, or forgetting how to stop. At 3 AM he could not tell them apart.",
+    "description": "It was 3 a.m. and {name} couldn’t sleep. He keyed 3 billion won into his phone calculator.\n\nLooking for the page marked “A place in Gangnam,” he came across a photo of his father and took it out.\n\nHe’d known just what he wanted to say when he bought a home. “Dad, I’ve got a place of my own now.”\n\nEven after his father died, he still found himself rehearsing it. But did it have to be Gangnam?",
     "choices": [
       {
-        "text": "Go back to the reason I started.",
-        "result_text": "{name} pulled the notebook from beneath the calculator and opened its first page. The sentence written after the final repayment was more crooked than the figures, and the corners of the paper had worn smooth under years of handling.\n\nDad. Six years. A guarantee that put someone else's debt under Father's own name. Reading the three again did not tell him whether he felt anger or resolve. So instead of naming the feeling, he wrote down one calculation to verify tomorrow and one block of time to clear for his body.\n\nBeneath three billion won, {name} wrote, \"Do not forget why this began,\" then drew a line to make sure that sentence could not excuse the people he had missed.\n\nWhen he switched off the calculator, the room went dark. Certainty had not returned. But he knew what he would carry when he stood again."
+        "text": "Stick to the plan to buy a home in Gangnam",
+        "result_text": "He found the note he’d made on the day of the last payment.\n\n“Starting next month, all I have to pay back is what I spent.”\n\nOn the bus that day he’d checked his bank statement over and over. Next month there’d be a gap where the interest payment used to be.\n\nHe underlined “A place in Gangnam” again. This time he added a question beside it. “How much could I save each month if I took Saturdays off?”"
       },
       {
-        "text": "Leave the question for tomorrow.",
-        "result_text": "{name} wrote no answer. Instead, he captured the screen with the calculation and question visible together, then set the phone facedown.\n\nHe left the notebook open beside the calculator. If the question vanished when he saw the same figures in daylight, it had been exhaustion. If it remained, it belonged to the day as well.\n\nHe set the alarm later and drank a glass of water. The figures stayed against the back of his eyelids for a while, but this time he did not build a new plan to push sleep away.\n\nThe notebook lay open beside the calculator. {name} fell asleep like that."
+        "text": "Sleep on it",
+        "result_text": "“Try again in the morning.” He wrote it in his notebook and laid his phone facedown.\n\nWait. Try what again?\n\nIf he left it at that, he’d reach straight for the calculator in the morning. He knew what number he’d get.\n\n“When I’m wide awake, think about whether it has to be Gangnam.” He ran out of space and put the last two words on the next line."
       },
       {
-        "text": "Consider, for the first time, stopping short of three billion won.",
-        "result_text": "{name} drew a vertical line in the notebook. On the left he wrote THREE BILLION WON. On the right: WHAT MUST STILL REMAIN AFTERWARD. As he began filling the second column, time withheld from his body and promises that had closed came first.\n\nThe thought was less frightening than he had expected.\n\n{name} crossed out the word MUST and left three billion won untouched. The goal became slightly smaller. The shape of the person who might reach it became more concrete.\n\nHe closed the calculator before the sky outside grew light. He left the notebook open."
+        "text": "Sketch a home without picking a price or a neighborhood",
+        "result_text": "He sketched two bedrooms and a kitchen in his notebook. Which room would his mother sleep in when she visited?\n\nHe drew a pillow in the room with the bigger window.\n\nWhen he finished, he noticed there was no front door. He rubbed out part of a wall and drew one in.\n\nIf the door swung inward there’d be nowhere to take off his shoes. He brushed away the eraser crumbs and made the entryway a little wider."
       }
     ],
     "description_if_known": {
-      "daytime_conviction": "3 AM. Couldn't sleep.\n\nA strange thought surfaced. Does Gangnam actually have to happen?\n\nIn the beginning, there was a clear reason. Dad's guarantee fraud. Six years. After paying off that debt, he needed to build something of his own. Three billion was the symbol of that.\n\nBut sometimes, three billion looks like just a number now. Whether this is fatigue, maturity, or surrender, he couldn't tell.\n\nOnce before, he had carried a 3 a.m. Conviction into daylight to test it.\nIt held in daylight too.\n{name} opened the note he had written that day. The handwriting was as steady as daylight."
+      "daytime_conviction": "It was 3 a.m. {name} typed 3 billion won into his phone calculator. After staring at it for a while, he opened his notebook.\n\nOnce before, he’d made up his mind in the middle of the night. Over lunch he’d asked himself if he still felt the same way.\n\nThat time the answer had been yes.\n\nHe read the line “A place in Gangnam” in his notebook. “Does it have to be Gangnam?” he heard himself say.\n\nWould he still be asking himself that at lunch tomorrow?"
     },
     "description_memory_if_known": {
-      "arc_y4_midpoint_receipt_seen": "He unfolded the long sheet he'd tucked inside the front of the notebook and laid it beside the calculator. The display showed how far he still had to go. The paper held the times he'd finished things and the dates he'd missed."
+      "arc_y4_midpoint_receipt_seen": "A folded note slipped out of the front of the notebook onto his lap. He’d checked his calendar against his payments to fill out those three rows. Where he couldn’t find a date, he’d put a slash."
     }
   }
 ]

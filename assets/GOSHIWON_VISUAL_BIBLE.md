@@ -93,7 +93,7 @@ FRONT / CAMERA
 ## Narrow Room Chain Contract
 
 - Episode 2 is one continuous scene across `arc_jiyeon_narrow_room_2`, `arc_jiyeon_narrow_room_silence` or `arc_jiyeon_narrow_room_truth`, and `arc_jiyeon_narrow_room_decision`.
-- Every link retains `goshiwon_room`, `jiyeon_narrow_inside`, and `cg_romance_narrow_room_jiyeon`; Jiyeon cannot return to the doorway travel coat after sitting down.
+- The doorway and all four indoor events use `current_housing`. Resolve the original address on gallery replay. In the gosiwon, keep `cg_romance_narrow_room_jiyeon` through both branches and the decision. Elsewhere keep the matching room, room tone and `jiyeon_narrow_room` portrait throughout. The long coat belongs only at the door.
 - The first two choices are dialogue and observation only. They may not set flags, affinity, Moral Tint, mental, or money before the final decision.
 - The two bowls, mutual eye line, task lamp, bed, desk, and high frosted window remain in the same positions through the final result.
 

@@ -21,6 +21,7 @@ const REUNION := "arc_jaehyuk_01_reunion"
 const WORK_DOOR := "arc_y1_current_route_open_door"
 const DOOR := "arc_y1_open_door_none"
 const DAEUN_FIRST := "arc_daeun_01_meet"
+const DAEUN_RETURN := "arc_daeun_ng_meet"
 const ROOM_VIEWING := "arc_y1_room_viewing"
 const DOCK_CLUE_EVENT := "story_pressure"
 const FREE_EVENING_BACKGROUNDS := ["current_housing", "goshiwon_room", "goshiwon_hallway"]
@@ -32,7 +33,7 @@ const FIRST_MEETINGS := {
 	"hyunsu": ["arc_intro_04_hyunsu"],
 	"mentor": ["racetrack_mentor_meet"],
 	"sangchul": ["arc_sangchul_01_meet", "arc_sangchul_ng_meet", "sangchul_meet"],
-	"daeun": ["arc_daeun_01_meet", "arc_daeun_ng_meet"],
+	"daeun": [DAEUN_FIRST, DAEUN_RETURN],
 }
 
 const LABELS := {
@@ -71,7 +72,22 @@ static func notebook_return(closed: int) -> String:
 	return notebook_line(note.get("event", ""), 2 + int(note.get("index", -3)))
 
 
+# Before the two beats were joined, the door choice alone gave affinity
+# and a met flag, but no exchange of names. Offer the actual counter scene
+# at the old contact window. Never infer it from a past life's collection.
+static func legacy_shop_choice() -> bool:
+	return GameState.flags.get("ng_committed_to_daeun", false) \
+		and GameState.flags.get("arc_daeun_met", false) \
+		and not GameState.flags.get("daeun_entered_shop", false) \
+		and int(choice_receipt(DAEUN_RETURN).get("choice_index", -1)) == 0
+
+
 static func ready_for_daeun_invitation() -> bool:
+	# A player who personally went back at W35 already made a second visit.
+	if legacy_shop_choice():
+		var first := choice_receipt(DAEUN_FIRST)
+		if int(first.get("turn", 0)) == 35 and int(first.get("choice_index", -1)) == 0:
+			return GameState.turn >= 39
 	var visit := shop_visit()
 	var counter_week := int(choice_receipt(DAEUN).get("turn", 0))
 	if counter_week > 0:
@@ -86,7 +102,9 @@ static func first_track_outing() -> bool:
 	var week := int(closing.get("closing_turn", 0))
 	if week < 28 or week > 44 or week % 4 != 0 or GameState.turn != week + 1 or not FLOW.is_full_run():
 		return false
-	return read(DAEUN) and not read("racetrack_mentor_meet") and not GameState.flags.get("racetrack_mentor_done", false)
+	# The solo trip also belongs to repeat players who walked past the shop.
+	var returned_to_shop := read(DAEUN) or read(DAEUN_RETURN)
+	return returned_to_shop and not read("racetrack_mentor_meet") and not GameState.flags.get("racetrack_mentor_done", false)
 
 
 static func shop_regular_can_meet_mentor(week: int) -> bool:
@@ -195,6 +213,12 @@ static func opening_result(id: String, idx: int, source: String) -> String:
 
 # Live story only. A gallery replay must never borrow the current save's cash or motive.
 static func opening_page(id: String, source: String) -> String:
+	# The repeat visit already showed the doorway. In all five scripts the
+	# remaining three paragraphs start at the counter, with the 1+1 offer.
+	if id == DAEUN_FIRST and GameState.flags.get("daeun_entered_shop", false):
+		var counter := source.split("\n\n")
+		if counter.size() == 4:
+			return "\n\n".join(counter.slice(1))
 	if id == "story_pressure":
 		var meal: Variant = choice_receipt("story_prologue_meal").get("choice_index", -1)
 		var gap := roundi(GameState.get_housing_expense() - GameState.money)
@@ -313,6 +337,9 @@ static func with_busan_memory(id: String, source: String) -> String:
 	if id != "arc_daeun_year5_apart":
 		return source
 	var choice := int(choice_receipt("arc_daeun_year3_apart").get("choice_index", -1))
+	# A long-running save may retain only the compact fact for this scene.
+	if choice not in [0, 1]:
+		choice = preload("res://systems/StoryVisits.gd").chose("arc_daeun_year3_apart")
 	var paragraphs := source.split("\n\n")
 	if choice not in [0, 1] or paragraphs.size() < 3:
 		return source
@@ -415,6 +442,10 @@ static func room_for_introduction(week: int) -> bool:
 
 static func first_meeting_due(person: String, week: int) -> bool:
 	if week < 15 or GameState.cast_has_met(person) or not room_for_introduction(week):
+		return false
+	# Walking past the window closes this introduction without meeting her.
+	# Entering delivers the actual counter scene within the same story chain.
+	if person == "daeun" and read(DAEUN_RETURN):
 		return false
 	var other := "daeun" if person == "sangchul" else "sangchul"
 	var other_week := meeting_week(other)
@@ -561,8 +592,11 @@ static func options(root: String) -> Dictionary:
 				choices[FRIDAY] = "jiyeon"
 				choices[PASS] = "close"
 		REENTRY:
-			if read("arc_daeun_01_meet") and not read(DAEUN_REGULAR):
-				choices[DAEUN_REGULAR if ready_for_daeun_invitation() else DAEUN] = "daeun"
+			if not read(DAEUN_REGULAR) and not passed(DAEUN) and not passed(DAEUN_REGULAR):
+				if read(DAEUN_FIRST):
+					choices[DAEUN_REGULAR if ready_for_daeun_invitation() else DAEUN] = "daeun"
+				elif GameState.turn == 35 and legacy_shop_choice() and not read(DAEUN):
+					choices[DAEUN_FIRST] = "daeun"
 			if shared_number() and not read(FRIDAY):
 				choices[FRIDAY if read(JIYEON) else JIYEON] = "jiyeon"
 			if GameState.housing != "gosiwon" and read("arc_housing_new_life") and read("arc_hyunsu_night_talk"):

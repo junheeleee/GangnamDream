@@ -63,46 +63,60 @@
     "zh-TW": "本子里還有膠水味。我貼了個小信封。\n\n我想隨身帶一張紙。其他的就留在抽屜里。"
   },
   "move": {
-    "ko": "부동산에서 빈방 영상을 보냈다. 창을 열자 골목의 빨래가 펄럭였다.\n\n%s. 매달 주거비 %s. 보증금은 내 자산에 남지만 당장 쓸 수 없다.",
-    "en": "A room tour came in. A window slid open onto laundry flapping above the lane.\n\n%s. Housing costs %s a month. The deposit stays in my net worth but leaves my pocket.",
-    "ja": "空室の動画が届いた。窓の外で洗濯物が揺れる。\n\n%s。月の住居費は%s。保証金は資産に残るが使えない。",
-    "zh-CN": "中介发来空房视频。窗一开，小巷里的衣服迎风飘。\n\n%s。每月住房费%s。押金仍算资产，暂时不能动。",
-    "zh-TW": "中介發來空房影片。窗一開，小巷里的衣服迎風飄。\n\n%s。每月住房費%s。押金仍算資產，暫時不能動。"
+    "ko": "중개사가 보내 준 영상을 멈췄다. 침대를 창가에 놓으면 문 옆에 책상이 들어갈 것 같았다.\n\n%s",
+    "en": "Minjun paused the video the agent had sent. If he put his bed by the window, his desk might fit beside the door.\n\n%s",
+    "ja": "不動産屋から届いた動画を一時停止した。ベッドを窓際に置けば、ドアの横に机が入りそうだ。\n\n%s",
+    "zh-CN": "他暂停了中介发来的视频。床靠窗放的话，门边应该能摆下书桌。\n\n%s",
+    "zh-TW": "他按下暫停，仔細看了看房仲傳來的影片。床靠窗放的話，門邊應該擺得下書桌。\n\n%s"
   },
   "moveA": {
-    "ko": "보증금 차액을 내고 이사",
+    "ko": "이 집으로 이사한다",
     "en": "Pay the difference and move",
-    "ja": "差額を払い引っ越す",
-    "zh-CN": "补押金搬家",
-    "zh-TW": "補押金搬家"
+    "ja": "差額を払って引っ越す",
+    "zh-CN": "补交押金，搬到这里",
+    "zh-TW": "補繳押金，搬到這裡"
   },
   "moveB": {
-    "ko": "이 방은 보내고 현금을 남긴다",
-    "en": "Pass and keep the cash",
-    "ja": "今回は現金を残す",
-    "zh-CN": "不租这间，留下现金",
-    "zh-TW": "不租這間，留下現金"
+    "ko": "지금 집에 더 산다",
+    "en": "Stay where he is",
+    "ja": "今の部屋に住み続ける",
+    "zh-CN": "继续住在原来的地方",
+    "zh-TW": "繼續住在原來的地方"
   },
   "move0": {
     "ko": "새 주소를 처음 쓴 곳은 우편물 전송 신청서였다.",
-    "en": "I wrote the new address first on a mail forwarding form.",
+    "en": "Minjun first wrote his new address on a mail forwarding form.",
     "ja": "新住所を最初に書いたのは転送届だった。",
     "zh-CN": "我第一次写新地址，填的是邮件转寄单。",
     "zh-TW": "我第一次寫新地址，填的是郵件轉寄單。"
   },
   "move1": {
-    "ko": "영상 속 창이 닫혔다. 다른 방이 나오는 날 다시 보기로 했다.",
-    "en": "The window slid shut. I would look again when another room came up.",
-    "ja": "画面の窓が閉じた。別の物件が出たらまた見よう。",
-    "zh-CN": "视频里的窗关了。有别的房再看。",
-    "zh-TW": "影片里的窗關了。有別的房再看。"
+    "ko": "이번엔 계약하지 않겠다고 답장을 보냈다. 다른 집이 나오면 다시 연락을 달라고 했다.",
+    "en": "Minjun told the agent he’d pass this time and asked to hear about the next listing.",
+    "ja": "今回は見送ると返信した。ほかに空きが出たらまた連絡をくれるように頼んだ。",
+    "zh-CN": "他回了消息，说这次先不租了，麻烦中介有别的房源再联系他。",
+    "zh-TW": "他回了訊息，說這次先不租了，請房仲有其他物件再跟他聯絡。"
   },
-  "moved": {
-    "ko": "전송 기한이 끝났다. 이제 봉투에 처음부터 내 %s 주소가 찍힌다.",
-    "en": "Forwarding expired. Now the mail comes straight to my new place, %s.",
-    "ja": "転送が終わった。封筒には最初から%sの住所が印刷されている。",
-    "zh-CN": "转寄到期了。现在信封上直接印着新住处的地址。%s。",
-    "zh-TW": "轉寄到期了。現在信封上直接印著新住處的地址。%s。"
+  "movedStudio": {
+    "ko": "원룸으로 이사하던 날, 우편물 전송 신청서에 옛 방 번호를 적었다. 그것도 새 주소 칸에.",
+    "en": "On moving day, Minjun had put his old room number on the mail forwarding form, right where the number of his new studio belonged.",
+    "ja": "ワンルームに引っ越した日、転居届につい前の部屋番号を書いた。新しい住所を書く欄に。",
+    "zh-CN": "搬进单间那天，Minjun 在邮件转寄单上顺手写下了原来的房号。写在了新地址那一栏。",
+    "zh-TW": "搬進套房那天，Minjun 在郵件轉寄單上順手填了原來的房號。填在新地址那一欄。"
+  },
+  "movedVilla": {
+    "ko": "빌라로 이사한 날, 우편물 전송 신청서에 쓴 새 주소를 계약서와 한 글자씩 맞춰 봤다. 호수는 두 번 확인했다.",
+    "en": "When he moved into the low-rise building, Minjun had checked the new address on his mail forwarding form against the lease. He checked the unit number twice.",
+    "ja": "低層マンションに引っ越した日、転居届に書いた新住所を契約書と一文字ずつ照らし合わせた。部屋番号は二度確かめた。",
+    "zh-CN": "搬进那栋低层公寓那天，Minjun 拿着租约，逐字核对邮件转寄单上的新地址。房号核对了两遍。",
+    "zh-TW": "搬進那棟低樓層公寓那天，Minjun 拿著租約，逐字核對郵件轉寄單上的新地址。門牌號碼又多看了一遍。"
+  },
+  "movedApartment": {
+    "ko": "아파트로 이사하던 날, 우편물 전송 신청서를 쓰다 보니 동과 호수를 벌써 외우고 있었다. 펴 놓은 계약서를 덮었다.",
+    "en": "By the time he filled out the mail forwarding form, Minjun already knew his new apartment number and the building number by heart. He folded up the lease.",
+    "ja": "マンションに引っ越した日、転居届を書きながら、もう棟番号も部屋番号も覚えていることに気づいた。開いておいた契約書を閉じた。",
+    "zh-CN": "搬进公寓那天，Minjun 填邮件转寄单时才发现，楼号和房号已经记熟了。他合上了摊在一旁的租约。",
+    "zh-TW": "搬進公寓那天，Minjun 填郵件轉寄單時才發現，棟別和房號早就記熟了。他把攤在一旁的租約闔上了。"
   },
   "shiftRole": {
     "ko": "현장 근무",
@@ -1099,18 +1113,18 @@
     "zh-TW": "此工種每班無誤多得 %s"
   },
   "secondroom": {
-    "ko": "다른 매물이 나왔다. 이번에도 계약서의 주소부터 읽었다.",
-    "en": "Another room came up. Again I read the address first.",
-    "ja": "別の部屋が出た。今度もまず住所を読んだ。",
-    "zh-CN": "有了别的房源。这次我还是先读了地址。",
-    "zh-TW": "有了別的房源。這次我還是先讀了地址。"
+    "ko": "부동산에서 또 연락이 왔다. 마침 내가 찾던 동네에 집이 하나 나왔다고 했다.",
+    "en": "The agent got back in touch. A place had opened up in the neighborhood Minjun wanted.",
+    "ja": "不動産屋からまた連絡があった。ちょうど希望の地域で一軒空いたそうだ。",
+    "zh-CN": "中介又联系了他，说他看中的那一带刚好有套房子空出来了。",
+    "zh-TW": "房仲又聯絡他，說他想住的那一帶剛好有間房子空了出來。"
   },
   "movePass": {
-    "ko": "이번 방은 보내고 현금을 남겼다.",
-    "en": "I let this room go and kept the money.",
-    "ja": "今回は見送り現金を残した。",
-    "zh-CN": "我放弃这间房，留下现金。",
-    "zh-TW": "我放棄這間房，留下現金。"
+    "ko": "이번엔 이사하지 않겠다고 중개사한테 답장을 보냈다.",
+    "en": "Minjun wrote back to the agent to say he was staying put.",
+    "ja": "今の部屋に残ると不動産屋に返信した。",
+    "zh-CN": "他回复中介，说暂时不搬了。",
+    "zh-TW": "他回覆房仲，說暫時不搬了。"
   },
   "tryRole": {
     "ko": "이 일을 배우면 내 이름으로 계약할 수 있다. 다른 일을 해도 지금까지의 근무는 남는다.",
@@ -1624,11 +1638,11 @@
     "zh-TW": "下個月空出一整天"
   },
   "daeunEnd0": {
-    "ko": "“빵 하나면 돼요. 반 나누는 시간도 아까워요?”",
-    "en": "“One's enough. Is even splitting it in half too much time to spare?”",
-    "ja": "「一個でいいですよ。半分にする時間も惜しいですか？」",
-    "zh-CN": "“一个就够了。掰一半的时间也舍不得吗？”",
-    "zh-TW": "「一個就夠了。掰一半的時間也捨不得嗎？」"
+    "ko": "“하나만 꺼내요. 반씩 먹고 나머진 제가 버스에서 먹을게요.”",
+    "en": "“Just take one out. We can split it and I’ll have the rest on the bus.”",
+    "ja": "「一つだけ出してください。半分こして、残りは私がバスで食べますね」",
+    "zh-CN": "“先拿一个出来吧，咱俩一人一半。剩下的我上车再吃。”",
+    "zh-TW": "「先拿一個出來吧，我們一人一半。剩下的我上車再吃。」"
   },
   "daeunEnd1": {
     "ko": "“그날은 제가 먼저 기다릴게요.” 달력에 파란 동그라미가 생겼다.",
@@ -1659,11 +1673,25 @@
     "zh-TW": "Daeun 在麵包袋上寫下公車的到站和發車時間。那17分鐘裡，她替我撢了三次袖口的糖。"
   },
   "daeunEnd1After": {
-    "ko": "아무것도 예약하지 않은 하루였다. 다은이 적은 약속 장소는 딱 두 글자였다. ‘여기’.",
-    "en": "We booked nothing for the day. Daeun wrote one word for the meeting place. “Here.”",
-    "ja": "何も予約しなかった一日だった。ダウンが書いた待ち合わせ場所は、たった二文字。「ここ」。",
-    "zh-CN": "那天什么也没预约。Daeun 写的见面地点只有两个字：“这里”。",
-    "zh-TW": "那天什麼也沒預約。Daeun 寫的見面地點只有兩個字：「這裡」。"
+    "ko": "정류장에 도착하니 다은이 먼저 와 있었다. 버스 한 대를 그냥 보내고도 둘 다 시계를 안 봤다.",
+    "en": "Daeun was already at the stop when I got there. We let a bus go by. Neither of us checked the time.",
+    "ja": "バス停に着くと、ダウンはもう来ていた。バスを一本見送っても、二人とも時計を見なかった。",
+    "zh-CN": "我到车站时，Daeun 已经在等了。我们看着一辆公交车开走，谁都没看时间。",
+    "zh-TW": "我到站牌時，Daeun 已經在等了。我們看著一班公車開走，誰也沒看時間。"
+  },
+  "jiyeonHome": {
+    "ko": "지연이 서울에 마련한 신혼집",
+    "en": "the home Jiyeon found for them in Seoul",
+    "ja": "ジヨンがソウルに用意した新居",
+    "zh-CN": "Jiyeon 在首尔置办的新房",
+    "zh-TW": "Jiyeon 在首爾準備的新婚住處"
+  },
+  "jiyeonHomeShort": {
+    "ko": "지연과 사는 신혼집",
+    "en": "Shared Home with Jiyeon",
+    "ja": "ジヨンとの新居",
+    "zh-CN": "和 Jiyeon 的婚房",
+    "zh-TW": "與 Jiyeon 的新婚住處"
   },
   "jiyeonGoal": {
     "ko": "지연의 명함",
@@ -1834,11 +1862,11 @@
     "zh-TW": "拒絕並封存"
   },
   "tradeEnd0": {
-    "ko": "신청은 취소됐다. 빈 구독란에 첫 질문이 올라왔다.",
-    "en": "They withdrew. A question appeared under the empty list.",
-    "ja": "依頼は消え、空の購読欄に質問がついた。",
-    "zh-CN": "申请撤回了。空白订阅栏里有人提了问题。",
-    "zh-TW": "申請撤回了。空白訂閱欄里有人提了問題。"
+    "ko": "손실과 수수료까지 올리자 구독 신청이 취소됐다. 그날 밤, 매매 일지에 첫 댓글이 달렸다.",
+    "en": "When he posted the losses and fees too, the subscription request was withdrawn. That night his trading journal got its first comment.",
+    "ja": "損失と手数料も載せると、購読の申し込みは取り消された。その夜、売買日誌に初めてコメントがついた。",
+    "zh-CN": "他把亏损和手续费也贴了出来，订阅申请随即被撤回。当晚，交易日志下有了第一条留言。",
+    "zh-TW": "他把虧損和手續費也貼了出來，訂閱申請隨即被撤回。當晚，交易日誌下有了第一則留言。"
   },
   "tradeEnd1": {
     "ko": "알림을 껐다. 봉투에 다시 열 날짜를 썼다.",
@@ -1848,11 +1876,11 @@
     "zh-TW": "我關掉通知，寫上拆封日期。"
   },
   "tradeEnd0Title": {
-    "ko": "붉은 날까지",
-    "en": "Even the Red Days",
-    "ja": "赤い日まで",
-    "zh-CN": "连同亏损日",
-    "zh-TW": "連同虧損日"
+    "ko": "손실까지 공개한 매매 일지",
+    "en": "Trading Log, Losses Included",
+    "ja": "損失も公開した売買日誌",
+    "zh-CN": "亏损也公开的交易日记",
+    "zh-TW": "連虧損也公開的交易日誌"
   },
   "tradeEnd1Title": {
     "ko": "봉인한 매매장",
@@ -3709,19 +3737,40 @@
     "zh-CN": "说好有空就休息，真有一晚空下来，我又点开了招聘信息。",
     "zh-TW": "說好有空就休息，真有一晚空下來，我又打開了徵才資訊。"
   },
+  "nightKeep": {
+    "ko": "그날 새벽에 강남에 집을 사겠다고 다시 마음먹었을 땐, 밥 먹는 시간까지 아끼면서 살 생각은 없었는데.",
+    "en": "That night I decided I still wanted a place in Gangnam. I didn’t figure I’d be cutting into dinner to get there.",
+    "ja": "あの夜、やっぱり江南に家を買うって決めたとき、飯の時間まで削るつもりはなかったんだけどな。",
+    "zh-CN": "那晚我还是决定要在江南买房。可我也没想过连吃饭的时间都要省啊。",
+    "zh-TW": "那晚我還是決定要在江南買房。可我也沒想過連吃飯的時間都要省啊。"
+  },
+  "nightLater": {
+    "ko": "꼭 강남이어야 하냐고, 그날은 아침에 다시 생각하자고 했지. 오늘은 밥 먹고 나서 생각해 볼까.",
+    "en": "Did it have to be Gangnam? Last time I put that off till morning. Maybe tonight I’ll give it some thought over dinner.",
+    "ja": "江南じゃなきゃだめなのか。あの日は朝になったら考えようって決めた。今日は飯を食べてから考えてみるか。",
+    "zh-CN": "非得是江南吗？那天我说等天亮再想。今天吃完饭再想想吧。",
+    "zh-TW": "非得是江南嗎？那天我說等天亮再想。今天吃完飯再想想吧。"
+  },
+  "nightHome": {
+    "ko": "강남이 아니어도 괜찮겠다 싶었던 날이 있었지. 집 근처에 늦게까지 밥 먹을 데가 있는지도 좀 알아볼걸.",
+    "en": "I remember thinking I could live somewhere other than Gangnam. Should’ve checked which places had somewhere to eat late nearby.",
+    "ja": "江南じゃなくてもいいかと思った日があったっけ。家の近くに遅くまで飯が食える店があるかも調べとけばよかった。",
+    "zh-CN": "有一天我觉得，不住江南也行。早知道该打听一下，家附近有没有开到很晚的饭馆。",
+    "zh-TW": "有一天我覺得，不住江南也好。早知道就該打聽一下，家附近有沒有開到很晚的飯館。"
+  },
   "nightJob": {
-    "ko": "그날 내 손으로 정한 일도 있었다. ‘%s’라고 적어 놓은 줄에 손가락이 걸렸다.",
-    "en": "I made a choice that day. My finger caught on the line where I'd written “%s”.",
-    "ja": "自分で決めたこともある。「%s」と書いたところに指が止まった。",
-    "zh-CN": "那天也有我自己做的决定。手指停在写着“%s”的那一行。",
-    "zh-TW": "那天也有我自己做的決定。手指停在寫著「%s」的那一行。"
+    "ko": "일할 때는 어땠더라. ‘%s’ 그때 그렇게 하기로 마음먹기까지 얼마나 걸렸지?",
+    "en": "What about work? “%s” How long had it taken him to make that decision?",
+    "ja": "仕事のときはどうだったっけ。「%s」あのとき、そう決めるまでにどれくらいかかっただろう。",
+    "zh-CN": "工作时呢？“%s”那时候下这个决定，他想了多久？",
+    "zh-TW": "工作時呢？「%s」那時候做這個決定，他想了多久？"
   },
   "nightCash": {
-    "ko": "계좌를 닫아도, 매달 얼마까지 잃어도 되는지는 아직 정하지 못했다.",
-    "en": "Even after closing the account screen I couldn't put a number on how much I could afford to lose each month.",
-    "ja": "口座を閉じても、毎月どこまでなら失えるのか決められない。",
-    "zh-CN": "关了账户页面，我还是说不准每月能承受多少损失。",
-    "zh-TW": "關了帳戶頁面，我還是說不準每月能承受多少損失。"
+    "ko": "이번 달에 쓸 돈은 따로 빼 놨던가. 민준은 계산기 대신 통장 잔액부터 확인했다.",
+    "en": "Had he set aside enough to live on this month? Minjun checked his bank balance before doing any more sums.",
+    "ja": "今月の生活費はよけておいたっけ。ミンジュンは計算を続ける前に口座の残高を確かめた。",
+    "zh-CN": "这个月的生活费留足了吗？Minjun没接着算，先看了眼账户余额。",
+    "zh-TW": "這個月的生活費有留夠嗎？Minjun沒繼續算，先看了眼帳戶餘額。"
   },
   "nightCrew": {
     "ko": "새벽에 커피 두 잔을 들고 오던 사람이 떠올랐다. 그 시간까지 깨어 있는 게 나뿐인 줄 알았는데.",
@@ -3771,5 +3820,75 @@
     "ja": "週5回の目標達成。これから休んでも記録は残ります。",
     "zh-CN": "每周5班的挑战已达标，休息也不会清零。",
     "zh-TW": "每週5班的挑戰已達標，休息也不會歸零。"
+  },
+  "leaseTotal": {
+    "ko": "새 보증금",
+    "en": "New deposit",
+    "ja": "新しい敷金",
+    "zh-CN": "新房押金",
+    "zh-TW": "新住處押金"
+  },
+  "leaseReturn": {
+    "ko": "돌려받을 보증금",
+    "en": "Deposit to be returned",
+    "ja": "戻ってくる敷金",
+    "zh-CN": "可退回的原押金",
+    "zh-TW": "可退還的原押金"
+  },
+  "leaseReturned": {
+    "ko": "돌려받은 보증금",
+    "en": "Deposit returned",
+    "ja": "返還された敷金",
+    "zh-CN": "已退回的原押金",
+    "zh-TW": "已退還的原押金"
+  },
+  "leaseDue": {
+    "ko": "오늘 낼 차액",
+    "en": "Due today",
+    "ja": "今日支払う差額",
+    "zh-CN": "今天要补的差额",
+    "zh-TW": "今天要補的差額"
+  },
+  "leaseNow": {
+    "ko": "현재 잔액",
+    "en": "Current balance",
+    "ja": "現在の残高",
+    "zh-CN": "当前余额",
+    "zh-TW": "目前餘額"
+  },
+  "leaseAfter": {
+    "ko": "계약 직후 잔액",
+    "en": "Balance after signing",
+    "ja": "契約直後の残高",
+    "zh-CN": "签约后余额",
+    "zh-TW": "簽約後餘額"
+  },
+  "leaseMonthly": {
+    "ko": "월 주거비",
+    "en": "Monthly housing cost",
+    "ja": "毎月の住居費",
+    "zh-CN": "每月住房开支",
+    "zh-TW": "每月居住費用"
+  },
+  "leaseNote": {
+    "ko": "보증금은 순자산에 포함됩니다. 계약 직후 잔액에서 이번 달 생활비가 나갑니다.",
+    "en": "The deposit counts toward net worth. This month’s living costs still have to come out of the balance.",
+    "ja": "敷金は純資産に含まれます。契約後の残高から今月の生活費を支払います。",
+    "zh-CN": "押金计入净资产。签约后的余额还要用来支付本月的生活费。",
+    "zh-TW": "押金計入淨資產。簽約後的餘額還要用來支付本月的生活費。"
+  },
+  "leaseReceipt": {
+    "ko": "추가로 낸 보증금 %s\n계약 직후 잔액 %s",
+    "en": "Deposit top-up %s\nBalance after signing %s",
+    "ja": "追加で支払った敷金 %s\n契約直後の残高 %s",
+    "zh-CN": "补交押金 %s\n签约后余额 %s",
+    "zh-TW": "補繳押金 %s\n簽約後餘額 %s"
+  },
+  "moveShort": {
+    "ko": "이사하려면 현금이 %s 있어야 합니다. 지금은 %s 부족합니다.",
+    "en": "You need %s in cash to move. You’re %s short.",
+    "ja": "引っ越しには現金が%s必要です。あと%s足りません。",
+    "zh-CN": "搬家需要备有%s现金，还差%s。",
+    "zh-TW": "搬家需要備妥%s現金，還差%s。"
   }
 }

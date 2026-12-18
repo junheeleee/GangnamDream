@@ -180,5 +180,47 @@
     "ja": "母は切符を二枚重ねて笑った。「行きはお父さん、帰りは私が取ったのよ。一本早かったら、スープが冷める前に席を立つところよ」",
     "zh-CN": "母亲把两张票叠在手里，笑了。“来的票你爸订的，回去的票我订。要是早一班，汤还没凉我们就得起身了。”",
     "zh-TW": "母親把兩張票疊在手裡，笑了。「來的票你爸訂的，回去的票我訂。要是早一班，湯還沒涼我們就得起身了。」"
+  },
+  "daeun_left_seoul": {
+    "ko": "서울에서 할 일이 많다고 대답하던 자기 목소리가 생각났다. 다은은 여기서 뭘 하고 싶었을까.",
+    "en": "He could hear himself saying how much he still had to do in Seoul. What had Daeun wanted to do here?",
+    "ja": "ソウルでやりたいことがたくさんあると答えた自分の声を思い出した。ダウンはここで何がしたかったんだろう。",
+    "zh-CN": "他想起自己说过，在首尔还有很多想做的事。Daeun 在这里想做的又是什么呢？",
+    "zh-TW": "他想起自己說過，在首爾還有好多想做的事。那 Daeun 在這裡想做些什麼呢？"
+  },
+  "daeun_left_first": {
+    "ko": "“가지 마요.” 계산대 앞에서는 이 말 뒤에 뭘 더 붙여야 할 것 같았다.",
+    "en": "“Please stay.” At the counter he’d felt he had to say something more than that.",
+    "ja": "「行かないでください」レジの前では、そのあとに何か続けなければいけない気がした。",
+    "zh-CN": "“别走。”在收银台前，他总觉得这句话后面还得再加点什么。",
+    "zh-TW": "「別走。」在收銀台前，他總覺得這句話後面還得再加點什麼。"
+  },
+  "daeun_saturday_room": {
+    "ko": "토요일 두 시에 만나 방을 알아봤다. 버스를 두 번 갈아타야 하는 곳은 다은이 지웠고, {name}은 관리비를 더해 보고 한 곳을 더 지웠다. 저녁엔 다은이 어머니께 전화해 서울에 좀 더 있겠다고 했다.",
+    "en": "They’d met at two on Saturday to look for a room. Daeun ruled out the places that took three buses to reach. {name} crossed off another after adding the building fees. That evening she called her mother to say she’d stay in Seoul a little longer.",
+    "ja": "土曜の二時に待ち合わせて、部屋を探した。バスを二回乗り継ぐ物件はダウンが消し、{name}は管理費を足してもう一件消した。夕方、ダウンは母親に電話して、もう少しソウルにいると伝えた。",
+    "zh-CN": "周六两点，两人碰面一起找房。要换两次公交车的，Daeun 都划掉了。{name}加上物业费一算，又划掉了一间。傍晚，Daeun 打电话告诉妈妈，自己想在首尔再待一阵子。",
+    "zh-TW": "星期六兩點，兩人碰面一起找房。得轉兩次公車的，Daeun 都劃掉了。{name}加上管理費一算，又劃掉了一間。傍晚，Daeun 打電話告訴媽媽，自己想在首爾再待一陣子。"
+  },
+  "daeun_saturday_bus": {
+    "ko": "토요일 새벽 다섯 시 반, 둘은 터미널에서 만났다. 부산행 첫차로 어머니를 뵈러 간 다은은 서울에 좀 더 남기로 했다. 새벽부터 나와 줘서 고맙다며 저녁을 사겠다고 했다.",
+    "en": "They’d met at the terminal at five thirty on Saturday morning. After taking the first bus to Busan to see her mother, Daeun told him she’d decided to stay in Seoul a little longer. She’d insisted on buying him dinner for coming out so early.",
+    "ja": "土曜の朝五時半、二人はバスターミナルで会った。プサン行きの始発で母親に会いに行ったダウンは、戻ってくると、もう少しソウルにいることにしたと言った。朝早くから来てくれたから、夕飯は自分がおごると。",
+    "zh-CN": "周六清晨五点半，两人在车站见了面。Daeun 坐首班车回釜山看了妈妈，回来后说自己决定在首尔再待一阵子。还说他一大早就赶来，晚饭得由她请。",
+    "zh-TW": "星期六清晨五點半，兩人在車站見了面。Daeun 搭首班車回釜山看了媽媽，回來後說自己決定在首爾再待一陣子。還說他一大早就趕來，晚餐得由她請。"
+  },
+  "daeun_supper": {
+    "ko": "김치전이 나왔다. 분식집에서 같이 저녁을 먹던 날처럼 다은이 물컵 밑에 계산서를 끼워 뒀다.",
+    "en": "The kimchi pancake arrived. Daeun tucked the check under her water glass, just as she had the evening they ate at the snack bar.",
+    "ja": "キムチチヂミが運ばれてきた。二人で軽食屋で夕飯を食べた日と同じように、ダウンが水のコップの下に伝票を挟んだ。",
+    "zh-CN": "泡菜煎饼端了上来。和那天在小吃店一起吃晚饭时一样，Daeun 把账单压在了水杯底下。",
+    "zh-TW": "泡菜煎餅端上來了。和那天一起在小吃店吃晚飯時一樣，Daeun 把帳單壓在水杯底下。"
+  },
+  "daeun_walk": {
+    "ko": "김치전이 나왔다. 다은이 웃으며 물었다. “오늘도 딱 40분이에요?” {name}은 휴대폰을 주머니에 넣었다. “오늘은 알람 안 맞췄어요.”",
+    "en": "The kimchi pancake arrived. Daeun grinned. “Do we get exactly forty minutes again?” {name} pocketed his phone. “I didn’t set an alarm this time.”",
+    "ja": "キムチチヂミが運ばれてきた。ダウンが笑って聞いた。「今日もきっかり四十分ですか？」{name}はスマホをポケットにしまった。「今日はアラームをかけてません」",
+    "zh-CN": "泡菜煎饼端上来了。Daeun 笑着问：“今天也只有四十分钟吗？”{name}把手机放回口袋。“今天没设闹钟。”",
+    "zh-TW": "泡菜煎餅端上來了。Daeun 笑著問：「今天也只有四十分鐘嗎？」{name}把手機收進口袋。「今天沒設鬧鐘。」"
   }
 }

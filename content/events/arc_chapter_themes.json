@@ -1582,6 +1582,68 @@
           "arc_y4_borrowed_name_withdrew_request"
         ],
         "result_text": "{name}은 공동 채무자 제안을 거두고, 지연의 이름이 들어가지 않은 종료 확인서를 받았다. 담당자는 같은 금리와 규모로는 다시 열리지 않는다고 했다.\n\n지연은 확인서를 읽고 가방을 닫았다. \"잘했다고는 안 할게. 오빠도 잃은 게 있으니까.\""
+      },
+      {
+        "text": "원금 9천만원, 손실 2천만원까지만 내 이름으로 적어 접수한다",
+        "choice_kind": "decision",
+        "flags": [
+          "arc_y4_borrowed_name_seen",
+          "arc_y4_borrowed_name_own_name_counteroffer"
+        ],
+        "result_text": "{name}은 공동 채무자 칸을 비워 둔 채, 자기 이름 아래에 원금 상한 9천만원과 손실 상한 2천만원을 적었다. 담당자가 접수번호를 불러 줬다. 승인은 심사가 끝나야 나온다고 했다.\n\n지연은 접수증을 받아 숫자 두 개를 손가락으로 짚었다. \"이건 오빠가 정한 선이네.\" 지연은 서명란이 빈 사본을 접지 않고 탁자에 내려놓은 채 부산행 시간을 확인했다."
+      }
+    ]
+  },
+  {
+    "id": "arc_y4_borrowed_name_jiyeon_document_gap",
+    "title": "지연과 본 빈칸",
+    "background": "meeting",
+    "portrait": "player_determined",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter4",
+      "borrowed_name"
+    ],
+    "cooldown": 9999,
+    "description": "지연이 부산에서 첫 기차로 올라왔다. {name}의 책상에는 공개 약관 화면, 거래 책임자의 요약, 직접 적은 계산 메모가 놓여 있었다. 지연은 세 장을 나란히 펴고 대주, 원금, 만기, 담보를 한 줄씩 찾았다. 어느 종이에도 네 항목이 한꺼번에 적혀 있지 않았다.\n\n\"오빠, 이거 원본은 어디 있어? 이름 칸은 있는데 누가 빌려주는지가 없잖아.\" 지연이 볼펜 끝으로 대주 칸을 두 번 두드렸다.\n\n{name}은 대답 대신 세 장을 다시 넘겼다. 대주 칸에서 손가락이 세 번 다 멈췄다.",
+    "description_memory_if_known": {
+      "arc_y4_family_partner_jiyeon&arc_y4_family_attended_together": "그날 식탁에서 지연의 이름을 꺼내는 건 쉬웠다. 빈칸투성이 종이 옆에 그 이름을 두는 건 다른 일이었다."
+    },
+    "choices": [
+      {
+        "text": "네 항목이 다 있는 원문을 달라고 하고 멈춘다",
+        "choice_kind": "decision",
+        "flags": [
+          "arc_y4_borrowed_name_seen",
+          "arc_y4_borrowed_name_requested_complete_terms"
+        ],
+        "result_text": "{name}은 지연이 보는 앞에서 담당자에게 문자를 보냈다. 대주, 원금, 만기, 담보 네 줄에 번호를 붙이고, 원문이 오기 전에는 이름도 서명도 진행하지 않는다고 적었다.\n\n답장은 오지 않았다. 지연은 이름 칸이 빈 종이를 반으로 접어 {name}에게 돌려줬다. \"원문 오면 그때 같이 보자. 그 전엔 여기 아무것도 안 써.\""
+      },
+      {
+        "text": "지연 이름은 빼고 내 조건만 따로 적어 접수한다",
+        "choice_kind": "decision",
+        "flags": [
+          "arc_y4_borrowed_name_seen",
+          "arc_y4_borrowed_name_own_name_counteroffer"
+        ],
+        "result_text": "{name}은 첫 줄에 ‘타인 명의 없음’이라고 쓰고, 자기 이름으로 원금 상한 9천만원과 손실 상한 2천만원만 적어 보냈다. 접수번호가 문자로 왔다. 원래 서류의 빈칸은 그대로였고, 승인 여부도 아직 몰랐다.\n\n지연이 접수번호를 소리 내어 한 번 읽었다. \"번호는 생겼네. 근데 오빠, 저쪽 빈칸은 이걸로 안 채워져.\" {name}은 고개를 끄덕였다."
+      },
+      {
+        "text": "이름을 빌리자던 말을 거두고 창구를 닫는다",
+        "choice_kind": "decision",
+        "flags": [
+          "arc_y4_borrowed_name_seen",
+          "arc_y4_borrowed_name_withdrew_request"
+        ],
+        "result_text": "{name}은 담당자에게 네 항목을 한 번에 확인할 수 없어 진행하지 않겠다고 보냈다. 지연의 이름이 들어갈 칸은 끝까지 비어 있었다.\n\n지연은 종이 세 장을 가지런히 모아 {name} 쪽으로 밀었다. \"아쉬운 거 알아. 그래도 빈칸에 내 이름 넣는 것보단 나아.\" 지연은 부산행 표를 확인하고 가방을 멨다."
       }
     ]
   },

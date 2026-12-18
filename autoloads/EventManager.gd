@@ -11,7 +11,33 @@ var narrative_bridge_results: Array = []
 var director_rules: Dictionary = {}
 var _follow_up_target_ids: Dictionary = {}
 
+const VISITS := preload("res://systems/StoryVisits.gd")
 const YEAR_ONE_FILM := preload("res://systems/YearOneFilm.gd")
+# These callbacks play a current conversation, date or shared routine.
+# Memories, chance sightings, goodbye messages and wedding news stay eligible.
+const DAEUN_WALK_CALLBACKS := ["callback_daeun_guarded_distance", "callback_daeun_guarded_echo"]
+const DAEUN_CURRENT_CONTACT := {
+	"callback_daeun_first_kind_memory": true,
+	YEAR_ONE_FILM.DAEUN_WARMTH: true,
+	"callback_daeun_first_date_next": true,
+	"callback_daeun_second_date_echo": true,
+	"callback_daeun_chose_her_echo": true,
+	"callback_daeun_committed_echo": true,
+	"callback_daeun_committed_gangnam_eve": true,
+	"callback_daeun_daily_life_echo": true,
+	"callback_daeun_together_late_night": true,
+	"callback_daeun_together_echo": true,
+	"callback_daeun_year3_stable_echo": true,
+	"callback_daeun_gangnam_first_echo": true,
+	"callback_daeun_honest_together_echo": true,
+	"callback_daeun_knows_struggle_echo": true,
+	"callback_daeun_bond_deepened_echo": true,
+	"callback_daeun_reconnected_echo": true,
+	"callback_daeun_supportive_echo": true,
+	"callback_daeun_texted_response": true,
+	"callback_told_daeun_everything_echo": true,
+	"callback_told_daeun_investing_echo": true,
+}
 const EVENT_DIRECTOR_PATH := "res://content/meta/event_director.json"
 # The foreground schedules these six internal story beats through authored choices.
 # Their turn-9999 condition keeps every unscheduled consumer out.
@@ -851,6 +877,21 @@ func _event_passes_hard_state_contracts(event: Dictionary) -> bool:
 	if id in preload("res://systems/CasinoRisk.gd").RECOVERY_SCENES and GameState.flags.get("relapsed", false):
 		return false
 	if not preload("res://systems/GambleBranchBeats.gd").story_available_in_build(id) or not YEAR_ONE_FILM.race_story_matches_history(id):
+		return false
+	if id in [VISITS.DA_MOVE, VISITS.DA_PHOTO_ECHO] and not VISITS.daeun_recall_ready(id, GameState.turn):
+		return false
+	# A guarded walk can lead to news only while the two are still acquaintances.
+	# Old runs can have the relationship outcome without its original fork flag.
+	if id in DAEUN_WALK_CALLBACKS and (GameState.flags.get("arc_daeun_fork_seen", false) \
+			or GameState.flags.get("daeun_chose_her", false) or VISITS.daeun_ended() or VISITS.daeun_live()):
+		return false
+	if DAEUN_CURRENT_CONTACT.has(id) and VISITS.daeun_ended():
+		return false
+	# The bench is a present-day meeting. Defer it on phone-only days.
+	if id == "callback_daeun_knows_struggle_echo" and VISITS.channel("daeun", GameState.turn) != "local":
+		return false
+	if id == "callback_daeun_first_kind_memory" and (
+			YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN) or YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN_REGULAR)):
 		return false
 	# October may have already paid off the dinner invitation. Old saves can
 	# still hold its original reservation; only an actual read spends it.

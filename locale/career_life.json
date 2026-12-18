@@ -2345,25 +2345,25 @@
     "zh-TW": "新人掃描了舊記錄，用司機的名字命名文件。"
   },
   "case0": {
-    "ko": "오늘 처음 내 이름으로 답을 보내야 한다. 퇴근 시간이 지났는데 수화기는 뜨겁다.",
-    "en": "My first reply under my own name. The receiver is still warm after closing.",
-    "ja": "初めて自分の名で返事を出す。終業後も受話器が温かい。",
-    "zh-CN": "第一次要署自己的名字回复。已经下班，听筒还是热的。",
-    "zh-TW": "第一次要署自己的名字回覆。已經下班，聽筒還是熱的。"
+    "ko": "퇴근 시간이 지났다. 내 이름으로 처음 보내는 답장인데, 한 군데만 더 확인하고 싶다.",
+    "en": "It’s past quitting time. This is the first reply I’ll sign myself, and there’s one more thing I want to check.",
+    "ja": "もう終業時刻を過ぎた。初めて自分の名前で出す返事だ。あと一か所だけ確認しておきたい。",
+    "zh-CN": "已经过了下班时间。这是我第一次署自己的名字回复，还有一处想再核实一下。",
+    "zh-TW": "已經過了下班時間。這是我第一次署自己的名字回覆，還有一處想再確認一下。"
   },
   "field_case0": {
-    "ko": "시급과 맞지 않는 현장 출근부에 또 내 서명이 있다. 오늘 처음 내 이름으로 답을 보내야 한다. 퇴근 시간이 지났는데 수화기는 뜨겁다.",
-    "en": "My signature is on another timesheet with the wrong rate. My first reply under my own name. The receiver is still warm after closing.",
-    "ja": "また単価が違う出勤簿に僕の署名がある。 初めて自分の名で返事を出す。終業後も受話器が温かい。",
-    "zh-CN": "又一张时薪不对的考勤表上有我的签名。 第一次要署自己的名字回复。已经下班，听筒还是热的。",
-    "zh-TW": "又一張時薪不對的考勤表上有我的簽名。 第一次要署自己的名字回覆。已經下班，聽筒還是熱的。"
+    "ko": "현장에서 같이 일한 형이 급여 명세서를 보여 줬다. 야간 수당이 빠졌다. 출근부를 보니 그날 퇴근 시간을 적은 게 나였다.",
+    "en": "A guy I worked with showed me his pay stub. His night premium was missing. I checked the timesheet. I’d written down his clock-out time that night.",
+    "ja": "現場で一緒だった先輩が給与明細を見せてくれた。深夜手当が抜けている。出勤簿を見ると、あの晩の退勤時刻を書いたのは僕だった。",
+    "zh-CN": "一起干活的大哥给我看了工资明细。少了夜班津贴。我翻开考勤表，那晚他的下班时间是我记的。",
+    "zh-TW": "一起工作的老大哥拿薪資明細給我看。少了夜班津貼。我翻開出勤表，那晚他的下班時間是我記的。"
   },
   "rider_case0": {
-    "ko": "배달 지도에서 지워진 골목에 주문이 들어왔다. 오늘 처음 내 이름으로 답을 보내야 한다. 퇴근 시간이 지났는데 수화기는 뜨겁다.",
-    "en": "An order came from an alley missing on the map. My first reply under my own name. The receiver is still warm after closing.",
-    "ja": "地図から消えた路地に注文が入った。 初めて自分の名で返事を出す。終業後も受話器が温かい。",
-    "zh-CN": "地图上消失的小巷里有人下了单。 第一次要署自己的名字回复。已经下班，听筒还是热的。",
-    "zh-TW": "地圖上消失的小巷裏有人下了單。 第一次要署自己的名字回覆。已經下班，聽筒還是熱的。"
+    "ko": "새로 온 기사가 지도를 들고 왔다. “이 집은 어디로 들어가요?” 가게 뒤로 난 골목이 배달 지도에 빠져 있다. 내일 아침엔 이 기사가 혼자 돌아야 한다.",
+    "en": "The new rider brought me a map. “How do I get to this house?” The alley behind the shop was missing from the route map. Tomorrow morning he’ll be on his own.",
+    "ja": "新人が地図を持ってきた。「この家、どこから入るんですか？」店の裏の路地が配達用の地図に載っていない。明日の朝は彼が一人で回る。",
+    "zh-CN": "新来的骑手拿着地图过来问：“这家从哪儿进去？”配送地图上漏了店后面那条巷子。明早他得自己跑。",
+    "zh-TW": "新來的外送員拿著地圖過來問：「這戶要從哪裡進去？」外送地圖上漏了店後面那條巷子。明早他得自己跑。"
   },
   "case0_a": {
     "ko": "직접 남아서 답을 보낸다",
@@ -2373,18 +2373,18 @@
     "zh-TW": "留下親自回覆"
   },
   "field_case0_a": {
-    "ko": "직접 남아서 답을 보낸다",
-    "en": "Stay and send it myself",
-    "ja": "残って返事を出す",
-    "zh-CN": "留下亲自回复",
-    "zh-TW": "留下親自回覆"
+    "ko": "남아서 퇴근 기록을 대조해 사무실에 보낸다",
+    "en": "Stay late, check the clock-out records and send them to the office",
+    "ja": "残って退勤記録を照合し、事務所に送る",
+    "zh-CN": "留下来核对下班记录，发给办公室",
+    "zh-TW": "留下來核對下班紀錄，傳給辦公室"
   },
   "rider_case0_a": {
-    "ko": "직접 남아서 답을 보낸다",
-    "en": "Stay and send it myself",
-    "ja": "残って返事を出す",
-    "zh-CN": "留下亲自回复",
-    "zh-TW": "留下親自回覆"
+    "ko": "남아서 골목 입구를 찍어 보낸다",
+    "en": "Stay late and send a photo of the alley entrance",
+    "ja": "残って路地の入口を撮って送る",
+    "zh-CN": "留下来拍张巷口的照片发给他",
+    "zh-TW": "留下來拍張巷口的照片傳給他"
   },
   "case0_b": {
     "ko": "당사자와 확인 시간을 잡는다",
@@ -2394,18 +2394,18 @@
     "zh-TW": "約好一起覈對"
   },
   "field_case0_b": {
-    "ko": "당사자와 확인 시간을 잡는다",
-    "en": "Arrange a joint review",
-    "ja": "相手と確認する時間を取る",
-    "zh-CN": "约好一起核对",
-    "zh-TW": "約好一起覈對"
+    "ko": "형과 출근부를 같이 볼 시간을 정한다",
+    "en": "Set a time to check the timesheet with him",
+    "ja": "先輩と出勤簿を確認する時間を決める",
+    "zh-CN": "跟大哥约个时间一起核对考勤表",
+    "zh-TW": "跟大哥約個時間一起核對出勤表"
   },
   "rider_case0_b": {
-    "ko": "당사자와 확인 시간을 잡는다",
-    "en": "Arrange a joint review",
-    "ja": "相手と確認する時間を取る",
-    "zh-CN": "约好一起核对",
-    "zh-TW": "約好一起覈對"
+    "ko": "출발 전에 같이 지도를 보자고 한다",
+    "en": "Offer to check the map together before he leaves",
+    "ja": "出発前に一緒に地図を見ようと誘う",
+    "zh-CN": "约好出发前一起看地图",
+    "zh-TW": "約好出發前一起看地圖"
   },
   "case0_echo0": {
     "ko": "내 서명이 있는 첫 답장. 보낸 시각은 밤 열한 시였다.",
@@ -2415,18 +2415,18 @@
     "zh-TW": "第一封署名回覆發在晚上十一點。"
   },
   "field_case0_echo0": {
-    "ko": "내 서명이 있는 첫 답장. 보낸 시각은 밤 열한 시였다.",
-    "en": "My first signed reply went out at eleven at night.",
-    "ja": "初めての署名入りの返事は夜十一時に出した。",
-    "zh-CN": "第一封署名回复发在晚上十一点。",
-    "zh-TW": "第一封署名回覆發在晚上十一點。"
+    "ko": "사무실에 보낸 출근부 사진을 다시 봤다. 밤 열한 시에 보낸 거였다.",
+    "en": "I looked again at the photo of the timesheet I’d sent the office. I’d sent it at eleven at night.",
+    "ja": "事務所に送った出勤簿の写真を見返した。送信時刻は夜の十一時だった。",
+    "zh-CN": "我又看了眼发给办公室的考勤表照片。发出去的时候已经是晚上十一点了。",
+    "zh-TW": "我又看了一眼傳給辦公室的出勤表照片。傳出去的時候已經是晚上十一點了。"
   },
   "rider_case0_echo0": {
-    "ko": "내 서명이 있는 첫 답장. 보낸 시각은 밤 열한 시였다.",
-    "en": "My first signed reply went out at eleven at night.",
-    "ja": "初めての署名入りの返事は夜十一時に出した。",
-    "zh-CN": "第一封署名回复发在晚上十一点。",
-    "zh-TW": "第一封署名回覆發在晚上十一點。"
+    "ko": "내가 찍어 보낸 골목 사진에 새 기사가 화살표를 그려 놨다. 다음에 오는 사람도 보라고.",
+    "en": "The new rider drew an arrow on the photo I’d sent of the alley. It was for the next person to take the route.",
+    "ja": "僕が送った路地の写真に、新人が矢印を描き込んでいた。次に回る人にもわかるように。",
+    "zh-CN": "新骑手在我发给他的巷口照片上画了个箭头，说是留给下一个跑这条线的人看。",
+    "zh-TW": "新來的外送員在我傳給他的巷口照片上畫了個箭頭，說要留給下一個跑這條路線的人看。"
   },
   "case0_echo1": {
     "ko": "둘이 확인한 종이에는 서로 다른 색의 밑줄이 남았다.",
@@ -2436,18 +2436,18 @@
     "zh-TW": "兩人覈對過的紙上有兩種顏色的線。"
   },
   "field_case0_echo1": {
-    "ko": "둘이 확인한 종이에는 서로 다른 색의 밑줄이 남았다.",
-    "en": "Our copy had two colors of underlining.",
-    "ja": "二人の紙には二色の下線が残った。",
-    "zh-CN": "两人核对过的纸上有两种颜色的线。",
-    "zh-TW": "兩人覈對過的紙上有兩種顏色的線。"
+    "ko": "형은 출근부에서 퇴근 시간을 짚었고 나는 급여 명세서에서 수당이 빠진 날을 찾았다. 같은 날이었다.",
+    "en": "He pointed to the clock-out time on the sheet. I found the day the premium was missing from his pay. The dates matched.",
+    "ja": "先輩が出勤簿の退勤時刻を指した。僕は給与明細から手当が抜けた日を探した。同じ日だった。",
+    "zh-CN": "大哥指着考勤表上的下班时间，我在工资明细里找到了漏发津贴的日子。是同一天。",
+    "zh-TW": "大哥指著出勤表上的下班時間，我在薪資明細裡找到了漏發津貼的日子。是同一天。"
   },
   "rider_case0_echo1": {
-    "ko": "둘이 확인한 종이에는 서로 다른 색의 밑줄이 남았다.",
-    "en": "Our copy had two colors of underlining.",
-    "ja": "二人の紙には二色の下線が残った。",
-    "zh-CN": "两人核对过的纸上有两种颜色的线。",
-    "zh-TW": "兩人覈對過的紙上有兩種顏色的線。"
+    "ko": "지도에 골목을 그려 줬더니 그 친구가 가게 이름도 적었다. “아침엔 문이 닫혀 있을 테니까요.”",
+    "en": "I drew in the alley. He added the shop’s name. “It’ll be closed when I get there in the morning.”",
+    "ja": "僕が地図に路地を描き足すと、彼は店の名前も書いた。「朝はまだ開いてないでしょうから」",
+    "zh-CN": "我在地图上补了条巷子，他又写上店名。“我早上去的时候，店还没开呢。”",
+    "zh-TW": "我在地圖上補了條巷子，他又寫上店名。「我早上去的時候，店還沒開呢。」"
   },
   "case1": {
     "ko": "누군가 내가 적어 둔 날짜를 지웠다. 그날 일한 사람을 찾으려면 창고에서 묵은 상자를 꺼내야 한다.",
@@ -2457,18 +2457,18 @@
     "zh-TW": "日期被擦掉了。原件在倉庫。"
   },
   "field_case1": {
-    "ko": "시급과 맞지 않는 현장 출근부에 또 내 서명이 있다. 누군가 내가 적어 둔 날짜를 지웠다. 그날 일한 사람을 찾으려면 창고에서 묵은 상자를 꺼내야 한다.",
-    "en": "My signature is on another timesheet with the wrong rate. The date is gone. The original is in storage.",
-    "ja": "また単価が違う出勤簿に僕の署名がある。 日付が消えた。原本は倉庫にある。",
-    "zh-CN": "又一张时薪不对的考勤表上有我的签名。 日期被擦掉了。原件在仓库。",
-    "zh-TW": "又一張時薪不對的考勤表上有我的簽名。 日期被擦掉了。原件在倉庫。"
+    "ko": "창고에서 야간조 출근부 사본을 받았다. 서명은 다 있는데 맨 위 날짜가 잘렸다. 원본은 창고에 쌓인 서류 상자 어딘가에 있다.",
+    "en": "The warehouse sent a copy of the night shift timesheet. All the signatures were there, but the date at the top was cut off. The original is in one of the boxes in storage.",
+    "ja": "倉庫から夜勤の出勤簿のコピーが届いた。署名はそろっているのに、上の日付が切れている。原本は倉庫に積んだ書類箱のどれかに入っている。",
+    "zh-CN": "仓库送来夜班考勤表的复印件。签名都在，最上面的日期却没印上。原件就在仓库那堆档案箱里。",
+    "zh-TW": "倉庫送來夜班出勤表的影本。簽名都在，最上面的日期卻沒印到。正本就在倉庫那堆文件箱裡。"
   },
   "rider_case1": {
-    "ko": "배달 지도에서 지워진 골목에 주문이 들어왔다. 누군가 내가 적어 둔 날짜를 지웠다. 그날 일한 사람을 찾으려면 창고에서 묵은 상자를 꺼내야 한다.",
-    "en": "An order came from an alley missing on the map. The date is gone. The original is in storage.",
-    "ja": "地図から消えた路地に注文が入った。 日付が消えた。原本は倉庫にある。",
-    "zh-CN": "地图上消失的小巷里有人下了单。 日期被擦掉了。原件在仓库。",
-    "zh-TW": "地圖上消失的小巷裏有人下了單。 日期被擦掉了。原件在倉庫。"
+    "ko": "야간 배차표 한 장이 비에 젖었다. 기사 이름은 보이는데 날짜가 번졌다. 사무실에 모아 둔 배달 전표와 맞춰 보면 알 수 있다.",
+    "en": "Rain soaked a night dispatch sheet. The riders’ names are legible, but the date ran. I can check it against the delivery slips at the office.",
+    "ja": "夜の配車表が一枚、雨にぬれた。配達員の名前は読めるが、日付がにじんでいる。事務所にある配達伝票と照らし合わせればわかる。",
+    "zh-CN": "一张夜班派单表被雨淋湿了。骑手的名字还看得清，日期却洇开了。可以拿办公室存的配送单来核对。",
+    "zh-TW": "一張夜班派單表被雨淋濕了。外送員的名字還看得清，日期卻糊了。可以拿辦公室留存的外送單來核對。"
   },
   "case1_a": {
     "ko": "야간 기록 복구를 맡는다",
@@ -2520,18 +2520,18 @@
     "zh-TW": "舊紙之間是我的字跡。"
   },
   "field_case1_echo0": {
-    "ko": "오래된 종이 사이에서 지난 내 필체를 찾았다.",
-    "en": "There was my handwriting between the old sheets.",
-    "ja": "古い紙の間に僕の字があった。",
-    "zh-CN": "旧纸之间是我的字迹。",
-    "zh-TW": "舊紙之間是我的字跡。"
+    "ko": "상자 바닥에서 출근부 원본을 찾았다. 맨 위 날짜는 내가 쓴 글씨였다.",
+    "en": "I found the original timesheet at the bottom of a box. The date at the top was in my handwriting.",
+    "ja": "箱の底から出勤簿の原本が出てきた。上の日付は僕の字だった。",
+    "zh-CN": "我在箱底找到了考勤表原件。最上面的日期是我写的。",
+    "zh-TW": "我在箱底找到了出勤表正本。最上面的日期是我寫的。"
   },
   "rider_case1_echo0": {
-    "ko": "오래된 종이 사이에서 지난 내 필체를 찾았다.",
-    "en": "There was my handwriting between the old sheets.",
-    "ja": "古い紙の間に僕の字があった。",
-    "zh-CN": "旧纸之间是我的字迹。",
-    "zh-TW": "舊紙之間是我的字跡。"
+    "ko": "마지막 배달 전표에 내가 쓴 주소가 남아 있었다. 배차표 맨 아래 집과 같았다.",
+    "en": "I recognized the address I’d written on the last delivery slip. It matched the last house on the dispatch sheet.",
+    "ja": "最後の配達伝票に、僕が書いた住所が残っていた。配車表の一番下の家と同じだった。",
+    "zh-CN": "最后一张配送单上留着我写的地址，跟派单表最后一户对上了。",
+    "zh-TW": "最後一張外送單上留著我寫的地址，跟派單表最後一戶對上了。"
   },
   "case1_echo1": {
     "ko": "통화는 짧았다. “나도 그 날짜 적어 놨어.”",
@@ -2555,25 +2555,25 @@
     "zh-TW": "電話很短。「我也記下了。」"
   },
   "case2": {
-    "ko": "이 일을 다음 사람에게 가르쳐 달라는 부탁이 왔다. 내가 틀렸던 부분은 접힌 자국만 남았다.",
-    "en": "I'm asked to train someone. My mistake is hidden in a fold.",
-    "ja": "新人に教えてほしいと言われた。失敗は折り目の中だ。",
-    "zh-CN": "有人请我教新人。我的错误藏在折痕里。",
-    "zh-TW": "有人請我教新人。我的錯誤藏在摺痕裏。"
+    "ko": "새로 온 사람에게 이 일을 가르쳐 달란다. 내가 처음 맡았을 때 실수한 부분은 지금도 자료를 펴자마자 눈에 들어온다.",
+    "en": "I’ve been asked to show the new person how to do this. As soon as I open the file, I spot the part I got wrong on my first try.",
+    "ja": "新人にこの仕事を教えてほしいと頼まれた。資料を開くと、最初に僕が間違えたところが今でも真っ先に目に入る。",
+    "zh-CN": "有人托我教新人怎么做。资料一打开，我头一眼看见的还是自己当初出错的地方。",
+    "zh-TW": "有人託我教新人怎麼做。資料一打開，我第一眼看到的還是自己當初出錯的地方。"
   },
   "field_case2": {
-    "ko": "시급과 맞지 않는 현장 출근부에 또 내 서명이 있다. 이 일을 다음 사람에게 가르쳐 달라는 부탁이 왔다. 내가 틀렸던 부분은 접힌 자국만 남았다.",
-    "en": "My signature is on another timesheet with the wrong rate. I'm asked to train someone. My mistake is hidden in a fold.",
-    "ja": "また単価が違う出勤簿に僕の署名がある。 新人に教えてほしいと言われた。失敗は折り目の中だ。",
-    "zh-CN": "又一张时薪不对的考勤表上有我的签名。 有人请我教新人。我的错误藏在折痕里。",
-    "zh-TW": "又一張時薪不對的考勤表上有我的簽名。 有人請我教新人。我的錯誤藏在摺痕裏。"
+    "ko": "새로 온 사람에게 야간 출근부 쓰는 법을 알려 달란다. 자정을 넘겨 퇴근하면 날짜를 어느 쪽에 적는지 나도 처음엔 틀렸다.",
+    "en": "They asked me to show the new hire how to fill out the night shift sheet. My first time, I got the date wrong when I clocked out after midnight.",
+    "ja": "新人に夜勤の出勤簿の書き方を教えてくれと言われた。日付をまたいで退勤するとき、僕も最初は書く日を間違えた。",
+    "zh-CN": "他们让我教新人填夜班考勤表。过了零点下班该写哪天，我头一次也填错了。",
+    "zh-TW": "他們要我教新人填夜班出勤表。過了午夜下班該填哪一天，我頭一次也寫錯了。"
   },
   "rider_case2": {
-    "ko": "배달 지도에서 지워진 골목에 주문이 들어왔다. 이 일을 다음 사람에게 가르쳐 달라는 부탁이 왔다. 내가 틀렸던 부분은 접힌 자국만 남았다.",
-    "en": "An order came from an alley missing on the map. I'm asked to train someone. My mistake is hidden in a fold.",
-    "ja": "地図から消えた路地に注文が入った。 新人に教えてほしいと言われた。失敗は折り目の中だ。",
-    "zh-CN": "地图上消失的小巷里有人下了单。 有人请我教新人。我的错误藏在折痕里。",
-    "zh-TW": "地圖上消失的小巷裏有人下了單。 有人請我教新人。我的錯誤藏在摺痕裏。"
+    "ko": "새 기사에게 이 구역을 알려 달란다. 같은 이름을 쓰는 빌라 두 동이 골목 양쪽에 있다. 나도 처음엔 반대편 계단을 꼭대기까지 올라갔다.",
+    "en": "I’ve been asked to show a new rider around. Two buildings facing each other across the alley have the same name. My first time there, I climbed all the stairs in the wrong one.",
+    "ja": "新人にこの辺りを案内することになった。路地を挟んで同じ名前のアパートが二棟ある。僕も最初は違うほうの階段を一番上まで上った。",
+    "zh-CN": "站里让我带新骑手认路。巷子两边各有一栋同名的公寓。我头一回来就走错了楼，一口气爬到了顶层。",
+    "zh-TW": "站裡要我帶新來的外送員認路。巷子兩邊各有一棟同名的公寓。我頭一次來就走錯棟，一路爬到了頂樓。"
   },
   "case2_a": {
     "ko": "퇴근 후 직접 시범을 보인다",
@@ -2590,11 +2590,11 @@
     "zh-TW": "下班後示範"
   },
   "rider_case2_a": {
-    "ko": "퇴근 후 직접 시범을 보인다",
-    "en": "Give a late demonstration",
-    "ja": "夜に実演する",
-    "zh-CN": "下班后示范",
-    "zh-TW": "下班後示範"
+    "ko": "일을 마치고 같이 골목을 돌아본다",
+    "en": "Walk the alley together after work",
+    "ja": "仕事が終わったら一緒に路地を歩く",
+    "zh-CN": "收工后一起去巷子里认路",
+    "zh-TW": "收工後一起去巷子裡認路"
   },
   "case2_b": {
     "ko": "실수까지 적은 사본을 넘긴다",
@@ -2611,11 +2611,11 @@
     "zh-TW": "交出標着錯誤的副本"
   },
   "rider_case2_b": {
-    "ko": "실수까지 적은 사본을 넘긴다",
-    "en": "Share my annotated mistakes",
-    "ja": "失敗を記した写しを渡す",
-    "zh-CN": "交出标着错误的副本",
-    "zh-TW": "交出標着錯誤的副本"
+    "ko": "헷갈렸던 건물을 지도에 표시해 건넨다",
+    "en": "Mark the buildings on a map and hand it over",
+    "ja": "間違えやすい建物に印をつけて地図を渡す",
+    "zh-CN": "把容易搞混的楼标在地图上交给他",
+    "zh-TW": "把容易弄混的公寓標在地圖上交給他"
   },
   "case2_echo0": {
     "ko": "시범이 끝나자 새로 온 사람이 내 실수를 먼저 짚었다.",
@@ -2625,18 +2625,18 @@
     "zh-TW": "新人先發現了我的錯誤。"
   },
   "field_case2_echo0": {
-    "ko": "시범이 끝나자 새로 온 사람이 내 실수를 먼저 짚었다.",
-    "en": "The newcomer spotted my mistake first.",
-    "ja": "新人が先に僕の失敗に気づいた。",
-    "zh-CN": "新人先发现了我的错误。",
-    "zh-TW": "新人先發現了我的錯誤。"
+    "ko": "자정이 넘은 퇴근 시간을 쓰자 옆에서 물었다. “그럼 날짜도 바꿔야죠?”",
+    "en": "I wrote down a clock-out time after midnight. “Then the date changes too, right?” the new hire asked.",
+    "ja": "日付をまたいだ退勤時刻を書いたら、隣から「じゃあ、日付も変えますよね？」と聞かれた。",
+    "zh-CN": "我刚写下过了零点的下班时间，新人就在旁边问：“那日期也得改吧？”",
+    "zh-TW": "我才寫下過了午夜的下班時間，新人就在旁邊問：「那日期也要改吧？」"
   },
   "rider_case2_echo0": {
-    "ko": "시범이 끝나자 새로 온 사람이 내 실수를 먼저 짚었다.",
-    "en": "The newcomer spotted my mistake first.",
-    "ja": "新人が先に僕の失敗に気づいた。",
-    "zh-CN": "新人先发现了我的错误。",
-    "zh-TW": "新人先發現了我的錯誤。"
+    "ko": "새 기사는 두 건물 앞에 한 번씩 서 보더니 휴대폰을 꺼냈다. “계단 색이 다르네요.”",
+    "en": "The new rider stopped in front of each building, then took out his phone. “The stairs are different colors.”",
+    "ja": "新人は両方の建物の前で一度ずつ立ち止まり、スマホを取り出した。「階段の色が違いますね」",
+    "zh-CN": "新骑手在两栋楼前各站了一会儿，掏出手机说：“楼梯颜色不一样啊。”",
+    "zh-TW": "新來的外送員在兩棟公寓前各站了一會兒，拿出手機說：「樓梯的顏色不一樣耶。」"
   },
   "case2_echo1": {
     "ko": "다음 날 내 사본 여백에 질문이 세 개 적혔다.",
@@ -2653,11 +2653,11 @@
     "zh-TW": "頁邊多了三個問題。"
   },
   "rider_case2_echo1": {
-    "ko": "다음 날 내 사본 여백에 질문이 세 개 적혔다.",
-    "en": "Three questions appeared in the margin.",
-    "ja": "余白に質問が三つ増えた。",
-    "zh-CN": "页边多了三个问题。",
-    "zh-TW": "頁邊多了三個問題。"
+    "ko": "다음 날 지도를 돌려받았다. 두 건물 사이에 ‘여기 주차해도 돼요?’라고 적혀 있었다.",
+    "en": "He gave the map back the next day. Between the two buildings he’d written, “Can I park here?”",
+    "ja": "翌日、地図が戻ってきた。二棟の間に「ここ、駐車してもいいですか？」と書いてあった。",
+    "zh-CN": "第二天他把地图还给了我。两栋楼之间写着一句：“这儿能停车吗？”",
+    "zh-TW": "隔天他把地圖還給了我。兩棟公寓之間寫著一句：「這裡可以停車嗎？」"
   },
   "case3": {
     "ko": "흩어진 자료를 한 묶음으로 돌려받았다. 마지막 칸에는 누구의 연락처를 적어야 할까.",
@@ -2667,18 +2667,18 @@
     "zh-TW": "文件退回來了。最後一欄填誰的號碼？"
   },
   "field_case3": {
-    "ko": "시급과 맞지 않는 현장 출근부에 또 내 서명이 있다. 흩어진 자료를 한 묶음으로 돌려받았다. 마지막 칸에는 누구의 연락처를 적어야 할까.",
-    "en": "My signature is on another timesheet with the wrong rate. The file comes back. Whose number belongs in the last box?",
-    "ja": "また単価が違う出勤簿に僕の署名がある。 資料が戻った。最後の欄は誰の番号にするか。",
-    "zh-CN": "又一张时薪不对的考勤表上有我的签名。 文件退回来了。最后一栏填谁的号码？",
-    "zh-TW": "又一張時薪不對的考勤表上有我的簽名。 文件退回來了。最後一欄填誰的號碼？"
+    "ko": "주말 작업 명단이 나왔다. 출근부에서 이름이 빠진 사람은 누구한테 전화하냐고 형이 물었다. 명단 맨 아래 연락처가 비어 있다.",
+    "en": "The weekend roster is out. A coworker asked who to call if a name is missing from the timesheet. The contact line at the bottom is blank.",
+    "ja": "週末の作業名簿が出た。出勤簿に名前がなかったら誰に電話すればいいのかと先輩に聞かれた。名簿の下の連絡先が空欄だ。",
+    "zh-CN": "周末的排班表出来了。大哥问，考勤表上漏了名字该给谁打电话。排班表最下面的联系电话还空着。",
+    "zh-TW": "週末的班表出來了。老大哥問，出勤表上漏了名字該打給誰。班表最下面的聯絡電話還空著。"
   },
   "rider_case3": {
-    "ko": "배달 지도에서 지워진 골목에 주문이 들어왔다. 흩어진 자료를 한 묶음으로 돌려받았다. 마지막 칸에는 누구의 연락처를 적어야 할까.",
-    "en": "An order came from an alley missing on the map. The file comes back. Whose number belongs in the last box?",
-    "ja": "地図から消えた路地に注文が入った。 資料が戻った。最後の欄は誰の番号にするか。",
-    "zh-CN": "地图上消失的小巷里有人下了单。 文件退回来了。最后一栏填谁的号码？",
-    "zh-TW": "地圖上消失的小巷裏有人下了單。 文件退回來了。最後一欄填誰的號碼？"
+    "ko": "주말 배차표를 나눠 주는데 새 기사가 물었다. “길 못 찾으면 누구한테 전화해요?” 주말 당직자 칸이 비어 있었다.",
+    "en": "I was handing out the weekend routes when a new rider asked, “Who do I call if I get lost?” No one was listed for weekend duty.",
+    "ja": "週末の配車表を配っていたら、新人が聞いた。「道がわからなかったら誰に電話すればいいですか？」週末の当番欄は空白だった。",
+    "zh-CN": "我发周末派单表时，新骑手问：“找不到路给谁打电话？”周末值班那一栏还空着。",
+    "zh-TW": "我在發週末派單表，新來的外送員問：「找不到路要打給誰？」週末值班那一欄還空著。"
   },
   "case3_a": {
     "ko": "내 번호를 쓰고 주말에 대기한다",
@@ -2730,18 +2730,18 @@
     "zh-TW": "週末第一通電話是道謝的。"
   },
   "field_case3_echo0": {
-    "ko": "주말 저녁 처음 울린 전화는 고맙다는 한마디였다.",
-    "en": "The first weekend call was a thank-you.",
-    "ja": "週末最初の電話はお礼だった。",
-    "zh-CN": "周末第一通电话是道谢的。",
-    "zh-TW": "週末第一通電話是道謝的。"
+    "ko": "토요일 저녁에 전화가 왔다. “이번엔 내 이름 들어갔다. 고맙다.”",
+    "en": "He called on Saturday evening. “My name’s on there this time. Thanks.”",
+    "ja": "土曜の晩に電話が来た。「今回は俺の名前、ちゃんと載ってたよ。ありがとな」",
+    "zh-CN": "周六晚上大哥打来电话。“这回有我的名字了。谢了。”",
+    "zh-TW": "週六晚上老大哥打來電話。「這次有我的名字了。謝啦。」"
   },
   "rider_case3_echo0": {
-    "ko": "주말 저녁 처음 울린 전화는 고맙다는 한마디였다.",
-    "en": "The first weekend call was a thank-you.",
-    "ja": "週末最初の電話はお礼だった。",
-    "zh-CN": "周末第一通电话是道谢的。",
-    "zh-TW": "週末第一通電話是道謝的。"
+    "ko": "일요일 저녁에 같은 번호로 다시 전화가 왔다. “찾았어요. 여기 맞아요.”",
+    "en": "The same number rang again on Sunday evening. “Found it. I’m at the right place.”",
+    "ja": "日曜の晩、同じ番号からまた電話が来た。「見つかりました。ここで合ってます」",
+    "zh-CN": "周日晚上，刚才那个号码又打了过来。“找到了，就是这儿。”",
+    "zh-TW": "週日晚上，剛才那個號碼又打來了。「找到了，就是這裡。」"
   },
   "case3_echo1": {
     "ko": "일요일 아침에 눈을 떴다. 전화는 이미 다음 사람이 받았다.",

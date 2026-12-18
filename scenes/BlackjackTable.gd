@@ -118,12 +118,14 @@ func open() -> void:
 	AudioManager.play("card_shuffle")
 
 func _on_exit() -> void:
+	if not visible:
+		return
 	if wallet.pending:
 		return
 	if _phase in [Phase.PLAYER_TURN, Phase.DEALER_TURN]:
 		return
 	if _rounds > 0:
-		wallet.record_minigame_play("blackjack")
+		wallet.record_minigame_play("blackjack", _rounds)
 	visible = false
 	closed.emit()
 

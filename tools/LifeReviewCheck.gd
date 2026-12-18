@@ -20,16 +20,35 @@ func _ready() -> void:
 		return
 	AudioManager.sfx_enabled = false
 	_check_saturday()
+	_check_photographs()
+	_check_final_conversation()
+	_check_ending_replies()
+	await _check_caption_bounds()
 	_check_receipts()
 	_check_time_record()
+	_check_run_card_months()
+	_check_first_run_hints()
+	_check_ending_discovery()
+	_check_play_achievements()
 	_check_notebook()
 	_check_walk_home()
 	_check_shifts()
 	_check_couple()
+	_check_daeun_evenings()
 	_check_markets()
 	_check_trade_memory()
+	_check_diner_memory()
+	_check_ending_work()
 	_check_contract()
 	_check_paths()
+	_check_moving_day()
+	_check_jiyeon_home()
+	_check_last_message()
+	_check_jiyeon_dating_ending()
+	_check_jiyeon_married_afterword()
+	_check_hyunsu_afterword()
+	_check_petition_afterword()
+	_check_jaehyuk_afterword()
 	_check_fifth()
 	_check_seoul()
 	_check_outing_records()
@@ -39,7 +58,7 @@ func _ready() -> void:
 	await _release_audio_for_exit()
 	for failure in _failures: push_error(failure)
 	if _failures.is_empty():
-		print("LIFE_REVIEW_OK locales=5 dated_family=2 contract=3 idempotent mastery losses wedding founder")
+		print("LIFE_REVIEW_OK locales=5 dated_family=2 contract=3 idempotent mastery losses wedding proposal_cards founder")
 	get_tree().quit(0 if _failures.is_empty() else 1)
 
 
@@ -152,6 +171,202 @@ func _check_notebook() -> void:
 	print("NOTEBOOK_OK rent=2 wishes=3 places=3 locales=5")
 
 
+func _check_ending_discovery() -> void:
+	var data := MetaProgression.data.duplicate(true)
+	var receipt := MetaProgression._new_this_run.duplicate(true)
+	var language := LocaleManager.language
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var id := "healthy_retirement"
+	reset_life(241)
+	GameState.flags.full_story_ending_id = id
+	MetaProgression.data.discovered_endings = []
+	MetaProgression.data.achievements = DataRegistry.achievements_by_id.keys()
+	MetaProgression.data.achievements.erase("drawer_truth")
+	GameState.finish_run(id)
+	game.set("_ending_id", id)
+	var original := MetaProgression.data.duplicate(true)
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		var title := LIFE.line("paceTitle")
+		game.set("_ending_data", {"id": id, "title": title})
+		var lines := _discovery_lines(game)
+		var empty := LocaleManager.ui("새로 열린 기록 없음", "No newly opened records")
+		_expect(lines.count(title) == 1 and not lines.contains(empty),
+			"first discovery missing its edition " + lang)
+		var photo := preload("res://systems/LifePrints.gd").label("daeunEnd0Title")
+		game.set("_walk_home_shown", true)
+		for variant in [title, photo]:
+			game.set("_ending_data", {"id": id, "title": variant})
+			var together := _discovery_lines(game)
+			_expect(together.count(variant) == 1 and together.count(photo) == 1
+				and together.count(LIFE.line("walkReplay")) == 1, "duplicate walk title " + lang)
+		game.set("_walk_home_shown", false)
+		game.set("_ending_data", {"id": id, "title": title})
+		game.set("_ending_id", "second_love")
+		var other := _discovery_lines(game)
+		_expect(not other.contains(title) and other.contains(empty), "borrowed a different ending " + lang)
+		game.set("_ending_id", id)
+	_expect(MetaProgression.data == original, "display changed the collection")
+	# A post-credits award happens after the first page has been built.
+	game.call("_unlock_drawer_truth_achievement")
+	_discovery_lines(game)
+	_expect(game.get("_ending_new_achievements") == ["drawer_truth"], "post-credits achievement missing")
+	GameState.is_game_over = false
+	_expect(MetaProgression.get_new_unlocks() == {"achievements": []}, "finished unlocks before ending")
+	GameState.is_game_over = true
+	GameState.flags.full_story_ending_id = "second_love"
+	_expect(MetaProgression.get_new_unlocks() == {"achievements": []}, "other ending in this life")
+	reset_life(241)
+	GameState.flags.full_story_ending_id = id
+	GameState.is_game_over = true
+	_expect(MetaProgression.get_new_unlocks() == {"achievements": []}, "same ending in another life")
+	GameState.finish_run(id)
+	_expect(MetaProgression.get_new_unlocks() == {"achievements": []}, "repeat discovery")
+	_expect(MetaProgression.get_discovered_endings() == [id], "duplicate collection entry")
+	MetaProgression.data = data
+	MetaProgression._new_this_run = receipt
+	MetaProgression.save_meta()
+	LocaleManager.set_language(language)
+	game.free()
+
+
+func _check_play_achievements() -> void:
+	var original := MetaProgression.data.duplicate(true)
+	var previous := MetaProgression._new_this_run.duplicate(true)
+	var language := LocaleManager.language
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var ending := "healthy_retirement"
+	reset_life(4)
+	MetaProgression.data.achievements = DataRegistry.achievements_by_id.keys()
+	for id in ["first_pay", "drawer_truth", "kept_evidence"]:
+		MetaProgression.data.achievements.erase(id)
+	MetaProgression.data.erase("achievement_origins")
+	MetaProgression.data.discovered_endings = []
+	_expect(SaveManager.save_game(8), "before first pay")
+	GameState.flags.living_weeks = {"1":{"settled":true, "short":false, "worked":1, "earned":60000}}
+	var keepsakes := preload("res://systems/EveningKeepsakes.gd")
+	keepsakes.collect(4)
+	_expect(MetaProgression.play_awards() == ["first_pay"], "first pay did not reach this run")
+	_expect(SaveManager.save_game(9), "after first pay")
+	var wallet := MetaProgression.data.duplicate(true)
+	_expect(SaveManager.load_game(8) and MetaProgression.play_awards().is_empty(),
+		"rewound save showed a later award in the same week")
+	_expect(SaveManager.load_game(9) and MetaProgression.play_awards() == ["first_pay"], "lost first pay on load")
+	MetaProgression.restore_play_awards(["first_pay", "first_pay", "month_clear", 1, "unknown"])
+	_expect(MetaProgression.play_awards() == ["first_pay"], "invented, duplicated or pre-existing award")
+	GameState.turn = 3
+	_expect(MetaProgression.play_awards().is_empty(), "award before its week")
+	GameState.turn = 4
+	MetaProgression.restore_play_awards(null)
+	keepsakes.collect(4)
+	_expect(MetaProgression.play_awards() == ["first_pay"] and MetaProgression.data == wallet,
+		"reopening month-end failed to recover a display without granting twice")
+	reset_life(4)
+	MetaProgression.restore_play_awards(["first_pay"])
+	_expect(MetaProgression.play_awards().is_empty(), "another run borrowed first pay")
+	MetaProgression.load_meta()
+	_expect(SaveManager.load_game(9) and MetaProgression.play_awards() == ["first_pay"], "cold restore lost first pay")
+	GameState.turn = 241
+	GameState.flags.full_story_ending_id = ending
+	GameState.flags.presented_artifact_correct = true
+	GameState.finish_run(ending)
+	_expect(SaveManager.save_game(10), "terminal award checkpoint")
+	game.set("_ending_id", ending)
+	game.set("_ending_data", EndingSystem.get_ending(ending))
+	game.call("_unlock_drawer_truth_achievement")
+	var collected := MetaProgression.data.duplicate(true)
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		var lines := _discovery_lines(game)
+		_expect(game.get("_ending_new_achievements") == ["first_pay","kept_evidence","drawer_truth"],
+			"live, final or post-credits award missing " + lang)
+		for id in ["first_pay","kept_evidence","drawer_truth"]:
+			_expect(lines.count(game.call("_achievement_display_name", id)) == 1, "award count " + id + lang)
+		_expect(MetaProgression.get_new_unlocks("second_love").achievements.is_empty(), "wrong ending " + lang)
+	_expect(MetaProgression.data == collected, "display re-granted an achievement")
+	MetaProgression._new_this_run = {"achievements":[]}
+	reset_life(1)
+	_expect(SaveManager.load_game(10) and MetaProgression.get_new_unlocks(ending) == {"achievements":["first_pay"]},
+		"resuming a finished save lost first pay or announced a second discovery")
+	_expect(SaveManager.load_game(8) and MetaProgression.get_new_unlocks().achievements.is_empty(),
+		"old slot inherited ending awards")
+	MetaProgression.data = original
+	MetaProgression._new_this_run = previous
+	MetaProgression.save_meta()
+	LocaleManager.set_language(language)
+	game.free()
+
+
+func _discovery_lines(game: Object) -> String:
+	var panel := VBoxContainer.new()
+	game.call("_ending_playstyle", panel)
+	game.call("_ending_add_unlocks", panel)
+	var lines := PackedStringArray()
+	for label: Label in panel.find_children("*", "Label", true, false):
+		lines.append(label.text)
+	panel.free()
+	return "\n".join(lines)
+
+
+func _check_first_run_hints() -> void:
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var original: Dictionary = MetaProgression.data.duplicate(true)
+	var language := LocaleManager.language
+	MetaProgression.data.total_runs = 0
+	reset_life(241)
+	GameState.investment_skill = 100
+	var flags := GameState.flags
+	flags.sangchul_truth_known = true
+	flags.father_passed = true
+	flags.daeun_let_her_go = true
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		# record_run has already counted the current life before the UI opens.
+		for row in [[1, false, 4], [2, true, 0], [2, false, 0], [0, true, 0], [0, false, 4]]:
+			MetaProgression.data.total_runs = row[0]
+			if row[1]: flags.is_repeat_run = true
+			else: flags.erase("is_repeat_run")
+			var box := VBoxContainer.new()
+			game.call("_ending_next_run_hints", box)
+			_expect(box.find_children("*", "Label", true, false).size() == row[2],
+				"first-run hint boundary " + lang + str(row))
+			box.free()
+		flags.is_veteran_run = true
+		var veteran := VBoxContainer.new()
+		game.call("_ending_next_run_hints", veteran)
+		_expect(veteran.get_child_count() == 0, "lost veteran flag " + lang)
+		flags.erase("is_veteran_run")
+		veteran.free()
+		flags.is_repeat_run = true
+		GameState.investment_skill = 0
+		var repeat := VBoxContainer.new()
+		game.call("_ending_next_run_hints", repeat)
+		_expect(repeat.find_children("*", "Label", true, false).size() == 2, "lost investment hint " + lang)
+		repeat.free()
+		GameState.investment_skill = 100
+	MetaProgression.data = original
+	LocaleManager.set_language(language)
+	game.free()
+
+
+func _check_run_card_months() -> void:
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var old := LocaleManager.language
+	reset_life(1)
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		var header := LocaleManager.ui("플레이어: %s  |  33세 → %d세  |  %d개월", "Player: %s  |  age 33 → %d  |  %d months")
+		for row in [[4,33,1,1], [5,33,2,2], [121,35,7,31], [240,37,12,60], [241,38,1,60]]:
+			GameState.turn = row[0]
+			GameState.age = row[1]
+			GameState.month = row[2]
+			var card: String = game.call("_run_card_text", "ordinary_life")
+			var expected := header % [GameState.player_name, row[1], row[3]]
+			_expect(card.split("\n").has(expected), "wrong copied duration " + lang + str(row[0]))
+	LocaleManager.set_language(old)
+	game.free()
+
+
 func _check_time_record() -> void:
 	reset_life(241)
 	GameState.year = 2031
@@ -253,6 +468,65 @@ func _check_couple() -> void:
 	_expect(REVIEW._couple() == "", "restored a divorce")
 
 
+# Verify the final conversation and the separate character cards against
+# the same record. No ending or relationship is unlocked by this check.
+func _check_daeun_evenings() -> void:
+	const ANSWER := "arc_daeun_proposal_answer"
+	var game: Node = load("res://scenes/MainGame.gd").new()
+	var old := LocaleManager.language
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		reset_life(241)
+		var saved: Dictionary = EndingSystem.get_ending("with_daeun")
+		var before := saved.duplicate(true)
+		var flags := GameState.flags
+		flags.daeun_romance_started = true
+		flags.arc_daeun_proposal_seen = true
+		flags.father_reconciled = true
+		var dinner: String = game.call("_resolved_ending_description", saved)
+		_expect(dinner == saved.description_if_known.father_reconciled, "assumed proposal from seen flag " + lang)
+		GameState.event_log.append(_applied(ANSWER, 201, 1))
+		var later := dinner + "\n\n" + LIFE.line("heldDinner")
+		_expect(game.call("_resolved_ending_description", saved) == later, "lost old choice " + lang)
+		var scenes := {ANSWER: {"last_week": 201.0, "choice": 1.0}}
+		GameState.story_facts["scenes"] = scenes
+		GameState.event_log[0].choice_index = 0
+		_expect(REVIEW.daeun_evening() == "", "conflicting history " + lang)
+		GameState.event_log.clear()
+		for invalid in [[201,0], [242,1], [201,1.5], [201.5,1], [0,1], [201,true]]:
+			scenes[ANSWER] = {"last_week":invalid[0], "choice":invalid[1]}
+			_expect(REVIEW.daeun_evening() == "", "invalid proposal " + lang + str(invalid))
+		scenes[ANSWER] = {"last_week":201.0, "choice":1.0}
+		_expect(game.call("_resolved_ending_description", saved) == later, "lost dinner memory " + lang)
+		flags.father_passed = true
+		_expect(game.call("_resolved_ending_description", saved) == saved.description + "\n\n" + LIFE.line("heldDinner"),
+			"phone call after father's death " + lang)
+		for stage in ["held", "vow", "wed", "apart", "friend"]:
+			if stage == "vow": flags.daeun_married = true
+			if stage == "wed": flags.arc_daeun_wedding_day_seen = true
+			if stage == "apart": flags.daeun_divorced = true
+			if stage == "friend":
+				for flag in ["daeun_married","arc_daeun_wedding_day_seen","daeun_divorced","daeun_romance_started"]:
+					flags.erase(flag)
+				GameState.cast.daeun.stage = "close"
+			var id := "ordinary_life" if stage in ["apart","friend"] else "with_daeun"
+			if stage == "vow" or stage == "wed":
+				var expected: String = LIFE.line("waiting") if stage == "vow" else saved.description_if_known.daeun_married
+				_expect(game.call("_resolved_ending_description", saved) == expected, "wrong ceremony " + stage + lang)
+			var panel := VBoxContainer.new()
+			game.call("_ending_cast_epilogue", panel, id, true)
+			var cards: Array[String] = []
+			for label in panel.find_children("*", "Label", true, false):
+				cards.append(label.text)
+			panel.free()
+			for variant in ["held","vow","wed"]:
+				_expect(cards.count(LIFE.line(variant + "After")) == int(variant == stage),
+					"wrong card " + stage + " " + variant + " " + lang)
+		_expect(saved == before, "overwrote ending " + lang)
+	LocaleManager.set_language(old)
+	game.free()
+
+
 func _check_markets() -> void:
 	reset_life(237)
 	LIFE.record_visit("trading", {"trade_book": {"orders": [
@@ -276,6 +550,34 @@ func _check_markets() -> void:
 	GameState.add_settled_cash(LIFE.FEE)
 	LIFE.commit(201, "audit", 0, LIFE.FEE)
 	_expect(GameState.FOUNDER_CONTRACT.reserved() and GameState.FOUNDER_CONTRACT.next_event(207) != "", "earned reservation")
+
+
+func _check_diner_memory() -> void:
+	var old := LocaleManager.language
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		reset_life(231)
+		LIFE.commit(231, "last", 1, 0)
+		_cold_load()
+		var opening := LIFE.line("chair1")
+		_expect(REVIEW._diner_memory(1) == PackedStringArray([opening]), "declined was counted " + lang)
+		LIFE.notes()["rain"] = {"id":"rain", "week":151.0, "pick":0.0, "cost":0.0}
+		_expect(REVIEW._diner_memory(0)[0] == opening + " " + LIFE.line("firstHelp"), "single commitment " + lang)
+		LIFE.notes()["staff"] = {"id":"staff", "week":214.0, "pick":1.0, "cost":1200000.0}
+		LIFE.notes()["seat"] = {"id":"seat", "week":199, "pick":1, "afternoon":true, "cost":0}
+		LIFE.notes()["map"] = {"id":"map", "week":105, "pick":0, "weeks":2, "cost":0}
+		LIFE.notes()["other"] = {"id":"map", "week":105, "pick":0, "cost":300000}
+		var expected := opening + " " + LIFE.line("tally") % 2 + " " + LIFE.line("paidHelp") % LIFE.won(1200000)
+		_expect(REVIEW._diner_memory(0)[0] == expected, "diner time and spending " + lang)
+		GameState.turn = 230
+		_expect(REVIEW._diner_memory(0).is_empty(), "premature opening " + lang)
+		GameState.turn = 241
+		LIFE.notes().last.pick = 0.0
+		var served := REVIEW._diner_memory(1)
+		_expect(served.size() == 2 and served[1] == LIFE.line("fedAgain") and served[0].begins_with(LIFE.line("chair0")), "shared dinner " + lang)
+		LIFE.notes().last.week = 231.5
+		_expect(REVIEW._diner_memory(0).is_empty(), "invalid opening " + lang)
+	LocaleManager.set_language(old)
 
 
 func _check_trade_memory() -> void:
@@ -331,6 +633,66 @@ func _check_trade_memory() -> void:
 	LocaleManager.set_language(old)
 
 
+func _check_ending_work() -> void:
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var old := LocaleManager.language
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		reset_life(241)
+		GameState.investment_skill = 0
+		GameState.housing = "gosiwon"
+		GameState.current_job = {}
+		_check_work_panel(game, "", false, false)
+		var book := {"trial": {"road": "store"}, "open": {"pick": 0, "cost": PATHS.FEE.store, "week": 144}}
+		GameState.flags[PATHS.BOOK] = book
+		_check_work_panel(game, PATHS.line("storeRole"), false, false)
+		book.open.pick = 1
+		book.open.cost = 3000000
+		_check_work_panel(game, PATHS.line("storePartnerRole"), false, false)
+		book.exit = {"pick": 1}
+		_check_work_panel(game, PATHS.line("handoff"), true, false)
+		book.erase("exit")
+		book.closed = {"week": 190}
+		_check_work_panel(game, PATHS.line("handoff"), true, false)
+		GameState.current_job = DataRegistry.get_job("job_03").duplicate(true)
+		GameState.current_job.work_title = "mentor_office"
+		_check_work_panel(game, GameState.get_job_display_name(), false, false)
+		book.clear()
+		GameState.current_job = DataRegistry.get_job("job_11").duplicate(true)
+		book.transfer = {"pick": 0}
+		_check_work_panel(game, PATHS.line("handoff"), true, true)
+		book.clear()
+		GameState.flags.startup_exit = true
+		_check_work_panel(game, PATHS.line("earlyVenture"), true, true)
+		GameState.current_job = {}
+		_check_work_panel(game, PATHS.line("earlyVenture"), true, false)
+	LocaleManager.set_language(old)
+	game.free()
+
+
+func _check_work_panel(game: Object, value: String, result: bool, keep_job: bool) -> void:
+	var before: Dictionary = GameState.serialize().duplicate(true)
+	var record := PATHS.occupation_record()
+	var page := VBoxContainer.new()
+	game.call("_ending_stat_grid", page, record)
+	var pair := page.get_child(0).get_child(1)
+	var title := LocaleManager.ui("결과", "Result") if result else LocaleManager.ui("마지막 일", "Final Work")
+	var display := LocaleManager.ui("다음 일을 찾는 중", "Between jobs") if value.is_empty() else value
+	var context := LocaleManager.language + " " + display
+	_expect(PATHS.occupation() == value and pair.get_child(0).text == title and pair.get_child(1).text == display,
+		"lost work or mixed up the outcome " + context)
+	game.call("_ending_milestones", page, record.is_result)
+	var listed := 0
+	var job := LocaleManager.ui("마지막 일: %s", "Final work: %s") % GameState.get_job_display_name()
+	for label in page.find_children("*", "Label", true, false):
+		if label.text.ends_with(job): listed += 1
+	_expect(listed == int(keep_job), "repeated or omitted position " + context)
+	if not keep_job and not GameState.flags.get("startup_exit", false):
+		_expect(page.get_child_count() == 1, "empty milestones section " + context)
+	_expect(before == GameState.serialize(), "record changed save " + context)
+	page.free()
+
+
 func _check_contract() -> void:
 	reset_life(240)
 	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
@@ -348,13 +710,46 @@ func _check_contract() -> void:
 		_expect(titles.size() == 3, "three contracts shared title")
 		GameState.career_contract_receipts.clear()
 		GameState.flags["father_passed"] = true
-		for i in 2:
+		for route in [
+			[0, -1, "train", "toDeal"], [1, -1, "deal", "toTrain"],
+			[0, 2, "train", "toDeal"], [1, 2, "deal", "toTrain"],
+			[0, 0, "train", "toDeal"], [0, 1, "leftPlatform", "toTrain"],
+			[1, 0, "train", "toTrain"], [1, 1, "deal", "toTrain"],
+		]:
 			GameState.event_log.clear()
-			GameState.event_log.append({"event_id": "arc_father_passing", "turn": 188, "choice_index": i})
+			GameState.event_log.append({"event_id": "arc_father_passing", "turn": 188, "choice_index": route[0]})
+			if route[1] >= 0:
+				var next := "arc_father_passing_platform" if route[0] == 0 else "arc_father_passing_deal_room"
+				GameState.event_log.append({"event_id": next, "turn": 188, "choice_index": route[1]})
 			var work := GameState.CAREER_AFTERWORD.read()
 			var edition := REVIEW.edition({"id": "ordinary_life"}, work)
-			var key := "train" if i == 0 else "deal"
+			var key: String = route[2]
+			var hints := REVIEW.hints()
+			_expect(hints.has(LIFE.line(route[3])) and hints.has(LIFE.line("toDeal")) != hints.has(LIFE.line("toTrain")), "father alternative " + str(route))
+			_check_father_note(work, LIFE.line(key + "After"))
 			_expect(edition.title == LIFE.line(key + "Title") and work.beats[0] == LIFE.line(key) and work.aftermath.has(LIFE.line(key + "After")), "father receipt")
+
+
+func _check_father_note(work: Dictionary, expected: String) -> void:
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var original := work.duplicate(true)
+	game.set("_ending_work", work)
+	for opening in 2:
+		var page := VBoxContainer.new()
+		game.call("_ending_cast_epilogue", page, "ordinary_life", true)
+		var cards := 0
+		var matches := 0
+		for node in page.find_children("*", "VBoxContainer", true, false):
+			if node.get_meta("ending_person", "") != "father": continue
+			cards += 1
+			var labels := node.find_children("*", "Label", true, false)
+			_expect(labels.size() == 2 and labels[0].text == ImageRegistry.get_person_info("father").name
+				and labels[1].text == expected, "father's actual choice under his own name")
+		for label in page.find_children("*", "Label", true, false):
+			if label.text == expected: matches += 1
+		_expect(cards == 1 and matches == 1 and original == work, "lost or repeated father note on open %d" % opening)
+		page.free()
+	game.free()
 
 
 const PATHS := preload("res://systems/LifePaths.gd")
@@ -369,6 +764,435 @@ func _path_choice(week: int, id: String, option: int) -> void:
 	_expect(not PATHS.commit(offer,option,cash).is_empty(), "empty response " + id)
 	var paid: float = GameState.money
 	_expect(PATHS.commit(offer,option,cash) == "" and GameState.money == paid, "duplicate " + id)
+
+
+func _check_jiyeon_home() -> void:
+	var original := LocaleManager.language
+	reset_life(213)
+	GameState.money = 8200000
+	GameState.flags.jiyeon_romance_started = true
+	GameState.flags.arc_y4_marriage_talk_seen = true
+	GameState.flags.arc_jiyeon_wedding_guest_list_seen = true
+	var cash: int = BUDGET.position().free
+	var before: float = GameState.get_total_asset_value()
+	var expense := GameState.get_housing_info().duplicate(true)
+	_expect(not GameState.uses_shared_home_presentation() and PATHS.scene(213, cash).get("id") == "moveoneroom",
+		"planning the guest list moved Minjun")
+	GameState.flags.arc_jiyeon_wedding_gap_seen = true
+	preload("res://systems/StoryFacts.gd").record(GameState.story_facts, "arc_jiyeon_wedding_gap_decision", 1, 205)
+	_cold_load()
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		_expect(GameState.uses_shared_home_presentation() and not GameState.uses_daeun_shared_home_presentation(), "wrong spouse " + lang)
+		_expect(GameState.get_presentation_home_name() == PATHS.line("jiyeonHome")
+			and GameState.get_presentation_home_display_name() == PATHS.line("jiyeonHomeShort")
+			and GameState.get_presentation_home_display_name() != GameState.get_housing_display_name(), "lease shown as home " + lang)
+		for place in ["current_housing", "current_home_cooking"]:
+			_expect(ImageRegistry.resolve_contextual_background_id(place) == "jiyeon_newlywed_home", "wrong home backdrop " + lang)
+		_expect(GameState.get_presentation_home_ambience_housing_id() == "apartment" and PATHS.scene(213,cash).get("road") != "move",
+			"asked to leave the shared home " + lang)
+	_expect(GameState.housing == "gosiwon" and GameState.money == 8200000 and GameState.get_total_asset_value() == before
+		and GameState.get_housing_info() == expense, "marriage changed the economic contract")
+	GameState.turn = 204
+	_expect(not GameState.uses_shared_home_presentation(), "future ceremony")
+	GameState.turn = 229
+	preload("res://systems/StoryFacts.gd").record(GameState.story_facts, "arc_jiyeon_verdict_decision", 1, 228)
+	_cold_load()
+	_expect(not GameState.uses_shared_home_presentation() and GameState.get_presentation_home_display_name() == GameState.get_housing_display_name()
+		and ImageRegistry.resolve_contextual_background_id("current_home_cooking") == "goshiwon_shared_kitchen", "stale home after separation")
+	GameState.story_facts = {}
+	GameState.flags.jiyeon_left = true
+	_expect(not GameState.uses_shared_home_presentation(), "legacy separation")
+	GameState.flags.erase("jiyeon_left")
+	GameState.flags.erase("arc_jiyeon_wedding_gap_seen")
+	GameState.flags.arc_jiyeon_wedding_night_seen = true
+	_expect(GameState.uses_jiyeon_shared_home_presentation(), "legacy wedding night")
+	GameState.flags.arc_daeun_wedding_day_seen = true
+	_expect(GameState.get_presentation_home_background_id() == "daeun_newlywed_home" and not GameState.uses_jiyeon_shared_home_presentation(),
+		"conflicting save changed Daeun's home")
+	LocaleManager.set_language(original)
+
+
+func _check_last_message() -> void:
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	const PERSONAL := preload("res://systems/Chapter5FinaleRoute.gd").JIYEON_OUTBOUND
+	var original := LocaleManager.language
+	for event in [PERSONAL, "arc_final_week"]:
+		for index in 3:
+			reset_life(240)
+			GameState.flags.arc_final_week_seen = true
+			GameState.event_log.append({"turn": 240, "event_id": event, "choice_index": index})
+			var key: String = ["jiyeon_meal" if event == PERSONAL else "meal", "sorry", "eight"][index]
+			_expect(YEAR.final_message() == YEAR.line(key), "last message before save " + key)
+			_cold_load()
+			for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+				LocaleManager.set_language(lang)
+				_expect(YEAR.final_message() == YEAR.line(key) and YEAR.final_message() != "", "last message on disk " + lang + key)
+			for invalid in [-1, 3, 0.5, 1.5, "1", true, null, NAN, INF]:
+				GameState.event_log.back().choice_index = invalid
+				_expect(YEAR.final_message() == "", "invalid message " + str(invalid))
+	reset_life(240)
+	GameState.event_log.append({"turn": 240, "event_id": PERSONAL, "choice_index": 1.0})
+	_expect(YEAR.final_message() == "", "uncommitted message")
+	GameState.flags.arc_final_week_seen = true
+	GameState.r3_property_settlement = {"status": "registered"}
+	GameState.flags[GameState.R3_READS] = {"outbound": {"event_id": PERSONAL, "choice_index": 2}}
+	_expect(YEAR.final_message() == "", "wrong receipt for the last message")
+	GameState.event_log.back().choice_index = 2.0
+	_expect(YEAR.final_message() == YEAR.line("eight"), "matching last message")
+	reset_life(1)
+	LocaleManager.set_language(original)
+
+
+func _check_jiyeon_dating_ending() -> void:
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	const TALK := "arc_y4_marriage_talk"
+	const SENT := preload("res://systems/Chapter5FinaleRoute.gd").JIYEON_OUTBOUND
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var original := LocaleManager.language
+	var ending := {"id":"jiyeon_man", "cg":"cg_ending_jiyeon_man", "description":"base",
+		"description_if_known":{"jiyeon_gangnam_together":"married"}}
+	for talk in 2:
+		for message in 3:
+			reset_life(240)
+			GameState.flags.merge({"jiyeon_romance_started":true, "jiyeon_gangnam_together":true,
+				"arc_y4_marriage_talk_seen":true, "arc_final_week_seen":true})
+			GameState.event_log.append({"event_id":TALK, "turn":197, "choice_index":talk, "jiyeon_plain_speech":true})
+			GameState.event_log.append({"event_id":SENT, "turn":240, "choice_index":message})
+			var before: String = game._resolved_ending_description(ending)
+			_cold_load()
+			_expect(game._resolved_ending_description(ending) == before, "saved couple lost their last evening")
+			for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+				LocaleManager.set_language(lang)
+				var start := YEAR.line(["talkLater", "talkWait"][talk])
+				var finish := YEAR.line(["dinnerPlace", "nameOnPaper", "callFirst"][message])
+				var prose: String = game._resolved_ending_description(ending)
+				_expect(prose == start + "\n\n" + finish and game._ending_description_beats(prose).size() == 2,
+					"wrong café memory or letter " + lang)
+				_expect(game._get_ending_cg_path(ending) == ImageRegistry.get_background("current_housing")
+					and game._ending_run_summary("jiyeon_man") == YEAR.line("datingRecord")
+					and not game._should_show_drawer_truth(), "wrong setting before wedding " + lang)
+	GameState.event_log.clear()
+	GameState.event_log.append({"event_id":TALK, "turn":181, "choice_index":0})
+	_expect(YEAR.jiyeon_talk().is_empty() and YEAR.dating_finale().ends_with(YEAR.line("beforeCalling")),
+		"assumed Jiyeon attended a shared conversation or got a letter")
+	GameState.event_log.back().turn = 197
+	_expect(YEAR.jiyeon_talk() == "talkYear", "inferred the plain speech proposal")
+	GameState.event_log.back().choice_index = 0.5
+	_expect(YEAR.jiyeon_talk().is_empty(), "fractional talk")
+	GameState.event_log.clear()
+	for flag in ["arc_jiyeon_wedding_gap_seen", "arc_jiyeon_wedding_night_seen",
+			"jiyeon_kept_by_diminishing", "jiyeon_stayed_as_selves"]:
+		GameState.flags[flag] = true
+		_expect(game._resolved_ending_description(ending) == "married"
+			and game._get_ending_cg_path(ending) == ImageRegistry.get_cg(ending.cg), "lost marriage " + flag)
+		GameState.flags.erase(flag)
+	for event in [YEAR.WEDDING, YEAR.VISITS.VERDICT]:
+		GameState.event_log.append({"event_id":event, "turn":228, "choice_index":0})
+		_expect(not YEAR.dating_ending("jiyeon_man"), "lost dated choice " + event)
+		GameState.event_log.clear()
+	GameState.flags.jiyeon_left = true
+	_expect(not YEAR.dating_ending("jiyeon_man") and not YEAR.dating_ending("ordinary_life"), "reunited after leaving")
+	game.free()
+	reset_life(1)
+	LocaleManager.set_language(original)
+
+
+func _check_jiyeon_married_afterword() -> void:
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	const FACTS := preload("res://systems/StoryFacts.gd")
+	const VERDICT := YEAR.VISITS.VERDICT
+	var original := LocaleManager.language
+	for choice in [0, 1, 2, -1]:
+		reset_life(241)
+		GameState.flags.arc_jiyeon_wedding_night_seen = true
+		FACTS.record(GameState.story_facts, YEAR.WEDDING, 1, 206)
+		if choice >= 0:
+			FACTS.record(GameState.story_facts, VERDICT, choice, 228)
+			GameState.event_log.append({"event_id":VERDICT, "turn":228, "choice_index":choice})
+		_cold_load()
+		var before := JSON.stringify(GameState.story_facts)
+		for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+			LocaleManager.set_language(lang)
+			var expected := "guestList"
+			if choice == 0: expected = "fatherOffice"
+			if choice == 2: expected = "firstTextTogether"
+			_expect(YEAR.married_afterword() == ("" if choice == 1 else YEAR.line(expected)),
+				"marriage memory %s %s" % [choice, lang])
+		_expect(before == JSON.stringify(GameState.story_facts), "reading a memory changed the wedding")
+	LocaleManager.set_language(original)
+	reset_life(240)
+	GameState.flags.jiyeon_romance_started = true
+	_expect(YEAR.married_afterword().is_empty(), "dating implied a wedding")
+	GameState.flags.arc_jiyeon_wedding_gap_seen = true
+	_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "invented an old guest list")
+	GameState.event_log.append({"event_id":YEAR.WEDDING, "turn":205, "choice_index":0})
+	_cold_load()
+	_expect(YEAR.married_afterword() == YEAR.line("groomGuests"), "lost the groom's guests")
+	GameState.flags.jiyeon_kept_by_diminishing = true
+	_cold_load()
+	_expect(YEAR.married_afterword() == YEAR.line("fatherOffice"), "old decision lost")
+	GameState.flags.jiyeon_stayed_as_selves = true
+	_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "contradictory outcomes")
+	GameState.flags.erase("jiyeon_kept_by_diminishing")
+	_expect(YEAR.married_afterword() == YEAR.line("firstTextTogether"), "old text lost")
+	FACTS.record(GameState.story_facts, VERDICT, 0, 228)
+	_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "flag opposed dated verdict")
+	GameState.flags.erase("jiyeon_stayed_as_selves")
+	GameState.event_log.append({"event_id":VERDICT, "turn":228, "choice_index":2})
+	_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "two different verdict receipts")
+	GameState.event_log.pop_back()
+	for week in [227, 228.5, 241]:
+		GameState.story_facts.scenes[VERDICT].last_week = week
+		_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "invalid decision week")
+	GameState.story_facts.scenes[VERDICT].last_week = 228
+	GameState.story_facts.scenes[VERDICT].choice = 0.5
+	_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "fractional decision")
+	reset_life(1)
+
+
+func _check_hyunsu_afterword() -> void:
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	const FACTS := preload("res://systems/StoryFacts.gd")
+	var original := LocaleManager.language
+	# The second call can come before or after the video call. Neither
+	# Father's present status nor a phone number proves what was said.
+	var cases := [
+		["hyPhoto", ["hyunsu_reunion_photo", 0, 73], [YEAR.HY_VIDEO, 0, 200]],
+		["hyDoor", ["hyunsu_reunion_memory", 0, 73], [YEAR.HY_VIDEO, 0, 200]],
+		["hyKitchen", ["arc_hyunsu_night_talk", 2, 12], [YEAR.HY_VIDEO, 0, 200]],
+		["hyThanks", [YEAR.HY_VIDEO, 0, 200]],
+		["hySoon", [YEAR.HY_HELP, 1, 163], [YEAR.HY_VIDEO, 1, 200]],
+		["hyBereaved", [YEAR.HY_BEREAVED, 0, 200]],
+		["hyBereavedSoon", [YEAR.HY_BEREAVED, 1, 200]],
+		["hyKeptCall", [YEAR.HY_MEET, 1, 73], [YEAR.HY_VIDEO, 0, 200], [YEAR.HY_HELP, 0, 223]],
+		["hyHelp", [YEAR.HY_MEET, 0, 73], [YEAR.HY_HELP, 0, 223]],
+		["hyNoCall", [YEAR.HY_VIDEO, 0, 200], [YEAR.HY_HELP, 1, 223]],
+		["hyCard", [YEAR.HY_MEET, 0, 73]],
+		["hyFirstJob", ["hyunsu_reunion_later", 1, 73]],
+		["hyExam", ["hyunsu_result_pass", 0, 27]],
+		["hySoup", ["hyunsu_pass_news", 0, 81]],
+		["hyBoxes", ["hyunsu_pass_news", 1, 81]],
+		["", [YEAR.HY_VIDEO, 1, 199]],
+		["", [YEAR.HY_VIDEO, 0, 200], [YEAR.HY_BEREAVED, 1, 200]],
+		["", [YEAR.HY_HELP, 2, 223]],
+	]
+	for scenario in cases:
+		reset_life(241)
+		for event in scenario.slice(1):
+			FACTS.record(GameState.story_facts, event[0], event[1], event[2])
+		if scenario[0] == "hyNoCall": GameState.flags.called_hyunsu_for_help = true
+		if scenario[0] == "hyThanks": GameState.flags.father_passed = true
+		_cold_load()
+		var before := JSON.stringify([GameState.story_facts, GameState.flags, GameState.money])
+		for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+			LocaleManager.set_language(lang)
+			var expected := "" if scenario[0] == "" else YEAR.line(scenario[0])
+			_expect(YEAR.hyunsu_afterword() == expected, "Hyunsu " + lang + " " + str(scenario))
+		_expect(before == JSON.stringify([GameState.story_facts, GameState.flags, GameState.money]), "Hyunsu history changed")
+	LocaleManager.set_language(original)
+	reset_life(240)
+	GameState.flags.hyunsu_pivoted = true
+	_expect(YEAR.hyunsu_afterword().is_empty(), "career change alone became a hiring notice")
+	GameState.event_log.append({"event_id":YEAR.HY_VIDEO, "choice_index":1, "turn":200})
+	_cold_load()
+	_expect(YEAR.hyunsu_afterword() == YEAR.line("hySoon"), "lost legacy video call")
+	FACTS.record(GameState.story_facts, YEAR.HY_VIDEO, 0, 200)
+	_expect(YEAR.hyunsu_afterword().is_empty(), "contradictory call")
+	GameState.event_log.clear()
+	GameState.story_facts.scenes[YEAR.HY_VIDEO].choice = 0.5
+	_expect(YEAR.hyunsu_afterword().is_empty(), "rounded a damaged answer")
+	GameState.story_facts.scenes[YEAR.HY_VIDEO].choice = 0
+	GameState.turn = 199
+	_expect(YEAR.hyunsu_afterword().is_empty(), "future call")
+	reset_life(1)
+
+
+func _check_petition_afterword() -> void:
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	const Y5 := preload("res://systems/YearFiveFilm.gd")
+	const FACTS := preload("res://systems/StoryFacts.gd")
+	const PAST := {
+		"arc_y3_cost_after_repaid": ["cleared_father_debt_from_sangchul", "deposit"],
+		"arc_y3_cost_after_forgiven": ["sangchul_forgiven", "coffee"],
+		"arc_y3_cost_after_leveraged": ["sangchul_leveraged", "badge"],
+		"arc_y3_cost_after_buried": ["sangchul_truth_buried", "seat"],
+		"arc_y3_cost_after_distanced": ["sangchul_quietly_distanced", "mail"],
+	}
+	const ANSWERS := ["Signed", "Declined", "Waited"]
+	var language := LocaleManager.language
+	var seen := {}
+	for id: String in PAST:
+		for i in ANSWERS.size():
+			reset_life(241)
+			GameState.flags[PAST[id][0]] = true
+			if id == "arc_y3_cost_after_leveraged": GameState.flags.sangchul_used_fully = true
+			FACTS.record(GameState.story_facts, id, 0, 133 + i)
+			_expect(YEAR.petition_afterword().is_empty(), "year three invented a later meeting")
+			GameState.flags[Y5.PETITION_FLAGS[i]] = true
+			FACTS.record(GameState.story_facts, Y5.PETITION, i, 229 + i)
+			_cold_load()
+			var before := JSON.stringify([GameState.flags, GameState.story_facts, GameState.money])
+			for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+				LocaleManager.set_language(lang)
+				var notebook := Y5.ending_coda(GameState.flags)
+				var card := YEAR.petition_afterword()
+				_expect(card == YEAR.line(PAST[id][1] + ANSWERS[i]), "petition " + id + lang + str(i))
+				_expect(not card.is_empty() and not seen.has(card) and card != notebook, "repeated petition " + id)
+				seen[card] = true
+			_expect(before == JSON.stringify([GameState.flags, GameState.story_facts, GameState.money]), "petition state changed")
+	LocaleManager.set_language(language)
+	for i in ANSWERS.size():
+		reset_life(241)
+		GameState.flags[Y5.PETITION_FLAGS[i]] = true
+		GameState.flags.sangchul_forgiven = true
+		_cold_load()
+		_expect(YEAR.petition_afterword() == YEAR.line("petition" + ANSWERS[i]), "flag invented coffee")
+	reset_life(241)
+	GameState.event_log.append({"turn":232, "event_id":Y5.PETITION, "choice_index":1})
+	_cold_load()
+	_expect(YEAR.petition_afterword() == YEAR.line("petitionDeclined"), "legacy refusal")
+	FACTS.record(GameState.story_facts, Y5.PETITION, 0, 232)
+	_expect(YEAR.petition_afterword() == YEAR.line("petitionCafe"), "conflicting receipt")
+	GameState.event_log.clear()
+	GameState.flags.y5_far_refused_petition = true
+	_expect(YEAR.petition_afterword() == YEAR.line("petitionCafe"), "contradictory petition")
+	GameState.flags.y5_far_signed_petition = true
+	_expect(YEAR.petition_afterword() == YEAR.line("petitionCafe"), "two answers")
+	GameState.flags.erase("y5_far_refused_petition")
+	FACTS.record(GameState.story_facts, Y5.Y3.COST_BURIED, 0, 136)
+	_expect(YEAR.petition_afterword() == YEAR.line("seatSigned"), "dated visit lost")
+	FACTS.record(GameState.story_facts, Y5.Y3.COST_REPAID, 0, 133)
+	_expect(YEAR.petition_afterword() == YEAR.line("petitionSigned"), "contradictory earlier visits")
+	for week in [228, 233]:
+		GameState.story_facts.scenes[Y5.PETITION].last_week = week
+		_expect(YEAR.petition_afterword().is_empty(), "out of window petition")
+	GameState.story_facts.scenes[Y5.PETITION].last_week = 232
+	GameState.turn = 121
+	_expect(YEAR.petition_afterword().is_empty(), "early ending")
+	GameState.turn = 241
+	GameState.flags.sangchul_reported = true
+	_expect(YEAR.petition_afterword().is_empty(), "reported Sangchul sought signature")
+	reset_life(1)
+
+
+func _check_jaehyuk_afterword() -> void:
+	const Y := preload("res://systems/YearFiveChoices.gd")
+	const FACTS := preload("res://systems/StoryFacts.gd")
+	const AFTER := preload("res://systems/AfterChoice.gd")
+	var original := LocaleManager.language
+	var cases := [
+		["reported", "jhReport"],
+		["reported", "jhCourt", [Y.JH_WITNESS, 0, 237]],
+		["reported", "jhStatement", [Y.JH_WITNESS, 1, 233]],
+		["reported", "jhReportNo", [Y.JH_MIRROR, 0, 209]],
+		["reported", "jhReportSigned", [Y.JH_MIRROR, 1, 119]],
+		["reported", "jhReportUnread", [Y.JH_MIRROR, 2, 118]],
+		["blackmailed", "jhDemand"],
+		["blackmailed", "jhTransfer", [Y.JH_RETURN, 0, 128]],
+		["blackmailed", "jhSettled", [Y.JH_RETURN, 1, 128], [Y.JH_MIRROR, 1, 209]],
+		["blackmailed", "jhSettledNo", [Y.JH_MIRROR, 0, 119], [Y.JH_RETURN, 1, 128]],
+		["blackmailed", "jhSettledSigned", [Y.JH_MIRROR, 1, 119], [Y.JH_RETURN, 1, 128]],
+		["blackmailed", "jhSettledUnread", [Y.JH_MIRROR, 2, 118], [Y.JH_RETURN, 1, 128]],
+		["partner_in_crime", "jhPartner"],
+		["partner_in_crime", "jhRecording", [Y.JH_PARTNER, 0, 130]],
+		["partner_in_crime", "jhShort", [Y.JH_PARTNER, 1, 130]],
+		["betrayed", "jhLoss"],
+		["betrayed", "jhDeleted", [Y.JH_PHOTO, 1, 116]],
+		["betrayed", "jhKept", [Y.JH_PHOTO, 0, 116]],
+		["betrayed", "jhPhotoNote", [Y.JH_PHOTO, 0, 116], [Y.JH_RECOVERY, 0, 125]],
+		["betrayed", "jhPhotoAlarm", [Y.JH_PHOTO, 0, 116], [Y.JH_RECOVERY, 1, 125]],
+		["reported", "jhTable", [Y.JH_COUNTER, 2, 116]],
+	]
+	var seen := {}
+	for c in cases:
+		reset_life(241)
+		var branch := ["reported", "blackmailed", "partner_in_crime"].find(c[0])
+		if branch >= 0: FACTS.record(GameState.story_facts, Y.JH_COUNTER, branch, 116)
+		for event in c.slice(2):
+			FACTS.record(GameState.story_facts, event[0], event[1], event[2])
+		_cold_load()
+		var before := JSON.stringify([GameState.story_facts, GameState.flags, GameState.money])
+		for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+			LocaleManager.set_language(lang)
+			var card := Y.jaehyuk_afterword(c[0])
+			_expect(not card.is_empty() and card == Y.line(c[1]), "Jaehyuk " + lang + " " + str(c))
+			_expect(not seen.has(card), "same Jaehyuk memory " + str(c))
+			seen[card] = true
+		_expect(before == JSON.stringify([GameState.story_facts, GameState.flags, GameState.money]), "Jaehyuk changed save")
+	LocaleManager.set_language(original)
+	reset_life(121)
+	FACTS.record(GameState.story_facts, Y.JH_COUNTER, 0, 116)
+	FACTS.record(GameState.story_facts, Y.JH_WITNESS, 0, 237)
+	_expect(Y.jaehyuk_afterword("reported") == Y.line("jhReport"), "future testimony")
+	GameState.turn = 241
+	GameState.event_log.append({"event_id":Y.JH_WITNESS, "turn":237, "choice_index":1})
+	_cold_load()
+	_expect(Y.jaehyuk_afterword("reported") == Y.line("jhReport"), "witness receipt conflict")
+	reset_life(241)
+	GameState.flags.jaehyuk_exploited = true
+	GameState.flags.vouched_jaehyuk_guarantee = true
+	_expect(Y.jaehyuk_afterword("reported") == Y.line("jhReportSigned"), "guarantee became extortion")
+	_expect(Y.jaehyuk_afterword("unknown").is_empty(), "invented a meeting")
+	FACTS.record(GameState.story_facts, Y.JH_RETURN, 0, 128)
+	_expect(Y.jaehyuk_afterword("partner_in_crime") == Y.line("jhPartner"), "confused settlement with refund")
+	reset_life(241)
+	GameState.flags.jaehyuk_night_was_real = true
+	GameState.flags.deleted_jaehyuk_photo = true
+	GameState.flags[FULL.STATE_KEY].read_receipts = {"125":[{"event_id":Y.JH_RECOVERY, "turn":125, "choice_index":1}]}
+	_cold_load()
+	_expect(Y.jaehyuk_afterword("betrayed") == AFTER.text("memory_alarm"), "old alarm or disputed photo")
+	GameState.flags.erase("jaehyuk_night_was_real")
+	GameState.flags[FULL.STATE_KEY].read_receipts.clear()
+	FACTS.record(GameState.story_facts, Y.JH_RECOVERY, 0, 125)
+	_expect(Y.jaehyuk_afterword("betrayed") == AFTER.text("memory_note"), "deleted photo returned")
+	reset_life(1)
+
+
+func _check_moving_day() -> void:
+	var original := LocaleManager.language
+	reset_life(53)
+	GameState.money = 8200000
+	_path_choice(53, "moveoneroom", 1)
+	_expect(PATHS._moving_day().is_empty(), "declined move recalled")
+	_path_choice(101, "moveoneroom", 0)
+	_cold_load()
+	var ledger := PATHS.book()
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		GameState.turn = 241
+		GameState.flags.erase("arc_daeun_wedding_day_seen")
+		GameState.flags.erase("daeun_divorced")
+		ledger.erase("movevilla")
+		ledger.erase("moveapartment")
+		var studio := PATHS.line("movedStudio")
+		var villa := PATHS.line("movedVilla")
+		var flat := PATHS.line("movedApartment")
+		var work := {"aftermath":[]}
+		PATHS._notebook({"id":"ordinary_life"}, work)
+		_expect(work.aftermath == [studio], "retry without another notebook page " + lang)
+		for bad in [false, 0.5, "0", 1, null]:
+			ledger.movevilla = {"week":165.0, "pick":bad}
+			_expect(PATHS._moving_day() == studio, "invalid move choice " + lang)
+		for bad in [53.5, 164, 189, 237, "165", null]:
+			ledger.movevilla = {"week":bad, "pick":0.0}
+			_expect(PATHS._moving_day() == studio, "invalid move week " + lang)
+		ledger.movevilla = {"week":165.0, "pick":0.0}
+		GameState.turn = 164
+		_expect(PATHS._moving_day() == studio, "future address " + lang)
+		GameState.turn = 241
+		GameState.flags.arc_daeun_wedding_day_seen = true
+		GameState.story_facts = {}
+		preload("res://systems/StoryFacts.gd").record(GameState.story_facts, "arc_daeun_wedding_day", 0, 200)
+		var home := GameState.get_presentation_home_name()
+		_expect(PATHS._moving_day() == villa and home != GameState.get_housing_name(), "pre-wedding letter " + lang)
+		ledger.moveapartment = {"week":205, "pick":0, "road":"move", "page":"move"}
+		_expect(PATHS._moving_day() == villa and GameState.get_presentation_home_name() == home, "shared home " + lang)
+		GameState.flags.daeun_divorced = true
+		_expect(PATHS._moving_day() == flat, "later apartment " + lang)
+		ledger.moveapartment.road = "trade"
+		_expect(PATHS._moving_day() == villa, "unrelated move " + lang)
+	LocaleManager.set_language(original)
 
 
 func _check_paths() -> void:
@@ -461,6 +1285,7 @@ func _check_paths() -> void:
 			var work := GameState.CAREER_AFTERWORD.read()
 			var edition := REVIEW.edition({"id":"ordinary_life","title":"initial"},work)
 			_expect(edition.title == PATHS.title(trade) and edition.id == "ordinary_life" and work.beats[0]==PATHS.line(PATHS._page(trade)+"After"),"route echo")
+			_expect(not edition.has("finale_title"), "ordinary ending lost its notebook heading")
 		reset_life(53)
 		GameState.money = 8200000
 		var assets: float = GameState.get_total_asset_value()
@@ -505,6 +1330,8 @@ func _check_paths() -> void:
 		var paired := REVIEW.edition({"id":"jiyeon_man","title":"relationship","description":"original"},work)
 		_expect(work.get("keepsake","")==PATHS._page(PATHS._chosen()),"lost photo")
 		_expect(paired.title == PATHS.title(PATHS._chosen()) and paired.description=="original" and paired.id=="jiyeon_man","relationship masked chosen page")
+		_expect(paired.get("finale_title") == "relationship" and work.titles[work.get("keepsake_index", 0)] == paired.title,
+			"notebook heading replaced the couple's closing scene " + lang)
 	LocaleManager.set_language("ko")
 	print("LIFE_PATHS_CHECKED languages=5 industries=3 alternatives=3")
 
@@ -935,3 +1762,153 @@ func _check_saturday() -> void:
 	REVIEW.edition(original,work)
 	_expect(work.beats.count(words) == 1 and AFTER.FOUR.line("mother_right") in work.titles, "Saturday missing after reload")
 	_expect(original.title == "base", "Saturday mutated original ending")
+
+func _check_photographs() -> void:
+	const ALBUM := REVIEW.ALBUM
+	reset_life(240)
+	var pos := ALBUM.spot("leather","a")
+	var solo := ALBUM.key("leather","","a")
+	var couple := ALBUM.key("leather","daeun","a")
+	var walks := {"48":{"leather_":"a"}, "52":{"leather_daeun":"a"}}
+	GameState.flags[ALBUM.CITY.WALKS] = walks
+	GameState.flags.daeun_romance_started = true
+	_expect(REVIEW._photograph().is_empty(), "walk alone supplied a photo")
+	GameState.flags[ALBUM.STORE] = {solo:[48,pos.x,pos.y],couple:[52,pos.x,pos.y]}
+	_expect(REVIEW._photograph().get("code") == solo, "earliest photo")
+	GameState.flags[ALBUM.STORE].display = couple
+	_cold_load()
+	var frame := REVIEW._photograph()
+	_expect(frame.get("code") == couple, "lost pinned photograph")
+	if not frame.is_empty(): _expect(ALBUM.crop(frame.id,frame.pos) != null, "invalid crop")
+	GameState.flags.daeun_divorced = true
+	_expect(REVIEW._photograph().get("code") == solo, "ex in the notebook")
+	GameState.flags[ALBUM.STORE][solo][0] = 244
+	_expect(REVIEW._photograph().is_empty(), "future photo")
+	GameState.flags[ALBUM.STORE][solo][0] = 48
+	GameState.flags[ALBUM.CITY.WALKS].erase("48")
+	_expect(REVIEW._photograph().is_empty(), "missing outing")
+
+
+func _check_final_conversation() -> void:
+	const Y5 := preload("res://systems/YearFiveFilm.gd")
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	var previous := LocaleManager.language
+	reset_life(241)
+	GameState.flags.y5_far_father_told = true
+	GameState.flags.y5_far_signed_petition = true
+	GameState.current_job = DataRegistry.get_job("job_03").duplicate(true)
+	GameState.current_job.career_contract_start = 235
+	_cold_load()
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		var work := GameState.CAREER_AFTERWORD.read()
+		var source := {"id":"with_daeun","title":"scene","description":"question\n\nanswer"}
+		var shown := REVIEW.edition(source,work)
+		var closing: String = game._ending_description_with_year_five(shown)
+		_expect(closing == source.description and not source.has("notes_in_book"), "interrupted dialogue "+lang)
+		for marker in ["y5_far_father_told","y5_far_signed_petition"]:
+			var note := GameState.format_event_text(Y5.ending_coda({marker:true}))
+			_expect(work.beats.count(note) == 1 and "{name}" not in note, "missing or repeated note "+lang)
+		var notes := REVIEW.contract_notes(source)
+		_expect(notes.size() == 1 and work.beats.count(notes[0]) == 1, "contract displaced ending")
+		_expect(work.beats.size() == work.titles.size() and work.images.size() == work.beats.size(), "note art")
+	LocaleManager.set_language(previous)
+	game.free()
+
+
+func _check_caption_bounds() -> void:
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	game._load_fonts()
+	game._ending_data = {"title":"A conversation"}
+	game._ending_finale_beats.append("1\n2\n3\n4\n5\n6\n7")
+	var page := VBoxContainer.new()
+	page.size = Vector2(1208,620)
+	add_child(page)
+	game._ending_add_finale_stage(page)
+	for i in 5:
+		await get_tree().process_frame
+	var frame: Control = page.get_child(0)
+	var labels := frame.find_children("*","Label",true,false)
+	_expect(labels.size() >= 2, "missing title or caption")
+	for label in labels:
+		_expect(frame.get_global_rect().grow(1).encloses(label.get_global_rect()), "ending caption clipped")
+	var shade_top := 1.0
+	for layer in frame.find_children("*","ColorRect",true,false):
+		if layer.material is ShaderMaterial:
+			shade_top = layer.material.get_shader_parameter("caption_top")
+	_expect(shade_top > 0.0 and shade_top < 0.69, "shade did not follow long caption")
+	page.free()
+	game.free()
+
+func _check_ending_replies() -> void:
+	const A := REVIEW.CONSEQUENCES
+	const P := A.FIFTH
+	var old := LocaleManager.language
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		reset_life(241)
+		var flags := GameState.flags
+		flags.full_story_ending_id = "jiyeon_man"
+		flags.jiyeon_stayed_as_selves = true
+		var reply := "old message\n" + P.line("oldReply") + "\nrest"
+		var saved := {"id":"jiyeon_man","description_if_known":{"jiyeon_stayed_as_selves":reply, "other":reply}}
+		for speech in [-1, 1, 0]:
+			GameState.event_log.clear()
+			if speech >= 0:
+				GameState.event_log.append(_applied(P.FOUR.VISITS.SEOUL, 165, speech))
+			var display := saved.duplicate(true)
+			P.close(display,{})
+			var answer := P.line("closeReply" if speech == 0 else "oldReply")
+			_expect(display.description_if_known.jiyeon_stayed_as_selves == "old message\n"+answer+"\nrest", "Seoul speech at ending "+lang)
+			_expect(display.description_if_known.other == reply, "changed other Jiyeon ending")
+		flags.jiyeon_left = true
+		var apart := saved.duplicate(true)
+		P.close(apart,{})
+		_expect(apart == saved, "speech after separation")
+		reset_life(241)
+		flags = GameState.flags
+		flags.full_story_ending_id = "with_daeun"
+		flags.daeun_married = true
+		flags.arc_daeun_wedding_day_seen = true
+		flags.arc_daeun_wedding_night_seen = true
+		var original := {"id":"with_daeun","description_if_known":{"daeun_married":"question\n\nanswer"}}
+		for road in ["mother","daeun"]:
+			for pick in 2:
+				var book := {"saturday":{"week":154,"pick":0},"sat_plan":{"week":163,"pick":0,"road":road},
+					"sat_act":{"week":P.FOUR.WEEKS[road][0],"pick":1,"road":road},
+					"sat_return":{"week":219,"pick":pick,"road":road}}
+				var copy := original.duplicate(true)
+				P.close(copy,book)
+				var expected := P.line(("stove" if road == "mother" else "kitchen")+str(pick))
+				_expect(copy.description_if_known.daeun_married == "question\n\n"+expected, "changed marriage question "+road)
+				for marker in ["arc_daeun_wedding_day_seen","arc_daeun_wedding_night_seen","daeun_married"]:
+					flags[marker] = false
+					copy = original.duplicate(true)
+					P.close(copy,book)
+					_expect(copy == original,"marriage before "+marker)
+					flags[marker] = true
+				book.sat_return.week = 242
+				copy = original.duplicate(true)
+				P.close(copy,book)
+				_expect(copy == original,"future kitchen")
+		reset_life(241)
+		flags = GameState.flags
+		flags.full_story_ending_id = "late_call"
+		flags.sangchul_used_fully = true
+		flags.y5_far_refused_petition = true
+		GameState.event_log.append(_applied(P.YEAR.PETITION,229,1))
+		var train := {"id":"late_call","description_if_known":{"sangchul_used_fully":"train"}}
+		for call in 2:
+			var book := {P.FAMILY:{"week":229,"pick":call,"at":229,"source":1}}
+			var shown := train.duplicate(true)
+			P.close(shown,book)
+			_expect(shown.description_if_known.sangchul_used_fully == "train\n\n"+P.line("ride"+str(call)),"late call")
+			flags.father_passed = true
+			shown = train.duplicate(true)
+			P.close(shown,book)
+			_expect(shown == train, "late call after death")
+			flags.erase("father_passed")
+			book[P.FAMILY].source = 2
+			P.close(shown,book)
+			_expect(shown == train, "other petition in train")
+	LocaleManager.set_language(old)

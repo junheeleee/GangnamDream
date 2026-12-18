@@ -45,7 +45,7 @@
   {
     "id": "callback_hyunsu_comforted_echo",
     "title": "음료 두 개",
-    "background": "goshiwon_hallway",
+    "background": "current_housing",
     "portrait": "player_normal",
     "category": "story",
     "rarity": "uncommon",
@@ -57,7 +57,7 @@
     },
     "tags": ["callback", "hyunsu", "story"],
     "cooldown": 999,
-    "description": "자기도 힘든 날이었다.\n\n복도를 지나치다가 202호에서 소리가 났다. 새 입주자.\n\n그 소리가 현수가 방에만 있던 그 사흘을 떠올렸다.\n편의점에서 음료 두 개 사다 줬던 그날.",
+    "description": "집에 와서 편의점 봉투를 기울이자 음료수 두 캔이 나란히 굴러 나왔다.\n\n두 캔을 한 손에 쥐었다. 예전에 이렇게 한 손을 비워 현수 방 문을 두드렸던 게 생각났다.\n\n그때 현수는 사흘째 방에서 나오지 않고 있었다.",
     "choices": [
       {
         "text": "그게 별 거였나 생각하니 따뜻해진다",
@@ -77,7 +77,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "현수한테는 해줬는데.\n자기한테는 해줄 사람이 없는 날이 있다.\n\n편의점 음료 하나를 샀다. 혼자 마셨다.\n\n빈 캔을 버리면서, {name}은 그날 현수의 방문을 두드리던 손을 떠올렸다."
+        "result_text": "그땐 내가 현수한테 갔는데. 오늘은 누가 내 방문 좀 두드려 줬으면 좋겠다.\n\n한 캔을 따서 혼자 마셨다.\n\n빈 캔을 버리러 일어난 {name}은 나머지 한 캔을 내일 마시려고 챙겨 뒀다."
       }
     ]
   },

@@ -1200,6 +1200,10 @@ func _save_payday_visit() -> void:
 	else:
 		_payday_broker.save_warning.hide()
 		_payday_broker.commit_awards()
+		# The calendar is already on the next week. Use the same validated
+		# receipt as the month-end screen, including after a failed save.
+		var receipt := _full_story_pending_month_cash()
+		MetaProgression.check_and_unlock_titles(int(receipt.get("closing_turn", GameState.turn)))
 
 
 func _return_from_payday_visit() -> void:
@@ -1342,6 +1346,10 @@ func _full_story_save_calendar(expected_turn: int) -> bool:
 		_full_story_seal_surface()
 		push_warning("Full story preview paused after a failed calendar save")
 		return false
+	# The durable week is the source, including a successful retry. Browsing
+	# free time and loading the collection never grant anything.
+	if FULL_STORY_FLOW.is_full_run() and not GameState.is_game_over:
+		MetaProgression.check_and_unlock_titles(expected_turn)
 	_refresh_all()
 	return true
 
@@ -1536,7 +1544,7 @@ func _route_chapter5_finale_week(keep_cover: bool = false) -> bool:
 	if event_id.is_empty() or not GameState.chapter5_finale_is_owned_event(event_id):
 		return false
 	if event_id in [GameState.CAREER_CONTRACT.STORY.data.countdown, GameState.FOUNDER_CONTRACT.DINNER] and not GameState.flags.get("arc_final_week_seen", false):
-		_go_story_mode([event_id, "arc_final_week"], keep_cover)
+		_go_story_mode([event_id, CHAPTER5_FINALE_ROUTE.live_outbound("arc_final_week")], keep_cover)
 	else:
 		_go_story_mode([event_id], keep_cover)
 	return true
@@ -7306,6 +7314,8 @@ func _path_choice(path: Dictionary) -> int:
 			if pick == 0: return index
 			if pick < 0: return -1
 			index = (index+1) % path.choices.size()
+	if path.has("lease"):
+		return await _field_reading(path.text,path.choices,path.bg,{"lease":path.lease})
 	var passage: String = path.text
 	if path.costs.max() > 0:
 		passage += "\n" + LIVING.PATHS.line("balance") % LocaleManager.format_whole_won(LIVING.position().free)
@@ -8353,10 +8363,12 @@ func _deferred_foreground_event_id(
 	return ""
 
 func _chapter_four_relationship_event_id(
-		daeun_id: String, unattached_id: String) -> String:
+		daeun_id: String, unattached_id: String, jiyeon_id: String = "") -> String:
 	var partner_id := _romance_partner_id()
 	if partner_id == "daeun":
 		return daeun_id
+	if not jiyeon_id.is_empty() and preload("res://systems/JiyeonSpeech.gd").close_now():
+		return jiyeon_id
 	return unattached_id
 
 func _father_death_is_monotonic(
@@ -8439,7 +8451,7 @@ func _story_graph_contract_event_id(
 	# Required same-scene closures recover before deferred/route owners can
 	# consume the final week of their exact window.
 	if t >= 25 and t <= 240 \
-			and not GameState.uses_daeun_shared_home_presentation() \
+			and not GameState.uses_shared_home_presentation() \
 			and f.get("arc_goshiwon_goodbye_seen", false) \
 			and not f.get("arc_housing_new_life_seen", false):
 		return "arc_housing_new_life"
@@ -8601,7 +8613,7 @@ func _story_graph_contract_event_id(
 	# mirror/career facts; the let-go route cannot enter this scene.
 	if t == 95 \
 			and f.get("daeun_chose_her", false) \
-			and not f.get("daeun_let_her_go", false) \
+			and not VISITS.daeun_ended() \
 			and not f.get("arc_daeun_money_gap_seen", false):
 		return "arc_daeun_money_gap"
 	if t == 96:
@@ -8759,9 +8771,15 @@ func _chapter_four_causal_arc_id(
 		var unattached_family_id := "arc_y4_family_commitment_none"
 		if f.get("arc_y4_three_promises_missed_father", false):
 			unattached_family_id = "arc_y4_family_table_missed"
+			# Both ways to attend with Jiyeon require the last taxi. Keep
+			# the call to reschedule when neither is available.
+			var taxi: Dictionary = DataRegistry.find_event(unattached_family_id).choices[0]
+			if not EventManager._check_conditions(taxi.conditions):
+				return _chapter_four_relationship_event_id(
+						"arc_y4_family_partner_collision", unattached_family_id)
 		return _chapter_four_relationship_event_id(
 			"arc_y4_family_partner_collision",
-			unattached_family_id)
+			unattached_family_id, "arc_y4_family_partner_collision_jiyeon")
 	if t == 169 and f.get("arc_y4_family_table_seen", false) \
 			and not f.get("arc_year_three_half_seen", false):
 		return "arc_year_three_half"
@@ -8778,12 +8796,13 @@ func _chapter_four_causal_arc_id(
 			unattached_name_id = "arc_y4_borrowed_name_document_gap"
 		return _chapter_four_relationship_event_id(
 			"arc_y4_borrowed_name",
-			unattached_name_id)
+			unattached_name_id,
+			"arc_y4_borrowed_name_jiyeon_document_gap" if f.get("arc_y4_three_promises_missed_deal", false) else "arc_y4_borrowed_name_jiyeon")
 	if t == 181 and not father_is_passed \
 			and not f.get("arc_y4_bill_night_seen", false):
 		return _chapter_four_relationship_event_id(
 			"arc_y4_bill_night",
-			"arc_y4_bill_night_unattached")
+			"arc_y4_bill_night_unattached", "arc_y4_bill_night_jiyeon")
 	if t == 185 and f.get("arc_y4_bill_night_seen", false) \
 			and not father_is_passed \
 			and not f.get("arc_y4_father_crisis_contact_seen", false):
@@ -8793,7 +8812,7 @@ func _chapter_four_causal_arc_id(
 	if t == 190 and not f.get("arc_y4_year_close_boundary_seen", false):
 		return _chapter_four_relationship_event_id(
 			"arc_y4_year_close_daeun",
-			"arc_y4_year_close_unattached")
+			"arc_y4_year_close_unattached", "arc_y4_year_close_jiyeon")
 	return ""
 
 # Other-actor M55 owns its own signed original. These stages never synthesize
@@ -8908,7 +8927,7 @@ func _next_arc_id(
 			return YEAR_ONE_FILM.REENTRY
 		# 원룸 자격이 생긴 뒤 첫 빈 주에 방을 직접 본다. 45주 절정과 연말은 비워 둔다.
 		if t >= 25 and t <= 43 and GameState.housing == "gosiwon" and GameState.can_upgrade_housing() \
-				and not GameState.uses_daeun_shared_home_presentation() \
+				and not GameState.uses_shared_home_presentation() \
 				and not f.get("arc_y1_room_viewing_seen", false) and not YEAR_ONE_FILM.week_has_choice(t):
 			return YEAR_ONE_FILM.ROOM_VIEWING
 		if t == 45 and not YEAR_ONE_FILM.week_has_choice(t) and not YEAR_ONE_FILM.options(YEAR_ONE_FILM.DOOR).is_empty():
@@ -9045,7 +9064,7 @@ func _next_arc_id(
 
 	# ══ 고시원 탈출 — 이사한 첫 턴에 감정 장면 (어느 턴이든) ══
 	if GameState.housing != "gosiwon" \
-			and not GameState.uses_daeun_shared_home_presentation() \
+			and not GameState.uses_shared_home_presentation() \
 			and not f.get("arc_goshiwon_goodbye_seen", false) \
 			and not f.get("arc_housing_new_life_seen", false):
 		return "arc_goshiwon_goodbye"
@@ -9763,7 +9782,8 @@ func _next_arc_id(
 	if t >= 193 \
 			and f.get("arc_final_stretch_seen", false) \
 			and (f.get("arc_daeun_04_seen", false) or f.get("arc_daeun_ghost_seen", false)) \
-			and not f.get("arc_daeun_later_echo_seen", false):
+			and not f.get("arc_daeun_later_echo_seen", false) \
+			and VISITS.daeun_recall_ready(VISITS.DA_STORE_MEMORY, t):
 		return "arc_daeun_later_echo"
 
 	# ── 현수 — 새 길 (턴 35~50, 불합격 이후) ──
@@ -9961,7 +9981,8 @@ func _next_arc_id(
 			or f.get("daeun_breakup_begged", false)
 	if t >= 100 and daeun_apart_path \
 			and daeun_apart_departure_seen \
-			and not f.get("arc_daeun_year3_apart_seen", false):
+			and not f.get("arc_daeun_year3_apart_seen", false) \
+			and VISITS.daeun_photo_ready(t):
 		return "arc_daeun_year3_apart"
 	# ── 다은 특별 스토리 「시골의 이틀」 (7-A, Y3 이후 여름) ──
 	# 임계 시점을 놓쳐도 다음 여름으로 이월하며, 시작된 이틀은 월 경계와 무관하게 마친다.
@@ -10061,7 +10082,8 @@ func _next_arc_id(
 		return "arc_daeun_year5_ending"
 	# 김다은 Year 5 — 강남대로에서 혼자 (이별 궤적)
 	if t >= 193 and f.get("arc_daeun_year3_apart_seen", false) \
-			and not f.get("arc_daeun_year5_apart_seen", false):
+			and not f.get("arc_daeun_year5_apart_seen", false) \
+			and VISITS.daeun_recall_ready(VISITS.DA_CROSSING, t):
 		return "arc_daeun_year5_apart"
 
 	# ── 엔딩 직전 씬 (t>=234, 궤적별 분기) — 진짜 마지막 감정 비트 ──
@@ -10165,7 +10187,7 @@ func _generic_finale_arc_id(
 	if not f.get("arc_final_countdown_seen", false):
 		return "arc_final_countdown"
 	if not f.get("arc_final_week_seen", false):
-		return "arc_final_week"
+		return CHAPTER5_FINALE_ROUTE.live_outbound("arc_final_week")
 	return ""
 
 
@@ -10413,6 +10435,10 @@ func _on_stat_threshold_crossed(stat_name: String, threshold: int):
 
 # ── 성향 자각 (직장/투자/창업) ─────────────────────────────────
 func _on_tendency_awakened(kind: String):
+	# The career answer already has a result page and queues arc_spec_career.
+	# A legacy modal here advances the calendar before this week's receipt.
+	if kind == "career" and _full_story_advancing and _planning and FULL_STORY_FLOW.is_full_run():
+		return
 	# 액션 중 동기 호출이면 그 액션의 _close_modal에 닫힐 수 있어 다음 idle로 미룬다
 	_pending_tendency_kind = kind
 	call_deferred("_present_tendency_realization", kind)
@@ -12701,7 +12727,7 @@ func _recommend_action() -> String:
 		return _tr("일 시작  →  첫 월급 수령 전까지 투자 계좌가 열리지 않습니다", "Start Working  →  Investing stays locked until your first paycheck")
 
 	# ── 주거 업그레이드 힌트 ──
-	if not GameState.uses_daeun_shared_home_presentation():
+	if not GameState.uses_shared_home_presentation():
 		if housing == "gosiwon" and total >= 8_000_000:
 			return _tr("이사 고려  →  자산 %s, 원룸 이사 구간에 들어왔습니다 (AP 주거 메뉴)", "Consider Moving  →  Assets %s, you can move to a one-room (AP housing menu)") % GameState.format_money(total)
 		if housing == "oneroom" and total >= 40_000_000:
@@ -12957,7 +12983,7 @@ func _month_narration() -> String:
 
 	# ── 주거 기반 ──────────────────────────────────
 	var housing = GameState.housing
-	if not GameState.uses_daeun_shared_home_presentation():
+	if not GameState.uses_shared_home_presentation():
 		if housing == "gosiwon":
 			if me > 24:
 				return _tr("1평 반에서 2년이 넘었다. 이 방이 익숙해지는 게 무서워졌다.", "Over two years in 1.5 pyeong. It scares me how used to this room I've become.")
@@ -14632,7 +14658,7 @@ func _build_seoul_map_strip() -> Control:
 			or GameState.flags.get("casino_club_introduced", false)
 	var work_label: String = _tr("일터", "Work") if not GameState.current_job.is_empty() else _tr("구인", "Jobs")
 	var housing_label: String
-	if GameState.uses_daeun_shared_home_presentation():
+	if GameState.uses_shared_home_presentation():
 		housing_label = _tr("신혼집", "Shared Home")
 	else:
 		match GameState.housing:
@@ -16933,7 +16959,7 @@ func _handle_people_modal_input(event: InputEvent) -> bool:
 func _open_cat_life():
 	_open_modal(_tr("생활", "Living"), true)
 	modal_body.add_child(_wrap_label(_tr("주거는 삶의 질이다. 더 나은 곳으로 갈수록 정신력에 여유가 생긴다.", "Housing is quality of life. A better place eases your Mental."), 13, "#7a8496"))
-	var shared_home := GameState.uses_daeun_shared_home_presentation()
+	var shared_home := GameState.uses_shared_home_presentation()
 	if shared_home:
 		modal_body.add_child(_wrap_label(_tr(
 			"지금 사는 신혼집과 내 이름으로 남겨 두는 주거 계약은 따로 표시된다.",
@@ -19540,14 +19566,14 @@ func _ap_move_housing():
 		var info = result["housing"]
 		var housing_name = GameState.get_housing_name(GameState.housing)
 		var expense = GameState.format_money(float(info.get("expense", 0.0)))
-		if GameState.uses_daeun_shared_home_presentation():
+		if GameState.uses_shared_home_presentation():
 			turn_action_log.append(_tr(
 				"✓ 내 주거 계약 → %s (월 %s)",
 				"✓ My housing contract → %s (monthly %s)") % [housing_name, expense])
 		else:
 			turn_action_log.append(_tr("✓ 이사 → %s (월 %s)", "✓ Moved → %s (monthly %s)") % [housing_name, expense])
 		AudioManager.play("housing_up")
-		if GameState.uses_daeun_shared_home_presentation():
+		if GameState.uses_shared_home_presentation():
 			_show_toast(_tr(
 				"내 주거 계약을 %s 단계로 갱신했다.",
 				"Updated my housing contract to the %s tier.") % housing_name, Color("#f0b429"))
@@ -19561,7 +19587,7 @@ func _ap_move_housing():
 
 func _housing_keepsake_event_id() -> String:
 	# 결혼 뒤에는 공동 생활지를 떠나는 이사처럼 연출하지 않는다. 경제 주거 단계만 갱신한다.
-	if GameState.uses_daeun_shared_home_presentation():
+	if GameState.uses_shared_home_presentation():
 		return ""
 	return "arc_housing_keepsake" if GameState.prepare_housing_keepsake() != "" else ""
 
@@ -21552,6 +21578,7 @@ func _build_save_load_section(parent: Control):
 	var header = _label(_tr("저장 / 불러오기", "Save / Load"), 12, "#5a6075")
 	header.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header_row.add_child(header)
+	TITLE_BOOK.profile(header_row)
 	_save_load_page_label = _label(_tr("슬롯 1–5", "Slots 1–5"), 11, "#7a8496")
 	_save_load_page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_save_load_page_label.custom_minimum_size = Vector2(128, 0)
@@ -22162,7 +22189,9 @@ func _show_ending(ending_id: String) -> void:
 			ending_direction.get("reveal_seconds", 0.52))
 	set_meta("scene_direction_ending_contract", ending_direction.duplicate(true))
 	var ending_cg_id := str(_ending_data.get("cg", ""))
-	BGMPlayer.on_ending(ending_id, ending_cg_id)
+	# The shared ending still earns its gallery print. Only the married
+	# scene uses the apartment ambience behind the score.
+	BGMPlayer.on_ending(ending_id, "" if YEAR_FIVE.dating_ending(ending_id) else ending_cg_id)
 	AudioManager.play_ending_stinger(ending_id)
 	_ending_cg_path = _get_ending_cg_path(_ending_data)
 	_ending_finale_beat_index = 0
@@ -22173,14 +22202,13 @@ func _show_ending(ending_id: String) -> void:
 		LIVING.PATHS.record_special(_ending_work)
 	_ending_finale_beats = _ending_description_beats(
 			_fmt(_ending_description_with_year_five(_ending_data)))
-	# Play the notebook first so that the relationship finale, its CG and
-	# the final hospital line stay together. The six page controls are unchanged.
+	# Finish the notebook before the final conversation and its CG.
 	if not _ending_work.is_empty():
 		_ending_finale_beats = _ending_work.beats + _ending_finale_beats
 	if not _ending_cg_path.is_empty() and ImageRegistry.has_texture(_ending_cg_path):
 		MetaProgression.record_cg_unlocked(ending_cg_id)
-	_ending_new_achievements = Array(MetaProgression.get_new_unlocks().get("achievements", [])).duplicate()
-	_ending_new_titles = MetaProgression.check_and_unlock_titles().duplicate(true)
+	MetaProgression.check_and_unlock_titles()
+	_ending_new_titles = MetaProgression.run_titles()
 	_hide_ap_action_commit()
 	_clear_feedback_flash()
 	if is_instance_valid(_toast_container):
@@ -22233,6 +22261,7 @@ func _ending_show_page(page_index: int) -> void:
 	call_deferred("_focus_first_in_modal_body")
 
 func _ending_page_root(surface_id: String) -> VBoxContainer:
+	_ending_postscript = surface_id == "ending_postscript"
 	var page := VBoxContainer.new()
 	page.set_meta("qa_surface", surface_id)
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -22402,7 +22431,9 @@ func _ending_change_major(delta: int) -> void:
 				_ending_finale_beat_index -= 1
 				_ending_show_page(0)
 			return
-		if _ending_page_index == 1:
+		if _ending_postscript:
+			_ending_show_page(1)
+		elif _ending_page_index == 1:
 			_ending_finale_beat_index = maxi(0, _ending_finale_beats.size() - 1)
 			_ending_show_page(0)
 		else:
@@ -22422,7 +22453,7 @@ func _fifth_print() -> String:
 	return _ending_work.fifth_images[offset] if offset >= 0 and offset < _ending_work.fifth_images.size() else ""
 
 
-func _ending_add_finale_stage(parent: VBoxContainer) -> void:
+func _ending_add_finale_stage(parent: VBoxContainer, shot: Dictionary = {}) -> void:
 	var frame := PanelContainer.new()
 	frame.custom_minimum_size = Vector2(0, 600)
 	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -22437,13 +22468,40 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(canvas)
 	var art := _ending_cg_path
-	var title: String = _fmt(str(_ending_data.get("title", _tr("엔딩", "Ending"))))
+	var title: String = _fmt(str(_ending_data.get("finale_title",
+			_ending_data.get("title", _tr("엔딩", "Ending")))))
 	if _ending_finale_beat_index < _ending_work.get("beats", []).size():
 		art = ImageRegistry.get_background(_ending_work.images[_ending_finale_beat_index])
 		title = _ending_work.titles[_ending_finale_beat_index]
+	elif _ending_id == "with_daeun":
+		# A deferred proposal can leave a job title on the review even
+		# before the player picks a notebook page. This is Daeun's scene.
+		title = _fmt(str(EndingSystem.get_ending(_ending_id).get("title", title)))
+	elif _ending_finale_beat_index == _ending_work.get("beats", []).size() \
+			and YEAR_FIVE.dating_ending(_ending_id) and not YEAR_FIVE.jiyeon_talk().is_empty():
+		art = ImageRegistry.get_background("cafe")
 	var keepsake: String = _ending_work.get("keepsake", "") if _ending_finale_beat_index == _ending_work.get("keepsake_index", 0) else ""
 	if _fifth_print() != "": keepsake = _fifth_print()
-	if keepsake != "":
+	var photograph := {}
+	if _ending_finale_beat_index == _ending_work.get("thread_at", -1):
+		photograph = LIFE_REVIEW.ALBUM.read(_ending_work.thread_photo, 240)
+	if not shot.is_empty():
+		title = shot.title
+		var photo := TextureRect.new()
+		photo.texture = LIVING.PATHS.PRINTS.panel("sunday", shot.cell, 240)
+		photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		photo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		canvas.add_child(photo)
+		photo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		photo.anchor_bottom = 0.78
+		if not SaveManager.get_setting("reduce_motion", false):
+			photo.modulate.a = 0.0
+			photo.create_tween().tween_property(photo, "modulate:a", 1.0, 0.48)
+	elif not photograph.is_empty():
+		_ending_add_finale_cg(canvas, art)
+		_ending_add_album_print(canvas, photograph)
+	elif keepsake != "":
 		var print_view := TextureRect.new()
 		print_view.texture = LIVING.PATHS.PRINTS.picture(keepsake, true)
 		print_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -22471,6 +22529,8 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	var caption := MarginContainer.new()
 	caption.anchor_left = 0.035
 	caption.anchor_top = 0.69
+	# Keep the bottom fixed when translated text needs more than two lines.
+	caption.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	caption.anchor_right = 0.965
 	caption.anchor_bottom = 1.0
 	UIStyle.override_constant(caption, "margin_left", 22)
@@ -22478,6 +22538,7 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	UIStyle.override_constant(caption, "margin_top", 16)
 	UIStyle.override_constant(caption, "margin_bottom", 16)
 	canvas.add_child(caption)
+	caption.item_rect_changed.connect(_fit_ending_shade.bind(caption, shade.material))
 	var text_box := VBoxContainer.new()
 	UIStyle.override_constant(text_box, "separation", 7)
 	caption.add_child(text_box)
@@ -22489,9 +22550,48 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	text_box.add_child(title_label)
 	var beat_text := _ending_finale_beats[_ending_finale_beat_index] \
 			if not _ending_finale_beats.is_empty() else ""
+	if not shot.is_empty(): beat_text = shot.text
 	text_box.add_child(_wrap_label(
-			beat_text, 17,
-			_moral_hex(_moral_text_accent(Color(UIStyle.C_TEXT_SECONDARY), 0.01))))
+			beat_text, 20,
+			_moral_hex(_moral_text_accent(Color(UIStyle.C_TEXT_PRIMARY), 0.01))))
+
+
+func _fit_ending_shade(caption: Control, material: ShaderMaterial) -> void:
+	var height := caption.get_parent_area_size().y
+	if height > 0:
+		material.set_shader_parameter("caption_top", clampf(caption.position.y / height, 0.0, 1.0))
+
+
+# Keep the date on the print, separate from the title of the letter.
+func _ending_add_album_print(canvas: Control, photo: Dictionary) -> void:
+	var mount := CenterContainer.new()
+	mount.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(mount)
+	mount.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mount.anchor_bottom = 0.68
+	var frame := PanelContainer.new()
+	var paper := UIStyle.beat_surface(Readout.Brand.PAPER, Vector4.ONE * 13)
+	paper.shadow_color = Color(0, 0, 0, 0.41)
+	paper.shadow_size = 9
+	paper.shadow_offset = Vector2(2, 5)
+	UIStyle.override_stylebox(frame, "panel", paper)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mount.add_child(frame)
+	var print_box := VBoxContainer.new()
+	print_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UIStyle.override_constant(print_box, "separation", 10)
+	frame.add_child(print_box)
+	var view := TextureRect.new()
+	view.texture = LIFE_REVIEW.ALBUM.crop(photo.id, photo.pos)
+	view.custom_minimum_size = Vector2(386, 386 / view.texture.get_size().aspect())
+	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	print_box.add_child(view)
+	var caption := _label(LIFE_REVIEW.ALBUM.date(photo.week) + "    " + LIFE_REVIEW.ALBUM.place(photo.id), 18, Readout.Brand.INK_HEX)
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	print_box.add_child(caption)
+
 
 func _ending_caption_scrim_material() -> ShaderMaterial:
 	var material := ShaderMaterial.new()
@@ -22573,9 +22673,20 @@ func _ending_build_credits_page() -> void:
 
 const WALK_HOME_FILM := preload("res://scenes/fx/DaeunAfterCredits.gd")
 var _walk_home_shown := false
+var _ending_postscript := false
 
 func _ending_leave_credits() -> void:
 	if has_node("DaeunAfterCredits"): return
+	# The still is part of the credits. Keep all six page numbers and the
+	# same confirm/trigger handler, including when returning from the ledger.
+	if not _ending_postscript:
+		var shot: Dictionary = CONSEQUENCES.SUNDAY.cookie(_ending_id, GameState.flags.get(CONSEQUENCES.BOOK, {}))
+		if not shot.is_empty():
+			_clear_box(modal_body)
+			var page := _ending_page_root("ending_postscript")
+			_ending_add_finale_stage(page, shot)
+			_ending_add_navigation(page, _tr("장면 계속", "Continue Scene"), _ending_leave_credits, false, "", false)
+			return
 	if _should_show_drawer_truth():
 		_drawer_truth_shown = true
 		_play_drawer_truth_cut(_ending_resume_after_credits)
@@ -22584,7 +22695,7 @@ func _ending_leave_credits() -> void:
 		_walk_home_shown = true
 		WALK_HOME_FILM.play(self, _ending_finish_walk_home)
 		return
-	_ending_show_page(2)
+	_ending_resume_after_credits()
 
 func _ending_finish_walk_home() -> void:
 	if LIFE_REVIEW.walk_home(_ending_id):
@@ -22643,8 +22754,9 @@ func _ending_build_record_page() -> void:
 	page.add_child(_wrap_label(
 			_quote_ui(_ending_run_summary(_ending_id)), 14,
 			_moral_hex(_moral_text_accent(Color("#c8d0df"), 0.04))))
-	_ending_stat_grid(page)
-	_ending_milestones(page)
+	var occupation := LIVING.PATHS.occupation_record()
+	_ending_stat_grid(page, occupation)
+	_ending_milestones(page, occupation.is_result)
 	_ending_playstyle(page)
 	_ending_add_navigation(page, _tr("마지막 기록", "Final Record"), _ending_show_page.bind(5), true)
 
@@ -22679,6 +22791,7 @@ func _ending_build_collection_page() -> void:
 				WALK_HOME_FILM.PRINTS.label("album"), WALK_HOME_FILM.PRINTS.label("daeunEnd0Title")], 17, "#e9c889"))
 	else:
 		_ending_next_run_hints(right)
+		right.visible = right.get_child_count() > 0
 	var actions := HBoxContainer.new()
 	actions.custom_minimum_size = Vector2(0, 48)
 	actions.add_theme_constant_override("separation", 10)
@@ -22701,6 +22814,10 @@ func _ending_build_collection_page() -> void:
 		replay.name = "ReplayWalkHome"
 		replay.pressed.connect(func(): WALK_HOME_FILM.play(self, replay.grab_focus))
 		actions.add_child(replay)
+	var titles := _button(TITLE_BOOK.word("titles")+"   %d / %d" % [MetaProgression.get_unlocked_titles().size(),MetaProgression.ALL_TITLES.size()], "#503c24")
+	titles.name = "EndingTitles"
+	titles.pressed.connect(TITLE_BOOK.open.bind(self, true, titles))
+	actions.add_child(titles)
 	_ending_share_section(actions, _ending_id)
 	var restart_btn := _button(_tr("다시 시작", "Begin Again"), "#172a22")
 	restart_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -22713,23 +22830,38 @@ func _ending_build_collection_page() -> void:
 	_ending_bind_reader(page, actions, counter)
 	back_btn.call_deferred("grab_focus")
 
+func _ending_unlocks() -> Dictionary:
+	if _ending_id.is_empty(): return {"achievements": []}
+	return MetaProgression.get_new_unlocks(_ending_id)
+
+
 func _ending_add_unlocks(parent: VBoxContainer) -> void:
+	# The drawer scene can award its achievement after the opening page.
+	var unlocked := _ending_unlocks()
+	_ending_new_achievements = unlocked.achievements
 	parent.add_child(_label(_tr("새로 열린 기록", "NEWLY OPENED RECORDS"), 12, "#aab3bf"))
+	var found := ""
+	var highlights := PackedStringArray()
+	if unlocked.has("new_ending"):
+		found = _fmt(str(_ending_data.get("title", _tr("엔딩", "Ending"))))
+		highlights.append(_tr("엔딩: \"%s\"", "Ending: \"%s\"") % found)
 	if _walk_home_shown:
-		parent.add_child(_wrap_label(WALK_HOME_FILM.PRINTS.label("daeunEnd0Title") + "   ·   " + LIFE_REVIEW.LIFE.line("walkReplay"), 17, "#e9c889"))
-	elif _ending_new_achievements.is_empty() and _ending_new_titles.is_empty():
+		var photo := WALK_HOME_FILM.PRINTS.label("daeunEnd0Title")
+		var replay := LIFE_REVIEW.LIFE.line("walkReplay")
+		if not found.is_empty() and found == photo:
+			highlights[0] += "   ·   " + replay
+		else:
+			highlights.append(photo + "   ·   " + replay)
+	for line in highlights:
+		parent.add_child(_wrap_label(line, 17, "#e9c889"))
+	if highlights.is_empty() and _ending_new_achievements.is_empty() and _ending_new_titles.is_empty():
 		parent.add_child(_wrap_label(_tr("새로 열린 기록 없음", "No newly opened records"), 12, "#697386"))
 	for achievement_id in _ending_new_achievements:
 		parent.add_child(_wrap_label(
 			_tr("업적: %s", "Achievement: %s") % _achievement_display_name(str(achievement_id)),
 			12, "#d8dde4"))
-	var rare_colors := {"common": "#8892a4", "uncommon": "#c9a227", "rare": "#f0b429", "legendary": "#f97316"}
-	for title_data in _ending_new_titles:
-		var col: String = rare_colors.get(str(title_data.get("rare", "common")), "#8892a4")
-		parent.add_child(_wrap_label(
-			_tr("칭호: 「%s」  %s", "Title: \"%s\"  %s") % [
-				str(title_data.get("name", "")), str(title_data.get("desc", ""))],
-			12, col))
+	if not _ending_new_titles.is_empty():
+		TITLE_BOOK.summary(parent, _ending_new_titles)
 	var details := VBoxContainer.new()
 	details.add_theme_constant_override("separation", 4)
 	parent.add_child(details)
@@ -22741,7 +22873,7 @@ func _ending_add_unlocks(parent: VBoxContainer) -> void:
 		details.add_child(_wrap_label(_tr("난이도: %s", "Difficulty: %s") %
 			str(GameState.get_difficulty_data().get("name", GameState.difficulty)), 11, "#9a8f7d"))
 	var mastery: Array[String] = []
-	var mastery_names: Dictionary = _minigame_mastery_names() if LocaleManager.language in ["ja", "zh-CN", "zh-TW"] else {}
+	var mastery_names: Dictionary = _minigame_mastery_names()
 	for game_id in ["holdem", "racetrack", "scalping", "aruba"]:
 		var grade := MetaProgression.get_mastery(game_id)
 		if grade >= 1:
@@ -22785,7 +22917,7 @@ func _gamble_ending_display(ending: Dictionary) -> Dictionary:
 const LIFE_REVIEW := preload("res://systems/LifeReview.gd")
 const YEAR_FIVE := preload("res://systems/YearFiveChoices.gd")
 
-# 5년차 M55 병실 선택은 결말 마지막 문단 앞 한 줄로 읽는다(라우팅·변주 해석은 그대로).
+# 수첩이 없는 단독 미리보기는 기존 문단 구성을 유지한다.
 func _ending_description_with_year_five(ending: Dictionary) -> String:
 	var prose := _resolved_ending_description(ending)
 	if FULL_STORY_FLOW.is_full_run():
@@ -22795,22 +22927,22 @@ func _ending_description_with_year_five(ending: Dictionary) -> String:
 				prose = CAREER_LIFE.YEARS.extra("ladder") + "\n\n" + CAREER_LIFE.YEARS.extra("climb")
 			elif family == "balanced_life" and GameState.CAREER_AFTERWORD.route() == family and GameState.get_total_asset_value() >= 100_000_000:
 				prose = CAREER_LIFE.YEARS.extra("space") + "\n\n" + CAREER_LIFE.YEARS.extra("balance_end")
-		var key: String = GameState.CAREER_CONTRACT.ending_key(str(ending.get("id", "")), GameState.career_contract_receipts)
-		if not key.is_empty():
-			var coda: String = ending.get("description_if_known", {}).get(key, "")
-			if not coda.is_empty():
-				prose += "\n\n" + coda
-		if GameState.current_job.has("career_contract_start"):
-			var weeks_left := int(GameState.current_job.career_contract_start) + GameState.CAREER_CONTRACT.TERM_WEEKS - int(GameState.turn)
-			if weeks_left > 0:
-				prose += "\n\n" + CAREER_LIFE.line("term") % weeks_left
+		if ending.get("notes_in_book", false): return prose
+		for paragraph in LIFE_REVIEW.contract_notes(ending):
+			prose += "\n\n" + paragraph
 		prose = YEAR_FIVE_FILM.with_ending_coda(prose, GameState.flags)
 	return prose
 
 
 func _resolved_ending_description(ending: Dictionary) -> String:
+	if YEAR_FIVE.dating_ending(ending.get("id", "")):
+		return YEAR_FIVE.dating_finale()
 	var ending_desc := str(ending.get("description", ""))
 	var ending_know = ending.get("description_if_known", null)
+	var evening: String = LIFE_REVIEW.daeun_evening() if ending.get("id") == "with_daeun" else ""
+	# The engagement flag predates the ceremony. This also covers endings
+	# viewed without the full week-240 notebook.
+	if evening == "vow": return LIFE_REVIEW.LIFE.line("waiting")
 	var jiyeon := YEAR_FIVE.jiyeon_status()
 	# empty_house also closes a run whose Father is alive but unreconciled
 	# (GameState finish_run). Its variants all remember his death, so a living
@@ -22844,6 +22976,8 @@ func _resolved_ending_description(ending: Dictionary) -> String:
 				break
 	if ending.get("id") == "ordinary_life" and jiyeon == "together" and not GameState.flags.get("daeun_divorced", false):
 		return _ordinary_jiyeon_opening(ending_desc, "together_first")
+	# Keep the memory selected above, including a call after reconciliation.
+	if evening == "held": ending_desc += "\n\n" + LIFE_REVIEW.LIFE.line("heldDinner")
 	return ending_desc
 
 
@@ -22882,8 +23016,8 @@ func _play_drawer_truth_cut(next_action: Callable) -> void:
 	black.mouse_filter = Control.MOUSE_FILTER_STOP
 	layer.add_child(black)
 	var text := _label(_tr(
-		"서랍 깊은 곳. 오래된 등기부등본 한 장.\n\n지연이 그것을 접어, 다시 넣었다.\n\n— 그녀는 처음부터 알고 있었다.",
-		"Deep in a drawer. One old property register.\n\nJiyeon folded it, and put it back.\n\n— She had known from the very beginning."), 20, "#c8ccd4")
+		"지연은 오래된 등기부등본을 접어 서랍에 넣었다.\n\n민준은 끝내 묻지 못했다.\n\n그 기사에 아버지 회사 이름이 실린 걸 지연은 처음부터 알고 있었다.",
+		"Jiyeon folded the old property record and put it back in the drawer.\n\nMinjun had never asked.\n\nShe’d known all along that the article named her father’s company."), 20, "#c8ccd4")
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -22892,9 +23026,9 @@ func _play_drawer_truth_cut(next_action: Callable) -> void:
 	black.add_child(text)
 	_drawer_truth_tween = create_tween()
 	_drawer_truth_tween.tween_property(black, "color:a", 1.0, 0.6)           # 암전
-	_drawer_truth_tween.tween_interval(3.0)                                   # 3초의 정적
+	_drawer_truth_tween.tween_interval(1.0)                                   # 암전 뒤 잠시 정지
 	_drawer_truth_tween.tween_property(text, "modulate:a", 1.0, 1.4)          # 무음의 한 컷
-	_drawer_truth_tween.tween_interval(3.4)
+	_drawer_truth_tween.tween_interval(7.2)
 	_drawer_truth_tween.tween_property(text, "modulate:a", 0.0, 1.0)
 	_drawer_truth_tween.tween_interval(0.6)
 	_drawer_truth_tween.tween_callback(func():
@@ -23220,20 +23354,28 @@ func _ending_plain_text(text: String) -> String:
 func _ending_card_signal_line(ending_id: String) -> String:
 	match ending_id:
 		"jaehyuk_way":
-			return _tr("강남은 왔지만, 화면은 닫힌다.", "He reached Gangnam, but the screen closes in.")
-		"full_circle", "guardian", "gangnam_dream_white":
-			return _tr("돈보다 먼저 지킨 것들이 남았다.", "What he kept matters before what he earned.")
-		"with_daeun", "second_love":
-			return _tr("목적지가 아니라 함께 있는 장면으로 끝난다.", "It ends not at a destination, but beside someone.")
+			return _tr("거실 창가에서, 커튼에 손을 얹고", "At the window, a hand on the curtains")
+		"full_circle":
+			return _tr("강남에서 창원으로 건 전화", "A call from Gangnam to Changwon")
+		"guardian":
+			return _tr("아버지가 퇴원하던 날", "The day Dad came home from the hospital")
+		"gangnam_dream_white":
+			return _tr("강남으로 이사 온 날", "Moving day in Gangnam")
+		"with_daeun":
+			return _tr("다은과 마주 앉은 저녁", "Across the table from Daeun")
+		"second_love":
+			return _tr("강 건너 불빛과 커피 두 잔", "Lights across the river and two cups of coffee")
 		"jiyeon_man":
-			return _tr("아름다운 승리와 위험한 공허가 같은 거울에 비친다.", "A beautiful victory and a dangerous emptiness share the mirror.")
+			return _tr("거울 앞에 나란히 선 두 사람", "Side by side at the mirror")
 		"sangchul_reckoning":
-			return _tr("마지막 사다리를 치우고, 빚보다 무거운 것을 내려놓았다.", "He removed the last ladder and laid down something heavier than debt.")
+			return _tr("박상진과 임상철", "Park Sangjin and Im Sangchul")
 		"gambling_recovery":
-			return _tr("오늘도 동그라미 하나. 작지만 가장 어려운 승리.", "One more circle today. Small, and the hardest victory.")
+			return _tr("달력에 동그라미를 그린 날들", "The days he circled on the calendar")
 	return LIVING.PATHS.line("last") if GameState.turn >= 240 else LIVING.PATHS.line("record")
 
 func _get_ending_cg_path(ending: Dictionary) -> String:
+	if YEAR_FIVE.dating_ending(ending.get("id", "")):
+		return ImageRegistry.get_background("current_housing")
 	var cg_id := str(ending.get("cg", ""))
 	if cg_id == "":
 		return ""
@@ -23554,6 +23696,7 @@ func _ending_run_summary(ending_id: String) -> String:
 	var f = GameState.flags
 	if not str(_ending_work.get("summary", "")).is_empty():
 		return _ending_work.summary
+	if YEAR_FIVE.dating_ending(ending_id): return YEAR_FIVE.line("datingRecord")
 	match ending_id:
 		"gangnam_dream_white":
 			return _tr("30억에 도착한 뒤에도 자기 손을 돌아봤다. 사람으로 남으려 한 강남입성.", "Reached ₩3B and still looked back at what those hands had done. Made it to Gangnam still trying to remain human.")
@@ -23652,17 +23795,22 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		"writer", "career_climber", "career_burnout",
 	]
 	var bad := ending_id in ["burnout", "mental_break", "bankruptcy", "crypto_ghost", "debt_spiral"]
-	var lines: Array = []
+	# Keep each person's paragraphs together even if an earlier entry is absent.
+	var people := {
+		"father": [], "mother": [], "jiyeon": [], "daeun": [],
+		"sangchul": [], "jaehyuk": [], "hyunsu": [],
+	}
+	var lines: Array = people.father
 
 	# 아버지 — 화해했는가 (아버지는 항상 존재하는 인물이라 무조건 한 줄)
 	var fs := "passed" if _father_death_is_monotonic(GameState.flags,false) else GameState.get_cast_stage("father")
 	if compact and _ending_work.get("father_reviewed", false):
-		pass # A dated visit or call already supplies this card.
+		pass # The dated paragraph is moved out of the memories below.
 	elif fs in ["reconciled", "connected", "hopeful", "close"]:
 		if good:
-			lines.append(_tr("아버지는 새 집 거실에 어색하게 앉아 「방이 너무 크다」고 하셨다. 그게 칭찬이라는 걸 안다.", "Father sat awkwardly in the new living room and said \"the room is too big.\" I know that's a compliment."))
+			lines.append(_tr("아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.", "Just before hanging up, his father always asked, “Oh, have you eaten?” That day Minjun beat him to it."))
 		elif bad:
-			lines.append(_tr("다 잃었다고 말했을 때, 아버지는 「내려와서 밥이나 먹자」고만 하셨다.", "When I said I'd lost everything, Father only said \"come home and eat.\""))
+			lines.append(_tr("아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.", "His father listened for a long time. “Come down for a visit,” he said. “We can get something to eat.”"))
 		else:
 			lines.append(_tr("아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.", "I call Father twice a month now. Not long, but never broken off."))
 	elif fs == "passed":
@@ -23678,6 +23826,7 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		lines.append(_tr("창원에는 끝내 한 번도 내려가지 못했다.", "I never once made it down to Changwon."))
 
 	# 어머니 — 아버지 곁의 또 한 사람 (화해했을 때만 한 줄)
+	lines = people.mother
 	if GameState.flags.get("mother_reconciled", false) or GameState.flags.get("mother_reconnected", false):
 		if good and _father_death_is_monotonic(GameState.flags, false):
 			lines.append(_tr("어머니는 「니 아버지가 봤으면 좋아했을 텐데」라고 하셨다. 이제는 그 말이 아프지 않다.", "Mother said, \"Your father would have loved to see this.\" The words don't sting anymore."))
@@ -23685,6 +23834,7 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 			lines.append(_tr("어머니와는 이제 길게 통화한다. 별 내용은 없다. 근데 그게 필요한 통화라는 걸 안다.", "Mother and I have long calls now. Nothing much to them. But I know they're the calls I needed."))
 
 	# 한지연 — 세계가 다른 사람과 어디까지 갔는가
+	lines = people.jiyeon
 	var js := GameState.get_cast_stage("jiyeon")
 	var jiyeon := YEAR_FIVE.jiyeon_status()
 	if jiyeon=="apart" and VISITS.chose(VISITS.RETURN)==1:
@@ -23698,7 +23848,13 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		if city_memory!="": lines.append(city_memory)
 		var remembered := MONTH_VISITS.memory(true)
 		if remembered!="": lines.append(remembered)
-		if bad:
+		var married_after := YEAR_FIVE.married_afterword()
+		if YEAR_FIVE.dating_ending(ending_id):
+			# The personal message above has no reply yet.
+			lines.append(YEAR_FIVE.line("datingAfter"))
+		elif not married_after.is_empty():
+			lines.append(married_after)
+		elif bad:
 			lines.append(_tr("다 무너진 날에도 한지연은 떠나지 않았다. 「처음부터 돈 보고 만난 거 아니잖아.」", "Even the day everything collapsed, Jiyeon didn't leave. \"I never came for the money in the first place.\""))
 		else:
 			lines.append(_tr("한지연은 「그러게, 내 눈이 맞았지」라며 웃었다. 그 옆자리가 강남보다 좋다.", "Jiyeon smiled, \"See, my eye was right.\" That seat beside her is better than Gangnam."))
@@ -23709,7 +23865,8 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	elif js != "unknown":
 		lines.append(_tr("한지연과는 그 이상 가까워지지 못했다. 인연은 거기까지였다.", "Jiyeon and I never grew closer than that. The connection ended there."))
 
-	# 김다은 — 카페의 그 사람
+	# 김다은
+	lines = people.daeun
 	var ds := GameState.get_cast_stage("daeun")
 	if VISITS.daeun_ended():
 		ds = "distant"
@@ -23718,22 +23875,28 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		if not trail_memory.is_empty(): lines.append(trail_memory)
 		var city_memory := SEOUL_DATE.epilogue("daeun")
 		if city_memory!="": lines.append(city_memory)
-		if good:
-			lines.append(_tr("다은은 「강남 가도 커피는 우리 집 와서 마셔」라고 했다. 그러기로 했다.", "Daeun said, \"Even in Gangnam, come drink your coffee at my place.\" I agreed."))
+		var evening: String = LIFE_REVIEW.daeun_evening() if ending_id == "with_daeun" else ""
+		if evening != "":
+			lines.append(LIFE_REVIEW.LIFE.line(evening + "After"))
+		elif good:
+			lines.append(_tr("다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.", "“Next one’s on me,” Daeun texted. “How about tomorrow?” Minjun wrote back."))
 		elif bad:
-			lines.append(_tr("통장이 비어도 다은의 카페 구석 자리는 비어 있지 않았다.", "Even when my bank account was empty, the corner seat at Daeun's cafe was not."))
+			lines.append(_tr("다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.", "Daeun called. “If it’s hard to talk, let’s just stay on the line for a bit.” He could hear water boiling on her end."))
 		else:
-			lines.append(_tr("다은의 카페는 이제 단골집이 아니라 돌아가는 곳이 됐다.", "Daeun's cafe became not just a regular spot, but a place to return to."))
+			lines.append(_tr("민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.", "Over dinner, Minjun and Daeun picked a place to try next. They read the whole menu before either of them thought to check when it was closed."))
 	elif ds in ["together", "close", "warm", "interest", "acquaintance"]:
-		lines.append(_tr("다은의 카페에는 지금도 가끔 간다. 주문하지 않아도 나오는 메뉴가 있다.", "I still drop by Daeun's cafe sometimes. There's a drink that comes without ordering."))
+		lines.append(_tr("민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.", "Minjun picked up a new kind of rice ball at the convenience store. He wondered if Daeun had tried it yet."))
 	elif ds in ["distant", "wary", "uncertain"]:
-		lines.append(_tr("그 카페 앞을 지날 때면 걸음이 조금 빨라진다.", "When I pass that cafe, my pace quickens a little."))
+		lines.append(_tr("민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.", "In front of a convenience store, Minjun saw someone who looked like Daeun from behind. When the light changed, he crossed the street."))
 
 	# 임상철 — 멘토였는가 / 도구였는가
+	lines = people.sangchul
 	var ss := GameState.get_cast_stage("sangchul")
-	# 진실을 알고도 그의 죄책감을 끝까지 자산으로 쓴 경우 — 관계 stage가 무엇이든 이 라인이 우선.
-	# (stage 기반 따뜻한 라인이 착취 플레이어에게 잘못 뜨던 톤 버그 차단)
-	if GameState.flags.get("sangchul_used_fully", false):
+	# 탄원서에 대한 대답이 있으면 그 자리에서의 선택을 먼저 읽는다.
+	var petition := YEAR_FIVE.petition_afterword()
+	if not petition.is_empty():
+		lines.append(petition)
+	elif GameState.flags.get("sangchul_used_fully", false):
 		lines.append(_tr("임상철과는 아직도 연락한다. 필요하면 또 쓸 것이다. 그는 그걸 알면서도 전화를 받는다.", "I still keep in touch with Im Sangchul. I'll use him again if I need to. He knows that, and still picks up the phone."))
 	elif GameState.flags.get("sangchul_leveraged", false):
 		lines.append(_tr("임상철의 죄책감은 좋은 지렛대였다. 그 사실이 가끔, 아주 가끔 마음에 걸린다.", "Im Sangchul's guilt made a good lever. That fact catches in my chest sometimes — just sometimes."))
@@ -23752,20 +23915,12 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		lines.append(_tr("부동산 앞을 지나면 임상철 사장이 보인다. 목례만 하는 사이로 남았다.", "When I pass the realty office, I see Boss Im Sangchul. We remain people who only nod."))
 
 	# 최재혁 — 그 제안의 끝
+	lines = people.jaehyuk
 	var hs := GameState.get_cast_stage("jaehyuk")
 	var hf := GameState.flags
-	if hs == "betrayed":
-		var recovery := CONSEQUENCES.pick("arc_jaehyuk_04c_stand_up")
-		if hf.get("jaehyuk_night_was_real", false):
-			lines.append(CONSEQUENCES.text("memory_photo"))
-		elif recovery in [0, 1]:
-			lines.append(CONSEQUENCES.text("memory_note" if recovery == 0 else "memory_alarm"))
-		else:
-			lines.append(_tr("최재혁의 번호는 없는 번호가 됐다. 그 돈도, 그 사람도.", "Choi Jaehyuk's number became a dead line. The money, and the man, both gone."))
-	elif hs == "reported":
-		lines.append(_tr("최재혁이 결국 구속됐다는 기사를 봤다. 통쾌하지도, 슬프지도 않았다.", "I read that Choi Jaehyuk was finally arrested. I felt neither satisfaction nor sorrow."))
-	elif hs in ["partner_in_crime", "blackmailed"]:
-		lines.append(_tr("최재혁과의 일은 아무에게도 말하지 않았다. 앞으로도 그럴 것이다.", "I never told anyone about Choi Jaehyuk. I never will."))
+	var jaehyuk := YEAR_FIVE.jaehyuk_afterword(hs)
+	if not jaehyuk.is_empty():
+		lines.append(jaehyuk)
 	elif hs == "trusted":
 		if hf.get("felt_jaehyuk_kindness", false):
 			lines.append(_tr("최재혁이 조건 없이 명함을 내밀던 날이 있었다. 그게 진심이었는지는 모른다. 그래도 그날의 그 마음만은 — 진짜였다고 생각한다.", "There was a day Choi Jaehyuk handed me his card, no strings attached. I don't know if it was sincere. But I think that gesture, in that moment, was real."))
@@ -23778,41 +23933,105 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	elif hs != "unknown":
 		lines.append(_tr("최재혁에게서 가끔 연락이 온다. 받을지 말지는 그때그때 다르다.", "Choi Jaehyuk reaches out now and then. Whether I answer depends on the day."))
 
-	# 강현수 — 고시원 옆방, 자기 길을 간 사람
-	var hyunsu_stage := GameState.get_cast_stage("hyunsu")
-	if hyunsu_stage in ["passed", "deployed", "friend"] or GameState.flags.get("hyunsu_reconnected", false):
-		if GameState.flags.get("called_hyunsu_for_help", false):
-			lines.append(_tr("바닥이었을 때 현수에게 전화했다. 그는 그냥 들어줬다. 말 없이 들어주는 사람이 그때 필요했다.", "I called Hyunsu when I'd hit bottom. He just listened. A person who could listen without words — that was what I needed."))
-		elif GameState.flags.get("hyunsu_passed", false):
-			lines.append(_tr("현수는 공무원이 됐다. 서로 잘 살고 있다. 그 이상도, 이하도 아니다.", "Hyunsu became a civil servant. We're both doing all right. No more, no less."))
-		else:
-			lines.append(_tr("현수는 회계법인에 자리를 잡았다. 서로 잘 살고 있다. 그 이상도, 이하도 아니다.", "Hyunsu landed a job at an accounting firm. We're both doing all right. No more, no less."))
+	lines = people.hyunsu
+	var hyunsu := YEAR_FIVE.hyunsu_afterword()
+	if not hyunsu.is_empty(): lines.append(hyunsu)
 
-	# ORDER-840 G4: the year-5 gambling choices and the hold'em regulars.
+	var memories: Array = []
 	if FULL_STORY_FLOW.is_full_run():
-		lines.append_array(GAMBLE_SETTLEMENT.aftermath(GameState.flags))
-		if compact and not str(_ending_work.get("people", "")).is_empty():
-			lines.push_front(_ending_work.people)
 		if compact:
-			lines = Array(_ending_work.get("aftermath", [])) + lines
+			# LifeReview already wrote the dated call, loss or visit. Move it
+			# once for display without consuming the list when reopening 3/6.
+			memories.append_array(Array(_ending_work.get("aftermath", [])))
+			var father_index := int(_ending_work.get("father_after_index", -1))
+			if father_index >= 0 and father_index < memories.size():
+				people.father.append(memories.pop_at(father_index))
+			if not str(_ending_work.get("people", "")).is_empty():
+				memories.append(_ending_work.people)
+		memories.append_array(GAMBLE_SETTLEMENT.aftermath(GameState.flags))
 
 	if compact:
-		var grid := GridContainer.new()
-		grid.columns = 2
-		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		grid.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		grid.add_theme_constant_override("h_separation", 10)
-		grid.add_theme_constant_override("v_separation", 10)
-		parent.add_child(grid)
-		for line in lines:
-			grid.add_child(_ending_epilogue_card(_ending_plain_text(str(line))))
+		_ending_people_notes(parent, people, memories)
 		return
+	lines = []
+	for paragraphs in people.values():
+		lines.append_array(paragraphs)
+	lines.append_array(memories)
 	var sep := HSeparator.new()
 	sep.add_theme_color_override("color", Color("#252535"))
 	parent.add_child(sep)
 	parent.add_child(_label(_tr("그 사람들은", "As for Them"), 15, _moral_hex(_moral_text_accent(Color("#c8a060"), 0.04))))
 	for line in lines:
 		parent.add_child(_wrap_label(_ending_plain_text(str(line)), 12, "#8a93a6"))
+
+
+func _ending_notes_grid(parent: Control, entries: Array[Control]) -> void:
+	if entries.is_empty(): return
+	var grid := GridContainer.new()
+	grid.columns = mini(2, entries.size())
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	grid.add_theme_constant_override("h_separation", 30)
+	grid.add_theme_constant_override("v_separation", 12)
+	parent.add_child(grid)
+	# Give an unpaired entry the whole line, including long career epilogues.
+	var paired := entries.size() if entries.size() == 1 else entries.size() - entries.size() % 2
+	for index in paired:
+		grid.add_child(entries[index])
+	if paired < entries.size():
+		parent.add_child(entries.back())
+
+
+func _ending_notes_heading(parent: Control, caption: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	var title := _label(caption, 17, UIStyle.Brand.GOLD)
+	title.set_meta("ending_heading", true)
+	title.clip_text = false
+	if _font_bold:
+		title.add_theme_font_override("font", _font_bold)
+	row.add_child(title)
+	var rule := ColorRect.new()
+	rule.color = Color(UIStyle.Brand.GOLD, 0.26)
+	rule.custom_minimum_size.y = 1
+	rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rule.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(rule)
+	parent.add_child(row)
+
+
+func _ending_people_notes(parent: Control, people: Dictionary, memories: Array) -> void:
+	var entries: Array[Control] = []
+	for person in people:
+		var paragraphs: Array = people[person]
+		if paragraphs.is_empty(): continue
+		var entry := VBoxContainer.new()
+		entry.set_meta("ending_person", person)
+		entry.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		entry.add_theme_constant_override("separation", 4)
+		_ending_notes_heading(entry, ImageRegistry.get_person_info(person).name)
+		for paragraph in paragraphs:
+			entry.add_child(_wrap_label(_ending_plain_text(str(paragraph)), 16, UIStyle.Brand.PAPER))
+		entries.append(entry)
+	_ending_notes_grid(parent, entries)
+	if memories.is_empty(): return
+	_ending_notes_heading(parent, _tr("기억", "Memory"))
+	var archive: Array[Control] = []
+	var edge := StyleBoxFlat.new()
+	edge.draw_center = false
+	edge.border_width_left = 2
+	edge.border_color = Color(UIStyle.Brand.GOLD, 0.40)
+	edge.content_margin_left = 12
+	for memory in memories:
+		var note := PanelContainer.new()
+		note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		note.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		note.add_theme_stylebox_override("panel", edge)
+		note.add_child(_wrap_label(_ending_plain_text(str(memory)), 16, Color(UIStyle.Brand.PAPER, 0.88)))
+		archive.append(note)
+	_ending_notes_grid(parent, archive)
+
 
 func _ending_epilogue_card(text: String) -> Control:
 	var card := PanelContainer.new()
@@ -23842,7 +24061,10 @@ func _run_card_text(ending_id: String) -> String:
 	var lines: PackedStringArray = PackedStringArray()
 	lines.append(_tr("[강남드림 마지막 기록]", "[Gangnam Dream Final Record]"))
 	lines.append("━━━━━━━━━━━━━━━━━━")
-	lines.append(_tr("플레이어: %s  |  33세 → %d세  |  %d개월", "Player: %s  |  age 33 → %d  |  %d months") % [GameState.player_name, GameState.age, (GameState.age - 33) * 12 + GameState.month])
+	# The calendar may already show January of year six when the record opens.
+	var months := DEMO_CORE_LOOP_V2.month_for_turn(_ending_weeks_lived())
+	lines.append(_tr("플레이어: %s  |  33세 → %d세  |  %d개월", "Player: %s  |  age 33 → %d  |  %d months") % [
+		GameState.player_name, GameState.age, months])
 	lines.append(_tr("최종 자산", "Final Assets") + "  " + GameState.format_money(total))
 	var occupation := LIVING.PATHS.occupation()
 	if occupation != "": lines.append(_tr("마지막 일", "Final Work") + "  " + occupation)
@@ -23878,9 +24100,10 @@ func _ending_next_run_hints(parent: Control):
 	if total < 1_000_000_000.0 and GameState.investment_skill < 50:
 		hints.append(_tr("투자 기술을 먼저 키웠다면 결과가 달랐을까요?", "Would the result differ if you grew your investing skill first?"))
 
-	# NG+ 힌트 — 1회차에서 특정 경험을 하면 2회차 암시
-	var rc = MetaProgression.data.get("runs_completed", 0)
-	if rc == 0:
+	# The profile already counts this ending. A repeat save may also be
+	# opened without the original profile, so keep its own starting flags.
+	var runs := int(MetaProgression.data.get("total_runs", 0))
+	if runs <= 1 and not f.get("is_repeat_run", false) and not f.get("is_veteran_run", false):
 		if f.get("sangchul_truth_known", false) or f.get("father_confession_heard", false):
 			hints.append(_tr("다시 시작한다면, 임상철을 처음부터 다르게 대할 수 있을지 모른다...", "If you start over, maybe you can treat Im Sangchul differently from the start..."))
 		if _father_death_is_monotonic(f):
@@ -23911,7 +24134,7 @@ func _ending_record_observation() -> String:
 		"서울에 들고 온 50만원과 지난 5년의 선택이 이 마지막 장에 함께 남았다.",
 		"The 500,000 won he brought to Seoul and the choices he made over five years now share this final page.")
 
-func _ending_stat_grid(parent: Control):
+func _ending_stat_grid(parent: Control, occupation: Dictionary = LIVING.PATHS.occupation_record()):
 	var total = GameState.get_total_asset_value()
 	var reward_col := _moral_hex(_moral_text_accent(Color("#f0b429"), 0.05))
 	var good_col := _moral_hex(_moral_text_accent(Color("#34d399"), 0.04))
@@ -23920,11 +24143,11 @@ func _ending_stat_grid(parent: Control):
 		"body", GameState.health, condition_note)
 	var nights_metric := _core_loop_v2_condition_metric(
 		"nights", GameState.mental, condition_note)
-	var job_value := LIVING.PATHS.occupation()
+	var job_value: String = occupation.value
 	if job_value.is_empty(): job_value = _tr("다음 일을 찾는 중", "Between jobs")
 	var stats = [
 		[_tr("최종 자산", "Final Assets"), GameState.format_money(total), reward_col],
-		[_tr("마지막 일", "Final Work"), job_value, good_col],
+		[_tr("결과", "Result") if occupation.is_result else _tr("마지막 일", "Final Work"), job_value, good_col],
 		[_tr("살던 곳", "Home"),
 			GameState.get_presentation_home_display_name(), "#aab3c5"],
 		[str(body_metric.get("label", "")),
@@ -23940,32 +24163,35 @@ func _ending_stat_grid(parent: Control):
 	var grid = GridContainer.new()
 	grid.columns = 2
 	grid.set_meta("ending_record_facts", true)
-	grid.add_theme_constant_override("h_separation", 16)
-	grid.add_theme_constant_override("v_separation", 5)
+	grid.add_theme_constant_override("h_separation", 32)
+	grid.add_theme_constant_override("v_separation", 10)
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(grid)
+	var keys: Array[Label] = []
+	var key_width := 0.0
 	for s in stats:
-		var cell = HBoxContainer.new()
-		cell.add_theme_constant_override("separation", 6)
+		var cell := HBoxContainer.new()
+		cell.add_theme_constant_override("separation", 18)
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cell.custom_minimum_size = Vector2(0, 24)
+		cell.custom_minimum_size.y = 24
 		grid.add_child(cell)
-		var key_lbl = _label(str(s[0]), 14, "#9faebe")
+		var key_lbl := _label(str(s[0]), 16, UIStyle.Brand.GOLD)
 		key_lbl.clip_text = false
-		key_lbl.custom_minimum_size = Vector2(100, 0)
 		cell.add_child(key_lbl)
-		var value_lbl := _wrap_label(str(s[1]), 16, str(s[2]))
-		value_lbl.clip_text = false
-		value_lbl.custom_minimum_size = Vector2(96, 0)
-		value_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		value_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		keys.append(key_lbl)
+		key_width = maxf(key_width, key_lbl.get_combined_minimum_size().x)
+		var value_lbl := _wrap_label(str(s[1]), 17, str(s[2]))
+		value_lbl.custom_minimum_size.x = 96
 		cell.add_child(value_lbl)
+	for key in keys:
+		key.custom_minimum_size.x = key_width
 
-func _ending_milestones(parent: Control):
+
+func _ending_milestones(parent: Control, has_business_result: bool):
 	var f = GameState.flags
 	var milestones: Array = []
 	var job_name: String = GameState.get_job_display_name() if not GameState.current_job.is_empty() else ""
-	if not job_name.is_empty():
+	if has_business_result and not job_name.is_empty():
 		milestones.append(_tr("마지막 일: %s", "Final work: %s") % job_name)
 	var housing_labels = {
 		"oneroom": _tr("원룸 이사 성공", "Moved into a one-room"),
@@ -23994,29 +24220,23 @@ func _ending_milestones(parent: Control):
 		milestones.append(_tr("정계 진출", "Entered politics"))
 	if milestones.is_empty():
 		return
-	var ms_sep = HSeparator.new()
-	ms_sep.add_theme_color_override("color", Color("#252535"))
-	parent.add_child(ms_sep)
 	var heading := _tr("5년의 발자취", "Footsteps Across Five Years")
 	if FULL_STORY_FLOW.is_full_run() and GameState.turn < GameState.RUN_TURN_LIMIT:
 		heading = _tr("시간의 기록", "The Time Ledger")
-	parent.add_child(_label(heading, 12, "#aab3bf"))
+	_ending_notes_heading(parent, heading)
 	for m in milestones:
-		parent.add_child(_wrap_label("  · %s" % m, 12, "#7a8496"))
+		parent.add_child(_wrap_label("  · %s" % m, 16, UIStyle.Brand.PAPER))
 
 func _ending_playstyle(parent: Control):
 	# Meta archive progress and factual asset history remain visible here. Hidden
 	# route/tendency/stat classifiers never become a verdict on the player's life.
-	var ps_sep = HSeparator.new()
-	ps_sep.add_theme_color_override("color", Color("#252535"))
-	parent.add_child(ps_sep)
-	parent.add_child(_label(_tr("다시 볼 기록", "Records to Revisit"), 12, "#5a6075"))
+	_ending_notes_heading(parent, _tr("다시 볼 기록", "Records to Revisit"))
 	# 엔딩 도감 진행도 — 컴플리션 후크
 	var coll: Dictionary = MetaProgression.get_ending_collection_progress()
 	var coll_found: int = int(coll.get("found", 0))
 	var coll_total: int = int(coll.get("total", 0))
 	if coll_total > 0:
-		var is_new: bool = (MetaProgression.get_new_unlocks().get("new_ending", "") != "")
+		var is_new := _ending_unlocks().has("new_ending")
 		var coll_text: String = _tr("엔딩 도감  %d / %d 발견", "Ending Collection  %d / %d found") % [coll_found, coll_total]
 		if is_new:
 			var discovery_badge := "NEW"
@@ -24072,7 +24292,8 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 	var wage := float(snap.get("salary_paid", snap.get("salary_milestone", {}).get("won", 0)))
 	lines[_tr("급여", "Salary")] = wage
 	lines[_tr("월 수입", "Monthly income")] = float(snap["monthly_income"]) - wage
-	lines[_tr("월세", "Rent")] = -float(snap["housing_expense"])
+	var housing_label: String = LIVING.PATHS.line("leaseMonthly") if int(snap.get("lease_deposit", 0)) > 0 else _tr("월세", "Rent")
+	lines[housing_label] = -float(snap["housing_expense"])
 	lines[_tr("대출 이자", "Loan interest")] = -float(snap["loan_interest"])
 	var activity_cash: Dictionary = snap.get("activity_cash", {})
 	var other_cash := float(snap["other_cash"])
@@ -24224,7 +24445,11 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 		balances.add_child(column)
 	modal_body.add_child(balances)
 	if int(snap.get("lease_deposit", 0)) > 0:
-		modal_body.add_child(_label("%s  %s" % [YEAR_ONE_FILM.line("lease_held"), LocaleManager.format_whole_won(snap.lease_deposit)], 16, "#dce6ee"))
+		var deposit_info := "%s  %s" % [YEAR_ONE_FILM.line("lease_held"), LocaleManager.format_whole_won(snap.lease_deposit)]
+		var deposit_delta := int(snap.get("deposit_change", 0))
+		if deposit_delta > 0 and deposit_delta < int(snap.lease_deposit):
+			deposit_info += "    ·    %s  %s" % [LIVING.PATHS.line("leaseReturned"), LocaleManager.format_whole_won(int(snap.lease_deposit) - deposit_delta)]
+		modal_body.add_child(_wrap_label(deposit_info, 16, "#dce6ee"))
 	var causes := _info_card("#64748b")
 	var cause_rows := VBoxContainer.new()
 	cause_rows.add_theme_constant_override("separation", 2)
@@ -25474,7 +25699,7 @@ func _get_month_advice() -> String:
 		return _tr("직업이 없으면 매달 수입이 0원입니다. 생활비만큼 계속 줄어들어요. [구직활동]을 최우선으로 하세요.", "Without a job, monthly income is zero. Living costs will keep draining you. Prioritize Job Hunt.")
 	if GameState.money < 0:
 		return _tr("잔고가 마이너스입니다 (%s). 알바나 투자 수익으로 메우세요. 순자산이 마이너스 1억 아래로 내려가면 파산 엔딩입니다.", "Your balance is negative (%s). Cover it with gigs or investment gains. Net worth below negative 100 million won triggers bankruptcy.") % GameState.format_money(GameState.money)
-	if not GameState.uses_daeun_shared_home_presentation() \
+	if not GameState.uses_shared_home_presentation() \
 			and GameState.can_upgrade_housing() and GameState.housing == "gosiwon":
 		var next_id = str(GameState.get_housing_info().get("next", ""))
 		return _tr("🏠 %s으로 이사할 자금이 생겼습니다 (현금 %s). 이사하면 정신력 패시브가 개선돼요!", "🏠 You can afford to move to a %s (cash %s). Moving improves your passive Mental pressure.") % [
@@ -25498,155 +25723,10 @@ func _check_title_unlocks(record_game_log: bool = true):
 		if record_game_log:
 			GameState.add_log(_tr("칭호 해금: %s", "Title Unlocked: %s") % t.get("name", ""), "system")
 
-func _title_collection_badge(text: String, color: String, muted: bool = false) -> PanelContainer:
-	var badge := PanelContainer.new()
-	badge.custom_minimum_size = Vector2(98, 24)
-	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color("#11131a", 0.90) if not muted else Color("#090a0e", 0.80)
-	st.border_color = Color(color, 0.62 if not muted else 0.26)
-	st.set_border_width_all(1)
-	st.set_corner_radius_all(5)
-	st.content_margin_left = 8
-	st.content_margin_right = 8
-	st.content_margin_top = 3
-	st.content_margin_bottom = 3
-	badge.add_theme_stylebox_override("panel", st)
-	var lbl := _label(text, 10, color if not muted else "#4f5665")
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	if _font_bold and not muted:
-		lbl.add_theme_font_override("font", _font_bold)
-	badge.add_child(lbl)
-	return badge
-
-func _title_collection_row(name_text: String, desc_text: String, rare_label: String, rare_color: String, is_unlocked: bool) -> PanelContainer:
-	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.custom_minimum_size = Vector2(0, 62 if is_unlocked else 46)
-	card.set_meta("moral_role", "info_card")
-	card.set_meta("moral_accent", rare_color if is_unlocked else "#3a3f4f")
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color("#101116", 0.96) if is_unlocked else Color("#08090d", 0.82)
-	st.border_color = Color(rare_color, 0.52) if is_unlocked else Color("#252935", 0.72)
-	st.set_border_width_all(1)
-	st.border_width_left = 3 if is_unlocked else 1
-	st.set_corner_radius_all(7)
-	st.content_margin_left = 12
-	st.content_margin_right = 12
-	st.content_margin_top = 8
-	st.content_margin_bottom = 8
-	card.add_theme_stylebox_override("panel", st)
-
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	card.add_child(row)
-
-	var text_col := VBoxContainer.new()
-	text_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	text_col.add_theme_constant_override("separation", 2)
-	row.add_child(text_col)
-
-	var top_row := HBoxContainer.new()
-	top_row.add_theme_constant_override("separation", 8)
-	text_col.add_child(top_row)
-
-	var name_lbl := _label(name_text, 13, "#e8eaf0" if is_unlocked else "#5b6372")
-	name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	if _font_bold and is_unlocked:
-		name_lbl.add_theme_font_override("font", _font_bold)
-	top_row.add_child(name_lbl)
-	top_row.add_child(_title_collection_badge(rare_label, rare_color, not is_unlocked))
-
-	if is_unlocked and not desc_text.is_empty():
-		var desc_lbl := _wrap_label(desc_text, 11, "#7f8794")
-		text_col.add_child(desc_lbl)
-
-	var status_text := _tr("획득", "OWNED") if is_unlocked else _tr("미발견", "HIDDEN")
-	row.add_child(_title_collection_badge(status_text, "#c8d0df" if is_unlocked else "#4f5665", not is_unlocked))
-	return card
+const TITLE_BOOK := preload("res://scenes/ui/TitleBook.gd")
 
 func _open_title_collection():
-	_open_modal(_tr("칭호 도감", "Title Collection"), true)
-	if modal_panel:
-		modal_panel.custom_minimum_size = Vector2(680, 600)
-		modal_panel.offset_left  = -340
-		modal_panel.offset_right =  340
-		modal_panel.offset_top   = -300
-		modal_panel.offset_bottom =  300
-
-	var unlocked = MetaProgression.get_unlocked_titles()
-	var total = MetaProgression.ALL_TITLES.size()
-	modal_body.add_child(_wrap_label(
-		_tr("해금 %d / %d  —  플레이를 거듭할수록 칭호가 늘어납니다.", "Unlocked %d / %d  —  More titles appear with each playthrough.") % [unlocked.size(), total],
-		13, "#8892a4"))
-
-	# 칭호 보유 보너스 (다음 런 시작 시 적용)
-	var perk_bonus: Dictionary = MetaProgression.get_run_start_bonus()
-	if not perk_bonus.is_empty():
-		var stat_display: Dictionary = {
-			"investment_skill": _tr("투자감각", "Invest Skill"), "intelligence": _tr("지력", "Intelligence"),
-			"social_skill": _tr("사교력", "Social"), "luck": _tr("운", "Luck"),
-			"mental": _tr("정신력", "Mental"), "money": _tr("자금", "Money"),
-		}
-		var perk_parts: PackedStringArray = PackedStringArray()
-		for stat in perk_bonus:
-			var amount = int(perk_bonus[stat])
-			if amount == 0:
-				continue
-			if str(stat) == "money":
-				perk_parts.append(_tr("자금 +%s", "Money +%s") % GameState.format_money(float(amount)))
-			else:
-				perk_parts.append("%s %+d" % [stat_display.get(str(stat), str(stat)), amount])
-		if not perk_parts.is_empty():
-			modal_body.add_child(_wrap_label(
-				_tr("다음 시작 보너스:  ", "Next Start Bonus:  ") + " · ".join(perk_parts), 12, "#dce5ee"))
-
-	var rare_colors = {"common": "#8892a4", "uncommon": "#b8c0cc", "rare": "#dce5ee", "legendary": "#f8fbff"}
-	var rare_labels = {
-		"common": _tr("일반", "COMMON"), "uncommon": _tr("희귀", "UNCOMMON"),
-		"rare": _tr("레어", "RARE"), "legendary": _tr("전설", "LEGENDARY")
-	}
-	var cat_names: Dictionary = {
-		"주거": _tr("주거", "Housing"), "직업": LocaleManager.ui_context(
-			"ui.meta.career_category", "직업", "Career"), "투자": _tr("투자", "Investment"),
-		"성향": _tr("성향", "Tendencies"), "관계": _tr("관계", "Relationships"), "생활": LocaleManager.ui_context(
-			"ui.meta.lifestyle_category", "생활", "Lifestyle"),
-		"자산": _tr("자산", "Assets"), "메타": _tr("메타", "Meta"), "미니게임": _tr("미니게임", "Mini-Games"),
-		"이야기": _tr("이야기", "Story"),
-	}
-	for cat in ["주거", "직업", "투자", "성향", "관계", "생활", "자산", "메타", "미니게임", "이야기"]:
-		var cat_titles: Array = []
-		for t in MetaProgression.ALL_TITLES:
-			if t.get("cat", "") == cat:
-				cat_titles.append(t)
-		if cat_titles.is_empty():
-			continue
-		var sep = HSeparator.new()
-		sep.add_theme_color_override("color", Color("#252535"))
-		modal_body.add_child(sep)
-		var cat_text := str(cat_names.get(cat, cat))
-		if LocaleManager.is_english():
-			cat_text = cat_text.to_upper()
-		modal_body.add_child(_label(cat_text, 12, "#7f8794"))
-		for t in cat_titles:
-			var tid: String = t["id"]
-			var display_t: Dictionary = MetaProgression.get_title_info(tid)
-			var is_unlocked: bool = unlocked.has(tid)
-			var rare: String = t.get("rare", "common")
-			var color: String = rare_colors.get(rare, "#8892a4")
-			var name_text: String = str(display_t.get("name", tid)) if is_unlocked else _tr("미발견 칭호", "Undiscovered Title")
-			var desc_text: String = str(display_t.get("desc", "")) if is_unlocked else ""
-			modal_body.add_child(_title_collection_row(name_text, desc_text, str(rare_labels.get(rare, rare)), color, is_unlocked))
-
-	var sep_end = HSeparator.new()
-	sep_end.add_theme_color_override("color", Color("#252535"))
-	modal_body.add_child(sep_end)
-	var close_btn = _button(_tr("닫기", "Close"), "#2a2a3a")
-	close_btn.pressed.connect(_close_modal)
-	modal_body.add_child(close_btn)
-
+	TITLE_BOOK.open(self, true, _title_collection_button)
 
 
 ## A-4: 금융 용어 설명 모달

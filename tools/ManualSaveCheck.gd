@@ -2636,41 +2636,41 @@ func _check_sangchul_april_copy(meet_event: Dictionary, locale: String) -> void:
 	var expected_by_locale: Dictionary = {
 		"ko": {
 			"clock": "사무실에는 벽시계 초침 소리만 남았다.",
-			"prop": "상철이 종이컵을 {name} 쪽으로 조금 밀었다. 얇은 밑면이 책상 위를 짧게 긁었다. 그 소리가 멎은 뒤에야 말을 이었다.",
-			"reply_one": "\"틀리진 않죠. 그런데 숫자만 보고 고른 방은 형편이 조금만 바뀌어도 먼저 포기하게 됩니다.\"",
-			"reply_two": "\"물어봅니다. 문만 열어 주고 끝내면 중개를 했다고 보기 어려우니까요.\"",
+			"prop": "상철이 계약서 더미를 옆으로 밀었다. {name}은 그 자리에 뜨거운 종이컵을 내려놨다.",
+			"reply_one": "\"그럼 보증금 얘긴 잠깐 접어 두고요. 서울에서 계속 살 생각이세요?\"",
+			"reply_two": "\"보증금 적은 데로 옮겼다가 월세가 버거워서 도로 나오는 분들이 있거든요. 오래 살 거면 그런 방은 빼고 봐야죠.\"",
 			"tire": "비웃음도 감탄도 없었다. 유리 밖에서 젖은 도로를 밟는 타이어 소리만 길게 지나갔다.",
 			"tire_token": "타이어",
 		},
 		"en": {
 			"clock": "Only the wall clock ticked in the office.",
-			"prop": "Sangchul nudged the paper cup toward {name}. Its thin base scraped briefly across the desk. He went on when the sound stopped.",
-			"reply_one": "\"No. But when people choose a room on numbers alone, they tend to give it up first when their circumstances change.\"",
-			"reply_two": "\"I do. If all I do is open the door, I haven't really done my job as a broker.\"",
+			"prop": "Sangchul pushed a stack of contracts aside. {name} set his hot cup down in the space he'd cleared.",
+			"reply_one": "\"Let's put that aside for a minute. Are you planning to stay in Seoul?\"",
+			"reply_two": "\"Some people take a place with a low deposit and move right back out because they can't afford the rent. If you're staying, we can skip those.\"",
 			"tire": "No laugh. No admiration. Only the long hiss of tires over wet pavement beyond the glass.",
 			"tire_token": "tires",
 		},
 		"ja": {
 			"clock": "事務所には、壁時計の秒針の音だけが残った。",
-			"prop": "サンチョルが紙コップを{name}のほうへ少し押した。薄い底が机の上を短く擦った。その音が消えてから、ようやく言葉を継いだ。",
-			"reply_one": "「間違いではありません。でも、数字だけで部屋を決めると、事情が少し変わっただけで真っ先に手放すことになるんです」",
-			"reply_two": "「聞きます。扉を開けて終わりでは、仲介したことにはなりませんから」",
+			"prop": "サンチョルが契約書の束を脇に寄せた。{name}はそこに熱い紙コップを置いた。",
+			"reply_one": "「じゃあ保証金の話はいったん置いといて。これからもソウルに住むつもりですか？」",
+			"reply_two": "「保証金の安い部屋に移ったら、今度は家賃がきつくてすぐ出ていく人がいるんですよ。長く住むなら、そういう部屋は外しましょう」",
 			"tire": "嘲笑も感嘆もなかった。ガラスの外で、濡れた路面を踏むタイヤの音だけが長く通り過ぎた。",
 			"tire_token": "タイヤ",
 		},
 		"zh-CN": {
 			"clock": "办公室里只剩下挂钟秒针的滴答声。",
-			"prop": "Sangchul把纸杯朝{name}那边轻轻推了推。薄薄的杯底在桌面上擦出一声轻响。等声音消失，他才接着说。",
-			"reply_one": "“没错。可要是只看数字选房，情况稍微一变，往往最先放弃的就是这间房。”",
-			"reply_two": "“我会问。要是只负责开门就结束，也算不上真正做了中介。”",
+			"prop": "Sangchul 把一摞合同推到一旁。{name}把烫手的纸杯放在腾出来的地方。",
+			"reply_one": "“那就先不谈押金。你打算一直住在首尔吗？”",
+			"reply_two": "“有人挑了押金低的房子，搬进去才发现月租吃不消，没多久又搬出来了。打算长住的话，这种房子咱们就不用看了。”",
 			"tire": "没有嘲笑，也没有惊叹。玻璃窗外，轮胎碾过湿路面的声音拖得很长。",
 			"tire_token": "轮胎",
 		},
 		"zh-TW": {
 			"clock": "辦公室裡只剩掛鐘秒針的滴答聲。",
-			"prop": "Sangchul 把紙杯往{name}那邊輕輕推了推。薄薄的杯底擦過桌面，發出短促的聲響。等聲音停下，他才繼續說。",
-			"reply_one": "「沒有錯。但如果只看數字選房，情況稍微一變，通常最先放棄的就是那間房。」",
-			"reply_two": "「我會問。如果只是開門就結束，也不能算真的做了仲介。」",
+			"prop": "Sangchul 把一疊合約推到一旁。{name}把燙手的紙杯放在騰出來的地方。",
+			"reply_one": "「那就先不談押金。你打算一直住在首爾嗎？」",
+			"reply_two": "「有人挑了押金低的房子，搬進去才發現月租負擔不起，沒多久又搬出來了。打算長住的話，這種房子咱們就不用看了。」",
 			"tire": "沒有嘲笑，也沒有讚嘆。玻璃窗外，只剩輪胎輾過濕路面的聲音，拖得很長。",
 			"tire_token": "輪胎",
 		},
@@ -2684,11 +2684,11 @@ func _check_sangchul_april_copy(meet_event: Dictionary, locale: String) -> void:
 			and meet_description.ends_with(str(expected.get("clock", "")))
 			and meet_description.count(tire_token) == 0,
 		"Sangchul root did not leave the wall clock as its sole closing sound %s" % locale)
-	_expect(str(expected.get("prop", "")) in coffee_description
+	_expect(coffee_description.begins_with(str(expected.get("prop", "")))
 			and str(expected.get("reply_one", "")) in coffee_description
-			and str(expected.get("reply_two", "")) in coffee_description
+			and coffee_description.find(str(expected.get("reply_two", ""))) > coffee_description.find(str(expected.get("reply_one", "")))
 			and coffee_description.count(tire_token) == 0,
-		"Sangchul coffee did not own the paper-cup beat and two reduced replies %s" % locale)
+		"Sangchul coffee did not own the paper-cup beat and deposit-to-rent exchange %s" % locale)
 	_expect(str(expected.get("tire", "")) in answer_description
 			and answer_description.count(tire_token) == 1
 			and (meet_description + coffee_description + answer_description).count(
@@ -3225,6 +3225,7 @@ func _check_full_story_cash_summary() -> void:
 		_expect(bool(main_game.call("_full_story_cash_has_pending")) \
 				and main_game.call("_full_story_pending_month_cash") == first_payload,
 			"calendar retry lost/doubled its frozen summary")
+		_check_payday_title_week(main_game, 4)
 	await _free_monthly_economy_main(main_game)
 	GameState.call("_restore_serialized_snapshot_exact", original)
 	for key in events_before:
@@ -3232,6 +3233,38 @@ func _check_full_story_cash_summary() -> void:
 	SaveManager.clear_loaded_resume_context()
 	LocaleManager.set_language(language_before)
 	_full_story_cash_summary_checked = _failures.size() == failures_before
+
+
+# Reuse the settled month after the calendar retry. Seed only the profile's
+# round count. The venue itself is tested by CasinoDepthCheck.
+func _check_payday_title_week(main_game: Control, closed: int) -> void:
+	const TITLE := "baccarat_master_title"
+	var original := MetaProgression.data.duplicate(true)
+	MetaProgression.data = DataRegistry.default_meta.duplicate(true)
+	MetaProgression.data["title_rounds_baccarat"] = 15
+	var hub := preload("res://scenes/ui/FreeActivities.gd").new()
+	hub.save_warning = Label.new()
+	hub.add_child(hub.save_warning)
+	main_game.set("_payday_broker", hub)
+	SaveManager.set_meta("_qa_fail_next_primary_replacement", true)
+	main_game.call("_save_payday_visit")
+	_expect(hub.save_warning.visible and TITLE not in MetaProgression.get_unlocked_titles(),
+		"failed payday save granted a title")
+	main_game.call("_save_payday_visit")
+	var earned := MetaProgression.title_origin(TITLE).duplicate()
+	_expect(not hub.save_warning.visible and GameState.turn == closed + 1
+			and MetaProgression.title_week(TITLE, true) == closed,
+		"payday title used next month instead of the closing week")
+	main_game.call("_save_payday_visit")
+	MetaProgression.load_meta()
+	_expect(not earned.is_empty() and MetaProgression.title_origin(TITLE) == _json_round_trip_dictionary(earned),
+		"payday retry or profile reload changed the original award")
+	main_game.set("_payday_broker", null)
+	var balance_node := hub.balance
+	hub.free()
+	_expect(not is_instance_valid(balance_node), "unopened payday menu leaked its balance container")
+	MetaProgression.data = original
+	_expect(MetaProgression.save_meta(), "could not restore the payday title fixture")
 
 
 func _ack_year_one_prompts(main_game: Control) -> void:
@@ -7628,8 +7661,11 @@ func _check_father_stale_pending_story_queue() -> void:
 	var replay_event: Dictionary = _story.get("_current")
 	var replay_description := str(_story.call(
 		"_resolved_story_description", replay_event))
-	_expect("부산의 넓은 집을 두고" in replay_description \
-			and not "현재런민준의 좁은 방문" in replay_description,
+	var recorded_variant := str((replay_event.get("description_if_known", {}) as Dictionary).get(
+		"arc_y3_jiyeon_departure_seen", ""))
+	var expected_recording := LocaleManager.format_story_player_name(recorded_variant, "과거기록민준")
+	_expect(replay_description == expected_recording and "부산" in replay_description \
+			and "과거기록민준" in replay_description and "현재런민준" not in replay_description,
 		"historical gallery scene read the inverted live route/name")
 	_show_current_story_choices()
 	_story.call("_on_choice", 1)

@@ -180,7 +180,7 @@ chapter_card_index = next_arc_source.find(
 generic_countdown_index = generic_finale_source.find(
     'return "arc_final_countdown"')
 generic_final_week_index = generic_finale_source.find(
-    'return "arc_final_week"')
+    'return CHAPTER5_FINALE_ROUTE.live_outbound("arc_final_week")')
 GENERIC_FINALE_SOURCE_OK = all((
     re.search(
         r"if\s+at_turn\s*!=\s*240\s+or\s+chapter5_finale_locked\s*:",
@@ -288,6 +288,7 @@ class State:
         s.portfolio = {}; s.market_prices = {}
         s.deferred_events = []
         s.dates = {}
+        s.jiyeon_choices = {}
         s.chapter5_receipts = {}
         s.chapter5_order = []
         s.chapter5_entry = {}
@@ -319,6 +320,11 @@ class State:
     def uses_daeun_shared_home_presentation(s):
         return bool(s.flags.get("arc_daeun_wedding_day_seen")) \
             and not bool(s.flags.get("daeun_divorced"))
+    def uses_shared_home_presentation(s):
+        return s.uses_daeun_shared_home_presentation() or (
+            (s.flags.get("arc_jiyeon_wedding_gap_seen") is True
+             or s.flags.get("arc_jiyeon_wedding_night_seen") is True)
+            and not s.flags.get("jiyeon_left"))
     def has_item(s, item_id): return item_id in s.items
     def add_deferred_event(s, event_id, delay):
         trigger_turn = s.t + max(int(delay), 0)
@@ -677,6 +683,8 @@ def generic_finale_event(S):
     if not S.flags.get("arc_final_countdown_seen"):
         return "arc_final_countdown"
     if not S.flags.get("arc_final_week_seen"):
+        if chapter_four_partner_id(S) == "jiyeon" and jiyeon_close(S):
+            return "arc_y5_final_week_jiyeon_outbound"
         return "arc_final_week"
     return ""
 
@@ -1074,6 +1082,8 @@ def apply_immediate_choice_state(S, event_id, choice_indices, stack=()):
     choice = choices[index]
     if not story_fact_available(S.flags, events[event_id], choice):
         return
+    if event_id in {"arc_jiyeon_year4_seoul", "arc_jiyeon_y5_feelings", "arc_jiyeon_year5_return"}:
+        S.jiyeon_choices[event_id] = index
     for flag in choice.get("flags", []):
         S.flags[str(flag)] = True
     for cast_id, cast_effect in choice.get("cast_effects", {}).items():
@@ -1096,10 +1106,24 @@ def chapter_four_partner_id(S):
     return ""
 
 
-def chapter_four_relationship_event(S, daeun_id, unattached_id):
+def jiyeon_close(S):
+    facts = VisitFacts(S)
+    if S.flags.get("daeun_romance_started") and not facts.daeun_ended():
+        return False
+    if any(S.flags.get(k) for k in facts.jiyeon_exits):
+        return False
+    for key in ("arc_jiyeon_year4_seoul", "arc_jiyeon_y5_feelings", "arc_jiyeon_year5_return"):
+        if key in S.jiyeon_choices:
+            return S.jiyeon_choices[key] == 0
+    return bool(S.flags.get("jiyeon_lovers_acknowledged") or S.flags.get("jiyeon_romance_started"))
+
+
+def chapter_four_relationship_event(S, daeun_id, unattached_id, jiyeon_id=""):
     partner_id = chapter_four_partner_id(S)
     if partner_id == "daeun":
         return daeun_id
+    if jiyeon_id and jiyeon_close(S):
+        return jiyeon_id
     return unattached_id
 
 
@@ -1137,7 +1161,7 @@ def story_graph_contract_event(S):
     f = S.flags
     father_is_passed = father_death_is_monotonic(S)
     if 25 <= t <= 240 \
-            and not S.uses_daeun_shared_home_presentation() \
+            and not S.uses_shared_home_presentation() \
             and f.get("arc_goshiwon_goodbye_seen") \
             and not f.get("arc_housing_new_life_seen"):
         return "arc_housing_new_life"
@@ -1241,7 +1265,7 @@ def story_graph_contract_event(S):
         return "arc_career_ceiling"
     if t == 95 \
             and f.get("daeun_chose_her") \
-            and not f.get("daeun_let_her_go") \
+            and not VisitFacts(S).daeun_ended() \
             and not f.get("arc_daeun_money_gap_seen"):
         return "arc_daeun_money_gap"
     if t == 96:
@@ -1315,8 +1339,12 @@ def chapter_four_causal_event(S):
         unattached_id = "arc_y4_family_commitment_none"
         if f.get("arc_y4_three_promises_missed_father"):
             unattached_id = "arc_y4_family_table_missed"
+            taxi = events[unattached_id]["choices"][0]
+            if getattr(S, "health", 100) < taxi["conditions"]["min_health"]:
+                return chapter_four_relationship_event(
+                    S, "arc_y4_family_partner_collision", unattached_id)
         return chapter_four_relationship_event(
-            S, "arc_y4_family_partner_collision", unattached_id)
+            S, "arc_y4_family_partner_collision", unattached_id, "arc_y4_family_partner_collision_jiyeon")
     if t == 169 and f.get("arc_y4_family_table_seen") \
             and not f.get("arc_year_three_half_seen"):
         return "arc_year_three_half"
@@ -1332,12 +1360,13 @@ def chapter_four_causal_event(S):
         if f.get("arc_y4_three_promises_missed_deal"):
             unattached_id = "arc_y4_borrowed_name_document_gap"
         return chapter_four_relationship_event(
-            S, "arc_y4_borrowed_name", unattached_id)
+            S, "arc_y4_borrowed_name", unattached_id,
+            "arc_y4_borrowed_name_jiyeon_document_gap" if f.get("arc_y4_three_promises_missed_deal") else "arc_y4_borrowed_name_jiyeon")
     if t == 181 and not father_death_is_monotonic(S) \
             and not f.get("arc_y4_bill_night_seen"):
         return chapter_four_relationship_event(
             S, "arc_y4_bill_night",
-            "arc_y4_bill_night_unattached")
+            "arc_y4_bill_night_unattached", "arc_y4_bill_night_jiyeon")
     if t == 185 and f.get("arc_y4_bill_night_seen") \
             and not father_death_is_monotonic(S) \
             and not f.get("arc_y4_father_crisis_contact_seen"):
@@ -1347,7 +1376,7 @@ def chapter_four_causal_event(S):
     if t == 190 and not f.get("arc_y4_year_close_boundary_seen"):
         return chapter_four_relationship_event(
             S, "arc_y4_year_close_daeun",
-            "arc_y4_year_close_unattached")
+            "arc_y4_year_close_unattached", "arc_y4_year_close_jiyeon")
     return ""
 
 
@@ -2145,6 +2174,14 @@ state = graph_contract_fixture(95, {
 })
 story_graph_cases.append(("M24 Daeun money cost survives moved fork", state,
                           "arc_daeun_money_gap"))
+
+for separation in sorted(VisitFacts.daeun_exits):
+    state = graph_contract_fixture(95, {
+        "daeun_chose_her": True,
+        "arc_career_ceiling_seen": True,
+        separation: True,
+    })
+    story_graph_cases.append((f"M24 no coffee after {separation}", state, ""))
 
 state = graph_contract_fixture(96, {"arc_father_03_seen": True})
 story_graph_cases.append(("W96 hospital door is Ch2 boss", state,

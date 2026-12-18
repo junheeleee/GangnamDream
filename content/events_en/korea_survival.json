@@ -35,8 +35,8 @@
     "description": "At the dong (neighborhood) community center to register his address.\nTake a number and wait. Resident registration, fixed-date stamp, move-in report...\n\n[The fixed-date stamp, called Hwakjeong Ilcha in Korean, is a 600 won legal stamp that records the exact date of his lease at the community center. If his landlord goes bankrupt or disappears, this stamp is what legally protects his deposit in foreclosure proceedings. Without it, he's last in line to get his money back. Thousands of Koreans have lost their entire jeonse deposits (sometimes 100 million won+) for skipping this one step.]\n\nThe clerk kindly walks him through each one.",
     "choices": [
       {
-        "text": "Handle it all properly — including the fixed-date stamp",
-        "result_text": "{name} filed the move-in report and got the fixed-date stamp.\nIt was the first step to protecting a jeonse deposit.\n\nHe slid the stamped contract into a clear folder and tucked it into the inside pocket of his bag."
+        "text": "Register the move and get the lease date certified",
+        "result_text": "{name} registered his move and got the lease date certified. He started to fold the lease the clerk handed back, then moved the crease down a little to avoid the date stamp."
       },
       {
         "text": "Do the essentials quickly and leave",

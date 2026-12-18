@@ -8,6 +8,34 @@ class_name Chapter5FinaleRoute
 const SCHEMA_VERSION := 1
 const LEDGER_PATH := "res://content/meta/chapter5_finale_ledger.json"
 const LEDGER_ID := "chapter5_m56_m60_safe_finale_v1"
+const JIYEON_OUTBOUND := "arc_y5_final_week_jiyeon_outbound"
+
+
+# The addressee is chosen after the last signature. A receipt that has already
+# been written must survive a reload without consulting the next run's cast.
+static func live_outbound(fallback: String) -> String:
+	const SPEECH := preload("res://systems/JiyeonSpeech.gd")
+	if GameState.turn == 240 and SPEECH.VISITS.partner() == "jiyeon" and SPEECH.close_now():
+		return JIYEON_OUTBOUND
+	return fallback
+
+
+# The general ledger's last slot can now address Jiyeon. Never replace the
+# signed Daeun investment path or mutate the cached ledger shared by runs.
+static func _addressed(ledger: Dictionary, event_id: String) -> Dictionary:
+	if event_id != JIYEON_OUTBOUND or ledger.is_empty(): return ledger
+	var roots: Array = ledger.roots
+	if roots.back().get("event_id") != "arc_y5_final_week_general_people_outbound": return ledger
+	var copy := ledger.duplicate(true)
+	var root: Dictionary = copy.roots.back()
+	root.event_id = JIYEON_OUTBOUND
+	root.actors = {"chooser":"player", "protected_person":"jiyeon"}
+	root.choices = []
+	for i in 3:
+		root.choices.append({"index":i, "receipt_ids":["jiyeon_sent_" + str(i)], "document_ids":[]})
+	return copy
+
+
 const ROUTE_ID := "chapter5_safe_finale"
 const PROFILE_ID := "investment_safe_no_execution"
 const SOURCE_ROUTE_ID := "investment_property"
@@ -438,7 +466,7 @@ static func entry_snapshot(state: Dictionary) -> Dictionary:
 
 static func is_owned_event(event_id: String) -> bool:
 	# Keep ownership closed even if the external ledger cannot be parsed.
-	return not profile_for_event(event_id).is_empty()
+	return event_id == JIYEON_OUTBOUND or not profile_for_event(event_id).is_empty()
 
 
 static func expected_read_contract(event_id: String) -> Dictionary:
@@ -469,7 +497,10 @@ static func next_event_for_turn(state: Dictionary, turn: int) -> String:
 		current["receipts"] as Dictionary)
 	if root.is_empty() or int(root.get("turn", -1)) != turn:
 		return ""
-	return str(root.get("event_id", ""))
+	var id := str(root.get("event_id", ""))
+	if id == "arc_y5_final_week_general_people_outbound":
+		return live_outbound(id)
+	return id
 
 
 static func ingress_available(
@@ -490,7 +521,9 @@ static func choice_commit_available(
 	if str(current.get("status", "")) != "open" \
 			or (current.get("entry", {}) as Dictionary).is_empty():
 		return false
-	var ledger := _ledger_for_state(current)
+	if event_id == JIYEON_OUTBOUND and not current.receipts.has(event_id) and live_outbound("") != event_id:
+		return false
+	var ledger := _addressed(_ledger_for_state(current), event_id)
 	var root := _root_by_id(ledger, event_id)
 	if root.is_empty() or int(root.get("turn", -1)) != turn \
 			or not _root_active_for_entry(root, current["entry"] as Dictionary):
@@ -522,7 +555,9 @@ static func commit_choice(
 		return _failure("entry_missing", current)
 	if not is_owned_event(event_id):
 		return _failure("event_unowned", current)
-	var ledger := _ledger_for_state(current)
+	if event_id == JIYEON_OUTBOUND and not current.receipts.has(event_id) and live_outbound("") != event_id:
+		return _failure("recipient", current)
+	var ledger := _addressed(_ledger_for_state(current), event_id)
 	var root := _root_by_id(ledger, event_id)
 	if root.is_empty() or int(root.get("turn", -1)) != turn:
 		return _failure("turn_mismatch", current)
@@ -626,6 +661,7 @@ static func selected_choice_for_stage(state: Dictionary, stage: String) -> int:
 
 
 static func choice_count_for_event(event_id: String) -> int:
+	if event_id == JIYEON_OUTBOUND: return 3
 	var root := _root_by_id(
 		_ledger_for_profile(profile_for_event(event_id)), event_id)
 	return (root.get("choices", []) as Array).size() \
@@ -646,12 +682,14 @@ static func choice_count_for_stage(state: Dictionary, stage: String) -> int:
 
 
 static func event_stage(event_id: String) -> String:
+	if event_id == JIYEON_OUTBOUND: return "outbound"
 	var root := _root_by_id(
 		_ledger_for_profile(profile_for_event(event_id)), event_id)
 	return str(root.get("stage", "")) if not root.is_empty() else ""
 
 
 static func event_sequence(event_id: String) -> int:
+	if event_id == JIYEON_OUTBOUND: return event_sequence("arc_y5_final_week_general_people_outbound")
 	var root := _root_by_id(
 		_ledger_for_profile(profile_for_event(event_id)), event_id)
 	return int(root.get("stage_sequence", -1)) if not root.is_empty() else -1
@@ -936,7 +974,7 @@ static func _canonical_state(state: Dictionary) -> Dictionary:
 	var profile_id := str(entry.get("profile_id", ""))
 	if str(state.get("ledger_id", "")) != ledger_id_for_profile(profile_id):
 		return {"ok": false, "error": "state_schema"}
-	var ledger := _ledger_for_profile(profile_id)
+	var ledger := _ledger_for_state(state)
 	if ledger.is_empty():
 		return {"ok": false, "error": "ledger_invalid"}
 	if order.size() > _expected_active_root_count_for_profile(profile_id):
@@ -1126,8 +1164,10 @@ static func _ledger_for_profile(profile_id: String) -> Dictionary:
 static func _ledger_for_state(state: Dictionary) -> Dictionary:
 	var raw_entry: Variant = state.get("entry", {})
 	if raw_entry is Dictionary and not (raw_entry as Dictionary).is_empty():
-		return _ledger_for_profile(str((raw_entry as Dictionary).get(
-			"profile_id", "")))
+		var ledger: Dictionary = _ledger_for_profile(str((raw_entry as Dictionary).get("profile_id", "")))
+		if state.get("receipts", {}).has(JIYEON_OUTBOUND):
+			return _addressed(ledger, JIYEON_OUTBOUND)
+		return ledger
 	return _ledger_for_profile(profile_for_ledger_id(str(state.get(
 		"ledger_id", ""))))
 

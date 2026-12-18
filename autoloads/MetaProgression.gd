@@ -45,6 +45,9 @@ var meta: Dictionary :
 	get: return data
 # 이번 런에서 새로 해금된 항목 (ending 화면에 표시용)
 var _new_this_run: Dictionary = {"achievements": []}
+# A save can precede an award even within the same week. The slot identifies
+# the played path, while the profile remains the sole authority on ownership.
+var _play_awards: Array[String] = []
 
 const ALL_TITLES := [
 	# ── 주거 ──
@@ -247,6 +250,7 @@ func get_run_start_bonus() -> Dictionary:
 	return bonus
 
 func _ready():
+	GameState.run_started.connect(_play_awards.clear)
 	load_meta()
 
 func load_meta():
@@ -642,34 +646,170 @@ func unlock_achievement(achievement_id: String) -> bool:
 		push_warning("Unknown achievement id rejected: %s" % achievement_id)
 		return false
 	var achievements: Array = data.get("achievements", [])
-	if not achievements.has(achievement_id):
-		achievements.append(achievement_id)
-		data["achievements"] = achievements
-		if not save_meta():
-			achievements.erase(achievement_id)
-			return false
-		# 이번 런 해금 목록에 추가
+	var during_play: bool = not GameState.is_game_over
+	if achievement_id in achievements:
+		# A month-end checkpoint can be written just before its awards. When
+		# the same action qualifies again, recover the display only.
+		if during_play:
+			_remember_play_award(achievement_id)
+		return false
+	var previous: Variant = data.get("achievement_origins")
+	if during_play:
+		var origins: Dictionary = previous.duplicate() if previous is Dictionary else {}
+		origins[achievement_id] = {"run": SaveManager.title_run_key(), "week": GameState.turn}
+		data["achievement_origins"] = origins
+	achievements.append(achievement_id)
+	data["achievements"] = achievements
+	if not save_meta():
+		achievements.erase(achievement_id)
+		if during_play:
+			if previous == null: data.erase("achievement_origins")
+			else: data["achievement_origins"] = previous
+		return false
+	if during_play:
+		_remember_play_award(achievement_id)
+	else:
+		if not _owns_unlocks():
+			_new_this_run = {"run": SaveManager.title_run_key(), "achievements": []}
 		if not _new_this_run["achievements"].has(achievement_id):
 			_new_this_run["achievements"].append(achievement_id)
-		return true
-	return false
-
-# ── 칭호 시스템 ───────────────────────────────────────────────────
-func get_unlocked_titles() -> Array:
-	return data.get("unlocked_titles", [])
-
-func unlock_title(title_id: String) -> bool:
-	var titles: Array = data.get("unlocked_titles", [])
-	if titles.has(title_id):
-		return false
-	titles.append(title_id)
-	data["unlocked_titles"] = titles
-	save_meta()
 	return true
 
+
+func _earned_here(id: String) -> bool:
+	var origins: Variant = data.get("achievement_origins")
+	if not origins is Dictionary or not origins.get(id) is Dictionary: return false
+	var origin: Dictionary = origins[id]
+	return DataRegistry.achievements_by_id.has(id) and is_achievement_unlocked(id) \
+		and _valid_integral_number(origin.get("week"), 1, mini(GameState.turn, GameState.RUN_TURN_LIMIT + 1)) \
+		and origin.get("run") == SaveManager.title_run_key()
+
+
+func _remember_play_award(id: String) -> void:
+	if id not in _play_awards and _earned_here(id):
+		_play_awards.append(id)
+
+
+func play_awards() -> Array:
+	return _play_awards.filter(_earned_here)
+
+
+func restore_play_awards(ids: Variant) -> void:
+	_play_awards.clear()
+	if not ids is Array or ids.size() > DataRegistry.achievements_by_id.size(): return
+	for id in ids:
+		if id is String: _remember_play_award(id)
+
+
+# ── 칭호 시스템 ───────────────────────────────────────────────────
+# A title is earned once per profile. Origin is optional for older profiles.
+# End-of-run checks can happen before MainGame receives game_over.
+const TITLE_EVIDENCE := preload("res://systems/TitleEvidence.gd")
+const TITLE_COPY := preload("res://locale/title_book.json")
+
+func get_unlocked_titles() -> Array:
+	var saved: Variant = data.get("unlocked_titles")
+	var owned := []
+	if saved is Array:
+		for entry in ALL_TITLES:
+			if entry.id in saved:
+				owned.append(entry.id)
+	return owned
+
+
+func title_week(title_id: String, this_run := false) -> int:
+	var records: Variant = data.get("title_origins")
+	if not records is Dictionary: return 0
+	var origin: Variant = records.get(title_id)
+	if not origin is Dictionary: return 0
+	var week: Variant = origin.get("week")
+	if not _valid_integral_number(week, 1, GameState.RUN_TURN_LIMIT): return 0
+	if this_run and (origin.get("run") != SaveManager.title_run_key() or int(week) > GameState.turn):
+		return 0
+	return int(week)
+
+
+func run_titles() -> Array:
+	var titles := []
+	for id in get_unlocked_titles():
+		if title_week(id, true) > 0:
+			titles.append(get_title_info(id))
+	titles.sort_custom(func(a, b):
+		var first := title_week(a.id)
+		var second := title_week(b.id)
+		return first > second if first != second else a.id < b.id)
+	return titles
+
+
+func featured_title() -> String:
+	var id: Variant = data.get("featured_title", "")
+	if id is String and not id.is_empty() and id in get_unlocked_titles():
+		return id
+	return ""
+
+
+func feature_title(id: String) -> bool:
+	if not id.is_empty() and id not in get_unlocked_titles(): return false
+	var previous: Variant = data.get("featured_title")
+	data["featured_title"] = id
+	if save_meta(): return true
+	if previous == null: data.erase("featured_title")
+	else: data["featured_title"] = previous
+	return false
+
+
+func unlock_title(title_id: String, week := -1, story := false) -> bool:
+	var previous: Variant = data.get("unlocked_titles")
+	var titles: Array = previous.duplicate() if previous is Array else []
+	if title_id in titles or _get_title_info_raw(title_id).is_empty(): return false
+	var history: Variant = data.get("title_origins")
+	var records: Dictionary = history.duplicate() if history is Dictionary else {}
+	records[title_id] = {
+		"run": SaveManager.title_run_key(),
+		"ordinal":get_unlocked_titles().size()+1,
+		"unseen":true,
+		"story":story,
+		"week": clampi(GameState.turn if week < 1 else week, 1, GameState.RUN_TURN_LIMIT),
+	}
+	titles.append(title_id)
+	data["unlocked_titles"] = titles
+	data["title_origins"] = records
+	if save_meta(): return true
+	for key in ["unlocked_titles","title_origins"]:
+		var prior: Variant = previous if key == "unlocked_titles" else history
+		if prior == null: data.erase(key)
+		else: data[key] = prior
+	return false
+
+
+func title_origin(id: String) -> Dictionary:
+	var records: Variant = data.get("title_origins")
+	if records is Dictionary and records.get(id) is Dictionary: return records[id]
+	return {}
+
+
+func pending_titles() -> Array:
+	return run_titles().filter(func(t): return title_origin(t.id).get("unseen",false)==true)
+
+
+func acknowledge_titles(batch: Array) -> void:
+	var changed := []
+	for t in batch:
+		var record := title_origin(t.id)
+		if record.get("unseen",false)==true and title_week(t.id,true)>0:
+			record.erase("unseen")
+			changed.append(record)
+	if not changed.is_empty() and not save_meta():
+		for record in changed: record["unseen"]=true
+
+
 func get_title_info(title_id: String) -> Dictionary:
-	var raw := _get_title_info_raw(title_id)
-	return _localized_title(raw)
+	var info := _localized_title(_get_title_info_raw(title_id))
+	var key := "story_"+title_id
+	if title_origin(title_id).get("story",false) and TITLE_COPY.data.has(key):
+		info=info.duplicate()
+		info.desc=TITLE_COPY.data[key][LocaleManager.language]
+	return info
 
 func _get_title_info_raw(title_id: String) -> Dictionary:
 	for t in ALL_TITLES:
@@ -842,18 +982,23 @@ func _localized_title(title: Dictionary) -> Dictionary:
 			localized["desc"] = LocaleManager.ui("30억과 강남의 등기를 손에 쥔 뒤, 하지 않았던 일들을 돌아보며 오래된 수첩의 다음 장을 폈다.", "With 3 billion won and a Gangnam deed in hand, you looked back on what you had refused to do and opened the old notebook to its next page.")
 	return localized
 
-func check_and_unlock_titles() -> Array:
+func check_and_unlock_titles(week := -1, ending := "") -> Array:
 	var newly: Array = []
+	var owned := get_unlocked_titles()
+	var through := clampi(GameState.turn if week<1 else week,1,GameState.RUN_TURN_LIMIT)
+	if ending.is_empty() and GameState.is_game_over:
+		ending = str(GameState.flags.get("full_story_ending_id",""))
+	var story := TITLE_EVIDENCE.earned(through,ending)
 	for title in ALL_TITLES:
 		var tid: String = title["id"]
-		if get_unlocked_titles().has(tid):
+		if owned.has(tid):
 			continue
-		if _check_title_condition(tid):
-			if unlock_title(tid):
-				newly.append(_localized_title(title))
+		var classic := _check_title_condition(tid, through)
+		if (classic or story.get(tid,false)) and unlock_title(tid,week,not classic):
+			newly.append(get_title_info(tid))
 	return newly
 
-func _check_title_condition(tid: String) -> bool:
+func _check_title_condition(tid: String, receipt_week := -1) -> bool:
 	match tid:
 		"gosiwon_survivor":   return GameState.housing_months.get("gosiwon", 0) >= 12
 		"long_gosiwon":       return GameState.housing_months.get("gosiwon", 0) >= 24
@@ -865,9 +1010,14 @@ func _check_title_condition(tid: String) -> bool:
 		"three_year_worker":  return GameState.job_tenure >= 36
 		"long_unemployed":    return GameState.flags.get("unemployed_months", 0) >= 12
 		"first_investment":   return GameState.flags.get("had_first_investment", false)
-		"margin_called":      return GameState.flags.get("margin_called_happened", false)
+		"margin_called":
+			# A broker liquidation or the completed forced sale in 반대매매 D-1.
+			# Paying the collateral shortfall prevents the sale.
+			return GameState.flags.get("margin_called_happened", false) or (
+				GameState.flags.get("accepted_margin_call", false)
+				and TITLE_EVIDENCE.VISITS.chose("debt_invest_margin_call") == 1)
 		"invest_master_title":return GameState.investment_skill >= 70
-		"survived_broke":     return GameState.flags.get("was_broke_once", false)
+		"survived_broke":     return GameState.money >= 0 and GameState.flags.get("was_broke_once", false)
 		"steady_youth":       return GameState.route_orthodox >= 10
 		"elite_course":       return GameState.route_orthodox >= 20
 		"outsider_title":     return GameState.route_unorthodox >= 10
@@ -879,24 +1029,36 @@ func _check_title_condition(tid: String) -> bool:
 				if rel.get("type","") == "romantic": return true
 			return false
 		"social_king_title":  return GameState.relationships.size() >= 5
-		"loner_title":        return GameState.relationships.is_empty() and (GameState.age - 33) * 12 + GameState.month >= 30
-		"stress_survivor":    return GameState.flags.get("reached_max_stress", false)
+		"loner_title":
+			# A committed week can precede the calendar shown by a loaded payday.
+			var month: int = (GameState.age - 33) * 12 + GameState.month
+			if receipt_week > 0 and TITLE_EVIDENCE.FLOW.is_full_run():
+				month = (receipt_week - 1) / 4 + 1
+			return GameState.relationships.is_empty() and month >= 30 \
+				and (not TITLE_EVIDENCE.FLOW.is_full_run() or (not GameState.has_any_close_relationship() \
+				and GameState.contact_counts.is_empty() \
+				and TITLE_EVIDENCE.VISITS.partner()==""))
+		"stress_survivor":
+			return GameState.health > 0 and GameState.mental > 0 and GameState.flags.get("reached_max_stress", false)
 		"first_10m_title":    return GameState.money >= 10_000_000
 		"first_100m_title":   return GameState.get_total_asset_value() >= 100_000_000
 		"five_runs_title":    return int(data.get("total_runs", 0)) >= 5
 		"ten_runs_title":     return int(data.get("total_runs", 0)) >= 10
 		"gangnam_dream_title":return data.get("achievements", []).has("gangnam_dream")
-		"burnout_survivor":   return data.get("achievements", []).has("survived_burnout")
-		"ordinary_end_title":
+		"burnout_survivor", "ordinary_end_title":
+			# The shared achievement also covers a mental break. These titles
+			# name specific endings, including ones outside the last 50 runs.
+			var expected := "burnout" if tid == "burnout_survivor" else "ordinary_life"
+			if has_discovered_ending(expected): return true
 			for run in data.get("run_history", []):
-				if run.get("ending_id","") == "ordinary_life": return true
+				if run.get("ending_id","") == expected: return true
 			return false
 		# ── 미니게임 마스터리 칭호 ──
-		"holdem_master_title":    return int(data.get("mg_plays_holdem", 0)) >= 15
-		"racetrack_master_title": return int(data.get("mg_plays_racetrack", 0)) >= 15
+		"holdem_master_title":    return title_rounds("holdem") >= 15
+		"racetrack_master_title": return title_rounds("racetrack") >= 15
 		"scalping_master_title":  return int(data.get("mg_plays_scalping", 0)) >= 15
-		"baccarat_master_title":   return int(data.get("mg_plays_baccarat", 0)) >= 15
-		"blackjack_master_title":  return int(data.get("mg_plays_blackjack", 0)) >= 15
+		"baccarat_master_title":   return title_rounds("baccarat") >= 15
+		"blackjack_master_title":  return title_rounds("blackjack") >= 15
 		"slot_master_title":       return int(data.get("mg_plays_slot", 0)) >= 20
 		"roulette_master_title":   return int(data.get("mg_plays_roulette", 0)) >= 15
 		"bigwheel_master_title":   return int(data.get("mg_plays_bigwheel", 0)) >= 15
@@ -935,9 +1097,17 @@ func is_starting_profile_unlocked(profile_id: String) -> bool:
 # 등급: 0(입문) → 1(숙련) → 2(고급) → 3(마스터)
 const MASTERY_THRESHOLDS := [0, 5, 15, 30]  # 플레이 횟수 → 해당 등급 해금
 
-func record_minigame_play(game_id: String) -> int:
-	## 미니게임 플레이를 기록하고 현재 마스터리 등급을 반환한다.
-	## game_id: "holdem" | "racetrack" | "scalping" | "aruba"
+# These four venues grant mastery per visit, but the collection asks for
+# completed rounds. Older profiles only recorded one play per paid visit.
+func title_rounds(game_id: String) -> int:
+	return int(data.get("title_rounds_" + game_id, data.get("mg_plays_" + game_id, 0)))
+
+
+func record_minigame_play(game_id: String, completed_rounds := 1) -> int:
+	if completed_rounds <= 0:
+		return get_mastery(game_id)
+	if game_id in ["holdem", "racetrack", "baccarat", "blackjack"]:
+		data["title_rounds_" + game_id] = title_rounds(game_id) + completed_rounds
 	var key: String = "mg_plays_" + game_id
 	var plays: int = int(data.get(key, 0)) + 1
 	data[key] = plays
@@ -961,22 +1131,58 @@ func get_mastery_label(game_id: String) -> String:
 		3: return LocaleManager.ui("마스터", "Master")
 	return LocaleManager.ui("입문", "Novice")
 
-func get_new_unlocks() -> Dictionary:
-	return _new_this_run.duplicate(true)
+# These receipts are transient. Loading a different slot must not borrow the
+# last ending, even if both lives reached the same entry in the collection.
+func _owns_unlocks() -> bool:
+	if not _new_this_run.has("run") or _new_this_run.run != SaveManager.title_run_key():
+		return false
+	if not _new_this_run.has("ending"):
+		return true
+	return GameState.is_game_over and GameState.flags.get(
+		"full_story_ending_id", _new_this_run.ending) == _new_this_run.ending
+
+
+func get_new_unlocks(ending_id: String = "") -> Dictionary:
+	# Only the opening of an ending can mark its discovery. Restoring an
+	# ended slot may display earned awards but never records the ending again.
+	var owns := _owns_unlocks()
+	if not ending_id.is_empty():
+		var actual: Variant = GameState.flags.get("full_story_ending_id",
+			_new_this_run.get("ending") if owns else null)
+		if not GameState.is_game_over or actual != ending_id:
+			return {"achievements": []}
+	var visible := {"achievements": play_awards()}
+	if not owns or (not ending_id.is_empty() and _new_this_run.get("ending") != ending_id):
+		return visible
+	visible.achievements.append_array(_new_this_run.achievements)
+	if _new_this_run.has("new_ending") and has_discovered_ending(_new_this_run.new_ending):
+		visible["new_ending"] = _new_this_run.new_ending
+	return visible
+
 
 func record_run(summary):
-	# 이번 런 해금 목록 초기화
-	_new_this_run = {"achievements": []}
-	data["total_runs"] = int(data.get("total_runs", 0)) + 1
+	# All slots of one life share the same key. Keep the first finish even
+	# after it leaves the 50-row history. Older summaries cannot identify a
+	# slot reliably, so retain their count without guessing from outcome or date.
+	var key := SaveManager.title_run_key()
+	var eid := str(summary.get("ending_id", ""))
+	_new_this_run = {"run": key, "ending": eid, "achievements": []}
+	var completed: Variant = data.get("completed_run_keys", {})
+	if not completed is Dictionary:
+		completed = {}
+	if not completed.has(key):
+		completed[key] = true
+		data["completed_run_keys"] = completed
+		data["total_runs"] = int(data.get("total_runs", 0)) + 1
+		var history: Array = data.get("run_history", [])
+		history.append(summary)
+		if history.size() > 50:
+			history.pop_front()
+		data["run_history"] = history
+	# A different choice in the same save can still earn its own ending.
 	data["best_asset"] = max(float(data.get("best_asset", 0.0)), float(summary.get("total_assets", 0.0)))
-	var history: Array = data.get("run_history", [])
-	history.append(summary)
-	if history.size() > 50:
-		history.pop_front()
-	data["run_history"] = history
 
 	# ── 엔딩 도감 — 발견한 엔딩 영구 누적 (run_history 50캡과 무관하게 보존) ──
-	var eid = str(summary.get("ending_id", ""))
 	if eid != "":
 		var discovered: Array = data.get("discovered_endings", [])
 		if not discovered.has(eid):
@@ -1129,4 +1335,4 @@ func _check_progression_unlocks(summary):
 		unlock_achievement("ten_lives")
 
 	# 런 종료 시점 칭호 체크 (메타 칭호)
-	check_and_unlock_titles()
+	check_and_unlock_titles(-1, ending_id)

@@ -2,6 +2,7 @@ extends Control
 ## Optional photo itinerary. The only live speakers are at the first and
 ## second stops. Old prints are always in the past, even after a separation.
 signal closed
+enum PrintSource { ARCHIVE, VIEW, NEW, REPLAY }
 const T := preload("res://systems/SeoulTrails.gd")
 const A := T.ALBUM
 const K := T.K
@@ -47,7 +48,7 @@ func _ready() -> void:
 	_index()
 
 
-func _reset(next: String) -> void:
+func _reset(next: String, at: int = 0) -> void:
 	page=next
 	items.clear()
 	for child in get_children():
@@ -73,8 +74,7 @@ func _reset(next: String) -> void:
 	column.custom_minimum_size.x=452
 	panel.add_child(column)
 	UIStyle.override_constant(column,"separation",11)
-	var date:=A.date(week)
-	if next=="print": date=A.date(current.week)
+	var date:=A.date(at if at>0 else week)
 	_words(column,date+"     /     "+T.t("title"),17,GOLD)
 
 
@@ -164,7 +164,7 @@ func _clear_stage() -> void:
 		child.queue_free()
 
 
-func _sound(spot: int) -> void:
+func _sound(spot: int, at: int = 0) -> void:
 	if spot<0:
 		BGMPlayer.set_ambience(room_sound)
 		BGMPlayer.set_season_ambience(room_season)
@@ -172,7 +172,7 @@ func _sound(spot: int) -> void:
 	var indoor:=spot in [1,7,10,11]
 	var bed: String="cafe" if indoor else ("hangang" if spot in [0,8,9] else "street")
 	BGMPlayer.set_ambience(bed)
-	BGMPlayer.set_season_ambience("" if indoor else A.season_sound(week))
+	BGMPlayer.set_season_ambience("" if indoor else A.season_sound(at if at>0 else week))
 
 
 func _person(person: String) -> void:
@@ -263,7 +263,7 @@ func _choose(i: int) -> void:
 	route=i
 	var records:=T.pages(pid,i,week)
 	if not records.is_empty() and records.back().week==week:
-		_open_print(records.back(),false)
+		_open_print(records.back(),PrintSource.VIEW)
 		return
 	_reset("choose")
 	_sound(T.ROUTES[i][0])
@@ -271,7 +271,10 @@ func _choose(i: int) -> void:
 	_text_at("01     /     "+T.address(i,-1),6,24,GOLD,true)
 	_card(T.image(i,-1,week),Rect2(0,63,648,421),A.date(week)+"     ·     "+A.who(pid))
 	for arm in 2:
-		_card(T.image(i,arm,week),Rect2(arm*333,504,315,208),T.address(i,arm))
+		var taken: int=T.read(pid,i,arm,week).get("week",week)
+		var label:=T.address(i,arm)
+		if taken!=week: label+="   ·   "+A.date(taken)
+		_card(T.image(i,arm,taken),Rect2(arm*333,504,315,208),label)
 	var returning:=records.size()==1
 	var lead:=T.voice(pid,i,"ask")
 	if returning:
@@ -298,10 +301,12 @@ func _collect() -> void:
 
 func _history(at: int) -> void:
 	shown=posmod(at,tracks.size())
-	_open_print(tracks[shown],true)
+	_open_print(tracks[shown],PrintSource.ARCHIVE)
 
 
-func _open_print(row: Dictionary,archive: bool,live:=false) -> void:
+func _open_print(row: Dictionary,source: PrintSource) -> void:
+	var archive:=source==PrintSource.ARCHIVE
+	var played:=source in [PrintSource.NEW,PrintSource.REPLAY]
 	browse=archive
 	current=row
 	side=row.side
@@ -310,8 +315,8 @@ func _open_print(row: Dictionary,archive: bool,live:=false) -> void:
 	var records:=T.pages(person,i,week)
 	var paired:=records.size()==2
 	var reply:=T.note(person,i,week)
-	_reset("print")
-	_sound(-1 if not live else T.ROUTES[i][side+1])
+	_reset("print",row.week)
+	_sound(T.ROUTES[i][side+1] if played else -1,row.week)
 	_text_at(T.t("made" if paired else "title")+"      /      "+A.who(person),9,25,GOLD,true)
 	_card(T.image(i,-1,row.week),Rect2(0,65,648,321 if paired else 309),T.address(i,-1))
 	for j in records.size():
@@ -322,12 +327,13 @@ func _open_print(row: Dictionary,archive: bool,live:=false) -> void:
 	_words(column,T.t(str(i)+"name"),28,PAPER,true)
 	_words(column,T.address(i,-1)+"    →    "+T.address(i,side),18,GOLD)
 	var phrase:=T.voice(person,i,str(side))
-	if live and T.allowed(person,week):
+	# Practice can set a new score, but it is not a new conversation.
+	if source==PrintSource.NEW and row.week==week and T.allowed(person,week):
 		_speech(phrase,true)
 	else:
 		_words(column,A.who(person)+"   ·   "+A.date(row.week),17,DIM)
 		_words(column,phrase,20)
-	if live and not skipped:
+	if played and not skipped:
 		var score:=T.t("moves")%game.moves
 		if was_best: score+="   /   "+T.t("new")
 		elif game.helped: score+="   /   "+T.t("practice")
@@ -380,9 +386,10 @@ func _start(arm: int) -> void:
 	side=arm
 	game=T.new(pid,week,route,arm)
 	var saved:=T.read(pid,route,side,week)
-	photo=T.image(route,side,saved.get("week",week))
-	_reset("play")
-	_sound(T.ROUTES[route][arm+1])
+	var taken: int=saved.get("week",week)
+	photo=T.image(route,side,taken)
+	_reset("play",taken)
+	_sound(T.ROUTES[route][arm+1],taken)
 	_text_at("02     /     "+T.address(route,arm),20,26,GOLD,true)
 	_text_at(_action(route,side),76,19,PAPER)
 	var links: Array=[]
@@ -480,15 +487,15 @@ func _finish(skip: bool) -> void:
 		_index()
 		return
 	skipped=skip and not game.done
-	var prior: int=T.read(pid,route,side,week).get("best",0)
+	var prior:=T.read(pid,route,side,week)
 	if not game.commit(skipped):
 		_refresh()
 		info.text=K.line("error")
 		return
 	var row:=T.read(pid,route,side,week)
-	was_best=row.best!=prior
+	was_best=row.best!=prior.get("best",0)
 	AudioManager.play("ink_move",-7)
-	_open_print(row,false,true)
+	_open_print(row,PrintSource.NEW if prior.is_empty() else PrintSource.REPLAY)
 
 
 func back() -> void:

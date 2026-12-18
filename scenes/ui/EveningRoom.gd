@@ -134,7 +134,7 @@ func _card(title: String, wide := false, date_line := "") -> VBoxContainer:
 	stack.custom_minimum_size.x = 510 if wide else 452
 	stack.add_theme_constant_override("separation",12)
 	backdrop.add_child(stack)
-	_text(stack,stamp if date_line=="" else date_line,18,GOLD)
+	_text(stack,stamp if date_line=="" else date_line,18,GOLD).name="CardStamp"
 	_text(stack,title,32,TEXT,true)
 	return stack
 
@@ -177,13 +177,25 @@ func _portrait() -> void:
 	mirror.show_look(week,look[0],look[1])
 
 
+const TITLE_BOOK := preload("res://scenes/ui/TitleBook.gd")
+
+func _titles() -> void:
+	TITLE_BOOK.open(self,true,items.titles,_titles_closed)
+
+
+func _titles_closed() -> void:
+	if is_inside_tree() and page=="home" and not is_queued_for_deletion():
+		_home()
+		_focus("titles")
+
+
 func _home() -> void:
 	snapshot.clear()
 	_begin("home")
 	look = K.outfit()
 	_portrait()
 	var badge := K.ornament("badge")
-	if badge != "": _nameplate(self,badge)
+	if badge != "" or TITLE_BOOK.active_name() != "" or K.lapel() in [F.SUNSET,F.SKYLINE]: _nameplate(self,badge)
 	_desk()
 	preload("res://scenes/ui/RoomMenu.gd").build(self)
 
@@ -335,11 +347,12 @@ func _thread(pid: String, index := -1, confirm := "", other:=false) -> void:
 	var act: String=message.get("action",confirm)
 	_begin("payVisit" if confirm!="" else "thread")
 	var label := CONTACTS.line("past" if saved else K.VISITS.channel(pid,week))
-	if saved: label+="    ·    %d.%02d" % [2026+(at-1)/48,1+(at-1)%48/4]
 	var route:=TRAILS.route_of(pid,prompt)
 	var look_id: String=message.look if saved else CONTACTS.portrait(pid,prompt,at)
 	if route<0: _contact_face(look_id,label,at,saved and act in ["walk","desk"])
-	var date_line:="" if route<0 else ALBUM.date(at)+"    /    "+TRAILS.t("letterTitle")
+	# A contact can be years older than the receipt that opened the room.
+	var date_line:=ALBUM.date(at) if saved else ""
+	if route>=0: date_line=ALBUM.date(at)+"    /    "+TRAILS.t("letterTitle")
 	var box := _card(_contact_name(pid),true,date_line)
 	box.add_theme_constant_override("separation",10)
 	var focus_key := "back"
@@ -606,6 +619,8 @@ func _refresh_look() -> void:
 	var desc := _name_of(look[0])+"   /   "+_name_of(look[1])
 	if pin_choice != "noPin": desc += "\n"+F.line("pins")+"   ·   "+_name_of(pin_choice)
 	hint.text = K.line("worn" if same else "preview")+"   ·   "+desc
+	if rail==4 and pin_choice in [F.SUNSET,F.SKYLINE]:
+		hint.text += "\n"+TITLE_BOOK.word("plate")
 	if rail==0 and look==["auto","none"] and pin_choice=="noPin": hint.text += "\n"+F.line("automatic")
 	if rail==4 and not show_all and _visible_rack().size()==1: hint.text = F.line("tenure")
 
@@ -929,7 +944,8 @@ func _turn_page(delta: int) -> void:
 
 func _show_print(active := "") -> void:
 	_begin("folio")
-	var box := _card(ALBUM.line("title"))
+	var taken := "" if prints.is_empty() else ALBUM.date(prints[print_index].week)
+	var box := _card(ALBUM.line("title"),false,taken)
 	if prints.is_empty():
 		_portrait()
 		_text(box,ALBUM.line("empty"),22,TEXT)
@@ -946,7 +962,7 @@ func _show_print(active := "") -> void:
 	var head := "%02d / %02d" % [print_index+1,prints.size()]
 	_text(box,head+"     ·     "+ALBUM.line("duos")+"   %d / %d"%[count,ALBUM.SUBJECTS.size()],18,GOLD)
 	_text(box,ALBUM.place(row.id)+"    ·    "+ALBUM.who(row.pid),24,TEXT,true)
-	_text(box,ALBUM.date(row.week)+"    "+K.WALKS.line(row.id+row.pick),19,MUTED)
+	_text(box,K.WALKS.line(row.id+row.pick),19,MUTED)
 	_text(box,ALBUM.quote(row),22,TEXT)
 	hint=_text(box,ALBUM.advice(row,week,not other.is_empty(),framed),18,GOLD)
 	if snapshot.is_empty() and other.is_empty() and ALBUM.available(row,week):
@@ -1571,7 +1587,19 @@ func _nameplate(parent: Control,id: String) -> void:
 		_position(panel,.052,top,.464,top+.084)
 	else: _position(panel,.1,.80,.90,.94)
 	var name_text := LocaleManager.localize_player_name(str(GameState.player_name))
-	var label := _text(panel,P.line(id)+"    /    "+name_text,21,GOLD,true)
+	var title := TITLE_BOOK.active_name() if parent==self else ""
+	var plate := P.line(id) if id!="" else ""
+	if not title.is_empty():
+		plate=title if plate.is_empty() else plate+"   ·   "+title
+	var decorated:=parent==self and K.lapel() in [F.SUNSET,F.SKYLINE]
+	if decorated:
+		panel.draw.connect(preload("res://scenes/ui/EveningInsignia.gd").plate.bind(panel,K.lapel()))
+	var label := UIStyle.make_label(name_text if plate.is_empty() else plate+"    /    "+name_text,21,GOLD,true)
+	label.name="RoomNameplate"
+	panel.add_child(label)
+	label.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	preload("res://scenes/ui/RoomMenu.gd")._fit(label,430 if decorated else 475,21)
+	label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 

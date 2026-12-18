@@ -11,6 +11,7 @@ var _center: CenterContainer
 var _stack: VBoxContainer
 var memory := ""
 var _heading: Label
+var _lease_panel: VBoxContainer
 var _page_stamp: Label
 var pages: PackedStringArray
 var page_backgrounds: Dictionary = {}
@@ -78,6 +79,9 @@ func present(text: String, background: String = "", arm_immediately: bool = true
 				_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 				sheet.add_child(_heading)
 			sheet.add_child(passage)
+	elif work.has("lease"):
+		_lease_panel = Work.mount_lease(mat, passage, work.lease)
+		_lease_panel.visible = pages.size() == 1
 	else:
 		Work.mount(mat, passage, work.get("facts", []))
 
@@ -196,6 +200,7 @@ func _next_page() -> void:
 		if page_backgrounds.has(page_index) and is_instance_valid(_backdrop):
 			_backdrop.texture = load(ImageRegistry.get_background(page_backgrounds[page_index]))
 		passage.text = pages[page_index]
+		if _lease_panel: _lease_panel.visible = page_index == pages.size() - 1
 		_refresh_prompt()
 
 # A second reading can open synchronously during finished.emit(). Free up

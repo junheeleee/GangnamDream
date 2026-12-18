@@ -23,12 +23,14 @@ var _failures: Array[String] = []
 func _ready() -> void:
 	await get_tree().process_frame
 	AudioManager.sfx_enabled = false
+	_check_first_track_window()
 	_check_floor_memory()
 	_check_table_navigation()
 	_check_distributions()
 	_check_opening_and_peak()
 	await _check_limits()
 	await _check_pending_tables()
+	await _check_title_rounds()
 	_check_ledger()
 	await _check_blackjack()
 	await _check_baccarat()
@@ -42,7 +44,7 @@ func _ready() -> void:
 			push_error("CASINO_DEPTH_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("CASINO_DEPTH_CHECK_OK ledger=1 blackjack=1 baccarat=1 tipster=1 slot_motion=2 roulette=3 showdown=96")
+	print("CASINO_DEPTH_CHECK_OK title_rounds=4 ledger=1 blackjack=1 baccarat=1 tipster=1 slot_motion=2 roulette=3 showdown=96")
 	get_tree().quit(0)
 
 
@@ -169,6 +171,79 @@ func _fresh(full: bool, flags: Dictionary, turn: int, cash: float) -> void:
 	GameState.add_settled_cash(cash - float(GameState.money))
 
 
+# Passing the shop on a repeat life still permits a solo track visit.
+# Entering it must record the actual counter choice before a return invitation.
+func _check_first_track_window() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	_fresh(true, {}, 29, 500000)
+	GameState.flags["full_story_month_cash_view"] = {"pending":{"closing_turn":28}}
+	var reads := {"20":[{"event_id":"arc_daeun_01_meet"}]}
+	GameState.flags[FLOW.STATE_KEY]["read_receipts"] = reads
+	_expect(not FILM.first_track_outing(), "ordinary first meeting bypassed the return visit")
+	reads["24"] = [{"event_id":FILM.DAEUN}]
+	_expect(FILM.first_track_outing(), "first life lost the track")
+	reads.erase("24")
+	reads["20"] = [{"event_id":"arc_daeun_ng_meet"}]
+	for week in [24, 28, 32, 36, 40, 44, 48]:
+		GameState.turn = week + 1
+		GameState.flags.full_story_month_cash_view.pending.closing_turn = week
+		_expect(FILM.first_track_outing() == (week >= 28 and week <= 44), "repeat track window %d" % week)
+	GameState.turn = 33
+	GameState.flags.full_story_month_cash_view.pending.closing_turn = 32
+	_expect(not FILM.read(FILM.DAEUN), "repeat visit forged a relationship scene")
+	GameState.flags["racetrack_mentor_done"] = true
+	_expect(not FILM.first_track_outing(), "declined invitation reopened")
+	GameState.flags.erase("racetrack_mentor_done")
+	reads["30"] = [{"event_id":"racetrack_mentor_meet"}]
+	_expect(not FILM.first_track_outing(), "mentor receipt ignored")
+
+	_fresh(true, {}, 20, 500000)
+	var doorway: Dictionary = DataRegistry.find_event(FILM.DAEUN_RETURN)
+	if doorway.get("choices", []).size() != 2:
+		_expect(false, "missing repeat shop decision")
+		return
+	var counter: Dictionary = DataRegistry.find_event(FILM.DAEUN_FIRST)
+	var original := str(counter.description)
+	_expect(FILM.opening_page(FILM.DAEUN_FIRST, original) == original, "first visit lost its opening")
+	var enter: Dictionary = doorway.choices[0]
+	_expect(GameState.apply_choice(doorway, enter), "enter shop")
+	_expect(FLOW._follow_up_id(enter) == FILM.DAEUN_FIRST, "shop skipped the counter")
+	_expect(not GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 0,
+		"opening the door alone granted a relationship")
+	var inside: String = FILM.opening_page(FILM.DAEUN_FIRST, original)
+	# The offer occupies the third paragraph. Its wording varies by locale.
+	var paragraphs := original.split("\n\n")
+	_expect(paragraphs.size() == 4 and inside == "\n\n".join(paragraphs.slice(1))
+			and not paragraphs[2].is_empty(),
+		"repeat introduction entered twice or skipped the offer")
+	_expect(GameState.apply_choice(counter, counter.choices[0]), "counter introduction")
+	_expect(GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 8,
+		"counter reward was missing or doubled")
+	GameState.flags[FLOW.STATE_KEY]["read_receipts"] = {"20": [
+		{"turn":20, "event_id":FILM.DAEUN_RETURN, "choice_index":0},
+		{"turn":20, "event_id":FILM.DAEUN_FIRST, "choice_index":0}]}
+	GameState.turn = 35
+	_expect(FILM.options(FILM.REENTRY).has(FILM.DAEUN), "no opportunity to return")
+	FILM.pass_invitation(FILM.DAEUN)
+	_expect(not FILM.options(FILM.REENTRY).values().has("daeun"), "declined shop reopened")
+
+	# Older saves have a closed doorway receipt and already received affinity.
+	_fresh(true, {"ng_committed_to_daeun":true, "arc_daeun_met":true, "arc_daeun_ng_seen":true}, 35, 500000)
+	GameState.apply_cast_effect("daeun", {"stage":"warm", "affinity":10})
+	var legacy := {"20":[{"turn":20, "event_id":FILM.DAEUN_RETURN, "choice_index":0}]}
+	GameState.flags[FLOW.STATE_KEY]["read_receipts"] = legacy
+	_expect(FLOW._follow_up_id(enter).is_empty(), "old closed chain gained a pending event")
+	_expect(FILM.options(FILM.REENTRY).has(FILM.DAEUN_FIRST), "old shop visit stranded")
+	_expect(GameState.apply_choice(counter, counter.choices[0]), "old counter introduction")
+	_expect(GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 10,
+		"old shop introduction double counted")
+	legacy["35"] = [{"turn":35, "event_id":FILM.DAEUN_FIRST, "choice_index":0}]
+	GameState.turn = 38
+	_expect(not FILM.ready_for_daeun_invitation(), "old shop reunion rushed")
+	GameState.turn = 39
+	_expect(FILM.ready_for_daeun_invitation(), "old shop reunion lost")
+
+
 func _check_slot_result() -> void:
 	_fresh(true, {}, 60, 500_000.0)
 	var slot := preload("res://scenes/SlotMachineGame.gd").new()
@@ -291,6 +366,8 @@ func _check_baccarat() -> void:
 
 func _check_tipster() -> void:
 	_fresh(true, {}, 60, 5_000_000.0)
+	var before := MetaProgression.title_rounds("racetrack")
+	var visits := int(MetaProgression.data.get("mg_plays_racetrack", 0))
 	var track: Control = TRACK.new()
 	add_child(track)
 	await get_tree().process_frame
@@ -344,6 +421,10 @@ func _check_tipster() -> void:
 		if right > 0 and asked > right: break
 	_expect(right > 0 and asked > right, "the test must see an actual hit and miss")
 	track._on_exit()
+	track._on_exit()
+	_expect(MetaProgression.title_rounds("racetrack") == before + track._completed_races
+			and int(MetaProgression.data.mg_plays_racetrack) == visits + 1,
+			"race titles count finished races, mastery only one paid visit")
 	track.open()
 	var persisted: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[TRACK.TIP_RECORD_FLAG]))
 	GameState.flags[TRACK.TIP_RECORD_FLAG] = persisted
@@ -491,6 +572,53 @@ func _check_distributions() -> void:
 				_expect(result.player.size() == 2 + int(draw_player) and result.banker.size() == 2 + int(draw_bank),
 					"baccarat draw %d/%d/%d" % [pv, bv, third])
 	print("CASINO_RULE_WITNESS roulette=1702 wheel=54 sicbo=216 baccarat=1000 slots=46656 paid=", paid)
+
+# Legacy profiles only know visits. Preserve them, then count actual rounds
+# without increasing mastery, including when settlement or exit is repeated.
+func _check_title_rounds() -> void:
+	var original := MetaProgression.data.duplicate(true)
+	for game in ["blackjack", "baccarat", "holdem", "racetrack"]:
+		var key := "mg_plays_" + str(game)
+		var title := str(game) + "_master_title"
+		MetaProgression.data.erase("title_rounds_" + str(game))
+		MetaProgression.data[key] = 12
+		MetaProgression.record_minigame_play(game, 0)
+		_expect(MetaProgression.title_rounds(game) == 12, game + " empty visit")
+		if game in ["blackjack", "baccarat"]:
+			_fresh(true, {}, 60, 1000000)
+			var table = (preload("res://scenes/BlackjackTable.gd") if game == "blackjack" else BACT).new()
+			add_child(table)
+			await get_tree().process_frame
+			table.open()
+			for n in range(2):
+				if game == "blackjack":
+					if n: table._pad_next_hand()
+					table._shoe = [9, 9, 8, 6] + table._shoe
+					table._set_stake_and_deal(10000)
+					table._stand()
+					table._resolve_hand()
+				else:
+					if n: table._next_round()
+					table._shoe = [1, 3, 1, 4] + table._shoe
+					table._set_stake(10000)
+					table._add_bet("B")
+					table._deal()
+					table._finish_result()
+					table._finish_result()
+			table._on_exit()
+			table._on_exit()
+			table.queue_free()
+			await get_tree().process_frame
+		else:
+			MetaProgression.record_minigame_play(game, 2)
+		_expect(MetaProgression.title_rounds(game) == 14 and not MetaProgression._check_title_condition(title)
+				and int(MetaProgression.data[key]) == 13, game + " round 14 or mastery")
+		MetaProgression.record_minigame_play(game, 1)
+		_expect(MetaProgression.title_rounds(game) == 15 and MetaProgression._check_title_condition(title)
+				and int(MetaProgression.data[key]) == 14, game + " round 15 or mastery")
+	MetaProgression.data = original
+	MetaProgression.save_meta()
+
 
 func _check_pending_tables() -> void:
 	for path in ["BigWheelGame", "RouletteTable", "DaiSaiTable", "BlackjackTable", "BaccaratTable"]:

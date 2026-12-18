@@ -49,7 +49,7 @@
         "result_text": "When {name} said, \"Dinner is on me,\" Daeun hesitated for a moment. Then she said, \"Nowhere expensive.\"\n\nThey sat by the steamed-up window of a little bunsik shop that served snacks and simple meals. Daeun talked about the nights she couldn't sleep after her shift. {name} listened without interrupting. The bill stayed pinned under a water glass. One bus had already passed."
       },
       {
-        "text": "Ask her to walk for forty minutes, then keep the next obligation",
+        "text": "Ask her to go for a 40-minute walk",
         "result_text": "Daeun closed the bus screen. \"Forty minutes works. I already finished my shopping.\" {name} set an alarm and pointed toward the stream.\n\nWhen it sounded, he stopped without making an excuse. \"I have to end it here today.\"\n\nInstead of saying she was disappointed, Daeun adjusted the handles of her grocery bag. \"Precise, aren't you? Still better than disappearing without a word.\" They parted at the corner where the convenience-store light returned."
       },
       {
@@ -80,45 +80,45 @@
   {
     "id": "arc_daeun_03_fork",
     "title": "Fork in the Road",
-    "description": "At the convenience store before dawn, Daeun got a call from home. Her mother was unwell, and a stable position had opened at a grocery store back home.\n\n\"...I think I may pack up here and go back. Seoul is just too much.\"\n\nShe looked at {name}. She did not ask him to become her reason to stay, or to let her go. Only the unasked question remained in her eyes.\n\nUnder the counter, Daeun folded and unfolded a sheet of paper. By the time {name} could speak, the corner had worn white.",
+    "description": "Before dawn, Daeun laid two sheets of paper on the counter. One was next month’s shift schedule. The other had the name and number of a grocery store in Busan.\n\n“Mom’s been ill. The store across from home has an opening. Day shifts only.”\n\n{name} counted the nights with Daeun’s name on them. Every Saturday and Sunday, too.\n\n“I’m thinking of packing up and moving back.”\n\nShe folded and unfolded a corner of the schedule. “If I stay in Seoul, I’ll still be working at this hour next month.”",
     "choices": [
       {
         "text": "\"Don't go. Let's hold on here, together.\"",
-        "result_text": "She was quiet for a moment, then smiled softly.\n\"...Okay. I'll stay a little longer. But don't leave 'we'll endure it together' as something you only said tonight.\"\n\nDaeun reached beneath the counter and brought out two sheets she had folded and unfolded all night."
+        "result_text": "“How?”\n\nDaeun asked so quickly that {name} opened his mouth and shut it again. He’d only got as far as asking her to stay.\n\n“I want to stay a little longer, too. Will you look at this with me?”\n\nShe turned the schedule over."
       },
       {
         "text": "Say nothing. Let her go",
-        "result_text": "{name} could not open his mouth. He told himself he could not afford to be anchored now.\n\nDaeun smiled faintly, said \"Take care,\" then turned and removed her store badge. Just as the goal felt sharp again, he heard Daeun behind him unfold the sheet she had kept folded."
+        "result_text": "{name} couldn’t bring himself to ask her to stay.\n\nDaeun unclipped her name tag and put it on the counter. “Take care.”\n\nThe doors slid open. He was one step from the street when she called after him.\n\n“Wait.”"
       }
     ]
   },
   {
     "id": "arc_daeun_03_fork_hold_receipt",
-    "title": "The Cost of 'Together'",
-    "description": "One sheet listed a month of Seoul rent, transit, and night shifts. The other showed the first bus home and the terms of the grocery store job.\n\nDaeun pushed the Seoul sheet toward {name}. \"Write down a promise that will still be alive next week, when you're busy. If the plan makes me pay the whole cost of staying, that isn't us enduring it together.\"\n\nThe first commuter bus passed beyond the automatic doors. The words asking her to stay were over. Now he had to write the time and cost those words would occupy.",
+    "title": "This Saturday",
+    "description": "Daeun had written down her rent and fares on the back. She ran the numbers again without the night differential and slid the calculator over to {name}.\n\n“Even one fewer night shift and I’m short this much. I’m not asking you to send me money every month.”\n\nShe checked the buses to Busan on her phone.\n\n“I promised Mom an answer on Saturday evening. What can we do together before then?”",
     "choices": [
       {
-        "text": "Place his housing statement beside hers and write Saturday at two and the costs he will carry",
-        "result_text": "{name} placed his housing statement beside Daeun's table. He circled Saturday at two, then divided the rent and travel time into the parts he would carry.\n\n\"Don't just write half. Write the days you can't come too.\"\n\nDaeun slid him the calculator. They wrote the dates most likely to fail before the easy promises. One sentence about enduring together became a full page of responsibility."
+        "text": "“Let’s meet at two on Saturday and look for a room together.”",
+        "result_text": "“A room for me?”\n\n“Yes. If the rent’s a little lower, you could take a night off.”\n\nDaeun folded the schedule in half and handed it to {name}. Beside the rent figure on the back was a note in tiny writing.\n\n“No basement rooms.”\n\n“Last time it took three days for my laundry to dry.”"
       },
       {
-        "text": "Book two seats on the first bus home and ask to hear her answer again there",
-        "result_text": "Instead of touching the Seoul budget, {name} opened the bus app. \"I shouldn't decide Seoul for you just because I asked you to stay. This weekend I'll go with you and see your mother and the grocery store. I'll hear your answer again there.\"\n\nDaeun did not thank him right away. After a long pause, she wrote both names beside the first Saturday bus. Neither the Seoul sheet nor the hometown sheet was thrown away. Only the hours of that weekend were settled."
+        "text": "“Two seats left on the first bus Saturday. Shall I come with you?”",
+        "result_text": "{name} pointed to two seats side by side. Daeun studied the screen.\n\n“I haven’t told Mom about you yet, {name}.”\n\n“Then let me see you off at the terminal. You’ll have bags to carry.”\n\n“At half past five in the morning?”\n\nWhen {name} set his alarm for four, Daeun smiled. She booked one window seat."
       }
     ]
   },
   {
     "id": "arc_daeun_03_fork_release_receipt",
-    "title": "The Sentence of the One Who Lets Go",
-    "description": "Daeun opened two sheets beside the badge she had removed. Seoul rent and night shifts filled one set of columns; daytime work and hours near her mother filled the other.\n\n\"Don't say you're letting me go for my sake. I lose something if I leave too.\" Daeun turned the pen toward {name}. \"Tell me what you preserve by not asking me to stay. Then this won't be only my choice.\"\n\nThe first bus appeared on the arrival board beyond the glass. Even silence now needed the name of the person who chose it.",
+    "title": "At the Door",
+    "description": "“I’ve been doing all the talking.”\n\n{name} turned around. Daeun had set her name tag on one corner of the schedule.\n\n“Do you want me to go?”\n\nHe was about to say it would be good to live near her mother, good to sleep at night.\n\n“I mean you, {name}. What do you want?”",
     "choices": [
       {
-        "text": "Say, \"Right now, I'm choosing Seoul and the goal over us\"",
-        "result_text": "{name} did not avoid her eyes. \"Right now, I'm choosing Seoul and the goal over us. I won't pretend you're leaving because home is easier.\"\n\nDaeun did not thank him. She crossed his name out of one line on the Seoul budget and folded the sheet for home. Without an excuse, the sentence that remained belonged to both of them."
+        "text": "“There’s still so much I want to do in Seoul.”",
+        "result_text": "“I had a long list, too.”\n\nDaeun fastened the safety pin on the back of her name tag. It clicked shut.\n\n“What did you want to do?”\n\n“I wish you’d asked me sooner.”\n\n{name} stepped aside. As the doors slid shut, his reflection fell across her face."
       },
       {
-        "text": "Do not call it Daeun's choice; write that he did not ask her to stay",
-        "result_text": "On the back of the Seoul sheet, {name} wrote one line. Not 'Daeun is leaving,' but 'I did not ask her to stay.'\n\nDaeun read it and capped the pen. \"That's enough.\"\n\nCold dawn air entered when the automatic doors opened. Daeun promised no next meeting, and {name} did not add another take-care."
+        "text": "“I want to ask you to stay. I don’t know if I can be there for you.”",
+        "result_text": "“That’s what I called you back to hear.”\n\n“Which part?”\n\n“The first part.”\n\nDaeun smiled and slipped her name tag into her pocket. One corner stuck out. She pushed it down with a finger."
       }
     ]
   },
@@ -143,65 +143,65 @@
   },
   {
     "id": "arc_daeun_03b_date",
-    "title": "First Time Out",
-    "description": "She asked: \"Want to go somewhere with me today?\"\n\nFirst time. Daeun, on plans they had actually made.\n\nThey ended up at a nearby tent bar — pojangmacha.\nOne glass of soju. One serving of kimchi pancake.\n\nShe was different away from the counter.\nA little more relaxed. A little more laughing.\n\nHe said \"they should sell triangular kimbap here\" and she burst out laughing.\nA real laugh.",
+    "title": "At the Street Tent",
+    "description": "Daeun got to the street tent first and moved her bag off the next stool. “Here, take this seat.”\n\nAfter their talk at the store, they’d set aside an evening to meet.\n\nThe kimchi pancake arrived. It was a little bigger than the plate.\n\n{name} was about to divide it in half when he broke off a crisp bit from the edge and ate it.\n\nDaeun pointed to the next piece with her chopsticks. “Think that bit’s crisp too?”",
     "choices": [
       {
-        "text": "\"Today's good.\"",
-        "result_text": "Daeun tore off a crisp edge of the pancake and put it on {name}’s plate. “You’ve been picking those out.” When he took a piece from the middle, she laughed."
+        "text": "“I’m glad we came here.”",
+        "result_text": "Daeun put another crisp piece on {name}’s plate. “You’ve been picking out the edges.”"
       },
       {
         "text": "\"Next time I'll take you somewhere better.\"",
-        "result_text": "“I like the pancake here.” Daeun worked the last piece loose with her chopsticks. “Let's get it next time, too.”"
+        "result_text": "“I like it here. Can we have this again next time?” Daeun pried the last piece off the plate with her chopsticks."
       }
     ]
   },
   {
     "id": "arc_daeun_04_morning",
     "title": "The Reason at 3 A.M.",
-    "description": "3 A.M.\n\nA message from Daeun.\n\"You awake? ...Just can't sleep. Not exactly struggling — just.\"\n\n{name} stared at the screen, then looked out the window. Seoul doesn't go dark at 3 A.M.\n\nFor a moment, the figure of three billion won slipped from his mind. Time was always running short.\n\nBut while he looked at this message, he almost knew why he was running.",
+    "description": "As they left the street tent, Daeun called her own number on {name}’s phone. She hung up as soon as the phone in her pocket rang.\n\n“That’s me. Text me when you get home.”\n\nAt three in the morning, Daeun sent him a text.\n\n“Are you up? I finally have a night off and I can’t sleep.”",
     "choices": [
       {
-        "text": "\"I'm up too. Don't worry.\"",
-        "result_text": "They texted for a little while about nothing in particular. Around four in the morning she fell asleep. {name} opened his laptop again. He wanted to make it for her sake, too."
+        "text": "“I’m up too. What were you doing?”",
+        "result_text": "“I washed my blanket. Think it’ll dry by morning?”\n\nWhile {name} checked the forecast, another text came in.\n\n“Now I’m sleepy. And I’ve got nothing to sleep under.”\n\n“Hang on. I’m not supposed to laugh, am I?”\n\n“You already did.”\n\n{name} pulled his own blanket up to his nose."
       },
       {
-        "text": "Send just \"Sleep well\" and open the laptop",
-        "result_text": "Can't afford to waver. Daeun's message stayed open beside the laptop screen."
+        "text": "“I’m about to turn in. Sleep well.”",
+        "result_text": "{name} laid his phone face down and opened his laptop.\n\nHe caught his reflection in the dark screen. He’d just said he was going to bed."
       }
     ]
   },
   {
     "id": "arc_daeun_04b_future",
     "title": "You and Gangnam",
-    "description": "Late. Dozing in a chair in his room, Daeun lifted her head at the sound of {name} clicking at a calculator.\n\nShe watched for a long time, then spoke quietly.\n\"...I get anxious sometimes.\"\n\n{name} looked up, and she kept going.\n\"When you get to Gangnam... what happens to me?\nYou're the reason I stayed here,\nbut I don't know if the person who gets there will still want me.\"\n\nThe fridge motor hummed once and stopped. Neither of them spoke while it ran.\n\n{name} didn't know what to say.\nThere were things that couldn't be said yet — not until the right moment.",
+    "description": "{name} keyed in how much he could put away that month. At that rate, how many years would it take to buy a place in Gangnam?\n\nDaeun pulled her chair a little closer. “Can I ask you something?”\n\nShe rested a hand on the calculator. “You asked me to stay in Seoul. When you get to Gangnam, will you still want me there with you?”\n\nWhen she lifted her hand, the display read zero.\n\n{name} drew his finger back before he could punch the numbers in again.",
     "choices": [
       {
-        "text": "\"Even there, I won't forget who was here. Let's hold on together.\"",
-        "result_text": "Daeun nodded without a word. She caught the end of his sleeve between her fingers, held it a moment, and let go.\n\nThe numbers on the calculator hadn't changed. {name} swallowed the rest of what he'd meant to say. He'd say it in Gangnam, he told himself, and instead of switching the calculator off he pushed it aside."
+        "text": "“Yes. I’d still want you there.”",
+        "result_text": "Daeun took hold of his cuff. The hand {name} had been using to work the calculator slid a little closer to her.\n\nIt was a while before she let go. She ran her palm over the creases in his sleeve until they were gone."
       },
       {
-        "text": "\"When I get to Gangnam I'll treat you better. Bear with it for now.\"",
+        "text": "“I can treat you better once I get to Gangnam. Just bear with me for now.”",
         "result_text": "Daeun smiled. The corners of her mouth went up, but her eyes stayed on the calculator.\n\n\"Okay. I'll bear with it.\"\n\nWhile she got up from the chair and reached for her coat, {name} wished he hadn't added \"for now.\""
       },
       {
-        "text": "\"Honestly I don't know. I need to think about that too.\"",
+        "text": "“Honestly, I don’t know. I need some time to think.”",
         "result_text": "\"...I see.\" Daeun nodded and wound the strap of the bag on the chair back around her finger.\n\n{name} couldn't find the next thing to say. The calculator's digits glowed between them until it switched itself off."
       },
       {
-      "text": "\"Forget Gangnam — I need you here, now. Let's be together.\"",
-        "result_text": "Daeun's eyes widened. The numbers on the calculator stayed still, but their light trembled faintly between them.\n\n\"...Do you mean it?\"\n\"I do. Gangnam will still be there in five years. But you — you're here now.\"\n\nDaeun did not smile right away. She looked at {name}'s hand resting on the calculator and pressed her lips together. Only after touching the reddened corner of one eye with the back of her hand did she nod.\n\n\"Then you don't get to say you weren't sure later.\"\n\"I won't.\"\n\nShe smiled. Neither of them hurried to fill the silence before it was finished.\n\nThat night {name} even forgot to switch off the calculator."
+      "text": "“Daeun, will you go out with me?”",
+        "result_text": "Daeun’s eyes widened.\n\n“You’re asking me now?”\n\nWhen {name} nodded, she bit her lip to keep from laughing.\n\n“I’ve been practicing how to bring this up since yesterday. All by myself.”\n\n“What were you going to say?”\n\n“Will you go out with me?”\n\nThis time {name} answered first. “Yes.” Daeun nodded too. “That’s my answer, too.”"
       }
     ]
   },
   {
     "id": "arc_daeun_regret_draft",
-    "title": "The Text That Never Sent",
-    "description": "Late that night, {name} picked up his phone and opened Daeun's contact.\n\nHe remembered what she'd said as she turned away from the register. \"Take care.\"\n\nHe typed a message. 'How have you been lately? Are you doing okay?'\n\nHis thumb stopped short of Send. He didn't know how she'd feel about hearing from him now.\n\nHe deleted it twice and started again. The third draft was one line: 'How have you been lately?'",
+    "title": "Send",
+    "description": "Before dawn, he found Daeun’s photo again. A message button sat beside it.\n\n“How have you been?”\n\nAs he finished typing, he noticed the caption. She’d already answered him. She was doing well.\n\n{name} paused with his finger over Send.",
     "choices": [
       {
         "text": "Press send",
-        "result_text": "A reply came a while later. “Oh, hi. I'm doing well :)” {name} typed “Me too” and sent it. Her message moved up a line, the little smile still there at the end."
+        "result_text": "A reply came much later.\n\n“It’s right there in the caption :)”\n\n{name} smiled and typed, “So it is.” This time he didn’t press Send."
       },
       {
         "text": "Delete the line",
@@ -212,7 +212,7 @@
   {
     "id": "arc_daeun_ghost",
     "title": "A Glimpse of Her",
-    "description": "Stumbled across it on social media.\n\nA photo Daeun took back in her hometown.\nIn front of the grocery store. Side by side with her mom. One small potted plant. A bright smile.\n\n'Doing just fine :)'\n\n{name} looked at that photo for a long time.\nShe's okay. Somehow the thought only made the hollow feeling worse.\nIt only now fully landed that she was someone nowhere in Seoul anymore.",
+    "description": "Outside the convenience store, he came across a photo Daeun had posted.\n\nShe and her mother stood outside the grocery store in Busan, smiling, a potted plant between them.\n\n“I’m doing well :)”\n\nThe doors slid open. Another clerk greeted a customer.",
     "choices": [
       {
         "text": "Tap like",
@@ -227,48 +227,48 @@
   {
     "id": "arc_daeun_05_together",
     "title": "An Evening Together",
-    "description": "Daeun dropped by often. Always with something in her hands.\nA few eggs. Spinach. Tofu.\n\n{name} would be staring at his laptop screen and she'd reach over and touch the frame of his glasses.\n\"Your eyes are going to give out.\" That had become something they just said.\n\nThey weren't a couple. But just friends didn't quite cover it either. There was something more.\nNeither of them put that line into words.\n\nSomewhere along the way, her being here stopped feeling strange.\n",
+    "description": "Daeun held out a paper bag. Inside were eggs, a bunch of spinach and a block of tofu.\n\nWhile {name} was staring at his laptop screen, an egg rolled into the gap between his wrist and the keyboard.\n\n“Could you catch that for me?”\n\nStartled, he stopped it with his hand. Daeun laughed. “So that’s what it takes to get you to look at me.”\n\nStill holding the egg, {name} moved over to make room for her.",
     "choices": [
       {
-        "text": "Decide to just cook something together tonight",
-        "result_text": "They dug through the fridge together. Nothing decent to work with, but that kind of evening wasn't bad."
+        "text": "“Let’s cook together tonight. I’ll make the stew.”",
+        "result_text": "While {name} cut the tofu, Daeun rinsed the spinach.\n\nWhen the stew came to a boil, she tasted the broth and added a little water. He tried it and added some more.\n\n“Can the two of us finish all this?”\n\nThe pot had been less than half full. Now the broth lapped at the rim."
       },
       {
-        "text": "\"I still can't give you much yet — is that okay?\"",
-        "result_text": "Daeun paused for a moment. \"I'm not asking for that.\"\nThe words were plain. Something still unnamed sat quietly between them."
+        "text": "“You do so much for me. Do you mind that I do so little for you?”",
+        "result_text": "“Then can I ask you a favor?”\n\nDaeun held out the handles of the paper bag.\n\n“Come shopping with me next time. These hurt my fingers.”\n\nThere were red marks on her fingers. {name} slipped his fingers through the handles."
       }
     ],
     "description_if_known": {
-      "daeun_romance_started": "Daeun practically lives here now. She brings something every time.\nA few eggs, spinach, tofu. One shelf of the fridge became hers without either of them deciding it.\n\nWhen {name} stares at his laptop screen, she reaches from behind and taps his glasses.\n\"You'll ruin your eyes.\" He's used to it now.\n\nPerhaps it was being here with the person he loved. The tiny room never felt tiny.\nAt some point her being here became a given. Her toothbrush stood in the cup by the sink too."
+      "daeun_romance_started": "Daeun unpacked the eggs, a bunch of spinach and a block of tofu.\n\n{name} was staring at his laptop screen when something cold touched the back of his hand.\n\n“It’s an egg. Did I startle you?”\n\nDaeun laughed and set the egg down. {name} took her hand.\n\n“Your hand’s even colder.”\n\n“In that case, this one too.”\n\nShe held out her free hand."
     }
   },
   {
     "id": "arc_daeun_05_breaking",
     "title": "The End of Waiting",
-    "description": "A message from Daeun.\n\"Can we talk for a bit?\"\n\nA side table at a pojangmacha. Two shots of soju.\n\n\"I've been thinking about it for a long time. It's not that you're a bad person —\nbut I have my own life too. I don't want waiting to become my life.\"\n\n{name} had things to say. Things he should have said.\nIt felt too late for them now.",
+    "description": "Daeun texted him. “Can we talk for a minute?”\n\nWhen he got to the street stall, she was sitting by the entrance with her coat still on.\n\n“You told me to bear with you. On my way home I tried to work out how many more years I’d be on nights. I’m done waiting.”\n\n{name} opened his mouth. He’d almost asked her to give him a little more time.",
     "choices": [
       {
-        "text": "\"I'm sorry. You're right.\" Accept it.",
-        "result_text": "She stood up. \"I hope things work out for you. I mean that.\"\nIt sounded like the truth. That made it worse.\n\n{name} sat there for a long time after she left.\nThe words 'just wait a little longer' — this was where they led."
+        "text": "“I’m sorry I asked you to wait.”",
+        "result_text": "Daeun stood up. “I hope things work out for you. I really do.”\n\nThere wasn’t a mark on the rim of the glass she’d left behind. {name} refilled his own glass."
       },
       {
-        "text": "\"Even now — I can change.\" Try to hold on.",
-        "result_text": "She looked at {name} for a moment.\n\"It's not about you changing. I chose to wait too. I'm just tired of it.\"\n\nThat was the more honest answer.\n{name} couldn't find a word to say."
+        "text": "“I’ll change. Please give me one more chance.”",
+        "result_text": "“How long do I wait this time? Do I have to set the deadline for you, too?”\n\n{name} couldn’t answer. Daeun got up, lifted the flap of the tent and walked out."
       }
     ]
   },
   {
     "id": "arc_daeun_05_uncertain",
     "title": "The In-Between Distance",
-    "description": "They'd been seeing each other less.\nNo clear starting point for when.\nNo plans made. No avoidance either.\nJust — both getting busy.\n\nToday he ran into her on the street.\n\"Oh, hey.\" A long silence after that.\n\nThey never officially ended things, so things never ended.\nThey never tried to continue, so things never continued.",
+    "description": "It had been nearly two weeks since {name} asked for time to think. Daeun hadn’t pressed him for an answer. He still hadn’t given her one.\n\nDaeun stopped when they ran into each other on the street. “Hi.” {name} bowed his head in greeting.\n\nThey stood in the middle of the sidewalk long after they’d said hello.",
     "choices": [
       {
-        "text": "\"Where does this leave us?\" Ask her directly.",
-        "result_text": "She thought for a while. Then: \"...I don't know. Me neither.\"\n\nBoth of them not knowing — that was itself a kind of answer.\nAfter that day, neither reached out."
+        "text": "“Are you still waiting for my answer about the other night?”",
+        "result_text": "“Now I don’t know either.”\n\nDaeun walked past him. Standing there, {name} heard his own words from that night."
       },
       {
-        "text": "\"You doing okay?\" Let it pass.",
-        "result_text": "\"Yeah, doing fine.\"\nAnd they each went their separate way.\n\nHe didn't look back. More accurately — he didn't have the nerve to.\nThe silence from that night of 'I'm not sure' —\nit ended like this."
+        "text": "“Have you been well?”",
+        "result_text": "“Yes, I’m doing fine.”\n\nThey both stepped aside in the same direction. Daeun smiled first and stepped the other way. {name} even thanked her as he walked past."
       }
     ]
   }

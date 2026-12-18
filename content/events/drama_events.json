@@ -1111,7 +1111,7 @@
           "mental": -4,
           "tint": 0
         },
-        "result_text": "언제 자기 차례가 될지 몰랐다. 그날 밤 {name}은 오래 닫아 둔 이력서 파일을 열었다."
+        "result_text": "집에 와서 이력서를 열었다. 지금 다니는 회사 이름이 아직 경력란에 없었다."
       },
       {
         "text": "떠난 동료들에게 연락한다",
@@ -1576,7 +1576,7 @@
   {
     "id": "drama_addiction_mirror",
     "title": "거울",
-    "background": "goshiwon_room",
+    "background": "current_housing",
     "portrait": "player_tired",
     "category": "health",
     "rarity": "uncommon",

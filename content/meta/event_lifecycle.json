@@ -4,18 +4,18 @@
   "baseline_commit": "3b275a913053412a3e2ff52fc9588d71d3a9bb37",
   "hash_semantics": "sha256(UTF-8 sorted unique IDs joined by LF with one trailing LF)",
   "counts": {
-    "packaged_events": 1860,
-    "shipping_events": 1790,
-    "author_only_events": 70,
-    "tagged_author_only_events": 61,
-    "ledger_only_author_only_events": 9
+    "packaged_events": 1861,
+    "shipping_events": 1796,
+    "author_only_events": 65,
+    "tagged_author_only_events": 60,
+    "ledger_only_author_only_events": 5
   },
   "sha256": {
-    "packaged_event_ids": "cb81699c68beb215e25d082c2076b08ea45e891503f903e41d7c0e1884d46482",
-    "shipping_event_ids": "339bb31c9d4a7794bef809129fde9a5c7d8364a21a346d8745e6bcd3ef8b8737",
-    "author_only_event_ids": "d3580971b9cd3452ab2170e2fb1779b1ce576939692f57bc53a6254f905006e1",
-    "tagged_author_only_event_ids": "fecfdc20f5a4cf5da65cebb20d370dffa196599ecbbb8a30b9dd05facc647dfc",
-    "ledger_only_author_only_event_ids": "48249bce24242b990b64e0c66f8b3d79867c5eb0db8e029a12c7470e88d7a3f3"
+    "packaged_event_ids": "8b5dbeb7d25620defc8b9b9d6bf495c753188c4fd848c4dbd501a89f9974542f",
+    "shipping_event_ids": "e4bbf2f0c673423f16355d97e2716210f75b7fb030a92363b8f4c91ced253de8",
+    "author_only_event_ids": "7a1d36452f07827010e718064ea23f19bcf0337ae4b8f30050128618ad865735",
+    "tagged_author_only_event_ids": "18562bc32cd42dbe3dfd0bf60a89ff4f9a56091700466e4cefac20f61595e77e",
+    "ledger_only_author_only_event_ids": "d2f8edc1617ebdfdd56c8fe15d843450415039570793e7094d37c7d7f56b4199"
   },
   "contract": {
     "weight": 0,
@@ -29,12 +29,8 @@
       "review_after": "ORDER-841",
       "measurement": "jiyeon_year5_ingress",
       "event_ids": [
-        "arc_y4_bill_night_jiyeon",
         "arc_y4_body_witness_jiyeon",
-        "arc_y4_borrowed_name_jiyeon",
-        "arc_y4_family_partner_collision_jiyeon",
-        "arc_y4_three_promises_jiyeon_and_deal",
-        "arc_y4_year_close_jiyeon"
+        "arc_y4_three_promises_jiyeon_and_deal"
       ]
     },
     "activation_requirements": [
@@ -67,12 +63,8 @@
     "arc_y3_relationship_departure_unattached",
     "arc_y3_truth_heard_by_hyunsu",
     "arc_y3_truth_unproven",
-    "arc_y4_bill_night_jiyeon",
     "arc_y4_body_witness_jiyeon",
-    "arc_y4_borrowed_name_jiyeon",
-    "arc_y4_family_partner_collision_jiyeon",
     "arc_y4_three_promises_jiyeon_and_deal",
-    "arc_y4_year_close_jiyeon",
     "arc_y5_after_goal_hyunsu_career",
     "arc_y5_career_reviewer_receipt_minseo",
     "arc_y5_contract_not_executed_notice",
@@ -85,7 +77,6 @@
     "arc_y5_final_offer_career_boss",
     "arc_y5_final_week_hyunsu_career_outbound",
     "arc_y5_final_week_hyunsu_outbound",
-    "arc_y5_final_week_jiyeon_outbound",
     "arc_y5_final_week_startup_after_acquisition",
     "arc_y5_key_and_remaining_person_jiyeon",
     "arc_y5_minseo_goal_cost_career",

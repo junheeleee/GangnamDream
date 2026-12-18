@@ -13,12 +13,14 @@ func _ready() -> void:
 	await get_tree().process_frame
 	_check_content()
 	_check_save_migration()
+	_check_invitation_saves()
+	_check_wedding_news()
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("DAEUN_MARRIED_MEANING_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("DAEUN_MARRIED_MEANING_CHECK_OK content=3 migration=4")
+	print("DAEUN_MARRIED_MEANING_CHECK_OK content=3 migration=4 timing=departure+photo+memory invitations=13")
 	get_tree().quit(0)
 
 
@@ -77,3 +79,91 @@ func _check_save_migration() -> void:
 		"daeun_married": true})
 	_expect(bool(underway.get("daeun_married", false)),
 		"a save already inside the married arc was cut mid-chain")
+
+func _check_wedding_news() -> void:
+	const VISITS := preload("res://systems/StoryVisits.gd")
+	const FACTS := preload("res://systems/StoryFacts.gd")
+	const FLOW := preload("res://systems/FullStoryFlow.gd")
+	# Only one branch receives the message. The others depend on the last
+	# encounter, without a fictional text or an inferred date of departure.
+	for row in [
+			["daeun_let_her_go", "arc_daeun_ghost", 86],
+			["daeun_let_drift", "arc_daeun_05_uncertain", 92],
+			["daeun_breakup_begged", "arc_daeun_05_breaking", 92],
+			["daeun_breakup_accepted", "arc_daeun_05_breaking", 93]]:
+		GameState.start_new_game()
+		GameState.flags[row[0]] = true
+		FACTS.record(GameState.story_facts, row[1], 0, row[2])
+		_expect(not VISITS.daeun_photo_ready(row[2] + 23) and VISITS.daeun_photo_ready(row[2] + 24),
+				"photo date after " + row[0])
+
+	GameState.deferred_events = [{"event_id": VISITS.DA_MOVE, "trigger_turn": 102}]
+	_expect(not VISITS.daeun_photo_ready(120), "photo overtook a pending text")
+	GameState.deferred_events.clear()
+	FACTS.record(GameState.story_facts, VISITS.DA_MOVE, 0, 108)
+	_expect(not VISITS.daeun_photo_ready(131) and VISITS.daeun_photo_ready(132),
+			"photo counted from the reservation, not the delayed text")
+	FACTS.record(GameState.story_facts, VISITS.DA_PHOTO, 1, 132)
+	GameState.flags["arc_daeun_year3_apart_seen"] = true
+	GameState.turn = 143
+	_expect(not EventManager.deferred_event_is_eligible(VISITS.DA_PHOTO_ECHO), "early photo memory")
+	GameState.turn = 144
+	_expect(EventManager.deferred_event_is_eligible(VISITS.DA_PHOTO_ECHO), "lost photo memory")
+	FACTS.record(GameState.story_facts, VISITS.DA_PHOTO_ECHO, 1, 144)
+	_expect(not EventManager.deferred_event_is_eligible(VISITS.DA_PHOTO_ECHO), "duplicate photo memory")
+
+	for first in [VISITS.DA_STORE_MEMORY, VISITS.DA_CROSSING]:
+		var next: String = VISITS.DA_CROSSING if first == VISITS.DA_STORE_MEMORY else VISITS.DA_STORE_MEMORY
+		GameState.start_new_game()
+		GameState.flags[first + "_seen"] = true
+		FACTS.record(GameState.story_facts, first, 1, 194)
+		_expect(not VISITS.daeun_recall_ready(next, 201) and VISITS.daeun_recall_ready(next, 202),
+				"fifth-year memories collided or one disappeared after " + first)
+	GameState.start_new_game()
+	GameState.flags["daeun_breakup_accepted"] = true
+	_expect(not VISITS.daeun_photo_ready(120) and VISITS.daeun_photo_ready(121), "undated legacy flags")
+	GameState.flags[FLOW.STATE_KEY] = {"read_receipts": {"103": [
+			{"event_id": VISITS.DA_MOVE, "turn": 103, "choice_index": 0}]}}
+	var before := GameState.story_facts.duplicate(true)
+	_expect(not VISITS.daeun_photo_ready(126) and VISITS.daeun_photo_ready(127),
+			"old message receipt lost")
+	_expect(GameState.story_facts == before, "preview invented a date in an older save")
+
+
+func _check_invitation_saves() -> void:
+	GameState.start_new_game()
+	GameState.turn = 168
+	GameState.apply_cast_effect("daeun", {"met": true, "stage": "close", "affinity": 63})
+	GameState.flags["daeun_romance_started"] = true
+	var records := preload("res://systems/StoryFacts.gd")
+	records.record(GameState.story_facts, "arc_daeun_04b_future", 3, 90)
+	records.record(GameState.story_facts, "arc_daeun_year4_together", 0, 162)
+	var base: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize()))
+	for scenario in ["dating", "engaged", "unknown", "friend", "declined", "earlier",
+			"bad_index", "future", "blocked", "divorce", "other", "conflict", "absent"]:
+		var slot := base.duplicate(true)
+		var rows: Dictionary = slot.story_facts.scenes
+		match scenario:
+			"engaged":
+				slot.flags.erase("daeun_romance_started")
+				slot.flags.daeun_married = true
+				slot.flags.arc_daeun_proposal_seen = true
+				records.record(slot.story_facts, "arc_daeun_proposal_answer", 0, 150)
+			"unknown": slot.erase("story_facts")
+			"friend": rows.arc_daeun_04b_future.choice = 0
+			"declined": rows.arc_daeun_year4_together.choice = 1
+			"earlier": rows.arc_daeun_year4_together.last_week = 82
+			"bad_index": rows.arc_daeun_04b_future.choice = 3.5
+			"future": rows.arc_daeun_year4_together.last_week = 170
+			"blocked": slot.flags.daeun_romance_blocked = true
+			"divorce": slot.flags.daeun_divorced = true
+			"other": slot.cast.jiyeon.stage = "lover"
+			"conflict": slot.flags.jiyeon_romance_started = true
+			"absent": slot.cast.daeun.met = false
+		var wanted := "lover" if scenario in ["dating", "engaged"] else "close"
+		GameState.load_from_dict(slot)
+		_expect(slot.cast.daeun.stage == "close", "changed input slot " + scenario)
+		_expect(GameState.get_cast_stage("daeun") == wanted and GameState.get_cast_affinity("daeun") == 63,
+			"bad restored invitation " + scenario)
+		GameState.load_from_dict(GameState.serialize().duplicate(true))
+		_expect(GameState.get_cast_stage("daeun") == wanted, "unstable reload " + scenario)

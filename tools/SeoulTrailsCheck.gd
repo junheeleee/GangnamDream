@@ -98,7 +98,7 @@ func _all_scenes(v: SCREEN, person: String) -> void:
 			v.skipped=false
 			v.game=TRAIL.new(person,200,i,1-arm)
 			_solve_trail(v.game)
-			v._open_print(TRAIL.read(person,i,1-arm,200),false,true)
+			v._open_print(TRAIL.read(person,i,1-arm,200),SCREEN.PrintSource.NEW)
 			v.info.text=TRAIL.t("framed")
 			v.info.show()
 			await _show(v,"both")
@@ -115,6 +115,24 @@ func _browse_trails(person: String) -> void:
 		_pick(193,SV.RETURN,0)
 	elif person!="": GameState.flags.daeun_romance_started=true
 	var room:=_room(200)
+	if person=="daeun":
+		await get_tree().process_frame
+		room.items.titles.grab_focus()
+		await _tap_pad(JOY_BUTTON_A)
+		var book:=room.get_node_or_null("TitleBook") as ROOM.TITLE_BOOK
+		_expect(is_instance_valid(book) and book.visible,"room to title book")
+		if is_instance_valid(book):
+			# Start on All even if the fixture has earned titles this run.
+			if book.tab!=0: await _tap_pad(JOY_BUTTON_LEFT_SHOULDER)
+			await _tap_pad(JOY_BUTTON_DPAD_DOWN)
+			_expect(book.tab==0 and book.index==1,"one title per press")
+			await _tap_pad(JOY_BUTTON_DPAD_RIGHT)
+			_expect(book.group==1 and book.index==0,"title category")
+			await _tap_pad(JOY_BUTTON_RIGHT_SHOULDER)
+			_expect(book.tab==1 and book.group==0,"title tab")
+			await _tap_pad(JOY_BUTTON_B)
+			await get_tree().process_frame
+			_expect(not room.has_node("TitleBook") and room.items.titles.has_focus(),"title return focus")
 	room.items.walk.pressed.emit()
 	var guide:=room.trip
 	if person=="daeun":
@@ -162,6 +180,7 @@ func _browse_trails(person: String) -> void:
 		_expect(v.page=="print" and not v.items.has("pin"),"same month")
 		v.items.again.pressed.emit()
 		v.items.skip.pressed.emit()
+		_expect(v.column.find_children("*","TextureRect",true,false).is_empty(),"live companion on a same-month replay")
 		_expect(TRAIL.epilogue(person)=="" and GameState.money==cash and GameState.turn==201,"no farming")
 		room.queue_free()
 		await get_tree().process_frame
@@ -173,6 +192,15 @@ func _browse_trails(person: String) -> void:
 		v.items.invite.pressed.emit()
 		v.items.r3.pressed.emit()
 		_expect(v.items.arm0.has_focus(),"default alternative")
+		# W200 is February. Replaying that Han River puzzle in March
+		# still shows winter, without a second performance by today's visitor.
+		v.items.arm1.pressed.emit()
+		_expect(v.column.get_child(0).text.begins_with(BOOK.date(200)) and BGMPlayer._current_season_key=="winter","new season on old puzzle")
+		v.items.skip.pressed.emit()
+		_expect(v.current.week==200 and v.column.find_children("*","TextureRect",true,false).is_empty(),"live companion on old print")
+		v.back()
+		v.items.r3.pressed.emit()
+		_expect(v.items.arm0.has_focus() and v.column.get_child(0).text.begins_with(BOOK.date(204)),"live month after practice")
 		await _show(room,"revisit" if person=="daeun" else "other")
 		v.items.arm0.pressed.emit()
 		for j in v.game.tiles.size():
@@ -180,6 +208,7 @@ func _browse_trails(person: String) -> void:
 				v.items["cell"+str(j)].pressed.emit()
 				v.items["cell"+str(v.game.tiles.find(j))].pressed.emit()
 		_expect(v.page=="print" and v.was_best and v.items.has("pin"),"two complete")
+		_expect(v.current.week==204 and not v.column.find_children("*","TextureRect",true,false).is_empty(),"lost live companion")
 		v.items.pin.pressed.emit()
 		await _show(room,"frame" if person=="daeun" else "result")
 		var parent:=VBoxContainer.new()

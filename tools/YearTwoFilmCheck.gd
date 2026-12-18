@@ -15,13 +15,14 @@ func _ready() -> void:
 	_check_jiyeon_door()
 	_check_legacy_phone_exchange()
 	_check_hospital()
+	_check_daeun_saturday()
 	_check_localized()
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("YEAR_TWO_FILM_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("YEAR_TWO_FILM_CHECK_OK sangchul=3 cost=3 none=1 jiyeon=4 hospital=4 localized=32 legacy_phone=2")
+	print("YEAR_TWO_FILM_CHECK_OK sangchul=3 cost=3 none=1 jiyeon=4 hospital=4 localized=32 legacy_phone=2 daeun=90")
 	get_tree().quit(0)
 
 
@@ -145,6 +146,67 @@ func _check_hospital() -> void:
 	var visit: Dictionary = DataRegistry.find_event("arc_father_04_visit")
 	if not (visit.get("description_if_known", {}) as Dictionary).has("y2_hospital_weekend_visited"):
 		_fail("W96 visit does not read the Saturday visit")
+
+
+func _check_daeun_saturday() -> void:
+	const WORDS := preload("res://systems/YearTwoChoices.gd")
+	const REGULAR := "arc_daeun_02_regular"
+	const GHOST := "arc_daeun_ghost"
+	const MORNING := "arc_daeun_04_morning"
+	var story: Node = load("res://scenes/StoryMode.gd").new()
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		_fresh()
+		LocaleManager.language = lang
+		DataRegistry.reload()
+		GameState.turn = 86
+		var state: Dictionary = GameState.flags[FLOW.STATE_KEY]
+		var meal: Dictionary = DataRegistry.find_event(WORDS.DINNER_DATE)
+		var base := str(meal.description).split("\n\n")
+		if base.size() != 5:
+			_fail("date source changed in " + lang)
+			continue
+		for saturday in [0, 1]:
+			for earlier in [0, 1, 2, 3]:
+				state.read_receipts = {}
+				_receipt(34, REGULAR, earlier)
+				_receipt(85, WORDS.HOLD, saturday)
+				var expected := base.duplicate()
+				expected[1] = WORDS.line("daeun_saturday_room" if saturday == 0 else "daeun_saturday_bus")
+				if earlier < 2:
+					expected[2] = WORDS.line("daeun_supper" if earlier == 0 else "daeun_walk")
+				_expect_opening(story, meal, "\n\n".join(expected))
+			state.read_receipts = {}
+			_receipt(85, WORDS.RELEASE, saturday)
+			var photo: Dictionary = DataRegistry.find_event(GHOST)
+			var notice := str(photo.description).split("\n\n")
+			notice.insert(3, WORDS.line("daeun_left_seoul" if saturday == 0 else "daeun_left_first"))
+			_expect_opening(story, photo, "\n\n".join(notice))
+			_receipt(85, WORDS.HOLD, saturday)
+			_expect_opening(story, photo, photo.description)
+			_expect_opening(story, meal, meal.description)
+		state.read_receipts = {}
+		GameState.flags["arc_daeun_fork_receipt_seen"] = true
+		GameState.story_facts["scenes"] = {WORDS.HOLD: {"last_week": 85, "choice": null}}
+		_expect_opening(story, meal, meal.description)
+		GameState.story_facts.scenes[WORDS.HOLD].choice = 1.0
+		var legacy := base.duplicate()
+		legacy[1] = WORDS.line("daeun_saturday_bus")
+		_expect_opening(story, meal, "\n\n".join(legacy))
+		GameState.turn = 88
+		var text: Dictionary = DataRegistry.find_event(MORNING)
+		_expect_opening(story, text, "\n\n".join(str(text.description).split("\n\n").slice(2)))
+		_receipt(86, WORDS.DINNER_DATE, 0)
+		_expect_opening(story, text, text.description)
+	story.free()
+	_fresh()
+
+
+func _expect_opening(story: Node, event: Dictionary, raw: String) -> void:
+	story.set("_current", event)
+	var before: Dictionary = GameState.serialize().duplicate(true)
+	var actual: String = story.call("_resolved_story_description", event)
+	if actual != story.call("_fmt", raw) or before != GameState.serialize():
+		_fail("%s %s changed state or mismatched opening: %s" % [LocaleManager.language, event.id, actual])
 
 
 func _check_localized() -> void:

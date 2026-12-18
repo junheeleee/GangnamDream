@@ -2955,7 +2955,7 @@
       "paths": ["assets/event_visual_contracts.json", "autoloads/BGMPlayer.gd", "autoloads/GameState.gd", "autoloads/ImageRegistry.gd", "content/events/**", "content/events_en/**", "content/meta/exposed_event_state_contracts.json", "content/meta/release_content_inventory.json", "content/meta/story_map.json", "content/meta/story_rules.json", "docs/human_gates.json", "scenes/MainGame.gd", "tools/audit.py", "tools/chapter5_human_reject_audit.py"]
     },
     {
-      "tool": "tools/peak_scene_chain_audit.py",
+      "tool": "tools/peak_scene_chain_audit.py --strict",
       "why": "정점 장면 체인·종막 기능/사실/변형 의미와 허위 계약·회복 차단; 패널 수는 관측값",
       "paths": [
         "content/events/**",
@@ -3212,6 +3212,7 @@
         "tools/fixtures/minutes_digits_previous_fields.json",
         "tools/fixtures/geunyeo_names_previous_fields.json",
         "tools/fixtures/consistency_y1_previous_fields.json",
+        "tools/fixtures/sangchul_first_conversation_previous_fields.json",
         "content/meta/demo_localization_scope.json",
         "content/meta/demo_core_loop_v2.json",
         "content/meta/narrative_spine.json",
@@ -3241,6 +3242,11 @@
         "tools/ja_translation_audit.py",
         "tools/zh_translation_audit.py"
       ]
+    },
+    {
+      "tool": "tools/new_scene_korean_audit.py --self-test",
+      "why": "새 사건·엔딩·한국어 원고에만 표현 다섯 가지를 경고한다",
+      "paths": ["tools/new_scene_korean_audit.py", "content/events/**", "content/endings.json", "locale/*.json"]
     },
     {
       "tool": "tools/demo_prose_style_audit.py --self-test",
@@ -4991,7 +4997,8 @@
       "success_marker": "AFTER_CHOICE_OK",
       "why": "승계 후 실제 선택, 사별, 재취업, 인계, 후일담의 일치",
       "paths": [
-        "systems/AfterChoice.gd*", "systems/FourthYear.gd*", "locale/fourth_year.json", "locale/after_choice.json", "systems/CareerYears.gd",
+        "systems/AfterChoice.gd*", "systems/FourthYear.gd*", "locale/fourth_year.json", "systems/LifeThreads.gd*", "locale/life_threads.json",
+        "systems/ReturnVisit.gd*", "locale/return_visit.json", "systems/LateChoices.gd*", "locale/late_choices.json", "systems/Sunday.gd*", "locale/sunday.json", "systems/FifthPromises.gd*", "locale/fifth_promises.json", "systems/YearFiveChoices.gd", "locale/after_choice.json", "systems/CareerYears.gd",
         "systems/LifeReview.gd", "scenes/MainGame.gd", "scenes/StoryMode.gd",
         "tools/AfterChoiceCheck.*"
       ]
@@ -5003,12 +5010,13 @@
       "success_marker": "LIFE_REVIEW_OK",
       "why": "다섯 해의 선택, 부친·발령·교제 간격과 생활·손익 복원",
       "paths": [
-        "systems/LifeReview.gd", "systems/LifeDecisions.gd", "locale/life_review.json",
-        "systems/FourthYear.gd*", "locale/fourth_year.json",
+        "systems/LifeReview.gd", "systems/LifeDecisions.gd", "locale/life_review.json", "assets/shaders/ending_caption_scrim.gdshader",
+        "systems/FourthYear.gd*", "locale/fourth_year.json", "systems/LifeThreads.gd*", "locale/life_threads.json",
+        "systems/ReturnVisit.gd*", "locale/return_visit.json", "systems/LateChoices.gd*", "locale/late_choices.json", "systems/Sunday.gd*", "locale/sunday.json", "systems/FifthPromises.gd*", "locale/fifth_promises.json", "systems/YearFiveChoices.gd",
         "systems/LifePaths.gd", "locale/life_paths.json",
         "scenes/ui/JanuaryReceipt.gd", "scenes/ui/Evening*.gd", "assets/shaders/evening_eyewear.gdshader", "assets/shaders/evening_eyewear.gdshader.uid", "scenes/ui/Seoul*.gd", "systems/Seoul*.gd", "locale/seoul*.json", "systems/Evening*.gd", "locale/evening.json",
         "systems/LivingBudget.gd", "scenes/ui/FreeActivities.gd", "scenes/MainGame.gd",
-        "scenes/fx/DaeunAfterCredits.gd*", "systems/LifePrints.gd", "assets/cg/life/daeun_rain.png*", "assets/cg/life/daeun_sleeve.png*",
+        "scenes/fx/DaeunAfterCredits.gd*", "systems/LifePrints.gd", "assets/cg/life/sunday.png*", "assets/cg/life/daeun_rain.png*", "assets/cg/life/daeun_sleeve.png*",
         "autoloads/GameState.gd", "tools/LifeReviewCheck.*"
       ]
     },

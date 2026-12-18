@@ -321,6 +321,7 @@ func _check_club() -> void:
 	var club: Control = CLUB.new()
 	add_child(club)
 	await get_tree().process_frame
+	_expect(club.get("_faces") == null, "regular portraits loaded before table entry")
 	club.open()
 	await get_tree().process_frame
 	_expect(bool(club.get("_debt_scene_open")), "the stairs scene does not open")
@@ -329,6 +330,13 @@ func _check_club() -> void:
 	_expect(REG.is_gone(GameState.flags, "yoon_boss"), "Boss Yoon still comes after the stairs")
 	var seated: Array = club.get("_seated")
 	_expect(seated.size() == 2 and not seated.has("yoon_boss"), "the table still seats Boss Yoon")
+	for rid in seated:
+		var face := club.find_child("Face_" + str(rid), true, false) as TextureRect
+		var sheet := face.texture as AtlasTexture if face != null else null
+		_expect(sheet != null and sheet.atlas != null and sheet.atlas == club.get("_faces")
+			and sheet.atlas.resource_path == "res://assets/ui/holdem_regulars.png"
+			and sheet.region.position == Vector2(REG.ids().find(rid) * 443 + 3, 0),
+			"missing or wrong portrait for " + str(rid))
 	var preview := club.find_child("SeatedRegularNotes", true, false) as Label
 	_expect(preview != null and preview.is_visible_in_tree(), "earned tells are missing before the buy-in")
 	if preview != null:
@@ -348,6 +356,7 @@ func _check_club() -> void:
 	legacy.open()
 	await get_tree().process_frame
 	_expect((legacy.get("_seated") as Array).is_empty(), "outside a full run regulars sit")
+	_expect(legacy.get("_faces") == null, "strangers loaded regular portraits")
 	_expect(str(legacy.call("_opp_name", 0)) == LocaleManager.ui("조용한 남자", "Quiet Man"),
 		"outside a full run the old strangers are gone")
 	legacy.queue_free()

@@ -27,7 +27,7 @@ HOVER_FOCUS_ONLY = re.compile(
 ACTIVITIES = {
     "ChapterStoryCheck": ("CHAPTER_STORY_TEST failures=0", ("WorkShift", "ServiceShift")),
     "DispatchCrewCheck": ("DISPATCH_CREW_OK", ("DispatchBoard",)),
-    "SeoulTrailsCheck": ("TRAIL_CHECK_OK", ("EveningRoom", "SeoulGuide", "SeoulTrailView")),
+    "SeoulTrailsCheck": ("TRAIL_CHECK_OK", ("EveningRoom", "SeoulGuide", "SeoulTrailView", "TitleBook")),
     "SeoulDateCheck": ("DATE_CHECK_OK", ("SeoulDateView",)),
     "SeoulLocalsCheck": ("LOCALS_CHECK_OK", ("SeoulAlley",)),
     "SeoulFairCheck": ("FAIR_CHECK_OK", ("SeoulFair",)),
