@@ -156,8 +156,8 @@ CONTRACTS: dict[str, dict[str, Any]] = {
     },
     "arc_jiyeon_narrow_room_2": {
         "file": "arc_romance_specials.json",
-        "required": ["오늘은 뭐가 거짓이었어요?"],
-        "forbidden": ["오늘은 뭐가 거짓이었어?"],
+        "required": ["집에서 무슨 일 있었어요?"],
+        "forbidden": ["집에서 무슨 일 있었어?"],
     },
     "arc_jiyeon_narrow_room_decision": {
         "file": "arc_romance_specials.json",

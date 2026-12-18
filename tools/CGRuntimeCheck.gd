@@ -136,8 +136,27 @@ func _check_story_mode_cg() -> void:
 		"arc_season_snow_daeun", "convenience_first_snow_exterior", "daeun_first_snow")
 	await _check_story_event_prelude_visual(
 		"arc_season_snow_jiyeon", "jiyeon_sedan_first_snow", "jiyeon_first_snow")
+	await _check_moved_home_surfaces()
 	_check_all_story_cg_contracts()
 	_check_romance_visual_manifest()
+
+func _check_moved_home_surfaces() -> void:
+	var previous_home: String = GameState.housing
+	var previous_flags: Dictionary = GameState.flags
+	GameState.flags = {"jiyeon_romance_started": true}
+	for home in ["oneroom", "villa", "apartment"]:
+		GameState.housing = home
+		var room := "gangnam_apartment" if home == "apartment" else "apartment"
+		for id in ALLOWED_STORY_CG_CONTINUITY["cg_romance_narrow_room_jiyeon"]:
+			await _check_story_event_prelude_visual(id, room, "jiyeon_narrow_room")
+		for id in ["arc_jiyeon_narrow_room_1", "drama_addiction_mirror", "callback_midpoint_steady_echo",
+				"callback_asked_hyunsu_plan_echo", "callback_shared_doubt_echo", "callback_hyunsu_comforted_echo"]:
+			await _check_story_event_paragraph_backgrounds(id, [room])
+	GameState.flags = {"arc_daeun_wedding_day_seen": true}
+	await _check_story_event_paragraph_backgrounds("callback_midpoint_steady_echo", ["daeun_newlywed_home"])
+	GameState.flags = previous_flags
+	GameState.housing = previous_home
+
 
 func _check_story_event_cg(event_id: String, cg_id: String) -> void:
 	var expected_path := ImageRegistry.get_cg(cg_id)

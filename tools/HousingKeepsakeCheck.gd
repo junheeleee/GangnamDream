@@ -9,6 +9,7 @@ var _original_language := "ko"
 
 func _ready() -> void:
 	_original_language = LocaleManager.language
+	_check_deposit_transfers()
 	_check_keep_path()
 	_check_leave_path()
 	LocaleManager.language = _original_language
@@ -20,6 +21,37 @@ func _ready() -> void:
 		return
 	print("HOUSING_KEEPSAKE_CHECK_OK oldest=1 keep=1 leave=1 localized=2 silence=1 route_delta=0")
 	get_tree().quit(0)
+
+func _check_deposit_transfers() -> void:
+	const PATHS := preload("res://systems/LifePaths.gd")
+	const FLOW := preload("res://systems/FullStoryFlow.gd")
+	_start_affordable_run()
+	GameState.flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
+	for step in [
+		[53, "oneroom", 5_000_000, 1_100_000],
+		[61, "villa", 25_000_000, 900_000],
+		[69, "apartment", 70_000_000, 1_300_000],
+	]:
+		GameState.turn = step[0]
+		var cash := int(GameState.money)
+		var net := int(GameState.get_total_asset_value())
+		var offer := PATHS.scene(step[0], cash)
+		if offer.get("id") != "move" + str(step[1]) or offer.costs != [step[2], 0]:
+			_fail("wrong deposit difference offered for " + str(step[1]))
+			return
+		if PATHS.commit(offer, 0, cash).is_empty():
+			_fail("move refused for " + str(step[1]))
+			return
+		var save: Dictionary = GameState.serialize().duplicate(true)
+		GameState.load_from_dict(save)
+		if not PATHS.commit(offer, 0, int(GameState.money)).is_empty() \
+				or GameState.housing != step[1] or int(GameState.money) != cash - step[2] \
+				or int(GameState.get_total_asset_value()) != net or int(GameState.fixed_expense) != step[3]:
+			_fail("move changed net assets, rent or charged twice for " + str(step[1]))
+			return
+		print("MOVE_DEPOSIT_OK ", step[1], " delta=", cash - int(GameState.money),
+			" fixed=", int(GameState.fixed_expense), " net=", net)
+
 
 func _check_keep_path() -> void:
 	_start_affordable_run()

@@ -6053,6 +6053,12 @@ func _resolved_story_surface_portrait_id() -> String:
 
 func _resolved_event_cg_id() -> String:
 	var cg_id := str(_current.get("cg", ""))
+	# The two-shot includes the gosiwon bed, desk and high window. At a
+	# later address use Jiyeon's indoor portrait over the actual room.
+	# Resolve through the same frozen address as the door scene on replay.
+	if cg_id == "cg_romance_narrow_room_jiyeon" \
+			and _resolve_story_background_id(CURRENT_HOUSING_ID) != "goshiwon_room":
+		return ""
 	var known_map: Variant = _current.get("cg_if_known", null)
 	if known_map is Dictionary:
 		# Use the same first-known ordering as description and portrait variants.

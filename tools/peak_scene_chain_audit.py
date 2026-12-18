@@ -1189,14 +1189,14 @@ def validate_home_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
                 "arc_jiyeon_narrow_room_truth",
             ),
             "final": "arc_jiyeon_narrow_room_decision",
-            "background": "goshiwon_room",
+            "background": "current_housing",
             "portrait": "jiyeon_narrow_room",
             "cg": "cg_romance_narrow_room_jiyeon",
             "cg_mode": "continuous",
             "actor": "jiyeon",
             "texts": (
                 "말없이, 지연을 안아준다.",
-                "말없이, 라면을 마저 끓여 앞에 놓는다.",
+                "뚜껑을 벗겨 지연 앞으로 컵라면을 밀어 준다",
             ),
             "effects": (
                 {"mental": 8, "tint": 4},

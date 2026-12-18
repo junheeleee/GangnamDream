@@ -90,7 +90,7 @@
   {
     "id": "callback_asked_hyunsu_plan_echo",
     "title": "현수가 처음 맡은 장부",
-    "background": "goshiwon_hallway",
+    "background": "current_housing",
     "portrait": "hyunsu",
     "category": "relationship",
     "rarity": "uncommon",

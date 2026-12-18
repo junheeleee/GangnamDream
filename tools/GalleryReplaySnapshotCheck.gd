@@ -94,7 +94,7 @@ func _check_catalog_and_authored_closure() -> void:
 	_expect(name_events == 44, "frozen-name event count drifted: %d" % name_events)
 	_expect(portrait_events == 12,
 		"turn-dependent portrait event count drifted: %d" % portrait_events)
-	_expect(housing_events == 4,
+	_expect(housing_events == 5,
 		"current-housing event count drifted: %d" % housing_events)
 	_expect(selector_events == 10,
 		"selector-bearing event count drifted: %d" % selector_events)
@@ -383,6 +383,8 @@ func _check_frozen_runtime_surfaces() -> void:
 			FROZEN_SELECTOR_ROOT, []).has(FROZEN_SELECTOR_ID) \
 			and resolved == str(selector_story.call("_fmt", frozen_variant)),
 		"gallery replay selector fell back to the inverted live flag")
+	_expect(str(selector_story.call("_opening_background_id")) == "gangnam_apartment",
+		"Jiyeon's knock used the live gosiwon instead of the recorded apartment")
 	selector_story.free()
 
 	var choice_snapshot := snapshot.duplicate(true)
@@ -767,7 +769,7 @@ func _finish() -> void:
 	print(
 		"GALLERY_REPLAY_SNAPSHOT_CHECK_OK "
 		+ "roots=20 authored_closure=51 runtime_max=52 "
-		+ "name=44 portraits=12 moral=48 housing=4 selectors=10 choices=86 "
+		+ "name=44 portraits=12 moral=48 housing=5 selectors=10 choices=86 "
 		+ "write_once=20 fail_closed=seen_only+orphan+corrupt+direct "
 		+ "frozen=7 hud=0 mutation=0 m3=3+legacy")
 	get_tree().quit(0)
