@@ -70956,8 +70956,8 @@
         "target_sha256": "57897466e9756fecf28b97253e711262ffba0f3f50e57f5c615f0b2c7f8d660f"
       },
       "events:arc_y4_father_call_missed_on_ktx:/description": {
-        "source_sha256": "f8c8b1d30846dd0e34e84a00b287e48ca28819ae164e66930b2fada4e9665986",
-        "target_sha256": "6d7d71f2ef181e6cc37b3e4479e83de5fede30596f5df4ce746530d85111853d"
+        "source_sha256": "6eae03e0e4eedeaa2f4d252f26bb5ac5c1ad0a493a531b5faeab318a5b56b0f9",
+        "target_sha256": "6764a513c19fe0a88527f45ecf1fe0d32da8f75b2717761d0fcad217491348d7"
       },
       "events:arc_y4_father_call_missed_on_ktx:/title": {
         "source_sha256": "2a89990d9f602fe75dcf761c34015af5d1e26801a35b50f884b7a97dc1ed97c8",
@@ -127330,8 +127330,8 @@
         "target_sha256": "8b5ffcc4f4c203b0b994ab311612366718f472cdb64178d21f0555d321c2de07"
       },
       "events:arc_y4_father_call_missed_on_ktx:/description": {
-        "source_sha256": "f8c8b1d30846dd0e34e84a00b287e48ca28819ae164e66930b2fada4e9665986",
-        "target_sha256": "0688e9bf3ff50fc0881e3a5053f15117fcf2ea0629029cf5deabb72a844df85a"
+        "source_sha256": "6eae03e0e4eedeaa2f4d252f26bb5ac5c1ad0a493a531b5faeab318a5b56b0f9",
+        "target_sha256": "b8e5c707bb8cd15aaf83f3a2ae9dd40eab58b9ea9da45e698f48676ff125ed9d"
       },
       "events:arc_y4_father_call_missed_on_ktx:/title": {
         "source_sha256": "2a89990d9f602fe75dcf761c34015af5d1e26801a35b50f884b7a97dc1ed97c8",
@@ -189892,8 +189892,8 @@
         "target_sha256": "58a4199cde78d14142d2ec3f1cf84999ee427eb097d3fd396d63db18751b6006"
       },
       "events:arc_y4_father_call_missed_on_ktx:/description": {
-        "source_sha256": "f8c8b1d30846dd0e34e84a00b287e48ca28819ae164e66930b2fada4e9665986",
-        "target_sha256": "5a958177f4857f836394a7318863e308f919e121d4a92ed6dc94a6b262f21fea"
+        "source_sha256": "6eae03e0e4eedeaa2f4d252f26bb5ac5c1ad0a493a531b5faeab318a5b56b0f9",
+        "target_sha256": "dc396aeefeee37a228bfc8fc92f20a68a738b6c03408a46296519d1867ce30ce"
       },
       "events:arc_y4_father_call_missed_on_ktx:/title": {
         "source_sha256": "2a89990d9f602fe75dcf761c34015af5d1e26801a35b50f884b7a97dc1ed97c8",
@@ -243833,7 +243833,7 @@
       }
     }
   },
-  "accepted_sha256": "71fe23a725efe7088e023bb88cb2774ba216205ec1604bfe2a3062d61f8ce367",
+  "accepted_sha256": "07880ca01ed8ae96a71494d517680fa89e9100f236f4bdda89462fed962f73a6",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
