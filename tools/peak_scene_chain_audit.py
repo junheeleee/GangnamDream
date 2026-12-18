@@ -520,6 +520,53 @@ def validate_distributed_relationship_bill(
     }
 
 
+def validate_choice_prose(event_id: str, choices: list[dict[str, Any]]) -> None:
+    """Guard playable labels and results independently of the wording."""
+    labels = set()
+    for index, choice in enumerate(choices):
+        for field in ("text", "result_text"):
+            value = choice.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"{event_id}[{index}]: missing {field}")
+        label = choice["text"].strip()
+        if label in labels:
+            raise ValueError(f"{event_id}[{index}]: indistinguishable choice")
+        labels.add(label)
+
+
+def validate_namsan_and_warning_contracts(events: dict[str, dict[str, Any]]) -> None:
+    # The order also selects the branch in existing saves and translations.
+    def check(key: str, expected: list[dict[str, Any]]) -> None:
+        choices = events[key]["choices"]
+        validate_choice_prose(key, choices)
+        actual = [{k: v for k, v in c.items() if k not in ("text", "result_text")} for c in choices]
+        if actual != expected:
+            raise ValueError(f"{key}: choice outcomes or routing changed")
+
+    for actor in ("daeun", "jiyeon"):
+        root = f"arc_date_namsan_{actor}"
+        lock = f"arc_date_namsan_lock_{actor}"
+        check(root, [
+            {"effects": effect, "flags": [root + "_seen"], "follow_up_event": lock}
+            for effect in ({"tint": -1}, {"mental": 8, "tint": 2}, {"mental": 5, "tint": 1}, {"tint": 2})
+        ])
+        check(lock, [
+            {"effects": {"tint": 2}, "flags": ["namsan_lock_" + actor],
+             "cast_effects": {actor: {"affinity": 8}}},
+            {"effects": {"mental": 6, "tint": 1}},
+        ])
+    flags = ["arc_jiyeon_truth_seen", "jiyeon_came_clean"]
+    check("arc_jiyeon_truth_warned", [
+        {"effects": {"mental": 3, "tint": 4}, "flags": flags + ["jiyeon_together"],
+         "cast_effects": {"jiyeon": {"affinity": 18, "stage": "honest_together"}},
+         "deferred_follow_up": "callback_jiyeon_together_pressure", "deferred_delay": 16},
+        {"effects": {"mental": -5, "intelligence": 2, "tint": 2}, "flags": flags + ["confronted_jiyeon"],
+         "cast_effects": {"jiyeon": {"affinity": 5, "stage": "respected"}}},
+        {"effects": {"mental": 13, "intelligence": 3, "tint": 3}, "flags": flags + ["forgave_jiyeon"],
+         "cast_effects": {"jiyeon": {"affinity": 14, "stage": "respected"}}},
+    ])
+
+
 def validate_season_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
     """Keep travel/firework preludes state-free and preserve each terminal choice."""
     contracts = (
@@ -532,7 +579,6 @@ def validate_season_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
             "portrait": "daeun_sea",
             "cg": "cg_romance_sea_daeun",
             "actor": "daeun",
-            "texts": ('"내년엔 1박으로 와요."', "말없이 손을 끌고 파도 앞까지 같이 뛴다."),
             "effects": (
                 {"money": -45_000, "mental": 8, "tint": 2},
                 {"money": -45_000, "mental": 10, "tint": 1},
@@ -550,7 +596,6 @@ def validate_season_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
             "portrait": "jiyeon_sea",
             "cg": "cg_romance_sea_jiyeon",
             "actor": "jiyeon",
-            "texts": ("웃는다 — 참으려다 실패한다.", '"그럼 내가 잡고 있을게요. 무릎까지만."'),
             "effects": (
                 {"money": -60_000, "mental": 6, "tint": 1},
                 {"money": -60_000, "mental": 8, "tint": 2},
@@ -571,11 +616,6 @@ def validate_season_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
             "portrait": "daeun_fireworks",
             "cg": "cg_romance_fireworks_daeun",
             "actor": "daeun",
-            "texts": (
-                '"예뻐요." — 3초를 넘기기 전에.',
-                "불꽃이 터지는 순간, 하늘 대신 옆얼굴을 본다.",
-                "인파에 밀리기 전에 손을 잡는다.",
-            ),
             "effects": (
                 {"mental": 6, "tint": 2},
                 {"mental": 8, "tint": 2},
@@ -597,11 +637,6 @@ def validate_season_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
             "portrait": "jiyeon_fireworks",
             "cg": "cg_romance_fireworks_jiyeon",
             "actor": "jiyeon",
-            "texts": (
-                "잡힌 손을 깍지로 고쳐 잡는다.",
-                '"이쪽 모습이 더 좋은데요."',
-                "불꽃이 터지는 순간, 하늘 대신 옆얼굴을 본다.",
-            ),
             "effects": (
                 {"mental": 6, "tint": 2},
                 {"mental": 5, "tint": 1},
@@ -655,12 +690,12 @@ def validate_season_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
                 raise ValueError(f"{contract['label']} final firework timing changed")
 
         choices = final.get("choices") or []
-        if len(choices) != len(contract["texts"]):
+        if len(choices) != len(contract["effects"]):
             raise ValueError(f"{contract['label']} terminal choice count changed")
+        validate_choice_prose(final_id, choices)
         for index, choice in enumerate(choices):
             expected_cast = {str(contract["actor"]): {"affinity": contract["affinity"][index]}}
-            if choice.get("text") != contract["texts"][index] \
-                    or choice.get("effects") != contract["effects"][index] \
+            if choice.get("effects") != contract["effects"][index] \
                     or choice.get("cast_effects") != expected_cast \
                     or choice.get("flags") != contract["flags"][index]:
                 raise ValueError(f"{contract['label']} final choice {index} changed")
@@ -915,10 +950,6 @@ def validate_first_kiss_contracts(events: dict[str, dict[str, Any]]) -> None:
             "cg": "cg_romance_first_kiss_jiyeon",
             "flag": "arc_jiyeon_first_kiss_seen",
             "actor": "jiyeon",
-            "texts": (
-                "지연에게 천천히 다가간다",
-                "“아무것도.” 웃고 만다",
-            ),
         },
     )
     expected_effects = (
@@ -960,10 +991,11 @@ def validate_first_kiss_contracts(events: dict[str, dict[str, Any]]) -> None:
         final_choices = final_event.get("choices") or []
         if len(final_choices) != 2:
             raise ValueError(f"{contract['label']} first-kiss decision must retain two choices")
+        validate_choice_prose(final_id, final_choices)
         for index, choice in enumerate(final_choices):
             expected_cast = {str(contract["actor"]): {"affinity": expected_affinity[index]}}
             expected_flag = [str(contract["flag"])]
-            if choice.get("text") != contract["texts"][index] \
+            if ("texts" in contract and choice.get("text") != contract["texts"][index]) \
                     or choice.get("effects") != expected_effects[index] \
                     or choice.get("flags") != expected_flag \
                     or choice.get("cast_effects") != expected_cast:
@@ -2260,7 +2292,7 @@ def validate_breakup_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
             "texts": (
                 '"바뀔게요. 당신 세계에 맞출게요. 뭐든 할게요."',
                 '"이게 나예요. 못 바꾸겠어요. 미안해요."',
-                "지연이 속마음을 털어놓고 이튿날 보낸 문자를 보여 준다",
+                None,  # Item-gated message. Its wording is editable.
             ),
             "effects": (
                 {"mental": -12, "tint": -8},
@@ -2315,6 +2347,7 @@ def validate_breakup_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
         final_choices = final_event.get("choices") or []
         if len(final_choices) != 3:
             raise ValueError(f"{contract['label']} final must retain three authored choices")
+        validate_choice_prose(final_id, final_choices)
         for index, choice in enumerate(final_choices):
             cast_payload: dict[str, Any] = {"affinity": contract["affinity"][index]}
             stage = contract["stages"][index]
@@ -2323,7 +2356,7 @@ def validate_breakup_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
             expected_cast = {str(contract["actor"]): cast_payload}
             expected_cg = contract["cg"] if index == 1 else None
             expected_reveal = contract["reveal"] if index == 1 else None
-            if choice.get("text") != contract["texts"][index] \
+            if (contract["texts"][index] is not None and choice.get("text") != contract["texts"][index]) \
                     or choice.get("effects") != contract["effects"][index] \
                     or choice.get("flags") != contract["flags"][index] \
                     or choice.get("cast_effects") != expected_cast \
@@ -3512,6 +3545,34 @@ def print_markdown(metrics: list[PeakMetric]) -> None:
         )
 
 
+def test_editable_choices(events: dict[str, dict[str, Any]]) -> None:
+    cases = (
+        (validate_season_peak_contracts, "arc_season_sea_jiyeon_decision", 0, "effects"),
+        (validate_season_peak_contracts, "arc_season_fireworks_daeun_decision", 0, "flags"),
+        (validate_first_kiss_contracts, "arc_jiyeon_first_kiss_choice", 1, "cast_effects"),
+        (validate_breakup_peak_contracts, "arc_jiyeon_verdict_decision", 2, "requires_item"),
+        (validate_namsan_and_warning_contracts, "arc_date_namsan_lock_daeun", 0, "flags"),
+        (validate_namsan_and_warning_contracts, "arc_date_namsan_jiyeon", 2, "follow_up_event"),
+        (validate_namsan_and_warning_contracts, "arc_jiyeon_truth_warned", 0, "deferred_delay"),
+    )
+    for validate, key, index, field in cases:
+        edited = {**events, key: copy.deepcopy(events[key])}
+        choice = edited[key]["choices"][index]
+        choice["text"] = choice["text"].replace(" — ", ", ") + "…"
+        validate(edited)
+        for change in ({field: ["unexpected"] if field == "flags" else None}, {"text": "  "}, {"result_text": ""}):
+            original = choice.copy()
+            choice.update(change)
+            try:
+                validate(edited)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError(f"{key}: accepted {change}")
+            choice.update(original)
+    print(f"EDITABLE_PEAK_CHOICES_OK edits={len(cases)} rejected={len(cases) * 3}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--markdown", action="store_true")
@@ -3522,11 +3583,13 @@ def main() -> int:
     ko_events = load_events(EVENTS_KO)
     en_events = load_events(EVENTS_EN)
     if args.self_test:
+        test_editable_choices(ko_events)
         mutation_count = run_finale_mutation_self_test(ko_events, en_events)
         print(f"FINALE_FUNCTION_SELF_TEST_OK mutations={mutation_count}")
         father_mutations = run_father_passing_mutation_self_test(ko_events)
         print(f"FATHER_PASSING_SELF_TEST_OK mutations={father_mutations}")
         return 0
+    validate_namsan_and_warning_contracts(ko_events)
     validate_season_peak_contracts(ko_events)
     validate_daeun_first_night_contract(ko_events)
     validate_wedding_night_contracts(ko_events)

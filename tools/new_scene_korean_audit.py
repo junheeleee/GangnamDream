@@ -18,6 +18,15 @@ RULES = (
     ("전부였다는 마무리", re.compile(r"그게\s*전부였다")),
 )
 PRONOUN = re.compile(r"(?<![가-힣])그녀(?!석)")
+# Match complete pronouns and common contractions, not 내일, 나중, 내렸다,
+# 나왔다 or the unit suffix in 한 달 내에.
+FIRST_PERSON = re.compile(
+    r"(?<![가-힣A-Za-z0-9_])(?:내(?:가|게(?:서|는|도|로)?|겐)?|"
+    r"나(?:는|를|의|도|와|만|까지|조차|부터|랑|한테|에게|에게서|로서|로서는|보다|처럼|밖에)?|"
+    r"나더러|나한테서|나에겐|나에게는|나한테는|나한텐|나만의|나와는|나보다도)(?![가-힣A-Za-z0-9_])"
+)
+# 내 also occurs as the connective of 내다, e.g. 소리 내 읽었다.
+NON_PRONOUN_PREFIX = re.compile(r"(?<![가-힣])(?:소리|용기|힘|짜증|화|시간|돈|값)(?:을|를)?\s+$")
 # A reviewer decides whether the last sentence draws a lesson for the reader.
 LESSON = re.compile(
     r"(?:결국|정작|정말|진짜|가장|무엇보다|보다)\s*중요한\s*(?:건|것은)|"
@@ -32,7 +41,7 @@ LESSON = re.compile(
 )
 
 
-def warnings(text, dialogue=False):
+def warnings(text, dialogue=False, *, choice=False):
     for name, pattern in RULES:
         for match in pattern.finditer(text):
             yield name, match.start()
@@ -41,6 +50,11 @@ def warnings(text, dialogue=False):
     narration = QUOTED.sub(lambda m: " " * len(m[0]), text)
     for match in PRONOUN.finditer(narration):
         yield "서술 속 그녀", match.start()
+    if not choice:
+        for match in FIRST_PERSON.finditer(narration):
+            if match[0] == "내" and NON_PRONOUN_PREFIX.search(narration[:match.start()]):
+                continue
+            yield "서술 속 1인칭", match.start()
     # A closing quotation is the end of the scene too. Do not inspect an
     # earlier narrator sentence when the scene ends in direct speech.
     end = text.rstrip()
@@ -82,7 +96,8 @@ def findings(old, current):
             if key in known:
                 continue
             for path, text, spoken in fields:
-                for rule, pos in warnings(text, spoken):
+                choice = "choices" in path and path[-1] == "text"
+                for rule, pos in warnings(text, spoken, choice=choice):
                     line = text.count("\n", 0, pos) + 1
                     start = max(text.rfind("\n", 0, pos) + 1, pos - 32)
                     excerpt = text[start:pos + 78].split("\n")[0].strip()
@@ -143,6 +158,16 @@ def self_test():
                    "인생은 짧은 법이다. 민준은 물을 마셨다.",
                    "결국 중요한 건 돈이었다.\n「집에 갈까?」", "내일은 병원에 가야 한다."):
         assert not list(warnings(phrase)), phrase
+    for phrase in ("내가 대답했다.", "나 혼자 남았다.", "이건 나에게 온 편지였다.",
+                   "‘내 생각’이라고 적어 둔 문장을 소리 내 읽었다. 누구한테 들었지 싶더니, 내 말투였다.",
+                   "나는 한참 그 자리에 있었다.", "그 말은 내게 한 말이었다."):
+        assert [rule for rule, _ in warnings(phrase)] == ["서술 속 1인칭"], phrase
+    for phrase in ("“나는 갈게.” 다은이 말했다.", "‘내 생각’으로 적었다.",
+                   "나중에 만나자던 재혁이 먼저 나왔다. 내일은 비가 내린다.",
+                   "소리 내 읽었다.", "용기 내 물었다.", "이틀 내에 확인했다.", "면접 날 비가 왔다.", "화가 난 채 문을 닫았다."):
+        assert not list(warnings(phrase)), phrase
+    assert not list(warnings("내가 갈게.", dialogue=True))
+    assert [r for r, _ in warnings("“내가 갈게.” 그게 전부였다.")] == ["전부였다는 마무리"]
     old = [("content/events/a.json", [{"id": "old", "text": "그녀"}]),
            ("locale/test.json", {"old": {"ko": "그녀"}})]
     new = [("content/events/b.json", [{"id": "old", "text": "그녀는 앉았다."},
@@ -152,6 +177,11 @@ def self_test():
                                  "new": {"ko": "그게 전부였다.", "en": "—"}}),
            ("content/endings.json", [{"id": "ep", "description": "사람은 정직해야 한다."}])]
     hits = list(findings(old, new))
+    mixed = [("locale/late_choices.json", {"pencil": {"ko": "내 말투였다.", "ja": "—"}}),
+             ("content/events/c.json", [{"id": "mixed", "dialogue": "내가 갈게.",
+                                         "choices": [{"text": "내가 먼저 간다", "result_text": "나는 웃었다."}]}])]
+    fresh = list(findings([], mixed))
+    assert len(fresh) == 2 and "choices.0.result_text" in fresh[1][1], fresh
     assert len(hits) == 3 and "choices.0.result_text" in hits[0][1], hits
 
 

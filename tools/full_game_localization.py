@@ -2383,6 +2383,13 @@ def _ja_amb_tradeoff_numbers(source: str, target: str):
     return normalized_source, normalized_target, sorted(set(errors))
 
 
+_INTERVIEW_STUDY = (
+    "일주일 동안 새벽 3시까지 사업계획서 양식을 공부했다.\n\n발표는 — 통과됐다. 임원이 고개를 끄덕였다.\n\n돌아오는 길에 팀장이 어깨를 "
+    "쳤다. \"역시 경험자네.\"\n\n그 말이 칭찬인데 체했다.\n\n거짓말은 이제 실력이 됐다. 근데 거짓말이 사라진 건 아니었다.\n더 깊이 들어"
+    "갔을 뿐."
+)
+
+
 def _ja_callback_shadow_numbers(source: str, target: str):
     """Normalize only ten witnessed callback/shadow quantity contracts.
 
@@ -2522,11 +2529,7 @@ def _ja_callback_shadow_numbers(source: str, target: str):
                 "借金を@N@年(?:間)?返した",
                 6, "manager_recalled_years", "number"),
         ),
-        (
-            "일주일 동안 새벽 3시까지 사업계획서 양식을 공부했다.\n\n발표는 — 통과됐다. 임원이 고개를 끄덕였다.\n\n돌아오는 길에 팀장이 어깨를 "
-            "쳤다. \"역시 경험자네.\"\n\n그 말이 칭찬인데 체했다.\n\n거짓말은 이제 실력이 됐다. 근데 거짓말이 사라진 건 아니었다.\n더 깊이 들어"
-            "갔을 뿐."
-        ): (
+        _INTERVIEW_STUDY: (
             (0, "일주일", "1주일",
                 "@N@週間[、，]",
                 1, "study_week", "number"),
@@ -3549,19 +3552,25 @@ def translation_errors(leaf: Leaf, locale: str, text: Any) -> list[str]:
         numeric = re.compile(r"(?<![\d.])[+-]?\d+(?:[,.]\d+)*")
         source_numbers = ja.PLACEHOLDER.sub("", placeholder_source)
         target_numbers = ja.PLACEHOLDER.sub("", placeholder_target)
+        # Resolve only the numeric grammar. Receipts and all other checks
+        # still see the actual Korean leaf, including its new punctuation.
+        from zh_translation_audit import quantity_context
+        number_source = quantity_context(leaf.id, leaf.source)
+        if leaf.id == "events:callback_lied_interview_surfaces:/choices/1/result_text":
+            number_source = quantity_context(leaf.id, leaf.source, templates={leaf.id: _INTERVIEW_STUDY})
         core_calendar_week = _ja_core_calendar_week_numbers(leaf.source, text)
         if core_calendar_week is not None:
             source_numbers, target_numbers, calendar_errors = core_calendar_week
             errors.extend(calendar_errors)
-        leisure_gambling = _ja_leisure_gambling_numbers(leaf.source, text)
+        leisure_gambling = _ja_leisure_gambling_numbers(number_source, text)
         if leisure_gambling is not None:
             source_numbers, target_numbers, quantity_errors = leisure_gambling
             source_numbers = ja.PLACEHOLDER.sub("", source_numbers)
             target_numbers = ja.PLACEHOLDER.sub("", target_numbers)
             errors.extend(quantity_errors)
         chain_support = _ja_chain_support_salary_numbers(leaf.source, text)
-        amb_tradeoff = _ja_amb_tradeoff_numbers(leaf.source, text)
-        callback_shadow = _ja_callback_shadow_numbers(leaf.source, text)
+        amb_tradeoff = _ja_amb_tradeoff_numbers(number_source, text)
+        callback_shadow = _ja_callback_shadow_numbers(number_source, text)
         if callback_shadow is not None:
             source_numbers, target_numbers, quantity_errors = callback_shadow
             source_numbers = ja.PLACEHOLDER.sub("", source_numbers)
@@ -3577,7 +3586,7 @@ def translation_errors(leaf: Leaf, locale: str, text: Any) -> list[str]:
             source_numbers = ja.PLACEHOLDER.sub("", source_numbers)
             target_numbers = ja.PLACEHOLDER.sub("", target_numbers)
             errors.extend(quantity_errors)
-        korean_culture = _ja_korean_culture_numbers(leaf.source, text)
+        korean_culture = _ja_korean_culture_numbers(number_source, text)
         cafe_encounter = _ja_cafe_encounter_money_numbers(leaf.source, text)
         if cafe_encounter is not None:
             source_numbers, target_numbers, quantity_errors = cafe_encounter
@@ -3589,7 +3598,7 @@ def translation_errors(leaf: Leaf, locale: str, text: Any) -> list[str]:
             source_numbers = ja.PLACEHOLDER.sub("", source_numbers)
             target_numbers = ja.PLACEHOLDER.sub("", target_numbers)
             errors.extend(quantity_errors)
-        market_admin = _ja_market_admin_numbers(leaf.source, text)
+        market_admin = _ja_market_admin_numbers(number_source, text)
         if market_admin is not None:
             source_numbers, target_numbers, quantity_errors = market_admin
             source_numbers = ja.PLACEHOLDER.sub("", source_numbers)

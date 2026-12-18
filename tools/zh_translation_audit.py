@@ -627,6 +627,7 @@ SOURCE_GIG_FEW_THOUSAND_WON = {
 GIG_FEW_THOUSAND_WON_PATTERN = (
     re.compile(r"몇천 원"), re.compile(r"[幾几數数][ \t　]*千[ \t　]*[韓韩]元"),
 )
+SOURCE_ENVELOPE_FOUR_MONTHS = "봉투를 돌려주지 않고 가진 게 넉 달이 됐다.\n오늘 길에서 비슷하게 생긴 봉투를 봤다.\n그냥 스쳐지나가는 봉투인데 — 그때 생각이 났다."
 SOURCE_FRIEND_CONTACT_REVIEW = '"야, 밥 한번 먹자"고 먼저 연락한 뒤로 몇 달이 지났다.\n\n그 한 번이 어떻게 됐는지 — 지금 생각해보면, 이후가 더 중요했다.\n\n처음 연락했을 때의 어색함이 돌파구가 됐는지,\n아니면 한 번 의무처럼 만나고 다시 잠잠해졌는지.'
 SOURCE_PROJECT_CAUSE_PAIR = '팀장이 불렀다.\n"다음 분기 신규 프로젝트 PL 해볼 생각 있어?"\n\n회식 끝까지 남았던 게 기억나는 건지, 일을 잘 해서인지 알 수 없다.\n어쩌면 둘 다일 수도.'
 SOURCE_PROJECT_MIXED_PAIR = '"해보겠습니다." 했다.\n\n이 기회가 회식 자리에서 생긴 건지, 내 실력에서 생긴 건지.\n한국 직장에서는 이 두 가지가 섞여 있다.'
@@ -2431,7 +2432,7 @@ def _source_counter_quantities(source: str) -> list[CounterQuantity]:
             quantities.append(CounterQuantity(match.start(group), match.end(group) + 1, Decimal(match.group(group)), kind))
     for match in re.finditer(r"(?<=대포통장에 손댔다가 빠져나온 지 )넉 달(?=이 됐다\.)", source):
         quantities.append(CounterQuantity(match.start(), match.end(), Decimal(4), "escaped_elapsed_months"))
-    if source == "봉투를 돌려주지 않고 가진 게 넉 달이 됐다.\n오늘 길에서 비슷하게 생긴 봉투를 봤다.\n그냥 스쳐지나가는 봉투인데 — 그때 생각이 났다.":
+    if source == SOURCE_ENVELOPE_FOUR_MONTHS:
         start = source.index("넉 달")
         quantities.append(CounterQuantity(start, start + len("넉 달"), Decimal(4), "kept_envelope_elapsed_months"))
     # This is a paid newsletter's three-month return record, not the earlier
@@ -9616,6 +9617,41 @@ def _jiyeon_meeting_numbers(key: str, source: str, target: str):
     return source, target, errors
 
 
+# These complete Korean passages disambiguate prices, counts, and ordinals.
+# Changing a pause must not turn view counts into won. Bind both the field
+# and every non-dash character. Never normalize commas/minus signs in numbers,
+# change line breaks or reuse an old receipt for an edited source.
+_QUANTITY_CONTEXTS = {
+    "events:amb_mlm_00:/description": SOURCE_AMB_SCENARIOS["monthly_intro"],
+    "events:callback_envelope_kept_final_weight:/description": SOURCE_ENVELOPE_FOUR_MONTHS,
+    "events:callback_guarantee_refused_news:/description": SOURCE_CALLBACK_SHADOW["guarantors"],
+    "events:callback_lied_interview_surfaces:/choices/0/result_text": SOURCE_CALLBACK_SHADOW["round"],
+    "events:callback_reached_out_echo:/description": SOURCE_FRIEND_CONTACT_REVIEW,
+    "events:comedy_group_chat:/choices/1/text": "안 보낸다 — 이미 200개잖아",
+    "events:kx_hoesik:/choices/1/text": SOURCE_INVESTMENT_ADMIN["round_choice"],
+    "events:kx_street_food:/description": SOURCE_KOREAN_CULTURE["street_fish"],
+    "events:lottery_last_change:/choices/0/text": "산다 — 한 번쯤은 (−1,000원)",
+    "events:politics_025:/description": SOURCE_INVESTMENT_ADMIN["rumor_views"],
+    "events:hyunsu_pass_news:/description": SOURCE_NEXT_LIFE["boxes"],
+    "events:kx_gogi_buffet:/description": SOURCE_KOREAN_CULTURE["buffet_price"],
+    "events:race_addiction_warning:/description": SOURCE_LEISURE_GAMBLING["race_third_weekend"],
+    "events:race_addiction_warning:/choices/1/result_text": SOURCE_LEISURE_GAMBLING["race_running_loss"],
+    "events:race_early_lesson:/choices/0/result_text": SOURCE_LEISURE_GAMBLING["race_six_types"],
+}
+
+
+def quantity_context(key: str, source: str, *, templates=_QUANTITY_CONTEXTS) -> str:
+    original = templates.get(key)
+    if original is None or source == original:
+        return source
+    fragments = re.split(r" *— *", original)
+    # A sentence-initial dash may simply disappear. Preserve all fragments
+    # including placeholders, units, totals and signed transaction amounts.
+    separator = r" *(?:—|,|\.|…{1,2}|\.\.\.)? *"
+    pattern = separator.join(map(re.escape, fragments))
+    return original if re.fullmatch(pattern, source) else source
+
+
 def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     """Validate one Korean-source Chinese target without generating content."""
     if lang not in LANGUAGES:
@@ -9623,6 +9659,7 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     if not isinstance(target, str):
         return [f"target is {type(target).__name__}, expected string"]
     errors: list[str] = []
+    source = quantity_context(key, source)
     catalog_context = key.startswith("catalog:")
     if not target.strip():
         errors.append("empty translation")

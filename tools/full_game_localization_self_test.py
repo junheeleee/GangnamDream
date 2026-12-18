@@ -14,6 +14,47 @@ import full_game_localization as tool
 
 
 class ExchangeTests(unittest.TestCase):
+    def test_punctuation_preserves_reviewed_quantities_but_not_changed_values(self):
+        from zh_translation_audit import quantity_context, _QUANTITY_CONTEXTS
+
+        for owner, field, lang, good, bad in (
+            ("kx_hoesik", ("choices", 1, "text"), "ja", "一次会だけ――早めに抜ける", "二次会だけ――早めに抜ける"),
+            ("kx_hoesik", ("choices", 1, "text"), "zh-CN", "只参加第一场——早点离开", "只参加第二场——早点离开"),
+            ("lottery_last_change", ("choices", 0, "text"), "zh-TW", "買吧——就一次也好（−1,000韓元）", "買吧——就一次也好（1,000韓元）"),
+            ("comedy_group_chat", ("choices", 1, "text"), "zh-CN", "不发——都已经200条了", "不发——都已经201条了"),
+            ("callback_envelope_kept_final_weight", ("description",), "zh-CN",
+             "没把信封还回去，留在自己手里已经四个月了。\n今天在路上，看到了一个相似的信封。\n不过是擦身而过的信封——却想起了那时候。",
+             "没把信封还回去，留在自己手里已经五个月了。\n今天在路上，看到了一个相似的信封。\n不过是擦身而过的信封——却想起了那时候。"),
+        ):
+            key = f"events:{owner}:{tool.pointer(field)}"
+            ko = _QUANTITY_CONTEXTS[key]
+            original = tool.Leaf("events", owner, "content/events/test.json", field, ko, "event_standard")
+            for separator in (", ", ". ", "…", " "):
+                source = ko.replace(" — ", separator)
+                edited = tool.Leaf("events", owner, original.source_path, field, source, "event_standard")
+                with self.subTest(key=key, lang=lang, separator=separator):
+                    self.assertNotEqual(edited.source_sha256, original.source_sha256)
+                    self.assertEqual(tool.translation_errors(edited, lang, good), [])
+                    self.assertTrue(tool.translation_errors(edited, lang, bad))
+
+        for key, ko in _QUANTITY_CONTEXTS.items():
+            edit = ko.replace(" — ", ". ").replace("— ", "")
+            self.assertNotEqual(edit, ko, key)
+            self.assertEqual(quantity_context(key, edit), ko, key)
+            self.assertEqual(quantity_context("events:other:/description", edit), edit)
+            self.assertEqual(quantity_context(key, edit + " 1"), edit + " 1")
+        for key, old, new in (
+            ("events:politics_025:/description", "10만", "11만"),
+            ("events:kx_gogi_buffet:/description", "5천", "6천"),
+            ("events:amb_mlm_00:/description", "월 천", "월 백"),
+            ("events:lottery_last_change:/choices/0/text", "−1,000", "1,000"),
+            ("events:callback_lied_interview_surfaces:/choices/0/result_text", "2차", "3차"),
+        ):
+            ko = _QUANTITY_CONTEXTS[key]
+            self.assertIn(old, ko)
+            edit = ko.replace("—", "…").replace(old, new)
+            self.assertEqual(quantity_context(key, edit), edit)
+
     def test_japanese_event_comparison_tracks_ids_but_preserves_choice_order(self):
         import ja_translation_audit as ja
 
