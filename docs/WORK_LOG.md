@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [부고와 선택](queue_archive/ORDER-731-TITLES.md) `41af16f43`.
+- [엔딩 첫 발견](queue_archive/ORDER-731-TITLES.md) `109f0d347`.
 
 ## 2026-12-17
 
