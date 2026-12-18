@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [이사·공책](queue_archive/ORDER-731-TITLES.md) `42eb05a02`.
+- [서울 회상](queue_archive/ORDER-731-TITLES.md) `45ce010b4`.
 
 ## 2026-12-17
 

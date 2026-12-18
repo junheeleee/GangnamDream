@@ -882,4 +882,13 @@
 
 ### 2026-12-18 · 연애와 서울 자유시간
 
-[~] 착수 — 만지는 파일: systems/{StoryVisits,MonthVisits,JiyeonSpeech,EveningKeepsakes,EveningFashion,SeoulOuting,SeoulDate,SeoulAlbum,SeoulMemories,SeoulTrails}.gd, scenes/ui/{EveningRoom,EveningPortrait,SeoulGuide,SeoulDateView,SeoulTrailView}.gd, scenes/fx/StoryPresence.gd, 해당 tools/*Check.gd, docs/{ROMANCE_SYSTEM,WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846,queue_archive/ORDER-731-TITLES}.md, CLAUDE.md. 열 판의 실제 선택과 정산을 먼저 대조한 뒤 만남과 회상, 거리, 말투, 옷의 모순만 재현해서 고친다. 미진입 원고, 저장 형식과 경제는 유지한다.
+[x] 확인 — 만지는 파일: systems/{StoryVisits,MonthVisits,JiyeonSpeech,EveningKeepsakes,EveningFashion,SeoulOuting,SeoulDate,SeoulAlbum,SeoulMemories,SeoulTrails}.gd, scenes/ui/{EveningRoom,EveningPortrait,SeoulGuide,SeoulDateView,SeoulTrailView}.gd, scenes/fx/StoryPresence.gd, 해당 tools/*Check.gd, docs/{ROMANCE_SYSTEM,WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846,queue_archive/ORDER-731-TITLES}.md, CLAUDE.md. 열 판의 실제 선택과 정산을 먼저 대조한 뒤 만남과 회상, 거리, 말투, 옷의 모순만 재현해서 고친다. 미진입 원고, 저장 형식과 경제는 유지한다.
+
+- 변경 전 74ccfc7e9, 보존한 데모 48주 저장 10개를 본편 240주까지 자동 입력으로 이었다. 같은 선택을 쓴 직전 이사 판과 1,920주의 현금·순자산·체력·멘탈, 선택, 결말·후일담과 최종 자동저장 해시가 같았다. 회복 판의 세 갈래도 각각 대조했다. 실제 사람의 플레이 시간이나 재미를 잰 결과는 아니다.
+- 52~236주 월말 470회 중 서울 동행 가능은 다은 59회, 지연 27회였다. 지연 부산 체류 95회(말을 놓은 뒤 24회)는 서울 초대가 없었다. 연인이 된 세 판은 168주에 말투가 바뀌고 196주까지 부산, 200주에 서울 동행이 열렸다. 추격 판은 228주 이별 후 새 초대가 닫혔다. 이 수치는 동행 기회다. 선택 방문 자체는 저장을 복원한 별도 화면 시험에서 눌렀다.
+- 456e1dff5, 지연의 2월 한강 스케치를 6월 강남에서 열면 서로 다른 두 날짜와 동네가 보였다. 다은의 8월과 12월도 재현했다. 사진첩·연락·스케치의 지난 날짜, 배경, 두 컷의 지난 사진과 계절 소리를 맞췄다. 같은 달의 재도전도 옷이나 동석을 새로 붙이지 않는다. 저장·금액·출현·보상 불변.
+- 45ce010b4, 외출 검사에서 대화를 넘긴 직후의 연타가 선택 보호 시간을 연장해 54주에 멈췄다. 제품 보호 시간은 유지하고 검사에서 기다린 뒤 새로 누르게 했다. 5언어 × 패드·키보드 × 외출 8종 성공, 한국어 창에서도 확인했다.
+- 변경 후 1280×800, 960×600 두 크기에서 5언어 13조건씩 130장과 열 판의 월말·장거리·이별 화면 63장을 기록했다. 월말 연락·사진첩·데이트·두 컷 검사 1,425조건과 동석·4년차·서울 장터·단골·흔적 검사 통과. 화면별 재현은 별도 저장 공간에서 했다. 실기 패드 시험이나 변경 후 10판 완주와 구분한다. 근거는 로컬 build/dates731의 verified, timeline, source, deck, portable, live, profileShots, checked, passPad, passKey, impact.log.
+- 다음은 지연의 첫 커피 약속과 기차표 장면에서 화자와 실제 화면을 다시 대조한다. 153·164주 보류 원고는 열지 않는다.
+
+[~] 착수 — 만지는 파일: locale/later_outings.json, docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846,queue_archive/ORDER-731-TITLES}.md, CLAUDE.md. 지연 커피 약속의 문자와 카페 장면을 5언어로 맞춘다. 선행 선택과 주차, 발화자, 소품을 확인하고 경제·분기 변경 없이 문장만 정리한다.
