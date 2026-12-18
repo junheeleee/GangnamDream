@@ -808,3 +808,7 @@
 장면 계층       T2
 닫는 것         없음
 ```
+
+### 12월 18일 · 가을에 남긴 답과 겨울 후일담
+
+[~] 착수. 일회성 T2. 226~232주 실제 약속과 응답을 확인한 뒤 233주 사무·배달·창업·고객·구직·바뀐 약속 여섯 갈래를 보강하고 후일담까지 대조한다. 기존 네 갈래와 선약, 정산과 결말 판정은 보존. 만지는 파일은 systems/{AfterChoice,YearFiveFilm,LifeReview}.gd, locale/after_choice.json, tools/AfterChoiceCheck.gd, 이 기록과 docs/CHOICE_CONSEQUENCE_SYSTEM.md, CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md 연결부.
