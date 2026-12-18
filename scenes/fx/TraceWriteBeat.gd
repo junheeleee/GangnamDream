@@ -11,6 +11,7 @@ extends "res://scenes/fx/HoldToAct.gd"
 
 signal completed(text: String)
 
+const DESK := preload("res://scenes/fx/StudioDesk.gd")
 const NOTEBOOK_WRITING := preload("res://scenes/fx/NotebookWriting.gd")
 const LOCATIONS: JSON = preload("res://content/meta/hands_on_locations.json")
 
@@ -53,10 +54,10 @@ func _ready() -> void:
 	if not backdrop_path.is_empty() and ResourceLoader.exists(backdrop_path):
 		var path := ImageRegistry.notebook_art_for_year(backdrop_path, GameState.get_run_year_index()) if surfaces.has(id) else backdrop_path
 		var grade: Material = get_meta("hands_on_grade") if has_meta("hands_on_grade") else null
-		if id == "studio_notebook":
-			var desk := preload("res://scenes/fx/StudioDesk.gd").new(load(path), true, grade)
+		if id in DESK.ROOMS:
+			var desk := DESK.for_room(id, load(path), GameState.get_run_year_index(), true, grade)
 			add_child(desk)
-			page_parent = desk.spread
+			page_parent = desk.get_node("Spread")
 		else:
 			var art := TextureRect.new()
 			art.name = "HandsOnArtwork"
@@ -70,9 +71,7 @@ func _ready() -> void:
 	if surfaces.has(id):
 		_writing = NOTEBOOK_WRITING.new()
 		_writing.name = "NotebookPage"
-		_writing.page = surfaces[id]
-		if id == "studio_notebook":
-			_writing.page = preload("res://scenes/fx/StudioDesk.gd").writing_page(_writing.page)
+		_writing.page = DESK.writing_page(surfaces.studio_notebook) if id in DESK.ROOMS else surfaces[id]
 		_writing.writing_font = load(font_path) if ResourceLoader.exists(font_path) else get_theme_default_font()
 		_writing.inscription = line_text if caption.is_empty() else caption + "\n" + line_text
 		page_parent.add_child(_writing)

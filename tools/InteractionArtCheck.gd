@@ -91,6 +91,20 @@ func _ready() -> void:
 			var expected := book if stage == 1 else ROOT + "notebook_wear/%s_y%d.jpg" % [id, stage]
 			if path != expected or not ResourceLoader.exists(path):
 				errors.append("missing painted year %d for %s" % [year, id])
+			if id in studio.ROOMS and year in [1, 3, 5]:
+				var paper_path: String = expected.replace(id, "studio_notebook")
+				var room_path: String = studio.DESK.resource_path if id == "studio_notebook" else expected
+				for close_up in [false, true]:
+					var desk := studio.for_room(id, load(path), year, close_up) as TextureRect
+					var paper := desk.get_node("Spread/HandsOnArtwork") as Polygon2D
+					if desk.texture.resource_path != room_path or paper.texture.resource_path != paper_path \
+							or paper.polygon != studio.outline() or paper.uv != PackedVector2Array(studio.EDGE):
+						errors.append("desk, paper or binding differs for " + path)
+					var spread := paper.get_parent() as Control
+					var fold := spread.get_transform() * studio.on_desk(studio.HINGE_TOP)
+					if id != "studio_notebook" and (absf(fold.x - 640) > 1 or not desk.has_node("Desktop")):
+						errors.append("wrong page center for " + path)
+					desk.free()
 			if year == 3 or year == 5:
 				var key := path.get_file().get_basename()
 				used[key] = path

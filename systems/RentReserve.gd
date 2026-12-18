@@ -4,6 +4,10 @@ extends RefCounted
 const WORDS := preload("res://locale/rent_reserve.json")
 
 static func line(key: String) -> String:
+	# The demo and ordinary rentals still call it rent. A jeonse tenant
+	# sets aside housing costs even though the deposit remains an asset.
+	if GameState.housing in ["villa", "apartment", "gangnam"]:
+		key = "housing_" + key
 	return WORDS.data[key][LocaleManager.language]
 
 

@@ -33,5 +33,40 @@
     "ja": "家賃の目標 %s · ちょうど残った",
     "zh-CN": "房租目标 %s · 刚好留够",
     "zh-TW": "房租目標 %s · 剛好留夠"
+  },
+  "housing_choose": {
+    "ko": "다음 달 말에 주거비 %s 남겨 두기",
+    "en": "Keep %s for housing at the end of next month",
+    "ja": "来月末に住居費として%s残す",
+    "zh-CN": "下月底留出%s作为住房费",
+    "zh-TW": "下個月底留出%s作為居住費"
+  },
+  "housing_active": {
+    "ko": "월말에 남겨 둘 주거비 %s",
+    "en": "Housing reserve goal %s",
+    "ja": "月末に残す住居費 %s",
+    "zh-CN": "月底要留的住房费 %s",
+    "zh-TW": "月底要留的居住費 %s"
+  },
+  "housing_above": {
+    "ko": "주거비 목표 %s · %s 더 남았다",
+    "en": "Housing goal %s · %s over",
+    "ja": "住居費の目標 %s · %s多く残った",
+    "zh-CN": "住房费目标 %s · 多留了%s",
+    "zh-TW": "居住費目標 %s · 多留了%s"
+  },
+  "housing_below": {
+    "ko": "주거비 목표 %s · %s 모자랐다",
+    "en": "Housing goal %s · %s short",
+    "ja": "住居費の目標 %s · %s足りなかった",
+    "zh-CN": "住房费目标 %s · 还差%s",
+    "zh-TW": "居住費目標 %s · 還差%s"
+  },
+  "housing_exact": {
+    "ko": "주거비 목표 %s · 딱 맞게 남았다",
+    "en": "Housing goal %s · Right on target",
+    "ja": "住居費の目標 %s · ぴったり残った",
+    "zh-CN": "住房费目标 %s · 刚好够",
+    "zh-TW": "居住費目標 %s · 剛好夠"
   }
 }

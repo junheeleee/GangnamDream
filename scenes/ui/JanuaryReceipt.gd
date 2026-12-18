@@ -57,6 +57,7 @@ var month_number: int = 1
 var closing_turn := 0
 var calendar_year := 0
 var home_surface := ""
+const DESK := preload("res://scenes/fx/StudioDesk.gd")
 const HOMES := preload("res://content/meta/hands_on_locations.json")
 
 func _desk_art() -> String:
@@ -74,8 +75,9 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_STOP
 	var art := ImageRegistry.load_texture(_desk_art())
-	if closing_turn > 48 and home_surface == "oneroom":
-		add_child(preload("res://scenes/fx/StudioDesk.gd").new(art, false))
+	var notebook := str(HOMES.data.home_surfaces.notebook.get(home_surface, "")).get_file().get_basename()
+	if closing_turn > 48 and notebook in DESK.ROOMS:
+		add_child(DESK.for_room(notebook, art, ceili(float(closing_turn) / 48.0), false))
 	else:
 		var desk := TextureRect.new()
 		desk.texture = art
