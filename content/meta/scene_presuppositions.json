@@ -4590,8 +4590,42 @@
    ]
   },
   "arc_36_body_signal": {
-   "reviewed": "2026-12-10",
-   "checks": []
+   "reviewed": "2026-12-18",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "한 시간을 비워 두고",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "changed_routine"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "내일 칸에 순서까지",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "maintained_routine"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "러닝화를 꺼내 3킬로를 뛴 날",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "restarted_exercise"
+      }
+     ]
+    }
+   ]
   },
   "arc_gangnam_real_estate": {
    "reviewed": "2026-12-10",
@@ -5099,8 +5133,53 @@
    "checks": []
   },
   "arc_37_reckoning": {
-   "reviewed": "2026-12-10",
-   "checks": []
+   "reviewed": "2026-12-18",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "월 목표액을 올려 잡은 날",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "year3_doubled_down"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "목표 금액을 고칠까 말까",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "year3_questioned_path"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "계산기를 덮고 그 밑줄만",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "year3_steady_path"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "카페 구석에 앉아 계획을",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "vision_revised"
+      }
+     ]
+    }
+   ]
   },
   "arc_daeun_hometown_table_hands": {
    "reviewed": "2026-12-10",
@@ -5175,8 +5254,90 @@
    "checks": []
   },
   "arc_final_year_start": {
-   "reviewed": "2026-12-10",
-   "checks": []
+   "reviewed": "2026-12-18",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "지난 4년간 쓴 노트를",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "final_year_resolve"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "식비 옆에 ‘다음 달에 비교’라고 써",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "final_year_realistic"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "어젯밤에 하다 만 곱셈",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "final_year_open"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "계획을 그대로 밀고 가기로",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "arc_year_three_crossroads_seen"
+      },
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "never_stop"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "횡단보도 앞에서 무리다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "arc_year_three_crossroads_seen"
+      },
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "pivoted_to_safe"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "접어 넣은 목록",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "arc_year_three_crossroads_seen"
+      },
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "plays_hand"
+      }
+     ]
+    }
+   ]
   },
   "arc_jiyeon_narrow_room_1": {
    "reviewed": "2026-12-10",

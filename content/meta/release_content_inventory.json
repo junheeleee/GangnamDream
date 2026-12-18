@@ -664,7 +664,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost"],
-        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "c394b0a28b5a2ea9c4243f54e571fb8ba9978923e3ae92e155b646e92c659eae"
+        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "c1c23cc6d455ebc47ba282c61d34f7bef9fbab4631e2ee0a5816fc751948e158"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 126, "expected_file_count": 45, "expected_ids_sha256": "3e45ed23f37c5a495f9a8035e72ceacb9766edd1c1e8c3ed81df11af95076133", "expected_content_sha256": "a772770fa7ad6642e27cff436c88d0c79ab4c65428c5255be2c032839a0d6017"
+        "expected_event_count": 125, "expected_file_count": 45, "expected_ids_sha256": "008e9465f893f8576fc96c5fde42ec88c79bae0810830172f080dbfb88080871", "expected_content_sha256": "71a2a5a243804eb1ecaece1247cda05d2f8989c446e241d85360895d0413a40c"
       },
       "facts": [
         {
@@ -877,8 +877,8 @@
         "categories": [], "tags": [],
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
-        "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 79, "expected_file_count": 38, "expected_ids_sha256": "08d28149230f33572abc1c4041f364e4474e103fa55e4c8c6bc2eedc73eb8177", "expected_content_sha256": "c3d86b05ffe46ab724a1d00653ffcb89a33b7c6508aa2bd58fc9741912ee5d4b"
+        "reviewed_search_noise_ids": ["arc_year3_close"],
+        "expected_event_count": 78, "expected_file_count": 38, "expected_ids_sha256": "4c549735af4b7c9a2b211ee3c80068088c2a7d1aacf0534de6330b2822ccd9fb", "expected_content_sha256": "dc086d07038a149517692b2180505e62d9f8669b1388499aab8bf2aef1b8fe62"
       },
       "facts": [
         {
