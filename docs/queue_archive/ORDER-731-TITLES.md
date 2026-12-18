@@ -649,4 +649,19 @@
 
 ### 12월 18일 · 서울역에서 마주친 부자와 마지막 주에 돌려 본 하루
 
-[~] 착수. 174주 발신과 미발신의 일곱 답을 175주 귀경 회상으로 잇고 서울역에서 만난 부자의 동선·선택·190주 회상을 맞춘다. T2 결과 회수. 열차 창에서 전철역으로 이어지는 기존 장소와 계단, 선택 2개를 유지한다. 204주 수면·휴식·메모 선택의 결과와 240주 마지막 서명 뒤 본문에서 사라진 기억을 확인한다. T2에서 T1로, 204주 기존 조건·효과·번호, 240주 기존 서명·연락 상대·정산과 엔딩 판정은 유지한다. 범위는 systems/{AfterChoice,LateChoices}.gd, locale/{after_choice,late_choices}.json, content/events*/arc_midgame.json, 필요 시 content/meta/{scene_presuppositions,full_game_localization,release_content_inventory}.json, docs/CONTENT_RATING_INVENTORY.md, tools/{AfterChoiceCheck.gd,full_game_volume_baseline.json}, 이 기록과 CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,queue_active/ORDER-846}.md의 진행 링크다. 다섯 언어·저장 복원·열 유형의 데모 이어하기를 비교한다.
+[x] 174주 발신과 미발신의 일곱 답을 175주 귀경 회상으로 잇고 서울역에서 만난 부자의 동선·선택·190주 회상을 맞춘다. T2 결과 회수. 열차 창에서 전철역으로 이어지는 기존 장소와 계단, 선택 2개를 유지한다. 204주 수면·휴식·메모 선택의 결과와 240주 마지막 서명 뒤 본문에서 사라진 기억을 확인한다. T2에서 T1로, 204주 기존 조건·효과·번호, 240주 기존 서명·연락 상대·정산과 엔딩 판정은 유지한다. 범위는 systems/{AfterChoice,LateChoices}.gd, locale/{after_choice,late_choices}.json, content/events*/arc_midgame.json, 필요 시 content/meta/{scene_presuppositions,full_game_localization,release_content_inventory}.json, docs/CONTENT_RATING_INVENTORY.md, tools/{AfterChoiceCheck.gd,full_game_volume_baseline.json}, 이 기록과 CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,queue_active/ORDER-846}.md의 진행 링크다. 다섯 언어·저장 복원·열 유형의 데모 이어하기를 비교한다.
+
+**확인한 범위**. 원고와 첫 연결은 297791d59다. 첫 열 판 중 투자형 한 판에서 직업 결말을 거치면 마지막 서명 대신 창문을 열었던 밤을 먼저 보여 줬다. 이 경우에만 수면 회상이 빠졌다. b626a4118에서 기존 회상과 순서를 지킨 채 앞에 수면 선택을 이었다. 서명했다는 전제는 뺐다. 원래 수면 선택을 보여 주던 세 본문에는 덧붙이지 않는다.
+
+| 실제 행동 | 반영 위치 | 지킨 조건 |
+|---|---|---|
+| 174주 열차에서 전화하고 한 대답 3개, 안 걸고 한 행동 4개 | systems/LateChoices.gd의 train_reply, systems/AfterChoice.gd의 175·181·190주, locale/after_choice.json의 lift·pocket·stairs | 집에 갔다가 서울역으로 돌아오지 않는다. 국수를 먹었다고 간주하지 않는다. 발신과 대답 기록이 서로 모순되면 회상을 만들지 않는다. |
+| 204~214주 arc_37_burn_or_light의 알람·쉬는 날·수첩 | 다섯 언어 arc_midgame.json 제목·기본 본문·선택·결과 8곳, 240주 LateChoices._last_evening과 locale/late_choices.json의 lastSleep·lastRest·lastNote | 이번 판의 선택 기록과 표시가 일치해야 한다. 기존 첫 문단 안에 넣어 이후 문단 번호, 238주 정산 회상, 일반·지연 편지의 상대와 선택을 지킨다. |
+
+- 다섯 언어에서 7개 답 × 서울역 행동 2개 × 아버지 상태 2개 × 계단 선택 2개를 조합한 화면 조건 시험 280건. 본문·결과 5,320쪽, 선택 560건, 저장 후 복원과 중복 방지를 확인했다. 실제 완주 열 판은 세 통화 답을 모두 거쳤지만 서울역에서는 모두 같이 탔다. 미발신은 별도 완주 한 판, 국숫집은 조건 시험에서 확인했다.
+- 204주 기존 다섯 본문과 이전 결과 저장, 240주 서명과 서명 없는 회상에서 처음부터 읽기 30건, 바꾸기 전 문단 위치 0·2에서 다시 열기 60건을 확인했다. 후자는 마지막 주 장면과 기록을 준비한 시험이다. 1280×800에서 다섯 언어를 촬영하고 자막과 화면 전환을 표본 확인했다. 빠르게 끝내면 종료 때 음원이 남는 경우는 실제 시간에 맞춰 다시 실행해 오류 없이 종료했다.
+- 제목부터 결과까지 바뀐 원문의 일·중 간체·중 번체 24곳을 대조해 원장에 반영했다. 기존 뉴스 393곳과 엔딩 1곳의 과거 해시 차이는 그대로다. 등급 자료는 ‘두려움’이 사라져 자동 후보가 한 건 빠졌고 인용 원장과 분량 기준은 바뀌지 않았다. 최종 문구 검수는 게임 완성 후 진행한다.
+- 23개 표적 검사와 AfterChoiceCheck를 통과했다. 데모 저장 열 개로 49~240주와 후일담 여섯 쪽을 두 차례 자동 진행했다. 첫 시험의 누락을 고친 뒤 열 판 모두 서울역, 주머니, 계단, 수면 선택 회상이 맞았다. 마지막 주에는 알람 2판, 휴식 7판, 수첩 1판이었다. 지연에게 보내는 편지 2판을 포함해 같은 입력에서 사건 선택, 매주 현금·체력·멘탈·순자산, 엔딩·후일담, 칭호·업적이 이전과 일치했다. 관계형 한 판은 174주에 자동으로 고르는 답이 달라져 이전 입력에 맞췄다.
+- 관계형에서 204주만 달리 골랐을 때 다음 주 체력은 알람 80, 휴식 86, 수첩 83이었다. 알람 판은 218주, 수첩 판은 220주에 수면 부족이 나왔고 휴식 판은 나오지 않았다. 세 판 모두 결말은 같았다. 45쌍에서 같은 주에 겹친 본문 줄의 글자 비율 중앙값은 4년 차 60.3%에서 59.47%, 5년 차 51.22%에서 51.38%로 바뀌었다. 5년 차의 반복은 줄지 않았다. 사람이 느끼는 여운이나 플레이 시간은 측정하지 않았다.
+- 근거는 build/station731의 delta, beforefix, post의 tests.log·matrix·shotFinal·shotAltFinal·settled·results·pairs.json과 matched·skip·sleep·note의 각 판이다. 이전 것은 build/ktx731의 matched, 관계형은 match와 skip이다. 앞선 b6fe0ec53의 자동 검사 50218069152는 두 항목 통과했다.
+- 다음은 열 판 모두에 나온 205주 현수의 사무실 회상과 224주 집을 보러 간 민준의 발뒤꿈치에 아이가 신고 있던 양말이 붙는 장면이다. 아버지 사별 여부, 통화 직후의 약속, 집을 보지 않고 묻는 경우도 대조한다. 214주 첫날 동선, 수면 부족의 ‘밤새 뭔가를 했다’, 투자형 240주 ‘그때 받아들인 것을 지금도 받아들인다’도 앞 장면과 함께 확인한다.

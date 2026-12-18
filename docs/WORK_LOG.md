@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [맥·161~229주](queue_archive/ORDER-731-TITLES.md) `260e47454`.
+- [맥·161~240주](queue_archive/ORDER-731-TITLES.md) `b626a4118`.
 
 ## 2026-12-17
 
