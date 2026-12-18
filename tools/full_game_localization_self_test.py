@@ -144,6 +144,10 @@ class ExchangeTests(unittest.TestCase):
                     self.assertEqual(tool.translation_errors(leaf, "ja", target), [])
                     for wrong in changes:
                         self.assertTrue(tool.translation_errors(leaf, "ja", target.replace(good, wrong)), wrong)
+                    if phrase in ("조회수 10만", "넉 달"):
+                        alternate = edited.replace("조회수 10만", "조회수가 10만").replace("넉 달", "네 달")
+                        revised = tool.Leaf("events", owner, leaf.source_path, path, alternate, "event_standard")
+                        self.assertEqual(tool.translation_errors(revised, "ja", target), [])
 
     def test_first_meeting_age_banknote_counts_and_total(self):
         def errors(field, source, target):
@@ -160,6 +164,9 @@ class ExchangeTests(unittest.TestCase):
         source = "5만원짜리 한 장과 만원짜리 세 장. {name}은 8만원을 받았다."
         target = "5万ウォン札を一枚と、1万ウォン札を三枚。{name}は8万ウォンを受け取った。"
         self.assertEqual(errors(field, source, target), [])
+        for variant in ("5만 원권 한 장과 만 원권 석 장. {name}은 8만 원을 받았다.",
+                        "50,000원권 1장과 10,000원권 3장. {name}은 80,000원을 받았다."):
+            self.assertEqual(errors(field, variant, target), [])
         self.assertEqual(errors(field, source.replace("과 만", "과 1만"),
                                 target.replace("一枚", "1枚").replace("三枚", "3枚")), [])
         for old, new in (("5万", "1万"), ("三枚", "二枚"), ("一枚", "三枚"), ("8万", "7万"),

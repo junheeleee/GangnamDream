@@ -3523,23 +3523,23 @@ def _ui_resume_answer_numbers(leaf: Leaf, locale: str, target: str):
 # These fields mix digit and written forms. Bind the unit to the value, not
 # the surrounding narration. A denomination and its count form one fact, so
 # swapping the two counts cannot pass merely because the total still matches.
-_JA_CRASH_AGE = (("age band", r"(?:30|삼십)대 *초반", r"(?:30|三十)代前半"),)
+_JA_CRASH_AGE = (("age band", r"(?:(?:30|삼십)대|서른) *초반", r"(?:30|三十)代前半"),)
 _JA_SCENE_FACTS = {
     **{f"events:arc_jiyeon_01_crash:/{field}": _JA_CRASH_AGE
        for field in ("description", "description_orthodox", "description_unorthodox")},
     "events:arc_jiyeon_01_crash:/choices/1/result_text": (
-        ("50000 won note", r"(?:5|오)만 *원짜리 *(?:한|1) *장",
+        ("50000 won note", r"(?:(?:5|오)만|50,?000) *원(?:짜리|권) *(?:한|1) *장",
          r"(?:(?:5|五)万|50,?000)ウォン札(?:を)?(?:一|1)枚"),
-        ("10000 won notes", r"(?<![일이삼사오육칠팔구십백천])(?:1|일)?만 *원짜리 *(?:세|3) *장",
+        ("10000 won notes", r"(?<![일이삼사오육칠팔구십백천])(?:(?:1|일)?만|10,?000) *원(?:짜리|권) *(?:세|석|3) *장",
          r"(?:(?:1|一)?万|10,?000)ウォン札(?:を)?(?:三|3)枚"),
-        ("total", r"(?:8|팔)만 *원(?!짜리)", r"(?:(?:8|八)万|80,?000)ウォン(?!札)"),
+        ("total", r"(?:(?:8|팔)만|80,?000) *원(?!짜리|권)", r"(?:(?:8|八)万|80,?000)ウォン(?!札)"),
     ),
     "events:politics_025:/description": (
-        ("view count", r"조회 *수 *(?:10만|100,?000)(?![\d만억]| *원)",
+        ("view count", r"조회 *수[가도는]? *(?:10만|100,?000)(?![\d만억]| *원)",
          r"(?:閲覧|アクセス|再生)数[はがも]? *(?:(?:10|十)万|100,?000)(?![\d万億]| *ウォン)"),
     ),
     "events:callback_envelope_kept_final_weight:/description": (
-        ("elapsed months", r"(?:넉 *달|4 *개월)", r"(?:四|4)[かカヶケ箇]月"),
+        ("elapsed months", r"(?:[넉네] *달|4 *개월)", r"(?:四|4)[かカヶケ箇]月"),
     ),
 }
 
@@ -3738,6 +3738,10 @@ def translation_errors(leaf: Leaf, locale: str, text: Any) -> list[str]:
                     source_numbers = value
                 else:
                     target_numbers = value
+        # A banknote must keep its count before generic currency normalization.
+        if leaf.id in _JA_SCENE_FACTS:
+            source_numbers, target_numbers = _ja_scene_fact_numbers(
+                leaf.id, source_numbers, target_numbers, errors)
         # Mixed Korean thousand/hundred-man, grouped/plain thousands and the observed
         # native 오천 amount are each one won amount, independent of grouping.
         # Match its value/currency, then normalize those exact spans so Japanese
@@ -4236,9 +4240,6 @@ def translation_errors(leaf: Leaf, locale: str, text: Any) -> list[str]:
             errors.extend(dice_errors)
         if coffee_numbers is not None:
             source_numbers, target_numbers, _coffee_errors = coffee_numbers
-        if leaf.id in _JA_SCENE_FACTS:
-            source_numbers, target_numbers = _ja_scene_fact_numbers(
-                leaf.id, source_numbers, target_numbers, errors)
         if sorted(numeric.findall(source_numbers)) != sorted(numeric.findall(target_numbers)):
             errors.append("explicit numeric value/sign mismatch")
         if career_specialization is not None and numeric.findall(source_numbers) != numeric.findall(target_numbers):
