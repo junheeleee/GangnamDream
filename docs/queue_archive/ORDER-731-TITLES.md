@@ -669,3 +669,5 @@
 ### 12월 18일 · 현수가 다시 건 전화와 강남에서 본 집
 
 [~] 착수. T2 두 묶음. 200~201주 영상 통화의 말과 84·86주 같이 먹은 반찬을 205주에 이어 208주 민준과의 식사 또는 모자와의 통화로 돌려준다. 사별, 다른 대답, 만나지 않은 경우에 장소나 약속을 지어내지 않는다. 222주 횡단보도에서 남긴 기록을 224주 집을 보거나 이사 사정을 묻는 선택, 225주 그림과 이후 회상으로 잇는다. 집을 보지 않은 판의 시야와 총자산·현금의 차이를 지킨다. 기존 전화 연출, 장소와 배경음, 읽기 화면의 장소 전환, 선택 번호·저장과 수치·엔딩 조건을 유지한다. 범위는 locale/after_choice.json, systems/AfterChoice.gd, tools/AfterChoiceCheck.gd, 필요한 통화 정합 수정은 content/events*/arc_hyunsu.json과 locale/year_five_choices.json, 관련 원장 content/meta/{full_game_localization,scene_presuppositions,release_content_inventory}.json, docs/CONTENT_RATING_INVENTORY.md, 이 기록과 CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,queue_active/ORDER-846}.md의 링크다. 다섯 언어로 저장·화면·갈래와 열 유형의 데모 이어하기를 대조한다.
+
+[~] 착수. 같은 묶음의 CI 복구. 50222619968이 알린 174주 무발신 최단 경로에서 회상을 건너뛰면 아버지와의 대화가 한 줄도 없었다. 민준이 아버지 전화를 받는다면 어떻게 대답할지 생각하는 기존 대목을 5언어로 들려준다. 통화 사실이나 선택은 바꾸지 않는다. 범위는 content/events*/arc_drama.json, 해당 번역 원장·전제·등급 목록과 문서, tools/full_game_volume_baseline.json과 위 기록이다. 정점 장면의 공통 기준을 유지한다.
