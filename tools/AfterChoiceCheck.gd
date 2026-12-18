@@ -14,6 +14,7 @@ func _ready() -> void:
 		_expect("ダエン" not in str(row.get("ja", "")), "Daeun name differs from the Japanese cast")
 		for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
+	_changwon()
 	_third_year()
 	_train_and_bench()
 	_station()
@@ -780,6 +781,73 @@ func _late_pick(week: int, branch: String, option: int) -> void:
 	_expect(AFTER.commit(week,key,option)==L.line(branch+str(option)), "answer " + branch)
 	_expect(AFTER.commit(week,key,option).is_empty(), "duplicate " + key)
 	_expect(before == [GameState.money,GameState.health,GameState.mental,GameState.get_total_asset_value()], "double settlement " + key)
+
+
+func _changwon() -> void:
+	var language := LocaleManager.language
+	var homes := ["gosiwon", "oneroom", "villa", "apartment"]
+	var bills := ["arc_y4_bill_night", "arc_y4_bill_night_unattached", "arc_y4_bill_night_jiyeon"]
+	for code in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(code)
+		for visit in 4:
+			for reply in 2:
+				GameState.start_new_game()
+				var before := [GameState.money, GameState.health, GameState.mental]
+				GameState.turn = 97
+				GameState.event_log.append(_applied("arc_father_04_visit", 96, visit))
+				var call := AFTER._words(["coat", "coat_visit"+str(visit), "coat_end"])
+				_expect(AFTER.scene(97).get("text") == call, "hospital visit "+code)
+				_expect(AFTER.commit(97,"coat",reply) == AFTER.text("coat_"+str(reply)), "cleaner "+code)
+				GameState.turn = 99
+				GameState.housing = homes[visit]
+				var box := AFTER._words(["parcel_"+homes[visit],"parcel","parcel_"+str(reply),"parcel_end"])
+				_expect(AFTER.scene(99).get("text") == box, "wrong doorstep "+code)
+				AFTER.commit(99,"parcel",0)
+				_expect(AFTER.scene(99).is_empty(), "second parcel "+code)
+				var day := (visit + reply) % 3
+				GameState.event_log.append(_applied("arc_35_birthday",101,day))
+				GameState.turn = 102
+				_expect(AFTER.scene(102).get("text") == AFTER._words(["birthday","birthday_day"+str(day),
+					"birthday_end"]), "birthday plan "+code)
+				AFTER.commit(102,"birthday",reply)
+				GameState.flags[AFTER.BOOK].cup = {"week":50,"pick":reply}
+				GameState.turn = 103
+				_expect(AFTER.scene(103).get("text") == AFTER._words(["cup_return"+str(reply),"name"]), "caller "+code)
+				_expect(AFTER.commit(103,"name",reply) == AFTER.text("name_"+str(reply)), "army story "+code)
+				GameState.turn = 181
+				GameState.event_log.append(_applied(bills[visit%3],181,day))
+				_expect(AFTER.scene(181).is_empty(), "never met at the station "+code)
+				var book: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+				for ride in 2:
+					GameState.flags[AFTER.BOOK] = book.duplicate(true)
+					GameState.flags[AFTER.BOOK].lift = {"week":175,"pick":ride}
+					var seam := AFTER._words(["pocket_night"+str(day), "pocket", "pocket_sew" if reply == 0 else "pocket_name",
+						"pocket_lift" if ride == 0 else "pocket_supper", "pocket_end"])
+					_expect(AFTER.scene(181).get("text") == seam, "station and bill "+code)
+				_expect(AFTER.commit(181,"pocket",reply) == AFTER.text("pocket_"+str(reply)), "repair "+code)
+				GameState.turn = 237
+				GameState.event_log.append(_applied("arc_father_passing" if visit%2 else "arc_y4_father_crisis_stabilized",188,0))
+				GameState.flags[AFTER.BOOK].change_return = {"week":225,"pick":reply}
+				var last: String = AFTER.scene(237).get("text","")
+				_expect(AFTER.text("closing_lining" if reply == 0 else "closing_button") in last, "repair lost "+code)
+				_expect(AFTER.text("closing_pass" if visit%2 else "closing_stable") in last, "wrong father "+code)
+				_expect(before == [GameState.money, GameState.health, GameState.mental], "double payment "+code)
+	LocaleManager.set_language(language)
+	GameState.start_new_game()
+	GameState.turn = 97
+	GameState.event_log.append(_applied("arc_father_04_visit",98,0))
+	_expect(AFTER.scene(97).get("text") == AFTER._words(["coat","coat_address","coat_end"]), "future visit")
+	GameState.flags[AFTER.BOOK] = {"coat":{"week":98,"pick":0},"cup":{"week":50,"pick":0.5}}
+	GameState.turn = 99
+	_expect(AFTER.scene(99).is_empty(), "wrong suit week")
+	GameState.turn = 103
+	_expect(AFTER.scene(103).is_empty(), "fractional phone memory")
+	GameState.turn = 181
+	GameState.flags[AFTER.BOOK].coat.week = 97
+	GameState.flags[AFTER.BOOK].lift = {"week":176,"pick":0}
+	_expect(AFTER.scene(181).is_empty(), "wrong station week")
+	GameState.flags[AFTER.BOOK].lift.week = 175
+	_expect(AFTER.scene(181).get("text","").begins_with(AFTER.text("pocket")), "invented payment")
 
 
 func _third_year() -> void:

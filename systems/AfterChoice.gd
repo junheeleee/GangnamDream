@@ -160,6 +160,23 @@ static func _laundry(book: Dictionary, extra := "") -> Dictionary:
 		"floor_end", _memory(book, "door", 172, "floor_case", "floor_coats"), "floor_plan", extra])
 
 
+static func _suit() -> Dictionary:
+	# A visit can end at the door. Never infer a conversation from the trip.
+	var visit := LATE._read("arc_father_04_visit", 96, 96, 4)
+	var reply := "coat_address" if visit < 0 else "coat_visit" + str(visit)
+	return _scene("coat", ["coat", reply, "coat_end"])
+
+
+static func _jacket(book: Dictionary) -> Dictionary:
+	var coat := FIFTH._choice(book, "coat", 97)
+	var lift := FIFTH._choice(book, "lift", 175)
+	if coat < 0 or lift < 0: return {}
+	var bill := LATE._bill()
+	var start := "" if bill < 0 else "pocket_night" + str(bill)
+	return _scene("pocket", [start, "pocket", "pocket_sew" if coat == 0 else "pocket_name",
+		"pocket_lift" if lift == 0 else "pocket_supper", "pocket_end"])
+
+
 static func _day(week: int, book: Dictionary) -> Dictionary:
 	match week:
 		49:
@@ -177,15 +194,22 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 		86:
 			if answer("terminal") >= 0:
 				return _scene("rice", ["rice", "rice_" + str(answer("terminal")), "rice_end"], "park_bench_day")
-		97: return _scene("coat", ["coat"])
+		97: return _suit()
 		99:
-			if answer("coat") >= 0:
-				return _scene("parcel", ["parcel", "parcel_" + str(answer("coat")), "parcel_end"])
+			var coat := FIFTH._choice(book, "coat", 97)
+			if coat >= 0:
+				var room := "parcel_home"
+				if GameState.housing in ["gosiwon", "oneroom", "villa", "apartment"]:
+					room = "parcel_" + GameState.housing
+				return _scene("parcel", [room, "parcel", "parcel_" + str(coat), "parcel_end"])
 		102:
-			if pick("arc_35_birthday") >= 0: return _scene("birthday", ["birthday"], "cafe")
+			var birthday := LATE._read("arc_35_birthday", 1, week, 3)
+			if birthday >= 0:
+				return _scene("birthday", ["birthday", "birthday_day" + str(birthday), "birthday_end"], "cafe")
 		103:
-			if answer("cup") >= 0:
-				return _scene("name", ["cup_return" + str(answer("cup")), "name"])
+			var cup := FIFTH._choice(book, "cup", 50)
+			if cup >= 0:
+				return _scene("name", ["cup_return" + str(cup), "name"])
 		105:
 			var pitch := LATE._read(PITCH, 1, week, 3)
 			if pitch >= 0:
@@ -322,9 +346,7 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 				elif suffix == "_self": reaction = ["borrow_solo", "borrow_offer", "who_signed"][deal]
 				elif suffix == "": reaction = ["borrow_solo", "borrow_wait", "who_signed"][deal]
 				return _scene("borrow", ["borrow", reaction, "borrow_end"])
-		181:
-			if answer("coat") >= 0 and answer("lift") >= 0:
-				return _scene("pocket", ["pocket", _part("coat", "pocket_sew", "pocket_name"), "pocket_end"])
+		181: return _jacket(book)
 		183:
 			var visit := pick("arc_y4_first_window")
 			var list := pick("arc_y4_first_list")
