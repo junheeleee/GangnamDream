@@ -4376,7 +4376,18 @@
       "why": "노출 사건의 상태 계약",
       "paths": [
         "content/events/**",
-        "content/meta/exposed_event_state_contracts.json"
+        "content/events_en/**",
+        "content/meta/exposed_event_state_contracts.json",
+        "content/meta/event_director.json",
+        "content/meta/story_rules.json",
+        "content/meta/story_schedule.json",
+        "assets/event_visual_contracts.json",
+        "assets/scene_audio_manifest.json",
+        "scenes/MainGame.gd",
+        "systems/StoryScheduler.gd",
+        "tools/story_schedule.py",
+        "tools/event_director_audit.py",
+        "tools/exposed_state_consistency_audit.py"
       ]
     },
     {

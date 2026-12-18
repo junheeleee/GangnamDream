@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 410,
-    "exposed_count": 567,
-    "root_ids_sha256": "554acb64ede15bddfe74d1c4d136096eb5b9d31a1478f7d59e74800e56d8260d",
-    "exposed_ids_sha256": "6ccbe2dd29363cdb7f3f5bf618a5de641ed4f551a7cf00dc03bb37018fb02953"
+    "root_count": 413,
+    "exposed_count": 570,
+    "root_ids_sha256": "c345400f028b17d4d33d7ae2feeb6a0f14a1ffbaf7804692cfa34efbf4d81e47",
+    "exposed_ids_sha256": "cc29f2e5e7ba94993a35ca0de8eb76baf4e77774701e08d8bd914c0bbaa99082"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -1012,6 +1012,18 @@
     "arc_minseo_03b_not_arrived": [
       "location",
       "relationship"
+    ],
+    "arc_money_check_high": [
+      "housing",
+      "location"
+    ],
+    "arc_money_check_low": [
+      "housing",
+      "location"
+    ],
+    "arc_money_check_mid": [
+      "housing",
+      "location"
     ],
     "arc_money_loneliness": [
       "father_life",
@@ -2505,6 +2517,9 @@
     "arc_gosiwon_wall": "chapter_one_canon",
     "arc_intro_02_dad_call": "chapter_one_canon",
     "arc_intro_03_sns": "chapter_one_canon",
+    "arc_money_check_high": "chapter_one_canon",
+    "arc_money_check_low": "chapter_one_canon",
+    "arc_money_check_mid": "chapter_one_canon",
     "arc_temptation_01": "chapter_one_canon",
     "hyunsu_result_pass": "hyunsu_residence",
     "hyunsu_pivot": "hyunsu_residence",

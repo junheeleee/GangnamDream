@@ -32,8 +32,9 @@ VISUAL_PATH = ROOT / "assets" / "event_visual_contracts.json"
 AUDIO_PATH = ROOT / "assets" / "scene_audio_manifest.json"
 EVENT_EN_DIR = ROOT / "content" / "events_en"
 
-EXPECTED_ROOT_COUNT = 410
-EXPECTED_EXPOSED_COUNT = 567
+# The three first-settlement variants were formerly returned via a variable.
+EXPECTED_ROOT_COUNT = 413
+EXPECTED_EXPOSED_COUNT = 570
 ALLOWED_DOMAINS = {
     "employment",
     "housing",
@@ -70,6 +71,9 @@ DEFAULT_FIXED_LOCATION_CONTEXTS = {
     "arc_gosiwon_wall": "chapter_one_canon",
     "arc_intro_02_dad_call": "chapter_one_canon",
     "arc_intro_03_sns": "chapter_one_canon",
+    "arc_money_check_high": "chapter_one_canon",
+    "arc_money_check_low": "chapter_one_canon",
+    "arc_money_check_mid": "chapter_one_canon",
     "arc_temptation_01": "chapter_one_canon",
     "hyunsu_result_pass": "hyunsu_residence",
     "hyunsu_pivot": "hyunsu_residence",
@@ -380,6 +384,9 @@ def build_contract(
     ):
         neutral_contexts = existing["reviewed_neutral_contexts"]
 
+    # Rebuilding the list of reachable events must not erase domains that
+    # reviewers added beyond the keyword detector's minimum classification.
+    reviewed = (existing or {}).get("state_sensitive", {})
     sensitive: dict[str, list[str]] = {}
     neutral: list[str] = []
     for event_id in sorted(exposed):
@@ -401,6 +408,7 @@ def build_contract(
         if is_sensitive:
             if not domains:
                 domains.add("location")
+            domains.update(reviewed.get(event_id, []))
             sensitive[event_id] = sorted(domains)
         else:
             neutral.append(event_id)
@@ -410,8 +418,8 @@ def build_contract(
         existing.get("fixed_location_contexts"), dict
     ):
         fixed_contexts = {
-            str(key): str(value)
-            for key, value in existing["fixed_location_contexts"].items()
+            **DEFAULT_FIXED_LOCATION_CONTEXTS,
+            **existing["fixed_location_contexts"],
         }
     required_layers = DEFAULT_REQUIRED_LAYER_CONTRACTS
     if isinstance(existing, dict) and isinstance(
