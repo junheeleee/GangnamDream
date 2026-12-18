@@ -15,6 +15,8 @@ func _ready() -> void:
 		for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
 	_train_and_bench()
+	_station()
+	_last_evening()
 	_late()
 	_saturday()
 	_coat()
@@ -770,6 +772,81 @@ func _late_pick(week: int, branch: String, option: int) -> void:
 	_expect(AFTER.commit(week,key,option)==L.line(branch+str(option)), "answer " + branch)
 	_expect(AFTER.commit(week,key,option).is_empty(), "duplicate " + key)
 	_expect(before == [GameState.money,GameState.health,GameState.mental,GameState.get_total_asset_value()], "double settlement " + key)
+
+
+func _station() -> void:
+	const DIAL := "arc_father_call_on_ktx_number"
+	const HEARD := "arc_y4_father_call_answered_on_ktx"
+	const MISSED := "arc_y4_father_call_missed_on_ktx"
+	const PARTS := [["lift_heard","lift_heard1","lift_heard2"],
+		["lift_missed","lift_missed1","lift_missed2","lift_missed3"]]
+	var language := LocaleManager.language
+	for code in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(code)
+		for dial in 2:
+			for reply in PARTS[dial].size():
+				GameState.start_new_game()
+				GameState.turn = 175
+				var path := HEARD if dial == 0 else MISSED
+				GameState.event_log.append(_applied(DIAL,174,dial))
+				_expect(AFTER.scene(175).is_empty(),"station before reply")
+				GameState.event_log.append(_applied(path,174,reply))
+				var day := AFTER.scene(175)
+				var words := AFTER.text("lift")+"\n\n"+AFTER.text(PARTS[dial][reply])+"\n\n"+AFTER.text("lift_end")
+				_expect(day.get("text") == words and day.bg == "seoul_station_parents_concourse"
+					and day.places == {2:"seoul_subway_transfer_passage"}, "station replay "+path+str(reply))
+				var option: int = reply % 2
+				_expect(AFTER.commit(175,"lift",option) == AFTER.text("lift_"+str(option)), "station result")
+				GameState.flags[AFTER.BOOK] = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+				_expect(AFTER.scene(175).is_empty(), "station twice")
+				GameState.turn = 190
+				GameState.event_log.append(_applied("arc_y4_father_crisis_stabilized",188,0))
+				GameState.event_log.append(_applied("story_four_year",189,0))
+				var stairs: String = AFTER.scene(190).get("text","")
+				_expect(AFTER.text("stairs_elevator" if option == 0 else "stairs_noodle") in stairs, "lost station answer")
+				_expect(AFTER.text("stairs_noodle" if option == 0 else "stairs_elevator") not in stairs, "other station answer")
+	LocaleManager.set_language(language)
+	GameState.start_new_game()
+	GameState.turn = 175
+	GameState.event_log.append(_applied(HEARD,174,0))
+	_expect(AFTER.scene(175).get("id") == "lift" and AFTER.LATE.train_reply().is_empty(), "old log station only")
+	GameState.event_log.append(_applied(DIAL,174,1))
+	_expect(AFTER.scene(175).is_empty(),"station wrong call")
+	GameState.event_log.append(_applied(MISSED,174,1))
+	_expect(AFTER.scene(175).is_empty(),"two train replies")
+
+
+func _last_evening() -> void:
+	const L := AFTER.LATE
+	const FLAGS := ["final_burn","rested_finally","reflected_on_state"]
+	const KEYS := ["lastSleep","lastRest","lastNote"]
+	const SIGNED := ["final_signature_owned","final_signature_collateral","final_signature_people"]
+	const EVENT := "arc_37_burn_or_light"
+	const TAIL := "\n\n[color=#9aa4b2]memory[/color]"
+	var language := LocaleManager.language
+	for code in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(code)
+		for index in 3:
+			GameState.start_new_game()
+			GameState.turn = 240
+			GameState.flags[FLAGS[index]] = true
+			var event: Dictionary = DataRegistry.find_event(L.LAST)
+			var original: String = event.description_if_known[SIGNED[index]]
+			GameState.flags[SIGNED[index]] = true
+			_expect(L.opening(L.LAST,original,{}) == original,"last evening invented from flags")
+			GameState.event_log.append(_applied(EVENT,204+index*5,index))
+			for id in L.FINAL_LETTERS:
+				var base: String = original if id == L.LAST else DataRegistry.find_event(id).description
+				var actual := L.opening(id,base+TAIL,{})
+				_expect(actual.count(L.line(KEYS[index])) == 1 and actual.replace("\n"+L.line(KEYS[index]),"") == base+TAIL, "last evening "+id+code)
+			var fallback: String = event.description_if_known[FLAGS[index]]
+			_expect(L.opening(L.LAST,fallback,{}) == fallback,"double sleep memory")
+			GameState.flags[FLAGS[(index+1)%3]] = true
+			_expect(L.opening(L.LAST,original,{}) == original, "conflicting sleep memories")
+			GameState.flags.erase(FLAGS[(index+1)%3])
+			GameState.turn = 239
+			_expect(L.opening(L.LAST,original,{}) == original, "early sleep memory")
+	LocaleManager.set_language(language)
 
 
 func _train_and_bench() -> void:

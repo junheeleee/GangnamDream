@@ -1187,20 +1187,20 @@
   },
   {
     "id": "arc_37_burn_or_light",
-    "title": "Ember or Ash",
-    "description": "Lately, focus came easily. Too easily. {name} could stare into the center of the screen until the coffee went cold and hunger disappeared. He read messages without answering, revised the same sentence three times, then could not remember what had changed.\n\nThe approaching end seemed to sharpen everything. Yet the only thing in focus was the goal. Fear had receded along with every signal from his body. Certainty and numbness carried nearly the same temperature from the inside.\n\n{name} lifted the cold cup. He still could not tell whether what remained was a final ember or merely the heat left after everything had burned.",
+    "title": "Before Bed",
+    "description": "Only when he took a sip did {name} notice his coffee was cold. He checked the clock in the corner of the screen. Two hours ago he’d got up for dinner, then sat back down to fix one number.\n\nWhich number had he changed? He opened the previous file beside it and went through both line by line. Even the last row matched.\n\nIf he went to bed now, he’d start here again in the morning. {name} stood up with his cup. This time he pushed the chair under the desk.",
     "choices": [
       {
-        "text": "He cut his sleep. He only had to survive this stretch.",
-        "result_text": "{name} set the alarm earlier and replaced meals with packaged food. At the bottom of his schedule, he wrote that he would rest when this stretch was over.\n\nFor the first few days, output grew with the added hours. Then letters began to shift and saved files had to be reopened. He corrected each mistake and said he could still endure.\n\nHis face in the dawn window looked like a man concentrating. Even after the lights went out, the screen remained lit behind his eyes."
+        "text": "Sleep an hour less and finish in the morning",
+        "result_text": "{name} set his alarm an hour earlier. The next morning he sat down at his desk before he’d even washed his face.\n\nHe’d checked a whole month’s figures and still had ten minutes to spare before his usual wake-up time. He could do this again tomorrow.\n\nOn the third morning the total wouldn’t come out right. He’d counted one line twice. He cleared the sum and tried again. This time he’d skipped that line entirely."
       },
       {
-        "text": "He cleared a day and did nothing.",
-        "result_text": "{name} cleared one day and put his phone in a drawer. For the first few hours, his hand kept searching an empty pocket. He napped, cooked a meal, and walked the neighborhood at sunset.\n\nBy evening, postponed thoughts began to return. Faces and voices unrelated to the goal came with them. \n\nHe set the next morning's alarm to its old time. In the drawer, a few missed-call alerts had piled up on his phone."
+        "text": "Keep the next day off free",
+        "result_text": "On his day off, {name} silenced the alarm and put his phone in a drawer. He crawled back under the covers and patted the empty spot beside his pillow.\n\nAfter a late breakfast he lay down for a minute. When he opened his eyes, the patch of sunlight that had touched his toes was on his face.\n\nThat evening {name} opened the drawer and reached to put the phone back beside his pillow. He paused, took out the charger instead and plugged it in across the room."
       },
       {
-        "text": "He sat with it: burnout, or focus?",
-        "result_text": "{name} opened the notebook to the page where the goal first appeared. He reread the first line, the one above 3 billion won. He added the reasons that had come later, and the reasons he had lost.\n\nHe could not separate burnout from focus with certainty. He could feel whether remembering the purpose tightened his body or let it loosen.\n\n{name} set down the pen. The answer was not enough, but enough of him had returned to ask again."
+        "text": "Look back over the late nights",
+        "result_text": "{name} opened his notebook and picked out the nights he’d stayed up late. The space under each date was packed with things he’d done.\n\nOn one page he’d underlined the same amount three times. That night he’d got out of bed twice, convinced he’d made a mistake.\n\nThere was a figure beside today’s date too. {name} squeezed a note into the margin, his letters getting smaller as he went. “11:20 p.m. Checked.”"
       }
     ],
     "description_if_known": {

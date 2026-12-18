@@ -2422,67 +2422,102 @@
     "zh-TW": "「我也是。」\n\n這一句回過來，兩人都安靜了。正想著誰先開口，Minjun說起了剛才擰不開礦泉水瓶的事。兩人笑了好一陣。笑完，他才說得出昨天那個時候到底在怕什麼。"
   },
   "lift": {
-    "ko": "집에 가는 열차 안에서 아버지에게 할 말을 고르는 일은 늘 쉬웠다. 터널을 벗어나기만 하면 될 것 같았다.",
-    "en": "On the train home, choosing what to say to his father had always been easy. It felt like all he had to do was get out of the tunnel.",
-    "ja": "家に帰る列車の中で父に言うことを選ぶのは、いつも簡単だった。トンネルを抜けさえすればいい気がした。",
-    "zh-CN": "回家的列车上，挑要对父亲说的话一向很容易。好像只要出了隧道就行。",
-    "zh-TW": "回家的列車上，挑要對父親說的話一向很容易。好像只要出了隧道就行。"
+    "ko": "며칠 전 창원에서 올라와 서울역에 내렸을 때였다. 민준은 가방을 고쳐 메고 지하철 표시를 따라 걸었다.",
+    "en": "A few days earlier, Minjun had stepped off the train from Changwon at Seoul Station. He hitched his bag higher on his shoulder and followed the signs for the subway.",
+    "ja": "数日前、昌原から戻ってソウル駅で列車を降りたときのことだ。ミンジュンはかばんを肩に掛け直し、地下鉄の案内に沿って歩いた。",
+    "zh-CN": "几天前，Minjun从昌原回来，在首尔站下了车。他提了提肩上的包，跟着指示牌往地铁站走。",
+    "zh-TW": "幾天前，Minjun從昌原回來，在首爾站下了車。他把肩上的包包往上拉了拉，跟著指標往地鐵站走。"
   },
   "lift_heard": {
-    "ko": "그날 열차에서 아버지 목소리가 희미해질 때마다 수화기 구멍을 손으로 감쌌다. 옆 사람이 자고 있어서 처음에는 속삭였다. 두 번째 터널을 지나면서부터는 일어나서 객차 끝으로 나갔다.",
-    "en": "On the train that day, every time his father's voice faded, he cupped his hand around the mouthpiece. The person beside him was asleep, so at first he whispered. After the second tunnel, he got up and went to the end of the car.",
-    "ja": "あの日、列車で父の声が遠くなるたびに、送話口を手で覆った。隣の人が寝ていたので、最初はささやいた。二つ目のトンネルを過ぎてからは、立ち上がって車両の端まで出た。",
-    "zh-CN": "那天在车上，每当父亲的声音变弱，他就用手拢住话筒。邻座的人在睡觉，一开始他压低声音说。过了第二条隧道，他干脆起身走到了车厢尽头。",
-    "zh-TW": "那天在車上，每當父親的聲音變弱，他就用手攏住話筒。鄰座的人在睡覺，一開始他壓低聲音說。過了第二條隧道，他乾脆起身走到了車廂盡頭。"
+    "ko": "저기 기둥까지 열 걸음. 민준은 자꾸 걸음을 세고 있었다. 아버지 침대에서 세면대까지는 몇 걸음이나 될까.",
+    "en": "Ten steps to the pillar. He kept counting as he walked. How many steps was it from his father’s bed to the sink?",
+    "ja": "あの柱まで十歩。さっきから歩数を数えている。父のベッドから洗面台までは何歩だろう。",
+    "zh-CN": "走到那根柱子，十步。Minjun一路上总在数自己的步子。爸从病床走到洗手池，得走几步呢？",
+    "zh-TW": "走到那根柱子，十步。Minjun一路上總在數自己的腳步。爸從病床走到洗手台，得走幾步呢？"
   },
   "lift_missed": {
-    "ko": "결국 열차에서 하지 못한 말들을 돌아와서 바지 주머니를 비울 때 다시 해 봤다. 표를 넣은 주머니에서 영수증 한 장이 더 나왔다. 전화하려고 조용한 곳 찾다가 샀던 물값이었다.",
-    "en": "The things he never managed to say on the train, he tried again when he got back and emptied his pockets. Out of the pocket with the ticket came one more receipt: the water he'd bought while looking for somewhere quiet to call.",
-    "ja": "結局列車で言えなかったことを、帰ってきてズボンのポケットを空けるときにもう一度言ってみた。切符を入れたポケットから、レシートがもう一枚出てきた。電話しようと静かな場所を探しているときに買った水の代金だった。",
-    "zh-CN": "那些在车上终究没说出口的话，他回来清空裤兜时又试着说了一遍。装车票的口袋里还多掏出一张小票。是为了打电话找安静地方时买的水钱。",
-    "zh-TW": "那些在車上終究沒說出口的話，他回來清空褲兜時又試著說了一遍。裝車票的口袋裡還多掏出一張小票。是為了打電話找安靜地方時買的水錢。"
+    "ko": "승차권을 다시 보려고 사진첩을 열었다. 한 장 더 넘기니 아버지 번호가 화면을 가득 채웠다. 민준은 승차권으로 돌아갔다.",
+    "en": "He opened his photos to check his ticket. One swipe brought up the screenshot of his father’s number. He swiped back to the ticket.",
+    "ja": "乗車券を見ようと写真を開いた。もう一枚めくると、父の電話番号が画面いっぱいに映った。ミンジュンは乗車券に戻した。",
+    "zh-CN": "Minjun打开相册想再看一眼车票。多划了一张，屏幕上就只剩爸的电话号码了。他又划回了车票那一张。",
+    "zh-TW": "Minjun打開相簿想再看一眼車票。多滑了一張，螢幕上就出現了爸的電話號碼。他又滑回車票那一張。"
+  },
+  "lift_heard1": {
+    "ko": "가방 옆주머니에 물병을 넣다가 손톱에 걸린 비닐을 떼어 냈다. 아버지한테 병원에 안 들렀다고 말할 때 뜯어 놓은 거였다.",
+    "en": "As he slipped his water bottle into the side pocket of his bag, a strip of the label caught on his nail. He’d picked it loose while telling his father he’d skipped the hospital visit.",
+    "ja": "ペットボトルをかばんの脇にしまうとき、爪に引っかかったラベルを剥がした。病院に寄らずに帰ったと父に話しながら、爪でいじっていたところだ。",
+    "zh-CN": "往包的侧袋里塞水瓶时，Minjun把勾在指甲上的那截标签撕了下来。刚才跟爸说没去医院就上了车，他一直在抠这儿。",
+    "zh-TW": "把水瓶塞進背包側袋時，Minjun撕下了勾住指甲的那截標籤。剛才跟爸說沒去醫院就上了車，他一直在摳那個地方。"
+  },
+  "lift_heard2": {
+    "ko": "“거서 집까지는?” 아버지 말씀이 생각나 시계를 봤다. 집에 도착하면 정말 얼마나 걸렸는지 알려 드려야지.",
+    "en": "“And from there to your place?” Remembering his father’s question, he checked the time. He’d tell him exactly how long it took once he got home.",
+    "ja": "「そこから家までは？」父の言葉を思い出して時計を見た。家に着いたら何分かかったか教えてあげよう。",
+    "zh-CN": "“那从车站到家呢？”想起爸问的这句话，Minjun看了眼时间。等到家了，得告诉爸到底花了多久。",
+    "zh-TW": "「那從車站到家呢？」想起爸問的這句話，Minjun看了眼時間。等到家了，得告訴爸到底花了多久。"
+  },
+  "lift_missed1": {
+    "ko": "‘전화 안 했다.’ 메모를 열자 마지막 글자 옆에서 커서가 깜빡였다. 이번엔 고치지 않고 화면을 껐다.",
+    "en": "“Didn’t call.” The cursor blinked beside the words in his notes. This time he switched off the screen without changing them.",
+    "ja": "「電話をかけなかった」。メモのその横でまたカーソルが点滅していた。今度は書き直さずに画面を消した。",
+    "zh-CN": "“没打电话。”备忘录里，光标又在这几个字旁边闪。Minjun这次没改，直接关了屏幕。",
+    "zh-TW": "「沒打電話。」備忘錄裡，游標又在這幾個字旁邊閃。Minjun這次沒改，直接關了螢幕。"
+  },
+  "lift_missed2": {
+    "ko": "‘저 창원에서 기차 탔어요.’ 아버지한테 쓰고 안 보낸 문자를 다시 읽었다. 벌써 서울인데.",
+    "en": "“Dad, I got on the train in Changwon.” He reread the message he hadn’t sent. He was already in Seoul.",
+    "ja": "「昌原で列車に乗りました」。父に宛てて送れずにいた文を読み返した。もうソウルなのに。",
+    "zh-CN": "“爸，我在昌原上车了。”Minjun又读了一遍没发出去的短信。人都已经到首尔了。",
+    "zh-TW": "「爸，我在昌原上車了。」Minjun又讀了一遍沒傳出去的簡訊。人都已經到首爾了。"
+  },
+  "lift_missed3": {
+    "ko": "기차에서 창밖을 보며 혼자 “아버지” 했을 때, 옆 사람이 들었을까. 민준은 괜히 뒤를 돌아봤다.",
+    "en": "Had the passenger next to him heard him murmur “Dad” as he looked out the train window? Minjun glanced back over his shoulder.",
+    "ja": "車窓を眺めながら小声で「父さん」と呼んだのが、隣の人に聞こえただろうか。ミンジュンはつい後ろを振り返った。",
+    "zh-CN": "刚才在车上，自己看着窗外轻轻喊的那声“爸”，邻座听见了吗？Minjun忍不住回头看了一眼。",
+    "zh-TW": "剛才在車上，自己看著窗外輕輕喊的那聲「爸」，鄰座聽見了嗎？Minjun忍不住回頭看了一眼。"
   },
   "lift_end": {
-    "ko": "서울역에서 환승하려고 걸어가다 한 부자가 바닥에 가방을 털어 놓는 걸 봤다. 지갑이 없어졌다. 아들이 아버지더러 가방을 다시 한 번 보라고 했다.\n\n저분은 벌써 세 번을 찾아봤는데. 민준은 두 사람을 지나쳐 한 층 아래로 내려갔다. 막상 플랫폼에 서니까 자꾸 마음에 걸렸다. 누가 주워서 가져다줬는지만 물어보고 가면 되는데 복잡해지기 싫어서 내려왔다.\n\n다시 올라가 보니 두 사람이 가방을 들고 일어서는 참이었다. “지갑은요?” 두 사람이 동시에 돌아봤다. 민준은 뒤늦게 고개를 숙였다. “아, 죄송합니다. 아까 여기 지나가다가요.”\n\n“아, 그거요.” 아들이 아버지 쪽을 봤다. “제가 가지고 있었네요.”\n\n민준은 아버지 쪽을 슬쩍 봤다. 세 번이나 가방을 열었다 닫았다 하게 만들고. 그런데 그분은 아무 말도 안 하고 아들의 손목을 당겨 자기 주머니 위에 올려놨다.\n\n“니 여기다 한번 넣어 봐라. 자꾸 뭐가 이 속으로 기어들어 간다.”\n\n안감에 작은 구멍이 났단다. 아들이 손가락을 넣어 만지는 사이 아버지가 오늘 뭐 먹을지부터 정하자고 했다. 국수나 먹고 가자. 열차에선 속이 안 좋아서 아무것도 못 먹었다고.\n\n저럴 때는 그냥 말 돌려 주는 게 제일 좋은 건가. 엘리베이터까지 따라가며 생각했다. 둘은 아무렇지 않게 손을 흔들어 민준을 불렀다. “안 타요?”",
-    "en": "Walking to his transfer at Seoul Station, he saw a father and son emptying a bag onto the floor. A wallet was missing. The son told his father to look through the bag once more.\n\nHe's already looked three times. Minjun walked past them and went down one floor. Standing on the platform, it kept nagging at him. All he had to do was ask whether someone had turned it in, but he hadn't wanted to get involved, so he'd come down.\n\nWhen he went back upstairs, they were getting to their feet, bag in hand. “Did you find the wallet?” Both turned at once. Minjun belatedly bowed. “Oh, sorry. I was passing by earlier.”\n\n\"Oh, that.\" The son looked at his father. \"Turns out I had it.\"\n\nMinjun's eyes went to the father's face. Making him open and close the bag three times. But the father said nothing. He took his son's wrist and laid his hand over his own pocket.\n\n\"Put something in here. Things keep crawling into it.\"\n\nThere was a small hole in the lining, he said. While the son felt around with a finger, the father said first they should decide what to eat. Let's just have noodles. He'd felt sick on the train and couldn't eat a thing.\n\nWas the best thing at a moment like that just to change the subject? Minjun thought it over as he followed them to the elevator. The two of them waved him over as if nothing had happened. \"Aren't you getting on?\"",
-    "ja": "ソウル駅で乗り換えようと歩いていると、父親と息子が床に鞄の中身をぶちまけているのが見えた。財布がなくなったのだという。息子が父親に、鞄をもう一度見てみてと言った。\n\nあの人はもう三回も探したのに。ミンジュンは二人を通り過ぎて一つ下の階へ下りた。ホームに立ってみると、どうにも気にかかった。誰かが拾って届けてくれたかどうか訊くだけでよかったのに、面倒になりたくなくて下りてきてしまった。\n\n戻ると、二人は鞄を持って立ち上がるところだった。「お財布は？」二人が同時に振り向いた。ミンジュンは慌てて頭を下げた。「あ、すみません。さっきここを通りかかったものですから」\n\n「あ、それですか」息子が父親のほうを見た。「僕が持ってました」\n\nミンジュンの目は父親の顔に向いた。三回も鞄を開け閉めさせておいて。けれどその人は何も言わず、息子の手首を引いて、自分のポケットの上に載せた。\n\n「ここに一回入れてみろ。何かがやたらとこの中に潜り込むんだ」\n\n裏地に小さな穴が開いているのだという。息子が指を入れて探っているあいだに、父親は、まず今日何を食べるか決めようと言った。麺でも食べていこう。列車では気分が悪くて何も食べられなかったと。\n\nああいうときは、ただ話をそらしてあげるのがいちばんいいのか。エレベーターまでついていきながら考えた。二人は何でもないように手を振ってミンジュンを呼んだ。「乗らないんですか？」",
-    "zh-CN": "在首尔站走去换乘时，他看见一对父子把包里的东西全倒在地上。说钱包不见了。儿子让父亲再翻一遍包。\n\n那位已经找了三遍了。Minjun从两人身边走过，下了一层楼。真站到站台上，又总觉得放不下。只要问一句有没有人捡到送来就行，他却怕麻烦，下来了。\n\n他折回楼上，两人正提着包起身。“钱包找到了吗？”父子俩一起回过头来。Minjun 这才赶忙欠了欠身。“啊，不好意思。我刚才路过这儿。”\n\n“啊，那个。”儿子看了看父亲，“原来在我这儿。”\n\nMinjun的目光落在父亲脸上。让他把包开开合合翻了三遍。可那位父亲一句话也没说，只是拉过儿子的手腕，按在自己的口袋上。\n\n“你往这儿放放看。总有东西往里头钻。”\n\n说衬里破了个小洞。儿子伸进手指摸索时，父亲说，先定今天吃什么吧。吃碗面再走。在车上难受，什么也没吃下。\n\n那种时候，是不是岔开话题最好？他跟在后面往电梯走，一边想。两人若无其事地朝他招手：“不上来吗？”",
-    "zh-TW": "在首爾站走去換乘時，他看見一對父子把包裡的東西全倒在地上。說錢包不見了。兒子讓父親再翻一遍包。\n\n那位已經找了三遍了。Minjun從兩人身邊走過，下了一層樓。真站到站臺上，又總覺得放不下。只要問一句有沒有人撿到送來就行，他卻怕麻煩，下來了。\n\n他折回樓上，兩人正提著包起身。「錢包找到了嗎？」父子倆一起回過頭來。Minjun 這才連忙點頭致意。「啊，不好意思。我剛才經過這裡。」\n\n「啊，那個。」兒子看了看父親，「原來在我這兒。」\n\nMinjun的目光落在父親臉上。讓他把包開開合合翻了三遍。可那位父親一句話也沒說，只是拉過兒子的手腕，按在自己的口袋上。\n\n「你往這兒放放看。總有東西往裡頭鑽。」\n\n說襯裡破了個小洞。兒子伸進手指摸索時，父親說，先定今天吃什麼吧。吃碗麵再走。在車上難受，什麼也沒吃下。\n\n那種時候，是不是岔開話題最好？他跟在後面往電梯走，一邊想。兩人若無其事地朝他招手：「不上來嗎？」"
+    "ko": "계단 옆에 두 사람이 쭈그리고 앉아 있었다. “아버지, 지갑 거기 넣으셨잖아요. 안쪽도 좀 봐요.”\n\n아버지가 가방 안쪽 지퍼를 또 열었다. 민준이 저쪽에서 걸어오면서 본 것만 세 번째였다.\n\n계단을 반쯤 내려갔을 때 역무실 표지판이 보였다. 저기 가서 물어보시라고 할걸. 민준은 다시 올라갔다.\n\n“저기, 지갑 찾으셨어요?” 아들이 제 바지 뒷주머니에서 지갑을 꺼내 보였다. “제가 갖고 있었어요. 아버지, 아까 제가…”\n\n“내가 맡아 달랬나 보다. 이거 봐라.” 아버지가 웃옷 주머니를 뒤집었다. 터진 솔기 사이로 손가락 하나가 쑥 나왔다.\n\n아들이 그 손가락을 도로 밀어 넣었다. “지난번에 꿰매 드렸잖아요.” “니가 꿰맨 건 이쪽이고.” 반대쪽 주머니는 멀쩡했다.\n\n“배고프다. 밑에 국숫집 아직 하겠지?” 아버지가 일어서자 아들이 가방을 둘 다 들었다.\n\n마침 엘리베이터가 왔다. 먼저 탄 아들이 열림 버튼을 누르고 민준을 돌아봤다. “같이 내려가세요?”",
+    "en": "Two men were crouched beside the stairs. “Dad, that’s where you put your wallet. Check the inside pocket too.”\n\nThe older man unzipped the same pocket of the bag again. Minjun had seen him do it three times just walking down the hall.\n\nHalfway down the stairs he spotted a sign for the station office. He should have told them to ask there. He went back up.\n\n“Excuse me, did you find it?” The son pulled a wallet out of his own back pocket. “I had it the whole time. Dad, I’m…”\n\n“I must’ve asked you to hold it. Look.” His father turned out his jacket pocket. A finger poked through a split in the seam.\n\nThe son gently pushed the finger back in. “I sewed that up for you last time.” “You did this one.” His father showed him the other pocket, still intact.\n\n“I’m hungry. Think the noodle place downstairs is still open?” As his father got up, the son picked up both bags.\n\nThe elevator arrived. The son stepped in, held the door button and looked back at Minjun. “Going down too?”",
+    "ja": "階段の脇に二人の男がしゃがんでいた。「父さん、そこに財布入れただろ。内ポケットも見てよ」\n\n父親がまたかばんの内ポケットのファスナーを開けた。ミンジュンが通路の向こうから歩いてくる間に、もう三度目だ。\n\n階段の途中で駅事務室の案内が目に入った。あそこで聞いてみたらって、言ってあげればよかった。ミンジュンは階段を引き返した。\n\n「あの、お財布、見つかりましたか？」息子が自分のズボンの後ろポケットから財布を出して見せた。「僕が持ってました。父さん、さっきは……」\n\n「預かってくれって言ったんだろうな、俺が。ほら」父親が上着のポケットを裏返した。縫い目のほつれたところから指が一本、ひょいと出た。\n\n息子がその指を押し戻した。「この前、縫ってあげただろ」「おまえが縫ったのはこっち」反対側のポケットは無事だった。\n\n「腹減ったな。下の麺屋、まだ開いてるかな」父親が立ち上がると、息子は二人分のかばんを持った。\n\nちょうどエレベーターが来た。先に乗った息子が開くボタンを押し、ミンジュンを振り返った。「一緒に下りますか？」",
+    "zh-CN": "两个人蹲在楼梯旁。“爸，钱包不是放这儿了吗？你再翻翻里兜。”\n\n父亲又拉开了包里那道拉链。就这么一段路走过来，Minjun已经看他拉开三次了。\n\n下到一半，他看见了站务室的指示牌。早知道就提醒他们去那儿问问了。Minjun转身往回走。\n\n“打扰一下，钱包找到了吗？”儿子从自己的裤子后兜里掏出钱包。“一直在我这儿。爸，刚才我……”\n\n“大概是我让你拿着的。你看。”父亲把外套口袋翻出来，一根手指从开线的地方钻了出来。\n\n儿子把那根手指按了回去。“上次不是给您缝好了吗？”“你缝的是这边。”另一边的口袋好好的。\n\n“饿了。楼下那家面馆还开着吧？”父亲站起身，儿子把两个人的包都拎了起来。\n\n电梯正好来了。儿子先进了电梯，按着开门键回头问Minjun：“你也下去吗？”",
+    "zh-TW": "兩個人蹲在樓梯旁。「爸，錢包不是放這裡了嗎？你再找找內袋。」\n\n父親又拉開了包裡的那道拉鍊。才走了這麼一段路，Minjun已經看他拉開三次了。\n\n走到一半，他看見了站務室的指示牌。早知道就提醒他們去那裡問問了。Minjun轉身往回走。\n\n「不好意思，錢包找到了嗎？」兒子從自己褲子的後口袋掏出錢包。「一直在我這裡。爸，剛才我……」\n\n「大概是我叫你拿著的。你看。」父親把外套口袋翻出來，一根手指從脫線的地方鑽了出來。\n\n兒子把那根手指按了回去。「上次不是幫您縫好了嗎？」「你縫的是這邊。」另一邊的口袋好好的。\n\n「餓了。樓下那家麵店還開著吧？」父親站起身，兒子把兩個人的包都提了起來。\n\n電梯正好來了。兒子先進了電梯，按著開門鍵回頭問Minjun：「你也要下樓嗎？」"
   },
   "lift_a": {
-    "ko": "문을 잡아 준 사람에게 고맙다고 하고 함께 탄다",
-    "en": "Thank them for holding the door and ride with them.",
-    "ja": "ドアを押さえてくれた人に礼を言って、一緒に乗る",
-    "zh-CN": "谢过按住门的人，一起上去",
-    "zh-TW": "謝過按住門的人，一起上去"
+    "ko": "고맙다고 하고 같이 탄다",
+    "en": "Thank him and get in",
+    "ja": "お礼を言って一緒に乗る",
+    "zh-CN": "道谢，跟他们一起坐电梯",
+    "zh-TW": "道謝，跟他們一起搭電梯"
   },
   "lift_b": {
-    "ko": "계단으로 먼저 내려가 국숫집이 열었는지 본다",
-    "en": "Take the stairs ahead and see if the noodle shop is open.",
-    "ja": "階段で先に下りて、麺の店が開いているか見る",
-    "zh-CN": "先走楼梯下去，看看面馆开没开",
-    "zh-TW": "先走樓梯下去，看看麵館開沒開"
+    "ko": "계단으로 먼저 가서 국숫집을 확인한다",
+    "en": "Take the stairs to check the noodle shop",
+    "ja": "階段で先に下りて店を見てくる",
+    "zh-CN": "先走楼梯下去看看面馆",
+    "zh-TW": "先走樓梯下去看看麵店"
   },
   "lift_0": {
-    "ko": "층을 잘못 눌러서 셋이 맨 위까지 갔다가 같이 내려왔다. 문이 열렸다 닫힐 때마다 한 번씩 웃었다. 맨 마지막에 민준이 내리려고 하자 아들이 고개를 꾸벅 숙였다. “일부러 올라오신 거 알아요.”",
-    "en": "Someone pressed the wrong floor, and the three of them rode to the top and came back down together. Each time the doors opened and closed, they laughed. At the end, as Minjun went to get off, the son bowed his head. \"I know you came back up on purpose.\"",
-    "ja": "階を押し間違えて、三人でいちばん上まで行ってから一緒に下りてきた。ドアが開いて閉まるたびに、一回ずつ笑った。最後にミンジュンが降りようとすると、息子がぺこりと頭を下げた。「わざわざ上がってきてくれたの、わかってます」",
-    "zh-CN": "有人按错了楼层，三个人一起坐到最顶层，又一起下来。门每开合一次，就笑一回。最后Minjun要下去时，儿子朝他深深鞠了一躬：“我知道您是特意上来的。”",
-    "zh-TW": "有人按錯了樓層，三個人一起坐到最頂層，又一起下來。門每開合一次，就笑一回。最後Minjun要下去時，兒子朝他深深鞠了一躬：「我知道您是特意上來的。」"
+    "ko": "“감사합니다.” 문이 닫히자 엘리베이터가 위로 올라갔다. 셋 다 층수 표시만 쳐다봤다. “저희가 올라가는 걸 탔네요.” 아들이 먼저 웃었다.\n\n내려오는 길에 같은 층에서 문이 다시 열렸다. 아들이 계단을 가리켰다. “아까 저만큼 내려가셨다가 저희 때문에 다시 올라오신 거죠?”",
+    "en": "“Thanks.” The doors closed and the elevator went up. All three stared at the floor indicator. “We got on one going up.” The son was the first to laugh.\n\nWhen the doors opened on the same floor again, the son pointed to the stairs. “You’d got all the way down there. You came back up for us, didn’t you?”",
+    "ja": "「ありがとうございます」ドアが閉まると、エレベーターが上がり始めた。三人とも階数表示を見つめた。「上りに乗っちゃいましたね」息子が真っ先に笑った。\n\n戻ってきた階でまたドアが開いた。息子が階段を指さした。「さっき、あそこまで下りてたのに、僕たちのために戻ってきてくれたんですよね？」",
+    "zh-CN": "“谢谢。”门一关，电梯却往上走了。三个人都盯着楼层显示。“咱们坐反了。”儿子先笑了。\n\n电梯又回到原来那层，门开了。儿子指着楼梯问：“您刚才都走到那儿了，是为了我们才折回来的吧？”",
+    "zh-TW": "「謝謝。」門一關，電梯卻往上走了。三個人都盯著樓層顯示。「我們搭到往上的了。」兒子先笑了。\n\n電梯又回到原來那層，門開了。兒子指著樓梯問：「您剛才都走到那裡了，是為了我們才折回來的吧？」"
   },
   "lift_1": {
-    "ko": "영업이 끝나 있었다. 그 부자가 내려올 때쯤 민준은 바로 길 건너에 아직 불이 켜진 집이 하나 더 있는 걸 알려 줄 수 있었다. 아들이 저기서 같이 먹을 거냐고 물었다. 민준은 다음에요, 하고 대답했다.\n\n헤어지고 생각해 보니까 다시 만날 길이 없었다. 그래도 그때 말로는 다음에요, 가 딱 맞았다.",
-    "en": "It had closed for the day. By the time the father and son came down, Minjun could tell them there was another place right across the street with its lights still on. The son asked if he'd eat with them there. Minjun said, next time.\n\nAfter they parted, he realized there was no way they'd meet again. Still, at that moment, next time had been exactly right.",
-    "ja": "店はもう閉まっていた。あの親子が下りてくる頃には、ミンジュンは、道のすぐ向かいにまだ明かりのついた店がもう一軒あると教えてあげられた。息子が、あそこで一緒に食べないかと訊いた。ミンジュンは、また今度、と答えた。\n\n別れてから考えると、また会う方法はなかった。それでも、あのときの言葉としては、また今度、がぴったりだった。",
-    "zh-CN": "面馆已经打烊了。等那对父子下来，Minjun正好可以告诉他们，马路对面还有一家亮着灯。儿子问他要不要一起去吃。Minjun说，下次吧。\n\n分开后一想，根本没有再见面的办法。可在那一刻，说一句“下次吧”，正合适。",
-    "zh-TW": "麵館已經打烊了。等那對父子下來，Minjun正好可以告訴他們，馬路對面還有一家亮著燈。兒子問他要不要一起去吃。Minjun說，下次吧。\n\n分開後一想，根本沒有再見面的辦法。可在那一刻，說一句「下次吧」，正合適。"
+    "ko": "“제가 먼저 가 볼게요.” 계단을 내려가니 국숫집은 셔터가 내려와 있었다. 모퉁이를 돌자 다른 국숫집에서 손님이 잔돈을 받고 있었다.\n\n부자에게 길을 알려 주자 아들이 물었다. “같이 드실래요?” “아뇨, 다음에요.” 전철을 기다리다 민준은 피식 웃었다. 다음에 저 사람들을 어디서 또 만난다고.",
+    "en": "“I’ll go check.” Downstairs the shutter was closed. Just around the corner, a customer at another noodle shop was collecting his change.\n\nWhen Minjun showed them the way, the son asked, “Want to join us?” “Maybe next time.” Waiting for his train, Minjun chuckled. When was he ever going to see those two again?",
+    "ja": "「先に見てきます」階段を下りると店のシャッターは閉まっていた。角を曲がった先の別の麺屋で、客がお釣りを受け取っていた。\n\n二人に道を教えると、息子に「一緒にどうですか」と誘われた。「いえ、また今度」電車を待ちながらミンジュンは笑った。また今度って、どこであの二人に会えるんだろう。",
+    "zh-CN": "“我先去看看。”走下楼梯，面馆已经拉下了卷帘门。拐过弯，另一家面馆里还有客人在接找零。\n\n他给父子俩指了路。儿子问：“一起吃点儿？”“不了，下次吧。”等地铁时，Minjun忍不住笑了。下次上哪儿再见这两个人去？",
+    "zh-TW": "「我先去看看。」走下樓梯，麵店的鐵捲門已經拉下來了。轉過彎，另一家麵店裡還有客人在拿找零。\n\n他替父子倆指了路。兒子問：「一起吃嗎？」「不了，下次吧。」等捷運時，Minjun忍不住笑了。下次上哪兒再見這兩個人去？"
   },
   "pocket": {
-    "ko": "겨울옷 안쪽에 손을 넣으니 소매를 거슬러 올라가 얇은 어깨뽕까지 만져졌다. 창원에서 부친 옷을 꺼냈다가 민준은 그 자리에 주저앉았다. 나도 안주머니가 터져 있었다.",
-    "en": "When he slid his hand inside the winter coat, it ran up the sleeve to the thin shoulder pad. Taking out the clothes sent from Changwon, Minjun sat down right where he was. The inside pocket had split open on this one too.",
-    "ja": "冬服の内側に手を入れると、袖をさかのぼって薄い肩パッドまで触れた。昌原から送った服を取り出して、ミンジュンはその場に座り込んだ。この服も内ポケットが裂けていた。",
-    "zh-CN": "手伸进冬衣内侧，顺着袖子一直摸到薄薄的垫肩。把从昌原寄来的衣服拿出来，Minjun就地坐了下来。这件的内袋也破了。",
-    "zh-TW": "手伸進冬衣內側，順著袖子一直摸到薄薄的墊肩。把從昌原寄來的衣服拿出來，Minjun就地坐了下來。這件的內袋也破了。"
+    "ko": "창원에서 부쳐 온 겨울옷 주머니에 손을 넣었다. 손끝이 옷자락에 닿았다. 서울역에서 만난 그 아저씨처럼 민준도 주머니가 터져 있었다.",
+    "en": "Minjun slipped a hand into the pocket of his winter coat from Changwon. His fingertips reached the hem. His pocket had a hole in it too, just like the man’s at Seoul Station.",
+    "ja": "昌原から送ってきた冬の上着のポケットに手を入れると、裾に指が届いた。ソウル駅で会ったあの父親と同じだ。ミンジュンのポケットも破れていた。",
+    "zh-CN": "Minjun把手伸进从昌原寄来的冬衣口袋，指尖竟然碰到了下摆。跟首尔站遇见的那位大叔一样，他的口袋也破了。",
+    "zh-TW": "Minjun把手伸進從昌原寄來的冬衣口袋，指尖竟然碰到了衣襬。跟首爾站遇見的那位大叔一樣，他的口袋也破了。"
   },
   "pocket_sew": {
     "ko": "옷을 맡겼던 세탁소에서는 목 늘어나지 말라고 망까지 챙겨 줬는데, 나는 주머니가 이 꼴인 것도 모르고 몇 달을 뒀다.",
@@ -2667,74 +2702,74 @@
     "zh-TW": "他在「等待」上打了勾，又開啟日曆，看這段時間有沒有別人在等他。還有三件沒回復。都是很小的事，其中兩件是「改天一起吃飯」。\n\n他當天就給那三個人回了話。把自己定下的日期，往前提了一天。"
   },
   "stairs": {
-    "ko": "민준은 전철에서 내리기 전에 어느 쪽 문으로 나가야 하는지 확인했다. 몸이 알아서 움직일 줄 알았는데 어느새 반대편이었다. 환승하러 가는 줄에 붙어 걸었다.",
-    "en": "Before getting off the train, Minjun checked which door he needed. He'd thought his body would know the way on its own, but somehow he was on the opposite side. He fell in with the line walking to the transfer.",
-    "ja": "ミンジュンは電車を降りる前に、どちらのドアから出ればいいか確かめた。体が勝手に動くと思っていたのに、いつの間にか反対側にいた。乗り換えに向かう列について歩いた。",
-    "zh-CN": "下车前，Minjun确认了该从哪边的门出去。他以为身体会自己记得，可不知不觉又站到了另一边。他跟着去换乘的人流往前走。",
-    "zh-TW": "下車前，Minjun確認了該從哪邊的門出去。他以為身體會自己記得，可不知不覺又站到了另一邊。他跟著去換乘的人流往前走。"
+    "ko": "며칠 뒤, 민준은 전철에서 내리자마자 사람들을 따라 걷다가 멈췄다. 이쪽은 갈아타는 곳이었다. 출구는 반대편이었다.",
+    "en": "A few days later, Minjun got off the subway and followed the crowd until he saw the transfer sign. The exit was the other way.",
+    "ja": "数日後、ミンジュンは地下鉄を降り、人の流れについていって足を止めた。こっちは乗り換えだ。出口は反対側だった。",
+    "zh-CN": "几天后，Minjun下了地铁，跟着人群走了几步就停下了。这边是换乘通道，出口在另一头。",
+    "zh-TW": "幾天後，Minjun下了地鐵，跟著人群走了幾步就停了下來。這邊是轉乘通道，出口在另一頭。"
   },
   "stairs_pass": {
-    "ko": "검은 옷을 입고 돌아온 날에도 맨 앞 계단으로 갔다. 계단 중간에 노란 페인트가 벗겨진 자리가 있었다. 그날은 거기까지 갔다가 서서 숨을 골랐다.",
-    "en": "Even the day he came back in black, he'd gone to the front stairs. Halfway up there was a patch where the yellow paint had worn off. That day he'd made it that far, then stopped to catch his breath.",
-    "ja": "黒い服を着て帰ってきた日も、先頭の階段へ行った。階段の途中に、黄色いペンキがはげたところがあった。あの日は、そこまで行って立ち止まり、息を整えた。",
-    "zh-CN": "穿着黑衣服回来的那天，他也走的是最前面的楼梯。楼梯半中间，有一块黄漆剥落了。那天他走到那里，停下来喘了口气。",
-    "zh-TW": "穿著黑衣服回來的那天，他也走的是最前面的樓梯。樓梯半中間，有一塊黃漆剝落了。那天他走到那裡，停下來喘了口氣。"
+    "ko": "검은 옷을 입고 돌아오던 날엔 출구 계단 중간에서 한참 쉬었다. 고개를 숙이고 발밑에 노란 페인트가 벗겨진 자리만 쳐다봤다.",
+    "en": "The day he’d come back in black, he’d stopped halfway up the exit stairs for a long time, staring at a patch of chipped yellow paint under his shoes.",
+    "ja": "黒い服で帰ってきた日は、出口の階段の途中でずいぶん長く休んだ。うつむいて、足元の黄色いペンキが剥げたところをじっと見ていた。",
+    "zh-CN": "穿着一身黑衣回来的那天，他在通往出口的楼梯上歇了好久，低头盯着脚下一块掉了黄漆的地方。",
+    "zh-TW": "穿著一身黑衣回來那天，他在通往出口的樓梯上歇了好久，低頭盯著腳下一塊黃漆剝落的地方。"
   },
   "stairs_stable": {
-    "ko": "병동에서 온 연락을 기다리던 날엔 출구 앞에서 괜히 전화를 한번 걸어 봤다. 연결음이 가는 것만 확인하면 됐다. 그 뒤로도 나는 터널을 지나면 화면을 켰다.",
-    "en": "On the day he was waiting to hear from the ward, he'd made a pointless call in front of the exit. He just needed to hear it ring through. After that, he still turned on his screen every time he came out of a tunnel.",
-    "ja": "病棟からの連絡を待っていた日は、出口の前でわけもなく一度電話をかけてみた。呼び出し音が鳴るのを確かめるだけでよかった。それからも僕は、トンネルを抜けると画面をつけた。",
-    "zh-CN": "等病房来电话的那天，他在出口前没来由地打了一次电话。只要确认铃声能响就行。从那以后，每次出了隧道，他都会点亮屏幕。",
-    "zh-TW": "等病房來電話的那天，他在出口前沒來由地打了一次電話。只要確認鈴聲能響就行。從那以後，每次出了隧道，他都會點亮螢幕。"
+    "ko": "아버지가 고비를 넘기셨다는 소식을 들은 뒤에도 전철이 터널을 지날 때마다 휴대폰을 꺼내 봤다. 방금도 그랬다.",
+    "en": "Even after he’d heard his father was out of danger, he still checked his phone every time the train went through a tunnel. He’d done it again just now.",
+    "ja": "父が峠を越えたと聞いてからも、電車がトンネルを通るたびにスマホを取り出していた。さっきもそうだった。",
+    "zh-CN": "听说爸挺过来了，Minjun坐车进隧道时还是会掏出手机看一眼。刚才也是。",
+    "zh-TW": "聽說爸撐過來了，Minjun坐車進隧道時還是會拿出手機看一眼。剛才也是。"
   },
   "stairs_elevator": {
-    "ko": "먼저 문을 잡아 줬던 사람이 있었지. 지갑을 잃어버렸다고 가방을 다 쏟아 놓던 아버지와 아들. 그 둘을 따라가다 꼭대기까지 올라갔다 내려온 게 불과 얼마 전 일이었다.",
-    "en": "There had been the ones who held the door for him. The father and son who emptied the whole bag looking for a lost wallet. Following them, riding all the way to the top and back down, had been only a little while ago.",
-    "ja": "先にドアを押さえてくれた人たちがいた。財布をなくしたと鞄の中身を全部ぶちまけていた父親と息子。あの二人についていって、いちばん上まで上がって下りてきたのは、ついこのあいだのことだった。",
-    "zh-CN": "曾经有人先替他按住了门。那对说丢了钱包、把包里东西全倒出来的父子。跟着他们一路坐到顶层再下来，不过是前不久的事。",
-    "zh-TW": "曾經有人先替他按住了門。那對說丟了錢包、把包裡東西全倒出來的父子。跟著他們一路坐到頂層再下來，不過是前不久的事。"
+    "ko": "엘리베이터 앞을 지나는데 서울역에서 만난 부자가 생각났다. 내려가려고 탔다가 셋이 나란히 위로 올라갔지.",
+    "en": "Passing the elevator, he remembered the father and son at Seoul Station. All three of them had stepped in to go down and ridden up together instead.",
+    "ja": "エレベーターの前を通ると、ソウル駅で会った親子を思い出した。下りるつもりで乗って、三人そろって上まで行ったっけ。",
+    "zh-CN": "经过电梯口，他想起了在首尔站遇见的那对父子。三个人明明都要下楼，结果一块儿上去了。",
+    "zh-TW": "經過電梯口，他想起了在首爾站遇見的那對父子。三個人明明都要下樓，結果一塊兒上去了。"
   },
   "stairs_noodle": {
-    "ko": "서울역에서 영업 중인 국숫집을 가르쳐 줬던 부자가 생각났다. 같이 먹자는 말에 다음에요, 했다. 다음번에 누가 그러면 그냥 좋다고 해야겠다.",
-    "en": "He thought of the father and son he'd pointed to an open noodle shop at Seoul Station. When they asked him to eat with them, he'd said, next time. Next time someone asked, he'd just say yes.",
-    "ja": "ソウル駅で、営業中の麺の店を教えてあげた親子を思い出した。一緒に食べようと言われて、また今度、と言った。次に誰かにそう言われたら、素直にいいですと言おう。",
-    "zh-CN": "他想起在首尔站告诉他们哪家面馆还开着的那对父子。被邀请一起吃饭，他说了句下次吧。下次再有人这么说，就痛快答应吧。",
-    "zh-TW": "他想起在首爾站告訴他們哪家麵館還開著的那對父子。被邀請一起吃飯，他說了句下次吧。下次再有人這麼說，就痛快答應吧。"
+    "ko": "어디선가 멸치 국물 냄새가 났다. 서울역에서 그 부자가 같이 국수 먹자고 했을 때 그냥 한 그릇 먹고 올걸.",
+    "en": "He caught the smell of broth. He wished he’d stayed for a bowl of noodles with that father and son at Seoul Station.",
+    "ja": "どこからか、だしの匂いがした。ソウル駅であの親子に誘われたとき、一緒に麺を食べてくればよかったな。",
+    "zh-CN": "不知哪儿飘来一股汤香。那天在首尔站，那对父子邀他一起吃面，真该留下来吃一碗的。",
+    "zh-TW": "不知哪裡飄來一陣湯香。那天在首爾站，那對父子邀他一起吃麵，真該留下來吃一碗的。"
   },
   "stairs_end": {
-    "ko": "지난번처럼 올라가다 한번 멈췄다. 올라오는 사람들이 뒤로 비켜 갔다. 내 호흡이 돌아올 때까지 생각보다 시간이 오래 걸렸다.\n\n문득 그날 밤에 내가 무서웠던 게 뭐였는지 알았다. 계단 끝에 서서 좀 쉬려고 하는데 내 옆으로 스쳐 가는 사람은 하나같이 앞을 향해 갔다. 누가 물어보면 나야 늘 이쪽이지, 하고 손가락으로 가리킬 데가 저 사람들한텐 다 있는 것 같았다.\n\n맨 끝에 서 있던 사람이 돌아서 내려왔다. 민준 쪽으로 왔다. 실례합니다. 지도를 보여 주면서 방금 올라가 보니까 여기가 아니던데요, 했다.\n\n반대편으로 같이 건너갔다. 그 사람도 이 근처에서 오래 살았단다. 출구 앞에 큰 건물 하나만 없어져도 이렇게 길이 낯설어질 수가 있냐고 했다.",
-    "en": "Like last time, he stopped once on the way up. People coming up behind him stepped around. It took longer than he expected for his breathing to come back.\n\nAll at once he understood what had scared him that night. Standing at the top of the stairs, trying to rest, every person who brushed past him was heading forward. It seemed every one of them had somewhere they could point to if someone asked: oh, I always go this way.\n\nThe person standing at the very top turned and came back down. Toward Minjun. Excuse me. Showing a map, they said they'd just gone up and this wasn't the place.\n\nThey crossed to the other side together. The person had lived around here a long time too, they said. How could the streets feel this strange just because one big building in front of the exit was gone?",
-    "ja": "この前のように、上る途中で一度止まった。上ってくる人たちが後ろからよけていった。息が戻るまで、思ったより時間がかかった。\n\nふと、あの夜自分が何を怖がっていたのかわかった。階段の上に立って少し休もうとすると、横をすり抜けていく人は誰もが前を向いて進んでいった。誰かに訊かれたら、僕はいつもこっちだよと指させる場所が、あの人たちには皆あるように見えた。\n\nいちばん上に立っていた人が、振り返って下りてきた。ミンジュンのほうへ来た。すみません。地図を見せながら、今上ってみたらここじゃなかったんです、と言った。\n\n反対側へ一緒に渡った。その人もこの近くに長く住んでいたという。出口の前の大きな建物が一つなくなっただけで、こんなに道が見慣れなくなるものかと言った。",
-    "zh-CN": "和上次一样，他爬到一半停了一下。往上走的人从后面绕过去。等呼吸缓过来，比他想的要久。\n\n他忽然明白了那天夜里自己在怕什么。站在楼梯顶上想歇口气，从身边擦过的人个个都朝着前方走。好像要是有人问起，他们都有个地方可以指着说：我一向往这边走。\n\n站在最上面的人转身走了下来，朝Minjun这边。不好意思。对方拿出地图给他看，说刚上去看了，不是这里。\n\n两人一起走到了对面。对方说自己也在这附近住了很久。只不过出口前少了一栋大楼，路怎么就陌生成这样了。",
-    "zh-TW": "和上次一樣，他爬到一半停了一下。往上走的人從後面繞過去。等呼吸緩過來，比他想的要久。\n\n他忽然明白了那天夜裡自己在怕什麼。站在樓梯頂上想歇口氣，從身邊擦過的人個個都朝著前方走。好像要是有人問起，他們都有個地方可以指著說：我一向往這邊走。\n\n站在最上面的人轉身走了下來，朝Minjun這邊。不好意思。對方拿出地圖給他看，說剛上去看了，不是這裡。\n\n兩人一起走到了對面。對方說自己也在這附近住了很久。只不過出口前少了一棟大樓，路怎麼就陌生成這樣了。"
+    "ko": "출구 쪽으로 돌아와 계단을 오르는데, 다 올라간 사람이 도로 내려왔다. 민준 앞에서 멈추더니 휴대폰 지도를 내밀었다.\n\n“실례합니다. 여기 나가면 빵집 있지 않았어요?” “네, 모퉁이에요.” “저도 그렇게 알고 올라갔거든요. 근데 없네요.”\n\n둘이 지도를 확대해 봤다. 빵집이 있던 자리에 약국 이름이 떴다. “여기 맞아요?” 민준도 슬슬 헷갈렸다. 길 건너였나?",
+    "en": "He doubled back and started up the stairs to the exit. Someone who’d made it all the way to the top came back down and held out a phone with a map on it.\n\n“Excuse me. Wasn’t there a bakery outside this exit?” “Yes, on the corner.” “That’s what I thought. I just went up there and it’s gone.”\n\nThey zoomed in on the map. There was a pharmacy where the bakery used to be. “Are you sure it was here?” Now Minjun wasn’t so sure either. Had it been across the street?",
+    "ja": "出口の方へ引き返して階段を上っていると、上まで行った人が戻ってきた。ミンジュンの前で立ち止まり、スマホの地図を差し出した。\n\n「すみません、ここを出たところにパン屋がありませんでした？」「ええ、角に」「私もそう思って上がったんですけど、ないんですよ」\n\n二人で地図を拡大した。パン屋があった場所に薬局の名前が出た。「ここで合ってます？」ミンジュンも自信がなくなってきた。道の向こうだったかな。",
+    "zh-CN": "Minjun折回出口，正往楼上走，一个已经走到顶的人又下来了。那人停在他跟前，给他看手机上的地图。\n\n“打扰一下，这个口出去不是有家面包店吗？”“对，就在拐角。”“我也这么记得。可刚才上去一看，没了。”\n\n两人把地图放大。原来开面包店的地方标着一家药店。“确定是这儿吗？”Minjun也有点糊涂了。难道是在马路对面？",
+    "zh-TW": "Minjun折回出口，正往樓上走，一個已經走到頂的人又下來了。那人停在他面前，拿手機上的地圖給他看。\n\n「不好意思，這個出口出去不是有家麵包店嗎？」「對，就在轉角。」「我也這麼記得。可是剛才上去一看，沒了。」\n\n兩人把地圖放大。原本麵包店的位置標著一家藥局。「確定是這裡嗎？」Minjun也有點搞不清楚了。難道是在馬路對面？"
   },
   "stairs_a": {
-    "ko": "서로 아는 길이 나올 때까지 같이 간다",
-    "en": "Walk together until you reach a street you both know.",
-    "ja": "互いに知っている道に出るまで一緒に行く",
-    "zh-CN": "一起走，直到走到两人都认识的路",
-    "zh-TW": "一起走，直到走到兩人都認識的路"
+    "ko": "같이 올라가서 길을 찾아본다",
+    "en": "Go up together and look around",
+    "ja": "一緒に上がって道を探す",
+    "zh-CN": "一起上去认认路",
+    "zh-TW": "一起上去認認路"
   },
   "stairs_b": {
-    "ko": "어디가 바뀌었는지 둘이 지도를 고쳐 본다",
-    "en": "Fix the map together where things have changed.",
-    "ja": "どこが変わったのか、二人で地図を直してみる",
-    "zh-CN": "两人一起把地图上变了的地方改过来",
-    "zh-TW": "兩人一起把地圖上變了的地方改過來"
+    "ko": "어느 출구인지 지도에서 같이 확인한다",
+    "en": "Check the exit together on the map",
+    "ja": "地図で何番出口か一緒に確かめる",
+    "zh-CN": "一起在地图上确认出口",
+    "zh-TW": "一起在地圖上確認出口"
   },
   "stairs_0": {
-    "ko": "둘 다 아는 길이 먼저 나왔다. 가던 방향이 다른 걸 알고 나서 둘이 웃었다. 그 사람이 걸음을 돌리는 동안 민준은 잠깐 서 있었다. 혼자 올라온 계단이 내려다보였다.",
-    "en": "A street they both knew came first. Realizing they were headed different ways, they laughed. While the other person turned around, Minjun stood still for a moment. He could see down the stairs he'd climbed alone.",
-    "ja": "二人とも知っている道が先に出てきた。向かう方向が違うとわかって、二人で笑った。その人が向きを変えるあいだ、ミンジュンは少し立ち止まっていた。一人で上ってきた階段が見下ろせた。",
-    "zh-CN": "先出现的是两人都认得的路。发现要去的方向不一样，两人都笑了。对方转身离开时，Minjun站了一会儿。他一个人爬上来的楼梯，就在脚下。",
-    "zh-TW": "先出現的是兩人都認得的路。發現要去的方向不一樣，兩人都笑了。對方轉身離開時，Minjun站了一會兒。他一個人爬上來的樓梯，就在腳下。"
+    "ko": "계단 끝에서 고개를 들자 약국 간판 위로 낯익은 파란 차양이 보였다. “저거요.” 둘이 동시에 손가락으로 가리켰다. 빵집 이름이 차양 끝에 아직 남아 있었다.",
+    "en": "At the top, he spotted a familiar blue awning above the pharmacy sign. “There.” They both pointed at once. The bakery’s name was still on the edge of the awning.",
+    "ja": "階段を上がると、薬局の看板の上に見覚えのある青い日よけが見えた。「あれだ」二人が同時に指さした。日よけの端にはまだパン屋の名前が残っていた。",
+    "zh-CN": "到了楼梯口，药店招牌上方露出一截眼熟的蓝色遮阳篷。“那儿！”两人同时伸手一指。篷子边上还印着面包店的名字。",
+    "zh-TW": "到了樓梯口，藥局招牌上方露出一截眼熟的藍色遮陽篷。「那裡！」兩人同時伸手一指。遮陽篷邊緣還印著麵包店的名字。"
   },
   "stairs_1": {
-    "ko": "지도가 틀린 건 없었다. 그대로인 건물에 저녁 간판이 바뀌었다. 둘 다 오래전에 사라진 빵집 이름을 대고 있었다. 사거리에 서서 민준은 그 이름을 입으로 두 번 더 불러 봤다.",
-    "en": "Nothing on the map was wrong. The buildings were the same; the evening signs had changed. Both of them were naming a bakery that had disappeared long ago. Standing at the intersection, Minjun said its name aloud twice more.",
-    "ja": "地図に間違いはなかった。建物はそのままで、夜の看板が替わっていた。二人とも、とっくになくなったパン屋の名前を挙げていた。交差点に立って、ミンジュンはその名前を口でもう二回呼んでみた。",
-    "zh-CN": "地图没有错。楼还是那些楼，晚上的招牌换了。两人说的都是一家早就不在了的面包店。站在十字路口，Minjun又把那个名字念了两遍。",
-    "zh-TW": "地圖沒有錯。樓還是那些樓，晚上的招牌換了。兩人說的都是一家早就不在了的麵包店。站在十字路口，Minjun又把那個名字唸了兩遍。"
+    "ko": "지도에서 약국 옆에 뜬 3번 출구를 눌렀다. 거리 사진에 빵집이 나왔다. 유리문엔 ‘추석에도 영업합니다’라는 종이가 붙어 있었다. “이게 몇 년도 사진이죠?”",
+    "en": "They tapped Exit 3 beside the pharmacy. The street view showed the bakery. A notice on the glass door read “Open during Chuseok.” “What year was this taken?”",
+    "ja": "地図で薬局の横の3番出口を押すと、通りの写真にパン屋が写っていた。ガラス戸には「秋夕も営業します」の貼り紙。「これ、何年前の写真ですか？」",
+    "zh-CN": "点开地图上药店旁的三号出口，街景里果然有家面包店。玻璃门上贴着一张纸：“中秋照常营业。”“这照片是哪年拍的？”",
+    "zh-TW": "點開地圖上藥局旁的三號出口，街景裡果然有間麵包店。玻璃門上貼了張紙，寫著「中秋照常營業」。「這照片是哪一年拍的？」"
   },
   "floor": {
     "ko": "첫눈이 왔던 날에 지역 게시판에 올린 게 있었다. 이 동네에서 제일 오래 산 사람은 겨울에 빨래를 어디다 말리느냐고. 두꺼운 옷 하나가 사흘째 안 말라서 물어본 거였다.\n\n뒤늦게 글에 답이 붙었다. 밤새 돌리는 빨래방이 한 군데 생겼는데, 사람들이 의자를 가져다 놓고 거기서 자기 때문에 지금은 의자를 다 치웠다고 했다. 접는 탁자 앞에 기대서 기다리셔야 돼요.\n\n민준은 주말 빨래를 담아 거기로 걸어갔다. 말리러 온 사람이 민준 말고도 서넛 있었다. 한 사람은 빨래를 넣고 곧장 나갔고, 한 사람은 커다란 이불과 씨름을 하고 있었다.\n\n이불 끝을 좀 들어 달라고 했다. 민준이 양쪽 모서리를 들었다. 팔을 활짝 벌려도 가운데가 끌렸다. 둘이 동시에 당기면 바닥에 안 닿게 접을 수 있을 것 같았다.\n\n“잠깐만요. 그쪽 한 걸음만 뒤로 가 볼래요?”\n\n세탁기 돌아가는 소리 때문에 잘 안 들렸다. 상대가 엄지와 검지로 요만큼, 하고 가리켰다. 민준이 한 걸음 물러서자 두 사람 사이에 바람이 찬 이불이 둥글게 떴다. 둘이 마주 보며 웃었다.",

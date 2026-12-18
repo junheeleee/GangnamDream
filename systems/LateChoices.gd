@@ -130,10 +130,14 @@ static func _return(book: Dictionary) -> Dictionary:
 	return _prompt(195,RETURN_BY_ROAD[road],[lead])
 
 
-static func _train() -> String:
+static func train_reply(allow_follow_only := false) -> String:
 	var call := _read("arc_father_call_on_ktx_number",174,174,2)
 	var heard := _read("arc_y4_father_call_answered_on_ktx",174,174,3)
 	var missed := _read("arc_y4_father_call_missed_on_ktx",174,174,4)
+	# The station used to read just the follow-up. Keep that path for an
+	# older log with no dial entry, never for a conflicting or invalid dial.
+	if allow_follow_only and call < 0 and P.FILM.choice_receipt("arc_father_call_on_ktx_number").is_empty():
+		call = 0 if heard >= 0 else 1
 	if call == 0 and heard >= 0 and missed < 0: return "heard"+str(heard)
 	if call == 1 and missed >= 0 and heard < 0: return "missed"+str(missed)
 	return ""
@@ -149,7 +153,7 @@ static func _bill() -> int:
 static func _bed(book: Dictionary) -> Dictionary:
 	var train := _past(book,177)
 	var due := _bill()
-	if due < 0 or train.is_empty() or train.get("call","") != _train() or _train() == "": return {}
+	if due < 0 or train.is_empty() or train.get("call","") != train_reply() or train_reply() == "": return {}
 	var lost := _read("arc_father_passing",188,188,2) >= 0
 	var stable := _read("arc_y4_father_crisis_stabilized",188,188,2) >= 0
 	if lost == stable or lost != EventManager.father_death_is_monotonic(): return {}
@@ -254,7 +258,7 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 				return _prompt(week,"ring",["signal"+str(signaled),"southBack"+str(int(south.pick))])
 		171: return _hour(book)
 		177:
-			var call := _train()
+			var call := train_reply()
 			if call != "" and not EventManager.father_death_is_monotonic(): return _prompt(week,"answered" if call.begins_with("heard") else "silent",[call],{"call":call})
 		191: return _bed(book)
 		195: return _return(book)
@@ -264,7 +268,7 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 		209: return _offer(book)
 		213:
 			var bed := _past(book,191)
-			if bed.is_empty() or bed.get("bill") != _bill() or bed.get("call") != _train() or bed.get("action") != P._choice(book,_id(177),177): return {}
+			if bed.is_empty() or bed.get("bill") != _bill() or bed.get("call") != train_reply() or bed.get("action") != P._choice(book,_id(177),177): return {}
 			if (bed.branch == "loss") == EventManager.father_death_is_monotonic():
 				return _prompt(week,"voice" if bed.branch == "ward" else "quiet",[str(bed.branch)+"Back"+str(int(bed.pick))],
 					{"at_bed":int(bed.pick)})
@@ -277,6 +281,30 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 			return _prompt(week,"bell" if room.pick==0 else "steps",[str(room.branch)+"Back"+str(int(room.pick))],
 				{"room":room.room,"side":int(room.pick)})
 	return {}
+
+
+# Signature variants take precedence over the old sleep/rest/note bodies.
+# Carry the earlier decision into that same paragraph, keeping the page
+# source indices, cash prelude and actual recipient of the letter intact.
+static func _after_signature(id: String, body: String, variants: Dictionary) -> String:
+	if GameState.turn != 240: return body
+	if id == LAST:
+		var signed := false
+		for flag in ["final_signature_owned", "final_signature_collateral", "final_signature_people"]:
+			if variants.get(flag) == body and GameState.flags.get(flag, false):
+				signed = true
+				break
+		if not signed: return body
+	elif id != FINAL_LETTERS[1] or body != DataRegistry.find_event(id).get("description"): return body
+	const FLAGS := ["final_burn","rested_finally","reflected_on_state"]
+	const WORDS := ["lastSleep","lastRest","lastNote"]
+	var choice := _read("arc_37_burn_or_light",204,214,3)
+	if choice < 0: return body
+	for i in FLAGS.size():
+		if GameState.flags.get(FLAGS[i],false) != (i == choice): return body
+	var cut := body.find("\n\n")
+	if cut < 0: return body
+	return body.left(cut)+"\n"+line(WORDS[choice])+body.substr(cut)
 
 
 # Keep the authored variants for earlier flags and the appended memory.
@@ -300,12 +328,13 @@ static func opening(id: String, original: String, book: Dictionary) -> String:
 		var loss := EventManager.father_death_is_monotonic()
 		if not voice.is_empty() and not bed.is_empty() and voice.get("at_bed")==bed.pick \
 				and (voice.branch=="quiet")==loss and (bed.branch=="loss")==loss \
-				and bed.get("call")==_train() and bed.get("bill")==_bill():
+				and bed.get("call")==train_reply() and bed.get("bill")==_bill():
 			echo = line(("crossQuiet" if loss else "crossVoice")+str(int(voice.pick)))
 		if known and echo.is_empty(): return original
 		var start := body if known else line("crossStart")
 		return start+"\n\n"+(line("crossOld") if echo=="" else echo)+"\n\n"+line("crossEnd")+memory
 	if id in FINAL_LETTERS:
+		original = _after_signature(id,body,variants)+memory
 		var cash := _past(book,238)
 		var paper := _paper()
 		if not cash.is_empty() and paper!="" and cash.get("paper")==paper and (cash.branch=="pending")== (paper=="filed"):

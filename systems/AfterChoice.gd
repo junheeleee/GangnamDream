@@ -78,7 +78,7 @@ static func result_place(day: Dictionary, option: int) -> String:
 	match day.id:
 		FOUR.PLAN, FOUR.ACT, FOUR.RETURN: return FOUR.place(day, option)
 		"meal": return "family_soup_restaurant_w167" if option == 0 else HOME
-		"lift": return "subway"
+		"lift": return "seoul_subway_transfer_passage"
 		"stairs": return "subway_station_stairs"
 	return day.bg
 
@@ -253,10 +253,11 @@ static func _day(week: int) -> Dictionary:
 			if room in [0, 1]:
 				return _scene("door", ["door", "door_visit" if room == 0 else "door_post", "door_end"])
 		175:
-			var answered := pick("arc_y4_father_call_answered_on_ktx") >= 0
-			if answered or pick("arc_y4_father_call_missed_on_ktx") >= 0:
-				return _scene("lift", ["lift", "lift_heard" if answered else "lift_missed", "lift_end"],
-					"ktx_window", {"lift_missed": HOME, "lift_end": "subway"})
+			var reply := LATE.train_reply(true)
+			if not reply.is_empty():
+				var part := "lift_" + reply.trim_suffix("0")
+				return _scene("lift", ["lift", part, "lift_end"],
+					"seoul_station_parents_concourse", {"lift_end": "seoul_subway_transfer_passage"})
 		178:
 			const PAPER := preload("res://systems/YearFourChoices.gd")
 			for id in [PAPER.SEOUL, PAPER.SEOUL_GAP]:
@@ -385,7 +386,7 @@ static func _stairs() -> Dictionary:
 			places[memory] = "changwon_hospital_room_empty" if contact == 0 else HOME
 	parts.append(_part("lift", "stairs_elevator", "stairs_noodle"))
 	parts.append("stairs_end")
-	return _scene("stairs", parts, "subway", places)
+	return _scene("stairs", parts, "seoul_subway_transfer_passage", places)
 
 
 static func _morning() -> String:
