@@ -4082,6 +4082,9 @@ func _set_story_language(raw_language: String) -> void:
 		if is_instance_valid(_body_change_line):
 			_show_body_changes(_body_change_line.get_meta("delta"))
 		_refresh_story_speaker_language()
+		# Rebinding a portrait must not put a speaker over the choice dock.
+		if _showing_choices and not _text_panel.visible:
+			_name_panel.hide()
 		if _is_chapter_card:
 			_refresh_chapter_card_language()
 
@@ -4445,9 +4448,9 @@ func _result_page_data(choice_index: int) -> Dictionary:
 		return pages
 	if event_id == M27_JAEHYUK_PITCH:
 		var anchors: Dictionary = M27_JAEHYUK_CUTS.get_meta("home_anchors", {})
-		if raw.split("\n\n").size() == 2:
-			return _split_formatted_story_page(_fmt(raw), 0, str(anchors.get(LocaleManager.language, "")))
-		return _story_page_data(_fmt(raw))
+		# Asking for the calculation adds a notebook paragraph at home.
+		# The same unique cut still belongs to the first source in both routes.
+		return _split_formatted_story_page(_fmt(raw), 0, str(anchors.get(LocaleManager.language, "")))
 	if event_id == M23_PARENTS:
 		var ride_anchors: Dictionary = M23_PARENTS_CUTS.get_meta("ride_anchors", {})
 		if raw.split("\n\n").size() == 3:
@@ -9033,12 +9036,33 @@ func _sync_ensemble(thought: bool) -> bool:
 	return true
 
 
+# The contact in the inset is not necessarily the author of this line.
+# Before the choice only the second source is a direct message from Jiyeon.
+# At the station each result combines a reply and narration in the same source.
+func _sync_departure_speaker() -> void:
+	var source := _story_source_paragraph_index(_para_index)
+	var message: bool = _current_presentation.get("channel", "") == "message"
+	var speaker := ""
+	if message and not _showing_choices and not _story_nameplate_hidden():
+		if _pending_after_result and source == 0:
+			speaker = LocaleManager.localize_player_name(_story_player_display_name())
+		elif not _pending_after_result and source == 1:
+			speaker = str(ImageRegistry.get_person_info("jiyeon_normal").get("name", ""))
+	_place_story_name(false)
+	_name_tag.text = speaker
+	_name_panel.visible = not speaker.is_empty()
+	_update_communication_badge("message" if message else "", "")
+
+
 func _sync_dialogue_band_speaker() -> bool:
 	if not is_instance_valid(_story_handset):
 		return false
 	_story_handset.hide()
-	var thought := _thought_source >= 0 and not _showing_choices and _para_index < _paragraphs.size() \
-			and _story_source_paragraph_index(_para_index) == _thought_source
+	# During the portrait cut the choice is committed, but the prose pages
+	# still belong to the prompt. A restored choice can point at its last thought.
+	var in_choice_cut := _pending_result_choice_index >= 0 and not _pending_after_result
+	var thought := _thought_source >= 0 and not _showing_choices and not in_choice_cut \
+			and _para_index < _paragraphs.size() and _story_source_paragraph_index(_para_index) == _thought_source
 	if _sync_ensemble(thought):
 		return true
 	if thought:
@@ -9046,6 +9070,9 @@ func _sync_dialogue_band_speaker() -> bool:
 			MINJUN_THOUGHTS.data.label[LocaleManager.language]]
 		_name_panel.show()
 		_communication_badge.hide()
+		return true
+	if _current.get("id") == LATER_OUTINGS.JIYEON_DEPARTURE:
+		_sync_departure_speaker()
 		return true
 	if not _uses_dialogue_band():
 		var portrait_id := _resolved_story_surface_portrait_id()
@@ -11210,8 +11237,13 @@ func _show_choices():
 		_body_lbl.text = LATER_OUTINGS.page("ticket")
 	_refresh_activities_label()
 	_sync_ward_home_page()
-	_sync_dialogue_band_speaker()
-	_sync_w125_cafe_nameplate()
+	# A choice save restores the last readable page, bypassing the advance
+	# that normally restores the portrait identity and the call/message badge.
+	if _thought_source >= 0 and _story_source_paragraph_index(_para_index) == _thought_source:
+		_refresh_story_speaker_language()
+	else:
+		_sync_dialogue_band_speaker()
+		_sync_w125_cafe_nameplate()
 	_sync_w239_empty_chair()
 	if str(_current.get("id", "")) == M23_PARENTS:
 		_apply_m23_parents_surface()
