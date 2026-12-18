@@ -833,3 +833,5 @@
 ### 12월 18일 · 이사 뒤에도 같은 방인지
 
 [~] 착수. 일회성 T1·T2. 10판의 이사·결혼, 지연의 방문과 현수의 연락, 거울과 반환점 메모를 현재 집·과거 기억·전용 삽화로 나눠 확인한다. 보증금 차액과 월 고정비도 확인하며 경제·연애·해금 판정은 유지한다. 만지는 파일은 content/events{,_en,_ja,_zh-CN,_zh-TW}/{arc_romance_specials,callback_events_40,callback_events_41,callback_events_46,drama_events}.json 중 해당 사건, content/meta/{story_rules,full_game_localization}.json, locale/jiyeon_speech.json, scenes/StoryMode.gd, assets/{scene_audio_manifest,event_visual_contracts}.json, assets/GOSHIWON_VISUAL_BIBLE.md, tools/{CGRuntimeCheck,GalleryReplaySnapshotCheck,HousingKeepsakeCheck}.gd, tools/peak_scene_chain_audit.py, 이 기록과 CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md 연결부.
+
+[~] 추가 범위. 고시원을 떠난 뒤에도 “그 넓은 집에서, 오늘은 뭐가 거짓이었어요?”라고 묻던 대목은 실제로 듣고 싶은 말에 맞추고 tools/speech_register_audit.py의 존대와 반말 기대 문구를 같이 갱신한다.
