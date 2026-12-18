@@ -313,15 +313,20 @@ static func _last_evening(id: String, body: String, variants: Dictionary, birthd
 	var cut := body.find("\n\n")
 	if cut < 0: return body
 	var opening := body.left(cut)
+	# Only drop a standalone countdown. Keep the signed opening, the
+	# recipient's own words and both memories when the calendar came first.
+	var countdown := str(variants.get("final_burn","")).get_slice("\n\n",0)
+	if birthday_shown and id == LAST and (lead in PLAN_FLAGS or opening == countdown):
+		opening = ""
 	var rest := _recall("arc_37_burn_or_light",204,214,REST_FLAGS,REST_WORDS,lead)
-	# The three plan variants open with just the birthday countdown.
-	if birthday_shown and lead in PLAN_FLAGS:
-		return rest+body.substr(cut) if rest != "" else body.substr(cut+2)
-	if rest != "": opening += "\n"+rest
+	if rest != "": opening = rest if opening.is_empty() else opening+"\n"+rest
+	var paragraphs := PackedStringArray()
+	if not opening.is_empty(): paragraphs.append(opening)
 	if GameState.flags.get("arc_endgame_sixmonths_seen",false) == true:
 		var plan := _recall("arc_endgame_sixmonths",216,237,PLAN_FLAGS,PLAN_WORDS,lead)
-		if plan != "": opening += "\n\n"+plan
-	return opening+body.substr(cut)
+		if plan != "": paragraphs.append(plan)
+	paragraphs.append(body.substr(cut+2))
+	return "\n\n".join(paragraphs)
 
 
 # Keep the authored variants for earlier flags and the appended memory.

@@ -1055,6 +1055,19 @@ func _last_plan() -> void:
 				var shown := L.opening(id,base+TAIL,{})
 				_expect(shown.count(line)==1 and shown.count(L.line("lastSleep"))==1 and
 					shown.replace("\n\n"+line,"").replace("\n"+L.line("lastSleep"),"")==base+TAIL, "letter "+code+id)
+			if ix==0:
+				for flag in variants:
+					if flag in FLAGS: continue
+					var source: String = variants[flag]
+					GameState.flags[flag] = true
+					var full := L._last_evening(L.LAST,source,variants)
+					var dated := L._last_evening(L.LAST,source,variants,true)
+					if str(flag).begins_with("final_signature"):
+						_expect(dated==full, "removed signature "+code+flag)
+					else:
+						var after_date := full.substr(full.find("\n")).strip_edges()
+						_expect(dated==after_date and dated.count(line)==1,"calendar "+code+flag)
+					if flag not in ["final_burn","final_signature_people"]: GameState.flags.erase(flag)
 			GameState.flags.erase("final_burn")
 			GameState.flags[FLAGS[(ix+1)%3]] = true
 			_expect(L.opening(L.LAST,signed_text,{})==signed_text,"contradictory plans")
