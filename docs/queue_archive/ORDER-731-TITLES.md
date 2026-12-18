@@ -617,3 +617,7 @@
 [x] 같은 두 패키지에서 실제 시작 메뉴의 게임 종료 버튼을 눌렀을 때도 빗소리와 거리의 음향 객체 네 개가 남았다. `scenes/StartMenu.gd`의 이 버튼으로 닫을 때 재생 중인 소리를 멈추고 음향 처리가 끝난 뒤 종료한다. 진행 중의 창 닫기와 자동 저장·재생 중 음량은 바꾸지 않는다. 위 진행 링크와 이 기록에 검증을 남긴다.
 
 **맥 2026.12.18.2, 제품 소스 `4b8084c7a`**. 같은 입력으로 본편과 체험판의 시작 메뉴에서 각각 3번씩 종료했다. 여섯 번 모두 실제 버튼 신호로 종료했고 음향 잔류 경고와 오류가 없었다. 강제 종료나 운영체제 창 닫기에는 적용하지 않았다. 새 앱 두 개의 서명·파일 검사와 5언어 두 경로씩 다시 통과했다. 본편 49주 9건·일본어 8주 1건과 실행 파일 재시작 후 중복 이전 없음도 다시 확인했다. 관련 입력·오디오·홀덤·결산 검사 6개와 정적 감사 통과. `build/integrate731/repair/macos` 안의 `final`, `finalA`, `finalB`, `check-quit-*`, `transferfinal.log` 참고. 이전 빌드와 별도 저장 경로를 쓴다.
+
+### 12월 18일 · 4년 차 지하철과 5년 차 첫날
+
+[~] 2순위 첫 구간. 161주와 193주의 세 사건에서 앞서 정한 일과·목표·횡단보도 선택에 따라 민준이 지금 하는 일을 구체화한다. 다섯 언어의 content/events*/arc_midgame.json, content/meta/scene_presuppositions.json과 해당 번역 원장 full_game_localization.json을 맞추고 필요한 경우 release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md, tools/full_game_volume_baseline.json을 확인한다. 이 기록과 CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/queue_active/ORDER-846.md의 진행 링크를 갱신한다. 선택 효과·주차·저장 규칙은 유지한다. 조건별 본문과 실제 화면, 복원, 같은 데모 저장 열 판을 대조한다.
