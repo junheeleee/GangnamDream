@@ -2,6 +2,7 @@
 
 ## 2026-12-18
 
+- [#119 병합·문장 검사·밤 전화](queue_archive/ORDER-731-TITLES.md) `55a652a8a`, `759fbf808`. 보호 장면 7개는 다음 체험판 계약 갱신 때 함께 확인한다.
 - [화자·현수](queue_archive/ORDER-731-TITLES.md) `eabfa906e`.
 
 ## 2026-12-17

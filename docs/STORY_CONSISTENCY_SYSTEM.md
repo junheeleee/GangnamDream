@@ -176,6 +176,12 @@ the game there. Likewise, an office scene that requires `current_workplace` must
 also carry an executable employment prerequisite. A remembered specialization or
 past company flag cannot make an office scene valid after Minjun quits.
 
+For a present-day scene authored with the old `late_night` background, check
+`ImageRegistry.is_current_home_night` before using the gosiwon illustration.
+Only the listed at-home scenes follow the story housing resolver and the
+corresponding room tone. Keep the original night art for the gosiwon and
+place-specific memories. An authored CG or paragraph location takes priority.
+
 ### Exposed-event state coverage
 
 `content/meta/exposed_event_state_contracts.json` owns the state review for

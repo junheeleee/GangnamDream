@@ -909,10 +909,21 @@
 
 ### 2026-12-18 · 아버지의 밤 전화와 병원 동행
 
-[~] 착수 — 만지는 파일: scenes/StoryMode.gd, autoloads/{ImageRegistry,BGMPlayer}.gd, systems/{YearFiveFilm,LaterOutings}.gd, tools/{StoryPresence,YearFiveFilm,LaterOutings}Check.gd, locale/later_outings.json, docs/{STORY_CONSISTENCY_SYSTEM,WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846,queue_archive/ORDER-731-TITLES}.md, CLAUDE.md. 마지막 통화에서 현재 집·결혼·회상·장소 소리와 원격 초상을 검증한다. 같은 야경의 용도를 나눠 보고, 병원에 동행한 다은의 행동과 대화를 다섯 언어 화면에서 확인한다. 사건 개방·선택·관계·돈·기존 저장은 그대로 둔다.
+[x] 확인 — 만지는 파일: scenes/StoryMode.gd, autoloads/{ImageRegistry,BGMPlayer}.gd, systems/{YearFiveFilm,LaterOutings}.gd, tools/{StoryPresence,YearFiveFilm,LaterOutings}Check.gd, locale/later_outings.json, docs/{STORY_CONSISTENCY_SYSTEM,WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846,queue_archive/ORDER-731-TITLES}.md, CLAUDE.md. 마지막 통화에서 현재 집·결혼·회상·장소 소리와 원격 초상을 검증한다. 같은 야경의 용도를 나눠 보고, 병원에 동행한 다은의 행동과 대화를 다섯 언어 화면에서 확인한다. 사건 개방·선택·관계·돈·기존 저장은 그대로 둔다.
 - 추가 범위: assets/scene_audio_manifest.json. 116주에 자기소개서를 여는 세 판은 이미 원룸인데도 해당 사건의 생활음이 고시원으로 고정됐다. 이 사건의 방 소리만 현재 집을 참조하게 하고 음악과 타자 소리는 유지한다.
+
+- 1f4764836, eca001502. 지금 사는 방에서 벌어지는 밤 사건 19종만 ImageRegistry에서 구분한다. 고시원일 때와 현수의 옛 공부 장면은 원화를 유지한다. 현재 집, 결혼, 보관된 회상, 전화 너머 아버지와 생활음을 구분했다. 주택과 임대료는 변경하지 않았다.
+- 기존 데모에서 이어서 끝낸 열 판의 저장 사본과 주차를 이용한 재현이다. 12종 44회에서 현재 집과 장면이 일치한 횟수가 0회에서 44회로 늘었다. 그중 7판에 막판 아버지 전화가 있었다. 6개 주거·혼인 조건과 양쪽 선택을 다섯 언어로 저장·복구하고 언어를 바꿔 재검사했다. 새 완주나 실제 패드 시험으로 세지 않는다.
+- 164주 진료실 앞에서 다은이 가방을 멘 채 기다리는 장면과 글을 5언어로 맞췄다. 외출 8종의 키보드·패드 모의 입력, 병원 화면과 두 해상도의 아버지 전화를 따로 확인했다. 생활음은 선택된 음원 키를 비교했다. 로컬 build/call731의 stock, pr-saved, verified, registry, registrySmall, review, five.log에서 확인할 수 있다.
 
 ### 2026-12-18 · #119 병합 전 문장 검사
 
-[~] 착수 — 만지는 파일: tools/{new_scene_korean_audit,peak_scene_chain_audit,full_game_localization,full_game_localization_self_test}.py, locale/{late_choices,return_visit}.json, docs/queue_archive/ORDER-731-TITLES.md. 새 한국어 서술의 말투를 검사하고, 절정 선택지의 효과·플래그를 보존하면서 문장 편집과 숫자 검증을 분리한다. #119의 충돌 정리는 Claude 담당이다. 본문·엔딩·번역 원장과 체험판 계약은 유지한다.
+[x] 확인 — 만지는 파일: tools/{new_scene_korean_audit,peak_scene_chain_audit,full_game_localization,full_game_localization_self_test}.py, locale/{late_choices,return_visit}.json, docs/queue_archive/ORDER-731-TITLES.md. 새 한국어 서술의 말투를 검사하고, 절정 선택지의 효과·플래그를 보존하면서 문장 편집과 숫자 검증을 분리한다. #119의 충돌 정리는 Claude 담당이다. 본문·엔딩·번역 원장과 체험판 계약은 유지한다.
 - 추가 범위: tools/zh_translation_audit.py. 간·번체 수량 판정은 이 파일이 담당한다. 일문 검사와 함께 실제 검토된 숫자 문맥을 재사용한다.
+
+- Claude가 e9122091a에서 충돌 92개를 정리했다. 50296947771 정적 CI와 변경 영향에 포함된 Godot 검사 39종 통과 후 55a652a8a로 병합했다. GitHub에서 병합 상태와 원격 커밋을 확인했다. 본편 사건과 엔딩에서 선택지·결과·서술만 달라졌고 7개 보호 장면은 원문과 일치했다. 한국어 사건의 줄표는 704곳에서 87곳으로 줄었다. 엔딩 4곳은 별도다.
+- d0b205110, 759fbf808. 이전 커밋과 비교해 처음 추가된 한국어 사건·엔딩·원고 키만 경고한다. 대사와 인용, ‘소리 내 읽었다’와 1인칭 서술을 구분한다. 규칙 검사는 문장의 개연성을 판단하지 못한다. 부엌 배치도에서 냄비 손잡이가 밥솥과 겹친다는 맥락과, 빚을 누가 언제 알았는지 적은 대목에서 ‘내 생각’이라는 표시가 돌아오는 경위를 다섯 언어로 맞췄다.
+- 절정 31개 통과. 바닷가·불꽃놀이와 지연 첫 키스의 문구는 고정하지 않는다. 지연의 결단은 문자를 보여 주는 세 번째 선택지(색인 2)가 해당한다. 남산과 지연 고백 장면은 문구 고정이 없었고 선택 효과와 후속 연결을 검증하도록 보강했다. 문구 변경 7건 허용, 잘못된 효과·분기·빈칸 21건 거부.
+- 번역 수량 판정은 검토된 문구의 줄표 자리에서만 쉼표·마침표·말줄임표·띄어쓰기 등을 허용한다. 숫자·단위·부호 및 실제 번역 원장의 해시 검증은 유지한다. 제보 15건 중 현재 원문 13건과 병합 전 kx_street_food에서 재현했다. arc_spec_found는 이미 통과했다. 병합 후보의 13개 사건 20개 문구에 원문 및 네 가지 변경을 적용해 일본어·중국어 간체·번체 300개 조합을 통과했다. 새로 검수한 문구도 원장 재수락은 필요하다.
+- 다음 체험판 갱신 때 계약과 함께 다룰 장면은 arc_father_quiet_call, arc_intro_03_sns, arc_jiyeon_01_crash, cafe_bluff_01, cafe_listen_01, cafe_peek_01, cafe_talk_01이다. 이 7개에 남은 줄표는 25곳이다. 이번에 체험판을 배포하거나 보호를 풀지 않았다.
+- 로컬 근거는 build/call731의 pr-run, pr-ci, scope-pr.txt, combined.log, follow, long, game, second, lang, last-locale, final-check다. 동시에 원고를 편집해 실패한 카지노 검사도 파일을 고정한 뒤 재실행했다. 다음은 병합 후 main 전체 CI 확인과 서울 자유시간·연애의 회상·보상·장소 정합성이다.
