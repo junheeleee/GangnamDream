@@ -516,6 +516,7 @@ func _run() -> void:
 	var old_meta: Dictionary = MetaProgression.data.duplicate(true)
 	var old_unlocks: Dictionary = MetaProgression.get("_new_this_run").duplicate(true)
 	var old_language: String = LocaleManager.language
+	var old_player_name: String = GameState.player_name
 	var old_money: float = GameState.money
 	var old_portfolio: Dictionary = GameState.portfolio
 	var old_loans: Dictionary = GameState.loans
@@ -538,6 +539,8 @@ func _run() -> void:
 	GameState.portfolio = old_portfolio
 	GameState.loans = old_loans
 	LocaleManager.language = old_language
+	# Locale switches also project the default player name into the active script.
+	GameState.player_name = old_player_name
 	DataRegistry.reload()
 	var restored: bool = GameState.serialize() == old_state \
 		and MetaProgression.data == old_meta \

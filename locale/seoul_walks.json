@@ -143,29 +143,29 @@
     "ko": "다은",
     "en": "Daeun",
     "ja": "ダウン",
-    "zh-CN": "Daeun",
-    "zh-TW": "Daeun"
+    "zh-CN": "多恩",
+    "zh-TW": "多恩"
   },
   "jiyeon": {
     "ko": "지연",
     "en": "Jiyeon",
     "ja": "ジヨン",
-    "zh-CN": "Jiyeon",
-    "zh-TW": "Jiyeon"
+    "zh-CN": "智妍",
+    "zh-TW": "智妍"
   },
   "daeunInvite": {
     "ko": "다은과 데이트하기",
     "en": "Invite Daeun on a date",
     "ja": "ダウンとデートする",
-    "zh-CN": "和Daeun约会",
-    "zh-TW": "和Daeun約會"
+    "zh-CN": "和多恩约会",
+    "zh-TW": "和多恩約會"
   },
   "jiyeonInvite": {
     "ko": "지연과 데이트하기",
     "en": "Invite Jiyeon on a date",
     "ja": "ジヨンとデートする",
-    "zh-CN": "和Jiyeon约会",
-    "zh-TW": "和Jiyeon約會"
+    "zh-CN": "和智妍约会",
+    "zh-TW": "和智妍約會"
   },
   "remember": {
     "ko": "이번 달에 고른 건 다음에 왔을 때도 기억해요.",
@@ -647,8 +647,8 @@
     "ko": "“핫팩 하나 더 있어요. 드릴까요?”",
     "en": "“Minjun, I’ve got a spare hand warmer in my pocket.”",
     "ja": "「ミンジュンさん、ポケットにカイロがもう一つありますよ」",
-    "zh-CN": "“Minjun，我口袋里还有一个暖手包。”",
-    "zh-TW": "「Minjun，我口袋裡還有一個暖手包。」"
+    "zh-CN": "“敏俊，我口袋里还有一个暖手包。”",
+    "zh-TW": "「敏俊，我口袋裡還有一個暖手包。」"
   },
   "steamjiyeon": {
     "ko": "“오빠, 손 줘 봐. 와, 나보다 차갑네.”",
@@ -857,8 +857,8 @@
     "ko": "“민준 씨가 자주 얘기하던 데가 저기예요?”",
     "en": "“Is that the place you’re always telling me about, Minjun?”",
     "ja": "「ミンジュンさんがよく話してたの、あそこですか？」",
-    "zh-CN": "“Minjun，你常说的地方就是那儿吗？”",
-    "zh-TW": "「Minjun，你常說的地方就是那兒嗎？」"
+    "zh-CN": "“敏俊，你常说的地方就是那儿吗？”",
+    "zh-TW": "「敏俊，你常說的地方就是那兒嗎？」"
   },
   "roofjiyeon": {
     "ko": "“여기까지 올라와서도 버스 번호부터 보네, 오빠는.”",
@@ -1312,8 +1312,8 @@
     "ko": "“전 민준 씨가 소매 걷어 올릴 때가 좋아요.”",
     "en": "“I like it when you roll up your sleeves, Minjun.”",
     "ja": "「ミンジュンさんが袖をまくる仕草、好きなんです」",
-    "zh-CN": "“Minjun，我喜欢你挽起袖子的样子。”",
-    "zh-TW": "「Minjun，我喜歡你輓起袖子的樣子。」"
+    "zh-CN": "“敏俊，我喜欢你挽起袖子的样子。”",
+    "zh-TW": "「敏俊，我喜歡你輓起袖子的樣子。」"
   },
   "cheongdamjiyeon": {
     "ko": "“오빠, 저거 입고 어디 가고 싶어?”",

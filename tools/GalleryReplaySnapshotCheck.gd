@@ -439,9 +439,9 @@ func _check_frozen_narrative_names() -> void:
 	for language in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 		LocaleManager.set_language(language)
 		var given := "민준" if language == "ko" else (
-			"ミンジュン" if language == "ja" else "Minjun")
+			"ミンジュン" if language == "ja" else "敏俊" if language.begins_with("zh-") else "Minjun")
 		var full := "김민준" if language == "ko" else (
-			"キム・ミンジュン" if language == "ja" else "Kim Minjun")
+			"キム・ミンジュン" if language == "ja" else "金敏俊" if language.begins_with("zh-") else "Kim Minjun")
 		for frozen_default in [true, false]:
 			# The later live run deliberately has the opposite kind of name.
 			GameState.player_name = custom if frozen_default else full

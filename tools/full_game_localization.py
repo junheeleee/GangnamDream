@@ -30,9 +30,9 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCALES = ("ja", "zh-CN", "zh-TW")
 PROMPT_VERSION = "full-ko-direct-2026-09-07.1"
 SCHEMA_VERSION = 1
-# Exact nine historical receipts from 6e088e5 (three unused condition notes per
+# 6e088e5, with only the two Chinese with_daeun names localized (three unused condition notes per
 # locale). Never recompute this from mutable metadata to accept new/deleted notes.
-RETAINED_ENDING_NOTES_SHA256 = "fec66e4714d357df965e1d3576dcf61991ad5615326d78e8e2795ec701f77fdb"
+RETAINED_ENDING_NOTES_SHA256 = "c4c0b767b1cef83d7ccf024414961ab528f961da573074954eb828b2501bbd04"
 GROUPS = ("events", "endings", "catalog", "ui", "ui_unverified")
 READER = re.compile(r"^chapter5_[a-z0-9_]+_reads$")
 CHAPTER5_INLINE_SLOT = re.compile(r"\[\[c5read:[0-9]+\]\]")
@@ -4217,6 +4217,8 @@ def translation_errors(leaf: Leaf, locale: str, text: Any) -> list[str]:
         if native_time_bound and numeric.findall(source_numbers) != numeric.findall(target_numbers):
             errors.append("native time ordered numeric ownership mismatch")
     else:
+        # Share the source-aware Chinese name rules with the direct audit.
+        # Validate authored text before runtime expands the player's {name}.
         from zh_translation_audit import validate_text
         dice_numbers = _ui_dice_title_numbers(locale, leaf.id, leaf.source, text)
         resume_numbers = _ui_resume_answer_numbers(leaf, locale, text)

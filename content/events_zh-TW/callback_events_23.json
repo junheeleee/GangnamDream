@@ -1,8 +1,8 @@
 [
   {
     "id": "callback_jaehyuk_exploited_echo",
-    "title": "被Jaehyuk利用之後",
-    "description": "知道自己被Jaehyuk利用，已經兩個月了。\n以為自己已經整理好了心情。\n今天，Jaehyuk聯絡了我。",
+    "title": "被宰赫利用之後",
+    "description": "知道自己被宰赫利用，已經兩個月了。\n以為自己已經整理好了心情。\n今天，宰赫聯絡了我。",
     "choices": [
       {"text": "不接", "result_text": "沒接。\n被利用過一次的手指，這次先按下了拒接鍵。"},
       {"text": "聽聽他要說什麼", "result_text": "聽了。\n不是道歉。\n而是另一個提議。"}
@@ -10,26 +10,26 @@
   },
   {
     "id": "callback_jaehyuk_partnered_echo",
-    "title": "與Jaehyuk成為合作夥伴之後",
-    "description": "與Jaehyuk建立合作關係已經兩個月了。\n工作還在進行。\n今天，Jaehyuk在做一個重要決定之前，問了我的意見。",
+    "title": "與宰赫成為合作夥伴之後",
+    "description": "與宰赫建立合作關係已經兩個月了。\n工作還在進行。\n今天，宰赫在做一個重要決定之前，問了我的意見。",
     "choices": [
-      {"text": "坦誠提出意見", "result_text": "坦誠地說了。\nJaehyuk想了一會兒。\n他說：「這話有道理。」"},
-      {"text": "聽從Jaehyuk的判斷", "result_text": "交給Jaehyuk判斷。\n由他做了決定。"}
+      {"text": "坦誠提出意見", "result_text": "坦誠地說了。\n宰赫想了一會兒。\n他說：「這話有道理。」"},
+      {"text": "聽從宰赫的判斷", "result_text": "交給宰赫判斷。\n由他做了決定。"}
     ]
   },
   {
     "id": "callback_jaehyuk_refused_echo",
-    "title": "拒絕Jaehyuk的提議之後",
-    "description": "拒絕Jaehyuk的提議已經兩個月了。\n那之後，關係變得尷尬。\n今天，透過共同認識的人，聽到了Jaehyuk的近況。",
+    "title": "拒絕宰赫的提議之後",
+    "description": "拒絕宰赫的提議已經兩個月了。\n那之後，關係變得尷尬。\n今天，透過共同認識的人，聽到了宰赫的近況。",
     "choices": [
       {"text": "聽聽後來怎麼了", "result_text": "無從知道那個提議後來是否順利。\n但仍然覺得，拒絕是對的。"},
-      {"text": "不去在意", "result_text": "沒有在意。\n不管 Jaehyuk 那邊後來如何，{name}都沒有去搜他的名字。"}
+      {"text": "不去在意", "result_text": "沒有在意。\n不管宰赫那邊後來如何，{name}都沒有去搜他的名字。"}
     ]
   },
   {
     "id": "callback_jaehyuk_scammed_echo",
-    "title": "被Jaehyuk詐騙之後",
-    "description": "確定自己被Jaehyuk詐騙，已經兩個月了。\n考慮過採取法律行動。\n今天，律師聯絡了我。",
+    "title": "被宰赫詐騙之後",
+    "description": "確定自己被宰赫詐騙，已經兩個月了。\n考慮過採取法律行動。\n今天，律師聯絡了我。",
     "choices": [
       {"text": "按程序處理", "result_text": "照程序處理了。\n很複雜。\n但要是就這樣算了，可能得付出更高的代價。"},
       {"text": "衡量費用和心力，考慮放棄", "result_text": "也考慮過放棄。\n律師說：「這可能不只是您一個人的問題。」"}
@@ -37,46 +37,46 @@
   },
   {
     "id": "callback_jiyeon_together_echo",
-    "title": "決定和Jiyeon在一起之後",
-    "description": "決定和Jiyeon在一起已經兩個月了。\n起初，那是陌生的感覺。\n今天，Jiyeon先聯絡了我。",
+    "title": "決定和智妍在一起之後",
+    "description": "決定和智妍在一起已經兩個月了。\n起初，那是陌生的感覺。\n今天，智妍先聯絡了我。",
     "choices": [
-      {"text": "開心地接起來", "result_text": "開心地接了。\nJiyeon說：「沒什麼事啦，你吃飯了嗎？」"},
-      {"text": "改掉先問對方有什麼事的習慣", "result_text": "就這樣接了。\nJiyeon笑著說：「你以前不是總問我，有什麼事嗎？」"}
+      {"text": "開心地接起來", "result_text": "開心地接了。\n智妍說：「沒什麼事啦，你吃飯了嗎？」"},
+      {"text": "改掉先問對方有什麼事的習慣", "result_text": "就這樣接了。\n智妍笑著說：「你以前不是總問我，有什麼事嗎？」"}
     ]
   },
   {
     "id": "callback_jiyeon_gangnam_called_echo",
-    "title": "Jiyeon從江南聯絡過來之後",
-    "description": "Jiyeon從江南主動聯絡過來，已經兩個月了。\n偶爾會想起那次聯絡。\n今天，Jiyeon又聯絡了我。",
+    "title": "智妍從江南聯絡過來之後",
+    "description": "智妍從江南主動聯絡過來，已經兩個月了。\n偶爾會想起那次聯絡。\n今天，智妍又聯絡了我。",
     "choices": [
-      {"text": "接起來", "result_text": "接了。\nJiyeon問：「那時候聯絡你，沒關係嗎？」\n我說：「沒關係的。」"},
-      {"text": "這次試著先聯絡", "result_text": "先聯絡了她。\nJiyeon很快就接了。"}
+      {"text": "接起來", "result_text": "接了。\n智妍問：「那時候聯絡你，沒關係嗎？」\n我說：「沒關係的。」"},
+      {"text": "這次試著先聯絡", "result_text": "先聯絡了她。\n智妍很快就接了。"}
     ]
   },
   {
     "id": "callback_daeun_together_echo",
-    "title": "決定和Daeun在一起之後",
-    "description": "決定和Daeun在一起已經兩個月了。\n是個小心翼翼的開始。\n今天，Daeun第一次提起了讓她擔心的事。",
+    "title": "決定和多恩在一起之後",
+    "description": "決定和多恩在一起已經兩個月了。\n是個小心翼翼的開始。\n今天，多恩第一次提起了讓她擔心的事。",
     "choices": [
-      {"text": "陪她一起想", "result_text": "陪她一起想了。\nDaeun說：「能一起想這些事，真好。」"},
-      {"text": "只是聽她說", "result_text": "聽她說了。\nDaeun說：「謝謝。說出來以後好多了。」"}
+      {"text": "陪她一起想", "result_text": "陪她一起想了。\n多恩說：「能一起想這些事，真好。」"},
+      {"text": "只是聽她說", "result_text": "聽她說了。\n多恩說：「謝謝。說出來以後好多了。」"}
     ]
   },
   {
     "id": "callback_daeun_ended_echo",
-    "title": "和Daeun的關係結束之後",
-    "description": "和Daeun結束已經兩個月了。\n那是彼此選擇的結果。\n今天，聽說Daeun看起來很幸福。",
+    "title": "和多恩的關係結束之後",
+    "description": "和多恩結束已經兩個月了。\n那是彼此選擇的結果。\n今天，聽說多恩看起來很幸福。",
     "choices": [
       {"text": "覺得這樣很好", "result_text": "覺得這樣很好。\n是真心的。"},
-      {"text": "心情還是很複雜", "result_text": "心情還是很複雜。\n但 Daeun 幸福——並不是壞事。"}
+      {"text": "心情還是很複雜", "result_text": "心情還是很複雜。\n但多恩幸福——並不是壞事。"}
     ]
   },
   {
     "id": "callback_daeun_let_her_go_echo",
-    "title": "放手讓Daeun離開之後",
-    "description": "讓Daeun離開已經兩個月了。\n那是自己做的選擇。\n今天，偶然遇見了Daeun。",
+    "title": "放手讓多恩離開之後",
+    "description": "讓多恩離開已經兩個月了。\n那是自己做的選擇。\n今天，偶然遇見了多恩。",
     "choices": [
-      {"text": "自然地打招呼", "result_text": "自然地打了招呼。\nDaeun也是。\n兩人各自往原本的方向走去。"},
+      {"text": "自然地打招呼", "result_text": "自然地打了招呼。\n多恩也是。\n兩人各自往原本的方向走去。"},
       {"text": "對上眼，卻就這樣走過", "result_text": "就這樣走過了。\n覺得那樣比較好。"}
     ]
   },

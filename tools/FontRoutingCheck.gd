@@ -2,8 +2,8 @@ extends Node
 
 const JAPANESE_SAMPLE := "あア漢日本語「。」"
 const CHINESE_SAMPLES := {
-	"zh-CN": "汉语门里“，。”",
-	"zh-TW": "漢語門裡「，。」",
+	"zh-CN": "汉语门里金敏俊金多恩韩智妍林相哲崔宰赫姜贤秀李敏瑞朴秀真金部长韩建设朴珉浩李秀贤金正勋赵永民朴相镇朴成俊金英洙朴在元在贤智秀泰浩俊赫在勋民洙敏基郑“，。”",
+	"zh-TW": "漢語門裡金敏俊金多恩韓智妍林相哲崔宰赫姜賢秀李敏瑞朴秀真金部長韓建設朴珉浩李秀賢金正勳趙永民朴相鎮朴成俊金英洙朴在元在賢智秀泰浩俊赫在勳民洙敏基鄭「，。」",
 }
 const ROLE_WEIGHTS := [
 	["regular", FontKit.WEIGHT_REGULAR, FontKit.PRETENDARD_REGULAR_PATH],

@@ -14,8 +14,8 @@ import zh_translation_audit as zh
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "두 번째 커피 이후로 임상철은 진짜 이야기를 시작했다. 30년의 눈이 담긴 이야기들."
 ACTUAL = {
-    "zh-CN": "第二次喝咖啡后，Im Sangchul开始讲真正的故事。那些故事里，有他30年的阅历。",
-    "zh-TW": "喝過第二次咖啡後，Im Sangchul才開始說真正的故事。那些故事裡，藏著他30年的閱歷。",
+    "zh-CN": "第二次喝咖啡后，林相哲开始讲真正的故事。那些故事里，有他30年的阅历。",
+    "zh-TW": "喝過第二次咖啡後，林相哲才開始說真正的故事。那些故事裡，藏著他30年的閱歷。",
 }
 
 
@@ -69,8 +69,8 @@ def contact_coffee_number_self_test() -> tuple[list[str], int]:
         ("money", " ￥2", "Korean won was relabeled as yen/yuan/Taiwan dollar"),
     ):
         pair(name, [text + suffix for text in ACTUAL.values()], helper="NORMALIZE", component=component)
-    pair("name", [text.replace("Im Sangchul", "Han Jiyeon") for text in ACTUAL.values()],
-         helper="NORMALIZE", component="must retain Romanized form")
+    pair("name", [text.replace("林相哲", "韩智妍") for text in ACTUAL.values()],
+         helper="NORMALIZE", component="must use")
     pair("script", [ACTUAL["zh-CN"].replace("阅历", "閱歷"),
                     ACTUAL["zh-TW"].replace("閱歷", "阅历")], helper="NORMALIZE", component="script")
     pair("source_boundary", ACTUAL.values(), source=SOURCE + " ", helper="OFF")

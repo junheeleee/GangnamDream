@@ -122,7 +122,7 @@
   {
     "id": "arc_spec_social_result",
     "title": "关系的复利",
-    "description": "发生了一件奇妙的事。\n\n六个月前认识的A，把{name}介绍给了B。\nB介绍给C，C又介绍给D。\n\nD联系了过来。\n“您认识Minjun吗？想聊聊有没有机会一起做事。”\n\n{name}是第一次见到D。D却已经知道{name}是谁。\n这是人脉开始自行运转的那一刻。",
+    "description": "发生了一件奇妙的事。\n\n六个月前认识的A，把{name}介绍给了B。\nB介绍给C，C又介绍给D。\n\nD联系了过来。\n“您认识敏俊吗？想聊聊有没有机会一起做事。”\n\n{name}是第一次见到D。D却已经知道{name}是谁。\n这是人脉开始自行运转的那一刻。",
     "choices": [
       {
         "text": "约个时间和D见面——这就是人脉的复利",

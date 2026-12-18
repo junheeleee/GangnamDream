@@ -2,11 +2,11 @@
   {
     "id": "callback_jiyeon_had_coffee_echo",
     "title": "那次談話之後",
-    "description": "和 Jiyeon 喝咖啡的那個下午，已是一個月前的事。\n今天，做投資決定時，想起了她那時說的話。\n「在這個市場，人就是資產。」",
+    "description": "和智妍喝咖啡的那個下午，已是一個月前的事。\n今天，做投資決定時，想起了她那時說的話。\n「在這個市場，人就是資產。」",
     "choices": [
       {
         "text": "再聯絡她。想多聽她談談那句話",
-        "result_text": "Jiyeon 笑著說：「我等著呢。」\n聊了兩個小時。\n在江南生存下來的人，說的話就是不一樣。"
+        "result_text": "智妍笑著說：「我等著呢。」\n聊了兩個小時。\n在江南生存下來的人，說的話就是不一樣。"
       },
       {
         "text": "反覆想著那句話，自己判斷",
@@ -17,26 +17,26 @@
   {
     "id": "callback_jiyeon_investment_talk_result",
     "title": "那檔標的後來怎麼了",
-    "description": "那是和 Jiyeon 聊投資時，她提過的標的。\n她曾說：「現在買進，還不算晚。」\n今天，打開了那檔標的的走勢圖。",
+    "description": "那是和智妍聊投資時，她提過的標的。\n她曾說：「現在買進，還不算晚。」\n今天，打開了那檔標的的走勢圖。",
     "choices": [
       {
-        "text": "把結果告訴 Jiyeon",
-        "result_text": "Jiyeon 說：「對吧。我就說嘛。」"
+        "text": "把結果告訴智妍",
+        "result_text": "智妍說：「對吧。我就說嘛。」"
       },
       {
         "text": "自己確認結果，再判斷要不要投資",
-        "result_text": "親自做了分析。\nJiyeon 說的，有對也有錯。"
+        "result_text": "親自做了分析。\n智妍說的，有對也有錯。"
       }
     ]
   },
   {
     "id": "callback_jiyeon_took_deal_consequence",
     "title": "簽約之後的費用",
-    "description": "接受 Jiyeon 的提議，簽約至今已過了三個月。\n結算單第一頁，取得物件的相關稅款、中期款利息、法務費和預存款並列著。\n\n無論物件成敗如何，持有這份契約的期間，這些都是得先付的費用。",
+    "description": "接受智妍的提議，簽約至今已過了三個月。\n結算單第一頁，取得物件的相關稅款、中期款利息、法務費和預存款並列著。\n\n無論物件成敗如何，持有這份契約的期間，這些都是得先付的費用。",
     "choices": [
       {
-        "text": "向 Jiyeon 逐一確認費用項目",
-        "result_text": "Jiyeon 把契約和結算單並排攤開。\n「利息會隨時程改變，這筆預存款則會在付尾款時結算。」\n{name}在每個項目旁，記下付款時間和退款條件。如果沒有問清楚，那些數字看起來全都會像是虧損。"
+        "text": "向智妍逐一確認費用項目",
+        "result_text": "智妍把契約和結算單並排攤開。\n「利息會隨時程改變，這筆預存款則會在付尾款時結算。」\n{name}在每個項目旁，記下付款時間和退款條件。如果沒有問清楚，那些數字看起來全都會像是虧損。"
       },
       {
         "text": "重新仔細讀契約",
@@ -46,16 +46,16 @@
   },
   {
     "id": "callback_jiyeon_refused_deal_echo",
-    "title": "Jiyeon 再次出現",
-    "description": "拒絕 Jiyeon 的提議，是兩個月前的事。\n今天，在咖啡館巧遇了她。\n「啊，Minjun哥。好高興見到你。」\n她的表情，看起來沒有不高興。",
+    "title": "智妍再次出現",
+    "description": "拒絕智妍的提議，是兩個月前的事。\n今天，在咖啡館巧遇了她。\n「啊，敏俊哥。好高興見到你。」\n她的表情，看起來沒有不高興。",
     "choices": [
       {
         "text": "一起坐下來聊聊",
-        "result_text": "Jiyeon 說：「你那時候沒答應是對的。我那個提議，也有點太勉強了。」\n拒絕，並不會切斷關係。\n反而，坦白的拒絕成了信任的起點。"
+        "result_text": "智妍說：「你那時候沒答應是對的。我那個提議，也有點太勉強了。」\n拒絕，並不會切斷關係。\n反而，坦白的拒絕成了信任的起點。"
       },
       {
         "text": "只打聲招呼，就避開",
-        "result_text": "簡短打了招呼，就離開了。\n沒有回頭。\nJiyeon 也想說些什麼，最後還是讓我走了。"
+        "result_text": "簡短打了招呼，就離開了。\n沒有回頭。\n智妍也想說些什麼，最後還是讓我走了。"
       }
     ]
   },
@@ -76,23 +76,23 @@
   },
   {
     "id": "callback_sangchul_jiyeon_connection",
-    "title": "Sangchul 先提起的名字",
-    "description": "今天，和 Sangchul 吃飯時，他先開口問了。\n「你認識 Han Jiyeon 嗎？\n她最近有在聊你的事。」",
+    "title": "相哲先提起的名字",
+    "description": "今天，和相哲吃飯時，他先開口問了。\n「你認識韓智妍嗎？\n她最近有在聊你的事。」",
     "choices": [
       {
         "text": "「聊什麼？」繼續問",
-        "result_text": "Sangchul 說：「是好話。說你是個值得信任的人。」\n就算{name}不在場，他的名字也在被人提起。"
+        "result_text": "相哲說：「是好話。說你是個值得信任的人。」\n就算{name}不在場，他的名字也在被人提起。"
       },
       {
         "text": "說聲「是嗎？」就帶過",
-        "result_text": "自然地帶過了。\nSangchul 聊起別的事。\n那一句話，卻在心裡留得比想像中久。"
+        "result_text": "自然地帶過了。\n相哲聊起別的事。\n那一句話，卻在心裡留得比想像中久。"
       }
     ]
   },
   {
     "id": "callback_forgave_jiyeon_outcome",
     "title": "原諒之後",
-    "description": "那次談話，原諒了 Jiyeon。\n從那之後，和 Jiyeon 的關係變了。\n今天，Jiyeon 帶著什麼東西出現了。\n「有個東西，一直想送給 Minjun哥。」",
+    "description": "那次談話，原諒了智妍。\n從那之後，和智妍的關係變了。\n今天，智妍帶著什麼東西出現了。\n「有個東西，一直想送給敏俊哥。」",
     "choices": [
       {
         "text": "收下",
@@ -100,29 +100,29 @@
       },
       {
         "text": "「沒關係。妳過得好就好」",
-        "result_text": "Jiyeon 停了一下，說：「好。謝謝你。」\n原諒，不是為了收到禮物。\nJiyeon 也明白了。"
+        "result_text": "智妍停了一下，說：「好。謝謝你。」\n原諒，不是為了收到禮物。\n智妍也明白了。"
       }
     ]
   },
   {
     "id": "callback_jaehyuk_felt_kindness_echo",
-    "title": "Jaehyuk 的另一面",
-    "description": "Choi Jaehyuk 曾出乎意料地幫過忙。\n從那之後，看待 Jaehyuk 的眼光有了些變化。\n今天，又碰見了 Jaehyuk。\n還是個讓人不自在的人，但這次是他先點了點頭。",
+    "title": "宰赫的另一面",
+    "description": "崔宰赫曾出乎意料地幫過忙。\n從那之後，看待宰赫的眼光有了些變化。\n今天，又碰見了宰赫。\n還是個讓人不自在的人，但這次是他先點了點頭。",
     "choices": [
       {
         "text": "先開口搭話",
-        "result_text": "Jaehyuk 簡短回應了。還是很尷尬。\n但現在已經知道，那不是他的全部。"
+        "result_text": "宰赫簡短回應了。還是很尷尬。\n但現在已經知道，那不是他的全部。"
       },
       {
         "text": "直接走過去",
-        "result_text": "走了過去。\nJaehyuk 也走了過去。\n{name}沒有回頭看 Jaehyuk 的背影。"
+        "result_text": "走了過去。\n宰赫也走了過去。\n{name}沒有回頭看宰赫的背影。"
       }
     ]
   },
   {
     "id": "callback_jaehyuk_stood_up_aftermath",
-    "title": "在 Jaehyuk 面前沒有退讓之後",
-    "description": "那天，在 Choi Jaehyuk 面前撐住了。\n周圍的反應很安靜。\n不知道那份安靜，是好是壞。\n今天，當時在場的一個人，私下聯絡了我。",
+    "title": "在宰赫面前沒有退讓之後",
+    "description": "那天，在崔宰赫面前撐住了。\n周圍的反應很安靜。\n不知道那份安靜，是好是壞。\n今天，當時在場的一個人，私下聯絡了我。",
     "choices": [
       {
         "text": "回應對方的聯絡",
@@ -136,8 +136,8 @@
   },
   {
     "id": "callback_jaehyuk_refused_news",
-    "title": "Jaehyuk 的消息",
-    "description": "拒絕 Choi Jaehyuk 的請求，是半年前的事。\n今天，業界認識的人聯絡了我。\n「欸，你認識 Choi Jaehyuk 嗎？聽說他最近有點不好過。」",
+    "title": "宰赫的消息",
+    "description": "拒絕崔宰赫的請求，是半年前的事。\n今天，業界認識的人聯絡了我。\n「欸，你認識崔宰赫嗎？聽說他最近有點不好過。」",
     "choices": [
       {
         "text": "再問問，發生了什麼事",
@@ -145,7 +145,7 @@
       },
       {
         "text": "說聲「喔」就帶過",
-        "result_text": "轉開了話題。\nJaehyuk 不好過，不是我的問題。\n拒絕，早就是很久以前的事了。"
+        "result_text": "轉開了話題。\n宰赫不好過，不是我的問題。\n拒絕，早就是很久以前的事了。"
       }
     ]
   },

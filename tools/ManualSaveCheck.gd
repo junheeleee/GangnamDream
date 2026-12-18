@@ -2660,7 +2660,7 @@ func _check_sangchul_april_copy(meet_event: Dictionary, locale: String) -> void:
 		},
 		"zh-CN": {
 			"clock": "办公室里只剩下挂钟秒针的滴答声。",
-			"prop": "Sangchul 把一摞合同推到一旁。{name}把烫手的纸杯放在腾出来的地方。",
+			"prop": "相哲把一摞合同推到一旁。{name}把烫手的纸杯放在腾出来的地方。",
 			"reply_one": "“那就先不谈押金。你打算一直住在首尔吗？”",
 			"reply_two": "“有人挑了押金低的房子，搬进去才发现月租吃不消，没多久又搬出来了。打算长住的话，这种房子咱们就不用看了。”",
 			"tire": "没有嘲笑，也没有惊叹。玻璃窗外，轮胎碾过湿路面的声音拖得很长。",
@@ -2668,7 +2668,7 @@ func _check_sangchul_april_copy(meet_event: Dictionary, locale: String) -> void:
 		},
 		"zh-TW": {
 			"clock": "辦公室裡只剩掛鐘秒針的滴答聲。",
-			"prop": "Sangchul 把一疊合約推到一旁。{name}把燙手的紙杯放在騰出來的地方。",
+			"prop": "相哲把一疊合約推到一旁。{name}把燙手的紙杯放在騰出來的地方。",
 			"reply_one": "「那就先不談押金。你打算一直住在首爾嗎？」",
 			"reply_two": "「有人挑了押金低的房子，搬進去才發現月租負擔不起，沒多久又搬出來了。打算長住的話，這種房子咱們就不用看了。」",
 			"tire": "沒有嘲笑，也沒有讚嘆。玻璃窗外，只剩輪胎輾過濕路面的聲音，拖得很長。",
@@ -5801,9 +5801,9 @@ func _check_narrative_name_resume() -> void:
 	for language in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 		LocaleManager.set_language(language)
 		var full := "김민준" if language == "ko" else (
-			"キム・ミンジュン" if language == "ja" else "Kim Minjun")
+			"キム・ミンジュン" if language == "ja" else "金敏俊" if language.begins_with("zh-") else "Kim Minjun")
 		var given := "민준" if language == "ko" else (
-			"ミンジュン" if language == "ja" else "Minjun")
+			"ミンジュン" if language == "ja" else "敏俊" if language.begins_with("zh-") else "Minjun")
 		for custom in [false, true]:
 			var raw_name := "  Kim{name}{money}{v2_first_bill_body}  " if custom else full
 			var story_name := raw_name if custom else given

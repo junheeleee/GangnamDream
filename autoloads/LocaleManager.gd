@@ -129,6 +129,8 @@ func localize_story_player_name(raw_name: String) -> String:
 			return "민준"
 		"ja":
 			return "ミンジュン"
+		"zh-CN", "zh-TW":
+			return "敏俊"
 	return "Minjun"
 
 ## These are the authored formal clauses, not whole-event exceptions. In the
@@ -156,6 +158,11 @@ const FORMAL_STORY_NAME_CLAUSES: Array[String] = [
 	"您好，我們看過{name}先生的個人檔案後",
 ]
 
+# Some legacy templates leave a word space for the former Latin name.
+# Match only Han text touching the default token, before inserting any user text.
+var _zh_default_name_space := RegEx.create_from_string(
+	r"(?<=[一-鿿]) +(?=\{name\})|(?<=\{name\}) +(?=[一-鿿])")
+
 func format_story_player_name(text: String, raw_name: String) -> String:
 	if not text.contains("{name}"):
 		return text
@@ -163,6 +170,8 @@ func format_story_player_name(text: String, raw_name: String) -> String:
 	var full_name := localize_player_name(raw_name)
 	var formal_offsets: Dictionary = {}
 	if story_name != full_name:
+		if language in ["zh-CN", "zh-TW"]:
+			text = _zh_default_name_space.sub(text, "", true)
 		for clause in FORMAL_STORY_NAME_CLAUSES:
 			var start := text.find(clause)
 			while start >= 0:

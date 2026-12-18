@@ -101,22 +101,22 @@
     "ko": "원룸으로 이사하던 날, 우편물 전송 신청서에 옛 방 번호를 적었다. 그것도 새 주소 칸에.",
     "en": "On moving day, Minjun had put his old room number on the mail forwarding form, right where the number of his new studio belonged.",
     "ja": "ワンルームに引っ越した日、転居届につい前の部屋番号を書いた。新しい住所を書く欄に。",
-    "zh-CN": "搬进单间那天，Minjun 在邮件转寄单上顺手写下了原来的房号。写在了新地址那一栏。",
-    "zh-TW": "搬進套房那天，Minjun 在郵件轉寄單上順手填了原來的房號。填在新地址那一欄。"
+    "zh-CN": "搬进单间那天，敏俊在邮件转寄单上顺手写下了原来的房号。写在了新地址那一栏。",
+    "zh-TW": "搬進套房那天，敏俊在郵件轉寄單上順手填了原來的房號。填在新地址那一欄。"
   },
   "movedVilla": {
     "ko": "빌라로 이사한 날, 우편물 전송 신청서에 쓴 새 주소를 계약서와 한 글자씩 맞춰 봤다. 호수는 두 번 확인했다.",
     "en": "When he moved into the low-rise building, Minjun had checked the new address on his mail forwarding form against the lease. He checked the unit number twice.",
     "ja": "低層マンションに引っ越した日、転居届に書いた新住所を契約書と一文字ずつ照らし合わせた。部屋番号は二度確かめた。",
-    "zh-CN": "搬进那栋低层公寓那天，Minjun 拿着租约，逐字核对邮件转寄单上的新地址。房号核对了两遍。",
-    "zh-TW": "搬進那棟低樓層公寓那天，Minjun 拿著租約，逐字核對郵件轉寄單上的新地址。門牌號碼又多看了一遍。"
+    "zh-CN": "搬进那栋低层公寓那天，敏俊拿着租约，逐字核对邮件转寄单上的新地址。房号核对了两遍。",
+    "zh-TW": "搬進那棟低樓層公寓那天，敏俊拿著租約，逐字核對郵件轉寄單上的新地址。門牌號碼又多看了一遍。"
   },
   "movedApartment": {
     "ko": "아파트로 이사하던 날, 우편물 전송 신청서를 쓰다 보니 동과 호수를 벌써 외우고 있었다. 펴 놓은 계약서를 덮었다.",
     "en": "By the time he filled out the mail forwarding form, Minjun already knew his new apartment number and the building number by heart. He folded up the lease.",
     "ja": "マンションに引っ越した日、転居届を書きながら、もう棟番号も部屋番号も覚えていることに気づいた。開いておいた契約書を閉じた。",
-    "zh-CN": "搬进公寓那天，Minjun 填邮件转寄单时才发现，楼号和房号已经记熟了。他合上了摊在一旁的租约。",
-    "zh-TW": "搬進公寓那天，Minjun 填郵件轉寄單時才發現，棟別和房號早就記熟了。他把攤在一旁的租約闔上了。"
+    "zh-CN": "搬进公寓那天，敏俊填邮件转寄单时才发现，楼号和房号已经记熟了。他合上了摊在一旁的租约。",
+    "zh-TW": "搬進公寓那天，敏俊填郵件轉寄單時才發現，棟別和房號早就記熟了。他把攤在一旁的租約闔上了。"
   },
   "shiftRole": {
     "ko": "현장 근무",
@@ -1578,15 +1578,15 @@
     "ko": "다은의 달력",
     "en": "Daeun's calendar",
     "ja": "ダウンの暦",
-    "zh-CN": "Daeun 的日历",
-    "zh-TW": "Daeun 的日曆"
+    "zh-CN": "多恩的日历",
+    "zh-TW": "多恩的日曆"
   },
   "daeunStart": {
     "ko": "다은이 달력 사진을 보냈다. 어머니를 보러 가는 날마다 빨간 동그라미. 둘이 만나기로 한 토요일에만 빨간 선이 두 번 겹쳤다.",
     "en": "Daeun sent her calendar. Red circles for trips to see her mother. Two overlapped on our Saturday.",
     "ja": "ダウンの暦に母を訪ねる赤丸。二人で会う土曜だけ線が重なる。",
-    "zh-CN": "Daeun 发来日历。看妈妈的日子有红圈，我们约好的周六画了两遍。",
-    "zh-TW": "Daeun 發來日曆。看媽媽的日子有紅圈，我們約好的週六畫了兩遍。"
+    "zh-CN": "多恩发来日历。看妈妈的日子有红圈，我们约好的周六画了两遍。",
+    "zh-TW": "多恩發來日曆。看媽媽的日子有紅圈，我們約好的週六畫了兩遍。"
   },
   "daeunStartA": {
     "ko": "토요일을 바꾸자고 먼저 말한다",
@@ -1606,8 +1606,8 @@
     "ko": "“민준씨, 그럼 제일 늦은 버스도 괜찮겠네요.” 다은이 시간을 고쳐 보냈다.",
     "en": "“Then I can catch the last bus, Minjun.” She sent the new time.",
     "ja": "「じゃあ最終でも間に合いますね」ダウンが時刻を送り直した。",
-    "zh-CN": "“那我就能坐末班车了。”Daeun 重新发来时间。",
-    "zh-TW": "「那我就能坐末班車了。」Daeun 重新發來時間。"
+    "zh-CN": "“那我就能坐末班车了。”多恩重新发来时间。",
+    "zh-TW": "「那我就能坐末班車了。」多恩重新發來時間。"
   },
   "daeunStart1": {
     "ko": "“이번엔 혼자 갈게요. 돌아오는 날은 같이 걸어요.”",
@@ -1620,8 +1620,8 @@
     "ko": "다은이 돌아오는 길에 버스 시간표를 찍어 보냈다. 내가 일을 마치고 정류장에 가면 둘이 만날 수 있는 시간은 딱 17분이었다. “민준씨, 우리 그때 잠깐 볼까요?”",
     "en": "On her way home, Daeun sent me a photo of the bus timetable. If I went to the stop after my shift, we'd have exactly 17 minutes together. “Minjun, shall we see each other then, just for a bit?”",
     "ja": "ダウンが帰り道に、バスの時刻表を撮って送ってきた。仕事を終えて僕が停留所に行けば、二人で会えるのはちょうど17分だった。「ミンジュンさん、そのとき少し会いませんか？」",
-    "zh-CN": "Daeun 在回家路上拍了公交时刻表发给我。我下班后去车站的话，两个人能见面的时间正好17分钟。“Minjun，那时候我们见一会儿好吗？”",
-    "zh-TW": "Daeun 在回家路上拍了公車時刻表傳給我。我下班後去站牌的話，兩個人能見面的時間剛好17分鐘。「Minjun，那時候我們見一下好嗎？」"
+    "zh-CN": "多恩在回家路上拍了公交时刻表发给我。我下班后去车站的话，两个人能见面的时间正好17分钟。“敏俊，那时候我们见一会儿好吗？”",
+    "zh-TW": "多恩在回家路上拍了公車時刻表傳給我。我下班後去站牌的話，兩個人能見面的時間剛好17分鐘。「敏俊，那時候我們見一下好嗎？」"
   },
   "daeunEndA": {
     "ko": "정류장에 두 사람 몫의 빵을 들고 간다",
@@ -1669,43 +1669,43 @@
     "ko": "다은이 빵 봉투에 버스 도착 시각과 출발 시각을 적었다. 그 17분 동안 내 소매에 묻은 설탕을 세 번이나 털어 줬다.",
     "en": "Daeun wrote the bus's arrival and departure times on the bakery bag. In those 17 minutes, she brushed the sugar off my sleeve three times.",
     "ja": "ダウンはパンの袋に、バスの到着時刻と発車時刻を書いた。その17分のあいだに、僕の袖の砂糖を三度も払ってくれた。",
-    "zh-CN": "Daeun 在面包袋上写下公交的到站和发车时间。那17分钟里，她帮我掸了三次袖口的糖。",
-    "zh-TW": "Daeun 在麵包袋上寫下公車的到站和發車時間。那17分鐘裡，她替我撢了三次袖口的糖。"
+    "zh-CN": "多恩在面包袋上写下公交的到站和发车时间。那17分钟里，她帮我掸了三次袖口的糖。",
+    "zh-TW": "多恩在麵包袋上寫下公車的到站和發車時間。那17分鐘裡，她替我撢了三次袖口的糖。"
   },
   "daeunEnd1After": {
     "ko": "정류장에 도착하니 다은이 먼저 와 있었다. 버스 한 대를 그냥 보내고도 둘 다 시계를 안 봤다.",
     "en": "Daeun was already at the stop when I got there. We let a bus go by. Neither of us checked the time.",
     "ja": "バス停に着くと、ダウンはもう来ていた。バスを一本見送っても、二人とも時計を見なかった。",
-    "zh-CN": "我到车站时，Daeun 已经在等了。我们看着一辆公交车开走，谁都没看时间。",
-    "zh-TW": "我到站牌時，Daeun 已經在等了。我們看著一班公車開走，誰也沒看時間。"
+    "zh-CN": "我到车站时，多恩已经在等了。我们看着一辆公交车开走，谁都没看时间。",
+    "zh-TW": "我到站牌時，多恩已經在等了。我們看著一班公車開走，誰也沒看時間。"
   },
   "jiyeonHome": {
     "ko": "지연이 서울에 마련한 신혼집",
     "en": "the home Jiyeon found for them in Seoul",
     "ja": "ジヨンがソウルに用意した新居",
-    "zh-CN": "Jiyeon 在首尔置办的新房",
-    "zh-TW": "Jiyeon 在首爾準備的新婚住處"
+    "zh-CN": "智妍在首尔置办的新房",
+    "zh-TW": "智妍在首爾準備的新婚住處"
   },
   "jiyeonHomeShort": {
     "ko": "지연과 사는 신혼집",
     "en": "Shared Home with Jiyeon",
     "ja": "ジヨンとの新居",
-    "zh-CN": "和 Jiyeon 的婚房",
-    "zh-TW": "與 Jiyeon 的新婚住處"
+    "zh-CN": "和智妍的婚房",
+    "zh-TW": "與智妍的新婚住處"
   },
   "jiyeonGoal": {
     "ko": "지연의 명함",
     "en": "Jiyeon's card",
     "ja": "ジヨンの名刺",
-    "zh-CN": "Jiyeon 的名片",
-    "zh-TW": "Jiyeon 的名片"
+    "zh-CN": "智妍的名片",
+    "zh-TW": "智妍的名片"
   },
   "jiyeonStart": {
     "ko": "지연이 명함 시안을 보냈다. 아버지 회사 이름을 빼니 오른쪽이 휑해졌다. “오빠라면 여기 뭐 넣을래?”",
     "en": "Jiyeon sent a proof. Without her father's firm the right side looked bare. “What would you put there, oppa?”",
     "ja": "ジヨンの名刺案。父の社名を抜くと右側が空いた。「オッパなら何入れる？」",
-    "zh-CN": "Jiyeon 发来名片样稿。拿掉父亲的公司名，右边空了。“哥，你会填什么？”",
-    "zh-TW": "Jiyeon 發來名片樣稿。拿掉父親的公司名，右邊空了。「哥，你會填什麼？」"
+    "zh-CN": "智妍发来名片样稿。拿掉父亲的公司名，右边空了。“哥，你会填什么？”",
+    "zh-TW": "智妍發來名片樣稿。拿掉父親的公司名，右邊空了。「哥，你會填什麼？」"
   },
   "jiyeonStartA": {
     "ko": "직접 발로 잰 지도를 제안한다",
@@ -1725,8 +1725,8 @@
     "ko": "“이 골목, 나도 아직 안 가 봤어.” 지연이 먼저 길을 물었다.",
     "en": "“I haven't walked that lane yet.” She asked me the way for once.",
     "ja": "「この道、まだ歩いてない」ジヨンが道を聞いた。",
-    "zh-CN": "“这条巷子我还没走过。”Jiyeon 先问起了路。",
-    "zh-TW": "「這條巷子我還沒走過。」Jiyeon 先問起了路。"
+    "zh-CN": "“这条巷子我还没走过。”智妍先问起了路。",
+    "zh-TW": "「這條巷子我還沒走過。」智妍先問起了路。"
   },
   "jiyeonStart1": {
     "ko": "“그래. 다음에 내가 정하지.” 두 번째 시안은 오지 않았다.",
@@ -1788,8 +1788,8 @@
     "ko": "지연이 보낸 명함 뒷면을 뒤집었다. 내가 틀린 골목에 작은 별표가 찍혀 있었다. 길을 잃으면 여기서 만나자던 자리였다.",
     "en": "On Jiyeon's card a star marked the street I got wrong. Our meeting point if we got lost.",
     "ja": "名刺の裏、間違えた道に星。迷ったら会おうと決めた場所だった。",
-    "zh-CN": "Jiyeon 的名片背面，我写错的巷口印了星号。那是约好迷路时碰头的地方。",
-    "zh-TW": "Jiyeon 的名片背面，我寫錯的巷口印了星號。那是約好迷路時碰頭的地方。"
+    "zh-CN": "智妍的名片背面，我写错的巷口印了星号。那是约好迷路时碰头的地方。",
+    "zh-TW": "智妍的名片背面，我寫錯的巷口印了星號。那是約好迷路時碰頭的地方。"
   },
   "jiyeonEnd1After": {
     "ko": "추천란에는 처음 보는 이름이 있었다. 내 번호는 지연의 전화를 받고 싶은 사람 칸에만 있으면 됐다.",
@@ -3769,8 +3769,8 @@
     "ko": "이번 달에 쓸 돈은 따로 빼 놨던가. 민준은 계산기 대신 통장 잔액부터 확인했다.",
     "en": "Had he set aside enough to live on this month? Minjun checked his bank balance before doing any more sums.",
     "ja": "今月の生活費はよけておいたっけ。ミンジュンは計算を続ける前に口座の残高を確かめた。",
-    "zh-CN": "这个月的生活费留足了吗？Minjun没接着算，先看了眼账户余额。",
-    "zh-TW": "這個月的生活費有留夠嗎？Minjun沒繼續算，先看了眼帳戶餘額。"
+    "zh-CN": "这个月的生活费留足了吗？敏俊没接着算，先看了眼账户余额。",
+    "zh-TW": "這個月的生活費有留夠嗎？敏俊沒繼續算，先看了眼帳戶餘額。"
   },
   "nightCrew": {
     "ko": "새벽에 커피 두 잔을 들고 오던 사람이 떠올랐다. 그 시간까지 깨어 있는 게 나뿐인 줄 알았는데.",

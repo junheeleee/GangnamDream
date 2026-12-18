@@ -26,7 +26,7 @@ func _run() -> void:
 	LocaleManager.language = original_language
 	LocaleManager.language_changed.emit(original_language)
 	if _failures.is_empty():
-		print("COMMUNICATION_PHONE_NARRATIVE_NAME_CHECK_OK locales=5 aliases=3 custom=3 formal=4/mixed2+1 source=actual ui=full state=inert")
+		print("COMMUNICATION_PHONE_NARRATIVE_NAME_CHECK_OK locales=5 aliases=4 custom=7 formal=4/mixed2+1 source=actual ui=full state=inert")
 		print(
 			"COMMUNICATION_PHONE_CHECK_OK geometry=1280x800/392+960x600/320 "
 			+ "frame=flagship/portrait/90deg reveal=right_slide/reduced_static "
@@ -49,10 +49,10 @@ func _check_narrative_names() -> void:
 	for language in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 		LocaleManager.set_language(language)
 		var given := "민준" if language == "ko" else (
-			"ミンジュン" if language == "ja" else "Minjun")
+			"ミンジュン" if language == "ja" else "敏俊" if language.begins_with("zh-") else "Minjun")
 		var full := "김민준" if language == "ko" else (
-			"キム・ミンジュン" if language == "ja" else "Kim Minjun")
-		for alias in ["김민준", "Kim Minjun", "キム・ミンジュン"]:
+			"キム・ミンジュン" if language == "ja" else "金敏俊" if language.begins_with("zh-") else "Kim Minjun")
+		for alias in ["김민준", "Kim Minjun", "キム・ミンジュン", "金敏俊"]:
 			_expect(LocaleManager.localize_story_player_name(alias) == given \
 				and LocaleManager.localize_player_name(alias) == full,
 				"%s default alias lost narrative/UI separation: %s" % [language, alias])
@@ -68,10 +68,16 @@ func _check_narrative_names() -> void:
 			"%s actual phone body retained the default surname" % language)
 		_expect(str(story.call("_story_player_display_name")) == full,
 			"%s full nameplate reader changed" % language)
+		if language in ["zh-CN", "zh-TW"]:
+			var line := "在 {name} 面前。\n  {name} 看了看。ID {name} AB"
+			_expect(GameState.format_event_text(line) == "在敏俊面前。\n  敏俊看了看。ID 敏俊 AB",
+				"%s default Chinese name has stray word spaces" % language)
+			_expect(LocaleManager.format_story_player_name(line, "A B") == line.replace("{name}", "A B"),
+				"%s custom nickname spacing changed" % language)
 		_check_formal_name_sources(language, full, given)
 		_expect(GameState.serialize() == before,
 			"%s name readers mutated GameState" % language)
-		for custom in ["김민준 ", "Two Part Name", "  Kim{name}{money}{v2_first_bill_body}  "]:
+		for custom in ["김민준 ", "Minjun", "Jiyeon", "敏俊", "小林", "Two Part Name", "  Kim{name}{money}{v2_first_bill_body}  "]:
 			GameState.player_name = custom
 			before = GameState.serialize().duplicate(true)
 			_expect(LocaleManager.localize_story_player_name(custom) == custom \

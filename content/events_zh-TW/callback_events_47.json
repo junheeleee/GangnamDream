@@ -47,15 +47,15 @@
   {
     "id": "callback_sangchul_deflected_echo",
     "title": "把話題轉到了投資",
-    "description": "Im Sangchul聊起自己的人生時，{name}曾問『那間房子要多少錢？』，把話題轉到了投資。\n\n偶爾會想起，當時避開了更深入的談話。\n\n今天，再次和Im Sangchul面對面坐著。",
+    "description": "林相哲聊起自己的人生時，{name}曾問『那間房子要多少錢？』，把話題轉到了投資。\n\n偶爾會想起，當時避開了更深入的談話。\n\n今天，再次和林相哲面對面坐著。",
     "choices": [
       {
         "text": "這次，聽了他的故事",
-        "result_text": "上次轉開的話題，這次聽到了最後。\n\nIm Sangchul吐露的事，比想像中還多。\n那天，{name}沒有提過投資的事。"
+        "result_text": "上次轉開的話題，這次聽到了最後。\n\n林相哲吐露的事，比想像中還多。\n那天，{name}沒有提過投資的事。"
       },
       {
         "text": "我還是習慣交易上的往來，守住界線",
-        "result_text": "{name}決定和Im Sangchul保持適當的距離。"
+        "result_text": "{name}決定和林相哲保持適當的距離。"
       }
     ]
   },
@@ -76,8 +76,8 @@
   },
   {
     "id": "callback_slept_early_echo",
-    "title": "叫Hyunsu去睡，自己也睡了的那一夜",
-    "description": "住考試院時的某個晚上，{name}沒有勉強自己，對Hyunsu說了『去睡吧』，便早早睡了。\n\n那些彼此照應的夜晚。\n\n今天，忽然想起了那段日子的氛圍。",
+    "title": "叫賢秀去睡，自己也睡了的那一夜",
+    "description": "住考試院時的某個晚上，{name}沒有勉強自己，對賢秀說了『去睡吧』，便早早睡了。\n\n那些彼此照應的夜晚。\n\n今天，忽然想起了那段日子的氛圍。",
     "choices": [
       {
         "text": "當時的彼此照應，就是撐下去的力量",
@@ -167,7 +167,7 @@
   {
     "id": "callback_almost_messaged_daeun_echo",
     "title": "寫了，卻沒送出的訊息",
-    "description": "和Daeun分開後，某個遇見她留下的痕跡的夜晚。{name}曾寫了訊息給Daeun，又刪掉，沒有送出。\n\n偶爾會想起，那則沒能送出的訊息。\n\n今天，又打開了那個對話視窗。",
+    "description": "和多恩分開後，某個遇見她留下的痕跡的夜晚。{name}曾寫了訊息給多恩，又刪掉，沒有送出。\n\n偶爾會想起，那則沒能送出的訊息。\n\n今天，又打開了那個對話視窗。",
     "choices": [
       {
         "text": "這次也——不送出。都過去了",
@@ -182,7 +182,7 @@
   {
     "id": "callback_lingered_for_daeun_echo",
     "title": "曾站在那個地方",
-    "description": "和Daeun分開後，某個遇見她留下的痕跡的夜晚。{name}曾靜靜站在原地，停留了一會兒。\n\n偶爾會想起，那個停下腳步的瞬間。\n\n今天，經過相似的地方，腳步又停了下來。",
+    "description": "和多恩分開後，某個遇見她留下的痕跡的夜晚。{name}曾靜靜站在原地，停留了一會兒。\n\n偶爾會想起，那個停下腳步的瞬間。\n\n今天，經過相似的地方，腳步又停了下來。",
     "choices": [
       {
         "text": "承認那份心情——再繼續走",

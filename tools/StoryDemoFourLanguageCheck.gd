@@ -744,7 +744,7 @@ func _check_m6_history_surface(
 		if int(route_config.get("daeun", 0)) == 1:
 			var localized_name: String = str({
 				"ko": "다은", "en": "Daeun", "ja": "ダウン",
-				"zh-CN": "Daeun", "zh-TW": "Daeun",
+				"zh-CN": "多恩", "zh-TW": "多恩",
 			}.get(language, "Daeun"))
 			_expect(localized_name not in daeun_copy,
 				"%s M06 unknown-clerk route invented Daeun's name" % language)

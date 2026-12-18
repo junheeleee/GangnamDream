@@ -351,7 +351,7 @@ const W116_AFTERMATH := "arc_jaehyuk_aftermath"
 const W117_COUNTER := "arc_jaehyuk_04b_counter"
 const W117_POLICE := "police_evidence_reception"
 const W117_ARREST := {"ko": "재혁은 구속됐다.", "en": "Jaehyuk was arrested.",
-	"ja": "ジェヒョクは身柄を拘束された。", "zh-CN": "Jaehyuk 被羁押了。", "zh-TW": "Jaehyuk 遭到羈押。"}
+	"ja": "ジェヒョクは身柄を拘束された。", "zh-CN": "宰赫被羁押了。", "zh-TW": "宰赫遭到羈押。"}
 const W108_CONTACT := {
 	"ko": ["메시지", "통화 중"], "en": ["MESSAGE", "VOICE CALL"], "ja": ["メッセージ", "通話中"],
 	"zh-CN": ["消息", "通话中"], "zh-TW": ["訊息", "通話中"],

@@ -1676,64 +1676,64 @@
     "ko": "다은에게 문자 보내기",
     "en": "Text Daeun",
     "ja": "ダウンに送る",
-    "zh-CN": "发短信给Daeun",
-    "zh-TW": "傳訊息給Daeun"
+    "zh-CN": "发短信给多恩",
+    "zh-TW": "傳訊息給多恩"
   },
   "book_share_jiyeon": {
     "ko": "지연에게 문자 보내기",
     "en": "Text Jiyeon",
     "ja": "ジヨンに送る",
-    "zh-CN": "发短信给Jiyeon",
-    "zh-TW": "傳訊息給Jiyeon"
+    "zh-CN": "发短信给智妍",
+    "zh-TW": "傳訊息給智妍"
   },
   "book_daeun_win": {
     "ko": "다은  “그럼 오늘은 민준 씨가 쏘는 거죠? 전 떡볶이요.”",
     "en": "Daeun  “So you’re treating me? I’ll have tteokbokki.”",
     "ja": "ダウン「じゃあ今日はおごり？ 私はトッポッキ！」",
-    "zh-CN": "Daeun “那今天你请客吧？我想吃炒年糕。”",
-    "zh-TW": "Daeun「那今天你請客吧？我想吃辣炒年糕。」"
+    "zh-CN": "多恩 “那今天你请客吧？我想吃炒年糕。”",
+    "zh-TW": "多恩「那今天你請客吧？我想吃辣炒年糕。」"
   },
   "book_daeun_loss": {
     "ko": "다은  “집에 가는 길에 전화해요. 그냥 목소리 듣게.”",
     "en": "Daeun  “Call me on your way home. I just want to hear you.”",
     "ja": "ダウン「帰りに電話して。声が聞きたいだけ」",
-    "zh-CN": "Daeun “回家路上给我打个电话吧。想听听你的声音。”",
-    "zh-TW": "Daeun「回家路上打給我吧。想聽聽你的聲音。」"
+    "zh-CN": "多恩 “回家路上给我打个电话吧。想听听你的声音。”",
+    "zh-TW": "多恩「回家路上打給我吧。想聽聽你的聲音。」"
   },
   "book_daeun_horse": {
     "ko": "다은  “그렇게 좋아요? %s. 나도 이제 기억할게요.”",
     "en": "Daeun  “You like this one that much? %s. I’ll remember.”",
     "ja": "ダウン「そんなに好きなの？ %s。私も覚えておくね。」",
-    "zh-CN": "Daeun “你这么喜欢它呀？%s。我也要记住。”",
-    "zh-TW": "Daeun「你這麼喜歡牠呀？%s。我也要記住。」"
+    "zh-CN": "多恩 “你这么喜欢它呀？%s。我也要记住。”",
+    "zh-TW": "多恩「你這麼喜歡牠呀？%s。我也要記住。」"
   },
   "book_jiyeon_win": {
     "ko": "지연  “축하해. 근데 왜 전화로는 안 해? 웃는 소리 듣고 싶은데.”",
     "en": "Jiyeon  “Congrats. Why text? I want to hear you laugh.”",
     "ja": "ジヨン「おめでとう。電話で言ってよ。笑い声が聞きたい」",
-    "zh-CN": "Jiyeon “恭喜。怎么不打电话？我想听你笑。”",
-    "zh-TW": "Jiyeon「恭喜。怎麼不打電話？我想聽你笑。」"
+    "zh-CN": "智妍 “恭喜。怎么不打电话？我想听你笑。”",
+    "zh-TW": "智妍「恭喜。怎麼不打電話？我想聽你笑。」"
   },
   "book_jiyeon_loss": {
     "ko": "지연  “돈 얘긴 이따 해. 오빠는 괜찮아?”",
     "en": "Jiyeon  “I saw how much you lost. How are you doing?”",
     "ja": "ジヨン「金額は読んだよ。オッパは大丈夫？」",
-    "zh-CN": "Jiyeon “我看到了你输了多少。你还好吗？”",
-    "zh-TW": "Jiyeon「我看到你輸了多少。你還好嗎？」"
+    "zh-CN": "智妍 “我看到了你输了多少。你还好吗？”",
+    "zh-TW": "智妍「我看到你輸了多少。你還好嗎？」"
   },
   "book_jiyeon_horse": {
     "ko": "지연  “%s. 이번엔 나도 출전표에서 찾아볼게.”",
     "en": "Jiyeon  “%s. I’ll look for that name on the card.”",
     "ja": "ジヨン「%s。今度は私も出走表で探してみるね」",
-    "zh-CN": "Jiyeon “%s。下次我也在出赛表上找找。”",
-    "zh-TW": "Jiyeon「%s。下次我也在出賽表上找找。」"
+    "zh-CN": "智妍 “%s。下次我也在出赛表上找找。”",
+    "zh-TW": "智妍「%s。下次我也在出賽表上找找。」"
   },
   "book_busan": {
     "ko": "지연  “부산까지 들리겠다. 그 말 이름 부르는 소리.”",
     "en": "Jiyeon  “I can almost hear you cheering from Busan.”",
     "ja": "ジヨン「応援の声、釜山まで届きそう」",
-    "zh-CN": "Jiyeon “你喊那匹马的声音，釜山这边都快听见了。”",
-    "zh-TW": "Jiyeon「你喊那匹馬的聲音，釜山這邊都快聽見了。」"
+    "zh-CN": "智妍 “你喊那匹马的声音，釜山这边都快听见了。”",
+    "zh-TW": "智妍「你喊那匹馬的聲音，釜山這邊都快聽見了。」"
   },
   "book_memory": {
     "ko": "모아 둔 마권을 펼쳤다. 제일 자주 쓴 이름은 %s. 세어 보니 %d번이었다.",
@@ -1781,15 +1781,15 @@
     "ko": "다은에게도 그 얘기를 보냈다. 답장이 오기까지 화면을 끄지 못했다.",
     "en": "I’d texted Daeun about the track. I kept the screen lit until she replied.",
     "ja": "ダウンに競馬の話を送った。返事が来るまで画面を消せなかった。",
-    "zh-CN": "那次给Daeun发了赛马的消息。我一直等着她回信，没让屏幕暗下去。",
-    "zh-TW": "那次傳了賽馬的消息給Daeun。我一直等她回覆，沒讓螢幕暗下去。"
+    "zh-CN": "那次给多恩发了赛马的消息。我一直等着她回信，没让屏幕暗下去。",
+    "zh-TW": "那次傳了賽馬的消息給多恩。我一直等她回覆，沒讓螢幕暗下去。"
   },
   "book_echo_jiyeon": {
     "ko": "과천에서 지연에게 문자를 보낸 날, 답장이 오고도 한참 휴대폰을 쥐고 있었다.",
     "en": "The day I texted Jiyeon from Gwacheon, I held the phone long after she replied.",
     "ja": "果川からジヨンに連絡した日、返事が来てもずっと携帯を握っていた。",
-    "zh-CN": "从果川给Jiyeon发消息那天，收到回复后，我还握着手机很久。",
-    "zh-TW": "從果川傳訊息給Jiyeon那天，收到回覆後，我還握著手機好久。"
+    "zh-CN": "从果川给智妍发消息那天，收到回复后，我还握着手机很久。",
+    "zh-TW": "從果川傳訊息給智妍那天，收到回覆後，我還握著手機好久。"
   },
   "book_echo_guide": {
     "ko": "숫자 3 밑에 그어 둔 형광펜 자국만 아직 선명하다.",
@@ -2124,15 +2124,15 @@
     "ko": "다은한테 오늘 얘길 어디부터 꺼내지. 방금 그 돈이면 둘이 뭘 할 수 있었을까.",
     "en": "How do I tell Daeun? What could we have done with that money?",
     "ja": "ダウンに何から話そう。あのお金で二人で何ができただろう。",
-    "zh-CN": "该怎么跟 Daeun 开口？那笔钱够我们俩做多少事呢。",
-    "zh-TW": "該怎麼跟 Daeun 開口？那筆錢夠我們倆做多少事呢。"
+    "zh-CN": "该怎么跟多恩开口？那笔钱够我们俩做多少事呢。",
+    "zh-TW": "該怎麼跟多恩開口？那筆錢夠我們倆做多少事呢。"
   },
   "floor_ji": {
     "ko": "지연한테 전화를 걸려다 말았다. 이번 달에 얼마 남았냐고 물으면 뭐라고 하지.",
     "en": "I almost called Jiyeon. What if she asks how much I have left this month?",
     "ja": "ジヨンに電話しかけてやめた。今月あといくらって聞かれたら、何て答えよう。",
-    "zh-CN": "我差点就拨给 Jiyeon 了。她要是问这个月还剩多少，我怎么回答？",
-    "zh-TW": "我差點就撥給 Jiyeon 了。她要是問這個月還剩多少，我怎麼回答？"
+    "zh-CN": "我差点就拨给智妍了。她要是问这个月还剩多少，我怎么回答？",
+    "zh-TW": "我差點就撥給智妍了。她要是問這個月還剩多少，我怎麼回答？"
   },
   "floor_receipt": {
     "ko": "정선에서 가장 크게 흔들린 한 판. 영수증엔 %s이라고 찍혀 있었다.",

@@ -125,10 +125,10 @@ RETIRED_STORY_DEMO_BASE_ROWS = {
         "The first scene is waiting. Choices happen only inside it.", False,
     ),
 }
-# The two regional dictionaries retain their exact 2026.11.30.1 translations.
+# The two regional dictionaries lock the 2026.11.30.1 rows with Chinese names (2026-12-18).
 RETIRED_OPENING_AND_MONTH_ZH_SHA256 = {
-    "zh-CN": "0a5ff0236f26cabc4a555e2f7b3684fe387836b8e7e3f31cf9268d21497a4a9f",
-    "zh-TW": "96ca8491394a2b239bfa43bd5de8376f213d03dc4e48871024c1dec0ac1db253",
+    "zh-CN": "11d20048bc94858d84e19865c7a8d1303c963ce1edbab8561987905e81649a12",
+    "zh-TW": "3058296989053ef39f99465457ecade80b74e22caaa3e7801444c203020c5e3f",
 }
 # Reverse the three approved successor rows to the exact 4a7d1e7 row set
 # (ordered-row digest fd62fdbe...2546b) without embedding duplicate prose.
@@ -254,20 +254,6 @@ SOURCE_IM_SURNAME = re.compile(r"(?<![가-힣])임(?:씨|가|\s+모)(?=$|[\s.,!?
 SOURCE_KIM_SURNAME = re.compile(r"(?<![가-힣])김씨(?=$|[\s.,!?…\x22\x27”’]|[은는이가의를와도]|라고|라는|라며|요)")
 SOURCE_JEONG_SURNAME = re.compile(r"(?<![가-힣])정\s+씨(?=\s+딸(?:[은는이가의을를와도]|\s|$))")
 SOURCE_HAN_CHAIRMAN = re.compile(r"(?<![가-힣])누군가는\s+한\s+회장의\s+딸\s+결혼식(?=$|[에\s.,!?…])")
-# Han is a source-bound surname here. Chinese may touch it directly, but
-# another Unicode word character, underscore, or combining accent may not.
-TARGET_HAN_SURNAME = re.compile(
-    r"(?<![^\W\u3400-\u4dbf\u4e00-\u9fff])"
-    r"Han(?![^\W\u3400-\u4dbf\u4e00-\u9fff])"
-)
-
-
-def _han_surname_matches(target: str) -> list[re.Match]:
-    return [match for match in TARGET_HAN_SURNAME.finditer(target) if not any(
-        unicodedata.category(char).startswith('M')
-        for char in target[max(0, match.start() - 1):match.start()] + target[match.end():match.end() + 1]
-    )]
-
 
 def _bounded_latin_matches(target: str, prepared: str) -> list[re.Match]:
     """Chinese prose may touch a name; Unicode word extensions may not."""
@@ -415,7 +401,7 @@ SOURCE_INVESTMENT_WORK_LATIN = {
     "점심을 먹다가 카카오뱅크 알림이 왔다. '배당금 입금 47,200원'. 별 기대 없이 들고 있던 주식에서 나온 돈이다. 적다면 적지만, 아무것도 안 했는데 돈이 들어온다는 감각은 처음이다. 입금 알림 화면을 캡처해서 한참 바라봤다.": ("KakaoBank", "dividend_notice"),
     "처음으로 오르카 주식을 샀다. 달러로 결제하고, 미국 시장 마감 시간에 맞춰 새벽 3시에 일어나야 하고, 양도소득세는 250만 원 넘으면 직접 신고해야 한다는 걸 오늘 처음 알았다. 생각보다 훨씬 복잡하다. {name}은 환율 계산기를 켜놓고 멍하니 앉아 있었다.": ("Orca", "bought_stock"),
     "세금 신고 시즌이 왔다. 홈택스 화면을 열었다가 모르는 항목이 너무 많았다. 친구에게 물어보니 '배당·이자 소득이 2000만 원 넘으면 종합과세 대상이야'라고 한다. {name}의 작년 금융소득을 계산해보니 그 선이 아슬아슬하다. 세금을 잘못 내면 나중에 더 큰 문제가 생길 수 있다.": ("Hometax", "opened_tax_page"),
-    "팀장이 발표했다. 지난달 민준이 야근하며 만든 분석 자료가, 팀장의 언어로 바뀌어서 임원 앞에 올라갔다.\n\n발표 후 임원이 말했다. \"김 팀장, 이번 분석 좋았어요.\"\n\n팀장이 웃었다. 민준 쪽은 안 봤다.": ("Kim", "manager_surname"),
+    "팀장이 발표했다. 지난달 민준이 야근하며 만든 분석 자료가, 팀장의 언어로 바뀌어서 임원 앞에 올라갔다.\n\n발표 후 임원이 말했다. \"김 팀장, 이번 분석 좋았어요.\"\n\n팀장이 웃었다. 민준 쪽은 안 봤다.": ("金", "manager_surname"),
     "\"알겠습니다\" 하고 나왔다.\n\n1년을 갈아넣었다. B+. 다음 해도 같은 말을 듣게 될 것 같은 기분이 들었다. 이 회사에서 S는 가능한 걸까.": ("B+", "assessment_reflection"),
     "연말 성과 면담. 팀장이 종이를 보면서 말했다.\n\n\"이번 년도 종합은 B+. S등급은 조금 어렵겠고... 내년을 봐야 할 것 같아.\"\n\nB+. 잘했지만 최고는 아닌, 그 말.": ("B+", "assessment_interview"),
 }
@@ -784,41 +770,42 @@ REGIONAL_TERMS = {
     },
 }
 
-# No official Hanja spellings are established for the cast.  Until that human
-# decision exists, a Chinese-only invented name may not replace these forms.
-NAME_ROMANIZATION = {
-    "김민준": "Kim Minjun", "민준": "Minjun",
-    "김다은": "Kim Daeun", "다은": "Daeun",
-    "한지연": "Han Jiyeon", "지연": "Jiyeon",
-    "임상철": "Im Sangchul", "상철": "Sangchul",
-    "최재혁": "Choi Jaehyuk", "재혁": "Jaehyuk",
-    "강현수": "Kang Hyunsu", "현수": "Hyunsu",
-    "박성준": "Park Seongjun", "성준": "Seongjun",
-    "김영수": "Kim Youngsu",
-    "김 부장": "Manager Kim",
+# docs/I18N_GLOSSARY.md, 중국어 인명. The source determines full vs given name.
+CAST_NAMES = {
+    "김민준": ("金敏俊", "金敏俊"), "김다은": ("金多恩", "金多恩"),
+    "한지연": ("韩智妍", "韓智妍"), "임상철": ("林相哲", "林相哲"),
+    "최재혁": ("崔宰赫", "崔宰赫"), "강현수": ("姜贤秀", "姜賢秀"),
+    "이민서": ("李敏瑞", "李敏瑞"), "박수진": ("朴秀真", "朴秀真"),
+    "박성준": ("朴成俊", "朴成俊"), "김영수": ("金英洙", "金英洙"),
+    "박상진": ("朴相镇", "朴相鎮"), "박재원": ("朴在元", "朴在元"),
+    "박민호": ("朴珉浩", "朴珉浩"), "이수현": ("李秀贤", "李秀賢"),
+    "김정훈": ("金正勋", "金正勳"), "조용민": ("赵永民", "趙永民"),
 }
+GIVEN_NAMES = {ko[1:]: (cn[1:], tw[1:]) for ko, (cn, tw) in CAST_NAMES.items()
+               if ko not in {"김영수", "박재원"}}  # 영수증, 재원 확보
+NAME_FORMS = {**CAST_NAMES, **GIVEN_NAMES, "김 부장": ("金部长", "金部長"),
+              "태호": ("泰浩", "泰浩"), "민기": ("敏基", "敏基")}
+LEGACY_CAST = re.compile(
+    r"(?<![a-zA-Z])(?:(?:Kim|Im|Han|Choi|Kang|Lee|Park|Jo|Jeong)[ \t]*)?"
+    r"(?:Minjun|Daeun|Jiyeon|Sangchul|Jaehyuk|Hyunsu|Minseo|Sujin|Seongjun|Youngsu|"
+    r"Sangjin|Jaewon|Minho|Suhyun|Suhyeon|Junghun|Jeonghun|Yongmin|Taeho|Mingi|"
+    r"Jisu|Junhyeok|Jaehun|Minsu|Jaehyun|HanPD|Manager Kim)(?![a-zA-Z])", re.I,
+)
+
+
+def cast_form(lang: str, korean: str) -> str:
+    return NAME_FORMS[korean][lang == "zh-TW"]
+
+
 AMBIGUOUS_NAME_CONTEXT = {
-    "지연": re.compile(r"지연(?:과|와|을|를|에게|한테|이와|이가|의|은|도|씨|아)"),
+    # Do not infer a person from a delivery or payment delay.
+    "지연": re.compile(r"지연(?:과|와|을|를|에게|한테|이와|이가|의|은|도|씨|아"
+                     r"|이(?=\s)(?!\s*(?:발생|생[기겨]|되|됐|길어|잦|있|없|심|예상|계속)))"),
+    "조용민": re.compile(r"(?<![가-힣])조용민(?!감)"),
 }
 LATIN_EXACT = {
     "강남드림": "GANGNAM DREAM",
     "GANGNAM DREAM": "GANGNAM DREAM",
-    "김민준": "Kim Minjun",
-    "민준": "Minjun",
-    "김다은": "Kim Daeun",
-    "다은": "Daeun",
-    "한지연": "Han Jiyeon",
-    "지연": "Jiyeon",
-    "임상철": "Im Sangchul",
-    "상철": "Sangchul",
-    "최재혁": "Choi Jaehyuk",
-    "재혁": "Jaehyuk",
-    "강현수": "Kang Hyunsu",
-    "현수": "Hyunsu",
-    "박성준": "Park Seongjun",
-    "성준": "Seongjun",
-    "김영수": "Kim Youngsu",
-    "김 부장": "Manager Kim",
     "한성전자": "Hanseong Electronics",
     "다온": "Daon",
     "대현차": "Daehyeon Motor",
@@ -833,11 +820,7 @@ LATIN_EXACT = {
 # cannot use this exception to smuggle an otherwise-untranslated Latin token.
 SOURCE_SCOPED_LATIN_TERMS = {
     "한빛유통": "Hanbit 流通",
-    "한PD건설": {"zh-CN": "HanPD 建设", "zh-TW": "HanPD 建設"},
-    "박상진": "Park Sangjin",
-    "태호": "Taeho",
-    "이민서": "Lee Minseo",
-    "민서": "Minseo",
+    "한PD건설": {"zh-CN": "韩PD建设", "zh-TW": "韓PD建設"},
     "엔코어": "Encore",
     "한강제일금융": {"zh-CN": "汉江第一金融", "zh-TW": "漢江第一金融"},
     "코어코인": "Corecoin",
@@ -852,13 +835,12 @@ SOURCE_OPTIONAL_LATIN_TERMS = {
 # Only observed relationship prose licenses these otherwise-unknown names.
 # In particular, financial 지수 must never license the friend's name Jisu.
 RELATIONSHIP_SOURCE_NAMES = (
-    (re.compile(r"(?<![가-힣])김\s*대리(?=$|\s|와|에게|는|의|도)"), "Kim"),
-    (re.compile(r"(?<![가-힣])박(?: 씨|과장)(?=$|[\s.,!?…]|[은는이가을를의])"), "Park"),
-    (re.compile(r"(?<![가-힣])(?:친구 지수(?=에게서\s|가 커피를 홀짝이더니)|지수가 안겼다|지수는 같은 말을 반복했고|지수가 연락해왔을 때|지수가 웃었다\.|지수가 잠깐 표정이 굳었다가|지수가 \"너는 뭘 선택해도 다 응원해\")"), "Jisu"),
-    (re.compile(r"(?<![가-힣])조용민 대리(?=다\.|가 |와 |의 )"), "Jo Yongmin"),
-    (re.compile(r"(?<![가-힣])준혁이(?=$|\s|[가도는]|에게)"), "Junhyeok"),
-    (re.compile(r"(?<![가-힣])친구 재훈이(?=$|\s|[가도는]|에게)"), "Jaehun"),
-    (re.compile(r"(?<![가-힣])민수(?=$|[\s.,!?…]|[는를가])"), "Minsu"),
+    (re.compile(r"(?<![가-힣])김\s*대리(?=$|\s|와|에게|는|의|도)"), "金", "金"),
+    (re.compile(r"(?<![가-힣])박(?: 씨|과장)(?=$|[\s.,!?…]|[은는이가을를의])"), "朴", "朴"),
+    (re.compile(r"(?<![가-힣])(?:친구 지수(?=에게서\s|가 커피를 홀짝이더니)|지수가 안겼다|지수는 같은 말을 반복했고|지수가 연락해왔을 때|지수가 웃었다\.|지수가 잠깐 표정이 굳었다가|지수가 \"너는 뭘 선택해도 다 응원해\")"), "智秀", "智秀"),
+    (re.compile(r"(?<![가-힣])준혁이(?=$|\s|[가도는]|에게)"), "俊赫", "俊赫"),
+    (re.compile(r"(?<![가-힣])친구 재훈이(?=$|\s|[가도는]|에게)"), "在勋", "在勳"),
+    (re.compile(r"(?<![가-힣])민수(?=$|[\s.,!?…]|[는를가])"), "民洙", "民洙"),
 )
 # Optional brand spellings for exact Korean catalogue leaves, not a global
 # English allowlist. Chinese brand names remain valid; prose must still be
@@ -952,8 +934,6 @@ WORK_SOURCE_BRANDS = (
 )
 ALLOWED_LATIN_PHRASES = tuple(sorted({
     *LATIN_EXACT.values(),
-    *NAME_ROMANIZATION.values(),
-    "Kang Hyunsu",
     "GANGNAM DREAM",
 }, key=len, reverse=True))
 ALLOWED_LATIN_TOKENS = {
@@ -1187,6 +1167,8 @@ def _tokens(text: str, *, source: str | None = None) -> list[str]:
 
 
 def _name_is_used(source: str, korean: str) -> bool:
+    if korean in {"민서", "이민서"}:
+        return _source_scoped_term_present(source, korean)
     if korean in {"현수", "강현수"}:
         # Exclude the observed banner noun, retaining every existing name
         # suffix/particle (including 현수랑, 현수에게서 and 현수와의).
@@ -1210,9 +1192,9 @@ def _ui_story_relationship_name_probe(
     if lang not in LANGUAGES or key != f"ui:{source}:/{source}":
         return target
     roles = {
-        "강현수 (친구)": ("Kang Hyunsu", r"(?:朋友|友人)"),
+        "강현수 (친구)": (cast_form(lang, "강현수"), r"(?:朋友|友人)"),
         "최재혁 (군대 동기)": (
-            "Choi Jaehyuk",
+            cast_form(lang, "최재혁"),
             r"(?:同期战友|军中同期)" if lang == "zh-CN" else r"(?:軍中同梯|同期戰友)",
         ),
     }
@@ -1230,51 +1212,67 @@ def _ui_story_relationship_name_probe(
     return target
 
 
-def _has_unapproved_han_alias(
-    target: str, romanized: str, *, single_character_surname: bool = False,
-) -> bool:
-    """Reject a second, invented Han-character name beside the locked Latin one."""
-    latin = re.escape(romanized)
-    if romanized == 'Kim Daeun':
-        # The observed document label is a quoted Latin value after a verb,
-        # not a two-character Han alias named 填著 beside Kim Daeun.
-        target = re.sub(r'(R3\s+最後一頁)填著(?=「Kim Daeun」)', r'\1：', target)
-        target = re.sub(r'登記簿上(?=「Kim Daeun」)', '登記簿：', target)
-        target = re.sub(r'(?<=「Kim Daeun」)的三個(?:韓文)?字', '：三個字', target)
-    if romanized == 'Han Jiyeon':
-        # 所認識的 modifies the quoted source name; it is not a Hanja alias.
-        target = re.sub(r'所[認认][識识]的(?=「Han Jiyeon」)', '：', target)
-    # Only the source-bound 임씨 -> Im case has a one-character surname
-    # alias. Keep the existing full-name/prose boundary for other cast names.
-    han = r"[\u3400-\u4dbf\u4e00-\u9fff]" + ("{1,4}" if single_character_surname else "{2,4}")
-    # A bare space between Latin and Chinese prose is normal typography.  The
-    # unbracketed mutation is high-confidence only when the Han run starts with
-    # a Korean-cast surname commonly used in invented Hanja spellings.
-    surnamed_han = r"[金韓韩林崔姜康朴][\u3400-\u4dbf\u4e00-\u9fff]{1,3}"
-    patterns = [
-        rf"{latin}\s+{surnamed_han}",
-        rf"{surnamed_han}\s+{latin}",
-    ]
-    if romanized == "Jeong":
-        # The source gives only a surname. Do not silently choose 鄭/郑,
-        # even when the invented alias is unbracketed or touches the name.
-        patterns.extend((rf"{latin}\s*[鄭郑]", rf"[鄭郑]\s*{latin}"))
-    for opening, closing in (
-        ("(", ")"), ("（", "）"), ("[", "]"), ("［", "］"),
-        ("【", "】"), ("《", "》"), ("〈", "〉"), ("「", "」"),
-        ("『", "』"),
-    ):
-        left = re.escape(opening)
-        right = re.escape(closing)
-        patterns.extend((
-            rf"{latin}\s*{left}\s*{han}\s*{right}",
-            rf"{left}\s*{han}\s*{right}\s*{latin}",
-            rf"{han}\s*{left}\s*{latin}\s*{right}",
-            rf"{left}\s*{latin}\s*{right}\s*{han}",
-        ))
-        if romanized == 'Han Jiyeon':
-            patterns.append(rf"「{latin}」\s*{left}\s*{han}\s*{right}")
-    return any(re.search(pattern, target) for pattern in patterns)
+def _cast_name_errors(lang: str, key: str, source: str, target: str) -> list[str]:
+    errors = []
+    if LEGACY_CAST.search(PLACEHOLDER.sub("", target)):
+        errors.append("Romanized cast name in Chinese translation")
+    probe = _ui_story_relationship_name_probe(lang, key, source, target)
+    exact = source.strip()
+    if exact in NAME_FORMS and target.strip() != cast_form(lang, exact):
+        errors.append(f"exact prepared form mismatch: {target!r} != {cast_form(lang, exact)!r}")
+    for korean in NAME_FORMS:
+        expected = cast_form(lang, korean)
+        if not _name_is_used(source, korean):
+            if korean in {"태호", "민기", "조용민"} and expected in target:
+                errors.append(f"unexpected cast name {expected!r}")
+            if korean in {"민서", "이민서"} and expected in target and not _source_scoped_term_present(source, "이민서"):
+                errors.append(f"unexpected cast name {expected!r}")
+            continue
+        if expected not in target:
+            errors.append(f"cast name {korean!r} must use {expected!r}")
+            continue
+        if korean in GIVEN_NAMES:
+            full = next(name for name in CAST_NAMES if name[1:] == korean)
+            if full not in source and cast_form(lang, full) in target:
+                errors.append(f"unexpected surname for {korean!r}")
+        if re.search(rf"{expected}[ \t]+[一-鿿]|[一-鿿][ \t]+{expected}", target):
+            errors.append(f"stray space adjacent to {expected!r}")
+        if re.search(rf"{expected}[ \t]*[(（【\[［][ \t]*[一-鿿]{{1,4}}[ \t]*[)）】\]］]"
+                     rf"|[(（【\[［][ \t]*[一-鿿]{{1,4}}[ \t]*[)）】\]］][ \t]*{expected}", probe):
+            errors.append(f"cast name {expected!r} has an unapproved Han-character alias")
+        if re.search(rf"「{expected}」[（(]?[金韓韩李朴崔林姜][一-鿿]{{2}}|"
+                     rf"[金韓韩李朴崔林姜][一-鿿]{{2}}[）)]?「{expected}」", target):
+            errors.append(f"duplicate name beside {expected!r}")
+    for pattern, cn, tw in RELATIONSHIP_SOURCE_NAMES:
+        expected = tw if lang == "zh-TW" else cn
+        if pattern.search(source):
+            if (("金" + expected) in target or not _bounded_latin_matches(target, expected)
+                    or re.search(rf"{expected}[（(【]|[）)】]{expected}", target)):
+                errors.append(f"source-bound relationship name requires {expected!r}")
+        elif (len(expected) > 1 and expected in target
+              or expected == "金" and "金代理" in target):
+            errors.append(f"unexpected relationship name {expected!r}")
+    if "敏基" in target and "청첩장" in source and not _midgame_kind(source):
+        errors.append("unrecognized classmate invitation")
+    if "金组长" in target or "金組長" in target:
+        if "김 팀장" not in source:
+            errors.append("unexpected team leader surname")
+    if re.search(r"[韓韩](?:董事[长長]|[會会][長长])", target) and not SOURCE_HAN_CHAIRMAN.search(source):
+        errors.append("unexpected chairman surname")
+    if SOURCE_HAN_CHAIRMAN.search(source):
+        if not _bounded_latin_matches(target, "韓會長" if lang == "zh-TW" else "韩会长"):
+            errors.append("chairman surname or title changed")
+    if (SOURCE_JEONG_SURNAME.search(source) or re.search(r"[鄭郑]家", target)) and (
+            target.count("鄭" if lang == "zh-TW" else "郑") != len(SOURCE_JEONG_SURNAME.findall(source))):
+        errors.append("source surname 정 씨 changed")
+    for pattern, cn, tw in ((SOURCE_IM_SURNAME, "林", "林"), (SOURCE_KIM_SURNAME, "金", "金"),
+                             (SOURCE_HAN_CHAIRMAN, "韩", "韓"), (SOURCE_JEONG_SURNAME, "郑", "鄭")):
+        expected = tw if lang == "zh-TW" else cn
+        if len(pattern.findall(source)) > target.count(expected):
+            errors.append(f"source surname must use {expected!r}")
+    if re.search(r"임\.\s*상\.\s*철\.", source) and not re.search(r"林[。.]相[。.]哲[。.]", target):
+        errors.append("missing syllable-by-syllable name 林。相。哲。")
+    return errors
 
 
 def _allows_latin_only(source: str, target: str, *, catalog: bool = False) -> bool:
@@ -1378,17 +1376,9 @@ def _source_scoped_term_present(source: str, korean: str) -> bool:
 
 def _terminology_errors(lang: str, source: str, target: str, *, key: str = "") -> list[str]:
     errors: list[str] = []
-    name_probe, butterfly_name_errors = _butterfly_chain_name(source, target)
-    errors.extend(butterfly_name_errors)
-    name_probe, midgame_name_errors = _midgame_sleep_name(source, name_probe)
-    errors.extend(midgame_name_errors)
-    name_probe = _ui_story_relationship_name_probe(lang, key, source, name_probe)
-    for pattern, romanized in RELATIONSHIP_SOURCE_NAMES:
-        if pattern.search(source):
-            if not _bounded_latin_matches(target, romanized):
-                errors.append(f"source-bound relationship name requires {romanized!r}")
-            elif _has_unapproved_han_alias(target, romanized, single_character_surname=True):
-                errors.append(f"source-bound relationship name {romanized!r} has an unapproved Han alias")
+    errors.extend(_butterfly_chain_name(source, target)[1])
+    errors.extend(_midgame_sleep_name(source, target)[1])
+    errors.extend(_cast_name_errors(lang, key, source, target))
     if source.strip() == "첫 억" and not re.match(r"(?:首(?:個|个|次)?|第一(?:個|个)?)", target.strip()):
         errors.append("first-hundred-million title lost its first ordinal")
     terms = REGIONAL_TERMS[lang]
@@ -1412,10 +1402,6 @@ def _terminology_errors(lang: str, source: str, target: str, *, key: str = "") -
                 f"exact prepared form mismatch: {target.strip()!r} != "
                 f"{expected!r}"
             )
-        if korean in {"박상진", "태호", "이민서", "민서"} and _has_unapproved_han_alias(
-            target, expected, single_character_surname=True,
-        ):
-            errors.append(f"cast name {expected!r} has an unapproved Han-character alias")
 
     if "강남드림" in source and "GANGNAM DREAM" not in target:
         errors.append("game title must remain 'GANGNAM DREAM' until title GO")
@@ -1494,36 +1480,6 @@ def _terminology_errors(lang: str, source: str, target: str, *, key: str = "") -
             errors.append("전세 was mistranslated as a sale")
     if "汉城" in target or "漢城" in target:
         errors.append("obsolete Seoul form 汉城/漢城 is forbidden")
-    for korean, romanized in NAME_ROMANIZATION.items():
-        if _name_is_used(source, korean) and romanized not in target:
-            errors.append(
-                f"cast name {korean!r} must retain Romanized form {romanized!r}; "
-                "an invented Han-character-only name is not canonical"
-            )
-        if _name_is_used(source, korean) and _has_unapproved_han_alias(
-            name_probe, romanized,
-        ):
-            errors.append(
-                f"cast name {romanized!r} has an unapproved Han-character alias"
-            )
-    if SOURCE_IM_SURNAME.search(source) and not re.search(
-        r"(?<![A-Za-z0-9])Im(?![A-Za-z0-9])", target,
-    ):
-        errors.append("source surname 임씨 must retain Romanized form 'Im'")
-    if SOURCE_IM_SURNAME.search(source) and _has_unapproved_han_alias(
-        target, "Im", single_character_surname=True,
-    ):
-        errors.append("source surname 'Im' has an unapproved Han-character alias")
-    if SOURCE_HAN_CHAIRMAN.search(source):
-        if not _han_surname_matches(target):
-            errors.append("source surname 한 회장 must retain Romanized form 'Han'")
-        if _has_unapproved_han_alias(target, "Han", single_character_surname=True):
-            errors.append("source surname 'Han' has an unapproved Han-character alias")
-    if SOURCE_JEONG_SURNAME.search(source):
-        if len(_bounded_latin_matches(target, "Jeong")) != len(SOURCE_JEONG_SURNAME.findall(source)):
-            errors.append("source surname 정 씨 must retain each Romanized form 'Jeong'")
-        if _has_unapproved_han_alias(target, "Jeong", single_character_surname=True):
-            errors.append("source surname 'Jeong' has an unapproved Han-character alias")
     return errors
 
 
@@ -2828,10 +2784,9 @@ def _investment_work_latin_errors(source: str, target: str) -> tuple[str, list[s
         elif brand == "Hometax":
             valid &= bool(re.search(r"(?:打[開开]|[開开]啟|[開开]了|[開开])\s*$", left)) \
                 and bool(re.match(r"\s*(?:[，,]|(?:[頁页]面|[畫画]面))", after))
-        elif brand == "Kim":
+        elif brand == "金":
             valid &= before.count("\n") == 2 and bool(re.search(r"[說说][：:]?[「“\"]$", before)) \
-                and bool(re.match(r"\s*[組组][長长][，,]", after)) \
-                and not bool(re.search(r"(?:金|(?:金\s*)?Kim\s*金|金\s*Kim)", target))
+                and bool(re.match(r"\s*[組组][長长][，,]", after))
         elif brand == "B+":
             valid &= not bool(re.search(r"[+＋−﹣－-]\s*$", before)) \
                 and not bool(re.match(r"[+＋−﹣－-]|級以上|级以上", after))
@@ -3438,7 +3393,7 @@ def _target_pattern_for_kind(kind: str) -> re.Pattern[str]:
     if kind == "parent_pair":
         return re.compile(
             rf"(?:(?P<number>{CHINESE_CARDINAL})\s*(?:位長輩|位长辈|位父母)"
-            r"|(?P<named_parents>父[親亲](?:和|與|与)\s*Daeun\s*的母[親亲]))"
+            r"|(?P<named_parents>父[親亲](?:和|與|与)\s*多恩\s*的母[親亲]))"
         )
     if kind == "monthly_frequency":
         return re.compile(
@@ -3549,7 +3504,7 @@ def _goal_family_echo_quantity_valid(kind: str, match: re.Match[str], target: st
             and bool(re.fullmatch(
                 r"父母[來来]的那天[，,]\{name\}只在住[處处]附近的餐[廳厅][請请]他[們们]吃(?:了)?[飯饭][，,](?:[沒没]有[讓让]|[沒没][讓让])他[們们]看房[間间]。\n\n"
                 r"今天[，,]母[親亲][輕轻][輕轻]提起。\n\n"
-                r'[“「『"]Minjun(?:啊)?[，,]那(?:[時时]候|[時时])[，,]我(?:[還还本])?', before)) \
+                r'[“「『"]敏俊(?:啊)?[，,]那(?:[時时]候|[時时])[，,]我(?:[還还本])?', before)) \
             and bool(re.fullmatch(
                 r'你的房[間间](?:呢)?。(?:[媽妈][媽妈]其[實实]都知道[，,][卻却]|[媽妈]明明都知道[，,][還还]是)[裝装]作不知道。[”」』"]', after))
     if kind == "remembered_drink_pair":
@@ -3560,13 +3515,13 @@ def _goal_family_echo_quantity_valid(kind: str, match: re.Match[str], target: st
         return bool(re.fullmatch(
             rf"(?:自己也不好[過过]的一天|那天[，,]自己也不好[過过])。\n\n"
             rf"(?:路[過过]走廊[時时]|走[過过]走廊[時时])[，,]202[號号]房(?:[裡里])?[傳传][來来](?:了)?(?:[聲声]音|[聲声][響响])。是新(?:住[戶户]|房客)。\n\n"
-            rf"(?:那[個个][聲声]音[，,][讓让]人想起|那[聲声]音[讓让]自己想起[，,])Hyunsu\s*把自己[關关]在房[裡里]的那{CHINESE_CARDINAL}天。\n"
+            rf"(?:那[個个][聲声]音[，,][讓让]人想起|那[聲声]音[讓让]自己想起[，,])[贤賢]秀\s*把自己[關关]在房[裡里]的那{CHINESE_CARDINAL}天。\n"
             r"(?:想起[從从]便利店[買买]了|[還还]有去便利商店[買买]了)", before)) \
             and bool(re.fullmatch(r"(?:送去的那天|[給给]他的那一天)。", after))
     if kind == "next_home_condition_count":
         return unit in {"條", "条", "項", "项"} \
             and bool(re.fullmatch(
-                r"Hyunsu\s*在自己的考[試试][結结]束那天[，,]走出了(?:那扇)?[門门]。\n"
+                r"[贤賢]秀\s*在自己的考[試试][結结]束那天[，,]走出了(?:那扇)?[門门]。\n"
                 r"\{name\}\s*在(?:[現现]在|目前)的地址(?:下面|下方)[，,][寫写]下(?:了)?"
                 r"下(?:一[個个]住[處处]|次搬家要找的地方)的", before)) \
             and bool(re.fullmatch(
@@ -3628,7 +3583,7 @@ def _late_echo_quantity_valid(kind: str, match: re.Match[str], target: str) -> b
                 or bool(fields.get("leading_collapse")) == bool(fields.get("collapse")):
             return False
         # The preceding 一整天 is deliberately not consumed by this slot.
-        prefix = rf"被Choi Jaehyuk[騙骗](?:[後后]的第二天|的隔天)[，,]\{{name\}}[躺臥卧]了{CHINESE_CARDINAL}整天[，,]什[麼么](?:都|也)[沒没]做。\n\n"
+        prefix = rf"被崔宰赫[騙骗](?:[後后]的第二天|的隔天)[，,]\{{name\}}[躺臥卧]了{CHINESE_CARDINAL}整天[，,]什[麼么](?:都|也)[沒没]做。\n\n"
         return ((bool(re.fullmatch(prefix, before)) and bool(re.fullmatch(
                 r"[，,]偶[爾尔](?:[還还])?[會会]浮上心[頭头]。\n\n今天[，,]又[經经][歷历]了(?:一件)?[難难]熬的事[，,]他像那天一[樣样]停了下[來来]。", after)))
             or (bool(re.fullmatch(prefix + r"偶[爾尔][會会]想起[，,]?", before)) and bool(re.fullmatch(
@@ -3778,7 +3733,7 @@ def _callback_quantity_valid(kind: str, match: re.Match[str], target: str) -> bo
                 r'[“「『"](?:我)?一直(?:都)?(?:在)?等(?:着|著)?你(?:[聯联][絡络]|[聯联]系)(?:呢|呀)?[。！!，,]'
                 r'(?:哪天|有空|有[時时][間间]|找[個个][時时][間间])(?:一起)?', before)) \
             and bool(re.fullmatch(
-                r'(?:吧|好[嗎吗][？?])[。]?[”」』"]\n\nLee\s+Minseo\s*'
+                r'(?:吧|好[嗎吗][？?])[。]?[”」』"]\n\n李敏瑞\s*'
                 r'(?:很快|迅速)(?:就)?回[覆复](?:了)?(?:我)?[。.]\n\n'
                 rf'在[錢钱]包[裡里](?:放到第{CHINESE_CARDINAL}[個个]月|放了{CHINESE_CARDINAL}[個个]月)的名片[，,]'
                 r'[終终][於于](?:用上了|派上了用[場场])[。.]', after))
@@ -3820,7 +3775,7 @@ def _callback_quantity_valid(kind: str, match: re.Match[str], target: str) -> bo
         return unit == "者" and (not comparison or (
                 _chinese_cardinal_value(comparison) == 2 and fields.get("comparison_unit") in {"回事", "件事"})) \
             and before.count("\n") == 5 and before.endswith("\n\n") \
-            and bool(re.fullmatch(r"Minjun [讀读]了(?:消息|[訊讯]息)[，,][沒没]有(?:回[覆复])。", before.split("\n")[0])) \
+            and bool(re.fullmatch(r"敏俊[讀读]了(?:消息|[訊讯]息)[，,][沒没]有(?:回[覆复])。", before.split("\n")[0])) \
             and bool(re.fullmatch(r"之[間间]的某[個个]地方[，,]也(?:不是[錯错]的位置|不算站[錯错]了位置)。", after))
     if kind == "jeonse_document_sheet":
         return unit in {"張", "张"} and before.count("\n") == 3 and before.endswith("\n") \
@@ -3877,15 +3832,15 @@ def _callback_quantity_valid(kind: str, match: re.Match[str], target: str) -> bo
         before = re.sub(r"[ \t　]+", "", before)
         after = re.sub(r"[ \t　]+", "", after)
     if kind == "first_meal_people_pair":
-        return unit in {"個人", "个人", "人"} and before in {"第一次和Daeun", "和Daeun第一次"} \
+        return unit in {"個人", "个人", "人"} and before in {"第一次和多恩", "和多恩第一次"} \
             and bool(re.match(r"一起吃[飯饭]的那天。\n", after))
     if kind == "recalled_one_plus_one_offer":
         values = [fields.get(k) for k in ("number", "offer_free", "offer_buy", "offer_gift", "only_buy", "only_gift")]
         if any(v and _chinese_cardinal_value(v) != 1 for v in values) or (fields.get("number") and fields.get("offer_operator") not in {"+", "＋"}):
             return False
         return before in {
-            '再次走进便利店的那个晚上，Daeun一边整理三角紫菜包饭的货架，一边说。\n“{name}，还记得您第一次来，我告诉您有',
-            '再次走進便利商店的那晚，Daeun整理著三角飯捲的貨架，開口說。\n「{name}，還記得你第一次來的時候，我告訴你有',
+            '再次走进便利店的那个晚上，多恩一边整理三角紫菜包饭的货架，一边说。\n“{name}，还记得您第一次来，我告诉您有',
+            '再次走進便利商店的那晚，多恩整理著三角飯捲的貨架，開口說。\n「{name}，還記得你第一次來的時候，我告訴你有',
         } and after in {'的活动吗？您那天马上就问了我的名字。”', '活動嗎？那天你馬上就問了我的名字。」'}
     if kind == "promoted_each_greeting":
         return not before and (bool(fields.get("implicit")) or unit in {"個個", "个个"}) \
@@ -3961,7 +3916,7 @@ def _callback_quantity_valid(kind: str, match: re.Match[str], target: str) -> bo
     if kind == "karaoke_afterparty_round":
         return unit in {"攤", "摊", "輪", "轮"} and bool(re.match(r"(?:去了KTV|到了歡唱包廂)[，,]", after))
     if kind == "taeho_offer_ordinal":
-        return unit in {"個", "个", "次"} and bool(re.search(r"Taeho\s*的\s*$", before)) \
+        return unit in {"個", "个", "次"} and bool(re.search(r"泰浩\s*的\s*$", before)) \
             and bool(re.fullmatch(r"提[議议]", after))
     if kind == "shared_coin_loss_pair":
         implicit = fields.get("implicit")
@@ -5859,7 +5814,7 @@ def _leisure_slots(source: str, target: str) -> tuple[list[CounterQuantity], lis
              role=r"主[動动].*(?:[聯联][絡络]|[聯联]系)", forbidden=r"昨天|已經|已经|未曾|沒有|没有")
     elif kind == "last_unmarried":
         slot("결혼 안 한 사람", r"(?P<q>(?:還|还)?(?:沒|没|沒有|没有)結婚的|(?:還|还)?(?:沒|没|沒有|没有)结婚的)", 0)
-        slot("한 명", rf"(?:另(?:外)?)(?P<q>(?P<number>{n})[個个]?人)", 1, role=r"Minjun.*(?:和|與|与)")
+        slot("한 명", rf"(?:另(?:外)?)(?P<q>(?P<number>{n})[個个]?人)", 1, role=r"敏俊.*(?:和|與|与)")
     return ss, ts, errors
 
 
@@ -6193,15 +6148,11 @@ def _butterfly_chain_latin(source: str, target: str) -> tuple[str, list[str]]:
 def _butterfly_chain_name(source: str, target: str) -> tuple[str, list[str]]:
     if _butterfly_chain_kind(source) != "label":
         return target, []
-    matches = _bounded_latin_matches(target, "Kim Minjun")
+    matches = _bounded_latin_matches(target, "金敏俊")
     line = source[:source.index("김민준")].count("\n")
     if len(matches) != 1 or target[:matches[0].start()].count("\n") != line:
         return target, ["butterfly written-name value/boundary/count/line changed"]
-    # 寫著 is the verb introducing the source's written label, not a Hanja
-    # alias. Only this full source + exact quoted name combination is scrubbed
-    # for alias detection; actual Han aliases elsewhere remain visible.
-    probe = re.sub(r"[寫写][著着](?=[『「‘']Kim Minjun[』」’'])", "：", target)
-    return probe, []
+    return target, []
 
 
 def _butterfly_chain_money(source: str, target: str, original: list[MoneyAmount]) -> tuple[list[MoneyAmount], list[str]]:
@@ -6447,7 +6398,7 @@ def _callback_shadow_kind(source: str) -> str | None:
 def _callback_shadow_latin(source: str, target: str) -> tuple[str, list[str]]:
     if _callback_shadow_kind(source) != "kim":
         return target, []
-    matches = list(re.finditer(r"(?<![A-Za-z0-9○])Kim[ \t]*○○(?![A-Za-z0-9○])", target))
+    matches = list(re.finditer(r"(?<![A-Za-z0-9○])金[ \t]*○○(?![A-Za-z0-9○])", target))
     if len(matches) != 1:
         return target, ["callback-shadow masked debtor name/count/boundary changed"]
     m = matches[0]
@@ -6692,9 +6643,9 @@ def _amb_specialization_latin(source: str, target: str) -> tuple[str, list[str]]
     # their separate source lines; no prefix, suffix, alias or omitted mention.
     expected_lines = [source[:m.start()].count("\n")
                       for m in re.finditer("재현", source)]
-    matches = _bounded_latin_matches(target, "Jaehyun")
+    matches = list(re.finditer("在[贤賢]", target))
     if ([target[:m.start()].count("\n") for m in matches] != expected_lines
-            or target.count("Jaehyun") != len(matches)):
+            or target.count("在贤") + target.count("在賢") != len(matches)):
         return target, ["specialization Jaehyun name identity/count/line/boundary changed"]
     for m in reversed(matches):
         target = target[:m.start()] + " " * len(m.group()) + target[m.end():]
@@ -7134,18 +7085,18 @@ def _next_life_slots(source: str, target: str) -> tuple[list[CounterQuantity], l
             errors.append(label + " first-contract completion changed")
         bind("한 번", rf"(?P<q>(?:(?:[緩缓]了|[調调]勻|[調调]匀)(?P<number>{n})口[氣气]"
              rf"|[調调]整了(?P<times>{n})次呼吸))", 1,
-             role=r"Jiyeon.*?(?:[緩缓]|[調调](?:整|勻|匀))", state=True)
+             role=r"智妍.*?(?:[緩缓]|[調调](?:整|勻|匀))", state=True)
         if any(_chinese_cardinal_value(m.group(1)) != 1 for m in re.finditer(
                 rf"[調调]整了({n})次呼吸", target)):
             errors.append(label + " breath count changed")
     elif kind == "bag":
         bind("한 번", r"(?P<q>(?:[調调]整了(?:一|1)下|重新背(?:好|妥)了?))", 1,
-             role=r"Jiyeon.*?(?:包|背)", state=True)
+             role=r"智妍.*?(?:包|背)", state=True)
     elif kind in {"seoul_year", "daeun_year"}:
         # The two-day Seoul visit and the one-year separation are distinct.
         # 第一天/第二天 return-ticket prose cannot supply the visit duration.
         bind("이틀", rf"(?<!第)(?P<q>(?P<number>{n})[天日])(?=[。的，,]|$)", 2,
-             role=r"Jiyeon.*?(?:首[爾尔]|[進进]修|[教敎]育)")
+             role=r"智妍.*?(?:首[爾尔]|[進进]修|[教敎]育)")
         bind("1년", rf"(?P<q>(?P<number>{n})年)", 1,
              role=r"(?:明明)?才(?:一|1)年")
     elif kind == "water":
@@ -7223,7 +7174,7 @@ def _next_life_slots(source: str, target: str) -> tuple[list[CounterQuantity], l
     elif kind == "map_pair":
         incoming_line = source[:source.index("현수에게서 전화")].count("\n")
         if incoming_line >= len(lines) or not re.match(
-                r"^(?:Kang\s+)?Hyunsu\s*(?:[給给]我)?打[來来]了?[電电][話话]",
+                r"^(?:姜)?[贤賢]秀\s*(?:[給给]我)?打[來来]了?[電电][話话]",
                 lines[incoming_line]):
             errors.append(label + " Hyunsu inbound-call direction changed")
         bind("애초에 같은 지도를 걷고 있는 게 아니었다.",
@@ -7356,7 +7307,7 @@ def _early_connections_slots(source: str, target: str) -> tuple[list[CounterQuan
         # Both named references can be expressed without an overt numeral.
     elif kind in {"invite", "invite_known"}:
         line, _ = bind("두 개", rf"(?P<q>(?P<number>{n})(?:句|[個个段]短句|[條条](?:簡短|简短)的句子))", 2)
-        if line >= len(lines) or not re.search(r"Im\s+Sangchul", lines[line]) or not re.search(r"短信|簡訊|简讯|文字訊息|文字讯息", lines[line]):
+        if line >= len(lines) or not re.search(r"林相哲", lines[line]) or not re.search(r"短信|簡訊|简讯|文字訊息|文字讯息", lines[line]):
             errors.append(label + " message-count sender/channel changed")
         text = lines[line] if line < len(lines) else ""
         message = r"(?:短信|簡訊|简讯|文字訊息|文字讯息)"
@@ -7376,8 +7327,8 @@ def _early_connections_latin(source: str, target: str) -> tuple[str, list[str]]:
     if source != SOURCE_EARLY_CONNECTIONS["surname"]:
         return target, []
     line = source[:source.index("성이 한씨야")].count("\n")
-    matches = list(re.finditer(r"(?<![不沒没])姓(?:的)?(?:是)?[ \t]*(?P<name>[A-Za-z]+)(?=[ \t]*(?:[嗎吗])?[？?])", target))
-    if len(matches) != 1 or matches[0].group("name") != "Han" or target[:matches[0].start()].count("\n") != line:
+    matches = list(re.finditer(r"(?<![不沒没])姓(?:的)?(?:是)?[ \t]*(?P<name>[韩韓])(?=[ \t]*(?:[嗎吗])?[？?])", target))
+    if len(matches) != 1 or target[:matches[0].start()].count("\n") != line:
         return target, ["early-connection surname name/question/boundary/count changed"]
     start, end = matches[0].span("name")
     return target[:start] + " " * (end - start) + target[end:], []
@@ -7562,16 +7513,16 @@ def _first_life_latin(source: str, target: str):
             errors.append(label + " candlestick noun count/line changed")
         spans.extend(m.span() for m in matches)
     elif kind in {"choi", "choi_low"}:
-        own("Choi", "최씨 아줌마", context=r"Choi[ \t]*(?:阿姨|女士|大[媽妈]|[嬸婶][嬸婶])")
+        own("崔", "최씨 아줌마", context=r"崔[ \t]*(?:阿姨|女士|大[媽妈]|[嬸婶][嬸婶])")
     elif kind == "naver":
         own(r"Naver(?:[ \t]+Cafe)?|NAVER(?:[ \t]+Cafe)?", "네이버 카페",
             context=r"(?:Naver|NAVER).*(?:[社論论]群|[論论][壇坛]|[社]區|社区|Cafe)")
     elif kind == "albamon":
         own("Albamon", "알바몬", context=r"(?:打[開开]|開[啟启]|開く).*Albamon")
     elif kind.startswith("sns_"):
-        own("Park[ \t]+Minho", "박민호")
-        own("Lee[ \t]+(?:Suhyun|Suhyeon)", "이수현")
-        own("Kim[ \t]+(?:Junghun|Jeonghun)", "김정훈")
+        own("朴珉浩", "박민호")
+        own("李秀[贤賢]", "이수현")
+        own("金正[勋勳]", "김정훈")
     for start, end in sorted(spans, reverse=True):
         target = target[:start] + " " * (end - start) + target[end:]
     return target, sorted(set(errors))
@@ -7812,18 +7763,16 @@ def _midgame_latin(source: str, target: str):
     kind = _midgame_kind(source)
     if kind not in {"paycheck", "mingi_invite", "mingi_invite_title", "mingi_send", "mingi_reply"}:
         return target, []
-    name = "KakaoBank" if kind == "paycheck" else "Mingi"
+    name = "KakaoBank" if kind == "paycheck" else "敏基"
     matches = _bounded_latin_matches(target, name)
     if len(matches) != 1 or target[:matches[0].start()].count("\n") != 0:
         return target, ["midgame source-owned name/brand boundary/count/line changed"]
-    if name == "Mingi" and _has_unapproved_han_alias(target, name):
-        return target, ["midgame source-owned Mingi has an unapproved Han alias"]
     local = target.split("\n")[0]
     contexts = {"paycheck": r"KakaoBank[ \t]*的通知[響响]了",
-                "mingi_invite": r"高中同[學学].*Mingi.*(?:喜帖|[請请]柬)",
-                "mingi_invite_title": r"^Mingi[ \t]*的(?:婚[禮礼])?(?:喜帖|[請请]柬)$",
-                "mingi_send": r"Mingi.*(?:恭喜|祝[賀贺])",
-                "mingi_reply": r"Mingi.*(?:恭喜|祝[賀贺])"}
+                "mingi_invite": r"高中同[學学].*敏基.*(?:喜帖|[請请]柬)",
+                "mingi_invite_title": r"^敏基[ \t]*的(?:婚[禮礼])?(?:喜帖|[請请]柬)$",
+                "mingi_send": r"敏基.*(?:恭喜|祝[賀贺])",
+                "mingi_reply": r"敏基.*(?:恭喜|祝[賀贺])"}
     if not re.search(contexts[kind], local):
         return target, ["midgame source-owned name/brand local role changed"]
     m = matches[0]
@@ -7833,10 +7782,10 @@ def _midgame_latin(source: str, target: str):
 def _midgame_sleep_name(source: str, target: str):
     if _midgame_kind(source) != "sleep_quote":
         return target, []
-    names = _bounded_latin_matches(target, "Hyunsu")
+    names = list(re.finditer("[贤賢]秀", target))
     # A quoted imperative after a name is dialogue, not a new Han alias.
     # Require the tell/sleep action too; never whitelist arbitrary parentheses.
-    match = re.fullmatch(r"(?:叫|[對对])[ \t]*Hyunsu[ \t]*(?:[說说])?(?P<q>[「“\"]睡吧[」”\"])[，,](?:然[後后])?自己也睡了[。.]?", target)
+    match = re.fullmatch(r"(?:叫|[對对])[ \t]*[贤賢]秀[ \t]*(?:[說说])?(?P<q>[「“\"]睡吧[」”\"])[，,](?:然[後后])?自己也睡了[。.]?", target)
     if len(names) != 1 or match is None:
         return target, ["midgame Hyunsu sleep utterance/name/action changed"]
     a, b = match.span("q")
@@ -8285,7 +8234,7 @@ def _core_work_latin(source: str, target: str):
             "dodam_notice", "dodam_title"}:
         return target, []
     surname = kind.startswith("father_")
-    fragment, name = ("최씨", "Choi") if surname else ("도담고객센터", "Dodam")
+    fragment, name = ("최씨", "崔") if surname else ("도담고객센터", "Dodam")
     matches = _bounded_latin_matches(target, name)
     required = [source[:m.start()].count("\n") for m in re.finditer(fragment, source)]
     lines = [target[:m.start()].count("\n") for m in matches]
@@ -8785,29 +8734,10 @@ def _untranslated_english_errors(source: str, target: str, *, catalog: bool = Fa
                 return [f"source-bound work brand missing/changed: {romanized}"]
             for match in reversed(matches):
                 scrubbed = scrubbed[:match.start()] + " " + scrubbed[match.end():]
-    for pattern, romanized in RELATIONSHIP_SOURCE_NAMES:
-        if pattern.search(source):
-            for match in reversed(_bounded_latin_matches(scrubbed, romanized)):
-                scrubbed = scrubbed[:match.start()] + " " + scrubbed[match.end():]
     if '메가바이트' in source:
         scrubbed = re.sub(r'(?<![A-Za-z])MB(?![A-Za-z])', ' ', scrubbed)
     for phrase in sorted(CATALOG_LATIN_ALIASES.get(source.strip(), ()) if catalog else (), key=len, reverse=True):
         scrubbed = re.sub(rf"(?<![A-Za-z0-9]){re.escape(phrase)}(?![A-Za-z0-9])", " ", scrubbed)
-    if re.search(r"(?<![가-힣])임\.\s*상\.\s*철\.", source):
-        # The father revelation deliberately spells the established name in
-        # three beats. Preserve that acting without allowing Sang/Chul alone.
-        scrubbed = re.sub(r"(?<![A-Za-z0-9])Im[.。]\s*Sang[.。]\s*Chul[.。](?![A-Za-z0-9])", " ", scrubbed)
-    if SOURCE_IM_SURNAME.search(source):
-        # A source-bound surname, not a globally allowed English word/prefix.
-        scrubbed = re.sub(r"(?<![A-Za-z0-9])Im(?![A-Za-z0-9])", " ", scrubbed)
-    if SOURCE_KIM_SURNAME.search(source):
-        scrubbed = re.sub(r"(?<![A-Za-z0-9])Kim(?![A-Za-z0-9])", " ", scrubbed)
-    if SOURCE_JEONG_SURNAME.search(source):
-        for match in reversed(_bounded_latin_matches(scrubbed, "Jeong")):
-            scrubbed = scrubbed[:match.start()] + " " + scrubbed[match.end():]
-    if SOURCE_HAN_CHAIRMAN.search(source):
-        for match in reversed(_han_surname_matches(scrubbed)):
-            scrubbed = scrubbed[:match.start()] + " " + scrubbed[match.end():]
     scrubbed = re.sub(r"https?://\S+|www\.\S+", " ", scrubbed)
     latin_source = source
     if source in RACE_METRE_SLOTS:
@@ -10189,6 +10119,15 @@ class _FontRouteProgram:
                     return _FontRouteFont("FontFile", args[0], tuple(self.stack))
                 return self.call(node.func.id, args)
             if isinstance(node.func, ast.Attribute):
+                # A single known controller-glyph sheet is now between JP and
+                # emoji. Model that expression only, never evaluate a script.
+                call = node.func.value
+                if (node.func.attr == "sheet" and not args and isinstance(call, ast.Call)
+                        and isinstance(call.func, ast.Name) and call.func.id == "preload"
+                        and not call.keywords and len(call.args) == 1
+                        and isinstance(call.args[0], ast.Constant)
+                        and call.args[0].value == "res://autoloads/PadPictures.gd"):
+                    return _FontRouteFont("PadPictures", origin=tuple(self.stack))
                 obj, method = self.value(node.func.value, env), node.func.attr
                 if obj == ("builtin", "FontVariation") and method == "new" and not args:
                     return _FontRouteFont("FontVariation", origin=tuple(self.stack))
@@ -10430,9 +10369,11 @@ def _font_route_source_contract(
                 if role.variation_opentype != {"wght": weight}:
                     raise _FontRouteUnsupported("shared variation weight mismatch")
                 fallbacks = role.fallbacks
-                if len(fallbacks) != 3 or not all(isinstance(f, _FontRouteFont) for f in fallbacks):
+                if len(fallbacks) not in (3, 4) or not all(isinstance(f, _FontRouteFont) for f in fallbacks):
                     raise _FontRouteUnsupported("shared fallback role count mismatch")
-                pretendard, jp, emoji = fallbacks
+                if len(fallbacks) == 4 and fallbacks[2].kind != "PadPictures":
+                    raise _FontRouteUnsupported("controller glyph fallback order mismatch")
+                pretendard, jp, emoji = fallbacks[0], fallbacks[1], fallbacks[-1]
                 if pretendard.path != program.PATHS[weight] or emoji.path != program.PATHS["emoji"]:
                     raise _FontRouteUnsupported("Pretendard/emoji fallback order mismatch")
                 if jp.kind != "FontVariation" or not isinstance(jp.base_font, _FontRouteFont) or jp.base_font.path != program.PATHS["ja"] or jp.variation_opentype != {"wght": weight}:
@@ -10487,6 +10428,14 @@ def _font_route_focused_self_test() -> tuple[int, list[str]]:
 
 def _font_route_focused_main(languages: Iterable[str]) -> int:
     cases, failures = _font_route_focused_self_test()
+    live = (ROOT / "autoloads/FontKit.gd").read_text(encoding="utf-8")
+    pad = 'fallbacks.append(preload("res://autoloads/PadPictures.gd").sheet())'
+    for bad in (pad.replace("PadPictures", "Untrusted"), pad.replace(".sheet()", ".other()"),
+                pad + "\n\t\t" + pad, 'fallbacks.append(_get_jp_variation(weight))'):
+        cases += 1
+        probe = _font_route_source_contract(live.replace(pad, bad), "zh-CN", _FontRouteProgram.PATHS["zh-CN"], True)
+        if probe and probe["recognized"]:
+            failures.append("controller fallback mutation accepted")
     print(f"ZH_FONT_ROUTE_SELF_TEST {'FAIL' if failures else 'PASS'} cases={cases}")
     source = (ROOT / "autoloads/FontKit.gd").read_text(encoding="utf-8")
     for lang in languages:
@@ -10887,7 +10836,7 @@ def static_ui_coverage(
     )
     # An active lookup returning under an old key is still validated by its owner.
     if actual_override is None and not _retired_opening_translations_match(lang, actual):
-        errors.append(f"{lang}: retained opening/month translations differ from 2026.11.30.1")
+        errors.append(f"{lang}: retained opening/month translations differ from the Chinese name revision")
     for key, label in DIALOGUE_NAMEPLATES[lang].items():
         if (actual_override is None or strict or actual) and actual.get(key) != label:
             errors.append(f"{lang}: incorrect or missing dialogue nameplate {key!r}")
@@ -11753,15 +11702,15 @@ def _media_scene_parser_self_test() -> tuple[int, list[str]]:
             failures.append(f"media English boundary expected valid={valid}: {source!r} -> {target!r}")
     for source, target, valid in (
         ("창밖에 걸 현수막은 아직 접힌 채였다.", "準備掛在窗外的橫幅還摺著。", True),
-        ("현수는 현수막을 들었다.", "Hyunsu拿著橫幅。", True),
+        ("현수는 현수막을 들었다.", "賢秀拿著橫幅。", True),
         ("현수는 현수막을 들었다.", "他拿著橫幅。", False),
-        ("강현수가 왔다.", "Kang Hyunsu來了。", True),
+        ("강현수가 왔다.", "姜賢秀來了。", True),
         ("강현수가 왔다.", "他來了。", False),
-        ("현수랑 만났다.", "和Hyunsu見面了。", True),
+        ("현수랑 만났다.", "和賢秀見面了。", True),
         ("현수랑 만났다.", "和他見面了。", False),
-        ("현수에게서 연락이 왔다.", "Hyunsu聯絡了。", True),
+        ("현수에게서 연락이 왔다.", "賢秀聯絡了。", True),
         ("현수에게서 연락이 왔다.", "他聯絡了。", False),
-        ("현수와의 통화 기록이다.", "與Hyunsu的通話紀錄。", True),
+        ("현수와의 통화 기록이다.", "與賢秀的通話紀錄。", True),
         ("현수와의 통화 기록이다.", "與他的通話紀錄。", False),
     ):
         cases += 1
@@ -12097,7 +12046,7 @@ def _drama_parser_self_test() -> tuple[int, list[str]]:
     # Keep the established no-space particle control, plus the two actually
     # observed spaced source names; this is not a new generic name parser.
     for source in ("김대리는 왔다.", "김 대리도 노리고 있어.", "김 대리의 눈빛이 차가워졌다."):
-        for target, valid in (("Kim代理來了。", True), ("Park代理來了。", False),
+        for target, valid in (("金代理來了。", True), ("朴代理來了。", False),
                               ("代理來了。", False), ("Kim_extra代理來了。", False)):
             cases += 1
             errors = _terminology_errors("zh-TW", source, target) + _untranslated_english_errors(source, target)
@@ -12105,7 +12054,7 @@ def _drama_parser_self_test() -> tuple[int, list[str]]:
                 failures.append(f"drama name expected valid={valid}: {source!r} -> {target!r}: {errors}")
     for source in ("김 대리석을 샀다.", "박 대리가 왔다."):
         cases += 1
-        if not _untranslated_english_errors(source, "Kim代理來了。"):
+        if not validate_text("zh-TW", "surname", source, "金代理來了。"):
             failures.append(f"drama surname leaked outside source: {source}")
     # Independent review's observed wrong-unit borrowing. The comment-distance
     # gap also existed before this batch; the other four are new normalizations.
@@ -12303,8 +12252,8 @@ def _restraint_trust_callback_parser_self_test() -> tuple[int, list[str]]:
     check(SOURCE_REPEATED_TOPIC_MENTION, "再回提起那件事", False)
 
     for normal, middle in (
-        ("Daeun与我保持距离，已有两个月。\n这段时间，偶尔也会碰面。\n今天，是她先开了口。", "这段时间，偶尔也会碰面。"),
-        ("Daeun 與我保持距離，已經兩個月了。\n這段時間，偶爾還是會碰面。\n今天，是她先開口跟我說話。", "這段時間，偶爾還是會碰面。"),
+        ("多恩与我保持距离，已有两个月。\n这段时间，偶尔也会碰面。\n今天，是她先开了口。", "这段时间，偶尔也会碰面。"),
+        ("多恩與我保持距離，已經兩個月了。\n這段時間，偶爾還是會碰面。\n今天，是她先開口跟我說話。", "這段時間，偶爾還是會碰面。"),
     ):
         check(SOURCE_OCCASIONAL_ENCOUNTER, normal, True)
         for alternative in ("這段時間，時不時也碰過面。", "这期间，有时也见面。"):
@@ -12335,10 +12284,10 @@ def _restraint_trust_callback_parser_self_test() -> tuple[int, list[str]]:
         (SOURCE_REPEATED_TOPIC_MENTION.replace("꺼냈다", "숨겼다"), "再次提起那件事", "repeated_topic_mention"),
         (SOURCE_REPEATED_TOPIC_MENTION.replace("꺼냈다", "꺼낼 것이다"), "再次提起那件事", "repeated_topic_mention"),
         (SOURCE_REPEATED_TOPIC_MENTION.replace("꺼냈다", "꺼내지 않았다"), "再次提起那件事", "repeated_topic_mention"),
-        (SOURCE_OCCASIONAL_ENCOUNTER.replace("한 번씩", "두 번씩"), "Daeun与我保持距离，已有两个月。\n这段时间，偶尔也会碰面。\n今天，是她先开了口。", "occasional_encounter"),
-        (SOURCE_OCCASIONAL_ENCOUNTER.replace("어쩌다", "매일"), "Daeun与我保持距离，已有两个月。\n这段时间，偶尔也会碰面。\n今天，是她先开了口。", "occasional_encounter"),
-        (SOURCE_OCCASIONAL_ENCOUNTER.replace("마주쳤다", "통화했다"), "Daeun与我保持距离，已有两个月。\n这段时间，偶尔也会碰面。\n今天，是她先开了口。", "occasional_encounter"),
-        (SOURCE_OCCASIONAL_ENCOUNTER.replace("마주쳤다", "마주칠 것이다"), "Daeun与我保持距离，已有两个月。\n这段时间，偶尔也会碰面。\n今天，是她先开了口。", "occasional_encounter"),
+        (SOURCE_OCCASIONAL_ENCOUNTER.replace("한 번씩", "두 번씩"), "多恩与我保持距离，已有两个月。\n这段时间，偶尔也会碰面。\n今天，是她先开了口。", "occasional_encounter"),
+        (SOURCE_OCCASIONAL_ENCOUNTER.replace("어쩌다", "매일"), "多恩与我保持距离，已有两个月。\n这段时间，偶尔也会碰面。\n今天，是她先开了口。", "occasional_encounter"),
+        (SOURCE_OCCASIONAL_ENCOUNTER.replace("마주쳤다", "통화했다"), "多恩与我保持距离，已有两个月。\n这段时间，偶尔也会碰面。\n今天，是她先开了口。", "occasional_encounter"),
+        (SOURCE_OCCASIONAL_ENCOUNTER.replace("마주쳤다", "마주칠 것이다"), "多恩与我保持距离，已有两个月。\n这段时间，偶尔也会碰面。\n今天，是她先开了口。", "occasional_encounter"),
     ):
         check(source, target, False)
         cases += 1
@@ -12665,10 +12614,10 @@ def _relationship_callback_parser_self_test() -> tuple[int, list[str]]:
     hunt = '헤드헌터에게서 전화가 왔다.\n"현재 연봉 대비 30% 이상 조건입니다.\n이직 의향이 있으시면 한 번 만나보시겠어요?"'
     memory = '달력에는 끝내 쓰지 않은 날짜가 있었다.\n{name}은 그 빈칸을 없던 약속처럼 미화하지 않았다. 늦었다는 사실과, 한 번은 제때 달려갔다는 사실을 같은 페이지에 적었다.\n\n둘 다 자기 선택이었다.'
     rows = (
-        (meal, '第一次和Daeun两个人一起吃饭的那天。\n已经过去一个月了。\n今天，Daeun发来KakaoTalk消息。\n“Minjun，您下周有空吗？”', 'first_meal_people_pair', '两个人', ('三个人', '一个人', '−两个人', '+两个人', '两公里', '', '两个人还没', '两个人准备')),
-        (meal, '和 Daeun 第一次兩個人一起吃飯的那天。\n一個月過去了。\n今天，Daeun 傳來了 KakaoTalk 訊息。\n「Minjun，請問你下個星期有空嗎？」', 'first_meal_people_pair', '兩個人', ('三個人', '一個人', '−兩個人', '+兩個人', '兩年', '', '兩個人還沒', '兩個人準備')),
-        (offer, '再次走进便利店的那个晚上，Daeun一边整理三角紫菜包饭的货架，一边说。\n“{name}，还记得您第一次来，我告诉您有1+1买一送一的活动吗？您那天马上就问了我的名字。”', 'recalled_one_plus_one_offer', '1+1买一送一', ('2+1买一送一', '1+2买一送一', '1−1买一送一', '−1+1买一送一', '1+1公斤', '', '1+1买二送一', '1+1买一送二')),
-        (offer, '再次走進便利商店的那晚，Daeun 整理著三角飯捲的貨架，開口說。\n「{name}，還記得你第一次來的時候，我告訴你有1+1活動嗎？那天你馬上就問了我的名字。」', 'recalled_one_plus_one_offer', '1+1', ('2+1', '1+2', '1−1', '−1+1', '1+1公斤', '', '1+1買二送一', '1+1買一送二')),
+        (meal, '第一次和多恩两个人一起吃饭的那天。\n已经过去一个月了。\n今天，多恩发来KakaoTalk消息。\n“敏俊，您下周有空吗？”', 'first_meal_people_pair', '两个人', ('三个人', '一个人', '−两个人', '+两个人', '两公里', '', '两个人还没', '两个人准备')),
+        (meal, '和多恩第一次兩個人一起吃飯的那天。\n一個月過去了。\n今天，多恩傳來了 KakaoTalk 訊息。\n「敏俊，請問你下個星期有空嗎？」', 'first_meal_people_pair', '兩個人', ('三個人', '一個人', '−兩個人', '+兩個人', '兩年', '', '兩個人還沒', '兩個人準備')),
+        (offer, '再次走进便利店的那个晚上，多恩一边整理三角紫菜包饭的货架，一边说。\n“{name}，还记得您第一次来，我告诉您有1+1买一送一的活动吗？您那天马上就问了我的名字。”', 'recalled_one_plus_one_offer', '1+1买一送一', ('2+1买一送一', '1+2买一送一', '1−1买一送一', '−1+1买一送一', '1+1公斤', '', '1+1买二送一', '1+1买一送二')),
+        (offer, '再次走進便利商店的那晚，多恩整理著三角飯捲的貨架，開口說。\n「{name}，還記得你第一次來的時候，我告訴你有1+1活動嗎？那天你馬上就問了我的名字。」', 'recalled_one_plus_one_offer', '1+1', ('2+1', '1+2', '1−1', '−1+1', '1+1公斤', '', '1+1買二送一', '1+1買一送二')),
         (greet, '挨个对大家说：“以后请多关照。”\n大家都笑了。\n升职，是个信号——在这些人面前，得做得更好。', 'promoted_each_greeting', '挨个', ('三个人', '两个人', '−挨个', '+挨个', '一公里', '', '没有挨个', '准备挨个')),
         (greet, '一個個地說：「請多指教。」\n大家都笑了。\n升職，是得在這些人面前做得更好的訊號。', 'promoted_each_greeting', '一個個', ('三個個', '兩個個', '−一個個', '+一個個', '一公里', '', '沒有一個個', '準備一個個')),
         (hunt, '猎头打来电话。\n“以您目前的年薪为基准，条件在30%以上。\n如果有意跳槽，愿意见一面吗？”', 'headhunter_meeting_invitation', '见一面', ('见两面', '见三面', '见−个面', '见+一面', '见一公里', '', '见了一面', '见过一面')),
@@ -12700,7 +12649,7 @@ def _relationship_callback_parser_self_test() -> tuple[int, list[str]]:
             cases += 1
             if not errors:
                 failures.append(f"relationship callback borrowed later normal: {kind}: {wrong!r}")
-        changed = normal.replace('Daeun', 'Jiyeon') if kind in {'first_meal_people_pair', 'recalled_one_plus_one_offer'} else normal
+        changed = normal.replace('多恩', '智妍') if kind in {'first_meal_people_pair', 'recalled_one_plus_one_offer'} else normal
         if kind == 'promoted_each_greeting':
             changed = '她' + normal
         elif kind == 'headhunter_meeting_invitation':
@@ -12927,7 +12876,7 @@ def _late_echo_parser_self_test() -> tuple[int, list[str]]:
         ('停滞不是终点，只是短暂的停顿。\n\n就像第四个月时在那座桥上重新迈步一样，今天，他也决定再走下去。\n{name}知道，停下再走，比放弃更有力量。', '停滯不是結束，只是暫時停下。\n\n就像第四個月時，在那座橋上重新邁步，今天也決定再次往前走。\n{name}知道，停下後再出發，比放棄更有力量。'),
         ('在首尔生活的第四个月，陷入停滞感时，{name}曾在横跨汉江的桥上，说着‘无论如何都要走下去’，再次迈开了脚步。\n\n那一步，一直走到了这里。\n\n今天，又到了一个相似的停滞时刻。', '在首爾生活的第四個月，站在漢江的橋上，覺得自己停滯不前時，{name}告訴自己『還是要走下去』，重新邁開了腳步。\n\n那一步，一路走到了這裡。\n\n今天，又遇到了相似的停滯時刻。'),
         ('在首尔生活的第四个月，陷入停滞感时，{name}曾想着‘一定还有别的办法’，动了走捷径的念头。\n\n那份诱惑，如今也偶尔会出现。\n\n今天，‘更快的路’又从脑海里闪过。', '在首爾生活的第四個月，覺得自己停滯不前時，{name}想著『一定還有別的方法』，動了走捷徑的念頭。\n\n那份誘惑，如今仍偶爾會出現。\n\n今天，『更快的路』又從腦中閃過。'),
-        ('被Choi Jaehyuk骗后的第二天，{name}躺了一整天，什么都没做。\n\n那个垮掉的日子，偶尔还会浮上心头。\n\n今天，又经历了一件难熬的事，他像那天一样停了下来。', '被Choi Jaehyuk騙的隔天，{name}躺了一整天，什麼也沒做。\n\n偶爾會想起，那個崩潰的日子。\n\n今天，又遇到難熬的事，像那天一樣停在原地。'),
+        ('被崔宰赫骗后的第二天，{name}躺了一整天，什么都没做。\n\n那个垮掉的日子，偶尔还会浮上心头。\n\n今天，又经历了一件难熬的事，他像那天一样停了下来。', '被崔宰赫騙的隔天，{name}躺了一整天，什麼也沒做。\n\n偶爾會想起，那個崩潰的日子。\n\n今天，又遇到難熬的事，像那天一樣停在原地。'),
         ('那被叫作热身的一年，对有些人而言，已经是全力冲刺。\n\n正因为逼自己逼到了那个地步，才有了与别人不同的速度。\n{name}并不后悔那股狠劲。', '就連被稱為暖身的這一年，對某些人而言也已經是全力衝刺。\n\n正因為逼自己到了那個地步，才有了和別人不同的速度。\n{name}不後悔當時的那股狠勁。'),
         ('抛开安稳走出来，需要勇气。\n\n做出决断的那个瞬间，把{name}带到了下一阶段。\n坚定递出的一纸辞职信，转变了人生的方向。', '要離開安穩的生活，需要勇氣。\n\n下定決心的那一刻，把{name}帶到了下一階段。\n毫不動搖地遞出的那張辭呈，轉動了人生的方向。'),
         ('表面上是尽职的员工，内心却是朝着自己目标走去的人。\n\n{name}已经能更熟练地维持这两条轨道了。', '表面上是盡責的員工，心裡則朝著自己的目標前進。\n\n{name}把這兩條路，走得更加熟練了。'),
@@ -13089,12 +13038,12 @@ def _goal_family_echo_parser_self_test() -> tuple[int, list[str]]:
 
     actuals = (
         ("再次记住那份决心", "再次把那份決心刻在心裡"),
-        ('父母来的那天，{name}只在住处附近的餐厅请他们吃了饭，没有让他们看房间。\n\n今天，母亲轻轻提起。\n\n“Minjun啊，那时候，我还想看看你的房间呢。妈明明都知道，还是装作不知道。”', '父母來的那天，{name}只在住處附近的餐廳請他們吃飯，沒讓他們看房間。\n\n今天，母親輕輕提起。\n\n「Minjun，那時，我想看看你的房間。媽媽其實都知道，卻裝作不知道。」'),
+        ('父母来的那天，{name}只在住处附近的餐厅请他们吃了饭，没有让他们看房间。\n\n今天，母亲轻轻提起。\n\n“敏俊啊，那时候，我还想看看你的房间呢。妈明明都知道，还是装作不知道。”', '父母來的那天，{name}只在住處附近的餐廳請他們吃飯，沒讓他們看房間。\n\n今天，母親輕輕提起。\n\n「敏俊，那時，我想看看你的房間。媽媽其實都知道，卻裝作不知道。」'),
         ('“谢谢。我正努力把两件事都做好。”', '「謝謝。我正努力把兩邊都顧好。」'),
         ('组长点点头，让我走了。\n\n当时坦白说过的话，今天这样回到了自己身上。\n工作和目标之间——处理得好，似乎并不一定两头落空。', '組長點了點頭，讓自己回去了。\n\n那時說的實話，今天以這種方式回到了自己身上。\n在工作與目標之間——稍微看見了，只要做得好，未必會兩頭落空。'),
         ("两罐饮料", "兩罐飲料"),
-        ('自己也不好过的一天。\n\n路过走廊时，202号房传来了声音。是新住户。\n\n那个声音，让人想起Hyunsu把自己关在房里的那三天。\n想起从便利店买了两罐饮料送去的那天。', '那天，自己也不好過。\n\n走過走廊時，202號房裡傳來聲響。是新房客。\n\n那聲音讓自己想起，Hyunsu 把自己關在房裡的那3天。\n還有去便利商店買了兩罐飲料給他的那一天。'),
-        ('Hyunsu在自己的考试结束那天，走出了那扇门。\n{name}在现在的地址下面，写下了下一个住处的三条条件。\n\n虽不知道会是什么时候，但把问题变成计划，现在只需要写下一行。', 'Hyunsu 在自己的考試結束那天，走出了門。\n{name} 在目前的地址下方，寫下下次搬家要找的地方的三項條件。\n\n不知道會是什麼時候，但把問題變成計畫，此刻只需要寫下一行。'),
+        ('自己也不好过的一天。\n\n路过走廊时，202号房传来了声音。是新住户。\n\n那个声音，让人想起贤秀把自己关在房里的那三天。\n想起从便利店买了两罐饮料送去的那天。', '那天，自己也不好過。\n\n走過走廊時，202號房裡傳來聲響。是新房客。\n\n那聲音讓自己想起，賢秀把自己關在房裡的那3天。\n還有去便利商店買了兩罐飲料給他的那一天。'),
+        ('贤秀在自己的考试结束那天，走出了那扇门。\n{name}在现在的地址下面，写下了下一个住处的三条条件。\n\n虽不知道会是什么时候，但把问题变成计划，现在只需要写下一行。', '賢秀在自己的考試結束那天，走出了門。\n{name} 在目前的地址下方，寫下下次搬家要找的地方的三項條件。\n\n不知道會是什麼時候，但把問題變成計畫，此刻只需要寫下一行。'),
         ('“现在搬到更好的地方了。有空来看看吧。”', '「我已經搬到更好的地方了。有空來看看吧。」'),
         ('在那趟列车上——要是能再早一点上车。\n\n说自己完全不再这样想，就是谎话。\n\n但还是上了车。到了那里。在空床边坐下。\n那就是{name}所能做的一切。', '在那班火車裡——要是能早一點搭上就好了。\n\n要說完全不會這麼想，是騙人的。\n\n但還是搭上了。去了那裡。坐在空床旁。\n那就是{name}所能做的一切。'),
         ('不再是模糊的‘江南’，而是具体的一套房。\n\n目标有了坐标，路就清楚了。\n{name}以那套房为准，重新丈量剩下的距离。', '不再是模糊的『江南』，而是一間具體的房子。\n\n目標有了座標，路就清楚了。\n{name}以那間房子為基準，重新衡量剩下的距離。'),
@@ -13161,9 +13110,9 @@ def _goal_family_echo_parser_self_test() -> tuple[int, list[str]]:
         (3, "似乎并不一定", "肯定不会", "未必會", "肯定不會"),
         (3, "处理得好", "无论怎么做", "只要做得好", "不論怎麼做"),
         (5, "买了", "将买", "買了", "將買"),
-        (5, "Hyunsu", "Minjun", "Hyunsu", "Minjun"),
+        (5, "贤秀", "敏俊", "賢秀", "敏俊"),
         (6, "写下了", "打算写下", "寫下", "打算寫下"),
-        (6, "{name}", "Hyunsu", "{name}", "Hyunsu"),
+        (6, "{name}", "贤秀", "{name}", "賢秀"),
         (7, "有空", "明天19点", "有空", "明天19點"),
         (7, "来看看", "来了看看", "來看看", "來了看看"),
         (8, "要是能再早", "已经早", "要是能早", "已經早"),
@@ -13232,8 +13181,8 @@ def _minseo_complicated_callback_parser_self_test() -> tuple[int, list[str]]:
             failures.append(f"minseo/complicated {label} expected {valid}: {target!r}: {errors}")
 
     invitations = (
-        '“一直等着你联系呢。哪天见个面吧。”\n\nLee Minseo很快就回复了。\n\n在钱包里放到第三个月的名片，终于用上了。',
-        '「我一直在等你聯絡呢。有空見個面吧。」\n\nLee Minseo 很快就回覆了。\n\n在錢包裡放了三個月的名片，終於派上了用場。',
+        '“一直等着你联系呢。哪天见个面吧。”\n\n李敏瑞很快就回复了。\n\n在钱包里放到第三个月的名片，终于用上了。',
+        '「我一直在等你聯絡呢。有空見個面吧。」\n\n李敏瑞很快就回覆了。\n\n在錢包裡放了三個月的名片，終於派上了用場。',
     )
     for target in invitations:
         source = SOURCE_MINSEO_OPEN_INVITATION
@@ -13253,7 +13202,7 @@ def _minseo_complicated_callback_parser_self_test() -> tuple[int, list[str]]:
             check(source, target.replace(period, fixed), False, "no invented fixed appointment")
         check(source, target.replace(span, verb + "一公里，" + span), False, "wrong unit before normal")
         check(source, target.replace(span, "不" + span + "，" + span), False, "negative before normal")
-        check(source, target.replace("Lee Minseo", "Kim Minjun"), False, "reply speaker")
+        check(source, target.replace("李敏瑞", "金敏俊"), False, "reply speaker")
         check(source, target.replace("很快", "沒有"), False, "reply not received")
         check(source, target.replace("\n\n", "\n", 1), False, "reply paragraph boundary")
         check(source, target + "\n" + target.split("\n")[0], False, "later invitation duplicate")
@@ -13334,8 +13283,8 @@ def _friend_work_callback_parser_self_test() -> tuple[int, list[str]]:
          '说了：“我愿意试试。”\n\n这个机会，究竟来自聚餐，还是来自自己的实力。\n在韩国职场，这两者混在一起。',
          '『我願意試試看。』我說。\n\n這個機會，是從聚餐裡來的，還是從自己的能力裡來的？\n在韓國職場，這兩件事混在一起。'),
         (SOURCE_FORGIVENESS_BETWEEN_PAIR,
-         'Minjun 读了消息，没有回复。\n\n说过原谅，那不是谎话。\n可还没到能重新面对面坐着喝咖啡的地步。\n\n原谅和和解，是两回事。\n站在两者之间的某个地方，也不是错的位置。',
-         'Minjun 讀了訊息，沒有回覆。\n\n說過原諒，那並不是謊話。\n但還不到能再次面對面坐著喝咖啡的程度。\n\n原諒和和解，是不同的事。\n站在兩者之間的某個地方，也不算站錯了位置。'),
+         '敏俊读了消息，没有回复。\n\n说过原谅，那不是谎话。\n可还没到能重新面对面坐着喝咖啡的地步。\n\n原谅和和解，是两回事。\n站在两者之间的某个地方，也不是错的位置。',
+         '敏俊讀了訊息，沒有回覆。\n\n說過原諒，那並不是謊話。\n但還不到能再次面對面坐著喝咖啡的程度。\n\n原諒和和解，是不同的事。\n站在兩者之間的某個地方，也不算站錯了位置。'),
         (SOURCE_JEONSE_PARTIAL_RETURN,
          '去了韩国法律援助公团。没有确定日期认证，只能列为后顺位债权人。\n\n最终只拿回了部分押金。损失500万韩元。\n那一张纸有多重要，如今已痛入骨髓地明白了。',
          '去了法律救助公團。沒有確定日期證明，只能列為後順位債權人。\n\n最後只拿回部分押金。損失500萬韓元。\n那張文件有多重要，如今已經刻進骨子裡。'),
@@ -13463,19 +13412,20 @@ def _mother_midwork_parser_self_test() -> tuple[int, list[str]]:
             check(changed, normal, False, lang)
 
     for lang, normal in (
-        ("zh-CN", "不认识水原Jeong家的女儿。"),
-        ("zh-TW", "不認識水原Jeong家的女兒。"),
+        ("zh-CN", "不认识水原郑家的女儿。"),
+        ("zh-TW", "不認識水原鄭家的女兒。"),
     ):
         source = "수원 정 씨 딸을 모른다."
+        surname = "郑" if lang == "zh-CN" else "鄭"
         check(source, normal, True, lang)
-        check(source, normal.replace("Jeong", " Jeong "), True, lang)
+        check(source, normal.replace(surname, " Jeong "), False, lang)
         check(source + "\n정 씨 딸을 모른다.", normal + "\n" + normal, True, lang)
-        check(source + "\n정 씨 딸을 모른다.", normal + "\n" + normal.replace("Jeong", ""), False, lang)
+        check(source + "\n정 씨 딸을 모른다.", normal + "\n" + normal.replace(surname, ""), False, lang)
         for wrong in ("", "jeong", "JEONG", "JeongETF", "ETFJeong", "Jeong_",
                       "Jeongé", "éJeong", "Jeong\u0301", "\u0301Jeong",
-                      "정", "鄭", "郑", "Jeong（鄭）", "（郑）Jeong", "鄭（Jeong）",
+                      "정", "鄭" if lang == "zh-CN" else "郑", "Jeong（鄭）", "（郑）Jeong", "鄭（Jeong）",
                       "Jeong 郑", "鄭 Jeong", "Jeong鄭", "郑Jeong"):
-            check(source, normal.replace("Jeong", wrong), False, lang)
+            check(source, normal.replace(surname, wrong), False, lang)
         check(source, normal + "Jeong", False, lang)
         for changed in ("수원 그 집 딸을 모른다.", "수원 정원씨 딸을 모른다.", "수원 안정 씨 딸을 모른다."):
             check(changed, normal, False, lang)
@@ -13488,8 +13438,8 @@ def _investment_tip_parser_self_test() -> tuple[int, list[str]]:
     cases, failures = 0, []
     source = '상철이 "이번엔 내가 한 턱 낼게" 했다.\n고기 먹으면서 다음 투자 얘기가 나왔다.\n한 번의 팁이 신뢰로 바뀌고 있었다.'
     rows = (
-        ('Sangchul 说：“这次我请客。”\n吃肉的时候，又聊起了下一笔投资。\n一条消息，正在变成信任。', "一条消息", "正在变成"),
-        ('Sangchul 說：「這次換我請客。」\n吃肉時，又聊起了下一次投資。\n一次提點，正慢慢變成信任。', "一次提點", "正慢慢變成"),
+        ('相哲说：“这次我请客。”\n吃肉的时候，又聊起了下一笔投资。\n一条消息，正在变成信任。', "一条消息", "正在变成"),
+        ('相哲說：「這次換我請客。」\n吃肉時，又聊起了下一次投資。\n一次提點，正慢慢變成信任。', "一次提點", "正慢慢變成"),
     )
 
     def check(target: str, valid: bool) -> None:
@@ -13746,10 +13696,10 @@ def _callback_parser_self_test() -> tuple[int, list[str]]:
         (ring, "回鈴音響了三聲。\n沒有人接。\n簡訊來了。「好好保重 :)」\n那個表情符號，不知怎麼一直留在眼前。", "unanswered_call_rings", "響了三聲", ("響了四聲", "響了三公里", "響了−三聲", "沒響了三聲")),
         (party, "空下来的杯子，又被斟满。第二摊去了KTV，麦克风三次轮到了自己。\n听到一句“果然靠得住”。\n凌晨的出租车窗上映着泛红的脸，第二天上午的闹钟，足足关了两次。", "karaoke_afterparty_round", "第二摊", ("第三摊", "第二年", "第−二摊", "不是第二摊")),
         (party, "空了的杯子又被倒滿。第二攤到了歡唱包廂，麥克風三次傳回手裡。\n聽見有人說「果然靠得住」。\n凌晨的計程車窗上，映出泛紅的臉。隔天早上，鬧鐘關了足足兩次。", "karaoke_afterparty_round", "第二攤", ("第三攤", "第二公里", "第−二攤", "不是第二攤")),
-        ("태호의 두 번째 제안", "Taeho的第二个提议", "taeho_offer_ordinal", "第二个", ("第三个", "第二年", "第−二个", "不是第二个")),
-        ("태호의 두 번째 제안", "Taeho 的第二次提議", "taeho_offer_ordinal", "第二次", ("第三次", "第二公里", "第−二次", "不是第二次")),
-        (pair, "“咱们俩不都赔了吗。这次，真的别再搞了。”\nTaeho说：“……知道了。”\n不知道该不该信。可该说的话，已经说了。", "shared_coin_loss_pair", "咱们俩不都赔了吗", ("咱们仨不都赔了吗", "咱们两年不都赔了吗", "咱们−俩不都赔了吗", "咱们俩都没赔了吗")),
-        (pair, "「你跟我不是都賠了錢嗎？這次真的別再搞了。」\nTaeho 說：「……知道了。」\n不知道該不該相信。不過，該說的話都說了。", "shared_coin_loss_pair", "你跟我不是都賠了錢嗎", ("我們三人不是都賠了錢嗎", "我們兩公斤不是都賠了錢嗎", "−你跟我不是都賠了錢嗎", "你跟我都沒賠了錢嗎")),
+        ("태호의 두 번째 제안", "泰浩的第二个提议", "taeho_offer_ordinal", "第二个", ("第三个", "第二年", "第−二个", "不是第二个")),
+        ("태호의 두 번째 제안", "泰浩的第二次提議", "taeho_offer_ordinal", "第二次", ("第三次", "第二公里", "第−二次", "不是第二次")),
+        (pair, "“咱们俩不都赔了吗。这次，真的别再搞了。”\n泰浩说：“……知道了。”\n不知道该不该信。可该说的话，已经说了。", "shared_coin_loss_pair", "咱们俩不都赔了吗", ("咱们仨不都赔了吗", "咱们两年不都赔了吗", "咱们−俩不都赔了吗", "咱们俩都没赔了吗")),
+        (pair, "「你跟我不是都賠了錢嗎？這次真的別再搞了。」\n泰浩說：「……知道了。」\n不知道該不該相信。不過，該說的話都說了。", "shared_coin_loss_pair", "你跟我不是都賠了錢嗎", ("我們三人不是都賠了錢嗎", "我們兩公斤不是都賠了錢嗎", "−你跟我不是都賠了錢嗎", "你跟我都沒賠了錢嗎")),
     )
     for source, normal, kind, span, mutations in rows:
         check(source, normal, True)
@@ -13911,15 +13861,15 @@ def _social_cost_parser_self_test() -> tuple[int, list[str]]:
             # A changed explicit value retains the owned unit, not value one.
             if not (kind == "blind_date_coffee" and all(q.value == 2 for q in _source_counter_quantities(source) if q.kind == kind)):
                 failures.append(f"social source context escaped: {source}: {kind}")
-    for source, normal in (("친구 지수가 커피를 홀짝이더니", "Jisu喝了口咖啡"), ("지수가 웃었다.", "Jisu笑了。"), ("조용민 대리다.", "是Jo Yongmin代理。"), ("조용민 대리가 연락했다.", "Jo Yongmin代理联系了我。")):
-        for target in (normal, normal.replace("Jisu", "JisuExtra").replace("Jo Yongmin", "Jo YongminExtra"), normal.replace("Jisu", "朋友").replace("Jo Yongmin", "对方")):
+    for source, normal in (("친구 지수가 커피를 홀짝이더니", "智秀喝了口咖啡"), ("지수가 웃었다.", "智秀笑了。"), ("조용민 대리다.", "是赵永民代理。"), ("조용민 대리가 연락했다.", "赵永民代理联系了我。")):
+        for target in (normal, normal.replace("智秀", "JisuExtra").replace("赵永民", "Jo YongminExtra"), normal.replace("智秀", "朋友").replace("赵永民", "对方")):
             cases += 1
             errors = _terminology_errors("zh-CN", source, target) + _untranslated_english_errors(source, target)
             if bool(errors) == (target == normal):
                 failures.append(f"social source name boundary: {source}: {target}: {errors}")
-    for source, target in (("주가 지수가 올랐다.", "Jisu上涨了。"), ("조용민감도가 올랐다.", "Jo Yongmin上涨了。"), ("돈을 보냈다.", "用KakaoBank轉了。")):
+    for source, target in (("주가 지수가 올랐다.", "智秀上涨了。"), ("조용민감도가 올랐다.", "赵永民上涨了。"), ("돈을 보냈다.", "用KakaoBank轉了。")):
         cases += 1
-        if not _untranslated_english_errors(source, target):
+        if not validate_text("zh-CN", "social", source, target):
             failures.append(f"social source-absent Latin allowed: {source}: {target}")
     return cases, failures
 
@@ -14294,12 +14244,12 @@ def _investment_work_source_parser_self_test() -> tuple[int, list[str]]:
         ("경쟁률 820대 1의 기대감은 이미 주가에 다 반영됐다고 판단했다. 냉정한 시선이 지갑을 지켰다.", "判断820比1的期待，已经全算进了股价。冷静的目光守住了钱包。", "判斷820比1競爭比背後的期待，早已全數反映在股價裡。冷靜的眼光守住了荷包。"),
         ("요즘 핫한 K-뷰티 스타트업 공모주 청약이 열렸다. SNS에선 '상장 당일 따상 확실'이라는 말이 돈다. 경쟁률은 이미 820대 1을 넘겼고, 증권사 앱은 터질 듯 느리다. {name}은 청약 증거금 50만 원을 준비해두고 클릭을 망설이고 있다.", "最近热门的一家韩妆初创公司的新股开放申购了。社交平台上流传着“上市当天肯定开盘翻倍再涨停”的说法。申购竞争比例已经超过820比1，券商应用慢得像要崩溃。{name}备好了50万韩元申购保证金，却迟迟没有点下去。", "最近很紅的韓國美妝新創公司，開放新股申購了。社群上流傳著「掛牌當天一定開盤翻倍，再衝漲停」的說法。競爭比已經超過820比1，券商 App 慢得像快要當機。{name}備好了50萬韓元申購保證金，卻遲遲沒按下去。"),
         ("세금 신고 시즌이 왔다. 홈택스 화면을 열었다가 모르는 항목이 너무 많았다. 친구에게 물어보니 '배당·이자 소득이 2000만 원 넘으면 종합과세 대상이야'라고 한다. {name}의 작년 금융소득을 계산해보니 그 선이 아슬아슬하다. 세금을 잘못 내면 나중에 더 큰 문제가 생길 수 있다.", "报税季到了。打开Hometax页面，不认识的项目多得很。问了朋友，对方说：“股息和利息收入超过2000万韩元，就要合并计税。”算了算{name}去年的金融收入，差不多就在那条线边上。税交错了，以后可能惹出更大的麻烦。", "報稅季到了。打開 Hometax，畫面上不懂的項目太多。問了朋友，對方說：「股息和利息所得超過2,000萬韓元，就要合併課稅。」算了算{name}去年的金融所得，正好在那條線附近。稅繳錯了，之後可能惹上更大的麻煩。"),
-        ("뉴스 기사를 보다가 손이 멈췄다.\n「자녀 1인당 양육비 평균 3억 2천만 원」\n\n민준은 잠깐 계산기를 켰다. 대학까지 보내면 월 얼마가 드나. 사교육까지 더하면.\n\n숫자가 쌓일수록 가슴 한쪽이 무거워졌다.", "看着新闻，手停住了。\n“每名子女平均养育费用3亿2000万韩元”\n\nMinjun打开计算器算了算。如果一直供到大学，每月要花多少？再加上课外补习呢？\n\n数字越积越多，心的一角也沉了下去。", "看到一則新聞時，手停了下來。\n「每名子女的平均養育費用為3億2,000萬韓元」\n\nMinjun 打開計算機算了一下。如果一路供到大學，每個月要花多少。再加上補習呢。\n\n數字越加越多，心裡一角也越來越沉。"),
+        ("뉴스 기사를 보다가 손이 멈췄다.\n「자녀 1인당 양육비 평균 3억 2천만 원」\n\n민준은 잠깐 계산기를 켰다. 대학까지 보내면 월 얼마가 드나. 사교육까지 더하면.\n\n숫자가 쌓일수록 가슴 한쪽이 무거워졌다.", "看着新闻，手停住了。\n“每名子女平均养育费用3亿2000万韩元”\n\n敏俊打开计算器算了算。如果一直供到大学，每月要花多少？再加上课外补习呢？\n\n数字越积越多，心的一角也沉了下去。", "看到一則新聞時，手停了下來。\n「每名子女的平均養育費用為3億2,000萬韓元」\n\n敏俊打開計算機算了一下。如果一路供到大學，每個月要花多少。再加上補習呢。\n\n數字越加越多，心裡一角也越來越沉。"),
         ("\"아버지, 병원 한번 같이 가요.\"", "“爸，我们一起去趟医院吧。”", "「爸，我陪您去一趟醫院吧。」"),
         ("짐을 정리하다가 대학 1학년 때 노트가 나왔다.\n\n「10년 안에 내 이름을 건 회사를 만들겠다. 30살에 세상을 바꾸겠다.」\n\n그때의 글씨가 지금보다 굵었다.", "整理行李，翻出了大学一年级时的笔记本。\n\n“10年内，创办一家挂着自己名字的公司。30岁，改变世界。”\n\n那时的笔迹，比现在更粗。", "整理行李時，翻出了大一的筆記本。\n\n「十年內，我要成立一家以自己名字命名的公司。三十歲時，我要改變世界。」\n\n那時的字，比現在寫得更粗。"),
         ("이를 악물었다. 일단 이번 분기까지.\n\n책상 달력을 넘기다 알았다. 그 생각이 벌써 세 분기 째 이어지고 있었다.", "咬紧了牙关。先撑过这个季度。\n\n翻台历时才发现，这个念头已经延续到了第三个季度。", "咬緊了牙。至少撐完這一季。\n\n翻桌曆時才發現，抱著同一個念頭，已經是第三個季度了。"),
         ("회의실에서 단둘이 이야기했다. 팀장은 \"당연히 네 기여를 알고 있다\"고 했다.\n\n상황은 바뀌지 않았다. 하지만 다음 번엔 조심할 것이다. 그것만으로도 충분했다.", "在会议室里，两个人单独谈了。组长说：“你的贡献，我当然清楚。”\n\n状况没有改变。但下次他会小心。这就够了。", "在會議室裡，兩個人單獨談了。組長說：「你的貢獻，我當然知道。」\n\n情況沒有改變。但下次他會小心。光是這樣，就夠了。"),
-        ("팀장이 발표했다. 지난달 민준이 야근하며 만든 분석 자료가, 팀장의 언어로 바뀌어서 임원 앞에 올라갔다.\n\n발표 후 임원이 말했다. \"김 팀장, 이번 분석 좋았어요.\"\n\n팀장이 웃었다. 민준 쪽은 안 봤다.", "组长做了汇报。上个月Minjun加班做出的分析资料，被换成组长的话，摆到了高管面前。\n\n汇报结束，高管说：“Kim组长，这次分析不错。”\n\n组长笑了。没有看Minjun。", "組長做了簡報。Minjun 上個月加班做出的分析資料，換成組長的說法，呈到了高階主管面前。\n\n簡報結束後，高階主管說：「Kim 組長，這次分析做得很好。」\n\n組長笑了。沒有看向 Minjun。"),
+        ("팀장이 발표했다. 지난달 민준이 야근하며 만든 분석 자료가, 팀장의 언어로 바뀌어서 임원 앞에 올라갔다.\n\n발표 후 임원이 말했다. \"김 팀장, 이번 분석 좋았어요.\"\n\n팀장이 웃었다. 민준 쪽은 안 봤다.", "组长做了汇报。上个月敏俊加班做出的分析资料，被换成组长的话，摆到了高管面前。\n\n汇报结束，高管说：“金组长，这次分析不错。”\n\n组长笑了。没有看敏俊。", "組長做了簡報。敏俊上個月加班做出的分析資料，換成組長的說法，呈到了高階主管面前。\n\n簡報結束後，高階主管說：「金組長，這次分析做得很好。」\n\n組長笑了。沒有看向敏俊。"),
         ("커피 한 잔 마시면서 이야기를 들었다.\n\n조건이 나쁘지 않았다. 가겠다는 결정은 아니었지만, 선택지가 있다는 것 자체가 다른 무게였다.", "一边喝咖啡，一边听了介绍。\n\n条件不差。并没有决定要去，但有得选这件事本身，就有着不同的分量。", "喝著咖啡，聽了對方的介紹。\n\n條件不差。還不是決定要去，但光是知道有選擇，就有了不一樣的份量。"),
         ("\"한 번 만나보겠습니다.\" (이직 가능성 탐색)", "“那就见个面吧。”（探一探跳槽的可能）", "「我願意見面聊聊。」（探索轉職的可能）"),
         ("모르는 번호로 전화가 왔다. \"안녕하세요, 헤드헌팅 전문 회사 ○○입니다.\"\n\n연봉 15% 인상. 업종은 비슷. 회사 이름이 꽤 알려진 곳이었다.\n\n\"한 번 이야기라도 나눠보시겠어요?\"", "陌生号码打来电话。“您好，这里是专业猎头公司○○。”\n\n年薪上调15%。行业相近。公司名字还挺有名。\n\n“要不要先聊聊？”", "陌生號碼打來了。「您好，我是獵頭公司○○的人員。」\n\n年薪提高15%。產業相近。是一家頗有知名度的公司。\n\n「您願意先聊聊看嗎？」"),
@@ -14311,6 +14261,8 @@ def _investment_work_source_parser_self_test() -> tuple[int, list[str]]:
         nonlocal cases
         cases += 1
         errors = _numeric_errors(source, target) + _untranslated_english_errors(source, target)
+        if category == "source-absent":
+            errors += _cast_name_errors("zh-TW" if "組長" in target else "zh-CN", "", source, target)
         if bool(errors) == expected:
             failures.append(f"investment/work {category} expected {expected}: {source!r} -> {target!r}: {errors}")
 
@@ -15501,8 +15453,8 @@ def _leisure_gambling_parser_self_test() -> tuple[int, list[str]]:
         ("friend_funding_title", "zh-TW", "募得50億韓元投資", True),
         ("friend_funding", "zh-CN", "新闻报道里，出现了朋友的名字。\n\n“初创企业○○，完成五十亿韩元A轮融资”\n\n是同届大学同学，曾一起喝着马格利米酒，说“以后咱们创业吧”的那个朋友。看来，那并不只是酒桌上的话。", True),
         ("friend_funding", "zh-TW", "新聞報導裡出現了朋友的名字。\n\n「新創公司○○完成A輪募資，獲得50億韓元投資」\n\n是大學同學。曾一起喝著馬格利酒，說「有一天來創業吧」的朋友。看來那不只是酒桌上的話。", True),
-        ("last_unmarried", "zh-CN", "朋友聚会里，还没结婚的，只剩Minjun和另一个人。\n\n两人留在韩国路边摊，又点了烧酒。“咱俩不会一直这样下去吧？”笑着说的，却不是玩笑。\n\n看似处境相同，方向却不一样。", True),
-        ("last_unmarried", "zh-TW", "朋友群裡，沒結婚的只剩Minjun和另一個人。\n\n兩人留在韓國路邊攤，又點了燒酒。「我們該不會就這樣，一直剩彼此吧？」笑著說出口，卻不是玩笑。\n\n看似處境相同，方向卻不一樣。", True),
+        ("last_unmarried", "zh-CN", "朋友聚会里，还没结婚的，只剩敏俊和另一个人。\n\n两人留在韩国路边摊，又点了烧酒。“咱俩不会一直这样下去吧？”笑着说的，却不是玩笑。\n\n看似处境相同，方向却不一样。", True),
+        ("last_unmarried", "zh-TW", "朋友群裡，沒結婚的只剩敏俊和另一個人。\n\n兩人留在韓國路邊攤，又點了燒酒。「我們該不會就這樣，一直剩彼此吧？」笑著說出口，卻不是玩笑。\n\n看似處境相同，方向卻不一樣。", True),
         ("tip_bought", "zh-CN", "照着表，买了三号的独赢。三号跑了第二。\n独赢只有第一名才有派彩。就差那么一点。\n想找那位大叔，他已经不在了。", False),
         ("tip_rejected", "zh-TW", "憑直覺選了十一號。最後一名。\n想起那個賣攻略的大叔。不知道沒買到底對不對。", False),
         ("horse_analysis", "zh-TW", "在賽馬資料看板前站了十分鐘。\n騎師體重、最近三場的名次、跑道適性。\n從數據來看，反而是八號更好。\n八號跑進第三名。要是買位置就能派彩了。", False),
@@ -15512,7 +15464,7 @@ def _leisure_gambling_parser_self_test() -> tuple[int, list[str]]:
         ("friend_invitation", "zh-TW", "主動聯絡了。「欸，改天一起吃頓飯吧。」", False),
         ("poker_sip", "zh-CN", "老人点了点头。\n“扑克不是赢过牌的游戏，是赢过人的游戏。”\n\n他喝了一口自动售货机的咖啡。\n“真正的诈唬，是手不抖，心也不动摇。”\n\n只是短短几句话，却有些不一样。", False),
         ("comp_offer", "zh-TW", "待在家裡的{name}，手機短短響了一聲。是先前有人介紹的賭場俱樂部寄來的住宿通知。\n\n「免費提供一夜客房與早餐。歡迎洽詢可入住日期。」\n\n通知上沒寫任何人的名字。即使如此，{name}的手指還是在「免費」兩個字上停住了。\n\n正要回訊息，卻先打開了行事曆。空白的格子裡，先浮現寬敞的床和晚起的早晨。接著想起的，是飯店樓下的牌桌。\n\n螢幕外仍是熟悉的房間。訊息輸入欄的游標閃爍著。", False),
-        ("last_unmarried", "zh-CN", "朋友聚会里，还没结婚的，只剩Minjun和另外一人。\n\n两人留在韩国路边摊，又点了烧酒。“咱俩不会一直这样下去吧？”笑着说的，却不是玩笑。\n\n看似处境相同，方向却不一样。", False),
+        ("last_unmarried", "zh-CN", "朋友聚会里，还没结婚的，只剩敏俊和另外一人。\n\n两人留在韩国路边摊，又点了烧酒。“咱俩不会一直这样下去吧？”笑着说的，却不是玩笑。\n\n看似处境相同，方向却不一样。", False),
     )
     for kind, lang, target, source_probe in normals:
         source = SOURCE_LEISURE_GAMBLING[kind]
@@ -15784,8 +15736,8 @@ def _leisure_gambling_parser_self_test() -> tuple[int, list[str]]:
         ("race_seven", "選了8號馬。喜歡牠的名字。\n\n輸了。\n\n大叔說：「感覺有時候也會中。不過，感覺是累積出來的。」\n似懂非懂。"),
         ("friend_invitation", "主动联系了：“喂，昨天已經一起吃過飯了。”"),
         ("friend_invitation", "主動聯絡了。「欸，昨天已經一起吃過飯了。」"),
-        ("last_unmarried", "朋友聚会里，还没结婚的，只剩Minjun和另外兩個人。\n\n两人留在韩国路边摊，又点了烧酒。“咱俩不会一直这样下去吧？”笑着说的，却不是玩笑。\n\n看似处境相同，方向却不一样。"),
-        ("last_unmarried", "朋友群裡，沒結婚的只剩Minjun和另外兩個人。\n\n兩人留在韓國路邊攤，又點了燒酒。「我們該不會就這樣，一直剩彼此吧？」笑著說出口，卻不是玩笑。\n\n看似處境相同，方向卻不一樣。"),
+        ("last_unmarried", "朋友聚会里，还没结婚的，只剩敏俊和另外兩個人。\n\n两人留在韩国路边摊，又点了烧酒。“咱俩不会一直这样下去吧？”笑着说的，却不是玩笑。\n\n看似处境相同，方向却不一样。"),
+        ("last_unmarried", "朋友群裡，沒結婚的只剩敏俊和另外兩個人。\n\n兩人留在韓國路邊攤，又點了燒酒。「我們該不會就這樣，一直剩彼此吧？」笑著說出口，卻不是玩笑。\n\n看似處境相同，方向卻不一樣。"),
     )
     for kind, target in mutants:
         cases += 1
@@ -15835,30 +15787,25 @@ def _cafe_encounter_parser_self_test() -> tuple[int, list[str]]:
             "{name}脸上发烫。只消一个数字，虚张声势就露了底。"
         ),
         ("phone", "zh-CN", "events:cafe_cb_stole_00:/description"): (
-            "几个月过去了。{name}拼命攒下了一笔本金。\n而那天在咖啡馆偷看到的那个号码——\n却始终没能从脑子里抹去。Manager Kim。010-XXXX。\n"
-            "\n凌晨3点。{name}拿起手机，又放下。\n"
-            "那个入住权——还在吗？打个电话就能知道。"
+            '几个月过去了。{name}拼命攒下了一笔本金。\n而那天在咖啡馆偷看到的那个号码——\n却始终没能从脑子里抹去。金部长。010-XXXX。\n\n凌晨3点。{name}拿起手机，又放下。\n那个入住权——还在吗？打个电话就能知道。'
         ),
         ("rings_result", "zh-CN", "events:cafe_cb_stole_00:/choices/0/result_text"): (
             "回铃音响了三声，心也跟着跳。"
         ),
         ("rings_offer", "zh-CN", "events:cafe_cb_stole_call:/description"): (
-            "三声回铃音。“喂。”\nManager Kim不记得{name}。{name}找了个说法。\n“我就是之前在咖啡馆……听人介绍过入住权的那个人。”\n\n"
-            "短暂的沉默。随后，声音柔和了起来。\n“啊，那个啊。还剩一个名额。不过溢价涨了。\n"
-            "现在是7千万韩元。这一两天就得定下来。怎么样，要参与吗？”"
+            '三声回铃音。“喂。”\n金部长不记得{name}。{name}找了个说法。\n“我就是之前在咖啡馆……听人介绍过入住权的那个人。”\n\n短暂的沉默。随后，声音柔和了起来。\n“啊，那个啊。还剩一个名额。不过溢价涨了。\n'
+            '现在是7千万韩元。这一两天就得定下来。怎么样，要参与吗？”'
         ),
         ("agencies", "zh-CN", "events:cafe_cb_stole_call:/choices/0/result_text"): (
             "给两家持牌房产中介打了电话，交叉核对了数字。"
         ),
         ("verify", "zh-CN", "events:cafe_cb_stole_verify:/description"): (
-            "{name}一连查了三天。产权登记簿副本、房产论坛、新闻。\n只有一半是真的——再开发是真的，也确实定下来了。\n"
-            "可Manager Kim根本不是什么组合成员，只是个掮客，\n7千万韩元里，有2千万韩元是以他的“辛苦费”为名抬上去的虚价。\n\n"
-            "真实的机会，被贴上了虚假的价签。"
+            '{name}一连查了三天。产权登记簿副本、房产论坛、新闻。\n只有一半是真的——再开发是真的，也确实定下来了。\n可金部长根本不是什么组合成员，只是个掮客，\n7千万韩元里，有2千万韩元是以他的“辛苦费”为名抬上去的虚价。\n\n'
+            '真实的机会，被贴上了虚假的价签。'
         ),
         ("smart", "zh-CN", "events:cafe_cb_stole_smart:/description"): (
-            "{name}把产权登记资料递到Manager Kim面前。\n“这2千万韩元是虚价吧。5千万韩元成交。不然就举报。”\n"
-            "Manager Kim脸色一僵，随后不情愿地点了点头。\n“……还挺会看项目。行，5千万韩元。”\n\n"
-            "查清底细的人，才有资格砍价。{name}已经走到以实价入场的门槛前。"
+            '{name}把产权登记资料递到金部长面前。\n“这2千万韩元是虚价吧。5千万韩元成交。不然就举报。”\n金部长脸色一僵，随后不情愿地点了点头。\n“……还挺会看项目。行，5千万韩元。”\n\n'
+            '查清底细的人，才有资格砍价。{name}已经走到以实价入场的门槛前。'
         ),
         ("drunk", "zh-CN", "events:rare_drunk_wisdom:/description"): (
             "夜班快结束时，一个四十多岁的醉汉走了进来。\n\n买了一罐啤酒，以为他要走，却站在了收银台前。\n\n"
@@ -15939,30 +15886,26 @@ def _cafe_encounter_parser_self_test() -> tuple[int, list[str]]:
             "{name}的臉燙了起來。光是一個數字，就讓裝出來的底氣露了餡。"
         ),
         ("phone", "zh-TW", "events:cafe_cb_stole_00:/description"): (
-            "幾個月過去了。{name}拚命存下了第一筆本錢。\n而那天——在咖啡館偷看到的那個號碼，\n始終沒有從腦中消失。Manager Kim。010-XXXX。\n"
-            "\n凌晨三點。{name}拿起手機，又放下。\n"
-            "那個入住權——還在嗎？打一通電話就能知道。"
+            '幾個月過去了。{name}拚命存下了第一筆本錢。\n而那天——在咖啡館偷看到的那個號碼，\n始終沒有從腦中消失。金部長。010-XXXX。\n\n凌晨三點。{name}拿起手機，又放下。\n'
+            '那個入住權——還在嗎？打一通電話就能知道。'
         ),
         ("rings_result", "zh-TW", "events:cafe_cb_stole_00:/choices/0/result_text"): (
             "回鈴聲響了三次。心臟也跟著跳。"
         ),
         ("rings_offer", "zh-TW", "events:cafe_cb_stole_call:/description"): (
-            "回鈴聲響了三次。「喂。」\nManager Kim不記得{name}。{name}編了個說法。\n「之前在咖啡館……您跟我介紹過入住權的事。」\n\n"
-            "短暫的沉默。接著，對方的聲音柔和了下來。\n「喔喔，那個。還有一個名額。不過溢價漲了。\n"
-            "現在7千萬韓元。這一兩天就得決定。怎樣，要進來嗎？」"
+            '回鈴聲響了三次。「喂。」\n金部長不記得{name}。{name}編了個說法。\n「之前在咖啡館……您跟我介紹過入住權的事。」\n\n短暫的沉默。接著，對方的聲音柔和了下來。\n「喔喔，那個。還有一個名額。不過溢價漲了。\n'
+            '現在7千萬韓元。這一兩天就得決定。怎樣，要進來嗎？」'
         ),
         ("agencies", "zh-TW", "events:cafe_cb_stole_call:/choices/0/result_text"): (
             "打給了兩家房仲業者，交叉核對那些數字。"
         ),
         ("verify", "zh-TW", "events:cafe_cb_stole_verify:/description"): (
-            "{name}花了三天埋頭查證。登記謄本、房地產網路社群、新聞。\n話只有一半是真的——重建案是真的，也確實已經定案。\n"
-            "可是Manager Kim既不是組合成員，也不是什麼別的人物，只是個掮客，\n7千萬韓元裡，有2千萬是他冠上「辛苦費」灌出來的水分。\n\n"
-            "真正的機會，上面卻貼了張假的價目表。"
+            '{name}花了三天埋頭查證。登記謄本、房地產網路社群、新聞。\n話只有一半是真的——重建案是真的，也確實已經定案。\n可是金部長既不是組合成員，也不是什麼別的人物，只是個掮客，\n'
+            '7千萬韓元裡，有2千萬是他冠上「辛苦費」灌出來的水分。\n\n真正的機會，上面卻貼了張假的價目表。'
         ),
         ("smart", "zh-TW", "events:cafe_cb_stole_smart:/description"): (
-            "{name}把登記資料推到Manager Kim面前。\n「2千萬韓元是灌水吧。5千萬韓元成交。不然就檢舉。」\n"
-            "Manager Kim的表情扭曲了一下，接著不情願地點頭。\n「……還懂得看標的嘛。好，5千萬韓元。」\n\n"
-            "查證過的人，才有本事砍價。{name}已經來到以合理價格進場的門檻前。"
+            '{name}把登記資料推到金部長面前。\n「2千萬韓元是灌水吧。5千萬韓元成交。不然就檢舉。」\n金部長的表情扭曲了一下，接著不情願地點頭。\n「……還懂得看標的嘛。好，5千萬韓元。」\n\n'
+            '查證過的人，才有本事砍價。{name}已經來到以合理價格進場的門檻前。'
         ),
         ("drunk", "zh-TW", "events:rare_drunk_wisdom:/description"): (
             "大夜班快結束時，一個喝醉的四十多歲男人走進來。\n\n以為他買了一罐啤酒就要走，結果他站在櫃檯前不動。\n\n"
@@ -16768,7 +16711,7 @@ def _butterfly_chain_parser_self_test() -> tuple[int, list[str]]:
         ["contact","zh-TW","events:butterfly_old_contact:/choices/0/result_text","「嗯，記得。你過得好嗎？」\n\n每個月聯絡一兩次。\n對方正在創辦室內裝修公司。\n\n只是聊些平凡的日常。但不知為什麼，偶爾會想見對方。\n在首爾，又有一個舊聯絡人重新有了往來。","「嗯，記得。你過得好嗎？」\n\n每月會聯絡一兩次。\n對方正在創辦室內裝修公司。\n\n只是聊些平凡的日常。但不知為什麼，偶爾會想見對方。\n在首爾，又有一個舊聯絡人重新有了往來。",[["每個月","每兩個月"],["一兩次","兩三次"],["一兩次","一兩年"],["每個月聯絡","每個月並未聯絡"],["一兩次","一兩次/月/年"]],["한 달에","두 달에"],["counter quantity missing/changed: expected (duration_month, 2), target candidates=[]"]],
         ["toeic_honest","zh-TW","events:butterfly_resume_lie:/choices/0/result_text","填了745，送出。\n\n進到了面試。面試官看了TOEIC分數，說「有點低呢」。\n{name}回答：「我還在準備。」\n\n不知道有沒有錄取。但沒有說謊。","填了745，送出。\n\n進到了面試。面試官看了TOEIC測驗分數，說「有點低呢」。\n{name}回答：「我還在準備。」\n\n不知道有沒有錄取。但沒有說謊。",[["TOEIC","TOEICX"],["TOEIC","TOEIС"],["TOEIC","TOEIC TOEIC"],["745","746"],["TOEIC","xTOEIC"]],["토익","토플"],["untranslated English token remains: 'TOEIC'"]],
         ["toeic_application","zh-TW","events:butterfly_resume_lie:/description","填求職申請表時，停了下來。\n\n證照欄。填了TOEIC 900分。\n\n實際分數是745。\n\n再過2個小時就截止了。來不及重考。","填求職申請表時，停了下來。\n\n證照欄。填了TOEIC測驗 900分。\n\n實際分數是745。\n\n再過2個小時就截止了。來不及重考。",[["TOEIC","TOEICX"],["TOEIC","TOEIС"],["TOEIC","TOEIC TOEIC"],["900","901"],["TOEIC","xTOEIC"]],["토익","토플"],["untranslated English token remains: 'TOEIC'"]],
-        ["label","zh-TW","events:chain_banchan_reunion:/choices/0/result_text","她擺擺手。\n「那有什麼。買點小菜回去吧，算你便宜一點。」\n\n買了煎蛋捲和炒小魚乾。她只收了一半的錢。\n\n之後，每個星期都會去一次。\n第三次拿回來的小菜盒蓋上，用黑色油性筆寫著『Kim Minjun』。","她擺擺手。\n「那有什麼。買點小菜回去吧，算你便宜一點。」\n\n買了煎蛋捲和炒小魚乾。她只收了一半的錢。\n\n之後，每個星期都會去一次。\n第三次拿回來的小菜盒蓋上，用黑色油性筆寫著「Kim Minjun」。",[["Kim Minjun","Kim Minjun（金敏俊）"],["Kim Minjun","金敏俊（Kim Minjun）"],["Kim Minjun","Kim Daeun"],["Kim Minjun","Kim Minjun Kim Minjun"],["Kim Minjun","Kim MinjunX"]],["김민준","김다은"],["cast name '김다은' must retain Romanized form 'Kim Daeun'; an invented Han-character-only name is not canonical","cast name '다은' must retain Romanized form 'Daeun'; an invented Han-character-only name is not canonical"]],
+        ["label","zh-TW","events:chain_banchan_reunion:/choices/0/result_text","她擺擺手。\n「那有什麼。買點小菜回去吧，算你便宜一點。」\n\n買了煎蛋捲和炒小魚乾。她只收了一半的錢。\n\n之後，每個星期都會去一次。\n第三次拿回來的小菜盒蓋上，用黑色油性筆寫著『金敏俊』。","她擺擺手。\n「那有什麼。買點小菜回去吧，算你便宜一點。」\n\n買了煎蛋捲和炒小魚乾。她只收了一半的錢。\n\n之後，每個星期都會去一次。\n第三次拿回來的小菜盒蓋上，用黑色油性筆寫著「金敏俊」。",[["金敏俊","Kim Minjun（金敏俊）"],["金敏俊","金敏俊（Kim Minjun）"],["金敏俊","金多恩"],["金敏俊","Kim Minjun Kim Minjun"],["金敏俊","Kim MinjunX"]],["김민준","김다은"],["cast name '김다은' must use '金多恩'","cast name '다은' must use '多恩'"]],
         ["phone","zh-TW","events:chain_envelope_guilt:/description","去便利商店上班的路上。玻璃門貼著一張A4紙。\n\n『請問有人上個星期見過一個黑色信封嗎？\n那是我母親的手術費。會給謝禮。\n聯絡電話：010-XXXX-XXXX』\n\n{name}在那前面站了很久。\n\n那個信封，此刻就在考試院的抽屜裡。","去便利商店上班的路上。玻璃門貼著一張A4紙。\n\n『請問有人上個星期見過一個黑色信封嗎？\n那是我母親的手術費。會給謝禮。\n聯絡電話： 010-XXXX-XXXX』\n\n{name}在那前面站了很久。\n\n那個信封，此刻就在考試院的抽屜裡。",[["010-XXXX-XXXX","011-XXXX-XXXX"],["010-XXXX-XXXX","010-XXX-XXXX"],["010-XXXX-XXXX","010-XXXX-XXXX 010-XXXX-XXXX"],["010-XXXX-XXXX","010--XXXX-XXXX"],["010-XXXX-XXXX","x010-XXXX-XXXX"]],["010-XXXX-XXXX","011-XXXX-XXXX"],["non-money number sequence changed: ['4', '11'] != ['4', '10']","untranslated English token remains: 'XXXX-XXXX'"]],
         ["confirmation","zh-TW","events:chain_exec_meal:/choices/0/result_text","{name}先在回覆欄填上有空的時間。\n「謝謝您。這個星期六白天的話，我可以。」\n\n過了一會兒，新訊息來了。\n「那就星期六12點30分，在江南○○韓式定食餐廳見吧。」\n\n{name}重新確認日期和地址後，傳了回覆。\n「好的，到時見。」\n直到雙方都確認過，才把約定填進行事曆。","{name}先在回覆欄填上有空的時間。\n「謝謝您。這個星期六白天的話，我可以。」\n\n過了一會兒，新訊息來了。\n「那就星期六12點30分，在江南○○韓式定食餐廳見吧。」\n\n{name}重新確認日期和地址後，傳了回覆。\n「好的，到時見。」\n直到兩人都確認過，才把約定填進行事曆。",[["雙方","單方"],["雙方","三方"],["都確認","都還未確認"],["雙方都","雙方的朋友都"],["12","13"]],["두 사람의","세 사람의"],["counter quantity missing/changed: expected (entity, 3), target candidates=[]"]],
         ["invitation","zh-TW","events:chain_exec_meal:/description","把皮夾交給站務室後的第八個星期。一個沒存過的號碼傳來簡訊。\n\n「上次真是謝謝您。可以請您吃頓飯嗎？」\n\n訊息下方的回覆欄還空著。對方只提出了一次吃飯的邀請。日期和地點都還沒定。","把皮夾交給站務室後的第八週。一個沒存過的號碼傳來簡訊。\n\n「上次真是謝謝您。可以請您吃頓飯嗎？」\n\n訊息下方的回覆欄還空著。對方只提出了一次吃飯的邀請。日期和地點都還沒定。",[["第八個星期","第七個星期"],["吃頓飯","吃三頓飯"],["可以請您吃頓飯嗎","已經請您吃頓飯了"],["第八個星期","第八年"],["吃頓飯","吃頓飯/天"]],["여덟 주째","아홉 주째"],["counter quantity missing/changed: expected (week, 9), target candidates=[]","unmatched target entity quantity invented: 8"]],
@@ -17615,6 +17558,33 @@ def _amb_scenario_tw_self_test() -> tuple[int, list[str]]:
     return cases, failures
 
 
+# Historical numeric/role fixtures have pinned digests and byte offsets. Apply
+# the approved display change AFTER reconstructing each mutation. This map is
+# independent of the runtime dictionary; validate_text never rewrites a target.
+def _legacy_fixture_names(lang: str, value: str) -> str:
+    if lang not in LANGUAGES:
+        return value
+    tw = lang == "zh-TW"
+    pairs = {
+        "HanPD 建设": "韩PD建设", "HanPD 建設": "韓PD建設",
+        "Kim Minjun": "金敏俊", "Kim Daeun": "金多恩", "Im Sangchul": "林相哲",
+        "Han Jiyeon": "韓智妍" if tw else "韩智妍", "Choi Jaehyuk": "崔宰赫",
+        "Park Sangjin": "朴相鎮" if tw else "朴相镇",
+        "Kang Hyunsu": "姜賢秀" if tw else "姜贤秀", "Lee Minseo": "李敏瑞",
+        "Park Minho": "朴珉浩", "Lee Suhyeon": "李秀賢" if tw else "李秀贤",
+        "Lee Suhyun": "李秀賢" if tw else "李秀贤", "Kim Junghun": "金正勳" if tw else "金正勋",
+        "Kim Jeonghun": "金正勳" if tw else "金正勋",
+        "Minjun": "敏俊", "Daeun": "多恩", "Hyunsu": "賢秀" if tw else "贤秀",
+        "Jiyeon": "智妍", "Jaehyuk": "宰赫", "Sangchul": "相哲",
+        "Minseo": "敏瑞", "Jaehyun": "在賢" if tw else "在贤", "Mingi": "敏基",
+        "Choi": "崔", "Im": "林", "Kim": "金", "Han": "韓" if tw else "韩",
+    }
+    pattern = r"(?<![a-zA-Z])(?:" + "|".join(pairs) + r")(?![a-zA-Z])"
+    value = re.sub(pattern, lambda m: "\x02" + pairs[m[0]] + "\x03", value)
+    value = re.sub(r"(?<=[一-鿿，。！？、“「]) +\x02|\x03 +(?=[一-鿿，。！？、”」])", "", value)
+    return value.replace("\x02", "").replace("\x03", "")
+
+
 def _callback_shadow_parser_self_test() -> tuple[int, list[str]]:
     """The immutable pre-code 184 controls; no private files at CI runtime."""
     bases = [
@@ -17839,6 +17809,9 @@ def _callback_shadow_parser_self_test() -> tuple[int, list[str]]:
         kind, locale, ident, raw_target = bases[index]
         source = edit(SOURCE_CALLBACK_SHADOW[kind], source_patch)
         target = edit(raw_target, target_patch)
+        # Preserve the old negative against an unlicensed literal surname.
+        if category != "source_off":
+            target = _legacy_fixture_names(locale, target)
         observed = validate_text(locale, ident, source, target)
         if category == "source_off":
             if _callback_shadow_kind(source) is not None or observed != old_errors:
@@ -17885,6 +17858,9 @@ def _callback_shadow_exposed_self_test() -> tuple[int, list[str]]:
         kind, locale, ident, raw_target = bases[index]
         source = edit(SOURCE_CALLBACK_SHADOW[kind], source_patch)
         target = edit(raw_target, target_patch)
+        # Preserve the old negative against an unlicensed literal surname.
+        if category != "source_off":
+            target = _legacy_fixture_names(locale, target)
         observed = validate_text(locale, ident, source, target)
         if category == "source_off":
             if _callback_shadow_kind(source) is not None or observed != old_errors:
@@ -17957,7 +17933,7 @@ def _amb_specialization_self_test() -> tuple[int, list[str]]:
         ), (
             "대학 동기 재현이 찾아왔다.\n\"야, 나 지금 창업 중이거든. 공동창업자 한 명이 필요한데 — 너 딱이야.\"\n지분 10%, 스톡옵션, 그리고 지금"
             "은 작은 월급.\n\n재현은 열정적이었다. 아이디어도 나쁘지 않았다.\n근데 성공 확률을 어떻게 아는가. "
-        ), ["untranslated English token remains: 'Jaehyun'"]),
+        ), ["Romanized cast name in Chinese translation", "untranslated English token remains: 'Jaehyun'"]),
         ("invite", "zh-CN", "0:source_changed", "source_off",
         (
             "大学同届的Jaehyun找来了。\n“喂，我正在创业。需要一名联合创始人——你正合适。”\n10%的股权、股票期权，还有眼下不多的月薪。\n\nJaehyun干劲十足。"
@@ -17965,7 +17941,7 @@ def _amb_specialization_self_test() -> tuple[int, list[str]]:
         ), (
             "대학 동기 재혁이 찾아왔다.\n\"야, 나 지금 창업 중이거든. 공동창업자 한 명이 필요한데 — 너 딱이야.\"\n지분 10%, 스톡옵션, 그리고 지금"
             "은 작은 월급.\n\n재현은 열정적이었다. 아이디어도 나쁘지 않았다.\n근데 성공 확률을 어떻게 아는가."
-        ), ["cast name '재혁' must retain Romanized form 'Jaehyuk'; an invented Han-character-only name is not canonical","untranslated English token remains: 'Jaehyun'"]),
+        ), ["Romanized cast name in Chinese translation", "cast name '재혁' must use '宰赫'", "untranslated English token remains: 'Jaehyun'"]),
         ("invite", "zh-TW", "1:actual", "actual",
         (
             "同屆大學同學Jaehyun找上門來。\n「欸，我最近在創業。需要一個共同創辦人——你最適合了。」\n10%的股權、股票選擇權，還有目前不多的月薪。\n\nJaehyun"
@@ -18023,7 +17999,7 @@ def _amb_specialization_self_test() -> tuple[int, list[str]]:
         ), (
             "대학 동기 재현이 찾아왔다.\n\"야, 나 지금 창업 중이거든. 공동창업자 한 명이 필요한데 — 너 딱이야.\"\n지분 10%, 스톡옵션, 그리고 지금"
             "은 작은 월급.\n\n재현은 열정적이었다. 아이디어도 나쁘지 않았다.\n근데 성공 확률을 어떻게 아는가. "
-        ), ["untranslated English token remains: 'Jaehyun'"]),
+        ), ["Romanized cast name in Chinese translation", "untranslated English token remains: 'Jaehyun'"]),
         ("invite", "zh-TW", "1:source_changed", "source_off",
         (
             "同屆大學同學Jaehyun找上門來。\n「欸，我最近在創業。需要一個共同創辦人——你最適合了。」\n10%的股權、股票選擇權，還有目前不多的月薪。\n\nJaehyun"
@@ -18031,7 +18007,7 @@ def _amb_specialization_self_test() -> tuple[int, list[str]]:
         ), (
             "대학 동기 재혁이 찾아왔다.\n\"야, 나 지금 창업 중이거든. 공동창업자 한 명이 필요한데 — 너 딱이야.\"\n지분 10%, 스톡옵션, 그리고 지금"
             "은 작은 월급.\n\n재현은 열정적이었다. 아이디어도 나쁘지 않았다.\n근데 성공 확률을 어떻게 아는가."
-        ), ["cast name '재혁' must retain Romanized form 'Jaehyuk'; an invented Han-character-only name is not canonical","untranslated English token remains: 'Jaehyun'"]),
+        ), ["Romanized cast name in Chinese translation", "cast name '재혁' must use '宰赫'", "untranslated English token remains: 'Jaehyun'"]),
         ("declined", "zh-CN", "2:actual", "actual",
         (
             "Jaehyun虽然遗憾，但也理解。“什么时候改了主意，随时告诉我。”\n{name}决定走自己的路。\nJaehyun的创业公司后来怎么样了——以后会知道的。"
@@ -18079,14 +18055,14 @@ def _amb_specialization_self_test() -> tuple[int, list[str]]:
         ), (
             "재현은 아쉬워했지만 이해했다. \"언제든 생각 바뀌면 말해.\"\n{name}은 자기 길을 걷기로 했다.\n재현의 스타트업이 어떻게 됐는지는 — 나중에"
             " 알게 될 것이다. "
-        ), ["untranslated English token remains: 'Jaehyun'"]),
+        ), ["Romanized cast name in Chinese translation", "untranslated English token remains: 'Jaehyun'"]),
         ("declined", "zh-CN", "2:source_changed", "source_off",
         (
             "Jaehyun虽然遗憾，但也理解。“什么时候改了主意，随时告诉我。”\n{name}决定走自己的路。\nJaehyun的创业公司后来怎么样了——以后会知道的。"
         ), (
             "재혁은 아쉬워했지만 이해했다. \"언제든 생각 바뀌면 말해.\"\n{name}은 자기 길을 걷기로 했다.\n재현의 스타트업이 어떻게 됐는지는 — 나중에"
             " 알게 될 것이다."
-        ), ["cast name '재혁' must retain Romanized form 'Jaehyuk'; an invented Han-character-only name is not canonical","untranslated English token remains: 'Jaehyun'"]),
+        ), ["Romanized cast name in Chinese translation", "cast name '재혁' must use '宰赫'", "untranslated English token remains: 'Jaehyun'"]),
         ("declined", "zh-TW", "3:actual", "actual",
         (
             "Jaehyun雖然遺憾，但也理解。「隨時改變心意都可以跟我說。」\n{name}決定走自己的路。\nJaehyun的新創公司後來怎麼了——以後才會知道。"
@@ -18134,14 +18110,14 @@ def _amb_specialization_self_test() -> tuple[int, list[str]]:
         ), (
             "재현은 아쉬워했지만 이해했다. \"언제든 생각 바뀌면 말해.\"\n{name}은 자기 길을 걷기로 했다.\n재현의 스타트업이 어떻게 됐는지는 — 나중에"
             " 알게 될 것이다. "
-        ), ["untranslated English token remains: 'Jaehyun'"]),
+        ), ["Romanized cast name in Chinese translation", "untranslated English token remains: 'Jaehyun'"]),
         ("declined", "zh-TW", "3:source_changed", "source_off",
         (
             "Jaehyun雖然遺憾，但也理解。「隨時改變心意都可以跟我說。」\n{name}決定走自己的路。\nJaehyun的新創公司後來怎麼了——以後才會知道。"
         ), (
             "재혁은 아쉬워했지만 이해했다. \"언제든 생각 바뀌면 말해.\"\n{name}은 자기 길을 걷기로 했다.\n재현의 스타트업이 어떻게 됐는지는 — 나중에"
             " 알게 될 것이다."
-        ), ["cast name '재혁' must retain Romanized form 'Jaehyuk'; an invented Han-character-only name is not canonical","untranslated English token remains: 'Jaehyun'"]),
+        ), ["Romanized cast name in Chinese translation", "cast name '재혁' must use '宰赫'", "untranslated English token remains: 'Jaehyun'"]),
         ("career", "zh-CN", "4:actual", "actual",
         (
             "工作一年多之后，办公室里那些原本看不见的路，开始显露出来。加班做出的报告，只要数据漂亮，就能送上高管会议；在聚餐时被提起名字的人，会先被叫去参与下一个项目。\n\n"
@@ -18596,6 +18572,12 @@ def _amb_specialization_self_test() -> tuple[int, list[str]]:
         controls.append(dict(id=ids[kind], locale=locale, source=source,
                              label=label, category=category, target=target,
                              expect=expectation))
+        # Keep the original input digest. Adapt the historical name examples
+        # only after recording them, and test the literal Latin negatives as is.
+        if category != "source_off":
+            if "invented_han_name" in label:
+                target = target.replace("在贤", "宰贤").replace("在賢", "宰賢")
+            target = _legacy_fixture_names(locale, target)
         errors = validate_text(locale, ids[kind], source, target)
         if category == "source_off":
             ok = _amb_specialization_kind(source) is None and errors == baseline
@@ -20506,6 +20488,7 @@ def _next_life_parser_self_test() -> tuple[int, list[str]]:
         target = normal[:start] + replacement + normal[end:]
         controls.append(dict(kind=kind, locale=locale, key=key, category=category,
                              expected=expected, source=source, target=target))
+        target = _legacy_fixture_names(locale, target)
         errors = _numeric_errors(source, target)
         if category == "source_off":
             valid = _next_life_slots(source, target) == ([], [], [])
@@ -20677,6 +20660,7 @@ def _next_life_exposed_self_test() -> tuple[int, list[str]]:
         failures.append("next-life exposed20 immutable input/expectation changed")
     for c in controls:
         source, target = c["source"], c["target"]
+        target = _legacy_fixture_names(c["locale"], target)
         _, _, typed = _next_life_slots(source, target)
         errors = validate_text(c["locale"], c["leaf_id"], source, target)
         if c["expected"] == "pass":
@@ -21040,6 +21024,7 @@ def _early_connections_self_test() -> tuple[int, list[str]]:
     if checksum != "bb833640fabba77fdf58ec809637ef62928c7af366ecd60c7b313664f59a2022":
         errors.append("early-connection immutable85 input/expectation changed")
     for cid, source, target, locale, leaf_id, category in controls:
+        target = _legacy_fixture_names(locale, target)
         ss, ts, typed = _early_connections_slots(source, target)
         latin, latin_errors = _early_connections_latin(source, target)
         typed += latin_errors
@@ -21227,6 +21212,7 @@ def _early_connections_exposed_self_test() -> tuple[int, list[str]]:
     if checksum != "f6e6d9ec911733ef99d192b8a272a1dbd0a96e560cde3b1556167cad5a87cfb9" or len(controls) != 36:
         failures.append("early-connection exposed36 immutable input/expectation mismatch")
     for case_id, source, target, locale, leaf_id, expected in controls:
+        target = _legacy_fixture_names(locale, target)
         ss, ts, typed = _early_connections_slots(source, target)
         latin_target, latin_errors = _early_connections_latin(source, target)
         typed += latin_errors
@@ -21266,6 +21252,7 @@ def _early_connections_refund_literal_self_test() -> tuple[int, list[str]]:
     if checksum != "5a47cceabd67e56d97b9a91aa5abad8f8d9315fc369f2cc37810a1251782328d" or len(controls) != 2:
         failures.append("early-connection refund literal2 input/expectation mismatch")
     for case_id, src, target, loc, lid, expected in controls:
+        target = _legacy_fixture_names(loc, target)
         _, _, typed = _early_connections_slots(src, target)
         errors = validate_text(loc, lid, src, target)
         okay = not typed and not errors if expected == "accept" else bool(typed and errors)
@@ -21319,6 +21306,7 @@ def _early_connections_channel_self_test() -> tuple[int, list[str]]:
     if checksum != "ee5043efe76d9135e0ddc98e24cc2cb67288dbdf3e99feeec5e46edc58b8d58f" or len(controls) != 12:
         failures.append("early-connection channel12 input/expectation mismatch")
     for case_id, source, target, locale, leaf_id, expected in controls:
+        target = _legacy_fixture_names(locale, target)
         _, _, typed = _early_connections_slots(source, target)
         errors = validate_text(locale, leaf_id, source, target)
         okay = not typed and not errors if expected == "accept" else bool(typed and errors)
@@ -22125,9 +22113,9 @@ def run_self_test(
     kept_summary = "임상철에게서 아버지 빚을 되찾았다. 강남과 가족, 둘 다 지켰다."
     for lang, subscriber, kept, won, people in (
         ("zh-CN", "订阅者超过100万的那天，比江南更广阔的世界打开了。",
-         "从 Im Sangchul 那里追回了父亲那笔债的钱。江南和家人，都守住了。", "韩元", "两个人"),
+         "从林相哲那里追回了父亲那笔债的钱。江南和家人，都守住了。", "韩元", "两个人"),
         ("zh-TW", "訂閱人數突破100萬的那天，比江南更寬廣的世界展開了。",
-         "從 Im Sangchul 手中追回了父親那筆債的錢。江南和家人，兩者都守住了。", "韓元", "兩個人"),
+         "從林相哲手中追回了父親那筆債的錢。江南和家人，兩者都守住了。", "韓元", "兩個人"),
     ):
         large = "万" if lang == "zh-CN" else "萬"
         both = "都守住了" if lang == "zh-CN" else "兩者都守住了"
@@ -22182,18 +22170,18 @@ def run_self_test(
         ("app-fused-prefix", "zh-CN", "앱을 닫았다.", "关掉 ETFApp。", "untranslated English token"),
         ("app-source-substring", "zh-CN", "앱솔루트의 종이를 닫았다.", "关掉 App。", "untranslated English token"),
         ("taeho-fused-token", "zh-TW", "태호를 차단했다.", "封鎖了 TaehoETF。", "untranslated English token"),
-        ("sangjin-fused-token", "zh-CN", "박상진의 이름.", "Park SangjinETF的名字。", "untranslated English"),
+        ("sangjin-fused-token", "zh-CN", "박상진의 이름.", "朴 SangjinETF的名字。", "untranslated English"),
         ("shares-document-after-etf", "zh-CN", "첫 매수는 ETF 한 주였다.", "第一次买入 ETF 文件一份，放在桌上。", "counter quantity missing/changed"),
         ("shares-reference-without-unit", "zh-TW", "첫 매수는 ETF 한 주였다.", "第一次買進 ETF 文件，那一份，放在桌上。", "counter quantity missing/changed"),
         ("shares-reference-wrong-count", "zh-CN", "첫 매수는 ETF 한 주였다.\n그 한 주가 씨앗이었다.", "第一次买入一份 ETF。\n那两份，是种子。", "counter quantity missing/changed"),
         ("shares-etf-waiting-week", "zh-TW", "ETF 한 주를 기다렸다.", "等候一股 ETF。", "counter quantity missing/changed"),
         ("never-not-future-cn", "zh-CN", "한 번도 찍히지 않은 숫자.", "从未来收到的数字。", "counter quantity missing/changed"),
         ("never-not-future-tw", "zh-TW", "한 번도 찍히지 않은 숫자.", "從未來收到的數字。", "counter quantity missing/changed"),
-        ("sangjin-single-alias", "zh-TW", "박상진의 이름.", "Park Sangjin（朴）的名字。", "unapproved Han-character alias"),
-        ("sangjin-single-alias-before", "zh-CN", "박상진의 이름.", "（朴）Park Sangjin的名字。", "unapproved Han-character alias"),
-        ("taeho-single-alias", "zh-CN", "태호를 차단했다.", "拉黑了 Taeho（泰）。", "unapproved Han-character alias"),
-        ("taeho-single-alias-before", "zh-TW", "태호를 차단했다.", "封鎖了（泰）Taeho。", "unapproved Han-character alias"),
-        ("taeho-single-alias-latin-bracket", "zh-CN", "태호를 차단했다.", "拉黑了泰（Taeho）。", "unapproved Han-character alias"),
+        ("sangjin-single-alias", "zh-TW", "박상진의 이름.", "朴相鎮（朴）的名字。", "unapproved Han-character alias"),
+        ("sangjin-single-alias-before", "zh-CN", "박상진의 이름.", "（朴）朴相镇的名字。", "unapproved Han-character alias"),
+        ("taeho-single-alias", "zh-CN", "태호를 차단했다.", "拉黑了泰浩（泰）。", "unapproved Han-character alias"),
+        ("taeho-single-alias-before", "zh-TW", "태호를 차단했다.", "封鎖了（泰）泰浩。", "unapproved Han-character alias"),
+        ("taeho-single-alias-latin-bracket", "zh-CN", "태호를 차단했다.", "拉黑了泰（Taeho）。", "untranslated English token"),
         ("chairs-count", "zh-TW", "비어 있는 의자 세 개.", "兩張空椅子。", "counter quantity missing/changed"),
         ("chairs-unit", "zh-CN", "의자 세 개.", "三人餐桌。", "counter quantity missing/changed"),
         ("table-seats-count", "zh-CN", "네 자리 식탁.", "三人餐桌。", "counter quantity missing/changed"),
@@ -22218,9 +22206,9 @@ def run_self_test(
         ("retirement-age-unit", "zh-CN", "쉰 전에 일을 놓는다.", "50天以前放下工作。", "counter quantity missing/changed"),
         ("retirement-age-no-number", "zh-TW", "쉰 전에 일을 놓는다.", "以後放下工作。", "counter quantity missing/changed"),
         ("taeho-no-source", "zh-CN", "그를 차단했다.", "拉黑了 Taeho。", "untranslated English token"),
-        ("taeho-han-only", "zh-TW", "태호를 차단했다.", "封鎖了泰浩。", "canonical prepared form"),
+        ("taeho-han-only", "zh-TW", "태호를 차단했다.", "封鎖了太浩。", "cast name"),
         ("sangjin-no-source", "zh-CN", "그 이름.", "Park Sangjin 这个名字。", "untranslated English phrase"),
-        ("sangjin-han-alias", "zh-TW", "박상진의 이름.", "Park Sangjin（朴相鎮）的名字。", "unapproved Han-character alias"),
+        ("sangjin-han-alias", "zh-TW", "박상진의 이름.", "朴相鎮（朴相鎮）的名字。", "unapproved Han-character alias"),
         ("app-no-source", "zh-CN", "종이를 닫았다.", "关掉 App。", "untranslated English token"),
         ("app-token-prefix", "zh-TW", "앱을 닫았다.", "關掉 Application。", "untranslated English token"),
         ("bare-large-still-money", "zh-CN", "계약금 100만.", "签约金100万。", "Korean-won values changed"),
@@ -22231,7 +22219,7 @@ def run_self_test(
         ("parents-four", "zh-CN", "두 부모를 모실 방.", "接四位长辈来住的房间。", "counter quantity missing/changed"),
         ("parents-missing", "zh-TW", "두 부모를 모실 방.", "安頓父母的房間。", "counter quantity missing/changed"),
         ("parents-wrong-unit", "zh-CN", "두 부모 방.", "两个房间。", "counter quantity missing/changed"),
-        ("parents-not-people", "zh-TW", "두 사람의 방.", "安頓父親和 Daeun 的母親的房間。", "counter quantity missing/changed"),
+        ("parents-not-people", "zh-TW", "두 사람의 방.", "安頓父親和多恩的母親的房間。", "counter quantity missing/changed"),
         ("concept-three", "zh-CN", "그 둘의 경계는 흐릿했다.", "三者的界线模糊了。", "counter quantity missing/changed"),
         ("concept-missing", "zh-TW", "그 둘의 경계는 흐릿했다.", "界線模糊了。", "counter quantity missing/changed"),
         ("concept-not-people", "zh-CN", "둘은 남았다.", "两者留下了。", "counter quantity missing/changed"),
@@ -22272,16 +22260,16 @@ def run_self_test(
         ("financial-tier-other-number", "zh-TW", "1번과 2번", "第一金融圈和第二金融圈", "counter quantity missing/changed"),
         ("im-without-source", "zh-CN", "그 사람 빚", "那个 Im 先生的债", "untranslated English token"),
         ("im-source-word-boundary", "zh-TW", "담임씨는 왔다.", "Im 先生來了。", "untranslated English token"),
-        ("im-wrong-case", "zh-CN", "그 임씨 빚", "那个 im 先生的债", "Romanized form 'Im'"),
-        ("im-token-prefix", "zh-TW", "그 임씨 빚", "Imitation 的債", "Romanized form 'Im'"),
-        ("im-new-han-name", "zh-CN", "그 임씨 빚", "林先生的债", "Romanized form 'Im'"),
-        ("im-han-alias", "zh-TW", "그 임씨 빚", "Im（林某）的債", "unapproved Han-character alias"),
-        ("im-single-han-alias", "zh-TW", "그 임씨 빚", "與 Im（林）有關的債", "unapproved Han-character alias"),
-        ("im-single-han-alias-before", "zh-CN", "그 임씨 빚", "与（林）Im有关的债", "unapproved Han-character alias"),
-        ("im-single-han-alias-latin-bracket", "zh-TW", "그 임씨 빚", "林（Im）的債", "unapproved Han-character alias"),
-        ("im-single-han-alias-latin-bracket-before", "zh-CN", "그 임씨 빚", "（Im）林的债", "unapproved Han-character alias"),
-        ("im-single-han-alias-square", "zh-TW", "그 임씨 빚", "Im[任]的債", "unapproved Han-character alias"),
-        ("im-single-han-alias-square-before", "zh-CN", "그 임씨 빚", "[任]Im的债", "unapproved Han-character alias"),
+        ("im-wrong-case", "zh-CN", "그 임씨 빚", "那个 im 先生的债", "source surname"),
+        ("im-token-prefix", "zh-TW", "그 임씨 빚", "Imitation 的債", "source surname"),
+        ("im-new-han-name", "zh-CN", "그 임씨 빚", "任先生的债", "source surname"),
+        ("im-han-alias", "zh-TW", "그 임씨 빚", "Im（林某）的債", "untranslated English token"),
+        ("im-single-han-alias", "zh-TW", "그 임씨 빚", "與 Im（林）有關的債", "untranslated English token"),
+        ("im-single-han-alias-before", "zh-CN", "그 임씨 빚", "与（林）Im有关的债", "untranslated English token"),
+        ("im-single-han-alias-latin-bracket", "zh-TW", "그 임씨 빚", "林（Im）的債", "untranslated English token"),
+        ("im-single-han-alias-latin-bracket-before", "zh-CN", "그 임씨 빚", "（Im）林的债", "untranslated English token"),
+        ("im-single-han-alias-square", "zh-TW", "그 임씨 빚", "Im[任]的債", "untranslated English token"),
+        ("im-single-han-alias-square-before", "zh-CN", "그 임씨 빚", "[任]Im的债", "untranslated English token"),
         ("im-single-han-alias-without-source", "zh-TW", "그 사람 빚", "與 Im（林）有關的債", "untranslated English token"),
         ("print-copy-six", "zh-CN", "초판 5만 부.", "首印6万册。", "counter quantity missing/changed"),
         ("print-copy-missing-scale", "zh-TW", "초판 5만 부.", "首刷5本。", "counter quantity missing/changed"),
@@ -22297,9 +22285,9 @@ def run_self_test(
         ("yuan", "zh-CN", "30억원", "30亿元人民币", "relabeled as yen/yuan"),
         ("placeholder", "zh-CN", "{name}의 돈", "他的钱", "placeholder/BBCode"),
         ("newline", "zh-CN", "첫 줄\n둘째 줄", "第一行 第二行", "newline mismatch"),
-        ("invented-name", "zh-CN", "김민준", "金敏俊", "Romanized form"),
-        ("invented-youngsu", "zh-CN", "김영수", "金永洙", "Kim Youngsu"),
-        ("invented-manager-kim", "zh-TW", "김 부장", "金部長", "Manager Kim"),
+        ("invented-name", "zh-CN", "김민준", "Kim Minjun", "Romanized cast name"),
+        ("invented-youngsu", "zh-CN", "김영수", "金永洙", "金英洙"),
+        ("invented-manager-kim", "zh-TW", "김 부장", "Manager Kim", "金部長"),
         ("title", "zh-CN", "강남드림", "江南梦", "GANGNAM DREAM"),
         ("goshiwon", "zh-CN", "고시원", "补习班", "考试院"),
         ("jeonse", "zh-TW", "전세", "月租", "全租"),
@@ -22347,23 +22335,23 @@ def run_self_test(
         ),
         (
             "name-alias-prose", "zh-TW", "김민준이 왔다.",
-            "Kim Minjun（金敏俊）來了。", "unapproved Han-character alias",
+            "Kim Minjun（金敏俊）來了。", "Romanized cast name",
         ),
         (
             "name-alias-spaced", "zh-CN", "김민준이 왔다.",
-            "Kim Minjun 金敏俊来了。", "unapproved Han-character alias",
+            "Kim Minjun 金敏俊来了。", "Romanized cast name",
         ),
         (
             "name-alias-prefix", "zh-CN", "김민준이 왔다.",
-            "金敏俊（Kim Minjun）来了。", "unapproved Han-character alias",
+            "金敏俊（Kim Minjun）来了。", "Romanized cast name",
         ),
         (
             "name-alias-corner", "zh-CN", "김민준이 왔다.",
-            "Kim Minjun【金敏俊】来了。", "unapproved Han-character alias",
+            "Kim Minjun【金敏俊】来了。", "Romanized cast name",
         ),
         (
             "name-alias-corner-prefix", "zh-TW", "김민준이 왔다.",
-            "【金敏俊】Kim Minjun來了。", "unapproved Han-character alias",
+            "【金敏俊】Kim Minjun來了。", "Romanized cast name",
         ),
         (
             "ordinal-month-unit", "zh-CN", "일곱 번째 달",
@@ -22571,19 +22559,19 @@ def run_self_test(
         ),
         (
             "hanpd-source-scope", "zh-CN", "건설사에서 왔다.",
-            "来自HanPD 建设。", "untranslated English token",
+            "来自韩PD建设。", "untranslated English token",
         ),
         (
             "hanpd-similar-source-not-owner", "zh-TW", "한 건설사에서 왔다.",
-            "來自HanPD 建設。", "untranslated English token",
+            "來自韓PD建設。", "untranslated English token",
         ),
         (
             "hanpd-no-extra-english", "zh-CN", "한PD건설에서 왔다.",
-            "来自HanPD 建设，Money。", "untranslated English token",
+            "来自韩PD建设，Money。", "untranslated English token",
         ),
         (
             "hanpd-region-still-locked", "zh-TW", "한PD건설에서 왔다.",
-            "來自HanPD 建设。", "regional script mismatch",
+            "來自韩PD建设。", "regional script mismatch",
         ),
         (
             "shared-qun-does-not-allow-mixed-script", "zh-TW", "한 무리였다.",
@@ -22901,8 +22889,8 @@ def run_self_test(
         failures.append(f"regional script dataset failed integrity check: {exc}")
 
     cases += 1
-    if validate_text("zh-CN", "self-test::roman-name", "김민준", "Kim Minjun"):
-        failures.append("canonical Romanized cast name was rejected")
+    if validate_text("zh-CN", "self-test::han-name", "김민준", "金敏俊"):
+        failures.append("canonical Chinese cast name was rejected")
     cases += 1
     if validate_text("zh-TW", "self-test::title-ok", "강남드림", "GANGNAM DREAM"):
         failures.append("held canonical game title was rejected")
@@ -22915,12 +22903,12 @@ def run_self_test(
     cases += 1
     if validate_text(
         "zh-CN", "self-test::latin-brand", "김민준은 KTX를 탔다.",
-        "Kim Minjun乘坐了KTX。",
+        "金敏俊乘坐了KTX。",
     ):
         failures.append("canonical cast name and one official Latin brand were rejected")
     for lang, target in (
-        ("zh-CN", "Kim Minjun 来了。"),
-        ("zh-TW", "Kim Minjun 來了。"),
+        ("zh-CN", "金敏俊来了。"),
+        ("zh-TW", "金敏俊來了。"),
     ):
         cases += 1
         if validate_text(lang, "self-test::latin-spacing", "김민준이 왔다.", target):
@@ -22982,8 +22970,8 @@ def run_self_test(
         ("zh-CN", "한 번도 찍히지 않은 숫자.", "一次也没有出现的数字。"),
         ("zh-TW", "서른여덟의 아침이었다. 쉰 전에 일을 놓는다.", "38歲的一個早晨。50歲以前放下工作。"),
         ("zh-CN", "서른여덟의 아침이었다. 쉰 전에 일을 놓는다.", "三十八岁的早晨。五十岁以前放下工作。"),
-        ("zh-TW", "박상진의 이름.", "Park Sangjin 的名字。"),
-        ("zh-CN", "태호를 차단했다.", "拉黑了 Taeho。"),
+        ("zh-TW", "박상진의 이름.", "朴相鎮的名字。"),
+        ("zh-CN", "태호를 차단했다.", "拉黑了泰浩。"),
         ("zh-TW", "앱을 닫았다.", "關掉 App。"),
         ("zh-TW", "앱을 닫았다.", "關掉應用程式。"),
         ("zh-CN", "앱을 닫았다.", "关掉软件。"),
@@ -22991,7 +22979,7 @@ def run_self_test(
         ("zh-TW", "방 세 개짜리 집.", "有三間臥室的家。"),
         ("zh-CN", "두 부모를 모실 방.", "接两位长辈来住的房间。"),
         ("zh-TW", "두 부모 방.", "安頓兩位長輩的房間。"),
-        ("zh-TW", "다은. 두 부모 방.", "Daeun。安頓父親和 Daeun 的母親的房間。"),
+        ("zh-TW", "다은. 두 부모 방.", "多恩。安頓父親和多恩的母親的房間。"),
         ("zh-CN", "그 둘의 경계는 흐릿했다.", "两者的界线模糊了。"),
         ("zh-TW", "그 둘의 경계는 흐릿했다.", "兩者的界線模糊了。"),
         ("zh-TW", "등기 한 장.", "一份產權登記文件。"),
@@ -23001,8 +22989,8 @@ def run_self_test(
         ("zh-CN", "30억. 어떤 원화도.", "30亿韩元。每一韩元。"),
         ("zh-TW", "30억. 어떤 원화도.", "30億韓元。每一韓元。"),
         ("zh-TW", "30억. 어떤 원화도.", "30億韓元。任何韓元。"),
-        ("zh-TW", "그 임씨 빚", "與 Im 有關的債"),
-        ("zh-CN", "그 임씨 빚", "Im先生的债"),
+        ("zh-TW", "그 임씨 빚", "與林有關的債"),
+        ("zh-CN", "그 임씨 빚", "林先生的债"),
         ("zh-CN", "한 달에 한 번", "每月一次"),
         ("zh-TW", "한 달에 한 번", "每月一次"),
         ("zh-CN", "한 달에 한 번", "一个月一次"),
@@ -23020,8 +23008,8 @@ def run_self_test(
         ("zh-TW", "두 번째 전화", "第二次打來的電話"),
         ("zh-CN", "1금융과 2금융", "第一金融圈和第二金融圈"),
         ("zh-TW", "1금융과 2금융", "第1金融圈和第2金融圈"),
-        ("zh-CN", "그 임씨 빚", "那个 Im 先生的债"),
-        ("zh-TW", "그 임씨 빚", "那個姓 Im 的人的債"),
+        ("zh-CN", "그 임씨 빚", "那个林先生的债"),
+        ("zh-TW", "그 임씨 빚", "那個姓林的人的債"),
         ("zh-CN", "초판 5만 부.", "首印5万册。"),
         ("zh-TW", "초판 5만 부.", "首刷5萬本。"),
         ("zh-CN", "초판 5만 부.", "首印五万册。"),
@@ -23071,10 +23059,10 @@ def run_self_test(
             "zh-TW", "기다리게 한 사람이 있었다. 첫 주는 비었다. 사람 한 명을 적었다.",
             "有被留下等待的人。第一週空白。寫下一個人。",
         ),
-        ("zh-CN", "한PD건설", "HanPD 建设"),
-        ("zh-TW", "한PD건설", "HanPD 建設"),
-        ("zh-CN", "한PD건설에서 왔다.", "来自HanPD 建设。"),
-        ("zh-TW", "한PD건설에서 왔다.", "來自HanPD 建設。"),
+        ("zh-CN", "한PD건설", "韩PD建设"),
+        ("zh-TW", "한PD건설", "韓PD建設"),
+        ("zh-CN", "한PD건설에서 왔다.", "来自韩PD建设。"),
+        ("zh-TW", "한PD건설에서 왔다.", "來自韓PD建設。"),
         ("zh-CN", "한 무리였다.", "那是一群人。"),
         ("zh-TW", "한 무리였다.", "那是一群人。"),
         ("zh-CN", "둘이 원한 만큼만 했다.", "只办到了两个人想要的规模。"),

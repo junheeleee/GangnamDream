@@ -37,6 +37,7 @@ def run():
     check(sources["hyunsu_year5_call_father_passed"]["choices"][1]["result_text"] == live["quiet_span"],
           "father-passed branch uses the same quiet source identity")
     for kind, locale, target in FIXTURES:
+        target = audit._legacy_fixture_names(locale, target)
         source = live[kind]
         ss, ts, errors = audit._next_life_slots(source, target)
         label = kind + "/" + locale
@@ -99,6 +100,7 @@ def run():
                   and bool(audit._numeric_errors(changed_source, target)), label + "/changed-source-value")
     for locale, targets in LEGACY_TARGETS.items():
         for kind, target in targets.items():
+            target = audit._legacy_fixture_names(locale, target)
             source = audit.SOURCE_NEXT_LIFE[kind]
             check(not audit._numeric_errors(source, target), kind + "/" + locale + "/legacy-preserved")
     for source, target in (("종이가 두 개 있었다.", "有两片纸。"),

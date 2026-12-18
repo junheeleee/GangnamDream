@@ -117,27 +117,27 @@
   },
   {
     "id": "callback_jaehyuk_02b_questioned_echo",
-    "title": "问过Jaehyuk的事",
-    "description": "对Jaehyuk的行为起了疑心，直接问了他，那是一个月前的事。\n今天，Jaehyuk主动找来了。",
+    "title": "问过宰赫的事",
+    "description": "对宰赫的行为起了疑心，直接问了他，那是一个月前的事。\n今天，宰赫主动找来了。",
     "choices": [
       {
         "text": "听听他要说什么",
-        "result_text": "Jaehyuk说：“谢谢你当时直接问了我。”"
+        "result_text": "宰赫说：“谢谢你当时直接问了我。”"
       },
       {
         "text": "先问：“有话要说？”",
-        "result_text": "我问：“有话要说？”\nJaehyuk说：“嗯，是那时候的事。”"
+        "result_text": "我问：“有话要说？”\n宰赫说：“嗯，是那时候的事。”"
       }
     ]
   },
   {
     "id": "callback_jaehyuk_final_break_echo",
-    "title": "与Jaehyuk决裂",
-    "description": "彻底断绝与Jaehyuk的关系，是两个月前的事。\n今天，从共同认识的人那里听说了Jaehyuk的事。",
+    "title": "与宰赫决裂",
+    "description": "彻底断绝与宰赫的关系，是两个月前的事。\n今天，从共同认识的人那里听说了宰赫的事。",
     "choices": [
       {
         "text": "只是听着",
-        "result_text": "听了。\nJaehyuk还是老样子。\n{name}只是点点头，就聊起了别的。"
+        "result_text": "听了。\n宰赫还是老样子。\n{name}只是点点头，就聊起了别的。"
       },
       {
         "text": "说：“别再聊那个人了”",

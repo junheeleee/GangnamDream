@@ -3,15 +3,15 @@
     "ko": "“늦었지만 저 {name}이에요.” 장바구니를 고쳐 든 직원이 웃었다. “김다은이에요.”",
     "en": "“I never introduced myself. I’m {name}.” The clerk shifted her shopping bag. “Kim Daeun.”",
     "ja": "「今さらだけど、僕は{name}です」店員が買い物袋を持ち直した。「キム・ダウンです」",
-    "zh-CN": "“对了，我叫{name}。”店员把菜篮换了只手：“我叫金 Daeun。”",
-    "zh-TW": "「對了，我叫{name}。」店員把菜籃換了隻手：「我叫金 Daeun。」"
+    "zh-CN": "“对了，我叫{name}。”店员把菜篮换了只手：“我叫金多恩。”",
+    "zh-TW": "「對了，我叫{name}。」店員把菜籃換了隻手：「我叫金多恩。」"
   },
   "dinner": {
     "ko": "금요일 일곱 시. 각자 계산하기로 한 가게에서 지연은 자기 몫을 먼저 주문했다. “자, 오늘은 무슨 얘기부터 할까요?”",
     "en": "Friday, seven. At the place where they had agreed to split the bill, Jiyeon ordered for herself. “What shall we talk about first?”",
     "ja": "金曜の七時。割り勘の約束をした店でジヨンは自分の分を頼んだ。「今日は何から話しましょうか」",
-    "zh-CN": "周五七点。在约好各付各的那家店，Jiyeon 先点了自己的那份。“今天从哪儿聊起？”",
-    "zh-TW": "週五七點。在約好各付各的那家店，Jiyeon 先點了自己的那份。「今天從哪裡聊起？」"
+    "zh-CN": "周五七点。在约好各付各的那家店，智妍先点了自己的那份。“今天从哪儿聊起？”",
+    "zh-TW": "週五七點。在約好各付各的那家店，智妍先點了自己的那份。「今天從哪裡聊起？」"
   },
   "lesson": {
     "ko": "“처음엔 작게 해. 잃어도 배울 수 있는 돈으로.” 상철의 말이 떠올랐다.",
@@ -45,8 +45,8 @@
     "ko": "지난 금요일엔 가지 않았다. 이번에는 먼저 시간을 물었다. 지연이 잔을 옆으로 옮겨 자리를 냈다. “오늘은 무슨 얘기를 하고 싶었어요?”",
     "en": "He had stayed away last Friday. This time he asked when she was free. She moved her cup aside. “What did you want to talk about today?”",
     "ja": "先週の金曜は行かなかった。今度は自分から都合を聞いた。ジヨンがカップをよけた。「今日は何を話したかったんですか」",
-    "zh-CN": "上次周五他没去。这次他主动问了时间。Jiyeon 挪开杯子：“今天想聊什么？”",
-    "zh-TW": "上次週五他沒去。這次他主動問了時間。Jiyeon 挪開杯子：「今天想聊什麼？」"
+    "zh-CN": "上次周五他没去。这次他主动问了时间。智妍挪开杯子：“今天想聊什么？”",
+    "zh-TW": "上次週五他沒去。這次他主動問了時間。智妍挪開杯子：「今天想聊什麼？」"
   },
   "keep_friday": {
     "ko": "금요일 약속에 간다",
@@ -66,15 +66,15 @@
     "ko": "유리에 비친 빨간 신호를 보니 부산 예식장 사진 아래 자기가 눌렀던 하트가 생각났다. 다은도 그걸 봤을까.",
     "en": "The red light reflected in the glass reminded him of the little heart he’d tapped under the wedding photo from Busan. Had Daeun seen it too?",
     "ja": "ガラスに映った赤信号を見て、プサンの結婚式の写真の下で押したハートを思い出した。ダウンもあれを見ただろうか。",
-    "zh-CN": "玻璃上映着红灯。他想起自己在那张釜山婚礼照片下点过的红心。Daeun 也看到了吗？",
-    "zh-TW": "玻璃上映著紅燈。他想起自己在那張釜山婚禮照片下點過的愛心。Daeun 也看到了嗎？"
+    "zh-CN": "玻璃上映着红灯。他想起自己在那张釜山婚礼照片下点过的红心。多恩也看到了吗？",
+    "zh-TW": "玻璃上映著紅燈。他想起自己在那張釜山婚禮照片下點過的愛心。多恩也看到了嗎？"
   },
   "busan_closed": {
     "ko": "부산 예식장 사진을 보고 휴대폰을 엎어 놨던 밤이 생각났다. 그렇게 얼른 닫았는데도 다은의 흰 드레스가 아직 눈에 선했다.",
     "en": "He remembered turning his phone face down the night he saw the wedding photos from Busan. He’d closed the app so quickly, yet he could still picture Daeun’s white dress.",
     "ja": "プサンの結婚式の写真を見て、スマホを伏せた夜を思い出した。あんなにすぐアプリを閉じたのに、ダウンの白いドレスが今も目に浮かんだ。",
-    "zh-CN": "他想起那晚看完釜山的婚礼照片，自己就把手机翻了过去。明明那么快就关了应用，Daeun 那件白婚纱却还清清楚楚地浮现在眼前。",
-    "zh-TW": "他想起看完釜山婚禮照片，把手機翻面朝下的那一晚。明明那麼快就關了程式，Daeun 那件白紗卻還清清楚楚地浮現在眼前。"
+    "zh-CN": "他想起那晚看完釜山的婚礼照片，自己就把手机翻了过去。明明那么快就关了应用，多恩那件白婚纱却还清清楚楚地浮现在眼前。",
+    "zh-TW": "他想起看完釜山婚禮照片，把手機翻面朝下的那一晚。明明那麼快就關了程式，多恩那件白紗卻還清清楚楚地浮現在眼前。"
   },
   "stay_home": {
     "ko": "오늘은 집에 있는다",
@@ -290,8 +290,8 @@
     "ko": "“다은 씨, 오늘도 야간이에요?”",
     "en": "“Night shift again, Daeun?”",
     "ja": "「ダウンさん、今日も夜勤ですか」",
-    "zh-CN": "“Daeun，今天又值夜班？”",
-    "zh-TW": "「Daeun，今天又值夜班？」"
+    "zh-CN": "“多恩，今天又值夜班？”",
+    "zh-TW": "「多恩，今天又值夜班？」"
   },
   "shop_reply": {
     "ko": "“참치, 기억나요.” 직원이 비뚤게 끼운 종이를 다시 감았다.",
@@ -304,8 +304,8 @@
     "ko": "“네, {name} 씨. 손 좀 빌릴게요.” 다은이 종이 끝을 내밀었다. 그가 잡아 주자 새 영수증이 반듯하게 나왔다.",
     "en": "“Yeah, {name}. Hold this for me?” Daeun passed him the loose end. This time the receipt came out straight.",
     "ja": "「ええ、{name}さん。ここ持ってもらえます？」ダウンが端を差し出した。今度はレシートがまっすぐ出た。",
-    "zh-CN": "“是啊，{name}。帮我拿一下？”Daeun 递过纸头。他伸手接住，这次小票直直地出来了。",
-    "zh-TW": "「是啊，{name}。幫我拿一下？」Daeun 遞過紙頭。他伸手接住，這回收據筆直地印了出來。"
+    "zh-CN": "“是啊，{name}。帮我拿一下？”多恩递过纸头。他伸手接住，这次小票直直地出来了。",
+    "zh-TW": "「是啊，{name}。幫我拿一下？」多恩遞過紙頭。他伸手接住，這回收據筆直地印了出來。"
   },
   "introduce_self": {
     "ko": "“저는 {name}이에요.”",
@@ -318,8 +318,8 @@
     "ko": "“김다은이에요.” 직원이 앞치마 주머니에서 명찰을 꺼내 바로 달았다. “자꾸 뒤집혀서요.”",
     "en": "“Kim Daeun.” She took her badge out of her apron and pinned it straight. “Keeps flipping over.”",
     "ja": "「キム・ダウンです」エプロンのポケットから名札を出して留め直した。「すぐ裏返っちゃって」",
-    "zh-CN": "“我叫金 Daeun。”她从围裙口袋掏出工牌别好。“老是翻过去。”",
-    "zh-TW": "「我叫金 Daeun。」她從圍裙口袋掏出名牌別好。「老是翻過去。」"
+    "zh-CN": "“我叫金多恩。”她从围裙口袋掏出工牌别好。“老是翻过去。”",
+    "zh-TW": "「我叫金多恩。」她從圍裙口袋掏出名牌別好。「老是翻過去。」"
   },
   "leave_store": {
     "ko": "인사하고 돌아간다",
@@ -353,8 +353,8 @@
     "ko": "“{name} 씨.” 다은이 먼저 알아보고 장바구니를 든 손을 조금 올렸다.",
     "en": "“{name}.” Daeun recognized him first and lifted her shopping basket in greeting.",
     "ja": "「{name}さん」ダウンの方が先に気づき、買い物かごを少し持ち上げた。",
-    "zh-CN": "“{name}。”Daeun 先认出了他，把手里的购物篮抬了抬。",
-    "zh-TW": "「{name}。」Daeun 先認出了他，把手裡的購物籃抬了抬。"
+    "zh-CN": "“{name}。”多恩先认出了他，把手里的购物篮抬了抬。",
+    "zh-TW": "「{name}。」多恩先認出了他，把手裡的購物籃抬了抬。"
   },
   "full_store": {
     "ko": "Steam에서 정식판 보기",
@@ -507,8 +507,8 @@
     "ko": "“저녁까지 기다리는 건 안 돼요. 두부도 샀고.” 다은이 장바구니를 들어 보였다. “지금 저기서 먹는 건 어때요? 저 버스는 보내고요.”",
     "en": "“I can’t hang around till dinner. I’ve got tofu in here.” Daeun lifted her shopping bag. “How about eating over there now? I’ll let this bus go.”",
     "ja": "「夕飯まで待てませんよ。お豆腐も買ったし」ダウンが買い物袋を上げた。「今、あそこで食べません？ あのバスは見送って」",
-    "zh-CN": "“我等不到晚饭，还买了豆腐呢。”Daeun 提了提购物袋。“要不现在去那家吃？这班车我不赶了。”",
-    "zh-TW": "「我等不到晚飯，還買了豆腐呢。」Daeun 提了提購物袋。「要不現在就去那家吃？這班車我不趕了。」"
+    "zh-CN": "“我等不到晚饭，还买了豆腐呢。”多恩提了提购物袋。“要不现在去那家吃？这班车我不赶了。”",
+    "zh-TW": "「我等不到晚飯，還買了豆腐呢。」多恩提了提購物袋。「要不現在就去那家吃？這班車我不趕了。」"
   },
   "race_ticket": {
     "ko": "지난번 경마 정산, {net}. 휴대폰에서 그 줄을 닫고 오늘 출주표를 봤다.",
@@ -640,15 +640,15 @@
     "ko": "지갑에서 명함이 교통카드와 함께 딸려 나왔다. 재혁이 건네줬을 때는 연락처부터 봤다. 이번에는 회사 이름 아래 작게 적힌 ‘채용’ 두 글자가 보였다. 집에 돌아와 이력서를 열고, 추천인 칸을 채우기 전에 한참 커서를 세워 뒀다.",
     "en": "The business card slipped out with his transit card. When Jaehyuk handed it over, he’d looked straight at the number. Now he noticed the small word “Recruitment.” At home he opened his résumé. The cursor lingered over the referral field.",
     "ja": "交通カードに名刺がくっついてきた。ジェヒョクから受け取った日は番号しか見ていなかった。今は社名の下の小さな「採用」が目に入る。家で履歴書を開き、紹介者の欄にしばらくカーソルを置いた。",
-    "zh-CN": "掏交通卡时，那张名片也跟了出来。Jaehyuk 递给他时，他只顾着看号码。现在才注意到公司名下小小的“招聘”二字。回家打开简历，光标在推荐人一栏停了很久。",
-    "zh-TW": "掏交通卡時，那張名片也跟了出來。Jaehyuk 遞給他時，他光顧著看號碼。現在才注意到公司名下小小的「招募」二字。回家打開履歷，游標在推薦人那欄停了很久。"
+    "zh-CN": "掏交通卡时，那张名片也跟了出来。宰赫递给他时，他只顾着看号码。现在才注意到公司名下小小的“招聘”二字。回家打开简历，光标在推荐人一栏停了很久。",
+    "zh-TW": "掏交通卡時，那張名片也跟了出來。宰赫遞給他時，他光顧著看號碼。現在才注意到公司名下小小的「招募」二字。回家打開履歷，游標在推薦人那欄停了很久。"
   },
   "echo_arc_jaehyuk_02b_favor_1": {
     "ko": "재혁에게 문자를 쓰다 첫 줄을 세 번 고쳤다. ‘그날 왜 그랬냐면’으로 시작하면 또 변명 같았다. 결국 ‘밥은 먹었냐’라고 썼다. 전송하기 전에도 그 문장은 꼭 대답을 기다리는 사람 말처럼 보였다.",
     "en": "He rewrote the first line to Jaehyuk three times. “The reason I asked” sounded like another excuse. In the end he typed “Have you eaten?” Even before he sent it, it read like a question from someone waiting for an answer.",
     "ja": "ジェヒョクへの一行目を三度直した。「あの日なぜ聞いたかというと」ではまた言い訳になる。結局「飯食ったか」と打った。送る前から、返事を待っている人の言葉に見えた。",
-    "zh-CN": "给 Jaehyuk 的短信，第一句改了三次。“那天我之所以问”，听着又像找借口。最后他写了句“吃了吗”。还没发出去，那几个字就像是在等人回复。",
-    "zh-TW": "給 Jaehyuk 的訊息，第一句改了三次。「那天我之所以問」，聽起來又像找藉口。最後他打了句「吃了嗎」。還沒送出，那幾個字就像在等人回覆。"
+    "zh-CN": "给宰赫的短信，第一句改了三次。“那天我之所以问”，听着又像找借口。最后他写了句“吃了吗”。还没发出去，那几个字就像是在等人回复。",
+    "zh-TW": "給宰赫的訊息，第一句改了三次。「那天我之所以問」，聽起來又像找藉口。最後他打了句「吃了嗎」。還沒送出，那幾個字就像在等人回覆。"
   },
   "echo_arc_midpoint_reckoning_0": {
     "ko": "지난번 열어 둔 창을 다시 띄웠다. 어젯밤에 유난히 커 보이던 숫자가 낮에는 작게 읽혔다. 화면 밝기는 어제와 같았다. 그는 저장한 시각을 확인했다. 새벽 두 시 십칠 분이었다.",
@@ -766,22 +766,22 @@
     "ko": "군대에서 재혁이랑 먹던 복숭아 통조림 얘기를 적는다",
     "en": "Write about the canned peaches you shared with Jaehyuk in the army",
     "ja": "兵役中にジェヒョクと食べた桃の缶詰のことを書く",
-    "zh-CN": "写下当兵时和 Jaehyuk 一起吃桃罐头的事",
-    "zh-TW": "寫下當兵時和 Jaehyuk 一起吃水蜜桃罐頭的事"
+    "zh-CN": "写下当兵时和宰赫一起吃桃罐头的事",
+    "zh-TW": "寫下當兵時和宰赫一起吃水蜜桃罐頭的事"
   },
   "note_arc_jaehyuk_02b_favor_1": {
     "ko": "재혁이 또 부탁해 오면 뭘 먼저 물어볼지 적는다",
     "en": "Write down what to ask first if Jaehyuk wants another favor",
     "ja": "またジェヒョクに頼まれたら、まず何を聞くか書いておく",
-    "zh-CN": "写下 Jaehyuk 再来找自己帮忙时要先问什么",
-    "zh-TW": "寫下 Jaehyuk 再來找自己幫忙時要先問什麼"
+    "zh-CN": "写下宰赫再来找自己帮忙时要先问什么",
+    "zh-TW": "寫下宰赫再來找自己幫忙時要先問什麼"
   },
   "note_arc_jaehyuk_02b_favor_2": {
     "ko": "군대에서 재혁과 함께 다 먹지 못한 복숭아 통조림. 지난달에는 그 말만 적었다. 오늘은 누가 숟가락을 가지러 갔는지까지 떠올랐다.",
     "en": "A tin of peaches he and Jaehyuk never finished in the army. Last month that was all he wrote. Today he even remembered who went for spoons.",
     "ja": "兵役中、ジェヒョクと食べきれなかった桃の缶詰。先月はそうとだけ書いた。今日はどちらがスプーンを取りに行ったかまで思い出した。",
-    "zh-CN": "在部队时，和 Jaehyuk 没吃完的一罐桃子。上个月只写了这几个字。今天连是谁去拿勺子都想起来了。",
-    "zh-TW": "在部隊時，和 Jaehyuk 沒吃完的一罐桃子。上個月只寫了這幾個字。今天連是誰去拿湯匙都想起來了。"
+    "zh-CN": "在部队时，和宰赫没吃完的一罐桃子。上个月只写了这几个字。今天连是谁去拿勺子都想起来了。",
+    "zh-TW": "在部隊時，和宰赫沒吃完的一罐桃子。上個月只寫了這幾個字。今天連是誰去拿湯匙都想起來了。"
   },
   "note_arc_jaehyuk_02b_favor_3": {
     "ko": "‘내가 안 해도 돼?’ 지난달 수첩에 적은 질문을 소리 내 읽었다. 종이에 적었을 때보다 모질게 들렸다. 한 줄 아래에 ‘언제까지 답하면 돼?’를 적었다. 두 질문 중 어느 쪽도 지우지 않았다.",
@@ -976,8 +976,8 @@
     "ko": "2년 차에는 오랜 친구를 다시 만나고, 지연과 처음 마주칩니다.",
     "en": "In year two, reconnect with an old friend and meet Jiyeon.",
     "ja": "2年目、懐かしい友人と再会し、ジヨンと出会います。",
-    "zh-CN": "第二年，你将与老友重逢，初次遇见 Jiyeon。",
-    "zh-TW": "第二年，你將與老友重逢，初次遇見 Jiyeon。"
+    "zh-CN": "第二年，你将与老友重逢，初次遇见智妍。",
+    "zh-TW": "第二年，你將與老友重逢，初次遇見智妍。"
   },
   "demo_return": {
     "ko": "타이틀로 돌아가기",
@@ -1018,8 +1018,8 @@
     "ko": "2년 차, 다은 씨가 편의점에 붙여 둔 시계 그림을 뒤집었다.",
     "en": "Year two. Daeun turns over the clock she drew for the store.",
     "ja": "2年目。ダウンさんが店に貼った時計の絵を裏返した。",
-    "zh-CN": "第二年，Daeun 把贴在便利店里的那张时钟画翻了过来。",
-    "zh-TW": "第二年，Daeun 把貼在便利商店裡的那張時鐘圖翻了過來。"
+    "zh-CN": "第二年，多恩把贴在便利店里的那张时钟画翻了过来。",
+    "zh-TW": "第二年，多恩把貼在便利商店裡的那張時鐘圖翻了過來。"
   },
   "transfer_full": {
     "ko": "체험판 완료 기록을 가져올 빈 슬롯이 없습니다. 빈 슬롯을 마련한 뒤 다시 실행하세요.",

@@ -465,22 +465,22 @@
     "ko": "다은과 보낸 계절",
     "en": "Seasons with Daeun",
     "ja": "ダウンとの季節",
-    "zh-CN": "和 Daeun 的四季",
-    "zh-TW": "和 Daeun 的四季"
+    "zh-CN": "和多恩的四季",
+    "zh-TW": "和多恩的四季"
   },
   "fearTitle": {
     "ko": "다은과 나눈 걱정",
     "en": "Fears Shared with Daeun",
     "ja": "ダウンと分けた不安",
-    "zh-CN": "和 Daeun 分担的担忧",
-    "zh-TW": "和 Daeun 分擔的擔憂"
+    "zh-CN": "和多恩分担的担忧",
+    "zh-TW": "和多恩分擔的擔憂"
   },
   "tomorrowTitle": {
     "ko": "다은의 내일",
     "en": "Daeun’s Tomorrow",
     "ja": "ダウンの明日",
-    "zh-CN": "Daeun 的明天",
-    "zh-TW": "Daeun 的明天"
+    "zh-CN": "多恩的明天",
+    "zh-TW": "多恩的明天"
   },
   "promiseTitle": {
     "ko": "결혼식 날 저녁엔",
@@ -696,36 +696,36 @@
     "ko": "다은이 달력에서 식을 올린 날을 짚었다. 그보다 한참 앞에, 처음 우리 집 얘기를 꺼낸 날에도 같은 동그라미가 있었다.",
     "en": "Daeun touched our wedding date. Much earlier, the day we first talked about a home had the same circle.",
     "ja": "ダウンが式の日を指した。ずっと前、二人の家を話した日にも同じ丸があった。",
-    "zh-CN": "Daeun 指着婚礼那天。更早之前，第一次聊我们家的日子也画着一样的圈。",
-    "zh-TW": "Daeun 指著婚禮那天。更早之前，第一次聊我們家的日子也畫著一樣的圈。"
+    "zh-CN": "多恩指着婚礼那天。更早之前，第一次聊我们家的日子也画着一样的圈。",
+    "zh-TW": "多恩指著婚禮那天。更早之前，第一次聊我們家的日子也畫著一樣的圈。"
   },
   "fear": {
     "ko": "“아직도 겁나요?” 청혼하던 날 내가 꺼낸 말을 다은이 기억하고 있었다. “가끔요.” 이번엔 대답하는 데 오래 안 걸렸다.",
     "en": "“Still scared?” Daeun remembered my words the day I proposed. “Sometimes.” I was quicker this time.",
     "ja": "「まだ怖い？」プロポーズの日の言葉をダウンは覚えていた。「時々」今度はすぐに答えた。",
-    "zh-CN": "“还怕吗？”Daeun 记得求婚那天我说的话。“偶尔。”这次我很快就答了。",
-    "zh-TW": "「還怕嗎？」Daeun 記得求婚那天我說的話。「偶爾。」這次我很快就答了。"
+    "zh-CN": "“还怕吗？”多恩记得求婚那天我说的话。“偶尔。”这次我很快就答了。",
+    "zh-TW": "「還怕嗎？」多恩記得求婚那天我說的話。「偶爾。」這次我很快就答了。"
   },
   "tomorrow": {
     "ko": "다은이 내 휴대폰을 엎었다. 청혼하던 날 내가 그랬듯이. “오늘은 내가 먼저 물을게요. 내일 뭐 하고 싶어요?”",
     "en": "Daeun turned my phone face down, just as I had when I proposed. “My turn. What do you want to do tomorrow?”",
     "ja": "ダウンが僕のスマホを伏せた。プロポーズの日の僕みたいに。「今度は私から。明日、何がしたい？」",
-    "zh-CN": "Daeun 把我的手机扣下，像我求婚那天一样。“今天我先问。明天想做什么？”",
-    "zh-TW": "Daeun 把我的手機反扣，像我求婚那天一樣。「今天我先問。明天想做什麼？」"
+    "zh-CN": "多恩把我的手机扣下，像我求婚那天一样。“今天我先问。明天想做什么？”",
+    "zh-TW": "多恩把我的手機反扣，像我求婚那天一樣。「今天我先問。明天想做什麼？」"
   },
   "promise": {
     "ko": "달력을 펼치고 다은과 나란히 앉았다. 아직 식을 올리진 않았다.",
     "en": "Daeun and I opened the calendar together. The ceremony was still ahead.",
     "ja": "ダウンと並んで暦を開いた。式はまだこれからだ。",
-    "zh-CN": "我和 Daeun 并肩翻开日历。婚礼还在前面。",
-    "zh-TW": "我和 Daeun 並肩翻開日曆。婚禮還在前面。"
+    "zh-CN": "我和多恩并肩翻开日历。婚礼还在前面。",
+    "zh-TW": "我和多恩並肩翻開日曆。婚禮還在前面。"
   },
   "waiting": {
     "ko": "결혼할 날짜를 얘기하다 말고 다은이 라면 그릇을 민준 앞에 밀어 줬다.\n“민준씨, 우리 나중에 식 올리고 나서요.”\n“네.”\n\n“그날 저녁에도 이거 먹을까요?”\n민준이 젓가락을 들다 말고 웃었다.\n“그날은 제가 끓일게요.”",
     "en": "They were talking about wedding dates when Daeun slid a bowl of noodles across to Minjun.\n“Minjun, after the wedding…”\n“Yes?”\n\n“How about this for dinner that night?”\nMinjun paused with his chopsticks in the air and smiled.\n“That night I’ll cook.”",
     "ja": "式の日取りを話していたダウンが、ミンジュンの前にラーメンの器を置いた。\n「ミンジュンさん、結婚式が終わったら……」\n「はい」\n\n「その日の晩もこれにしませんか？」\nミンジュンは箸を持ちかけて笑った。\n「その日は僕が作ります」",
-    "zh-CN": "聊着婚期，Daeun 把一碗面推到 Minjun 面前。\n“Minjun，等咱们办完婚礼……”\n“嗯？”\n\n“那天晚上，咱们还吃这个好不好？”\nMinjun 拿起筷子，笑了。\n“那天我来煮。”",
-    "zh-TW": "聊到婚期，Daeun 把一碗麵推到 Minjun 面前。\n「Minjun，等我們辦完婚禮……」\n「嗯？」\n\n「那天晚上，我們也吃這個好不好？」\nMinjun 拿起筷子，笑了。\n「那天換我煮。」"
+    "zh-CN": "聊着婚期，多恩把一碗面推到敏俊面前。\n“敏俊，等咱们办完婚礼……”\n“嗯？”\n\n“那天晚上，咱们还吃这个好不好？”\n敏俊拿起筷子，笑了。\n“那天我来煮。”",
+    "zh-TW": "聊到婚期，多恩把一碗麵推到敏俊面前。\n「敏俊，等我們辦完婚禮……」\n「嗯？」\n\n「那天晚上，我們也吃這個好不好？」\n敏俊拿起筷子，笑了。\n「那天換我煮。」"
   },
   "room0": {
     "ko": "다은과 집을 보러 갈 때면 부모님이 쓰실 방부터 그려 본다.",
@@ -738,8 +738,8 @@
     "ko": "집 얘기에 숫자부터 꺼낸 날을 다은은 기억한다.",
     "en": "Daeun remembers how I led with numbers when we talked about a home.",
     "ja": "家の話で僕が数字を先に出した日をダウンは覚えている。",
-    "zh-CN": "Daeun 还记得我谈到家就先算钱的那一天。",
-    "zh-TW": "Daeun 還記得我談到家就先算錢的那一天。"
+    "zh-CN": "多恩还记得我谈到家就先算钱的那一天。",
+    "zh-TW": "多恩還記得我談到家就先算錢的那一天。"
   },
   "guest0": {
     "ko": "작은 식의 사진에는 손님들 얼굴이 다 보인다.",
@@ -983,8 +983,8 @@
     "ko": "편의점에서 다은과 조금 더 일찍 저녁을 약속했다면.",
     "en": "What if I asked Daeun to dinner sooner?",
     "ja": "もっと早くダウンを夕食に誘ったら。",
-    "zh-CN": "如果早点约 Daeun 吃晚饭呢？",
-    "zh-TW": "如果早點約 Daeun 吃晚飯呢？"
+    "zh-CN": "如果早点约多恩吃晚饭呢？",
+    "zh-TW": "如果早點約多恩吃晚飯呢？"
   },
   "otherSale": {
     "ko": "지분 검토를 앞두고 다른 답을 했다면.",
@@ -1004,8 +1004,8 @@
     "ko": "새 팀 첫차를 타려고 신발을 신는데 다은이 도시락을 내밀었다. 뚜껑에 메모가 붙었다. “오늘 저녁은 내가 먼저 물어봐도 돼요?”",
     "en": "I was lacing up for the first bus to the new team. Daeun handed me lunch with a note. “Can I ask about tonight first?”",
     "ja": "新チームへの始発に乗る支度をしているとダウンが弁当をくれた。蓋にメモ。「今夜のことは私から聞いていい？」",
-    "zh-CN": "赶去新团队的首班车前，Daeun 递来饭盒。盖子上贴着纸条。“今晚的安排让我先问好吗？”",
-    "zh-TW": "趕去新團隊的首班車前，Daeun 遞來便當。蓋子上貼著紙條。「今晚的安排讓我先問好嗎？」"
+    "zh-CN": "赶去新团队的首班车前，多恩递来饭盒。盖子上贴着纸条。“今晚的安排让我先问好吗？”",
+    "zh-TW": "趕去新團隊的首班車前，多恩遞來便當。蓋子上貼著紙條。「今晚的安排讓我先問好嗎？」"
   },
   "mapA": {
     "ko": "밤길을 걸어 화살표를 그린다",
@@ -1095,15 +1095,15 @@
     "ko": "다은과 펼친 통장",
     "en": "The Bankbook We Opened",
     "ja": "二人で開いた通帳",
-    "zh-CN": "和 Daeun 翻开的存折",
-    "zh-TW": "和 Daeun 翻開的存摺"
+    "zh-CN": "和多恩翻开的存折",
+    "zh-TW": "和多恩翻開的存摺"
   },
   "shared": {
     "ko": "집을 보던 날 숫자가 먼저라고 했다. 식을 준비하며 같이 펼쳐 본 통장. 다은이 맨 아래 빈 줄에 연필로 썼다. “우리 둘한테 남은 저녁은?”",
     "en": "I’d put numbers first when we looked at homes. In the bankbook we opened for the wedding, Daeun pencilled one more entry. “How many evenings do we have left together?”",
     "ja": "家を探した日に数字が先だと言った僕。式の準備で開いた通帳の余白にダウンが書いた。「二人の夜はあといくつ？」",
-    "zh-CN": "看房那天我说先算钱。筹备婚礼时一起翻开的存折上，Daeun 用铅笔写了最后一行。“还剩多少个一起过的夜晚？”",
-    "zh-TW": "看房那天我說先算錢。籌備婚禮時一起翻開的存摺上，Daeun 用鉛筆寫了最後一行。「還剩多少個一起過的夜晚？」"
+    "zh-CN": "看房那天我说先算钱。筹备婚礼时一起翻开的存折上，多恩用铅笔写了最后一行。“还剩多少个一起过的夜晚？”",
+    "zh-TW": "看房那天我說先算錢。籌備婚禮時一起翻開的存摺上，多恩用鉛筆寫了最後一行。「還剩多少個一起過的夜晚？」"
   },
   "scroll": {
     "ko": "스크롤",
@@ -1165,8 +1165,8 @@
     "ko": "세 번 고쳐 쓴 끝에 지연에게 문자를 보냈다.",
     "en": "I rewrote my text to Jiyeon three times before I sent it.",
     "ja": "三度書き直して、ジヨンにメッセージを送った。",
-    "zh-CN": "改了三遍，才把消息发给 Jiyeon。",
-    "zh-TW": "改了三遍，才把訊息傳給 Jiyeon。"
+    "zh-CN": "改了三遍，才把消息发给智妍。",
+    "zh-TW": "改了三遍，才把訊息傳給智妍。"
   },
   "rangDad": {
     "ko": "아버지에게 전화를 걸었다.",
@@ -1263,15 +1263,15 @@
     "ko": "다은과 새벽 네 시까지 문자를 주고받았다.",
     "en": "Daeun and I texted until four in the morning.",
     "ja": "ダウンと明け方の四時までメッセージを交わした。",
-    "zh-CN": "和 Daeun 发消息聊到了凌晨四点。",
-    "zh-TW": "和 Daeun 傳訊息聊到了凌晨四點。"
+    "zh-CN": "和多恩发消息聊到了凌晨四点。",
+    "zh-TW": "和多恩傳訊息聊到了凌晨四點。"
   },
   "savedChair": {
     "ko": "다은이 내 자리를 맡아 두겠다며 빈 의자 사진을 보냈다.",
     "en": "Daeun sent a photo of an empty chair. She’d saved it for me.",
     "ja": "ダウンが席を取っておくねと、空いた椅子の写真を送ってきた。",
-    "zh-CN": "Daeun 发来一张空椅子的照片，说给我留着位子。",
-    "zh-TW": "Daeun 傳來一張空椅子的照片，說要替我留位子。"
+    "zh-CN": "多恩发来一张空椅子的照片，说给我留着位子。",
+    "zh-TW": "多恩傳來一張空椅子的照片，說要替我留位子。"
   },
   "friendCall": {
     "ko": "전화로 현수에게 네 덕분에 버텼다고 말했다.",
@@ -1319,8 +1319,8 @@
     "ko": "결혼식 날 밤엔 내가 농담을 하자, 다은이 웃으며 바로 그 팔을 툭 쳤다.",
     "en": "On our wedding night I made a joke. She laughed and gave that same arm a little tap.",
     "ja": "式の夜、僕が冗談を言うと、ダウンは笑って同じ腕をぽんと叩いた。",
-    "zh-CN": "新婚那晚，我开了个玩笑，Daeun 笑着轻轻拍了拍我这只胳膊。",
-    "zh-TW": "新婚那晚，我開了個玩笑，Daeun 笑著輕輕拍了拍我這隻胳膊。"
+    "zh-CN": "新婚那晚，我开了个玩笑，多恩笑着轻轻拍了拍我这只胳膊。",
+    "zh-TW": "新婚那晚，我開了個玩笑，多恩笑著輕輕拍了拍我這隻胳膊。"
   },
   "shyHands": {
     "ko": "결혼식 날 밤, 그 손을 잡고 나도 떨린다고 털어놨다.",
@@ -1333,36 +1333,36 @@
     "ko": "다은이 취직했을 땐 ‘축하해요’라고 썼다가 끝내 지웠다. 요즘은 다은이 싱글벙글하며 들어오면 내가 먼저 묻는다. “무슨 좋은 일 있어요?”",
     "en": "When Daeun got the job, I typed “Congratulations” and ended up erasing it. These days, when she walks in grinning, I’m the one who asks, “What’s the good news?”",
     "ja": "ダウンの就職が決まったときは「おめでとう」と打っては消した。今はダウンがにこにこして帰ってくると、僕のほうから「何かいいことありました？」と聞く。",
-    "zh-CN": "Daeun 找到工作那天，我打了句“恭喜你”又删了。现在看她笑眯眯地进门，我会先问她：“有什么好事啊？”",
-    "zh-TW": "Daeun 找到工作那天，我打了句「恭喜妳」又刪了。現在看她笑咪咪地進門，我會先問她：「有什麼好事啊？」"
+    "zh-CN": "多恩找到工作那天，我打了句“恭喜你”又删了。现在看她笑眯眯地进门，我会先问她：“有什么好事啊？”",
+    "zh-TW": "多恩找到工作那天，我打了句「恭喜妳」又刪了。現在看她笑咪咪地進門，我會先問她：「有什麼好事啊？」"
   },
   "teaRing": {
     "ko": "신혼 첫날 상자에서 꺼낸 컵 두 개. 어느 쪽이 내 건지 아직도 다은한테 물어본다.",
     "en": "We still have the two mugs I unpacked on our wedding night. I still have to ask Daeun which is mine.",
     "ja": "結婚した晩に箱から出したマグカップが二つ。どっちが僕のか、今もダウンに聞いている。",
-    "zh-CN": "新婚那晚从箱子里拿出的两个杯子，哪个是我的，我到现在还得问 Daeun。",
-    "zh-TW": "新婚那晚從箱子裡拿出來的兩個杯子，哪個是我的，我到現在還得問 Daeun。"
+    "zh-CN": "新婚那晚从箱子里拿出的两个杯子，哪个是我的，我到现在还得问多恩。",
+    "zh-TW": "新婚那晚從箱子裡拿出來的兩個杯子，哪個是我的，我到現在還得問多恩。"
   },
   "newToMe": {
     "ko": "결혼식 날 밤, 나도 낯설다고 털어놓자 다은이 참던 웃음을 터뜨렸다. 그제야 나도 웃었다.",
     "en": "On our wedding night I admitted it felt strange to me too. Daeun let out a laugh. Then I could laugh too.",
     "ja": "式の晩、僕も慣れないと言うとダウンがこらえていた笑いをこぼした。やっと僕も笑えた。",
-    "zh-CN": "新婚那晚，我说我也不习惯，Daeun 终于忍不住笑了。我这才跟着笑了起来。",
-    "zh-TW": "新婚那晚，我說我也不習慣，Daeun 終於忍不住笑了。我這才跟著笑了起來。"
+    "zh-CN": "新婚那晚，我说我也不习惯，多恩终于忍不住笑了。我这才跟着笑了起来。",
+    "zh-TW": "新婚那晚，我說我也不習慣，多恩終於忍不住笑了。我這才跟著笑了起來。"
   },
   "stamped": {
     "ko": "지연이 부산에서 처음 혼자 계약을 마친 날, 전화로 한참 도장 얘기를 했다. 집값은 잊어버렸는데 서류 넘기던 소리는 아직도 귀에 선하다.",
     "en": "The day Jiyeon closed her first deal on her own in Busan, she called and told me all about putting her seal on the contract. I’ve forgotten the price. I can still hear her turning the pages.",
     "ja": "ジヨンが釜山で初めて一人で契約をまとめた日、電話で判を押したときの話をずっとしていた。物件の値段は忘れたのに、書類をめくる音は今も耳に残っている。",
-    "zh-CN": "Jiyeon 在釜山第一次独自谈成一笔买卖那天，打来电话，光是盖章那一刻就讲了好久。房价我早忘了，翻动文件的声音却还记得清清楚楚。",
-    "zh-TW": "Jiyeon 在釜山第一次獨力談成一筆買賣那天，打電話來，光是蓋章那一刻就講了好久。房價我早忘了，翻動文件的聲音卻還記得清清楚楚。"
+    "zh-CN": "智妍在釜山第一次独自谈成一笔买卖那天，打来电话，光是盖章那一刻就讲了好久。房价我早忘了，翻动文件的声音却还记得清清楚楚。",
+    "zh-TW": "智妍在釜山第一次獨力談成一筆買賣那天，打電話來，光是蓋章那一刻就講了好久。房價我早忘了，翻動文件的聲音卻還記得清清楚楚。"
   },
   "waitingGate": {
     "ko": "개찰구 앞에서 지연한테 처음으로 “기다릴게” 하고 말을 놨다. 다음엔 내가 가겠다고 하자 지연은 찍으려던 교통카드를 도로 거뒀다.",
     "en": "At the turnstile, I finally dropped the formalities and told Jiyeon, “I’ll wait for you.” When I said I’d come to see her next time, she pulled her card back from the reader.",
     "ja": "改札の前で初めて敬語をやめて、ジヨンに「待ってるよ」と言った。今度は僕が行くよと言ったら、ジヨンはかざしかけたカードを引っ込めた。",
-    "zh-CN": "在闸机前，我第一次没跟 Jiyeon 客气，说了句“等你”。我说下回换我去找她，她把正要刷的卡收了回来。",
-    "zh-TW": "在閘門前，我第一次沒跟 Jiyeon 客套，說了句「等妳」。我說下次換我去找她，她把正要刷的卡收了回來。"
+    "zh-CN": "在闸机前，我第一次没跟智妍客气，说了句“等你”。我说下回换我去找她，她把正要刷的卡收了回来。",
+    "zh-TW": "在閘門前，我第一次沒跟智妍客套，說了句「等妳」。我說下次換我去找她，她把正要刷的卡收了回來。"
   },
   "pillTime": {
     "ko": "그 토요일엔 아버지 약 봉투에 적힌 시각을 다 읽어 드렸다. 정작 내 진료 시간은 놓쳤다.",
@@ -1410,8 +1410,8 @@
     "ko": "강남 카페에서 외투를 못 벗고 있을 땐 여기 앉아도 되나 싶었다. 결혼식 날 밤엔 다은한테 말할 수 있었다. “저도 오늘은 낯설어요.”",
     "en": "At that café in Gangnam, I kept my coat on my lap and wondered if I belonged there. On our wedding night I could tell Daeun it felt new to me, too.",
     "ja": "カンナムのカフェで上着を膝にのせたまま、僕がここに座っていいのかと思っていた。結婚式の夜は、僕も慣れないんだとダウンに言えた。",
-    "zh-CN": "在江南那家咖啡馆，我把外套搁在膝上，心想，我坐在这儿合适吗？到了新婚那晚，我能跟 Daeun 说，我也有点不习惯。",
-    "zh-TW": "在江南那間咖啡館，我把外套擱在膝上，心想，我坐在這裡合適嗎？到了新婚那晚，我能告訴 Daeun，我也有點不習慣。"
+    "zh-CN": "在江南那家咖啡馆，我把外套搁在膝上，心想，我坐在这儿合适吗？到了新婚那晚，我能跟多恩说，我也有点不习惯。",
+    "zh-TW": "在江南那間咖啡館，我把外套擱在膝上，心想，我坐在這裡合適嗎？到了新婚那晚，我能告訴多恩，我也有點不習慣。"
   },
   "unsentTitle": {
     "ko": "지웠던 축하 인사",
@@ -1438,8 +1438,8 @@
     "ko": "다은이 골라 둔 창가 자리",
     "en": "The window seat Daeun picked",
     "ja": "ダウンが選んだ窓際の席",
-    "zh-CN": "Daeun 选的窗边座位",
-    "zh-TW": "Daeun 選的窗邊座位"
+    "zh-CN": "多恩选的窗边座位",
+    "zh-TW": "多恩選的窗邊座位"
   },
   "stampedTitle": {
     "ko": "부산에서 온 전화",
@@ -1501,15 +1501,15 @@
     "ko": "“민준씨, 그 빵 아직도 팔아요?”",
     "en": "“Minjun, they still make those buns?”",
     "ja": "「ミンジュンさん、そのパン、まだ売ってるんですか？」",
-    "zh-CN": "“Minjun，那个面包现在还有卖啊？”",
-    "zh-TW": "「Minjun，那種麵包現在還有賣啊？」"
+    "zh-CN": "“敏俊，那个面包现在还有卖啊？”",
+    "zh-TW": "「敏俊，那種麵包現在還有賣啊？」"
   },
   "walkSugar": {
     "ko": "다은이 내 소매에 묻은 설탕을 털어 줬다.",
     "en": "Daeun brushed the sugar off my sleeve.",
     "ja": "ダウンが僕の袖についた砂糖を払ってくれた。",
-    "zh-CN": "Daeun 帮我掸掉了袖口的糖。",
-    "zh-TW": "Daeun 替我撢掉了袖口的糖。"
+    "zh-CN": "多恩帮我掸掉了袖口的糖。",
+    "zh-TW": "多恩替我撢掉了袖口的糖。"
   },
   "walkClock": {
     "ko": "나도 모르게 시계를 봤다.",
@@ -1571,28 +1571,28 @@
     "ko": "다은이 젓가락을 내려놨다.\n“민준씨, 그날 카페에서 저한테 무슨 말 하려고 했어요?”\n\n그날 민준은 주머니 속 반지 상자를 만지작거리다가 밥이나 먹자고 했다.\n“결혼해 달라고 하려고 했어요.”\n“근데 왜 안 하셨어요?”\n“집도 못 구해 놓고 그런 말 해도 되나 싶어서요.”\n\n“전 헤어지자는 얘긴 줄 알았어요.”\n민준이 고개를 들었다.\n“그래서 그날 밥 먹으러 가자는 말이 그렇게 반가웠어요.”",
     "en": "Daeun put down her chopsticks.\n“Minjun, what were you going to tell me at the café that night?”\n\nThat night Minjun had fiddled with the ring box in his pocket, then suggested they get something to eat.\n“I was going to ask you to marry me.”\n“Why didn’t you?”\n“I didn’t know if I could ask when I hadn’t even found us a place to live.”\n\n“I thought you were going to break up with me.”\nMinjun looked up.\n“You have no idea how glad I was when you asked me to dinner.”",
     "ja": "ダウンが箸を置いた。\n「ミンジュンさん、あの日、カフェで私に何を言おうとしたんですか？」\n\nあの日、ミンジュンはポケットの中の指輪の箱をいじった末に、何か食べに行きましょうと言った。\n「結婚してくださいって言うつもりでした」\n「どうして言わなかったんですか？」\n「住む家も決まってないのに、そんなこと言っていいのかなって」\n\n「私、別れ話かと思ってました」\nミンジュンが顔を上げた。\n「だから、ご飯に行こうって言われて、すごくうれしかったんです」",
-    "zh-CN": "Daeun 放下筷子。\n“Minjun，那天在咖啡馆，你本来想跟我说什么？”\n\n那天，Minjun 在口袋里摸了半天戒指盒，最后却只说了句去吃饭吧。\n“我想问你愿不愿意嫁给我。”\n“那你怎么没问？”\n“我连咱们住的地方都没找好，怎么好意思开口呢？”\n\n“我还以为你要跟我分手。”\nMinjun 抬起头。\n“所以听你说去吃饭吧，我才那么高兴。”",
-    "zh-TW": "Daeun 放下筷子。\n「Minjun，那天在咖啡廳，你本來想跟我說什麼？」\n\n那天，Minjun 在口袋裡摸著戒指盒，最後卻只說了句去吃飯吧。\n「我想問妳願不願意嫁給我。」\n「那你怎麼沒問？」\n「我連我們要住的地方都沒找好，怎麼好意思開口？」\n\n「我還以為你要跟我分手。」\nMinjun 抬起頭。\n「所以聽你說去吃飯吧，我才那麼高興。」"
+    "zh-CN": "多恩放下筷子。\n“敏俊，那天在咖啡馆，你本来想跟我说什么？”\n\n那天，敏俊在口袋里摸了半天戒指盒，最后却只说了句去吃饭吧。\n“我想问你愿不愿意嫁给我。”\n“那你怎么没问？”\n“我连咱们住的地方都没找好，怎么好意思开口呢？”\n\n“我还以为你要跟我分手。”\n敏俊抬起头。\n“所以听你说去吃饭吧，我才那么高兴。”",
+    "zh-TW": "多恩放下筷子。\n「敏俊，那天在咖啡廳，你本來想跟我說什麼？」\n\n那天，敏俊在口袋裡摸著戒指盒，最後卻只說了句去吃飯吧。\n「我想問妳願不願意嫁給我。」\n「那你怎麼沒問？」\n「我連我們要住的地方都沒找好，怎麼好意思開口？」\n\n「我還以為你要跟我分手。」\n敏俊抬起頭。\n「所以聽你說去吃飯吧，我才那麼高興。」"
   },
   "heldAfter": {
     "ko": "집에 도착하자마자 민준이 다은에게 전화했다. “이 말도 또 미룰까 봐요. 사랑해요, 다은씨.” 수화기 너머로 다은이 웃었다. “저 아직 집에 다 못 갔는데.”",
     "en": "Minjun called Daeun as soon as he got home. “I didn’t want to put this off too. I love you, Daeun.” She laughed softly. “I’m not even home yet.”",
     "ja": "家に着くなりミンジュンはダウンに電話をかけた。「これもまた言いそびれそうで。ダウンさん、愛してます」。電話の向こうでダウンが笑った。「私、まだ家にも着いてませんよ」",
-    "zh-CN": "Minjun 一到家就给 Daeun 打了电话。“我怕这句话又拖着没说。Daeun，我爱你。”电话那头的 Daeun 笑了。“我都还没到家呢。”",
-    "zh-TW": "Minjun 一到家就打給 Daeun。「我怕這句話又拖著沒說。Daeun，我愛妳。」電話那頭的 Daeun 笑了。「我都還沒到家呢。」"
+    "zh-CN": "敏俊一到家就给多恩打了电话。“我怕这句话又拖着没说。多恩，我爱你。”电话那头的多恩笑了。“我都还没到家呢。”",
+    "zh-TW": "敏俊一到家就打給多恩。「我怕這句話又拖著沒說。多恩，我愛妳。」電話那頭的多恩笑了。「我都還沒到家呢。」"
   },
   "vowAfter": {
     "ko": "다은은 청첩장에 들어갈 두 사람의 이름을 종이에 써 봤다. 민준은 이름 사이에 그려 놓은 작은 하트를 손끝으로 짚었다. “이것도 넣어요.”",
     "en": "Daeun tried writing their names as they might look on a wedding invitation. Minjun pointed to the little heart she’d drawn between them. “Let’s keep that, too.”",
     "ja": "ダウンは招待状に載せる二人の名前を紙に書いてみた。ミンジュンが名前の間の小さなハートを指さした。「これも入れましょう」",
-    "zh-CN": "Daeun 在纸上试写了请柬上两个人的名字。Minjun 指了指名字中间那颗小爱心。“这个也印上吧。”",
-    "zh-TW": "Daeun 在紙上試寫喜帖上兩個人的名字。Minjun 指著名字中間的小愛心。「這個也印上去吧。」"
+    "zh-CN": "多恩在纸上试写了请柬上两个人的名字。敏俊指了指名字中间那颗小爱心。“这个也印上吧。”",
+    "zh-TW": "多恩在紙上試寫喜帖上兩個人的名字。敏俊指著名字中間的小愛心。「這個也印上去吧。」"
   },
   "wedAfter": {
     "ko": "현관에서 열쇠 돌아가는 소리가 났다. 다은이 “다녀왔어요” 하고, 민준이 주방에서 “손부터 씻고 와요” 하고 대답했다.",
     "en": "A key turned in the lock. “I’m home,” Daeun called. “Wash your hands first,” Minjun called back from the kitchen.",
     "ja": "玄関で鍵が回った。「ただいま」とダウンの声がした。「先に手を洗ってきてくださいね」とミンジュンが台所から答えた。",
-    "zh-CN": "门口传来钥匙转动的声音。“我回来了。”Daeun 说。Minjun 在厨房里应了一声：“先去洗手吧。”",
-    "zh-TW": "玄關傳來鑰匙轉動的聲音。「我回來了。」Daeun 說。Minjun 在廚房裡回她：「先去洗手吧。」"
+    "zh-CN": "门口传来钥匙转动的声音。“我回来了。”多恩说。敏俊在厨房里应了一声：“先去洗手吧。”",
+    "zh-TW": "玄關傳來鑰匙轉動的聲音。「我回來了。」多恩說。敏俊在廚房裡回她：「先去洗手吧。」"
   }
 }

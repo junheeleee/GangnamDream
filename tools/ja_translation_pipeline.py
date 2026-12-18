@@ -199,8 +199,8 @@ RETIRED_LIFE_PATH_UI_KEYS = frozenset((
 # with variables. Treat them as required, unlike historical goal copy.
 DIALOGUE_NAMEPLATES = {
     'ja': {'지연의 어머니': 'ジヨンの母', '다은의 어머니': 'ダウンの母', '지연의 친구': 'ジヨンの友人', '어머니': '母'},
-    'zh-CN': {'지연의 어머니': 'Jiyeon的母亲', '다은의 어머니': 'Daeun的母亲', '지연의 친구': 'Jiyeon的朋友', '어머니': '母亲'},
-    'zh-TW': {'지연의 어머니': 'Jiyeon 的母親', '다은의 어머니': 'Daeun 的母親', '지연의 친구': 'Jiyeon 的朋友', '어머니': '母親'},
+    'zh-CN': {'지연의 어머니': '智妍的母亲', '다은의 어머니': '多恩的母亲', '지연의 친구': '智妍的朋友', '어머니': '母亲'},
+    'zh-TW': {'지연의 어머니': '智妍的母親', '다은의 어머니': '多恩的母親', '지연의 친구': '智妍的朋友', '어머니': '母親'},
 }
 
 RETIRED_OPENING_AND_MONTH_UI_KEYS = frozenset((

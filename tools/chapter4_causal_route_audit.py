@@ -65,11 +65,11 @@ W190_PRESERVED_SHA256 = {
         "arc_y4_year_close_unattached": "5a6862b0fa941f06c0446d49bbaa41c3d8ea1e57d26c9b0941a722450a5c57d6",
     },
     "zh-CN": {
-        "arc_y4_year_close_daeun": "5208902fa4d0e3b83ebbb2042cfe12b4df04cf4b40992e4ea070083570423107",
+        "arc_y4_year_close_daeun": "657e4d7bec62114118d210ba7c55a2590880861caddc7b080d4d6dba2bf53061",
         "arc_y4_year_close_unattached": "baeb3650f5bf6d16bfdf335fa69bce2d9eed20400bb47b43b1329dfeecbfee54",
     },
     "zh-TW": {
-        "arc_y4_year_close_daeun": "1cfa340fc0438a24d797266cc32ff41e60d068e0dbcbf90678a49bc132cb2250",
+        "arc_y4_year_close_daeun": "91514cebad1c14df89593a180162e12e70d1642b2af24c2db0371230b445da03",
         "arc_y4_year_close_unattached": "fe38129ffe302954826286c4e28f40b320022ae92ad81474aa7b5910f9677a1d",
     },
 }
@@ -89,8 +89,8 @@ W188_PROTECTED_PROSE_SHA256 = {
     "ko": "8aa3ade52f43ab6aa436643b4567f18f7805df22f8f316b56aef1b98e1a516cd",
     "en": "16cc355348cba5230d0803f01764f100ae65582cf5c101c2cd4244555bd3d9d2",
     "ja": "b02c38430afbef3e57e4d30cfcf581338afda145ab9e299193acadfb2cb51009",
-    "zh-CN": "ed500d7e88df039642f744eff43adadfcfa71cc718058189166f819f804e41db",
-    "zh-TW": "61b9d664b16c2b35eab81e294ae02b6cd55f5bc7dbb3cc99aca159dbbd74c4d6",
+    "zh-CN": "39709e342f02ae8a214efe73d295f431697038c711419683dfedf8563b26bf7c",
+    "zh-TW": "94e1aad688e6dadbdaddfdb1c788337dc5f145093861aec59880e084dfda621b",
 }
 # Those two KTX recollections were repaired in the earlier P0 unit.  They are
 # now accepted history too, not permission for this direct-progress edit.
@@ -98,8 +98,8 @@ W188_ACCEPTED_KTX_KNOWN_SHA256 = {
     "ko": "321318385aa6ca769be1be266415ff851afdab780548bc875c362c1656fc30f6",
     "en": "2ef1e17f80b2bf212e28b9ddda1cad825b22b38fde4c0edc5f8361b7666ed3ab",
     "ja": "a70456c6c346e6397239d872ea7248d31c2fc0d3636cdc65746a9ecce309bdfe",
-    "zh-CN": "4ff3dd33d264e42c5104d29be8776e192f026bf0b190293c34e65d13716b3714",
-    "zh-TW": "30b476b5aae11b36a27ccc1177453a78df9a99d8b07a3b6f8eb396fd1f58149c",
+    "zh-CN": "d7eff517fcb79da2e651a9b91a4eab34e82e80caf7cd811abf99c48c6cda1363",
+    "zh-TW": "70dfc1dab80dac6171a95868edbce66a4b3be0b0408941df3a7ce378e01d1333",
 }
 # Five-locale ward call from the staged hospital journey in ab7fc27.
 W188_ROOT_DEFAULT_SHA256 = {
@@ -119,8 +119,8 @@ W188_LEGACY_CHOICES_SHA256 = {
     "ko": "c749810192f7437cb3dc6e345b8850a523d59eda1eafcef33cf3201849d47c7a",
     "en": "59764bdf1ec65da5c4a795e10a01039d0719e34fbd70f41299d4cbec77283a3a",
     "ja": "06bd025d9afad89c63d6db3142c755de2a545d46cdae25d2602d3bf266084a97",
-    "zh-CN": "abb67b67367b6b4a78655170e70a4762888036925b358ed9c20a481e4ef84f27",
-    "zh-TW": "270be7f9f157257b04ce722f57469775b543886eee588ed5c4ab6aed0f8dba88",
+    "zh-CN": "671051db85f765c7fb100df96eba8cea3281cb67efc1fb74162dcacc78a04e25",
+    "zh-TW": "a004d3d58335a072d0a212b9311e920292383da7d9e2df4d38175a1d5cd23484",
 }
 
 SANGCHUL_LIVE_ID = "arc_sangchul_year3"

@@ -1,8 +1,8 @@
 [
   {
     "id": "callback_jaehyuk_publicly_exposed_echo",
-    "title": "Jaehyuk 的事曝光之後",
-    "description": "Jaehyuk 的事被公開揭露，已經是兩個月前的事。\n身為直接牽涉其中的人——心裡留下了複雜的情緒。\n今天，聽說後續的事情已經處理好了。",
+    "title": "宰赫的事曝光之後",
+    "description": "宰赫的事被公開揭露，已經是兩個月前的事。\n身為直接牽涉其中的人——心裡留下了複雜的情緒。\n今天，聽說後續的事情已經處理好了。",
     "choices": [
       {
         "text": "覺得事情終於結束了",
@@ -17,7 +17,7 @@
   {
     "id": "callback_jaehyuk_standoff_won_echo",
     "title": "挺身對抗，贏了",
-    "description": "與 Jaehyuk 對抗，最後贏了，已經是兩個月前的事。\n今天，回想起那時的情景。\n贏了，也不全是好事。",
+    "description": "與宰赫對抗，最後贏了，已經是兩個月前的事。\n今天，回想起那時的情景。\n贏了，也不全是好事。",
     "choices": [
       {
         "text": "覺得贏了是應有的結果",
@@ -32,7 +32,7 @@
   {
     "id": "callback_jaehyuk_testified_echo",
     "title": "作證之後",
-    "description": "為 Jaehyuk 那件事作證，已經是兩個月前的事。\n那不是個容易的決定。\n今天，結果出來了。",
+    "description": "為宰赫那件事作證，已經是兩個月前的事。\n那不是個容易的決定。\n今天，結果出來了。",
     "choices": [
       {
         "text": "確認了結果",
@@ -43,7 +43,7 @@
   {
     "id": "callback_father_warm_moment_echo",
     "title": "與父親的溫暖時刻",
-    "description": "第一次與父親真正心意相通，已經是兩個月前的事。\n那時的感受，至今仍留在心裡。\n今天，父親毫無預告地傳來訊息。\n「Minjun 啊。吃飯了沒？」",
+    "description": "第一次與父親真正心意相通，已經是兩個月前的事。\n那時的感受，至今仍留在心裡。\n今天，父親毫無預告地傳來訊息。\n「敏俊啊。吃飯了沒？」",
     "choices": [
       {
         "text": "「嗯，吃過了。爸，您呢？」",
@@ -102,27 +102,27 @@
   },
   {
     "id": "callback_sangchul_deal_regret_echo",
-    "title": "對 Sangchul 的交易感到惋惜",
-    "description": "開始後悔拒絕 Sangchul 的提議，已經是兩個月前的事。\n今天，見到了 Sangchul。",
+    "title": "對相哲的交易感到惋惜",
+    "description": "開始後悔拒絕相哲的提議，已經是兩個月前的事。\n今天，見到了相哲。",
     "choices": [
       {
         "text": "說了「老實說，我覺得很可惜。」",
-        "result_text": "我說：「那時沒做，我覺得很可惜。」\nSangchul 說：「但你當時也是有理由的，不是嗎？」"
+        "result_text": "我說：「那時沒做，我覺得很可惜。」\n相哲說：「但你當時也是有理由的，不是嗎？」"
       },
       {
         "text": "就讓它過去",
-        "result_text": "沒再提。\nSangchul 也沒再提。"
+        "result_text": "沒再提。\n相哲也沒再提。"
       }
     ]
   },
   {
     "id": "callback_sangchul_deeper_trust_echo",
-    "title": "與 Sangchul 更深的信任",
-    "description": "與 Sangchul 之間的信任更深了一層，已經是三個月前的事。\n今天，Sangchul 小心地說起自己的私事。",
+    "title": "與相哲更深的信任",
+    "description": "與相哲之間的信任更深了一層，已經是三個月前的事。\n今天，相哲小心地說起自己的私事。",
     "choices": [
       {
         "text": "靜靜地聽",
-        "result_text": "聽了。\nSangchul 說：「這話，我只對你說。」"
+        "result_text": "聽了。\n相哲說：「這話，我只對你說。」"
       },
       {
         "text": "陪他一起想辦法",

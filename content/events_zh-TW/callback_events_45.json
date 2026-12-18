@@ -96,7 +96,7 @@
   {
     "id": "callback_held_through_loss_echo",
     "title": "第一次虧損，選擇撐住",
-    "description": "第一次面對投資虧損時，{name}想著『就像Sangchul說的，市場總有一天會回來』，選擇了撐住。\n\n那時撐下來的結果如何？\n\n今天，帳面虧損又亮著紅字。",
+    "description": "第一次面對投資虧損時，{name}想著『就像相哲說的，市場總有一天會回來』，選擇了撐住。\n\n那時撐下來的結果如何？\n\n今天，帳面虧損又亮著紅字。",
     "choices": [
       {
         "text": "按原則撐住是對的——不動搖",
@@ -126,7 +126,7 @@
   {
     "id": "callback_stayed_up_studying_echo",
     "title": "讀書讀到凌晨2點的那一夜",
-    "description": "住考試院時，Hyunsu去睡之後，{name}仍讀書讀到凌晨2點。\n\n那些深夜一點點累積，成就了今天。\n\n今天，依然在深夜坐在書桌前。",
+    "description": "住考試院時，賢秀去睡之後，{name}仍讀書讀到凌晨2點。\n\n那些深夜一點點累積，成就了今天。\n\n今天，依然在深夜坐在書桌前。",
     "choices": [
       {
         "text": "那些深夜，沒有白費",

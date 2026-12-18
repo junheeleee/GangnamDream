@@ -73,11 +73,11 @@
   },
   {
     "id": "callback_daeun_reconnected_echo",
-    "title": "与Daeun重新联系之后",
-    "description": "和疏远了一阵的Daeun重新联系，已经两个月了。\n起初很尴尬。\n今天，她先提出想见面。",
+    "title": "与多恩重新联系之后",
+    "description": "和疏远了一阵的多恩重新联系，已经两个月了。\n起初很尴尬。\n今天，她先提出想见面。",
     "choices": [
       {"text": "见面", "result_text": "见面了。"},
-      {"text": "先问是什么样的见面", "result_text": "先问了是什么样的见面。\nDaeun 说：“没什么特别的。”"}
+      {"text": "先问是什么样的见面", "result_text": "先问了是什么样的见面。\n多恩说：“没什么特别的。”"}
     ]
   },
   {

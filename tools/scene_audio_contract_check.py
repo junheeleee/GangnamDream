@@ -136,8 +136,8 @@ W230_WRITE_ANCHORS = {
             "ko": "민서가 현재 표지와 문서의 마지막 상태를 둘째 줄에 적었다.",
             "en": "Minseo write the current label and the document's last state on the second line.",
             "ja": "ミンソが現在の表紙と書類の最後の状態を二行目に書いた。",
-            "zh-CN": "Minseo才在第二行写下当前的封面和文件的最终状态。",
-            "zh-TW": "Minseo 才在第二行寫下目前的封面和文件最後的狀態。",
+            "zh-CN": "敏瑞才在第二行写下当前的封面和文件的最终状态。",
+            "zh-TW": "敏瑞才在第二行寫下目前的封面和文件最後的狀態。",
         },
     },
     "1": {
@@ -152,8 +152,8 @@ W230_WRITE_ANCHORS = {
             "ko": "다은은 둘째 줄에 자기가 쓴 저녁의 날짜를 적었다.",
             "en": "Daeun wrote the dates of her evenings on the second.",
             "ja": "ダウンは二行目に、自分が使った夜の日付を書いた。",
-            "zh-CN": "Daeun在第二行写下自己花掉的那些晚上的日期。",
-            "zh-TW": "Daeun 在第二行寫下自己花掉的那些晚上的日期。",
+            "zh-CN": "多恩在第二行写下自己花掉的那些晚上的日期。",
+            "zh-TW": "多恩在第二行寫下自己花掉的那些晚上的日期。",
         },
     },
     "2": {
@@ -161,8 +161,8 @@ W230_WRITE_ANCHORS = {
             "ko": "민서는 표지와 문서의 마지막 상태를 오른쪽 줄에 직접 적었다.",
             "en": "Minseo wrote the label and the document's last state on the right.",
             "ja": "ミンソは表紙と書類の最後の状態を右の行に、自分で書いた。",
-            "zh-CN": "Minseo在右边一行写下封面和文件的最终状态。",
-            "zh-TW": "Minseo 在右側那行，親手寫下封面和文件最後的狀態。",
+            "zh-CN": "敏瑞在右边一行写下封面和文件的最终状态。",
+            "zh-TW": "敏瑞在右側那行，親手寫下封面和文件最後的狀態。",
         },
     },
 }

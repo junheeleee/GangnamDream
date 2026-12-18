@@ -1,23 +1,23 @@
 [
   {
     "id": "callback_daeun_supportive_echo",
-    "title": "Daeun的鼓励之后",
-    "description": "Daeun为我打气，已经过去两个月了。\n那份支持留在心里很久。\n今天，Daeun联系了我。",
+    "title": "多恩的鼓励之后",
+    "description": "多恩为我打气，已经过去两个月了。\n那份支持留在心里很久。\n今天，多恩联系了我。",
     "choices": [
       {
         "text": "说自己过得不错",
-        "result_text": "说了自己过得不错。\nDaeun说：“那就好。”"
+        "result_text": "说了自己过得不错。\n多恩说：“那就好。”"
       },
       {
         "text": "先问问她的近况",
-        "result_text": "先问了她过得怎么样。\nDaeun停了一下，才回答。"
+        "result_text": "先问了她过得怎么样。\n多恩停了一下，才回答。"
       }
     ]
   },
   {
     "id": "callback_daeun_guarded_echo",
     "title": "直到戒备松开",
-    "description": "Daeun与我保持距离，已有两个月。\n这段时间，偶尔也会碰上一次面。\n今天，是她先开了口。",
+    "description": "多恩与我保持距离，已有两个月。\n这段时间，偶尔也会碰上一次面。\n今天，是她先开了口。",
     "choices": [
       {
         "text": "自然地接话",
@@ -25,37 +25,37 @@
       },
       {
         "text": "问：“怎么突然这样？”",
-        "result_text": "我问：“怎么突然这样？”\nDaeun笑着说：“没什么。”"
+        "result_text": "我问：“怎么突然这样？”\n多恩笑着说：“没什么。”"
       }
     ]
   },
   {
     "id": "callback_daeun_understood_echo",
     "title": "被理解之后",
-    "description": "Daeun理解了我，已经过去两个月了。\n那种感觉留了很久。\n今天，她第一次——说起了自己的事。",
+    "description": "多恩理解了我，已经过去两个月了。\n那种感觉留了很久。\n今天，她第一次——说起了自己的事。",
     "choices": [
       {
         "text": "静静地听",
-        "result_text": "听了。\nDaeun说：“Minjun，这话我只跟你说。”"
+        "result_text": "听了。\n多恩说：“敏俊，这话我只跟你说。”"
       },
       {
         "text": "陪她一起想",
-        "result_text": "陪她一起想了想。\nDaeun说：“没想到这种事，也能有人一起想。”"
+        "result_text": "陪她一起想了想。\n多恩说：“没想到这种事，也能有人一起想。”"
       }
     ]
   },
   {
     "id": "callback_daeun_deflected_echo",
     "title": "就那样错过之后",
-    "description": "那次没有理会Daeun，已经过去两个月。\n还是偶尔能看见她。\n今天，又碰面了。",
+    "description": "那次没有理会多恩，已经过去两个月。\n还是偶尔能看见她。\n今天，又碰面了。",
     "choices": [
       {
         "text": "这次认真打个招呼",
-        "result_text": "这次先打了招呼。\nDaeun的脸上闪过一丝惊讶。"
+        "result_text": "这次先打了招呼。\n多恩的脸上闪过一丝惊讶。"
       },
       {
         "text": "又就这么走过去",
-        "result_text": "又就这么走了过去。\nDaeun也就这么走了过去。"
+        "result_text": "又就这么走了过去。\n多恩也就这么走了过去。"
       }
     ]
   },

@@ -79,8 +79,8 @@ PROTECTED_REUSE_LEAF_COUNT = 8
 # This eight-leaf reuse still has its own genuine semantic seal.
 PROTECTED_REUSE_TARGET_LEAVES_SHA256 = {
     "ja": "3c0502f2c9637a0952db5df264672f88fbab37a811a704223697911b2a55cf61",
-    "zh-CN": "9ad2711fd53adbe573eeda4c9862814c8a18127a915ace4e173a078f681e5fe4",
-    "zh-TW": "3441bd84c438fe26f803aceca6db9b3a09765080fd23fca91b15e0906d954429",
+    "zh-CN": "2b7d7f0952877f55c2d752b0fcb510de0fcf8f6e9bf5a4d3c535f0e6ba785d42",
+    "zh-TW": "51e3c6ab48045d60bc46798b2e0a2d0258d2f034a7414a0b189701a02fca9afc",
 }
 ACCEPTANCE_LEDGER_PATH = Path("content/meta/full_game_localization.json")
 

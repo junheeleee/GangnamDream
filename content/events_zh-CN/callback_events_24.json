@@ -28,19 +28,19 @@
   },
   {
     "id": "callback_jaehyuk_trusted_fully_echo",
-    "title": "完全相信Jaehyuk之后",
-    "description": "完全相信Jaehyuk，把一切都与他分享，已经是两个月前的事了。\n从那以后，关系变了。\n今天，看到了Jaehyuk如何回应这份信任。",
+    "title": "完全相信宰赫之后",
+    "description": "完全相信宰赫，把一切都与他分享，已经是两个月前的事了。\n从那以后，关系变了。\n今天，看到了宰赫如何回应这份信任。",
     "choices": [
-      {"text": "觉得自己信对了人", "result_text": "Jaehyuk没有辜负这份信任。\nJaehyuk在约好的那天准时联系了。"},
-      {"text": "觉得自己信错了人", "result_text": "Jaehyuk正在利用这份信任为自己谋利。\n{name}把交给Jaehyuk的资料清单从头又看了一遍。"}
+      {"text": "觉得自己信对了人", "result_text": "宰赫没有辜负这份信任。\n宰赫在约好的那天准时联系了。"},
+      {"text": "觉得自己信错了人", "result_text": "宰赫正在利用这份信任为自己谋利。\n{name}把交给宰赫的资料清单从头又看了一遍。"}
     ]
   },
   {
     "id": "callback_jaehyuk_stood_up_echo",
-    "title": "与Jaehyuk正面交锋之后",
-    "description": "与Jaehyuk正面交锋已经两个月了。\n关系冷了下来。\n今天，Jaehyuk主动联系了过来。",
+    "title": "与宰赫正面交锋之后",
+    "description": "与宰赫正面交锋已经两个月了。\n关系冷了下来。\n今天，宰赫主动联系了过来。",
     "choices": [
-      {"text": "接起来", "result_text": "接了。\nJaehyuk说：“那时候你直接告诉我——谢谢。”"},
+      {"text": "接起来", "result_text": "接了。\n宰赫说：“那时候你直接告诉我——谢谢。”"},
       {"text": "不接", "result_text": "没有接。\n站出来与他对抗——也有要让这段关系到此为止的意思。"}
     ]
   },
@@ -55,19 +55,19 @@
   },
   {
     "id": "callback_daeun_chose_her_echo",
-    "title": "选择Daeun之后",
-    "description": "有所舍弃，选择了Daeun，已经是两个月前的事了。\n那个选择改变了这段关系。\n今天，Daeun说起了那个选择。",
+    "title": "选择多恩之后",
+    "description": "有所舍弃，选择了多恩，已经是两个月前的事了。\n那个选择改变了这段关系。\n今天，多恩说起了那个选择。",
     "choices": [
-      {"text": "告诉她，那个选择是对的", "result_text": "说那个选择是对的。\nDaeun说：“那时候，你很难熬吧？”"},
-      {"text": "承认自己的感受很复杂", "result_text": "说心里很复杂。\nDaeun点了点头。"}
+      {"text": "告诉她，那个选择是对的", "result_text": "说那个选择是对的。\n多恩说：“那时候，你很难熬吧？”"},
+      {"text": "承认自己的感受很复杂", "result_text": "说心里很复杂。\n多恩点了点头。"}
     ]
   },
   {
     "id": "callback_daeun_committed_echo",
-    "title": "真心为Daeun付出之后",
-    "description": "和Daeun约好守在彼此身边，已经两个月了。\n小小的约定积累起来。\n今天，Daeun无意间说出了“我们”这个词。",
+    "title": "真心为多恩付出之后",
+    "description": "和多恩约好守在彼此身边，已经两个月了。\n小小的约定积累起来。\n今天，多恩无意间说出了“我们”这个词。",
     "choices": [
-      {"text": "自然地接受", "result_text": "自然地接受了。\nDaeun很自然地说了“我们”，{name}也没有改口。"},
+      {"text": "自然地接受", "result_text": "自然地接受了。\n多恩很自然地说了“我们”，{name}也没有改口。"},
       {"text": "记住这一刻", "result_text": "记住了。\n那些小小的约定，还有“我们”。"}
     ]
   },

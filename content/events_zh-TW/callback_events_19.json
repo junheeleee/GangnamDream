@@ -121,8 +121,8 @@
   },
   {
     "id": "callback_daeun_reconnected_echo",
-    "title": "和 Daeun 重新有了聯繫之後",
-    "description": "和曾經疏遠一陣子的 Daeun 重新有了聯繫，已經兩個月了。\n起初很尷尬。\n今天，是她先說想見面。",
+    "title": "和多恩重新有了聯繫之後",
+    "description": "和曾經疏遠一陣子的多恩重新有了聯繫，已經兩個月了。\n起初很尷尬。\n今天，是她先說想見面。",
     "choices": [
       {
         "text": "見面",
@@ -130,7 +130,7 @@
       },
       {
         "text": "先問是什麼樣的聚會",
-        "result_text": "先問了是什麼樣的聚會。\nDaeun 說：「沒什麼啦。」"
+        "result_text": "先問了是什麼樣的聚會。\n多恩說：「沒什麼啦。」"
       }
     ]
   },

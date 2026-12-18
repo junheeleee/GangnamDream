@@ -67,14 +67,7 @@ EXPECTED_STORY_UI_KEYS = 79
 EXPECTED_TARGET_UI_KEYS = 121
 HANGUL = re.compile(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]")
 ASCII_WORD = re.compile(r"[A-Za-z]{3,}")
-CHINESE_EXACT_NAMES = {
-    "김민준": "Kim Minjun",
-    "한지연": "Han Jiyeon",
-    "김다은": "Kim Daeun",
-    "최재혁": "Choi Jaehyuk",
-    "임상철": "Im Sangchul",
-    "현수": "Hyunsu",
-}
+CHINESE_EXACT_NAMES = {"김민준", "한지연", "김다은", "최재혁", "임상철", "현수"}
 STORY_DEMO_BUSINESS_NAMES = {
     "ja": "ハンビッ流通",
     "zh-CN": "Hanbit 流通",
@@ -372,7 +365,8 @@ def target_text_errors(
             target,
         )
     elif source.strip() in CHINESE_EXACT_NAMES:
-        expected_name = CHINESE_EXACT_NAMES[source.strip()]
+        from zh_translation_audit import cast_form
+        expected_name = cast_form(language, source.strip())
         errors = [] if target == expected_name else [
             f"canonical cast name must be {expected_name!r}"
         ]

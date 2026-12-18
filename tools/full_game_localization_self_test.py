@@ -11,9 +11,51 @@ from pathlib import Path
 from unittest.mock import patch
 
 import full_game_localization as tool
+from zh_translation_audit import _legacy_fixture_names as legacy_fixture
 
 
 class ExchangeTests(unittest.TestCase):
+    def test_chinese_names_follow_source(self):
+        # Independent expected spellings exercise the batch gate as well as
+        # the direct audit (including the unpublished Sujin route).
+        from zh_translation_audit import validate_text
+        names = (
+            ("김민준", "金敏俊", "金敏俊", "Kim Minjun"),
+            ("김다은", "金多恩", "金多恩", "Kim Daeun"),
+            ("한지연", "韩智妍", "韓智妍", "Han Jiyeon"),
+            ("임상철", "林相哲", "林相哲", "Im Sangchul"),
+            ("최재혁", "崔宰赫", "崔宰赫", "Choi Jaehyuk"),
+            ("강현수", "姜贤秀", "姜賢秀", "Kang Hyunsu"),
+            ("이민서", "李敏瑞", "李敏瑞", "Lee Minseo"),
+            ("박수진", "朴秀真", "朴秀真", "Park Sujin"),
+        )
+        for loc in ("zh-CN", "zh-TW"):
+            said = "说。" if loc == "zh-CN" else "說。"
+            def check(ko, text, expected):
+                leaf = tool.Leaf("events", "example", "content/events/example.json",
+                                 ("description",), ko, "event_standard")
+                with self.subTest(locale=loc, ko=ko, text=text):
+                    self.assertEqual(not validate_text(loc, leaf.id, ko, text), expected)
+                    self.assertEqual(not tool.translation_errors(leaf, loc, text), expected)
+            for ko, cn, tw, roman in names:
+                full = cn if loc == "zh-CN" else tw
+                short = full[1:]
+                check(ko, full, True)
+                check(ko, roman, False)
+                check(ko, short, False)
+                line = ko[1:] + ("이" if (ord(ko[-1]) - ord("가")) % 28 else "가") + " 말했다."
+                check(line, short + said, True)
+                check(line, full + said, False)
+                check(line, short + " " + said, False)
+                check(line, short + roman.split()[1] + said, False)
+            check("배송 지연이 발생했다.", "配送延误了。" if loc == "zh-CN" else "配送延誤了。", True)
+            check("{name}이 말했다.", "{name}" + said, True)
+            check("{name}이 말했다.", "敏俊" + said, False)
+            check("김 부장", "金部长" if loc == "zh-CN" else "金部長", True)
+            check("한PD건설", "韩PD建设" if loc == "zh-CN" else "韓PD建設", True)
+            check("김 부장", "Manager Kim", False)
+            check("한PD건설", "HanPD 建设", False)
+
     def test_punctuation_preserves_reviewed_quantities_but_not_changed_values(self):
         from zh_translation_audit import quantity_context, _QUANTITY_CONTEXTS
 
@@ -88,14 +130,8 @@ class ExchangeTests(unittest.TestCase):
                   "{name}은 집값을 볼 때마다 아직도 계산기부터 켰다. 비교하지 않으려 했는데, "
                   "사진을 넘기다 보니 또 자기 형편과 견주고 있었다.")
         targets = {
-            "zh-CN": ("Mingi 的婚礼请柬", "高中同学 Mingi 发来了婚礼请柬。\n\n"
-                      "群聊里也发来公寓照片。“终于有自己的家了！”正要点赞，又停了下来。"
-                      "{name}每次看房价，还是先打开计算器。明明不想比较，可翻着照片，"
-                      "不知不觉又拿自己的处境作了比较。"),
-            "zh-TW": ("Mingi 的喜帖", "高中同學 Mingi 寄來喜帖。\n\n"
-                      "群組裡也出現公寓照片。「終於買了自己的家！」正要按讚，卻停了下來。"
-                      "每次看見房價，{name}仍先打開計算機。明明不想比較，翻著照片，"
-                      "卻又拿自己的處境來對照。"),
+            "zh-CN": ("敏基的婚礼请柬", '高中同学敏基发来了婚礼请柬。\n\n群聊里也发来公寓照片。“终于有自己的家了！”正要点赞，又停了下来。{name}每次看房价，还是先打开计算器。明明不想比较，可翻着照片，不知不觉又拿自己的处境作了比较。'),
+            "zh-TW": ("敏基的喜帖", '高中同學敏基寄來喜帖。\n\n群組裡也出現公寓照片。「終於買了自己的家！」正要按讚，卻停了下來。每次看見房價，{name}仍先打開計算機。明明不想比較，翻著照片，卻又拿自己的處境來對照。'),
         }
         return source, targets[locale]
 
@@ -119,10 +155,10 @@ class ExchangeTests(unittest.TestCase):
             for path, ko, target in (("description", source, body), ("title", "민기의 청첩장", title)):
                 leaf = tool.Leaf("events", "arc_year_two_pressure", "content/events/arc_midgame.json",
                                  (path,), ko, "event_standard", "shipping")
-                bads = [target.replace("Mingi", name) for name in
-                        ("", "Hyunsu", "Mingi Mingi", "XMingi", "MingiX", "Mingi（敏基）", "민기")]
+                bads = [target.replace("敏基", name) for name in
+                        ("", "Hyunsu", "Mingi Mingi", "XMingi", "MingiX", "敏基（敏基）", "민기")]
                 bads += [target + " Alpha", target + " 100美元", target + " {extra}"]
-                bads += [target.replace("Mingi", "\nMingi"),
+                bads += [target.replace("敏基", "\nMingi"),
                          target.replace("喜帖", "工作").replace("请柬", "工作")]
                 if path == "description":
                     bads.append(target.replace("高中同学", "公司老板").replace("高中同學", "公司老闆"))
@@ -143,7 +179,7 @@ class ExchangeTests(unittest.TestCase):
                 leaf = tool.Leaf("events", "arc_year_two_pressure", "content/events/arc_midgame.json",
                                  ("description",), old, "event_standard", "shipping")
                 self.assertEqual(tool.translation_errors(leaf, locale, body), [])
-                self.assertTrue(tool.translation_errors(leaf, locale, body.replace("Mingi", "Mingi（敏基）")))
+                self.assertTrue(tool.translation_errors(leaf, locale, body.replace("敏基", "敏基（敏基）")))
         for digest, role in (
                 ("a30c3256b8270e52dcb99a06d2bce7fd8cf0d98d209dc17ec5caa2c4adf2b071", "mingi_reply"),
                 ("7714592166adcfbfc7aa7332632dbc66d1664706507014e723deda952a8dd400", "mingi_send")):
@@ -669,10 +705,10 @@ class ExchangeTests(unittest.TestCase):
 
         # The four ORDER-265 failures are source-frozen, not helper outputs.
         originals = (
-            ("hyunsu", "zh-CN", "강현수 (친구)", "Kang Hyunsu", "朋友", "友人"),
-            ("hyunsu", "zh-TW", "강현수 (친구)", "Kang Hyunsu", "朋友", "友人"),
-            ("jaehyuk", "zh-CN", "최재혁 (군대 동기)", "Choi Jaehyuk", "同期战友", "军中同期"),
-            ("jaehyuk", "zh-TW", "최재혁 (군대 동기)", "Choi Jaehyuk", "軍中同梯", "同期戰友"),
+            ("hyunsu", "zh-CN", "강현수 (친구)", "姜贤秀", "朋友", "友人"),
+            ("hyunsu", "zh-TW", "강현수 (친구)", "姜賢秀", "朋友", "友人"),
+            ("jaehyuk", "zh-CN", "최재혁 (군대 동기)", "崔宰赫", "同期战友", "军中同期"),
+            ("jaehyuk", "zh-TW", "최재혁 (군대 동기)", "崔宰赫", "軍中同梯", "同期戰友"),
         )
         cases = []
 
@@ -685,7 +721,7 @@ class ExchangeTests(unittest.TestCase):
             expected = target
             if mask_role is not None:
                 # Independent literal role span: never invoke the adapter to
-                # manufacture its expected output or remove the Latin name.
+                # manufacture its expected output or remove the Chinese name.
                 start = target.index(mask_role)
                 expected = target[:start] + " " * len(mask_role) + target[start + len(mask_role):]
             cases.append({
@@ -708,11 +744,11 @@ class ExchangeTests(unittest.TestCase):
         for row in originals[:2]:
             language, name, role = row[1], row[3], row[4]
             target = name + " (" + role + ")"
-            alias = "姜贤秀" if language == "zh-CN" else "姜賢秀"
+            alias = "康贤洙" if language == "zh-CN" else "康賢洙"
             add("han_only", row, alias + " (朋友)")
             add("added_alias", row, name + " (" + alias + ")")
-            add("surname_missing", row, "Hyunsu (朋友)")
-            add("wrong_person", row, "Choi Jaehyuk (朋友)")
+            add("surname_missing", row, name[1:] + " (朋友)")
+            add("wrong_person", row, "崔宰赫 (朋友)")
             add("square_brackets", row, name + " [朋友]")
             add("duplicate_role", row, target + " (朋友)")
             add("prefix_alias", row, "(" + alias + ") " + target)
@@ -728,7 +764,7 @@ class ExchangeTests(unittest.TestCase):
             add("newline", row, target + "\n", component="newline")
             add("english_role", row, name + " (Friend)")
             add("empty", row, "")
-            add("other_cast_off", row, "Kim Minjun (朋友)", source="김민준 (친구)")
+            add("other_cast_off", row, "金敏俊 (朋友)", source="김민준 (친구)")
             add("wrong_name_case", row, "kang Hyunsu (朋友)")
         for row in originals:
             wrong_role = ("同期战友" if row[1] == "zh-CN" else "軍中同梯") \
@@ -6171,16 +6207,18 @@ class ExchangeTests(unittest.TestCase):
         self.assertEqual(tool.translation_errors(leaf, 'ja', native), [])
 
     def test_family_source_bound_minsu(self):
-        from zh_translation_audit import _untranslated_english_errors as check
+        from zh_translation_audit import validate_text
+        def check(source, target):
+            return validate_text("zh-TW", "family", source, target)
         for source, target in (
-            ('옆집 민수 알지?', '知道隔壁家的Minsu吧？'),
-            ('민수가 꼴등이었다.', 'Minsu是最後一名。'),
-            ('민수를 기억했다.', '記得Minsu。'),
+            ('옆집 민수 알지?', '知道隔壁家的民洙吧？'),
+            ('민수가 꼴등이었다.', '民洙是最後一名。'),
+            ('민수를 기억했다.', '記得民洙。'),
         ):
             self.assertEqual(check(source, target), [], (source, target))
         for source, target in (
-            ('민준을 기억했다.', '記得Minsu。'),
-            ('옆집 김민수 알지?', '知道Minsu吧？'),
+            ('민준을 기억했다.', '記得民洙。'),
+            ('옆집 김민수 알지?', '知道民洙吧？'),
             ('민수가 꼴등이었다.', 'MinsuPlus是最後一名。'),
             ('민수가 꼴등이었다.', 'Minsu_是最後一名。'),
         ):
@@ -6356,8 +6394,8 @@ class ExchangeTests(unittest.TestCase):
              ('感覺那聲音的溫度降了一度左右。', '感覺那聲音的溫度降了半分鐘左右。', '感覺那聲音的溫度降了負半度左右。', '感覺那聲音的溫度降了十 半度左右。', '感覺那聲音的溫度降了負0.5度左右。')),
             ('두 분 모두의 자리가 있는 집으로 하자.', ('就找兩位都有位置的家吧。',),
              ('就找兩分鐘都有位置的家吧。', '就找三位都有位置的家吧。', '就找負兩位都有位置的家吧。', '就找十 兩位都有位置的家吧。')),
-            ('다은에게 두 분 뒤 같은 파일을 보냈다.', ('兩分鐘後把同一份檔案傳給Daeun。',),
-             ('兩位後把同一份檔案傳給Daeun。',)),
+            ('다은에게 두 분 뒤 같은 파일을 보냈다.', ('兩分鐘後把同一份檔案傳給多恩。',),
+             ('兩位後把同一份檔案傳給多恩。',)),
         ):
             leaf = tool.Leaf('events', 'example', 'content/events/arc_daeun_married.json', ('description',), source, 'event_standard')
             for good in goods:
@@ -6628,9 +6666,9 @@ class ExchangeTests(unittest.TestCase):
             ('컵라면 두 개를 먹었다.', '吃了兩碗杯麵。'),
             ('대답해야 할 사람은 셋이었다.', '得向三個人回答。'),
             ('평생 한 번도 안 했던 말을 했다.', '說了一輩子從沒說過的話。'),
-            ('김다은이라는 이름이 입력돼 있었다.', 'R3 最後一頁填著「Kim Daeun」。'),
-            ("등기부의 '김다은' 세 글자를 짚는다.", '點著登記簿上「Kim Daeun」的三個字。'),
-            ("등기부의 '김다은' 세 글자를 짚는다.", '點著登記簿上「Kim Daeun」的三個韓文字。'),
+            ('김다은이라는 이름이 입력돼 있었다.', 'R3 最後一頁填著「金多恩」。'),
+            ("등기부의 '김다은' 세 글자를 짚는다.", '點著登記簿上「金多恩」的三個字。'),
+            ("등기부의 '김다은' 세 글자를 짚는다.", '點著登記簿上「金多恩」的三個韓文字。'),
         ):
             leaf = tool.Leaf('events', 'example', 'content/events/arc_midgame.json', ('description',), source, 'event_standard')
             # The display-label fixture must preserve the source document ID.
@@ -6652,11 +6690,11 @@ class ExchangeTests(unittest.TestCase):
             ('컵라면 두 개를 먹었다.', '吃了三碗杯麵。'),
             ('대답해야 할 사람은 셋이었다.', '得向四個人回答。'),
             ('평생 한 번도 안 했던 말을 했다.', '說了這輩子說過一次的話。'),
-            ('R3 마지막 장에는 김다은이라는 이름이 입력돼 있었다.', 'R3 最後一頁填著「Kim Daeun」金多恩。'),
-            ("등기부의 '김다은' 세 글자를 짚는다.", '點著登記簿上金多恩「Kim Daeun」的三個字。'),
-            ("등기부의 '김다은' 세 글자를 짚는다.", '點著登記簿上「Kim Daeun」金多恩的三個字。'),
-            ("등기부의 '김다은' 세 글자를 짚는다.", '點著登記簿上「Kim Daeun」金多恩的三個韓文字。'),
-            ("등기부의 '김다은' 세 글자를 짚는다.", '點著登記簿上金多恩「Kim Daeun」的三個韓文字。'),
+            ('R3 마지막 장에는 김다은이라는 이름이 입력돼 있었다.', 'R3 最後一頁填著「金多恩」金多恩。'),
+            ("등기부의 '김다은' 세 글자를 짚는다.", '點著登記簿上金多恩「金多恩」的三個字。'),
+            ("등기부의 '김다은' 세 글자를 짚는다.", '點著登記簿上「金多恩」金多恩的三個字。'),
+            ("등기부의 '김다은' 세 글자를 짚는다.", '點著登記簿上「金多恩」金多恩的三個韓文字。'),
+            ("등기부의 '김다은' 세 글자를 짚는다.", '點著登記簿上金多恩「金多恩」的三個韓文字。'),
         ):
             leaf = tool.Leaf('events', 'example', 'content/events/arc_midgame.json', ('description',), source, 'event_standard')
             self.assertTrue(tool.translation_errors(leaf, 'zh-TW', bad), (source, bad))
@@ -6847,11 +6885,11 @@ class ExchangeTests(unittest.TestCase):
 
     def test_year_four_source_bound_minseo_name_and_facts(self):
         for source, target in (
-            ('이민서가 웃었다.', 'Lee Minseo 笑了。'),
-            ('민서가 말했다.', 'Minseo 說了。'),
-            ('이민서', 'Lee Minseo'),
-            ('민서', 'Minseo'),
-            ('이민서입니다.', '我是 Lee Minseo。'),
+            ('이민서가 웃었다.', '李敏瑞笑了。'),
+            ('민서가 말했다.', '敏瑞說了。'),
+            ('이민서', '李敏瑞'),
+            ('민서', '敏瑞'),
+            ('이민서입니다.', '我是李敏瑞。'),
             ('두 사실을 같은 줄에 놓았다.', '把兩個事實放在同一行。'),
         ):
             leaf = tool.Leaf('events', 'example', 'content/events/arc_new_characters.json', ('description',), source, 'event_standard')
@@ -6859,11 +6897,11 @@ class ExchangeTests(unittest.TestCase):
 
     def test_year_four_name_and_fact_mutations(self):
         for source, targets in (
-            ('이민서가 웃었다.', ('Minseo 笑了。', 'Lee Minseox 笑了。', 'XLee Minseo 笑了。', 'Lee MinseoETF 笑了。', 'Lee Minseo（李敏書）笑了。', '李敏書笑了。')),
-            ('민서가 말했다.', ('Lee Minseo 說了。', 'Minseox 說了。')),
-            ('이민서류를 봤다.', ('看了 Lee Minseo。',)),
-            ('민서류를 봤다.', ('看了 Minseo。',)),
-            ('그가 웃었다.', ('Lee Minseo 笑了。', 'Minseo 笑了。')),
+            ('이민서가 웃었다.', ('敏瑞笑了。', '李 Minseox 笑了。', 'XLee 敏瑞笑了。', '李 MinseoETF 笑了。', '李敏瑞（李敏書）笑了。', '李敏書笑了。')),
+            ('민서가 말했다.', ('李敏瑞說了。', 'Minseox 說了。')),
+            ('이민서류를 봤다.', ('看了李敏瑞。',)),
+            ('민서류를 봤다.', ('看了敏瑞。',)),
+            ('그가 웃었다.', ('李敏瑞笑了。', '敏瑞笑了。')),
             ('두 사실을 같은 줄에 놓았다.', ('三個事實。', '負兩個事實。', '十 兩個事實。')),
         ):
             leaf = tool.Leaf('events', 'example', 'content/events/arc_new_characters.json', ('description',), source, 'event_standard')
@@ -6887,10 +6925,10 @@ class ExchangeTests(unittest.TestCase):
             ('아버지를 망하게 한 사람.', '讓父親一敗塗地的人。'),
             ('미뤘던 전화 한 통을 걸었다.', '撥了那通拖著沒打的電話。'),
             ('반 년 만에 러닝화를 꺼냈다. 첫날 3킬로 뛰다 죽는 줄 알았다.', '隔了半年，拿出跑鞋。第一天跑三公里，就覺得要死了。'),
-            ('임씨라고 했다. 임. 상. 철.', '說是姓 Im。Im。Sang。Chul。'),
-            ('임가라고 했다.', '說是姓 Im。'),
-            ('임 모 씨라고 했다.', '說是 Im 某。'),
-            ('창원 김씨요.', '昌原那位姓 Kim 的。'),
+            ('임씨라고 했다. 임. 상. 철.', '說是姓林。林。相。哲。'),
+            ('임가라고 했다.', '說是姓林。'),
+            ('임 모 씨라고 했다.', '說是林某。'),
+            ('창원 김씨요.', '昌原那位姓金的。'),
             ('등록 이력 한 줄.', '一筆登記紀錄。'),
             ('여섯 자리와 연도, 지방법원 코드.', '六位數與年份、地方法院代碼。'),
             ('한 번 걸린 의심.', '一旦起了疑心。'),
@@ -6927,7 +6965,7 @@ class ExchangeTests(unittest.TestCase):
                 '隔了半年，拿出跑鞋。第一天跑四公里，就覺得要死了。',
                 '隔了半年，拿出跑鞋。第一天三公斤。',
                 '隔了負半年，拿出跑鞋。第一天跑三公里。')),
-            ('임씨라고 했다. 임. 상. 철.', ('姓 Im。Im。Chul。Sang。', '姓 Im。Im。Sang。Chulx。')),
+            ('임씨라고 했다. 임. 상. 철.', ('姓林。林。Chul。Sang。', '姓林。林。Sang。Chulx。')),
             ('임가공업이라고 했다.', ('Im。',)),
             ('임씨라고 했다.', ('姓 Imx。', 'Im。Sang。Chul。')),
             ('임 모 씨라고 했다.', ('Imx。',)),
@@ -6974,7 +7012,7 @@ class ExchangeTests(unittest.TestCase):
             ("다음 한 달", "下个月"),
             ("다음 한 달", "接下来的一个月"),
             ("다음 한 달 반", "接下来的一个半月"),
-            ("현수의 하루를 정하던 시간표", "规定 Hyunsu 每天生活的时间表"),
+            ("현수의 하루를 정하던 시간표", "规定贤秀每天生活的时间表"),
             ("밥 한 번 먹어요", "一起吃个饭吧"),
             ("밥 한 번 먹어요", "一起吃顿饭吧"),
             ("1년치", "一整年"),
@@ -7015,7 +7053,7 @@ class ExchangeTests(unittest.TestCase):
             ("다음 한 달", "负下个月"),
             ("밥 한 번 먹어요", "负吃个饭吧"),
             ("한 달", "下个月"),
-            ("현수의 하루를 정하던 시간표", "规定 Hyunsu 每周生活的时间表"),
+            ("현수의 하루를 정하던 시간표", "规定贤秀每周生活的时间表"),
             ("밥 한 번 먹어요", "一起吃两顿饭吧"),
             ("두 번 먹어요", "一起吃个饭吧"),
             ("1년치", "两整年"),
@@ -7088,7 +7126,7 @@ class ExchangeTests(unittest.TestCase):
         for source, target in (
             ('거실 조명을 한 칸 낮췄다.', '把客廳燈光調暗了一檔。'),
             ('거실 조명을 한 칸 낮췄다.', '把客廳燈光調暗了一格。'),
-            ('신랑석. 그 한 줄 뒤에는 현수가 혼자 앉아 있었다.', '新郎席。後面一排，Hyunsu 獨自坐著。'),
+            ('신랑석. 그 한 줄 뒤에는 현수가 혼자 앉아 있었다.', '新郎席。後面一排，賢秀獨自坐著。'),
             ('두 갈래 사이에 섰다.', '停在兩邊之間。'),
             ('백 명보다 컸다.', '比一百個人還重。'),
             ('서른일곱의 겨울, 카페.', '三十七歲的冬天，咖啡廳。'),
@@ -7101,7 +7139,7 @@ class ExchangeTests(unittest.TestCase):
         for source, targets in (
             ('거실 조명을 한 칸 낮췄다.', ('調暗兩檔。', '調暗負一檔。', '調暗一檔公里。', '調暗一分鐘。')),
             ('신랑석. 그 한 줄 뒤에는 현수가 혼자 앉아 있었다.', tuple(
-                '新郎席。後面' + count + '，Hyunsu 獨自坐著。'
+                '新郎席。後面' + count + '，賢秀獨自坐著。'
                 for count in ('兩排', '負一排', '一排公里', '一分鐘')
             )),
             ('두 갈래 사이에 섰다.', ('三邊', '負兩邊', '兩邊公里', '兩個人')),
@@ -7115,7 +7153,7 @@ class ExchangeTests(unittest.TestCase):
 
     def test_marriage_quantity_suffixes(self):
         for source, target in (
-            ('신랑석. 그 한 줄 뒤에는 현수가 혼자 앉아 있었다.', 'Hyunsu 坐在後面一排'),
+            ('신랑석. 그 한 줄 뒤에는 현수가 혼자 앉아 있었다.', '賢秀坐在後面一排'),
             ('거실 조명을 한 칸 낮췄다.', '一檔'),
             ('두 갈래 사이에 섰다.', '兩邊'),
             ('백 명보다 컸다.', '一百個人'),
@@ -7162,17 +7200,17 @@ class ExchangeTests(unittest.TestCase):
 
     def test_marriage_han_chairman_source_bound_surname(self):
         leaf = tool.Leaf('events', 'example', 'content/events/arc_jiyeon_married.json', ('description',), '누군가는 한 회장의 딸 결혼식에 얼굴을 비춘다.', 'event_standard')
-        for good in ('Han 董事長女兒的婚禮。', 'Han董事長女兒的婚禮。', '參加Han董事長女兒的婚禮。'):
+        for good in ('韓會長女兒的婚禮。', '參加韓會長女兒的婚禮。'):
             self.assertEqual(tool.translation_errors(leaf, 'zh-TW', good), [], good)
-        for bad in ('韓董事長女兒的婚禮。', 'Han（韓）董事長女兒的婚禮。', 'HanETF 董事長女兒的婚禮。', 'Hané 董事長女兒的婚禮。', 'Han_ 董事長女兒的婚禮。', '_Han 董事長女兒的婚禮。', 'Han\u0301 董事長女兒的婚禮。', 'Han한 董事長女兒的婚禮。'):
+        for bad in ('韓董事長女兒的婚禮。', '韓（韓）董事長女兒的婚禮。', 'HanETF 董事長女兒的婚禮。', '韓é 董事長女兒的婚禮。', 'Han_ 董事長女兒的婚禮。', '_Han 董事長女兒的婚禮。', '韓\u0301 董事長女兒的婚禮。', 'Han한 董事長女兒的婚禮。'):
             self.assertTrue(tool.translation_errors(leaf, 'zh-TW', bad), bad)
         for mark in ('\u0301', '\u1ab0', '\u1dc0', '\u20d0', '\ufe20', '\u0903', '\u0488'):
-            for bad in ('Han' + mark + ' 董事長女兒的婚禮。', mark + 'Han 董事長女兒的婚禮。'):
+            for bad in ('Han' + mark + ' 董事長女兒的婚禮。', mark + '韓董事長女兒的婚禮。'):
                 self.assertTrue(tool.translation_errors(leaf, 'zh-TW', bad), repr(bad))
         absent = tool.Leaf('events', 'example', 'content/events/arc_jiyeon_married.json', ('description',), '회장의 딸 결혼식.', 'event_standard')
-        self.assertTrue(tool.translation_errors(absent, 'zh-TW', 'Han 董事長女兒的婚禮。'))
+        self.assertTrue(tool.translation_errors(absent, 'zh-TW', '韓董事長女兒的婚禮。'))
         indefinite = tool.Leaf('events', 'example', 'content/events/arc_jiyeon_married.json', ('description',), '어떤 한 회장이 왔다.', 'event_standard')
-        self.assertTrue(tool.translation_errors(indefinite, 'zh-TW', 'Han 董事長來了。'))
+        self.assertTrue(tool.translation_errors(indefinite, 'zh-TW', '韓董事長來了。'))
 
     def test_relationship_source_bound_brand_names(self):
         for source, target in (
@@ -7192,29 +7230,29 @@ class ExchangeTests(unittest.TestCase):
 
     def test_relationship_source_bound_people(self):
         for source, target, name in (
-            ('김대리에게 슬랙 DM을 보냈다.', '透過 Slack 傳了 DM 給 Kim 代理。', 'Kim'),
-            ('옆 팀 박 씨.', '隔壁組姓 Park 的同事。', 'Park'),
-            ('박과장이 왔다.', 'Park 課長來了。', 'Park'),
-            ('친구 지수에게서 전화가 왔다.', '朋友 Jisu 打電話來。', 'Jisu'),
-            ('준혁이가 말했다.', 'Junhyeok 說。', 'Junhyeok'),
-            ('친구 재훈이도 접속 중이다.', '朋友 Jaehun 也在線上。', 'Jaehun'),
+            ('김대리에게 슬랙 DM을 보냈다.', '透過 Slack 傳了 DM 給金代理。', '金'),
+            ('옆 팀 박 씨.', '隔壁組姓朴的同事。', '朴'),
+            ('박과장이 왔다.', '朴課長來了。', '朴'),
+            ('친구 지수에게서 전화가 왔다.', '朋友智秀打電話來。', '智秀'),
+            ('준혁이가 말했다.', '俊赫說。', '俊赫'),
+            ('친구 재훈이도 접속 중이다.', '朋友在勳也在線上。', '在勳'),
         ):
             leaf = tool.Leaf('events', 'example', 'content/events/relationship_events.json', ('description',), source, 'event_standard')
             self.assertEqual(tool.translation_errors(leaf, 'zh-TW', target), [])
             for bad in (target.replace(name, name + 'X'), target.replace(name, name + '（金）'), target.replace(name, '金智秀')):
                 self.assertTrue(tool.translation_errors(leaf, 'zh-TW', bad), bad)
         leaf = tool.Leaf('events', 'example', 'content/events/relationship_events.json', ('description',), '금융 지수가 올랐다.', 'event_standard')
-        self.assertTrue(tool.translation_errors(leaf, 'zh-TW', 'Jisu 上漲了。'))
+        self.assertTrue(tool.translation_errors(leaf, 'zh-TW', '智秀上漲了。'))
         longer = tool.Leaf('events', 'example', 'content/events/relationship_events.json', ('description',), '친구 지수연에게서 전화가 왔다.', 'event_standard')
-        self.assertTrue(tool.translation_errors(longer, 'zh-TW', '朋友 Jisu 打電話來。'))
+        self.assertTrue(tool.translation_errors(longer, 'zh-TW', '朋友智秀打電話來。'))
 
     def test_relationship_unicode_name_boundaries(self):
         for source, target, name in (
-            ('김대리에게 말했다.', '向Kim代理說了。', 'Kim'),
-            ('박과장이 왔다.', 'Park課長來了。', 'Park'),
-            ('친구 지수에게서 전화가 왔다.', '朋友Jisu打電話來。', 'Jisu'),
-            ('준혁이가 말했다.', 'Junhyeok說。', 'Junhyeok'),
-            ('친구 재훈이도 접속 중이다.', '朋友Jaehun也在線上。', 'Jaehun'),
+            ('김대리에게 말했다.', '向金代理說了。', '金'),
+            ('박과장이 왔다.', '朴課長來了。', '朴'),
+            ('친구 지수에게서 전화가 왔다.', '朋友智秀打電話來。', '智秀'),
+            ('준혁이가 말했다.', '俊赫說。', '俊赫'),
+            ('친구 재훈이도 접속 중이다.', '朋友在勳也在線上。', '在勳'),
             ('링크드인에서 알림이 왔다.', 'LinkedIn傳來通知。', 'LinkedIn'),
             ('인스타를 열었다.', '打開Instagram。', 'Instagram'),
             ('슬랙을 열었다.', '打開Slack。', 'Slack'),
@@ -7310,12 +7348,12 @@ class ExchangeTests(unittest.TestCase):
 
     def test_relationship_missed_call_count(self):
         leaf = tool.Leaf('events', 'example', 'content/events/relationship_events.json', ('description',), '임상철 — 세 번.\n아버지 — 부재중 한 번.', 'event_standard')
-        for locale, target in (('zh-CN', 'Im Sangchul——三次。\n父亲——一次未接来电。'),
-                               ('zh-TW', 'Im Sangchul——三次。\n父親——一通未接來電。')):
+        for locale, target in (('zh-CN', '林相哲——三次。\n父亲——一次未接来电。'),
+                               ('zh-TW', '林相哲——三次。\n父親——一通未接來電。')):
             self.assertEqual(tool.translation_errors(leaf, locale, target), [])
         for fragment in ('兩通未接來電', '十一通未接來電', '負一通未接來電', '一通已接來電',
                          '一次已接來電', '一通訊息', '一通未接來電 公里', '一通未接來電\t秒'):
-            self.assertTrue(tool.translation_errors(leaf, 'zh-TW', 'Im Sangchul——三次。\n父親——'+fragment+'。'), fragment)
+            self.assertTrue(tool.translation_errors(leaf, 'zh-TW', '林相哲——三次。\n父親——'+fragment+'。'), fragment)
         other = tool.Leaf('events', 'example', 'content/events/relationship_events.json', ('description',), '아버지가 한 번 웃었다.', 'event_standard')
         self.assertTrue(tool.translation_errors(other, 'zh-TW', '一通未接來電。'))
         for continuation in ('방문했다.', '택배가 왔다.', '서류를 확인했다.'):
@@ -7486,7 +7524,7 @@ class ExchangeTests(unittest.TestCase):
         for source, prefix, good in (
             ('바람에 꽃잎이 내렸고, 한 장이 그녀 머리에 앉았다.', '花瓣落下，', '一片落在她頭上。'),
             ('꽃잎 한 장이 그녀 머리에 앉았다.', '花瓣', '一片落在她頭上。'),
-            ('다은이 하늘을 보기 직전 {name}을 한 번 돌아봤다.', 'Daeun 仰望天空前，回頭看了{name}', '一眼。'),
+            ('다은이 하늘을 보기 직전 {name}을 한 번 돌아봤다.', '多恩仰望天空前，回頭看了{name}', '一眼。'),
         ):
             leaf = tool.Leaf('events', 'example', 'content/events/arc_season_dates.json', ('description',), source, 'event_standard')
             self.assertEqual(tool.translation_errors(leaf, 'zh-TW', prefix + good), [], source)
@@ -7543,8 +7581,8 @@ class ExchangeTests(unittest.TestCase):
     def test_date_quoted_name_after_relative_clause(self):
         source = "{name}이 아는 '한지연'과 같은 사람인가 싶었다."
         leaf = tool.Leaf('events', 'example', 'content/events/arc_season_dates.json', ('description',), source, 'event_standard')
-        self.assertEqual(tool.translation_errors(leaf, 'zh-TW', '{name} 所認識的「Han Jiyeon」。'), [])
-        for target in ('{name} 所認識的「韓芝妍」。', '{name} 所認識的「Han Jiyeon」韓芝妍。', '{name} 所認識的「Han Jiyeon」（韓芝妍）。', '{name} 韓芝妍「Han Jiyeon」。'):
+        self.assertEqual(tool.translation_errors(leaf, 'zh-TW', '{name} 所認識的「韓智妍」。'), [])
+        for target in ('{name} 所認識的「韓芝妍」。', '{name} 所認識的「韓智妍」韓芝妍。', '{name} 所認識的「韓智妍」（韓芝妍）。', '{name} 韓芝妍「韓智妍」。'):
             self.assertTrue(tool.translation_errors(leaf, 'zh-TW', target), target)
 
     def test_duplicate_response(self):
@@ -12197,6 +12235,18 @@ class ExchangeTests(unittest.TestCase):
 
 
 
+    @staticmethod
+    def _first_life_expected(historical):
+        # Surnames that needed an English-token exception are now Chinese.
+        # Keep every numeric diagnostic, and test the former spelling separately.
+        revisions = {
+            "untranslated English token remains: 'Choi'": None,
+            "untranslated English phrase remains: 'Park Minho'": None,
+            "cast name '민준' must retain Romanized form 'Minjun'; an invented Han-character-only name is not canonical":
+                "cast name '민준' must use '敏俊'",
+        }
+        return [revisions.get(e, e) for e in historical if revisions.get(e, e) is not None]
+
     def test_first_life_presealed_root_controls(self):
         # Source-prior 161 retain their original digest and expectations.
         # Rawls adjudicated only the non-kin shopkeeper お兄ちゃん control as
@@ -12690,10 +12740,13 @@ class ExchangeTests(unittest.TestCase):
             leaf = tool.Leaf(group, owner, "content/events/arc_events.json", path,
                              row["source"], "event_standard")
             with self.subTest(case=row["case"]):
-                errors = tool.translation_errors(leaf, row["locale"], row["text"])
+                candidate = legacy_fixture(row["locale"], row["text"])
+                errors = tool.translation_errors(leaf, row["locale"], candidate)
                 if row["category"] == "source_off":
                     self.assertIsNone(z._first_life_kind(row["source"]))
-                    self.assertEqual(errors, data["off_errors"][row["case"]])
+                    self.assertEqual(errors, self._first_life_expected(data["off_errors"][row["case"]]))
+                    if candidate != row["text"]:
+                        self.assertTrue(tool.translation_errors(leaf, row["locale"], row["text"]))
                 elif row["category"] == "actual" or row["case"] == natural_address:
                     if row["case"] == natural_address:
                         self.assertEqual(row["expected"], "REJECT")
@@ -13492,11 +13545,14 @@ class ExchangeTests(unittest.TestCase):
             with self.subTest(case=row["case_id"]):
                 if "source_sha256" in row:
                     self.assertEqual(leaf.source_sha256, row["source_sha256"])
-                errors = tool.translation_errors(leaf, row["locale"], row["target"])
+                candidate = legacy_fixture(row["locale"], row["target"])
+                errors = tool.translation_errors(leaf, row["locale"], candidate)
                 valid[row["case_id"]] = not errors
                 if row["group"] == "source_off":
                     self.assertIsNone(z._first_life_kind(source))
-                    self.assertEqual(errors, data["off_errors"][row["case_id"]])
+                    self.assertEqual(errors, self._first_life_expected(data["off_errors"][row["case_id"]]))
+                    if candidate != row["target"]:
+                        self.assertTrue(tool.translation_errors(leaf, row["locale"], row["target"]))
                 elif row["expected"] == "accept":
                     self.assertEqual(errors, [])
                 else:
@@ -15044,7 +15100,7 @@ class ExchangeTests(unittest.TestCase):
                 path = tuple(int(part) if part.isdigit() else part for part in pointer.strip('/').split('/'))
                 source_file = 'arc_drama.json' if row['scope'] in {'fraction', 'clues'} else 'arc_year_close.json'
                 leaf = tool.Leaf('events', owner, 'content/events/' + source_file, path, row['source'], 'event')
-                errors = tool.translation_errors(leaf, row['locale'], row['target'])
+                errors = tool.translation_errors(leaf, row['locale'], legacy_fixture(row["locale"], row['target']))
                 expected = row['expected']
                 if expected['E2E'] == 'allow':
                     self.assertEqual(errors, [])
@@ -15842,7 +15898,7 @@ class ExchangeTests(unittest.TestCase):
                 _, owner, pointer = row["leaf_id"].split(":", 2)
                 path = tuple(int(x) if x.isdecimal() else x for x in pointer.strip("/").split("/"))
                 leaf = tool.Leaf("events", owner, "content/events/arc_midgame.json", path, row["source"], "event_standard", "shipping")
-                errors = tool.translation_errors(leaf, row["locale"], row["target"])
+                errors = tool.translation_errors(leaf, row["locale"], legacy_fixture(row["locale"], row["target"]))
                 if row["expected"] is None:
                     if row["locale"] == "ja":
                         self.assertIsNone(ja._midgame_win_numbers(row["source"], row["target"]))
@@ -15882,7 +15938,7 @@ class ExchangeTests(unittest.TestCase):
                 source_file = "ng_plus_events.json" if owner.startswith("ng_") else "arc_midgame.json"
                 leaf = tool.Leaf("events", owner, "content/events/" + source_file, path,
                                  row["source"], "event_standard", "shipping")
-                errors = tool.translation_errors(leaf, row["locale"], row["target"])
+                errors = tool.translation_errors(leaf, row["locale"], legacy_fixture(row["locale"], row["target"]))
                 if row["expected"] == "local_off":
                     self.assertIsNone(z._late_game_kind(row["source"]))
                     self.assertEqual(z._late_game_slots(row["source"], row["target"]), ([], [], []))
@@ -19115,7 +19171,7 @@ class ExchangeTests(unittest.TestCase):
                 owner = row['leaf_id'].split(':', 2)[1]
                 leaf = tool.Leaf('events', owner, row['source_path'], tuple(row['path']),
                                  row['source'], 'event_standard', 'shipping')
-                errors = tool.translation_errors(leaf, row['locale'], row['target'])
+                errors = tool.translation_errors(leaf, row['locale'], legacy_fixture(row["locale"], row['target']))
                 observed[row['id']] = errors
                 if row['expected'] == 'local_off':
                     self.assertIsNone(z._easter_core_kind(row['source']))
@@ -19347,16 +19403,17 @@ class ExchangeTests(unittest.TestCase):
             leaf = tool.Leaf("events", owner, "content/events/core_loop_v2_events.json",
                              fields, row["source"], "event_standard")
             kind = zh._core_work_kind(row["source"])
-            working = zh._core_work_numbers(row["source"], row["text"])
+            text = legacy_fixture(row["locale"], row["text"])
+            working = zh._core_work_numbers(row["source"], text)
             slots = zh._core_work_slots(working[0], working[1])
-            latin = zh._core_work_latin(row["source"], row["text"])
-            errors = tool.translation_errors(leaf, row["locale"], row["text"])
+            latin = zh._core_work_latin(row["source"], text)
+            errors = tool.translation_errors(leaf, row["locale"], legacy_fixture(row["locale"], row["text"]))
             with self.subTest(case=row["id"]):
                 if row["expected"] is None:
                     self.assertIsNone(kind)
-                    self.assertEqual(working, (row["source"], row["text"], []))
+                    self.assertEqual(working, (row["source"], text, []))
                     self.assertEqual(slots, ([], [], []))
-                    self.assertEqual(latin, (row["text"], []))
+                    self.assertEqual(latin, (text, []))
                 elif row["expected"]:
                     self.assertIsNotNone(kind)
                     self.assertEqual(working[2] + slots[2] + latin[1], [])
@@ -19364,7 +19421,7 @@ class ExchangeTests(unittest.TestCase):
                 else:
                     self.assertTrue(errors)
                     self.assertIsInstance(row["normal_base_text"], str)
-                    self.assertEqual(tool.translation_errors(leaf, row["locale"], row["normal_base_text"]), [])
+                    self.assertEqual(tool.translation_errors(leaf, row["locale"], legacy_fixture(row["locale"], row["normal_base_text"])), [])
 
 
 if __name__ == "__main__":

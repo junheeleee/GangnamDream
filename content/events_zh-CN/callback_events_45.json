@@ -96,7 +96,7 @@
   {
     "id": "callback_held_through_loss_echo",
     "title": "扛过的第一次亏损",
-    "description": "面对第一次投资亏损，{name}想着“就像Sangchul说的，市场总有一天会回来”，撑了下去。\n\n那时撑下去，结果如何呢？\n\n今天，账面亏损又亮起了红色。",
+    "description": "面对第一次投资亏损，{name}想着“就像相哲说的，市场总有一天会回来”，撑了下去。\n\n那时撑下去，结果如何呢？\n\n今天，账面亏损又亮起了红色。",
     "choices": [
       {
         "text": "按原则撑下去是对的——不动摇",
@@ -126,7 +126,7 @@
   {
     "id": "callback_stayed_up_studying_echo",
     "title": "学到凌晨两点的夜晚",
-    "description": "住考试院的时候，Hyunsu去睡了，{name}还会继续学习到凌晨两点。\n\n那些凌晨积累起来，成就了今天。\n\n今天，也是深夜，他依然坐在书桌前。",
+    "description": "住考试院的时候，贤秀去睡了，{name}还会继续学习到凌晨两点。\n\n那些凌晨积累起来，成就了今天。\n\n今天，也是深夜，他依然坐在书桌前。",
     "choices": [
       {
         "text": "那些凌晨没有白费",

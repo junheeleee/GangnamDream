@@ -57,8 +57,8 @@
   },
   "departure": {
     "ja": "荷物をすべて運び出したあと、{name}は共用冷蔵庫の扉をもう一度開けた。自分の段には、空のキムチの容器が一つ残っているだけだった。段の前に貼られた名前のテープを爪で剥がした。べたついた四角い跡が残った。隣の段のテープの「ヒョンス」という文字は、そのままだった。",
-    "zh-CN": "东西全部搬走后，{name}又打开了一次公用冰箱。他那层只剩一个空泡菜盒。他用指甲把那层前面的名字胶带抠了下来，留下一块黏糊糊的方形印子。隔壁那层胶带上写的“Hyunsu”还在原处。",
-    "zh-TW": "東西全部搬走後，{name}又打開了一次公用冰箱。他那層只剩一個空泡菜盒。他用指甲把那層前面的名字膠帶摳了下來，留下一塊黏黏的方形痕跡。隔壁那層膠帶上寫的「Hyunsu」還在原處。",
+    "zh-CN": "东西全部搬走后，{name}又打开了一次公用冰箱。他那层只剩一个空泡菜盒。他用指甲把那层前面的名字胶带抠了下来，留下一块黏糊糊的方形印子。隔壁那层胶带上写的“贤秀”还在原处。",
+    "zh-TW": "東西全部搬走後，{name}又打開了一次公用冰箱。他那層只剩一個空泡菜盒。他用指甲把那層前面的名字膠帶摳了下來，留下一塊黏黏的方形痕跡。隔壁那層膠帶上寫的「賢秀」還在原處。",
     "ko": "짐을 다 뺀 뒤 {name}은 공용 냉장고 문을 한 번 더 열었다. 자기 칸에는 빈 김치통 하나만 남아 있었다. 칸 앞에 붙은 이름 테이프를 손톱으로 긁어 뗐다. 끈적한 자국이 네모나게 남았다. 옆 칸 테이프의 '현수'라는 글씨는 그대로였다.",
     "en": "After the last box was out, {name} opened the shared refrigerator one more time. All that was left on his shelf was an empty kimchi tub. He scratched the name tape off the shelf edge with his thumbnail. It left a sticky rectangle behind. On the next shelf, the tape that said \"Hyunsu\" was still there."
   },

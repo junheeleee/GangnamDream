@@ -309,6 +309,10 @@ var _story_handset_text: Label
 var _communication_label: Label
 var _current_presentation: Dictionary = {}
 var _portrait_remote_inset: bool = false
+# The umbrella is painted into the portrait. Give the canopy its own headroom
+# and keep the lower edge behind the dialogue band, as for a seated actor.
+const UMBRELLA_WIDTH := 414
+const UMBRELLA_BOTTOM := -162
 var _wide_prop := false
 var _bust_width := 0
 var _bust_shade: TextureRect
@@ -878,7 +882,7 @@ func _portrait_base_left() -> int:
 	if _bust_width > 0:
 		return _portrait_base_right() - _bust_width
 	if _wide_prop:
-		return PORTRAIT_OFFSET_LEFT - 18
+		return _portrait_base_right() - UMBRELLA_WIDTH
 	return REMOTE_PORTRAIT_OFFSET_LEFT if _portrait_remote_inset else PORTRAIT_OFFSET_LEFT
 
 func _portrait_base_right() -> int:
@@ -8597,8 +8601,8 @@ func _configure_portrait_presentation() -> void:
 	_portrait_frame.offset_top = REMOTE_PORTRAIT_OFFSET_TOP if _portrait_remote_inset else PORTRAIT_OFFSET_TOP
 	_portrait_frame.offset_bottom = REMOTE_PORTRAIT_OFFSET_BOTTOM if _portrait_remote_inset else PORTRAIT_OFFSET_BOTTOM
 	if not _portrait_remote_inset and _wide_prop:
-		# 768:1024 within 402px, anchored at the same lower edge as other portraits.
-		_portrait_frame.offset_top = PORTRAIT_OFFSET_BOTTOM - 536
+		_portrait_frame.offset_bottom = UMBRELLA_BOTTOM
+		_portrait_frame.offset_top = UMBRELLA_BOTTOM - UMBRELLA_WIDTH * 4.0 / 3.0
 	_portrait_frame.scale = Vector2.ONE
 
 	var frame_style := StyleBoxFlat.new()
@@ -9385,7 +9389,7 @@ func _present_decision_phone(reply := "", answer := "", reading := false) -> voi
 # The dialogue band normally covers the lower edge of a seated portrait.
 # Choices remove that band, so carry the table into shadow under the buttons.
 func _shade_seated_choice(active: bool) -> void:
-	if not active or _bust_width == 0 or not _portrait_frame.visible:
+	if not active or (_bust_width == 0 and not _wide_prop) or not _portrait_frame.visible:
 		if _bust_shade:
 			_bust_shade.hide()
 		return

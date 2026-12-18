@@ -107,7 +107,7 @@
   {
     "id": "callback_impressed_jiyeon_mother_echo",
     "title": "坦然如实说出的那次",
-    "description": "在Jiyeon的母亲面前，{name}没有包装自己，而是坦然地如实相告。\n\n那份坦然，偶尔还会浮上心头。\n\n今天，又站到了接受别人评价的场合里。",
+    "description": "在智妍的母亲面前，{name}没有包装自己，而是坦然地如实相告。\n\n那份坦然，偶尔还会浮上心头。\n\n今天，又站到了接受别人评价的场合里。",
     "choices": [
       {
         "text": "坦诚——是最有力的武器",
@@ -122,11 +122,11 @@
   {
     "id": "callback_sangchul_cut_ties_echo",
     "title": "说要举报的那次",
-    "description": "得知Im Sangchul的真相时，{name}说着“我要举报”，斩断了那段关系。\n\n那个坚决的选择，偶尔还会浮上心头。\n\n今天，那个决断的分量又留在了心里。",
+    "description": "得知林相哲的真相时，{name}说着“我要举报”，斩断了那段关系。\n\n那个坚决的选择，偶尔还会浮上心头。\n\n今天，那个决断的分量又留在了心里。",
     "choices": [
       {
         "text": "做了对的事，比起利益，选择了良心",
-        "result_text": "Sangchul的人脉和消息分量很重，可他也是毁了父亲的人。\n\n{name}不后悔当初放下利益、选择良心。"
+        "result_text": "相哲的人脉和消息分量很重，可他也是毁了父亲的人。\n\n{name}不后悔当初放下利益、选择良心。"
       },
       {
         "text": "与他断开，靠自己的力量走到了这里",
@@ -166,8 +166,8 @@
   },
   {
     "id": "callback_contacted_jaehyuk_early_echo",
-    "title": "先联系Jaehyuk的那次",
-    "description": "被骗之后，{name}曾试着主动联系对方：“Jaehyuk，最近怎么样？”\n\n那份复杂的心情，偶尔还会浮上心头。\n\n今天，又想起该怎样为那件事收尾。",
+    "title": "先联系宰赫的那次",
+    "description": "被骗之后，{name}曾试着主动联系对方：“宰赫，最近怎么样？”\n\n那份复杂的心情，偶尔还会浮上心头。\n\n今天，又想起该怎样为那件事收尾。",
     "choices": [
       {
         "text": "主动联系，是想作个了结",
@@ -175,7 +175,7 @@
       },
       {
         "text": "如今不再被那件事牵绊",
-        "result_text": "{name}把Jaehyuk的事留在过去，将目光投向了前方。"
+        "result_text": "{name}把宰赫的事留在过去，将目光投向了前方。"
       }
     ]
   },

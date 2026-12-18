@@ -227,11 +227,11 @@
   },
   "items": {
     "artifact_sangchul_card": {
-      "name": "Im Sangchul 的名片",
+      "name": "林相哲的名片",
       "description": "初次見面那天遞來的。\n背面寫著私人電話號碼。\n直到後來，才知道那代表什麼。"
     },
     "artifact_daeun_note": {
-      "name": "Daeun 留下的便利貼",
+      "name": "多恩留下的便利貼",
       "description": "出門時貼在冰箱上。\n「記得吃飯。」簡短的留言。"
     },
     "artifact_father_call": {
@@ -247,7 +247,7 @@
       "description": "重逢那晚，兩個人一起拍的。\n無論之後發生了什麼，\n那天晚上，是真的老朋友。"
     },
     "artifact_hyunsu_card": {
-      "name": "Hyunsu 的名片",
+      "name": "賢秀的名片",
       "description": "準備國家考試4年後。\n西裝。名片。「多虧有哥幫忙。」\n存了起來。"
     },
     "gift_can_coffee": {
@@ -427,23 +427,23 @@
   },
   "clues": {
     "clue_hanpd_name": {
-      "title": "HanPD 建設",
-      "text": "在江南的人脈聚會上，有人提到「HanPD 建設」，Im Sangchul 神色不變，就轉開了話題。那是他想避開的名字。"
+      "title": "韓PD建設",
+      "text": "在江南的人脈聚會上，有人提到「韓PD建設」，林相哲神色不變，就轉開了話題。那是他想避開的名字。"
     },
     "clue_father_broker": {
-      "title": "介紹那筆債的 Im 先生",
-      "text": "父親的保證債務背後，有個介紹人。在江南做不動產、姓 Im 的那個人。就是那個拍胸脯說 Park Sangjin 值得信任的人。"
+      "title": "介紹那筆債的林先生",
+      "text": "父親的保證債務背後，有個介紹人。在江南做不動產、姓林的那個人。就是那個拍胸脯說朴相鎮值得信任的人。"
     },
     "clue_sangchul_past": {
-      "title": "Sangchul 往上走的路",
+      "title": "相哲往上走的路",
       "text": "忠清道海邊，碼頭工人的兒子。讀過夜間大學，一路來到江南。從貧窮走到頂點的途中，他曾替某些人開門，也踩過另一些人。"
     }
   },
   "thoughts": {
     "thought_whole_picture": {
       "title": "完整的圖像",
-      "description": "碎片總是往腦海裡同一個地方聚攏。HanPD 建設。那個毀掉父親的介紹人。Sangchul 往上走的路。\n\n花些時間，靜靜看著——似乎就能拼出一幅圖。",
-      "conclusion": "三個夜晚。把登記資料、舊報導和記憶對在一起。\n\n避開 HanPD 建設的名字。向父親介紹 Park Sangjin、姓 Im 的那個人。從忠清道上來，踩著別人，站進江南的人。\n\n三者，是同一個人。Im Sangchul。\n\n沒有人告訴過他。Minjun 靠自己，從碎片裡拼出了一個人。\n那更沉重。"
+      "description": "碎片總是往腦海裡同一個地方聚攏。韓PD建設。那個毀掉父親的介紹人。相哲往上走的路。\n\n花些時間，靜靜看著——似乎就能拼出一幅圖。",
+      "conclusion": "三個夜晚。把登記資料、舊報導和記憶對在一起。\n\n避開韓PD建設的名字。向父親介紹朴相鎮、姓林的那個人。從忠清道上來，踩著別人，站進江南的人。\n\n三者，是同一個人。林相哲。\n\n沒有人告訴過他。敏俊靠自己，從碎片裡拼出了一個人。\n那更沉重。"
     }
   },
   "news": {

@@ -2,37 +2,37 @@
   {
     "id": "callback_jiyeon_accepted_echo",
     "title": "接受之後",
-    "description": "決定接受 Jiyeon 的話，已經是兩個月前的事。\n當時，覺得那是對的。\n今天，Jiyeon 簡短地聯絡了我。\n「Minjun哥，最近怎麼樣？」",
+    "description": "決定接受智妍的話，已經是兩個月前的事。\n當時，覺得那是對的。\n今天，智妍簡短地聯絡了我。\n「敏俊哥，最近怎麼樣？」",
     "choices": [
       {
         "text": "坦白地回答",
-        "result_text": "「嗯，也算是撐著過吧。」我說。\nJiyeon 說：「也就是說，還算過得去吧。」"
+        "result_text": "「嗯，也算是撐著過吧。」我說。\n智妍說：「也就是說，還算過得去吧。」"
       },
       {
         "text": "只說「過得很好」",
-        "result_text": "「過得很好。」我說。\nJiyeon 說：「那就好。」"
+        "result_text": "「過得很好。」我說。\n智妍說：「那就好。」"
       }
     ]
   },
   {
     "id": "callback_jiyeon_refused_coffee_echo",
     "title": "拒絕喝咖啡之後",
-    "description": "拒絕 Jiyeon 喝咖啡的邀約，已經是一個月前的事。\n今天，在走廊上碰到了 Jiyeon。\nJiyeon 尷尬地笑了。",
+    "description": "拒絕智妍喝咖啡的邀約，已經是一個月前的事。\n今天，在走廊上碰到了智妍。\n智妍尷尬地笑了。",
     "choices": [
       {
         "text": "「那時拒絕妳，真不好意思。」",
-        "result_text": "「那時實在沒有餘裕。」\nJiyeon 說：「啊，沒關係。我也提得太突然了。」"
+        "result_text": "「那時實在沒有餘裕。」\n智妍說：「啊，沒關係。我也提得太突然了。」"
       },
       {
         "text": "只打了招呼，就走過去了",
-        "result_text": "用眼神打了招呼。\nJiyeon 也用眼神打了招呼。"
+        "result_text": "用眼神打了招呼。\n智妍也用眼神打了招呼。"
       }
     ]
   },
   {
     "id": "callback_jiyeon_prioritized_goal_echo",
     "title": "選擇目標的結果",
-    "description": "把目標放在與 Jiyeon 的關係之前，已經是三個月前的事。\n今天，重新想了想，那時的選擇究竟對不對。\n資產比那時增加了。",
+    "description": "把目標放在與智妍的關係之前，已經是三個月前的事。\n今天，重新想了想，那時的選擇究竟對不對。\n資產比那時增加了。",
     "choices": [
       {
         "text": "覺得那個選擇是對的",
@@ -40,59 +40,59 @@
       },
       {
         "text": "好像太冷漠了",
-        "result_text": "仍有遺憾。\n{name}點開和 Jiyeon 的聊天視窗，什麼也沒寫，又關掉了。"
+        "result_text": "仍有遺憾。\n{name}點開和智妍的聊天視窗，什麼也沒寫，又關掉了。"
       }
     ]
   },
   {
     "id": "callback_jiyeon_honest_world_echo",
     "title": "坦白說出對世界的看法",
-    "description": "向 Jiyeon 坦白說出對這個世界的想法，已經是兩個月前的事。\n今天，Jiyeon 主動聯絡了我。\n「Minjun哥，您那時說的話，我一直想著。」",
+    "description": "向智妍坦白說出對這個世界的想法，已經是兩個月前的事。\n今天，智妍主動聯絡了我。\n「敏俊哥，您那時說的話，我一直想著。」",
     "choices": [
       {
         "text": "「哪個部分呢？」",
-        "result_text": "Jiyeon 明確地指出了其中一句話。"
+        "result_text": "智妍明確地指出了其中一句話。"
       },
       {
         "text": "「是這樣嗎？那太好了。」",
-        "result_text": "「謝謝妳記得。」我說。\nJiyeon 笑了。"
+        "result_text": "「謝謝妳記得。」我說。\n智妍笑了。"
       }
     ]
   },
   {
     "id": "callback_daeun_kept_distance_echo",
     "title": "保持距離之後",
-    "description": "決定和 Daeun 保持距離，已經是兩個月前的事。\n今天，遠遠地看見了 Daeun。\n什麼也沒說，就走過去了。",
+    "description": "決定和多恩保持距離，已經是兩個月前的事。\n今天，遠遠地看見了多恩。\n什麼也沒說，就走過去了。",
     "choices": [
       {
         "text": "覺得維持這樣也沒關係",
-        "result_text": "走過去了。\n直到Daeun轉過街角，{name}都沒有回頭。"
+        "result_text": "走過去了。\n直到多恩轉過街角，{name}都沒有回頭。"
       },
       {
         "text": "要不要試著打個招呼呢",
-        "result_text": "「妳好，Daeun。」他說。\nDaeun 說：「啊，{name}，好久不見。」"
+        "result_text": "「妳好，多恩。」他說。\n多恩說：「啊，{name}，好久不見。」"
       }
     ]
   },
   {
     "id": "callback_daeun_saw_her_ok_echo",
-    "title": "過得很好的 Daeun",
-    "description": "確認 Daeun 過得很好，已經是一個月前的事。\n那之後，心裡輕鬆了一點。\n今天，又聽到了關於 Daeun 的事。",
+    "title": "過得很好的多恩",
+    "description": "確認多恩過得很好，已經是一個月前的事。\n那之後，心裡輕鬆了一點。\n今天，又聽到了關於多恩的事。",
     "choices": [
       {
         "text": "覺得這樣很好",
-        "result_text": "真好。\n就算失去了聯繫，光是知道 Daeun 過得很好，心裡也輕鬆了。"
+        "result_text": "真好。\n就算失去了聯繫，光是知道多恩過得很好，心裡也輕鬆了。"
       },
       {
         "text": "起了想聯絡她的念頭",
-        "result_text": "想聯絡她。\n但分不清楚，那份心情是為了 Daeun，還是為了自己。"
+        "result_text": "想聯絡她。\n但分不清楚，那份心情是為了多恩，還是為了自己。"
       }
     ]
   },
   {
     "id": "callback_daeun_uncertain_echo",
     "title": "那份不確定",
-    "description": "那時，無法確定自己對 Daeun 的心意。\n那份不確定，至今仍沒有答案。\n今天，Daeun 笑著走過去了。",
+    "description": "那時，無法確定自己對多恩的心意。\n那份不確定，至今仍沒有答案。\n今天，多恩笑著走過去了。",
     "choices": [
       {
         "text": "就讓它維持原樣",
@@ -100,29 +100,29 @@
       },
       {
         "text": "試著往更靠近一點的方向走",
-        "result_text": "打了聲招呼。\nDaeun 很高興。"
+        "result_text": "打了聲招呼。\n多恩很高興。"
       }
     ]
   },
   {
     "id": "callback_jaehyuk_heard_his_story_echo",
-    "title": "聽過 Jaehyuk 的故事之後",
-    "description": "聽 Jaehyuk 說他的故事，已經是兩個月前的事。\n那天聽到的事，還以幾個詞留在{name}的筆記本角落。\n今天，和 Jaehyuk 碰面了。",
+    "title": "聽過宰赫的故事之後",
+    "description": "聽宰赫說他的故事，已經是兩個月前的事。\n那天聽到的事，還以幾個詞留在{name}的筆記本角落。\n今天，和宰赫碰面了。",
     "choices": [
       {
         "text": "「謝謝你那時說給我聽。」",
-        "result_text": "Jaehyuk 說：「……謝什麼。」\n沒再說話，但 Jaehyuk 沒有移開視線。"
+        "result_text": "宰赫說：「……謝什麼。」\n沒再說話，但宰赫沒有移開視線。"
       },
       {
         "text": "自然地打招呼",
-        "result_text": "打了招呼。\nJaehyuk 也打了招呼。"
+        "result_text": "打了招呼。\n宰赫也打了招呼。"
       }
     ]
   },
   {
     "id": "callback_jaehyuk_01b_pressed_result",
-    "title": "逼問 Jaehyuk 的結果",
-    "description": "把 Jaehyuk 逼問到底，已經是一個月前的事。\n今天，聽說 Jaehyuk 辭職了。",
+    "title": "逼問宰赫的結果",
+    "description": "把宰赫逼問到底，已經是一個月前的事。\n今天，聽說宰赫辭職了。",
     "choices": [
       {
         "text": "想想自己那樣逼問，是不是有影響",
@@ -130,14 +130,14 @@
       },
       {
         "text": "那應該是對的決定吧",
-        "result_text": "對 Jaehyuk 來說，應該是對的決定。"
+        "result_text": "對宰赫來說，應該是對的決定。"
       }
     ]
   },
   {
     "id": "callback_sangchul_invited_echo",
-    "title": "Sangchul 的邀約之後",
-    "description": "Sangchul 發出聚會邀請，已經是一個月前的事。\n在那裡認識的人，今天又聯絡了過來。",
+    "title": "相哲的邀約之後",
+    "description": "相哲發出聚會邀請，已經是一個月前的事。\n在那裡認識的人，今天又聯絡了過來。",
     "choices": [
       {
         "text": "繼續往來",
@@ -151,12 +151,12 @@
   },
   {
     "id": "callback_heeded_sangchul_warning_result",
-    "title": "聽進了 Sangchul 的警告",
-    "description": "聽進 Sangchul 的警告，已經是兩個月前的事。\n當時聽從警告，沒有走那條路——今天看到了結果。\n走向那邊的人，蒙受了損失。",
+    "title": "聽進了相哲的警告",
+    "description": "聽進相哲的警告，已經是兩個月前的事。\n當時聽從警告，沒有走那條路——今天看到了結果。\n走向那邊的人，蒙受了損失。",
     "choices": [
       {
-        "text": "聯絡 Sangchul，向他道謝",
-        "result_text": "「多虧您那時的警告，我才沒去。謝謝您。」我說。\nSangchul 說：「那當然，謝什麼。」"
+        "text": "聯絡相哲，向他道謝",
+        "result_text": "「多虧您那時的警告，我才沒去。謝謝您。」我說。\n相哲說：「那當然，謝什麼。」"
       },
       {
         "text": "默默鬆一口氣",
@@ -166,12 +166,12 @@
   },
   {
     "id": "callback_dismissed_sangchul_warning_result",
-    "title": "沒把 Sangchul 的警告當回事",
-    "description": "沒有理會 Sangchul 的警告，已經是兩個月前的事。\n今天，結果出來了。\n正如他的警告。",
+    "title": "沒把相哲的警告當回事",
+    "description": "沒有理會相哲的警告，已經是兩個月前的事。\n今天，結果出來了。\n正如他的警告。",
     "choices": [
       {
-        "text": "向 Sangchul 坦白",
-        "result_text": "「您說得對。」我說。\nSangchul 說：「下次就聽進去。」"
+        "text": "向相哲坦白",
+        "result_text": "「您說得對。」我說。\n相哲說：「下次就聽進去。」"
       },
       {
         "text": "默默記住教訓就好",
@@ -181,23 +181,23 @@
   },
   {
     "id": "callback_took_sangchul_tip_result",
-    "title": "Sangchul 消息的結果",
-    "description": "收到 Sangchul 提供的消息，並採取行動，已經是兩個月前的事。\n今天，整理出了結果。",
+    "title": "相哲消息的結果",
+    "description": "收到相哲提供的消息，並採取行動，已經是兩個月前的事。\n今天，整理出了結果。",
     "choices": [
       {
-        "text": "對了——Sangchul 還真有眼光",
-        "result_text": "對了。\n簡短地聯絡了 Sangchul，只說了：「很順利。」\nSangchul 說：「那當然。」"
+        "text": "對了——相哲還真有眼光",
+        "result_text": "對了。\n簡短地聯絡了相哲，只說了：「很順利。」\n相哲說：「那當然。」"
       },
       {
         "text": "錯了——消息終究也不確定",
-        "result_text": "錯了。\nSangchul 的消息，也不是確定的。"
+        "result_text": "錯了。\n相哲的消息，也不是確定的。"
       }
     ]
   },
   {
     "id": "callback_jiyeon_forgave_complexity_echo",
     "title": "原諒了那份複雜之後",
-    "description": "理解並原諒 Jiyeon 複雜的處境，已經是兩個月前的事。\n那並不容易。\n今天，Jiyeon 主動聯絡了我。",
+    "description": "理解並原諒智妍複雜的處境，已經是兩個月前的事。\n那並不容易。\n今天，智妍主動聯絡了我。",
     "choices": [
       {
         "text": "高興地回應",
@@ -212,11 +212,11 @@
   {
     "id": "callback_jiyeon_acknowledged_echo",
     "title": "曾經承認的事",
-    "description": "向 Jiyeon 承認自己的錯，已經是一個月前的事。\n今天，又想了想 Jiyeon 當時的反應。\n那時，Jiyeon 什麼也沒說。",
+    "description": "向智妍承認自己的錯，已經是一個月前的事。\n今天，又想了想智妍當時的反應。\n那時，智妍什麼也沒說。",
     "choices": [
       {
         "text": "覺得沉默也是一種反應",
-        "result_text": "那時Jiyeon什麼也沒說，但也沒有起身離開。"
+        "result_text": "那時智妍什麼也沒說，但也沒有起身離開。"
       },
       {
         "text": "好像還沒有接受",

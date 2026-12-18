@@ -1409,6 +1409,14 @@ func _parse_json(path):
 		push_warning("Invalid JSON file: %s" % path)
 	return parsed
 
+# Exact defaults written into earlier saves. Resolve them by item ID at
+# display time only. Never rewrite a stored name, a preset or a custom label.
+const LEGACY_INVENTORY_NAMES := {
+	"artifact_sangchul_card": ["Lim Sangchul's Business Card", "Im Sangchul的名片", "Im Sangchul 的名片"],
+	"artifact_daeun_note": ["Daeun留下的便利贴", "Daeun 留下的便利貼"],
+	"artifact_hyunsu_card": ["Hyunsu的名片", "Hyunsu 的名片"],
+}
+
 # Capture builtin aliases without presets; a preset/custom saved name is not an alias.
 func _capture_inventory_display_snapshot(lang: String) -> void:
 	var source_rows: Array = _load_array(ITEMS_PATH)
@@ -1419,9 +1427,10 @@ func _capture_inventory_display_snapshot(lang: String) -> void:
 		var source_id: Variant = (raw_row as Dictionary).get("id")
 		if source_id is String and not source_id.is_empty():
 			_inventory_display_aliases[source_id] = {}
-	# Older saves carry this exact English default. It is an input alias, never a display label.
-	if _inventory_display_aliases.has("artifact_sangchul_card"):
-		_inventory_display_aliases["artifact_sangchul_card"]["Lim Sangchul's Business Card"] = true
+	for item_id in LEGACY_INVENTORY_NAMES:
+		if _inventory_display_aliases.has(item_id):
+			for alias in LEGACY_INVENTORY_NAMES[item_id]:
+				_inventory_display_aliases[item_id][alias] = true
 	for alias_language in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 		var defaults: Array = source_rows.duplicate(true)
 		if alias_language != "ko":

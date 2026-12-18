@@ -115,8 +115,8 @@
     "ko": "지연이 계약서에서 주소를 가리고 사진을 보냈다. “제 이름이 여기 찍히니까 이제 좀 실감 나네요.”",
     "en": "Jiyeon covered the address on a contract for the photo. “Seeing my name on there makes it real.”",
     "ja": "住所を隠した契約書の写真が届いた。「自分の名前が載ってると、やっと実感が湧きますね」",
-    "zh-CN": "Jiyeon拍了张遮住地址的合同照。“看着上面印着自己的名字，总算有了实感。”",
-    "zh-TW": "Jiyeon拍了張遮住地址的合約照。「看著上面印著自己的名字，總算有了實感。」"
+    "zh-CN": "智妍拍了张遮住地址的合同照。“看着上面印着自己的名字，总算有了实感。”",
+    "zh-TW": "智妍拍了張遮住地址的合約照。「看著上面印著自己的名字，總算有了實感。」"
   },
   "cheer": {
     "ko": "“그 부분만 크게 찍어 봐요.”",
@@ -129,8 +129,8 @@
     "ko": "사진이 한 장 더 왔다. 계약서에서 ‘한지연’ 세 글자만 쏙 잘라 보냈다. 뒤이어 웃는 이모티콘이 왔다.",
     "en": "Han Jiyeon. Her name filled the screen. A moment later, a smiley.",
     "ja": "ハン・ジヨン。画面いっぱいの名前のあとに、笑顔の絵文字が一つ。",
-    "zh-CN": "Han Jiyeon。她的名字占满了屏幕。过了一会儿又来了个笑脸。",
-    "zh-TW": "Han Jiyeon。她的名字占滿了螢幕。過了一會兒又來了個笑臉。"
+    "zh-CN": "韩智妍。她的名字占满了屏幕。过了一会儿又来了个笑脸。",
+    "zh-TW": "韓智妍。她的名字占滿了螢幕。過了一會兒又來了個笑臉。"
   },
   "asksound": {
     "ko": "“오빠, 지금 통화 돼? 오늘 종일 집만 여섯 군데 봤어. 일 얘기는 한 마디도 하기 싫어.”",
@@ -409,8 +409,8 @@
     "ko": "서울 사무실은 다음 달에 문을 연다. 지연은 아직 부산에서 짐을 싸고 있다.",
     "en": "The Seoul office opens next month. Jiyeon is still packing in Busan.",
     "ja": "ソウルの事務所は来月からだ。ジヨンはまだ釜山で荷造り中だ。",
-    "zh-CN": "首尔分店下个月才开，Jiyeon还在釜山收拾东西。",
-    "zh-TW": "首爾分店下個月才開，Jiyeon還在釜山收拾東西。"
+    "zh-CN": "首尔分店下个月才开，智妍还在釜山收拾东西。",
+    "zh-TW": "首爾分店下個月才開，智妍還在釜山收拾東西。"
   },
   "key": {
     "ko": "첫날에 필요한 게 있는지 묻기",
@@ -493,22 +493,22 @@
     "ko": "“민준 씨, 저 퇴근했어요. 밖에서 잠깐 볼래요?”",
     "en": "“Meet me outside, Minjun. I’m off the clock.”",
     "ja": "「ミンジュンさん、今日は外で会いましょ。もう仕事終わりました」",
-    "zh-CN": "“Minjun，今天在外面见吧，我下班了。”",
-    "zh-TW": "「Minjun，今天在外面見吧，我下班了。」"
+    "zh-CN": "“敏俊，今天在外面见吧，我下班了。”",
+    "zh-TW": "「敏俊，今天在外面見吧，我下班了。」"
   },
   "diddaeun": {
     "ko": "다은은 자판기 앞에서 한참을 골랐다. “뒤에 줄 안 서니까 되게 좋다.”",
     "en": "Daeun took her time at the vending machine. “It’s nice when nobody’s in line.”",
     "ja": "ダウンは自販機の前でじっくり選んだ。「後ろに人が並ばないって、いいね」",
-    "zh-CN": "Daeun在自动售货机前挑了好久。“后面没人排队，真好。”",
-    "zh-TW": "Daeun在販賣機前挑了好久。「後面沒人排隊，真好。」"
+    "zh-CN": "多恩在自动售货机前挑了好久。“后面没人排队，真好。”",
+    "zh-TW": "多恩在販賣機前挑了好久。「後面沒人排隊，真好。」"
   },
   "asklunch": {
     "ko": "다은이 전에 사진으로 보여 준 창가 자리다. ‘오늘은 여기서 같이 먹어요.’",
     "en": "The window seat from Daeun’s photo. “Have lunch with me here today?”",
     "ja": "前に写真で見た窓際の席だ。「今日はここで一緒に食べましょう」",
-    "zh-CN": "是Daeun照片里的窗边座位。“今天一起在这儿吃吧。”",
-    "zh-TW": "是Daeun照片裡的窗邊座位。「今天一起在這裡吃吧。」"
+    "zh-CN": "是多恩照片里的窗边座位。“今天一起在这儿吃吧。”",
+    "zh-TW": "是多恩照片裡的窗邊座位。「今天一起在這裡吃吧。」"
   },
   "didlunch": {
     "ko": "“이제야 두 명 다 나왔네요.” 유리창에 비친 우리를 다은이 찍었다.",
@@ -591,8 +591,8 @@
     "ko": "현수가 공용 주방에서 물었다. “형, 냄비 하나 더 있어요?”",
     "en": "Hyunsu called from the shared kitchen. “Got another pot?”",
     "ja": "共同キッチンからヒョンスの声。「兄さん、鍋もう一つある？」",
-    "zh-CN": "Hyunsu从公用厨房喊我。“哥，还有锅吗？”",
-    "zh-TW": "Hyunsu從共用廚房喊我。「哥，還有鍋嗎？」"
+    "zh-CN": "贤秀从公用厨房喊我。“哥，还有锅吗？”",
+    "zh-TW": "賢秀從共用廚房喊我。「哥，還有鍋嗎？」"
   },
   "didhyunsu": {
     "ko": "라면은 한 봉지였다. “형은 면 좀 덜 익은 거 좋아하잖아요.”",
@@ -619,8 +619,8 @@
     "ko": "재혁이 역 앞에서 보자고 했다. ‘오늘은 진짜 밥 얘기만.’",
     "en": "Jaehyuk wants to meet by the station. “Just dinner. Promise.”",
     "ja": "ジェヒョクから「駅前で飯でも。今日は本当に飯だけ」",
-    "zh-CN": "Jaehyuk约我在站前见。“今天真的只吃饭。”",
-    "zh-TW": "Jaehyuk約我在站前見。「今天真的只吃飯。」"
+    "zh-CN": "宰赫约我在站前见。“今天真的只吃饭。”",
+    "zh-TW": "宰赫約我在站前見。「今天真的只吃飯。」"
   },
   "didjaehyuk": {
     "ko": "재혁이 입을 열자마자 내가 말했다. “밥 얘기만.” 메뉴판 뒤에서 웃음소리가 났다.",
@@ -633,8 +633,8 @@
     "ko": "‘얼굴 좀 보자.’ 재혁에게서 또 문자가 왔다.",
     "en": "“Let’s meet.” Another message from Jaehyuk.",
     "ja": "「ちょっと会おうぜ」またジェヒョクからだ。",
-    "zh-CN": "“见一面吧。”Jaehyuk又发来消息。",
-    "zh-TW": "「見一面吧。」Jaehyuk又傳來訊息。"
+    "zh-CN": "“见一面吧。”宰赫又发来消息。",
+    "zh-TW": "「見一面吧。」宰赫又傳來訊息。"
   },
   "didjaehyukPhone": {
     "ko": "‘무슨 일인지 먼저 말해.’ 읽음 표시는 떴지만 답장은 없었다.",
@@ -647,8 +647,8 @@
     "ko": "상철이 찻집 위치를 보냈다. ‘잠깐 시간 되나?’",
     "en": "Sangchul sent a teahouse address. “Got a minute?”",
     "ja": "サンチョルから喫茶店の住所が届いた。「少し時間あるか」",
-    "zh-CN": "Sangchul发来茶馆地址。“有空吗？”",
-    "zh-TW": "Sangchul傳來茶館地址。「有空嗎？」"
+    "zh-CN": "相哲发来茶馆地址。“有空吗？”",
+    "zh-TW": "相哲傳來茶館地址。「有空嗎？」"
   },
   "didsangchul": {
     "ko": "“봉투는 안 받겠습니다.” 상철이 안경집을 꺼내다 말고 손을 멈췄다.",
@@ -675,8 +675,8 @@
     "ko": "민서가 점심 산책에 불렀다. ‘구두는 두고 와요.’",
     "en": "Minseo invited me for a lunchtime walk. “Wear comfortable shoes.”",
     "ja": "ミンソから昼休みの散歩のお誘い。「革靴は置いてきて」",
-    "zh-CN": "Minseo约我午休散步。“别穿皮鞋。”",
-    "zh-TW": "Minseo約我午休散步。「別穿皮鞋。」"
+    "zh-CN": "敏瑞约我午休散步。“别穿皮鞋。”",
+    "zh-TW": "敏瑞約我午休散步。「別穿皮鞋。」"
   },
   "didminseo": {
     "ko": "빌딩 세 채를 돌았다. 마지막 바퀴에는 민서가 먼저 걸음을 늦췄다.",
@@ -759,8 +759,8 @@
     "ko": "성준에게서 청첩장 사진이 왔다. 낯익은 이름이다.",
     "en": "Seongjun sent a wedding invitation. I knew the name.",
     "ja": "ソンジュンが送ってきた招待状に見覚えのある名前があった。",
-    "zh-CN": "Seongjun发来喜帖照片。名字很眼熟。",
-    "zh-TW": "Seongjun傳來喜帖照片。名字很眼熟。"
+    "zh-CN": "成俊发来喜帖照片。名字很眼熟。",
+    "zh-TW": "成俊傳來喜帖照片。名字很眼熟。"
   },
   "didseongjun": {
     "ko": "‘너는 가냐?’ 똑같은 문자가 동시에 오갔다.",
@@ -773,8 +773,8 @@
     "ko": "재원이 통화할 수 있냐고 물었다.",
     "en": "Jaewon asked if I could talk.",
     "ja": "ジェウォンが電話できるか聞いてきた。",
-    "zh-CN": "Jaewon问能不能通电话。",
-    "zh-TW": "Jaewon問能不能通電話。"
+    "zh-CN": "在元问能不能通电话。",
+    "zh-TW": "在元問能不能通電話。"
   },
   "didjaewon": {
     "ko": "전화를 걸자 “이제 잘 들리네요” 하며 웃었다.",
@@ -808,15 +808,15 @@
     "ko": "박성준",
     "en": "Park Seongjun",
     "ja": "パク・ソンジュン",
-    "zh-CN": "Park Seongjun",
-    "zh-TW": "Park Seongjun"
+    "zh-CN": "朴成俊",
+    "zh-TW": "朴成俊"
   },
   "name_minseo": {
     "ko": "이민서",
     "en": "Lee Minseo",
     "ja": "イ・ミンソ",
-    "zh-CN": "Lee Minseo",
-    "zh-TW": "Lee Minseo"
+    "zh-CN": "李敏瑞",
+    "zh-TW": "李敏瑞"
   },
   "name_boss": {
     "ko": "팀장",
@@ -829,8 +829,8 @@
     "ko": "박재원",
     "en": "Park Jaewon",
     "ja": "パク・ジェウォン",
-    "zh-CN": "Park Jaewon",
-    "zh-TW": "Park Jaewon"
+    "zh-CN": "朴在元",
+    "zh-TW": "朴在元"
   },
   "name_goshiwon_owner": {
     "ko": "고시원 원장",
