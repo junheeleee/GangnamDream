@@ -24292,7 +24292,7 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 	var wage := float(snap.get("salary_paid", snap.get("salary_milestone", {}).get("won", 0)))
 	lines[_tr("급여", "Salary")] = wage
 	lines[_tr("월 수입", "Monthly income")] = float(snap["monthly_income"]) - wage
-	var housing_label := LIVING.PATHS.line("leaseMonthly") if int(snap.get("lease_deposit", 0)) > 0 else _tr("월세", "Rent")
+	var housing_label: String = LIVING.PATHS.line("leaseMonthly") if int(snap.get("lease_deposit", 0)) > 0 else _tr("월세", "Rent")
 	lines[housing_label] = -float(snap["housing_expense"])
 	lines[_tr("대출 이자", "Loan interest")] = -float(snap["loan_interest"])
 	var activity_cash: Dictionary = snap.get("activity_cash", {})
