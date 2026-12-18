@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [맥·후반·집·KTX](queue_archive/ORDER-731-TITLES.md) `e02141f77`.
+- [맥·후반·신촌](queue_archive/ORDER-731-TITLES.md) `8965d93d2`.
 
 ## 2026-12-17
 
