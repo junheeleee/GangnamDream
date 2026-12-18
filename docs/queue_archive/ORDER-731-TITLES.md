@@ -879,3 +879,7 @@
 
 - 근거는 build/lease731 아래 before·after2·small·closing, crop해상도, proof/pairs, results, compressed.json, probe2·rngdiff·rngrepeat, finance.log·parity2, 각 impact.log. 기기 실측이나 사람의 완주 평가는 별도다.
 - 변경 범위 검사 147종(중복 제외)의 최종 결과는 모두 통과했다. 최초 실패와 복구는 summary, impact.log, registration·corrected·desk·final·ach·second·docs 각각의 impact.log에 남겼다. 푸시 후 원격 CI를 이어 확인하고, 다음은 연애와 서울 자유시간의 실제 동행·거리·말투를 대조한다.
+
+### 2026-12-18 · 연애와 서울 자유시간
+
+[~] 착수 — 만지는 파일: systems/{StoryVisits,MonthVisits,JiyeonSpeech,EveningKeepsakes,EveningFashion,SeoulOuting,SeoulDate,SeoulAlbum,SeoulMemories,SeoulTrails}.gd, scenes/ui/{EveningRoom,EveningPortrait,SeoulGuide,SeoulDateView,SeoulTrailView}.gd, scenes/fx/StoryPresence.gd, 해당 tools/*Check.gd, docs/{ROMANCE_SYSTEM,WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846,queue_archive/ORDER-731-TITLES}.md, CLAUDE.md. 열 판의 실제 선택과 정산을 먼저 대조한 뒤 만남과 회상, 거리, 말투, 옷의 모순만 재현해서 고친다. 미진입 원고, 저장 형식과 경제는 유지한다.
