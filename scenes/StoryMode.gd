@@ -7327,8 +7327,8 @@ func _render_current():
 	elif str(_current.get("id", "")) in [W235_NOTICE, W237_RECORD, W238_REMAINING, W239_FATHER_ALIVE, W239_FATHER_PASSED, W240_GENERAL_SACRIFICE]:
 		# An old same-key idle/duck fade must not later stop this fresh quiet bed.
 		BGMPlayer.clear_ambience_immediate()
-	elif _night_at_home() and not _current_uses_cg and _event_paragraph_backgrounds.is_empty():
-		# The art key "apartment" covers a studio and a villa. The audio
+	elif ImageRegistry.is_current_home_night(_current) and not _current_uses_cg and _event_paragraph_backgrounds.is_empty():
+		# The apartment art covers a studio and a villa. The audio
 		# profile of the original night scene already follows the actual home.
 		BGMPlayer.update_event_ambience(_current, _event_cg_id, CURRENT_HOUSING_ID)
 	elif str(_current.get("background", "")) == "current_housing" \
@@ -7458,22 +7458,6 @@ func _at_departure_gate() -> bool:
 	return not _read_only_replay and _current.get("id") == LATER_OUTINGS.JIYEON_DEPARTURE and LATER_OUTINGS.stage("ticket") == 2
 
 
-# Late-night art also appears in flashbacks and in stories tied to the old
-# gosiwon. Only these present-day home scenes follow a move or a wedding.
-const NIGHT_AT_HOME := [
-	YEAR_FIVE.FATHER_CALL, "callback_called_father_first_echo", "mother_call_compare",
-	"friend_drunk_midnight_call", "callback_said_bye_hyunsu_echo",
-	"arc_daeun_regret_draft", "arc_daeun_year3_apart", "callback_congratulated_friend_echo",
-	"callback_cut_sns_echo", "callback_birthday_rest_echo", "callback_birthday_work_echo",
-	"arc_ch1_career_first_spec", "arc_jaehyuk_04c_stand_up", "arc_35_path_cost",
-	"arc_y3_ledger_grind", "arc_y4_network_bill", "gambling_rock_bottom",
-	"gambling_rock_bottom_father_passed", "recovery_one_month_clean",
-]
-
-func _night_at_home() -> bool:
-	return _current.get("background") == "late_night" and _current.get("id") in NIGHT_AT_HOME
-
-
 func _opening_background_id() -> String:
 	if _at_departure_gate():
 		return M23_STATION
@@ -7481,9 +7465,9 @@ func _opening_background_id() -> String:
 		return FIRST_SAVINGS_BANK_OVERVIEW
 	var backgrounds: Variant = _current.get("paragraph_backgrounds", [])
 	var place := str(backgrounds[0]) if backgrounds is Array and not backgrounds.is_empty() else ""
-	if place.is_empty() and _night_at_home():
+	if place.is_empty() and ImageRegistry.is_current_home_night(_current):
 		var home := _resolve_story_background_id(CURRENT_HOUSING_ID)
-		return "late_night" if home == "goshiwon_room" else home
+		return ImageRegistry.night_home_background(home)
 	if place.is_empty():
 		place = str(_current.get("background", ""))
 	if place.is_empty():

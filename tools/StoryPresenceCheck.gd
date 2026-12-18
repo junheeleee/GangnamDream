@@ -824,9 +824,11 @@ func _boot_story(event_id: String) -> Node:
 	var packed := load("res://scenes/StoryMode.tscn") as PackedScene
 	var story := packed.instantiate()
 	get_tree().root.add_child(story)
+	# _ready renders synchronously. Let deferred layout settle without
+	# spending 0.30 s per fixture against the shared 3,600-frame budget.
 	await get_tree().process_frame
-	await get_tree().create_timer(0.30).timeout
-	if not is_instance_valid(story):
+	await get_tree().process_frame
+	if not is_instance_valid(story) or story.get("_current").get("id", "") != event_id:
 		_fail("StoryMode failed to boot for %s" % event_id)
 		return null
 	return story

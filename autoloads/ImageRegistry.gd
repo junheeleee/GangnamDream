@@ -945,6 +945,26 @@ func get_item_art(id: String) -> String:
 		return path
 	return ""
 
+# Late-night art also appears in flashbacks and in stories tied to the old
+# gosiwon. Only these present-day home scenes follow a move or a wedding.
+const NIGHT_AT_HOME := [
+	"arc_pre_ending_father_call", "callback_called_father_first_echo", "mother_call_compare",
+	"friend_drunk_midnight_call", "callback_said_bye_hyunsu_echo",
+	"arc_daeun_regret_draft", "arc_daeun_year3_apart", "callback_congratulated_friend_echo",
+	"callback_cut_sns_echo", "callback_birthday_rest_echo", "callback_birthday_work_echo",
+	"arc_ch1_career_first_spec", "arc_jaehyuk_04c_stand_up", "arc_35_path_cost",
+	"arc_y3_ledger_grind", "arc_y4_network_bill", "gambling_rock_bottom",
+	"gambling_rock_bottom_father_passed", "recovery_one_month_clean",
+]
+
+func is_current_home_night(event: Dictionary) -> bool:
+	return event.get("background") == "late_night" and event.get("id") in NIGHT_AT_HOME
+
+
+func night_home_background(home: String) -> String:
+	return "late_night" if home == "goshiwon_room" else home
+
+
 ## 명시 background가 없는 이벤트의 배경을 태그/카테고리로 추론.
 ## (MainGame._get_bg_for_event와 같은 규칙 — StoryMode에서 빈 배경 방지)
 func infer_background_id(ev: Dictionary, housing: String = "gosiwon") -> String:
