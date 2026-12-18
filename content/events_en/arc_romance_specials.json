@@ -69,11 +69,11 @@
   {
     "id": "arc_jiyeon_narrow_room_1",
     "title": "A Knock at Eleven",
-    "description": "It was nearly eleven that night when Jiyeon texted.\n\n“Are you home?”\n\nAs {name} typed a reply, he heard two knocks. He opened the door to find Jiyeon standing there, phone in hand.\n\n“I should’ve asked sooner. I only thought to text when I got to your door.”\n\nJiyeon wiped under one eye with her coat sleeve. “Can I stay here a while?”",
+    "description": "It was nearly eleven that night when Jiyeon texted.\n\n“Are you home, oppa?”\n\nAs {name} typed a reply, he heard two knocks. He opened the door to find Jiyeon standing there, phone in hand.\n\n“I should’ve asked sooner. I only thought to text when I got to your door.”\n\nJiyeon wiped under one eye with her coat sleeve. “Can I stay here a while?”",
     "choices": [
       {
         "text": "Open the door wide without a word",
-        "result_text": "{name} held the door wide and stepped aside. Jiyeon paused with one shoe off.\n\n“I can just come in?”\nWhen {name} nodded, she slipped off the other shoe."
+        "result_text": "{name} held the door wide and stepped aside. Jiyeon paused with one shoe off.\n\n“Can I tell you why I came later?”\nWhen {name} nodded, she slipped off the other shoe."
       },
       {
         "text": "Invite her in and ask what happened",
@@ -81,7 +81,7 @@
       }
     ],
     "description_if_known": {
-      "arc_y3_jiyeon_departure_seen": "It was nearly eleven that night when Jiyeon texted.\n\n“Are you home?”\n\nBack in Busan she used to text that just before she called. While {name} waited for the phone to ring, someone knocked twice.\n\nHe opened the door. Jiyeon stood there, phone in hand. “I nearly called you out of habit.”\n\nShe wiped under one eye with her coat sleeve. “Can I stay here a while?”"
+      "arc_y3_jiyeon_departure_seen": "It was nearly eleven that night when Jiyeon texted.\n\n“Are you home, oppa?”\n\nBack in Busan she used to text that just before she called. While {name} waited for the phone to ring, someone knocked twice. He opened the door. Jiyeon stood there, phone in hand.\n\n“I nearly called you out of habit.”\n\nShe wiped under one eye with her coat sleeve. “Can I stay here a while?”"
     }
   },
   {
@@ -99,7 +99,7 @@
       }
     ],
     "description_if_known": {
-      "told_jiyeon_about_records": "That night Jiyeon took off her coat and sat on the floor, hugging her knees.\n\n{name} poured hot water into two cups of ramyeon.\n\n“Remember that article you showed me? About how your dad got tricked into guaranteeing that loan?”\n\nShe wrapped both hands around her cup.\n\n“I asked Dad over dinner why our company’s name was in it.”"
+      "told_jiyeon_about_records": "That night Jiyeon took off her coat and sat on the floor, hugging her knees.\n\n{name} poured hot water into two cups of ramyeon.\n\n“Oppa, remember that article you showed me? About how your dad got tricked into guaranteeing that loan?”\n\nShe wrapped both hands around her cup.\n\n“I asked Dad over dinner why our company’s name was in it.”"
     }
   },
   {
@@ -109,7 +109,7 @@
     "choices": [
       {
         "text": "Wait for Jiyeon to go on",
-        "result_text": "“Today I said no.”\n\nJiyeon bit her lip for a moment. “My voice shook a little, though.”"
+        "result_text": "“Today I said no.”\n\nJiyeon tapped the lid with the tips of her chopsticks. “My voice shook a little, though.”"
       }
     ]
   },
@@ -124,7 +124,7 @@
       }
     ],
     "description_if_known": {
-      "told_jiyeon_about_records": "Jiyeon woke her phone. On the screen was the article they’d read at the café.\n\n“I showed Dad this. First thing he asked was whether I was still seeing you.”\n\nShe scrolled to the bottom and stopped at the list of companies.\n\n“I ended up talking about you for ages. It wasn’t until I got outside that I realized he’d never answered my question.”"
+      "told_jiyeon_about_records": "Jiyeon woke her phone. On the screen was the article they’d read at the café.\n\n“Oppa, I showed Dad this. First thing he asked was whether I was still seeing you.”\n\nShe scrolled to the bottom and stopped at the list of companies.\n\n“I ended up talking about you for ages. It wasn’t until I got outside that I realized he’d never answered my question.”"
     }
   },
   {

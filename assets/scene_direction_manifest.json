@@ -3900,31 +3900,31 @@
     },
     "arc_jiyeon_narrow_room_2->arc_jiyeon_narrow_room_silence": {
       "mode": "same_location",
-      "to_surface": "goshiwon_room",
+      "to_surface": "current_housing",
       "audio_policy": "continue",
       "reduced_motion": "static_update",
-      "from_surface": "goshiwon_room"
+      "from_surface": "current_housing"
     },
     "arc_jiyeon_narrow_room_2->arc_jiyeon_narrow_room_truth": {
       "mode": "same_location",
-      "to_surface": "goshiwon_room",
+      "to_surface": "current_housing",
       "audio_policy": "continue",
       "reduced_motion": "static_update",
-      "from_surface": "goshiwon_room"
+      "from_surface": "current_housing"
     },
     "arc_jiyeon_narrow_room_silence->arc_jiyeon_narrow_room_decision": {
       "mode": "same_location",
-      "to_surface": "goshiwon_room",
+      "to_surface": "current_housing",
       "audio_policy": "continue",
       "reduced_motion": "static_update",
-      "from_surface": "goshiwon_room"
+      "from_surface": "current_housing"
     },
     "arc_jiyeon_narrow_room_truth->arc_jiyeon_narrow_room_decision": {
       "mode": "same_location",
-      "to_surface": "goshiwon_room",
+      "to_surface": "current_housing",
       "audio_policy": "continue",
       "reduced_motion": "static_update",
-      "from_surface": "goshiwon_room"
+      "from_surface": "current_housing"
     },
     "arc_jiyeon_verdict->arc_jiyeon_verdict_fear": {
       "mode": "same_location",

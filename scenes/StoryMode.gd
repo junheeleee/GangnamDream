@@ -6051,13 +6051,16 @@ func _resolved_story_surface_portrait_id() -> String:
 		return ""
 	return _resolved_event_portrait_id()
 
+func _uses_goshiwon_art() -> bool:
+	return _resolve_story_background_id(CURRENT_HOUSING_ID) == "goshiwon_room"
+
 func _resolved_event_cg_id() -> String:
 	var cg_id := str(_current.get("cg", ""))
 	# The two-shot includes the gosiwon bed, desk and high window. At a
 	# later address use Jiyeon's indoor portrait over the actual room.
 	# Resolve through the same frozen address as the door scene on replay.
 	if cg_id == "cg_romance_narrow_room_jiyeon" \
-			and _resolve_story_background_id(CURRENT_HOUSING_ID) != "goshiwon_room":
+			and not _uses_goshiwon_art():
 		return ""
 	var known_map: Variant = _current.get("cg_if_known", null)
 	if known_map is Dictionary:
@@ -9574,8 +9577,7 @@ func _w239_empty_chair_active() -> bool:
 func _w239_empty_chair_cg_id(stage: int) -> String:
 	if stage not in [1, 2]:
 		return ""
-	var home := _resolve_story_background_id("current_housing")
-	var family := "goshiwon" if home == "goshiwon_room" else "general"
+	var family := "goshiwon" if _uses_goshiwon_art() else "general"
 	return str(W239_PASSED_EMPTY_CHAIR.get_meta(
 		"%s_%s_cg" % [family, "closed" if stage == 2 else "open"], ""))
 
