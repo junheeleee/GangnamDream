@@ -832,6 +832,29 @@
 
 ### 12월 18일 · 이사 뒤에도 같은 방인지
 
-[~] 착수. 일회성 T1·T2. 10판의 이사·결혼, 지연의 방문과 현수의 연락, 거울과 반환점 메모를 현재 집·과거 기억·전용 삽화로 나눠 확인한다. 보증금 차액과 월 고정비도 확인하며 경제·연애·해금 판정은 유지한다. 만지는 파일은 content/events{,_en,_ja,_zh-CN,_zh-TW}/{arc_romance_specials,callback_events_40,callback_events_41,callback_events_46,drama_events}.json 중 해당 사건, content/meta/{story_rules,full_game_localization}.json, locale/jiyeon_speech.json, scenes/StoryMode.gd, assets/{scene_audio_manifest,event_visual_contracts}.json, assets/GOSHIWON_VISUAL_BIBLE.md, tools/{CGRuntimeCheck,GalleryReplaySnapshotCheck,HousingKeepsakeCheck}.gd, tools/peak_scene_chain_audit.py, 이 기록과 CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md 연결부.
+[x] 일회성 T1·T2. 10판의 이사·결혼, 지연의 방문과 현수의 연락, 거울과 반환점 메모를 현재 집·과거 기억·전용 삽화로 나눠 확인한다. 보증금 차액과 월 고정비도 확인하며 경제·연애·해금 판정은 유지한다. 만지는 파일은 content/events{,_en,_ja,_zh-CN,_zh-TW}/{arc_romance_specials,callback_events_40,callback_events_41,callback_events_46,drama_events}.json 중 해당 사건, content/meta/{story_rules,full_game_localization}.json, locale/jiyeon_speech.json, scenes/StoryMode.gd, assets/{scene_audio_manifest,event_visual_contracts}.json, assets/GOSHIWON_VISUAL_BIBLE.md, tools/{CGRuntimeCheck,GalleryReplaySnapshotCheck,HousingKeepsakeCheck}.gd, tools/peak_scene_chain_audit.py, 이 기록과 CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md 연결부.
 
-[~] 추가 범위. 고시원을 떠난 뒤에도 “그 넓은 집에서, 오늘은 뭐가 거짓이었어요?”라고 묻던 대목은 실제로 듣고 싶은 말에 맞추고 tools/speech_register_audit.py의 존대와 반말 기대 문구를 같이 갱신한다.
+[x] 추가 범위. 고시원을 떠난 뒤에도 “그 넓은 집에서, 오늘은 뭐가 거짓이었어요?”라고 묻던 대목은 실제로 듣고 싶은 말에 맞추고 tools/speech_register_audit.py의 존대와 반말 기대 문구를 같이 갱신한다.
+
+[x] 검사 보완. tools/ManualSaveCheck.gd의 재생 시험이 지운 문장에 의존했다. 기록된 부산 분기 원문과 당시 이름을 쓴 전문을 대조하고 현재 이름과 현재 분기로 바뀌지 않았는지 확인한다.
+
+- 9af569cd9, 62fe45f87, 57ff04412. 현재 사는 집에서 겪는 열 사건을 수정했다. 중독 후 거울, 현수의 계획과 음료수 두 캔, 의심을 털어놓은 기억, 반환점에서 정한 일, 지연의 노크부터 컵라면까지 다섯 장면이다. 과거의 고시원 복도와 옛집을 떠나는 날은 그대로다. 원룸과 빌라는 기존 원룸 그림을 공유한다. 공사 중인 빌라를 거주 장면으로 전용하지 않았다.
+- 고시원에 사는 경우만 지연과 민준의 고시원 삽화를 쓴다. 이사 뒤에는 그 집과 지연의 실내 차림을 보여 준다. 별도 삽화나 미열람 삽화 해금을 추가하지 않았다. 부산에 다녀온 기록이 있으면 그때 전화하던 습관을 기억한다. 회사 이름이 관련 업체 목록에 올랐다는 사실과 사기 책임을 구분했다. 부산·이별 차단, 말투 전환, W153·164 보류, 분기·저장 형식·보상 수치는 유지했다.
+- 최종 문구 검수 대상은 arc_romance_specials의 narrow_room 계열과 callback_events_41의 현수 회상, locale/jiyeon_speech.json이다. 기존 394개 원장 차이(뉴스 393·엔딩 1)를 보존하고 바뀐 28개 항목의 번역을 대조했다. 장면 방향·분량 기준과 등급 검수 인벤토리를 다시 만들었다. 범죄 검색 후보에 기사 대화 1건이 추가됐다. 등급 판정은 유지했다.
+- build/rooms731. 10판에서 뽑은 29개 시점의 기록을 조건으로 구성해 1280×800 창에서 바꾸기 전 21개 불일치를 확인했다. 옛 고시원에 작별하는 8건은 그대로 맞았다. 수정 뒤 같은 조건과 추가 주택·언어 조합 총 169건 일치, 화면 65장. 갤러리의 당시 집 5종과 현재 집 4종을 교차해 그림과 환경음 키, 복귀 뒤 상태 20건을 따로 확인했다. 실제 청취나 사람 완주 검증은 아니다.
+- 체험판 48주 저장 10개를 autumn731/baseline과 같은 입력으로 240주까지 자동 진행했다. 결말 10개 일치, 9판은 현금·건강·멘탈·총자산과 후일담 여섯 쪽이 전부 같았다. 회복형의 나머지 녹음·응답 조합 세 판도 autumn731/frame과 각각 대조했다. 같은 저장의 조건 시험과 별도 유형을 구분한다. results, proof, pairs.json, compressed.json에 13판 비교와 압축 전후 해시를 남겼다.
+- 전체 수치 동일성 검사는 실패했다. gamble_skilled_s01=job의 201주 시작 기록은 양쪽 모두 현금 30,751,500원, 자산 35,751,500원, 보증금 500만 원이다. 새 실행에만 월초 긴급 지출 163,541원이 찍혔다. 지연 방문 직후 199~200주는 동일하고 201~240주 현금·총자산 차이는 매주 정확히 이 금액이다. 멘탈은 201~206주 −10, 207주 −1, 208주부터 같다. 214·231주 비용 안내, 5천만 원 장면과 후일담 5/6의 수치(5,413만→5,397만)만 달라졌다. variance.py로 원본과 압축본에서 따로 대조했다. 같은 입력의 월초 추첨이 달라진 원인은 더 확인해야 한다. 실제 선택·결말·보증금에는 차이가 없다.
+- 실제 10판의 LifePaths 계약은 원룸 8회, 빌라 6회, 아파트 0회. 별도 자산 2억 5천만 원 조건에서 53·61·69주 순차 이사 후 저장을 복원해 차액 500만·2,500만·7천만 원, 월 고정비 110만·90만·130만 원, 총자산 유지와 같은 계약의 재차감 차단을 확인했다. 현행 아파트 보증금은 1억 원, 매물 조건은 현금 1억 3천만 원이며 전세대출은 없다. 열 판의 주초 최고 현금은 약 9,654만 원. 경제 수치는 변경하지 않았다.
+- 영향 검사 134종은 처음 7개가 실패했다. 원장·표현·장면 기준을 고친 뒤 26종을 다시 검사했고 수동 저장은 이전 대사를 검사하던 부분을 바꿔 별도 실행해 통과했다. 57ff04412의 추적 파일로 만든 독립 사본에서 컴파일 195개를 확인했다. 다음은 이사 로그에 차액이 보증금 총액처럼 찍히는 곳과 실제 도달 조건, 집을 구한 뒤 생활비를 점검한다.
+
+```
+도달 경로      ROOMS_INPUTS_OK 10 3 · 주초 1880/1920 일치 · HOMES_OK 169 · ROOM_REPLAY_OK 20 · MOVE_DEPOSIT_OK 3
+생산자 ↔ 독자   scenes/MainGame.gd:10250 · systems/LifePaths.gd:179,233 ↔ scenes/StoryMode.gd:6054,7487 · autoloads/BGMPlayer.gd:446,917
+바꾸는 상태     현재 집과 재생 시점의 집 표시 · 새 플래그 없음
+포기 시 잃는 것 이사한 뒤에는 현재 주소에 맞춰 실내 차림을 보여 줌 · 고시원 삽화 강제 해금 없음
+서사 위치       W65~237 · W197~198 지연 방문과 W237 다은 신혼집 포함
+장면 계층       T1·T2
+닫는 것         없음
+```
+
+[~] 추가 범위. 수동 저장 검사 종료 때 남는 빈 잔액 칸 한 개를 추적했다. 월말 저장 실패와 재시도를 검사하려고 창을 열지 않고 객체만 만들 때 발생한다. scenes/ui/FreeActivities.gd에서 화면을 열 때만 만들고 tools/ManualSaveCheck.gd의 해당 사례와 실제 활동 복귀에서 검증한다. 표시·정산·보상은 그대로 유지한다.
