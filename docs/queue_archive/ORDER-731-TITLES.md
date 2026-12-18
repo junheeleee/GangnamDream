@@ -787,3 +787,7 @@
 장면 계층       T2
 닫는 것         없음
 ```
+
+### 12월 18일 · 신촌에서 밥 먹을 곳과 가을에 남긴 이야기
+
+[~] 착수. 일회성 T2. 210~221주 첫 끼 게시판·보리차와 동생·짐 사진, 230~235주 도서관과 그 밖의 길, 후일담의 기억을 대조한다. 범위는 systems/AfterChoice.gd, tools/AfterChoiceCheck.gd, locale/after_choice.json, 이 기록과 CLAUDE.md, docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md의 링크. 기존 장면의 장소와 다섯 언어를 정리한다. 새 사건·배경 제작 없이 진입·수치·저장·결말은 유지한다.
