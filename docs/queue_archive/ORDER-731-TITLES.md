@@ -864,3 +864,6 @@
 ### 12월 18일 · 계약한 금액과 이사 당일 통장
 
 [~] 착수. C1·C2·C6 일회성 T2. 빌라에서 아파트로 옮길 때 7천만 원만 보이고 로그도 그 금액을 보증금으로 기록했다. 현금·보증금·월 부담을 실제 정산과 맞추고, 거절·구세이브·재진입을 검증한다. 월초 긴급 지출 차이와 전세대출 가정은 별도 조사하며 실제 경제·확률·데모 원고·업적은 유지한다. 만지는 파일은 autoloads/GameState.gd, systems/LifePaths.gd, scenes/{MainGame,fx/YearOneReading,ui/WorkChoice}.gd, locale/{life_paths,year_one_continuity,ui_ja,ui_zh-CN,ui_zh-TW}.json, tools/HousingKeepsakeCheck.gd, 이 기록과 CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,queue_active/ORDER-846}.md 연결부다.
+
+- 등록 보완. 이사 계산과 표시를 연결한 뒤 새 금액 출처와 월말 보증금 반환 형식이 검사 원장에 없었다. tools/{chapter5_human_reject_audit,ja_translation_pipeline,new_run_log_locale_self_test}.py에 기존 계약과 비교한 뒤 견적·신용·청구액과 새 번역 인자, 반환액 부호를 추가로 고정한다.
+- [~] 사용자 화면 후속. 아파트 결산의 공책 왼쪽이 더 넓다. scenes/ui/JanuaryReceipt.gd, scenes/fx/{TraceWriteBeat,StudioDesk}.gd, tools/{InteractionArtCheck,HandsOnPlaybackCheck}.gd에서 집과 연차별 원화의 접힌 선, 필기 좌표, 월말 배율을 함께 확인한다. 결산 때 전세 주거비가 월세로 표시되는 systems/RentReserve.gd와 locale/rent_reserve.json도 함께 본다. 데모와 기존 경제 조건은 유지한다.

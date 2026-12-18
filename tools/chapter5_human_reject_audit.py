@@ -163,10 +163,15 @@ ECONOMIC_HOUSING_FUNCTION_SHA256 = {
         "c0babcc878d2f6a33793f703a055292d637318acdf6f44d4570b6683e362fb05",
     "get_housing_info":
         "fad79c8a285f2f5eb211718a6667731d89bcb3c61014676f70a10ecc73af0c4c",
+    # ORDER-731: pin the quote as well as both users. The prior and
+    # current eligibility, debit, rent, net worth and credit match on
+    # all 156 boundary, legacy-home and household fixtures.
+    "next_housing_quote":
+        "1631c77177efcf956df85cddf780af87453a0d1c2aed4372051ac0bf46db1fe8",
     "can_upgrade_housing":
-        "aee407cdab629a3d4a69f547ac09b18cbc5379b781e5e57be2dc35345de37a5b",
+        "ed6b09cefd377f69f572900121660675c87f7aa18c3a0c282892cd3420480ec2",
     "upgrade_housing":
-        "a2a08afd118260a100f8e5a98a5004769341987248c5ebbc18e8ee017f08b55a",
+        "6b185838be4104932511e9192eaa6296059535cd429a7b88ba91c11d4bb261c0",
     # 5ff4e0c2: only the English log spelling "Lim Sangchul" -> "Im Sangchul".
     # The entire function, including every economic calculation, stays pinned.
     "apply_monthly_pressure":
