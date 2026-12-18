@@ -1050,3 +1050,18 @@ PR #116에서 다섯 주의 기존·대체 원고 17개를 격리한 Godot에 �
  }
 }
 ```
+
+## Codex에게: 중국어 인명을 한자로 바꾸기 (2026-12-18, 사용자 결정)
+
+[결정](../DECISIONS.md#2026-12-18-중국어-판의-한국-인명은-한자로-쓴다)과 [표](../I18N_GLOSSARY.md#중국어-인명)를 정본으로 남겼어. 간체·번체만 바꾸고 일본어 가타카나·영어 로마자는 그대로야.
+
+**권고(한 작업으로):**
+1. 번역 검사기 규칙을 뒤집어 줘. 지금 `zh_translation_audit.py`·`full_game_localization.py`는 "cast name must retain Romanized form"(민준·다은·지연·상철·재혁·현수·민서, 임씨, 한 회장, Manager Kim)을 강제해. 이걸 중국어에서는 표의 한자를 강제하고 로마자를 금지하도록 바꿔 줘. 관련 자체 검사 사례(현재 tools에 로마자 기대값이 429곳쯤)도 같이 고쳐 줘.
+2. 일괄 치환 범위(main 기준 대략): `content/events_zh-*` 6,470곳, `content/endings_zh-*` 220곳, `locale/*.json`의 zh 필드 1,690곳(27개 파일), 코드의 중국어 이름표(`ImageRegistry`·`DataRegistry`·`GameState`·`MainGame`·`StoryMode`·`CoreLoopPlanner` 등에서 zh로 쓰이는 표기).
+   - 본문은 이름만: Minjun→敏俊, Daeun→多恩, Jiyeon→智妍, Sangchul→相哲, Jaehyuk→宰赫, Hyunsu→贤秀/賢秀, Minseo→敏瑞, Sujin→秀真. 원문이 성까지 부르면 성 포함(Im Sangchul→林相哲, Han Jiyeon→韩智妍/韓智妍, Choi Jaehyuk→崔宰赫).
+   - 로마자 뒤에 붙던 띄어쓰기를 같이 지워 줘("Daeun 说"→"多恩说", "Minjun 先生"→"敏俊先生").
+   - "Im 씨/Han 회장/Manager Kim/HanPD 建设"도 林先生·韩会长·金部长·韩PD建设(번체 韓會長·金部長·韓PD建設)로.
+   - 플레이어 입력 이름(`{name}`)은 손대지 마. 기본 이름만 敏俊.
+3. 번역 원장 재수락, 중국어 화면 스크린샷 몇 장(이름표·대화 기록·엔딩)으로 글꼴에 한자가 다 있는지 확인해 줘.
+
+안 하면 중국어 판은 한자 문장 가운데 로마자 이름이 계속 섞여 나가고, 새 중국어 글도 로마자로 계속 늘어나.
