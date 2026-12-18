@@ -100,7 +100,7 @@ static func _active(road: String) -> bool:
 
 static func _offer(id: String, road: String, page: String, cost := 0, alt := 0) -> Dictionary:
 	var choices := [line(page+"A"),line(page+"B")]
-	if cost != 0: choices[0] += "  " + _money(-cost)
+	if cost != 0 and road != "move": choices[0] += "  " + _money(-cost)
 	if alt != 0: choices[1] += "  " + _money(-alt)
 	return {"id":id, "road":road, "page":page, "text":line(page),
 		"choices":choices,"costs":[cost,alt],"bg":PLACES.get(road,"current_housing"),
@@ -177,16 +177,15 @@ static func scene(week: int, free: int) -> Dictionary:
 	var job_scene := _work(week,free)
 	if not job_scene.is_empty(): return job_scene
 	if _move_week(week) and not GameState.uses_shared_home_presentation():
-		var home: String = GameState.housing
-		var next: String = GameState.get_housing_info().get("next","")
+		var lease := GameState.next_housing_quote()
+		var next: String = lease.get("id","")
 		var move_id := "move"+next
 		var revisit: bool = pick(move_id)==1 and week >= int(log[move_id].week)+48
 		if next != "" and (not log.has(move_id) or revisit) and GameState.can_upgrade_housing():
-			var price: int = GameState.housing_deposit(next) - GameState.housing_deposit(home)
-			var rent := int(GameState.HOUSING_DATA[next].expense)
-			if free >= price + rent * 2:
-				var move := _offer("move"+next,"move","move", price)
-				move.text = line("move") % [GameState.get_housing_name(next),LocaleManager.format_whole_won(rent)]
+			if free >= lease.due + lease.monthly * 2:
+				var move := _offer(move_id,"move","move",lease.due)
+				move["lease"] = lease
+				move.text = line("move") % GameState.get_housing_display_name(next)
 				if revisit: move.text = line("secondroom") + "\n\n" + move.text
 				return move
 	for k in RETURN:
@@ -253,7 +252,10 @@ static func commit(day: Dictionary, choice: int, free: int) -> String:
 	if id == "trial" and choice == 0: response += "\n\n" + line("brief")
 	if id == "training": response += "\n" + line("qualify") % mini(36,int(_proof()[live.road]))
 	if id == "bid" and choice == 1 and pick("partner") < 0: response += "\n" + line("joint")
-	if cost != 0: response += "\n" + line("spent" if cost > 0 else "sold") % LocaleManager.format_whole_won(absi(cost))
+	if live.road == "move" and choice == 0:
+		response += "\n" + line("leaseReceipt") % [
+			LocaleManager.format_whole_won(cost), LocaleManager.format_whole_won(roundi(GameState.money))]
+	elif cost != 0: response += "\n" + line("spent" if cost > 0 else "sold") % LocaleManager.format_whole_won(absi(cost))
 	if live.road == "move" and choice == 1 and week >= 168: response = line("movePass")
 	if id == "risk" and choice == 1 and live.page != "rescue":
 		response = line("shut" if log.has("closed") else "slow")

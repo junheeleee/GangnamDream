@@ -7314,6 +7314,8 @@ func _path_choice(path: Dictionary) -> int:
 			if pick == 0: return index
 			if pick < 0: return -1
 			index = (index+1) % path.choices.size()
+	if path.has("lease"):
+		return await _field_reading(path.text,path.choices,path.bg,{"lease":path.lease})
 	var passage: String = path.text
 	if path.costs.max() > 0:
 		passage += "\n" + LIVING.PATHS.line("balance") % LocaleManager.format_whole_won(LIVING.position().free)
@@ -24290,7 +24292,8 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 	var wage := float(snap.get("salary_paid", snap.get("salary_milestone", {}).get("won", 0)))
 	lines[_tr("급여", "Salary")] = wage
 	lines[_tr("월 수입", "Monthly income")] = float(snap["monthly_income"]) - wage
-	lines[_tr("월세", "Rent")] = -float(snap["housing_expense"])
+	var housing_label := LIVING.PATHS.line("leaseMonthly") if int(snap.get("lease_deposit", 0)) > 0 else _tr("월세", "Rent")
+	lines[housing_label] = -float(snap["housing_expense"])
 	lines[_tr("대출 이자", "Loan interest")] = -float(snap["loan_interest"])
 	var activity_cash: Dictionary = snap.get("activity_cash", {})
 	var other_cash := float(snap["other_cash"])
@@ -24442,7 +24445,11 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 		balances.add_child(column)
 	modal_body.add_child(balances)
 	if int(snap.get("lease_deposit", 0)) > 0:
-		modal_body.add_child(_label("%s  %s" % [YEAR_ONE_FILM.line("lease_held"), LocaleManager.format_whole_won(snap.lease_deposit)], 16, "#dce6ee"))
+		var deposit_info := "%s  %s" % [YEAR_ONE_FILM.line("lease_held"), LocaleManager.format_whole_won(snap.lease_deposit)]
+		var deposit_delta := int(snap.get("deposit_change", 0))
+		if deposit_delta > 0 and deposit_delta < int(snap.lease_deposit):
+			deposit_info += "    ·    %s  %s" % [LIVING.PATHS.line("leaseReturned"), LocaleManager.format_whole_won(int(snap.lease_deposit) - deposit_delta)]
+		modal_body.add_child(_wrap_label(deposit_info, 16, "#dce6ee"))
 	var causes := _info_card("#64748b")
 	var cause_rows := VBoxContainer.new()
 	cause_rows.add_theme_constant_override("separation", 2)

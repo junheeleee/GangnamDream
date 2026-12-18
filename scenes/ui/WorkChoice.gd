@@ -6,6 +6,26 @@ const GAP := 20
 const EDGE := 32
 
 
+static func mount_lease(mat: PanelContainer, passage: Label, quote: Dictionary) -> VBoxContainer:
+	var body := VBoxContainer.new()
+	_box(mat, body, 16)
+	body.add_child(passage)
+	var sheet := VBoxContainer.new()
+	_box(body, sheet, 14)
+	for group in [[["deposit","leaseTotal",Brand.PAPER],["returned","leaseReturn",GAIN],["due","leaseDue",Brand.GOLD]],
+			[["balance","leaseNow",Brand.PAPER],["after","leaseAfter",COOL],["monthly","leaseMonthly",Brand.PAPER]]]:
+		_line(sheet, Vector2(0, 1))
+		var strip := row(sheet)
+		for item in group:
+			var text := LocaleManager.format_whole_won(quote[item[0]])
+			field(strip, Budget.PATHS.line(item[1]), text, item[2], 20 if text.length() > 17 else 23, true)
+	_line(sheet, Vector2(0, 1))
+	var note := _label(sheet, Budget.PATHS.line("leaseNote"), 18, MUTED)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return sheet
+
+
 static func mount(mat: PanelContainer, passage: Label, facts: Array = []) -> void:
 	var body := VBoxContainer.new()
 	_box(mat, body, 23)

@@ -2096,13 +2096,21 @@ func get_presentation_home_display_name() -> String:
 		return LocaleManager.ui("다은과 사는 신혼집", "Shared Home with Daeun")
 	return get_housing_display_name()
 
+## Read-only. Only the difference changes hands and the deposit remains an asset.
+func next_housing_quote() -> Dictionary:
+	var next_id := str(get_housing_info().get("next", ""))
+	if next_id.is_empty(): return {}
+	var target: Dictionary = HOUSING_DATA[next_id]
+	var returned := housing_deposit(housing)
+	var total := housing_deposit(next_id)
+	var due := total - returned
+	return {"id":next_id, "deposit":total, "returned":returned, "due":due,
+		"balance":roundi(money), "after":roundi(money) - due,
+		"monthly":int(target.expense), "required_cash":int(target.req_cash)}
+
 func can_upgrade_housing() -> bool:
-	var info = get_housing_info()
-	var next_id = str(info.get("next", ""))
-	if next_id.is_empty():
-		return false
-	var next_info = HOUSING_DATA.get(next_id, {})
-	return money >= float(next_info.get("req_cash", 0.0))
+	var quote := next_housing_quote()
+	return not quote.is_empty() and money >= quote.required_cash
 
 ## 이사 직전, 획득 순서가 가장 오래된 유물 하나를 선택 비트에 예약한다.
 ## inventory 배열은 획득 순서를 보존하므로 별도 시각/턴 카운터를 만들지 않는다.
@@ -2140,21 +2148,24 @@ func resolve_housing_keepsake(decision: String) -> Dictionary:
 	return result
 
 func upgrade_housing() -> Dictionary:
-	var info = get_housing_info()
-	var current_id := housing
-	var next_id = str(info.get("next", ""))
-	if next_id.is_empty():
+	var quote := next_housing_quote()
+	if quote.is_empty():
 		return {"success": false, "message": LocaleManager.ui("이미 최고 등급 주거입니다.", "You already have the best available housing.")}
-	var next_info = HOUSING_DATA.get(next_id, {})
-	if money < float(next_info.get("req_cash", 0.0)):
-		return {"success": false, "message": LocaleManager.ui("자금이 부족합니다.", "Not enough cash.")}
-	var deposit_diff = float(next_info.get("deposit", 0.0)) - float(info.get("deposit", 0.0))
-	add_money(-deposit_diff)
+	if money < quote.required_cash:
+		var message := preload("res://systems/LifePaths.gd").line("moveShort") % [
+			LocaleManager.format_whole_won(quote.required_cash),
+			LocaleManager.format_whole_won(ceili(quote.required_cash - money))]
+		return {"success": false, "message": message}
+	var current_id := housing
+	var next_id: String = quote.id
+	var next_info: Dictionary = HOUSING_DATA[next_id]
+	add_money(-quote.due)
 	housing = next_id
 	fixed_expense = get_housing_expense()
 	flags["housing_moved_once"] = true
-	add_log(LocaleManager.ui("이사: %s → %s (보증금 %s)", "Moved: %s → %s (deposit %s)") % [
-		get_housing_name(current_id), get_housing_name(next_id), format_money(deposit_diff)
+	add_log(LocaleManager.ui("이사 %s → %s · 새 보증금 %s · 추가 납부 %s", "%s → %s · New deposit %s · Paid today %s") % [
+		get_housing_name(current_id), get_housing_name(next_id),
+		LocaleManager.format_whole_won(quote.deposit), LocaleManager.format_whole_won(quote.due)
 	], "system")
 	stats_changed.emit()
 	return {"success": true, "housing": next_info}
