@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [맥·후반·집](queue_archive/ORDER-731-TITLES.md) `29af5287b`.
+- [이사·공책](queue_archive/ORDER-731-TITLES.md) `42eb05a02`.
 
 ## 2026-12-17
 

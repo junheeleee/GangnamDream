@@ -863,7 +863,19 @@
 
 ### 12월 18일 · 계약한 금액과 이사 당일 통장
 
-[~] 착수. C1·C2·C6 일회성 T2. 빌라에서 아파트로 옮길 때 7천만 원만 보이고 로그도 그 금액을 보증금으로 기록했다. 현금·보증금·월 부담을 실제 정산과 맞추고, 거절·구세이브·재진입을 검증한다. 월초 긴급 지출 차이와 전세대출 가정은 별도 조사하며 실제 경제·확률·데모 원고·업적은 유지한다. 만지는 파일은 autoloads/GameState.gd, systems/LifePaths.gd, scenes/{MainGame,fx/YearOneReading,ui/WorkChoice}.gd, locale/{life_paths,year_one_continuity,ui_ja,ui_zh-CN,ui_zh-TW}.json, tools/HousingKeepsakeCheck.gd, 이 기록과 CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,queue_active/ORDER-846}.md 연결부다.
+[x] 완료. C1·C2·C6 일회성 T2. 빌라에서 아파트로 옮길 때 7천만 원만 보이고 로그도 그 금액을 보증금으로 기록했다. 현금·보증금·월 부담을 실제 정산과 맞추고, 거절·구세이브·재진입을 검증한다. 월초 긴급 지출 차이와 전세대출 가정은 별도 조사하며 실제 경제·확률·데모 원고·업적은 유지한다. 만지는 파일은 autoloads/GameState.gd, systems/LifePaths.gd, scenes/{MainGame,fx/YearOneReading,ui/WorkChoice}.gd, locale/{life_paths,year_one_continuity,ui_ja,ui_zh-CN,ui_zh-TW}.json, tools/HousingKeepsakeCheck.gd, 이 기록과 CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,queue_active/ORDER-846}.md 연결부다.
 
 - 등록 보완. 이사 계산과 표시를 연결한 뒤 새 금액 출처와 월말 보증금 반환 형식이 검사 원장에 없었다. tools/{chapter5_human_reject_audit,ja_translation_pipeline,new_run_log_locale_self_test}.py에 기존 계약과 비교한 뒤 견적·신용·청구액과 새 번역 인자, 반환액 부호를 추가로 고정한다.
-- [~] 사용자 화면 후속. 아파트 결산의 공책 왼쪽이 더 넓다. scenes/ui/JanuaryReceipt.gd, scenes/fx/{TraceWriteBeat,StudioDesk}.gd, tools/{InteractionArtCheck,HandsOnPlaybackCheck}.gd에서 집과 연차별 원화의 접힌 선, 필기 좌표, 월말 배율을 함께 확인한다. 결산 때 전세 주거비가 월세로 표시되는 systems/RentReserve.gd와 locale/rent_reserve.json도 함께 본다. 데모와 기존 경제 조건은 유지한다.
+- [x] 사용자 화면 후속. 아파트 결산의 공책 왼쪽이 더 넓다. scenes/ui/JanuaryReceipt.gd, scenes/fx/{TraceWriteBeat,StudioDesk}.gd, tools/{InteractionArtCheck,HandsOnPlaybackCheck}.gd에서 집과 연차별 원화의 접힌 선, 필기 좌표, 월말 배율을 함께 확인한다. 결산 때 전세 주거비가 월세로 표시되는 systems/RentReserve.gd와 locale/rent_reserve.json도 함께 본다. 데모와 기존 경제 조건은 유지한다.
+
+
+**도달 경로와 계약** · 32f37459a, eb688dc72, 1cdc96241. W53~215 매물 주에 본편이 제안하는 선택이다. 자금과 생활비 조건을 통과하고 신혼집에 살지 않을 때 나온다. 중개사 영상을 본 뒤 총보증금, 돌려받을 돈, 추가로 낼 돈, 현재 잔액, 계약 직후 잔액, 월 주거비를 본다. LifePaths가 읽은 GameState 견적과 체결 시 다시 구한 견적이 맞아야 한다. 거절하면 돈과 집을 유지하고 최소 48주 뒤 새 매물이 나올 수 있다. 취소는 거절 기록도 남기지 않는다. 이사 후 통장과 월말 자세히는 차액만 현금 이동으로 잡고 총보증금은 자산에 남긴다. 예전 결산에 차액이 없으면 반환액을 짐작해 쓰지 않는다. 보증금과 소비를 구분하며 과거에 저장된 로그 문장은 바꾸지 않는다.
+
+- 조건 시험. 주택 6상태 × 현금 13경계 × 결혼 2상태에서 이전 함수와 이사 가능 여부·차감·주거비·자산·신용·이자가 일치했다. 53·61·69주 연속 체결은 차액 500만·2,500만·7천만 원이다. 거절·재방문·잔액 변동·저장 복원·재선택·유품과 기존 원룸 계약도 검사했다. 5언어 × 3계약 × 2해상도와 5언어 월말 기본·자세히 확인. disasters_001은 현재 일반 추첨·연결 장면 두 허용 목록 모두에 없고 10판에 나오지 않았다. 35만 원을 소급 부과하지 않았다.
+- 모의 비교, 실제 경제 변경 없음. 10판 중 빌라 입주 6판, 이사 후보 29주에서 주초 현금과 반환액의 합은 최대 104,127,083원이었다. 현금 1억 3천만 원 조건을 그대로 두면 0판이다. 그 조건만 풀고 두 달 주거비와 기본 식비 10만 원을 남기면 자기자금 1억을 낼 수 있는 판은 최대 1판이다. 다음 사건·실제 대출 심사 전 상한이다. 연 4% 이자만 내고 기타 비용 30만 원을 가정하면 전세 4억·대출 3억은 월 130만 원, 전세 5억·대출 4억은 약 163만 원이다. 기존 130만 원에 이자를 다시 더하지 않는다. 대출금만큼 총보증금과 갚을 원금을 같이 늘려야 한다. 월수입 282만 원·근속 48·순자산 104,127,083원 조건에서 추가 부채 0·3억·4억의 게임 신용점수는 73·54·53이었다. 실제 은행 상품이나 시세를 나타내지 않는다.
+- 자동 플레이. 32f37459a에서 서로 다른 10가지 48주 체험판 저장과 같은 저장에서 갈라진 3개 분기를 240주까지 이어 봤다. 직전 같은 입력과 10판 1,920주 네 수치가 모두 일치했다. 13판의 저장 해시·사건과 선택·결말·후일담 6쪽도 각 대조군과 같다. 지난번 경마 숙련 판의 201주 긴급 지출 163,541원은 같은 금액으로 다시 나왔다. 197~198주 네 장면을 기존 삽화와 현재 초상으로 각각 두 번 표시한 16조건에서는 전역 난수 소비가 없었다. 이전 판과 최초로 달라진 원인은 미확정이다. 월초 재추첨과 확률은 손대지 않았다.
+
+**장면 계층과 후속 검증** · 64e912854, 396f2e939. 위 자동 완주 뒤에 공책을 고쳤다. 아파트 원화에서 책등이 아래로 갈수록 오른쪽으로 밀리고 오른쪽 아래가 프레임 밖으로 나갔다. 원룸·빌라·아파트·옛 강남 집·다은 신혼집에서 같은 공책과 펜을 쓰고 방과 종이의 연차를 구분한다. 원화는 보존하고 책상 위쪽만 배경으로 그려 필기 화면이 나타나는 도중에도 원래 공책이 비치지 않는다. 월말·필기 × 집 5종 × 연차 3단계 × 해상도 3종을 조건 재현했다. 책등, 양쪽 폭, 필기 기준선과 종이 모서리, 패드 입력을 확인했다. 전세 결산의 저축 목표도 주거비로 표시한다. 42eb05a02는 잔액 칸이 생기기 전 메뉴에서 그 칸을 해제하려다 업적 검사 후반이 끊기는 문제를 바로잡고 28경로를 다시 확인했다. tools/AchievementPathCheck.gd만 수정했다.
+
+- 근거는 build/lease731 아래 before·after2·small·closing, crop해상도, proof/pairs, results, compressed.json, probe2·rngdiff·rngrepeat, finance.log·parity2, 각 impact.log. 기기 실측이나 사람의 완주 평가는 별도다.
+- 변경 범위 검사 147종(중복 제외)의 최종 결과는 모두 통과했다. 최초 실패와 복구는 summary, impact.log, registration·corrected·desk·final·ach·second·docs 각각의 impact.log에 남겼다. 푸시 후 원격 CI를 이어 확인하고, 다음은 연애와 서울 자유시간의 실제 동행·거리·말투를 대조한다.
