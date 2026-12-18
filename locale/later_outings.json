@@ -364,32 +364,32 @@
     "zh-TW": "我在通話紀錄旁寫下「週六六點」。"
   },
   "clinic": {
-    "ko": "접수처 옆의 다은",
-    "en": "Daeun by the desk",
-    "ja": "受付のそばのダウン",
-    "zh-CN": "挂号处旁的 Daeun",
-    "zh-TW": "掛號處旁的 Daeun"
+    "ko": "다은에게 말 걸기",
+    "en": "Talk to Daeun",
+    "ja": "ダウンに話しかける",
+    "zh-CN": "和 Daeun 说话",
+    "zh-TW": "跟 Daeun 說話"
   },
   "clinic_0": {
-    "ko": "접수는 끝났다. 다은이 의자에서 가방 끈을 고쳐 쥔다. 아직 내 이름은 불리지 않았다.",
-    "en": "I’m checked in. Daeun shifts her bag on the chair. They haven’t called my name yet.",
-    "ja": "受付は済んだ。椅子でダウンが鞄のひもを持ち直す。まだ名前は呼ばれない。",
-    "zh-CN": "号挂好了。Daeun 坐在椅子上，理了理包带。我的名字还没叫到。",
-    "zh-TW": "號掛好了。Daeun 坐在椅子上，理了理包帶。還沒叫到我的名字。"
+    "ko": "다은이 의자에서 일어나 가방을 어깨에 멨다. 혼자 기다리긴 싫었다.",
+    "en": "Daeun got up and slipped her bag over her shoulder. He didn’t want to wait alone.",
+    "ja": "ダウンが椅子から立ち上がり、鞄を肩にかけた。一人で待つのは心細かった。",
+    "zh-CN": "Daeun 从椅子上站起来，背上了包。他不想一个人等。",
+    "zh-TW": "Daeun 從椅子上站起來，背起了包。他不想一個人等。"
   },
   "ask_clinic": {
-    "ko": "“이름 부를 때까지만 같이 있어 줄래요?”",
-    "en": "Ask “Could you stay until they call me?”",
-    "ja": "「呼ばれるまで一緒にいてもらえますか？」",
-    "zh-CN": "问“能陪我到叫号吗？”",
-    "zh-TW": "問「能陪我到叫號嗎？」"
+    "ko": "“저 들어갈 때까지만 같이 있어 줄래요?”",
+    "en": "“Could you stay with me until they call me in?”",
+    "ja": "「呼ばれるまで、ここにいてくれませんか？」",
+    "zh-CN": "“能陪我等到叫号吗？”",
+    "zh-TW": "「能陪我一起等到叫號嗎？」"
   },
   "clinic_1": {
-    "ko": "“그럼요.” 다은이 가방을 다시 내려놓았다. 내 이름이 불렸을 때, 일어나는 건 나 혼자였다.",
-    "en": "“Of course.” She set her bag down again. When they called my name, I stood up on my own.",
-    "ja": "「もちろん」。ダウンは鞄をまた置いた。名前を呼ばれたとき、立ち上がったのは自分一人だった。",
-    "zh-CN": "“当然。”Daeun 又把包放下。叫到我时，我一个人站了起来。",
-    "zh-TW": "「當然。」Daeun 又把包放下。叫到我時，我一個人站了起來。"
+    "ko": "“그럼요.” 다은은 가방을 멘 채 옆에서 기다려 줬다. 이름이 불리자 혼자 진료실에 들어갔다.",
+    "en": "“Of course.” Daeun waited beside him, her bag still on her shoulder. When they called his name, he went in alone.",
+    "ja": "「もちろんです」ダウンは鞄を肩にかけたまま、隣で待ってくれた。名前を呼ばれて、一人で診察室に入った。",
+    "zh-CN": "“好啊。”Daeun 背着包，站在他身边陪他等。听到有人叫自己的名字，他一个人进了诊室。",
+    "zh-TW": "「好啊。」Daeun 背著包，站在他身旁陪他等。聽到有人叫自己的名字，他一個人走進診間。"
   },
   "pitch_home": {
     "ko": "집에서 수첩을 다시 폈다. 세 배라는 숫자 아래, 재혁에게 내밀었던 한 줄이 비어 있었다.",

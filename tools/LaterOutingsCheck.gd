@@ -208,6 +208,8 @@ func _case(row: Array) -> bool:
 	DirAccess.copy_absolute(SaveManager.slot_path(1), directory.path_join(key + "-before.json"))
 	if not await _open(key):
 		return false
+	if key == "clinic" and not _clinic_companion():
+		return false
 	await _capture(key + "-preview")
 	await _close()
 	if OUT.stage(key) != 0 or is_instance_valid(story._activities):
@@ -242,6 +244,8 @@ func _case(row: Array) -> bool:
 			await _fixture(id)
 			if not await _resume_open(key):
 				return false
+	if key == "clinic" and not _clinic_companion():
+		return false
 	await _capture(key + "-after")
 	var end := OUT.stage(key)
 	DirAccess.copy_absolute(SaveManager.slot_path(0), directory.path_join(key + "-after.json"))
@@ -256,6 +260,14 @@ func _case(row: Array) -> bool:
 				print("FOLLOW FAILED ", key, " acted=", acted, " answer=",answer)
 				return false
 	return true
+
+func _clinic_companion() -> bool:
+	var menu: Node = story._activities
+	return is_instance_valid(menu.clerk) and menu.clerk.is_visible_in_tree() \
+			and menu.clerk.texture != null and menu.clerk.texture.resource_path == ImageRegistry.get_portrait("daeun_hometown_worried") \
+			and menu.outing_panel.texture != null and menu.outing_panel.texture.resource_path == ImageRegistry.get_background("hospital") \
+			and BGMPlayer._current_ambience_key == "hospital"
+
 
 func _resume_open(key: String) -> bool:
 	for frame in 200:

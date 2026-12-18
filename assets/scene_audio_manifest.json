@@ -1274,7 +1274,7 @@
       }
     },
     "arc_ch1_career_first_spec": {
-      "ambience": "room",
+      "ambience": "current_housing",
       "music": {"key": "survival", "start_paragraph": 1},
       "paragraph_cues": {"0": [{"sfx": "keyboard_short", "volume_db": -4.0}]}
     },

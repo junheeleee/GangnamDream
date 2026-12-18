@@ -55,6 +55,8 @@ func _run() -> void:
 	DataRegistry.reload()
 	if not await _check_remote_phone_en():
 		return
+	if not await _check_night_homes():
+		return
 
 	LocaleManager.language = _original_language
 	DataRegistry.reload()
@@ -763,6 +765,58 @@ func _check_ensemble() -> bool:
 		await _remove_story()
 	GameState.turn = 1
 	return true
+
+
+func _check_night_homes() -> bool:
+	const CALL := "arc_pre_ending_father_call"
+	# Distinguish the save's lease, the room being shown and its sound.
+	for row in [
+		["gosiwon", {}, "late_night", "room"],
+		["oneroom", {}, "apartment", "oneroom"],
+		["villa", {"daeun_married": true}, "apartment", "oneroom"],
+		["apartment", {}, "gangnam_apartment", "apartment"],
+		["villa", {"arc_daeun_wedding_day_seen": true}, "daeun_newlywed_home", "oneroom"],
+		["oneroom", {"arc_jiyeon_wedding_night_seen": true, "jiyeon_romance_started": true}, "jiyeon_newlywed_home", "apartment"],
+		["apartment", {"arc_daeun_wedding_day_seen": true, "daeun_divorced": true}, "gangnam_apartment", "apartment"],
+	]:
+		GameState.start_new_game()
+		GameState.turn = 235
+		GameState.housing = row[0]
+		GameState.flags["father_reconciled"] = true
+		GameState.flags.merge(row[1], true)
+		_story = await _boot_story(CALL)
+		if _story == null:
+			return false
+		if not _night_surface(row[2], row[3]) or not _story.get("_portrait_remote_inset") \
+				or _story.get("_visible_portrait_id") != "father_home_weak":
+			return _fail("Father call lost room, sound or remote portrait for " + str(row))
+		if GameState.housing != row[0]:
+			return _fail("Night scene changed the lease")
+		await _remove_story()
+	GameState.start_new_game()
+	GameState.turn = 116
+	GameState.housing = "oneroom"
+	_story = await _boot_story("arc_ch1_career_first_spec")
+	if _story == null or not _night_surface("apartment", "oneroom"):
+		return _fail("Delayed application still uses the first room")
+	# A frozen replay takes precedence over the active lease.
+	_story.set("_read_only_replay", true)
+	_story.set("_gallery_replay_snapshot", {"housing": "apartment"})
+	if _story.call("_opening_background_id") != "gangnam_apartment":
+		return _fail("Replay followed the current home")
+	await _remove_story()
+	_story = await _boot_story("arc_night_routine")
+	if _story == null or _story.get("_event_background_id") != "late_night":
+		return _fail("Hyunsu's original study scene moved to a later room")
+	await _remove_story()
+	return true
+
+
+func _night_surface(place: String, sound: String) -> bool:
+	var image := (_story.get("_bg_img") as TextureRect).texture
+	return _story.get("_event_background_id") == place and image != null \
+			and image.resource_path == ImageRegistry.get_background(place) \
+			and BGMPlayer._current_ambience_key == sound
 
 
 func _boot_story(event_id: String) -> Node:
