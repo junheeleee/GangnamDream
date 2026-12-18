@@ -61,7 +61,7 @@ func _button(id: String,text: String,action: Callable) -> Button:
 	return b
 
 
-func _base(next: String) -> void:
+func _base(next: String, drawing: Dictionary = {}) -> void:
 	page=next
 	axis=Vector2i.ZERO
 	for child in get_children():
@@ -81,7 +81,11 @@ func _base(next: String) -> void:
 	column.custom_minimum_size.x=480
 	UIStyle.override_constant(column,"separation",10)
 	panel.add_child(column)
-	_label(stamp+"     /     "+CITY.line(CITY.IDS[district])+"    ·    "+CITY.M.line(pid),17,GOLD)
+	# The book can be opened in a different district, even on another run.
+	# Keep the live destination intact for Back and play again.
+	var date:=stamp if drawing.is_empty() else ALBUM.date(drawing.at)
+	var place: int=drawing.get("place",district)
+	_label(date+"     /     "+CITY.line(CITY.IDS[place])+"    ·    "+CITY.M.line(pid),17,GOLD)
 	art=TextureRect.new()
 	art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -292,15 +296,30 @@ func _open_book() -> void:
 func _book(index: int) -> void:
 	var row:=MODEL.drawing(pid,index)
 	if row.is_empty(): return
-	_base("album")
+	_base("album",row)
 	_draw_season(index)
-	legend.text=ALBUM.date(row.at)+"     ·     "+CITY.line(CITY.IDS[row.place])
+	# Cover the live district and its weather while leafing through older sketches.
+	var map:=TextureRect.new()
+	map.name="SketchMap"
+	map.texture=ImageRegistry.load_texture(ImageRegistry.get_background("trip_map"))
+	map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	map.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	map.mouse_filter=MOUSE_FILTER_IGNORE
+	map.modulate=Color(.22,.21,.20)
+	add_child(map)
+	map.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	move_child(map,0)
+	legend.text=_caption(index)
 	_label(MODEL.t("album"),29,PAPER,true)
 	_label(MODEL.t(pid+"Sketch"+str(index)),21)
 	for i in _limit():
 		var present:=not MODEL.drawing(pid,i).is_empty()
-		var btn:=_button(str(i),("✓    " if i==index else "")+_caption(i),_book.bind(i))
+		var prefix:="✓    " if i==index else ("" if present else "◇    ")
+		var btn:=_button(str(i),prefix+_caption(i),_book.bind(i))
 		btn.disabled=not present
+		if not present:
+			UIStyle.override_color(btn,"font_disabled_color",Color(DIM))
+			UIStyle.override_stylebox(btn,"disabled",UIStyle.beat_surface(Color(DRAW.INK,.8),Vector4(9,6,9,6)))
 	_button("back",K.line("back"),_back)
 	buttons[str(index)].grab_focus()
 

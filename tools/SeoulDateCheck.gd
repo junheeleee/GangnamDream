@@ -224,9 +224,14 @@ func _run_date(lang: String, pid: String) -> void:
 			for month in 6:
 				ui.buttons[str(month)].pressed.emit()
 				_expect(ui.art.texture!=null and not ui.buttons[str(month)].disabled,"album")
+				var row:=DATE.drawing(pid,month)
+				var header: String=ui.column.get_child(0).text
+				_expect(ui.has_node("SketchMap") and header.begins_with(BOOK.date(row.at)) and header.contains(CITY.line(CITY.IDS[row.place])),"sketch date/place")
 				await _show(room,tag+"album"+str(month))
 			await _tap_pad(JOY_BUTTON_B)
 			_expect(ui.page=="result" and ui.buttons.album.has_focus(),"album focus")
+			var restored: String=ui.column.get_child(0).text
+			_expect(not ui.has_node("SketchMap") and restored.begins_with(room.stamp) and restored.contains(CITY.line(CITY.IDS[i])),"lost live date/place")
 		await _tap_pad(JOY_BUTTON_B)
 		_expect(ui.page=="intro" and ui.buttons.has("again"),"monthly replay")
 		await _show(room,tag+"repeat")

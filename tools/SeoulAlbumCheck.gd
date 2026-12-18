@@ -107,6 +107,7 @@ func _tour(lang: String) -> void:
 		if side=="b":
 			room.items.folio.pressed.emit()
 			await _view(room,"revisit")
+			_check_card_date(room,BOOK.date(156))
 			_expect(room.items.revisit.has_focus(),"revisit focus")
 			await _tap_pad(JOY_BUTTON_A)
 		else:
@@ -158,8 +159,10 @@ func _tour(lang: String) -> void:
 			var start := room.print_index
 			await _tap_pad(JOY_BUTTON_DPAD_LEFT)
 			_expect(room.print_index!=start and room.items.prev.has_focus(),"pad previous")
+			_check_card_date(room,BOOK.date(156))
 			await _tap_pad(JOY_BUTTON_DPAD_RIGHT)
 			_expect(room.print_index==start and room.items.next.has_focus(),"pad next")
+			_check_card_date(room,BOOK.date(160))
 			_expect(WALLET.pin("palace"),"old framed card")
 		room.items.home.pressed.emit()
 		_expect(GameState.money==cash and GameState.turn==room.week+1 and BGMPlayer._current_season_key==season,"return")

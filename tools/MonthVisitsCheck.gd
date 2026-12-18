@@ -224,6 +224,11 @@ func _bounds(node: Node) -> void:
 	for child in node.get_children(): _bounds(child)
 
 
+func _check_card_date(room: Node, expected: String) -> void:
+	var header:=room.find_child("CardStamp",true,false) as Label
+	_expect(header!=null and header.text==expected,"wrong date on "+expected+" card")
+
+
 func _view(node: Node, tag: String) -> void:
 	for tick in 3: await get_tree().process_frame
 	_bounds(node)
@@ -273,6 +278,9 @@ func _ui() -> void:
 		_expect(MV.memory(true)==MV.line("enddesk") and GameState.money==862000,"live fare")
 		room.items.prev.pressed.emit()
 		await _view(room,"past")
+		_check_card_date(room,"2029.08")
+		room.items.next.pressed.emit()
+		_check_card_date(room,"2029.09")
 		room._back()
 		room._back()
 		_expect(room.items.contacts.has_focus(),"lost return focus")

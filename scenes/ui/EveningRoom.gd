@@ -134,7 +134,7 @@ func _card(title: String, wide := false, date_line := "") -> VBoxContainer:
 	stack.custom_minimum_size.x = 510 if wide else 452
 	stack.add_theme_constant_override("separation",12)
 	backdrop.add_child(stack)
-	_text(stack,stamp if date_line=="" else date_line,18,GOLD)
+	_text(stack,stamp if date_line=="" else date_line,18,GOLD).name="CardStamp"
 	_text(stack,title,32,TEXT,true)
 	return stack
 
@@ -347,11 +347,12 @@ func _thread(pid: String, index := -1, confirm := "", other:=false) -> void:
 	var act: String=message.get("action",confirm)
 	_begin("payVisit" if confirm!="" else "thread")
 	var label := CONTACTS.line("past" if saved else K.VISITS.channel(pid,week))
-	if saved: label+="    ·    %d.%02d" % [2026+(at-1)/48,1+(at-1)%48/4]
 	var route:=TRAILS.route_of(pid,prompt)
 	var look_id: String=message.look if saved else CONTACTS.portrait(pid,prompt,at)
 	if route<0: _contact_face(look_id,label,at,saved and act in ["walk","desk"])
-	var date_line:="" if route<0 else ALBUM.date(at)+"    /    "+TRAILS.t("letterTitle")
+	# A contact can be years older than the receipt that opened the room.
+	var date_line:=ALBUM.date(at) if saved else ""
+	if route>=0: date_line=ALBUM.date(at)+"    /    "+TRAILS.t("letterTitle")
 	var box := _card(_contact_name(pid),true,date_line)
 	box.add_theme_constant_override("separation",10)
 	var focus_key := "back"
@@ -943,7 +944,8 @@ func _turn_page(delta: int) -> void:
 
 func _show_print(active := "") -> void:
 	_begin("folio")
-	var box := _card(ALBUM.line("title"))
+	var taken := "" if prints.is_empty() else ALBUM.date(prints[print_index].week)
+	var box := _card(ALBUM.line("title"),false,taken)
 	if prints.is_empty():
 		_portrait()
 		_text(box,ALBUM.line("empty"),22,TEXT)
@@ -960,7 +962,7 @@ func _show_print(active := "") -> void:
 	var head := "%02d / %02d" % [print_index+1,prints.size()]
 	_text(box,head+"     ·     "+ALBUM.line("duos")+"   %d / %d"%[count,ALBUM.SUBJECTS.size()],18,GOLD)
 	_text(box,ALBUM.place(row.id)+"    ·    "+ALBUM.who(row.pid),24,TEXT,true)
-	_text(box,ALBUM.date(row.week)+"    "+K.WALKS.line(row.id+row.pick),19,MUTED)
+	_text(box,K.WALKS.line(row.id+row.pick),19,MUTED)
 	_text(box,ALBUM.quote(row),22,TEXT)
 	hint=_text(box,ALBUM.advice(row,week,not other.is_empty(),framed),18,GOLD)
 	if snapshot.is_empty() and other.is_empty() and ALBUM.available(row,week):
