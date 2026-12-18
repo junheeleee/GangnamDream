@@ -911,3 +911,7 @@
 
 [~] 착수 — 만지는 파일: scenes/StoryMode.gd, autoloads/{ImageRegistry,BGMPlayer}.gd, systems/{YearFiveFilm,LaterOutings}.gd, tools/{StoryPresence,YearFiveFilm,LaterOutings}Check.gd, locale/later_outings.json, docs/{STORY_CONSISTENCY_SYSTEM,WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846,queue_archive/ORDER-731-TITLES}.md, CLAUDE.md. 마지막 통화에서 현재 집·결혼·회상·장소 소리와 원격 초상을 검증한다. 같은 야경의 용도를 나눠 보고, 병원에 동행한 다은의 행동과 대화를 다섯 언어 화면에서 확인한다. 사건 개방·선택·관계·돈·기존 저장은 그대로 둔다.
 - 추가 범위: assets/scene_audio_manifest.json. 116주에 자기소개서를 여는 세 판은 이미 원룸인데도 해당 사건의 생활음이 고시원으로 고정됐다. 이 사건의 방 소리만 현재 집을 참조하게 하고 음악과 타자 소리는 유지한다.
+
+### 2026-12-18 · #119 병합 전 문장 검사
+
+[~] 착수 — 만지는 파일: tools/{new_scene_korean_audit,peak_scene_chain_audit,full_game_localization,full_game_localization_self_test}.py, locale/{late_choices,return_visit}.json, docs/queue_archive/ORDER-731-TITLES.md. 새 한국어 서술의 말투를 검사하고, 절정 선택지의 효과·플래그를 보존하면서 문장 편집과 숫자 검증을 분리한다. #119의 충돌 정리는 Claude 담당이다. 본문·엔딩·번역 원장과 체험판 계약은 유지한다.
