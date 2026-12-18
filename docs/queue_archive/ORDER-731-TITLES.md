@@ -746,3 +746,7 @@
 장면 계층       T2
 닫는 것         없음
 ```
+
+### 12월 18일 · 공원에서 맡은 일과 도장 견본
+
+[~] 착수. 일회성 T2. 147~149주 창원 전화와 첫 산책, 159주 다시 걷는 사람들, 232~234주 도서관 자리, 177주 명의 제안 5종과 178주 도장 견본, 130주 연필과 184주 답장을 대조한다. 만지는 파일은 systems/AfterChoice.gd, locale/after_choice.json, tools/AfterChoiceCheck.gd, 이 기록, CLAUDE.md와 docs/{WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846}.md의 갱신 링크. 5언어, 저장 뒤 갈래, 실제 화면, 체험판 저장 10유형과 다른 답을 누른 판을 본다. 일정·계약·신용·재산·저장 형식은 유지한다.
