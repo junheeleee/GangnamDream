@@ -192,7 +192,7 @@ F5는 독자 목록이다.
 
 [x] PR #112. W93 상철 두 판 W89 입원 확인. 6판 위반 2→0. 다은 갈림길 ID 수정·없는 `seen` 검사. `build/evidence/2026-12-11-pr112-w93-final/`.
 
-[x] [부산·일·연애·집·부부·결말·도감·이사·서울](../queue_archive/ORDER-731-TITLES.md)
+[x] [부산·일·연애·집·부부·결말·도감·이사·서울·커피](../queue_archive/ORDER-731-TITLES.md)
 
 [F3·F4 인계](../queue_archive/ORDER-844-DEC11-FINAL.md).
 
