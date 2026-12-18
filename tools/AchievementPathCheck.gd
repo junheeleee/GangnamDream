@@ -437,7 +437,7 @@ func _check_evening() -> void:
 	_assert_id_set("unsaved visit",_unlocked_ids(),old)
 	broker.commit_awards()
 	broker.commit_awards()
-	broker.balance.free()
+	if is_instance_valid(broker.balance): _fail("collecting awards created an unopened cash panel")
 	broker.free()
 	if not KEEPSAKES.dress("part_time","ink"): _fail("earned outfit")
 	for id in KEEPSAKES.SUBJECTS:
