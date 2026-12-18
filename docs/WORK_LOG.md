@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [맥·통합·업적](queue_archive/ORDER-731-TITLES.md) `400aa02f2`.
+- [맥·통합·업적](queue_archive/ORDER-731-TITLES.md) `4b8084c7a`.
 
 ## 2026-12-17
 
