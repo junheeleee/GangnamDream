@@ -310,6 +310,8 @@ var _communication_label: Label
 var _current_presentation: Dictionary = {}
 var _portrait_remote_inset: bool = false
 var _wide_prop := false
+var _bust_width := 0
+var _bust_shade: TextureRect
 var _portrait_target_alpha: float = 1.0
 var _portrait_motion: Tween
 var _visible_portrait_id := ""
@@ -873,17 +875,19 @@ func _apply_story_portrait_surface() -> void:
 		_portrait_frame.scale = Vector2.ONE * focus_scale
 
 func _portrait_base_left() -> int:
+	if _bust_width > 0:
+		return _portrait_base_right() - _bust_width
 	if _wide_prop:
 		return PORTRAIT_OFFSET_LEFT - 18
 	return REMOTE_PORTRAIT_OFFSET_LEFT if _portrait_remote_inset else PORTRAIT_OFFSET_LEFT
 
 func _portrait_base_right() -> int:
-	if _wide_prop:
+	if _wide_prop or _bust_width > 0:
 		return PORTRAIT_OFFSET_RIGHT - 18
 	return REMOTE_PORTRAIT_OFFSET_RIGHT if _portrait_remote_inset else PORTRAIT_OFFSET_RIGHT
 
 func _portrait_choice_shift() -> int:
-	if _wide_prop:
+	if _wide_prop or _bust_width > 0:
 		return 12
 	return REMOTE_PORTRAIT_CHOICE_SHIFT_X if _portrait_remote_inset else PORTRAIT_CHOICE_SHIFT_X
 
@@ -8573,6 +8577,7 @@ func _maybe_reveal_event_portrait(paragraph_index: int) -> void:
 	_show_portrait(_resolved_event_portrait_id(), bool(_current.get("bg_focus", false)))
 
 func _configure_portrait_presentation() -> void:
+	_bust_width = 0
 	var channel := str(_current_presentation.get("channel", "in_person"))
 	var portrait_role := str(_current_presentation.get("portrait_role", "present"))
 	_portrait_remote_inset = portrait_role == "remote" and channel in [
@@ -9202,12 +9207,16 @@ func _frame_hyunsu_portrait(image: Texture2D, portrait_id: String) -> Texture2D:
 		# The upper chest is the bottom of the phone frame.
 		shot.region = Rect2(size.x * .19, 0, size.x * .62, size.y * .50)
 	else:
-		# Keep both sleeve contours. Seat him lower with the table edge
-		# below the dialogue band. The next shot resets both offsets.
-		var depth := .67 if portrait_id == "hyunsu_civil_service" else .565
-		shot.region = Rect2(0, 0, size.x, size.y * depth)
+		# The accounting portrait ends just above the card. The longer civil
+		# service portrait keeps its badge. Match their eye lines instead of
+		# fitting both crops into the width of a standing figure.
+		var civil := portrait_id == "hyunsu_civil_service"
+		shot.region = Rect2(0, 0, size.x, size.y * (.67 if civil else .58))
+		_bust_width = 444 if civil else 532
+		_portrait_frame.offset_left = _portrait_base_left()
+		_portrait_frame.offset_right = _portrait_base_right()
 		_portrait_frame.offset_bottom = -184
-		_portrait_frame.offset_top = _portrait_frame.offset_bottom - _portrait_frame.size.x / shot.region.size.aspect()
+		_portrait_frame.offset_top = _portrait_frame.offset_bottom - _bust_width / shot.region.size.aspect()
 	return shot
 
 
@@ -9266,6 +9275,7 @@ func _show_portrait(portrait_id: String, bg_only: bool = false):
 		_portrait.texture = null
 		_portrait_frame.visible = false
 
+	_shade_seated_choice(_showing_choices)
 	# 이름표 — 인물 정보가 있으면 표시 (이미지 없어도 누구 대사인지 알려줌)
 	if not _story_nameplate_hidden() \
 			and not info.is_empty() and str(info.get("name", "")) != "":
@@ -9365,7 +9375,33 @@ func _present_decision_phone(reply := "", answer := "", reading := false) -> voi
 		_choice_box.anchor_bottom = 0.905
 		_choice_box.offset_bottom = -8
 
+# The dialogue band normally covers the lower edge of a seated portrait.
+# Choices remove that band, so carry the table into shadow under the buttons.
+func _shade_seated_choice(active: bool) -> void:
+	if not active or _bust_width == 0 or not _portrait_frame.visible:
+		if _bust_shade:
+			_bust_shade.hide()
+		return
+	if not _bust_shade:
+		var fade := GradientTexture2D.new()
+		fade.width = 1
+		fade.height = 256
+		fade.fill_to = Vector2(0, 0.46)
+		fade.gradient = Gradient.new()
+		fade.gradient.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CUBIC
+		fade.gradient.colors = PackedColorArray([Color("#0e111700"), Color("#0e1117")])
+		_bust_shade = TextureRect.new()
+		_bust_shade.texture = fade
+		_bust_shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_bust_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_bust_shade)
+		move_child(_bust_shade, _portrait_frame.get_index() + 1)
+		_bust_shade.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		_bust_shade.offset_top = -360
+	_bust_shade.show()
+
 func _set_choice_dock_active(active: bool) -> void:
+	_shade_seated_choice(active)
 	_clear_decision_phone()
 	if active:
 		_present_decision_phone()

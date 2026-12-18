@@ -30,6 +30,8 @@ func _run() -> void:
 		return
 	if not await _check_hyunsu_reunion_meet_ko():
 		return
+	if not await _check_hyunsu_dinner_ko():
+		return
 	if not await _check_memory_inset_ko():
 		return
 	if not await _check_father_ktx_memory_ko():
@@ -295,6 +297,46 @@ func _check_hyunsu_reunion_meet_ko() -> bool:
 	if BGMPlayer._current_ambience_key != "cafe" or BGMPlayer._current_key != "intimate":
 		return _fail("Hyunsu physical reunion did not open its human audio bed")
 	await _remove_story()
+	return true
+
+func _check_hyunsu_dinner_ko() -> bool:
+	var previous := int(GameState.turn)
+	GameState.turn = 209
+	var first_eyes := 0.0
+	for civil in [false, true]:
+		if civil:
+			GameState.flags["hyunsu_passed"] = true
+		_story = await _boot_story("arc_y5_gukbap_hyunsu")
+		if _story == null:
+			return false
+		var shot := (_story.get("_portrait") as TextureRect).texture as AtlasTexture
+		var expected := "hyunsu_civil_service" if civil else "hyunsu_accounting"
+		if not shot or _story.get("_visible_portrait_id") != expected or _story.get("_portrait_remote_inset"):
+			return _fail("Hyunsu dinner lost the seated portrait for " + expected)
+		var frame := (_story.get("_portrait_frame") as Control).get_global_rect()
+		var band := (_story.get("_text_panel") as Control).get_global_rect()
+		# Eye centres are near 23% of each original, before cropping.
+		var scale_y := frame.size.y / shot.region.size.y
+		var eyes := frame.position.y + shot.atlas.get_height() * 0.23 * scale_y
+		if eyes > band.position.y * 0.62 or frame.end.y < band.position.y:
+			return _fail("Dinner portrait sank behind the dialogue or floated above it")
+		if civil:
+			if absf(eyes - first_eyes) > 30 or frame.position.y + 463 * scale_y > band.position.y:
+				return _fail("Civil service dinner moved the eye line or hid the badge")
+		else:
+			first_eyes = eyes
+			if shot.region.end.y >= 454:
+				return _fail("Hyunsu offered a second business card over dinner")
+		_story._set_choice_dock_active(true)
+		var shade := _story.get("_bust_shade") as Control
+		if not shade or not shade.visible or shade.get_global_rect().end.y < frame.end.y:
+			return _fail("Choice dock exposed the lower edge of a seated portrait")
+		_story._set_choice_dock_active(false)
+		if shade.visible:
+			return _fail("Dinner shade carried into dialogue")
+		await _remove_story()
+	GameState.flags.erase("hyunsu_passed")
+	GameState.turn = previous
 	return true
 
 func _check_memory_inset_ko() -> bool:

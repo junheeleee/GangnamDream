@@ -287,11 +287,11 @@
     "zh-TW": "賢秀的號碼"
   },
   "soup_0": {
-    "ko": "통화목록에 현수 얼굴이 남아 있다. 골목 끝 국밥집은 아직 같은 자리에 있다.",
-    "en": "Hyunsu’s face is in my call history. The soup place is still at the end of the alley.",
-    "ja": "着信履歴にヒョンスの顔。路地の奥にはまだあのクッパ屋がある。",
-    "zh-CN": "通话记录里是贤秀的脸。巷子尽头那家汤饭店还在。",
-    "zh-TW": "通話紀錄裡是賢秀的臉。巷子盡頭那家湯飯店還在。"
+    "ko": "통화 기록에서 현수 이름을 보니 고시원 골목 끝에 있던 국밥집이 생각났다.",
+    "en": "Seeing Hyunsu’s name in his call history reminded him of the soup place down the alley from the gosiwon.",
+    "ja": "通話履歴にヒョンスの名前を見つけて、考試院の路地の奥にあったクッパ屋を思い出した。",
+    "zh-CN": "看到通话记录里贤秀的名字，他想起了考试院那条巷子尽头的汤饭店。",
+    "zh-TW": "看到通話紀錄裡賢秀的名字，他想起了考試院那條巷子盡頭的湯飯店。"
   },
   "ask_soup": {
     "ko": "“현수야, 거기서 국밥 한 그릇 할까?”",
@@ -315,11 +315,11 @@
     "zh-TW": "回「七點見」，約好時間"
   },
   "soup_2": {
-    "ko": "대화창에 국밥집 위치와 일곱 시가 나란히 남았다.",
-    "en": "The address and the time sat together in our chat.",
-    "ja": "トークに店の場所と七時の文字が並んだ。",
-    "zh-CN": "聊天里留下店址和七点两个字。",
-    "zh-TW": "對話裡留下店址和七點兩個字。"
+    "ko": "토요일 저녁 일곱 시에 만나기로 하고 현수한테 국밥집 위치를 보냈다.",
+    "en": "They agreed to meet at seven on Saturday evening. He sent Hyunsu the address of the restaurant.",
+    "ja": "土曜の夜七時に会う約束をして、ヒョンスに店の場所を送った。",
+    "zh-CN": "两人约好周六晚上七点见。他把汤饭店的地址发给了贤秀。",
+    "zh-TW": "兩人約好週六晚上七點見。他把湯飯店的地址傳給了賢秀。"
   },
   "ward": {
     "ko": "창원 병동 번호",
@@ -399,10 +399,10 @@
     "zh-TW": "回家打開本子，三倍那個數字下面，留給載赫寫的那一行還是空的。"
   },
   "soup_table": {
-    "ko": "토요일 일곱 시, 골목 끝 국밥집. 휴대폰으로 보낸 자리에 현수가 앉아 있었다. 나를 보고 맞은편 의자에서 외투를 걷어 냈다.",
-    "en": "Saturday, seven. At the soup place at the end of the alley, Hyunsu was sitting where we’d agreed. He saw me and lifted his coat off the chair opposite.",
-    "ja": "土曜の七時、路地の奥のクッパ屋。メッセージで決めた席にヒョンスがいた。僕に気づいて向かいの椅子から上着を取った。",
-    "zh-CN": "周六七点，巷子尽头的汤饭店。贤秀已经坐在我们约好的位置，看见我就把对面椅子上的外套拿开了。",
-    "zh-TW": "週六七點，巷子盡頭的湯飯店。賢秀已經坐在我們約好的位置，看見我就把對面椅子上的外套拿開了。"
+    "ko": "토요일 저녁 일곱 시, 고시원 골목 끝 국밥집. 벽 쪽 자리에 먼저 와 있던 현수가 맞은편 의자에서 외투를 집어 무릎에 올려놨다.",
+    "en": "At seven on Saturday evening, Hyunsu was already at a table by the wall in the soup place down the alley from the gosiwon. He took his coat off the chair opposite him and laid it across his lap.",
+    "ja": "土曜の夜七時、考試院の路地の奥にあるクッパ屋。先に来て壁際の席に座っていたヒョンスが、向かいの椅子から上着を取って膝にのせた。",
+    "zh-CN": "周六晚上七点，考试院那条巷子尽头的汤饭店里，贤秀已经在靠墙的桌边坐下了。他拿起对面椅子上的外套，放在自己腿上。",
+    "zh-TW": "週六晚上七點，考試院那條巷子盡頭的湯飯店裡，賢秀已經坐在靠牆的位子上了。他拿起對面椅子上的外套，放在自己腿上。"
   }
 }
