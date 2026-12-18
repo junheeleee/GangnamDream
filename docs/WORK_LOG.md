@@ -2,7 +2,7 @@
 
 ## 2026-12-18
 
-- [통합·업적·다은 전제](queue_archive/ORDER-731-TITLES.md) `96fda1cf2`.
+- [통합·업적·전제](queue_archive/ORDER-731-TITLES.md) `96fda1cf2`.
 
 ## 2026-12-17
 
