@@ -77,7 +77,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "조용히 들었다.\n아버지가 말씀하시는 동안 — 표정이 달라지셨다."
+        "result_text": "조용히 들었다.\n아버지가 말씀하시는 동안, 표정이 달라지셨다."
       }
     ]
   },
@@ -366,7 +366,7 @@
   {
     "id": "callback_addiction_boundary_held_echo",
     "title": "선을 지킨 이후",
-    "description": "무언가에 빠질 것 같았던 순간 — 선을 지켰던 게 두 달 전이다.\n오늘 그 충동이 다시 왔다.",
+    "description": "무언가에 빠질 것 같았던 순간, 선을 지켰던 게 두 달 전이다.\n오늘 그 충동이 다시 왔다.",
     "category": "health",
     "rarity": "uncommon",
     "weight": 1.0,

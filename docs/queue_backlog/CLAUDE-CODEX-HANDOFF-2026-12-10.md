@@ -785,3 +785,268 @@ PR #116에서 다섯 주의 기존·대체 원고 17개를 격리한 Godot에 �
  }
 }
 ```
+
+## Codex에게 제안: 매주 반복되는 습관 카드에 본문 돌려 쓰기 (2026-12-17, Claude)
+
+**권고: 같은 사건이 다시 나올 때 본문을 차례로 바꿔 보여 주는 `description_cycle`을 만들고, 아래 네 카드부터 적용한다.** 71판 자동 플레이 기록에서 가장 많이 반복된 카드는 경마 출발(`habit_race_regular`, 44판에서 429번, 판당 약 10번), 경마장 토요일(`habit_race_saturday`, 판당 약 7번), 새벽 호가창(`habit_portfolio_regular`, 판당 약 6.5번), 일요일 밤 앱(`habit_portfolio_check`, 판당 약 4.5번)이다. 도박·투자 갈래를 고른 플레이어는 같은 문단을 매주 그대로 다시 읽는다. 안 하면 출시 조건인 세 갈래 중 두 갈래가 가장 자주 보여 주는 화면이 복사본 반복으로 남는다.
+
+- 동작: `description_if_known`이 맞으면 그것이 먼저다. 맞는 것이 없을 때 이 사건을 본 횟수 n(1부터)으로 `[description] + description_cycle` 중 `(n-1) % 길이` 번째를 쓴다. 저장에는 이미 본 횟수만 있으면 된다.
+- 선택지와 결과문은 그대로 두고 본문만 돌린다. 아래 변주는 기존 선택 두 개와 모두 이어지게 썼다(경마 출발: 메모 칸·반대편 열차, 경마장: 매표소·전광판, 새벽 호가창: 끝까지 내리기·앱 삭제, 일요일 밤: 주문 화면·앱 닫기).
+- 각 카드에 변주 3개씩, 5언어다. 원장 수락과 번역 검사는 붙일 때 같이 해 줘. 판단이 다르면 이 절 아래에 의견을 남겨 줘.
+
+```json
+{
+ "habit_race_regular": [
+  {
+   "ko": "토요일 아침 4호선은 반쯤 비어 있었다. 맞은편 창에 비친 자기 얼굴 위로 한강이 지나갔다.\n\n휴대폰 메모에는 지난주 날짜 아래 숫자 몇 개가 적혀 있었다. 그 아래에 오늘 날짜를 새로 썼다.",
+   "en": "The Line 4 train was half empty on Saturday morning. The Han River slid past over his reflection in the window across from him.\n\nIn his phone notes, a few numbers sat under last week's date. Below them, he wrote today's date.",
+   "ja": "土曜の朝の4号線は半分ほど空いていた。向かいの窓に映る自分の顔の上を、漢江が流れていった。\n\n携帯のメモには、先週の日付の下にいくつか数字が書いてあった。その下に今日の日付を新しく書いた。",
+   "zh-CN": "星期六早上的4号线空了一半。对面车窗映着他的脸，汉江从那张脸上滑过。\n\n手机备忘录里，上周的日期下面记着几个数字。他在下面写上了今天的日期。",
+   "zh-TW": "星期六早上的4號線空了一半。對面車窗映著他的臉，漢江從那張臉上滑過。\n\n手機備忘錄裡，上週的日期下面記著幾個數字。他在下面寫上今天的日期。"
+  },
+  {
+   "ko": "출주표를 접어 외투 안주머니에 넣고 집을 나섰다. 4호선 문 옆에 서자 안주머니 쪽이 자꾸 손에 닿았다.\n\n휴대폰 메모를 열었다. 오늘 날짜를 쓰고 나니 그 아래 줄이 하얗게 비었다.",
+   "en": "He folded the race card into the inside pocket of his coat and left. Standing by the door on Line 4, his hand kept brushing that pocket.\n\nHe opened his phone notes. Once he'd written today's date, the line beneath it sat white and empty.",
+   "ja": "出走表を折って上着の内ポケットに入れ、家を出た。4号線のドアの脇に立つと、内ポケットのあたりに何度も手が触れた。\n\n携帯のメモを開いた。今日の日付を書くと、その下の行が白く空いた。",
+   "zh-CN": "他把出赛表折好塞进外套内袋，出了门。站在4号线车门边，手总是碰到内袋那里。\n\n他打开手机备忘录。写下今天的日期后，下面那一行空白一片。",
+   "zh-TW": "他把出賽表摺好塞進外套內袋，出了門。站在4號線車門邊，手總是碰到內袋那裡。\n\n他打開手機備忘錄。寫下今天的日期後，下面那一行空白一片。"
+  },
+  {
+   "ko": "과천행 열차 안에서 옆 사람이 신문 경마면을 펼쳤다. 빨간 볼펜 동그라미 하나가 {name}이 어젯밤 표시한 말 이름 위에도 있었다.\n\n{name}은 휴대폰 메모를 열어 오늘 날짜를 썼다. 다음 줄로 넘어가지 않았다.",
+   "en": "On the train to Gwacheon, the man beside him opened the racing page of a newspaper. One of his red circles sat on the same horse {name} had marked last night.\n\n{name} opened his phone notes and wrote today's date. He didn't go on to the next line.",
+   "ja": "果川行きの電車で、隣の人が新聞の競馬面を広げた。赤いボールペンの丸の一つが、{name}が昨夜印をつけた馬の名前の上にもあった。\n\n{name}は携帯のメモを開いて今日の日付を書いた。次の行には進まなかった。",
+   "zh-CN": "开往果川的列车上，旁边的人摊开报纸的赛马版。红色圆珠笔的圈里，有一个正好圈在{name}昨晚做了记号的那匹马的名字上。\n\n{name}打开手机备忘录，写下今天的日期，没有往下一行写。",
+   "zh-TW": "開往果川的列車上，旁邊的人攤開報紙的賽馬版。紅色原子筆的圈裡，有一個正好圈在{name}昨晚做了記號的那匹馬的名字上。\n\n{name}打開手機備忘錄，寫下今天的日期，沒有往下一行寫。"
+  }
+ ],
+ "habit_race_saturday": [
+  {
+   "ko": "토요일 오후, 과천. 관람대 그늘 쪽 자리는 벌써 찼다. 볕 드는 계단에 앉자 콘크리트가 바지 너머로 뜨거웠다.\n\n전광판의 배당이 한 칸씩 바뀌었다. 바뀔 때마다 앞줄 누군가가 짧게 혀를 찼다.",
+   "en": "Saturday afternoon, Gwacheon. The shaded seats in the stands were already taken. When he sat on the sunny steps, the concrete was hot through his trousers.\n\nThe odds on the board changed one slot at a time. Each time, someone in the row in front clicked his tongue.",
+   "ja": "土曜の午後、果川。スタンドの日陰の席はもう埋まっていた。日の当たる階段に座ると、コンクリートの熱がズボン越しに伝わった。\n\n電光掲示板のオッズが一つずつ変わった。変わるたびに、前の列の誰かが短く舌打ちした。",
+   "zh-CN": "星期六下午，果川。看台阴凉处的位子早就坐满了。他在晒着太阳的台阶上坐下，水泥的热隔着裤子透上来。\n\n大屏上的赔率一格一格地变。每变一次，前排就有人短短地咂一下嘴。",
+   "zh-TW": "星期六下午，果川。看台陰涼處的位子早就坐滿了。他在曬著太陽的台階上坐下，水泥的熱隔著褲子透上來。\n\n大螢幕上的賠率一格一格地變。每變一次，前排就有人短短地咂一下嘴。"
+  },
+  {
+   "ko": "토요일 오후, 과천. 매표소 옆 쓰레기통에 구겨진 마권이 수북했다. 맨 위의 한 장에는 지난 경주 번호가 찍혀 있었다.\n\n전광판에서 다음 경주의 단승 배당이 깜빡였다. {name}은 쓰레기통에서 눈을 떼고 전광판 쪽으로 몸을 돌렸다.",
+   "en": "Saturday afternoon, Gwacheon. The bin beside the ticket windows was heaped with crumpled betting slips. The one on top was stamped with the number of the last race.\n\nOn the board, the win odds for the next race blinked. {name} took his eyes off the bin and turned toward the board.",
+   "ja": "土曜の午後、果川。窓口横のゴミ箱には、丸めた馬券が山になっていた。一番上の一枚には、前のレースの番号が印字されていた。\n\n電光掲示板で、次のレースの単勝オッズが点滅した。{name}はゴミ箱から目を離し、掲示板のほうへ向き直った。",
+   "zh-CN": "星期六下午，果川。售票处旁的垃圾桶里，揉皱的马票堆成了小山。最上面那张印着上一场的编号。\n\n大屏上，下一场的独赢赔率在闪。{name}从垃圾桶上移开视线，转身面向大屏。",
+   "zh-TW": "星期六下午，果川。售票處旁的垃圾桶裡，揉皺的馬票堆成了小山。最上面那張印著上一場的編號。\n\n大螢幕上，下一場的獨贏賠率在閃。{name}從垃圾桶上移開視線，轉身面向大螢幕。"
+  },
+  {
+   "ko": "토요일 오후, 과천. 비가 그친 뒤라 트랙 흙이 짙은 갈색이었다. 말발굽이 지나간 자리마다 물이 고였다.\n\n전광판 아래 사람들이 우산을 접어 들고 배당을 올려다봤다. {name}도 접은 우산 끝으로 바닥을 두 번 찍었다.",
+   "en": "Saturday afternoon, Gwacheon. The rain had stopped, and the track dirt was a deep brown. Water pooled in every hoofprint.\n\nUnder the board, people held their folded umbrellas and looked up at the odds. {name} tapped the ground twice with the tip of his own.",
+   "ja": "土曜の午後、果川。雨が上がったあとで、コースの土は濃い茶色だった。蹄の跡ごとに水がたまっていた。\n\n電光掲示板の下で、人々は畳んだ傘を手にオッズを見上げていた。{name}も畳んだ傘の先で、地面を二度突いた。",
+   "zh-CN": "星期六下午，果川。雨刚停，跑道的土是深褐色的。马蹄踩过的地方都积着水。\n\n大屏下，人们拿着收起的伞，抬头看赔率。{name}也用收起的伞尖在地上点了两下。",
+   "zh-TW": "星期六下午，果川。雨剛停，跑道的土是深褐色的。馬蹄踩過的地方都積著水。\n\n大螢幕下，人們拿著收起的傘，抬頭看賠率。{name}也用收起的傘尖在地上點了兩下。"
+  }
+ ],
+ "habit_portfolio_regular": [
+  {
+   "ko": "새벽 두 시. 충전기 선이 짧아서 휴대폰을 베개 옆에 바짝 붙이고 봤다.\n\n호가창 숫자가 한 줄씩 바뀌었다. 바뀔 때마다 화면 불빛이 손바닥 안에서 조금씩 흔들렸다.",
+   "en": "Two in the morning. The charger cable was short, so he held the phone right up against the pillow.\n\nThe numbers in the order book changed one line at a time. Each time, the light from the screen flickered a little in his palm.",
+   "ja": "午前二時。充電器のコードが短くて、携帯を枕のすぐ横に寄せて見た。\n\n板の数字が一行ずつ変わった。変わるたびに、画面の光が手のひらの中で少し揺れた。",
+   "zh-CN": "凌晨两点。充电线太短，他只能把手机贴在枕头边上看。\n\n盘口的数字一行一行地变。每变一次，屏幕的光就在掌心里轻轻晃一下。",
+   "zh-TW": "凌晨兩點。充電線太短，他只能把手機貼在枕頭邊上看。\n\n五檔報價的數字一行一行地變。每變一次，螢幕的光就在掌心裡輕輕晃一下。"
+  },
+  {
+   "ko": "새벽 네 시. 해외 시장 마감 소식이 알림으로 떴다. 잠결에 눌렀더니 앱이 바로 열렸다.\n\n관심 종목 첫 줄이 빨갛게 떠 있었다. 눈을 비비고 다시 봐도 같은 색이었다.",
+   "en": "Four in the morning. A notification said overseas markets had closed. He tapped it half asleep, and the app opened.\n\nThe first line of his watchlist glowed red. He rubbed his eyes and looked again. Still red.",
+   "ja": "午前四時。海外市場の引けを知らせる通知が出た。寝ぼけたまま押すと、アプリがすぐに開いた。\n\nウォッチリストの一行目が赤く光っていた。目をこすって見直しても、同じ色だった。",
+   "zh-CN": "凌晨四点。海外市场收盘的通知跳了出来。他迷迷糊糊地点了一下，应用直接打开了。\n\n自选股第一行亮着红色。揉了揉眼睛再看，还是那个颜色。",
+   "zh-TW": "凌晨四點。海外市場收盤的通知跳了出來。他迷迷糊糊地點了一下，應用程式直接打開了。\n\n自選股第一行亮著紅色。揉了揉眼睛再看，還是那個顏色。"
+  },
+  {
+   "ko": "새벽 세 시. 창밖으로 첫 배달 오토바이 소리가 지나갔다. {name}은 그 소리에 맞춰 화면을 한 번 내렸다.\n\n호가창 맨 위 숫자가 방금 본 것과 달랐다. 다시 올렸다가 내렸다. 이불 밖으로 나온 발끝이 차가웠다.",
+   "en": "Three in the morning. The first delivery scooter of the day passed under the window. {name} scrolled down once, in time with the sound.\n\nThe number at the top of the order book wasn't the one he'd just seen. He scrolled up, then down again. His toes, sticking out from the blanket, were cold.",
+   "ja": "午前三時。窓の外を、最初の配達バイクの音が通り過ぎた。{name}はその音に合わせて、画面を一度スクロールした。\n\n板の一番上の数字が、さっき見たものと違っていた。もう一度上げて、また下ろした。布団からはみ出したつま先が冷たかった。",
+   "zh-CN": "凌晨三点。窗外驶过当天第一辆外卖摩托。{name}跟着那声音，把屏幕往下划了一次。\n\n盘口最上面的数字，和刚才看到的不一样。他又往上划，再往下划。露在被子外的脚尖冰凉。",
+   "zh-TW": "凌晨三點。窗外駛過當天第一輛外送機車。{name}跟著那聲音，把螢幕往下滑了一次。\n\n五檔報價最上面的數字，和剛才看到的不一樣。他又往上滑，再往下滑。露在被子外的腳尖冰涼。"
+  }
+ ],
+ "habit_portfolio_check": [
+  {
+   "ko": "일요일 밤, 증권 앱을 켰다. 주말 동안 멈춰 있던 차트가 금요일 종가에 그대로 서 있었다.\n\n관심 종목을 하나씩 눌러 봤다. 어느 것도 움직이지 않았다. 엄지가 주문 버튼 근처를 오갔다.",
+   "en": "Sunday night, he opened the trading app. The charts had stood still all weekend at Friday's close.\n\nHe tapped through his watchlist one by one. Nothing moved. His thumb drifted near the order button.",
+   "ja": "日曜の夜、証券アプリを開いた。週末のあいだ止まっていたチャートは、金曜の終値のまま立っていた。\n\nウォッチリストを一つずつ押してみた。どれも動かなかった。親指が注文ボタンのあたりを行き来した。",
+   "zh-CN": "星期天晚上，他打开证券应用。停了一个周末的图表，还停在星期五的收盘价上。\n\n他把自选股一个个点开看。哪一只都没动。拇指在下单按钮附近来回。",
+   "zh-TW": "星期天晚上，他打開證券應用程式。停了一個週末的圖表，還停在星期五的收盤價上。\n\n他把自選股一個個點開看。哪一檔都沒動。拇指在下單按鈕附近來回。"
+  },
+  {
+   "ko": "일요일 밤, 설거지를 끝내고 젖은 손으로 증권 앱을 켰다. 화면에 묻은 물방울 때문에 숫자 하나가 크게 보였다.\n\n소매로 화면을 닦았다. 숫자는 원래 크기로 돌아왔다.",
+   "en": "Sunday night, after the dishes, he opened the trading app with wet hands. A drop of water on the screen made one number look bigger.\n\nHe wiped the screen with his sleeve. The number went back to its normal size.",
+   "ja": "日曜の夜、皿洗いを終えて、濡れた手で証券アプリを開いた。画面についた水滴のせいで、数字の一つが大きく見えた。\n\n袖で画面を拭いた。数字は元の大きさに戻った。",
+   "zh-CN": "星期天晚上，洗完碗，他用湿手打开了证券应用。屏幕上沾着一滴水，有个数字看起来特别大。\n\n他用袖子擦了擦屏幕。数字恢复了原来的大小。",
+   "zh-TW": "星期天晚上，洗完碗，他用濕手打開了證券應用程式。螢幕上沾著一滴水，有個數字看起來特別大。\n\n他用袖子擦了擦螢幕。數字恢復了原來的大小。"
+  },
+  {
+   "ko": "일요일 밤, 증권 앱을 켜자 다음 주 일정 알림이 먼저 떴다. 실적 발표 두 건, 금리 발표 하나.\n\n{name}은 알림을 밀어 치우고 관심 종목 목록으로 내려갔다.",
+   "en": "Sunday night, when he opened the trading app, next week's calendar popped up first. Two earnings reports, one rate decision.\n\n{name} swiped it away and scrolled down to his watchlist.",
+   "ja": "日曜の夜、証券アプリを開くと、来週の予定の通知が先に出た。決算発表が二件、金利発表が一件。\n\n{name}は通知を払いのけて、ウォッチリストまで下りた。",
+   "zh-CN": "星期天晚上，一打开证券应用，下周的日程提醒先跳了出来。两份财报，一次利率公布。\n\n{name}把提醒划掉，往下翻到自选股列表。",
+   "zh-TW": "星期天晚上，一打開證券應用程式，下週的行事曆提醒先跳了出來。兩份財報，一次利率公布。\n\n{name}把提醒滑掉，往下翻到自選股清單。"
+  }
+ ]
+}
+```
+
+**추가 (2026-12-17):** 도박 갈래의 나머지 두 반복 카드도 같은 방식으로 변주 3개씩 썼다. 카지노 셔틀(`habit_casino_trip`, 16판에서 115번, 판당 약 7번)과 홀덤 금요일(`habit_holdem_night`, 31판에서 102번, 판당 약 3번)이다. 카지노 셔틀은 기존 `description_if_known` 두 개(지난번 들어갔음/벤치에서 기다렸음)가 먼저 나온다. 기존 선택(회전문·셔틀 시간 확인 / 계단을 내려감·답장 없이 지나감)과 모두 이어진다. 3만원은 다섯 언어 모두 기존 표기(30,000 won·3万韩元)를 따랐다.
+
+```json
+{
+ "habit_holdem_night": [
+  {
+   "ko": "금요일 밤, 비가 왔다. 지하로 내려가는 계단 첫 칸에 우산에서 떨어진 물이 고였다.\n\n휴대폰이 짧게 울렸다. “늦게 와도 돼요. 자리 잡아 둘게요.” 계단 아래 철문 틈으로 노란 불빛이 새어 나왔다.",
+   "en": "Friday night, it was raining. Water from umbrellas had pooled on the top step down to the basement.\n\nHis phone buzzed once. “Come late if you need to. I'll hold your seat.” Yellow light leaked through the gap in the steel door below.",
+   "ja": "金曜の夜、雨が降っていた。地下へ下りる階段の一段目に、傘から落ちた水がたまっていた。\n\n携帯が短く震えた。「遅れても大丈夫です。席、取っておきますね」階段の下の鉄の扉の隙間から、黄色い明かりが漏れていた。",
+   "zh-CN": "周五夜里下着雨。通往地下室的第一级台阶上，积着从伞上滴下的水。\n\n手机短短地震了一下。“晚点来也行，位子给你留着。”楼梯下面，铁门缝里透出黄色的灯光。",
+   "zh-TW": "週五夜裡下著雨。通往地下室的第一級台階上，積著從傘上滴下的水。\n\n手機短短地震了一下。「晚點來也行，位子幫你留著。」樓梯下面，鐵門縫裡透出黃色的燈光。"
+  },
+  {
+   "ko": "금요일 밤, 계단 앞 자판기에서 캔커피를 하나 뽑았다. 손이 따뜻해질 때까지 그 앞에 서 있었다.\n\n메시지 창에는 “한 자리 남았어요”가 떠 있었다. 아래에서 누군가 크게 웃는 소리가 계단을 타고 올라왔다.",
+   "en": "Friday night, he got a can of coffee from the vending machine by the stairs. He stood there until his hands warmed up.\n\nThe chat still showed “One seat left.” Someone's loud laugh came up the stairwell from below.",
+   "ja": "金曜の夜、階段の前の自販機で缶コーヒーを一本買った。手が温まるまで、その前に立っていた。\n\nトーク画面には「一席残ってます」と出ていた。下から誰かの大きな笑い声が、階段を伝って上がってきた。",
+   "zh-CN": "周五夜里，他在楼梯口的自动售货机买了一罐咖啡，一直站在那儿，等手焐热。\n\n聊天窗口里还是那句“还剩一个位子”。底下有人大笑，笑声顺着楼梯传了上来。",
+   "zh-TW": "週五夜裡，他在樓梯口的自動販賣機買了一罐咖啡，一直站在那裡，等手焐熱。\n\n聊天視窗裡還是那句「還剩一個位子」。底下有人大笑，笑聲順著樓梯傳了上來。"
+  },
+  {
+   "ko": "금요일 밤, 버스에서 내리자 그 건물 지하 계단 입구의 형광등이 깜빡이고 있었다.\n\n메시지가 와 있었다. “아홉 시 반 테이블, 한 자리요.” ‘갈게요’를 썼다가 지우고 다시 썼다.",
+   "en": "Friday night, when he got off the bus, the fluorescent light over the basement stairs of that building was flickering.\n\nA message was waiting. “Nine-thirty table, one seat.” He typed “On my way,” deleted it, and typed it again.",
+   "ja": "金曜の夜、バスを降りると、あの建物の地下へ下りる階段の入口で蛍光灯がちらついていた。\n\nメッセージが届いていた。「九時半のテーブル、一席です」「行きます」と打って消し、また打った。",
+   "zh-CN": "周五夜里，一下公交车，就看见那栋楼地下室楼梯口的日光灯在闪。\n\n有条消息：“九点半那桌，还有一个位子。”他打了“我这就来”，删掉，又重新打了一遍。",
+   "zh-TW": "週五夜裡，一下公車，就看見那棟樓地下室樓梯口的日光燈在閃。\n\n有則訊息：「九點半那桌，還有一個位子。」他打了「我這就來」，刪掉，又重新打了一遍。"
+  }
+ ],
+ "habit_casino_trip": [
+  {
+   "ko": "셔틀버스가 마지막 고개를 넘자 창밖이 갑자기 밝아졌다. 산 중턱에 카지노 건물만 불을 켜고 서 있었다.\n\n왕복 차비와 휴게소 밥값으로 이번에도 3만원이 나갔다.\n\n내리는 사람들 대부분이 같은 쪽으로 걸었다. 회전문 쪽이었다.",
+   "en": "As the shuttle cleared the last ridge, the window suddenly went bright. Halfway up the mountain, only the casino stood with its lights on.\n\nThe round-trip fare and a rest-stop meal had cost 30,000 won again.\n\nMost of the passengers walked the same way. Toward the revolving door.",
+   "ja": "シャトルバスが最後の峠を越えると、窓の外が急に明るくなった。山の中腹に、カジノの建物だけが明かりをつけて立っていた。\n\n往復の運賃とサービスエリアの食事代で、今回も3万ウォンが出ていった。\n\n降りた人のほとんどが同じ方向へ歩いた。回転ドアのほうだった。",
+   "zh-CN": "班车翻过最后一道山岭，窗外忽然亮了。半山腰上，只有赌场大楼亮着灯。\n\n往返车费加上服务区的饭钱，这次又花了3万韩元。\n\n下车的人大多往同一个方向走，是旋转门那边。",
+   "zh-TW": "接駁車翻過最後一道山嶺，窗外忽然亮了。半山腰上，只有賭場大樓亮著燈。\n\n來回車資加上休息站的飯錢，這次又花了3萬韓元。\n\n下車的人大多往同一個方向走，是旋轉門那邊。"
+  },
+  {
+   "ko": "셔틀에서 내리자 귀가 먹먹했다. 고개를 넘는 동안 기압이 바뀐 탓이었다.\n\n휴게소 우동값까지 더하니 오늘도 3만원이 들었다.\n\n침을 한 번 삼키자 귀가 뚫렸다. 회전문 너머에서 기계음이 먼저 들어왔다.",
+   "en": "When he stepped off the shuttle, his ears felt blocked from the pressure change over the pass.\n\nWith the rest-stop udon, today had cost 30,000 won too.\n\nHe swallowed once, and his ears popped. The noise of the machines beyond the revolving door reached him first.",
+   "ja": "シャトルを降りると、耳がこもっていた。峠を越えるあいだに気圧が変わったせいだった。\n\nサービスエリアのうどん代まで足すと、今日も3万ウォンかかった。\n\n唾を一度のみ込むと、耳が通った。回転ドアの向こうから、機械の音が真っ先に入ってきた。",
+   "zh-CN": "一下班车，耳朵就闷住了，是翻山时气压变了的缘故。\n\n算上服务区的乌冬面，今天也花了3万韩元。\n\n咽了一下口水，耳朵通了。旋转门那头的机器声最先钻了进来。",
+   "zh-TW": "一下接駁車，耳朵就悶住了，是翻山時氣壓變了的緣故。\n\n算上休息站的烏龍麵，今天也花了3萬韓元。\n\n嚥了一下口水，耳朵通了。旋轉門那頭的機器聲最先鑽了進來。"
+  },
+  {
+   "ko": "산에서 내려오는 바람이 셔틀 문틈으로 들어왔다. 주차장 가장자리에 돌아가는 셔틀 시간표가 붙은 판이 서 있었다.\n\n왕복 차비와 휴게소 밥값으로 3만원을 썼다.\n\n시간표 판에서 회전문까지는 스무 걸음쯤이었다.",
+   "en": "Wind off the mountain came in through the gap in the shuttle door. At the edge of the parking lot stood a board with the return shuttle times.\n\nThe round-trip fare and a rest-stop meal had cost 30,000 won.\n\nFrom the timetable board to the revolving door was about twenty steps.",
+   "ja": "山から下りてくる風が、シャトルのドアの隙間から入ってきた。駐車場の端に、帰りのシャトルの時刻表を貼った看板が立っていた。\n\n往復の運賃とサービスエリアの食事代で3万ウォン使った。\n\n時刻表の看板から回転ドアまでは、二十歩ほどだった。",
+   "zh-CN": "山上吹下来的风从班车门缝里钻进来。停车场边上立着一块牌子，贴着回程班车的时刻表。\n\n往返车费加上服务区的饭钱，花了3万韩元。\n\n从时刻表牌子到旋转门，大约二十步。",
+   "zh-TW": "山上吹下來的風從接駁車門縫裡鑽進來。停車場邊上立著一塊牌子，貼著回程接駁車的時刻表。\n\n來回車資加上休息站的飯錢，花了3萬韓元。\n\n從時刻表牌子到旋轉門，大約二十步。"
+  }
+ ]
+}
+```
+
+## Codex에게: 4년 차 연말 책상 선택지 문장 교체 (2026-12-17, 사용자 플레이 화면 지적)
+
+사용자가 `arc_y4_year_close_unattached` 선택 화면을 캡처해 보냈다(당시 빌드는 "사람 몫으로 한 시간을 비워 둔다"). ORDER-833에서 첫 줄은 고쳐졌지만 세 줄 모두 아직 서류 말투다("그 앞뒤를 비워 둔다", "낼 수 있는 만큼을 알린다"). 다은 판 `arc_y4_year_close_daeun`은 더 심하다("자기 이름으로 몸의 후속을 예약", "가족 청구의 발행처·금액·기한", "자기 대응 한도를 회신").
+
+**권고:** 아래 원고로 두 사건의 해당 필드를 교체하고 `tools/chapter4_causal_route_audit.py`의 `W190_PRESERVED_SHA256` 10개를 새 값으로 갱신해 줘. Claude는 이 해시 고정을 직접 바꾸지 않았다(검사 소유자는 Codex). 안 하면 4년 차 연말에 모든 판이 이 서류 말투 선택지를 그대로 본다.
+
+- 바뀌는 것: 선택 문장·결과 문장·다은 판 본문. 플래그·효과·배경·초상·기억 접두는 그대로.
+- 다은 판의 청구서를 "가족 쪽 청구서"에서 "창원 병원 청구서"로 맞췄다. 192주 옥상 회수(`arc_year4_close` protected_family)가 두 판 모두에 "원무과에 다시 물어 받아 적은 병원비"를 읽기 때문이다.
+- 몸 결과는 "그 앞뒤로는 달력에 다른 일정을 적지 않았다"로 남겨 옥상 회수의 "그 앞뒤로 비워 둔 시간"과 맞췄다.
+- 사람 결과의 "한 시간"은 "목요일 저녁 동그라미"로 바꿨다. 옥상 회수는 "따로 표시해 둔 시간 … 몇 시부터 몇 시까지"라서 그대로 맞는다.
+- Claude가 로컬에서 적용했을 때 번역 원장 수락 오류 0이었다(36필드). 붙인 뒤 원장 수락을 같이 해 줘.
+
+필드 키: `d`=description, `cNt`=choices[N].text, `cNr`=choices[N].result_text.
+
+```json
+{
+ "arc_y4_year_close_unattached": {
+  "c0t": {
+   "ko": "다음 주 저녁 하나를 누군가 만날 시간으로 비워 둔다",
+   "en": "Keep one evening next week free to see someone",
+   "ja": "来週の夜を一つ、誰かと会うために空けておく",
+   "zh-CN": "下周空出一个晚上，留给要见的人",
+   "zh-TW": "下週空出一個晚上，留給要見的人"
+  },
+  "c0r": {
+   "ko": "{name}은 달력을 다음 주로 넘겨 목요일 저녁에 동그라미를 쳤다.\n\n누구에게 연락할지는 아직 정하지 않았다.",
+   "en": "{name} turned his calendar to next week and circled Thursday evening.\n\nHe hadn't decided yet who to call.",
+   "ja": "{name}はカレンダーを来週にめくり、木曜の夜に丸をつけた。\n\n誰に連絡するかは、まだ決めていなかった。",
+   "zh-CN": "{name}把日历翻到下周，圈出了周四晚上。\n\n要联系谁，他还没想好。",
+   "zh-TW": "{name}把行事曆翻到下週，圈出了星期四晚上。\n\n要聯絡誰，他還沒想好。"
+  },
+  "c1t": {
+   "ko": "병원에 전화해 재검 날짜를 잡는다",
+   "en": "Call the hospital and book the recheck",
+   "ja": "病院に電話して再検査の日を取る",
+   "zh-CN": "打电话给医院，约好复查日期",
+   "zh-TW": "打電話給醫院，約好複查日期"
+  },
+  "c1r": {
+   "ko": "{name}은 안내문에 적힌 번호로 전화해 가장 빠른 재검 날짜를 잡았다. 예약 문자가 오자 그 앞뒤로는 달력에 다른 일정을 적지 않았다.",
+   "en": "{name} called the number on the notice and took the earliest recheck date. When the confirmation text came, he kept the hours around it empty on his calendar.",
+   "ja": "{name}は案内に書かれた番号に電話し、いちばん早い再検査の日を取った。予約のメッセージが届くと、その前後にはカレンダーにほかの予定を書かなかった。",
+   "zh-CN": "{name}拨打通知上的号码，约了最早的复查日期。预约短信一到，他就没在日历上那段时间的前后再写别的安排。",
+   "zh-TW": "{name}撥打通知上的號碼，約了最早的複查日期。預約簡訊一來，他就沒在行事曆上那段時間的前後再寫別的安排。"
+  },
+  "c2t": {
+   "ko": "창원 병원비를 다시 물어보고, 낼 수 있는 금액을 집에 알린다",
+   "en": "Ask about the Changwon hospital bill again and tell home what he can pay",
+   "ja": "チャンウォンの病院代を問い合わせ直し、払える額を家に伝える",
+   "zh-CN": "再问问昌原的医药费，告诉家里自己能付多少",
+   "zh-TW": "再問問昌原的醫藥費，告訴家裡自己能付多少"
+  }
+ },
+ "arc_y4_year_close_daeun": {
+  "d": {
+   "ko": "연말 카페의 마감 방송이 두 번 나간 뒤에도 다은은 코트를 입은 채 맞은편에 앉아 있었다. 테이블에는 올해 끝낸 일과 놓친 일을 적은 수첩, 다시 오라는 병원 안내문, 창원 병원에서 온 청구서가 나란히 놓여 있었다.\n\n\"민준씨, 올해는 말로만 정하지 말아요. 지금 하나만 해요. 달력에 적어서요.\"",
+   "en": "The cafe had played its year-end closing announcement twice, but Daeun still sat across from {name} in her coat. On the table lay the notebook of what he had finished and missed this year, the hospital's notice asking him to come back, and the bill from the hospital in Changwon.\n\n\"Minjun, don't just say it this year. Do one thing now. Put it on the calendar.\"",
+   "ja": "年末のカフェで閉店の放送が二度流れたあとも、ダウンはコートを着たまま向かいに座っていた。テーブルには、今年終えたことと逃したことを書いた手帳、もう一度来るようにという病院の案内、チャンウォンの病院から来た請求書が並んでいた。\n\n「ミンジュンさん、今年は口で決めるだけにしないで。今、一つだけやりましょう。カレンダーに書いて」",
+   "zh-CN": "年末，咖啡馆的打烊广播已经响了两次，Daeun 仍穿着外套坐在对面。桌上并排放着记下今年办完和错过的事的笔记本、医院让他回去复诊的通知，以及昌原医院寄来的账单。\n\n“Minjun，今年别只是嘴上说说。现在就做一件事，写进日历里。”",
+   "zh-TW": "年末咖啡館的打烊廣播播了兩次後，Daeun 仍穿著大衣坐在對面。桌上並排放著記下今年完成與錯過的事的筆記本、醫院要他回診的通知，以及昌原醫院寄來的帳單。\n\n「Minjun 先生，今年不要只是嘴上說說。現在就做一件事，寫進行事曆裡。」"
+  },
+  "c0t": {
+   "ko": "다은과 토요일 저녁을 잡고, 그날은 다른 약속을 받지 않는다",
+   "en": "Set Saturday evening with Daeun and take no other plans that night",
+   "ja": "ダウンと土曜の夜を約束し、その日はほかの予定を入れない",
+   "zh-CN": "和 Daeun 约好周六晚上，那天不再接别的约",
+   "zh-TW": "和 Daeun 約好星期六晚上，那天不再接別的約"
+  },
+  "c0r": {
+   "ko": "{name}은 토요일 저녁을 달력에 적어 다은에게 보여 줬다. 그날은 다른 약속을 잡지 않겠다고 했다.\n\n다은은 웃기 전에 날짜부터 확인했다. \"못 오게 되면, 제가 기다리기 전에 먼저 말해 줘요.\"",
+   "en": "{name} wrote Saturday evening on his calendar and showed it to Daeun. He said he wouldn't make other plans that night.\n\nBefore smiling, Daeun checked the date. \"If you can't make it, tell me before I start waiting.\"",
+   "ja": "{name}は土曜の夜をカレンダーに書き込み、ダウンに見せた。その日はほかの約束を入れないと言った。\n\nダウンは笑う前に、まず日付を確かめた。「来られなくなったら、私が待ち始める前に言ってくださいね」",
+   "zh-CN": "{name}把周六晚上写进日历，拿给 Daeun 看，说那天不再约别人。\n\nDaeun 没先笑，先看了看日期。“要是来不了，在我开始等之前先告诉我。”",
+   "zh-TW": "{name}把星期六晚上寫進行事曆，拿給 Daeun 看，說那天不再約別人。\n\nDaeun 沒先笑，先看了看日期。「要是不能來，請在我開始等之前先告訴我。」"
+  },
+  "c1t": {
+   "ko": "병원에 전화해 재검 날짜를 잡는다",
+   "en": "Call the hospital and book the recheck",
+   "ja": "病院に電話して再検査の日を取る",
+   "zh-CN": "打电话给医院，约好复查日期",
+   "zh-TW": "打電話給醫院，約好複查日期"
+  },
+  "c1r": {
+   "ko": "{name}은 안내문에 적힌 번호로 전화해 가장 빠른 재검 날짜를 잡았다. 예약 문자가 오자 그 앞뒤로는 달력에 다른 일정을 적지 않았다.\n\n다은이 말했다. \"다녀와서 저한테 보고 안 해도 돼요. 민준씨 몸이니까요.\"",
+   "en": "{name} called the number on the notice and took the earliest recheck date. When the confirmation text came, he kept the hours around it empty on his calendar.\n\nDaeun said, \"You don't have to report back to me, Minjun. It's your body.\"",
+   "ja": "{name}は案内に書かれた番号に電話し、いちばん早い再検査の日を取った。予約のメッセージが届くと、その前後にはカレンダーにほかの予定を書かなかった。\n\nダウンが言った。「行ってきたあと、私に報告しなくてもいいですよ。ミンジュンさんの体ですから」",
+   "zh-CN": "{name}拨打通知上的号码，约了最早的复查日期。预约短信一到，他就没在日历上那段时间的前后再写别的安排。\n\nDaeun 说：“去完不用向我汇报。那是你自己的身体，Minjun。”",
+   "zh-TW": "{name}撥打通知上的號碼，約了最早的複查日期。預約簡訊一來，他就沒在行事曆上那段時間的前後再寫別的安排。\n\nDaeun 說：「看完不用向我報告。這是 Minjun 先生自己的身體。」"
+  },
+  "c2t": {
+   "ko": "창원 병원비를 다시 물어보고, 낼 수 있는 금액을 집에 알린다",
+   "en": "Ask about the Changwon hospital bill again and tell home what he can pay",
+   "ja": "チャンウォンの病院代を問い合わせ直し、払える額を家に伝える",
+   "zh-CN": "再问问昌原的医药费，告诉家里自己能付多少",
+   "zh-TW": "再問問昌原的醫藥費，告訴家裡自己能付多少"
+  },
+  "c2r": {
+   "ko": "{name}은 원무과에 전화해 남은 금액과 납부 기한을 다시 물었다. 받아 적은 숫자 아래에 지금 낼 수 있는 금액을 적어 창원 집에 보냈다.\n\n다은은 그가 적은 숫자를 잠깐 들여다봤다. \"이제 돈 보냈다는 말 한마디로 넘어가지는 못하겠네요.\"",
+   "en": "{name} called the hospital billing office and asked again about the remaining balance and the due date. Under the figures he wrote down, he added what he could pay now and sent it home to Changwon.\n\nDaeun looked at the number he had written for a moment. \"So now you can't just say 'I sent money' and leave it there.\"",
+   "ja": "{name}は病院の会計窓口に電話し、残りの金額と納付期限をもう一度尋ねた。書きとめた数字の下に今払える額を書き、チャンウォンの家に送った。\n\nダウンは彼が書いた数字を少しの間見つめた。「これでもう、お金は送ったの一言では済ませられませんね」",
+   "zh-CN": "{name}打电话到医院收费处，再问了一遍剩余金额和缴费期限。他在记下的数字下面写上自己现在能付的金额，发回昌原家里。\n\nDaeun 看了一会儿他写下的数字。“这下，不能再用一句‘钱打过去了’就算了吧。”",
+   "zh-TW": "{name}打電話到醫院批價櫃台，再問了一次剩餘金額和繳費期限。他在記下的數字下面寫上自己現在能付的金額，傳回昌原家裡。\n\nDaeun 看了一會兒他寫下的數字。「這下，不能再用一句『錢匯過去了』就算了吧。」"
+  }
+ }
+}
+```

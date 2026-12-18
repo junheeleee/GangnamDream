@@ -282,7 +282,7 @@
   {
     "id": "callback_interview_lie_doubled_consequence",
     "title": "거짓말을 키운 결과",
-    "description": "면접 과장이 들통날 것 같아 더 큰 거짓말로 덮었던 게 두 달 전이다.\n오늘 그것이 드러났다.",
+    "description": "면접 과장이 들통날 것 같아 더 큰 거짓말로 덮었던 게 두 달 전이다.\n오늘 그 거짓말이 드러났다.",
     "category": "jobs",
     "rarity": "uncommon",
     "weight": 1.0,

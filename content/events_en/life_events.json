@@ -63,7 +63,7 @@
     "choices": [
       {
         "text": "Set a sleep schedule. Go to bed early.",
-        "result_text": "Fixed a bedtime, downloaded a sleep tracker. A few days later, the body felt different. A body that sleeps is a body that works — obvious, until it isn't."
+        "result_text": "Fixed a bedtime, downloaded a sleep tracker. A few days later, he was waking before the alarm."
       },
       {
         "text": "Too tired to put the phone down, but can't.",
@@ -1014,7 +1014,7 @@
     "choices": [
       {
         "text": "Finish it and draw up an action plan",
-        "result_text": "He filled the last pages with notes. Knowing and doing are different things, but knowing comes first."
+        "result_text": "He filled the last pages with notes. At the top he wrote one thing to do tomorrow morning."
       },
       {
         "text": "Read halfway and close it",
@@ -1189,7 +1189,7 @@
       },
       {
         "text": "Take a short break, then get back to it.",
-        "result_text": "A cup of coffee.\nRejection is part of the process.\n{name} decided to accept that today."
+        "result_text": "A cup of coffee.\n{name} crushed the empty cup and opened the next job posting."
       },
       {
         "text": "Run a self-assessment — what was missing?",
@@ -1298,7 +1298,7 @@
     "choices": [
       {
         "text": "Pull a fresh copy of the title register and check it",
-        "result_text": "Everything was clean. But the real gain was learning how to check in the first place."
+        "result_text": "Everything was clean. He folded the register copy and tucked it between the pages of the contract."
       },
       {
         "text": "Sign up for the jeonse deposit guarantee insurance",

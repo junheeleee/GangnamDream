@@ -86,7 +86,7 @@
     "description_if_known": {
       "arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person": "{name} recognized his underlining. The review room was where he’d gone at half past four that day. He hadn’t checked his father’s medication. By the time he looked up from the papers, he’d missed his next appointment too.\n\nOn Monday morning he pulled up the ward number and opened his calendar. He had time to reschedule one appointment this week.",
       "arc_y4_three_promises_protected_deal&daeun_romance_started": "{name} recognized the lines he’d marked on the contract. By the time he closed the last page that day, no one was picking up at the ward. Daeun had texted to say she was leaving the convenience store.\n\nOn Monday morning he found her text and the ward number again. He could clear one day this week.",
-      "arc_y4_three_promises_protected_deal": "On the contract {name} had brought back from the review room, he’d marked the issuer and the extra fees. He’d left the guarantor line blank. He hadn’t called the ward that day, and the clinic had closed before he could have his shaking hand seen to.\n\nOn Monday morning he wrote the clinic’s check-in time beside the time to call the ward. This week he could make one appointment."
+      "arc_y4_three_promises_protected_deal": "On the contract {name} had brought back from the review room, he’d marked who was lending and the extra fees. He’d left the guarantor line blank. He hadn’t called the ward that day, and the clinic had closed before he could have his shaking hand seen to.\n\nOn Monday morning he wrote the clinic’s check-in time beside the time to call the ward. This week he could make one appointment."
     },
     "choices": [
       {
@@ -110,7 +110,7 @@
       },
       {
         "text": "Confirm a new time to read the source contract in the review room",
-        "result_text": "{name} asked the deal lead to send the issuer and shortfall table before they met again. He confirmed a Wednesday six o'clock seat and put the added deposit and liability-end-date check in the same note.\n\nHe did not reschedule the ward call. No time was written beside the ward number."
+        "result_text": "{name} asked the deal lead to send, before they met again, where the document came from and how much money was still short. He confirmed a Wednesday six o'clock seat and put the added deposit and liability-end-date check in the same note.\n\nHe did not reschedule the ward call. No time was written beside the ward number."
       }
     ]
   },
@@ -128,8 +128,8 @@
         "result_text": "{name} sent two times he could make up the visit he’d missed. Once a time was settled, he put it in his calendar along with the time he’d need to leave home.\n\nHe let this week’s review slot go. His departure and arrival times stood side by side."
       },
       {
-        "text": "Confirm a new time to read the source contract in the review room",
-        "result_text": "{name} asked the deal lead to send the document issuer's details and the shortfall table before they met again. He confirmed a Wednesday 6 o'clock seat and put the added deposit and liability-end-date check in the same note.\n\nOnly the Wednesday appointment and the journey remained in his calendar. There was no room left this week to reschedule the other visit."
+        "text": "Set a new time to go over the original",
+        "result_text": "{name} asked the deal lead to send, before they met again, where the document came from and how much money was still short. He confirmed a Wednesday 6 o'clock seat and put the added deposit and liability-end-date check in the same note.\n\nOnly the Wednesday appointment and the journey remained in his calendar. There was no room left this week to reschedule the other visit."
       }
     ]
   },
@@ -433,7 +433,7 @@
       },
       {
         "text": "Go to the review room and verify the source terms and gap",
-        "result_text": "{name} reached the review room at 4:27 and marked the issuer, liability end date, and added fees in the source terms. The deal lead pointed first to the guarantor box when he saw that {name} had come alone; {name} said he was confirming figures only.\n\nThe ward took no more calls, and clinic intake closed. The document kept a completed-review time, and the guarantor box stayed empty."
+        "result_text": "{name} reached the review room at 4:27 and marked in the original who was lending, when the liability ended, and how much the added fees came to. The deal lead pointed first to the guarantor box when he saw that {name} had come alone; {name} said he was confirming figures only.\n\nThe ward took no more calls, and clinic intake closed. The document kept a completed-review time, and the guarantor box stayed empty."
       }
     ]
   },
@@ -686,22 +686,22 @@
   {
     "id": "arc_y4_borrowed_name_document_gap",
     "title": "A Blank Among the Records",
-    "description": "A public terms page, the deal lead's summary, and {name}'s calculation notes lay on the desk. No single source stated lender, principal, maturity, and collateral together. A name box existed while the beginning and end of liability could not be confirmed.\n\n{name} laid the three pages side by side and ran a finger down the same line on each. All three times, the finger stopped at the lender field. The highlighter stayed capped, and only the monitor's glow floated on the cold coffee.\n\n{name} wrote that if any one of the four fields was missing, no other person's name or signature would enter the file.",
+    "description": "A public terms page, the deal lead's summary, and {name}'s calculation notes lay on the desk. No single source stated lender, principal, maturity, and collateral together. A name box existed while the beginning and end of liability could not be confirmed.\n\n{name} laid the three pages side by side and ran a finger down the same line on each. All three times, the finger stopped at the lender field. The highlighter stayed capped, and only the monitor's glow floated on the cold coffee.\n\nAt the bottom of his notes {name} wrote one line: ‘If any of the four lines is blank, no one's name goes in.’",
     "description_memory_if_known": {
       "arc_y4_family_no_partner": "He’d left the seat beside him empty too. He laid down the pen. A deep groove ran across his palm."
     },
     "choices": [
       {
-        "text": "Request terms naming lender, principal, maturity, and collateral; pause",
-        "result_text": "{name} numbered the four fields in the official inquiry and paused name review and filing until one source contained them all.\n\nThe submission time was confirmed, but no new document arrived. The name and signature boxes remained empty, and the pause reason stayed on the other side's server."
+        "text": "Ask for an original that lists all four terms, and stop there",
+        "result_text": "{name} texted the officer. He numbered four lines, lender, principal, maturity, collateral, and wrote that nothing would move forward, no name and no signature, until the original arrived.\n\nThe message showed as read, but no new document came. The name line and the signature line stayed empty."
       },
       {
-        "text": "Block other names and submit only reduced conditions under his name",
-        "result_text": "{name} wrote ‘no other person's name’ on the first line and submitted only a solo principal ceiling and loss limit. He added that no signature would occur before lender, maturity, and collateral were verified.\n\nA filing number appeared, but no contract formed. The four unknowns remained unknown."
+        "text": "Leave other names out and file only his own terms",
+        "result_text": "On the first line {name} wrote ‘No other person's name,’ then sent only the caps on principal and loss he could carry in his own name. He added that he would sign nothing until the lender, maturity, and collateral were confirmed.\n\nA filing number came back by text. That did not make it a contract. The four blank lines were still blank."
       },
       {
-        "text": "Withdraw the name request and deal because the four fields are missing",
-        "result_text": "{name} filed: ‘Cannot verify lender, principal, maturity, and collateral together.’\n\nThe inquiry and deal windows closed together. Beneath the withdrawal were no other person's name and no new file."
+        "text": "Drop the name request and close the deal window",
+        "result_text": "{name} told the officer he would not proceed, since the four terms could not be confirmed together.\n\nThat sentence stayed as the last line in the chat. No one's name and no new file came after it."
       }
     ]
   },
@@ -771,7 +771,7 @@
     "choices": [
       {
         "text": "Pay the billing office 487,300 won before midnight",
-        "result_text": "{name} verified the bill items and issuer and sent 487,300 won at 11:58. A receipt number from Changwon Sungsim Hospital remained on-screen.\n\nMeanwhile the 11:50 text from the ward went unanswered, and the night clinic's window passed. Below the receipt number, his trembling finger left smudges on the screen."
+        "result_text": "{name} checked the bill items and the hospital name and sent 487,300 won at 11:58. A receipt number from Changwon Sungsim Hospital remained on-screen.\n\nMeanwhile the 11:50 text from the ward went unanswered, and the night clinic's window passed. Below the receipt number, his trembling finger left smudges on the screen."
       },
       {
         "text": "Go to the after-hours clinic in Seoul and check in",

@@ -111,7 +111,7 @@
     "choices": [
       {
         "text": "That reward had meaning — it acknowledged me",
-        "result_text": "A life of only holding back doesn't last.\n\nThat first reward wasn't extravagance, but recognition of the self who'd come this far.\n{name} didn't regret it. Sometimes that's needed."
+        "result_text": "{name} didn't regret it. Sometimes that's needed."
       },
       {
         "text": "More than the item — the sense of achievement was real",

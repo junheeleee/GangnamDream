@@ -263,7 +263,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "그때 배운 대로 — 발 뺀다",
+        "text": "그때 배운 대로 발을 뺀다",
         "effects": {
           "intelligence": 4,
           "investment_skill": 3,
@@ -669,7 +669,7 @@
         "result_text": "답장을 보내고 잠시 폰을 들고 있었다.\n'여기 있다'는 말 하나가.\n이상하게 오늘 하루 버티게 해줬다."
       },
       {
-        "text": "답장을 안 한다 — 너무 뭉클해서",
+        "text": "답장을 안 한다. 너무 뭉클해서",
         "effects": {
           "mental": 15
         },
@@ -682,7 +682,7 @@
   {
     "id": "callback_told_sangchul_truth_echo",
     "title": "상철의 기억",
-    "description": "임상철과 세 번째 만남.\n국밥집에서 자리를 잡고 앉으니, 그가 먼저 말을 꺼냈다.\n\"지난번에 했던 얘기 — 아버지 사기 당한 거. 아직도 생각해.\"",
+    "description": "임상철과 세 번째 만남.\n국밥집에서 자리를 잡고 앉으니, 그가 먼저 말을 꺼냈다.\n\"지난번에 했던 얘기, 아버지 사기 당한 거. 아직도 생각해.\"",
     "category": "social",
     "rarity": "uncommon",
     "weight": 0.9,

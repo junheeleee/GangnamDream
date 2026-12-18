@@ -37,7 +37,7 @@
         "follow_up_event": ""
       },
       {
-        "text": "넉넉하게 바꿔둔다 — 모자라면 김이 새니까",
+        "text": "넉넉하게 바꿔 둔다. 모자라면 김이 새니까",
         "effects": {
           "mental": -4,
           "addiction_tendency": 6,
@@ -86,7 +86,7 @@
       {
         "conditions": {"min_mental": 40},
         "body_blocked_cue": "table",
-        "text": "한 게임만 더 — 끊을 타이밍은 따고 났을 때",
+        "text": "한 게임만 더 한다. 끊는 건 따고 나서다",
         "effects": {
           "mental": -10,
           "health": -4,
@@ -121,7 +121,7 @@
     "cooldown": 14,
     "choices": [
       {
-        "text": "\"이번에는 가지 않겠습니다\" — 숙박 제안을 사양한다",
+        "text": "숙박 제안을 사양한다. \"이번에는 가지 않겠습니다\"",
         "effects": {
           "mental": 10,
           "intelligence": 3,
@@ -135,7 +135,7 @@
         "follow_up_event": ""
       },
       {
-        "text": "\"가능한 날짜를 알려주세요\" — 숙박 제안에 관심을 보낸다",
+        "text": "숙박 제안에 관심을 보인다. \"가능한 날짜를 알려 주세요\"",
         "effects": {
           "mental": -6,
           "addiction_tendency": 12,
@@ -169,7 +169,7 @@
     "cooldown": 10,
     "choices": [
       {
-        "text": "오늘은 여기까지 한다 — 저게 내 미래일 수 있다",
+        "text": "오늘은 여기까지 한다. 저게 내 미래일 수 있다",
         "effects": {
           "mental": 9,
           "intelligence": 2,
@@ -183,7 +183,7 @@
         "follow_up_event": ""
       },
       {
-        "text": "남 일이다 — 나는 저렇게 안 한다",
+        "text": "남 일이다. 나는 저렇게 안 한다",
         "effects": {
           "mental": -3,
           "addiction_tendency": 6,
@@ -216,7 +216,7 @@
     "cooldown": 12,
     "choices": [
       {
-        "text": "그 감각을 일에 쓴다 — 테이블은 줄인다",
+        "text": "그 감각을 일에 쓴다. 테이블은 줄인다",
         "effects": {
           "social_skill": 2,
           "intelligence": 2,
@@ -232,14 +232,14 @@
         "follow_up_event": ""
       },
       {
-        "text": "역시 테이블이 제일 정직하다 — 더 자주 간다",
+        "text": "역시 테이블이 제일 정직하다. 더 자주 간다",
         "effects": {
           "mental": -2,
           "addiction_tendency": 10,
           "tint": -5
         },
         "flags": [],
-        "result_text": "회사보다 테이블이 편했다. 거기선 잘하면 바로 칩이 들어왔다.\n\n노력과 보상이 즉각적인 그 구조에 {name}은 점점 길들여졌다.\n\n현실은 느리고, 테이블은 빨랐다.\n그 속도 차이가, 사람을 천천히 망가뜨리는 방식이라는 걸 — 아직은 몰랐다.",
+        "result_text": "회사보다 테이블이 편했다. 거기선 잘하면 바로 칩이 들어왔다.\n\n노력과 보상이 즉각적인 그 구조에 {name}은 점점 길들여졌다.\n\n현실은 느리고, 테이블은 빨랐다.",
         "follow_up_event": ""
       }
     ]
@@ -265,7 +265,7 @@
     "cooldown": 15,
     "choices": [
       {
-        "text": "\"아저씨, 오늘은 같이 나가요\" — 함께 자리를 뜬다",
+        "text": "\"아저씨, 오늘은 같이 나가요.\" 함께 자리를 뜬다",
         "effects": {
           "mental": 8,
           "social_skill": 2,
@@ -282,7 +282,7 @@
         "follow_up_event": ""
       },
       {
-        "text": "안타깝지만 — 그래도 오늘은 경주를 본다",
+        "text": "안타깝지만, 그래도 오늘은 경주를 본다",
         "effects": {
           "money": -30000,
           "mental": -5,
@@ -315,7 +315,7 @@
     "cooldown": 10,
     "choices": [
       {
-        "text": "줄에서 빠져나온다 — 이 줄의 끝을 안다",
+        "text": "줄에서 빠져나온다. 이 줄의 끝을 안다",
         "effects": {
           "mental": 9,
           "intelligence": 2,
@@ -329,7 +329,7 @@
         "follow_up_event": ""
       },
       {
-        "text": "마지막이니까 크게 건다 — 만회의 기회",
+        "text": "마지막이니까 크게 건다. 만회할 기회다",
         "effects": {
           "money": -60000,
           "mental": -12,
