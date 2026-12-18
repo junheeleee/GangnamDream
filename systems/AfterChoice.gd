@@ -80,6 +80,7 @@ static func result_place(day: Dictionary, option: int) -> String:
 		"meal": return "family_soup_restaurant_w167" if option == 0 else HOME
 		"lift": return "seoul_subway_transfer_passage"
 		"stairs": return "subway_station_stairs"
+		"change": return "gangnam_apartment" if option == 0 else "realestate_office_night"
 	return day.bg
 
 
@@ -103,7 +104,7 @@ static func scene(week: int) -> Dictionary:
 			day.places = {0:crossing.bg, crossing.text.split("\n\n",false).size():day.bg}
 			day.text = crossing.text + "\n\n" + day.text
 	if day.is_empty(): day = VISIT.scene(week,book)
-	if day.is_empty(): day = _day(week)
+	if day.is_empty(): day = _day(week, book)
 	if day.is_empty(): day = SUNDAY.scene(week,book)
 	if day.is_empty(): day = LATE.scene(week,book)
 	if day.is_empty() or book.has(day.id): return {}
@@ -118,7 +119,7 @@ static func _crossing() -> Dictionary:
 	return {}
 
 
-static func _day(week: int) -> Dictionary:
+static func _day(week: int, book: Dictionary) -> Dictionary:
 	match week:
 		49:
 			if _vacancy():
@@ -301,7 +302,6 @@ static func _day(week: int) -> Dictionary:
 		198:
 			# Make room for the earlier suitcase and winter letter when
 			# the player has just faced a related question about housing.
-			var book: Dictionary = GameState.flags.get(BOOK,{})
 			if FIFTH._choice(book,"door",172) >= 0 and FIFTH._choice(book,"winter",143) >= 0:
 				for path in ["daeun","rent"]:
 					if SUNDAY._pick(book,VISIT.REPLY,197,path) >= 0:
@@ -310,14 +310,15 @@ static func _day(week: int) -> Dictionary:
 		203:
 			if answer("keys") >= 0:
 				return _scene("measure", ["measure", _part("keys", "measure_call", "measure_post"), "measure_end"])
-		205:
-			var call := pick("hyunsu_year5_call_father_passed") if _morning() == "pass" else pick("hyunsu_year5_call")
-			if call in [0, 1] and answer("rice") >= 0:
-				return _scene("home", ["home", "home" + str(call), "home_end"])
+		205: return _second_call(book)
 		208:
-			if answer("home") >= 0:
-				return _scene("eat", [_part("home", "eat_me", "eat_mom"), "eat_end"],
-					"gukbap_restaurant_night" if answer("home") == 0 else HOME)
+			match FIFTH._choice(book, "home", 205):
+				0:
+					var reply := _phone_reply()
+					var part := ""
+					if not reply.is_empty(): part = "eat_thanks" if reply.pick == 0 else "eat_soon"
+					return _scene("eat", ["eat_me", "eat_end", part], "gukbap_restaurant_night")
+				1: return _scene("eat", ["eat_mom"])
 		211:
 			var table := pick("arc_y5_first_table")
 			if table in [0, 1]:
@@ -335,13 +336,11 @@ static func _day(week: int) -> Dictionary:
 			if phone in [0, 1] or map in [0, 1]:
 				var part := "visitor_phone" + str(phone) if phone >= 0 else "visitor_map" + str(map)
 				return _scene("visitor", ["visitor", part, "visitor_end", _part("table", "visitor_cold", "visitor_hot")])
-		224:
-			if pick("arc_37_ending_peace") >= 0:
-				var means: bool = GameState.get_total_asset_value() >= 3000000000.0
-				return _scene("change", ["change", "change_yes" if means else "change_no", "change_end"], "gangnam_night")
+		224: return _viewing()
 		225:
-			if answer("change") >= 0:
-				return _scene("change_return", ["change_return" + str(answer("change")), "change_return"])
+			var visit := FIFTH._choice(book, "change", 224)
+			if visit >= 0:
+				return _scene("change_return", ["change_return" + str(visit), "change_return"])
 		230:
 			return _crossing()
 		232:
@@ -354,7 +353,6 @@ static func _day(week: int) -> Dictionary:
 				var key: String = OCTOBER[kind]
 				return _scene(key, [key, key + str(i), key + "_end"], "library" if key == "counter" else HOME)
 		234:
-			var book: Dictionary = GameState.flags.get(BOOK,{})
 			if FIFTH._choice(book,"place",232) >= 0:
 				return _scene("place_last", ["place_recall", "place_last"], "library")
 			if FIFTH._choice(book,VISIT.FINAL,232) >= 0 and FIFTH._choice(book,"counter",233) >= 0 \
@@ -387,6 +385,41 @@ static func _stairs() -> Dictionary:
 	parts.append(_part("lift", "stairs_elevator", "stairs_noodle"))
 	parts.append("stairs_end")
 	return _scene("stairs", parts, "seoul_subway_transfer_passage", places)
+
+
+# The phone scene can show the office, a face or a pause. Only the call
+# itself and Minjun's reply are reliable across all its opening variants.
+static func _phone_reply() -> Dictionary:
+	const LIVE := "hyunsu_year5_call"
+	const LOSS := "hyunsu_year5_call_father_passed"
+	var loss := not FILM.choice_receipt(LOSS).is_empty()
+	if loss and not FILM.choice_receipt(LIVE).is_empty(): return {}
+	var call := LATE._read(LOSS if loss else LIVE, 200, 205, 2)
+	if call < 0: return {}
+	return {"loss": loss, "pick": call}
+
+
+static func _second_call(book: Dictionary) -> Dictionary:
+	if FIFTH._choice(book, "rice", 86) != 0: return {}
+	var reply := _phone_reply()
+	if reply.is_empty(): return {}
+	var meal := FIFTH._choice(book, "terminal", 84)
+	var lunch: String = ["home_photo", "home_table"][meal] if meal >= 0 else ""
+	var opening: String = ("home_loss" if reply.loss else "home") + str(reply.pick)
+	return _scene("home", [opening, "home", lunch, "home_end"])
+
+
+# Net worth determines whether the original goal was met. Neither that
+# goal nor the current balance is a quote for the apartment downstairs.
+static func _viewing() -> Dictionary:
+	var crossing := LATE._read(LATE.CROSSING, 222, 224, 3)
+	if crossing < 0: return {}
+	var assets := "change_no"
+	if GameState.get_total_asset_value() >= GameState.GANGNAM_TARGET:
+		assets = "change_cash" if GameState.get_available_cash() >= GameState.GANGNAM_TARGET else "change_yes"
+	var reply := "change_noise" if crossing == 2 else "change_end"
+	return _scene("change", ["change", "change_office", "change_past" + str(crossing), assets, reply],
+		"realestate_office_night", {"change":"gangnam_night"})
 
 
 static func _morning() -> String:

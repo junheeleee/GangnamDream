@@ -16,6 +16,7 @@ func _ready() -> void:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
 	_train_and_bench()
 	_station()
+	_call_and_viewing()
 	_last_evening()
 	_late()
 	_saturday()
@@ -772,6 +773,77 @@ func _late_pick(week: int, branch: String, option: int) -> void:
 	_expect(AFTER.commit(week,key,option)==L.line(branch+str(option)), "answer " + branch)
 	_expect(AFTER.commit(week,key,option).is_empty(), "duplicate " + key)
 	_expect(before == [GameState.money,GameState.health,GameState.mental,GameState.get_total_asset_value()], "double settlement " + key)
+
+
+func _call_and_viewing() -> void:
+	const CALLS := ["hyunsu_year5_call", "hyunsu_year5_call_father_passed"]
+	const CROSSING := AFTER.LATE.CROSSING
+	const MONEY := ["change_no", "change_yes", "change_cash"]
+	var language := LocaleManager.language
+	for code in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(code)
+		for variant in 2:
+			for reply in 2:
+				for invitation in 2:
+					GameState.start_new_game()
+					GameState.turn = 205
+					GameState.event_log.append(_applied(CALLS[variant], 200 + variant, reply))
+					_expect(AFTER.scene(205).is_empty(), "invented market meal")
+					GameState.flags[AFTER.BOOK] = {"terminal":{"week":84,"pick":invitation}, "rice":{"week":86,"pick":0}}
+					var intro := ("home_loss" if variant else "home") + str(reply)
+					var remembered := "home_table" if invitation else "home_photo"
+					var call := AFTER.scene(205)
+					_expect(call.get("text") == AFTER._words([intro,"home",remembered,"home_end"]), "call context "+code)
+					_expect(AFTER.commit(205,"home",invitation) == AFTER.text("home_"+str(invitation)), "call result")
+					GameState.flags[AFTER.BOOK] = JSON.parse_string(JSON.stringify(GameState.flags[AFTER.BOOK]))
+					GameState.turn = 208
+					var meal := AFTER.scene(208)
+					if invitation == 1:
+						_expect(meal.get("text") == AFTER.text("eat_mom") and meal.bg == AFTER.HOME, "remote dinner "+code)
+					else:
+						var echo := "eat_soon" if reply else "eat_thanks"
+						_expect(meal.get("text") == AFTER._words(["eat_me","eat_end",echo]) and meal.bg == "gukbap_restaurant_night", "soup "+code)
+					AFTER.commit(208,"eat",0)
+					_expect(AFTER.scene(208).is_empty(), "dinner twice")
+		for crossing in 3:
+			for funds in 3:
+				GameState.start_new_game()
+				GameState.turn = 224
+				GameState.event_log.append(_applied(CROSSING,222,crossing))
+				GameState.housing = "oneroom"
+				GameState.money = GameState.GANGNAM_TARGET
+				if funds != 2: GameState.money -= GameState.housing_deposit("oneroom")
+				if funds == 0: GameState.money -= 1
+				var before: float = GameState.money
+				var offer := AFTER.scene(224)
+				var final_line := "change_noise" if crossing == 2 else "change_end"
+				_expect(offer.get("text") == AFTER._words(["change","change_office","change_past"+str(crossing),MONEY[funds],final_line]), "asset boundary "+code)
+				_expect(offer.bg == "realestate_office_night" and offer.places.get(0) == "gangnam_night" and offer.places.get(2) == offer.bg, "agent location")
+				var option := (funds + crossing) % 2
+				_expect(AFTER.result_place(offer,option) == ("realestate_office_night" if option else "gangnam_apartment"), "visit location")
+				_expect(AFTER.commit(224,"change",option) == AFTER.text("change_"+str(option)), "visit result")
+				GameState.turn = 225
+				var page := AFTER.scene(225)
+				_expect(page.get("text") == AFTER._words(["change_return"+str(option),"change_return"]), "visit recall")
+				_expect(AFTER.commit(225,"change_return",option) == AFTER.text("change_return_"+str(option)), "window")
+				_expect(GameState.money == before, "listed home changed balance")
+	LocaleManager.set_language(language)
+	GameState.start_new_game()
+	GameState.turn = 205
+	GameState.flags[AFTER.BOOK] = {"rice":{"week":86,"pick":0}}
+	GameState.event_log.append(_applied(CALLS[0],200,0))
+	_expect(AFTER.scene(205).get("text") == AFTER._words(["home0","home","home_end"]), "old meal without terminal")
+	GameState.event_log.append(_applied(CALLS[1],201,0))
+	_expect(AFTER.scene(205).is_empty(), "two calls")
+	GameState.turn = 208
+	GameState.flags[AFTER.BOOK] = {"home":{"week":205,"pick":0}}
+	_expect(AFTER.scene(208).get("text") == AFTER._words(["eat_me","eat_end"]), "old invitation without reply")
+	GameState.turn = 224
+	GameState.event_log.append(_applied(CROSSING,225,0))
+	_expect(AFTER.scene(224).is_empty(), "future crossing")
+	GameState.turn = 225
+	GameState.flags[AFTER.BOOK] = {"change":{"week":224,"pick":-1}}
+	_expect(AFTER.scene(225).is_empty(), "corrupt apartment record")
 
 
 func _station() -> void:

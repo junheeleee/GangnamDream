@@ -2828,81 +2828,123 @@
     "zh-TW": "他把紙折兩下做成走廊，把貼在洗衣粉盒上的優惠券當成床塞進去。眼看能進，卻在第二個拐角卡住了。只要把優惠券的邊折一點就進得去。\n\n兩人鼻子都快貼到圖紙上了，旁邊有人冒出一句：「買組裝的不就行了。」被子的主人使出全身力氣把紙展開。笑意止不住，Minjun說話的聲音也跟著發顫。"
   },
   "home": {
-    "ko": "현수와 오래간만에 화상 통화를 한 뒤로 형광등 두 줄이 어른거렸다. 사무실에 앉아 있는 현수 뒤쪽에 불이 켜져 있던 모양까지 선명했다. 현수는 배경에 내가 모르는 물건이 많이 생겼다.",
-    "en": "After his first video call with Hyunsu in a long while, two strips of fluorescent light kept swimming in his eyes. He could still see clearly how the lights had been on behind Hyunsu at his office desk. Hyunsu's background had filled up with things Minjun didn't recognize.",
-    "ja": "久しぶりにヒョンスとビデオ通話をしてから、蛍光灯の二本の線が目の前にちらついた。オフィスに座っているヒョンスの後ろで明かりがついていた様子まで、はっきり覚えていた。ヒョンスの背景には、僕の知らない物がたくさん増えていた。",
-    "zh-CN": "和Hyunsu久违地视频通话之后，两道日光灯管的光一直在眼前晃。坐在办公室里的Hyunsu身后亮着灯的样子，他都记得清清楚楚。Hyunsu的背景里，多了好多他不认识的东西。",
-    "zh-TW": "和Hyunsu久違地視訊通話之後，兩道日光燈管的光一直在眼前晃。坐在辦公室裡的Hyunsu身後亮著燈的樣子，他都記得清清楚楚。Hyunsu的背景裡，多了好多他不認識的東西。"
+    "ko": "이번에도 현수가 먼저 전화를 걸었다. 받자마자 나물 얘기부터 꺼냈다. “형, 우리 엄마가 해 준 나물 기억나요? 그게 무슨 나물이었죠?”\n\n“콩나물.” “그거 말고요.”",
+    "en": "This time Hyunsu called with a question. “Remember those greens my mom made us? What were they called?”\n\n“Bean sprouts.” “The other ones.”",
+    "ja": "今度はヒョンスが電話をかけてきて、いきなり聞いた。「兄さん、うちの母が作ったナムル、覚えてます？ あれ、何のナムルでしたっけ」\n\n「もやし」「それ以外で」",
+    "zh-CN": "这回Hyunsu打来电话，张口就问：“哥，还记得我妈给咱俩做的凉拌菜吗？那菜叫什么来着？”\n\n“豆芽。”“除了豆芽呢？”",
+    "zh-TW": "這回Hyunsu打來電話，劈頭就問：「哥，還記得我媽做給我們吃的涼拌菜嗎？那道菜叫什麼來著？」\n\n「豆芽。」「除了豆芽呢？」"
   },
   "home0": {
-    "ko": "덕분에 버텼다고 말할 때 민준은 진심이었다. 현수도 그 말을 믿는 것 같았다. 통화를 끊고 나니까 어떤 날에 무슨 덕을 봤는지도 얘기해 줄 걸 싶었다.",
-    "en": "When Minjun said he'd gotten through thanks to Hyunsu, he meant it. Hyunsu seemed to believe him. After they hung up, he wished he'd also said which days, and what exactly he'd been thankful for.",
-    "ja": "おかげで持ちこたえたと言ったとき、ミンジュンは本気だった。ヒョンスもその言葉を信じているようだった。電話を切ってから、どんな日に何のおかげだったのかも話せばよかったと思った。",
-    "zh-CN": "说多亏了他才撑下来的时候，Minjun是真心的。Hyunsu好像也信了。挂了电话，他才想到，该把哪天、托了什么福也说出来的。",
-    "zh-TW": "說多虧了他才撐下來的時候，Minjun是真心的。Hyunsu好像也信了。掛了電話，他才想到，該把哪天、託了什麼福也說出來的。"
+    "ko": "영상통화를 끊고 나서야 현수한테 하고 싶었던 말이 생각났다. 네 덕분에 버텼다고만 하니까 또 자기가 뭘 했냐고 하지.\n\n새벽에 주방 불이 켜져 있으면 반가웠어. 물 마시러 나왔다고 하고 너랑 좀 앉아 있을 수 있잖아.",
+    "en": "Only after the video call did Minjun think of what he’d meant to tell Hyunsu. No wonder Hyunsu had brushed it off. He hadn’t told him how he’d helped.\n\n“I was always glad to see the kitchen light on that late. I could say I’d come out for water and sit with you for a bit.”",
+    "ja": "ビデオ通話を切ってから、ヒョンスに言いたかったことを思い出した。おまえのおかげで頑張れた、としか言わなかった。そりゃ、自分は何もしてないって言うよな。\n\n「夜中に台所の明かりがついてるとうれしかった。水を飲みに来たって言えば、ちょっとおまえと座ってられるだろ」",
+    "zh-CN": "挂了视频，Minjun才想起自己原本想跟Hyunsu说什么。光说多亏了他才撑下来，也难怪他要说自己什么都没做。\n\n“半夜看见厨房亮着灯，我就挺高兴的。说是出来喝口水，就能跟你坐一会儿了。”",
+    "zh-TW": "掛掉視訊後，Minjun才想起自己本來想跟Hyunsu說什麼。只說多虧了他才撐下來，難怪他會說自己什麼也沒做。\n\n「半夜看到廚房的燈還亮著，我就很高興。說是出來喝口水，就能跟你坐一會兒了。」"
   },
   "home1": {
-    "ko": "좋은 소식 있을 거라고 해 놓은 게 마음에 걸렸다. 그 말만 들으면 누구라도 곧 내가 엄청난 걸 이루게 될 것처럼 들렸을 거다. 그 목소리를 가장 오래 믿은 건 아마 나였다.",
-    "en": "It bothered him that he'd said there'd be good news. Anyone hearing only that would think he was about to pull off something huge. The person who had believed that voice the longest was probably him.",
-    "ja": "いい知らせがあると言っておいたのが気になった。それだけ聞けば、誰だって僕がもうすぐすごいことを成し遂げるように聞こえただろう。その声をいちばん長く信じていたのは、たぶん僕だった。",
-    "zh-CN": "说了会有好消息，这让他心里不踏实。光听这一句，谁都会以为他马上要干成什么大事。最久地相信那个声音的，大概是他自己。",
-    "zh-TW": "說了會有好訊息，這讓他心裡不踏實。光聽這一句，誰都會以為他馬上要幹成什麼大事。最久地相信那個聲音的，大概是他自己。"
+    "ko": "영상통화로 현수한테 곧 좋은 소식이 있을 거라고 했다. 현수가 뭘 기대하는지는 묻지 못했다.\n\n다시 현수 이름이 화면에 뜨자 민준은 저도 모르게 “아직인데” 하고 중얼거렸다.",
+    "en": "On their video call Minjun had promised Hyunsu good news soon. He’d hung up without asking what Hyunsu was hoping to hear.\n\nWhen Hyunsu’s name lit up the screen again, Minjun caught himself muttering, “Not yet.”",
+    "ja": "ビデオ通話でヒョンスに、もうすぐいい知らせがあると言った。何を期待してるのかも聞かずに切ってしまった。\n\nまた画面にヒョンスの名前が出て、ミンジュンは思わず「まだだよ」とつぶやいた。",
+    "zh-CN": "视频里，Minjun跟Hyunsu说很快就有好消息了。连Hyunsu盼的是什么都没问，他就挂了。\n\n屏幕上又跳出Hyunsu的名字，Minjun下意识地嘀咕了一句：“还没呢。”",
+    "zh-TW": "視訊時，Minjun跟Hyunsu說很快就會有好消息。連Hyunsu盼的是什麼都沒問，他就掛了。\n\n螢幕上又跳出Hyunsu的名字，Minjun不由得嘀咕了一句：「還沒啦。」"
+  },
+  "home_loss0": {
+    "ko": "아버지를 보내고 현수와 영상통화를 하던 날, 고맙다는 말을 하려는데 목이 잠겼다. 민준은 괜히 휴대폰을 멀찍이 들었다.\n\n네 덕분에 버텼다는 말에 현수는 형이 다 한 거라고 했다. 민준은 그 대목만 생각하면 지금도 고개를 저었다.",
+    "en": "On the video call after his father died, Minjun’s voice had caught as he tried to thank Hyunsu. He’d held the phone a little farther away.\n\nHe’d told Hyunsu that he’d got through it thanks to him. Hyunsu had said he’d done it all himself. Minjun still shook his head at that part.",
+    "ja": "父を見送ったあと、ヒョンスとビデオ通話をした。礼を言おうとしたら声が詰まって、ミンジュンはついスマホを顔から遠ざけた。\n\nおまえのおかげでやってこられた、と言ったら、兄さんが自分でやったんですよ、と返ってきた。そこを思い出すたびに、今でも首を横に振ってしまう。",
+    "zh-CN": "父亲走后，有一回跟Hyunsu视频，Minjun想道声谢，一开口就哽住了。他下意识地把手机拿远了些。\n\n他说多亏了Hyunsu才撑下来，Hyunsu却说全靠他自己。每次想起这句，Minjun还是忍不住摇头。",
+    "zh-TW": "父親走後，有一次跟Hyunsu視訊，Minjun想道聲謝，一開口就哽住了。他下意識地把手機拿遠了點。\n\n他說多虧了Hyunsu才撐下來，Hyunsu卻說全靠他自己。每次想到這句，Minjun還是忍不住搖頭。"
+  },
+  "home_loss1": {
+    "ko": "현수한테 영상통화로 곧 좋은 소식이 있을 거라고 했다. 끊고 나서도 아버지한테 똑같은 말을 해 드리고 싶어 한참 휴대폰을 들고 있었다.",
+    "en": "On their video call Minjun had told Hyunsu he’d have good news soon. He’d held on to the phone long after they hung up, wishing he could tell his father the same thing.",
+    "ja": "ビデオ通話でヒョンスに、もうすぐいい知らせがあると言った。亡くなった父にも同じことを言いたくて、切ったあともしばらくスマホを握っていた。",
+    "zh-CN": "视频里，Minjun跟Hyunsu说很快就有好消息了。他多想也跟过世的父亲说一遍。挂了电话，手机还握在手里，久久没放下。",
+    "zh-TW": "視訊時，Minjun跟Hyunsu說很快就會有好消息了。他好想也跟過世的父親說一遍。掛斷之後，手機還握在手裡，久久沒放下。"
+  },
+  "home_photo": {
+    "ko": "“너 그날 사진 찍었잖아. 거기 안 나와?” “형, 이름을 어디에 써 놨는지 기억 안 나세요? 통 밑바닥이요.”",
+    "en": "“Didn’t you take a picture that day? Can’t you see the labels?” “Remember where Mom stuck them? On the bottom of the containers.”",
+    "ja": "「あの日、写真撮っただろ。写ってないのか？」「母がどこに名前を書いたか忘れました？ 容器の底ですよ」",
+    "zh-CN": "“你那天不是拍了照吗？没拍到标签？”“哥，你忘了我妈把名字贴在哪儿了？盒子底下啊。”",
+    "zh-TW": "「你那天不是拍了照嗎？沒拍到標籤？」「哥，你忘了我媽把名字貼在哪裡了？盒子底下啊。」"
+  },
+  "home_table": {
+    "ko": "“너랑 뚜껑에 덜어 먹은 건 생각나는데.” “그 뚜껑에다 이름을 써 주시지. 왜 하필 통 밑에다 쓰셨을까요?”",
+    "en": "“I remember we used the lids for plates.” “I wish Mom had written the names on the lids. Why put them on the bottom of the containers?”",
+    "ja": "「ふたに取り分けて食べたのは覚えてるんだけどな」「そのふたに名前を書いてくれたらよかったのに。なんでわざわざ容器の底に書いたんでしょうね」",
+    "zh-CN": "“我就记得咱俩拿盒盖当盘子使了。”“我妈要是把名字写在盖上多好，怎么偏偏写在盒底呢？”",
+    "zh-TW": "「我只記得我們拿盒蓋當盤子用。」「我媽把名字寫在蓋子上多好，怎麼偏偏寫在盒底呢？」"
   },
   "home_end": {
-    "ko": "현수에게서 전화가 한 번 더 왔다. 이번엔 사무실 밖이었다. “형, 전에 엄마가 준 반찬 기억나요?”\n\n민준은 기억나는 대로 말했다. 콩나물. 나물 두 가지. 나머지는 이름표를 보고도 또 잊어버렸다. 현수도 똑같다고 했다. 그날 자기는 집에서 뭘 챙겨 올지 몰라서 엄마가 꺼내 준 대로 다 담았다고.\n\n“우리 엄마가 자꾸 그 형은 요새도 밥을 못 먹고 다니냐고 물어봐요.”\n\n민준은 웃으면서 요새는 잘 먹는다고 했다. “아니. 그게 아니라. 제가 그때 형 밥 좀 챙겨 줘야 된다고 하고 들고 왔거든요.”\n\n현수가 걸음을 멈췄다. 길가에서 전단지를 나눠 주는 사람이 말을 거는 소리가 났다. 네. 한 장 주세요. 잘 접어서 가방에 넣는 데까지 들렸다.\n\n“엄마한테 저 주려고 해 달라고 그러면 또 올라가서 뭘 그렇게 못 먹고 사느냐고 걱정하잖아요.”\n\n그제야 그날 이쪽으로 전화기를 바꿔 줬을 때 어머니가 왜 같이 밥 먹으라 하셨는지 알 것 같았다. 우리가 둘이 번갈아 핑계가 돼 드렸구나. 민준은 현수한테 전단지에 적힌 가게가 어디냐고 물었다.\n\n“여기 처음 온 사람만 하나 더 주는 집이요.” “너 처음 가냐?” “아니요.”",
-    "en": "Hyunsu called once more. This time he was outside the office. \"Hyung, remember the side dishes my mom gave us that time?\"\n\nMinjun said what he remembered. Bean sprouts. Two kinds of namul. The rest he'd forgotten again even after reading the labels. Hyunsu said same here. That day he hadn't known what to bring from home, so he'd packed whatever his mom handed him.\n\n\"My mom keeps asking if that hyung still isn't eating properly.\"\n\nMinjun laughed and said he ate fine these days. \"No, that's not it. I told her back then I had to make sure you got fed, and that's why I brought it all up.\"\n\nHyunsu stopped walking. Someone on the street handing out flyers spoke to him. Yes, I'll take one. Minjun could hear him fold it neatly and put it in his bag.\n\n\"If I asked Mom to make stuff for me, she'd worry about why I can't feed myself up there.\"\n\nOnly then did Minjun understand why, when Hyunsu passed him the phone that day, his mother had told them to eat together. The two of them had taken turns being each other's excuse. Minjun asked where the place on the flyer was.\n\n\"It's the one that gives you an extra if it's your first time.\" \"Is it your first time?\" \"No.\"",
-    "ja": "ヒョンスからもう一度電話が来た。今度はオフィスの外だった。「ヒョン、前に母さんがくれたおかず、覚えてます？」\n\nミンジュンは覚えているとおりに言った。豆もやし。ナムル二種類。残りはラベルを見ても、また忘れてしまった。ヒョンスも同じだと言った。あの日、家から何を持ってくればいいかわからなくて、母が出してくれたものを全部詰めたのだと。\n\n「うちの母さんが、あのヒョンは最近もちゃんとご飯食べてないのかって、しょっちゅう訊くんですよ」\n\nミンジュンは笑って、最近はちゃんと食べていると言った。「いや、そうじゃなくて。俺、あのとき、ヒョンにご飯食べさせなきゃいけないって言って持ってきたんです」\n\nヒョンスが足を止めた。道端でチラシを配っている人が声をかける音がした。はい、一枚ください。きちんと畳んで鞄に入れるところまで聞こえた。\n\n「母さんに、俺が食べたいから作ってって言ったら、また、上京して何をそんなに食べられずに暮らしてるのかって心配するじゃないですか」\n\nそれでやっと、あの日こちらに電話を代わったとき、母親がなぜ一緒にご飯を食べなさいと言ったのかわかった気がした。僕たちは、二人で代わる代わる言い訳になってあげていたのか。ミンジュンはヒョンスに、チラシに書いてある店はどこかと訊いた。\n\n「ここに初めて来た人にだけ、一つおまけしてくれる店です」「お前、初めて行くの？」「いいえ」",
-    "zh-CN": "Hyunsu又打来一次电话。这次是在办公室外面。“哥，还记得上次我妈给的小菜吗？”\n\nMinjun照记得的说了：豆芽，两种凉拌菜。剩下的看了标签也又忘了。Hyunsu说他也一样。那天他不知道该从家里带什么，妈妈拿出什么他就装了什么。\n\n“我妈老问，那个哥最近是不是还吃不上饭。”\n\nMinjun笑着说最近吃得挺好。“不是，不是那个意思。我那时候是说要照顾哥吃饭，才带过来的。”\n\nHyunsu停下了脚步。路边有人在发传单，跟他搭话。好，给我一张。连他把传单仔细折好放进包里的声音都听得见。\n\n“要是跟我妈说是我自己想吃让她做，她又要担心，我上首尔怎么连饭都吃不好。”\n\n这时他才好像明白，那天电话转到他这边时，Hyunsu的妈妈为什么叫他们一起吃饭。原来他们两个轮流给彼此当了借口。Minjun问Hyunsu，传单上那家店在哪儿。\n\n“就是第一次来的人能多送一份的那家。”“你第一次去？”“不是。”",
-    "zh-TW": "Hyunsu又打來一次電話。這次是在辦公室外面。「哥，還記得上次我媽給的小菜嗎？」\n\nMinjun照記得的說了：豆芽，兩種涼拌菜。剩下的看了標籤也又忘了。Hyunsu說他也一樣。那天他不知道該從家裡帶什麼，媽媽拿出什麼他就裝了什麼。\n\n「我媽老問，那個哥最近是不是還吃不上飯。」\n\nMinjun笑著說最近吃得挺好。「不是，不是那個意思。我那時候是說要照顧哥吃飯，才帶過來的。」\n\nHyunsu停下了腳步。路邊有人在發傳單，跟他搭話。好，給我一張。連他把傳單仔細摺好放進包裡的聲音都聽得見。\n\n「要是跟我媽說是我自己想吃讓她做，她又要擔心，我上首爾怎麼連飯都吃不好。」\n\n這時他才好像明白，那天電話轉到他這邊時，Hyunsu的媽媽為什麼叫他們一起吃飯。原來他們兩個輪流給彼此當了藉口。Minjun問Hyunsu，傳單上那家店在哪兒。\n\n「就是第一次來的人能多送一份的那家。」「你第一次去？」「不是。」"
+    "ko": "“어머니한테 여쭤봐.” “그럼 또 해 주신다니까요. 형이 먹고 싶어 한다고 지난번에도 한가득 얻어 왔는데.”\n\n“내가 언제 해 달랬냐?” “제가 먹고 싶다고 하면 밥도 못 챙겨 먹냐고 걱정하시잖아요.”\n\n“야, 다음에 전도 좀 먹고 싶다고 해.” 현수가 웃다가 “네, 한 장만 주세요” 했다.\n\n“무슨 전을 한 장만 먹어?” “아뇨, 전단지요. 형, 여기 국밥집인데 둘이 가서 같은 거 시키면 한 그릇 값만 받는대요. 한 명은 처음 오는 손님이어야 된대요.”\n\n현수가 전단지 사진을 보내왔다. “넌 가 봤어?” “어제도 갔죠.”",
+    "en": "“Ask your mom.” “Then she’ll make more. Last time I told her you wanted some and she packed me a whole bag.”\n\n“When did I ask for them?” “If I say I miss her cooking, she worries I’m skipping meals.”\n\n“Well, tell her I miss her jeon too.” Hyunsu laughed. Then he said, “Sure, I’ll take one.”\n\n“Since when do you stop at one pancake?” “No, a flyer! There’s a soup place here. Order two bowls of the same soup and you only pay for one. One of us has to be a new customer.”\n\nHyunsu sent a photo of the flyer. “Have you been?” “I was there yesterday.”",
+    "ja": "「お母さんに聞けよ」「聞いたらまた作ってくれるんですよ。前も兄さんが食べたがってるって言って、袋いっぱいもらってきたのに」\n\n「俺、いつ頼んだ？」「僕が食べたいって言ったら、ちゃんとご飯食べてないのかって心配するじゃないですか」\n\n「じゃあ今度はチヂミも食べたいって言っとけ」ヒョンスは笑って、それから「はい、一枚ください」と言った。\n\n「チヂミ一枚で足りるのか？」「違いますよ、チラシです。ここのクッパ屋、二人で同じものを頼めば一杯分でいいんですって。一人は初めての客じゃないとだめみたいですけど」\n\nヒョンスがチラシの写真を送ってきた。「おまえは行ったことあるのか？」「昨日も行きました」",
+    "zh-CN": "“问问你妈呗。”“一问她又要做。上回我说哥想吃，她就给我装了满满一袋。”\n\n“我什么时候说要吃了？”“我要说是我想吃，她又该担心我不好好吃饭了。”\n\n“那下回跟她说，我还想吃煎饼。”Hyunsu笑了，接着说了句：“好，给我一张吧。”\n\n“一张煎饼哪够你吃？”“不是，传单！这家汤饭店，两个人点一样的只收一碗的钱，不过得有一个是第一次来。”\n\nHyunsu发来传单的照片。“你去过吗？”“昨天还去了呢。”",
+    "zh-TW": "「問你媽啊。」「一問她又要做。上次我說哥想吃，她就給我裝了滿滿一袋。」\n\n「我什麼時候說想吃了？」「我要是說我想吃，她又要擔心我沒好好吃飯了。」\n\n「那下次跟她說，我還想吃煎餅。」Hyunsu笑了，接著說了句：「好，給我一張吧。」\n\n「一張煎餅哪夠你吃？」「不是，是傳單！這家湯飯店兩個人點一樣的只收一碗的錢，不過得有一個是第一次來。」\n\nHyunsu傳來傳單的照片。「你去過嗎？」「昨天還去了呢。」"
   },
   "home_a": {
-    "ko": "나도 그 가게는 처음이라고 말한다",
-    "en": "Tell him it's your first time at that place too.",
-    "ja": "自分もその店は初めてだと言う",
-    "zh-CN": "说自己也是第一次去那家店",
-    "zh-TW": "說自己也是第一次去那家店"
+    "ko": "나는 처음이라며 같이 가자고 한다",
+    "en": "Tell him you’ve never been and suggest going together.",
+    "ja": "自分は初めてだから一緒に行こうと誘う",
+    "zh-CN": "说自己没去过，约他一起去",
+    "zh-TW": "說自己沒去過，約他一起去"
   },
   "home_b": {
-    "ko": "한 번 더 얻어먹을 핑계가 필요하냐고 묻는다",
-    "en": "Ask if he needs another excuse to get treated.",
-    "ja": "もう一回おごってもらう口実が要るのかと訊く",
-    "zh-CN": "问他是不是还需要一个再让人请客的借口",
-    "zh-TW": "問他是不是還需要一個再讓人請客的藉口"
+    "ko": "어머니도 거기 가 보셨냐고 묻는다",
+    "en": "Ask if his mother has ever been there.",
+    "ja": "お母さんもそこに行ったことがあるか聞く",
+    "zh-CN": "问他妈妈去过那家店没有",
+    "zh-TW": "問他媽媽有沒有去過那家店"
   },
   "home_0": {
-    "ko": "“맞아. 형은 처음이네.” 전화기 건너에서 전단지 펼치는 소리가 났다. “이달 안에 와야 돼요. 형 언제 시간 나요?”\n\n미리 사 두면 안 되느냐는 말이 나오려다 쏙 들어갔다. 민준은 날짜 두 개를 불렀다. 이번에는 둘 중 하루로 정하고 나서 전화를 끊었다.",
-    "en": "\"Right. It's your first time, hyung.\" On the other end, he heard the flyer unfold. \"We have to go before the end of the month. When are you free?\"\n\nCouldn't they just buy it ahead of time? The words came up and went right back down. Minjun named two dates. This time they settled on one of them before hanging up.",
-    "ja": "「そうだ。ヒョンは初めてですね」電話の向こうで、チラシを広げる音がした。「今月中に行かないと。ヒョン、いつ時間あります？」\n\n先に買っておけばいいじゃないかと言いかけて、引っ込めた。ミンジュンは日付を二つ挙げた。今度は、そのどちらかに決めてから電話を切った。",
-    "zh-CN": "“对哦。哥是第一次。”电话那头传来展开传单的声音。“得这个月内去。哥什么时候有空？”\n\n提前买好不就行了吗——这话到了嘴边又咽了回去。Minjun报了两个日子。这一次，两人定下其中一天才挂了电话。",
-    "zh-TW": "「對哦。哥是第一次。」電話那頭傳來展開傳單的聲音。「得這個月內去。哥什麼時候有空？」\n\n提前買好不就行了嗎——這話到了嘴邊又咽了回去。Minjun報了兩個日子。這一次，兩人定下其中一天才掛了電話。"
+    "ko": "“형, 잠깐만요.” 바스락거리던 소리가 멎었다. “밑에 작게 써 있네요. 평일 저녁만 된대요. 언제 돼요?”\n\n민준이 날짜를 두 개 불렀다. 현수가 둘 중 빠른 날을 골랐다. 잊어버릴까 봐 둘 다 전화를 끊기 전에 달력에 적었다.",
+    "en": "“Hang on.” The rustling stopped. “The fine print says weeknights only. When are you free?”\n\nMinjun suggested two dates. Hyunsu picked the earlier one. They both marked their calendars before hanging up, just in case.",
+    "ja": "「兄さん、ちょっと待って」紙の音がやんだ。「小さい字で平日の夜限定って書いてあります。いつなら空いてます？」\n\nミンジュンが候補を二つ挙げると、ヒョンスは早いほうを選んだ。忘れないよう、二人とも電話を切る前にカレンダーに書き込んだ。",
+    "zh-CN": "“哥，等一下。”纸张的沙沙声停了。“小字写着只限周一到周五晚上。你哪天有空？”\n\nMinjun报了两个日子，Hyunsu挑了早的那个。怕忘了，两人挂电话前都记在了日历上。",
+    "zh-TW": "「哥，等一下。」紙張的沙沙聲停了。「小字寫著只限週一到週五晚上。你哪天有空？」\n\nMinjun說了兩個日期，Hyunsu挑了早的那天。怕自己忘了，兩人掛電話前都記在行事曆上。"
   },
   "home_1": {
-    "ko": "“엄마요. 올라오신대요. 이번엔 제가 좀 사 드리고 싶어서.”\n\n민준은 괜히 아는 척하지 않길 잘했다고 생각했다. 현수는 버스를 몇 번 갈아타야 하는지 묻고, 그럼 역에서 만나 같이 걸어가는 게 낫겠다고 했다. 하나 더 주는 집을 찾은 건 자기가 먹을 만큼을 공짜로 받고 싶어서였다.",
-    "en": "\"My mom. She's coming up. This time I want to treat her.\"\n\nMinjun was glad he hadn't pretended to know. Hyunsu asked how many buses she'd have to change, then said it'd be better to meet at the station and walk over together. He'd found the place with the free extra because he wanted his own share for free.",
-    "ja": "「母さんです。上京してくるって。今度は俺がちょっとごちそうしたくて」\n\nミンジュンは、知ったかぶりをしなくてよかったと思った。ヒョンスは、バスを何回乗り換えればいいか訊いて、それなら駅で会って一緒に歩いていくほうがいいと言った。おまけしてくれる店を探したのは、自分の食べる分をただでもらいたかったからだった。",
-    "zh-CN": "“是我妈。她要上首尔来。这次我想请她吃顿饭。”\n\nMinjun庆幸自己没有自作聪明。Hyunsu问要换几趟车，又说那还是在车站碰头一起走过去好。找那家多送一份的店，是想把自己那份白吃回来。",
-    "zh-TW": "「是我媽。她要上首爾來。這次我想請她吃頓飯。」\n\nMinjun慶幸自己沒有自作聰明。Hyunsu問要換幾趟車，又說那還是在車站碰頭一起走過去好。找那家多送一份的店，是想把自己那份白吃回來。"
+    "ko": "“엄마요? 서울 올라오시면 맨날 저 밥해 주시고 그냥 내려가시는데.”\n\n잠시 뒤 현수가 물었다. “형, 역에서 바로 여기로 모시고 오면 되겠죠? 집에 먼저 가면 또 냉장고부터 열어 보실 텐데.”\n\n“그럼 가방은 네가 들어 드려. 냉장고에 넣을 거 다 거기 있잖아.”",
+    "en": "“Mom? Whenever she comes to Seoul, she spends the whole visit cooking for me.”\n\nAfter a pause Hyunsu asked, “What if I bring her straight here from the station? If we go home first, she’ll head right for the fridge.”\n\n“Then carry her bag for her. Everything that’s going in the fridge will be in there.”",
+    "ja": "「母ですか？ ソウルに来ても、いつも僕のご飯を作ってそのまま帰っちゃうんですよ」\n\nしばらくしてヒョンスが言った。「駅からまっすぐここに連れてくればいいですよね？ 先にうちに寄ったら、また真っ先に冷蔵庫を開けるだろうし」\n\n「じゃあ、かばんはおまえが持ってやれよ。冷蔵庫に入れるもんはみんなその中だろ」",
+    "zh-CN": "“我妈？她每次来首尔，光顾着给我做饭，做完就回去了。”\n\n过了一会儿，Hyunsu问：“哥，我从车站直接带她过来行吧？要是先回家，她肯定又直奔冰箱去了。”\n\n“那你可得帮她拎包。要往冰箱里放的东西，全在那里面呢。”",
+    "zh-TW": "「我媽？她每次來首爾都忙著替我煮飯，煮完就回去了。」\n\n過了一會兒，Hyunsu問：「哥，我從車站直接帶她過來就好了吧？要是先回家，她一定又直奔冰箱去了。」\n\n「那你可得幫她提袋子。冰箱裡要放的東西，都在那裡頭呢。」"
   },
   "eat_me": {
-    "ko": "약속한 날, 현수는 전단지를 반듯하게 펴서 지갑에 끼워 왔다. 주인은 뭘 고르든 같은 걸 한 개 더 주겠다고 했다. 둘은 메뉴판 세 쪽을 쉬지 않고 왔다 갔다 했다. 서로 다른 걸 먹고 싶었다.\n\n결국 시킨 건 둘 중 어느 쪽도 처음에 고르지 않았던 거였다. 정식을 하나씩 앞에 놓자 현수가 제일 먼저 젓가락으로 고기 한 점을 이쪽으로 넘겼다. 민준은 옆에 있던 나물을 현수 쪽으로 밀었다.\n\n반찬을 놓을 작은 접시를 달라고 했다. 식당 아주머니가 접시 대신 나물을 한 대접 더 가져다줬다. 그날 저녁에는 둘 다 그걸 남기지 않으려고 밥까지 한 번 더 먹었다.",
-    "en": "On the day, Hyunsu came with the flyer smoothed flat and tucked into his wallet. The owner said whatever they chose, they'd get one more of the same. The two of them flipped back and forth through three pages of menu without stopping. They each wanted something different.\n\nWhat they finally ordered was something neither had picked at first. Once the set meals were in front of them, Hyunsu was the first to pass a piece of meat over with his chopsticks. Minjun pushed the namul beside him toward Hyunsu.\n\nThey asked for a small plate for the side dishes. Instead of a plate, the woman who worked there brought another whole bowl of namul. That evening, determined not to leave any, they both had a second bowl of rice.",
-    "ja": "約束の日、ヒョンスはチラシをきちんと伸ばして財布に挟んできた。店主は、何を選んでも同じものをもう一つつけると言った。二人はメニューの三ページを休みなく行ったり来たりした。お互い別のものが食べたかった。\n\n結局頼んだのは、二人とも最初には選ばなかったものだった。定食をそれぞれ前に置くと、ヒョンスが真っ先に箸で肉を一切れこちらへ移した。ミンジュンは横にあったナムルをヒョンスのほうへ押しやった。\n\nおかずを載せる小皿をくださいと言った。食堂のおばさんは小皿の代わりに、ナムルをもう一鉢持ってきてくれた。その夜、二人ともそれを残すまいと、ご飯までおかわりした。",
-    "zh-CN": "约好的那天，Hyunsu把传单抚平了夹在钱包里带来。老板说，不管点什么，都再送一份一样的。两人把三页菜单来回翻个不停。各自想吃的都不一样。\n\n最后点的，是两人一开始都没挑的那样。两份套餐摆上桌，Hyunsu头一个用筷子把一块肉夹到他这边。Minjun把手边的凉拌菜推向Hyunsu。\n\n他们要一个放小菜的小碟子。店里的阿姨没拿碟子，又端来满满一碗凉拌菜。那天晚上，两人为了不剩下，连饭都多添了一碗。",
-    "zh-TW": "約好的那天，Hyunsu把傳單撫平了夾在錢包裡帶來。老闆說，不管點什麼，都再送一份一樣的。兩人把三頁選單來回翻個不停。各自想吃的都不一樣。\n\n最後點的，是兩人一開始都沒挑的那樣。兩份套餐擺上桌，Hyunsu頭一個用筷子把一塊肉夾到他這邊。Minjun把手邊的涼拌菜推向Hyunsu。\n\n他們要一個放小菜的小碟子。店裡的阿姨沒拿碟子，又端來滿滿一碗涼拌菜。那天晚上，兩人為了不剩下，連飯都多添了一碗。"
+    "ko": "현수는 전단지를 계산대에 내밀면서 민준을 가리켰다. “이 형이 처음이에요.”\n\n“형, 순대 먹죠?” “국물은 좋아하는데 순대는 좀.” “그럼 순대는 저 주시고 형은 제 고기 드세요.”\n\n둘이 똑같이 순댓국을 시켰다. 국밥이 나오자마자 민준은 순대를 건져 현수한테 넘겼다. 그사이 민준의 뚝배기에는 고기가 수북이 쌓였다.",
+    "en": "At the counter Hyunsu handed over the flyer and pointed at Minjun. “It’s his first time.”\n\n“You like blood sausage, right?” “The broth, sure. The sausage, not so much.” “Then let me have the sausage. You can have my pork.”\n\nThey ordered two bowls of blood sausage soup. As soon as the soup arrived, Minjun fished out the sausage for Hyunsu. By the time he’d finished, his own bowl was piled high with pork.",
+    "ja": "ヒョンスはレジでチラシを出し、ミンジュンを指さした。「こっちが初めてです」\n\n「兄さん、スンデ食べますよね？」「スープは好きだけど、スンデはちょっとな」「じゃあスンデは僕にください。兄さんには僕の肉をあげますから」\n\n二人ともスンデクッを頼んだ。運ばれてくるなりミンジュンはスンデをすくってヒョンスに渡した。その間にミンジュンの器には肉が山盛りになっていた。",
+    "zh-CN": "Hyunsu把传单递到收银台，指了指Minjun。“他是头一回来。”\n\n“哥，你吃血肠吧？”“汤我倒是喜欢，血肠嘛……”“那血肠给我，你吃我那份肉。”\n\n两人都点了血肠汤饭。汤一端来，Minjun就把血肠捞给了Hyunsu。等他捞完，自己碗里的猪肉也堆成了小山。",
+    "zh-TW": "Hyunsu把傳單遞到櫃檯，指了指Minjun。「他是第一次來。」\n\n「哥，你吃血腸吧？」「湯我倒是喜歡，血腸嘛……」「那血腸給我，你吃我那份肉。」\n\n兩人都點了血腸湯飯。湯一上桌，Minjun就把血腸撈給Hyunsu。等他撈完，自己碗裡的豬肉也堆成了小山。"
   },
   "eat_mom": {
-    "ko": "현수가 사진을 보내왔다. 그 가게였다. 마주 앉은 두 사람의 앞에 같은 음식이 하나씩 놓였다. 현수 앞에는 엄마가 골라서 넘겨준 고기가 잔뜩 쌓여 있었다.\n\n다음 장엔 현수 어머니가 아들 휴대폰을 받아 들고 뭘 만지는 게 찍혀 있었다. 옆 테이블 아저씨가 찍어 준 사진이라고 했다. 곧 영상통화가 걸려 왔다. 얼굴이 반밖에 안 보였다.\n\n“이제 우리 아들이 사 주는 밥도 먹어 보고. 서울이 좋긴 좋네.” 뒤에서 현수가 제발 그만 좀 하라고 했다.",
-    "en": "Hyunsu sent a photo. It was that place. The two of them sat facing each other, the same dish in front of each. In front of Hyunsu was a pile of meat his mother had picked out and passed over.\n\nThe next one showed Hyunsu's mother holding her son's phone, fiddling with something. The man at the next table had taken it for them, he said. Soon a video call came. Only half her face was on the screen.\n\n\"Now I've even eaten a meal my son paid for. Seoul really is nice.\" Behind her, Hyunsu begged her to please stop.",
-    "ja": "ヒョンスが写真を送ってきた。あの店だった。向かい合って座った二人の前に、同じ料理が一つずつ置かれていた。ヒョンスの前には、母親が選んで移してくれた肉が山盛りになっていた。\n\n次の写真には、ヒョンスの母親が息子のスマホを受け取って何かいじっているところが写っていた。隣のテーブルのおじさんが撮ってくれた写真だという。すぐにビデオ通話がかかってきた。顔が半分しか映っていなかった。\n\n「これで息子にごちそうしてもらうご飯も食べられたし。ソウルって、いいところねえ」後ろでヒョンスが、お願いだからもうやめてと言っていた。",
-    "zh-CN": "Hyunsu发来一张照片。就是那家店。面对面坐着的两人面前，各摆着一份同样的菜。Hyunsu面前，堆满了妈妈挑出来夹给他的肉。\n\n下一张，是Hyunsu的妈妈接过儿子的手机，正在摆弄什么。说是邻桌的大叔帮忙拍的。紧接着视频电话打了过来。屏幕上只露出半张脸。\n\n“这下也吃上儿子请的饭了。首尔真是个好地方。”后面传来Hyunsu的声音，求她别再说了。",
-    "zh-TW": "Hyunsu發來一張照片。就是那家店。面對面坐著的兩人面前，各擺著一份同樣的菜。Hyunsu面前，堆滿了媽媽挑出來夾給他的肉。\n\n下一張，是Hyunsu的媽媽接過兒子的手機，正在擺弄什麼。說是鄰桌的大叔幫忙拍的。緊接著影片電話打了過來。螢幕上只露出半張臉。\n\n「這下也吃上兒子請的飯了。首爾真是個好地方。」後面傳來Hyunsu的聲音，求她別再說了。"
+    "ko": "현수가 사진을 한 장 보냈다. 국밥 두 그릇 사이에 기차표가 놓여 있었다. 바로 영상통화가 걸려 왔다. 화면 가득 현수 어머니 이마가 보였다.\n\n“민준 씨죠? 오늘은 우리 현수가 밥을 다 사 주네요.” “엄마, 전화기 조금만 내려 봐요.”\n\n어머니 얼굴이 보이자 민준은 꾸벅 인사했다. “전에 보내 주신 나물 잘 먹었습니다.”\n\n“아이고, 이번엔 전밖에 안 부쳐 왔는데. 현수야, 너 그 가방 어디다 뒀어?”",
+    "en": "Hyunsu sent a photo of a train ticket between two bowls of soup. A video call came through a moment later. His mother’s forehead filled the screen.\n\n“Minjun, is that you? My son’s treating me to dinner!” “Mom, a little lower with the phone.”\n\nWhen her face came into view, Minjun bowed. “Thank you for those greens you sent us.”\n\n“Oh dear, I only brought pancakes this time. Hyunsu, where did you put that bag?”",
+    "ja": "ヒョンスから写真が届いた。クッパが二杯、その間に列車の切符が置いてあった。すぐにビデオ通話がかかってきた。画面いっぱいにヒョンスの母のおでこが映った。\n\n「ミンジュンさん？ 今日はヒョンスがごちそうしてくれるのよ」「母さん、スマホもうちょっと下げて」\n\n顔が見えるとミンジュンはぺこりと頭を下げた。「前にいただいたナムル、おいしかったです」\n\n「あら、今回はチヂミしか焼いてこなかったわ。ヒョンス、あのかばんどこに置いたの？」",
+    "zh-CN": "Hyunsu发来一张照片，两碗汤饭中间放着一张火车票。紧接着他打来了视频电话，整个屏幕上都是他妈妈的额头。\n\n“是Minjun吧？今天我们Hyunsu还请我吃饭呢。”“妈，手机往下挪一点。”\n\n终于看清她的脸，Minjun赶紧欠了欠身。“阿姨，上次您捎来的凉拌菜特别好吃。”\n\n“哎呀，我这回就带了点煎饼。Hyunsu，那个包你放哪儿了？”",
+    "zh-TW": "Hyunsu傳來一張照片，兩碗湯飯中間放著一張火車票。接著他打了視訊電話來，整個螢幕上都是他媽媽的額頭。\n\n「是Minjun吧？今天我們Hyunsu還請我吃飯呢。」「媽，手機往下移一點。」\n\n總算看清她的臉，Minjun連忙欠了欠身。「阿姨，上次您帶來的涼拌菜很好吃。」\n\n「哎呀，我這次只帶了些煎餅。Hyunsu，那個袋子你放哪裡了？」"
+  },
+  "eat_soon": {
+    "ko": "“야, 나한테 좋은 소식이 뭐냐고 왜 안 물어봐?” 민준이 묻자 현수가 수저를 내려놨다.\n\n“물어볼까요? 안 그래도 형이 언제 얘기하나 싶어서 밥도 천천히 먹고 있었는데.” 현수는 국물만 남은 민준의 뚝배기 옆에 밥이 반이나 남은 제 공기를 가져다 댔다.",
+    "en": "“How come you haven’t asked me what the good news is?” Minjun asked. Hyunsu put down his spoon.\n\n“Should I? I’ve been eating as slowly as I can, waiting for you to bring it up.” Hyunsu slid his half-full bowl of rice next to Minjun’s soup bowl. All Minjun had left was broth.",
+    "ja": "「なあ、いい知らせって何だって、なんで聞かないんだ？」ミンジュンがそう聞くと、ヒョンスはさじを置いた。\n\n「聞いていいんですか？ いつ話してくれるかと思って、ゆっくり食べてたんですよ」汁しか残っていないミンジュンの器の横に、ヒョンスはまだ半分もご飯の残った茶碗を並べた。",
+    "zh-CN": "“哎，你怎么不问我好消息是什么？”Minjun一问，Hyunsu就放下了勺子。\n\n“能问了？我一直等你自己说，饭都没敢吃快。”Hyunsu把自己还剩一半米饭的碗挪到Minjun的砂锅旁边。锅里只剩汤了。",
+    "zh-TW": "「欸，你怎麼不問我好消息是什麼？」Minjun這麼一問，Hyunsu就放下了湯匙。\n\n「可以問了嗎？我一直在等你自己說，飯都不敢吃太快。」Hyunsu把自己還剩半碗的飯移到Minjun的砂鍋旁邊。鍋裡只剩湯了。"
+  },
+  "eat_thanks": {
+    "ko": "나가려고 일어선 현수를 민준이 불렀다. “내가 그때 네 덕분이라고 한 거, 이런 거 말이야.”\n\n“고기요?” “아니. 저녁 먹자고 날짜 잡는 거.”",
+    "en": "As Hyunsu got up to leave, Minjun called him back. “Remember when I tried to thank you? I meant things like this.”\n\n“The pork?” “No. Picking a day to have dinner with me.”",
+    "ja": "席を立ったヒョンスをミンジュンが呼び止めた。「この前、おまえのおかげだって言っただろ。こういうことだよ」\n\n「肉のことですか？」「違うよ。一緒に飯食う日、決めてくれること」",
+    "zh-CN": "Hyunsu起身要走，Minjun叫住了他。“上次我跟你说多亏了你，指的就是这种事。”\n\n“你说那些肉？”“不是。是你愿意跟我定个日子，一块儿吃晚饭。”",
+    "zh-TW": "Hyunsu起身要走，Minjun叫住了他。「上次我跟你說多虧了你，說的就是這種事。」\n\n「你說那些肉？」「不是。是你願意跟我約個日子，一起吃晚餐。」"
   },
   "eat_end": {
-    "ko": "다 먹은 밥상 위에 처음부터 딱 한 벌만 있었던 건 물주전자였다. 그걸 가운데까지 밀어 두면 어느 쪽에서나 손이 닿았다.\n\n집에 돌아와서도 한동안 팔을 뻗어 탁자 한쪽으로 가 있는 물병을 가운데로 당겨 놓게 됐다.",
-    "en": "On the cleared table, the only thing there had been just one of from the start was the water jug. Push it to the middle and either side could reach it.\n\nFor a while after he got home, he kept reaching over to pull the water bottle from the edge of his table to the middle.",
-    "ja": "食べ終わった食卓の上で、最初から一つしかなかったのは水差しだった。それを真ん中まで押しておけば、どちらからでも手が届いた。\n\n家に帰ってからもしばらく、テーブルの片側に寄った水のボトルを、手を伸ばして真ん中に引き寄せるようになった。",
-    "zh-CN": "吃完的饭桌上，从一开始就只有一个的，是水壶。把它推到正中间，两边都够得着。\n\n回家以后有好一阵子，他总会伸手把挪到桌子一边的水瓶拉回中间。",
-    "zh-TW": "吃完的飯桌上，從一開始就只有一個的，是水壺。把它推到正中間，兩邊都夠得著。\n\n回家以後有好一陣子，他總會伸手把挪到桌子一邊的水瓶拉回中間。"
+    "ko": "옆에서 빈 그릇을 걷던 아주머니가 한마디 했다. “다음엔 그냥 한쪽은 고기만 달라고 해요.”\n\n“그럼 다음에도 한 그릇 값이에요?” “다음엔 둘 다 단골이지.”",
+    "en": "The woman clearing the next table leaned over. “Next time, just ask for one with only pork.”\n\n“Still two for the price of one?” “Next time you’ll both be regulars.”",
+    "ja": "隣の席の器を下げていた店の人が言った。「今度は片方をお肉だけにしてって言ってね」\n\n「それでも一杯分でいいんですか？」「今度来たら二人とも常連さんでしょ」",
+    "zh-CN": "在旁边收碗的阿姨说：“下回直接说有一碗只要肉就行了。”\n\n“那下回还只收一碗的钱吗？”“下回你俩可都是老顾客了。”",
+    "zh-TW": "在旁邊收碗的阿姨說：「下次直接說有一碗只要肉就好啦。」\n\n「那下次還是只收一碗的錢嗎？」「下次你們兩個可都是老客人啦。」"
   },
   "firstnight": {
     "ko": "고향 게시판을 통해 알게 된 사람과 약속을 잡았다. 저녁을 못 먹을지 모른다던 사람이 아침에 먼저 허기질 줄은 몰랐다고 했다. 이제 그 사람이 서울에 처음 오는 동생을 마중 나가야 했다.\n\n「저 첨 올라오던 날에 아이스크림이 막 먹고 싶었거든요. 근데 그때 제가 가진 돈으론 두 통은 살 수 있었는데요.」\n\n두 통이면 충분하지 않느냐고 물었다. 「그게 서울 물가가 어느 정도인지 모르니까. 여기서 천 원으로 뭘 더 할 수 있는지 모르는 거잖아요.」\n\n민준은 그 무렵 편의점 진열대에서 따뜻한 물을 공짜로 부어 먹을 수 있는 컵라면만 찾았다. 집에 물 끓일 데가 있는지부터 모르고 올라왔었다.\n\n그 무렵 민준은 편의점에 들어가서도 가격표에 적힌 숫자를 시간으로 바꿔 봤다. 한 시간 일하고 저걸 몇 개나 살 수 있을까. 그 운동화 한 켤레를 사려면 시급 주는 일을 며칠 나가야 할까.\n\n스무 살에 어디 가서 한 끼 때우거나 설탕 든 걸 먹고 싶을 때 그런 식으로 계산하는 사람을 보면 참 피곤하게 산다고 생각했다. 그러고 살겠다고 버스 타고 여기까지 왔나 싶었던 적이 있다.\n\n「동생한테 얼마 갖고 오라고 얘기하셨어요?」\n\n민준은 물어보고 나서 자기 집에서도 똑같은 셈을 했겠구나 싶었다. 차비 빼고, 첫 달치 방값 빼고, 애가 일자리를 당장 구할지는 모르고. 그래도 돌아올 때 쓸 차비는 가져가야지.\n\n답은 간단했다. 「아예 말을 안 해요. 자기 돈 있다고.」",
@@ -2968,109 +3010,151 @@
     "zh-TW": "來首爾的人，並不都是帶著他那樣的心情來的。這為什麼讓他這麼高興？Minjun往旁邊划著兩人發來的照片。每一張裡，都有一根指著某處的手指。\n\n只有一張，拍的不是手，而是一張張大嘴笑著的臉。用兩根手指放大一看，兩顆門牙上沾滿了黑乎乎的東西。原來是巧克力冰淇淋。"
   },
   "change": {
-    "ko": "강남역 근처에서 동네를 두 바퀴 돌았다. 서울에 처음 왔을 때 봐 둔 부동산 간판을 찾았다. 공책에 옮겨 놓은 집값 바로 옆엔 노란색 고양이가 그려져 있었다.\n\n명함의 주소는 맞았다. 엘리베이터를 타고 올라가자 교복을 입은 아이들이 학원 문을 밀고 쏟아져 나왔다. 강의실 바로 옆에 작은 사무실이 있었다. 한쪽 문 앞에 고양이가 그려져 있었다.\n\n불이 켜져 있었다. 주인 혼자 종이컵에 물을 따라 놓고 텔레비전을 봤다. 민준이 문을 여니까 주인이 얼른 음량부터 줄였다.\n“집 보러 왔어요?” “예전에 여기 내놓으셨던 집이 생각나서요.”\n\n무슨 집이냐고 묻는 말에 민준은 잊어버린 줄 알았던 동이며 층수며 창으로 뭐가 보였는지까지 다 기억해 냈다. 그때 본 가격이 일 년 내내 머릿속에 붙어 다녔다고 했다.\n\n주인은 컴퓨터 앞에서 꽤 오래 찾더니 혀를 찼다. 그 집은 지난주에 계약이 끝났단다. 십여 일만 일찍 왔어도 들어가 볼 수 있었는데. 대신 그 아래층에 구조가 비슷한 집이 있다고 했다.",
-    "en": "Near Gangnam Station, he circled the neighborhood twice. He was looking for the sign of a real estate office he'd noted when he first came to Seoul. Right next to the price he'd copied into his notebook, he had drawn a yellow cat.\n\nThe address on the business card was right. When he took the elevator up, kids in school uniforms came pouring out through the door of a cram school. Right next to the classroom was a small office. A cat was drawn on the door.\n\nThe lights were on. The owner sat alone watching TV, a paper cup of water in front of him. When Minjun opened the door, he hurried to turn the volume down first.\n\"Here to see a place?\" \"I was thinking of a unit you had listed here a while back.\"\n\nAsked which one, Minjun found he remembered things he thought he'd forgotten: the building, the floor, even what you could see from the window. He said the price he'd seen back then had followed him around in his head for a whole year.\n\nThe owner searched at the computer for a long time, then clicked his tongue. That unit had closed last week. If he'd come ten days earlier, he could have gone in and seen it. But there was one with a similar layout on the floor below.",
-    "ja": "江南駅の近くで、町を二周した。ソウルに初めて来たとき目をつけておいた不動産屋の看板を探していた。ノートに書き写した価格のすぐ横には、黄色い猫が描いてあった。\n\n名刺の住所は合っていた。エレベーターで上がると、制服を着た子どもたちが塾のドアを押してどっとあふれ出てきた。教室のすぐ隣に小さな事務所があった。片方のドアの前に猫が描いてあった。\n\n明かりがついていた。主人が一人、紙コップに水を注いでテレビを見ていた。ミンジュンがドアを開けると、主人は慌てて音量から下げた。\n「お部屋探しですか？」「前にこちらで出されていた物件を思い出して」\n\nどの物件かと訊かれて、ミンジュンは忘れたと思っていた棟も、階も、窓から何が見えたかまで全部思い出した。あのとき見た価格が、一年じゅう頭にこびりついていたのだと言った。\n\n主人はパソコンの前でずいぶん長く探してから、舌打ちした。その物件は先週契約が済んだという。十日早く来ていれば中を見られたのに。代わりに、その下の階に間取りの似た部屋があると言った。",
-    "zh-CN": "他在江南站附近的街区绕了两圈，找刚来首尔时记下的那家房产中介的招牌。抄在本子上的房价旁边，画着一只黄色的猫。\n\n名片上的地址没错。坐电梯上去，一群穿校服的孩子推开补习班的门涌了出来。教室隔壁就是一间小办公室，一扇门上画着猫。\n\n灯亮着。老板一个人倒了杯水在纸杯里，正看电视。Minjun一推门，老板赶紧先把音量调小。\n“来看房？”“想起您这儿以前挂过的一套房子。”\n\n老板问是哪套，Minjun把他以为早就忘了的楼栋、楼层，连从窗户望出去能看见什么都想了起来。他说那时看到的价格，在他脑子里黏了整整一年。\n\n老板在电脑前找了好久，咂了咂嘴。说那套房上周刚签完。要是早来十来天，还能进去看看。不过楼下有一套户型差不多的。",
-    "zh-TW": "他在江南站附近的街區繞了兩圈，找剛來首爾時記下的那家房產中介的招牌。抄在本子上的房價旁邊，畫著一隻黃色的貓。\n\n名片上的地址沒錯。坐電梯上去，一群穿校服的孩子推開補習班的門湧了出來。教室隔壁就是一間小辦公室，一扇門上畫著貓。\n\n燈亮著。老闆一個人倒了杯水在紙杯裡，正看電視。Minjun一推門，老闆趕緊先把音量調小。\n「來看房？」「想起您這兒以前掛過的一套房子。」\n\n老闆問是哪套，Minjun把他以為早就忘了的樓棟、樓層，連從窗戶望出去能看見什麼都想了起來。他說那時看到的價格，在他腦子裡黏了整整一年。\n\n老闆在電腦前找了好久，咂了咂嘴。說那套房上週剛簽完。要是早來十來天，還能進去看看。不過樓下有一套戶型差不多的。"
+    "ko": "서울에 처음 왔을 때 강남역 근처 부동산 앞에서 수첩에 집값을 적었다. 간판에 노란 고양이가 그려져 있었는데. 그 고양이를 찾다가 같은 빵집 앞을 세 번째 지났다.\n\n빵집에서 나오던 학생한테 길을 물었다. 학생이 손가락으로 짚어 준 2층 유리창에 작은 고양이가 붙어 있었다.",
+    "en": "Looking for the real estate office near Gangnam Station, Minjun passed the same bakery for the third time. When he’d first come to Seoul, he’d copied a price from that office into his notebook. He remembered a yellow cat on the sign.\n\nHe asked a student coming out of the bakery for directions. The student pointed to a little cat sticker on a second-floor window.",
+    "ja": "江南駅で降りて不動産屋を探すうち、同じパン屋の前を三度も通った。ソウルに来たばかりの頃、そこで見た物件の値段を手帳に控えていた。看板に黄色い猫がいたはずだ。\n\nパン屋から出てきた学生に道を聞いた。学生が指さした二階の窓に、小さな猫のシールが貼ってあった。",
+    "zh-CN": "Minjun在江南站下了车，找那家房产中介，第三次从同一家面包店门口经过。刚来首尔时，他还把那家中介贴的房价抄进了本子里。他记得招牌上有只黄猫。\n\n他向一个从面包店出来的学生问路。顺着学生指的方向一看，二楼的玻璃窗上贴着一只小猫。",
+    "zh-TW": "Minjun在江南站下車後一路找那家房仲，第三次經過同一家麵包店。剛來首爾時，他還把那裡貼的房價抄進筆記本。記得招牌上有隻黃貓。\n\n他向剛從麵包店走出來的學生問路。順著學生指的方向一看，二樓玻璃窗上貼著一隻小貓。"
+  },
+  "change_office": {
+    "ko": "“그 아파트요? 몇 동인지 기억나세요?”\n\n민준은 동과 층수를 대고 거실에서 강이 보이는 집이었다고 했다. 중개사가 마우스를 몇 번 누르더니 아쉽다는 듯 입맛을 다셨다.\n\n“지난주에 계약했네요. 바로 아래층도 나왔는데, 그 집도 한번 보시겠어요?”",
+    "en": "“That apartment complex? Do you remember which building?”\n\nMinjun gave the agent the building and floor numbers. The river had been visible from the living room. A few clicks of the mouse and the agent sighed.\n\n“Someone signed last week. The one right below it is on the market too. Would you like to see it?”",
+    "ja": "「あのマンションですか？ 何号棟か覚えてます？」\n\nミンジュンは棟と階を答え、リビングから川が見える部屋だったと付け加えた。仲介の担当者はマウスを何度かクリックし、残念そうに首を振った。\n\n「先週、契約が決まりましたね。真下の部屋も売りに出てますけど、ご覧になりますか？」",
+    "zh-CN": "“那个小区啊？还记得是哪栋吗？”\n\nMinjun报了楼号和楼层，又补了一句，从客厅能看见江。中介点了几下鼠标，惋惜地咂了咂嘴。\n\n“上周刚签了合同。正楼下那套也在卖，您要不要看看？”",
+    "zh-TW": "「那個社區啊？還記得是哪一棟嗎？」\n\nMinjun報了棟別和樓層，又補了一句，從客廳看得見江。房仲點了幾下滑鼠，惋惜地嘆了口氣。\n\n「上星期剛簽約。正樓下那戶也在賣，您要不要看看？」"
+  },
+  "change_past0": {
+    "ko": "“잠깐만요. 거기 사시는 분한테 먼저 여쭤봐 주세요.”\n\n중개사가 전화기를 집어 들었다. 민준은 얼마 전 횡단보도 앞에서 잠가 둔 메모의 두 번째 줄을 떠올렸다. 싫다고 하면 다시 묻지 말 것.",
+    "en": "“Just a second. Could you ask the people who live there first?”\n\nThe agent picked up the phone. Minjun remembered the second line of the note he’d locked at the crosswalk. If they say no, don’t ask again.",
+    "ja": "「ちょっと待ってください。先に住んでる方に聞いてもらえますか」\n\n担当者が受話器を取った。ミンジュンはこの前、横断歩道の前でロックをかけたメモの二行目を思い出した。嫌だと言われたら、二度と聞かないこと。",
+    "zh-CN": "“等一下，能不能先问问住在那儿的人方不方便？”\n\n中介拿起了电话。Minjun想起前些天在斑马线前锁起来的那条备忘录，第二行写着：人家说不愿意，就别再问了。",
+    "zh-TW": "「等一下，可以先問問住在那裡的人方不方便嗎？」\n\n房仲拿起電話。Minjun想起前些天在斑馬線前上鎖的那則備忘錄，第二行寫著：人家說不願意，就別再問了。"
+  },
+  "change_past1": {
+    "ko": "중개사가 집주인에게 전화하는 사이 민준은 횡단보도 앞에서 나란히 붙여 놓은 사진 두 장을 다시 봤다. 서울에 온 날 통장에 있던 50만 원. 그 아래 날짜를 손가락으로 가려 보니 꼭 어제 찍은 것 같았다.",
+    "en": "While the agent called the owner, Minjun looked at the two screenshots he’d put side by side at the crosswalk. He’d had 500,000 won when he arrived in Seoul. He covered the date with his finger. It could have been yesterday.",
+    "ja": "担当者が家主に電話をかける間、ミンジュンは横断歩道の前で並べた二枚の画像を見直した。ソウルに着いた日の残高は五十万ウォン。指で日付を隠すと、昨日撮ったばかりのように思えた。",
+    "zh-CN": "趁中介给房主打电话，Minjun又看了一遍在斑马线前拼好的两张截图。刚到首尔那天，账户里有五十万韩元。用手指遮住日期，看着就像昨天截的图。",
+    "zh-TW": "趁房仲打給屋主時，Minjun又看了一次在斑馬線前拼在一起的兩張截圖。剛到首爾那天，帳戶裡有五十萬韓元。用手指遮住日期，看起來就像昨天才截的圖。"
+  },
+  "change_past2": {
+    "ko": "“큰길에 버스가 많이 다니던데, 창문 닫으면 좀 조용할까요?”\n\n아버지를 부르는 목소리를 녹음하던 날, 버스 한 대가 출발하자 내 목소리도 안 들렸다. 중개사는 집주인한테 직접 물어보자며 전화를 걸었다.",
+    "en": "“There are a lot of buses on that road. Is it quiet with the windows shut?”\n\nWhen he’d tried to record a message for his father, a bus pulling away had drowned out his voice. The agent called the owner to ask.",
+    "ja": "「大通り、バスが多いですよね。窓を閉めれば静かですか？」\n\n父に宛てて声を録音した日、バスが一台発車しただけで自分の声も聞こえなくなった。担当者は家主に聞いてみようと電話をかけた。",
+    "zh-CN": "“大路上公交车那么多，关上窗能安静点吗？”\n\n那天给父亲录音，一辆公交车起步就把他的声音全盖住了。中介说问问房主，拨了个电话。",
+    "zh-TW": "「大馬路上那麼多公車，窗戶關起來會安靜一點嗎？」\n\n那天錄話給父親聽，一輛公車起步就蓋過了他的聲音。房仲說問問屋主，撥了通電話。"
+  },
+  "change_cash": {
+    "ko": "순자산도, 통장 잔액도 목표로 적어 둔 30억을 채웠다. 중개사가 통화를 마치자 민준은 펜을 꺼냈다. “아래층은 얼마에 내놓으셨어요?”",
+    "en": "His net worth and his bank balance had both reached his target of three billion won. As the agent hung up, Minjun took out a pen. “How much are they asking for the one downstairs?”",
+    "ja": "純資産も口座の残高も、目標の三十億ウォンに届いた。担当者が電話を切るとミンジュンはペンを出した。「下の部屋、売り出し価格はいくらですか？」",
+    "zh-CN": "净资产和账户余额都达到了三十亿韩元的目标。中介挂了电话，Minjun拿出笔。“楼下那套开价多少？”",
+    "zh-TW": "淨資產和帳戶餘額都達到三十億韓元的目標。房仲掛了電話，Minjun拿出筆。「樓下那戶開價多少？」"
+  },
+  "change_noise": {
+    "ko": "“창문을 닫으면 괜찮대요. 마침 지금 버스 다닐 시간이니 직접 들어 보시고요.” 중개사가 가격을 적어 건넸다. “곧 저녁 드신다니까 보시려면 지금 가야겠어요.”",
+    "en": "“They say it’s fine with the windows shut. The buses are still running. You could listen for yourself.” The agent wrote down the price and handed it over. “They’re about to have dinner, so we’d have to go now.”",
+    "ja": "「窓を閉めれば気にならないそうです。今ならまだバスが走ってますし、ご自分の耳で確かめてみては？」担当者は金額を書いて渡してくれた。「もうすぐ夕飯だそうですから、行くなら今ですね」",
+    "zh-CN": "“说是关上窗就没事。现在公交车还在跑，您可以自己去听听。”中介写好价格递过来。“他们快吃晚饭了，要看的话得现在去。”",
+    "zh-TW": "「屋主說關上窗就還好。現在還有公車經過，可以去聽聽看。」房仲寫下開價遞過來。「他們快吃晚餐了，要看的話得現在去。」"
   },
   "change_no": {
-    "ko": "민준은 저 집에 붙은 조건을 내가 지금 다 감당할 수 없다고 했다. 주인이 얼른 안경을 벗었다. “그걸 갖고 있는 사람만 집을 보러 오겠어요?”",
-    "en": "Minjun said he couldn't take on everything that came with that place right now. The owner quickly took off his glasses. \"You think only people who can already afford it come to look?\"",
-    "ja": "ミンジュンは、あの部屋についてくる条件を今の自分には全部は背負えないと言った。主人が慌てて眼鏡を外した。「それを持ってる人だけが部屋を見に来ると思います？」",
-    "zh-CN": "Minjun说，那套房附带的条件，他现在还承担不起。老板赶紧摘下眼镜：“您以为来看房的都是买得起的人？”",
-    "zh-TW": "Minjun說，那套房附帶的條件，他現在還承擔不起。老闆趕緊摘下眼鏡：「您以為來看房的都是買得起的人？」"
+    "ko": "민준은 수첩에 적어 둔 30억 옆에 지금 순자산을 적었다. 아직 모자랐다. 중개사가 통화를 마치자 민준은 슬그머니 수첩을 덮었다.",
+    "en": "Minjun wrote his net worth next to the three billion won in his notebook. He was still short. As the agent finished the call, he quietly closed the notebook.",
+    "ja": "手帳に書いてあった三十億ウォンの横に今の純資産を書いた。まだ届かない。電話が終わると、ミンジュンはそっと手帳を閉じた。",
+    "zh-CN": "Minjun在本子上写的三十亿韩元旁边填上了现在的净资产。还差一些。中介一挂电话，他就悄悄合上了本子。",
+    "zh-TW": "Minjun在筆記本上寫的三十億韓元旁填上現在的淨資產。還沒達到。房仲一掛電話，他就悄悄闔上筆記本。"
   },
   "change_yes": {
-    "ko": "민준은 처음으로 그 가격을 자리수부터 다시 세어 보지 않아도 됐다. 그게 내가 제일 원했던 순간이 맞을 텐데, 막상 집 안에 들어가 볼 생각을 하니 등에서 땀이 났다.",
-    "en": "For the first time, Minjun didn't have to count the digits of that price over again. This should have been the moment he wanted most, yet at the thought of actually walking inside, sweat broke out on his back.",
-    "ja": "ミンジュンは初めて、あの価格を桁から数え直さなくてよかった。それこそいちばん望んでいた瞬間のはずなのに、いざ部屋の中に入ると思うと、背中に汗がにじんだ。",
-    "zh-CN": "这是Minjun第一次不用从位数开始重新数那个价格。这本该是他最盼望的时刻，可一想到真要走进屋里，他后背就冒了汗。",
-    "zh-TW": "這是Minjun第一次不用從位數開始重新數那個價格。這本該是他最盼望的時刻，可一想到真要走進屋裡，他後背就冒了汗。"
+    "ko": "순자산은 목표로 적어 둔 30억을 채웠다. 민준은 중개사가 전화를 끊기 전에 통장 잔액을 다시 봤다. 지금 당장 꺼내 쓸 수 있는 돈은 그보다 적었다.",
+    "en": "His net worth had reached his target of three billion won. Before the agent hung up, Minjun checked his bank balance again. He had less than that in cash.",
+    "ja": "純資産は目標の三十億ウォンに届いた。担当者が電話を切る前に、ミンジュンは口座の残高を確かめた。今日すぐに使えるお金はそれより少ない。",
+    "zh-CN": "净资产已经达到三十亿韩元的目标了。趁中介还在通话，Minjun又查了一遍账户余额。今天能直接拿出来的钱没那么多。",
+    "zh-TW": "淨資產已經達到三十億韓元的目標。趁房仲還在通話，Minjun又看了一次帳戶餘額。今天能直接拿出來的錢沒有那麼多。"
   },
   "change_end": {
-    "ko": "보러 간다고 하면 나가려던 사람이 기다려야 했다. 안 본다고 하면 나는 내일부터 저 집 생각을 매일 할 것 같았다. 주인이 열쇠 꾸러미를 쥐고 옷걸이 앞에서 기다렸다.",
-    "en": "If he said he'd go see it, the people about to move out would have to wait for him. If he said no, he felt he'd be thinking about that place every day from tomorrow on. The owner stood by the coat rack with a ring of keys in his hand, waiting.",
-    "ja": "見に行くと言えば、出ていこうとしている人が待たなければならない。見ないと言えば、明日から毎日あの部屋のことを考えてしまいそうだった。主人が鍵の束を握って、コート掛けの前で待っていた。",
-    "zh-CN": "说去看的话，正要搬走的人就得等着他。说不看的话，他觉得从明天起每天都会想着那套房。老板攥着一串钥匙，站在衣架前等着。",
-    "zh-TW": "說去看的話，正要搬走的人就得等著他。說不看的話，他覺得從明天起每天都會想著那套房。老闆攥著一串鑰匙，站在衣架前等著。"
+    "ko": "중개사가 매물표에 가격을 적어 건넸다. “지금 보셔도 된대요. 곧 저녁 드신다니까 가시려면 서두르시죠.”",
+    "en": "The agent wrote the asking price on the listing and handed it over. “They said we could come now. They’re about to have dinner, though. We’d have to leave right away.”",
+    "ja": "担当者が物件資料に値段を書き込んで渡してくれた。「今ならいいそうです。もうすぐ夕飯なので、行くならすぐに出ないと」",
+    "zh-CN": "中介在房源单上写好价格，递了过来。“房主说现在方便。不过他们快吃晚饭了，想看的话咱们得马上走。”",
+    "zh-TW": "房仲在物件資料上寫下開價，遞了過來。「屋主說現在方便。不過他們快吃晚餐了，要看的話得馬上走。」"
   },
   "change_a": {
-    "ko": "지금 사람이 살고 있는 집을 보러 간다",
-    "en": "Go see the place while people are still living in it.",
-    "ja": "今人が住んでいる部屋を見に行く",
-    "zh-CN": "去看那套还有人住着的房子",
-    "zh-TW": "去看那套還有人住著的房子"
+    "ko": "지금 중개사와 집을 보러 간다",
+    "en": "Go see the apartment with the agent now.",
+    "ja": "今から担当者と部屋を見に行く",
+    "zh-CN": "现在就跟中介去看房",
+    "zh-TW": "現在就跟房仲去看屋"
   },
   "change_b": {
-    "ko": "그 집을 내놓은 사람은 어디로 가는지 묻는다",
-    "en": "Ask where the people selling it are going.",
-    "ja": "その部屋を手放す人がどこへ行くのか訊く",
-    "zh-CN": "问卖房的人要搬去哪里",
-    "zh-TW": "問賣房的人要搬去哪裡"
+    "ko": "집주인이 이사 갈 곳만 묻는다",
+    "en": "Skip the viewing and ask where the owner is moving.",
+    "ja": "今日は見送って、家主の引っ越し先を聞く",
+    "zh-CN": "今天先不看，问问房主要搬去哪儿",
+    "zh-TW": "今天先不看，問問屋主要搬去哪裡"
   },
   "change_0": {
-    "ko": "현관에서 발을 들이자 안에서 “잠깐만요” 하는 소리가 났다. 한 사람이 다급히 거실 한쪽에서 다른 쪽으로 건너갔다. 그 뒤로 아이 하나가 양팔을 벌리고 같은 모양으로 뛰었다.\n\n무얼 치우나 싶었는데 주인이 실내 자전거를 창가로 밀고 있었다. 적어도 창문 앞은 비워 놔야 넓어 보이지 않느냐고 부동산 주인이 웃었다. 그 자리에 전엔 아이 책상이 있었단다.\n\n문을 한 번 열었다 닫고 나왔다. 자꾸 뒤에서 누가 잡아끄는 것 같았다. 돌아보니 아이가 신고 있던 양말이 내 뒤꿈치에 달라붙어 있었다.",
-    "en": "As he stepped into the entryway, someone inside called out, \"Just a moment!\" A person hurried from one side of the living room to the other. Behind them, a child ran the same way with both arms spread wide.\n\nHe wondered what they were tidying away; the owner of the place was pushing an exercise bike to the window. At least the space in front of the window should be clear so it looks bigger, the realtor said with a laugh. A child's desk had stood there before.\n\nHe opened a door once, shut it, and came out. It kept feeling like someone was tugging at him from behind. When he looked back, the sock the child had been wearing was stuck to his heel.",
-    "ja": "玄関に足を踏み入れると、中から「ちょっと待ってください」と声がした。一人が慌ててリビングの片側から反対側へ渡っていった。その後ろを、子どもが一人、両腕を広げて同じように走っていった。\n\n何を片づけているのかと思ったら、住人がエアロバイクを窓際に押していた。少なくとも窓の前は空けておかないと広く見えないでしょう、と不動産屋の主人が笑った。そこには以前、子どもの机があったという。\n\nドアを一度開けて閉め、外に出た。後ろから誰かに引っぱられている気がしてならなかった。振り返ると、子どもが履いていた靴下が僕のかかとにくっついていた。",
-    "zh-CN": "刚踏进玄关，里面就传来一声“请稍等”。一个人慌慌张张地从客厅这头跑到那头。后面跟着一个孩子，张开两只胳膊，照样跑了一趟。\n\n他还纳闷在收拾什么，原来屋主正把一辆室内健身车推到窗边。中介老板笑着说，至少得把窗前空出来，看着才宽敞。那里以前摆着孩子的书桌。\n\n他开了一扇门又关上，退了出来。总觉得后面有人在拽他。回头一看，孩子穿的袜子粘在了他脚后跟上。",
-    "zh-TW": "剛踏進玄關，裡面就傳來一聲「請稍等」。一個人慌慌張張地從客廳這頭跑到那頭。後面跟著一個孩子，張開兩隻胳膊，照樣跑了一趟。\n\n他還納悶在收拾什麼，原來屋主正把一輛室內健身車推到窗邊。中介老闆笑著說，至少得把窗前空出來，看著才寬敞。那裡以前擺著孩子的書桌。\n\n他開了一扇門又關上，退了出來。總覺得後面有人在拽他。回頭一看，孩子穿的襪子粘在了他腳後跟上。"
+    "ko": "거실에 들어서자 창가에 서 있던 아이가 커튼을 한쪽으로 몰았다. “여기 서 보세요. 여기가 제일 잘 보여요.”\n\n민준은 강 쪽을 봤다. 아이가 옆에서 소매를 당겼다. “거기 말고요. 밑에요.”\n\n버스 한 대가 정류장에 섰다. “우리 아빠 저 버스 타고 와요. 빨간 가방 멘 사람 있죠?”\n\n아이는 손바닥으로 유리에 김을 닦고는 민준한테 자리를 조금 더 내줬다. 두 사람이 이마를 나란히 대고 빨간 가방이 건물 아래로 사라질 때까지 지켜봤다.",
+    "en": "As Minjun stepped into the living room, a child swept the curtain aside. “Stand here. You can see it best from here.”\n\nMinjun looked out at the river. The child tugged at his sleeve. “Not there. Down there.”\n\nA bus pulled up at the stop. “That’s Dad’s bus. See the man with the red backpack?”\n\nThe child wiped a patch of mist off the glass and made a little more room. Side by side, foreheads against the window, they watched until the red backpack disappeared beneath them.",
+    "ja": "リビングに入ると、窓辺にいた子がカーテンを片側に寄せた。「ここに立ってみて。ここがいちばんよく見えるよ」\n\nミンジュンが川のほうを見ると、子どもが袖を引いた。「そっちじゃなくて、下だよ」\n\n停留所にバスが一台止まった。「パパ、あれに乗って帰ってくるんだ。赤いリュックの人、見える？」\n\n子どもは手のひらでガラスの曇りを拭いて、もう少し横にずれた。二人は並んで窓に額をつけ、赤いリュックが建物の下に隠れるまで見ていた。",
+    "zh-CN": "Minjun刚走进客厅，窗边的孩子就把窗帘拉到一边。“您站这儿看，这儿看得最清楚。”\n\nMinjun朝江面望去。孩子拉了拉他的袖子。“不是那边，是下面。”\n\n一辆公交车进了站。“我爸爸就坐这趟车回来。看见背红书包的那个人了吗？”\n\n孩子用手掌擦了擦玻璃上的雾气，又往旁边挪了挪。两人并排把额头贴在窗上，一直看到红书包消失在楼下。",
+    "zh-TW": "Minjun一走進客廳，窗邊的孩子就把窗簾拉到一旁。「你站這裡看，這裡看得最清楚。」\n\nMinjun往江面望去。孩子拉了拉他的袖子。「不是那邊，是下面。」\n\n一輛公車靠站了。「我爸爸都搭這班車回來。看到背紅色背包的那個人了嗎？」\n\n孩子用手掌擦了擦玻璃上的霧氣，又往旁邊挪了一點。兩人並肩把額頭貼在窗上，看著紅色背包消失在樓下。"
   },
   "change_1": {
-    "ko": "“저기 건너요. 아버지가 계단 없는 집을 찾으신대요. 같이 살려고.”\n\n부동산 주인이 줄을 그어 가면서 창문에서 보이는 집을 찾아 줬다. 엘리베이터가 있으면 되지 않느냐고 물었다. 거긴 현관에서 엘리베이터까지 들어갈 때 계단이 있단다.\n\n민준은 창밖으로 작은 트럭이 짐을 싣고 가는 걸 봤다. 건너편으로 가려면 큰길로 빙 돌아야 했다. “저 얼마 되지도 않는 거리를 가는 데도 사람을 여럿 부르네요.” “그 집 살던 세월이 있잖아요.”",
-    "en": "\"Across the way there. Their father's looking for a place without stairs. So they can all live together.\"\n\nThe realtor drew a line and found the building visible from the window. Wouldn't an elevator do? Minjun asked. There were steps between the entrance and the elevator over there, he said.\n\nMinjun watched a small truck pull away loaded with things outside the window. To get across, you had to go all the way around by the main road. \"They need that many people for such a short distance.\" \"There are all the years they lived in that house.\"",
-    "ja": "「あそこの向かいですよ。お父さんが階段のない家を探してるんですって。一緒に住むために」\n\n不動産屋の主人が線を引きながら、窓から見える建物を探してくれた。エレベーターがあればいいんじゃないかと訊いた。あそこは、玄関からエレベーターまで入るのに段差があるのだという。\n\nミンジュンは、窓の外で小さなトラックが荷物を積んで出ていくのを見た。向かいへ行くには大通りをぐるっと回らなければならない。「あんなにわずかな距離を行くのにも、人を何人も呼ぶんですね」「あの家で暮らした年月がありますから」",
-    "zh-CN": "“就在对面那边。说是他父亲要找没有台阶的房子，好一起住。”\n\n中介老板一边画线，一边找出窗外能看见的那栋楼。Minjun问，有电梯不就行了？老板说，那边从门口到电梯还要上几级台阶。\n\nMinjun看着窗外一辆小卡车装着东西开走。去对面得绕大马路一圈。“那么一点距离，还要叫好几个人来搬。”“在那房子里住过的那些年月，都在里面呢。”",
-    "zh-TW": "「就在對面那邊。說是他父親要找沒有臺階的房子，好一起住。」\n\n中介老闆一邊畫線，一邊找出窗外能看見的那棟樓。Minjun問，有電梯不就行了？老闆說，那邊從門口到電梯還要上幾級臺階。\n\nMinjun看著窗外一輛小卡車裝著東西開走。去對面得繞大馬路一圈。「那麼一點距離，還要叫好幾個人來搬。」「在那房子裡住過的那些年月，都在裡面呢。」"
+    "ko": "“건너편 단지로 가세요. 아버지랑 같이 사시려고요.” 중개사가 벽에 걸린 지도에서 큰길 양쪽을 짚었다.\n\n“여기도 엘리베이터 있잖아요.” “있죠. 근데 거기까지 가려면 계단을 여섯 칸 올라가야 돼요.”\n\n민준은 매물표를 뒤집어 봤다. 방은 몇 개고 욕실은 몇 개인지, 차는 몇 대까지 댈 수 있는지 다 적혀 있었다. 계단 얘기는 없었다.\n\n“그럼 건너편은요?” 중개사가 자리에서 일어나 지도 맨 아래를 짚었다. “정류장에서 내려서 현관까지 쭉 평지예요.”",
+    "en": "“Just across the road. The owner’s father is moving in with them.” The agent pointed to the two apartment complexes on the wall map.\n\n“Doesn’t this building have an elevator?” “It does. You have to climb six steps to get to it.”\n\nMinjun turned the listing over. Bedrooms, bathrooms, even the number of parking spaces. Nothing about the steps.\n\n“What about the other side?” The agent got up and pointed lower down the map. “Flat all the way from the bus stop to the entrance.”",
+    "ja": "「道の向かいのマンションに引っ越すそうです。お父さんと一緒に暮らすんですって」担当者は壁の地図で、大通りを挟んだ二か所を指した。\n\n「こっちもエレベーターはありますよね」「ありますよ。ただ、そこまでに階段が六段あるんです」\n\n物件資料を裏返した。部屋の数も浴室の数も、車を何台置けるかまで書いてあった。階段のことはどこにもなかった。\n\n「じゃあ、向かいは？」担当者は立ち上がって地図の下のほうを指した。「バス停から玄関までずっと平らですよ」",
+    "zh-CN": "“搬到马路对面的小区去，打算接父亲来一起住。”中介在墙上的地图上指了指大路两边的两个小区。\n\n“这边也有电梯吧？”“有啊，不过到电梯前还得上六级台阶。”\n\nMinjun把房源单翻了过来。几间卧室、几个卫生间，连能停几辆车都写着。没提那六级台阶。\n\n“那对面呢？”中介起身指了指地图下方。“从公交站到楼门口，一路都是平地。”",
+    "zh-TW": "「搬到馬路對面的社區，打算接父親來一起住。」房仲指了指牆上地圖裡隔著大馬路的兩個社區。\n\n「這邊也有電梯吧？」「有啊，可是要搭電梯，得先爬六階樓梯。」\n\nMinjun把物件資料翻過來。幾房幾衛，連能停幾輛車都寫了。沒提那六階樓梯。\n\n「那對面呢？」房仲站起來，指著地圖下方。「從公車站到大門口，一路都是平地。」"
   },
   "change_return0": {
-    "ko": "부동산에서 보았던 집을 그려 보는데 실내 자전거가 놓이던 자리만 정확했다. 자전거가 밀리면서 생긴 둥근 흠집이 있었다. 아이는 거기 발을 맞춰 서서 밖을 내다봤다.",
-    "en": "Trying to picture the place he'd seen with the realtor, the only thing he got exactly right was where the exercise bike had stood. There was a curved scuff where it had been pushed. The child had stood with feet lined up on it, looking out.",
-    "ja": "不動産屋で見た部屋を描いてみると、エアロバイクが置かれていた場所だけが正確だった。バイクを押したときにできた丸い傷があった。子どもはそこに足をそろえて立ち、外を眺めていた。",
-    "zh-CN": "他试着画出在中介那儿看过的房子，只有健身车摆的位置画得准。推车时留下了一道圆圆的划痕。孩子就把脚踩在那里站着，往外看。",
-    "zh-TW": "他試著畫出在中介那兒看過的房子，只有健身車擺的位置畫得準。推車時留下了一道圓圓的劃痕。孩子就把腳踩在那裡站著，往外看。"
+    "ko": "지난주에 본 집을 그리다가 거실 창가에 작은 동그라미를 쳤다. 아이가 밖을 내다보던 자리였다. 방이 몇 개였는지는 벌써 가물가물했다.",
+    "en": "As he sketched the apartment he’d seen last week, Minjun drew a small circle by the living room window, right where the child had stood looking out. He could barely remember how many bedrooms there were.",
+    "ja": "先週見た部屋を描きながら、リビングの窓辺に小さな丸をつけた。子どもが外を眺めていた場所だ。部屋数はもうよく思い出せなかった。",
+    "zh-CN": "画上周看过的房子时，Minjun在客厅窗边画了个小圈。那是孩子站着往外看的地方。至于有几间卧室，他已经记不清了。",
+    "zh-TW": "畫上週看過的房子時，Minjun在客廳窗邊畫了個小圈。那是孩子站著往外看的地方。至於有幾間臥室，他已經記不清了。"
   },
   "change_return1": {
-    "ko": "부동산 주인이 손으로 가리키던 자리를 그려 봤다. 여기서 저기까지. 두 집을 가르는 큰길에 건널목이 몇 개나 있는지는 결국 지도에서 다시 찾아봤다.",
-    "en": "He tried drawing where the realtor had pointed. From here to there. In the end he had to look up on the map how many crosswalks there were on the main road dividing the two buildings.",
-    "ja": "不動産屋の主人が指さしていた場所を描いてみた。ここからあそこまで。二つの家を隔てる大通りに横断歩道がいくつあるかは、結局地図でもう一度探した。",
-    "zh-CN": "他试着画出中介老板用手指过的地方。从这里到那里。隔开两栋房子的大马路上有几条斑马线，最后还是去地图上重新找的。",
-    "zh-TW": "他試著畫出中介老闆用手指過的地方。從這裡到那裡。隔開兩棟房子的大馬路上有幾條斑馬線，最後還是去地圖上重新找的。"
+    "ko": "지난주에 중개사가 말한 두 단지를 지도에서 찾았다. 수첩에 두 단지 사이로 큰길을 긋고, 정류장에서 현관까지 연필을 떼지 않고 선을 그었다.",
+    "en": "Minjun found the two complexes the agent had mentioned last week on a map. In his notebook he drew the main road between them, then traced a line from the bus stop to the entrance without lifting his pencil.",
+    "ja": "先週、不動産屋で聞いた二つのマンションを地図で探した。手帳にその間を通る大通りを描き、バス停から玄関まで鉛筆を離さずに一本の線を引いた。",
+    "zh-CN": "Minjun在地图上找到了上周中介提到的两个小区。他在本子上画出中间那条大路，又从公交站一笔画到楼门口。",
+    "zh-TW": "Minjun在地圖上找到上星期房仲提到的兩個社區。他在筆記本畫出中間那條大馬路，再從公車站一筆畫到大門口。"
   },
   "change_return": {
-    "ko": "민준은 양쪽에 똑같은 네모를 두 개 그려 놓았다. 한쪽에 처음 서울 올 때 갖고 싶었던 걸 그렸다. 침대랑 식탁이 그려졌고 그 사이사이에 내 몸 하나 들어갈 자리들이 여럿 있었다. 남이 거기서 뭘 하고 살지 생각해 본 적이 없었다.\n\n한 사람한테는 그 집이 가야 하는 곳이고, 다른 사람한테는 얼른 떠나야 하는 곳이었다. 나는 그걸 모르고 그 사람 집만 몇 년을 들여다봤다.\n\n민준은 그때 처음으로 집에서 내다보는 바깥을 그렸다. 창문 아래 가게, 거기 불이 꺼지면 길 끝까지 노란 불빛이 남는 정류장, 그 정류장에서 내려 집 쪽을 보고 걸어오는 사람 하나.",
-    "en": "Minjun drew two identical squares side by side. In one he drew what he'd wanted when he first came to Seoul. A bed and a dining table, and scattered between them, a number of spaces just big enough for his own body. He had never once thought about what someone else's life there might look like.\n\nFor one person, that home was where they had to get to; for another, a place they had to leave as soon as they could. Not knowing that, he had spent years looking at someone else's home.\n\nFor the first time, Minjun drew the outside as seen from the home. The shop below the window, the bus stop whose yellow light stayed to the end of the street when the shop went dark, and one person getting off at that stop and walking toward the building.",
-    "ja": "ミンジュンは両側に同じ四角を二つ描いた。片方には、初めてソウルに来たとき欲しかったものを描いた。ベッドと食卓が描かれ、そのあいだあいだに、僕の体一つが入る場所がいくつもあった。他人がそこで何をして暮らすかなど、考えたこともなかった。\n\nある人にとってその家は行かなければならない場所で、別の人にとっては早く出ていかなければならない場所だった。僕はそれを知らずに、その人の家ばかり何年も覗き込んでいた。\n\nミンジュンはそのとき初めて、家から見た外を描いた。窓の下の店、その明かりが消えると通りの端まで黄色い光が残るバス停、そのバス停で降りて家のほうを見ながら歩いてくる人を一人。",
-    "zh-CN": "Minjun在两边画了两个一样的方框。一边画上他刚来首尔时想要的东西。床和餐桌画上了，中间零零散散留着好几处只够塞下他一个人的地方。别人在那里会怎么过日子，他从没想过。\n\n对一个人来说，那套房是非去不可的地方；对另一个人来说，却是得赶紧离开的地方。他不知道这些，就盯着人家的房子看了好几年。\n\n那时，Minjun第一次画了从家里望出去的外面。窗下的店；店里灯一灭，黄色灯光还亮到街尽头的公交站；还有一个在那个站下车、朝着家这边走来的人。",
-    "zh-TW": "Minjun在兩邊畫了兩個一樣的方框。一邊畫上他剛來首爾時想要的東西。床和餐桌畫上了，中間零零散散留著好幾處只夠塞下他一個人的地方。別人在那裡會怎麼過日子，他從沒想過。\n\n對一個人來說，那套房是非去不可的地方；對另一個人來說，卻是得趕緊離開的地方。他不知道這些，就盯著人家的房子看了好幾年。\n\n那時，Minjun第一次畫了從家裡望出去的外面。窗下的店；店裡燈一滅，黃色燈光還亮到街盡頭的公車站；還有一個在那個站下車、朝著家這邊走來的人。"
+    "ko": "수첩을 한 장 넘겼다. 이번에는 내가 살고 싶은 집을 그려 볼까.\n\n커다란 창문을 그리고 그 아래에 정류장을 그렸다. 버스에서 한 사람이 내렸다. 정류장부터 집까지 가는 길에 가로등을 하나씩 그려 넣었다.\n\n창가에 한 사람을 더 그리다가 연필을 멈췄다. 나는 어느 쪽이지?",
+    "en": "He turned the page. What would the place he wanted to live in look like?\n\nHe drew a big window with a bus stop below it. One person stepped off a bus. He drew streetlights one by one along the way home.\n\nHe started to draw a second person by the window and paused. Which one was he?",
+    "ja": "手帳を一枚めくった。今度は自分が住みたい家を描いてみようか。\n\n大きな窓を描いて、その下にバス停を描いた。バスから一人降りてきた。バス停から家までの道に街灯を一本ずつ描き足した。\n\n窓辺にもう一人描きかけて、鉛筆を止めた。俺はどっちだろう。",
+    "zh-CN": "他翻过一页。这回，画画自己想住的家吧。\n\n他画了一扇大窗户，窗下有个公交站。一个人从车上下来。他沿着从车站到家的路，一盏一盏添上了路灯。\n\n他在窗边又画了个人，画到一半停下了笔。哪个是自己呢？",
+    "zh-TW": "他翻了一頁。這次，來畫畫自己想住的家吧。\n\n他畫了一扇大窗戶，窗下有個公車站。一個人下了車。他沿著從車站到家的路，一盞一盞添上路燈。\n\n他在窗邊又畫了一個人，畫到一半停下筆來。哪個才是自己呢？"
   },
   "change_return_a": {
-    "ko": "나를 집 안에 그려 넣는다",
-    "en": "Draw yourself inside the home.",
-    "ja": "自分を家の中に描き入れる",
-    "zh-CN": "把自己画进屋里",
-    "zh-TW": "把自己畫進屋裡"
+    "ko": "창가에서 기다리는 사람을 나로 그린다",
+    "en": "Draw yourself waiting at the window.",
+    "ja": "窓辺で待っているほうを自分にする",
+    "zh-CN": "把窗边等人的那个画成自己",
+    "zh-TW": "把窗邊等人的那個畫成自己"
   },
   "change_return_b": {
-    "ko": "바깥에서 걸어오는 사람을 나로 그린다",
-    "en": "Draw yourself as the person walking in from outside.",
-    "ja": "外から歩いてくる人を自分として描く",
-    "zh-CN": "把从外面走来的人画成自己",
-    "zh-TW": "把從外面走來的人畫成自己"
+    "ko": "정류장에서 걸어오는 사람을 나로 그린다",
+    "en": "Draw yourself walking home from the bus stop.",
+    "ja": "バス停から歩いてくるほうを自分にする",
+    "zh-CN": "把从车站走来的那个画成自己",
+    "zh-TW": "把從車站走來的那個畫成自己"
   },
   "change_return_0": {
-    "ko": "창밖을 보고 있는 얼굴에 점을 찍어 눈을 그렸다. 이렇게 작은 선 하나로도 사람이 누굴 기다리는 것처럼 보였다. 민준은 정류장에서 집까지 길을 조금 더 환하게 칠했다.",
-    "en": "He put dots on the face at the window for eyes. Even one tiny mark like that made the person look as if they were waiting for someone. Minjun colored the path from the bus stop to the building a little brighter.",
-    "ja": "窓の外を見ている顔に点を打って目を描いた。こんな小さな線一本でも、人は誰かを待っているように見えた。ミンジュンは、バス停から家までの道をもう少し明るく塗った。",
-    "zh-CN": "他在望着窗外的那张脸上点了两点当眼睛。只这么一小笔，人就像在等谁。Minjun把公交站到家的那段路涂得更亮了一些。",
-    "zh-TW": "他在望著窗外的那張臉上點了兩點當眼睛。只這麼一小筆，人就像在等誰。Minjun把公車站到家的那段路塗得更亮了一些。"
+    "ko": "창가에 선 사람에게 내 눈썹을 그려 줬다. 너무 진해서 화난 것 같았다. 지우개 모서리로 눈썹 끝을 살짝 지웠다.\n\n아래쪽 사람은 아직 정류장 앞인데 벌써 현관문을 열어 놓은 그림이 됐다.",
+    "en": "He gave the person at the window his own eyebrows. They’d come out so dark he looked angry. He softened the tips with the corner of his eraser.\n\nThe figure below was still at the bus stop, and he’d already drawn the front door wide open.",
+    "ja": "窓辺の人に自分の眉を描き足した。濃すぎて怒ってるみたいだ。消しゴムの角で眉尻を少し削った。\n\n下の人はまだバス停にいるのに、玄関のドアはもう開けて描いていた。",
+    "zh-CN": "他给窗边的人画上自己的眉毛。颜色太重，看着像在生气。他用橡皮的一角轻轻擦淡了眉梢。\n\n楼下的人还在车站，他已经把家门画成敞开的了。",
+    "zh-TW": "他替窗邊的人畫上自己的眉毛。顏色太重，看起來像在生氣。他用橡皮擦的一角輕輕擦淡眉尾。\n\n樓下的人還在公車站，他已經把家門畫成開著的了。"
   },
   "change_return_1": {
-    "ko": "들고 있는 게 없으니까 꼭 출근하다가 늦은 사람 같았다. 양손 가득 장 본 걸 들려 줬다. 그걸로도 모자라서 한쪽에 대파를 삐죽 내밀게 그렸다. 이제 누가 봐도 집으로 가는 길이었다.",
-    "en": "With empty hands, the figure looked like someone late for work. He gave him armfuls of groceries. When that still wasn't enough, he drew a green onion sticking out of one bag. Now anyone could see he was on his way home.",
-    "ja": "何も持っていないので、出勤途中に遅れた人みたいだった。両手いっぱいの買い物袋を持たせた。それでも足りなくて、片方から長ネギがにょきっと突き出るように描いた。これで誰が見ても、家へ帰る道だった。",
-    "zh-CN": "两手空空，倒像个上班迟到的人。他给那人画上了满满两手的购物袋。还嫌不够，又让一根大葱从一边袋口支棱出来。这下谁看都知道，是在回家的路上。",
-    "zh-TW": "兩手空空，倒像個上班遲到的人。他給那人畫上了滿滿兩手的購物袋。還嫌不夠，又讓一根大蔥從一邊袋口支稜出來。這下誰看都知道，是在回家的路上。"
+    "ko": "정류장에서 내린 사람의 양손에 장바구니를 하나씩 들려 줬다. 한쪽에는 대파가 삐죽 나왔다.\n\n창가에 있는 사람이 손을 흔들었다. 나도 흔들어야 하는데. 민준은 오른손에 든 장바구니를 지우고 왼손에 두 개를 다 그려 넣었다.",
+    "en": "He drew a bag of groceries in each hand of the person at the bus stop. A long green onion stuck out of one.\n\nThe person at the window waved. How was he going to wave back? Minjun erased the bag in his right hand and drew both bags in his left hand.",
+    "ja": "バス停で降りた人の両手に買い物袋を一つずつ持たせた。片方から長ねぎがのぞいた。\n\n窓辺の人が手を振っている。こっちも振り返したいな。ミンジュンは右手の袋を消して、袋を二つとも左手に持たせた。",
+    "zh-CN": "他给下车的人一手画了一个购物袋，一边还露出一截大葱。\n\n窗边的人在挥手。他也想挥挥手。Minjun擦掉右手的袋子，把两袋菜都画到了左手上。",
+    "zh-TW": "他讓下車的人兩手各提一袋菜，其中一袋露出一截大蔥。\n\n窗邊的人正揮著手。他也想揮手。Minjun擦掉右手的袋子，把兩袋菜都畫到左手上。"
   },
   "place": {
     "ko": "동네 도서관 입구에 접이식 의자가 잔뜩 쌓여 있었다. 오늘 책을 반납하러 온 사람이면 하나씩 안쪽으로 날라 달라는 종이가 붙었다. 민준은 반납할 책이 없어도 의자를 날라도 되느냐고 물었다.\n\n사서가 고개를 갸웃거리더니 하나만 들어 보라고 했다. 민준은 둘씩 옮길 수 있을 것 같았다. 손가락을 어디에 넣어야 안 접히는지 안 다음부터는 그랬다.\n\n늘어놓은 의자 앞에는 저마다 이름이 쓰인 종이가 올려져 있었다. 그중 두 개를 뒤집고 사서가 한쪽부터 한 자리씩 당겨 달라고 했다. 둘이 못 오기 때문에 맨 앞줄을 비워 둬야 했다.\n\n“맨 앞을요?” “안 그래도 앞에 아무도 앉기 싫어하는데, 맨 뒤에 두 자리가 더 생기면 아무도 안 나오죠.”\n\n그 말이 맞았다. 사서가 뒷자리를 벽으로 밀어 붙이니 방금까지 꽉 찬 교실 같던 자리가 제법 작은 거실처럼 보였다. 걸레질을 하던 사람이 연단 밑에서 얼음물 한 통을 꺼내더니 의자 밑에 놓았다.",
@@ -3521,11 +3605,11 @@
     "zh-TW": "紙牌遮住了朝窗外看的那張臉。他挪開紙牌，又看見了畫在屋裡的自己。"
   },
   "closing_outside": {
-    "ko": "번호표 밑으로 대파 끝이 삐져나왔다. 종이를 밀자 양손에 장을 봐 들고 집으로 걸어오는 민준이 보였다.",
-    "en": "A green onion poked out from under the tag. He nudged it aside. There he was, walking home with groceries in both hands.",
-    "ja": "札の下からねぎの先が出ていた。ずらすと両手に買い物袋を提げて帰る自分が見えた。",
-    "zh-CN": "纸牌底下露出一截葱尖。他推开纸牌，看见自己两手提着菜正往家走。",
-    "zh-TW": "紙牌底下露出一截蔥尖。他推開紙牌，看見自己兩手提著菜正往家走。"
+    "ko": "번호표 밑으로 대파 끝이 삐져나왔다. 종이를 밀자 장바구니를 들고 집으로 걸어오는 민준이 보였다.",
+    "en": "The tip of a green onion poked out from under the ticket. He slid it aside. There he was, walking home with the groceries.",
+    "ja": "番号札の下から長ねぎの先がのぞいていた。紙をずらすと、買い物袋を提げて家に向かうミンジュンが見えた。",
+    "zh-CN": "取衣单下面露出一截葱尖。他把纸挪开，看见画里的自己正提着菜往家走。",
+    "zh-TW": "取衣單底下露出一截蔥尖。他把紙移開，看見畫裡的自己正提著菜往家走。"
   },
   "floor_kitchen": {
     "ko": "다은이 부엌 사진을 보내며 팔꿈치 자리까지 쟀느냐고 물어본 게 생각났다. 민준은 도면에서 문이 열리는 쪽을 먼저 찾았다.",
