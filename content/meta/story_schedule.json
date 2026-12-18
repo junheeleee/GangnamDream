@@ -15,6 +15,14 @@
       {"id":"arc_ch1_theme_network_first","weeks":[8,null],"priority":70,"when":{"all":["theme_network_run"],"none":["arc_ch1_network_first_seen"]}},
       {"id":"arc_ch1_theme_invest_deep","weeks":[8,null],"priority":80,"when":{"all":["theme_invest_run"],"none":["arc_ch1_invest_deep_seen"]}}
     ],
+    "first_settlement": [
+      {"id":"arc_money_check_low","weeks":[9,null],"priority":10,"when":{"none":["arc_money_check_seen"],"assets_below":1000000}},
+      {"id":"arc_money_check_mid","weeks":[9,null],"priority":20,"when":{"none":["arc_money_check_seen"],"min_assets":1000000,"assets_below":30000000}},
+      {"id":"arc_money_check_high","weeks":[9,null],"priority":30,"when":{"none":["arc_money_check_seen"],"min_assets":30000000}}
+    ],
+    "thin_wall": [
+      {"id":"arc_gosiwon_wall","weeks":[11,null],"priority":10,"when":{"none":["arc_gosiwon_wall_seen"],"housing":"gosiwon"}}
+    ],
     "after_wall": [
       {"id":"arc_rescue_job","weeks":[10,null],"priority":10,"when":{"job":"","none":["arc_rescue_job_seen","startup_intent","creator_started"],"hanbit_rescue":true}}
     ]

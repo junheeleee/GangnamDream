@@ -21,6 +21,7 @@ func _ready() -> void:
 	_check_first_year()
 	_check_route_reactions()
 	_check_row_selection()
+	_check_settlement_and_wall()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -120,3 +121,31 @@ func _check_row_selection() -> void:
 	for amount in [9, 16]:
 		GameState.money = amount
 		_expect(SCHEDULE.select(rows, 3, flags), "later", "money outside range")
+
+
+func _check_settlement_and_wall() -> void:
+	var saved_money: float = GameState.money
+	var saved_home: String = GameState.housing
+	var saved_loans := GameState.loans
+	GameState.loans = {"bank": 8000000.0}
+	GameState.housing = "gosiwon"
+	GameState.money = 0.0
+	var offset: float = GameState.get_total_asset_value()
+	for pair in [
+		[-100.0, "low"], [999999.5, "low"], [1000000.0, "mid"],
+		[29999999.5, "mid"], [30000000.0, "high"], [30000000.5, "high"],
+	]:
+		GameState.money = pair[0] - offset
+		var expected := "arc_money_check_" + str(pair[1])
+		_expect(SCHEDULE.pick("first_settlement", 8, {}), "", "too early")
+		_expect(SCHEDULE.pick("first_settlement", 9, {}), expected, "net assets, not cash")
+		_expect(SCHEDULE.pick("first_settlement", 240, {}), expected, "late settlement")
+		_expect(SCHEDULE.pick("first_settlement", 11, {"arc_money_check_seen": true}), "", "settled")
+	_expect(SCHEDULE.pick("thin_wall", 10, {}), "", "wall before week 11")
+	_expect(SCHEDULE.pick("thin_wall", 11, {}), "arc_gosiwon_wall", "still living here")
+	_expect(SCHEDULE.pick("thin_wall", 12, {"arc_gosiwon_wall_seen": true}), "", "wall already seen")
+	GameState.housing = "oneroom"
+	_expect(SCHEDULE.pick("thin_wall", 11, {}), "", "moved out")
+	GameState.housing = saved_home
+	GameState.money = saved_money
+	GameState.loans = saved_loans

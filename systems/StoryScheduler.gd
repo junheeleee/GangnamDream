@@ -14,22 +14,25 @@ static func pick(slot: String, week: int, flags: Dictionary) -> String:
 static func select(rows: Array, week: int, flags: Dictionary) -> String:
 	var selected := ""
 	var best := 0
+	# Adjacent bands share one valuation. A resolved bridge can change the
+	# balance, so never retain it between picks, even within the same week.
+	var facts := {}
 	for row: Dictionary in rows:
 		var window: Array = row.weeks
 		if week < window[0] or (window[1] != null and week > window[1]):
 			continue
 		if not selected.is_empty() and row.priority >= best:
 			continue
-		if not _matches(row.when, flags):
+		if not _matches(row.when, flags, facts):
 			continue
 		selected = row.id
-		if row.has("prefer") and not _matches(row.prefer, flags):
+		if row.has("prefer") and not _matches(row.prefer, flags, facts):
 			selected = row.fallback
 		best = int(row.priority)
 	return selected
 
 
-static func _matches(conditions: Dictionary, flags: Dictionary) -> bool:
+static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionary) -> bool:
 	# An empty fieldwork dictionary still means that the player opted in.
 	for key in conditions.get("present", []):
 		if not flags.has(key):
@@ -47,7 +50,7 @@ static func _matches(conditions: Dictionary, flags: Dictionary) -> bool:
 	if conditions.has("any_of"):
 		var matched := false
 		for branch: Dictionary in conditions.any_of:
-			if _matches(branch, flags):
+			if _matches(branch, flags, facts):
 				matched = true
 				break
 		if not matched:
@@ -63,6 +66,15 @@ static func _matches(conditions: Dictionary, flags: Dictionary) -> bool:
 		return false
 	if conditions.has("max_money") and GameState.money > conditions.max_money:
 		return false
+	if conditions.has("housing") and GameState.housing != conditions.housing:
+		return false
+	if conditions.has("min_assets") or conditions.has("assets_below"):
+		if not facts.has("assets"):
+			facts.assets = float(GameState.get_total_asset_value())
+		if conditions.has("min_assets") and facts.assets < conditions.min_assets:
+			return false
+		if conditions.has("assets_below") and facts.assets >= conditions.assets_below:
+			return false
 	if conditions.has("relationship"):
 		# Cast getters may initialize a record. Previews must not write one.
 		var relation: Dictionary = conditions.relationship

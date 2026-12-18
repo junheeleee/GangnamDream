@@ -31,10 +31,6 @@ with open("content/assets.json", encoding="utf-8") as asset_file:
     ASSET_IDS = frozenset(row["id"] for row in json.load(asset_file))
 VERBOSE = "--verbose" in sys.argv
 BRIDGE_EVENTS = {
-    "arc_money_check_low",
-    "arc_money_check_mid",
-    "arc_money_check_high",
-    "arc_gosiwon_wall",
     "arc_invest_guidance",
     "arc_paycheck_reality",
     "arc_office_routine",
@@ -247,6 +243,8 @@ while i < len(raw):
     i += 1
 
 slots = story_schedule.read()
+for bridge_slot in story_schedule.BRIDGE_SLOTS:
+    BRIDGE_EVENTS.update(story_schedule.targets(slots[bridge_slot]))
 triggers = []  # (arc_id, [conditions])
 stack = []
 for ind, tx in merged:
@@ -1810,6 +1808,13 @@ EXPECTED_CHAPTER1 = {
     },
 }
 
+# The old literal-return scanner omitted "return money_check_id". Both
+# trajectories reach the middle band, B one week later due to the chart.
+FIRST_SETTLEMENT_WEEK = {
+    "A 정석/다은보냄/사기": 10,
+    "B 비정석/진실/committed": 11,
+}
+
 EXPECTED_CHAPTER1_BRIDGES = {
     11: ["arc_gosiwon_wall"],
     12: ["arc_invest_guidance"],
@@ -2684,11 +2689,15 @@ for name, spine, traj, hook, choice_indices in PATHS:
     chapter1_bridges = {
         turn: bridge_ids for turn, bridge_ids in bridge_log.items() if turn <= 48
     }
-    if chapter1_bridges != EXPECTED_CHAPTER1_BRIDGES:
+    settlement_week = FIRST_SETTLEMENT_WEEK[name]
+    expected_bridges = dict(EXPECTED_CHAPTER1_BRIDGES)
+    expected_bridges[settlement_week] = [
+        "arc_money_check_mid", *expected_bridges.get(settlement_week, [])]
+    if chapter1_bridges != expected_bridges:
         fail += 1
         print("  ✗ 1장 비차단 다리 회귀:", chapter1_bridges)
     else:
-        print("  ✓ 1장 비차단 다리 4개 고정·생존직 사무실 장면 0")
+        print("  ✓ 1장 첫 정산과 후속 장면 4개 순서 고정·생존직 사무실 장면 0")
     hyunsu_sequence = [
         event_id for _, event_id in sorted(chapter1_log.items())
         if event_id in HYUNSU_CHAPTER1_SEQUENCE

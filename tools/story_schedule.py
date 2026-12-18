@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 TABLE = ROOT / "content/meta/story_schedule.json"
 CALL = re.compile(r'var (\w+) := STORY_SCHEDULER\.pick\("(\w+)", t, f\)')
 KEYS = ("present", "all", "none")
+# Each bridge slot can consume a choice and then fall through to the next.
+BRIDGE_SLOTS = ("first_settlement", "thin_wall")
 
 
 def require(ok, where):
@@ -23,7 +25,9 @@ def name(key):
 def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         *KEYS, "job", "min_money", "max_money", "relationship", "hanbit_rescue",
-        "full_run", "tendency", "any_of"}, where)
+        "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing"}, where)
+    if "housing" in conditions:
+        require(name(conditions["housing"]), where + " housing")
     require(type(conditions.get("full_run", False)) is bool, where + " full_run")
     require(conditions.get("tendency", "") in ("", "career", "invest", "found"),
             where + " tendency")
@@ -41,11 +45,13 @@ def validate_conditions(conditions, where, *, alternative=False):
     require(not set(conditions.get("all", [])) & set(conditions.get("none", [])), where)
     job = conditions.get("job", "")
     require(job == "" or name(job), where)
-    for key in ("min_money", "max_money"):
+    for key in ("min_money", "max_money", "min_assets", "assets_below"):
         require(type(conditions.get(key, 0)) is int, where)
     if {"min_money", "max_money"} <= conditions.keys():
         require(conditions["min_money"] <= conditions["max_money"], where)
     require(conditions.get("hanbit_rescue", True) is True, where)
+    if {"min_assets", "assets_below"} <= conditions.keys():
+        require(conditions["min_assets"] < conditions["assets_below"], where + " assets")
     if "relationship" in conditions:
         r = conditions["relationship"]
         require(isinstance(r, dict) and set(r) <= {"person", "min_affinity", "stages"}
@@ -62,9 +68,15 @@ def validate(table, block):
     calls = CALL.findall(block)
     require(isinstance(slots, dict) and slots and len(slots) == len(calls)
             and set(slots) == {slot for _, slot in calls}, "unwired or duplicate slot")
+    require(tuple(slot for _, slot in calls if slot in BRIDGE_SLOTS) == BRIDGE_SLOTS,
+            "bridge slot order")
     for var, slot in calls:
+        bridge = ""
+        if slot in BRIDGE_SLOTS:
+            bridge = (rf" and not _resolve_demo_narrative_bridge\(\n"
+                      rf"\1\t\t{var}, t, preview_only, resolve_bridges\)")
         pattern = (rf'(?m)^(\t+)var {var} := STORY_SCHEDULER\.pick\("{slot}", t, f\)\n'
-                   rf'\1if not {var}\.is_empty\(\):\n\1\treturn {var}$')
+                   rf'\1if not {var}\.is_empty\(\){bridge}:\n\1\treturn {var}$')
         require(re.search(pattern, block), slot + " must return the chosen event")
         priorities = set()
         require(isinstance(slots[slot], list) and slots[slot], slot)
@@ -134,6 +146,12 @@ def legacy_pick(rows, state):
             if c["job"] and c["job"] != state.current_job.get("id"):
                 return False
         if not c.get("min_money", state.money) <= state.money <= c.get("max_money", state.money):
+            return False
+        if "housing" in c and state.housing != c["housing"]:
+            return False
+        if "min_assets" in c and state.nav < c["min_assets"]:
+            return False
+        if "assets_below" in c and state.nav >= c["assets_below"]:
             return False
         if "relationship" in c:
             r = c["relationship"]

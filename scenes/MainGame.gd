@@ -9143,26 +9143,15 @@ func _next_arc_id(
 	if not after_cafe_id.is_empty():
 		return after_cafe_id
 
-	# ── 첫 정산 (턴 9) — 자산 구간이 장면을 고른다. 선택/AP의 결과가 화면으로. ──
-	if t >= 9 and not f.get("arc_money_check_seen", false):
-		var nav: float = GameState.get_total_asset_value()
-		var money_check_id := "arc_money_check_low"
-		if nav < 1_000_000.0:
-			money_check_id = "arc_money_check_low"      # 마이너스~빠듯: 통장 충격
-		elif nav < 30_000_000.0:
-			money_check_id = "arc_money_check_mid"       # 쌓이는 중: 첫 결실
-		else:
-			money_check_id = "arc_money_check_high"      # 3천만+: 이게 되네 (자신감/경고)
-		if not _resolve_demo_narrative_bridge(
-				money_check_id, t, preview_only, resolve_bridges):
-			return money_check_id
+	var settlement_id := STORY_SCHEDULER.pick("first_settlement", t, f)
+	if not settlement_id.is_empty() and not _resolve_demo_narrative_bridge(
+			settlement_id, t, preview_only, resolve_bridges):
+		return settlement_id
 
-	# ── 얇은 벽 — 고시원 새벽 3시 (턴 11, 고시원 거주 중에만) ──
-	if t >= 11 and GameState.housing == "gosiwon" \
-			and not f.get("arc_gosiwon_wall_seen", false):
-		if not _resolve_demo_narrative_bridge(
-				"arc_gosiwon_wall", t, preview_only, resolve_bridges):
-			return "arc_gosiwon_wall"
+	var wall_id := STORY_SCHEDULER.pick("thin_wall", t, f)
+	if not wall_id.is_empty() and not _resolve_demo_narrative_bridge(
+			wall_id, t, preview_only, resolve_bridges):
+		return wall_id
 
 	var after_wall_id := STORY_SCHEDULER.pick("after_wall", t, f)
 	if not after_wall_id.is_empty():
