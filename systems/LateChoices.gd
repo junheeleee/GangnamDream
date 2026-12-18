@@ -283,29 +283,42 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 	return {}
 
 
-# The final letter can follow a signature or a different countdown.
-# Keep the winning variant and its source paragraphs. The three older
-# sleep/rest/note variants already recall this choice themselves.
+# Several memories can be true on the final night. A signature or a letter
+# to Jiyeon takes the lead, but does not erase earlier decisions.
+const REST_FLAGS := ["final_burn","rested_finally","reflected_on_state"]
+const REST_WORDS := ["lastSleep","lastRest","lastNote"]
+const PLAN_FLAGS := ["final_gamble_taken","realistic_finish","drama_accepted"]
+const PLAN_WORDS := ["riskAgain","budgetAgain","windowAgain"]
+
+
+static func _recall(event: String, first: int, last: int, flags: Array, words: Array, lead: String) -> String:
+	if lead in flags: return ""
+	var choice := _read(event,first,last,flags.size())
+	if choice < 0: return ""
+	for i in flags.size():
+		if GameState.flags.get(flags[i],false) != (i == choice): return ""
+	return line(words[choice])
+
+
 static func _last_evening(id: String, body: String, variants: Dictionary) -> String:
 	if GameState.turn != 240: return body
-	const FLAGS := ["final_burn","rested_finally","reflected_on_state"]
-	const WORDS := ["lastSleep","lastRest","lastNote"]
+	var lead := ""
 	if id == LAST:
-		var active := false
 		for flag in variants:
 			if variants[flag] == body and GameState.flags.get(flag, false):
-				if flag in FLAGS: return body
-				active = true
+				lead = flag
 				break
-		if not active: return body
+		if lead.is_empty(): return body
 	elif id != FINAL_LETTERS[1] or body != DataRegistry.find_event(id).get("description"): return body
-	var choice := _read("arc_37_burn_or_light",204,214,3)
-	if choice < 0: return body
-	for i in FLAGS.size():
-		if GameState.flags.get(FLAGS[i],false) != (i == choice): return body
 	var cut := body.find("\n\n")
 	if cut < 0: return body
-	return body.left(cut)+"\n"+line(WORDS[choice])+body.substr(cut)
+	var opening := body.left(cut)
+	var rest := _recall("arc_37_burn_or_light",204,214,REST_FLAGS,REST_WORDS,lead)
+	if rest != "": opening += "\n"+rest
+	if GameState.flags.get("arc_endgame_sixmonths_seen",false) == true:
+		var plan := _recall("arc_endgame_sixmonths",216,237,PLAN_FLAGS,PLAN_WORDS,lead)
+		if plan != "": opening += "\n\n"+plan
+	return opening+body.substr(cut)
 
 
 # Keep the authored variants for earlier flags and the appended memory.

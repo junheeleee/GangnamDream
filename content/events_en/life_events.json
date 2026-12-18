@@ -1985,15 +1985,15 @@
   {
     "id": "health_sleep_debt",
     "title": "Sleep Debt",
-    "description": "Was up all night doing something. Couldn't sleep.\n\nWoke up with a heavy head.\nThis has been going on for three days now.",
+    "description": "For the third morning in a row, he woke before his alarm. This time he kept his eyes shut. Just as he started to drift off, it rang.\n\nHe washed his face and buried it in a towel. He could still hear water running.\n\nHe’d forgotten to turn off the tap.\n\nHe reached over and turned it off. There he was again, eyes closed, face pressed into the towel.",
     "choices": [
       {
-        "result_text": "Seven hours. First time in a while.\nNext day his head felt different. So this was the normal state.",
-        "text": "Tonight I sleep early, no excuses"
+        "result_text": "He wrote “tomorrow morning” beside the task he’d saved for the evening and got into bed early.\n\nWhen he opened his eyes, his alarm was ringing. He’d slept a full seven hours. As he reached over to silence it, he remembered what he’d written down.\n\nBy the time the alarm rang again, he was already folding his blanket.",
+        "text": "Call it a night early."
       },
       {
-        "result_text": "Two coffees. Pushed through. The work got done.\nBy evening his eyelids felt full of sand.",
-        "text": "Push through on coffee. There's work to do"
+        "result_text": "The second cup had gone cold. He downed it in one gulp and finished everything he’d meant to do that day.\n\nAt last he could sleep. He lay down. All day he’d struggled to keep his eyes open. Now he was wide awake.\n\nHe lay there with his eyes shut for a long time before giving in and checking the time again.",
+        "text": "Have some coffee and finish up today."
       }
     ]
   },

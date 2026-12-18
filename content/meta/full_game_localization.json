@@ -73064,8 +73064,8 @@
         "target_sha256": "f38993c9ce5ff76336ac4f2ef24320d6750c59eada7fe85c59e605ecd113bcbc"
       },
       "events:arc_final_week:/description_if_known/drama_accepted": {
-        "source_sha256": "880cdaa58e78d52de2797508cd268deb263354e84c489aeb38c171a45d085be5",
-        "target_sha256": "9204874c4caba4a77ecfbd81e59ab7b972ee51aad54b7cfd9ea0a74e7fa1bba2"
+        "source_sha256": "bee012348b0f226ee83d9d6ae8817514632f92366f41939c3451771da70fb93d",
+        "target_sha256": "bbe594c5c99723d06e1a00711e0996754b93a0a24667b9ecd5473b378ac01efc"
       },
       "events:arc_final_week:/description_if_known/drama_realized": {
         "source_sha256": "ecea8492325dc59868f42404bda57b16fae267e19102731fd2e100205e2a3723",
@@ -73088,8 +73088,8 @@
         "target_sha256": "cf1b13bf5a760df70f9d4a759d5374b5dbe4b2a70d0581d84c80b0ff33810234"
       },
       "events:arc_final_week:/description_if_known/final_gamble_taken": {
-        "source_sha256": "c010be35b312d658447eee1cacdf23ea37621c7302ada7c9a61c13e3f1e2e94d",
-        "target_sha256": "cf964c5b757f11af2d48c5efd64c225813dbf74f8d62d9bc13366767ba994209"
+        "source_sha256": "c44343cb3c21b1093d9a18716abf4c79fae3a301cfc1b36583cab8a228c55f24",
+        "target_sha256": "ea97848a72058dd086292e49b8929239816694c8282b36779c2d14e108344aee"
       },
       "events:arc_final_week:/description_if_known/final_last_bet_lost": {
         "source_sha256": "1239093aa4ce79e2c04fdc4c0eb7fa7152be75dbcb470ae2cb529cf87039b1b9",
@@ -73124,8 +73124,8 @@
         "target_sha256": "26e2560ac33a368e1283671b1c6f5bd813fd82ab6d3568911fd21ebfac2e55b5"
       },
       "events:arc_final_week:/description_if_known/realistic_finish": {
-        "source_sha256": "22f589bb69ae04cae4e2433ee9074e9afc841fe6210ace66d9ef37fac059ac9a",
-        "target_sha256": "5673b5ae0ffb505bd2a28b8cb6f5fb7202baca0bfe5fe806f98a5d4076c67184"
+        "source_sha256": "93c1976774db9215c43744671a3d40cf5fda606997d6c3161ba1271cac526b86",
+        "target_sha256": "144f6265225ca3ae42c990624592abdf3f2ea3583131f09821edf8917689062e"
       },
       "events:arc_final_week:/description_if_known/reflected_on_state": {
         "source_sha256": "ab71f60d3b357f882f57bea638f14e4f4a54df32f3b087c509d6dc2ee85c7a1b",
@@ -79104,24 +79104,24 @@
         "target_sha256": "b8cfbd143b6a30db4e96cc13ac5dd6f753c1dd6b9531c37cce69cf4baf6ef516"
       },
       "events:health_sleep_debt:/choices/0/result_text": {
-        "source_sha256": "f8dc2663f29ebe48a375260bebd8e5ebd7d020b0d0a368cb9ff95a6c80e0e08a",
-        "target_sha256": "46973fc07019b60e07becb67f8a1830141a3bf4eb2353478ad9e961289245a25"
+        "source_sha256": "a86fb347766a0332c91725cb8e24277d40832017a1c49e1dfb61716b4dbf757c",
+        "target_sha256": "bacd099ada38e8c6709c6ddf0e1fe27503ff1e2506707a24c2e1bb0c7119dc08"
       },
       "events:health_sleep_debt:/choices/0/text": {
-        "source_sha256": "bd4a77a9d3fd70a2be06c7539829bf5f53ad159c4a4bce9808c95a4ec378b513",
-        "target_sha256": "85010adeb2a7123cfaaaca534a13c6337f61dccd1ae9e17fb4e55feac2bfe287"
+        "source_sha256": "41b5611ab293fc0647018068674e4ae6d91857a568887190c728a8590766377b",
+        "target_sha256": "87f8a574a2876bdf65a947d26e52ab5e8fc6ccc73fec9c64f0cb6a6dd75c1872"
       },
       "events:health_sleep_debt:/choices/1/result_text": {
-        "source_sha256": "7a0d15a6f26a82e3623a735d2fe730975c7fb8f3b2f7e246070b946721295b74",
-        "target_sha256": "33431ee3e54a7405cfad2dacd3b1c1075ab81847b2b3a9f8b8dfb504ac1eb82d"
+        "source_sha256": "e14306f65fbe9bee7a9ab1a38c75a84b1ff24775ae334c2f309aa8166b71d5d9",
+        "target_sha256": "8fbb55296c4ea6866a7ecba9741cd6eadc4274ade74ac092985f9ce136206f67"
       },
       "events:health_sleep_debt:/choices/1/text": {
-        "source_sha256": "db50163ce198af33ee239f0c1373fe4458d40a5936c06f7d09b2d7820cb34157",
-        "target_sha256": "36960b4f8dec850d0cc74f835649f6d3018007ce3387b54150a59e78b639a688"
+        "source_sha256": "7074e98a53fcc13c67eb587c2e14bd5152e1de0cf8a39d1537cf1a5d48bcc7c0",
+        "target_sha256": "c1f1d62060d6c8098dd3d9bd80adedfab429b03203b342bb79045885e7736a12"
       },
       "events:health_sleep_debt:/description": {
-        "source_sha256": "338cc0df50650977ee18b19a4783de15ced2039296c4cd5ed97806921cb95d7d",
-        "target_sha256": "d4455ad3ca62be06e901a604ced0c2d2a4bca4b8ed457978589260c3f1abf66c"
+        "source_sha256": "69fca800be3cf8fda34158899f3cd0e75bc998f45899ca31a08aa856c5937633",
+        "target_sha256": "509437af6622dd64bdbaeb9d5a87744a6ffc8e40823661fe7f1aebe203e6a9e2"
       },
       "events:health_sleep_debt:/title": {
         "source_sha256": "5f201527fc3eaecc27f9cafea580d389618afda251de17d02b80bb43fcde4a9b",
@@ -111612,44 +111612,44 @@
         "target_sha256": "e3804aa76b6b6d253a9341fc1e0e04a28a859e41f386ac96ebc274cd8e45c85c"
       },
       "events:arc_endgame_sixmonths:/choices/0/result_text": {
-        "source_sha256": "36ffbcc19bfde87038b9e4fc01714dc752d156bf8e81bf46b32a7c18653f418a",
-        "target_sha256": "9e5cb969af84c935562a3685ec2fe73968afed13bb6074c8efb8f18f31356fd5"
+        "source_sha256": "125874b1ef200fe346463e162d58738f96af38f54fbc66beb2b46a7d027ff183",
+        "target_sha256": "3a8593200936d23fa9ccf8f51d4cbe7a16582c8710763ab0d88120e2c9851e13"
       },
       "events:arc_endgame_sixmonths:/choices/0/text": {
-        "source_sha256": "147e28fcee44b1332e6bdf16334395d08ce86909ab4927ead2191f40b7515337",
-        "target_sha256": "0e150f559e17ccd60023acf3709e65ee24f83f7919b477b2b1786f9ad622d738"
+        "source_sha256": "534dae5529148044a9b8c9755e316153971697d3dbc7289d7d38708dd48a35fe",
+        "target_sha256": "163df4aba860c9f94d3318aadba4ddea209bcf056cffe80853ea57683bcdfa51"
       },
       "events:arc_endgame_sixmonths:/choices/1/result_text": {
-        "source_sha256": "39229f98f1a940b2e62dd33f7f691ac401e7b05b4982c8c4b4139c6df852e114",
-        "target_sha256": "a28306ef9a3b82fe867b8afc51d224741f5e5e83b391b8b8e2cb5931ea4d8f53"
+        "source_sha256": "a637213b0a8a1a4fc7ea9ff5db2b230614d9163987b5c61e580cfc6f57b93263",
+        "target_sha256": "54d012f990ec68762b90276c4e4f04940058c4004ea929199391f6397fcab801"
       },
       "events:arc_endgame_sixmonths:/choices/1/text": {
-        "source_sha256": "9a6a9161af15efe5213312d7110957bd4c46a2c6975596795bb334c27552a7c6",
-        "target_sha256": "6cac5aaa8280f0a896f7a293888c1a2a826efcbd3b5ef28b785e0a3433a8673f"
+        "source_sha256": "fb56fb148665e24a6453f476d4b565bc585c35f876d107a6d6830b19808cea45",
+        "target_sha256": "00fcc180d00e5d5eb9ca06ab3a0beab6e1f09470fc4324d660d52c96d0c8d20c"
       },
       "events:arc_endgame_sixmonths:/choices/2/result_text": {
-        "source_sha256": "5c467bb4a3f2c3d677c2d2525854bca2d305cfde0f6b064e13f24f14673780e8",
-        "target_sha256": "5d7dcb42a6dc774313b4dd8f85d1154e5ab2f704eb34ce2344409583a10f0800"
+        "source_sha256": "b6129818266dc237561d440d03b52c3028f0c734539d7df60266038ffbe450b7",
+        "target_sha256": "e1e1314b99a54c25e3b7e061dddc933ba0d7a355035d8b1ab26285c0a7d84e18"
       },
       "events:arc_endgame_sixmonths:/choices/2/text": {
-        "source_sha256": "9473a7722962dd22f80958c7a57828d28b90253e7e2e80bacc398ec27e99aef2",
-        "target_sha256": "05d0f072e6944c205f853aa607a890b1d695ac990e673cb62bc91edbc60e56df"
+        "source_sha256": "e3df4d56557563a8a85540271bed92713506c4bcaadcb08b195131aad4f3dba1",
+        "target_sha256": "9520ec13d86083747861c7bce5c3df44ef84cdf412f780225009450740192935"
       },
       "events:arc_endgame_sixmonths:/description": {
-        "source_sha256": "12ad4a8b1cbcdd0926499af0fc3b0efa7bfd7becb2b97624c5b9ff537ec67c8a",
-        "target_sha256": "ef7f31477ce00dcee6a515fa646b1123bbcbd743c7ecc35689db6d5e055c2793"
+        "source_sha256": "ff9bd0e01593804c6d311242311fea477c3285a67cd688dc107d78533381c279",
+        "target_sha256": "c589831c81085728bf80dcb4057929b682f6999c665fbeaacaf73f57bff6cc8d"
       },
       "events:arc_endgame_sixmonths:/description_if_known/final_year_all_in": {
-        "source_sha256": "1293818f2cfb49e22819fc4016844d00c8659d79d0f41d66caf0148b24041efc",
-        "target_sha256": "b18cf81a3e71ee7544af85b90a6c915cc7a6fe44831019f39b26253ecd6a0ad4"
+        "source_sha256": "5e624b54de7dbe66e3525a3e38af3c684f3a3fcdea82a937d9a3bc711fe41294",
+        "target_sha256": "c9a6b341f72697cf93d2020a00e84878af189e34ac94b5f596987ae45ed42cc9"
       },
       "events:arc_endgame_sixmonths:/description_if_known/final_year_conservative": {
-        "source_sha256": "1aafd5a7b9e6273d6d8de5d0c3f45db54e6cf865649cabaded29bb5eb8cbc961",
-        "target_sha256": "a20860774d5daa1e7848a78841d970eb052a29185a3f228bed01c6f6dd128095"
+        "source_sha256": "b9f5c91ac20bf98356f067708f71d140502ad6d18896f5714a7dee826a9af088",
+        "target_sha256": "19743bef421de88e28311e561632506592fddffc6a6a7f66e82dbde8776cf455"
       },
       "events:arc_endgame_sixmonths:/description_if_known/final_year_waiting": {
-        "source_sha256": "aaa688a4ca0d9cd2afab33b3222af6ce10ca2def8a52f6a43670eebc2ffe9cc4",
-        "target_sha256": "53d22cc8306549cdaf83bc28bc14a92a8ab918a78d37f7c80739e1bb11ea0657"
+        "source_sha256": "41e6a41733ad80e8309a85f5534643dabc179f0dcef19a7bb3915ebdf91c7fe9",
+        "target_sha256": "38822990a3441823907d12070d5f5ad692eb9457d26b9c6804b6ea5cd37f8ab8"
       },
       "events:arc_endgame_sixmonths:/title": {
         "source_sha256": "a227b4ca2eda4d7ae666a4b9c58e4e300174bc68d108c5f37c5257f9e77e889c",
@@ -129438,8 +129438,8 @@
         "target_sha256": "707edc469d98b3ffa72c8a58adbc1695518be6083bc2fa4f1f197f4a8c4eeaf8"
       },
       "events:arc_final_week:/description_if_known/drama_accepted": {
-        "source_sha256": "880cdaa58e78d52de2797508cd268deb263354e84c489aeb38c171a45d085be5",
-        "target_sha256": "6cfaf708d3629f229c3d28618da15d302df9270ba9432cd807a898e6e70d6e40"
+        "source_sha256": "bee012348b0f226ee83d9d6ae8817514632f92366f41939c3451771da70fb93d",
+        "target_sha256": "5e2ab8f14fa4db4b9a49a9c05e1701a284882316f7ff2975f764b587321bf117"
       },
       "events:arc_final_week:/description_if_known/drama_realized": {
         "source_sha256": "ecea8492325dc59868f42404bda57b16fae267e19102731fd2e100205e2a3723",
@@ -129462,8 +129462,8 @@
         "target_sha256": "1cce0357dee58117fe432e4449d467fc292cdefe20f52a50c11a7cf33fb0e5c7"
       },
       "events:arc_final_week:/description_if_known/final_gamble_taken": {
-        "source_sha256": "c010be35b312d658447eee1cacdf23ea37621c7302ada7c9a61c13e3f1e2e94d",
-        "target_sha256": "d49ba7a6b02fc1fdc7ef9422f531eb94fa4219368420b33db5aebc9446aaa82b"
+        "source_sha256": "c44343cb3c21b1093d9a18716abf4c79fae3a301cfc1b36583cab8a228c55f24",
+        "target_sha256": "908b1b55c62f6becc36739aabf7ce8de3205fb63c0cf0a518793835654dfea12"
       },
       "events:arc_final_week:/description_if_known/final_last_bet_lost": {
         "source_sha256": "1239093aa4ce79e2c04fdc4c0eb7fa7152be75dbcb470ae2cb529cf87039b1b9",
@@ -129498,8 +129498,8 @@
         "target_sha256": "724278a7cb262c5db361e7633a9e814021e4c8ec82accbca48b5a860c6fd74d1"
       },
       "events:arc_final_week:/description_if_known/realistic_finish": {
-        "source_sha256": "22f589bb69ae04cae4e2433ee9074e9afc841fe6210ace66d9ef37fac059ac9a",
-        "target_sha256": "53e56f1e7bce4ad4f8a1e2cbce6f736fdf792c877e223fa43e33c38b49cb606c"
+        "source_sha256": "93c1976774db9215c43744671a3d40cf5fda606997d6c3161ba1271cac526b86",
+        "target_sha256": "c3a9fe93728ee8a4d85b1d9937659bda1dc06d0b3b1bee677c609d980fe64b72"
       },
       "events:arc_final_week:/description_if_known/reflected_on_state": {
         "source_sha256": "ab71f60d3b357f882f57bea638f14e4f4a54df32f3b087c509d6dc2ee85c7a1b",
@@ -135478,24 +135478,24 @@
         "target_sha256": "01f1e93c29be62b58213ee5baf17bbc643a10af1e806e9afd5c006466f449bc8"
       },
       "events:health_sleep_debt:/choices/0/result_text": {
-        "source_sha256": "f8dc2663f29ebe48a375260bebd8e5ebd7d020b0d0a368cb9ff95a6c80e0e08a",
-        "target_sha256": "7c4e21150435449b435cdbcf60ee19c634bfbaf9d174615cd2487ecc0eccc229"
+        "source_sha256": "a86fb347766a0332c91725cb8e24277d40832017a1c49e1dfb61716b4dbf757c",
+        "target_sha256": "d5994326d41e254b64b531d92abfc1ab1e8910618d761fe9d3a3bb2bdf432df1"
       },
       "events:health_sleep_debt:/choices/0/text": {
-        "source_sha256": "bd4a77a9d3fd70a2be06c7539829bf5f53ad159c4a4bce9808c95a4ec378b513",
-        "target_sha256": "34b1dafe149be444f50ffd0a09db0301b279e3fd38c007444dd1995ea8a2e675"
+        "source_sha256": "41b5611ab293fc0647018068674e4ae6d91857a568887190c728a8590766377b",
+        "target_sha256": "3cb10711f361b6e285a6b15a148c75efe3d882a348a284c71a89c40e4cd64376"
       },
       "events:health_sleep_debt:/choices/1/result_text": {
-        "source_sha256": "7a0d15a6f26a82e3623a735d2fe730975c7fb8f3b2f7e246070b946721295b74",
-        "target_sha256": "dc1dbd65b0499498e61675ca9257877845bfdfaab9faa606352f7ee133f5f6cb"
+        "source_sha256": "e14306f65fbe9bee7a9ab1a38c75a84b1ff24775ae334c2f309aa8166b71d5d9",
+        "target_sha256": "3153ea80a7ef65f0d3b08263d92ac934ce1490cb1a83de732e9f982c9f8c0a02"
       },
       "events:health_sleep_debt:/choices/1/text": {
-        "source_sha256": "db50163ce198af33ee239f0c1373fe4458d40a5936c06f7d09b2d7820cb34157",
-        "target_sha256": "7390f2247ca04502840d1fe178c3840c57f9097807e97ae671878ca0f01cd76e"
+        "source_sha256": "7074e98a53fcc13c67eb587c2e14bd5152e1de0cf8a39d1537cf1a5d48bcc7c0",
+        "target_sha256": "ff973472c7f04450517dedb20bb423aeee37bbe546c4043380072dcf92425e9b"
       },
       "events:health_sleep_debt:/description": {
-        "source_sha256": "338cc0df50650977ee18b19a4783de15ced2039296c4cd5ed97806921cb95d7d",
-        "target_sha256": "d40e6a9daf05c27292c46a7d214be2b9b3811657490f2ba9e8b697e397183f51"
+        "source_sha256": "69fca800be3cf8fda34158899f3cd0e75bc998f45899ca31a08aa856c5937633",
+        "target_sha256": "d26d225e20a043fb4a384b350042c216ed5c8b284987e6c0fc29e03c8e57c7a9"
       },
       "events:health_sleep_debt:/title": {
         "source_sha256": "5f201527fc3eaecc27f9cafea580d389618afda251de17d02b80bb43fcde4a9b",
@@ -167994,44 +167994,44 @@
         "target_sha256": "9cb540bb5a18ef035d3d27550e395b03277867dfd86756bb34a78f12aa13f8bc"
       },
       "events:arc_endgame_sixmonths:/choices/0/result_text": {
-        "source_sha256": "36ffbcc19bfde87038b9e4fc01714dc752d156bf8e81bf46b32a7c18653f418a",
-        "target_sha256": "3973da2ed1e67fae090cbc5326663c898333f4fc5e7c0ec47155dcb337a54e8c"
+        "source_sha256": "125874b1ef200fe346463e162d58738f96af38f54fbc66beb2b46a7d027ff183",
+        "target_sha256": "2ea9774f08a3572cc59183e48058697897ef197e1496cd8fd8904d73f2ed9076"
       },
       "events:arc_endgame_sixmonths:/choices/0/text": {
-        "source_sha256": "147e28fcee44b1332e6bdf16334395d08ce86909ab4927ead2191f40b7515337",
-        "target_sha256": "a851cfdb370cddfa566a871360737e058019bf9d6089e593286220ab46047661"
+        "source_sha256": "534dae5529148044a9b8c9755e316153971697d3dbc7289d7d38708dd48a35fe",
+        "target_sha256": "b0c80aee9b31666cc2c738a8d22a7d621c3e9202ca05e1178518304bf115fafa"
       },
       "events:arc_endgame_sixmonths:/choices/1/result_text": {
-        "source_sha256": "39229f98f1a940b2e62dd33f7f691ac401e7b05b4982c8c4b4139c6df852e114",
-        "target_sha256": "1e3a0665380c3569440b2179d673c5bb9600db3e31da1d1c0073367a51a30629"
+        "source_sha256": "a637213b0a8a1a4fc7ea9ff5db2b230614d9163987b5c61e580cfc6f57b93263",
+        "target_sha256": "eb98e69c6e49c7f60102129a6b13a6cc88cdba6a0d8a0efa48ef40ff43caa84a"
       },
       "events:arc_endgame_sixmonths:/choices/1/text": {
-        "source_sha256": "9a6a9161af15efe5213312d7110957bd4c46a2c6975596795bb334c27552a7c6",
-        "target_sha256": "7b893d8ef7adda7b128783a5b7169d50b42503607980453b783b9b82678dce71"
+        "source_sha256": "fb56fb148665e24a6453f476d4b565bc585c35f876d107a6d6830b19808cea45",
+        "target_sha256": "17b19048a02d0a3dc0ec5405b15b23fc82bfc3d5c7fd245ff78fbbb600572df7"
       },
       "events:arc_endgame_sixmonths:/choices/2/result_text": {
-        "source_sha256": "5c467bb4a3f2c3d677c2d2525854bca2d305cfde0f6b064e13f24f14673780e8",
-        "target_sha256": "923ae1577ec04312f841bb55638feef1bba036f0af3e4e32d418aa2c1fdef5a2"
+        "source_sha256": "b6129818266dc237561d440d03b52c3028f0c734539d7df60266038ffbe450b7",
+        "target_sha256": "f704ff77c06beee666ec9a7e98e828d3079a7e96c69f7a4fd8e1af412472e0d8"
       },
       "events:arc_endgame_sixmonths:/choices/2/text": {
-        "source_sha256": "9473a7722962dd22f80958c7a57828d28b90253e7e2e80bacc398ec27e99aef2",
-        "target_sha256": "3194b507f286fc796a19b375552fad14d31064a3a1652ad1a02d21cee375ecc2"
+        "source_sha256": "e3df4d56557563a8a85540271bed92713506c4bcaadcb08b195131aad4f3dba1",
+        "target_sha256": "f2b27bda29c1a91f4538d5c5ff325e1c7cdc443b9f9562b1263bfab362bbde65"
       },
       "events:arc_endgame_sixmonths:/description": {
-        "source_sha256": "12ad4a8b1cbcdd0926499af0fc3b0efa7bfd7becb2b97624c5b9ff537ec67c8a",
-        "target_sha256": "49cd1b839e4fd38ac1fb3ec39e7e5b821c5a9dd4267cb9aa38487aa525f6b6b9"
+        "source_sha256": "ff9bd0e01593804c6d311242311fea477c3285a67cd688dc107d78533381c279",
+        "target_sha256": "09221d1b670f6e71f0243a59d7b8a6c63782e3bf8a76962a98980342ce1bd8dc"
       },
       "events:arc_endgame_sixmonths:/description_if_known/final_year_all_in": {
-        "source_sha256": "1293818f2cfb49e22819fc4016844d00c8659d79d0f41d66caf0148b24041efc",
-        "target_sha256": "bcce900bc2c28ebbdaee684c16e330c8b66e5ae71e7696e50691d6169f49cdaf"
+        "source_sha256": "5e624b54de7dbe66e3525a3e38af3c684f3a3fcdea82a937d9a3bc711fe41294",
+        "target_sha256": "c0c00a3bb297fdd9322caa071712f26c814d39258b5d82063ebfd7a7e5a77651"
       },
       "events:arc_endgame_sixmonths:/description_if_known/final_year_conservative": {
-        "source_sha256": "1aafd5a7b9e6273d6d8de5d0c3f45db54e6cf865649cabaded29bb5eb8cbc961",
-        "target_sha256": "9ad007dd962202098001759fc7cd8de6353a7b4a06595b2b1c28009c30b4d28c"
+        "source_sha256": "b9f5c91ac20bf98356f067708f71d140502ad6d18896f5714a7dee826a9af088",
+        "target_sha256": "ff9d23e855c8a3bfe58250cf987616f261275e748ca66cf1be778f16c8f967e2"
       },
       "events:arc_endgame_sixmonths:/description_if_known/final_year_waiting": {
-        "source_sha256": "aaa688a4ca0d9cd2afab33b3222af6ce10ca2def8a52f6a43670eebc2ffe9cc4",
-        "target_sha256": "80ffe6056a3de7dd961aad955e2fa1d73687f1c5771549c2e875805b64342d9c"
+        "source_sha256": "41e6a41733ad80e8309a85f5534643dabc179f0dcef19a7bb3915ebdf91c7fe9",
+        "target_sha256": "16c01f6c46455ff81206f72c8b8bc12ddf2cf84788e6cbb0b0c87c15fab9eefc"
       },
       "events:arc_endgame_sixmonths:/title": {
         "source_sha256": "a227b4ca2eda4d7ae666a4b9c58e4e300174bc68d108c5f37c5257f9e77e889c",
@@ -192000,8 +192000,8 @@
         "target_sha256": "b6dfec987d698687455408e6f9adfacdc91e3c88cf1171f30124fd646ff7dd54"
       },
       "events:arc_final_week:/description_if_known/drama_accepted": {
-        "source_sha256": "880cdaa58e78d52de2797508cd268deb263354e84c489aeb38c171a45d085be5",
-        "target_sha256": "1938a2758730d029a2ee2da2fa1f15fd079c7656c9156135528d759f83688fe3"
+        "source_sha256": "bee012348b0f226ee83d9d6ae8817514632f92366f41939c3451771da70fb93d",
+        "target_sha256": "3e157bed56fbd0771f2eefcc87c1ec85919861d1f9e9287fd27b9c16a9ddd9bc"
       },
       "events:arc_final_week:/description_if_known/drama_realized": {
         "source_sha256": "ecea8492325dc59868f42404bda57b16fae267e19102731fd2e100205e2a3723",
@@ -192024,8 +192024,8 @@
         "target_sha256": "3aab086d25a735d4585d514c4d8bea4b319cca6aaa352d5eefa4e8f1f1f4c6e1"
       },
       "events:arc_final_week:/description_if_known/final_gamble_taken": {
-        "source_sha256": "c010be35b312d658447eee1cacdf23ea37621c7302ada7c9a61c13e3f1e2e94d",
-        "target_sha256": "a5ca9b3f2dffa2e059c48881ac95ad56b37c33cf1cc89ac233b50c33f1aab9a5"
+        "source_sha256": "c44343cb3c21b1093d9a18716abf4c79fae3a301cfc1b36583cab8a228c55f24",
+        "target_sha256": "db7b73887aa4f4fd2687bab3cd9fed19280cbcbcba3a44a2249cdc42d0d5d22b"
       },
       "events:arc_final_week:/description_if_known/final_last_bet_lost": {
         "source_sha256": "1239093aa4ce79e2c04fdc4c0eb7fa7152be75dbcb470ae2cb529cf87039b1b9",
@@ -192060,8 +192060,8 @@
         "target_sha256": "311de869188df7f6bf105b65b4c8cebb185e37e334e89f746506106541d5597c"
       },
       "events:arc_final_week:/description_if_known/realistic_finish": {
-        "source_sha256": "22f589bb69ae04cae4e2433ee9074e9afc841fe6210ace66d9ef37fac059ac9a",
-        "target_sha256": "557a66b28aaa950d5962aa1a808584b89074a9997a740178931e38eb6db2fa57"
+        "source_sha256": "93c1976774db9215c43744671a3d40cf5fda606997d6c3161ba1271cac526b86",
+        "target_sha256": "93ac248d216e11c194a4109451ff8e68dcf6d49b7428b948e5cb8701ce06a72e"
       },
       "events:arc_final_week:/description_if_known/reflected_on_state": {
         "source_sha256": "ab71f60d3b357f882f57bea638f14e4f4a54df32f3b087c509d6dc2ee85c7a1b",
@@ -198040,24 +198040,24 @@
         "target_sha256": "f5d7c4116ac8b92037d4aa11e5da0396a83e02152ca6d5b7f4f1bf16babd26c9"
       },
       "events:health_sleep_debt:/choices/0/result_text": {
-        "source_sha256": "f8dc2663f29ebe48a375260bebd8e5ebd7d020b0d0a368cb9ff95a6c80e0e08a",
-        "target_sha256": "6153dd563044e8fc67c8b1eb85717f35127bb86f2d2f0a1dff938838f3005697"
+        "source_sha256": "a86fb347766a0332c91725cb8e24277d40832017a1c49e1dfb61716b4dbf757c",
+        "target_sha256": "120d45631e356a46759ff4cf7f036ef16875ca02505755757dfdf16015eb76f1"
       },
       "events:health_sleep_debt:/choices/0/text": {
-        "source_sha256": "bd4a77a9d3fd70a2be06c7539829bf5f53ad159c4a4bce9808c95a4ec378b513",
-        "target_sha256": "af4d52ac22422f06e308870e14cfb9c3a0c2f5cead0ae2ea947fa58df748fa9a"
+        "source_sha256": "41b5611ab293fc0647018068674e4ae6d91857a568887190c728a8590766377b",
+        "target_sha256": "f5a32981bfcdab497750b6727745fc1a46fd8ec144a8f13ebed4591d888e3b96"
       },
       "events:health_sleep_debt:/choices/1/result_text": {
-        "source_sha256": "7a0d15a6f26a82e3623a735d2fe730975c7fb8f3b2f7e246070b946721295b74",
-        "target_sha256": "ac786cd79758294a962a57ff1480ee5f8cca798f9b371fbce816ffad1ed20f8a"
+        "source_sha256": "e14306f65fbe9bee7a9ab1a38c75a84b1ff24775ae334c2f309aa8166b71d5d9",
+        "target_sha256": "13cc7b0755146b30d29585b19f04715d1de2e40b577eae7db92ddf516d0099c8"
       },
       "events:health_sleep_debt:/choices/1/text": {
-        "source_sha256": "db50163ce198af33ee239f0c1373fe4458d40a5936c06f7d09b2d7820cb34157",
-        "target_sha256": "7c2edbd199f4936a840039070ea0f884fd8c3d35d8d85ccc587664ec07328cde"
+        "source_sha256": "7074e98a53fcc13c67eb587c2e14bd5152e1de0cf8a39d1537cf1a5d48bcc7c0",
+        "target_sha256": "ff973472c7f04450517dedb20bb423aeee37bbe546c4043380072dcf92425e9b"
       },
       "events:health_sleep_debt:/description": {
-        "source_sha256": "338cc0df50650977ee18b19a4783de15ced2039296c4cd5ed97806921cb95d7d",
-        "target_sha256": "4a0a3103ad724ea12042f1b864aecb3bbb1279a79f05751c277d73c209fdf244"
+        "source_sha256": "69fca800be3cf8fda34158899f3cd0e75bc998f45899ca31a08aa856c5937633",
+        "target_sha256": "e4f78e8161ee80afeec79ae0367f483e37a275ac07ddee87ed525a63015dcc09"
       },
       "events:health_sleep_debt:/title": {
         "source_sha256": "5f201527fc3eaecc27f9cafea580d389618afda251de17d02b80bb43fcde4a9b",
@@ -230556,44 +230556,44 @@
         "target_sha256": "296206a29d882cc4dfbb4ab37d36441c45fe349908dbdf9d6143f4ee6166bd90"
       },
       "events:arc_endgame_sixmonths:/choices/0/result_text": {
-        "source_sha256": "36ffbcc19bfde87038b9e4fc01714dc752d156bf8e81bf46b32a7c18653f418a",
-        "target_sha256": "1e6bafde0d26640f2b9112f45d1402e36eeae0d65baa66bdfce21514c88ce5e7"
+        "source_sha256": "125874b1ef200fe346463e162d58738f96af38f54fbc66beb2b46a7d027ff183",
+        "target_sha256": "2b7dd4494e21c524248765945c828385097bb32441c951a1693fde071b34175a"
       },
       "events:arc_endgame_sixmonths:/choices/0/text": {
-        "source_sha256": "147e28fcee44b1332e6bdf16334395d08ce86909ab4927ead2191f40b7515337",
-        "target_sha256": "af4177d2623a13a7848c6f92b3209dd8e27efea3b46554c83b865af3585dd969"
+        "source_sha256": "534dae5529148044a9b8c9755e316153971697d3dbc7289d7d38708dd48a35fe",
+        "target_sha256": "91365cc987a244b4b5c56ec1cd9998373933d3f0983377689bbd984c25e0efc7"
       },
       "events:arc_endgame_sixmonths:/choices/1/result_text": {
-        "source_sha256": "39229f98f1a940b2e62dd33f7f691ac401e7b05b4982c8c4b4139c6df852e114",
-        "target_sha256": "d98ae5a2c360c4ab0696eb2abd9c6fbc7865a8c09529cf62c6696b2329bca118"
+        "source_sha256": "a637213b0a8a1a4fc7ea9ff5db2b230614d9163987b5c61e580cfc6f57b93263",
+        "target_sha256": "971a78bc6d2587e746b7990dd758fe2abe6c1ca7c986bfe89b78cc9a06cd480f"
       },
       "events:arc_endgame_sixmonths:/choices/1/text": {
-        "source_sha256": "9a6a9161af15efe5213312d7110957bd4c46a2c6975596795bb334c27552a7c6",
-        "target_sha256": "c905d6cb50d2198b408845f513020d9bd9dd05f7f7f1a4ae691cf62801c5d907"
+        "source_sha256": "fb56fb148665e24a6453f476d4b565bc585c35f876d107a6d6830b19808cea45",
+        "target_sha256": "5ac6817d00a172175105ff1017ce20aa46eb45567d78246289133f4bca3b6f4e"
       },
       "events:arc_endgame_sixmonths:/choices/2/result_text": {
-        "source_sha256": "5c467bb4a3f2c3d677c2d2525854bca2d305cfde0f6b064e13f24f14673780e8",
-        "target_sha256": "5c878b6262fac86fdaa37f35868b33cfd6b81a11c77624804e4c5f72f5414932"
+        "source_sha256": "b6129818266dc237561d440d03b52c3028f0c734539d7df60266038ffbe450b7",
+        "target_sha256": "349db5401933b26cafb98624331e63c7cbe74bb42c74cfdc084227da08830645"
       },
       "events:arc_endgame_sixmonths:/choices/2/text": {
-        "source_sha256": "9473a7722962dd22f80958c7a57828d28b90253e7e2e80bacc398ec27e99aef2",
-        "target_sha256": "48d3776c993e6bbff9cb9fcdcf0b98c6233743dfd4e3d4927edcef45bce417d9"
+        "source_sha256": "e3df4d56557563a8a85540271bed92713506c4bcaadcb08b195131aad4f3dba1",
+        "target_sha256": "7c053b5fae5bbf6e6d7e01a8c0995a30775ac6fc77e6739345c7a13d9b50fc73"
       },
       "events:arc_endgame_sixmonths:/description": {
-        "source_sha256": "12ad4a8b1cbcdd0926499af0fc3b0efa7bfd7becb2b97624c5b9ff537ec67c8a",
-        "target_sha256": "0ee4fc404e22c167ca55c48fc8b72503b67c2343acd33f65b995223a771e64a9"
+        "source_sha256": "ff9bd0e01593804c6d311242311fea477c3285a67cd688dc107d78533381c279",
+        "target_sha256": "8d0569b64190e2f8d55f5a7cef2b9127c0ca3781f64ddcfa011a5e467dfa6ab1"
       },
       "events:arc_endgame_sixmonths:/description_if_known/final_year_all_in": {
-        "source_sha256": "1293818f2cfb49e22819fc4016844d00c8659d79d0f41d66caf0148b24041efc",
-        "target_sha256": "7ca304c668a9d070e3b0cac6c2edaf5c7e289d223b6bd8ed73172009113f5418"
+        "source_sha256": "5e624b54de7dbe66e3525a3e38af3c684f3a3fcdea82a937d9a3bc711fe41294",
+        "target_sha256": "c75cfdb7b02bf904af712e118c64b0e8ad23e0da4cd0de9605b3ddb44a618180"
       },
       "events:arc_endgame_sixmonths:/description_if_known/final_year_conservative": {
-        "source_sha256": "1aafd5a7b9e6273d6d8de5d0c3f45db54e6cf865649cabaded29bb5eb8cbc961",
-        "target_sha256": "1ee6cc0270b249956fe743df5d6b7d24e6c60e803a979d5362e4ae07025d1e8a"
+        "source_sha256": "b9f5c91ac20bf98356f067708f71d140502ad6d18896f5714a7dee826a9af088",
+        "target_sha256": "9addf440c00398786ab070d1f5e0306ba859bfd12b4eecbbd864bc33ddffb1d2"
       },
       "events:arc_endgame_sixmonths:/description_if_known/final_year_waiting": {
-        "source_sha256": "aaa688a4ca0d9cd2afab33b3222af6ce10ca2def8a52f6a43670eebc2ffe9cc4",
-        "target_sha256": "3a174d84b4df0912b6b408f9ca438e4775ec161024a5ba9f9b1d1068182ad3e8"
+        "source_sha256": "41e6a41733ad80e8309a85f5534643dabc179f0dcef19a7bb3915ebdf91c7fe9",
+        "target_sha256": "aebeb717aae449487bfab3addd0467d4504eff9d4e64739fee76879034d148aa"
       },
       "events:arc_endgame_sixmonths:/title": {
         "source_sha256": "a227b4ca2eda4d7ae666a4b9c58e4e300174bc68d108c5f37c5257f9e77e889c",
@@ -243833,7 +243833,7 @@
       }
     }
   },
-  "accepted_sha256": "07880ca01ed8ae96a71494d517680fa89e9100f236f4bdda89462fed962f73a6",
+  "accepted_sha256": "7dac73ea6d207c87c92d006536f00d417d85cce2db8d6c36f8e70c4788bcc189",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

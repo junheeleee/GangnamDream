@@ -19,6 +19,7 @@ func _ready() -> void:
 	_call_and_viewing()
 	_first_meal()
 	_last_evening()
+	_last_plan()
 	_late()
 	_saturday()
 	_coat()
@@ -995,6 +996,51 @@ func _last_evening() -> void:
 			GameState.flags.erase(FLAGS[(index+1)%3])
 			GameState.turn = 239
 			_expect(L.opening(L.LAST,original,{}) == original, "early sleep memory")
+	LocaleManager.set_language(language)
+
+
+func _last_plan() -> void:
+	const L := AFTER.LATE
+	const PLAN := "arc_endgame_sixmonths"
+	const TAIL := "\n\n[color=gray]memory[/color]"
+	const WORDS := ["riskAgain","budgetAgain","windowAgain"]
+	const FLAGS := ["final_gamble_taken","realistic_finish","drama_accepted"]
+	var language := LocaleManager.language
+	for code in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(code)
+		for ix in 3:
+			GameState.start_new_game()
+			GameState.turn = 240
+			var week: int = [216,217,237][ix]
+			var signed_text: String = DataRegistry.find_event(L.LAST).description_if_known.final_signature_people
+			var own: String = DataRegistry.find_event(L.LAST).description_if_known[FLAGS[ix]]
+			var line := L.line(WORDS[ix])
+			_expect(not line.is_empty(),"missing plan "+code)
+			GameState.flags.final_signature_people = true
+			GameState.flags[FLAGS[ix]] = true
+			GameState.flags.arc_endgame_sixmonths_seen = true
+			_expect(L.opening(L.LAST,signed_text,{}) == signed_text,"plan from flag alone")
+			GameState.event_log.append(_applied("arc_37_burn_or_light",204,0))
+			GameState.event_log.append(_applied(PLAN,week,ix))
+			_expect(L.opening(L.LAST,own+TAIL,{}) == own+TAIL,"plan repeated in its own text")
+			GameState.flags.final_burn = true
+			for id in L.FINAL_LETTERS:
+				var base: String = signed_text if id == L.LAST else DataRegistry.find_event(id).description
+				var shown := L.opening(id,base+TAIL,{})
+				_expect(shown.count(line)==1 and shown.count(L.line("lastSleep"))==1 and
+					shown.replace("\n\n"+line,"").replace("\n"+L.line("lastSleep"),"")==base+TAIL, "letter "+code+id)
+			GameState.flags.erase("final_burn")
+			GameState.flags[FLAGS[(ix+1)%3]] = true
+			_expect(L.opening(L.LAST,signed_text,{})==signed_text,"contradictory plans")
+			GameState.flags.erase(FLAGS[(ix+1)%3])
+			GameState.turn = 239
+			_expect(L.opening(L.LAST,signed_text,{})==signed_text,"early plan")
+			GameState.turn = 240
+			GameState.event_log.pop_back()
+			for bad in [[215,ix],[238,ix],[week,(ix+1)%3],[week,3]]:
+				GameState.event_log.append(_applied(PLAN,bad[0],bad[1]))
+				_expect(L.opening(L.LAST,signed_text,{})==signed_text,"unearned plan")
+				GameState.event_log.pop_back()
 	LocaleManager.set_language(language)
 
 
