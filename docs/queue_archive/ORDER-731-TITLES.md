@@ -896,3 +896,7 @@
 - 6a75eb845. 85주 신촌에서 커피를 마신 선택은 이미 번호가 있어도 “다음엔 제가 살게요”로 끝난다. 두 번 같은 약속을 하지 않게 그 문자를 보고 다음 일정을 묻게 했다. 휴대폰 안에 ‘접힌’ 답장과 매일 일곱 시에 카페에 서 있는 듯한 표현을 걷었다. 88주 카페 화면에는 빈 잔 두 개가 없었다. 앞 장면에서 지연이 마신 라떼와 민준이 시킨 아메리카노를 서로 기억한다. 첫 만남을 거절한 경우나 말을 놓은 뒤의 장면에 붙이지 않았다.
 - 5언어로 외출 8종을 키보드와 패드 모의 입력으로 다시 확인했다. 준비한 사건에서 연락한 경우와 지나친 경우, 저장 후 이어하기, 첫해 미노출을 대조했다. 960×600 창의 문자·답장·재방문도 5언어로 확인했다. 로컬 build/dates731/coffee의 first, passPad, passKey, five.log, impact.log와 en.log를 참조한다.
 - 다음 시작점은 111주 서울역이다. 지연과 주고받는 말을 ‘김민준 · 속마음’으로 표시하는 화면이 동행 여부 두 경우에 찍혔다. profileShots/ko/ticket-acted.png와 ticket-skipped.png에서 시작해, 실제로 표시된 본문과 페이지 번호가 맞는지부터 확인한다. 병원과 다른 약속의 시점·화자도 확인한다.
+
+### 2026-12-18 · 서울역의 말과 속마음
+
+[~] 착수 — 만지는 파일: scenes/StoryMode.gd, scenes/ui/{SeoulDateView,FreeActivities}.gd, tools/{LaterOutings,StoryNameplate,StoryPresence,SeoulDate}Check.gd, locale/later_outings.json, docs/{UI_ART_DIRECTION,WORK_LOG,CODEX_QUEUE,queue_active/ORDER-846,queue_archive/ORDER-731-TITLES}.md, CLAUDE.md. 지연을 배웅하는 세 선택과 문자로 답하는 세 선택, 다른 독백 뒤의 화자·재개·언어 전환, 외출의 동석과 말투, 다은의 서울 초상 하단을 확인한다. 본문과 맞지 않는 표시와 문구를 고친다. 분기·연애 전환 시점·저장·경제는 유지한다.
