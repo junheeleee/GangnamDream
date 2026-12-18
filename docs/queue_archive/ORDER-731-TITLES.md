@@ -631,3 +631,7 @@
 - 같은 데모 저장 10개에서 49~240주까지 자동 진행했다. 일반 자동 선택에서는 무리형이 ‘진료를 받는다’의 ‘받는다’에 점수를 줘 161주에 병원을 택했다. 162주부터 수치가 갈렸다. 나머지 아홉 판은 입력과 결과가 모두 같았다. 무리형은 바뀐 세 사건에서 종전과 같은 버튼을 누르도록 별도로 한 판 더 진행했다. 이 비교에서 열 판 모두 매주 잔액·체력·멘탈·총자산, 사건 선택, 결말, 후일담 여섯 쪽, 업적과 칭호가 일치했다. 백반집을 고른 일곱 판에서 모두 세 장면이 네 장면이 됐다.
 - 종전 입력 기준으로 같은 주에 똑같이 나온 문장을 글자 수로 비교한 45쌍의 중앙값은 4년 차 60.80%에서 60.65%, 5년 차 52.36%에서 52.27%로 바뀌었다. 열 판 전부에 공통인 글자 수는 161주 235자에서 37자, 193주 164자에서 79자다. 실제 몰입도·소요 시간과 엔딩 다양성 증가는 이 시험으로 판정하지 않았다.
 - 근거는 build/signals731 안의 matched, repeat, pairs.json, control.json, finalmetrics, fixedmetrics, receipt_delta, evidence.log, views, Check.yGEUu7, Legacy.o0Il43, StoryBackgroundContextCheck.GWW7xt, test.log에 있다. 관련 정적 검사 23건 통과. 기존 분량 관찰의 보류 24건과 사람 검증은 열려 있다. 다음 차례는 174주 아버지 통화, 180주 새벽의 선택과 229주 탄원서다. 특히 180주는 locale/late_choices.json과 systems/LateChoices.gd의 171주 회상, systems/LifePaths.gd의 추가 독백을 함께 확인한다.
+
+### 12월 18일 · 서울행 열차와 그 뒤의 선택
+
+[~] 2순위 후속. 174주 전화와 177주 회상, 180주 새벽의 계획, 229주 탄원서와 다은 회상을 대조한다. 다섯 언어의 content/events*/{arc_drama,arc_midgame,arc_pre_ending,callback_events_39}.json, locale/late_choices.json, 필요하면 systems/{LateChoices,LifePaths}.gd, locale/life_paths.json, autoloads/EventManager.gd와 tools/{StoryBackgroundContextCheck,AfterChoiceCheck}.gd, content/meta/{scene_presuppositions,full_game_localization,release_content_inventory}.json, docs/CONTENT_RATING_INVENTORY.md, tools/full_game_volume_baseline.json 및 이 기록과 CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/queue_active/ORDER-846.md의 진행 링크가 범위다. 옛 선택 번호, 지원하는 저장과 효과를 보존하고 전화 전후·대화 중단·결과 복원과 10유형 완주를 확인한다.
