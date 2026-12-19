@@ -1110,3 +1110,4 @@
 
 - [x] [첫 근무·퇴사 검사](https://github.com/junheeleee/GangnamDream/actions/runs/50504879729) 두 작업과 12경로 240주 자동 비교가 통과했다.
 - [~] 착수 — 만지는 파일: content/meta/story_schedule.json, systems/StoryScheduler.gd, scenes/MainGame.gd, tools/{story_schedule.py,arc_flow_sim.py,event_graph.py,StoryScheduleCheck.gd,chapter4_causal_route_audit.py,chapter5_human_reject_audit.py,story_graph_contract_audit.py,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 퇴실과 첫날의 우선순위는 별도로 유지한다. 공동주거 중인 두 사람의 경로와 이별 뒤의 주거, 옛 저장의 누락 장면, 예정된 장면과 겹치는 주를 이관 전후로 비교한다.
+- [~] 범위 추가 — 만지는 파일: tools/investment_loss_gate_audit.py. 일정표의 첫날 복구가 별도 함수에서 실행되므로 투자 검사도 실제 두 호출 위치를 모두 제공한다. 투자 손실 검사의 조건과 사례는 그대로 둔다.
