@@ -1140,3 +1140,8 @@
 - [x] 12경로의 2,880주에서 장면 2,834회와 선택 2,774회, 빈 주와 결말이 모두 기존 기준과 같았다. 상철의 커피 약속은 28주 11판과 29주 1판, 단골은 29주 2판과 64주 5판에서 나왔다. 기준은 갱신하지 않았다.
 - [x] 기존 저장 30개와 이관 전 코드로 두 경로에서 만든 추가 저장 4개를 복구했다. 두 장면을 저장한 `gamble_small_job`과 `diligent_s01`의 각 선택을 같은 기본 경로로 다시 진행해 후속 장면 24개가 일치했다. 근거는 `build/schedule731/batch14`의 `live_before`, `live_post`, `before`, `post`, `negative.log`, `cross`, `plays.log`, `visit/slots`, `return/slots`, `extra.log`, `forks.log`, `green/impact.log`에 있다.
 - [~] 원격 CI 통과 뒤 35주 연락, 25~43주 원룸 방문, 45주 약속의 순서를 확인한다. 그 주에 이미 결정을 내렸을 때와 함께 사는 경우를 구분한다.
+
+### 12월 20일 · 첫해 연락과 원룸 방문, 45주 약속
+
+- [x] [경마장 단골과 상철 검사](https://github.com/junheeleee/GangnamDream/actions/runs/50545402306) 두 작업 통과. 12경로 240주 자동 비교에 16분 47초가 걸렸다.
+- [~] 착수 — 만지는 파일: content/meta/story_schedule.json, systems/StoryScheduler.gd, scenes/MainGame.gd, tools/{story_schedule.py,event_director_audit.py,event_graph.py,StoryScheduleCheck.gd,arc_flow_sim.py,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 35주 연락과 원룸 방문이 겹칠 때의 순서, 이사 자격과 공동주거, 주차별 선택 기록, 45주 초대가 없는 경우와 진행 중 저장을 대조한다.
