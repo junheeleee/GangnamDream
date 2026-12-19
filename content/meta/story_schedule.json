@@ -46,6 +46,21 @@
       {"id":"ng_recovery_mentor_moment","weeks":[20,null],"priority":50,"when":{"meta":"beat_addiction_ever","all":["ng_gambling_refused"],"none":["ng_recovery_mentor_seen"]}},
       {"id":"ng_recovery_echo","weeks":[30,null],"priority":60,"when":{"meta":"beat_addiction_ever","all":["ng_gambling_refused"],"none":["ng_recovery_maintained"]}},
       {"id":"ng_recovery_discipline","weeks":[34,null],"priority":70,"when":{"meta":"beat_addiction_ever","all":["ng_recovery_mentor_seen"],"none":["ng_recovery_discipline_seen"]}}
+    ],
+    "broker_meeting": [
+      {"id":"arc_sangchul_01_meet","weeks":[10,null],"priority":10,"when":{"none":["arc_sangchul_met_seen"],"first_meeting":"sangchul"}}
+    ],
+    "investment_guidance": [
+      {"id":"arc_invest_guidance","weeks":[12,null],"priority":10,"when":{"all":["arc_sangchul_met_seen"],"none":["arc_invest_guidance_seen"],"after_meeting":{"person":"sangchul","weeks":2},"hanbit_requires":"has_received_paycheck"}}
+    ],
+    "corner_store": [
+      {"id":"arc_daeun_01_meet","weeks":[12,null],"priority":10,"when":{"none":["arc_daeun_met"],"first_meeting":"daeun"}},
+      {"id":"arc_daeun_02_regular","weeks":[34,null],"priority":20,"when":{"all":["arc_daeun_met"],"relationship":{"person":"daeun","min_affinity":8,"shop_invitation":true},"none":["arc_daeun_regular_seen"]}}
+    ],
+    "father_calls": [
+      {"id":"arc_father_01_call","weeks":[14,null],"priority":10,"when":{"father_passed":false,"none":["arc_father_01_seen"]}},
+      {"id":"arc_father_quiet_call","weeks":[16,19],"priority":20,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_quiet_call_seen"]}},
+      {"id":"arc_father_02_signal","weeks":[21,null],"priority":30,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_02_done"]}}
     ]
   }
 }

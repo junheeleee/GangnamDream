@@ -31,7 +31,6 @@ with open("content/assets.json", encoding="utf-8") as asset_file:
     ASSET_IDS = frozenset(row["id"] for row in json.load(asset_file))
 VERBOSE = "--verbose" in sys.argv
 BRIDGE_EVENTS = {
-    "arc_invest_guidance",
     "arc_paycheck_reality",
     "arc_office_routine",
     "arc_night_routine",

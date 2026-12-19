@@ -24,6 +24,8 @@ func _ready() -> void:
 	_check_row_selection()
 	_check_settlement_and_wall()
 	_check_previous_run()
+	_check_first_meetings()
+	_check_father_calls()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -207,6 +209,79 @@ func _check_settlement_and_wall() -> void:
 	GameState.housing = saved_home
 	GameState.money = saved_money
 	GameState.loans = saved_loans
+
+
+func _check_first_meetings() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var flags := {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL}, "looked_up_sinchon_room": true}
+	GameState.flags = flags
+	GameState.cast = {}
+	GameState.event_log = []
+	_expect(SCHEDULE.pick("broker_meeting", 14, flags), "", "early in full story")
+	_expect(SCHEDULE.pick("broker_meeting", 15, flags), "arc_sangchul_01_meet", "agency first")
+	_expect(SCHEDULE.pick("corner_store", 15, flags), "", "other meeting waits")
+	flags.looked_up_sinchon_room = false
+	flags.mindset_founder = true
+	_expect(SCHEDULE.pick("broker_meeting", 15, flags), "", "agency waits")
+	_expect(SCHEDULE.pick("corner_store", 15, flags), FILM.DAEUN_FIRST, "shop first")
+	flags.arc_sangchul_met_seen = true
+	GameState.event_log = [{"event_id": "arc_sangchul_ng_meet", "turn": 16}]
+	_expect(SCHEDULE.pick("investment_guidance", 17, flags), "", "too soon after meeting")
+	_expect(SCHEDULE.pick("investment_guidance", 18, flags), FILM.BROKER_CONVERSATION, "two weeks later")
+	flags[HANBIT.RECEIPT[HANBIT.APPLICATION]] = true
+	_expect(SCHEDULE.pick("investment_guidance", 18, flags), "", "first paycheck pending")
+	flags.has_received_paycheck = true
+	_expect(SCHEDULE.pick("investment_guidance", 18, flags), FILM.BROKER_CONVERSATION, "paid")
+	flags.arc_invest_guidance_seen = true
+	_expect(SCHEDULE.pick("investment_guidance", 19, flags), "", "already discussed")
+	_expect(SCHEDULE.pick("corner_store", 20, flags), "", "recent meeting")
+	_expect(SCHEDULE.pick("corner_store", 21, flags), FILM.DAEUN_FIRST, "space between introductions")
+
+	flags.arc_daeun_met = true
+	GameState.cast.daeun = {"affinity": 8}
+	GameState.turn = 34
+	_expect(SCHEDULE.pick("corner_store", 34, flags), "", "no visit")
+	flags.year_one_corner_store = {"week": 31, "spoke": true}
+	_expect(SCHEDULE.pick("corner_store", 34, flags), "", "four weeks needed")
+	GameState.turn = 35
+	_expect(SCHEDULE.pick("corner_store", 35, flags), FILM.DAEUN_REGULAR, "regular customer")
+	for invitation in [FILM.DAEUN, FILM.DAEUN_REGULAR]:
+		flags.year_one_passed_invitations = {invitation: true}
+		_expect(SCHEDULE.pick("corner_store", 35, flags), "", "passed invitation")
+	flags.erase("year_one_passed_invitations")
+	flags.erase("year_one_corner_store")
+	GameState.event_log = [{"event_id": FILM.DAEUN, "turn": 31}]
+	_expect(SCHEDULE.pick("corner_store", 35, flags), FILM.DAEUN_REGULAR, "old visit log")
+	GameState.cast.daeun.affinity = 7
+	_expect(SCHEDULE.pick("corner_store", 35, flags), "", "below invitation threshold")
+	GameState.event_log = []
+	GameState.flags = {}
+	GameState.turn = 1
+	_expect(SCHEDULE.pick("broker_meeting", 10, {}), "arc_sangchul_01_meet", "legacy agency")
+	_expect(SCHEDULE.pick("corner_store", 12, {}), FILM.DAEUN_FIRST, "legacy shop")
+	_expect(SCHEDULE.pick("investment_guidance", 12, {
+		"arc_sangchul_met_seen": true, HANBIT.RECEIPT[HANBIT.APPLICATION]: true,
+	}), FILM.BROKER_CONVERSATION, "legacy guidance")
+
+
+func _check_father_calls() -> void:
+	var living := {"father_passed": false}
+	var flags := {}
+	_expect(SCHEDULE.pick("father_calls", 13, flags, living), "", "early")
+	_expect(SCHEDULE.pick("father_calls", 14, flags, living), "arc_father_01_call", "call")
+	_expect(SCHEDULE.pick("father_calls", 21, flags, living), "arc_father_01_call", "late call first")
+	flags.arc_father_01_seen = true
+	_expect(SCHEDULE.pick("father_calls", 15, flags, living), "", "quiet call not yet")
+	for week in [16, 19]:
+		_expect(SCHEDULE.pick("father_calls", week, flags, living), "arc_father_quiet_call", "quiet")
+	_expect(SCHEDULE.pick("father_calls", 20, flags, living), "", "quiet call expired")
+	_expect(SCHEDULE.pick("father_calls", 21, flags, living), "arc_father_02_signal", "signal")
+	for unavailable in [{}, {"father_passed": true}]:
+		_expect(SCHEDULE.pick("father_calls", 14, {}, unavailable), "", "no first call")
+		_expect(SCHEDULE.pick("father_calls", 16, flags, unavailable), "", "no second call")
+		_expect(SCHEDULE.pick("father_calls", 21, flags, unavailable), "", "no signal")
+	flags.arc_father_02_done = true
+	_expect(SCHEDULE.pick("father_calls", 21, flags, living), "", "already received")
 
 
 func _check_previous_run() -> void:

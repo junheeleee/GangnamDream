@@ -9138,27 +9138,19 @@ func _next_arc_id(
 	if not replay_id.is_empty():
 		return replay_id
 
-	# ══ 2구간: 멘토/세계 확장 (턴 9-16) ════════════════
-	if t >= 10 and not f.get("arc_sangchul_met_seen", false) and (not FULL_STORY_FLOW.is_full_run() or YEAR_ONE_FILM.first_meeting_due("sangchul", t)):
-		return "arc_sangchul_01_meet"
+	var broker_id := STORY_SCHEDULER.pick("broker_meeting", t, f)
+	if not broker_id.is_empty():
+		return broker_id
 
-	# ── 임상철 투자 길잡이 — 첫 만남 2주 후 (30억 경로 안내) ──
-	if t >= 12 and f.get("arc_sangchul_met_seen", false) \
-			and (not FULL_STORY_FLOW.is_full_run() or t >= YEAR_ONE_FILM.meeting_week("sangchul") + 2) \
-			and not f.get("arc_invest_guidance_seen", false) \
-			and (not FULL_STORY_FLOW.is_full_run() or not f.get(HANBIT.RECEIPT[HANBIT.APPLICATION], false) \
-				or f.get("has_received_paycheck", false)):
-		if not _resolve_demo_narrative_bridge(
-				"arc_invest_guidance", t, preview_only, resolve_bridges):
-			return "arc_invest_guidance"
+	var guidance_id := STORY_SCHEDULER.pick("investment_guidance", t, f)
+	if not guidance_id.is_empty() and not _resolve_demo_narrative_bridge(
+			guidance_id, t, preview_only, resolve_bridges):
+		return guidance_id
 
-	# ── 김다은 아크 — 편의점 단골, 사랑 vs 야망 (슬로우번) ──
-	if t >= 12 and not f.get("arc_daeun_met", false) and (not FULL_STORY_FLOW.is_full_run() or YEAR_ONE_FILM.first_meeting_due("daeun", t)):
-		return "arc_daeun_01_meet"
-	if t >= 34 and f.get("arc_daeun_met", false) \
-			and GameState.get_cast_affinity("daeun") >= 8 \
-			and not f.get("arc_daeun_regular_seen", false) and (not FULL_STORY_FLOW.is_full_run() or (YEAR_ONE_FILM.ready_for_daeun_invitation() and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN_REGULAR) and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN))):
-		return "arc_daeun_02_regular"
+	var store_id := STORY_SCHEDULER.pick("corner_store", t, f)
+	if not store_id.is_empty():
+		return store_id
+
 	# ── 다은 결말 — 붙잡은 경우 ──
 	if t >= 68 and f.get("daeun_chose_her", false) \
 			and not f.get("arc_daeun_03b_seen", false) \
@@ -9252,20 +9244,10 @@ func _next_arc_id(
 			and not f.get("arc_daeun_05_uncertain_seen", false):
 		return "arc_daeun_05_uncertain"
 
-	# ── 아버지 아크 — 병환과 화해 (런 전체에 걸쳐 진행) ──
-	if t >= 14 and not father_is_passed \
-			and not f.get("arc_father_01_seen", false):
-		return "arc_father_01_call"
-	# ── 아버지 평범한 통화 — 두 이벤트 사이 고요한 장면 ──
-	if t >= 16 and t <= 19 \
-			and not father_is_passed \
-			and f.get("arc_father_01_seen", false) \
-			and not f.get("arc_father_quiet_call_seen", false):
-		return "arc_father_quiet_call"
-	if t >= 21 and not father_is_passed \
-			and f.get("arc_father_01_seen", false) \
-			and not f.get("arc_father_02_done", false):
-		return "arc_father_02_signal"
+	var call_id := STORY_SCHEDULER.pick("father_calls", t, f, {"father_passed": father_is_passed})
+	if not call_id.is_empty():
+		return call_id
+
 	if t >= 100 and not father_is_passed \
 			and f.get("visited_father", false) \
 			and not f.get("arc_father_05_seen", false):

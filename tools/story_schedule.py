@@ -14,7 +14,7 @@ META_FLAGS = frozenset(re.findall(r'data\["(\w+)"\] = true',
                                   (ROOT / "autoloads/MetaProgression.gd").read_text(encoding="utf-8")))
 KEYS = ("present", "all", "none")
 # Each bridge slot can consume a choice and then fall through to the next.
-BRIDGE_SLOTS = ("first_settlement", "thin_wall")
+BRIDGE_SLOTS = ("first_settlement", "thin_wall", "investment_guidance")
 
 
 def require(ok, where):
@@ -30,9 +30,10 @@ def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         *KEYS, "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
-        "meta", "first_meeting", "father_passed", "available_in_build",
+        "meta", "first_meeting", "after_meeting", "hanbit_requires",
+        "father_passed", "available_in_build",
         "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
-    for field in ("after_flag_week", "unless_consumed", "unless_completed"):
+    for field in ("after_flag_week", "unless_consumed", "unless_completed", "hanbit_requires"):
         if field in conditions:
             require(name(conditions[field]), where + " " + field)
     if "through_week" in conditions:
@@ -43,6 +44,12 @@ def validate_conditions(conditions, where, *, alternative=False):
         require(name(conditions["meta"]) and conditions["meta"] in META_FLAGS, where + " meta")
     if "first_meeting" in conditions:
         require(conditions["first_meeting"] in ("sangchul", "daeun"), where + " first meeting")
+    if "after_meeting" in conditions:
+        delay = conditions["after_meeting"]
+        require(isinstance(delay, dict) and set(delay) == {"person", "weeks"}
+                and delay["person"] in ("sangchul", "daeun", "hyunsu", "mentor", "jiyeon", "jaehyuk")
+                and type(delay["weeks"]) is int and 1 <= delay["weeks"] <= 240,
+                where + " meeting interval")
     if "father_passed" in conditions:
         require(type(conditions["father_passed"]) is bool, where + " father")
     if "available_in_build" in conditions:
@@ -75,9 +82,12 @@ def validate_conditions(conditions, where, *, alternative=False):
         require(conditions["min_assets"] < conditions["assets_below"], where + " assets")
     if "relationship" in conditions:
         r = conditions["relationship"]
-        require(isinstance(r, dict) and set(r) <= {"person", "min_affinity", "stages"}
+        require(isinstance(r, dict) and set(r) <= {"person", "min_affinity", "stages", "shop_invitation"}
                 and name(r.get("person")) and len(r) > 1, where)
         require(type(r.get("min_affinity", 0)) is int, where)
+        if "shop_invitation" in r:
+            require(r["shop_invitation"] is True and r["person"] == "daeun"
+                    and "min_affinity" in r, where + " shop invitation")
         if "stages" in r:
             require(type(r["stages"]) is list and r["stages"] and all(map(name, r["stages"])), where)
 
@@ -96,7 +106,7 @@ def validate(table, block):
         if slot in BRIDGE_SLOTS:
             bridge = (rf" and not _resolve_demo_narrative_bridge\(\n"
                       rf"\1\t\t{var}, t, preview_only, resolve_bridges\)")
-        context = re.escape(FATHER_CONTEXT) if slot in ("opening", "new_game_plus") else ""
+        context = re.escape(FATHER_CONTEXT) if slot in ("opening", "new_game_plus", "father_calls") else ""
         pattern = (rf'(?m)^(\t+)var {var} := STORY_SCHEDULER\.pick\("{slot}", t, f{context}\)\n'
                    rf'\1if not {var}\.is_empty\(\){bridge}:\n\1\treturn {var}$')
         require(re.search(pattern, block), slot + " must return the chosen event")
@@ -116,6 +126,8 @@ def validate(table, block):
             require(type(first) is int and 1 <= first <= 240 and
                     (last is None or type(last) is int and first <= last <= 240), where + " weeks")
             validate_conditions(row["when"], where)
+            if slot == "father_calls":
+                require(row["when"].get("father_passed") is False, where + " living father")
             if slot == "new_game_plus":
                 require("meta" in row["when"], where + " missing previous run")
             if "prefer" in row:
@@ -147,8 +159,9 @@ def flag_reads():
         for row in rows:
             for guard in (row["when"], row.get("prefer", {})):
                 for branch in (guard, *guard.get("any_of", [])):
-                    if "after_flag_week" in branch:
-                        yield branch["after_flag_week"], f"story_schedule.json [{slot}/{row['id']}]"
+                    for field in ("after_flag_week", "hanbit_requires"):
+                        if field in branch:
+                            yield branch[field], f"story_schedule.json [{slot}/{row['id']}]"
                     for field in KEYS:
                         for flag in branch.get(field, []):
                             yield flag, f"story_schedule.json [{slot}/{row['id']}]"
@@ -157,7 +170,8 @@ def flag_reads():
 def legacy_pick(rows, state, *, father_passed=None):
     """arc_flow_sim has no FullStoryFlow session, so Hanbit never blocks rescue."""
     def matches(c):
-        # No first-meeting delay outside FullStoryFlow. A fresh profile has no history.
+        # FullStoryFlow alone checks meeting dates, Hanbit applications and
+        # prior shop visits. Legacy traces still require the affinity threshold.
         if "meta" in c and not getattr(state, "meta", {}).get(c["meta"]):
             return False
         if "father_passed" in c and father_passed != c["father_passed"]:

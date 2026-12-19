@@ -37,13 +37,13 @@ static func select(rows: Array, week: int, flags: Dictionary, context: Dictionar
 
 
 static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionary) -> bool:
-	# Keep the film's cast read ahead of history and seen checks, even on older saves.
-	if conditions.has("first_meeting") and FLOW.is_full_run():
-		if not FILM.first_meeting_due(conditions.first_meeting, facts.week):
+	# Replay introductions historically consult the film before the profile.
+	# Ordinary introductions check seen flags first. The cast read can create
+	# a missing record, so the order matters for old saves.
+	if conditions.has("meta"):
+		if not _meeting_due(conditions, facts.week) or not MetaProgression.meta.get(conditions.meta, false):
 			return false
 	if conditions.get("available_in_build", false) and not GAMBLE.story_available_in_build(facts.event_id):
-		return false
-	if conditions.has("meta") and not MetaProgression.meta.get(conditions.meta, false):
 		return false
 	# Only the director reconciles old death receipts. Missing context never means alive.
 	if conditions.has("father_passed") and facts.context.get("father_passed") != conditions.father_passed:
@@ -55,8 +55,19 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	for key in conditions.get("all", []):
 		if not flags.get(key, false):
 			return false
+	if conditions.has("relationship") and not _relationship_matches(conditions.relationship):
+		return false
 	for key in conditions.get("none", []):
 		if flags.get(key, false):
+			return false
+	if conditions.has("first_meeting") and not conditions.has("meta") and not _meeting_due(conditions, facts.week):
+		return false
+	if conditions.has("after_meeting") and FLOW.is_full_run():
+		var delay: Dictionary = conditions.after_meeting
+		if facts.week < FILM.meeting_week(delay.person) + delay.weeks:
+			return false
+	if conditions.has("hanbit_requires") and FLOW.is_full_run():
+		if flags.get(HANBIT.RECEIPT[HANBIT.APPLICATION], false) and not flags.get(conditions.hanbit_requires, false):
 			return false
 	if conditions.has("after_flag_week") and facts.week <= int(flags.get(conditions.after_flag_week, -1)):
 		return false
@@ -100,14 +111,6 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 			return false
 		if conditions.has("assets_below") and facts.assets >= conditions.assets_below:
 			return false
-	if conditions.has("relationship"):
-		# Cast getters may initialize a record. Previews must not write one.
-		var relation: Dictionary = conditions.relationship
-		var person: Dictionary = GameState.cast.get(relation.person, {})
-		if relation.has("stages") and person.get("stage", "unknown") not in relation.stages:
-			return false
-		if relation.has("min_affinity") and int(person.get("affinity", 0)) < relation.min_affinity:
-			return false
 	if conditions.get("hanbit_rescue", false) and FLOW.is_full_run():
 		return HANBIT.allows_rescue(flags, flags.get(FLOW.STATE_KEY, {}))
 	return true
@@ -120,3 +123,23 @@ static func _consumed(key: String) -> bool:
 	var receipt: Variant = receipts.get(key)
 	return receipt is Dictionary and receipt.get("consequence_id") == key \
 			and receipt.get("status") == "consumed"
+
+
+static func _meeting_due(conditions: Dictionary, week: int) -> bool:
+	return not conditions.has("first_meeting") or not FLOW.is_full_run() \
+			or FILM.first_meeting_due(conditions.first_meeting, week)
+
+
+static func _relationship_matches(relation: Dictionary) -> bool:
+	# Only the original shop invitation reads through the lazy cast getter.
+	# Generic relationship tests must not create people in preview.
+	var shop: bool = relation.get("shop_invitation", false)
+	var person: Dictionary = GameState.cast.get(relation.person, {})
+	if relation.has("min_affinity"):
+		var affinity := GameState.get_cast_affinity(relation.person) if shop else int(person.get("affinity", 0))
+		if affinity < relation.min_affinity:
+			return false
+	if relation.has("stages") and person.get("stage", "unknown") not in relation.stages:
+		return false
+	return not shop or not FLOW.is_full_run() or (FILM.ready_for_daeun_invitation() \
+			and not FILM.passed(FILM.DAEUN_REGULAR) and not FILM.passed(FILM.DAEUN))

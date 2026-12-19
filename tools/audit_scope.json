@@ -5184,6 +5184,7 @@
         "tools/story_schedule.py",
         "tools/StoryScheduleCheck.*",
         "systems/HanbitRecruitment.gd",
+        "systems/YearOneFilm.gd",
         "systems/FullStoryFlow.gd",
         "scenes/MainGame.gd"
       ]
