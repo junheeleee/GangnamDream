@@ -101736,7 +101736,7 @@
         "target_sha256": "00b2e28f7dcb95a0395983d2deb40510319cee918e47decf94407fddd63e4582"
       },
       "events:politics_025:/description": {
-        "source_sha256": "fdcd03c4a75b76037590efaa5de5b2b6cccd5ba305dd88b45de3ed0f4ab8136c",
+        "source_sha256": "a9850cf8dbb446e9f5f3bb95a4f9f57b53d43a850905cd7e372ed1f92fa97d41",
         "target_sha256": "e16680d9b07142ef0f6faa1826ccd4432c689c8d6f579f6888715d7567924594"
       },
       "events:politics_025:/title": {
@@ -158198,7 +158198,7 @@
         "target_sha256": "f3138ccb431c6ae6cce7a83339ea0a4fd325bdae14f5b9ff06edad0dc7e404e2"
       },
       "events:politics_025:/description": {
-        "source_sha256": "fdcd03c4a75b76037590efaa5de5b2b6cccd5ba305dd88b45de3ed0f4ab8136c",
+        "source_sha256": "a9850cf8dbb446e9f5f3bb95a4f9f57b53d43a850905cd7e372ed1f92fa97d41",
         "target_sha256": "27757cbbe8cc3ea12eaf0176b866f9f19b0a8d07cb3d57e1784e16997686e09d"
       },
       "events:politics_025:/title": {
@@ -162891,7 +162891,7 @@
       },
       "events:callback_guarantee_refused_news:/description": {
         "source_sha256": "1d19b5cafe8423de03bab125b35b35f5c08c7bacca7494767d05d20080a85a03",
-        "target_sha256": "52dce27115f39f1871a36d727b1277af6e3f2f66b692125f32081e4f6fbb1876"
+        "target_sha256": "05ef7859fb89e40e8733c19911cdb4909688a8669faa09b02c10b6ebce09af52"
       },
       "events:callback_guarantee_refused_news:/title": {
         "source_sha256": "db26320b55ff4e17d225b185e26695cf1951b7b8d30520453619c8361fc8c93a",
@@ -220848,7 +220848,7 @@
         "target_sha256": "ffac4e92878cfb21e8df73f98903179ff243b33a6a151721eecc48ba7d1d6cd8"
       },
       "events:politics_025:/description": {
-        "source_sha256": "fdcd03c4a75b76037590efaa5de5b2b6cccd5ba305dd88b45de3ed0f4ab8136c",
+        "source_sha256": "a9850cf8dbb446e9f5f3bb95a4f9f57b53d43a850905cd7e372ed1f92fa97d41",
         "target_sha256": "03ecaf61fa818946ab091a2a6124e56396a3ed1e026dd0b88c6edda707cbbe30"
       },
       "events:politics_025:/title": {
@@ -225541,7 +225541,7 @@
       },
       "events:callback_guarantee_refused_news:/description": {
         "source_sha256": "1d19b5cafe8423de03bab125b35b35f5c08c7bacca7494767d05d20080a85a03",
-        "target_sha256": "662e28af9a547f3d066b22d21ee0c209b2d318c1b1f502b9fc63b45e0a1f9518"
+        "target_sha256": "7de63cb6c3a25ef5d65cca4d79061abce7f0cd876ef168ca8bba8e38b14012ce"
       },
       "events:callback_guarantee_refused_news:/title": {
         "source_sha256": "db26320b55ff4e17d225b185e26695cf1951b7b8d30520453619c8361fc8c93a",
@@ -244097,7 +244097,7 @@
       }
     }
   },
-  "accepted_sha256": "b4f4f78135ca3cb98b8e7321ec433726c66c7099c4583541243219c214d04e68",
+  "accepted_sha256": "2cc6db9a22bf32088731170cf51ec6d9bf5d7b00c2bfc87c430ec52c8f39fd6f",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
