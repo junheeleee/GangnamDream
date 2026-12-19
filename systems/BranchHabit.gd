@@ -56,7 +56,7 @@ static func description_slot(event: Dictionary, facts: Dictionary, history: Arra
 		return 0
 	var id := str(event.get("id", ""))
 	var row: Dictionary = facts.get("scenes", {}).get(id, {})
-	var count := maxi(0, int(row.get("count", 0)))
+	var count: int = maxi(0, int(row.get("count", 0)))
 	# A resumed result must still refer to the story that preceded its choice.
 	if row.get("last_week") == week:
 		count = maxi(0, count - 1)

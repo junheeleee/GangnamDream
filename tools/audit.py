@@ -743,7 +743,7 @@ EVENT_ROOT_KEYS = {"id", "title", "description", "category", "rarity", "weight",
                    "timed", "timer_seconds",
                    "description_orthodox", "description_unorthodox",
                    "description_low_mental", "description_long_gosiwon",
-                   "description_if_known", "description_memory_if_known",
+                   "description_cycle", "description_if_known", "description_memory_if_known",
                    "description_if_moral", "direction", "chapter5_causal_reads",
                    "chapter5_finale_reads", "r3_filing", "r3_terms_version"}
 EVENT_ROOT_KEYS.update({"year_scene_year", "timer_default_choice", "living_scene"})
@@ -966,6 +966,17 @@ def check_event_keys():
             for k in e.keys():
                 if k not in EVENT_ROOT_KEYS:
                     warn('%s  [%s] 모르는 이벤트 루트 키 "%s"' % (rel(p), eid, k))
+            if "description_cycle" in e:
+                cycle = e["description_cycle"]
+                texts = [e.get("description"), *cycle] if isinstance(cycle, list) else []
+                if len(texts) < 2 or any(not isinstance(t, str) or not t.strip() for t in texts) \
+                        or len(set(texts)) != len(texts):
+                    err(f"{rel(p)} [{eid}] description_cycle requires distinct nonempty bodies")
+                elif isinstance(e.get("paragraph_backgrounds"), list):
+                    # StoryMode aligns a shorter visit to the final locations.
+                    for index, text in enumerate(cycle):
+                        if len(text.split("\n\n")) > len(e["paragraph_backgrounds"]):
+                            err(f"{rel(p)} [{eid}] description_cycle[{index}] exceeds the available locations")
             if "chapter5_causal_reads" in e:
                 _check_chapter5_causal_reads(
                     e.get("chapter5_causal_reads"),

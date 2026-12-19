@@ -1070,3 +1070,4 @@
 - 사용자가 확인한 중국어 인명과 동작 계약은 유지한다. 숫자어 세 건, 일정표 변경 시 240주 비교 자동화, 인계 원고의 습관 카드 여섯 장과 기존 저장의 연결을 확인한다.
 - [~] 착수 — 만지는 파일 추가: tools/full_body_translation_scope.py. 번역 분량 표에도 각 변주를 개별 원문으로 센다.
 - [~] 착수 — 만지는 파일 추가: autoloads/MetaProgression.gd. 다시 보기에는 이번 회차의 진행 횟수 대신 저장 당시의 순번을 쓴다.
+- [~] 착수 — 만지는 파일 추가: tools/audit.py 및 content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md. 허용한 변주가 빈 문장인지, 장면의 배경 수를 넘어서는지 확인한다. 기존 사건·효과가 그대로인 것을 먼저 확인한 뒤 심의 목록을 다시 만든다.

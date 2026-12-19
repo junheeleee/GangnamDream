@@ -6471,7 +6471,7 @@ func _resolved_story_description(event: Dictionary) -> String:
 		desc_raw = YEAR_ONE_CONTINUITY.with_busan_memory(event_id, desc_raw)
 		# Repeated visits already have an authored opening. Generic return
 		# lines used to replace the first paragraph, sometimes the whole card.
-		var rotating := event.get("description_cycle") is Array
+		var rotating: bool = event.get("description_cycle") is Array
 		if not rotating:
 			desc_raw = YEAR_ONE_CONTINUITY.with_last_weeks_visit(event_id, desc_raw, GameState.turn, GameState.event_log)
 		desc_raw = YEAR_ONE_CONTINUITY.with_store_greeting(event_id, desc_raw)
@@ -7491,11 +7491,15 @@ func _at_departure_gate() -> bool:
 
 func _story_paragraph_backgrounds() -> Variant:
 	var places: Variant = _current.get("paragraph_backgrounds", [])
-	# Only the original Friday opening takes place at home. All three
-	# subsequent openings are already on the train to Gwacheon.
-	if _current.get("id") == "habit_race_regular" and places is Array and places.size() > 1 \
-			and _description_slot(_current) > 0:
-		return places.slice(1)
+	# Shorter variants keep the final locations. The two train paragraphs
+	# omit Friday at home, which only opens the original three-part scene.
+	if places is Array and places.size() > 1:
+		var slot := _description_slot(_current)
+		if slot > 0:
+			var body: Variant = _current.description_cycle[slot - 1]
+			if body is String and not body.strip_edges().is_empty():
+				var paragraphs: int = body.split("\n\n", false).size()
+				return places.slice(maxi(0, places.size() - paragraphs))
 	return places
 
 
