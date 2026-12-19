@@ -177789,10 +177789,6 @@
         "source_sha256": "fb26ec2aeab910b72be22f508fbb86fed9ed3156d2b6c06a8dc1bfa4b39cf47a",
         "target_sha256": "9b93f4109d79a3a06949f7248527825b0642665d4f6591e39c11dc1ad935655f"
       },
-      "ui:이사: %s → %s (보증금 %s):/이사: %s → %s (보증금 %s)": {
-        "source_sha256": "cc89553bf7fb93f801dd85bc2c4a67c6b287602bb6ac010feae6fc38e66b8f84",
-        "target_sha256": "72f0eb0a9b8bb69c84cf5c796762193a045582ca03e1e6c3114100bb90c43b25"
-      },
       "ui:이사·선물 진열대. 시간 소모 없음:/이사·선물 진열대. 시간 소모 없음": {
         "source_sha256": "bcc8c4fa1e1cf889241fc82bc60a87ba6e69fceff0efb28c8524447357fc2cc4",
         "target_sha256": "0f1a0a4eeaa4b14f4d387023f2754f3acdba4f5bd12aaec109513738bcbbc158"
@@ -240439,10 +240435,6 @@
         "source_sha256": "fb26ec2aeab910b72be22f508fbb86fed9ed3156d2b6c06a8dc1bfa4b39cf47a",
         "target_sha256": "b89e5972810e0c768c5bd7146edac9283d7c8d175d6f71dd5be8cc8083b49b0e"
       },
-      "ui:이사: %s → %s (보증금 %s):/이사: %s → %s (보증금 %s)": {
-        "source_sha256": "cc89553bf7fb93f801dd85bc2c4a67c6b287602bb6ac010feae6fc38e66b8f84",
-        "target_sha256": "f6bb7f7dc1e3a8d719252b3a36df170e4e201ba6127c3b64cce6090761b16f3d"
-      },
       "ui:이사·선물 진열대. 시간 소모 없음:/이사·선물 진열대. 시간 소모 없음": {
         "source_sha256": "bcc8c4fa1e1cf889241fc82bc60a87ba6e69fceff0efb28c8524447357fc2cc4",
         "target_sha256": "74041ea2eed25fa9a768c4dc84e2ada06e616d818fa0e5b8d5ea8a7585fb8b4e"
@@ -244097,7 +244089,7 @@
       }
     }
   },
-  "accepted_sha256": "2cc6db9a22bf32088731170cf51ec6d9bf5d7b00c2bfc87c430ec52c8f39fd6f",
+  "accepted_sha256": "aa5e4d82afe44d631e5572b194c33e7462cc1ae851fa55712fc1495033855fef",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
@@ -244370,6 +244362,10 @@
       "ui:최재혁과의 일은 아무에게도 말하지 않았다. 앞으로도 그럴 것이다.:/최재혁과의 일은 아무에게도 말하지 않았다. 앞으로도 그럴 것이다.": {
         "source_sha256": "d46e9975ea84a3061efe59d4357e121eec25ac63751e047b168336fcc64d94ac",
         "target_sha256": "4df0edda0cb8474d36ff65e187d71692abc6eba360c8acc164bc277690344fbb"
+      },
+      "ui:이사: %s → %s (보증금 %s):/이사: %s → %s (보증금 %s)": {
+        "source_sha256": "cc89553bf7fb93f801dd85bc2c4a67c6b287602bb6ac010feae6fc38e66b8f84",
+        "target_sha256": "72f0eb0a9b8bb69c84cf5c796762193a045582ca03e1e6c3114100bb90c43b25"
       }
     },
     "zh-TW": {
@@ -244532,8 +244528,12 @@
       "ui:최재혁과의 일은 아무에게도 말하지 않았다. 앞으로도 그럴 것이다.:/최재혁과의 일은 아무에게도 말하지 않았다. 앞으로도 그럴 것이다.": {
         "source_sha256": "d46e9975ea84a3061efe59d4357e121eec25ac63751e047b168336fcc64d94ac",
         "target_sha256": "20eda5ad37185938f1a3e1c3b0bd9e120dc7d92a148ddd07e7cc593f63cd8b21"
+      },
+      "ui:이사: %s → %s (보증금 %s):/이사: %s → %s (보증금 %s)": {
+        "source_sha256": "cc89553bf7fb93f801dd85bc2c4a67c6b287602bb6ac010feae6fc38e66b8f84",
+        "target_sha256": "f6bb7f7dc1e3a8d719252b3a36df170e4e201ba6127c3b64cce6090761b16f3d"
       }
     }
   },
-  "retired_ui_receipts_sha256": "25b5cdf4a96576f3e0fad5e70fb93db640cf16c8e223da58953bc275063b9972"
+  "retired_ui_receipts_sha256": "eee39e3ba9ffbf9b1d23422670f3fbc7287007763f40c91e3eab75cf8ae0a234"
 }
