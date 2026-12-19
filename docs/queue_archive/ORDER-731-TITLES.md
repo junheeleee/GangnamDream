@@ -1129,3 +1129,8 @@
 - [x] 기존 저장 23개, 이사 관련 저장 3개와 이번에 이관 전 코드로 만든 23·48·144·192주 저장 4개가 복구됐다. `care_s01`에서 만든 네 저장은 재생 도구에 등록된 기본 경로 `diligent_s01`로 불러왔다. 같은 선택을 한 뒤 이어지는 세 장면을 이관 전후로 대조했다. 선택지 12개에서 후속 장면 36개가 일치했다.
 - 영향 검사 121개 통과. 근거는 `build/schedule731/batch13`의 `before`, `post`, `negative.log`, `cross`, `plays.log`, `old/slots`, `extra.log`, `forks.log`, `green/impact.log`에 있다.
 - [~] 원격 CI 통과 후 첫해 경마장 단골과의 첫 만남, 상철과의 커피 약속 순서를 확인한다. 13주 이후 카페 후속 장면이 없을 때만 남기는 표시도 함께 확인한다.
+
+### 12월 20일 · 경마장 단골과 첫 대화, 상철의 커피 약속
+
+- [x] [첫해와 연말 검사](https://github.com/junheeleee/GangnamDream/actions/runs/50531600963) 두 작업 통과. 12경로 240주 자동 비교에 24분 16초가 걸렸다.
+- [~] 착수 — 만지는 파일: content/meta/story_schedule.json, systems/StoryScheduler.gd, scenes/MainGame.gd, tools/{story_schedule.py,arc_flow_sim.py,event_graph.py,StoryScheduleCheck.gd,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 본편과 이전 방식의 경마장 단골 등장 조건, 상철과의 커피 약속 순서를 옮긴다. 13주 카페 후속 처리와 미리보기, 옛 저장과 240주 진행을 대조한다.
