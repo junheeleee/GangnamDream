@@ -33,8 +33,8 @@ AUDIO_PATH = ROOT / "assets" / "scene_audio_manifest.json"
 EVENT_EN_DIR = ROOT / "content" / "events_en"
 
 # The three first-settlement variants were formerly returned via a variable.
-EXPECTED_ROOT_COUNT = 413
-EXPECTED_EXPOSED_COUNT = 570
+EXPECTED_ROOT_COUNT = 416
+EXPECTED_EXPOSED_COUNT = 573
 ALLOWED_DOMAINS = {
     "employment",
     "housing",
