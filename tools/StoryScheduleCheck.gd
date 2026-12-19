@@ -28,6 +28,8 @@ func _ready() -> void:
 	_check_father_calls()
 	_check_exam_calendar()
 	_check_exam_recovery()
+	_check_salary_and_office()
+	_check_work_and_assets()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -358,6 +360,87 @@ func _check_exam_recovery() -> void:
 			GameState.deferred_events = []
 		flags[event_id + "_seen"] = true
 	_expect(SCHEDULE.pick(slot, 36, flags), "", "completed chain")
+
+
+func _check_salary_and_office() -> void:
+	var flags := {"has_received_paycheck": true}
+	GameState.flags = flags
+	GameState.current_job = {"id": "job_03", "category": "office"}
+	GameState.core_loop_v2_state = {}
+	var game = load("res://scenes/MainGame.gd").new()
+	var pay := {"paid_job": game._has_pay_for_story}
+	var salary := "arc_paycheck_reality"
+	_expect(SCHEDULE.pick("first_salary", 13, flags, pay), "", "before first salary")
+	_expect(SCHEDULE.pick("first_salary", 14, flags, pay), salary, "salary opens")
+	_expect(SCHEDULE.pick("first_salary", 14, flags), "", "no pay query")
+	_expect(SCHEDULE.pick("first_salary", 25, flags, pay), "" if GameState.is_demo_build() else salary, "late hiring")
+	GameState.core_loop_v2_state = {"enabled": true}
+	_expect(SCHEDULE.pick("first_salary", 17, flags, pay), salary, "last V2 salary week")
+	_expect(SCHEDULE.pick("first_salary", 18, flags, pay), "", "frozen V2 window")
+	GameState.core_loop_v2_state = {}
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "routine_receipts": {}}
+	flags.full_story_month_cash_view = {"first_salary_turn": 0}
+	_expect(SCHEDULE.pick("first_salary", 16, flags, pay), "", "missing full salary")
+	flags.full_story_month_cash_view.first_salary_turn = 12
+	_expect(SCHEDULE.pick("first_salary", 16, flags, pay), salary, "confirmed full salary")
+	flags.arc_paycheck_reality_seen = true
+	_expect(SCHEDULE.pick("first_salary", 16, flags, pay), "", "already saw pay")
+	GameState.job_tenure = 2
+	_expect(SCHEDULE.pick("office_routine", 16, flags), "", "not three weeks yet")
+	GameState.job_tenure = 3
+	for week in [15, 16, 19, 20]:
+		_expect(SCHEDULE.pick("office_routine", week, flags),
+				"arc_office_routine" if week in [16, 19] else "", "office window")
+	GameState.current_job.category = "survival"
+	_expect(SCHEDULE.pick("office_routine", 17, flags), "", "survival work")
+	GameState.current_job = {}
+	flags.erase("arc_paycheck_reality_seen")
+	_expect(SCHEDULE.pick("office_routine", 17, flags), "", "old tenure without job")
+	_expect(SCHEDULE.pick("first_salary", 17, flags, pay), "", "old pay without job")
+	game.free()
+
+
+func _check_work_and_assets() -> void:
+	var flags := {}
+	GameState.flags = flags
+	GameState.current_job = {"id": "job_03"}
+	GameState.investment_skill = 10
+	GameState.portfolio = {}
+	GameState.money += 50_000_000 - GameState.get_total_asset_value()
+	var game = load("res://scenes/MainGame.gd").new()
+	var ctx := {"father_passed": false, "story_rule": game._story_event_prerequisites_met}
+	var slot := "work_and_assets"
+	var win := "arc_first_real_win"
+	_expect(SCHEDULE.pick(slot, 14, flags, ctx), "", "before first win")
+	_expect(SCHEDULE.pick(slot, 15, flags, ctx), win, "first win opens")
+	_expect(SCHEDULE.pick(slot, 19, flags), "", "no father evidence")
+	for week in [19, 20, 30, 31]:
+		_expect(SCHEDULE.pick(slot, week, flags, ctx),
+				"arc_job_vs_invest" if week in [20, 30] else win, "ledger before wealth")
+	GameState.investment_skill = 9
+	_expect(SCHEDULE.pick(slot, 20, flags, ctx), win, "below skill threshold")
+	GameState.investment_skill = 10
+	GameState.current_job.id = "job_01"
+	_expect(SCHEDULE.pick(slot, 20, flags, ctx), win, "not an eligible job")
+	GameState.current_job.id = "job_03"
+	flags.arc_job_invest_clash_seen = true
+	_expect(SCHEDULE.pick(slot, 20, flags, ctx), win, "already faced the conflict")
+	ctx.father_passed = true
+	_expect(SCHEDULE.pick(slot, 20, flags, ctx), win + "_father_passed", "first win alone")
+	GameState.money -= 1
+	_expect(SCHEDULE.pick(slot, 20, flags, ctx), "", "one won short")
+	GameState.money += 50_000_000
+	_expect(SCHEDULE.pick("wealth_isolation", 20, flags, ctx), "", "just below 100 million")
+	GameState.money += 1
+	_expect(SCHEDULE.pick("wealth_isolation", 19, flags, ctx), "", "too early")
+	_expect(SCHEDULE.pick("wealth_isolation", 20, flags, ctx), "arc_money_loneliness_father_passed", "late father")
+	ctx.father_passed = false
+	_expect(SCHEDULE.pick("wealth_isolation", 20, flags, ctx), "arc_money_loneliness", "living father")
+	flags.arc_money_loneliness_seen = true
+	flags.arc_first_real_win_seen = true
+	_expect(SCHEDULE.pick("wealth_isolation", 21, flags, ctx), "", "already saw isolation")
+	_expect(SCHEDULE.pick(slot, 21, flags, ctx), "", "already saw first win")
+	game.free()
 
 
 func _check_previous_run() -> void:

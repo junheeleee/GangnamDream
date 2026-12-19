@@ -5176,16 +5176,44 @@
       ]
     },
     {
+      "tool": "tools/investment_loss_gate_self_test.py",
+      "why": "첫 투자 손실의 현재 보유·시세, 주차, 숙련도와 모의 실행 조건 변조 검사",
+      "paths": [
+        "content/meta/story_schedule.json",
+        "systems/StoryScheduler.gd",
+        "tools/story_schedule.py",
+        "tools/arc_flow_sim.py",
+        "tools/investment_loss_gate_*.py",
+        "tools/InvestmentLossGateCheck.*",
+        "scenes/MainGame.gd"
+      ]
+    },
+    {
+      "tool": "tools/InvestmentLossGateCheck.tscn",
+      "godot": true,
+      "pre_autoload_qa": true,
+      "why": "첫 손실의 급여·통화 우선순위, 미리보기, 실거래·선택·후속 5언어 검사",
+      "paths": [
+        "content/meta/story_schedule.json",
+        "systems/StoryScheduler.gd",
+        "tools/InvestmentLossGateCheck.*",
+        "systems/InvestmentSystem.gd",
+        "scenes/MainGame.gd"
+      ]
+    },
+    {
       "tool": "tools/StoryScheduleCheck.tscn",
       "godot": true,
       "pre_autoload_qa": true,
-      "why": "주간 일정과 기존 저장의 초반 통화, 카페 후속, 한빛 취업, 계좌 선택, 우선순위와 대체 장면 판정",
+      "why": "주간 일정과 기존 저장의 초반 통화, 한빛 취업, 첫 급여와 사무직, 투자·자산별 우선순위와 대체 장면 판정",
       "paths": [
         "systems/DemoCoreLoopV2.gd",
         "content/meta/story_schedule.json",
         "systems/StoryScheduler.gd",
         "tools/story_schedule.py",
         "tools/StoryScheduleCheck.*",
+        "content/meta/story_rules.json",
+        "systems/StoryFacts.gd",
         "systems/HanbitRecruitment.gd",
         "systems/YearOneFilm.gd",
         "systems/FullStoryFlow.gd",

@@ -8124,27 +8124,14 @@ func _first_job_week_arc_id(f: Dictionary, at_turn: int = -1) -> String:
 		_:
 			return "arc_first_job_week"
 
+# Older save and demo probes query these two beats outside the director.
 func _paycheck_reality_available(f: Dictionary, at_turn: int = -1) -> bool:
-	var query_turn: int = GameState.turn if at_turn < 0 else at_turn
-	if query_turn < 14 or GameState.current_job.is_empty() \
-			or not _has_pay_for_story(f) \
-			or f.get("arc_paycheck_reality_seen", false):
-		return false
-	# Keep the frozen demo/V2 scheduling window, including loaded V2 saves
-	# beyond their active prototype. Full-game hiring and higher-priority arcs
-	# have no W17 deadline, so an unread paycheck beat must not expire there.
-	var v2_state: Variant = GameState.core_loop_v2_state
-	var v2_enabled := v2_state is Dictionary \
-		and bool((v2_state as Dictionary).get("enabled", false))
-	return query_turn <= 17 if GameState.is_demo_build() or v2_enabled else true
+	var t: int = GameState.turn if at_turn < 0 else at_turn
+	return not STORY_SCHEDULER.pick("first_salary", t, f, {"paid_job": _has_pay_for_story}).is_empty()
 
 func _office_routine_available(f: Dictionary, at_turn: int = -1) -> bool:
-	var query_turn: int = GameState.turn if at_turn < 0 else at_turn
-	return query_turn >= 16 and query_turn <= 19 \
-			and not GameState.current_job.is_empty() \
-			and str(GameState.current_job.get("category", "")) != "survival" \
-			and GameState.job_tenure >= 3 \
-			and not f.get("arc_office_routine_seen", false)
+	var t: int = GameState.turn if at_turn < 0 else at_turn
+	return not STORY_SCHEDULER.pick("office_routine", t, f).is_empty()
 
 func _story_event_prerequisites_met(event_id: String, at_turn: int,
 		f: Dictionary) -> bool:
@@ -9319,24 +9306,18 @@ func _next_arc_id(
 			and not f.get("arc_four_months_seen", false):
 		return "arc_four_months_in"
 
-	# ── t=14~19 공백 채우기 씬 3종 ──────────────────────────────────
-	# First paycheck: retain the full-game beat if another arc used its old slot.
-	if _paycheck_reality_available(f, t):
-		if not _resolve_demo_narrative_bridge(
-				"arc_paycheck_reality", t, preview_only, resolve_bridges):
-			return "arc_paycheck_reality"
-	# 첫 투자 손실 — 아버지의 14주 전화와 분리해 다음 주부터 연다.
-	if t >= 15 and t <= 18 \
-			and f.get("arc_invest_guidance_seen", false) \
-			and GameState.investment_skill >= 5 and _has_current_investment_loss() \
-			and not f.get("arc_invest_first_loss_seen", false):
-		return "arc_invest_first_loss"
-	# 야근 편의점 — 사무직 3주 이상, 지연 등장 전 (t16~19)
-	if _office_routine_available(f, t):
-		if not _resolve_demo_narrative_bridge(
-				"arc_office_routine", t, preview_only, resolve_bridges):
-			return "arc_office_routine"
-	# ─────────────────────────────────────────────────────────────────
+	# A bridged paycheck can change the next decision in the same week.
+	var salary_id := STORY_SCHEDULER.pick("first_salary", t, f, {"paid_job": _has_pay_for_story})
+	if not salary_id.is_empty() and not _resolve_demo_narrative_bridge(
+			salary_id, t, preview_only, resolve_bridges):
+		return salary_id
+	var loss_id := STORY_SCHEDULER.pick("first_loss", t, f, {"unrealized_loss": _has_current_investment_loss})
+	if not loss_id.is_empty():
+		return loss_id
+	var office_id := STORY_SCHEDULER.pick("office_routine", t, f)
+	if not office_id.is_empty() and not _resolve_demo_narrative_bridge(
+			office_id, t, preview_only, resolve_bridges):
+		return office_id
 
 	# ── 임상철 정선 카지노 초대 — 커피(02) 이후, 자금 300만 이상이면 초대 가능 ──
 	if t >= 76 and f.get("arc_sangchul_02_seen", false) \
@@ -9349,18 +9330,9 @@ func _next_arc_id(
 			and not f.get("arc_sangchul_jiyeon_reveal_seen", false):
 		return "arc_sangchul_jiyeon_reveal"
 
-	# 직장·투자 충돌의 주차, 직업, 투자 숙련, 1회 조건은 사건 정합 원장이 소유한다.
-	if _story_event_prerequisites_met("arc_job_vs_invest", t, f):
-		return "arc_job_vs_invest"
-
-
-	# ── 첫 5천만원 달성 — 숫자가 아니라 감각의 변화 ──
-	if t >= 15 \
-			and GameState.get_total_asset_value() >= 50_000_000.0 \
-			and not f.get("arc_first_real_win_seen", false):
-		if father_is_passed:
-			return "arc_first_real_win_father_passed"
-		return "arc_first_real_win"
+	var work_id := STORY_SCHEDULER.pick("work_and_assets", t, f, {"father_passed": father_is_passed, "story_rule": _story_event_prerequisites_met})
+	if not work_id.is_empty():
+		return work_id
 
 	# ── 반환점 — 35세의 길을 고른 뒤 도착하는 시간축 정산 ──
 	if t >= 121 \
@@ -9466,13 +9438,9 @@ func _next_arc_id(
 			and not f.get("arc_after_scam_seen", false):
 		return "arc_after_scam"
 
-	# ── 공유할 수 없는 숫자 — 자산 1억 돌파 후 고독 (턴 20+) ──
-	if t >= 20 \
-			and GameState.get_total_asset_value() >= 100_000_000.0 \
-			and not f.get("arc_money_loneliness_seen", false):
-		if father_is_passed:
-			return "arc_money_loneliness_father_passed"
-		return "arc_money_loneliness"
+	var isolation_id := STORY_SCHEDULER.pick("wealth_isolation", t, f, {"father_passed": father_is_passed})
+	if not isolation_id.is_empty():
+		return isolation_id
 
 	# ── 사표 — 자발적 퇴사 직후 드라마 장면 (1회) ──
 	if f.get("just_quit_job", false) \

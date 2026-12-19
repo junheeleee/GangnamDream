@@ -45,7 +45,7 @@ cleanup_isolated_home() {
     return 1
   fi
   case "$target" in
-	  "$temp_root"/gangnam-achievements.*|"$temp_root"/gangnam-chapter5-causal.*|"$temp_root"/gangnam-chapter5-finale.*|"$temp_root"/gangnam-chapter5-human-reject.*|"$temp_root"/gangnam-communication-phone.*|"$temp_root"/gangnam-controller-semantic.*|"$temp_root"/gangnam-core-choice.*|"$temp_root"/gangnam-core-loop-v2.*|"$temp_root"/gangnam-core-loop-v2-b.*|"$temp_root"/gangnam-core-loop-v2-c.*|"$temp_root"/gangnam-core-loop-v2-cycle-balance.*|"$temp_root"/gangnam-core-loop-v2-d.*|"$temp_root"/gangnam-core-loop-v2-e.*|"$temp_root"/gangnam-core-loop-v2-first-entry.*|"$temp_root"/gangnam-core-loop-v2-handoff.*|"$temp_root"/gangnam-ending-route.*|"$temp_root"/gangnam-first30.*|"$temp_root"/gangnam-gallery-replay.*|"$temp_root"/gangnam-hidden.*|"$temp_root"/gangnam-housing-keepsake.*|"$temp_root"/gangnam-immersion-loop.*|"$temp_root"/gangnam-input-matrix.*|"$temp_root"/gangnam-manual-save.*|"$temp_root"/gangnam-mod-layer.*|"$temp_root"/gangnam-money-integrity.*|"$temp_root"/gangnam-phone-system.*|"$temp_root"/gangnam-playtest-flavor.*|"$temp_root"/gangnam-story-audio.*|"$temp_root"/gangnam-story-choice-m1m6.*|"$temp_root"/gangnam-story-demo-runtime.*|"$temp_root"/gangnam-story-dialogue-history.*|"$temp_root"/gangnam-story-playback.*|"$temp_root"/gangnam-story-tutorial.*)
+	  "$temp_root"/gangnam-achievements.*|"$temp_root"/gangnam-chapter5-causal.*|"$temp_root"/gangnam-chapter5-finale.*|"$temp_root"/gangnam-chapter5-human-reject.*|"$temp_root"/gangnam-communication-phone.*|"$temp_root"/gangnam-controller-semantic.*|"$temp_root"/gangnam-core-choice.*|"$temp_root"/gangnam-core-loop-v2.*|"$temp_root"/gangnam-core-loop-v2-b.*|"$temp_root"/gangnam-core-loop-v2-c.*|"$temp_root"/gangnam-core-loop-v2-cycle-balance.*|"$temp_root"/gangnam-core-loop-v2-d.*|"$temp_root"/gangnam-core-loop-v2-e.*|"$temp_root"/gangnam-core-loop-v2-first-entry.*|"$temp_root"/gangnam-core-loop-v2-handoff.*|"$temp_root"/gangnam-ending-route.*|"$temp_root"/gangnam-first30.*|"$temp_root"/gangnam-gallery-replay.*|"$temp_root"/gangnam-hidden.*|"$temp_root"/gangnam-housing-keepsake.*|"$temp_root"/gangnam-immersion-loop.*|"$temp_root"/gangnam-input-matrix.*|"$temp_root"/gangnam-manual-save.*|"$temp_root"/gangnam-mod-layer.*|"$temp_root"/gangnam-money-integrity.*|"$temp_root"/gangnam-phone-system.*|"$temp_root"/gangnam-playtest-flavor.*|"$temp_root"/gangnam-schedule.*|"$temp_root"/gangnam-story-audio.*|"$temp_root"/gangnam-story-choice-m1m6.*|"$temp_root"/gangnam-story-demo-runtime.*|"$temp_root"/gangnam-story-dialogue-history.*|"$temp_root"/gangnam-story-playback.*|"$temp_root"/gangnam-story-tutorial.*)
       rm -rf -- "$target"
       ;;
     *)
@@ -289,18 +289,24 @@ STORY_DEMO_LOCALIZATION_EXIT=$?
 echo "──────────────────────────────────────────"
 echo "● 주차별 장면 순서와 취업·관계·금액 조건"
 STORY_SCHEDULE_EXIT=0
-if [ -x "$GODOT" ]; then
-  SCHEDULE_HOME=$(make_isolated_home "gangnam-schedule")
-  SCHEDULE_QA="GangnamDream_StoryNameplateQA_$(python3 -c 'import secrets; print(secrets.token_hex(16))')"
-  SCHEDULE_RAW=$(run_limited env HOME="$SCHEDULE_HOME" \
-    XDG_DATA_HOME="$SCHEDULE_HOME/data" XDG_CONFIG_HOME="$SCHEDULE_HOME/config" \
-    XDG_CACHE_HOME="$SCHEDULE_HOME/cache" STORY_NAMEPLATE_QA_NAMESPACE="$SCHEDULE_QA" \
+python3 tools/investment_loss_gate_self_test.py || STORY_SCHEDULE_EXIT=1
+run_schedule_check() {
+  local scene="$1" marker="$2" schedule_home namespace raw status
+  schedule_home=$(make_isolated_home "gangnam-schedule") || return 1
+  namespace="GangnamDream_StoryNameplateQA_$(python3 -c 'import secrets; print(secrets.token_hex(16))')"
+  raw=$(run_limited env HOME="$schedule_home" \
+    XDG_DATA_HOME="$schedule_home/data" XDG_CONFIG_HOME="$schedule_home/config" \
+    XDG_CACHE_HOME="$schedule_home/cache" STORY_NAMEPLATE_QA_NAMESPACE="$namespace" \
     "$GODOT" --headless --quit-after 600 --script res://tools/StoryNameplateBootstrap.gd \
-    --scene res://tools/StoryScheduleCheck.tscn 2>&1)
-  SCHEDULE_STATUS=$?
-  cleanup_isolated_home "$SCHEDULE_HOME"
-  echo "$SCHEDULE_RAW" | grep -E "STORY_SCHEDULE_CHECK_|ERROR:|SCRIPT ERROR|Parse Error|Compile Error" | sed 's/^/  /'
-  godot_check_passed "$SCHEDULE_RAW" "$SCHEDULE_STATUS" "STORY_SCHEDULE_CHECK_OK" strict || STORY_SCHEDULE_EXIT=1
+    --scene "$scene" 2>&1)
+  status=$?
+  cleanup_isolated_home "$schedule_home"
+  printf '%s\n' "$raw" | grep -E "$marker|ERROR:|SCRIPT ERROR|Parse Error|Compile Error" | sed 's/^/  /'
+  godot_check_passed "$raw" "$status" "$marker" strict
+}
+if [ -x "$GODOT" ]; then
+  run_schedule_check res://tools/StoryScheduleCheck.tscn STORY_SCHEDULE_CHECK_OK || STORY_SCHEDULE_EXIT=1
+  run_schedule_check res://tools/InvestmentLossGateCheck.tscn INVESTMENT_LOSS_GATE_CHECK_OK || STORY_SCHEDULE_EXIT=1
 fi
 
 echo "● 공개 스토리 데모 3경로·28선택·5언어 실제 런타임 계약"

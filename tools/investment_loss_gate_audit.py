@@ -15,11 +15,14 @@ import math
 import re
 from pathlib import Path
 
+import story_schedule
 from ui_translation_append import _loads
 from ja_translation_pipeline import _gd_function_source
 
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = "scenes/MainGame.gd"
+TABLE = "content/meta/story_schedule.json"
+SCHEDULER = "systems/StoryScheduler.gd"
 SIM = "tools/arc_flow_sim.py"
 SCREEN = "tools/ScreenshotQA.gd"
 FIXTURE = "tools/InvestmentLossGateCheck.gd"
@@ -69,7 +72,7 @@ def statements(source):
                      if line.split("#", 1)[0].strip())
 
 
-def source_errors(current):
+def source_errors(current, table, scheduler):
     if type(current) is not bytes:
         return ["Main source must be bytes"]
     source = current.decode("utf-8")
@@ -78,14 +81,28 @@ def source_errors(current):
     if statements(helper) != statements(HELPER):
         failures.append("live holding/registered asset/finite positive quote predicate differs")
     owner = _gd_function_source(source, "_next_arc_id")
-    compact = re.sub(r"\s+|\\", "", owner)
-    guard = (
-        'ift>=15andt<=18andf.get("arc_invest_guidance_seen",false)'
-        'andGameState.investment_skill>=5and_has_current_investment_loss()'
-        'andnotf.get("arc_invest_first_loss_seen",false):return"arc_invest_first_loss"'
-    )
-    if compact.count(guard) != 1 or owner.count('return "arc_invest_first_loss"') != 1:
+    try:
+        slots = story_schedule.validate(table, owner)
+    except (KeyError, TypeError, ValueError) as exc:
+        return failures + ["invalid loss schedule wiring: " + str(exc)]
+    rows = [(slot, row) for slot, group in slots.items() for row in group
+            if EVENT in story_schedule.targets([row])]
+    conditions = {"all": ["arc_invest_guidance_seen"], "min_investment_skill": 5,
+                  "unrealized_loss": True, "none": ["arc_invest_first_loss_seen"]}
+    if len(rows) != 1 or rows[0][0] != "first_loss" or rows[0][1]["weeks"] != [15, 18] \
+            or rows[0][1]["when"] != conditions or "fallback" in rows[0][1] or EVENT in owner:
         failures.append("current loss window/guidance/skill/live-loss/seen routing differs")
+    # The live predicate must still be reached with the original polarity.
+    guard = statements("""
+        if conditions.has("min_investment_skill") and GameState.investment_skill < conditions.min_investment_skill:
+            return false
+        if conditions.get("unrealized_loss", false):
+            var loss: Callable = facts.context.get("unrealized_loss", Callable())
+            if not loss.is_valid() or not loss.call():
+                return false
+    """)
+    if statements(scheduler).count(guard) != 1:
+        failures.append("missing scheduler skill or live-loss check")
     return failures
 
 
@@ -142,37 +159,30 @@ def numeric_cases():
     return cases
 
 
-def simulator_contract(current, asset_rows):
+def simulator_contract(current, asset_rows, table):
     """Execute only current selected definitions, never the 240-week program."""
     tree = ast.parse(current)
     state = one(tree.body, ast.ClassDef, "State")
     one(state.body, ast.FunctionDef, "has_current_investment_loss")
-    evaluate = one(tree.body, ast.FunctionDef, "evalconds")
-    entries = []
-    for node in ast.walk(evaluate):
-        if isinstance(node, ast.Dict):
-            for index, key in enumerate(node.keys):
-                if isinstance(key, ast.Constant) and key.value == "_has_current_investment_loss":
-                    entries.append((node, index))
-    require(len(entries) == 1, "current predicate evaluator binding population")
-    mapping, index = entries[0]
-    require(dump(mapping.values[index]) == dump(ast.parse("S.has_current_investment_loss", mode="eval").body),
-            "predicate evaluator cannot be an always-true proxy")
     require(any(isinstance(node, ast.With) and dump(node) == dump(ast.parse(ASSET_LOAD).body[0])
                 for node in tree.body), "current asset registry loader absent")
     selected = [one(tree.body, ast.ClassDef, "Job"), one(tree.body, ast.ClassDef, "State")]
     selected += [one(tree.body, ast.FunctionDef, name) for name in (
         "evalconds", "traj_A", "traj_B", "father_death_is_monotonic", "chapter5_finale_holds_ending")]
     env = {"math": math, "re": re, "ASSET_IDS": frozenset(row["id"] for row in asset_rows)}
+    env.update(story_schedule=story_schedule, slots=table["slots"])
     exec(compile(ast.Module(body=selected, type_ignores=[]), SIM + ":isolated-definitions", "exec"), env)
     require({"samsung", "nvidia"} <= env["ASSET_IDS"], "prepared registered IDs absent")
     tested = 0
     for label, portfolio, prices, expected in numeric_cases():
         state = env["State"]()
+        state.t = 15
+        state.investment_skill = 5
+        state.flags["arc_invest_guidance_seen"] = True
         state.portfolio, state.market_prices = copy.deepcopy(portfolio), copy.deepcopy(prices)
         snapshot = repr(state.__dict__)
         require(state.has_current_investment_loss() is expected, "sim numeric " + label)
-        require(env["evalconds"](["_has_current_investment_loss()"], state) is expected,
+        require(env["evalconds"]([("first_loss", EVENT)], state) is expected,
                 "sim actual evaluator " + label)
         require(repr(state.__dict__) == snapshot, "sim predicate mutates " + label)
         tested += 1
@@ -216,18 +226,25 @@ def content_errors(current):
             failures.append(locale + ": one current loss root/three choices required")
     root = next(row for row in documents[MIDGAME["ko"]] if row.get("id") == EVENT)
     callbacks = {row["id"]: row for row in documents[CONTENT[1]]}
-    expected_effects = (
-        {"money": -100000, "mental": 3, "investment_skill": 2},
-        {"investment_skill": 3, "mental": -3},
-        {"money": -200000, "investment_skill": 1, "mental": -2},
+    # These choices trade the actual losing position. A fixed money effect
+    # would charge the player a second time, including on a sale.
+    trades = (
+        {"effects": {"mental": 3, "investment_skill": 2},
+         "market_sell": {"target": "loss_position", "ratio": 1.0}},
+        {"effects": {"investment_skill": 3, "mental": -3}},
+        {"effects": {"investment_skill": 1, "mental": -2},
+         "conditions": {"min_investment_skill": 15, "min_money": 200000},
+         "tendency": {"invest": 4},
+         "market_buy": {"target": "loss_position", "amount": 200000}},
     )
+    fields = set().union(*trades)
     for index, flag in enumerate(FLAGS):
         choice = root["choices"][index]
-        effects = choice.get("effects", {})
+        actual = {key: choice[key] for key in fields if key in choice}
         if choice.get("flags") != [EVENT + "_seen", flag] \
-                or effects != expected_effects[index] \
-                or any(type(value) not in (int, float) for value in effects.values()):
-            failures.append("typed cost/effect/flag producer differs: " + flag)
+                or actual != trades[index] \
+                or any(type(value) is bool for group in actual.values() for value in group.values()):
+            failures.append("typed order/effect/flag producer differs: " + flag)
         reader = callbacks.get(CALLBACKS[index], {})
         if reader.get("conditions") != {"flag": flag, "min_turn": 36} \
                 or type(reader.get("conditions", {}).get("min_turn")) not in (int, float):
@@ -298,20 +315,21 @@ def fixture_errors(raw):
 
 
 def current_inputs(root=ROOT):
-    paths = (MAIN, SIM, SCREEN, FIXTURE, FIXTURE.replace(".gd", ".tscn"), *PROTECTED)
+    paths = (MAIN, TABLE, SCHEDULER, SIM, SCREEN, FIXTURE, FIXTURE.replace(".gd", ".tscn"), *PROTECTED)
     return {path: (Path(root) / path).read_bytes() for path in paths}
 
 
 def run(root=ROOT):
     actual = current_inputs(root)
-    failures = source_errors(actual[MAIN])
+    table = _loads(actual[TABLE])
+    failures = source_errors(actual[MAIN], table, actual[SCHEDULER].decode())
     failures += content_errors({path: actual[path] for path in PROTECTED})
     failures += screen_errors(actual[SCREEN].decode())
     failures += fixture_errors(actual[FIXTURE])
     if 'path="res://tools/InvestmentLossGateCheck.gd"' not in actual[FIXTURE.replace(".gd", ".tscn")].decode():
         failures.append("runtime scene no longer selects the loss-gate consumer")
     require(not failures, "; ".join(failures))
-    cases = simulator_contract(actual[SIM].decode(), _loads(actual["content/assets.json"]))
+    cases = simulator_contract(actual[SIM].decode(), _loads(actual["content/assets.json"]), table)
     return {"locales": 5, "simulator_cases": cases,
             "scope": "current source/predicate/fixture wiring; runtime and human observation separate"}
 
@@ -331,10 +349,30 @@ def self_test(root=ROOT):
             check(True, label)
         else:
             check(False, label)
-    check(not source_errors(current[MAIN]), "current Main semantics")
+    table = _loads(current[TABLE])
+    scheduler = current[SCHEDULER].decode()
+    check(not source_errors(current[MAIN], table, scheduler), "current Main semantics")
+    for label, key, value in (
+        ("missing live guard", "unrealized_loss", None), ("wrong polarity", "unrealized_loss", False),
+        ("skill weakened", "min_investment_skill", 4), ("no guidance", "all", []), ("repeat", "none", []),
+        ("window widened", "weeks", [14, 18]), ("late window", "weeks", [15, 19]),
+    ):
+        changed = copy.deepcopy(table)
+        row = next(r for r in changed["slots"]["first_loss"] if r["id"] == EVENT)
+        if key == "weeks":
+            row[key] = value
+        elif value is None:
+            del row["when"][key]
+        else:
+            row["when"][key] = value
+        check(bool(source_errors(current[MAIN], changed, scheduler)), "schedule rejects " + label)
+    for old, new in (("not loss.call()", "loss.call()"), ("or not loss.call()", ""),
+                     ("investment_skill < conditions", "investment_skill <= conditions")):
+        check(bool(source_errors(current[MAIN], table, scheduler.replace(old, new, 1))),
+              "scheduler rejects changed " + old)
     for label, old, new in (
-        ("missing live guard", "and _has_current_investment_loss()", ""),
-        ("wrong polarity", "and _has_current_investment_loss()", "and not _has_current_investment_loss()"),
+        ("missing loss query", '"unrealized_loss": _has_current_investment_loss', '"unrealized_loss": true'),
+        ("bypassed loss", "return loss_id", 'return ""'),
         ("unregistered asset", "if DataRegistry.get_asset(asset_id).is_empty():", "if false:"),
         ("missing quote", "GameState.market_prices[asset_id]", 'GameState.market_prices.get(asset_id, 1.0)'),
         ("quantity omitted", "[quantity, average, price]", "[average, price]"),
@@ -343,13 +381,11 @@ def self_test(root=ROOT):
         ("zero accepted", "float(value) <= 0.0", "float(value) < 0.0"),
         ("break even accepted", "float(price) < float(average)", "float(price) <= float(average)"),
         ("price reversed", "float(price) < float(average)", "float(price) > float(average)"),
-        ("window widened", "if t >= 15 and t <= 18", "if t >= 14 and t <= 18"),
-        ("skill weakened", "GameState.investment_skill >= 5 and", "GameState.investment_skill >= 4 and"),
     ):
         raw = current[MAIN]
-        check(old.encode() in raw and bool(source_errors(raw.replace(old.encode(), new.encode(), 1))),
+        check(old.encode() in raw and bool(source_errors(raw.replace(old.encode(), new.encode(), 1), table, scheduler)),
               "Main rejects " + label)
-    check(not source_errors(current[MAIN] + b"\n"), "Main unrelated whitespace accepted")
+    check(not source_errors(current[MAIN] + b"\n", table, scheduler), "Main unrelated whitespace accepted")
     protected = {path: current[path] for path in PROTECTED}
     check(not content_errors(protected), "current producers and callback readers")
     rows = _loads(protected[MIDGAME["ko"]])
@@ -359,11 +395,18 @@ def self_test(root=ROOT):
         mutant["choices"][index]["flags"] = ["wrong_flag"]
         check(bool(content_errors({**protected, MIDGAME["ko"]: json.dumps(changed).encode()})),
               "producer flag " + FLAGS[index])
-    changed = copy.deepcopy(rows)
-    event = next(row for row in changed if row["id"] == EVENT)
-    event["choices"][0]["effects"]["money"] = True
-    check(bool(content_errors({**protected, MIDGAME["ko"]: json.dumps(changed).encode()})),
-          "producer cost must remain numeric and not boolean")
+    for index, field, key, value in (
+        (0, "effects", "money", -100000), (0, "market_sell", "ratio", True),
+        (0, "market_sell", "target", "first_holding"), (0, "market_sell", "ratio", 0.5),
+        (1, "market_sell", "ratio", 1.0), (2, "market_buy", "amount", 100000),
+        (2, "effects", "money", -200000), (2, "effects", "investment_skill", True),
+        (2, "conditions", "min_investment_skill", 14), (2, "conditions", "min_money", 0),
+    ):
+        changed = copy.deepcopy(rows)
+        event = next(row for row in changed if row["id"] == EVENT)
+        event["choices"][index].setdefault(field, {})[key] = value
+        check(bool(content_errors({**protected, MIDGAME["ko"]: json.dumps(changed).encode()})),
+              f"producer {index} rejects {field}.{key}={value}")
     callback_rows = _loads(protected[CONTENT[1]])
     next(row for row in callback_rows if row["id"] == CALLBACKS[0])["conditions"]["min_turn"] = True
     check(bool(content_errors({**protected, CONTENT[1]: json.dumps(callback_rows).encode()})),
@@ -376,12 +419,11 @@ def self_test(root=ROOT):
               "registered asset loader cannot be bypassed")
     assets = _loads(current["content/assets.json"])
     sim = current[SIM].decode()
-    check(simulator_contract(sim, assets) == len(numeric_cases()) + 2, "current numeric/evaluator/trajectory cases")
+    check(simulator_contract(sim, assets, table) == len(numeric_cases()) + 2, "current numeric/evaluator/trajectory cases")
     for label, old, new in (
         ("constant helper", "for asset_id, holding in s.portfolio.items():",
          "return True\n        for asset_id, holding in s.portfolio.items():"),
-        ("constant evaluator", '"_has_current_investment_loss": S.has_current_investment_loss',
-         '"_has_current_investment_loss": lambda: True'),
+        ("constant evaluator", "slot, expected = r", "return True"),
         ("wrong quote", 'S.market_prices = {"samsung": 63000.0}', 'S.market_prices = {"samsung": 70000.0}'),
         ("premature preparation", "if t == 15:", "if t == 14:"),
         ("break even", "values[2] < values[1]", "values[2] <= values[1]"),
@@ -392,7 +434,7 @@ def self_test(root=ROOT):
          's.flags["audit_mutation"] = True\n        for asset_id, holding in s.portfolio.items():'),
     ):
         check(old in sim, "sim mutation precondition " + label)
-        reject(lambda old=old, new=new: simulator_contract(sim.replace(old, new, 1), assets),
+        reject(lambda old=old, new=new: simulator_contract(sim.replace(old, new, 1), assets, table),
                "sim rejects " + label)
     screen = current[SCREEN].decode()
     check(not screen_errors(screen), "current optional screenshot expectation")

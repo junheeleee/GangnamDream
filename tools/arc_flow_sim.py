@@ -30,10 +30,7 @@ os.chdir(ROOT)
 with open("content/assets.json", encoding="utf-8") as asset_file:
     ASSET_IDS = frozenset(row["id"] for row in json.load(asset_file))
 VERBOSE = "--verbose" in sys.argv
-BRIDGE_EVENTS = {
-    "arc_paycheck_reality",
-    "arc_office_routine",
-}
+BRIDGE_EVENTS = set()
 
 # ── ground truth: event -> 본문/설정 가능한 플래그 ────────────────────────
 events = {}
@@ -825,15 +822,6 @@ def evalconds(conds, S):
                 "relationship_ready": lambda step, t, gone: t == S.t and relationship_ready(S, step, gone),
                 "f": S.flags,
                 "father_is_passed": father_death_is_monotonic(S),
-                "_has_current_investment_loss": S.has_current_investment_loss,
-                # These two representative traces are full, non-V2 runs.
-                # The engine fixture separately proves demo/V2's frozen window.
-                "_paycheck_reality_available": (
-                    lambda flags, at_turn: int(at_turn) >= 14
-                    and not S.current_job.is_empty()
-                    and bool(flags.get("has_received_paycheck", False))
-                    and not bool(flags.get("arc_paycheck_reality_seen", False))
-                ),
                 "_chapter5_general_w220_reserves_generic": (
                     lambda at_turn: int(at_turn) <= 220
                     and S.chapter5_general_finale_w220_available(220)

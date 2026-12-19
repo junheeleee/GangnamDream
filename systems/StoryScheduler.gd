@@ -29,6 +29,9 @@ static func select(rows: Array, week: int, flags: Dictionary, context: Dictionar
 		facts.event_id = row.id
 		if not _matches(row.when, flags, facts):
 			continue
+		# A missing reconciliation is not evidence for either family variant.
+		if row.get("prefer", {}).has("father_passed") and typeof(context.get("father_passed")) != TYPE_BOOL:
+			continue
 		selected = row.id
 		if row.has("prefer") and not _matches(row.prefer, flags, facts):
 			selected = row.fallback
@@ -109,6 +112,29 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 			if not job.is_empty():
 				return false
 		elif job.get("id", "") != conditions.job:
+			return false
+	# A legacy V2 save keeps the demo deadline even beyond its prototype.
+	if conditions.get("standard_pay_window", false):
+		if GameState.is_demo_build() or GameState.core_loop_v2_state.get("enabled", false):
+			return false
+	if conditions.get("paid_job", false):
+		var paid: Callable = facts.context.get("paid_job", Callable())
+		if GameState.current_job.is_empty() or not paid.is_valid() or not paid.call(flags):
+			return false
+	if conditions.has("min_job_tenure") or conditions.has("exclude_job_category"):
+		if GameState.current_job.is_empty() or GameState.job_tenure < conditions.get("min_job_tenure", 0):
+			return false
+		if conditions.has("exclude_job_category") and str(GameState.current_job.get("category", "")) == conditions.exclude_job_category:
+			return false
+	if conditions.has("min_investment_skill") and GameState.investment_skill < conditions.min_investment_skill:
+		return false
+	if conditions.get("unrealized_loss", false):
+		var loss: Callable = facts.context.get("unrealized_loss", Callable())
+		if not loss.is_valid() or not loss.call():
+			return false
+	if conditions.get("story_rule", false):
+		var eligible: Callable = facts.context.get("story_rule", Callable())
+		if not eligible.is_valid() or not eligible.call(facts.event_id, facts.week, flags):
 			return false
 	if conditions.has("min_money") and GameState.money < conditions.min_money:
 		return false

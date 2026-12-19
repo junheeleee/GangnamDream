@@ -67,6 +67,19 @@
       {"id":"arc_father_quiet_call","weeks":[16,19],"priority":20,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_quiet_call_seen"]}},
       {"id":"arc_father_02_signal","weeks":[21,null],"priority":30,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_02_done"]}}
     ],
+    "first_salary": [
+      {"id":"arc_paycheck_reality","weeks":[14,null],"priority":10,"when":{"paid_job":true,"none":["arc_paycheck_reality_seen"],"any_of":[{"through_week":17},{"standard_pay_window":true}]}}
+    ],
+    "first_loss": [
+      {"id":"arc_invest_first_loss","weeks":[15,18],"priority":10,"when":{"all":["arc_invest_guidance_seen"],"min_investment_skill":5,"unrealized_loss":true,"none":["arc_invest_first_loss_seen"]}}
+    ],
+    "office_routine": [
+      {"id":"arc_office_routine","weeks":[16,19],"priority":10,"when":{"min_job_tenure":3,"exclude_job_category":"survival","none":["arc_office_routine_seen"]}}
+    ],
+    "work_and_assets": [
+      {"id":"arc_job_vs_invest","weeks":[20,30],"priority":10,"when":{"story_rule":true}},
+      {"id":"arc_first_real_win","weeks":[15,null],"priority":20,"when":{"min_assets":50000000,"none":["arc_first_real_win_seen"]},"prefer":{"father_passed":false},"fallback":"arc_first_real_win_father_passed"}
+    ],
     "exam_recovery": [
       {"id":"arc_hyunsu_exam_fail","weeks":[25,45],"priority":10,"when":{"all":["hyunsu_failed"],"none":["arc_hyunsu_exam_fail_seen"],"unless_deferred":true}},
       {"id":"arc_hyunsu_drift","weeks":[30,50],"priority":20,"when":{"all":["arc_hyunsu_exam_fail_seen"],"none":["arc_hyunsu_drift_seen","arc_hyunsu_new_path_seen"],"unless_deferred":true}},
@@ -82,6 +95,9 @@
       {"id":"hyunsu_exam_day","weeks":[24,28],"priority":40,"when":{"all":["arc_hyunsu_night_seen"],"none":["hyunsu_exam_day_seen"],"any_of":[{"full_run":false},{"from_week":26}]}},
       {"id":"hyunsu_result_pass","weeks":[25,null],"priority":50,"when":{"all":["hyunsu_exam_day_seen","hyunsu_encouraged"],"none":["hyunsu_passed","hyunsu_failed"]}},
       {"id":"hyunsu_result_fail","weeks":[25,null],"priority":60,"when":{"all":["hyunsu_exam_day_seen"],"none":["hyunsu_passed","hyunsu_failed","hyunsu_encouraged"],"hyunsu_receipt":false}}
+    ],
+    "wealth_isolation": [
+      {"id":"arc_money_loneliness","weeks":[20,null],"priority":10,"when":{"min_assets":100000000,"none":["arc_money_loneliness_seen"]},"prefer":{"father_passed":false},"fallback":"arc_money_loneliness_father_passed"}
     ]
   }
 }

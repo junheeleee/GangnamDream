@@ -5,12 +5,19 @@ import json
 import re
 from pathlib import Path
 
+from scene_presupposition_audit import scalar_test
+
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = ROOT / "content/meta/story_schedule.json"
 FATHER_CONTEXT = ', {"father_passed": father_is_passed}'
 EXAM_PROBE = ', {"hyunsu_receipt": _core_loop_v2_hyunsu_result_evidence}'
 EXAM_SNAPSHOT = ', {"hyunsu_receipt": v2_hyunsu_receipt_known}'
+PAY_QUERY = ', {"paid_job": _has_pay_for_story}'
+LOSS_QUERY = ', {"unrealized_loss": _has_current_investment_loss}'
+WORK_QUERY = ', {"father_passed": father_is_passed, "story_rule": _story_event_prerequisites_met}'
 SLOT_CONTEXT = {
+    "first_salary": PAY_QUERY, "first_loss": LOSS_QUERY,
+    "work_and_assets": WORK_QUERY, "wealth_isolation": FATHER_CONTEXT,
     "opening": FATHER_CONTEXT, "new_game_plus": FATHER_CONTEXT, "father_calls": FATHER_CONTEXT,
     "exam_calendar": EXAM_PROBE, "study_and_exam": EXAM_SNAPSHOT,
 }
@@ -20,7 +27,9 @@ META_FLAGS = frozenset(re.findall(r'data\["(\w+)"\] = true',
                                   (ROOT / "autoloads/MetaProgression.gd").read_text(encoding="utf-8")))
 KEYS = ("present", "all", "none")
 # Each bridge slot can consume a choice and then fall through to the next.
-BRIDGE_SLOTS = ("first_settlement", "thin_wall", "investment_guidance", "night_routine")
+BRIDGE_SLOTS = ("first_settlement", "thin_wall", "investment_guidance",
+                "first_salary", "office_routine", "night_routine")
+STORY_RULES = json.loads((ROOT / "content/meta/story_rules.json").read_text(encoding="utf-8"))["events"]
 
 
 def require(ok, where):
@@ -39,6 +48,8 @@ def validate_conditions(conditions, where, *, alternative=False):
         "meta", "first_meeting", "after_meeting", "hanbit_requires",
         "father_passed", "available_in_build",
         "hyunsu_receipt", "unless_deferred", "from_week",
+        "min_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
+        "min_investment_skill", "unrealized_loss", "story_rule",
         "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
     for field in ("after_flag_week", "unless_consumed", "unless_completed", "hanbit_requires"):
         if field in conditions:
@@ -49,6 +60,16 @@ def validate_conditions(conditions, where, *, alternative=False):
             require(alternative and type(week) is int and 1 <= week <= 240, where + " " + field)
     if "from_week" in conditions and "through_week" in conditions:
         require(conditions["from_week"] <= conditions["through_week"], where + " week interval")
+    for field in ("min_job_tenure", "min_investment_skill"):
+        if field in conditions:
+            require(type(conditions[field]) is int and conditions[field] >= 0, where + " " + field)
+    for field in ("paid_job", "standard_pay_window", "unrealized_loss", "story_rule"):
+        if field in conditions:
+            require(conditions[field] is True, where + " " + field)
+    if "exclude_job_category" in conditions:
+        require(name(conditions["exclude_job_category"]), where + " job category")
+    if any(field in conditions for field in ("min_job_tenure", "exclude_job_category", "paid_job")):
+        require(conditions.get("job") != "", where + " incompatible job requirements")
     if "hyunsu_receipt" in conditions:
         require(type(conditions["hyunsu_receipt"]) is bool, where + " exam evidence")
     if "unless_deferred" in conditions:
@@ -105,6 +126,19 @@ def validate_conditions(conditions, where, *, alternative=False):
             require(type(r["stages"]) is list and r["stages"] and all(map(name, r["stages"])), where)
 
 
+def rule_clauses(event_id):
+    """Mirror only supported prerequisite facts. The story ledger owns their values."""
+    rule = STORY_RULES.get(event_id, {}).get("logic", {}).get("prerequisites", {})
+    require(set(rule) == {"all"} and rule["all"], event_id + " prerequisite group")
+    for clause in rule["all"]:
+        path = clause.get("path", "")
+        require(path in ("turn", "player.job.id", "player.investment_skill") or
+                (path.startswith("flags.") and name(path[6:])), event_id + " fact path")
+        require(set(clause) == {"path", "op", "value"} and
+                clause["op"] in ("gte", "lte", "in", "eq", "neq"), event_id + " fact operator")
+    return rule["all"]
+
+
 def validate(table, block):
     require(set(table) == {"schema_version", "slots"} and table["schema_version"] == 1,
             "schema")
@@ -114,6 +148,9 @@ def validate(table, block):
             and set(slots) == {slot for _, slot in calls}, "unwired or duplicate slot")
     require(tuple(slot for _, slot in calls if slot in BRIDGE_SLOTS) == BRIDGE_SLOTS,
             "bridge slot order")
+    order = [slot for _, slot in calls]
+    require(order.index("first_salary") < order.index("first_loss") < order.index("office_routine"),
+            "first loss must follow salary and precede office routine")
     for var, slot in calls:
         bridge = ""
         if slot in BRIDGE_SLOTS:
@@ -150,7 +187,17 @@ def validate(table, block):
             for guard in (row["when"], row.get("prefer", {})):
                 for condition in (guard, *guard.get("any_of", [])):
                     if "father_passed" in condition:
-                        require(SLOT_CONTEXT.get(slot) == FATHER_CONTEXT, where + " missing father context")
+                        require(SLOT_CONTEXT.get(slot) in (FATHER_CONTEXT, WORK_QUERY),
+                                where + " missing father context")
+                    for key, binding in (("paid_job", PAY_QUERY), ("unrealized_loss", LOSS_QUERY),
+                                         ("story_rule", WORK_QUERY)):
+                        if key in condition:
+                            require(SLOT_CONTEXT.get(slot) == binding, where + " missing " + key)
+                    if "story_rule" in condition:
+                        require("fallback" not in row and condition is row["when"],
+                                where + " ambiguous rule target")
+                        limits = {c["op"]: c["value"] for c in rule_clauses(row["id"]) if c["path"] == "turn"}
+                        require(limits == {"gte": first, "lte": last}, where + " story rule window")
                     if "hyunsu_receipt" in condition:
                         require(SLOT_CONTEXT.get(slot) in (EXAM_PROBE, EXAM_SNAPSHOT),
                                 where + " missing exam context")
@@ -242,6 +289,28 @@ def legacy_pick(rows, state, *, father_passed=None):
                 return False
             if c["job"] and c["job"] != state.current_job.get("id"):
                 return False
+        if c.get("standard_pay_window") and (getattr(state, "demo_build", False)
+                                             or (getattr(state, "core_loop_v2_state", None) or {}).get("enabled")):
+            return False
+        if c.get("paid_job") and (not state.current_job or not state.flags.get("has_received_paycheck")):
+            return False
+        if "min_job_tenure" in c or "exclude_job_category" in c:
+            if not state.current_job or state.job_tenure < c.get("min_job_tenure", 0):
+                return False
+            if "exclude_job_category" in c and state.current_job.get("category") == c["exclude_job_category"]:
+                return False
+        if "min_investment_skill" in c and state.investment_skill < c["min_investment_skill"]:
+            return False
+        if c.get("unrealized_loss") and not state.has_current_investment_loss():
+            return False
+        if c.get("story_rule"):
+            facts = {"turn": state.t, "player.job.id": state.current_job.get("id"),
+                     "player.investment_skill": state.investment_skill}
+            for clause in rule_clauses(row["id"]):
+                path = clause["path"]
+                value = state.flags.get(path[6:]) if path.startswith("flags.") else facts[path]
+                if not scalar_test(value, clause):
+                    return False
         if not c.get("min_money", state.money) <= state.money <= c.get("max_money", state.money):
             return False
         if "housing" in c and state.housing != c["housing"]:
@@ -261,5 +330,7 @@ def legacy_pick(rows, state, *, father_passed=None):
     for row in sorted(rows, key=lambda r: r["priority"]):
         first, last = row["weeks"]
         if first <= state.t and (last is None or state.t <= last) and matches(row["when"]):
+            if "father_passed" in row.get("prefer", {}) and type(father_passed) is not bool:
+                continue
             return row["id"] if matches(row.get("prefer", {})) else row["fallback"]
     return ""
