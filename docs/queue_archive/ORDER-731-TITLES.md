@@ -1105,3 +1105,8 @@
 - [x] 실제 판정 18,144회가 이관 전후로 같았다. 미리보기 9,072회, 네 장면을 고른 5,982회, 퇴사 표시를 지운 1,176회와 자동 연결 30회를 포함한다. 별도 조건 4,480건과 변조 13건도 확인했다. 12판 2,880주에서 장면 2,834회와 선택 2,774회, 빈 주와 결말까지 일치했다. 이 중 편의점 첫 근무는 12회, 자발적 퇴사는 3회였다. 배달·기타 직업은 별도 판정에서 확인했다.
 - 경로를 기록한 직후 임시 저장소의 연결이 끊겼다. Git 이력을 복구한 뒤 같은 커밋에서 결과 파일과 저장 23개를 검증했다. 이관 전 기준은 갱신하지 않았다. 근거는 `build/schedule731/batch11`의 `before`, `post`, `negative.log`, `verify.log`, `cross`, `green/impact.log`에 있다.
 - [~] 원격 CI가 모두 성공하면 고시원을 떠나는 장면과 새집의 첫날에 적용되는 순서와 공동주거 조건을 조사한다.
+
+### 12월 20일 · 고시원 퇴실과 새집 첫날
+
+- [x] [첫 근무·퇴사 검사](https://github.com/junheeleee/GangnamDream/actions/runs/50504879729) 두 작업과 12경로 240주 자동 비교가 통과했다.
+- [~] 착수 — 만지는 파일: content/meta/story_schedule.json, systems/StoryScheduler.gd, scenes/MainGame.gd, tools/{story_schedule.py,arc_flow_sim.py,event_graph.py,StoryScheduleCheck.gd,chapter4_causal_route_audit.py,chapter5_human_reject_audit.py,story_graph_contract_audit.py,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 퇴실과 첫날의 우선순위는 별도로 유지한다. 공동주거 중인 두 사람의 경로와 이별 뒤의 주거, 옛 저장의 누락 장면, 예정된 장면과 겹치는 주를 이관 전후로 비교한다.
