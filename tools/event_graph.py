@@ -21,6 +21,13 @@ def scheduled_sections():
                 f"{first}주부터" if last is None else f"{first}~{last}주")
             if row["when"].get("job") == "":
                 label += " 무직"
+            if row["when"].get("after_flag_week") == "job_started_turn":
+                label += " · 취업 다음 주부터"
+            if "max_job_tenure" in row["when"]:
+                label += f" · 근속 {row['when']['max_job_tenure']}개월 이하"
+                label += " · " + row["when"].get("job", "그 외 직업")
+            if slot == "resignation":
+                label += " · 자발적 퇴사 직후"
             if "hanbit_fieldwork" in row["when"].get("present", []):
                 label += " 한빛 준비"
             if slot in ("specialization", "specialization_outcomes"):

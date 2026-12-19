@@ -72,6 +72,10 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	if conditions.has("hanbit_requires") and FLOW.is_full_run():
 		if flags.get(HANBIT.RECEIPT[HANBIT.APPLICATION], false) and not flags.get(conditions.hanbit_requires, false):
 			return false
+	# A tenure cap always requires a real job, including the generic fallback.
+	if conditions.has("max_job_tenure"):
+		if GameState.current_job.is_empty() or GameState.job_tenure > conditions.max_job_tenure:
+			return false
 	if conditions.has("after_flag_week") and facts.week <= int(flags.get(conditions.after_flag_week, -1)):
 		return false
 	if conditions.has("from_week") and facts.week < conditions.from_week:

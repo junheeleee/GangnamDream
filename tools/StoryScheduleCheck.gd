@@ -31,6 +31,7 @@ func _ready() -> void:
 	_check_salary_and_office()
 	_check_work_and_assets()
 	_check_specialization()
+	_check_employment_changes()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -551,3 +552,38 @@ func _check_previous_run() -> void:
 	refused.ng_recovery_discipline_seen = true
 	_expect(SCHEDULE.pick(slot, 80, refused, alive), "", "no repeat")
 	MetaProgression.data = original_meta
+
+
+func _check_employment_changes() -> void:
+	var flags := {"job_started_turn": 6}
+	var rows: Array = SCHEDULE.TABLE.data.slots.first_shift.duplicate(true)
+	rows.reverse() # The generic job must lose on priority, not file order.
+	GameState.turn = 6
+	GameState.current_job = {}
+	GameState.job_tenure = 0
+	_expect(SCHEDULE.pick("first_shift", 7, flags), "", "no job, even with a hire date")
+	for pair in [
+		[{"id": "job_01"}, "arc_first_job_week_convenience"],
+		[{"id": "job_02"}, "arc_first_job_week_delivery"],
+		[{"id": "job_03"}, "arc_first_job_week"],
+		[{"title": "legacy"}, "arc_first_job_week"],
+	]:
+		GameState.current_job = pair[0]
+		GameState.job_tenure = 0
+		_expect(SCHEDULE.pick("first_shift", 5, flags), "", "future appointment")
+		_expect(SCHEDULE.pick("first_shift", 6, flags), "", "hiring week")
+		_expect(SCHEDULE.select(rows, 7, flags), pair[1], "next week preview")
+		_expect(SCHEDULE.pick("first_shift", 2, {}), "", "interview takes precedence")
+		_expect(SCHEDULE.pick("first_shift", 3, {}), pair[1], "old job without a date")
+		GameState.job_tenure = 1
+		_expect(SCHEDULE.pick("first_shift", 7, flags), pair[1], "one payroll")
+		_expect(SCHEDULE.pick("first_shift", 7, {"arc_first_job_week_seen": true}), "", "already worked")
+		GameState.job_tenure = 2
+		_expect(SCHEDULE.pick("first_shift", 7, flags), "", "two payrolls")
+	GameState.current_job = {}
+	var notice := {"just_quit_job": true}
+	_expect(SCHEDULE.pick("resignation", 40, {}), "", "no voluntary resignation")
+	for week in [1, 40, 240]:
+		_expect(SCHEDULE.pick("resignation", week, notice), "arc_quit_job", "peek preserves notice")
+	notice.arc_quit_job_seen = true
+	_expect(SCHEDULE.pick("resignation", 40, notice), "", "already resigned")

@@ -50,7 +50,7 @@ def validate_conditions(conditions, where, *, alternative=False):
         "meta", "first_meeting", "after_meeting", "hanbit_requires",
         "father_passed", "available_in_build",
         "hyunsu_receipt", "unless_deferred", "from_week",
-        "min_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
+        "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
         "min_investment_skill", "unrealized_loss", "story_rule",
         "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
     for field in ("after_flag_week", "unless_consumed", "unless_completed", "hanbit_requires"):
@@ -62,7 +62,7 @@ def validate_conditions(conditions, where, *, alternative=False):
             require(alternative and type(week) is int and 1 <= week <= 240, where + " " + field)
     if "from_week" in conditions and "through_week" in conditions:
         require(conditions["from_week"] <= conditions["through_week"], where + " week interval")
-    for field in ("min_job_tenure", "min_investment_skill"):
+    for field in ("min_job_tenure", "max_job_tenure", "min_investment_skill"):
         if field in conditions:
             require(type(conditions[field]) is int and conditions[field] >= 0, where + " " + field)
     for field in ("paid_job", "standard_pay_window", "unrealized_loss", "story_rule"):
@@ -70,7 +70,9 @@ def validate_conditions(conditions, where, *, alternative=False):
             require(conditions[field] is True, where + " " + field)
     if "exclude_job_category" in conditions:
         require(name(conditions["exclude_job_category"]), where + " job category")
-    if any(field in conditions for field in ("min_job_tenure", "exclude_job_category", "paid_job")):
+    if "max_job_tenure" in conditions:
+        require(conditions.get("min_job_tenure", 0) <= conditions["max_job_tenure"], where + " tenure")
+    if any(field in conditions for field in ("min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job")):
         require(conditions.get("job") != "", where + " incompatible job requirements")
     if "hyunsu_receipt" in conditions:
         require(type(conditions["hyunsu_receipt"]) is bool, where + " exam evidence")
@@ -169,15 +171,23 @@ def validate(table, block):
     order = [slot for _, slot in calls]
     require(order.index("first_salary") < order.index("first_loss") < order.index("office_routine"),
             "first loss must follow salary and precede office routine")
+    require(order.index("specialization") < order.index("first_shift") < order.index("new_game_plus"),
+            "first shift priority")
+    require(order.index("wealth_isolation") < order.index("resignation") < order.index("specialization_outcomes"),
+            "resignation priority")
     for var, slot in calls:
         bridge = ""
         if slot in BRIDGE_SLOTS:
             bridge = (rf" and not _resolve_demo_narrative_bridge\(\n"
                       rf"\1\t\t{var}, t, preview_only, resolve_bridges\)")
+        # Only a live, selected resignation consumes the pending notice.
+        effect = ""
+        if slot == "resignation":
+            effect = r'\1\tif not preview_only:\n\1\t\tGameState\.flags\.erase\("just_quit_job"\)\n'
         context = re.escape(SLOT_CONTEXT.get(slot, ""))
         week = r"GameState\.turn" if slot == "specialization" else "t"
         pattern = (rf'(?m)^(\t+)var {var} := STORY_SCHEDULER\.pick\("{slot}", {week}, f{context}\)\n'
-                   rf'\1if not {var}\.is_empty\(\){bridge}:\n\1\treturn {var}$')
+                   rf'\1if not {var}\.is_empty\(\){bridge}:\n{effect}\1\treturn {var}$')
         require(re.search(pattern, block), slot + " must return the chosen event")
         priorities = set()
         require(isinstance(slots[slot], list) and slots[slot], slot)
@@ -199,6 +209,8 @@ def validate(table, block):
                 logic = STORY_RULES.get(row["id"], {}).get("logic", {})
                 if logic.get("prerequisites"):
                     require(row["when"].get("story_rule"), where + " missing ledger gate")
+            if slot == "resignation":
+                require("just_quit_job" in row["when"].get("all", []), where + " missing pending notice")
             if slot == "father_calls":
                 require(row["when"].get("father_passed") is False, where + " living father")
             if slot == "new_game_plus":
@@ -274,6 +286,8 @@ def legacy_pick(rows, state, *, father_passed=None):
         if not all(state.flags.get(k) for k in c.get("all", [])):
             return False
         if any(state.flags.get(k) for k in c.get("none", [])):
+            return False
+        if "max_job_tenure" in c and (not state.current_job or state.job_tenure > c["max_job_tenure"]):
             return False
         if "after_flag_week" in c and state.t <= int(state.flags.get(c["after_flag_week"], -1)):
             return False

@@ -986,15 +986,25 @@ PATH_B = dict(SPINE_COMMON, **{  # 비정석/진실/다은 함께/재혁 역공
 })
 
 
+def apply_spine_job(S):
+    # Both spines set their own tenure at each step. The store hire is a
+    # new appointment, not a migrated save with a missing start date.
+    if S.t == 6:
+        S.current_job = Job(id="job_01", title="staff", category="survival")
+        S.flags["job_started_turn"] = S.t
+    if S.t >= 6:
+        S.job_tenure = S.t - 5
+    if S.t == 10:
+        S.flags["has_received_paycheck"] = True
+
+
 def traj_A(S):
     t = S.t; S.age = 33 + (t - 1) // 48 if t > 0 else 33
     S.player_route = "직장형"
     if t == 1: S.items.add("artifact_father_call")
     if t in (2, 5, 8, 12, 20, 30, 45, 60): S.route_orthodox += 1
     if t in (4, 25, 55): S.route_unorthodox += 1
-    if t == 6: S.current_job = Job(id="job_01", title="staff", category="survival")
-    if t >= 6: S.job_tenure = t - 5
-    if t == 10: S.flags["has_received_paycheck"] = True
+    apply_spine_job(S)
     if t == 30: S.housing = "oneroom"
     for tt, v in [(1, 5e5), (9, 3e6), (15, 1.2e7), (30, 5e7), (45, 9e7), (70, 1.5e8),
                   (100, 4e8), (150, 1e9), (190, 2e9), (210, 2.6e9), (235, 3e9)]:
@@ -1017,9 +1027,7 @@ def traj_B(S):
     if t in (4, 8, 12, 18, 25, 33, 44, 55): S.route_unorthodox += 1
     if t in (20, 40): S.route_orthodox += 1
     S.intelligence = min(80, 50 + max(0, (t - 10)) // 4)
-    if t == 6: S.current_job = Job(id="job_01", title="staff", category="survival")
-    if t >= 6: S.job_tenure = t - 5
-    if t == 10: S.flags["has_received_paycheck"] = True
+    apply_spine_job(S)
     if t == 28: S.housing = "oneroom"
     for tt, v in [(1, 5e5), (9, 4e6), (15, 2e7), (30, 8e7), (45, 2e8), (70, 4e8),
                   (100, 8e8), (150, 1.5e9), (190, 2.3e9), (215, 2.7e9), (232, 3.1e9)]:

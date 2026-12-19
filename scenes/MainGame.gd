@@ -8105,25 +8105,7 @@ func _career_specialization_ready(f: Dictionary) -> bool:
 
 func _first_job_week_arc_id(f: Dictionary, at_turn: int = -1) -> String:
 	var query_turn: int = GameState.turn if at_turn < 0 else at_turn
-	if GameState.current_job.is_empty() or f.get("arc_first_job_week_seen", false):
-		return ""
-	# The week-two interview/calculation chain owns that story beat. Even when the
-	# player found survival work during week one, let one full week pass before
-	# showing the first-shift scene instead of appending a second conflict.
-	if query_turn <= 2:
-		return ""
-	if GameState.job_tenure > 1:
-		return ""
-	# StoryMode에서 취업한 바로 그 주에는 AP 화면으로 돌아간다. 첫 근무 장면은 다음 주부터다.
-	if int(f.get("job_started_turn", query_turn - 1)) >= query_turn:
-		return ""
-	match str(GameState.current_job.get("id", "")):
-		"job_01":
-			return "arc_first_job_week_convenience"
-		"job_02":
-			return "arc_first_job_week_delivery"
-		_:
-			return "arc_first_job_week"
+	return STORY_SCHEDULER.pick("first_shift", query_turn, f)
 
 # Older save and demo probes query these two beats outside the director.
 func _paycheck_reality_available(f: Dictionary, at_turn: int = -1) -> bool:
@@ -9095,8 +9077,8 @@ func _next_arc_id(
 	if not spec_id.is_empty():
 		return spec_id
 
-	# ── 첫 출근 주 — 취업 후 첫 1개월 안에 (1회) ──
-	var first_job_arc := _first_job_week_arc_id(f, t)
+	# Leave week two to the interview. A future preview uses its own week.
+	var first_job_arc := STORY_SCHEDULER.pick("first_shift", t, f)
 	if not first_job_arc.is_empty():
 		return first_job_arc
 
@@ -9440,12 +9422,11 @@ func _next_arc_id(
 	if not isolation_id.is_empty():
 		return isolation_id
 
-	# ── 사표 — 자발적 퇴사 직후 드라마 장면 (1회) ──
-	if f.get("just_quit_job", false) \
-			and not f.get("arc_quit_job_seen", false):
+	var resignation_id := STORY_SCHEDULER.pick("resignation", t, f)
+	if not resignation_id.is_empty():
 		if not preview_only:
 			GameState.flags.erase("just_quit_job")
-		return "arc_quit_job"
+		return resignation_id
 
 	# ── 막판 한 방 — 마지막 해 선언 뒤, 6개월 카운트다운 전의 짧은 창. ──
 	if t >= 205 and t <= 215 \
