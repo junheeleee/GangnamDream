@@ -1118,3 +1118,8 @@
 - [x] `f069aeb31`. 이관 전 코드로 34주 퇴실·첫날과 37주 첫 달을 저장했다. 재생 도구가 후속 선택지를 기다린 뒤 실제로 넘어갔는지 확인한다. 게임 입력은 그대로다. 기존 저장 23개와 추가 3개 모두 복구했다. 세 장면의 선택 9개마다 다음 화면과 이사 기록, 잔액, 체력, 멘탈이 이전과 같았다. 세 저장에서 하나씩 골라 다음 세 장면까지 재생했다.
 - 영향 검사 127개와 재생 도구 검사 6개 통과. 근거는 `build/schedule731/batch12`의 `cross`, `plays.log`, `old-clean`, `restore-qa.log`, `replay-actual9.log`, `green/impact.log`, `replay-impact/impact.log`에 있다.
 - [~] 원격 CI 통과 후 첫해 강남 방문 직후의 후속 장면, 37주 첫 달과 48주 마지막 밤의 순서를 확인한다.
+
+### 12월 20일 · 첫해 강남 방문, 이사 한 달 뒤와 연말
+
+- [x] [퇴실·첫날 검사](https://github.com/junheeleee/GangnamDream/actions/runs/50517168749) 두 작업과 12경로 240주 자동 비교가 통과했다.
+- [~] 착수 — 만지는 파일: content/meta/story_schedule.json, systems/StoryScheduler.gd, scenes/MainGame.gd, tools/{story_schedule.py,arc_flow_sim.py,event_graph.py,StoryScheduleCheck.gd,story_graph_contract_audit.py,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 강남 방문 후속 장면과 37주 첫 달, 연말과 그보다 먼저 고르는 나이 카드를 이관한다. 미리보기 나이와 현재 나이가 다른 저장, 96주 별도 경로, 193주 연결, 240주 결말을 이전 코드와 비교한다.
