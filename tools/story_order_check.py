@@ -288,6 +288,8 @@ def main():
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--self-test", action="store_true")
     modes.add_argument("--run", type=Path, help="new directory for fresh runs and comparison")
+    modes.add_argument("--ci-run", type=Path,
+                       help="compare fresh routes on CI without the local QA save archive")
     modes.add_argument("--verify", type=Path, help="recheck existing traces at their original HEAD")
     parser.add_argument("--jobs", type=int, default=4, choices=range(1, 9))
     parser.add_argument("--saves", type=Path, help="directory of pre-migration QA saves")
@@ -300,8 +302,10 @@ def main():
     if args.self_test:
         self_test()
         return
-    root = (args.run or args.verify).resolve()
-    if args.run:
+    # CI does not have the private pre-migration save fixtures. Keep the
+    # normal migration gate strict and share capture, identity and comparison.
+    root = (args.run or args.ci_run or args.verify).resolve()
+    if args.run or args.ci_run:
         capture(root, profiles, args.jobs)
     if args.saves:
         restore(args.saves, reference["saves"], root / ("restore-" + secrets.token_hex(8)))

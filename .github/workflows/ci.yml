@@ -73,6 +73,24 @@ jobs:
           godot --headless --import --quit-after 2000 2>&1 | tail -30 || true
           test -f .godot/global_script_class_cache.cfg \
             || { echo "::error::임포트 후에도 class_name 전역 캐시가 없다"; exit 1; }
+      - name: 일정표 변경 시 12경로의 240주 장면과 선택 순서 비교
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          GODOT: /usr/local/bin/godot
+        run: |
+          # Test the whole push or PR, including earlier commits and deletions.
+          # Missing base (e.g. first push) or diff errors must run the gate.
+          if git rev-parse --verify --quiet "${BASE_SHA}^{commit}" >/dev/null &&
+             git diff --quiet --no-renames "$BASE_SHA" HEAD -- \
+               content/meta/story_schedule.json systems/StoryScheduler.gd \
+               scenes/MainGame.gd tools/story_schedule.py tools/story_order_check.py \
+               tools/story_order_reference.json tools/StoryOrderRun.* \
+               tools/full_story_policy_run.py .github/workflows/ci.yml; then
+            echo "일정표와 판정기, 비교 도구 변경 없음"
+          else
+            python3 tools/story_order_check.py --ci-run "$RUNNER_TEMP/story-order-$GITHUB_RUN_ATTEMPT" --jobs 4
+          fi
       - name: 전체 감사 (컴파일 체크 포함)
         env:
           GANGNAM_AUDIT_ALLOW_KNOWN: "1"
