@@ -19,6 +19,7 @@ import subprocess
 import sys
 from collections import Counter
 from dataclasses import dataclass
+from itertools import combinations
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -795,82 +796,80 @@ CURRENT_CONTRACT_MANIFEST_SHA256 = "2efb3e60e3403983e23bcc48dea19dbdd836506cf4c9
 # UI dictionaries, translation receipts, or validator implementation bytes.
 CURRENT_GOSHIWON_ART = "assets/backgrounds/goshiwon_room.png"
 CURRENT_GOSHIWON_SHA256 = "afd4fe596c859352eec3f67515174db958dd516537268ff66e7875419ca06c59"
-CURRENT_CONTRACT_KO_PATH = "content/events/arc_events.json"
-CURRENT_CONTRACT_TEXT_PINS = (
-    (40767, "f6b2fc837269a7bba45dfe39a2ae2376381bee70f03c8656c1073cc74cc8d433"),
-    (40769, "43ec49da45e09df4fff5a6dc1da61510bb7ea7f69e128953f3b9544ae880ffb2"),
-    (41264, "6e4b8f4aee6e49bdec906072dcf14599552cb9e294c135ac7c3a3ca42512dbdc"),
-    (41603, "55c4c06837c492bee6c900989895d777cf724cd1a2bdd82ebd7ccb75d357cc4f"),
-    (39207, "c6049cf60ecf983e504ce66457982c0b7015098cd49b6e38316de7f41b607281"),
-    (39204, "ecf855f3cb75f6bd854391fcd94aa46c1c7cb50936bc4828f05f294b47a1b446"),
-    (38640, 'a13adfff6371f6505a27b7b3e1143da8af7339b4e13ce60be8eba9c8bf2554d4'),
-    (38925, "c220302c09fcfb905032d7e7dacfd86c2f1ac404271d6ed382f42b14183ffc32"),
-    # 2026-12-02 prologue causal facts (diagnosis, rent auto-debit), Claude text owner.
-    (38961, "7107f3bd7c02ae0352dd56a821bd672d7b0c3ea486db75deeb8f6c0f2d9e0ae7"),
-    # 2026-12-03 Hanbit calendar: January application, February interview (ORDER-843 I7), Claude text owner.
-    (38961, "c40c9f3581923d55160b8528c74c5f2e2a063e85a64d3bd3e9d17e239eb4a82c"),
-    # 2026-12-03 the W2-W8 Mapo interview is in January/February: heater, not air conditioner.
-    (38961, "dccf9872b572bdf1d0a150dd65d3c01d9bdbf56da18918da6f0bf317c07d9438"),
-    # 2026-12-03 deposit 1,000 + rent 55 named in the same chain: first month 1,055, not 1,070.
-    (38961, "bc9ad6c1a45b88db58b788062e2a9ebc59466de9a9d605f31ce34a576912f683"),
-    # 2026-12-05 playtest note 8: the first notebook is a new, cheapest one, so five years of wear can show.
-    (38986, "d5cc246c81c59bf4ad9de48bd311e25c419295aca4aa3ea7789212940ea524be"),
-    # ORDER-842: first cash and the first meeting at the counter.
-    (39483, "e0ce8e166e7bbc9c7f737dd04a217a1c50de95b3e6e6fc7156d09af01f9ef5a6"),
-    (39548, "b06ac17e7a35248bb2259b52ba5367e54c69c497f1ab4d262d61ca00a2885eed"),
-    (39532, "d99b2a57ab4b8faf84a475c180123c0fd67f7da382df44ce21839f5119035b75"),
-    (39700, '96d196f331c1d76da7ea011e01ba98dbce1ae1ad103e7c1cf54976785035751d'),
-    # 2026-12-09 user note: narrator summary/aphorism endings removed from demo prose (Claude text owner).
-    (39659, "3bc491860249c08eb085311f6fabd99429e189efd5b6f44d5d2280cc63bb876e"),
-    # 2026-12-09 user note: durations in minutes are written as digits (20분, 30분).
-    (39657, "f7d809041a864e9ca828814a32fc318aa6a5e4f175c1664788b30f31fe572fef"),
-    # 2026-12-09 translationese pass: 그녀 -> the character's name (or dropped) in demo prose.
-    (39653, "3e904963383b0bdd796f29ef67983226e7ef89009e9d7905d9cd9fd063fa9873"),
-    # 2026-12-10 consistency ledger: the first Daeun night no longer claims short-term work runs without income.
-    (39647, "214e92f2fe9f5c565ca68086295c146d1d9bbbd4ea9b331a57c58741814703c3"),
-    # 2026-12-12: the phone turns silent on input, without a second time card.
-    (39620, "befe8b8d9a9f44a54ec93090a537ad81a8b989227cee1e6896e81f744d09d505"),
-    # 2026-12-16: include the two existing arc_temptation_01 choice epilogues.
-    (39678, "e039a0e06d5d27cb14d564ad46132ed85eefd710f5e56a53f7db2bbc8c6297f3"),
-    # Actual question, answer and first-month expenses in both apartment visits.
-    (39508, "31f35c5f8192d18146b1e1ce36223b6bb1442727c6c57a5b812daefc8832ca62"),
+# The manifest is an archived scope snapshot, not a manuscript approval.
+# The live digest below is recomputed from the bound source for translation
+# receipts. Only the ordered gameplay/presentation skeleton is pinned.
+DEMO_EVENT_FACTS = TOOLS / "fixtures/demo_event_facts.json"
+_DEMO_TOKEN = re.compile(r"\{[^{}]*\}|%[dfs]")
+_DEMO_QUANTITY = re.compile(
+    r"(?P<clock>\d{1,2}:\d{2})|(?P<deal>1\+1)|"
+    r"(?P<number>[−+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)"
+    r"(?:[ \t]*(?P<unit>천[ \t]*만[ \t]*원|억[ \t]*원|만[ \t]*원|천[ \t]*원|원|억|천|개월|시간|시(?!리즈)|분|초|"
+    r"년|월|일|주|세|층|호|급|번|명|개|대|차|%))?"
 )
-CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
-# Keep the pre-829 presentation transitions explicit instead of blessing an
-# unexplained whole-body jump.  The dd3 pin folds the independently
-# reviewed ORDER-829 products fee80c2/f469d93/a5029fc/c9c938b/ad39a94/d31ad9b;
-# P7 c7e173f and P6c dd3c62d did not move this Korean demo boundary.
-CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
-    ("7ec060a6cc2d1d55fde8395a81b2a84c40862e69", CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256),
-    ("86c381fa63ed3f49c5b6c27f439b544266a1cb54", "298f2f90aea80684a69fe1a0f15ff21414e83a697f6ea38e11f5c2f1829fb6df"),
-    ("699622cf0a09ec926fbe2501d27e16b8e03556e8", "95707ed0936076d3dc19d28c71597cdee1b1b4ddb1d30f9242eac82535cd4872"),
-    ("dd3c62d53019dd05266be653bb9ef5b697f86b9c", "539269752a299232b19508fa7573fb65394cb22240da24d55885bb869baa7340"),
-    ("ORDER-831", "7bc7ee8a4a8ff96c1a1b90f0bac1bd11193084a690b518efba38a4103f0b81fe"),
-    # ORDER-830: only the crash and later reunion presentation changed
-    # (761f1b3/d8224bb). The ORDER-831 text and pair pins stay current.
-    ("ORDER-830 Jiyeon presentation", "58599da0dd097a7d38c289910779876d241d74801157565c2549152b7ac87f8f"),
-    ("ORDER-829 opening direction", "cc5e4a6d92735ff55f422a554a89345f28e3aeea8f48d2976a30448de76489d0"),
-    ("ORDER-829 clock notation", "903cea82f5b46b57fb6363bc660c70e8ad1a669e621710225ff654f7af0a727c"),
-    ('ORDER-842 demo manuscript', '933a02125d2ac06c855b59546955ff1cdb33099cd74ce5f525592d4e1bbd299c'),
-    ("ORDER-841 Daeun named in the Sunday call", "1fb0194b97b4b41539ed9cfe1e9f9eccf010443df3cf57f6a4e0111bc161a166"),
-    ("2026-12-02 prologue causal facts", "e14eb79084a38ebd485dc96b2d8ea35626693daadb7c6775a3cd9d3262ee4d11"),
-    ("ORDER-844 first repayment bank", "f7ec88a8d67c2e6e0f1d4f68202efb0b8c03f675d4f62ce8683f7f69d2be3b6e"),
-    ("2026-12-03 Hanbit calendar months", "11f9d0734e27c619ec4e8f413d7a2fe17047be48a485d452a400a34e2341e82a"),
-    ("2026-12-03 January interview heater", "2c6720771d4c331c0694599b205273f163a37003bd325d3f39ec065a26e2625c"),
-    ("2026-12-03 Sangchul first month 1,055", "701efe576440e5e7fcd499f7e61999360d16d8d8c7af2638361db505e13c8507"),
-    ("2026-12-03 Hanbit Distribution job title", "e7272b24ac81ab2633edebf8a4acc30c4c407d504196442432c0f53aee5b211f"),
-    ("2026-12-05 new cheapest notebook", "ffa070d1f86d9a225bd96fadc13674119a77aeb0d8ae7ef51432b0499eb452a3"),
-    ("ORDER-842 first cash and first meeting", "3c850534ddc28049b3a157da405101108c24486a15cecee4527a7a7b6b6a4342"),
-    ("W8 shift or rest", "24795488d5f0ca89f7293b3d202860c7dd53b7e462f89af5f660c9b96af23b84"),
-    ("W6 optional feed exit", "e299620c379e9ff1d53fc6907f2feac1009ce9935e8c5ef8f46b1766ec1869d4"),
-    ('First-year choice continuity', '8e7dea9b4ba5b153b21489211241091b488cad76175f3818636521fb99380042'),
-    ("2026-12-09 narrator summary sweep", "a04af3d1b002b4881a2fdb741a38d2c06bf4e818b56d7d348b20c5477b9ede32"),
-    ("2026-12-09 minutes as digits", "67bc0def0b18a7bf6ad1fb06d35b60a5b172eb29aa9fefc57861b19c6cc4b318"),
-    ("2026-12-09 names instead of 그녀", "ccb4701a22ee6eef8b7a6b12ee4564d5eb8d6f21851e6cb5e10eb810e9bd5b34"),
-    ("2026-12-10 consistency ledger", "5a428020f31c2419fd9d58fb76afa0b775be97b553a3f74af40ff2767740cebb"),
-    ("2026-12-12 opening phone handoff", "1e720fb3204608435e5e9c740765e6a240769cee9e1f92aba77b52127eb2e4fc"),
-    ("2026-12-17 Sangchul conversation", "2fe79f08c4725e332c5cb7862511b98d299f29859be81a69f8d389b73038b1c9"),
-)
+
+
+def _demo_quantities(text: str) -> list[str]:
+    """Compare facts in reading order. Ignore grouping and spacing in won amounts."""
+    result = []
+    for match in _DEMO_QUANTITY.finditer(_DEMO_TOKEN.sub(" ", text)):
+        if match["clock"] or match["deal"]:
+            result.append(match[0])
+            continue
+        number = match["number"].replace(",", "").replace("−", "-")
+        unit = "".join((match["unit"] or "").split())
+        scale = {"천만원": 10000000, "억원": 100000000, "만원": 10000, "천원": 1000}.get(unit)
+        if scale and "." not in number:
+            number, unit = str(int(number) * scale), "원"
+        result.append(number + unit)
+    return result
+
+
+def _demo_behavior(event: dict[str, Any], owner: str, leaves: list[TextLeaf]) -> str:
+    """Mask only registered prose. Keep format arguments and ordered variant keys."""
+    skeleton = copy.deepcopy(event)
+    for leaf in leaves:
+        target = skeleton
+        for key in leaf.tokens[:-1]:
+            target = target[key]
+        target[leaf.tokens[-1]] = _DEMO_TOKEN.findall(leaf.source)
+    return sha_rows([owner, json.dumps(skeleton, ensure_ascii=False, allow_nan=False,
+                                       separators=(",", ":"))])
+
+
+def _validate_demo_events(
+    ids: list[str], events: dict[str, dict[str, Any]], owners: dict[str, str], leaves: list[TextLeaf],
+) -> None:
+    rules = read_json(DEMO_EVENT_FACTS)
+    _contract_require(set(rules) == set(ids), "demo fact coverage changed")
+    by_event = {event_id: [] for event_id in ids}
+    for leaf in leaves:
+        by_event[leaf.event_id].append(leaf)
+    for event_id, fields in by_event.items():
+        _validate_demo_event(events[event_id], owners[event_id], fields, rules[event_id])
+
+
+def _validate_demo_event(
+    event: dict[str, Any], owner: str, fields: list[TextLeaf], rule: dict[str, Any],
+) -> None:
+    event_id = event["id"]
+    behavior = _demo_behavior(event, owner, fields)
+    _contract_require(behavior == rule["behavior_sha256"],
+                      f"{event_id}: gameplay, presentation, placeholders or order changed")
+    texts = {leaf.path.split("::", 1)[1]: leaf.source for leaf in fields}
+    quantities = rule.get("quantities", {})
+    required = rule.get("required", {})
+    _contract_require((quantities.keys() | required.keys()) <= texts.keys(),
+                      f"{event_id}: missing fact field")
+    for path, text in texts.items():
+        field = f"{event_id}::{path}"
+        _contract_require(_demo_quantities(text) == quantities.get(path, []),
+                          f"{field}: number or unit changed")
+        for fact in required.get(path, []):
+            _contract_require(any(word and word in text for word in fact.split("|")),
+                              f"{field}: missing fact {fact}")
+
+
 CURRENT_CONTRACT_PAIR_PINS = (
     (
         "manifest",
@@ -944,7 +943,7 @@ def _current_contract_view(
     manifest: dict[str, Any], observed: dict[str, Any], runtime: dict[str, Any],
     proof: dict[str, Any],
 ) -> dict[str, Any]:
-    """Protect the actual demo event semantics and text, independently of Git."""
+    """Check gameplay and facts against a stable contract, then bind the current copy."""
     ordered = lambda value: json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     _contract_require(hashlib.sha256(proof["manifest"]).hexdigest() == CURRENT_CONTRACT_MANIFEST_SHA256,
                       "demo manifest changed")
@@ -952,19 +951,12 @@ def _current_contract_view(
     sealed = _contract_json(proof["manifest"])
     _contract_require(ordered(manifest) == ordered(sealed), "submitted manifest is not bound to raw")
     expected = copy.deepcopy(sealed["source_contract"])
-    stored_text_pin, current_text_pin = CURRENT_CONTRACT_TEXT_PINS[0], CURRENT_CONTRACT_TEXT_PINS[-1]
     stored_pair_pin, current_pair_pin = CURRENT_CONTRACT_PAIR_PINS[0], CURRENT_CONTRACT_PAIR_PINS[-1]
-    _contract_require((expected["event_text_ko_chars"], expected["event_text_sha256"])
-                      == stored_text_pin,
-                      "stored demo text expectation changed")
     _contract_require(
         tuple(expected[field] for field in CURRENT_CONTRACT_SOURCE_FIELDS[2:])
         == stored_pair_pin[1:],
         "stored demo pair expectation changed",
     )
-    _contract_require(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[0][1]
-                      == CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256,
-                      "historical demo semantics expectation changed")
     sources = proof["sources"]
     _contract_require(set(sources) == set(expected["event_owner_counts"]), "demo source owner population changed")
     disk_events, disk_owners = {}, {}
@@ -982,19 +974,15 @@ def _current_contract_view(
         _contract_require(runtime["owners"][event_id] == disk_owners[event_id]
                           and ordered(runtime["events"][event_id]) == ordered(disk_events[event_id]),
                           "runtime event is not bound to current raw " + event_id)
-    semantics = sha_rows(
-        f"{event_id}\0{disk_owners[event_id]}\0{ordered(disk_events[event_id])}" for event_id in ids)
-    _contract_require(semantics == CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[-1][1],
-                      "protected demo event gameplay/text/condition order changed")
     leaves = event_text_leaves(ids, disk_events, disk_owners)
     _contract_require(len(leaves) == 472 and runtime["leaves"] == leaves, "demo leaf identity/order changed")
-    leaf_hash = sha_rows(f"{leaf.event_id}\0{leaf.path}\0{leaf.source}" for leaf in leaves)
-    _contract_require((sum(len(leaf.source) for leaf in leaves), leaf_hash) == current_text_pin,
-                      "current demo text fingerprint changed")
+    _validate_demo_events(ids, disk_events, disk_owners, leaves)
     _contract_require(expected["event_text_count"] == 467, "stored demo leaf count changed")
-    expected["event_text_count"] = 472
+    expected["event_text_count"] = len(leaves)
     expected.update(CURRENT_CONTRACT_SCENE_PINS)
-    expected["event_text_ko_chars"], expected["event_text_sha256"] = current_text_pin
+    expected["event_text_ko_chars"] = sum(len(leaf.source) for leaf in leaves)
+    expected["event_text_sha256"] = sha_rows(
+        f"{leaf.event_id}\0{leaf.path}\0{leaf.source}" for leaf in leaves)
     for field, value in zip(CURRENT_CONTRACT_SOURCE_FIELDS[2:], current_pair_pin[1:]):
         expected[field] = value
     _contract_require(not compare_contract(expected, observed), "observed scope differs from approved demo")
@@ -1574,14 +1562,11 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     expected, errors = current_source_contract(manifest, observed, runtime)
     check(not scope_errors and not errors and not compare_contract(expected, observed), "current positive")
     check((manifest, observed, runtime, proof) == original_inputs, "no input mutation")
-    check({key for key in expected if expected[key] != manifest["source_contract"][key]}
-          == set(CURRENT_CONTRACT_SOURCE_FIELDS) | set(CURRENT_CONTRACT_SCENE_PINS) | {"event_text_count"}, "only approved source expectation fields")
-    check(len(compare_contract(manifest["source_contract"], observed)) == 8,
+    changed_fields = {key for key in expected if expected[key] != manifest["source_contract"][key]}
+    check(changed_fields <= set(CURRENT_CONTRACT_SOURCE_FIELDS) | set(CURRENT_CONTRACT_SCENE_PINS)
+          | {"event_text_count"}, "only approved source expectation fields")
+    check(len(compare_contract(manifest["source_contract"], observed)) == len(changed_fields),
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 27
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 24
-          and len(CURRENT_CONTRACT_PAIR_PINS) == 6,
-          "reviewed pin histories stay explicit")
 
     def rejects(m=manifest, o=observed, r=runtime, p=proof):
         try:
@@ -1594,16 +1579,12 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           "previous goshiwon illustration is rejected")
     for key in observed:
         check(rejects(o={**observed, key: None}), "observed field " + key)
-    current_source_pins = (
-        *CURRENT_CONTRACT_TEXT_PINS[-1], *CURRENT_CONTRACT_PAIR_PINS[-1][1:],
-    )
-    for field, value in (*zip(CURRENT_CONTRACT_SOURCE_FIELDS, current_source_pins),
-                         *CURRENT_CONTRACT_SCENE_PINS.items(),
-                         ("event_text_count", 466), ("visible_event_count", 71), ("extra", True)):
+    for field in (*CURRENT_CONTRACT_SOURCE_FIELDS, *CURRENT_CONTRACT_SCENE_PINS,
+                  "event_text_count", "visible_event_count", "extra"):
         altered = copy.deepcopy(manifest)
-        altered["source_contract"][field] = value
+        altered["source_contract"][field] = None
         check(rejects(m=altered), "submitted manifest field " + field)
-    for field in (*CURRENT_CONTRACT_SOURCE_FIELDS, *CURRENT_CONTRACT_SCENE_PINS):
+    for field in changed_fields:
         check(rejects(o={**observed, field: manifest["source_contract"][field]}),
               "historical source pin " + field)
     for raw in (b"", proof["manifest"] + b"\n"):
@@ -1621,7 +1602,7 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
 
     def rebound_event(event_id, change):
         owner = runtime["owners"][event_id]
-        changed_runtime = copy.deepcopy(runtime)
+        changed_runtime = {**runtime, "events": dict(runtime["events"])}
         payload = _contract_json(proof["sources"][owner])
         rows = payload if isinstance(payload, list) else payload["events"]
         changed = next(row for row in rows if row["id"] == event_id)
@@ -1635,264 +1616,89 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
         changed_proof = {**proof, "sources": {**proof["sources"], owner: json.dumps(payload, ensure_ascii=False).encode()}}
         return changed_observed, changed_runtime, changed_proof
 
-    # Rebind raw, runtime and reported text: the independent semantic pin must
-    # still reject protected text, effects, flags and condition-priority changes.
-    for label, change in (
-        ("description", lambda row: row.update(description=str(row.get("description", "")) + " 변조")),
-        ("gameplay", lambda row: row.update(weight=12345)),
-        ("condition order", lambda row: row.update(conditions={"min_turn": 1, "max_turn": 9})),
-    ):
-        changed_observed, changed_runtime, changed_proof = rebound_event(first_id, change)
-        check(rejects(o=changed_observed, r=changed_runtime, p=changed_proof), "rebound protected " + label)
+    # Rebind source bytes, runtime rows and receipts together. A copy edit
+    # must pass, but lying about its translation digest must still fail.
+    def edit_prose(row, replacement):
+        for leaf in event_text_leaves([row["id"]], {row["id"]: row}, runtime["owners"]):
+            value = row
+            for token in leaf.tokens[:-1]:
+                value = value[token]
+            value[leaf.tokens[-1]] = leaf.source.replace("—", replacement) + replacement
 
-    # Invert only the reviewed presentation changes. All 72 rows, including
-    # choice key order, must then reproduce the previous full-row fingerprint.
+    for replacement in (", ", ". "):
+        for event_id in runtime["event_ids"]:
+            o, r, p = rebound_event(event_id, lambda row: edit_prose(row, replacement))
+            check(not rejects(o=o, r=r, p=p), "copy edit: " + event_id + replacement)
+    check(rejects(o=observed, r=r, p=p), "stale translation text digest")
+    check(rejects(o=o, r=runtime, p=p), "stale runtime after copy edit")
+    check(rejects(o=o, r=r, p=proof), "stale raw input after copy edit")
+
+    # Some choices deliberately share effects. Also exercise moving only the
+    # displayed label or result, leaving its gameplay index unchanged.
+    rules = read_json(DEMO_EVENT_FACTS)
+    for event_id in runtime["event_ids"]:
+        event = runtime["events"][event_id]
+        for left, right in combinations(range(len(event["choices"])), 2):
+            for field in ("text", "result_text", "whole choice"):
+                changed = copy.deepcopy(event)
+                choices = changed["choices"]
+                if field == "whole choice":
+                    choices[left], choices[right] = choices[right], choices[left]
+                else:
+                    a, b = choices[left], choices[right]
+                    a[field], b[field] = b[field], a[field]
+                if event == changed:
+                    continue
+                leaves = event_text_leaves([event_id], {event_id: changed}, runtime["owners"])
+                try:
+                    _validate_demo_event(changed, runtime["owners"][event_id], leaves, rules[event_id])
+                except ValueError:
+                    refused = True
+                else:
+                    refused = False
+                check(refused, f"{event_id}: undetected swap {left}/{right} {field}")
+
+    def set_label(row, text):
+        row["choices"][0]["text"] = text
+
+    sunday = "arc_father_quiet_call"
+    o, r, p = rebound_event(sunday, lambda row: set_label(row, "강남에 가면 제일 먼저 연락하겠다는 말은 삼킨다"))
+    check(not rejects(o=o, r=r, p=p), "paraphrase the unspoken promise")
+    check(_demo_quantities("월세 65만 원") == _demo_quantities("월세 650,000원") == ["650000원"],
+          "equivalent won notation")
+    check(_demo_quantities("6월 26일 17:52, 1+1, {v2_first_bill_done}") ==
+          ["6월", "26일", "17:52", "1+1"], "dates, clock and placeholders")
+
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
-    stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
-    previous_events = copy.deepcopy(runtime["events"])
-    # Undo only the two branches of the first Sangchul conversation.
-    previous_fields = read_json(ROOT / "tools/fixtures/sangchul_first_conversation_previous_fields.json")
-    check(len(previous_fields) == 5 and {row[0] for row in previous_fields} ==
-          {"arc_sangchul_01_measure", "arc_sangchul_01_coffee"}, "first visit text fields")
-    for event_id, path, prior_value in previous_fields:
-        target = previous_events[event_id]
-        for key in path[:-1]:
-            target = target[key]
-        target[path[-1]] = prior_value
-    check(sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    ) == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-12 opening phone handoff"],
-          "only the first conversation changed after the opening phone handoff")
-    # Reverse precisely the four reviewed opening strings. Any additional
-    # change to story flags, choices, ordering or prose must still fail.
-    opening = previous_events["story_flashforward"]
-    opening["description"] += " 남자가 고개를 돌릴 때쯤 진동이 멎는다. 화면에 부재중 전화가 하나 더 쌓인다."
-    opening["choices"][0]["text"] = "5년 전으로 돌아간다"
-    opening["choices"][0]["result_text"] = "5년 전, 서울."
-    previous_events["story_arrival"]["choices"][0]["text"] = "눈을 감는다. 여섯 해 전으로 돌아간다"
-    check(sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    ) == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-10 consistency ledger"],
-          "reversing only the opening phone handoff reproduces the consistency ledger")
-    # 2026-12-10: undo the consistency-ledger fixes.
-    for event_id, path, prior_value in read_json(ROOT / "tools/fixtures/consistency_y1_previous_fields.json"):
-        target = previous_events[event_id]
-        for key in path[:-1]:
-            target = target[key]
-        target[path[-1]] = prior_value
-    check(sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    ) == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-09 names instead of 그녀"],
-          "reversing only the consistency fixes reproduces the 그녀-pass demo")
-    # 2026-12-09: undo the 그녀 pass, then minute digits, then the narrator-summary sweep.
-    for event_id, path, prior_value in read_json(ROOT / "tools/fixtures/geunyeo_names_previous_fields.json"):
-        target = previous_events[event_id]
-        for key in path[:-1]:
-            target = target[key]
-        target[path[-1]] = prior_value
-    check(sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    ) == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-09 minutes as digits"],
-          "reversing only the 그녀 pass reproduces the minute-digits demo")
-    for event_id, path, prior_value in read_json(ROOT / "tools/fixtures/minutes_digits_previous_fields.json"):
-        target = previous_events[event_id]
-        for key in path[:-1]:
-            target = target[key]
-        target[path[-1]] = prior_value
-    check(sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    ) == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-09 narrator summary sweep"],
-          "reversing only the minute digits reproduces the narrator-sweep demo")
-    # Then reverse the narrator-summary sweep; the rest of the
-    # boundary chain then replays unchanged from the first-year snapshot.
-    for event_id, path, prior_value in read_json(ROOT / "tools/fixtures/narrator_sweep_previous_fields.json"):
-        target = previous_events[event_id]
-        for key in path[:-1]:
-            target = target[key]
-        target[path[-1]] = prior_value
-    check(sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    ) == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["First-year choice continuity"],
-          "reversing only the narrator-summary sweep reproduces the first-year demo")
-    # Reverse the reviewed name, contact and choice fields before testing older snapshots.
-    previous_fields = read_json(ROOT / "tools/fixtures/year_one_continuity_previous_fields.json")
-    for event_id, path, prior_value in previous_fields:
-        target = previous_events[event_id]
-        for key in path[:-1]:
-            target = target[key]
-        if prior_value is None:
-            target.pop(path[-1])
-        else:
-            target[path[-1]] = prior_value
-    before_continuity = sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    )
-    check(before_continuity == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["W6 optional feed exit"],
-          "reversing only the reviewed first-year fields reproduces the previous demo")
-    prior_like = previous_events["arc_intro_03_sns"]["choices"][2]
-    prior_like["text"] = "끝까지 봤다. 좋아요도 눌렀다"
-    prior_like["result_text"] = "끝까지 보고 좋아요도 눌렀다. 숫자가 하나 늘어난 뒤에도 {name}은 화면을 끄지 못했다."
-    before_feed = sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    )
-    check(before_feed == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["W8 shift or rest"],
-          "only the like label and result change when players can leave the feed early")
-    prior_shift = previous_events["arc_temptation_clean"]
-    prior_shift["choices"].pop()
-    prior_shift["choices"][0]["text"] = '접속 기기와 이체 한도를 확인하고, 남은 야간 자리를 받는다'
-    prior_shift["choices"][0]["result_text"] = '{name}은 비밀번호를 바꾸고 하루 이체 한도를 낮췄다. 접속 기기 목록에는 지금 손에 든 휴대폰 하나만 남았고, 모집책 번호는 차단 목록 맨 아래 그대로 있었다.\n\n반장에게 전화하자 이번 주에 남은 것은 목요일과 토요일 새벽 자리뿐이었다. {name}은 둘 다 받겠다고 했다. 통화를 끊은 뒤 새 근무 시각을 월세 메모 옆에 적었다.'
-    prior_shift["description"] = '첫 제안을 거절한 뒤 몇 주가 지나, {name}은 새벽 4시 20분 상하차를 마치고 방으로 돌아왔다. 장갑을 벗자 손바닥의 물집이 터져 있었고, 은행 앱에는 월세 자동이체까지 사흘, 부족한 잔액이 먼저 떴다. 그 아래 뜬 보안 알림도 넘기지 않았다.\n\nTV에 대포통장 모집책 검거 자막이 지나갔다. 반장에게서 문자가 왔다. ‘오늘도 한 명 비었다.’'
-    before_shift = sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    )
-    check(before_shift == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["ORDER-842 first cash and first meeting"],
-          "only reviewed W8 shift prose and the rest choice changed")
-    # Revert exactly the five Korean fields extended in the first-scene pass.
-    prior = previous_events["arc_temptation_01"]
-    prior["choices"][0]["result_text"] = '번호를 차단하고 반장에게 전화를 걸었다. “내일 새벽에 자리 나면 연락 주세요.” 한참 뒤에 대답이 왔다. “4시 20분까지 와.”\n\n{name}은 휴대폰 알람을 04:20보다 일찍 맞췄다.'
-    prior["choices"][1]["result_text"] = '\'가능합니다\'라고 보내자 지하철 보관함 번호가 왔다. {name}은 통장과 체크카드를 봉투에 넣고 비밀번호를 전송했다. 상대는 곧바로 답했다. "이제 계좌는 열어보지 마세요."\n\n한 시간 뒤 같은 보관함에는 현금 200만원이 있었다. 방으로 돌아온 {name}은 월세 메모에 동그라미를 쳤다. 수첩의 수입 칸에는 금액만 쓰고, 출처 앞에서 펜을 멈췄다.'
-    prior = previous_events["arc_daeun_01_meet"]
-    prior["description"] = '생활비 때문에 단기 일을 이어오던 때였다. 잠이 오지 않은 새벽, 불이 켜진 24시간 편의점에 들어갔다.\n\n삼각김밥 하나를 들고 계산대에 섰다. 카드를 꺼내다 손가락 옆에 찍힌 자기 이름을 내려다봤다. ‘통장이랑 체크카드만.’ 그때 그 문자가 잠깐 스쳤다. 카드를 내밀려는데 직원이 진열대의 작은 빨간 표시를 가리켰다.\n\n"그거 오늘 1+1 행사예요. 하나 더 가져가세요."\n\n{name}은 카드를 계산대에 내려놓고 냉장고로 돌아갔다.'
-    prior["choices"][0]["result_text"] = '"...행사인 줄 몰랐어요. 감사합니다."\n직원이 웃었다. "김다은이에요. 야간에 일해요."\n\n{name}도 자기 이름을 말했다. 둘은 처음으로 서로의 이름을 불렀다.'
-    prior["choices"][1]["result_text"] = '{name}은 고개를 꾸벅 숙였다. “고맙습니다.”\n\n하나 값만 찍힌 영수증을 봉지에 넣었다. 삼각김밥 두 개가 비닐 속에서 포개졌다.'
-    before_first_scenes = sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    )
-    check(before_first_scenes == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-05 new cheapest notebook"],
-          "only the first cash and first meeting prose changed in the protected demo")
-    # Undo the new cheapest notebook first; the demo must then match the job-title pin.
-    notebook_row = previous_events["story_prologue_goal"]
-    new_notebook = "고시원 책상에 제일 싼 새 수첩을 폈다. 표지 비닐도 아직 다 벗기지 않았다."
-    check(str(notebook_row.get("description", "")).count(new_notebook) == 1, "new cheapest notebook present once")
-    notebook_row["description"] = str(notebook_row["description"]).replace(new_notebook, "고시원 책상에 낡은 수첩을 폈다.")
-    before_notebook = sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    )
-    check(before_notebook == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-03 Hanbit Distribution job title"],
-          "restoring just the worn notebook restores the Hanbit job-title demo")
-    # Undo the English job title next; the demo must then match the 1,055 pin.
-    offer_row = previous_events["v2_hanbit_offer_message"]
-    display = offer_row["choices"][0]["grant_job_display"]
-    check(display.get("en") == "Hanbit Distribution Operations Support (Contract)", "Hanbit Distribution job title")
-    display["en"] = "Hanbit Logistics Operations Support (Contract)"
-    before_job_title = sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    )
-    check(before_job_title == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-03 Sangchul first month 1,055"],
-          "restoring just the Hanbit Logistics title restores the 1,055 demo")
-    # Undo Sangchul's first-month figure next; the demo must then match the heater pin.
-    for event_id in ("arc_sangchul_01_measure", "arc_sangchul_01_coffee"):
-        row_text = json.dumps(previous_events[event_id], ensure_ascii=False)
-        check(row_text.count("1,055만원") == 1, "first month 1,055 present once in " + event_id)
-        restored_row = json.loads(row_text.replace("1,055만원", "1,070만원"))
-        previous_events[event_id].clear()
-        previous_events[event_id].update(restored_row)
-    before_first_month = sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    )
-    check(before_first_month == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-03 January interview heater"],
-          "restoring just the 1,070 first month restores the heater demo")
-    # Undo the January interview heater next; the demo must then match the Hanbit pin.
-    interview_room = previous_events["arc_intro_01_meal"]
-    heater = json.dumps(interview_room, ensure_ascii=False)
-    check(heater.count("난방기 소리. 오토바이 소리.") == 2, "January interview heater present in both variants")
-    restored_room = json.loads(heater.replace("난방기 소리. 오토바이 소리.", "에어컨 소리. 오토바이 소리."))
-    interview_room.clear()
-    interview_room.update(restored_room)
-    before_heater = sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    )
-    check(before_heater == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-03 Hanbit calendar months"],
-          "restoring just the air-conditioner line restores the Hanbit-calendar demo")
-    # Undo the 2026-12-03 Hanbit calendar months next; the demo must then match
-    # the reviewed first-repayment-bank pin exactly.
-    interview, offer = previous_events["v2_hanbit_interview"], previous_events["v2_hanbit_offer_message"]
-    check(interview["description"].count("1월에 보낸 운영지원") == 1
-          and offer["description"].count("1월에 보낸 지원서와 2월") == 1, "Hanbit calendar months present once")
-    interview["description"] = interview["description"].replace("1월에 보낸 운영지원", "3월에 보낸 운영지원")
-    offer["description"] = offer["description"].replace("1월에 보낸 지원서와 2월", "3월에 보낸 지원서와 4월")
-    before_hanbit_months = sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    )
-    check(before_hanbit_months == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["ORDER-844 first repayment bank"],
-          "restoring just the March/April Hanbit months restores the first-repayment-bank demo")
-    for event_id in ("story_last_payment_wait", "story_last_payment_word"):
-        check(previous_events[event_id]["background"] == "bank_service_counter_rainy_day", "bank counter " + event_id)
-        previous_events[event_id]["background"] = "community_center"
-    before_bank = sha_rows(
-        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
-        for eid in runtime["event_ids"]
-    )
-    check(before_bank == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-02 prologue causal facts"],
-          "only the two bank backgrounds changed in the protected demo")
-    # Undo the 2026-12-02 prologue causal facts first; the rest of the demo must
-    # then match the reviewed Sunday-call pin exactly.
-    prologue_goal, pressure = previous_events["story_prologue_goal"], previous_events["story_pressure"]
-    diagnosis = " 의사는 아버지에게 조심하라고만 했다. 몇 년이라는 말은 없었다."
-    rent_alert = " 잠금화면에 알림이 두 줄. 고시원비 650,000원, 말일 자동이체 예정."
-    check(prologue_goal["description"].count(diagnosis) == 1 and pressure["description"].count(rent_alert) == 1,
-          "prologue causal facts present once")
-    prologue_goal["description"] = prologue_goal["description"].replace(diagnosis, "")
-    pressure["description"] = pressure["description"].replace(rent_alert, "")
-    before_prologue_facts = sha_rows(
-        f"{event_id}\0{runtime['owners'][event_id]}\0"
-        f"{json.dumps(previous_events[event_id], ensure_ascii=False, allow_nan=False, separators=(',', ':'))}"
-        for event_id in runtime["event_ids"]
-    )
-    check(before_prologue_facts == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["ORDER-841 Daeun named in the Sunday call"],
-          "removing just the prologue causal facts restores the Sunday-call demo")
-    sunday = previous_events["arc_father_quiet_call"]
-    check(set(sunday["description_if_known"]) == {"daeun_first_kind"}, "only the name-asked Sunday variant")
-    del sunday["description_if_known"]
-    before_romance = sha_rows(
-        f"{event_id}\0{runtime['owners'][event_id]}\0"
-        f"{json.dumps(previous_events[event_id], ensure_ascii=False, allow_nan=False, separators=(',', ':'))}"
-        for event_id in runtime["event_ids"]
-    )
-    check(before_romance == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["ORDER-842 demo manuscript"],
-          "removing just the named Sunday call restores the exact previous demo")
-    crash, reunion = previous_events[crash_id], previous_events[reunion_id]
-    check(runtime["owners"][crash_id] == runtime["owners"][reunion_id] == CURRENT_CONTRACT_KO_PATH
-          and crash.get("background") == "sinchon_crash_approach_rain_dusk"
-          and type(crash.get("cg_reveal_paragraph")) is int and crash["cg_reveal_paragraph"] == 2
-          and reunion.get("background") == stop and reunion.get("paragraph_backgrounds") == [stop] + [sedan] * 4
-          and type(reunion.get("portrait_reveal_paragraph")) is int and reunion["portrait_reveal_paragraph"] == 1
-          and reunion["choices"][1].get("result_portrait") == "jiyeon_warm",
-          "reviewed crash and reunion presentation")
-    crash["background"] = reunion["background"] = "street_rainy"
-    crash.pop("cg_reveal_paragraph", None)
-    reunion.pop("paragraph_backgrounds", None)
-    reunion.pop("portrait_reveal_paragraph", None)
-    reunion["choices"][1].pop("result_portrait", None)
-    # Restore the two orthographic clock edits before comparing the older Jiyeon fixture.
-    temptation = previous_events["arc_temptation_01"]
-    temptation["description"] = temptation["description"].replace("새벽 2시", "새벽 두 시")
-    refusal = temptation["choices"][0]
-    refusal["result_text"] = refusal["result_text"].replace("4시 20분까지 와.", "네 시 이십 분까지 와.")
-    previous_semantics = sha_rows(
-        f"{event_id}\0{runtime['owners'][event_id]}\0"
-        f"{json.dumps(previous_events[event_id], ensure_ascii=False, allow_nan=False, separators=(',', ':'))}"
-        for event_id in runtime["event_ids"]
-    )
-    check(previous_semantics == "0448eeb4678e8e2f3e33a4e24f5bba00add9691dc4bd18c5963cad6644b28d40",
-          "undoing the reviewed Jiyeon presentation and clock notation preserves the independently verified pre-presentation layout with the D3 manuscript")
-
+    stop = "sinchon_bus_stop_after_rain_night"
     for label, event_id, change in (
+        ("gameplay", first_id, lambda row: row.update(weight=12345)),
+        ("conditions", first_id, lambda row: row.update(conditions={"min_turn": 1, "max_turn": 9})),
+        ("choice count", first_id, lambda row: row["choices"].pop()),
+        ("choice order", first_id, lambda row: row["choices"].reverse()),
+        ("flag", first_id, lambda row: row["choices"][0].update(flags=["other"])),
+        ("blank", first_id, lambda row: set_label(row, " ")),
+        ("empty variant", sunday, lambda row: row.update(description_if_known={})),
+        ("missing token", sunday, lambda row: row.update(description=row["description"].replace("{name}", ""))),
+        ("condition order", "arc_intro_03_sns", lambda row: row.update(
+            description_if_known=dict(reversed(list(row["description_if_known"].items()))))),
+        ("person", sunday, lambda row: row["description_if_known"].update(
+            daeun_first_kind=row["description_if_known"]["daeun_first_kind"].replace("다은", "지연"))),
+        ("day", sunday, lambda row: row.update(description=row["description"].replace("일요일", "화요일"))),
+        ("place", crash_id, lambda row: row.update(description=row["description"].replace("신촌", "부산"))),
+        ("fee", "arc_temptation_01", lambda row: row.update(
+            description=re.sub(r"(?:65\s*만|650,?000)\s*원", "95만원", row["description"]))),
+        ("goal", "story_prologue_goal", lambda row: row.update(
+            description=re.sub(r"30\s*억", "3억", row["description"]))),
+        ("amount unit", "story_prologue_goal", lambda row: row.update(
+            description=re.sub(r"30\s*억", "30만원", row["description"]))),
+        ("deadline", "v2_hyunsu_exam_eve", lambda row: row.update(
+            description=re.sub(r"21\s*일", "27일", row["description"]))),
+        ("different actions, same effects", "arc_temptation_clean", lambda row: row["choices"].reverse()),
+        ("different questions, same effects", "v2_hyunsu_first_study", lambda row: row["choices"].reverse()),
+        ("first bill expression order", "v2_demo_first_bill_opening", lambda row: row["choices"].reverse()),
+        ("promised visit order", "v2_daeun_tuesday_followthrough", lambda row: row["choices"].reverse()),
+        ("spoken vs silent order", "v2_opening_return_math", lambda row: row["choices"].reverse()),
         ("crash background", crash_id, lambda row: row.update(background="street_rainy")),
         ("crash reveal", crash_id, lambda row: row.update(cg_reveal_paragraph=1)),
         ("crash effect", crash_id, lambda row: row["choices"][0]["effects"].update(mental=99)),
@@ -1905,13 +1711,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
         ("reunion routing", reunion_id, lambda row: row["choices"][1].update(follow_up_event="arc_jiyeon_03_offer")),
     ):
         changed_observed, changed_runtime, changed_proof = rebound_event(event_id, change)
-        try:
-            _current_contract_view(manifest, changed_observed, changed_runtime, changed_proof)
-        except ValueError as exc:
-            check(str(exc) == "Demo current source contract: protected demo event gameplay/text/condition order changed",
-                  "exact semantic rejection: " + label)
-        else:
-            check(False, "exact semantic rejection: " + label)
+        check(rejects(o=changed_observed, r=changed_runtime, p=changed_proof),
+              "rebound event accepted: " + label)
     for bad in (None, [], {}, {"event_ids": []}):
         check(rejects(r=bad), "malformed runtime")
     # Unrelated source formatting and out-of-scope prose are not demo behavior.

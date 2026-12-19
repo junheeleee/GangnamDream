@@ -1,0 +1,824 @@
+{
+  "arc_daeun_01_meet": {
+    "behavior_sha256": "c4067ea158e44f1d34a9e8285b16aa65a40f40e1f0547a9c9efd7078e274892f",
+    "quantities": {
+      "title": ["1+1"],
+      "description": ["24시간", "1+1"]
+    },
+    "required": {
+      "description": ["삼각김밥|삼각 김밥", "편의점"],
+      "choices::[0]::result_text": ["다은"],
+      "choices::[1]::result_text": ["삼각김밥|삼각 김밥"],
+      "choices::[0]::text": ["이름|성함"],
+      "choices::[1]::text": ["인사|감사|고맙"]
+    }
+  },
+  "arc_father_01_call": {
+    "behavior_sha256": "84d3b7bb8b841d4b747a3e3f6f14676ec02dc057f0dff2019a3aae43c0b5fe93",
+    "quantities": {
+      "description": ["6년"],
+      "description_unorthodox": ["6년"],
+      "description_if_known::opening_preplan_application_sent": ["6년"],
+      "choices::[0]::result_text": ["30초"],
+      "choices::[2]::text": ["23초"],
+      "choices::[2]::result_text": ["23초"]
+    },
+    "required": {
+      "description": ["아버지|아빠", "창원"],
+      "description_orthodox": ["아버지|아빠"],
+      "description_unorthodox": ["아버지|아빠"],
+      "description_low_mental": ["아버지|아빠"],
+      "description_if_known::opening_preplan_application_sent": ["아버지|아빠", "창원"],
+      "choices::[0]::text": ["아버지|아빠", "도요|드셨어|드셨|먹었|식사"],
+      "choices::[1]::text": ["아버지|아빠", "잘 될|잘될|잘할"],
+      "choices::[1]::result_text": ["아버지|아빠"],
+      "choices::[2]::text": ["끊|통화"]
+    }
+  },
+  "arc_father_quiet_call": {
+    "behavior_sha256": "f74760f19b9452fba7d1d04b2e77d7a67779ef98a177407c08b4e60bd1e1ba34",
+    "quantities": {
+      "description_memory_if_known::relationship_memory:father:father_call_ended_quickly": ["23초"]
+    },
+    "required": {
+      "title": ["일요일"],
+      "description": ["아버지|아빠", "창원", "일요일"],
+      "description_if_known::daeun_first_kind": ["다은", "아버지|아빠", "창원", "일요일", "삼각김밥|삼각 김밥"],
+      "description_memory_if_known::relationship_memory:father:father_wellbeing_returned": ["아버지|아빠"],
+      "choices::[0]::text": ["강남", "참|삼키|삼킨|못|접어|않|말려|말다"],
+      "choices::[1]::result_text": ["아버지|아빠", "주무|끊|종료|인사"],
+      "choices::[2]::text": ["아버지|아빠", "요즘|어때|어떠|안부"],
+      "choices::[2]::result_text": ["아버지|아빠"],
+      "choices::[1]::text": ["끊|종료|마친"]
+    }
+  },
+  "arc_intro_01_meal": {
+    "behavior_sha256": "3eee27f421099ad4da7f0bff49e21b7b45c9a63942c62be1d2e3bb80113b4528",
+    "quantities": {
+      "description": ["3층", "2년", "40대", "6년", "6년", "6년"],
+      "description_orthodox": ["3층", "6년"],
+      "description_unorthodox": ["3층", "6년"],
+      "description_if_known::opening_preplan_application_sent": ["3층", "2년", "40대", "6년", "6년", "6년"],
+      "choices::[0]::result_text": ["4일", "2000000원", "2층", "2000000원"],
+      "choices::[1]::result_text": ["4일", "2000000원", "2층", "2000000원"]
+    },
+    "required": {
+      "description": ["아버지|아빠", "마포", "미래산업기술", "난방|히터", "면접"],
+      "description_orthodox": ["마포"],
+      "description_unorthodox": ["마포", "미래산업기술"],
+      "description_if_known::opening_preplan_application_sent": ["아버지|아빠", "마포", "미래산업기술", "난방|히터"],
+      "choices::[0]::text": ["빚|채무"],
+      "choices::[1]::text": ["사업|창업"],
+      "choices::[1]::result_text": ["메모|기록|받아 적|적어"]
+    }
+  },
+  "arc_intro_03_sns": {
+    "behavior_sha256": "a63bd587747686e34adef6f7283f5be95ee3a866fe4e1cdbf94e984301a49ad0",
+    "quantities": {
+      "title": ["2시"],
+      "description": ["2시", "10년", "3", "650000원"],
+      "description_orthodox": ["2시"],
+      "description_unorthodox": ["2시"],
+      "description_long_gosiwon": ["2시"],
+      "description_if_known::kept_clean_hands": ["2시", "10년", "3", "2000000원", "650000원"],
+      "description_if_known::lent_account": ["2시", "10년", "3", "2000000원", "650000원"],
+      "choices::[1]::result_text": ["9%"]
+    },
+    "required": {
+      "description": ["고시원", "박민호", "이수현", "김정훈"],
+      "description_orthodox": ["고시원", "박민호", "이수현", "김정훈"],
+      "description_unorthodox": ["고시원"],
+      "description_long_gosiwon": ["박민호", "이수현", "김정훈"],
+      "description_if_known::kept_clean_hands": ["고시원", "박민호", "이수현", "김정훈"],
+      "description_if_known::lent_account": ["고시원", "박민호", "이수현", "김정훈"],
+      "choices::[0]::result_text": ["고시원"],
+      "choices::[0]::text": ["삭제|지우|지웠|지운"],
+      "choices::[1]::text": ["메모|기록"],
+      "choices::[2]::text": ["좋아요"]
+    }
+  },
+  "arc_intro_04_hyunsu": {
+    "behavior_sha256": "19fc510443ddc4caf22ea3588666aa6e61f953f013fa37b2cc55729e159f2349",
+    "quantities": {
+      "description": ["1시", "9급", "4년"],
+      "description_orthodox": ["1시", "9급", "4년"],
+      "description_unorthodox": ["1시", "9급", "4년", "220"],
+      "choices::[1]::text": ["5년"]
+    },
+    "required": {
+      "description": ["현수", "고시원"],
+      "description_orthodox": ["현수", "고시원"],
+      "description_unorthodox": ["현수", "고시원"],
+      "choices::[0]::result_text": ["현수"],
+      "choices::[1]::text": ["강남"],
+      "choices::[1]::result_text": ["현수"],
+      "choices::[0]::text": ["모르|찾는|찾고"]
+    }
+  },
+  "arc_jiyeon_01_crash": {
+    "behavior_sha256": "2b19e9e752042dbd7f28be20601181829bef3895b5a59d8064cbc2104b49de15",
+    "quantities": {
+      "description": ["30대"],
+      "description_orthodox": ["30대"],
+      "description_unorthodox": ["30대"],
+      "choices::[1]::result_text": ["50000원", "80000원"]
+    },
+    "required": {
+      "description": ["신촌", "자전거"],
+      "description_orthodox": ["신촌", "자전거"],
+      "description_unorthodox": ["신촌", "자전거"],
+      "choices::[0]::text": ["자전거", "괜찮|그냥|끌고"],
+      "choices::[0]::result_text": ["자전거"],
+      "choices::[1]::text": ["자전거", "수리|고치"],
+      "choices::[2]::text": ["운전|앞|조심"]
+    }
+  },
+  "arc_jiyeon_02_store": {
+    "behavior_sha256": "139585b1c924d4101e5f34053e8c52717cce905f7d93747ab3da828a90a97f19",
+    "quantities": {
+      "description_memory_if_known::bicycle_repaired_after_delay": ["80000원"],
+      "description_memory_if_known::bicycle_repaired_with_jiyeon_cash": ["80000원"]
+    },
+    "required": {
+      "description": ["지연", "신촌", "자전거", "버스", "정류장"],
+      "description_memory_if_known::bicycle_left_unrepaired": ["고시원", "자전거"],
+      "description_memory_if_known::bicycle_wheel_bent": ["자전거"],
+      "choices::[0]::result_text": ["지연", "자전거"],
+      "choices::[1]::result_text": ["지연"],
+      "choices::[0]::text": ["모른|외면|버스"],
+      "choices::[1]::text": ["연락|번호"]
+    }
+  },
+  "arc_sangchul_01_answer": {
+    "behavior_sha256": "a83b26bc371c07f6ed70184213e48ee8364092c8396b4a1b102092812e40aab3",
+    "quantities": {
+      "choices::[2]::result_text": ["30년"]
+    },
+    "required": {
+      "description": ["상철", "강남"],
+      "choices::[0]::text": ["아버지|아빠"],
+      "choices::[0]::result_text": ["상철", "창원"],
+      "choices::[1]::text": ["강남", "돈|부자"],
+      "choices::[1]::result_text": ["상철", "강남"],
+      "choices::[2]::result_text": ["상철"],
+      "choices::[2]::text": ["지는|지기|지지"]
+    }
+  },
+  "arc_sangchul_01_coffee": {
+    "behavior_sha256": "dee073542b73125851d57cd8e2afff47493ee5f47750c81772c8f450a1a3b251",
+    "required": {
+      "description": ["상철", "고시원"],
+      "choices::[0]::result_text": ["상철"]
+    }
+  },
+  "arc_sangchul_01_measure": {
+    "behavior_sha256": "ba465bdedf283c8cba68aac8960a479842b82a0277cff9849e292294e220b949",
+    "required": {
+      "description": ["상철", "계산기"],
+      "choices::[0]::result_text": ["상철"]
+    }
+  },
+  "arc_temptation_01": {
+    "behavior_sha256": "ca3189567debc2bccace76dcac7506371f203ccc5b84a77063d0ed57a39097a3",
+    "quantities": {
+      "description": ["2시", "650000원", "2000000원"],
+      "choices::[0]::result_text": ["4시", "20분", "04:20"],
+      "choices::[1]::result_text": ["2000000원"]
+    },
+    "required": {
+      "description": ["고시원", "월세|방세|고시원비", "자동이체|자동 이체", "통장|계좌", "체크카드|체크 카드"],
+      "choices::[0]::text": ["차단|막는"],
+      "choices::[1]::text": ["통장|카드|계좌"]
+    }
+  },
+  "arc_temptation_clean": {
+    "behavior_sha256": "714a531ec7b67fef6e04160a468220817ee73c3cd5b0f6ff36e091c8ca7d413e",
+    "quantities": {
+      "description": ["4시", "20분"]
+    },
+    "required": {
+      "choices::[0]::text": ["갈게|나갈|가겠|나가겠|할게|하겠"],
+      "choices::[1]::text": ["다른|쉬|못|안 가"],
+      "choices::[0]::result_text": ["첫차|대차|버스"],
+      "choices::[1]::result_text": ["월세|알람"]
+    }
+  },
+  "arc_temptation_fallout": {
+    "behavior_sha256": "ed6c376dfbaad006f61f80720369eb9aec1296d3118bc9b6099d2d898f05d905",
+    "quantities": {
+      "description": ["1500000원", "2000000원"],
+      "choices::[0]::text": ["1500000원"],
+      "choices::[0]::result_text": ["1500000원", "1500000원"],
+      "choices::[1]::result_text": ["3000000원"]
+    },
+    "required": {
+      "choices::[0]::text": ["반환|돌려"],
+      "choices::[1]::text": ["거절|거부|넘긴"]
+    }
+  },
+  "cafe_00": {
+    "behavior_sha256": "7b916efc98b480d80b88c8e55e197f29712bb3af3303204bdff7d893f8a7d291",
+    "quantities": {
+      "description": ["6500원", "5천"]
+    },
+    "required": {
+      "title": ["강남"],
+      "description": ["강남"],
+      "choices::[0]::text": ["듣|들어|엿들"],
+      "choices::[1]::text": ["이력서"],
+      "choices::[2]::text": ["나간|나온|떠나|뜬다"],
+      "choices::[2]::result_text": ["나섰|일어|카페 문|나왔|문을"]
+    }
+  },
+  "cafe_bluff_01": {
+    "behavior_sha256": "3ff6dc4a6b3e921bb2a7ec61ce89844e6d2bec909027861072910a7866acfafa",
+    "quantities": {
+      "description": ["5억", "3억", "5천", "1억"],
+      "choices::[0]::result_text": ["2억"]
+    },
+    "required": {
+      "description": ["매매|매입", "전세", "대출"],
+      "choices::[0]::text": ["숫자|우기|우긴|아는 척|둘러"],
+      "choices::[1]::text": ["모릅|모른|몰라|죄송|인정"]
+    }
+  },
+  "cafe_bluff_caught": {
+    "behavior_sha256": "524fe04bc1c279e8e1950c1ef6b1d4dafc0cab99aba52b4c297755d13a1e2e17",
+    "quantities": {
+      "description": ["2억", "5억", "3억", "5천", "1억", "5천"],
+      "choices::[0]::result_text": ["5억"]
+    }
+  },
+  "cafe_bluff_recover": {
+    "behavior_sha256": "1ae73c2d658f916d99b1e6bf8ebf8ac351c9cd15765cdb2671d584bb7daaaf92"
+  },
+  "cafe_caught_honest": {
+    "behavior_sha256": "d4959f4b8d42db30c4db0d8087a64db37a6686bbe040817fe6a4308ebfc11c8c"
+  },
+  "cafe_humble": {
+    "behavior_sha256": "82318db0ab51f3473bc5962382a6232e00d25d80f660728dd4360af053a0675a",
+    "quantities": {
+      "description": ["50000000원", "10분"],
+      "choices::[0]::result_text": ["10분", "30분"]
+    },
+    "required": {
+      "description": ["강남"]
+    }
+  },
+  "cafe_listen_01": {
+    "behavior_sha256": "1b243dbdc6ad345deca39f2755dd3c5251f2085dc1245a401fa7a71d46e84161",
+    "required": {
+      "description": ["폴더|서류철", "분양"],
+      "choices::[0]::text": ["폴더|서류|펼쳐"],
+      "choices::[1]::text": ["말을|묻|물어|대화"],
+      "choices::[2]::text": ["커피|모른|못 본"],
+      "choices::[0]::result_text": ["분양|평형|연락처|도장"]
+    }
+  },
+  "cafe_mind_01": {
+    "behavior_sha256": "58f5f948f1c7ea27ab127b879cfda65d4b244478db9eec115031192f431925d6",
+    "quantities": {
+      "description": ["6년"]
+    },
+    "required": {
+      "choices::[0]::text": ["인사|고맙|감사"],
+      "choices::[1]::text": ["자리|나온|나간"],
+      "choices::[1]::result_text": ["일어|돌아|나왔|나섰"]
+    }
+  },
+  "cafe_peek_01": {
+    "behavior_sha256": "72beca5ca542455780a468fdb3e07bfcd799dc79e3d09e106214052a4e7ee01c",
+    "quantities": {
+      "description": ["010"]
+    },
+    "required": {
+      "description": ["김 부장|김부장", "폴더|서류철", "분양"],
+      "choices::[0]::text": ["죄송|사과|미안"],
+      "choices::[1]::text": ["모른|시선|외면"]
+    }
+  },
+  "cafe_talk_01": {
+    "behavior_sha256": "5c1bc3d8f8839076199b273457b1bbc4b08ec249a4f377888d6008e7fe7068d4",
+    "required": {
+      "description": ["아메리카노|커피"],
+      "choices::[0]::text": ["무직|직장이 없|일자리|취업|백수"],
+      "choices::[1]::text": ["일|이쪽|업계"]
+    }
+  },
+  "chapter_card_33": {
+    "behavior_sha256": "953496094a3cfa2cbc2a70d3fa6da1bb4c455401de033fffb171859142c6e756",
+    "quantities": {
+      "title": ["1"],
+      "choices::[0]::result_text": ["2026년"]
+    }
+  },
+  "story_arrival": {
+    "behavior_sha256": "2aae27bcfd67558f5842cd6ba2db6f42a5b316e931afad9385c9389e772b12b1",
+    "quantities": {
+      "title": ["2026년", "1월"]
+    },
+    "required": {
+      "description": ["신촌", "고시원", "서른셋|서른세", "상환|갚", "여섯 해|육 년|여섯 년"],
+      "choices::[0]::result_text": ["창원"]
+    }
+  },
+  "story_flashforward": {
+    "behavior_sha256": "cd8c30f9893480c93dbbf79b78c79e5670acda39e37d1898dca2df59943233d4",
+    "quantities": {
+      "title": ["2031년"]
+    },
+    "required": {
+      "description": ["강남"]
+    }
+  },
+  "story_knee_choice": {
+    "behavior_sha256": "1063d1244d73dfc8e8986e9af6f6ba81fbcf3f16822cc0c65adc02d2473c0d56",
+    "required": {
+      "description": ["아버지|아빠"],
+      "choices::[0]::text": ["아버지|아빠", "일으|부축"],
+      "choices::[0]::result_text": ["아버지|아빠"],
+      "choices::[1]::text": ["문|남는|남아"],
+      "choices::[2]::text": ["현관|돌아"],
+      "choices::[2]::result_text": ["계단|아래층|방화문"]
+    }
+  },
+  "story_knee_door": {
+    "behavior_sha256": "51494b0a54fa6669c2523203b1b9745edbcad01d788d1cae0d80e0c31244d5c0",
+    "required": {
+      "description": ["아버지|아빠", "창원"],
+      "choices::[0]::result_text": ["아버지|아빠"]
+    }
+  },
+  "story_knee_witness": {
+    "behavior_sha256": "7ef763b9461d08376a0dce9277995d219ef0f0be098ac9528a605aea51a54ef1",
+    "required": {
+      "description": ["아버지|아빠", "무릎", "보증"],
+      "choices::[0]::text": ["아버지|아빠"],
+      "choices::[0]::result_text": ["아버지|아빠"]
+    }
+  },
+  "story_last_payment_exit": {
+    "behavior_sha256": "5148ce5c6140c6de54349ea62d5dd3bc25257a7fd1877916f8f7bae56df2b4e3",
+    "required": {
+      "description": ["아버지|아빠"]
+    }
+  },
+  "story_last_payment_wait": {
+    "behavior_sha256": "4d2e4022da76a82687de10b4d71c4bae1584b9da26f1d18967d0f9be60c1fc5d",
+    "quantities": {
+      "title": ["147"],
+      "description": ["146", "147번", "500000원"],
+      "choices::[0]::result_text": ["147번", "4번"]
+    }
+  },
+  "story_last_payment_word": {
+    "behavior_sha256": "9c0e9895c9ddf9ee0b141701b47316e65012cd1d459ebc2b337bb08e7817e7e3",
+    "required": {
+      "choices::[0]::text": ["숙|서류"],
+      "choices::[1]::text": ["지나치|심하|말씀"],
+      "choices::[2]::text": ["웃|미소"],
+      "choices::[0]::result_text": ["확인서|주머니|서류"]
+    }
+  },
+  "story_prologue_dad": {
+    "behavior_sha256": "8044e863245f65506656b1b5f212924bcef1ad9b9c754a0b34716b82d75cb629",
+    "required": {
+      "description": ["아버지|아빠"],
+      "choices::[0]::text": ["아버지|아빠", "끼니|식사|밥"],
+      "choices::[0]::result_text": ["아버지|아빠", "끼니|밥|거르|식사|미안"],
+      "choices::[1]::result_text": ["아버지|아빠"],
+      "choices::[1]::text": ["나중|바빠|끊"]
+    }
+  },
+  "story_prologue_goal": {
+    "behavior_sha256": "7a808f7f2c163b05970349a5f36969aeb40761c06acedec14532f958a1dc2bb2",
+    "quantities": {
+      "description": ["5년", "30억"]
+    },
+    "required": {
+      "description": ["아버지|아빠", "강남", "고시원", "수첩|공책", "제일 싼|가장 싼|제일 저렴|가장 저렴|최저가", "새 수첩|새로|새 공책|새것", "의사", "조심|주의", "없었|않았|없다|않는"],
+      "choices::[0]::text": ["아버지|아빠", "집"],
+      "choices::[0]::result_text": ["아버지|아빠"],
+      "choices::[1]::text": ["이름"],
+      "choices::[2]::text": ["무릎"],
+      "choices::[2]::result_text": ["무릎"]
+    }
+  },
+  "story_prologue_meal": {
+    "behavior_sha256": "de07106cfb38b0181c101712b71fd97014003869090e1477921f1fc194353013",
+    "quantities": {
+      "description": ["1200원"]
+    },
+    "required": {
+      "choices::[0]::text": ["삼각김밥|삼각 김밥", "산다|구매|계산"],
+      "choices::[1]::text": ["돌려|내려|놓는"],
+      "choices::[1]::result_text": ["빈손|사지 않|놓고|돌려"]
+    }
+  },
+  "v2_city_service_work_sample_message": {
+    "behavior_sha256": "755a3b3136eb8dcef6e3f6c7372333f2f6bced81c8d1845ebf9d720019a22384",
+    "quantities": {
+      "description": ["6월", "17일", "6월", "26일", "18:00", "1층", "2개"],
+      "choices::[0]::result_text": ["6월", "26일", "18:00"]
+    },
+    "required": {
+      "title": ["도시시설운영단"],
+      "description": ["도시시설운영단", "수요일", "금요일"],
+      "choices::[0]::result_text": ["금요일"]
+    }
+  },
+  "v2_convenience_trial_shift": {
+    "behavior_sha256": "bc0611d677f4788a345942b7c6f2aed7dc801ed22034fcd7bfe2d55dae4033e4",
+    "quantities": {
+      "description": ["4시"]
+    }
+  },
+  "v2_daeun_return_after_distance": {
+    "behavior_sha256": "a85029a268ebd2f60d8aab55cb7accda26ef290ddc23e8286652396174996395",
+    "quantities": {
+      "description": ["1+1"],
+      "choices::[1]::text": ["1+1"]
+    },
+    "required": {
+      "description": ["삼각김밥|삼각 김밥"],
+      "choices::[0]::result_text": ["다은"],
+      "choices::[1]::result_text": ["다은", "성함|이름이|영수증"]
+    }
+  },
+  "v2_daeun_return_named": {
+    "behavior_sha256": "c8901f470b093eacec00cc41f10f682e56f8cad05789a4ca2e2d6f10f69db5d5",
+    "quantities": {
+      "choices::[1]::text": ["1+1"]
+    },
+    "required": {
+      "description": ["다은"],
+      "choices::[0]::text": ["다은"],
+      "choices::[0]::result_text": ["다은"],
+      "choices::[1]::result_text": ["다은"]
+    }
+  },
+  "v2_daeun_small_commitment": {
+    "behavior_sha256": "3a69742ece60608a038f958d673616ed60fb823d5161d79b6efb2361aecf2f15",
+    "required": {
+      "title": ["화요일"],
+      "description": ["다은"],
+      "choices::[0]::text": ["화요일"],
+      "choices::[0]::result_text": ["다은", "화요일"],
+      "choices::[1]::text": ["다은"],
+      "choices::[1]::result_text": ["다은"]
+    }
+  },
+  "v2_daeun_third_greeting": {
+    "behavior_sha256": "adc528be8d31fda3e00f51da20ba82b92d6c529a13314f64fb9ff8c5bf19667a",
+    "required": {
+      "description": ["다은"],
+      "choices::[0]::text": ["다은"],
+      "choices::[0]::result_text": ["다은"],
+      "choices::[1]::result_text": ["다은"]
+    }
+  },
+  "v2_daeun_tuesday_followthrough": {
+    "behavior_sha256": "0d94075bec5f4e2c1cbad665fba9ad4ef662845e1e8e5bd5fe175e69cbda8413",
+    "quantities": {
+      "description": ["6월", "2일", "1시"]
+    },
+    "required": {
+      "title": ["화요일"],
+      "description": ["다은", "화요일"],
+      "choices::[0]::text": ["다은"],
+      "choices::[0]::result_text": ["다은", "입고|물량|계산대"],
+      "choices::[1]::result_text": ["다은", "바빴|바쁜|바쁘|한숨"],
+      "choices::[1]::text": ["제|내|저부터"]
+    }
+  },
+  "v2_demo_first_bill": {
+    "behavior_sha256": "6b3dbab647bc8b33757db90c2ed4b197950498450b107f9910f1d0eac8f858be",
+    "quantities": {
+      "choices::[1]::result_text": ["17:59", "15분", "7시"],
+      "choices::[2]::result_text": ["17:59"],
+      "choices::[4]::result_text": ["10시"],
+      "choices::[5]::result_text": ["4월", "9시"],
+      "choices::[6]::result_text": ["18:30", "280000원"]
+    },
+    "required": {
+      "choices::[0]::text": ["아버지|아빠"],
+      "choices::[0]::result_text": ["아버지|아빠", "창원", "월요일"],
+      "choices::[1]::text": ["한빛유통"],
+      "choices::[1]::result_text": ["월요일"],
+      "choices::[2]::text": ["도시시설운영단"],
+      "choices::[3]::text": ["다은"],
+      "choices::[3]::result_text": ["다은", "삼각김밥|삼각 김밥"],
+      "choices::[4]::text": ["재혁"],
+      "choices::[4]::result_text": ["재혁"],
+      "choices::[5]::text": ["상철"],
+      "choices::[5]::result_text": ["상철", "강남"],
+      "choices::[7]::text": ["알람|침대|잠|눕|누워"]
+    }
+  },
+  "v2_demo_first_bill_ledger": {
+    "behavior_sha256": "ece3aceccdc6c31c50d9ecee880876bd304defb891ad2adc16b836dda06f1e87",
+    "quantities": {
+      "description_memory_if_known::m3_ledger_reasons_named": ["3월"],
+      "description_memory_if_known::m3_ledger_totals_only": ["3월"],
+      "choices::[0]::result_text": ["6월", "29일", "3000000000원"]
+    },
+    "required": {
+      "choices::[0]::result_text": ["강남", "월요일"]
+    }
+  },
+  "v2_demo_first_bill_opening": {
+    "behavior_sha256": "64aac695000c047cade5e5b5a66dd1384eb2dd27216c91e87754e6280c577cac",
+    "quantities": {
+      "description": ["6월", "26일", "17:52"],
+      "description_memory_if_known::relationship_memory:father:father_health_warning_postponed": ["6월", "1일"],
+      "choices::[0]::result_text": ["17:53"]
+    },
+    "required": {
+      "description": ["금요일"],
+      "description_memory_if_known::relationship_memory:father:father_health_warning_postponed": ["아버지|아빠"],
+      "choices::[0]::text": ["아버지|아빠", "문자|메시지"],
+      "choices::[0]::result_text": ["아버지|아빠", "문자|메시지"],
+      "choices::[1]::text": ["고정비|지출"],
+      "choices::[2]::text": ["손목|허리|몸"],
+      "choices::[1]::result_text": ["고정비|월세"],
+      "choices::[2]::result_text": ["손목|허리"]
+    }
+  },
+  "v2_dirty_recruiter_week24": {
+    "behavior_sha256": "97933c4d7ac56111a185c12a4b4fbc750cb944096a48076165ec9934e5bc6d85",
+    "quantities": {
+      "description": ["6월", "24일", "2월"],
+      "choices::[1]::result_text": ["2월"]
+    },
+    "required": {
+      "description": ["수요일"],
+      "choices::[0]::text": ["차단|막는"]
+    }
+  },
+  "v2_dirty_trace_initial_call": {
+    "behavior_sha256": "61fce76ea934314f310bd43a10b6570f6f1fc53a2c3c2123c67a5148285b326c",
+    "quantities": {
+      "description": ["6월", "24일", "500000원"],
+      "choices::[0]::result_text": ["1500000원"]
+    },
+    "required": {
+      "description": ["수요일"],
+      "choices::[1]::text": ["서면|사건번호|사건 번호|문서"]
+    }
+  },
+  "v2_dodam_result_message": {
+    "behavior_sha256": "67da6f22421bc8ec6842223c3977f3df023c61d1928f81196d82196553961767",
+    "quantities": {
+      "description": ["6월", "4월"],
+      "choices::[0]::result_text": ["4월"]
+    },
+    "required": {
+      "title": ["도담고객센터"],
+      "description": ["도담고객센터"]
+    }
+  },
+  "v2_empty_sunday": {
+    "behavior_sha256": "85a372936ff8bd98e9ed2c519fc8260e481d05bb64e3576f8448a7b86d577d60",
+    "required": {
+      "title": ["일요일"],
+      "choices::[0]::result_text": ["월요일", "일요일"]
+    }
+  },
+  "v2_father_health_signal": {
+    "behavior_sha256": "51dce062fdc9e81660cdb0ddde137b3198d114b3ba6b4650b9b23d56d0003731",
+    "quantities": {
+      "description": ["6월", "1일", "11분"]
+    },
+    "required": {
+      "description": ["아버지|아빠", "창원", "월요일"],
+      "description_memory_if_known::relationship_memory:father:father_gangnam_words_held_back": ["강남"],
+      "choices::[0]::result_text": ["아버지|아빠"],
+      "choices::[1]::result_text": ["아버지|아빠"],
+      "choices::[2]::result_text": ["아버지|아빠", "달력|일정|수첩"],
+      "choices::[0]::text": ["병원|최씨|최 씨"],
+      "choices::[1]::text": ["전화|통화|다시 걸"]
+    }
+  },
+  "v2_gangnam_receipt_walk": {
+    "behavior_sha256": "baa2620d00fef941b2cb25fb037fcfa44f473bb8840f29143832fe24b7e609a1",
+    "quantities": {
+      "description": ["9000원", "9000원"],
+      "choices::[0]::text": ["9000원"],
+      "choices::[0]::result_text": ["9000원", "10분"],
+      "choices::[1]::result_text": ["9000원", "9000원"]
+    },
+    "required": {
+      "title": ["강남"],
+      "description": ["강남"],
+      "choices::[0]::result_text": ["강남"],
+      "choices::[2]::text": ["고정비|지출|생활비"]
+    }
+  },
+  "v2_hanbit_interview": {
+    "behavior_sha256": "5f6c636f7a4fa63f476384d37ab0cbf7bfa79c63afe25672902eeb579dc0274a",
+    "quantities": {
+      "title": ["1차"],
+      "description": ["2시", "2층", "1월", "184개", "179개"]
+    },
+    "required": {
+      "title": ["한빛유통"],
+      "description": ["한빛유통", "목요일"],
+      "choices::[0]::text": ["입고|출고|기록|시간순"],
+      "choices::[1]::result_text": ["현장|담당자|세겠|실사"]
+    }
+  },
+  "v2_hanbit_offer_message": {
+    "behavior_sha256": "03ddd56fcbeed05b2026745e1c119367441f7402e5774448fe54ad573613bf40",
+    "quantities": {
+      "description": ["1차", "18:00", "1월", "2월"],
+      "choices::[0]::result_text": ["1680000원", "2240000원"]
+    },
+    "required": {
+      "title": ["한빛유통"],
+      "description": ["한빛유통", "월요일", "화요일", "계약직", "지원서", "면접"],
+      "choices::[0]::text": ["월요일"],
+      "choices::[0]::result_text": ["한빛유통", "월요일"]
+    }
+  },
+  "v2_hyunsu_exam_eve": {
+    "behavior_sha256": "1a2bd95013aaf417197edea0ac66c10d28762a5a48dfd299d971d4c42b591f2c",
+    "quantities": {
+      "description": ["6월", "21일", "10시", "9시"]
+    },
+    "required": {
+      "description": ["현수", "토요일", "일요일"],
+      "choices::[0]::result_text": ["현수"],
+      "choices::[1]::result_text": ["현수"],
+      "choices::[0]::text": ["문제|같이|함께"]
+    }
+  },
+  "v2_hyunsu_exam_morning_echo": {
+    "behavior_sha256": "fa6ef4e2f88cacb6264e4f2fc18711f51d4a3a8f7ec7bfe0b5087818bf72f926",
+    "quantities": {
+      "description": ["6월", "27일", "9시"]
+    },
+    "required": {
+      "description": ["현수", "토요일"]
+    }
+  },
+  "v2_hyunsu_first_study": {
+    "behavior_sha256": "3e20e6527a3cc463fe81a77a396c514e87c271b717b442b306800d75255881d1",
+    "quantities": {
+      "description": ["8시"]
+    },
+    "required": {
+      "description": ["현수"],
+      "choices::[0]::result_text": ["현수", "공백|경력"],
+      "choices::[1]::text": ["현수", "문제집|문제"],
+      "choices::[1]::result_text": ["현수", "타이머|알람"],
+      "choices::[0]::text": ["이력서"]
+    }
+  },
+  "v2_hyunsu_player_reachout": {
+    "behavior_sha256": "345c3ea11f18a9a03868378675cfc11a676b516a7668d49e9dd5c6994d1cf96e",
+    "quantities": {
+      "description": ["11시", "3분"],
+      "description_memory_if_known::relationship_memory:hyunsu:hyunsu_declared_dream": ["5년"],
+      "choices::[0]::result_text": ["8시", "8시"]
+    },
+    "required": {
+      "description": ["현수", "고시원"],
+      "description_memory_if_known::relationship_memory:hyunsu:hyunsu_declared_dream": ["강남"],
+      "choices::[0]::result_text": ["현수"]
+    }
+  },
+  "v2_hyunsu_study_followup": {
+    "behavior_sha256": "a422e8b34e21add824ba59a3ac87b46a46129c258219a074f47cdedd3bb94fd8",
+    "quantities": {
+      "choices::[0]::result_text": ["6월", "27일", "9시"],
+      "choices::[1]::result_text": ["40분", "6월", "27일", "9시"]
+    },
+    "required": {
+      "description": ["현수"],
+      "description_memory_if_known::relationship_memory:hyunsu:hyunsu_problem_set_shared": ["현수"],
+      "description_memory_if_known::relationship_memory:hyunsu:hyunsu_resume_shared": ["현수"],
+      "choices::[0]::result_text": ["현수", "토요일"],
+      "choices::[1]::result_text": ["현수", "토요일"],
+      "choices::[0]::text": ["한 시간|한시간"]
+    }
+  },
+  "v2_inventory_count_nights": {
+    "behavior_sha256": "4c10bba6b5e10d9e8f8fd1c439209d4d4f7cb6a402c0201ee8d1a03f8d985d33",
+    "quantities": {
+      "description_memory_if_known::activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": ["12개", "11개"],
+      "description_memory_if_known::activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": ["12개", "11개"],
+      "choices::[0]::result_text": ["360000원"]
+    }
+  },
+  "v2_jaehyuk_message": {
+    "behavior_sha256": "311cb0874a6669fce47e4505870bd4d34ea1189382860197edd051ec5dbdb3ba",
+    "quantities": {
+      "title": ["10년"]
+    },
+    "required": {
+      "description": ["재혁"],
+      "choices::[0]::result_text": ["재혁"],
+      "choices::[1]::result_text": ["재혁"],
+      "choices::[1]::text": ["무슨|갑자기|왜|웬일"]
+    }
+  },
+  "v2_jaehyuk_plain_reunion_echo": {
+    "behavior_sha256": "1276c49cabcb182b10535c4ff89576541ba2b06bd5d99de9468914d1a39df9f6",
+    "required": {
+      "description": ["재혁", "토요일"],
+      "choices::[0]::result_text": ["재혁", "타이머|사진|찍"],
+      "choices::[1]::result_text": ["재혁"],
+      "choices::[0]::text": ["사진|찍"]
+    }
+  },
+  "v2_jiyeon_second_crossing": {
+    "behavior_sha256": "b4b7c91f97c4111a3abda0ff5616a780a8a151ac4a369dd324627ebe4b1f33b4",
+    "required": {
+      "description": ["지연"],
+      "choices::[0]::result_text": ["지연", "카페|커피"],
+      "choices::[1]::result_text": ["지연"],
+      "choices::[2]::result_text": ["지연"],
+      "choices::[0]::text": ["한 잔|한잔|커피|차나|카페"],
+      "choices::[1]::text": ["걸으|걷|산책|걸어"]
+    }
+  },
+  "v2_logistics_class_session": {
+    "behavior_sha256": "b8980531dc8a4b409bc6657ecacd6d2256c905e68c2935582acfe3bab89a1dc5"
+  },
+  "v2_m3_room_ledger_anchor": {
+    "behavior_sha256": "ff67e2ba2edf13605a21b4646297cb4800f8ec05d3fdb3780a28beaf01731b40",
+    "quantities": {
+      "description": ["3월"]
+    },
+    "required": {
+      "choices::[0]::text": ["이유|왜|까닭|사유"],
+      "choices::[1]::result_text": ["비워|비어|빈칸|공란|적지 않"]
+    }
+  },
+  "v2_m4_housing_consultation_anchor": {
+    "behavior_sha256": "2b377bff6ef34110d99cbca646e1d1a1ba7f513a9f064099a21d811fd17316e4",
+    "quantities": {
+      "description": ["4월", "4"]
+    },
+    "required": {
+      "choices::[0]::text": ["돈|여윳|비상금|자금"],
+      "choices::[1]::text": ["혼자|문을|독립"],
+      "choices::[1]::result_text": ["혼자|문을|독립"]
+    }
+  },
+  "v2_mirae_result_message": {
+    "behavior_sha256": "5d063181f74dc734a1d9ee64d9a18e9746396c0a74b96ff734f2b3a647fee028",
+    "required": {
+      "title": ["미래산업기술"],
+      "description": ["미래산업기술"],
+      "choices::[0]::result_text": ["미래산업기술"]
+    }
+  },
+  "v2_moving_crew_days": {
+    "behavior_sha256": "1355c0895feacad51b4203c0ced9c3ac712d4e8d70e2fbdd788208e1b24fe5e2"
+  },
+  "v2_opening_return_math": {
+    "behavior_sha256": "e4e47be6a56c8b9ddad7f8297f09a34e4b5dd86c1299b3052c8071e1e5e2ba4d",
+    "quantities": {
+      "title": ["125년"],
+      "description": ["5년", "30억", "3000000000원", "2000000원", "1500개월", "1500개월", "12", "125년", "5년", "9:12", "125년"],
+      "choices::[0]::text": ["125년"],
+      "choices::[0]::result_text": ["5년", "30억"],
+      "choices::[1]::result_text": ["0", "5년", "30억"]
+    },
+    "required": {
+      "description": ["아버지|아빠", "고시원"],
+      "choices::[0]::text": ["소리|읽"],
+      "choices::[1]::text": ["말없이|다시|확인"],
+      "choices::[0]::result_text": ["백이십오|목소리|옆방"],
+      "choices::[1]::result_text": ["나눗셈|나누|나눠|계산"]
+    }
+  },
+  "v2_sangchul_demo_echo": {
+    "behavior_sha256": "3e80cd2bc7cfac0e5757eacd9f48285f765af5b36ad4607db5438c4f73803963",
+    "required": {
+      "description": ["상철"],
+      "choices::[0]::result_text": ["상철"],
+      "choices::[1]::result_text": ["상철", "월세|교통비|식비"],
+      "choices::[1]::text": ["기록|적어|써 보|지출"]
+    }
+  },
+  "v2_sangchul_housing_lead": {
+    "behavior_sha256": "649287078e788b759e86967219381c96311bd7f8f4439d791e6d6ce0289835b8",
+    "quantities": {
+      "description": ["4월"]
+    },
+    "required": {
+      "description": ["신촌", "고시원", "보증금", "천에|천만", "월 오십오|월세 오십오", "관리비", "별도|따로"],
+      "choices::[1]::result_text": ["상철"],
+      "choices::[1]::text": ["커피"]
+    }
+  },
+  "v2_seorin_result_message": {
+    "behavior_sha256": "14e98180a0bc3885dee4fb28dc82134de470e105c4f88a4526f8863be833a87d",
+    "required": {
+      "title": ["서린물산"],
+      "description": ["서린물산"]
+    }
+  }
+}
