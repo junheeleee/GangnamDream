@@ -1134,3 +1134,9 @@
 
 - [x] [첫해와 연말 검사](https://github.com/junheeleee/GangnamDream/actions/runs/50531600963) 두 작업 통과. 12경로 240주 자동 비교에 24분 16초가 걸렸다.
 - [~] 착수 — 만지는 파일: content/meta/story_schedule.json, systems/StoryScheduler.gd, scenes/MainGame.gd, tools/{story_schedule.py,arc_flow_sim.py,event_graph.py,StoryScheduleCheck.gd,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 본편과 이전 방식의 경마장 단골 등장 조건, 상철과의 커피 약속 순서를 옮긴다. 13주 카페 후속 처리와 미리보기, 옛 저장과 240주 진행을 대조한다.
+
+- [x] `0d6cd59cb`. 경마장에 다녀온 사람은 본편 24~45주와 64주 이후에 단골을 만날 수 있다. 64주부터는 편의점에 다시 들렀고 경마에 관심을 보였다면 돈이 없어도 만난다. 다른 사람과 처음 만난 뒤 5주 간격과 기존 만남 기록을 지켰다. 이전 방식은 12주부터 경마에 관심을 보였고 현금이 100만 원 이상일 때만 해당한다. 28주부터 상철의 커피 약속을 강남 방문 후속보다 먼저 확인한다. 일정표 30묶음 87행에 82개 장면이 있다. `_next_arc_id`는 1,042줄에서 1,027줄로 줄었다.
+- [x] 연말 장면 선택을 건너뛴 경우와 복구를 기다리는 경우를 나눠 각 24,192회씩 이관 전후로 대조했다. 총 48,384회에서 장면·표시·자동 연결이 같았다. 카페 후속이 없어 확인 표시가 새로 남은 6,712회 모두 13주 이후 실제 진행 중이었다. 별도 조건 27,346건과 변조 52건, 영향 검사 121개도 통과했다.
+- [x] 12경로의 2,880주에서 장면 2,834회와 선택 2,774회, 빈 주와 결말이 모두 기존 기준과 같았다. 상철의 커피 약속은 28주 11판과 29주 1판, 단골은 29주 2판과 64주 5판에서 나왔다. 기준은 갱신하지 않았다.
+- [x] 기존 저장 30개와 이관 전 코드로 두 경로에서 만든 추가 저장 4개를 복구했다. 두 장면을 저장한 `gamble_small_job`과 `diligent_s01`의 각 선택을 같은 기본 경로로 다시 진행해 후속 장면 24개가 일치했다. 근거는 `build/schedule731/batch14`의 `live_before`, `live_post`, `before`, `post`, `negative.log`, `cross`, `plays.log`, `visit/slots`, `return/slots`, `extra.log`, `forks.log`, `green/impact.log`에 있다.
+- [~] 원격 CI 통과 뒤 35주 연락, 25~43주 원룸 방문, 45주 약속의 순서를 확인한다. 그 주에 이미 결정을 내렸을 때와 함께 사는 경우를 구분한다.
