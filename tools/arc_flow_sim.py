@@ -33,7 +33,6 @@ VERBOSE = "--verbose" in sys.argv
 BRIDGE_EVENTS = {
     "arc_paycheck_reality",
     "arc_office_routine",
-    "arc_night_routine",
 }
 
 # ── ground truth: event -> 본문/설정 가능한 플래그 ────────────────────────
@@ -806,11 +805,6 @@ def evalconds(conds, S):
         c = r.strip().rstrip(':')
         c = c.replace("LIVING.EVENINGS.ready(", "relationship_ready(")
         c = re.sub(r'MetaProgression\.meta\.get\([^)]*\)', 'False', c)
-        # The two representative 240-week traces model the legacy director,
-        # not a Core Loop V2 save. V2's receipt-backed Week-27 result has its
-        # own runtime gate; here the memory helper must remain false so the
-        # canonical legacy Week-25 failure branch stays in the simulated graph.
-        c = re.sub(r'\bv2_hyunsu_receipt_known\b', 'False', c)
         # These legacy traces never started a FullStoryFlow campaign.
         c = c.replace('FULL_STORY_FLOW.is_full_run()', 'False')
         c = c.replace("false", "False").replace("true", "True")
@@ -2540,13 +2534,20 @@ if job_invest_followups != {"arc_hyunsu_night_talk"}:
 else:
     print("  ✓ 현수 야간 거울=20주 직장-투자 선택의 직접 후속")
 for event_id, minimum_week in HYUNSU_TEMPORAL_GATES.items():
-    event_conditions = [
-        " ".join(conditions)
-        for trigger_id, conditions in triggers
-        if trigger_id == event_id
-    ]
-    gate_pattern = re.compile(rf"\bt\s*>=\s*{minimum_week}\b")
-    if not event_conditions or not any(gate_pattern.search(row) for row in event_conditions):
+    # The full campaign can reserve a later exam week than the legacy
+    # fallback. A later valid row must not hide an earlier invalid one.
+    entry_weeks = []
+    for trigger_id, conditions in triggers:
+        if trigger_id != event_id:
+            continue
+        for condition in conditions:
+            if isinstance(condition, tuple):
+                slot, target = condition
+                entry_weeks.extend(row["weeks"][0] for row in slots[slot]
+                                   if target in story_schedule.targets([row]))
+            else:
+                entry_weeks.extend(map(int, re.findall(r"\bt\s*>=\s*(\d+)\b", condition)))
+    if not entry_weeks or min(entry_weeks) != minimum_week:
         fail += 1
         print(
             f"  ✗ 현수 시간 간격 회귀: {event_id}에 t>={minimum_week} 게이트가 없음"

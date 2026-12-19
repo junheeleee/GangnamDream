@@ -8899,15 +8899,10 @@ func _next_arc_id(
 		var recruitment := HANBIT.scheduled_event(t, f)
 		if not recruitment.is_empty() and not f.get(HANBIT.RECEIPT[recruitment], false):
 			return recruitment
-		# The exam and result have dates. A shop visit can take a later free evening.
-		if t >= 26 and t <= 29 and f.get("arc_hyunsu_night_seen", false):
-			if t <= 28 and not f.get("hyunsu_exam_day_seen", false):
-				return "hyunsu_exam_day"
-			if f.get("hyunsu_exam_day_seen", false) and not f.get("hyunsu_passed", false) and not f.get("hyunsu_failed", false):
-				if f.get("hyunsu_encouraged", false):
-					return "hyunsu_result_pass"
-				if not _core_loop_v2_hyunsu_result_evidence():
-					return "hyunsu_result_fail"
+		# Read evidence lazily here. V2 may repair a missing receipt later in this turn.
+		var exam_id := STORY_SCHEDULER.pick("exam_calendar", t, f, {"hyunsu_receipt": _core_loop_v2_hyunsu_result_evidence})
+		if not exam_id.is_empty():
+			return exam_id
 		# Preserve promises already made on older saves. In new runs the
 		# accident, the bus stop and the first voluntary contact land in Y2.
 		var friend := YEAR_ONE_FILM.reunion_evening(t, f)
@@ -9378,37 +9373,14 @@ func _next_arc_id(
 			and not f.get("arc_social_comparison_seen", false):
 		return "arc_social_comparison"
 
-	# ══ 4구간: 최재혁 — 군대 동기 사기 아크 (데모에서 t>=19으로 단축) ══
-	# ── 현수 — 정식 불합격 결과 몇 주 뒤의 후유증 (구세이브 복구용 fallback) ──
-	if t >= 25 and t <= 45 \
-			and f.get("hyunsu_failed", false) \
-			and not GameState.has_deferred_event("arc_hyunsu_exam_fail") \
-			and not f.get("arc_hyunsu_exam_fail_seen", false):
-		return "arc_hyunsu_exam_fail"
+	var recovery_id := STORY_SCHEDULER.pick("exam_recovery", t, f)
+	if not recovery_id.is_empty():
+		return recovery_id
 
-	# ── 현수의 방황 — 후유증 이후의 거리감 (구세이브 복구용 fallback) ──
-	if t >= 30 and t <= 50 \
-			and f.get("arc_hyunsu_exam_fail_seen", false) \
-			and not GameState.has_deferred_event("arc_hyunsu_drift") \
-			and not f.get("arc_hyunsu_drift_seen", false) \
-			and not f.get("arc_hyunsu_new_path_seen", false):
-		return "arc_hyunsu_drift"
-
-	# ── 현수의 새 길 — 방황 뒤의 첫 구체적 선택 (구세이브 복구용 fallback) ──
-	if t >= 36 and t <= 56 \
-			and f.get("arc_hyunsu_drift_seen", false) \
-			and not GameState.has_deferred_event("arc_hyunsu_new_path") \
-			and not f.get("arc_hyunsu_new_path_seen", false):
-		return "arc_hyunsu_new_path"
-
-	# ── 심야 루틴 — 현수와 같은 시간, 다른 방향 (턴 12~22, 고시원 거주 중) ──
-	if t >= 12 and t <= 22 \
-			and GameState.housing == "gosiwon" \
-			and f.get("arc_intro_hyunsu_seen", false) \
-			and not f.get("arc_night_routine_seen", false):
-		if not _resolve_demo_narrative_bridge(
-				"arc_night_routine", t, preview_only, resolve_bridges):
-			return "arc_night_routine"
+	var routine_id := STORY_SCHEDULER.pick("night_routine", t, f)
+	if not routine_id.is_empty() and not _resolve_demo_narrative_bridge(
+			routine_id, t, preview_only, resolve_bridges):
+		return routine_id
 
 	# ── 30억이라는 숫자 — 반환점과 2년 반 장부를 읽은 뒤의 현기증 ──
 	if t >= 126 and t <= 144 \
@@ -9418,42 +9390,11 @@ func _next_arc_id(
 			and not f.get("arc_goal_vertigo_seen", false):
 		return "arc_goal_vertigo"
 
-	# ── 처음 혼자 간 강남 (턴 22~28, 누구나) ──
-	if t >= 22 and t <= 28 \
-			and not f.get("arc_gangnam_visit_alone_seen", false):
-		return "arc_gangnam_visit_alone"
+	# The legacy fallback uses the snapshot taken after the V2 result check.
+	var study_id := STORY_SCHEDULER.pick("study_and_exam", t, f, {"hyunsu_receipt": v2_hyunsu_receipt_known})
+	if not study_id.is_empty():
+		return study_id
 
-	# ── 현수 — 같이 공부하는 사람 (턴 11~18, 첫 만남 이후) ──
-	# 다은의 12주 첫 만남과 겹치지 않도록 비어 있는 11주부터 연다.
-	if t >= 11 and t <= 18 \
-			and f.get("arc_intro_hyunsu_seen", false) \
-			and not f.get("hyunsu_study_together_seen", false):
-		return "hyunsu_study_together"
-
-	# ── 현수 — 밤 라면 대화 (턴 20+, 만남 이후) ──
-	if t >= 20 and f.get("arc_intro_hyunsu_seen", false) \
-			and not f.get("arc_hyunsu_night_seen", false):
-		return "arc_hyunsu_night_talk"
-
-	# ── 현수 — 시험 날 (턴 24~28, 밤 대화 이후) ──
-	# 주 22의 강남 방문→반년 문턱, 주 23의 첫 저축 이정표를 지나
-	# 데모 마지막 밤에 결과를 기다리는 감정으로 닫는다.
-	if t >= 24 and t <= 28 and (not FULL_STORY_FLOW.is_full_run() or t >= 26) \
-			and f.get("arc_hyunsu_night_seen", false) \
-			and not f.get("hyunsu_exam_day_seen", false):
-		return "hyunsu_exam_day"
-
-	# ── 현수 — 시험 결과 ──
-	# 레거시 응원 선택은 기존 분기를 보존한다. V2는 시험 전 실제 기억을
-	# 읽어 2주 뒤 불합격 장면의 변주로 넘긴다. 마지막 답장 하나가 4년치
-	# 시험의 합격 여부를 뒤집지는 않는다.
-	if t >= 25 and f.get("hyunsu_exam_day_seen", false) \
-			and not f.get("hyunsu_passed", false) \
-			and not f.get("hyunsu_failed", false):
-		if f.get("hyunsu_encouraged", false):
-			return "hyunsu_result_pass"
-		if not v2_hyunsu_receipt_known:
-			return "hyunsu_result_fail"
 	# ── 현수 — 합격 후 발령 소식 ──
 	if t >= 80 and f.get("hyunsu_passed", false) \
 			and not f.get("hyunsu_pass_news_seen", false):

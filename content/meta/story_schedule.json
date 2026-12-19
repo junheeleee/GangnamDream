@@ -5,6 +5,11 @@
       {"id":"arc_job_first_rejection","weeks":[7,7],"priority":10,"when":{"present":["hanbit_fieldwork"],"none":["arc_job_rejection_seen"],"job":""}},
       {"id":"arc_rescue_job","weeks":[10,10],"priority":20,"when":{"present":["hanbit_fieldwork"],"none":["arc_rescue_job_seen","startup_intent","creator_started"],"job":""}}
     ],
+    "exam_calendar": [
+      {"id":"hyunsu_exam_day","weeks":[26,28],"priority":10,"when":{"full_run":true,"all":["arc_hyunsu_night_seen"],"none":["hyunsu_exam_day_seen"]}},
+      {"id":"hyunsu_result_pass","weeks":[26,29],"priority":20,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen","hyunsu_encouraged"],"none":["hyunsu_passed","hyunsu_failed"]}},
+      {"id":"hyunsu_result_fail","weeks":[26,29],"priority":30,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen"],"none":["hyunsu_passed","hyunsu_failed","hyunsu_encouraged"],"hyunsu_receipt":false}}
+    ],
     "opening": [
       {"id":"arc_intro_01_meal","weeks":[2,8],"priority":10,"when":{"none":["arc_intro_meal_seen"],"all":["opening_interview_application_sent"],"after_flag_week":"opening_interview_application_turn","job":""}},
       {"id":"arc_intro_02_dad_call","weeks":[3,null],"priority":20,"when":{"father_passed":false,"none":["arc_intro_dad_seen"],"unless_consumed":"opening_interview_math","any_of":[{"all":["arc_intro_meal_seen"]},{"full_run":true,"through_week":8,"all":["story_job_unlocked"]}]}},
@@ -61,6 +66,22 @@
       {"id":"arc_father_01_call","weeks":[14,null],"priority":10,"when":{"father_passed":false,"none":["arc_father_01_seen"]}},
       {"id":"arc_father_quiet_call","weeks":[16,19],"priority":20,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_quiet_call_seen"]}},
       {"id":"arc_father_02_signal","weeks":[21,null],"priority":30,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_02_done"]}}
+    ],
+    "exam_recovery": [
+      {"id":"arc_hyunsu_exam_fail","weeks":[25,45],"priority":10,"when":{"all":["hyunsu_failed"],"none":["arc_hyunsu_exam_fail_seen"],"unless_deferred":true}},
+      {"id":"arc_hyunsu_drift","weeks":[30,50],"priority":20,"when":{"all":["arc_hyunsu_exam_fail_seen"],"none":["arc_hyunsu_drift_seen","arc_hyunsu_new_path_seen"],"unless_deferred":true}},
+      {"id":"arc_hyunsu_new_path","weeks":[36,56],"priority":30,"when":{"all":["arc_hyunsu_drift_seen"],"none":["arc_hyunsu_new_path_seen"],"unless_deferred":true}}
+    ],
+    "night_routine": [
+      {"id":"arc_night_routine","weeks":[12,22],"priority":10,"when":{"housing":"gosiwon","all":["arc_intro_hyunsu_seen"],"none":["arc_night_routine_seen"]}}
+    ],
+    "study_and_exam": [
+      {"id":"arc_gangnam_visit_alone","weeks":[22,28],"priority":10,"when":{"none":["arc_gangnam_visit_alone_seen"]}},
+      {"id":"hyunsu_study_together","weeks":[11,18],"priority":20,"when":{"all":["arc_intro_hyunsu_seen"],"none":["hyunsu_study_together_seen"]}},
+      {"id":"arc_hyunsu_night_talk","weeks":[20,null],"priority":30,"when":{"all":["arc_intro_hyunsu_seen"],"none":["arc_hyunsu_night_seen"]}},
+      {"id":"hyunsu_exam_day","weeks":[24,28],"priority":40,"when":{"all":["arc_hyunsu_night_seen"],"none":["hyunsu_exam_day_seen"],"any_of":[{"full_run":false},{"from_week":26}]}},
+      {"id":"hyunsu_result_pass","weeks":[25,null],"priority":50,"when":{"all":["hyunsu_exam_day_seen","hyunsu_encouraged"],"none":["hyunsu_passed","hyunsu_failed"]}},
+      {"id":"hyunsu_result_fail","weeks":[25,null],"priority":60,"when":{"all":["hyunsu_exam_day_seen"],"none":["hyunsu_passed","hyunsu_failed","hyunsu_encouraged"],"hyunsu_receipt":false}}
     ]
   }
 }

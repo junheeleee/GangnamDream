@@ -26,6 +26,8 @@ func _ready() -> void:
 	_check_previous_run()
 	_check_first_meetings()
 	_check_father_calls()
+	_check_exam_calendar()
+	_check_exam_recovery()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -282,6 +284,80 @@ func _check_father_calls() -> void:
 		_expect(SCHEDULE.pick("father_calls", 21, flags, unavailable), "", "no signal")
 	flags.arc_father_02_done = true
 	_expect(SCHEDULE.pick("father_calls", 21, flags, living), "", "already received")
+
+
+func _check_exam_calendar() -> void:
+	var flags := {
+		FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL},
+		"arc_intro_hyunsu_seen": true, "arc_gangnam_visit_alone_seen": true,
+	}
+	GameState.flags = flags
+	var calls := [0]
+	var evidence := {"hyunsu_receipt": func() -> bool:
+		calls[0] += 1
+		return true
+	}
+	var legacy := {"hyunsu_receipt": false}
+	var slot := "study_and_exam"
+	_expect(SCHEDULE.pick(slot, 10, flags), "", "before study")
+	_expect(SCHEDULE.pick(slot, 11, flags), "hyunsu_study_together", "study")
+	_expect(SCHEDULE.pick(slot, 19, flags), "", "study expired")
+	_expect(SCHEDULE.pick(slot, 20, flags), "arc_hyunsu_night_talk", "late meal")
+	flags.arc_hyunsu_night_seen = true
+	_expect(SCHEDULE.pick(slot, 24, flags), "", "full run waits")
+	_expect(SCHEDULE.pick("exam_calendar", 25, flags, evidence), "", "before reserved week")
+	_expect(SCHEDULE.pick("exam_calendar", 26, flags, evidence), "hyunsu_exam_day", "exam")
+	_expect(SCHEDULE.pick("exam_calendar", 29, flags, evidence), "", "exam expired")
+	flags.hyunsu_exam_day_seen = true
+	flags.hyunsu_encouraged = true
+	_expect(SCHEDULE.pick("exam_calendar", 29, flags, evidence), "hyunsu_result_pass", "old encouragement")
+	_expect(str(calls[0]), "0", "no outcome lookup before the failure branch")
+	flags.erase("hyunsu_encouraged")
+	_expect(SCHEDULE.pick("exam_calendar", 29, flags, evidence), "", "V2 handles this result")
+	_expect(str(calls[0]), "1", "on-demand outcome check")
+	_expect(SCHEDULE.pick("exam_calendar", 29, flags, legacy), "hyunsu_result_fail", "no evidence")
+	_expect(SCHEDULE.pick("exam_calendar", 30, flags, legacy), "", "reservation ended")
+	_expect(SCHEDULE.pick(slot, 30, flags), "", "missing context")
+	_expect(SCHEDULE.pick(slot, 30, flags, {"hyunsu_receipt": true}), "", "recovered receipt")
+	_expect(SCHEDULE.pick(slot, 30, flags, legacy), "hyunsu_result_fail", "late result")
+	flags.erase(FLOW.STATE_KEY)
+	_expect(SCHEDULE.pick("exam_calendar", 26, flags, legacy), "", "no full-run reservation")
+	flags.erase("hyunsu_exam_day_seen")
+	_expect(SCHEDULE.pick(slot, 24, flags), "hyunsu_exam_day", "old save exam")
+	flags.erase("arc_gangnam_visit_alone_seen")
+	_expect(SCHEDULE.pick(slot, 24, flags), "arc_gangnam_visit_alone", "first trip wins")
+	flags.arc_gangnam_visit_alone_seen = true
+	flags.hyunsu_exam_day_seen = true
+	_expect(SCHEDULE.pick(slot, 24, flags, legacy), "", "no premature failure")
+	_expect(SCHEDULE.pick(slot, 25, flags, legacy), "hyunsu_result_fail", "old save result")
+	for resolved in ["hyunsu_failed", "hyunsu_passed"]:
+		flags[resolved] = true
+		_expect(SCHEDULE.pick(slot, 25, flags, legacy), "", "already received")
+		flags.erase(resolved)
+
+
+func _check_exam_recovery() -> void:
+	var slot := "exam_recovery"
+	var flags := {"hyunsu_failed": true}
+	GameState.flags = flags
+	for step in [
+		[25, 45, "arc_hyunsu_exam_fail"],
+		[30, 50, "arc_hyunsu_drift"],
+		[36, 56, "arc_hyunsu_new_path"],
+	]:
+		var event_id: String = step[2]
+		var first: int = step[0]
+		var last: int = step[1]
+		_expect(SCHEDULE.pick(slot, first - 1, flags), "", event_id + " too soon")
+		_expect(SCHEDULE.pick(slot, last + 1, flags), "", event_id + " expired")
+		for week in [first, last]:
+			_expect(SCHEDULE.pick(slot, week, flags), event_id, "recover missing appointment")
+			GameState.deferred_events = [{"event_id": event_id, "trigger_turn": week + 2}]
+			_expect(SCHEDULE.pick(slot, week, flags), "", "future appointment wins")
+			_expect(str(GameState.deferred_events.size()), "1", "appointment untouched")
+			GameState.deferred_events = []
+		flags[event_id + "_seen"] = true
+	_expect(SCHEDULE.pick(slot, 36, flags), "", "completed chain")
 
 
 func _check_previous_run() -> void:

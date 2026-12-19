@@ -8,13 +8,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = ROOT / "content/meta/story_schedule.json"
 FATHER_CONTEXT = ', {"father_passed": father_is_passed}'
+EXAM_PROBE = ', {"hyunsu_receipt": _core_loop_v2_hyunsu_result_evidence}'
+EXAM_SNAPSHOT = ', {"hyunsu_receipt": v2_hyunsu_receipt_known}'
+SLOT_CONTEXT = {
+    "opening": FATHER_CONTEXT, "new_game_plus": FATHER_CONTEXT, "father_calls": FATHER_CONTEXT,
+    "exam_calendar": EXAM_PROBE, "study_and_exam": EXAM_SNAPSHOT,
+}
 CALL = re.compile(r'var (\w+) := STORY_SCHEDULER\.pick\("(\w+)", t, f(?:' +
-                  re.escape(FATHER_CONTEXT) + r')?\)')
+                  "|".join(map(re.escape, dict.fromkeys(SLOT_CONTEXT.values()))) + r')?\)')
 META_FLAGS = frozenset(re.findall(r'data\["(\w+)"\] = true',
                                   (ROOT / "autoloads/MetaProgression.gd").read_text(encoding="utf-8")))
 KEYS = ("present", "all", "none")
 # Each bridge slot can consume a choice and then fall through to the next.
-BRIDGE_SLOTS = ("first_settlement", "thin_wall", "investment_guidance")
+BRIDGE_SLOTS = ("first_settlement", "thin_wall", "investment_guidance", "night_routine")
 
 
 def require(ok, where):
@@ -32,14 +38,21 @@ def validate_conditions(conditions, where, *, alternative=False):
         "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit_requires",
         "father_passed", "available_in_build",
+        "hyunsu_receipt", "unless_deferred", "from_week",
         "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
     for field in ("after_flag_week", "unless_consumed", "unless_completed", "hanbit_requires"):
         if field in conditions:
             require(name(conditions[field]), where + " " + field)
-    if "through_week" in conditions:
-        week = conditions["through_week"]
-        require(alternative and type(week) is int and 1 <= week <= 240,
-                where + " through_week")
+    for field in ("from_week", "through_week"):
+        if field in conditions:
+            week = conditions[field]
+            require(alternative and type(week) is int and 1 <= week <= 240, where + " " + field)
+    if "from_week" in conditions and "through_week" in conditions:
+        require(conditions["from_week"] <= conditions["through_week"], where + " week interval")
+    if "hyunsu_receipt" in conditions:
+        require(type(conditions["hyunsu_receipt"]) is bool, where + " exam evidence")
+    if "unless_deferred" in conditions:
+        require(conditions["unless_deferred"] is True, where + " pending event")
     if "meta" in conditions:
         require(name(conditions["meta"]) and conditions["meta"] in META_FLAGS, where + " meta")
     if "first_meeting" in conditions:
@@ -106,7 +119,7 @@ def validate(table, block):
         if slot in BRIDGE_SLOTS:
             bridge = (rf" and not _resolve_demo_narrative_bridge\(\n"
                       rf"\1\t\t{var}, t, preview_only, resolve_bridges\)")
-        context = re.escape(FATHER_CONTEXT) if slot in ("opening", "new_game_plus", "father_calls") else ""
+        context = re.escape(SLOT_CONTEXT.get(slot, ""))
         pattern = (rf'(?m)^(\t+)var {var} := STORY_SCHEDULER\.pick\("{slot}", t, f{context}\)\n'
                    rf'\1if not {var}\.is_empty\(\){bridge}:\n\1\treturn {var}$')
         require(re.search(pattern, block), slot + " must return the chosen event")
@@ -134,10 +147,15 @@ def validate(table, block):
                 require(name(row["fallback"]) and row["fallback"] != row["id"]
                         and row["prefer"], where + " fallback")
                 validate_conditions(row["prefer"], where)
-            if not context:
-                for guard in (row["when"], row.get("prefer", {})):
-                    for condition in (guard, *guard.get("any_of", [])):
-                        require("father_passed" not in condition, where + " missing father context")
+            for guard in (row["when"], row.get("prefer", {})):
+                for condition in (guard, *guard.get("any_of", [])):
+                    if "father_passed" in condition:
+                        require(SLOT_CONTEXT.get(slot) == FATHER_CONTEXT, where + " missing father context")
+                    if "hyunsu_receipt" in condition:
+                        require(SLOT_CONTEXT.get(slot) in (EXAM_PROBE, EXAM_SNAPSHOT),
+                                where + " missing exam context")
+                    if "unless_deferred" in condition:
+                        require("fallback" not in row, where + " ambiguous pending target")
     return slots
 
 
@@ -185,6 +203,13 @@ def legacy_pick(rows, state, *, father_passed=None):
         if any(state.flags.get(k) for k in c.get("none", [])):
             return False
         if "after_flag_week" in c and state.t <= int(state.flags.get(c["after_flag_week"], -1)):
+            return False
+        if "from_week" in c and state.t < c["from_week"]:
+            return False
+        if c.get("unless_deferred") and state.has_deferred_event(row["id"]):
+            return False
+        # Legacy A/B runs have no V2 exam receipt.
+        if "hyunsu_receipt" in c and c["hyunsu_receipt"] != getattr(state, "hyunsu_receipt", False):
             return False
         if "through_week" in c and state.t > c["through_week"]:
             return False

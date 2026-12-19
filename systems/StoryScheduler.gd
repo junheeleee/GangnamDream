@@ -71,6 +71,8 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 			return false
 	if conditions.has("after_flag_week") and facts.week <= int(flags.get(conditions.after_flag_week, -1)):
 		return false
+	if conditions.has("from_week") and facts.week < conditions.from_week:
+		return false
 	if conditions.has("through_week") and facts.week > conditions.through_week:
 		return false
 	# Spent V2 consequences survive temporary suppression. A pending or
@@ -81,6 +83,16 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	if conditions.has("full_run") and FLOW.is_full_run() != conditions.full_run:
 		return false
+	# Delayed follow-ups own their turn even if the recovery window is open.
+	if conditions.get("unless_deferred", false) and GameState.has_deferred_event(facts.event_id):
+		return false
+	if conditions.has("hyunsu_receipt"):
+		var known: Variant = facts.context.get("hyunsu_receipt")
+		if known is Callable:
+			known = known.call()
+		# Missing context cannot authorize a legacy result.
+		if typeof(known) != TYPE_BOOL or known != conditions.hyunsu_receipt:
+			return false
 	if conditions.has("tendency") and GameState.tendency_realized != conditions.tendency:
 		return false
 	if conditions.has("any_of"):
