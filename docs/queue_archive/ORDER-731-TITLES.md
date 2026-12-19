@@ -1091,3 +1091,8 @@
 - [x] `6dde00854`. `32f37459a`에서 바뀐 이사 안내의 옛 중국어 기록 두 건을 보관 목록으로 옮겼다. 이번에 바뀐 번역 기록은 일·중 간체·중 번체 각각 73건 모두 원문과 대상이 일치했다. 전체 목록의 기존 경고는 각각 31·124·126건이다. 이전 검사기로도 재현되며 뉴스 종목명 등은 이번 수락 범위에 넣지 않았다.
 - 통합 사본에서 영향 검사 171개, 보관 목록 변경 뒤 관련 검사 11개가 통과했다. 실제 병합 결과와 사본의 파일을 대조했다. 근거는 `build/schedule731/pr120`의 `passed.json`, `impact.log`, `ledger/impact.log`, `receipts-verified`, `unrelated`에 있다.
 - [~] main에 올린 뒤 12경로 자동 비교가 실제로 실행됐는지와 원격 전체 검사 결과를 확인한다. 이후 첫 근무와 퇴사 장면 이관을 이어 간다.
+
+## 첫 근무와 자발적 퇴사 · 2026-12-19
+
+- [x] [직전 main 검사](https://github.com/junheeleee/GangnamDream/actions/runs/50491990296)가 모두 통과했다. 12경로 자동 비교가 실행됐고 이전 저장 23개도 복원됐다.
+- [~] 착수 — 만지는 파일: content/meta/story_schedule.json, systems/StoryScheduler.gd, scenes/MainGame.gd, tools/{story_schedule.py,arc_flow_sim.py,event_graph.py,StoryScheduleCheck.gd,DemoBuildCheck.gd,ManualSaveCheck.gd,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 첫 출근 세 갈래와 퇴사의 우선순위를 유지한다. 입사 주와 근속 기간, 취업일 없는 저장, 퇴사 미리보기와 실제 진행, 자동 연결 상태를 이전 코드와 대조한다.
