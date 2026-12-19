@@ -591,7 +591,7 @@
         "expected_event_count": 140,
         "expected_file_count": 40,
         "expected_ids_sha256": "53729d04b2b9ca9e5fa86378729776e9d9a7973db791a7b81a28ca4a3519cc44",
-        "expected_content_sha256": "2e04983d6331cb30f26f31db5a2f03bb2d856b42f8bca5da9306642cd497efe9"
+        "expected_content_sha256": "d3f900a5dbd7272789fe347118df1a8e2f95295d45d69f8f0c32a160853d269a"
       },
       "facts": [
         {
@@ -664,7 +664,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost"],
-        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "f738acdfa1d48ef62138b92d3068452abbfe92d95bae22e4f1ef80227b8c2f23"
+        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "72bd98bbfe3371b0c467abc38f12bf733d06202287d837576ad8563a7ccf36f6"
       },
       "facts": [
         {
@@ -723,7 +723,7 @@
         "tokens_ko": ["폭행", "폭력", "구타", "뺨", "주먹", "피투성이", "선혈", "살해", "칼로 찔", "목을 졸", "무릎에 피", "앞바퀴를 쳤", "충돌"],
         "tokens_en": ["assault", "violence", "beaten", "slapped", "punched", "bloodied", "murder", "stabbed", "strangled", "knee was bleeding", "clipped the front wheel"],
         "reviewed_search_noise_ids": ["arc_sangchul_confrontation", "cafe_bluff_caught", "callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
-        "expected_event_count": 13, "expected_file_count": 11, "expected_ids_sha256": "5d6826b62ea06ac6a987c3c12b57073c5f9816750002688e3092280e59b09ee8", "expected_content_sha256": "c4db45faf9097918ebf2050aac0f761ac70f7da20c76680880c4dc443aff0e02"
+        "expected_event_count": 13, "expected_file_count": 11, "expected_ids_sha256": "5d6826b62ea06ac6a987c3c12b57073c5f9816750002688e3092280e59b09ee8", "expected_content_sha256": "7c4d806cc58c4b906c6cfd5cb772301ab1bc70d53c4e16ea3399436b18c14bb4"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 121, "expected_file_count": 44, "expected_ids_sha256": "4300e8be2ad04b09cd5b872a4293472634465fb5e1c337d9de29e14efc1803a5", "expected_content_sha256": "9ae59c501e79a370b44624fd00309fb4fe1fc7a910a2e82d3bf3944441a3c61c"
+        "expected_event_count": 121, "expected_file_count": 44, "expected_ids_sha256": "4300e8be2ad04b09cd5b872a4293472634465fb5e1c337d9de29e14efc1803a5", "expected_content_sha256": "dbae35cb83dc1d0110805847fee8bcebc82c4d48c5d804d36b0f3d6a00260dce"
       },
       "facts": [
         {
@@ -792,7 +792,7 @@
         "categories": [], "tags": [],
         "tokens_ko": ["씨발", "개새끼", "좆", "미친놈", "미친년"],
         "tokens_en": ["fuck", "fucking", "shit", "bastard", "asshole"],
-        "expected_event_count": 2, "expected_file_count": 2, "expected_ids_sha256": "09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1", "expected_content_sha256": "266be45cbf50123295ac1925a6aaa3820ecdcc8de721bde0e4104ecc111f5b00"
+        "expected_event_count": 2, "expected_file_count": 2, "expected_ids_sha256": "09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1", "expected_content_sha256": "5290a0992fbfee26492c5249880897396412a001911beb92731ec553d61a810e"
       },
       "facts": [
         {
@@ -878,7 +878,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_year3_close"],
-        "expected_event_count": 78, "expected_file_count": 38, "expected_ids_sha256": "4c549735af4b7c9a2b211ee3c80068088c2a7d1aacf0534de6330b2822ccd9fb", "expected_content_sha256": "45b7a3270fee193098b1eb1b6dadb09330e88b020efb8082ec35a0660eb0afb9"
+        "expected_event_count": 78, "expected_file_count": 38, "expected_ids_sha256": "4c549735af4b7c9a2b211ee3c80068088c2a7d1aacf0534de6330b2822ccd9fb", "expected_content_sha256": "fac2db434436fcd79ccfef839b96b14cf2114f7829a0b2211896e64134226a13"
       },
       "facts": [
         {
