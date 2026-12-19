@@ -19,6 +19,14 @@ def scheduled_sections():
             first, last = row["weeks"]
             label = f"{first}주" if first == last else (
                 f"{first}주부터" if last is None else f"{first}~{last}주")
+            if "age" in row["when"]:
+                label = f"{row['when']['age']}세 · 아직 보지 않은 경우"
+            if "prologue_done" in row["when"].get("all", []):
+                label = "프롤로그를 마친 뒤"
+            if slot == "first_month_home":
+                label += " · 새집 첫날을 본 뒤"
+            if slot == "gangnam_followup":
+                label += " · 강남 방문 후 놓친 장면"
             if row["when"].get("job") == "":
                 label += " 무직"
             if row["when"].get("after_flag_week") == "job_started_turn":

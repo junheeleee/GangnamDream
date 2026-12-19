@@ -10,8 +10,21 @@
       {"id":"hyunsu_result_pass","weeks":[26,29],"priority":20,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen","hyunsu_encouraged"],"none":["hyunsu_passed","hyunsu_failed"]}},
       {"id":"hyunsu_result_fail","weeks":[26,29],"priority":30,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen"],"none":["hyunsu_passed","hyunsu_failed","hyunsu_encouraged"],"hyunsu_receipt":false}}
     ],
+    "year_boundary": [
+      {"id":"chapter_card_33","weeks":[1,null],"priority":10,"when":{"all":["prologue_done"],"none":["chapter_33_seen"]}},
+      {"id":"chapter_card_34","weeks":[1,null],"priority":20,"when":{"age":34,"none":["chapter_34_seen"]}},
+      {"id":"chapter_card_35","weeks":[1,null],"priority":30,"when":{"age":35,"none":["chapter_35_seen"]}},
+      {"id":"chapter_card_36","weeks":[1,null],"priority":40,"when":{"age":36,"none":["chapter_36_seen"]}},
+      {"id":"chapter_card_37","weeks":[1,null],"priority":50,"when":{"age":37,"none":["chapter_37_seen"]}},
+      {"id":"arc_year1_close","weeks":[48,48],"priority":60,"when":{"none":["arc_year1_close_seen"]}},
+      {"id":"arc_year3_close","weeks":[144,144],"priority":70,"when":{"none":["arc_year3_close_seen"]}},
+      {"id":"arc_year4_close","weeks":[192,192],"priority":80,"when":{"none":["arc_year4_close_seen"]}}
+    ],
     "first_night_recovery": [
       {"id":"arc_housing_new_life","weeks":[25,240],"priority":10,"when":{"unless_shared_home":true,"all":["arc_goshiwon_goodbye_seen"],"none":["arc_housing_new_life_seen"]}}
+    ],
+    "first_month_home": [
+      {"id":"arc_y1_new_room_first_month","weeks":[37,37],"priority":10,"when":{"all":["arc_housing_new_life_seen"],"exclude_housing":"gosiwon","none":["arc_y1_new_room_first_month_seen"]}}
     ],
     "move_out": [
       {"id":"arc_goshiwon_goodbye","weeks":[1,null],"priority":10,"when":{"exclude_housing":"gosiwon","unless_shared_home":true,"none":["arc_goshiwon_goodbye_seen","arc_housing_new_life_seen"]}}
@@ -82,6 +95,9 @@
       {"id":"arc_father_01_call","weeks":[14,null],"priority":10,"when":{"father_passed":false,"none":["arc_father_01_seen"]}},
       {"id":"arc_father_quiet_call","weeks":[16,19],"priority":20,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_quiet_call_seen"]}},
       {"id":"arc_father_02_signal","weeks":[21,null],"priority":30,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_02_done"]}}
+    ],
+    "gangnam_followup": [
+      {"id":"arc_four_months_in","weeks":[22,null],"priority":10,"when":{"all":["arc_gangnam_visit_alone_seen"],"none":["arc_four_months_seen"]}}
     ],
     "first_salary": [
       {"id":"arc_paycheck_reality","weeks":[14,null],"priority":10,"when":{"paid_job":true,"none":["arc_paycheck_reality_seen"],"any_of":[{"through_week":17},{"standard_pay_window":true}]}}

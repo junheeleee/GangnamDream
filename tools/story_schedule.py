@@ -16,7 +16,9 @@ PAY_QUERY = ', {"paid_job": _has_pay_for_story}'
 LOSS_QUERY = ', {"unrealized_loss": _has_current_investment_loss}'
 WORK_QUERY = ', {"father_passed": father_is_passed, "story_rule": _story_event_prerequisites_met}'
 RULE_QUERY = ', {"story_rule": _story_event_prerequisites_met}'
+AGE_QUERY = ', {"preview_only": preview_only}'
 SLOT_CONTEXT = {
+    "year_boundary": AGE_QUERY,
     "specialization": RULE_QUERY, "specialization_outcomes": RULE_QUERY,
     "first_salary": PAY_QUERY, "first_loss": LOSS_QUERY,
     "work_and_assets": WORK_QUERY, "wealth_isolation": FATHER_CONTEXT,
@@ -45,7 +47,7 @@ def name(key):
 
 def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
-        *KEYS, "job", "min_money", "max_money", "relationship", "hanbit_rescue",
+        *KEYS, "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit_requires",
         "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
@@ -92,6 +94,8 @@ def validate_conditions(conditions, where, *, alternative=False):
         require(type(conditions["father_passed"]) is bool, where + " father")
     if "available_in_build" in conditions:
         require(conditions["available_in_build"] is True, where + " build gate")
+    if "age" in conditions:
+        require(type(conditions["age"]) is int and 33 <= conditions["age"] <= 37, where + " age")
     for field in ("housing", "exclude_housing"):
         if field in conditions:
             require(name(conditions[field]), where + " " + field)
@@ -176,6 +180,10 @@ def _routing_source(main):
     require(director.count("_story_graph_contract_event_id(") == 1 and route in director,
             "unwired graph recovery")
     head, tail = director.split(call)
+    require('STORY_SCHEDULER.pick("year_boundary"' in head,
+            "chapter cards and last nights must precede recovery")
+    require('STORY_SCHEDULER.pick("first_month_home"' in graph,
+            "the first month belongs to the monthly story router")
     return head + "\n" + graph + "\n" + tail
 
 
@@ -190,6 +198,11 @@ def validate(table, main):
     require(tuple(slot for _, slot in calls if slot in BRIDGE_SLOTS) == BRIDGE_SLOTS,
             "bridge slot order")
     order = [slot for _, slot in calls]
+    require(order.index("exam_calendar") < order.index("year_boundary")
+            < order.index("first_night_recovery") < order.index("first_month_home")
+            < order.index("move_out"), "year and moving-day priority")
+    require(order.index("father_calls") < order.index("gangnam_followup") < order.index("first_salary"),
+            "Gangnam visit recovery priority")
     require(order.index("first_salary") < order.index("first_loss") < order.index("office_routine"),
             "first loss must follow salary and precede office routine")
     require(order.index("specialization") < order.index("first_shift") < order.index("new_game_plus"),
@@ -242,6 +255,8 @@ def validate(table, main):
                 validate_conditions(row["prefer"], where)
             for guard in (row["when"], row.get("prefer", {})):
                 for condition in (guard, *guard.get("any_of", [])):
+                    if "age" in condition:
+                        require(SLOT_CONTEXT.get(slot) == AGE_QUERY, where + " missing preview context")
                     if "father_passed" in condition:
                         require(SLOT_CONTEXT.get(slot) in (FATHER_CONTEXT, WORK_QUERY),
                                 where + " missing father context")
@@ -301,6 +316,8 @@ def legacy_pick(rows, state, *, father_passed=None):
         if "father_passed" in c and father_passed != c["father_passed"]:
             return False
         if c.get("available_in_build") and getattr(state, "demo_build", False):
+            return False
+        if "age" in c and state.age != c["age"]:
             return False
         if "exclude_housing" in c and state.housing == c["exclude_housing"]:
             return False

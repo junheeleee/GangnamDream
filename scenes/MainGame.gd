@@ -8436,11 +8436,9 @@ func _story_graph_contract_event_id(
 			and not f.get("arc_final_year_start_seen", false):
 		return "arc_37_reckoning"
 
-	if t == 37 \
-			and f.get("arc_housing_new_life_seen", false) \
-			and GameState.housing != "gosiwon" \
-			and not f.get("arc_y1_new_room_first_month_seen", false):
-		return "arc_y1_new_room_first_month"
+	var room_id := STORY_SCHEDULER.pick("first_month_home", t, f)
+	if not room_id.is_empty():
+		return room_id
 
 	# M13 is reserved as one authored chain. The year marker cannot slide into
 	# M14 when another late-year event occupied W52; its money beat is the
@@ -8922,27 +8920,10 @@ func _next_arc_id(
 		if FULL_STORY_FLOW.is_full_run() and (GameState.cast_has_met("daeun") or f.get("daeun_met", false) or f.get("met_daeun", false)):
 			f["arc_daeun_met"] = true
 
-	# ══ 챕터 전환 카드 — 연도(나이) 넘어가는 첫 턴 ══════════
-	# 챕터 1: 프롤로그 직후 1회
-	if f.get("prologue_done", false) and not f.get("chapter_33_seen", false):
-		return "chapter_card_33"
-	var _age = (33 + int(floor(float(t - 1) / 48.0))) if preview_only else GameState.age
-	if _age == 34 and not f.get("chapter_34_seen", false):
-		return "chapter_card_34"
-	if _age == 35 and not f.get("chapter_35_seen", false):
-		return "chapter_card_35"
-	if _age == 36 and not f.get("chapter_36_seen", false):
-		return "chapter_card_36"
-	if _age == 37 and not f.get("chapter_37_seen", false):
-		return "chapter_card_37"
-
-	# ══ 연말 클로징 씬 — 각 48주 장의 정확한 마지막 밤 ══════════
-	if t == 48 and not f.get("arc_year1_close_seen", false):
-		return "arc_year1_close"
-	if t == 144 and not f.get("arc_year3_close_seen", false):
-		return "arc_year3_close"
-	if t == 192 and not f.get("arc_year4_close_seen", false):
-		return "arc_year4_close"
+	# Age cards precede the last night. Year two closes in its own story chain.
+	var boundary_id := STORY_SCHEDULER.pick("year_boundary", t, f, {"preview_only": preview_only})
+	if not boundary_id.is_empty():
+		return boundary_id
 
 	var graph_contract_id := _story_graph_contract_event_id(
 		t, f, father_is_passed)
@@ -9275,11 +9256,11 @@ func _next_arc_id(
 	if t >= 28 and f.get("arc_sangchul_met_seen", false) \
 			and not f.get("arc_sangchul_02_seen", false):
 		return "arc_sangchul_02_coffee"
-	# 첫 만남 후 500만원 이상 모이면 VIP 투자 모임 초대 (데모 달성 가능 수준)
-	# 강남 방문 선택이 즉시 이어 주는 데모 피날레. 옛 저장은 여기서 복구한다.
-	if t >= 22 and f.get("arc_gangnam_visit_alone_seen", false) \
-			and not f.get("arc_four_months_seen", false):
-		return "arc_four_months_in"
+
+	# Old saves can lack the immediate follow-up to the Gangnam visit.
+	var gangnam_id := STORY_SCHEDULER.pick("gangnam_followup", t, f)
+	if not gangnam_id.is_empty():
+		return gangnam_id
 
 	# A bridged paycheck can change the next decision in the same week.
 	var salary_id := STORY_SCHEDULER.pick("first_salary", t, f, {"paid_job": _has_pay_for_story})

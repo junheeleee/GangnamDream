@@ -168,7 +168,7 @@ next_arc_source = source_function_block("_next_arc_id")
 generic_finale_source = source_function_block("_generic_finale_arc_id")
 generic_router_index = next_arc_source.find("var generic_finale_id")
 chapter_card_index = next_arc_source.find(
-    'if f.get("prologue_done", false)')
+    'STORY_SCHEDULER.pick("year_boundary"')
 generic_countdown_index = generic_finale_source.find(
     'return "arc_final_countdown"')
 generic_final_week_index = generic_finale_source.find(
@@ -254,6 +254,8 @@ for ind, tx in merged:
     call = story_schedule.CALL.fullmatch(tx)
     if call:
         slot = call.group(2)
+        if slot == "year_boundary":
+            continue  # Handled once, before the deferred queue.
         for event_id in story_schedule.targets(slots[slot]):
             triggers.append((event_id, [c for _, c in stack] + [(slot, event_id)]))
     if m_ret:
@@ -1174,11 +1176,9 @@ def story_graph_contract_event(S):
             and not f.get("arc_37_reckoning_seen") \
             and not f.get("arc_final_year_start_seen"):
         return "arc_37_reckoning"
-    if t == 37 \
-            and f.get("arc_housing_new_life_seen") \
-            and S.housing != "gosiwon" \
-            and not f.get("arc_y1_new_room_first_month_seen"):
-        return "arc_y1_new_room_first_month"
+    first_month = story_schedule.legacy_pick(slots["first_month_home"], S)
+    if first_month:
+        return first_month
     if 49 <= t <= 52:
         if not f.get("arc_year_one_mark_seen") \
                 and not f.get("arc_34_money_attracts_seen"):
@@ -1405,23 +1405,13 @@ def run(spine, traj, cast_flag_hook, choice_indices):
         protected_story_graph_action = False
         protected_chapter_five_action = False
         protected_chapter_five_finale_action = False
-        # MainGame protects the exact Year 4 close and causal actions before
-        # the deferred queue. Model that priority instead of allowing an old
-        # callback to consume a commitment week.
-        chosen = ""
-        if t == 193 and S.age == 37 \
-                and not S.flags.get("chapter_37_seen"):
-            # _next_arc_id gives the chapter card priority over ready deferred
-            # roots. The W193 handoff must therefore happen inside the same
-            # StoryMode queue or reckoning slips to Week 194.
-            chosen = "chapter_card_37"
-        elif t in (48, 144, 192) \
-                and not S.flags.get(f"arc_year{t // 48}_close_seen"):
-            # Exact year closes sit above the deferred foreground queue in
-            # _next_arc_id. ORDER-143's M34 echo may become ready at W144,
-            # but it cannot replace the canonical boundary.
-            chosen = f"arc_year{t // 48}_close"
-        else:
+        # The two historical spine traces omit chapter cards except the W193
+        # handoff. Keep that projection separate from the full runtime runs.
+        boundaries = [row for row in slots["year_boundary"]
+                      if not row["id"].startswith("chapter_card_")
+                      or (t == 193 and row["id"] == "chapter_card_37")]
+        chosen = story_schedule.legacy_pick(boundaries, S)
+        if not chosen:
             chosen = chapter5_causal_event(S)
             protected_chapter_five_action = bool(chosen)
             if not chosen:

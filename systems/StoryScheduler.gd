@@ -51,6 +51,14 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	# Only the director reconciles old death receipts. Missing context never means alive.
 	if conditions.has("father_passed") and facts.context.get("father_passed") != conditions.father_passed:
 		return false
+	# A preview can cross a birthday. Live play respects the saved age even
+	# when the caller is resolving an overdue week.
+	if conditions.has("age"):
+		if not facts.has("age"):
+			facts.age = 33 + floori(float(facts.week - 1) / 48.0) \
+					if facts.context.get("preview_only", false) else GameState.age
+		if facts.age != conditions.age:
+			return false
 	# The raw contract can change while a couple still lives together.
 	# A missing first night in an old save needs only the earlier move receipt.
 	if conditions.has("exclude_housing") and GameState.housing == conditions.exclude_housing:

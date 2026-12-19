@@ -33,6 +33,7 @@ func _ready() -> void:
 	_check_specialization()
 	_check_employment_changes()
 	_check_moving_day()
+	_check_calendar()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -624,3 +625,50 @@ func _check_moving_day() -> void:
 			_expect(SCHEDULE.pick("first_night_recovery", 25, flags), "", "settled once")
 			flags.erase("arc_goshiwon_goodbye_seen")
 			_expect(SCHEDULE.pick("move_out", 25, flags), "", "already settled")
+
+
+func _check_calendar() -> void:
+	var slot := "year_boundary"
+	var preview := {"preview_only": true}
+	var live := {"preview_only": false}
+	GameState.age = 35
+	_expect(SCHEDULE.pick(slot, 48, {}, live), "chapter_card_35", "use the saved age")
+	_expect(SCHEDULE.pick(slot, 48, {}, preview), "arc_year1_close", "preview a different year")
+	var reversed: Array = SCHEDULE.TABLE.data.slots[slot].duplicate(true)
+	reversed.reverse()
+	_expect(SCHEDULE.select(reversed, 48, {"prologue_done": true}, live),
+			"chapter_card_33", "missing first card before birthday and closing")
+	_expect(SCHEDULE.select(reversed, 48, {"prologue_done": true, "chapter_33_seen": true}, live),
+			"chapter_card_35", "birthday before closing regardless of row order")
+	var flags := {"prologue_done": true, "chapter_33_seen": true}
+	for age in range(34, 38):
+		var week := 1 + (age - 33) * 48
+		_expect(SCHEDULE.pick(slot, week, flags, preview), "chapter_card_%d" % age, "birthday")
+		_expect(SCHEDULE.pick(slot, week + 1, flags, preview), "chapter_card_%d" % age, "late birthday")
+		flags["chapter_%d_seen" % age] = true
+		_expect(SCHEDULE.pick(slot, week, flags, preview), "", "no second birthday")
+	_expect(str(GameState.age), "35", "preview never ages the player")
+	for week in range(1, 242):
+		# W96 belongs to the separate Year 2 sequence. W240 has its own finale.
+		var expected := "arc_year%d_close" % (week / 48) if week in [48, 144, 192] else ""
+		_expect(SCHEDULE.pick(slot, week, flags, preview), expected, "last night W%d" % week)
+		if not expected.is_empty():
+			flags[expected + "_seen"] = true
+			_expect(SCHEDULE.pick(slot, week, flags, preview), "", "last night once")
+	flags = {"arc_gangnam_visit_alone_seen": true}
+	_expect(SCHEDULE.pick("gangnam_followup", 21, flags), "", "before the visit window")
+	_expect(SCHEDULE.pick("gangnam_followup", 22, {}), "", "missing visit")
+	for week in [22, 48, 241]:
+		_expect(SCHEDULE.pick("gangnam_followup", week, flags), "arc_four_months_in", "lost follow-up")
+	flags.arc_four_months_seen = true
+	_expect(SCHEDULE.pick("gangnam_followup", 22, flags), "", "already followed up")
+	flags = {"arc_housing_new_life_seen": true}
+	GameState.housing = "gosiwon"
+	_expect(SCHEDULE.pick("first_month_home", 37, flags), "", "back in the gosiwon")
+	GameState.housing = "oneroom"
+	_expect(SCHEDULE.pick("first_month_home", 37, {}), "", "missing first night")
+	for week in [36, 37, 38]:
+		_expect(SCHEDULE.pick("first_month_home", week, flags),
+				"arc_y1_new_room_first_month" if week == 37 else "", "first month W%d" % week)
+	flags.arc_y1_new_room_first_month_seen = true
+	_expect(SCHEDULE.pick("first_month_home", 37, flags), "", "first month once")
