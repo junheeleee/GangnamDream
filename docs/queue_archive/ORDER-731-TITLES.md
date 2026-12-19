@@ -1145,3 +1145,4 @@
 
 - [x] [경마장 단골과 상철 검사](https://github.com/junheeleee/GangnamDream/actions/runs/50545402306) 두 작업 통과. 12경로 240주 자동 비교에 16분 47초가 걸렸다.
 - [~] 착수 — 만지는 파일: content/meta/story_schedule.json, systems/StoryScheduler.gd, scenes/MainGame.gd, tools/{story_schedule.py,event_director_audit.py,event_graph.py,StoryScheduleCheck.gd,arc_flow_sim.py,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 35주 연락과 원룸 방문이 겹칠 때의 순서, 이사 자격과 공동주거, 주차별 선택 기록, 45주 초대가 없는 경우와 진행 중 저장을 대조한다.
+- [~] 확인 중 범위 추가. 도구가 상수로 열리던 원룸 방문을 일정표에서 처음 찾아 상태 검사 1개가 실패했다. 이전 목록에서 빠진 장면은 없고 새로 인식한 장면은 원룸 방문 하나다. content/meta/exposed_event_state_contracts.json과 tools/exposed_state_consistency_audit.py에 해당 장면의 주거·장소 분류와 검사 범위를 반영한다. 게임과 플레이 비교 기준은 유지한다.
