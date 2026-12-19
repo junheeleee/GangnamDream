@@ -30,6 +30,7 @@ CALL = re.compile(r'var (\w+) := STORY_SCHEDULER\.pick\("(\w+)", (?:t|GameState\
 META_FLAGS = frozenset(re.findall(r'data\["(\w+)"\] = true',
                                   (ROOT / "autoloads/MetaProgression.gd").read_text(encoding="utf-8")))
 KEYS = ("present", "all", "none")
+FILM_CHECKS = ("unread_introduction", "track_visited", "second_shop_visit")
 # Each bridge slot can consume a choice and then fall through to the next.
 BRIDGE_SLOTS = ("first_settlement", "thin_wall", "investment_guidance",
                 "first_salary", "office_routine", "night_routine")
@@ -47,7 +48,7 @@ def name(key):
 
 def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
-        *KEYS, "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
+        *KEYS, *FILM_CHECKS, "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit_requires",
         "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
@@ -67,7 +68,7 @@ def validate_conditions(conditions, where, *, alternative=False):
     for field in ("min_job_tenure", "max_job_tenure", "min_investment_skill"):
         if field in conditions:
             require(type(conditions[field]) is int and conditions[field] >= 0, where + " " + field)
-    for field in ("paid_job", "standard_pay_window", "unrealized_loss", "story_rule", "unless_shared_home"):
+    for field in (*FILM_CHECKS, "paid_job", "standard_pay_window", "unrealized_loss", "story_rule", "unless_shared_home"):
         if field in conditions:
             require(conditions[field] is True, where + " " + field)
     if "exclude_job_category" in conditions:
@@ -201,11 +202,12 @@ def validate(table, main):
     require(order.index("exam_calendar") < order.index("year_boundary")
             < order.index("first_night_recovery") < order.index("first_month_home")
             < order.index("move_out"), "year and moving-day priority")
-    require(order.index("father_calls") < order.index("gangnam_followup") < order.index("first_salary"),
+    require(order.index("father_calls") < order.index("visit_followups") < order.index("first_salary"),
             "Gangnam visit recovery priority")
     require(order.index("first_salary") < order.index("first_loss") < order.index("office_routine"),
             "first loss must follow salary and precede office routine")
-    require(order.index("specialization") < order.index("first_shift") < order.index("new_game_plus"),
+    require(order.index("specialization") < order.index("first_shift")
+            < order.index("track_regular") < order.index("new_game_plus"),
             "first shift priority")
     require(order.index("wealth_isolation") < order.index("resignation") < order.index("specialization_outcomes"),
             "resignation priority")
@@ -255,6 +257,12 @@ def validate(table, main):
                 validate_conditions(row["prefer"], where)
             for guard in (row["when"], row.get("prefer", {})):
                 for condition in (guard, *guard.get("any_of", [])):
+                    if any(field in condition for field in FILM_CHECKS):
+                        require(row["when"].get("full_run") is True and condition.get("full_run", True),
+                                where + " requires a full run")
+                    if "unread_introduction" in condition:
+                        require("fallback" not in row and condition is row["when"],
+                                where + " ambiguous introduction")
                     if "age" in condition:
                         require(SLOT_CONTEXT.get(slot) == AGE_QUERY, where + " missing preview context")
                     if "father_passed" in condition:
@@ -298,6 +306,8 @@ def flag_reads():
                         for clause in rule_clauses(row["id"]):
                             if clause["path"].startswith("flags."):
                                 yield clause["path"][6:], f"story_rules.json [{slot}/{row['id']}]"
+                    if branch.get("track_visited"):
+                        yield "horse_world", f"story_schedule.json [{slot}/{row['id']}]"
                     for field in ("after_flag_week", "hanbit_requires"):
                         if field in branch:
                             yield branch[field], f"story_schedule.json [{slot}/{row['id']}]"

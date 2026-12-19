@@ -25,7 +25,16 @@ def scheduled_sections():
                 label = "프롤로그를 마친 뒤"
             if slot == "first_month_home":
                 label += " · 새집 첫날을 본 뒤"
-            if slot == "gangnam_followup":
+            if slot == "track_regular":
+                if row["when"]["full_run"]:
+                    label += " · 경마장 방문"
+                    if "any_of" in row["when"]:
+                        label += " 또는 편의점 재방문 후 경마에 관심"
+                else:
+                    label += " · 이전 진행 방식, 경마에 관심이 있고 현금 100만 원 이상"
+            if "arc_sangchul_met_seen" in row["when"].get("all", []) and slot == "visit_followups":
+                label += " · 상철을 처음 만난 뒤"
+            if "arc_gangnam_visit_alone_seen" in row["when"].get("all", []):
                 label += " · 강남 방문 후 놓친 장면"
             if row["when"].get("job") == "":
                 label += " 무직"

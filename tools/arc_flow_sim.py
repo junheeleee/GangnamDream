@@ -256,7 +256,9 @@ for ind, tx in merged:
         slot = call.group(2)
         if slot == "year_boundary":
             continue  # Handled once, before the deferred queue.
-        for event_id in story_schedule.targets(slots[slot]):
+        # Multiple windows for one encounter still represent one pick.
+        # legacy_pick evaluates all rows in the slot, including alternate dates.
+        for event_id in dict.fromkeys(story_schedule.targets(slots[slot])):
             triggers.append((event_id, [c for _, c in stack] + [(slot, event_id)]))
     if m_ret:
         conds = [c for _, c in stack]

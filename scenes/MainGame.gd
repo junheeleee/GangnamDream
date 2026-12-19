@@ -9058,19 +9058,9 @@ func _next_arc_id(
 	if not first_job_arc.is_empty():
 		return first_job_arc
 
-	# The paper is on the convenience-store table. A voluntary visit to the
-	# track brings this encounter forward. A returning shop customer can
-	# run into the same regular in year two, even with an empty wallet.
-	if not f.get("racetrack_mentor_done", false) and not f.get("racetrack_guide_met", false):
-		if FULL_STORY_FLOW.is_full_run():
-			if t >= 24 and t not in range(46, 64) and YEAR_ONE_FILM.room_for_introduction(t) and not YEAR_ONE_FILM.read("racetrack_mentor_meet"):
-				var horse_world: Dictionary = f.get("horse_world", {})
-				var visited_track: bool = not horse_world.get("roster", []).is_empty()
-				var returned_to_shop: bool = t >= 52 and YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN)
-				if visited_track or (returned_to_shop and f.get("gambling_tempted", false)):
-					return "racetrack_mentor_meet"
-		elif t >= 12 and f.get("gambling_tempted", false) and GameState.money >= 1_000_000:
-			return "racetrack_mentor_meet"
+	var regular_id := STORY_SCHEDULER.pick("track_regular", t, f)
+	if not regular_id.is_empty():
+		return regular_id
 
 	var replay_id := STORY_SCHEDULER.pick("new_game_plus", t, f, {"father_passed": father_is_passed})
 	if not replay_id.is_empty():
@@ -9252,15 +9242,10 @@ func _next_arc_id(
 			and not f.get("arc_jaehyuk_sangchul_echo_seen", false):
 		return "arc_jaehyuk_sangchul_echo"
 
-	# ── 임상철 관계 심화 ──
-	if t >= 28 and f.get("arc_sangchul_met_seen", false) \
-			and not f.get("arc_sangchul_02_seen", false):
-		return "arc_sangchul_02_coffee"
-
-	# Old saves can lack the immediate follow-up to the Gangnam visit.
-	var gangnam_id := STORY_SCHEDULER.pick("gangnam_followup", t, f)
-	if not gangnam_id.is_empty():
-		return gangnam_id
+	# The coffee invitation precedes recovery of a missed Gangnam follow-up.
+	var visit_id := STORY_SCHEDULER.pick("visit_followups", t, f)
+	if not visit_id.is_empty():
+		return visit_id
 
 	# A bridged paycheck can change the next decision in the same week.
 	var salary_id := STORY_SCHEDULER.pick("first_salary", t, f, {"paid_job": _has_pay_for_story})

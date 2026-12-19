@@ -72,6 +72,11 @@
       {"id":"arc_first_job_week_delivery","weeks":[3,null],"priority":20,"when":{"job":"job_02","max_job_tenure":1,"after_flag_week":"job_started_turn","none":["arc_first_job_week_seen"]}},
       {"id":"arc_first_job_week","weeks":[3,null],"priority":30,"when":{"max_job_tenure":1,"after_flag_week":"job_started_turn","none":["arc_first_job_week_seen"]}}
     ],
+    "track_regular": [
+      {"id":"racetrack_mentor_meet","weeks":[24,45],"priority":10,"when":{"none":["racetrack_mentor_done","racetrack_guide_met"],"full_run":true,"unread_introduction":true,"track_visited":true}},
+      {"id":"racetrack_mentor_meet","weeks":[64,null],"priority":20,"when":{"none":["racetrack_mentor_done","racetrack_guide_met"],"full_run":true,"unread_introduction":true,"any_of":[{"track_visited":true},{"from_week":52,"second_shop_visit":true,"all":["gambling_tempted"]}]}},
+      {"id":"racetrack_mentor_meet","weeks":[12,null],"priority":30,"when":{"none":["racetrack_mentor_done","racetrack_guide_met"],"full_run":false,"all":["gambling_tempted"],"min_money":1000000}}
+    ],
     "new_game_plus": [
       {"id":"arc_sangchul_ng_meet","weeks":[10,null],"priority":10,"when":{"meta":"sangchul_truth_ever_known","first_meeting":"sangchul","none":["arc_sangchul_ng_seen","arc_sangchul_met_seen"]}},
       {"id":"arc_daeun_ng_meet","weeks":[9,null],"priority":20,"when":{"meta":"daeun_ending_ever_seen","first_meeting":"daeun","none":["arc_daeun_ng_seen","arc_daeun_met"]}},
@@ -96,8 +101,9 @@
       {"id":"arc_father_quiet_call","weeks":[16,19],"priority":20,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_quiet_call_seen"]}},
       {"id":"arc_father_02_signal","weeks":[21,null],"priority":30,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_02_done"]}}
     ],
-    "gangnam_followup": [
-      {"id":"arc_four_months_in","weeks":[22,null],"priority":10,"when":{"all":["arc_gangnam_visit_alone_seen"],"none":["arc_four_months_seen"]}}
+    "visit_followups": [
+      {"id":"arc_sangchul_02_coffee","weeks":[28,null],"priority":10,"when":{"all":["arc_sangchul_met_seen"],"none":["arc_sangchul_02_seen"]}},
+      {"id":"arc_four_months_in","weeks":[22,null],"priority":20,"when":{"all":["arc_gangnam_visit_alone_seen"],"none":["arc_four_months_seen"]}}
     ],
     "first_salary": [
       {"id":"arc_paycheck_reality","weeks":[14,null],"priority":10,"when":{"paid_job":true,"none":["arc_paycheck_reality_seen"],"any_of":[{"through_week":17},{"standard_pay_window":true}]}}

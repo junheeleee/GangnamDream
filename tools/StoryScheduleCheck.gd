@@ -34,6 +34,7 @@ func _ready() -> void:
 	_check_employment_changes()
 	_check_moving_day()
 	_check_calendar()
+	_check_encounters()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -656,12 +657,12 @@ func _check_calendar() -> void:
 			flags[expected + "_seen"] = true
 			_expect(SCHEDULE.pick(slot, week, flags, preview), "", "last night once")
 	flags = {"arc_gangnam_visit_alone_seen": true}
-	_expect(SCHEDULE.pick("gangnam_followup", 21, flags), "", "before the visit window")
-	_expect(SCHEDULE.pick("gangnam_followup", 22, {}), "", "missing visit")
+	_expect(SCHEDULE.pick("visit_followups", 21, flags), "", "before the visit window")
+	_expect(SCHEDULE.pick("visit_followups", 22, {}), "", "missing visit")
 	for week in [22, 48, 241]:
-		_expect(SCHEDULE.pick("gangnam_followup", week, flags), "arc_four_months_in", "lost follow-up")
+		_expect(SCHEDULE.pick("visit_followups", week, flags), "arc_four_months_in", "lost follow-up")
 	flags.arc_four_months_seen = true
-	_expect(SCHEDULE.pick("gangnam_followup", 22, flags), "", "already followed up")
+	_expect(SCHEDULE.pick("visit_followups", 22, flags), "", "already followed up")
 	flags = {"arc_housing_new_life_seen": true}
 	GameState.housing = "gosiwon"
 	_expect(SCHEDULE.pick("first_month_home", 37, flags), "", "back in the gosiwon")
@@ -672,3 +673,58 @@ func _check_calendar() -> void:
 				"arc_y1_new_room_first_month" if week == 37 else "", "first month W%d" % week)
 	flags.arc_y1_new_room_first_month_seen = true
 	_expect(SCHEDULE.pick("first_month_home", 37, flags), "", "first month once")
+
+
+func _check_encounters() -> void:
+	var flags := {"arc_sangchul_met_seen": true}
+	_expect(SCHEDULE.pick("visit_followups", 27, flags), "", "early coffee")
+	_expect(SCHEDULE.pick("visit_followups", 28, {}), "", "never met Sangchul")
+	flags.arc_gangnam_visit_alone_seen = true
+	var rows: Array = SCHEDULE.TABLE.data.slots.visit_followups.duplicate(true)
+	rows.reverse()
+	_expect(SCHEDULE.select(rows, 28, flags), "arc_sangchul_02_coffee", "coffee before recovery")
+	flags.arc_sangchul_02_seen = true
+	_expect(SCHEDULE.pick("visit_followups", 28, flags), "arc_four_months_in", "coffee already served")
+
+	var slot := "track_regular"
+	var event := "racetrack_mentor_meet"
+	flags = {"gambling_tempted": true}
+	GameState.flags = flags
+	GameState.event_log = []
+	GameState.money = 999999
+	_expect(SCHEDULE.pick(slot, 12, flags), "", "one won short")
+	GameState.money = 1000000
+	_expect(SCHEDULE.pick(slot, 11, flags), "", "before the legacy window")
+	_expect(SCHEDULE.pick(slot, 12, flags), event, "exact legacy threshold")
+	_expect(SCHEDULE.pick(slot, 52, flags), event, "full-run break does not affect old saves")
+	_expect(SCHEDULE.pick(slot, 52, {}), "", "money alone")
+	var reads := {}
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}
+	_expect(SCHEDULE.pick(slot, 64, flags), "", "legacy threshold cannot unlock a full run")
+	GameState.money = 0
+	flags.horse_world = {"roster": []}
+	_expect(SCHEDULE.pick(slot, 24, flags), "", "empty roster")
+	flags.horse_world.roster = [{"id": "horse"}]
+	flags.erase("gambling_tempted")
+	for week in range(1, 242):
+		var open := (week >= 24 and week <= 45) or week >= 64
+		_expect(SCHEDULE.pick(slot, week, flags), event if open else "", "visited W%d" % week)
+	GameState.event_log = [{"turn": 60, "event_id": "arc_sangchul_01_meet"}]
+	_expect(SCHEDULE.pick(slot, 64, flags), "", "another introduction four weeks ago")
+	_expect(SCHEDULE.pick(slot, 65, flags), event, "five weeks apart")
+	GameState.event_log = []
+	flags.erase("horse_world")
+	reads["24"] = [{"event_id": "arc_y1_daeun_second_crossing"}]
+	_expect(SCHEDULE.pick(slot, 64, flags), "", "shop receipt alone")
+	flags.gambling_tempted = true
+	_expect(SCHEDULE.pick(slot, 63, flags), "", "shop route during the break")
+	_expect(SCHEDULE.pick(slot, 64, flags), event, "returning customer without cash")
+	for receipt in ["racetrack_mentor_done", "racetrack_guide_met"]:
+		flags[receipt] = true
+		_expect(SCHEDULE.pick(slot, 64, flags), "", receipt)
+		flags.erase(receipt)
+	reads["29"] = [{"event_id": event}]
+	var before := flags.duplicate(true)
+	_expect(SCHEDULE.pick(slot, 64, flags), "", "read receipt without flags")
+	if GameState.flags != before:
+		errors.append("meeting lookup changed the save")

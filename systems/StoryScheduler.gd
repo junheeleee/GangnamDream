@@ -104,6 +104,15 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	if conditions.has("full_run") and FLOW.is_full_run() != conditions.full_run:
 		return false
+	# A full run records first encounters in the film even if older flags
+	# are missing. The shop receipt alone is not a first meeting.
+	if conditions.get("unread_introduction", false):
+		if not FILM.room_for_introduction(facts.week) or FILM.read(facts.event_id):
+			return false
+	if conditions.get("track_visited", false) and flags.get("horse_world", {}).get("roster", []).is_empty():
+		return false
+	if conditions.get("second_shop_visit", false) and not FILM.read(FILM.DAEUN):
+		return false
 	# Delayed follow-ups own their turn even if the recovery window is open.
 	if conditions.get("unless_deferred", false) and GameState.has_deferred_event(facts.event_id):
 		return false
