@@ -8421,11 +8421,9 @@ func _story_graph_contract_event_id(
 	# month window and facts, so a follow_up_event can never bypass the router.
 	# Required same-scene closures recover before deferred/route owners can
 	# consume the final week of their exact window.
-	if t >= 25 and t <= 240 \
-			and not GameState.uses_shared_home_presentation() \
-			and f.get("arc_goshiwon_goodbye_seen", false) \
-			and not f.get("arc_housing_new_life_seen", false):
-		return "arc_housing_new_life"
+	var home_id := STORY_SCHEDULER.pick("first_night_recovery", t, f)
+	if not home_id.is_empty():
+		return home_id
 	if t >= 193 and t <= 208 \
 			and f.get("arc_37_reckoning_seen", false) \
 			and not f.get("arc_final_year_start_seen", false):
@@ -9027,12 +9025,9 @@ func _next_arc_id(
 		if not post_demo_hyunsu_result.is_empty():
 			return post_demo_hyunsu_result
 
-	# ══ 고시원 탈출 — 이사한 첫 턴에 감정 장면 (어느 턴이든) ══
-	if GameState.housing != "gosiwon" \
-			and not GameState.uses_shared_home_presentation() \
-			and not f.get("arc_goshiwon_goodbye_seen", false) \
-			and not f.get("arc_housing_new_life_seen", false):
-		return "arc_goshiwon_goodbye"
+	var move_id := STORY_SCHEDULER.pick("move_out", t, f)
+	if not move_id.is_empty():
+		return move_id
 
 	# ══ 그림자 이벤트 — N턴 후 과거 선택이 되돌아온다 ══════════
 	if not preview_only:

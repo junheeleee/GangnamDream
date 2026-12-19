@@ -48,7 +48,7 @@ def validate_conditions(conditions, where, *, alternative=False):
         *KEYS, "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit_requires",
-        "father_passed", "available_in_build",
+        "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "from_week",
         "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
         "min_investment_skill", "unrealized_loss", "story_rule",
@@ -65,7 +65,7 @@ def validate_conditions(conditions, where, *, alternative=False):
     for field in ("min_job_tenure", "max_job_tenure", "min_investment_skill"):
         if field in conditions:
             require(type(conditions[field]) is int and conditions[field] >= 0, where + " " + field)
-    for field in ("paid_job", "standard_pay_window", "unrealized_loss", "story_rule"):
+    for field in ("paid_job", "standard_pay_window", "unrealized_loss", "story_rule", "unless_shared_home"):
         if field in conditions:
             require(conditions[field] is True, where + " " + field)
     if "exclude_job_category" in conditions:
@@ -92,8 +92,10 @@ def validate_conditions(conditions, where, *, alternative=False):
         require(type(conditions["father_passed"]) is bool, where + " father")
     if "available_in_build" in conditions:
         require(conditions["available_in_build"] is True, where + " build gate")
-    if "housing" in conditions:
-        require(name(conditions["housing"]), where + " housing")
+    for field in ("housing", "exclude_housing"):
+        if field in conditions:
+            require(name(conditions[field]), where + " " + field)
+    require(not {"housing", "exclude_housing"} <= conditions.keys(), where + " conflicting housing filters")
     require(type(conditions.get("full_run", False)) is bool, where + " full_run")
     require(conditions.get("tendency", "") in ("", "career", "invest", "found"),
             where + " tendency")
@@ -159,7 +161,26 @@ def validate_rule_window(row, where):
     require(row["weeks"] == [bounds["gte"], bounds["lte"]], where + " story rule window")
 
 
-def validate(table, block):
+def _routing_source(main):
+    """Inspect the recovery helper where the weekly director consumes its result."""
+    def body(method):
+        parts = main.split("func " + method + "(")
+        require(len(parts) == 2, "missing or duplicate " + method)
+        return parts[1].split("\nfunc ", 1)[0]
+
+    director = body("_next_arc_id")
+    graph = body("_story_graph_contract_event_id")
+    call = "var graph_contract_id := _story_graph_contract_event_id("
+    route = (call + "\n\t\tt, f, father_is_passed)\n"
+             "\tif not graph_contract_id.is_empty():\n\t\treturn graph_contract_id")
+    require(director.count("_story_graph_contract_event_id(") == 1 and route in director,
+            "unwired graph recovery")
+    head, tail = director.split(call)
+    return head + "\n" + graph + "\n" + tail
+
+
+def validate(table, main):
+    block = _routing_source(main)
     require(set(table) == {"schema_version", "slots"} and table["schema_version"] == 1,
             "schema")
     slots = table["slots"]
@@ -240,10 +261,10 @@ def validate(table, block):
     return slots
 
 
-def read():
-    main = (ROOT / "scenes/MainGame.gd").read_text(encoding="utf-8")
-    block = main.split("func _next_arc_id(", 1)[1].split("\nfunc ", 1)[0]
-    return validate(json.loads(TABLE.read_text(encoding="utf-8")), block)
+def read(main=None):
+    if main is None:
+        main = (ROOT / "scenes/MainGame.gd").read_text(encoding="utf-8")
+    return validate(json.loads(TABLE.read_text(encoding="utf-8")), main)
 
 
 def targets(rows):
@@ -280,6 +301,10 @@ def legacy_pick(rows, state, *, father_passed=None):
         if "father_passed" in c and father_passed != c["father_passed"]:
             return False
         if c.get("available_in_build") and getattr(state, "demo_build", False):
+            return False
+        if "exclude_housing" in c and state.housing == c["exclude_housing"]:
+            return False
+        if c.get("unless_shared_home") and state.uses_shared_home_presentation():
             return False
         if any(key not in state.flags for key in c.get("present", [])):
             return False

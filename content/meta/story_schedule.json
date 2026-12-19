@@ -10,6 +10,12 @@
       {"id":"hyunsu_result_pass","weeks":[26,29],"priority":20,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen","hyunsu_encouraged"],"none":["hyunsu_passed","hyunsu_failed"]}},
       {"id":"hyunsu_result_fail","weeks":[26,29],"priority":30,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen"],"none":["hyunsu_passed","hyunsu_failed","hyunsu_encouraged"],"hyunsu_receipt":false}}
     ],
+    "first_night_recovery": [
+      {"id":"arc_housing_new_life","weeks":[25,240],"priority":10,"when":{"unless_shared_home":true,"all":["arc_goshiwon_goodbye_seen"],"none":["arc_housing_new_life_seen"]}}
+    ],
+    "move_out": [
+      {"id":"arc_goshiwon_goodbye","weeks":[1,null],"priority":10,"when":{"exclude_housing":"gosiwon","unless_shared_home":true,"none":["arc_goshiwon_goodbye_seen","arc_housing_new_life_seen"]}}
+    ],
     "opening": [
       {"id":"arc_intro_01_meal","weeks":[2,8],"priority":10,"when":{"none":["arc_intro_meal_seen"],"all":["opening_interview_application_sent"],"after_flag_week":"opening_interview_application_turn","job":""}},
       {"id":"arc_intro_02_dad_call","weeks":[3,null],"priority":20,"when":{"father_passed":false,"none":["arc_intro_dad_seen"],"unless_consumed":"opening_interview_math","any_of":[{"all":["arc_intro_meal_seen"]},{"full_run":true,"through_week":8,"all":["story_job_unlocked"]}]}},

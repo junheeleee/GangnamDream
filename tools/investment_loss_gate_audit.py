@@ -82,7 +82,7 @@ def source_errors(current, table, scheduler):
         failures.append("live holding/registered asset/finite positive quote predicate differs")
     owner = _gd_function_source(source, "_next_arc_id")
     try:
-        slots = story_schedule.validate(table, owner)
+        slots = story_schedule.validate(table, source)
     except (KeyError, TypeError, ValueError) as exc:
         return failures + ["invalid loss schedule wiring: " + str(exc)]
     rows = [(slot, row) for slot, group in slots.items() for row in group

@@ -26,6 +26,12 @@ def scheduled_sections():
             if "max_job_tenure" in row["when"]:
                 label += f" · 근속 {row['when']['max_job_tenure']}개월 이하"
                 label += " · " + row["when"].get("job", "그 외 직업")
+            if row["when"].get("exclude_housing") == "gosiwon":
+                label += " · 고시원 퇴실 후"
+            if row["when"].get("unless_shared_home"):
+                label += " · 공동주거 중 제외"
+            if slot == "first_night_recovery":
+                label += " · 퇴실 장면 뒤 누락된 첫날"
             if slot == "resignation":
                 label += " · 자발적 퇴사 직후"
             if "hanbit_fieldwork" in row["when"].get("present", []):

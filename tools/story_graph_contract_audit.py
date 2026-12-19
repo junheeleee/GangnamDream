@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from typing import Any, Callable
 
 import demo_localization_scope as demo_scope
+import story_schedule
 
 
 
@@ -1005,10 +1006,27 @@ def validate(data: Inputs) -> list[str]:
         errors.append("M25/M28 Father bridge has duplicate or missing product ingress")
     if '"arc_y3_jaehyuk_no_contact"' in data.main_source:
         errors.append("M30 dormant no-contact draft gained product ingress")
+    # First-night recovery shares a helper with the year-five deadline.
+    # Check the return at that site as well as its receipt and exact window.
+    first_night = 'STORY_SCHEDULER.pick("first_night_recovery", t, f)'
+    if not 0 <= helper.find(first_night) < helper.find("if t >= 193 and t <= 208"):
+        errors.append("first night must recover before the year-five owner")
+    try:
+        slots = story_schedule.read(source)
+        roots = [(slot, row) for slot, rows in slots.items() for row in rows
+                 if "arc_housing_new_life" in story_schedule.targets([row])]
+        if len(roots) != 1 or roots[0][0] != "first_night_recovery":
+            errors.append("expected one scheduled first-night recovery")
+        else:
+            row = roots[0][1]
+            if row["weeks"] != [25, 240] or "fallback" in row or row["when"] != {
+                "all": ["arc_goshiwon_goodbye_seen"], "none": ["arc_housing_new_life_seen"],
+                "unless_shared_home": True,
+            }:
+                errors.append("first-night window or move receipt changed")
+    except (ValueError, OSError) as exc:
+        errors.append("invalid recovery schedule: " + str(exc))
     for fragment in (
-        "if t >= 25 and t <= 240",
-        'f.get("arc_goshiwon_goodbye_seen", false)',
-        'return "arc_housing_new_life"',
         "if t >= 193 and t <= 208",
         "if t >= 197 and t <= 208",
         'not GameState.has_deferred_event("arc_37_reckoning")',
@@ -1026,7 +1044,7 @@ def validate(data: Inputs) -> list[str]:
     ):
         if fragment not in helper:
             errors.append(f"typed same-scene recovery missing: {fragment}")
-    if helper.count('return "arc_housing_new_life"') != 1 \
+    if 'return "arc_housing_new_life"' in source \
             or helper.count('return "arc_final_year_start"') != 1:
         errors.append("same-scene recovery is duplicated inside the typed router")
     causal_start = source.find("func _route_chapter5_causal_week(")
@@ -1095,6 +1113,11 @@ def run_self_test(base: Inputs) -> tuple[list[str], int]:
             cases.append((name, fn))
             return fn
         return register
+
+    @case("lost_first_night_recovery")
+    def _(data: Inputs) -> None:
+        data.main_source = data.main_source.replace(
+            'pick("first_night_recovery", t, f)', 'pick("move_out", t, f)')
 
     @case("forbidden_raw_edge")
     def _(data: Inputs) -> None:

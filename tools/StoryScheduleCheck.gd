@@ -32,6 +32,7 @@ func _ready() -> void:
 	_check_work_and_assets()
 	_check_specialization()
 	_check_employment_changes()
+	_check_moving_day()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -587,3 +588,39 @@ func _check_employment_changes() -> void:
 		_expect(SCHEDULE.pick("resignation", week, notice), "arc_quit_job", "peek preserves notice")
 	notice.arc_quit_job_seen = true
 	_expect(SCHEDULE.pick("resignation", 40, notice), "", "already resigned")
+
+
+func _check_moving_day() -> void:
+	GameState.turn = 120
+	GameState.event_log = []
+	GameState.story_facts = {}
+	var goodbye := "arc_goshiwon_goodbye"
+	var night := "arc_housing_new_life"
+	# The raw housing field can lag an old save's receipt. It gates leaving,
+	# never the recovery of the second half of the same evening.
+	for home in ["gosiwon", "oneroom", "gangnam"]:
+		GameState.housing = home
+		for pair in [
+			[{}, false],
+			[{"arc_daeun_wedding_day_seen": true}, true],
+			[{"arc_daeun_wedding_day_seen": true, "daeun_divorced": true}, false],
+			[{"arc_jiyeon_wedding_gap_seen": true}, true],
+			[{"arc_jiyeon_wedding_night_seen": true}, true],
+			[{"arc_jiyeon_wedding_gap_seen": true, "jiyeon_left": true}, false],
+		]:
+			GameState.flags = pair[0].duplicate(true)
+			var flags := GameState.flags
+			var shared: bool = pair[1]
+			var expected := goodbye if home != "gosiwon" and not shared else ""
+			_expect(SCHEDULE.pick("move_out", 999, flags), expected, "late move %s" % home)
+			_expect(SCHEDULE.pick("first_night_recovery", 25, flags), "", "no move receipt")
+			flags.arc_goshiwon_goodbye_seen = true
+			_expect(SCHEDULE.pick("move_out", 25, flags), "", "left once")
+			for week in [24, 25, 193, 240, 241]:
+				var due: bool = week >= 25 and week <= 240 and not shared
+				_expect(SCHEDULE.pick("first_night_recovery", week, flags),
+						night if due else "", "first night %s W%d" % [home, week])
+			flags.arc_housing_new_life_seen = true
+			_expect(SCHEDULE.pick("first_night_recovery", 25, flags), "", "settled once")
+			flags.erase("arc_goshiwon_goodbye_seen")
+			_expect(SCHEDULE.pick("move_out", 25, flags), "", "already settled")

@@ -51,6 +51,12 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	# Only the director reconciles old death receipts. Missing context never means alive.
 	if conditions.has("father_passed") and facts.context.get("father_passed") != conditions.father_passed:
 		return false
+	# The raw contract can change while a couple still lives together.
+	# A missing first night in an old save needs only the earlier move receipt.
+	if conditions.has("exclude_housing") and GameState.housing == conditions.exclude_housing:
+		return false
+	if conditions.get("unless_shared_home", false) and GameState.uses_shared_home_presentation():
+		return false
 	# An empty fieldwork dictionary still means that the player opted in.
 	for key in conditions.get("present", []):
 		if not flags.has(key):

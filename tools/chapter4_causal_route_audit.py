@@ -499,7 +499,7 @@ def validate_intro_route_source(source: str, table: dict | None = None) -> list[
     if table is None:
         table = json.loads(story_schedule.TABLE.read_text(encoding="utf-8"))
     try:
-        slots = story_schedule.validate(table, router)
+        slots = story_schedule.validate(table, source)
     except ValueError as exc:
         return [str(exc)]
     errors: list[str] = []

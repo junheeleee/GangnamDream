@@ -1162,11 +1162,9 @@ def story_graph_contract_event(S):
     t = S.t
     f = S.flags
     father_is_passed = father_death_is_monotonic(S)
-    if 25 <= t <= 240 \
-            and not S.uses_shared_home_presentation() \
-            and f.get("arc_goshiwon_goodbye_seen") \
-            and not f.get("arc_housing_new_life_seen"):
-        return "arc_housing_new_life"
+    recovered = story_schedule.legacy_pick(slots["first_night_recovery"], S)
+    if recovered:
+        return recovered
     if 193 <= t <= 208 \
             and f.get("arc_37_reckoning_seen") \
             and not f.get("arc_final_year_start_seen"):
