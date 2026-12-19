@@ -69,6 +69,7 @@ var father_known_cases := 0
 var father_money_cases := 0
 var father_medical_cases := 0
 var father_terminal_cases := 0
+var year_close_recall_cases := 0
 var father_w190_cases := 0
 var father_w190_memory_cases := 0
 var father_w190_choice_cases := 0
@@ -471,12 +472,50 @@ func _check_father_p0_passed_w190_routes(game: Node) -> void:
 		father_w190_route_cases += 1
 		_father_p0_expect(passed, "w190_route/%s" % fixture["label"])
 
+# Project only the choice's real receipts, without applying live economy or
+# profile writes. Earlier memories must not shadow the choice from two weeks ago.
+func _check_year_close_recall(story: Node, language: String) -> void:
+	var saved_flags := GameState.flags
+	var saved_cast := GameState.cast
+	var saved_event: Dictionary = story.get("_current")
+	var roles := ["relationship", "body", "family"]
+	for route: String in ["daeun", "unattached", "jiyeon"]:
+		var event: Dictionary = DataRegistry.find_event("arc_y4_year_close_" + route)
+		var choices: Array = event.get("choices", [])
+		if choices.size() != roles.size():
+			failures.append(language + "/W190 missing choices/" + route)
+			continue
+		for passed in [false, true]:
+			for i in roles.size():
+				GameState.cast = {}
+				GameState.flags = {"arc_y4_midpoint_receipt_seen": true, "year3_weighted": true}
+				if passed:
+					GameState.flags.father_passed = true
+				for flag: String in choices[i].get("flags", []):
+					GameState.flags[flag] = true
+				var id := EventManager.live_event_variant_id("arc_year4_close")
+				var expected_id := "arc_year4_close_father_passed" if passed else "arc_year4_close"
+				var row: Dictionary = DataRegistry.find_event(id)
+				var key: String = "arc_y4_year_close_protected_" + roles[i]
+				var raw: String = row.get("description_if_known", {}).get(key, "")
+				story.set("_current", row)
+				var expected: String = story.call("_fmt", raw)
+				var actual: String = story.call("_resolved_story_description", row)
+				if id != expected_id or expected.is_empty() or not actual.begins_with(expected):
+					failures.append("%s/W190→192/%s/%s/%s" % [language, route, id, key])
+				year_close_recall_cases += 1
+	story.set("_current", saved_event)
+	GameState.flags = saved_flags
+	GameState.cast = saved_cast
+
+
 func _check_father_p0_locales(story: Node) -> void:
 	for language: String in PERSON_DEAL_LOCALES:
 		LocaleManager.language = language
 		DataRegistry.reload()
 		_check_father_p0_known(story, language)
 		_check_father_p0_w190(story, language)
+		_check_year_close_recall(story, language)
 		_check_father_p0_money(story, language)
 		_check_father_p0_terminals(language)
 
@@ -550,6 +589,8 @@ func _run() -> void:
 		failures.append("singleton GameState/MetaProgression changed by prepared fixture")
 	if normal_cases != 48 or missed_cases != 16:
 		failures.append("prepared case population drifted")
+	if year_close_recall_cases != 90:
+		failures.append("W190 to W192 prepared case population drifted")
 	if person_deal_cases != 65:
 		failures.append("person-deal prepared case population drifted")
 	if father_known_cases != 15 or father_money_cases != 10 \
@@ -564,6 +605,7 @@ func _run() -> void:
 			push_error("CHAPTER_FOUR_RELATIONSHIP_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
+	print("CHAPTER_FOUR_YEAR_CLOSE_RECALL_OK locales=5 cases=90 prepared_component_only=true")
 	print("CHAPTER_FOUR_PERSON_DEAL_CHECK_OK locales=5 cases=65 prepared_component_only=true")
 	print("CHAPTER_FOUR_FATHER_P0_CHECK_OK locales=5 known=15 money=10 " \
 		+ "medical=10 terminals=10 w190_variants=20 w190_memory=10 " \

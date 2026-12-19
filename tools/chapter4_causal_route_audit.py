@@ -43,35 +43,59 @@ FATHER_P0_KNOWN_KEYS = (
     "father_debt_felt",
 )
 FATHER_P0_CALLBACK = "callback_tried_to_go_father_echo"
-FATHER_P0_YEAR_CLOSE = (
-    "arc_y4_year_close_daeun",
-    "arc_y4_year_close_unattached",
-)
 
-# The P0 unit may add only description_if_known.father_passed to these two
-# localized W190 rows.  These fingerprints pin the original location, portrait,
-# base prose, existing memory prefixes, three choices, effects, and results.
-W190_PRESERVED_SHA256 = {
-    "ko": {
-        "arc_y4_year_close_daeun": "815c7099d16a792c1a9c5561724cc378d78dfdc41ec9ac02ef0627beec7fe7c7",
-        "arc_y4_year_close_unattached": "6cecdca0637270e0b3123b0695c941750f6f063e69b01667aeefef356869fa70",
-    },
-    "en": {
-        "arc_y4_year_close_daeun": "034a1f271f596808dd1f9da039a1baabfae738049380a29495024420539cc038",
-        "arc_y4_year_close_unattached": "b8bb569113ea810502fb7b10670e1b7b914c8c5b70b892d1678beb1d55921629",
-    },
-    "ja": {
-        "arc_y4_year_close_daeun": "d6f16c7853480a7e7000a8f015e760c5008ba1afc7dc22d50bd2c77499574f4d",
-        "arc_y4_year_close_unattached": "5a6862b0fa941f06c0446d49bbaa41c3d8ea1e57d26c9b0941a722450a5c57d6",
-    },
-    "zh-CN": {
-        "arc_y4_year_close_daeun": "657e4d7bec62114118d210ba7c55a2590880861caddc7b080d4d6dba2bf53061",
-        "arc_y4_year_close_unattached": "baeb3650f5bf6d16bfdf335fa69bce2d9eed20400bb47b43b1329dfeecbfee54",
-    },
-    "zh-TW": {
-        "arc_y4_year_close_daeun": "91514cebad1c14df89593a180162e12e70d1642b2af24c2db0371230b445da03",
-        "arc_y4_year_close_unattached": "fe38129ffe302954826286c4e28f40b320022ae92ad81474aa7b5910f9677a1d",
-    },
+# W190 is addressed by choice index in saves and in translated overlays.
+# The three receipts also select the first matching paragraph two weeks later.
+YEAR_CLOSE_FLAGS = tuple("arc_y4_year_close_protected_" + kind for kind in (
+    "relationship", "body", "family",
+))
+YEAR_CLOSE_RECALL = ("arc_year4_close", "arc_year4_close_father_passed")
+YEAR_CLOSE_MEMORY = tuple("father_crisis_contact_" + kind for kind in (
+    "present", "called", "missed",
+))
+# Background, portrait, optional belongings CG, route tags, setting and first action.
+YEAR_CLOSE_STAGES = {
+    "arc_y4_year_close_daeun": (
+        "cafe", "daeun_namsan", "cg_father_belongings_cafe_w190",
+        ["daeun", "year_close"], ("daeun", "cafe"), ("daeun", "saturday", "evening"),
+    ),
+    "arc_y4_year_close_unattached": (
+        "current_housing", "player_determined", "cg_father_belongings_desk_w190",
+        ["year_close", "internal"], ("desk",), ("thursday", "evening"),
+    ),
+    "arc_y4_year_close_jiyeon": (
+        "current_housing", "jiyeon_normal", None,
+        ["jiyeon", "year_close"], ("jiyeon", "busan", "seoul"), ("busan",),
+    ),
+}
+
+# Short, field-specific anchors in FATHER_P0_LOCALES order. Translation receipts
+# own the wording. In particular, neither a pause nor a paragraph break is a fact.
+YEAR_CLOSE_FACTS = {
+    "daeun": ("다은", "Daeun", "ダウン", "多恩", "多恩"),
+    "jiyeon": ("지연", "Jiyeon", "ジヨン", "智妍", "智妍"),
+    "cafe": ("카페", "caf[eé]", "カフェ", "咖啡", "咖啡"),
+    "desk": ("책상", "desk", "机", "书桌", "書桌"),
+    "busan": ("부산", "Busan", "釜山", "釜山", "釜山"),
+    "seoul": ("서울", "Seoul", "ソウル", "首尔", "首爾"),
+    "changwon": ("창원", "Changwon", "チャンウォン|昌原", "昌原", "昌原"),
+    "saturday": ("토요일", "Saturday", "土曜", "周六|星期六", "週六|星期六"),
+    "thursday": ("목요일", "Thursday", "木曜", "周四|星期四", "週四|星期四"),
+    "evening": ("저녁|밤", "evening|night", "夕方|夜|晩", "晚", "晚"),
+    "ticket": ("(?:열차|기차) *표|승차권", "ticket", "切符|乗車券", "车票", "車票"),
+    "call": ("통화|전화", "call", "通話|電話", "通话|电话", "通話|電話"),
+    "message": ("문자|메시지", "text|message", "メッセージ|メール", "短信|消息", "簡訊|訊息"),
+    "medicine": ("약 *봉[지투]", "medicine bag|medication bag", "薬袋|薬の袋", "药袋", "藥袋"),
+    "recheck": ("재검|재진|다시 검사", "recheck|checkup|follow[- ]up (?:exam|appointment)",
+                "再検査|再診|次の診察", "复查|复诊", "複查|複診|回診"),
+    "bill": ("병원비|청구서|진료비", "bill|hospital costs?", "病院代|請求書|医療費", "医药费|账单", "醫藥費|[帳賬]單"),
+    "billing office": ("원무과", "billing office|billing department", "会計窓口", "收费处", "批價櫃台"),
+    "deadline": ("기한|마감일|납부일", "due date|deadline", "期限", "期限", "期限"),
+    "two weeks": ("(?<![열0-9])(?:두|2) *주 *전", "(?<![0-9])(?:two|2) weeks (?:earlier|ago|before)", "(?<![十0-9])(?:二|2)週間前",
+                  "(?<![十0-9])[两二2]周前", "(?<![十0-9])[兩二2]週前"),
+    "calendar": ("달력|캘린더", "calendar", "カレンダー", "日历", "行事曆|日曆"),
+    "age": ("(?<![0-9])36 *세|서른여섯", "thirty[- ]six|(?<![0-9])36(?![0-9])",
+            "(?<![0-9])36歳|三十六歳", "(?<![0-9])36岁|三十六岁", "(?<![0-9])36歲|三十六歲"),
 }
 
 # Historical P0 fingerprints, retained as the before-image.  The approved
@@ -249,7 +273,7 @@ def load_father_p0_events() -> dict[str, dict[str, dict[str, Any]]]:
             "arc_father_passing_deal_room",
             *FATHER_P0_TERMINALS,
         },
-        "arc_year_close.json": set(FATHER_P0_YEAR_CLOSE),
+        "arc_year_close.json": set(YEAR_CLOSE_STAGES) | set(YEAR_CLOSE_RECALL),
         "callback_events_42.json": {
             FATHER_P0_CALLBACK,
             "callback_chose_money_father_echo",
@@ -760,10 +784,114 @@ def validate_story_queue_hard_state(
     return errors
 
 
+def validate_year_close(locale: str, events: dict[str, dict[str, Any]]) -> list[str]:
+    """Check the three W190 routes and both W192 callbacks without hashing prose."""
+    errors: list[str] = []
+    column = FATHER_P0_LOCALES.index(locale)
+
+    def prose(field: str, value: Any, *facts: str, named: bool = False) -> None:
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"{owner}/{field}: missing prose")
+            return
+        if placeholders(value) != ({"{name}"} if named else set()):
+            errors.append(f"{owner}/{field}: player placeholder changed")
+        for fact in facts:
+            if not re.search(YEAR_CLOSE_FACTS[fact][column], value, re.IGNORECASE):
+                errors.append(f"{owner}/{field}: missing {fact}")
+
+    for event_id, stage in YEAR_CLOSE_STAGES.items():
+        owner = f"W190/{locale}/{event_id}"
+        event = events.get(event_id)
+        if not isinstance(event, dict):
+            errors.append(f"{owner}: missing event")
+            continue
+        background, portrait, cg, tags, setting, first = stage
+        expected = {"id": event_id}
+        if locale == "ko":
+            expected.update({
+                "category": "story", "rarity": "story", "hidden": True, "weight": 0,
+                "conditions": {"min_turn": 9999}, "cooldown": 9999,
+                "tags": ["story", "arc", "year4", *tags],
+                "background": background, "portrait": portrait,
+            })
+            if cg:
+                expected["cg_if_known"] = {"father_passed": cg}
+        editable = {"title", "description", "description_memory_if_known", "choices"}
+        if cg:
+            editable.add("description_if_known")
+        actual = {k: v for k, v in event.items() if k not in editable}
+        if actual != expected:
+            errors.append(f"{owner}: presentation, conditions or routing changed")
+        prose("title", event.get("title"))
+        prose("description", event.get("description"), *setting,
+              named=locale == "en" or "daeun" not in setting)
+        memory = event.get("description_memory_if_known")
+        if not isinstance(memory, dict) or tuple(memory) != YEAR_CLOSE_MEMORY:
+            errors.append(f"{owner}: memory selector order changed")
+        else:
+            for key, fact in zip(YEAR_CLOSE_MEMORY, ("ticket", "call", "message")):
+                prose(key, memory[key], fact)
+        if cg:
+            passed = event.get("description_if_known")
+            if not isinstance(passed, dict) or tuple(passed) != ("father_passed",):
+                errors.append(f"{owner}: missing or extra death selector")
+            else:
+                prose("father_passed", passed["father_passed"], *setting, "medicine", named=True)
+                if passed["father_passed"] == event.get("description"):
+                    errors.append(f"{owner}: missing distinct belongings scene")
+
+        choices = event.get("choices")
+        if not isinstance(choices, list) or len(choices) != len(YEAR_CLOSE_FLAGS):
+            errors.append(f"{owner}: expected three ordered choices")
+            continue
+        labels = set()
+        for index, (choice, flag) in enumerate(zip(choices, YEAR_CLOSE_FLAGS)):
+            path = f"choices/{index}"
+            if not isinstance(choice, dict):
+                errors.append(f"{owner}/{path}: missing choice")
+                continue
+            behavior = {k: v for k, v in choice.items() if k not in ("text", "result_text")}
+            expected_choice = {
+                "choice_kind": "decision",
+                "flags": ["arc_y4_year_close_boundary_seen", flag],
+            } if locale == "ko" else {}
+            if behavior != expected_choice:
+                errors.append(f"{owner}/{path}: action, effects or next scene changed")
+            # Overlays have no flags. Check both label and result by role, so
+            # a translated row swapped with its neighbor cannot silently pass.
+            if index == 0:
+                label = result = first
+            elif index == 1:
+                label = result = ("recheck",)
+            elif "jiyeon" in setting:
+                label, result = ("bill",), ("bill", "deadline")
+            else:
+                label = ("bill", "changwon")
+                result = ("billing office", "deadline", "changwon")
+            prose(path + "/text", choice.get("text"), *label)
+            prose(path + "/result_text", choice.get("result_text"), *result, named=True)
+            if isinstance(choice.get("text"), str):
+                labels.add(choice["text"].strip())
+        if len(labels) != len(YEAR_CLOSE_FLAGS):
+            errors.append(f"{owner}: choices need distinct labels")
+
+    for event_id in YEAR_CLOSE_RECALL:
+        owner = f"W192/{locale}/{event_id}"
+        event = events.get(event_id)
+        known = event.get("description_if_known") if isinstance(event, dict) else None
+        if not isinstance(known, dict) or tuple(known)[:len(YEAR_CLOSE_FLAGS)] != YEAR_CLOSE_FLAGS:
+            errors.append(f"{owner}: year-end callbacks lost priority")
+            continue
+        for flag, facts in zip(YEAR_CLOSE_FLAGS, (
+                ("calendar",), ("recheck",), ("billing office", "bill", "deadline"))):
+            prose(flag, known[flag], "two weeks", "age", *facts, named=True)
+    return errors
+
+
 def validate_father_p0_content(
         localized: dict[str, dict[str, dict[str, Any]]],
         main_source: str) -> list[str]:
-    """Pin W188 death-notice prose, live continuation and unchanged cold routes/writes."""
+    """Pin the W188 notice and validate subsequent choices and recalls by behavior."""
     errors: list[str] = []
     old_hour_markers = {
         "ko": ("한 시간 전에", "한 시간만 빨랐"),
@@ -938,37 +1066,7 @@ def validate_father_p0_content(
                 f"father P0/{locale}: money terminal must compare one live assets token"
             )
 
-        for event_id in FATHER_P0_YEAR_CLOSE:
-            event = events.get(event_id, {})
-            preserved_w190 = {
-                key: event.get(key)
-                for key in (
-                    "background", "portrait", "description",
-                    "description_memory_if_known", "choices",
-                )
-            }
-            if canonical_sha256(preserved_w190) \
-                    != W190_PRESERVED_SHA256[locale][event_id]:
-                errors.append(
-                    f"father P0/{locale}/{event_id}: old location/memory/three choices changed"
-                )
-            passed_map = event.get("description_if_known")
-            if not isinstance(passed_map, dict) or tuple(passed_map) != ("father_passed",):
-                errors.append(
-                    f"father P0/{locale}/{event_id}: expected only father_passed DIK"
-                )
-                continue
-            passed_body = passed_map.get("father_passed")
-            if not isinstance(passed_body, str) or not passed_body.strip() \
-                    or passed_body == event.get("description"):
-                errors.append(
-                    f"father P0/{locale}/{event_id}: missing distinct belongings body"
-                )
-            elif passed_body.count("\n\n") != 1 \
-                    or placeholders(passed_body) != {"{name}"}:
-                errors.append(
-                    f"father P0/{locale}/{event_id}: passed body must be two paragraphs with name"
-                )
+        errors.extend(validate_year_close(locale, events))
 
         if locale == "ko":
             for event_id, expected in expected_ko_choice_contracts.items():
@@ -1523,6 +1621,92 @@ func next(): pass
     return cases
 
 
+def run_year_close_self_test() -> int:
+    """Exercise every locale independently without replacing the shipping files."""
+    cases = 0
+    for locale, events in load_father_p0_events().items():
+        column = FATHER_P0_LOCALES.index(locale)
+
+        def check(event_id: str, row: dict, label: str, *, accept: bool = False) -> None:
+            nonlocal cases
+            errors = validate_year_close(locale, {**events, event_id: row})
+            if (accept and errors) or (not accept and not errors):
+                raise AssertionError(f"{locale}/{event_id}/{label}: {errors or 'accepted mutation'}")
+            cases += 1
+
+        def without(text: str, fact: str) -> str:
+            return re.sub(YEAR_CLOSE_FACTS[fact][column], "…", text, flags=re.IGNORECASE)
+
+        for event_id in YEAR_CLOSE_STAGES:
+            event = events[event_id]
+            choices = event["choices"]
+
+            def change(index: int, **fields: Any) -> dict:
+                changed = list(choices)
+                changed[index] = {**changed[index], **fields}
+                return {**event, "choices": changed}
+
+            for separator in (", ", ". "):
+                edited = copy.deepcopy(event)
+                edited["description"] += separator
+                for field in ("description_memory_if_known", "description_if_known"):
+                    for key, text in edited.get(field, {}).items():
+                        edited[field][key] = text.replace("—", separator) + separator
+                for choice in edited["choices"]:
+                    for field in ("text", "result_text"):
+                        choice[field] = choice[field].replace("—", separator) + separator
+                check(event_id, edited, "copy edit", accept=True)
+            check(event_id, {**event, "choices": choices[:2]}, "lost choice")
+            check(event_id, {**event, "choices": choices[::-1]}, "reversed choices")
+            for field in ("text", "result_text"):
+                check(event_id, change(0, **{field: "   "}), "empty " + field)
+                swapped = copy.deepcopy(event)
+                left, right = swapped["choices"][:2]
+                left[field], right[field] = right[field], left[field]
+                check(event_id, swapped, "swapped " + field)
+            for field, value in (
+                ("flags", ["wrong"]), ("effects", {"money": 1}), ("conditions", {}),
+                ("cast_effects", {}), ("choice_kind", "expression"),
+                ("follow_up_event", "wrong"), ("deferred_follow_up", "wrong"),
+                ("result_text", choices[2]["result_text"].replace("{name}", "")),
+            ):
+                check(event_id, change(2, **{field: value}), field)
+            for field, value in (
+                ("conditions", {"min_turn": 1}), ("portrait", "wrong"),
+                ("background", "wrong"), ("cg_if_known", {"father_passed": "wrong"}),
+                ("description", " "), ("description_if_known", {}),
+                ("description_memory_if_known", dict(reversed(list(
+                    event["description_memory_if_known"].items())))),
+            ):
+                check(event_id, {**event, field: value}, field)
+            if "description_if_known" in event:
+                body = event["description_if_known"]["father_passed"]
+                check(event_id, {**event, "description_if_known": {
+                    "father_passed": without(body, "medicine")}}, "lost belongings")
+            for fact in YEAR_CLOSE_STAGES[event_id][-1]:
+                check(event_id, change(0, text=without(choices[0]["text"], fact)), "first plan " + fact)
+            check(event_id, change(2, result_text=without(choices[2]["result_text"], "deadline")),
+                  "lost deadline")
+
+        for event_id in YEAR_CLOSE_RECALL:
+            event = events[event_id]
+            known = event["description_if_known"]
+            family = YEAR_CLOSE_FLAGS[2]
+            check(event_id, {**event, "description_if_known": {
+                **known, family: known[family] + "…"}}, "recall copy edit", accept=True)
+            if locale == "ko":
+                for fact, wrong in (("two weeks", "12주 전"), ("age", "136세")):
+                    text = re.sub(YEAR_CLOSE_FACTS[fact][column], wrong, known[family])
+                    check(event_id, {**event, "description_if_known": {
+                        **known, family: text}}, "wrong " + fact)
+            for fact in ("billing office", "two weeks", "age", "deadline"):
+                check(event_id, {**event, "description_if_known": {
+                    **known, family: without(known[family], fact)}}, "lost " + fact)
+            check(event_id, {**event, "description_if_known": {
+                "unrelated": "…", **known}}, "shadowed callback")
+    return cases
+
+
 def run_father_direct_mutation_self_test() -> int:
     """Source-bound negatives for the approved live-2/legacy-0/1 separation."""
     localized = load_father_p0_events()
@@ -2007,7 +2191,8 @@ func resolve_narrative_bridge(event_id, choice_index):
         bool(validate_event_manager_hard_state_source(unsafe_bridge)),
         "EventManager direct bridge hard-state mutation was not detected",
     )
-    return cases + run_person_deal_self_test() + run_father_direct_mutation_self_test()
+    return (cases + run_person_deal_self_test() + run_father_direct_mutation_self_test()
+            + run_year_close_self_test())
 
 
 def main() -> int:
@@ -2061,7 +2246,7 @@ def main() -> int:
         "CHAPTER4_CAUSAL_ROUTE_AUDIT_OK "
         "promoted_events=24 direct=15 owners=12 "
         "medical=2-of-3 contact_life_writers=0 person_deal_locales=5 "
-        "father_p0_locales=5 w190_passed_variants=10"
+        "father_p0_locales=5 w190_passed_variants=10 w190_routes=15 w192_callbacks=30"
     )
     return 0
 

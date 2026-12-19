@@ -89,13 +89,7 @@ def select(files: list[str], scope: dict) -> tuple[list[dict], list[str]]:
     for lane in scope.get("fast_lanes", []):
         lane_paths = lane.get("paths", [])
         if files and lane_paths and all(matches(path, lane_paths) for path in files):
-            requested = lane.get("tools", [])
-            selected = [check for check in checks if check["tool"] in requested]
-            for always in scope.get("always", []):
-                found = next((check for check in checks if check["tool"] == always), None)
-                if found and found not in selected:
-                    selected.append(found)
-            return selected, []
+            return lane_checks(lane, scope, files), []
     for path in files:
         hit = False
         for check in checks:
@@ -120,8 +114,13 @@ def named_lane(name: str, scope: dict) -> dict | None:
     )
 
 
-def lane_checks(lane: dict, scope: dict) -> list[dict]:
-    requested = lane.get("tools", [])
+def lane_checks(lane: dict, scope: dict, files: list[str]) -> list[dict]:
+    # Keep narrow translation runs fast, while honoring cross-language contracts
+    # for the scene files actually touched, including an explicitly named lane.
+    requested = set(lane.get("tools", []))
+    for rule in lane.get("include_on_change", []):
+        if any(matches(path, rule["paths"]) for path in files):
+            requested.update(rule["tools"])
     selected = [check for check in scope["checks"] if check["tool"] in requested]
     for always in scope.get("always", []):
         found = next((check for check in scope["checks"] if check["tool"] == always), None)
@@ -299,6 +298,12 @@ def main() -> int:
     if args.verify:
         guard_ok = godot_guard_self_test()
         missing = sorted(audit_sh_tools() - registered_tools(scope))
+        configured = {check["tool"] for check in scope["checks"]}
+        for lane in scope.get("fast_lanes", []):
+            for rule in lane.get("include_on_change", []):
+                for tool in sorted(set(rule["tools"]) - configured):
+                    print(f"Unknown conditional check in {lane['id']}: {tool}")
+                    return 1
         stale = sorted(registered_tools(scope) - audit_sh_tools())
         for tool in missing:
             print(f"MISSING {tool} — audit.sh에 있으나 audit_scope.json에 없음")
@@ -331,7 +336,7 @@ def main() -> int:
                 print(f"    {path}")
             print("  → 명시 차선으로 숨기지 말고 일반 영향 검사를 사용한다.")
             return 2
-        selected = lane_checks(lane, scope)
+        selected = lane_checks(lane, scope, files)
         unmatched: list[str] = []
         print(f"명시 검사 차선 {args.lane} → 검사 {len(selected)}개")
     else:

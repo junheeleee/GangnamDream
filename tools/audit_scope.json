@@ -1766,6 +1766,12 @@
         "docs/queue_active/ORDER-236.md",
         "docs/queue_archive/ORDER-236_L1_L2_RESULTS.md"
       ],
+      "include_on_change": [
+        {
+          "paths": ["content/events*/arc_year_close.json"],
+          "tools": ["tools/chapter4_causal_route_audit.py", "tools/ChapterFourRelationshipCheck.tscn"]
+        }
+      ],
       "tools": [
         "tools/full_game_localization_self_test.py",
         "tools/zh_translation_audit.py --self-test",
@@ -2073,8 +2079,8 @@
       "tool": "tools/ChapterFourRelationshipCheck.tscn",
       "pre_autoload_qa": true,
       "godot": true,
-      "paths": ["scenes/MainGame.gd", "scenes/StoryMode.gd", "autoloads/DataRegistry.gd", "content/events/arc_chapter_themes.json", "content/events_en/arc_chapter_themes.json", "content/events_ja/arc_chapter_themes.json", "content/events_zh-CN/arc_chapter_themes.json", "content/events_zh-TW/arc_chapter_themes.json", "tools/ChapterFourRelationshipCheck.gd", "tools/ChapterFourRelationshipCheck.tscn"],
-      "why": "Prepared64 real-Main selectors plus localized person-deal DIK65; requires pre-autoload StoryNameplateBootstrap isolation, run separately from the source lane."
+      "paths": ["content/events*/arc_year_close.json", "scenes/MainGame.gd", "scenes/StoryMode.gd", "autoloads/DataRegistry.gd", "content/events/arc_chapter_themes.json", "content/events_en/arc_chapter_themes.json", "content/events_ja/arc_chapter_themes.json", "content/events_zh-CN/arc_chapter_themes.json", "content/events_zh-TW/arc_chapter_themes.json", "tools/ChapterFourRelationshipCheck.gd", "tools/ChapterFourRelationshipCheck.tscn"],
+      "why": "Prepared Main selectors, localized person-deal and 90 W190 to W192 recalls; requires pre-autoload StoryNameplateBootstrap isolation, run separately from the source lane."
     },
     {
       "tool": "tools/pr31_quantity_check.py",
@@ -2749,15 +2755,16 @@
     },
     {
       "tool": "tools/chapter4_causal_route_audit.py --self-test",
-      "why": "4장 행동·영수증·마지막 연락·의료 2-of-3 mutation 자체 검사",
+      "why": "4장 행동·마지막 연락·의료·연말 선택과 회수의 문구 교정 및 동작 변조 자체 검사",
       "paths": [
         "tools/chapter4_causal_route_audit.py"
       ]
     },
     {
       "tool": "tools/chapter4_causal_route_audit.py",
-      "why": "4장 M39~M48의 실제 선택·한영 동형성·direct ingress·연락/생사 및5언어 person_deal DIK 실제 조건 계약",
+      "why": "4장 행동·연락·생사 분기와 5개 언어의 190주 선택 및 192주 회수 검사",
       "paths": [
+        "content/events*/arc_year_close.json",
         "content/events/**",
         "content/events_en/**",
         "content/events_ja/arc_chapter_themes.json",
