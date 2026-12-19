@@ -1081,3 +1081,7 @@
 - 순서 검사에서 2,880주의 장면 2,834회와 선택 2,774회, 엔딩, 장면이 없던 주까지 기존 기준과 같았다. 예전 저장 23개가 복원됐다. 12경로에는 같은 카드가 두 번 나온 판이 없었다. 별도로 다섯 언어에서 여섯 카드의 다섯 번째 제시까지 150번, 실제 투자·경마 기록 형태를 넣은 60건, 1280×800 첫 화면 120장을 확인했다. 120장은 표시 영역을 검사하고 언어별 표본을 눈으로 봤다. 홀덤 입구 대목에는 기존 테이블 실내 그림을 사용한다.
 - 최초 영향 검사에서 중국어 공백의 과거 기대값, 내용 지문, 화면의 장면 ID 직접 사용, 자료형·본문 키 문제를 발견했다. 수정한 뒤 163개가 모두 통과했다. 근거는 `build/schedule731/review731`의 `proof.log`, `trigger.log`, `plays.log`, `cross`, `context.CyGENN/out`, `render.T04pF8/screens`, `green/impact.log`에 있다.
 - [~] 이번 푸시에서 자동 비교 실행과 원격 CI 전체 성공을 확인한 뒤 첫 근무와 퇴사 장면을 조사한다.
+
+## PR 120과 게시글 조회 수 · 2026-12-19
+
+- [~] 착수 — 만지는 파일: tools/{zh_translation_audit,full_game_localization,full_game_localization_self_test}.py, PR 120의 번역과 원장·등급 보고서, content/events/investment_events.json의 politics_025, 작업 기록. PR의 검사 성공을 확인한 뒤 병합한다.
