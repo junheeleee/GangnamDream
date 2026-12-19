@@ -112,10 +112,17 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	if moments.size() == 3 and str(current["id"]) == str(moments.back()["event"]):
 		_done("three")
 		return
+	if _story_choice_recorded.has(_story_occurrence_id):
+		return
+	# A loaded choice is already open. A follow-up revealed by Enter still
+	# has the same short repeat guard the ordinary policy runner respects.
+	if root_picked >= 0:
+		await get_tree().create_timer(0.25).timeout
+		if not is_instance_valid(story) or story != get_tree().current_scene \
+				or not story.get("_showing_choices") or story.get("_current") != current:
+			return
 	var buttons := _visible_choice_buttons(story)
 	if buttons.is_empty():
-		return
-	if _story_choice_recorded.has(_story_occurrence_id):
 		return
 	var picked := buttons[0]
 	if root_picked < 0:
@@ -129,11 +136,17 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 			_done("missing choice")
 			return
 		picked = buttons[ordinal]
-		root_picked = int(picked.get_meta("choice_index"))
 	var idx := int(picked.get_meta("choice_index"))
-	decisions.append({"event": current["id"], "index": idx, "text": picked.text})
-	_story_choice_recorded[_story_occurrence_id] = true
+	var decision := {"event": current["id"], "index": idx, "text": picked.text}
 	await _activate_button(picked)
+	await get_tree().process_frame
+	if is_instance_valid(story) and story.get("_current") == current and story.get("_showing_choices"):
+		_done("choice remained open after confirm: %s[%d]" % [current["id"], idx])
+		return
+	if root_picked < 0:
+		root_picked = idx
+	decisions.append(decision)
+	_story_choice_recorded[_story_occurrence_id] = true
 
 func _done(status: String) -> void:
 	if finished:
@@ -155,4 +168,5 @@ func _done(status: String) -> void:
 		return
 	output.store_string(JSON.stringify(receipt, "  "))
 	output.close()
-	get_tree().quit(0 if status in ["ending", "three"] else 1)
+	_shutdown_started = true
+	_graceful_shutdown(0 if status in ["ending", "three"] else 1)
