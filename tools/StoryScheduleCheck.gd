@@ -30,6 +30,7 @@ func _ready() -> void:
 	_check_exam_recovery()
 	_check_salary_and_office()
 	_check_work_and_assets()
+	_check_specialization()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -440,6 +441,65 @@ func _check_work_and_assets() -> void:
 	flags.arc_first_real_win_seen = true
 	_expect(SCHEDULE.pick("wealth_isolation", 21, flags, ctx), "", "already saw isolation")
 	_expect(SCHEDULE.pick(slot, 21, flags, ctx), "", "already saw first win")
+	game.free()
+
+
+func _check_specialization() -> void:
+	var game = load("res://scenes/MainGame.gd").new()
+	var context := {"story_rule": game._story_event_prerequisites_met}
+	var choices := "specialization"
+	var results := "specialization_outcomes"
+	GameState.turn = 24
+	GameState.current_job = {"id": "job_03"}
+	var flags := {"pending_spec_career": true, "pending_spec_invest": true,
+			"pending_spec_found": true, "career_months_total": 11}
+	GameState.flags = flags
+	_expect(SCHEDULE.pick(choices, 24, flags, context), "arc_spec_invest", "one month short")
+	flags.career_months_total = 12
+	_expect(SCHEDULE.pick(choices, 24, flags, context), "arc_spec_career", "qualified career first")
+	GameState.current_job = {"id": "job_11"}
+	_expect(SCHEDULE.pick(choices, 24, flags, context), "arc_spec_invest", "not an office route")
+	GameState.current_job = {"id": "job_15"}
+	flags.pending_spec_career_done = true
+	_expect(SCHEDULE.pick(choices, 24, flags, context), "arc_spec_invest", "career already chosen")
+	flags.pending_spec_invest_done = true
+	_expect(SCHEDULE.pick(choices, 24, flags, context), "arc_spec_found", "founder still pending")
+	flags.pending_spec_found_done = true
+	_expect(SCHEDULE.pick(choices, 24, flags, context), "", "all choices committed")
+
+	# Read the real choice flags, including the two differently named social routes.
+	var paths := {
+		"arc_spec_career": ["arc_spec_elite_result", "arc_spec_climber_result"],
+		"arc_spec_invest": ["arc_spec_quant_result", "arc_spec_speculator_result"],
+		"arc_spec_found": ["arc_spec_tech_result", "arc_spec_social_result"],
+	}
+	flags.clear()
+	for source: String in paths:
+		var event: Dictionary = DataRegistry.find_event(source)
+		for index in 2:
+			var expected: String = paths[source][index]
+			var selected := {}
+			for key in event.choices[index].flags:
+				selected[key] = true
+				flags[key] = true
+			var saved_job: Dictionary = GameState.current_job
+			GameState.current_job = {}
+			_expect(SCHEDULE.pick(results, 25, selected, context),
+					"" if source == "arc_spec_career" else expected, "quit before " + expected)
+			GameState.current_job = saved_job
+			_expect(SCHEDULE.pick(results, 24, selected, context), "", "before " + expected)
+			_expect(SCHEDULE.pick(results, 25, selected, context), expected, "first week " + expected)
+			_expect(SCHEDULE.pick(results, 240, selected, context), expected, "late save " + expected)
+			selected[expected + "_seen"] = true
+			_expect(SCHEDULE.pick(results, 25, selected, context), "", "repeat " + expected)
+	# A migrated save can carry more than one choice. Only show the first unread result.
+	for route: Array in paths.values():
+		for expected: String in route:
+			var before := flags.duplicate(true)
+			_expect(SCHEDULE.pick(results, 25, flags, context), expected, "priority " + expected)
+			_expect(str(flags == before), "true", "read-only " + expected)
+			flags[expected + "_seen"] = true
+	_expect(SCHEDULE.pick(results, 25, flags, context), "", "all outcomes seen")
 	game.free()
 
 

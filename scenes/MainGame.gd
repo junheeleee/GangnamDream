@@ -8098,9 +8098,10 @@ func _year_scene_curation_id(year_index: int) -> String:
 		5: return "arc_year5_scene"
 	return ""
 
+# Demo and career probes must ask the same question as the director.
 func _career_specialization_ready(f: Dictionary) -> bool:
-	return _story_event_prerequisites_met(
-		"arc_spec_career", GameState.turn, f)
+	return STORY_SCHEDULER.pick("specialization", GameState.turn, f,
+			{"story_rule": _story_event_prerequisites_met}) == "arc_spec_career"
 
 func _first_job_week_arc_id(f: Dictionary, at_turn: int = -1) -> String:
 	var query_turn: int = GameState.turn if at_turn < 0 else at_turn
@@ -9089,13 +9090,10 @@ func _next_arc_id(
 	if not after_wall_id.is_empty():
 		return after_wall_id
 
-	# ── 전문화 분기 이벤트 — 성향 자각 직후 1회 ──
-	if _career_specialization_ready(f):
-		return "arc_spec_career"
-	if f.get("pending_spec_invest", false) and not f.get("pending_spec_invest_done", false):
-		return "arc_spec_invest"
-	if f.get("pending_spec_found", false) and not f.get("pending_spec_found_done", false):
-		return "arc_spec_found"
+	# The pending decision uses the live career record, even in a future-week preview.
+	var spec_id := STORY_SCHEDULER.pick("specialization", GameState.turn, f, {"story_rule": _story_event_prerequisites_met})
+	if not spec_id.is_empty():
+		return spec_id
 
 	# ── 첫 출근 주 — 취업 후 첫 1개월 안에 (1회) ──
 	var first_job_arc := _first_job_week_arc_id(f, t)
@@ -9509,19 +9507,9 @@ func _next_arc_id(
 			and not f.get("arc_jiyeon_epilogue_seen", false):
 		return "arc_jiyeon_05_epilogue"
 
-	# ══ 6구간: 전문화 결말 — 선택한 방식이 결실을 맺는다 (턴 25+) ══
-	if _story_event_prerequisites_met("arc_spec_elite_result", t, f):
-		return "arc_spec_elite_result"
-	if _story_event_prerequisites_met("arc_spec_climber_result", t, f):
-		return "arc_spec_climber_result"
-	if t >= 25 and f.get("spec_quant", false) and not f.get("arc_spec_quant_result_seen", false):
-		return "arc_spec_quant_result"
-	if t >= 25 and f.get("spec_speculator", false) and not f.get("arc_spec_speculator_result_seen", false):
-		return "arc_spec_speculator_result"
-	if t >= 25 and f.get("spec_tech_founder", false) and not f.get("arc_spec_tech_result_seen", false):
-		return "arc_spec_tech_result"
-	if t >= 25 and f.get("spec_social_entrepreneur", false) and not f.get("arc_spec_social_result_seen", false):
-		return "arc_spec_social_result"
+	var outcome_id := STORY_SCHEDULER.pick("specialization_outcomes", t, f, {"story_rule": _story_event_prerequisites_met})
+	if not outcome_id.is_empty():
+		return outcome_id
 
 	# ══ 7구간: 아크 에필로그 — 선택의 긴 그림자 (턴 50+) ══
 	if t >= 50 and (f.get("arc_jaehyuk_ghost_seen", false) or f.get("arc_jaehyuk_counter_seen", false)) \

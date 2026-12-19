@@ -5067,6 +5067,8 @@
         "systems/CareerLife.gd", "locale/career_life.json", "systems/CareerContract.gd",
         "systems/LivingBudget.gd", "systems/JobSystem.gd", "systems/GambleStakeLadder.gd",
         "scenes/HoldemClub.gd", "content/events*/arc_daeun_married.json",
+        "content/meta/story_schedule.json", "content/meta/story_rules.json",
+        "content/events/arc_specialization.json", "systems/StoryScheduler.gd",
         "tools/CareerLifeCheck.gd", "tools/CareerLifeCheck.tscn"
       ]
     },
@@ -5205,13 +5207,14 @@
       "tool": "tools/StoryScheduleCheck.tscn",
       "godot": true,
       "pre_autoload_qa": true,
-      "why": "주간 일정과 기존 저장의 초반 통화, 한빛 취업, 첫 급여와 사무직, 투자·자산별 우선순위와 대체 장면 판정",
+      "why": "주간 일정과 기존 저장의 초반 통화, 한빛 취업, 첫 급여, 자산별 대체 장면, 진로별 선택과 후속 장면 우선순위",
       "paths": [
         "systems/DemoCoreLoopV2.gd",
         "content/meta/story_schedule.json",
         "systems/StoryScheduler.gd",
         "tools/story_schedule.py",
         "tools/StoryScheduleCheck.*",
+        "content/events/arc_specialization.json",
         "content/meta/story_rules.json",
         "systems/StoryFacts.gd",
         "systems/HanbitRecruitment.gd",

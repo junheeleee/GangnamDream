@@ -15,13 +15,15 @@ EXAM_SNAPSHOT = ', {"hyunsu_receipt": v2_hyunsu_receipt_known}'
 PAY_QUERY = ', {"paid_job": _has_pay_for_story}'
 LOSS_QUERY = ', {"unrealized_loss": _has_current_investment_loss}'
 WORK_QUERY = ', {"father_passed": father_is_passed, "story_rule": _story_event_prerequisites_met}'
+RULE_QUERY = ', {"story_rule": _story_event_prerequisites_met}'
 SLOT_CONTEXT = {
+    "specialization": RULE_QUERY, "specialization_outcomes": RULE_QUERY,
     "first_salary": PAY_QUERY, "first_loss": LOSS_QUERY,
     "work_and_assets": WORK_QUERY, "wealth_isolation": FATHER_CONTEXT,
     "opening": FATHER_CONTEXT, "new_game_plus": FATHER_CONTEXT, "father_calls": FATHER_CONTEXT,
     "exam_calendar": EXAM_PROBE, "study_and_exam": EXAM_SNAPSHOT,
 }
-CALL = re.compile(r'var (\w+) := STORY_SCHEDULER\.pick\("(\w+)", t, f(?:' +
+CALL = re.compile(r'var (\w+) := STORY_SCHEDULER\.pick\("(\w+)", (?:t|GameState\.turn), f(?:' +
                   "|".join(map(re.escape, dict.fromkeys(SLOT_CONTEXT.values()))) + r')?\)')
 META_FLAGS = frozenset(re.findall(r'data\["(\w+)"\] = true',
                                   (ROOT / "autoloads/MetaProgression.gd").read_text(encoding="utf-8")))
@@ -139,6 +141,22 @@ def rule_clauses(event_id):
     return rule["all"]
 
 
+def validate_rule_window(row, where):
+    # An undated rule (a pending decision) and an open-ended result both
+    # lack a deadline. Never let the schedule silently add or drop one.
+    bounds = {"gte": 1, "lte": None}
+    seen = set()
+    for clause in rule_clauses(row["id"]):
+        if clause["path"] != "turn":
+            continue
+        op = clause["op"]
+        require(op in bounds and op not in seen and type(clause["value"]) is int,
+                where + " ambiguous rule window")
+        seen.add(op)
+        bounds[op] = clause["value"]
+    require(row["weeks"] == [bounds["gte"], bounds["lte"]], where + " story rule window")
+
+
 def validate(table, block):
     require(set(table) == {"schema_version", "slots"} and table["schema_version"] == 1,
             "schema")
@@ -157,7 +175,8 @@ def validate(table, block):
             bridge = (rf" and not _resolve_demo_narrative_bridge\(\n"
                       rf"\1\t\t{var}, t, preview_only, resolve_bridges\)")
         context = re.escape(SLOT_CONTEXT.get(slot, ""))
-        pattern = (rf'(?m)^(\t+)var {var} := STORY_SCHEDULER\.pick\("{slot}", t, f{context}\)\n'
+        week = r"GameState\.turn" if slot == "specialization" else "t"
+        pattern = (rf'(?m)^(\t+)var {var} := STORY_SCHEDULER\.pick\("{slot}", {week}, f{context}\)\n'
                    rf'\1if not {var}\.is_empty\(\){bridge}:\n\1\treturn {var}$')
         require(re.search(pattern, block), slot + " must return the chosen event")
         priorities = set()
@@ -176,6 +195,10 @@ def validate(table, block):
             require(type(first) is int and 1 <= first <= 240 and
                     (last is None or type(last) is int and first <= last <= 240), where + " weeks")
             validate_conditions(row["when"], where)
+            if SLOT_CONTEXT.get(slot) in (WORK_QUERY, RULE_QUERY):
+                logic = STORY_RULES.get(row["id"], {}).get("logic", {})
+                if logic.get("prerequisites"):
+                    require(row["when"].get("story_rule"), where + " missing ledger gate")
             if slot == "father_calls":
                 require(row["when"].get("father_passed") is False, where + " living father")
             if slot == "new_game_plus":
@@ -189,15 +212,14 @@ def validate(table, block):
                     if "father_passed" in condition:
                         require(SLOT_CONTEXT.get(slot) in (FATHER_CONTEXT, WORK_QUERY),
                                 where + " missing father context")
-                    for key, binding in (("paid_job", PAY_QUERY), ("unrealized_loss", LOSS_QUERY),
-                                         ("story_rule", WORK_QUERY)):
+                    for key, binding in (("paid_job", PAY_QUERY), ("unrealized_loss", LOSS_QUERY)):
                         if key in condition:
                             require(SLOT_CONTEXT.get(slot) == binding, where + " missing " + key)
                     if "story_rule" in condition:
+                        require(SLOT_CONTEXT.get(slot) in (WORK_QUERY, RULE_QUERY), where + " missing rule context")
                         require("fallback" not in row and condition is row["when"],
                                 where + " ambiguous rule target")
-                        limits = {c["op"]: c["value"] for c in rule_clauses(row["id"]) if c["path"] == "turn"}
-                        require(limits == {"gte": first, "lte": last}, where + " story rule window")
+                        validate_rule_window(row, where)
                     if "hyunsu_receipt" in condition:
                         require(SLOT_CONTEXT.get(slot) in (EXAM_PROBE, EXAM_SNAPSHOT),
                                 where + " missing exam context")
@@ -224,6 +246,10 @@ def flag_reads():
         for row in rows:
             for guard in (row["when"], row.get("prefer", {})):
                 for branch in (guard, *guard.get("any_of", [])):
+                    if branch.get("story_rule"):
+                        for clause in rule_clauses(row["id"]):
+                            if clause["path"].startswith("flags."):
+                                yield clause["path"][6:], f"story_rules.json [{slot}/{row['id']}]"
                     for field in ("after_flag_week", "hanbit_requires"):
                         if field in branch:
                             yield branch[field], f"story_schedule.json [{slot}/{row['id']}]"

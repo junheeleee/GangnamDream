@@ -13,6 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def scheduled_sections():
     # One card can have both a dated slot and a later recovery window.
     windows = {}
+    specializations = set()
     for slot, rows in story_schedule.read().items():
         for row in rows:
             first, last = row["weeks"]
@@ -22,10 +23,28 @@ def scheduled_sections():
                 label += " 무직"
             if "hanbit_fieldwork" in row["when"].get("present", []):
                 label += " 한빛 준비"
+            if slot in ("specialization", "specialization_outcomes"):
+                specializations.add(row["id"])
+                if slot == "specialization" and (first, last) == (1, None):
+                    label = "진로 선택 대기"
+                required = list(row["when"].get("all", []))
+                if row["when"].get("story_rule"):
+                    for clause in story_schedule.rule_clauses(row["id"]):
+                        path = clause["path"]
+                        if path == "player.job.id":
+                            required.append("직업 조건")
+                        elif path.startswith("flags."):
+                            if clause["op"] == "eq" and clause["value"] is True:
+                                required.append(path[6:])
+                            elif clause["op"] == "gte":
+                                required.append(f"{path[6:]} ≥ {clause['value']}")
+                if required:
+                    label += " · " + ", ".join(required)
             for target in story_schedule.targets([row]):
                 windows.setdefault(target, []).append((first, label))
-    for event_id in sorted(windows, key=lambda key: min(windows[key])[0]):
-        yield event_id, None, "schedule", " / ".join(label for _, label in windows[event_id])
+    for event_id in sorted(windows, key=lambda key: (key in specializations, min(windows[key])[0])):
+        group = "spec" if event_id in specializations else "schedule"
+        yield event_id, None, group, " / ".join(label for _, label in windows[event_id])
 
 
 # 아크 이벤트 순서 (MainGame._next_arc_id 기준 — 직접 관리하는 주요 분기점)
@@ -37,9 +56,6 @@ ARC_SEQUENCE = [
     ("story_pressure",         "프롤로그 5: 더는 못 미룬다",      "prologue",   None),
     ("v2_opening_application_send", "V2 새 진입: 실제 지원",       "prologue",   "첫 계획 전"),
     *scheduled_sections(),
-    ("arc_spec_career",        "전문화: 커리어",                  "spec",       "pending_spec_career"),
-    ("arc_spec_invest",        "전문화: 투자",                    "spec",       "pending_spec_invest"),
-    ("arc_spec_found",         "전문화: 창업",                    "spec",       "pending_spec_found"),
     ("arc_jiyeon_01_crash",       "지연 1: 접촉",                      "jiyeon",  "t≥17"),
     ("arc_jiyeon_02_store",       "지연 2: 또, 너",                    "jiyeon",  "t≥20, crash_seen"),
     ("arc_jiyeon_03_offer",       "지연 3: 갚고 싶어요",               "jiyeon",  "t≥23, store_seen"),

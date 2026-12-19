@@ -43,6 +43,11 @@
     "after_wall": [
       {"id":"arc_rescue_job","weeks":[10,null],"priority":10,"when":{"job":"","none":["arc_rescue_job_seen","startup_intent","creator_started"],"hanbit_rescue":true}}
     ],
+    "specialization": [
+      {"id":"arc_spec_career","weeks":[1,null],"priority":10,"when":{"story_rule":true}},
+      {"id":"arc_spec_invest","weeks":[1,null],"priority":20,"when":{"all":["pending_spec_invest"],"none":["pending_spec_invest_done"]}},
+      {"id":"arc_spec_found","weeks":[1,null],"priority":30,"when":{"all":["pending_spec_found"],"none":["pending_spec_found_done"]}}
+    ],
     "new_game_plus": [
       {"id":"arc_sangchul_ng_meet","weeks":[10,null],"priority":10,"when":{"meta":"sangchul_truth_ever_known","first_meeting":"sangchul","none":["arc_sangchul_ng_seen","arc_sangchul_met_seen"]}},
       {"id":"arc_daeun_ng_meet","weeks":[9,null],"priority":20,"when":{"meta":"daeun_ending_ever_seen","first_meeting":"daeun","none":["arc_daeun_ng_seen","arc_daeun_met"]}},
@@ -98,6 +103,14 @@
     ],
     "wealth_isolation": [
       {"id":"arc_money_loneliness","weeks":[20,null],"priority":10,"when":{"min_assets":100000000,"none":["arc_money_loneliness_seen"]},"prefer":{"father_passed":false},"fallback":"arc_money_loneliness_father_passed"}
+    ],
+    "specialization_outcomes": [
+      {"id":"arc_spec_elite_result","weeks":[25,null],"priority":10,"when":{"story_rule":true}},
+      {"id":"arc_spec_climber_result","weeks":[25,null],"priority":20,"when":{"story_rule":true}},
+      {"id":"arc_spec_quant_result","weeks":[25,null],"priority":30,"when":{"all":["spec_quant"],"none":["arc_spec_quant_result_seen"]}},
+      {"id":"arc_spec_speculator_result","weeks":[25,null],"priority":40,"when":{"all":["spec_speculator"],"none":["arc_spec_speculator_result_seen"]}},
+      {"id":"arc_spec_tech_result","weeks":[25,null],"priority":50,"when":{"all":["spec_tech_founder"],"none":["arc_spec_tech_result_seen"]}},
+      {"id":"arc_spec_social_result","weeks":[25,null],"priority":60,"when":{"all":["spec_social_entrepreneur"],"none":["arc_spec_social_result_seen"]}}
     ]
   }
 }
