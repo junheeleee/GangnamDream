@@ -35,6 +35,7 @@ func _ready() -> void:
 	_check_moving_day()
 	_check_calendar()
 	_check_encounters()
+	_check_first_year_choices()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -728,3 +729,62 @@ func _check_encounters() -> void:
 	_expect(SCHEDULE.pick(slot, 64, flags), "", "read receipt without flags")
 	if GameState.flags != before:
 		errors.append("meeting lookup changed the save")
+
+
+func _check_first_year_choices() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var slot := "first_year_choices"
+	var reads := {}
+	var flags := {}
+	GameState.turn = 34
+	GameState.housing = "gosiwon"
+	GameState.current_job = {}
+	GameState.event_log = []
+	GameState.inventory = []
+	GameState.cast = {}
+	GameState.story_facts = {}
+	GameState.flags = flags
+	var required := int(GameState.next_housing_quote().required_cash)
+	GameState.money = required
+	_expect(SCHEDULE.pick(slot, 35, flags), "", "no invitation in a legacy run")
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}
+	var rows: Array = SCHEDULE.TABLE.data.slots[slot].duplicate(true)
+	rows.reverse()
+	for week in range(1, 49):
+		var expected := FILM.ROOM_VIEWING if week >= 25 and week <= 43 else ""
+		if week == 35:
+			expected = FILM.REENTRY
+		_expect(SCHEDULE.select(rows, week, flags), expected, "open week %d" % week)
+		reads[str(week)] = [{"event_id": "arc_four_months_in"}]
+		GameState.cast = {}
+		_expect(SCHEDULE.pick(slot, week, flags), "", "occupied week %d" % week)
+		if not GameState.cast.is_empty():
+			errors.append("occupied week initialized an invitation contact")
+		reads.clear()
+	reads["34"] = [{"event_id": "arc_four_months_in"}]
+	_expect(SCHEDULE.pick(slot, 35, flags), FILM.REENTRY, "preview checks the requested week")
+	_expect(SCHEDULE.pick(slot, 36, flags), FILM.ROOM_VIEWING, "room still available after contact")
+	reads.clear()
+	GameState.money = required - 1
+	_expect(SCHEDULE.pick(slot, 33, flags), "", "one won short of moving")
+	GameState.money = required
+	for key in ["arc_daeun_wedding_day_seen", "arc_jiyeon_wedding_gap_seen", "arc_y1_room_viewing_seen"]:
+		flags[key] = true
+		_expect(SCHEDULE.pick(slot, 33, flags), "", key)
+		flags.erase(key)
+	GameState.housing = "oneroom"
+	GameState.money = int(GameState.next_housing_quote().required_cash)
+	_expect(SCHEDULE.pick(slot, 33, flags), "", "no second viewing after moving")
+	for job in ["job_11", "job_13"]:
+		GameState.current_job = {"id": job}
+		_expect(SCHEDULE.pick(slot, 45, flags), "", "no employer for " + job)
+	GameState.current_job = {"id": "job_03"}
+	_expect(SCHEDULE.pick(slot, 45, flags), FILM.DOOR, "contract offer")
+	GameState.current_job = {}
+	flags.jaehyuk_office_invited = true
+	_expect(SCHEDULE.pick(slot, 45, flags), FILM.DOOR, "office invitation")
+	flags.erase("jaehyuk_office_invited")
+	reads["22"] = [{"event_id": "arc_sangchul_01_meet"}]
+	_expect(SCHEDULE.pick(slot, 45, flags), FILM.DOOR, "old meeting receipt")
+	reads["45"] = [{"event_id": "arc_y1_sangchul_open_door"}]
+	_expect(SCHEDULE.pick(slot, 45, flags), "", "already answered the invitation")

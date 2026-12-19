@@ -23,6 +23,12 @@ def scheduled_sections():
                 label = f"{row['when']['age']}세 · 아직 보지 않은 경우"
             if "prologue_done" in row["when"].get("all", []):
                 label = "프롤로그를 마친 뒤"
+            if row["when"].get("free_week"):
+                label += " · 아직 선택하지 않은 주"
+            if row["when"].get("has_invitations"):
+                label += " · 가능한 약속이 있을 때"
+            if row["when"].get("can_upgrade_housing"):
+                label += " · 고시원에서 원룸으로 이사할 수 있을 때"
             if slot == "first_month_home":
                 label += " · 새집 첫날을 본 뒤"
             if slot == "track_regular":

@@ -340,9 +340,13 @@ def year_one_receipt_owned_ids(main_source: str) -> set[str]:
     flow = (ROOT / "systems/FullStoryFlow.gd").read_text(encoding="utf-8")
     constants = dict(re.findall(r'const (\w+) := "(arc_y1_[a-z0-9_]+)"', film))
     owned = set()
-    if all(edge in main_source for edge in (
+    # The menu can replace a scheduled root. Credit its alternatives only
+    # while both roots reach the director and the selected ID reaches play.
+    invitations = story_schedule.read(main_source)["first_year_choices"]
+    roots = {row["id"] for row in invitations}
+    if {constants["REENTRY"], constants["DOOR"]} <= roots and all(edge in main_source for edge in (
         "YEAR_ONE_FILM.options(first_event_id)", "first_event_id = await invitation.selected",
-        "event_ids[0] = first_event_id", "return YEAR_ONE_FILM.REENTRY", "return YEAR_ONE_FILM.DOOR",
+        "event_ids[0] = first_event_id",
     )):
         for symbol, literal in re.findall(r'choices\[(?:(\w+)|"(arc_y1_[a-z0-9_]+)")\] =', film):
             if literal or symbol in constants:

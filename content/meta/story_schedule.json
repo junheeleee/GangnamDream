@@ -10,6 +10,11 @@
       {"id":"hyunsu_result_pass","weeks":[26,29],"priority":20,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen","hyunsu_encouraged"],"none":["hyunsu_passed","hyunsu_failed"]}},
       {"id":"hyunsu_result_fail","weeks":[26,29],"priority":30,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen"],"none":["hyunsu_passed","hyunsu_failed","hyunsu_encouraged"],"hyunsu_receipt":false}}
     ],
+    "first_year_choices": [
+      {"id":"arc_y1_relationship_reentry_none","weeks":[35,35],"priority":10,"when":{"full_run":true,"free_week":true}},
+      {"id":"arc_y1_room_viewing","weeks":[25,43],"priority":20,"when":{"full_run":true,"free_week":true,"housing":"gosiwon","can_upgrade_housing":true,"unless_shared_home":true,"none":["arc_y1_room_viewing_seen"]}},
+      {"id":"arc_y1_open_door_none","weeks":[45,45],"priority":30,"when":{"full_run":true,"free_week":true,"has_invitations":true}}
+    ],
     "year_boundary": [
       {"id":"chapter_card_33","weeks":[1,null],"priority":10,"when":{"all":["prologue_done"],"none":["chapter_33_seen"]}},
       {"id":"chapter_card_34","weeks":[1,null],"priority":20,"when":{"age":34,"none":["chapter_34_seen"]}},

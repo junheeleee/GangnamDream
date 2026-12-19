@@ -30,7 +30,7 @@ CALL = re.compile(r'var (\w+) := STORY_SCHEDULER\.pick\("(\w+)", (?:t|GameState\
 META_FLAGS = frozenset(re.findall(r'data\["(\w+)"\] = true',
                                   (ROOT / "autoloads/MetaProgression.gd").read_text(encoding="utf-8")))
 KEYS = ("present", "all", "none")
-FILM_CHECKS = ("unread_introduction", "track_visited", "second_shop_visit")
+FILM_CHECKS = ("unread_introduction", "track_visited", "second_shop_visit", "free_week", "has_invitations")
 # Each bridge slot can consume a choice and then fall through to the next.
 BRIDGE_SLOTS = ("first_settlement", "thin_wall", "investment_guidance",
                 "first_salary", "office_routine", "night_routine")
@@ -48,7 +48,7 @@ def name(key):
 
 def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
-        *KEYS, *FILM_CHECKS, "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
+        *KEYS, *FILM_CHECKS, "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit_requires",
         "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
@@ -68,7 +68,8 @@ def validate_conditions(conditions, where, *, alternative=False):
     for field in ("min_job_tenure", "max_job_tenure", "min_investment_skill"):
         if field in conditions:
             require(type(conditions[field]) is int and conditions[field] >= 0, where + " " + field)
-    for field in (*FILM_CHECKS, "paid_job", "standard_pay_window", "unrealized_loss", "story_rule", "unless_shared_home"):
+    for field in (*FILM_CHECKS, "can_upgrade_housing", "paid_job", "standard_pay_window",
+                  "unrealized_loss", "story_rule", "unless_shared_home"):
         if field in conditions:
             require(conditions[field] is True, where + " " + field)
     if "exclude_job_category" in conditions:
@@ -181,6 +182,10 @@ def _routing_source(main):
     require(director.count("_story_graph_contract_event_id(") == 1 and route in director,
             "unwired graph recovery")
     head, tail = director.split(call)
+    # A reunion already earned takes precedence over an otherwise free week.
+    require(0 <= head.find("return reunion") < head.find('STORY_SCHEDULER.pick("first_year_choices"')
+            < head.find("FULL_STORY_FLOW.year_one_first_line_callback()"),
+            "first-year choices must follow the reunion and precede the first-line callback")
     require('STORY_SCHEDULER.pick("year_boundary"' in head,
             "chapter cards and last nights must precede recovery")
     require('STORY_SCHEDULER.pick("first_month_home"' in graph,
@@ -199,7 +204,7 @@ def validate(table, main):
     require(tuple(slot for _, slot in calls if slot in BRIDGE_SLOTS) == BRIDGE_SLOTS,
             "bridge slot order")
     order = [slot for _, slot in calls]
-    require(order.index("exam_calendar") < order.index("year_boundary")
+    require(order.index("exam_calendar") < order.index("first_year_choices") < order.index("year_boundary")
             < order.index("first_night_recovery") < order.index("first_month_home")
             < order.index("move_out"), "year and moving-day priority")
     require(order.index("father_calls") < order.index("visit_followups") < order.index("first_salary"),
@@ -245,6 +250,8 @@ def validate(table, main):
                 logic = STORY_RULES.get(row["id"], {}).get("logic", {})
                 if logic.get("prerequisites"):
                     require(row["when"].get("story_rule"), where + " missing ledger gate")
+            if slot == "first_year_choices":
+                require(row["when"].get("free_week"), where + " missing choice history")
             if slot == "resignation":
                 require("just_quit_job" in row["when"].get("all", []), where + " missing pending notice")
             if slot == "father_calls":
@@ -260,6 +267,12 @@ def validate(table, main):
                     if any(field in condition for field in FILM_CHECKS):
                         require(row["when"].get("full_run") is True and condition.get("full_run", True),
                                 where + " requires a full run")
+                    if "can_upgrade_housing" in condition:
+                        require(row["when"].get("full_run") is True and row["when"].get("housing")
+                                and row["when"].get("unless_shared_home"), where + " housing context")
+                    if "has_invitations" in condition:
+                        require("fallback" not in row and condition is row["when"]
+                                and condition.get("free_week"), where + " unguarded invitation")
                     if "unread_introduction" in condition:
                         require("fallback" not in row and condition is row["when"],
                                 where + " ambiguous introduction")
@@ -319,6 +332,9 @@ def flag_reads():
 def legacy_pick(rows, state, *, father_passed=None):
     """arc_flow_sim has no FullStoryFlow session, so Hanbit never blocks rescue."""
     def matches(c):
+        # The legacy simulation never enters a FullStoryFlow session.
+        if c.get("full_run", False):
+            return False
         # FullStoryFlow alone checks meeting dates, Hanbit applications and
         # prior shop visits. Legacy traces still require the affinity threshold.
         if "meta" in c and not getattr(state, "meta", {}).get(c["meta"]):
@@ -369,9 +385,6 @@ def legacy_pick(rows, state, *, father_passed=None):
             if ("unless_completed" in c and isinstance(completed, list)
                     and c["unless_completed"] in completed):
                 return False
-        # The legacy simulation never enters a FullStoryFlow session.
-        if c.get("full_run", False):
-            return False
         if "tendency" in c and c["tendency"] != getattr(state, "tendency_realized", ""):
             return False
         if "any_of" in c and not any(matches(branch) for branch in c["any_of"]):

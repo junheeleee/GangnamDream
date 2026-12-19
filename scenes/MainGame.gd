@@ -8884,15 +8884,9 @@ func _next_arc_id(
 		var reunion := _first_year_reunion(t, f)
 		if not reunion.is_empty():
 			return reunion
-		if t == 35 and not YEAR_ONE_FILM.week_has_choice(t):
-			return YEAR_ONE_FILM.REENTRY
-		# 원룸 자격이 생긴 뒤 첫 빈 주에 방을 직접 본다. 45주 절정과 연말은 비워 둔다.
-		if t >= 25 and t <= 43 and GameState.housing == "gosiwon" and GameState.can_upgrade_housing() \
-				and not GameState.uses_shared_home_presentation() \
-				and not f.get("arc_y1_room_viewing_seen", false) and not YEAR_ONE_FILM.week_has_choice(t):
-			return YEAR_ONE_FILM.ROOM_VIEWING
-		if t == 45 and not YEAR_ONE_FILM.week_has_choice(t) and not YEAR_ONE_FILM.options(YEAR_ONE_FILM.DOOR).is_empty():
-			return YEAR_ONE_FILM.DOOR
+		var open_week_id := STORY_SCHEDULER.pick("first_year_choices", t, f)
+		if not open_week_id.is_empty():
+			return open_week_id
 		if t == 47:
 			var first_line := FULL_STORY_FLOW.year_one_first_line_callback()
 			if not first_line.is_empty() and EventManager.deferred_event_is_eligible(first_line):

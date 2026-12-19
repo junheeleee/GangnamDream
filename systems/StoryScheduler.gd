@@ -61,6 +61,10 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 			return false
 	# The raw contract can change while a couple still lives together.
 	# A missing first night in an old save needs only the earlier move receipt.
+	if conditions.has("housing") and GameState.housing != conditions.housing:
+		return false
+	if conditions.get("can_upgrade_housing", false) and not GameState.can_upgrade_housing():
+		return false
 	if conditions.has("exclude_housing") and GameState.housing == conditions.exclude_housing:
 		return false
 	if conditions.get("unless_shared_home", false) and GameState.uses_shared_home_presentation():
@@ -103,6 +107,12 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	if conditions.has("unless_completed") and V2.has_completed_bundle(conditions.unless_completed):
 		return false
 	if conditions.has("full_run") and FLOW.is_full_run() != conditions.full_run:
+		return false
+	# A preview checks the requested week. Looking up the invitations can
+	# initialize a missing cast record, so never do it on an occupied week.
+	if conditions.get("free_week", false) and FILM.week_has_choice(facts.week):
+		return false
+	if conditions.get("has_invitations", false) and FILM.options(facts.event_id).is_empty():
 		return false
 	# A full run records first encounters in the film even if older flags
 	# are missing. The shop receipt alone is not a first meeting.
@@ -166,8 +176,6 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	if conditions.has("min_money") and GameState.money < conditions.min_money:
 		return false
 	if conditions.has("max_money") and GameState.money > conditions.max_money:
-		return false
-	if conditions.has("housing") and GameState.housing != conditions.housing:
 		return false
 	if conditions.has("min_assets") or conditions.has("assets_below"):
 		if not facts.has("assets"):
