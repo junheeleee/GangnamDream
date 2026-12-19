@@ -9627,8 +9627,6 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
         return [f"target is {type(target).__name__}, expected string"]
     errors: list[str] = []
     numeric_context = quantity_context(key, source)
-    if key in _REVIEWED_SLOTS and numeric_context != _QUANTITY_CONTEXTS[key]:
-        errors.append("source quantity changed or missing in reviewed scene")
     catalog_context = key.startswith("catalog:")
     if not target.strip():
         errors.append("empty translation")
@@ -9720,6 +9718,8 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     errors.extend(_script_errors(lang, target))
     errors.extend(_terminology_errors(lang, source if restart is None else restart["terminology_source"], target, key=key))
     errors.extend(_money_errors(lang, *money_pair))
+    if not errors and key in _REVIEWED_SLOTS and numeric_context != _QUANTITY_CONTEXTS[key]:
+        errors.append("source quantity changed or missing in reviewed scene")
     errors.extend(_untranslated_english_errors(source, target, catalog=catalog_context))
     return list(dict.fromkeys(errors))
 
@@ -17853,6 +17853,18 @@ def _callback_shadow_parser_self_test() -> tuple[int, list[str]]:
             target = _legacy_fixture_names(locale, target)
         observed = validate_text(locale, ident, source, target)
         if category == "source_off":
+            # The original controls include adding a trailing space. The
+            # generic parser must still reject it without a reviewed field.
+            # In the guarantor field only, spacing keeps the amount per
+            # person. Changing 천 to 백 must still fail on both paths.
+            if kind == "guarantors":
+                unscoped = validate_text(locale, "events:other:/description", source, target)
+                if unscoped != old_errors:
+                    failures.append("callback-shadow unscoped baseline changed: " + label)
+                if source.strip() == SOURCE_CALLBACK_SHADOW[kind]:
+                    if observed:
+                        failures.append("guarantor whitespace rejected: " + label)
+                    continue
             if _callback_shadow_kind(source) is not None or observed != old_errors:
                 failures.append("callback-shadow source-OFF baseline changed: " + label)
         elif category in {"normal", "natural"}:
