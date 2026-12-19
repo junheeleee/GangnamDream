@@ -97,6 +97,50 @@ class ExchangeTests(unittest.TestCase):
             edit = ko.replace("—", "…").replace(old, new)
             self.assertEqual(quantity_context(key, edit), edit)
 
+    def test_post_views_are_not_won(self):
+        from zh_translation_audit import _source_money_amounts, _korean_money_units
+
+        def errors(ko, lang, text):
+            leaf = tool.Leaf("events", "politics_025", "content/events/investment_events.json",
+                             ("description",), ko, "event_standard")
+            return tool.translation_errors(leaf, lang, text)
+
+        for source in ("조회수 10만", "조회수가 10만을 넘었다.", "조회 수가 10만 회를 넘었다.",
+                       "조회수는 100,000회를 넘었다."):
+            self.assertEqual(_source_money_amounts(source), [])
+            self.assertFalse(_korean_money_units(source))
+        for amount in ("조회수 10만원", "조회수 10만 원", "수익 10만"):
+            self.assertEqual([x.won for x in _source_money_amounts(amount)], [100000])
+        for lang, label, money, unit in (
+            ("ja", "閲覧数は10万を超えた。", "収益は3万ウォン。", "ウォン"),
+            ("zh-CN", "浏览量超过了10万。", "收入是3万韩元。", "韩元"),
+            ("zh-TW", "瀏覽次數超過10萬。", "收入是3萬韓元。", "韓元"),
+        ):
+            for views in ("조회수 10만을 넘었다.", "조회 수가 10만 회를 넘었다.", "조회수가 100,000회를 넘었다."):
+                with self.subTest(lang=lang, views=views):
+                    source = views + " 수익은 3만원."
+                    self.assertEqual(errors(source, lang, label + money), [])
+                    self.assertTrue(errors(source, lang, label + money.replace("3", "4")))
+                    self.assertTrue(errors(source.replace("10", "11"), lang, label + money))
+                    count = "10萬" if lang == "zh-TW" else "10万"
+                    for wrong in ("11", "−" + count, count + unit, count + count, "10"):
+                        self.assertTrue(errors(source, lang, label.replace(count, wrong) + money), wrong)
+        for lang, label in (("zh-CN", "浏览量10万"), ("zh-TW", "瀏覽次數10萬")):
+            self.assertEqual(errors("조회수 10만", lang, label), [])
+            self.assertTrue(errors("조회수 10만을 넘었다.", lang, label))
+            self.assertTrue(errors("조회수 10만", lang, label.replace("10", "11")))
+
+    def test_first_round_new_punctuation(self):
+        leaf = tool.Leaf("events", "kx_hoesik", "content/events/korea_workplace.json",
+                         ("choices", 1, "text"), "1차까지만 하고 일찍 빠진다", "event_standard")
+        for lang, text, first, second in (
+            ("ja", "1次会だけで、早めに抜ける", "1次会", "2次会"),
+            ("zh-CN", "只参加第一轮，早点离开", "第一轮", "第二轮"),
+            ("zh-TW", "只參加第一輪，早點離開", "第一輪", "第二輪"),
+        ):
+            self.assertEqual(tool.translation_errors(leaf, lang, text), [])
+            self.assertTrue(tool.translation_errors(leaf, lang, text.replace(first, second)))
+
     def test_edited_dinner_guarantee_and_contact(self):
         from dataclasses import replace
         from zh_translation_audit import _QUANTITY_CONTEXTS, quantity_context
@@ -134,6 +178,11 @@ class ExchangeTests(unittest.TestCase):
             source = _QUANTITY_CONTEXTS[key].replace(" — ", ", ").replace(*edit)
             leaf = tool.Leaf("events", owner, "content/events/test.json", path, source, "event_standard")
             self.assertIn(change[0], source)
+            if owner == "callback_reached_out_echo":
+                invitation = rows[1][0].replace("一起吃顿饭", "改天一起吃一次饭")
+                self.assertEqual(tool.translation_errors(leaf, "zh-CN", invitation), [])
+                for invalid in ("吃两次饭", "吃了一次饭", "吃次饭"):
+                    self.assertTrue(tool.translation_errors(leaf, "zh-CN", invitation.replace("吃一次饭", invalid)))
             for extra in (" 5만원", " 세 번", " 2차"):
                 self.assertEqual(quantity_context(key, source + extra), source + extra)
             for lang, (text, original, wrong) in zip(("ja", "zh-CN", "zh-TW"), rows):

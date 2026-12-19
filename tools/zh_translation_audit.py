@@ -336,7 +336,7 @@ FAMILY_SCENE_COUNTER_KINDS = frozenset({
     "truth_alternative_pair",
 })
 MEDIA_SCENE_COUNTER_KINDS = frozenset({
-    "video_view_count", "financial_video_duration", "gangnam_video_age",
+    "video_view_count", "post_views_over", "financial_video_duration", "gangnam_video_age",
     "group_message_count", "group_reply_ordinal",
 })
 HIDDEN_SCENE_COUNTER_KINDS = frozenset({
@@ -1941,11 +1941,14 @@ def _source_counter_kind(
     return SOURCE_COUNTER_CLASSES.get(counter, "")
 
 
+VIEW_COUNT_KO = re.compile(
+    r"조회 *수[가도는]? *(?P<count>(?P<number>\d{1,3}(?:,\d{3})+|\d+)(?P<man> *만)?(?: *회)?)"
+    r"(?=(?P<over>[을를]? *넘(?:었|긴|겼|는|어))|[.,!?](?!\d)| *$)", re.MULTILINE
+)
+
+
 def _source_audience_quantities(source: str) -> list[CounterQuantity]:
     quantities: list[CounterQuantity] = []
-    if source == SOURCE_INVESTMENT_ADMIN["rumor_views"]:
-        start = source.index("10만")
-        quantities.append(CounterQuantity(start, start + 3, Decimal(100000), "entity"))
     if source == SOURCE_CREATOR_GROWTH_REASSESSMENT:
         # The dash after 명 is acting punctuation, not a missing person unit.
         # Do not change the generic counter suffix for unrelated source prose.
@@ -1981,10 +1984,12 @@ def _source_audience_quantities(source: str) -> list[CounterQuantity]:
                     Decimal(match.group("number")) * 10_000, kind))
     for match in re.finditer(r"(?<=구독자 수를 확인했다\. )8만 1천 명(?=\.)", source):
         quantities.append(CounterQuantity(match.start(), match.end(), Decimal(81000), "vlog_subscribers"))
-    for match in re.finditer(r"(?<=조회수 )(?P<number>\d+)만(?=\.(?:\s|$))", source):
-        if not _has_numeric_sign_prefix(source, match.start()):
-            quantities.append(CounterQuantity(match.start(), match.end(),
-                                              Decimal(match.group("number")) * 10_000, "video_view_count"))
+    # The noun licenses only its own count. A following 원 or a compound
+    # amount must stay in the currency parser, even on the same line.
+    for match in VIEW_COUNT_KO.finditer(source):
+        value = Decimal(match["number"].replace(",", ""))
+        kind = "post_views_over" if match["over"] else "video_view_count"
+        quantities.append(CounterQuantity(*match.span("count"), value * (10000 if match["man"] else 1), kind))
     for match in re.finditer(r"(?<=구독자 )(?P<number>\d+)만(?= = 연봉)", source):
         quantities.append(CounterQuantity(match.start(), match.end(),
                                           Decimal(match.group("number")) * 10_000, "subscriber_count"))
@@ -3069,8 +3074,12 @@ def _target_pattern_for_kind(kind: str) -> re.Pattern[str]:
         return re.compile(rf"(?P<number>{CHINESE_CARDINAL})(?P<hidden_unit>[個个]項目|[個个]项目|[項项]|人|年)")
     if kind == "fomo_direction_pair":
         return re.compile(rf"(?P<number>{CHINESE_CARDINAL})[個个](?P<hidden_unit>方向|人|年)|(?P<pair>[雙双]向)")
-    if kind == "video_view_count":
-        return re.compile(rf"(?P<view_label>播放量|觀看次數|观看次数|觀看人數|观看人数)(?P<number>{CHINESE_CARDINAL})(?P<large_unit>[萬万])?")
+    if kind in {"video_view_count", "post_views_over"}:
+        bound = r"(?:已[經经])?(?:超[過过]|突破)了?" if kind == "post_views_over" else ""
+        labels = r"[瀏浏][覽览](?:量|次[數数])|[閱阅][讀读]量"
+        if kind == "video_view_count":
+            labels += r"|播放量|觀看次數|观看次数"
+        return re.compile(rf"(?:{labels}){bound}(?P<number>{CHINESE_CARDINAL})(?P<large_unit>[萬万])?次?")
     if kind == "financial_video_duration":
         return re.compile(rf"(?P<number>{CHINESE_CARDINAL})(?P<media_unit>分(?:鐘|钟)?|小時|小时|年)\s*(?P<seconds>{CHINESE_CARDINAL})(?P<minor_unit>秒(?:鐘|钟)?|分(?:鐘|钟)?|年)")
     if kind == "gangnam_video_age":
@@ -3747,8 +3756,8 @@ def _callback_quantity_valid(kind: str, match: re.Match[str], target: str) -> bo
         return (not before and bool(re.fullmatch(r"都承[認认]" + reason, after))) \
             or (bool(re.fullmatch(r"承[認认](?:[這这])?", before)) and bool(re.fullmatch(reason, after)))
     if kind == "friend_meal_invitation":
-        return not fields.get("state") and unit in {"頓", "顿"} \
-            and bool(re.fullmatch(r"主[動动](?:[發发]去一句|[聯联][絡络][，,][說说]了)[“『](?:喂|欸)[，,](?:一起)?", before)) \
+        return not fields.get("state") and (unit in {"頓", "顿"} or (unit == "次" and fields.get("number"))) \
+            and bool(re.fullmatch(r"主[動动](?:[發发]去一句|[聯联][絡络][，,][說说]了)[“『](?:喂|欸)[，,](?:改天)?(?:一起)?", before)) \
             and bool(re.match(r"[飯饭]吧[”』](?:之[後后])?[，,]已[經经](?:是[幾几][個个]月前的事了|[過过]了[幾几][個个]月)。\n\n", after))
     if kind == "friend_contact_reference":
         return unit == "次" and before.count("\n") == 2 and before.endswith("\n\n") \
@@ -4205,8 +4214,8 @@ def _media_quantity_valid(kind: str, match: re.Match[str], target: str) -> bool:
     if re.match(r"\s*(?:[%％倍萬万億亿兆]|以上|以下|左右|多|半)", after):
         return False
     end = bool(re.match(r"\s*(?:$|[，。！？、；,.!?;」』）)])", after))
-    if kind == "video_view_count":
-        return match.group("view_label") in {"播放量", "觀看次數", "观看次数"} and end
+    if kind in {"video_view_count", "post_views_over"}:
+        return end
     if kind == "financial_video_duration":
         return match.group("media_unit") in {"分", "分鐘", "分钟"} and match.group("minor_unit") in {"秒", "秒鐘", "秒钟"} and bool(
             re.match(r"\s*(?:$|[，。！？、；,.!?;」』）)]|都在|為止|为止)", after)
@@ -4353,7 +4362,7 @@ def _match_target_counter_quantities(
                 continue
             if expected.kind in LIFE_SCENE_COUNTER_KINDS:
                 number_start = match.start("number") if match.group("number") else match.start()
-                if expected.kind in {"exam_countdown", "video_view_count", "viral_view_over_count", "viral_subscriber_count", "approx_comment_count", "creator_counter_subscriber_delta", "creator_subscriber_over_count"}:
+                if expected.kind in {"exam_countdown", "video_view_count", "post_views_over", "viral_view_over_count", "viral_subscriber_count", "approx_comment_count", "creator_counter_subscriber_delta", "creator_subscriber_over_count"}:
                     number_start = match.start()  # 倒數 / 觀看次數 own 數 as a noun, not a numeric prefix.
                 if expected.kind == "creator_counter_subscriber_delta":
                     # The previous labelled view total ends on the line above;
@@ -4584,7 +4593,7 @@ def _match_target_counter_quantities(
             if expected.kind == "screen_daily_average":
                 minor = _chinese_cardinal_value(match.group("minutes") or "")
                 value = value * 60 + minor if value is not None and minor is not None and 0 <= minor < 60 else None
-            if expected.kind == "video_view_count" and match.group("large_unit"):
+            if expected.kind in {"video_view_count", "post_views_over"} and match.group("large_unit"):
                 value = value * 10_000 if value is not None else None
             if expected.kind == "father_visit_inquiry" and match.group("once"):
                 value = Decimal(1)  # Reduplicated 看看 is the proposed short visit.
@@ -5162,7 +5171,7 @@ def _investment_admin_slots(source: str, target: str) -> tuple[list[CounterQuant
         if len(re.findall(rf"{cardinal}大社[會会]保[險险]", target)) != 1:
             errors.append("investment-admin four_insurances coverage quantity duplicated/missing")
     elif kind == "round_choice":
-        slot("1차", 0, rf"只(?:[參参]加|到)(?P<q>{ordinal})[—－-]{{1,2}}早[點点](?:[離离][開开]|走)", 1)
+        slot("1차", 0, rf"只(?:[參参]加|到)(?P<q>{ordinal})(?:[—－-]{{1,2}}|[，,])早[點点](?:[離离][開开]|走)", 1)
     elif kind == "round_exit":
         slot("1차", 0, rf"[「“\x22](?:我)?明天(?:[還还])?有事{stop}[」”\x22]"
              rf"(?:吃完|在)(?P<q>{ordinal})的烤五花肉(?:店)?[，,]?(?:就)?(?:先)?[離离][開开]了{stop}", 1)
