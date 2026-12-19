@@ -118706,6 +118706,78 @@
       "ui:민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
         "source_sha256": "d4cd1b55a18f0e23596c000e24131274d051f913845bb4c179f98af0ab904f52",
         "target_sha256": "c28adca4c450182b6d27b24ca0cd4a13c168ebcb7b21c46954325eab92c08251"
+      },
+      "events:habit_casino_trip:/description_cycle/0": {
+        "source_sha256": "d886ddf49c78ed4bdc9b32ad3781288c9c20c20ec8f8a263e983090a4c704efc",
+        "target_sha256": "1f678b65c552b72dcbe7f9b3f305c4e3d81689fee9fa8e87b1257e9e13589bb6"
+      },
+      "events:habit_casino_trip:/description_cycle/1": {
+        "source_sha256": "7b70c3f242e5235dd9cedf190038a98f84ac8ecf40fd6a0c414966d6ed4b1231",
+        "target_sha256": "05406464d9fff3c7c325b7b2857fbdb6353171a934629708b079ba9fb71fd332"
+      },
+      "events:habit_casino_trip:/description_cycle/2": {
+        "source_sha256": "887ffbb151141552c5759514a35a791805b4bb2b9a036b5f6d32c7d723c2c5e4",
+        "target_sha256": "6f5778c58b4a4397b71f15a06a8e8e89138b1f04ecd9901dd1ac9d4701ceca8f"
+      },
+      "events:habit_holdem_night:/description_cycle/0": {
+        "source_sha256": "f3c1a60347fa6abf77bf4923833e5d886316f49fdc3057d3165f70f408fc44d9",
+        "target_sha256": "1ebd557cd813920d32b40190566c307815199ac4557e1ed6b3328d7e4d1ce820"
+      },
+      "events:habit_holdem_night:/description_cycle/1": {
+        "source_sha256": "d316824f627f95718813b766a2712e903af5989f626290307c701ddaedf18ab8",
+        "target_sha256": "2a56d3de9a342be27b6cd8be4a6c7384d9f522ef6a556d7e5a937a1f4e72ebfb"
+      },
+      "events:habit_holdem_night:/description_cycle/2": {
+        "source_sha256": "dbb83b02d1f431c9dcfd59111462d1d8017b1f8e50f5fb4cb118296263bb9611",
+        "target_sha256": "53b24030dbf9619291e186285b0a62fb54becdf5525d7fbe46bf7ee3b22dda97"
+      },
+      "events:habit_portfolio_check:/description_cycle/0": {
+        "source_sha256": "2e0ed0b2c3e2c5e1f896bffa761f0d59b6c92621a745520b433c367b3e85d97d",
+        "target_sha256": "7d3fe08d5cc05e486dbc636f7bc09caa19d35651fe9f9962a4b24ef1eb0a2002"
+      },
+      "events:habit_portfolio_check:/description_cycle/1": {
+        "source_sha256": "fca8570ffd70013bc8c33bdac9ed01df3739f7597bd8a60a20bf478912bb77ae",
+        "target_sha256": "2c8ac60f0474e83c037f91aa4ab2b8e46db0e52964bae17ae1a474a05ffc3cc9"
+      },
+      "events:habit_portfolio_check:/description_cycle/2": {
+        "source_sha256": "f9a9a3f6c03abca797211c3a568f37bcd562b09284e67528aa00ed6be3bc463c",
+        "target_sha256": "695ca31a37558770894ea2a257be574f1dbde11ce7c0c457081aa22e4a4b3a40"
+      },
+      "events:habit_portfolio_regular:/description_cycle/0": {
+        "source_sha256": "5384727cf29d196997151c989a6f47869ac234dfcc47e99f5ccc38c65a8394af",
+        "target_sha256": "c2be89ca305dd7de69a079ad7ee3940c8d1a5501906b14b60d7c91deb55c784f"
+      },
+      "events:habit_portfolio_regular:/description_cycle/1": {
+        "source_sha256": "be0ac99b5a8590ad2457efdff724596c2f18013caf270414472098970dc484e1",
+        "target_sha256": "c10c26a09524246cad5f11388659862b33f2f0d2f136a0b464499f4a5ff848bb"
+      },
+      "events:habit_portfolio_regular:/description_cycle/2": {
+        "source_sha256": "e971a805f1d48c5de6bd3af4922ae2cafb4948ff6fe36a79fd02a4e78042cd12",
+        "target_sha256": "c1ce9d3d06efe5de8f4575187612623f153acfdde346de0c9a76a9130d577406"
+      },
+      "events:habit_race_regular:/description_cycle/0": {
+        "source_sha256": "67f5baf2fa2aa9505aac12be40db82a45b7f84496f918fc9441c28a12fe07036",
+        "target_sha256": "f240f40eacdb7064730396fae77002500cf54fedac42506e517089a368b53983"
+      },
+      "events:habit_race_regular:/description_cycle/1": {
+        "source_sha256": "3013fa5b47586104aea478ef60c287a99bd54c8324b1eabb52f36259f4fcd480",
+        "target_sha256": "b87cbb766c325c2e7eb2f0b03ba21216d9287c11d32cc5706ee6a7ec5f76641a"
+      },
+      "events:habit_race_regular:/description_cycle/2": {
+        "source_sha256": "4e99d3d8cfcd51e67b78cf36d2372c6bd41700a27d8ae4eca425efa943ecffa9",
+        "target_sha256": "a5bb9836d01d501f9c5e64ae4741bc934d87fa64b6a6cd9ba21a796f34fc3451"
+      },
+      "events:habit_race_saturday:/description_cycle/0": {
+        "source_sha256": "06e86f11d9a21b8f640aaf9d6f4a74996ab92e2bc3a8fc5d5ff0da0bdaf070ef",
+        "target_sha256": "4db53e642ce29297e341301f9a00d6ec51a512e65177b5c541f9341c00ae59b9"
+      },
+      "events:habit_race_saturday:/description_cycle/1": {
+        "source_sha256": "39130ceae652f1c615f53029a4d0f9c3108c9e3895a955ee5bf032530cfb1f82",
+        "target_sha256": "bd4b91370859ee3c6cd360cfbc4eb8763146e2d28fed959f371ac4dfa2068980"
+      },
+      "events:habit_race_saturday:/description_cycle/2": {
+        "source_sha256": "906065783655ed53e3ce42a660f4bd06872b866ed3097d35804432dd72bce12b",
+        "target_sha256": "b66bb73699cef9aceb138ed3dee5be340e2ce944f450a14766644aa6b52c8f4e"
       }
     },
     "zh-CN": {
@@ -181268,6 +181340,78 @@
       "ui:지연은 오래된 등기부등본을 접어 서랍에 넣었다.\n\n민준은 끝내 묻지 못했다.\n\n그 기사에 아버지 회사 이름이 실린 걸 지연은 처음부터 알고 있었다.:/지연은 오래된 등기부등본을 접어 서랍에 넣었다.\n\n민준은 끝내 묻지 못했다.\n\n그 기사에 아버지 회사 이름이 실린 걸 지연은 처음부터 알고 있었다.": {
         "source_sha256": "7e0629005ba74a55c1d47c6e407f522f6b652afcbd982c27c70f7fa9bc3559ee",
         "target_sha256": "3d55704ee0cd3f5630948a48415e94e4ffcc297787a4b196c2e93d4996958f59"
+      },
+      "events:habit_casino_trip:/description_cycle/0": {
+        "source_sha256": "d886ddf49c78ed4bdc9b32ad3781288c9c20c20ec8f8a263e983090a4c704efc",
+        "target_sha256": "2378d3b7d84c3ecfdeab700588607dc4830cfe60cb3000d458d56c7b4886797b"
+      },
+      "events:habit_casino_trip:/description_cycle/1": {
+        "source_sha256": "7b70c3f242e5235dd9cedf190038a98f84ac8ecf40fd6a0c414966d6ed4b1231",
+        "target_sha256": "991ebc6defa9a5e38ef40b8fbf363178147af7e2c4ed9ed29848f96bf65d30ff"
+      },
+      "events:habit_casino_trip:/description_cycle/2": {
+        "source_sha256": "887ffbb151141552c5759514a35a791805b4bb2b9a036b5f6d32c7d723c2c5e4",
+        "target_sha256": "89abf1775aff81a61d5e4c4f1240b325c3f7e45d7615e7273ffb64dcb1b2cde7"
+      },
+      "events:habit_holdem_night:/description_cycle/0": {
+        "source_sha256": "f3c1a60347fa6abf77bf4923833e5d886316f49fdc3057d3165f70f408fc44d9",
+        "target_sha256": "509c3232e19f9f16b648798834a0f5400ee42a07ceb9524eeeb592f08cf87c37"
+      },
+      "events:habit_holdem_night:/description_cycle/1": {
+        "source_sha256": "d316824f627f95718813b766a2712e903af5989f626290307c701ddaedf18ab8",
+        "target_sha256": "35fa825c21dc63c6e1da0d6c0488d9c44d2b887675741d7d389e3fdb82309abd"
+      },
+      "events:habit_holdem_night:/description_cycle/2": {
+        "source_sha256": "dbb83b02d1f431c9dcfd59111462d1d8017b1f8e50f5fb4cb118296263bb9611",
+        "target_sha256": "969797f1ffc55624fd582b229735aeae2ffd67dae0ada6dd6a73f839fa92fc40"
+      },
+      "events:habit_portfolio_check:/description_cycle/0": {
+        "source_sha256": "2e0ed0b2c3e2c5e1f896bffa761f0d59b6c92621a745520b433c367b3e85d97d",
+        "target_sha256": "28219ee78760882c364d06607eb431454140ac68242c2801d6376c892b723f8c"
+      },
+      "events:habit_portfolio_check:/description_cycle/1": {
+        "source_sha256": "fca8570ffd70013bc8c33bdac9ed01df3739f7597bd8a60a20bf478912bb77ae",
+        "target_sha256": "71d6de67823ba6a366d12064590e378f7bb912697b9fc1205aecf6b1ab4713b9"
+      },
+      "events:habit_portfolio_check:/description_cycle/2": {
+        "source_sha256": "f9a9a3f6c03abca797211c3a568f37bcd562b09284e67528aa00ed6be3bc463c",
+        "target_sha256": "53c834575bd0c5f240f52b5aab46566577ffc7c116735c5ce4636e27ad4be28d"
+      },
+      "events:habit_portfolio_regular:/description_cycle/0": {
+        "source_sha256": "5384727cf29d196997151c989a6f47869ac234dfcc47e99f5ccc38c65a8394af",
+        "target_sha256": "faddd81350dce5b037db817a6bfae09ccb0f0371920bd18f5ee804f50caa80f9"
+      },
+      "events:habit_portfolio_regular:/description_cycle/1": {
+        "source_sha256": "be0ac99b5a8590ad2457efdff724596c2f18013caf270414472098970dc484e1",
+        "target_sha256": "d0e805d7d53f274fb6f80edc096b70b3d5d66b89c860308438cd1c8760fe21a7"
+      },
+      "events:habit_portfolio_regular:/description_cycle/2": {
+        "source_sha256": "e971a805f1d48c5de6bd3af4922ae2cafb4948ff6fe36a79fd02a4e78042cd12",
+        "target_sha256": "8b6d020985205f8bbfe50efada66b6d773ad1541dba286b360c76993258dbb33"
+      },
+      "events:habit_race_regular:/description_cycle/0": {
+        "source_sha256": "67f5baf2fa2aa9505aac12be40db82a45b7f84496f918fc9441c28a12fe07036",
+        "target_sha256": "6930fe273de732b184092f26341fb788a9cbc053b5b4e287d58845227aa0276d"
+      },
+      "events:habit_race_regular:/description_cycle/1": {
+        "source_sha256": "3013fa5b47586104aea478ef60c287a99bd54c8324b1eabb52f36259f4fcd480",
+        "target_sha256": "baa433ab0a931a01dcb19232d0b8e09f741fae1b74ca639c8228e43fbb100f28"
+      },
+      "events:habit_race_regular:/description_cycle/2": {
+        "source_sha256": "4e99d3d8cfcd51e67b78cf36d2372c6bd41700a27d8ae4eca425efa943ecffa9",
+        "target_sha256": "cf74882ddbf007bc62edcb111dd705a9349797e7f134df7613727cebc4d5fe2c"
+      },
+      "events:habit_race_saturday:/description_cycle/0": {
+        "source_sha256": "06e86f11d9a21b8f640aaf9d6f4a74996ab92e2bc3a8fc5d5ff0da0bdaf070ef",
+        "target_sha256": "52148da1ecde702e788fefd392390458e37c0c899a86727ba8ed5ce226bc9716"
+      },
+      "events:habit_race_saturday:/description_cycle/1": {
+        "source_sha256": "39130ceae652f1c615f53029a4d0f9c3108c9e3895a955ee5bf032530cfb1f82",
+        "target_sha256": "091c021eb20c60401d29d601d3b8ebf93e8ba03d65c5615af9e1a870cfb8f2c4"
+      },
+      "events:habit_race_saturday:/description_cycle/2": {
+        "source_sha256": "906065783655ed53e3ce42a660f4bd06872b866ed3097d35804432dd72bce12b",
+        "target_sha256": "270043c74b8f5ccfef67cf84584e2231b7c773726dd067ac9c9c5f05d291e51a"
       }
     },
     "zh-TW": {
@@ -243830,10 +243974,82 @@
       "ui:지연은 오래된 등기부등본을 접어 서랍에 넣었다.\n\n민준은 끝내 묻지 못했다.\n\n그 기사에 아버지 회사 이름이 실린 걸 지연은 처음부터 알고 있었다.:/지연은 오래된 등기부등본을 접어 서랍에 넣었다.\n\n민준은 끝내 묻지 못했다.\n\n그 기사에 아버지 회사 이름이 실린 걸 지연은 처음부터 알고 있었다.": {
         "source_sha256": "7e0629005ba74a55c1d47c6e407f522f6b652afcbd982c27c70f7fa9bc3559ee",
         "target_sha256": "35c1248c0efc07f930612bb7d6792217a5ed7b47967b68c1f33edad547720a52"
+      },
+      "events:habit_casino_trip:/description_cycle/0": {
+        "source_sha256": "d886ddf49c78ed4bdc9b32ad3781288c9c20c20ec8f8a263e983090a4c704efc",
+        "target_sha256": "367cdebd33fbde5e3e47f45dec8a0eeb4bdac0c8f020e2361ab48cbe5d4c57ce"
+      },
+      "events:habit_casino_trip:/description_cycle/1": {
+        "source_sha256": "7b70c3f242e5235dd9cedf190038a98f84ac8ecf40fd6a0c414966d6ed4b1231",
+        "target_sha256": "91fff879bce263500c64bb4c687469ca56a95a8d11ee8ca93d632e22becb2033"
+      },
+      "events:habit_casino_trip:/description_cycle/2": {
+        "source_sha256": "887ffbb151141552c5759514a35a791805b4bb2b9a036b5f6d32c7d723c2c5e4",
+        "target_sha256": "a78ac0cfa9502e5c4d550978f5b0d8854d4a51f28c66a994af87d75411f8c148"
+      },
+      "events:habit_holdem_night:/description_cycle/0": {
+        "source_sha256": "f3c1a60347fa6abf77bf4923833e5d886316f49fdc3057d3165f70f408fc44d9",
+        "target_sha256": "8e82a3e3836954edfd0aa231ef0c612d44fc23030491ee8a5ad0f8b8eef2339a"
+      },
+      "events:habit_holdem_night:/description_cycle/1": {
+        "source_sha256": "d316824f627f95718813b766a2712e903af5989f626290307c701ddaedf18ab8",
+        "target_sha256": "3a3a109357522df3c6f67604859bafa5c02383270111534c5e2e699d005f569a"
+      },
+      "events:habit_holdem_night:/description_cycle/2": {
+        "source_sha256": "dbb83b02d1f431c9dcfd59111462d1d8017b1f8e50f5fb4cb118296263bb9611",
+        "target_sha256": "e0318bce1ccb7bb99983762682206c729286ceac67b272120316943811f86c51"
+      },
+      "events:habit_portfolio_check:/description_cycle/0": {
+        "source_sha256": "2e0ed0b2c3e2c5e1f896bffa761f0d59b6c92621a745520b433c367b3e85d97d",
+        "target_sha256": "52ede12a59610c85e37ca6765daa4a0aee935fcd7163f5a75339cb62b775fb3d"
+      },
+      "events:habit_portfolio_check:/description_cycle/1": {
+        "source_sha256": "fca8570ffd70013bc8c33bdac9ed01df3739f7597bd8a60a20bf478912bb77ae",
+        "target_sha256": "aa7cccc61c998fce2e42ef0b44b3cad4435235a0f621907612db3767ef119098"
+      },
+      "events:habit_portfolio_check:/description_cycle/2": {
+        "source_sha256": "f9a9a3f6c03abca797211c3a568f37bcd562b09284e67528aa00ed6be3bc463c",
+        "target_sha256": "7ee2f0271cff664efdf776c8ea26026a43f17ff4082d4587d3d2bced87eb4479"
+      },
+      "events:habit_portfolio_regular:/description_cycle/0": {
+        "source_sha256": "5384727cf29d196997151c989a6f47869ac234dfcc47e99f5ccc38c65a8394af",
+        "target_sha256": "85ae1caea23c66f98adcb336dcebd7ac00727f5b0abaa59570177fb2e4228286"
+      },
+      "events:habit_portfolio_regular:/description_cycle/1": {
+        "source_sha256": "be0ac99b5a8590ad2457efdff724596c2f18013caf270414472098970dc484e1",
+        "target_sha256": "27cd308ce1be618c2cf668d4a0e8c4bccae6e7258ea8adbfb9c33e3e59b49b1e"
+      },
+      "events:habit_portfolio_regular:/description_cycle/2": {
+        "source_sha256": "e971a805f1d48c5de6bd3af4922ae2cafb4948ff6fe36a79fd02a4e78042cd12",
+        "target_sha256": "d2587d5ad508f323715e4778a57ab03abdf58a0e83a01eeb63edc19e7d6e4b08"
+      },
+      "events:habit_race_regular:/description_cycle/0": {
+        "source_sha256": "67f5baf2fa2aa9505aac12be40db82a45b7f84496f918fc9441c28a12fe07036",
+        "target_sha256": "4515887b11117680b1ba66c1bb0b2757cc8a06381136beabaab84c1e8efd5f09"
+      },
+      "events:habit_race_regular:/description_cycle/1": {
+        "source_sha256": "3013fa5b47586104aea478ef60c287a99bd54c8324b1eabb52f36259f4fcd480",
+        "target_sha256": "716ea9b9c7f72b57e39416944ce130b40d6626a6a6bcdac53382f5ef3104be25"
+      },
+      "events:habit_race_regular:/description_cycle/2": {
+        "source_sha256": "4e99d3d8cfcd51e67b78cf36d2372c6bd41700a27d8ae4eca425efa943ecffa9",
+        "target_sha256": "f673f4e185aa4c065350010bc000b432eafa28ed2133e0ab800669a18e1514cc"
+      },
+      "events:habit_race_saturday:/description_cycle/0": {
+        "source_sha256": "06e86f11d9a21b8f640aaf9d6f4a74996ab92e2bc3a8fc5d5ff0da0bdaf070ef",
+        "target_sha256": "d0f2e8da063837ade384e207cd5f0110e1eb9839be8bcafdd268c4d2ae67744a"
+      },
+      "events:habit_race_saturday:/description_cycle/1": {
+        "source_sha256": "39130ceae652f1c615f53029a4d0f9c3108c9e3895a955ee5bf032530cfb1f82",
+        "target_sha256": "23cca17d691942a312236f07ba074d05371e54bfd17b08db341fe0943a9bb56c"
+      },
+      "events:habit_race_saturday:/description_cycle/2": {
+        "source_sha256": "906065783655ed53e3ce42a660f4bd06872b866ed3097d35804432dd72bce12b",
+        "target_sha256": "0457e447a1fbc89870be9a2dcf8e4e5d1e95d76ae505807059c95cf1c653dad7"
       }
     }
   },
-  "accepted_sha256": "0f4bc9d0bdb843f2672ac57877fd8093ffe518ebe0b5a87cca303cf6a6814e8f",
+  "accepted_sha256": "c1018e01f8afc56983159d1ed29fe452bf34ec4eb1d97542ac38c2517877c64a",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

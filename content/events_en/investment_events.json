@@ -904,6 +904,11 @@
     "id": "habit_portfolio_check",
     "title": "Opening the Account",
     "description": "On Sunday night he opened the brokerage app.\n\nHe rested his thumb on a name in his watchlist. It covered the last digit of the price.\n\nHe moved his thumb a little to the side.",
+    "description_cycle": [
+      "Sunday night, he opened the trading app. The charts had stood still all weekend at Friday's close.\n\nHe tapped through his watchlist one by one. Nothing moved. His thumb drifted near the order button.",
+      "Sunday night, after the dishes, he opened the trading app with wet hands. A drop of water on the screen made one number look bigger.\n\nHe wiped the screen with his sleeve. The number went back to its normal size.",
+      "Sunday night, when he opened the trading app, next week's calendar popped up first. Two earnings reports, one rate decision.\n\n{name} swiped it away and scrolled down to his watchlist."
+    ],
     "description_if_known": {
       "last_board_gain": "Sunday night. He opened the account.\n\nHe remembered the plus sign that had flashed up when he sold last time. He scrolled slowly to the name he had seen that day.",
       "last_board_loss": "Sunday night. He opened the account.\n\nHe remembered seeing a little minus sign after a sale on his last visit. He closed the screen once, then opened it again.",
@@ -924,6 +929,11 @@
     "id": "habit_portfolio_regular",
     "title": "The Order Book at Dawn",
     "description": "Three in the morning. The screen cast a square of light on the ceiling.\n\nHis eyes hurt. He turned the brightness down a notch. He could read the names on his watchlist, but he had to bring the phone closer to make out the little numbers beside them.\n\nHis thumb hovered over the order book. The hand sticking out from under the covers was cold.",
+    "description_cycle": [
+      "Two in the morning. The charger cable was short, so he held the phone right up against the pillow.\n\nThe numbers in the order book changed one line at a time. Each time, the light from the screen flickered a little in his palm.",
+      "Four in the morning. A notification said overseas markets had closed. He tapped it half asleep, and the app opened.\n\nThe first line of his watchlist glowed red. He rubbed his eyes and looked again. Still red.",
+      "Three in the morning. The first delivery scooter of the day passed under the window. {name} scrolled down once, in time with the sound.\n\nThe number at the top of the order book wasn't the one he'd just seen. He scrolled up, then down again. His toes, sticking out from the blanket, were cold."
+    ],
     "description_if_known": {
       "last_board_gain": "Last time, when a plus sign flashed up after a sale, he had written the name in the corner of a piece of paper.\n\nHe unfolded the corner and looked for today’s price.",
       "last_board_loss": "A minus sign had flashed up after a sale last time.\n\nToday his thumb stopped at the same name. He let it rest there.",

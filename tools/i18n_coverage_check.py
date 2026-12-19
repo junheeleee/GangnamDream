@@ -29,6 +29,7 @@ VARIANTS = (
 )
 TEXT_EVENT_KEYS = {
     "id",
+    "description_cycle",
     "title",
     "description",
     "description_if_known",
@@ -141,6 +142,16 @@ def validate_event(
         if lang == "en" and (event_id, key) in EN_LEGACY_EVENT_KEYS:
             continue
         errors.append(f"{lang}:{event_id}: non-text event key {key}")
+    if "description_cycle" in base or "description_cycle" in overlay:
+        original, translated = base.get("description_cycle"), overlay.get("description_cycle")
+        if not isinstance(original, list) or not original or not isinstance(translated, list) \
+                or len(original) != len(translated):
+            errors.append(f"{lang}:{event_id}: missing or wrong-length description_cycle")
+        else:
+            for row in (base, overlay):
+                texts = [row.get("description"), *row["description_cycle"]]
+                if any(not isinstance(t, str) or not t.strip() for t in texts) or len(set(texts)) != len(texts):
+                    errors.append(f"{lang}:{event_id}: blank or duplicate description_cycle body")
     for variant in VARIANTS:
         if variant in base and variant not in overlay:
             errors.append(f"{lang}:{event_id}: missing {variant}")

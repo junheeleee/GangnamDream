@@ -793,6 +793,14 @@ def collect(root: Path = ROOT) -> dict[str, Any]:
             for field in ja.EVENT_TEXT_FIELDS:
                 if field in row:
                     add("events", eid, relative, (field,), row[field], "event_standard", **kwargs)
+            if "description_cycle" in row:
+                cycle = row["description_cycle"]
+                if not isinstance(cycle, list) or not cycle or any(
+                        not isinstance(t, str) or not t.strip() for t in cycle):
+                    raise ContractError(f"{eid}: description_cycle must contain nonempty strings")
+                for index, text in enumerate(cycle):
+                    add("events", eid, relative, ("description_cycle", index), text,
+                        "event_standard", **kwargs)
             for field in ja.EVENT_DICT_FIELDS:
                 if field in row:
                     if not isinstance(row[field], dict):

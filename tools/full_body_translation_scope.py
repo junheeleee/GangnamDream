@@ -298,6 +298,17 @@ def collect_event_leaves(
         leaf = _scalar_leaf(event_id, row, field, field, errors)
         if leaf is not None:
             leaves.append(leaf)
+    if "description_cycle" in row:
+        cycle = row["description_cycle"]
+        if not isinstance(cycle, list) or not cycle:
+            errors.append(f"{event_id}.description_cycle: expected a nonempty text array")
+        else:
+            for index, text in enumerate(cycle):
+                path = f"description_cycle[{index}]"
+                if isinstance(text, str) and text.strip():
+                    leaves.append(TextLeaf(event_id, path, text))
+                else:
+                    errors.append(f"{event_id}.{path}: missing text")
     for field in EVENT_DICT_FIELDS:
         leaves.extend(_dict_leaves(event_id, row, field, field, errors))
 

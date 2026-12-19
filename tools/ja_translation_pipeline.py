@@ -734,6 +734,16 @@ def collect_events(
                     key = f"event::{path.name}::{event_id}::{field}"
                     string_entry(key, row[field], f"{context} / {field}", entries)
                     overlay[field] = {"$entry": key}
+            if "description_cycle" in row:
+                cycle = row["description_cycle"]
+                if not isinstance(cycle, list) or not cycle or any(
+                        not isinstance(value, str) or not value.strip() for value in cycle):
+                    raise ValueError(f"{event_id}: expected nonempty description_cycle texts")
+                overlay["description_cycle"] = []
+                for index, text in enumerate(cycle):
+                    key = f"event::{path.name}::{event_id}::description_cycle::{index}"
+                    string_entry(key, text, f"{context} / description_cycle / {index}", entries)
+                    overlay["description_cycle"].append({"$entry": key})
             for field in EVENT_DICT_FIELDS:
                 value = row.get(field)
                 if isinstance(value, dict):

@@ -1068,3 +1068,5 @@
 ## 2026-12-19 · 추가 검수 세 건
 - [~] 착수 — 만지는 파일: tools/{full_game_localization,full_game_localization_self_test,zh_translation_audit,i18n_coverage_check,ja_translation_pipeline,story_order_check}.py, .github/workflows/ci.yml, systems/BranchHabit.gd, autoloads/DataRegistry.gd, scenes/StoryMode.gd, tools/BranchHabitCheck.gd, tools/audit_scope.json, content/events*/{gambling_narrative,investment_events}.json, content/meta/*localization*.json 및 파생 원장, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md, 이 문서.
 - 사용자가 확인한 중국어 인명과 동작 계약은 유지한다. 숫자어 세 건, 일정표 변경 시 240주 비교 자동화, 인계 원고의 습관 카드 여섯 장과 기존 저장의 연결을 확인한다.
+- [~] 착수 — 만지는 파일 추가: tools/full_body_translation_scope.py. 번역 분량 표에도 각 변주를 개별 원문으로 센다.
+- [~] 착수 — 만지는 파일 추가: autoloads/MetaProgression.gd. 다시 보기에는 이번 회차의 진행 횟수 대신 저장 당시의 순번을 쓴다.
