@@ -30,7 +30,15 @@ def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         *KEYS, "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
-        "meta", "first_meeting", "father_passed", "available_in_build"}, where)
+        "meta", "first_meeting", "father_passed", "available_in_build",
+        "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
+    for field in ("after_flag_week", "unless_consumed", "unless_completed"):
+        if field in conditions:
+            require(name(conditions[field]), where + " " + field)
+    if "through_week" in conditions:
+        week = conditions["through_week"]
+        require(alternative and type(week) is int and 1 <= week <= 240,
+                where + " through_week")
     if "meta" in conditions:
         require(name(conditions["meta"]) and conditions["meta"] in META_FLAGS, where + " meta")
     if "first_meeting" in conditions:
@@ -88,7 +96,7 @@ def validate(table, block):
         if slot in BRIDGE_SLOTS:
             bridge = (rf" and not _resolve_demo_narrative_bridge\(\n"
                       rf"\1\t\t{var}, t, preview_only, resolve_bridges\)")
-        context = re.escape(FATHER_CONTEXT) if slot == "new_game_plus" else ""
+        context = re.escape(FATHER_CONTEXT) if slot in ("opening", "new_game_plus") else ""
         pattern = (rf'(?m)^(\t+)var {var} := STORY_SCHEDULER\.pick\("{slot}", t, f{context}\)\n'
                    rf'\1if not {var}\.is_empty\(\){bridge}:\n\1\treturn {var}$')
         require(re.search(pattern, block), slot + " must return the chosen event")
@@ -139,6 +147,8 @@ def flag_reads():
         for row in rows:
             for guard in (row["when"], row.get("prefer", {})):
                 for branch in (guard, *guard.get("any_of", [])):
+                    if "after_flag_week" in branch:
+                        yield branch["after_flag_week"], f"story_schedule.json [{slot}/{row['id']}]"
                     for field in KEYS:
                         for flag in branch.get(field, []):
                             yield flag, f"story_schedule.json [{slot}/{row['id']}]"
@@ -160,6 +170,27 @@ def legacy_pick(rows, state, *, father_passed=None):
             return False
         if any(state.flags.get(k) for k in c.get("none", [])):
             return False
+        if "after_flag_week" in c and state.t <= int(state.flags.get(c["after_flag_week"], -1)):
+            return False
+        if "through_week" in c and state.t > c["through_week"]:
+            return False
+        # The historical A/B model treats unmodelled V2 evidence as unknown.
+        # An explicit empty save, unlike absent evidence, allows old fallbacks.
+        if "unless_consumed" in c or "unless_completed" in c:
+            v2 = getattr(state, "core_loop_v2_state", None)
+            if v2 is None:
+                return False
+            if "unless_consumed" in c:
+                key = c["unless_consumed"]
+                receipts = v2.get("consequence_receipts", {})
+                receipt = receipts.get(key) if isinstance(receipts, dict) else None
+                if (isinstance(receipt, dict) and receipt.get("consequence_id") == key
+                        and receipt.get("status") == "consumed"):
+                    return False
+            completed = v2.get("completed_bundles", [])
+            if ("unless_completed" in c and isinstance(completed, list)
+                    and c["unless_completed"] in completed):
+                return False
         # The legacy simulation never enters a FullStoryFlow session.
         if c.get("full_run", False):
             return False

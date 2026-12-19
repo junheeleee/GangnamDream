@@ -242,7 +242,10 @@ while i < len(raw):
     merged.append((ind, tx))
     i += 1
 
-slots = story_schedule.read()
+# As with the direct-return scan below, these two spine traces do not play
+# the separate cafe graph. Filter before picking so it cannot mask a later root.
+slots = {key: [row for row in rows if not row["id"].startswith("cafe_")]
+         for key, rows in story_schedule.read().items()}
 for bridge_slot in story_schedule.BRIDGE_SLOTS:
     BRIDGE_EVENTS.update(story_schedule.targets(slots[bridge_slot]))
 triggers = []  # (arc_id, [conditions])

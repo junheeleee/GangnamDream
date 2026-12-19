@@ -3,6 +3,7 @@ extends RefCounted
 ## Lower priority numbers win inside a slot. A null end keeps late saves eligible.
 
 const TABLE := preload("res://content/meta/story_schedule.json")
+const V2 := preload("res://systems/DemoCoreLoopV2.gd")
 const HANBIT := preload("res://systems/HanbitRecruitment.gd")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const FILM := preload("res://systems/YearOneFilm.gd")
@@ -57,6 +58,16 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	for key in conditions.get("none", []):
 		if flags.get(key, false):
 			return false
+	if conditions.has("after_flag_week") and facts.week <= int(flags.get(conditions.after_flag_week, -1)):
+		return false
+	if conditions.has("through_week") and facts.week > conditions.through_week:
+		return false
+	# Spent V2 consequences survive temporary suppression. A pending or
+	# unrelated receipt must not close a legacy save's follow-up.
+	if conditions.has("unless_consumed") and _consumed(conditions.unless_consumed):
+		return false
+	if conditions.has("unless_completed") and V2.has_completed_bundle(conditions.unless_completed):
+		return false
 	if conditions.has("full_run") and FLOW.is_full_run() != conditions.full_run:
 		return false
 	if conditions.has("tendency") and GameState.tendency_realized != conditions.tendency:
@@ -100,3 +111,12 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	if conditions.get("hanbit_rescue", false) and FLOW.is_full_run():
 		return HANBIT.allows_rescue(flags, flags.get(FLOW.STATE_KEY, {}))
 	return true
+
+
+static func _consumed(key: String) -> bool:
+	var receipts: Variant = GameState.core_loop_v2_state.get("consequence_receipts", {})
+	if not receipts is Dictionary:
+		return false
+	var receipt: Variant = receipts.get(key)
+	return receipt is Dictionary and receipt.get("consequence_id") == key \
+			and receipt.get("status") == "consumed"

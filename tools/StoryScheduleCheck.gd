@@ -18,6 +18,7 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	GameState.current_job = {}
+	_check_opening()
 	_check_first_year()
 	_check_route_reactions()
 	_check_row_selection()
@@ -28,6 +29,62 @@ func _ready() -> void:
 	else:
 		push_error("STORY_SCHEDULE_CHECK_FAIL " + str(errors))
 	get_tree().quit(0 if errors.is_empty() else 1)
+
+
+func _check_opening() -> void:
+	var lived := {"father_passed": false}
+	var flags := {"opening_interview_application_sent": true, "opening_interview_application_turn": 2}
+	GameState.flags = flags
+	GameState.core_loop_v2_state = {}
+	_expect(SCHEDULE.pick("opening", 2, flags, lived), "", "same week as application")
+	_expect(SCHEDULE.pick("opening", 3, flags, lived), "arc_intro_01_meal", "following week")
+	GameState.current_job = {"id": "job_01"}
+	_expect(SCHEDULE.pick("opening", 3, flags, lived), "", "already employed")
+	GameState.current_job = {}
+	flags.erase("opening_interview_application_turn")
+	_expect(SCHEDULE.pick("opening", 8, flags, lived), "arc_intro_01_meal", "old application")
+	_expect(SCHEDULE.pick("opening", 9, flags, lived), "arc_temptation_01", "meal expired")
+	flags.clear()
+	flags.story_job_unlocked = true
+	_expect(SCHEDULE.pick("opening", 3, flags, lived), "", "no early call outside full run")
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
+	_expect(SCHEDULE.pick("opening", 8, flags, lived), "arc_intro_02_dad_call", "job unlocked")
+	_expect(SCHEDULE.pick("opening", 9, flags, lived), "arc_temptation_01", "job shortcut expired")
+	flags.arc_intro_meal_seen = true
+	_expect(SCHEDULE.pick("opening", 31, flags), "arc_temptation_01", "father context required")
+	_expect(SCHEDULE.pick("opening", 31, flags, {"father_passed": true}), "arc_temptation_01", "father passed")
+	_expect(SCHEDULE.pick("opening", 31, flags, lived), "arc_intro_02_dad_call", "late recovery")
+	var receipt := {"status": "consumed", "consequence_id": "other"}
+	GameState.core_loop_v2_state = {"consequence_receipts": {"opening_interview_math": receipt}}
+	_expect(SCHEDULE.pick("opening", 31, flags, lived), "arc_intro_02_dad_call", "different receipt")
+	receipt.consequence_id = "opening_interview_math"
+	receipt.status = "presented"
+	_expect(SCHEDULE.pick("opening", 31, flags, lived), "arc_intro_02_dad_call", "pending")
+	receipt.status = "consumed"
+	_expect(SCHEDULE.pick("opening", 31, flags, lived), "arc_temptation_01", "spent interview")
+	flags.arc_temptation_seen = true
+	_expect(SCHEDULE.pick("opening", 5, flags, lived), "arc_intro_03_sns", "social media")
+	flags.arc_intro_sns_seen = true
+	_expect(SCHEDULE.pick("opening", 6, flags, lived), "cafe_00", "cafe")
+	flags.cafe_scenario_seen = true
+	_expect(SCHEDULE.pick("opening", 8, flags, lived), "", "early Hyunsu")
+	_expect(SCHEDULE.pick("opening", 9, flags, lived), "arc_intro_04_hyunsu", "first meeting")
+	flags.arc_intro_hyunsu_seen = true
+	_expect(SCHEDULE.pick("opening", 9, flags, lived), "arc_chapter1_close", "legacy close")
+	GameState.core_loop_v2_state.completed_bundles = ["hyunsu_first_meet"]
+	flags.cafe_humiliated = true
+	flags.cafe_got_card_honest = true
+	flags.cafe_stole_lead = true
+	_expect(SCHEDULE.pick("opening", 12, flags, lived), "", "no duplicate close or early callback")
+	_expect(SCHEDULE.pick("opening", 13, flags, lived), "cafe_cb_stole_00", "theft first")
+	flags.erase("cafe_stole_lead")
+	_expect(SCHEDULE.pick("opening", 13, flags, lived), "cafe_cb_honest_00", "card second")
+	flags.erase("cafe_got_card_honest")
+	_expect(SCHEDULE.pick("opening", 13, flags, lived), "cafe_cb_humiliated_00", "humiliation third")
+	flags.cafe_callback_seen = true
+	_expect(SCHEDULE.pick("opening", 13, flags, lived), "", "callback spent")
+	GameState.core_loop_v2_state = {}
+	GameState.flags = {}
 
 
 func _check_first_year() -> void:

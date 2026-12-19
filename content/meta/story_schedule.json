@@ -5,6 +5,18 @@
       {"id":"arc_job_first_rejection","weeks":[7,7],"priority":10,"when":{"present":["hanbit_fieldwork"],"none":["arc_job_rejection_seen"],"job":""}},
       {"id":"arc_rescue_job","weeks":[10,10],"priority":20,"when":{"present":["hanbit_fieldwork"],"none":["arc_rescue_job_seen","startup_intent","creator_started"],"job":""}}
     ],
+    "opening": [
+      {"id":"arc_intro_01_meal","weeks":[2,8],"priority":10,"when":{"none":["arc_intro_meal_seen"],"all":["opening_interview_application_sent"],"after_flag_week":"opening_interview_application_turn","job":""}},
+      {"id":"arc_intro_02_dad_call","weeks":[3,null],"priority":20,"when":{"father_passed":false,"none":["arc_intro_dad_seen"],"unless_consumed":"opening_interview_math","any_of":[{"all":["arc_intro_meal_seen"]},{"full_run":true,"through_week":8,"all":["story_job_unlocked"]}]}},
+      {"id":"arc_temptation_01","weeks":[4,null],"priority":30,"when":{"none":["arc_temptation_seen"]}},
+      {"id":"arc_intro_03_sns","weeks":[5,null],"priority":40,"when":{"none":["arc_intro_sns_seen"]}},
+      {"id":"cafe_00","weeks":[6,null],"priority":50,"when":{"none":["cafe_scenario_seen"]}},
+      {"id":"arc_intro_04_hyunsu","weeks":[9,null],"priority":60,"when":{"none":["arc_intro_hyunsu_seen"]}},
+      {"id":"arc_chapter1_close","weeks":[9,null],"priority":70,"when":{"all":["arc_intro_hyunsu_seen"],"none":["chapter1_closed"],"unless_completed":"hyunsu_first_meet"}},
+      {"id":"cafe_cb_stole_00","weeks":[13,null],"priority":80,"when":{"all":["cafe_stole_lead"],"none":["cafe_callback_seen"]}},
+      {"id":"cafe_cb_honest_00","weeks":[13,null],"priority":90,"when":{"all":["cafe_got_card_honest"],"none":["cafe_callback_seen"]}},
+      {"id":"cafe_cb_humiliated_00","weeks":[13,null],"priority":100,"when":{"all":["cafe_humiliated"],"none":["cafe_callback_seen"]}}
+    ],
     "after_cafe": [
       {"id":"arc_temptation_fallout","weeks":[8,null],"priority":10,"when":{"all":["lent_account"],"none":["arc_temptation_fallout_seen"]}},
       {"id":"arc_temptation_clean","weeks":[8,null],"priority":20,"when":{"all":["kept_clean_hands"],"none":["lent_account","arc_temptation_clean_seen"]}},

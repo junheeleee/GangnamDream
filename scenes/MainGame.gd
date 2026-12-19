@@ -9082,63 +9082,13 @@ func _next_arc_id(
 		return property_ladder_id
 
 
-	# ══ 1구간: 주인공 몰입 (턴 1-8, 인물 없음) ══════════
-	if t >= 2 and t <= 8 \
-			and not f.get("arc_intro_meal_seen", false) \
-			and f.get("opening_interview_application_sent", false) \
-			and t > int(f.get("opening_interview_application_turn", -1)) \
-			and GameState.current_job.is_empty():
-		return "arc_intro_01_meal"
-	# The V2 interview consequence intentionally replaced this immediate legacy
-	# follow-up. Its consumed receipt survives after temporary suppression rows
-	# are cleared, and prevents a first-month calculation scene at Month 7+.
-	var opening_interview_receipt: Dictionary = (
-		(GameState.core_loop_v2_state.get(
-			"consequence_receipts", {}) as Dictionary).get(
-				"opening_interview_math", {}) as Dictionary
-	)
-	var v2_replaced_intro_dad := (
-		str(opening_interview_receipt.get("consequence_id", "")) \
-			== "opening_interview_math" \
-		and str(opening_interview_receipt.get("status", "")) == "consumed"
-	)
-	var full_story_job_opening: bool = FULL_STORY_FLOW.is_full_run() and t <= 8 \
-			and bool(f.get("story_job_unlocked", false))
-	if t >= 3 and not father_is_passed \
-			and (f.get("arc_intro_meal_seen", false) or full_story_job_opening) \
-			and not f.get("arc_intro_dad_seen", false) \
-			and not v2_replaced_intro_dad:
-		return "arc_intro_02_dad_call"
-	# ★ 첫 유혹 (턴 4) — 정석 vs 위험한 지름길. 결말까지 갈리는 큰 분기.
-	if t >= 4 and not f.get("arc_temptation_seen", false):
-		return "arc_temptation_01"
-	if t >= 5 and not f.get("arc_intro_sns_seen", false):
-		return "arc_intro_03_sns"
-	# ★ 깊은 분기 시나리오 데모 — '강남 카페' (꼬리에 꼬리를 무는 선택)
-	if t >= 6 and not f.get("cafe_scenario_seen", false):
-		return "cafe_00"
-	if t >= 9 and not f.get("arc_intro_hyunsu_seen", false):
-		return "arc_intro_04_hyunsu"
-	# 현수 첫 대화의 follow-up이 결산을 잇는다. 옛 저장은 이 가드로 복구한다.
-	# V2가 그 직접 후속을 월간 편성으로 대체한 durable bundle receipt가
-	# 있으면 7개월차에 '서울 첫 두 달'을 legacy fallback으로 재생하지 않는다.
-	var v2_replaced_chapter_one_close := \
-		DEMO_CORE_LOOP_V2.has_completed_bundle("hyunsu_first_meet")
-	if t >= 9 and f.get("arc_intro_hyunsu_seen", false) \
-			and not f.get("chapter1_closed", false) \
-			and not v2_replaced_chapter_one_close:
-		return "arc_chapter1_close"
-	# ★ 카페의 장기 파장 (턴 13) — 턴 6 선택이 되돌아온다. 위쳐3식 장기 결과.
-	if t >= 13 and not f.get("cafe_callback_seen", false):
-		if f.get("cafe_stole_lead", false):
-			return "cafe_cb_stole_00"
-		if f.get("cafe_got_card_honest", false):
-			return "cafe_cb_honest_00"
-		if f.get("cafe_humiliated", false):
-			return "cafe_cb_humiliated_00"
-		# 세 플래그 모두 없으면 카페 씬을 안 본 것 — 재검사 방지
-		if not preview_only:
-			GameState.flags["cafe_callback_seen"] = true
+	var opening_id := STORY_SCHEDULER.pick("opening", t, f, {"father_passed": father_is_passed})
+	if not opening_id.is_empty():
+		return opening_id
+	# 13주 이후 카페 후속 장면이 없는 경우에만 재검사를 끝낸다.
+	if t >= 13 and not preview_only and not f.get("cafe_callback_seen", false):
+		GameState.flags["cafe_callback_seen"] = true
+
 	var after_cafe_id := STORY_SCHEDULER.pick("after_cafe", t, f)
 	if not after_cafe_id.is_empty():
 		return after_cafe_id

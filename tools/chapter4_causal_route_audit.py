@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import story_schedule
+
 
 ROOT = Path(__file__).resolve().parents[1]
 KO_DIR = ROOT / "content" / "events"
@@ -339,33 +341,6 @@ def source_function_block(source: str, function_name: str) -> str:
     return source.split(marker, 1)[1].split("\nfunc ", 1)[0]
 
 
-def source_return_guard_blocks(
-        source: str, function_name: str, event_id: str) -> list[str]:
-    """Return the nearest outer `if` guard for each exact event return."""
-    function = source_function_block(source, function_name)
-    lines = function.splitlines()
-    target = f'return "{event_id}"'
-    blocks: list[str] = []
-    for index, line in enumerate(lines):
-        if target not in line:
-            continue
-        return_indent = len(line) - len(line.lstrip(" \t"))
-        guard_index = -1
-        for candidate in range(index - 1, -1, -1):
-            candidate_line = lines[candidate]
-            candidate_indent = len(candidate_line) - len(
-                candidate_line.lstrip(" \t"))
-            if candidate_line.lstrip().startswith("if ") \
-                    and candidate_indent < return_indent:
-                guard_index = candidate
-                break
-        if guard_index < 0:
-            blocks.append("")
-        else:
-            blocks.append("\n".join(lines[guard_index:index + 1]))
-    return blocks
-
-
 def compact_source(source: str) -> str:
     return re.sub(r"\s+", " ", source.replace("\\", " ")).strip()
 
@@ -518,37 +493,34 @@ def validate_death_recovery_source(source: str) -> list[str]:
     return errors
 
 
-def validate_intro_route_source(source: str) -> list[str]:
+def validate_intro_route_source(source: str, table: dict | None = None) -> list[str]:
+    """Check the actual scheduled roots, including late receiptless saves."""
+    router = source_function_block(source, "_next_arc_id")
+    if table is None:
+        table = json.loads(story_schedule.TABLE.read_text(encoding="utf-8"))
+    try:
+        slots = story_schedule.validate(table, router)
+    except ValueError as exc:
+        return [str(exc)]
     errors: list[str] = []
-    contracts = (
-        ("arc_intro_01_meal", 2, False, True),
-        ("arc_intro_02_dad_call", 3, True, False),
-    )
-    for event_id, minimum_week, needs_father_guard, has_upper_bound in contracts:
-        guards = source_return_guard_blocks(source, "_next_arc_id", event_id)
-        if len(guards) != 1:
-            errors.append(
-                f"{event_id}: expected one legacy root return, got {len(guards)}"
-            )
+    for event_id, weeks in (("arc_intro_01_meal", [2, 8]), ("arc_intro_02_dad_call", [3, None])):
+        roots = [(slot, row) for slot, rows in slots.items() for row in rows
+                 if event_id in (row["id"], row.get("fallback"))]
+        if (len(roots) != 1 or roots[0][0] != "opening" or roots[0][1]["id"] != event_id
+                or f'return "{event_id}"' in router):
+            errors.append(f"{event_id}: expected one scheduled opening root")
             continue
-        guard = compact_source(guards[0])
-        if re.search(rf"\bt\s*>=\s*{minimum_week}\b", guard) is None:
-            errors.append(
-                f"{event_id}: legacy intro root lost its W{minimum_week} lower bound"
-            )
-        upper_bound_present = re.search(r"\bt\s*<=\s*8\b", guard) is not None
-        if has_upper_bound and not upper_bound_present:
-            errors.append(
-                f"{event_id}: legacy intro root can reopen after W8"
-            )
-        if not has_upper_bound and upper_bound_present:
-            errors.append(
-                f"{event_id}: valid receiptless legacy fallback is capped at W8"
-            )
-        if needs_father_guard and "not father_is_passed" not in guard:
-            errors.append(
-                f"{event_id}: direct root can call Father after terminal evidence"
-            )
+        row = roots[0][1]
+        if row["weeks"] != weeks:
+            errors.append(f"{event_id}: expected weekly window {weeks}")
+        when = row["when"]
+        if event_id == "arc_intro_02_dad_call":
+            if when.get("father_passed") is not False:
+                errors.append(f"{event_id}: missing monotonic father check")
+            if when.get("unless_consumed") != "opening_interview_math":
+                errors.append(f"{event_id}: spent interview consequence can reopen")
+            if {"all": ["arc_intro_meal_seen"]} not in when.get("any_of", []):
+                errors.append(f"{event_id}: lost unbounded meal fallback")
     return errors
 
 
@@ -1943,37 +1915,27 @@ func _load_next_event():
         "StoryMode recursive stale-queue mutation was not detected",
     )
 
-    intro_source = '''
-func _next_arc_id(t, father_is_passed):
-    if t >= 2 and t <= 8 and ready:
-        return "arc_intro_01_meal"
-    if t >= 3 and not father_is_passed and meal_seen:
-        return "arc_intro_02_dad_call"
-'''
-    check(
-        not validate_intro_route_source(intro_source),
-        "valid bounded intro fixture was rejected",
-    )
-    unbounded_meal = intro_source.replace(
-        "t >= 2 and t <= 8 and ready", "t >= 2 and ready")
-    check(
-        bool(validate_intro_route_source(unbounded_meal)),
-        "late intro-meal reopening mutation was not detected",
-    )
-    bounded_dad = intro_source.replace(
-        "t >= 3 and not father_is_passed",
-        "t >= 3 and t <= 8 and not father_is_passed",
-    )
-    check(
-        bool(validate_intro_route_source(bounded_dad)),
-        "receiptless legacy Dad fallback cap mutation was not detected",
-    )
-    unguarded_dad = intro_source.replace(
-        " and not father_is_passed and meal_seen", " and meal_seen")
-    check(
-        bool(validate_intro_route_source(unguarded_dad)),
-        "dead-Father intro-call mutation was not detected",
-    )
+    intro_source = MAIN_GAME.read_text(encoding="utf-8")
+    intro = json.loads(story_schedule.TABLE.read_text(encoding="utf-8"))
+    check(not validate_intro_route_source(intro_source, intro), "valid opening was rejected")
+    for target, change in (
+        ("arc_intro_01_meal", {"weeks": [2, None]}),
+        ("arc_intro_01_meal", {"weeks": [1, 8]}),
+        ("arc_intro_02_dad_call", {"weeks": [3, 8]}),
+        ("arc_intro_02_dad_call", {"weeks": [2, None]}),
+        ("arc_intro_02_dad_call", {"father_passed": True}),
+        ("arc_intro_02_dad_call", {"unless_consumed": "other"}),
+        ("arc_intro_02_dad_call", {"any_of": [{"all": ["arc_intro_meal_seen"], "through_week": 8},
+                                              {"all": ["story_job_unlocked"]}]}),
+    ):
+        broken = copy.deepcopy(intro)
+        row = next(r for r in broken["slots"]["opening"] if r["id"] == target)
+        (row if "weeks" in change else row["when"]).update(change)
+        check(bool(validate_intro_route_source(intro_source, broken)),
+              f"missed opening mutation {target} {change}")
+    check(bool(validate_intro_route_source(
+        intro_source.replace(story_schedule.FATHER_CONTEXT, "", 1), intro)),
+        "opening with no father context was accepted")
 
     live_choices = [
         {
