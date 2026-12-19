@@ -1064,3 +1064,7 @@
 - 12경로를 240주씩 완주했다. 2,880주의 빈 주, 반복을 포함한 장면 2,834회, 선택 2,774회와 결말이 최초 원본 및 5~9단계와 일치했다. 예전 저장 23개의 진행 위치와 선택지도 일치했다. 직업 5경로, 투자 2경로, 창업 4경로에서 해당 선택과 후속 장면이 이어졌다. 나머지 한 경로에서는 이전과 같이 세 선택 모두 나오지 않았다.
 - 두 투자 경로는 모두 38주에 같은 선택을 했고 39주에 같은 결과를 봤다. 다른 선택의 결과인 `arc_spec_speculator_result`는 저장 사본에서 확인했다. 이관 전후 21,600건 중 직접 선택된 6,696건에서 아홉 종류를 모두 확인했다. 미리보기 10,800건은 진행 상태에 영향을 주지 않았다. 별도 판정 83,725건, 잘못된 일정·조건·호출 41건, 영향 검사 123개를 통과했다. 흐름도에는 아홉 장면이 각각 한 번씩 나온다.
 - 근거는 `build/schedule731/batch10/{before,post,negative.log,final-graph.html,impact.log,plays.log,cross}`에 있다. [~] CI가 통과하면 첫 근무와 퇴사 장면에서 취업 주차와 미리보기 동작을 조사한다.
+
+## 2026-12-19 · 추가 검수 세 건
+- [~] 착수 — 만지는 파일: tools/{full_game_localization,full_game_localization_self_test,zh_translation_audit,i18n_coverage_check,ja_translation_pipeline,story_order_check}.py, .github/workflows/ci.yml, systems/BranchHabit.gd, autoloads/DataRegistry.gd, scenes/StoryMode.gd, tools/BranchHabitCheck.gd, tools/audit_scope.json, content/events*/{gambling_narrative,investment_events}.json, content/meta/*localization*.json 및 파생 원장, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md, 이 문서.
+- 사용자가 확인한 중국어 인명과 동작 계약은 유지한다. 숫자어 세 건, 일정표 변경 시 240주 비교 자동화, 인계 원고의 습관 카드 여섯 장과 기존 저장의 연결을 확인한다.
