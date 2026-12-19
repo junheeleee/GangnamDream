@@ -1098,3 +1098,4 @@
 - [~] 착수 — 만지는 파일: content/meta/story_schedule.json, systems/StoryScheduler.gd, scenes/MainGame.gd, tools/{story_schedule.py,arc_flow_sim.py,event_graph.py,StoryScheduleCheck.gd,DemoBuildCheck.gd,ManualSaveCheck.gd,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 첫 출근 세 갈래와 퇴사의 우선순위를 유지한다. 입사 주와 근속 기간, 취업일 없는 저장, 퇴사 미리보기와 실제 진행, 자동 연결 상태를 이전 코드와 대조한다.
 
 - [~] 범위 추가 — 만지는 파일: content/meta/exposed_event_state_contracts.json과 tools/investment_loss_gate_audit.py. 코드 안의 별도 함수에 있어 목록에서 빠졌던 첫 근무 세 장면에 직업과 장소 검사를 적용하고, 투자 손실 검사에서도 공통 취업 기록을 불러온다. 주차별 비교 기준은 유지한다.
+- [~] 범위 추가 — 만지는 파일: tools/exposed_state_consistency_audit.py. 신규 인식된 세 직업 장면을 뺀 두 ID 집합이 기존 지문과 일치하는지 검증한 뒤 검사 도구의 노출 개수를 맞춘다.
