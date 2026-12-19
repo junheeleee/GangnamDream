@@ -11,6 +11,8 @@ from itertools import combinations, product
 from pathlib import Path
 from typing import Any
 
+import story_schedule
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT_PATH = ROOT / "content" / "meta" / "demo_core_loop_v2.json"
@@ -6451,8 +6453,21 @@ def measure_long_tail_readers(
                 return {memory_id} if memory_id in memory_ids else set()
         return set()
 
+    # Both dated and recovery slots can open the same scene. Count only
+    # targets whose slot is actually returned by the director.
+    scheduled_weeks: dict[str, list[int]] = {}
+    try:
+        slots = story_schedule.read()
+    except (OSError, ValueError) as exc:
+        fail(f"cannot load scheduled reader routes: {exc}", errors)
+    else:
+        for rows in slots.values():
+            for row in rows:
+                for target in story_schedule.targets([row]):
+                    scheduled_weeks.setdefault(target, []).append(row["weeks"][0])
+
     def direct_route_week(event_id: str, source: str) -> int:
-        weeks: list[int] = []
+        weeks = list(scheduled_weeks.get(event_id, ()))
         for route in re.finditer(
             rf'return "{re.escape(event_id)}"', source
         ):

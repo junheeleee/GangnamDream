@@ -3063,6 +3063,9 @@
       "tool": "tools/demo_core_loop_v2_audit.py",
       "why": "데모 24주 루프 계약",
       "paths": [
+        "content/meta/story_schedule.json",
+        "tools/story_schedule.py",
+        "systems/StoryScheduler.gd",
         "content/meta/demo_core_loop_v2.json",
         "content/meta/story_rules.json",
         "content/meta/narrative_spine.json",

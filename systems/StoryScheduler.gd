@@ -136,7 +136,7 @@ static func _relationship_matches(relation: Dictionary) -> bool:
 	var shop: bool = relation.get("shop_invitation", false)
 	var person: Dictionary = GameState.cast.get(relation.person, {})
 	if relation.has("min_affinity"):
-		var affinity := GameState.get_cast_affinity(relation.person) if shop else int(person.get("affinity", 0))
+		var affinity: int = GameState.get_cast_affinity(relation.person) if shop else int(person.get("affinity", 0))
 		if affinity < relation.min_affinity:
 			return false
 	if relation.has("stages") and person.get("stage", "unknown") not in relation.stages:
