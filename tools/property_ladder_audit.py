@@ -802,18 +802,19 @@ def _audit_main_source(corpus: Corpus, errors: list[str]) -> None:
     if 'get_cast_stage("sangchul") == "interested"' in next_arc:
         _fail(errors, "main.legacy", "dead interested-stage property router remains")
 
-    deferred_pos = next_arc.find("_deferred_foreground_event_id(resolve_bridges)")
-    ladder_pos = next_arc.find("_property_ladder_event_id(t, f)")
-    intro_pos = next_arc.find("1구간")
-    if min(deferred_pos, ladder_pos, intro_pos) < 0 \
-            or not deferred_pos < ladder_pos < intro_pos:
+    routing = _code_text(next_arc)
+    calls = (
+        "_deferred_foreground_event_id(resolve_bridges)",
+        "_property_ladder_event_id(t, f)",
+        'STORY_SCHEDULER.pick("opening", t, f,',
+    )
+    positions = [routing.find(call) for call in calls]
+    if any(routing.count(call) != 1 for call in calls) or positions != sorted(positions):
         _fail(
             errors,
             "main.priority",
-            "deferred receipts must precede ladder routing, which must precede generic arcs",
+            "expected deferred receipts, property ladder and opening schedule once each, in order",
         )
-    if next_arc.count("_property_ladder_event_id(t, f)") != 1:
-        _fail(errors, "main.priority", "property ladder router must be called exactly once")
 
 
 def _audit_opportunity_core(corpus: Corpus, errors: list[str]) -> None:
@@ -1049,6 +1050,16 @@ def _run_self_test(corpus: Corpus) -> int:
         marker = "\tvar property_ladder_id := _property_ladder_event_id(t, f)"
         c.main_source = c.main_source.replace(marker, "\t# removed property ladder call", 1)
 
+    def comment_opening(c: Corpus) -> None:
+        marker = 'var opening_id := STORY_SCHEDULER.pick("opening"'
+        c.main_source = c.main_source.replace(marker, "# " + marker, 1)
+
+    def swap_opening_and_ladder(c: Corpus) -> None:
+        ladder = "_property_ladder_event_id(t, f)"
+        opening = 'STORY_SCHEDULER.pick("opening", t, f, {"father_passed": father_is_passed})'
+        c.main_source = c.main_source.replace(ladder, "__ladder__", 1).replace(
+            opening, ladder, 1).replace("__ladder__", opening, 1)
+
     def mutate_core(c: Corpus) -> None:
         c.game_state_source = c.game_state_source.replace(
             'opp.get("win_multiplier", 2.0)',
@@ -1076,6 +1087,8 @@ def _run_self_test(corpus: Corpus) -> int:
         ("main_route", mutate_main_route, "main.route"),
         ("route_identity", mutate_route_identity, "core.route"),
         ("main_priority", mutate_main_priority, "main.priority"),
+        ("comment_opening", comment_opening, "main.priority"),
+        ("swap_opening_and_ladder", swap_opening_and_ladder, "main.priority"),
         ("core_multiplier", mutate_core, "core.win"),
         ("instant_legend_age", mutate_ending, "ending.first_year"),
     ]
