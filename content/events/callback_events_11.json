@@ -630,7 +630,7 @@
   {
     "id": "callback_envelope_kept_final_weight",
     "title": "그 봉투",
-    "description": "봉투를 돌려주지 않고 가진 게 넉 달이 됐다.\n오늘 길에서 비슷하게 생긴 봉투를 봤다.\n그냥 스쳐지나가는 봉투인데 — 그때 생각이 났다.",
+    "description": "봉투를 돌려주지 않고 가진 게 넉 달이 됐다.\n오늘 길에서 비슷하게 생긴 봉투를 봤다.\n그냥 스쳐지나가는 봉투인데, 그때 생각이 났다.",
     "category": "social",
     "rarity": "common",
     "weight": 1.0,
