@@ -97,6 +97,52 @@ class ExchangeTests(unittest.TestCase):
             edit = ko.replace("—", "…").replace(old, new)
             self.assertEqual(quantity_context(key, edit), edit)
 
+    def test_edited_dinner_guarantee_and_contact(self):
+        from dataclasses import replace
+        from zh_translation_audit import _QUANTITY_CONTEXTS, quantity_context
+        cases = (
+            ("kx_hoesik", ("choices", 1, "text"),
+             ("일찍 빠진다", "일찍 자리를 뜬다"), ("1차", "2차"),
+             ("一次会だけ――早めに抜ける", "一次会", "二次会"),
+             ("只参加第一场——早点离开", "第一场", "第二场"),
+             ("只參加第一攤——早點離開", "第一攤", "第二攤")),
+            ("callback_guarantee_refused_news", ("description",),
+             ("시끄러웠다", "떠들썩했다"), ("수천만원씩", "수백만원씩"),
+             ("同級生のグループチャットが騒がしかった。\n\nあの友人――保証人を頼んできた――の事業が倒産したという。\n\n"
+              "保証人になった人が二人いて、どちらも数千万ウォンずつ肩代わりすることになりそうだと。\n\n"
+              "{name}はしばらく画面を見つめた。\n\nあの酒の席で断ったときの、友人の顔。ひびの入る音。\nあのひびが――{name}を救った。",
+              "数千万", "数百万"),
+             ("同学群里吵成一团。\n\n听说那个朋友——求自己做担保的那个——生意破产了。\n\n"
+              "有两个人给他做了担保，眼看各自都得赔上几千万韩元。\n\n{name}盯着屏幕看了很久。\n\n"
+              "那天在酒桌上拒绝时，朋友的表情。交情裂开的声音。\n那道裂痕——救了{name}。", "各自", "总共"),
+             ("同學群組裡吵成一團。\n\n聽說那個朋友——拜託過自己作保的那個——生意倒了。\n\n"
+              "有兩個人替他作保，眼看兩人各要賠上幾千萬韓元。\n\n{name}看著螢幕，久久沒有移開視線。\n\n"
+              "那天在酒桌上拒絕時，朋友的表情。交情裂開的聲音。\n那道裂痕——救了{name}。", "幾千萬", "幾百萬")),
+            ("callback_reached_out_echo", ("description",),
+             ("의무처럼", "마지못해"), ("한 번 마지못해", "두 번 마지못해"),
+             ("「なあ、今度ご飯でも食べよう」と自分から連絡して、数か月が過ぎた。\n\n"
+              "あの一度がどうなったのか――今思えば、その後のほうが大事だった。\n\n"
+              "最初に連絡したときの気まずさが突破口になったのか、\nそれとも一度、義務のように会って、また音沙汰がなくなったのか。",
+              "一度、", "二度、"),
+             ("主动发去一句“喂，一起吃顿饭吧”，已经是几个月前的事了。\n\n那一次，后来怎么样了——现在想想，更重要的是之后。\n\n"
+              "初次联系时的尴尬，究竟成了突破口，\n还是像履行义务一样见了一次，又没了动静。", "见了一次", "见了两次"),
+             ("主動聯絡，說了『欸，吃頓飯吧』之後，已經過了幾個月。\n\n那一次後來怎麼樣了——現在回頭想，之後才是更重要的。\n\n"
+              "第一次聯絡時的尷尬，究竟成了突破口，\n還是像盡義務般見了一次，之後又沒了聲息。", "那一次", "那兩次")),
+        )
+        for owner, path, edit, change, *rows in cases:
+            key = f"events:{owner}:{tool.pointer(path)}"
+            source = _QUANTITY_CONTEXTS[key].replace(" — ", ", ").replace(*edit)
+            leaf = tool.Leaf("events", owner, "content/events/test.json", path, source, "event_standard")
+            self.assertIn(change[0], source)
+            for extra in (" 5만원", " 세 번", " 2차"):
+                self.assertEqual(quantity_context(key, source + extra), source + extra)
+            for lang, (text, original, wrong) in zip(("ja", "zh-CN", "zh-TW"), rows):
+                with self.subTest(key=key, lang=lang):
+                    self.assertIn(original, text)
+                    self.assertEqual(tool.translation_errors(leaf, lang, text), [])
+                    self.assertTrue(tool.translation_errors(leaf, lang, text.replace(original, wrong)))
+                    self.assertTrue(tool.translation_errors(replace(leaf, source=source.replace(*change)), lang, text))
+
     def test_seven_scene_quantities_after_copy_edits(self):
         from zh_translation_audit import _QUANTITY_CONTEXTS
 

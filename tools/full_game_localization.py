@@ -3534,6 +3534,13 @@ _JA_SCENE_FACTS = {
          r"(?:(?:1|一)?万|10,?000)ウォン札(?:を)?(?:三|3)枚"),
         ("total", r"(?:(?:8|팔)만|80,?000) *원(?!짜리|권)", r"(?:(?:8|八)万|80,?000)ウォン(?!札)"),
     ),
+    "events:callback_guarantee_refused_news:/description": (
+        ("each guarantor", r"수천 *만 *원씩", r"(?:数|何)千万ウォンずつ"),
+    ),
+    "events:callback_reached_out_echo:/description": (
+        ("invitation recalled", r"그 *한 *번", r"あの(?:一|1)(?:度|回)"),
+        ("one meeting", r"한 *번(?=[^.\n]*만[나났])", r"(?:一|1)(?:度|回)(?=[^。\n]*会っ)"),
+    ),
     "events:politics_025:/description": (
         ("view count", r"조회 *수[가도는]? *(?:10만|100,?000)(?![\d만억]| *원)",
          r"(?:閲覧|アクセス|再生)数[はがも]? *(?:(?:10|十)万|100,?000)(?![\d万億]| *ウォン)"),

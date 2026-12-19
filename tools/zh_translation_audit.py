@@ -9570,10 +9570,47 @@ _QUANTITY_CONTEXTS = {
 }
 
 
+# The translation validators distinguish a meal invitation, a reference to
+# the invitation, and one actual meeting. An edit elsewhere in the paragraph
+# must not turn all three into ordinary counts. Only reuse the numeric grammar
+# when the same ordered, signed facts are present on the same lines.
+_REVIEWED_SLOTS = {
+    "events:kx_hoesik:/choices/1/text": (
+        (0, r"(?<![\d가-힣])1 *차 *까지만"),
+    ),
+    "events:callback_guarantee_refused_news:/description": (
+        (4, r"(?:둘|두 *명|두 *사람)(?=이|은|이?었|[ ,])"),
+        (4, r"(?:둘 *다|두 *사람 *모두|각자)"),
+        (4, r"(?<![가-힣])수천 *만 *원씩"),
+    ),
+    "events:callback_reached_out_echo:/description": (
+        (0, r"(?<![가-힣])한 *번(?= *먹)"),
+        (2, r"그 *한 *번"),
+        (5, r"(?<![가-힣])한 *번(?=[^.\n]*만[나났])"),
+    ),
+}
+
+
+def _same_reviewed_slots(key: str, source: str) -> bool:
+    rows = source.split("\n")
+    for line, pattern in _REVIEWED_SLOTS[key]:
+        if line >= len(rows):
+            return False
+        match = re.search(pattern, rows[line])
+        if not match or _has_numeric_sign_prefix(rows[line], match.start()):
+            return False
+        rows[line] = rows[line][:match.start()] + " " + rows[line][match.end():]
+    remaining = "\n".join(rows)
+    return not (re.search(r"\d|수[백천] *만|[만억] *원|(?:^|\s)(?:둘|셋|넷)(?![가-힣])", remaining)
+                or _source_counter_quantities(remaining) or _source_money_amounts(remaining))
+
+
 def quantity_context(key: str, source: str, *, templates=_QUANTITY_CONTEXTS) -> str:
     original = templates.get(key)
     if original is None or source == original:
         return source
+    if key in _REVIEWED_SLOTS and _same_reviewed_slots(key, source):
+        return original
     fragments = re.split(r" *— *", original)
     # A sentence-initial dash may simply disappear. Preserve all fragments
     # including placeholders, units, totals and signed transaction amounts.
@@ -9589,7 +9626,9 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     if not isinstance(target, str):
         return [f"target is {type(target).__name__}, expected string"]
     errors: list[str] = []
-    source = quantity_context(key, source)
+    numeric_context = quantity_context(key, source)
+    if key in _REVIEWED_SLOTS and numeric_context != _QUANTITY_CONTEXTS[key]:
+        errors.append("source quantity changed or missing in reviewed scene")
     catalog_context = key.startswith("catalog:")
     if not target.strip():
         errors.append("empty translation")
@@ -9645,7 +9684,7 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     if dice_numbers is not None:
         notice_numbers = dice_numbers
     tipster_cost = _ui_tipster_cost_source(lang, key, source, target)
-    money_pair = (source, target) if restart is None else restart["money_pair"]
+    money_pair = (numeric_context, target) if restart is None else restart["money_pair"]
     if tipster_cost is not None:
         cost_source, cost_errors = tipster_cost
         notice_numbers = (cost_source, target, cost_errors)
@@ -9669,7 +9708,7 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     if meeting_numbers is not None:
         notice_numbers = meeting_numbers
     if notice_numbers is None:
-        errors.extend(_numeric_errors(source, target))
+        errors.extend(_numeric_errors(numeric_context, target))
     else:
         numeric_source, numeric_target, notice_errors = notice_numbers
         errors.extend(notice_errors)
