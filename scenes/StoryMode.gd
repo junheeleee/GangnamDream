@@ -5276,6 +5276,9 @@ func _live_gallery_selector_matches(event: Dictionary) -> Array[String]:
 	var matches: Array[String] = []
 	var id := str(event.get("id", ""))
 	var recorded := _w157_recorded_selector(id)
+	var slot := _description_slot(event)
+	if slot > 0:
+		_append_gallery_selector(matches, "description_cycle_%d" % slot)
 	var reading := JIYEON_SPEECH.live(id)
 	if not reading.is_empty():
 		_append_gallery_selector(matches, reading)
@@ -6317,6 +6320,18 @@ func _route_reading(event: Dictionary) -> String:
 	return ""
 
 
+func _description_slot(event: Dictionary) -> int:
+	var cycle: Variant = event.get("description_cycle")
+	if not cycle is Array or cycle.is_empty():
+		return 0
+	if _read_only_replay:
+		for index in cycle.size():
+			if _gallery_selector_matches(str(event.get("id", "")), "description_cycle_%d" % (index + 1)):
+				return index + 1
+		return 0
+	return HABITS.description_slot(event, GameState.story_facts, GameState.event_log, GameState.turn)
+
+
 func _resolved_story_description(event: Dictionary) -> String:
 	var desc_raw: String = str(event.get("description", ""))
 	var event_id := str(event.get("id", ""))
@@ -6375,6 +6390,12 @@ func _resolved_story_description(event: Dictionary) -> String:
 	var reading := _route_reading(event)
 	if not know_variant.is_empty():
 		desc_raw = know_variant
+	elif event.get("description_cycle") is Array:
+		var slot := _description_slot(event)
+		if slot > 0:
+			var variant: Variant = event.description_cycle[slot - 1]
+			if variant is String and not variant.strip_edges().is_empty():
+				desc_raw = variant
 	elif event.has("description_if_moral"):
 		desc_raw = _moral_perception_text(event.get("description_if_moral", {}), desc_raw)
 	elif event.has("description_low_mental") and (
@@ -6431,7 +6452,8 @@ func _resolved_story_description(event: Dictionary) -> String:
 		if event_id == YEAR_ONE_CONTINUITY.WORK_DOOR:
 			desc_raw = YEAR_ONE_CONTINUITY.work_opening()
 		if event_id == FULL_STORY_FLOW.TRADING_SESSION.REGULAR:
-			desc_raw = FULL_STORY_FLOW.TRADING_SESSION.regular_opening()
+			# A live quote supplements the prose, including a prior sale memory.
+			desc_raw += "\n\n" + FULL_STORY_FLOW.TRADING_SESSION.regular_opening()
 		if event_id == LATER_OUTINGS.Y5.GUKBAP and LATER_OUTINGS.Y5.booked("soup"):
 			var second := desc_raw.find("\n\n")
 			if second >= 0:
@@ -6447,9 +6469,13 @@ func _resolved_story_description(event: Dictionary) -> String:
 				desc_raw += "\n\n" + YEAR_FIVE.line("deferred")
 		desc_raw = YEAR_FOUR.opening(event, desc_raw)
 		desc_raw = YEAR_ONE_CONTINUITY.with_busan_memory(event_id, desc_raw)
-		desc_raw = YEAR_ONE_CONTINUITY.with_last_weeks_visit(event_id, desc_raw, GameState.turn, GameState.event_log)
+		# Repeated visits already have an authored opening. Generic return
+		# lines used to replace the first paragraph, sometimes the whole card.
+		var rotating := event.get("description_cycle") is Array
+		if not rotating:
+			desc_raw = YEAR_ONE_CONTINUITY.with_last_weeks_visit(event_id, desc_raw, GameState.turn, GameState.event_log)
 		desc_raw = YEAR_ONE_CONTINUITY.with_store_greeting(event_id, desc_raw)
-		if GameState.get_run_year_index() == 2:
+		if GameState.get_run_year_index() == 2 and not (rotating and event_id in HABITS.RACE_EVENTS):
 			desc_raw = YEAR_TWO.opening(event_id, desc_raw)
 		elif GameState.get_run_year_index() == 3:
 			desc_raw = YEAR_THREE.opening(event_id, desc_raw)
@@ -6457,8 +6483,9 @@ func _resolved_story_description(event: Dictionary) -> String:
 		if event_id in HABITS.RACE_EVENTS:
 			var history := HABITS.race_history(GameState.flags, GameState.turn, GameState.event_log)
 			if history.last == "bet" and history.has("net"):
-				desc_raw = YEAR_ONE_CONTINUITY.line("race_ticket").format({"net": LocaleManager.format_whole_won(int(history.net), true)})
-			elif history.last != "":
+				var ticket := YEAR_ONE_CONTINUITY.line("race_ticket").format({"net": LocaleManager.format_whole_won(int(history.net), true)})
+				desc_raw = desc_raw + "\n\n" + ticket if rotating else ticket
+			elif history.last != "" and not rotating:
 				desc_raw = YEAR_ONE_CONTINUITY.line("race_return_" + str(history.last))
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		desc_raw = RECRUIT.prose(event_id, desc_raw, false)
@@ -7253,7 +7280,7 @@ func _render_current():
 	_event_cg_id = cg_id
 	_event_cg_path = cg_path
 	_event_cg_reveal_paragraph = maxi(0, int(_current.get("cg_reveal_paragraph", 0)))
-	var raw_paragraph_backgrounds: Variant = _current.get("paragraph_backgrounds", [])
+	var raw_paragraph_backgrounds: Variant = _story_paragraph_backgrounds()
 	if raw_paragraph_backgrounds is Array:
 		for raw_background_id in raw_paragraph_backgrounds:
 			_event_paragraph_backgrounds.append(str(raw_background_id))
@@ -7462,12 +7489,22 @@ func _at_departure_gate() -> bool:
 	return not _read_only_replay and _current.get("id") == LATER_OUTINGS.JIYEON_DEPARTURE and LATER_OUTINGS.stage("ticket") == 2
 
 
+func _story_paragraph_backgrounds() -> Variant:
+	var places: Variant = _current.get("paragraph_backgrounds", [])
+	# Only the original Friday opening takes place at home. All three
+	# subsequent openings are already on the train to Gwacheon.
+	if _current.get("id") == "habit_race_regular" and places is Array and places.size() > 1 \
+			and _description_slot(_current) > 0:
+		return places.slice(1)
+	return places
+
+
 func _opening_background_id() -> String:
 	if _at_departure_gate():
 		return M23_STATION
 	if _uses_first_savings_bank_overview():
 		return FIRST_SAVINGS_BANK_OVERVIEW
-	var backgrounds: Variant = _current.get("paragraph_backgrounds", [])
+	var backgrounds: Variant = _story_paragraph_backgrounds()
 	var place := str(backgrounds[0]) if backgrounds is Array and not backgrounds.is_empty() else ""
 	if place.is_empty() and ImageRegistry.is_current_home_night(_current):
 		var home := _resolve_story_background_id(CURRENT_HOUSING_ID)

@@ -18,6 +18,7 @@ func _ready() -> void:
 	_check_entry_and_cadence()
 	_check_two_declines()
 	_check_habitual_variant()
+	_check_description_cycles()
 	_check_shuttle_revisit()
 	_check_return_openings()
 	_check_year_three_journal()
@@ -31,9 +32,87 @@ func _ready() -> void:
 			push_error("BRANCH_HABIT_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("BRANCH_HABIT_CHECK_OK activities=%d events=%d cadence=3 streak=1 yearly=1 habitual=1 rest=1 quit=1 holding=1 rotation=1 json=1" % [
+	print("BRANCH_HABIT_CHECK_OK activities=%d events=%d cadence=3 streak=1 yearly=1 habitual=1 rest=1 quit=1 holding=1 rotation=1 json=1 cycle=6x5x5" % [
 		(HABIT.ledger().get("activities", []) as Array).size(), HABIT.HABIT_EVENT_IDS.size()])
 	get_tree().quit(0)
+
+
+func _check_description_cycles() -> void:
+	var story := preload("res://scenes/StoryMode.gd").new()
+	var old_language := LocaleManager.language
+	var old_flags: Dictionary = GameState.flags
+	var old_log: Array = GameState.event_log
+	var old_facts: Dictionary = GameState.story_facts
+	var old_week: int = GameState.turn
+	GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL}}
+	GameState.event_log = []
+	var ids := ["habit_race_regular", "habit_race_saturday", "habit_portfolio_regular",
+		"habit_portfolio_check", "habit_holdem_night", "habit_casino_trip"]
+	var seen := {}
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		for id: String in ids:
+			var event: Dictionary = DataRegistry.find_event(id)
+			var bodies: Array = [event.description]
+			bodies.append_array(event.get("description_cycle", []))
+			_expect(bodies.size() == 4, lang + " missing cycle " + id)
+			if bodies.size() != 4:
+				continue
+			for body: String in bodies:
+				_expect(not seen.has(body) and not body.strip_edges().is_empty(), lang + " reused body " + id)
+				seen[body] = true
+			story._current = event
+			GameState.story_facts = {}
+			for n in range(5):
+				GameState.turn = 62 + n * 3
+				var expected: String = story._fmt(bodies[n % 4])
+				if id == FLOW.TRADING_SESSION.REGULAR:
+					expected += "\n\n" + FLOW.TRADING_SESSION.regular_opening()
+				var before := GameState.story_facts.duplicate(true)
+				for repaint in range(2):
+					_expect(story._resolved_story_description(event) == expected,
+						"%s %s body %d repaint %d" % [lang, id, n, repaint])
+				_expect(GameState.story_facts == before, "render changed visit count")
+				if id == "habit_race_regular":
+					var opening: String = story._story_paragraph_backgrounds()[0]
+					_expect(opening == event.paragraph_backgrounds[0 if n % 4 == 0 else 1],
+						"train opening showed the room")
+				var matches: Array = story._live_gallery_selector_matches(event)
+				# Simulate a committed choice followed by a disk round trip with
+				# no recent log left. Redisplaying the result is the same visit.
+				GameState.record_scene_fact(id, n % 2)
+				GameState.story_facts = GameState.STORY_FACTS.from_save(
+					JSON.parse_string(JSON.stringify({"story_facts": GameState.story_facts})))
+				_expect(story._resolved_story_description(event) == expected, "resumed result skipped a body")
+				story._gallery_replay_snapshot = {"selector_matches": {id: matches}}
+				story._read_only_replay = true
+				GameState.turn += 1
+				_expect(story._resolved_story_description(event) == story._fmt(bodies[n % 4]),
+					"replay borrowed the live count or holding")
+				story._read_only_replay = false
+			var legacy := [_log(id, 12, 1), _log("elsewhere", 13, 0), _log(id, 16, 0)]
+			_expect(HABIT.description_slot(event, {}, legacy, 16) == 1, "counted current result")
+			_expect(HABIT.description_slot(event, {}, legacy, 18) == 2, "legacy choices lost")
+			_expect(HABIT.description_slot(event, GameState.story_facts, legacy, 100) == 1,
+				"double-counted recent history")
+			var mixed := DataRegistry._merge_event_overlay(event, {"description": "Translated"})
+			_expect(not mixed.has("description_cycle"), "partial translation mixed languages")
+			var corrupt := DataRegistry._merge_event_overlay(event, {"description_cycle": ["wrong length"]})
+			_expect(not corrupt.has("description_cycle"), "translation changed the cycle length")
+		# A known shuttle outcome still wins over a verified third visit.
+		GameState.story_facts = {"scenes": {"habit_casino_trip": {"count": 2, "last_week": 60}}}
+		GameState.event_log = [_log("habit_casino_trip", 60, 0)]
+		var shuttle: Dictionary = DataRegistry.find_event("habit_casino_trip")
+		story._current = shuttle
+		_expect(story._resolved_story_description(shuttle) == shuttle.description_if_known.shuttle_last_entered,
+			"cycle replaced a known shuttle outcome")
+		GameState.event_log = []
+	GameState.flags = old_flags
+	GameState.story_facts = old_facts
+	GameState.event_log = old_log
+	GameState.turn = old_week
+	LocaleManager.set_language(old_language)
+	story.free()
 
 
 func _check_return_openings() -> void:

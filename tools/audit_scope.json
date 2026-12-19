@@ -5374,6 +5374,11 @@
       "godot": true,
       "why": "834 B2.5 빈 주 습관 방문: 발을 들인 뒤에만, 간 다음 주 재호출·거절 뒤 휴지·습관 변형·애도/종막 쉼·그만둠·보유 전제·번갈아·저장 왕복, 가는 선택이 실제 미니게임/매매",
       "paths": [
+        "scenes/StoryMode.gd",
+        "autoloads/DataRegistry.gd",
+        "autoloads/MetaProgression.gd",
+        "content/events_*/gambling_narrative.json",
+        "content/events_*/investment_events.json",
         "systems/BranchHabit.gd",
         "content/meta/branch_habit_ledger.json",
         "systems/FullStoryFlow.gd",

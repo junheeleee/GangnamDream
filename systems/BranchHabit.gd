@@ -48,6 +48,33 @@ const SELF_DIRECTED_INVESTOR_FLAG := "invest_self_directed"
 static var _ledger_cache: Dictionary = {}
 
 
+# Selection is read-only. StoryFacts records a choice once, whereas the UI
+# rebuilds the body on page changes, language changes and interrupted saves.
+static func description_slot(event: Dictionary, facts: Dictionary, history: Array, week: int) -> int:
+	var cycle: Variant = event.get("description_cycle")
+	if not cycle is Array or cycle.is_empty():
+		return 0
+	var id := str(event.get("id", ""))
+	var row: Dictionary = facts.get("scenes", {}).get(id, {})
+	var count := maxi(0, int(row.get("count", 0)))
+	# A resumed result must still refer to the story that preceded its choice.
+	if row.get("last_week") == week:
+		count = maxi(0, count - 1)
+	# Saves predating the permanent count can still prove individual choices.
+	# The recent log is capped at 100 rows. Never add it to the full count.
+	var weeks := {}
+	for entry in history:
+		if not entry is Dictionary or entry.get("event_id") != id:
+			continue
+		var turn: Variant = entry.get("turn")
+		if not (turn is int or turn is float) or int(turn) != turn or turn < 1 or turn >= week:
+			continue
+		if weeks.has(int(turn)) or entry.get("choice_index") not in [0, 1, 0.0, 1.0]:
+			return count % (cycle.size() + 1)
+		weeks[int(turn)] = true
+	return maxi(count, weeks.size()) % (cycle.size() + 1)
+
+
 static func ledger() -> Dictionary:
 	if _ledger_cache.is_empty():
 		var text := FileAccess.get_file_as_string(LEDGER_PATH)

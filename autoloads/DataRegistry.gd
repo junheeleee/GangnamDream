@@ -1204,8 +1204,19 @@ func _apply_event_overlay_dir(overlay_dir: String, external: bool) -> void:
 
 func _merge_event_overlay(base_event: Dictionary, overlay_event: Dictionary) -> Dictionary:
 	var merged: Dictionary = base_event.duplicate(true)
+	if overlay_event.has("description") and not overlay_event.has("description_cycle"):
+		merged.erase("description_cycle")
 	for key in overlay_event.keys():
-		if str(key) == "choices" and base_event.get("choices", []) is Array and overlay_event.get("choices", []) is Array:
+		if key == "description_cycle":
+			# Never mix languages within a body or let a translation change
+			# the number of visits in a cycle. Fall back to the local base.
+			var cycle: Variant = overlay_event[key]
+			if cycle is Array and cycle.size() == base_event.get(key, []).size() and cycle.all(
+					func(t: Variant) -> bool: return t is String and not t.strip_edges().is_empty()):
+				merged[key] = cycle.duplicate()
+			else:
+				merged.erase(key)
+		elif str(key) == "choices" and base_event.get("choices", []) is Array and overlay_event.get("choices", []) is Array:
 			merged["choices"] = _merge_choice_overlay(base_event.get("choices", []), overlay_event.get("choices", []))
 		elif overlay_event[key] is Dictionary and base_event.get(key, {}) is Dictionary:
 			var nested: Dictionary = (base_event.get(key, {}) as Dictionary).duplicate(true)
@@ -1252,6 +1263,10 @@ func _sanitize_external_event_overlay(raw_event: Variant) -> Dictionary:
 		return {}
 	var source := raw_event as Dictionary
 	var result: Dictionary = {"id": str(source.get("id", ""))}
+	var cycle: Variant = source.get("description_cycle")
+	if cycle is Array and not cycle.is_empty() and cycle.all(
+			func(t: Variant) -> bool: return t is String and not t.strip_edges().is_empty()):
+		result["description_cycle"] = cycle.duplicate()
 	for key in EXTERNAL_EVENT_TEXT_FIELDS:
 		if source.get(key) is String:
 			result[key] = str(source[key])

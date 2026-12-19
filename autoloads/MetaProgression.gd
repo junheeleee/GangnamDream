@@ -542,6 +542,10 @@ func _dictionary_has_only_string_keys(
 
 func _gallery_authored_selector_ids(event: Dictionary) -> Dictionary:
 	var authored: Dictionary = {}
+	var cycle: Variant = event.get("description_cycle")
+	if cycle is Array:
+		for index in cycle.size():
+			authored["description_cycle_%d" % (index + 1)] = true
 	for reading in JIYEON_SPEECH.READINGS:
 		if JIYEON_SPEECH.WORDS.data[reading].has(str(event.get("id", ""))):
 			authored[reading] = true
