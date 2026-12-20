@@ -259,6 +259,32 @@ def load_en_events() -> dict[str, dict[str, Any]]:
     return events
 
 
+def presale_call_errors(events: list[dict[str, Any]], events_en: dict[str, dict[str, Any]]) -> list[str]:
+    """The call can happen in any home. Other scenes may recall the old room."""
+    event_id = "arc_opp_jiyeon_lose"
+    errors = []
+    event = next((row for row in events if row.get("id") == event_id), {})
+    if event.get("background") != "current_housing":
+        errors.append(f"{event_id}: cancellation call must follow the current home")
+    readings = {"ko": event, "en": events_en.get(event_id, {})}
+    for lang in ("ja", "zh-CN", "zh-TW"):
+        rows = load_json(ROOT / "content" / f"events_{lang}" / "arc_events.json")
+        readings[lang] = next((row for row in rows if row.get("id") == event_id), {})
+    speech = load_json(ROOT / "locale" / "jiyeon_speech.json")
+    for lang, reading in readings.items():
+        if not reading.get("description"):
+            errors.append(f"{event_id}: missing {lang} description")
+    for register in ("jiyeon_plain_speech", "jiyeon_polite_speech"):
+        for field, variants in speech[register].get(event_id, {}).items():
+            for lang, line in variants.items():
+                readings.setdefault(f"{lang}/{register}", {})[field] = line
+    old_room = re.compile(r"고시원|gosh?iwon|コシウォン|考试院|考試院", re.I)
+    for key, reading in readings.items():
+        if any(old_room.search(line) for line in flatten_strings(reading)):
+            errors.append(f"{event_id}: {key} assumes the old room after moving")
+    return errors
+
+
 def non_temporal_conditions(event: dict[str, Any]) -> set[str]:
     conditions = event.get("conditions", {})
     if not isinstance(conditions, dict):
@@ -691,6 +717,7 @@ def main() -> int:
         visual_data = load_json(VISUAL_PATH)
         audio_data = load_json(AUDIO_PATH)
         events_en = load_en_events()
+        call_errors = presale_call_errors(events, events_en)
         existing = load_json(CONTRACT_PATH) if CONTRACT_PATH.exists() else None
     except (OSError, ValueError, RuntimeError) as exc:
         print(f"EXPOSED_STATE_CONSISTENCY_AUDIT_FAIL {exc}")
@@ -719,6 +746,7 @@ def main() -> int:
         audio_data,
         events_en,
     )
+    errors.extend(call_errors)
     if errors:
         print(f"EXPOSED_STATE_CONSISTENCY_AUDIT_FAIL errors={len(errors)}")
         for message in errors:

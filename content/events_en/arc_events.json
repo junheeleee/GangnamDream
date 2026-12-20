@@ -1048,15 +1048,15 @@
   {
     "id": "arc_opp_jiyeon_lose",
     "title": "Pre-Sale Cancelled",
-    "description": "The cancellation notice arrived first. Beneath its gray sentences, four words stood out: deposit non-refundable. A moment later, Han Jiyeon called in person.\n\n\"I'm sorry. I didn't know either. I checked it again and again....\"\n\nHer usually steady voice dropped at the end of each sentence. {name} tried to decide whether it was sincere, but the vanished deposit crowded out every other thought.\n\nHe stared at a stain on the goshiwon ceiling. It was the night he learned that even the world Jiyeon crossed so easily contained locked doors.",
+    "description": "A text came through. The presale had been canceled. The last line read, “Deposits are nonrefundable.”\n\nHan Jiyeon called a moment later.\n\n\"I’m sorry. I just found out, too. I checked so many times…\"\n\n{name} took the phone away from his ear and opened the text again. Maybe he’d misread it. He started at the first line and read it again, word by word.\n\n\"Hello? Are you still there?\"",
     "choices": [
       {
-        "text": "\"It's all right. This wasn't your fault.\"",
-        "result_text": "\"It's all right. This wasn't your fault.\"\n\nThe words came easily, though his hand tightened around the blanket. He did not want her to hear him break, nor did he want to turn the tremor in her voice into something to blame.\n\nAfter the call, the room looked smaller. Gangnam was farther away and the deposit was still gone."
+        "text": "\"This wasn’t your fault.\"",
+        "result_text": "\"This wasn’t your fault.\"\n\n\"But… are you okay?\"\n\nHe tried to say he was fine. His throat closed up. He muted the call and took a few slow breaths. When he turned the mic back on, Jiyeon was still waiting.\n\n\"…How long do you think it’ll take me to save that much again?\""
       },
       {
         "text": "\"I should never have trusted you.\"",
-        "result_text": "\"I should never have trusted you, or any of your people.\"\n\n{name} hung up before Jiyeon could answer. When she called again, he let it ring. Her glittering world suddenly looked like a thin stage set.\n\nHe saved a screenshot of the loss. Jiyeon's name above it no longer resembled an entrance. From that night on, it read like a warning."
+        "result_text": "\"I should never have trusted you.\"\n\nHe hung up before Jiyeon could answer.\n\n{name} found the deposit transfer in his banking app. Just as he went to take a screenshot, Jiyeon called back.\n\nHe waited for the ringing to stop and her name to disappear before he took the screenshot."
       }
     ]
   },
