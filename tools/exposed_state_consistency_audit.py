@@ -32,9 +32,10 @@ VISUAL_PATH = ROOT / "assets" / "event_visual_contracts.json"
 AUDIO_PATH = ROOT / "assets" / "scene_audio_manifest.json"
 EVENT_EN_DIR = ROOT / "content" / "events_en"
 
-# Also count the existing photo reply previously returned only by YearOneFilm.
-EXPECTED_ROOT_COUNT = 420
-EXPECTED_EXPOSED_COUNT = 577
+# The schedule exposes the cancellation as well as the first return literal
+# (the winning branch) of the former presale conditional expression.
+EXPECTED_ROOT_COUNT = 421
+EXPECTED_EXPOSED_COUNT = 578
 ALLOWED_DOMAINS = {
     "employment",
     "housing",

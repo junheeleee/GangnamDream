@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 420,
-    "exposed_count": 577,
-    "root_ids_sha256": "c91d114e28f8126cdbf5aafbdd3230d6f2f53b9bb11df18df6556e45ad5743e7",
-    "exposed_ids_sha256": "8ce65a545c57f3fd17fa945964c1c2f2aa650d8700a2cdbcefce2d4f24c27613"
+    "root_count": 421,
+    "exposed_count": 578,
+    "root_ids_sha256": "4abde1d69e445a58c851479f006fe9404f0beca8d478688baff2008209642397",
+    "exposed_ids_sha256": "f8d79206c5967410a2a1539e3ca04a1ff8b1bcef3ca0688ed3bfd2af00e86eab"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -1057,6 +1057,11 @@
     "arc_opp_jiyeon_bunyang": [
       "employment",
       "father_life",
+      "location",
+      "relationship"
+    ],
+    "arc_opp_jiyeon_lose": [
+      "housing",
       "location",
       "relationship"
     ],
