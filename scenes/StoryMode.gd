@@ -3175,6 +3175,11 @@ func _apply_story_resume_context(context: Dictionary) -> void:
 	if _story_scene_transition_active:
 		_finish_story_scene_transition()
 	_restoring_story_frame = true
+	# A saved choice or reply is past the caller's introduction. Its own
+	# paragraph numbers start over at zero. Restore the call before applying
+	# any result cut, including a disconnect on the first narrated line.
+	if phase in ["choices", "result"] and _current_presentation.get("channel") == "phone":
+		_maybe_reveal_event_portrait(_event_portrait_reveal_paragraph)
 	match phase:
 		"choices":
 			# Reaching the rail proves its pre-choice interaction already ended.

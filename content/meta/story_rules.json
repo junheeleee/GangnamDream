@@ -837,6 +837,7 @@
     "arc_sangchul_mirror": {"0": {"lines": [""]}, "1": {"lines": ["sangchul", ""]}, "2": {"lines": ["", ""]}, "body": {"lines": ["", "sangchul", "", "sangchul", "", "sangchul", ""]}},
     "arc_y2_sangchul_source_review": {"body": {"lines": ["", "sangchul", ""], "acting": {"1": {"turns": ["", "sangchul", ""]}}}},
     "arc_y2_sangchul_chosen_door": {"body": {"lines": ["", "", "", "sangchul", ""]}},
+    "arc_opp_jiyeon_lose": {"0": {"lines": ["player", "jiyeon", "", "player"]}, "1": {"lines": ["player", "", "", ""], "hang_up": 1}, "body": {"lines": ["", "", "jiyeon", "", "jiyeon"]}},
     "arc_opp_sangchul_realty": {"0": {"lines": ["sangchul"]}, "1": {"lines": ["sangchul"]}, "2": {"lines": ["sangchul"]}, "body": {"lines": ["", "sangchul", "", "sangchul", ""]}},
     "arc_opp_sangchul_lose": {"body": {"lines": ["", "sangchul", "", ""]}},
     "arc_sangchul_final_door": {"body": {"lines": ["", "sangchul", "", "", "sangchul", ""], "preface": true}},

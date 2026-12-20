@@ -3330,6 +3330,7 @@
     "title": "분양권 취소",
     "background": "current_housing",
     "portrait": "jiyeon_cold",
+    "portrait_reveal_paragraph": 2,
     "category": "story",
     "rarity": "story",
     "weight": 0,

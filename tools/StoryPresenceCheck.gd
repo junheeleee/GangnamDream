@@ -48,6 +48,8 @@ func _run() -> void:
 		return
 	if not await _check_ensemble():
 		return
+	if not await _check_presale_call():
+		return
 	if not await _check_in_person_reset():
 		return
 
@@ -764,6 +766,31 @@ func _check_ensemble() -> bool:
 					_story._ensemble.occupants, _story._visible_portrait_id, _story._dialogue_log_screen_name()])
 		await _remove_story()
 	GameState.turn = 1
+	return true
+
+
+func _check_presale_call() -> bool:
+	var id := "arc_opp_jiyeon_lose"
+	for sample in [["choices", -1, 0, ""], ["result", 0, 0, "player"], ["result", 0, 1, "jiyeon"],
+			["result", 0, 3, "player"], ["result", 1, 0, "player"], ["result", 1, 1, ""]]:
+		_story = await _boot_story(id)
+		if not _story:
+			return false
+		if _story._portrait_frame.visible or _story._communication_badge.visible or _story._name_panel.visible:
+			return _fail("Presale notice showed the caller before she rang")
+		_story._apply_story_resume_context({"event_id": id, "phase": sample[0],
+			"pending_result_choice_index": sample[1], "source_paragraph_index": sample[2],
+			"source_text_progress": 0.0})
+		var connected: bool = sample[1] != 1 or sample[2] == 0
+		var expected := ""
+		if sample[3] == "player":
+			expected = LocaleManager.localize_player_name(_story._story_player_display_name())
+		elif sample[3] == "jiyeon":
+			expected = str(ImageRegistry.get_person_info("jiyeon").name) + "  ·  " + _story._remote_name_suffix()
+		if _story._dialogue_log_screen_name() != expected or _story._portrait_frame.visible != connected \
+				or _story._communication_badge.visible != connected or _story._showing_choices != (sample[0] == "choices"):
+			return _fail("Presale call restored the wrong speaker or phone state for %s" % [sample])
+		await _remove_story()
 	return true
 
 
