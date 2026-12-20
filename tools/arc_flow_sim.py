@@ -341,6 +341,9 @@ class State:
                 return
         s.deferred_events.append([trigger_turn, event_id])
 
+    def chapter5_causal_guarantee_relocation_reserved(s):
+        return chapter5_guarantee_relocation_reserved(s)
+
     def has_deferred_event(s, event_id):
         return any(entry[1] == event_id for entry in s.deferred_events)
 
@@ -497,15 +500,9 @@ def lock_chapter5_entry(S):
 
 
 def old_jaehyuk_mirror_event(S):
-    if not S.flags.get("arc_jaehyuk_aftermath_seen"):
-        return ""
-    if any(S.flags.get(flag) for flag in (
-        "arc_jaehyuk_mirror_seen", "refused_jaehyuk_guarantee",
-        "vouched_jaehyuk_guarantee", "blocked_jaehyuk_guarantee",
-    )) or S.has_deferred_event("arc_jaehyuk_mirror"):
-        return ""
-    minimum_turn = 209 if chapter5_guarantee_relocation_reserved(S) else 60
-    return "arc_jaehyuk_mirror" if S.t >= minimum_turn else ""
+    # Keep the A/B simulator's early slot for the unresolved guarantee only.
+    selected = story_schedule.legacy_pick(slots["jaehyuk_consequences"], S)
+    return selected if selected == "arc_jaehyuk_mirror" else ""
 
 
 def chapter5_next_root(S):
@@ -1436,8 +1433,8 @@ def run(spine, traj, cast_flag_hook, choice_indices):
         if not chosen:
             for eid, conds in triggers:
                 if eid == "arc_jaehyuk_mirror":
-                    # The singular mirror is manually modeled above because its
-                    # W209 relocation uses a local GDScript min-turn variable.
+                    # Already checked above, before deferred events. The
+                    # aftermath keeps its normal position in the weekly order.
                     continue
                 if evalconds(conds, S):
                     if eid in BRIDGE_EVENTS:

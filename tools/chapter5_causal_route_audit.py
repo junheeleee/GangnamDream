@@ -16,7 +16,10 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
+
+import story_schedule
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -493,6 +496,45 @@ def _daeun_exclusions(game_state: str, visits: str) -> set[str]:
     return set(re.findall(r'"(\w+)"', flags[1])) if flags else set()
 
 
+def validate_guarantee_schedule(main: str, table: dict) -> list[str]:
+    """An unresolved guarantee must survive a missed W195 entry, exactly once."""
+    try:
+        slots = story_schedule.validate(table, main)
+    except ValueError as exc:
+        return [str(exc)]
+    slot = "jaehyuk_consequences"
+    aftermath, mirror = "arc_jaehyuk_aftermath", "arc_jaehyuk_mirror"
+    router = _function_block(main, "_next_arc_id")
+    for event in (aftermath, mirror):
+        owners = [key for key, rows in slots.items() for target in story_schedule.targets(rows)
+                  if target == event]
+        if owners != [slot] or f'return "{event}"' in router:
+            return [f"{event}: expected one scheduled entry in {slot}"]
+
+    done = ("arc_jaehyuk_mirror_seen", "refused_jaehyuk_guarantee",
+            "vouched_jaehyuk_guarantee", "blocked_jaehyuk_guarantee")
+    seen = "arc_jaehyuk_aftermath_seen"
+    for reserved in (False, True):
+        release = 209 if reserved else 60
+        for week in (49, 50, 59, 60, 208, 209, 212, 240):
+            for pending in ("", aftermath, mirror):
+                state = SimpleNamespace(
+                    t=week, money=0, has_deferred_event=lambda event: event == pending,
+                    chapter5_causal_guarantee_relocation_reserved=lambda: reserved,
+                )
+                cases = [({}, ""), ({seen: True}, mirror if week >= release and pending != mirror else "")]
+                for prior in ("arc_jaehyuk_counter_seen", "arc_jaehyuk_ghost_seen"):
+                    cases.append(({prior: True}, aftermath if week >= 50 and pending != aftermath else ""))
+                cases.extend(({seen: True, "arc_jaehyuk_ghost_seen": True, flag: True}, "") for flag in done)
+                for flags, expected in cases:
+                    state.flags = flags
+                    actual = story_schedule.legacy_pick(slots[slot], state)
+                    if actual != expected:
+                        return [f"Jaehyuk W{week} reserved={reserved} pending={pending!r} "
+                                f"{flags}: expected {expected!r}, got {actual!r}"]
+    return []
+
+
 def validate_source_contracts(
     system_source: str,
     main_source: str,
@@ -757,21 +799,7 @@ def validate_source_contracts(
             "before W209 or while the relocated product entry owns it"
         )
     next_arc_block = _function_block(main_source, "_next_arc_id")
-    for token in (
-        "var jaehyuk_mirror_min_turn := 209",
-        "GameState.chapter5_causal_guarantee_relocation_reserved()",
-        "t >= jaehyuk_mirror_min_turn",
-        'return "arc_jaehyuk_mirror"',
-    ):
-        if token not in next_arc_block:
-            errors.append(f"MainGame W209 singular-mirror fallback drifted: {token}")
-    for flag in (
-        "arc_jaehyuk_aftermath_seen", "arc_jaehyuk_mirror_seen",
-        "refused_jaehyuk_guarantee", "vouched_jaehyuk_guarantee",
-        "blocked_jaehyuk_guarantee",
-    ):
-        if flag not in next_arc_block:
-            errors.append(f"MainGame old mirror duplicate guard lost flag: {flag}")
+    errors.extend(validate_guarantee_schedule(main_source, load_json(story_schedule.TABLE)))
     for minseo_event_id in (
         "arc_minseo_03_arrival", "arc_minseo_03b_not_arrived",
     ):
@@ -1039,6 +1067,25 @@ def run_self_test() -> int:
     errors: list[str] = []
     validate_route_specs(errors)
     check(not errors, errors[0] if errors else "valid route inventory rejected")
+
+    main = MAIN_GAME.read_text(encoding="utf-8")
+    schedule = load_json(story_schedule.TABLE)
+    errors = validate_guarantee_schedule(main, schedule)
+    check(not errors, errors[0] if errors else "valid guarantee schedule rejected")
+    for field, replacement in (
+        ("any_of", [{"guarantee_reserved": False}, {"from_week": 208}]),
+        ("any_of", [{"guarantee_reserved": False}, {"from_week": 210}]),
+        ("all", []), ("none", []), ("unless_deferred", None),
+    ):
+        changed = copy.deepcopy(schedule)
+        guard = next(row["when"] for row in changed["slots"]["jaehyuk_consequences"]
+                     if row["id"] == "arc_jaehyuk_mirror")
+        if replacement is None:
+            guard.pop(field)
+        else:
+            guard[field] = replacement
+        check(bool(validate_guarantee_schedule(main, changed)),
+              f"accepted changed guarantee guard {field}={replacement}")
 
     ko, en = _fixture_events()
     errors = []

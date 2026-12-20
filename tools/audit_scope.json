@@ -2799,12 +2799,15 @@
         "content/meta/chapter5_causal_ledger.json",
         "content/meta/event_lifecycle.json",
         "content/meta/story_map.json",
+        "content/meta/story_schedule.json",
         "content/meta/year5_reference_routes.json",
         "docs/SCENE_TIER.md",
         "scenes/MainGame.gd",
         "scenes/StoryMode.gd",
         "systems/Chapter5CausalRoute.gd",
         "systems/Year5ReferenceRouteKernel.gd",
+        "systems/StoryScheduler.gd",
+        "tools/story_schedule.py",
         "tools/chapter5_causal_route_audit.py"
       ]
     },

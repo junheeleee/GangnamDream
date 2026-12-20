@@ -205,6 +205,10 @@
       {"id":"arc_spec_tech_result","weeks":[25,null],"priority":50,"when":{"all":["spec_tech_founder"],"none":["arc_spec_tech_result_seen"]}},
       {"id":"arc_spec_social_result","weeks":[25,null],"priority":60,"when":{"all":["spec_social_entrepreneur"],"none":["arc_spec_social_result_seen"]}}
     ],
+    "jaehyuk_consequences": [
+      {"id":"arc_jaehyuk_aftermath","weeks":[50,null],"priority":10,"when":{"any_of":[{"all":["arc_jaehyuk_ghost_seen"]},{"all":["arc_jaehyuk_counter_seen"]}],"none":["arc_jaehyuk_aftermath_seen"],"unless_deferred":true}},
+      {"id":"arc_jaehyuk_mirror","weeks":[60,null],"priority":20,"when":{"all":["arc_jaehyuk_aftermath_seen"],"none":["arc_jaehyuk_mirror_seen","refused_jaehyuk_guarantee","vouched_jaehyuk_guarantee","blocked_jaehyuk_guarantee"],"unless_deferred":true,"any_of":[{"guarantee_reserved":false},{"from_week":209}]}}
+    ],
     "hyunsu_recovery": [
       {"id":"hyunsu_pivot","weeks":[35,50],"priority":10,"when":{"all":["hyunsu_failed"],"none":["arc_hyunsu_exam_fail_seen","hyunsu_pivoted"],"unless_deferred_event":"arc_hyunsu_exam_fail"}},
       {"id":"hyunsu_reunion_later","weeks":[73,null],"priority":20,"when":{"all":["hyunsu_pivoted"],"none":["hyunsu_reconnected"]}}

@@ -204,6 +204,10 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	# An older save may use a different scene to recover the same transition.
 	if conditions.has("unless_deferred_event") and GameState.has_deferred_event(conditions.unless_deferred_event):
 		return false
+	# Use the same relationship and investment history as the deferred queue.
+	if conditions.has("guarantee_reserved") \
+			and GameState.chapter5_causal_guarantee_relocation_reserved() != conditions.guarantee_reserved:
+		return false
 	if conditions.has("hyunsu_receipt"):
 		var known: Variant = facts.context.get("hyunsu_receipt")
 		if known is Callable:

@@ -43,6 +43,7 @@ func _ready() -> void:
 	_check_hanbit_recruitment()
 	_check_spring_meetings()
 	_check_asset_milestones()
+	_check_jaehyuk_consequences()
 	_check_hyunsu_recovery()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
@@ -1243,4 +1244,52 @@ func _check_hyunsu_recovery() -> void:
 		_expect(SCHEDULE.pick(SLOT, week, flags), REUNION, "reunion needs only the career change")
 	flags.hyunsu_reconnected = true
 	_expect(SCHEDULE.pick(SLOT, 240, flags), "", "reunion only once")
+	GameState.deferred_events = saved_queue
+
+
+func _check_jaehyuk_consequences() -> void:
+	const SLOT := "jaehyuk_consequences"
+	const NEWS := "arc_jaehyuk_aftermath"
+	const MIRROR := "arc_jaehyuk_mirror"
+	var saved_flags := GameState.flags
+	var saved_queue := GameState.deferred_events
+	var saved_route: String = GameState.player_route
+	var flags := {}
+	GameState.flags = flags
+	GameState.deferred_events = []
+	GameState.player_route = "직장형"
+	_expect(SCHEDULE.pick(SLOT, 60, flags), "", "no prior fallout")
+	for prior in ["arc_jaehyuk_ghost_seen", "arc_jaehyuk_counter_seen"]:
+		flags[prior] = true
+		_expect(SCHEDULE.pick(SLOT, 49, flags), "", "no early news")
+		_expect(SCHEDULE.pick(SLOT, 50, flags), NEWS, prior)
+		GameState.deferred_events = [{"event_id": NEWS, "trigger_turn": 119}]
+		_expect(SCHEDULE.pick(SLOT, 118, flags), "", "news already queued")
+		GameState.deferred_events = []
+		flags.erase(prior)
+	flags.arc_jaehyuk_aftermath_seen = true
+	_expect(SCHEDULE.pick(SLOT, 59, flags), "", "news alone does not move the date")
+	_expect(SCHEDULE.pick(SLOT, 60, flags), MIRROR, "old guarantee request")
+	flags.merge({"route_invest": true, "arc_daeun_met": true, "daeun_chose_her": true,
+			"arc_jaehyuk_reunion_seen": true})
+	GameState.player_route = "투자형"
+	_expect(SCHEDULE.pick(SLOT, 208, flags), "", "leave the expanded decision open")
+	_expect(SCHEDULE.pick(SLOT, 209, flags), MIRROR, "missed property entry")
+	flags.daeun_let_her_go = true
+	_expect(SCHEDULE.pick(SLOT, 60, flags), MIRROR, "separated before the reservation")
+	flags.erase("daeun_let_her_go")
+	for due in [208, 209, 210]:
+		var pending := [{"event_id": MIRROR, "trigger_turn": due}]
+		GameState.deferred_events = pending.duplicate(true)
+		_expect(SCHEDULE.pick(SLOT, 209, flags), "", "queued guarantee takes precedence")
+		if GameState.deferred_events != pending:
+			errors.append("preview consumed the guarantee")
+	GameState.deferred_events = []
+	for flag in ["arc_jaehyuk_mirror_seen", "refused_jaehyuk_guarantee",
+			"vouched_jaehyuk_guarantee", "blocked_jaehyuk_guarantee"]:
+		flags[flag] = true
+		_expect(SCHEDULE.pick(SLOT, 240, flags), "", "single receipt resolves guarantee: " + flag)
+		flags.erase(flag)
+	GameState.player_route = saved_route
+	GameState.flags = saved_flags
 	GameState.deferred_events = saved_queue

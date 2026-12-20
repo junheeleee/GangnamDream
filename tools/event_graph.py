@@ -84,6 +84,14 @@ def scheduled_sections():
                 label += " · 공동주거 중 제외"
             if slot == "first_night_recovery":
                 label += " · 퇴실 장면 뒤 누락된 첫날"
+            if slot == "jaehyuk_consequences":
+                if row["id"] == "arc_jaehyuk_mirror":
+                    release = next(c["from_week"] for c in row["when"]["any_of"] if "from_week" in c)
+                    label += f" · 후일담 이후. 5년 차에 보증을 부탁할 예정이었다면 {release}주부터"
+                elif row["id"] == "arc_jaehyuk_aftermath":
+                    label += " · 재혁이 사라지거나 민준이 반격한 뒤"
+                if row["when"].get("unless_deferred"):
+                    label += " · 예약된 장면 우선"
             if slot == "hyunsu_recovery":
                 if "unless_deferred_event" in row["when"]:
                     label += " · 이전 저장에서 불합격 장면을 보지 않았고 예약도 없을 때"
@@ -138,6 +146,8 @@ def scheduled_sections():
                     detail = " · 아버지 별세" if passed else " · 아버지 생존"
                 windows.setdefault(target, []).append((first, label + detail))
     characters = {
+        "arc_jaehyuk_aftermath": ("재혁 에필로그", "jaehyuk"),
+        "arc_jaehyuk_mirror": ("재혁의 보증 부탁", "jaehyuk"),
         "arc_opp_jiyeon_bunyang": ("지연 기회: 분양권", "jiyeon"),
         "arc_opp_jiyeon_win": ("지연 기회 결과: 프리미엄", "jiyeon"),
         "arc_opp_jiyeon_lose": ("지연 기회 결과: 취소", "jiyeon"),
@@ -181,7 +191,6 @@ ARC_SEQUENCE = [
     ("arc_jiyeon_truth_moment",   "지연 진실: 그때 말 못 한 것들",     "jiyeon",  "t≥44, reveal_seen"),
     ("arc_jiyeon_truth_warned",   "지연 진실(경고): 미리 알았던 것들", "jiyeon",  "t≥44, warned"),
     ("arc_jiyeon_05_epilogue",    "지연 에필로그",                     "jiyeon",  "t≥50, truth_seen"),
-    ("arc_jaehyuk_aftermath",     "재혁 에필로그",                     "jaehyuk", "t≥50"),
     ("story_six_months",       "마일스톤: 6개월",                 "milestone",  "t=6"),
     ("story_one_year",         "마일스톤: 1년",                   "milestone",  "t=12"),
     ("story_one_half_year",    "마일스톤: 18개월",                "milestone",  "t=18"),

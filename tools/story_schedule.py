@@ -53,7 +53,7 @@ def validate_conditions(conditions, where, *, alternative=False):
         "first_line", "closed_visit", "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read", "choice_receipt", "unmet",
         "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
-        "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week",
+        "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week", "guarantee_reserved",
         "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
         "min_investment_skill", "unrealized_loss", "story_rule",
         "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
@@ -79,6 +79,8 @@ def validate_conditions(conditions, where, *, alternative=False):
         require(conditions.get("min_job_tenure", 0) <= conditions["max_job_tenure"], where + " tenure")
     if any(field in conditions for field in ("min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job")):
         require(conditions.get("job") != "", where + " incompatible job requirements")
+    if "guarantee_reserved" in conditions:
+        require(type(conditions["guarantee_reserved"]) is bool, where + " guarantee reservation")
     if "hyunsu_receipt" in conditions:
         require(type(conditions["hyunsu_receipt"]) is bool, where + " exam evidence")
     if "unless_deferred" in conditions:
@@ -307,7 +309,8 @@ def validate(table, main):
             < order.index("asset_milestones") < order.index("specialization_outcomes"),
             "resignation and asset milestone priority")
     require(order.index("exam_recovery") < order.index("specialization_outcomes")
-            < order.index("hyunsu_recovery"), "exam recovery before legacy career change")
+            < order.index("jaehyuk_consequences") < order.index("hyunsu_recovery"),
+            "Jaehyuk consequences before Hyunsu recovery")
     pending_sources = set()
     for var, slot in calls:
         bridge = ""
@@ -515,6 +518,8 @@ def legacy_pick(rows, state, *, father_passed=None):
         if c.get("unless_deferred") and state.has_deferred_event(row["id"]):
             return False
         if "unless_deferred_event" in c and state.has_deferred_event(c["unless_deferred_event"]):
+            return False
+        if "guarantee_reserved" in c and c["guarantee_reserved"] != state.chapter5_causal_guarantee_relocation_reserved():
             return False
         # Legacy A/B runs have no V2 exam receipt.
         if "hyunsu_receipt" in c and c["hyunsu_receipt"] != getattr(state, "hyunsu_receipt", False):

@@ -9383,21 +9383,9 @@ func _next_arc_id(
 		return outcome_id
 
 	# ══ 7구간: 아크 에필로그 — 선택의 긴 그림자 (턴 50+) ══
-	if t >= 50 and (f.get("arc_jaehyuk_ghost_seen", false) or f.get("arc_jaehyuk_counter_seen", false)) \
-			and not GameState.has_deferred_event("arc_jaehyuk_aftermath") \
-			and not f.get("arc_jaehyuk_aftermath_seen", false):
-		return "arc_jaehyuk_aftermath"
-	# ── 재혁 거울 — 보증 요청, 아버지 실수의 반복 (aftermath 이후) ──
-	var jaehyuk_mirror_min_turn := 209 \
-		if GameState.chapter5_causal_guarantee_relocation_reserved() else 60
-	if t >= jaehyuk_mirror_min_turn \
-			and f.get("arc_jaehyuk_aftermath_seen", false) \
-			and not f.get("refused_jaehyuk_guarantee", false) \
-			and not f.get("vouched_jaehyuk_guarantee", false) \
-			and not f.get("blocked_jaehyuk_guarantee", false) \
-			and not GameState.has_deferred_event("arc_jaehyuk_mirror") \
-			and not f.get("arc_jaehyuk_mirror_seen", false):
-		return "arc_jaehyuk_mirror"
+	var jaehyuk_consequences := STORY_SCHEDULER.pick("jaehyuk_consequences", t, f)
+	if not jaehyuk_consequences.is_empty():
+		return jaehyuk_consequences
 	if t >= 193 \
 			and f.get("arc_final_stretch_seen", false) \
 			and (f.get("arc_daeun_04_seen", false) or f.get("arc_daeun_ghost_seen", false)) \
