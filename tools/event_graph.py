@@ -84,6 +84,19 @@ def scheduled_sections():
                 label += " · 공동주거 중 제외"
             if slot == "first_night_recovery":
                 label += " · 퇴실 장면 뒤 누락된 첫날"
+            if slot == "asset_milestones":
+                cond = row["when"]
+                if "min_assets" in cond:
+                    label += f" · 순자산 {cond['min_assets'] // 100_000_000}억 원 이상"
+                if "arc_final_stretch_seen" in cond.get("all", []):
+                    label += " · 20억 장면 이후"
+                if "daeun_let_her_go" in cond.get("all", []):
+                    label += " · 다은을 떠나보내고 소식이 끊긴 뒤"
+                relation = cond.get("relationship", {})
+                if relation.get("person") == "jiyeon" and "min_affinity" in relation:
+                    label += f" · 지연 호감도 {relation['min_affinity']} 이상"
+                if "arc_opp_jiyeon_seen" in cond.get("all", []):
+                    label = "분양 결과가 나온 뒤"
             if slot == "resignation":
                 label += " · 자발적 퇴사 직후"
             if slot == "hanbit_recruitment":
@@ -114,8 +127,15 @@ def scheduled_sections():
                 if required:
                     label += " · " + ", ".join(required)
             for target in story_schedule.targets([row]):
-                windows.setdefault(target, []).append((first, label))
+                detail = ""
+                if "father_passed" in row.get("prefer", {}):
+                    passed = (target == row["id"]) == row["prefer"]["father_passed"]
+                    detail = " · 아버지 별세" if passed else " · 아버지 생존"
+                windows.setdefault(target, []).append((first, label + detail))
     characters = {
+        "arc_opp_jiyeon_bunyang": ("지연 기회: 분양권", "jiyeon"),
+        "arc_opp_jiyeon_win": ("지연 기회 결과: 프리미엄", "jiyeon"),
+        "arc_opp_jiyeon_lose": ("지연 기회 결과: 취소", "jiyeon"),
         "arc_jiyeon_01_crash": ("지연 1: 접촉", "jiyeon"),
         "arc_jiyeon_02_store": ("지연 2: 또, 너", "jiyeon"),
         "arc_jaehyuk_01_reunion": ("재혁 1: 10년 만에", "jaehyuk"),
@@ -153,9 +173,6 @@ ARC_SEQUENCE = [
     ("arc_jaehyuk_04b_counter",   "재혁 4b: 역으로",                   "jaehyuk", "t≥42, suspected"),
     ("arc_jaehyuk_04c_stand_up",  "재혁 4c: 0에서 다시",               "jaehyuk", "t≥44, ghost+scammed"),
     ("arc_sangchul_jiyeon_reveal","지연↔상철: 두 세계",                "jiyeon",  "t≥35, offer_seen"),
-    ("arc_opp_jiyeon_bunyang",    "지연 기회: 분양권",                 "jiyeon",  "affinity≥25"),
-    ("arc_opp_jiyeon_win",        "지연 기회 결과: 프리미엄",          "jiyeon",  "jiyeon_deal_won"),
-    ("arc_opp_jiyeon_lose",       "지연 기회 결과: 취소",              "jiyeon",  "jiyeon_deal_lost"),
     ("arc_jiyeon_truth_moment",   "지연 진실: 그때 말 못 한 것들",     "jiyeon",  "t≥44, reveal_seen"),
     ("arc_jiyeon_truth_warned",   "지연 진실(경고): 미리 알았던 것들", "jiyeon",  "t≥44, warned"),
     ("arc_jiyeon_05_epilogue",    "지연 에필로그",                     "jiyeon",  "t≥50, truth_seen"),

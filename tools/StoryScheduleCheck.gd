@@ -42,6 +42,7 @@ func _ready() -> void:
 	_check_race_return()
 	_check_hanbit_recruitment()
 	_check_spring_meetings()
+	_check_asset_milestones()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1142,3 +1143,62 @@ func _check_spring_meetings() -> void:
 	reads["66"] = [{"event_id": FILM.JIYEON, "turn": 66}]
 	_expect(SCHEDULE.pick(SPRING, 67, flags), "", "second meeting supersedes bus stop")
 	_expect(SCHEDULE.pick("jiyeon_recovery", 81, flags), "", "do not recover after second meeting")
+
+
+func _check_asset_milestones() -> void:
+	const SLOT := "asset_milestones"
+	const HOME := "arc_gangnam_real_estate"
+	const OFFER := "arc_opp_jiyeon_bunyang"
+	const TRACE := "arc_daeun_trace"
+	var ctx := {"father_passed": false}
+	var flags := {}
+	GameState.flags = flags
+	GameState.portfolio = {}
+	GameState.cast = {}
+	GameState.money += 1_000_000_000 - GameState.get_total_asset_value()
+	_expect(SCHEDULE.pick(SLOT, 24, flags, ctx), "", "before first billion")
+	if not GameState.cast.has("jiyeon") or GameState.cast.jiyeon.met:
+		errors.append("presale affinity lookup must initialize an unmet record even before week 45")
+	GameState.cast.clear()
+	_expect(SCHEDULE.pick(SLOT, 25, flags, ctx), "arc_almost_there", "first billion")
+	GameState.money += 1_500_000_000
+	flags.daeun_let_her_go = true
+	flags.arc_daeun_ghost_seen = true
+	_expect(SCHEDULE.pick(SLOT, 76, flags, ctx), "arc_almost_there", "first billion precedes trace")
+	flags.arc_almost_there_seen = true
+	for week in [75, 76, 84, 85]:
+		_expect(SCHEDULE.pick(SLOT, week, flags, ctx),
+				TRACE if week in [76, 84] else "arc_final_stretch", "trace window %d" % week)
+	flags.arc_daeun_trace_seen = true
+	_expect(SCHEDULE.pick(SLOT, 76, flags, ctx), "arc_final_stretch", "trace cannot repeat")
+	if GameState.cast.has("jiyeon"):
+		errors.append("earlier milestone initialized Jiyeon")
+	_expect(SCHEDULE.pick(SLOT, 46, flags, ctx), "", "second billion too early")
+	_expect(SCHEDULE.pick(SLOT, 47, flags, ctx), "arc_final_stretch", "second billion before home")
+	flags.arc_final_stretch_seen = true
+	_expect(SCHEDULE.pick(SLOT, 49, flags, ctx), "", "home too early")
+	_expect(SCHEDULE.pick(SLOT, 50, flags), "", "no evidence of father's state")
+	_expect(SCHEDULE.pick(SLOT, 50, flags, ctx), HOME, "living father")
+	ctx.father_passed = true
+	_expect(SCHEDULE.pick(SLOT, 50, flags, ctx), HOME + "_father_passed", "father passed")
+	GameState.loans.bank += 1
+	_expect(SCHEDULE.pick(SLOT, 50, flags, ctx), "", "net assets one won short")
+	GameState.cast.jiyeon.affinity = 24
+	GameState.money += 200_000_000 - GameState.get_total_asset_value()
+	_expect(SCHEDULE.pick(SLOT, 45, flags, ctx), "", "presale affinity one short")
+	GameState.cast.jiyeon.affinity = 25
+	_expect(SCHEDULE.pick(SLOT, 44, flags, ctx), "", "presale one week early")
+	_expect(SCHEDULE.pick(SLOT, 45, flags, ctx), OFFER, "presale on both thresholds")
+	GameState.money -= 1
+	_expect(SCHEDULE.pick(SLOT, 45, flags, ctx), "", "presale one won short")
+	flags.jiyeon_deal_lost = true
+	_expect(SCHEDULE.pick(SLOT, 45, flags, ctx), "", "result without offer")
+	flags.arc_opp_jiyeon_seen = true
+	GameState.cast.clear()
+	_expect(SCHEDULE.pick(SLOT, 44, flags, ctx), "arc_opp_jiyeon_lose", "old result has no week gate")
+	if not GameState.cast.has("jiyeon"):
+		errors.append("presale receipt suppressed the old affinity read")
+	flags.jiyeon_deal_won = true
+	_expect(SCHEDULE.pick(SLOT, 46, flags, ctx), "arc_opp_jiyeon_win", "win wins a conflicting save")
+	flags.arc_opp_jiyeon_result_seen = true
+	_expect(SCHEDULE.pick(SLOT, 46, flags, ctx), "", "presale result only once")

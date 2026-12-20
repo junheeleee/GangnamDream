@@ -189,6 +189,14 @@
     "resignation": [
       {"id":"arc_quit_job","weeks":[1,null],"priority":10,"when":{"all":["just_quit_job"],"none":["arc_quit_job_seen"]}}
     ],
+    "asset_milestones": [
+      {"id":"arc_almost_there","weeks":[25,null],"priority":10,"when":{"min_assets":1000000000,"none":["arc_almost_there_seen"]}},
+      {"id":"arc_daeun_trace","weeks":[76,84],"priority":20,"when":{"all":["daeun_let_her_go","arc_daeun_ghost_seen"],"none":["arc_daeun_trace_seen"]}},
+      {"id":"arc_final_stretch","weeks":[47,null],"priority":30,"when":{"min_assets":2000000000,"none":["arc_final_stretch_seen"]}},
+      {"id":"arc_gangnam_real_estate","weeks":[50,null],"priority":40,"when":{"min_assets":2500000000,"all":["arc_final_stretch_seen"],"none":["arc_gangnam_real_estate_seen"]},"prefer":{"father_passed":false},"fallback":"arc_gangnam_real_estate_father_passed"},
+      {"id":"arc_opp_jiyeon_bunyang","weeks":[45,null],"priority":50,"read_affinity_first":true,"when":{"relationship":{"person":"jiyeon","min_affinity":25},"min_assets":200000000,"none":["arc_opp_jiyeon_seen"]}},
+      {"id":"arc_opp_jiyeon_win","weeks":[1,null],"priority":60,"when":{"all":["arc_opp_jiyeon_seen"],"none":["arc_opp_jiyeon_result_seen"],"any_of":[{"all":["jiyeon_deal_won"]},{"all":["jiyeon_deal_lost"]}]},"prefer":{"all":["jiyeon_deal_won"]},"fallback":"arc_opp_jiyeon_lose"}
+    ],
     "specialization_outcomes": [
       {"id":"arc_spec_elite_result","weeks":[25,null],"priority":10,"when":{"story_rule":true}},
       {"id":"arc_spec_climber_result","weeks":[25,null],"priority":20,"when":{"story_rule":true}},

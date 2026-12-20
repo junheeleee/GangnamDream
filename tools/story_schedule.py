@@ -18,7 +18,7 @@ WORK_QUERY = ', {"father_passed": father_is_passed, "story_rule": _story_event_p
 RULE_QUERY = ', {"story_rule": _story_event_prerequisites_met}'
 AGE_QUERY = ', {"preview_only": preview_only}'
 SLOT_CONTEXT = {
-    "year_boundary": AGE_QUERY,
+    "year_boundary": AGE_QUERY, "asset_milestones": FATHER_CONTEXT,
     "specialization": RULE_QUERY, "specialization_outcomes": RULE_QUERY,
     "first_salary": PAY_QUERY, "first_loss": LOSS_QUERY,
     "work_and_assets": WORK_QUERY, "wealth_isolation": FATHER_CONTEXT,
@@ -300,8 +300,9 @@ def validate(table, main):
     require(order.index("specialization") < order.index("first_shift")
             < order.index("track_regular") < order.index("new_game_plus"),
             "first shift priority")
-    require(order.index("wealth_isolation") < order.index("resignation") < order.index("specialization_outcomes"),
-            "resignation priority")
+    require(order.index("wealth_isolation") < order.index("resignation")
+            < order.index("asset_milestones") < order.index("specialization_outcomes"),
+            "resignation and asset milestone priority")
     for var, slot in calls:
         bridge = ""
         if slot in BRIDGE_SLOTS:
@@ -320,7 +321,8 @@ def validate(table, main):
         require(isinstance(slots[slot], list) and slots[slot], slot)
         for row in slots[slot]:
             core = {"id", "weeks", "priority", "when"}
-            require(set(row) in (core, core | {"prefer", "fallback"}, core | {"reserve_from"}), slot)
+            require(set(row) in (core, core | {"prefer", "fallback"}, core | {"reserve_from"},
+                                 core | {"read_affinity_first"}), slot)
             where = slot + "/" + str(row["id"])
             require(name(row["id"]), where)
             priority = row["priority"]
@@ -332,6 +334,11 @@ def validate(table, main):
             require(type(first) is int and 1 <= first <= 240 and
                     (last is None or type(last) is int and first <= last <= 240), where + " weeks")
             validate_conditions(row["when"], where)
+            if "read_affinity_first" in row:
+                relation = row["when"].get("relationship", {})
+                require(slot == "asset_milestones" and row["read_affinity_first"] is True
+                        and "min_affinity" in relation and not relation.get("shop_invitation"),
+                        where + " early affinity read")
             if SLOT_CONTEXT.get(slot) in (WORK_QUERY, RULE_QUERY):
                 logic = STORY_RULES.get(row["id"], {}).get("logic", {})
                 if logic.get("prerequisites"):
@@ -417,6 +424,10 @@ def validate(table, main):
                                 where + " missing exam context")
                     if "unless_deferred" in condition:
                         require("fallback" not in row, where + " ambiguous pending target")
+        # Rows with a lazy cast read must run after all higher-priority rows.
+        if any("read_affinity_first" in row for row in slots[slot]):
+            require([row["priority"] for row in slots[slot]] == sorted(priorities),
+                    slot + " early affinity read requires priority order")
     validate_hanbit(slots["hanbit_recruitment"])
     return slots
 

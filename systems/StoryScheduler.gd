@@ -1,5 +1,5 @@
 extends RefCounted
-## Read-only weekly selection. The caller still owns bridges and receipt writes.
+## Weekly selection. The caller still owns bridges and receipt writes.
 ## Earlier meetings win within a receipt slot, then lower priority numbers.
 ## A null end keeps late saves eligible.
 
@@ -30,6 +30,10 @@ static func select(rows: Array, week: int, flags: Dictionary, context: Dictionar
 	# balance, so never retain it between picks, even within the same week.
 	var facts := {"week": week, "context": context}
 	for row: Dictionary in rows:
+		# Older saves lazily acquired a cast record even before the presale
+		# opened, but only when no earlier milestone took the week.
+		if row.get("read_affinity_first", false) and not reserving and selected.is_empty():
+			GameState.get_cast_affinity(row.when.relationship.person)
 		var window: Array = row.weeks
 		if reserving:
 			if not row.has("reserve_from") or week < row.reserve_from or week >= window[0]:
@@ -275,8 +279,8 @@ static func _meeting_due(conditions: Dictionary, week: int) -> bool:
 
 
 static func _relationship_matches(relation: Dictionary) -> bool:
-	# Only the original shop invitation reads through the lazy cast getter.
 	# Generic relationship tests must not create people in preview.
+	# The shop reads here, after its prerequisites. The presale reads earlier.
 	var shop: bool = relation.get("shop_invitation", false)
 	var person: Dictionary = GameState.cast.get(relation.person, {})
 	if relation.has("min_affinity"):

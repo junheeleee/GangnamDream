@@ -9362,44 +9362,10 @@ func _next_arc_id(
 			and not f.get("arc_late_game_push_seen", false):
 		return "arc_late_game_push"
 
-	# ── 10억 돌파 — 중반 자산 이정표 (턴 25+) ──
-	if t >= 25 \
-			and GameState.get_total_asset_value() >= 1_000_000_000.0 \
-			and not f.get("arc_almost_there_seen", false):
-		return "arc_almost_there"
+	var milestone_id := STORY_SCHEDULER.pick("asset_milestones", t, f, {"father_passed": father_is_passed})
+	if not milestone_id.is_empty():
+		return milestone_id
 
-	# ── 다은의 흔적 — 보낸 경우 (턴 76~84) ──
-	if t >= 76 and t <= 84 \
-			and f.get("daeun_let_her_go", false) \
-			and f.get("arc_daeun_ghost_seen", false) \
-			and not f.get("arc_daeun_trace_seen", false):
-		return "arc_daeun_trace"
-
-	# ── 끝이 보인다 — 자산 20억, 마지막 스퍼트 (턴 47+) ──
-	if t >= 47 \
-			and GameState.get_total_asset_value() >= 2_000_000_000.0 \
-			and not f.get("arc_final_stretch_seen", false):
-		return "arc_final_stretch"
-
-	# ── 강남 집값 — 20억 이정표를 읽은 뒤 25억에서 목표가 구체화된다. ──
-	if t >= 50 \
-			and f.get("arc_final_stretch_seen", false) \
-			and GameState.get_total_asset_value() >= 2_500_000_000.0 \
-			and not f.get("arc_gangnam_real_estate_seen", false):
-		if father_is_passed:
-			return "arc_gangnam_real_estate_father_passed"
-		return "arc_gangnam_real_estate"
-
-	# ══ 5구간: 인물 = 결정적 기회 (턴 40+, 30억 경로) ══════
-	if GameState.get_cast_affinity("jiyeon") >= 25 \
-			and not f.get("arc_opp_jiyeon_seen", false) \
-			and t >= 45 and GameState.get_total_asset_value() >= 200_000_000:
-		return "arc_opp_jiyeon_bunyang"
-	# ── 한지연 베팅 결과 ──
-	if f.get("arc_opp_jiyeon_seen", false) \
-			and not f.get("arc_opp_jiyeon_result_seen", false) \
-			and (f.get("jiyeon_deal_won", false) or f.get("jiyeon_deal_lost", false)):
-		return "arc_opp_jiyeon_win" if f.get("jiyeon_deal_won", false) else "arc_opp_jiyeon_lose"
 	# ── 지연의 고백 — 제안 이후, (임상철 경고 이후 OR t>=70 자연 발견) ──
 	if t >= 56 and f.get("arc_jiyeon_offer_seen", false) \
 			and (YEAR_ONE_FILM.shared_number() or f.get("jiyeon_had_coffee", false) or f.get("jiyeon_honest", false)) \
