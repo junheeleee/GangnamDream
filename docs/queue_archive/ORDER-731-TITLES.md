@@ -1275,3 +1275,8 @@
 - [x] 기존 90개 저장과 이관 전 따로 만든 50주 본문, 60주·209주 선택지를 불러왔다. 두 선택지 화면에서 각각 누구 보증인지 묻는 답과 아버지 일을 떠올리는 답을 확인했다. 별도 시험으로 후일담 네 가지, 60주·209주 각 두 답에서 거절·서명·메시지 닫기까지 12가지, 195주 부동산 계약 진입 뒤 209~212주 보증 결정 세 가지를 대조했다. 세 경우 모두 213주에 이전 예약이 사라졌고 짧은 보증 부탁은 다시 나오지 않았다. 근거는 build/schedule731/batch25의 before, after, negative.log, review/impact.log, complete.log, cross.log, route-forks.log, extra.log, old-prose.log, captures, prose-original, prose-review, forks.log, con0, con1이다.
 - [ ] 별도 확인. arc_jaehyuk_mirror_decision의 두 번째 답은 “얼마짜리야?”인데 결과에서 곧바로 보증서에 서명한다. 선택하기 전에 서명까지 한다는 점이 보이는지 다섯 언어의 실제 화면에서 점검한다.
 - [ ] 원격 검사 뒤 56주부터 열리는 지연의 고백 두 갈래와 64주 이후 후일담을 살핀다. 첫 연락처를 교환한 기록, 커피 약속, 솔직히 말한 기록, 상철의 경고와 70주 이후의 고백을 구분한다.
+
+### 12월 21일 · 지연의 고백과 후일담
+
+- [x] [재혁의 보증 부탁](https://github.com/junheeleee/GangnamDream/actions/runs/50687786094) 전체 검사와 12경로 240주 대조 통과.
+- [~] 착수 — 만지는 파일: content/meta/story_schedule.json, scenes/MainGame.gd, tools/{story_schedule.py,StoryScheduleCheck.gd,event_graph.py,arc_flow_sim.py,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 56주부터 지연이 직접 털어놓는 두 장면과 64주 이후의 후일담을 옮긴다. 상철의 폭로와 사전 경고를 구분하고, 연락처를 교환한 옛 저장과 첫해에 만난 기록을 모두 확인한다. 70주부터 폭로 없이 열리는 경우, 앞뒤 장면과의 순서, 저장 복귀를 대조한다. 3f99ca73a 기준과 장면의 글·효과는 유지한다.
