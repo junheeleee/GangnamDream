@@ -1232,11 +1232,26 @@
 - [x] 이관 전후 29,568건에서 주간 판정과 개별 조건의 결과, 인물 기록과 상태 변화가 일치했다. 미리보기 14,784건, 확인 주차와 실제 주차가 다른 경우 16,128건을 포함한다. 옛 방식 비교 64,512건과 변조 73건을 통과했다. 영향 검사 120개 중 노출 검사만 실패해 분양 취소 한 장면을 추가했다. 이후 관련 10개 검사를 통과했고, 이 장면의 등록이나 분류를 뺀 네 사례도 모두 거부했다.
 - [x] 기준 3f99ca73a와 12경로 2,880주를 대조했다. 2,834장면과 2,774선택의 순서, 중복과 결말이 같았다. 직장 12판, 투자 2판, 도박 2판, 창업 1판, 다은 7판, 지연 1판, 아버지 생존 8판과 별세 4판이다. 직전 12판과 선택 2,774건, 결과 2,714건, 관련 인물 기록과 최종·최고 자산도 같았다.
 - [x] 기존 저장 23개와 추가 57개를 복원했다. 별도로 이관 전 코드에서 옛 방식의 조건을 맞춘 시험용 저장 여덟 개를 만들었다. 양쪽에서 선택 21개를 모두 눌러 효과와 다음 주 미리보기를 대조했다. 그중 2억 원에서 분양 제안을 수락한 시험은 계약금 1억 2천만 원이 빠지고 다음 주 미리보기에 취소 장면이 떴다. 거절하면 잔액은 그대로였고 취소 장면도 없었다. 자연 진행 빈도를 뜻하지 않는다. 근거는 build/schedule731/batch22의 before, post, negative.final, review/impact.log, contract/impact.log, plays.log, cross.log, extra.log, rare6, checks.log다.
-- [ ] 다음은 지연의 분양 취소 전화 장면이다. 고시원, 원룸, 빌라, 아파트의 5언어 본문과 배경을 이관 전후로 각각 대조했다. 이사 뒤 배경은 달라지지만 15건 모두 고시원 천장을 올려다본다고 나온다. old-rooms와 rooms의 출력이 같다. 일정표 변경에는 글을 섞지 않았다. 이 장면의 주거와 말투를 확인한 뒤 현수의 이전 저장 경로로 이어간다.
+- [x] 이어서 지연의 분양 취소 전화 장면을 확인했다. 고시원, 원룸, 빌라, 아파트의 5언어 본문과 배경을 이관 전후로 각각 대조했다. 이사 뒤 배경은 달라지지만 15건 모두 고시원 천장을 올려다본다고 나온다. old-rooms와 rooms의 출력이 같다. 일정표 변경에는 글을 섞지 않았다. 이 장면의 주거와 말투를 확인한 뒤 현수의 이전 저장 경로로 이어간다.
 
 ### 12월 21일 · 지연의 분양 취소 전화
 
 - [x] [자산 이정표와 지연의 분양 제안](https://github.com/junheeleee/GangnamDream/actions/runs/50652105396) 원격 두 작업 통과. 240주 순서 비교도 실행됐다.
-- [~] 착수 — 만지는 파일: content/events/arc_events.json, content/events_en/arc_events.json, content/events_ja/arc_events.json, content/events_zh-CN/arc_events.json, content/events_zh-TW/arc_events.json, locale/jiyeon_speech.json, content/meta/full_game_localization.json, tools/exposed_state_consistency_audit.py, 필요한 경우 content/meta/exposed_event_state_contracts.json, content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md, docs/CODEX_QUEUE.md, docs/queue_archive/ORDER-731-TITLES.md, docs/WORK_LOG.md, CLAUDE.md. arc_opp_jiyeon_lose에서만 문자, 통화, 대답과 직후 행동을 맞춘다. 본문과 반말 원고를 이사 전후로 대조하고 기존 저장에서 두 선택의 효과와 기록을 확인한다. 일정과 손실 계산은 유지한다.
-- [~] 범위 추가 — 만지는 파일: content/meta/story_rules.json, scenes/StoryMode.gd, tools/StoryPresenceCheck.gd, 앞서 선언한 content/events/arc_events.json. 실제 선택 직후 민준의 대사에 ‘한지연 · 전화 너머’가 붙었다. 문자, 연결, 응답, 통화 종료에 맞춰 이름표와 통화 표시를 바꾼다. 처음부터 읽을 때와 선택지나 결과에서 이어 할 때 같은 화면인지 확인한다.
-- [~] 범위 추가 — 만지는 파일: tools/full_game_volume_baseline.json. 이름표와 통화 종료 시점을 등록해 story_rules.json의 파일 지문만 달라졌다. 60개월 관측치, 기존 지적 24건과 장면 순서 기준은 그대로 둔다.
+- [x] 착수 — 만지는 파일: content/events/arc_events.json, content/events_en/arc_events.json, content/events_ja/arc_events.json, content/events_zh-CN/arc_events.json, content/events_zh-TW/arc_events.json, locale/jiyeon_speech.json, content/meta/full_game_localization.json, tools/exposed_state_consistency_audit.py, 필요한 경우 content/meta/exposed_event_state_contracts.json, content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md, docs/CODEX_QUEUE.md, docs/queue_archive/ORDER-731-TITLES.md, docs/WORK_LOG.md, CLAUDE.md. arc_opp_jiyeon_lose에서만 문자, 통화, 대답과 직후 행동을 맞춘다. 본문과 반말 원고를 이사 전후로 대조하고 기존 저장에서 두 선택의 효과와 기록을 확인한다. 일정과 손실 계산은 유지한다.
+- [x] 범위 추가 — 만지는 파일: content/meta/story_rules.json, scenes/StoryMode.gd, tools/StoryPresenceCheck.gd, 앞서 선언한 content/events/arc_events.json. 실제 선택 직후 민준의 대사에 ‘한지연 · 전화 너머’가 붙었다. 문자, 연결, 응답, 통화 종료에 맞춰 이름표와 통화 표시를 바꾼다. 처음부터 읽을 때와 선택지나 결과에서 이어 할 때 같은 화면인지 확인한다.
+- [x] 범위 추가 — 만지는 파일: tools/full_game_volume_baseline.json. 이름표와 통화 종료 시점을 등록해 story_rules.json의 파일 지문만 달라졌다. 60개월 관측치, 기존 지적 24건과 장면 순서 기준은 그대로 둔다.
+- [x] 민준이 문자 마지막 줄을 잘못 읽었나 싶어 휴대폰을 귀에서 떼는 순간을 넣었다. 지연을 탓하지 않으면 음소거를 풀고 그 돈을 다시 모으려면 얼마나 걸릴지 묻는다. 믿은 걸 후회하면 통화를 끊고 다시 걸려 온 전화를 받지 않는다. 고시원에 산다고 단정하던 일곱 원고에서 검사 실패를 먼저 재현했다. 현재 집을 쓰는 사건 291개 중 수정 뒤 고시원 언급을 찾은 15개에는 옛집 회상, 현수의 방, 고시원 거주 조건이 있는 부모 방문 등이 있다.
+- [x] 본문·선택·결과 다섯 항목의 일본어와 간체·번체 원장 15건만 수락했다. 한일 반말 10건도 대조했다. 이전 12판에서 이 장면에 도달한 판은 없었다. 아래 45주 실험은 조건을 맞춘 진단 저장에서 시작했다. 46주 두 대답 뒤 각각 24주를 미리 봤을 때 같은 제안이나 결과가 다시 잡히지 않았다. 57주 비용 정산은 거절하면 예약되지 않았다. 취소 뒤에도 이 정산이 잡히므로 후속 문구와 비용 근거는 별도로 살핀다.
+
+~~~
+도달 경로      : PRODUCED [0,200000000.0,80000000.0,"arc_opp_jiyeon_lose",[{"event_id":"callback_jiyeon_took_deal_consequence","trigger_turn":57}],true]
+생산자 ↔ 독자   : content/events/arc_events.json:1821 ↔ content/meta/story_schedule.json:198
+바꾸는 상태     : W46 0 (80000000,54,40) → (80000000,36,43) / 1 (80000000,54,40) → (80000000,27,25)
+포기 시 잃는 것 : arc_opp_jiyeon_lose W46 / callback_jiyeon_took_deal_consequence W57
+서사 위치       : W45.arc_opp_jiyeon_bunyang → W46.arc_opp_jiyeon_lose
+장면 계층       : T2
+닫는 것         : arc_opp_jiyeon_result_seen
+~~~
+
+- [x] 1cdadc1a6 문장 영향 검사 97개 통과. f7e222cf4 연출 포함 135개 중 원본 지문 1건을 0dd01925a에서 갱신하고 관련 5개가 통과했다. 수동 저장과 대화 기록, 체험판 패드·키보드 진행도 포함한다. 1280×800에서 5개 언어 6경로를 촬영했다. 본문·통화·결과 60개 화면의 이름표와 통화 표시를 대조했다. 별도로 5개 언어 × 두 말투 × 두 선택 × 처음부터 읽기와 선택지에서 이어 하기의 300개 화면 상태를 대조했다. 변경 전후의 잔액·인물·체력·멘탈·다음 장면은 같은 조건의 20건에서 일치했다. 근거는 build/schedule731/batch23의 red2, v2, chain, final-polite, final-close, final-cases, screen, display, timing, proof.log, review/impact.log, dialog/impact.log, refresh-audit.log다.
+- [ ] 원격 검사 뒤 35~50주 현수의 진로 변경과 73주 이후 재회를 옮긴다. 옛 저장에서 시험 결과가 아직 밀려 있을 때 진로 변경이 앞서지 않아야 한다.
