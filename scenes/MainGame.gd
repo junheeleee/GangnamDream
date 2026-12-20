@@ -8841,8 +8841,8 @@ func _next_arc_id(
 		var before_recruitment_id := STORY_SCHEDULER.pick("before_recruitment", t, f)
 		if not before_recruitment_id.is_empty():
 			return before_recruitment_id
-		var recruitment := HANBIT.scheduled_event(t, f)
-		if not recruitment.is_empty() and not f.get(HANBIT.RECEIPT[recruitment], false):
+		var recruitment := STORY_SCHEDULER.pick("hanbit_recruitment", t, f)
+		if not recruitment.is_empty():
 			return recruitment
 		# Read evidence lazily here. V2 may repair a missing receipt later in this turn.
 		var exam_id := STORY_SCHEDULER.pick("exam_calendar", t, f, {"hyunsu_receipt": _core_loop_v2_hyunsu_result_evidence})

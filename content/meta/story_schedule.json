@@ -5,6 +5,14 @@
       {"id":"arc_job_first_rejection","weeks":[7,7],"priority":10,"when":{"present":["hanbit_fieldwork"],"none":["arc_job_rejection_seen"],"job":""}},
       {"id":"arc_rescue_job","weeks":[10,10],"priority":20,"when":{"present":["hanbit_fieldwork"],"none":["arc_rescue_job_seen","startup_intent","creator_started"],"job":""}}
     ],
+    "hanbit_recruitment": [
+      {"id":"v2_hanbit_interview","weeks":[5,5],"priority":10,"when":{"full_run":true,"hanbit":{"legacy":true}}},
+      {"id":"v2_hanbit_offer_message","weeks":[17,17],"priority":20,"when":{"full_run":true,"hanbit":{"legacy":true}}},
+      {"id":"v2_hanbit_interview","weeks":[18,18],"priority":30,"when":{"full_run":true,"hanbit":{"submitted":13,"practiced":17}}},
+      {"id":"v2_hanbit_offer_message","weeks":[25,25],"priority":40,"when":{"full_run":true,"hanbit":{"interviewed":18}}},
+      {"id":"v2_hanbit_interview","weeks":[38,38],"priority":50,"when":{"full_run":true,"hanbit":{"submitted":29,"practiced":33}}},
+      {"id":"v2_hanbit_offer_message","weeks":[41,41],"priority":60,"when":{"full_run":true,"hanbit":{"interviewed":38}}}
+    ],
     "exam_calendar": [
       {"id":"hyunsu_exam_day","weeks":[26,28],"priority":10,"when":{"full_run":true,"all":["arc_hyunsu_night_seen"],"none":["hyunsu_exam_day_seen"]}},
       {"id":"hyunsu_result_pass","weeks":[26,29],"priority":20,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen","hyunsu_encouraged"],"none":["hyunsu_passed","hyunsu_failed"]}},

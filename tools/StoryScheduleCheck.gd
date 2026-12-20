@@ -40,6 +40,7 @@ func _ready() -> void:
 	_check_first_year_choices()
 	_check_first_line()
 	_check_race_return()
+	_check_hanbit_recruitment()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -993,3 +994,66 @@ func _check_race_return() -> void:
 	reads.clear()
 	GameState.event_log = []
 	_expect(SCHEDULE.pick(SLOT, 46, flags), "", "closed visit without a first encounter")
+
+
+func _check_hanbit_recruitment() -> void:
+	const SLOT := "hanbit_recruitment"
+	const INTERVIEW := HANBIT.INTERVIEW
+	const OFFER := HANBIT.OFFER
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	var flags := {HANBIT.RECEIPT[HANBIT.APPLICATION]: true}
+	GameState.flags = flags
+	GameState.current_job = {"id": "job_03"}
+	_expect(SCHEDULE.pick(SLOT, 5, flags), "", "story director needs a full run")
+	_expect(HANBIT.scheduled_event(5, flags), INTERVIEW, "demo retains legacy appointment")
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
+	_expect(SCHEDULE.pick(SLOT, 17, flags), "", "legacy applicant has not interviewed")
+	_expect(SCHEDULE.pick(SLOT, 5, flags), INTERVIEW, "legacy applicant keeps the original date")
+	HANBIT.completed(INTERVIEW, 5, flags, 1)
+	_expect(SCHEDULE.pick(SLOT, 5, flags), "", "suppress completed interview")
+	_expect(HANBIT.scheduled_event(5, flags), INTERVIEW, "raw date survives a read receipt")
+	_expect(SCHEDULE.pick(SLOT, 17, flags), OFFER, "legacy reply")
+	HANBIT.completed(OFFER, 17, flags, 1)
+	_expect(SCHEDULE.pick(SLOT, 17, flags), "", "suppress completed legacy reply")
+	flags[HANBIT.PREP] = {}
+	flags.erase(HANBIT.RECEIPT[OFFER])
+	_expect(SCHEDULE.pick(SLOT, 17, flags), "", "empty preparation still selects the new calendar")
+	GameState.current_job = {}
+	for dates in [[13, 17, 18, 25], [29, 33, 38, 41]]:
+		var meeting: int = dates[2]
+		var reply: int = dates[3]
+		var work := {"submitted": dates[0]}
+		flags = {HANBIT.PREP: work, FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL}}
+		GameState.flags = flags
+		_expect(HANBIT.opportunity(dates[1], flags), "practice", "application unlocks practice")
+		_expect(SCHEDULE.pick(SLOT, meeting, flags), "", "missing practice")
+		work.practiced = str(dates[1])
+		_expect(SCHEDULE.pick(SLOT, meeting, flags), "", "text is not a saved week")
+		work.practiced = float(dates[1])
+		for week in range(1, 49):
+			_expect(SCHEDULE.select(rows, week, flags), INTERVIEW if week == meeting else "", "scheduled interview %d" % week)
+		for job in ["job_01", "job_02", "job_03"]:
+			GameState.current_job = {"id": job}
+			_expect(SCHEDULE.pick(SLOT, meeting, flags), "" if job == "job_03" else INTERVIEW, "applicant " + job)
+		GameState.current_job = {}
+		flags.startup_founded = true
+		_expect(SCHEDULE.pick(SLOT, meeting, flags), "", "founder does not interview")
+		flags.erase("startup_founded")
+		HANBIT.completed(INTERVIEW, meeting, flags, 0)
+		_expect(SCHEDULE.pick(SLOT, meeting, flags), "", "interview receipt")
+		for week in range(1, 49):
+			_expect(SCHEDULE.select(rows, week, flags), OFFER if week == reply else "", "scheduled reply %d" % week)
+		var declined := flags.duplicate(true)
+		HANBIT.completed(OFFER, reply, declined, 1)
+		var refusal := [{"event_id": OFFER, "choice_index": 1}]
+		if HANBIT.allows_rescue(declined, {"read_receipts": {str(reply - 1): refusal}}) \
+				or not HANBIT.allows_rescue(declined, {"read_receipts": {str(reply): refusal}}):
+			errors.append("rescue requires refusal on week %d" % reply)
+		GameState.current_job = {"id": "job_03"}
+		_expect(SCHEDULE.pick(SLOT, reply, flags), "", "already employed")
+		HANBIT.completed(OFFER, reply, flags, 0)
+		if work.get("started", 0) != reply or not flags.get(HANBIT.RECEIPT[OFFER], false):
+			errors.append("acceptance after job change lost the start date")
+		GameState.current_job = {}
+		_expect(SCHEDULE.pick(SLOT, reply, flags), "", "accepted offer is not repeated")

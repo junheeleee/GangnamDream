@@ -32,9 +32,9 @@ VISUAL_PATH = ROOT / "assets" / "event_visual_contracts.json"
 AUDIO_PATH = ROOT / "assets" / "scene_audio_manifest.json"
 EVENT_EN_DIR = ROOT / "content" / "events_en"
 
-# Include the room viewing previously dispatched via a YearOneFilm constant.
-EXPECTED_ROOT_COUNT = 417
-EXPECTED_EXPOSED_COUNT = 574
+# Includes the two existing appointments previously hidden behind HanbitRecruitment.
+EXPECTED_ROOT_COUNT = 419
+EXPECTED_EXPOSED_COUNT = 576
 ALLOWED_DOMAINS = {
     "employment",
     "housing",
@@ -75,6 +75,7 @@ DEFAULT_FIXED_LOCATION_CONTEXTS = {
     "arc_money_check_low": "chapter_one_canon",
     "arc_money_check_mid": "chapter_one_canon",
     "arc_temptation_01": "chapter_one_canon",
+    "v2_hanbit_offer_message": "chapter_one_canon",
     "hyunsu_result_pass": "hyunsu_residence",
     "hyunsu_pivot": "hyunsu_residence",
     "hyunsu_pass_news": "hyunsu_residence",

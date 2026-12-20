@@ -75,6 +75,14 @@ def scheduled_sections():
                 label += " · 퇴실 장면 뒤 누락된 첫날"
             if slot == "resignation":
                 label += " · 자발적 퇴사 직후"
+            if slot == "hanbit_recruitment":
+                hiring = row["when"]["hanbit"]
+                if hiring.get("legacy"):
+                    label += " · 이전 저장의 지원 기록" if row["id"] == "v2_hanbit_interview" else " · 이전 저장의 면접 기록"
+                elif "submitted" in hiring:
+                    label += f" · {hiring['submitted']}주 지원, {hiring['practiced']}주 면접 연습"
+                else:
+                    label += f" · {hiring['interviewed']}주 면접 완료"
             if "hanbit_fieldwork" in row["when"].get("present", []):
                 label += " 한빛 준비"
             if slot in ("specialization", "specialization_outcomes"):

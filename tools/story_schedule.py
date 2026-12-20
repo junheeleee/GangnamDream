@@ -51,7 +51,7 @@ def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "first_line", "closed_visit", "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
-        "meta", "first_meeting", "after_meeting", "hanbit_requires", "meeting_receipt", "unless_read",
+        "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read",
         "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "from_week",
         "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
@@ -224,6 +224,43 @@ def _routing_source(main):
     return head + "\n" + graph + "\n" + tail
 
 
+def validate_hanbit(rows):
+    """Both the story picker and the demo appointment lookup must yield a single date."""
+    interview, offer = "v2_hanbit_interview", "v2_hanbit_offer_message"
+    legacy, interviews, replies = {}, {}, {}
+    weeks = set()
+    for row in rows:
+        event = row["id"]
+        first, last = row["weeks"]
+        when = row["when"]
+        where = f"hanbit_recruitment/{event} W{first}"
+        require(first == last and first not in weeks and event in (interview, offer)
+                and set(when) == {"full_run", "hanbit"} and when["full_run"] is True
+                and "prefer" not in row, where + " unique appointment")
+        weeks.add(first)
+        rule = when["hanbit"]
+        require(isinstance(rule, dict), where)
+        if "legacy" in rule:
+            require(set(rule) == {"legacy"} and rule["legacy"] is True and event not in legacy,
+                    where + " legacy appointment")
+            legacy[event] = first
+            continue
+        require(all(type(value) is int and 1 <= value < first for value in rule.values()), where + " prior weeks")
+        if event == interview:
+            require(set(rule) == {"submitted", "practiced"} and rule["submitted"] < rule["practiced"],
+                    where + " application and practice")
+            interviews[first] = rule["submitted"]
+        else:
+            require(set(rule) == {"interviewed"} and rule["interviewed"] not in replies, where + " interview")
+            replies[rule["interviewed"]] = first
+    require(set(legacy) == {interview, offer} and 1 < legacy[interview] < legacy[offer], "legacy hiring order")
+    require(interviews and interviews.keys() == replies.keys(), "each interview must have its own reply")
+    previous = 1
+    for week in sorted(interviews):
+        require(previous < interviews[week], "overlapping application rounds")
+        previous = replies[week]
+
+
 def validate(table, main):
     block = _routing_source(main)
     require(set(table) == {"schema_version", "slots"} and table["schema_version"] == 1,
@@ -235,6 +272,8 @@ def validate(table, main):
     require(tuple(slot for _, slot in calls if slot in BRIDGE_SLOTS) == BRIDGE_SLOTS,
             "bridge slot order")
     order = [slot for _, slot in calls]
+    require(order.index("before_recruitment") < order.index("hanbit_recruitment") < order.index("exam_calendar"),
+            "recruitment priority")
     require(order.index("exam_calendar") < order.index("jiyeon_promises")
             < order.index("first_year_reunion") < order.index("first_year_choices")
             < order.index("first_year_returns") < order.index("year_boundary")
@@ -321,6 +360,8 @@ def validate(table, main):
                     if any(field in condition for field in FILM_CHECKS):
                         require(row["when"].get("full_run") is True and condition.get("full_run", True),
                                 where + " requires a full run")
+                    if "hanbit" in condition:
+                        require(slot == "hanbit_recruitment" and condition is row["when"], where + " hiring gate")
                     if "week_after_choice" in condition:
                         require(row["when"].get("full_run") and condition is row["when"]
                                 and condition["week_after_choice"] != row["id"], where + " choice receipt")
@@ -353,6 +394,7 @@ def validate(table, main):
                                 where + " missing exam context")
                     if "unless_deferred" in condition:
                         require("fallback" not in row, where + " ambiguous pending target")
+    validate_hanbit(slots["hanbit_recruitment"])
     return slots
 
 

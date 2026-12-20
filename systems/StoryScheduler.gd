@@ -147,6 +147,9 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	if conditions.has("full_run") and FLOW.is_full_run() != conditions.full_run:
 		return false
+	if conditions.has("hanbit"):
+		if flags.get(HANBIT.RECEIPT[facts.event_id], false) or not HANBIT.qualifies(facts.event_id, conditions.hanbit, flags):
+			return false
 	if conditions.has("first_line"):
 		if not facts.has("first_line"):
 			facts.first_line = FLOW.year_one_first_line_outcome()
