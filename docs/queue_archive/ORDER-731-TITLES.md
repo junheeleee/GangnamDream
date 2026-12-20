@@ -1197,3 +1197,8 @@
 - [x] 기준 `3f99ca73a`와 12경로 2,880주를 대조했다. 2,834장면·2,774선택의 순서와 중복, 엔딩이 모두 같았다. 직장 12판·투자 2판·도박 2판·창업 1판·다은 7판·지연 1판, 아버지 생존 8판·별세 4판을 확인했다. 12판은 모두 18주 면접과 25주 제안을 거쳤고, 11판은 수락하고 1판은 거절했다. 직전 이관본과 두 선택의 효과·채용 기록·최종 및 최고 자산도 같았다. 재지원과 이전 일정은 별도 조건 시험으로 확인했다. 이관 전 저장 59개와 새로 확보한 6개를 복원하고 새 6개에서 선택 12개 뒤의 36장면을 비교했다. 근거는 `build/schedule731/batch19`의 `before`, `post`, `repaired`, `negative.log`, `review/impact.log`, `plays.log`, `cross`, `metrics`, `extra.log`, `forks.log`다.
 - [ ] 원본의 채용 문자 연출은 고시원 방과 복도 소리로 고정돼 있다. 12판에서는 모두 원룸을 보러 가기 전에 답장이 왔다. 이사 후 41주에 제안이 오는 경우의 화면과 소리는 별도로 확인해야 한다. 이번 이관에서는 원본 연출을 유지했다.
 - [~] 원격 CI가 통과하면 50~57주 재혁과의 재회, 58~80주 지연과의 첫 만남과 정류장 장면을 확인한다. 12판에서 재혁과의 재회는 50주에 12회, 사진 답장은 55주에 9회였다. 57주 사무실 방문은 한 번도 나오지 않아 별도 조건 시험이 필요하다.
+
+### 12월 20일 · 재혁의 초대와 지연의 첫 만남
+
+- [x] [한빛유통 채용 일정](https://github.com/junheeleee/GangnamDream/actions/runs/50614439556) 원격 검사 두 작업을 통과했다. 이관 전 6e235897d에서 39,168건의 판정과 선택 직전 저장 13개를 확보했다. 12판에 없던 57주 사무실 방문은 55주에 사진을 보내고 57주 초대에서 재혁을 직접 선택해 열었다.
+- [~] 착수 — 만지는 파일: content/meta/{story_schedule,exposed_event_state_contracts}.json, scenes/MainGame.gd, systems/{StoryScheduler,YearOneFilm}.gd, tools/{story_schedule.py,StoryScheduleCheck.gd,ChapterStoryCheck.gd,event_graph.py,event_director_audit.py,exposed_state_consistency_audit.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 50~57주 재혁과 재회한 뒤 사진을 주고받고 사무실에 가는 경로와 58~80주 지연을 처음 만나고 정류장에서 다시 만나는 경로, 뒤늦게 만나는 경우와 옛 저장의 일정을 함께 옮긴다. 12경로 240주와 저장 78개를 비교한다.
