@@ -1265,3 +1265,8 @@
 - [x] `loss_s01`의 첫 실행은 82주를 마치고 83주를 열 때 Godot 4.6.2의 `AudioDriverDummy`와 `AudioServer::_mix_step`에서 신호 11로 종료됐다. 직전 기록과 중단 전 450건이 같았다. 처음 실행한 기록은 보존하고 같은 커밋·시드·정책으로 이 경로만 새 게임부터 다시 시작해 240주를 마쳤다. 엔진 종료 원인은 미확정이다. 근거는 build/schedule731/batch24의 before, after, negative.log, review/impact.log, plays, prefix.log, complete, verified.log, cross.log, extra.log, captures, prose0, prose1, choices, con0, con1이다.
 - [ ] 별도 확인. 45주 지연의 분양 제안에서 46주 결과와 57주 정산서까지 주차를 지정해 성공·취소와 각 두 답변을 조합했다. 8건 모두 46주와 57주에 추가 차감은 없었다. 취소 뒤에도 잔금을 낼 계약이 있는 듯 정산서를 설명하는 부분은 다섯 언어에서 따로 검토한다. 이번에는 결제와 문구를 바꾸지 않았다.
 - [ ] 원격 검사 뒤 재혁의 50주 후일담과 보증 부탁 순서를 살핀다. 60주부터 열리는 경우와 5년 차에 따로 예약해 209주까지 미루는 경우를 구분한다.
+
+### 12월 21일 · 재혁의 후일담과 보증 부탁
+
+- [x] [현수의 진로 변경과 재회](https://github.com/junheeleee/GangnamDream/actions/runs/50675955147) 원격 전체 검사와 12경로 240주 대조 통과.
+- [~] 착수 — 만지는 파일: content/meta/story_schedule.json, scenes/MainGame.gd, systems/StoryScheduler.gd, tools/{story_schedule.py,StoryScheduleCheck.gd,arc_flow_sim.py,chapter5_causal_route_audit.py,event_graph.py,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md, docs/history/WORK_LOG_2026-12-12_day.md와 이 기록. 재혁의 후일담과 한 번뿐인 보증 부탁을 옮긴다. 50주와 60주 시작, 예약이 있을 때의 순서, 5년 차 209~212주에 진행되는 보증과 중복되지 않는지 이전 실행과 비교한다. 기준은 3f99ca73a로 유지하고 장면 문구와 효과를 건드리지 않는다.
