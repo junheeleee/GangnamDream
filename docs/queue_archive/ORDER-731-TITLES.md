@@ -1185,3 +1185,8 @@
 - [x] 일정표 34묶음 103행 93장면. `_next_arc_id` 1,020줄에서 1,017줄. 기존 판정과 29,952건이 일치했다. 미리보기 14,976건, 확인 주차와 실제 주차가 다른 경우 24,000건을 포함한다. 1년 차 경마장 재방문 조건을 만족한 704건 중 640건에서 실제 우선순위에 따라 해당 장면을 골랐다. 별도 규칙 대조 987,136건, 변조 114건과 영향 검사 123개 통과.
 - [x] 기준 `3f99ca73a`와 비교한 12경로 2,880주에서 장면 2,834건과 선택 2,774건의 순서·중복, 엔딩이 모두 같았다. 직장 12판·투자 2판·도박 2판·창업 1판·다은 7판·지연 1판, 아버지 생존 8판·별세 4판을 확인했다. 47주 회상은 처음부터 거절 5판, 반환 동의 1판, 반환 거절 6판이었다. 이 12판에서 3번 말은 75주에만 3판 나왔다. 기존 저장 53개와 이관 전 저장 6개를 복원했고 새로 확보한 6개에서 선택 13개와 후속 39장면도 일치했다. 근거는 `build/schedule731/batch18`의 `before`, `post`, `negative.log`, `plays.log`, `metrics`, `cross`, `extra.log`, `forks.log`, `review/impact.log`에 있다.
 - [~] 원격 CI가 통과하면 한빛유통 채용 일정을 확인한다. 첫 면접과 결과는 12판 모두 18주와 25주였다. 다시 지원했을 때의 38·41주와 옛 저장의 5·17주는 따로 확인한다.
+
+### 12월 20일 · 한빛유통 채용 일정
+
+- [x] [첫해 제안과 경마장 재방문](https://github.com/junheeleee/GangnamDream/actions/runs/50600236928) 원격 검사 두 작업을 통과했다. 이관 전 a90dc4c68에서 채용 일정 38,016건의 판정과 18주 면접·25주 제안 직전 저장 6개, 각 선택 뒤 장면을 확보했다.
+- [~] 착수 — 만지는 파일: content/meta/{story_schedule,exposed_event_state_contracts}.json, scenes/MainGame.gd, systems/{StoryScheduler,HanbitRecruitment}.gd, tools/{story_schedule.py,StoryScheduleCheck.gd,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 예전 저장의 5·17주, 첫 지원 18·25주, 재지원 38·41주를 구분한다. 지원·연습 이력, 응답 뒤 직업 변경과 거절 시 구제 경로를 대조한다. 12경로 240주와 저장 65개를 비교한다.
