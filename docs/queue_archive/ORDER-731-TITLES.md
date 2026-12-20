@@ -1208,3 +1208,8 @@
 - [x] 일정표 38묶음 120행 99장면. `_next_arc_id` 1,017줄에서 1,011줄. 전용 함수에 가려졌던 재혁의 사진 답장 한 장면을 노출 검사에 추가했다. 이관 전후 39,168건의 판정이 일치했다. 미리보기 19,584건, 확인 주차와 실제 주차가 다른 경우 32,064건을 포함한다. 이전 방식 1,928건과 변조 66건, 영향 검사 121개를 통과했다.
 - [x] `3f99ca73a`와 12경로 2,880주를 비교했다. 2,834장면·2,774선택의 순서와 중복, 엔딩이 모두 같았다. 직장 12판·투자 2판·도박 2판·창업 1판·다은 7판·지연 1판, 아버지 생존 8판·별세 4판이다. 직전 이관본과 관련 선택 및 결과 194건, 인물 기록과 최종·최고 자산도 같았다. 기존 저장 65개와 이관 전 새 저장 13개를 복원하고, 새 저장 13개에서 30개 선택 뒤의 90장면을 비교했다. 근거는 `build/schedule731/batch20`의 `before`, `post`, `office.log`, `negative.log`, `review/impact.log`, `plays.log`, `cross`, `metrics`, `extra.log`, `forks.log`다.
 - [x] 한빛 재지원은 별도로 새 게임에서 13주 지원을 건너뛰고 29주에 지원했다. 33주에 면접을 연습하고 원룸으로 이사한 뒤 38주에 면접을 봤다. 41주 문자 장면에 고시원 방과 복도 소리가 지정되는 문제를 확인했다(`moved-hero/run.log`). 원격 CI 통과 후 집에 맞게 표시하고 같은 선택으로 재검사한다.
+
+### 12/20 · 이사 뒤 한빛 채용 문자
+
+- [x] [재혁과 지연의 만남 일정](https://github.com/junheeleee/GangnamDream/actions/runs/50625181178) 원격 검사 두 작업 통과. 54f62b72c에서 13주에 지원을 미루고 29주에 지원했다. 33주에 이사해도, 고시원에 남아도 41주에 같은 고시원과 복도 소리가 나왔다. 수정 전 두 저장과 25주 첫 지원 저장에서 한국어·영어로 두 답을 각각 선택해 뒤의 세 장면을 기록했다.
+- [~] 착수 — 만지는 파일: content/events/core_loop_v2_events.json의 v2_hanbit_offer_message 배경, content/meta/{story_rules,exposed_event_state_contracts}.json, assets/{event_visual_contracts,scene_audio_manifest}.json, autoloads/BGMPlayer.gd, tools/{fixtures/demo_event_facts.json,exposed_state_consistency_audit.py,scene_audio_contract_check.py,full_run_audio_audit.py,HanbitCalendarReplay.gd,run_hanbit_calendar.py,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 본문·선택·지급액은 유지한다. 이전 저장과 새 게임에서 한빛 채용 문자가 실제 사는 집에서 열리고, 알림과 회신 뒤에도 집이 맞는지 확인한다.
