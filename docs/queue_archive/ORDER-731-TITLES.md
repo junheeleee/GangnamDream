@@ -1157,3 +1157,9 @@
 
 - [x] [첫해 연락과 방 보기](https://github.com/junheeleee/GangnamDream/actions/runs/50557394658), [PR #121 병합 후](https://github.com/junheeleee/GangnamDream/actions/runs/50571136718) 모두 통과했다. 이관 전 66주와 67주에 세 경로로 만든 저장 6개에서 18개 선택과 후속 장면 54개를 기록했다.
 - [~] 착수 — 만지는 파일: content/meta/story_schedule.json, scenes/MainGame.gd, systems/{StoryScheduler,YearOneFilm}.gd, tools/{story_schedule.py,StoryScheduleCheck.gd,event_director_audit.py,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md, docs/history/WORK_LOG_2026-12-10_day.md와 이 기록. 첫 연락 시기, 약속을 미룬 경우, 주차별 기록이 없는 저장, 35주 우선순위를 확인한다. 12경로 240주와 기존 저장 38개도 다시 대조한다.
+
+- [x] `c9b3687a1`. 첫 연락은 20~34주 또는 66~67주에 열린다. 약속은 두 번째 만남에서 실제로 대답한 다음 주다. 저녁을 사겠다고 하면 본문이 달라지고, 다른 대답을 해도 약속은 열린다. 이미 읽었거나 거절한 초대는 다시 띄우지 않는다. 35주에는 앞서 한 약속을 먼저 확인한다. 주차별 기록이 있으면 우선하고, 없으면 과거 대화 기록을 읽는다. 날짜가 없는 저장에 임의로 약속을 만들지 않는다.
+- [x] 일정표 32묶음 93행 87장면. `_next_arc_id` 1,021줄에서 1,020줄. 두 장면의 시기와 순서를 3행으로 옮겼다. 이관 전후 판정 21,504건이 일치했다. 미리보기 10,752건, 확인 주차와 현재 주차가 다른 경우 15,744건을 포함한다. 별도로 30,848건의 조건과 80개 변조 사례를 검사했다. 기존 시작 장면 및 초대 목록, 이전 방식의 모의 진행 결과가 모두 같다. 관련 검사 120개 통과.
+- [x] 12경로 2,880주에서 장면 2,834회, 선택 2,774회, 빈 주, 중복과 순서, 엔딩이 이관 전 기준과 같다. 12판 모두 66주에 지연과 다시 만나고 67주에 약속 장면을 보았다. 67주 첫 답을 고른 4판에서 71주에 후속 장면이 열렸다. 기존 저장 38개와 이관 전 3판에서 66·67주에 저장한 6개를 복구했다. 각 저장에서 답을 3개씩 골라 후속 장면 54개를 비교했다. 두 주의 선택 조합 9개를 모두 확인했다.
+- [x] 최초 검사 중 `founder_s01`은 144주 직후 Godot 4.6.2의 `AudioDriverDummy`와 `AudioServer::_mix_step` 호출 중 신호 11로 멈췄다. 중단 전 주차·진입·선택 476건까지 차이가 없었다. 동일 커밋과 시드, 정책으로 새 게임부터 해당 경로를 다시 실행해 240주 다은 엔딩까지 일치했다. 원인은 미확정이다. 중단 로그는 `build/schedule731/batch16/plays/founder_s01`, 재실행은 `retry`, 12개 완주 기록의 출처와 검증 결과는 `qualified/{sources.json,verify.log,cross}`에 있다. 비교 기준은 그대로다. 나머지 근거는 같은 폴더의 `before`, `post`, `negative.log`, `extra.log`, `forks.log`, `review/impact.log`에 있다.
+- [~] 다음은 원격 CI 통과 뒤 첫 만남 기록으로 열리는 현수·다은·지연의 재회 순서를 확인한다. 여러 인물의 기록이 같은 주에 있거나 기록이 없는 옛 저장에서 순서가 달라지지 않아야 한다.
