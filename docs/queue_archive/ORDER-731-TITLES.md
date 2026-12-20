@@ -1255,3 +1255,8 @@
 
 - [x] 1cdadc1a6 문장 영향 검사 97개 통과. f7e222cf4 연출 포함 135개 중 원본 지문 1건을 0dd01925a에서 갱신하고 관련 5개가 통과했다. 수동 저장과 대화 기록, 체험판 패드·키보드 진행도 포함한다. 1280×800에서 5개 언어 6경로를 촬영했다. 본문·통화·결과 60개 화면의 이름표와 통화 표시를 대조했다. 별도로 5개 언어 × 두 말투 × 두 선택 × 처음부터 읽기와 선택지에서 이어 하기의 300개 화면 상태를 대조했다. 변경 전후의 잔액·인물·체력·멘탈·다음 장면은 같은 조건의 20건에서 일치했다. 근거는 build/schedule731/batch23의 red2, v2, chain, final-polite, final-close, final-cases, screen, display, timing, proof.log, review/impact.log, dialog/impact.log, refresh-audit.log다.
 - [ ] 원격 검사 뒤 35~50주 현수의 진로 변경과 73주 이후 재회를 옮긴다. 옛 저장에서 시험 결과가 아직 밀려 있을 때 진로 변경이 앞서지 않아야 한다.
+
+### 12월 21일 · 현수의 진로 변경과 재회
+
+- [x] [지연의 분양 취소 전화](https://github.com/junheeleee/GangnamDream/actions/runs/50665076368) 전체 검사 통과. 일정 변경이 없어 240주 대조는 생략됐다.
+- [~] 착수 — 만지는 파일: content/meta/story_schedule.json, scenes/MainGame.gd, systems/StoryScheduler.gd, tools/{story_schedule.py,StoryScheduleCheck.gd,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 현수의 시험 결과 장면이 대기 중인 옛 저장과 이미 진로를 바꾼 뒤의 재회를 구분한다. 먼저 이전 판정과 선택 직전 저장을 확보한다. 12경로 240주와 옛 저장을 대조하며 장면 내용과 효과는 바꾸지 않는다.
