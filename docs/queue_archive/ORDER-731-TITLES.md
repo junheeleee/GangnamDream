@@ -1146,3 +1146,9 @@
 - [x] [경마장 단골과 상철 검사](https://github.com/junheeleee/GangnamDream/actions/runs/50545402306) 두 작업 통과. 12경로 240주 자동 비교에 16분 47초가 걸렸다.
 - [~] 착수 — 만지는 파일: content/meta/story_schedule.json, systems/StoryScheduler.gd, scenes/MainGame.gd, tools/{story_schedule.py,event_director_audit.py,event_graph.py,StoryScheduleCheck.gd,arc_flow_sim.py,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 35주 연락과 원룸 방문이 겹칠 때의 순서, 이사 자격과 공동주거, 주차별 선택 기록, 45주 초대가 없는 경우와 진행 중 저장을 대조한다.
 - [~] 확인 중 범위 추가. 도구가 상수로 열리던 원룸 방문을 일정표에서 처음 찾아 상태 검사 1개가 실패했다. 이전 목록에서 빠진 장면은 없고 새로 인식한 장면은 원룸 방문 하나다. content/meta/exposed_event_state_contracts.json과 tools/exposed_state_consistency_audit.py에 해당 장면의 주거·장소 분류와 검사 범위를 반영한다. 게임과 플레이 비교 기준은 유지한다.
+
+- [x] `6143abc95`. 이미 선택한 주는 건너뛴다. 35주에는 연락이 방 보기보다 먼저다. 25~43주에 고시원에서 원룸으로 옮길 여력이 생기면 방을 보러 간다. 함께 살거나 이미 방을 본 경우는 제외한다. 45주는 실제로 만날 사람이나 근무 제안이 있을 때만 약속을 고른다. 일정표 31묶음 90행, 서로 다른 장면 85개. `_next_arc_id`는 1,027줄에서 1,021줄로 줄었다.
+- [x] 이관 전후 30,720회 판정이 일치했다. 미리보기 15,360회, 실제 주차와 확인할 주차가 다른 14,976회, 공동주거 3,840회가 포함됐다. 연락과 약속 화면에서 고를 수 있는 항목도 비교했다. 별도 조건 15,424건과 변조 70건을 확인했다. 장면 연결 검사에서 기존 선택에 따라 열리는 13개를 유지했고 기존에 놓쳤던 원룸 방문도 직접 열리는 장면으로 인식한다.
+- [x] 12판 2,880주에서 장면 2,834회와 선택 2,774회, 빈 주와 결말이 기준과 같았다. 4판은 33주에 방을 보고 35주에 다은을 만났다. 나머지 8판은 35주에 연락하지 않았다. 45주에는 11판에서 근무 제안, 1판에서 약속을 모두 건너뛰는 장면을 보았다.
+- [x] 옛 저장 34개와 이관 전 `diligent_s01`, `people_s03`로 만든 4개를 복구했다. 추가 저장에서 선택지 11개를 하나씩 골라 다음 세 장면씩 33개를 대조했다. 처음 실패한 주거·장소 분류 검사와 관련 검사 9개를 다시 실행해 영향 검사 120개 모두 통과했다. 원룸 방문을 뺀 나머지 416개 시작 장면과 총 573개 장면은 이전 목록과 정확히 같았다. 근거는 `build/schedule731/batch15`의 `before`, `post`, `negative.log`, `cross`, `plays.log`, `old/slots`, `people/slots`, `extra.log`, `forks.log`, `green/impact.log`, `coverage/impact.log`에 있다.
+- [~] 원격 CI 통과 뒤 지연의 연락처를 이미 받은 저장과 두 번째 만남 다음 주 약속을 점검한다. 35주 연락과 겹칠 때, 거절한 뒤, 옛 저장에 대화 기록만 있을 때의 순서를 확인한다.
