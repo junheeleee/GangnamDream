@@ -1190,3 +1190,4 @@
 
 - [x] [첫해 제안과 경마장 재방문](https://github.com/junheeleee/GangnamDream/actions/runs/50600236928) 원격 검사 두 작업을 통과했다. 이관 전 a90dc4c68에서 채용 일정 38,016건의 판정과 18주 면접·25주 제안 직전 저장 6개, 각 선택 뒤 장면을 확보했다.
 - [~] 착수 — 만지는 파일: content/meta/{story_schedule,exposed_event_state_contracts}.json, scenes/MainGame.gd, systems/{StoryScheduler,HanbitRecruitment}.gd, tools/{story_schedule.py,StoryScheduleCheck.gd,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 예전 저장의 5·17주, 첫 지원 18·25주, 재지원 38·41주를 구분한다. 지원·연습 이력, 응답 뒤 직업 변경과 거절 시 구제 경로를 대조한다. 12경로 240주와 저장 65개를 비교한다.
+- [~] 검사 범위 추가 — tools/exposed_state_consistency_audit.py. 이관 전 검사기가 한빛 전용 함수에서 놓친 면접과 채용 문자만 일정표에 드러났다(진입점 417→419, 도달 장면 574→576). 새 장면을 만들거나 기존 검사를 풀지 않고 두 장면의 직업·장소와 원본 연출 계약을 함께 확인한다.
