@@ -168,7 +168,7 @@ next_arc_source = source_function_block("_next_arc_id")
 generic_finale_source = source_function_block("_generic_finale_arc_id")
 generic_router_index = next_arc_source.find("var generic_finale_id")
 chapter_card_index = next_arc_source.find(
-    'if f.get("prologue_done", false)')
+    'STORY_SCHEDULER.pick("year_boundary"')
 generic_countdown_index = generic_finale_source.find(
     'return "arc_final_countdown"')
 generic_final_week_index = generic_finale_source.find(
@@ -254,7 +254,11 @@ for ind, tx in merged:
     call = story_schedule.CALL.fullmatch(tx)
     if call:
         slot = call.group(2)
-        for event_id in story_schedule.targets(slots[slot]):
+        if slot == "year_boundary":
+            continue  # Handled once, before the deferred queue.
+        # Multiple windows for one encounter still represent one pick.
+        # legacy_pick evaluates all rows in the slot, including alternate dates.
+        for event_id in dict.fromkeys(story_schedule.targets(slots[slot])):
             triggers.append((event_id, [c for _, c in stack] + [(slot, event_id)]))
     if m_ret:
         conds = [c for _, c in stack]
@@ -986,15 +990,25 @@ PATH_B = dict(SPINE_COMMON, **{  # 비정석/진실/다은 함께/재혁 역공
 })
 
 
+def apply_spine_job(S):
+    # Both spines set their own tenure at each step. The store hire is a
+    # new appointment, not a migrated save with a missing start date.
+    if S.t == 6:
+        S.current_job = Job(id="job_01", title="staff", category="survival")
+        S.flags["job_started_turn"] = S.t
+    if S.t >= 6:
+        S.job_tenure = S.t - 5
+    if S.t == 10:
+        S.flags["has_received_paycheck"] = True
+
+
 def traj_A(S):
     t = S.t; S.age = 33 + (t - 1) // 48 if t > 0 else 33
     S.player_route = "직장형"
     if t == 1: S.items.add("artifact_father_call")
     if t in (2, 5, 8, 12, 20, 30, 45, 60): S.route_orthodox += 1
     if t in (4, 25, 55): S.route_unorthodox += 1
-    if t == 6: S.current_job = Job(id="job_01", title="staff", category="survival")
-    if t >= 6: S.job_tenure = t - 5
-    if t == 10: S.flags["has_received_paycheck"] = True
+    apply_spine_job(S)
     if t == 30: S.housing = "oneroom"
     for tt, v in [(1, 5e5), (9, 3e6), (15, 1.2e7), (30, 5e7), (45, 9e7), (70, 1.5e8),
                   (100, 4e8), (150, 1e9), (190, 2e9), (210, 2.6e9), (235, 3e9)]:
@@ -1017,9 +1031,7 @@ def traj_B(S):
     if t in (4, 8, 12, 18, 25, 33, 44, 55): S.route_unorthodox += 1
     if t in (20, 40): S.route_orthodox += 1
     S.intelligence = min(80, 50 + max(0, (t - 10)) // 4)
-    if t == 6: S.current_job = Job(id="job_01", title="staff", category="survival")
-    if t >= 6: S.job_tenure = t - 5
-    if t == 10: S.flags["has_received_paycheck"] = True
+    apply_spine_job(S)
     if t == 28: S.housing = "oneroom"
     for tt, v in [(1, 5e5), (9, 4e6), (15, 2e7), (30, 8e7), (45, 2e8), (70, 4e8),
                   (100, 8e8), (150, 1.5e9), (190, 2.3e9), (215, 2.7e9), (232, 3.1e9)]:
@@ -1154,11 +1166,9 @@ def story_graph_contract_event(S):
     t = S.t
     f = S.flags
     father_is_passed = father_death_is_monotonic(S)
-    if 25 <= t <= 240 \
-            and not S.uses_shared_home_presentation() \
-            and f.get("arc_goshiwon_goodbye_seen") \
-            and not f.get("arc_housing_new_life_seen"):
-        return "arc_housing_new_life"
+    recovered = story_schedule.legacy_pick(slots["first_night_recovery"], S)
+    if recovered:
+        return recovered
     if 193 <= t <= 208 \
             and f.get("arc_37_reckoning_seen") \
             and not f.get("arc_final_year_start_seen"):
@@ -1168,11 +1178,9 @@ def story_graph_contract_event(S):
             and not f.get("arc_37_reckoning_seen") \
             and not f.get("arc_final_year_start_seen"):
         return "arc_37_reckoning"
-    if t == 37 \
-            and f.get("arc_housing_new_life_seen") \
-            and S.housing != "gosiwon" \
-            and not f.get("arc_y1_new_room_first_month_seen"):
-        return "arc_y1_new_room_first_month"
+    first_month = story_schedule.legacy_pick(slots["first_month_home"], S)
+    if first_month:
+        return first_month
     if 49 <= t <= 52:
         if not f.get("arc_year_one_mark_seen") \
                 and not f.get("arc_34_money_attracts_seen"):
@@ -1399,23 +1407,13 @@ def run(spine, traj, cast_flag_hook, choice_indices):
         protected_story_graph_action = False
         protected_chapter_five_action = False
         protected_chapter_five_finale_action = False
-        # MainGame protects the exact Year 4 close and causal actions before
-        # the deferred queue. Model that priority instead of allowing an old
-        # callback to consume a commitment week.
-        chosen = ""
-        if t == 193 and S.age == 37 \
-                and not S.flags.get("chapter_37_seen"):
-            # _next_arc_id gives the chapter card priority over ready deferred
-            # roots. The W193 handoff must therefore happen inside the same
-            # StoryMode queue or reckoning slips to Week 194.
-            chosen = "chapter_card_37"
-        elif t in (48, 144, 192) \
-                and not S.flags.get(f"arc_year{t // 48}_close_seen"):
-            # Exact year closes sit above the deferred foreground queue in
-            # _next_arc_id. ORDER-143's M34 echo may become ready at W144,
-            # but it cannot replace the canonical boundary.
-            chosen = f"arc_year{t // 48}_close"
-        else:
+        # The two historical spine traces omit chapter cards except the W193
+        # handoff. Keep that projection separate from the full runtime runs.
+        boundaries = [row for row in slots["year_boundary"]
+                      if not row["id"].startswith("chapter_card_")
+                      or (t == 193 and row["id"] == "chapter_card_37")]
+        chosen = story_schedule.legacy_pick(boundaries, S)
+        if not chosen:
             chosen = chapter5_causal_event(S)
             protected_chapter_five_action = bool(chosen)
             if not chosen:

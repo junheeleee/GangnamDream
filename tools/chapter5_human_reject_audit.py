@@ -16,9 +16,11 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, Callable, Iterable
 
 import demo_localization_scope as demo_scope
+import story_schedule
 
 
 
@@ -814,6 +816,34 @@ def _raw_housing_name_errors(source: str) -> list[str]:
     return errors
 
 
+def _move_errors(slots: dict) -> list[str]:
+    goodbye, night = "arc_goshiwon_goodbye", "arc_housing_new_life"
+    for slot, target in (("move_out", goodbye), ("first_night_recovery", night)):
+        owners = [key for key, rows in slots.items()
+                  for event in story_schedule.targets(rows) if event == target]
+        if owners != [slot]:
+            return [f"expected one {slot} owner for {target}"]
+    for shared in (False, True):
+        for housing in ("gosiwon", "oneroom", "gangnam"):
+            for bits in range(4):
+                left, settled = bool(bits & 1), bool(bits & 2)
+                state = SimpleNamespace(
+                    housing=housing, money=500_000, uses_shared_home_presentation=lambda: shared,
+                    flags={goodbye + "_seen": left, night + "_seen": settled},
+                )
+                for week in (1, 24, 25, 193, 240, 241, 999):
+                    state.t = week
+                    leaving = not shared and housing != "gosiwon" and not (left or settled)
+                    recovering = not shared and left and not settled and 25 <= week <= 240
+                    for slot, expected in (("move_out", goodbye if leaving else ""),
+                                           ("first_night_recovery", night if recovering else "")):
+                        actual = story_schedule.legacy_pick(slots[slot], state)
+                        if actual != expected:
+                            return [f"{slot} W{week} {housing} shared={shared} flags={bits}: "
+                                    f"expected {expected!r}, got {actual!r}"]
+    return []
+
+
 def validate_housing_projection(model: AuditModel, errors: list[str]) -> None:
     source = model.game_state
     _require_tokens(
@@ -1102,61 +1132,21 @@ def validate_housing_projection(model: AuditModel, errors: list[str]) -> None:
                 f"MainGame raw month narration escaped shared-home gate: {token!r}"
             )
 
-    # Updating the raw contract after marriage must not replay either half of
-    # the old physical-move chain.  Check each return inside its complete if
-    # block so a nearby but unrelated shared-home token cannot satisfy this.
-    graph_router = _function_block(
-        model.main_game, "_story_graph_contract_event_id")
-    housing_closure = _gdscript_child_block(
-        graph_router, "if t >= 25 and t <= 240 \\")
-    _require_tokens(
-        "MainGame shared-home housing closure exclusion",
-        housing_closure,
-        (
-            "and not GameState.uses_shared_home_presentation()",
-            'f.get("arc_goshiwon_goodbye_seen", false)',
-            'not f.get("arc_housing_new_life_seen", false)',
-            'return "arc_housing_new_life"',
-        ),
-        errors,
-    )
-    closure_order = tuple(housing_closure.find(token) for token in (
-        "and not GameState.uses_shared_home_presentation()",
-        'f.get("arc_goshiwon_goodbye_seen", false)',
-        'not f.get("arc_housing_new_life_seen", false)',
-        'return "arc_housing_new_life"',
-    ))
-    if not all(index >= 0 for index in closure_order) \
-            or list(closure_order) != sorted(closure_order):
-        errors.append(
-            "arc_housing_new_life closure is not ordered behind the shared-home gate"
-        )
-
-    next_arc_router = _function_block(model.main_game, "_next_arc_id")
-    housing_ingress = _gdscript_child_block(
-        next_arc_router, 'if GameState.housing != "gosiwon" \\')
-    _require_tokens(
-        "MainGame shared-home goshiwon-goodbye exclusion",
-        housing_ingress,
-        (
-            "and not GameState.uses_shared_home_presentation()",
-            'not f.get("arc_goshiwon_goodbye_seen", false)',
-            'not f.get("arc_housing_new_life_seen", false)',
-            'return "arc_goshiwon_goodbye"',
-        ),
-        errors,
-    )
-    ingress_order = tuple(housing_ingress.find(token) for token in (
-        "and not GameState.uses_shared_home_presentation()",
-        'not f.get("arc_goshiwon_goodbye_seen", false)',
-        'not f.get("arc_housing_new_life_seen", false)',
-        'return "arc_goshiwon_goodbye"',
-    ))
-    if not all(index >= 0 for index in ingress_order) \
-            or list(ingress_order) != sorted(ingress_order):
-        errors.append(
-            "arc_goshiwon_goodbye ingress is not ordered behind the shared-home gate"
-        )
+    # Changing a lease after marriage must not start either half of a solo
+    # move. Exercise the live rows rather than searching for nearby flag names.
+    try:
+        slots = story_schedule.read(model.main_game)
+        errors.extend(_move_errors(slots))
+    except (ValueError, OSError) as exc:
+        errors.append("invalid move schedule: " + str(exc))
+    router = _function_block(model.main_game, "_next_arc_id")
+    if not (0 <= router.find("return post_demo_hyunsu_result")
+            < router.find('STORY_SCHEDULER.pick("move_out", t, f)')
+            < router.find("_deferred_foreground_event_id(")
+            < router.find("_property_ladder_event_id(")):
+        errors.append("move-out priority changed")
+    if 'return "arc_goshiwon_goodbye"' in model.main_game:
+        errors.append("old move-out route bypasses the shared-home gate")
 
     keepsake_gate = _function_block(model.main_game, "_housing_keepsake_event_id")
     _require_tokens(
@@ -2560,6 +2550,14 @@ def run_self_test() -> int:
     # This proves the current M54/W224/remote-offer contracts are sufficient
     # before showing that each observed failure is independently rejected.
     scene_fixture = _load_model()
+    moves = story_schedule.read(scene_fixture.main_game)
+    check(not _move_errors(moves), "valid moving day was rejected")
+    for slot, event in (("move_out", "arc_goshiwon_goodbye"),
+                        ("first_night_recovery", "arc_housing_new_life")):
+        changed = copy.deepcopy(moves)
+        row = next(item for item in changed[slot] if item["id"] == event)
+        del row["when"]["unless_shared_home"]
+        check(bool(_move_errors(changed)), f"{slot} accepted a married solo move")
 
     def scene_errors(candidate: AuditModel) -> list[str]:
         result: list[str] = []

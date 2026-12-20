@@ -51,6 +51,24 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	# Only the director reconciles old death receipts. Missing context never means alive.
 	if conditions.has("father_passed") and facts.context.get("father_passed") != conditions.father_passed:
 		return false
+	# A preview can cross a birthday. Live play respects the saved age even
+	# when the caller is resolving an overdue week.
+	if conditions.has("age"):
+		if not facts.has("age"):
+			facts.age = 33 + floori(float(facts.week - 1) / 48.0) \
+					if facts.context.get("preview_only", false) else GameState.age
+		if facts.age != conditions.age:
+			return false
+	# The raw contract can change while a couple still lives together.
+	# A missing first night in an old save needs only the earlier move receipt.
+	if conditions.has("housing") and GameState.housing != conditions.housing:
+		return false
+	if conditions.get("can_upgrade_housing", false) and not GameState.can_upgrade_housing():
+		return false
+	if conditions.has("exclude_housing") and GameState.housing == conditions.exclude_housing:
+		return false
+	if conditions.get("unless_shared_home", false) and GameState.uses_shared_home_presentation():
+		return false
 	# An empty fieldwork dictionary still means that the player opted in.
 	for key in conditions.get("present", []):
 		if not flags.has(key):
@@ -72,6 +90,10 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	if conditions.has("hanbit_requires") and FLOW.is_full_run():
 		if flags.get(HANBIT.RECEIPT[HANBIT.APPLICATION], false) and not flags.get(conditions.hanbit_requires, false):
 			return false
+	# A tenure cap always requires a real job, including the generic fallback.
+	if conditions.has("max_job_tenure"):
+		if GameState.current_job.is_empty() or GameState.job_tenure > conditions.max_job_tenure:
+			return false
 	if conditions.has("after_flag_week") and facts.week <= int(flags.get(conditions.after_flag_week, -1)):
 		return false
 	if conditions.has("from_week") and facts.week < conditions.from_week:
@@ -85,6 +107,21 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	if conditions.has("unless_completed") and V2.has_completed_bundle(conditions.unless_completed):
 		return false
 	if conditions.has("full_run") and FLOW.is_full_run() != conditions.full_run:
+		return false
+	# A preview checks the requested week. Looking up the invitations can
+	# initialize a missing cast record, so never do it on an occupied week.
+	if conditions.get("free_week", false) and FILM.week_has_choice(facts.week):
+		return false
+	if conditions.get("has_invitations", false) and FILM.options(facts.event_id).is_empty():
+		return false
+	# A full run records first encounters in the film even if older flags
+	# are missing. The shop receipt alone is not a first meeting.
+	if conditions.get("unread_introduction", false):
+		if not FILM.room_for_introduction(facts.week) or FILM.read(facts.event_id):
+			return false
+	if conditions.get("track_visited", false) and flags.get("horse_world", {}).get("roster", []).is_empty():
+		return false
+	if conditions.get("second_shop_visit", false) and not FILM.read(FILM.DAEUN):
 		return false
 	# Delayed follow-ups own their turn even if the recovery window is open.
 	if conditions.get("unless_deferred", false) and GameState.has_deferred_event(facts.event_id):
@@ -139,8 +176,6 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	if conditions.has("min_money") and GameState.money < conditions.min_money:
 		return false
 	if conditions.has("max_money") and GameState.money > conditions.max_money:
-		return false
-	if conditions.has("housing") and GameState.housing != conditions.housing:
 		return false
 	if conditions.has("min_assets") or conditions.has("assets_below"):
 		if not facts.has("assets"):

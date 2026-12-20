@@ -16,7 +16,9 @@ PAY_QUERY = ', {"paid_job": _has_pay_for_story}'
 LOSS_QUERY = ', {"unrealized_loss": _has_current_investment_loss}'
 WORK_QUERY = ', {"father_passed": father_is_passed, "story_rule": _story_event_prerequisites_met}'
 RULE_QUERY = ', {"story_rule": _story_event_prerequisites_met}'
+AGE_QUERY = ', {"preview_only": preview_only}'
 SLOT_CONTEXT = {
+    "year_boundary": AGE_QUERY,
     "specialization": RULE_QUERY, "specialization_outcomes": RULE_QUERY,
     "first_salary": PAY_QUERY, "first_loss": LOSS_QUERY,
     "work_and_assets": WORK_QUERY, "wealth_isolation": FATHER_CONTEXT,
@@ -28,6 +30,7 @@ CALL = re.compile(r'var (\w+) := STORY_SCHEDULER\.pick\("(\w+)", (?:t|GameState\
 META_FLAGS = frozenset(re.findall(r'data\["(\w+)"\] = true',
                                   (ROOT / "autoloads/MetaProgression.gd").read_text(encoding="utf-8")))
 KEYS = ("present", "all", "none")
+FILM_CHECKS = ("unread_introduction", "track_visited", "second_shop_visit", "free_week", "has_invitations")
 # Each bridge slot can consume a choice and then fall through to the next.
 BRIDGE_SLOTS = ("first_settlement", "thin_wall", "investment_guidance",
                 "first_salary", "office_routine", "night_routine")
@@ -45,12 +48,12 @@ def name(key):
 
 def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
-        *KEYS, "job", "min_money", "max_money", "relationship", "hanbit_rescue",
+        *KEYS, *FILM_CHECKS, "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit_requires",
-        "father_passed", "available_in_build",
+        "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "from_week",
-        "min_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
+        "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
         "min_investment_skill", "unrealized_loss", "story_rule",
         "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
     for field in ("after_flag_week", "unless_consumed", "unless_completed", "hanbit_requires"):
@@ -62,15 +65,18 @@ def validate_conditions(conditions, where, *, alternative=False):
             require(alternative and type(week) is int and 1 <= week <= 240, where + " " + field)
     if "from_week" in conditions and "through_week" in conditions:
         require(conditions["from_week"] <= conditions["through_week"], where + " week interval")
-    for field in ("min_job_tenure", "min_investment_skill"):
+    for field in ("min_job_tenure", "max_job_tenure", "min_investment_skill"):
         if field in conditions:
             require(type(conditions[field]) is int and conditions[field] >= 0, where + " " + field)
-    for field in ("paid_job", "standard_pay_window", "unrealized_loss", "story_rule"):
+    for field in (*FILM_CHECKS, "can_upgrade_housing", "paid_job", "standard_pay_window",
+                  "unrealized_loss", "story_rule", "unless_shared_home"):
         if field in conditions:
             require(conditions[field] is True, where + " " + field)
     if "exclude_job_category" in conditions:
         require(name(conditions["exclude_job_category"]), where + " job category")
-    if any(field in conditions for field in ("min_job_tenure", "exclude_job_category", "paid_job")):
+    if "max_job_tenure" in conditions:
+        require(conditions.get("min_job_tenure", 0) <= conditions["max_job_tenure"], where + " tenure")
+    if any(field in conditions for field in ("min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job")):
         require(conditions.get("job") != "", where + " incompatible job requirements")
     if "hyunsu_receipt" in conditions:
         require(type(conditions["hyunsu_receipt"]) is bool, where + " exam evidence")
@@ -90,8 +96,12 @@ def validate_conditions(conditions, where, *, alternative=False):
         require(type(conditions["father_passed"]) is bool, where + " father")
     if "available_in_build" in conditions:
         require(conditions["available_in_build"] is True, where + " build gate")
-    if "housing" in conditions:
-        require(name(conditions["housing"]), where + " housing")
+    if "age" in conditions:
+        require(type(conditions["age"]) is int and 33 <= conditions["age"] <= 37, where + " age")
+    for field in ("housing", "exclude_housing"):
+        if field in conditions:
+            require(name(conditions[field]), where + " " + field)
+    require(not {"housing", "exclude_housing"} <= conditions.keys(), where + " conflicting housing filters")
     require(type(conditions.get("full_run", False)) is bool, where + " full_run")
     require(conditions.get("tendency", "") in ("", "career", "invest", "found"),
             where + " tendency")
@@ -157,7 +167,34 @@ def validate_rule_window(row, where):
     require(row["weeks"] == [bounds["gte"], bounds["lte"]], where + " story rule window")
 
 
-def validate(table, block):
+def _routing_source(main):
+    """Inspect the recovery helper where the weekly director consumes its result."""
+    def body(method):
+        parts = main.split("func " + method + "(")
+        require(len(parts) == 2, "missing or duplicate " + method)
+        return parts[1].split("\nfunc ", 1)[0]
+
+    director = body("_next_arc_id")
+    graph = body("_story_graph_contract_event_id")
+    call = "var graph_contract_id := _story_graph_contract_event_id("
+    route = (call + "\n\t\tt, f, father_is_passed)\n"
+             "\tif not graph_contract_id.is_empty():\n\t\treturn graph_contract_id")
+    require(director.count("_story_graph_contract_event_id(") == 1 and route in director,
+            "unwired graph recovery")
+    head, tail = director.split(call)
+    # A reunion already earned takes precedence over an otherwise free week.
+    require(0 <= head.find("return reunion") < head.find('STORY_SCHEDULER.pick("first_year_choices"')
+            < head.find("FULL_STORY_FLOW.year_one_first_line_callback()"),
+            "first-year choices must follow the reunion and precede the first-line callback")
+    require('STORY_SCHEDULER.pick("year_boundary"' in head,
+            "chapter cards and last nights must precede recovery")
+    require('STORY_SCHEDULER.pick("first_month_home"' in graph,
+            "the first month belongs to the monthly story router")
+    return head + "\n" + graph + "\n" + tail
+
+
+def validate(table, main):
+    block = _routing_source(main)
     require(set(table) == {"schema_version", "slots"} and table["schema_version"] == 1,
             "schema")
     slots = table["slots"]
@@ -167,17 +204,31 @@ def validate(table, block):
     require(tuple(slot for _, slot in calls if slot in BRIDGE_SLOTS) == BRIDGE_SLOTS,
             "bridge slot order")
     order = [slot for _, slot in calls]
+    require(order.index("exam_calendar") < order.index("first_year_choices") < order.index("year_boundary")
+            < order.index("first_night_recovery") < order.index("first_month_home")
+            < order.index("move_out"), "year and moving-day priority")
+    require(order.index("father_calls") < order.index("visit_followups") < order.index("first_salary"),
+            "Gangnam visit recovery priority")
     require(order.index("first_salary") < order.index("first_loss") < order.index("office_routine"),
             "first loss must follow salary and precede office routine")
+    require(order.index("specialization") < order.index("first_shift")
+            < order.index("track_regular") < order.index("new_game_plus"),
+            "first shift priority")
+    require(order.index("wealth_isolation") < order.index("resignation") < order.index("specialization_outcomes"),
+            "resignation priority")
     for var, slot in calls:
         bridge = ""
         if slot in BRIDGE_SLOTS:
             bridge = (rf" and not _resolve_demo_narrative_bridge\(\n"
                       rf"\1\t\t{var}, t, preview_only, resolve_bridges\)")
+        # Only a live, selected resignation consumes the pending notice.
+        effect = ""
+        if slot == "resignation":
+            effect = r'\1\tif not preview_only:\n\1\t\tGameState\.flags\.erase\("just_quit_job"\)\n'
         context = re.escape(SLOT_CONTEXT.get(slot, ""))
         week = r"GameState\.turn" if slot == "specialization" else "t"
         pattern = (rf'(?m)^(\t+)var {var} := STORY_SCHEDULER\.pick\("{slot}", {week}, f{context}\)\n'
-                   rf'\1if not {var}\.is_empty\(\){bridge}:\n\1\treturn {var}$')
+                   rf'\1if not {var}\.is_empty\(\){bridge}:\n{effect}\1\treturn {var}$')
         require(re.search(pattern, block), slot + " must return the chosen event")
         priorities = set()
         require(isinstance(slots[slot], list) and slots[slot], slot)
@@ -199,6 +250,10 @@ def validate(table, block):
                 logic = STORY_RULES.get(row["id"], {}).get("logic", {})
                 if logic.get("prerequisites"):
                     require(row["when"].get("story_rule"), where + " missing ledger gate")
+            if slot == "first_year_choices":
+                require(row["when"].get("free_week"), where + " missing choice history")
+            if slot == "resignation":
+                require("just_quit_job" in row["when"].get("all", []), where + " missing pending notice")
             if slot == "father_calls":
                 require(row["when"].get("father_passed") is False, where + " living father")
             if slot == "new_game_plus":
@@ -209,6 +264,20 @@ def validate(table, block):
                 validate_conditions(row["prefer"], where)
             for guard in (row["when"], row.get("prefer", {})):
                 for condition in (guard, *guard.get("any_of", [])):
+                    if any(field in condition for field in FILM_CHECKS):
+                        require(row["when"].get("full_run") is True and condition.get("full_run", True),
+                                where + " requires a full run")
+                    if "can_upgrade_housing" in condition:
+                        require(row["when"].get("full_run") is True and row["when"].get("housing")
+                                and row["when"].get("unless_shared_home"), where + " housing context")
+                    if "has_invitations" in condition:
+                        require("fallback" not in row and condition is row["when"]
+                                and condition.get("free_week"), where + " unguarded invitation")
+                    if "unread_introduction" in condition:
+                        require("fallback" not in row and condition is row["when"],
+                                where + " ambiguous introduction")
+                    if "age" in condition:
+                        require(SLOT_CONTEXT.get(slot) == AGE_QUERY, where + " missing preview context")
                     if "father_passed" in condition:
                         require(SLOT_CONTEXT.get(slot) in (FATHER_CONTEXT, WORK_QUERY),
                                 where + " missing father context")
@@ -228,10 +297,10 @@ def validate(table, block):
     return slots
 
 
-def read():
-    main = (ROOT / "scenes/MainGame.gd").read_text(encoding="utf-8")
-    block = main.split("func _next_arc_id(", 1)[1].split("\nfunc ", 1)[0]
-    return validate(json.loads(TABLE.read_text(encoding="utf-8")), block)
+def read(main=None):
+    if main is None:
+        main = (ROOT / "scenes/MainGame.gd").read_text(encoding="utf-8")
+    return validate(json.loads(TABLE.read_text(encoding="utf-8")), main)
 
 
 def targets(rows):
@@ -250,6 +319,8 @@ def flag_reads():
                         for clause in rule_clauses(row["id"]):
                             if clause["path"].startswith("flags."):
                                 yield clause["path"][6:], f"story_rules.json [{slot}/{row['id']}]"
+                    if branch.get("track_visited"):
+                        yield "horse_world", f"story_schedule.json [{slot}/{row['id']}]"
                     for field in ("after_flag_week", "hanbit_requires"):
                         if field in branch:
                             yield branch[field], f"story_schedule.json [{slot}/{row['id']}]"
@@ -261,6 +332,9 @@ def flag_reads():
 def legacy_pick(rows, state, *, father_passed=None):
     """arc_flow_sim has no FullStoryFlow session, so Hanbit never blocks rescue."""
     def matches(c):
+        # The legacy simulation never enters a FullStoryFlow session.
+        if c.get("full_run", False):
+            return False
         # FullStoryFlow alone checks meeting dates, Hanbit applications and
         # prior shop visits. Legacy traces still require the affinity threshold.
         if "meta" in c and not getattr(state, "meta", {}).get(c["meta"]):
@@ -269,11 +343,19 @@ def legacy_pick(rows, state, *, father_passed=None):
             return False
         if c.get("available_in_build") and getattr(state, "demo_build", False):
             return False
+        if "age" in c and state.age != c["age"]:
+            return False
+        if "exclude_housing" in c and state.housing == c["exclude_housing"]:
+            return False
+        if c.get("unless_shared_home") and state.uses_shared_home_presentation():
+            return False
         if any(key not in state.flags for key in c.get("present", [])):
             return False
         if not all(state.flags.get(k) for k in c.get("all", [])):
             return False
         if any(state.flags.get(k) for k in c.get("none", [])):
+            return False
+        if "max_job_tenure" in c and (not state.current_job or state.job_tenure > c["max_job_tenure"]):
             return False
         if "after_flag_week" in c and state.t <= int(state.flags.get(c["after_flag_week"], -1)):
             return False
@@ -303,9 +385,6 @@ def legacy_pick(rows, state, *, father_passed=None):
             if ("unless_completed" in c and isinstance(completed, list)
                     and c["unless_completed"] in completed):
                 return False
-        # The legacy simulation never enters a FullStoryFlow session.
-        if c.get("full_run", False):
-            return False
         if "tendency" in c and c["tendency"] != getattr(state, "tendency_realized", ""):
             return False
         if "any_of" in c and not any(matches(branch) for branch in c["any_of"]):

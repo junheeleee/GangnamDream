@@ -2476,12 +2476,12 @@
     {
       "tool": "tools/story_graph_contract_audit.py --self-test",
       "why": "현행 제품 계약과 잘못된 입력 반례를 검증한다. 닫힌 오더의 Git·전체 파일 이력 고정/비용 도구는 ORDER-487에서 분리했다.",
-      "paths": ["content/events/**", "content/events_en/**", "content/meta/story_graph_contract.json", "content/meta/story_map.json", "content/meta/story_rules.json", "content/meta/event_lifecycle.json", "scenes/MainGame.gd", "tools/fixtures/story_demo_density_contract.json", "tools/story_graph_contract_audit.py", "tools/event_lifecycle.py", "tools/story_consistency_audit.py"]
+      "paths": ["content/meta/story_schedule.json", "tools/story_schedule.py", "systems/StoryScheduler.gd", "content/events/**", "content/events_en/**", "content/meta/story_graph_contract.json", "content/meta/story_map.json", "content/meta/story_rules.json", "content/meta/event_lifecycle.json", "scenes/MainGame.gd", "tools/fixtures/story_demo_density_contract.json", "tools/story_graph_contract_audit.py", "tools/event_lifecycle.py", "tools/story_consistency_audit.py"]
     },
     {
       "tool": "tools/story_graph_contract_audit.py",
       "why": "현행 제품 계약과 잘못된 입력 반례를 검증한다. 닫힌 오더의 Git·전체 파일 이력 고정/비용 도구는 ORDER-487에서 분리했다.",
-      "paths": ["content/events/**", "content/events_en/**", "content/meta/story_graph_contract.json", "content/meta/story_map.json", "content/meta/story_rules.json", "content/meta/event_lifecycle.json", "scenes/MainGame.gd", "tools/fixtures/story_demo_density_contract.json", "tools/story_graph_contract_audit.py", "tools/event_lifecycle.py", "tools/story_consistency_audit.py"]
+      "paths": ["content/meta/story_schedule.json", "tools/story_schedule.py", "systems/StoryScheduler.gd", "content/events/**", "content/events_en/**", "content/meta/story_graph_contract.json", "content/meta/story_map.json", "content/meta/story_rules.json", "content/meta/event_lifecycle.json", "scenes/MainGame.gd", "tools/fixtures/story_demo_density_contract.json", "tools/story_graph_contract_audit.py", "tools/event_lifecycle.py", "tools/story_consistency_audit.py"]
     },
     {
       "tool": "tools/full_game_runtime_trace_audit.py --self-test",
@@ -2959,12 +2959,12 @@
     {
       "tool": "tools/chapter5_human_reject_audit.py --self-test",
       "why": "현행 제품 계약과 잘못된 입력 반례를 검증한다. 닫힌 오더의 Git·전체 파일 이력 고정/비용 도구는 ORDER-487에서 분리했다.",
-      "paths": ["tools/chapter5_human_reject_audit.py"]
+      "paths": ["content/meta/story_schedule.json", "tools/story_schedule.py", "systems/StoryScheduler.gd", "tools/chapter5_human_reject_audit.py"]
     },
     {
       "tool": "tools/chapter5_human_reject_audit.py",
       "why": "현행 제품 계약과 잘못된 입력 반례를 검증한다. 닫힌 오더의 Git·전체 파일 이력 고정/비용 도구는 ORDER-487에서 분리했다.",
-      "paths": ["assets/event_visual_contracts.json", "autoloads/BGMPlayer.gd", "autoloads/GameState.gd", "autoloads/ImageRegistry.gd", "content/events/**", "content/events_en/**", "content/meta/exposed_event_state_contracts.json", "content/meta/release_content_inventory.json", "content/meta/story_map.json", "content/meta/story_rules.json", "docs/human_gates.json", "scenes/MainGame.gd", "tools/audit.py", "tools/chapter5_human_reject_audit.py"]
+      "paths": ["content/meta/story_schedule.json", "tools/story_schedule.py", "systems/StoryScheduler.gd", "assets/event_visual_contracts.json", "autoloads/BGMPlayer.gd", "autoloads/GameState.gd", "autoloads/ImageRegistry.gd", "content/events/**", "content/events_en/**", "content/meta/exposed_event_state_contracts.json", "content/meta/release_content_inventory.json", "content/meta/story_map.json", "content/meta/story_rules.json", "docs/human_gates.json", "scenes/MainGame.gd", "tools/audit.py", "tools/chapter5_human_reject_audit.py"]
     },
     {
       "tool": "tools/peak_scene_chain_audit.py --strict",
@@ -4114,6 +4114,8 @@
       "godot": true,
       "why": "10슬롯·결과 재개·월초 once·기존 full8/12·정상 fresh full의 장면/직접 경마/자동 정산·저장 실패·연말/종결 경계·본편 첫 월급/데모/V2 보존",
       "paths": [
+        "content/meta/story_schedule.json",
+        "systems/StoryScheduler.gd",
         "autoloads/SaveManager.gd",
         "autoloads/GameState.gd",
         "content/meta/chapter5_causal_ledger.json",
@@ -4303,6 +4305,7 @@
       ],
       "why": "데모 빌드 flavor·차단",
       "paths": [
+        "content/meta/story_schedule.json",
         "systems/**",
         "scenes/**",
         "content/meta/demo_core_loop_v2.json",
@@ -4864,6 +4867,7 @@
       "why": "주간 루프 몰입",
       "paths": [
         "scenes/MainGame.gd",
+        "content/meta/story_schedule.json",
         "systems/**",
         "tools/ImmersionLoopCheck.gd",
         "tools/ImmersionLoopCheck.tscn"
@@ -5207,13 +5211,14 @@
       "tool": "tools/StoryScheduleCheck.tscn",
       "godot": true,
       "pre_autoload_qa": true,
-      "why": "주간 일정과 기존 저장의 초반 통화, 한빛 취업, 첫 급여, 자산별 대체 장면, 진로별 선택과 후속 장면 우선순위",
+      "why": "주간 일정과 기존 저장의 초반 통화, 한빛 취업, 첫 근무와 퇴사, 첫 급여, 자산별 대체 장면, 진로별 선택과 후속 장면 우선순위",
       "paths": [
         "systems/DemoCoreLoopV2.gd",
         "content/meta/story_schedule.json",
         "systems/StoryScheduler.gd",
         "tools/story_schedule.py",
         "tools/StoryScheduleCheck.*",
+        "content/events/arc_midgame.json",
         "content/events/arc_specialization.json",
         "content/meta/story_rules.json",
         "systems/StoryFacts.gd",

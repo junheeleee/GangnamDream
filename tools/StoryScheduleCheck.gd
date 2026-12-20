@@ -31,6 +31,11 @@ func _ready() -> void:
 	_check_salary_and_office()
 	_check_work_and_assets()
 	_check_specialization()
+	_check_employment_changes()
+	_check_moving_day()
+	_check_calendar()
+	_check_encounters()
+	_check_first_year_choices()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -551,3 +556,235 @@ func _check_previous_run() -> void:
 	refused.ng_recovery_discipline_seen = true
 	_expect(SCHEDULE.pick(slot, 80, refused, alive), "", "no repeat")
 	MetaProgression.data = original_meta
+
+
+func _check_employment_changes() -> void:
+	var flags := {"job_started_turn": 6}
+	var rows: Array = SCHEDULE.TABLE.data.slots.first_shift.duplicate(true)
+	rows.reverse() # The generic job must lose on priority, not file order.
+	GameState.turn = 6
+	GameState.current_job = {}
+	GameState.job_tenure = 0
+	_expect(SCHEDULE.pick("first_shift", 7, flags), "", "no job, even with a hire date")
+	for pair in [
+		[{"id": "job_01"}, "arc_first_job_week_convenience"],
+		[{"id": "job_02"}, "arc_first_job_week_delivery"],
+		[{"id": "job_03"}, "arc_first_job_week"],
+		[{"title": "legacy"}, "arc_first_job_week"],
+	]:
+		GameState.current_job = pair[0]
+		GameState.job_tenure = 0
+		_expect(SCHEDULE.pick("first_shift", 5, flags), "", "future appointment")
+		_expect(SCHEDULE.pick("first_shift", 6, flags), "", "hiring week")
+		_expect(SCHEDULE.select(rows, 7, flags), pair[1], "next week preview")
+		_expect(SCHEDULE.pick("first_shift", 2, {}), "", "interview takes precedence")
+		_expect(SCHEDULE.pick("first_shift", 3, {}), pair[1], "old job without a date")
+		GameState.job_tenure = 1
+		_expect(SCHEDULE.pick("first_shift", 7, flags), pair[1], "one payroll")
+		_expect(SCHEDULE.pick("first_shift", 7, {"arc_first_job_week_seen": true}), "", "already worked")
+		GameState.job_tenure = 2
+		_expect(SCHEDULE.pick("first_shift", 7, flags), "", "two payrolls")
+	GameState.current_job = {}
+	var notice := {"just_quit_job": true}
+	_expect(SCHEDULE.pick("resignation", 40, {}), "", "no voluntary resignation")
+	for week in [1, 40, 240]:
+		_expect(SCHEDULE.pick("resignation", week, notice), "arc_quit_job", "peek preserves notice")
+	notice.arc_quit_job_seen = true
+	_expect(SCHEDULE.pick("resignation", 40, notice), "", "already resigned")
+
+
+func _check_moving_day() -> void:
+	GameState.turn = 120
+	GameState.event_log = []
+	GameState.story_facts = {}
+	var goodbye := "arc_goshiwon_goodbye"
+	var night := "arc_housing_new_life"
+	# The raw housing field can lag an old save's receipt. It gates leaving,
+	# never the recovery of the second half of the same evening.
+	for home in ["gosiwon", "oneroom", "gangnam"]:
+		GameState.housing = home
+		for pair in [
+			[{}, false],
+			[{"arc_daeun_wedding_day_seen": true}, true],
+			[{"arc_daeun_wedding_day_seen": true, "daeun_divorced": true}, false],
+			[{"arc_jiyeon_wedding_gap_seen": true}, true],
+			[{"arc_jiyeon_wedding_night_seen": true}, true],
+			[{"arc_jiyeon_wedding_gap_seen": true, "jiyeon_left": true}, false],
+		]:
+			GameState.flags = pair[0].duplicate(true)
+			var flags := GameState.flags
+			var shared: bool = pair[1]
+			var expected := goodbye if home != "gosiwon" and not shared else ""
+			_expect(SCHEDULE.pick("move_out", 999, flags), expected, "late move %s" % home)
+			_expect(SCHEDULE.pick("first_night_recovery", 25, flags), "", "no move receipt")
+			flags.arc_goshiwon_goodbye_seen = true
+			_expect(SCHEDULE.pick("move_out", 25, flags), "", "left once")
+			for week in [24, 25, 193, 240, 241]:
+				var due: bool = week >= 25 and week <= 240 and not shared
+				_expect(SCHEDULE.pick("first_night_recovery", week, flags),
+						night if due else "", "first night %s W%d" % [home, week])
+			flags.arc_housing_new_life_seen = true
+			_expect(SCHEDULE.pick("first_night_recovery", 25, flags), "", "settled once")
+			flags.erase("arc_goshiwon_goodbye_seen")
+			_expect(SCHEDULE.pick("move_out", 25, flags), "", "already settled")
+
+
+func _check_calendar() -> void:
+	var slot := "year_boundary"
+	var preview := {"preview_only": true}
+	var live := {"preview_only": false}
+	GameState.age = 35
+	_expect(SCHEDULE.pick(slot, 48, {}, live), "chapter_card_35", "use the saved age")
+	_expect(SCHEDULE.pick(slot, 48, {}, preview), "arc_year1_close", "preview a different year")
+	var reversed: Array = SCHEDULE.TABLE.data.slots[slot].duplicate(true)
+	reversed.reverse()
+	_expect(SCHEDULE.select(reversed, 48, {"prologue_done": true}, live),
+			"chapter_card_33", "missing first card before birthday and closing")
+	_expect(SCHEDULE.select(reversed, 48, {"prologue_done": true, "chapter_33_seen": true}, live),
+			"chapter_card_35", "birthday before closing regardless of row order")
+	var flags := {"prologue_done": true, "chapter_33_seen": true}
+	for age in range(34, 38):
+		var week := 1 + (age - 33) * 48
+		_expect(SCHEDULE.pick(slot, week, flags, preview), "chapter_card_%d" % age, "birthday")
+		_expect(SCHEDULE.pick(slot, week + 1, flags, preview), "chapter_card_%d" % age, "late birthday")
+		flags["chapter_%d_seen" % age] = true
+		_expect(SCHEDULE.pick(slot, week, flags, preview), "", "no second birthday")
+	_expect(str(GameState.age), "35", "preview never ages the player")
+	for week in range(1, 242):
+		# W96 belongs to the separate Year 2 sequence. W240 has its own finale.
+		var expected := "arc_year%d_close" % (week / 48) if week in [48, 144, 192] else ""
+		_expect(SCHEDULE.pick(slot, week, flags, preview), expected, "last night W%d" % week)
+		if not expected.is_empty():
+			flags[expected + "_seen"] = true
+			_expect(SCHEDULE.pick(slot, week, flags, preview), "", "last night once")
+	flags = {"arc_gangnam_visit_alone_seen": true}
+	_expect(SCHEDULE.pick("visit_followups", 21, flags), "", "before the visit window")
+	_expect(SCHEDULE.pick("visit_followups", 22, {}), "", "missing visit")
+	for week in [22, 48, 241]:
+		_expect(SCHEDULE.pick("visit_followups", week, flags), "arc_four_months_in", "lost follow-up")
+	flags.arc_four_months_seen = true
+	_expect(SCHEDULE.pick("visit_followups", 22, flags), "", "already followed up")
+	flags = {"arc_housing_new_life_seen": true}
+	GameState.housing = "gosiwon"
+	_expect(SCHEDULE.pick("first_month_home", 37, flags), "", "back in the gosiwon")
+	GameState.housing = "oneroom"
+	_expect(SCHEDULE.pick("first_month_home", 37, {}), "", "missing first night")
+	for week in [36, 37, 38]:
+		_expect(SCHEDULE.pick("first_month_home", week, flags),
+				"arc_y1_new_room_first_month" if week == 37 else "", "first month W%d" % week)
+	flags.arc_y1_new_room_first_month_seen = true
+	_expect(SCHEDULE.pick("first_month_home", 37, flags), "", "first month once")
+
+
+func _check_encounters() -> void:
+	var flags := {"arc_sangchul_met_seen": true}
+	_expect(SCHEDULE.pick("visit_followups", 27, flags), "", "early coffee")
+	_expect(SCHEDULE.pick("visit_followups", 28, {}), "", "never met Sangchul")
+	flags.arc_gangnam_visit_alone_seen = true
+	var rows: Array = SCHEDULE.TABLE.data.slots.visit_followups.duplicate(true)
+	rows.reverse()
+	_expect(SCHEDULE.select(rows, 28, flags), "arc_sangchul_02_coffee", "coffee before recovery")
+	flags.arc_sangchul_02_seen = true
+	_expect(SCHEDULE.pick("visit_followups", 28, flags), "arc_four_months_in", "coffee already served")
+
+	var slot := "track_regular"
+	var event := "racetrack_mentor_meet"
+	flags = {"gambling_tempted": true}
+	GameState.flags = flags
+	GameState.event_log = []
+	GameState.money = 999999
+	_expect(SCHEDULE.pick(slot, 12, flags), "", "one won short")
+	GameState.money = 1000000
+	_expect(SCHEDULE.pick(slot, 11, flags), "", "before the legacy window")
+	_expect(SCHEDULE.pick(slot, 12, flags), event, "exact legacy threshold")
+	_expect(SCHEDULE.pick(slot, 52, flags), event, "full-run break does not affect old saves")
+	_expect(SCHEDULE.pick(slot, 52, {}), "", "money alone")
+	var reads := {}
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}
+	_expect(SCHEDULE.pick(slot, 64, flags), "", "legacy threshold cannot unlock a full run")
+	GameState.money = 0
+	flags.horse_world = {"roster": []}
+	_expect(SCHEDULE.pick(slot, 24, flags), "", "empty roster")
+	flags.horse_world.roster = [{"id": "horse"}]
+	flags.erase("gambling_tempted")
+	for week in range(1, 242):
+		var open := (week >= 24 and week <= 45) or week >= 64
+		_expect(SCHEDULE.pick(slot, week, flags), event if open else "", "visited W%d" % week)
+	GameState.event_log = [{"turn": 60, "event_id": "arc_sangchul_01_meet"}]
+	_expect(SCHEDULE.pick(slot, 64, flags), "", "another introduction four weeks ago")
+	_expect(SCHEDULE.pick(slot, 65, flags), event, "five weeks apart")
+	GameState.event_log = []
+	flags.erase("horse_world")
+	reads["24"] = [{"event_id": "arc_y1_daeun_second_crossing"}]
+	_expect(SCHEDULE.pick(slot, 64, flags), "", "shop receipt alone")
+	flags.gambling_tempted = true
+	_expect(SCHEDULE.pick(slot, 63, flags), "", "shop route during the break")
+	_expect(SCHEDULE.pick(slot, 64, flags), event, "returning customer without cash")
+	for receipt in ["racetrack_mentor_done", "racetrack_guide_met"]:
+		flags[receipt] = true
+		_expect(SCHEDULE.pick(slot, 64, flags), "", receipt)
+		flags.erase(receipt)
+	reads["29"] = [{"event_id": event}]
+	var before := flags.duplicate(true)
+	_expect(SCHEDULE.pick(slot, 64, flags), "", "read receipt without flags")
+	if GameState.flags != before:
+		errors.append("meeting lookup changed the save")
+
+
+func _check_first_year_choices() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var slot := "first_year_choices"
+	var reads := {}
+	var flags := {}
+	GameState.turn = 34
+	GameState.housing = "gosiwon"
+	GameState.current_job = {}
+	GameState.event_log = []
+	GameState.inventory = []
+	GameState.cast = {}
+	GameState.story_facts = {}
+	GameState.flags = flags
+	var required := int(GameState.next_housing_quote().required_cash)
+	GameState.money = required
+	_expect(SCHEDULE.pick(slot, 35, flags), "", "no invitation in a legacy run")
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}
+	var rows: Array = SCHEDULE.TABLE.data.slots[slot].duplicate(true)
+	rows.reverse()
+	for week in range(1, 49):
+		var expected := FILM.ROOM_VIEWING if week >= 25 and week <= 43 else ""
+		if week == 35:
+			expected = FILM.REENTRY
+		_expect(SCHEDULE.select(rows, week, flags), expected, "open week %d" % week)
+		reads[str(week)] = [{"event_id": "arc_four_months_in"}]
+		GameState.cast = {}
+		_expect(SCHEDULE.pick(slot, week, flags), "", "occupied week %d" % week)
+		if not GameState.cast.is_empty():
+			errors.append("occupied week initialized an invitation contact")
+		reads.clear()
+	reads["34"] = [{"event_id": "arc_four_months_in"}]
+	_expect(SCHEDULE.pick(slot, 35, flags), FILM.REENTRY, "preview checks the requested week")
+	_expect(SCHEDULE.pick(slot, 36, flags), FILM.ROOM_VIEWING, "room still available after contact")
+	reads.clear()
+	GameState.money = required - 1
+	_expect(SCHEDULE.pick(slot, 33, flags), "", "one won short of moving")
+	GameState.money = required
+	for key in ["arc_daeun_wedding_day_seen", "arc_jiyeon_wedding_gap_seen", "arc_y1_room_viewing_seen"]:
+		flags[key] = true
+		_expect(SCHEDULE.pick(slot, 33, flags), "", key)
+		flags.erase(key)
+	GameState.housing = "oneroom"
+	GameState.money = int(GameState.next_housing_quote().required_cash)
+	_expect(SCHEDULE.pick(slot, 33, flags), "", "no second viewing after moving")
+	for job in ["job_11", "job_13"]:
+		GameState.current_job = {"id": job}
+		_expect(SCHEDULE.pick(slot, 45, flags), "", "no employer for " + job)
+	GameState.current_job = {"id": "job_03"}
+	_expect(SCHEDULE.pick(slot, 45, flags), FILM.DOOR, "contract offer")
+	GameState.current_job = {}
+	flags.jaehyuk_office_invited = true
+	_expect(SCHEDULE.pick(slot, 45, flags), FILM.DOOR, "office invitation")
+	flags.erase("jaehyuk_office_invited")
+	reads["22"] = [{"event_id": "arc_sangchul_01_meet"}]
+	_expect(SCHEDULE.pick(slot, 45, flags), FILM.DOOR, "old meeting receipt")
+	reads["45"] = [{"event_id": "arc_y1_sangchul_open_door"}]
+	_expect(SCHEDULE.pick(slot, 45, flags), "", "already answered the invitation")

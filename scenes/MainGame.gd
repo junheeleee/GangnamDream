@@ -8105,25 +8105,7 @@ func _career_specialization_ready(f: Dictionary) -> bool:
 
 func _first_job_week_arc_id(f: Dictionary, at_turn: int = -1) -> String:
 	var query_turn: int = GameState.turn if at_turn < 0 else at_turn
-	if GameState.current_job.is_empty() or f.get("arc_first_job_week_seen", false):
-		return ""
-	# The week-two interview/calculation chain owns that story beat. Even when the
-	# player found survival work during week one, let one full week pass before
-	# showing the first-shift scene instead of appending a second conflict.
-	if query_turn <= 2:
-		return ""
-	if GameState.job_tenure > 1:
-		return ""
-	# StoryMode에서 취업한 바로 그 주에는 AP 화면으로 돌아간다. 첫 근무 장면은 다음 주부터다.
-	if int(f.get("job_started_turn", query_turn - 1)) >= query_turn:
-		return ""
-	match str(GameState.current_job.get("id", "")):
-		"job_01":
-			return "arc_first_job_week_convenience"
-		"job_02":
-			return "arc_first_job_week_delivery"
-		_:
-			return "arc_first_job_week"
+	return STORY_SCHEDULER.pick("first_shift", query_turn, f)
 
 # Older save and demo probes query these two beats outside the director.
 func _paycheck_reality_available(f: Dictionary, at_turn: int = -1) -> bool:
@@ -8439,11 +8421,9 @@ func _story_graph_contract_event_id(
 	# month window and facts, so a follow_up_event can never bypass the router.
 	# Required same-scene closures recover before deferred/route owners can
 	# consume the final week of their exact window.
-	if t >= 25 and t <= 240 \
-			and not GameState.uses_shared_home_presentation() \
-			and f.get("arc_goshiwon_goodbye_seen", false) \
-			and not f.get("arc_housing_new_life_seen", false):
-		return "arc_housing_new_life"
+	var home_id := STORY_SCHEDULER.pick("first_night_recovery", t, f)
+	if not home_id.is_empty():
+		return home_id
 	if t >= 193 and t <= 208 \
 			and f.get("arc_37_reckoning_seen", false) \
 			and not f.get("arc_final_year_start_seen", false):
@@ -8456,11 +8436,9 @@ func _story_graph_contract_event_id(
 			and not f.get("arc_final_year_start_seen", false):
 		return "arc_37_reckoning"
 
-	if t == 37 \
-			and f.get("arc_housing_new_life_seen", false) \
-			and GameState.housing != "gosiwon" \
-			and not f.get("arc_y1_new_room_first_month_seen", false):
-		return "arc_y1_new_room_first_month"
+	var room_id := STORY_SCHEDULER.pick("first_month_home", t, f)
+	if not room_id.is_empty():
+		return room_id
 
 	# M13 is reserved as one authored chain. The year marker cannot slide into
 	# M14 when another late-year event occupied W52; its money beat is the
@@ -8906,15 +8884,9 @@ func _next_arc_id(
 		var reunion := _first_year_reunion(t, f)
 		if not reunion.is_empty():
 			return reunion
-		if t == 35 and not YEAR_ONE_FILM.week_has_choice(t):
-			return YEAR_ONE_FILM.REENTRY
-		# 원룸 자격이 생긴 뒤 첫 빈 주에 방을 직접 본다. 45주 절정과 연말은 비워 둔다.
-		if t >= 25 and t <= 43 and GameState.housing == "gosiwon" and GameState.can_upgrade_housing() \
-				and not GameState.uses_shared_home_presentation() \
-				and not f.get("arc_y1_room_viewing_seen", false) and not YEAR_ONE_FILM.week_has_choice(t):
-			return YEAR_ONE_FILM.ROOM_VIEWING
-		if t == 45 and not YEAR_ONE_FILM.week_has_choice(t) and not YEAR_ONE_FILM.options(YEAR_ONE_FILM.DOOR).is_empty():
-			return YEAR_ONE_FILM.DOOR
+		var open_week_id := STORY_SCHEDULER.pick("first_year_choices", t, f)
+		if not open_week_id.is_empty():
+			return open_week_id
 		if t == 47:
 			var first_line := FULL_STORY_FLOW.year_one_first_line_callback()
 			if not first_line.is_empty() and EventManager.deferred_event_is_eligible(first_line):
@@ -8942,27 +8914,10 @@ func _next_arc_id(
 		if FULL_STORY_FLOW.is_full_run() and (GameState.cast_has_met("daeun") or f.get("daeun_met", false) or f.get("met_daeun", false)):
 			f["arc_daeun_met"] = true
 
-	# ══ 챕터 전환 카드 — 연도(나이) 넘어가는 첫 턴 ══════════
-	# 챕터 1: 프롤로그 직후 1회
-	if f.get("prologue_done", false) and not f.get("chapter_33_seen", false):
-		return "chapter_card_33"
-	var _age = (33 + int(floor(float(t - 1) / 48.0))) if preview_only else GameState.age
-	if _age == 34 and not f.get("chapter_34_seen", false):
-		return "chapter_card_34"
-	if _age == 35 and not f.get("chapter_35_seen", false):
-		return "chapter_card_35"
-	if _age == 36 and not f.get("chapter_36_seen", false):
-		return "chapter_card_36"
-	if _age == 37 and not f.get("chapter_37_seen", false):
-		return "chapter_card_37"
-
-	# ══ 연말 클로징 씬 — 각 48주 장의 정확한 마지막 밤 ══════════
-	if t == 48 and not f.get("arc_year1_close_seen", false):
-		return "arc_year1_close"
-	if t == 144 and not f.get("arc_year3_close_seen", false):
-		return "arc_year3_close"
-	if t == 192 and not f.get("arc_year4_close_seen", false):
-		return "arc_year4_close"
+	# Age cards precede the last night. Year two closes in its own story chain.
+	var boundary_id := STORY_SCHEDULER.pick("year_boundary", t, f, {"preview_only": preview_only})
+	if not boundary_id.is_empty():
+		return boundary_id
 
 	var graph_contract_id := _story_graph_contract_event_id(
 		t, f, father_is_passed)
@@ -9045,12 +9000,9 @@ func _next_arc_id(
 		if not post_demo_hyunsu_result.is_empty():
 			return post_demo_hyunsu_result
 
-	# ══ 고시원 탈출 — 이사한 첫 턴에 감정 장면 (어느 턴이든) ══
-	if GameState.housing != "gosiwon" \
-			and not GameState.uses_shared_home_presentation() \
-			and not f.get("arc_goshiwon_goodbye_seen", false) \
-			and not f.get("arc_housing_new_life_seen", false):
-		return "arc_goshiwon_goodbye"
+	var move_id := STORY_SCHEDULER.pick("move_out", t, f)
+	if not move_id.is_empty():
+		return move_id
 
 	# ══ 그림자 이벤트 — N턴 후 과거 선택이 되돌아온다 ══════════
 	if not preview_only:
@@ -9095,24 +9047,14 @@ func _next_arc_id(
 	if not spec_id.is_empty():
 		return spec_id
 
-	# ── 첫 출근 주 — 취업 후 첫 1개월 안에 (1회) ──
-	var first_job_arc := _first_job_week_arc_id(f, t)
+	# Leave week two to the interview. A future preview uses its own week.
+	var first_job_arc := STORY_SCHEDULER.pick("first_shift", t, f)
 	if not first_job_arc.is_empty():
 		return first_job_arc
 
-	# The paper is on the convenience-store table. A voluntary visit to the
-	# track brings this encounter forward. A returning shop customer can
-	# run into the same regular in year two, even with an empty wallet.
-	if not f.get("racetrack_mentor_done", false) and not f.get("racetrack_guide_met", false):
-		if FULL_STORY_FLOW.is_full_run():
-			if t >= 24 and t not in range(46, 64) and YEAR_ONE_FILM.room_for_introduction(t) and not YEAR_ONE_FILM.read("racetrack_mentor_meet"):
-				var horse_world: Dictionary = f.get("horse_world", {})
-				var visited_track: bool = not horse_world.get("roster", []).is_empty()
-				var returned_to_shop: bool = t >= 52 and YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN)
-				if visited_track or (returned_to_shop and f.get("gambling_tempted", false)):
-					return "racetrack_mentor_meet"
-		elif t >= 12 and f.get("gambling_tempted", false) and GameState.money >= 1_000_000:
-			return "racetrack_mentor_meet"
+	var regular_id := STORY_SCHEDULER.pick("track_regular", t, f)
+	if not regular_id.is_empty():
+		return regular_id
 
 	var replay_id := STORY_SCHEDULER.pick("new_game_plus", t, f, {"father_passed": father_is_passed})
 	if not replay_id.is_empty():
@@ -9294,15 +9236,10 @@ func _next_arc_id(
 			and not f.get("arc_jaehyuk_sangchul_echo_seen", false):
 		return "arc_jaehyuk_sangchul_echo"
 
-	# ── 임상철 관계 심화 ──
-	if t >= 28 and f.get("arc_sangchul_met_seen", false) \
-			and not f.get("arc_sangchul_02_seen", false):
-		return "arc_sangchul_02_coffee"
-	# 첫 만남 후 500만원 이상 모이면 VIP 투자 모임 초대 (데모 달성 가능 수준)
-	# 강남 방문 선택이 즉시 이어 주는 데모 피날레. 옛 저장은 여기서 복구한다.
-	if t >= 22 and f.get("arc_gangnam_visit_alone_seen", false) \
-			and not f.get("arc_four_months_seen", false):
-		return "arc_four_months_in"
+	# The coffee invitation precedes recovery of a missed Gangnam follow-up.
+	var visit_id := STORY_SCHEDULER.pick("visit_followups", t, f)
+	if not visit_id.is_empty():
+		return visit_id
 
 	# A bridged paycheck can change the next decision in the same week.
 	var salary_id := STORY_SCHEDULER.pick("first_salary", t, f, {"paid_job": _has_pay_for_story})
@@ -9440,12 +9377,11 @@ func _next_arc_id(
 	if not isolation_id.is_empty():
 		return isolation_id
 
-	# ── 사표 — 자발적 퇴사 직후 드라마 장면 (1회) ──
-	if f.get("just_quit_job", false) \
-			and not f.get("arc_quit_job_seen", false):
+	var resignation_id := STORY_SCHEDULER.pick("resignation", t, f)
+	if not resignation_id.is_empty():
 		if not preview_only:
 			GameState.flags.erase("just_quit_job")
-		return "arc_quit_job"
+		return resignation_id
 
 	# ── 막판 한 방 — 마지막 해 선언 뒤, 6개월 카운트다운 전의 짧은 창. ──
 	if t >= 205 and t <= 215 \

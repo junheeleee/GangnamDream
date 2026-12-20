@@ -32,9 +32,9 @@ VISUAL_PATH = ROOT / "assets" / "event_visual_contracts.json"
 AUDIO_PATH = ROOT / "assets" / "scene_audio_manifest.json"
 EVENT_EN_DIR = ROOT / "content" / "events_en"
 
-# The three first-settlement variants were formerly returned via a variable.
-EXPECTED_ROOT_COUNT = 413
-EXPECTED_EXPOSED_COUNT = 570
+# Include the room viewing previously dispatched via a YearOneFilm constant.
+EXPECTED_ROOT_COUNT = 417
+EXPECTED_EXPOSED_COUNT = 574
 ALLOWED_DOMAINS = {
     "employment",
     "housing",

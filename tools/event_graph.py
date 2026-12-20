@@ -19,8 +19,44 @@ def scheduled_sections():
             first, last = row["weeks"]
             label = f"{first}주" if first == last else (
                 f"{first}주부터" if last is None else f"{first}~{last}주")
+            if "age" in row["when"]:
+                label = f"{row['when']['age']}세 · 아직 보지 않은 경우"
+            if "prologue_done" in row["when"].get("all", []):
+                label = "프롤로그를 마친 뒤"
+            if row["when"].get("free_week"):
+                label += " · 아직 선택하지 않은 주"
+            if row["when"].get("has_invitations"):
+                label += " · 가능한 약속이 있을 때"
+            if row["when"].get("can_upgrade_housing"):
+                label += " · 고시원에서 원룸으로 이사할 수 있을 때"
+            if slot == "first_month_home":
+                label += " · 새집 첫날을 본 뒤"
+            if slot == "track_regular":
+                if row["when"]["full_run"]:
+                    label += " · 경마장 방문"
+                    if "any_of" in row["when"]:
+                        label += " 또는 편의점 재방문 후 경마에 관심"
+                else:
+                    label += " · 이전 진행 방식, 경마에 관심이 있고 현금 100만 원 이상"
+            if "arc_sangchul_met_seen" in row["when"].get("all", []) and slot == "visit_followups":
+                label += " · 상철을 처음 만난 뒤"
+            if "arc_gangnam_visit_alone_seen" in row["when"].get("all", []):
+                label += " · 강남 방문 후 놓친 장면"
             if row["when"].get("job") == "":
                 label += " 무직"
+            if row["when"].get("after_flag_week") == "job_started_turn":
+                label += " · 취업 다음 주부터"
+            if "max_job_tenure" in row["when"]:
+                label += f" · 근속 {row['when']['max_job_tenure']}개월 이하"
+                label += " · " + row["when"].get("job", "그 외 직업")
+            if row["when"].get("exclude_housing") == "gosiwon":
+                label += " · 고시원 퇴실 후"
+            if row["when"].get("unless_shared_home"):
+                label += " · 공동주거 중 제외"
+            if slot == "first_night_recovery":
+                label += " · 퇴실 장면 뒤 누락된 첫날"
+            if slot == "resignation":
+                label += " · 자발적 퇴사 직후"
             if "hanbit_fieldwork" in row["when"].get("present", []):
                 label += " 한빛 준비"
             if slot in ("specialization", "specialization_outcomes"):

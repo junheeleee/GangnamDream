@@ -82,7 +82,7 @@ def source_errors(current, table, scheduler):
         failures.append("live holding/registered asset/finite positive quote predicate differs")
     owner = _gd_function_source(source, "_next_arc_id")
     try:
-        slots = story_schedule.validate(table, owner)
+        slots = story_schedule.validate(table, source)
     except (KeyError, TypeError, ValueError) as exc:
         return failures + ["invalid loss schedule wiring: " + str(exc)]
     rows = [(slot, row) for slot, group in slots.items() for row in group
@@ -168,7 +168,8 @@ def simulator_contract(current, asset_rows, table):
                 for node in tree.body), "current asset registry loader absent")
     selected = [one(tree.body, ast.ClassDef, "Job"), one(tree.body, ast.ClassDef, "State")]
     selected += [one(tree.body, ast.FunctionDef, name) for name in (
-        "evalconds", "traj_A", "traj_B", "father_death_is_monotonic", "chapter5_finale_holds_ending")]
+        "evalconds", "apply_spine_job", "traj_A", "traj_B",
+        "father_death_is_monotonic", "chapter5_finale_holds_ending")]
     env = {"math": math, "re": re, "ASSET_IDS": frozenset(row["id"] for row in asset_rows)}
     env.update(story_schedule=story_schedule, slots=table["slots"])
     exec(compile(ast.Module(body=selected, type_ignores=[]), SIM + ":isolated-definitions", "exec"), env)
