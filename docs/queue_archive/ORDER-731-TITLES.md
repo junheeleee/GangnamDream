@@ -1152,3 +1152,8 @@
 - [x] 12판 2,880주에서 장면 2,834회와 선택 2,774회, 빈 주와 결말이 기준과 같았다. 4판은 33주에 방을 보고 35주에 다은을 만났다. 나머지 8판은 35주에 연락하지 않았다. 45주에는 11판에서 근무 제안, 1판에서 약속을 모두 건너뛰는 장면을 보았다.
 - [x] 옛 저장 34개와 이관 전 `diligent_s01`, `people_s03`로 만든 4개를 복구했다. 추가 저장에서 선택지 11개를 하나씩 골라 다음 세 장면씩 33개를 대조했다. 처음 실패한 주거·장소 분류 검사와 관련 검사 9개를 다시 실행해 영향 검사 120개 모두 통과했다. 원룸 방문을 뺀 나머지 416개 시작 장면과 총 573개 장면은 이전 목록과 정확히 같았다. 근거는 `build/schedule731/batch15`의 `before`, `post`, `negative.log`, `cross`, `plays.log`, `old/slots`, `people/slots`, `extra.log`, `forks.log`, `green/impact.log`, `coverage/impact.log`에 있다.
 - [~] 원격 CI 통과 뒤 지연의 연락처를 이미 받은 저장과 두 번째 만남 다음 주 약속을 점검한다. 35주 연락과 겹칠 때, 거절한 뒤, 옛 저장에 대화 기록만 있을 때의 순서를 확인한다.
+
+### 12월 20일 · 지연의 연락처와 다음 주 약속
+
+- [x] [첫해 연락과 방 보기](https://github.com/junheeleee/GangnamDream/actions/runs/50557394658), [PR #121 병합 후](https://github.com/junheeleee/GangnamDream/actions/runs/50571136718) 모두 통과했다. 이관 전 66주와 67주에 세 경로로 만든 저장 6개에서 18개 선택과 후속 장면 54개를 기록했다.
+- [~] 착수 — 만지는 파일: content/meta/story_schedule.json, scenes/MainGame.gd, systems/{StoryScheduler,YearOneFilm}.gd, tools/{story_schedule.py,StoryScheduleCheck.gd,event_director_audit.py,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md, docs/history/WORK_LOG_2026-12-10_day.md와 이 기록. 첫 연락 시기, 약속을 미룬 경우, 주차별 기록이 없는 저장, 35주 우선순위를 확인한다. 12경로 240주와 기존 저장 38개도 다시 대조한다.
