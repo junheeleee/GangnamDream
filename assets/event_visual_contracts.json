@@ -314,7 +314,7 @@
     {"id": "v2_daeun_return_after_distance", "background": "convenience_night", "portrait": "daeun_normal"},
     {"id": "v2_sangchul_housing_lead", "background": "realestate_office", "portrait": "sangchul_normal"},
     {"id": "v2_jaehyuk_message", "background": "goshiwon_room", "portrait": null},
-    {"id": "v2_hanbit_offer_message", "background": "goshiwon_room", "portrait": null},
+    {"id": "v2_hanbit_offer_message", "background": "current_housing", "portrait": null},
     {"id": "v2_daeun_small_commitment", "background": "convenience_night", "portrait": "daeun_smile"},
     {"id": "v2_daeun_third_greeting", "background": "convenience_night", "portrait": "daeun_normal"},
     {"id": "v2_jiyeon_second_crossing", "background": "street_rainy", "portrait": "jiyeon_normal", "choice_result_backgrounds": {"0": "cafe"}},

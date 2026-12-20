@@ -1057,6 +1057,12 @@ def main() -> int:
     for event_id in sorted(contract_event_ids - events.keys()):
         errors.append(f"scene audio contract references missing event: {event_id}")
 
+    if event_contracts.get("v2_hanbit_offer_message") != {
+        "ambience": "current_housing", "gosiwon_ambience": "goshiwon_hallway",
+        "suppress_music": True, "paragraph_cues": {"0": [{"sfx": "phone_notification", "volume_db": -6.0}]},
+    }:
+        errors.append("Hanbit offer: keep one notification at home and the hallway only before moving")
+
     for owner, contract in list(cg_contracts.items()) + list(event_contracts.items()):
         if not isinstance(contract, dict):
             errors.append(f"{owner}: audio contract must be an object")
@@ -1151,6 +1157,11 @@ def main() -> int:
         suppress_season = contract.get("suppress_season_ambience", False)
         if not isinstance(suppress_season, bool):
             errors.append(f"{owner}: suppress_season_ambience must be a boolean")
+        if "gosiwon_ambience" in contract and (
+            ambience != "current_housing" or not isinstance(contract["gosiwon_ambience"], str)
+            or contract["gosiwon_ambience"] not in ambience_keys
+        ):
+            errors.append(f"{owner}: gosiwon_ambience requires current_housing and a registered track")
         if "ambience_from_result_cg" in contract:
             cg_id = contract["ambience_from_result_cg"]
             owner_event = events.get(owner, {}) if owner in event_contracts else {}

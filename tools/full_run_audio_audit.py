@@ -84,6 +84,8 @@ def event_surface(
     if not ambience:
         background_id = str(event.get("background", ""))
         ambience = str(profiles.get(background_id, ""))
+    if ambience == "current_housing" and housing_for(route_index, week) == "room":
+        ambience = contract.get("gosiwon_ambience", ambience)
     ambience = resolve_dynamic(ambience, route_index, week)
     music = ""
     raw_music = contract.get("music")

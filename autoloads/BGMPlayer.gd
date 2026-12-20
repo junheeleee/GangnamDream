@@ -765,7 +765,8 @@ func update_event_ambience(
 		clear_ambience()
 		return
 	var contract: Dictionary = scene_audio_contract(event_id, cg_id)
-	var ambience_key: String = _resolve_dynamic_ambience_key(str(contract.get("ambience", "")))
+	var ambience_key := _resolve_dynamic_ambience_key(
+		str(contract.get("ambience", "")), str(contract.get("gosiwon_ambience", "room")))
 	if ambience_key.is_empty():
 		ambience_key = _pick_ambience(ev, resolved_background_id)
 	if ambience_key == "intentional_silence":
@@ -905,7 +906,8 @@ func play_bedside_memory() -> void:
 
 func apply_ending_cg_ambience(cg_id: String) -> void:
 	var contract: Dictionary = scene_audio_contract("", cg_id)
-	var ambience_key: String = _resolve_dynamic_ambience_key(str(contract.get("ambience", "")))
+	var ambience_key := _resolve_dynamic_ambience_key(
+		str(contract.get("ambience", "")), str(contract.get("gosiwon_ambience", "room")))
 	if ambience_key.is_empty():
 		return
 	set_ambience(ambience_key, not bool(contract.get("suppress_human_ambience", false)))
@@ -914,13 +916,16 @@ func apply_ending_cg_ambience(cg_id: String) -> void:
 	else:
 		set_season_ambience("")
 
-func _resolve_dynamic_ambience_key(key: String) -> String:
+func _resolve_dynamic_ambience_key(key: String, gosiwon_ambience: String = "room") -> String:
 	match key:
 		"rendered_place":
 			# A single event can change location when the player answers.
 			return ""
 		"current_housing":
 			match _active_housing_id():
+				"gosiwon":
+					# Only the original thin-walled room can hear its hallway.
+					return gosiwon_ambience
 				"gangnam", "apartment":
 					return "apartment"
 				"villa", "oneroom":

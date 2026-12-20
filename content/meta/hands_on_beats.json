@@ -119,7 +119,7 @@
     ],
     "kind": "type",
     "params": {
-      "backdrop_path": "res://assets/interaction/phone.jpg",
+      "home_surface": "phone",
       "header": "hanbit"
     },
     "echo_of": null,

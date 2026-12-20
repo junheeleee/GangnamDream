@@ -628,7 +628,7 @@
     }
   },
   "v2_hanbit_offer_message": {
-    "behavior_sha256": "03ddd56fcbeed05b2026745e1c119367441f7402e5774448fe54ad573613bf40",
+    "behavior_sha256": "bc2d1f77cc148a356672bed0b8f7bf7eb02abc6d27c1bf8c2994b81bfe6ca30d",
     "quantities": {
       "description": ["1차", "18:00", "1월", "2월"],
       "choices::[0]::result_text": ["1680000원", "2240000원"]

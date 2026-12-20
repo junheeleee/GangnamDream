@@ -3701,9 +3701,15 @@
     {
       "tool": "tools/run_hanbit_calendar.py",
       "godot": true,
-      "why": "본편 새 게임 2회 · 한빛 1주 지원, 5주 면접, 17주 수락·거절, 실제 월급과 구제 일자리",
+      "why": "본편 새 게임 4회 · 한빛 25주 수락·거절과 급여, 41주 재지원 결과를 고시원과 원룸에서 확인",
       "paths": [
         "systems/HanbitRecruitment.gd*",
+        "content/meta/hands_on_beats.json",
+        "content/meta/hands_on_locations.json",
+        "content/events/core_loop_v2_events.json",
+        "scenes/StoryMode.gd",
+        "assets/scene_audio_manifest.json",
+        "autoloads/BGMPlayer.gd",
         "systems/FullStoryFlow.gd",
         "scenes/MainGame.gd",
         "playtests/order124/StoryChoiceM1M6Playtest.gd",

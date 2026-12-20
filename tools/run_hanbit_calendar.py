@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify both Hanbit replies through the full-game title and fresh isolated saves."""
+"""Verify both Hanbit replies and a late application before and after moving."""
 import json
 import os
 from pathlib import Path
@@ -14,7 +14,10 @@ def main():
     dirty = str(bool(git("status", "--porcelain"))).lower()
     profile = "diligent_s01"
     with tempfile.TemporaryDirectory(prefix="gangnam-hanbit-") as directory:
-        for mode in ("accept", "decline"):
+        for mode, args in {
+            "accept": [], "decline": ["--decline-hanbit"],
+            "stay": ["--retry-hanbit"], "move": ["--retry-hanbit", "--move-out"],
+        }.items():
             folder = Path(directory)
             namespace = "GangnamDream_StoryNameplateQA_" + uuid.uuid4().hex
             log = folder / (mode + ".log")
@@ -29,8 +32,7 @@ def main():
                 "--candidate-tree=" + git("rev-parse", "HEAD^{tree}"), f"--candidate-dirty={dirty}",
                 "--profile-hash=" + profile_hash(profile),
             ]
-            if mode == "decline":
-                cmd.append("--decline-hanbit")
+            cmd.extend(args)
             p = subprocess.run(cmd, cwd=ROOT, env=dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE=namespace),
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=300)
             output = p.stdout + (log.read_text() if log.exists() else "")

@@ -2150,13 +2150,13 @@
       "presentation": {
         "channel": "message",
         "state": "received",
-        "scene_location": "goshiwon_room",
+        "scene_location": "current_housing",
         "remote_location": "hanbit_distribution_center",
         "remote_actor": "hanbit_recruiting",
         "portrait_role": "none",
         "nameplate_role": "hidden",
-        "expected_background": "goshiwon_room",
-        "expected_ambience": "goshiwon_hallway"
+        "expected_background": "current_housing",
+        "expected_ambience": "current_housing"
       }
     },
     "v2_daeun_small_commitment": {
