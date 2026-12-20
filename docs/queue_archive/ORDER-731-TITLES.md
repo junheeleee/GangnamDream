@@ -1221,3 +1221,8 @@
 - [x] 한·영 1280×800에서 고시원과 원룸의 회신 화면을 대조했다. 고시원에는 컵라면과 멀티탭이, 원룸에는 침대와 노트북이 보인다. 저장 복원 뒤 두 집에서 각각 약 4.55초간 게임 내부 출력을 녹음하고 원본 파형과 대조했다. 원룸에서 옆방 소리가 꺼졌고 두 곳 모두 해당 환경음이 재생됐다. 실제 기기에서의 청취 평가는 별도다. 5언어 패드·마우스 회신 20건과 전체 손조작 패드 50건 통과.
 - [x] 영향 검사 123개 중 122개 통과 후 이야기 분량 기준의 장소 지문만 갱신하고 관련 5개를 모두 통과했다. 근거는 build/schedule731/batch21의 identical.log, phone.log, choices-screen-final, listen.log, mix-proof.log, hands.log, hanbit-phone.log, negative.log, review/impact.log, volume-select.log에 있다. 일회성 검증이며 집 연결 원칙은 기존 장소 정본을 따른다.
 - [ ] 별도 확인 사항. 원룸의 기존 창밖 그림은 밤이라 본문의 화요일 오전과 맞지 않는다. 옛 24주 전용 선택 검사에서 종료 시 ObjectDB 경고가, 옛 번역 범위의 추가 엄격 검사에서 동적 항목 미완료(일본어 86/701, 간·번체 각 166/701)가 수정 전후 동일했다. 통상 번역 범위의 72개 사건 472개 문구는 통과했다. 이 작업에서 원고와 번역은 바꾸지 않았다.
+
+### 12월 21일 · 자산 이정표와 지연의 분양 제안
+
+- [x] [이사 뒤 한빛 채용 문자](https://github.com/junheeleee/GangnamDream/actions/runs/50639066577) 원격 두 작업 통과. 기존 12판에서는 이번 여덟 장면을 한 번도 보지 못했다. f683db63d에서 자산과 호감도 문턱, 아버지 생사, 다은을 떠나보낸 경우, 분양 결과, 중복 조건을 조합해 주간 판정 29,568건을 별도 기록했다. 실제 주간 판정에서 여덟 장면이 각각 한 번 이상 열렸다.
+- [~] 착수 — 만지는 파일: content/meta/story_schedule.json, scenes/MainGame.gd, systems/StoryScheduler.gd, tools/{story_schedule.py,StoryScheduleCheck.gd,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 10억, 다은의 흔적, 20억, 25억, 지연의 분양 제안과 결과 순서를 그대로 옮긴다. 호감도 확인으로 인물 기록이 생기는 시점과 과거 저장을 보존한다. 12경로 240주, 기존 저장 80개, 별도 판정을 모두 대조한다. 일회성 이관이며 장면과 경제 규칙은 유지한다.
