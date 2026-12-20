@@ -1254,9 +1254,14 @@
 ~~~
 
 - [x] 1cdadc1a6 문장 영향 검사 97개 통과. f7e222cf4 연출 포함 135개 중 원본 지문 1건을 0dd01925a에서 갱신하고 관련 5개가 통과했다. 수동 저장과 대화 기록, 체험판 패드·키보드 진행도 포함한다. 1280×800에서 5개 언어 6경로를 촬영했다. 본문·통화·결과 60개 화면의 이름표와 통화 표시를 대조했다. 별도로 5개 언어 × 두 말투 × 두 선택 × 처음부터 읽기와 선택지에서 이어 하기의 300개 화면 상태를 대조했다. 변경 전후의 잔액·인물·체력·멘탈·다음 장면은 같은 조건의 20건에서 일치했다. 근거는 build/schedule731/batch23의 red2, v2, chain, final-polite, final-close, final-cases, screen, display, timing, proof.log, review/impact.log, dialog/impact.log, refresh-audit.log다.
-- [ ] 원격 검사 뒤 35~50주 현수의 진로 변경과 73주 이후 재회를 옮긴다. 옛 저장에서 시험 결과가 아직 밀려 있을 때 진로 변경이 앞서지 않아야 한다.
+- [x] 원격 검사 뒤 35~50주 현수의 진로 변경과 73주 이후 재회를 옮긴다. 옛 저장에서 시험 결과가 아직 밀려 있을 때 진로 변경이 앞서지 않아야 한다.
 
 ### 12월 21일 · 현수의 진로 변경과 재회
 
 - [x] [지연의 분양 취소 전화](https://github.com/junheeleee/GangnamDream/actions/runs/50665076368) 전체 검사 통과. 일정 변경이 없어 240주 대조는 생략됐다.
-- [~] 착수 — 만지는 파일: content/meta/story_schedule.json, scenes/MainGame.gd, systems/StoryScheduler.gd, tools/{story_schedule.py,StoryScheduleCheck.gd,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 현수의 시험 결과 장면이 대기 중인 옛 저장과 이미 진로를 바꾼 뒤의 재회를 구분한다. 먼저 이전 판정과 선택 직전 저장을 확보한다. 12경로 240주와 옛 저장을 대조하며 장면 내용과 효과는 바꾸지 않는다.
+- [x] 착수 — 만지는 파일: content/meta/story_schedule.json, scenes/MainGame.gd, systems/StoryScheduler.gd, tools/{story_schedule.py,StoryScheduleCheck.gd,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 현수의 시험 결과 장면이 대기 중인 옛 저장과 이미 진로를 바꾼 뒤의 재회를 구분한다. 먼저 이전 판정과 선택 직전 저장을 확보한다. 12경로 240주와 옛 저장을 대조하며 장면 내용과 효과는 바꾸지 않는다.
+- [x] 56995d525와 06c6282e9에서 20개 주차, 3가지 진행 방식, 16가지 기록 조합, 6가지 예약 상태와 미리보기·연결 처리 4가지 조합을 대조했다. 23,040건 모두 일치했다. 35~45주에 불합격을 아직 읽지 않았으면 원래 시험 장면이 우선한다. 예약이 남아 있으면 예정일이 지나도 옛 진로 변경이 앞서지 않는다. 이전 진행 방식의 모의 판정 19,200건과 잘못된 설정 14건, 영향 검사 120개도 통과했다. 일정표는 40묶음 128행, 대상 장면 109개다. `_next_arc_id`는 968줄이다.
+- [x] 기준 3f99ca73a와 12판 2,880주의 진입 순서와 선택이 일치했다. 직전 12판과 장면 진입 2,834건, 선택 2,774건, 결과 2,714건과 엔딩·최종 자산도 대조했다. 73주에 7판은 사진을, 5판은 예전 일을 먼저 물었다. 12판 모두 식사 장면까지 갔다. 46주 진로 변경은 12판에서 한 번도 나오지 않았다. 이관 전에 따로 저장한 46주 본문과 73주 선택지를 다시 열었다. 식사 때까지 네 조합을 확인하니 그전에는 명함이 없고 식사 후에만 명함과 재회 기록이 생겼다. 기존 23개와 추가 65개 저장도 복원했다.
+- [x] `loss_s01`의 첫 실행은 82주를 마치고 83주를 열 때 Godot 4.6.2의 `AudioDriverDummy`와 `AudioServer::_mix_step`에서 신호 11로 종료됐다. 직전 기록과 중단 전 450건이 같았다. 처음 실행한 기록은 보존하고 같은 커밋·시드·정책으로 이 경로만 새 게임부터 다시 시작해 240주를 마쳤다. 엔진 종료 원인은 미확정이다. 근거는 build/schedule731/batch24의 before, after, negative.log, review/impact.log, plays, prefix.log, complete, verified.log, cross.log, extra.log, captures, prose0, prose1, choices, con0, con1이다.
+- [ ] 별도 확인. 45주 지연의 분양 제안에서 46주 결과와 57주 정산서까지 주차를 지정해 성공·취소와 각 두 답변을 조합했다. 8건 모두 46주와 57주에 추가 차감은 없었다. 취소 뒤에도 잔금을 낼 계약이 있는 듯 정산서를 설명하는 부분은 다섯 언어에서 따로 검토한다. 이번에는 결제와 문구를 바꾸지 않았다.
+- [ ] 원격 검사 뒤 재혁의 50주 후일담과 보증 부탁 순서를 살핀다. 60주부터 열리는 경우와 5년 차에 따로 예약해 209주까지 미루는 경우를 구분한다.
