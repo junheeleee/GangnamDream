@@ -169,15 +169,27 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	# initialize a missing cast record, so never do it on an occupied week.
 	if conditions.get("free_week", false) and FILM.week_has_choice(facts.week):
 		return false
+	# photo_due also guards the free-evening fallback in earlier saves.
+	if conditions.get("reunion_photo", false) and not FILM.photo_due(facts.week):
+		return false
+	if conditions.has("choice_receipt"):
+		var required: Dictionary = conditions.choice_receipt
+		var reply := FILM.choice_receipt(required.event)
+		if int(reply.get("turn", 0)) < required.min_week or reply.get("choice_index") != required.index:
+			return false
 	if conditions.has("closed_visit") and not FILM.has_closed_visit(facts.week, conditions.closed_visit):
 		return false
 	if conditions.get("has_invitations", false) and FILM.options(facts.event_id).is_empty():
 		return false
-	# A full run records first encounters in the film even if older flags
-	# are missing. The shop receipt alone is not a first meeting.
-	if conditions.get("unread_introduction", false):
-		if not FILM.room_for_introduction(facts.week) or FILM.read(facts.event_id):
-			return false
+	# The cast getter initializes missing people. Check prior readings and
+	# the free evening first, even when previewing a later week.
+	var introduction: bool = conditions.get("unread_introduction", false)
+	if introduction and FILM.read(facts.event_id):
+		return false
+	if conditions.has("unmet") and GameState.cast_has_met(conditions.unmet):
+		return false
+	if (introduction or conditions.get("room_for_introduction", false)) and not FILM.room_for_introduction(facts.week):
+		return false
 	if conditions.get("track_visited", false) and flags.get("horse_world", {}).get("roster", []).is_empty():
 		return false
 	if conditions.get("second_shop_visit", false) and not FILM.read(FILM.DAEUN):

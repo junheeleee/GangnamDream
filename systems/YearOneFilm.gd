@@ -422,17 +422,6 @@ static func meeting_week(person: String) -> int:
 	return 0
 
 
-static func spring_meeting(week: int, flags: Dictionary) -> String:
-	if week < 58 or week > 80 or week_has_choice(week) or flags.get("arc_jiyeon_store_seen", false) or read(JIYEON):
-		return ""
-	if not flags.get("arc_jiyeon_crash_seen", false):
-		if not read("arc_jiyeon_01_crash") and not GameState.cast_has_met("jiyeon") and room_for_introduction(week):
-			return "arc_jiyeon_01_crash"
-	elif week >= 63 and week - meeting_week("jiyeon") >= 3:
-		return STOP
-	return ""
-
-
 static func room_for_introduction(week: int) -> bool:
 	for person: String in FIRST_MEETINGS:
 		var previous := meeting_week(person)
@@ -553,20 +542,6 @@ static func photo_due(week: int) -> bool:
 		return false
 	var reunion := int(choice_receipt(REUNION).get("turn", 0))
 	return (week <= 44 or reunion >= 49) and week >= reunion + 3
-
-
-static func reunion_evening(week: int, flags: Dictionary) -> String:
-	if week < 50 or week > 57 or week_has_choice(week):
-		return ""
-	if week <= 52 and not flags.get("arc_jaehyuk_reunion_seen", false) and not read(REUNION) and room_for_introduction(week):
-		return REUNION
-	if week in [55, 56] and photo_due(week):
-		return PHOTO
-	if week == 57 and not read(OFFICE) and not passed(OFFICE):
-		var reply := choice_receipt(PHOTO)
-		if int(reply.get("turn", 0)) >= 49 and reply.get("choice_index") == 0:
-			return OFFICE
-	return ""
 
 
 static func _office_visit_available() -> bool:

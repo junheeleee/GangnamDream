@@ -41,6 +41,7 @@ func _ready() -> void:
 	_check_first_line()
 	_check_race_return()
 	_check_hanbit_recruitment()
+	_check_spring_meetings()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1057,3 +1058,87 @@ func _check_hanbit_recruitment() -> void:
 			errors.append("acceptance after job change lost the start date")
 		GameState.current_job = {}
 		_expect(SCHEDULE.pick(SLOT, reply, flags), "", "accepted offer is not repeated")
+
+
+func _check_spring_meetings() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	const SPRING := "spring_meetings"
+	const CRASH := "arc_jiyeon_01_crash"
+	var flags := {}
+	var reads := {}
+	var rows: Array = SCHEDULE.TABLE.data.slots[SPRING].duplicate(true)
+	rows.reverse()
+	GameState.flags = flags
+	GameState.event_log = []
+	GameState.cast = {}
+	GameState.turn = 49
+	_expect(SCHEDULE.pick(SPRING, 50, flags), "", "legacy profile does not reserve spring")
+	_expect(SCHEDULE.pick("jiyeon_recovery", 16, flags), "", "legacy accident too early")
+	_expect(SCHEDULE.pick("jiyeon_recovery", 17, flags), CRASH, "legacy accident")
+	_expect(SCHEDULE.pick("jaehyuk_recovery", 18, flags), "", "legacy reunion too early")
+	_expect(SCHEDULE.pick("jaehyuk_recovery", 19, flags), FILM.REUNION, "legacy reunion")
+	flags.arc_jiyeon_crash_seen = true
+	_expect(SCHEDULE.pick("jiyeon_recovery", 49, flags), FILM.STOP, "legacy stop has no year-two hold")
+	flags.clear()
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}
+	for week in range(1, 241):
+		var expected := FILM.REUNION if week in [50, 51, 52] else ""
+		if week >= 58 and week <= 80:
+			expected = CRASH
+		_expect(SCHEDULE.select(rows, week, flags), expected, "unmet at week %d" % week)
+		_expect(SCHEDULE.pick("jaehyuk_recovery", week, flags),
+				FILM.REUNION if week >= 50 else "", "catch up with Jaehyuk %d" % week)
+	GameState.event_log = [{"event_id": FILM.DAEUN_FIRST, "turn": 48}]
+	_expect(SCHEDULE.pick(SPRING, 52, flags), "", "another introduction four weeks ago")
+	_expect(SCHEDULE.pick("jaehyuk_recovery", 52, flags), "", "recovery respects the spacing")
+	_expect(SCHEDULE.pick("jaehyuk_recovery", 53, flags), FILM.REUNION, "five weeks apart")
+	GameState.event_log = []
+	reads["50"] = [{"event_id": FILM.REUNION, "turn": 50, "choice_index": 0}]
+	_expect(SCHEDULE.pick(SPRING, 51, flags), "", "do not replay a recorded reunion")
+	flags.arc_jaehyuk_reunion_seen = true
+	for week in range(50, 58):
+		if FILM.photo_due(week) != (week in [53, 54, 55, 56]):
+			errors.append("photo fallback changed at %d" % week)
+		_expect(SCHEDULE.pick(SPRING, week, flags), FILM.PHOTO if week in [55, 56] else "", "photo priority %d" % week)
+	reads["50"][0].choice_index = 1
+	_expect(SCHEDULE.pick(SPRING, 55, flags), "", "kept distance")
+	reads.clear()
+	GameState.event_log = [{"event_id": FILM.PHOTO, "turn": 55, "choice_index": 0}]
+	_expect(SCHEDULE.pick(SPRING, 57, flags), FILM.OFFICE, "old log records sending the photo")
+	reads["55"] = [{"event_id": FILM.PHOTO, "turn": 55, "choice_index": 1}]
+	_expect(SCHEDULE.pick(SPRING, 57, flags), "", "did not send, despite old log")
+	reads["55"][0].choice_index = 0
+	reads["55"][0].turn = 48
+	_expect(SCHEDULE.pick(SPRING, 57, flags), "", "last year's photo cannot open the office")
+	reads["55"][0].turn = 55
+	_expect(SCHEDULE.pick(SPRING, 57, flags), FILM.OFFICE, "office invitation after sending the photo")
+	flags.year_one_passed_invitations = {FILM.OFFICE: true}
+	_expect(SCHEDULE.pick(SPRING, 57, flags), "", "office declined")
+	flags.erase("year_one_passed_invitations")
+	reads["57"] = [{"event_id": "arc_father_medication", "turn": 57}]
+	_expect(SCHEDULE.pick(SPRING, 57, flags), "", "another choice occupies the evening")
+	reads["56"] = [{"event_id": FILM.OFFICE, "turn": 56}]
+	reads.erase("57")
+	_expect(SCHEDULE.pick(SPRING, 57, flags), "", "already visited")
+	reads.clear()
+	GameState.cast = {}
+	GameState.event_log = []
+	reads["58"] = [{"event_id": "arc_father_medication", "turn": 58}]
+	_expect(SCHEDULE.pick(SPRING, 58, flags), "", "no introduction on a busy week")
+	reads["58"][0].event_id = CRASH
+	_expect(SCHEDULE.pick(SPRING, 59, flags), "", "crash already read")
+	if GameState.cast.has("jiyeon"):
+		errors.append("blocked preview initialized Jiyeon")
+	reads.clear()
+	GameState.cast.jiyeon = {"met": true}
+	_expect(SCHEDULE.pick(SPRING, 60, flags), "", "old save already knows Jiyeon")
+	flags.arc_jiyeon_crash_seen = true
+	GameState.event_log = [{"event_id": CRASH, "turn": 61}]
+	_expect(SCHEDULE.pick(SPRING, 63, flags), "", "only two weeks since the accident")
+	_expect(SCHEDULE.pick(SPRING, 64, flags), FILM.STOP, "bus stop after three weeks")
+	for week in [33, 34, 48, 49, 62, 63, 81]:
+		_expect(SCHEDULE.pick("jiyeon_recovery", week, flags),
+				FILM.STOP if week in [34, 48, 63, 81] else "", "stop recovery %d" % week)
+	reads["66"] = [{"event_id": FILM.JIYEON, "turn": 66}]
+	_expect(SCHEDULE.pick(SPRING, 67, flags), "", "second meeting supersedes bus stop")
+	_expect(SCHEDULE.pick("jiyeon_recovery", 81, flags), "", "do not recover after second meeting")

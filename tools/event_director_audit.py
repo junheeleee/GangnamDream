@@ -375,6 +375,7 @@ def year_one_receipt_owned_ids(main_source: str) -> set[str]:
 
 def scheduled_arc_ids(events: list[dict[str, Any]]) -> set[str]:
     by_id = {str(event["id"]) for event in events}
+    choice_counts = {str(event["id"]): len(event.get("choices", [])) for event in events}
     source = MAIN_GAME.read_text(encoding="utf-8")
     try:
         block = source.split("func _next_arc_id(", 1)[1].split("\nfunc ", 1)[0]
@@ -391,6 +392,9 @@ def scheduled_arc_ids(events: list[dict[str, Any]]) -> set[str]:
                           row["when"].get("closed_visit", {}).get("after"), row["when"].get("unless_read")):
                 if event and event not in by_id:
                     raise ValueError(f"Unregistered reading before {row['id']}: {event}")
+            answer = row["when"].get("choice_receipt")
+            if answer and answer["index"] >= choice_counts.get(answer["event"], 0):
+                raise ValueError(f"Unregistered choice before {row['id']}: {answer}")
             previous = row["when"].get("week_after_choice")
             if previous and previous not in by_id:
                 raise ValueError(f"Unregistered choice before {row['id']}: {previous}")

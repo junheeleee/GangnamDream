@@ -32,9 +32,9 @@ VISUAL_PATH = ROOT / "assets" / "event_visual_contracts.json"
 AUDIO_PATH = ROOT / "assets" / "scene_audio_manifest.json"
 EVENT_EN_DIR = ROOT / "content" / "events_en"
 
-# Includes the two existing appointments previously hidden behind HanbitRecruitment.
-EXPECTED_ROOT_COUNT = 419
-EXPECTED_EXPOSED_COUNT = 576
+# Also count the existing photo reply previously returned only by YearOneFilm.
+EXPECTED_ROOT_COUNT = 420
+EXPECTED_EXPOSED_COUNT = 577
 ALLOWED_DOMAINS = {
     "employment",
     "housing",

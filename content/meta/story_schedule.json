@@ -18,6 +18,13 @@
       {"id":"hyunsu_result_pass","weeks":[26,29],"priority":20,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen","hyunsu_encouraged"],"none":["hyunsu_passed","hyunsu_failed"]}},
       {"id":"hyunsu_result_fail","weeks":[26,29],"priority":30,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen"],"none":["hyunsu_passed","hyunsu_failed","hyunsu_encouraged"],"hyunsu_receipt":false}}
     ],
+    "spring_meetings": [
+      {"id":"arc_jaehyuk_01_reunion","weeks":[50,52],"priority":10,"when":{"full_run":true,"free_week":true,"none":["arc_jaehyuk_reunion_seen"],"unread_introduction":true}},
+      {"id":"arc_y1_jaehyuk_photo_reply","weeks":[55,56],"priority":20,"when":{"full_run":true,"free_week":true,"reunion_photo":true}},
+      {"id":"arc_y1_jaehyuk_open_door","weeks":[57,57],"priority":30,"when":{"full_run":true,"free_week":true,"pending_invitation":true,"choice_receipt":{"event":"arc_y1_jaehyuk_photo_reply","index":0,"min_week":49}}},
+      {"id":"arc_jiyeon_01_crash","weeks":[58,80],"priority":40,"when":{"full_run":true,"free_week":true,"none":["arc_jiyeon_crash_seen","arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing","unread_introduction":true,"unmet":"jiyeon"}},
+      {"id":"arc_jiyeon_02_store","weeks":[63,80],"priority":50,"when":{"full_run":true,"free_week":true,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing","after_meeting":{"person":"jiyeon","weeks":3}}}
+    ],
     "jiyeon_promises": [
       {"id":"arc_y1_jiyeon_second_crossing","weeks":[20,34],"priority":10,"when":{"full_run":true,"jiyeon_shared_number":true,"pending_invitation":true}},
       {"id":"arc_y1_jiyeon_second_crossing","weeks":[66,67],"priority":20,"when":{"full_run":true,"jiyeon_shared_number":true,"pending_invitation":true}},
@@ -133,6 +140,12 @@
       {"id":"arc_father_quiet_call","weeks":[16,19],"priority":20,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_quiet_call_seen"]}},
       {"id":"arc_father_02_signal","weeks":[21,null],"priority":30,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_02_done"]}}
     ],
+    "jiyeon_recovery": [
+      {"id":"arc_jiyeon_01_crash","weeks":[17,null],"priority":10,"when":{"full_run":false,"none":["arc_jiyeon_crash_seen"]}},
+      {"id":"arc_jiyeon_02_store","weeks":[34,null],"priority":20,"when":{"full_run":false,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"]}},
+      {"id":"arc_jiyeon_02_store","weeks":[34,48],"priority":30,"when":{"full_run":true,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing"}},
+      {"id":"arc_jiyeon_02_store","weeks":[63,null],"priority":40,"when":{"full_run":true,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing"}}
+    ],
     "visit_followups": [
       {"id":"arc_sangchul_02_coffee","weeks":[28,null],"priority":10,"when":{"all":["arc_sangchul_met_seen"],"none":["arc_sangchul_02_seen"]}},
       {"id":"arc_four_months_in","weeks":[22,null],"priority":20,"when":{"all":["arc_gangnam_visit_alone_seen"],"none":["arc_four_months_seen"]}}
@@ -165,6 +178,10 @@
       {"id":"hyunsu_exam_day","weeks":[24,28],"priority":40,"when":{"all":["arc_hyunsu_night_seen"],"none":["hyunsu_exam_day_seen"],"any_of":[{"full_run":false},{"from_week":26}]}},
       {"id":"hyunsu_result_pass","weeks":[25,null],"priority":50,"when":{"all":["hyunsu_exam_day_seen","hyunsu_encouraged"],"none":["hyunsu_passed","hyunsu_failed"]}},
       {"id":"hyunsu_result_fail","weeks":[25,null],"priority":60,"when":{"all":["hyunsu_exam_day_seen"],"none":["hyunsu_passed","hyunsu_failed","hyunsu_encouraged"],"hyunsu_receipt":false}}
+    ],
+    "jaehyuk_recovery": [
+      {"id":"arc_jaehyuk_01_reunion","weeks":[19,null],"priority":10,"when":{"full_run":false,"none":["arc_jaehyuk_reunion_seen"]}},
+      {"id":"arc_jaehyuk_01_reunion","weeks":[50,null],"priority":20,"when":{"full_run":true,"none":["arc_jaehyuk_reunion_seen"],"room_for_introduction":true}}
     ],
     "wealth_isolation": [
       {"id":"arc_money_loneliness","weeks":[20,null],"priority":10,"when":{"min_assets":100000000,"none":["arc_money_loneliness_seen"]},"prefer":{"father_passed":false},"fallback":"arc_money_loneliness_father_passed"}

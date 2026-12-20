@@ -93,7 +93,9 @@ func _ready() -> void:
 	check(H.scheduled_event(38, GameState.flags) == H.INTERVIEW, "second interview")
 	H.completed(H.INTERVIEW, 38, GameState.flags, 1)
 	check(H.scheduled_event(41, GameState.flags) == H.OFFER, "second offer")
-	check(FILM.reunion_evening(38, {}).is_empty() and FILM.spring_meeting(25, {}).is_empty(), "early cast")
+	var schedule := preload("res://systems/StoryScheduler.gd")
+	for week in [25, 38]:
+		check(schedule.pick("spring_meetings", week, GameState.flags).is_empty(), "early cast")
 	for rank in 4:
 		var list := B.work_sheet(27, rank)
 		check(list.size() == 3 + rank and list == B.work_sheet(27, rank), "unstable work")

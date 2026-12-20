@@ -31,7 +31,7 @@ META_FLAGS = frozenset(re.findall(r'data\["(\w+)"\] = true',
                                   (ROOT / "autoloads/MetaProgression.gd").read_text(encoding="utf-8")))
 KEYS = ("present", "all", "none")
 FILM_CHECKS = ("unread_introduction", "track_visited", "second_shop_visit", "free_week", "has_invitations",
-               "jiyeon_shared_number", "pending_invitation")
+               "jiyeon_shared_number", "pending_invitation", "room_for_introduction", "reunion_photo")
 # Each bridge slot can consume a choice and then fall through to the next.
 BRIDGE_SLOTS = ("first_settlement", "thin_wall", "investment_guidance",
                 "first_salary", "office_routine", "night_routine")
@@ -51,7 +51,7 @@ def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "first_line", "closed_visit", "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
-        "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read",
+        "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read", "choice_receipt", "unmet",
         "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "from_week",
         "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
@@ -98,6 +98,17 @@ def validate_conditions(conditions, where, *, alternative=False):
                 and rule["activity"] in ("racetrack", "holdem", "jeongseon_casino")
                 and type(rule["min_weeks"]) is int and 1 <= rule["min_weeks"] <= 240,
                 where + " closed visit")
+    if "unmet" in conditions:
+        require(not alternative and conditions.get("unread_introduction") and conditions.get("free_week")
+                and conditions["unmet"] in ("sangchul", "daeun", "hyunsu", "mentor", "jiyeon", "jaehyuk"),
+                where + " unmet character")
+    if "choice_receipt" in conditions:
+        reply = conditions["choice_receipt"]
+        require(not alternative and conditions.get("full_run") is True and isinstance(reply, dict)
+                and set(reply) == {"event", "index", "min_week"} and name(reply["event"])
+                and type(reply["index"]) is int and reply["index"] >= 0
+                and type(reply["min_week"]) is int and 1 <= reply["min_week"] <= 240,
+                where + " choice receipt")
     if "meeting_receipt" in conditions:
         receipt = conditions["meeting_receipt"]
         require(not alternative and conditions.get("full_run") is True
@@ -274,12 +285,15 @@ def validate(table, main):
     order = [slot for _, slot in calls]
     require(order.index("before_recruitment") < order.index("hanbit_recruitment") < order.index("exam_calendar"),
             "recruitment priority")
-    require(order.index("exam_calendar") < order.index("jiyeon_promises")
+    require(order.index("exam_calendar") < order.index("spring_meetings") < order.index("jiyeon_promises")
             < order.index("first_year_reunion") < order.index("first_year_choices")
             < order.index("first_year_returns") < order.index("year_boundary")
             < order.index("first_night_recovery") < order.index("first_month_home")
             < order.index("move_out"), "year and moving-day priority")
-    require(order.index("father_calls") < order.index("visit_followups") < order.index("first_salary"),
+    require(order.index("study_and_exam") < order.index("jaehyuk_recovery") < order.index("wealth_isolation"),
+            "Jaehyuk recovery priority")
+    require(order.index("father_calls") < order.index("jiyeon_recovery")
+            < order.index("visit_followups") < order.index("first_salary"),
             "Gangnam visit recovery priority")
     require(order.index("first_salary") < order.index("first_loss") < order.index("office_routine"),
             "first loss must follow salary and precede office routine")
@@ -327,6 +341,12 @@ def validate(table, main):
             if "meeting_receipt" in row["when"]:
                 require(row["when"]["meeting_receipt"]["event"] != row["id"]
                         and "fallback" not in row, where + " ambiguous reunion")
+            if slot == "spring_meetings":
+                require(row["when"].get("free_week") and "prefer" not in row, where + " occupied spring week")
+            if "choice_receipt" in row["when"]:
+                choice = row["when"]["choice_receipt"]
+                require(choice["event"] != row["id"] and choice["min_week"] < first
+                        and row["when"].get("pending_invitation"), where + " prior invitation answer")
             if slot == "jiyeon_promises":
                 require(row["when"].get("pending_invitation") and not row["when"].get("free_week"),
                         where + " promised contact must check its own read and pass history")
@@ -353,7 +373,7 @@ def validate(table, main):
                 require(name(row["fallback"]) and row["fallback"] != row["id"]
                         and row["prefer"], where + " fallback")
                 validate_conditions(row["prefer"], where)
-                require(not {"meeting_receipt", "unless_read", "first_line", "closed_visit"} & row["prefer"].keys(),
+                require(not {"meeting_receipt", "choice_receipt", "unmet", "unless_read", "first_line", "closed_visit"} & row["prefer"].keys(),
                         where + " receipt must gate the whole row")
             for guard in (row["when"], row.get("prefer", {})):
                 for condition in (guard, *guard.get("any_of", [])):
@@ -373,6 +393,9 @@ def validate(table, main):
                     if "has_invitations" in condition:
                         require("fallback" not in row and condition is row["when"]
                                 and condition.get("free_week"), where + " unguarded invitation")
+                    if "reunion_photo" in condition:
+                        require(condition is row["when"] and row["id"] == "arc_y1_jaehyuk_photo_reply"
+                                and slot == "spring_meetings", where + " invalid photo reply")
                     if "unread_introduction" in condition:
                         require("fallback" not in row and condition is row["when"],
                                 where + " ambiguous introduction")

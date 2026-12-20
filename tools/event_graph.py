@@ -27,6 +27,17 @@ def scheduled_sections():
                 label += " · 지연과 연락처를 주고받은 뒤"
             if "week_after_choice" in row["when"]:
                 label = "지연과 두 번째로 만난 다음 주" if slot == "jiyeon_promises" else "선택한 다음 주"
+            if slot == "spring_meetings":
+                label += " · 다른 선택이 없는 주"
+                if row["when"].get("reunion_photo"):
+                    label += " · 재혁과 반갑게 재회한 뒤"
+                if "choice_receipt" in row["when"]:
+                    since = row["when"]["choice_receipt"]["min_week"]
+                    label += f" · {since}주 이후 사진을 보내고 사무실 초대를 수락"
+                if "after_meeting" in row["when"]:
+                    label += f" · 지연을 처음 만난 지 {row['when']['after_meeting']['weeks']}주 이상"
+            if slot in ("jiyeon_recovery", "jaehyuk_recovery"):
+                label += " · 본편에서 놓친 만남" if row["when"]["full_run"] else " · 이전 진행 방식"
             if "meeting_receipt" in row["when"]:
                 low, high = row["when"]["meeting_receipt"]["weeks_ago"]
                 interval = str(low) if low == high else f"{low}~{high}"
@@ -104,14 +115,18 @@ def scheduled_sections():
                     label += " · " + ", ".join(required)
             for target in story_schedule.targets([row]):
                 windows.setdefault(target, []).append((first, label))
+    characters = {
+        "arc_jiyeon_01_crash": ("지연 1: 접촉", "jiyeon"),
+        "arc_jiyeon_02_store": ("지연 2: 또, 너", "jiyeon"),
+        "arc_jaehyuk_01_reunion": ("재혁 1: 10년 만에", "jaehyuk"),
+        "arc_y1_jaehyuk_photo_reply": ("사진 한 장", "jaehyuk"),
+        "arc_y1_jaehyuk_open_door": ("술잔 다음의 일터", "jaehyuk"),
+    }
     for event_id in sorted(windows, key=lambda key: (key in specializations, min(windows[key])[0])):
         group = "spec" if event_id in specializations else "schedule"
-        label = " / ".join(text for _, text in windows[event_id])
-        if event_id == "arc_jiyeon_02_store":
-            label += " / 63~80주 봄 재회 / 34주부터 놓친 장면 복구(본편 49~62주 제외)"
-            yield event_id, "지연 2: 또, 너", "jiyeon", label
-        else:
-            yield event_id, None, group, label
+        label = " / ".join(text for _, text in sorted(windows[event_id], key=lambda item: item[0]))
+        title, group = characters.get(event_id, (None, group))
+        yield event_id, title, group, label
 
 
 # 아크 이벤트 순서 (MainGame._next_arc_id 기준 — 직접 관리하는 주요 분기점)
@@ -123,14 +138,12 @@ ARC_SEQUENCE = [
     ("story_pressure",         "프롤로그 5: 더는 못 미룬다",      "prologue",   None),
     ("v2_opening_application_send", "V2 새 진입: 실제 지원",       "prologue",   "첫 계획 전"),
     *scheduled_sections(),
-    ("arc_jiyeon_01_crash",       "지연 1: 접촉",                      "jiyeon",  "t≥17"),
     ("arc_jiyeon_03_offer",       "지연 3: 갚고 싶어요",               "jiyeon",  "t≥23, store_seen"),
     ("arc_jiyeon_03b_lunch",      "지연 3b: 그녀의 세계",              "jiyeon",  "t≥27, offer_seen"),
     ("arc_daeun_03_fork",         "다은 3: 분기",                      "daeun",   "t≥23, 호감도≥12"),
     ("arc_father_03_hospital",    "아버지 3: 병원",                    "father",  "t≥32"),
     ("arc_father_04_visit",       "아버지 4: 방문",                    "father",  "t≥35"),
     ("arc_father_05_after_visit", "아버지 5: 방문 이후",               "father",  "father_hospital_seen"),
-    ("arc_jaehyuk_01_reunion",    "재혁 1: 10년 만에",                 "jaehyuk", "t≥27"),
     ("arc_jaehyuk_01b_real_face", "재혁 1b: 야, 사실 나도...",         "jaehyuk", "t≥29, reunion_seen"),
     ("arc_jaehyuk_02_bond",       "재혁 2: 형 동생",                   "jaehyuk", "t≥32, reunion_seen"),
     ("arc_jaehyuk_02b_favor",     "재혁 2b: 조건 없는 도움",           "jaehyuk", "t≥34, bond_seen"),

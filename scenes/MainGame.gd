@@ -8850,10 +8850,7 @@ func _next_arc_id(
 			return exam_id
 		# Preserve promises already made on older saves. In new runs the
 		# accident, the bus stop and the first voluntary contact land in Y2.
-		var friend := YEAR_ONE_FILM.reunion_evening(t, f)
-		if not friend.is_empty():
-			return friend
-		var spring := YEAR_ONE_FILM.spring_meeting(t, f)
+		var spring := STORY_SCHEDULER.pick("spring_meetings", t, f)
 		if not spring.is_empty():
 			return spring
 		var promise_id := STORY_SCHEDULER.pick("jiyeon_promises", t, f)
@@ -9159,13 +9156,9 @@ func _next_arc_id(
 			and not f.get("arc_father_06_seen", false):
 		return "arc_father_06_confession"
 
-	# ══ 3구간: 여주인공 (턴 17+) ═══════════════════════
-	if t >= 17 and not FULL_STORY_FLOW.is_full_run() and not f.get("arc_jiyeon_crash_seen", false):
-		return "arc_jiyeon_01_crash"
-	if f.get("arc_jiyeon_crash_seen", false) and not f.get("arc_jiyeon_store_seen", false) and t >= 34 \
-			and (not FULL_STORY_FLOW.is_full_run() or t < 49 or t >= 63) \
-			and not (FULL_STORY_FLOW.is_full_run() and YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON)):
-		return "arc_jiyeon_02_store"
+	var jiyeon_recovery := STORY_SCHEDULER.pick("jiyeon_recovery", t, f)
+	if not jiyeon_recovery.is_empty():
+		return jiyeon_recovery
 	if _story_event_prerequisites_met("arc_jiyeon_03b_lunch", t, f):
 		return "arc_jiyeon_03b_lunch"
 
@@ -9291,8 +9284,9 @@ func _next_arc_id(
 			and not f.get("hyunsu_year5_call_seen", false):
 		return "hyunsu_year5_call"
 
-	if t >= 19 and not f.get("arc_jaehyuk_reunion_seen", false) and (not FULL_STORY_FLOW.is_full_run() or (t >= 50 and YEAR_ONE_FILM.room_for_introduction(t))):
-		return "arc_jaehyuk_01_reunion"
+	var jaehyuk_recovery := STORY_SCHEDULER.pick("jaehyuk_recovery", t, f)
+	if not jaehyuk_recovery.is_empty():
+		return jaehyuk_recovery
 	if t >= (60 if FULL_STORY_FLOW.is_full_run() else 56) and f.get("arc_jaehyuk_reunion_seen", false) \
 			and not f.get("arc_jaehyuk_01b_seen", false) \
 			and not f.get("arc_jaehyuk_bond_seen", false):
