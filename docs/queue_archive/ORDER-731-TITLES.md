@@ -1174,3 +1174,8 @@
 - [x] 일정표 33묶음 98행 89장면. `_next_arc_id`는 1,020줄 그대로이고 바깥의 재회 판정 함수를 지웠다. 이관 전후 23,040건의 판정과 상태 변화가 일치했다. 이 중 11,520건은 미리보기였다. 별도로 조건 1,904,640건을 계산해 이전 규칙과 대조했고 변조 119건을 모두 찾아냈다. 영향 검사 120개 통과.
 - [x] 기준 `3f99ca73a`와 대조한 12경로 2,880주에서 장면 진입 2,834건과 선택 2,774건의 순서, 중복, 엔딩이 모두 같았다. 직장 12판·투자 2판·도박 2판·창업 1판·다은 7판·지연 1판, 아버지 생존 8판·별세 4판을 확인했다. 기존 저장 44개와 이관 직전 저장 9개를 열었고, 새로 확보한 9개의 모든 선택에서 뒤따른 세 장면씩 72개도 일치했다. 근거는 `build/schedule731/batch17` 아래 `before`, `post`, `negative.log`, `plays.log`, `plays/observed.json`, `cross`, `extra.log`, `forks.log`, `review/impact.log`에 있다.
 - [~] 다음은 원격 CI 녹색 확인 후 47주에 첫 제안을 돌아보는 장면과 경마장 재방문을 확인한다. 12판에서는 47주 회상이 세 갈래로 열렸다. 경마 재방문은 75주에만 3판이어서 41~44주와 46주의 조건은 별도 검증이 필요하다.
+
+### 12월 20일 · 첫해 제안과 경마장 재방문
+
+- [x] [첫 만남 뒤 재회](https://github.com/junheeleee/GangnamDream/actions/runs/50590824271) 원격 검사 두 작업을 통과했다. 이관 전 7e0ea87bd에서 29,952건의 판정과 41·47·75주 선택 직전 저장 6개를 확보했다.
+- [~] 착수 — 만지는 파일: content/meta/story_schedule.json, scenes/MainGame.gd, systems/{FullStoryFlow,StoryScheduler,YearOneFilm}.gd, tools/{story_schedule.py,StoryScheduleCheck.gd,event_director_audit.py,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md, docs/history/WORK_LOG_2026-12-11_day.md와 이 기록. 8~46주에 남겨 두는 회상과 47주에 실제로 여는 조건을 구분한다. 41~44주와 46주의 경마장 재방문에는 앞서 마친 방문이 필요하다. 12경로 240주, 저장 59개와 선택 이후의 장면을 비교한다.
