@@ -53,7 +53,7 @@ def validate_conditions(conditions, where, *, alternative=False):
         "first_line", "closed_visit", "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read", "choice_receipt", "unmet",
         "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
-        "hyunsu_receipt", "unless_deferred", "from_week",
+        "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week",
         "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
         "min_investment_skill", "unrealized_loss", "story_rule",
         "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
@@ -83,6 +83,9 @@ def validate_conditions(conditions, where, *, alternative=False):
         require(type(conditions["hyunsu_receipt"]) is bool, where + " exam evidence")
     if "unless_deferred" in conditions:
         require(conditions["unless_deferred"] is True, where + " pending event")
+    if "unless_deferred_event" in conditions:
+        require(name(conditions["unless_deferred_event"]) and "unless_deferred" not in conditions,
+                where + " named pending event")
     if "meta" in conditions:
         require(name(conditions["meta"]) and conditions["meta"] in META_FLAGS, where + " meta")
     if "first_meeting" in conditions:
@@ -303,6 +306,9 @@ def validate(table, main):
     require(order.index("wealth_isolation") < order.index("resignation")
             < order.index("asset_milestones") < order.index("specialization_outcomes"),
             "resignation and asset milestone priority")
+    require(order.index("exam_recovery") < order.index("specialization_outcomes")
+            < order.index("hyunsu_recovery"), "exam recovery before legacy career change")
+    pending_sources = set()
     for var, slot in calls:
         bridge = ""
         if slot in BRIDGE_SLOTS:
@@ -422,12 +428,16 @@ def validate(table, main):
                     if "hyunsu_receipt" in condition:
                         require(SLOT_CONTEXT.get(slot) in (EXAM_PROBE, EXAM_SNAPSHOT),
                                 where + " missing exam context")
+                    if "unless_deferred_event" in condition:
+                        pending_sources.add(condition["unless_deferred_event"])
                     if "unless_deferred" in condition:
                         require("fallback" not in row, where + " ambiguous pending target")
         # Rows with a lazy cast read must run after all higher-priority rows.
         if any("read_affinity_first" in row for row in slots[slot]):
             require([row["priority"] for row in slots[slot]] == sorted(priorities),
                     slot + " early affinity read requires priority order")
+    scheduled = {event for rows in slots.values() for event in targets(rows)}
+    require(pending_sources <= scheduled, "unknown deferred event " + str(sorted(pending_sources - scheduled)))
     validate_hanbit(slots["hanbit_recruitment"])
     return slots
 
@@ -503,6 +513,8 @@ def legacy_pick(rows, state, *, father_passed=None):
         if "from_week" in c and state.t < c["from_week"]:
             return False
         if c.get("unless_deferred") and state.has_deferred_event(row["id"]):
+            return False
+        if "unless_deferred_event" in c and state.has_deferred_event(c["unless_deferred_event"]):
             return False
         # Legacy A/B runs have no V2 exam receipt.
         if "hyunsu_receipt" in c and c["hyunsu_receipt"] != getattr(state, "hyunsu_receipt", False):

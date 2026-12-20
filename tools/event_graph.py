@@ -84,6 +84,11 @@ def scheduled_sections():
                 label += " · 공동주거 중 제외"
             if slot == "first_night_recovery":
                 label += " · 퇴실 장면 뒤 누락된 첫날"
+            if slot == "hyunsu_recovery":
+                if "unless_deferred_event" in row["when"]:
+                    label += " · 이전 저장에서 불합격 장면을 보지 않았고 예약도 없을 때"
+                else:
+                    label += " · 현수가 진로를 바꾼 뒤 첫 재회"
             if slot == "asset_milestones":
                 cond = row["when"]
                 if "min_assets" in cond:

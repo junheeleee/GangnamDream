@@ -201,6 +201,9 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	# Delayed follow-ups own their turn even if the recovery window is open.
 	if conditions.get("unless_deferred", false) and GameState.has_deferred_event(facts.event_id):
 		return false
+	# An older save may use a different scene to recover the same transition.
+	if conditions.has("unless_deferred_event") and GameState.has_deferred_event(conditions.unless_deferred_event):
+		return false
 	if conditions.has("hyunsu_receipt"):
 		var known: Variant = facts.context.get("hyunsu_receipt")
 		if known is Callable:

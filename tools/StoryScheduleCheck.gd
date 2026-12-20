@@ -43,6 +43,7 @@ func _ready() -> void:
 	_check_hanbit_recruitment()
 	_check_spring_meetings()
 	_check_asset_milestones()
+	_check_hyunsu_recovery()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1202,3 +1203,44 @@ func _check_asset_milestones() -> void:
 	_expect(SCHEDULE.pick(SLOT, 46, flags, ctx), "arc_opp_jiyeon_win", "win wins a conflicting save")
 	flags.arc_opp_jiyeon_result_seen = true
 	_expect(SCHEDULE.pick(SLOT, 46, flags, ctx), "", "presale result only once")
+
+
+func _check_hyunsu_recovery() -> void:
+	const SLOT := "hyunsu_recovery"
+	const EXAM := "arc_hyunsu_exam_fail"
+	const PIVOT := "hyunsu_pivot"
+	const REUNION := "hyunsu_reunion_later"
+	var saved_queue := GameState.deferred_events
+	GameState.deferred_events = []
+	var flags := {"hyunsu_failed": true}
+	_expect(SCHEDULE.pick(SLOT, 35, {}), "", "no failed exam")
+	_expect(SCHEDULE.pick(SLOT, 34, flags), "", "too early for old career change")
+	_expect(SCHEDULE.pick("exam_recovery", 45, flags), EXAM, "regular exam takes precedence")
+	_expect(SCHEDULE.pick("exam_recovery", 46, flags), "", "regular exam expired")
+	for week in [35, 45, 46, 50]:
+		_expect(SCHEDULE.pick(SLOT, week, flags), PIVOT, "missing exam in old save")
+		for due in [week - 1, week, week + 1]:
+			var pending := [{"event_id": PIVOT, "trigger_turn": week + 1}]
+			GameState.deferred_events = pending.duplicate(true)
+			_expect(SCHEDULE.pick(SLOT, week, flags), PIVOT, "only the exam blocks the fallback")
+			pending.append({"event_id": EXAM, "trigger_turn": due})
+			GameState.deferred_events = pending.duplicate(true)
+			_expect(SCHEDULE.pick(SLOT, week, flags), "", "deferred exam still owns the transition")
+			if GameState.deferred_events != pending:
+				errors.append("checking the exam changed the deferred queue")
+		GameState.deferred_events = []
+	_expect(SCHEDULE.pick(SLOT, 51, flags), "", "old career change expired")
+	flags.arc_hyunsu_exam_fail_seen = true
+	_expect(SCHEDULE.pick(SLOT, 46, flags), "", "already read the exam result")
+	_expect(SCHEDULE.pick(SLOT, 73, flags), "", "failure alone cannot trigger reunion")
+	flags.erase("arc_hyunsu_exam_fail_seen")
+	flags.hyunsu_pivoted = true
+	_expect(SCHEDULE.pick(SLOT, 46, flags), "", "already changed career")
+	flags.erase("hyunsu_failed")
+	_expect(SCHEDULE.pick(SLOT, 72, flags), "", "no early reunion")
+	GameState.deferred_events = [{"event_id": EXAM, "trigger_turn": 74}]
+	for week in [73, 240]:
+		_expect(SCHEDULE.pick(SLOT, week, flags), REUNION, "reunion needs only the career change")
+	flags.hyunsu_reconnected = true
+	_expect(SCHEDULE.pick(SLOT, 240, flags), "", "reunion only once")
+	GameState.deferred_events = saved_queue

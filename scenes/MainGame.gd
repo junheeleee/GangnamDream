@@ -9405,19 +9405,10 @@ func _next_arc_id(
 			and VISITS.daeun_recall_ready(VISITS.DA_STORE_MEMORY, t):
 		return "arc_daeun_later_echo"
 
-	# ── 현수 — 새 길 (턴 35~50, 불합격 이후) ──
-	# 신규 런은 arc_hyunsu_* 시간축이 담당한다. 이 장면은 구세이브 fallback이다.
-	if t >= 35 and t <= 50 \
-			and f.get("hyunsu_failed", false) \
-			and not f.get("arc_hyunsu_exam_fail_seen", false) \
-			and not GameState.has_deferred_event("arc_hyunsu_exam_fail") \
-			and not f.get("hyunsu_pivoted", false):
-		return "hyunsu_pivot"
-	# ── 현수 — 나중에 다시 만난 날 (M19 입구: 턴 73+, 피벗 이후) ──
-	if t >= 73 \
-			and f.get("hyunsu_pivoted", false) \
-			and not f.get("hyunsu_reconnected", false):
-		return "hyunsu_reunion_later"
+	var hyunsu_recovery := STORY_SCHEDULER.pick("hyunsu_recovery", t, f)
+	if not hyunsu_recovery.is_empty():
+		return hyunsu_recovery
+
 	# [유물 해금] 현수 명함 × 극도로 지친 Y4~Y5 — 연락해도 되는 사람
 	if t >= 145 and f.get("hyunsu_reconnected", false) \
 			and GameState.mental <= 35 \

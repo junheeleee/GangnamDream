@@ -204,6 +204,10 @@
       {"id":"arc_spec_speculator_result","weeks":[25,null],"priority":40,"when":{"all":["spec_speculator"],"none":["arc_spec_speculator_result_seen"]}},
       {"id":"arc_spec_tech_result","weeks":[25,null],"priority":50,"when":{"all":["spec_tech_founder"],"none":["arc_spec_tech_result_seen"]}},
       {"id":"arc_spec_social_result","weeks":[25,null],"priority":60,"when":{"all":["spec_social_entrepreneur"],"none":["arc_spec_social_result_seen"]}}
+    ],
+    "hyunsu_recovery": [
+      {"id":"hyunsu_pivot","weeks":[35,50],"priority":10,"when":{"all":["hyunsu_failed"],"none":["arc_hyunsu_exam_fail_seen","hyunsu_pivoted"],"unless_deferred_event":"arc_hyunsu_exam_fail"}},
+      {"id":"hyunsu_reunion_later","weeks":[73,null],"priority":20,"when":{"all":["hyunsu_pivoted"],"none":["hyunsu_reconnected"]}}
     ]
   }
 }
