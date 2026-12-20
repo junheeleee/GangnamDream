@@ -27,6 +27,13 @@
       {"id":"arc_y1_room_viewing","weeks":[25,43],"priority":20,"when":{"full_run":true,"free_week":true,"housing":"gosiwon","can_upgrade_housing":true,"unless_shared_home":true,"none":["arc_y1_room_viewing_seen"]}},
       {"id":"arc_y1_open_door_none","weeks":[45,45],"priority":30,"when":{"full_run":true,"free_week":true,"has_invitations":true}}
     ],
+    "first_year_returns": [
+      {"id":"callback_refused_first_line_year_end","weeks":[47,47],"priority":10,"reserve_from":8,"when":{"full_run":true,"first_line":"refused"}},
+      {"id":"callback_escaped_dirty_money_echo","weeks":[47,47],"priority":20,"reserve_from":8,"when":{"full_run":true,"first_line":"returned"}},
+      {"id":"callback_crossed_line_early_echo","weeks":[47,47],"priority":30,"reserve_from":8,"when":{"full_run":true,"first_line":"handed_over"}},
+      {"id":"race_number_three","weeks":[41,44],"priority":40,"when":{"full_run":true,"free_week":true,"unless_read":"race_number_three","closed_visit":{"after":"race_first_visit","activity":"racetrack","min_weeks":3}}},
+      {"id":"race_number_three","weeks":[46,46],"priority":50,"when":{"full_run":true,"free_week":true,"unless_read":"race_number_three","closed_visit":{"after":"race_first_visit","activity":"racetrack","min_weeks":3}}}
+    ],
     "year_boundary": [
       {"id":"chapter_card_33","weeks":[1,null],"priority":10,"when":{"all":["prologue_done"],"none":["chapter_33_seen"]}},
       {"id":"chapter_card_34","weeks":[1,null],"priority":20,"when":{"age":34,"none":["chapter_34_seen"]}},

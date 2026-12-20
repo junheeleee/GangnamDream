@@ -368,9 +368,8 @@ def year_one_receipt_owned_ids(main_source: str) -> set[str]:
         owned.add(crossing)
     if "YEAR_ONE_FILM.closing_call()" in main_source and "story_queue.append(YEAR_ONE_FILM.CALL)" in main_source:
         owned.add(constants["CALL"])
-    if "FULL_STORY_FLOW.year_one_first_line_callback()" in main_source and "return first_line" in main_source:
-        callback = flow.split("func year_one_first_line_callback()", 1)[1].split("\nstatic func ", 1)[0]
-        owned.update(re.findall(r'candidate = "(callback_[a-z0-9_]+)"', callback))
+    if "static func year_one_first_line_outcome()" in flow:
+        owned.update(row["id"] for row in slots["first_year_returns"] if "first_line" in row["when"])
     return owned
 
 
@@ -388,7 +387,8 @@ def scheduled_arc_ids(events: list[dict[str, Any]]) -> set[str]:
     }
     for rows in story_schedule.read().values():
         for row in rows:
-            for event in (row["when"].get("meeting_receipt", {}).get("event"), row["when"].get("unless_read")):
+            for event in (row["when"].get("meeting_receipt", {}).get("event"),
+                          row["when"].get("closed_visit", {}).get("after"), row["when"].get("unless_read")):
                 if event and event not in by_id:
                     raise ValueError(f"Unregistered reading before {row['id']}: {event}")
             previous = row["when"].get("week_after_choice")

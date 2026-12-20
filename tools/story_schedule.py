@@ -50,7 +50,7 @@ def name(key):
 def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
-        "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
+        "first_line", "closed_visit", "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit_requires", "meeting_receipt", "unless_read",
         "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "from_week",
@@ -87,6 +87,17 @@ def validate_conditions(conditions, where, *, alternative=False):
         require(name(conditions["meta"]) and conditions["meta"] in META_FLAGS, where + " meta")
     if "first_meeting" in conditions:
         require(conditions["first_meeting"] in ("sangchul", "daeun"), where + " first meeting")
+    if "first_line" in conditions:
+        require(not alternative and conditions.get("full_run") is True and
+                conditions["first_line"] in ("refused", "returned", "handed_over"),
+                where + " January decision")
+    if "closed_visit" in conditions:
+        rule = conditions["closed_visit"]
+        require(not alternative and conditions.get("full_run") is True and isinstance(rule, dict)
+                and set(rule) == {"after", "activity", "min_weeks"} and name(rule["after"])
+                and rule["activity"] in ("racetrack", "holdem", "jeongseon_casino")
+                and type(rule["min_weeks"]) is int and 1 <= rule["min_weeks"] <= 240,
+                where + " closed visit")
     if "meeting_receipt" in conditions:
         receipt = conditions["meeting_receipt"]
         require(not alternative and conditions.get("full_run") is True
@@ -199,8 +210,13 @@ def _routing_source(main):
             < head.find('STORY_SCHEDULER.pick("first_year_reunion"'), "keep contact after spring and before reunion")
     # A reunion already earned takes precedence over an otherwise free week.
     require(0 <= head.find("return reunion") < head.find('STORY_SCHEDULER.pick("first_year_choices"')
-            < head.find("FULL_STORY_FLOW.year_one_first_line_callback()"),
+            < head.find('STORY_SCHEDULER.pick("first_year_returns"') < head.find("YEAR_TWO_FILM.scheduled("),
             "first-year choices must follow the reunion and precede the first-line callback")
+    recall = body("_full_story_rhythm_recall_id")
+    require('STORY_SCHEDULER.reserved("first_year_returns", GameState.turn, GameState.flags)' in recall
+            and 'reservations = reservations + [{"event_id": reserved}]' in recall
+            and "EventManager.deferred_event_is_eligible, [], reservations)" in recall,
+            "earned callbacks must stay out of ordinary recall before their scheduled week")
     require('STORY_SCHEDULER.pick("year_boundary"' in head,
             "chapter cards and last nights must precede recovery")
     require('STORY_SCHEDULER.pick("first_month_home"' in graph,
@@ -220,7 +236,8 @@ def validate(table, main):
             "bridge slot order")
     order = [slot for _, slot in calls]
     require(order.index("exam_calendar") < order.index("jiyeon_promises")
-            < order.index("first_year_reunion") < order.index("first_year_choices") < order.index("year_boundary")
+            < order.index("first_year_reunion") < order.index("first_year_choices")
+            < order.index("first_year_returns") < order.index("year_boundary")
             < order.index("first_night_recovery") < order.index("first_month_home")
             < order.index("move_out"), "year and moving-day priority")
     require(order.index("father_calls") < order.index("visit_followups") < order.index("first_salary"),
@@ -250,7 +267,7 @@ def validate(table, main):
         require(isinstance(slots[slot], list) and slots[slot], slot)
         for row in slots[slot]:
             core = {"id", "weeks", "priority", "when"}
-            require(set(row) in (core, core | {"prefer", "fallback"}), slot)
+            require(set(row) in (core, core | {"prefer", "fallback"}, core | {"reserve_from"}), slot)
             where = slot + "/" + str(row["id"])
             require(name(row["id"]), where)
             priority = row["priority"]
@@ -276,6 +293,15 @@ def validate(table, main):
                         where + " promised contact must check its own read and pass history")
                 require(("jiyeon_shared_number" in row["when"]) != ("week_after_choice" in row["when"]),
                         where + " expected either a contact or a dated appointment")
+            require(("first_line" in row["when"]) == ("reserve_from" in row), where + " missing reservation")
+            if "reserve_from" in row:
+                require(slot == "first_year_returns" and first == last
+                        and type(row["reserve_from"]) is int and 1 <= row["reserve_from"] < first
+                        and set(row["when"]) == {"full_run", "first_line"}, where + " callback window")
+            if "closed_visit" in row["when"]:
+                require(row["when"].get("free_week") and row["when"].get("unless_read") == row["id"]
+                        and row["when"]["closed_visit"]["after"] != row["id"] and "fallback" not in row,
+                        where + " return requires a free week and a prior visit")
             if slot == "first_year_choices":
                 require(row["when"].get("free_week"), where + " missing choice history")
             if slot == "resignation":
@@ -288,7 +314,7 @@ def validate(table, main):
                 require(name(row["fallback"]) and row["fallback"] != row["id"]
                         and row["prefer"], where + " fallback")
                 validate_conditions(row["prefer"], where)
-                require(not {"meeting_receipt", "unless_read"} & row["prefer"].keys(),
+                require(not {"meeting_receipt", "unless_read", "first_line", "closed_visit"} & row["prefer"].keys(),
                         where + " receipt must gate the whole row")
             for guard in (row["when"], row.get("prefer", {})):
                 for condition in (guard, *guard.get("any_of", [])):
@@ -356,6 +382,8 @@ def flag_reads():
                         yield "jiyeon_shared_phone", f"story_schedule.json [{slot}/{row['id']}]"
                     if branch.get("pending_invitation"):
                         yield "year_one_passed_invitations", f"story_schedule.json [{slot}/{row['id']}]"
+                    if branch.get("closed_visit"):
+                        yield "free_gamble_visits", f"story_schedule.json [{slot}/{row['id']}]"
                     if branch.get("track_visited"):
                         yield "horse_world", f"story_schedule.json [{slot}/{row['id']}]"
                     for field in ("after_flag_week", "hanbit_requires"):

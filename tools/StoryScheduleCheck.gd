@@ -38,6 +38,8 @@ func _ready() -> void:
 	_check_jiyeon_promises()
 	_check_first_year_reunion()
 	_check_first_year_choices()
+	_check_first_line()
+	_check_race_return()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -901,3 +903,93 @@ func _check_first_year_choices() -> void:
 	_expect(SCHEDULE.pick(slot, 45, flags), FILM.DOOR, "old meeting receipt")
 	reads["45"] = [{"event_id": "arc_y1_sangchul_open_door"}]
 	_expect(SCHEDULE.pick(slot, 45, flags), "", "already answered the invitation")
+
+
+func _check_first_line() -> void:
+	const SLOT := "first_year_returns"
+	const REFUSED := "callback_refused_first_line_year_end"
+	const RETURNED := "callback_escaped_dirty_money_echo"
+	const HANDED := "callback_crossed_line_early_echo"
+	var decline := {"event_id": "arc_temptation_01", "choice_index": 0}
+	var accept := {"event_id": "arc_temptation_01", "choice_index": 1}
+	var refund := {"event_id": "arc_temptation_fallout", "choice_index": 0}
+	var hand_over := {"event_id": "arc_temptation_fallout", "choice_index": 1}
+	var reads := {"4": [decline, accept]}
+	var flags := {}
+	GameState.flags = flags
+	GameState.event_log = []
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}
+	var before := flags.duplicate(true)
+	for week in range(1, 241):
+		GameState.turn = week
+		var held := REFUSED if week >= 8 and week < 47 else ""
+		_expect(SCHEDULE.reserved(SLOT, week, flags), held, "refusal reservation %d" % week)
+		_expect(SCHEDULE.pick(SLOT, week, flags), REFUSED if week == 47 else "", "refusal %d" % week)
+	if before != flags:
+		errors.append("reserving a callback rewrote the decision")
+	GameState.turn = 46
+	_expect(SCHEDULE.pick(SLOT, 47, flags), "", "a reservation cannot bypass the live min_turn")
+	reads["4"] = [accept, decline]
+	_expect(SCHEDULE.reserved(SLOT, 46, flags), "", "no aftermath yet")
+	reads["8"] = [refund, hand_over]
+	_expect(SCHEDULE.reserved(SLOT, 46, flags), RETURNED, "first matching choice in the week")
+	GameState.turn = 47
+	_expect(SCHEDULE.pick(SLOT, 47, flags), "", "missing live condition")
+	flags.escaped_dirty_money = true
+	reads["41"] = [{"event_id": HANDED}]
+	_expect(SCHEDULE.pick(SLOT, 47, flags), RETURNED, "a different callback does not spend this one")
+	reads["7"] = [refund]
+	reads["8"] = [hand_over]
+	flags.crossed_line_early = true
+	_expect(SCHEDULE.pick(SLOT, 47, flags), "", "already seen earlier")
+	reads.erase("41")
+	_expect(SCHEDULE.pick(SLOT, 47, flags), HANDED, "last recorded response")
+	reads["47"] = [{"event_id": HANDED}]
+	GameState.turn = 46
+	_expect(SCHEDULE.reserved(SLOT, 46, flags), HANDED, "future receipt cannot cancel the reservation")
+	GameState.turn = 47
+	_expect(SCHEDULE.pick(SLOT, 47, flags), "", "already seen this week")
+	reads.erase("47")
+	reads.erase("4")
+	_expect(SCHEDULE.pick(SLOT, 47, flags), "", "aftermath without an offer")
+	reads["4"] = [decline]
+	reads["5"] = [accept]
+	_expect(SCHEDULE.pick(SLOT, 47, flags), HANDED, "later acceptance supersedes the refusal")
+	flags[FLOW.STATE_KEY].profile = ""
+	_expect(SCHEDULE.reserved(SLOT, 46, flags), "", "no reservation outside a full run")
+	_expect(SCHEDULE.pick(SLOT, 47, flags), "", "no callback outside a full run")
+
+
+func _check_race_return() -> void:
+	const SLOT := "first_year_returns"
+	const BOARD := "race_number_three"
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	var visits := {}
+	var reads := {}
+	var flags := {"free_gamble_visits": {"weeks": visits}}
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}
+	GameState.flags = flags
+	GameState.turn = 40
+	GameState.event_log = [{"event_id": "race_first_visit", "turn": 38}]
+	visits["38"] = {"racetrack": {"closed": 1}}
+	for week in range(1, 241):
+		var expected := BOARD if week in [41, 42, 43, 44, 46] else ""
+		_expect(SCHEDULE.select(rows, week, flags), expected, "log-only racetrack return %d" % week)
+	reads["38"] = [{"event_id": "race_first_visit", "turn": 39}]
+	_expect(SCHEDULE.pick(SLOT, 41, flags), "", "weekly receipt beats an older log entry")
+	visits["39"] = {"racetrack": {"closed": 1}}
+	_expect(SCHEDULE.pick(SLOT, 41, flags), "", "only two weeks since first visit")
+	_expect(SCHEDULE.pick(SLOT, 42, flags), BOARD, "three weeks since first visit")
+	visits["39"].racetrack.closed = 0
+	visits["40"] = {"holdem": {"closed": 1}}
+	visits["42"] = {"racetrack": {"closed": 1}}
+	_expect(SCHEDULE.pick(SLOT, 42, flags), "", "earlier, open, other venue and same-week visits")
+	_expect(SCHEDULE.pick(SLOT, 43, flags), BOARD, "closed on a previous week")
+	reads["43"] = [{"event_id": "arc_four_months_in"}]
+	_expect(SCHEDULE.pick(SLOT, 43, flags), "", "occupied week")
+	reads["43"] = [{"event_id": BOARD}]
+	_expect(SCHEDULE.pick(SLOT, 46, flags), "", "do not repeat the form board")
+	reads.clear()
+	GameState.event_log = []
+	_expect(SCHEDULE.pick(SLOT, 46, flags), "", "closed visit without a first encounter")

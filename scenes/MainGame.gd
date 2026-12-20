@@ -8063,10 +8063,9 @@ func _full_story_rhythm_recall_id() -> String:
 	if not FULL_STORY_FLOW.is_full_run():
 		return ""
 	var reservations: Array = GameState.deferred_events
-	if GameState.turn >= 8 and GameState.turn < 47:
-		var reserved := FULL_STORY_FLOW.year_one_first_line_callback()
-		if not reserved.is_empty():
-			reservations = reservations + [{"event_id": reserved}]
+	var reserved := STORY_SCHEDULER.reserved("first_year_returns", GameState.turn, GameState.flags)
+	if not reserved.is_empty():
+		reservations = reservations + [{"event_id": reserved}]
 	return RHYTHM_RECALL.take_scene(
 		GameState.flags,
 		int(GameState.turn),
@@ -8866,12 +8865,9 @@ func _next_arc_id(
 		var open_week_id := STORY_SCHEDULER.pick("first_year_choices", t, f)
 		if not open_week_id.is_empty():
 			return open_week_id
-		if t == 47:
-			var first_line := FULL_STORY_FLOW.year_one_first_line_callback()
-			if not first_line.is_empty() and EventManager.deferred_event_is_eligible(first_line):
-				return first_line
-		if YEAR_ONE_FILM.race_form_return_due(t):
-			return "race_number_three"
+		var return_id := STORY_SCHEDULER.pick("first_year_returns", t, f)
+		if not return_id.is_empty():
+			return return_id
 		var year_two := YEAR_TWO_FILM.scheduled(t, father_is_passed)
 		if not year_two.is_empty():
 			return year_two

@@ -950,10 +950,11 @@ static func _read_application_valid(record: Dictionary, at_turn: int) -> bool:
 	return true
 
 
-# Reserve only a callback earned by the recorded January decision and its aftermath.
-static func year_one_first_line_callback() -> String:
+# A later accepted offer supersedes the initial refusal. Use the first
+# record per week and the last recognized response across those weeks.
+static func year_one_first_line_outcome() -> String:
 	var state := _session_state()
-	var candidate := ""
+	var outcome := ""
 	var accepted := false
 	var refused := false
 	for week in range(1, 9):
@@ -964,16 +965,19 @@ static func year_one_first_line_callback() -> String:
 			accepted = true
 		var aftermath := _read_record(state, week, "arc_temptation_fallout")
 		match int(aftermath.get("choice_index", -1)):
-			0: candidate = "callback_escaped_dirty_money_echo"
-			1: candidate = "callback_crossed_line_early_echo"
-	if refused and not accepted:
-		candidate = "callback_refused_first_line_year_end"
-	if candidate.is_empty() or not (accepted or refused):
-		return ""
-	for week in range(1, mini(48, GameState.turn + 1)):
-		if not _read_record(state, week, candidate).is_empty():
-			return ""
-	return candidate
+			0: outcome = "returned"
+			1: outcome = "handed_over"
+	if accepted:
+		return outcome
+	return "refused" if refused else ""
+
+
+static func read_through(event_id: String, last_week: int) -> bool:
+	var state := _session_state()
+	for week in range(1, last_week + 1):
+		if not _read_record(state, week, event_id).is_empty():
+			return true
+	return false
 
 
 static func live_follow_up_id(event_id: String) -> String:

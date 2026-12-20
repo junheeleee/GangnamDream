@@ -15,16 +15,26 @@ static func pick(slot: String, week: int, flags: Dictionary, context: Dictionary
 	return select(TABLE.data.slots[slot], week, flags, context)
 
 
+# Keep an earned callback out of the ordinary recall pool before it is
+# due. Its live conditions (including min_turn) only apply on delivery.
+static func reserved(slot: String, week: int, flags: Dictionary) -> String:
+	return select(TABLE.data.slots[slot], week, flags, {"reserve_only": true})
+
+
 static func select(rows: Array, week: int, flags: Dictionary, context: Dictionary = {}) -> String:
 	var selected := ""
 	var best := 0
 	var best_order := Vector2i.ZERO
+	var reserving := bool(context.get("reserve_only", false))
 	# Adjacent bands share one valuation. A resolved bridge can change the
 	# balance, so never retain it between picks, even within the same week.
 	var facts := {"week": week, "context": context}
 	for row: Dictionary in rows:
 		var window: Array = row.weeks
-		if week < window[0] or (window[1] != null and week > window[1]):
+		if reserving:
+			if not row.has("reserve_from") or week < row.reserve_from or week >= window[0]:
+				continue
+		elif week < window[0] or (window[1] != null and week > window[1]):
 			continue
 		var order := Vector2i.ZERO
 		if row.when.has("meeting_receipt"):
@@ -36,6 +46,12 @@ static func select(rows: Array, week: int, flags: Dictionary, context: Dictionar
 		facts.event_id = row.id
 		if not _matches(row.when, flags, facts):
 			continue
+		if row.has("reserve_from"):
+			# Previewing a later week cannot consume a future receipt.
+			if FLOW.read_through(row.id, mini(GameState.turn, int(window[0]))):
+				continue
+			if not reserving and not EventManager.deferred_event_is_eligible(row.id):
+				continue
 		# A missing reconciliation is not evidence for either family variant.
 		if row.get("prefer", {}).has("father_passed") and typeof(context.get("father_passed")) != TYPE_BOOL:
 			continue
@@ -131,6 +147,11 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	if conditions.has("full_run") and FLOW.is_full_run() != conditions.full_run:
 		return false
+	if conditions.has("first_line"):
+		if not facts.has("first_line"):
+			facts.first_line = FLOW.year_one_first_line_outcome()
+		if facts.first_line != conditions.first_line:
+			return false
 	# A promised meeting precedes the free-week menu. The choice of dinner
 	# changes its dialogue, not whether the next week is due.
 	if conditions.get("jiyeon_shared_number", false) and not FILM.shared_number():
@@ -144,6 +165,8 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	# A preview checks the requested week. Looking up the invitations can
 	# initialize a missing cast record, so never do it on an occupied week.
 	if conditions.get("free_week", false) and FILM.week_has_choice(facts.week):
+		return false
+	if conditions.has("closed_visit") and not FILM.has_closed_visit(facts.week, conditions.closed_visit):
 		return false
 	if conditions.get("has_invitations", false) and FILM.options(facts.event_id).is_empty():
 		return false

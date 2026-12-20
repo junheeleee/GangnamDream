@@ -33,6 +33,14 @@ def scheduled_sections():
                 label += f" · 첫 만남 {interval}주 뒤"
                 if row["when"].get("housing") == "gosiwon":
                     label += " · 고시원 거주"
+            if "first_line" in row["when"]:
+                decision = {"refused": "제안을 거절함", "returned": "돈을 돌려줌",
+                            "handed_over": "통장과 카드를 넘김"}[row["when"]["first_line"]]
+                label += f" · {decision} · {row['reserve_from']}주부터 따로 예약"
+            if "closed_visit" in row["when"]:
+                rule = row["when"]["closed_visit"]
+                venue = {"racetrack": "경마장", "holdem": "홀덤", "jeongseon_casino": "정선 카지노"}[rule["activity"]]
+                label += f" · {venue} 첫 방문 후 {rule['min_weeks']}주 이상 · 지난주까지 이용을 마친 기록"
             if row["when"].get("free_week"):
                 label += " · 아직 선택하지 않은 주"
             if row["when"].get("has_invitations"):

@@ -115,17 +115,18 @@ static func shop_regular_can_meet_mentor(week: int) -> bool:
 			return false
 	return true
 
-## A return the player initiated earns the form-board scene on a later
-## open week. Dated appointments and a player's earlier refusal still win.
-static func race_form_return_due(week: int) -> bool:
-	if week not in [41, 42, 43, 44, 46] or read("race_number_three") or week_has_choice(week):
+# choice_receipt keeps the log-only fallback for older saves. The session
+# may be closed on the initial visit, but never on the week being offered.
+static func has_closed_visit(week: int, rule: Dictionary) -> bool:
+	var first := choice_receipt(rule.after)
+	if first.is_empty():
 		return false
-	var first := choice_receipt("race_first_visit")
-	if first.is_empty() or week - int(first.get("turn", 0)) < 3:
+	var start := int(first.get("turn", 0))
+	if week - start < rule.min_weeks:
 		return false
 	var weeks: Dictionary = GameState.flags.get("free_gamble_visits", {}).get("weeks", {})
 	for key in weeks:
-		if int(key) >= int(first.get("turn", 0)) and int(key) < week and int(weeks[key].get("racetrack", {}).get("closed", 0)) > 0:
+		if int(key) >= start and int(key) < week and int(weeks[key].get(rule.activity, {}).get("closed", 0)) > 0:
 			return true
 	return false
 
