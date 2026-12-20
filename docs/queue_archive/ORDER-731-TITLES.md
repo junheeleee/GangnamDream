@@ -1233,3 +1233,8 @@
 - [x] 기준 3f99ca73a와 12경로 2,880주를 대조했다. 2,834장면과 2,774선택의 순서, 중복과 결말이 같았다. 직장 12판, 투자 2판, 도박 2판, 창업 1판, 다은 7판, 지연 1판, 아버지 생존 8판과 별세 4판이다. 직전 12판과 선택 2,774건, 결과 2,714건, 관련 인물 기록과 최종·최고 자산도 같았다.
 - [x] 기존 저장 23개와 추가 57개를 복원했다. 별도로 이관 전 코드에서 옛 방식의 조건을 맞춘 시험용 저장 여덟 개를 만들었다. 양쪽에서 선택 21개를 모두 눌러 효과와 다음 주 미리보기를 대조했다. 그중 2억 원에서 분양 제안을 수락한 시험은 계약금 1억 2천만 원이 빠지고 다음 주 미리보기에 취소 장면이 떴다. 거절하면 잔액은 그대로였고 취소 장면도 없었다. 자연 진행 빈도를 뜻하지 않는다. 근거는 build/schedule731/batch22의 before, post, negative.final, review/impact.log, contract/impact.log, plays.log, cross.log, extra.log, rare6, checks.log다.
 - [ ] 다음은 지연의 분양 취소 전화 장면이다. 고시원, 원룸, 빌라, 아파트의 5언어 본문과 배경을 이관 전후로 각각 대조했다. 이사 뒤 배경은 달라지지만 15건 모두 고시원 천장을 올려다본다고 나온다. old-rooms와 rooms의 출력이 같다. 일정표 변경에는 글을 섞지 않았다. 이 장면의 주거와 말투를 확인한 뒤 현수의 이전 저장 경로로 이어간다.
+
+### 12월 21일 · 지연의 분양 취소 전화
+
+- [x] [자산 이정표와 지연의 분양 제안](https://github.com/junheeleee/GangnamDream/actions/runs/50652105396) 원격 두 작업 통과. 240주 순서 비교도 실행됐다.
+- [~] 착수 — 만지는 파일: content/events/arc_events.json, content/events_en/arc_events.json, content/events_ja/arc_events.json, content/events_zh-CN/arc_events.json, content/events_zh-TW/arc_events.json, locale/jiyeon_speech.json, content/meta/full_game_localization.json, tools/exposed_state_consistency_audit.py, 필요한 경우 content/meta/exposed_event_state_contracts.json, content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md, docs/CODEX_QUEUE.md, docs/queue_archive/ORDER-731-TITLES.md, docs/WORK_LOG.md, CLAUDE.md. arc_opp_jiyeon_lose에서만 문자, 통화, 대답과 직후 행동을 맞춘다. 본문과 반말 원고를 이사 전후로 대조하고 기존 저장에서 두 선택의 효과와 기록을 확인한다. 일정과 손실 계산은 유지한다.
