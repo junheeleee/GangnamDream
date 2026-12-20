@@ -108,6 +108,14 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	if conditions.has("full_run") and FLOW.is_full_run() != conditions.full_run:
 		return false
+	# A promised meeting precedes the free-week menu. The choice of dinner
+	# changes its dialogue, not whether the next week is due.
+	if conditions.get("jiyeon_shared_number", false) and not FILM.shared_number():
+		return false
+	if conditions.has("week_after_choice") and facts.week != FILM.appointment_week(conditions.week_after_choice):
+		return false
+	if conditions.get("pending_invitation", false) and (FILM.read(facts.event_id) or FILM.passed(facts.event_id)):
+		return false
 	# A preview checks the requested week. Looking up the invitations can
 	# initialize a missing cast record, so never do it on an occupied week.
 	if conditions.get("free_week", false) and FILM.week_has_choice(facts.week):

@@ -23,6 +23,10 @@ def scheduled_sections():
                 label = f"{row['when']['age']}세 · 아직 보지 않은 경우"
             if "prologue_done" in row["when"].get("all", []):
                 label = "프롤로그를 마친 뒤"
+            if row["when"].get("jiyeon_shared_number"):
+                label += " · 지연과 연락처를 주고받은 뒤"
+            if "week_after_choice" in row["when"]:
+                label = "지연과 두 번째로 만난 다음 주" if slot == "jiyeon_promises" else "선택한 다음 주"
             if row["when"].get("free_week"):
                 label += " · 아직 선택하지 않은 주"
             if row["when"].get("has_invitations"):

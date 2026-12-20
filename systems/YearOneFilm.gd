@@ -533,8 +533,9 @@ static func choice_receipt(id: String) -> Dictionary:
 	return {}
 
 
-static func appointment_week() -> int:
-	return int(choice_receipt(JIYEON).get("turn", -10)) + 1
+static func appointment_week(previous_event: String = JIYEON) -> int:
+	# Some saves only have the event log. A missing date cannot book week one.
+	return int(choice_receipt(previous_event).get("turn", -10)) + 1
 
 static func dinner_booked() -> bool:
 	return choice_receipt(JIYEON).get("choice_index") == 2

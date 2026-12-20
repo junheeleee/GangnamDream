@@ -10,6 +10,11 @@
       {"id":"hyunsu_result_pass","weeks":[26,29],"priority":20,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen","hyunsu_encouraged"],"none":["hyunsu_passed","hyunsu_failed"]}},
       {"id":"hyunsu_result_fail","weeks":[26,29],"priority":30,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen"],"none":["hyunsu_passed","hyunsu_failed","hyunsu_encouraged"],"hyunsu_receipt":false}}
     ],
+    "jiyeon_promises": [
+      {"id":"arc_y1_jiyeon_second_crossing","weeks":[20,34],"priority":10,"when":{"full_run":true,"jiyeon_shared_number":true,"pending_invitation":true}},
+      {"id":"arc_y1_jiyeon_second_crossing","weeks":[66,67],"priority":20,"when":{"full_run":true,"jiyeon_shared_number":true,"pending_invitation":true}},
+      {"id":"arc_y1_jiyeon_relationship_reentry","weeks":[1,null],"priority":30,"when":{"full_run":true,"week_after_choice":"arc_y1_jiyeon_second_crossing","pending_invitation":true}}
+    ],
     "first_year_choices": [
       {"id":"arc_y1_relationship_reentry_none","weeks":[35,35],"priority":10,"when":{"full_run":true,"free_week":true}},
       {"id":"arc_y1_room_viewing","weeks":[25,43],"priority":20,"when":{"full_run":true,"free_week":true,"housing":"gosiwon","can_upgrade_housing":true,"unless_shared_home":true,"none":["arc_y1_room_viewing_seen"]}},

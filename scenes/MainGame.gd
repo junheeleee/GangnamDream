@@ -8877,10 +8877,9 @@ func _next_arc_id(
 		var spring := YEAR_ONE_FILM.spring_meeting(t, f)
 		if not spring.is_empty():
 			return spring
-		if ((t >= 20 and t < 35) or t in [66, 67]) and YEAR_ONE_FILM.shared_number() and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON) and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.JIYEON):
-			return YEAR_ONE_FILM.JIYEON
-		if t == YEAR_ONE_FILM.appointment_week() and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.FRIDAY) and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.FRIDAY):
-			return YEAR_ONE_FILM.FRIDAY
+		var promise_id := STORY_SCHEDULER.pick("jiyeon_promises", t, f)
+		if not promise_id.is_empty():
+			return promise_id
 		var reunion := _first_year_reunion(t, f)
 		if not reunion.is_empty():
 			return reunion

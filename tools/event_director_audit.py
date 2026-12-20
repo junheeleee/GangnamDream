@@ -385,6 +385,10 @@ def scheduled_arc_ids(events: list[dict[str, Any]]) -> set[str]:
         if event_id in by_id
     }
     for rows in story_schedule.read().values():
+        for row in rows:
+            previous = row["when"].get("week_after_choice")
+            if previous and previous not in by_id:
+                raise ValueError(f"Unregistered choice before {row['id']}: {previous}")
         for event_id in story_schedule.targets(rows):
             if event_id not in by_id:
                 raise ValueError(f"Unregistered story schedule target: {event_id}")

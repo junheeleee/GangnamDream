@@ -35,6 +35,7 @@ func _ready() -> void:
 	_check_moving_day()
 	_check_calendar()
 	_check_encounters()
+	_check_jiyeon_promises()
 	_check_first_year_choices()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
@@ -729,6 +730,55 @@ func _check_encounters() -> void:
 	_expect(SCHEDULE.pick(slot, 64, flags), "", "read receipt without flags")
 	if GameState.flags != before:
 		errors.append("meeting lookup changed the save")
+
+
+func _check_jiyeon_promises() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var slot := "jiyeon_promises"
+	var rows: Array = SCHEDULE.TABLE.data.slots[slot].duplicate(true)
+	rows.reverse()
+	var reads := {}
+	var flags := {"jiyeon_shared_phone": true}
+	GameState.flags = flags
+	GameState.event_log = []
+	GameState.turn = 19
+	_expect(SCHEDULE.pick(slot, 20, flags), "", "legacy profile without the film")
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}
+	for week in range(1, 241):
+		var expected := FILM.JIYEON if (week >= 20 and week <= 34) or week in [66, 67] else ""
+		_expect(SCHEDULE.select(rows, week, flags), expected, "phone window %d" % week)
+	flags.year_one_passed_invitations = {FILM.JIYEON: true}
+	_expect(SCHEDULE.pick(slot, 66, flags), "", "declined first contact")
+	flags.erase("year_one_passed_invitations")
+	flags.erase("jiyeon_shared_phone")
+	_expect(SCHEDULE.pick(slot, 66, flags), "", "no phone number")
+	# A prior meeting is enough for the appointment even without a phone
+	# flag. A conflicting log entry loses to the weekly receipt.
+	GameState.event_log = [{"event_id": FILM.JIYEON, "turn": 34}]
+	_expect(SCHEDULE.pick(slot, 35, flags), FILM.FRIDAY, "log-only save before the free week")
+	_expect(SCHEDULE.pick(slot, 36, flags), "", "appointment cannot drift")
+	GameState.event_log[0].erase("turn")
+	_expect(SCHEDULE.pick(slot, 1, flags), "", "undated log")
+	GameState.event_log[0].turn = 66
+	flags.jiyeon_shared_phone = true
+	_expect(SCHEDULE.select(rows, 67, flags), FILM.JIYEON, "contact wins a log-only overlap")
+	for choice in range(3):
+		reads["34"] = [{"event_id": FILM.JIYEON, "turn": 34, "choice_index": choice}]
+		reads["35"] = [{"event_id": "arc_four_months_in", "turn": 35}]
+		var before := flags.duplicate(true)
+		_expect(SCHEDULE.pick(slot, 34, flags), "", "already answered")
+		_expect(SCHEDULE.pick(slot, 35, flags), FILM.FRIDAY, "promise before free week")
+		_expect(SCHEDULE.pick(slot, 67, flags), "", "ignore superseded log")
+		if flags != before or FILM.dinner_booked() != (choice == 2):
+			errors.append("appointment lookup changed the choice")
+	reads.clear()
+	reads["67"] = [{"event_id": FILM.JIYEON, "turn": 67}]
+	_expect(SCHEDULE.pick(slot, 68, flags), FILM.FRIDAY, "after last phone week")
+	flags.year_one_passed_invitations = {FILM.FRIDAY: true}
+	_expect(SCHEDULE.pick(slot, 68, flags), "", "declined Friday")
+	flags.erase("year_one_passed_invitations")
+	reads["68"] = [{"event_id": FILM.FRIDAY, "turn": 68}]
+	_expect(SCHEDULE.pick(slot, 68, flags), "", "already met")
 
 
 func _check_first_year_choices() -> void:

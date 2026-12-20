@@ -30,7 +30,8 @@ CALL = re.compile(r'var (\w+) := STORY_SCHEDULER\.pick\("(\w+)", (?:t|GameState\
 META_FLAGS = frozenset(re.findall(r'data\["(\w+)"\] = true',
                                   (ROOT / "autoloads/MetaProgression.gd").read_text(encoding="utf-8")))
 KEYS = ("present", "all", "none")
-FILM_CHECKS = ("unread_introduction", "track_visited", "second_shop_visit", "free_week", "has_invitations")
+FILM_CHECKS = ("unread_introduction", "track_visited", "second_shop_visit", "free_week", "has_invitations",
+               "jiyeon_shared_number", "pending_invitation")
 # Each bridge slot can consume a choice and then fall through to the next.
 BRIDGE_SLOTS = ("first_settlement", "thin_wall", "investment_guidance",
                 "first_salary", "office_routine", "night_routine")
@@ -48,7 +49,7 @@ def name(key):
 
 def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
-        *KEYS, *FILM_CHECKS, "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
+        *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit_requires",
         "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
@@ -56,7 +57,7 @@ def validate_conditions(conditions, where, *, alternative=False):
         "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
         "min_investment_skill", "unrealized_loss", "story_rule",
         "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
-    for field in ("after_flag_week", "unless_consumed", "unless_completed", "hanbit_requires"):
+    for field in ("week_after_choice", "after_flag_week", "unless_consumed", "unless_completed", "hanbit_requires"):
         if field in conditions:
             require(name(conditions[field]), where + " " + field)
     for field in ("from_week", "through_week"):
@@ -182,6 +183,8 @@ def _routing_source(main):
     require(director.count("_story_graph_contract_event_id(") == 1 and route in director,
             "unwired graph recovery")
     head, tail = director.split(call)
+    require(0 <= head.find("return spring") < head.find('STORY_SCHEDULER.pick("jiyeon_promises"')
+            < head.find("_first_year_reunion("), "keep contact after spring and before reunion")
     # A reunion already earned takes precedence over an otherwise free week.
     require(0 <= head.find("return reunion") < head.find('STORY_SCHEDULER.pick("first_year_choices"')
             < head.find("FULL_STORY_FLOW.year_one_first_line_callback()"),
@@ -204,7 +207,8 @@ def validate(table, main):
     require(tuple(slot for _, slot in calls if slot in BRIDGE_SLOTS) == BRIDGE_SLOTS,
             "bridge slot order")
     order = [slot for _, slot in calls]
-    require(order.index("exam_calendar") < order.index("first_year_choices") < order.index("year_boundary")
+    require(order.index("exam_calendar") < order.index("jiyeon_promises")
+            < order.index("first_year_choices") < order.index("year_boundary")
             < order.index("first_night_recovery") < order.index("first_month_home")
             < order.index("move_out"), "year and moving-day priority")
     require(order.index("father_calls") < order.index("visit_followups") < order.index("first_salary"),
@@ -250,6 +254,11 @@ def validate(table, main):
                 logic = STORY_RULES.get(row["id"], {}).get("logic", {})
                 if logic.get("prerequisites"):
                     require(row["when"].get("story_rule"), where + " missing ledger gate")
+            if slot == "jiyeon_promises":
+                require(row["when"].get("pending_invitation") and not row["when"].get("free_week"),
+                        where + " promised contact must check its own read and pass history")
+                require(("jiyeon_shared_number" in row["when"]) != ("week_after_choice" in row["when"]),
+                        where + " expected either a contact or a dated appointment")
             if slot == "first_year_choices":
                 require(row["when"].get("free_week"), where + " missing choice history")
             if slot == "resignation":
@@ -267,6 +276,11 @@ def validate(table, main):
                     if any(field in condition for field in FILM_CHECKS):
                         require(row["when"].get("full_run") is True and condition.get("full_run", True),
                                 where + " requires a full run")
+                    if "week_after_choice" in condition:
+                        require(row["when"].get("full_run") and condition is row["when"]
+                                and condition["week_after_choice"] != row["id"], where + " choice receipt")
+                    if "pending_invitation" in condition:
+                        require("fallback" not in row and condition is row["when"], where + " invitation target")
                     if "can_upgrade_housing" in condition:
                         require(row["when"].get("full_run") is True and row["when"].get("housing")
                                 and row["when"].get("unless_shared_home"), where + " housing context")
@@ -319,6 +333,10 @@ def flag_reads():
                         for clause in rule_clauses(row["id"]):
                             if clause["path"].startswith("flags."):
                                 yield clause["path"][6:], f"story_rules.json [{slot}/{row['id']}]"
+                    if branch.get("jiyeon_shared_number"):
+                        yield "jiyeon_shared_phone", f"story_schedule.json [{slot}/{row['id']}]"
+                    if branch.get("pending_invitation"):
+                        yield "year_one_passed_invitations", f"story_schedule.json [{slot}/{row['id']}]"
                     if branch.get("track_visited"):
                         yield "horse_world", f"story_schedule.json [{slot}/{row['id']}]"
                     for field in ("after_flag_week", "hanbit_requires"):
