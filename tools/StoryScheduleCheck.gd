@@ -36,6 +36,7 @@ func _ready() -> void:
 	_check_calendar()
 	_check_encounters()
 	_check_jiyeon_promises()
+	_check_jiyeon_disclosure()
 	_check_first_year_reunion()
 	_check_first_year_choices()
 	_check_first_line()
@@ -787,6 +788,49 @@ func _check_jiyeon_promises() -> void:
 	flags.erase("year_one_passed_invitations")
 	reads["68"] = [{"event_id": FILM.FRIDAY, "turn": 68}]
 	_expect(SCHEDULE.pick(slot, 68, flags), "", "already met")
+
+
+func _check_jiyeon_disclosure() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	const SLOT := "jiyeon_disclosure"
+	const WARNED := "arc_jiyeon_truth_warned"
+	const MOMENT := "arc_jiyeon_truth_moment"
+	const AFTER := "arc_jiyeon_05_epilogue"
+	var flags := {"arc_jiyeon_offer_seen": true}
+	GameState.flags = flags
+	GameState.event_log = []
+	# Sangchul's reveal controls timing. The earlier warning controls the scene.
+	for warned in [false, true]:
+		flags.warned_about_jiyeon = warned
+		var expected := WARNED if warned else MOMENT
+		for contact in ["jiyeon_shared_phone", "jiyeon_had_coffee", "jiyeon_honest"]:
+			flags[contact] = true
+			for reveal in [false, true]:
+				flags.arc_sangchul_jiyeon_reveal_seen = reveal
+				var start := 56 if reveal else 70
+				for week in [55, 56, 63, 64, 69, 70, 240]:
+					_expect(SCHEDULE.pick(SLOT, week, flags), expected if week >= start else "",
+							"disclosure %s warning %s reveal %s week %d" % [contact, warned, reveal, week])
+			flags.erase(contact)
+		_expect(SCHEDULE.pick(SLOT, 70, flags), "", "a warning is not contact")
+	var reads := {"31": [{"event_id": FILM.JIYEON, "turn": 31}]}
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}
+	var before := flags.duplicate(true)
+	_expect(SCHEDULE.pick(SLOT, 56, flags), WARNED, "weekly receipt without a phone flag")
+	if flags != before:
+		errors.append("disclosure preview changed the contact record")
+	flags.erase("arc_jiyeon_offer_seen")
+	_expect(SCHEDULE.pick(SLOT, 70, flags), "", "the offer must precede disclosure")
+	# The postscript only needs the completed disclosure, even in an old save.
+	flags.clear()
+	flags.arc_jiyeon_truth_seen = true
+	_expect(SCHEDULE.pick(SLOT, 63, flags), "", "too early for Jiyeon's message")
+	_expect(SCHEDULE.pick(SLOT, 64, flags), AFTER, "first possible message")
+	flags.arc_jiyeon_offer_seen = true
+	flags.jiyeon_had_coffee = true
+	_expect(SCHEDULE.pick(SLOT, 240, flags), AFTER, "no repeated disclosure")
+	flags.arc_jiyeon_epilogue_seen = true
+	_expect(SCHEDULE.pick(SLOT, 240, flags), "", "no repeated message")
 
 
 func _check_first_year_reunion() -> void:

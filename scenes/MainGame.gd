@@ -9366,17 +9366,9 @@ func _next_arc_id(
 	if not milestone_id.is_empty():
 		return milestone_id
 
-	# ── 지연의 고백 — 제안 이후, (임상철 경고 이후 OR t>=70 자연 발견) ──
-	if t >= 56 and f.get("arc_jiyeon_offer_seen", false) \
-			and (YEAR_ONE_FILM.shared_number() or f.get("jiyeon_had_coffee", false) or f.get("jiyeon_honest", false)) \
-			and (f.get("arc_sangchul_jiyeon_reveal_seen", false) or t >= 70) \
-			and not f.get("arc_jiyeon_truth_seen", false):
-		if f.get("warned_about_jiyeon", false):
-			return "arc_jiyeon_truth_warned"
-		return "arc_jiyeon_truth_moment"
-	if t >= 64 and f.get("arc_jiyeon_truth_seen", false) \
-			and not f.get("arc_jiyeon_epilogue_seen", false):
-		return "arc_jiyeon_05_epilogue"
+	var disclosure_id := STORY_SCHEDULER.pick("jiyeon_disclosure", t, f)
+	if not disclosure_id.is_empty():
+		return disclosure_id
 
 	var outcome_id := STORY_SCHEDULER.pick("specialization_outcomes", t, f, {"story_rule": _story_event_prerequisites_met})
 	if not outcome_id.is_empty():

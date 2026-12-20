@@ -110,6 +110,13 @@ def scheduled_sections():
                     label += f" · 지연 호감도 {relation['min_affinity']} 이상"
                 if "arc_opp_jiyeon_seen" in cond.get("all", []):
                     label = "분양 결과가 나온 뒤"
+            if slot == "jiyeon_disclosure":
+                required = row["when"].get("all", [])
+                if "arc_jiyeon_truth_seen" in required:
+                    label += " · 지연의 고백을 들은 뒤"
+                else:
+                    label += " · 지연의 제안 이후 · 연락처 교환, 커피 또는 솔직한 대화"
+                    label += " · 상철의 폭로 필요" if "arc_sangchul_jiyeon_reveal_seen" in required else " · 폭로 없이도 가능"
             if slot == "resignation":
                 label += " · 자발적 퇴사 직후"
             if slot == "hanbit_recruitment":
@@ -144,8 +151,13 @@ def scheduled_sections():
                 if "father_passed" in row.get("prefer", {}):
                     passed = (target == row["id"]) == row["prefer"]["father_passed"]
                     detail = " · 아버지 별세" if passed else " · 아버지 생존"
+                if "warned_about_jiyeon" in row.get("prefer", {}).get("all", []):
+                    detail = " · 사전 경고 있음" if target == row["id"] else " · 사전 경고 없음"
                 windows.setdefault(target, []).append((first, label + detail))
     characters = {
+        "arc_jiyeon_truth_warned": ("지연 진실(경고): 미리 알았던 것들", "jiyeon"),
+        "arc_jiyeon_truth_moment": ("지연 진실: 그때 말 못 한 것들", "jiyeon"),
+        "arc_jiyeon_05_epilogue": ("지연 에필로그", "jiyeon"),
         "arc_jaehyuk_aftermath": ("재혁 에필로그", "jaehyuk"),
         "arc_jaehyuk_mirror": ("재혁의 보증 부탁", "jaehyuk"),
         "arc_opp_jiyeon_bunyang": ("지연 기회: 분양권", "jiyeon"),
@@ -188,9 +200,6 @@ ARC_SEQUENCE = [
     ("arc_jaehyuk_04b_counter",   "재혁 4b: 역으로",                   "jaehyuk", "t≥42, suspected"),
     ("arc_jaehyuk_04c_stand_up",  "재혁 4c: 0에서 다시",               "jaehyuk", "t≥44, ghost+scammed"),
     ("arc_sangchul_jiyeon_reveal","지연↔상철: 두 세계",                "jiyeon",  "t≥35, offer_seen"),
-    ("arc_jiyeon_truth_moment",   "지연 진실: 그때 말 못 한 것들",     "jiyeon",  "t≥44, reveal_seen"),
-    ("arc_jiyeon_truth_warned",   "지연 진실(경고): 미리 알았던 것들", "jiyeon",  "t≥44, warned"),
-    ("arc_jiyeon_05_epilogue",    "지연 에필로그",                     "jiyeon",  "t≥50, truth_seen"),
     ("story_six_months",       "마일스톤: 6개월",                 "milestone",  "t=6"),
     ("story_one_year",         "마일스톤: 1년",                   "milestone",  "t=12"),
     ("story_one_half_year",    "마일스톤: 18개월",                "milestone",  "t=18"),

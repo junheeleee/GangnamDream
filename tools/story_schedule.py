@@ -306,7 +306,8 @@ def validate(table, main):
             < order.index("track_regular") < order.index("new_game_plus"),
             "first shift priority")
     require(order.index("wealth_isolation") < order.index("resignation")
-            < order.index("asset_milestones") < order.index("specialization_outcomes"),
+            < order.index("asset_milestones") < order.index("jiyeon_disclosure")
+            < order.index("specialization_outcomes"),
             "resignation and asset milestone priority")
     require(order.index("exam_recovery") < order.index("specialization_outcomes")
             < order.index("jaehyuk_consequences") < order.index("hyunsu_recovery"),
@@ -394,7 +395,12 @@ def validate(table, main):
             for guard in (row["when"], row.get("prefer", {})):
                 for condition in (guard, *guard.get("any_of", [])):
                     if any(field in condition for field in FILM_CHECKS):
-                        require(row["when"].get("full_run") is True and condition.get("full_run", True),
+                        # The disclosure also accepts a phone exchange saved before
+                        # FullStoryFlow. The invitation itself still needs a live session.
+                        legacy_contact = (slot == "jiyeon_disclosure" and guard is row["when"]
+                                          and condition is not guard and condition == {"jiyeon_shared_number": True})
+                        require(legacy_contact or (row["when"].get("full_run") is True
+                                                   and condition.get("full_run", True)),
                                 where + " requires a full run")
                     if "hanbit" in condition:
                         require(slot == "hanbit_recruitment" and condition is row["when"], where + " hiring gate")
@@ -491,6 +497,8 @@ def legacy_pick(rows, state, *, father_passed=None):
             return False
         # FullStoryFlow alone checks meeting dates, Hanbit applications and
         # prior shop visits. Legacy traces still require the affinity threshold.
+        if c.get("jiyeon_shared_number") and not state.flags.get("jiyeon_shared_phone"):
+            return False
         if "meta" in c and not getattr(state, "meta", {}).get(c["meta"]):
             return False
         if "father_passed" in c and father_passed != c["father_passed"]:

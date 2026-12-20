@@ -197,6 +197,11 @@
       {"id":"arc_opp_jiyeon_bunyang","weeks":[45,null],"priority":50,"read_affinity_first":true,"when":{"relationship":{"person":"jiyeon","min_affinity":25},"min_assets":200000000,"none":["arc_opp_jiyeon_seen"]}},
       {"id":"arc_opp_jiyeon_win","weeks":[1,null],"priority":60,"when":{"all":["arc_opp_jiyeon_seen"],"none":["arc_opp_jiyeon_result_seen"],"any_of":[{"all":["jiyeon_deal_won"]},{"all":["jiyeon_deal_lost"]}]},"prefer":{"all":["jiyeon_deal_won"]},"fallback":"arc_opp_jiyeon_lose"}
     ],
+    "jiyeon_disclosure": [
+      {"id":"arc_jiyeon_truth_warned","weeks":[56,69],"priority":10,"when":{"all":["arc_jiyeon_offer_seen","arc_sangchul_jiyeon_reveal_seen"],"none":["arc_jiyeon_truth_seen"],"any_of":[{"jiyeon_shared_number":true},{"all":["jiyeon_had_coffee"]},{"all":["jiyeon_honest"]}]},"prefer":{"all":["warned_about_jiyeon"]},"fallback":"arc_jiyeon_truth_moment"},
+      {"id":"arc_jiyeon_truth_warned","weeks":[70,null],"priority":20,"when":{"all":["arc_jiyeon_offer_seen"],"none":["arc_jiyeon_truth_seen"],"any_of":[{"jiyeon_shared_number":true},{"all":["jiyeon_had_coffee"]},{"all":["jiyeon_honest"]}]},"prefer":{"all":["warned_about_jiyeon"]},"fallback":"arc_jiyeon_truth_moment"},
+      {"id":"arc_jiyeon_05_epilogue","weeks":[64,null],"priority":30,"when":{"all":["arc_jiyeon_truth_seen"],"none":["arc_jiyeon_epilogue_seen"]}}
+    ],
     "specialization_outcomes": [
       {"id":"arc_spec_elite_result","weeks":[25,null],"priority":10,"when":{"story_rule":true}},
       {"id":"arc_spec_climber_result","weeks":[25,null],"priority":20,"when":{"story_rule":true}},
