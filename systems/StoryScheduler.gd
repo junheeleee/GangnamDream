@@ -1,6 +1,7 @@
 extends RefCounted
 ## Read-only weekly selection. The caller still owns bridges and receipt writes.
-## Lower priority numbers win inside a slot. A null end keeps late saves eligible.
+## Earlier meetings win within a receipt slot, then lower priority numbers.
+## A null end keeps late saves eligible.
 
 const TABLE := preload("res://content/meta/story_schedule.json")
 const V2 := preload("res://systems/DemoCoreLoopV2.gd")
@@ -17,6 +18,7 @@ static func pick(slot: String, week: int, flags: Dictionary, context: Dictionary
 static func select(rows: Array, week: int, flags: Dictionary, context: Dictionary = {}) -> String:
 	var selected := ""
 	var best := 0
+	var best_order := Vector2i.ZERO
 	# Adjacent bands share one valuation. A resolved bridge can change the
 	# balance, so never retain it between picks, even within the same week.
 	var facts := {"week": week, "context": context}
@@ -24,7 +26,12 @@ static func select(rows: Array, week: int, flags: Dictionary, context: Dictionar
 		var window: Array = row.weeks
 		if week < window[0] or (window[1] != null and week > window[1]):
 			continue
-		if not selected.is_empty() and row.priority >= best:
+		var order := Vector2i.ZERO
+		if row.when.has("meeting_receipt"):
+			order = _meeting_order(row.when.meeting_receipt, facts)
+			if order.x < 0:
+				continue
+		if not selected.is_empty() and (order > best_order or (order == best_order and row.priority >= best)):
 			continue
 		facts.event_id = row.id
 		if not _matches(row.when, flags, facts):
@@ -35,8 +42,24 @@ static func select(rows: Array, week: int, flags: Dictionary, context: Dictionar
 		selected = row.id
 		if row.has("prefer") and not _matches(row.prefer, flags, facts):
 			selected = row.fallback
+		best_order = order
 		best = int(row.priority)
 	return selected
+
+
+# Read receipts are ordered by the saved week and position within it.
+# An event log entry alone must not move an old save onto this route.
+static func _meeting_order(rule: Dictionary, facts: Dictionary) -> Vector2i:
+	if not facts.has("receipts"):
+		facts.receipts = FLOW.snapshot().get("read_receipts", {})
+	var delay: Array = rule.weeks_ago
+	var week: int = facts.week
+	for first in range(maxi(1, week - int(delay[1])), week - int(delay[0]) + 1):
+		var records: Array = facts.receipts.get(str(first), [])
+		for i in records.size():
+			if str(records[i].get("event_id", "")) == rule.event:
+				return Vector2i(first, i)
+	return Vector2i(-1, -1)
 
 
 static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionary) -> bool:
@@ -113,6 +136,8 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	if conditions.get("jiyeon_shared_number", false) and not FILM.shared_number():
 		return false
 	if conditions.has("week_after_choice") and facts.week != FILM.appointment_week(conditions.week_after_choice):
+		return false
+	if conditions.has("unless_read") and FILM.read(conditions.unless_read):
 		return false
 	if conditions.get("pending_invitation", false) and (FILM.read(facts.event_id) or FILM.passed(facts.event_id)):
 		return false

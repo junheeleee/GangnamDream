@@ -342,7 +342,8 @@ def year_one_receipt_owned_ids(main_source: str) -> set[str]:
     owned = set()
     # The menu can replace a scheduled root. Credit its alternatives only
     # while both roots reach the director and the selected ID reaches play.
-    invitations = story_schedule.read(main_source)["first_year_choices"]
+    slots = story_schedule.read(main_source)
+    invitations = slots["first_year_choices"]
     roots = {row["id"] for row in invitations}
     if {constants["REENTRY"], constants["DOOR"]} <= roots and all(edge in main_source for edge in (
         "YEAR_ONE_FILM.options(first_event_id)", "first_event_id = await invitation.selected",
@@ -351,12 +352,13 @@ def year_one_receipt_owned_ids(main_source: str) -> set[str]:
         for symbol, literal in re.findall(r'choices\[(?:(\w+)|"(arc_y1_[a-z0-9_]+)")\] =', film):
             if literal or symbol in constants:
                 owned.add(literal or constants[symbol])
-    # W17–28 is scheduled outside the invitation menu. Only count it if the
+    # The second shop visit bypasses the invitation menu. Only count it if the
     # three answers are persisted and actually read on the next shop visit.
     crossing = constants.get("DAEUN")
     state = (ROOT / "autoloads/GameState.gd").read_text(encoding="utf-8")
     story = (ROOT / "scenes/StoryMode.gd").read_text(encoding="utf-8")
-    if (crossing and "return YEAR_ONE_FILM.DAEUN\n" in main_source
+    if (crossing and any(row["id"] == crossing and row["when"]["meeting_receipt"]["event"] == "arc_daeun_01_meet"
+                         for row in slots["first_year_reunion"])
             and f'if id == "{crossing}":\n\t\tevent_entry["counter_clock"] = true' in state
             and 'event_log.append(event_entry)' in state
             and 'YEAR_ONE_CONTINUITY.with_store_greeting(event_id, desc_raw)' in story
@@ -386,6 +388,9 @@ def scheduled_arc_ids(events: list[dict[str, Any]]) -> set[str]:
     }
     for rows in story_schedule.read().values():
         for row in rows:
+            for event in (row["when"].get("meeting_receipt", {}).get("event"), row["when"].get("unless_read")):
+                if event and event not in by_id:
+                    raise ValueError(f"Unregistered reading before {row['id']}: {event}")
             previous = row["when"].get("week_after_choice")
             if previous and previous not in by_id:
                 raise ValueError(f"Unregistered choice before {row['id']}: {previous}")

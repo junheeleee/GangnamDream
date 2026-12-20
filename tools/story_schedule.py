@@ -51,7 +51,7 @@ def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
-        "meta", "first_meeting", "after_meeting", "hanbit_requires",
+        "meta", "first_meeting", "after_meeting", "hanbit_requires", "meeting_receipt", "unless_read",
         "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "from_week",
         "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
@@ -87,6 +87,18 @@ def validate_conditions(conditions, where, *, alternative=False):
         require(name(conditions["meta"]) and conditions["meta"] in META_FLAGS, where + " meta")
     if "first_meeting" in conditions:
         require(conditions["first_meeting"] in ("sangchul", "daeun"), where + " first meeting")
+    if "meeting_receipt" in conditions:
+        receipt = conditions["meeting_receipt"]
+        require(not alternative and conditions.get("full_run") is True
+                and isinstance(receipt, dict) and set(receipt) == {"event", "weeks_ago"}
+                and name(receipt["event"]), where + " meeting receipt")
+        span = receipt["weeks_ago"]
+        require(isinstance(span, list) and len(span) == 2
+                and all(type(n) is int for n in span) and 1 <= span[0] <= span[1] <= 240,
+                where + " receipt interval")
+    if "unless_read" in conditions:
+        require(not alternative and name(conditions["unless_read"])
+                and conditions.get("full_run") is True, where + " prior reading")
     if "after_meeting" in conditions:
         delay = conditions["after_meeting"]
         require(isinstance(delay, dict) and set(delay) == {"person", "weeks"}
@@ -184,7 +196,7 @@ def _routing_source(main):
             "unwired graph recovery")
     head, tail = director.split(call)
     require(0 <= head.find("return spring") < head.find('STORY_SCHEDULER.pick("jiyeon_promises"')
-            < head.find("_first_year_reunion("), "keep contact after spring and before reunion")
+            < head.find('STORY_SCHEDULER.pick("first_year_reunion"'), "keep contact after spring and before reunion")
     # A reunion already earned takes precedence over an otherwise free week.
     require(0 <= head.find("return reunion") < head.find('STORY_SCHEDULER.pick("first_year_choices"')
             < head.find("FULL_STORY_FLOW.year_one_first_line_callback()"),
@@ -208,7 +220,7 @@ def validate(table, main):
             "bridge slot order")
     order = [slot for _, slot in calls]
     require(order.index("exam_calendar") < order.index("jiyeon_promises")
-            < order.index("first_year_choices") < order.index("year_boundary")
+            < order.index("first_year_reunion") < order.index("first_year_choices") < order.index("year_boundary")
             < order.index("first_night_recovery") < order.index("first_month_home")
             < order.index("move_out"), "year and moving-day priority")
     require(order.index("father_calls") < order.index("visit_followups") < order.index("first_salary"),
@@ -254,6 +266,11 @@ def validate(table, main):
                 logic = STORY_RULES.get(row["id"], {}).get("logic", {})
                 if logic.get("prerequisites"):
                     require(row["when"].get("story_rule"), where + " missing ledger gate")
+            require(("meeting_receipt" in row["when"]) == (slot == "first_year_reunion"),
+                    where + " meeting order requires a receipt for every reunion")
+            if "meeting_receipt" in row["when"]:
+                require(row["when"]["meeting_receipt"]["event"] != row["id"]
+                        and "fallback" not in row, where + " ambiguous reunion")
             if slot == "jiyeon_promises":
                 require(row["when"].get("pending_invitation") and not row["when"].get("free_week"),
                         where + " promised contact must check its own read and pass history")
@@ -271,6 +288,8 @@ def validate(table, main):
                 require(name(row["fallback"]) and row["fallback"] != row["id"]
                         and row["prefer"], where + " fallback")
                 validate_conditions(row["prefer"], where)
+                require(not {"meeting_receipt", "unless_read"} & row["prefer"].keys(),
+                        where + " receipt must gate the whole row")
             for guard in (row["when"], row.get("prefer", {})):
                 for condition in (guard, *guard.get("any_of", [])):
                     if any(field in condition for field in FILM_CHECKS):

@@ -27,6 +27,12 @@ def scheduled_sections():
                 label += " · 지연과 연락처를 주고받은 뒤"
             if "week_after_choice" in row["when"]:
                 label = "지연과 두 번째로 만난 다음 주" if slot == "jiyeon_promises" else "선택한 다음 주"
+            if "meeting_receipt" in row["when"]:
+                low, high = row["when"]["meeting_receipt"]["weeks_ago"]
+                interval = str(low) if low == high else f"{low}~{high}"
+                label += f" · 첫 만남 {interval}주 뒤"
+                if row["when"].get("housing") == "gosiwon":
+                    label += " · 고시원 거주"
             if row["when"].get("free_week"):
                 label += " · 아직 선택하지 않은 주"
             if row["when"].get("has_invitations"):
@@ -84,7 +90,12 @@ def scheduled_sections():
                 windows.setdefault(target, []).append((first, label))
     for event_id in sorted(windows, key=lambda key: (key in specializations, min(windows[key])[0])):
         group = "spec" if event_id in specializations else "schedule"
-        yield event_id, None, group, " / ".join(label for _, label in windows[event_id])
+        label = " / ".join(text for _, text in windows[event_id])
+        if event_id == "arc_jiyeon_02_store":
+            label += " / 63~80주 봄 재회 / 34주부터 놓친 장면 복구(본편 49~62주 제외)"
+            yield event_id, "지연 2: 또, 너", "jiyeon", label
+        else:
+            yield event_id, None, group, label
 
 
 # 아크 이벤트 순서 (MainGame._next_arc_id 기준 — 직접 관리하는 주요 분기점)
@@ -97,7 +108,6 @@ ARC_SEQUENCE = [
     ("v2_opening_application_send", "V2 새 진입: 실제 지원",       "prologue",   "첫 계획 전"),
     *scheduled_sections(),
     ("arc_jiyeon_01_crash",       "지연 1: 접촉",                      "jiyeon",  "t≥17"),
-    ("arc_jiyeon_02_store",       "지연 2: 또, 너",                    "jiyeon",  "t≥20, crash_seen"),
     ("arc_jiyeon_03_offer",       "지연 3: 갚고 싶어요",               "jiyeon",  "t≥23, store_seen"),
     ("arc_jiyeon_03b_lunch",      "지연 3b: 그녀의 세계",              "jiyeon",  "t≥27, offer_seen"),
     ("arc_daeun_03_fork",         "다은 3: 분기",                      "daeun",   "t≥23, 호감도≥12"),

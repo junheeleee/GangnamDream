@@ -15,6 +15,13 @@
       {"id":"arc_y1_jiyeon_second_crossing","weeks":[66,67],"priority":20,"when":{"full_run":true,"jiyeon_shared_number":true,"pending_invitation":true}},
       {"id":"arc_y1_jiyeon_relationship_reentry","weeks":[1,null],"priority":30,"when":{"full_run":true,"week_after_choice":"arc_y1_jiyeon_second_crossing","pending_invitation":true}}
     ],
+    "first_year_reunion": [
+      {"id":"arc_hyunsu_night_talk","weeks":[3,11],"priority":10,"when":{"full_run":true,"meeting_receipt":{"event":"arc_intro_04_hyunsu","weeks_ago":[4,4]},"housing":"gosiwon","all":["arc_intro_hyunsu_seen"],"none":["arc_hyunsu_night_seen"]}},
+      {"id":"arc_hyunsu_night_talk","weeks":[12,28],"priority":20,"when":{"full_run":true,"meeting_receipt":{"event":"arc_intro_04_hyunsu","weeks_ago":[2,4]},"housing":"gosiwon","all":["arc_intro_hyunsu_seen"],"none":["arc_hyunsu_night_seen"]}},
+      {"id":"arc_y1_daeun_second_crossing","weeks":[3,28],"priority":30,"when":{"full_run":true,"meeting_receipt":{"event":"arc_daeun_01_meet","weeks_ago":[4,4]},"all":["arc_daeun_met"],"none":["arc_daeun_regular_seen"],"pending_invitation":true}},
+      {"id":"arc_jiyeon_02_store","weeks":[3,23],"priority":40,"when":{"full_run":true,"meeting_receipt":{"event":"arc_jiyeon_01_crash","weeks_ago":[4,4]},"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing"}},
+      {"id":"arc_jiyeon_02_store","weeks":[24,28],"priority":50,"when":{"full_run":true,"meeting_receipt":{"event":"arc_jiyeon_01_crash","weeks_ago":[2,4]},"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing"}}
+    ],
     "first_year_choices": [
       {"id":"arc_y1_relationship_reentry_none","weeks":[35,35],"priority":10,"when":{"full_run":true,"free_week":true}},
       {"id":"arc_y1_room_viewing","weeks":[25,43],"priority":20,"when":{"full_run":true,"free_week":true,"housing":"gosiwon","can_upgrade_housing":true,"unless_shared_home":true,"none":["arc_y1_room_viewing_seen"]}},

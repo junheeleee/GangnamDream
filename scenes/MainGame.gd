@@ -8821,26 +8821,6 @@ func _jiyeon_consent_scene(at_turn: int, f: Dictionary) -> String:
 	return ""
 
 
-# Use the actual meeting week. Existing saves without a receipt keep their legacy route.
-func _first_year_reunion(week: int, flags: Dictionary) -> String:
-	if week < 3 or week > 28:
-		return ""
-	var reads: Dictionary = FULL_STORY_FLOW.snapshot().get("read_receipts", {})
-	for first in range(maxi(1, week - 4), week - 1):
-		for receipt in reads.get(str(first), []):
-			match str(receipt.get("event_id", "")):
-				"arc_intro_04_hyunsu":
-					if week >= mini(12, first + 4) and GameState.housing == "gosiwon" and flags.get("arc_intro_hyunsu_seen", false) and not flags.get("arc_hyunsu_night_seen", false):
-						return "arc_hyunsu_night_talk"
-				"arc_daeun_01_meet":
-					if week >= first + 4 and flags.get("arc_daeun_met", false) and not flags.get("arc_daeun_regular_seen", false) and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN) and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN):
-						return YEAR_ONE_FILM.DAEUN
-				"arc_jiyeon_01_crash":
-					if week >= mini(24, first + 4) and flags.get("arc_jiyeon_crash_seen", false) and not flags.get("arc_jiyeon_store_seen", false) and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON):
-						return YEAR_ONE_FILM.STOP
-	return ""
-
-
 func _next_arc_id(
 		at_turn: int = -1, preview_only: bool = false, resolve_bridges: bool = false) -> String:
 	var t = GameState.turn if at_turn < 0 else at_turn
@@ -8880,7 +8860,7 @@ func _next_arc_id(
 		var promise_id := STORY_SCHEDULER.pick("jiyeon_promises", t, f)
 		if not promise_id.is_empty():
 			return promise_id
-		var reunion := _first_year_reunion(t, f)
+		var reunion := STORY_SCHEDULER.pick("first_year_reunion", t, f)
 		if not reunion.is_empty():
 			return reunion
 		var open_week_id := STORY_SCHEDULER.pick("first_year_choices", t, f)

@@ -36,6 +36,7 @@ func _ready() -> void:
 	_check_calendar()
 	_check_encounters()
 	_check_jiyeon_promises()
+	_check_first_year_reunion()
 	_check_first_year_choices()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
@@ -779,6 +780,68 @@ func _check_jiyeon_promises() -> void:
 	flags.erase("year_one_passed_invitations")
 	reads["68"] = [{"event_id": FILM.FRIDAY, "turn": 68}]
 	_expect(SCHEDULE.pick(slot, 68, flags), "", "already met")
+
+
+func _check_first_year_reunion() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	const TALK := "arc_hyunsu_night_talk"
+	var slot := "first_year_reunion"
+	var rows: Array = SCHEDULE.TABLE.data.slots[slot].duplicate(true)
+	rows.reverse()
+	var hyunsu := {"event_id": "arc_intro_04_hyunsu"}
+	var daeun := {"event_id": "arc_daeun_01_meet"}
+	var jiyeon := {"event_id": "arc_jiyeon_01_crash"}
+	var flags := {"arc_intro_hyunsu_seen": true, "arc_daeun_met": true, "arc_jiyeon_crash_seen": true}
+	var reads := {}
+	GameState.flags = flags
+	GameState.turn = 19
+	GameState.housing = "gosiwon"
+	GameState.event_log = [{"event_id": hyunsu.event_id, "turn": 20}]
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}
+	_expect(SCHEDULE.pick(slot, 24, flags), "", "the log cannot replace a missing weekly record")
+	# The preview week, not the live turn or the date in a log entry, sets the window.
+	for week in range(3, 30):
+		for delay in range(1, 6):
+			var first := week - delay
+			var in_range := first >= 1 and week <= 28 and delay >= 2 and delay <= 4
+			for meeting in [hyunsu, daeun, jiyeon]:
+				reads.clear()
+				reads[str(first)] = [meeting]
+				var expected := ""
+				if in_range:
+					if meeting == hyunsu and week >= mini(12, first + 4):
+						expected = TALK
+					if meeting == daeun and delay == 4:
+						expected = FILM.DAEUN
+					if meeting == jiyeon and week >= mini(24, first + 4):
+						expected = FILM.STOP
+				_expect(SCHEDULE.select(rows, week, flags), expected,
+						"%s first met %d, preview %d" % [meeting.event_id, first, week])
+	reads.clear()
+	reads["22"] = [hyunsu]
+	reads["20"] = [jiyeon, daeun, jiyeon]
+	var before := flags.duplicate(true)
+	_expect(SCHEDULE.pick(slot, 24, flags), FILM.STOP, "oldest week, then first record")
+	_expect(SCHEDULE.select(rows, 24, flags), FILM.STOP, "table order cannot reorder meetings")
+	if before != flags:
+		errors.append("looking up a reunion rewrote the history")
+	reads["20"] = [daeun, jiyeon]
+	_expect(SCHEDULE.pick(slot, 24, flags), FILM.DAEUN, "reversed records")
+	flags.year_one_passed_invitations = {FILM.DAEUN: true}
+	_expect(SCHEDULE.pick(slot, 24, flags), FILM.STOP, "skip declined invitation")
+	flags.erase("year_one_passed_invitations")
+	reads["21"] = [{"event_id": FILM.DAEUN}]
+	_expect(SCHEDULE.pick(slot, 24, flags), FILM.STOP, "skip completed shop visit")
+	reads["21"].append({"event_id": FILM.JIYEON})
+	_expect(SCHEDULE.pick(slot, 24, flags), TALK, "skip the stop after a later meeting")
+	GameState.housing = "oneroom"
+	_expect(SCHEDULE.pick(slot, 24, flags), "", "no gosiwon conversation after moving out")
+	GameState.housing = "gosiwon"
+	flags.arc_hyunsu_night_seen = true
+	_expect(SCHEDULE.pick(slot, 24, flags), "", "no repeated conversation")
+	flags.erase("arc_hyunsu_night_seen")
+	flags[FLOW.STATE_KEY].profile = ""
+	_expect(SCHEDULE.pick(slot, 24, flags), "", "stale receipts outside a full run")
 
 
 func _check_first_year_choices() -> void:
