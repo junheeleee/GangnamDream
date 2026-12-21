@@ -24,6 +24,7 @@ SLOT_CONTEXT = {
     "work_and_assets": WORK_QUERY, "wealth_isolation": FATHER_CONTEXT,
     "opening": FATHER_CONTEXT, "new_game_plus": FATHER_CONTEXT, "father_calls": FATHER_CONTEXT,
     "exam_calendar": EXAM_PROBE, "study_and_exam": EXAM_SNAPSHOT,
+    "third_year_memories": FATHER_CONTEXT,
 }
 CALL = re.compile(r'var (\w+) := STORY_SCHEDULER\.pick\("(\w+)", (?:t|GameState\.turn), f(?:' +
                   "|".join(map(re.escape, dict.fromkeys(SLOT_CONTEXT.values()))) + r')?\)')
@@ -311,8 +312,8 @@ def validate(table, main):
             "resignation and asset milestone priority")
     require(order.index("exam_recovery") < order.index("specialization_outcomes")
             < order.index("jaehyuk_consequences") < order.index("hyunsu_recovery")
-            < order.index("second_year_memories"),
-            "Jaehyuk consequences and Hyunsu recovery before second-year memories")
+            < order.index("second_year_memories") < order.index("third_year_memories"),
+            "Jaehyuk and Hyunsu before memories, invitation before birthday")
     pending_sources = set()
     for var, slot in calls:
         bridge = ""

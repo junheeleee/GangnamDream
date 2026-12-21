@@ -227,6 +227,12 @@
       {"id":"arc_34_routine_trap","weeks":[62,76],"priority":20,"when":{"none":["arc_34_routine_trap_seen"]}},
       {"id":"arc_34_two_years_in","weeks":[89,100],"priority":30,"when":{"none":["arc_34_two_years_in_seen"],"unless_deferred":true}},
       {"id":"arc_year_two_pressure","weeks":[105,115],"priority":40,"when":{"none":["arc_year_two_pressure_seen"]}}
+    ],
+    "third_year_memories": [
+      {"id":"arc_35_birthday","weeks":[100,112],"priority":10,"when":{"father_passed":false,"none":["arc_35_birthday_seen"]}},
+      {"id":"arc_year_two_half","weeks":[122,140],"priority":20,"when":{"all":["arc_midpoint_reckoning_seen"],"none":["arc_year_two_half_seen"],"unless_deferred":true}},
+      {"id":"arc_35_alone","weeks":[116,128],"priority":30,"when":{"none":["arc_35_alone_seen"]}},
+      {"id":"arc_why_gangnam_real","weeks":[115,140],"priority":40,"when":{"none":["arc_why_gangnam_real_seen"],"unless_deferred":true}}
     ]
   }
 }

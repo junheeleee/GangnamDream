@@ -9387,24 +9387,10 @@ func _next_arc_id(
 	if not second_year.is_empty():
 		return second_year
 
-	# ── 35세 생일 (t100-112) ──
-	if t >= 100 and t <= 112 and not father_is_passed \
-			and not f.get("arc_35_birthday_seen", false):
-		return "arc_35_birthday"
-	# ── 2년 반 마커 — 반환점 다음 주에 남는 시간 장부 ──
-	if t >= 122 and t <= 140 \
-			and f.get("arc_midpoint_reckoning_seen", false) \
-			and not GameState.has_deferred_event("arc_year_two_half") \
-			and not f.get("arc_year_two_half_seen", false):
-		return "arc_year_two_half"
-	# ── 35세 고독 (t116-128) ──
-	if t >= 116 and t <= 128 and not f.get("arc_35_alone_seen", false):
-		return "arc_35_alone"
-	# ── 왜 강남인가 — 테마 결정화 (Y3 중반, t115~140) ──
-	if t >= 115 and t <= 140 \
-			and not GameState.has_deferred_event("arc_why_gangnam_real") \
-			and not f.get("arc_why_gangnam_real_seen", false):
-		return "arc_why_gangnam_real"
+	var third_year := STORY_SCHEDULER.pick("third_year_memories", t, f, {"father_passed": father_is_passed})
+	if not third_year.is_empty():
+		return third_year
+
 	# ── 챕터3 "무게" — 선택한 길의 대가 (route 반응형, t108~138) ──
 	if t >= 108 and t <= 138 \
 			and not f.get("arc_35_orthodox_weight_seen", false) \

@@ -97,6 +97,10 @@ def scheduled_sections():
                     label += f" · 후일담 이후. 5년 차에 보증을 부탁할 예정이었다면 {release}주부터"
                 elif row["id"] == "arc_jaehyuk_aftermath":
                     label += " · 재혁이 사라지거나 민준이 반격한 뒤"
+            if row["when"].get("father_passed") is False:
+                label += " · 아버지 생존"
+            if "arc_midpoint_reckoning_seen" in row["when"].get("all", []):
+                label += " · 반환점 이후"
             if row["when"].get("unless_deferred"):
                 label += " · 예약된 장면 우선"
             if slot == "hyunsu_recovery":

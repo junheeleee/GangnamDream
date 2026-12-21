@@ -48,6 +48,7 @@ func _ready() -> void:
 	_check_jaehyuk_consequences()
 	_check_hyunsu_recovery()
 	_check_second_year_memories()
+	_check_third_year_memories()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1335,6 +1336,57 @@ func _check_second_year_memories() -> void:
 	flags.arc_year_two_pressure_seen = true
 	for week in [62, 68, 89, 105]:
 		_expect(SCHEDULE.pick(SLOT, week, flags), "", "no repeats after loading")
+	GameState.deferred_events = queue
+
+
+func _check_third_year_memories() -> void:
+	const SLOT := "third_year_memories"
+	const BIRTHDAY := "arc_35_birthday"
+	const HALF := "arc_year_two_half"
+	const ALONE := "arc_35_alone"
+	const WHY := "arc_why_gangnam_real"
+	var queue := GameState.deferred_events
+	GameState.deferred_events = []
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	var living := {"father_passed": false}
+	var flags := {}
+	_expect(SCHEDULE.select(rows, 99, flags, living), "", "before birthday")
+	for week in [100, 105, 112]:
+		_expect(SCHEDULE.select(rows, week, flags, living), BIRTHDAY, "birthday with father")
+		_expect(SCHEDULE.select(rows, week, flags, {"father_passed": true}), "", "birthday after father's death")
+		_expect(SCHEDULE.select(rows, week, flags), "", "no birthday without reconciled family state")
+	_expect(SCHEDULE.select(rows, 113, flags, living), "", "birthday expired")
+	_expect(SCHEDULE.select(rows, 114, flags), "", "no early fallback for the Gangnam question")
+	_expect(SCHEDULE.select(rows, 115, flags), WHY, "first Gangnam fallback")
+	for week in [116, 122, 128]:
+		_expect(SCHEDULE.select(rows, week, flags), ALONE, "weekend before Gangnam without midpoint")
+	_expect(SCHEDULE.select(rows, 129, flags), WHY, "weekend expired, midpoint missing")
+	flags.arc_midpoint_reckoning_seen = true
+	_expect(SCHEDULE.select(rows, 121, flags), ALONE, "no early midpoint fallback")
+	for week in [122, 128, 129, 140]:
+		_expect(SCHEDULE.select(rows, week, flags), HALF, "midpoint follow-up has priority")
+		for due in [week - 1, week, week + 1]:
+			var held := [{"event_id": HALF, "trigger_turn": due}]
+			GameState.deferred_events = held.duplicate(true)
+			_expect(SCHEDULE.select(rows, week, flags), ALONE if week <= 128 else WHY, "reserved midpoint")
+			if GameState.deferred_events != held:
+				errors.append("midpoint selection consumed a reservation")
+		GameState.deferred_events = [{"event_id": WHY, "trigger_turn": week}]
+		_expect(SCHEDULE.select(rows, week, flags), HALF, "Gangnam reservation is independent")
+		GameState.deferred_events = []
+	_expect(SCHEDULE.select(rows, 141, flags), "", "both recoveries expired")
+	flags.arc_year_two_half_seen = true
+	flags.arc_35_alone_seen = true
+	for week in [115, 122, 140]:
+		GameState.deferred_events = [{"event_id": WHY, "trigger_turn": week + 1}]
+		_expect(SCHEDULE.select(rows, week, flags), "", "reserved Gangnam question")
+		GameState.deferred_events = []
+		_expect(SCHEDULE.select(rows, week, flags), WHY, "old save without Gangnam reservation")
+	flags.arc_why_gangnam_real_seen = true
+	flags.arc_35_birthday_seen = true
+	for week in [100, 115, 116, 122, 140]:
+		_expect(SCHEDULE.pick(SLOT, week, flags, living), "", "no third-year repeats after loading")
 	GameState.deferred_events = queue
 
 
