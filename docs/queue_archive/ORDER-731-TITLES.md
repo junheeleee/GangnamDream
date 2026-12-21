@@ -1285,3 +1285,8 @@
 - [x] 직장·창업·투자·도박·두 연애 경로와 아버지 생사 양쪽을 포함한 12판 모두 3f99ca73a와 순서 및 선택이 일치했다. 직전 12판과 비교해 2,880주, 장면 진입 2,834건, 선택 2,774건, 결과 2,714건과 최종 자산·엔딩이 같았다. 지연 경로에서는 66주 두 번째 만남, 67주 약속, 88주 제안, 91주 점심, 93주 고백, 94주 메시지, 95주 후속 장면이 이어졌다.
 - [x] 기존 저장 93개, 별도 조건으로 만든 56·57·64·70주 저장 4개, 이관 전 지연 경로를 새 게임부터 240주까지 진행하며 보관한 위 일곱 장면을 불러왔다. 총 104개다. 12판에 나오지 않은 경고 경로를 포함해 별도 저장 네 개는 세 답변 모두 실행했다. 인물 관계와 다음 장면까지 이관 전후가 같았다. 처음에 이전 주 진행 정보에 주차만 바꾼 본편 시험은 해당 주 장면과 맞지 않아 제외하고 실제 진행에서 얻은 저장으로 재검사했다. 근거는 build/schedule731/batch26의 before, after, negative.log, review/impact.log, complete.log, cross.log, extra.log, old-prose.log, prior-prose.log, legacy, forks.log, session.log, session-original, session-review에 있다.
 - [ ] 원격 검사 뒤 재혁이 과거를 털어놓는 장면부터 유대, 도움, 투자 제안 순서까지 옮긴다. 옛 저장의 56주와 본편의 60주를 구분한다.
+
+### 12월 21일 · 재혁의 과거부터 투자 제안까지
+
+- [x] [지연의 고백과 후일담](https://github.com/junheeleee/GangnamDream/actions/runs/50699340680) 전체 검사와 12경로 240주 대조 통과.
+- [~] 착수 — 만지는 파일: content/meta/story_schedule.json, scenes/MainGame.gd, tools/{StoryScheduleCheck.gd,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 재혁이 과거를 밝히는 시점과 그 뒤 가까워지는 과정, 도움을 받은 뒤 투자 제안으로 넘어가는 순서를 옮긴다. 56주·60주의 차이, 늦게 재회한 경우의 선후 관계, 이미 제안까지 받은 저장을 확인한다. 장면 문구와 효과는 유지하고 3f99ca73a의 장면·선택 순서와 비교한다.
