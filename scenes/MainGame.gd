@@ -9287,21 +9287,7 @@ func _next_arc_id(
 	var jaehyuk_recovery := STORY_SCHEDULER.pick("jaehyuk_recovery", t, f)
 	if not jaehyuk_recovery.is_empty():
 		return jaehyuk_recovery
-	if t >= (60 if FULL_STORY_FLOW.is_full_run() else 56) and f.get("arc_jaehyuk_reunion_seen", false) \
-			and not f.get("arc_jaehyuk_01b_seen", false) \
-			and not f.get("arc_jaehyuk_bond_seen", false):
-		return "arc_jaehyuk_01b_real_face"
-	# 사기 씨앗(01b '피해자였다가 운영자가 됐다')을 반드시 유대 전에 심는다 —
-	# 빠른 런에서 씨앗이 스킵되면 나중 투자 사기 폭로가 뜬금없어진다.
-	if f.get("arc_jaehyuk_reunion_seen", false) and f.get("arc_jaehyuk_01b_seen", false) \
-			and not f.get("arc_jaehyuk_bond_seen", false) and t >= 68:
-		return "arc_jaehyuk_02_bond"
-	if t >= 80 and f.get("arc_jaehyuk_bond_seen", false) \
-			and not f.get("arc_jaehyuk_02b_seen", false) \
-			and not f.get("arc_jaehyuk_pitch_seen", false):
-		return "arc_jaehyuk_02b_favor"
-	if f.get("arc_jaehyuk_bond_seen", false) and not f.get("arc_jaehyuk_pitch_seen", false) and t >= 104:
-		return "arc_jaehyuk_03_pitch"
+
 	# ── 재혁 수익 정산 대기 — 투자 후 불안의 일주일 ──
 	if t >= 106 and t <= 114 \
 			and f.get("arc_jaehyuk_pitch_seen", false) \

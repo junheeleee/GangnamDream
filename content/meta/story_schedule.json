@@ -181,7 +181,11 @@
     ],
     "jaehyuk_recovery": [
       {"id":"arc_jaehyuk_01_reunion","weeks":[19,null],"priority":10,"when":{"full_run":false,"none":["arc_jaehyuk_reunion_seen"]}},
-      {"id":"arc_jaehyuk_01_reunion","weeks":[50,null],"priority":20,"when":{"full_run":true,"none":["arc_jaehyuk_reunion_seen"],"room_for_introduction":true}}
+      {"id":"arc_jaehyuk_01_reunion","weeks":[50,null],"priority":20,"when":{"full_run":true,"none":["arc_jaehyuk_reunion_seen"],"room_for_introduction":true}},
+      {"id":"arc_jaehyuk_01b_real_face","weeks":[56,null],"priority":30,"when":{"all":["arc_jaehyuk_reunion_seen"],"none":["arc_jaehyuk_01b_seen","arc_jaehyuk_bond_seen"],"any_of":[{"full_run":false},{"from_week":60}]}},
+      {"id":"arc_jaehyuk_02_bond","weeks":[68,null],"priority":40,"when":{"all":["arc_jaehyuk_reunion_seen","arc_jaehyuk_01b_seen"],"none":["arc_jaehyuk_bond_seen"]}},
+      {"id":"arc_jaehyuk_02b_favor","weeks":[80,null],"priority":50,"when":{"all":["arc_jaehyuk_bond_seen"],"none":["arc_jaehyuk_02b_seen","arc_jaehyuk_pitch_seen"]}},
+      {"id":"arc_jaehyuk_03_pitch","weeks":[104,null],"priority":60,"when":{"all":["arc_jaehyuk_bond_seen"],"none":["arc_jaehyuk_pitch_seen"]}}
     ],
     "wealth_isolation": [
       {"id":"arc_money_loneliness","weeks":[20,null],"priority":10,"when":{"min_assets":100000000,"none":["arc_money_loneliness_seen"]},"prefer":{"father_passed":false},"fallback":"arc_money_loneliness_father_passed"}

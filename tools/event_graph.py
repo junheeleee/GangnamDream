@@ -36,8 +36,15 @@ def scheduled_sections():
                     label += f" · {since}주 이후 사진을 보내고 사무실 초대를 수락"
                 if "after_meeting" in row["when"]:
                     label += f" · 지연을 처음 만난 지 {row['when']['after_meeting']['weeks']}주 이상"
-            if slot in ("jiyeon_recovery", "jaehyuk_recovery"):
+            if slot in ("jiyeon_recovery", "jaehyuk_recovery") and "full_run" in row["when"]:
                 label += " · 본편에서 놓친 만남" if row["when"]["full_run"] else " · 이전 진행 방식"
+            if row["id"] == "arc_jaehyuk_01b_real_face":
+                full_start = next(branch["from_week"] for branch in row["when"]["any_of"] if "from_week" in branch)
+                label = f"재회 후 · 이전 진행 방식 {first}주부터 · 본편 {full_start}주부터"
+            if "arc_jaehyuk_01b_seen" in row["when"].get("all", []):
+                label += " · 재혁이 과거를 털어놓은 뒤"
+            if "arc_jaehyuk_bond_seen" in row["when"].get("all", []):
+                label += " · 재혁과 가까워진 뒤"
             if "meeting_receipt" in row["when"]:
                 low, high = row["when"]["meeting_receipt"]["weeks_ago"]
                 interval = str(low) if low == high else f"{low}~{high}"
@@ -166,6 +173,10 @@ def scheduled_sections():
         "arc_jiyeon_01_crash": ("지연 1: 접촉", "jiyeon"),
         "arc_jiyeon_02_store": ("지연 2: 또, 너", "jiyeon"),
         "arc_jaehyuk_01_reunion": ("재혁 1: 10년 만에", "jaehyuk"),
+        "arc_jaehyuk_01b_real_face": ("재혁 1b: 야, 사실 나도...", "jaehyuk"),
+        "arc_jaehyuk_02_bond": ("재혁 2: 형 동생", "jaehyuk"),
+        "arc_jaehyuk_02b_favor": ("재혁 2b: 조건 없는 도움", "jaehyuk"),
+        "arc_jaehyuk_03_pitch": ("재혁 3: 마지막 기회", "jaehyuk"),
         "arc_y1_jaehyuk_photo_reply": ("사진 한 장", "jaehyuk"),
         "arc_y1_jaehyuk_open_door": ("술잔 다음의 일터", "jaehyuk"),
     }
@@ -191,10 +202,6 @@ ARC_SEQUENCE = [
     ("arc_father_03_hospital",    "아버지 3: 병원",                    "father",  "t≥32"),
     ("arc_father_04_visit",       "아버지 4: 방문",                    "father",  "t≥35"),
     ("arc_father_05_after_visit", "아버지 5: 방문 이후",               "father",  "father_hospital_seen"),
-    ("arc_jaehyuk_01b_real_face", "재혁 1b: 야, 사실 나도...",         "jaehyuk", "t≥29, reunion_seen"),
-    ("arc_jaehyuk_02_bond",       "재혁 2: 형 동생",                   "jaehyuk", "t≥32, reunion_seen"),
-    ("arc_jaehyuk_02b_favor",     "재혁 2b: 조건 없는 도움",           "jaehyuk", "t≥34, bond_seen"),
-    ("arc_jaehyuk_03_pitch",      "재혁 3: 마지막 기회",               "jaehyuk", "t≥37, bond_seen"),
     ("arc_jaehyuk_hyunsu_warning","재혁↔현수: 너무 늦은 연락",         "jaehyuk", "t≥39, pitch_seen"),
     ("arc_jaehyuk_04a_ghost",     "재혁 4a: 연락 두절",                "jaehyuk", "t≥42, invested"),
     ("arc_jaehyuk_04b_counter",   "재혁 4b: 역으로",                   "jaehyuk", "t≥42, suspected"),

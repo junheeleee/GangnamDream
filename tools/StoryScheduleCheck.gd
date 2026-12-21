@@ -44,6 +44,7 @@ func _ready() -> void:
 	_check_hanbit_recruitment()
 	_check_spring_meetings()
 	_check_asset_milestones()
+	_check_jaehyuk_approach()
 	_check_jaehyuk_consequences()
 	_check_hyunsu_recovery()
 	if errors.is_empty():
@@ -1289,6 +1290,54 @@ func _check_hyunsu_recovery() -> void:
 	flags.hyunsu_reconnected = true
 	_expect(SCHEDULE.pick(SLOT, 240, flags), "", "reunion only once")
 	GameState.deferred_events = saved_queue
+
+
+func _check_jaehyuk_approach() -> void:
+	const SLOT := "jaehyuk_recovery"
+	const HISTORY := "arc_jaehyuk_01b_real_face"
+	const BOND := "arc_jaehyuk_02_bond"
+	const FAVOR := "arc_jaehyuk_02b_favor"
+	const PITCH := "arc_jaehyuk_03_pitch"
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	GameState.event_log = []
+	for full in [false, true]:
+		var flags := {"arc_jaehyuk_reunion_seen": true}
+		if full:
+			flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": {}}
+		GameState.flags = flags
+		var start := 60 if full else 56
+		_expect(SCHEDULE.select(rows, start - 1, flags), "", "too early for his past")
+		_expect(SCHEDULE.select(rows, start, flags), HISTORY, "past after reunion")
+		# A late reunion must still reveal his part in the scam before the offer.
+		_expect(SCHEDULE.select(rows, 104, flags), HISTORY, "past before friendship")
+		flags.arc_jaehyuk_01b_seen = true
+		_expect(SCHEDULE.select(rows, 67, flags), "", "too early for friendship")
+		_expect(SCHEDULE.select(rows, 68, flags), BOND, "friendship after disclosure")
+		_expect(SCHEDULE.select(rows, 104, flags), BOND, "friendship before favor")
+		flags.arc_jaehyuk_bond_seen = true
+		flags.erase("arc_jaehyuk_01b_seen")
+		_expect(SCHEDULE.select(rows, 79, flags), "", "no retroactive history in old saves")
+		_expect(SCHEDULE.select(rows, 80, flags), FAVOR, "first favor")
+		_expect(SCHEDULE.select(rows, 104, flags), FAVOR, "favor wins late overlap")
+		flags.arc_jaehyuk_02b_seen = true
+		_expect(SCHEDULE.select(rows, 103, flags), "", "no early offer")
+		var before := flags.duplicate(true)
+		_expect(SCHEDULE.select(rows, 104, flags), PITCH, "first offer")
+		_expect(SCHEDULE.select(rows, 240, flags), PITCH, "late offer")
+		if before != flags:
+			errors.append("preview consumed the offer")
+		flags.arc_jaehyuk_pitch_seen = true
+		flags.erase("arc_jaehyuk_02b_seen")
+		_expect(SCHEDULE.select(rows, 105, flags), "", "do not replay favor or offer")
+		flags.erase("arc_jaehyuk_bond_seen")
+		flags.arc_jaehyuk_01b_seen = true
+		_expect(SCHEDULE.select(rows, 105, flags), BOND, "missing bond remains recoverable")
+		flags.erase("arc_jaehyuk_reunion_seen")
+		GameState.event_log = [{"event_id": preload("res://systems/YearOneFilm.gd").DAEUN_FIRST, "turn": 101}]
+		_expect(SCHEDULE.select(rows, 105, flags), "" if full else "arc_jaehyuk_01_reunion",
+				"missing reunion must not skip to friendship")
+		GameState.event_log = []
 
 
 func _check_jaehyuk_consequences() -> void:
