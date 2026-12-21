@@ -1321,3 +1321,8 @@
 - [x] 12판 모두 101주에 생일 문자를 받았다. 열 판에서는 ‘멈춰 있는 것 같은 날’을 본 지 6주 뒤에, 나머지 두 판에서는 ‘새벽 3시의 차트’를 본 지 7주 뒤에 ‘왜 강남인가’가 나왔다. ‘숫자 사이’는 반환점 바로 다음 주에 이어졌다. 121주에 다섯 판, 122주에 일곱 판이었다. ‘주말 오전’은 11판에서 119~128주에 나왔다. 지연과 사귄 한 판에서는 116~128주에 진로 선택과 재혁의 사건 등이 이어져 이 장면이 들어갈 주가 없었다. 이전과 같은 순서다.
 - [x] 3f99ca73a와 직전 12판을 대조한 결과 2,880주의 장면 진입 2,834건과 선택 2,774건이 일치했다. 직전 결과 2,714건과 최종 자산·엔딩도 같았다. 기존 저장 112개와 이관 직전 새로 저장한 네 장면을 불러왔다. 양쪽에서 답 열한 개를 각각 골라 관계, 플래그, 잔액, 예약과 다음 장면을 대조했다. 114주의 세 답은 모두 120주 반환점으로, 121주의 두 답은 모두 125주 ‘30억이라는 숫자’로 한 번만 이어지도록 예약됐다. 근거는 build/schedule731/batch30의 after.log, types.log, director.log, review/impact.log, complete.log, verify.log, cross.log, extra.log, old-prose.log, prior-prose.log, session.log, forks.log, choices에 있다.
 - [ ] 원격 검사 뒤 108~138주에 진로에 따라 갈리는 ‘멈춰 있는 것 같은 날’과 ‘새벽 3시의 차트’를 옮긴다. 두 경향의 합이 4에 이르기 전과 후, 동점일 때의 선택과 회상이 예약되는 주를 대조한다.
+
+### 12월 21일 · 세 번째 해에 돌아본 두 진로
+
+- [x] [서른다섯 생일과 반환점](https://github.com/junheeleee/GangnamDream/actions/runs/50779752528) 220c54c5c 원격 두 브랜치 일치. 12경로 240주 비교와 전체 검사 통과.
+- [~] 착수. 만지는 파일은 content/meta/story_schedule.json, scenes/MainGame.gd, systems/StoryScheduler.gd, tools/{StoryScheduleCheck.gd,story_schedule.py,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. ‘멈춰 있는 것 같은 날’과 ‘새벽 3시의 차트’를 같은 행으로 옮긴다. 두 경향의 합과 동점 처리, 앞서 본 장면과의 순서, 각각 6주와 7주 뒤에 돌아오는 선택을 대조한다.
