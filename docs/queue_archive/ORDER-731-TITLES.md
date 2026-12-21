@@ -1361,3 +1361,8 @@
 - [x] 169주에는 선택 창 없이 메모를 접는 행동으로 이어져 선택 화면을 저장할 수 없었다. 161주 저장에서 같은 네 가지 결정을 거쳐 169주 본문을 저장했다. 두 버전에서 세 쪽을 넘긴 뒤 메모 기록, 상태와 다음 장면이 같았다. 첫 복구 시험 뒤 이전 자료의 검증 목록을 찾던 시험 도구를 바로잡고 해당 저장의 목록으로 양쪽을 다시 확인했다.
 - 근거는 build/schedule731/batch34의 before.log, after.log, types.log, review/impact.log, complete.log, cross.log, verify.log, extra.log, session.log, choices/results.json, bereaved.log, midpoint.log와 half-{original,review}/result.log다.
 - [ ] 원격 검사 뒤 ‘마지막 해의 후반’과 ‘어떻게 끝나든’을 옮긴다. 결말이 정해진 경우와 220주에 다른 약속이 먼저인 경우, 221주 이후 다시 열리는 순서를 구분한다.
+
+### 12월 22일 · 다은의 결혼식과 마지막 반년
+
+- [x] [세 줄의 값부터 잠들기 전까지](https://github.com/junheeleee/GangnamDream/actions/runs/50882742431) ee7a4145f 원격 두 브랜치 일치. 12경로 240주 비교와 전체 검사 통과.
+- [~] 착수. ‘어떻게 끝나든’과 ‘마지막 해의 후반’의 순서를 옮긴다. 결말이 정해진 경우, 220주 약속과 221주 이후의 처리, 다은과 결혼하는 주를 확인한다. 범위는 content/meta/story_schedule.json, scenes/MainGame.gd, systems/StoryScheduler.gd, tools/{StoryScheduleCheck.gd,story_schedule.py,arc_flow_sim.py,chapter5_general_finale_route_audit.py,event_graph.py}, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록.
