@@ -1303,3 +1303,8 @@
 - [x] f042b0efa에서 12판을 새 게임부터 240주까지 진행했다. 보관할 진행 기록 12개의 크기는 직전 gzip 422,318,290바이트에서 XZ 5,945,660바이트로 98.59% 줄었다. 실행 중의 임시 파일과 다른 검사 자료는 이 수치에 포함하지 않았다. 기존 파일은 지우거나 다시 압축하지 않았다.
 - [x] 이전 gzip 12판은 당시의 43ad1f992로, 새 XZ 12판은 f042b0efa로 각각 원본 해시와 관측 기록을 확인했다. 3f99ca73a 및 직전 12판과 비교해 2,880주의 장면 진입 2,834건과 선택 2,774건이 일치했다. 직전 결과 2,714건, 자산과 엔딩도 같았다. 이관 전 저장 23개에서 이어 갔다. 기존 순서 검사 9건과 압축 관련 6건을 통과했고, 별도 복사본에서 공백 한 칸만 바꿔도 검사가 실패했다. 근거는 build/schedule731/batch28의 complete.log, verify.log, old.log, size.log, cross.log, hash.log에 있다.
 - [ ] 다음 일정표 이관은 위 2년 차 네 장면부터 진행한다. 민기의 청첩장이 오는 주차와 앞선 장면이 미뤄졌을 때의 순서를 함께 살핀다.
+
+### 12월 21일 · 서울에서 보낸 두 해와 민기의 청첩장
+
+- [x] [자동 플레이 기록 압축](https://github.com/junheeleee/GangnamDream/actions/runs/50735040303) 7b95d1b9e 원격 두 브랜치 일치. 12경로 240주 비교와 전체 검사 통과.
+- [~] 착수. 만지는 파일은 content/meta/story_schedule.json, scenes/MainGame.gd, tools/{StoryScheduleCheck.gd,story_schedule.py,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 루틴의 덫, 도시에 밴 습관, 두 번째 해의 기억, 민기의 청첩장을 옮긴다. 18주 뒤로 예약한 회상과 예약이 없는 저장의 진입 시기, 생일과 겹칠 때의 순서를 모두 대조한다.
