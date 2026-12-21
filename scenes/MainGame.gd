@@ -9403,19 +9403,12 @@ func _next_arc_id(
 	# 구세이브에 M39의 exact missed 영수증이 없으면 두 대상을
 	# 알 수 없다. t156~188 기본 변형으로 대상을 발명하지 않고
 	# fail-closed하며, 신규 영수증은 exact W157 라우터만 읽는다.
-	# ── 3년 반 마커 — 몸의 경고가 6주 뒤 계획표로 돌아온다 ──
-	if t >= 169 and t <= 184 \
-			and not GameState.has_deferred_event("arc_year_three_half") \
-			and not f.get("arc_year_three_half_seen", false):
-		return "arc_year_three_half"
-	# ── 36세 새벽 의심 — 연말 직전, 몸의 장부를 12주 들고 온 뒤 ──
-	if t >= 180 and t <= 187 \
-			and not GameState.has_deferred_event("arc_36_night_doubt") \
-			and not f.get("arc_36_night_doubt_seen", false):
-		return "arc_36_night_doubt"
-	# ── 37세 번아웃 vs 불꽃 — 고자산 런의 마지막 해 중반 공백도 막는다 ──
-	if t >= 204 and t <= 214 and not f.get("arc_37_burn_or_light_seen", false):
-		return "arc_37_burn_or_light"
+
+	# The fixed W169 family follow-up still precedes these recovery windows.
+	var late_recovery := STORY_SCHEDULER.pick("late_recovery", t, f)
+	if not late_recovery.is_empty():
+		return late_recovery
+
 	# ── 37세 마지막 평화 (t222-236) ──
 	if t >= 222 and t <= 236 and not chapter5_finale_locked \
 			and not f.get("arc_37_ending_peace_seen", false):

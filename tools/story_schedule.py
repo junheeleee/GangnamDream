@@ -313,8 +313,9 @@ def validate(table, main):
     require(order.index("exam_recovery") < order.index("specialization_outcomes")
             < order.index("jaehyuk_consequences") < order.index("hyunsu_recovery")
             < order.index("second_year_memories") < order.index("third_year_memories")
-            < order.index("fourth_year_opening") < order.index("fourth_year_pressures"),
-            "Jaehyuk and Hyunsu before memories, then fourth-year receipts before pressures")
+            < order.index("fourth_year_opening") < order.index("fourth_year_pressures")
+            < order.index("late_recovery"),
+            "Jaehyuk and Hyunsu before memories, then receipts, pressures and late recovery")
     pending_sources = set()
     for var, slot in calls:
         bridge = ""

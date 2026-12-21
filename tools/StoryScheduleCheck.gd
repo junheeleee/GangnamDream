@@ -52,6 +52,7 @@ func _ready() -> void:
 	_check_route_weight()
 	_check_fourth_year_opening()
 	_check_fourth_year_pressures()
+	_check_late_recovery()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1540,6 +1541,44 @@ func _check_fourth_year_pressures() -> void:
 	flags.arc_36_trust_crack_seen = true
 	_expect(SCHEDULE.pick(SLOT, 163, flags, living), "", "all four scenes seen")
 	GameState.money = cash
+	GameState.deferred_events = queue
+
+
+func _check_late_recovery() -> void:
+	const SLOT := "late_recovery"
+	const HALF := "arc_year_three_half"
+	const DOUBT := "arc_36_night_doubt"
+	const BURN := "arc_37_burn_or_light"
+	var queue := GameState.deferred_events
+	GameState.deferred_events = []
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	var saw_half := {"arc_year_three_half_seen": true}
+	for week in [168, 169, 179, 180, 184, 185, 187, 188]:
+		var doubt := DOUBT if week >= 180 and week <= 187 else ""
+		_expect(SCHEDULE.select(rows, week, {}), HALF if week >= 169 and week <= 184 else doubt,
+				"midpoint priority at week %d" % week)
+		_expect(SCHEDULE.pick(SLOT, week, saw_half), doubt, "after midpoint at week %d" % week)
+	_expect(SCHEDULE.pick(SLOT, 180, {"arc_year_three_half_seen": true,
+			"arc_36_night_doubt_seen": true}), "", "neither scene repeats")
+	for due in [179, 180, 181]:
+		var held := [{"event_id": DOUBT, "trigger_turn": due}]
+		GameState.deferred_events = held.duplicate(true)
+		_expect(SCHEDULE.select(rows, 180, {}), HALF, "pending doubt cannot displace midpoint")
+		_expect(SCHEDULE.select(rows, 180, saw_half), "", "pending doubt waits")
+		held.append({"event_id": HALF, "trigger_turn": due})
+		GameState.deferred_events = held.duplicate(true)
+		_expect(SCHEDULE.select(rows, 180, {}), "", "both scenes pending")
+		if GameState.deferred_events != held:
+			errors.append("selecting a late scene changed the reservations")
+		GameState.deferred_events = [held[1]]
+		_expect(SCHEDULE.select(rows, 180, {}), DOUBT, "only midpoint pending")
+	# The last window depends only on the week and seen flag, even with an old reservation.
+	GameState.deferred_events = [{"event_id": BURN, "trigger_turn": 204}]
+	for week in [203, 204, 214, 215]:
+		_expect(SCHEDULE.pick(SLOT, week, {}), BURN if week in [204, 214] else "",
+				"final burn window at week %d" % week)
+	_expect(SCHEDULE.pick(SLOT, 204, {"arc_37_burn_or_light_seen": true}), "", "already decided")
 	GameState.deferred_events = queue
 
 
