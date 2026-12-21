@@ -1312,3 +1312,8 @@
 - [x] 12판 모두 62주에 루틴의 덫을 봤다. 도시에 밴 습관은 69주 3판, 70주 9판이었다. 두 번째 해의 기억은 87주 3판, 88주 8판, 90주 1판이었다. 지연과 사귄 판은 88주 지연의 제안, 89주 부모님 방문과 아버지 병원 장면 뒤에 회상이 이어졌다. 청첩장은 105주 10판, 106주 2판이었다. 3f99ca73a와 직전 12판 대비 2,880주의 장면 진입 2,834건과 선택 2,774건이 일치했다. 직전 결과 2,714건과 최종 자산·엔딩도 같았다.
 - [x] 기존 저장 108개와 이관 전 240주를 진행하며 저장한 네 장면을 불러왔다. 새로 확보한 저장에서 답 열 개를 각각 양쪽에서 골라 관계·플래그·잔액·예약과 다음 장면을 대조했다. 69주에 세 답 중 무엇을 골라도 87주 회상이 한 번만 예약됐다. 예약이 없는 저장에서는 89~100주에 직접 열릴 수 있다. 근거는 build/schedule731/batch29의 blockers.log, after-cleared.log, types.log, review/impact.log, complete.log, verify.log, cross.log, extra.log, old-prose.log, prior-prose.log, session.log, forks.log, choices에 있다.
 - [ ] 원격 검사 뒤 35세 생일, 서울에 온 지 2년 반, 혼자 보내는 시간, 강남을 꿈꾼 이유를 옮긴다. 아버지 생사와 반환점 이후의 예약, 두 진로에서 다른 주에 도착하는 회상을 확인한다.
+
+### 12월 21일 · 서른다섯 생일과 반환점
+
+- [x] [서울에서 보낸 두 해와 민기의 청첩장](https://github.com/junheeleee/GangnamDream/actions/runs/50757162813) 824eeacc3 원격 두 브랜치 일치. 12경로 240주 비교와 전체 검사 통과.
+- [~] 착수. 만지는 파일은 content/meta/story_schedule.json, scenes/MainGame.gd, tools/{StoryScheduleCheck.gd,story_schedule.py,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 서른다섯 생일, 숫자 사이, 주말 오전, 왜 강남인가를 옮긴다. 아버지 생사와 청첩장 우선순위, 반환점과 진로 선택 뒤의 예약, 지연과 사귀는 판의 순서를 대조한다.
