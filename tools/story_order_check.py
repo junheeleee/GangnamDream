@@ -54,7 +54,11 @@ def play(job):
     # The policy runner's ladder option changes only the final trace compression.
     name, code, error = policy.run_one(key, folder, 3600, profiles_path=profiles,
                                        fixed_fps=FPS, ladder=compact)
-    require(not code, f"{name}: {error}")
+    if code:
+        report = load(folder / f"{name}.summary.json")
+        reasons = dict.fromkeys([error, *report.get("errors", [])])
+        detail = " | ".join(str(item) for item in reasons if item)
+        raise ValueError(f"{name} last W{report.get('last_week')} (exit {code}): {detail}")
     return name
 
 
@@ -232,6 +236,13 @@ def verify(root, reference, profiles):
           f"entries={sum(len(ids) for r in actual.values() for ids in r['weeks'])}")
 
 
+def failure_annotation(error):
+    # A failed job otherwise exposes only the exit code in the checks API.
+    # Keep the message on one workflow-command line, even for engine errors.
+    detail = str(error)[:1500].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return f"::error title=Story order check::{detail}"
+
+
 def self_test():
     from copy import deepcopy
     # Include repeats, a first-week follow-up, a blank week and a last-week chain.
@@ -257,6 +268,9 @@ def self_test():
         except ValueError:
             continue
         raise ValueError("accepted a mutated route")
+    require(failure_annotation("route W220: 10%\r\n::endgroup::") ==
+            "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
+            "unsafe story order annotation")
     test_trace_formats()
     print("STORY_ORDER_SELF_TEST_OK controls=9 traces=6")
 
@@ -358,5 +372,7 @@ if __name__ == "__main__":
     try:
         main()
     except (OSError, EOFError, lzma.LZMAError, zlib.error, ValueError, KeyError,
-            subprocess.SubprocessError) as error:
+            subprocess.SubprocessError, concurrent.futures.BrokenExecutor) as error:
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(failure_annotation(error), flush=True)
         sys.exit(f"STORY_ORDER_FAIL {error}")
