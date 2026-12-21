@@ -1360,9 +1360,15 @@
 - [x] 기존 저장 129개를 확인했다. 이관 전 새 게임에서 180주와 204주의 선택 화면을 따로 저장했다. 180주 저장 사본에서 아버지가 이미 돌아가신 조건을 만들어 ‘새벽 3시’가 바뀌는 것도 확인했다. 세 저장의 답 아홉 개를 양쪽에서 모두 골라 결과를 대조했다.
 - [x] 169주에는 선택 창 없이 메모를 접는 행동으로 이어져 선택 화면을 저장할 수 없었다. 161주 저장에서 같은 네 가지 결정을 거쳐 169주 본문을 저장했다. 두 버전에서 세 쪽을 넘긴 뒤 메모 기록, 상태와 다음 장면이 같았다. 첫 복구 시험 뒤 이전 자료의 검증 목록을 찾던 시험 도구를 바로잡고 해당 저장의 목록으로 양쪽을 다시 확인했다.
 - 근거는 build/schedule731/batch34의 before.log, after.log, types.log, review/impact.log, complete.log, cross.log, verify.log, extra.log, session.log, choices/results.json, bereaved.log, midpoint.log와 half-{original,review}/result.log다.
-- [ ] 원격 검사 뒤 ‘마지막 해의 후반’과 ‘어떻게 끝나든’을 옮긴다. 결말이 정해진 경우와 220주에 다른 약속이 먼저인 경우, 221주 이후 다시 열리는 순서를 구분한다.
+- [x] 원격 검사 뒤 ‘마지막 해의 후반’과 ‘어떻게 끝나든’을 옮긴다. 결말이 정해진 경우와 220주에 다른 약속이 먼저인 경우, 221주 이후 다시 열리는 순서를 구분한다.
 
 ### 12월 22일 · 다은의 결혼식과 마지막 반년
 
 - [x] [세 줄의 값부터 잠들기 전까지](https://github.com/junheeleee/GangnamDream/actions/runs/50882742431) ee7a4145f 원격 두 브랜치 일치. 12경로 240주 비교와 전체 검사 통과.
-- [~] 착수. ‘어떻게 끝나든’과 ‘마지막 해의 후반’의 순서를 옮긴다. 결말이 정해진 경우, 220주 약속과 221주 이후의 처리, 다은과 결혼하는 주를 확인한다. 범위는 content/meta/story_schedule.json, scenes/MainGame.gd, systems/StoryScheduler.gd, tools/{StoryScheduleCheck.gd,story_schedule.py,arc_flow_sim.py,chapter5_general_finale_route_audit.py,event_graph.py}, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록.
+- [x] 착수. ‘어떻게 끝나든’과 ‘마지막 해의 후반’의 순서를 옮긴다. 결말이 정해진 경우, 220주 약속과 221주 이후의 처리, 다은과 결혼하는 주를 확인한다. 범위는 content/meta/story_schedule.json, scenes/MainGame.gd, systems/StoryScheduler.gd, tools/{StoryScheduleCheck.gd,story_schedule.py,arc_flow_sim.py,chapter5_general_finale_route_audit.py,event_graph.py}, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록.
+- [x] ee7a4145f와 cbd86ddc8에서 61,440건을 대조했다. 종막 경로가 정해진 경우 두 장면을 모두 건너뛰고, 220주 ‘상환 뒤, 도착 전’이 예정된 동안에는 ‘마지막 해의 후반’을 미뤘다. 220주를 놓치면 221주부터 다시 열렸다. 두 장면이 겹치는 222~236주에는 ‘어떻게 끝나든’이 우선이다. 별도 모의 판정 7,680건, 잘못된 입력 41건, 영향 검사 121개 통과. 일정표 48묶음 159행 141개 장면. _next_arc_id 856줄.
+- [x] 민서에게 했던 대답, 211주에 공동명의와 보증인에 관해 중개사에게 한 대답, 220주에 기록을 남기는 방법을 바꿔 여덟 조합을 만들었다. 각 조합을 순자산 25억 원에서 1원 모자라거나 같거나 1원 많은 상태로 확인했다. 25억 원 이상이면 220주의 선택이 224주에 이어졌다. 아버지 사진 앞에 31초짜리 음성메모가 담긴 휴대폰을 놓거나, 메모를 끼워 둔 상환확인서 사본을 내려놓았다. 216주에 먼저 일반 장면을 본 경우에는 세 답 모두 220주에 같은 이야기를 반복하지 않았다. 이 27건은 12판과 별도로 구성했다.
+- [x] 3f99ca73a와 직전 12판 대비 2,880주 장면 진입 2,834건과 선택 2,774건이 같았다. 직전 12판과 두 장면의 화면 본문, 전체 결과 2,714건, 자산과 엔딩도 일치했다. 다은과 결혼한 세 판에서 216주 결혼식 뒤 217주에 ‘마지막 해의 후반’이 열렸다. 다른 아홉 판은 216주에 열렸다. ‘어떻게 끝나든’은 열두 판 모두 222주였다.
+- [x] 기존 저장 133개와 이관 전 217주, 222주에 새로 저장한 두 장면을 확인했다. 각 장면에서 세 가지 답을 모두 골라 결과와 다음 장면을 대조했다. 첫 검사에서 주차의 자료형을 판별하지 못한 시험 코드에 정수형을 명시한 뒤 검사를 다시 통과했다.
+- 근거는 build/schedule731/batch35의 before.log, after.log, types.log, review/impact.log, complete.log, cross.log, verify.log, extra.log, session.log, choices/results.json, boundary-{original,review}/result.log다.
+- [ ] 원격 검사 뒤 상철의 신문 기사와 지연이 다시 연락한 뒤 부산으로 떠나기까지의 순서를 옮긴다. 이전 예약과 아버지 생사에 따른 기사 장면의 교체를 확인한다.
