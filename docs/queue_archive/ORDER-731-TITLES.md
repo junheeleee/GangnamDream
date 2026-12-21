@@ -1372,3 +1372,5 @@
 - [x] 기존 저장 133개와 이관 전 217주, 222주에 새로 저장한 두 장면을 확인했다. 각 장면에서 세 가지 답을 모두 골라 결과와 다음 장면을 대조했다. 첫 검사에서 주차의 자료형을 판별하지 못한 시험 코드에 정수형을 명시한 뒤 검사를 다시 통과했다.
 - 근거는 build/schedule731/batch35의 before.log, after.log, types.log, review/impact.log, complete.log, cross.log, verify.log, extra.log, session.log, choices/results.json, boundary-{original,review}/result.log다.
 - [ ] 원격 검사 뒤 상철의 신문 기사와 지연이 다시 연락한 뒤 부산으로 떠나기까지의 순서를 옮긴다. 이전 예약과 아버지 생사에 따른 기사 장면의 교체를 확인한다.
+
+- [~] 원격 비교 검사 확인. [첫 실행](https://github.com/junheeleee/GangnamDream/actions/runs/50908596258)에서 정적 검사는 통과했으나 12경로 비교가 종료 코드 1로 중단됐다. 공개 검사 결과에는 어느 경로의 어느 단계가 실패했는지 나오지 않았다. 상세 로그는 GitHub 재인증이 필요했다. 이번 작업은 tools/story_order_check.py, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록으로 한정한다. 게임과 기준 자료를 그대로 두고 터미널에만 나오던 실패 이유를 검사 결과에 표시한 뒤 같은 12경로를 다시 확인한다.
