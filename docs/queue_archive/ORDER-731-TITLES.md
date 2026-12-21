@@ -1330,3 +1330,8 @@
 - [x] ‘멈춰 있는 것 같은 날’은 108주와 109주에 다섯 판씩, ‘새벽 3시의 차트’는 투자 두 판 모두 108주에 나왔다. ‘왜 강남인가’가 각각 6주와 7주 뒤에 한 번씩 이어졌다. 3f99ca73a와 직전 12판을 대조해 2,880주의 장면 진입 2,834건과 선택 2,774건이 일치했고, 직전 결과 2,714건과 최종 자산·엔딩도 같았다.
 - [x] 기존 저장 116개와 이관 전 108주에 따로 저장한 두 장면을 불러왔다. 두 장면의 답 여섯 개를 양쪽에서 모두 골라 잔액, 관계, 두 경향, 플래그, 다음 장면과 예약을 대조했다. 이전 저장을 만들 때 월말 매매가 없는 검사 도구로 시작한 투자 경로는 중단했다. 월말에 거래하는 도구로 새 게임부터 다시 진행하고 240주 기준과 일치한 판만 썼다. 근거는 build/schedule731/batch31의 after.log, types.log, director.log, review/impact.log, complete.log, verify.log, cross.log, extra.log, old-prose.log, prior-prose.log, no-venue/first-session.log, session.log, forks.log, choices에 있다.
 - [ ] 원격 검사 뒤 ‘3년치 영수증’, ‘이게 내 루틴이다’, ‘3년의 계산’, ‘36세의 갈림길’을 옮긴다. 앞선 장면에서 22주 뒤로 잡은 예약, 영수증을 본 지 3주 뒤의 회상, 154주에 연달아 나오는 두 장면의 순서를 확인한다.
+
+### 12월 21일 · 3년치 영수증부터 36세의 갈림길까지
+
+- [x] [세 번째 해에 돌아본 두 진로](https://github.com/junheeleee/GangnamDream/actions/runs/50803426222) de5c79f33 원격 두 브랜치 일치. 12경로 240주 비교와 전체 검사 통과.
+- [~] 착수. 만지는 파일은 content/meta/story_schedule.json, scenes/MainGame.gd, tools/{StoryScheduleCheck.gd,story_schedule.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 영수증과 습관을 돌아보는 장면, 3년의 계산과 36세의 갈림길을 옮긴다. 앞선 선택으로 예약된 주와 옛 저장에서 직접 열리는 주를 구분하고, 154주에 두 장면이 순서대로 한 번씩 열리는지 확인한다.
