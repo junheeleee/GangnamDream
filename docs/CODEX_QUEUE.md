@@ -95,7 +95,7 @@
 
 [활성 L3 검수 대기 행 이어보기](CODEX_QUEUE_L3_PENDING.md) <!-- queue-index-include -->
 
-| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [x] [아버지가 서울에 온 주와 10억의 무게 12/22](queue_archive/ORDER-731-TITLES.md) |
+| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [~] [세 줄의 값부터 잠들기 전까지 12/22](queue_archive/ORDER-731-TITLES.md) |
 
 ### legacy V2 보존선과 본편 M07~M60 관리선
 

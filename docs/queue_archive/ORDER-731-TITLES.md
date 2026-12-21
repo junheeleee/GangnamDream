@@ -1350,3 +1350,8 @@
 - [ ] 별도 수리 대상. 10억 달성 장면의 세 답 모두 4주 뒤 ‘10억의 무게’를 예약한다. 이관 전부터 min_turn 9999가 예약도 막았다. 100주 달성 시 104주, 182주 달성 시 186주에 예약이 사라졌다. 145주와 158주에 달성하면 4주 뒤에도 10억 이상일 때 일반 경로가 대신 연다. 1원만 낮아져도 열리지 않았다. 12판에서는 10억 도달 사례가 없으므로 이 결과는 따로 만든 조건에서만 확인했다. 이관 전후 순서를 지키기 위해 예약 처리 변경은 분리한다.
 - 근거는 build/schedule731/batch33의 before.log, after.log, invite/after.log, receipts-review.log, priority-review.log, types.log, review/impact.log, complete.log, cross.log, verify.log, extra.log, session.log, choices/results.json이다.
 - [ ] 원격 검사 뒤 169주 ‘세 줄의 값’, 180주 ‘새벽 3시’, 마지막 해 ‘잠들기 전에’의 복구 순서를 옮긴다. 고정 주차와 옛 예약, 아버지 생사에 따른 교체를 구분한다.
+
+### 12월 22일 · 세 줄의 값부터 잠들기 전까지
+
+- [x] [아버지가 서울에 온 주와 10억의 무게](https://github.com/junheeleee/GangnamDream/actions/runs/50856084846) 070496819 원격 두 브랜치 일치. 12경로 240주 비교와 전체 검사 통과.
+- [~] 착수. 169주 가족 식사 뒤 고정 순서, 이전 예약과 아버지 생사에 따른 교체, 5년 차 선행 장면을 보존하고 놓친 세 장면을 여는 조건만 옮긴다. 범위는 content/meta/story_schedule.json, scenes/MainGame.gd, tools/StoryScheduleCheck.gd, tools/story_schedule.py, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록.
