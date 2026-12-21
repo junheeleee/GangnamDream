@@ -253,6 +253,10 @@
       {"id":"arc_year_three_half","weeks":[169,184],"priority":10,"when":{"unless_deferred":true,"none":["arc_year_three_half_seen"]}},
       {"id":"arc_36_night_doubt","weeks":[180,187],"priority":20,"when":{"unless_deferred":true,"none":["arc_36_night_doubt_seen"]}},
       {"id":"arc_37_burn_or_light","weeks":[204,214],"priority":30,"when":{"none":["arc_37_burn_or_light_seen"]}}
+    ],
+    "final_half": [
+      {"id":"arc_37_ending_peace","weeks":[222,236],"priority":10,"when":{"unless_finale_locked":true,"none":["arc_37_ending_peace_seen"]}},
+      {"id":"arc_endgame_sixmonths","weeks":[216,237],"priority":20,"when":{"unless_finale_locked":true,"none":["arc_endgame_sixmonths_seen"],"unless_w220_reserved":true}}
     ]
   }
 }

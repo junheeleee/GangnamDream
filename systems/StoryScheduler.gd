@@ -112,6 +112,9 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	if conditions.get("unless_shared_home", false) and GameState.uses_shared_home_presentation():
 		return false
+	# The director snapshots ownership before resolving any bridges.
+	if conditions.get("unless_finale_locked", false) and facts.context.get("finale_locked") != false:
+		return false
 	# An empty fieldwork dictionary still means that the player opted in.
 	for key in conditions.get("present", []):
 		if not flags.has(key):
@@ -123,6 +126,11 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	for key in conditions.get("none", []):
 		if flags.get(key, false):
+			return false
+	# Only a still-eligible six-month scene needs the exact W220 receipts.
+	if conditions.get("unless_w220_reserved", false):
+		var reserved_week: Callable = facts.context.get("w220_reserved", Callable())
+		if not reserved_week.is_valid() or reserved_week.call(facts.week) != false:
 			return false
 	if conditions.has("first_meeting") and not conditions.has("meta") and not _meeting_due(conditions, facts.week):
 		return false

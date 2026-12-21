@@ -53,6 +53,7 @@ func _ready() -> void:
 	_check_fourth_year_opening()
 	_check_fourth_year_pressures()
 	_check_late_recovery()
+	_check_final_half()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1580,6 +1581,40 @@ func _check_late_recovery() -> void:
 				"final burn window at week %d" % week)
 	_expect(SCHEDULE.pick(SLOT, 204, {"arc_37_burn_or_light_seen": true}), "", "already decided")
 	GameState.deferred_events = queue
+
+
+func _check_final_half() -> void:
+	const SLOT := "final_half"
+	const PEACE := "arc_37_ending_peace"
+	const SIX := "arc_endgame_sixmonths"
+	var queried := []
+	var held := func(week: int) -> bool:
+		queried.append(week)
+		return week <= 220
+	var context := {"finale_locked": false, "w220_reserved": held}
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	_expect(SCHEDULE.pick(SLOT, 222, {}), "", "unknown finale ownership")
+	_expect(SCHEDULE.pick(SLOT, 216, {}, {"finale_locked": false}), "", "missing W220 reader")
+	for week: int in [215, 216, 219, 220, 221, 222, 236, 237, 238]:
+		var peace_due := week >= 222 and week <= 236
+		var six_due := week >= 216 and week <= 237
+		queried.clear()
+		context.finale_locked = true
+		_expect(SCHEDULE.pick(SLOT, week, {}, context), "", "finale owns week %d" % week)
+		context.finale_locked = false
+		_expect(SCHEDULE.pick(SLOT, week, {"arc_endgame_sixmonths_seen": true}, context),
+				PEACE if peace_due else "", "generic stop already seen")
+		if not queried.is_empty():
+			errors.append("read W220 history for a locked or already seen scene")
+		_expect(SCHEDULE.pick(SLOT, week, {"arc_37_ending_peace_seen": true}, context),
+				SIX if six_due and week > 220 else "", "missed W220 releases the stop at W221")
+		if queried != ([week] if six_due else []):
+			errors.append("W220 reservation used the wrong preview week %d" % week)
+		var free := {"finale_locked": false, "w220_reserved": func(_week: int): return false}
+		var expected := SIX if six_due else ""
+		_expect(SCHEDULE.select(rows, week, {}, free), PEACE if peace_due else expected,
+				"peace precedes a missed stop at week %d" % week)
 
 
 func _check_jaehyuk_approach() -> void:

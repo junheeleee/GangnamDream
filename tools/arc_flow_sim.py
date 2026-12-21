@@ -797,7 +797,8 @@ def evalconds(conds, S):
         if isinstance(r, tuple):
             slot, expected = r
             if story_schedule.legacy_pick(slots[slot], S,
-                                          father_passed=father_death_is_monotonic(S)) != expected:
+                                          father_passed=father_death_is_monotonic(S),
+                                          finale_locked=chapter5_finale_holds_ending(S)) != expected:
                 return False
             continue
         c = r.strip().rstrip(':')
@@ -823,10 +824,6 @@ def evalconds(conds, S):
                 "relationship_ready": lambda step, t, gone: t == S.t and relationship_ready(S, step, gone),
                 "f": S.flags,
                 "father_is_passed": father_death_is_monotonic(S),
-                "_chapter5_general_w220_reserves_generic": (
-                    lambda at_turn: int(at_turn) <= 220
-                    and S.chapter5_general_finale_w220_available(220)
-                ),
             })):
                 return False
         except Exception:

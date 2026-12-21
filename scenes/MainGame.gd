@@ -9409,14 +9409,9 @@ func _next_arc_id(
 	if not late_recovery.is_empty():
 		return late_recovery
 
-	# ── 37세 마지막 평화 (t222-236) ──
-	if t >= 222 and t <= 236 and not chapter5_finale_locked \
-			and not f.get("arc_37_ending_peace_seen", false):
-		return "arc_37_ending_peace"
-	if t >= 216 and t <= 237 and not chapter5_finale_locked \
-			and not f.get("arc_endgame_sixmonths_seen", false) \
-			and not _chapter5_general_w220_reserves_generic(t):
-		return "arc_endgame_sixmonths"
+	var final_half := STORY_SCHEDULER.pick("final_half", t, f, {"finale_locked": chapter5_finale_locked, "w220_reserved": _chapter5_general_w220_reserves_generic})
+	if not final_half.is_empty():
+		return final_half
 
 	# ══ 9구간: Year 3-5 인물 재등장 ══════════════════════════════
 	# 임상철 Year 3 — 신문 기사 (대면 이후)

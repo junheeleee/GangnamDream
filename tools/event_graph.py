@@ -101,6 +101,10 @@ def scheduled_sections():
                 label += " · 아버지 생존"
             if "arc_midpoint_reckoning_seen" in row["when"].get("all", []):
                 label += " · 반환점 이후"
+            if row["when"].get("unless_finale_locked"):
+                label += " · 종막 경로가 정해지기 전"
+            if row["when"].get("unless_w220_reserved"):
+                label += " · 220주에 별도 장면이 있으면 221주부터"
             if row["when"].get("unless_deferred"):
                 label += " · 예약된 장면 우선"
             if slot == "hyunsu_recovery":
