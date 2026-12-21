@@ -1373,4 +1373,6 @@
 - 근거는 build/schedule731/batch35의 before.log, after.log, types.log, review/impact.log, complete.log, cross.log, verify.log, extra.log, session.log, choices/results.json, boundary-{original,review}/result.log다.
 - [ ] 원격 검사 뒤 상철의 신문 기사와 지연이 다시 연락한 뒤 부산으로 떠나기까지의 순서를 옮긴다. 이전 예약과 아버지 생사에 따른 기사 장면의 교체를 확인한다.
 
-- [~] 원격 비교 검사 확인. [첫 실행](https://github.com/junheeleee/GangnamDream/actions/runs/50908596258)에서 정적 검사는 통과했으나 12경로 비교가 종료 코드 1로 중단됐다. 공개 검사 결과에는 어느 경로의 어느 단계가 실패했는지 나오지 않았다. 상세 로그는 GitHub 재인증이 필요했다. 이번 작업은 tools/story_order_check.py, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록으로 한정한다. 게임과 기준 자료를 그대로 두고 터미널에만 나오던 실패 이유를 검사 결과에 표시한 뒤 같은 12경로를 다시 확인한다.
+- [x] 원격 비교 검사 확인. [첫 실행](https://github.com/junheeleee/GangnamDream/actions/runs/50908596258)에서 정적 검사는 통과했으나 12경로 비교가 종료 코드 1로 중단됐다. 공개 검사 결과에는 어느 경로의 어느 단계가 실패했는지 나오지 않았다. 상세 로그는 GitHub 재인증이 필요했다. 이번 작업은 tools/story_order_check.py, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록으로 한정한다. 게임과 기준 자료를 그대로 두고 터미널에만 나오던 실패 이유를 검사 결과에 표시한 뒤 같은 12경로를 다시 확인한다.
+- [x] 비교나 실행이 실패하면 경로와 이유를 GitHub 검사 결과에 표시한다. 실행이 중단되면 마지막 주와 종료 코드도 남긴다. 오류가 포함된 예시로 한 줄 표시와 종료 코드 유지를 확인했다. 6bd404bd9에서 원격과 같은 명령으로 맥에서 네 판씩 실행했다. 12판의 2,880주 장면·선택·엔딩 기록이 한 판씩 실행한 결과와 일치했다. 게임, 경로별 시드, 기준 자료, 원격 실행 조건은 그대로다.
+- 근거는 build/schedule731/batch35/diagnosis/parallel.log와 parallel/observed.json이다. 원격 12경로 비교와 전체 검사가 성공한 뒤 재등장 순서로 넘어간다.
