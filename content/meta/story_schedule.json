@@ -221,6 +221,12 @@
     "hyunsu_recovery": [
       {"id":"hyunsu_pivot","weeks":[35,50],"priority":10,"when":{"all":["hyunsu_failed"],"none":["arc_hyunsu_exam_fail_seen","hyunsu_pivoted"],"unless_deferred_event":"arc_hyunsu_exam_fail"}},
       {"id":"hyunsu_reunion_later","weeks":[73,null],"priority":20,"when":{"all":["hyunsu_pivoted"],"none":["hyunsu_reconnected"]}}
+    ],
+    "second_year_memories": [
+      {"id":"arc_year_one_half","weeks":[68,90],"priority":10,"when":{"none":["arc_year_one_half_seen"]}},
+      {"id":"arc_34_routine_trap","weeks":[62,76],"priority":20,"when":{"none":["arc_34_routine_trap_seen"]}},
+      {"id":"arc_34_two_years_in","weeks":[89,100],"priority":30,"when":{"none":["arc_34_two_years_in_seen"],"unless_deferred":true}},
+      {"id":"arc_year_two_pressure","weeks":[105,115],"priority":40,"when":{"none":["arc_year_two_pressure_seen"]}}
     ]
   }
 }

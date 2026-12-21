@@ -9382,24 +9382,11 @@ func _next_arc_id(
 			and not f.get("arc_hyunsu_lifeline_call_seen", false):
 		return "arc_hyunsu_lifeline_call"
 
-	# ══ 8구간: 연도 마커 + 챕터 내부 씬 — 5년의 흐름을 체감하는 무조건 씬 ══
-	# t=52 = 13개월차(1년 1개월), t=72 = 18개월차(1년 6개월), t=96 = 24개월차(2년)
-	# t=148 = 37개월차(3년 1개월), t=192 = 48개월차(4년), t=220 = 55개월차(마지막 6개월)
-	# ── 1년 반 마커 — t68-90 공백 구간 앵커 (무조건) ──
-	if t >= 68 and t <= 90 and not f.get("arc_year_one_half_seen", false):
-		return "arc_year_one_half"
-	# ── 34세 루틴의 덫 (t62-76) ──
-	if t >= 62 and t <= 76 and not f.get("arc_34_routine_trap_seen", false):
-		return "arc_34_routine_trap"
-	# ── 34세 서울 2년째 자각 (t89-96) ──
-	if t >= 89 and t <= 100 \
-			and not GameState.has_deferred_event("arc_34_two_years_in") \
-			and not f.get("arc_34_two_years_in_seen", false):
-		return "arc_34_two_years_in"
+	# 8구간. 청첩장과 생일이 겹치면 청첩장이 먼저다.
+	var second_year := STORY_SCHEDULER.pick("second_year_memories", t, f)
+	if not second_year.is_empty():
+		return second_year
 
-	# 대면 조우와 같은 주제의 SNS 압박은 최소 한 구간 뒤에 돌아온다.
-	if t >= 105 and t <= 115 and not f.get("arc_year_two_pressure_seen", false):
-		return "arc_year_two_pressure"
 	# ── 35세 생일 (t100-112) ──
 	if t >= 100 and t <= 112 and not father_is_passed \
 			and not f.get("arc_35_birthday_seen", false):

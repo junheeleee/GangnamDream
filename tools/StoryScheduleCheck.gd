@@ -47,6 +47,7 @@ func _ready() -> void:
 	_check_jaehyuk_approach()
 	_check_jaehyuk_consequences()
 	_check_hyunsu_recovery()
+	_check_second_year_memories()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1290,6 +1291,51 @@ func _check_hyunsu_recovery() -> void:
 	flags.hyunsu_reconnected = true
 	_expect(SCHEDULE.pick(SLOT, 240, flags), "", "reunion only once")
 	GameState.deferred_events = saved_queue
+
+
+func _check_second_year_memories() -> void:
+	const SLOT := "second_year_memories"
+	const HABITS := "arc_year_one_half"
+	const ROUTINE := "arc_34_routine_trap"
+	const MEMORY := "arc_34_two_years_in"
+	const INVITATION := "arc_year_two_pressure"
+	var queue := GameState.deferred_events
+	GameState.deferred_events = []
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	var flags := {}
+	_expect(SCHEDULE.select(rows, 61, flags), "", "before the routine")
+	for week in [62, 67]:
+		_expect(SCHEDULE.select(rows, week, flags), ROUTINE, "early routine")
+	for week in [68, 76, 77, 89, 90]:
+		_expect(SCHEDULE.select(rows, week, flags), HABITS, "habits win both overlaps")
+	flags.arc_year_one_half_seen = true
+	_expect(SCHEDULE.select(rows, 76, flags), ROUTINE, "last chance for routine")
+	_expect(SCHEDULE.select(rows, 77, flags), "", "expired routine")
+	_expect(SCHEDULE.select(rows, 88, flags), "", "no early unscheduled memory")
+	for week in [89, 90, 91, 100]:
+		# The 18-week callback can come before or after the direct window opens.
+		for due in [week - 1, week, week + 1]:
+			var held := [{"event_id": MEMORY, "trigger_turn": due}]
+			GameState.deferred_events = held.duplicate(true)
+			_expect(SCHEDULE.select(rows, week, flags), "", "reserved memory")
+			if GameState.deferred_events != held:
+				errors.append("memory selection consumed the reservation")
+		GameState.deferred_events = [{"event_id": "arc_year_two_half", "trigger_turn": week}]
+		_expect(SCHEDULE.select(rows, week, flags), MEMORY, "unrelated booking does not block memory")
+	GameState.deferred_events = []
+	_expect(SCHEDULE.select(rows, 91, {}), MEMORY, "old save without the first scene")
+	_expect(SCHEDULE.select(rows, 101, flags), "", "expired memory")
+	_expect(SCHEDULE.select(rows, 104, flags), "", "before the invitation")
+	for week in [105, 112, 115]:
+		_expect(SCHEDULE.select(rows, week, flags), INVITATION, "Mingi's invitation")
+	_expect(SCHEDULE.select(rows, 116, flags), "", "expired invitation")
+	flags.arc_34_routine_trap_seen = true
+	flags.arc_34_two_years_in_seen = true
+	flags.arc_year_two_pressure_seen = true
+	for week in [62, 68, 89, 105]:
+		_expect(SCHEDULE.pick(SLOT, week, flags), "", "no repeats after loading")
+	GameState.deferred_events = queue
 
 
 func _check_jaehyuk_approach() -> void:
