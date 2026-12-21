@@ -1339,3 +1339,8 @@
 - [x] ‘30억이라는 숫자’에서 영수증을 22주 뒤로 예약한다. 네 판은 147주에, 여덟 판은 148주에 영수증을 봤다. 소액 경마 경로는 147주에 상철과의 일이 먼저 돌아와 영수증을 한 주 늦게 봤다. 열두 판 모두 영수증을 본 지 3주 뒤에 습관을 돌아봤다. 154주에는 ‘3년의 계산’에 이어 ‘36세의 갈림길’이 한 번 나왔다. 창업 경로에서는 두 장면 뒤에 ‘통장 옆 수첩’도 나왔다. 이 경로에서도 두 장면만 나온다고 가정한 추가 검사를 바로잡고 원래 기록과 다시 대조했다. 3f99ca73a와 직전 12판을 대조해 2,880주의 장면 진입 2,834건과 선택 2,774건이 일치했다. 직전 결과 2,714건과 최종 자산·엔딩도 같았다.
 - [x] 이관 직전 125주, 147주, 150주에 한 번씩, 154주에 두 번 저장했다. 기존 저장 118개와 합쳐 총 123개를 불러왔다. 다섯 장면의 답 15개를 이관 전후에 각각 골랐다. 154주 두 장면은 첫 장면에서 시작해 아홉 조합 모두 같은 주에 두 답이 반영되는지, 다음 주에 같은 장면이 다시 열리지 않는지 확인했다. 근거는 build/schedule731/batch32의 first-order.log, after.log, types.log, director.log, review/impact.log, complete.log, verify.log, cross.log, extra.log, old-prose.log, prior-prose.log, session.log, forks.log, pairs.log에 있다.
 - [ ] 원격 검사 뒤 아버지의 서울 방문, 순자산 10억, 몸의 신호, 신뢰가 흔들리는 장면을 옮긴다. 아버지 생사와 자산 경계, 161주 고정 장면과 163주 이후의 복구 순서를 확인한다.
+
+### 12월 22일 · 아버지가 서울에 온 주와 10억의 무게
+
+- [x] [3년치 영수증부터 36세의 갈림길까지](https://github.com/junheeleee/GangnamDream/actions/runs/50828681521) b174060c0 원격 두 브랜치 일치. 12경로 240주 비교와 전체 검사 통과.
+- [~] 착수. 만지는 파일은 content/meta/story_schedule.json, scenes/MainGame.gd, tools/{StoryScheduleCheck.gd,story_schedule.py,event_graph.py}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록. 아버지의 서울 방문, 순자산이 10억 원에 이른 뒤의 장면, 몸의 경고와 신뢰가 흔들리는 장면을 옮긴다. 아버지의 생사, 자산과 예약, 157주와 161주 및 164주의 순서를 대조한다.
