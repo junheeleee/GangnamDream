@@ -157,8 +157,12 @@ def scheduled_sections():
                                 required.append(f"{path[6:]} ≥ {clause['value']}")
                 if required:
                     label += " · " + ", ".join(required)
+            if "min_route_total" in row["when"]:
+                label += f" · 두 경향의 합 {row['when']['min_route_total']} 이상"
             for target in story_schedule.targets([row]):
                 detail = ""
+                if row.get("prefer", {}).get("orthodox_at_least_tied"):
+                    detail = " · 정통 우세 또는 동점" if target == row["id"] else " · 비정통 우세"
                 if "father_passed" in row.get("prefer", {}):
                     passed = (target == row["id"]) == row["prefer"]["father_passed"]
                     detail = " · 아버지 별세" if passed else " · 아버지 생존"

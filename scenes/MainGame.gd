@@ -9391,15 +9391,6 @@ func _next_arc_id(
 	if not third_year.is_empty():
 		return third_year
 
-	# ── 챕터3 "무게" — 선택한 길의 대가 (route 반응형, t108~138) ──
-	if t >= 108 and t <= 138 \
-			and not f.get("arc_35_orthodox_weight_seen", false) \
-			and not f.get("arc_35_unorthodox_weight_seen", false) \
-			and (GameState.route_orthodox + GameState.route_unorthodox) >= 4:
-		if GameState.route_orthodox >= GameState.route_unorthodox:
-			return "arc_35_orthodox_weight"
-		else:
-			return "arc_35_unorthodox_weight"
 	# ── 챕터4 도입 — 3장 현기증을 한 장 건너 들고 온 3년치 영수증 ──
 	if t >= 148 and t <= 160 \
 			and f.get("arc_goal_vertigo_seen", false) \

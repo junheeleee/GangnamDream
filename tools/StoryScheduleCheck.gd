@@ -49,6 +49,7 @@ func _ready() -> void:
 	_check_hyunsu_recovery()
 	_check_second_year_memories()
 	_check_third_year_memories()
+	_check_route_weight()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1387,6 +1388,51 @@ func _check_third_year_memories() -> void:
 	flags.arc_35_birthday_seen = true
 	for week in [100, 115, 116, 122, 140]:
 		_expect(SCHEDULE.pick(SLOT, week, flags, living), "", "no third-year repeats after loading")
+	GameState.deferred_events = queue
+
+
+func _check_route_weight() -> void:
+	const SLOT := "third_year_memories"
+	const ORTHODOX := "arc_35_orthodox_weight"
+	const UNORTHODOX := "arc_35_unorthodox_weight"
+	var orthodox := GameState.route_orthodox
+	var unorthodox := GameState.route_unorthodox
+	var queue := GameState.deferred_events
+	GameState.deferred_events = []
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	var flags := {
+		"arc_35_birthday_seen": true, "arc_year_two_half_seen": true,
+		"arc_35_alone_seen": true, "arc_why_gangnam_real_seen": true,
+	}
+	for scores in [[0, 0], [3, 0], [0, 3], [2, 1], [1, 2]]:
+		GameState.route_orthodox = scores[0]
+		GameState.route_unorthodox = scores[1]
+		_expect(SCHEDULE.select(rows, 108, flags), "", "too few route decisions")
+	for pair in [[4, 0, ORTHODOX], [2, 2, ORTHODOX], [3, 3, ORTHODOX], [1, 3, UNORTHODOX], [0, 4, UNORTHODOX]]:
+		GameState.route_orthodox = pair[0]
+		GameState.route_unorthodox = pair[1]
+		_expect(SCHEDULE.select(rows, 107, flags), "", "before route window")
+		_expect(SCHEDULE.select(rows, 139, flags), "", "after route window")
+		for week in [108, 115, 122, 138]:
+			_expect(SCHEDULE.select(rows, week, flags), pair[2], "route decision")
+		for seen in ["arc_35_orthodox_weight_seen", "arc_35_unorthodox_weight_seen"]:
+			flags[seen] = true
+			_expect(SCHEDULE.pick(SLOT, 109, flags), "", "old save blocks both routes even after a change")
+			flags.erase(seen)
+		_expect(SCHEDULE.select(rows, 108, {}, {"father_passed": false}), "arc_35_birthday", "birthday first")
+		_expect(SCHEDULE.select(rows, 115, {}), "arc_why_gangnam_real", "Gangnam first")
+		_expect(SCHEDULE.select(rows, 116, {}), "arc_35_alone", "weekend first")
+		var midpoint := {"arc_midpoint_reckoning_seen": true}
+		_expect(SCHEDULE.select(rows, 122, midpoint), "arc_year_two_half", "midpoint first")
+		var held := [{"event_id": "arc_why_gangnam_real", "trigger_turn": 121}]
+		GameState.deferred_events = held.duplicate(true)
+		_expect(SCHEDULE.select(rows, 115, {}), pair[2], "reserved question still leaves room for a route")
+		if GameState.deferred_events != held:
+			errors.append("route selection consumed the Gangnam reservation")
+		GameState.deferred_events = []
+	GameState.route_orthodox = orthodox
+	GameState.route_unorthodox = unorthodox
 	GameState.deferred_events = queue
 
 

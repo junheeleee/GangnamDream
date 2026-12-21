@@ -56,7 +56,7 @@ def validate_conditions(conditions, where, *, alternative=False):
         "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week", "guarantee_reserved",
         "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
-        "min_investment_skill", "unrealized_loss", "story_rule",
+        "min_investment_skill", "unrealized_loss", "story_rule", "min_route_total", "orthodox_at_least_tied",
         "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
     for field in ("week_after_choice", "after_flag_week", "unless_consumed", "unless_completed", "hanbit_requires"):
         if field in conditions:
@@ -67,11 +67,11 @@ def validate_conditions(conditions, where, *, alternative=False):
             require(alternative and type(week) is int and 1 <= week <= 240, where + " " + field)
     if "from_week" in conditions and "through_week" in conditions:
         require(conditions["from_week"] <= conditions["through_week"], where + " week interval")
-    for field in ("min_job_tenure", "max_job_tenure", "min_investment_skill"):
+    for field in ("min_job_tenure", "max_job_tenure", "min_investment_skill", "min_route_total"):
         if field in conditions:
             require(type(conditions[field]) is int and conditions[field] >= 0, where + " " + field)
     for field in (*FILM_CHECKS, "can_upgrade_housing", "paid_job", "standard_pay_window",
-                  "unrealized_loss", "story_rule", "unless_shared_home"):
+                  "unrealized_loss", "story_rule", "unless_shared_home", "orthodox_at_least_tied"):
         if field in conditions:
             require(conditions[field] is True, where + " " + field)
     if "exclude_job_category" in conditions:
@@ -553,6 +553,10 @@ def legacy_pick(rows, state, *, father_passed=None):
             if ("unless_completed" in c and isinstance(completed, list)
                     and c["unless_completed"] in completed):
                 return False
+        if "min_route_total" in c and state.route_orthodox + state.route_unorthodox < c["min_route_total"]:
+            return False
+        if c.get("orthodox_at_least_tied") and state.route_orthodox < state.route_unorthodox:
+            return False
         if "tendency" in c and c["tendency"] != getattr(state, "tendency_realized", ""):
             return False
         if "any_of" in c and not any(matches(branch) for branch in c["any_of"]):

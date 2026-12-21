@@ -215,6 +215,12 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		# Missing context cannot authorize a legacy result.
 		if typeof(known) != TYPE_BOOL or known != conditions.hyunsu_receipt:
 			return false
+	# The two route counters are independent of the player's career specialization.
+	if conditions.has("min_route_total") \
+			and GameState.route_orthodox + GameState.route_unorthodox < conditions.min_route_total:
+		return false
+	if conditions.get("orthodox_at_least_tied", false) and GameState.route_orthodox < GameState.route_unorthodox:
+		return false
 	if conditions.has("tendency") and GameState.tendency_realized != conditions.tendency:
 		return false
 	if conditions.has("any_of"):
