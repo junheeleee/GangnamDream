@@ -50,6 +50,7 @@ func _ready() -> void:
 	_check_second_year_memories()
 	_check_third_year_memories()
 	_check_route_weight()
+	_check_fourth_year_opening()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1433,6 +1434,56 @@ func _check_route_weight() -> void:
 		GameState.deferred_events = []
 	GameState.route_orthodox = orthodox
 	GameState.route_unorthodox = unorthodox
+	GameState.deferred_events = queue
+
+
+func _check_fourth_year_opening() -> void:
+	const SLOT := "fourth_year_opening"
+	const RECEIPT := "arc_35_path_cost"
+	const HABIT := "arc_35_habit_check"
+	const REALITY := "arc_36_reality_check"
+	const CROSSROADS := "arc_year_three_crossroads"
+	var queue := GameState.deferred_events
+	GameState.deferred_events = []
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	_expect(SCHEDULE.pick(SLOT, 154, {}), "", "no fourth-year recovery without a prior scene")
+	# An old save needs only the immediately preceding scene, even if an older flag is missing.
+	for step in [
+		[RECEIPT, "arc_goal_vertigo_seen", 148, 160],
+		[HABIT, "arc_35_path_cost_seen", 151, 164],
+		[REALITY, "arc_35_habit_check_seen", 154, 166],
+		[CROSSROADS, "arc_36_reality_check_seen", 154, 170],
+	]:
+		var flags := {}
+		flags[step[1]] = true
+		_expect(SCHEDULE.select(rows, step[2] - 1, flags), "", "before recovery window")
+		_expect(SCHEDULE.select(rows, step[3] + 1, flags), "", "after recovery window")
+		for week in [step[2], 154, step[3]]:
+			_expect(SCHEDULE.select(rows, week, flags), step[0], "recover from the previous scene")
+			if step[0] in [RECEIPT, HABIT]:
+				for due in [week - 1, week, week + 1]:
+					var held := [{"event_id": step[0], "trigger_turn": due}]
+					GameState.deferred_events = held.duplicate(true)
+					_expect(SCHEDULE.select(rows, week, flags), "", "reservation owns the follow-up")
+					if GameState.deferred_events != held:
+						errors.append("receipt or habit reservation changed during selection")
+				GameState.deferred_events = []
+	# Some old saves have gaps. The first missing scene wins unless already reserved.
+	var gaps := {"arc_goal_vertigo_seen": true, "arc_35_habit_check_seen": true}
+	_expect(SCHEDULE.select(rows, 154, gaps), RECEIPT, "receipt before reality")
+	GameState.deferred_events = [{"event_id": RECEIPT, "trigger_turn": 155}]
+	_expect(SCHEDULE.select(rows, 154, gaps), REALITY, "other reservations do not block reality")
+	gaps = {"arc_35_path_cost_seen": true, "arc_36_reality_check_seen": true}
+	_expect(SCHEDULE.select(rows, 154, gaps), HABIT, "habit before crossroads")
+	GameState.deferred_events = [{"event_id": HABIT, "trigger_turn": 155}]
+	_expect(SCHEDULE.select(rows, 154, gaps), CROSSROADS, "recover a missed immediate follow-up")
+	GameState.deferred_events = []
+	var progress := {"arc_goal_vertigo_seen": true}
+	for event_id in [RECEIPT, HABIT, REALITY, CROSSROADS]:
+		_expect(SCHEDULE.pick(SLOT, 154, progress), event_id, "recovery order at the crossroads")
+		progress[event_id + "_seen"] = true
+	_expect(SCHEDULE.pick(SLOT, 154, progress), "", "already completed crossroads cannot replay")
 	GameState.deferred_events = queue
 
 

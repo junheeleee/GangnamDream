@@ -312,8 +312,9 @@ def validate(table, main):
             "resignation and asset milestone priority")
     require(order.index("exam_recovery") < order.index("specialization_outcomes")
             < order.index("jaehyuk_consequences") < order.index("hyunsu_recovery")
-            < order.index("second_year_memories") < order.index("third_year_memories"),
-            "Jaehyuk and Hyunsu before memories, invitation before birthday")
+            < order.index("second_year_memories") < order.index("third_year_memories")
+            < order.index("fourth_year_opening"),
+            "Jaehyuk and Hyunsu before memories, invitation before birthday, route before receipts")
     pending_sources = set()
     for var, slot in calls:
         bridge = ""

@@ -9391,27 +9391,10 @@ func _next_arc_id(
 	if not third_year.is_empty():
 		return third_year
 
-	# ── 챕터4 도입 — 3장 현기증을 한 장 건너 들고 온 3년치 영수증 ──
-	if t >= 148 and t <= 160 \
-			and f.get("arc_goal_vertigo_seen", false) \
-			and not GameState.has_deferred_event("arc_35_path_cost") \
-			and not f.get("arc_35_path_cost_seen", false):
-		return "arc_35_path_cost"
-	# ── 영수증을 읽은 뒤에야 루틴이 몸에 남긴 것을 점검한다 ──
-	if t >= 151 and t <= 164 \
-			and f.get("arc_35_path_cost_seen", false) \
-			and not GameState.has_deferred_event("arc_35_habit_check") \
-			and not f.get("arc_35_habit_check_seen", false):
-		return "arc_35_habit_check"
-	# ── 계산은 루틴 점검 뒤 현실의 갈림길로 한 번만 수렴한다 ──
-	if t >= 154 and t <= 166 \
-			and f.get("arc_35_habit_check_seen", false) \
-			and not f.get("arc_36_reality_check_seen", false):
-		return "arc_36_reality_check"
-	if t >= 154 and t <= 170 \
-			and f.get("arc_36_reality_check_seen", false) \
-			and not f.get("arc_year_three_crossroads_seen", false):
-		return "arc_year_three_crossroads"
+	var fourth_year := STORY_SCHEDULER.pick("fourth_year_opening", t, f)
+	if not fourth_year.is_empty():
+		return fourth_year
+
 	# ── 아버지 서울 방문 — 야망의 비용 (Y4 초반, 아버지와 연결된 플레이어) ──
 	if t >= 155 and t <= 178 \
 			and f.get("arc_father_01_seen", false) \
