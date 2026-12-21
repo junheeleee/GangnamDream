@@ -242,6 +242,12 @@
       {"id":"arc_35_habit_check","weeks":[151,164],"priority":20,"when":{"all":["arc_35_path_cost_seen"],"none":["arc_35_habit_check_seen"],"unless_deferred":true}},
       {"id":"arc_36_reality_check","weeks":[154,166],"priority":30,"when":{"all":["arc_35_habit_check_seen"],"none":["arc_36_reality_check_seen"]}},
       {"id":"arc_year_three_crossroads","weeks":[154,170],"priority":40,"when":{"all":["arc_36_reality_check_seen"],"none":["arc_year_three_crossroads_seen"]}}
+    ],
+    "fourth_year_pressures": [
+      {"id":"arc_36_father_comes_to_seoul","weeks":[155,178],"priority":10,"when":{"all":["arc_father_01_seen"],"father_passed":false,"none":["arc_36_father_visit_seen"]}},
+      {"id":"arc_1b_isolation","weeks":[145,185],"priority":20,"when":{"min_assets":1000000000,"unless_deferred":true,"none":["arc_1b_isolation_seen"]}},
+      {"id":"arc_36_body_signal","weeks":[163,172],"priority":30,"when":{"none":["arc_36_body_signal_seen"]}},
+      {"id":"arc_36_trust_crack","weeks":[150,178],"priority":40,"when":{"none":["arc_36_trust_crack_seen"]}}
     ]
   }
 }

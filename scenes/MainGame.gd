@@ -9395,24 +9395,11 @@ func _next_arc_id(
 	if not fourth_year.is_empty():
 		return fourth_year
 
-	# ── 아버지 서울 방문 — 야망의 비용 (Y4 초반, 아버지와 연결된 플레이어) ──
-	if t >= 155 and t <= 178 \
-			and f.get("arc_father_01_seen", false) \
-			and not father_is_passed \
-			and not f.get("arc_36_father_visit_seen", false):
-		return "arc_36_father_comes_to_seoul"
-	# ── 10억 고독 — 자산 10억 돌파 직후 (Y4 전반) ──
-	if t >= 145 and t <= 185 \
-			and GameState.get_total_asset_value() >= 1_000_000_000.0 \
-			and not GameState.has_deferred_event("arc_1b_isolation") \
-			and not f.get("arc_1b_isolation_seen", false):
-		return "arc_1b_isolation"
-	# ── 36세 몸 신호 (t163-172) ──
-	if t >= 163 and t <= 172 and not f.get("arc_36_body_signal_seen", false):
-		return "arc_36_body_signal"
-	# ── 챕터4 "균열" — 믿었던 사람이 흔든다 (t150~178) ──
-	if t >= 150 and t <= 178 and not f.get("arc_36_trust_crack_seen", false):
-		return "arc_36_trust_crack"
+	# The fixed W161 scene takes precedence. Only recover a missed warning here.
+	var pressure := STORY_SCHEDULER.pick("fourth_year_pressures", t, f, {"father_passed": father_is_passed})
+	if not pressure.is_empty():
+		return pressure
+
 	# 구세이브에 M39의 exact missed 영수증이 없으면 두 대상을
 	# 알 수 없다. t156~188 기본 변형으로 대상을 발명하지 않고
 	# fail-closed하며, 신규 영수증은 exact W157 라우터만 읽는다.

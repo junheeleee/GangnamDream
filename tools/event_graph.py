@@ -108,10 +108,12 @@ def scheduled_sections():
                     label += " · 이전 저장에서 불합격 장면을 보지 않았고 예약도 없을 때"
                 else:
                     label += " · 현수가 진로를 바꾼 뒤 첫 재회"
+            if slot in ("asset_milestones", "fourth_year_pressures") and "min_assets" in row["when"]:
+                label += f" · 순자산 {row['when']['min_assets'] // 100_000_000}억 원 이상"
+            if row["id"] == "arc_36_body_signal":
+                label = f"161주 · 놓친 경우 {label}"
             if slot == "asset_milestones":
                 cond = row["when"]
-                if "min_assets" in cond:
-                    label += f" · 순자산 {cond['min_assets'] // 100_000_000}억 원 이상"
                 if "arc_final_stretch_seen" in cond.get("all", []):
                     label += " · 20억 장면 이후"
                 if "daeun_let_her_go" in cond.get("all", []):

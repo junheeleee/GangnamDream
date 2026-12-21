@@ -51,6 +51,7 @@ func _ready() -> void:
 	_check_third_year_memories()
 	_check_route_weight()
 	_check_fourth_year_opening()
+	_check_fourth_year_pressures()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1484,6 +1485,61 @@ func _check_fourth_year_opening() -> void:
 		_expect(SCHEDULE.pick(SLOT, 154, progress), event_id, "recovery order at the crossroads")
 		progress[event_id + "_seen"] = true
 	_expect(SCHEDULE.pick(SLOT, 154, progress), "", "already completed crossroads cannot replay")
+	GameState.deferred_events = queue
+
+
+func _check_fourth_year_pressures() -> void:
+	const SLOT := "fourth_year_pressures"
+	const VISIT := "arc_36_father_comes_to_seoul"
+	const BILLION := "arc_1b_isolation"
+	const WARNING := "arc_36_body_signal"
+	const TRUST := "arc_36_trust_crack"
+	var queue := GameState.deferred_events
+	var cash = GameState.money
+	var debt = GameState.loans.bank
+	GameState.deferred_events = []
+	GameState.money += 1_000_000_000 - GameState.get_total_asset_value()
+	var living := {"father_passed": false}
+	var flags := {"arc_father_01_seen": true}
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	# The director reconciles terminal evidence before querying the table. The
+	# live event resolver, not this slot, chooses the bereavement variant.
+	for week in [155, 163, 178]:
+		_expect(SCHEDULE.select(rows, week, flags, living), VISIT, "living father before the billion")
+		_expect(SCHEDULE.select(rows, week, flags), BILLION, "no visit without family evidence")
+		_expect(SCHEDULE.select(rows, week, flags, {"father_passed": true}), BILLION, "no visit after death")
+		_expect(SCHEDULE.select(rows, week, {}, living), BILLION, "no visit before first call")
+	_expect(SCHEDULE.pick(SLOT, 154, flags, living), BILLION, "before visit")
+	_expect(SCHEDULE.pick(SLOT, 179, flags, living), BILLION, "after visit")
+	flags.arc_36_father_visit_seen = true
+	_expect(SCHEDULE.pick(SLOT, 144, flags, living), "", "too early for recovery")
+	_expect(SCHEDULE.pick(SLOT, 186, flags, living), "", "too late for recovery")
+	for week in [145, 163, 185]:
+		_expect(SCHEDULE.select(rows, week, flags, living), BILLION, "exact net assets")
+		GameState.loans.bank += 1
+		_expect(SCHEDULE.select(rows, week, flags, living),
+				WARNING if week == 163 else "", "one won below after debt")
+		GameState.loans.bank = debt
+	for due in [162, 163, 164]:
+		var held := [{"event_id": BILLION, "trigger_turn": due}]
+		GameState.deferred_events = held.duplicate(true)
+		_expect(SCHEDULE.select(rows, 163, flags, living), WARNING, "pending billion cannot open twice")
+		if GameState.deferred_events != held:
+			errors.append("selecting a fourth-year recovery changed the reservation")
+	GameState.deferred_events = []
+	flags.arc_1b_isolation_seen = true
+	# W161 belongs to the earlier fixed branch. The recovery starts at W163.
+	for week in [149, 150, 161, 162, 163, 172, 173, 178, 179]:
+		var expected := TRUST if week >= 150 and week <= 178 else ""
+		if week >= 163 and week <= 172:
+			expected = WARNING
+		_expect(SCHEDULE.select(rows, week, flags, living), expected, "recovery window %d" % week)
+	flags.arc_36_body_signal_seen = true
+	_expect(SCHEDULE.pick(SLOT, 163, flags, living), TRUST, "already saw the warning")
+	flags.arc_36_trust_crack_seen = true
+	_expect(SCHEDULE.pick(SLOT, 163, flags, living), "", "all four scenes seen")
+	GameState.money = cash
 	GameState.deferred_events = queue
 
 
