@@ -1298,4 +1298,8 @@
 ### 12월 21일 · 자동 플레이 기록 압축
 
 - [x] [재혁의 과거부터 투자 제안까지](https://github.com/junheeleee/GangnamDream/actions/runs/50715660949) 37642cf5f 원격 두 브랜치 일치. 12경로 240주 비교와 전체 검사 통과.
-- [~] 착수. tools/story_order_check.py, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/history/WORK_LOG_2026-12-13_day.md와 이 기록. 새 로컬 완주 기록에만 XZ 선택 기능을 붙이고, 이전 gzip 기록과 새 기록 모두 원본을 풀어 비교한다. 저장 파일과 기존 기록, 판정 기준, CI 실행 방식은 유지한다.
+- [x] 착수. tools/story_order_check.py, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/history/WORK_LOG_2026-12-13_day.md와 이 기록. 새 로컬 완주 기록에만 XZ 선택 기능을 붙이고, 이전 gzip 기록과 새 기록 모두 원본을 풀어 비교한다. 저장 파일과 기존 기록, 판정 기준, CI 실행 방식은 유지한다.
+- [x] 새 로컬 검사는 `python3 tools/story_order_check.py --run <새 폴더> --compact --saves <이관 전 저장 폴더>`로 실행한다. 기본 한 판씩 실행하고 각 판이 끝나면 XZ로 압축한다. 기존 명령과 CI는 gzip을 유지한다. 같은 커밋에서 `--verify <완주 폴더>`로 두 형식을 다시 읽을 수 있다. 각 경로에 기록이 없거나 두 형식이 함께 있으면 실패한다.
+- [x] f042b0efa에서 12판을 새 게임부터 240주까지 진행했다. 보관할 진행 기록 12개의 크기는 직전 gzip 422,318,290바이트에서 XZ 5,945,660바이트로 98.59% 줄었다. 실행 중의 임시 파일과 다른 검사 자료는 이 수치에 포함하지 않았다. 기존 파일은 지우거나 다시 압축하지 않았다.
+- [x] 이전 gzip 12판은 당시의 43ad1f992로, 새 XZ 12판은 f042b0efa로 각각 원본 해시와 관측 기록을 확인했다. 3f99ca73a 및 직전 12판과 비교해 2,880주의 장면 진입 2,834건과 선택 2,774건이 일치했다. 직전 결과 2,714건, 자산과 엔딩도 같았다. 이관 전 저장 23개에서 이어 갔다. 기존 순서 검사 9건과 압축 관련 6건을 통과했고, 별도 복사본에서 공백 한 칸만 바꿔도 검사가 실패했다. 근거는 build/schedule731/batch28의 complete.log, verify.log, old.log, size.log, cross.log, hash.log에 있다.
+- [ ] 다음 일정표 이관은 위 2년 차 네 장면부터 진행한다. 민기의 청첩장이 오는 주차와 앞선 장면이 미뤄졌을 때의 순서를 함께 살핀다.
