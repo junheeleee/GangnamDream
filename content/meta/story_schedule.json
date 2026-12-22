@@ -15,8 +15,7 @@
     ],
     "exam_calendar": [
       {"id":"hyunsu_exam_day","weeks":[26,28],"priority":10,"when":{"full_run":true,"all":["arc_hyunsu_night_seen"],"none":["hyunsu_exam_day_seen"]}},
-      {"id":"hyunsu_result_pass","weeks":[26,29],"priority":20,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen","hyunsu_encouraged"],"none":["hyunsu_passed","hyunsu_failed"]}},
-      {"id":"hyunsu_result_fail","weeks":[26,29],"priority":30,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen"],"none":["hyunsu_passed","hyunsu_failed","hyunsu_encouraged"],"hyunsu_receipt":false}}
+      {"id":"hyunsu_result_fail","weeks":[26,29],"priority":30,"when":{"full_run":true,"all":["arc_hyunsu_night_seen","hyunsu_exam_day_seen"],"none":["hyunsu_passed","hyunsu_failed"],"hyunsu_receipt":false}}
     ],
     "spring_meetings": [
       {"id":"arc_jaehyuk_01_reunion","weeks":[50,52],"priority":10,"when":{"full_run":true,"free_week":true,"none":["arc_jaehyuk_reunion_seen"],"unread_introduction":true}},
@@ -135,6 +134,11 @@
       {"id":"arc_daeun_01_meet","weeks":[12,null],"priority":10,"when":{"none":["arc_daeun_met"],"first_meeting":"daeun"}},
       {"id":"arc_daeun_02_regular","weeks":[34,null],"priority":20,"when":{"all":["arc_daeun_met"],"relationship":{"person":"daeun","min_affinity":8,"shop_invitation":true},"none":["arc_daeun_regular_seen"]}}
     ],
+    "daeun_future": [
+      {"id":"arc_daeun_04b_future","weeks":[86,null],"priority":10,"when":{"all":["daeun_together_path"],"none":["arc_daeun_04b_seen"]}},
+      {"id":"arc_daeun_ghost","weeks":[72,null],"priority":20,"when":{"all":["daeun_let_her_go"],"none":["arc_daeun_ghost_seen"]}},
+      {"id":"arc_daeun_regret_draft","weeks":[84,null],"priority":30,"when":{"all":["daeun_let_her_go","arc_daeun_ghost_seen"],"none":["arc_daeun_regret_seen"]}}
+    ],
     "father_calls": [
       {"id":"arc_father_01_call","weeks":[14,null],"priority":10,"when":{"father_passed":false,"none":["arc_father_01_seen"]}},
       {"id":"arc_father_quiet_call","weeks":[16,19],"priority":20,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_quiet_call_seen"]}},
@@ -176,8 +180,7 @@
       {"id":"hyunsu_study_together","weeks":[11,18],"priority":20,"when":{"all":["arc_intro_hyunsu_seen"],"none":["hyunsu_study_together_seen"]}},
       {"id":"arc_hyunsu_night_talk","weeks":[20,null],"priority":30,"when":{"all":["arc_intro_hyunsu_seen"],"none":["arc_hyunsu_night_seen"]}},
       {"id":"hyunsu_exam_day","weeks":[24,28],"priority":40,"when":{"all":["arc_hyunsu_night_seen"],"none":["hyunsu_exam_day_seen"],"any_of":[{"full_run":false},{"from_week":26}]}},
-      {"id":"hyunsu_result_pass","weeks":[25,null],"priority":50,"when":{"all":["hyunsu_exam_day_seen","hyunsu_encouraged"],"none":["hyunsu_passed","hyunsu_failed"]}},
-      {"id":"hyunsu_result_fail","weeks":[25,null],"priority":60,"when":{"all":["hyunsu_exam_day_seen"],"none":["hyunsu_passed","hyunsu_failed","hyunsu_encouraged"],"hyunsu_receipt":false}}
+      {"id":"hyunsu_result_fail","weeks":[25,null],"priority":60,"when":{"all":["hyunsu_exam_day_seen"],"none":["hyunsu_passed","hyunsu_failed"],"hyunsu_receipt":false}}
     ],
     "jaehyuk_recovery": [
       {"id":"arc_jaehyuk_01_reunion","weeks":[19,null],"priority":10,"when":{"full_run":false,"none":["arc_jaehyuk_reunion_seen"]}},

@@ -1878,7 +1878,6 @@ HYUNSU_CHAPTER1_SEQUENCE = [
 
 HYUNSU_TEMPORAL_GATES = {
     "hyunsu_exam_day": 24,
-    "hyunsu_result_pass": 25,
     "hyunsu_result_fail": 25,
     "hyunsu_reunion_later": 73,
 }
@@ -2507,6 +2506,21 @@ if job_invest_followups != {"arc_hyunsu_night_talk"}:
     print("  ✗ 현수 야간 거울이 직장-투자 선택 전부의 직접 후속이 아님")
 else:
     print("  ✓ 현수 야간 거울=20주 직장-투자 선택의 직접 후속")
+# The pass can be resumed from an existing save, never awarded by a new choice.
+legacy_pass = "hyunsu_result_pass"
+saved_exam = events.get(legacy_pass, {})
+if (any(event == legacy_pass for event, _ in triggers)
+        or any(legacy_pass in story_schedule.targets(rows) for rows in slots.values())
+        or any(choice.get(field) == legacy_pass for event in events.values()
+               for choice in event.get("choices", [])
+               for field in ("follow_up_event", "deferred_follow_up"))
+        or {key for key, flags in event_sets.items() if "hyunsu_passed" in flags} != {legacy_pass}
+        or not saved_exam.get("hidden") or saved_exam.get("weight") != 0
+        or saved_exam.get("conditions", {}).get("min_turn") != 25):
+    fail += 1
+    print("  ✗ 현수 합격 장면이 새로 열리거나 기존 저장의 합격 경로가 사라짐")
+else:
+    print("  ✓ 현수 합격은 이미 열린 장면에서만 이어짐")
 for event_id, minimum_week in HYUNSU_TEMPORAL_GATES.items():
     # The full campaign can reserve a later exam week than the legacy
     # fallback. A later valid row must not hide an earlier invalid one.

@@ -263,7 +263,7 @@
     "ko_endings": 35,
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
-    "ending_content_sha256": "3edd2e853627152a95fec65a5fa18ea6c1f5424b46c0eb0b53c525036f0e0608",
+    "ending_content_sha256": "b7aadfe618b5db6b0173f80e9a1e29809a42635be8425853c583c3a11a5b44d4",
     "active_art_assets": 470,
     "source_raster_assets": 598,
     "packaged_raster_assets": 590,
@@ -664,7 +664,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost"],
-        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "930f2c980a2e1ac969cb5caec2a099dbf62d2ba7b40a952615bdb3a01f40a3eb"
+        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "eed3077a28671a40e16cf8f57268253eb69386c31f42f177865155a7d34f35e7"
       },
       "facts": [
         {
@@ -820,7 +820,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo", "arc_daeun_04b_future"],
-        "expected_event_count": 74, "expected_file_count": 43, "expected_ids_sha256": "fb46fae59d483f32846b6864508c1e79f9f51e1c4497c2bdd3bd522ca1bb0479", "expected_content_sha256": "3675fb58400194c8fc2bb705f995168f7e32bef629d833faf3dde02ec9ea63bd"
+        "expected_event_count": 74, "expected_file_count": 43, "expected_ids_sha256": "fb46fae59d483f32846b6864508c1e79f9f51e1c4497c2bdd3bd522ca1bb0479", "expected_content_sha256": "f2a31d0ec9ef731965191ba5b8b3edc2582121b1c8397e15bcbc380a7bdbcdf5"
       },
       "facts": [
         {

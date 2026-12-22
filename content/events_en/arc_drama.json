@@ -2,7 +2,7 @@
   {
     "id": "hidden_whole_picture",
     "title": "The Picture He Built Alone",
-    "description": "Three nights. A registry record, a line from an article from back then, one remembered scene at a time.\n\nThe name he steered away from — Han PD Construction. The 'Im' who vouched for Park Sangjin to his father. The man who came up from a Chungcheong fishing town and reached Gangnam by stepping on people.\n\nThree threads met at one point. Im Sangchul.\n\nNo one told him. Minjun built the man out of fragments.\nAnd once he knew, the same seat in the same café looked different.",
+    "description": "Three nights. A registry record, a line from an article from back then, one remembered scene at a time.\n\nThe name he steered away from — Han Dowon Construction. The 'Im' who vouched for Park Sangjin to his father. The man who came up from a Chungcheong fishing town and reached Gangnam by stepping on people.\n\nThree threads met at one point. Im Sangchul.\n\nNo one told him. Minjun built the man out of fragments.\nAnd once he knew, the same seat in the same café looked different.",
     "choices": [
       {
         "text": "Hold the cards — knowing is its own power",
@@ -21,11 +21,11 @@
   {
     "id": "arc_sangchul_deduction",
     "title": "A Name That Stayed",
-    "description": "Minjun typed \"Han PD Construction\" into the search box. The name Sangchul had steered the conversation away from at the networking dinner.\nHis finger hovered above Enter.\n\nSomeone had asked, \"What about Han PD Construction?\"\nSangchul had changed the subject without a flicker of expression.\n\n1:47 a.m. Minjun pressed Enter. An old local-news PDF appeared. A guarantee scam from nearly a decade ago. Park Sangjin. And an unnamed real-estate broker, identified only as Mr. Im, who had connected the victims to him.\n\nThe name was redacted. Only a case number remained at the bottom.\n\nMinjun knew the shape of those digits. The paid-in-full certificate he had received after six years of payments carried a number in the same format.\n\nHe zoomed in until the case number filled a whole line. His eyes moved slowly between the digits and the words \"Mr. Im.\"",
+    "description": "Minjun typed \"Han Dowon Construction\" into the search box. The name Sangchul had steered the conversation away from at the networking dinner.\nHis finger hovered above Enter.\n\nSomeone had asked, \"What about Han Dowon Construction?\"\nSangchul had changed the subject without a flicker of expression.\n\n1:47 a.m. Minjun pressed Enter. An old local-news PDF appeared. A guarantee scam from nearly a decade ago. Park Sangjin. And an unnamed real-estate broker, identified only as Mr. Im, who had connected the victims to him.\n\nThe name was redacted. Only a case number remained at the bottom.\n\nMinjun knew the shape of those digits. The paid-in-full certificate he had received after six years of payments carried a number in the same format.\n\nHe zoomed in until the case number filled a whole line. His eyes moved slowly between the digits and the words \"Mr. Im.\"",
     "choices": [
       {
         "text": "Pull Dad's paid-in-full certificate from the drawer",
-        "result_text": "When he unfolded it, he saw the last payment date and the red PAID stamp first.\n\nBelow them: the case number. The first six digits, year, and court code matched the article. The rest had been redacted.\n\nDad's debt and Han PD Construction belonged to the same case. What remained was the identity of Mr. Im."
+        "result_text": "When he unfolded it, he saw the last payment date and the red PAID stamp first.\n\nBelow them: the case number. The first six digits, year, and court code matched the article. The rest had been redacted.\n\nDad's debt and Han Dowon Construction belonged to the same case. What remained was the identity of Mr. Im."
       },
       {
         "text": "Retrace the road Sangchul said he took",
@@ -47,11 +47,11 @@
   {
     "id": "arc_sangchul_deduction_career",
     "title": "The Road Up",
-    "description": "The old business record preserved Sangchul's full name. Second floor of an aging building in Mapo. Smaller than the office he had now, and closed in the year the Han PD case broke.\n\nSangchul had told him about coming up from Chungcheong with no connections, and about night school. He had never said what he did in the ten-odd years between night school and his first apartment.\n\nWhat he had said was true. The birth year matched. This office had opened and closed inside the years he left out.\n\nMinjun returned to the article. The address beside 'Mr. Im, real-estate broker' was partly redacted. What remained said Mapo, the same neighborhood.\n\nOne more match would turn suspicion into a name. Dad's paid-in-full certificate carried the case number.",
+    "description": "The old business record preserved Sangchul's full name. Second floor of an aging building in Mapo. Smaller than the office he had now, and closed in the year the Han Dowon Construction case broke.\n\nSangchul had told him about coming up from Chungcheong with no connections, and about night school. He had never said what he did in the ten-odd years between night school and his first apartment.\n\nWhat he had said was true. The birth year matched. This office had opened and closed inside the years he left out.\n\nMinjun returned to the article. The address beside 'Mr. Im, real-estate broker' was partly redacted. What remained said Mapo, the same neighborhood.\n\nOne more match would turn suspicion into a name. Dad's paid-in-full certificate carried the case number.",
     "choices": [
       {
         "text": "Match it against the case number on Dad's certificate",
-        "result_text": "The article and the certificate matched on the same year, court, and opening digits.\n\nPark Sangjin. Han PD Construction. A Mapo brokerage. Registered owner: Im Sangchul.\n\nMinjun placed all four lines on one screen. The only choice left was whether to keep searching or stop here."
+        "result_text": "The article and the certificate matched on the same year, court, and opening digits.\n\nPark Sangjin. Han Dowon Construction. A Mapo brokerage. Registered owner: Im Sangchul.\n\nMinjun placed all four lines on one screen. The only choice left was whether to keep searching or stop here."
       }
     ]
   },
@@ -667,7 +667,7 @@
   {
     "id": "arc_y3_truth_unproven",
     "title": "Leaving the Name Blank",
-    "description": "At 6:38 Wednesday evening, {name} opened Dad's old guarantee PDF beside Jaehyuk's application and the search result for Han PD Construction. The signature boxes looked alike; the Mapo dates and addresses were close. But the article identified the introducer only as Mr. Im, and the court and bank fields he had tried to verify still held no full name.\n\nSangchul's old office had been nearby. Nearby was not proof. One extra letter would turn inference into accusation.\n\nSangchul's chat was still empty. Seven tomorrow evening was open on the calendar. {name}'s task was not to name a culprit. It was to state, once, what he had verified, what remained blank, and when he would ask in person.",
+    "description": "At 6:38 Wednesday evening, {name} opened Dad's old guarantee PDF beside Jaehyuk's application and the search result for Han Dowon Construction. The signature boxes looked alike; the Mapo dates and addresses were close. But the article identified the introducer only as Mr. Im, and the court and bank fields he had tried to verify still held no full name.\n\nSangchul's old office had been nearby. Nearby was not proof. One extra letter would turn inference into accusation.\n\nSangchul's chat was still empty. Seven tomorrow evening was open on the calendar. {name}'s task was not to name a culprit. It was to state, once, what he had verified, what remained blank, and when he would ask in person.",
     "choices": [
       {
         "text": "Send verified facts and blanks separately, then give him the seven o'clock meeting time",

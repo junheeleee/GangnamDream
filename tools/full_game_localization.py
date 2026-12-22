@@ -3585,6 +3585,8 @@ def translation_errors(leaf: Leaf, locale: str, text: Any) -> list[str]:
         return ["unsupported locale"]
     if not isinstance(text, str) or not text.strip():
         return ["blank/non-string translation"]
+    if locale == "ja" and ("ハンPD建設" in text or ("한도원건설" in leaf.source) != ("ハン・ドウォン建設" in text)):
+        return ["한도원건설 must use ハン・ドウォン建設"]
     from coffee_encounter_locale_contract import coffee_encounter_numbers
     coffee_numbers = coffee_encounter_numbers(locale, leaf.id, leaf.source, text,
                                               source_path=leaf.source_path,

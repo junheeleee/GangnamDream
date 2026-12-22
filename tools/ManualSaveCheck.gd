@@ -3055,10 +3055,10 @@ func _check_full_story_production() -> void:
 					and not bool(GameState.flags.get("hyunsu_talked_candidly", false))),
 			"normal Hyunsu study flags do not match the actual consumed choice witness")
 		_expect(bool(GameState.flags.get("hyunsu_exam_day_seen", false)) \
-				and bool(GameState.flags.get("hyunsu_passed", false)) == encouraged \
-				and bool(GameState.flags.get("hyunsu_failed", false)) == not encouraged \
-				and reads.has("hyunsu_result_pass" if encouraged else "hyunsu_result_fail"),
-			"normal Hyunsu result no longer follows the actual study-choice flags")
+				and not bool(GameState.flags.get("hyunsu_passed", false)) \
+				and bool(GameState.flags.get("hyunsu_failed", false)) \
+				and reads.count("hyunsu_result_fail") == 1 and not reads.has("hyunsu_result_pass"),
+			"normal Hyunsu result must be a single failure regardless of encouragement")
 		print("FULL_STORY_HYUNSU_NORMAL_PROOF requested_study_choice=%d study_read=%s exact_choice_witness=%s encouraged=%s exam=%s passed=%s failed=%s result=%s natural=0" % [
 			study_choice, study_read, study_witness, encouraged,
 			GameState.flags.get("hyunsu_exam_day_seen", false), GameState.flags.get("hyunsu_passed", false),
@@ -3326,6 +3326,7 @@ func _check_production_hyunsu_result(checkpoint: Dictionary, study_checkpoint: D
 		"prepared Hyunsu study has no actual eligible W11 prefix")
 	if study_checkpoint.is_empty():
 		return
+	var legacy_input: Dictionary = {}
 	for choice_index in [0, 1]:
 		GameState.call("_restore_serialized_snapshot_exact", study_checkpoint)
 		SaveManager.clear_loaded_resume_context()
@@ -3361,11 +3362,13 @@ func _check_production_hyunsu_result(checkpoint: Dictionary, study_checkpoint: D
 		_expect(bool(GameState.flags.get("hyunsu_exam_day_seen", false)) and FULL_STORY_FLOW.valid_session(),
 			"prepared Hyunsu result lost the actual exam/full-owner evidence")
 		main_game = await _spawn_monthly_economy_main()
-		var expected_id: String = "hyunsu_result_pass" if choice_index == 0 else "hyunsu_result_fail"
+		var expected_id := "hyunsu_result_fail"
 		var before_query: Dictionary = GameState.serialize().duplicate(true)
 		_expect(str(main_game.call("_next_arc_id", 29, false, false)) == expected_id \
 				and GameState.serialize() == before_query,
-			"prepared actual study flags did not select the original Hyunsu result")
+			"a study answer changed the exam outcome")
+		if choice_index == 0:
+			legacy_input = before_query
 		main_game.call("_go_story_mode", [expected_id])
 		if await _spawn_full_story_fixture():
 			var result_reads: Array[String] = []
@@ -3373,13 +3376,39 @@ func _check_production_hyunsu_result(checkpoint: Dictionary, study_checkpoint: D
 			await _free_story()
 			_expect(result_reads == [expected_id] and GameState.turn == 29 \
 					and FULL_STORY_FLOW.ready_to_advance() \
-					and bool(GameState.flags.get("hyunsu_passed", false)) == (choice_index == 0) \
-					and bool(GameState.flags.get("hyunsu_failed", false)) == (choice_index == 1),
-				"prepared Hyunsu selector/result/cold consumer changed original pass/fail effects")
+					and not bool(GameState.flags.get("hyunsu_passed", false)) \
+					and bool(GameState.flags.get("hyunsu_failed", false)) \
+					and bool(GameState.flags.get("hyunsu_encouraged", false)) == (choice_index == 0) \
+					and GameState.has_deferred_event("arc_hyunsu_exam_fail"),
+				"prepared Hyunsu result lost the study choice or the four-week aftermath")
 		await _free_monthly_economy_main(main_game)
+	# A pass already on screen belongs to the save. Reopen its first page
+	# without asking the new calendar to schedule the retired outcome.
+	GameState.call("_restore_serialized_snapshot_exact", legacy_input)
+	SaveManager.clear_loaded_resume_context()
+	var legacy_main: Control = await _spawn_monthly_economy_main()
+	legacy_main.call("_go_story_mode", ["hyunsu_result_pass"])
+	if await _spawn_full_story_fixture():
+		var context: Dictionary = _story.call("build_save_resume_context")
+		_expect(context.get("event_id") == "hyunsu_result_pass" \
+				and SaveManager.save_game(TEST_SLOT, context, {"qa_fixture": true}),
+			"legacy pass scene did not save")
+		await _free_story()
+		GameState.start_new_game()
+		_expect(SaveManager.load_game(TEST_SLOT), "legacy pass scene did not load")
+		if await _spawn_full_story_fixture(true):
+			var legacy_reads: Array[String] = []
+			await _read_production_story(legacy_main, {}, legacy_reads)
+			await _free_story()
+			_expect(legacy_reads == ["hyunsu_result_pass"] and FULL_STORY_FLOW.ready_to_advance() \
+					and GameState.flags.get("hyunsu_passed", false) \
+					and not GameState.flags.get("hyunsu_failed", false) \
+					and not GameState.has_deferred_event("arc_hyunsu_exam_fail"),
+				"old pass was replaced by a failure or scheduled the wrong aftermath")
+	await _free_monthly_economy_main(legacy_main)
 	GameState.call("_restore_serialized_snapshot_exact", checkpoint)
 	SaveManager.clear_loaded_resume_context()
-	print("MANUAL_SAVE_FULL_STORY_HYUNSU_CHECK_OK normal=actual-flags study=prepared-W11-actual-choices0/1 result=prepared-W29-actual-selector/pass/fail/cold original-flags=preserved natural=0")
+	print("MANUAL_SAVE_FULL_STORY_HYUNSU_CHECK_OK normal=actual-flags study=prepared-W11-actual-choices0/1 result=prepared-W29-actual-selector/fail/cold saved-pass=cold original-flags=preserved natural=0")
 
 
 func _read_production_story(main_game: Control, choices_by_id: Dictionary, reads: Array[String]) -> void:
@@ -9891,7 +9920,7 @@ func _finish() -> void:
 			get_tree().quit(0)
 			return
 		if _full_story_production_checked:
-			print("MANUAL_SAVE_FULL_STORY_PRODUCTION_CHECK_OK entry=actual-StartMenu roots=actual-Main/Story-W1-W28 hyunsu=normal-flags/prepared-study-pass/fail hire/first-work/paycheck=actual cold=W21/W25/W29/v4/new-main calendar=fault-W25/W29-once/rng activity=actual-choice/cancel/tip-cancel/round/cold/fault/AP0 dates=prepared-W49/W241 year=dynamic2 causal=prepared-W210-two-actual-roots terminal=typed/generic/cold tail=105+1/cap100-twice synthetic_not_m07=1 natural_240=0")
+			print("MANUAL_SAVE_FULL_STORY_PRODUCTION_CHECK_OK entry=actual-StartMenu roots=actual-Main/Story-W1-W28 hyunsu=normal-flags/prepared-study-fail hire/first-work/paycheck=actual cold=W21/W25/W29/v4/new-main calendar=fault-W25/W29-once/rng activity=actual-choice/cancel/tip-cancel/round/cold/fault/AP0 dates=prepared-W49/W241 year=dynamic2 causal=prepared-W210-two-actual-roots terminal=typed/generic/cold tail=105+1/cap100-twice synthetic_not_m07=1 natural_240=0")
 		if _full_story_production_only:
 			get_tree().quit(0)
 			return

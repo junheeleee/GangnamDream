@@ -8957,8 +8957,7 @@ func _next_arc_id(
 	var v2_state: Variant = GameState.core_loop_v2_state
 	var v2_enabled := v2_state is Dictionary \
 		and bool((v2_state as Dictionary).get("enabled", false))
-	if not f.get("hyunsu_encouraged", false) \
-			and not f.get("hyunsu_passed", false) \
+	if not f.get("hyunsu_passed", false) \
 			and not f.get("hyunsu_failed", false) \
 			and v2_enabled:
 		var post_demo_hyunsu_result := (
@@ -9053,17 +9052,12 @@ func _next_arc_id(
 	if t >= 76 and f.get("daeun_chose_her", false) \
 			and not f.get("arc_daeun_04_seen", false):
 		return "arc_daeun_04_morning"
-	if t >= 86 and f.get("daeun_together_path", false) \
-			and not f.get("arc_daeun_04b_seen", false):
-		return "arc_daeun_04b_future"
-	# ── 다은 에필로그 — 보낸 경우 ──
-	if t >= 72 and f.get("daeun_let_her_go", false) \
-			and not f.get("arc_daeun_ghost_seen", false):
-		return "arc_daeun_ghost"
-	if t >= 84 and f.get("daeun_let_her_go", false) \
-			and f.get("arc_daeun_ghost_seen", false) \
-			and not f.get("arc_daeun_regret_seen", false):
-		return "arc_daeun_regret_draft"
+
+	# 두 경로가 함께 남은 옛 저장에서는 미래에 관한 대화가 먼저다.
+	var daeun_future := STORY_SCHEDULER.pick("daeun_future", t, f)
+	if not daeun_future.is_empty():
+		return daeun_future
+
 	# ── 다은 05 — 함께 가는 경로 (committed 이후 일상) ──
 	if t >= 96 and not VISITS.daeun_ended() and f.get("daeun_close_bond", false) \
 			and not f.get("arc_daeun_05_together_seen", false):
@@ -9162,7 +9156,7 @@ func _next_arc_id(
 	if _story_event_prerequisites_met("arc_jiyeon_03b_lunch", t, f):
 		return "arc_jiyeon_03b_lunch"
 
-	# ── 추론 발견 경로 — 한PD건설 단서로 스스로 진실에 닿는 씬 (지력55+ 또는 비정통 경향) ──
+	# ── 추론 발견 경로 — 한도원건설 단서로 스스로 진실에 닿는 씬 (지력55+ 또는 비정통 경향) ──
 	if t >= 104 and f.get("arc_sangchul_03_seen", false) \
 			and (GameState.intelligence >= 55 or GameState.route_unorthodox > 20) \
 			and not f.get("sangchul_truth_known", false) \
@@ -9447,8 +9441,8 @@ func _next_arc_id(
 	if t >= 160 and f.get("arc_minseo_01_seen", false) \
 			and not f.get("arc_minseo_02_seen", false):
 		return "arc_minseo_02_real"
-	# ── 인물망 크로스빔: 지연 ↔ 아버지 — 한PD건설이 아버지 사기 기록에 있다 ──
-	# 진실을 알고(sangchul_truth_known) 지연이 한PD건설 딸임을 안(reveal) 플레이어가
+	# ── 인물망 크로스빔: 지연 ↔ 아버지 — 한도원건설이 아버지 사기 기록에 있다 ──
+	# 진실을 알고(sangchul_truth_known) 지연이 한도원건설 딸임을 안(reveal) 플레이어가
 	# 그 사실을 지연에게 말할지 결정한다. 지연의 편안함의 바닥을 보여주는 자율 비트.
 	if t >= 100 and f.get("arc_sangchul_jiyeon_reveal_seen", false) \
 			and f.get("sangchul_truth_known", false) \

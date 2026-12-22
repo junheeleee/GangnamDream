@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -52,9 +53,25 @@ class ExchangeTests(unittest.TestCase):
             check("{name}이 말했다.", "{name}" + said, True)
             check("{name}이 말했다.", "敏俊" + said, False)
             check("김 부장", "金部长" if loc == "zh-CN" else "金部長", True)
-            check("한PD건설", "韩PD建设" if loc == "zh-CN" else "韓PD建設", True)
+            check("한도원건설", "韩道源建设" if loc == "zh-CN" else "韓道源建設", True)
             check("김 부장", "Manager Kim", False)
-            check("한PD건설", "HanPD 建设", False)
+            check("한도원건설", "HanPD 建设", False)
+
+            check("한도원건설", "韩PD建设" if loc == "zh-CN" else "韓PD建設", False)
+
+    def test_jiyeon_company_name(self):
+        leaf = tool.Leaf("events", "example", "content/events/example.json",
+                         ("description",), "한도원건설", "event_standard")
+        self.assertFalse(tool.translation_errors(leaf, "ja", "ハン・ドウォン建設"))
+        for text in ("ハンPD建設", "ハンドウォン建設"):
+            self.assertTrue(tool.translation_errors(leaf, "ja", text))
+        # Include English and embedded clues, outside the translation ledger.
+        old = re.compile(r"한\s*PD\s*건설|Han\s*PD(?![A-Za-z_])|ハン\s*PD\s*建設|[韩韓]\s*PD\s*建[設设]", re.I)
+        for directory, pattern in (("content", "*.json"), ("locale", "*.json"),
+                                   ("autoloads", "*.gd"), ("scenes", "*.gd")):
+            for path in (tool.ROOT / directory).rglob(pattern):
+                if old.search(path.read_text(encoding="utf-8")):
+                    self.fail(f"obsolete construction company name in {path.relative_to(tool.ROOT)}")
 
     def test_punctuation_preserves_reviewed_quantities_but_not_changed_values(self):
         from zh_translation_audit import quantity_context, _QUANTITY_CONTEXTS
@@ -15272,8 +15289,12 @@ class ExchangeTests(unittest.TestCase):
                 owner, pointer = row['leaf_id'].split(':', 2)[1:]
                 path = tuple(int(part) if part.isdigit() else part for part in pointer.strip('/').split('/'))
                 source_file = 'arc_drama.json' if row['scope'] in {'fraction', 'clues'} else 'arc_year_close.json'
-                leaf = tool.Leaf('events', owner, 'content/events/' + source_file, path, row['source'], 'event')
-                errors = tool.translation_errors(leaf, row['locale'], legacy_fixture(row["locale"], row['target']))
+                # Keep the sealed input and edit offsets intact. Apply the approved
+                # display name only to the reconstructed test, as for Chinese names.
+                source = row["source"].replace("한PD건설", "한도원건설")
+                target = legacy_fixture(row["locale"], row["target"]).replace("ハンPD建設", "ハン・ドウォン建設")
+                leaf = tool.Leaf('events', owner, 'content/events/' + source_file, path, source, 'event')
+                errors = tool.translation_errors(leaf, row['locale'], target)
                 expected = row['expected']
                 if expected['E2E'] == 'allow':
                     self.assertEqual(errors, [])

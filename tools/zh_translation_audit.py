@@ -820,7 +820,6 @@ LATIN_EXACT = {
 # cannot use this exception to smuggle an otherwise-untranslated Latin token.
 SOURCE_SCOPED_LATIN_TERMS = {
     "한빛유통": "Hanbit 流通",
-    "한PD건설": {"zh-CN": "韩PD建设", "zh-TW": "韓PD建設"},
     "엔코어": "Encore",
     "한강제일금융": {"zh-CN": "汉江第一金融", "zh-TW": "漢江第一金融"},
     "코어코인": "Corecoin",
@@ -1376,6 +1375,11 @@ def _source_scoped_term_present(source: str, korean: str) -> bool:
 
 def _terminology_errors(lang: str, source: str, target: str, *, key: str = "") -> list[str]:
     errors: list[str] = []
+    company = "韓道源建設" if lang == "zh-TW" else "韩道源建设"
+    if ("한도원건설" in source) != (company in target):
+        errors.append(f"한도원건설 must use canonical prepared form {company!r} only when present in source")
+    if "韩PD建设" in target or "韓PD建設" in target:
+        errors.append("obsolete construction company name")
     errors.extend(_butterfly_chain_name(source, target)[1])
     errors.extend(_midgame_sleep_name(source, target)[1])
     errors.extend(_cast_name_errors(lang, key, source, target))
@@ -7333,7 +7337,7 @@ def _early_connections_slots(source: str, target: str) -> tuple[list[CounterQuan
 
 def _early_connections_latin(source: str, target: str) -> tuple[str, list[str]]:
     """Only the observed surname question owns an additional standalone Han."""
-    if source != SOURCE_EARLY_CONNECTIONS["surname"]:
+    if source != SOURCE_EARLY_CONNECTIONS["surname"].replace("한PD건설", "한도원건설"):
         return target, []
     line = source[:source.index("성이 한씨야")].count("\n")
     matches = list(re.finditer(r"(?<![不沒没])姓(?:的)?(?:是)?[ \t]*(?P<name>[韩韓])(?=[ \t]*(?:[嗎吗])?[？?])", target))
@@ -7555,7 +7559,9 @@ YEAR_END_SOURCE_KIND = {
 
 
 def _year_end_kind(source: str) -> str | None:
-    return YEAR_END_SOURCE_KIND.get(hashlib.sha256(source.encode("utf-8")).hexdigest())
+    # The three clues converge in the same sentence after the company rename.
+    key = source.replace("한도원건설", "한PD건설")
+    return YEAR_END_SOURCE_KIND.get(hashlib.sha256(key.encode("utf-8")).hexdigest())
 
 
 def _year_end_slots(source: str, target: str):
@@ -17614,7 +17620,7 @@ def _legacy_fixture_names(lang: str, value: str) -> str:
         return value
     tw = lang == "zh-TW"
     pairs = {
-        "HanPD 建设": "韩PD建设", "HanPD 建設": "韓PD建設",
+        "HanPD 建设": "韩道源建设", "HanPD 建設": "韓道源建設",
         "Kim Minjun": "金敏俊", "Kim Daeun": "金多恩", "Im Sangchul": "林相哲",
         "Han Jiyeon": "韓智妍" if tw else "韩智妍", "Choi Jaehyuk": "崔宰赫",
         "Park Sangjin": "朴相鎮" if tw else "朴相镇",
@@ -21084,6 +21090,7 @@ def _early_connections_self_test() -> tuple[int, list[str]]:
     if checksum != "bb833640fabba77fdf58ec809637ef62928c7af366ecd60c7b313664f59a2022":
         errors.append("early-connection immutable85 input/expectation changed")
     for cid, source, target, locale, leaf_id, category in controls:
+        source = source.replace("한PD건설", "한도원건설")
         target = _legacy_fixture_names(locale, target)
         ss, ts, typed = _early_connections_slots(source, target)
         latin, latin_errors = _early_connections_latin(source, target)
@@ -21272,6 +21279,7 @@ def _early_connections_exposed_self_test() -> tuple[int, list[str]]:
     if checksum != "f6e6d9ec911733ef99d192b8a272a1dbd0a96e560cde3b1556167cad5a87cfb9" or len(controls) != 36:
         failures.append("early-connection exposed36 immutable input/expectation mismatch")
     for case_id, source, target, locale, leaf_id, expected in controls:
+        source = source.replace("한PD건설", "한도원건설")
         target = _legacy_fixture_names(locale, target)
         ss, ts, typed = _early_connections_slots(source, target)
         latin_target, latin_errors = _early_connections_latin(source, target)
@@ -22618,20 +22626,20 @@ def run_self_test(
             "有人等待。第一周空着。", "counter quantity missing/changed",
         ),
         (
-            "hanpd-source-scope", "zh-CN", "건설사에서 왔다.",
-            "来自韩PD建设。", "untranslated English token",
+            "handowon-source-scope", "zh-CN", "건설사에서 왔다.",
+            "来自韩道源建设。", "canonical prepared form",
         ),
         (
-            "hanpd-similar-source-not-owner", "zh-TW", "한 건설사에서 왔다.",
-            "來自韓PD建設。", "untranslated English token",
+            "handowon-similar-source-not-owner", "zh-TW", "한 건설사에서 왔다.",
+            "來自韓道源建設。", "canonical prepared form",
         ),
         (
-            "hanpd-no-extra-english", "zh-CN", "한PD건설에서 왔다.",
-            "来自韩PD建设，Money。", "untranslated English token",
+            "handowon-no-extra-english", "zh-CN", "한도원건설에서 왔다.",
+            "来自韩道源建设，Money。", "untranslated English token",
         ),
         (
-            "hanpd-region-still-locked", "zh-TW", "한PD건설에서 왔다.",
-            "來自韩PD建设。", "regional script mismatch",
+            "handowon-region-still-locked", "zh-TW", "한도원건설에서 왔다.",
+            "來自韩道源建设。", "regional script mismatch",
         ),
         (
             "shared-qun-does-not-allow-mixed-script", "zh-TW", "한 무리였다.",
@@ -23119,10 +23127,10 @@ def run_self_test(
             "zh-TW", "기다리게 한 사람이 있었다. 첫 주는 비었다. 사람 한 명을 적었다.",
             "有被留下等待的人。第一週空白。寫下一個人。",
         ),
-        ("zh-CN", "한PD건설", "韩PD建设"),
-        ("zh-TW", "한PD건설", "韓PD建設"),
-        ("zh-CN", "한PD건설에서 왔다.", "来自韩PD建设。"),
-        ("zh-TW", "한PD건설에서 왔다.", "來自韓PD建設。"),
+        ("zh-CN", "한도원건설", "韩道源建设"),
+        ("zh-TW", "한도원건설", "韓道源建設"),
+        ("zh-CN", "한도원건설에서 왔다.", "来自韩道源建设。"),
+        ("zh-TW", "한도원건설에서 왔다.", "來自韓道源建設。"),
         ("zh-CN", "한 무리였다.", "那是一群人。"),
         ("zh-TW", "한 무리였다.", "那是一群人。"),
         ("zh-CN", "둘이 원한 만큼만 했다.", "只办到了两个人想要的规模。"),

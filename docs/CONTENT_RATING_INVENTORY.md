@@ -123,7 +123,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 - 게임 pack 대상 raster: 590장 · ImageRegistry 외부 pack 대상: 120장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 169개
 - 사건 ID SHA-256: `2ee9bd2512de535b65a14464010cd5239c196459434b5ea77bfb4827dbc3f657`
-- KO/EN 엔딩 본문 SHA-256: `3edd2e853627152a95fec65a5fa18ea6c1f5424b46c0eb0b53c525036f0e0608`
+- KO/EN 엔딩 본문 SHA-256: `b7aadfe618b5db6b0173f80e9a1e29809a42635be8425853c583c3a11a5b44d4`
 
 아래 current-source fingerprint는 표현의 최종 등급이 아니라 개발 코퍼스가 조용히 바뀌는 것을
 막는 자동검색 래칫이다. fact의 사건 ID는 결정적 증거 앵커이지 후보 전부의 1:1
@@ -132,11 +132,11 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
 | 사행성·도박 | 140 / 40 | `53729d04b2b9ca9e5fa86378729776e9d9a7973db791a7b81a28ca4a3519cc44` | `60d86802a938942fc64ee2b5575d9e75d2e210d139613d9246f9b3bddfdaa790` | strong, moderate |
-| 선정성·성적 내용 | 126 / 25 | `23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c` | `930f2c980a2e1ac969cb5caec2a099dbf62d2ba7b40a952615bdb3a01f40a3eb` | moderate, mild |
+| 선정성·성적 내용 | 126 / 25 | `23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c` | `eed3077a28671a40e16cf8f57268253eb69386c31f42f177865155a7d34f35e7` | moderate, mild |
 | 폭력성 | 13 / 11 | `5d6826b62ea06ac6a987c3c12b57073c5f9816750002688e3092280e59b09ee8` | `7c4d806cc58c4b906c6cfd5cb772301ab1bc70d53c4e16ea3399436b18c14bb4` | mild |
 | 공포 | 121 / 44 | `4300e8be2ad04b09cd5b872a4293472634465fb5e1c337d9de29e14efc1803a5` | `5d994f4dd307eb5358effaafe2e8e0b945a2b6207ec286eb08eb40994826408d` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `5290a0992fbfee26492c5249880897396412a001911beb92731ec553d61a810e` | mild |
-| 범죄 | 74 / 43 | `fb46fae59d483f32846b6864508c1e79f9f51e1c4497c2bdd3bd522ca1bb0479` | `3675fb58400194c8fc2bb705f995168f7e32bef629d833faf3dde02ec9ea63bd` | moderate, strong |
+| 범죄 | 74 / 43 | `fb46fae59d483f32846b6864508c1e79f9f51e1c4497c2bdd3bd522ca1bb0479` | `f2a31d0ec9ef731965191ba5b8b3edc2582121b1c8397e15bcbc380a7bdbcdf5` | moderate, strong |
 | 음주·흡연·약물 | 78 / 38 | `4c549735af4b7c9a2b211ee3c80068088c2a7d1aacf0534de6330b2822ccd9fb` | `fac2db434436fcd79ccfef839b96b14cf2114f7829a0b2211896e64134226a13` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |

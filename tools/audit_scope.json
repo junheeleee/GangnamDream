@@ -2005,6 +2005,11 @@
   ],
   "checks": [
     {
+      "tool": "tools/daeun_ep4/check.py",
+      "why": "다은 첫 만남 한국어판의 선택 경로, 기억과 시점, 지출, 친밀도",
+      "paths": ["tools/daeun_ep4/*"]
+    },
+    {
       "tool": "tools/build_retention_self_test.py",
       "why": "Mac 전달본 종류별 3버전, 외장 사본 대조와 실패 시 원본 보호",
       "paths": ["tools/build_retention.py", "tools/build_retention_self_test.py", "tools/build_year_one_demo.py", "tools/build.sh"]

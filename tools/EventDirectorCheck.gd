@@ -111,6 +111,7 @@ func _ready() -> void:
 	_check_year_one_employer_invitation()
 	_check_consultant_delivery()
 	_check_reserved_midpoint_chain()
+	_check_billion_follow_up()
 	_check_seed_harvest_chains()
 	_check_demo_pacing()
 	_check_full_run_pacing()
@@ -205,6 +206,46 @@ func _check_reserved_midpoint_chain() -> void:
 		"older save lost its earned reservation after the event log rolled off")
 	_expect(not EventManager.reserved_foreground_event_is_eligible({
 		"event_id": "arc_midpoint_reckoning", "trigger_turn": 121}), "unbooked midpoint appeared")
+	game.free()
+
+
+func _check_billion_follow_up() -> void:
+	const TARGET := "arc_1b_isolation"
+	var game: Node = load("res://scenes/MainGame.gd").new()
+	var milestone: Dictionary = DataRegistry.find_event("arc_almost_there")
+	for week in [100, 145, 182]:
+		for choice in milestone.choices:
+			GameState.start_new_game()
+			GameState.turn = week
+			GameState.money += 1_000_000_000 - GameState.get_total_asset_value()
+			_expect(GameState.apply_choice(milestone, choice), "billion milestone choice")
+			GameState.money -= 100_000_000
+			GameState.turn += 3
+			_expect(game.call("_deferred_foreground_event_id", true) == "", "billion callback arrived early")
+			GameState.turn += 1
+			if week == 182:
+				GameState.flags.father_passed = true
+				GameState.event_log.clear()
+			_expect(not EventManager.deferred_event_is_eligible(TARGET), "billion callback entered the random pool")
+			_expect(game.call("_deferred_foreground_event_id", false) == TARGET
+				and GameState.has_deferred_event(TARGET), "billion callback preview consumed its reservation")
+			var live := EventManager.live_event_variant_id(TARGET)
+			_expect(live == (TARGET + "_father_passed" if week == 182 else TARGET), "billion callback father state")
+			if week == 145:
+				GameState.turn += 1 # A fixed scene owned the due week.
+			_expect(game.call("_deferred_foreground_event_id", true) == TARGET
+				and not GameState.has_deferred_event(TARGET), "earned billion callback dropped")
+			var event: Dictionary = DataRegistry.find_event(live)
+			_expect(GameState.apply_choice(event, event.choices[0]), "billion callback choice")
+			GameState.add_deferred_event(TARGET, 0)
+			_expect(game.call("_deferred_foreground_event_id", true) == "", "duplicate billion callback")
+	GameState.start_new_game()
+	GameState.turn = 149
+	GameState.add_deferred_event(TARGET, 0)
+	_expect(game.call("_deferred_foreground_event_id", true) == "", "billion callback without milestone")
+	GameState.flags.arc_almost_there_seen = true
+	_expect(not EventManager.reserved_foreground_event_is_eligible({"event_id": TARGET, "trigger_turn": 149}),
+		"billion callback without reservation")
 	game.free()
 
 

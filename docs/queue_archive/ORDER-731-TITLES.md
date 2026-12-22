@@ -1404,4 +1404,100 @@
 - [x] 3f99ca73a와 직전 12판 대비 2,880주 장면 2,834건과 선택 2,774건이 같았다. 직전과 결과 2,714건, 순자산, 엔딩도 같았다. 지연과 만난 판은 165주에 기다리겠다고 답해 194주에 서울 귀환을 봤다. 같은 시드에서 부산 생활을 지키라고 답한 추가 판은 같은 주에 부산 소식을 받았다. 두 번째 추가 판에서는 85주에 다은을 붙잡아 지연의 제안을 받지 않았고 다은과 끝났다. 두 추가 판도 이관 전후 240주 장면과 선택·결과·엔딩을 각각 대조했다.
 - [x] 기존 저장 142개와 이관 전 실제 선택 화면 세 개, 두 사람과 모두 가까운 상태를 따로 만든 호환성 시험용 저장 한 개를 확인했다. 두 마음 장면은 새 게임에서 확인한 것으로 세지 않았다. 시험용 저장에서 진행 목록에 예전 장면이 남아 있으면 원본도 불러오기를 거부했다. 시험용 사본의 진행 목록과 열린 장면을 일치시켜 재검증했다. 제품의 복구 조건은 그대로다. 네 장면 아홉 답을 다섯 언어로 골라 본문 응답과 이후 상태가 이관 전후 같음을 확인했다.
 - 근거는 build/schedule731/batch38의 before.log, after.log, types.log, review/impact.log, complete.log, verify.log, cross.log, extra.log, session.log, news-report.log, held-report.log, dual-verified.log, resume-check.log, languages.log와 seoul-*/results.json이다.
-- [ ] 원격 검사 통과 뒤 다은과의 2주년과 결혼 소식을 옮긴다. 부산행 문자 예약, 실제로 소식을 들은 주부터 24주가 지난 경우, 날짜가 없는 옛 저장의 121주 경계를 확인한다.
+- [x] 3cb91ab2e의 [원격 검사](https://github.com/junheeleee/GangnamDream/actions/runs/50989339205) 통과. 다음 순서는 12월 22일 사용자 요청으로 변경했다.
+
+### 12월 22일 · 원고 검토와 일정표의 경계
+
+- 다은의 2주년 이관을 보류한다. 3cb91ab2e의 `_next_arc_id`에서 직접 반환하는 `arc_` 장면 73개와 [PR #122 검토 요청서](https://github.com/junheeleee/GangnamDream/blob/abb49c0800654072e1b19ba44e8b328588427548/docs/queue_backlog/CLAUDE-DRAFT-REVIEW-REQUEST-2026-12-22.md)의 39개를 대조했다. 요청서의 39개는 모두 원래 자리에 둔다. 기존 순서를 지키려면 보류 장면 앞뒤로 일정표 호출을 나눈다. 현재 옛 저장 때문에 먼저 옮겨야 할 예외는 없다.
+- 사용자 재지시에 따라 서울 방문까지 마친 시점에 원고를 먼저 읽는다. 이번 원고와 설계는 모두 제안이다. 현행 장면과 기능, 다섯 해의 선택 기록을 대조해 요청서 끝에 채택·수정·제외와 이유를 한 줄씩 남긴다. 기존에 작성한 34개 목록은 비교용이다. 실제로 유지할 장면부터 옮기고, 대체할 장면은 이중 작업하지 않는다.
+
+| 묶음 | 수 | 장면 ID에서 공통 접두사 `arc_`를 뺀 이름 |
+|---|---:|---|
+| 다은과 약속한 뒤 | 3 | daeun_04b_future, daeun_ghost, daeun_regret_draft |
+| 답을 미룬 뒤 | 2 | daeun_05_breaking, daeun_05_uncertain |
+| 상철과 가족, 지연의 성 | 4 | sangchul_offguard, sangchul_human, sangchul_known_reflex, sangchul_jiyeon_reveal |
+| 반환점과 목표 | 3 | midpoint_reckoning, social_comparison, goal_vertigo |
+| 사기 이후와 투자 | 2 | after_scam, late_game_push |
+| 다은의 소식과 현수의 전화 | 3 | daeun_later_echo, hyunsu_lifeline_call, daeun_year3_apart |
+| 민서 | 4 | minseo_01_meet, minseo_02_real, minseo_03_arrival, minseo_03b_not_arrived |
+| 다은과 지연의 후반부 | 5 | daeun_year4_quiet, daeun_y5_feelings, jiyeon_y5_feelings, y4_marriage_talk, daeun_year5_apart |
+| 2년 차의 생활 | 3 | y2_sangchul_first_favor, y2_worn_face, y2_hyunsu_night_bus |
+| 3년 차의 장부와 현수 | 3 | y3_ledger_grind, y3_ledger_kept, y3_hyunsu_verdict |
+| 4년 차에 돌아오는 선택 | 2 | y4_network_bill, y4_folded_time |
+
+`arc_y4_marriage_talk`은 175~188주와 193주 이후 두 자리에서 열려도 한 장면이다. 두 자리 모두 남긴다. 같은 함수의 `hyunsu_pass_news`, `hyunsu_year4_echo`, `hyunsu_year5_call`은 접두사가 달라 73개에서 빠졌다. 주별 일정이므로 세 건은 별도 집계한다.
+
+#### 주간 일정표 밖에 둘 장면
+
+- `arc_date_namsan_{daeun,jiyeon}`, `arc_date_park_{daeun,jiyeon}` 네 건은 데이트를 선택한 뒤 누적 횟수, 계절, 실제로 만날 수 있는지에 따라 열린다. 주간 자동 장면으로 바꾸면 약속 없이 방문하거나 데이트 비용이 두 번 나갈 수 있다.
+- `arc_season_{cherry,sea,fireworks,snow}_{daeun,jiyeon}` 여덟 건은 같은 데이트에서 남산과 놀이공원 다음에 판정한다. 계절별 방문 연도와 수집 기록을 남긴다. 부산에서 만나는 여름 바다도 이곳에서 결정한다.
+- `arc_housing_keepsake`는 이사가 성사돼 떠나는 집의 물건을 정한 때에만 열린다. 결혼 뒤 경제상 주거 등급만 바뀌는 이동은 제외한다.
+- `arc_year1_scene`부터 `arc_year5_scene`까지 다섯 건은 그해 실제 겪은 장면 중 고르는 화면이다. 주차는 일정으로 관리하되 후보가 셋 미만일 때 건너뛴 기록과 이미 고른 기록은 연말 선택 함수에서 관리한다.
+- `arc_final_countdown`과 `arc_final_week`은 240주 전용 경로가 열리지 않을 때만 쓰는 마지막 순서다. 해당 주의 우선순위는 보존하고 연인과 진로에 따라 실제로 열리는 마지막 장면은 기존 엔딩 분기가 정한다.
+
+고향 방문 두 장면, 지연과 좁은 방 두 장면, 두 사람의 결혼 첫날밤 등은 함수 밖에 있어도 주간 진행 중에 판정한다. 위의 제외 목록에 넣지 않는다. 예약 소비, 다른 사건의 선택 결과, 진행 중 저장 복구는 해당 기능이 계속 맡는다.
+
+### 12월 22일 · 10억 달성 뒤 네 주째 예약
+
+- [x] 범위. 10억을 넘긴 날의 세 답이 예약한 장면을 네 주 뒤부터 한 번만 연다. 돈이 줄거나 아버지가 돌아가셨을 때, 다른 사건과 겹쳤을 때, 옛 저장을 불러올 때를 확인한다. 만지는 파일은 autoloads/EventManager.gd, tools/EventDirectorCheck.gd다. 함께 갱신하는 기록은 docs/CODEX_QUEUE.md, docs/queue_archive/ORDER-731-TITLES.md, docs/WORK_LOG.md, CLAUDE.md다.
+- [x] ‘10억을 넘긴 날’의 세 답은 모두 ‘10억의 무게’를 4주 뒤로 예약했지만 예정일에도 임의 추첨을 막는 9999주 조건에 걸려 예약이 사라졌다. 달성 기록과 실제 예약이 모두 있어야 하는 기존 처리에 이 장면을 등록했다. 일반 추첨 제한과 145~185주 예비 경로, 다른 장면의 순서, 금액과 선택 효과는 유지했다.
+- [x] 5개 시작 주에 세 답, 아버지의 생사, 순자산 10억 기준 1원 아래·정확히·1원 위를 조합한 시험 90건에서 예약 판정이 0건에서 90건으로 바뀌었다. 81건은 네 주째, 9건은 병원비 장면이 먼저 열리고 예약이 유지됐다. 먼저 봤거나 달성 기록이 없는 상태와 미리보기도 검사했다.
+- [x] 수정 전 코드로 145·177·182주 선택 후 3주째에 저장한 18건을 수정 뒤 불러왔다. 15건은 바로 다음 주에 열렸다. 181주 병원비와 겹친 세 건은 한 주 더 기다린 뒤 열렸다. 모두 아버지의 생사에 맞는 본문과 선택지를 거쳐 예약이 사라졌다. 조건을 따로 구성한 시험이며 실제 플레이 횟수에 포함하지 않았다.
+- 일회성 수리 근거는 build/schedule731/aside-1b의 before.log, after.log, director.log, restore2/load/result.log다.
+
+### 12월 22일 · 지연 아버지 회사 이름을 한도원건설로 통일
+
+- [x] 범위. 현재 게임의 다섯 언어에만 새 이름을 적용한다. 사건과 단서 ID, 한성전자, 과거 기록은 유지한다. 만지는 파일은 다섯 언어의 content/events*/{arc_drama,arc_events,arc_jiyeon_married,arc_romance_y5,arc_web_crossbeams}.json과 content/endings*.json, content/meta/{clues,thoughts,scene_presuppositions,story_map,full_game_localization,release_content_inventory}.json, locale/catalog_{ja,zh-CN,zh-TW}.json, autoloads/DataRegistry.gd, scenes/MainGame.gd 주석, tools/{full_game_localization,full_game_localization_self_test,ja_translation_audit,zh_translation_audit}.py, tools/full_game_volume_baseline.json, docs/{I18N_GLOSSARY,STORY_BIBLE,CONTENT_RATING_INVENTORY}.md다. 함께 갱신하는 기록은 docs/CODEX_QUEUE.md, docs/queue_archive/ORDER-731-TITLES.md, docs/WORK_LOG.md, CLAUDE.md다.
+- [x] 한국어 한도원건설, 영어 Han Dowon Construction, 일본어 ハン・ドウォン建設, 중국어 간체 韩道源建设, 번체 韓道源建設. 기존 영문 두 표기와 사건을 줄여 부른 대목도 통일했다. 기존 검사 표본은 원문과 변경 위치를 그대로 복원한 뒤 표기만 바꿔 검증한다. 옛 표기가 실게임 원문과 번역에 들어오면 실패한다.
+- [x] 일본어·간체·번체 각 19건만 재검사해 원장에 수락했다. 회사명 치환 외에는 본문·선택지·플래그가 그대로인지 대조했다. 분량 관측과 심의 목록은 변경된 본문 지문만 갱신했다. 이전 분량 판정, 미결 항목과 240주 비교 기준을 유지했다.
+- [x] 상철이 화제를 돌리는 모임을 1280×800으로 진실을 모를 때와 알 때 각각 다섯 언어에서 확인했다. 영어 관사와 일본어 가운뎃점, 회사명 줄바꿈과 중국어 글꼴을 확인했다. 8월 보관용 흐름도는 그대로 두고 현재 생성기 출력에서 새 이름을 확인했다.
+- 표기는 docs/I18N_GLOSSARY.md의 중국어 인명 표와 docs/STORY_BIBLE.md의 3장 추론에 반영했다. 일회성 증거는 build/schedule731/aside-company의 network, changed.log, volume.log, regenerated.log, new-graph.html이다.
+
+### 12월 22일 · 현수 시험 결과와 옛 저장
+
+- [x] 범위. PR #122의 사용자 결정에 맞춰 새로 결과를 받는 현수는 불합격 뒤 회계 일을 시작한다. 응원은 두 사람 사이에만 영향을 준다. 결과를 보기 전의 저장과 이미 합격했거나 합격 장면이 열린 저장은 따로 검사한다. 다은 장면 이관과 분리한다.
+- 대상은 content/meta/{story_schedule,demo_core_loop_v2}.json, scenes/MainGame.gd의 기존 시험 분기, tools/{StoryScheduleCheck.gd,ManualSaveCheck.gd,demo_core_loop_v2_audit.py}, docs/{STORY_BIBLE,DECISIONS,CODEX_QUEUE,WORK_LOG}.md, CLAUDE.md와 이 기록이다. 장면 본문과 번역은 유지한다.
+- [x] 검사 보완. tools/arc_flow_sim.py가 합격 장면을 새로 예약하는 시작 주차를 요구했다. 옛 저장의 장면 자료와 효과는 남기고 새 주간·선택·예약 경로에서는 합격 장면으로 들어갈 수 없도록 검사한다.
+- [x] 검사 보완. tools/exposed_state_consistency_audit.py와 content/meta/exposed_event_state_contracts.json에서 현수 합격만 새로 열 수 있는 장면에서 제외한다. 저장 전용으로 구분해 그 방의 주인, 주거, 장소와 인물 관계 검사를 유지한다.
+
+- [x] [이전 두 수정](https://github.com/junheeleee/GangnamDream/actions/runs/51004311367) 4d6cffc49 전체 통과. [원고 검토](https://github.com/junheeleee/GangnamDream/blob/bbdf2005476a8e538c03cefe3de767cb91f571de/docs/queue_backlog/CLAUDE-DRAFT-REVIEW-REQUEST-2026-12-22.md#codex-의견)에서 현수의 확정 사항을 바로잡았다. 쓴다 11개, 고쳐서 쓴다 48개, 안 쓴다 8개다. 새 원고는 본편에 넣지 않았다.
+- [x] 예약 우선순위 두 곳에서 응원 뒤 합격을 제거했다. 시험 전날 함께 문제를 풀거나 쉬라고 했거나 답하지 못한 기억은 유지한다. 결과를 이미 봤으면 다시 부르지 않는다. 직접 진입 421개와 후속 포함 577개, 별도 저장 전용 1개다. 합격 장면만 옮겼는지 이전 목록과 대조하고 주거·관계·장소 검사도 유지했다. 영향 검사 134개를 통과했다.
+- [x] 12판 2,880주에 장면 2,834건, 선택 2,774건의 순서와 결말이 같았다. 모두 27주 불합격, 31주 후속, 42주 진로 변경, 73주 회계법인 취업 소식을 봤다. 이전 12판과 달라진 104주 상철 기사 속 회사명은 한도원건설 반영 뒤 현수 수정 전 버전으로 그 경로를 다시 돌려 결과와 순자산까지 비교했다. 기준표는 바꾸지 않았다.
+- [x] 정규 12판에 없는 응원 기록을 넣은 별도 시험에서는 같은 출발점에서 27주 합격·80주 발령이 27주 불합격·73주 취업으로 바뀌었다. 수정 전 26주 시험 화면, 27주 합격 본문과 결과, 80주 발령, 151주 사진, 200주 전화 저장을 다섯 언어에서 다시 열었다. 결과가 아직 정해지지 않았던 26주 저장에서만 불합격으로 넘어갔다. 이 30회와 별도로 일반 저장 23개를 대조했다.
+- 자료는 build/schedule731/hyunsu-result의 profiles.log, check-prepared.log, cold2.log, prior-name.log, verify.log에 있다.
+
+### 12월 22일 · 새벽 두 시의 손님
+
+- [x] 한국어 플레이판. 사용자 요청으로 PR #122의 26219bd9e 원고에서 이 편만 가져와 한국어로 먼저 플레이한다. 본편 StoryMode와 같은 선택, 대화 기록, 연출을 쓰고 별도 맥 앱으로 바로 연다. 번역 전에는 기존 다섯 언어의 일정과 저장을 그대로 둔다.
+- T2 첫 만남이다. 월요일 참치, 화요일 시계, 목요일 영수증, 토요일 지폐와 사고 일지, 일요일 제안으로 이어진다. 물러난 판은 가을 편의점을 거친다. 계산대 안팎의 장소음, 근무복과 사복, 첫 만남과 분식집·산책로·밤 편의점 그림을 장면별로 대조했다.
+- 범위는 tools/daeun_ep4/의 한국어 사건, 게임 진입 장면, 분기 검증과 맥 제작 도구, tools/audit_scope.json, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록이다. 설정과 저장 위치는 제작 사본에서만 바꾼다.
+
+#### Codex 의견과 플레이 방법
+
+- 고쳐서 쓴다. 바로 뒤에 선 민준만 접힌 만 원짜리를 봤다. 다은이 직접 시재를 맞추고 목격자 이름을 물어보니, 편의점에서 며칠 본 사이에 두 사람이 이름을 알게 되는 이유가 생겼다. 지폐 끝자리 37은 목격자 칸에 쓸 때 처음 밝힌다.
+- 토요일에 말을 꺼낸 쪽은 라면 국물이 번진 수첩, 생수를 내민 쪽은 따지 않은 병으로 창가 장면을 시작한다. 물러서면 봄의 일요일 약속은 없다. 가을에 다은이 불러 세울 때는 일지에 서명했으면 이름으로, 아니면 참치 손님으로 부른다. 봉투는 두 경우 다 돌려준다. 전구를 갈아 준 경우에만 일요일을 다시 제안한다.
+- 다은의 일요일 낮 근무는 두 시간 대타로 정리했다. 야간 근무를 하는 사람이 왜 오후 네 시에 퇴근하고 밤 열 시에 다시 나오는지 알 수 있게 했다. 다은이 지갑에 손을 뻗는 지문은 그림에 나온 카디건 주머니로 맞췄다.
+- 앱은 17주 월요일부터 시작한다. 물러난 판은 36주에 다시 만난다. 설정에서 **다시 볼 장면 선택**을 누르면 이미 지난 갈림길로 돌아간다. 끝까지 읽으면 같은 목록에서 다른 답을 고를 수 있다. 그 장면 직전의 돈·관계·기억도 돌려놓는다. 앱을 종료하면 처음부터 다시 읽는다.
+- 기존 StoryMode와 GameState에 한국어 사건 아홉 개를 이 앱에서만 등록한다. 앱 이름은 GangnamDream-Daeun-2026.12.22.1.app이다. 저장 위치는 GangnamDream_DaeunEP4_KO로 분리했다. 일반판과 YearOneDemo의 일정표, 첫 만남, 회상, 번역 원장에는 손대지 않았다. 재현할 때 tools/daeun_ep4/package.py에 --godot, --output, --source를 지정한다.
+- 본편 편입 전에 한국어판 피드백을 반영하고 영어·일본어·중국어 간체·번체 원고가 필요하다. 번역 대상은 tools/daeun_ep4/episode_ko.json의 장면과 선택지, 결과, 조건별 대사, 시각·장소 문구다. 기존 첫 만남 네 장면과 겹치지 않게 연결하고, 첫날 통성명했다고 기억하는 회상과 취객이 왔던 밤, 2년 차 호감도 분기, 옛 저장을 함께 대조한다. 오백 원과 점심은 향후 회수 후보로 남겼다.
+
+#### 플레이판 검증
+
+- 9252ea3ec에서 만든 맥 앱을 다운로드 폴더에 두고 서명과 실행, 별도 사용자 폴더를 확인했다. 빌드 보관 도구가 옮긴 이전 버전은 없다.
+- 정적 검사로 384가지 이력을 전개했다. 288가지는 호감도가 12 이상이고 아직 아는 사이다. 72가지는 버스를 탔고 24가지는 봉투를 돌려받고 헤어진다. 2년 차 장면 자체는 이 앱에 연결하지 않았다.
+- 전달 앱의 게임 데이터로 일곱 번 시작하고 일곱 번 갈림길로 돌아갔다. 선택지 22개와 여섯 결과의 지출, 호감도, 날짜, 앞에서 고른 행동이 맞았다. 가을을 본 뒤 토요일부터 다시 고르면 가을의 기록이 사라진다. 설정에서 복귀하고 대화 기록을 열었다.
+- 1280×800 화면을 확인했다. 패드 입력을 재현해 방향키로 선택지를 옮기고 확인 버튼으로 진행·종료했다. 본편을 바꾸지 않고 첫 삽화의 매장 소리가 고시원에서 미리 들리지 않게 했다. 그림과 소리 전환은 실행 화면과 재생 상태로 확인했다. 사람의 완독 시간과 감상은 측정하지 않았다.
+
+### 2026-12-22 · 다은과 약속한 뒤
+
+- [x] 완료. 변경 파일: `content/meta/story_schedule.json`, `scenes/MainGame.gd`, `tools/StoryScheduleCheck.gd`, `docs/CODEX_QUEUE.md`, 이 문서, `docs/WORK_LOG.md`, `CLAUDE.md`. 일회성 이관.
+- 편의점 플레이판의 main 검사 51045871537 통과. 본편에서 86주 이후의 ‘당신과 강남’, 72주 이후의 ‘그 사람 소식’, 84주 이후의 ‘전송 버튼’을 이 순서로 옮겼다. 앞의 데이트와 아침, 뒤의 일상은 그대로 둔다. 기존 문장, 효과와 저장 값, 편의점 플레이판은 유지한다.
+- 89c5c243c에서 46,080가지 조건과 이관 전 저장 세 건의 여덟 답을 다섯 언어로 기록했다. 이관 뒤 같은 조건과 저장, 12경로의 240주와 기존 저장 146개를 비교한다. 장면과 선택이 달라지면 이 묶음만 되돌리고 원인을 남긴다.
+
+#### 이관 결과
+
+- 577502e84에서 일정표가 세 장면의 주차와 우선순위, 필요한 기록을 판단한다. 두 경로가 동시에 남은 옛 저장에서도 86주부터는 미래를 묻는 장면이 먼저다. 앞의 데이트와 아침 장면이 밀리지 않는 것도 확인했다. 직접 반환하는 서로 다른 `arc_` 장면은 73개에서 70개로 줄었다.
+- 46,080가지 조합에서 이관 전후의 주간 판정과 미리 보기, 예약과 상태 변화를 대조했다. 직장·투자·도박·창업·다은·지연·아버지 생존과 별세를 포함한 12판의 2,880주, 장면 2,834회, 선택 2,774회, 결과 2,714회가 일치했다. 엔딩, 마지막 자산과 최고 자산도 같았다. 11판에서 90~92주에 미래를 물었다. 지연 경로에서는 86주에 사진을 보고 87주에 문자를 지웠다.
+- 기존 저장 146개(기준 23개, 추가 120개, 본문 도중 3개)와 다은의 선택 직전 저장 3개를 복구했다. 다섯 언어에서 여덟 답과 결과를 대조했다. 별도로 90주에서 답 네 가지를 각각 골라 105주까지 진행했다. 기다려 달라고 한 판에서 92주에 포장마차에서 헤어지고 102주에 부산 소식이 왔다. 생각할 시간을 달라고 한 판에서는 92주에 길에서 마주쳤다. 네 갈래 모두 뒤의 열네 장면과 선택, 잔액과 관계가 같았다.
+- 영향 검사 118개 통과. 사본에서 이전 배포본의 Git 목록을 읽지 못한 한 건은 같은 커밋의 저장소 루트에서 다시 확인했다. 근거는 `build/schedule731/batch39-post`의 `after.log`, `complete.log`, `cross.log`, `extra.log`, `languages.log`, `follow.log`, `review/{impact,replica-fix}.log`에 있다.
+- 다음 이관은 원격 검사 통과 뒤 92주부터 열리는 두 장면이다. `arc_daeun_05_breaking`을 `arc_daeun_05_uncertain`보다 먼저 판정하고, 두 장면을 마지막 선택 뒤와 아버지 전화 앞에 둔다.
