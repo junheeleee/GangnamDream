@@ -1,10 +1,13 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 422,
-    "exposed_count": 578,
-    "root_ids_sha256": "d0e938a62cb6f8a1c1d776b7b00f9dc9a6984894c2f7389974790a4a819e9e4b",
-    "exposed_ids_sha256": "f8d79206c5967410a2a1539e3ca04a1ff8b1bcef3ca0688ed3bfd2af00e86eab"
+    "root_count": 421,
+    "exposed_count": 577,
+    "resume_only": [
+      "hyunsu_result_pass"
+    ],
+    "root_ids_sha256": "71d80d7dd98e3f2b57d7cb71c8275f710d8081d99f8c8b9b330c66b205a6abf7",
+    "exposed_ids_sha256": "f665e2a5576e379aa6f248294b0aa3138e4d7b803b07c56236bf2e5d71a56ae0"
   },
   "state_sensitive": {
     "amb_coin_00": [

@@ -3,7 +3,7 @@
 
 This audit deliberately does not claim that dormant catalog events are safe.
 It owns the smaller set that can currently enter play through a director root,
-the arc scheduler, or an explicit/deferred follow-up.
+the arc scheduler, an explicit/deferred follow-up, or a saved scene in progress.
 """
 
 from __future__ import annotations
@@ -32,10 +32,11 @@ VISUAL_PATH = ROOT / "assets" / "event_visual_contracts.json"
 AUDIO_PATH = ROOT / "assets" / "scene_audio_manifest.json"
 EVENT_EN_DIR = ROOT / "content" / "events_en"
 
-# The table also exposes the article's direct recovery path. It was
-# already reachable through the delayed follow-up to Sangchul's reckoning.
-EXPECTED_ROOT_COUNT = 422
-EXPECTED_EXPOSED_COUNT = 578
+# Continue checking the room, relationships and guards in old save scenes,
+# without counting them as entries the director can award today.
+RESUME_ONLY = frozenset({"hyunsu_result_pass"})
+EXPECTED_ROOT_COUNT = 421
+EXPECTED_EXPOSED_COUNT = 577
 ALLOWED_DOMAINS = {
     "employment",
     "housing",
@@ -399,8 +400,11 @@ def build_contract(
     events_en: dict[str, dict[str, Any]],
     existing: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    roots, exposed = exposed_event_reachability(events, director)
+    roots, live = exposed_event_reachability(events, director)
     by_id = {str(event["id"]): event for event in events}
+    if not RESUME_ONLY <= by_id.keys() or RESUME_ONLY & live:
+        raise ValueError("saved scenes must remain registered and outside the weekly schedule")
+    exposed = live | RESUME_ONLY
     scheduler_ids = scheduled_arc_ids(events)
     parents = graph_parents(exposed, by_id)
     rules = story_rules.get("events", {})
@@ -457,9 +461,10 @@ def build_contract(
         "schema_version": 1,
         "scope": {
             "root_count": len(roots),
-            "exposed_count": len(exposed),
+            "exposed_count": len(live),
+            "resume_only": sorted(RESUME_ONLY),
             "root_ids_sha256": id_hash(roots),
-            "exposed_ids_sha256": id_hash(exposed),
+            "exposed_ids_sha256": id_hash(live),
         },
         "state_sensitive": sensitive,
         "reviewed_neutral": neutral,
@@ -480,7 +485,10 @@ def validate_contract(
 ) -> list[str]:
     errors: list[str] = []
     by_id = {str(event["id"]): event for event in events}
-    roots, exposed = exposed_event_reachability(events, director)
+    roots, live = exposed_event_reachability(events, director)
+    if not RESUME_ONLY <= by_id.keys() or RESUME_ONLY & live:
+        errors.append("saved scenes must remain registered and outside the weekly schedule")
+    exposed = live | (RESUME_ONLY & by_id.keys())
     scheduler_ids = scheduled_arc_ids(events)
     parents = graph_parents(exposed, by_id)
     rules = story_rules.get("events", {})
@@ -494,15 +502,16 @@ def validate_contract(
         scope = {}
     if len(roots) != EXPECTED_ROOT_COUNT:
         errors.append(f"runtime roots drifted: {len(roots)} != {EXPECTED_ROOT_COUNT}")
-    if len(exposed) != EXPECTED_EXPOSED_COUNT:
+    if len(live) != EXPECTED_EXPOSED_COUNT:
         errors.append(
-            f"runtime exposed closure drifted: {len(exposed)} != {EXPECTED_EXPOSED_COUNT}"
+            f"runtime exposed closure drifted: {len(live)} != {EXPECTED_EXPOSED_COUNT}"
         )
     expected_scope = {
+        "resume_only": sorted(RESUME_ONLY),
         "root_count": len(roots),
-        "exposed_count": len(exposed),
+        "exposed_count": len(live),
         "root_ids_sha256": id_hash(roots),
-        "exposed_ids_sha256": id_hash(exposed),
+        "exposed_ids_sha256": id_hash(live),
     }
     for key, value in expected_scope.items():
         if scope.get(key) != value:
@@ -763,7 +772,7 @@ def main() -> int:
         "EXPOSED_STATE_CONSISTENCY_AUDIT_OK "
         f"roots={contract['scope']['root_count']} "
         f"exposed={contract['scope']['exposed_count']} "
-        f"sensitive={len(sensitive)} neutral={len(neutral)} "
+        f"resume_only={len(RESUME_ONLY)} sensitive={len(sensitive)} neutral={len(neutral)} "
         + " ".join(f"{domain}={count}" for domain, count in domain_counts.items())
     )
     return 0
