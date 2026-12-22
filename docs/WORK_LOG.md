@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+- Codex가 원고와 설계안 67건을 판단했다(쓴다 10, 고쳐서 쓴다 49, 안 쓴다 8). 첫 시험 대상인 [다은의 편의점 원고](queue_backlog/CLAUDE-Y1-EP4-DAEUN-DRAFT-2026-12-22.md)를 그 의견대로 고쳤다. 생수 줄에서 직접 보고, 돈은 다은이 혼자 세고, 사고 일지에 이름을 적는다.
 - 12-22의 원고와 설계안은 모두 제안으로 낮추고 판단을 Codex에게 넘겼다(사용자 결정). 사용자가 직접 말한 방향만 [검토 요청서](queue_backlog/CLAUDE-DRAFT-REVIEW-REQUEST-2026-12-22.md)에 따로 모았다.
 - 5년 차를 [하진](queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md)과 조 이사가 끌고 가도록 다시 짜고 새 사건 [「집주인」](queue_backlog/CLAUDE-Y5-EP3-OWNER-DRAFT-2026-12-22.md)을 썼다(사용자 승인).
 - 투자·도박·나들이가 주요 인물과 목표에 거의 안 닿는 것을 확인하고 [잇는 설계](queue_backlog/CLAUDE-PLAY-INTO-STORY-2026-12-22.md)와 [새 장면 둘](queue_backlog/CLAUDE-PLAY-SCENES-DRAFT-2026-12-22.md)을 썼다. 도박은 곁길로 두고 [숨은 목표 「판에서만 30억」](queue_backlog/CLAUDE-SIDE-GOALS-DRAFT-2026-12-22.md)과 전용 결말을 썼다(사용자 방향). 투자도 필수에서 빼고 [세 층 설계](queue_backlog/CLAUDE-DEPTH-LAYERS-DRAFT-2026-12-22.md)와 결말 「종가」를 썼다. 이름을 빌리지 않고도 아주 드물게 30억에 닿도록 835의 상한 가정을 풀었다(사용자 결정).
