@@ -161,10 +161,12 @@
 | 2-1 같은 내무반 | W50~W56 | 포장마차에서 시작한 하룻밤이 첫차까지 간다. 플레이어가 재혁을 좋아하게 되는 것이 목적이다. 돈 이야기는 없다 | `arc_jaehyuk_01_reunion`, `arc_y1_jaehyuk_photo_reply`, `arc_jaehyuk_01b_real_face` |
 | 2-2 20분 | W60~W68 | 빗길의 접촉 사고. 수리비에서 남은 삼만 칠천 원을 돌려주러 가면 20분이 생긴다. 그 20분이 길어지는 저녁([원고](CLAUDE-Y2-EP2-JIYEON-DRAFT-2026-12-22.md)) | `arc_jiyeon_01_crash`, `arc_jiyeon_02_store`, `arc_y1_jiyeon_second_crossing`, `_relationship_reentry`, `_last_table` |
 | 2-3 정선 | W74~W78 | 상철이 데려간 산속의 이틀. 잃고도 웃는 오 사장을 만나고, 그를 처음 데려온 사람이 상철이라는 말을 듣는다([원고](CLAUDE-Y2-EP3-JEONGSEON-DRAFT-2026-12-22.md)). `[신규]` | `arc_sangchul_casino_*`, `casino_chip_exchange` |
-| 2-4 갈림길 | W84~W87 | 다은이 근무표와 고향 마트 전화번호를 나란히 놓는다. 붙잡으면 둘이 지킬 약속 세 개에 이름을 쓴다. 보내면 1년 넘게 안 받던 오백 원을 받는다([원고](CLAUDE-Y2-EP4-DAEUN-DRAFT-2026-12-22.md)) | `arc_daeun_03_fork`, `_hold_receipt`, `arc_daeun_03b_date`, `arc_daeun_04_morning` |
+| 2-4 갈림길 | W81~W83 | 다은이 근무표와 고향 마트 전화번호를 나란히 놓는다. 붙잡으면 둘이 지킬 약속 세 개에 이름을 쓴다. 보내면 1년 넘게 안 받던 오백 원을 받는다([원고](CLAUDE-Y2-EP4-DAEUN-DRAFT-2026-12-22.md)) | `arc_daeun_03_fork`, `_hold_receipt`, `arc_daeun_03b_date`, `arc_daeun_04_morning` |
+| 2-4½ 손님 | W85~W88 | **다은과 연인이 아닌 판만.** 지연이 중개사 시험을 몰래 준비한다. 언덕 동네, 오천 원짜리 슬리퍼, 빈 국수 그릇 둘. 시험 날 지연이 처음으로 사람을 고른다([원고](CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md)). `[신규]` | `arc_jiyeon_03_offer`, `arc_jiyeon_03b_lunch`, `arc_jiyeon_real_reason`, `arc_y2_jiyeon_chosen_door`, `arc_jiyeon_first_kiss*` |
 | 2-5 문손잡이 | W89~W96 | **정점.** 부모가 서울에 온 저녁, 방을 보여 줄지 숨길지. 부모는 이미 그 문 앞에 섰다가 반찬만 걸어 두고 갔다. 나흘 뒤 전화가 오고, 민준이 병실 문 앞에 똑같이 선다([원고](CLAUDE-Y2-EP5-DOORKNOB-DRAFT-2026-12-22.md)) | `arc_34_parents_visit`, `arc_father_03_hospital`, `arc_y2_hospital_door`, `arc_father_04_visit` |
 
-- 다은과 이어지지 않은 판의 2-4는 상철의 문 갈래(`arc_y2_sangchul_*`, `arc_y2_open_door_cost`)가 맡는다.
+- **연인은 한 사람만, 또는 아무도(사용자 결정).** 2-4에서 다은을 먼저 정하고, 다은과 연인이 아닌 판에서만 2-4½가 열린다. 규칙과 두 사람의 다섯 해는 [두 사람의 다섯 해](CLAUDE-LOVE-LINES-2026-12-22.md)가 소유한다.
+- 다은을 만나지 않은 판의 2-4는 상철의 문 갈래(`arc_y2_sangchul_*`, `arc_y2_open_door_cost`)가 맡는다.
 
 ### 3년 차 「같은 손」: 진실을 안 뒤, 무엇으로 갚게 할 것인가
 
@@ -177,7 +179,8 @@
 | 3-3 임가 | W124~W132 | **정점.** 재혁의 보증인 칸을 본 밤, 아버지가 이름을 말한다. 보증서 여백의 숫자 7이 명함의 7과 같다. 민준은 상철에게 받은 것을 적어 온 수첩 뒷장을 펴고 원금을 묻는다([원고](CLAUDE-Y3-EP3-IMGA-DRAFT-2026-12-22.md)) | `arc_father_06_confession`, `arc_sangchul_deduction_*`, `arc_sangchul_card_at_confrontation`, `_confrontation`, `_reckoning`/`_buried_silence`/`_stairwell` |
 | 3-4 값 | W134~W140 | 고른 답마다 되묻는 사람이 한 명씩 온다. 창원 동네 목욕탕에서 등을 밀며 아버지에게 어디까지 말할지 정한다. 마지막 밤 민준의 오른손에서 젓가락이 떨어진다([원고](CLAUDE-Y3-EP4-PRICE-DRAFT-2026-12-22.md)) | `arc_y3_cost_after_*`, `arc_y3_cost_of_knowing`, `arc_y3_truth_heard_by_father` |
 
-- 사랑의 줄기는 사건 사이의 숨으로 쓴다. 다은의 그 밤(`arc_daeun_first_night*`)은 3-2 뒤, 어머니의 밥상(`arc_daeun_hometown_*`)은 3-3 앞에 둔다. 거짓과 진심이 번갈아 온다.
+- **연인의 사건 한 자리를 새로 비운다(W109~W112).** 다은은 어머니의 밥상과 그 밤, 지연은 부산으로 가는 날이다. 원고는 다음 차례다.
+- (앞의 안) 사랑의 줄기는 사건 사이의 숨으로 쓴다. 다은의 그 밤(`arc_daeun_first_night*`)은 3-2 뒤, 어머니의 밥상(`arc_daeun_hometown_*`)은 3-3 앞에 둔다. 거짓과 진심이 번갈아 온다.
 - 아버지의 고백(W112)을 재혁의 부탁(W123) 뒤로 옮긴다. 지금은 재혁 사건 한가운데에 끼어 둘 다 약해진다.
 
 ### 4년 차 「청구서」: 누가 대신 지불했는가
