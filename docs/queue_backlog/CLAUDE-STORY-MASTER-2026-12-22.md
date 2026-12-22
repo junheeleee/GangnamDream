@@ -161,7 +161,7 @@
 | 2-2 20분 | W60~W68 | 빗길의 접촉 사고. 수리비에서 남은 삼만 칠천 원을 돌려주러 가면 20분이 생긴다. 그 20분이 길어지는 저녁([원고](CLAUDE-Y2-EP2-JIYEON-DRAFT-2026-12-22.md)) | `arc_jiyeon_01_crash`, `arc_jiyeon_02_store`, `arc_y1_jiyeon_second_crossing`, `_relationship_reentry`, `_last_table` |
 | 2-3 정선 | W74~W78 | 상철이 데려간 산속의 이틀. 잃고도 웃는 오 사장을 만나고, 그를 처음 데려온 사람이 상철이라는 말을 듣는다([원고](CLAUDE-Y2-EP3-JEONGSEON-DRAFT-2026-12-22.md)). `[신규]` | `arc_sangchul_casino_*`, `casino_chip_exchange` |
 | 2-4 갈림길 | W84~W87 | 다은이 근무표와 고향 마트 전화번호를 나란히 놓는다. 붙잡으면 둘이 지킬 약속 세 개에 이름을 쓴다. 보내면 1년 넘게 안 받던 오백 원을 받는다([원고](CLAUDE-Y2-EP4-DAEUN-DRAFT-2026-12-22.md)) | `arc_daeun_03_fork`, `_hold_receipt`, `arc_daeun_03b_date`, `arc_daeun_04_morning` |
-| 2-5 문손잡이 | W89~W96 | **정점.** 부모가 서울에 온 저녁, 방을 보여 줄지 숨길지. 나흘 뒤 응급실 전화. 그리고 병실 문 앞의 일 초 | `arc_34_parents_visit`, `arc_father_03_hospital`, `arc_y2_hospital_door`, `arc_father_04_visit` |
+| 2-5 문손잡이 | W89~W96 | **정점.** 부모가 서울에 온 저녁, 방을 보여 줄지 숨길지. 부모는 이미 그 문 앞에 섰다가 반찬만 걸어 두고 갔다. 나흘 뒤 전화가 오고, 민준이 병실 문 앞에 똑같이 선다([원고](CLAUDE-Y2-EP5-DOORKNOB-DRAFT-2026-12-22.md)) | `arc_34_parents_visit`, `arc_father_03_hospital`, `arc_y2_hospital_door`, `arc_father_04_visit` |
 
 - 다은과 이어지지 않은 판의 2-4는 상철의 문 갈래(`arc_y2_sangchul_*`, `arc_y2_open_door_cost`)가 맡는다.
 
