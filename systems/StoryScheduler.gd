@@ -6,6 +6,7 @@ extends RefCounted
 const TABLE := preload("res://content/meta/story_schedule.json")
 const V2 := preload("res://systems/DemoCoreLoopV2.gd")
 const HANBIT := preload("res://systems/HanbitRecruitment.gd")
+const VISITS := preload("res://systems/StoryVisits.gd")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const FILM := preload("res://systems/YearOneFilm.gd")
 const GAMBLE := preload("res://systems/GambleBranchBeats.gd")
@@ -231,6 +232,8 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	if conditions.has("tendency") and GameState.tendency_realized != conditions.tendency:
 		return false
+	if conditions.get("unless_daeun_ended", false) and VISITS.daeun_ended():
+		return false
 	if conditions.has("any_of"):
 		var matched := false
 		for branch: Dictionary in conditions.any_of:
@@ -300,7 +303,10 @@ static func _meeting_due(conditions: Dictionary, week: int) -> bool:
 
 
 static func _relationship_matches(relation: Dictionary) -> bool:
-	# Generic relationship tests must not create people in preview.
+	# Only explicit legacy reads initialize a missing person. They run as the
+	# last alternative, after flags that used to short-circuit the getter.
+	if relation.get("read_stage", false):
+		return GameState.get_cast_stage(relation.person) in relation.stages
 	# The shop reads here, after its prerequisites. The presale reads earlier.
 	var shop: bool = relation.get("shop_invitation", false)
 	var person: Dictionary = GameState.cast.get(relation.person, {})

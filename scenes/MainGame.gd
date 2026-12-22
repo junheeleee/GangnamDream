@@ -9418,26 +9418,6 @@ func _next_arc_id(
 	if not returning.is_empty():
 		return returning
 
-	# 한지연 Y4 서울 방문 — 다은 연인 경로면 갈등 버전, 아니면 일반 버전
-	if t >= 165 and t <= 192 \
-			and f.get("arc_jiyeon_year4_call_seen", false) \
-			and not f.get("arc_jiyeon_year4_seoul_seen", false):
-		if not VISITS.daeun_ended() and (f.get("daeun_together_path", false) \
-				or f.get("daeun_close_bond", false) \
-				or GameState.get_cast_stage("daeun") in ["lover", "together"]):
-			return "arc_jiyeon_year4_seoul_daeun"
-		elif f.get("jiyeon_year4_wants_more", false) \
-				or GameState.get_cast_stage("jiyeon") in ["honest_together", "close", "lover", "respected", "trust"]:
-			return "arc_jiyeon_year4_seoul"
-	# 한지연 Y5 — 관계에 따라 분기 (귀환 vs 부산 소식)
-	if t >= 193 \
-			and f.get("arc_jiyeon_year4_call_seen", false) \
-			and not f.get("arc_jiyeon_year5_return_seen", false) \
-			and not f.get("arc_jiyeon_year5_news_seen", false):
-		if f.get("jiyeon_lovers_acknowledged", false):
-			return "arc_jiyeon_year5_return"
-		else:
-			return "arc_jiyeon_year5_news"
 	# 김다은 Year 3 — 함께 2주년 (함께 궤적)
 	if t >= 100 and not VISITS.daeun_ended() and (f.get("daeun_close_bond", false) or f.get("daeun_together_path", false)) \
 			and not f.get("arc_daeun_year3_together_seen", false):

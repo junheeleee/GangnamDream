@@ -754,16 +754,10 @@ def relationship_ready(S, step, bereaved):
                for event, gap in DAEUN_GAPS[step].items())
 
 
-def gd_flag_list(path, key):
-    with open(path, encoding="utf-8") as stream:
-        body = stream.read().split("const " + key + " := [", 1)[1].split("]", 1)[0]
-        return set(re.findall(r'"([a-z0-9_]+)"', body))
-
-
 class VisitFacts:
     """Live evidence in the two modeled traces. Real save migration runs in Godot."""
-    daeun_exits = gd_flag_list("autoloads/GameState.gd", "DAEUN_CHOICE_SEPARATION_FLAGS") | gd_flag_list("systems/StoryVisits.gd", "DA_END")
-    jiyeon_exits = gd_flag_list("systems/StoryVisits.gd", "J_END")
+    daeun_exits = story_schedule.DAEUN_EXITS
+    jiyeon_exits = story_schedule.gd_flag_list("systems/StoryVisits.gd", "J_END")
 
     def __init__(self, state):
         self.state = state

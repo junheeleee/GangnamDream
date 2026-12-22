@@ -115,6 +115,10 @@ def scheduled_sections():
                     label += " · 지연이 독립을 준비하는 이유를 들은 뒤"
                 if "arc_y3_jiyeon_departure_seen" in prerequisites:
                     label += " · 지연이 부산으로 떠난 뒤"
+                if "arc_jiyeon_year4_call_seen" in prerequisites:
+                    label += " · 부산에서 온 전화를 받은 뒤"
+                    if row["when"].get("unless_daeun_ended"):
+                        label += " · 다은과 연애 중이면 우선"
             if row["when"].get("unless_deferred") or row["when"].get("unless_deferred_event") == row["id"]:
                 label += " · 예약된 장면 우선"
             if slot == "hyunsu_recovery":
@@ -184,6 +188,8 @@ def scheduled_sections():
                     detail = " · 아버지 별세" if passed else " · 아버지 생존"
                 if "warned_about_jiyeon" in row.get("prefer", {}).get("all", []):
                     detail = " · 사전 경고 있음" if target == row["id"] else " · 사전 경고 없음"
+                if "jiyeon_lovers_acknowledged" in row.get("prefer", {}).get("all", []):
+                    detail = " · 서로 마음을 확인함" if target == row["id"] else " · 서로 마음을 확인하지 못함"
                 windows.setdefault(target, []).append((first, label + detail))
     characters = {
         "arc_sangchul_year3": ("신문 기사", "sangchul"),
@@ -192,6 +198,10 @@ def scheduled_sections():
         "arc_jiyeon_real_reason": ("아버지 회사가 아닌 것", "jiyeon"),
         "arc_y3_jiyeon_departure": ("각자의 방향", "jiyeon"),
         "arc_jiyeon_year4_call": ("부산에서 온 전화", "jiyeon"),
+        "arc_jiyeon_year4_seoul_daeun": ("서울에 잠깐 (두 마음)", "jiyeon"),
+        "arc_jiyeon_year4_seoul": ("서울에 잠깐", "jiyeon"),
+        "arc_jiyeon_year5_return": ("서울로", "jiyeon"),
+        "arc_jiyeon_year5_news": ("부산의 소식", "jiyeon"),
         "arc_jiyeon_truth_warned": ("지연 진실(경고): 미리 알았던 것들", "jiyeon"),
         "arc_jiyeon_truth_moment": ("지연 진실: 그때 말 못 한 것들", "jiyeon"),
         "arc_jiyeon_05_epilogue": ("지연 에필로그", "jiyeon"),

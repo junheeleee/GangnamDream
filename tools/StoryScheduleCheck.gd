@@ -56,6 +56,7 @@ func _ready() -> void:
 	_check_final_half()
 	_check_third_year_returns()
 	_check_first_and_busan_calls()
+	_check_jiyeon_seoul()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1687,6 +1688,63 @@ func _check_first_and_busan_calls() -> void:
 	_expect(SCHEDULE.pick(SLOT, 145, flags, living), BUSAN, "first call already made")
 	flags.arc_jiyeon_year4_call_seen = true
 	_expect(SCHEDULE.pick(SLOT, 145, flags, living), "", "neither call repeats")
+
+
+func _check_jiyeon_seoul() -> void:
+	const SLOT := "third_year_returns"
+	const VISIT := "arc_jiyeon_year4_seoul"
+	const TWO := "arc_jiyeon_year4_seoul_daeun"
+	const RETURNING := "arc_jiyeon_year5_return"
+	const NEWS := "arc_jiyeon_year5_news"
+	var prior_cast := GameState.cast
+	var prior_flags := GameState.flags
+	var flags := {"arc_jiyeon_year4_call_seen": true}
+	GameState.flags = flags
+	GameState.cast = {}
+	_expect(SCHEDULE.pick(SLOT, 164, flags), "", "visit not yet open")
+	flags.arc_jiyeon_epilogue_seen = true
+	_expect(SCHEDULE.pick(SLOT, 165, flags), "arc_jiyeon_year3", "earlier call wins")
+	flags.arc_jiyeon_year3_seen = true
+	flags.daeun_close_bond = true
+	flags.jiyeon_year4_wants_more = true
+	_expect(SCHEDULE.pick(SLOT, 165, flags), TWO, "Daeun before Jiyeon")
+	flags.arc_jiyeon_year4_seoul_seen = true
+	_expect(SCHEDULE.pick(SLOT, 192, flags), "", "both visits share a receipt")
+	flags.erase("arc_jiyeon_year4_seoul_seen")
+	if not GameState.cast.is_empty():
+		errors.append("a prior receipt or an explicit choice must skip the stage read")
+	flags.erase("daeun_close_bond")
+	_expect(SCHEDULE.pick(SLOT, 192, flags), VISIT, "visit on the last possible week")
+	if not GameState.cast.has("daeun") or GameState.cast.has("jiyeon"):
+		errors.append("only Daeun needs a legacy stage read when Jiyeon was invited")
+	flags.erase("jiyeon_year4_wants_more")
+	_expect(SCHEDULE.pick(SLOT, 165, flags), "", "neither path is open yet")
+	if not GameState.cast.has("jiyeon"):
+		errors.append("unresolved legacy visit should consult Jiyeon's stage")
+	GameState.cast.daeun.stage = "together"
+	GameState.cast.jiyeon.stage = "trust"
+	_expect(SCHEDULE.pick(SLOT, 165, flags), TWO, "partner from an old save")
+	flags.daeun_together_path = true
+	for separation in GameState.DAEUN_CHOICE_SEPARATION_FLAGS + preload("res://systems/StoryVisits.gd").DA_END:
+		flags[separation] = true
+		_expect(SCHEDULE.pick(SLOT, 165, flags), VISIT, "stale partner after %s" % separation)
+		flags.erase(separation)
+	GameState.cast = {}
+	flags.erase("arc_jiyeon_year4_call_seen")
+	_expect(SCHEDULE.pick(SLOT, 165, flags), "", "no visit before the call")
+	_expect(SCHEDULE.pick(SLOT, 193, flags), "", "no news before the call")
+	flags.arc_jiyeon_year4_call_seen = true
+	_expect(SCHEDULE.pick(SLOT, 193, flags), NEWS, "news without a visit")
+	flags.jiyeon_lovers_acknowledged = true
+	_expect(SCHEDULE.pick(SLOT, 240, flags), RETURNING, "return in a late save")
+	for receipt in ["arc_jiyeon_year5_return_seen", "arc_jiyeon_year5_news_seen"]:
+		flags[receipt] = true
+		_expect(SCHEDULE.pick(SLOT, 194, flags), "", "do not repeat " + receipt)
+		flags.erase(receipt)
+	if not GameState.cast.is_empty():
+		errors.append("a skipped or expired visit must not create a cast record")
+	GameState.cast = prior_cast
+	GameState.flags = prior_flags
 
 
 func _check_jaehyuk_approach() -> void:
