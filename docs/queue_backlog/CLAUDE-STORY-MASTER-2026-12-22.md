@@ -171,8 +171,8 @@
 
 | 사건 | 구간 | 줄거리 | 모으는 원고 |
 |---|---|---|---|
-| 3-1 이번 주까지만 | W100~W108 | 호텔 라운지의 제안, 보낸 돈을 기다리는 밤들, 현수의 늦은 연락 | `arc_jaehyuk_03_pitch`, `arc_jaehyuk_wait`, `arc_jaehyuk_hyunsu_warning` |
-| 3-2 연락 두절 | W114~W120 | 믿은 판은 사라진 재혁을, 의심한 판은 마주 앉은 재혁을 겪는다. 석방된 재혁이 보증을 부탁하고, 민준은 아버지의 그날과 같은 칸을 본다 | `arc_jaehyuk_04a_*`/`04b_counter`, `arc_jaehyuk_photo_in_dark`, `arc_jaehyuk_mirror_*` |
+| 3-1 이번 주까지만 | W100~W108 | 재혁 어머니의 설날 밥상, 욕을 한 번도 안 하는 재혁의 제안, 한 번 들어온 삼십만 원, 현수가 들고 온 표([원고](CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md)) | `arc_jaehyuk_03_pitch`, `arc_jaehyuk_wait`, `arc_jaehyuk_hyunsu_warning` |
+| 3-2 삽 | W114~W120 | 사라진 재혁을 2년 차 첫 밤의 농담으로 찾아낸다. 옛 부대 뒷산에서 재혁의 수첩을 어떻게 할지 정한다. 한 달 뒤 보증인 칸을 본 민준이 아버지에게 전화한다([원고](CLAUDE-Y3-EP2-SHOVEL-DRAFT-2026-12-22.md)) | `arc_jaehyuk_04a_*`/`04b_counter`, `arc_jaehyuk_photo_in_dark`, `arc_jaehyuk_mirror_*` |
 | 3-3 임가 | W124~W132 | **정점.** 재혁의 부탁을 겪은 뒤에야 아버지가 이름을 말한다. 민준은 기록을 맞춰 보고 명함을 쥔 채 카페에 앉는다 | `arc_father_06_confession`, `arc_sangchul_deduction_*`, `arc_sangchul_card_at_confrontation`, `_confrontation`, `_reckoning`/`_buried_silence`/`_stairwell` |
 | 3-4 값 | W134~W140 | 고른 답의 대가가 한 달 뒤 온다. 아버지에게 어디까지 말할지 정한다 | `arc_y3_cost_after_*`, `arc_y3_cost_of_knowing`, `arc_y3_truth_heard_by_father` |
 
