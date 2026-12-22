@@ -44,7 +44,7 @@
 | 다은 | 값이 없는 작은 호의 | 갚으려 들수록 멀어진다 |
 | 상철 | 이유를 말하지 않는 큰 호의 | 받은 뒤에야 누구의 빚이었는지 안다 |
 | 재혁 | 먼저 베푼 다음 돌려 달라는 우정 | 갚으려는 마음이 약점이 된다 |
-| 지연 | 돈으로 끝내려는 보상 | 받으면 끝나고, 거절하면 이어진다 |
+| 지연 | 돈으로 끝내려는 보상 | 남은 돈을 돌려주러 가면 이어지고, 갖고 있으면 끝난다 |
 | 아버지 | 말하지 못한 미안함 | 갚아도 끝나지 않는 것이 있다는 걸 안다 |
 
 5년의 변화는 하나다. **빚을 갚는 사람에서, 누구의 이름을 빌리고 무엇을 책임질지 스스로 정하는 사람으로.** 선악 점수가 아니며 화면에 설명하지 않는다. 플레이어의 선택은 이 성격을 지울지, 이용할지, 넘어설지를 가른다.
@@ -120,7 +120,7 @@
 | 사건 | 구간 | 줄거리 | 모으는 원고 |
 |---|---|---|---|
 | 2-1 같은 내무반 | W50~W56 | 포장마차에서 시작한 하룻밤이 첫차까지 간다. 플레이어가 재혁을 좋아하게 되는 것이 목적이다. 돈 이야기는 없다 | `arc_jaehyuk_01_reunion`, `arc_y1_jaehyuk_photo_reply`, `arc_jaehyuk_01b_real_face` |
-| 2-2 20분 | W60~W68 | 빗길의 접촉 사고. 보상을 받으면 끝나고, 거절하면 20분이 생긴다. 그 20분이 길어지는 저녁 | `arc_jiyeon_01_crash`, `arc_jiyeon_02_store`, `arc_y1_jiyeon_second_crossing`, `_relationship_reentry`, `_last_table` |
+| 2-2 20분 | W60~W68 | 빗길의 접촉 사고. 수리비에서 남은 삼만 칠천 원을 돌려주러 가면 20분이 생긴다. 그 20분이 길어지는 저녁([원고](CLAUDE-Y2-EP2-JIYEON-DRAFT-2026-12-22.md)) | `arc_jiyeon_01_crash`, `arc_jiyeon_02_store`, `arc_y1_jiyeon_second_crossing`, `_relationship_reentry`, `_last_table` |
 | 2-3 정선 | W74~W78 | 상철이 데려간 산속의 이틀. 누가 잃고도 웃는지 본다. 돌아오는 길에 재혁에게서 이력서를 보내 보라는 문자가 온다 `[신규]` | `arc_sangchul_casino_*`, `casino_chip_exchange`, `arc_jaehyuk_02b_favor` |
 | 2-4 갈림길 | W84~W87 | 다은이 근무표와 부산 가게 전화번호를 나란히 놓는다. 붙잡으면 무엇을 함께 질지도 정해야 한다 | `arc_daeun_03_fork`, `_hold_receipt`, `arc_daeun_03b_date`, `arc_daeun_04_morning` |
 | 2-5 문손잡이 | W89~W96 | **정점.** 부모가 서울에 온 저녁, 방을 보여 줄지 숨길지. 나흘 뒤 응급실 전화. 그리고 병실 문 앞의 일 초 | `arc_34_parents_visit`, `arc_father_03_hospital`, `arc_y2_hospital_door`, `arc_father_04_visit` |
