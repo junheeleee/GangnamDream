@@ -57,7 +57,7 @@ class CopyTests(unittest.TestCase):
             self.raw.replace(b"[h2]", b"[bad]", 1),
             self.raw.replace(b"[/h2]", b"[/i]", 1),
             self.raw.replace(self.en_short, "한글".encode(), 1),
-            self.raw.replace(b"Japanese and Chinese (Simplified/Traditional) use AI-assisted translation.", b"", 1),
+            self.raw.replace(b"English, Japanese and Chinese (Simplified/Traditional) use AI-assisted translation.", b"", 1),
         ]
         for raw in mutations:
             with self.subTest(raw=copy.sha(raw)):

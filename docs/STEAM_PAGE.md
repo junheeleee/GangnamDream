@@ -513,11 +513,11 @@ Generative AI tools assisted with early production of some 2D art, writing, Engl
 
 | 언어 | 고지 문안 |
 |---|---|
-| 한국어 | 일본어·중국어(간체·번체)는 AI 보조 번역을 사용합니다. |
-| English | Japanese and Chinese (Simplified/Traditional) use AI-assisted translation. |
-| 日本語 | 日本語・中国語（簡体字・繁体字）は、AIの支援を受けて翻訳されています。 |
-| 简体中文 | 日语和中文（简体、繁体）采用 AI 辅助翻译。 |
-| 繁體中文 | 日文及中文（簡體、繁體）使用 AI 輔助翻譯。 |
+| 한국어 | 영어·일본어·중국어(간체·번체)는 AI 보조 번역을 사용합니다. |
+| English | English, Japanese and Chinese (Simplified/Traditional) use AI-assisted translation. |
+| 日本語 | 英語・日本語・中国語（簡体字・繁体字）は、AIの支援を受けて翻訳されています。 |
+| 简体中文 | 英语、日语和中文（简体、繁体）采用 AI 辅助翻译。 |
+| 繁體中文 | 英文、日文及中文（簡體、繁體）使用 AI 輔助翻譯。 |
 
 상점 게시는 별도 작업이다. 이 표의 작성만으로 외부
 Steam 게시, 원어민 GO나 5언어 출시 완료를 주장하지 않는다.
