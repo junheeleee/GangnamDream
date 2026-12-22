@@ -1534,3 +1534,9 @@
 - d30767c6b에서 영향 검사 94개와 별도 등장인물 검사 통과. 12판 2,880주 장면 2,834건의 순서와 선택, 결말이 일치했고 이전 저장 23개를 복구했다. 변경 전 여섯 시점의 저장에서 선택지 15개를 5언어로 다시 눌러 75건의 게임 상태가 같았다. 자동 완주에서는 문을 두드린 판 11개, 돌아선 판 1개였다. 돌아선 뒤 그날의 기억부터 꺼낸 조합은 자동 완주에 없었다.
 - 일본어에서 이름을 바꿔도 민준으로 부르는 기존 대사 네 곳을 이 편의 안부·취직 소식·약속·재회 범위에서 다듬었다. 일본어 응답 15건과 사용자 이름을 바꾼 아홉 장면을 따로 확인했다. 문 앞 양쪽 답과 재회 메시지 두 종류를 교차한 20건은 장면별 별도 검사다. 다섯 언어 모두 답안지를 비운 이유가 한 번씩 나왔다. 등급 후보 수와 사건 목록은 9개 항목 모두 유지했다.
 - 근거는 로컬 build/schedule731/exam42의 impact.log, presence.log, order.log, coverage.log, verified.log, custom.log, jp-replay.log, fork.log와 final-sanity.log다. 다음 사건은 원격 검사 후에 진행한다. 다은 편의점은 별도 맥 앱 체험이 끝났다는 사용자 확인 전까지 본편에서 보류한다.
+
+### 12월 23일 · 현수의 방과 전화
+
+[~] 착수. CI 51154441504에서 실패한 수동 저장과 장면 배경 검사를 각각 재현했다. 불합격 직후 돌아간 방과 세면대, 마지막 통화에서 대사가 끝나는 시점과 자판 소리를 원고에 맞춘다. 다섯 언어에서 결과 페이지, 저장 후 재개, 재생 횟수와 다음 장면 전환을 확인한다. 다음 사건과 일정표는 건드리지 않는다.
+
+만지는 파일은 scenes/StoryMode.gd, 5언어 arc_midgame.json, assets/scene_audio_manifest.json, tools/{scene_audio_contract_check.py,ManualSaveCheck.gd,StoryBackgroundContextCheck.gd,audit_scope.json}, 변경분에 해당하는 번역·등급·분량 원장과 보고서, CLAUDE.md, docs/{CODEX_QUEUE.md,WORK_LOG.md}, 이 기록이다.
