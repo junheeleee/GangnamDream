@@ -272,7 +272,31 @@
 
 “다 늙었네.” 아버지가 말했다.
 
-의사는 나았다는 말을 하지 않았다. 다음 검사 날짜를 말했다. 그걸 수첩에 적었다. 달력에도 적었다. 그 칸 위에는 아무것도 안 쓰기로 했다.
+의사는 나았다는 말을 하지 않았다. 다음 검사 날짜를 말했다. 그러고는 간호사가 종이 한 장을 내밀었다.
+
+“보호자 연락처를 다시 받을게요. 밤에 전화드릴 분이요.”
+
+어머니가 볼펜을 받으려고 했다. {name}이 달력을 꺼냈다. 다음 검사는 낮 두 시였다. 그날 칸에는 벌써 다른 약속이 있었다. 둘 다 할 수는 없을 것 같았다.
+
+**결정 1. 보호자 칸에 자기 이름을 쓴다. “밤에는 저한테 하세요.”**
+
+번호를 적고 약 이름을 하나씩 되읽었다. 저녁 약에서 간호사가 시각을 하나 고쳐 줬다. 아버지가 침대에서 말했다.
+
+“밤에 와 니가 받노. 니는 잠도 안 자나.”
+
+“안 자는 거 잘해요, 저.”
+
+검사 날에는 어머니가 같이 가기로 했다. 결과는 그날 저녁에 전화로 듣기로 했다.
+
+**결정 2. 검사 날을 비운다. “그날은 제가 올게요.”**
+
+달력에 있던 약속에 줄을 그었다. 그 위에 ‘아버지 두 시’라고 썼다. 그 칸 위에는 아무것도 안 쓰기로 했다. 밤 전화는 어머니가 받기로 했다.
+
+“바쁘면 안 와도 된다.” 아버지가 말했다.
+
+“그 말 하실 줄 알았어요.”
+
+→ 두 결정 모두
 
 병실로 돌아와서 아버지가 젓가락을 집었다. 왼손이었다.
 
@@ -447,11 +471,11 @@
 | 장면 1 결정 1 / 2 | `called_father_on_ktx` / `did_not_call_father_on_ktx`, 공통 `arc_father_call_on_ktx_seen` |
 | 장면 2 결정 1 / 2 / 3 | `arc_y4_bill_chose_payment` / `arc_y4_bill_chose_father_care`+`father_care_coordinated` / `arc_y4_bill_chose_body_care`, 1과 3은 `father_care_left_open`, 공통 `arc_y4_bill_night_seen` |
 | 장면 3 결정 1 / 2 / 3 | `father_crisis_contact_present` / `_called` / `_missed`, 공통 `arc_y4_father_crisis_contact_seen` |
-| 5-가 | `arc_y4_father_crisis_stabilized_seen`+`father_crisis_stabilized` |
+| 5-가 결정 1 / 2 | 둘 다 `arc_y4_father_crisis_stabilized_seen`+`father_crisis_stabilized`. 몇 번째를 골랐는지로 갈린다 |
 | 5-나 결정 1 / 2 | `father_passed`+`tried_to_go_to_father` / `father_passed`+`chose_money_over_father`, 공통 `arc_father_passing_seen` |
 | 장면 6 선택 1 / 2 / 3 | `year4_final_resolve` / `year4_self_known` / 공통만, 공통 `arc_year4_close_seen` |
 
-**뒤 장면이 읽는 값.** `AfterChoice.gd`와 `LateChoices.gd`가 `arc_y4_father_crisis_stabilized`의 몇 번째 선택을 골랐는지 읽는다. 5-가에는 선택이 없으므로, 달력에 적는 행동을 어느 쪽으로 볼지 정하거나 선택 두 개를 되살린다. 배치 전에 Codex가 확인한다.
+**뒤 장면이 읽는 값.** `AfterChoice.gd`와 `LateChoices.gd`가 `arc_y4_father_crisis_stabilized`의 몇 번째 선택을 골랐는지 읽는다. 5-가의 결정 1이 지금의 첫 번째 선택(보호자 창구), 결정 2가 두 번째 선택(검사 날 비우기)이다. 순서를 그대로 지켰으므로 후일담 두 갈래가 지금처럼 읽는다(Codex 검토 12-22). 후일담에서 결정 1은 밤에 울리던 전화를, 결정 2는 비워 둔 두 시를 기억한다.
 
 **돈.** 장면 1 창원 왕복 −106,000원, 장면 2 결정 1 −487,300원, 결정 3 −62,000원, 장면 3 결정 1 −58,000원, 5-나 결정 2 +5,000,000원(모두 지금 값).
 

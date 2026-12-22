@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+- 12-22 원고를 [Codex 의견](queue_backlog/CLAUDE-DRAFT-REVIEW-REQUEST-2026-12-22.md)대로 1년 차부터 5년 차까지 고쳤다. 다은과 지연을 둘 다 겪은 뒤에 고르게 했고, 「회수 완료」를 내렸고, 5월에 하진에게 제대로 경고하면 정말로 이름을 쓰지 않는다. 문서만 바꿨고 `content/`에는 아직 넣지 않았다.
 - [다은과 약속한 뒤](queue_archive/ORDER-731-TITLES.md) 세 장면 이관. 12판과 저장 149개 대조.
 - [새벽 두 시의 손님](queue_archive/ORDER-731-TITLES.md) 한국어 맥 앱. 본편과 별도 저장.
 - [현수의 시험과 옛 저장](queue_archive/ORDER-731-TITLES.md). 12판 모두 불합격 뒤 취업. 이전 합격 저장은 5개 언어로 확인.
