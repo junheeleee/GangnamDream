@@ -26,6 +26,7 @@ func _ready() -> void:
 	_check_previous_run()
 	_check_first_meetings()
 	_check_daeun_future()
+	_check_daeun_delayed_reply()
 	_check_father_calls()
 	_check_exam_calendar()
 	_check_exam_recovery()
@@ -322,6 +323,27 @@ func _check_daeun_future() -> void:
 	_expect(SCHEDULE.pick(SLOT, 240, flags), DRAFT, "the two receipts are independent")
 	flags.erase("daeun_let_her_go")
 	_expect(SCHEDULE.pick(SLOT, 240, flags), "", "a photo receipt alone cannot open a draft")
+
+
+func _check_daeun_delayed_reply() -> void:
+	const SLOT := "daeun_delayed_reply"
+	const BREAKING := "arc_daeun_05_breaking"
+	const UNCERTAIN := "arc_daeun_05_uncertain"
+	_expect(SCHEDULE.pick(SLOT, 92, {}), "", "no reply without the earlier choice")
+	var flags := {"daeun_deferred": true}
+	_expect(SCHEDULE.pick(SLOT, 91, flags), "", "too early to end the wait")
+	_expect(SCHEDULE.pick(SLOT, 92, flags), BREAKING, "asked Daeun to wait")
+	flags.arc_daeun_05_breaking_seen = true
+	_expect(SCHEDULE.pick(SLOT, 93, flags), "", "do not repeat the breakup")
+	flags = {"daeun_uncertain": true}
+	_expect(SCHEDULE.pick(SLOT, 91, flags), "", "too early for the street encounter")
+	_expect(SCHEDULE.pick(SLOT, 92, flags), UNCERTAIN, "asked for time to think")
+	flags.daeun_deferred = true
+	_expect(SCHEDULE.pick(SLOT, 240, flags), BREAKING, "both choices in a late save")
+	flags.arc_daeun_05_breaking_seen = true
+	_expect(SCHEDULE.pick(SLOT, 240, flags), UNCERTAIN, "separate receipts in a late save")
+	flags.arc_daeun_05_uncertain_seen = true
+	_expect(SCHEDULE.pick(SLOT, 240, flags), "", "both replies already seen")
 
 
 func _check_father_calls() -> void:

@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 121, "expected_file_count": 44, "expected_ids_sha256": "4300e8be2ad04b09cd5b872a4293472634465fb5e1c337d9de29e14efc1803a5", "expected_content_sha256": "5d994f4dd307eb5358effaafe2e8e0b945a2b6207ec286eb08eb40994826408d"
+        "expected_event_count": 121, "expected_file_count": 44, "expected_ids_sha256": "4300e8be2ad04b09cd5b872a4293472634465fb5e1c337d9de29e14efc1803a5", "expected_content_sha256": "11b5e09da5ed356dd084b495d046847bbc5b49f51f8bc90b527b24a0ee4c4109"
       },
       "facts": [
         {

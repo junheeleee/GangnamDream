@@ -76,16 +76,16 @@
   },
   {
     "id": "callback_gosiwon_wall_echo",
-    "title": "That Room Was Empty",
-    "description": "Walking past the hallway, he glanced toward the room next door.\n\nThe stuff was gone. That person had left. He never knew their name. Someone he had only known through a shared wall. The tossing and turning he used to hear at dawn was gone.",
+    "title": "From the Other Side",
+    "description": "He switched off the light, lay down and let out a long sigh. Two taps came through the wall.\n\nIt was the first time the other side had gone first.",
     "choices": [
       {
-        "text": "Paused for a moment, then walked on",
-        "result_text": "He stood in front of the empty room for about a second, then went back to his own.\nEveryone leaves this place like that."
+        "text": "Tap twice in reply",
+        "result_text": "He reached over and tapped twice. A bed creaked next door. It sounded like they’d both just turned in."
       },
       {
-        "text": "Thought about when he'll leave this place too",
-        "result_text": "He pictured the room back when it was still full.\nHe'll pack up his things someday too. Where he ends up then — that's being decided right now."
+        "text": "Say good night through the wall",
+        "result_text": "“Night.”\n\n“You too.”\n\nThe answer came through so clearly that they both laughed at once."
       }
     ]
   },

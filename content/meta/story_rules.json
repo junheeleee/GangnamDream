@@ -417,7 +417,7 @@
     },
     "arc_intro_04_hyunsu->arc_chapter1_close": {
       "mode": "explicit_move",
-      "from_location": "goshiwon_hallway",
+      "from_location": "goshiwon_shared_kitchen",
       "to_location": "current_housing",
       "arrival_cue_ko": "현수가 들어간 뒤",
       "arrival_cue_en": "After Hyunsu went back inside"
@@ -484,7 +484,7 @@
     "arc_job_vs_invest->arc_hyunsu_night_talk": {
       "mode": "explicit_move",
       "from_location": "office",
-      "to_location": "goshiwon_hallway",
+      "to_location": "goshiwon_shared_kitchen",
       "arrival_cue_ko": "고시원 공용 부엌. 새벽 2시.",
       "arrival_cue_en": "It was two in the morning in the goshiwon's shared kitchen."
     },
@@ -825,7 +825,8 @@
     "arc_y5_three_in_room_decision": {"0": {"lines": ["", "daeun", ""]}, "1": {"lines": ["", ""]}, "2": {"lines": ["sangchul", "daeun", ""]}, "body": {"lines": ["", "sangchul", "jaehyuk", "daeun", ""], "preface": true}},
     "arc_y5_room_consent_receipt": {"body": {"lines": ["", "daeun", ""]}},
     "arc_y5_people_verdict_daeun_exact": {"0": {"lines": ["", ""]}, "1": {"lines": ["minseo", ""]}, "2": {"lines": ["", ""]}, "body": {"lines": ["daeun", "minseo"], "preface": true}},
-    "arc_intro_04_hyunsu": {"0": {"lines": ["hyunsu", ""]}, "1": {"lines": ["hyunsu", "hyunsu"]}, "body": {"lines": ["", "", "", "", "hyunsu"], "variants": {"6": {"lines": ["", "", "", "", "hyunsu", ""], "offstage": [0]}}, "offstage": [0, 1]}},
+    "arc_intro_04_hyunsu": {"0": {"lines": ["hyunsu", "", ""]}, "1": {"lines": ["", "hyunsu", "player", "hyunsu", "", ""]}, "body": {"lines": ["", "", "hyunsu", "", "", "hyunsu", "hyunsu", "", "hyunsu", "player", "hyunsu", "", "hyunsu"], "offstage": [0, 1], "variants": {"14": {"lines": ["", "", "hyunsu", "", "", "", "hyunsu", "hyunsu", "", "hyunsu", "player", "hyunsu", "", "hyunsu"], "offstage": [0, 1]}}}},
+    "arc_hyunsu_night_talk": {"body": {"lines": ["", "", "player", "hyunsu", "", "", "player", "", "hyunsu", "", "hyunsu"]}, "0": {"lines": ["", "hyunsu", "player", "hyunsu", "", "hyunsu"]}, "1": {"lines": ["", "player", "hyunsu", "hyunsu", "player", "hyunsu", "", "hyunsu"]}, "2": {"lines": ["", "hyunsu", "hyunsu", "player", "hyunsu", "", "hyunsu"]}},
     "arc_sangchul_01_meet": {"0": {"lines": ["", "", ""]}, "1": {"lines": ["", ""]}, "body": {"lines": ["", "", "", "", "", ""], "acting": {"1": {"turns": ["", "sangchul", ""]}, "2": {"turns": ["", "sangchul"], "expression": "sangchul_serious"}, "3": {"turns": ["", "sangchul"], "expression": "sangchul_serious", "pause": true}, "4": {"turns": ["", "sangchul"]}}, "readings": {"orthodox": {"lines": ["", "", "", "", "", ""], "acting": {"2": {"turns": ["", "sangchul"], "expression": "sangchul_serious"}, "3": {"expression": "sangchul_serious", "pause": true}, "4": {"turns": ["", "sangchul"]}}}, "unorthodox": {"lines": ["", "", "", "", "", ""], "acting": {"2": {"turns": ["sangchul", ""], "expression": "sangchul_serious"}, "3": {"expression": "sangchul_serious", "pause": true}, "4": {"turns": ["", "sangchul"]}}}}}},
     "arc_sangchul_01_measure": {"0": {"lines": ["player", "sangchul", ""]}, "body": {"lines": ["", "sangchul", "player", "sangchul", "player", "sangchul", ""], "acting": {"3": {"turns": ["sangchul", ""]}, "4": {"turns": ["", "player"]}}}},
     "arc_sangchul_01_coffee": {"0": {"lines": ["player", "sangchul", ""]}, "body": {"lines": ["", "sangchul", "player", "sangchul", "", "player", "sangchul", ""], "acting": {"4": {"pause": true}, "5": {"expression": "sangchul_serious"}, "6": {"expression": "sangchul_serious", "frame": "close"}, "7": {"expression": "sangchul_serious"}}}},
@@ -2375,11 +2376,11 @@
     "arc_intro_04_hyunsu": {
       "presentation": {
         "channel": "in_person",
-        "scene_location": "goshiwon_hallway",
+        "scene_location": "goshiwon_shared_kitchen",
         "participants": ["player", "hyunsu"],
         "portrait_role": "present",
         "nameplate_role": "auto",
-        "expected_background": "goshiwon_hallway",
+        "expected_background": "goshiwon_shared_kitchen",
         "expected_portrait": "hyunsu",
         "expected_ambience": "goshiwon_hallway"
       }

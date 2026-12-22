@@ -139,6 +139,10 @@
       {"id":"arc_daeun_ghost","weeks":[72,null],"priority":20,"when":{"all":["daeun_let_her_go"],"none":["arc_daeun_ghost_seen"]}},
       {"id":"arc_daeun_regret_draft","weeks":[84,null],"priority":30,"when":{"all":["daeun_let_her_go","arc_daeun_ghost_seen"],"none":["arc_daeun_regret_seen"]}}
     ],
+    "daeun_delayed_reply": [
+      {"id":"arc_daeun_05_breaking","weeks":[92,null],"priority":10,"when":{"all":["daeun_deferred"],"none":["arc_daeun_05_breaking_seen"]}},
+      {"id":"arc_daeun_05_uncertain","weeks":[92,null],"priority":20,"when":{"all":["daeun_uncertain"],"none":["arc_daeun_05_uncertain_seen"]}}
+    ],
     "father_calls": [
       {"id":"arc_father_01_call","weeks":[14,null],"priority":10,"when":{"father_passed":false,"none":["arc_father_01_seen"]}},
       {"id":"arc_father_quiet_call","weeks":[16,19],"priority":20,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_quiet_call_seen"]}},
