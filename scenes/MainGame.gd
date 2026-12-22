@@ -9123,14 +9123,10 @@ func _next_arc_id(
 			and not VISITS.daeun_ended() \
 			and not f.get("arc_daeun_final_choice_seen", false):
 		return "arc_daeun_final_choice"
-	# ── 다은 05 — 기다려달라 한 뒤 이별 ──
-	if t >= 92 and f.get("daeun_deferred", false) \
-			and not f.get("arc_daeun_05_breaking_seen", false):
-		return "arc_daeun_05_breaking"
-	# ── 다은 05 — 모르겠다 한 뒤 자연 소멸 ──
-	if t >= 92 and f.get("daeun_uncertain", false) \
-			and not f.get("arc_daeun_05_uncertain_seen", false):
-		return "arc_daeun_05_uncertain"
+
+	var daeun_reply := STORY_SCHEDULER.pick("daeun_delayed_reply", t, f)
+	if not daeun_reply.is_empty():
+		return daeun_reply
 
 	var call_id := STORY_SCHEDULER.pick("father_calls", t, f, {"father_passed": father_is_passed})
 	if not call_id.is_empty():
