@@ -1387,3 +1387,6 @@
 - [ ] 별도 시험에서 아버지가 살아 있는데 별세 전용 기사를 직접 예약한 모순된 상태를 만들었다. 기존 코드도 이 예약을 거르면서 사건이 없다는 오류를 남겼다. 같은 입력으로 61,440건을 재실행해 오류와 장면 순서가 이관 전후 같은지 확인했다. 정상 12판에는 없었다. 실제로 이런 저장을 만들 수 있는지는 별도 확인한다.
 - 근거는 build/schedule731/batch36의 before.log, after.log, types.log, review/impact.log, complete.log, cross.log, verify.log, extra.log, session.log, choices/results.json, derive.log, bereaved-options/results.json, invalid-check.log, root-{original,review}.json, exposure-impact.log다.
 - [ ] 원격 검사 통과 뒤 민준이 먼저 건 전화와 지연의 부산 첫 전화부터 옮긴다. 서울 방문 시 다은과의 관계, 5년 차에 돌아오는 경우와 부산 소식만 듣는 경우의 차이도 확인한다.
+
+- [x] [상철의 기사와 지연의 부산행](https://github.com/junheeleee/GangnamDream/actions/runs/50943057196) 9215fad1c 원격 두 브랜치 일치. 12경로 240주 비교와 전체 검사 통과.
+- [~] 착수. 민준이 아버지에게 먼저 거는 전화와 지연이 부산에서 거는 전화를 일정표로 옮긴다. 아버지의 생사 기록과 지연이 떠난 시점, 두 전화가 같은 주에 겹칠 때의 순서와 진행 중인 저장을 확인한다. 만지는 파일은 content/meta/story_schedule.json, scenes/MainGame.gd, tools/{StoryScheduleCheck.gd,event_graph.py}, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록.
