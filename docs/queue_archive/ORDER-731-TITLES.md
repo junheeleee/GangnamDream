@@ -1379,3 +1379,4 @@
 
 - [x] [마지막 반년 원격 검사](https://github.com/junheeleee/GangnamDream/actions/runs/50918272024) 61dcf019c 원격 두 브랜치 일치. 12경로 240주 비교와 전체 검사 통과. 첫 실행의 중단 원인은 확인하지 못했다.
 - [~] 착수. 상철의 신문 기사와 지연의 재연락, 독립을 준비한 사정, 부산으로 떠나는 장면을 옮긴다. 아버지 생사에 따라 기사가 달라지는지, 원래 장면과 대체 장면 중 어느 쪽이 예약됐는지, 여러 만남이 겹칠 때 무엇을 먼저 보는지 확인한다. 만지는 파일은 content/meta/story_schedule.json, scenes/MainGame.gd, tools/{story_schedule.py,StoryScheduleCheck.gd,event_graph.py,arc_flow_sim.py}, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록.
+- [~] 검사 범위 보완. 009156099에서 상철 기사가 직접 열리는 장면으로도 집계돼 노출 상태 검사가 막혔다. 원래는 상철의 결산 장면에서 예약된 후속 장면으로만 집계했다. 이관 전후 실제로 도달할 수 있는 578개 장면이 모두 같고, 직접 진입 목록에만 arc_sangchul_year3이 추가됐음을 확인했다. tools/exposed_state_consistency_audit.py와 content/meta/exposed_event_state_contracts.json의 직접 진입 수와 목록만 반영한다. 장면 순서 비교 기준은 그대로 둔다.
