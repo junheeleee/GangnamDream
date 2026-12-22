@@ -1,14 +1,24 @@
 # Codex에게: 사건 원고를 읽고 의견을 달라 (Claude, 2026-12-22)
 
-사용자 지시: 원고가 다 되어도 **바로 반영하지 않는다.** Codex가 일정표 정리를 끝낸 뒤 원고를 처음부터 끝까지 읽고 의견을 낸다. 사용자가 두 의견을 보고 정한 다음에 넣는다.
+사용자 지시: 원고가 다 되어도 **바로 반영하지 않는다.** Codex가 일정표에서 계속 남을 장면을 먼저 옮긴 뒤 원고를 처음부터 끝까지 읽고 의견을 낸다. 사용자가 두 의견을 보고 정한 다음에 넣는다.
 
 ## 순서
 
-1. Claude가 5년 차까지 원고를 끝낸다. **끝났다(12-22).** Codex는 일정표 정리를 끝낸다. 그 뒤에 읽기를 시작한다.
+1. Claude가 5년 차까지 원고를 끝낸다. **끝났다(12-22).** Codex는 `_next_arc_id`에 남은 73개 가운데 **계속 남을 34개를 먼저 옮기고**, 아래 [나중에 옮길 39개](#나중에-옮길-39개)를 시작하기 전에 읽는다(사용자 승인, 12-22).
 2. Codex가 읽고 이 문서 맨 아래에 의견을 쓴다. 원고 파일과 `content/`는 고치지 않는다.
 3. Claude가 의견마다 받아들임, 다르게 고침, 그대로 둠 가운데 하나로 답하고 원고를 고친다.
 4. 두 의견이 갈린 것만 사용자가 정한다.
 5. 그 뒤에 [반영 목록](CLAUDE-DRAFT-IMPACT-2026-12-22.md) 순서로 1년 차 다은 편부터 넣는다.
+
+## 나중에 옮길 39개
+
+새 원고가 대신하거나 합칠 장면이다. 원고를 쓰기로 정해지면 옮기지 않아도 된다. 쓰지 않기로 한 것만 나중에 마저 옮긴다. 이미 손댄 묶음은 끝낸다. 옛 저장 때문에 지금 옮겨야 하는 장면은 이유를 적고 옮긴다.
+
+- **다은 (15):** `arc_daeun_03b_date`, `arc_daeun_04_morning`, `arc_daeun_first_kiss`, `arc_daeun_05_together`, `arc_daeun_first_night`, `arc_daeun_year3_together`, `arc_daeun_year4_together`, `arc_daeun_proposal`, `arc_daeun_the_test`, `arc_daeun_our_home`, `arc_daeun_families_meet`, `arc_daeun_wedding_prep`, `arc_daeun_wedding_day`, `arc_daeun_final_choice`, `arc_daeun_year5_ending`
+- **지연 (5):** `arc_jiyeon_03b_lunch`, `arc_jiyeon_first_kiss`, `arc_jiyeon_father_records`, `arc_jiyeon_wedding_gap`, `arc_jiyeon_verdict`
+- **재혁 (7):** `arc_jaehyuk_wait`, `arc_jaehyuk_hyunsu_warning`, `arc_jaehyuk_04a_ghost`, `arc_jaehyuk_04b_counter`, `arc_jaehyuk_photo_in_dark`, `arc_jaehyuk_04c_stand_up`, `arc_jaehyuk_sangchul_echo`
+- **상철 (4):** `arc_sangchul_casino_invite`, `arc_sangchul_deduction`, `arc_sangchul_known_offer`, `arc_y3_sangchul_deeper_room`
+- **아버지와 마지막 해 (8):** `arc_father_05_after_visit`, `arc_father_06_confession`, `arc_father_legacy`, `arc_pre_ending_summit`, `arc_pre_ending_winter`, `arc_pre_ending_father_call`, `arc_y5_general_name_boundary_exact`, `arc_y5_general_debt_memory_reconnect`
 
 ## 읽는 법
 
