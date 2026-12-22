@@ -173,7 +173,7 @@
 |---|---|---|---|
 | 3-1 이번 주까지만 | W100~W108 | 재혁 어머니의 설날 밥상, 욕을 한 번도 안 하는 재혁의 제안, 한 번 들어온 삼십만 원, 현수가 들고 온 표([원고](CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md)) | `arc_jaehyuk_03_pitch`, `arc_jaehyuk_wait`, `arc_jaehyuk_hyunsu_warning` |
 | 3-2 삽 | W114~W120 | 사라진 재혁을 2년 차 첫 밤의 농담으로 찾아낸다. 옛 부대 뒷산에서 재혁의 수첩을 어떻게 할지 정한다. 한 달 뒤 보증인 칸을 본 민준이 아버지에게 전화한다([원고](CLAUDE-Y3-EP2-SHOVEL-DRAFT-2026-12-22.md)) | `arc_jaehyuk_04a_*`/`04b_counter`, `arc_jaehyuk_photo_in_dark`, `arc_jaehyuk_mirror_*` |
-| 3-3 임가 | W124~W132 | **정점.** 재혁의 부탁을 겪은 뒤에야 아버지가 이름을 말한다. 민준은 기록을 맞춰 보고 명함을 쥔 채 카페에 앉는다 | `arc_father_06_confession`, `arc_sangchul_deduction_*`, `arc_sangchul_card_at_confrontation`, `_confrontation`, `_reckoning`/`_buried_silence`/`_stairwell` |
+| 3-3 임가 | W124~W132 | **정점.** 재혁의 보증인 칸을 본 밤, 아버지가 이름을 말한다. 보증서 여백의 숫자 7이 명함의 7과 같다. 민준은 상철에게 받은 것을 적어 온 수첩 뒷장을 펴고 원금을 묻는다([원고](CLAUDE-Y3-EP3-IMGA-DRAFT-2026-12-22.md)) | `arc_father_06_confession`, `arc_sangchul_deduction_*`, `arc_sangchul_card_at_confrontation`, `_confrontation`, `_reckoning`/`_buried_silence`/`_stairwell` |
 | 3-4 값 | W134~W140 | 고른 답의 대가가 한 달 뒤 온다. 아버지에게 어디까지 말할지 정한다 | `arc_y3_cost_after_*`, `arc_y3_cost_of_knowing`, `arc_y3_truth_heard_by_father` |
 
 - 사랑의 줄기는 사건 사이의 숨으로 쓴다. 다은의 그 밤(`arc_daeun_first_night*`)은 3-2 뒤, 어머니의 밥상(`arc_daeun_hometown_*`)은 3-3 앞에 둔다. 거짓과 진심이 번갈아 온다.
