@@ -97,17 +97,27 @@ def scheduled_sections():
                     label += f" · 후일담 이후. 5년 차에 보증을 부탁할 예정이었다면 {release}주부터"
                 elif row["id"] == "arc_jaehyuk_aftermath":
                     label += " · 재혁이 사라지거나 민준이 반격한 뒤"
-                if row["when"].get("unless_deferred"):
-                    label += " · 예약된 장면 우선"
+            if row["when"].get("father_passed") is False:
+                label += " · 아버지 생존"
+            if "arc_midpoint_reckoning_seen" in row["when"].get("all", []):
+                label += " · 반환점 이후"
+            if row["when"].get("unless_finale_locked"):
+                label += " · 종막 경로가 정해지기 전"
+            if row["when"].get("unless_w220_reserved"):
+                label += " · 220주에 별도 장면이 있으면 221주부터"
+            if row["when"].get("unless_deferred"):
+                label += " · 예약된 장면 우선"
             if slot == "hyunsu_recovery":
                 if "unless_deferred_event" in row["when"]:
                     label += " · 이전 저장에서 불합격 장면을 보지 않았고 예약도 없을 때"
                 else:
                     label += " · 현수가 진로를 바꾼 뒤 첫 재회"
+            if slot in ("asset_milestones", "fourth_year_pressures") and "min_assets" in row["when"]:
+                label += f" · 순자산 {row['when']['min_assets'] // 100_000_000}억 원 이상"
+            if row["id"] == "arc_36_body_signal":
+                label = f"161주 · 놓친 경우 {label}"
             if slot == "asset_milestones":
                 cond = row["when"]
-                if "min_assets" in cond:
-                    label += f" · 순자산 {cond['min_assets'] // 100_000_000}억 원 이상"
                 if "arc_final_stretch_seen" in cond.get("all", []):
                     label += " · 20억 장면 이후"
                 if "daeun_let_her_go" in cond.get("all", []):
@@ -153,8 +163,12 @@ def scheduled_sections():
                                 required.append(f"{path[6:]} ≥ {clause['value']}")
                 if required:
                     label += " · " + ", ".join(required)
+            if "min_route_total" in row["when"]:
+                label += f" · 두 경향의 합 {row['when']['min_route_total']} 이상"
             for target in story_schedule.targets([row]):
                 detail = ""
+                if row.get("prefer", {}).get("orthodox_at_least_tied"):
+                    detail = " · 정통 우세 또는 동점" if target == row["id"] else " · 비정통 우세"
                 if "father_passed" in row.get("prefer", {}):
                     passed = (target == row["id"]) == row["prefer"]["father_passed"]
                     detail = " · 아버지 별세" if passed else " · 아버지 생존"

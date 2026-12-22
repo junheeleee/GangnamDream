@@ -11,11 +11,13 @@ import concurrent.futures
 import gzip
 import hashlib
 import json
+import lzma
 import os
 import secrets
 from pathlib import Path
 import subprocess
 import sys
+import zlib
 
 import full_story_policy_run as policy
 
@@ -41,7 +43,7 @@ def fingerprint(value):
 
 def play(job):
     """Use a separate bootstrap namespace and empty user directories per game."""
-    key, root, profiles = job
+    key, root, profiles, compact = job
     folder = root / key
     folder.mkdir()
     for name in ("home", "cache", "config", "data"):
@@ -49,18 +51,24 @@ def play(job):
     os.environ.update(HOME=str(folder / "home"), XDG_CACHE_HOME=str(folder / "cache"),
                       XDG_CONFIG_HOME=str(folder / "config"), XDG_DATA_HOME=str(folder / "data"))
     policy.SCENE = "res://tools/StoryOrderRun.tscn"
-    name, code, error = policy.run_one(key, folder, 3600, profiles_path=profiles, fixed_fps=FPS)
-    require(not code, f"{name}: {error}")
+    # The policy runner's ladder option changes only the final trace compression.
+    name, code, error = policy.run_one(key, folder, 3600, profiles_path=profiles,
+                                       fixed_fps=FPS, ladder=compact)
+    if code:
+        report = load(folder / f"{name}.summary.json")
+        reasons = dict.fromkeys([error, *report.get("errors", [])])
+        detail = " | ".join(str(item) for item in reasons if item)
+        raise ValueError(f"{name} last W{report.get('last_week')} (exit {code}): {detail}")
     return name
 
 
-def capture(destination, profiles, jobs):
+def capture(destination, profiles, jobs, compact=False):
     require(not policy.git("status", "--porcelain", "-uno"), "tracked changes in game checkout")
     head = policy.git("rev-parse", "HEAD")
     destination.mkdir(parents=True)
     source = destination / "profiles.json"
     source.write_text(json.dumps({"profiles": profiles}, ensure_ascii=False, indent=2) + "\n")
-    pending = [(row["id"], destination, source) for row in profiles]
+    pending = [(row["id"], destination, source, compact) for row in profiles]
     with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:
         for name in pool.map(play, pending):
             print("Finished", name, flush=True)
@@ -68,11 +76,20 @@ def capture(destination, profiles, jobs):
             "checkout changed during play")
 
 
+def open_trace(folder, name):
+    """Read one finished trace. Never fall back to another copy on corruption."""
+    gz = folder / f"{name}.jsonl.gz"
+    xz = folder / f"{name}.jsonl.xz"
+    require(gz.is_file() != xz.is_file(), f"{name}: expected exactly one gzip or XZ trace")
+    if xz.is_file():
+        return lzma.open(xz, "rb", format=lzma.FORMAT_XZ)
+    return gzip.open(gz, "rb")
+
+
 def project(folder, profile, source, commit):
     """No set/sort operation on story IDs. Empty weeks and repeat visits both matter."""
     name = profile["id"]
     report = load(folder / f"{name}.summary.json")
-    trace = folder / f"{name}.jsonl.gz"
     expected = policy.profile_hash(name, source)
     require(report.get("engine_verified") is True and report.get("rhythm_trace_complete") is True
             and report.get("last_week") == WEEKS and report["candidate_commit"] == commit
@@ -85,7 +102,7 @@ def project(folder, profile, source, commit):
     final = None
     evidence = set()
     start = False
-    with gzip.open(trace, "rb") as stream:
+    with open_trace(folder, name) as stream:
         for index, line in enumerate(stream, 1):
             digest.update(line)
             row = json.loads(line)
@@ -219,6 +236,13 @@ def verify(root, reference, profiles):
           f"entries={sum(len(ids) for r in actual.values() for ids in r['weeks'])}")
 
 
+def failure_annotation(error):
+    # A failed job otherwise exposes only the exit code in the checks API.
+    # Keep the message on one workflow-command line, even for engine errors.
+    detail = str(error)[:1500].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return f"::error title=Story order check::{detail}"
+
+
 def self_test():
     from copy import deepcopy
     # Include repeats, a first-week follow-up, a blank week and a last-week chain.
@@ -244,7 +268,33 @@ def self_test():
         except ValueError:
             continue
         raise ValueError("accepted a mutated route")
-    print("STORY_ORDER_SELF_TEST_OK controls=9")
+    require(failure_annotation("route W220: 10%\r\n::endgroup::") ==
+            "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
+            "unsafe story order annotation")
+    test_trace_formats()
+    print("STORY_ORDER_SELF_TEST_OK controls=9 traces=6")
+
+
+def test_trace_formats():
+    from tempfile import TemporaryDirectory
+
+    payload = '{"week":1,"event":"약속"}\n'.encode() * 2
+    with TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        for suffix, codec in (("gz", gzip), ("xz", lzma)):
+            raw = codec.compress(payload)
+            (folder / f"{suffix}.jsonl.{suffix}").write_bytes(raw)
+            (folder / f"both.jsonl.{suffix}").write_bytes(raw)
+            with open_trace(folder, suffix) as stream:
+                require(list(stream) == payload.splitlines(keepends=True), "trace bytes changed")
+            (folder / f"short_{suffix}.jsonl.{suffix}").write_bytes(raw[:-1])
+        for name in ("missing", "both", "short_gz", "short_xz"):
+            try:
+                with open_trace(folder, name) as stream:
+                    stream.read()
+            except (ValueError, EOFError, lzma.LZMAError, gzip.BadGzipFile):
+                continue
+            raise ValueError(f"accepted missing, duplicate or truncated trace: {name}")
 
 
 def restore(saves, slots, output):
@@ -291,9 +341,14 @@ def main():
     modes.add_argument("--ci-run", type=Path,
                        help="compare fresh routes on CI without the local QA save archive")
     modes.add_argument("--verify", type=Path, help="recheck existing traces at their original HEAD")
-    parser.add_argument("--jobs", type=int, default=4, choices=range(1, 9))
+    parser.add_argument("--compact", action="store_true",
+                        help="save new --run traces as XZ instead of gzip")
+    parser.add_argument("--jobs", type=int, choices=range(1, 9),
+                        help="parallel runs (default 4, or 1 with --compact)")
     parser.add_argument("--saves", type=Path, help="directory of pre-migration QA saves")
     args = parser.parse_args()
+    if args.compact and not args.run:
+        parser.error("--compact requires --run")
     if args.run and not args.saves:
         parser.error("--run requires --saves to guard old in-progress stories")
     reference = load(REFERENCE)
@@ -306,7 +361,8 @@ def main():
     # normal migration gate strict and share capture, identity and comparison.
     root = (args.run or args.ci_run or args.verify).resolve()
     if args.run or args.ci_run:
-        capture(root, profiles, args.jobs)
+        jobs = args.jobs or (1 if args.compact else 4)
+        capture(root, profiles, jobs, compact=args.compact)
     if args.saves:
         restore(args.saves, reference["saves"], root / ("restore-" + secrets.token_hex(8)))
     verify(root, reference, profiles)
@@ -315,5 +371,8 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+    except (OSError, EOFError, lzma.LZMAError, zlib.error, ValueError, KeyError,
+            subprocess.SubprocessError, concurrent.futures.BrokenExecutor) as error:
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(failure_annotation(error), flush=True)
         sys.exit(f"STORY_ORDER_FAIL {error}")

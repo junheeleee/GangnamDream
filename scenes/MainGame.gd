@@ -9382,114 +9382,36 @@ func _next_arc_id(
 			and not f.get("arc_hyunsu_lifeline_call_seen", false):
 		return "arc_hyunsu_lifeline_call"
 
-	# ══ 8구간: 연도 마커 + 챕터 내부 씬 — 5년의 흐름을 체감하는 무조건 씬 ══
-	# t=52 = 13개월차(1년 1개월), t=72 = 18개월차(1년 6개월), t=96 = 24개월차(2년)
-	# t=148 = 37개월차(3년 1개월), t=192 = 48개월차(4년), t=220 = 55개월차(마지막 6개월)
-	# ── 1년 반 마커 — t68-90 공백 구간 앵커 (무조건) ──
-	if t >= 68 and t <= 90 and not f.get("arc_year_one_half_seen", false):
-		return "arc_year_one_half"
-	# ── 34세 루틴의 덫 (t62-76) ──
-	if t >= 62 and t <= 76 and not f.get("arc_34_routine_trap_seen", false):
-		return "arc_34_routine_trap"
-	# ── 34세 서울 2년째 자각 (t89-96) ──
-	if t >= 89 and t <= 100 \
-			and not GameState.has_deferred_event("arc_34_two_years_in") \
-			and not f.get("arc_34_two_years_in_seen", false):
-		return "arc_34_two_years_in"
+	# 8구간. 청첩장과 생일이 겹치면 청첩장이 먼저다.
+	var second_year := STORY_SCHEDULER.pick("second_year_memories", t, f)
+	if not second_year.is_empty():
+		return second_year
 
-	# 대면 조우와 같은 주제의 SNS 압박은 최소 한 구간 뒤에 돌아온다.
-	if t >= 105 and t <= 115 and not f.get("arc_year_two_pressure_seen", false):
-		return "arc_year_two_pressure"
-	# ── 35세 생일 (t100-112) ──
-	if t >= 100 and t <= 112 and not father_is_passed \
-			and not f.get("arc_35_birthday_seen", false):
-		return "arc_35_birthday"
-	# ── 2년 반 마커 — 반환점 다음 주에 남는 시간 장부 ──
-	if t >= 122 and t <= 140 \
-			and f.get("arc_midpoint_reckoning_seen", false) \
-			and not GameState.has_deferred_event("arc_year_two_half") \
-			and not f.get("arc_year_two_half_seen", false):
-		return "arc_year_two_half"
-	# ── 35세 고독 (t116-128) ──
-	if t >= 116 and t <= 128 and not f.get("arc_35_alone_seen", false):
-		return "arc_35_alone"
-	# ── 왜 강남인가 — 테마 결정화 (Y3 중반, t115~140) ──
-	if t >= 115 and t <= 140 \
-			and not GameState.has_deferred_event("arc_why_gangnam_real") \
-			and not f.get("arc_why_gangnam_real_seen", false):
-		return "arc_why_gangnam_real"
-	# ── 챕터3 "무게" — 선택한 길의 대가 (route 반응형, t108~138) ──
-	if t >= 108 and t <= 138 \
-			and not f.get("arc_35_orthodox_weight_seen", false) \
-			and not f.get("arc_35_unorthodox_weight_seen", false) \
-			and (GameState.route_orthodox + GameState.route_unorthodox) >= 4:
-		if GameState.route_orthodox >= GameState.route_unorthodox:
-			return "arc_35_orthodox_weight"
-		else:
-			return "arc_35_unorthodox_weight"
-	# ── 챕터4 도입 — 3장 현기증을 한 장 건너 들고 온 3년치 영수증 ──
-	if t >= 148 and t <= 160 \
-			and f.get("arc_goal_vertigo_seen", false) \
-			and not GameState.has_deferred_event("arc_35_path_cost") \
-			and not f.get("arc_35_path_cost_seen", false):
-		return "arc_35_path_cost"
-	# ── 영수증을 읽은 뒤에야 루틴이 몸에 남긴 것을 점검한다 ──
-	if t >= 151 and t <= 164 \
-			and f.get("arc_35_path_cost_seen", false) \
-			and not GameState.has_deferred_event("arc_35_habit_check") \
-			and not f.get("arc_35_habit_check_seen", false):
-		return "arc_35_habit_check"
-	# ── 계산은 루틴 점검 뒤 현실의 갈림길로 한 번만 수렴한다 ──
-	if t >= 154 and t <= 166 \
-			and f.get("arc_35_habit_check_seen", false) \
-			and not f.get("arc_36_reality_check_seen", false):
-		return "arc_36_reality_check"
-	if t >= 154 and t <= 170 \
-			and f.get("arc_36_reality_check_seen", false) \
-			and not f.get("arc_year_three_crossroads_seen", false):
-		return "arc_year_three_crossroads"
-	# ── 아버지 서울 방문 — 야망의 비용 (Y4 초반, 아버지와 연결된 플레이어) ──
-	if t >= 155 and t <= 178 \
-			and f.get("arc_father_01_seen", false) \
-			and not father_is_passed \
-			and not f.get("arc_36_father_visit_seen", false):
-		return "arc_36_father_comes_to_seoul"
-	# ── 10억 고독 — 자산 10억 돌파 직후 (Y4 전반) ──
-	if t >= 145 and t <= 185 \
-			and GameState.get_total_asset_value() >= 1_000_000_000.0 \
-			and not GameState.has_deferred_event("arc_1b_isolation") \
-			and not f.get("arc_1b_isolation_seen", false):
-		return "arc_1b_isolation"
-	# ── 36세 몸 신호 (t163-172) ──
-	if t >= 163 and t <= 172 and not f.get("arc_36_body_signal_seen", false):
-		return "arc_36_body_signal"
-	# ── 챕터4 "균열" — 믿었던 사람이 흔든다 (t150~178) ──
-	if t >= 150 and t <= 178 and not f.get("arc_36_trust_crack_seen", false):
-		return "arc_36_trust_crack"
+	var third_year := STORY_SCHEDULER.pick("third_year_memories", t, f, {"father_passed": father_is_passed})
+	if not third_year.is_empty():
+		return third_year
+
+	var fourth_year := STORY_SCHEDULER.pick("fourth_year_opening", t, f)
+	if not fourth_year.is_empty():
+		return fourth_year
+
+	# The fixed W161 scene takes precedence. Only recover a missed warning here.
+	var pressure := STORY_SCHEDULER.pick("fourth_year_pressures", t, f, {"father_passed": father_is_passed})
+	if not pressure.is_empty():
+		return pressure
+
 	# 구세이브에 M39의 exact missed 영수증이 없으면 두 대상을
 	# 알 수 없다. t156~188 기본 변형으로 대상을 발명하지 않고
 	# fail-closed하며, 신규 영수증은 exact W157 라우터만 읽는다.
-	# ── 3년 반 마커 — 몸의 경고가 6주 뒤 계획표로 돌아온다 ──
-	if t >= 169 and t <= 184 \
-			and not GameState.has_deferred_event("arc_year_three_half") \
-			and not f.get("arc_year_three_half_seen", false):
-		return "arc_year_three_half"
-	# ── 36세 새벽 의심 — 연말 직전, 몸의 장부를 12주 들고 온 뒤 ──
-	if t >= 180 and t <= 187 \
-			and not GameState.has_deferred_event("arc_36_night_doubt") \
-			and not f.get("arc_36_night_doubt_seen", false):
-		return "arc_36_night_doubt"
-	# ── 37세 번아웃 vs 불꽃 — 고자산 런의 마지막 해 중반 공백도 막는다 ──
-	if t >= 204 and t <= 214 and not f.get("arc_37_burn_or_light_seen", false):
-		return "arc_37_burn_or_light"
-	# ── 37세 마지막 평화 (t222-236) ──
-	if t >= 222 and t <= 236 and not chapter5_finale_locked \
-			and not f.get("arc_37_ending_peace_seen", false):
-		return "arc_37_ending_peace"
-	if t >= 216 and t <= 237 and not chapter5_finale_locked \
-			and not f.get("arc_endgame_sixmonths_seen", false) \
-			and not _chapter5_general_w220_reserves_generic(t):
-		return "arc_endgame_sixmonths"
+
+	# The fixed W169 family follow-up still precedes these recovery windows.
+	var late_recovery := STORY_SCHEDULER.pick("late_recovery", t, f)
+	if not late_recovery.is_empty():
+		return late_recovery
+
+	var final_half := STORY_SCHEDULER.pick("final_half", t, f, {"finale_locked": chapter5_finale_locked, "w220_reserved": _chapter5_general_w220_reserves_generic})
+	if not final_half.is_empty():
+		return final_half
 
 	# ══ 9구간: Year 3-5 인물 재등장 ══════════════════════════════
 	# 임상철 Year 3 — 신문 기사 (대면 이후)

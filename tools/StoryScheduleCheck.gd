@@ -47,6 +47,13 @@ func _ready() -> void:
 	_check_jaehyuk_approach()
 	_check_jaehyuk_consequences()
 	_check_hyunsu_recovery()
+	_check_second_year_memories()
+	_check_third_year_memories()
+	_check_route_weight()
+	_check_fourth_year_opening()
+	_check_fourth_year_pressures()
+	_check_late_recovery()
+	_check_final_half()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1290,6 +1297,324 @@ func _check_hyunsu_recovery() -> void:
 	flags.hyunsu_reconnected = true
 	_expect(SCHEDULE.pick(SLOT, 240, flags), "", "reunion only once")
 	GameState.deferred_events = saved_queue
+
+
+func _check_second_year_memories() -> void:
+	const SLOT := "second_year_memories"
+	const HABITS := "arc_year_one_half"
+	const ROUTINE := "arc_34_routine_trap"
+	const MEMORY := "arc_34_two_years_in"
+	const INVITATION := "arc_year_two_pressure"
+	var queue := GameState.deferred_events
+	GameState.deferred_events = []
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	var flags := {}
+	_expect(SCHEDULE.select(rows, 61, flags), "", "before the routine")
+	for week in [62, 67]:
+		_expect(SCHEDULE.select(rows, week, flags), ROUTINE, "early routine")
+	for week in [68, 76, 77, 89, 90]:
+		_expect(SCHEDULE.select(rows, week, flags), HABITS, "habits win both overlaps")
+	flags.arc_year_one_half_seen = true
+	_expect(SCHEDULE.select(rows, 76, flags), ROUTINE, "last chance for routine")
+	_expect(SCHEDULE.select(rows, 77, flags), "", "expired routine")
+	_expect(SCHEDULE.select(rows, 88, flags), "", "no early unscheduled memory")
+	for week in [89, 90, 91, 100]:
+		# The 18-week callback can come before or after the direct window opens.
+		for due in [week - 1, week, week + 1]:
+			var held := [{"event_id": MEMORY, "trigger_turn": due}]
+			GameState.deferred_events = held.duplicate(true)
+			_expect(SCHEDULE.select(rows, week, flags), "", "reserved memory")
+			if GameState.deferred_events != held:
+				errors.append("memory selection consumed the reservation")
+		GameState.deferred_events = [{"event_id": "arc_year_two_half", "trigger_turn": week}]
+		_expect(SCHEDULE.select(rows, week, flags), MEMORY, "unrelated booking does not block memory")
+	GameState.deferred_events = []
+	_expect(SCHEDULE.select(rows, 91, {}), MEMORY, "old save without the first scene")
+	_expect(SCHEDULE.select(rows, 101, flags), "", "expired memory")
+	_expect(SCHEDULE.select(rows, 104, flags), "", "before the invitation")
+	for week in [105, 112, 115]:
+		_expect(SCHEDULE.select(rows, week, flags), INVITATION, "Mingi's invitation")
+	_expect(SCHEDULE.select(rows, 116, flags), "", "expired invitation")
+	flags.arc_34_routine_trap_seen = true
+	flags.arc_34_two_years_in_seen = true
+	flags.arc_year_two_pressure_seen = true
+	for week in [62, 68, 89, 105]:
+		_expect(SCHEDULE.pick(SLOT, week, flags), "", "no repeats after loading")
+	GameState.deferred_events = queue
+
+
+func _check_third_year_memories() -> void:
+	const SLOT := "third_year_memories"
+	const BIRTHDAY := "arc_35_birthday"
+	const HALF := "arc_year_two_half"
+	const ALONE := "arc_35_alone"
+	const WHY := "arc_why_gangnam_real"
+	var queue := GameState.deferred_events
+	GameState.deferred_events = []
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	var living := {"father_passed": false}
+	var flags := {}
+	_expect(SCHEDULE.select(rows, 99, flags, living), "", "before birthday")
+	for week in [100, 105, 112]:
+		_expect(SCHEDULE.select(rows, week, flags, living), BIRTHDAY, "birthday with father")
+		_expect(SCHEDULE.select(rows, week, flags, {"father_passed": true}), "", "birthday after father's death")
+		_expect(SCHEDULE.select(rows, week, flags), "", "no birthday without reconciled family state")
+	_expect(SCHEDULE.select(rows, 113, flags, living), "", "birthday expired")
+	_expect(SCHEDULE.select(rows, 114, flags), "", "no early fallback for the Gangnam question")
+	_expect(SCHEDULE.select(rows, 115, flags), WHY, "first Gangnam fallback")
+	for week in [116, 122, 128]:
+		_expect(SCHEDULE.select(rows, week, flags), ALONE, "weekend before Gangnam without midpoint")
+	_expect(SCHEDULE.select(rows, 129, flags), WHY, "weekend expired, midpoint missing")
+	flags.arc_midpoint_reckoning_seen = true
+	_expect(SCHEDULE.select(rows, 121, flags), ALONE, "no early midpoint fallback")
+	for week in [122, 128, 129, 140]:
+		_expect(SCHEDULE.select(rows, week, flags), HALF, "midpoint follow-up has priority")
+		for due in [week - 1, week, week + 1]:
+			var held := [{"event_id": HALF, "trigger_turn": due}]
+			GameState.deferred_events = held.duplicate(true)
+			_expect(SCHEDULE.select(rows, week, flags), ALONE if week <= 128 else WHY, "reserved midpoint")
+			if GameState.deferred_events != held:
+				errors.append("midpoint selection consumed a reservation")
+		GameState.deferred_events = [{"event_id": WHY, "trigger_turn": week}]
+		_expect(SCHEDULE.select(rows, week, flags), HALF, "Gangnam reservation is independent")
+		GameState.deferred_events = []
+	_expect(SCHEDULE.select(rows, 141, flags), "", "both recoveries expired")
+	flags.arc_year_two_half_seen = true
+	flags.arc_35_alone_seen = true
+	for week in [115, 122, 140]:
+		GameState.deferred_events = [{"event_id": WHY, "trigger_turn": week + 1}]
+		_expect(SCHEDULE.select(rows, week, flags), "", "reserved Gangnam question")
+		GameState.deferred_events = []
+		_expect(SCHEDULE.select(rows, week, flags), WHY, "old save without Gangnam reservation")
+	flags.arc_why_gangnam_real_seen = true
+	flags.arc_35_birthday_seen = true
+	for week in [100, 115, 116, 122, 140]:
+		_expect(SCHEDULE.pick(SLOT, week, flags, living), "", "no third-year repeats after loading")
+	GameState.deferred_events = queue
+
+
+func _check_route_weight() -> void:
+	const SLOT := "third_year_memories"
+	const ORTHODOX := "arc_35_orthodox_weight"
+	const UNORTHODOX := "arc_35_unorthodox_weight"
+	var orthodox := GameState.route_orthodox
+	var unorthodox := GameState.route_unorthodox
+	var queue := GameState.deferred_events
+	GameState.deferred_events = []
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	var flags := {
+		"arc_35_birthday_seen": true, "arc_year_two_half_seen": true,
+		"arc_35_alone_seen": true, "arc_why_gangnam_real_seen": true,
+	}
+	for scores in [[0, 0], [3, 0], [0, 3], [2, 1], [1, 2]]:
+		GameState.route_orthodox = scores[0]
+		GameState.route_unorthodox = scores[1]
+		_expect(SCHEDULE.select(rows, 108, flags), "", "too few route decisions")
+	for pair in [[4, 0, ORTHODOX], [2, 2, ORTHODOX], [3, 3, ORTHODOX], [1, 3, UNORTHODOX], [0, 4, UNORTHODOX]]:
+		GameState.route_orthodox = pair[0]
+		GameState.route_unorthodox = pair[1]
+		_expect(SCHEDULE.select(rows, 107, flags), "", "before route window")
+		_expect(SCHEDULE.select(rows, 139, flags), "", "after route window")
+		for week in [108, 115, 122, 138]:
+			_expect(SCHEDULE.select(rows, week, flags), pair[2], "route decision")
+		for seen in ["arc_35_orthodox_weight_seen", "arc_35_unorthodox_weight_seen"]:
+			flags[seen] = true
+			_expect(SCHEDULE.pick(SLOT, 109, flags), "", "old save blocks both routes even after a change")
+			flags.erase(seen)
+		_expect(SCHEDULE.select(rows, 108, {}, {"father_passed": false}), "arc_35_birthday", "birthday first")
+		_expect(SCHEDULE.select(rows, 115, {}), "arc_why_gangnam_real", "Gangnam first")
+		_expect(SCHEDULE.select(rows, 116, {}), "arc_35_alone", "weekend first")
+		var midpoint := {"arc_midpoint_reckoning_seen": true}
+		_expect(SCHEDULE.select(rows, 122, midpoint), "arc_year_two_half", "midpoint first")
+		var held := [{"event_id": "arc_why_gangnam_real", "trigger_turn": 121}]
+		GameState.deferred_events = held.duplicate(true)
+		_expect(SCHEDULE.select(rows, 115, {}), pair[2], "reserved question still leaves room for a route")
+		if GameState.deferred_events != held:
+			errors.append("route selection consumed the Gangnam reservation")
+		GameState.deferred_events = []
+	GameState.route_orthodox = orthodox
+	GameState.route_unorthodox = unorthodox
+	GameState.deferred_events = queue
+
+
+func _check_fourth_year_opening() -> void:
+	const SLOT := "fourth_year_opening"
+	const RECEIPT := "arc_35_path_cost"
+	const HABIT := "arc_35_habit_check"
+	const REALITY := "arc_36_reality_check"
+	const CROSSROADS := "arc_year_three_crossroads"
+	var queue := GameState.deferred_events
+	GameState.deferred_events = []
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	_expect(SCHEDULE.pick(SLOT, 154, {}), "", "no fourth-year recovery without a prior scene")
+	# An old save needs only the immediately preceding scene, even if an older flag is missing.
+	for step in [
+		[RECEIPT, "arc_goal_vertigo_seen", 148, 160],
+		[HABIT, "arc_35_path_cost_seen", 151, 164],
+		[REALITY, "arc_35_habit_check_seen", 154, 166],
+		[CROSSROADS, "arc_36_reality_check_seen", 154, 170],
+	]:
+		var flags := {}
+		flags[step[1]] = true
+		_expect(SCHEDULE.select(rows, step[2] - 1, flags), "", "before recovery window")
+		_expect(SCHEDULE.select(rows, step[3] + 1, flags), "", "after recovery window")
+		for week in [step[2], 154, step[3]]:
+			_expect(SCHEDULE.select(rows, week, flags), step[0], "recover from the previous scene")
+			if step[0] in [RECEIPT, HABIT]:
+				for due in [week - 1, week, week + 1]:
+					var held := [{"event_id": step[0], "trigger_turn": due}]
+					GameState.deferred_events = held.duplicate(true)
+					_expect(SCHEDULE.select(rows, week, flags), "", "reservation owns the follow-up")
+					if GameState.deferred_events != held:
+						errors.append("receipt or habit reservation changed during selection")
+				GameState.deferred_events = []
+	# Some old saves have gaps. The first missing scene wins unless already reserved.
+	var gaps := {"arc_goal_vertigo_seen": true, "arc_35_habit_check_seen": true}
+	_expect(SCHEDULE.select(rows, 154, gaps), RECEIPT, "receipt before reality")
+	GameState.deferred_events = [{"event_id": RECEIPT, "trigger_turn": 155}]
+	_expect(SCHEDULE.select(rows, 154, gaps), REALITY, "other reservations do not block reality")
+	gaps = {"arc_35_path_cost_seen": true, "arc_36_reality_check_seen": true}
+	_expect(SCHEDULE.select(rows, 154, gaps), HABIT, "habit before crossroads")
+	GameState.deferred_events = [{"event_id": HABIT, "trigger_turn": 155}]
+	_expect(SCHEDULE.select(rows, 154, gaps), CROSSROADS, "recover a missed immediate follow-up")
+	GameState.deferred_events = []
+	var progress := {"arc_goal_vertigo_seen": true}
+	for event_id in [RECEIPT, HABIT, REALITY, CROSSROADS]:
+		_expect(SCHEDULE.pick(SLOT, 154, progress), event_id, "recovery order at the crossroads")
+		progress[event_id + "_seen"] = true
+	_expect(SCHEDULE.pick(SLOT, 154, progress), "", "already completed crossroads cannot replay")
+	GameState.deferred_events = queue
+
+
+func _check_fourth_year_pressures() -> void:
+	const SLOT := "fourth_year_pressures"
+	const VISIT := "arc_36_father_comes_to_seoul"
+	const BILLION := "arc_1b_isolation"
+	const WARNING := "arc_36_body_signal"
+	const TRUST := "arc_36_trust_crack"
+	var queue := GameState.deferred_events
+	var cash = GameState.money
+	var debt = GameState.loans.bank
+	GameState.deferred_events = []
+	GameState.money += 1_000_000_000 - GameState.get_total_asset_value()
+	var living := {"father_passed": false}
+	var flags := {"arc_father_01_seen": true}
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	# The director reconciles terminal evidence before querying the table. The
+	# live event resolver, not this slot, chooses the bereavement variant.
+	for week in [155, 163, 178]:
+		_expect(SCHEDULE.select(rows, week, flags, living), VISIT, "living father before the billion")
+		_expect(SCHEDULE.select(rows, week, flags), BILLION, "no visit without family evidence")
+		_expect(SCHEDULE.select(rows, week, flags, {"father_passed": true}), BILLION, "no visit after death")
+		_expect(SCHEDULE.select(rows, week, {}, living), BILLION, "no visit before first call")
+	_expect(SCHEDULE.pick(SLOT, 154, flags, living), BILLION, "before visit")
+	_expect(SCHEDULE.pick(SLOT, 179, flags, living), BILLION, "after visit")
+	flags.arc_36_father_visit_seen = true
+	_expect(SCHEDULE.pick(SLOT, 144, flags, living), "", "too early for recovery")
+	_expect(SCHEDULE.pick(SLOT, 186, flags, living), "", "too late for recovery")
+	for week in [145, 163, 185]:
+		_expect(SCHEDULE.select(rows, week, flags, living), BILLION, "exact net assets")
+		GameState.loans.bank += 1
+		_expect(SCHEDULE.select(rows, week, flags, living),
+				WARNING if week == 163 else "", "one won below after debt")
+		GameState.loans.bank = debt
+	for due in [162, 163, 164]:
+		var held := [{"event_id": BILLION, "trigger_turn": due}]
+		GameState.deferred_events = held.duplicate(true)
+		_expect(SCHEDULE.select(rows, 163, flags, living), WARNING, "pending billion cannot open twice")
+		if GameState.deferred_events != held:
+			errors.append("selecting a fourth-year recovery changed the reservation")
+	GameState.deferred_events = []
+	flags.arc_1b_isolation_seen = true
+	# W161 belongs to the earlier fixed branch. The recovery starts at W163.
+	for week in [149, 150, 161, 162, 163, 172, 173, 178, 179]:
+		var expected := TRUST if week >= 150 and week <= 178 else ""
+		if week >= 163 and week <= 172:
+			expected = WARNING
+		_expect(SCHEDULE.select(rows, week, flags, living), expected, "recovery window %d" % week)
+	flags.arc_36_body_signal_seen = true
+	_expect(SCHEDULE.pick(SLOT, 163, flags, living), TRUST, "already saw the warning")
+	flags.arc_36_trust_crack_seen = true
+	_expect(SCHEDULE.pick(SLOT, 163, flags, living), "", "all four scenes seen")
+	GameState.money = cash
+	GameState.deferred_events = queue
+
+
+func _check_late_recovery() -> void:
+	const SLOT := "late_recovery"
+	const HALF := "arc_year_three_half"
+	const DOUBT := "arc_36_night_doubt"
+	const BURN := "arc_37_burn_or_light"
+	var queue := GameState.deferred_events
+	GameState.deferred_events = []
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	var saw_half := {"arc_year_three_half_seen": true}
+	for week in [168, 169, 179, 180, 184, 185, 187, 188]:
+		var doubt := DOUBT if week >= 180 and week <= 187 else ""
+		_expect(SCHEDULE.select(rows, week, {}), HALF if week >= 169 and week <= 184 else doubt,
+				"midpoint priority at week %d" % week)
+		_expect(SCHEDULE.pick(SLOT, week, saw_half), doubt, "after midpoint at week %d" % week)
+	_expect(SCHEDULE.pick(SLOT, 180, {"arc_year_three_half_seen": true,
+			"arc_36_night_doubt_seen": true}), "", "neither scene repeats")
+	for due in [179, 180, 181]:
+		var held := [{"event_id": DOUBT, "trigger_turn": due}]
+		GameState.deferred_events = held.duplicate(true)
+		_expect(SCHEDULE.select(rows, 180, {}), HALF, "pending doubt cannot displace midpoint")
+		_expect(SCHEDULE.select(rows, 180, saw_half), "", "pending doubt waits")
+		held.append({"event_id": HALF, "trigger_turn": due})
+		GameState.deferred_events = held.duplicate(true)
+		_expect(SCHEDULE.select(rows, 180, {}), "", "both scenes pending")
+		if GameState.deferred_events != held:
+			errors.append("selecting a late scene changed the reservations")
+		GameState.deferred_events = [held[1]]
+		_expect(SCHEDULE.select(rows, 180, {}), DOUBT, "only midpoint pending")
+	# The last window depends only on the week and seen flag, even with an old reservation.
+	GameState.deferred_events = [{"event_id": BURN, "trigger_turn": 204}]
+	for week in [203, 204, 214, 215]:
+		_expect(SCHEDULE.pick(SLOT, week, {}), BURN if week in [204, 214] else "",
+				"final burn window at week %d" % week)
+	_expect(SCHEDULE.pick(SLOT, 204, {"arc_37_burn_or_light_seen": true}), "", "already decided")
+	GameState.deferred_events = queue
+
+
+func _check_final_half() -> void:
+	const SLOT := "final_half"
+	const PEACE := "arc_37_ending_peace"
+	const SIX := "arc_endgame_sixmonths"
+	var queried := []
+	var held := func(week: int) -> bool:
+		queried.append(week)
+		return week <= 220
+	var context := {"finale_locked": false, "w220_reserved": held}
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	_expect(SCHEDULE.pick(SLOT, 222, {}), "", "unknown finale ownership")
+	_expect(SCHEDULE.pick(SLOT, 216, {}, {"finale_locked": false}), "", "missing W220 reader")
+	for week: int in [215, 216, 219, 220, 221, 222, 236, 237, 238]:
+		var peace_due := week >= 222 and week <= 236
+		var six_due := week >= 216 and week <= 237
+		queried.clear()
+		context.finale_locked = true
+		_expect(SCHEDULE.pick(SLOT, week, {}, context), "", "finale owns week %d" % week)
+		context.finale_locked = false
+		_expect(SCHEDULE.pick(SLOT, week, {"arc_endgame_sixmonths_seen": true}, context),
+				PEACE if peace_due else "", "generic stop already seen")
+		if not queried.is_empty():
+			errors.append("read W220 history for a locked or already seen scene")
+		_expect(SCHEDULE.pick(SLOT, week, {"arc_37_ending_peace_seen": true}, context),
+				SIX if six_due and week > 220 else "", "missed W220 releases the stop at W221")
+		if queried != ([week] if six_due else []):
+			errors.append("W220 reservation used the wrong preview week %d" % week)
+		var free := {"finale_locked": false, "w220_reserved": func(_week: int): return false}
+		var expected := SIX if six_due else ""
+		_expect(SCHEDULE.select(rows, week, {}, free), PEACE if peace_due else expected,
+				"peace precedes a missed stop at week %d" % week)
 
 
 func _check_jaehyuk_approach() -> void:

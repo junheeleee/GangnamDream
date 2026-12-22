@@ -221,6 +221,42 @@
     "hyunsu_recovery": [
       {"id":"hyunsu_pivot","weeks":[35,50],"priority":10,"when":{"all":["hyunsu_failed"],"none":["arc_hyunsu_exam_fail_seen","hyunsu_pivoted"],"unless_deferred_event":"arc_hyunsu_exam_fail"}},
       {"id":"hyunsu_reunion_later","weeks":[73,null],"priority":20,"when":{"all":["hyunsu_pivoted"],"none":["hyunsu_reconnected"]}}
+    ],
+    "second_year_memories": [
+      {"id":"arc_year_one_half","weeks":[68,90],"priority":10,"when":{"none":["arc_year_one_half_seen"]}},
+      {"id":"arc_34_routine_trap","weeks":[62,76],"priority":20,"when":{"none":["arc_34_routine_trap_seen"]}},
+      {"id":"arc_34_two_years_in","weeks":[89,100],"priority":30,"when":{"none":["arc_34_two_years_in_seen"],"unless_deferred":true}},
+      {"id":"arc_year_two_pressure","weeks":[105,115],"priority":40,"when":{"none":["arc_year_two_pressure_seen"]}}
+    ],
+    "third_year_memories": [
+      {"id":"arc_35_birthday","weeks":[100,112],"priority":10,"when":{"father_passed":false,"none":["arc_35_birthday_seen"]}},
+      {"id":"arc_year_two_half","weeks":[122,140],"priority":20,"when":{"all":["arc_midpoint_reckoning_seen"],"none":["arc_year_two_half_seen"],"unless_deferred":true}},
+      {"id":"arc_35_alone","weeks":[116,128],"priority":30,"when":{"none":["arc_35_alone_seen"]}},
+      {"id":"arc_why_gangnam_real","weeks":[115,140],"priority":40,"when":{"none":["arc_why_gangnam_real_seen"],"unless_deferred":true}},
+      {"id":"arc_35_orthodox_weight","weeks":[108,138],"priority":50,
+       "when":{"none":["arc_35_orthodox_weight_seen","arc_35_unorthodox_weight_seen"],"min_route_total":4},
+       "prefer":{"orthodox_at_least_tied":true},"fallback":"arc_35_unorthodox_weight"}
+    ],
+    "fourth_year_opening": [
+      {"id":"arc_35_path_cost","weeks":[148,160],"priority":10,"when":{"all":["arc_goal_vertigo_seen"],"none":["arc_35_path_cost_seen"],"unless_deferred":true}},
+      {"id":"arc_35_habit_check","weeks":[151,164],"priority":20,"when":{"all":["arc_35_path_cost_seen"],"none":["arc_35_habit_check_seen"],"unless_deferred":true}},
+      {"id":"arc_36_reality_check","weeks":[154,166],"priority":30,"when":{"all":["arc_35_habit_check_seen"],"none":["arc_36_reality_check_seen"]}},
+      {"id":"arc_year_three_crossroads","weeks":[154,170],"priority":40,"when":{"all":["arc_36_reality_check_seen"],"none":["arc_year_three_crossroads_seen"]}}
+    ],
+    "fourth_year_pressures": [
+      {"id":"arc_36_father_comes_to_seoul","weeks":[155,178],"priority":10,"when":{"all":["arc_father_01_seen"],"father_passed":false,"none":["arc_36_father_visit_seen"]}},
+      {"id":"arc_1b_isolation","weeks":[145,185],"priority":20,"when":{"min_assets":1000000000,"unless_deferred":true,"none":["arc_1b_isolation_seen"]}},
+      {"id":"arc_36_body_signal","weeks":[163,172],"priority":30,"when":{"none":["arc_36_body_signal_seen"]}},
+      {"id":"arc_36_trust_crack","weeks":[150,178],"priority":40,"when":{"none":["arc_36_trust_crack_seen"]}}
+    ],
+    "late_recovery": [
+      {"id":"arc_year_three_half","weeks":[169,184],"priority":10,"when":{"unless_deferred":true,"none":["arc_year_three_half_seen"]}},
+      {"id":"arc_36_night_doubt","weeks":[180,187],"priority":20,"when":{"unless_deferred":true,"none":["arc_36_night_doubt_seen"]}},
+      {"id":"arc_37_burn_or_light","weeks":[204,214],"priority":30,"when":{"none":["arc_37_burn_or_light_seen"]}}
+    ],
+    "final_half": [
+      {"id":"arc_37_ending_peace","weeks":[222,236],"priority":10,"when":{"unless_finale_locked":true,"none":["arc_37_ending_peace_seen"]}},
+      {"id":"arc_endgame_sixmonths","weeks":[216,237],"priority":20,"when":{"unless_finale_locked":true,"none":["arc_endgame_sixmonths_seen"],"unless_w220_reserved":true}}
     ]
   }
 }

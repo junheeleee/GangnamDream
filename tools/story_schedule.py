@@ -17,13 +17,16 @@ LOSS_QUERY = ', {"unrealized_loss": _has_current_investment_loss}'
 WORK_QUERY = ', {"father_passed": father_is_passed, "story_rule": _story_event_prerequisites_met}'
 RULE_QUERY = ', {"story_rule": _story_event_prerequisites_met}'
 AGE_QUERY = ', {"preview_only": preview_only}'
+FINALE_QUERY = ', {"finale_locked": chapter5_finale_locked, "w220_reserved": _chapter5_general_w220_reserves_generic}'
 SLOT_CONTEXT = {
+    "final_half": FINALE_QUERY,
     "year_boundary": AGE_QUERY, "asset_milestones": FATHER_CONTEXT,
     "specialization": RULE_QUERY, "specialization_outcomes": RULE_QUERY,
     "first_salary": PAY_QUERY, "first_loss": LOSS_QUERY,
     "work_and_assets": WORK_QUERY, "wealth_isolation": FATHER_CONTEXT,
     "opening": FATHER_CONTEXT, "new_game_plus": FATHER_CONTEXT, "father_calls": FATHER_CONTEXT,
     "exam_calendar": EXAM_PROBE, "study_and_exam": EXAM_SNAPSHOT,
+    "third_year_memories": FATHER_CONTEXT, "fourth_year_pressures": FATHER_CONTEXT,
 }
 CALL = re.compile(r'var (\w+) := STORY_SCHEDULER\.pick\("(\w+)", (?:t|GameState\.turn), f(?:' +
                   "|".join(map(re.escape, dict.fromkeys(SLOT_CONTEXT.values()))) + r')?\)')
@@ -52,10 +55,10 @@ def validate_conditions(conditions, where, *, alternative=False):
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "first_line", "closed_visit", "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read", "choice_receipt", "unmet",
-        "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
+        "unless_finale_locked", "unless_w220_reserved", "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week", "guarantee_reserved",
         "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
-        "min_investment_skill", "unrealized_loss", "story_rule",
+        "min_investment_skill", "unrealized_loss", "story_rule", "min_route_total", "orthodox_at_least_tied",
         "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
     for field in ("week_after_choice", "after_flag_week", "unless_consumed", "unless_completed", "hanbit_requires"):
         if field in conditions:
@@ -66,11 +69,12 @@ def validate_conditions(conditions, where, *, alternative=False):
             require(alternative and type(week) is int and 1 <= week <= 240, where + " " + field)
     if "from_week" in conditions and "through_week" in conditions:
         require(conditions["from_week"] <= conditions["through_week"], where + " week interval")
-    for field in ("min_job_tenure", "max_job_tenure", "min_investment_skill"):
+    for field in ("min_job_tenure", "max_job_tenure", "min_investment_skill", "min_route_total"):
         if field in conditions:
             require(type(conditions[field]) is int and conditions[field] >= 0, where + " " + field)
-    for field in (*FILM_CHECKS, "can_upgrade_housing", "paid_job", "standard_pay_window",
-                  "unrealized_loss", "story_rule", "unless_shared_home"):
+    for field in (*FILM_CHECKS, "unless_finale_locked", "unless_w220_reserved",
+                  "can_upgrade_housing", "paid_job", "standard_pay_window",
+                  "unrealized_loss", "story_rule", "unless_shared_home", "orthodox_at_least_tied"):
         if field in conditions:
             require(conditions[field] is True, where + " " + field)
     if "exclude_job_category" in conditions:
@@ -310,8 +314,11 @@ def validate(table, main):
             < order.index("specialization_outcomes"),
             "resignation and asset milestone priority")
     require(order.index("exam_recovery") < order.index("specialization_outcomes")
-            < order.index("jaehyuk_consequences") < order.index("hyunsu_recovery"),
-            "Jaehyuk consequences before Hyunsu recovery")
+            < order.index("jaehyuk_consequences") < order.index("hyunsu_recovery")
+            < order.index("second_year_memories") < order.index("third_year_memories")
+            < order.index("fourth_year_opening") < order.index("fourth_year_pressures")
+            < order.index("late_recovery") < order.index("final_half"),
+            "Jaehyuk and Hyunsu before memories, then receipts, pressures, recovery and final half")
     pending_sources = set()
     for var, slot in calls:
         bridge = ""
@@ -344,6 +351,10 @@ def validate(table, main):
             require(type(first) is int and 1 <= first <= 240 and
                     (last is None or type(last) is int and first <= last <= 240), where + " weeks")
             validate_conditions(row["when"], where)
+            if slot == "final_half":
+                require(row["when"].get("unless_finale_locked"), where + " missing finale lock")
+                require(("unless_w220_reserved" in row["when"]) == (row["id"] == "arc_endgame_sixmonths"),
+                        where + " W220 replaces only the six-month scene")
             if "read_affinity_first" in row:
                 relation = row["when"].get("relationship", {})
                 require(slot == "asset_milestones" and row["read_affinity_first"] is True
@@ -421,6 +432,9 @@ def validate(table, main):
                     if "unread_introduction" in condition:
                         require("fallback" not in row and condition is row["when"],
                                 where + " ambiguous introduction")
+                    if "unless_finale_locked" in condition or "unless_w220_reserved" in condition:
+                        require(SLOT_CONTEXT.get(slot) == FINALE_QUERY and condition is row["when"],
+                                where + " missing finale context or partial gate")
                     if "age" in condition:
                         require(SLOT_CONTEXT.get(slot) == AGE_QUERY, where + " missing preview context")
                     if "father_passed" in condition:
@@ -489,7 +503,7 @@ def flag_reads():
                             yield flag, f"story_schedule.json [{slot}/{row['id']}]"
 
 
-def legacy_pick(rows, state, *, father_passed=None):
+def legacy_pick(rows, state, *, father_passed=None, finale_locked=None):
     """arc_flow_sim has no FullStoryFlow session, so Hanbit never blocks rescue."""
     def matches(c):
         # The legacy simulation never enters a FullStoryFlow session.
@@ -511,11 +525,15 @@ def legacy_pick(rows, state, *, father_passed=None):
             return False
         if c.get("unless_shared_home") and state.uses_shared_home_presentation():
             return False
+        if c.get("unless_finale_locked") and finale_locked is not False:
+            return False
         if any(key not in state.flags for key in c.get("present", [])):
             return False
         if not all(state.flags.get(k) for k in c.get("all", [])):
             return False
         if any(state.flags.get(k) for k in c.get("none", [])):
+            return False
+        if c.get("unless_w220_reserved") and state.t <= 220 and state.chapter5_general_finale_w220_available(220):
             return False
         if "max_job_tenure" in c and (not state.current_job or state.job_tenure > c["max_job_tenure"]):
             return False
@@ -551,6 +569,10 @@ def legacy_pick(rows, state, *, father_passed=None):
             if ("unless_completed" in c and isinstance(completed, list)
                     and c["unless_completed"] in completed):
                 return False
+        if "min_route_total" in c and state.route_orthodox + state.route_unorthodox < c["min_route_total"]:
+            return False
+        if c.get("orthodox_at_least_tied") and state.route_orthodox < state.route_unorthodox:
+            return False
         if "tendency" in c and c["tendency"] != getattr(state, "tendency_realized", ""):
             return False
         if "any_of" in c and not any(matches(branch) for branch in c["any_of"]):

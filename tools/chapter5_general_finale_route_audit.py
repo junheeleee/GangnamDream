@@ -22,6 +22,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
 
+import story_schedule
+
 
 ROOT = Path(__file__).resolve().parents[1]
 KO_DIR = ROOT / "content" / "events"
@@ -1147,11 +1149,18 @@ def validate_runtime(
     arc_router = function_block(main_game, "_next_arc_id")
     w211_index = arc_router.find('return "arc_y5_general_name_boundary_exact"')
     w220_index = arc_router.find('return "arc_y5_general_debt_memory_reconnect"')
-    peace_index = arc_router.find('return "arc_37_ending_peace"')
-    if w211_index < 0 or w220_index < 0 or peace_index < 0 \
-            or not w211_index < w220_index < peace_index:
+    recovery_index = arc_router.find('STORY_SCHEDULER.pick("final_half"')
+    if not 0 <= w211_index < w220_index < recovery_index:
         errors.append(
             "MainGame W211/W220 general sources lost authored priority/order")
+    try:
+        rows = story_schedule.read(main_game)["final_half"]
+        targets = list(story_schedule.targets(rows))
+        for event_id in ("arc_37_ending_peace", "arc_endgame_sixmonths"):
+            if targets.count(event_id) != 1:
+                errors.append(f"Missing or duplicate final-half recovery: {event_id}")
+    except (ValueError, KeyError) as exc:
+        errors.append(f"Invalid final-half recovery: {exc}")
     validate_w220_reservation_boundary(main_game, errors)
     if 'return "arc_y5_general_last_page_instruction"' in arc_router:
         errors.append("MainGame still routes the removed W229 general source")
