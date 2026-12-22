@@ -2,7 +2,8 @@
 
 ## 2026-12-23
 
-- 원고 재검토 지적 일곱 개를 [고쳤다](queue_backlog/CLAUDE-DRAFT-REVIEW-REQUEST-2026-12-22.md). 177주 서류는 거래 약속을 지켰는지에 따라 원본과 요약으로 갈린다. 원고의 이름은 `{full_name}`으로 읽는다. 문서만.
+- 다은 편을 네 언어로 옮겼다(`tools/daeun_ep4/episode_*.json`). 본편 반영은 Codex.
+- 원고 재검토 지적 일곱 개를 [고쳤다](queue_backlog/CLAUDE-DRAFT-REVIEW-REQUEST-2026-12-22.md). 문서만.
 - PR #122에 203f99eec를 합쳤다. [남은 원고 차이](queue_backlog/CLAUDE-DRAFT-REVIEW-REQUEST-2026-12-22.md)와 번역·등급 원장 확인. 일본어와 간·번체별로 빠진 문구 24개, 폐기된 안내 1개와 7e4d85e79의 가상 회사명 131건을 대조했다. 본편에는 「옆방」만 반영했다.
 - 현수 「옆방」 5언어. 12판과 옛 저장의 답 40개 대조.
 - [다은에게 답을 미룬 뒤](queue_archive/ORDER-731-TITLES.md) 92주 두 장면 이관. 14판과 저장 151개 대조.
