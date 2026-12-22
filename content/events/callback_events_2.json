@@ -578,7 +578,7 @@
   {
     "id": "callback_holiday_skipped_rift",
     "title": "아버지의 명절 전화",
-    "description": "설날 저녁, 아버지에게 전화가 왔다.\n\n“밥은 먹었냐?”\n\n전화기 너머로 수저 부딪히는 소리가 났다.",
+    "description": "설날 저녁, 아버지에게 전화가 왔다.\n\n“밥은 묵었나.”\n\n전화기 너머로 수저 부딪히는 소리가 났다.",
     "category": "family",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -603,7 +603,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"나도 먹었다.\"\n그게 끝이었다.\n5분도 안 되는 통화였다.\n끊고 나서 한참 폰을 들고 있었다."
+        "result_text": "\"나도 묵었다.\"\n그게 끝이었다.\n5분도 안 되는 통화였다.\n끊고 나서 한참 폰을 들고 있었다."
       },
       {
         "text": "\"아버지, 죄송해요. 다음엔 꼭 내려갈게요\"",
