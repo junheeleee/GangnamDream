@@ -134,6 +134,11 @@
       {"id":"arc_daeun_01_meet","weeks":[12,null],"priority":10,"when":{"none":["arc_daeun_met"],"first_meeting":"daeun"}},
       {"id":"arc_daeun_02_regular","weeks":[34,null],"priority":20,"when":{"all":["arc_daeun_met"],"relationship":{"person":"daeun","min_affinity":8,"shop_invitation":true},"none":["arc_daeun_regular_seen"]}}
     ],
+    "daeun_future": [
+      {"id":"arc_daeun_04b_future","weeks":[86,null],"priority":10,"when":{"all":["daeun_together_path"],"none":["arc_daeun_04b_seen"]}},
+      {"id":"arc_daeun_ghost","weeks":[72,null],"priority":20,"when":{"all":["daeun_let_her_go"],"none":["arc_daeun_ghost_seen"]}},
+      {"id":"arc_daeun_regret_draft","weeks":[84,null],"priority":30,"when":{"all":["daeun_let_her_go","arc_daeun_ghost_seen"],"none":["arc_daeun_regret_seen"]}}
+    ],
     "father_calls": [
       {"id":"arc_father_01_call","weeks":[14,null],"priority":10,"when":{"father_passed":false,"none":["arc_father_01_seen"]}},
       {"id":"arc_father_quiet_call","weeks":[16,19],"priority":20,"when":{"father_passed":false,"all":["arc_father_01_seen"],"none":["arc_father_quiet_call_seen"]}},

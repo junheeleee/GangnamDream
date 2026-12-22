@@ -9052,17 +9052,12 @@ func _next_arc_id(
 	if t >= 76 and f.get("daeun_chose_her", false) \
 			and not f.get("arc_daeun_04_seen", false):
 		return "arc_daeun_04_morning"
-	if t >= 86 and f.get("daeun_together_path", false) \
-			and not f.get("arc_daeun_04b_seen", false):
-		return "arc_daeun_04b_future"
-	# ── 다은 에필로그 — 보낸 경우 ──
-	if t >= 72 and f.get("daeun_let_her_go", false) \
-			and not f.get("arc_daeun_ghost_seen", false):
-		return "arc_daeun_ghost"
-	if t >= 84 and f.get("daeun_let_her_go", false) \
-			and f.get("arc_daeun_ghost_seen", false) \
-			and not f.get("arc_daeun_regret_seen", false):
-		return "arc_daeun_regret_draft"
+
+	# 두 경로가 함께 남은 옛 저장에서는 미래에 관한 대화가 먼저다.
+	var daeun_future := STORY_SCHEDULER.pick("daeun_future", t, f)
+	if not daeun_future.is_empty():
+		return daeun_future
+
 	# ── 다은 05 — 함께 가는 경로 (committed 이후 일상) ──
 	if t >= 96 and not VISITS.daeun_ended() and f.get("daeun_close_bond", false) \
 			and not f.get("arc_daeun_05_together_seen", false):

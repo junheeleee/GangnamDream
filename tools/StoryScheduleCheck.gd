@@ -25,6 +25,7 @@ func _ready() -> void:
 	_check_settlement_and_wall()
 	_check_previous_run()
 	_check_first_meetings()
+	_check_daeun_future()
 	_check_father_calls()
 	_check_exam_calendar()
 	_check_exam_recovery()
@@ -293,6 +294,34 @@ func _check_first_meetings() -> void:
 	_expect(SCHEDULE.pick("investment_guidance", 12, {
 		"arc_sangchul_met_seen": true, HANBIT.RECEIPT[HANBIT.APPLICATION]: true,
 	}), FILM.BROKER_CONVERSATION, "legacy guidance")
+
+
+func _check_daeun_future() -> void:
+	const SLOT := "daeun_future"
+	const FUTURE := "arc_daeun_04b_future"
+	const NEWS := "arc_daeun_ghost"
+	const DRAFT := "arc_daeun_regret_draft"
+	var flags := {"daeun_let_her_go": true}
+	_expect(SCHEDULE.pick(SLOT, 71, flags), "", "before the photo")
+	_expect(SCHEDULE.pick(SLOT, 72, flags), NEWS, "the photo is available")
+	_expect(SCHEDULE.pick(SLOT, 84, flags), NEWS, "late photo before the draft")
+	flags.arc_daeun_ghost_seen = true
+	_expect(SCHEDULE.pick(SLOT, 83, flags), "", "wait after seeing the photo")
+	_expect(SCHEDULE.pick(SLOT, 84, flags), DRAFT, "draft after either photo choice")
+	flags.arc_daeun_regret_seen = true
+	_expect(SCHEDULE.pick(SLOT, 240, flags), "", "do not repeat the draft")
+	flags = {"daeun_together_path": true}
+	_expect(SCHEDULE.pick(SLOT, 85, flags), "", "before the future conversation")
+	_expect(SCHEDULE.pick(SLOT, 86, flags), FUTURE, "future without a separation")
+	flags.daeun_let_her_go = true
+	_expect(SCHEDULE.pick(SLOT, 85, flags), NEWS, "mixed save before week 86")
+	_expect(SCHEDULE.pick(SLOT, 86, flags), FUTURE, "future before the photo")
+	flags.arc_daeun_ghost_seen = true
+	_expect(SCHEDULE.pick(SLOT, 240, flags), FUTURE, "future before a late draft")
+	flags.arc_daeun_04b_seen = true
+	_expect(SCHEDULE.pick(SLOT, 240, flags), DRAFT, "the two receipts are independent")
+	flags.erase("daeun_let_her_go")
+	_expect(SCHEDULE.pick(SLOT, 240, flags), "", "a photo receipt alone cannot open a draft")
 
 
 func _check_father_calls() -> void:
