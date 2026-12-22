@@ -252,7 +252,7 @@
    ]
   },
   "arc_intro_04_hyunsu": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-23",
    "checks": [
     {
      "kind": "first_meeting",
@@ -276,7 +276,7 @@
     },
     {
      "kind": "housing",
-     "quote": "고시원 공용 주방 앞 복도",
+     "quote": "고시원 공용 주방",
      "require": [
       {
        "path": "housing",

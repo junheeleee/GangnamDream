@@ -2,19 +2,19 @@
   {
     "id": "arc_hyunsu_night_talk",
     "title": "2 AM, Ramyeon",
-    "description": "It was two in the morning in the goshiwon's shared kitchen.\n\n{name} came out to get something from the fridge and found Hyunsu there.\n\nHyunsu had spent four years studying for the civil service exam. Usually he had his earphones in and a lecture playing. Tonight he'd torn open a pack of instant noodles and was just staring out the window.\n\n{name} put some water on to boil. “Not studying tonight?” Hyunsu turned. His eyes were a little red.\n\n“What about you, hyung? Do you think it’ll work out if you keep at it?”",
+    "description": "It was two in the morning in the goshiwon's shared kitchen.\n\nTwo mugs stood upright on the shelf. As {name} opened the fridge, he spotted Hyunsu at the table. He hadn’t even opened his noodles.\n\n“Not cooking those?”\n\n“If I cook them, I’ll have to eat them.”\n\nHyunsu held out a stack of flash cards bound with a rubber band. “Quiz me on ten? Just ten.”\n\n{name} pulled a card at random. He had no idea what he was reading out loud. Hyunsu even gave him the statute numbers. Ten for ten.\n\n“How’s this taking you four years?”\n\nHe wished he could take that back. Hyunsu squared the cards and slipped the band around them.\n\n“Beats me. I get them all right in my room.”\n\nHe filled the pot. This time he’d bought the eggs. Hyunsu fiddled with the rubber band until the water boiled.\n\n“Do you think I’ll ever get anywhere if I keep at it?”",
     "choices": [
       {
         "text": "\"Of course. What's the alternative?\"",
-        "result_text": "\"I guess that's enough then.\" Hyunsu started eating his ramyeon again — like he'd confirmed something.\n\nThat night, they both ate in silence. The only sound in the kitchen was the hum of the refrigerator."
+        "result_text": "“Huh. I never thought about that.” Hyunsu finally tore the packet open. As he dropped in the noodles, he murmured, “I really haven’t.”\n\n“On exam day, if you hear me leave in the morning, just… know I’ve gone, okay? No need to see me off.”\n\n“That’s all?”\n\n“Yeah. It’s a funny feeling, going out and coming back without anybody knowing.”\n\nHe found the date on his phone and typed in “Hyunsu.” Hyunsu peered over and scratched his cheek.\n\n“I said all you had to do was know.”"
       },
       {
         "text": "\"I don't know. But if I don't try, it's definitely not happening.\"",
-        "result_text": "Hyunsu smiled. \"That's somehow scarier to hear.\"\n\nA short silence. A car passed outside. The ramyeon had gone soggy, but neither of them touched it."
+        "result_text": "“That’s even scarier.” Hyunsu took out a notebook and scribbled something.\n\n“Don’t write that down.”\n\n“Too late.”\n\n“On exam day, if you hear me leave in the morning, just… know I’ve gone, okay? No need to see me off.”\n\n“That’s all?”\n\n“Yeah. It’s a funny feeling, going out and coming back without anybody knowing.”\n\nHe found the date on his phone and typed in “Hyunsu.” Hyunsu peered over and scratched his cheek.\n\n“I said all you had to do was know.”"
       },
       {
         "text": "\"What about you? Do you think you'll make it?\"",
-        "result_text": "Hyunsu was quiet for a while. \"...I don't know. And that's what scares me most.\"\n\nThey ate ramyeon together without another word."
+        "result_text": "The pot boiled over. Neither of them moved at first.\n\n“In my room, yeah.” Hyunsu turned down the heat. “In my room I think I can.”\n\n“On exam day, if you hear me leave in the morning, just… know I’ve gone, okay? No need to see me off.”\n\n“That’s all?”\n\n“Yeah. It’s a funny feeling, going out and coming back without anybody knowing.”\n\nHe found the date on his phone and typed in “Hyunsu.” Hyunsu peered over and scratched his cheek.\n\n“I said all you had to do was know.”"
       }
     ]
   },

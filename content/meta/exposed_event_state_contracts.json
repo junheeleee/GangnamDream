@@ -673,7 +673,8 @@
     ],
     "arc_gosiwon_wall": [
       "housing",
-      "location"
+      "location",
+      "relationship"
     ],
     "arc_housing_new_life": [
       "housing",

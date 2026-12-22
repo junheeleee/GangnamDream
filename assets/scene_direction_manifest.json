@@ -3803,7 +3803,7 @@
       "to_surface": "current_housing",
       "audio_policy": "crossfade",
       "reduced_motion": "static_fade",
-      "from_surface": "goshiwon_hallway",
+      "from_surface": "goshiwon_shared_kitchen",
       "arrival_cue_ko": "현수가 들어간 뒤",
       "arrival_cue_en": "After Hyunsu went back inside"
     },
@@ -4012,7 +4012,7 @@
     },
     "arc_job_vs_invest->arc_hyunsu_night_talk": {
       "mode": "explicit_move",
-      "to_surface": "goshiwon_hallway",
+      "to_surface": "goshiwon_shared_kitchen",
       "audio_policy": "crossfade",
       "reduced_motion": "static_fade",
       "from_surface": "office",
