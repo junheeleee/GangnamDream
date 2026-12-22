@@ -109044,8 +109044,8 @@
         "target_sha256": "c3cbb6b133c8750eb8e71e930f9c8a191c94f7283514233f99091ef7e4ba145e"
       },
       "events:arc_ch1_career_first_spec:/choices/0/result_text": {
-        "source_sha256": "7ea30bdd154327918713f64feb630fea40737e615eab589d11c5a50c1617c9ac",
-        "target_sha256": "b4df746c20398c70dfabe9a1e6b999b5062fd4c91141d5be896a35a588c01070"
+        "source_sha256": "fc901db85d8fcb407bffcd66b1c57f2dff7202193d554eb898f0291e85e80034",
+        "target_sha256": "6e83e53606122611e391f42f6a8fdd5ac1e1d56f93d693dbfd43ca14ae693a96"
       },
       "events:arc_ch1_career_first_spec:/choices/0/text": {
         "source_sha256": "07431f22baffc768185ed524e21cf715263270da19a668efaa6240e4c10aff57",
@@ -165506,8 +165506,8 @@
         "target_sha256": "8d87bfa5cbbc7a1c7eb7078c0c1d4b19bc7a63adc6f926b16020d4ef4dd877a2"
       },
       "events:arc_ch1_career_first_spec:/choices/0/result_text": {
-        "source_sha256": "7ea30bdd154327918713f64feb630fea40737e615eab589d11c5a50c1617c9ac",
-        "target_sha256": "d66a7ef626613553dd88c00847b2cbaf533367491fcd24b1df3c55e3a3e1a7e8"
+        "source_sha256": "fc901db85d8fcb407bffcd66b1c57f2dff7202193d554eb898f0291e85e80034",
+        "target_sha256": "e68b674ca698a1193893d60bc733831ba84b033d42fc5b4c270ee97b43425640"
       },
       "events:arc_ch1_career_first_spec:/choices/0/text": {
         "source_sha256": "07431f22baffc768185ed524e21cf715263270da19a668efaa6240e4c10aff57",
@@ -228152,8 +228152,8 @@
         "target_sha256": "13c7d5fcb9e46068c0c4b77bc5bce97fe40f023a23d9f74d79aebe8d9c0bc35e"
       },
       "events:arc_ch1_career_first_spec:/choices/0/result_text": {
-        "source_sha256": "7ea30bdd154327918713f64feb630fea40737e615eab589d11c5a50c1617c9ac",
-        "target_sha256": "574a6c2ee86e02b4480ceb2bd786caab49364565044f6c071781a8aba8c0d9d4"
+        "source_sha256": "fc901db85d8fcb407bffcd66b1c57f2dff7202193d554eb898f0291e85e80034",
+        "target_sha256": "953d557a038a1240ad8d0b938817acfff610634f0cbc9545e82fe155170f43c1"
       },
       "events:arc_ch1_career_first_spec:/choices/0/text": {
         "source_sha256": "07431f22baffc768185ed524e21cf715263270da19a668efaa6240e4c10aff57",
@@ -244089,7 +244089,7 @@
       }
     }
   },
-  "accepted_sha256": "5ef6164e76aa3b002f65dc3aeb75dd30df2362e1bf6365dace040e58e76b1720",
+  "accepted_sha256": "02b3f58b029372989289f1721dab96b70ff64d0dd4f02466a83dbb533556b122",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
