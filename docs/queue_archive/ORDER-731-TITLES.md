@@ -1404,4 +1404,35 @@
 - [x] 3f99ca73a와 직전 12판 대비 2,880주 장면 2,834건과 선택 2,774건이 같았다. 직전과 결과 2,714건, 순자산, 엔딩도 같았다. 지연과 만난 판은 165주에 기다리겠다고 답해 194주에 서울 귀환을 봤다. 같은 시드에서 부산 생활을 지키라고 답한 추가 판은 같은 주에 부산 소식을 받았다. 두 번째 추가 판에서는 85주에 다은을 붙잡아 지연의 제안을 받지 않았고 다은과 끝났다. 두 추가 판도 이관 전후 240주 장면과 선택·결과·엔딩을 각각 대조했다.
 - [x] 기존 저장 142개와 이관 전 실제 선택 화면 세 개, 두 사람과 모두 가까운 상태를 따로 만든 호환성 시험용 저장 한 개를 확인했다. 두 마음 장면은 새 게임에서 확인한 것으로 세지 않았다. 시험용 저장에서 진행 목록에 예전 장면이 남아 있으면 원본도 불러오기를 거부했다. 시험용 사본의 진행 목록과 열린 장면을 일치시켜 재검증했다. 제품의 복구 조건은 그대로다. 네 장면 아홉 답을 다섯 언어로 골라 본문 응답과 이후 상태가 이관 전후 같음을 확인했다.
 - 근거는 build/schedule731/batch38의 before.log, after.log, types.log, review/impact.log, complete.log, verify.log, cross.log, extra.log, session.log, news-report.log, held-report.log, dual-verified.log, resume-check.log, languages.log와 seoul-*/results.json이다.
-- [ ] 원격 검사 통과 뒤 다은과의 2주년과 결혼 소식을 옮긴다. 부산행 문자 예약, 실제로 소식을 들은 주부터 24주가 지난 경우, 날짜가 없는 옛 저장의 121주 경계를 확인한다.
+- [x] 3cb91ab2e의 [원격 검사](https://github.com/junheeleee/GangnamDream/actions/runs/50989339205) 통과. 다음 순서는 12월 22일 사용자 요청으로 변경했다.
+
+### 12월 22일 · 원고 검토와 일정표의 경계
+
+- 다은의 2주년 이관을 보류한다. 3cb91ab2e의 `_next_arc_id`에서 직접 반환하는 `arc_` 장면 73개와 [PR #122 검토 요청서](https://github.com/junheeleee/GangnamDream/blob/abb49c0800654072e1b19ba44e8b328588427548/docs/queue_backlog/CLAUDE-DRAFT-REVIEW-REQUEST-2026-12-22.md)의 39개를 대조했다. 요청서의 39개는 모두 원래 자리에 둔다. 기존 순서를 지키려면 보류 장면 앞뒤로 일정표 호출을 나눈다. 현재 옛 저장 때문에 먼저 옮겨야 할 예외는 없다.
+- 사용자 재지시에 따라 서울 방문까지 마친 시점에 원고를 먼저 읽는다. 이번 원고와 설계는 모두 제안이다. 현행 장면과 기능, 다섯 해의 선택 기록을 대조해 요청서 끝에 채택·수정·제외와 이유를 한 줄씩 남긴다. 기존에 작성한 34개 목록은 비교용이다. 실제로 유지할 장면부터 옮기고, 대체할 장면은 이중 작업하지 않는다.
+
+| 묶음 | 수 | 장면 ID에서 공통 접두사 `arc_`를 뺀 이름 |
+|---|---:|---|
+| 다은과 약속한 뒤 | 3 | daeun_04b_future, daeun_ghost, daeun_regret_draft |
+| 답을 미룬 뒤 | 2 | daeun_05_breaking, daeun_05_uncertain |
+| 상철과 가족, 지연의 성 | 4 | sangchul_offguard, sangchul_human, sangchul_known_reflex, sangchul_jiyeon_reveal |
+| 반환점과 목표 | 3 | midpoint_reckoning, social_comparison, goal_vertigo |
+| 사기 이후와 투자 | 2 | after_scam, late_game_push |
+| 다은의 소식과 현수의 전화 | 3 | daeun_later_echo, hyunsu_lifeline_call, daeun_year3_apart |
+| 민서 | 4 | minseo_01_meet, minseo_02_real, minseo_03_arrival, minseo_03b_not_arrived |
+| 다은과 지연의 후반부 | 5 | daeun_year4_quiet, daeun_y5_feelings, jiyeon_y5_feelings, y4_marriage_talk, daeun_year5_apart |
+| 2년 차의 생활 | 3 | y2_sangchul_first_favor, y2_worn_face, y2_hyunsu_night_bus |
+| 3년 차의 장부와 현수 | 3 | y3_ledger_grind, y3_ledger_kept, y3_hyunsu_verdict |
+| 4년 차에 돌아오는 선택 | 2 | y4_network_bill, y4_folded_time |
+
+`arc_y4_marriage_talk`은 175~188주와 193주 이후 두 자리에서 열려도 한 장면이다. 두 자리 모두 남긴다. 같은 함수의 `hyunsu_pass_news`, `hyunsu_year4_echo`, `hyunsu_year5_call`은 접두사가 달라 73개에서 빠졌다. 주별 일정이므로 세 건은 별도 집계한다.
+
+#### 주간 일정표 밖에 둘 장면
+
+- `arc_date_namsan_{daeun,jiyeon}`, `arc_date_park_{daeun,jiyeon}` 네 건은 데이트를 선택한 뒤 누적 횟수, 계절, 실제로 만날 수 있는지에 따라 열린다. 주간 자동 장면으로 바꾸면 약속 없이 방문하거나 데이트 비용이 두 번 나갈 수 있다.
+- `arc_season_{cherry,sea,fireworks,snow}_{daeun,jiyeon}` 여덟 건은 같은 데이트에서 남산과 놀이공원 다음에 판정한다. 계절별 방문 연도와 수집 기록을 남긴다. 부산에서 만나는 여름 바다도 이곳에서 결정한다.
+- `arc_housing_keepsake`는 이사가 성사돼 떠나는 집의 물건을 정한 때에만 열린다. 결혼 뒤 경제상 주거 등급만 바뀌는 이동은 제외한다.
+- `arc_year1_scene`부터 `arc_year5_scene`까지 다섯 건은 그해 실제 겪은 장면 중 고르는 화면이다. 주차는 일정으로 관리하되 후보가 셋 미만일 때 건너뛴 기록과 이미 고른 기록은 연말 선택 함수에서 관리한다.
+- `arc_final_countdown`과 `arc_final_week`은 240주 전용 경로가 열리지 않을 때만 쓰는 마지막 순서다. 해당 주의 우선순위는 보존하고 연인과 진로에 따라 실제로 열리는 마지막 장면은 기존 엔딩 분기가 정한다.
+
+고향 방문 두 장면, 지연과 좁은 방 두 장면, 두 사람의 결혼 첫날밤 등은 함수 밖에 있어도 주간 진행 중에 판정한다. 위의 제외 목록에 넣지 않는다. 예약 소비, 다른 사건의 선택 결과, 진행 중 저장 복구는 해당 기능이 계속 맡는다.
