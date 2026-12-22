@@ -1455,7 +1455,13 @@
 
 ### 12월 22일 · 현수 시험 결과와 옛 저장
 
-- [~] 착수. PR #122의 사용자 결정에 맞춰 새로 결과를 받는 현수는 불합격 뒤 회계 일을 시작한다. 응원은 두 사람 사이에만 영향을 준다. 결과를 보기 전의 저장과 이미 합격했거나 합격 장면이 열린 저장은 따로 검사한다. 다은 장면 이관과 분리한다.
+- [x] 범위. PR #122의 사용자 결정에 맞춰 새로 결과를 받는 현수는 불합격 뒤 회계 일을 시작한다. 응원은 두 사람 사이에만 영향을 준다. 결과를 보기 전의 저장과 이미 합격했거나 합격 장면이 열린 저장은 따로 검사한다. 다은 장면 이관과 분리한다.
 - 대상은 content/meta/{story_schedule,demo_core_loop_v2}.json, scenes/MainGame.gd의 기존 시험 분기, tools/{StoryScheduleCheck.gd,ManualSaveCheck.gd,demo_core_loop_v2_audit.py}, docs/{STORY_BIBLE,DECISIONS,CODEX_QUEUE,WORK_LOG}.md, CLAUDE.md와 이 기록이다. 장면 본문과 번역은 유지한다.
-- [~] 검사 보완. tools/arc_flow_sim.py가 합격 장면을 새로 예약하는 시작 주차를 요구했다. 옛 저장의 장면 자료와 효과는 남기고 새 주간·선택·예약 경로에서는 합격 장면으로 들어갈 수 없도록 검사한다.
-- [~] 검사 보완. tools/exposed_state_consistency_audit.py와 content/meta/exposed_event_state_contracts.json에서 현수 합격만 새로 열 수 있는 장면에서 제외한다. 저장 전용으로 구분해 그 방의 주인, 주거, 장소와 인물 관계 검사를 유지한다.
+- [x] 검사 보완. tools/arc_flow_sim.py가 합격 장면을 새로 예약하는 시작 주차를 요구했다. 옛 저장의 장면 자료와 효과는 남기고 새 주간·선택·예약 경로에서는 합격 장면으로 들어갈 수 없도록 검사한다.
+- [x] 검사 보완. tools/exposed_state_consistency_audit.py와 content/meta/exposed_event_state_contracts.json에서 현수 합격만 새로 열 수 있는 장면에서 제외한다. 저장 전용으로 구분해 그 방의 주인, 주거, 장소와 인물 관계 검사를 유지한다.
+
+- [x] [이전 두 수정](https://github.com/junheeleee/GangnamDream/actions/runs/51004311367) 4d6cffc49 전체 통과. [원고 검토](https://github.com/junheeleee/GangnamDream/blob/bbdf2005476a8e538c03cefe3de767cb91f571de/docs/queue_backlog/CLAUDE-DRAFT-REVIEW-REQUEST-2026-12-22.md#codex-의견)에서 현수의 확정 사항을 바로잡았다. 쓴다 11개, 고쳐서 쓴다 48개, 안 쓴다 8개다. 새 원고는 본편에 넣지 않았다.
+- [x] 예약 우선순위 두 곳에서 응원 뒤 합격을 제거했다. 시험 전날 함께 문제를 풀거나 쉬라고 했거나 답하지 못한 기억은 유지한다. 결과를 이미 봤으면 다시 부르지 않는다. 직접 진입 421개와 후속 포함 577개, 별도 저장 전용 1개다. 합격 장면만 옮겼는지 이전 목록과 대조하고 주거·관계·장소 검사도 유지했다. 영향 검사 134개를 통과했다.
+- [x] 12판 2,880주에 장면 2,834건, 선택 2,774건의 순서와 결말이 같았다. 모두 27주 불합격, 31주 후속, 42주 진로 변경, 73주 회계법인 취업 소식을 봤다. 이전 12판과 달라진 104주 상철 기사 속 회사명은 한도원건설 반영 뒤 현수 수정 전 버전으로 그 경로를 다시 돌려 결과와 순자산까지 비교했다. 기준표는 바꾸지 않았다.
+- [x] 정규 12판에 없는 응원 기록을 넣은 별도 시험에서는 같은 출발점에서 27주 합격·80주 발령이 27주 불합격·73주 취업으로 바뀌었다. 수정 전 26주 시험 화면, 27주 합격 본문과 결과, 80주 발령, 151주 사진, 200주 전화 저장을 다섯 언어에서 다시 열었다. 결과가 아직 정해지지 않았던 26주 저장에서만 불합격으로 넘어갔다. 이 30회와 별도로 일반 저장 23개를 대조했다.
+- 자료는 build/schedule731/hyunsu-result의 profiles.log, check-prepared.log, cold2.log, prior-name.log, verify.log에 있다.
