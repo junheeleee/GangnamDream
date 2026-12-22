@@ -62793,7 +62793,7 @@
       },
       "events:hyunsu_result_fail:/description_memory_if_known/relationship_memory:hyunsu:hyunsu_exam_eve_rest_protected": {
         "source_sha256": "223c7baa02b8c11e79ae6ce408620fffa407ffb14d5479ee98110ce82ad3628e",
-        "target_sha256": "fa4c20f19be016f10cf8933ffe8beadf4284990e9527df160934950eef68d73c"
+        "target_sha256": "dcb3cad490a80f28bd92cb56e7b6bb536f2fe6f681af0ee5c8158eee63d2e867"
       },
       "events:hyunsu_result_fail:/title": {
         "source_sha256": "a98e87b74752b362b4038013f1cf33ecbe5a20154a1ba0c1204aef3f5fcd9f63",
@@ -68045,7 +68045,7 @@
       },
       "events:hyunsu_reunion_later:/description": {
         "source_sha256": "8e4554f2b919d8d7d8b6ebb31516f9e89f37abbc7f52a764cf3a54826bc18cc0",
-        "target_sha256": "84255944c7c03cc273937603c5b7f86b368def83187bb79f738886bbe5aece63"
+        "target_sha256": "99bfe5b5b5490542e6b9354e271ecbf5fb2621a3a0f2f93cabfa2d5134efe4c1"
       },
       "events:hyunsu_reunion_later:/title": {
         "source_sha256": "e21e16213c358c77602e4d3cede0622dbdca98257882e3feb50b501860de41ed",
@@ -68061,7 +68061,7 @@
       },
       "events:hyunsu_reunion_meet:/choices/1/result_text": {
         "source_sha256": "dbf16cc0386f2e36f978b8cb051029bf9123a0c76a74ad3a3d47e82b71de76aa",
-        "target_sha256": "ab58a11ef485691cd1565f8d6ba0d4702a03289b1742e3b3bbafafde28e8f8bf"
+        "target_sha256": "c74e3275b4a65314b7b17b96681b71bbd7c41f49385cdcfd4ac8aa00bbdf99e7"
       },
       "events:hyunsu_reunion_meet:/choices/1/text": {
         "source_sha256": "c5c30f24aa698244c9d1be82b37a3fc708a3c1e52e88487b1afdf4945d489b98",
@@ -68081,7 +68081,7 @@
       },
       "events:hyunsu_reunion_memory:/choices/0/result_text": {
         "source_sha256": "ef7ce201a49cc78928b5a73de184f289aecf7f004ef3457fa79a7cfd6b748d36",
-        "target_sha256": "739b69e34d3b8ebd0f469160447221d3702f006a7a9edeb934e20dc6001bf692"
+        "target_sha256": "77cca669ced84e949a5d440f1eef778eec24e16c7215837caf58d4f8041a1675"
       },
       "events:hyunsu_reunion_memory:/choices/0/text": {
         "source_sha256": "c9236291c3927920d4e2968c2502b6e717695b07a2eb0a3a77d5d776bf243569",
@@ -244101,7 +244101,7 @@
       }
     }
   },
-  "accepted_sha256": "2eb9518226d4381581893ab439711bab5cc9fa8ab909361e0662d077863aab5b",
+  "accepted_sha256": "62272978169c6f208e2fd5c16414e522979e55ee364be717cfd1dc864781ca48",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
