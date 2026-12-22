@@ -6430,6 +6430,7 @@ func _check_hyunsu_call_end() -> void:
 					and _hyunsu_call_choice_count(choice_index) == 1,
 				"Hyunsu call did not apply its original choice once %s/%d" % [language, choice_index])
 			var applied: Dictionary = GameState.serialize().duplicate(true)
+			var result_blocks := str(registry_event.choices[choice_index].result_text).split("\n\n")
 			var seen_sources: Array[int] = []
 			var page_guard: int = 0
 			while bool(_story.get("_pending_after_result")) and page_guard < 64:
@@ -6452,7 +6453,7 @@ func _check_hyunsu_call_end() -> void:
 				_story.call("_on_advance")
 				page_guard += 1
 			_expect(not bool(_story.get("_pending_after_result")) \
-					and seen_sources == ([0, 1] if choice_index == 1 else [0, 1, 2]),
+					and seen_sources == range(result_blocks.size()),
 				"Hyunsu call failed to consume every authored result block %s/%d" % [language, choice_index])
 			if choice_index == 0:
 				_story.call("_finish_story_scene_transition")

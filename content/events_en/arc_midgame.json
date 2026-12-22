@@ -119,15 +119,15 @@
   {
     "id": "arc_hyunsu_new_path",
     "title": "Hyunsu's New Path",
-    "description": "Hyunsu called after eleven that night.\n\n“I’m moving out of the goshiwon. All packed. Two whole boxes, and one’s just exam books.”\n\n“Even the administrative law book?”\n“Nobody’s buying that one. Good luck finding a line I haven’t highlighted.”\n\nA while back, {name} had sent him a photo of his notebook. His expenses were off by 30,000 won. He’d spent an hour adding them up. Hyunsu spotted it at a glance.\n\n“You topped up your transit card once and wrote it down twice.”\n\nThen Hyunsu had asked for last month’s pages too. They were still matching receipts after one in the morning when {name} finally found out Hyunsu had majored in accounting.\n\n“How come you never told me?”\n“You never asked. I’d almost forgotten myself.”\n\nNow {name} could hear a printer going in the background. Hyunsu had signed up for daytime accounting classes and found evening work entering figures at a tax accountant’s office. He’d rented a room nearby.\n\n“Hey, we never did settle up for those eggs, did we?”\n\n“Eleven eggs. That’s 3,300 won.”\n“You said I wouldn’t last here if I started counting.”\n“That’s why I waited till I was moving out.”\n\nHyunsu laughed. “I’m kidding. You cook next time.”",
+    "description": "Hyunsu called after eleven that night.\n\n“I’m moving out of the goshiwon. All packed. Two whole boxes, and one’s just exam books.”\n\n“Even the administrative law book?”\n“Nobody’s buying that one. Good luck finding a line I haven’t highlighted.”\n\nA while back, {name} had sent him a photo of his notebook. His expenses were off by 30,000 won. He’d spent an hour adding them up. Hyunsu spotted it at a glance.\n\n“You topped up your transit card once and wrote it down twice.”\n\nThen Hyunsu had asked for last month’s pages too. They were still matching receipts after one in the morning when {name} finally found out Hyunsu had majored in accounting.\n\n“How come you never told me?”\n“You never asked. I’d almost forgotten myself.”\n\nOver the phone, {name} heard the clatter of keys, then a printer starting up. Hyunsu had signed up for daytime accounting classes and found evening work entering figures at a tax accountant’s office. He’d rented a room nearby.\n\n“Hey, we never did settle up for those eggs, did we?”\n\n“Eleven eggs. That’s 3,300 won.”\n“You said I wouldn’t last here if I started counting.”\n“That’s why I waited till I was moving out.”\n\nHyunsu laughed. “I’m kidding. You cook next time.”",
     "choices": [
       {
       "text": "“Good for you. If it’s what you want, go for it.”",
-      "result_text": "“What if I screw it up?”\n“Come over for ramyeon.”\n\nIt took Hyunsu a moment to stop laughing long enough to answer.\n\n“Let me measure the water.”"
+      "result_text": "“What if I screw it up?”\n“Come over for ramyeon.”\n\nIt took Hyunsu a moment to stop laughing long enough to answer.\n“Let me measure the water.”\n\nOnly after he hung up did he realize he’d forgotten to ask when Hyunsu was moving."
       },
       {
         "text": "“When do you start on the books?”",
-        "result_text": "“Monday. I’ve never kept books for a client, so I practiced a bit yesterday.”\n\nThe printer stopped.\n\n“On what?”\n“Those pages you sent. You counted that top-up twice last month too.”"
+        "result_text": "“Monday. I’ve never kept books for a client, so I practiced a bit yesterday.”\n\nThe printer stopped. The keys started up again.\n\n“On what?”\n“Those pages you sent. You counted that top-up twice last month too.”"
       },
       {
       "text": "Offer no advice. Listen to the end.",

@@ -7793,6 +7793,9 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 		if _pending_result_choice_index == 0 and source > 0:
 			# Only the first choice sees the open workbook inside his room.
 			background_id = "hyunsu_exam_room"
+		elif _pending_result_choice_index == 1 and source == 0:
+			# He takes both cans back to his own room before the later encounter.
+			background_id = "goshiwon_room"
 		elif _pending_result_choice_index == 1 and source == 1 \
 				and _result_location_cut_page > 0 and _para_index < _result_location_cut_page:
 			# The eye contact after the sound stops belongs in the hall.

@@ -1768,6 +1768,10 @@
       ],
       "include_on_change": [
         {
+          "paths": ["content/events*/arc_hyunsu.json", "content/events*/arc_midgame.json"],
+          "tools": ["tools/run_story_background_context_check.py", "tools/ManualSaveCheck.tscn"]
+        },
+        {
           "paths": ["content/events*/arc_year_close.json"],
           "tools": ["tools/chapter4_causal_route_audit.py", "tools/ChapterFourRelationshipCheck.tscn"]
         }
@@ -3968,6 +3972,9 @@
         "content/events_en/social_independence.json",
         "content/events/hidden_events.json",
         "content/events_en/hidden_events.json",
+        "content/events*/arc_hyunsu.json",
+        "content/events*/arc_midgame.json",
+        "assets/m07_hyunsu_washbasin_cut.tres",
         "tools/StoryBackgroundContextCheck.gd",
         "tools/StoryBackgroundContextCheck.gd.uid",
         "tools/StoryBackgroundContextCheck.tscn",
@@ -4146,6 +4153,8 @@
         "systems/Chapter5FinaleRoute.gd",
         "systems/InvestmentSystem.gd",
         "tools/chapter5_general_finale_route_audit.py",
+        "content/events*/arc_hyunsu.json",
+        "content/events*/arc_midgame.json",
         "tools/ManualSaveCheck.gd",
         "tools/ManualSaveCheck.gd.uid",
         "tools/ManualSaveCheck.tscn"
