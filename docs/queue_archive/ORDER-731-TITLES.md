@@ -1389,4 +1389,10 @@
 - [ ] 원격 검사 통과 뒤 민준이 먼저 건 전화와 지연의 부산 첫 전화부터 옮긴다. 서울 방문 시 다은과의 관계, 5년 차에 돌아오는 경우와 부산 소식만 듣는 경우의 차이도 확인한다.
 
 - [x] [상철의 기사와 지연의 부산행](https://github.com/junheeleee/GangnamDream/actions/runs/50943057196) 9215fad1c 원격 두 브랜치 일치. 12경로 240주 비교와 전체 검사 통과.
-- [~] 착수. 민준이 아버지에게 먼저 거는 전화와 지연이 부산에서 거는 전화를 일정표로 옮긴다. 아버지의 생사 기록과 지연이 떠난 시점, 두 전화가 같은 주에 겹칠 때의 순서와 진행 중인 저장을 확인한다. 만지는 파일은 content/meta/story_schedule.json, scenes/MainGame.gd, tools/{StoryScheduleCheck.gd,event_graph.py}, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록.
+- [x] 착수. 민준이 먼저 거는 전화와 지연이 부산에서 거는 전화를 일정표로 옮긴다. 아버지의 생사 기록과 지연이 떠난 시점, 두 전화가 같은 주에 겹칠 때의 순서와 진행 중인 저장을 확인한다. 만지는 파일은 content/meta/story_schedule.json, scenes/MainGame.gd, tools/{StoryScheduleCheck.gd,event_graph.py}, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록.
+- [x] 9215fad1c에서 21fceba0a로 두 통화를 옮겼다. 민준이 누구에게 전화할지 고르는 장면은 아버지가 살아 계신 130~155주에 열린다. 지연의 전화는 부산으로 떠난 뒤 145주부터 받을 수 있다. 145~155주에 둘 다 가능하면 민준의 선택을 먼저 보여 준다. 아버지 별세 기록이 있어도 부산 전화는 열렸다. 49묶음 165행 148개 장면. _next_arc_id 830줄.
+- [x] Godot에서 실제 진행과 미리보기, 예약, 아버지의 생사 기록, 두 통화의 순서를 바꿔 이관 전후 61,440건의 장면과 상태를 대조했다. 별도 모의 판정 81,920건, 잘못된 입력 34건, 영향 검사 118개 통과. 기존 아크 시뮬레이션 출력도 일치했다.
+- [x] 3f99ca73a와 직전 12판 대비 2,880주 장면 진입 2,834건과 선택 2,774건이 같았다. 직전과 두 장면 본문, 전체 결과 2,714건, 자산과 엔딩도 같았다. ‘먼저 거는 전화’는 열한 판에서 130주에, 가족을 챙긴 한 판에서 131주에 열렸다. 지연과 만난 판에서는 110주에 지연이 부산으로 떠났고 148주에 전화가 왔다.
+- [x] 기존 저장 140개와 이관 전 두 전화에서 만든 저장을 확인했다. 다섯 언어로 각 답을 골라 복구 뒤 결과와 다음 장면을 비교했다. 아버지에게 건 경우와 현수에게 건 경우에 각자 통화 기록이 남았다. 전화를 걸다 끊으면 양쪽 모두 기록되지 않았다. 부산 전화에서 보고 싶다고 답한 경우에만 더 만나고 싶다는 선택이 기록됐다.
+- 근거는 build/schedule731/batch37의 before.log, after.log, types.log, review/impact.log, complete.log, cross.log, verify.log, extra.log, session.log, choices/results.json, languages.log와 call-*/results.json이다.
+- [ ] 원격 검사 통과 뒤 지연이 서울에 잠시 온 장면과 5년 차에 돌아오거나 부산에서 소식을 전하는 두 갈래를 옮긴다. 다은과의 관계가 끝났는지, 옛 저장에 인물 정보가 없을 때 어떤 기록이 생기는지 확인한다.
