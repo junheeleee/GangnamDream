@@ -55,6 +55,7 @@ func _ready() -> void:
 	_check_late_recovery()
 	_check_final_half()
 	_check_third_year_returns()
+	_check_first_and_busan_calls()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1655,13 +1656,37 @@ func _check_third_year_returns() -> void:
 	_expect(SCHEDULE.pick(SLOT, 109, flags, living), "", "too early for Busan")
 	for week: int in [110, 135]:
 		_expect(SCHEDULE.pick(SLOT, week, flags, living), DEPARTURE, "Busan window")
-	_expect(SCHEDULE.pick(SLOT, 136, flags, living), "", "Busan expired")
+	_expect(SCHEDULE.pick(SLOT, 136, flags, living), "arc_minjun_first_call", "first call after departure window")
 	GameState.deferred_events = [{"event_id": DEPARTURE, "trigger_turn": 120}]
 	_expect(SCHEDULE.pick(SLOT, 110, flags, living), "", "reserved departure")
 	GameState.deferred_events = []
 	flags.arc_y3_jiyeon_departure_seen = true
-	_expect(SCHEDULE.pick(SLOT, 135, flags, living), "", "no repeated departure")
+	_expect(SCHEDULE.pick(SLOT, 135, flags, living), "arc_minjun_first_call", "no repeated departure")
 	GameState.deferred_events = queue
+
+
+func _check_first_and_busan_calls() -> void:
+	const SLOT := "third_year_returns"
+	const FIRST := "arc_minjun_first_call"
+	const BUSAN := "arc_jiyeon_year4_call"
+	var living := {"father_passed": false}
+	var passed := {"father_passed": true}
+	var flags := {"arc_y3_jiyeon_departure_seen": true}
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	_expect(SCHEDULE.pick(SLOT, 130, {}), "", "unknown father state")
+	_expect(SCHEDULE.pick(SLOT, 130, {}, living), FIRST, "first call independent of Jiyeon")
+	_expect(SCHEDULE.pick(SLOT, 156, {}, living), "", "no Busan call before departure")
+	for week: int in [129, 130, 144, 145, 155, 156, 239]:
+		var from_busan := BUSAN if week >= 145 else ""
+		var expected := FIRST if week >= 130 and week <= 155 else from_busan
+		_expect(SCHEDULE.select(rows, week, flags, living), expected, "call priority at week %d" % week)
+		_expect(SCHEDULE.pick(SLOT, week, flags, passed), from_busan, "only Jiyeon can call at week %d" % week)
+	flags.arc_minjun_first_call_seen = true
+	_expect(SCHEDULE.pick(SLOT, 144, flags, living), "", "too soon for Busan")
+	_expect(SCHEDULE.pick(SLOT, 145, flags, living), BUSAN, "first call already made")
+	flags.arc_jiyeon_year4_call_seen = true
+	_expect(SCHEDULE.pick(SLOT, 145, flags, living), "", "neither call repeats")
 
 
 func _check_jaehyuk_approach() -> void:

@@ -9418,16 +9418,6 @@ func _next_arc_id(
 	if not returning.is_empty():
 		return returning
 
-	# 먼저 거는 전화 — 민준의 첫 능동적 연락 (Y3후반~Y4초)
-	if t >= 130 and t <= 155 \
-			and not father_is_passed \
-			and not f.get("arc_minjun_first_call_seen", false):
-		return "arc_minjun_first_call"
-	# 한지연 Y4 — 부산 첫 전화 (출발 이후 t>=145)
-	if t >= 145 \
-			and f.get("arc_y3_jiyeon_departure_seen", false) \
-			and not f.get("arc_jiyeon_year4_call_seen", false):
-		return "arc_jiyeon_year4_call"
 	# 한지연 Y4 서울 방문 — 다은 연인 경로면 갈등 버전, 아니면 일반 버전
 	if t >= 165 and t <= 192 \
 			and f.get("arc_jiyeon_year4_call_seen", false) \
