@@ -203,10 +203,10 @@
 
 | 사건 | 구간 | 줄거리 | 모으는 원고 |
 |---|---|---|---|
-| 5-1 둘의 자리, 혼자의 자리 | W197~W208 | 결혼하는 판은 지금 결혼식 7장면을 그대로 쓴다. 혼자인 판은 현수와의 국밥이 이 자리를 맡는다 | `arc_daeun_wedding_*`, `arc_jiyeon_wedding_*`, `arc_y5_gukbap_hyunsu` |
-| 5-2 탄원서 한 장 | W212~W216 | 상철이 용서했다는 서명을 부탁한다. 3-3에서 고른 답이 이 종이 앞에서 다시 시험받는다 | `arc_y5_sangchul_petition` |
-| 5-3 서울 첫날 | W218~W226 | 막 올라온 사람이 고향 게시판에서 민준에게 묻는다. 5년 전 1+1을 건네받던 민준이 이번에는 건네는 쪽이다 | `arc_y4_first_room`, `arc_y4_first_list`, `arc_y5_first_table`, `arc_y5_first_call`/`_first_map` |
-| 5-4 마지막 서명 | W234~W240 | **정점.** 마지막 겨울, 아버지와의 통화 또는 빈자리, 첫 줄과 마지막 줄을 나란히 놓는 밤 | `arc_pre_ending_winter`, `arc_pre_ending_father_call`/`arc_father_legacy`, `arc_final_countdown`, `arc_final_week` |
+| 5-1 맨 나중에 / 첫 손님 / 미역국 | W197~W208 | 다은: 반지 대신 나온 오백 원([원고](CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md)). 지연: 구슬이 안 구르는 집, 두 아버지의 상견례, 국숫집 예식([원고](CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md)). 혼자: 스무 명분 미역국([원고](CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md)). 세 판 모두에 재혁이 돌아온다 | `arc_daeun_wedding_*`, `arc_jiyeon_wedding_*`, `arc_y5_gukbap_hyunsu`, `arc_y5_jaehyuk_*` |
+| 5-2 여덟 집 | W212~W216 | 상철이 아버지의 이름을 대신 써 달라고 한다. 쓰거나, 거절하거나, 창원에 데려간다. 평상에서 타는 커피 한 잔([원고](CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md)) | `arc_y5_sangchul_petition` |
+| 5-3 하나 더 | W220~W226 | 창원에서 막 올라온 스물일곱 살. 1+1을 건네거나, 소개비 육백을 받는다([원고](CLAUDE-Y5-EP3-FIRSTDAY-DRAFT-2026-12-22.md)) | `arc_y4_first_room`, `arc_y4_first_list`, `arc_y5_first_table`, `arc_y5_first_call`/`_first_map` |
+| 5-4 이름 쓰는 칸 | W234~W240 | **정점.** 4번 창구, 책상 위의 물건들, 계약서 한 장, “재밌더나”, 첫 줄과 마지막 줄([원고](CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md)) | `arc_pre_ending_*`, `arc_father_legacy`, `arc_final_countdown`, `arc_final_week`, `arc_daeun_final_choice*`, `arc_jiyeon_verdict*` |
 
 - 고향 게시판 이야기는 지금 여섯 토막으로 1년에 걸쳐 흩어져 있다. 하나로 모으면 1년 차 편의점과 짝이 되는 장면이 된다.
 - 결말 35종과 `finish_run` 판정은 바꾸지 않는다.
@@ -241,6 +241,8 @@
 **주의.** 이 장면들이 세우는 플래그를 나중 장면·결말·경로 판정이 읽는다(예: `final_burn`, `midpoint_*`, `gangnam_reason_*`, `year3_*`). 새 사건의 선택이 같은 플래그를 이어받은 뒤에만 쉬게 한다.
 
 ## 8. 순서
+
+**다섯 해의 한국어 초안이 모두 나왔다(12-22).** 지금 게임과 무엇이 달라지는지는 [비교표](CLAUDE-ASIS-TOBE-2026-12-22.md)에 모았다.
 
 **원고가 끝난 뒤 바로 넣지 않는다.** Codex가 읽고 의견을 내는 단계를 먼저 거친다([검토 요청서](CLAUDE-DRAFT-REVIEW-REQUEST-2026-12-22.md)). 지나온 이야기를 다시 읽는 자리는 [다시 펴는 수첩](CLAUDE-NOTEBOOK-DESIGN-2026-12-22.md)에 따로 설계했다.
 

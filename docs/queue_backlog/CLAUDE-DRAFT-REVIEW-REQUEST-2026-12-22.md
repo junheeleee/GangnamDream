@@ -4,7 +4,7 @@
 
 ## 순서
 
-1. Claude가 5년 차까지 원고를 끝낸다. Codex는 일정표 정리를 끝낸다. 둘 다 끝나야 읽기를 시작한다.
+1. Claude가 5년 차까지 원고를 끝낸다. **끝났다(12-22).** Codex는 일정표 정리를 끝낸다. 그 뒤에 읽기를 시작한다.
 2. Codex가 읽고 이 문서 맨 아래에 의견을 쓴다. 원고 파일과 `content/`는 고치지 않는다.
 3. Claude가 의견마다 받아들임, 다르게 고침, 그대로 둠 가운데 하나로 답하고 원고를 고친다.
 4. 두 의견이 갈린 것만 사용자가 정한다.
@@ -22,7 +22,7 @@
 | 2년 차 | [재혁](CLAUDE-Y2-EP1-JAEHYUK-DRAFT-2026-12-22.md), [20분](CLAUDE-Y2-EP2-JIYEON-DRAFT-2026-12-22.md), [정선](CLAUDE-Y2-EP3-JEONGSEON-DRAFT-2026-12-22.md), [갈림길](CLAUDE-Y2-EP4-DAEUN-DRAFT-2026-12-22.md), [손님](CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md), [문손잡이](CLAUDE-Y2-EP5-DOORKNOB-DRAFT-2026-12-22.md) |
 | 3년 차 | [이번 주까지만](CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md), 연인의 사건 셋([다은](CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md), [지연](CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md), [혼자](CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md)), [삽](CLAUDE-Y3-EP2-SHOVEL-DRAFT-2026-12-22.md), [임가](CLAUDE-Y3-EP3-IMGA-DRAFT-2026-12-22.md), [값](CLAUDE-Y3-EP4-PRICE-DRAFT-2026-12-22.md) |
 | 4년 차 | [먼저 도착한 사람](CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md), [세 갈래](CLAUDE-Y4-EP2-THREE-DRAFT-2026-12-22.md), [새벽 두 시 십이 분](CLAUDE-Y4-EP3-DOOR212-DRAFT-2026-12-22.md), [창원](CLAUDE-Y4-EP4-CHANGWON-DRAFT-2026-12-22.md) |
-| 5년 차 | 집필 전. 나오면 여기에 더한다 |
+| 5년 차 | 결혼 또는 생일([다은](CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md), [지연](CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md), [혼자](CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md)), [여덟 집](CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md), [하나 더](CLAUDE-Y5-EP3-FIRSTDAY-DRAFT-2026-12-22.md), [이름 쓰는 칸](CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md) |
 
 ## 듣고 싶은 것
 
@@ -32,6 +32,7 @@
 4. **지금 게임이 더 나은 곳.** 흡수하기로 한 장면 가운데 남기는 편이 나은 것.
 5. **만들기 어려운 곳.** 저장, 선택 갈래, 그림, 소리, 돈의 균형.
 6. **나라면 다르게 할 것.** 다섯 해를 통틀어 한 가지만.
+7. **5년 차의 두 겹.** 새 사건 넷과 지금 있는 투자·직장·창업 계약 줄기가 같은 때에 있다. 어느 것을 줄이는 편이 나은가. 5-4 배치 메모를 본다.
 
 칭찬과 전체 점수는 쓰지 않는다. 동의하지 않는 것은 돌려 말하지 않는다. 쓰는 형식은 `사건 / 장면 / 원문 한 줄 / 무엇이 문제인가 / 이렇게 바꾸면`이고, 영향이 큰 것부터 쓴다.
 
