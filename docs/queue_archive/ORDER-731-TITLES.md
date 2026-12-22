@@ -1396,3 +1396,6 @@
 - [x] 기존 저장 140개와 이관 전 두 전화에서 만든 저장을 확인했다. 다섯 언어로 각 답을 골라 복구 뒤 결과와 다음 장면을 비교했다. 아버지에게 건 경우와 현수에게 건 경우에 각자 통화 기록이 남았다. 전화를 걸다 끊으면 양쪽 모두 기록되지 않았다. 부산 전화에서 보고 싶다고 답한 경우에만 더 만나고 싶다는 선택이 기록됐다.
 - 근거는 build/schedule731/batch37의 before.log, after.log, types.log, review/impact.log, complete.log, cross.log, verify.log, extra.log, session.log, choices/results.json, languages.log와 call-*/results.json이다.
 - [ ] 원격 검사 통과 뒤 지연이 서울에 잠시 온 장면과 5년 차에 돌아오거나 부산에서 소식을 전하는 두 갈래를 옮긴다. 다은과의 관계가 끝났는지, 옛 저장에 인물 정보가 없을 때 어떤 기록이 생기는지 확인한다.
+
+- [x] [민준과 지연의 전화](https://github.com/junheeleee/GangnamDream/actions/runs/50967822989) a7a858d9c 원격 두 브랜치 일치. 12경로 240주 비교와 전체 검사 통과.
+- [~] 착수. 서울에 잠깐 온 지연과 만나는 두 경우, 서울로 돌아오거나 부산에서 소식을 전하는 두 경우를 옮긴다. 다은과 헤어진 뒤 남은 기록, 인물 정보가 없는 저장, 두 사람 모두 만날 수 있는 주의 순서를 검증한다. 만지는 파일은 content/meta/story_schedule.json, scenes/MainGame.gd, systems/StoryScheduler.gd, tools/{StoryScheduleCheck.gd,story_schedule.py,arc_flow_sim.py,event_graph.py}, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록.
