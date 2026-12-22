@@ -41,6 +41,16 @@ BRIDGE_SLOTS = ("first_settlement", "thin_wall", "investment_guidance",
 STORY_RULES = json.loads((ROOT / "content/meta/story_rules.json").read_text(encoding="utf-8"))["events"]
 
 
+def gd_flag_list(path, key):
+    body = (ROOT / path).read_text(encoding="utf-8").split("const " + key + " := [", 1)[1].split("]", 1)[0]
+    return set(re.findall(r'"([a-z0-9_]+)"', body))
+
+
+# Use the same separation receipts as StoryVisits.daeun_ended and arc_flow_sim.
+DAEUN_EXITS = (gd_flag_list("autoloads/GameState.gd", "DAEUN_CHOICE_SEPARATION_FLAGS")
+               | gd_flag_list("systems/StoryVisits.gd", "DA_END"))
+
+
 def require(ok, where):
     if not ok:
         raise ValueError("invalid story schedule: " + where)
@@ -53,7 +63,7 @@ def name(key):
 def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
-        "first_line", "closed_visit", "full_run", "tendency", "any_of", "min_assets", "assets_below", "housing",
+        "first_line", "closed_visit", "full_run", "tendency", "any_of", "unless_daeun_ended", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read", "choice_receipt", "unmet",
         "unless_finale_locked", "unless_w220_reserved", "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week", "guarantee_reserved",
@@ -72,7 +82,7 @@ def validate_conditions(conditions, where, *, alternative=False):
     for field in ("min_job_tenure", "max_job_tenure", "min_investment_skill", "min_route_total"):
         if field in conditions:
             require(type(conditions[field]) is int and conditions[field] >= 0, where + " " + field)
-    for field in (*FILM_CHECKS, "unless_finale_locked", "unless_w220_reserved",
+    for field in (*FILM_CHECKS, "unless_daeun_ended", "unless_finale_locked", "unless_w220_reserved",
                   "can_upgrade_housing", "paid_job", "standard_pay_window",
                   "unrealized_loss", "story_rule", "unless_shared_home", "orthodox_at_least_tied"):
         if field in conditions:
@@ -172,9 +182,12 @@ def validate_conditions(conditions, where, *, alternative=False):
         require(conditions["min_assets"] < conditions["assets_below"], where + " assets")
     if "relationship" in conditions:
         r = conditions["relationship"]
-        require(isinstance(r, dict) and set(r) <= {"person", "min_affinity", "stages", "shop_invitation"}
+        require(isinstance(r, dict) and set(r) <= {"person", "min_affinity", "stages", "shop_invitation", "read_stage"}
                 and name(r.get("person")) and len(r) > 1, where)
         require(type(r.get("min_affinity", 0)) is int, where)
+        if "read_stage" in r:
+            require(alternative and r["read_stage"] is True and set(conditions) == {"relationship"}
+                    and set(r) == {"person", "stages", "read_stage"}, where + " legacy stage read")
         if "shop_invitation" in r:
             require(r["shop_invitation"] is True and r["person"] == "daeun"
                     and "min_affinity" in r, where + " shop invitation")
@@ -335,6 +348,7 @@ def validate(table, main):
                    rf'\1if not {var}\.is_empty\(\){bridge}:\n{effect}\1\treturn {var}$')
         require(re.search(pattern, block), slot + " must return the chosen event")
         priorities = set()
+        lazy_cast = False
         require(isinstance(slots[slot], list) and slots[slot], slot)
         for row in slots[slot]:
             core = {"id", "weeks", "priority", "when"}
@@ -405,6 +419,9 @@ def validate(table, main):
                         where + " receipt must gate the whole row")
             for guard in (row["when"], row.get("prefer", {})):
                 for condition in (guard, *guard.get("any_of", [])):
+                    if condition.get("relationship", {}).get("read_stage"):
+                        require(condition is guard["any_of"][-1], where + " stage read must come last")
+                        lazy_cast = True
                     if any(field in condition for field in FILM_CHECKS):
                         # The disclosure also accepts a phone exchange saved before
                         # FullStoryFlow. The invitation itself still needs a live session.
@@ -456,9 +473,9 @@ def validate(table, main):
                     if "unless_deferred" in condition:
                         require("fallback" not in row, where + " ambiguous pending target")
         # Rows with a lazy cast read must run after all higher-priority rows.
-        if any("read_affinity_first" in row for row in slots[slot]):
+        if lazy_cast or any("read_affinity_first" in row for row in slots[slot]):
             require([row["priority"] for row in slots[slot]] == sorted(priorities),
-                    slot + " early affinity read requires priority order")
+                    slot + " lazy cast read requires priority order")
     scheduled = {event for rows in slots.values() for event in targets(rows)}
     require(pending_sources <= scheduled, "unknown deferred event " + str(sorted(pending_sources - scheduled)))
     validate_hanbit(slots["hanbit_recruitment"])
@@ -487,6 +504,9 @@ def flag_reads():
                         for clause in rule_clauses(row["id"]):
                             if clause["path"].startswith("flags."):
                                 yield clause["path"][6:], f"story_rules.json [{slot}/{row['id']}]"
+                    if branch.get("unless_daeun_ended"):
+                        for flag in sorted(DAEUN_EXITS):
+                            yield flag, f"story_schedule.json [{slot}/{row['id']}]"
                     if branch.get("jiyeon_shared_number"):
                         yield "jiyeon_shared_phone", f"story_schedule.json [{slot}/{row['id']}]"
                     if branch.get("pending_invitation"):
@@ -574,6 +594,8 @@ def legacy_pick(rows, state, *, father_passed=None, finale_locked=None):
         if c.get("orthodox_at_least_tied") and state.route_orthodox < state.route_unorthodox:
             return False
         if "tendency" in c and c["tendency"] != getattr(state, "tendency_realized", ""):
+            return False
+        if c.get("unless_daeun_ended") and any(state.flags.get(k) for k in DAEUN_EXITS):
             return False
         if "any_of" in c and not any(matches(branch) for branch in c["any_of"]):
             return False

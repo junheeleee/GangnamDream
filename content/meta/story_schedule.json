@@ -266,7 +266,18 @@
       {"id":"arc_jiyeon_real_reason","weeks":[75,105],"priority":30,"when":{"all":["arc_jiyeon_epilogue_seen"],"none":["arc_jiyeon_real_reason_seen"]}},
       {"id":"arc_y3_jiyeon_departure","weeks":[110,135],"priority":40,"when":{"all":["arc_jiyeon_real_reason_seen"],"none":["arc_y3_jiyeon_departure_seen"],"unless_deferred":true}},
       {"id":"arc_minjun_first_call","weeks":[130,155],"priority":50,"when":{"father_passed":false,"none":["arc_minjun_first_call_seen"]}},
-      {"id":"arc_jiyeon_year4_call","weeks":[145,null],"priority":60,"when":{"all":["arc_y3_jiyeon_departure_seen"],"none":["arc_jiyeon_year4_call_seen"]}}
+      {"id":"arc_jiyeon_year4_call","weeks":[145,null],"priority":60,"when":{"all":["arc_y3_jiyeon_departure_seen"],"none":["arc_jiyeon_year4_call_seen"]}},
+      {"id":"arc_jiyeon_year4_seoul_daeun","weeks":[165,192],"priority":70,
+       "when":{"all":["arc_jiyeon_year4_call_seen"],"none":["arc_jiyeon_year4_seoul_seen"],"unless_daeun_ended":true,
+               "any_of":[{"all":["daeun_together_path"]},{"all":["daeun_close_bond"]},
+                         {"relationship":{"person":"daeun","stages":["lover","together"],"read_stage":true}}]}},
+      {"id":"arc_jiyeon_year4_seoul","weeks":[165,192],"priority":80,
+       "when":{"all":["arc_jiyeon_year4_call_seen"],"none":["arc_jiyeon_year4_seoul_seen"],
+               "any_of":[{"all":["jiyeon_year4_wants_more"]},
+                         {"relationship":{"person":"jiyeon","stages":["honest_together","close","lover","respected","trust"],"read_stage":true}}]}},
+      {"id":"arc_jiyeon_year5_return","weeks":[193,null],"priority":90,
+       "when":{"all":["arc_jiyeon_year4_call_seen"],"none":["arc_jiyeon_year5_return_seen","arc_jiyeon_year5_news_seen"]},
+       "prefer":{"all":["jiyeon_lovers_acknowledged"]},"fallback":"arc_jiyeon_year5_news"}
     ]
   }
 }

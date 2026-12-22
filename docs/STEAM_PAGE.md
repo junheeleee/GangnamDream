@@ -448,7 +448,7 @@ English:
 
 ## 12. 생성형 AI 공시 정본
 
-Steamworks의 [Content Survey 공개 문서](https://partner.steamgames.com/doc/gettingstarted/contentsurvey?l=english)는 플레이어가 소비하는 출시 콘텐츠에 AI 도구가 쓰였으면 사전 생성과 실시간 생성을 구분해 자세히 적도록 요구한다(재확인 2026-11-13). 강남드림의 제작 증거는 **사전 제작 보조만** 가리킨다. 2D 아트·UI 이미지, 이야기 글의 작성·수정, EN·JA·zh-CN·zh-TW 현지화, 코드와 오디오 소스 선별·편집·배열·믹싱이 해당한다. 오디오 원음은 현장·사물 녹음 또는 실악기 녹음 샘플이다. 게임 실행 중 AI 모델을 구동하거나 외부 생성 서비스에 접속하지 않는다.
+Steamworks의 [Content Survey 공개 문서](https://partner.steamgames.com/doc/gettingstarted/contentsurvey?l=english)는 플레이어가 소비하는 출시 콘텐츠에 AI 도구가 쓰였으면 사전 생성과 실시간 생성을 구분해 자세히 적도록 요구한다(재확인 2026-11-13). 강남드림의 제작 증거는 **사전 제작 보조만** 가리킨다. 2D 아트·UI 이미지, 이야기 글의 작성·수정, EN·JA·zh-CN·zh-TW 현지화, 코드, 음악의 작곡·편곡, 오디오 소스 선별·편집·믹싱이 해당한다. 오디오 원음은 현장·사물 녹음 또는 실악기 녹음 샘플이다. 게임 실행 중 AI 모델을 구동하거나 외부 생성 서비스에 접속하지 않는다.
 
 ### Steam Content Survey - 현재 5언어 초안
 
@@ -459,48 +459,32 @@ Steamworks의 [Content Survey 공개 문서](https://partner.steamgames.com/doc/
 #### ko
 
 ```text
-개발 중 2D 배경, 캐릭터 초상화, 이벤트 일러스트와 UI 이미지의 제작, 이야기 글의 작성과 수정, 영어·일본어·중국어(간체·번체) 현지화, 코드 작성·수정, 오디오 소스 선별·편집·배열·믹싱에 생성형 AI의 도움을 받았습니다. 게임에 포함된 결과물은 개발 과정에서 선별·검토하고 필요한 부분을 수정했습니다. 오디오 원음은 현장·사물 녹음 또는 실제 악기를 녹음한 샘플입니다. AI로 텍스트에서 오디오를 생성하거나 코드로 파형을 합성하지 않았습니다. 플레이 중 생성형 AI 콘텐츠를 만들거나 외부 AI 서비스에 접속하지 않습니다.
+개발 중 2D 배경, 캐릭터 초상화, 이벤트 일러스트와 UI 이미지의 제작, 이야기 글의 작성과 수정, 영어·일본어·중국어(간체·번체) 현지화, 코드 작성·수정, 음악의 작곡·편곡, 오디오 소스 선별·편집·믹싱에 생성형 AI의 도움을 받았습니다. 게임에 포함된 결과물은 개발 과정에서 선별·검토하고 필요한 부분을 수정했습니다. 오디오 원음은 현장·사물 녹음 또는 실제 악기를 녹음한 샘플입니다. AI로 텍스트에서 오디오를 생성하거나 코드로 파형을 합성하지 않았습니다. 플레이 중 생성형 AI 콘텐츠를 만들거나 외부 AI 서비스에 접속하지 않습니다.
 ```
 
 #### en
 
 ```text
-During development, generative AI assisted with creating 2D backgrounds, character portraits, event illustrations and UI images; writing and revising the story text; English, Japanese, Simplified Chinese and Traditional Chinese localization; writing and revising code; and selecting, editing, arranging and mixing audio sources. The material included in the game was selected, reviewed and revised where needed during development. The audio sources are field and object recordings or samples recorded from real instruments. We did not use AI text-to-audio generation or code-synthesized waveforms. The game does not generate AI content or connect to external AI services during play.
+During development, generative AI assisted with creating 2D backgrounds, character portraits, event illustrations and UI images; writing and revising the story text; English, Japanese, Simplified Chinese and Traditional Chinese localization; writing and revising code; composing and arranging the music; and selecting, editing and mixing audio sources. The material included in the game was selected, reviewed and revised where needed during development. The audio sources are field and object recordings or samples recorded from real instruments. We did not use AI text-to-audio generation or code-synthesized waveforms. The game does not generate AI content or connect to external AI services during play.
 ```
 
 #### ja
 
 ```text
-開発中、2D背景、キャラクターの立ち絵、イベントイラスト、UI画像の制作、物語の文章の執筆・修正、英語・日本語・中国語（簡体字・繁体字）へのローカライズ、コードの作成・修正、音源の選定・編集・構成・ミキシングに生成AIを補助的に使用しました。ゲームに収録した成果物は開発中に選定・確認し、必要に応じて修正しました。音源は現地や物の音を収録したもの、または実際の楽器を録音したサンプルです。AIでテキストから音を生成したり、コードで波形を合成したりしていません。プレイ中にAIコンテンツを生成することも、外部のAIサービスに接続することもありません。
+開発中、2D背景、キャラクターの立ち絵、イベントイラスト、UI画像の制作、物語の文章の執筆・修正、英語・日本語・中国語（簡体字・繁体字）へのローカライズ、コードの作成・修正、音楽の作曲・編曲、音源の選定・編集・ミキシングに生成AIを補助的に使用しました。ゲームに収録した成果物は開発中に選定・確認し、必要に応じて修正しました。音源は現地や物の音を収録したもの、または実際の楽器を録音したサンプルです。AIでテキストから音を生成したり、コードで波形を合成したりしていません。プレイ中にAIコンテンツを生成することも、外部のAIサービスに接続することもありません。
 ```
 
 #### zh-CN
 
 ```text
-开发过程中，二维背景、角色立绘、剧情插画和界面图像的制作，剧情文本的撰写和修改，英语、日语及简体和繁体中文的本地化，代码的编写和修改，以及音源的筛选、编辑、编排和混音，都使用了生成式 AI 辅助。游戏采用的成果在开发期间经过筛选和检查，并按需修改。音源来自现场录音、物件声音录音或真实乐器的录音采样。未使用 AI 从文本生成音频，也未用代码合成波形。游玩期间不会生成 AI 内容，也不会连接外部 AI 服务。
+开发过程中，二维背景、角色立绘、剧情插画和界面图像的制作，剧情文本的撰写和修改，英语、日语及简体和繁体中文的本地化，代码的编写和修改，音乐的作曲和编曲，以及音源的筛选、编辑和混音，都使用了生成式 AI 辅助。游戏采用的成果在开发期间经过筛选和检查，并按需修改。音源来自现场录音、物件声音录音或真实乐器的录音采样。未使用 AI 从文本生成音频，也未用代码合成波形。游玩期间不会生成 AI 内容，也不会连接外部 AI 服务。
 ```
 
 #### zh-TW
 
 ```text
-開發時，2D 背景、角色立繪、劇情插圖與介面圖像的製作、劇情文字的撰寫與修改、英文、日文及簡體與繁體中文的在地化、程式碼的撰寫與修改，以及音源的挑選、剪輯、編排與混音，都有生成式 AI 協助。遊戲收錄的成果在開發過程中經過挑選與檢視，並視需要修改。音源來自現場錄音、物件聲音錄音，或真實樂器的錄音取樣。未使用 AI 從文字生成音訊，也未以程式碼合成波形。遊玩時不會生成 AI 內容，也不會連線至外部 AI 服務。
+開發時，2D 背景、角色立繪、劇情插圖與介面圖像的製作、劇情文字的撰寫與修改、英文、日文及簡體與繁體中文的在地化、程式碼的撰寫與修改、音樂的作曲與編曲，以及音源的挑選、剪輯與混音，都有生成式 AI 協助。遊戲收錄的成果在開發過程中經過挑選與檢視，並視需要修改。音源來自現場錄音、物件聲音錄音，或真實樂器的錄音取樣。未使用 AI 從文字生成音訊，也未以程式碼合成波形。遊玩時不會生成 AI 內容，也不會連線至外部 AI 服務。
 ```
-
-### 음악을 Suno 곡으로 바꾸는 날 갈아 끼울 문장
-
-지금 음악은 실제 악기 녹음이라 위의 오디오 문장이 맞다. [2026-12-01 사용자 결정](DECISIONS.md)대로
-음악을 Suno 곡으로 바꾸면 “오디오 원음은 …”부터 “… 합성하지 않았습니다.”까지 두 문장이 거짓이 된다.
-Suno 곡이 한 곡이라도 출시 빌드에 들어가는 커밋에서 그 두 문장을 아래로 바꾼다.
-내용물 원장(`content/meta/release_content_inventory.json`)의 같은 설명도 함께 바꾼다.
-일부 곡만 바꾸면 ‘일부 음악은’으로 쓴다.
-
-| 언어 | 바꿔 끼울 문장 |
-|---|---|
-| ko | 음악은 생성형 AI로 만든 곡에서 골라 편집했습니다. 효과음과 환경음은 실제 장소와 사물의 소리를 녹음한 음원입니다. |
-| en | The music was selected and edited from tracks made with generative AI. Sound effects and ambience come from recordings of real places and objects. |
-| ja | 音楽は、生成AIで制作した楽曲から選び、編集したものです。効果音と環境音には、実際の場所や物の音を録音した音源を使用しています。 |
-| zh-CN | 音乐选自生成式 AI 制作的曲目，并经过剪辑。音效和环境音来自真实场所和物件的录音。 |
-| zh-TW | 音樂選自生成式 AI 製作的曲目，並經過剪輯。音效與環境音來自真實場所與物件的錄音。 |
 
 ### Steam Content Survey - 한국어 초안 (이전 보존)
 
@@ -583,7 +567,6 @@ package inventory를 따로 대조한다. Steam 공개 문서는 업로드된 �
 - [ ] 실제 제출 후보가 [체험판 수리 사양](queue_archive/ORDER-831.md)의 M01~M06
       `story_demo_rc`인지 확인. `2026.08.31.1`은 역사본이며, legacy W1~W24 앱은 제외한다.
 - [ ] 상점 페이지에 §12의 AI 보조 번역 고지가 실제로 반영됐는지 확인. 게임 화면에는 넣지 않는다.
-- [ ] 최종 빌드의 음악이 Suno 곡이면 §12의 설문 오디오 문장을 바꿔 끼웠는지 확인.
 - [ ] 최종 후보의 언어 선택·패키징·KO/EN 확정 후 CJK 정합 상태를 확인.
 - **역사·출시 후 보류:** 기존 문항 “JA·zh-CN·zh-TW를 지원 언어로 표시하기 전에 각 원어민 게이트를 확인.”은 최신 C4 고지 기준으로 대체한다. 원어민 판정 OPEN을 GO로 바꾸는 것은 아니다.
 - [ ] 제출 후보의 실제 export와 `docs/CONTENT_RATING_INVENTORY.md`의 패키지·도달 범위를 대조.
