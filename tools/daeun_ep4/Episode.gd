@@ -108,11 +108,20 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	super._apply_authored_result_location(play_cut_cue)
 
 
-func _maybe_change_event_background(paragraph_index: int) -> void:
-	var previous := _event_background_id
-	super._maybe_change_event_background(paragraph_index)
-	if _event_background_id != previous:
-		BGMPlayer.update_event_ambience(_current, "", _event_background_id)
+# StoryMode starts the illustration's audio as soon as it knows the CG id.
+# The first paragraph still takes place at home, before the shop and its fridge.
+func _resolved_event_cg_id() -> String:
+	if int(_current.get("cg_reveal_paragraph", 0)) > 0:
+		return ""
+	return super._resolved_event_cg_id()
+
+
+func _maybe_reveal_event_cg(paragraph_index: int, animate := true) -> void:
+	if not _pending_after_result and _event_cg_reveal_paragraph > 0 \
+			and paragraph_index >= _event_cg_reveal_paragraph and _event_cg_id.is_empty():
+		_event_cg_id = super._resolved_event_cg_id()
+		_event_cg_path = ImageRegistry.get_cg(_event_cg_id)
+	super._maybe_reveal_event_cg(paragraph_index, animate)
 
 
 func _story_selectable_languages() -> Array[String]:
