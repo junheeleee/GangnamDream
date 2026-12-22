@@ -62764,24 +62764,24 @@
         "target_sha256": "2bdd42bfe528ac33a17e08232378ce11cc560fe9dcb03e3d044ae3e78624c6b2"
       },
       "events:hyunsu_result_fail:/choices/0/result_text": {
-        "source_sha256": "15fcffda9c76499e63c2573e72eaafece904c15309e43a9febaafc7e4f3173c3",
-        "target_sha256": "4f43ea0aeed038a4f89c1e3aef581f52be257df2d60ae7cb2afde4af4bb4d1a9"
+        "source_sha256": "2c8cd79fd937a9bc0b596ee6166ca83690252bba3b170cef07e2f080f09af652",
+        "target_sha256": "c5ca5e46977f3e1eb368f22644f94dfd92726904638ceb8019b4090f37b867e2"
       },
       "events:hyunsu_result_fail:/choices/0/text": {
-        "source_sha256": "7484cb1660512b386e10eccaafebf1c29e04ec6621aafaf6a3bd6ffb43fe49c7",
-        "target_sha256": "745e0afa5dea7d71f4a2a33c1f61fe4fcfae7c4e8a175753679e384f08c6fde3"
+        "source_sha256": "907ee62299fd5e0075104583c338e6204ce17bbe9cf54d90a2f410bebb07f7d9",
+        "target_sha256": "51687cde7deefc4a940715cbc4c2e590beeac5188165d3d35e90ab6d05a9cb4b"
       },
       "events:hyunsu_result_fail:/choices/1/result_text": {
-        "source_sha256": "aaefdbf54c9b97f85bf650176716c68916994c95a77820d29b98bf99297c6d92",
-        "target_sha256": "cdb8c2ca35d7929b9f317d94286ae58b7278c0d837df6e9d5c30aa7b760042f3"
+        "source_sha256": "1ce0f71768625b1ca0ffb83e4f3a0da74324e4345a2fc9f4ae6b453b60e3e3df",
+        "target_sha256": "4aa061597396ef42db464690e9a7c826828ad2f360984cb26567b898d4cfc7ba"
       },
       "events:hyunsu_result_fail:/choices/1/text": {
         "source_sha256": "d8fb2736300c169c745cbf70b795aad2a77cdaa324b7300fddf56ee8f22cfd34",
         "target_sha256": "012cfa9d856deb715a9484935311e9cf995c41861ff4ff6bab3f3c495b4b8c33"
       },
       "events:hyunsu_result_fail:/description": {
-        "source_sha256": "15be84dccbd56ff86b21d3f73d373f8f4c7d7abc8956a348ccc55f7c422a070f",
-        "target_sha256": "7b76c39a13a85d2912f4373afd69cc9feaf8f565005fc7477c07ac22aa20fd21"
+        "source_sha256": "d6cf25eb1d2a6c7e1c7851c7b8b1d789f5b098df41cdf4bae74ef28c2351a12b",
+        "target_sha256": "ce38a3fbbdcae588486b7c57c1b2cd39268e7607554e163662ae1f51301c5c72"
       },
       "events:hyunsu_result_fail:/description_memory_if_known/future_story_source:hyunsu_exam_2026:hyunsu_exam_eve_unanswered": {
         "source_sha256": "c97e559d6260f0fcab6c4ad5035d8c11d39b0653822dce76480edd0cb32e4cff",
@@ -67208,96 +67208,96 @@
         "target_sha256": "41f61bb974427949eef7b720eca0f2bbcb1a9ceb3aec5cdf29d62cc18e07a7a8"
       },
       "events:arc_hyunsu_drift:/choices/0/result_text": {
-        "source_sha256": "faca2d12e7c76b6e506f96313d0bcd29afb663fecb62b6aff1eb18ab9b46b923",
-        "target_sha256": "f1b432b64bd8b1c7c6a5fb9adb54e14caa368d70eb97bc919c5d290f3c127b7f"
+        "source_sha256": "e48fc2ff5ee7ccd5e445cb4d128aa02adfd2049b0f6af3b39ea143c6520a79da",
+        "target_sha256": "ab2f19fdb5a3d38f8f8f077121cc35827492b9c24d8dd25786cf1b0d8039cd03"
       },
       "events:arc_hyunsu_drift:/choices/0/text": {
         "source_sha256": "7b8a7490fc9174fbfb3a46de6b08251dcaa2deb82f5f4e55ee4f67246147fca0",
         "target_sha256": "306147a2534c443b2a550c4ac5b3d7bb67ebb9268fb410caec8fe4183416cc55"
       },
       "events:arc_hyunsu_drift:/choices/1/result_text": {
-        "source_sha256": "5e7c5e888d844d8b92a5b802e944ceaccaac863753f9d1a58c9dd5501cca096c",
-        "target_sha256": "1a2f632f4196205bee588cae92012bd470e27b48e0446f919c1ca703ce24f5fa"
+        "source_sha256": "89772b6ae26c3e25265a167efb071c639db97f7e147061c5d7fc135595560170",
+        "target_sha256": "6b4860bb8765ff7b2c92bcac2e354847016af4fd81679de7fe61dcaf69becd4c"
       },
       "events:arc_hyunsu_drift:/choices/1/text": {
         "source_sha256": "5e33b1471547881e84dd2d63f54610dab19d87998484ba662c1abefc1018043d",
         "target_sha256": "22991eb0807cc4c9d1698e74c3803b6e76ac910212e38c7b420dadd649f16d1c"
       },
       "events:arc_hyunsu_drift:/choices/2/result_text": {
-        "source_sha256": "4a952bd2c7b56221d1ffcaf6b7353a5d5fb338ed5aa165cad6823a7ba2e19127",
-        "target_sha256": "67171d2fce8a017b6c31b7986179ab3f74be15d4bf532c6c9ac0ca028a712735"
+        "source_sha256": "82bb787f7eb33f0f75958d55c22f56b80bc85ae8ea0725f6a5c462736068359f",
+        "target_sha256": "ca6338be42e09ccdc57bd0a432b8abf2b8e6984cabe5bb021f5dac85c64b3d70"
       },
       "events:arc_hyunsu_drift:/choices/2/text": {
         "source_sha256": "5b54b247fcb7f847c93ac287db263e63da6a2456c191e04b8874e5abd4cf9406",
         "target_sha256": "f99e4d36875432af88004ad420ae1130f25d1e912beb398ddce916562949ff6a"
       },
       "events:arc_hyunsu_drift:/description": {
-        "source_sha256": "04735b7b18479b860a45a02704e67ea845f01c2561b480a9e8111863d17c6340",
-        "target_sha256": "449b02cfd4c896fb64daebada0a0fda9005b100ae6072d0d01d8072862d57578"
+        "source_sha256": "f021acc43fd38693bb0eabe619103a9c13f658638df81a0fe6582658eaf2b0f9",
+        "target_sha256": "061d8005dfdc228ec85e612e38439fdb57ef3b248713ff9d33f2497bbbff9354"
       },
       "events:arc_hyunsu_drift:/title": {
         "source_sha256": "126eb2d161651d77139a6e1534b77efbfa48d97db2556f63ef72a2b71a8e4cd4",
         "target_sha256": "88c171227d709246aba80cfcf7d459d6733d833dff907b374e1511ca7361c233"
       },
       "events:arc_hyunsu_exam_fail:/choices/0/result_text": {
-        "source_sha256": "23c0ab5a652a6406f167a60d432a5f66d91fea4c95a57c4d9faf12868ff095c9",
-        "target_sha256": "26c2be8468cca6869e842683289bc4bfbbbbdcccc9269de10b5fd80a990188ed"
+        "source_sha256": "47ceafb2c50a92bd9c228ed9c080b733a670a57bebbd53399da3c5bf6f07eb7c",
+        "target_sha256": "d871045545e0bcbd206233d217a4a3838ab10e03c49c83f307fb947368b996fb"
       },
       "events:arc_hyunsu_exam_fail:/choices/0/text": {
-        "source_sha256": "7a4ee6df4f96b2350ab4b3a18cfbe65119f2270117c921e847c5a1c262d3e00d",
-        "target_sha256": "53599a307e854bb8929d0803e090362137f6774d28e5d378bcb17dc10b83cc6e"
+        "source_sha256": "9488944cecefbe5f5c55e6f1f118fed9fb777bf2c58e676fa2e9aef983f9698a",
+        "target_sha256": "69f626ae925f5adf95d3e9ed108a161c4735c984a290a25681626b8922287608"
       },
       "events:arc_hyunsu_exam_fail:/choices/1/result_text": {
-        "source_sha256": "6ef8ba7aec57d1aeb6b725dce902d21d7e3ab1ff3d90312ad6bc833db3eeec0b",
-        "target_sha256": "feff2fa1177fb3826b290366e1986f612a7aaa426b48381b30453e2c221208c8"
+        "source_sha256": "7706cd8bdd7da353629c67e228363acda301ace17a713f74086eac4d2e0207ab",
+        "target_sha256": "e807575489158946a6e1fdf2f5803c3344cb4fb3d4b09490a53270a58afc86f1"
       },
       "events:arc_hyunsu_exam_fail:/choices/1/text": {
         "source_sha256": "2f287208d6e7c60625abd15ac6a4de0c0b7fc64dcf9c03dc8c77730aa25023c0",
         "target_sha256": "52fc451c425a36ec94e0a06b7b01df810dc759c0d58c3cac9acc36bd044fd801"
       },
       "events:arc_hyunsu_exam_fail:/choices/2/result_text": {
-        "source_sha256": "44dce81d9caf5440baf37003a41f64286ea2767c0ecb3a82d9bf9a8df34e6ca3",
-        "target_sha256": "002c7a56152710a45dd87cc403bd701f539604473b4f399eaa6219d4c1b7a067"
+        "source_sha256": "a8c7a9b6accef71d33f38e57bc8eb66b6963a31d07926335eadb36171aa944ca",
+        "target_sha256": "02a256462553537fe5478086bf02ce5da0e7294183f045c877983f721ceed3bb"
       },
       "events:arc_hyunsu_exam_fail:/choices/2/text": {
         "source_sha256": "3b193ca1943f99bf256ade683339bffe3d81fed809e48c7bbd7e5a9a317aa1a3",
         "target_sha256": "c4cc700846de19fcc8a501781e3a86e6c2dc6176a67c2f72f3b4a5e1ca0447b1"
       },
       "events:arc_hyunsu_exam_fail:/description": {
-        "source_sha256": "60f27f9359fad3957529844ee7f1aa8eb733be80a7e692f0f57b96c153ad4d12",
-        "target_sha256": "d7d1103e9967dc2894d8d77572cdef034306dc0958cbcf23c2d79b7e3f809d28"
+        "source_sha256": "f3b970248f1606ce5d100a513822807af0c2702f111ec5fe44ac63723d0e3b08",
+        "target_sha256": "73ea54413732624779a20e66a5d80ffd520d09a9f2894fee592f24d99ac2650f"
       },
       "events:arc_hyunsu_exam_fail:/title": {
         "source_sha256": "f84d7d2b965abd75456abb0673811dad13e5c24bd2b67b67dd3ec0c2ff79560e",
         "target_sha256": "0a50f363a200542e9ec91ab5b6a4400cb043a197d6bd2d05d885ff3a833b9155"
       },
       "events:arc_hyunsu_new_path:/choices/0/result_text": {
-        "source_sha256": "6822221963e6fbcf1f41c83de09823c95c99fcba2b9b4e9ff3b0ac1344ae26bb",
-        "target_sha256": "4c998d85f4abaf5304dee5ff2c76ceea6872263db06a30cbfbb6ed368ba73d0d"
+        "source_sha256": "2865427456a15100b91f5739bf3e4a06aa186b30f6d9cd427f326967fb07bf5c",
+        "target_sha256": "10a83df429c90ce58a9e4b59d744cb045e6c033d499358efe76d2f8fe9d1fa7c"
       },
       "events:arc_hyunsu_new_path:/choices/0/text": {
-        "source_sha256": "aab9ea3b0abd534546036b0b4edaaf66fbcc4d782ef86c856522af77c28a9ad9",
-        "target_sha256": "50175f06ed24775311f4748d497c0dd4c80f964fe2ff8c6105fd8773e8864f09"
+        "source_sha256": "2454f17398304148a49f2ead6b2f6e763c6ea0b8db2c8a65220d089dd175fac6",
+        "target_sha256": "1710733b59928ddd816491a4ea33b67e2df161d93ab71223b4843be34134c544"
       },
       "events:arc_hyunsu_new_path:/choices/1/result_text": {
-        "source_sha256": "fbd8e21116edc6743e0d5fa0c9d2932b3c72667a30e2203962836c1254064ba3",
-        "target_sha256": "726185bdf87abf92a8f87742046505018ec5674d696347d62f001f0923675c16"
+        "source_sha256": "24a8d044676640506fc4c0ff3acbb78736b4fc40a3d0d237d32452cfbf76c39f",
+        "target_sha256": "0ff6cfa285ac44f664ff1fc2c8918bb8197198c67f2ce45b3656c3e224b86f14"
       },
       "events:arc_hyunsu_new_path:/choices/1/text": {
         "source_sha256": "8229a373efdae2d9a2a328cdcbdd1b02b2ad99f0a48aa06880d636a2704c2c30",
         "target_sha256": "17150bb73a415abc41bf4f869ba8bac09b863784f74c7a1d3e08d08e63cafbac"
       },
       "events:arc_hyunsu_new_path:/choices/2/result_text": {
-        "source_sha256": "6bc1f27d4d07280c2555d09fa88e9b2c1e05f2bd407253f0684a701e663f5f86",
-        "target_sha256": "9347501739cf07aaa791a73f74447d9e009aa97f306730ba85b7a0faf129bf4b"
+        "source_sha256": "95bc61a70768ddd7f9b901552648450f458091445a4031959ad346d082e06a6c",
+        "target_sha256": "adfd8e324170d7c1a4b7bc74f27b367f0e3a8283f1117539d283ca1468187fa8"
       },
       "events:arc_hyunsu_new_path:/choices/2/text": {
         "source_sha256": "47f0d32ca17df75e3d5488e67fdaff462f37b91b69e12f92f15a3d69229224f9",
         "target_sha256": "72f6ee06f8d275a80f0c7f365684fb1ea089a3ea15b8da882f77781e6f7a5364"
       },
       "events:arc_hyunsu_new_path:/description": {
-        "source_sha256": "284518ee40c5afbf33ccac4e5a7dced8bd732532f282c1d19ac970e74c258d53",
-        "target_sha256": "c4f7c21a6f2760659a951be5e3b6bab9a4eb8d4f8bdee20c17e98e4ac1276d14"
+        "source_sha256": "27d1a88dcbd59668a603e1922d1f23ad42c867409874027ef9fbe1519ba1f107",
+        "target_sha256": "0e06e70bcd14cdeccefa61c6434badde990f1d59392f765b6b0ceec5de477177"
       },
       "events:arc_hyunsu_new_path:/title": {
         "source_sha256": "c6b9f79534d05a0c90cf0a471ac1d16a815d3df17da6c4198da3b187cfa6ce50",
@@ -68068,8 +68068,12 @@
         "target_sha256": "cbc7007d0277acc6794c474805920540552b8d095e3fa305928b5e556f989ae4"
       },
       "events:hyunsu_reunion_meet:/description": {
-        "source_sha256": "0e5a54d3e01b53fa4326990d91fefc8874e33e8c39c1f81f8702ef6162893f28",
-        "target_sha256": "93781db3df2ef51bf9d96c27e75d993f968fc14ae90024f0156a2637c1143957"
+        "source_sha256": "d3abe583a32b2ec440acd9ffa8ad03c4c72d109e5ffe63d72707576865c5b0b5",
+        "target_sha256": "350f07f23b7319dd4af84f551e84a00687f42f2062282883d16f879e88c883cd"
+      },
+      "events:hyunsu_reunion_meet:/description_if_known/hyunsu_comforted": {
+        "source_sha256": "21d9fee431d79aa5f6795ee1cd26dec867c812c9b486b88b8062e0106a0b964f",
+        "target_sha256": "9ffd83c46130328df76286dc576deb3d19cee7d1433de3415044fc96bc9114d9"
       },
       "events:hyunsu_reunion_meet:/title": {
         "source_sha256": "c5ce85fc710a2df4f547192fa75256a9e1cb260a8d6dcc79b1503642e8159020",
@@ -108308,24 +108312,24 @@
         "target_sha256": "3da5cfbea15b51b4146cf1716d9191cc31180f83266cb0b086137d364103f958"
       },
       "events:hyunsu_exam_day:/choices/0/result_text": {
-        "source_sha256": "6f8a85a77602e7ca392cdf71a278fc09c152db723513a17c8f8e570d5e88676a",
-        "target_sha256": "08e5d858e159d4956f6558f9001eeb74d83ff1b265cb602361418eec97415cb4"
+        "source_sha256": "100f991581bf9a76278c7b7ac1e9e21022b6272588b548ccda9adb56d03ed661",
+        "target_sha256": "b7d9b911c1821be83ef391311c505bec97a900f75d97ad9ff2781b7d056b0f40"
       },
       "events:hyunsu_exam_day:/choices/0/text": {
-        "source_sha256": "bb6dafb5ca5ee996d69c6ed58724db1c503d0426da18b3d34a2197427d817445",
-        "target_sha256": "bc176ed888967375f48b1f63433886e8fe3866b869d2ce5f613af710b40b2435"
+        "source_sha256": "c54d3f47bee6ad569d67becb3ef11ea8a0243a8d4d34095a230efc18cc446add",
+        "target_sha256": "935b9065d64bc09ee527890e48b70697ceeac7ad676ce1f6d86fecffafa6dca7"
       },
       "events:hyunsu_exam_day:/choices/1/result_text": {
-        "source_sha256": "ed301a6021e215b76e0548bd6e925204fa0dd0d693285ea198bcf7eee7b292e4",
-        "target_sha256": "e52a9f1841adb7eb3a4d574fad97646e32c9857d67ffe66dde6553834281fa0d"
+        "source_sha256": "fe9c84df6a544ee39cb86f90cb0c5beff6b12861c83964af1aa6d83a9674729f",
+        "target_sha256": "73556f955d6e4e5517c9b160e9ece8509552c7749a5c64b2a1ea72ecfda9adb9"
       },
       "events:hyunsu_exam_day:/choices/1/text": {
-        "source_sha256": "6add64c39e80e08a819aac8efc968ba97cfb521a96a612e82b34ef13c213a949",
-        "target_sha256": "a7965d69a77f7c0122df8c3311ad47c321e11eed152e2547bfedece7035d628c"
+        "source_sha256": "699133cd3362c78c8d654d916bb56d0d6370b6148319db8b854029677de34dfd",
+        "target_sha256": "4d1737b707934cfaf714665820f1c1a7095cea34b238ca721ccfb31011e4457c"
       },
       "events:hyunsu_exam_day:/description": {
-        "source_sha256": "aa38fc8d0deb522cd41b4970280000bbf320e7fe5dfddf740f10d9e09c2d98a1",
-        "target_sha256": "b79ce4f2ed5e3b8e884a3cc121d84940989cbd08967ec74f19045d95c246dd22"
+        "source_sha256": "6bcdc67a8d7717e669c804812b1ed2dcc8bd2dfdffbd8d4b8515816023403352",
+        "target_sha256": "1c9d16eef5e115687fe3870e3628c87b270c4757b4afab98f20303aafdee0b76"
       },
       "events:hyunsu_exam_day:/title": {
         "source_sha256": "1d768ab7f7460f2d2165008017acdeb2a52f98057eea8068d4489f92e07241f6",
@@ -115628,8 +115632,8 @@
         "target_sha256": "491811995754276c40cb9d9cad9b792aa575b2c1f8461cce730cfbaa0ab70e2b"
       },
       "events:arc_hyunsu_drift:/description_if_known/jiyeon_acknowledged": {
-        "source_sha256": "636fec75d416f07d16f4150c96201c1db92df370857165e1907afbf195fc055d",
-        "target_sha256": "f972df43117b045fc5e28470adcf47caf104268867561fae26fdbf2250ebc46e"
+        "source_sha256": "5bb23498dce6f7475acf5b986483b97ff141322a230dfeab7a02f1f92d65cfc0",
+        "target_sha256": "9707400c2199e52fae9b151a9fc6ad8d3cdee122d51504d39dbd6199373cdeb2"
       },
       "events:arc_jiyeon_father_records:/description_if_known/warned_about_jiyeon": {
         "source_sha256": "63996a4e007b316ef94b45543cf18495437e15c2e77610a9aae098658cc2c25d",
@@ -119226,24 +119230,24 @@
         "target_sha256": "83e868a0f993dd857b8ad4d328fc73ac2f9cbf98914535b8bc56a9114a959956"
       },
       "events:hyunsu_result_fail:/choices/0/result_text": {
-        "source_sha256": "15fcffda9c76499e63c2573e72eaafece904c15309e43a9febaafc7e4f3173c3",
-        "target_sha256": "74c596e28df7c1feda65f5c516a4a90c31c4c4c10029ea452e6c6646ae8337ae"
+        "source_sha256": "2c8cd79fd937a9bc0b596ee6166ca83690252bba3b170cef07e2f080f09af652",
+        "target_sha256": "7924badc102cddacacc6df055935249d78bd6d8f0378c7e21bb30683a3948537"
       },
       "events:hyunsu_result_fail:/choices/0/text": {
-        "source_sha256": "7484cb1660512b386e10eccaafebf1c29e04ec6621aafaf6a3bd6ffb43fe49c7",
-        "target_sha256": "7d8b0e419338038e69438f29b93f9838c49cc8e7b75f4a6c1ff81800ee439c20"
+        "source_sha256": "907ee62299fd5e0075104583c338e6204ce17bbe9cf54d90a2f410bebb07f7d9",
+        "target_sha256": "39cde10a5f4ea4e6516394794a9b265011152fbcdcbf020092bd1abd4d41344e"
       },
       "events:hyunsu_result_fail:/choices/1/result_text": {
-        "source_sha256": "aaefdbf54c9b97f85bf650176716c68916994c95a77820d29b98bf99297c6d92",
-        "target_sha256": "f413bc5517025db37a6432f1b8d18dd8e625300137023a617331cdc288a93682"
+        "source_sha256": "1ce0f71768625b1ca0ffb83e4f3a0da74324e4345a2fc9f4ae6b453b60e3e3df",
+        "target_sha256": "21aa0b9988663d0cb06443df2252e0b798a4257a5232d55e1a3edfa5c203e5f0"
       },
       "events:hyunsu_result_fail:/choices/1/text": {
         "source_sha256": "d8fb2736300c169c745cbf70b795aad2a77cdaa324b7300fddf56ee8f22cfd34",
         "target_sha256": "be752d7995ff6b080b3337501eb81ed01d778b8073e8dec650b9bc4476a42ccf"
       },
       "events:hyunsu_result_fail:/description": {
-        "source_sha256": "15be84dccbd56ff86b21d3f73d373f8f4c7d7abc8956a348ccc55f7c422a070f",
-        "target_sha256": "cd713c723e230f89044a5cbc2b427768409c853e1e98306cef4b301ad52cd463"
+        "source_sha256": "d6cf25eb1d2a6c7e1c7851c7b8b1d789f5b098df41cdf4bae74ef28c2351a12b",
+        "target_sha256": "ee752c0f5a7648699afc7f5fa7d58bc2026e58d2b84a5aac1f53edf52194f16a"
       },
       "events:hyunsu_result_fail:/description_memory_if_known/future_story_source:hyunsu_exam_2026:hyunsu_exam_eve_unanswered": {
         "source_sha256": "c97e559d6260f0fcab6c4ad5035d8c11d39b0653822dce76480edd0cb32e4cff",
@@ -123670,96 +123674,96 @@
         "target_sha256": "2296392b0f3ed64888c94c536ce59f160146ca51b39779bf996ee512d022d123"
       },
       "events:arc_hyunsu_drift:/choices/0/result_text": {
-        "source_sha256": "faca2d12e7c76b6e506f96313d0bcd29afb663fecb62b6aff1eb18ab9b46b923",
-        "target_sha256": "76a91d0ac4dc721a7d6e57749c7af639cb711a7a0dab4897345bd4bb2379fd25"
+        "source_sha256": "e48fc2ff5ee7ccd5e445cb4d128aa02adfd2049b0f6af3b39ea143c6520a79da",
+        "target_sha256": "8903c71cd878f53368bb7d1bad06a4eea7adca0031ef7e5078c2ecc93fe7e548"
       },
       "events:arc_hyunsu_drift:/choices/0/text": {
         "source_sha256": "7b8a7490fc9174fbfb3a46de6b08251dcaa2deb82f5f4e55ee4f67246147fca0",
         "target_sha256": "75601b51508fd3e8ad70a6fecdb8146b6e3f054862599ecf74cf7b3975c62acd"
       },
       "events:arc_hyunsu_drift:/choices/1/result_text": {
-        "source_sha256": "5e7c5e888d844d8b92a5b802e944ceaccaac863753f9d1a58c9dd5501cca096c",
-        "target_sha256": "efc210bc371b502275c812facbfcf65d807446c6d81757814d4c35a1b877c821"
+        "source_sha256": "89772b6ae26c3e25265a167efb071c639db97f7e147061c5d7fc135595560170",
+        "target_sha256": "b1835321de0e0c2943113411bd1e7edddc43b54f389ff9543c99941d4b5137a8"
       },
       "events:arc_hyunsu_drift:/choices/1/text": {
         "source_sha256": "5e33b1471547881e84dd2d63f54610dab19d87998484ba662c1abefc1018043d",
         "target_sha256": "0d26a5a2783b4d6d9caf3ea7c9ec08e368e0ef08140893d87a7270dc4432fdbf"
       },
       "events:arc_hyunsu_drift:/choices/2/result_text": {
-        "source_sha256": "4a952bd2c7b56221d1ffcaf6b7353a5d5fb338ed5aa165cad6823a7ba2e19127",
-        "target_sha256": "bb30f1b9aa8eb55ce02e869c93e34b00c4106d3ddece40b3710d3f7fb3d94c5d"
+        "source_sha256": "82bb787f7eb33f0f75958d55c22f56b80bc85ae8ea0725f6a5c462736068359f",
+        "target_sha256": "51c36940e52d70b0f361ca46784a299b5d134f0c66503ba6ca4f0ae8a5f1e842"
       },
       "events:arc_hyunsu_drift:/choices/2/text": {
         "source_sha256": "5b54b247fcb7f847c93ac287db263e63da6a2456c191e04b8874e5abd4cf9406",
         "target_sha256": "002e89a3b9119c4e185733f396ee471f6e15451f5012d626828542bb6c2ec7fc"
       },
       "events:arc_hyunsu_drift:/description": {
-        "source_sha256": "04735b7b18479b860a45a02704e67ea845f01c2561b480a9e8111863d17c6340",
-        "target_sha256": "207d22c3a0e9d121b4ca85d816406f22be6a99d262f5ba54936bdcc620abcfa6"
+        "source_sha256": "f021acc43fd38693bb0eabe619103a9c13f658638df81a0fe6582658eaf2b0f9",
+        "target_sha256": "d2a7224d66d201fb38b4a1efd527f9e012f0c584bbaf59dcf2655375c47acd25"
       },
       "events:arc_hyunsu_drift:/title": {
         "source_sha256": "126eb2d161651d77139a6e1534b77efbfa48d97db2556f63ef72a2b71a8e4cd4",
         "target_sha256": "d062764aecfafec0bf2841e84c466fdce8c062f1aa15644120e86e62f1bf455c"
       },
       "events:arc_hyunsu_exam_fail:/choices/0/result_text": {
-        "source_sha256": "23c0ab5a652a6406f167a60d432a5f66d91fea4c95a57c4d9faf12868ff095c9",
-        "target_sha256": "b504cae66e10127473115fa338a310351a9d41a1ad55371b14110b3831812cf0"
+        "source_sha256": "47ceafb2c50a92bd9c228ed9c080b733a670a57bebbd53399da3c5bf6f07eb7c",
+        "target_sha256": "ed3c9c484d9459123bd8a44a5b947a8208cde3505d95ce63d90eb59dab4e5bd7"
       },
       "events:arc_hyunsu_exam_fail:/choices/0/text": {
-        "source_sha256": "7a4ee6df4f96b2350ab4b3a18cfbe65119f2270117c921e847c5a1c262d3e00d",
-        "target_sha256": "59e5937aa82c6b3fd22dfbf3932003ab546cfa5e6e424a73d37c6ff483fa71b5"
+        "source_sha256": "9488944cecefbe5f5c55e6f1f118fed9fb777bf2c58e676fa2e9aef983f9698a",
+        "target_sha256": "c59cc14718634b335286bb0048461abc615505260d5e539384b2deaa9764bb03"
       },
       "events:arc_hyunsu_exam_fail:/choices/1/result_text": {
-        "source_sha256": "6ef8ba7aec57d1aeb6b725dce902d21d7e3ab1ff3d90312ad6bc833db3eeec0b",
-        "target_sha256": "5e91bac4de7e8afc2aa178de959fab293a0f405f34ac9dcc32a7f28b85c6a4a3"
+        "source_sha256": "7706cd8bdd7da353629c67e228363acda301ace17a713f74086eac4d2e0207ab",
+        "target_sha256": "f209be375a33ce157762b0cfbb16c01144a856498a1f0d12138782bd154b571c"
       },
       "events:arc_hyunsu_exam_fail:/choices/1/text": {
         "source_sha256": "2f287208d6e7c60625abd15ac6a4de0c0b7fc64dcf9c03dc8c77730aa25023c0",
         "target_sha256": "14cfa99e44e96af9e404426fbfbabdadb03f629e5423ad05945bd197750f6a20"
       },
       "events:arc_hyunsu_exam_fail:/choices/2/result_text": {
-        "source_sha256": "44dce81d9caf5440baf37003a41f64286ea2767c0ecb3a82d9bf9a8df34e6ca3",
-        "target_sha256": "cb0582ed2a8e6064d261063c6ffe5a86942934884a722149b64bc12c33214b88"
+        "source_sha256": "a8c7a9b6accef71d33f38e57bc8eb66b6963a31d07926335eadb36171aa944ca",
+        "target_sha256": "a57541f668f4819263a1fbe0ac36ecc0bb55d3acfec45b242683456bb7101e9f"
       },
       "events:arc_hyunsu_exam_fail:/choices/2/text": {
         "source_sha256": "3b193ca1943f99bf256ade683339bffe3d81fed809e48c7bbd7e5a9a317aa1a3",
         "target_sha256": "4f6c88e82c77c5bf0d13c28dcfae3b23c476f12f409638cb5a935d9b6be03328"
       },
       "events:arc_hyunsu_exam_fail:/description": {
-        "source_sha256": "60f27f9359fad3957529844ee7f1aa8eb733be80a7e692f0f57b96c153ad4d12",
-        "target_sha256": "861e9eb4b293c751f448756dd5363d986c1411b2a56e863a6fcf42179652458f"
+        "source_sha256": "f3b970248f1606ce5d100a513822807af0c2702f111ec5fe44ac63723d0e3b08",
+        "target_sha256": "1a5def9f5558c7b5b4c9831589a7ebcb3148ae5d43d74f53311ac48b7309fa94"
       },
       "events:arc_hyunsu_exam_fail:/title": {
         "source_sha256": "f84d7d2b965abd75456abb0673811dad13e5c24bd2b67b67dd3ec0c2ff79560e",
         "target_sha256": "fc05214a0e439d9547dcb1d7e965013c58c9bab56eaee9eba66abaef88fc8eed"
       },
       "events:arc_hyunsu_new_path:/choices/0/result_text": {
-        "source_sha256": "6822221963e6fbcf1f41c83de09823c95c99fcba2b9b4e9ff3b0ac1344ae26bb",
-        "target_sha256": "7562003b1f8050f3c1e28d373b62c73f18081c37f6a76c024d8fb63527e66981"
+        "source_sha256": "2865427456a15100b91f5739bf3e4a06aa186b30f6d9cd427f326967fb07bf5c",
+        "target_sha256": "fe0645fc367af812844e1eb42bda4504fa2a80f3c2c5d4f5489e5a78cf7593bf"
       },
       "events:arc_hyunsu_new_path:/choices/0/text": {
-        "source_sha256": "aab9ea3b0abd534546036b0b4edaaf66fbcc4d782ef86c856522af77c28a9ad9",
-        "target_sha256": "9fe2170bce04e94017239d311fd13bc894aa8c5e48a5ec3192b237a3c37546b2"
+        "source_sha256": "2454f17398304148a49f2ead6b2f6e763c6ea0b8db2c8a65220d089dd175fac6",
+        "target_sha256": "e23d6f3fad5adb2d1ed4b85fa3b4830e2c4cc7d0a3b415ad9a3152e5248c9372"
       },
       "events:arc_hyunsu_new_path:/choices/1/result_text": {
-        "source_sha256": "fbd8e21116edc6743e0d5fa0c9d2932b3c72667a30e2203962836c1254064ba3",
-        "target_sha256": "d7da108671a47eca053817ac26c9a879c0ce9570a5fba8a658f561b3daa73419"
+        "source_sha256": "24a8d044676640506fc4c0ff3acbb78736b4fc40a3d0d237d32452cfbf76c39f",
+        "target_sha256": "0d1b299bba4e1d0ec545763102c2b541cd0a4baf646511b785992f4f5a8046db"
       },
       "events:arc_hyunsu_new_path:/choices/1/text": {
         "source_sha256": "8229a373efdae2d9a2a328cdcbdd1b02b2ad99f0a48aa06880d636a2704c2c30",
         "target_sha256": "e030037f887bd943a29a5fe432fe5b87a5e7b562e53dc91a0cc58dfb5df867aa"
       },
       "events:arc_hyunsu_new_path:/choices/2/result_text": {
-        "source_sha256": "6bc1f27d4d07280c2555d09fa88e9b2c1e05f2bd407253f0684a701e663f5f86",
-        "target_sha256": "6af0974d31d0493bc7a32ed3b23cc8c0b41fb39a875eb64011d3a90e06040645"
+        "source_sha256": "95bc61a70768ddd7f9b901552648450f458091445a4031959ad346d082e06a6c",
+        "target_sha256": "78666274724388df84e4f1d36eeaf22036ae2657db4431d386ddeb030c986e23"
       },
       "events:arc_hyunsu_new_path:/choices/2/text": {
         "source_sha256": "47f0d32ca17df75e3d5488e67fdaff462f37b91b69e12f92f15a3d69229224f9",
         "target_sha256": "ee43ee84c9f1b23500c05db82a8433427208bcae84739b31687799a3ab9a2ab7"
       },
       "events:arc_hyunsu_new_path:/description": {
-        "source_sha256": "284518ee40c5afbf33ccac4e5a7dced8bd732532f282c1d19ac970e74c258d53",
-        "target_sha256": "ac3a7c181f20773ee9575e886eb4d046d388a477a2e754e20dbfb34824371943"
+        "source_sha256": "27d1a88dcbd59668a603e1922d1f23ad42c867409874027ef9fbe1519ba1f107",
+        "target_sha256": "f0ed3c9460a73e054a8ea57a73c37dd4a0750eeec26778339b95356cff55550a"
       },
       "events:arc_hyunsu_new_path:/title": {
         "source_sha256": "c6b9f79534d05a0c90cf0a471ac1d16a815d3df17da6c4198da3b187cfa6ce50",
@@ -124530,8 +124534,12 @@
         "target_sha256": "bb00d1cdac23be3315418ba45dc0a04233e2a325b425626589983caed0090ba1"
       },
       "events:hyunsu_reunion_meet:/description": {
-        "source_sha256": "0e5a54d3e01b53fa4326990d91fefc8874e33e8c39c1f81f8702ef6162893f28",
-        "target_sha256": "3477bc06bbe2eb40ec5019ce3faf0a3208728fcb49f45b63354237bcc914992a"
+        "source_sha256": "d3abe583a32b2ec440acd9ffa8ad03c4c72d109e5ffe63d72707576865c5b0b5",
+        "target_sha256": "04af266ef76826954914fb8c6c523862f9f0b917053bf5f2898eb94d2aa2031f"
+      },
+      "events:hyunsu_reunion_meet:/description_if_known/hyunsu_comforted": {
+        "source_sha256": "21d9fee431d79aa5f6795ee1cd26dec867c812c9b486b88b8062e0106a0b964f",
+        "target_sha256": "1ee7039dfb5bc4e2835b84879c6dd04e261629c62eb88b76757c1b563f8103b9"
       },
       "events:hyunsu_reunion_meet:/title": {
         "source_sha256": "c5ce85fc710a2df4f547192fa75256a9e1cb260a8d6dcc79b1503642e8159020",
@@ -164770,24 +164778,24 @@
         "target_sha256": "4f86bfdbddb3d21b4ad0401b767fb4290f8f72c9a2040e4777dc340412880e57"
       },
       "events:hyunsu_exam_day:/choices/0/result_text": {
-        "source_sha256": "6f8a85a77602e7ca392cdf71a278fc09c152db723513a17c8f8e570d5e88676a",
-        "target_sha256": "940c59bb35165f653bb21ba333cc09806781d410b184f206ea89ea7c2780627a"
+        "source_sha256": "100f991581bf9a76278c7b7ac1e9e21022b6272588b548ccda9adb56d03ed661",
+        "target_sha256": "61f7e58d069960cd8c968455eba4da5258a987f8c766149b25be4f5093ccd24a"
       },
       "events:hyunsu_exam_day:/choices/0/text": {
-        "source_sha256": "bb6dafb5ca5ee996d69c6ed58724db1c503d0426da18b3d34a2197427d817445",
-        "target_sha256": "309b4d373c3f4a059ff6eb97a9b9716df9a0ecc249933821006db1eab2e3ba1d"
+        "source_sha256": "c54d3f47bee6ad569d67becb3ef11ea8a0243a8d4d34095a230efc18cc446add",
+        "target_sha256": "7d774cb6e31e2869cedd4b46114f0047099c866e40c07d53354a4f10d7534328"
       },
       "events:hyunsu_exam_day:/choices/1/result_text": {
-        "source_sha256": "ed301a6021e215b76e0548bd6e925204fa0dd0d693285ea198bcf7eee7b292e4",
-        "target_sha256": "065819a553ac8baf118f09f96e9a15ce99c137aef236e1b7f1985062bd26bd88"
+        "source_sha256": "fe9c84df6a544ee39cb86f90cb0c5beff6b12861c83964af1aa6d83a9674729f",
+        "target_sha256": "5fda96c9be6358eb62515ed70fb89a4f4ec8549db9c1d178cba0366675f1cb14"
       },
       "events:hyunsu_exam_day:/choices/1/text": {
-        "source_sha256": "6add64c39e80e08a819aac8efc968ba97cfb521a96a612e82b34ef13c213a949",
-        "target_sha256": "be6ee96731fe737b532c18e8fcb6b5a6241ba1eeebe8cb002197d12c0c1ff80e"
+        "source_sha256": "699133cd3362c78c8d654d916bb56d0d6370b6148319db8b854029677de34dfd",
+        "target_sha256": "52c74a3262e2c2f0ae368c4910bca9e7a2fa1dd489ee35f8c2e7bbe03e672682"
       },
       "events:hyunsu_exam_day:/description": {
-        "source_sha256": "aa38fc8d0deb522cd41b4970280000bbf320e7fe5dfddf740f10d9e09c2d98a1",
-        "target_sha256": "3c275890824190f61603b04e0523686c85dc7ac9b56dfea7e234bf6e2ddc82ac"
+        "source_sha256": "6bcdc67a8d7717e669c804812b1ed2dcc8bd2dfdffbd8d4b8515816023403352",
+        "target_sha256": "42e0cc583c16b21276b7ef0d492927106247caf6c57f52fa74c09841717cf99b"
       },
       "events:hyunsu_exam_day:/title": {
         "source_sha256": "1d768ab7f7460f2d2165008017acdeb2a52f98057eea8068d4489f92e07241f6",
@@ -178466,8 +178474,8 @@
         "target_sha256": "42fe5bd1482cab829860bfcd928d53c0b467bb22ca6002becc2888f14f5f8c1c"
       },
       "events:arc_hyunsu_drift:/description_if_known/jiyeon_acknowledged": {
-        "source_sha256": "636fec75d416f07d16f4150c96201c1db92df370857165e1907afbf195fc055d",
-        "target_sha256": "f4eb26774c89dc064e3c5a526b6ad0e4af4d6c762c937cf8f17aeb6e7c5bba8f"
+        "source_sha256": "5bb23498dce6f7475acf5b986483b97ff141322a230dfeab7a02f1f92d65cfc0",
+        "target_sha256": "69da37573f115dcc74d4351a7c82afcf2ae432f4c798d64533bc24f66a03562a"
       },
       "events:arc_jiyeon_father_records:/description_if_known/warned_about_jiyeon": {
         "source_sha256": "63996a4e007b316ef94b45543cf18495437e15c2e77610a9aae098658cc2c25d",
@@ -181872,24 +181880,24 @@
         "target_sha256": "8df35c84589c3e28d065da62d6a4a016111c41a625eb266fb089b3aa4f39db63"
       },
       "events:hyunsu_result_fail:/choices/0/result_text": {
-        "source_sha256": "15fcffda9c76499e63c2573e72eaafece904c15309e43a9febaafc7e4f3173c3",
-        "target_sha256": "f6f53624c9bb6a29c993f87d69d536a7bba7c7cb3ce0c73be3944082a0e92f05"
+        "source_sha256": "2c8cd79fd937a9bc0b596ee6166ca83690252bba3b170cef07e2f080f09af652",
+        "target_sha256": "95371282341b3c51be18197709a4d59f132c317604d4e70f9c8fd8c8819e29a1"
       },
       "events:hyunsu_result_fail:/choices/0/text": {
-        "source_sha256": "7484cb1660512b386e10eccaafebf1c29e04ec6621aafaf6a3bd6ffb43fe49c7",
-        "target_sha256": "2b43279e01a44772d533ad7eae247d1812e96fc7a64fa922460ec2a8de8fb124"
+        "source_sha256": "907ee62299fd5e0075104583c338e6204ce17bbe9cf54d90a2f410bebb07f7d9",
+        "target_sha256": "f41bbd251c3d6f4e32c65dbe4a350b1147797f46d0f91182cca3ed71b743ca3b"
       },
       "events:hyunsu_result_fail:/choices/1/result_text": {
-        "source_sha256": "aaefdbf54c9b97f85bf650176716c68916994c95a77820d29b98bf99297c6d92",
-        "target_sha256": "bdf32e6d05c67708fb76d09b4f6690d8f630b904ae4242103b27f2957d089bc4"
+        "source_sha256": "1ce0f71768625b1ca0ffb83e4f3a0da74324e4345a2fc9f4ae6b453b60e3e3df",
+        "target_sha256": "f7416783620aacdd551b0130cb1aaff534b25a4a4678a200b6b5bc9da19fc5d5"
       },
       "events:hyunsu_result_fail:/choices/1/text": {
         "source_sha256": "d8fb2736300c169c745cbf70b795aad2a77cdaa324b7300fddf56ee8f22cfd34",
         "target_sha256": "2d44338dd24aa52b4e511e5e00780324b49126c9be6518d5bbc8274dba0c1362"
       },
       "events:hyunsu_result_fail:/description": {
-        "source_sha256": "15be84dccbd56ff86b21d3f73d373f8f4c7d7abc8956a348ccc55f7c422a070f",
-        "target_sha256": "100f806b95c2a2c4bd5d629459f5f0dcfee8ce2da7412575593888e52802931f"
+        "source_sha256": "d6cf25eb1d2a6c7e1c7851c7b8b1d789f5b098df41cdf4bae74ef28c2351a12b",
+        "target_sha256": "225156f2f440c85aeedc9cd2dfdf0e9cd45cb55c7a99f0c46f58d5d9689b5a57"
       },
       "events:hyunsu_result_fail:/description_memory_if_known/future_story_source:hyunsu_exam_2026:hyunsu_exam_eve_unanswered": {
         "source_sha256": "c97e559d6260f0fcab6c4ad5035d8c11d39b0653822dce76480edd0cb32e4cff",
@@ -186316,96 +186324,96 @@
         "target_sha256": "f6a3dc88f99983a7bc43e5c57ab06f5f5c5c7e3951ebe8b49e0c8b5be98b0665"
       },
       "events:arc_hyunsu_drift:/choices/0/result_text": {
-        "source_sha256": "faca2d12e7c76b6e506f96313d0bcd29afb663fecb62b6aff1eb18ab9b46b923",
-        "target_sha256": "c70dd28010593c35d71508cb2123e6e3a50542225f22af53fedd6ec531ea5d5e"
+        "source_sha256": "e48fc2ff5ee7ccd5e445cb4d128aa02adfd2049b0f6af3b39ea143c6520a79da",
+        "target_sha256": "983bc79c5cbb21eb159e19b8c1d93de859e3d197fc6ded5209e1524355012234"
       },
       "events:arc_hyunsu_drift:/choices/0/text": {
         "source_sha256": "7b8a7490fc9174fbfb3a46de6b08251dcaa2deb82f5f4e55ee4f67246147fca0",
         "target_sha256": "2b89d0f480beea39fd750d417abfda33e5f690eef40e7c58a964879d944bcb55"
       },
       "events:arc_hyunsu_drift:/choices/1/result_text": {
-        "source_sha256": "5e7c5e888d844d8b92a5b802e944ceaccaac863753f9d1a58c9dd5501cca096c",
-        "target_sha256": "290c713d1fd717cb3a3a0aae27d2778a3bcc267ed9d062554dde2d944a1a373d"
+        "source_sha256": "89772b6ae26c3e25265a167efb071c639db97f7e147061c5d7fc135595560170",
+        "target_sha256": "801cec7f559735a58176ed592ab95b8ac9ae70d25bc6a748a3bdea4bbcf54174"
       },
       "events:arc_hyunsu_drift:/choices/1/text": {
         "source_sha256": "5e33b1471547881e84dd2d63f54610dab19d87998484ba662c1abefc1018043d",
         "target_sha256": "a2e6572f44914e1e7a01a4eb803f8cb1e310b5eebd749a5a14245c8ac3378c21"
       },
       "events:arc_hyunsu_drift:/choices/2/result_text": {
-        "source_sha256": "4a952bd2c7b56221d1ffcaf6b7353a5d5fb338ed5aa165cad6823a7ba2e19127",
-        "target_sha256": "00863a0748e4a9e81bd17f0f0be3fe60616f1d3d2e62c821fc9f3df37639fd2f"
+        "source_sha256": "82bb787f7eb33f0f75958d55c22f56b80bc85ae8ea0725f6a5c462736068359f",
+        "target_sha256": "823016420ed140f459ffc6c8ec94e6306235b41ed1d414026211e27f45e491e9"
       },
       "events:arc_hyunsu_drift:/choices/2/text": {
         "source_sha256": "5b54b247fcb7f847c93ac287db263e63da6a2456c191e04b8874e5abd4cf9406",
         "target_sha256": "837347997aeac34de0877766c33bad0acc0488bb89515b8a6f00de97dbaf9685"
       },
       "events:arc_hyunsu_drift:/description": {
-        "source_sha256": "04735b7b18479b860a45a02704e67ea845f01c2561b480a9e8111863d17c6340",
-        "target_sha256": "1a499fed8fd76ee9520e693fc0a66929900b65b455687846b1764666a0dfd7db"
+        "source_sha256": "f021acc43fd38693bb0eabe619103a9c13f658638df81a0fe6582658eaf2b0f9",
+        "target_sha256": "f2833e31e6d1dbcb5cd54a618827f631daa3165a8dcdf8f54cc7fbe288002188"
       },
       "events:arc_hyunsu_drift:/title": {
         "source_sha256": "126eb2d161651d77139a6e1534b77efbfa48d97db2556f63ef72a2b71a8e4cd4",
         "target_sha256": "14cb5602ade7b4a056182946401b7d28f7562c44fe6f0ee00ee3c233ce579496"
       },
       "events:arc_hyunsu_exam_fail:/choices/0/result_text": {
-        "source_sha256": "23c0ab5a652a6406f167a60d432a5f66d91fea4c95a57c4d9faf12868ff095c9",
-        "target_sha256": "1cf8d0f2cfb4167004599f83a2820cb76a39f984b6787ce71e6d3641394e4628"
+        "source_sha256": "47ceafb2c50a92bd9c228ed9c080b733a670a57bebbd53399da3c5bf6f07eb7c",
+        "target_sha256": "dda1462c81b336118c0e193afcdc9a5cffa1dac7e0d4a0f1b872fc5192fd8274"
       },
       "events:arc_hyunsu_exam_fail:/choices/0/text": {
-        "source_sha256": "7a4ee6df4f96b2350ab4b3a18cfbe65119f2270117c921e847c5a1c262d3e00d",
-        "target_sha256": "3a5008eec0078384a9de5266cbd4e4e66ff4491e6643e39e6626dbe4563dd3d9"
+        "source_sha256": "9488944cecefbe5f5c55e6f1f118fed9fb777bf2c58e676fa2e9aef983f9698a",
+        "target_sha256": "7e5228f0e37fa90fe357af9d348139f6b21b293d15673b4051ab17f3c7e0bd17"
       },
       "events:arc_hyunsu_exam_fail:/choices/1/result_text": {
-        "source_sha256": "6ef8ba7aec57d1aeb6b725dce902d21d7e3ab1ff3d90312ad6bc833db3eeec0b",
-        "target_sha256": "00ccc58fcd5e32a70011bd8bfd334c5bff54ca562bbc4db30d3f7483188c4bc1"
+        "source_sha256": "7706cd8bdd7da353629c67e228363acda301ace17a713f74086eac4d2e0207ab",
+        "target_sha256": "16f73530ccbade7458c1b8065d521e1ae1af637c27eadf02179eebe9e2a25737"
       },
       "events:arc_hyunsu_exam_fail:/choices/1/text": {
         "source_sha256": "2f287208d6e7c60625abd15ac6a4de0c0b7fc64dcf9c03dc8c77730aa25023c0",
         "target_sha256": "99a429bcbaa698ef265af18b84d201dd7730b51eb3340105d7da58e57ac3cf8c"
       },
       "events:arc_hyunsu_exam_fail:/choices/2/result_text": {
-        "source_sha256": "44dce81d9caf5440baf37003a41f64286ea2767c0ecb3a82d9bf9a8df34e6ca3",
-        "target_sha256": "0dd5dd434a9cf57ec4144a53c224977c506c217ee9a8f15bcd3d1897c1186c73"
+        "source_sha256": "a8c7a9b6accef71d33f38e57bc8eb66b6963a31d07926335eadb36171aa944ca",
+        "target_sha256": "36fc411163f4b32631d3a8afa4fb5d28fe97236e17980b3a719c1836fc641d7f"
       },
       "events:arc_hyunsu_exam_fail:/choices/2/text": {
         "source_sha256": "3b193ca1943f99bf256ade683339bffe3d81fed809e48c7bbd7e5a9a317aa1a3",
         "target_sha256": "b8d28c505a81e580a036261a8807b55dbb9a6073b9879957f1edc0ddd062a000"
       },
       "events:arc_hyunsu_exam_fail:/description": {
-        "source_sha256": "60f27f9359fad3957529844ee7f1aa8eb733be80a7e692f0f57b96c153ad4d12",
-        "target_sha256": "1b5800183a1f40cfbf091e9bf15b12aba89eaf27d3752513cd5b99aeb3a38a85"
+        "source_sha256": "f3b970248f1606ce5d100a513822807af0c2702f111ec5fe44ac63723d0e3b08",
+        "target_sha256": "c8df8a6ce940b5a0de2e7acea44d379cfa339af21b40c3e632d05f0b94b1c9b2"
       },
       "events:arc_hyunsu_exam_fail:/title": {
         "source_sha256": "f84d7d2b965abd75456abb0673811dad13e5c24bd2b67b67dd3ec0c2ff79560e",
         "target_sha256": "c211e15f8b09db517f4ba00be781760a3e9a76bf47e5823a32ba7489931c243f"
       },
       "events:arc_hyunsu_new_path:/choices/0/result_text": {
-        "source_sha256": "6822221963e6fbcf1f41c83de09823c95c99fcba2b9b4e9ff3b0ac1344ae26bb",
-        "target_sha256": "fe49606ad65ae18fcb826bf50528d096f50d97d82dc1783e5719e96c9ccf028f"
+        "source_sha256": "2865427456a15100b91f5739bf3e4a06aa186b30f6d9cd427f326967fb07bf5c",
+        "target_sha256": "77cf0a77b48aa24a5f9ed81a539dd9f807d4a32e83136cc0ad64e9524676dac5"
       },
       "events:arc_hyunsu_new_path:/choices/0/text": {
-        "source_sha256": "aab9ea3b0abd534546036b0b4edaaf66fbcc4d782ef86c856522af77c28a9ad9",
-        "target_sha256": "bdaea4f25e0cc85d9150bdb8f794f61bc0f61c285b0cc836559413832ca3666a"
+        "source_sha256": "2454f17398304148a49f2ead6b2f6e763c6ea0b8db2c8a65220d089dd175fac6",
+        "target_sha256": "ae3afdf34cf64ace117f6fe6e357bd7e96a0c0358f75d486da3f312c2b9d05c5"
       },
       "events:arc_hyunsu_new_path:/choices/1/result_text": {
-        "source_sha256": "fbd8e21116edc6743e0d5fa0c9d2932b3c72667a30e2203962836c1254064ba3",
-        "target_sha256": "91443e06fa696fff49eb6f7cd847db5b422c4e14c3705f73d9f076d270220f83"
+        "source_sha256": "24a8d044676640506fc4c0ff3acbb78736b4fc40a3d0d237d32452cfbf76c39f",
+        "target_sha256": "31f0b91b17414595c53959bb0bc016a2f623532bcf0d781c9176e57330069174"
       },
       "events:arc_hyunsu_new_path:/choices/1/text": {
         "source_sha256": "8229a373efdae2d9a2a328cdcbdd1b02b2ad99f0a48aa06880d636a2704c2c30",
         "target_sha256": "05a35b6b8b1c7d8696f59cce0c8d69eb88107489dd3e4c77d879fea6c53972e9"
       },
       "events:arc_hyunsu_new_path:/choices/2/result_text": {
-        "source_sha256": "6bc1f27d4d07280c2555d09fa88e9b2c1e05f2bd407253f0684a701e663f5f86",
-        "target_sha256": "f525616b5e1d560217cb01246e13c1d85f1bccf0093edf9dc985324f4cff4e35"
+        "source_sha256": "95bc61a70768ddd7f9b901552648450f458091445a4031959ad346d082e06a6c",
+        "target_sha256": "ce35d1d6bfffab55baaf342f7f2ccc525cce3aba1301300411e30600eb606aff"
       },
       "events:arc_hyunsu_new_path:/choices/2/text": {
         "source_sha256": "47f0d32ca17df75e3d5488e67fdaff462f37b91b69e12f92f15a3d69229224f9",
         "target_sha256": "22200743d9459a0380f50e2f80b3008c28292c78d1be662b7d0d807751c2320e"
       },
       "events:arc_hyunsu_new_path:/description": {
-        "source_sha256": "284518ee40c5afbf33ccac4e5a7dced8bd732532f282c1d19ac970e74c258d53",
-        "target_sha256": "c026b116e6f791a8e260efc4c2e63781505ef5b36a1ea7596230ea85f3c9f7fd"
+        "source_sha256": "27d1a88dcbd59668a603e1922d1f23ad42c867409874027ef9fbe1519ba1f107",
+        "target_sha256": "9e299d392b7a850aafd3203f6989c63934de071fc5b4f7344f3585815f9082f9"
       },
       "events:arc_hyunsu_new_path:/title": {
         "source_sha256": "c6b9f79534d05a0c90cf0a471ac1d16a815d3df17da6c4198da3b187cfa6ce50",
@@ -187176,8 +187184,12 @@
         "target_sha256": "99aecd177234bf9da07e1a616b1023a1345cc3457ad18d4f70c64b0a7fb06d20"
       },
       "events:hyunsu_reunion_meet:/description": {
-        "source_sha256": "0e5a54d3e01b53fa4326990d91fefc8874e33e8c39c1f81f8702ef6162893f28",
-        "target_sha256": "f36610b4b013415a73c32cc5728f2de2593221ff4240ba1aa8c0112cf6d4b6a6"
+        "source_sha256": "d3abe583a32b2ec440acd9ffa8ad03c4c72d109e5ffe63d72707576865c5b0b5",
+        "target_sha256": "5b34f5c5a64308c61953b8da2ff1c5a1fe8fa27a383d73d7f1fe8760ff22fcdd"
+      },
+      "events:hyunsu_reunion_meet:/description_if_known/hyunsu_comforted": {
+        "source_sha256": "21d9fee431d79aa5f6795ee1cd26dec867c812c9b486b88b8062e0106a0b964f",
+        "target_sha256": "a707bfb3a00c24ab9af2c369cba55fea623e53127c98a7c420a401ca84427c5a"
       },
       "events:hyunsu_reunion_meet:/title": {
         "source_sha256": "c5ce85fc710a2df4f547192fa75256a9e1cb260a8d6dcc79b1503642e8159020",
@@ -227416,24 +227428,24 @@
         "target_sha256": "fa6e19db5d5ad1159efda60e70c9b3c8f339fb6643b9a076a2e1a50c6cb4af00"
       },
       "events:hyunsu_exam_day:/choices/0/result_text": {
-        "source_sha256": "6f8a85a77602e7ca392cdf71a278fc09c152db723513a17c8f8e570d5e88676a",
-        "target_sha256": "0d1e96e82e06e1b4cb62cc3005b2eaa2032648b26356fbb1d7607548199c05f9"
+        "source_sha256": "100f991581bf9a76278c7b7ac1e9e21022b6272588b548ccda9adb56d03ed661",
+        "target_sha256": "78df9ab5394a6555bda5abeb4f3b63f61a47d061a85e82388c7b8a6a9db8c0da"
       },
       "events:hyunsu_exam_day:/choices/0/text": {
-        "source_sha256": "bb6dafb5ca5ee996d69c6ed58724db1c503d0426da18b3d34a2197427d817445",
-        "target_sha256": "873f6ab129122c01513cf0686cfa240e036451e91b5553245ebe552234ecc09b"
+        "source_sha256": "c54d3f47bee6ad569d67becb3ef11ea8a0243a8d4d34095a230efc18cc446add",
+        "target_sha256": "d846cbe9c78b97dba6ccfbc3231293987d52b70223c73a8cf279d49986b167fe"
       },
       "events:hyunsu_exam_day:/choices/1/result_text": {
-        "source_sha256": "ed301a6021e215b76e0548bd6e925204fa0dd0d693285ea198bcf7eee7b292e4",
-        "target_sha256": "dfd19bdff42c77772930a71bb2550c35f110d37231b6a587be0b38e0fb72453e"
+        "source_sha256": "fe9c84df6a544ee39cb86f90cb0c5beff6b12861c83964af1aa6d83a9674729f",
+        "target_sha256": "dedf9ecf86df398790ee3f0d7b4ec60c91d52257bfbcc8f59c7c69cf7fc64cd2"
       },
       "events:hyunsu_exam_day:/choices/1/text": {
-        "source_sha256": "6add64c39e80e08a819aac8efc968ba97cfb521a96a612e82b34ef13c213a949",
-        "target_sha256": "63b38c842b902e88167cc1b5065af1717ad1caf70cd2cd4710b44f8c074d525e"
+        "source_sha256": "699133cd3362c78c8d654d916bb56d0d6370b6148319db8b854029677de34dfd",
+        "target_sha256": "9f37298a47f188f0076436cf9fe1589bb17fa989a5fb038fb435c0456e1c7979"
       },
       "events:hyunsu_exam_day:/description": {
-        "source_sha256": "aa38fc8d0deb522cd41b4970280000bbf320e7fe5dfddf740f10d9e09c2d98a1",
-        "target_sha256": "d49976721768f6151d6bb02e8af7afc81f3aa13dc04c9f125ee7971d450c8bd1"
+        "source_sha256": "6bcdc67a8d7717e669c804812b1ed2dcc8bd2dfdffbd8d4b8515816023403352",
+        "target_sha256": "81f1c246e076980496430c66d6e41ad65a9a531ef2c33337d7dd09593033a924"
       },
       "events:hyunsu_exam_day:/title": {
         "source_sha256": "1d768ab7f7460f2d2165008017acdeb2a52f98057eea8068d4489f92e07241f6",
@@ -241112,8 +241124,8 @@
         "target_sha256": "72234cd38d560f7d32d443432667c4340bce360a9a5476efd8e7d4700e5ffcc2"
       },
       "events:arc_hyunsu_drift:/description_if_known/jiyeon_acknowledged": {
-        "source_sha256": "636fec75d416f07d16f4150c96201c1db92df370857165e1907afbf195fc055d",
-        "target_sha256": "e3bf55287192a3d9834264dd568f707d456bb81bdabfa524c5937eb72b8099de"
+        "source_sha256": "5bb23498dce6f7475acf5b986483b97ff141322a230dfeab7a02f1f92d65cfc0",
+        "target_sha256": "0318b7f237c3dd52c701bb38135b77f60fd8d96babb3a7a781751413ee70537f"
       },
       "events:arc_jiyeon_father_records:/description_if_known/warned_about_jiyeon": {
         "source_sha256": "63996a4e007b316ef94b45543cf18495437e15c2e77610a9aae098658cc2c25d",
@@ -244089,7 +244101,7 @@
       }
     }
   },
-  "accepted_sha256": "bd46aa363824c363624550383f223b22d9f743f9152810a8789673349d50c8fa",
+  "accepted_sha256": "2eb9518226d4381581893ab439711bab5cc9fa8ab909361e0662d077863aab5b",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

@@ -17,15 +17,15 @@
   {
     "id": "hyunsu_exam_day",
     "title": "Exam Day",
-    "description": "Five in the morning — {name} half-woke to the sound of a door closing.\n\nFootsteps faded down the hall. Hyunsu. Today was the exam. Grade 9 administrative track. Four years graded in a single day.\n\nHe closed his eyes again, and when they wouldn't stay closed, stared at the ceiling. Out in the shared kitchen, a single cup sat upturned at Hyunsu's spot. Washed and left to dry. A man who washes his cup even on the dawn he leaves for the exam.\n\nWhat kind of evening he would come home to — nobody knew yet.",
+    "description": "{name} woke at half past four. His phone calendar had just one entry for today. Hyunsu. It was the day of the Grade 9 civil service exam.\n\nLast night in the shared kitchen, Hyunsu had drawn three black lines on the back of a receipt, one with each of the markers he’d packed for the answer sheet.\n\n“Third time, right?”\n“Fourth.”\n\n“Last year I only brought one. It rolled under the desk in front of me. I thought everyone would stare if I put my hand up. I spent five minutes just looking at it.”\n\nAt five the doorknob next door turned slowly. The latch clicked back into place only once the door was shut.\n\nHyunsu had asked him to skip the send-off. He just wanted someone to know he’d left. {name} stayed in bed until the footsteps died away on the stairs.\n\nIn the shared kitchen, Hyunsu’s mug sat upside down in its usual spot. It was nearly seven that evening when sneakers finally scuffed down the hall.\n\n“Got any ramyeon?”",
     "choices": [
       {
-        "text": "Ask how it went later",
-        "result_text": "Hyunsu came back late in the evening. The sound of him taking off his shoes was slower than it had been that morning.\n\n\"How'd it go?\"\n\nHe paused before answering.\n\"I think it went okay. Maybe.\"\n\nMaybe. The most honest word available to a man who had bet four years. {name} didn't ask anything else and put water on for ramyeon. That night, {name} did the cooking."
+        "text": "“How’d the exam go?”",
+        "result_text": "“Pretty well, I think.”\n\nBy the time {name} dropped the noodles in the pot, Hyunsu had something to add.\n\n“Probably.”\n\nOne spoonful in, Hyunsu said it was good. {name} tried some broth.\n\n“You’re lying. This tastes like tap water.”\n\nHyunsu laughed and spilled his soup. They went through every drawer looking for a dishcloth."
       },
       {
-        "text": "Don't ask anything",
-        "result_text": "Hyunsu came back quietly in the evening. His door closed more slowly than usual.\n\nWhen they passed in the hallway, {name} asked with his eyes only. Hyunsu gave a small nod. Whether it signaled that he was okay, or that he wanted to be — there was no telling.\n\nThat night the light in Hyunsu's room stayed on late. The unofficial answer key would already be up online by then."
+        "text": "Crack two eggs into the pot without asking",
+        "result_text": "As {name} cracked the second egg, Hyunsu spoke up.\n\n“Aren’t you going to ask?”\n“Should I?”\n“No.”\n\nHyunsu peered into the pot as the noodles cooked.\n\n“That’s way too much water.”\n“I know.”\n\nHe ladled out some broth, then rummaged in the cupboard for the half packet of seasoning he’d saved yesterday."
       }
     ]
   },
@@ -43,7 +43,7 @@
   {
     "id": "hyunsu_result_fail",
     "title": "Hyunsu Didn't Pass",
-    "description": "On Monday, when the result was posted, one Kakao message arrived from Hyunsu.\n\n“Hyung, I didn't pass.”\n\nFor the next three days, Hyunsu did not leave his room. The sound of ramyeon water boiling disappeared from the shared kitchen. Carrying a convenience-store bag, {name} went down the hall to Hyunsu's door. Only light leaked from under the door.\n\nShould he knock? He raised his hand, lowered it, then raised it again.",
+    "description": "On Monday morning, Hyunsu sent a message on KakaoTalk.\n\n“I checked my answers against the provisional key. I didn’t make it.”\n\n“Have you eaten?”\n\nThe little 1 disappeared. That was it for Monday.\n\n{name} hadn’t seen Hyunsu in three days. Every time he went into the shared kitchen, he checked the shelf. Hyunsu hadn’t turned his mug upright, even after their ramyeon on Saturday.\n\nHe gathered both cans in the convenience-store bag into one hand. A sliver of light showed under Hyunsu’s door. The bag rustled as he lifted his free hand.",
     "description_memory_if_known": {
       "relationship_memory:hyunsu:hyunsu_exam_eve_one_problem": "Standing at the door, {name} remembers the problem photo they reviewed over Kakao on the final Sunday before the exam. Hyunsu had said he would finish that one problem and sleep.",
       "relationship_memory:hyunsu:hyunsu_exam_eve_rest_protected": "Standing at the door, {name} remembers Hyunsu's reply from the final Sunday before the exam: “Okay. I'll set my alarm and lie down. You sleep too, hyung.”",
@@ -51,12 +51,12 @@
     },
     "choices": [
       {
-        "text": "Knock on the door",
-        "result_text": "After a long while, the door opened.\n\nHyunsu's eyes were swollen. An open workbook lay on the floor.\n\n{name} took two drinks out of the bag and held one out. Hyunsu took it. The sound of the can opening rang strangely loud in the small room.\n\nThey sat without speaking until both cans were empty."
+        "text": "Knock twice",
+        "result_text": "Two knocks. It took a while for the door to open.\n\nHyunsu’s eyes were puffy. They slid an open workbook out of the way and sat on the floor. The crack of a can opening sounded loud in the quiet room.\n\n“I left five blanks on my answer sheet.”\n“Ran out of time?”\n\n“No. I had five minutes left. I knew the answers. Didn’t even drop my pen this time.”\n\nHyunsu turned the can in his hands.\n\n“I thought, what am I going to tell people if I fill them all in and still fail? So I just sat there looking at them until the bell rang.”\n\n{name} tapped his can gently against Hyunsu’s. At the little click, Hyunsu ducked his head and rubbed his eyes with his sleeve, again and again.\n\nWhen {name} got up with the empties, Hyunsu got up too.\n\n“Going to the kitchen? I should turn my mug right side up.”"
       },
       {
         "text": "Lower your hand and go back to your room",
-        "result_text": "{name} left without knocking, still carrying the convenience-store bag.\n\nOn the fourth day, Hyunsu spent a long time washing his face at the shared sink. When the water stopped, their eyes met in the hallway. Hyunsu gave a small nod.\n\n{name} nodded back. He asked nothing that day."
+        "result_text": "{name} took the bag back to his room. He drank one can and left the other on his desk. All was quiet on the other side of the wall.\n\nOn the fourth day, Hyunsu spent a long time washing his face at the shared sink. When the water stopped, their eyes met in the hallway. Hyunsu gave a small nod.\n\n{name} nodded back. On his way past the kitchen, he noticed Hyunsu’s mug was upright. He hadn’t seen when Hyunsu had turned it over."
       }
     ]
   },
@@ -153,7 +153,10 @@
   {
     "id": "hyunsu_reunion_meet",
     "title": "Hyunsu, Again",
-    "description": "On Saturday evening, Hyunsu was already waiting at the gukbap place at the end of the goshiwon alley. He wore the navy suit from the photo, though he had unbuttoned the jacket.\n\nHyunsu: \"Hyung. It really has been a while.\"\n{name}: \"You look better than the photo.\"\nHyunsu: \"Or was the photo just that bad?\"\n\nThey laughed. Before the food arrived, Hyunsu slid a new business card across the table. The crisp edge stopped against a water glass.\n\nHyunsu: \"I wanted you to have the first one.\"",
+    "description": "On Saturday evening, Hyunsu was already waiting at the gukbap place at the end of the goshiwon alley. He wore the navy suit from the photo, though he had unbuttoned the jacket.\n\nHyunsu: \"It’s been ages.\"\n{name}: \"You look better than the photo.\"\nHyunsu: \"Or was the photo just that bad?\"\n\nHyunsu turned an upended cup right side up. He picked up the water bottle but didn’t pour.\n\nHyunsu: “There’s something I never told you about the exam. I left five blanks on my answer sheet.”\n{name}: “Ran out of time?”\n\nHyunsu: “I had five minutes left. I knew the answers. I kept thinking, if I fill them all in and still fail, what excuse will I have?”\n\n“I just sat there looking at them until the bell rang.”\n\n{name} took the bottle and filled both cups. Hyunsu had a sip and reached inside his jacket.\n\nBefore the food arrived, Hyunsu slid a new business card across the table. The crisp edge stopped against a water glass.\n\nHyunsu: \"I wanted you to have the first one.\"",
+    "description_if_known": {
+      "hyunsu_comforted": "On Saturday evening, Hyunsu was already waiting at the gukbap place at the end of the goshiwon alley. He wore the navy suit from the photo, though he had unbuttoned the jacket.\n\nHyunsu: \"It’s been ages.\"\n{name}: \"You look better than the photo.\"\nHyunsu: \"Or was the photo just that bad?\"\n\nHyunsu turned an upended cup right side up, filled both cups and slid one over to {name}.\n\nHyunsu: “Remember having those drinks in my room after I failed the exam?”\n{name}: “Yeah. Both of us squeezed into that tiny room.”\n\nHyunsu: “I went and turned my mug back up that night. Right next to your blue one.”\n\n“And when I went for water the next morning, there you were again.”\n\nHyunsu grinned and reached inside his jacket.\n\nBefore the food arrived, Hyunsu slid a new business card across the table. The crisp edge stopped against a water glass.\n\nHyunsu: \"I wanted you to have the first one.\""
+    },
     "choices": [
       {
         "text": "Congratulate him for everything he endured",
