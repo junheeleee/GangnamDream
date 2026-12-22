@@ -39,7 +39,7 @@ func _ready() -> void:
 		if key == "ep4_tuna" or get_tree().has_meta(key):
 			_add_option(list, buttons, MOMENTS[key], _restart.bind(key))
 	if not reading:
-		_add_option(list, buttons, "게임 종료", get_tree().quit)
+		_add_option(list, buttons, "게임 종료", _quit)
 		BGMPlayer.enter_ambient_bed()
 		BGMPlayer.set_ambience("convenience")
 		SceneTransition.fade_in(true)
@@ -64,3 +64,21 @@ func _restart(point: String) -> void:
 	_leaving = true
 	get_tree().set_meta("ep4_start", point)
 	SceneTransition.go("res://ep4/Episode.tscn", true)
+
+
+func _quit() -> void:
+	if _leaving:
+		return
+	_leaving = true
+	process_mode = Node.PROCESS_MODE_DISABLED
+	BGMPlayer.stop()
+	AudioManager.stop_gamepad_vibration()
+	for cue in ["ink_move", "ink_confirm", "ink_close", "ink_decision"]:
+		AudioManager.stop_sound(cue)
+	# Like the title menu, let the audio mixer process the stop before quitting.
+	var tree := get_tree()
+	var buffer := AudioServer.get_time_since_last_mix() + AudioServer.get_time_to_next_mix()
+	var end := Time.get_ticks_msec() + clampi(ceili(2000.0 * buffer) + 25, 60, 200)
+	while Time.get_ticks_msec() < end:
+		await tree.process_frame
+	tree.quit()
