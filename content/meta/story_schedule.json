@@ -264,7 +264,9 @@
        "prefer":{"father_passed":false},"fallback":"arc_sangchul_year3_father_passed"},
       {"id":"arc_jiyeon_year3","weeks":[100,null],"priority":20,"when":{"all":["arc_jiyeon_epilogue_seen"],"none":["arc_jiyeon_year3_seen"]}},
       {"id":"arc_jiyeon_real_reason","weeks":[75,105],"priority":30,"when":{"all":["arc_jiyeon_epilogue_seen"],"none":["arc_jiyeon_real_reason_seen"]}},
-      {"id":"arc_y3_jiyeon_departure","weeks":[110,135],"priority":40,"when":{"all":["arc_jiyeon_real_reason_seen"],"none":["arc_y3_jiyeon_departure_seen"],"unless_deferred":true}}
+      {"id":"arc_y3_jiyeon_departure","weeks":[110,135],"priority":40,"when":{"all":["arc_jiyeon_real_reason_seen"],"none":["arc_y3_jiyeon_departure_seen"],"unless_deferred":true}},
+      {"id":"arc_minjun_first_call","weeks":[130,155],"priority":50,"when":{"father_passed":false,"none":["arc_minjun_first_call_seen"]}},
+      {"id":"arc_jiyeon_year4_call","weeks":[145,null],"priority":60,"when":{"all":["arc_y3_jiyeon_departure_seen"],"none":["arc_jiyeon_year4_call_seen"]}}
     ]
   }
 }
