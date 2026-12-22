@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+- 12-22의 원고와 설계안은 모두 제안으로 낮추고 판단을 Codex에게 넘겼다(사용자 결정). 사용자가 직접 말한 방향만 [검토 요청서](queue_backlog/CLAUDE-DRAFT-REVIEW-REQUEST-2026-12-22.md)에 따로 모았다.
 - 5년 차를 [하진](queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md)과 조 이사가 끌고 가도록 다시 짜고 새 사건 [「집주인」](queue_backlog/CLAUDE-Y5-EP3-OWNER-DRAFT-2026-12-22.md)을 썼다(사용자 승인).
 - 투자·도박·나들이가 주요 인물과 목표에 거의 안 닿는 것을 확인하고 [잇는 설계](queue_backlog/CLAUDE-PLAY-INTO-STORY-2026-12-22.md)와 [새 장면 둘](queue_backlog/CLAUDE-PLAY-SCENES-DRAFT-2026-12-22.md)을 썼다. 도박은 곁길로 두고 [숨은 목표 「판에서만 30억」](queue_backlog/CLAUDE-SIDE-GOALS-DRAFT-2026-12-22.md)과 전용 결말을 썼다(사용자 방향). 투자도 필수에서 빼고 [세 층 설계](queue_backlog/CLAUDE-DEPTH-LAYERS-DRAFT-2026-12-22.md)와 결말 「종가」를 썼다. 이름을 빌리지 않고도 아주 드물게 30억에 닿도록 835의 상한 가정을 풀었다(사용자 결정).
 - 2~5년 차 원고를 이어 읽고 앞뒤가 안 맞는 스물네 곳을 고쳤다. 재혁의 선배가 달아난 날을 민준이 수익금을 받은 뒤로 옮겼고, 장례를 사흘장 안에 맞췄다.
