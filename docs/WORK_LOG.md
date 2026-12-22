@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+- 3년 차 연인의 사건 셋: [다은 「괜찮아요 열한 번」](queue_backlog/CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md), [지연 「회수 완료」](queue_backlog/CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md), [혼자 「돗자리」](queue_backlog/CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md). 「값」과 「세 갈래」에 뒤를 이어 읽는 대목을 더했다. 5년 차 늦은 고백은 닫기로 했다(사용자). 문서만 바꿨다.
 - 다은·지연 원고를 이어서 다시 검토했다. 연인은 한 사람만 또는 아무도라는 사용자 결정에 맞춰 [분기 규칙](queue_backlog/CLAUDE-LOVE-LINES-2026-12-22.md)을 세우고, 지연의 연인 사건 [「손님」](queue_backlog/CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md)을 새로 썼다. 「갈림길」「20분」「먼저 도착한 사람」「세 갈래」를 고쳤다. 게임 데이터는 바꾸지 않았다.
 - 사용자 지시로 원고를 넣기 전에 Codex가 전체를 읽고 의견을 내는 단계를 두었다([검토 요청서](queue_backlog/CLAUDE-DRAFT-REVIEW-REQUEST-2026-12-22.md)). 이전 플레이를 떠올리는 [수첩 설계 초안](queue_backlog/CLAUDE-NOTEBOOK-DESIGN-2026-12-22.md)을 썼다. 구현은 하지 않았다.
 - 4년 차 네 사건 한국어 초안: [「먼저 도착한 사람」](queue_backlog/CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md), [「세 갈래」](queue_backlog/CLAUDE-Y4-EP2-THREE-DRAFT-2026-12-22.md), [「새벽 두 시 십이 분」](queue_backlog/CLAUDE-Y4-EP3-DOOR212-DRAFT-2026-12-22.md), [「창원」](queue_backlog/CLAUDE-Y4-EP4-CHANGWON-DRAFT-2026-12-22.md). 아버지의 생사 규칙은 그대로 두었다.
