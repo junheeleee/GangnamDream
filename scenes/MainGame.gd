@@ -9414,26 +9414,10 @@ func _next_arc_id(
 		return final_half
 
 	# ══ 9구간: Year 3-5 인물 재등장 ══════════════════════════════
-	# 임상철 Year 3 — 신문 기사 (대면 이후)
-	if t >= 100 and f.get("arc_sangchul_confrontation_seen", false) \
-			and not GameState.has_deferred_event("arc_sangchul_year3") \
-			and not f.get("arc_sangchul_year3_seen", false):
-		return EventManager.live_event_variant_id("arc_sangchul_year3")
-	# 한지연 Year 3 — 재연락 (에필로그 이후)
-	if t >= 100 and f.get("arc_jiyeon_epilogue_seen", false) \
-			and not f.get("arc_jiyeon_year3_seen", false):
-		return "arc_jiyeon_year3"
-	# 한지연 진짜 이유 — 독립 자격증 공부 (에필로그 이후, Y2후반~Y3)
-	if t >= 75 and t <= 105 \
-			and f.get("arc_jiyeon_epilogue_seen", false) \
-			and not f.get("arc_jiyeon_real_reason_seen", false):
-		return "arc_jiyeon_real_reason"
-	# 한지연 각자의 방향 — 부산 독립 (진짜 이유 이후, Y3)
-	if t >= 110 and t <= 135 \
-			and f.get("arc_jiyeon_real_reason_seen", false) \
-			and not GameState.has_deferred_event("arc_y3_jiyeon_departure") \
-			and not f.get("arc_y3_jiyeon_departure_seen", false):
-		return "arc_y3_jiyeon_departure"
+	var returning := STORY_SCHEDULER.pick("third_year_returns", t, f, {"father_passed": father_is_passed})
+	if not returning.is_empty():
+		return returning
+
 	# 먼저 거는 전화 — 민준의 첫 능동적 연락 (Y3후반~Y4초)
 	if t >= 130 and t <= 155 \
 			and not father_is_passed \

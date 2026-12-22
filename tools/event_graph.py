@@ -105,7 +105,15 @@ def scheduled_sections():
                 label += " · 종막 경로가 정해지기 전"
             if row["when"].get("unless_w220_reserved"):
                 label += " · 220주에 별도 장면이 있으면 221주부터"
-            if row["when"].get("unless_deferred"):
+            if slot == "third_year_returns":
+                prerequisites = row["when"].get("all", [])
+                if "arc_sangchul_confrontation_seen" in prerequisites:
+                    label += " · 상철과 대면한 뒤"
+                if "arc_jiyeon_epilogue_seen" in prerequisites:
+                    label += " · 지연 에필로그 이후"
+                if "arc_jiyeon_real_reason_seen" in prerequisites:
+                    label += " · 지연이 독립을 준비하는 이유를 들은 뒤"
+            if row["when"].get("unless_deferred") or row["when"].get("unless_deferred_event") == row["id"]:
                 label += " · 예약된 장면 우선"
             if slot == "hyunsu_recovery":
                 if "unless_deferred_event" in row["when"]:
@@ -176,6 +184,11 @@ def scheduled_sections():
                     detail = " · 사전 경고 있음" if target == row["id"] else " · 사전 경고 없음"
                 windows.setdefault(target, []).append((first, label + detail))
     characters = {
+        "arc_sangchul_year3": ("신문 기사", "sangchul"),
+        "arc_sangchul_year3_father_passed": ("신문 기사", "sangchul"),
+        "arc_jiyeon_year3": ("다시 묻는 안부", "jiyeon"),
+        "arc_jiyeon_real_reason": ("아버지 회사가 아닌 것", "jiyeon"),
+        "arc_y3_jiyeon_departure": ("각자의 방향", "jiyeon"),
         "arc_jiyeon_truth_warned": ("지연 진실(경고): 미리 알았던 것들", "jiyeon"),
         "arc_jiyeon_truth_moment": ("지연 진실: 그때 말 못 한 것들", "jiyeon"),
         "arc_jiyeon_05_epilogue": ("지연 에필로그", "jiyeon"),

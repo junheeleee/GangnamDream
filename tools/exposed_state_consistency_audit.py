@@ -32,9 +32,9 @@ VISUAL_PATH = ROOT / "assets" / "event_visual_contracts.json"
 AUDIO_PATH = ROOT / "assets" / "scene_audio_manifest.json"
 EVENT_EN_DIR = ROOT / "content" / "events_en"
 
-# The schedule exposes the cancellation as well as the first return literal
-# (the winning branch) of the former presale conditional expression.
-EXPECTED_ROOT_COUNT = 421
+# The table also exposes the article's direct recovery path. It was
+# already reachable through the delayed follow-up to Sangchul's reckoning.
+EXPECTED_ROOT_COUNT = 422
 EXPECTED_EXPOSED_COUNT = 578
 ALLOWED_DOMAINS = {
     "employment",
