@@ -19,7 +19,7 @@ RULE_QUERY = ', {"story_rule": _story_event_prerequisites_met}'
 AGE_QUERY = ', {"preview_only": preview_only}'
 FINALE_QUERY = ', {"finale_locked": chapter5_finale_locked, "w220_reserved": _chapter5_general_w220_reserves_generic}'
 SLOT_CONTEXT = {
-    "final_half": FINALE_QUERY,
+    "final_half": FINALE_QUERY, "third_year_returns": FATHER_CONTEXT,
     "year_boundary": AGE_QUERY, "asset_milestones": FATHER_CONTEXT,
     "specialization": RULE_QUERY, "specialization_outcomes": RULE_QUERY,
     "first_salary": PAY_QUERY, "first_loss": LOSS_QUERY,
@@ -317,8 +317,8 @@ def validate(table, main):
             < order.index("jaehyuk_consequences") < order.index("hyunsu_recovery")
             < order.index("second_year_memories") < order.index("third_year_memories")
             < order.index("fourth_year_opening") < order.index("fourth_year_pressures")
-            < order.index("late_recovery") < order.index("final_half"),
-            "Jaehyuk and Hyunsu before memories, then receipts, pressures, recovery and final half")
+            < order.index("late_recovery") < order.index("final_half") < order.index("third_year_returns"),
+            "memories and finale recovery must precede Sangchul and Jiyeon returning")
     pending_sources = set()
     for var, slot in calls:
         bridge = ""

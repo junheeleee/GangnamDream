@@ -54,6 +54,7 @@ func _ready() -> void:
 	_check_fourth_year_pressures()
 	_check_late_recovery()
 	_check_final_half()
+	_check_third_year_returns()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1615,6 +1616,52 @@ func _check_final_half() -> void:
 		var expected := SIX if six_due else ""
 		_expect(SCHEDULE.select(rows, week, {}, free), PEACE if peace_due else expected,
 				"peace precedes a missed stop at week %d" % week)
+
+
+func _check_third_year_returns() -> void:
+	const SLOT := "third_year_returns"
+	const ARTICLE := "arc_sangchul_year3"
+	const CONTACT := "arc_jiyeon_year3"
+	const REASON := "arc_jiyeon_real_reason"
+	const DEPARTURE := "arc_y3_jiyeon_departure"
+	var queue := GameState.deferred_events
+	GameState.deferred_events = []
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	var living := {"father_passed": false}
+	var flags := {"arc_sangchul_confrontation_seen": true, "arc_jiyeon_epilogue_seen": true}
+	_expect(SCHEDULE.pick(SLOT, 100, {}, living), "", "no prior encounters")
+	_expect(SCHEDULE.pick(SLOT, 74, flags, living), "", "too early to hear the reason")
+	for week: int in [75, 99]:
+		_expect(SCHEDULE.pick(SLOT, week, flags, living), REASON, "before either return")
+	# An unread article is recovered from the original reservation key even after a death.
+	var replacement: String = EventManager.FATHER_PASSED_EVENT_VARIANTS[ARTICLE]
+	for passed in [false, true]:
+		var context := {"father_passed": passed}
+		var expected := replacement if passed else ARTICLE
+		_expect(SCHEDULE.select(rows, 100, flags, context), expected, "article before both messages")
+		_expect(SCHEDULE.pick(SLOT, 239, flags, context), expected, "late save after confrontation")
+		GameState.deferred_events = [{"event_id": ARTICLE, "trigger_turn": 134}]
+		_expect(SCHEDULE.pick(SLOT, 105, flags, context), CONTACT, "reserved article leaves room for contact")
+		GameState.deferred_events = []
+	flags.arc_sangchul_year3_seen = true
+	_expect(SCHEDULE.select(rows, 100, flags, living), CONTACT, "contact precedes reason")
+	_expect(SCHEDULE.pick(SLOT, 239, flags, living), CONTACT, "contact still due in a late save")
+	flags.arc_jiyeon_year3_seen = true
+	_expect(SCHEDULE.pick(SLOT, 105, flags, living), REASON, "last week to hear the reason")
+	_expect(SCHEDULE.pick(SLOT, 106, flags, living), "", "reason expired")
+	_expect(SCHEDULE.pick(SLOT, 110, flags, living), "", "no departure before reason")
+	flags.arc_jiyeon_real_reason_seen = true
+	_expect(SCHEDULE.pick(SLOT, 109, flags, living), "", "too early for Busan")
+	for week: int in [110, 135]:
+		_expect(SCHEDULE.pick(SLOT, week, flags, living), DEPARTURE, "Busan window")
+	_expect(SCHEDULE.pick(SLOT, 136, flags, living), "", "Busan expired")
+	GameState.deferred_events = [{"event_id": DEPARTURE, "trigger_turn": 120}]
+	_expect(SCHEDULE.pick(SLOT, 110, flags, living), "", "reserved departure")
+	GameState.deferred_events = []
+	flags.arc_y3_jiyeon_departure_seen = true
+	_expect(SCHEDULE.pick(SLOT, 135, flags, living), "", "no repeated departure")
+	GameState.deferred_events = queue
 
 
 func _check_jaehyuk_approach() -> void:

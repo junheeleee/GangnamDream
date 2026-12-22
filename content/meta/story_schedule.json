@@ -257,6 +257,14 @@
     "final_half": [
       {"id":"arc_37_ending_peace","weeks":[222,236],"priority":10,"when":{"unless_finale_locked":true,"none":["arc_37_ending_peace_seen"]}},
       {"id":"arc_endgame_sixmonths","weeks":[216,237],"priority":20,"when":{"unless_finale_locked":true,"none":["arc_endgame_sixmonths_seen"],"unless_w220_reserved":true}}
+    ],
+    "third_year_returns": [
+      {"id":"arc_sangchul_year3","weeks":[100,null],"priority":10,
+       "when":{"all":["arc_sangchul_confrontation_seen"],"none":["arc_sangchul_year3_seen"],"unless_deferred_event":"arc_sangchul_year3"},
+       "prefer":{"father_passed":false},"fallback":"arc_sangchul_year3_father_passed"},
+      {"id":"arc_jiyeon_year3","weeks":[100,null],"priority":20,"when":{"all":["arc_jiyeon_epilogue_seen"],"none":["arc_jiyeon_year3_seen"]}},
+      {"id":"arc_jiyeon_real_reason","weeks":[75,105],"priority":30,"when":{"all":["arc_jiyeon_epilogue_seen"],"none":["arc_jiyeon_real_reason_seen"]}},
+      {"id":"arc_y3_jiyeon_departure","weeks":[110,135],"priority":40,"when":{"all":["arc_jiyeon_real_reason_seen"],"none":["arc_y3_jiyeon_departure_seen"],"unless_deferred":true}}
     ]
   }
 }
