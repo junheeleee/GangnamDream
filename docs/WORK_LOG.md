@@ -2,7 +2,8 @@
 
 ## 2026-12-22
 
-- [새벽 두 시의 손님](queue_archive/ORDER-731-TITLES.md). 다은 첫 만남 한국어 맥 앱. 아홉 장면, 선택지 22개, 여섯 결말. 본편 저장과 분리했다.
+- [다은과 약속한 뒤](queue_archive/ORDER-731-TITLES.md) 세 장면 이관. 12판과 저장 149개 대조.
+- [새벽 두 시의 손님](queue_archive/ORDER-731-TITLES.md) 한국어 맥 앱. 본편과 별도 저장.
 - [현수의 시험과 옛 저장](queue_archive/ORDER-731-TITLES.md). 12판 모두 불합격 뒤 취업. 이전 합격 저장은 5개 언어로 확인.
 - [한도원건설](queue_archive/ORDER-731-TITLES.md). 상철 모임 두 갈래와 5개 언어 원장 57건 갱신. 옛 저장과 사건 ID 유지.
 - [10억 달성 뒤 네 주째 예약](queue_archive/ORDER-731-TITLES.md). 수정 전 저장 18개를 불러왔다. 181주 병원비 장면과 겹친 세 경우에는 182주에 한 번씩 열렸다.
