@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+- 한 해를 끝내고 다음 해로 가는 자리의 [연출안과 원고](queue_backlog/CLAUDE-YEAR-TURN-DRAFT-2026-12-22.md)를 썼다(사용자 승인). 2년 차와 4년 차 끝에 다음 해로 이어지는 장면을 더했다. “숨부터 쉬냐”가 한숨으로 읽힌다는 사용자 지적에 따라 여덟 원고에서 숨을 들이마시는 버릇으로 고쳤다. 문서만 바꿨다.
 - 5년 차 원고 여섯 편으로 다섯 해의 한국어 초안을 모두 마쳤다: [맨 나중에](queue_backlog/CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md), [첫 손님](queue_backlog/CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md), [미역국](queue_backlog/CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md), [여덟 집](queue_backlog/CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md), [하나 더](queue_backlog/CLAUDE-Y5-EP3-FIRSTDAY-DRAFT-2026-12-22.md), [이름 쓰는 칸](queue_backlog/CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md). 지금 게임과의 차이는 [비교표](queue_backlog/CLAUDE-ASIS-TOBE-2026-12-22.md)로 정리했다. 다음은 Codex의 원고 검토다. 게임 데이터는 바꾸지 않았다.
 - 3년 차 연인의 사건 셋: [다은 「괜찮아요 열한 번」](queue_backlog/CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md), [지연 「회수 완료」](queue_backlog/CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md), [혼자 「돗자리」](queue_backlog/CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md). 「값」과 「세 갈래」에 뒤를 이어 읽는 대목을 더했다. 5년 차 늦은 고백은 닫기로 했다(사용자). 문서만 바꿨다.
 - 다은·지연 원고를 이어서 다시 검토했다. 연인은 한 사람만 또는 아무도라는 사용자 결정에 맞춰 [분기 규칙](queue_backlog/CLAUDE-LOVE-LINES-2026-12-22.md)을 세우고, 지연의 연인 사건 [「손님」](queue_backlog/CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md)을 새로 썼다. 「갈림길」「20분」「먼저 도착한 사람」「세 갈래」를 고쳤다. 게임 데이터는 바꾸지 않았다.

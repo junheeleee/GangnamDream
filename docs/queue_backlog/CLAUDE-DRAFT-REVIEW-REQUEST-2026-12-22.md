@@ -19,6 +19,7 @@
 | 해 | 읽는 순서 |
 |---|---|
 | 1년 차 | [새벽 두 시의 손님](CLAUDE-Y1-EP4-DAEUN-DRAFT-2026-12-22.md), [현수 편 둘](CLAUDE-Y1-EP3-EP5-HYUNSU-DRAFT-2026-12-22.md), [벽 너머와 연말](CLAUDE-Y1-EP2-EP6-EP7-DRAFT-2026-12-22.md). 사건 순서는 5년 설계의 표를 따른다 |
+| 해와 해 사이 | [해를 넘기는 3분](CLAUDE-YEAR-TURN-DRAFT-2026-12-22.md). 각 해를 다 읽은 뒤에 그 해의 자리를 읽는다 |
 | 2년 차 | [재혁](CLAUDE-Y2-EP1-JAEHYUK-DRAFT-2026-12-22.md), [20분](CLAUDE-Y2-EP2-JIYEON-DRAFT-2026-12-22.md), [정선](CLAUDE-Y2-EP3-JEONGSEON-DRAFT-2026-12-22.md), [갈림길](CLAUDE-Y2-EP4-DAEUN-DRAFT-2026-12-22.md), [손님](CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md), [문손잡이](CLAUDE-Y2-EP5-DOORKNOB-DRAFT-2026-12-22.md) |
 | 3년 차 | [이번 주까지만](CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md), 연인의 사건 셋([다은](CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md), [지연](CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md), [혼자](CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md)), [삽](CLAUDE-Y3-EP2-SHOVEL-DRAFT-2026-12-22.md), [임가](CLAUDE-Y3-EP3-IMGA-DRAFT-2026-12-22.md), [값](CLAUDE-Y3-EP4-PRICE-DRAFT-2026-12-22.md) |
 | 4년 차 | [먼저 도착한 사람](CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md), [세 갈래](CLAUDE-Y4-EP2-THREE-DRAFT-2026-12-22.md), [새벽 두 시 십이 분](CLAUDE-Y4-EP3-DOOR212-DRAFT-2026-12-22.md), [창원](CLAUDE-Y4-EP4-CHANGWON-DRAFT-2026-12-22.md) |
@@ -36,7 +37,7 @@
 
 칭찬과 전체 점수는 쓰지 않는다. 동의하지 않는 것은 돌려 말하지 않는다. 쓰는 형식은 `사건 / 장면 / 원문 한 줄 / 무엇이 문제인가 / 이렇게 바꾸면`이고, 영향이 큰 것부터 쓴다.
 
-[두 사람의 다섯 해](CLAUDE-LOVE-LINES-2026-12-22.md) 5절과 [다시 펴는 수첩 설계](CLAUDE-NOTEBOOK-DESIGN-2026-12-22.md)의 질문 두 개에도 여기서 답한다.
+[두 사람의 다섯 해](CLAUDE-LOVE-LINES-2026-12-22.md) 5절, 해를 넘기는 3분 8절과 [다시 펴는 수첩 설계](CLAUDE-NOTEBOOK-DESIGN-2026-12-22.md)의 질문 두 개에도 여기서 답한다.
 
 ## Codex 의견
 
