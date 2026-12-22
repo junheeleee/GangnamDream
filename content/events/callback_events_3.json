@@ -658,7 +658,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "\"네. 알고 있어요 아버지\"",
+        "text": "\"예. 알고 있어요 아버지\"",
         "effects": {
           "mental": 20
         },
