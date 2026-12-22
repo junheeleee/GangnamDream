@@ -39,7 +39,7 @@ const DAEUN_CURRENT_CONTACT := {
 	"callback_told_daeun_investing_echo": true,
 }
 const EVENT_DIRECTOR_PATH := "res://content/meta/event_director.json"
-# The foreground schedules these six internal story beats through authored choices.
+# Authored choices reserve these internal beats for the foreground.
 # Their turn-9999 condition keeps every unscheduled consumer out.
 const RESERVED_MIDPOINT_SOURCES := {
 	"arc_why_gangnam_real": ["arc_35_orthodox_weight_seen", "arc_35_unorthodox_weight_seen"],
@@ -48,6 +48,9 @@ const RESERVED_MIDPOINT_SOURCES := {
 	"arc_goal_vertigo": ["arc_year_two_half_seen"],
 	"arc_35_path_cost": ["arc_goal_vertigo_seen"],
 	"arc_35_habit_check": ["arc_35_path_cost_seen"],
+	# The milestone itself requires one billion. Its four-week callback is
+	# already earned, even if the portfolio has since fallen in value.
+	"arc_1b_isolation": ["arc_almost_there_seen"],
 }
 const SANGCHUL_CONSULTANT_CALLBACK := "callback_used_sangchul_after_echo"
 const RHYTHM_RECALL := preload("res://systems/RhythmRecall.gd")
