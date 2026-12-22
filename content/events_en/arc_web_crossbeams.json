@@ -20,9 +20,9 @@
   {
     "id": "arc_jiyeon_father_records",
     "title": "A Name in the Records",
-    "description": "At the café, Jiyeon mentioned her father’s company. HanPD Construction.\n\nMinjun remembered where he’d seen that name. It was in an article about the guarantee scam his father had fallen victim to. HanPD Construction was on the list of companies at the bottom.\n\nJiyeon sipped her coffee and waited for him to say something.\n\nHad she read the article too?",
+    "description": "At the café, Jiyeon mentioned her father’s company. Han Dowon Construction.\n\nMinjun remembered where he’d seen that name. It was in an article about the guarantee scam his father had fallen victim to. Han Dowon Construction was on the list of companies at the bottom.\n\nJiyeon sipped her coffee and waited for him to say something.\n\nHad she read the article too?",
     "description_if_known": {
-      "warned_about_jiyeon": "At the café, Jiyeon mentioned her father’s company. HanPD Construction.\n\nWhen Minjun had asked Sangchul what was wrong, he’d paused over that name. Jiyeon said it without hesitation.\n\nHanPD Construction was on the list of companies at the bottom of an article about the guarantee scam that had cost Minjun’s father so much. Minjun had read that part over and over.\n\nHad Jiyeon read it too?"
+      "warned_about_jiyeon": "At the café, Jiyeon mentioned her father’s company. Han Dowon Construction.\n\nWhen Minjun had asked Sangchul what was wrong, he’d paused over that name. Jiyeon said it without hesitation.\n\nHan Dowon Construction was on the list of companies at the bottom of an article about the guarantee scam that had cost Minjun’s father so much. Minjun had read that part over and over.\n\nHad Jiyeon read it too?"
     },
     "choices": [
       {

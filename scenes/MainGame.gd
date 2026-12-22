@@ -9162,7 +9162,7 @@ func _next_arc_id(
 	if _story_event_prerequisites_met("arc_jiyeon_03b_lunch", t, f):
 		return "arc_jiyeon_03b_lunch"
 
-	# ── 추론 발견 경로 — 한PD건설 단서로 스스로 진실에 닿는 씬 (지력55+ 또는 비정통 경향) ──
+	# ── 추론 발견 경로 — 한도원건설 단서로 스스로 진실에 닿는 씬 (지력55+ 또는 비정통 경향) ──
 	if t >= 104 and f.get("arc_sangchul_03_seen", false) \
 			and (GameState.intelligence >= 55 or GameState.route_unorthodox > 20) \
 			and not f.get("sangchul_truth_known", false) \
@@ -9447,8 +9447,8 @@ func _next_arc_id(
 	if t >= 160 and f.get("arc_minseo_01_seen", false) \
 			and not f.get("arc_minseo_02_seen", false):
 		return "arc_minseo_02_real"
-	# ── 인물망 크로스빔: 지연 ↔ 아버지 — 한PD건설이 아버지 사기 기록에 있다 ──
-	# 진실을 알고(sangchul_truth_known) 지연이 한PD건설 딸임을 안(reveal) 플레이어가
+	# ── 인물망 크로스빔: 지연 ↔ 아버지 — 한도원건설이 아버지 사기 기록에 있다 ──
+	# 진실을 알고(sangchul_truth_known) 지연이 한도원건설 딸임을 안(reveal) 플레이어가
 	# 그 사실을 지연에게 말할지 결정한다. 지연의 편안함의 바닥을 보여주는 자율 비트.
 	if t >= 100 and f.get("arc_sangchul_jiyeon_reveal_seen", false) \
 			and f.get("sangchul_truth_known", false) \
