@@ -384,7 +384,7 @@
    ]
   },
   "arc_hyunsu_night_talk": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-23",
    "checks": [
     {
      "kind": "housing",
@@ -399,7 +399,7 @@
     },
     {
      "kind": "met",
-     "quote": "현수를 봤다",
+     "quote": "현수 컵과 파란 컵이 나란히",
      "require": [
       {
        "path": "seen",
