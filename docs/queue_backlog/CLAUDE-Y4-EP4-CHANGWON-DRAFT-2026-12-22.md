@@ -437,7 +437,7 @@
 |---|---|
 | “안 끊을란다” / 아버지 전화기로 거는 어머니 | 5-4 마지막 겨울의 전화 |
 | 오른쪽 창가의 강 | 결말 「늦은 전화」의 창원행 기차 |
-| 헐겁게 묶인 신발 끈 | 5-3에서 막 올라온 사람의 풀린 끈 |
+| 헐겁게 묶인 신발 끈 | 5-0에서 막 올라온 하진의 풀린 끈 |
 | 계약을 하러 간 판의 “한 획도 안 떨렸다” | 5-4 마지막 서명. 이번에는 떨린다 |
 
 **흡수하는 장면.** `arc_father_call_on_ktx_number`, `_memory`, `arc_y4_father_call_answered_on_ktx`, `_missed_on_ktx`, `arc_y4_bill_night`와 두 변주, `arc_y4_father_crisis_contact`, `arc_y4_father_final_contact_present`, `_called`, `_missed`, `arc_y4_father_crisis_stabilized`, `arc_father_passing`, `_platform`, `_deal_room`, `_hospital_room`, `_deal_morning`, `arc_year4_close`, `arc_year4_close_father_passed`. `arc_y4_father_outcome_unknown`은 옛 저장 때문에 남긴다.

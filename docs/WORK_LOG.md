@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+- 5년 차를 [하진](queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md)과 조 이사가 끌고 가도록 다시 짜고 새 사건 [「집주인」](queue_backlog/CLAUDE-Y5-EP3-OWNER-DRAFT-2026-12-22.md)을 썼다(사용자 승인).
+- 투자·도박·나들이가 주요 인물과 목표에 거의 안 닿는 것을 확인하고 [잇는 설계](queue_backlog/CLAUDE-PLAY-INTO-STORY-2026-12-22.md)와 [새 장면 둘](queue_backlog/CLAUDE-PLAY-SCENES-DRAFT-2026-12-22.md)을 썼다. 자산 차이는 Codex 의견을 기다린다.
 - 2~5년 차 원고를 이어 읽고 앞뒤가 안 맞는 스물네 곳을 고쳤다. 재혁의 선배가 달아난 날을 민준이 수익금을 받은 뒤로 옮겼고, 장례를 사흘장 안에 맞췄다.
 - [상점의 AI 고지](STEAM_PAGE.md#12-생성형-ai-공시-정본)를 실제 제작 방식에 맞췄다. ‘일부’와 ‘초안’을 빼고 음악의 작곡·편곡을 더했다. 번역 안내에는 영어도 넣었다(사용자 결정). 제출은 하지 않았다.
 - 직접 손으로 하는 장면이 첫 8주에 몰려 있고 새 원고를 넣으면 절반이 사라지는 것을 확인해 [다섯 해 배치 초안](queue_backlog/CLAUDE-HANDS-ON-PLACEMENT-2026-12-22.md)을 썼다(사용자 질문). 새 조작 ‘두드리기’는 사용자가 승인했다.
@@ -18,7 +20,7 @@
 - 나머지 사건 원고 25편과 해 넘기는 원고에서 되풀이되는 “민준은”을 덜었다(사용자 요청). 덜어 낸 곳을 모두 다시 읽어, 누가 한 일인지 헷갈리는 자리에는 이름을 되돌렸다. 내용과 갈림은 그대로다.
 - 게임 첫 문장의 “손등이 천장에 닿았다”를 “기지개를 켜자 손등이 벽에 닿았다”로 다섯 언어에서 고쳤다(누워서 닿을 수 없는 높이, 사용자 지적). 원고가 집·직업·자산에 따라 달라지지 않던 것을 [상태별 문장](queue_backlog/CLAUDE-STATE-VARIANTS-DRAFT-2026-12-22.md)으로 채웠다. 시점은 3인칭을 유지하고 이름을 덜어 붙여 쓰기로 권고했으며, 1년 차 다은 편에 먼저 적용했다.
 - 한 해를 끝내고 다음 해로 가는 자리의 [연출안과 원고](queue_backlog/CLAUDE-YEAR-TURN-DRAFT-2026-12-22.md)를 썼다(사용자 승인). 2년 차와 4년 차 끝에 다음 해로 이어지는 장면을 더했다. “숨부터 쉬냐”가 한숨으로 읽힌다는 사용자 지적에 따라 여덟 원고에서 숨을 들이마시는 버릇으로 고쳤다. 문서만 바꿨다.
-- 5년 차 원고 여섯 편으로 다섯 해의 한국어 초안을 모두 마쳤다: [맨 나중에](queue_backlog/CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md), [첫 손님](queue_backlog/CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md), [미역국](queue_backlog/CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md), [여덟 집](queue_backlog/CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md), [하나 더](queue_backlog/CLAUDE-Y5-EP3-FIRSTDAY-DRAFT-2026-12-22.md), [이름 쓰는 칸](queue_backlog/CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md). 지금 게임과의 차이는 [비교표](queue_backlog/CLAUDE-ASIS-TOBE-2026-12-22.md)로 정리했다. 다음은 Codex의 원고 검토다. 게임 데이터는 바꾸지 않았다.
+- 5년 차 원고 여섯 편으로 다섯 해의 한국어 초안을 모두 마쳤다: [맨 나중에](queue_backlog/CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md), [첫 손님](queue_backlog/CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md), [미역국](queue_backlog/CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md), [여덟 집](queue_backlog/CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md), [하나 더](queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md), [이름 쓰는 칸](queue_backlog/CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md). 지금 게임과의 차이는 [비교표](queue_backlog/CLAUDE-ASIS-TOBE-2026-12-22.md)로 정리했다. 다음은 Codex의 원고 검토다. 게임 데이터는 바꾸지 않았다.
 - 3년 차 연인의 사건 셋: [다은 「괜찮아요 열한 번」](queue_backlog/CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md), [지연 「회수 완료」](queue_backlog/CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md), [혼자 「돗자리」](queue_backlog/CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md). 「값」과 「세 갈래」에 뒤를 이어 읽는 대목을 더했다. 5년 차 늦은 고백은 닫기로 했다(사용자). 문서만 바꿨다.
 - 다은·지연 원고를 이어서 다시 검토했다. 연인은 한 사람만 또는 아무도라는 사용자 결정에 맞춰 [분기 규칙](queue_backlog/CLAUDE-LOVE-LINES-2026-12-22.md)을 세우고, 지연의 연인 사건 [「손님」](queue_backlog/CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md)을 새로 썼다. 「갈림길」「20분」「먼저 도착한 사람」「세 갈래」를 고쳤다. 게임 데이터는 바꾸지 않았다.
 - 사용자 지시로 원고를 넣기 전에 Codex가 전체를 읽고 의견을 내는 단계를 두었다([검토 요청서](queue_backlog/CLAUDE-DRAFT-REVIEW-REQUEST-2026-12-22.md)). 이전 플레이를 떠올리는 [수첩 설계 초안](queue_backlog/CLAUDE-NOTEBOOK-DESIGN-2026-12-22.md)을 썼다. 구현은 하지 않았다.

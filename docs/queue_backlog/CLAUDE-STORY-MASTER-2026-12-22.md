@@ -103,12 +103,13 @@
 
 | 칸 | 때 | 상철이 가르치는 것 | 다치는 사람 | 장면 |
 |---|---|---|---|---|
-| 0 | 1년 차 가을 | 진짜로 좋은 것만 가르친다. 복비를 안 받는다 | 없음 | 1-6 방을 보러 간 날 |
+| 0 | 1년 차 가을 | 진짜로 좋은 것만 가르친다. 복비를 안 받는다 | 없음 | 1-5½ 전광판 | W29 | 시험에 떨어진 현수를 데리고 과천에 간다. 현수가 전적표에 빠진다([원고](CLAUDE-PLAY-SCENES-DRAFT-2026-12-22.md)). `[신규]` | `race_first_visit`(새 게임만) |
+| 1-6 방을 보러 간 날 |
 | 1 | 2년 차 | 안 물어보는 게 서로 편하다 | 얼굴 모르는 사람 | `arc_y2_sangchul_first_favor`(봉투) |
 | 2 | 2년 차 | 미안하면 값을 조금 내고 잊는다 | 오 사장 | 2-3 정선 |
 | 3 | 3년 차 | 알아도 모르는 척하면 다음 문이 열린다 | 아버지 | `arc_y3_sangchul_deeper_room`, 3-3 대면, `arc_sangchul_known_offer` |
 | 4 | 4년 차 | 가까운 사람 이름이 제일 쓰기 쉽다 | 다은 | `arc_sangchul_mirror`, `arc_daeun_the_test` |
-| 5 | 5년 차 | 이제 가르칠 것이 없다. 민준이 먼저 한다 | 막 서울에 온 사람 | 5-3 서울 첫날, 5-2 탄원서 |
+| 5 | 5년 차 | 이제 가르칠 것이 없다. 민준이 먼저 한다 | 막 서울에 온 사람 | 5-3 집주인의 소개비, 5-2 탄원서 |
 
 쓰는 규칙:
 
@@ -176,6 +177,7 @@
 | 사건 | 구간 | 줄거리 | 모으는 원고 |
 |---|---|---|---|
 | 2-1 같은 내무반 | W50~W56 | 포장마차에서 시작한 하룻밤이 첫차까지 간다. 플레이어가 재혁을 좋아하게 되는 것이 목적이다. 돈 이야기는 없다 | `arc_jaehyuk_01_reunion`, `arc_y1_jaehyuk_photo_reply`, `arc_jaehyuk_01b_real_face` |
+| 2-1¼ 홀덤펍 | W55 | 재혁과 처음 홀덤을 친다. 뻥칠 때만 욕을 안 하는 버릇을 적어 둔다([원고](CLAUDE-PLAY-SCENES-DRAFT-2026-12-22.md)). `[신규]` | `holdem_first_visit`(새 게임만) |
 | 2-1½ 값을 안 본 날 | W57~W59 | 민준이 남들이 놓친 숫자를 찾아 큰돈을 받는다. 고기, 택시, 아버지에게 보낸 오십만 원. 벌 없이 끝까지 신난다. 조 이사가 처음 나온다([원고](CLAUDE-Y2-EP1B-SWEET-DRAFT-2026-12-22.md)). `[신규]` | 없음 |
 | 2-2 20분 | W60~W68 | 빗길의 접촉 사고. 수리비에서 남은 삼만 칠천 원을 돌려주러 가면 20분이 생긴다. 그 20분이 길어지는 저녁([원고](CLAUDE-Y2-EP2-JIYEON-DRAFT-2026-12-22.md)) | `arc_jiyeon_01_crash`, `arc_jiyeon_02_store`, `arc_y1_jiyeon_second_crossing`, `_relationship_reentry`, `_last_table` |
 | 2-3 정선 | W74~W78 | 상철이 데려간 산속의 이틀. 잃고도 웃는 오 사장을 만나고, 그를 처음 데려온 사람이 상철이라는 말을 듣는다([원고](CLAUDE-Y2-EP3-JEONGSEON-DRAFT-2026-12-22.md)). `[신규]` | `arc_sangchul_casino_*`, `casino_chip_exchange` |
@@ -217,14 +219,17 @@
 
 ### 5년 차 「이름을 적는 사람」: 목표 앞에서 누구의 이름까지 쓸 것인가
 
-가운데: 민준 자신. 네 해의 사람들이 한 명씩 돌아와 묻는다.
+가운데: 하진과 조 이사. 1월에 만난 하진이 한 해를 끌고 가고, 가을에 조 이사가 그 이름을 가져간다. 네 해의 사람들은 그 사이에 한 명씩 돌아온다.
+
+**왜 바꿨나(12-22, 사용자 지적).** 재혁과 상철은 3년 차에, 아버지는 4년 차에 정점이 끝나서 5년 차에는 맞설 사람이 없었다. 강남 계약은 목표 가까이 간 판에서만 열려 대부분의 플레이어가 못 본다. 5-3은 돈, 연인, 직업과 상관없이 온다.
 
 | 사건 | 구간 | 줄거리 | 모으는 원고 |
 |---|---|---|---|
+| 5-0 하나 더 | W194~W196 | 창원에서 막 올라온 스물일곱 살, 하진. 1+1을 건네고 방을 같이 본다. 모자란 오백을 빌려줄지([원고](CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md)) | `arc_y4_first_room`, `arc_y4_first_list`, `arc_y5_first_table`, `arc_y5_first_call`/`_first_map` |
 | 5-1 맨 나중에 / 첫 손님 / 미역국 | W197~W208 | 다은: 반지 대신 나온 오백 원([원고](CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md)). 지연: 구슬이 안 구르는 집, 두 아버지의 상견례, 국숫집 예식([원고](CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md)). 혼자: 스무 명분 미역국([원고](CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md)). 세 판 모두에 재혁이 돌아온다 | `arc_daeun_wedding_*`, `arc_jiyeon_wedding_*`, `arc_y5_gukbap_hyunsu`, `arc_y5_jaehyuk_*` |
 | 5-2 여덟 집 | W212~W216 | 상철이 아버지의 이름을 대신 써 달라고 한다. 쓰거나, 거절하거나, 창원에 데려간다. 평상에서 타는 커피 한 잔([원고](CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md)) | `arc_y5_sangchul_petition` |
-| 5-3 하나 더 | W220~W226 | 창원에서 막 올라온 스물일곱 살. 1+1을 건네거나, 소개비 육백을 받는다([원고](CLAUDE-Y5-EP3-FIRSTDAY-DRAFT-2026-12-22.md)) | `arc_y4_first_room`, `arc_y4_first_list`, `arc_y5_first_table`, `arc_y5_first_call`/`_first_map` |
-| 5-4 이름 쓰는 칸 | W234~W240 | **정점.** 4번 창구, 책상 위의 물건들, 계약서 한 장, “재밌더나”, 첫 줄과 마지막 줄([원고](CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md)) | `arc_pre_ending_*`, `arc_father_legacy`, `arc_final_countdown`, `arc_final_week`, `arc_daeun_final_choice*`, `arc_jiyeon_verdict*` |
+| 5-3 집주인 | W209, W221, W226~W235 | **정점. 모든 판.** 하진이 빌라의 집주인이 된다. 집값과 전세금이 끝자리까지 같다. 조 이사와 두 수첩을 맞춰 보고, 돈이든 이름이든 하나를 내놓아야 한다([원고](CLAUDE-Y5-EP3-OWNER-DRAFT-2026-12-22.md)). `[신규]` | 없음 |
+| 5-4 이름 쓰는 칸 | W237~W240 | **마무리.** 4번 창구, 책상 위의 물건들, 계약서 한 장, “재밌더나”, 첫 줄과 마지막 줄([원고](CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md)) | `arc_pre_ending_*`, `arc_father_legacy`, `arc_final_countdown`, `arc_final_week`, `arc_daeun_final_choice*`, `arc_jiyeon_verdict*` |
 
 - 고향 게시판 이야기는 지금 여섯 토막으로 1년에 걸쳐 흩어져 있다. 하나로 모으면 1년 차 편의점과 짝이 되는 장면이 된다.
 - 결말 35종과 `finish_run` 판정은 바꾸지 않는다.

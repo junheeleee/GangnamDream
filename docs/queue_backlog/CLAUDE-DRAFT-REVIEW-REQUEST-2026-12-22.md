@@ -33,7 +33,7 @@
 | 2년 차 | [재혁](CLAUDE-Y2-EP1-JAEHYUK-DRAFT-2026-12-22.md), [값을 안 본 날](CLAUDE-Y2-EP1B-SWEET-DRAFT-2026-12-22.md), [20분](CLAUDE-Y2-EP2-JIYEON-DRAFT-2026-12-22.md), [정선](CLAUDE-Y2-EP3-JEONGSEON-DRAFT-2026-12-22.md), [갈림길](CLAUDE-Y2-EP4-DAEUN-DRAFT-2026-12-22.md), [손님](CLAUDE-Y2-EP4B-JIYEON-DRAFT-2026-12-22.md), [문손잡이](CLAUDE-Y2-EP5-DOORKNOB-DRAFT-2026-12-22.md) |
 | 3년 차 | [이번 주까지만](CLAUDE-Y3-EP1-DEADLINE-DRAFT-2026-12-22.md), 연인의 사건 셋([다은](CLAUDE-Y3-LOVE-DAEUN-DRAFT-2026-12-22.md), [지연](CLAUDE-Y3-LOVE-JIYEON-DRAFT-2026-12-22.md), [혼자](CLAUDE-Y3-LOVE-ALONE-DRAFT-2026-12-22.md)), [삽](CLAUDE-Y3-EP2-SHOVEL-DRAFT-2026-12-22.md), [임가](CLAUDE-Y3-EP3-IMGA-DRAFT-2026-12-22.md), [값](CLAUDE-Y3-EP4-PRICE-DRAFT-2026-12-22.md) |
 | 4년 차 | [먼저 도착한 사람](CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md), [세 갈래](CLAUDE-Y4-EP2-THREE-DRAFT-2026-12-22.md), [새벽 두 시 십이 분](CLAUDE-Y4-EP3-DOOR212-DRAFT-2026-12-22.md), [창원](CLAUDE-Y4-EP4-CHANGWON-DRAFT-2026-12-22.md) |
-| 5년 차 | 결혼 또는 생일([다은](CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md), [지연](CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md), [혼자](CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md)), [여덟 집](CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md), [하나 더](CLAUDE-Y5-EP3-FIRSTDAY-DRAFT-2026-12-22.md), [이름 쓰는 칸](CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md) |
+| 5년 차 | [하나 더](CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md), 결혼 또는 생일([다은](CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md), [지연](CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md), [혼자](CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md)), [여덟 집](CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md), [집주인](CLAUDE-Y5-EP3-OWNER-DRAFT-2026-12-22.md), [이름 쓰는 칸](CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md) |
 
 ## 듣고 싶은 것
 
@@ -43,8 +43,11 @@
 4. **지금 게임이 더 나은 곳.** 흡수하기로 한 장면 가운데 남기는 편이 나은 것.
 5. **만들기 어려운 곳.** 저장, 선택 갈래, 그림, 소리, 돈의 균형. 특히 [집·일·돈·몸에 따라 바꿀 문장](CLAUDE-STATE-VARIANTS-DRAFT-2026-12-22.md) 6절의 질문.
 6. **나라면 다르게 할 것.** 다섯 해를 통틀어 한 가지만.
-7. **5년 차의 두 겹.** 새 사건 넷과 지금 있는 투자·직장·창업 계약 줄기가 같은 때에 있다. 어느 것을 줄이는 편이 나은가. 5-4 배치 메모를 본다.
+7. **5년 차의 두 겹.** 새 사건 다섯과 지금 있는 투자·직장·창업 계약 줄기가 같은 때에 있다. 어느 것을 줄이는 편이 나은가. 5-4 배치 메모를 본다.
 8. **선택이 돌아오는가.** 두 번 읽는다. 한 번은 첫 주에 봉투를 넣은 판, 한 번은 넣지 않은 판. [선택이 돌아오는 길](CLAUDE-CHOICE-RETURNS-2026-12-22.md)의 마지막 전화가 와닿는지, 억지로 맞춘 우연으로 보이는지.
+
+9. **판과 이야기.** 투자, 홀덤, 카지노, 경마, 서울 나들이가 이야기와 목표에 닿는가. [판과 이야기 잇기](CLAUDE-PLAY-INTO-STORY-2026-12-22.md) 8절의 다섯 질문에 답한다. [새 장면 둘](CLAUDE-PLAY-SCENES-DRAFT-2026-12-22.md)은 1년 차 「시험」 뒤와 2년 차 「같은 내무반」 뒤에 읽는다.
+10. **마지막 해.** 「집주인」이 한 해를 끌고 가는 힘이 있는가. 네 결정 가운데 아무도 안 고를 것 같은 게 있는가.
 
 칭찬과 전체 점수는 쓰지 않는다. 동의하지 않는 것은 돌려 말하지 않는다. 쓰는 형식은 `사건 / 장면 / 원문 한 줄 / 무엇이 문제인가 / 이렇게 바꾸면`이고, 영향이 큰 것부터 쓴다.
 
