@@ -36,7 +36,8 @@ meeting, and no separate meeting-attire portrait is registered for reuse.
   tailoring. She is dressed as an equal consent party for this late-night
   meeting, not in her convenience-store uniform, romance wardrobe, or luxury
   businesswear; upright and direct, never pleading or glamorous.
-- Jaehyuk: swept black hair, narrow polished face, black suit, controlled
+- Jaehyuk (redesign 2026-12-22, pending redraw; see `CHARACTER_VISUAL_BIBLE.md`):
+  same hair and face, thinner, ordinary dark jacket instead of a black suit,
   exhaustion; not Sangchul's age and not a theatrical villain.
 - Sangchul: salt-and-pepper hair, weathered broker face, practical dark suit;
   grounded rather than frail or triumphant.

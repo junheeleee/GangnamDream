@@ -32,8 +32,8 @@ This file is the visual canon for recurring characters. It overrides older one-o
 ## Cast Readability Locks
 
 - Kim Minjun: black worn sweatshirt, short messy black hair, no glasses, lean debt-fatigue posture.
-- Kang Hyunsu: chubby but likable 26-27-year-old exam-prep neighbor, round wire-frame glasses, soft round face, messy medium black hair, faded olive-gray zip hoodie, muted burgundy striped shirt, awkward warm half-smile.
-- Choi Jaehyuk: sharp hair, dark suit, confident/charming smile or shadowed pressure, polished success signal.
+- Kang Hyunsu: tall, gentle 26-27-year-old exam-prep neighbor with a puppy-like face, slightly full cheeks, large soft eyes, one dimple, thin metal glasses, overgrown fringe, stretched gray-green knit. See the 2026-12-22 redesign below.
+- Choi Jaehyuk: Minjun's closest army friend first, a swindler only in hindsight. Wide-eyed two-sided smile, eye creases, camel coat, cream knit, brick-red scarf. No black suit, smirk or lowered villain gaze. See the 2026-12-22 redesign below.
 - Im Sangchul: 52-year-old broker, salt-and-pepper hair, practical suit jacket, weathered mentor expression.
 - Cafe Folder Owner: lean 39-year-old investor, angular face, swept-back black hair, teal open collar, charcoal micro-check suit, blank black folio, skeptical screen-left gaze.
 - Manager Kim: stocky 45-year-old broker, round-square face, close side part, cheek mole, taupe blazer, oxblood knit, blank black phone, practiced sales smile.
@@ -53,11 +53,11 @@ This file is the visual canon for recurring characters. It overrides older one-o
 - Han Jiyeon: level chin, open upper chest, and controlled asymmetry. Her danger
   comes from stillness and eye contact, never from the same rounded shoulders as
   Minjun or Hyunsu.
-- Kang Hyunsu: soft rounded build and relaxed weight, with an approachable
+- Kang Hyunsu: tall, soft-edged build and relaxed weight, with an approachable
   slouch only in study/rest contexts. His neck and chest do not collapse.
-- Choi Jaehyuk: polished upright posture and deliberate shoulder line, even
-  when exhausted. Pressure tightens his stillness rather than bending him into
-  Minjun.
+- Choi Jaehyuk: open shoulders and a body that leans toward the person he is
+  talking to. Pressure takes the lean away; it does not turn him into a villain
+  or bend him into Minjun.
 - Im Sangchul: grounded, practiced adult posture with a slight conversational
   lean. He is not a second Jaehyuk and not an elderly stoop.
 - Father: a mild working-life stoop belongs to his age and history. It becomes
@@ -127,19 +127,42 @@ frame continuity lives in `assets/FIRST_BILL_VISUAL_BIBLE.md`.
 
 Calls from home use the knit zip-up. The inpatient contact card shows the patient gown. The KTX memory recalls the first-year call even in a later chapter.
 
+## 2026-12-22 Redesign: Jaehyuk and Hyunsu (portraits and CGs together)
+
+사용자 결정. 재혁은 첫 등장부터 악역처럼 보이고, 현수는 인물로서의 매력이 약하다. 초상과 CG를 함께 바꿔 한 사람으로 보이게 한다. **새 초상과 CG가 모두 준비되기 전에는 일부만 게임에 넣지 않는다.** 담당 Codex, 상태 대기. 아래가 이 문서의 옛 재혁·현수 설명보다 우선한다.
+
+**재혁.** 34세. 지금 얼굴 골격과 머리 모양은 유지한다. 눈을 크게 뜨고 양쪽 입꼬리가 함께 올라가며 눈가에 주름이 잡힌다. 2년 차는 낙타색 코트·크림색 니트·벽돌색 목도리. 3년 차 제안은 밝은 회색 정장·흰 셔츠에 같은 다정한 얼굴, 눈 밑만 피곤하다. 무너진 뒤에는 첫날의 코트가 구겨져 있다. 5년 차는 마른 얼굴에 평범한 어두운 점퍼. 검은 셔츠와 검은 정장, 한쪽만 올라간 입, 내리깐 눈, 위스키, 뒤에서 비추는 야경은 금지.
+
+**현수.** 26~27세. 키 크고 순한 강아지상. 볼살이 조금 있고 눈이 크며 손이 크다. 얇은 금속테 안경, 안경에 닿는 앞머리, 웃을 때 한쪽 볼이 먼저 올라가며 보조개. 1년 차는 늘어난 회녹색 니트. 재취업 뒤에는 앞머리를 정리하고 몸에 맞는 남색 정장, 4~5년 차는 넥타이를 느슨하게 푼 셔츠와 걷은 소매. 안경을 벗은 얼굴을 두 번 보여 준다. 날카로운 미남, 졸린 무표정 반복은 금지. 연애 상대는 아니다.
+
+### CG 정합 목록 (196장 확인, 2026-12-22)
+
+| CG | 지금 | 바꿀 것 |
+|---|---|---|
+| `cg_jaehyuk_reveal` (3년 차 제안, `arc_jaehyuk_03_pitch`) | 검은 정장, 비스듬한 웃음, 위스키, 야경 | 다시 그린다. 낮의 호텔 라운지, 회색 정장, 커피와 물컵 두 개, 다정한 얼굴. 다른 그림의 화풍 기준으로 쓰지 않는다 |
+| `cg_y5_three_in_room` (5년 차 회의실) | 재혁이 검은 셔츠·검은 정장으로 내려다봄 | 재혁만 새 5년 차 모습으로. 상철·다은·민준·서류 배치는 유지 |
+| `cg_romance_wedding_daeun_father_reaction_hyunsu` | 통통하고 굳은 현수 | 현수만 새 모습으로. 5년 차 정장, 옅은 웃음 |
+| `cg_romance_wedding_daeun_father_reaction_passed_hyunsu` | 같음 | 위와 같은 현수로 맞춘다 |
+| `cg_ending_orthodox_pinnacle` (결말의 후배) | 안경 쓴 마른 회사 후배 | 현수가 날씬해지면 닮아 보인다. 후배의 안경을 빼거나 머리를 바꿔 다른 사람으로 구분한다 |
+| `artifact_jaehyuk_photo` (사진 유물) | 포장마차 사진 도안 | 새 원고의 사진(새벽 역 앞, 볼을 잡아당기는 두 사람)과 맞춘다 |
+
+새로 필요한 CG는 두 장을 우선한다. ① 새벽 역 앞에서 찍은 재혁과 민준의 사진(2년 차에 찍고 3년 차에 다시 본다). ② 고시원 바닥에 캔 두 개를 놓고 앉은 현수와 민준(1년 차 시험 뒤). `cg_ending_jaehyuk_way`는 민준만 나오므로 그대로 둔다. 상점 화면과 예고 영상 기획에는 두 사람이 없다.
+
+**순서.** 웃는 초상 한 장씩 → 사용자 확인 → 나머지 표정과 연차(`y1`/`y3`/`y5`) → 확정 초상을 참조해 위 CG → 초상·CG를 나란히 놓고 얼굴·머리·안경·옷·나이 대조 → 한 번에 교체.
+
 ## Kang Hyunsu
 
 **Role:** Goshiwon neighbor and fourth-year civil-service-exam student. He is Minjun's stalled younger peer mirror, not another protagonist skin.
 
 **Age:** 26-27. The first intro event describes him as around 26 and he calls Minjun "hyung"; do not age him into a middle-aged friend.
 
-**Visual Core:** Chubby/stocky but youthful and likable Korean man. Round wire-frame glasses, soft round face, slightly messy medium black hair, gentle tired eyes, clean-shaven or only extremely faint stubble, slouched exam-taker shoulders, awkward warm half-smile.
+**Visual Core:** See the 2026-12-22 redesign above. Tall and gentle, slightly full cheeks, large soft eyes, one dimple, thin metal glasses, overgrown black fringe, clean-shaven.
 
-**Class Signal:** Faded olive-gray zip hoodie over a muted burgundy striped shirt. Cheap, worn, study-room survival clothes, but clean enough to be lovable. This color block is intentional to separate him from Minjun's black sweatshirt.
+**Class Signal:** Stretched gray-green knit; the faded olive-gray hoodie may stay as a second layer. Cheap, worn, study-room survival clothes, but clean enough to be lovable. This color block is intentional to separate him from Minjun's black sweatshirt.
 
-**Current Asset Status:** `npc_close_friend.png` regenerated again on 2026-06-12 as a transparent portrait after the first readability redesign made him too middle-aged and low-appeal for a visual novel cast. Current version targets a friendly chubby late-20s exam-prep junior. Later accounting/civil-service portraits preserve that exact face under work clothes. The Daeun wedding reaction uses the same broad soft face, full cheeks, low gentle eye shape, medium wavy hair, and thin round glasses under a navy guest suit and muted burgundy tie; a merely stocky generic man with glasses is not Hyunsu.
+**Current Asset Status (replaced design, kept until the redesign ships):** `npc_close_friend.png` regenerated again on 2026-06-12 as a transparent portrait after the first readability redesign made him too middle-aged and low-appeal for a visual novel cast. Current version targets a friendly chubby late-20s exam-prep junior. Later accounting/civil-service portraits preserve that exact face under work clothes. The Daeun wedding reaction uses the same broad soft face, full cheeks, low gentle eye shape, medium wavy hair, and thin round glasses under a navy guest suit and muted burgundy tie; a merely stocky generic man with glasses is not Hyunsu.
 
-**Negative Prompt / Prohibited:** plain black sweatshirt, same short messy hair silhouette as Minjun, no-glasses version, polished office styling, handsome rival styling, middle-aged 36+ look, unappealing slob caricature, goshiwon background.
+**Negative Prompt / Prohibited:** plain black sweatshirt, same short messy hair silhouette as Minjun, sharp handsome-rival styling, the same sleepy expression on every sheet, middle-aged 36+ look, unappealing slob caricature, goshiwon background.
 
 Keep the business card in the original reunion and its photo. The later dinner photo is a received message. The county-office variant shows the badge. Use the seated framing when they meet again and a headshot during video calls. The ramen text keeps his casual hoodie at every age.
 

@@ -573,9 +573,9 @@
 | 재회 (2년 차) | 앞머리를 정리하고 몸에 맞는 남색 정장, 어색해서 어깨가 올라감 |
 | 4~5년 차 | 넥타이를 느슨하게 푼 셔츠, 걷은 소매, 편안한 웃음 |
 
-결혼식 장면의 현수(`cg_romance_wedding_daeun_father_reaction_hyunsu`와 별세 변형)도 새 모습에 맞춘다.
+CG까지 포함한 교체 목록은 [인물 비주얼 정본](../../assets/CHARACTER_VISUAL_BIBLE.md)이 소유한다.
 
-배경은 `goshiwon_shared_kitchen`, `goshiwon_shared_washbasin_v1`, `goshiwon_hallway`, `goshiwon_room`, `hyunsu_exam_room_v2`(6-가 현수 방에 맞는지 확인)로 된다. 새 그림을 하나만 만든다면 선반 위 컵 두 개다. 장면 10과 4가 같은 구도를 쓴다.
+배경은 `goshiwon_shared_kitchen`, `goshiwon_shared_washbasin_v1`, `goshiwon_hallway`, `goshiwon_room`, `hyunsu_exam_room_v2`(이름과 달리 현수의 고시원 방이라 6-가에 쓴다)로 된다. 새 그림을 하나만 만든다면 선반 위 컵 두 개다. 장면 10과 4가 같은 구도를 쓴다.
 
 **흡수하는 장면.** `arc_intro_04_hyunsu`, `arc_hyunsu_night_talk`, `arc_gosiwon_wall`, `hyunsu_exam_day`, `hyunsu_result_fail`, `arc_hyunsu_exam_fail`, `arc_hyunsu_drift`, `arc_hyunsu_new_path`. `hyunsu_study_together`와 `story_gosiwon_neighbor`는 첫 만남과 겹치므로 새 게임에서 쉬게 한다.
 
