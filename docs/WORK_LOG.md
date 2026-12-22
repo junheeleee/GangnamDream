@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+- 4년 차 네 사건 한국어 초안: [「먼저 도착한 사람」](queue_backlog/CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md), [「세 갈래」](queue_backlog/CLAUDE-Y4-EP2-THREE-DRAFT-2026-12-22.md), [「새벽 두 시 십이 분」](queue_backlog/CLAUDE-Y4-EP3-DOOR212-DRAFT-2026-12-22.md), [「창원」](queue_backlog/CLAUDE-Y4-EP4-CHANGWON-DRAFT-2026-12-22.md). 아버지의 생사 규칙은 그대로 두었다.
 - 원고를 넣을 때 함께 손볼 그림·소리·밸런스를 [반영 목록](queue_backlog/CLAUDE-DRAFT-IMPACT-2026-12-22.md)으로 모으고, 중심 사건은 하나씩·곁 장면은 사이에 흐르게 하는 배치 규칙을 정했다(사용자 지시와 질문).
 - 3년 차 사건 4 [「값」 한국어 초안](queue_backlog/CLAUDE-Y3-EP4-PRICE-DRAFT-2026-12-22.md). 갈래마다 종이 대신 사람이 되묻게 하고, 아버지에게 말하는 자리를 목욕탕으로 옮겼다. 3년 차 네 사건 초안을 마쳤다.
 - 말투가 사건인 장면을 네 언어로 옮기는 [번역 지시표](queue_backlog/CLAUDE-TRANSLATION-DEVICES-2026-12-22.md)를 만들었다(사용자 질문).

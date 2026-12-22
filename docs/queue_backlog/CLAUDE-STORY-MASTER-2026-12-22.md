@@ -186,10 +186,10 @@
 
 | 사건 | 구간 | 줄거리 | 모으는 원고 |
 |---|---|---|---|
-| 4-1 먼저 도착한 사람 | W148~W152 | 다은이 강남에 취직한다. 축하하면서도 진심으로 웃지 못하는 민준. 반지를 주머니에 넣고 앉은 카페 | `arc_daeun_year4_together`, `callback_daeun_gangnam_first_echo`, `arc_daeun_proposal_*` |
-| 4-2 한 주말, 세 자리 | W153~W157 | 아버지, 거래, 약속한 사람. 하나만 갈 수 있다. 가지 못한 자리를 다음 주에 직접 마주한다 | `arc_y4_three_promises*`, `arc_36_father_comes_to_seoul`, `arc_36_unexpected_hand_*` |
-| 4-3 새벽 두 시 십이 분 | W161~W164 | 지하철에서 시작된 떨림이 그 밤 문 앞까지 온다. 누구에게 팔을 맡길지 | `arc_36_body_signal`, `arc_y4_body_witness*`, `health_checkup_00` |
-| 4-4 창원 | W174~W188 | **정점.** 병원에 들르지 않고 탄 기차, 통화 23초, 청구서가 온 밤, 마지막 연락, 새벽의 전화 또는 다음 검사 | `arc_father_call_on_ktx_number`, `arc_y4_father_call_answered_on_ktx`, `arc_y4_bill_night*`, `arc_y4_father_crisis_contact`, `_final_contact_*`, `arc_father_passing*`/`arc_y4_father_crisis_stabilized` |
+| 4-1 먼저 도착한 사람 | W148~W152 | 다은이 강남에 취직한다. 축하하면서도 진심으로 웃지 못하는 민준. 오백 원을 꺼내자 이별로 알아듣는 프로포즈([원고](CLAUDE-Y4-EP1-FIRST-DRAFT-2026-12-22.md)) | `arc_daeun_year4_together`, `callback_daeun_gangnam_first_echo`, `arc_daeun_proposal_*` |
+| 4-2 세 갈래 | W153~W157 | 환승역에서 아버지, 거래, 약속한 사람 가운데 하나로만 간다. 가지 못한 자리를 다음 주에 본다. 상철의 네 번째 칸: 다은의 이름([원고](CLAUDE-Y4-EP2-THREE-DRAFT-2026-12-22.md)) | `arc_y4_three_promises*`, `arc_36_father_comes_to_seoul`, `arc_36_unexpected_hand_*` |
+| 4-3 새벽 두 시 십이 분 | W161~W164 | 지하철에서 시작된 떨림이 그 밤 문 앞까지 온다. 이번에는 민준이 문 안쪽에 있다([원고](CLAUDE-Y4-EP3-DOOR212-DRAFT-2026-12-22.md)) | `arc_36_body_signal`, `arc_y4_body_witness*`, `health_checkup_00` |
+| 4-4 창원 | W174~W188 | **정점.** 병원에 들르지 않고 탄 기차, 청구서가 온 밤, 6시 14분의 문자, 떨리는 손이 떨리는 손에게 묶어 주는 신발 끈. 새벽의 전화 또는 세면대까지 아홉 걸음([원고](CLAUDE-Y4-EP4-CHANGWON-DRAFT-2026-12-22.md)) | `arc_father_call_on_ktx_number`, `arc_y4_father_call_answered_on_ktx`, `arc_y4_bill_night*`, `arc_y4_father_crisis_contact`, `_final_contact_*`, `arc_father_passing*`/`arc_y4_father_crisis_stabilized` |
 
 - 4-4는 두 토막으로 나눈다. 기차와 청구서의 밤, 그리고 위기와 결과다. 아버지의 생사를 정하는 기존 기록(약 확인·임상 접근·병동 조정)은 바꾸지 않는다.
 - 재혁이 없는 해다. 4-2의 거래 자리에서 재혁의 재판 소식이 스치게 해 공백의 이유를 준다 `[신규]`.
