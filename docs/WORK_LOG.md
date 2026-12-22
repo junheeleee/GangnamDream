@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+- 나머지 사건 원고 25편과 해 넘기는 원고에서 되풀이되는 “민준은”을 덜었다(사용자 요청). 덜어 낸 곳을 모두 다시 읽어, 누가 한 일인지 헷갈리는 자리에는 이름을 되돌렸다. 내용과 갈림은 그대로다.
 - 게임 첫 문장의 “손등이 천장에 닿았다”를 “기지개를 켜자 손등이 벽에 닿았다”로 다섯 언어에서 고쳤다(누워서 닿을 수 없는 높이, 사용자 지적). 원고가 집·직업·자산에 따라 달라지지 않던 것을 [상태별 문장](queue_backlog/CLAUDE-STATE-VARIANTS-DRAFT-2026-12-22.md)으로 채웠다. 시점은 3인칭을 유지하고 이름을 덜어 붙여 쓰기로 권고했으며, 1년 차 다은 편에 먼저 적용했다.
 - 한 해를 끝내고 다음 해로 가는 자리의 [연출안과 원고](queue_backlog/CLAUDE-YEAR-TURN-DRAFT-2026-12-22.md)를 썼다(사용자 승인). 2년 차와 4년 차 끝에 다음 해로 이어지는 장면을 더했다. “숨부터 쉬냐”가 한숨으로 읽힌다는 사용자 지적에 따라 여덟 원고에서 숨을 들이마시는 버릇으로 고쳤다. 문서만 바꿨다.
 - 5년 차 원고 여섯 편으로 다섯 해의 한국어 초안을 모두 마쳤다: [맨 나중에](queue_backlog/CLAUDE-Y5-EP1-DAEUN-DRAFT-2026-12-22.md), [첫 손님](queue_backlog/CLAUDE-Y5-EP1-JIYEON-DRAFT-2026-12-22.md), [미역국](queue_backlog/CLAUDE-Y5-EP1-ALONE-DRAFT-2026-12-22.md), [여덟 집](queue_backlog/CLAUDE-Y5-EP2-EIGHT-DRAFT-2026-12-22.md), [하나 더](queue_backlog/CLAUDE-Y5-EP3-FIRSTDAY-DRAFT-2026-12-22.md), [이름 쓰는 칸](queue_backlog/CLAUDE-Y5-EP4-NAME-DRAFT-2026-12-22.md). 지금 게임과의 차이는 [비교표](queue_backlog/CLAUDE-ASIS-TOBE-2026-12-22.md)로 정리했다. 다음은 Codex의 원고 검토다. 게임 데이터는 바꾸지 않았다.
