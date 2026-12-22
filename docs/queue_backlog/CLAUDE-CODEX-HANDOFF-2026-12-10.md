@@ -1103,3 +1103,21 @@ PR #116에서 다섯 주의 기존·대체 원고 17개를 격리한 Godot에 �
 - 앞 해의 선택이 뒤 해에 돌아오는 문장을 원고에 넣었다(사용자 방향). [선택이 돌아오는 길](CLAUDE-CHOICE-RETURNS-2026-12-22.md)에 첫 주의 통장이 마지막 달 수사관의 전화로 이어지는 길, 사람마다 달라지는 태도, 새로 필요한 기억이 있다. 데모 저장이 본편으로 이어질 때 1년 차 기억이 넘어오는지가 가장 중요하다. 지금은 만들지 않는다.
 - 2년 차 3월에 새 사건 [「값을 안 본 날」](CLAUDE-Y2-EP1B-SWEET-DRAFT-2026-12-22.md)이 들어간다(사용자 승인). 조 이사는 여기서 처음 나와 정선, 27층, 창원의 계약, 5년 차 전화로 이어진다. 초상 한 장이 새로 필요하다. 다른 원고와 같이 검토가 끝난 뒤에 넣는다.
 - 수첩의 [사람 쪽](CLAUDE-PEOPLE-PAGES-DRAFT-2026-12-22.md)에 얼굴을 넣는다(사용자 지시). 대부분 지금 초상을 잘라 쓰고, 조연 여섯 명의 얼굴이 새로 필요하다. 원고 검토가 끝난 뒤에 만든다.
+
+## Codex에게: 한PD건설을 한도원건설로 바꿔 줘 (2026-12-22, 사용자 결정)
+
+근거는 [DECISIONS 2026-12-22](../DECISIONS.md). 새 원고와 상관없이 지금 게임에 바로 넣어도 되는 일이다. 일정표 정리 사이에 편한 때 한 번에 해 줘.
+
+| 언어 | 지금 | 바꿀 것 |
+|---|---|---|
+| ko | 한PD건설 | 한도원건설 |
+| en | HanPD Construction, Han PD Construction (두 가지로 섞여 있음) | Han Dowon Construction |
+| ja | ハンPD建設 | ハン・ドウォン建設 |
+| zh-CN | 韩PD建设 | 韩道源建设 |
+| zh-TW | 韓PD建設 | 韓道源建設 |
+
+- **문장이 있는 곳:** `content/events*`의 `arc_drama`·`arc_events`·`arc_jiyeon_married`·`arc_romance_y5`·`arc_web_crossbeams`, `content/endings*.json`, `content/meta/clues.json`·`thoughts.json`·`story_map.json`, `locale/catalog_ja`·`zh-CN`·`zh-TW`, `autoloads/DataRegistry.gd`의 영어 단서와 생각. 주석과 설명은 `scenes/MainGame.gd`, `content/meta/scene_presuppositions.json`.
+- **검사가 옛 이름을 강제한다:** `tools/zh_translation_audit.py`, `tools/ja_translation_audit.py`, `tools/full_game_localization_self_test.py`. 기대값을 새 이름으로 바꾸고, 옛 이름이 남으면 걸리게 해 줘.
+- **건드리지 말 것:** 단서 id `clue_hanpd_name`과 이벤트 id(저장 호환), `한성전자`(다른 회사), 과거 기록 문서.
+- **조사 확인:** ‘한도원건설’도 ‘설’로 끝나므로 한국어 조사는 그대로 맞는다. 영어 앞의 관사, 일본어의 가운뎃점이 줄바꿈에서 갈라지지 않는지만 봐 줘.
+- 끝나면 번역 원장을 재수락하고, 이름이 나오는 장면 하나(상철이 화제를 돌리는 모임)를 다섯 언어로 한 번씩 화면에서 확인해 줘.
