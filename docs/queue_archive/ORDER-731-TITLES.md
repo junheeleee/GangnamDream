@@ -1458,3 +1458,4 @@
 - [~] 착수. PR #122의 사용자 결정에 맞춰 새로 결과를 받는 현수는 불합격 뒤 회계 일을 시작한다. 응원은 두 사람 사이에만 영향을 준다. 결과를 보기 전의 저장과 이미 합격했거나 합격 장면이 열린 저장은 따로 검사한다. 다은 장면 이관과 분리한다.
 - 대상은 content/meta/{story_schedule,demo_core_loop_v2}.json, scenes/MainGame.gd의 기존 시험 분기, tools/{StoryScheduleCheck.gd,ManualSaveCheck.gd,demo_core_loop_v2_audit.py}, docs/{STORY_BIBLE,DECISIONS,CODEX_QUEUE,WORK_LOG}.md, CLAUDE.md와 이 기록이다. 장면 본문과 번역은 유지한다.
 - [~] 검사 보완. tools/arc_flow_sim.py가 합격 장면을 새로 예약하는 시작 주차를 요구했다. 옛 저장의 장면 자료와 효과는 남기고 새 주간·선택·예약 경로에서는 합격 장면으로 들어갈 수 없도록 검사한다.
+- [~] 검사 보완. tools/exposed_state_consistency_audit.py와 content/meta/exposed_event_state_contracts.json에서 현수 합격만 새로 열 수 있는 장면에서 제외한다. 저장 전용으로 구분해 그 방의 주인, 주거, 장소와 인물 관계 검사를 유지한다.
