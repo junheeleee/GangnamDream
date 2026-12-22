@@ -339,11 +339,20 @@ func _check_exam_calendar() -> void:
 	_expect(SCHEDULE.pick("exam_calendar", 29, flags, evidence), "", "exam expired")
 	flags.hyunsu_exam_day_seen = true
 	flags.hyunsu_encouraged = true
-	_expect(SCHEDULE.pick("exam_calendar", 29, flags, evidence), "hyunsu_result_pass", "old encouragement")
-	_expect(str(calls[0]), "0", "no outcome lookup before the failure branch")
+	_expect(str(calls[0]), "0", "no outcome lookup before the exam")
+	_expect(SCHEDULE.pick("exam_calendar", 29, flags, evidence), "", "encouragement respects V2 timing")
+	_expect(str(calls[0]), "1", "check evidence even after encouragement")
+	_expect(SCHEDULE.pick("exam_calendar", 29, flags, legacy), "hyunsu_result_fail", "encouraged")
+	_expect(SCHEDULE.pick(slot, 30, flags, legacy), "hyunsu_result_fail", "encouraged delayed result")
+	_expect(SCHEDULE.pick(slot, 30, flags, evidence), "", "defer to V2 after encouragement")
+	for resolved in ["hyunsu_failed", "hyunsu_passed"]:
+		flags[resolved] = true
+		_expect(SCHEDULE.pick("exam_calendar", 29, flags, legacy), "", "old result stays resolved")
+		_expect(SCHEDULE.pick(slot, 30, flags, legacy), "", "no second result in old save")
+		flags.erase(resolved)
 	flags.erase("hyunsu_encouraged")
 	_expect(SCHEDULE.pick("exam_calendar", 29, flags, evidence), "", "V2 handles this result")
-	_expect(str(calls[0]), "1", "on-demand outcome check")
+	_expect(str(calls[0]), "3", "on-demand outcome check")
 	_expect(SCHEDULE.pick("exam_calendar", 29, flags, legacy), "hyunsu_result_fail", "no evidence")
 	_expect(SCHEDULE.pick("exam_calendar", 30, flags, legacy), "", "reservation ended")
 	_expect(SCHEDULE.pick(slot, 30, flags), "", "missing context")
@@ -359,6 +368,8 @@ func _check_exam_calendar() -> void:
 	flags.hyunsu_exam_day_seen = true
 	_expect(SCHEDULE.pick(slot, 24, flags, legacy), "", "no premature failure")
 	_expect(SCHEDULE.pick(slot, 25, flags, legacy), "hyunsu_result_fail", "old save result")
+	flags.hyunsu_encouraged = true
+	_expect(SCHEDULE.pick(slot, 25, flags, legacy), "hyunsu_result_fail", "unresolved legacy encouragement")
 	for resolved in ["hyunsu_failed", "hyunsu_passed"]:
 		flags[resolved] = true
 		_expect(SCHEDULE.pick(slot, 25, flags, legacy), "", "already received")

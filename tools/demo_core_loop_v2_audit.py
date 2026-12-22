@@ -620,8 +620,8 @@ EXPECTED_FUTURE_STORY_CONTRACTS: dict[str, dict[str, Any]] = {
         "canonical_outcome": "fail",
         "result_event": "hyunsu_result_fail",
         "narrative_spine": "hyunsu_after_the_exam",
-        "legacy_override_flag": "hyunsu_encouraged",
-        "legacy_override_event": "hyunsu_result_pass",
+        "legacy_save_flag": "hyunsu_passed",
+        "legacy_save_event": "hyunsu_result_pass",
         "choice_changes_outcome": False,
         "choice_changes_description": True,
     }
@@ -5953,12 +5953,13 @@ def validate_future_story_contracts(
             "exam-eve answers and the unanswered path",
             errors,
         )
-    override_event = str(row.get("legacy_override_event", ""))
+    legacy_event = str(row.get("legacy_save_event", ""))
     if (
         result_event_id != "hyunsu_result_fail"
         or result_event_id not in registered_events
-        or override_event != "hyunsu_result_pass"
-        or override_event not in registered_events
+        or row.get("legacy_save_flag") != "hyunsu_passed"
+        or legacy_event != "hyunsu_result_pass"
+        or legacy_event not in registered_events
         or unanswered_source != "hyunsu_exam_eve_unanswered"
         or decline_outcome
             != "hyunsu_takes_the_exam_without_another_shared_hour"
@@ -5967,7 +5968,7 @@ def validate_future_story_contracts(
     ):
         fail(
             "Hyunsu's V2 handoff must preserve the canonical failure arc, "
-            "legacy pass override, and memory-only prose variation",
+            "saved pass scene, and memory-only prose variation",
             errors,
         )
     delayed_chain = [

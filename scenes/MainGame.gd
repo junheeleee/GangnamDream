@@ -8957,8 +8957,7 @@ func _next_arc_id(
 	var v2_state: Variant = GameState.core_loop_v2_state
 	var v2_enabled := v2_state is Dictionary \
 		and bool((v2_state as Dictionary).get("enabled", false))
-	if not f.get("hyunsu_encouraged", false) \
-			and not f.get("hyunsu_passed", false) \
+	if not f.get("hyunsu_passed", false) \
 			and not f.get("hyunsu_failed", false) \
 			and v2_enabled:
 		var post_demo_hyunsu_result := (

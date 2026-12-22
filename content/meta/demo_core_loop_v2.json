@@ -148,8 +148,8 @@
       "canonical_outcome": "fail",
       "result_event": "hyunsu_result_fail",
       "narrative_spine": "hyunsu_after_the_exam",
-      "legacy_override_flag": "hyunsu_encouraged",
-      "legacy_override_event": "hyunsu_result_pass",
+      "legacy_save_flag": "hyunsu_passed",
+      "legacy_save_event": "hyunsu_result_pass",
       "choice_changes_outcome": false,
       "choice_changes_description": true
     }
