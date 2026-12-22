@@ -1452,3 +1452,8 @@
 - [x] 일본어·간체·번체 각 19건만 재검사해 원장에 수락했다. 회사명 치환 외에는 본문·선택지·플래그가 그대로인지 대조했다. 분량 관측과 심의 목록은 변경된 본문 지문만 갱신했다. 이전 분량 판정, 미결 항목과 240주 비교 기준을 유지했다.
 - [x] 상철이 화제를 돌리는 모임을 1280×800으로 진실을 모를 때와 알 때 각각 다섯 언어에서 확인했다. 영어 관사와 일본어 가운뎃점, 회사명 줄바꿈과 중국어 글꼴을 확인했다. 8월 보관용 흐름도는 그대로 두고 현재 생성기 출력에서 새 이름을 확인했다.
 - 표기는 docs/I18N_GLOSSARY.md의 중국어 인명 표와 docs/STORY_BIBLE.md의 3장 추론에 반영했다. 일회성 증거는 build/schedule731/aside-company의 network, changed.log, volume.log, regenerated.log, new-graph.html이다.
+
+### 12월 22일 · 현수 시험 결과와 옛 저장
+
+- [~] 착수. PR #122의 사용자 결정에 맞춰 새로 결과를 받는 현수는 불합격 뒤 회계 일을 시작한다. 응원은 두 사람 사이에만 영향을 준다. 결과를 보기 전의 저장과 이미 합격했거나 합격 장면이 열린 저장은 따로 검사한다. 다은 장면 이관과 분리한다.
+- 대상은 content/meta/{story_schedule,demo_core_loop_v2}.json, scenes/MainGame.gd의 기존 시험 분기, tools/{StoryScheduleCheck.gd,ManualSaveCheck.gd,demo_core_loop_v2_audit.py}, docs/{STORY_BIBLE,DECISIONS,CODEX_QUEUE,WORK_LOG}.md, CLAUDE.md와 이 기록이다. 장면 본문과 번역은 유지한다.
