@@ -1263,7 +1263,7 @@
     "arc_intro_04_hyunsu": {
       "ambience": "goshiwon_hallway",
       "music": {"key": "hyunsu", "start_paragraph": 2},
-      "paragraph_cues": {"1": [{"sfx": "door_latch", "volume_db": -7.0}]}
+      "paragraph_cues": {"1": [{"sfx": "kettle_pour", "volume_db": -7.0}]}
     },
     "arc_chapter1_close": {
       "ambience": "current_housing",
@@ -1963,7 +1963,7 @@
     "arc_hyunsu_night_talk": {
       "ambience": "goshiwon_hallway",
       "music": {"key": "hyunsu", "start_paragraph": 1},
-      "paragraph_cues": {"2": [{"sfx": "kettle_pour", "volume_db": -5.0}]}
+      "paragraph_cues": {"9": [{"sfx": "kettle_pour", "volume_db": -5.0}]}
     },
     "hyunsu_exam_day": {
       "ambience": "goshiwon_hallway",

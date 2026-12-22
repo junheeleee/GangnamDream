@@ -298,7 +298,7 @@
 
     {"id": "arc_y2_hyunsu_night_bus", "background": "current_housing", "portrait": "hyunsu"},
     {"id": "hyunsu_study_together", "background": "goshiwon_shared_kitchen", "portrait": "hyunsu"},
-    {"id": "arc_intro_04_hyunsu", "background": "goshiwon_hallway", "portrait": "hyunsu", "portrait_reveal_paragraph": 4},
+    {"id": "arc_intro_04_hyunsu", "background": "goshiwon_shared_kitchen", "portrait": "hyunsu", "portrait_reveal_paragraph": 2},
     {"id": "story_knee_witness", "background": "dad_house", "portrait": "father_past", "cg": "cg_story_knee_witness", "choice_result_cgs": {"0": "cg_story_knee_palm"}},
     {"id": "story_knee_choice", "background": "dad_house", "portrait": "father_past", "cg": "cg_story_knee_palm", "choice_result_cgs": {"0": "cg_story_knee_help"}, "choice_result_backgrounds": {"2": "changwon_family_stairwell"}},
     {"id": "story_pressure", "background": "convenience_night", "portrait": "player_tired"},
@@ -340,7 +340,7 @@
     {"id": "v2_demo_first_bill_opening", "background": "v2_first_bill_desk_closeup", "portrait": "player_first_bill_decision"},
     {"id": "v2_demo_first_bill", "background": "v2_first_bill_desk_closeup", "portrait": "player_first_bill_decision", "choice_result_backgrounds": {"3": "convenience_night", "6": "warehouse_inventory_night"}},
     {"id": "v2_demo_first_bill_ledger", "background": "v2_first_bill_desk_closeup", "portrait": "player_first_bill_decision"},
-    {"id": "arc_hyunsu_night_talk", "background": "goshiwon_hallway", "portrait": "hyunsu"},
+    {"id": "arc_hyunsu_night_talk", "background": "goshiwon_shared_kitchen", "portrait": "hyunsu"},
     {"id": "hyunsu_exam_day", "background": "goshiwon_hallway", "portrait": "player_offduty_neutral"},
     {"id": "hyunsu_result_fail", "background": "goshiwon_hallway", "portrait": "player_offduty_neutral"},
     {"id": "hyunsu_result_pass", "background": "goshiwon_room", "portrait": "hyunsu"},

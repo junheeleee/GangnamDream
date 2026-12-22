@@ -98,20 +98,20 @@
     }
   },
   "arc_intro_04_hyunsu": {
-    "behavior_sha256": "19fc510443ddc4caf22ea3588666aa6e61f953f013fa37b2cc55729e159f2349",
+    "behavior_sha256": "2228fe7f27e236e23bba0fdfdda5f8e8cc129fadfc70745f6761198bf8824619",
     "quantities": {
       "description": ["1시", "9급", "4년"],
-      "description_orthodox": ["1시", "9급", "4년"],
-      "description_unorthodox": ["1시", "9급", "4년", "220"],
+      "description_orthodox": ["1시", "3분", "9급", "4년"],
+      "description_unorthodox": ["1시", "9급", "9급", "4년"],
       "choices::[1]::text": ["5년"]
     },
     "required": {
-      "description": ["현수", "고시원"],
-      "description_orthodox": ["현수", "고시원"],
-      "description_unorthodox": ["현수", "고시원"],
-      "choices::[0]::result_text": ["현수"],
+      "description": ["현수", "고시원", "주방", "파란 컵", "달걀"],
+      "description_orthodox": ["현수", "고시원", "주방", "파란 컵", "달걀"],
+      "description_unorthodox": ["현수", "고시원", "주방", "파란 컵", "달걀"],
+      "choices::[0]::result_text": ["현수", "시험", "파란 컵"],
       "choices::[1]::text": ["강남"],
-      "choices::[1]::result_text": ["현수"],
+      "choices::[1]::result_text": ["현수", "역", "파란 컵"],
       "choices::[0]::text": ["모르|찾는|찾고"]
     }
   },

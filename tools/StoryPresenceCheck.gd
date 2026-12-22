@@ -26,6 +26,8 @@ func _run() -> void:
 		return
 	if not await _check_sangchul_casino_arrival_ko():
 		return
+	if not await _check_next_door():
+		return
 	if not await _check_hyunsu_reunion_message_ko():
 		return
 	if not await _check_hyunsu_reunion_meet_ko():
@@ -235,6 +237,37 @@ func _check_sangchul_casino_internal_ko() -> bool:
 		return _fail("Sangchul casino reply changed the room tone or started directive music")
 	await _remove_story()
 	return true
+
+func _check_next_door() -> bool:
+	# Check a reply on either side of the two men's first conversation.
+	# The page number is in the authored text, before font-dependent wrapping.
+	var prior_turn: int = GameState.turn
+	for sample in [["arc_intro_04_hyunsu", 9, 1, 1, "hyunsu"],
+			["arc_intro_04_hyunsu", 9, 1, 2, "player"],
+			["arc_hyunsu_night_talk", 12, 1, 1, "player"],
+			["arc_hyunsu_night_talk", 12, 1, 2, "hyunsu"]]:
+		GameState.turn = sample[1]
+		_story = await _boot_story(sample[0])
+		if not _story:
+			return false
+		_story._set_auto_mode(false, false)
+		_story._restore_story_result({"pending_result_choice_index": sample[2],
+			"source_paragraph_index": sample[3], "source_text_progress": 0.0})
+		for lang in ["ko", "en", "ja", "zh-CN", "zh-TW", "ko"]:
+			_story._finish_story_scene_transition()
+			_story._set_story_language(lang)
+			var who := str(ImageRegistry.get_person_info("hyunsu").name)
+			if sample[4] == "player":
+				who = LocaleManager.localize_player_name(_story._story_player_display_name())
+			if _story._event_background_id != "goshiwon_shared_kitchen" or _story._dialogue_log_screen_name() != who:
+				return _fail("Next door %s/%s: %s, %s instead of %s" % [sample, lang,
+					_story._event_background_id, _story._dialogue_log_screen_name(), who])
+		await _remove_story()
+	# The first meeting starts its own theme. Do not leak it into the next fixture.
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
+	GameState.turn = prior_turn
+	return true
+
 
 func _check_hyunsu_reunion_message_ko() -> bool:
 	GameState.housing = "oneroom"
