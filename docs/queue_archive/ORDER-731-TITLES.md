@@ -1444,3 +1444,7 @@
 - [x] 5개 시작 주에 세 답, 아버지의 생사, 순자산 10억 기준 1원 아래·정확히·1원 위를 조합한 시험 90건에서 예약 판정이 0건에서 90건으로 바뀌었다. 81건은 네 주째, 9건은 병원비 장면이 먼저 열리고 예약이 유지됐다. 먼저 봤거나 달성 기록이 없는 상태와 미리보기도 검사했다.
 - [x] 수정 전 코드로 145·177·182주 선택 후 3주째에 저장한 18건을 수정 뒤 불러왔다. 15건은 바로 다음 주에 열렸다. 181주 병원비와 겹친 세 건은 한 주 더 기다린 뒤 열렸다. 모두 아버지의 생사에 맞는 본문과 선택지를 거쳐 예약이 사라졌다. 조건을 따로 구성한 시험이며 실제 플레이 횟수에 포함하지 않았다.
 - 일회성 수리 근거는 build/schedule731/aside-1b의 before.log, after.log, director.log, restore2/load/result.log다.
+
+### 12월 22일 · 지연 아버지 회사 이름을 한도원건설로 통일
+
+- [~] 착수. 현재 게임의 다섯 언어에만 새 이름을 적용한다. 사건과 단서 ID, 한성전자, 과거 기록은 유지한다. 만지는 파일은 다섯 언어의 content/events*/{arc_drama,arc_events,arc_jiyeon_married,arc_romance_y5,arc_web_crossbeams}.json과 content/endings*.json, content/meta/{clues,thoughts,scene_presuppositions,story_map,full_game_localization,release_content_inventory}.json, locale/catalog_{ja,zh-CN,zh-TW}.json, autoloads/DataRegistry.gd, scenes/MainGame.gd 주석, tools/{full_game_localization,full_game_localization_self_test,ja_translation_audit,zh_translation_audit}.py, tools/full_game_volume_baseline.json, docs/{I18N_GLOSSARY,STORY_BIBLE,CONTENT_RATING_INVENTORY}.md다. 함께 갱신하는 기록은 docs/CODEX_QUEUE.md, docs/queue_archive/ORDER-731-TITLES.md, docs/WORK_LOG.md, CLAUDE.md다.
