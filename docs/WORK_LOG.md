@@ -3,7 +3,7 @@
 ## 2026-12-22
 
 - 5년 차를 [하진](queue_backlog/CLAUDE-Y5-EP0-FIRSTDAY-DRAFT-2026-12-22.md)과 조 이사가 끌고 가도록 다시 짜고 새 사건 [「집주인」](queue_backlog/CLAUDE-Y5-EP3-OWNER-DRAFT-2026-12-22.md)을 썼다(사용자 승인).
-- 투자·도박·나들이가 주요 인물과 목표에 거의 안 닿는 것을 확인하고 [잇는 설계](queue_backlog/CLAUDE-PLAY-INTO-STORY-2026-12-22.md)와 [새 장면 둘](queue_backlog/CLAUDE-PLAY-SCENES-DRAFT-2026-12-22.md)을 썼다. 자산 차이는 Codex 의견을 기다린다.
+- 투자·도박·나들이가 주요 인물과 목표에 거의 안 닿는 것을 확인하고 [잇는 설계](queue_backlog/CLAUDE-PLAY-INTO-STORY-2026-12-22.md)와 [새 장면 둘](queue_backlog/CLAUDE-PLAY-SCENES-DRAFT-2026-12-22.md)을 썼다. 도박은 곁길로 두고 [숨은 목표 「판에서만 30억」](queue_backlog/CLAUDE-SIDE-GOALS-DRAFT-2026-12-22.md)과 전용 결말을 썼다(사용자 방향). 자산 차이는 Codex 의견을 기다린다.
 - 2~5년 차 원고를 이어 읽고 앞뒤가 안 맞는 스물네 곳을 고쳤다. 재혁의 선배가 달아난 날을 민준이 수익금을 받은 뒤로 옮겼고, 장례를 사흘장 안에 맞췄다.
 - [상점의 AI 고지](STEAM_PAGE.md#12-생성형-ai-공시-정본)를 실제 제작 방식에 맞췄다. ‘일부’와 ‘초안’을 빼고 음악의 작곡·편곡을 더했다. 번역 안내에는 영어도 넣었다(사용자 결정). 제출은 하지 않았다.
 - 직접 손으로 하는 장면이 첫 8주에 몰려 있고 새 원고를 넣으면 절반이 사라지는 것을 확인해 [다섯 해 배치 초안](queue_backlog/CLAUDE-HANDS-ON-PLACEMENT-2026-12-22.md)을 썼다(사용자 질문). 새 조작 ‘두드리기’는 사용자가 승인했다.
