@@ -266,7 +266,7 @@
       "mode": "time_cut",
       "from_location": "penthouse",
       "to_location": "goshiwon_room",
-      "arrival_cue_ko": "눈을 뜨고 팔을 뻗자 손등이 천장에 닿았다",
+      "arrival_cue_ko": "눈을 뜨고 기지개를 켜자 손등이 벽에 닿았다",
       "arrival_cue_en": "He opened his eyes and stretched"
     },
     "story_arrival->story_knee_door": {
