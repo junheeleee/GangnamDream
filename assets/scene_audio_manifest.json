@@ -298,7 +298,7 @@
         ],
     "cg_contract": [
           "arc_daeun_families_meet", "arc_date_park_daeun", "arc_season_cherry_daeun", "arc_season_cherry_jiyeon",
-          "arc_season_snow_daeun", "arc_season_snow_jiyeon", "kx_seollal_sebae"
+          "arc_season_snow_daeun", "arc_season_snow_jiyeon", "ep4_tuna", "kx_seollal_sebae"
         ],
     "rendered_profile": [
           "addiction_clean_hands_echo", "addiction_recovery_step", "age_35_checkpoint", "algorithm_knows_me",
@@ -546,6 +546,8 @@
           "drama_tax_return_00", "drama_viral_moment", "drama_winter_cold", "egg_4am_clarity",
           "egg_deja_vu", "egg_gambling_mirror", "egg_gosiwon_sage", "egg_honest_paradox",
           "egg_quiet_rich", "egg_triangle_kimbap", "egg_veteran_return", "empty_fridge_00",
+          "ep4_bill", "ep4_bus", "ep4_clock", "ep4_envelope",
+          "ep4_goal", "ep4_receipt", "ep4_silence", "ep4_witness",
           "etf_drip_discovery", "family_002", "family_005", "family_007",
           "family_013", "family_014", "family_016", "family_024",
           "family_035", "father_first_visit", "father_health_call", "father_missed_chance",

@@ -32,6 +32,8 @@
     "first_year_reunion": [
       {"id":"arc_hyunsu_night_talk","weeks":[3,11],"priority":10,"when":{"full_run":true,"meeting_receipt":{"event":"arc_intro_04_hyunsu","weeks_ago":[4,4]},"housing":"gosiwon","all":["arc_intro_hyunsu_seen"],"none":["arc_hyunsu_night_seen"]}},
       {"id":"arc_hyunsu_night_talk","weeks":[12,28],"priority":20,"when":{"full_run":true,"meeting_receipt":{"event":"arc_intro_04_hyunsu","weeks_ago":[2,4]},"housing":"gosiwon","all":["arc_intro_hyunsu_seen"],"none":["arc_hyunsu_night_seen"]}},
+      {"id":"ep4_envelope","weeks":[36,40],"priority":24,"when":{"full_run":true,"meeting_receipt":{"event":"ep4_silence","weeks_ago":[1,26]},"all":["ep4_wait"],"none":["ep4_returned"],"unless_read":"ep4_envelope"}},
+      {"id":"callback_daeun_supportive_warmth","weeks":[19,47],"priority":25,"when":{"full_run":true,"meeting_receipt":{"event":"ep4_bus","weeks_ago":[4,7]},"all":["daeun_supportive"],"unless_read":"callback_daeun_supportive_warmth"}},
       {"id":"arc_y1_daeun_second_crossing","weeks":[3,28],"priority":30,"when":{"full_run":true,"meeting_receipt":{"event":"arc_daeun_01_meet","weeks_ago":[4,4]},"all":["arc_daeun_met"],"none":["arc_daeun_regular_seen"],"pending_invitation":true}},
       {"id":"arc_jiyeon_02_store","weeks":[3,23],"priority":40,"when":{"full_run":true,"meeting_receipt":{"event":"arc_jiyeon_01_crash","weeks_ago":[4,4]},"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing"}},
       {"id":"arc_jiyeon_02_store","weeks":[24,28],"priority":50,"when":{"full_run":true,"meeting_receipt":{"event":"arc_jiyeon_01_crash","weeks_ago":[2,4]},"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing"}}
@@ -131,8 +133,9 @@
       {"id":"arc_invest_guidance","weeks":[12,null],"priority":10,"when":{"all":["arc_sangchul_met_seen"],"none":["arc_invest_guidance_seen"],"after_meeting":{"person":"sangchul","weeks":2},"hanbit_requires":"has_received_paycheck"}}
     ],
     "corner_store": [
+      {"id":"ep4_tuna","weeks":[15,28],"priority":5,"when":{"full_run":true,"none":["arc_daeun_met"],"first_meeting":"daeun"}},
       {"id":"arc_daeun_01_meet","weeks":[12,null],"priority":10,"when":{"none":["arc_daeun_met"],"first_meeting":"daeun"}},
-      {"id":"arc_daeun_02_regular","weeks":[34,null],"priority":20,"when":{"all":["arc_daeun_met"],"relationship":{"person":"daeun","min_affinity":8,"shop_invitation":true},"none":["arc_daeun_regular_seen"]}}
+      {"id":"arc_daeun_02_regular","weeks":[34,null],"priority":20,"when":{"all":["arc_daeun_met"],"relationship":{"person":"daeun","min_affinity":8,"shop_invitation":true},"none":["arc_daeun_regular_seen","ep4_customer"]}}
     ],
     "daeun_future": [
       {"id":"arc_daeun_04b_future","weeks":[86,null],"priority":10,"when":{"all":["daeun_together_path"],"none":["arc_daeun_04b_seen"]}},

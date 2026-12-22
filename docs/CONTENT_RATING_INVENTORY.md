@@ -8,7 +8,7 @@
 ## 가장 중요한 범위 판정
 
 `export_presets.cfg`의 10개 retail/legacy preset은 모두 `all_resources`다. 따라서 legacy V2의 공식 24주 경로가
-열지 않는 5년 사건·카지노·경마·홀덤·단타도 패키지에는 포함되며, 사건 127파일은
+열지 않는 5년 사건·카지노·경마·홀덤·단타도 패키지에는 포함되며, 사건 128파일은
 DataRegistry가 부팅 때 등록하고 도박·위험거래 노드 10개(직접 미니게임 9개 + 허브 1개)는 MainGame 진입 때 생성한다.
 `패키지 포함`, `런타임 로드`, `공식 fresh-start 도달`을 같은 값으로 읽지 않는다.
 
@@ -116,13 +116,13 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 ## 현재 개발 소스 코퍼스 (공개 후보 아님)
 
-- KO/EN 사건: 각각 127파일 · 1861건, ID 일치
-- 패키지 사건: 1861건 · 현재 shipping 사건: 1796건 · author-only reference 원고: 65건
+- KO/EN 사건: 각각 128파일 · 1870건, ID 일치
+- 패키지 사건: 1870건 · 현재 shipping 사건: 1805건 · author-only reference 원고: 65건
 - KO/EN 엔딩: 각각 35건
 - 활성 스토리 이미지: 470장 · source raster: 598장
 - 게임 pack 대상 raster: 590장 · ImageRegistry 외부 pack 대상: 120장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 169개
-- 사건 ID SHA-256: `2ee9bd2512de535b65a14464010cd5239c196459434b5ea77bfb4827dbc3f657`
+- 사건 ID SHA-256: `e0ead281b767e6cb18915e3f8700e2cf6fd3855b96874fa6651ecc0e6731aacd`
 - KO/EN 엔딩 본문 SHA-256: `e791d452b04a2a76e9f1fdc987624f55f5b0db8025a5ddf660d777c399a00fa8`
 
 아래 current-source fingerprint는 표현의 최종 등급이 아니라 개발 코퍼스가 조용히 바뀌는 것을
@@ -133,11 +133,11 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 |---|---:|---|---|---|
 | 사행성·도박 | 140 / 40 | `53729d04b2b9ca9e5fa86378729776e9d9a7973db791a7b81a28ca4a3519cc44` | `d3f900a5dbd7272789fe347118df1a8e2f95295d45d69f8f0c32a160853d269a` | strong, moderate |
 | 선정성·성적 내용 | 126 / 25 | `23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c` | `ac0284c90d37c19f7dad62b339a7b1fe880f5a9538d28366adfc8aa36a557b8f` | moderate, mild |
-| 폭력성 | 13 / 11 | `5d6826b62ea06ac6a987c3c12b57073c5f9816750002688e3092280e59b09ee8` | `7c4d806cc58c4b906c6cfd5cb772301ab1bc70d53c4e16ea3399436b18c14bb4` | mild |
+| 폭력성 | 14 / 12 | `d1029e9d3d794c325d71c5d69785b0b38ad8c90c59f9965130e47525ca7970bc` | `991396b6bb88901f3a39d7ab8ff5d6059e0a2e25043cc8e0077b504dcbd62a5a` | mild |
 | 공포 | 121 / 44 | `4300e8be2ad04b09cd5b872a4293472634465fb5e1c337d9de29e14efc1803a5` | `fb7d1290f949a2c9a81e4745dd4f6bc5af98d57664a27b5167c2b37ea486ceb0` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `5290a0992fbfee26492c5249880897396412a001911beb92731ec553d61a810e` | mild |
 | 범죄 | 74 / 43 | `fb46fae59d483f32846b6864508c1e79f9f51e1c4497c2bdd3bd522ca1bb0479` | `9e1339f5e50be5e61746396e526536b2a1929a354436bbde24ab6a615526790b` | moderate, strong |
-| 음주·흡연·약물 | 78 / 38 | `4c549735af4b7c9a2b211ee3c80068088c2a7d1aacf0534de6330b2822ccd9fb` | `fac2db434436fcd79ccfef839b96b14cf2114f7829a0b2211896e64134226a13` | moderate, mild |
+| 음주·흡연·약물 | 81 / 39 | `a018e9e3c8804af975341721ddbfe065c4de40f98dd504c56fcdbd1649eb6ab3` | `68f7fc2f6f44c2afe75347f6d614724716ada251ae38678490877ff0b7b05ca9` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 

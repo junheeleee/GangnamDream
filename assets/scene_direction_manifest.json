@@ -1854,6 +1854,10 @@
       "class_reunion_lie_exposed",
       "drama_crypto_result_big",
       "drama_crypto_result_small",
+      "ep4_bill",
+      "ep4_receipt",
+      "ep4_silence",
+      "ep4_witness",
       "father_hospital_results",
       "race_tip_seller_02",
       "rare_lottery_result",
@@ -2920,6 +2924,11 @@
       "egg_triangle_kimbap",
       "egg_veteran_return",
       "empty_fridge_00",
+      "ep4_bus",
+      "ep4_clock",
+      "ep4_envelope",
+      "ep4_goal",
+      "ep4_tuna",
       "father_first_visit",
       "father_hospital_wait",
       "final_last_winter",
@@ -4485,6 +4494,62 @@
       "audio_policy": "continue",
       "reduced_motion": "static_update",
       "from_surface": "investment_phone"
+    },
+    "ep4_bill->ep4_silence": {
+      "mode": "same_location",
+      "to_surface": "convenience_night_dry",
+      "audio_policy": "continue",
+      "reduced_motion": "static_update",
+      "from_surface": "convenience_night_dry"
+    },
+    "ep4_bill->ep4_witness": {
+      "mode": "same_location",
+      "to_surface": "convenience_night_dry",
+      "audio_policy": "continue",
+      "reduced_motion": "static_update",
+      "from_surface": "convenience_night_dry"
+    },
+    "ep4_bus->ep4_goal": {
+      "mode": "explicit_move",
+      "to_surface": "convenience_night_dry",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "convenience_afternoon_exterior"
+    },
+    "ep4_clock->ep4_receipt": {
+      "mode": "same_location",
+      "to_surface": "convenience_night_dry",
+      "audio_policy": "continue",
+      "reduced_motion": "static_update",
+      "from_surface": "convenience_night_dry"
+    },
+    "ep4_envelope->ep4_bus": {
+      "mode": "explicit_move",
+      "to_surface": "convenience_afternoon_exterior",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "convenience_night_dry"
+    },
+    "ep4_receipt->ep4_bill": {
+      "mode": "same_location",
+      "to_surface": "convenience_night_dry",
+      "audio_policy": "continue",
+      "reduced_motion": "static_update",
+      "from_surface": "convenience_night_dry"
+    },
+    "ep4_tuna->ep4_clock": {
+      "mode": "explicit_move",
+      "to_surface": "convenience_night_dry",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "convenience_night"
+    },
+    "ep4_witness->ep4_bus": {
+      "mode": "explicit_move",
+      "to_surface": "convenience_afternoon_exterior",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "convenience_night_dry"
     },
     "father_hospital_wait->father_hospital_results": {
       "mode": "same_location",

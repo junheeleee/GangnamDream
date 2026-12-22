@@ -96,7 +96,7 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 					return 3
 			"arc_temptation_01": return 0
 			"arc_temptation_clean": return 1 if LocaleManager.language in ["en", "zh-CN"] else 0
-			"arc_daeun_01_meet": return 1 if LocaleManager.language in ["ko", "en"] else 0
+			"arc_daeun_01_meet", "ep4_tuna": return 1 if LocaleManager.language in ["ko", "en"] else 0
 	if check_cash and 0 in visible_indices:
 		if current.get("id") == "arc_temptation_01" and LocaleManager.language == "zh-TW":
 			return 0
@@ -206,6 +206,16 @@ func _drive_story(story: Node) -> void:
 			_fail("shift settled before its result closed")
 			return
 		shift_saved = true
+	if check_first_half and not checked_greeting and story._current.get("id") == "ep4_clock" and not story._pending_after_result and not story._typing and not story._first_paragraph_waiting_for_cover and story._para_index == 0 and not story._body_lbl.get_parsed_text().is_empty():
+		var offered := LocaleManager.language not in ["ko", "en"]
+		var template: Dictionary = DataRegistry.find_event("ep4_clock")
+		var greeting: String = template.store_lines["hello:ep4_offered" if offered else "hello:default"]
+		var expected := str(template.description).replace("[[hello]]", greeting)
+		if story._current.description != expected or not story._body_lbl.get_parsed_text().begins_with(story._fmt(expected.get_slice("\n", 0))) or story._event_background_id != "convenience_night_dry":
+			_fail("Tuesday's greeting lost Monday's choice or the shop background")
+			return
+		checked_greeting = true
+		print("DAEUN_REUNION_OK offered=", offered, " place=", story._event_background_id)
 	if check_first_half and not checked_greeting and story._current.get("id") == "arc_y1_daeun_second_crossing" and not story._pending_after_result and not story._typing and not story._first_paragraph_waiting_for_cover and story._para_index == 0 and not story._body_lbl.get_parsed_text().is_empty():
 		var named := LocaleManager.language not in ["ko", "en"]
 		var desc := str(story._current.description_if_known.daeun_first_kind if named else story._current.description)
@@ -396,7 +406,9 @@ func _check_first_meeting_pace() -> bool:
 			"hyunsu_exam_day": exam = int(row.turn)
 			"hyunsu_result_pass", "hyunsu_result_fail": exam_result = int(row.turn)
 			"arc_money_check_low", "arc_money_check_mid", "arc_money_check_high": saved_address = choice == 3
-			"arc_sangchul_01_meet", "arc_daeun_01_meet":
+			"arc_sangchul_01_meet", "arc_daeun_01_meet", "ep4_tuna":
+				if id == "ep4_tuna":
+					id = "arc_daeun_01_meet"
 				if meetings.has(id):
 					_fail("repeat introduction: " + id)
 					return false

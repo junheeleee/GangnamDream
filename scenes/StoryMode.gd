@@ -4130,6 +4130,11 @@ func _fail_closed_chapter5_language_refresh(event_id: String) -> bool:
 
 func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 	var id := str(source.get("id", ""))
+	const SHOP := preload("res://systems/DaeunStore.gd")
+	if id == SHOP.MEMORY and not _read_only_replay:
+		return SHOP.remember(source, GameState.flags)
+	if id.begins_with("ep4_") and source.has("store_lines"):
+		return SHOP.resolve(source, {} if _read_only_replay else GameState.flags)
 	if id == CONSEQUENCES.MORNING_EVENT and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		return CONSEQUENCES.morning(source)
 	if not JIYEON_SPEECH.owns(id):
@@ -6074,6 +6079,8 @@ func _uses_goshiwon_art() -> bool:
 	return _resolve_story_background_id(CURRENT_HOUSING_ID) == "goshiwon_room"
 
 func _resolved_event_cg_id() -> String:
+	if _current.get("id") == preload("res://systems/DaeunStore.gd").OPENING and int(_current.get("cg_reveal_paragraph", 0)) > 0:
+		return ""
 	var cg_id := str(_current.get("cg", ""))
 	# The two-shot includes the gosiwon bed, desk and high window. At a
 	# later address use Jiyeon's indoor portrait over the actual room.
@@ -7734,6 +7741,11 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 			page_locations = choice.get("result_paragraph_backgrounds", [])
 			if not page_locations.is_empty():
 				var source := _story_source_paragraph_index(_para_index)
+				if _current_uses_cg and choice.has("result_exit_at") and source >= int(choice.result_exit_at):
+					_current_uses_cg = false
+					_event_cg_id = ""
+					_event_cg_path = ""
+					_event_background_id = ""
 				var location := str(page_locations[clampi(source, 0, page_locations.size() - 1)])
 				returns_home = location == CURRENT_HOUSING_ID
 				background_id = _resolve_story_background_id(location)
@@ -8595,6 +8607,11 @@ func _apply_m23_parents_surface() -> void:
 		BGMPlayer.set_ambience("apartment", false)
 
 func _maybe_reveal_event_cg(paragraph_index: int, animate := true) -> void:
+	# Don't start the store's soundscape in the player's room.
+	if _current.get("id") == preload("res://systems/DaeunStore.gd").OPENING and not _pending_after_result and _event_cg_id.is_empty() \
+			and paragraph_index >= _event_cg_reveal_paragraph:
+		_event_cg_id = _current.cg
+		_event_cg_path = ImageRegistry.get_cg(_event_cg_id)
 	if _current_uses_cg or _event_cg_path.is_empty():
 		return
 	if _event_cg_reveal_paragraph <= 0 or paragraph_index < _event_cg_reveal_paragraph:
@@ -9122,6 +9139,13 @@ func _sync_departure_speaker() -> void:
 func _sync_dialogue_band_speaker() -> bool:
 	if not is_instance_valid(_story_handset):
 		return false
+	if _current.has("store_lines") and str(_current.get("id", "")).begins_with("ep4_"):
+		_story_handset.hide()
+		_name_tag.text = preload("res://systems/DaeunStore.gd").caption(_current,
+			_pending_result_choice_index if _pending_after_result else -1, _story_source_paragraph_index(_para_index))
+		_name_panel.visible = not _showing_choices
+		_communication_badge.hide()
+		return true
 	_story_handset.hide()
 	# During the portrait cut the choice is committed, but the prose pages
 	# still belong to the prompt. A restored choice can point at its last thought.

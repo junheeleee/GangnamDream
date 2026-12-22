@@ -981,6 +981,16 @@ static func read_through(event_id: String, last_week: int) -> bool:
 
 
 static func live_follow_up_id(event_id: String) -> String:
+	# A repeat player can walk past the window. Only entering the shop
+	# starts the week. Keep a queued or already completed pre-update cut.
+	if event_id == "arc_daeun_01_meet" and is_full_run() and GameState.flags.get("daeun_entered_shop", false):
+		var store_chain: Dictionary = _session_state().get("chain", {})
+		if event_id in store_chain.get("pending_event_ids", []):
+			return event_id
+		for entry in store_chain.get("closed_results", []):
+			if entry.get("event_id") == event_id:
+				return event_id
+		return "ep4_tuna"
 	if event_id == "arc_final_week" and is_full_run():
 		const FINALE := preload("res://systems/Chapter5FinaleRoute.gd")
 		# The calendar advances to 241 before the terminal chain is sealed.

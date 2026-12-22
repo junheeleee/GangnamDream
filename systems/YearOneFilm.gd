@@ -33,7 +33,7 @@ const FIRST_MEETINGS := {
 	"hyunsu": ["arc_intro_04_hyunsu"],
 	"mentor": ["racetrack_mentor_meet"],
 	"sangchul": ["arc_sangchul_01_meet", "arc_sangchul_ng_meet", "sangchul_meet"],
-	"daeun": [DAEUN_FIRST, DAEUN_RETURN],
+	"daeun": [DAEUN_FIRST, DAEUN_RETURN, "ep4_tuna"],
 }
 
 const LABELS := {
@@ -103,15 +103,15 @@ static func first_track_outing() -> bool:
 	if week < 28 or week > 44 or week % 4 != 0 or GameState.turn != week + 1 or not FLOW.is_full_run():
 		return false
 	# The solo trip also belongs to repeat players who walked past the shop.
-	var returned_to_shop := read(DAEUN) or read(DAEUN_RETURN)
+	var returned_to_shop := read(DAEUN) or read(DAEUN_RETURN) or read("ep4_clock")
 	return returned_to_shop and not read("racetrack_mentor_meet") and not GameState.flags.get("racetrack_mentor_done", false)
 
 
 static func shop_regular_can_meet_mentor(week: int) -> bool:
-	if week not in [28, 32, 33, 34, 41, 42] or not read("arc_daeun_01_meet"):
+	if week not in [28, 32, 33, 34, 41, 42] or not (read(DAEUN_FIRST) or read("ep4_tuna")):
 		return false
 	for row in GameState.event_log:
-		if int(row.get("turn", 0)) >= week - 1 and row.get("event_id") in ["arc_jaehyuk_01_reunion", "arc_jiyeon_01_crash", "arc_daeun_01_meet", "arc_sangchul_01_meet"]:
+		if int(row.get("turn", 0)) >= week - 1 and row.get("event_id") in ["arc_jaehyuk_01_reunion", "arc_jiyeon_01_crash", "arc_daeun_01_meet", "ep4_tuna", "arc_sangchul_01_meet"]:
 			return false
 	return true
 
@@ -269,12 +269,19 @@ static func outing_for(id: String, free_evening: bool, after_result: bool) -> St
 	var visit := shop_visit()
 	if not visit.is_empty() and not (visit.has("page") and int(visit.get("week", 0)) == GameState.turn):
 		return ""
-	var met := choice_receipt("arc_daeun_01_meet")
+	var met := choice_receipt(DAEUN_FIRST)
+	# He stays away until autumn. Even after a failed apology, don't let a
+	# generic shop greeting invent an exchange of names.
+	if GameState.flags.get("ep4_customer", false):
+		met = choice_receipt("ep4_bus")
 	if not met.is_empty() and GameState.turn > int(met.get("turn", GameState.turn)):
 		return "store"
 	return ""
 
 static func with_store_greeting(id: String, source: String) -> String:
+	if id == "arc_daeun_03_fork" and GameState.flags.get("ep4_coin", false):
+		var memory: String = "store_lunch" if GameState.flags.get("ep4_lunch", false) else "store_fee"
+		return source + "\n\n" + line(memory)
 	if id not in [DAEUN, DAEUN_REGULAR]:
 		return source
 	if id == DAEUN_REGULAR:
@@ -312,7 +319,7 @@ static func knows_name_at_store() -> bool:
 
 
 static func has_first_name() -> bool:
-	return GameState.flags.get("daeun_first_kind", false) or shop_visit().get("exchanged_names", false) or read(DAEUN)
+	return GameState.flags.get("daeun_first_kind", false) or GameState.flags.get("ep4_repaired", false) or shop_visit().get("exchanged_names", false) or read(DAEUN)
 
 static func with_investment_advice(id: String, choice: int, source: String) -> String:
 	if id == "arc_paycheck_reality" and choice == 1:

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 421,
-    "exposed_count": 577,
+    "root_count": 424,
+    "exposed_count": 586,
     "resume_only": [
       "hyunsu_result_pass"
     ],
-    "root_ids_sha256": "71d80d7dd98e3f2b57d7cb71c8275f710d8081d99f8c8b9b330c66b205a6abf7",
-    "exposed_ids_sha256": "f665e2a5576e379aa6f248294b0aa3138e4d7b803b07c56236bf2e5d71a56ae0"
+    "root_ids_sha256": "fdda6b1998f265d5882e0a635b6d3df5044dc783dcdd5dc6aa57a014f4a52d2c",
+    "exposed_ids_sha256": "aa7c4c2e375a773551fa2f427b9b2d9f4857af1f59d7647926d443df246759b3"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -2246,6 +2246,44 @@
     "egg_quiet_rich": [
       "housing",
       "location"
+    ],
+    "ep4_bill": [
+      "location",
+      "relationship"
+    ],
+    "ep4_bus": [
+      "location",
+      "relationship"
+    ],
+    "ep4_clock": [
+      "location",
+      "relationship"
+    ],
+    "ep4_envelope": [
+      "location",
+      "relationship"
+    ],
+    "ep4_goal": [
+      "father_life",
+      "location",
+      "relationship"
+    ],
+    "ep4_receipt": [
+      "location",
+      "relationship"
+    ],
+    "ep4_silence": [
+      "location",
+      "relationship"
+    ],
+    "ep4_tuna": [
+      "housing",
+      "location",
+      "relationship"
+    ],
+    "ep4_witness": [
+      "location",
+      "relationship"
     ],
     "father_hospital_results": [
       "father_life",

@@ -4257,6 +4257,9 @@ def translation_errors(leaf: Leaf, locale: str, text: Any) -> list[str]:
             errors.extend(dice_errors)
         if coffee_numbers is not None:
             source_numbers, target_numbers, _coffee_errors = coffee_numbers
+        if leaf.source_path == "content/events/daeun_store.json" and leaf.id.startswith("events:ep4_"):
+            from daeun_ep4.quantities import japanese
+            source_numbers, target_numbers = japanese(placeholder_source, placeholder_target)
         if sorted(numeric.findall(source_numbers)) != sorted(numeric.findall(target_numbers)):
             errors.append("explicit numeric value/sign mismatch")
         if career_specialization is not None and numeric.findall(source_numbers) != numeric.findall(target_numbers):

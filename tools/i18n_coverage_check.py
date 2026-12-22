@@ -28,6 +28,7 @@ VARIANTS = (
     "description_long_gosiwon",
 )
 TEXT_EVENT_KEYS = {
+    "store_lines",
     "id",
     "description_cycle",
     "title",
@@ -160,6 +161,7 @@ def validate_event(
             if isinstance(base.get(field), str) and not isinstance(overlay.get(field), str):
                 errors.append(f"{lang}:{event_id}: missing {field}")
     for field in (
+        "store_lines",
         "description_if_known",
         "description_memory_if_known",
         "description_if_moral",

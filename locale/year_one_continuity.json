@@ -1,4 +1,18 @@
 {
+  "store_lunch": {
+    "ko": "다은이 마트 이름에 밑줄을 그었다. “그때 점심에 점심 먹고 싶다고 했잖아요. 여기 가면 그건 되겠네요.”",
+    "en": "Daeun underlined the name of the grocery store. “Remember how I wanted to eat lunch at lunchtime? I could do that there.”",
+    "ja": "ダウンはスーパーの名前に線を引いた。「お昼にお昼ごはんを食べたいって言ったでしょ。あっちならできそうです」",
+    "zh-CN": "多恩在超市名字下面画了条线。“还记得我说想在中午吃午饭吗？去那儿就能吃上了。”",
+    "zh-TW": "多恩在超市名字下面畫了條線。「還記得我說想在中午吃午飯嗎？去那裡就能吃上了。」"
+  },
+  "store_fee": {
+    "ko": "“그럼 상담료부터 드려야겠네요.” {name}이 주머니를 뒤졌다. 다은이 고개를 저었다. “오백 원이요? 다음에 달랬잖아요.”",
+    "en": "“I’d better pay for that consultation.” {name} felt in his pocket. Daeun shook her head. “The 500 won? I said next time.”",
+    "ja": "「じゃあ、先に相談料を払わないと」{name}がポケットを探ると、ダウンは首を振った。「五百ウォンですか？ 今度って言ったでしょ」",
+    "zh-CN": "“那我得先付咨询费了。”{name}摸了摸口袋。多恩摇摇头。“那500韩元？说好了下次再给的。”",
+    "zh-TW": "「那我得先付諮詢費了。」{name}摸了摸口袋。多恩搖搖頭。「那500韓元？說好了下次再給的。」"
+  },
   "introduce": {
     "ko": "“늦었지만 저 {name}이에요.” 장바구니를 고쳐 든 직원이 웃었다. “김다은이에요.”",
     "en": "“I never introduced myself. I’m {name}.” The clerk shifted her shopping bag. “Kim Daeun.”",
@@ -1090,5 +1104,47 @@
     "ja": "「僕は棚に戻したんです。おいしいですか」",
     "zh-CN": "“我那天又放回去了。好吃吗？”",
     "zh-TW": "「我那天又放回去了。好吃嗎？」"
+  },
+  "store_recall_title": {
+    "ko": "지폐 끝번호",
+    "en": "The Last Two Digits",
+    "ja": "お札の下二桁",
+    "zh-CN": "钞票的尾号",
+    "zh-TW": "鈔票的末兩碼"
+  },
+  "store_recall": {
+    "ko": "다은이 참치 삼각김밥을 채우다 말고 물었다.\n“그때 만 원짜리요. 끝번호가 37이었죠?”\n“다은 씨가 그걸 아직도 기억해요?”\n\n다은이 냉장고에 붙은 빨간 딱지를 톡 두드렸다.\n“이렇게 크게 써 놓은 1+1은 못 보시면서 그 작은 숫자는 어떻게 보셨나 해서요.”",
+    "en": "Daeun paused as she restocked the tuna gimbap.\n“That 10,000 won bill. The serial number ended in 37, right?”\n“You still remember that?”\n\nShe tapped the red sticker on the fridge.\n“I keep wondering how you spotted those tiny numbers when you missed a two-for-one sign this big.”",
+    "ja": "ダウンがおにぎりの棚にツナを並べる手を止めた。\n「あの時の一万ウォン札、下二桁は37でしたよね？」\n「まだ覚えてるんですか？」\n\nダウンが冷蔵ケースの赤いシールを指でつついた。\n「こんなに大きく書いてある『もう一個無料』は見落としたのに、あんな小さな数字はよく見えたなって」",
+    "zh-CN": "多恩正往货架上摆金枪鱼饭团，忽然停了下来。\n“那张一万韩元的钞票，尾号是37，对吧？”\n“你还记得啊？”\n\n多恩伸手点了点冷柜上的红标签。\n“我就一直好奇，这么大的‘买一送一’你都没看见，那么小的数字倒是看清了。”",
+    "zh-TW": "多恩正往架上擺鮪魚飯糰，忽然停了下來。\n「那張一萬韓元的鈔票，末兩碼是37，對吧？」\n「妳還記得啊？」\n\n多恩伸手點了點冷藏櫃上的紅標籤。\n「我一直很好奇，『買一送一』寫這麼大你都沒看到，那麼小的數字倒是看得一清二楚。」"
+  },
+  "store_recall_answer": {
+    "ko": "“그날은 가격표만 보고 있었거든요.”",
+    "en": "“All I was looking at that day was the price.”",
+    "ja": "「あの日は値段しか見てなかったんです」",
+    "zh-CN": "“那天我光顾着看价钱了。”",
+    "zh-TW": "「那天我只顧著看價錢了。」"
+  },
+  "store_recall_result": {
+    "ko": "“지금은요?”\n\n{name}이 진열대 맨 앞에서 참치 두 개를 꺼냈다. 다은이 하나를 도로 넣고 뒤쪽에서 전주비빔을 꺼내 줬다.\n“오늘은 이거 남았어요.”",
+    "en": "“And today?”\n\n{name} picked up two tuna gimbap from the front row. Daeun put one back and reached behind the others for a Jeonju bibimbap one.\n“We’ve still got these today.”",
+    "ja": "「今日は？」\n\n{name}が手前のツナを二つ取った。ダウンは一つを棚に戻し、奥から全州ビビンバのおにぎりを取って渡した。\n「今日はこっちも残ってますよ」",
+    "zh-CN": "“那今天呢？”\n\n{name}从最前排拿了两个金枪鱼饭团。多恩把其中一个放了回去，从后面拿出一个全州拌饭口味的递给他。\n“今天这个还有呢。”",
+    "zh-TW": "「那今天呢？」\n\n{name}從最前排拿了兩個鮪魚飯糰。多恩把其中一個放回去，從後排拿了一個全州拌飯口味的遞給他。\n「今天還有這個喔。」"
+  },
+  "store_recall_other": {
+    "ko": "“그때 참치부터 먹어 봤는데, 맛있던데요.”",
+    "en": "“I tried the tuna one first. You were right, it was good.”",
+    "ja": "「ツナから食べてみたら、おいしかったですよ」",
+    "zh-CN": "“我先吃了金枪鱼的，真挺好吃的。”",
+    "zh-TW": "「我先吃了鮪魚的，真的很好吃。」"
+  },
+  "store_recall_other_result": {
+    "ko": "“그렇죠?”\n다은이 계산대 밑에서 참치 삼각김밥을 하나 꺼내 흔들었다.\n“저도 오늘 이거예요.”",
+    "en": "“Right?”\nDaeun pulled a tuna gimbap out from under the counter and held it up.\n“That’s what I’m having today too.”",
+    "ja": "「でしょ？」\nダウンがレジの下からツナのおにぎりを一つ取り出して振ってみせた。\n「私も今日はこれです」",
+    "zh-CN": "“是吧？”\n多恩从收银台下拿出一个金枪鱼饭团，晃了晃。\n“我今天也吃这个。”",
+    "zh-TW": "「對吧？」\n多恩從收銀台下拿出一個鮪魚飯糰，晃了晃。\n「我今天也吃這個。」"
   }
 }

@@ -40,6 +40,7 @@ func _ready() -> void:
 	_check_jiyeon_promises()
 	_check_jiyeon_disclosure()
 	_check_first_year_reunion()
+	_check_store()
 	_check_first_year_choices()
 	_check_first_line()
 	_check_race_return()
@@ -256,7 +257,7 @@ func _check_first_meetings() -> void:
 	flags.looked_up_sinchon_room = false
 	flags.mindset_founder = true
 	_expect(SCHEDULE.pick("broker_meeting", 15, flags), "", "agency waits")
-	_expect(SCHEDULE.pick("corner_store", 15, flags), FILM.DAEUN_FIRST, "shop first")
+	_expect(SCHEDULE.pick("corner_store", 15, flags), "ep4_tuna", "shop first")
 	flags.arc_sangchul_met_seen = true
 	GameState.event_log = [{"event_id": "arc_sangchul_ng_meet", "turn": 16}]
 	_expect(SCHEDULE.pick("investment_guidance", 17, flags), "", "too soon after meeting")
@@ -268,7 +269,7 @@ func _check_first_meetings() -> void:
 	flags.arc_invest_guidance_seen = true
 	_expect(SCHEDULE.pick("investment_guidance", 19, flags), "", "already discussed")
 	_expect(SCHEDULE.pick("corner_store", 20, flags), "", "recent meeting")
-	_expect(SCHEDULE.pick("corner_store", 21, flags), FILM.DAEUN_FIRST, "space between introductions")
+	_expect(SCHEDULE.pick("corner_store", 21, flags), "ep4_tuna", "space between introductions")
 
 	flags.arc_daeun_met = true
 	GameState.cast.daeun = {"affinity": 8}
@@ -904,6 +905,38 @@ func _check_jiyeon_disclosure() -> void:
 	_expect(SCHEDULE.pick(SLOT, 240, flags), AFTER, "no repeated disclosure")
 	flags.arc_jiyeon_epilogue_seen = true
 	_expect(SCHEDULE.pick(SLOT, 240, flags), "", "no repeated message")
+
+
+func _check_store() -> void:
+	const SHOP := preload("res://systems/DaeunStore.gd")
+	const SLOT := "first_year_reunion"
+	var previous_flags: Dictionary = GameState.flags
+	var flags := {"ep4_wait": true, "ep4_customer": true, "arc_daeun_met": true}
+	var reads := {}
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}
+	GameState.flags = flags
+	_expect(SCHEDULE.pick(SLOT, 36, flags), "", "no visit based on flags alone")
+	reads["17"] = [{"event_id": "ep4_silence"}]
+	for week in [35, 36, 40, 41]:
+		var expected := "ep4_envelope" if week in [36, 40] else ""
+		_expect(SCHEDULE.pick(SLOT, week, flags), expected, "autumn window %s" % week)
+	reads["36"] = [{"event_id": "ep4_envelope"}]
+	_expect(SCHEDULE.pick(SLOT, 37, flags), "", "never return the envelope twice")
+	reads.clear()
+	reads["17"] = [{"event_id": "ep4_bus"}]
+	flags.erase("ep4_wait")
+	_expect(SCHEDULE.pick(SLOT, 21, flags), "", "no dinner memory on a walk")
+	flags.daeun_supportive = true
+	_expect(SCHEDULE.pick(SLOT, 20, flags), "", "dinner memory too soon")
+	_expect(SCHEDULE.pick(SLOT, 21, flags), "callback_daeun_supportive_warmth", "dinner memory")
+	var article: Dictionary = DataRegistry.find_event(SHOP.MEMORY)
+	for flag in ["ep4_spoke", "ep4_water"]:
+		var recall := SHOP.remember(article, {flag: true})
+		if not "37" in recall.description or recall.choices[0].effects != article.choices[0].effects:
+			errors.append("witness recall or reward missing for " + flag)
+	if "37" in article.description or SHOP.remember(article, {"daeun_first_kind": true}) != article:
+		errors.append("old save acquired the incident report")
+	GameState.flags = previous_flags
 
 
 func _check_first_year_reunion() -> void:

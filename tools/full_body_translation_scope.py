@@ -93,7 +93,7 @@ EVENT_TEXT_FIELDS = (
     "description_long_gosiwon",
 )
 EVENT_DICT_FIELDS = (
-    "description_if_known",
+    "description_if_known", "store_lines",
     "description_memory_if_known",
     "description_if_moral",
 )
