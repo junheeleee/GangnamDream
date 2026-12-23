@@ -9651,7 +9651,6 @@ _STORY_QUANTITIES = {
     "arc_y2_worn_face": ("한 번 돌아봤", "看了一眼"),
     "arc_y3_father_avoidance_document": ("둘 다", "两样", "兩樣"),
     "arc_y3_ledger_grind": ("세 번", "三声", "三聲"),
-    "cafe_cb_stole_00": ("전화 한 통", "一个电话", "一個電話"),
     "callback_daeun_year3_stable_echo": ("하루", "一天"),
     "callback_gangnam_reason_father_echo": ("한번 해 봤다", "一句"),
     "callback_jiyeon_real_talk_echo": ("각자 어떻게", "两个人", "兩個人"),
@@ -9664,6 +9663,14 @@ _STORY_QUANTITIES = {
 }
 
 
+def _cafe_single_call(key: str, source: str) -> bool:
+    # The earlier version of this scene has its own phone/brand checks.
+    return (key == "events:cafe_cb_stole_00:/description"
+            and source.count("010-XXXX") == 1
+            and any("김 부장" in line and "010-XXXX" in line for line in source.splitlines())
+            and "전화 한 통이면 알 수 있었다" in source)
+
+
 def _story_quantities(lang: str, key: str, source: str, target: str):
     if not key.startswith("events:") or key.count(":") < 2:
         return None
@@ -9672,6 +9679,8 @@ def _story_quantities(lang: str, key: str, source: str, target: str):
     pairs = []
     if event in _STORY_QUANTITIES:
         pairs.append(_STORY_QUANTITIES[event])
+    if _cafe_single_call(key, source):
+        pairs.append(("전화 한 통", "一个电话", "一個電話"))
     if event in ("arc_jiyeon_truth_moment", "arc_jiyeon_truth_warned"):
         pairs.append(("세 가지", "三个原因", "三個原因"))
     if event in ("race_number_three", "race_number_three_result", "race_early_lesson"):
@@ -9829,8 +9838,14 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     if not errors and key in _REVIEWED_SLOTS and numeric_context != _QUANTITY_CONTEXTS[key]:
         errors.append("source quantity changed or missing in reviewed scene")
     english_target = target
-    if key == "events:cafe_cb_stole_00:/description" and "010-XXXX" in source:
-        english_target = re.sub(r"(?<!\d)010-XXXX(?![A-Za-z0-9])", "010", target, count=1)
+    if _cafe_single_call(key, source):
+        contact = "金部長" if lang == "zh-TW" else "金部长"
+        if target.count("010-XXXX") != 1 or not any(
+                contact in line and re.search(r"(?<![A-Za-z0-9])010-XXXX(?![A-Za-z0-9])", line)
+                for line in target.splitlines()):
+            errors.append("cafe masked phone number missing, repeated or misplaced")
+        else:
+            english_target = target.replace("010-XXXX", "010", 1)
     errors.extend(_untranslated_english_errors(source, english_target, catalog=catalog_context))
     return list(dict.fromkeys(errors))
 

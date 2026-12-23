@@ -46,6 +46,15 @@ class ExchangeTests(unittest.TestCase):
         self.assertTrue(errors("race_number_three", "오늘은 3번 말이에요.", "今天是13号马。"))
         self.assertTrue(errors("cafe_cb_stole_00", "010-XXXX. 전화 한 통이면 된다.",
                                "010-XXXX。打一个电话。 Extra"))
+        phone = "김 부장. 010-XXXX.\n전화 한 통이면 알 수 있었다."
+        for lang, text, once, twice in (
+                ("zh-CN", "金部长。010-XXXX。\n打一个电话就知道了。", "一个", "两个"),
+                ("zh-TW", "金部長。010-XXXX。\n打一個電話就知道了。", "一個", "兩個")):
+            with self.subTest(phone=lang):
+                self.assertEqual(errors("cafe_cb_stole_00", phone, text, lang), [])
+                for changed in (text.replace(once, twice), text.replace("-XXXX", ""),
+                                text + "010-XXXX。", text + " Extra"):
+                    self.assertTrue(errors("cafe_cb_stole_00", phone, changed, lang), changed)
 
     def test_chinese_names_follow_source(self):
         # Independent expected spellings exercise the batch gate as well as
