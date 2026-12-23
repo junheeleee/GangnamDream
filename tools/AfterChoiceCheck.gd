@@ -1551,15 +1551,20 @@ func _late() -> void:
 		GameState.turn=w
 		_expect(L.scene(w,{}).is_empty(), "invented history %s" % w)
 	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	var crossing: Dictionary = DataRegistry.find_event(L.CROSSING)
+	var opening: String = crossing.description
+	var signal_paragraph := opening.substr(opening.rfind("\n\n"))
 	for i in 3:
 		_expect(YEAR.result(L.NIGHT,i,"old")==L.line("nightAnswer"+str(i)),"night answer")
-		_expect(YEAR.result(L.CROSSING,i,"old")==L.line("crossAnswer"+str(i)),"crossing answer")
+		var reply: String = crossing.choices[i].result_text
+		_expect(YEAR.result(L.CROSSING,i,reply)==(L.line("crossAnswer0") if i==0 else reply),"crossing answer")
 	_expect(YEAR.result(L.CROSSING,-1,"old")=="old","unknown answer")
 	var suffix := "\n\n[color=#9aa4b2]memory[/color]"
 	_expect(L.opening(L.NIGHT,"original",{})=="original","old save invented a Saturday")
-	_expect(L.opening(L.CROSSING,"original"+suffix,{}).ends_with(L.line("crossEnd")+suffix),"lost memory")
-	for prose in DataRegistry.find_event(L.CROSSING).get("description_if_known",{}).values():
-		_expect(L.opening(L.CROSSING,prose+suffix,{})==prose+suffix,"lost crossing variant")
+	_expect("27" in signal_paragraph and L.opening(L.CROSSING,opening+suffix,{})==opening+suffix,"lost memory")
+	_expect(L.opening(L.CROSSING,"old"+suffix,{})=="old"+suffix,"replaced an unknown opening")
+	for prose in crossing.get("description_if_known",{}).values():
+		_expect(L.opening(L.CROSSING,prose+suffix,{})==prose+signal_paragraph+suffix,"lost crossing variant")
 	for b in L.BRANCHES[171]:
 		for a in 2:
 			_expect(L.WORDS.data.has(b+"Night"+str(a)),"lost night " + b)
@@ -1601,10 +1606,11 @@ func _late() -> void:
 			_late_pick(213,"voice" if first==0 else "quiet",choice)
 			GameState.turn=222
 			var prefix := "crossVoice" if first==0 else "crossQuiet"
-			_expect(L.line(prefix+str(choice)) in L.opening(L.CROSSING,"old",GameState.flags[AFTER.BOOK]),"wrong father memory")
+			var expected := opening.left(opening.rfind("\n\n"))+"\n\n"+L.line(prefix+str(choice))+signal_paragraph+suffix
+			_expect(L.opening(L.CROSSING,opening+suffix,GameState.flags[AFTER.BOOK])==expected,"wrong father memory")
 			var bad: Dictionary=GameState.flags[AFTER.BOOK].duplicate(true)
 			bad.late_voice.branch="office"
-			_expect(L.line("crossOld") in L.opening(L.CROSSING,"old",bad),"corrupt branch")
+			_expect(L.opening(L.CROSSING,opening+suffix,bad)==opening+suffix,"corrupt branch")
 	for index in 2:
 		GameState.start_new_game()
 		GameState.event_log.append(_applied("arc_jaehyuk_04a_ghost",116,1))

@@ -330,7 +330,6 @@ static func _last_evening(id: String, body: String, variants: Dictionary, birthd
 
 
 # Keep the authored variants for earlier flags and the appended memory.
-# Only the default crossing used to imply every player executed a contract.
 static func opening(id: String, original: String, book: Dictionary) -> String:
 	var split := original.find("\n\n[color=")
 	var memory := original.substr(split) if split >= 0 else ""
@@ -352,9 +351,16 @@ static func opening(id: String, original: String, book: Dictionary) -> String:
 				and (voice.branch=="quiet")==loss and (bed.branch=="loss")==loss \
 				and bed.get("call")==train_reply() and bed.get("bill")==_bill():
 			echo = line(("crossQuiet" if loss else "crossVoice")+str(int(voice.pick)))
-		if known and echo.is_empty(): return original
-		var start := body if known else line("crossStart")
-		return start+"\n\n"+(line("crossOld") if echo=="" else echo)+"\n\n"+line("crossEnd")+memory
+		# The localized last paragraph starts the pedestrian countdown.
+		# The father's memory belongs before it, the separate choice recap after it.
+		var base: String = DataRegistry.find_event(id).get("description", "")
+		var boundary := base.rfind("\n\n")
+		if boundary < 0 or (not known and body != base):
+			return original
+		var start := body if known else body.left(boundary)
+		if not echo.is_empty():
+			start += "\n\n" + echo
+		return start + base.substr(boundary) + memory
 	if id in FINAL_LETTERS:
 		var calendar := ""
 		var cash := _past(book,238)
