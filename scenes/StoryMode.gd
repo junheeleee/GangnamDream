@@ -6349,7 +6349,6 @@ func _resolved_story_description(event: Dictionary) -> String:
 	var event_id := str(event.get("id", ""))
 	if not _read_only_replay:
 		desc_raw = YEAR_ONE_CONTINUITY.opening_page(event_id, desc_raw)
-		desc_raw = YEAR_ONE_CONTINUITY.first_broker_conversation(event_id, desc_raw)
 		if event_id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and not YEAR_ONE_CONTINUITY.has_first_name():
 			var paragraphs := desc_raw.split("\n\n")
 			paragraphs[1] = YEAR_ONE_CONTINUITY.line("errand_intro")
@@ -6421,6 +6420,9 @@ func _resolved_story_description(event: Dictionary) -> String:
 		desc_raw = str(event["description_long_gosiwon"])
 	elif not reading.is_empty():
 		desc_raw = str(event["description_" + reading])
+	# Personalize the selected reading, including a player who has already traded.
+	if not _read_only_replay:
+		desc_raw = YEAR_ONE_CONTINUITY.first_broker_conversation(event_id, desc_raw)
 	if event_id == YEAR_THREE.DAEUN_EVENING and _daeun_evening_investment and not _read_only_replay:
 		desc_raw = YEAR_THREE.evening_investment_line(desc_raw)
 	if event_id in YEAR_THREE.FOOD_MEMORIES:
