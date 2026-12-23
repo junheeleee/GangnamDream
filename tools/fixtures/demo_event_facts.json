@@ -237,22 +237,23 @@
     }
   },
   "cafe_bluff_01": {
-    "behavior_sha256": "3ff6dc4a6b3e921bb2a7ec61ce89844e6d2bec909027861072910a7866acfafa",
+    "behavior_sha256": "736740ce5e2e9d1affceec746f57584aaebeb033d10eb32526f81c8afa60b20c",
     "quantities": {
-      "description": ["5억", "3억", "5천", "1억"],
-      "choices::[0]::result_text": ["2억"]
+      "description": ["5억", "3억", "5천", "1억"]
     },
     "required": {
       "description": ["매매|매입", "전세", "대출"],
       "choices::[0]::text": ["숫자|우기|우긴|아는 척|둘러"],
-      "choices::[1]::text": ["모릅|모른|몰라|죄송|인정"]
+      "choices::[1]::text": ["모릅|모른|몰라|죄송|인정"],
+      "choices::[0]::result_text": ["표정|기다렸|기다리"],
+      "choices::[1]::result_text": ["고개|대꾸|대답이 없"]
     }
   },
   "cafe_bluff_caught": {
-    "behavior_sha256": "524fe04bc1c279e8e1950c1ef6b1d4dafc0cab99aba52b4c297755d13a1e2e17",
+    "behavior_sha256": "49679c99accc5de2511e69194fbde4caecb653f489a82292d9a4edcc9a91ee5e",
     "quantities": {
       "description": ["2억", "5억", "3억", "5천", "1억", "5천"],
-      "choices::[0]::result_text": ["5억"]
+      "choices::[0]::result_text": ["5억", "50000000원"]
     }
   },
   "cafe_bluff_recover": {
@@ -262,7 +263,7 @@
     "behavior_sha256": "d4959f4b8d42db30c4db0d8087a64db37a6686bbe040817fe6a4308ebfc11c8c"
   },
   "cafe_humble": {
-    "behavior_sha256": "82318db0ab51f3473bc5962382a6232e00d25d80f660728dd4360af053a0675a",
+    "behavior_sha256": "9687c0f1e33ccb05cdd4ca607e77ebc35529a322b750f593f5fbc43ede96ae4f",
     "quantities": {
       "description": ["50000000원", "10분"],
       "choices::[0]::result_text": ["10분", "30분"]
@@ -272,13 +273,15 @@
     }
   },
   "cafe_listen_01": {
-    "behavior_sha256": "1b243dbdc6ad345deca39f2755dd3c5251f2085dc1245a401fa7a71d46e84161",
+    "behavior_sha256": "c508c794b052f605b01a2b8a6657ee63a81219de7238b70f325a3696647795eb",
     "required": {
       "description": ["폴더|서류철", "분양"],
       "choices::[0]::text": ["폴더|서류|펼쳐"],
       "choices::[1]::text": ["말을|묻|물어|대화"],
       "choices::[2]::text": ["커피|모른|못 본"],
-      "choices::[0]::result_text": ["분양|평형|연락처|도장"]
+      "choices::[0]::result_text": ["분양|평형|연락처|도장"],
+      "choices::[1]::result_text": ["기다리|기다렸|연습|말을 걸"],
+      "choices::[2]::result_text": ["손대지|커피|모른 척"]
     }
   },
   "cafe_mind_01": {
@@ -293,18 +296,18 @@
     }
   },
   "cafe_peek_01": {
-    "behavior_sha256": "72beca5ca542455780a468fdb3e07bfcd799dc79e3d09e106214052a4e7ee01c",
+    "behavior_sha256": "697063641f0bd6f844748b5e7c751bb2a87369ca03d349c348ef929ce3d3008e",
     "quantities": {
       "description": ["010"]
     },
     "required": {
       "description": ["김 부장|김부장", "폴더|서류철", "분양"],
       "choices::[0]::text": ["죄송|사과|미안"],
-      "choices::[1]::text": ["모른|시선|외면"]
+      "choices::[1]::text": ["자리를 잘못|자리인 줄|잘못 앉"]
     }
   },
   "cafe_talk_01": {
-    "behavior_sha256": "5c1bc3d8f8839076199b273457b1bbc4b08ec249a4f377888d6008e7fe7068d4",
+    "behavior_sha256": "44ced884a188d5b5e80d2788184647c25fd327be538f0185db12df7b70c70af0",
     "required": {
       "description": ["아메리카노|커피"],
       "choices::[0]::text": ["무직|직장이 없|일자리|취업|백수"],

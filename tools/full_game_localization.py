@@ -3789,6 +3789,27 @@ def translation_errors(leaf: Leaf, locale: str, text: Any) -> list[str]:
         if leaf.id in _JA_SCENE_FACTS:
             source_numbers, target_numbers = _ja_scene_fact_numbers(
                 leaf.id, source_numbers, target_numbers, errors)
+        # In this negotiation the spoken 억/천 quotes omit 원/만원. Expand
+        # only those quotes before checking ordered values and currency.
+        quoted_cafe_amount = (
+            (leaf.id == "events:cafe_bluff_01:/description" and "그럼 매매가" in leaf.source
+             and "실투자금이 얼마" in leaf.source)
+            or (leaf.id == "events:cafe_bluff_caught:/description" and "사기 치려면" in leaf.source
+                and "빼고 대출" in leaf.source)
+            or (leaf.id == "events:cafe_cb_stole_smart:/description" and "깎았다" in leaf.source
+                and "고개를 끄덕" in leaf.source)
+        )
+        if quoted_cafe_amount and cafe_encounter is None:
+            def cafe_won(match):
+                eok, remainder, thousands = match.groups()
+                won = int(eok or 0) * 100_000_000 + int(remainder or thousands or 0) * 10_000_000
+                return f"{won}원"
+
+            source_numbers = re.sub(
+                r"(?<![\d.,])(?:(\d+)억(?:\s*(\d+)천)?|(\d+)천)(?![만원])", cafe_won, source_numbers)
+            # The mixed-unit matcher below handles 3億5,000万 but not a bare 億.
+            target_numbers = re.sub(
+                r"(?<![\d.,])(\d+)億(?=ウォン)", lambda m: str(int(m[1]) * 100_000_000), target_numbers)
         # Mixed Korean thousand/hundred-man, grouped/plain thousands and the observed
         # native 오천 amount are each one won amount, independent of grouping.
         # Match its value/currency, then normalize those exact spans so Japanese

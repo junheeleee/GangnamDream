@@ -17,64 +17,64 @@
   {
     "id": "cafe_cb_stole_call",
     "title": "The Call",
-    "description": "Three rings. \"Hello.\"\nManager Kim doesn't remember {name}. {name} improvises.\n\"From the café that day... I was referred about the entry pass.\"\n\nA brief silence. Then the voice softens.\n\"Ah, right. One slot still left. But the premium went up.\n70 million won now. You need to decide today or tomorrow. So — you in?\"",
+    "description": "\"Hello?\"\nManager Kim didn't know who {name} was. {name} made something up.\n\"I heard about the occupancy right at that café a while ago.\"\n\nManager Kim paused, then his voice softened.\n\"Ah, that one. There's still one left. But the premium's gone up.\nIt's 70 million won now. You'll have to decide by tomorrow. So, are you in?\"",
     "choices": [
       {
-        "text": "Check first — verify the registry and market rate.",
-        "result_text": "{name} called two licensed brokers and cross-checked the figures."
+        "text": "Say he'll check the registry and the going price first.",
+        "result_text": "After hanging up, {name} called two real estate offices and asked about the going price."
       },
       {
-        "text": "Trust the gut. Go all in. Everything.",
-        "result_text": "{name} hit transfer mid-call. Sometimes a gut feeling is the only evidence he gets."
+        "text": "Decide to put in all his money without checking further.",
+        "result_text": "{name} said yes before he could think. Manager Kim read out an account number at once."
       },
       {
-        "text": "...Actually, no. Hang up.",
-        "result_text": "{name} quietly ended the call.\nToo fast. \"Today or tomorrow\" kept nagging.\nHard sells always have a reason. Instinct said so.\nMight have missed an opportunity. Might have dodged a trap. No way to know."
+        "text": "Say no and hang up.",
+        "result_text": "{name} said he'd pass and hung up.\n\"By tomorrow\" bothered him. There had to be a reason to sell in such a hurry.\nHe had no way of knowing whether he had missed a good chance or avoided a scam."
       }
     ]
   },
   {
     "id": "cafe_cb_stole_verify",
     "title": "Digging In",
-    "description": "{name} spent three days on it. Registry, real estate forums, news.\nThe truth was half real — redevelopment confirmed. That part checked out.\nBut Manager Kim wasn't a co-op member or anything. Just a broker.\nAnd 20 million won of that 70 million won was inflated foam — his \"service fee.\"\n\nA real opportunity wearing a fake price tag.",
+    "description": "{name} spent three days going through registry records, real estate forums and the news.\nIt was true that the redevelopment was confirmed.\nBut Manager Kim wasn't a member of the redevelopment association. He was a broker.\nOf the 70 million won, 20 million was what he had added for himself.\n\nThe property was real. The price had been padded.",
     "choices": [
       {
-        "text": "Strip the foam. Enter carefully.",
-        "result_text": "{name} held the registry out to Manager Kim. \"Twenty million of this is just foam.\" He looked away."
+        "text": "Try to get the 20 million won taken off.",
+        "result_text": "{name} arranged to meet Manager Kim. He printed out a copy of the registry record, too."
       },
       {
-        "text": "Too risky like this. Walk away.",
-        "result_text": "{name} pulled out. Manager Kim swore and hung up.\nLater heard — the people who went in on that entry pass\ngot caught in the broker's markup and suffered for a long time after.\nThose three days of digging saved {name}."
+        "text": "It looks risky. Drop it.",
+        "result_text": "{name} said he wouldn't buy it. Manager Kim swore and hung up.\nLater, on a real estate forum, he saw posts by people who had bought those rights.\nThey had found out too late that they'd paid 20 million won extra, and they were looking for Manager Kim."
       }
     ]
   },
   {
     "id": "cafe_cb_stole_allin",
     "title": "All In",
-    "description": "{name} checked the balance in the banking app, ready to put in everything without verification or hesitation.\nThe number stolen in that café, the desire stolen in that café —\nthey finally pulled {name} all the way here.\n\nOnly the confirm button remained. If the redevelopment is real, life changes.\nIf not — back to zero.",
+    "description": "{name} opened the banking app. He hadn't checked the registry or the going price.\nHe had come this far on nothing but a number he'd sneaked a look at in a café.\n\nAll that was left was to press Confirm. If the redevelopment was real, he would make a lot of money.\nIf not, he would be broke again.",
     "choices": [
       {
-        "text": "Accept whatever comes.",
-      "result_text": "The account balance swung wildly. {name} stared at it for a long time."
+        "text": "Press Confirm.",
+      "result_text": "The money went out. When the result came a few days later, {name} stared at his balance for a long time."
     },
     {
-      "text": "Admit there is nothing left to bet.",
-      "result_text": "The balance was already at rock bottom. {name} stopped at the confirm button and closed the trade screen."
+      "text": "Give up because there's no money to send.",
+      "result_text": "There wasn't enough in the account to send. {name} closed the app without pressing Confirm."
       }
     ]
   },
   {
     "id": "cafe_cb_stole_smart",
     "title": "Cutting the Foam",
-    "description": "{name} put the registry in front of Manager Kim.\n\"20 million won is foam. Let's do 50 million won. Otherwise I report it.\"\nManager Kim's face twisted. Then, reluctantly, a nod.\n\"...You can read a deal. Fine. 50 million won.\"\n\nOnly those who verify can negotiate. {name} had reached the threshold of getting in at the right price.",
+    "description": "{name} put the registry record in front of Manager Kim.\n\"You added 20 million for yourself, didn't you? Make it 50.\"\nManager Kim scowled, then nodded reluctantly.\n\"...You know how to read a deal. All right, 50 million.\"\n\nThree days of digging had taken 20 million won off the price.",
     "choices": [
       {
         "text": "Sign the contract.",
-      "result_text": "Risk still exists. But this time, it's a risk entered knowingly."
+      "result_text": "{name} signed the contract. He knew he could still lose money."
     },
     {
       "text": "Say there is no deposit money.",
-      "result_text": "The negotiation was over, but there was no money to sign. {name} took back the registry and left."
+      "result_text": "He had gotten the price down, but he had no deposit to pay. {name} picked up the registry record and stood."
       }
     ]
   },
@@ -96,15 +96,15 @@
   {
     "id": "cafe_cb_honest_in",
     "title": "Verified Opportunity",
-    "description": "On the appointed day, back at the cafe.\n\nWhat the man put forward was clean. No foam, no manufactured urgency.\n\"A deal I'm watching personally. Not a jackpot, but it won't crack.\nCome in within your means. Don't overextend.\"",
+    "description": "On the appointed day, back at the cafe, the man was already waiting.\n\nThe man held out some papers. He didn't say it was urgent, and he didn't say it was a jackpot.\n\"It's one I'm watching myself. It won't make you rich, and you could lose money.\nPut in only what you can afford. Don't overdo it.\"",
     "choices": [
       {
-        "text": "Enter within my means.",
-        "result_text": "Not a big bet. But a solid first step."
+        "text": "Put in only what he can afford.",
+        "result_text": "{name} decided to put in only as much as he could handle. Even so, his palms were sweating when he signed the contract."
       },
       {
-        "text": "Still too much of a stretch. Wait for the next one.",
-        "result_text": "\"Not pushing is also a skill.\" The man nodded.\n{name} let it go this time. But the relationship stayed.\nKeeping a person is longer-lasting than any single opportunity."
+        "text": "Say he'll pass this time.",
+        "result_text": "\"Knowing when not to push it is a skill, too.\" The man nodded.\nWhen they parted, he said he would call again."
       }
     ]
   },

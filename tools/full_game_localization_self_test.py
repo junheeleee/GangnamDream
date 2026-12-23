@@ -16,6 +16,38 @@ from zh_translation_audit import _legacy_fixture_names as legacy_fixture
 
 
 class ExchangeTests(unittest.TestCase):
+    def test_cafe_followups_retain_amounts_people_and_names(self):
+        # Exercise the leaf checks directly, independent of the accepted receipts.
+        cases = (
+            ("cafe_bluff_01", None, "ja", "그럼 매매가 5억, 전세 3억 5천, 대출 1억이면 실투자금이 얼마예요?",
+             "売買価格5億ウォン、チョンセ保証金3億5,000万ウォン、借入1億ウォンなら自己資金はいくらですか？",
+             "3億5,000万ウォン", ("3億ウォン", "3億5,000万円", "−3億5,000万ウォン")),
+            ("cafe_bluff_caught", None, "ja", "5억에서 전세 3억 5천 빼고 대출 1억 빼면 5천이잖아. 사기 치려면 공부부터 해.",
+             "5億ウォンからチョンセの3億5,000万ウォンを引いて、借入の1億ウォンを引いたら5,000万ウォンだろ。人をだまそうってんなら勉強しろ。",
+             "5億ウォン", ("5万ウォン", "5億円")),
+            ("cafe_cb_stole_smart", None, "ja", "5천에 해 주세요. 고개를 끄덕였다. 좋아요, 5천. 값을 깎았다.",
+             "5,000万ウォンにしてください。うなずいた。いいですよ、5,000万ウォンで。値が下がった。",
+             "5,000万ウォンで", ("500万ウォンで", "5,000円で")),
+            ("cafe_cb_stole_smart", None, "zh-CN", "5천에 해 주세요. 좋아요, 5천.",
+             "5千万韩元给我。行，5千万韩元。", "行，5千万韩元", ("行，5万韩元", "行，5千万日元")),
+            ("cafe_cb_stole_call", 0, "zh-TW", "공인중개사 두 곳에 물어봤다.",
+             "向兩家房仲業者打聽了行情。", "兩家", ("三家", "一家")),
+            ("arc_jaehyuk_mirror_decision", 0, "zh-CN", "“못 해.” {name}은 그렇게만 보냈다.",
+             "“不行。”{name}只发了这两个字。", "两个", ("三个", "二十个")),
+            ("arc_daeun_02b_dream", 0, "zh-TW", "{name}씨가 어디에 살든 {name}씨를 무시하면 안 돼요.",
+             "不管{name}住在哪裡，也不能拿這個看不起你啊。", "{name}", ("他", "{other}", "{name}{name}")),
+            ("arc_daeun_02b_dream", 1, "zh-CN", "다은은 {name}을 잠깐 더 봤다. {name}은 월세와 야간 근무 얘기를 했다.",
+             "多恩又看了他一会儿。{name}聊了房租和夜班。", "{name}", ("他", "{other}")),
+        )
+        for event, index, lang, ko, target, old, changes in cases:
+            path = ("description",) if index is None else ("choices", index, "result_text")
+            leaf = tool.Leaf("events", event, "content/events/arc_events.json", path, ko, "events")
+            with self.subTest(event=event, lang=lang):
+                self.assertEqual(tool.translation_errors(leaf, lang, target), [])
+                for change in changes:
+                    self.assertTrue(tool.translation_errors(leaf, lang, target.replace(old, change)), change)
+                self.assertTrue(tool.translation_errors(leaf, lang, target + " 83%"))
+
     def test_year_end_story_counts_and_times(self):
         cases = (
             ("arc_year3_close", "막상 1년을 지내 보니", "いざ一年過ごしてみると", "一年", "二年", "ja"),
