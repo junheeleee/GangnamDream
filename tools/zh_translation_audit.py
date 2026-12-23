@@ -9647,7 +9647,6 @@ _STORY_QUANTITIES = {
     "arc_late_game_push": ("한 번 더 긋", "一道红线", "一道紅線"),
     "arc_money_check_low": ("몇천 원", "几千韩元", "幾千韓元"),
     "arc_money_check_mid": ("0.0몇 퍼센트", "零点零几个百分点", "零點零幾個百分點"),
-    "arc_sangchul_known_reflex": ("한번", "见一面", "見一面"),
     "arc_spec_career": ("둘 다", "两样", "兩樣"),
     "arc_y2_worn_face": ("한 번 돌아봤", "看了一眼"),
     "arc_y3_father_avoidance_document": ("둘 다", "两样", "兩樣"),
@@ -9689,6 +9688,10 @@ def _story_quantities(lang: str, key: str, source: str, target: str):
                        "sangchul_tip_warning": "‘상철’"}[event], "两个字", "兩個字"))
     if event == "casino_comp_offer":
         pairs.append(("1박", "一晚"))
+    if event == "arc_sangchul_known_reflex":
+        # The quoted offer is not an agreement to meet or an accomplished visit.
+        pairs.extend([("“한번 보자”", "“见一面吧”", "「見一面吧」"),
+                      ("후배를 한번 만나 봐", "请他见一面", "請他見一面")])
     if event == "arc_ch1_theme_network_first":
         pairs.extend([("한 사람이", "一个人", "一個人"), ("한 사람씩", "每个人", "每個人")])
     if event == "arc_first_job_week_delivery":
