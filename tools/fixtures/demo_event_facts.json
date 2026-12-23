@@ -14,12 +14,11 @@
     }
   },
   "arc_father_01_call": {
-    "behavior_sha256": "84d3b7bb8b841d4b747a3e3f6f14676ec02dc057f0dff2019a3aae43c0b5fe93",
+    "behavior_sha256": "370fd4c44f11efaab4eefac5d61f794abd14ea2390bc83f846cb42ec78ed7df2",
     "quantities": {
       "description": ["6년"],
       "description_unorthodox": ["6년"],
       "description_if_known::opening_preplan_application_sent": ["6년"],
-      "choices::[0]::result_text": ["30초"],
       "choices::[2]::text": ["23초"],
       "choices::[2]::result_text": ["23초"]
     },
@@ -32,11 +31,12 @@
       "choices::[0]::text": ["아버지|아빠", "도요|드셨어|드셨|먹었|식사"],
       "choices::[1]::text": ["아버지|아빠", "잘 될|잘될|잘할"],
       "choices::[1]::result_text": ["아버지|아빠"],
-      "choices::[2]::text": ["끊|통화"]
+      "choices::[2]::text": ["끊|통화"],
+      "choices::[0]::result_text": ["묵었다|먹었다", "먼저 끊"]
     }
   },
   "arc_father_quiet_call": {
-    "behavior_sha256": "f74760f19b9452fba7d1d04b2e77d7a67779ef98a177407c08b4e60bd1e1ba34",
+    "behavior_sha256": "e3ada30788b6b87a4b11b9d02db6fe27e0c766b2c1f9faa04bda16481268e679",
     "quantities": {
       "description_memory_if_known::relationship_memory:father:father_call_ended_quickly": ["23초"]
     },
@@ -53,14 +53,14 @@
     }
   },
   "arc_intro_01_meal": {
-    "behavior_sha256": "3eee27f421099ad4da7f0bff49e21b7b45c9a63942c62be1d2e3bb80113b4528",
+    "behavior_sha256": "0fec1daa73283463fc024b1148d0eae8519fdab5b209baa41826b641dc9dbc37",
     "quantities": {
-      "description": ["3층", "2년", "40대", "6년", "6년", "6년"],
-      "description_orthodox": ["3층", "6년"],
+      "description": ["3층", "2년", "40대", "6년", "6년"],
+      "description_orthodox": ["3층", "3층", "6년"],
       "description_unorthodox": ["3층", "6년"],
       "description_if_known::opening_preplan_application_sent": ["3층", "2년", "40대", "6년", "6년", "6년"],
       "choices::[0]::result_text": ["4일", "2000000원", "2층", "2000000원"],
-      "choices::[1]::result_text": ["4일", "2000000원", "2층", "2000000원"]
+      "choices::[1]::result_text": ["4일", "2000000원", "2층"]
     },
     "required": {
       "description": ["아버지|아빠", "마포", "미래산업기술", "난방|히터", "면접"],
@@ -69,11 +69,11 @@
       "description_if_known::opening_preplan_application_sent": ["아버지|아빠", "마포", "미래산업기술", "난방|히터"],
       "choices::[0]::text": ["빚|채무"],
       "choices::[1]::text": ["사업|창업"],
-      "choices::[1]::result_text": ["메모|기록|받아 적|적어"]
+      "choices::[1]::result_text": ["메모|기록|받아 적|적어|적었", "면접관"]
     }
   },
   "arc_intro_03_sns": {
-    "behavior_sha256": "a63bd587747686e34adef6f7283f5be95ee3a866fe4e1cdbf94e984301a49ad0",
+    "behavior_sha256": "3ef16d7b844744e7e91cf90eb9d69c1482aeb0523d1a1db9abb87b99a8dbcba7",
     "quantities": {
       "title": ["2시"],
       "description": ["2시", "10년", "3", "650000원"],
@@ -91,7 +91,7 @@
       "description_long_gosiwon": ["박민호", "이수현", "김정훈"],
       "description_if_known::kept_clean_hands": ["고시원", "박민호", "이수현", "김정훈"],
       "description_if_known::lent_account": ["고시원", "박민호", "이수현", "김정훈"],
-      "choices::[0]::result_text": ["고시원"],
+      "choices::[0]::result_text": ["앱", "삭제|지우|지웠|지운", "형광등"],
       "choices::[0]::text": ["삭제|지우|지웠|지운"],
       "choices::[1]::text": ["메모|기록"],
       "choices::[2]::text": ["좋아요"]
@@ -338,7 +338,7 @@
     }
   },
   "story_knee_choice": {
-    "behavior_sha256": "1063d1244d73dfc8e8986e9af6f6ba81fbcf3f16822cc0c65adc02d2473c0d56",
+    "behavior_sha256": "cc9ec706fa70de10783eb18e69af4b8946ea71fdaf5d35a17596934f9d1574e7",
     "required": {
       "description": ["아버지|아빠"],
       "choices::[0]::text": ["아버지|아빠", "일으|부축"],
@@ -397,7 +397,7 @@
     }
   },
   "story_prologue_goal": {
-    "behavior_sha256": "7a808f7f2c163b05970349a5f36969aeb40761c06acedec14532f958a1dc2bb2",
+    "behavior_sha256": "150a25629f5e7b41bd12f82c1c3d7b7e7964a8aa155dfbbcfc3b9ed41a5c0d94",
     "quantities": {
       "description": ["5년", "30억"]
     },
@@ -634,7 +634,7 @@
     }
   },
   "v2_hanbit_offer_message": {
-    "behavior_sha256": "bc2d1f77cc148a356672bed0b8f7bf7eb02abc6d27c1bf8c2994b81bfe6ca30d",
+    "behavior_sha256": "68e7ebfc699eef4e56179ce7359777b6a57767b7cf261ae40e03e375609af53f",
     "quantities": {
       "description": ["1차", "18:00", "1월", "2월"],
       "choices::[0]::result_text": ["1680000원", "2240000원"]
@@ -643,7 +643,7 @@
       "title": ["한빛유통"],
       "description": ["한빛유통", "월요일", "화요일", "계약직", "지원서", "면접"],
       "choices::[0]::text": ["월요일"],
-      "choices::[0]::result_text": ["한빛유통", "월요일"]
+      "choices::[0]::result_text": ["월요일", "물류센터", "출근"]
     }
   },
   "v2_hyunsu_exam_eve": {
