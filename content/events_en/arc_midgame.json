@@ -119,19 +119,19 @@
   {
     "id": "arc_hyunsu_new_path",
     "title": "Hyunsu's New Path",
-    "description": "After eleven that night, Hyunsu called.\n\n\"Hyung, I'm leaving the goshiwon.\"\n\nHe had boxed up his exam books. By day he would attend an accounting career course; in the evening he would help enter ledgers at a small tax accountant's office. A keyboard clicked beyond the phone, followed by a printer feeding out a page.\n\nThe timetable that had ruled four years of his life was gone. For the first time, though, tomorrow had entered his voice.\n\n\"I don't know if I'll be good at it. But this time, I chose it.\"",
+    "description": "Hyunsu called after eleven that night.\n\n“I’m moving out of the goshiwon. All packed. Two whole boxes, and one’s just exam books.”\n\n“Even the administrative law book?”\n“Nobody’s buying that one. Good luck finding a line I haven’t highlighted.”\n\nA while back, {name} had sent him a photo of his notebook. His expenses were off by 30,000 won. He’d spent an hour adding them up. Hyunsu spotted it at a glance.\n\n“You topped up your transit card once and wrote it down twice.”\n\nThen Hyunsu had asked for last month’s pages too. They were still matching receipts after one in the morning when {name} finally found out Hyunsu had majored in accounting.\n\n“How come you never told me?”\n“You never asked. I’d almost forgotten myself.”\n\nOver the phone, {name} heard the clatter of keys, then a printer starting up. Hyunsu had signed up for daytime accounting classes and found evening work entering figures at a tax accountant’s office. He’d rented a room nearby.\n\n“Hey, we never did settle up for those eggs, did we?”\n\n“Eleven eggs. That’s 3,300 won.”\n“You said I wouldn’t last here if I started counting.”\n“That’s why I waited till I was moving out.”\n\nHyunsu laughed. “I’m kidding. You cook next time.”",
     "choices": [
       {
-      "text": "\"Good. If you chose it, give it a real try.\"",
-      "result_text": "Hyunsu let out a short breath on the other end, almost a laugh.\n\n\"You take care too, hyung. Not only when things go well.\"\n\nAfter the call, {name} held the dark screen a while."
+      "text": "“Good for you. If it’s what you want, go for it.”",
+      "result_text": "“What if I screw it up?”\n“Come over for ramyeon.”\n\nIt took Hyunsu a moment to stop laughing long enough to answer.\n“Let me measure the water.”\n\nOnly after he hung up did he realize he’d forgotten to ask when Hyunsu was moving."
       },
       {
         "text": "“When do you start on the books?”",
-        "result_text": "“Monday. I studied accounting, but these’ll be the first books that actually belong to someone.”\n\nAnother sheet came off the printer. “I’m practicing.”"
+        "result_text": "“Monday. I’ve never kept books for a client, so I practiced a bit yesterday.”\n\nThe printer stopped. The keys started up again.\n\n“On what?”\n“Those pages you sent. You counted that top-up twice last month too.”"
       },
       {
       "text": "Offer no advice. Listen to the end.",
-        "result_text": "Hyunsu slowly described the career course and tax accountant's office he had found. {name} did not interrupt with an answer.\n\nBefore hanging up, Hyunsu said, \"Saying it out loud makes it feel real.\"\n\nSometimes listening was more exact than pushing someone forward."
+        "result_text": "Hyunsu talked him through the walk from his new room to the office. Right at the intersection, past the fish-shaped pastry shop and the dry cleaner’s. Then the office.\n\n“Still there?”\n“Next to the dry cleaner’s, right?”\n\n“Yeah.” A pause. “I walked it twice today. Didn’t want to be late on Monday.”"
       }
     ]
   },
@@ -253,19 +253,19 @@
   {
     "id": "arc_hyunsu_exam_fail",
     "title": "After the Result",
-    "description": "About a month after the result, a message arrived from Hyunsu.\n\n\"Hyung. Everyone says I can just try again. That's the part that scares me most.\"\n\nA photo of his desk followed. The worn administrative law book leaned shut against the wall. The space where it had lived was an empty square.\n\n{name} wrote a reply, then erased it. Comfort felt too light. Advice came too soon.",
+    "description": "About a month after Hyunsu said he’d failed, a photo popped up on {name}’s phone. Four bits of tape clung to the wall above a desk. Only the patch of wallpaper between them was still white.\n\n“Took my study schedule down today. The whole wall was that color when I put it up.”\n\nAnother message appeared under the photo.\n\n“Everyone says give it one more shot. That scares me. It means putting another schedule up there.”",
     "choices": [
       {
-      "text": "\"Failing the exam doesn't erase the years you gave it.\"",
-      "result_text": "The message showed as read. Much later Hyunsu replied. “I still don't know what I can do with those years.”"
+      "text": "“I was about to say the same thing. I’m sorry.”",
+      "result_text": "“But you didn’t.”\n\nMuch later another photo came through. Hyunsu had taken a strip of wallpaper off with the last bit of tape."
       },
       {
         "text": "\"What are you going to do next?\"",
-      "result_text": "“I don't know. For the first time, I really don't.”\n\n{name} typed “Then” and erased it."
+      "result_text": "“I don’t know.”\n\n{name} had typed “Then” when another reply came in.\n\n“That’s the fourth time someone’s asked me that today.”\n\nHe deleted the word."
       },
       {
       "text": "Send a convenience store coffee voucher instead of words.",
-      "result_text": "Thirty minutes later, a notification said the voucher had been used. No thanks. No other message.\n\nIt only meant Hyunsu had left his room that day. For now, that was enough."
+      "result_text": "Half an hour later, a notification said the coupon had been used. Then Hyunsu sent a picture of his convenience-store coffee. Two straws stuck out of the lid.\n\n“Look at me. Put a straw in, forgot, put another one in.”"
       }
     ]
   },
@@ -329,22 +329,22 @@
   {
     "id": "arc_hyunsu_drift",
     "title": "The Missing Timetable",
-    "description": "After that, Hyunsu's messages arrived only at dawn. Instead of sentences came photos of convenience store lights or empty buses.\n\nThe exam books vanished from his profile. So did the status message that had counted study hours. What he had quit was visible; what he had begun was not.\n\nTonight, one short line arrived.\n\n\"Hyung, what do people do when the timetable disappears?\"",
+    "description": "For a while, Hyunsu’s messages only came in the small hours. Yesterday he’d sent a photo from the last bus. A hand strap cast a shadow on each empty seat.\n\nAt two this morning he sent a screenshot of his alarms. Six, get up. Six thirty, English vocabulary. Seven, breakfast. All switched off.\n\n“What’s a person supposed to do without a schedule?”\n\nAs {name} tapped the chat to reply, another line came through.\n\n“I mean, when you open your eyes in the morning.”",
     "description_if_known": {
-      "jiyeon_acknowledged": "After that, Hyunsu's messages arrived only at dawn. Instead of sentences came photos of convenience store lights or empty buses.\n\nHe zoomed in on a photo of an empty bus. The stop reflected in the window looked like the one where Jiyeon had held out her hand.\n\nThe exam books vanished from his profile. So did the status message that had counted study hours. What he had quit was visible; what he had begun was not.\n\nTonight, one short line arrived.\n\n\"Hyung, what do people do when the timetable disappears?\""
+      "jiyeon_acknowledged": "For a while, Hyunsu’s messages only came in the small hours. Yesterday he’d sent a photo from the last bus. A hand strap cast a shadow on each empty seat.\n\nThe bus stop reflected in the window looked like the place where Jiyeon had held out her hand. {name} zoomed in.\n\nAt two this morning he sent a screenshot of his alarms. Six, get up. Six thirty, English vocabulary. Seven, breakfast. All switched off.\n\n“What’s a person supposed to do without a schedule?”\n\nAs {name} tapped the chat to reply, another line came through.\n\n“I mean, when you open your eyes in the morning.”"
     },
     "choices": [
       {
       "text": "Write a reply, then erase it.",
-      "result_text": "There was nothing to say. Or perhaps too much. {name} wrote several lines, erased them all, and turned off the screen.\n\nOne unanswered message remained in the notification panel until morning."
+      "result_text": "“First, get out of bed.” {name} erased it. He wrote another line and erased that too.\n\nAt six, when he reached for his phone to silence the alarm, the chat was still open."
       },
       {
       "text": "\"Where have you been? What are you doing?\"",
-        "result_text": "Much later came a reply. \"I sleep in the day. In the evening I sort receipts at a company run by someone I know. Just trying to look at numbers again.\"\n\nA calculator emoji ended the sentence."
+        "result_text": "“I sleep in the daytime. Evenings I sort receipts for a friend’s company.”\n\n“How’s that going?”\n\n“Yesterday I didn’t even notice everyone had gone home till the lights went out.”\n\nHyunsu sent a calculator emoji."
       },
       {
       "text": "Send a ramyeon voucher and, \"Eat. Then sleep.\"",
-      "result_text": "After three in the morning, Hyunsu replied, \"You too, hyung.\" The same words they had traded in the shared kitchen.\n\n{name} looked at them for a long time."
+      "result_text": "At three Hyunsu replied, “You too.”\n\nAt six thirty the phone chimed. He’d used the ramyeon coupon. That used to be his time for English vocabulary."
       }
     ]
   },
@@ -810,7 +810,7 @@
   {
     "id": "arc_year_one_mark",
   "title": "The First-Year Ledger",
-  "description": "After midnight on New Year's Day, {name} spread the printed first-year bank statement, the calendar, and his chat list across the desk in his current room. Reduced to a total, the year fitted on one line. But behind each deposit were predawn hours and deadlines, and beside a few of them a face came to mind: someone who had reached out first. The names of the people he had left waiting appeared on no line at all.\n\nHe rested the tip of a pencil on the first deposit. He had not written a name beside any line yet. The chat list was sorted by the last time he had made contact.\n\nThe first week of the new calendar was still blank. There was room to write one person he would contact first and one time when he would do it.",
+  "description": "One January evening, {name} spread last year’s bank statements across the desk in his current room. Each time he unfolded a sheet, the calendar slid a little closer to the edge.\n\nHe looked up the first date on his phone. The deposit alert from the bank caught his eye before any of the conversations from that day.\n\nWho had tipped him off about work? Who was still waiting for a reply? He balanced the calendar on his knees and scrolled back to the start of his messages.",
     "description_memory_if_known": {
     "m4_housing_priority_runway": "{name} took out the April housing worksheet. ‘Cash available after the move’ was still underlined. He set the pencil tip between the figures before and after housing costs. Beside the bank statement, the worksheet changed how much of the same deposit he would need to leave untouched.",
     "m4_housing_priority_privacy": "{name} read the note left on the April housing worksheet: ‘Where does the noise stop?’ The bank statement recorded neither quiet hours nor anyone's name. The pencil tip moved between the note on the worksheet and the deposit lines on the printout.",
@@ -818,16 +818,16 @@
     },
     "choices": [
       {
-      "text": "Write beside each deposit the name of whoever opened that door",
-      "result_text": "{name} worked down from the first deposit with the pencil. Beside the money he had earned by paying, filing, and enduring on his own, he left the margin empty. Only beside lines where someone had introduced him or waited for him did he write, small, a name he could actually place. Equal amounts read differently with a name beside them.\n\nA few lines remained where he could not be sure who had opened the door. He did not fill them with a guess. He folded the statement with those margins still blank."
+      "text": "Note who referred him for each job beside the payment",
+      "result_text": "He matched names in his messages to the dates on the statement and penciled them in. He skipped the jobs he’d found on his own.\n\nOnly when he reached the last sheet did he remember a name that belonged on the first. {name} unfolded it again."
       },
       {
-      "text": "Settle only the numerical total and leave people's names off the statement",
-      "result_text": "{name} added only the payments, deposits, and remaining balance, then recorded the time after midnight beneath the total on the last page. He excluded people's names and the hours they had waited. The figures balanced at once.\n\nHe didn't look at the chat list again. He folded the statement and put it in a drawer. In the room past midnight, the drawer closed louder than it should have."
+      "text": "Just add up what came in and what went out",
+      "result_text": "{name} opened the calculator on his phone. He added the deposits to the opening balance, then subtracted each withdrawal. The balance matched the bank’s figure.\n\nWhen he closed the calculator, the conversation he’d left open reappeared. He didn’t type a reply."
       },
       {
-      "text": "Prepare one person, one time, and the message he will send in the new calendar",
-      "result_text": "{name} scans the chat list and chooses one actual person. He finds a time he can keep in the first week of the year and writes the name and time into the calendar.\n\nIn the message box, he drafts, “Could we talk for a moment this week?” He does not press send. One calendar space and one unsent sentence now wait for the moment when he actually makes contact."
+      "text": "Pick someone to contact this week and draft a text",
+      "result_text": "{name} picked a conversation he’d left unanswered. “Do you have time for a quick call this week?”\n\nBefore sending it, he checked his calendar. He circled a day he could talk and wrote the time below it. He’d send the text in the morning."
       }
     ]
   },

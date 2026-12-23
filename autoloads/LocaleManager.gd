@@ -137,6 +137,10 @@ func localize_story_player_name(raw_name: String) -> String:
 ## hospital result, two narrative tokens and one formal token share one leaf.
 ## Keep raw content/translation receipts intact and project only that occurrence.
 const FORMAL_STORY_NAME_CLAUSES: Array[String] = [
+	"네, {name}입니다",
+	"Hello, {name} speaking.",
+	"はい、{name}でございます",
+	"您好，我是{name}。",
 	"보호자 {name}입니다",
 	"저는 {name}입니다.",
 	"저는 {name}이에요.",

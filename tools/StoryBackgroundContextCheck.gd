@@ -301,7 +301,13 @@ const W57_CAR_START := {
 }
 const HYUNSU_CALL := "arc_hyunsu_new_path"
 const HYUNSU_KEYBOARD := "keyboard_phone"
-const HYUNSU_INTRO_CUE := "arc_hyunsu_new_path::description:2:0:keyboard_phone"
+const HYUNSU_OFFICE_SOURCE := 7
+const HYUNSU_INTRO_CUE := "arc_hyunsu_new_path::description:7:0:keyboard_phone"
+# Only the reply about measuring the water belongs on the connected line.
+const HYUNSU_CALL_WORDS := {
+	"ko": ["자판", "물은", "이삿날"], "en": ["keys", "water", "moving"],
+	"ja": ["キー", "水加減", "引っ越し"], "zh-CN": ["键盘", "水", "搬家"], "zh-TW": ["鍵盤", "水", "搬家"],
+}
 const HYUNSU_RESULT_CUE := "arc_hyunsu_new_path::result:1:1:0:keyboard_phone"
 const W37_FIRST_BILL := "arc_y1_new_room_first_month"
 const DAEUN_AFTERNOON := "arc_daeun_02_regular"
@@ -17310,31 +17316,45 @@ func _check_m07_washbasin(smoke: bool = false) -> bool:
 				return false
 			_story.call("_on_choice", choice)
 			await _wait_stable()
-			var places := [M07_HALL, M07_EXAM_ROOM, M07_EXAM_ROOM, M07_EXAM_ROOM] if choice == 0 \
-				else [M07_HALL, M07_BASIN, M07_HALL, M07_HALL]
-			var sources := [0, 1, 2, 3] if choice == 0 else [0, 1, 1, 2]
+			var authored: Dictionary = DataRegistry.find_event(M07_HYUNSU_RESULT)
+			var result := str(authored.choices[choice].result_text)
 			var pages: Array = _story.get("_paragraphs")
-			if pages.size() != places.size() or int(_story.get("_result_location_cut_page")) != (-1 if choice == 0 else 2):
-				_fail("M07 changed the authored result boundaries")
+			var cut := int(_story.get("_result_location_cut_page"))
+			var count := result.split("\n\n").size()
+			if count < 2 or not _m23_same_prose(pages, str(_story.call("_fmt", result))) \
+					or (choice == 0 and cut != -1):
+				_fail("M07 lost result text or the continuous room scene")
 				return false
-			if choice == 1 and (not str(pages[1]).contains(M07_BASIN_WORDS[language]) \
-					or str(pages[1]).contains(M07_RETURN_WORDS[language]) \
-					or not str(pages[2]).begins_with(M07_RETURN_WORDS[language])):
-				_fail("M07 must cut at the sentence after the water stops")
-				return false
-			for page in range(places.size()):
+			if choice == 1:
+				var basin := int(_story.call("_first_story_page_for_source", 1))
+				if count != 3 or cut <= basin or cut >= pages.size() \
+						or int(_story.call("_story_source_paragraph_index", cut)) != 1 \
+						or not "".join(pages.slice(basin, cut)).contains(M07_BASIN_WORDS[language]) \
+						or not str(pages[cut]).begins_with(M07_RETURN_WORDS[language]):
+					_fail("M07 must cut at the sentence after the water stops")
+					return false
+			var sources: Array[int] = []
+			for page in range(pages.size()):
+				var source := int(_story.call("_story_source_paragraph_index", page))
+				if sources.is_empty() or sources.back() != source:
+					sources.append(source)
+				var place := M07_HALL if source == 0 else M07_EXAM_ROOM
+				if choice == 1:
+					place = W4_ROOM if source == 0 else (M07_BASIN if page < cut else M07_HALL)
 				await _finish_page()
 				if int(_story.get("_para_index")) != page \
-						or int(_story.call("_story_source_paragraph_index", page)) != sources[page] \
-						or not _expect_surface(places[page], "apartment", "result/%d" % page) \
+						or not _expect_surface(place, "apartment", "result/%d" % page) \
 						or str(_story.get_meta("living_scene_effect", "")) != "none" \
 						or BGMPlayer._human_ambience_player.playing or BGMPlayer._season_player.playing \
 						or BGMPlayer._player_a.playing or BGMPlayer._player_b.playing:
 					_fail("M07 moved off the exact place, neutral bed, or source paragraph")
 					return false
-				if page + 1 < places.size():
+				if page + 1 < pages.size():
 					_story.call("_on_advance")
 					await _wait_stable()
+			if sources != range(count):
+				_fail("M07 skipped or reordered an authored result paragraph")
+				return false
 	return true
 
 func _check_hyunsu_call(smoke: bool = false) -> bool:
@@ -17390,7 +17410,16 @@ func _check_hyunsu_call(smoke: bool = false) -> bool:
 					return false
 				var home := _m23_home_background(house)
 				var authored: Dictionary = DataRegistry.find_event(HYUNSU_CALL)
-				if not await _hyunsu_call_pages(home, expected_bed, -1, str(authored["description"]), 5):
+				var intro := str(authored.description).split("\n\n")
+				var reply := str(authored.choices[0].result_text).split("\n\n")
+				var ledger := str(authored.choices[1].result_text).split("\n\n")
+				var words: Array = HYUNSU_CALL_WORDS[language]
+				if intro.size() <= HYUNSU_OFFICE_SOURCE or not intro[HYUNSU_OFFICE_SOURCE].contains(words[0]) \
+						or ledger.size() < 2 or not ledger[1].contains(words[0]) \
+						or reply.size() < 3 or not reply[1].contains(words[1]) or not reply[2].contains(words[2]):
+					_fail("Hyunsu office sounds or last spoken line moved across a presentation boundary")
+					return false
+				if not await _hyunsu_call_pages(home, expected_bed, -1, str(authored.description), intro.size()):
 					return false
 				_story.call("_on_advance")
 				await _wait_stable()
@@ -17399,7 +17428,7 @@ func _check_hyunsu_call(smoke: bool = false) -> bool:
 					return false
 				_story.call("_on_choice", choice)
 				await _wait_stable()
-				var result_count := 2 if choice == 1 else 3
+				var result_count := str(authored.choices[choice].result_text).split("\n\n").size()
 				if not await _hyunsu_call_pages(home, expected_bed, choice,
 						str(authored["choices"][choice]["result_text"]), result_count):
 					return false
@@ -17429,7 +17458,7 @@ func _check_hyunsu_call(smoke: bool = false) -> bool:
 	# Prose has a separate cold-load consumer. Starting before the cue must
 	# still allow the first live crossing; starting on the cue must stay quiet.
 	for language: String in locales:
-		for source_index in [1, 2]:
+		for source_index in [HYUNSU_OFFICE_SOURCE - 1, HYUNSU_OFFICE_SOURCE]:
 			if not await _check_hyunsu_cold_prose(language, source_index, expected_bed):
 				return false
 			cold_prose += 1
@@ -17453,8 +17482,8 @@ func _hyunsu_call_pages(home: String, expected_bed: AudioStreamWAV, choice: int,
 	for page in range(pages.size()):
 		var source_index := int(_story.call("_story_source_paragraph_index", page))
 		var first_page := int(_story.call("_first_story_page_for_source", source_index)) == page
-		var owns_sound := (choice < 0 and source_index == 2) or (choice == 1 and source_index == 1)
-		var cues: Array = [HYUNSU_INTRO_CUE] if choice >= 0 or source_index >= 2 else []
+		var owns_sound := (choice < 0 and source_index == HYUNSU_OFFICE_SOURCE) or (choice == 1 and source_index == 1)
+		var cues: Array = [HYUNSU_INTRO_CUE] if choice >= 0 or source_index >= HYUNSU_OFFICE_SOURCE else []
 		if choice == 1 and source_index >= 1:
 			cues.append(HYUNSU_RESULT_CUE)
 		if not _hyunsu_expect_cues(cues, (1 if owns_sound else 0) if first_page else -1):
@@ -17481,7 +17510,7 @@ func _check_hyunsu_cold_prose(language: String, source_index: int, bed: AudioStr
 	GameState.housing = "gosiwon"
 	if not await _open_full_fixture_event(HYUNSU_CALL, [], true):
 		return false
-	for step in range(12):
+	for step in range((_story.get("_paragraphs") as Array).size()):
 		await _finish_page()
 		if int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index")))) == source_index:
 			break
@@ -17505,13 +17534,13 @@ func _check_hyunsu_cold_prose(language: String, source_index: int, bed: AudioStr
 	if not _hyunsu_call_surface(W4_ROOM, bed, true) or not _hyunsu_expect_cues([], 0) \
 			or int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index")))) != source_index:
 		return false
-	if source_index == 2:
+	if source_index == HYUNSU_OFFICE_SOURCE:
 		return true
 	for step in range(12):
 		await _finish_page()
 		_story.call("_on_advance")
 		var current := int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index"))))
-		if current == 2:
+		if current == HYUNSU_OFFICE_SOURCE:
 			if not _hyunsu_expect_cues([HYUNSU_INTRO_CUE], 1):
 				return false
 			if language not in ["ko", "en"]:

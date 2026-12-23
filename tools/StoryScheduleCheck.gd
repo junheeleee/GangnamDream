@@ -40,8 +40,12 @@ func _ready() -> void:
 	_check_jiyeon_promises()
 	_check_jiyeon_disclosure()
 	_check_first_year_reunion()
+	_check_store()
 	_check_first_year_choices()
 	_check_first_line()
+	_check_first_locker()
+	_check_barracks_reunion()
+	_check_december_call()
 	_check_race_return()
 	_check_hanbit_recruitment()
 	_check_spring_meetings()
@@ -59,11 +63,175 @@ func _ready() -> void:
 	_check_third_year_returns()
 	_check_first_and_busan_calls()
 	_check_jiyeon_seoul()
+	_check_paper_cup()
+	_check_reunion_photo_inventory()
+	_check_first_fee()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
 		push_error("STORY_SCHEDULE_CHECK_FAIL " + str(errors))
 	get_tree().quit(0 if errors.is_empty() else 1)
+
+
+func _fee_start() -> void:
+	GameState.turn = 57
+	GameState.money = 0
+	GameState.cast = {}
+	GameState.housing = "gosiwon"
+	GameState.story_facts = {}
+	GameState.event_log = [{"event_id":"arc_sangchul_01_meet", "turn":15, "choice_index":0}]
+	GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL}, "arc_sangchul_met_seen":true,
+		"arc_intro_hyunsu_seen":true, "ep4_lunch":true}
+
+
+func _check_first_fee() -> void:
+	const SLOT := "spring_meetings"
+	const FIRST := "arc_y2_fee_invoice"
+	_fee_start()
+	for week in [56, 57, 58, 59]:
+		if (SCHEDULE.pick(SLOT, week, GameState.flags) == FIRST) != (week in [57, 58]):
+			errors.append("Office visit window W%d" % week)
+	for key in ["sangchul_cut_ties", "father_passed", "y2_fee_invoice_seen"]:
+		GameState.flags[key] = true
+		_expect(SCHEDULE.pick(SLOT, 57, GameState.flags), "", "office visit after " + key)
+		GameState.flags.erase(key)
+	GameState.event_log[0].turn = 49
+	_expect(SCHEDULE.pick(SLOT, 57, GameState.flags), "", "broker met too late")
+	GameState.event_log = [{"event_id":"arc_sangchul_02_coffee", "turn":40, "choice_index":1}]
+	_expect(SCHEDULE.pick(SLOT, 57, GameState.flags), FIRST, "old coffee receipt")
+	var dinner: Dictionary = DataRegistry.find_event("arc_y2_fee_dinner")
+	GameState.flags.erase("ep4_lunch")
+	GameState.housing = "oneroom"
+	for i in range(3):
+		if GameState.choice_available(dinner, dinner.choices[i]) != (i == 2):
+			errors.append("Dinner partner without a shared lunch or a room next door")
+	var call: Dictionary = DataRegistry.find_event("arc_y2_fee_call")
+	for amount in [499999, 500000]:
+		GameState.money = amount
+		if GameState.choice_available(call, call.choices[0]) != (amount == 500000) \
+				or not GameState.choice_available(call, call.choices[1]):
+			errors.append("Transfer boundary %d" % amount)
+	# Last test, inside the isolated profile. Exercise every authored path,
+	# including replaying the result and attempting an out-of-order payment.
+	var language := LocaleManager.language
+	for locale in LocaleManager.SHIPPING_LANGUAGES:
+		LocaleManager.set_language(locale)
+		for mask in range(16):
+			for guest in range(3):
+				_check_fee_path([mask & 1, (mask >> 1) & 1, guest, (mask >> 2) & 1, (mask >> 3) & 1])
+	LocaleManager.set_language(language)
+
+
+func _check_fee_path(picks: Array) -> void:
+	const STEPS := preload("res://systems/YearTwoChoices.gd").FEE_STEPS
+	const CASH := [[0,0], [1200000,2200000], [-147000,-147000,-98000], [-35000,-25000], [-500000,0]]
+	_fee_start()
+	var price: Dictionary = DataRegistry.find_event(STEPS[1])
+	if GameState.apply_choice(price, price.choices[1]):
+		errors.append("Fee paid without the invoice")
+	var balance := 0
+	for i in range(STEPS.size()):
+		var event: Dictionary = DataRegistry.find_event(STEPS[i])
+		var option: Dictionary = event.choices[picks[i]]
+		balance += int(CASH[i][picks[i]])
+		if option.get("follow_up_event", "") != (STEPS[i+1] if i+1 < STEPS.size() else "") \
+				or not GameState.apply_choice(event, option) or GameState.apply_choice(event, option) \
+				or GameState.money != balance or GameState.event_log.size() != i+2 \
+				or GameState.event_log[-1].get("choice_index") != picks[i]:
+			errors.append("Fee path %s %s %s cash=%s" % [LocaleManager.language, picks, STEPS[i], GameState.money])
+			return
+
+
+# The route selects Minjun's observation. A quote screen or a filled order
+# changes only the conversation that follows it, never the observation.
+func _check_paper_cup() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var story: Control = preload("res://scenes/StoryMode.gd").new()
+	var language := LocaleManager.language
+	var flags := GameState.flags
+	var portfolio := GameState.portfolio
+	var orthodox := GameState.route_orthodox
+	var unorthodox := GameState.route_unorthodox
+	GameState.portfolio = {}
+	for locale in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(locale)
+		_check_returning_broker(story, locale)
+		var event: Dictionary = DataRegistry.events_by_id.get("arc_invest_guidance", {})
+		for field in ["description", "description_orthodox", "description_unorthodox"]:
+			GameState.route_orthodox = 30 if field == "description_orthodox" else 0
+			GameState.route_unorthodox = 30 if field == "description_unorthodox" else 0
+			var blocks := str(event.get(field, "")).split("\n\n")
+			if blocks.size() != 5:
+				errors.append("Missing coffee conversation in %s %s" % [locale, field])
+				continue
+			for advice in ["", "advice_quote", "advice_fill"]:
+				GameState.flags = {}
+				if advice != "":
+					GameState.flags.trading_board_opened = true
+				if advice == "advice_fill":
+					GameState.flags.full_story_market_purchase_completed = true
+				var tail := "\n\n".join(blocks.slice(3)) if advice == "" else FILM.line(advice)
+				var expected := "\n\n".join(blocks.slice(0, 3)) + "\n\n" + tail
+				_expect(story.call("_resolved_story_description", event), story.call("_fmt", expected),
+					"paper cup %s %s %s" % [locale, field, advice])
+			# Reopening an old page cannot borrow an order from this run.
+			story.set("_read_only_replay", true)
+			story.set("_gallery_replay_snapshot", {
+				"player_name": "Minjun", "selector_matches": {"arc_invest_guidance": [field]},
+			})
+			_expect(story.call("_resolved_story_description", event), story.call("_fmt", event[field]),
+				"paper cup replay %s %s" % [locale, field])
+			story.set("_read_only_replay", false)
+			story.set("_gallery_replay_snapshot", {})
+	LocaleManager.set_language(language)
+	GameState.flags = flags
+	GameState.portfolio = portfolio
+	GameState.route_orthodox = orthodox
+	GameState.route_unorthodox = unorthodox
+	story.free()
+
+
+# The return visit must use the stored version and name even after the player
+# starts another run with the opposite knowledge of Sangchul's past.
+func _check_returning_broker(story: Control, locale: String) -> void:
+	var intro: Dictionary = DataRegistry.events_by_id.get("arc_sangchul_ng_meet", {})
+	var coffee: Dictionary = DataRegistry.events_by_id.get("arc_sangchul_02_coffee", {})
+	var known: String = coffee.get("description_if_known", {}).get("sangchul_truth_known", "")
+	var first: String = coffee.get("description", "")
+	if known.is_empty() or first.is_empty() or first == known:
+		errors.append("Missing separate coffee invitation in " + locale)
+		return
+	var dinner: Dictionary = DataRegistry.events_by_id.get("arc_sangchul_03_network", {})
+	var name := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
+	var invitation: String = dinner.get("description_if_known", {}).get("sangchul_truth_known", "")
+	if str(intro.get("description", "")).contains(name) or known.contains(name) or invitation.contains(name):
+		errors.append("Fixed player name in returning broker visit in " + locale)
+	var answers: Array = intro.get("choices", [])
+	if answers.size() != 2:
+		errors.append("Missing response to the broker's card in " + locale)
+	for answer in answers:
+		if str(answer.get("result_text", "")).contains(name):
+			errors.append("Fixed player name in broker response in " + locale)
+		if "sangchul_truth_known" not in answer.get("flags", []):
+			errors.append("Returning introduction lost Sangchul's history in " + locale)
+	story.set("_current", coffee)
+	for remembers in [false, true]:
+		var prose := known if remembers else first
+		GameState.flags = {"sangchul_truth_known": remembers}
+		_expect(story.call("_resolved_story_description", coffee), story.call("_fmt", prose),
+			"coffee invitation %s %s" % [locale, remembers])
+		GameState.flags = {"sangchul_truth_known": not remembers}
+		story.set("_read_only_replay", true)
+		story.set("_gallery_replay_snapshot", {
+			"player_name": "서준",
+			"selector_matches": {"arc_sangchul_02_coffee": ["sangchul_truth_known"] if remembers else []},
+		})
+		_expect(story.call("_resolved_story_description", coffee),
+			LocaleManager.format_story_player_name(prose, "서준"),
+			"saved coffee invitation %s %s" % [locale, remembers])
+		story.set("_read_only_replay", false)
+		story.set("_gallery_replay_snapshot", {})
+	story.set("_current", {})
 
 
 func _check_opening() -> void:
@@ -256,7 +424,7 @@ func _check_first_meetings() -> void:
 	flags.looked_up_sinchon_room = false
 	flags.mindset_founder = true
 	_expect(SCHEDULE.pick("broker_meeting", 15, flags), "", "agency waits")
-	_expect(SCHEDULE.pick("corner_store", 15, flags), FILM.DAEUN_FIRST, "shop first")
+	_expect(SCHEDULE.pick("corner_store", 15, flags), "ep4_tuna", "shop first")
 	flags.arc_sangchul_met_seen = true
 	GameState.event_log = [{"event_id": "arc_sangchul_ng_meet", "turn": 16}]
 	_expect(SCHEDULE.pick("investment_guidance", 17, flags), "", "too soon after meeting")
@@ -268,7 +436,7 @@ func _check_first_meetings() -> void:
 	flags.arc_invest_guidance_seen = true
 	_expect(SCHEDULE.pick("investment_guidance", 19, flags), "", "already discussed")
 	_expect(SCHEDULE.pick("corner_store", 20, flags), "", "recent meeting")
-	_expect(SCHEDULE.pick("corner_store", 21, flags), FILM.DAEUN_FIRST, "space between introductions")
+	_expect(SCHEDULE.pick("corner_store", 21, flags), "ep4_tuna", "space between introductions")
 
 	flags.arc_daeun_met = true
 	GameState.cast.daeun = {"affinity": 8}
@@ -906,6 +1074,43 @@ func _check_jiyeon_disclosure() -> void:
 	_expect(SCHEDULE.pick(SLOT, 240, flags), "", "no repeated message")
 
 
+func _check_store() -> void:
+	const SHOP := preload("res://systems/DaeunStore.gd")
+	const SLOT := "first_year_reunion"
+	var previous_flags: Dictionary = GameState.flags
+	var flags := {"ep4_wait": true, "ep4_customer": true, "arc_daeun_met": true}
+	var reads := {}
+	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}
+	GameState.flags = flags
+	_expect(SCHEDULE.pick(SLOT, 36, flags), "", "no visit based on flags alone")
+	reads["17"] = [{"event_id": "ep4_silence"}]
+	for week in [35, 36, 40, 41]:
+		var expected := "ep4_envelope" if week in [36, 40] else ""
+		_expect(SCHEDULE.pick(SLOT, week, flags), expected, "autumn window %s" % week)
+	reads["36"] = [{"event_id": "ep4_envelope"}]
+	_expect(SCHEDULE.pick(SLOT, 37, flags), "", "never return the envelope twice")
+	reads.clear()
+	reads["17"] = [{"event_id": "ep4_bus"}]
+	flags.erase("ep4_wait")
+	_expect(SCHEDULE.pick(SLOT, 21, flags), "", "no dinner memory on a walk")
+	flags.daeun_supportive = true
+	_expect(SCHEDULE.pick(SLOT, 20, flags), "", "dinner memory too soon")
+	_expect(SCHEDULE.pick(SLOT, 21, flags), "callback_daeun_supportive_warmth", "dinner memory")
+	var envelope: Dictionary = DataRegistry.find_event("ep4_envelope")
+	_expect(SHOP.caption(envelope, -1, 0, 36), envelope.store_lines.caption, "September Friday")
+	for week in [37, 40]:
+		if SHOP.caption(envelope, -1, 0, week) == envelope.store_lines.caption:
+			errors.append("late envelope still says September")
+	var article: Dictionary = DataRegistry.find_event(SHOP.MEMORY)
+	for flag in ["ep4_spoke", "ep4_water"]:
+		var recall := SHOP.remember(article, {flag: true})
+		if not "37" in recall.description or recall.choices[0].effects != article.choices[0].effects:
+			errors.append("witness recall or reward missing for " + flag)
+	if "37" in article.description or SHOP.remember(article, {"daeun_first_kind": true}) != article:
+		errors.append("old save acquired the incident report")
+	GameState.flags = previous_flags
+
+
 func _check_first_year_reunion() -> void:
 	const FILM := preload("res://systems/YearOneFilm.gd")
 	const TALK := "arc_hyunsu_night_talk"
@@ -1080,6 +1285,374 @@ func _check_first_line() -> void:
 	flags[FLOW.STATE_KEY].profile = ""
 	_expect(SCHEDULE.reserved(SLOT, 46, flags), "", "no reservation outside a full run")
 	_expect(SCHEDULE.pick(SLOT, 47, flags), "", "no callback outside a full run")
+
+
+# The same weekly slot now has reversible prompts before the old decision.
+func _check_barracks_reunion() -> void:
+	const N := preload("res://systems/BarracksReunion.gd")
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var before := [GameState.turn, GameState.event_log, GameState.cast, GameState.flags, LocaleManager.language]
+	GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL}}
+	for lang in LocaleManager.SHIPPING_LANGUAGES:
+		LocaleManager.set_language(lang)
+		for key in N.WORDS.data:
+			var text := N.line(key)
+			var ko: String = N.WORDS.data[key].ko
+			if text.is_empty() or text.count("{name}") != ko.count("{name}") or text.count("\n\n") != ko.count("\n\n"):
+				errors.append("Different reunion paragraph or name count " + key + " " + lang)
+		var original: Dictionary = DataRegistry.find_event(N.FIRST)
+		var snapshot := original.duplicate(true)
+		GameState.cast = {}
+		GameState.turn = 19
+		GameState.event_log = []
+		if N.resolve(original, {}, false) != snapshot:
+			errors.append("Replaced a legacy W19 meeting")
+		GameState.turn = 50
+		if N.resolve(original, {"event_id": N.FIRST}, false) != snapshot or N.resolve(original, {}, true) != snapshot:
+			errors.append("Replaced an old reunion in progress")
+		if not N.resolve(original, {}, false).description.begins_with(N.line("ring")):
+			errors.append("Missing call for save without the midnight conversation")
+		var previous := {"turn": 48, "event_id": FILM.FIRST_CLOSE, "choice_index": 1, "december_call": true}
+		for mask in range(32):
+			GameState.event_log = [previous]
+			GameState.cast = {}
+			var path := ""
+			var final: Dictionary
+			for step in range(N.LAST + 1):
+				var event := N.resolve(original, {"event_id": N.FIRST, "reunion_replies": path}, false)
+				if event.description.split("\n\n").size() != event.paragraph_backgrounds.size() or event != N.resolve(original, event, false):
+					errors.append("Reunion restore lost its place " + lang + path)
+				var choice: Dictionary = event.choices[(mask >> step) & 1]
+				if step < N.LAST:
+					if not choice.get("scene_prompt", false) or GameState.apply_choice(event, choice):
+						errors.append("Early reply committed a week")
+					if step == 0 and not event.description.begins_with(N.line("midnight")):
+						errors.append("Midnight call restarted")
+					if step == 3 and (event.choices[0].text == N.line("unsaid")) != (path[2] == "1"):
+						errors.append("Family disclosure was assumed")
+					path += str((mask >> step) & 1)
+				else:
+					final = event
+					if N.PRINT not in event.paragraph_backgrounds or not N.line("reply" + path[1]) in event.description:
+						errors.append("Lost photo or call response " + lang)
+					if choice.effects != snapshot.choices[0].effects or choice.give_items != ["artifact_jaehyuk_photo"] \
+							or choice.cast_effects.jaehyuk.affinity != 12 or "kept_distance" in choice.cast_effects.jaehyuk.flags:
+						errors.append("Nickname cost the friendship " + lang)
+					GameState.apply_cast_effect("jaehyuk", choice.cast_effects.jaehyuk)
+			GameState.event_log.append({"event_id": N.FIRST, "turn": 50, "reunion_replies": path, "choice_index": mask >> N.LAST})
+			if N.resolve(original, {}, true) != final or GameState.apply_choice(final, final.choices[0]):
+				errors.append("Reopened the first train settlement")
+			const AFTER := preload("res://systems/AfterChoice.gd")
+			var nickname := mask >> N.LAST
+			for answer in [0, 1]:
+				GameState.flags.erase(AFTER.BOOK)
+				var evening := AFTER.scene(50)
+				if evening.get("bg") != N.HOME or evening.get("source_pick") != nickname \
+						or not str(evening.get("text")).begins_with(N.line("call" + str(nickname))) \
+						or AFTER.commit(50, "cup", answer) != N.line("bus" + str(answer)) \
+						or not AFTER.scene(50).is_empty():
+					errors.append("Replayed the old bus stop after the first train " + lang)
+					continue
+				GameState.turn = 103
+				var call := AFTER.scene(103)
+				if not str(call.get("text")).begins_with(N.line("caller" + str(nickname))) \
+						or N.line("echo" + str(answer)) not in str(call.get("text")):
+					errors.append("Lost caller ID or the discharge memory " + lang)
+				GameState.turn = 50
+			GameState.flags.erase(AFTER.BOOK)
+			if not FILM.photo_due(55):
+				errors.append("Lost the invitation after a nickname")
+			var reply := N.resolve(DataRegistry.find_event(N.PHOTO), {}, false)
+			if N.line("rice" if path[1] == "0" else "holiday") not in reply.description:
+				errors.append("Wrong follow-up after the call")
+			for id in N.FOLLOW:
+				var old: Dictionary = DataRegistry.find_event(id)
+				var new := N.resolve(old, {}, false)
+				if id == N.GHOST:
+					if new.choices[2].result_text != N.line("search") or new.choices[2].requires_item != "artifact_jaehyuk_photo":
+						errors.append("Photo decision lost the station")
+				elif id == N.RECOVERY:
+					if new.description_if_known.jaehyuk_night_was_real != N.line("note_keep") \
+							or new.description_if_known.deleted_jaehyuk_photo != N.line("note_delete"):
+						errors.append("Wrong page in the loss notebook")
+				elif id == N.ECHO:
+					if N.line("echo") not in new.description or N.line("echo") not in new.description_if_known.arc_jaehyuk_aftermath_seen:
+						errors.append("Recalled a former confession")
+				elif new.description == old.description:
+					errors.append("Old text on " + id)
+				if new.choices.size() != old.choices.size():
+					errors.append("Lost continuation " + id)
+				for i in range(old.choices.size()):
+					for field in ["effects", "flags", "cast_effects", "give_items", "follow_up_event"]:
+						if new.choices[i].get(field) != old.choices[i].get(field):
+							errors.append("Changed continuation " + id + "/" + field)
+		_check_station_memory(lang)
+		if original != snapshot:
+			errors.append("Reunion changed the catalog")
+	GameState.turn = before[0]
+	GameState.event_log = before[1]
+	GameState.cast = before[2]
+	GameState.flags = before[3]
+	LocaleManager.set_language(before[4])
+
+
+
+func _check_reunion_photo_inventory() -> void:
+	# Last test in the isolated QA profile. Commit both versions of the scene.
+	const N := preload("res://systems/BarracksReunion.gd")
+	const PHOTO := "artifact_jaehyuk_photo"
+	for first_train in [false, true]:
+		for pick in [0, 1]:
+			GameState.turn = 116
+			GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL}}
+			GameState.event_log = []
+			GameState.cast = {}
+			GameState.inventory = [{"id": PHOTO, "quantity": 1}, {"id": "other", "quantity": 1}]
+			if first_train:
+				GameState.apply_cast_effect("jaehyuk", {"flags": ["first_train"]})
+			var event := N.resolve(DataRegistry.find_event(N.DARK), {}, false)
+			if N.recorded() != first_train or not GameState.has_item(PHOTO) \
+					or not GameState.apply_choice(event, event.choices[pick]) \
+					or GameState.has_item(PHOTO) != (pick == 0) or not GameState.has_item("other"):
+				errors.append("Reunion inventory mismatch %s/%d" % [first_train, pick])
+
+
+func _check_station_memory(lang: String) -> void:
+	const N := preload("res://systems/BarracksReunion.gd")
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	var old := [GameState.flags, GameState.event_log, GameState.turn]
+	var photo := {"id":"artifact_jaehyuk_photo"}
+	if DataRegistry.get_inventory_display_name(photo, "") != N.line("print_title") \
+			or DataRegistry.get_inventory_display_name({"id":42}, "original") != "original" \
+			or DataRegistry.get_inventory_display_name({"id":photo.id,"name":"personal"}, "personal") != "personal":
+		errors.append("First train inventory name " + lang)
+	for choice in [0, 1]:
+		GameState.turn = 230
+		GameState.event_log = [{"event_id":N.DARK,"turn":116,"choice_index":choice}]
+		GameState.flags = {}
+		if YEAR._jaehyuk_loss() != N.line("jhKept" if choice == 0 else "jhDeleted"):
+			errors.append("Lost the station decision " + lang)
+		for recovery in [0, 1]:
+			GameState.event_log.append({"event_id":N.RECOVERY,"turn":124,"choice_index":recovery})
+			var line := YEAR._jaehyuk_loss()
+			if choice == 0 and line != N.line("jhPhotoNote" if recovery == 0 else "jhPhotoAlarm"):
+				errors.append("Lost the station recovery " + lang)
+			if choice == 1 and line in [N.line("jhPhotoNote"), N.line("jhPhotoAlarm"), N.line("jhKept")]:
+				errors.append("Resurrected a deleted picture " + lang)
+			GameState.event_log.pop_back()
+	GameState.flags = old[0]
+	GameState.event_log = old[1]
+	GameState.turn = old[2]
+
+
+func _check_first_locker() -> void:
+	const L := preload("res://systems/FirstLocker.gd")
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var story: Control = preload("res://scenes/StoryMode.gd").new()
+	var previous: Array = [GameState.turn, GameState.event_log, GameState.money, GameState.flags]
+	GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL}}
+	var language := LocaleManager.language
+	for balance in [-1, 0, 1, 649999, 650000, 650001, 1499999, 1500000, 1500001, 2000000, 2150000, 2650000, 7500000]:
+		var paid := []
+		for item in L.amounts(balance, 650000):
+			if item.amount in paid or item.amount < 0 or item.amount > clampi(balance, 0, L.LIMIT):
+				errors.append("Impossible locker refund at %d" % balance)
+			paid.append(item.amount)
+		if not clampi(balance, 0, L.LIMIT) in paid or (balance > 650000 and not mini(balance - 650000, L.LIMIT) in paid):
+			errors.append("Missing full or rent-reserved refund at %d" % balance)
+	for locale in LocaleManager.SHIPPING_LANGUAGES:
+		LocaleManager.set_language(locale)
+		GameState.turn = 4
+		GameState.event_log = []
+		var offer: Dictionary = DataRegistry.find_event(L.OFFER)
+		var snapshot := offer.duplicate(true)
+		var question := L.resolve(offer, {}, false)
+		if L.resolve(offer, {"event_id": L.OFFER}, false) != snapshot or L.resolve(offer, {}, true) != snapshot:
+			errors.append("Old January save acquired a new question " + locale)
+		var room := L.next_step(question, 0)
+		var silent := L.next_step(question, 1)
+		var station := L.next_step(silent, 1)
+		if room.description == silent.description or station.background != L.LOCKERS or station.choices[1].effects.money != 2000000:
+			errors.append("The last station decision was moved to the phone " + locale)
+		for scene in [question, room, silent, station]:
+			if scene != L.resolve(offer, scene, false) or offer != snapshot:
+				errors.append("January choice did not restore " + locale)
+		for scene in [question, room, station]:
+			story.set("_current", scene)
+			var data: Dictionary = story.call("_with_minjun_thought", {"source_indices": [0], "pages": ["..."]})
+			if data.has("thought_source") != (scene.locker_step == "message"):
+				errors.append("Repeated rent calculation " + locale)
+		story.set("_dialogue_log_event_serial", 7)
+		story.set("_showing_choices", true)
+		story.set("_dialogue_log_entries", [
+			{"kind": "choice", "seq": 1, "event_id": L.OFFER, "event_serial": 7},
+			{"kind": "prose", "seq": 2, "event_id": L.OFFER, "event_serial": 7},
+			{"kind": "choice", "seq": 3, "event_id": L.OFFER, "event_serial": 7},
+			{"kind": "result", "seq": 4, "event_id": L.OFFER, "event_serial": 7},
+		])
+		var visible: Array = story.call("_dialogue_log_display_entries")
+		if visible.size() != 3 or visible.back().kind != "choice":
+			errors.append("Hidden previous reply or leaked result " + locale)
+		for stop in ["room", "station"]:
+			GameState.event_log = [{"event_id": L.OFFER, "turn": 4, "choice_index": 0, "locker_step": stop}]
+			var call: Dictionary = DataRegistry.find_event(FILM.DECEMBER_CALLBACKS.refused).duplicate(true)
+			FILM._december_conversation(call, "refused")
+			if (FILM.line("dec_pen") in call.description) != (stop == "station"):
+				errors.append("December remembered an unseen witness " + locale)
+			var alone := FILM.locker_record(DataRegistry.find_event("arc_year1_close_father_passed"))
+			if (L.line("six") in alone.description_if_known.kept_clean_hands) != (stop == "station"):
+				errors.append("Wrong shift in the solo notebook " + locale)
+		GameState.turn = 8
+		GameState.event_log = []
+		GameState.money = 2572300
+		var raw: Dictionary = DataRegistry.find_event(L.BANK)
+		var bank := L.resolve(raw, {}, false)
+		var form := L.next_step(bank, 0)
+		if L.next_step(form, form.choices.size() - 1) != bank or L.resolve(raw, form, false) != form:
+			errors.append("Refund preview/back changed the decision " + locale)
+		if L.resolve(raw, {"event_id": L.BANK}, false) != raw or L.resolve(raw, {}, true) != raw:
+			errors.append("Old February save was re-priced " + locale)
+		for cash in [0, 423000, 2572300]:
+			GameState.money = cash
+			form = L.next_step(bank, 0)
+			for i in range(form.choices.size() - 1):
+				var signed_event := L.next_step(form, i)
+				var payment := int(form.choices[i].locker_amount)
+				var choice: Dictionary = signed_event.choices[0]
+				if choice.effects.money != -payment or choice.flags != raw.choices[0].flags \
+						or choice.deferred_follow_up != L.TRACE or choice.deferred_delay != 16:
+					errors.append("Refund changed the June link " + locale)
+				GameState.event_log = [{"event_id": L.BANK, "turn": 8, "choice_index": 0,
+					"locker_step": "signed", "locker_label": signed_event.locker_label, "choice_cash": -payment}]
+				GameState.money = cash - payment
+				if L.returned() != payment or L.resolve(raw, {}, true).choices[0] != choice:
+					errors.append("February refund depended on today's balance " + locale)
+				var call: Dictionary = DataRegistry.find_event(FILM.DECEMBER_CALLBACKS.returned).duplicate(true)
+				FILM._december_conversation(call, "returned")
+				var book := {}
+				book.choices = [{}, {}, {}]
+				FILM._december_notebook(book, "returned", 0)
+				var june := L.resolve(DataRegistry.find_event(L.TRACE), {}, false)
+				if payment > 0 and payment != L.ORIGINAL:
+					var alone := FILM.locker_record(DataRegistry.find_event("arc_year1_close_father_passed"))
+					for passage in [june.choices[0].result_text, call.description, book.description, alone.description_if_known.escaped_dirty_money]:
+						if L.won(payment) not in passage:
+							errors.append("Wrong remembered payment " + locale + " " + str(payment))
+				if payment == 0 and (L.line("date") not in book.description or L.line("no_cash") not in call.choices[0].result_text):
+					errors.append("Empty balance was called a refund " + locale)
+				GameState.event_log = []
+				GameState.money = cash
+	story.free()
+	GameState.turn = previous[0]
+	GameState.event_log = previous[1]
+	GameState.money = previous[2]
+	GameState.flags = previous[3]
+	LocaleManager.set_language(language)
+
+
+# Old saves at the same choice index contain a different conversation.
+# Neither an account flag nor last run's gallery can supply this year's call.
+func _check_december_call() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var story: Control = preload("res://scenes/StoryMode.gd").new()
+	var language := LocaleManager.language
+	var previous: Array = [GameState.turn, GameState.flags, GameState.event_log]
+	for locale in LocaleManager.SHIPPING_LANGUAGES:
+		LocaleManager.set_language(locale)
+		for route in FILM.DECEMBER_CALLBACKS:
+			GameState.turn = 47
+			var reads := {"4": [{"event_id":"arc_temptation_01", "choice_index":0 if route == "refused" else 1}]}
+			if route != "refused":
+				reads["8"] = [{"event_id":"arc_temptation_fallout", "choice_index":0 if route == "returned" else 1}]
+			GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}}
+			GameState.event_log = []
+			var id: String = FILM.DECEMBER_CALLBACKS[route]
+			var raw: Dictionary = DataRegistry.find_event(id)
+			var old: Dictionary = raw.duplicate(true)
+			var call: Dictionary = story.call("_spoken_event", raw, false)
+			var label := "%s/%s" % [locale, route]
+			if not call.get("december_call", false) or not call.description.begins_with(FILM.line("dec_" + route)):
+				errors.append("Wrong January memory " + label)
+				continue
+			var greeting: String = story.call("_fmt", call.description)
+			if not LocaleManager.localize_player_name("김민준") in greeting or "{name}" in greeting:
+				errors.append("Missing formal greeting " + label)
+			if LocaleManager.format_story_player_name(call.description, "Robin") != call.description.replace("{name}", "Robin"):
+				errors.append("Custom greeting " + label)
+			if (FILM.line("dec_pen") in call.description) != (route != "refused") or call.choices[0].has("result_background"):
+				errors.append("Unwitnessed police visit " + label)
+			if route != "refused":
+				var places: Array = call.get("paragraph_backgrounds", [])
+				var counter := "police_evidence_reception"
+				if places != ["current_housing", "current_housing", counter, counter, counter, counter, "current_housing"] or not call.description.split("\n\n")[6] in FILM.line("dec_pen"):
+					errors.append("Wrong statement or home location " + label)
+			story.set("_read_only_replay", true)
+			if story.call("_spoken_event", raw, false) != old:
+				errors.append("Gallery borrowed a live call " + label)
+			story.set("_read_only_replay", false)
+			story.set("_pending_restore_context", {"event_id":id, "phase":"choices"})
+			if story.call("_spoken_event", raw, false) != old:
+				errors.append("Old decision replaced " + label)
+			story.set("_pending_restore_context", {})
+			GameState.flags.father_passed = true
+			if story.call("_spoken_event", raw, false).get("december_call", false):
+				errors.append("Call after death " + label)
+			GameState.flags.erase("father_passed")
+			var close: Dictionary = DataRegistry.find_event(FILM.FIRST_CLOSE)
+			for index in range(call.choices.size()):
+				GameState.turn = 47
+				GameState.event_log = [{"turn":47, "event_id":id, "choice_index":index}]
+				if story.call("_spoken_event", raw, true) != old:
+					errors.append("Old result replaced " + label)
+				GameState.turn = 48
+				if story.call("_spoken_event", close, false) != close:
+					errors.append("Old receipt invented a phone call " + label)
+				GameState.event_log[0].december_call = true
+				GameState.turn = 47
+				if story.call("_spoken_event", raw, true) != call:
+					errors.append("Call changed on restore " + label)
+				GameState.turn = 48
+				var night: Dictionary = story.call("_spoken_event", close, false)
+				var memory: String = [("dec_heard" if route=="refused" else "dec_hanger"), "dec_unsaid", "dec_laugh"][index]
+				if not FILM.line(memory) in night.description or not "{notebook_motive}" in night.description or not "{assets}" in night.description:
+					errors.append("Missing December memory " + label)
+				for i in range(3):
+					if not night.choices[i].result_text.ends_with(FILM.line("dec_midnight")) or night.choices[i].get("flags") != close.choices[i].get("flags"):
+						errors.append("Closing choice " + label)
+				if night.get("description_memory_if_known") != close.get("description_memory_if_known"):
+					errors.append("Lost a June receipt " + label)
+			if raw != old:
+				errors.append("Changed registry data " + id)
+			GameState.turn = 50
+			var reunion: Dictionary = DataRegistry.find_event(FILM.REUNION)
+			# An existing save at the old message keeps its exact route variant,
+			# including the December-specific replacement when the phone rang.
+			story.set("_pending_restore_context", {"event_id": FILM.REUNION, "december_call": true})
+			if story.call("_spoken_event", reunion, false) != reunion:
+				errors.append("Missed midnight call became a memory " + label)
+			GameState.event_log.append({"turn":48, "event_id":FILM.FIRST_CLOSE, "choice_index":1, "december_call":true})
+			var reply: Dictionary = story.call("_spoken_event", reunion, false)
+			for variant in ["description", "description_orthodox", "description_unorthodox"]:
+				if not str(reply.get(variant, "")).begins_with(FILM.line("dec_reunion")):
+					errors.append("Unidentified midnight caller " + label)
+				var given := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
+				if given in str(reply.get(variant, "")):
+					errors.append("Hardcoded player name " + label)
+			story.set("_pending_restore_context", {})
+			const NIGHT := preload("res://systems/BarracksReunion.gd")
+			var fresh: Dictionary = story.call("_spoken_event", reunion, false)
+			if fresh.description != NIGHT.line("midnight") + "\n\n" + NIGHT.line("uniform") \
+					or fresh.has("description_orthodox") or fresh.has("description_unorthodox"):
+				errors.append("The new reunion lost the midnight call " + label)
+			GameState.turn = 48
+			var late: Dictionary = story.call("_spoken_event", DataRegistry.find_event(FILM.CALL), false)
+			if late.get("description") != FILM.line("dec_hyunsu"):
+				errors.append("Hyunsu rewound the clock after midnight " + label)
+	story.free()
+	GameState.turn = previous[0]
+	GameState.flags = previous[1]
+	GameState.event_log = previous[2]
+	LocaleManager.set_language(language)
 
 
 func _check_race_return() -> void:

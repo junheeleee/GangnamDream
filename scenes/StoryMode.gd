@@ -36,6 +36,8 @@ const STORY_DEMO_RETURN_SCENE := \
 	"res://playtests/order124/StoryChoiceM1M6Playtest.tscn"
 const STORY_DEMO_SESSION_SCHEMA := 1
 const STORY_DEMO_MANUAL_SLOT := 10
+const REUNION := preload("res://systems/BarracksReunion.gd")
+const LOCKER := preload("res://systems/FirstLocker.gd")
 const W4_TEMPTATION := "arc_temptation_01"
 const W4_TEMPTATION_CUTS := preload("res://assets/w4_temptation_result_cuts.tres")
 const M03_JIYEON_CRASH := "arc_jiyeon_01_crash"
@@ -1526,7 +1528,7 @@ func _open_free_activities() -> void:
 	_activities.scene_place = _event_background_id if not _event_background_id.is_empty() else _opening_background_id()
 	_activities.local_only = true
 	var scene_id := str(_current.get("id", ""))
-	if DECISION_PHONE.shift_at_dawn(scene_id, _pending_result_choice_index, _pending_after_result) and _story_source_paragraph_index(_para_index) == 0:
+	if not _current.has("locker_step") and DECISION_PHONE.shift_at_dawn(scene_id, _pending_result_choice_index, _pending_after_result) and _story_source_paragraph_index(_para_index) == 0:
 		_activities.shift_source = scene_id
 	_activities.visit_finished.connect(_save_free_visit)
 	_activities.returned.connect(_return_from_free_activities)
@@ -2979,6 +2981,13 @@ func build_save_resume_context() -> Dictionary:
 			"next_serial": _dialogue_log_next_serial,
 		},
 	}
+	if _current.has("reunion_replies"):
+		resume_context["reunion_replies"] = _current.reunion_replies
+	if _current.has("locker_step"):
+		resume_context["locker_step"] = _current.locker_step
+		resume_context["locker_reply"] = _current.locker_reply
+	if _current.get("december_call", false):
+		resume_context["december_call"] = true
 	var exchange := _exchange_index(saved_paragraph_index)
 	if exchange >= 0 and not _showing_choices:
 		var span := _exchange_progress(_exchange_pages(source_paragraph_index, exchange))
@@ -4129,10 +4138,29 @@ func _fail_closed_chapter5_language_refresh(event_id: String) -> bool:
 
 func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 	var id := str(source.get("id", ""))
+	const SHOP := preload("res://systems/DaeunStore.gd")
+	if id == SHOP.MEMORY and not _read_only_replay:
+		return SHOP.remember(source, GameState.flags)
+	if id.begins_with("ep4_") and source.has("store_lines"):
+		return SHOP.resolve(source, {} if _read_only_replay else GameState.flags)
 	if id == CONSEQUENCES.MORNING_EVENT and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		return CONSEQUENCES.morning(source)
 	if not JIYEON_SPEECH.owns(id):
-		return source
+		if _read_only_replay:
+			return source
+		if FULL_STORY_FLOW.is_full_run() and id in [LOCKER.OFFER, LOCKER.BANK, LOCKER.SHIFT, LOCKER.TRACE]:
+			return LOCKER.resolve(source, _pending_restore_context, result_page)
+		if FULL_STORY_FLOW.is_full_run():
+			if id in REUNION.FOLLOW:
+				return REUNION.resolve(source, _pending_restore_context, result_page)
+			if id == REUNION.FIRST:
+				var night := REUNION.resolve(source, _pending_restore_context, result_page)
+				if night.has("reunion_replies"):
+					return night
+		# Do not replace a police interview already on screen in an older save.
+		if _pending_restore_context.get("event_id") == id and not _pending_restore_context.get("december_call", false):
+			return YEAR_ONE_CONTINUITY.locker_record(source)
+		return YEAR_ONE_CONTINUITY.locker_record(YEAR_ONE_CONTINUITY.december_scene(source, result_page))
 	var reading := ""
 	if _read_only_replay:
 		for key in JIYEON_SPEECH.READINGS:
@@ -4152,6 +4180,10 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if event_id == REUNION.FIRST and _current.has("reunion_replies") and not _read_only_replay:
+		return REUNION.resolve(localized, _current, _pending_after_result)
+	if event_id in [LOCKER.OFFER, LOCKER.BANK] and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
+		return LOCKER.resolve(localized, _current, _pending_after_result)
 	var curation_year := int(localized.get("year_scene_year", 0))
 	if curation_year > 0:
 		localized = localized.duplicate(true)
@@ -4191,6 +4223,9 @@ const MINJUN_THOUGHTS := preload("res://locale/minjun_thoughts.json")
 func _with_minjun_thought(data: Dictionary, choice := -1) -> Dictionary:
 	var id := str(_current.get("id", ""))
 	if _read_only_replay or not FULL_STORY_FLOW.is_full_run():
+		return data
+	# The rent calculation belongs only to the first text, not every stop.
+	if id == LOCKER.OFFER and _current.get("locker_step", "message") != "message":
 		return data
 	var scene: Dictionary = MINJUN_THOUGHTS.data.get(id,{})
 	var key := "before" if choice < 0 else str(choice)
@@ -4305,6 +4340,9 @@ func _introduce_at_bus_stop(id: String, idx: int) -> bool:
 		and idx in [0, 1, 2] and not YEAR_ONE_CONTINUITY.has_first_name()
 
 func _decision_result(id: String, idx: int, source: String) -> String:
+	if id == YEAR_ONE_CONTINUITY.ROOM_VIEWING:
+		var offered := _gallery_selector_matches(id, "arc_sangchul_met_seen") if _read_only_replay else YEAR_ONE_CONTINUITY.room_offer()
+		return YEAR_ONE_CONTINUITY.room_result(idx, source, offered)
 	if not _read_only_replay:
 		source = YEAR_ONE_CONTINUITY.opening_result(id, idx, source)
 		if id == YEAR_ONE_CONTINUITY.TEMPTATION_CLEAN and idx == 0 and GameState.turn == 8:
@@ -6073,6 +6111,8 @@ func _uses_goshiwon_art() -> bool:
 	return _resolve_story_background_id(CURRENT_HOUSING_ID) == "goshiwon_room"
 
 func _resolved_event_cg_id() -> String:
+	if _current.get("id") == preload("res://systems/DaeunStore.gd").OPENING and int(_current.get("cg_reveal_paragraph", 0)) > 0:
+		return ""
 	var cg_id := str(_current.get("cg", ""))
 	# The two-shot includes the gosiwon bed, desk and high window. At a
 	# later address use Jiyeon's indoor portrait over the actual room.
@@ -6341,7 +6381,6 @@ func _resolved_story_description(event: Dictionary) -> String:
 	var event_id := str(event.get("id", ""))
 	if not _read_only_replay:
 		desc_raw = YEAR_ONE_CONTINUITY.opening_page(event_id, desc_raw)
-		desc_raw = YEAR_ONE_CONTINUITY.first_broker_conversation(event_id, desc_raw)
 		if event_id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and not YEAR_ONE_CONTINUITY.has_first_name():
 			var paragraphs := desc_raw.split("\n\n")
 			paragraphs[1] = YEAR_ONE_CONTINUITY.line("errand_intro")
@@ -6413,6 +6452,9 @@ func _resolved_story_description(event: Dictionary) -> String:
 		desc_raw = str(event["description_long_gosiwon"])
 	elif not reading.is_empty():
 		desc_raw = str(event["description_" + reading])
+	# Personalize the selected reading, including a player who has already traded.
+	if not _read_only_replay:
+		desc_raw = YEAR_ONE_CONTINUITY.first_broker_conversation(event_id, desc_raw)
 	if event_id == YEAR_THREE.DAEUN_EVENING and _daeun_evening_investment and not _read_only_replay:
 		desc_raw = YEAR_THREE.evening_investment_line(desc_raw)
 	if event_id in YEAR_THREE.FOOD_MEMORIES:
@@ -7017,6 +7059,17 @@ func _dialogue_log_display_entries() -> Array:
 	var active_page := not _showing_choices and not _is_chapter_card \
 			and _para_index >= 0 and _para_index < _paragraphs.size()
 	var current_source := _story_source_paragraph_index(_para_index) if active_page else -1
+	# Replies in a multi-step offer keep the same weekly event ID. Earlier
+	# prompts were read in full before their choices and are safe to show.
+	var last_reply := 0
+	if (_current.has("locker_step") or _current.has("reunion_replies")) and not _pending_after_result:
+		for i in range(_dialogue_log_entries.size() - 1, -1, -1):
+			var row: Dictionary = _dialogue_log_entries[i]
+			if row.event_serial != _dialogue_log_event_serial:
+				break
+			if row.kind == "choice":
+				last_reply = int(row.seq)
+				break
 	for entry: Dictionary in _dialogue_log_entries:
 		var kind := str(entry.kind)
 		# Keep the internal choice receipt for save migration, but never show
@@ -7026,6 +7079,9 @@ func _dialogue_log_display_entries() -> Array:
 		if int(entry.event_serial) > _dialogue_log_event_serial:
 			continue
 		if int(entry.event_serial) == _dialogue_log_event_serial:
+			if last_reply > 0 and int(entry.seq) <= last_reply and kind in ["choice", "prose"]:
+				entries.append(entry.duplicate(true))
+				continue
 			if not _pending_after_result and (active_page or _showing_choices) and kind != "prose":
 				continue
 			if kind == "result" and _pending_after_result and int(entry.choice_index) != _pending_result_choice_index:
@@ -7216,7 +7272,7 @@ func _render_current():
 	var cold_w57_result := _is_w57_medication_scene() \
 		and str(_pending_restore_context.get("event_id", "")) == W57_FATHER_MEDICATION \
 		and str(_pending_restore_context.get("phase", "")) == "result"
-	_full_w19_reunion = str(_current.get("id", "")) == W19_JAEHYUK_REUNION \
+	_full_w19_reunion = str(_current.get("id", "")) == W19_JAEHYUK_REUNION and not _current.has("reunion_replies") \
 		and not _read_only_replay and not _is_public_story_demo() \
 		and GameState.story_return_scene != STORY_DEMO_RETURN_SCENE \
 		and FULL_STORY_FLOW.is_full_run() and FULL_STORY_FLOW.valid_session()
@@ -7350,7 +7406,10 @@ func _render_current():
 	var cold_daeun_outside := str(_current.get("id", "")) == "arc_daeun_02_regular" \
 		and str(_pending_restore_context.get("event_id", "")) == "arc_daeun_02_regular" \
 		and str(_pending_restore_context.get("phase", "")) in ["choices", "result"]
-	if cold_w167_result:
+	if _current.get("locker_step") == "station":
+		# The first offer's room tone belongs to the phone at home.
+		BGMPlayer.clear_ambience_immediate()
+	elif cold_w167_result:
 		BGMPlayer.clear_ambience_immediate()
 	elif w167_family_table:
 		# An old ambience layer cannot ring through into the quiet booking.
@@ -7467,7 +7526,18 @@ func _play_current_paragraph_audio(paragraph_index: int) -> void:
 		AudioManager.stop_sound("handset_tv")
 	if event_id == "arc_father_passing" and paragraph_index >= 2:
 		BGMPlayer.clear_ambience_immediate()
+	if _current.has("reunion_replies"):
+		if not _pending_after_result and paragraph_index == _current.get("vibration_at", -1):
+			AudioManager.play("phone_vibrate", -7.0)
+		return
 	BGMPlayer.play_scene_paragraph_music(_current, _event_cg_id, paragraph_index)
+	if event_id == LOCKER.OFFER and _current.has("locker_step"):
+		# The same phone cue follows the incoming text, not the old paragraph
+		# number each time the setting changes. The result has its own cues.
+		var incoming := int({"message": 2, "room": 0, "station": 5}.get(_current.locker_step, -1))
+		if paragraph_index != incoming:
+			return
+		paragraph_index = 1
 	AudioManager.play_scene_paragraph_cues(event_id, _event_cg_id, paragraph_index)
 	_pulse_presence_for_paragraph(event_id, paragraph_index)
 
@@ -7615,7 +7685,7 @@ func _maybe_change_event_background(paragraph_index: int) -> void:
 	_configure_living_scene()
 	# Location-driven ambience follows the rendered place on every prose
 	# cut. Authored sound sequences retain their own paragraph cues.
-	if BGMPlayer.scene_audio_intent_mode(str(_current.get("id", ""))) == "rendered_profile":
+	if _current.has("reunion_replies") or BGMPlayer.scene_audio_intent_mode(str(_current.get("id", ""))) == "rendered_profile":
 		BGMPlayer.update_event_ambience(_current, "", bg_id)
 
 func _w8_result_background_for_page(page_index: int) -> String:
@@ -7733,6 +7803,11 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 			page_locations = choice.get("result_paragraph_backgrounds", [])
 			if not page_locations.is_empty():
 				var source := _story_source_paragraph_index(_para_index)
+				if _current_uses_cg and choice.has("result_exit_at") and source >= int(choice.result_exit_at):
+					_current_uses_cg = false
+					_event_cg_id = ""
+					_event_cg_path = ""
+					_event_background_id = ""
 				var location := str(page_locations[clampi(source, 0, page_locations.size() - 1)])
 				returns_home = location == CURRENT_HOUSING_ID
 				background_id = _resolve_story_background_id(location)
@@ -7792,6 +7867,9 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 		if _pending_result_choice_index == 0 and source > 0:
 			# Only the first choice sees the open workbook inside his room.
 			background_id = "hyunsu_exam_room"
+		elif _pending_result_choice_index == 1 and source == 0:
+			# He takes both cans back to his own room before the later encounter.
+			background_id = _resolve_story_background_id(CURRENT_HOUSING_ID)
 		elif _pending_result_choice_index == 1 and source == 1 \
 				and _result_location_cut_page > 0 and _para_index < _result_location_cut_page:
 			# The eye contact after the sound stops belongs in the hall.
@@ -7856,9 +7934,15 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	var at_w234_boulevard := _is_w234_boulevard_result()
 	var at_moveout_street := _pending_after_result and event_id == GOSHIWON_MOVEOUT \
 		and _pending_result_choice_index == 0 and _story_source_paragraph_index(_para_index) >= 2
-	if _pending_after_result and event_id == W4_TEMPTATION \
+	if _pending_after_result and _current.has("locker_step") and event_id == W4_TEMPTATION and _pending_result_choice_index == 0:
+		var at_station: bool = _current.locker_step == "station"
+		if _story_source_paragraph_index(_para_index) >= (3 if at_station else 2):
+			background_id = LOCKER.DOCK
+		else:
+			background_id = str(_current.background)
+	elif _pending_after_result and event_id == W4_TEMPTATION \
 			and _pending_result_choice_index == 1 and _result_location_cut_page >= 0:
-		at_w4_locker = _story_source_paragraph_index(_para_index) == 1 \
+		at_w4_locker = (_current.has("locker_step") or _story_source_paragraph_index(_para_index) == 1) \
 			and _para_index < _result_location_cut_page
 		background_id = "subway_station_coin_lockers" if at_w4_locker else "goshiwon_room"
 	elif _pending_after_result and event_id == W234_SUMMIT:
@@ -7920,7 +8004,9 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 		_show_portrait(_resolved_story_surface_portrait_id(), bool(_current.get("bg_focus", false)))
 	_apply_story_surface_palette(false)
 	_configure_living_scene()
-	if not page_locations.is_empty():
+	if event_id == LOCKER.OFFER and _current.has("locker_step") and background_id == LOCKER.DOCK:
+		BGMPlayer.update_event_ambience({"background": background_id}, "", background_id)
+	elif not page_locations.is_empty():
 		# Let BGMPlayer keep a matching room tone through a closer shot.
 		# A flat and a villa share a texture. Use the saved dwelling
 		# to restore the correct sound on arrival.
@@ -8591,6 +8677,11 @@ func _apply_m23_parents_surface() -> void:
 		BGMPlayer.set_ambience("apartment", false)
 
 func _maybe_reveal_event_cg(paragraph_index: int, animate := true) -> void:
+	# Don't start the store's soundscape in the player's room.
+	if _current.get("id") == preload("res://systems/DaeunStore.gd").OPENING and not _pending_after_result and _event_cg_id.is_empty() \
+			and paragraph_index >= _event_cg_reveal_paragraph:
+		_event_cg_id = _current.cg
+		_event_cg_path = ImageRegistry.get_cg(_event_cg_id)
 	if _current_uses_cg or _event_cg_path.is_empty():
 		return
 	if _event_cg_reveal_paragraph <= 0 or paragraph_index < _event_cg_reveal_paragraph:
@@ -8684,6 +8775,10 @@ func _w133_listing_is_public(event: Dictionary) -> bool:
 	return choices.size() == 5 and GameState.choice_available(event, choices[3])
 
 func _initial_story_presentation(event: Dictionary) -> Dictionary:
+	if event.has("reunion_replies"):
+		if event.reunion_replies.length() in [0, REUNION.LAST]:
+			return {"channel": "narration", "participants": ["player"], "portrait_role": "none"}
+		return {"channel": "in_person", "participants": ["player", "jaehyuk"], "portrait_role": "present"}
 	var tags: Array = event.get("tags", [])
 	if "year_close" in tags and "year4" in tags and "jiyeon" in tags:
 		return {"channel": "video_call", "participants": ["player", "jiyeon"],
@@ -9016,6 +9111,8 @@ func _place_story_name(by_portrait: bool) -> void:
 
 
 func _dialogue_section() -> Dictionary:
+	if _current.has("reunion_replies"):
+		return {}
 	if not _pending_after_result and _current.get("id") == M23_PARENTS and not _visit_score.is_empty():
 		return _visit_score
 	var score: Dictionary = DataRegistry.story_rules.get("dialogue_staging", {}).get(str(_current.get("id", "")), {})
@@ -9118,6 +9215,13 @@ func _sync_departure_speaker() -> void:
 func _sync_dialogue_band_speaker() -> bool:
 	if not is_instance_valid(_story_handset):
 		return false
+	if _current.has("store_lines") and str(_current.get("id", "")).begins_with("ep4_"):
+		_story_handset.hide()
+		_name_tag.text = preload("res://systems/DaeunStore.gd").caption(_current,
+			_pending_result_choice_index if _pending_after_result else -1, _story_source_paragraph_index(_para_index), GameState.turn)
+		_name_panel.visible = not _showing_choices
+		_communication_badge.hide()
+		return true
 	_story_handset.hide()
 	# During the portrait cut the choice is committed, but the prose pages
 	# still belong to the prompt. A restored choice can point at its last thought.
@@ -9304,7 +9408,14 @@ func _show_portrait(portrait_id: String, bg_only: bool = false):
 	# 초상화 이미지가 실제로 있을 때만 액자 표시. 없으면(배경전용/플레이스홀더) 프레임 통째로 숨김.
 	if path != "" and ImageRegistry.has_texture(path):
 		_portrait.texture = ImageRegistry.load_texture(path)
-		if portrait_id in ["hyunsu_accounting", "hyunsu_civil_service"]:
+		if (portrait_id.begins_with("jaehyuk_reunion_") or portrait_id == "director_jo") and not _portrait_remote_inset and _portrait.texture:
+			# Keep the hem below the screen and both sleeves clear of the choice rail.
+			_bust_width = 464
+			_portrait_frame.offset_left = _portrait_base_left()
+			_portrait_frame.offset_right = _portrait_base_right()
+			_portrait_frame.offset_bottom = 22
+			_portrait_frame.offset_top = _portrait_frame.offset_bottom - _bust_width / _portrait.texture.get_size().aspect()
+		elif portrait_id in ["hyunsu_accounting", "hyunsu_civil_service"]:
 			_portrait.texture = _frame_hyunsu_portrait(_portrait.texture, portrait_id)
 		_portrait.modulate = Color.WHITE
 		_apply_story_portrait_surface()
@@ -9400,6 +9511,8 @@ func _clear_decision_phone() -> void:
 	_choice_box.offset_bottom = -48
 
 func _present_decision_phone(reply := "", answer := "", reading := false) -> void:
+	if _current.get("locker_step") == "station":
+		return
 	var id := str(_current.get("id", ""))
 	var wallet := ""
 	if id in PORTFOLIO_HABITS and not _read_only_replay and GameState.turn in range(37, 41):
@@ -11217,6 +11330,10 @@ func _choice_amounts(button: Button, quote: Dictionary, pay: int) -> VBoxContain
 			var delta: int = quote[key]
 			Readout.field(Readout.row(cash), Readout.word("deposit" if key == "cost" else "more_rent"),
 					("+" if delta > 0 else "") + LIVING.won(delta), Readout.sign_color(-delta), 18)
+		if quote.has("fee"):
+			var fee := int(quote.fee)
+			Readout.field(Readout.row(cash), YEAR_ONE_CONTINUITY.line("room_fee"),
+					("−" if fee > 0 else "") + LIVING.won(fee), Readout.sign_color(-fee), 18)
 	elif not quote.is_empty():
 		Readout.field(Readout.row(cash), Readout.word("paid"), "−" + LIVING.won(quote.cost), Readout.Brand.PAPER, 19)
 		var caption := str(quote.get("caption", Readout.word("short" if quote.left < 0 else "paid_left")))
@@ -11268,6 +11385,8 @@ func _add_choice_budget(button: Button, choice: Dictionary, index: int) -> void:
 			var deposit := int(next.deposit) - int(home.deposit)
 			var rent := int(next.expense) - int(home.expense)
 			quote = {"room": true, "cost": deposit, "left": rent}
+			if YEAR_ONE_CONTINUITY.room_offer():
+				quote["fee"] = -int(choice.get("effects", {}).get("money", 0))
 	var compare := _is_body_decision(str(_current.get("id", "")))
 	# Without a losing holding, this choice just closes the quote in apply_choice.
 	var observe_only: bool = GameState.is_expression_choice(choice) or (
@@ -11366,7 +11485,7 @@ func _show_choices():
 		group.modulate = Color(1, 1, 1, 0)
 		group.scale = Vector2(0.986, 0.986)
 		_choice_box.add_child(group)
-		var hold_seconds := 0.0 if _read_only_replay \
+		var hold_seconds := 0.0 if _read_only_replay or ch.has("locker_prompt") or ch.has("scene_prompt") \
 			else _hold_choice_seconds(str(_current.get("id", "")), i)
 		var btn = _make_choice_button(_choice_caption(ch, i), i, display_n, hold_seconds)
 		group.add_child(btn)
@@ -11969,6 +12088,26 @@ func _apply_choice_result_visual(choice: Dictionary) -> void:
 	else:
 		BGMPlayer.update_event_ambience(result_event, "", result_background_id)
 
+# A text reply or a walk to the station must not seal a weekly decision,
+# consume a PIN, award money, or create a second scheduled event.
+func _advance_prompt(next: Dictionary, index: int) -> void:
+	_record_dialogue_choice(_current.choices[index], index)
+	_stop_story_choice_countdown()
+	_cancel_hold_choice_tween()
+	_set_choice_dock_active(false)
+	_set_portrait_choice_focus(false)
+	_showing_choices = false
+	# A portrait cut at the new table must start on the first paragraph,
+	# never on the final page index of the previous conversation.
+	_para_index = 0
+	_current_transition_mode = "explicit_move" if _resolve_story_background_id(next.background) != _event_background_id else ""
+	_current = next
+	EventManager.current_event = _current
+	AudioManager.play("ink_confirm", -6.0)
+	AudioManager.play_haptic(&"commit_choice")
+	_render_current()
+
+
 func _on_choice(idx: int):
 	if _story_popup_open() or is_instance_valid(_activities):
 		return
@@ -11981,6 +12120,26 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
+	if _current.has("reunion_replies") and choice.get("scene_prompt", false):
+		if _showing_choices:
+			var path := str(_current.reunion_replies) + str(idx)
+			var fresh: Dictionary = DataRegistry.find_event(REUNION.FIRST)
+			_advance_prompt(REUNION.resolve(fresh, {"id": REUNION.FIRST, "reunion_replies": path}, false), idx)
+		return
+	if _current.has("locker_step"):
+		if not _showing_choices:
+			return
+		var next := LOCKER.next_step(_current, idx)
+		if not next.is_empty():
+			if next.locker_step != "signed":
+				_advance_prompt(next, idx)
+				return
+			# All payment sizes settle the same original bank option.
+			_current = next
+			EventManager.current_event = next
+			idx = 0
+			choices = _current.choices
+			choice = choices[idx]
 	var expression_choice := GameState.is_expression_choice(choice)
 	var current_event_id := str(_current.get("id", ""))
 	var chapter5_choice_transaction := not _read_only_replay \

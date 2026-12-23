@@ -123,7 +123,7 @@
     "choices": [
       {
         "text": "\"Then how far do you think I can go?\"",
-        "result_text": "\"Then how far do you think I can go?\" {name} asked.\n\n\"That I couldn't tell you,\" Sangchul said.\n\nHe set the calculator aside and took out a sheet of paper. Even before maintenance, the deposit and the first month's rent were more than he could scrape together just now. In his phone calendar {name} wrote “Check balance” on the last day of the month. He left the moving date blank."
+        "result_text": "\"Then how far do you think I can go?\" {name} asked.\n\n\"That I couldn't tell you,\" Sangchul said.\n\nSangchul handed {name} a coffee and laid a photo of another studio beside the calculator. One wall was almost all window.\n\n“It's a 5 million won deposit and 1.1 million won a month, fees included. What are you paying now?”\n\n“650,000 won.”\n\n“So in a year that's an extra…”\n\n“5.4 million won.”\nThey said it together. Sangchul took his hand off the calculator.\n\n“You're quick.”\n\n“So are you.”"
       }
     ]
   },
@@ -134,26 +134,26 @@
     "choices": [
       {
         "text": "\"Yes. I'd like to stay in Seoul.\"",
-        "result_text": "\"Yes. I'd like to stay in Seoul.\" {name} let go of the cup.\n\n\"Then let's start with the neighborhood.\"\n\nSangchul took out a sheet of paper. {name} added the first month's rent to the deposit. That was before maintenance. He'd have to see what he had left at the end of the month before setting a date."
+        "result_text": "\"Yes. I'd like to stay in Seoul.\" {name} let go of the cup.\n\n\"Then let's start with the neighborhood.\"\n\nSangchul took a photo off the glass door. It was the studio {name} had his eye on. One wall was almost all window.\n\n“It's a 5 million won deposit and 1.1 million won a month, fees included. What are you paying now?”\n\n“650,000 won.”\n\n“So in a year that's an extra…”\n\n“5.4 million won.”\nThey said it together. Sangchul took his hand off the calculator.\n\n“You're quick.”\n\n“So are you.”"
       }
     ]
   },
   {
     "id": "arc_sangchul_01_answer",
     "title": "The Question",
-    "description": "Sangchul balanced a pen on the blank memo sheet.\n\n\"Where do you want to live?\"\n\n\"...Gangnam.\"\n\nNo laugh. No admiration. Only the long hiss of tires over wet pavement beyond the glass.\n\n\"Gangnam isn't one neighborhood. An apartment? An address? Something to show people?\"\n\n{name} opened his mouth, then closed it. Every answer that came to mind sounded borrowed.\n\nSangchul set down the pen.\n\"That's why I'm asking. Why?\"",
+    "description": "Sangchul grinned and opened his ledger. He offered to call if anything cheaper came up. {name} wrote down his name and number.\n“I hear a bit of an accent there. Where are you from?”\n“Changwon.”\nThe stirrer stopped in the paper cup. After a moment Sangchul went back to stirring. There was nothing left to dissolve.\n\n\"Where do you want to live?\"\n\n“Gangnam.”\n\nNo laugh. No admiration. Only the long hiss of tires over wet pavement beyond the glass.\n\n“When I first came up from Chungcheong, my whole room was about as long as the stretch from here to that door.”\n\nHe looked where Sangchul was pointing. Could a man even stretch his legs out to sleep?\n\n“So why Gangnam, of all places?”",
     "choices": [
       {
         "text": "\"I... want to show my father. Just once.\"",
-        "result_text": "It was the first time he'd said the reason out loud.\n\"Where are you from?\" Sangchul asked.\n\"Changwon. Down south.\"\nSangchul stopped stirring the coffee in his paper cup for half a beat.\nThen he looked at {name} for a long moment and nodded.\n\"That 'why' is solid. Then that's enough.\"\n\"When you're shaken, it'll hold you.\" Sangchul set his business card on the memo sheet."
+        "result_text": "Sangchul turned toward the kettle. It clicked off.\n\n“Your father back in Changwon… is he doing all right?”\n\n“Sorry?”\n\n“Well, his son's up here in Seoul. I figured he might worry.”\n\nOn the way out, Sangchul handed {name} his card. He’d written another number on the back. “The one on the front is the office. This one’s my cell.”"
       },
       {
         "text": "\"Doesn't everyone want Gangnam if they have the money?\"",
-        "result_text": "Im Sangchul chuckled.\n\"I've never seen anyone who answers like that actually make it.\"\n\"If Gangnam is the goal, you won't make it. The ones who do see it as a means to an end.\"\n{name} didn't know yet what it meant. He left with just the business card."
+        "result_text": "“If you’re set on Gangnam, shall I put this one away?”\n\nSangchul reached for the photo of the big window. {name} quickly pinned down a corner.\n\n“Let me look a little longer.”\n\nOn the way out, Sangchul handed him his card. He’d written another number on the back. “The one on the front is the office. This one’s my cell.”"
       },
       {
         "text": "\"Because I refuse to lose. To this city.\"",
-        "result_text": "Im Sangchul set down his paper cup.\n\"...I said the same thing thirty years ago, when I came up from Chungcheong.\"\n\"That stubbornness got me this far. Two buildings. But I also lost a lot.\"\nSangchul looked up. He leaned a little closer to {name} to say the last part.\n\"Don't lose what matters on the way. If you're going, get there whole.\""
+        "result_text": "“That’s exactly what I said 30 years ago. Word for word.”\n\nSangchul cleared his throat. “A friend and I came up here together. We had a bet going. Who'd buy a building first.”\n\n“Who won?”\n\n“I did. Made the last payment, called him up. Number was out of service.”\n\nOn the way out, Sangchul handed {name} his card. He’d written another number on the back. “The one on the front is the office. This one’s my cell.”"
       }
     ]
   },
@@ -508,27 +508,27 @@
   },
   {
     "id": "arc_invest_guidance",
-    "title": "Make the Seed Money Work",
-    "description": "One evening after their first meeting, {name} returned to the Sinchon real-estate office. Im Sangchul held out a cup of tea.\n\n\"You thinking about investing?\"\n\nBefore answering, {name} looked at the man's hands. Hands that had worked.\nThick knuckles, an old callus beside the thumb.\n\n\"I am — but I don't know anything yet.\"\n\n\"That's the most honest answer there is.\" Im Sangchul smiled.\n\"Someone who knows nothing is the easiest to teach. It's the ones who pretend to know that are the problem.\"",
+    "title": "A Box of Instant Coffee",
+    "description": "On Wednesday evening, {name} went back to the real estate office in Sinchon with a box of instant coffee. Im Sangchul studied the front of the box, then turned it over and read the back.\n\n“Is this for that coffee you had here?”\n“Yes.”\n“A hundred packets?”\n“They wouldn't sell me just one.”\n\nSangchul put the box on a shelf and ran his palm across it. “Your father taught you to do that, I bet.”\nWhen {name} looked up, Sangchul added, “Mine did. If somebody treats you, it's your turn next time.”\nSangchul opened the box and took out a packet. “You're good with numbers. Ever bought stocks?”\n\n“How much does it take to get started?”\n\n“Say you've got 1 million won and you lose 50,000 won. Is that the same as losing 50,000 won when it's all you've got?”",
     "choices": [
       {
-        "text": "\"How should I start?\" — ask in earnest",
-        "result_text": "Sangchul thought for a long while before speaking.\n\"Start small at first. With money you can afford to lose and still learn from.\nYou lose some, and the market starts coming into focus.\"",
-        "bridge_summary": "He followed Sangchul's advice: enter the market only with enough to lose and learn from."
+        "text": "“How would you go about it?”",
+        "result_text": "“Start small. Only risk what you can afford to lose while you're learning.”\nSangchul wrote the date and a stock price in the margin of the newspaper and tore off the corner. “Imagine you bought at this price. Check again tomorrow. Leave the money in the bank.”",
+        "bridge_summary": "There was room for tomorrow's price on the scrap of newspaper Sangchul had given him."
       },
       {
-        "text": "\"Shouldn't saving come first?\"",
-        "result_text": "\"Saving's the foundation, sure. But saving alone will never get you there.\"\nSangchul said it with a smile.\n\"Anyway, give it some thought. There's no rush.\"\n{name} left the office. Something sat heavy in a corner of his chest.",
-        "bridge_summary": "Sangchul's warning that saving alone would never be enough stayed behind every calculation that week."
+        "text": "“Shouldn't I save up first?”",
+        "result_text": "“Of course. You need a place to live.”\nSangchul folded the paper and opened his listings. “Upstairs neighbor runs the washer every morning. Let's cross this one off.”",
+        "bridge_summary": "Sangchul dropped the subject of stocks and crossed the noisy apartment off the list."
       },
       {
-        "text": "\"I have my own way of doing things.\"",
-        "result_text": "\"Sure. You've got to figure it out for yourself in the end.\"\nSangchul laughed, unbothered.\n{name} left the office and opened the notebook. He wrote 'My way,' then stopped.\nThe pen left one dark dot beneath the empty line.",
-        "bridge_summary": "After rejecting Sangchul's method, he wrote 'My way' in the notebook and left the line beneath it empty."
+        "text": "“I'll do it my way.”",
+        "result_text": "“Fair enough. Write it down for me.”\nSangchul handed him a pen. {name} wrote “My way” in his notebook. A dot of ink slowly spread beneath it.",
+        "bridge_summary": "He wrote “My way” in his notebook and left the next line blank."
       }
     ],
-    "description_orthodox": "One evening after their first meeting, {name} returned to the Sinchon real-estate office. Im Sangchul held out a cup of tea.\n\n\"You thinking about investing?\"\n\n{name} left the cup where it was and looked first at the business card beside the handle. Its corners were worn. Three numbers had been written on the back in ballpoint pen.\n\n\"I am — but I don't know yet.\"\n\n\"That's the most honest answer there is.\" Im Sangchul smiled.\nHe did not pull the untouched cup back toward himself.",
-    "description_unorthodox": "One evening after their first meeting, {name} returned to the Sinchon real-estate office. Im Sangchul held out a cup of tea.\n\n\"You thinking about investing?\"\n\n\"Sure.\" {name} answered right away.\n\n\"Why?\"\n\nThat stung. Why. Too simple to call it the money; too long to explain if it was Gangnam.\n\n\"I haven't sorted it out yet.\"\n\n\"Let me know when you do.\" Im Sangchul smiled."
+    "description_orthodox": "On Wednesday evening, {name} went back to the real estate office in Sinchon with a box of instant coffee. Im Sangchul studied the front of the box, then turned it over and read the back.\n\n“Is this for that coffee you had here?”\n“Yes.”\n“A hundred packets?”\n“They wouldn't sell me just one.”\n\nSangchul put the box on a shelf and ran his palm across it. “Your father taught you to do that, I bet.”\n{name} ran a thumb along the edge of the business card in his pocket.\nWhen he looked up, Sangchul went on, “Mine did. If somebody treats you, it's your turn next time.”\nSangchul opened the box and took out a packet. “You're good with numbers. Ever bought stocks?”\n\n“How much does it take to get started?”\n\n“Say you've got 1 million won and you lose 50,000 won. Is that the same as losing 50,000 won when it's all you've got?”",
+    "description_unorthodox": "On Wednesday evening, {name} went back to the real estate office in Sinchon with a box of instant coffee. Im Sangchul studied the front of the box, then turned it over and read the back.\n\n“Is this for that coffee you had here?”\n“Yes.”\n“A hundred packets?”\n“They wouldn't sell me just one.”\n\nSangchul put the box on a shelf and ran his palm across it. “Your father taught you to do that, I bet.”\n{name} noticed Sangchul open a drawer and close it again at the mention of his father.\nWhen {name} looked up, Sangchul added, “Mine did. If somebody treats you, it's your turn next time.”\nSangchul opened the box and took out a packet. “You're good with numbers. Ever bought stocks?”\n\n“How much does it take to get started?”\n\n“Say you've got 1 million won and you lose 50,000 won. Is that the same as losing 50,000 won when it's all you've got?”"
   },
   {
     "id": "arc_opp_jiyeon_bunyang",
@@ -734,18 +734,18 @@
   {
     "id": "arc_sangchul_02_coffee",
     "title": "The Second Coffee",
-    "description": "Passing through the neighborhood, he noticed the light was on in Sangchul's office.\n\nHe hesitated, then pushed the door open.\nSangchul welcomed him. \"You came. Want a coffee?\"\n\nHe was unusually talkative today.\nHe talked about coming to Seoul from Chungcheong, a region south of Seoul, without knowing a soul, and the first day he set foot in Gangnam.\n\n\"Look at the people who made it into Gangnam. Every one of them had a connection somewhere.\nSomeone opened a door for them. The ones who knocked their way in alone — they're truly rare.\"\n\n\"In Seoul, people can tell at a glance you're fresh in from out of town.\nNow I'm the one who spots it. That's how I've made my living.\"\n\nAfter a brief silence, Sangchul added,\n\"Once you've got a bit of seed money, there's a place I want to take you. They get together once a month.\nProperty, construction, finance. I'll show you how things get done in Gangnam.\"",
+    "description": "Im Sangchul looked up as the door to his Sinchon office opened. “Hey. Coffee?”\n\nThe shopkeeper from next door leaned in. “Can I borrow a packet of coffee?”\nSangchul handed him a fistful. Once the door shut, {name} spoke up.\n\n“When's he paying you back?”\n“I'm the one paying him back.”\n\nSangchul filled the kettle. “When I first came to Seoul, I stayed at his place for three months. Shared a room with his kids.”\n“They're as tall as me now.” Sangchul held a hand over his head.\n\n“We get dinner once a month. A few builders come along, some of the people who put up the money. Want to join us once you've got a little saved?”",
     "description_if_known": {
-      "sangchul_truth_known": "Sangchul welcomed him. \"You came. Want some coffee?\"\n\nMinjun knows now what moves through this room.\n\nHometown stories. Gangnam stories. 'Doors get opened by people.'\nAmong the people he'd opened doors for — Dad was one of them.\nMinjun knew what lay behind that door.\n\nHe took the coffee and drank it.\nIt tasted more bitter."
+      "sangchul_truth_known": "Im Sangchul looked up as the door to his Sinchon office opened. “Hey. Coffee?”\n\nThe shopkeeper from next door leaned in. “Can I borrow a packet of coffee?”\nSangchul handed him a fistful. Once the door shut, {name} spoke up.\n\n“When's he paying you back?”\n“I'm the one paying him back. When I first came to Seoul, I slept at his place for three months.”\n\n“Anyone else you owe?”\nSangchul turned around with the tap still running. The kettle overflowed and soaked his sleeve before he shut it off. “Sure. You live long enough.”\n\nHe held out a paper cup, his cuff dripping. “We get dinner once a month. A few builders come along, some of the people who put up the money. All people you can trust. Want to join us once you've got a little saved?”\n\nHe'd said the same thing when he introduced Park Sangjin to {name}'s father. Someone you can trust. {name} held the coffee and didn't drink it."
     },
     "choices": [
       {
         "text": "\"Anytime. Please, take me there.\"",
-        "result_text": "Sangchul nodded.\n\"Alright. When you're ready, I'll be in touch.\nThere are things you need to see and learn in that room.\"\n\nWalking out of the office, {name} thought:\nsome doors don't open by knocking.\nSomeone has to open them from the inside."
+        "result_text": "“I'll call when we set a date.”\n\nSangchul opened his notebook. {name} craned his neck. A little penciled question mark sat beside his name. Sangchul rubbed it out."
       },
       {
         "text": "\"Thank you, but I'd like to try on my own for now.\"",
-        "result_text": "Sangchul looked at him for a moment. Then he smiled.\n\"Good. You need that confidence too.\nBut come find me when you hit a wall. The door's always open.\"\n\n{name} decided to see how far he could get on his own. He didn't know how long that would be enough."
+        "result_text": "“Can I still come by for coffee?”\n“Of course. Since when do you need an invitation for coffee?”\n\nSangchul didn't mention dinner again. On the way out, he pressed a packet of coffee into his visitor's hand."
       }
     ]
   },
@@ -754,7 +754,7 @@
     "title": "How Gangnam Turns",
     "description": "About a month after {name} closed his first-year ledger, Sangchul called.\n\"If you want to see that structure working in the real world, come with me this month.\"\n\nA private restaurant room in the heart of Gangnam. Business cards moved across every table, and big numbers were exchanged in soft voices. Construction firms, developers, investment syndicates. Sangchul introduced him to each one.\n\"This one's a friend of mine. Someone I'm keeping an eye on.\"\n\nOne name came up in conversation. \"What about Han Dowon Construction?\" someone asked. Sangchul changed the subject without a flicker. {name} made a point of remembering the name.\n\nOff to one side were people of a different air. 'Guaranteed returns.' 'Short-term high yield.' Spoken quietly, but the words resembled structures from the ledger.\n\nSangchul gave him a look. \"Don't mix with that lot. There's the real thing and the fake. Telling them apart is the skill.\"",
     "description_if_known": {
-      "sangchul_truth_known": "Sangchul made the introductions. \"This is a friend of mine. Someone I'm keeping an eye on.\"\n\nMinjun heard that phrase differently now.\n'Someone I'm keeping an eye on.' Had his father been introduced that way too?\n\nOne name came up: Han Dowon Construction.\nSangchul changed the subject without a flicker.\n\nMinjun knew what that name meant now.\nThe hardest part was sitting there and pretending he didn't."
+      "sangchul_truth_known": "Sangchul made the introductions. \"This is a friend of mine. Someone I'm keeping an eye on.\"\n\n{name} turned the words over in his mind.\n'Someone I'm keeping an eye on.' Had his father been introduced that way too?\n\nOne name came up: Han Dowon Construction.\nSangchul changed the subject without a flicker.\n\nHe knew what that name meant now.\nThe hardest part was sitting there and pretending he didn't."
     },
     "choices": [
       {
@@ -1484,14 +1484,21 @@
     "id": "arc_y1_room_viewing",
     "title": "Saturday Room Viewing",
     "description": "At eleven on Saturday morning, {name} stood on the third floor of a studio building seven minutes' walk from the subway station. The agent entered the door code, went in first, and switched on the fluorescent light. The empty room was three times the size of a goshiwon room, and a window took up nearly one whole wall.\n\n\"Five million won deposit, and one point one million a month for rent and maintenance together.\"\n\nThe goshiwon cost 650,000 won a month. This would be 450,000 won more each month, 5.4 million won a year. But this room had its own refrigerator, and no stranger's cough came through the wall. When he turned on the sink tap, the water knocked once and then ran straight.",
+    "description_if_known": {
+      "arc_sangchul_met_seen": "At eleven on Saturday morning, {name} reached the third floor and held the door for Sangchul. A paper cup in each hand, Sangchul nudged the door the rest of the way open with his shoulder. He hadn't spilled a drop of coffee.\n\n“Try the tap. It'll knock a bit at first.”\n\nSomething clunked under the sink and the water came gushing out. {name} turned off the tap and opened the window. The patch of sunlight on the floor was bigger than his room at the gosiwon.\n\n“The deposit's 5 million won. Rent's 1.1 million won a month, fees included. How was the walk from the station?”\n\n“Seven minutes on the dot.” The gosiwon cost 650,000 won a month. For another 450,000 won a month, he could stop queuing for the shower every morning.\n\nSangchul spread the lease on the windowsill. “The deposit goes straight to the landlord. My fee comes to 340,000 won…” He switched off his calculator. “Forget the fee. It's your first place.”\n\n“Why?”\n\nSangchul ran a finger through the dust on the sill. “Someone did the same for me when I got my first place.”"
+    },
     "choices": [
       {
-        "text": "\"I'll take this room.\" Sign the contract",
+        "text": "Sign and pay just the deposit",
         "result_text": "The agent spread two copies of the contract on the windowsill. {name} transferred the 5 million won deposit and picked up the pen only after the confirmation text arrived. The name box was narrower than he expected.\n\nThere were two door keys. He put one in his pocket and kept the other in his hand as he looked around the empty room once more. Four boxes would probably be enough for everything in the goshiwon room."
       },
       {
         "text": "Stay at the goshiwon for now",
         "result_text": "\"I'll save a little more and call you again.\" The agent nodded as if it were nothing and switched off the light. Only the light from the window stayed on the empty floor.\n\nOn the bus back, {name} typed \"5.4 million won\" into his phone notes and did not delete it. As he stepped into the goshiwon hallway, someone was putting water on for ramyeon. Today the sound felt a little less foreign."
+      },
+      {
+        "text": "Sign and pay the fee too",
+        "result_text": "{name} transferred the 5 million won deposit to the landlord and signed the lease. He sent Sangchul 340,000 won. A phone chimed in Sangchul’s pocket.\n\n“Please take it. I won’t sleep a wink otherwise.”\n\nSangchul looked at his phone for a long time before writing out a receipt. “Sleep well tonight, then.” He laid two keys on top of it."
       }
     ]
   }

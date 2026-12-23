@@ -9790,6 +9790,10 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     meeting_numbers = _jiyeon_meeting_numbers(key, source, target)
     if meeting_numbers is not None:
         notice_numbers = meeting_numbers
+    if key.startswith("events:ep4_"):
+        from daeun_ep4.quantities import chinese
+        money_pair = chinese(lang, key, numeric_context, target)
+        notice_numbers = (*money_pair, [])
     if notice_numbers is None:
         errors.extend(_numeric_errors(numeric_context, target))
     else:

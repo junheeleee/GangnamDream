@@ -66,7 +66,7 @@ TIME_ID_TOKENS = (
     "_after_visit",
     "_years_later",
 )
-TIME_TAGS = {"callback", "echo", "milestone", "chapter"}
+TIME_TAGS = {"callback", "echo", "milestone", "chapter", "time_cut"}
 
 RAIN_BACKGROUNDS = {
     "street_rainy", "street_rainy_bus_stop_wallet",
@@ -100,6 +100,8 @@ TRANSIT_BACKGROUNDS = {
     "seoul_subway_stopped_w161",
     "seoul_subway_platform_bench_w161",
     "subway_station_stairs",
+    "jaehyuk_first_train",
+    "first_fee_taxi",
     "subway_station_lost_found",
     "subway_station_coin_lockers",
     "seoul_subway_transfer_passage",

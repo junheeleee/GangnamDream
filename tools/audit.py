@@ -329,6 +329,10 @@ def check_events():
                         % (rel(p), eid))
             # choices
             for ci, ch in enumerate(e.get("choices", [])):
+                if "result_exit_at" in ch or "result_exit_background" in ch:
+                    if not eid.startswith("ep4_") or not ch.get("result_cg") or type(ch.get("result_exit_at")) is not int or not (
+                            0 < ch["result_exit_at"] < len(ch["result_text"].split("\n\n"))) or ch.get("result_exit_background") not in VALID_BACKGROUNDS:
+                        err(f"{eid} [{ci}] invalid illustrated return to the store")
                 if "result_paragraph_backgrounds" in ch:
                     pages = ch["result_paragraph_backgrounds"]
                     text = ch.get("result_text", "")
@@ -514,6 +518,14 @@ FLAG_READ_GD  = [
     re.compile(r'\bflags\["([A-Za-z0-9_]+)"\]\s*=='),
 ]
 CAST_READ_GD  = re.compile(r'cast_has_flag\(\s*"([a-z0-9_]+)"\s*,\s*"([A-Za-z0-9_]+)"')
+# Localized event builders also write cast_effects on a duplicated choice.
+# Only accept actual single-line assignments or appends with literal flags.
+CAST_WRITE_GD = re.compile(
+    r'^\s*\w+\.cast_effects\.([a-z0-9_]+)\.flags'
+    r'(?:\s*=\s*\[\s*((?:"[a-zA-Z0-9_]+"\s*,\s*)*"[a-zA-Z0-9_]+"\s*,?)\s*\]'
+    r'|\.append\(\s*("[a-zA-Z0-9_]+")\s*\))\s*(?:#.*)?$'
+)
+
 
 # Old saves can legitimately carry these receipts even after the current
 # authored producer has been retired. Keep each exception pinned to its exact
@@ -567,6 +579,13 @@ def _walk_event_flags(ev, game_sets, game_reads_json, cast_sets, cast_reads_json
                 continue
             for fl in _known_condition_flags(condition_key):
                 game_reads_json.setdefault(fl, []).append(where)
+    # DaeunStore.resolve selects a slot only when that marker actually occurs.
+    if str(ev.get("id", "")).startswith("ep4_") and isinstance(ev.get("store_lines"), dict):
+        paragraphs = [ev.get("description", ""), *(c.get("result_text", "") for c in ev.get("choices", []))]
+        for key in ev["store_lines"]:
+            marker, _, flag = key.partition(":")
+            if flag and flag != "default" and any(f"[[{marker}]]" in text for text in paragraphs):
+                game_reads_json.setdefault(flag, []).append(where)
     memory_dik = ev.get("description_memory_if_known", {})
     if isinstance(memory_dik, dict):
         for condition_key in memory_dik.keys():
@@ -679,6 +698,10 @@ def check_flags():
                 for pat in FLAG_READ_GD:
                     for name in pat.findall(line):
                         game_reads_gd.setdefault(name, []).append("%s:%d" % (rel(f), ln_no))
+                write = CAST_WRITE_GD.fullmatch(line)
+                if write:
+                    for flag in re.findall(r'"([a-zA-Z0-9_]+)"', write[2] or write[3]):
+                        cast_sets.add((write[1], flag))
                 for m in CAST_READ_GD.finditer(line):
                     cast_reads_gd.setdefault((m.group(1), m.group(2)), []).append(
                         "%s:%d" % (rel(f), ln_no))
@@ -736,7 +759,7 @@ OPPORTUNITY_KEYS = {"cost", "stake_ratio", "success_rate", "win_multiplier",
                     "loss_ratio", "luck_factor", "win_flag", "lose_flag", "skill_gain"}
 CAST_EFFECT_KEYS = {"affinity", "stage", "met", "flags"}
 # 이벤트 루트에서 허용되는 키 (스키마)
-EVENT_ROOT_KEYS = {"id", "title", "description", "category", "rarity", "weight",
+EVENT_ROOT_KEYS = {"store_lines", "id", "title", "description", "category", "rarity", "weight",
                    "hidden", "conditions", "tags", "cooldown", "choices",
                    "portrait", "portrait_if_known", "portrait_cut", "portrait_reveal_paragraph", "background", "bg_focus", "paragraph_backgrounds", "cg", "cg_if_known", "cg_reveal_paragraph", "speaker", "one_time", "_file",
                    "result_cg", "result_cg_reveal_paragraph", "result_background",
@@ -761,7 +784,7 @@ LIVING_SCENE_EFFECTS = {"none", "rain", "snow", "memory", "city_light", "firewor
 # apply_choice()가 실제로 처리하는 선택지 키 + 주석용 키
 CHOICE_KEYS = {"text", "text_if_moral", "conditions", "body_blocked_cue", "skill_blocked_cue", "effects", "flags", "follow_up_event",
                "follow_up_requires_flags", "result_text",
-               "result_cg", "result_cg_reveal_paragraph", "result_background", "result_ambience", "result_paragraph_backgrounds", "result_portrait_exit_paragraph",
+               "result_cg", "result_cg_reveal_paragraph", "result_background", "result_ambience", "result_exit_at", "result_exit_background", "result_paragraph_backgrounds", "result_portrait_exit_paragraph",
                "result_portrait",
                "opportunity", "cast_effects", "relationship_effects", "cash_purpose",
                "investment_effects", "market_buy", "market_sell", "tendency", "route", "grant_job",
@@ -1076,7 +1099,8 @@ def check_event_keys():
                     err('%s  [%s] portrait_reveal_paragraph는 1 이상의 문단 인덱스여야 함' % (rel(p), eid))
                 if not str(e.get("portrait", "")):
                     err('%s  [%s] portrait_reveal_paragraph에는 portrait가 필요함' % (rel(p), eid))
-                if str(e.get("cg", "")):
+                if str(e.get("cg", "")) and not (eid == "ep4_tuna" and
+                        0 < e["portrait_reveal_paragraph"] < e.get("cg_reveal_paragraph", 0) < len(e["description"].split("\n\n"))):
                     err('%s  [%s] portrait_reveal_paragraph는 전체화면 cg와 함께 쓸 수 없음' % (rel(p), eid))
             cond = e.get("conditions", {})
             if isinstance(cond, dict):

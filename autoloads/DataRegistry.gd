@@ -16,6 +16,8 @@ const EVENT_PATHS = [
 	"res://content/events/arc_midgame.json",
 	"res://content/events/arc_housing_keepsake.json",
 	"res://content/events/ng_plus_events.json",
+	"res://content/events/first_fee.json",
+	"res://content/events/daeun_store.json",
 	"res://content/events/arc_daeun.json",
 	"res://content/events/arc_specialization.json",
 	"res://content/events/chapter_cards.json",
@@ -1493,6 +1495,8 @@ func get_inventory_display_name(item: Dictionary, legacy_fallback: String) -> St
 			return legacy_fallback
 
 	var lang: String = LocaleManager.language
+	if item_id == "artifact_jaehyuk_photo" and GameState.cast_has_flag("jaehyuk", "first_train"):
+		return preload("res://locale/barracks_reunion.json").data.print_title[lang]
 	if lang != _inventory_display_loaded_language:
 		# set_language emits before reload. Preview that reload, not its old memory
 		# overrides; settings-only changes never enter this branch.

@@ -1,4 +1,361 @@
 {
+  "dec_title": {
+    "ko": "12월의 전화",
+    "en": "A Call in December",
+    "ja": "十二月の電話",
+    "zh-CN": "十二月的电话",
+    "zh-TW": "十二月的電話"
+  },
+  "dec_refused": {
+    "ko": "12월 셋째 주 목요일 저녁. {name}은 스팸 전화를 차단하다가 낯익은 번호를 하나 봤다.\n\n1월에 통장과 체크카드를 한 달만 빌려주면 200만원을 주겠다던 번호였다. 그날 바로 차단했는데도 끝 네 자리는 보자마자 기억이 났다.",
+    "en": "On the third Thursday evening in December, {name} was blocking a spam call when he spotted a familiar number on the list.\n\nIn January, someone had offered him two million won to borrow his bankbook and debit card for a month. He’d blocked them on the spot, but he still knew those last four digits.",
+    "ja": "十二月の第３木曜の夜。{name}は迷惑電話の着信を拒否しようとして、リストに見覚えのある番号を見つけた。\n\n一月に、通帳とキャッシュカードをひと月貸せば２００万ウォン払うと言ってきた番号だった。あの日すぐに着信拒否にしたのに、下四桁を見ただけで思い出した。",
+    "zh-CN": "十二月第三个星期四晚上，{name}在屏蔽骚扰电话时，看见黑名单上有个眼熟的号码。\n\n一月，有人发短信，说借用他的存折和借记卡一个月，给他200万韩元。他当时就把号码拉黑了，可一看尾号那四位数，立刻就想起来了。",
+    "zh-TW": "十二月第三個星期四晚上，{name}在封鎖騷擾電話時，看見名單上有個眼熟的號碼。\n\n一月，有人傳簡訊，說借用他的存摺和金融卡一個月，給他200萬韓元。他當時就封鎖了這個號碼，可是一看到末四碼，馬上就想起來了。"
+  },
+  "dec_returned": {
+    "ko": "월요일에 경찰서에서 전화가 왔다. 1월에 통장을 빌려 간 사람을 찾고 있다고 했다.\n\n“그때 문자를 보낸 번호, 아직 갖고 계세요? 은행에서 받으신 서류도 같이 보고 싶은데요.”\n\n수요일 오후 두 시. {name}은 경찰서에서 차단한 번호를 보여 주고 접수증을 폈다. 피해금 150만원 반환에 동의한 서명 위로 종이가 접혀 있었다. 펴도 자꾸 그 자리만 들떴다.",
+    "en": "The police called on Monday. They were looking for the person who’d taken his bankbook in January.\n\n“Do you still have the number they texted you from? We’d like to see the paperwork the bank gave you, too.”\n\nAt two on Wednesday afternoon, {name} showed the officer the blocked number and unfolded his receipt. The crease ran through his signature consenting to the return of 1.5 million won. The paper kept curling back up.",
+    "ja": "月曜、警察署から電話があった。一月に通帳を受け取った人物を捜しているという。\n\n「あのメッセージの送信元の番号、まだ分かりますか。銀行でもらった書類も見せていただきたいんです」\n\n水曜の午後二時。{name}は警察署で着信拒否にした番号を見せ、受付票を広げた。被害金１５０万ウォンの返金に同意した署名の上に折り目がついていた。何度伸ばしても、そこだけ浮いた。",
+    "zh-CN": "周一，警察局打来电话，说他们在找一月拿走他存折的人。\n\n“当时给您发短信的那个号码还在吗？银行给您的单据，我们也想看一下。”\n\n周三下午两点，{name}在警察局给警察看了黑名单上的号码，又摊开回执。折痕正好穿过他同意退还150万韩元被骗款项的签名。抹了好几次，纸还是翘起来。",
+    "zh-TW": "週一，警察局打來電話，說他們在找一月拿走他存摺的人。\n\n「當時傳簡訊給您的那個號碼還留著嗎？銀行給您的單據，我們也想看一下。」\n\n週三下午兩點，{name}在警察局給員警看了封鎖名單上的號碼，又攤開收執聯。折痕正好劃過他同意退還150萬韓元詐騙款項的簽名。壓平了好幾次，紙還是翹了起來。"
+  },
+  "dec_handed_over": {
+    "ko": "월요일에 경찰서에서 전화가 왔다. 1월에 지하철 보관함에 넣어 둔 통장과 체크카드 얘기였다.\n\n“그 뒤에 넘긴 게 더 있죠?”\n\n수요일 오후 두 시. {name}은 경찰서에서 문자 한 통을 소리 내 읽었다. “세 개 구할 수 있어요.” 자기가 보낸 답장이었다. 세 사람의 이름을 묻자 하나밖에 생각이 나지 않았다.",
+    "en": "The police called on Monday about the bankbook and debit card he’d left in a subway locker in January.\n\n“You handed over more after that, didn’t you?”\n\nAt two on Wednesday afternoon, {name} read a message aloud at the station. “I can get you three.” His own reply. When the officer asked for the three names, he could only remember one.",
+    "ja": "月曜、警察署から電話があった。一月に地下鉄のロッカーに入れた通帳とキャッシュカードの件だった。\n\n「その後にも渡してますね？」\n\n水曜の午後二時。{name}は警察署でメッセージを一つ読み上げた。「三つ用意できます」。自分が送った返事だった。三人の名前を聞かれると、一人しか思い出せなかった。",
+    "zh-CN": "周一，警察局打来电话，问起一月他放进地铁站储物柜的存折和借记卡。\n\n“后来你还交过别的，对吧？”\n\n周三下午两点，{name}在警察局念出一条短信。“我能弄到三套。”是他自己回的。警察问起那三个人的名字，他只想起一个。",
+    "zh-TW": "週一，警察局打來電話，問起一月他放進捷運站置物櫃的存摺和金融卡。\n\n「後來你還交過別的，對吧？」\n\n週三下午兩點，{name}在警察局唸出一封簡訊。「我能弄到三套。」是他自己回的。警察問起那三個人的名字，他只想起一個。"
+  },
+  "dec_pen": {
+    "ko": "얘기를 마치고 나오는데 복도에 앉은 남자가 볼펜을 흔들고 있었다. 왼쪽 작업화 끈만 주황색이었다.\n\n“저기, 볼펜 좀 빌려주실래요?”\n\n{name}이 볼펜을 내밀자 남자는 서류의 빈칸을 짚었다. “왜 그랬는지 쓰라는데, 월세라고만 써도 돼요?”\n\n그날 저녁, 방에 돌아와 수첩을 펴고서야 볼펜을 두고 온 걸 알았다.",
+    "en": "On his way out, he saw a man on a bench in the hall shaking a ballpoint. Only his left work boot had an orange lace.\n\n“Excuse me. Could I borrow a pen?”\n\n{name} held one out. The man pointed to a blank on the form. “They want to know why I did it. Can I just put ‘rent’?”\n\nIt wasn’t until he opened his notebook back home that evening that he realized he’d left the pen behind.",
+    "ja": "話を終えて出ると、廊下の椅子に座った男がボールペンを振っていた。作業靴の左の紐だけがオレンジ色だった。\n\n「すみません、ペン貸してもらえますか」\n\n{name}が差し出すと、男は書類の空欄を指さした。「理由を書けって言われたんですけど、家賃ってだけでもいいんですかね」\n\nその晩、部屋に帰って手帳を開いてから、ペンを置いてきたことに気づいた。",
+    "zh-CN": "谈完出来时，走廊里坐着个男人，正甩着一支圆珠笔。他脚上那双工鞋，只有左脚的鞋带是橙色的。\n\n“打扰一下，能借支笔吗？”\n\n{name}把笔递过去，男人指着表上的空白。“他们让我写为什么这么干。光写‘房租’行吗？”\n\n晚上回到住处，翻开记事本，他才想起没把笔拿回来。",
+    "zh-TW": "談完出來時，走廊裡坐著個男人，正甩著一支原子筆。他腳上那雙工作鞋，只有左腳的鞋帶是橘色的。\n\n「不好意思，能借支筆嗎？」\n\n{name}把筆遞過去，男人指著表格上的空白處。「他們要我寫為什麼這麼做。只寫『房租』可以嗎？」\n\n晚上回到住處，翻開記事本，他才想起沒把筆拿回來。"
+  },
+  "dec_voice": {
+    "ko": "그때 전화가 왔다. {name}은 화면도 보지 않고 짧게 숨을 들이마셨다.\n\n“네, {name}입니다.”\n\n잠깐 말이 없었다. 전화기 너머로 퀴즈를 내는 사회자의 목소리가 들렸다.\n\n“…니도 인자 서울 사람 다 됐네.”\n“아, 예. 아버지.”\n\n아버지 대신 빚 독촉 전화를 받던 시절, 상대는 사투리를 듣자마자 반말부터 했다. 그래서 전화가 오면 뉴스에서 들은 말투를 흉내 냈다. 그때 아버지는 방문 하나를 사이에 두고 앉아 있었다.\n\n“연말인데 안 내려오나.”\n“일이 좀 있어서요.”\n“그래. 밥은 묵었나.”\n“예. 묵었어요.”\n\n평소 같으면 여기서 끊었다. 아버지가 텔레비전 소리를 줄였다.",
+    "en": "His phone rang. Without looking, {name} took a quick breath and answered.\n\n“Hello, {name} speaking.”\n\nA moment of quiet. He could hear a quiz show on TV.\n\n“You sound just like a Seoul boy now.”\n“Oh. Hi, Dad.”\n\nIt had started when he took calls from the debt collectors for his father. As soon as they heard his hometown accent, they’d talk down to him. So he’d copied the newsreaders on TV. His father had sat on the other side of the bedroom door, listening.\n\n“Coming home for New Year’s?”\n“I’ve got work.”\n“Right. Had something to eat?”\n“I have.”\n\nThat was usually where they hung up. The quiz show got quieter.",
+    "ja": "電話が鳴った。{name}は画面も見ずに、短く息を吸って出た。\n\n「はい、{name}でございます」\n\n少し間があって、テレビのクイズ番組の音が聞こえた。\n\n「……お前もすっかりソウルの人間になったなあ」\n「あ、なんだ。父さん」\n\n父に代わって借金の催促の電話に出るようになった頃からだ。地元の言葉で出ると、相手はすぐに横柄な口をきいた。それでニュースのアナウンサーの話し方をまねた。あの頃、父はドア一枚隔てたところに座っていた。\n\n「暮れには帰ってこんのか」\n「ちょっと仕事があって」\n「そうか。飯は食ったか」\n「うん、食べたよ」\n\nいつもならここで切っていた。受話口の向こうでクイズ番組の音が小さくなった。",
+    "zh-CN": "手机响了。{name}没看屏幕，吸了口气就接了。\n\n“您好，我是{name}。”\n\n那头静了一会儿，能听见电视里答题节目的声音。\n\n“……你这口音都跟首尔人一样了。”\n“啊，爸。”\n\n他替父亲接催债电话时就养成了这个习惯。一听见他讲家乡话，对方说话就不客气了。于是他学着新闻主播的腔调接电话。那时候父亲就坐在房门的另一边。\n\n“年底了，不回来吗？”\n“还有点活儿。”\n“行吧。吃饭没？”\n“嗯，吃了。”\n\n往常说到这儿就挂了。电话那头，答题节目的声音小了下去。",
+    "zh-TW": "手機響了。{name}沒看螢幕，吸了口氣就接了。\n\n「您好，我是{name}。」\n\n那頭靜了一會兒，聽得見電視上益智節目的聲音。\n\n「……你這口音都跟首爾人一樣了。」\n「啊，爸。」\n\n他替父親接討債電話時就養成了這個習慣。一聽見他講家鄉話，對方說話就不客氣了。於是他學著新聞主播的腔調接電話。那時父親就坐在房門的另一邊。\n\n「年底了，不回來嗎？」\n「還有點工作。」\n「好吧。吃飯沒？」\n「嗯，吃了。」\n\n往常說到這裡就掛了。電話那頭，益智節目的聲音小了下來。"
+  },
+  "dec_tell_refused": {
+    "ko": "“아버지, 저 1월에 이상한 문자를 받았어요.”",
+    "en": "“Dad, I got a strange text back in January.”",
+    "ja": "「父さん、一月に変なメールが来たんだ」",
+    "zh-CN": "“爸，一月我收到过一条奇怪的短信。”",
+    "zh-TW": "「爸，一月我收到過一封奇怪的簡訊。」"
+  },
+  "dec_say_refused": {
+    "ko": "“통장을 한 달만 빌려주면 200만원을 준대요.”\n\n텔레비전 소리가 뚝 끊겼다.\n\n“줬나?”\n“아뇨. 바로 차단했어요.”\n\n아버지가 길게 숨을 내쉬었다. “그라모 됐다. 됐다.”\n\n“그 돈이면 월세 몇 달 치인가, 계산은 해 봤어요.”\n“…그래도 안 줬다 아이가.”\n\n방청객들이 한꺼번에 웃었다. 아버지가 다시 소리를 키웠다.",
+    "en": "“They offered me two million won to borrow my bankbook for a month.”\n\nThe TV went silent.\n\n“Did you give it to them?”\n“No. I blocked them right away.”\n\nHis father let out a long breath. “Good. Good.”\n\n“I did work out how many months of rent it’d cover.”\n“But you didn’t give it to them, did you?”\n\nThe studio audience burst out laughing. His father had turned the sound back up.",
+    "ja": "「通帳をひと月貸せば２００万ウォンくれるって」\n\nテレビの音がぷつりと消えた。\n\n「渡したんか」\n「ううん。すぐ着信拒否にしたよ」\n\n父は長く息を吐いた。「なら、ええ。ええんや」\n\n「それで家賃が何か月払えるか、計算はしてみたけどね」\n「……でも渡さんかったんやろ」\n\n観客がどっと笑った。父が音量を戻していた。",
+    "zh-CN": "“说借我的存折用一个月，给我200万韩元。”\n\n电视一下子没了声音。\n\n“你给了？”\n“没有。当场就拉黑了。”\n\n父亲长长地舒了口气。“那就好，那就好。”\n\n“不过，我算了一下那笔钱能交几个月房租。”\n“……可你没给啊。”\n\n观众席上传来一阵哄笑。父亲又把音量调大了。",
+    "zh-TW": "「說借我的存摺用一個月，給我200萬韓元。」\n\n電視突然沒了聲音。\n\n「你給了？」\n「沒有。我馬上就封鎖了。」\n\n父親長長地舒了口氣。「那就好，那就好。」\n\n「不過，我算了一下那筆錢能繳幾個月房租。」\n「……可是你沒給啊。」\n\n現場觀眾一陣哄笑。父親又把音量調大了。"
+  },
+  "dec_tell": {
+    "ko": "“아버지, 저 오늘 경찰서 갔다 왔어요.”",
+    "en": "“Dad, I went to the police station today.”",
+    "ja": "「父さん、今日、警察に行ってきたんだ」",
+    "zh-CN": "“爸，我今天去了趟警察局。”",
+    "zh-TW": "「爸，我今天去了趟警察局。」"
+  },
+  "dec_say_returned": {
+    "ko": "“1월에 돈 받고 통장을 빌려줬어요. 은행에 가서 돌려주겠다고 서명도 했는데, 오늘 그 종이를 들고 갔다 왔어요.”",
+    "en": "“Someone paid me to lend them my bankbook in January. I signed a form at the bank agreeing to return the money. I took it to the station today.”",
+    "ja": "「一月にお金をもらって通帳を貸したんだ。銀行で返金に同意する書類に署名して、今日、それを持っていった」",
+    "zh-CN": "“一月我收了钱，把存折借给了别人。后来去银行签了字，同意退款。今天我把那张单子带过去了。”",
+    "zh-TW": "「一月我收了錢，把存摺借給別人。後來去銀行簽了名，同意退款。今天我把那張單子帶過去了。」"
+  },
+  "dec_say_handed_over": {
+    "ko": "“1월에 돈 받고 통장을 빌려줬어요.”\n\n거기서 한 번 멈췄다. “그 뒤에 남의 것도 세 개 더 넘겼어요.”",
+    "en": "“Someone paid me to lend them my bankbook in January.”\n\nHe paused. “Then I handed over three more. Other people’s.”",
+    "ja": "「一月にお金をもらって通帳を貸したんだ」\n\n一度、言葉が途切れた。「そのあと、他の人のも三つ渡した」",
+    "zh-CN": "“一月我收了钱，把存折借给了别人。”\n\n他顿了顿。“后来又交了三本，都是别人的。”",
+    "zh-TW": "「一月我收了錢，把存摺借給別人。」\n\n他停了一下。「後來又交了三本，都是別人的。」"
+  },
+  "dec_last_bus": {
+    "ko": "의자가 바닥에 끌렸다.\n\n“니 지금 어데고.”\n“집이요.”\n“혼자가?”\n\n옷걸이 부딪치는 소리가 났다. “막차 있제. 내 지금 가까?”\n\n{name}이 세 번쯤 괜찮다고 하고 나서야 아버지가 도로 앉았다. 둘 다 끊지 않았다. 통화 시간이 18분을 넘었다.\n\n“아버지, 아직 계세요?”\n“어. 여기 있다.”",
+    "en": "A chair scraped across the floor.\n\n“Where are you?”\n“Home.”\n“All alone?”\n\nCoat hangers clattered. “I can still catch the last bus. Want me to come?”\n\nIt took three tries for {name} to convince his father to sit back down. Neither hung up. The call timer passed eighteen minutes.\n\n“Dad? Still there?”\n“Yeah. I’m here.”",
+    "ja": "椅子を引く音がした。\n\n「今どこや」\n「家だよ」\n「一人か」\n\nハンガーがぶつかった。「まだ最終のバスがある。今から行こか」\n\n{name}が三度ほど大丈夫だと言うと、ようやく父は座り直した。どちらも切らなかった。通話時間が１８分を過ぎた。\n\n「父さん、まだいる？」\n「ああ。ここにおるよ」",
+    "zh-CN": "椅子在地板上刮了一下。\n\n“你现在在哪儿？”\n“在家。”\n“就你一个人？”\n\n衣架碰得直响。“还赶得上末班车。爸现在过去？”\n\n{name}说了三遍没事，父亲才坐回去。两个人都没挂。通话时间过了18分钟。\n\n“爸，你还在吗？”\n“嗯，在呢。”",
+    "zh-TW": "椅子在地板上刮了一下。\n\n「你現在在哪裡？」\n「在家。」\n「就你一個人？」\n\n衣架碰得直響。「還趕得上末班車。爸現在過去好不好？」\n\n{name}說了三次沒事，父親才坐回去。兩個人都沒掛。通話時間過了18分鐘。\n\n「爸，你還在嗎？」\n「嗯，在啊。」"
+  },
+  "dec_quiet": {
+    "ko": "“예. 아버지, 주무세요.”",
+    "en": "“Good night, Dad.”",
+    "ja": "「うん。父さん、おやすみ」",
+    "zh-CN": "“嗯。爸，早点睡。”",
+    "zh-TW": "「嗯。爸，早點睡。」"
+  },
+  "dec_short": {
+    "ko": "“그래. 끊어라.”\n\n통화 시간 23초. {name}은 화면이 꺼질 때까지 휴대폰을 들고 있었다. 창원에서는 지금쯤 텔레비전 소리가 도로 커졌을 것이다.",
+    "en": "“All right. Good night.”\n\nTwenty-three seconds. {name} held the phone until the screen went dark. His father had probably turned the TV back up by now in Changwon.",
+    "ja": "「そうか。じゃあな」\n\n通話時間は２３秒。{name}は画面が消えるまで携帯を手にしていた。昌原ではもうテレビの音が大きくなっている頃だった。",
+    "zh-CN": "“好，挂吧。”\n\n通话时长23秒。{name}握着手机，直到屏幕暗了下去。昌原那边，电视的音量大概已经调回去了。",
+    "zh-TW": "「好，掛吧。」\n\n通話時間23秒。{name}握著手機，直到螢幕暗了下去。昌原那邊，電視的音量大概已經調回去了。"
+  },
+  "dec_ask": {
+    "ko": "“아버지, 그때 제 목소리 방까지 다 들렸어요?”",
+    "en": "“Dad, could you hear me through the door back then?”",
+    "ja": "「父さん、あの頃、部屋まで声が聞こえてた？」",
+    "zh-CN": "“爸，那时候你在屋里都听得见我说话吗？”",
+    "zh-TW": "「爸，那時候你在房裡都聽得見我講話嗎？」"
+  },
+  "dec_ask_back": {
+    "ko": "“니 첫마디가 맨날 똑같았다.”\n“뭐라고 했는데요?”\n\n아버지가 목을 가다듬었다. “네, {name}입니다.”\n\n끝을 살짝 올리는 것까지 똑같았다. {name}이 먼저 웃었다. 아버지도 따라 웃었다.",
+    "en": "“You always started the same way.”\n“What did I say?”\n\nHis father cleared his throat. “Hello, {name} speaking.”\n\nEven the little rise at the end was right. {name} laughed first. His father joined in.",
+    "ja": "「お前、出だしはいつも同じだったな」\n「何て言ってた？」\n\n父がせき払いをした。「はい、{name}でございます」\n\n語尾がちょっと上がるところまでそっくりだった。{name}が先に笑い、父もつられて笑った。",
+    "zh-CN": "“你第一句总是一样的。”\n“我说什么了？”\n\n父亲清了清嗓子。“您好，我是{name}。”\n\n连尾音微微上扬的那一下都学得一模一样。{name}先笑了，父亲也跟着笑了。",
+    "zh-TW": "「你第一句總是一樣的。」\n「我說什麼了？」\n\n父親清了清喉嚨。「您好，我是{name}。」\n\n連尾音微微上揚的那一下都學得一模一樣。{name}先笑了，父親也跟著笑了。"
+  },
+  "dec_desk": {
+    "ko": "12월 31일 밤. {name}은 영수증을 한쪽으로 밀고 수첩 첫 장을 폈다.\n\n‘{notebook_motive}’\n\n그 아래 ‘30억. 5년.’이라고 꾹꾹 눌러 쓴 자국이 뒷장에서도 만져졌다. 휴대폰에 찍힌 총자산은 {assets}.",
+    "en": "On the last night of December, {name} pushed the receipts aside and opened his notebook to the first page.\n\n“{notebook_motive}”\n\nBelow that, he’d written “Three billion won. Five years.” He’d pressed so hard he could feel the letters on the next page. His phone showed total assets of {assets}.",
+    "ja": "大晦日の夜。{name}はレシートを脇に寄せ、手帳の最初のページを開いた。\n\n「{notebook_motive}」\n\nその下には「３０億ウォン。５年」。よほど強く書いたのか、次のページにも指でなぞれるほどの跡が残っていた。携帯に表示された総資産は{assets}。",
+    "zh-CN": "十二月三十一日晚上，{name}把一摞收据推到一旁，翻开记事本第一页。\n\n“{notebook_motive}”\n\n下面写着“30亿韩元。5年。”落笔太重，下一页都能摸到笔痕。手机上显示的总资产是{assets}。",
+    "zh-TW": "十二月三十一日晚上，{name}把一疊收據推到一旁，翻開記事本第一頁。\n\n「{notebook_motive}」\n\n下面寫著「30億韓元。5年。」下筆太重，下一頁都摸得到筆痕。手機上顯示的總資產是{assets}。"
+  },
+  "dec_clock": {
+    "ko": "자정까지 4분 남았다. {name}은 연필을 들고 첫 줄을 다시 읽었다.",
+    "en": "Four minutes to midnight. {name} picked up a pencil and read the first line again.",
+    "ja": "年が明けるまであと４分。{name}は鉛筆を手に、一行目を読み返した。",
+    "zh-CN": "离零点还有4分钟。{name}拿起铅笔，又读了一遍第一行。",
+    "zh-TW": "離午夜還有4分鐘。{name}拿起鉛筆，又讀了一遍第一行。"
+  },
+  "dec_page_refused": {
+    "ko": "1월 월세 옆에는 새벽 4시 20분이라고 적혀 있었다. 반장이 나오라고 했던 시각이었다.",
+    "en": "Next to January’s rent he’d written 4:20 a.m., the time the foreman had told him to come in.",
+    "ja": "一月の家賃の横には早朝４時２０分。班長に来るよう言われた時刻だった。",
+    "zh-CN": "一月的房租旁写着凌晨4点20分。那是工头叫他去上工的时间。",
+    "zh-TW": "一月的房租旁寫著凌晨4點20分。那是工頭叫他去上工的時間。"
+  },
+  "dec_page_returned": {
+    "ko": "1월에 받은 200만원 밑에 150만원 반환 동의서를 낸 날짜를 적었다. 지갑에서 접수증을 꺼내다 접힌 자리가 조금 찢어졌다.",
+    "en": "Under the two million won he’d received in January, he wrote the date he’d signed the form agreeing to return 1.5 million won. The receipt tore a little along the crease as he took it out of his wallet.",
+    "ja": "一月に受け取った２００万ウォンの下に、１５０万ウォンの返金同意書を出した日付を書いた。財布から受付票を出すと、折り目が少し破れた。",
+    "zh-CN": "一月收到的200万韩元下面，他记下了递交150万韩元退款同意书的日期。从钱包里抽出回执时，折痕处撕开了一个小口。",
+    "zh-TW": "一月收到的200萬韓元下面，他記下交出150萬韓元退款同意書的日期。從皮夾抽出收執聯時，摺痕處裂了一個小口。"
+  },
+  "dec_page_handed_over": {
+    "ko": "수입 내역에서 출처가 비어 있는 건 1월의 200만원과 2월의 300만원뿐이었다. {name}은 서랍에서 볼펜을 찾다가 경찰서 복도에 두고 온 걸 떠올렸다.",
+    "en": "Only two entries had nothing beside them to say where the money came from. Two million won in January and three million in February. Halfway through searching the drawer, {name} remembered the pen he’d left at the police station.",
+    "ja": "一月の２００万ウォンと二月の３００万ウォン。どこから入ったお金か書いていないのは、その二つだけだった。{name}は引き出しを探っていて、ボールペンを警察署の廊下に置いてきたことを思い出した。",
+    "zh-CN": "只有一月的200万韩元和二月的300万韩元旁边没写钱是从哪儿来的。{name}在抽屉里翻找圆珠笔，才想起笔落在警察局的走廊里了。",
+    "zh-TW": "只有一月的200萬韓元和二月的300萬韓元旁邊沒寫錢是從哪裡來的。{name}在抽屜裡翻找原子筆，才想起筆留在警察局的走廊了。"
+  },
+  "dec_heard": {
+    "ko": "지난주 아버지가 두 번이나 “됐다”고 했을 때, 두 번째는 목소리가 좀 떨렸다.",
+    "en": "His father had said “Good” twice last week. His voice had shaken a little the second time.",
+    "ja": "先週、父は二度「ええ」と言った。二度目は少し声が震えていた。",
+    "zh-CN": "上周父亲连说了两遍“那就好”。第二遍，声音有点发颤。",
+    "zh-TW": "上週父親連說了兩遍「那就好」。第二遍，聲音有點發顫。"
+  },
+  "dec_hanger": {
+    "ko": "지난주에 전화기 너머로 옷걸이가 부딪치던 소리가 생각났다. 그때 코를 한 번 훌쩍였는데, 아버지한테도 들렸을까.",
+    "en": "He remembered the clatter of hangers over the phone last week. Had his father heard him sniff?",
+    "ja": "先週の電話でハンガーがぶつかる音がした。あの時、鼻をすすった音も父に聞こえただろうか。",
+    "zh-CN": "他想起上周电话里衣架碰撞的声音。那时他吸了下鼻子，不知道父亲听见没有。",
+    "zh-TW": "他想起上週電話裡衣架碰撞的聲音。那時他吸了下鼻子，不知道父親聽見沒有。"
+  },
+  "dec_unsaid": {
+    "ko": "통화 목록에서 아버지 이름을 찾았다. 지난주 통화 시간은 23초. 그날 못 한 말을 혼자 소리 내어 해 봤다. “아버지, 사실은요.”",
+    "en": "He found his father in the call log. Twenty-three seconds last week. Alone, he tried saying the words he’d swallowed. “Dad, the thing is…”",
+    "ja": "着信履歴に父の名前があった。先週の通話は２３秒。あの日言えなかった言葉を、ひとりで口にしてみた。「父さん、実はね」",
+    "zh-CN": "他在通话记录里找到父亲的名字。上周那通电话，23秒。他一个人试着把那天没说出口的话说了出来。“爸，其实……”",
+    "zh-TW": "他在通話紀錄裡找到父親的名字。上週那通電話，23秒。他一個人試著把那天沒說出口的話說了出來。「爸，其實……」"
+  },
+  "dec_laugh": {
+    "ko": "지난주 아버지가 흉내 낸 목소리로 혼자 전화 받는 시늉을 해 봤다. 웃음이 났다.",
+    "en": "He tried answering the way his father had imitated him last week. He laughed, alone in his room.",
+    "ja": "先週、父がまねた口調で電話に出るふりをした。部屋に一人でいるのに笑ってしまった。",
+    "zh-CN": "他照着上周父亲模仿他的腔调，假装接了个电话。一个人在屋里笑出了声。",
+    "zh-TW": "他照著上週父親模仿他的腔調，假裝接了通電話。一個人在房裡笑出了聲。"
+  },
+  "dec_keep": {
+    "ko": "첫 줄은 그대로 두고 새해 계획을 쓴다",
+    "en": "Keep the first line and start next year’s plans",
+    "ja": "一行目は残して来年の予定を書く",
+    "zh-CN": "保留第一行，写下明年的计划",
+    "zh-TW": "保留第一行，寫下明年的計畫"
+  },
+  "dec_kept": {
+    "ko": "첫 줄을 손끝으로 한 번 쓸었다. 종이가 우글우글했다. {name}은 수첩 맨 뒤에 ‘1월’이라고 쓰고 두 칸을 그렸다.\n\n왼쪽은 ‘번 돈’, 오른쪽은 ‘그날 못 한 일’. 첫 줄에 새벽 일당을 적으면 그 옆에는 잠을 얼마나 못 잤는지 적기로 했다.",
+    "en": "He ran a fingertip over the first line. The paper had buckled. On the last page {name} wrote “January” and ruled two columns.\n\n“What I earned” on the left. “What I missed that day” on the right. Beside the pay for each early shift, he’d write down how much sleep it had cost him.",
+    "ja": "一行目を指でなぞった。紙が波打っていた。{name}は手帳の最後のページに「一月」と書き、二つの欄を作った。\n\n左に「稼いだ金」、右に「その日にできなかったこと」。早朝の仕事の日当を書いたら、隣に何時間眠れなかったかも書くことにした。",
+    "zh-CN": "他用指尖抚过第一行，纸面凹凸不平。{name}在记事本最后一页写下“一月”，划出两栏。\n\n左边是“挣了多少钱”，右边是“那天没能做的事”。他打算每记一笔凌晨上工的工钱，就在旁边写上少睡了几个小时。",
+    "zh-TW": "他用指尖撫過第一行，紙面凹凸不平。{name}在記事本最後一頁寫下「一月」，畫出兩欄。\n\n左邊是「賺了多少錢」，右邊是「那天沒能做的事」。他打算每記一筆凌晨上工的工錢，就在旁邊寫上少睡了幾個小時。"
+  },
+  "dec_revise": {
+    "ko": "첫 줄을 고쳐 쓰고 아버지에게 전화한다",
+    "en": "Rewrite the first line and call Dad",
+    "ja": "一行目を書き直して父に電話する",
+    "zh-CN": "改写第一行，给父亲打电话",
+    "zh-TW": "改寫第一行，打電話給父親"
+  },
+  "dec_shut": {
+    "ko": "오늘은 수첩을 덮는다",
+    "en": "Put the notebook away for tonight",
+    "ja": "今夜は手帳を閉じる",
+    "zh-CN": "今晚先合上记事本",
+    "zh-TW": "今晚先闔上記事本"
+  },
+  "dec_closed": {
+    "ko": "펼쳐 놓으면 뭐라도 써야 할 것 같았다. {name}은 수첩을 덮고 두꺼운 책 밑에 밀어 넣었다.\n\n불을 끄자 창밖에서 누군가 숫자를 거꾸로 세기 시작했다.",
+    "en": "As long as it lay open, he felt he owed the page a few words. {name} closed the notebook and slid it under a thick book.\n\nHe switched off the light. Outside, someone started counting down.",
+    "ja": "開いていると何か書かなくてはいけない気がした。{name}は手帳を閉じて分厚い本の下に押し込んだ。\n\n明かりを消すと、外で誰かが秒読みを始めた。",
+    "zh-CN": "摊着就好像非得写点什么。{name}合上记事本，塞到一本厚书底下。\n\n灯一关，窗外就有人开始倒数。",
+    "zh-TW": "攤著就好像非得寫點什麼。{name}闔上記事本，塞到一本厚書底下。\n\n燈一關，窗外就有人開始倒數。"
+  },
+  "dec_revised": {
+    "ko": "줄을 하나 그어도 처음 쓴 말이 다 보였다. 그 밑에 ‘창원 내려가기’라고 썼다.\n\n“아버지, 새해 복 많이 받으세요.”\n“니도 많이 받아라.”\n“저 설에 내려가면 뭐 해 주실 건데요?”\n“니 어릴 때 묵던 거. 고등어 구워 주까?”\n\n“가시도 발라 주시고요?”\n“마, 니가 몇 살인데.”\n\n끊으려는데 아버지가 덧붙였다. “그 정도야 해 주지.”",
+    "en": "He could still read every word through the pencil stroke. Underneath he wrote, “Go home to Changwon.”\n\n“Happy New Year, Dad.”\n“You too, son.”\n“If I come home for Lunar New Year, what’ll you make me?”\n“Remember the mackerel I used to grill for you? How about that?”\n\n“Will you pick the bones out for me too?”\n“What are you, five?”\n\nJust before they hung up, his father added, “Sure I will.”",
+    "ja": "一本線を引いても、下の字は全部読めた。その下に「昌原に帰る」と書いた。\n\n「父さん、よいお年を」\n「お前もな」\n「旧正月に帰ったら何作ってくれる？」\n「子どもの頃よく食べてたやつ。サバでも焼こうか」\n\n「骨も取ってくれる？」\n「お前、いくつだと思ってるんや」\n\n切りかけた時、父が付け足した。「それぐらい取ってやるよ」",
+    "zh-CN": "划了一道线，底下的字还是看得清清楚楚。他在下面写了“回昌原”。\n\n“爸，新年快乐。”\n“你也是。”\n“我过年回去的话，你给我做什么吃？”\n“你小时候常吃的烤青花鱼，怎么样？”\n\n“那你还给我挑刺吗？”\n“你都多大了。”\n\n快挂电话时，父亲又补了一句。“挑就挑呗。”",
+    "zh-TW": "劃了一條線，底下的字還是看得清清楚楚。他在下面寫了「回昌原」。\n\n「爸，新年快樂。」\n「你也是。」\n「我過年回去的話，你要做什麼給我吃？」\n「你小時候常吃的烤鯖魚，好不好？」\n\n「那你還會幫我挑魚刺嗎？」\n「你都幾歲了。」\n\n快掛電話時，父親又補了一句。「挑個魚刺有什麼難的。」"
+  },
+  "dec_midnight": {
+    "ko": "창밖에서 목소리가 겹쳤다. “셋, 둘…”\n\n휴대폰이 울렸다. 모르는 번호였다. {name}은 짧게 숨을 들이마시고 전화를 받았다. “여보세요.”\n\n폭죽이 터졌다. 같은 소리가 수화기 너머로 반 박자 늦게 들렸다.\n\n누가 웃었다. “야, 너 아직도 전화 받을 때 숨부터 들이마시냐?”",
+    "en": "Voices rose outside. “Three, two…”\n\nHis phone rang. An unfamiliar number. {name} took a quick breath and answered. “Hello?”\n\nFireworks went off outside. Half a beat later he heard them again over the phone.\n\nSomeone laughed. “You still do that little gasp before you say hello?”",
+    "ja": "外で声が重なった。「三、二……」\n\n携帯が鳴った。知らない番号だった。{name}は短く息を吸って電話に出た。「もしもし」\n\n窓の外で花火が上がった。半拍遅れて、受話口からも同じ音がした。\n\n誰かが笑った。「お前、今でも電話に出る時、先に息吸うんだな」",
+    "zh-CN": "窗外几个人一起喊着。“三、二……”\n\n手机响了。是个陌生号码。{name}短促地吸了口气，接起电话。“喂？”\n\n窗外响起烟花炸开的声音。慢了半拍，听筒里也传来了一样的声音。\n\n有人笑了。“你怎么接电话还是先吸一口气啊？”",
+    "zh-TW": "窗外幾個人一起喊著。「三、二……」\n\n手機響了。是個陌生號碼。{name}短促地吸了口氣，接起電話。「喂？」\n\n窗外傳來煙火炸開的聲音。慢了半拍，聽筒裡也傳來同樣的聲音。\n\n有人笑了。「你接電話怎麼還是會先吸一口氣啊？」"
+  },
+  "dec_reunion": {
+    "ko": "새해 첫날 자정에 전화했던 사람이 카톡으로 사진을 보내 왔다. 군복을 입은 두 사람이 어깨를 나란히 하고 서 있었다. 그 밑에 한 줄이 더 떴다. “이제 누군지 알겠냐?”\n\n최재혁이었다. 군대에서 {name}이 집에 전화를 걸 때마다 옆에서 숨 들이마시는 소리까지 따라 하던 녀석이었다.",
+    "en": "The man who’d called at midnight on New Year’s sent a photo on KakaoTalk. Two young men in uniform, shoulder to shoulder. A message followed. “Know who it is now?”\n\nIt was Choi Jaehyuk. Back in the barracks he used to stand beside {name} whenever he called home and mimic the little breath he took.",
+    "ja": "年明けの瞬間に電話をかけてきた男から、カカオトークに写真が届いた。軍服姿で肩を並べた二人。その下にもう一通。「これで誰か分かったか？」\n\nチェ・ジェヒョクだった。同じ内務班にいた頃、{name}が実家に電話をかけるたびに、隣で息を吸う音までまねしていた男だ。",
+    "zh-CN": "元旦零点打电话来的人用KakaoTalk发来一张照片。两个人穿着军装并肩站着。照片下又多了一句。“这下知道我是谁了吧？”\n\n是崔宰赫。当年住在同一间营房时，每回{name}往家里打电话，他都在旁边学他吸气的声音。",
+    "zh-TW": "元旦零點打電話來的人用KakaoTalk傳來一張照片。兩個人穿著軍服並肩站著。照片下又多了一句。「這下知道我是誰了吧？」\n\n是崔宰赫。當年住在同一間營房的時候，每次{name}打電話回家，他都會在旁邊學他吸氣的聲音。"
+  },
+  "dec_meet": {
+    "ko": "같은 내무반을 쓴 게 11년 전, 제대하고 연락이 끊긴 지는 10년이었다. “오늘 저녁에 얼굴 좀 보자. 내가 살게.”",
+    "en": "They’d shared a barracks room eleven years ago and lost touch after discharge ten years ago. “How about tonight? My treat.”",
+    "ja": "同じ部屋で過ごしたのは１１年前。除隊して連絡が途絶えてから１０年になる。「今夜会おうよ。おごるから」",
+    "zh-CN": "他们十一年前住在同一间营房，退伍后断了联系，已经十年了。“今晚见一面吧，我请客。”",
+    "zh-TW": "他們十一年前住在同一間營房，退伍後斷了聯絡，已經十年了。「今晚見個面吧，我請客。」"
+  },
+  "dec_hyunsu": {
+    "ko": "자정이 지났다. {name}은 통화 목록을 내리다 현수 이름에서 손을 멈췄다. 밤 11시 51분에 끊은 전화였다.\n\n“형 방 비니까 복도 소리가 더 크게 들려요.”\n\n8분 43초나 통화했는데, 그 말에 뭐라고 답했는지만 기억나지 않았다.",
+    "en": "It was past midnight. {name} scrolled through his recent calls and stopped at Hyunsu’s name. They’d hung up at 11:51 p.m.\n\n“The hall sounds louder with your room empty.”\n\nThey’d talked for eight minutes and forty-three seconds. The one thing he couldn’t remember was how he’d answered that.",
+    "ja": "日付が変わった。{name}は通話履歴をさかのぼり、ヒョンスの名前で指を止めた。夜１１時５１分に切った電話だ。\n\n「兄さんの部屋が空いたら、廊下の音が前より大きく聞こえるんですよ」\n\n８分４３秒も話したのに、あの時どう答えたかだけ思い出せなかった。",
+    "zh-CN": "已经过了零点。{name}翻着通话记录，手指停在了贤秀的名字上。他们是晚上11点51分挂的电话。\n\n“哥，你那间屋一空下来，走廊里的声音听着都比以前响了。”\n\n两个人聊了8分43秒，唯独那句话他是怎么回的，怎么都想不起来。",
+    "zh-TW": "已經過了午夜。{name}翻著通話紀錄，手指停在賢秀的名字上。他們是晚上11點51分掛的電話。\n\n「哥，你那間房空下來以後，走廊上的聲音聽起來都比以前大了。」\n\n兩個人聊了8分43秒，唯獨那句話他是怎麼回的，怎麼都想不起來。"
+  },
+  "dec_hyunsu_0": {
+    "ko": "‘아까 말 못 했는데, 새벽에 복도에서 네 슬리퍼 소리 들리면 나도 일어났어.’\n\n바로 답이 왔다. ‘형, 저 물 마시러 간 건데요.’\n\n{name}은 웃으면서 ‘덕분에 지각은 안 했잖아’라고 썼다.",
+    "en": "“I didn’t tell you earlier, but whenever I heard your slippers in the hall at dawn, I’d get up too.”\n\nThe reply came straight back. “I was just getting a drink of water.”\n\n{name} smiled as he typed, “You got me to work on time.”",
+    "ja": "「あの時言えなかったけど、明け方に廊下でお前のスリッパの音がすると、こっちも起きてたんだ」\n\nすぐに返事が来た。「兄さん、僕は水を飲みに行っただけですよ」\n\n{name}は笑いながら「おかげで遅刻せずに済んだよ」と打った。",
+    "zh-CN": "“刚才忘了说，每次天快亮时听见你穿着拖鞋走过走廊，我也会跟着起来。”\n\n对方秒回。“哥，我就是去喝口水。”\n\n{name}笑着打下几个字。“多亏你，我上班才没迟到。”",
+    "zh-TW": "「剛才忘了說，每次天快亮時聽見你穿著拖鞋走過走廊，我也會跟著起床。」\n\n對方馬上回了。「哥，我只是去喝口水耶。」\n\n{name}笑著打了幾個字。「多虧你，我上班才沒遲到。」"
+  },
+  "dec_hyunsu_1": {
+    "ko": "마지막 영수증 밑에 ‘현수, 8분 43초’라고 적었다. 다 쓰고 보니 그 줄만 금액이 없었다.",
+    "en": "Below the last receipt he wrote “Hyunsu, 8 minutes 43 seconds.” It was the only line without a price.",
+    "ja": "最後のレシートの下に「ヒョンス、８分４３秒」と書いた。そこだけ金額がなかった。",
+    "zh-CN": "他在最后一张收据下面写上“贤秀，8分43秒”。只有这一行没有金额。",
+    "zh-TW": "他在最後一張收據下面寫上「賢秀，8分43秒」。只有這一行沒有金額。"
+  },
+  "dec_hyunsu_2": {
+    "ko": "답장 칸에 ‘나도’까지 썼다. {name}은 두 글자를 지우고 휴대폰을 엎어 놓았다.",
+    "en": "He typed “Me too.” Then {name} erased it and laid the phone facedown.",
+    "ja": "「こっちも」と打った。{name}はそれを消して携帯を伏せた。",
+    "zh-CN": "他在回复框里打出“我也”。{name}删掉这两个字，把手机扣在桌上。",
+    "zh-TW": "他在回覆欄打了「我也」。{name}刪掉這兩個字，把手機翻面放在桌上。"
+  },
+  "dec_picture": {
+    "ko": "같은 내무반을 쓴 게 11년 전이었다. 군복 사진 옆에 뜬 재혁의 프로필 사진에는 번쩍이는 외제차가 있었다. “언제 얼굴 좀 보자. 오늘 저녁 어때?”",
+    "en": "They’d shared a room in the barracks eleven years ago. Next to the photo in uniform, Jaehyuk’s profile showed a gleaming imported car. “Let’s catch up. Free tonight?”",
+    "ja": "同じ内務班で過ごしたのは１１年前だ。軍服姿の写真の横に、ぴかぴかの外車のプロフィール写真が並んだ。「久しぶりに会おうよ。今夜どうだ？」",
+    "zh-CN": "两个人住在同一间营房，已经是十一年前的事了。军装照旁边，宰赫的头像里是一辆锃亮的进口车。“见个面吧。今晚有空吗？”",
+    "zh-TW": "兩人住在同一間營房，已經是十一年前的事了。軍裝照旁邊，宰赫的大頭貼裡是一輛閃亮的進口車。「見個面吧。今晚有空嗎？」"
+  },
+  "dec_returned_0": {
+    "ko": "전화를 끊고 {name}은 연필로 200만원 밑에 ‘150만원 반환 동의’라고 적었다. 두 줄을 묶고 옆에 차액을 썼다. 50만원.",
+    "en": "After the call, {name} penciled “Agreed to return 1.5 million won” below the two million won. He bracketed the entries and wrote the difference beside them. Five hundred thousand won.",
+    "ja": "電話を切って、{name}は２００万ウォンの下に鉛筆で「１５０万ウォン返金同意」と書いた。二行を括弧でくくり、横に差額を書いた。５０万ウォン。",
+    "zh-CN": "挂了电话，{name}用铅笔在200万韩元下面写下“同意退还150万韩元”。他用括号把两行括起来，旁边写上差额。50万韩元。",
+    "zh-TW": "掛了電話，{name}用鉛筆在200萬韓元下面寫下「同意退還150萬韓元」。他用括號把兩行括起來，旁邊寫上差額。50萬韓元。"
+  },
+  "dec_returned_1": {
+    "ko": "접수증을 반으로 접어 은행 직원의 명함 뒤에 끼웠다. 지갑을 열면 담당자 번호가 바로 보였다.",
+    "en": "He folded the receipt behind the bank clerk’s card so he could see the phone number as soon as he opened his wallet.",
+    "ja": "受付票を二つに折って銀行員の名刺の後ろに挟んだ。財布を開けば担当者の番号がすぐ見えた。",
+    "zh-CN": "他把回执对折，夹在银行职员的名片后面。一打开钱包就能看见经办人的电话。",
+    "zh-TW": "他把收執聯對摺，夾在銀行行員的名片後面。一打開皮夾就看得見承辦人的電話。"
+  },
+  "dec_handed_over_0": {
+    "ko": "전화를 끊고 {name}은 연필을 찾았다. 수첩에 적힌 300만원 옆에 ‘세 사람 통장을 넘기고 받은 돈’이라고 썼다.",
+    "en": "After the call, {name} found a pencil. Beside the three million won in his notebook he wrote, “For handing over three people’s bankbooks.”",
+    "ja": "電話を切って、{name}は鉛筆を探した。手帳の３００万ウォンの横に「三人の通帳を渡して受け取った金」と書いた。",
+    "zh-CN": "挂了电话，{name}找了支铅笔。在记事本上300万韩元旁边写下“交出三个人的存折换来的钱”。",
+    "zh-TW": "掛了電話，{name}找了枝鉛筆。在記事本上300萬韓元旁邊寫下「交出三個人的存摺換來的錢」。"
+  },
+  "dec_handed_over_1": {
+    "ko": "“세 개 구할 수 있어요.” {name}은 보낸 시각이 보이게 화면을 캡처했다. 사진첩을 열어 시간이 잘리지 않았는지 확인했다.",
+    "en": "“I can get you three.” {name} took a screenshot, then opened it to make sure the time he’d sent it was visible.",
+    "ja": "「三つ用意できます」。{name}は送信時刻が入るように画面を保存した。写真を開き、時刻が切れていないか確かめた。",
+    "zh-CN": "“我能弄到三套。”{name}把发送时间一起截了下来，又打开相册确认时间没被截掉。",
+    "zh-TW": "「我能弄到三套。」{name}把傳送時間一起截了下來，又打開相簿確認時間沒被切掉。"
+  },
+  "dec_written": {
+    "ko": "300만원 옆에 지난주 쓴 글씨가 있었다. ‘세 사람 통장을 넘기고 받은 돈.’ 1월에 받은 200만원 옆에도 연필로 ‘내 통장’이라고 적었다.",
+    "en": "Beside the three million won he found last week’s penciled note, “For handing over three people’s bankbooks.” Beside January’s two million won he added, “My own bankbook.”",
+    "ja": "３００万ウォンの横に、先週書いた「三人の通帳を渡して受け取った金」の文字があった。一月の２００万ウォンの横にも鉛筆で「自分の通帳」と書いた。",
+    "zh-CN": "300万韩元旁边是上周写的那句话。“交出三个人的存折换来的钱。”他在一月收到的200万韩元旁边也用铅笔补了几个字。“我自己的存折。”",
+    "zh-TW": "300萬韓元旁邊是上週寫的那句話。「交出三個人的存摺換來的錢。」他在一月收到的200萬韓元旁邊也用鉛筆補了幾個字。「我自己的存摺。」"
+  },
+  "room_fee": {
+    "ko": "복비",
+    "en": "Broker fee",
+    "ja": "仲介手数料",
+    "zh-CN": "中介费",
+    "zh-TW": "仲介費"
+  },
+  "room_waived": {
+    "ko": "“고맙습니다.” {name}은 집주인에게 보증금 500만 원을 이체하고 계약서에 이름을 썼다. 수첩 맨 뒷장에 34만 원이라고 적는데 상철이 들여다봤다.\n\n“그건 왜 적어?”\n\n“나중에 갚으려고요.”\n\n상철이 열쇠 두 개를 건네주면서도 손을 안 놨다. “그건 안 갚아도 돼.”",
+    "en": "“Thank you.” {name} transferred the 5 million won deposit to the landlord and signed the lease. Sangchul leaned over as he wrote “340,000 won” on the last page of his notebook.\n\n“What are you writing that down for?”\n\n“So I can pay you back someday.”\n\nSangchul put two keys in his hand but held on to them a moment longer. “You don’t owe me that.”",
+    "ja": "「ありがとうございます」{name}は大家に保証金の500万ウォンを振り込み、契約書に署名した。手帳の最後のページに「34万ウォン」と書き込むと、サンチョルがのぞき込んだ。\n\n「何でそれ、書いとくの？」\n\n「いつかお返ししようと思って」\n\nサンチョルは鍵を二つ渡しかけて、手を離さなかった。「それは返さなくていいんだよ」",
+    "zh-CN": "“谢谢您。”{name}把500万韩元的押金转给房东，在合同上签了字。他在记事本最后一页写下“34万韩元”，相哲凑过来看了一眼。\n\n“你记这个干什么？”\n\n“以后好还您。”\n\n相哲把两把钥匙递到他手里，却没松手。“这钱不用还。”",
+    "zh-TW": "「謝謝您。」{name}把500萬韓元的押金轉給房東，在租約上簽了名。他在記事本最後一頁寫下「34萬韓元」，相哲湊過來看了一眼。\n\n「你記這個做什麼？」\n\n「以後才好還您。」\n\n相哲把兩把鑰匙遞到他手裡，卻沒鬆手。「這筆錢不用還。」"
+  },
+  "room_wait": {
+    "ko": "“조금 더 모으고 다시 올게요.”\n\n“그래요. 방은 또 나와요.” 상철이 계약서를 접어 넣었다. “다음에도 나한테 와요. 복비 얘기는 오늘 다 했으니까.”\n\n이번엔 {name}이 종이컵 두 개를 들었다. 상철이 현관문을 잡아 줬다.",
+    "en": "“I’ll come back when I’ve saved a bit more.”\n\n“Sure. There’ll be other places.” Sangchul folded the lease and put it away. “Come see me next time. We’ve already settled the fee.”\n\nThis time {name} carried both cups. Sangchul held the door for him.",
+    "ja": "「もう少し貯めてからまた来ます」\n\n「うん。部屋ならまた空くよ」サンチョルは契約書を畳んでしまった。「次もうちにおいで。手数料の話は今日済んだからね」\n\n今度は{name}が紙コップを二つ持った。サンチョルが玄関のドアを押さえてくれた。",
+    "zh-CN": "“我再攒点钱，到时候再来。”\n\n“行，还会有别的房子。”相哲把合同折好收了起来。“下回还来找我。中介费的事，咱们今天就说定了。”\n\n这回换{name}端着两个纸杯。相哲替他扶住了门。",
+    "zh-TW": "「我再存點錢，到時候再來。」\n\n「好，還會有別的房子。」相哲把租約摺好收了起來。「下回還是來找我。仲介費的事，咱們今天就說定了。」\n\n這回換{name}端著兩個紙杯。相哲替他扶住了門。"
+  },
+  "room_waived_echo": {
+    "ko": "수첩 맨 뒷장에 쓴 34만 원을 지우려다 그 옆에 상철의 이름을 적었다.",
+    "en": "He nearly erased the 340,000 won on the last page of his notebook. Instead he wrote Sangchul’s name beside it.",
+    "ja": "手帳の最後のページの34万ウォンを消しかけて、横にサンチョルの名前を書き添えた。",
+    "zh-CN": "他本想擦掉记事本最后一页的34万韩元，想了想，又在旁边写下了相哲的名字。",
+    "zh-TW": "他本想擦掉記事本最後一頁的34萬韓元，想了想，又在旁邊寫下相哲的名字。"
+  },
+  "room_paid_echo": {
+    "ko": "복비 영수증을 계약서에 끼우다 뒷면에 적힌 글씨를 봤다. ‘집주인이 수도 안 고쳐 주면 전화해요.’",
+    "en": "As he slipped the receipt inside the lease, he saw a note on the back. “Call me if the landlord doesn’t fix that tap.”",
+    "ja": "仲介手数料の領収書を契約書に挟もうとしたら、裏にひと言書いてあった。「大家さんが水道を直してくれなかったら電話して」",
+    "zh-CN": "他正要把中介费收据夹进合同，才看到背面写着一行字。“房东要是不给修水管，就给我打电话。”",
+    "zh-TW": "他正要把仲介費收據夾進租約，才看到背面寫著一行字。「房東要是不幫忙修水管，就打電話給我。」"
+  },
+  "store_lunch": {
+    "ko": "다은이 마트 이름에 밑줄을 그었다. “그때 점심에 점심 먹고 싶다고 했잖아요. 여기 가면 그건 되겠네요.”",
+    "en": "Daeun underlined the name of the grocery store. “Remember how I wanted to eat lunch at lunchtime? I could do that there.”",
+    "ja": "ダウンはスーパーの名前に線を引いた。「お昼にお昼ごはんを食べたいって言ったでしょ。あっちならできそうです」",
+    "zh-CN": "多恩在超市名字下面画了条线。“还记得我说想在中午吃午饭吗？去那儿就能吃上了。”",
+    "zh-TW": "多恩在超市名字下面畫了條線。「還記得我說想在中午吃午飯嗎？去那裡就能吃上了。」"
+  },
+  "store_fee": {
+    "ko": "“그럼 상담료부터 드려야겠네요.” {name}이 주머니를 뒤졌다. 다은이 고개를 저었다. “오백 원이요? 다음에 달랬잖아요.”",
+    "en": "“I’d better pay for that consultation.” {name} felt in his pocket. Daeun shook her head. “The 500 won? I said next time.”",
+    "ja": "「じゃあ、先に相談料を払わないと」{name}がポケットを探ると、ダウンは首を振った。「五百ウォンですか？ 今度って言ったでしょ」",
+    "zh-CN": "“那我得先付咨询费了。”{name}摸了摸口袋。多恩摇摇头。“那500韩元？说好了下次再给的。”",
+    "zh-TW": "「那我得先付諮詢費了。」{name}摸了摸口袋。多恩搖搖頭。「那500韓元？說好了下次再給的。」"
+  },
   "introduce": {
     "ko": "“늦었지만 저 {name}이에요.” 장바구니를 고쳐 든 직원이 웃었다. “김다은이에요.”",
     "en": "“I never introduced myself. I’m {name}.” The clerk shifted her shopping bag. “Kim Daeun.”",
@@ -157,15 +514,15 @@
     "ko": "{name}은 휴대폰 화면을 돌려 놓았다. “시세는 가끔 봐요. 주문 내역은 비어 있고요.”\n\n상철이 안경을 썼다. “그럼 어디서 손이 멈췄어요?”",
     "en": "{name} turned his phone around. “I check prices sometimes. My order list is empty.”\n\nSangchul put on his glasses. “Where did you stop?”",
     "ja": "{name}はスマホを向けた。「相場は時々見ます。注文履歴は空です」\n\nサンチョルが眼鏡をかけた。「どこで手が止まりました？」",
-    "zh-CN": "{name}把手机转过去。“行情偶尔看看。订单还是空的。”\n\n尚哲戴上眼镜。“看到哪一步停下的？”",
-    "zh-TW": "{name}把手機轉過去。「行情偶爾看看。訂單還是空的。」\n\n尚哲戴上眼鏡。「看到哪一步停下來的？」"
+    "zh-CN": "{name}把手机转过去。“行情偶尔看看。订单还是空的。”\n\n相哲戴上眼镜。“看到哪一步停下的？”",
+    "zh-TW": "{name}把手機轉過去。「行情偶爾看看。訂單還是空的。」\n\n相哲戴上眼鏡。「看到哪一步停下來的？」"
   },
   "advice_fill": {
     "ko": "“제 돈으로 사 본 적은 있어요.” {name}은 보유 잔고 대신 체결 내역을 열었다.\n\n상철이 잔을 옆으로 밀었다. “그날은 왜 그 가격에 샀어요?”",
     "en": "“I’ve bought with my own money.” {name} opened his fills instead of his holdings.\n\nSangchul slid his cup aside. “Why that price that day?”",
-    "ja": "「自分のお金で買ったことはあります」{name}は残高ではなく約定履歴を開いた。\n\nサンチョルが湯飲みを脇へ寄せた。「あの日、なぜその値段で？」",
-    "zh-CN": "“我用自己的钱买过。”{name}点开的是成交记录。\n\n尚哲挪开茶杯。“那天为什么按这个价买？”",
-    "zh-TW": "「我用自己的錢買過。」{name}點開的是成交紀錄。\n\n尚哲挪開茶杯。「那天為什麼照這個價買？」"
+    "ja": "「自分のお金で買ったことはあります」{name}は残高ではなく約定履歴を開いた。\n\nサンチョルが紙コップを脇へ寄せた。「あの日、なぜその値段で？」",
+    "zh-CN": "“我用自己的钱买过。”{name}点开的是成交记录。\n\n相哲挪开纸杯。“那天为什么按这个价买？”",
+    "zh-TW": "「我用自己的錢買過。」{name}點開的是成交紀錄。\n\n相哲挪開紙杯。「那天為什麼照這個價買？」"
   },
   "eggs": {
     "ko": "달걀 여섯 개",
@@ -679,11 +1036,11 @@
     "zh-TW": "刪了聯絡人，舊訊息上方還留著十一位數字。他一眼就認出來了。要不要連對話也刪掉？他關了螢幕。"
   },
   "echo_arc_36_trust_crack_1": {
-    "ko": "그 사람이 말했던 사정을 집에서 한 번 더 적어 봤다. 들은 얘기는 두 줄이었다. 그 사람이 자기 이름으로는 왜 안 되는지, 그 다음 줄에 쓸 말은 없었다. 펜을 내려놨다.",
-    "en": "At home he tried writing down the explanation. What the man had told him filled two lines. Why couldn’t the man use his own name? He had nothing for the next line. He put the pen down.",
-    "ja": "家でもう一度、聞いた事情を書いた。二行になった。なぜ本人の名前ではだめなのか。次の行に書けることはなかった。ペンを置いた。",
-    "zh-CN": "回家后他把那人的难处写了一遍。听到的话占了两行。为什么不能用那人自己的名字？下一行没什么可写。他放下笔。",
-    "zh-TW": "回家後他把那人的難處寫了一遍。聽到的話占了兩行。為什麼不能用那人自己的名字？下一行沒什麼可寫。他放下筆。"
+    "ko": "이름을 빌려 달라던 사람의 사정을 집에서 한 번 더 적어 봤다. 두 줄이면 끝났다. 왜 자기 이름으로는 못 하는지는 끝내 듣지 못했다. 펜을 내려놨다.",
+    "en": "At home he wrote down what the man asking to use his name had told him. It took two lines. He’d never heard why the man couldn’t use his own. He put the pen down.",
+    "ja": "名前を貸してくれと言ってきた人の事情を、家でもう一度書いてみた。二行で終わった。なぜ自分の名前ではだめなのかは、最後まで聞けなかった。ペンを置いた。",
+    "zh-CN": "回家后，他把那个来借他名字的人说的难处又写了一遍。两行就写完了。为什么不能用自己的名字，那人始终没说。他放下了笔。",
+    "zh-TW": "回家後，他把那個來借他名字的人說的難處又寫了一遍。兩行就寫完了。為什麼不能用自己的名字，那人始終沒說。他放下了筆。"
   },
   "echo_arc_36_trust_crack_2": {
     "ko": "포장마차 앞을 다시 지날 때 빈자리가 하나 보였다. 지난번 자리가 아닌 옆 의자였다. 손님이 겉옷을 치워 자리를 내줬다. 그는 고개를 숙여 인사하고 집 쪽으로 계속 걸었다.",
@@ -1090,5 +1447,54 @@
     "ja": "「僕は棚に戻したんです。おいしいですか」",
     "zh-CN": "“我那天又放回去了。好吃吗？”",
     "zh-TW": "「我那天又放回去了。好吃嗎？」"
+  },
+  "store_recall_title": {
+    "ko": "지폐 끝번호",
+    "en": "The Last Two Digits",
+    "ja": "お札の下二桁",
+    "zh-CN": "钞票的尾号",
+    "zh-TW": "鈔票的末兩碼"
+  },
+  "store_recall": {
+    "ko": "다은이 참치 삼각김밥을 채우다 말고 물었다.\n“그때 만 원짜리요. 끝번호가 37이었죠?”\n“다은 씨가 그걸 아직도 기억해요?”\n\n다은이 냉장고에 붙은 빨간 딱지를 톡 두드렸다.\n“이렇게 크게 써 놓은 1+1은 못 보시면서 그 작은 숫자는 어떻게 보셨나 해서요.”",
+    "en": "Daeun paused as she restocked the tuna gimbap.\n“That 10,000 won bill. The serial number ended in 37, right?”\n“You still remember that?”\n\nShe tapped the red sticker on the fridge.\n“I keep wondering how you spotted those tiny numbers when you missed a two-for-one sign this big.”",
+    "ja": "ダウンがおにぎりの棚にツナを並べる手を止めた。\n「あの時の一万ウォン札、下二桁は37でしたよね？」\n「まだ覚えてるんですか？」\n\nダウンが冷蔵ケースの赤いシールを指でつついた。\n「こんなに大きく書いてある『もう一個無料』は見落としたのに、あんな小さな数字はよく見えたなって」",
+    "zh-CN": "多恩正往货架上摆金枪鱼饭团，忽然停了下来。\n“那张一万韩元的钞票，尾号是37，对吧？”\n“你还记得啊？”\n\n多恩伸手点了点冷柜上的红标签。\n“我就一直好奇，这么大的‘买一送一’你都没看见，那么小的数字倒是看清了。”",
+    "zh-TW": "多恩正往架上擺鮪魚飯糰，忽然停了下來。\n「那張一萬韓元的鈔票，末兩碼是37，對吧？」\n「妳還記得啊？」\n\n多恩伸手點了點冷藏櫃上的紅標籤。\n「我一直很好奇，『買一送一』寫這麼大你都沒看到，那麼小的數字倒是看得一清二楚。」"
+  },
+  "store_recall_answer": {
+    "ko": "“그날은 가격표만 보고 있었거든요.”",
+    "en": "“All I was looking at that day was the price.”",
+    "ja": "「あの日は値段しか見てなかったんです」",
+    "zh-CN": "“那天我光顾着看价钱了。”",
+    "zh-TW": "「那天我只顧著看價錢了。」"
+  },
+  "store_recall_result": {
+    "ko": "“지금은요?”\n\n{name}이 진열대 맨 앞에서 참치 두 개를 꺼냈다. 다은이 하나를 도로 넣고 뒤쪽에서 전주비빔을 꺼내 줬다.\n“오늘은 이거 남았어요.”",
+    "en": "“And today?”\n\n{name} picked up two tuna gimbap from the front row. Daeun put one back and reached behind the others for a Jeonju bibimbap one.\n“We’ve still got these today.”",
+    "ja": "「今日は？」\n\n{name}が手前のツナを二つ取った。ダウンは一つを棚に戻し、奥から全州ビビンバのおにぎりを取って渡した。\n「今日はこっちも残ってますよ」",
+    "zh-CN": "“那今天呢？”\n\n{name}从最前排拿了两个金枪鱼饭团。多恩把其中一个放了回去，从后面拿出一个全州拌饭口味的递给他。\n“今天这个还有呢。”",
+    "zh-TW": "「那今天呢？」\n\n{name}從最前排拿了兩個鮪魚飯糰。多恩把其中一個放回去，從後排拿了一個全州拌飯口味的遞給他。\n「今天還有這個喔。」"
+  },
+  "store_recall_other": {
+    "ko": "“그때 참치부터 먹어 봤는데, 맛있던데요.”",
+    "en": "“I tried the tuna one first. You were right, it was good.”",
+    "ja": "「ツナから食べてみたら、おいしかったですよ」",
+    "zh-CN": "“我先吃了金枪鱼的，真挺好吃的。”",
+    "zh-TW": "「我先吃了鮪魚的，真的很好吃。」"
+  },
+  "store_recall_other_result": {
+    "ko": "“그렇죠?”\n다은이 계산대 밑에서 참치 삼각김밥을 하나 꺼내 흔들었다.\n“저도 오늘 이거예요.”",
+    "en": "“Right?”\nDaeun pulled a tuna gimbap out from under the counter and held it up.\n“That’s what I’m having today too.”",
+    "ja": "「でしょ？」\nダウンがレジの下からツナのおにぎりを一つ取り出して振ってみせた。\n「私も今日はこれです」",
+    "zh-CN": "“是吧？”\n多恩从收银台下拿出一个金枪鱼饭团，晃了晃。\n“我今天也吃这个。”",
+    "zh-TW": "「對吧？」\n多恩從收銀台下拿出一個鮪魚飯糰，晃了晃。\n「我今天也吃這個。」"
+  },
+  "store_autumn": {
+    "ko": "가을, 금요일 새벽",
+    "en": "A Friday before dawn, autumn",
+    "ja": "秋の金曜、明け方",
+    "zh-CN": "秋天，周五凌晨",
+    "zh-TW": "秋天，週五凌晨"
   }
 }

@@ -9,6 +9,7 @@ const HANBIT := preload("res://systems/HanbitRecruitment.gd")
 const VISITS := preload("res://systems/StoryVisits.gd")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const FILM := preload("res://systems/YearOneFilm.gd")
+const SECOND_YEAR := preload("res://systems/YearTwoFilm.gd")
 const GAMBLE := preload("res://systems/GambleBranchBeats.gd")
 
 
@@ -181,6 +182,8 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	# A preview checks the requested week. Looking up the invitations can
 	# initialize a missing cast record, so never do it on an occupied week.
 	if conditions.get("free_week", false) and FILM.week_has_choice(facts.week):
+		return false
+	if conditions.get("first_year_office", false) and not SECOND_YEAR.can_help_at_office(facts.week):
 		return false
 	# photo_due also guards the free-evening fallback in earlier saves.
 	if conditions.get("reunion_photo", false) and not FILM.photo_due(facts.week):

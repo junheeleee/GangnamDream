@@ -1,0 +1,331 @@
+{
+  "title": {
+    "ko": "보관함",
+    "en": "Locker 17",
+    "ja": "１７番のロッカー",
+    "zh-CN": "17号储物柜",
+    "zh-TW": "17號置物櫃"
+  },
+  "offer": {
+    "ko": "화요일 새벽 두 시. ‘오늘 물량 없음. 다음에 연락드림.’\n\n야간 상하차가 취소됐다. {name}은 양말까지 신은 채 침대에 도로 앉았다. 벽에 붙인 메모에는 ‘금요일 월세 65’라고 적혀 있었다.\n\n휴대폰이 또 울렸다. 반장인 줄 알았다.\n\n‘통장이랑 체크카드 한 달만 빌려주시면 200만원 드립니다. 오늘 바로요.’\n\n{name}은 문자를 처음부터 다시 읽었다.",
+    "en": "Two on Tuesday morning. “No freight tonight. We’ll be in touch.”\n\nHis shift was off. {name} sat back down on the bed, socks on. The note on the wall read “Friday. Rent. 650,000 won.”\n\nHis phone buzzed again. He thought it was the foreman.\n\n“Lend us your bankbook and debit card for a month. Two million won, paid today.”\n\n{name} read the message again.",
+    "ja": "火曜の午前二時。『今日は荷物なし。また連絡します』\n\n夜間の荷下ろしがなくなった。{name}は靴下を履いたまま、ベッドに座り直した。壁のメモには「金曜　家賃６５万ウォン」。\n\nまた携帯が震えた。班長からだと思った。\n\n『通帳とキャッシュカードをひと月貸していただければ、今日中に２００万ウォンお支払いします』\n\n{name}はもう一度、頭から読み返した。",
+    "zh-CN": "周二凌晨两点。短信上写着：“今晚没货了。回头再联系。”\n\n夜班装卸的活没了。{name}袜子都穿好了，又坐回床上。墙上的便条写着“周五交房租，65万韩元”。\n\n手机又震了一下。他以为是工头。\n\n“存折和借记卡借我们用一个月，给您200万韩元，今天就付。”\n\n{name}从头又读了一遍。",
+    "zh-TW": "週二凌晨兩點。簡訊上寫著：「今晚沒貨了。改天再聯絡。」\n\n夜班裝卸的工作取消了。{name}襪子都穿好了，又坐回床上。牆上的便條寫著「週五繳房租，65萬韓元」。\n\n手機又震了一下。他以為是工頭。\n\n「存摺和簽帳金融卡借我們用一個月，給您200萬韓元，今天就付。」\n\n{name}從頭又讀了一遍。"
+  },
+  "ask": {
+    "ko": "‘무슨 일에 쓰는데요?’라고 보낸다",
+    "en": "Text back, “What do you need them for?”",
+    "ja": "「何に使うんですか」と返信する",
+    "zh-CN": "回复“借去做什么？”",
+    "zh-TW": "回覆「借去做什麼？」"
+  },
+  "wait": {
+    "ko": "답장하지 않고 휴대폰을 엎어 놓는다",
+    "en": "Turn the phone face down without replying",
+    "ja": "返信せずに携帯を伏せる",
+    "zh-CN": "不回消息，把手机扣在桌上",
+    "zh-TW": "先不回，把手機翻面朝下"
+  },
+  "answer": {
+    "ko": "답은 금방 왔다. ‘세금 때문에 그래요. 다들 하세요.’\n\n다들 누구지. {name}이 그렇게 묻기도 전에 다음 문자가 왔다.",
+    "en": "The reply came right away. “It’s for tax reasons. Everybody does it.”\n\nEverybody who? Before {name} could ask, another message came in.",
+    "ja": "すぐに返事が来た。『税金の関係です。皆さんやってますよ』\n\n皆さんって誰だ。{name}が聞き返す前に、次のメッセージが届いた。",
+    "zh-CN": "对方马上回了：“为了报税。大家都这么干。”\n\n大家是谁？{name}还没来得及问，下一条就到了。",
+    "zh-TW": "對方馬上回了：「報稅要用的。大家都這麼做啊。」\n\n大家是誰？{name}還來不及問，下一則簡訊又來了。"
+  },
+  "glow": {
+    "ko": "엎어 놓은 휴대폰 가장자리로 빛이 샜다. 한 번. 또 한 번. 세 번째에 뒤집었다.",
+    "en": "Light spilled out from under the phone. Once. Twice. The third time, he turned it over.",
+    "ja": "携帯の縁から光が漏れた。一度、二度。三度目に表を向けた。",
+    "zh-CN": "手机边缘透出光来。一次，两次。第三次亮起时，他把手机翻了过来。",
+    "zh-TW": "手機邊緣透出光來。一次、兩次。第三次亮起時，他把手機翻了過來。"
+  },
+  "envelope": {
+    "ko": "‘신촌역 물품보관함 17번이요. 문 열려 있습니다. 비밀번호도 적어 넣고 대화는 지우세요.’\n\n아직 하겠다고 한 적은 없었다. {name}은 통장 위에 체크카드를 얹었다. 카드 한쪽에 자기 이름이 찍혀 있었다.\n\n봉투를 찾다 서랍 안쪽에서 반으로 접힌 상환확인서를 꺼냈다. 접힌 자리에 붉은 도장이 비쳤다.",
+    "en": "“Locker 17 at Sinchon Station. It’s open. Put the PIN in there too. Delete these messages.”\n\nHe hadn’t said yes. {name} laid his debit card across the bankbook. His name was printed in one corner.\n\nLooking for an envelope, he came across the loan payoff receipt at the back of the drawer. A red stamp showed through the fold.",
+    "ja": "『新村駅の１７番ロッカーです。開けてあります。暗証番号を書いた紙も入れて、やりとりは消してください』\n\n引き受けるとはまだ言っていない。{name}は通帳にキャッシュカードを重ねた。隅に自分の名前があった。\n\n封筒を探していると、引き出しの奥から二つ折りの完済証明書が出てきた。折り目に赤い印が透けていた。",
+    "zh-CN": "“新村站17号储物柜，门开着。把密码也写在纸上放进去，聊天记录删掉。”\n\n还没答应呢。{name}把借记卡放到存折上。卡的一角印着自己的名字。\n\n他找信封时，从抽屉深处翻出一张对折的结清证明。隔着纸，能看见折痕上的红印章。",
+    "zh-TW": "「新村站17號置物櫃，門開著。把密碼也寫在紙上放進去，對話紀錄記得刪掉。」\n\n都還沒答應呢。{name}把金融卡擱在存摺上。卡片一角印著自己的名字。\n\n他找信封時，從抽屜深處翻出一張對折的清償證明。隔著紙，還看得見摺痕上的紅印章。"
+  },
+  "block": {
+    "ko": "번호를 차단하고 반장에게 전화한다",
+    "en": "Block the number and call the foreman",
+    "ja": "着信を拒否して班長に電話する",
+    "zh-CN": "拉黑号码，给工头打电话",
+    "zh-TW": "封鎖號碼，打給工頭"
+  },
+  "go": {
+    "ko": "통장과 카드를 봉투에 넣고 신촌역에 가 본다",
+    "en": "Take the envelope to Sinchon Station",
+    "ja": "通帳とカードを封筒に入れて新村駅へ行く",
+    "zh-CN": "把存折和卡装进信封，去新村站看看",
+    "zh-TW": "把存摺和卡片裝進信封，去新村站看看"
+  },
+  "station": {
+    "ko": "가 보기만 하자. {name}은 봉투를 점퍼 안주머니에 넣고 나왔다.\n\n새벽 다섯 시, 신촌역. 17번 문이 손가락 하나 들어갈 만큼 열려 있었다. 안쪽 바닥엔 떼다 만 테이프가 붙어 있었다.\n\n옆에 또래로 보이는 남자가 섰다. 작업화 왼쪽 끈만 주황색이었다. 남자는 18번에 봉투를 넣고 문을 닫더니 계단 쪽으로 뛰어갔다.\n\n“요새 거기 뭘 많이들 넣고 가대.”\n\n청소하던 아주머니가 발 앞에서 대걸레를 멈췄다. “찾아가는 사람은 못 봤어.”\n\n주머니에서 휴대폰이 울렸다. ‘넣으셨어요?’",
+    "en": "He could always just take a look. {name} slipped the envelope inside his jacket and went out.\n\nFive in the morning at Sinchon Station. Locker 17 stood a finger’s width open. A strip of tape hung loose inside.\n\nA man about his age stepped up beside him. Only his left boot had an orange lace. He slipped an envelope into 18, shut the door and ran for the stairs.\n\n“Lots of people leaving things in there lately.”\n\nThe cleaner stopped her mop at his feet. “Never seen anyone pick anything up.”\n\nHis phone buzzed in his pocket. “Is it in?”",
+    "ja": "見るだけだ。{name}は封筒を上着の内ポケットに入れて部屋を出た。\n\n午前五時、新村駅。１７番の扉が指一本分開いていた。底には剝がしかけのテープが残っていた。\n\n同い年くらいの男が隣に立った。作業靴の左の紐だけがオレンジ色だった。男は１８番に封筒を入れて扉を閉め、階段へ駆けていった。\n\n「最近そこに、よく物を入れていくのよね」\n\n掃除のおばさんが足元でモップを止めた。「取りに来る人は見たことないけど」\n\nポケットの中で携帯が震えた。『入れました？』",
+    "zh-CN": "就去看一眼。{name}把信封塞进夹克内袋，出了门。\n\n清晨五点，新村站。17号柜门开着一指宽的缝，柜底还粘着半截没撕干净的胶带。\n\n旁边来了个年纪相仿的男人，脚上的工装靴只有左脚系了橙色鞋带。他把信封塞进18号柜，关上门就往楼梯口跑。\n\n“最近老有人往里放东西。”\n\n保洁阿姨在他脚边停下拖把。“倒是没见过谁来取。”\n\n口袋里的手机震了一下。“放好了吗？”",
+    "zh-TW": "就去看一眼。{name}把信封塞進外套內袋，出了門。\n\n清晨五點，新村站。17號櫃門開了一條約一指寬的縫，櫃底還黏著半截沒撕乾淨的膠帶。\n\n旁邊來了個年紀相仿的男人，腳上的工作靴只有左腳繫了橘色鞋帶。他把信封放進18號櫃，關上門就往樓梯口跑。\n\n「最近老有人往裡頭放東西。」\n\n打掃的阿姨在他腳邊停下拖把。「倒是沒看過誰來拿。」\n\n口袋裡的手機震了一下。「放好了嗎？」"
+  },
+  "take": {
+    "ko": "봉투를 도로 안주머니에 넣고 나온다",
+    "en": "Put the envelope back in your jacket and leave",
+    "ja": "封筒を内ポケットにしまって引き返す",
+    "zh-CN": "把信封放回内袋，离开车站",
+    "zh-TW": "把信封收回內袋，離開車站"
+  },
+  "give": {
+    "ko": "17번에 통장과 카드를 넣고 문을 닫는다",
+    "en": "Leave the bankbook and card in 17 and shut the door",
+    "ja": "１７番に通帳とカードを入れて扉を閉める",
+    "zh-CN": "把存折和卡放进17号柜，关上柜门",
+    "zh-TW": "把存摺和卡片放進17號櫃，關上櫃門"
+  },
+  "early": {
+    "ko": "“반장님, 내일이라도 자리 나면 불러 주세요.”\n“이 시간에 안 자고 뭐 해.” 반장이 하품을 했다. “지금 한 명 펑크 났는데. 네 시 이십 분까지 올 수 있어?”\n\n“갈게요.” {name}은 이미 한쪽 신발을 신고 있었다.",
+    "en": "“If you’ve got anything tomorrow, could you call me?”\n“What are you doing up?” The foreman yawned. “Someone just dropped out. Can you get here by 4:20?”\n\n“I’m on my way.” {name} already had one shoe on.",
+    "ja": "「班長、明日でも空きが出たら呼んでください」\n「こんな時間に起きてんのか」班長があくびをした。「今ちょうど一人抜けた。四時二十分までに来られるか？」\n\n「行きます」{name}はもう片方の靴を履いていた。",
+    "zh-CN": "“工头，明天要是缺人，您叫我一声。”\n“这么晚还没睡？”工头打了个哈欠。“刚好有个人不来了。四点二十能到吗？”\n\n“能。”{name}已经穿好了一只鞋。",
+    "zh-TW": "「工頭，明天要是缺人，記得找我。」\n「這麼晚還沒睡？」工頭打了個呵欠。「剛好有個人不來了。四點二十到得了嗎？」\n\n「可以。」{name}已經穿好了一隻鞋。"
+  },
+  "late": {
+    "ko": "계단을 두 칸씩 올라왔다. 정류장 불빛 아래서 번호를 차단하는데 손이 곱아 두 번이나 잘못 눌렀다.\n\n“반장님, 오늘 자리 없어요? 아무거나요.”\n“새벽 조는 벌써 들어갔지. 아침 조는 여섯 시 반.” 지게차 소리가 났다. “뛰지 말고 밥 먹고 와. 빈속에 오면 쓰러져.”\n\n역 앞 포장마차에서 어묵을 하나 먹었다. 국물은 세 번 더 받았다.",
+    "en": "He took the stairs two at a time. Under the bus stop light, his fingers were so cold it took three tries to block the number.\n\n“Any work today? I’ll take anything.”\n“The early crew’s already in. Morning shift starts at six thirty.” A forklift beeped behind the foreman. “Don’t run. Eat first or you’ll pass out.”\n\nAt a stall by the station he had one skewer of fish cake and three refills of broth.",
+    "ja": "階段を一段飛ばしで上った。バス停の明かりの下、番号をブロックしようとして、かじかんだ指で二度も押し間違えた。\n\n「班長、今日入れませんか。何でもいいです」\n「早出はもう入ったぞ。朝の組は六時半だ」向こうでフォークリフトの音がした。「走らなくていいから飯食ってこいよ。空腹じゃ倒れるぞ」\n\n駅前の屋台でおでんを一本食べた。つゆは三回おかわりした。",
+    "zh-CN": "他两级台阶并作一步跑了上去。在公交站的灯下，他想拉黑那个号码，手指冻僵了，按错了两次。\n\n“今天还缺人吗？什么活都行。”\n“凌晨那班早进去了。早班六点半。”工头那头传来叉车声。“别跑，吃点东西再来。空着肚子要晕的。”\n\n他在车站前的摊上吃了一串鱼糕，又添了三回汤。",
+    "zh-TW": "他兩階併作一步跑了上去。在公車站的燈下，他想封鎖那個號碼，手指凍僵了，按錯了兩次。\n\n「今天還缺人嗎？什麼工作都行。」\n「凌晨那班早就進去了。早班六點半。」工頭那頭傳來堆高機的聲音。「別跑，吃點東西再來。空著肚子會昏倒。」\n\n他在車站前的攤子吃了一串魚板，又添了三次湯。"
+  },
+  "gloves": {
+    "ko": "창고에 도착해서야 장갑을 안 가져온 걸 알았다. 반장이 주머니에서 한 켤레를 꺼내 던졌다.\n\n“얼마예요?”\n“뭐가.”\n“장갑이요.”\n\n반장이 {name}을 위아래로 훑어봤다. “버리는 거야. 끼고 빨리 올라가.”\n\n쌀, 생수, 고양이 모래. 두 시간쯤 상자를 나르니 아무 생각도 안 났다.\n\n쉬는 시간에 옆 사람이 귤을 까서 반을 건넸다. {name}도 뭘 줄까 싶어 주머니를 뒤졌다. 손에 잡힌 건 실밥뿐이었다.\n\n“그냥 드세요. 저 주머니에 두 개 더 있어요.”",
+    "en": "At the warehouse he realized he’d forgotten his gloves. The foreman tossed him a pair from his pocket.\n\n“How much?”\n“For what?”\n“The gloves.”\n\nThe foreman looked {name} up and down. “I was throwing them out. Put them on and get up there.”\n\nRice, bottled water, cat litter. Two hours into unloading, his mind finally went quiet.\n\nOn break, the man beside him peeled a tangerine and gave him half. {name} felt around in his pocket for something to offer back. All he found was a loose thread.\n\n“Go on. I’ve got two more in my pocket.”",
+    "ja": "倉庫に着いてから手袋を忘れたことに気づいた。班長がポケットから一組取り出して投げてよこした。\n\n「いくらですか」\n「何が」\n「手袋です」\n\n班長は{name}を上から下まで見た。「捨てるやつだ。はめてさっさと上がれ」\n\n米、水のペットボトル、猫砂。二時間も運ぶと、何も考えずに済んだ。\n\n休憩中、隣の人がみかんをむいて半分くれた。{name}も何か渡そうとポケットを探った。指に触れたのはほつれた糸だけだった。\n\n「いいから食べて。ポケットにまだ二つあるんで」",
+    "zh-CN": "到了仓库才发现没带手套。工头从兜里掏出一双扔给他。\n\n“多少钱？”\n“什么多少钱？”\n“手套。”\n\n工头上下打量了{name}一眼。“正要扔呢。戴上，赶紧上车。”\n\n大米、瓶装水、猫砂。搬了两个钟头，脑子里总算清静了。\n\n休息时，旁边的人剥了个橘子，分给他一半。{name}也想回点什么，伸手摸了摸口袋，只摸到一截线头。\n\n“吃吧。我兜里还有两个呢。”",
+    "zh-TW": "到了倉庫才發現沒帶手套。工頭從口袋掏出一雙丟給他。\n\n「多少錢？」\n「什麼多少錢？」\n「手套。」\n\n工頭上下打量了{name}一眼。「正要丟呢。戴上，快上車。」\n\n白米、瓶裝水、貓砂。搬了兩個鐘頭，腦子裡總算安靜了。\n\n休息時，旁邊的人剝了顆橘子，分給他一半。{name}也想回送點什麼，伸手摸了摸口袋，只摸到一截線頭。\n\n「吃吧。我口袋裡還有兩顆。」"
+  },
+  "forty": {
+    "ko": "17번 문을 닫고 비밀번호를 보냈다. 화면에 ‘읽음’이 뜨자마자 전화가 왔다. “한 시간 있다가 같은 데서 찾아가시면 됩니다.”\n\n아침 여섯 시. 흰 봉투 안에 오만원짜리가 마흔 장 들어 있었다. 화장실 칸에 들어가 문을 잠그고 다시 셌다. 마흔 장. 방으로 돌아온 {name}은 월세 메모 옆에 동그라미를 쳤다. ‘이제 그 계좌는 열어 보지 마세요.’ 수첩에 200만원을 적고 옆 칸에 펜을 댔다. 6년 동안 빚을 갚으면서 돈이 어디서 났는지 안 쓴 적은 없었다. 종이에 점 하나가 번졌다.",
+    "en": "He shut locker 17 and sent the PIN. The instant the message showed as read, the phone rang. “Pick it up there in an hour.”\n\nSix in the morning. Forty 50,000-won notes in a white envelope. He locked himself in a restroom stall and counted again. Forty. Back in the room, {name} circled the rent reminder. “Don’t check that account again.” He wrote two million won in his notebook. In six years of paying off debt he’d never left the source column blank. A dot of ink spread under the tip of his pen.",
+    "ja": "１７番の扉を閉めて暗証番号を送った。既読になるとすぐに電話が来た。「一時間後に同じ所で受け取ってください」\n\n朝六時。白い封筒に五万ウォン札が四十枚。トイレの個室に鍵をかけ、もう一度数えた。四十枚。部屋に戻った{name}は家賃のメモに丸をつけた。『もうあの口座は見ないでください』。手帳に２００万ウォンと書いた。借金を返し続けた六年間、入金元の欄を空けたことはなかった。ペン先の下にインクの点がにじんだ。",
+    "zh-CN": "他关上17号柜门，发了密码。消息刚变成已读，电话就来了。“一小时后来原处取。”\n\n早上六点。白信封里有四十张五万韩元的钞票。他进了洗手间，锁上隔间的门，又数了一遍。四十张。回到房间，{name}在房租便条上画了个圈。“别再查那个账户了。”他在本子上写下200万韩元。还债这六年，他从没空着收入来源那一栏。笔尖下洇开一个墨点。",
+    "zh-TW": "他關上17號櫃門，傳了密碼。訊息剛顯示已讀，電話就來了。「一小時後回原處拿。」\n\n早上六點。白信封裡有四十張五萬韓元的鈔票。他進了洗手間，鎖上隔間的門，又數了一遍。四十張。回到房間，{name}在房租便條上畫了個圈。「別再查那個帳戶了。」他在筆記本寫下200萬韓元。還債這六年，他從沒空著收入來源那一欄。筆尖底下暈開了一個墨點。"
+  },
+  "again": {
+    "ko": "장갑을 벗자 손바닥에 붙인 밴드가 같이 벗겨졌다. 지난달 반장이 버린다며 던져 준 장갑을 아직도 끼고 다녔다.\n\n월세가 빠져나가기 사흘 전이었다. 텔레비전에 대포통장 모집책이 잡혔다는 자막이 지나갔다. 그때 반장에게서 문자가 왔다. ‘오늘도 한 명 비었다.’",
+    "en": "When he pulled off his gloves, the bandage came off his palm with them. He was still wearing the pair the foreman had nearly thrown away last month.\n\nRent was due in three days. A news ticker reported the arrest of a man recruiting people to lend out their accounts. His foreman texted. “One short again tonight.”",
+    "ja": "手袋を脱ぐと、手のひらの絆創膏まで剝がれた。先月、班長が捨てると言って投げてくれた手袋をまだ使っていた。\n\n家賃の引き落としまであと三日。テレビに口座の貸し手を募った男が捕まったと字幕が流れた。班長から連絡が来た。『今夜も一人足りない』",
+    "zh-CN": "摘手套时，掌心的创可贴也被带了下来。上个月工头说要扔掉的那双手套，他还在戴。\n\n再过三天就要扣房租了。电视上滚过一行字幕，招人出借银行账户的男子落网了。这时工头发来消息：“今晚又缺一个人。”",
+    "zh-TW": "脫手套時，手掌上的OK繃也跟著掉了。上個月工頭說要丟掉的那雙手套，他還戴著。\n\n再過三天就要扣房租了。電視跑馬燈說，找人出借銀行帳戶的男子落網了。工頭這時傳來簡訊：「今晚又少一個人。」"
+  },
+  "bank": {
+    "ko": "버스에 올라 교통카드를 두 번 댔다. 기사가 뒷사람부터 타라고 손짓했다. {name}은 차에서 내려 비를 맞으며 은행 앱을 켰다. ‘지급정지’.\n\n은행에서 전화가 왔다. “고객님 계좌로 삼천만원이 들어왔다가 빠져나갔는데 알고 계셨어요?”\n\n입금 한 번, 출금 여섯 번. 직원이 읽어 준 첫 시각과 마지막 시각은 11분 차이였다.\n\n통화 중에 문자가 왔다. ‘형님, 일 깔끔하네요. 통장 세 개만 더 구해 주시면 건당 백. 어차피 이름은 올라갔잖아요.’\n\n오후에 찾은 은행에서 직원이 거래 내역을 돌려 보여 줬다. 삼천만원 옆에 보낸 사람이 써 넣은 네 글자가 찍혀 있었다.\n\n‘아들전세’\n\n“이분은…”\n“누군지는 말씀드릴 수 없어요. 받은 돈이 남아 있으면 그만큼이라도 돌려주실 수 있어요.”\n\n직원이 동의서 맨 밑을 짚었다. 아버지 앞에 놓였던 서류에도 저만 한 칸이 있었다. 주머니에서 휴대폰이 또 떨렸다.",
+    "en": "He tapped his bus card twice. The driver waved the next rider through. {name} stepped off and opened his bank app in the rain. Account frozen.\n\nThe bank called. “Did you know thirty million won came into your account and went straight out again?”\n\nOne deposit, six withdrawals. As the clerk read out the times, he counted eleven minutes from first to last.\n\nA text arrived during the call. “Nice work. Get me three more accounts. A million each. Your name’s on the list anyway.”\n\nAt the branch that afternoon, the clerk turned the statement toward him. Beside the thirty million won was a note from the sender.\n\n“For my son’s housing deposit.”\n\n“Who was…”\n“I can’t tell you that. But if you still have any of the money they paid you, you can return it now.”\n\nShe pointed to the signature box. The one on the papers they’d put in front of his father had been just that size. His phone buzzed again in his pocket.",
+    "ja": "バスで交通カードを二度かざした。運転手が後ろの客に先に乗るよう手招きした。{name}はバスを降り、雨の中で銀行アプリを開いた。「支払停止」。\n\n銀行から電話が来た。「お客様の口座に三千万ウォンが振り込まれ、すぐに引き出されたのはご存じですか」\n\n入金一回、出金六回。行員が読み上げた最初の時刻から最後まで、わずか十一分だった。\n\n通話中にメッセージが届いた。『お見事です。あと三つ、口座を用意してくれれば一件につき百万。もう名前は出てるんだし』\n\n午後、銀行の窓口で行員が明細をこちらに向けた。三千万ウォンの横に振込人のメモがあった。\n\n「息子の家の保証金」\n\n「この方は……」\n「どなたかは申し上げられません。受け取ったお金が残っていれば、その分だけでも返せます」\n\n行員が同意書の署名欄を指した。父の前に置かれた書類にも、これくらいの枠があった。ポケットでまた携帯が震えた。",
+    "zh-CN": "公交卡刷了两次都没反应。司机招手让后面的人先上。{name}下了车，冒雨打开银行应用。账户已冻结。\n\n银行打来电话。“您知道有三千万韩元转进您的账户，又马上被转走了吗？”\n\n一笔转入，六笔转出。银行职员报出的第一个时间和最后一个时间，只差十一分钟。\n\n电话还没挂，短信来了。“哥，干得漂亮。再找三个账户，一个给一百万。反正名单上已经有你的名字了。”\n\n下午在银行柜台，职员把流水单转向他。三千万韩元旁边是汇款人的备注。\n\n“儿子租房押金”\n\n“这位是……”\n“身份不能透露给您。他们给您的钱要是还有剩，可以先退一部分。”\n\n职员指了指同意书底下的签名栏。当初摆在父亲面前的文件上，也有个这么大的格子。口袋里的手机又震了。",
+    "zh-TW": "公車卡刷了兩次都沒反應。司機招手讓後面的人先上車。{name}下了車，冒雨打開銀行應用程式。帳戶已凍結。\n\n銀行打來電話。「您知道有三千萬韓元匯進您的帳戶，隨即又被轉走了嗎？」\n\n一筆轉入，六筆轉出。行員報的第一個時間和最後一個時間，只差十一分鐘。\n\n電話還沒掛，簡訊就來了。「哥，做得漂亮。再找三個帳戶，一個給一百萬。反正名單上已經有你的名字了。」\n\n下午在銀行櫃檯，行員把交易明細轉向他。三千萬韓元旁邊是匯款人的備註。\n\n「兒子租屋押金」\n\n「這位是……」\n「身分不能透露給您。他們給您的錢要是還有剩，可以先退一部分。」\n\n行員指著同意書下方的簽名欄。當初擺在父親面前的文件上，也有個這麼大的格子。口袋裡的手機又震了。"
+  },
+  "sign": {
+    "ko": "은행에서 돌려줄 금액을 정한다",
+    "en": "Work out how much to return",
+    "ja": "窓口で返す額を決める",
+    "zh-CN": "在柜台决定退还多少钱",
+    "zh-TW": "在櫃檯決定退還多少錢"
+  },
+  "three": {
+    "ko": "반환을 거절하고 통장 세 개를 더 넘긴다",
+    "en": "Refuse and hand over three more accounts",
+    "ja": "返金を断って口座をあと三つ渡す",
+    "zh-CN": "拒绝退款，再交出三个账户",
+    "zh-TW": "拒絕退款，再交出三個帳戶"
+  },
+  "more": {
+    "ko": "“생각해 보고 다시 오겠습니다.” 은행 앞에서 모집책에게 답장을 보냈다. ‘세 개 구할 수 있어요.’ 사흘 뒤 그는 다른 사람 이름이 찍힌 통장과 카드 세 세트를 17번에 넣었다.\n\n한 시간 뒤 같은 칸에서 300만원을 꺼냈다. 이번엔 세어 보지도 않고 가방에 넣었다. 돌아서는데 18번 문이 열려 있었다. 안은 비어 있었다.",
+    "en": "“I’ll think about it.” Outside the bank, he texted the recruiter back. “I can get you three.” Three days later, he put three sets of bankbooks and cards bearing other people’s names into locker 17.\n\nAn hour later he picked up three million won. This time he put it straight in his bag without counting it. As he turned to leave, he noticed 18 was open. Empty.",
+    "ja": "「考えてからまた来ます」銀行の前で勧誘してきた相手に返信した。『三つ用意できます』三日後、他人名義の通帳とカードを三組、１７番に入れた。\n\n一時間後、同じ所から三百万ウォンを取り出し、今度は数えずにかばんに入れた。振り向くと１８番の扉が開いていた。空だった。",
+    "zh-CN": "“我再想想。”他在银行门口回了那人一条短信：“我能弄到三个。”三天后，他把三套写着别人名字的存折和卡放进17号柜。\n\n一小时后，他从同一格取出三百万韩元。这次没数就塞进了包里。他转身时看见18号柜门开着，里面空空的。",
+    "zh-TW": "「我再想想。」他在銀行門口回了對方一封簡訊：「我能弄到三個。」三天後，他把三套印著別人名字的存摺和卡片放進17號櫃。\n\n一小時後，他從同一格拿出三百萬韓元。這次沒數就塞進了包裡。他轉身看見18號櫃門開著，裡面空空的。"
+  },
+  "amount": {
+    "ko": "“얼마를 돌려주시겠어요?”\n\n{name}은 자기 통장 잔액을 확인했다. {cash}. 이번 달 월세는 {rent}이었다.",
+    "en": "“How much would you like to return?”\n\n{name} checked his balance. He had {cash}. Rent this month was {rent}.",
+    "ja": "「いくらお返しになりますか」\n\n{name}は自分の口座の残高を確かめた。{cash}。今月の家賃は{rent}だった。",
+    "zh-CN": "“您准备退多少？”\n\n{name}看了一眼自己的余额。还有{cash}，这个月的房租是{rent}。",
+    "zh-TW": "「您打算退多少？」\n\n{name}看了看自己的餘額。還有{cash}，這個月的房租是{rent}。"
+  },
+  "part": {
+    "ko": "먼저 {paid}을 돌려준다",
+    "en": "Return {paid} now",
+    "ja": "まず{paid}を返す",
+    "zh-CN": "先退还{paid}",
+    "zh-TW": "先退還{paid}"
+  },
+  "all": {
+    "ko": "받은 돈을 전부 돌려준다　{paid}",
+    "en": "Return the full payment　{paid}",
+    "ja": "受け取った全額を返す　{paid}",
+    "zh-CN": "全额退还　{paid}",
+    "zh-TW": "全額退還　{paid}"
+  },
+  "rest": {
+    "ko": "남은 돈을 전부 돌려준다　{paid}",
+    "en": "Return everything left　{paid}",
+    "ja": "残高をすべて返す　{paid}",
+    "zh-CN": "退还全部余额　{paid}",
+    "zh-TW": "退還全部餘額　{paid}"
+  },
+  "rent": {
+    "ko": "월세만 남기고 돌려준다　{paid}",
+    "en": "Keep rent and return {paid}",
+    "ja": "家賃を残して{paid}を返す",
+    "zh-CN": "留出房租，退还{paid}",
+    "zh-TW": "留下房租，退還{paid}"
+  },
+  "empty": {
+    "ko": "지금은 돈이 없다고 말하고 계좌 해지를 신청한다",
+    "en": "Explain the balance is empty and apply to close the account",
+    "ja": "残高がないと伝えて口座解約を申し込む",
+    "zh-CN": "说明余额为零，申请销户",
+    "zh-TW": "說明餘額為零，申請結清帳戶"
+  },
+  "back": {
+    "ko": "금액을 적기 전에 다시 생각한다",
+    "en": "Reconsider before signing",
+    "ja": "記入する前に考え直す",
+    "zh-CN": "填金额前再想想",
+    "zh-TW": "填金額前再想想"
+  },
+  "paid": {
+    "ko": "{name}은 동의서에 {paid}이라고 쓰고 서명했다. 계좌 해지를 신청하고 모집책이 쓰던 번호를 모두 차단했다.\n\n직원이 접수증에 도장을 찍었다. “나중에 경찰에서 연락이 갈 거예요.”\n“언제요?”\n“그건 저희도 몰라요.” 은행을 나서자 빗줄기가 더 굵어졌다. {name}은 접수증을 품에 넣고 걸었다.",
+    "en": "{name} wrote {paid} on the consent form and signed. He applied to close the account and blocked every number the recruiter had used.\n\nThe clerk stamped his receipt. “The police will be in touch.”\n“When?”\n“We don’t know.” Outside the bank, the rain had grown heavier. {name} tucked the receipt inside his jacket and walked home.",
+    "ja": "{name}は同意書に{paid}と書いて署名し、口座の解約を申し込んだ。相手が使っていた番号はすべてブロックした。\n\n行員が受付票に判を押した。「いずれ警察から連絡があります」\n「いつですか」\n「こちらでも分かりません」銀行を出ると、雨脚が強まっていた。{name}は受付票を懐に入れて歩いた。",
+    "zh-CN": "{name}在同意书上填了{paid}，签下名字，申请销户，拉黑了对方用过的所有号码。\n\n职员在回执上盖了章。“之后警察会联系您。”\n“什么时候？”\n“这个我们也不知道。”走出银行时，雨更大了。{name}把回执揣进怀里，步行回去。",
+    "zh-TW": "{name}在同意書上填了{paid}，簽下名字，申請結清帳戶，封鎖對方用過的所有號碼。\n\n行員在收執聯上蓋了章。「之後警方會聯絡您。」\n「什麼時候？」\n「這我們也不知道。」走出銀行時，雨更大了。{name}把收執聯收在外套裡，走路回去。"
+  },
+  "zero": {
+    "ko": "“지금은 돌려드릴 돈이 없어요.” {name}은 계좌 해지를 신청하고 모집책 번호를 모두 차단했다.\n\n직원은 해지 접수증에 담당자 번호를 적어 줬다. “경찰에서 연락이 올 겁니다.” 은행을 나서자 빗줄기가 더 굵어졌다. {name}은 접수증을 품에 넣고 걸었다.",
+    "en": "“There’s nothing left to send.” {name} applied to close the account and blocked every number the recruiter had used.\n\nThe clerk wrote a contact number on the receipt. “The police will call you.” Outside the bank, it was pouring. {name} tucked the receipt inside his jacket and walked home.",
+    "ja": "「今はお返しできるお金がありません」{name}は口座の解約を申し込み、相手の番号をすべてブロックした。\n\n行員が解約の受付票に連絡先を書いた。「警察から連絡が来ます」銀行を出ると、雨脚が強まっていた。{name}は受付票を懐に入れて歩いた。",
+    "zh-CN": "“现在没钱可退了。”{name}申请销户，拉黑了对方用过的所有号码。\n\n职员在销户回执上写了联系电话。“警察会联系您。”走出银行时，雨更大了。{name}把回执揣进怀里，步行回去。",
+    "zh-TW": "「我現在沒錢可退了。」{name}申請結清帳戶，封鎖對方用過的所有號碼。\n\n行員在收執聯上寫下聯絡電話。「警方會聯絡您。」走出銀行時，雨更大了。{name}把收執聯收在外套裡，走路回去。"
+  },
+  "witness": {
+    "ko": "월요일 오후, 경찰서에서 전화가 왔다. “1월에 신촌역 17번 보관함 앞에 계셨죠? 봉투는 다시 가져가셨고요.”\n\n“옆에 계셨던 분 기억나세요? 18번 쓰신 분이요.”\n\n수요일 두 시. 경찰서에서 영상을 보는데 17번 앞에 서 있던 시간이 고작 4분이었다. {name}은 화면을 멈춰 달라고 했다. “저기요. 저분 왼쪽 신발 끈만 주황색이었어요.”",
+    "en": "On Monday afternoon the police called. “You were at locker 17 in Sinchon Station in January. You took your envelope home, right?”\n\n“Do you remember the man next to you? The one at 18?”\n\nAt the station at two on Wednesday, he watched the footage. Only four minutes in front of 17. {name} asked them to pause. “There. His left boot had an orange lace. Just the left one.”",
+    "ja": "月曜の午後、警察から電話が来た。「一月に新村駅の１７番ロッカーの前にいましたね。封筒は持ち帰られましたね」\n\n「隣の方を覚えてますか。１８番を使った方です」\n\n水曜午後二時。警察署で映像を見ると、１７番の前にいたのはたった四分だった。{name}は映像を止めてもらった。「ここです。この人、左の靴紐だけオレンジ色でした」",
+    "zh-CN": "周一下午，警察打来电话。“一月您去过新村站的17号储物柜吧？信封您又带走了，对吗？”\n\n“还记得旁边那个人吗？用18号柜的那个。”\n\n周三下午两点，他在警察局看了监控。在17号柜前只站了四分钟。{name}请警察暂停。“就是他。只有左脚的鞋带是橙色的。”",
+    "zh-TW": "週一下午，警方打來電話。「一月您去過新村站的17號置物櫃吧？信封您又帶走了，對嗎？」\n\n「還記得旁邊那個人嗎？用18號櫃的那位。」\n\n週三下午兩點，他在警察局看了監視器畫面。在17號櫃前只站了四分鐘。{name}請員警按暫停。「就是他。只有左腳的鞋帶是橘色的。」"
+  },
+  "say": {
+    "ko": "“통장을 빌려주면 200만원을 준다길래 역까지 갔어요. 거기서 옆에 있던 사람을 봤는데, 오늘 그 사람 얘기하러 다녀왔어요.”\n\n“니 통장은?”\n“도로 들고 왔죠. 그날 아침에 일하러 갔어요.”\n\n아버지가 길게 숨을 내쉬었다. “그라모 됐다. 됐다.”",
+    "en": "“They offered me two million won for my bankbook. I got as far as the station. I saw a man there. That’s who they asked about today.”\n\n“And your bankbook?”\n“I took it with me. Went to work that morning.”\n\nHis father let out a long breath. “Good. That’s good.”",
+    "ja": "「通帳を貸せば二百万ウォンくれるって。駅までは行ったんです。今日は、そこで隣にいた人のことを話してきました」\n\n「おまえの通帳は？」\n「持って帰りましたよ。あの朝はそのまま仕事に行きました」\n\n父が長く息を吐いた。「ならええ。ええんや」",
+    "zh-CN": "“对方说借存折就给两百万韩元。我都走到车站了，在那儿见过一个人。今天警察找我就是问他的事。”\n\n“那你的存折呢？”\n“带回来了。那天早上我去上工了。”\n\n父亲长长地舒了口气。“那就好。那就好。”",
+    "zh-TW": "「對方說借存摺就給兩百萬韓元。我都走到車站了，在那裡見過一個人。今天警方找我就是問他的事。」\n\n「那你的存摺呢？」\n「帶回來了。那天早上我去上工了。」\n\n父親長長地舒了口氣。「那就好。那就好。」"
+  },
+  "six": {
+    "ko": "1월 월세 옆에 ‘아침 조 6시 반’이라고 적혀 있었다. 역 앞에서 반장에게 전화한 날이었다.",
+    "en": "Beside January’s rent he’d written “Morning shift, 6:30.” That was the day he’d called the foreman outside the station.",
+    "ja": "一月の家賃の横に「朝の組、六時半」とあった。駅前で班長に電話した日だ。",
+    "zh-CN": "一月房租旁边写着“早班，六点半”。那天他在车站外给工头打了电话。",
+    "zh-TW": "一月房租旁寫著「早班，六點半」。那天他在車站外打給了工頭。"
+  },
+  "june": {
+    "ko": "{name}은 은행 접수증을 펼쳐 놓고 통장을 넘긴 날부터 차례로 설명했다. 수사관이 얼마를 돌려줬느냐고 물었다. “{paid}입니다.”",
+    "en": "{name} unfolded the bank receipt and went through everything from the day he handed over the bankbook. The investigator asked how much he’d returned. “{paid}.”",
+    "ja": "{name}は銀行の受付票を広げ、通帳を渡した日から順に説明した。いくら返したかと聞かれた。「{paid}です」",
+    "zh-CN": "{name}摊开银行回执，从交出存折那天开始一件件讲。警察问他退了多少钱。“{paid}。”",
+    "zh-TW": "{name}攤開銀行收執聯，從交出存摺那天開始一件件說。員警問他退了多少錢。「{paid}。」"
+  },
+  "settled": {
+    "ko": "전화를 끊고 {name}은 수첩에 적힌 200만원 밑에 ‘반환 {paid}’이라고 썼다. 그 옆에 ‘아직 못 돌려준 돈’이라고 쓰고 {left}을 적었다.",
+    "en": "After the call, {name} wrote “Returned {paid}” below the two million won in his notebook. The difference came to {left}.",
+    "ja": "電話を切り、{name}は手帳の２００万ウォンの下に「返金 {paid}」と書いた。差額は{left}だった。",
+    "zh-CN": "挂了电话，{name}在本子上的200万韩元下面写下“退还{paid}”。差额是{left}。",
+    "zh-TW": "掛了電話，{name}在本子上的200萬韓元底下寫下「退還{paid}」。差額是{left}。"
+  },
+  "cleared": {
+    "ko": "전화를 끊고 {name}은 200만원 밑에 같은 금액을 한 번 더 적었다. 위에는 ‘받은 돈’, 아래에는 ‘돌려준 돈’이라고 썼다.",
+    "en": "After the call, {name} wrote two million won a second time. Beside the first entry he wrote “Received.” Beside the second, “Returned.”",
+    "ja": "電話を切り、{name}は２００万ウォンの下にもう一度同じ額を書いた。上に「受取」、下に「返金」と添えた。",
+    "zh-CN": "挂了电话，{name}在200万韩元下面又写了一遍同样的金额。上面一行标着“收到”，下面一行标着“退还”。",
+    "zh-TW": "掛了電話，{name}在200萬韓元底下又寫了一次同樣的金額。上面一行註明「收到」，下面一行註明「退還」。"
+  },
+  "no_cash": {
+    "ko": "“통장을 빌려줬어요. 은행에 갔을 땐 그 돈이 하나도 안 남아서 계좌 해지만 신청했어요.”",
+    "en": "“I lent them my bankbook. By the time I went to the bank the money was gone. I applied to close the account.”",
+    "ja": "「通帳を貸したんです。銀行に行ったときはもう一文も残ってなくて、解約だけ申し込みました」",
+    "zh-CN": "“我把存折借出去了。去银行时钱已经用光了，只申请了销户。”",
+    "zh-TW": "「我把存摺借出去了。去銀行時錢已經用光了，只申請了結清帳戶。」"
+  },
+  "form": {
+    "ko": "수요일 오후 두 시. {name}은 경찰서에서 차단한 번호를 보여 주고 계좌 해지 접수증을 폈다. 접힌 자리에 담당자가 적어 준 번호가 걸려 있었다.",
+    "en": "At two on Wednesday afternoon, {name} showed the police the blocked numbers and unfolded the receipt for closing the account. The fold ran through the number the clerk had written.",
+    "ja": "水曜午後二時。{name}は警察署でブロックした番号を見せ、口座解約の受付票を広げた。折り目が行員の書いた番号にかかっていた。",
+    "zh-CN": "周三下午两点，{name}在警察局出示被拉黑的号码，展开销户回执。折痕刚好压在职员写的电话号码上。",
+    "zh-TW": "週三下午兩點，{name}在警察局出示封鎖的號碼，攤開結清帳戶的收執聯。摺痕剛好壓在行員寫的電話號碼上。"
+  },
+  "date": {
+    "ko": "{name}은 수첩에 200만원을 받은 날짜와 계좌 해지를 신청한 날짜를 나란히 적었다.",
+    "en": "{name} wrote down two dates side by side, the day he got the two million won and the day he applied to close the account.",
+    "ja": "{name}は２００万ウォンを受け取った日と口座の解約を申し込んだ日を手帳に並べて書いた。",
+    "zh-CN": "{name}在本子上并排写下收到200万韩元和申请销户的日期。",
+    "zh-TW": "{name}在筆記本上並排寫下收到200萬韓元和申請結清帳戶的日期。"
+  },
+  "shift_note": {
+    "ko": "서류 밑에 반장이 쓴 메모가 끼어 있었다. ‘1월 아침 6시 반 조. 역에서 전화한 친구. 장갑 한 켤레 줬음.’",
+    "en": "Underneath was a note from the foreman. “January, 6:30 a.m. shift. Kid who called from the station. Gave him a pair of gloves.”",
+    "ja": "書類の下に班長のメモが挟まっていた。「一月、朝六時半の班。駅から電話してきた子。手袋一組渡した」",
+    "zh-CN": "文件底下夹着一张工头写的便条。“一月早上六点半那班。从车站打电话来的小伙子。给了他一副手套。”",
+    "zh-TW": "文件底下夾著一張工頭寫的便條。「一月早上六點半那班。從車站打電話來的年輕人。給了他一雙手套。」"
+  },
+  "pay_all": {
+    "ko": "200만원을 다 돌려주고 나니 잔액이 눈에 띄게 줄었다. {name}은 그제야 꽉 쥐고 있던 볼펜을 내려놨다.",
+    "en": "With the two million won gone, the balance looked small. Only then did {name} loosen his grip on the pen and put it down.",
+    "ja": "二百万ウォンを全額返すと、残高がぐっと減った。{name}はようやく、握りしめていたボールペンを置いた。",
+    "zh-CN": "两百万韩元全还了，余额一下子少了一大截。{name}这才松开手，放下攥得紧紧的圆珠笔。",
+    "zh-TW": "兩百萬韓元全還了，餘額一下子少了一大截。{name}這才鬆開手，放下握得緊緊的原子筆。"
+  },
+  "pay_rest": {
+    "ko": "잔액 끝자리까지 다 적었다. 돌아갈 버스비를 남겨 두지 않은 게 그제야 생각났다.",
+    "en": "He’d copied the balance down to the last won. Only then did he remember the bus fare home.",
+    "ja": "残高を一ウォンの端数まで書き写した。帰りのバス代を残していないことに、そこで気づいた。",
+    "zh-CN": "他照着余额填，一韩元都没留。填完才想起来，回去还得坐公交车。",
+    "zh-TW": "他照著餘額填，一韓元都沒留。填完才想起來，回去還得搭公車。"
+  },
+  "pay_rent": {
+    "ko": "직원은 금액을 보고도 아무 말이 없었다. 묻지도 않았는데 {name}이 먼저 입을 열었다. “나머지는 벌어서 보낼게요.”",
+    "en": "The clerk looked at the amount without a word. Before she could ask, {name} said, “I’ll send the rest as soon as I earn it.”",
+    "ja": "行員は金額を見て、何も言わなかった。聞かれてもいないのに、{name}は口を開いた。「残りは働いて返します」",
+    "zh-CN": "职员看了看金额，没说什么。人家还没问，{name}就开口了。“剩下的我挣了钱就还。”",
+    "zh-TW": "行員看了看金額，沒說什麼。人家還沒問，{name}就先開了口。「剩下的我賺到錢就還。」"
+  },
+  "june_empty": {
+    "ko": "{name}은 계좌 해지 접수증을 펼쳐 놓고 통장을 넘긴 날부터 차례로 설명했다. “은행에 갔을 때는 돈이 하나도 안 남아 있었어요.”",
+    "en": "{name} unfolded the receipt for closing the account and started with the day he handed over the bankbook. “By the time I got to the bank, there was nothing left.”",
+    "ja": "{name}は口座解約の受付票を広げ、通帳を渡した日から順に話した。「銀行に行った時には、もう一ウォンも残っていませんでした」",
+    "zh-CN": "{name}摊开销户回执，从交出存折的那天讲起。“我去银行的时候，钱已经一分都不剩了。”",
+    "zh-TW": "{name}攤開結清帳戶的收執聯，從交出存摺的那天說起。「我去銀行的時候，錢已經一毛都不剩了。」"
+  },
+  "decline_call": {
+    "ko": "“통장은 넘기지 않았어요.” 그 말만 하고 전화를 끊는다",
+    "en": "“I kept my bankbook.” Leave it at that and hang up.",
+    "ja": "「通帳は渡していません」とだけ言って切る",
+    "zh-CN": "只说一句“我没把存折给他们”，就挂了电话",
+    "zh-TW": "只說一句「我沒把存摺交出去」，就掛上電話"
+  },
+  "refusal_form": {
+    "ko": "토요일 아침, 경찰서에서 진술서를 썼다. {name}은 통장을 건넸느냐는 질문에 ‘아니요’라고 쓰고 그 옆에 서명했다.",
+    "en": "On Saturday morning, {name} filled out a statement at the police station. Had he handed over his bankbook? He wrote “No” and signed beside it.",
+    "ja": "土曜の朝、{name}は警察署で供述書を書いた。通帳を渡したかという問いに「いいえ」と書き、その横に署名した。",
+    "zh-CN": "周六早上，{name}到警察局做笔录。问到有没有把存折交出去，他写下“没有”，在旁边签了名。",
+    "zh-TW": "週六早上，{name}到警局做筆錄。問到有沒有把存摺交出去，他寫下「沒有」，在旁邊簽了名。"
+  },
+  "closure_note": {
+    "ko": "계좌를 해지한 날짜를 적는다",
+    "en": "Write down when the account was closed",
+    "ja": "口座を解約した日を書き留める",
+    "zh-CN": "记下销户日期",
+    "zh-TW": "記下結清帳戶的日期"
+  }
+}

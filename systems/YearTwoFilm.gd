@@ -25,6 +25,21 @@ const COST_WEEKS := [83, 84]
 const HOSPITAL_WEEKS := [91, 92]
 
 
+static func can_help_at_office(week: int) -> bool:
+	# The earlier coffee invitation was for investors. Helping with the copier
+	# only needs the office visit, even if the player declined that dinner.
+	const VISITS := preload("res://systems/StoryVisits.gd")
+	if VISITS.channel("sangchul", week) != "local" or VISITS.channel("father", week) != "phone":
+		return false
+	for id in FILM.FIRST_MEETINGS["sangchul"]:
+		var first := VISITS.when(id)
+		if first > 0:
+			return first <= 48
+	# Old saves without a dated introduction may still have the coffee receipt.
+	var coffee := VISITS.when("arc_sangchul_02_coffee")
+	return coffee > 0 and coffee <= 48
+
+
 static func scheduled(week: int, father_passed: bool) -> String:
 	if FILM.week_has_choice(week):
 		return ""

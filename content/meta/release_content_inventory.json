@@ -250,23 +250,23 @@
   },
   "corpus_contract": {
     "scope": "current_worktree_full_and_legacy_profiles",
-    "ko_event_files": 127,
-    "en_event_files": 127,
-    "ko_events": 1861,
-    "en_events": 1861,
-    "event_ids_sha256": "2ee9bd2512de535b65a14464010cd5239c196459434b5ea77bfb4827dbc3f657",
-    "shipping_ko_events": 1796,
-    "shipping_en_events": 1796,
-    "shipping_event_ids_sha256": "5a1cbd8a2c704558eb4705bf1dadf1e2d7caa5b3ce46a3e7c52d08e9847a7d6a",
+    "ko_event_files": 129,
+    "en_event_files": 129,
+    "ko_events": 1875,
+    "en_events": 1875,
+    "event_ids_sha256": "55bded3a9da0636a6ffa2811090fe3797f544781f8ae475e93d5d0e44abe97f7",
+    "shipping_ko_events": 1810,
+    "shipping_en_events": 1810,
+    "shipping_event_ids_sha256": "20da245723d1743880a89f18807618bbdd4550a7443ae3a1cb8cc861ccc7e475",
     "author_only_events": 65,
     "author_only_event_ids_sha256": "813426b77d9496cc9b99b858521c715c77d8ea13e9c9a911763b85228684e0f2",
     "ko_endings": 35,
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
-    "ending_content_sha256": "b7aadfe618b5db6b0173f80e9a1e29809a42635be8425853c583c3a11a5b44d4",
-    "active_art_assets": 470,
-    "source_raster_assets": 598,
-    "packaged_raster_assets": 590,
+    "ending_content_sha256": "e791d452b04a2a76e9f1fdc987624f55f5b0db8025a5ddf660d777c399a00fa8",
+    "active_art_assets": 476,
+    "source_raster_assets": 604,
+    "packaged_raster_assets": 596,
     "registry_external_source_raster_assets": 128,
     "registry_external_packaged_raster_assets": 120,
     "source_only_gdignored_raster_assets": 8,
@@ -591,7 +591,7 @@
         "expected_event_count": 140,
         "expected_file_count": 40,
         "expected_ids_sha256": "53729d04b2b9ca9e5fa86378729776e9d9a7973db791a7b81a28ca4a3519cc44",
-        "expected_content_sha256": "60d86802a938942fc64ee2b5575d9e75d2e210d139613d9246f9b3bddfdaa790"
+        "expected_content_sha256": "d3f900a5dbd7272789fe347118df1a8e2f95295d45d69f8f0c32a160853d269a"
       },
       "facts": [
         {
@@ -664,7 +664,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost"],
-        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "eed3077a28671a40e16cf8f57268253eb69386c31f42f177865155a7d34f35e7"
+        "expected_event_count": 126, "expected_file_count": 25, "expected_ids_sha256": "23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c", "expected_content_sha256": "ac0284c90d37c19f7dad62b339a7b1fe880f5a9538d28366adfc8aa36a557b8f"
       },
       "facts": [
         {
@@ -723,7 +723,7 @@
         "tokens_ko": ["폭행", "폭력", "구타", "뺨", "주먹", "피투성이", "선혈", "살해", "칼로 찔", "목을 졸", "무릎에 피", "앞바퀴를 쳤", "충돌"],
         "tokens_en": ["assault", "violence", "beaten", "slapped", "punched", "bloodied", "murder", "stabbed", "strangled", "knee was bleeding", "clipped the front wheel"],
         "reviewed_search_noise_ids": ["arc_sangchul_confrontation", "cafe_bluff_caught", "callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
-        "expected_event_count": 13, "expected_file_count": 11, "expected_ids_sha256": "5d6826b62ea06ac6a987c3c12b57073c5f9816750002688e3092280e59b09ee8", "expected_content_sha256": "7c4d806cc58c4b906c6cfd5cb772301ab1bc70d53c4e16ea3399436b18c14bb4"
+        "expected_event_count": 14, "expected_file_count": 12, "expected_ids_sha256": "d1029e9d3d794c325d71c5d69785b0b38ad8c90c59f9965130e47525ca7970bc", "expected_content_sha256": "991396b6bb88901f3a39d7ab8ff5d6059e0a2e25043cc8e0077b504dcbd62a5a"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 121, "expected_file_count": 44, "expected_ids_sha256": "4300e8be2ad04b09cd5b872a4293472634465fb5e1c337d9de29e14efc1803a5", "expected_content_sha256": "11b5e09da5ed356dd084b495d046847bbc5b49f51f8bc90b527b24a0ee4c4109"
+        "expected_event_count": 120, "expected_file_count": 43, "expected_ids_sha256": "a017fb8273e2d6ea702c56eafb01a7663fac56684d980ed810650edbeadf96fd", "expected_content_sha256": "b82529824ade3ce7fafb35ce831de1e0fde1670f9a3f9780e61e9a6469d3eccf"
       },
       "facts": [
         {
@@ -809,6 +809,21 @@
             "legacy_demo": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "static_possible", "basis": "MainGame schedules cafe_00 from week 6; the player's listen, peek, and honest-apology choices can reach cafe_caught_honest."},
             "v2_playtest": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "contracted", "basis": "The V2 cafe_world_glimpse bundle owns cafe_00; its authored follow-up closure includes cafe_caught_honest."}
           }
+        },
+        {
+          "id": "barracks_reunion_language",
+          "event_backed": true,
+          "summary_ko": "본편 50주 재회에서 민준과 재혁이 반가워서 서로 욕을 섞어 놀린다. 다리 위에서 집안 사정을 털어놓을 때는 욕을 멈춘다. 다리를 건넌 뒤 민준은 재혁의 돈을 잃게 한 선배를 욕한다. 다섯 언어의 별도 대사 파일에 최대 다섯 줄이 있다.",
+          "intensity": "moderate",
+          "media": ["text"],
+          "owner_paths": ["locale/barracks_reunion.json", "systems/BarracksReunion.gd"],
+          "event_ids": ["arc_jaehyuk_01_reunion"],
+          "evidence_tokens": ["미친 새끼", "찌질아", "이 지랄", "crazy bastard", "この野郎", "你个混蛋", "你這混蛋"],
+          "per_profile": {
+            "retail_full": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "static_possible", "basis": "Full story W50 uses BarracksReunion. The opening insult follows the W48 midnight call. Without that call the scene uses a different greeting."},
+            "legacy_demo": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "blocked", "basis": "The 24-week demo does not reach the full-story reunion dialogue."},
+            "v2_playtest": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "blocked", "basis": "The V2 playtest does not run the W50 full-story dialogue."}
+          }
         }
       ]
     },
@@ -819,8 +834,8 @@
         "categories": ["crime"], "tags": ["crime", "illegal"],
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
-        "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo", "arc_daeun_04b_future"],
-        "expected_event_count": 74, "expected_file_count": 43, "expected_ids_sha256": "fb46fae59d483f32846b6864508c1e79f9f51e1c4497c2bdd3bd522ca1bb0479", "expected_content_sha256": "f2a31d0ec9ef731965191ba5b8b3edc2582121b1c8397e15bcbc380a7bdbcdf5"
+        "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo", "arc_daeun_04b_future", "arc_y2_fee_invoice"],
+        "expected_event_count": 75, "expected_file_count": 44, "expected_ids_sha256": "7e692c60114c70fbb1bc99748c0d137c76732628d6ab8d0f22039b34ea7274af", "expected_content_sha256": "a745f9038b22a232972782dc4a06ae19622d8fad7df835cb6948c3d758453274"
       },
       "facts": [
         {
@@ -878,7 +893,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_year3_close"],
-        "expected_event_count": 78, "expected_file_count": 38, "expected_ids_sha256": "4c549735af4b7c9a2b211ee3c80068088c2a7d1aacf0534de6330b2822ccd9fb", "expected_content_sha256": "fac2db434436fcd79ccfef839b96b14cf2114f7829a0b2211896e64134226a13"
+        "expected_event_count": 81, "expected_file_count": 39, "expected_ids_sha256": "a018e9e3c8804af975341721ddbfe065c4de40f98dd504c56fcdbd1649eb6ab3", "expected_content_sha256": "68f7fc2f6f44c2afe75347f6d614724716ada251ae38678490877ff0b7b05ca9"
       },
       "facts": [
         {

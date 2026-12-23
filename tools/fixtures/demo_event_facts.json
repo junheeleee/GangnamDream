@@ -166,6 +166,9 @@
   },
   "arc_sangchul_01_coffee": {
     "behavior_sha256": "dee073542b73125851d57cd8e2afff47493ee5f47750c81772c8f450a1a3b251",
+    "quantities": {
+      "choices::[0]::result_text": ["5000000원", "1100000원", "650000원", "5400000원"]
+    },
     "required": {
       "description": ["상철", "고시원"],
       "choices::[0]::result_text": ["상철"]
@@ -173,6 +176,9 @@
   },
   "arc_sangchul_01_measure": {
     "behavior_sha256": "ba465bdedf283c8cba68aac8960a479842b82a0277cff9849e292294e220b949",
+    "quantities": {
+      "choices::[0]::result_text": ["5000000원", "1100000원", "650000원", "5400000원"]
+    },
     "required": {
       "description": ["상철", "계산기"],
       "choices::[0]::result_text": ["상철"]

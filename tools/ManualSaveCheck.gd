@@ -3443,6 +3443,13 @@ func _read_production_story(main_game: Control, choices_by_id: Dictionary, reads
 		var has_result: bool = not str((choices[choice_index] as Dictionary).get("result_text", "")).is_empty() and not direct_receipt
 		var choice_turn: int = GameState.turn
 		_story.call("_on_choice", choice_index)
+		if choices[choice_index].get("locker_prompt", false) or choices[choice_index].get("scene_prompt", false):
+			_expect(_story._current != event \
+					and GameState.turn == choice_turn and not _story._pending_after_result,
+				"intermediate reply settled the weekly decision")
+			reads.pop_back() # the same source is still open
+			fragments += 1
+			continue
 		var applied: Dictionary = GameState.serialize().duplicate(true)
 		if cut_after_settlement:
 			_expect(GameState.get_year_scene_selection(year) == choices[choice_index].year_scene.scene_id,
@@ -5439,6 +5446,12 @@ func _read_full_story_fixture(main_game: Control, route_case: Dictionary) -> voi
 		_show_current_story_choices()
 		var before: Dictionary = GameState.serialize().duplicate(true)
 		_story.call("_on_choice", choice_index)
+		if choice.get("locker_prompt", false) or choice.get("scene_prompt", false):
+			_expect(not _story._pending_after_result and not FULL_STORY_FLOW.ready_to_advance() \
+					and before.money == GameState.money and before.event_log == GameState.event_log,
+				"intermediate reply altered funds or committed history")
+			fragments += 1
+			continue
 		var after_choice: Dictionary = GameState.serialize().duplicate(true)
 		_story.call("_after_result")
 		_expect(not FULL_STORY_FLOW.ready_to_advance() \
@@ -6430,6 +6443,7 @@ func _check_hyunsu_call_end() -> void:
 					and _hyunsu_call_choice_count(choice_index) == 1,
 				"Hyunsu call did not apply its original choice once %s/%d" % [language, choice_index])
 			var applied: Dictionary = GameState.serialize().duplicate(true)
+			var result_blocks := str(registry_event.choices[choice_index].result_text).split("\n\n")
 			var seen_sources: Array[int] = []
 			var page_guard: int = 0
 			while bool(_story.get("_pending_after_result")) and page_guard < 64:
@@ -6452,7 +6466,7 @@ func _check_hyunsu_call_end() -> void:
 				_story.call("_on_advance")
 				page_guard += 1
 			_expect(not bool(_story.get("_pending_after_result")) \
-					and seen_sources == ([0, 1] if choice_index == 1 else [0, 1, 2]),
+					and seen_sources == range(result_blocks.size()),
 				"Hyunsu call failed to consume every authored result block %s/%d" % [language, choice_index])
 			if choice_index == 0:
 				_story.call("_finish_story_scene_transition")

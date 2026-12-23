@@ -8,7 +8,7 @@
 ## 가장 중요한 범위 판정
 
 `export_presets.cfg`의 10개 retail/legacy preset은 모두 `all_resources`다. 따라서 legacy V2의 공식 24주 경로가
-열지 않는 5년 사건·카지노·경마·홀덤·단타도 패키지에는 포함되며, 사건 127파일은
+열지 않는 5년 사건·카지노·경마·홀덤·단타도 패키지에는 포함되며, 사건 129파일은
 DataRegistry가 부팅 때 등록하고 도박·위험거래 노드 10개(직접 미니게임 9개 + 허브 1개)는 MainGame 진입 때 생성한다.
 `패키지 포함`, `런타임 로드`, `공식 fresh-start 도달`을 같은 값으로 읽지 않는다.
 
@@ -116,14 +116,14 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 ## 현재 개발 소스 코퍼스 (공개 후보 아님)
 
-- KO/EN 사건: 각각 127파일 · 1861건, ID 일치
-- 패키지 사건: 1861건 · 현재 shipping 사건: 1796건 · author-only reference 원고: 65건
+- KO/EN 사건: 각각 129파일 · 1875건, ID 일치
+- 패키지 사건: 1875건 · 현재 shipping 사건: 1810건 · author-only reference 원고: 65건
 - KO/EN 엔딩: 각각 35건
-- 활성 스토리 이미지: 470장 · source raster: 598장
-- 게임 pack 대상 raster: 590장 · ImageRegistry 외부 pack 대상: 120장
+- 활성 스토리 이미지: 476장 · source raster: 604장
+- 게임 pack 대상 raster: 596장 · ImageRegistry 외부 pack 대상: 120장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 169개
-- 사건 ID SHA-256: `2ee9bd2512de535b65a14464010cd5239c196459434b5ea77bfb4827dbc3f657`
-- KO/EN 엔딩 본문 SHA-256: `b7aadfe618b5db6b0173f80e9a1e29809a42635be8425853c583c3a11a5b44d4`
+- 사건 ID SHA-256: `55bded3a9da0636a6ffa2811090fe3797f544781f8ae475e93d5d0e44abe97f7`
+- KO/EN 엔딩 본문 SHA-256: `e791d452b04a2a76e9f1fdc987624f55f5b0db8025a5ddf660d777c399a00fa8`
 
 아래 current-source fingerprint는 표현의 최종 등급이 아니라 개발 코퍼스가 조용히 바뀌는 것을
 막는 자동검색 래칫이다. fact의 사건 ID는 결정적 증거 앵커이지 후보 전부의 1:1
@@ -131,20 +131,20 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
-| 사행성·도박 | 140 / 40 | `53729d04b2b9ca9e5fa86378729776e9d9a7973db791a7b81a28ca4a3519cc44` | `60d86802a938942fc64ee2b5575d9e75d2e210d139613d9246f9b3bddfdaa790` | strong, moderate |
-| 선정성·성적 내용 | 126 / 25 | `23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c` | `eed3077a28671a40e16cf8f57268253eb69386c31f42f177865155a7d34f35e7` | moderate, mild |
-| 폭력성 | 13 / 11 | `5d6826b62ea06ac6a987c3c12b57073c5f9816750002688e3092280e59b09ee8` | `7c4d806cc58c4b906c6cfd5cb772301ab1bc70d53c4e16ea3399436b18c14bb4` | mild |
-| 공포 | 121 / 44 | `4300e8be2ad04b09cd5b872a4293472634465fb5e1c337d9de29e14efc1803a5` | `11b5e09da5ed356dd084b495d046847bbc5b49f51f8bc90b527b24a0ee4c4109` | moderate |
-| 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `5290a0992fbfee26492c5249880897396412a001911beb92731ec553d61a810e` | mild |
-| 범죄 | 74 / 43 | `fb46fae59d483f32846b6864508c1e79f9f51e1c4497c2bdd3bd522ca1bb0479` | `f2a31d0ec9ef731965191ba5b8b3edc2582121b1c8397e15bcbc380a7bdbcdf5` | moderate, strong |
-| 음주·흡연·약물 | 78 / 38 | `4c549735af4b7c9a2b211ee3c80068088c2a7d1aacf0534de6330b2822ccd9fb` | `fac2db434436fcd79ccfef839b96b14cf2114f7829a0b2211896e64134226a13` | moderate, mild |
+| 사행성·도박 | 140 / 40 | `53729d04b2b9ca9e5fa86378729776e9d9a7973db791a7b81a28ca4a3519cc44` | `d3f900a5dbd7272789fe347118df1a8e2f95295d45d69f8f0c32a160853d269a` | strong, moderate |
+| 선정성·성적 내용 | 126 / 25 | `23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c` | `ac0284c90d37c19f7dad62b339a7b1fe880f5a9538d28366adfc8aa36a557b8f` | moderate, mild |
+| 폭력성 | 14 / 12 | `d1029e9d3d794c325d71c5d69785b0b38ad8c90c59f9965130e47525ca7970bc` | `991396b6bb88901f3a39d7ab8ff5d6059e0a2e25043cc8e0077b504dcbd62a5a` | mild |
+| 공포 | 120 / 43 | `a017fb8273e2d6ea702c56eafb01a7663fac56684d980ed810650edbeadf96fd` | `b82529824ade3ce7fafb35ce831de1e0fde1670f9a3f9780e61e9a6469d3eccf` | moderate |
+| 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `5290a0992fbfee26492c5249880897396412a001911beb92731ec553d61a810e` | mild, moderate |
+| 범죄 | 75 / 44 | `7e692c60114c70fbb1bc99748c0d137c76732628d6ab8d0f22039b34ea7274af` | `a745f9038b22a232972782dc4a06ae19622d8fad7df835cb6948c3d758453274` | moderate, strong |
+| 음주·흡연·약물 | 81 / 39 | `a018e9e3c8804af975341721ddbfe065c4de40f98dd504c56fcdbd1649eb6ab3` | `68f7fc2f6f44c2afe75347f6d614724716ada251ae38678490877ff0b7b05ca9` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 
 명시 검토한 검색 오탐(후보 해시에는 남겨 검색 규칙 변화도 드러낸다):
 - 선정성·성적 내용: `callback_cut_sns_echo`, `arc_y4_father_final_contact_present`, `arc_final_week`, `arc_35_path_cost`
 - 폭력성: `arc_sangchul_confrontation`, `cafe_bluff_caught`, `callback_ignored_hyunsu_warning_echo`, `callback_recommitted_to_job_echo`, `inv_portfolio_review`, `job_colleague_conflict`, `kx_coin_noraebang`, `startup_team_conflict`, `story_knee_choice`
-- 범죄: `callback_tried_to_go_father_echo`, `arc_daeun_04b_future`
+- 범죄: `callback_tried_to_go_father_echo`, `arc_daeun_04b_future`, `arc_y2_fee_invoice`
 - 음주·흡연·약물: `arc_year3_close`
 
 ## ImageRegistry 외부 source raster 128장
@@ -273,6 +273,13 @@ M01~M06 fresh-start 도달은 아래 세 프로필의 도달 판정으로 대신
   - `legacy_demo`: 패키지 포함 / 부팅 등록 / fresh-start 정적 가능 — MainGame schedules cafe_00 from week 6; the player's listen, peek, and honest-apology choices can reach cafe_caught_honest.
   - `v2_playtest`: 패키지 포함 / 부팅 등록 / fresh-start 명시 계약 — The V2 cafe_world_glimpse bundle owns cafe_00; its authored follow-up closure includes cafe_caught_honest.
   - `story_demo_rc`: frozen 후보에도 동일 사실이 적용됨 / M01~M06 도달은 전용 route audit 소유 — exact source 근거와 1,806사건·PCK JSON/import roster를 분리 대조했다.
+- **barracks_reunion_language · moderate** — 본편 50주 재회에서 민준과 재혁이 반가워서 서로 욕을 섞어 놀린다. 다리 위에서 집안 사정을 털어놓을 때는 욕을 멈춘다. 다리를 건넌 뒤 민준은 재혁의 돈을 잃게 한 선배를 욕한다. 다섯 언어의 별도 대사 파일에 최대 다섯 줄이 있다.
+  - 소유: `locale/barracks_reunion.json`, `systems/BarracksReunion.gd`
+  - 사건: `arc_jaehyuk_01_reunion`
+  - `retail_full`: 패키지 포함 / 부팅 등록 / fresh-start 정적 가능 — Full story W50 uses BarracksReunion. The opening insult follows the W48 midnight call. Without that call the scene uses a different greeting.
+  - `legacy_demo`: 패키지 포함 / 부팅 등록 / fresh-start 차단 — The 24-week demo does not reach the full-story reunion dialogue.
+  - `v2_playtest`: 패키지 포함 / 부팅 등록 / fresh-start 차단 — The V2 playtest does not run the W50 full-story dialogue.
+  - `story_demo_rc`: frozen 후보 fact roster에 없음 — 현재 개발 사실을 공개 후보에 포함됐다고 주장하지 않는다.
 
 ### 범죄
 

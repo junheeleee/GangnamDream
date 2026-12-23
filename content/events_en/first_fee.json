@@ -1,0 +1,81 @@
+[
+  {
+    "id": "arc_y2_fee_invoice",
+    "title": "The Same Number Twice",
+    "description": "On Thursday afternoon, {name} was walking past the real estate office in Sinchon when Sangchul tapped on the glass.\n“Got a second? This thing’s eating paper again.”\n\nWhile {name} pulled a crumpled sheet out of the back of the copier, a man in a gray overcoat walked in.\n\n“Coffee, Director Jo?”\n“I’ve got another meeting at four thirty. Just show me where to stamp.”\n\nJo unbuckled his watch and set it on the table. He turned the dial toward himself and opened the ink pad.\n\n{name} stopped halfway through sorting the copies. There was a breakdown of construction costs attached to the closing statement for a commercial property.\n\nLine 17, heating and cooling. Line 41, mechanical systems. Both came to 43 million won.\nEven the tiny tax invoice numbers on the far right matched.",
+    "choices": [
+      {
+        "text": "“Wait. I think you’re paying for this twice.”",
+        "result_text": "Both men looked up. His ears went hot.\n“Here. See the numbers at the end?”"
+      },
+      {
+        "text": "Circle both lines and pass him the sheet",
+        "result_text": "Jo ran the tip of his pen from one line to the other.\n“Same invoice, isn’t it?”"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_fee_price",
+    "title": "The Day He Skipped the Prices",
+    "description": "The lid clicked shut. Jo made a call.\n“You’ve counted the HVAC again under mechanical systems. Could you pull up the original? I’ll hold.”\n\nThe last bubbles on the coffee had popped by the time he got an answer.\n“Right. Take off the 43 million won and send it over again.”\n\nJo turned his chair toward {name}.\n“How’d you spot it? Two of my staff spent all day on this yesterday.”\n“The paper jammed. I thought I’d printed the same page twice.”\n\n“I was about to sign off on the whole thing. I’d like to thank you out of my own pocket. What do I owe you?”\n\nHe glanced at Sangchul, still stirring coffee that had dissolved long ago.\nFor six years people had told him how much he owed. Nobody had ever asked what they owed him.",
+    "choices": [
+      {
+        "text": "“Whatever you think is fair.”",
+        "result_text": "“Then let’s call it 1,200,000 won.”\nJo took down his account number. A moment later his phone lit up. A deposit of 1,200,000 won.\n\n“Good work, Assistant Manager Park.”\n\nWhen the door closed, {name} turned to Sangchul.\n“I don’t even work here.”\n“Took him six months to learn my name.” Sangchul put his paper cup down with a laugh. “Good catch. I missed it too.”"
+      },
+      {
+        "text": "“…2,200,000 won.”",
+        "result_text": "“Can I have your account number?”\n\nHe’d been ready to settle for 2,000,000 won if Jo haggled. His phone showed a deposit of 2,200,000 won. Exactly what he’d asked for.\n\n“Good work, Assistant Manager Park.”\n\nWhen the door closed, {name} turned to Sangchul.\n“Did I just get promoted?”\n“I was a department head for my first three months with him.” Sangchul laughed and patted his shoulder. “Good catch. I missed it too.”"
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_fee_dinner",
+    "title": "My Treat",
+    "description": "He stopped outside the barbecue place. Every night he’d caught a whiff of the grill and kept walking. His reflection in the door was grinning.\n\nHe read the menu from the top, skipping the column on the right.",
+    "choices": [
+      {
+        "text": "Call Hyunsu",
+        "result_text": "“Are you sure this is the place?” Hyunsu closed the menu and opened it again.\n“It’s 49,000 won a serving. For 120 grams. That’s about 408 won a gram!”\n“Three servings, please!”\n\nHyunsu choked on his water. Then he took his first bite and closed his eyes.\n“Wow.”\n“What?”\n“Yeah. That’s worth 408 won.”\n\nBy the time the cashier charged his card 147,000 won, Hyunsu had finished off the last slivers of garlic on the grill."
+      },
+      {
+        "text": "Call Daeun",
+        "result_text": "“I’ve only got an hour till my shift. What happened? Win the lottery?”\n\nDaeun put down the tongs when he finished telling her.\n“You saved him 43 million won! You should’ve taken me along. I’d have told him you don’t come cheap.”\n\nEvery bite got a little “Oh my gosh,” right through the third plate. The bill came to 147,000 won. This time she didn’t cover the card reader with her hand.\n\n“Weren’t you the one who insisted we split it?”\n“On a day like this? You’ve got to let a guy treat you.”"
+      },
+      {
+        "text": "Go in alone",
+        "result_text": "“Just one?”\n“Yes. Two servings of the best you’ve got, please.”\n\nHe’d always wanted to say that. The server changing the grill asked if something good had happened.\n“Yes.”\n\nHe saved the last piece for a long time. Even cold, it was good. At 49,000 won a serving, the two plates came to 98,000 won."
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_fee_taxi",
+    "title": "By the River, Please",
+    "description": "The buses would be running for hours yet. {name} walked out to the main road and hailed a cab.\n\n“Could we take the long way along the Han?”\n“That’ll add about 10,000 won.”\n“Sure. Let’s go.”\n\nOn the bridge he rolled the window down. The cold wind swept his hair back. Long streaks of light from the far bank rippled across the water.\n\n“Looks like you’ve had a good day.”",
+    "choices": [
+      {
+        "text": "“I made money today!” Give him an extra 10,000 won",
+        "result_text": "He had to shout over the wind. The driver shouted back.\n“Congratulations! I’ve barely made a thing today!”\n\nThe meter read 25,000 won. He offered an extra 10,000 won. The driver refused twice before breaking into a grin.\n“Well, now I’ve made some too.”"
+      },
+      {
+        "text": "Hold a hand out the window",
+        "result_text": "The wind lifted his palm. The driver turned the radio up. He’d never heard the song before, but by the second chorus he was singing along.\n\nThe fare was 25,000 won. He hummed the tune all the way to his door."
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_fee_call",
+    "title": "Recipient",
+    "description": "He woke before sunrise on Friday and checked yesterday’s deposit again.\n\nHe copied the amount into his notebook. Beside it he wrote, “For spotting a number.”\n\nHe selected his father’s account in the banking app. Recipient, Kim Youngsu. The cursor blinked in the amount field.",
+    "choices": [
+      {
+        "text": "Send Dad 500,000 won",
+        "result_text": "Eight minutes later his phone rang.\n“What’s this? You send it by mistake?”\n“No. I earned it.”\n“What are you sending me money for? Spend it on yourself.”\n\n“I did. That’s what I had left. I had barbecue last night. The expensive stuff.”\n“How much?”\n“49,000 won a serving.”\n“Are you out of your mind?”\n\nHe heard a hand close over the phone.\n“Honey, our boy made some money. Sent us some to spend.”\n“How much?”\n“Look later. Get your shoes on. Let’s go to the market.”\n\n“Dad, I can hear you.”\n“Oh. You still there?”\n\nHe was hungry again by the time he hung up. {name} went downstairs to see if the place around the corner was open."
+      },
+      {
+        "text": "Call Dad without sending money",
+        "result_text": "He wanted to see that figure in his account for a few more days. He still wanted to brag.\n\n“Dad, I had barbecue last night. The expensive stuff.”\n“How much?”\n“49,000 won a serving.”\n“Are you out of your mind? With your own money?”\n“Yeah. I earned it.”\n\n“Honey, our boy had barbecue last night. The 49,000 won kind.”\nHe heard his mother in the background. “Oh, good for him.”\n\n“Let’s go together next time.”\n“Forget it. We can grill meat at home.”\n\nJust as he was about to hang up, his father asked,\n“…So which month are you coming down?”\n\nHe was hungry again by the time he hung up. {name} went downstairs to see if the place around the corner was open."
+      }
+    ]
+  }
+]

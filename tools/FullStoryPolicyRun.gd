@@ -214,6 +214,10 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 		var cached := int(_policy_pick_by_occurrence[_story_occurrence_id])
 		if cached in visible_indices:
 			return cached
+	# Score the same two commitments through the new intermediate screens.
+	# Do not consume another random choice just to text the recruiter.
+	if current.has("locker_step"):
+		current = DataRegistry.find_event(current.id)
 	var policy := _choice_policy()
 	var choices: Array = current.get("choices", [])
 	# A profile may rule out choices that set given flags (839 T4: a trading
@@ -339,7 +343,9 @@ func _activate_button(button_raw: Variant) -> void:
 	var seconds := float(button.get_meta("hold_choice_seconds"))
 	var index := int(button.get_meta("choice_index"))
 	var story := get_tree().current_scene
-	var event_id := str((story.get("_current") as Dictionary).get("id", ""))
+	var current: Dictionary = story.get("_current")
+	var event_id := str(current.get("id", ""))
+	var committed := 0 if current.get("locker_step") == "amount" else index
 	var previous_count := GameState.event_log.size()
 	button.grab_focus()
 	if get_viewport().gui_get_focus_owner() != button:
@@ -358,7 +364,7 @@ func _activate_button(button_raw: Variant) -> void:
 	await get_tree().process_frame
 	var new_receipts := GameState.event_log.slice(previous_count)
 	if not new_receipts.any(func(receipt):
-		return receipt.get("event_id") == event_id and int(receipt.get("choice_index", -1)) == index):
+		return receipt.get("event_id") == event_id and int(receipt.get("choice_index", -1)) == committed):
 		_fail("held choice missing product receipt: %s[%d]" % [event_id, index])
 
 

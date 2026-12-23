@@ -1,0 +1,203 @@
+[
+  {
+    "id": "ep4_tuna",
+    "title": "Two for One",
+    "description": "Two in the morning. {name} stared at the stain spreading across the wallpaper, then gave up and got out of bed. The convenience store at the end of the alley still had its lights on.\n\nThe clerk was writing something on the back of a receipt. When {name} set a triangle kimbap on the counter, her pen stopped.\n\n“You need to go get one more of these.”\n“I’m only buying one.”\n“It’s the price of one. It’s two-for-one.”\n\nShe pointed at a red tag on the cooler. He’d just taken the last bibimbap flavor. As he hovered in front of the shelf, she leaned out over the counter.\n\n“Tuna. Get the tuna. That’s the one I’d eat.”\n\nHe did as he was told and brought back a tuna. She scanned two barcodes. The screen still said 1,700 won.\n\n“It’s okay if they’re different flavors?”\n“Yep.”\n“The second one isn’t going to show up later, is it?”\n\nOnly then did she look at his face. One corner of her mouth went up.\n\n“I haven’t seen that kind of promotion yet.”",
+    "choices": [
+      {
+        "text": "“Then you have one.”",
+        "result_text": "“Oh, no, no, no. If I take anything on shift, I’m in trouble.” She slid the tuna back toward {name}. He didn’t push it. Both of them went into the bag.\n\nBack in his room he opened the tuna first. She was right about it. He put the other one at the far corner of the desk, for breakfast. He ate that one before sunrise too."
+      },
+      {
+        "text": "Thank her and take both",
+        "result_text": "“Thank you.” At the door he bowed one more time. She’d been reaching for her pen when the second thank-you caught her, and she bobbed her head right back.\n\nBack in his room he opened the tuna first. She was right about it."
+      }
+    ],
+    "store_lines": {
+      "caption": "Monday, 2 a.m."
+    }
+  },
+  {
+    "id": "ep4_clock",
+    "title": "Half Past Five",
+    "description": "He couldn’t sleep the next night either. He was carrying a milk to the counter when the clerk recognized him first.\n\n“Promo’s over tonight, Tuna Guy.”\nHe looked behind him. He was the only customer in the store.\n“Me?”\n\n[[hello]]\n“…Yeah.”\n“Right? It’s all I ever eat.”\n\nSeveral slips of receipt paper were spread across the counter. Every one was a drawing of a clock. In every drawing the short hand pointed between 5 and 6.\n\n“People ask me when the kimbap comes in about twenty times a night. So I put up a sign. Nobody reads it. I mean nobody.”\n\nShe picked one, stuck it to the cooler door and took two steps back.\n“Can you see it from there?”",
+    "choices": [
+      {
+        "text": "“Is that five? There’s no long hand.”",
+        "result_text": "She peeled it off and held it up to her nose.\n“Oh, you’re right! They’d have been lining up at five on the dot.”\n\nShe laughed first. {name} took the pen and drew in the long hand. It slipped, and the time came out to about 5:32.\n“What’s two minutes? The truck’s always late anyway.”"
+      },
+      {
+        "text": "Try opening the cooler door",
+        "result_text": "When he pulled the door open, the handle covered the drawing.\n“Oh.”\n\nShe moved it over a hand’s width. He opened and closed the door again. Another hand’s width. Open, close. On the third try you could see the whole clock.\n\n“Have you done this kind of work before?”\n“No. The handle was in my way too.”"
+      },
+      {
+        "text": "Just nod and pay for the milk",
+        "result_text": "“You can’t see it and you’re saying you can.”\n\nHe looked back at the cooler while she counted out his change. There was no long hand, actually. He thought about telling her and left instead. Through the glass he saw her take the paper back down and study it."
+      }
+    ],
+    "store_lines": {
+      "caption": "Tuesday, before dawn",
+      "hello:ep4_offered": "“That one you tried to give me yesterday. The tuna. Good, right?”",
+      "hello:default": "“You’re the one who had the tuna yesterday. Good, right?”"
+    }
+  },
+  {
+    "id": "ep4_receipt",
+    "title": "On the Back",
+    "description": "He opened his notebook at the window counter and wrote down everything he had to pay this month. He remembered getting as far as the rent.\n\nWhen he opened his eyes it was ten past four. The spiral binding had printed itself on his cheek. Beside the notebook stood a cup of ramyeon he hadn’t bought, with a receipt lying on the lid.\n‘Haven’t added the water. Do it when you wake up.’\n\nThe clerk was in the back, cutting open a crate of milk. {name} went for his wallet first. He turned the cup around to find the price. 1,250 won.\n\nHe was counting it out when he noticed what was next to the message. Small writing in the corner, in the same pen.\n\nRent 450,000\nMedicine 128,000\nBus, round trip 78,000\n\nUnder that was this month’s night-shift pay. At the very bottom was how much more she needed to cover all three. She’d circled it twice.\n\n{name} lifted the edge of his notebook. The shortfall he’d written under his own rent had three circles.",
+    "choices": [
+      {
+        "text": "Give the receipt back. “I think you might need this.”",
+        "result_text": "She unfolded it, and her ears went red before the rest of her.\n“Did you read it?”\n“A little.”\n\n“How far?”\n“Down to the circles.”\n\nShe shoved it into her cardigan pocket. “Okay, that. I figured if I circled it twice it’d look like I had some. Oh, this is so embarrassing.”\n\n“I do three.”\nShe laughed. “Go put your water in. I thought you’d passed out from hunger.”"
+      },
+      {
+        "text": "Put the receipt in his wallet and hold out 1,250 won for the ramyeon",
+        "result_text": "“I bought that for you.”\n“I know. That’s why.”\n\nShe pushed the money back. So did {name}. The thousand-won bill crossed the counter three times.\n\n“Can I put it in here, then?”\nShe pointed at the donation box. {name} nodded, and the coins went in first, clinking.\n\n“Happy now?”\nHe looked at the box. He had nothing to say to that. He didn’t manage to mention the receipt in his wallet, either."
+      }
+    ],
+    "store_lines": {
+      "caption": "Thursday, 4 a.m."
+    }
+  },
+  {
+    "id": "ep4_bill",
+    "title": "One Green Bill",
+    "description": "He opened his notebook by the window and poured water into a cup of ramyeon. While it cooked he took a bottle of water to the counter. There was a man in a suit ahead of him. He smelled of alcohol.\n\n“Two packs of cigarettes.”\nThe man put one green bill on the counter. A ten-thousand, folded in half.\n\nSix years of paying off debt had left {name} with a habit. If there was money, his eyes went to it. This time they went all the way to the two digits at the end of the serial number.\n\nThe clerk gave the man a thousand won in change. He didn’t step aside. He looked down at the bill in his palm.\n“Miss, I gave you a fifty.”\n“Sir, you gave me a ten.”\n\n“You think I’m drunk?”\nThe man slapped the counter. Her pen rolled off the edge.\n\nShe was smiling. It wasn’t the smile he’d seen this week. One hand gripped the corner of the counter. The other was feeling for the wallet in her cardigan pocket.\n\n{name} stood right behind the man with a bottle of water in his hand. There were no other customers.",
+    "choices": [
+      {
+        "text": "“It was a ten. I saw it.”",
+        "result_text": "It took him a second to realize that was his own voice. The man turned around.\n“Who the hell are you? Her boyfriend?”\n“I’m next in line.”\n\n“What’s next in line doing looking at other people’s money?”\nHe hadn’t prepared an answer for that one.\n“…Habit.”\n\nFrom behind the counter came a small burst of air. The clerk had the back of her hand against her mouth. When she lowered it, her voice was different.\n\n“I haven’t taken in a single fifty all night. Should I wake up the owner, and we can all watch the CCTV?”\n\nThe man looked once at the corner of the ceiling and once at {name}. On his way out he caught the window counter with his elbow. Ramyeon broth ran all the way into the notebook.\n\n{name} put down the water and ran for it. The clerk was right behind him with a fistful of napkins."
+      },
+      {
+        "text": "Say nothing and set the bottle of water on the counter",
+        "result_text": "It landed with a thunk. The man turned around.\n“What?”\n“I’d like to pay.”\n\nThe man stood his ground. So did {name}. The clerk took her hand out of her cardigan pocket. It was empty.\n\n“There’s a customer behind you, sir. If you write down your name and number, the owner will check the CCTV and call you.”\n\nThe man took the pen, then put it down. He left without writing a thing. The doors slid shut. The two of them stood there with one bottle of water between them.\n\n“…That’s 1,100 won.”\n“Right.”\nHis hand shook as he held out his card. So did the hand that took it."
+      },
+      {
+        "text": "Put the water back and go to the window",
+        "result_text": "Step in, and there’d be police, and his name on a form, and then it would be morning. He eased the cooler door shut without a sound. While he sat at the window opening his ramyeon, the clerk took out her wallet. Four ten-thousand-won bills crossed the counter.\n\n“Get home safe.”\nWhen the man was gone she picked her pen up off the floor. Her reflection in the glass was looking his way. He lowered his head and picked up his chopsticks. The noodles had gone too soft to hold."
+      }
+    ],
+    "store_lines": {
+      "caption": "Saturday, 3 a.m."
+    }
+  },
+  {
+    "id": "ep4_witness",
+    "title": "Witness",
+    "description": "[[after]]\n\nThe clerk opened the till and counted the money. Only her lips moved. She started over from the beginning. {name} sat at the window. He could have left. He didn’t.\n\n“It’s right.” She pushed the drawer in, put her forehead down on the counter and talked from there. “Last month I just gave it to him. Forty thousand.”\n“Why?”\n\n“If I call the police, I don’t get to go home. There’s the statement, and waking up the owner, and then the sun’s up. It’s cheaper to just give it to them. Really.”\n\nForty thousand was almost four hours of work. He didn’t say so. She had surely done the math already.\n\nShe came over to the window with a notebook. It was the incident log. Date, time, amount. She’d filled it in that far.\n\n“There’s a space for a witness.” She looked at {name}. “I guess I can’t put down ‘Tuna Guy.’”\n\nShe turned the log around to face him. There was a line for his name and a box for what he saw. He did the box first.\n\n‘One ten-thousand-won bill. Folded in half.’\n\nShe tilted her head to read it.\n“Wow. You didn’t memorize the serial number?”\n\nShe was joking, but the pen moved. ‘Ends in 37.’\n\nShe ran back to the counter, opened the till again, found the ten with the crease in it and held it up to the light.\n“It is 37!”\n\nThen she folded over the counter. Her shoulders shook. It was the biggest laugh he’d heard all week.\n“No, but why would you look at that? Seriously.”\n“…It was right there.”\n\nShe came back and tapped the line above. The one for his name. {name} adjusted his grip on the pen and wrote it out carefully, family name and all.\n\nShe read it aloud, upside down. “{name}. I’m Kim Daeun.”\n\n“I know.”\n{name} pointed at her name tag.\n“I’ve seen it since Monday.”\n\n“Then why is it always ‘excuse me, excuse me’?”\n“I didn’t know if I was allowed to use it.”\n\n[[return]]\n\n[[truck]]",
+    "choices": [
+      {
+        "text": "“When do you sleep?”",
+        "result_text": "“Around noon. I put foil over the window, but one side came off. So it only gets me in this eye.” Daeun shut her left eye to show him. “I’m back tomorrow from two to four, covering for someone.”\n\nHaving said it, Daeun wiped down a table that was already clean."
+      },
+      {
+        "text": "“Is it okay if I come back?”",
+        "result_text": "“Come, come. At this hour the only one I’ve got to talk to is the fridge.”\n\nDaeun was carrying the log away when she looked back. “I’m here in the daytime tomorrow, too. Two to four.”\n\nShe didn’t wait for an answer. She started tearing open the kimbap crate."
+      }
+    ],
+    "store_lines": {
+      "caption": "Saturday, 5 a.m.",
+      "after:ep4_spoke": "He peeled the napkins out from between the pages one at a time. Only the wet parts had buckled.",
+      "after:ep4_water": "Water had pooled under the bottle. Two hours, and he still hadn’t opened it.",
+      "return:ep4_receipt": "{name} took a folded receipt out of his wallet. “This. I should’ve given it back on Thursday.”\nDaeun opened it and her ears went red. “You’ve been carrying this for two days?”\n\n“I didn’t know how to bring it up.”\n“{name}. Next time just hand it over.”",
+      "truck:ep4_hand": "A truck was backing up outside. Daeun pointed at the cooler. “Five thirty-two. You drew it exactly right.”",
+      "truck:ep4_moved": "The truck pulled in. Daeun swung the cooler door wide open. The clock sat clear of the handle, every bit of it showing.",
+      "truck:default": "Outside, a truck was backing up. The clock on the cooler had grown a long hand. It said half past five."
+    }
+  },
+  {
+    "id": "ep4_silence",
+    "title": "Blank Space",
+    "description": "The clerk was counting the money by herself. {name} had thrown away his empty cup and still couldn’t leave.\n\n“It was a ten.”\n“I know.” Her hands didn’t stop counting.\n\n“I saw it and I didn’t say anything.”\n“I know that too. You can see everything in the glass.”\n\nHe took out his wallet. He only had two ten-thousands. She shook her head.\n\n“Why would you pay for that? It’s fine.” It was exactly the voice she used for “Welcome in.”\n\nShe got out a notebook and laid it open. It was the incident log. The space for a witness was blank.",
+    "choices": [
+      {
+        "text": "Write his name in the witness space",
+        "result_text": "He pressed so hard the pen marked the next page. The clerk read what he’d written.\n“{name}.”\n\nShe closed the log and went out to meet the kimbap crates. He slipped out before the doors could shut. While she and the driver unloaded, he walked the other way up the alley."
+      },
+      {
+        "text": "“I’m sorry.” Then leave",
+        "result_text": "“What are you sorry for?” She pushed the drawer in.\n\nHe walked to the end of the alley before he looked back. The truck had come. She was taking the crates by herself."
+      }
+    ],
+    "store_lines": {
+      "caption": "Saturday, 5 a.m."
+    }
+  },
+  {
+    "id": "ep4_envelope",
+    "title": "Four Bills",
+    "description": "After that night he went to a different store, two blocks over. Summer passed. It wasn’t until the morning he got out his long sleeves that {name} walked to the end of the alley with an envelope.\n\n[[called]]\n\nThe drawing of the clock was still on the cooler. The tape on every corner was new.\n\n“The money you gave that customer.”\n{name} put the envelope on the counter. Four ten-thousand-won bills.\n\nShe pushed it back without looking inside. “If I take this, you’re going to be sorry at me every time you come in.”\n\n“Then is there anything I can help with?”\n\nShe looked over at the window. The reading lamp on the counter was flickering on and off.\n\n“Could you change that bulb? The cover won’t come off. I was at it forever yesterday, and all I got was a sore hand.”",
+    "choices": [
+      {
+        "text": "Put the envelope away and take a look at the lamp",
+        "result_text": "He unplugged it and tried the shade. It wouldn’t budge. She brought him one rubber glove.\n\n“Try it with this on.”\nThis time it gripped his palm and turned. He put in the new bulb and switched it on. The spot where he’d slept face-down in the spring lit up.\n\n[[names]]\n\n[[paper]]\n\nHe was at the door when Daeun called after him. “I’m covering a couple of hours this Sunday. I’m done at four, so… do you want to come by then, too?”"
+      },
+      {
+        "text": "Leave the envelope and go",
+        "result_text": "He was halfway up the alley when he heard someone running. The clerk stuffed the envelope into his pocket.\n\n“I can’t leave the store empty, you know. Don’t go leaving this again.”\nThat was all she said before she ran back."
+      }
+    ],
+    "store_lines": {
+      "caption": "A Friday in September, before dawn",
+      "called:ep4_signed": "“Oh. {name}.”\nThe clerk put down the scanner. “I thought you’d moved.”",
+      "called:default": "“Oh. Tuna Guy.” The clerk put down the scanner. “I thought you’d moved.”",
+      "names:ep4_signed": "“You still remember my name.”\n“I got yours in the log that night and never gave you mine. I’m Kim Daeun.”",
+      "names:default": "“I’m {name}.”\nHe bowed with the rubber glove still on. The clerk laughed. “Kim Daeun.”",
+      "paper:ep4_receipt": "He took a receipt with worn corners out of his wallet and held it out. “The night you left me the ramyeon. I never gave this back.”\n“Oh, that’s where it was?” Daeun smoothed the fold flat with a fingertip."
+    }
+  },
+  {
+    "id": "ep4_bus",
+    "title": "2,950 Won",
+    "description": "{name} got there at ten past four. He’d gone once around the block so it wouldn’t look like he’d been waiting.\n\nDaeun was sitting on a red plastic chair, checking the bus times. She had on a faded navy cardigan, and in her shopping bag were tofu and eggs with discount stickers. She saw {name} and stood up. Side by side, she was a hand shorter than she’d looked across the counter.\n\n“I’m small, right? The floor’s a step higher back there.” Daeun got to it first. “Everybody makes that face.”\n“I didn’t say anything.”\n“It’s weird seeing someone out from behind the register. It’s weird for me too.”\n\n[[paper]]\n\n“Triangle kimbap, 1,700 won. Cup ramyeon, 1,250. That’s 2,950 won. Can I pay you back in dinner?”\n\nDaeun took the paper and read it to the end. She even turned it over.\n“You wrote this up?”\n“…Yes.”\n\n“But why the kimbap? It was two-for-one. You paid for it.”\n“If you hadn’t told me, I’d have walked out with one.”\n\n[[donation]]\n\nDaeun pressed her lips together. It didn’t hold all of the laugh in.\n“Where do you get dinner for 2,950 won?”\n\nThe board said Daeun’s bus was three minutes away.",
+    "choices": [
+      {
+        "text": "“The snack place. My treat.”",
+        "result_text": "Tteokbokki, 4,500. Sundae sausage, 4,500. Two fish cakes, 2,000. Daeun was already adding it up from the menu on the wall.\n“Eleven thousand, so 5,500 each.”\n\n“I said I’m paying.”\n“Then I’m only allowed to eat 2,950 won’s worth.”\n\nThey sat by the steamed-up window. Daeun wrapped both hands around her bowl of fish cake broth.\n\n“You know what I wish for?”\n“What?”\n\n“Lunch at lunchtime.” Daeun looked out the window. “When everyone else has lunch, I’m asleep. I wake up and the sun’s going down. And that’s my morning. I’m a person who has tteokbokki for breakfast.”\n\nShe’d only meant to do it for three months, Daeun said. Nights paid a little more than days, and the difference came to exactly one month of bus fare.\n\n“My family thinks I work days.”\n{name} filled her empty water glass. Her broth had gone completely cold.\n\n“I’ve only talked about me.”\n“What do you do if they call while you’re asleep?”\n\nDaeun looked at {name} for a moment. “I set an alarm for twelve-thirty. I call them once and go back to sleep.” She smiled. “You really were listening to all of it.”\n\nAt the register {name} took out his card, and Daeun put her palm over the card reader.\n“Half and half.”\n\n“How much cash do you have? I’ve got some small bills.”\n\n{name} pulled five thousand won out of his wallet. Daeun added six thousand, then turned the receipt over and wrote on it.\n\n‘{name}, 500 won.’\n\nHe went straight for his pockets. He came up with one 500-won coin and held it out. Daeun didn’t take it.\n\n“Not now.”\n“I have it right here.”\n“I’ll take it next time.”\n\nThey got back to the store just as a bus pulled up. Daeun hugged her shopping bag and ran for it. {name} stood at the stop with the coin in his fist. It was the first time he’d had the money in his hand and not been able to pay."
+      },
+      {
+        "text": "“Want to walk, then? Just forty minutes.”",
+        "result_text": "“Why forty?”\n“I told my parents I’d call at five.”\n{name} set an alarm on his phone. Daeun watched him do it, then put her own phone away in her bag.\n\nThe path along the stream was full of runners. The two of them kept to the edge. At a vending machine {name} said he’d buy two. They were 1,000 won each, and with every coin he had he came to 1,500. Daeun put in five hundred.\n\n“That’s a loan.”\n\nDaeun tucked her can into the shopping bag and held the handles with both hands. “I haven’t walked anywhere at this hour in ages. This is usually when I get up.”\n\n“If you got a day job, what’s the first thing you’d do?”\n“Have lunch at lunchtime.”\n\nThey went past the vending machine as far as the bridge, then turned back. Whenever a duck stuck its head underwater, they took turns counting how many seconds until it came up.\n\n“This time it’s ten…”\nThe alarm went off.\n\n“That’s all I’ve got for today.”\nDaeun took the can out of her bag and had a sip. “Wow, that really was forty minutes. I just got my first sip.”\n\n“I’m sorry.”\n“It’s fine. Go on, go make your call.” Daeun shifted the bag to her other hand. “You can give me the five hundred next time.”\n\nThey said goodbye at the corner where the store came into view. {name} was dialing when he looked back. Daeun was waving, the can still in her hand."
+      },
+      {
+        "text": "“There’s something I want to show you.” Take out the notebook",
+        "result_text": "[[book]]\n\nDaeun read the first page to the end. ‘3 billion won. 5 years.’ The bus came, opened its doors, and left.\n\n“This isn’t something you tell a person while she’s waiting for a bus.”\n“No, it isn’t.”\n\n“Today I was just covering. My real shift starts at ten. Will you tell me then? When there’s nobody in the store.”\n\nAt ten, as promised, he went back. He could see Daeun through the glass door. Before he opened it, {name} checked one more time that the notebook was in his pocket."
+      },
+      {
+        "text": "“I’ll pay you back next time. Your bus is here.”",
+        "result_text": "“I’m keeping this.” Daeun folded the paper and put it in her shopping bag. “2,950 won.”\n\nThe bus doors closed. He could see Daeun at the window, opening the paper again. He stood there until the bus had turned the corner."
+      }
+    ],
+    "store_lines": {
+      "caption": "Sunday, 4 p.m.",
+      "donation:ep4_receipt": "“And you already paid me for the ramyeon that night.”\n“That went in the donation box. So I haven’t paid you.”",
+      "book:ep4_spoke": "When he opened the notebook, the pages the broth had soaked came up stuck together in twos. Daeun carefully peeled one free.",
+      "book:default": "{name} turned the notebook back to the first page and handed it to Daeun.",
+      "paper:ep4_repaired": "“Please tell me that’s not another envelope.”\n“Just this one piece of paper.”\n{name} took a sheet folded in half out of his pocket.",
+      "paper:default": "{name} took a folded sheet of paper out of his pocket. He’d written it up in his room.",
+      "result_caption_0": "Sunday evening · Snack bar",
+      "result_exit_caption_0": "Sunday evening · Outside the store",
+      "result_caption_1": "Sunday afternoon · Riverside",
+      "result_exit_caption_1": "Sunday afternoon · Outside the store",
+      "result_caption_2": "Sunday, 10 p.m."
+    }
+  },
+  {
+    "id": "ep4_goal",
+    "title": "Why Gangnam?",
+    "description": "It was past eleven before the customers stopped coming. Daeun poured water into two cups of ramyeon and sat down across from him. He’d never seen her sit during a shift.\n\n“I get the three billion. It’s a lot of money. But why Gangnam?”\n\nBecause that’s where everyone lives once they make it. He’d had the answer ready. Daeun left her chopsticks in the wrapper and waited.",
+    "choices": [
+      {
+        "text": "“I don’t want people looking down on me.”",
+        "result_text": "Once that was out, the rest followed. His father had guaranteed someone’s loan, and paying it off had taken six years. He even remembered what the man at the bank window said the day he made the last payment.\n\n“‘Tell your father to be more careful whose debt he guarantees.’ That’s exactly how he said it.”\n\nDaeun heard him all the way out before she asked.\n“Where does that guy live?”\n“…How would I know?”\n\n“I get talked down to every single night. It’s not because they live in Gangnam. It’s because they’re drunk.”\n\nHe hadn’t planned on laughing. Daeun was laughing too when she pulled back the lid. The noodles had swollen up.\n\n“Oh no. I’m going to have to charge you for the consultation. Five hundred won.”\n{name} reached into his pocket, and Daeun blocked his hand with her chopsticks. “Next time.”"
+      },
+      {
+        "text": "“I don’t know. Everybody who makes it lives there.”",
+        "result_text": "“I see.”\nDaeun nodded and opened her lid. After that she talked about rent. She said laundry never dries in a semi-basement. The ramyeon was good.\n\nHe was leaving when Daeun called him.\n“{name}. If you think of a different answer from that one.” Daeun stacked the two empty cups. “I’ll charge you for the consultation then. Five hundred won.”"
+      }
+    ],
+    "store_lines": {
+      "caption": "Sunday, 11 p.m."
+    }
+  }
+]

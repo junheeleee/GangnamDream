@@ -1575,9 +1575,37 @@ def validate_sangchul_first_meeting_contract(events: dict[str, dict[str, Any]]) 
                     f"Sangchul final answer {index} changed {key}: "
                     f"{choice.get(key)!r}!={value!r}"
                 )
-    father_result = str(final_choices[0].get("result_text", ""))
-    if "창원요." not in father_result or "반 박자 멈췄다" not in father_result:
-        raise ValueError("Sangchul first meeting lost the Changwon recognition seed")
+    # Changwon now comes up before all three answers. The slip about
+    # Minjun's father is still specific to his answer about family.
+    meeting = str(events[final_id].get("description", ""))
+    hometown, pause, question = meeting.find("창원"), meeting.find("종이컵"), meeting.rfind("강남")
+    if not (0 <= hometown < pause < question) or not re.search(
+        r"멎|멈", meeting[pause:question]
+    ):
+        raise ValueError("Sangchul must pause after Changwon before asking why Gangnam")
+    for index, choice in enumerate(final_choices):
+        result = str(choice.get("result_text", ""))
+        if ("창원" in result and "아버" in result) != (index == 0):
+            raise ValueError(f"Sangchul father slip changed at answer {index}")
+        if not all(word in result for word in ("명함", "번호")):
+            raise ValueError(f"Sangchul did not give a contact number at answer {index}")
+
+
+def test_sangchul_recognition(events: dict[str, dict[str, Any]]) -> None:
+    validate_sangchul_first_meeting_contract(events)
+    final = "arc_sangchul_01_answer"
+    for index, fact in ((None, "창원"), (None, "종이컵"), (0, "아버"), (1, "명함"), (2, "번호")):
+        edited = copy.deepcopy(events[final])
+        if index is None:
+            edited["description"] = edited["description"].replace(fact, "")
+        else:
+            choice = edited["choices"][index]
+            choice["result_text"] = choice["result_text"].replace(fact, "")
+        try:
+            validate_sangchul_first_meeting_contract({**events, final: edited})
+        except ValueError:
+            continue
+        raise AssertionError(f"Missing Sangchul fact went unnoticed: {index} {fact}")
 
 
 def validate_sangchul_deduction_contract(events: dict[str, dict[str, Any]]) -> None:
@@ -3584,6 +3612,7 @@ def main() -> int:
     en_events = load_events(EVENTS_EN)
     if args.self_test:
         test_editable_choices(ko_events)
+        test_sangchul_recognition(ko_events)
         mutation_count = run_finale_mutation_self_test(ko_events, en_events)
         print(f"FINALE_FUNCTION_SELF_TEST_OK mutations={mutation_count}")
         father_mutations = run_father_passing_mutation_self_test(ko_events)

@@ -378,7 +378,7 @@ NEUTRAL_HOME_AUDIO = {
 }
 HYUNSU_CALL_AUDIO = {
     **NEUTRAL_HOME_AUDIO,
-    "paragraph_cues": {"2": [{"sfx": "keyboard_phone", "volume_db": -1.0}]},
+    "paragraph_cues": {"7": [{"sfx": "keyboard_phone", "volume_db": -1.0}]},
     "result_paragraph_cues": {"1": {"1": [{"sfx": "keyboard_phone", "volume_db": -1.0}]}},
 }
 W96_HOSPITAL_VISIT_EVENT = "arc_father_04_visit"
@@ -491,12 +491,14 @@ DEMO_SCORE_ANCHORS = {
 }
 MIN_DEMO_FOLEY_EVENTS = 24
 PRIVATE_OFFICE_EVENT_IDS = {
+    "arc_sangchul_ng_meet",
     "arc_sangchul_01_meet",
     "arc_sangchul_01_measure",
     "arc_sangchul_01_coffee",
     "arc_sangchul_01_answer",
 }
 PRIVATE_OFFICE_FOLEY = {
+    "arc_sangchul_ng_meet": {"1": [{"sfx": "cup_set", "volume_db": -5.0}]},
     "arc_sangchul_01_meet": {"4": [{"sfx": "cup_set", "volume_db": -5.0}]},
     "arc_sangchul_01_measure": {},
     "arc_sangchul_01_coffee": {},
@@ -1210,7 +1212,7 @@ def main() -> int:
             or any(not isinstance(row, dict) or any(key in row
                    for key in ("result_ambience", "result_background", "result_cg"))
                    for row in [hyunsu_call, *hyunsu_call_choices])):
-        errors.append(f"{HYUNSU_CALL_EVENT}: quiet home with telephone keyboard only at intro 2 and choice 1 result 1")
+        errors.append(f"{HYUNSU_CALL_EVENT}: quiet home with telephone keyboard only at intro 7 and choice 1 result 1")
     telephone_owners = sorted(
         event_id for event_id, contract in event_contracts.items()
         if '"keyboard_phone"' in json.dumps(contract)
@@ -1558,6 +1560,8 @@ def main() -> int:
         errors.append(f"{M23_PARENTS_EVENT}: station/home result locations must not override authored audio cuts")
 
     for event_id in sorted(PRIVATE_OFFICE_EVENT_IDS):
+        if events.get(event_id, {}).get("background") != "realestate_office":
+            errors.append(f"{event_id}: the visit must take place in Sangchul's office")
         contract = event_contracts.get(event_id, {})
         if not isinstance(contract, dict):
             errors.append(f"{event_id}: private-office audio contract is missing")

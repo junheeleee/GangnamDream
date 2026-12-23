@@ -1,6 +1,7 @@
 extends RefCounted
 
 const CASH_CHECK_LOW := "arc_money_check_low"
+const LOCKER := preload("res://systems/FirstLocker.gd")
 const TEMPTATION_CLEAN := "arc_temptation_clean"
 const RACE_WARNING := "race_addiction_warning"
 const SHIFT_OFFER := "arc_rescue_job"
@@ -33,7 +34,7 @@ const FIRST_MEETINGS := {
 	"hyunsu": ["arc_intro_04_hyunsu"],
 	"mentor": ["racetrack_mentor_meet"],
 	"sangchul": ["arc_sangchul_01_meet", "arc_sangchul_ng_meet", "sangchul_meet"],
-	"daeun": [DAEUN_FIRST, DAEUN_RETURN],
+	"daeun": [DAEUN_FIRST, DAEUN_RETURN, "ep4_tuna"],
 }
 
 const LABELS := {
@@ -103,15 +104,15 @@ static func first_track_outing() -> bool:
 	if week < 28 or week > 44 or week % 4 != 0 or GameState.turn != week + 1 or not FLOW.is_full_run():
 		return false
 	# The solo trip also belongs to repeat players who walked past the shop.
-	var returned_to_shop := read(DAEUN) or read(DAEUN_RETURN)
+	var returned_to_shop := read(DAEUN) or read(DAEUN_RETURN) or read("ep4_clock")
 	return returned_to_shop and not read("racetrack_mentor_meet") and not GameState.flags.get("racetrack_mentor_done", false)
 
 
 static func shop_regular_can_meet_mentor(week: int) -> bool:
-	if week not in [28, 32, 33, 34, 41, 42] or not read("arc_daeun_01_meet"):
+	if week not in [28, 32, 33, 34, 41, 42] or not (read(DAEUN_FIRST) or read("ep4_tuna")):
 		return false
 	for row in GameState.event_log:
-		if int(row.get("turn", 0)) >= week - 1 and row.get("event_id") in ["arc_jaehyuk_01_reunion", "arc_jiyeon_01_crash", "arc_daeun_01_meet", "arc_sangchul_01_meet"]:
+		if int(row.get("turn", 0)) >= week - 1 and row.get("event_id") in ["arc_jaehyuk_01_reunion", "arc_jiyeon_01_crash", "arc_daeun_01_meet", "ep4_tuna", "arc_sangchul_01_meet"]:
 			return false
 	return true
 
@@ -202,6 +203,30 @@ const MOTIVES := {"notebook_motive_family": "open_family", "notebook_motive_proo
 	"notebook_motive_survival": "open_survival"}
 
 
+# Old completed viewings only have the anonymous broker's receipt. Meeting
+# Sangchul later must never turn one of those into an offer or an expense.
+static func room_receipt() -> Dictionary:
+	for entry in GameState.event_log:
+		if entry.get("event_id") == ROOM_VIEWING:
+			return entry
+	return {}
+
+static func room_offer() -> bool:
+	if GameState.flags.get("arc_y1_room_viewing_seen", false):
+		return bool(room_receipt().get("room_offer", false))
+	return bool(GameState.flags.get("arc_sangchul_met_seen", false))
+
+static func room_result(idx: int, source: String, offered: bool) -> String:
+	if offered and idx in [0, 1]:
+		return line("room_waived" if idx == 0 else "room_wait")
+	return source
+
+static func room_echo() -> String:
+	var entry := room_receipt()
+	if not entry.get("room_offer", false) or not entry.has("room_fee") or int(entry.get("lease_cash", 0)) >= 0:
+		return ""
+	return line("room_paid_echo" if int(entry.room_fee) > 0 else "room_waived_echo")
+
 static func opening_result(id: String, idx: int, source: String) -> String:
 	if id == FIRST_PAGE and idx in [0, 1, 2]:
 		return source + "\n\n" + line("open_date")
@@ -269,12 +294,19 @@ static func outing_for(id: String, free_evening: bool, after_result: bool) -> St
 	var visit := shop_visit()
 	if not visit.is_empty() and not (visit.has("page") and int(visit.get("week", 0)) == GameState.turn):
 		return ""
-	var met := choice_receipt("arc_daeun_01_meet")
+	var met := choice_receipt(DAEUN_FIRST)
+	# He stays away until autumn. Even after a failed apology, don't let a
+	# generic shop greeting invent an exchange of names.
+	if GameState.flags.get("ep4_customer", false):
+		met = choice_receipt("ep4_bus")
 	if not met.is_empty() and GameState.turn > int(met.get("turn", GameState.turn)):
 		return "store"
 	return ""
 
 static func with_store_greeting(id: String, source: String) -> String:
+	if id == "arc_daeun_03_fork" and GameState.flags.get("ep4_coin", false):
+		var memory: String = "store_lunch" if GameState.flags.get("ep4_lunch", false) else "store_fee"
+		return source + "\n\n" + line(memory)
 	if id not in [DAEUN, DAEUN_REGULAR]:
 		return source
 	if id == DAEUN_REGULAR:
@@ -312,7 +344,7 @@ static func knows_name_at_store() -> bool:
 
 
 static func has_first_name() -> bool:
-	return GameState.flags.get("daeun_first_kind", false) or shop_visit().get("exchanged_names", false) or read(DAEUN)
+	return GameState.flags.get("daeun_first_kind", false) or GameState.flags.get("ep4_repaired", false) or shop_visit().get("exchanged_names", false) or read(DAEUN)
 
 static func with_investment_advice(id: String, choice: int, source: String) -> String:
 	if id == "arc_paycheck_reality" and choice == 1:
@@ -386,7 +418,7 @@ static func work_opening() -> String:
 	if not GameState.current_job.is_empty():
 		text = line("work_record").format({"job": GameState.get_job_display_name()}) + "\n\n" + text
 	if int(choice_receipt("arc_temptation_01").get("choice_index", -1)) == 0:
-		text += "\n\n" + line("work_early_call")
+		text += "\n\n" + (LOCKER.line("shift_note") if LOCKER.turned_back() else line("work_early_call"))
 	elif int(FLOW.snapshot().get("routine_receipts", {}).get(str(SHIFT_WEEK), {}).get("warehouse_pay", 0)) > 0:
 		text += "\n\n" + line("work_warehouse")
 	return text
@@ -531,6 +563,8 @@ static func dinner_booked() -> bool:
 	return choice_receipt(JIYEON).get("choice_index") == 2
 
 static func _warm_reunion() -> bool:
+	if GameState.cast_has_flag("jaehyuk", "first_train"):
+		return true
 	var first := choice_receipt(REUNION)
 	if not first.is_empty():
 		return first.get("choice_index") == 0
@@ -594,6 +628,178 @@ static func options(root: String) -> Dictionary:
 			if not choices.is_empty():
 				choices[DOOR] = "skip_all"
 	return choices
+
+# These callbacks also appear as ordinary cards. Only the reserved December
+# performances use the conversation; a bare flag is not a memory of a call.
+const DECEMBER_CALLBACKS := {
+	"refused": "callback_refused_first_line_year_end",
+	"returned": "callback_escaped_dirty_money_echo",
+	"handed_over": "callback_crossed_line_early_echo",
+}
+const FIRST_CLOSE := "arc_year1_close"
+
+
+static func _december_record(week: int, id: String) -> int:
+	for record in GameState.event_log:
+		if int(record.get("turn", 0)) == week and record.get("event_id") == id:
+			return int(record.get("choice_index", -1)) if record.get("december_call", false) else -1
+	return -1
+
+
+static func _december_conversation(event: Dictionary, route: String) -> void:
+	var blocked := route == "refused"
+	var witness := blocked and LOCKER.turned_back()
+	var scenes: Array[String] = [LOCKER.line("witness") if witness else line("dec_" + route)]
+	if not blocked or witness:
+		scenes.append(line("dec_pen"))
+		# Call at home, statement and pen in the station, then home again.
+		# Indices follow authored paragraphs, independent of display wrapping.
+		var station := "police_evidence_reception"
+		event.paragraph_backgrounds = ["current_housing", "current_housing",
+			station, station, station, station, "current_housing"]
+	scenes.append(line("dec_voice"))
+	event.title = line("dec_title")
+	event.description = "\n\n".join(scenes)
+	# The old refusal's first result took place at a police station.
+	var choices: Array = event.choices
+	choices[0].erase("result_background")
+	choices[0].text = line("dec_tell_refused" if blocked else "dec_tell")
+	choices[0].result_text = line("dec_say_" + route)
+	choices[1].text = line("dec_quiet")
+	choices[1].result_text = line("dec_short")
+	if witness:
+		choices[0].text = line("dec_tell")
+		choices[0].result_text = LOCKER.line("say")
+	if blocked:
+		choices[2].text = line("dec_ask")
+		choices[2].result_text = line("dec_ask_back")
+	else:
+		choices[0].result_text += "\n\n" + line("dec_last_bus")
+		for index in [0, 1]:
+			choices[index].result_text += "\n\n" + line("dec_%s_%d" % [route, index])
+	if route == "returned":
+		LOCKER.reconcile(event)
+
+
+# No call with Dad on a bereaved route. Its original paper-only callbacks
+# still need to remember the station and the amount on the bank form.
+static func locker_record(source: Dictionary) -> Dictionary:
+	var id: String = source.get("id", "")
+	if id not in [FIRST_CLOSE, "arc_year1_close_father_passed", DECEMBER_CALLBACKS.refused, DECEMBER_CALLBACKS.returned] \
+			or source.get("december_call", false) or not FLOW.is_full_run():
+		return source
+	var stopped := LOCKER.receipt(LOCKER.OFFER)
+	var paid := LOCKER.returned()
+	if not stopped.has("locker_step") and paid == LOCKER.ORIGINAL:
+		return source
+	var event := source.duplicate(true)
+	if id == DECEMBER_CALLBACKS.refused:
+		var choices: Array = event.choices
+		choices[0].result_text = LOCKER.line("refusal_form")
+		choices[1].text = LOCKER.line("decline_call")
+		choices[1].result_text = LOCKER.line("six") if LOCKER.turned_back() else line("dec_page_refused")
+	elif id == DECEMBER_CALLBACKS.returned and paid != LOCKER.ORIGINAL:
+		event.description = LOCKER.line("date") if paid == 0 else LOCKER.cash_text(event.description, paid)
+		if paid == 0:
+			event.choices[0].text = LOCKER.line("closure_note")
+		event.choices[0].result_text = _bank_note(paid)
+	else:
+		var variants: Dictionary = event.get("description_if_known", {})
+		if LOCKER.turned_back():
+			var pages := str(variants.get("kept_clean_hands", "")).split("\n\n")
+			if pages.size() == 3:
+				pages[1] = LOCKER.line("six")
+				variants.kept_clean_hands = "\n\n".join(pages)
+		if paid != LOCKER.ORIGINAL and variants.has("escaped_dirty_money"):
+			variants.escaped_dirty_money = line("dec_desk") + "\n\n" + _bank_note(paid)
+	return event
+
+
+static func _bank_note(amount: int) -> String:
+	return LOCKER.line("date") if amount == 0 else LOCKER.cash_text(line("dec_page_returned"), amount)
+
+
+static func _december_notebook(event: Dictionary, route: String, told: int) -> void:
+	var entry := "dec_page_" + route
+	if route == "handed_over" and told == 0:
+		entry = "dec_written"
+	var memory := "dec_heard" if route == "refused" else "dec_hanger"
+	if told != 0:
+		memory = "dec_unsaid" if told == 1 else "dec_laugh"
+	var record := line(entry)
+	if route == "refused" and LOCKER.turned_back():
+		record = LOCKER.line("six")
+	if route == "returned" and LOCKER.returned() != LOCKER.ORIGINAL:
+		record = _bank_note(LOCKER.returned())
+	event.description = "\n\n".join([line("dec_desk"), record, line(memory), line("dec_clock")])
+	var labels := ["dec_keep", "dec_revise", "dec_shut"]
+	var answers := ["dec_kept", "dec_revised", "dec_closed"]
+	for index in range(3):
+		event.choices[index].text = line(labels[index])
+		event.choices[index].result_text = line(answers[index]) + "\n\n" + line("dec_midnight")
+
+
+# Event IDs, decisions, effects and the year-scene queue stay in their original
+# slots. The marker in the applied entry distinguishes old saves that chose
+# the same index in the police interview from a conversation with Dad.
+static func december_scene(source: Dictionary, result: bool) -> Dictionary:
+	var id := str(source.get("id", ""))
+	var week := int(GameState.turn)
+	if week < 47 or (week > 48 and id != REUNION):
+		return source
+	if id not in [FIRST_CLOSE, CALL, REUNION] and id not in DECEMBER_CALLBACKS.values():
+		return source
+	if not FLOW.is_full_run() or (result and _december_record(week, id) < 0):
+		return source
+	if id in [CALL, REUNION]:
+		if (id == CALL and week != 48) or (id == REUNION and week < 49):
+			return source
+		if _december_record(48, FIRST_CLOSE) < 0:
+			return source
+		var later := source.duplicate(true)
+		if id == CALL:
+			later.description = line("dec_hyunsu")
+			for index in range(3):
+				later.choices[index].result_text = line("dec_hyunsu_%d" % index)
+		else:
+			# Keep each route's original cut to the street bar.
+			for field in ["description", "description_orthodox", "description_unorthodox"]:
+				var blocks := str(later.get(field, "")).split("\n\n")
+				if blocks.size() != 4:
+					return source
+				blocks[0] = line("dec_reunion")
+				if field == "description":
+					blocks[1] = line("dec_picture")
+				elif field == "description_orthodox":
+					blocks[1] = line("dec_meet")
+				# The inherited water-glass passage still names the default
+				# protagonist. Bind the template before formatting user input.
+				var given := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
+				blocks[2] = blocks[2].replace(given, "{name}")
+				later[field] = "\n\n".join(blocks)
+		later.december_call = true
+		return later
+	if week > 48 or GameState.flags.get("father_passed", false) \
+			or GameState.flags.get("arc_father_passing_seen", false) or GameState.get_cast_stage("father") == "passed":
+		return source
+	var route := FLOW.year_one_first_line_outcome()
+	if not DECEMBER_CALLBACKS.has(route):
+		return source
+	var callback: String = DECEMBER_CALLBACKS[route]
+	var event := source.duplicate(true)
+	if week == 47 and id == callback:
+		_december_conversation(event, route)
+	elif week == 48 and id == FIRST_CLOSE:
+		var told := _december_record(47, callback)
+		if told not in [0, 1] and not (route == "refused" and told == 2):
+			return source
+		_december_notebook(event, route, told)
+	else:
+		return source
+	event.erase("description_if_known")
+	event.december_call = true
+	return event
+
 
 static func closing_call() -> bool:
 	return GameState.housing != "gosiwon" and read("arc_y1_hyunsu_relationship_reentry") and not read(CALL)

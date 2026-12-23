@@ -12,9 +12,15 @@ const KNEE_CG_OWNERS := {
 	"cg_story_knee_help": ["story_knee_choice#choice0"],
 }
 
-# A continuous shot may span only the exact adjacent beats listed here. Every
+# Only the adjacent beats and legacy versions listed here may share a shot. Every
 # other story CG keeps single-owner enforcement.
 const ALLOWED_STORY_CG_CONTINUITY := {
+	# Each shot has two mutually exclusive versions of the same moment.
+	# The old owners can still be resumed from a pre-store manual save.
+	"cg_demo_daeun_first_kindness": ["ep4_tuna", "arc_daeun_01_meet"],
+	"cg_daeun_regular_bunsik": ["ep4_bus#choice0", "arc_daeun_02_regular#choice0"],
+	"cg_daeun_regular_walk": ["ep4_bus#choice1", "arc_daeun_02_regular#choice1"],
+	"cg_daeun_regular_night_wait": ["ep4_bus#choice2", "arc_daeun_02_regular#choice2"],
 	"cg_story_knee_palm": KNEE_CG_OWNERS["cg_story_knee_palm"],
 	"cg_y5_three_in_room": [
 		"arc_y5_three_in_room",

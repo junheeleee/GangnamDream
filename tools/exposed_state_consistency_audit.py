@@ -35,8 +35,8 @@ EVENT_EN_DIR = ROOT / "content" / "events_en"
 # Continue checking the room, relationships and guards in old save scenes,
 # without counting them as entries the director can award today.
 RESUME_ONLY = frozenset({"hyunsu_result_pass"})
-EXPECTED_ROOT_COUNT = 421
-EXPECTED_EXPOSED_COUNT = 577
+EXPECTED_ROOT_COUNT = 425
+EXPECTED_EXPOSED_COUNT = 591
 ALLOWED_DOMAINS = {
     "employment",
     "housing",

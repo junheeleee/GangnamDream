@@ -568,6 +568,22 @@
       "intensity": 0.2,
       "weather_source": "background"
     },
+    "first_fee_taxi": {
+      "environment": "transit",
+      "depth": "mid",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
+    "jaehyuk_first_train": {
+      "environment": "transit",
+      "depth": "mid",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
     "pojangmacha": {
       "environment": "outdoor",
       "depth": "far",
@@ -1834,6 +1850,7 @@
       "arc_season_sea_daeun_years",
       "arc_season_sea_jiyeon_route",
       "arc_season_sea_jiyeon_voice",
+      "arc_y2_fee_price",
       "arc_y4_father_call_missed_on_ktx",
       "arc_y4_father_final_contact_missed",
       "arc_y5_jaehyuk_father_document_reference",
@@ -1854,6 +1871,10 @@
       "class_reunion_lie_exposed",
       "drama_crypto_result_big",
       "drama_crypto_result_small",
+      "ep4_bill",
+      "ep4_receipt",
+      "ep4_silence",
+      "ep4_witness",
       "father_hospital_results",
       "race_tip_seller_02",
       "rare_lottery_result",
@@ -1873,6 +1894,7 @@
       "arc_first_real_win",
       "arc_first_real_win_father_passed",
       "arc_minseo_01_meet",
+      "arc_y2_fee_call",
       "arc_year_one_half",
       "arc_year_one_mark",
       "arc_year_three_crossroads",
@@ -2752,6 +2774,9 @@
       "arc_y1_sangchul_open_door",
       "arc_y2_bank_limit_review",
       "arc_y2_chosen_door_none",
+      "arc_y2_fee_dinner",
+      "arc_y2_fee_invoice",
+      "arc_y2_fee_taxi",
       "arc_y2_hospital_door",
       "arc_y2_jiyeon_chosen_door",
       "arc_y2_open_door_cost",
@@ -2920,6 +2945,11 @@
       "egg_triangle_kimbap",
       "egg_veteran_return",
       "empty_fridge_00",
+      "ep4_bus",
+      "ep4_clock",
+      "ep4_envelope",
+      "ep4_goal",
+      "ep4_tuna",
       "father_first_visit",
       "father_hospital_wait",
       "final_last_winter",
@@ -4281,6 +4311,34 @@
       "arrival_cue_ko": "부산역을 나와",
       "arrival_cue_en": "Out of Busan Station"
     },
+    "arc_y2_fee_dinner->arc_y2_fee_taxi": {
+      "mode": "explicit_move",
+      "to_surface": "first_fee_taxi",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "company_dinner_restaurant"
+    },
+    "arc_y2_fee_invoice->arc_y2_fee_price": {
+      "mode": "same_location",
+      "to_surface": "realestate_office",
+      "audio_policy": "continue",
+      "reduced_motion": "static_update",
+      "from_surface": "realestate_office"
+    },
+    "arc_y2_fee_price->arc_y2_fee_dinner": {
+      "mode": "explicit_move",
+      "to_surface": "company_dinner_restaurant",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "realestate_office"
+    },
+    "arc_y2_fee_taxi->arc_y2_fee_call": {
+      "mode": "time_cut",
+      "to_surface": "current_housing",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "first_fee_taxi"
+    },
     "arc_y4_father_crisis_contact->arc_y4_father_final_contact_called": {
       "mode": "remote",
       "to_surface": "current_housing",
@@ -4485,6 +4543,62 @@
       "audio_policy": "continue",
       "reduced_motion": "static_update",
       "from_surface": "investment_phone"
+    },
+    "ep4_bill->ep4_silence": {
+      "mode": "same_location",
+      "to_surface": "convenience_night_dry",
+      "audio_policy": "continue",
+      "reduced_motion": "static_update",
+      "from_surface": "convenience_night_dry"
+    },
+    "ep4_bill->ep4_witness": {
+      "mode": "same_location",
+      "to_surface": "convenience_night_dry",
+      "audio_policy": "continue",
+      "reduced_motion": "static_update",
+      "from_surface": "convenience_night_dry"
+    },
+    "ep4_bus->ep4_goal": {
+      "mode": "explicit_move",
+      "to_surface": "convenience_night_dry",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "convenience_afternoon_exterior"
+    },
+    "ep4_clock->ep4_receipt": {
+      "mode": "same_location",
+      "to_surface": "convenience_night_dry",
+      "audio_policy": "continue",
+      "reduced_motion": "static_update",
+      "from_surface": "convenience_night_dry"
+    },
+    "ep4_envelope->ep4_bus": {
+      "mode": "explicit_move",
+      "to_surface": "convenience_afternoon_exterior",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "convenience_night_dry"
+    },
+    "ep4_receipt->ep4_bill": {
+      "mode": "same_location",
+      "to_surface": "convenience_night_dry",
+      "audio_policy": "continue",
+      "reduced_motion": "static_update",
+      "from_surface": "convenience_night_dry"
+    },
+    "ep4_tuna->ep4_clock": {
+      "mode": "explicit_move",
+      "to_surface": "convenience_night_dry",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "convenience_night"
+    },
+    "ep4_witness->ep4_bus": {
+      "mode": "explicit_move",
+      "to_surface": "convenience_afternoon_exterior",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "convenience_night_dry"
     },
     "father_hospital_wait->father_hospital_results": {
       "mode": "same_location",

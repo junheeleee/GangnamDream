@@ -1768,6 +1768,10 @@
       ],
       "include_on_change": [
         {
+          "paths": ["content/events*/arc_hyunsu.json", "content/events*/arc_midgame.json"],
+          "tools": ["tools/run_story_background_context_check.py", "tools/ManualSaveCheck.tscn"]
+        },
+        {
           "paths": ["content/events*/arc_year_close.json"],
           "tools": ["tools/chapter4_causal_route_audit.py", "tools/ChapterFourRelationshipCheck.tscn"]
         }
@@ -2006,8 +2010,8 @@
   "checks": [
     {
       "tool": "tools/daeun_ep4/check.py",
-      "why": "다은 첫 만남 한국어판의 선택 경로, 기억과 시점, 지출, 친밀도",
-      "paths": ["tools/daeun_ep4/*"]
+      "why": "다은 첫 만남 체험 앱과 본편 다섯 언어의 선택 경로, 기억과 시점, 지출, 친밀도",
+      "paths": ["tools/daeun_ep4/*", "content/events*/daeun_store.json", "systems/DaeunStore.gd"]
     },
     {
       "tool": "tools/build_retention_self_test.py",
@@ -3968,6 +3972,9 @@
         "content/events_en/social_independence.json",
         "content/events/hidden_events.json",
         "content/events_en/hidden_events.json",
+        "content/events*/arc_hyunsu.json",
+        "content/events*/arc_midgame.json",
+        "assets/m07_hyunsu_washbasin_cut.tres",
         "tools/StoryBackgroundContextCheck.gd",
         "tools/StoryBackgroundContextCheck.gd.uid",
         "tools/StoryBackgroundContextCheck.tscn",
@@ -4146,6 +4153,8 @@
         "systems/Chapter5FinaleRoute.gd",
         "systems/InvestmentSystem.gd",
         "tools/chapter5_general_finale_route_audit.py",
+        "content/events*/arc_hyunsu.json",
+        "content/events*/arc_midgame.json",
         "tools/ManualSaveCheck.gd",
         "tools/ManualSaveCheck.gd.uid",
         "tools/ManualSaveCheck.tscn"
@@ -5250,6 +5259,10 @@
         "tools/StoryOrder*.tscn",
         "tools/story_order_check.py",
         "tools/story_order_reference.json",
+        "tools/story_order_store.json",
+        "tools/story_order_room.json",
+        "tools/story_order_reunion.json",
+        "tools/story_order_fee.json",
         "tools/FullGameRuntimeTrace.gd",
         "tools/FullStoryPolicyRun.gd",
         "tools/RomanceChoiceReplay.gd",

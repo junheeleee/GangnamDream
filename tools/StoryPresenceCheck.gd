@@ -333,6 +333,28 @@ func _check_hyunsu_reunion_meet_ko() -> bool:
 		return _fail("Hyunsu physical reunion lost his accounting-route portrait")
 	if BGMPlayer._current_ambience_key != "cafe" or BGMPlayer._current_key != "intimate":
 		return _fail("Hyunsu physical reunion did not open its human audio bed")
+	# Whether the player asked for the photo or remembered the door, Hyunsu
+	# explains the five blank answers once, on the night or at the restaurant.
+	var had_flag := GameState.flags.has("hyunsu_comforted")
+	var prior = GameState.flags.get("hyunsu_comforted")
+	var blanks := {"ko": "다섯 칸", "en": "five blanks", "ja": "五つ", "zh-CN": "五格", "zh-TW": "五格"}
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW", "ko"]:
+		_story._finish_story_scene_transition()
+		_story._set_story_language(lang)
+		var choices: Array = DataRegistry.find_event("hyunsu_result_fail").choices
+		for answer in choices:
+			var knocked: bool = "hyunsu_comforted" in answer.flags
+			if knocked:
+				GameState.flags["hyunsu_comforted"] = true
+			else:
+				GameState.flags.erase("hyunsu_comforted")
+			var dinner: String = _story._resolved_story_description(_story._current)
+			if str(answer.result_text).contains(blanks[lang]) != knocked or dinner.contains(blanks[lang]) == knocked:
+				return _fail("Hyunsu's exam disclosure missing or repeated in %s, knocked=%s" % [lang, knocked])
+	if had_flag:
+		GameState.flags["hyunsu_comforted"] = prior
+	else:
+		GameState.flags.erase("hyunsu_comforted")
 	await _remove_story()
 	return true
 

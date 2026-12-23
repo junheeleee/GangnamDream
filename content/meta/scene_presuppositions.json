@@ -999,7 +999,7 @@
    ]
   },
   "hyunsu_exam_day": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-23",
    "checks": [
     {
      "kind": "housing",
@@ -1014,7 +1014,7 @@
     },
     {
      "kind": "met",
-     "quote": "현수였다. 오늘이 시험 날",
+     "quote": "오늘이 9급 행정직 시험 날",
      "require": [
       {
        "path": "seen",
@@ -1026,11 +1026,11 @@
    ]
   },
   "hyunsu_result_fail": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-23",
    "checks": [
     {
      "kind": "housing",
-     "quote": "공용 주방에서도 라면 물 끓는 소리가",
+     "quote": "공용 주방에 갈 때마다 선반을 봤다",
      "require": [
       {
        "path": "housing",
@@ -1227,11 +1227,11 @@
    ]
   },
   "arc_hyunsu_exam_fail": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-23",
    "checks": [
     {
      "kind": "happened",
-     "quote": "불합격 결과를 안 지 한 달쯤",
+     "quote": "현수가 떨어졌다고 연락한 지 한 달쯤",
      "require": [
       {
        "path": "seen",

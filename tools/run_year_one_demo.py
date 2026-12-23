@@ -79,12 +79,18 @@ def run(args):
         print(marker, flush=True)
         if args.capture_transitions:
             return
-        # Reopen the actual demo files in a different process, in an empty retail profile.
-        retail_env = dict(env, YEAR_ONE_SOURCE_QA=name,
-                          YEAR_ONE_TEST_MIDGAME="1" if args.first_half_choices and locale == "ja" else "0",
+        # Check the completed save even when the same run also made a manual save.
+        # Give each import a fresh retail profile so they cannot mask each other.
+        check_retail(locale, name, env, display, midgame=False)
+        if args.first_half_choices:
+            check_retail(locale, name, env, display, midgame=True)
+
+    def check_retail(locale, name, env, display, *, midgame):
+        retail_env = dict(env, YEAR_ONE_SOURCE_QA=name, YEAR_ONE_TEST_MIDGAME="1" if midgame else "0",
                           STORY_NAMEPLATE_QA_NAMESPACE="GangnamDream_StoryNameplateQA_" + uuid.uuid4().hex)
-        retail_log = evidence / (locale + "-retail-engine.log")
-        retail_stdout = evidence / (locale + "-retail.log")
+        prefix = locale + ("-retail-midgame" if midgame else "-retail")
+        retail_log = evidence / (prefix + "-engine.log")
+        retail_stdout = evidence / (prefix + ".log")
         retail_source = ["--main-pack", str(args.retail_pack.resolve())] if args.retail_pack else ["--path", str(ROOT)]
         retail_boot = script if args.retail_pack else ROOT / "tools/StoryNameplateBootstrap.gd"
         retail = [godot, *retail_source, *display, "--log-file", retail_log,
@@ -94,9 +100,11 @@ def run(args):
             result = subprocess.run(retail, cwd=evidence, env=retail_env, stdout=stream,
                                     stderr=subprocess.STDOUT, timeout=120)
         logs = retail_stdout.read_text() + retail_log.read_text()
-        if result.returncode or "YEAR_ONE_RETAIL_CONTINUE_OK" not in logs or re.search(r"(?m)^(?:SCRIPT ERROR|ERROR):|Parse Error:|Compile Error:", logs):
+        opened = (f"YEAR_ONE_RETAIL_MIDGAME locale={locale} week=8 scene=arc_temptation_clean" if midgame
+                  else f"YEAR_ONE_RETAIL_OPEN locale={locale} W49 scene=")
+        if result.returncode or opened not in logs or "YEAR_ONE_RETAIL_CONTINUE_OK" not in logs or re.search(r"(?m)^(?:SCRIPT ERROR|ERROR):|Parse Error:|Compile Error:", logs):
             raise RuntimeError(f"{locale}: see {retail_stdout}")
-        print(f"YEAR_ONE_RETAIL_CONTINUE_OK locale={locale}", flush=True)
+        print(f"YEAR_ONE_RETAIL_CONTINUE_OK locale={locale} week={8 if midgame else 49}", flush=True)
     with ThreadPoolExecutor(max_workers=3) as pool:
         list(pool.map(play, ("ko", "en") if args.capture_transitions else DEVICES))
     print(f"YEAR_ONE_DEMO_REPLAYS_OK locales={2 if args.capture_transitions else 5} evidence={evidence}")

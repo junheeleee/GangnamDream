@@ -588,11 +588,11 @@
     "zh-TW": "那晚我走到了公車站。今天怎麼又開始算賭注了？"
   },
   "saved_pause": {
-    "ko": "봉투를 맡긴 날, 은행에서 나오면서 이번이 마지막이라고 했다. 지금 손에 든 돈은 달라도 그때 하던 계산은 똑같다.",
-    "en": "I said I was done when I left the bank. Different money in my hand, same old arithmetic.",
-    "ja": "封筒を預けて銀行を出た日、もう終わりだと思った。手元の金は違っても、計算はあの頃と同じだ。",
-    "zh-CN": "那天走出银行，我说到此为止了。手里的钱换了，心里算的还是那笔账。",
-    "zh-TW": "那天走出銀行，我說到此為止了。手裡的錢換了，心裡算的還是那筆帳。"
+    "ko": "도박으로 딴 돈을 은행에 맡기던 날, 이제 끝이라고 생각했다. 그런데 또 ‘한 번만 더’를 생각하고 있다.",
+    "en": "The day I put my winnings in the bank, I thought I was done gambling. Now I’m thinking “just one more” again.",
+    "ja": "ギャンブルで勝った金を銀行に預けた日、もう終わりだと思った。なのにまた「あと一回だけ」と考えている。",
+    "zh-CN": "把赌赢的钱存进银行那天，我以为自己不会再赌了。可现在又在想“再来一次就好”。",
+    "zh-TW": "把賭贏的錢存進銀行那天，我以為自己不會再賭了。可現在又在想「再來一次就好」。"
   },
   "bus_back": {
     "ko": "그날 정류장까지 걸어가던 길이 아직도 생생하다. 그 뒤에 다시 돈을 건 순간도.",
@@ -623,18 +623,18 @@
     "zh-TW": "想起帳單底下親手寫的總數。那一筆底線太用力，把紙都劃破了。"
   },
   "left_envelope": {
-    "ko": "올해만 더 해 보자고 빈 봉투를 서랍에 넣었다. 다시 꺼내 보니 접힌 자리만 반질반질했다.",
-    "en": "I’d put away the empty envelope and given myself the rest of the year. When I took it out, the crease was worn smooth.",
-    "ja": "今年だけ、と空の封筒を引き出しにしまった。出してみると折り目だけが光っていた。",
-    "zh-CN": "说好只再赌到年底，把空信封收进抽屉。再拿出来时，折痕都磨亮了。",
-    "zh-TW": "說好只再賭到年底，把空信封收進抽屜。再拿出來時，摺痕都磨亮了。"
+    "ko": "딴 돈을 은행에 맡기려고 산 봉투는 비운 채로 서랍에 넣었다. 올해까지만 더 걸기로 했다. 다시 꺼내 보니 접힌 자리만 반질반질했다.",
+    "en": "I’d bought an envelope to take my winnings to the bank. It went into the drawer empty. I’d gamble until the end of the year and no longer. When I took it out again, the crease was worn smooth.",
+    "ja": "勝った金を銀行に預けようと買った封筒は、空のまま引き出しに入れた。賭けるのは今年いっぱいまでと決めた。また出してみると、折り目だけが光っていた。",
+    "zh-CN": "本来买了个信封，想把赢的钱存进银行，最后却空着收进了抽屉。我决定只再赌到年底。再拿出来时，折痕都磨亮了。",
+    "zh-TW": "本來買了個信封，想把贏的錢存進銀行，最後卻空著收進了抽屜。我決定只再賭到年底。再拿出來時，摺痕都磨亮了。"
   },
   "bank_before_loss": {
-    "ko": "봉투를 맡기고 나오면서 이제 끝이라고 생각했다. 그런데 그 뒤로도 거래 내역은 한참 이어졌다.",
-    "en": "I thought I was done when I left the bank. The entries went on for another page.",
-    "ja": "銀行を出たときは、これで終わりだと思った。明細はその先も長く続いていた。",
-    "zh-CN": "走出银行时，我以为已经结束了。可后面还有长长一串交易记录。",
-    "zh-TW": "走出銀行時，我以為已經結束了。可後面還有一長串交易紀錄。"
+    "ko": "도박으로 딴 돈을 은행에 맡기고 나오면서 이제 끝이라고 생각했다. 그런데 거래 내역에는 그 뒤에도 돈을 건 날이 한참 이어졌다.",
+    "en": "When I left the bank after depositing my winnings, I thought I was done gambling. On the statement, the bets went on for another page.",
+    "ja": "ギャンブルで勝った金を銀行に預けて出たとき、これで終わりだと思った。明細には、そのあとも賭けた日が長く続いていた。",
+    "zh-CN": "把赌赢的钱存好，走出银行时，我以为自己不会再赌了。可明细上，后面还有长长一串下注记录。",
+    "zh-TW": "把賭贏的錢存好，走出銀行時，我以為自己不會再賭了。可明細上，後面還有一長串下注紀錄。"
   },
   "recover_run": {
     "ko": "요즘도 새벽에 한강까지 뛴다. 돌아오는 길엔 내가 처음 걷기 시작했던 가로등을 센다.",

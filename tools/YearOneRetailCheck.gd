@@ -31,10 +31,14 @@ func _check_transfer() -> bool:
 	var filename := SaveManager.slot_path(source_slot).get_file()
 	var locale := OS.get_environment("YEAR_ONE_CHECK_LOCALE")
 	_set_language(locale)
-	var prior_retail := locale == "en"
-	if prior_retail and not SaveManager.save_game(0):
+	# English has an existing retail autosave. It collides with a finished
+	# demo but not a manual save. Also cover a collision in the manual slot.
+	var prior_slot := 0 if locale == "en" else -1
+	if midgame and locale == "zh-CN":
+		prior_slot = source_slot
+	if prior_slot >= 0 and not SaveManager.save_game(prior_slot):
 		return false
-	var old_hash := FileAccess.get_sha256(SaveManager.slot_path(0)) if prior_retail else ""
+	var old_hash := FileAccess.get_sha256(SaveManager.slot_path(prior_slot)) if prior_slot >= 0 else ""
 	for slot in range(SaveManager.SLOT_COUNT + 1):
 		if midgame and slot != source_slot:
 			continue
@@ -67,22 +71,31 @@ func _check_transfer() -> bool:
 	await get_tree().create_timer(0.3).timeout
 	await _send_key(KEY_ENTER)
 	await get_tree().create_timer(0.38).timeout
-	var slot: int = SaveManager.SLOT_COUNT if prior_retail or not partial_hash.is_empty() else source_slot
+	var collision := prior_slot == source_slot or not partial_hash.is_empty()
+	var slot: int = SaveManager.SLOT_COUNT if collision else source_slot
 	var target := SaveManager.slot_path(slot)
+	if not FileAccess.file_exists(target):
+		push_error("Expected demo slot %d in retail slot %d (prior slot %d)" % [source_slot, slot, prior_slot])
+		return false
 	var imported: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(target))
 	if original.state != imported.state or original.resume != imported.resume \
 			or original.get("metadata") != imported.get("metadata") or imported.build_flavor != "full" \
+			or imported.get("year_one_demo_source_slot", -1) != source_slot or imported.slot != slot \
 			or not SaveManager.get_save_info(slot).get("from_year_one_demo", false):
 		return false
-	SaveManager.import_year_one_demo_slots()
+	var before_retry := _save_hashes()
+	if not SaveManager.import_year_one_demo_slots().is_empty() or before_retry != _save_hashes():
+		return false
+	if midgame and before_retry.size() != (2 if prior_slot >= 0 else 1):
+		return false
 	if not partial_hash.is_empty():
 		if FileAccess.get_sha256(SaveManager.slot_path(0)) != partial_hash or menu._latest_save_slot() != slot \
 				or not SaveManager.get_save_info(slot).get("demo_import_finished", false) or SaveManager.has_save(slot - 1):
 			return false
 		print("DEMO_IMPORT_UPGRADE_OK partial_preserved=1 completed=1 duplicates=0")
-	if prior_retail:
-		if menu._latest_save_slot() != 0 or FileAccess.get_sha256(SaveManager.slot_path(0)) != old_hash \
-				or SaveManager.has_save(slot - 1):
+	if prior_slot >= 0:
+		if menu._latest_save_slot() != prior_slot or FileAccess.get_sha256(SaveManager.slot_path(prior_slot)) != old_hash \
+				or menu._latest_save_slot(true) != slot or (collision and SaveManager.has_save(slot - 1)):
 			return false
 		var secondary := menu.find_child("ResumeImportedDemo", true, false) as Button
 		if not _button_is_usable(secondary) or secondary.has_focus():
@@ -108,7 +121,7 @@ func _check_transfer() -> bool:
 					or scene._current.get("id") != original.resume.get("event_id") \
 					or GameState.money != original.state.money or FileAccess.get_sha256(demo_file) != original_hash:
 				return false
-			print("YEAR_ONE_RETAIL_MIDGAME locale=", locale, " week=", GameState.turn, " scene=", scene._current.get("id"))
+			print("YEAR_ONE_RETAIL_MIDGAME locale=", locale, " week=", GameState.turn, " scene=", scene._current.get("id"), " slot=", slot, " prior=", prior_slot)
 			return true
 		var flow := FLOW.snapshot()
 		var old: Dictionary = original.state.flags[FLOW.STATE_KEY]
@@ -123,3 +136,12 @@ func _check_transfer() -> bool:
 		print("YEAR_ONE_RETAIL_OPEN locale=", locale, " W49 scene=", scene._current.get("id"))
 		return true
 	return false
+
+
+func _save_hashes() -> Dictionary:
+	var hashes := {}
+	for slot in range(SaveManager.SLOT_COUNT + 1):
+		var path := SaveManager.slot_path(slot)
+		if FileAccess.file_exists(path):
+			hashes[slot] = FileAccess.get_sha256(path)
+	return hashes

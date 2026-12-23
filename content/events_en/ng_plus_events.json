@@ -2,16 +2,16 @@
   {
     "id": "arc_sangchul_ng_meet",
     "title": "The Second First Meeting",
-    "description": "Minjun already knows who Im Sangchul is. The broker who led his father into debt. Last run, he learned what kind of man this is. This time, he can use that knowledge differently. At the café window seat, Sangchul extends a business card with a smile. Minjun knows what lies behind that smile.",
+    "description": "{name} opened the door of a real estate office in Sinchon, wondering if he could afford to leave the gosiwon. The nameplate on the desk said Im Sangchul. He had never set foot in this office, but he knew the name. This was the man who had introduced Park Sangjin to his father.\n\nSangchul pulled out a chair for him and stirred instant coffee into a paper cup. “How much can you put down for a deposit?”\n\n“5 million won.”\n\n“I've got one at 1.1 million won a month. What are you paying now?”\n\n“650,000 won. So that's another 5.4 million won a year.”\n\nSangchul put down the calculator he'd been tapping at. “You're quick.” He smiled and held out his card.",
     "choices": [
       {
-        "text": "(He played dumb and sat down. He needs this man.)",
-        "result_text": "Minjun took the card as if seeing the name for the first time. He didn't realize how draining it was to treat someone he knows like a stranger. But this man is the key to the network.",
-        "foreshadow": "He knew what kind of man Sangchul was. He needed Sangchul’s help. He told himself he could live with both."
+        "text": "Take the card and play dumb",
+        "result_text": "“Im… Sang… chul.” {name} read it out slowly, like a name he'd never seen before.\n\n“Not one you hear every day, is it?” Sangchul smiled. {name} smiled back.\n\nOut past the alley, he opened his hand. The corner of the card had left a dent in his palm.",
+        "foreshadow": "He didn’t throw the card away. He put it in his wallet."
       },
       {
-        "text": "\"Do you happen to know my father? The Kim family from Changwon.\"",
-        "result_text": "Sangchul's expression hardened. After a brief silence, he slowly reached back for his business card. This relationship was going to flow in a different direction now. Strangely, what came first wasn't fear — it was a sense of relief."
+        "text": "“My father lives in Changwon. Do you know him, by any chance?”",
+        "result_text": "The stirrer stopped in the coffee. Sangchul reached to take the card back, then left it where it was.\n\n“I thought you were here about a room.”\n\nHe didn't say yes, and he didn't say no. {name} picked up the card and got to his feet. When he looked back from the glass door, Sangchul was still holding the stirrer. It wasn't moving."
       }
     ]
   },
