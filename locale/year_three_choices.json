@@ -14,11 +14,11 @@
     "zh-TW": "帳本一打開，一張摺過的馬票掉了出來。他翻到去果川的那天，把票夾在當天的開銷旁。"
   },
   "turned": {
-    "ko": "지난주 메모에는 말 이름을 한 줄도 적지 않았다. 민준은 그날 비워 둔 칸에 이번 주 장 볼 목록을 적었다.",
-    "en": "Last week’s page had no horses’ names on it. He used the space he’d left for this week’s shopping list.",
-    "ja": "先週のメモには馬の名前が一つもなかった。空けた欄に今週の買い物を書き込んだ。",
-    "zh-CN": "上周的笔记没写一匹马的名字。他在空下来的那栏写了这周的购物清单。",
-    "zh-TW": "上週的筆記沒寫一匹馬的名字。他在空下來的那欄寫了這週的購物清單。"
+    "ko": "지난번 토요일엔 마권을 사지 않고 돌아왔다. 민준은 경마에 쓴 돈을 적으려고 비워 둔 칸에 이번 주 장 볼 목록을 적었다.",
+    "en": "That last Saturday, he’d turned back without buying a betting slip. In the space he’d left for racing money, he wrote this week’s shopping list.",
+    "ja": "この前の土曜は馬券を買わずに引き返した。競馬に使った金を書くつもりで空けておいた欄に、今週の買い物を書いた。",
+    "zh-CN": "上回那个星期六，他没买马票就回来了。本来留着记赛马开销的那一栏，他写上了这周的购物清单。",
+    "zh-TW": "上次那個星期六，他沒買馬票就回來了。本來留著記賽馬開銷的那一欄，他寫上了這週的購物清單。"
   },
   "watched": {
     "ko": "과천 다녀온 날을 장부에서 찾았다. 경주는 봤고 마권은 사지 않았다. 마권 칸에 짧은 줄을 그었다.",
@@ -42,11 +42,11 @@
     "zh-TW": "他把告訴相哲自己會報警的日期寫了下來。手機放在紙邊，他從日期讀起。"
   },
   "enough": {
-    "ko": "상철의 번호에서 손가락이 멎었다. 그 말 한마디면 됐다고 한 건 민준이었다. 통화 버튼에서 손을 뗐다.",
-    "en": "His thumb stopped at Sangchul’s number. He was the one who had said those words were enough. He lifted his thumb off Call.",
-    "ja": "サンチョルの番号で指が止まった。あの一言で十分だと言ったのは自分だ。発信ボタンから指を離した。",
-    "zh-CN": "手指停在相哲的号码上。说那一句就够了的人是他自己。他松开了通话键。",
-    "zh-TW": "手指停在相哲的號碼上。說那一句就夠了的人是他自己。他鬆開了通話鍵。"
+    "ko": "상철의 번호에서 손가락이 멎었다. 미안하다는 말 한마디면 됐다고 한 건 민준이었다. 통화 버튼에서 손을 뗐다.",
+    "en": "His thumb stopped at Sangchul’s number. Sangchul had said he was sorry, and Minjun was the one who’d told him that was enough. He lifted his thumb off Call.",
+    "ja": "サンチョルの番号で指が止まった。すまないの一言で十分だと言ったのは自分だ。発信ボタンから指を離した。",
+    "zh-CN": "手指停在相哲的号码上。当初相哲道了歉，说有那一句就够了的人是他自己。他松开了通话键。",
+    "zh-TW": "手指停在相哲的號碼上。當初相哲道了歉，說有那一句就夠了的人是他自己。他鬆開了通話鍵。"
   },
   "leverage": {
     "ko": "상철의 번호를 즐겨찾기에 남겨 뒀다. 그날 들은 말을 써먹을 때가 오면 바로 걸 수 있게.",
@@ -63,11 +63,11 @@
     "zh-TW": "他滑過了相哲的名字。那天關上咖啡館的門離開以後，他一次也沒主動打過電話。"
   },
   "silence": {
-    "ko": "상철의 대화창을 열었다. ‘그날 물어보려던 건’까지 쓰고 지웠다. 그대로 묻겠다고 물잔을 든 사람이 자기였다.",
-    "en": "He opened Sangchul’s chat, typed “What I wanted to ask that day,” then erased it. He was the one who’d raised his glass and agreed to let it rest.",
-    "ja": "サンチョルとのトークに「あの日聞きたかったのは」と打って消した。水を飲んで、もう聞かないと言ったのは自分だった。",
-    "zh-CN": "他打开和相哲的聊天，打下“那天我想问的是”，又删掉了。端起水杯说不再追问的人是自己。",
-    "zh-TW": "他打開和相哲的對話，打下「那天我想問的是」，又刪掉了。端起水杯說不再追問的人是自己。"
+    "ko": "상철의 대화창을 열었다. ‘그날 물어보려던 건’까지 쓰고 지웠다. 아버지 일을 더 캐묻지 않겠다고 한 사람은 자기였다.",
+    "en": "He opened Sangchul’s chat, typed “What I wanted to ask that day,” then erased it. He was the one who’d said he wouldn’t ask any more about what happened to his father.",
+    "ja": "サンチョルとのトークに「あの日聞きたかったのは」と打って消した。父のことはもう聞かないと言ったのは自分だった。",
+    "zh-CN": "他打开和相哲的聊天，打下“那天我想问的是”，又删掉了。说不再追问父亲那件事的人是他自己。",
+    "zh-TW": "他打開和相哲的對話，打下「那天我想問的是」，又刪掉了。說不再追問父親那件事的人是他自己。"
   },
   "table": {
     "ko": "장부 맨 뒤에 칩을 바꾼 날이 적혀 있었다. 민준은 그날의 정산 액수를 생활비 칸 옆으로 옮겨 적었다.",
@@ -84,11 +84,11 @@
     "zh-TW": "那天他去了牌桌，卻一局也沒下注。他在賭注那欄畫了道短橫。"
   },
   "passed": {
-    "ko": "지난번 빈자리는 그대로 두고 왔다. 민준은 그날 비워 둔 장부 한 칸에 이번 주 장 볼 목록을 썼다.",
-    "en": "He’d left the empty seat for somebody else. On the line he’d left blank that day he wrote this week’s shopping list.",
-    "ja": "あの空席には座らずに帰った。その日空けておいた帳簿の欄に、今週の買い物を書いた。",
-    "zh-CN": "他上次把那个空位留给了别人。在那天空着的账本格子里，他写下这周的购物清单。",
-    "zh-TW": "他上次把那個空位留給了別人。在那天空著的帳本格子裡，他寫下這週的購物清單。"
+    "ko": "지난번엔 칩을 바꾸지 않고 돌아왔다. 민준은 도박에 쓴 돈을 적으려고 비워 둔 칸에 이번 주 장 볼 목록을 썼다.",
+    "en": "Last time, he’d gone home without buying any chips. In the space he’d left for gambling money, he wrote this week’s shopping list.",
+    "ja": "この前はチップに替えずに帰った。ギャンブルに使った金を書くつもりで空けておいた欄に、今週の買い物を書いた。",
+    "zh-CN": "上回他没换筹码就回来了。本来留着记赌钱开销的那一栏，他写上了这周的购物清单。",
+    "zh-TW": "上次他沒換籌碼就回來了。本來留著記賭錢開銷的那一欄，他寫上了這週的購物清單。"
   },
   "jaehyuk_reported": {
     "ko": {
