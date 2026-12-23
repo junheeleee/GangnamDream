@@ -1631,5 +1631,6 @@
 
 ### 12월 23일 · 보관함 일본어
 
-[~] 착수 — 만지는 파일: locale/first_locker.json, content/events_ja/callback_events_5.json, content/meta/full_game_localization.json, docs/CODEX_QUEUE.md, docs/queue_archive/ORDER-731-TITLES.md, docs/WORK_LOG.md, CLAUDE.md.
-- 첫 문자와 봉투 장면, 같은 문자를 다시 읽는 연말 장면의 카드 이름을 맞춘다. 다른 네 언어와 사건의 조건, 기존 맥 앱은 유지한다.
+[x] 첫 문자와 봉투 장면, 같은 문자를 인용하는 기존 연말 장면의 카드 이름을 모두 キャッシュカード로 맞췄다. 새 12월 통화 원문과 동일하다. 일회성 수정이다.
+- 일본어 본문 세 곳 외에는 번역 원장의 연말 본문 한 건과 전체 지문만 바뀌었다. 한국어와 다른 세 언어, 저장·조건, 사용자가 플레이할 맥 앱 2026.12.23.2는 그대로 뒀다.
+- build/schedule731/card48ja의 exact.log와 story.log에서 원문 대조, 일본어 번역 원장과 다섯 언어의 보관함·연말 분기 복원을 확인했다.
