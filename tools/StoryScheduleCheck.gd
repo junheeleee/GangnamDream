@@ -65,11 +65,81 @@ func _ready() -> void:
 	_check_jiyeon_seoul()
 	_check_paper_cup()
 	_check_reunion_photo_inventory()
+	_check_first_fee()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
 		push_error("STORY_SCHEDULE_CHECK_FAIL " + str(errors))
 	get_tree().quit(0 if errors.is_empty() else 1)
+
+
+func _fee_start() -> void:
+	GameState.turn = 57
+	GameState.money = 0
+	GameState.cast = {}
+	GameState.housing = "gosiwon"
+	GameState.story_facts = {}
+	GameState.event_log = [{"event_id":"arc_sangchul_01_meet", "turn":15, "choice_index":0}]
+	GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL}, "arc_sangchul_met_seen":true,
+		"arc_intro_hyunsu_seen":true, "ep4_lunch":true}
+
+
+func _check_first_fee() -> void:
+	const SLOT := "spring_meetings"
+	const FIRST := "arc_y2_fee_invoice"
+	_fee_start()
+	for week in [56, 57, 58, 59]:
+		if (SCHEDULE.pick(SLOT, week, GameState.flags) == FIRST) != (week in [57, 58]):
+			errors.append("Office visit window W%d" % week)
+	for key in ["sangchul_cut_ties", "father_passed", "y2_fee_invoice_seen"]:
+		GameState.flags[key] = true
+		_expect(SCHEDULE.pick(SLOT, 57, GameState.flags), "", "office visit after " + key)
+		GameState.flags.erase(key)
+	GameState.event_log[0].turn = 49
+	_expect(SCHEDULE.pick(SLOT, 57, GameState.flags), "", "broker met too late")
+	GameState.event_log = [{"event_id":"arc_sangchul_02_coffee", "turn":40, "choice_index":1}]
+	_expect(SCHEDULE.pick(SLOT, 57, GameState.flags), FIRST, "old coffee receipt")
+	var dinner: Dictionary = DataRegistry.find_event("arc_y2_fee_dinner")
+	GameState.flags.erase("ep4_lunch")
+	GameState.housing = "oneroom"
+	for i in range(3):
+		if GameState.choice_available(dinner, dinner.choices[i]) != (i == 2):
+			errors.append("Dinner partner without a shared lunch or a room next door")
+	var call: Dictionary = DataRegistry.find_event("arc_y2_fee_call")
+	for amount in [499999, 500000]:
+		GameState.money = amount
+		if GameState.choice_available(call, call.choices[0]) != (amount == 500000) \
+				or not GameState.choice_available(call, call.choices[1]):
+			errors.append("Transfer boundary %d" % amount)
+	# Last test, inside the isolated profile. Exercise every authored path,
+	# including replaying the result and attempting an out-of-order payment.
+	var language := LocaleManager.language
+	for locale in LocaleManager.SHIPPING_LANGUAGES:
+		LocaleManager.set_language(locale)
+		for mask in range(16):
+			for guest in range(3):
+				_check_fee_path([mask & 1, (mask >> 1) & 1, guest, (mask >> 2) & 1, (mask >> 3) & 1])
+	LocaleManager.set_language(language)
+
+
+func _check_fee_path(picks: Array) -> void:
+	const STEPS := preload("res://systems/YearTwoChoices.gd").FEE_STEPS
+	const CASH := [[0,0], [1200000,2200000], [-147000,-147000,-98000], [-35000,-25000], [-500000,0]]
+	_fee_start()
+	var price: Dictionary = DataRegistry.find_event(STEPS[1])
+	if GameState.apply_choice(price, price.choices[1]):
+		errors.append("Fee paid without the invoice")
+	var balance := 0
+	for i in range(STEPS.size()):
+		var event: Dictionary = DataRegistry.find_event(STEPS[i])
+		var option: Dictionary = event.choices[picks[i]]
+		balance += int(CASH[i][picks[i]])
+		if option.get("follow_up_event", "") != (STEPS[i+1] if i+1 < STEPS.size() else "") \
+				or not GameState.apply_choice(event, option) or GameState.apply_choice(event, option) \
+				or GameState.money != balance or GameState.event_log.size() != i+2 \
+				or GameState.event_log[-1].get("choice_index") != picks[i]:
+			errors.append("Fee path %s %s %s cash=%s" % [LocaleManager.language, picks, STEPS[i], GameState.money])
+			return
 
 
 # The route selects Minjun's observation. A quote screen or a filled order
