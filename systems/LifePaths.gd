@@ -100,8 +100,10 @@ static func _active(road: String) -> bool:
 
 static func _offer(id: String, road: String, page: String, cost := 0, alt := 0) -> Dictionary:
 	var choices := [line(page+"A"),line(page+"B")]
-	if cost != 0 and road != "move": choices[0] += "  " + _money(-cost)
-	if alt != 0: choices[1] += "  " + _money(-alt)
+	var show_cost := cost != 0 and road != "move"
+	var separator := "\n" if show_cost and alt != 0 else "  "
+	if show_cost: choices[0] += separator + _money(-cost)
+	if alt != 0: choices[1] += separator + _money(-alt)
 	return {"id":id, "road":road, "page":page, "text":line(page),
 		"choices":choices,"costs":[cost,alt],"bg":PLACES.get(road,"current_housing"),
 		"direction":{"pace":"beat"}}
