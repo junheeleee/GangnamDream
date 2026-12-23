@@ -25,7 +25,7 @@
     "en": "You still get the %s for the job. Now decide who answers the calls that come at night. Take them yourself for 4 weeks and you earn 180,000 won more, at −1 health and −2 morale a week. Teach a coworker and next year’s work gets lighter.",
     "ja": "引き受けた仕事の手当%sはそのまま受け取れる。今度は、夜にかかってくる電話を誰が取るか決める。4週間自分で取れば18万ウォン増えて、毎週体力−1・メンタル−2。同僚に教えれば来年の仕事が軽くなる。",
     "zh-CN": "这份工作的津贴%s照拿。这次要决定夜里打来的电话由谁接。自己接4周，多得18万韩元，每周体力−1、心态−2。教给同事的话，明年的工作会轻松些。",
-    "zh-TW": "這份工作的津貼%s照拿。這次要決定夜裡打來的電話由誰接。自己接4周，多得18萬韓元，每週體力−1、心態−2。教給同事的話，明年的工作會輕鬆些。"
+    "zh-TW": "這份工作的津貼%s照拿。這次要決定夜裡打來的電話由誰接。自己接4週，多得18萬韓元，每週體力−1、心態−2。教給同事的話，明年的工作會輕鬆些。"
   },
   "mentor_call": {
     "ko": "앞으로 4주 동안 밤에 걸려 오는 전화를 누가 받을지 정해야 한다.",
@@ -172,7 +172,7 @@
     "en": "Whenever a day opened up on the calendar, I used to count how much more I could earn. Today I just left it empty.",
     "ja": "カレンダーに空きができると、あといくら稼げるかをまず数えていた。今日は空いたままにしておいた。",
     "zh-CN": "以前日历上一有空格，我就先算还能多挣多少。今天，我就让它空着。",
-    "zh-TW": "以前日曆上一有空格，我就先算還能多掙多少。今天，我就讓它空著。"
+    "zh-TW": "以前日曆上一有空格，我就先算還能多賺多少。今天，我就讓它空著。"
   },
   "balance_end": {
     "ko": "다음 달에 한 주를 통째로 비웠다. 그다음 주는 내가 나오기로 했다. 그래야 다른 사람도 휴가를 갈 수 있으니까.",
@@ -1040,7 +1040,7 @@
     "en": "The two stores agreed to set their wall clocks together over a video call. Each took theirs down, and it was the same company giveaway. We were laughing before we’d set a thing.",
     "ja": "ビデオ通話で、二つの店舗の壁時計を合わせることにした。両方が時計を外してくると、同じ会社の景品だった。合わせる前にみんなで大笑いした。",
     "zh-CN": "两家门店约好视频通话对一下挂钟。两边把钟取下来一看，是同一家公司送的赠品。还没对时间，大家先笑了半天。",
-    "zh-TW": "兩家門店約好視訊通話對一下掛鐘。兩邊把鍾取下來一看，是同一家公司送的贈品。還沒對時間，大家先笑了半天。"
+    "zh-TW": "兩家門店約好視訊通話對一下掛鐘。兩邊把鐘取下來一看，是同一家公司送的贈品。還沒對時間，大家先笑了半天。"
   },
   "job_15_after0": {
     "ko": "이제 상자마다 서울에 도착한 시각을 적는 칸이 있다. 내가 따로 서명해 줄 필요가 없어졌다.",
@@ -1124,7 +1124,7 @@
     "en": "The back-row seat where I sat for my former student’s first class still has my name on it.",
     "ja": "卒業生の最初の授業を聞いた一番後ろの席に、まだ僕の名札が貼ってある。",
     "zh-CN": "听毕业生第一堂课时坐的最后一排，还贴着我的名签。",
-    "zh-TW": "聽畢業生第一堂課時坐的最後一排，還貼著我的名籤。"
+    "zh-TW": "聽畢業生第一堂課時坐的最後一排，還貼著我的名簽。"
   },
   "job_06_trace0": {
     "ko": "신입은 결제가 안 되던 내 옛날 휴대폰을 버리지 않고 책상에 뒀다. 새로 만들 때마다 거기서도 눌러 본단다.",
