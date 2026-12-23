@@ -116501,7 +116501,7 @@
       },
       "events:callback_refused_first_line_year_end:/description": {
         "source_sha256": "cefd4789ce50dd559c0c25e755dd8d4e092c7f667c6c475c9a232d9bbebcb9db",
-        "target_sha256": "4c3854b8e0d749c5f3ba8ded20582e732c41b6b0c5f774dafa5c9f6998db2a0e"
+        "target_sha256": "f57fc562ca5bdc0cd6a0fab586effa10f91b7849b27a485888877b705b7587a7"
       },
       "events:callback_refused_first_line_year_end:/title": {
         "source_sha256": "b09f0280a57ddf9552b5c4ee1f0a27329f14bf9a8706c72837c70473dc996bf5",
@@ -245433,7 +245433,7 @@
       }
     }
   },
-  "accepted_sha256": "aefccc176e529e8b22e86330869f16287ef22bf5d1784b95d7bc33238eefd08a",
+  "accepted_sha256": "042783cc3596bcf7120902fe97ac77642b209df478ecc394e0f90bc0f31a8ffa",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
