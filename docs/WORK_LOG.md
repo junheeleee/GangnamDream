@@ -2,7 +2,7 @@
 
 ## 2026-12-24
 
-- [직업과 수첩](queue_archive/ORDER-731-TITLES.md) 816곳·5언어. 화면 435장.
+- [직업과 수첩](queue_archive/ORDER-731-TITLES.md) 842곳·회상 122곳. 화면 615장.
 - [본문 174편](queue_archive/ORDER-731-TITLES.md) 5언어·지연 36칸·회상 5건. 화면 270장.
 
 ## 2026-12-23
