@@ -2980,6 +2980,8 @@ func build_save_resume_context() -> Dictionary:
 			"next_serial": _dialogue_log_next_serial,
 		},
 	}
+	if _current.get("december_call", false):
+		resume_context["december_call"] = true
 	var exchange := _exchange_index(saved_paragraph_index)
 	if exchange >= 0 and not _showing_choices:
 		var span := _exchange_progress(_exchange_pages(source_paragraph_index, exchange))
@@ -4138,7 +4140,12 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 	if id == CONSEQUENCES.MORNING_EVENT and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		return CONSEQUENCES.morning(source)
 	if not JIYEON_SPEECH.owns(id):
-		return source
+		if _read_only_replay:
+			return source
+		# Do not replace a police interview already on screen in an older save.
+		if _pending_restore_context.get("event_id") == id and not _pending_restore_context.get("december_call", false):
+			return source
+		return YEAR_ONE_CONTINUITY.december_scene(source, result_page)
 	var reading := ""
 	if _read_only_replay:
 		for key in JIYEON_SPEECH.READINGS:

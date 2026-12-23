@@ -2838,6 +2838,8 @@ func apply_choice(event, authored_choice) -> bool:
 		"language": LocaleManager.language,
 		"result": format_event_text(str(choice.get("result_text", ""))),
 	}
+	if event.get("december_call", false):
+		event_entry["december_call"] = true
 	if room_offer:
 		event_entry["room_offer"] = true
 		if choice.get("housing_upgrade", false):

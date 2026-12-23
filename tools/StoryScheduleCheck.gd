@@ -43,6 +43,7 @@ func _ready() -> void:
 	_check_store()
 	_check_first_year_choices()
 	_check_first_line()
+	_check_december_call()
 	_check_race_return()
 	_check_hanbit_recruitment()
 	_check_spring_meetings()
@@ -1211,6 +1212,102 @@ func _check_first_line() -> void:
 	flags[FLOW.STATE_KEY].profile = ""
 	_expect(SCHEDULE.reserved(SLOT, 46, flags), "", "no reservation outside a full run")
 	_expect(SCHEDULE.pick(SLOT, 47, flags), "", "no callback outside a full run")
+
+
+# Old saves at the same choice index contain a different conversation.
+# Neither an account flag nor last run's gallery can supply this year's call.
+func _check_december_call() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var story: Control = preload("res://scenes/StoryMode.gd").new()
+	var language := LocaleManager.language
+	var previous: Array = [GameState.turn, GameState.flags, GameState.event_log]
+	for locale in LocaleManager.SHIPPING_LANGUAGES:
+		LocaleManager.set_language(locale)
+		for route in FILM.DECEMBER_CALLBACKS:
+			GameState.turn = 47
+			var reads := {"4": [{"event_id":"arc_temptation_01", "choice_index":0 if route == "refused" else 1}]}
+			if route != "refused":
+				reads["8"] = [{"event_id":"arc_temptation_fallout", "choice_index":0 if route == "returned" else 1}]
+			GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}}
+			GameState.event_log = []
+			var id: String = FILM.DECEMBER_CALLBACKS[route]
+			var raw: Dictionary = DataRegistry.find_event(id)
+			var old: Dictionary = raw.duplicate(true)
+			var call: Dictionary = story.call("_spoken_event", raw, false)
+			var label := "%s/%s" % [locale, route]
+			if not call.get("december_call", false) or not call.description.begins_with(FILM.line("dec_" + route)):
+				errors.append("Wrong January memory " + label)
+				continue
+			var greeting: String = story.call("_fmt", call.description)
+			if not LocaleManager.localize_player_name("김민준") in greeting or "{name}" in greeting:
+				errors.append("Missing formal greeting " + label)
+			if LocaleManager.format_story_player_name(call.description, "Robin") != call.description.replace("{name}", "Robin"):
+				errors.append("Custom greeting " + label)
+			if (FILM.line("dec_pen") in call.description) != (route != "refused") or call.choices[0].has("result_background"):
+				errors.append("Unwitnessed police visit " + label)
+			if route != "refused":
+				var places: Array = call.get("paragraph_backgrounds", [])
+				var counter := "police_evidence_reception"
+				if places != ["current_housing", "current_housing", counter, counter, counter, counter, "current_housing"] or not call.description.split("\n\n")[6] in FILM.line("dec_pen"):
+					errors.append("Wrong statement or home location " + label)
+			story.set("_read_only_replay", true)
+			if story.call("_spoken_event", raw, false) != old:
+				errors.append("Gallery borrowed a live call " + label)
+			story.set("_read_only_replay", false)
+			story.set("_pending_restore_context", {"event_id":id, "phase":"choices"})
+			if story.call("_spoken_event", raw, false) != old:
+				errors.append("Old decision replaced " + label)
+			story.set("_pending_restore_context", {})
+			GameState.flags.father_passed = true
+			if story.call("_spoken_event", raw, false).get("december_call", false):
+				errors.append("Call after death " + label)
+			GameState.flags.erase("father_passed")
+			var close: Dictionary = DataRegistry.find_event(FILM.FIRST_CLOSE)
+			for index in range(call.choices.size()):
+				GameState.turn = 47
+				GameState.event_log = [{"turn":47, "event_id":id, "choice_index":index}]
+				if story.call("_spoken_event", raw, true) != old:
+					errors.append("Old result replaced " + label)
+				GameState.turn = 48
+				if story.call("_spoken_event", close, false) != close:
+					errors.append("Old receipt invented a phone call " + label)
+				GameState.event_log[0].december_call = true
+				GameState.turn = 47
+				if story.call("_spoken_event", raw, true) != call:
+					errors.append("Call changed on restore " + label)
+				GameState.turn = 48
+				var night: Dictionary = story.call("_spoken_event", close, false)
+				var memory: String = [("dec_heard" if route=="refused" else "dec_hanger"), "dec_unsaid", "dec_laugh"][index]
+				if not FILM.line(memory) in night.description or not "{notebook_motive}" in night.description or not "{assets}" in night.description:
+					errors.append("Missing December memory " + label)
+				for i in range(3):
+					if not night.choices[i].result_text.ends_with(FILM.line("dec_midnight")) or night.choices[i].get("flags") != close.choices[i].get("flags"):
+						errors.append("Closing choice " + label)
+				if night.get("description_memory_if_known") != close.get("description_memory_if_known"):
+					errors.append("Lost a June receipt " + label)
+			if raw != old:
+				errors.append("Changed registry data " + id)
+			GameState.turn = 50
+			var reunion: Dictionary = DataRegistry.find_event(FILM.REUNION)
+			if story.call("_spoken_event", reunion, false) != reunion:
+				errors.append("Missed midnight call became a memory " + label)
+			GameState.event_log.append({"turn":48, "event_id":FILM.FIRST_CLOSE, "choice_index":1, "december_call":true})
+			var reply: Dictionary = story.call("_spoken_event", reunion, false)
+			for variant in ["description", "description_orthodox", "description_unorthodox"]:
+				if not str(reply.get(variant, "")).begins_with(FILM.line("dec_reunion")):
+					errors.append("Unidentified midnight caller " + label)
+				var given := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
+				if given in str(reply.get(variant, "")):
+					errors.append("Hardcoded player name " + label)
+			GameState.turn = 48
+			var late: Dictionary = story.call("_spoken_event", DataRegistry.find_event(FILM.CALL), false)
+			if late.get("description") != FILM.line("dec_hyunsu"):
+				errors.append("Hyunsu rewound the clock after midnight " + label)
+	story.free()
+	GameState.turn = previous[0]
+	GameState.flags = previous[1]
+	GameState.event_log = previous[2]
+	LocaleManager.set_language(language)
 
 
 func _check_race_return() -> void:

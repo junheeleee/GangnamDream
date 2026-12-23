@@ -626,5 +626,128 @@ static func options(root: String) -> Dictionary:
 				choices[DOOR] = "skip_all"
 	return choices
 
+# These callbacks also appear as ordinary cards. Only the reserved December
+# performances use the conversation; a bare flag is not a memory of a call.
+const DECEMBER_CALLBACKS := {
+	"refused": "callback_refused_first_line_year_end",
+	"returned": "callback_escaped_dirty_money_echo",
+	"handed_over": "callback_crossed_line_early_echo",
+}
+const FIRST_CLOSE := "arc_year1_close"
+
+
+static func _december_record(week: int, id: String) -> int:
+	for record in GameState.event_log:
+		if int(record.get("turn", 0)) == week and record.get("event_id") == id:
+			return int(record.get("choice_index", -1)) if record.get("december_call", false) else -1
+	return -1
+
+
+static func _december_conversation(event: Dictionary, route: String) -> void:
+	var blocked := route == "refused"
+	var scenes: Array[String] = [line("dec_" + route)]
+	if not blocked:
+		scenes.append(line("dec_pen"))
+		# Call at home, statement and pen in the station, then home again.
+		# Indices follow authored paragraphs, independent of display wrapping.
+		var station := "police_evidence_reception"
+		event.paragraph_backgrounds = ["current_housing", "current_housing",
+			station, station, station, station, "current_housing"]
+	scenes.append(line("dec_voice"))
+	event.title = line("dec_title")
+	event.description = "\n\n".join(scenes)
+	# The old refusal's first result took place at a police station.
+	var choices: Array = event.choices
+	choices[0].erase("result_background")
+	choices[0].text = line("dec_tell_refused" if blocked else "dec_tell")
+	choices[0].result_text = line("dec_say_" + route)
+	choices[1].text = line("dec_quiet")
+	choices[1].result_text = line("dec_short")
+	if blocked:
+		choices[2].text = line("dec_ask")
+		choices[2].result_text = line("dec_ask_back")
+	else:
+		choices[0].result_text += "\n\n" + line("dec_last_bus")
+		for index in [0, 1]:
+			choices[index].result_text += "\n\n" + line("dec_%s_%d" % [route, index])
+
+
+static func _december_notebook(event: Dictionary, route: String, told: int) -> void:
+	var entry := "dec_page_" + route
+	if route == "handed_over" and told == 0:
+		entry = "dec_written"
+	var memory := "dec_heard" if route == "refused" else "dec_hanger"
+	if told != 0:
+		memory = "dec_unsaid" if told == 1 else "dec_laugh"
+	event.description = "\n\n".join([line("dec_desk"), line(entry), line(memory), line("dec_clock")])
+	var labels := ["dec_keep", "dec_revise", "dec_shut"]
+	var answers := ["dec_kept", "dec_revised", "dec_closed"]
+	for index in range(3):
+		event.choices[index].text = line(labels[index])
+		event.choices[index].result_text = line(answers[index]) + "\n\n" + line("dec_midnight")
+
+
+# Event IDs, decisions, effects and the year-scene queue stay in their original
+# slots. The marker in the applied entry distinguishes old saves that chose
+# the same index in the police interview from a conversation with Dad.
+static func december_scene(source: Dictionary, result: bool) -> Dictionary:
+	var id := str(source.get("id", ""))
+	var week := int(GameState.turn)
+	if week < 47 or (week > 48 and id != REUNION):
+		return source
+	if id not in [FIRST_CLOSE, CALL, REUNION] and id not in DECEMBER_CALLBACKS.values():
+		return source
+	if not FLOW.is_full_run() or (result and _december_record(week, id) < 0):
+		return source
+	if id in [CALL, REUNION]:
+		if (id == CALL and week != 48) or (id == REUNION and week < 49):
+			return source
+		if _december_record(48, FIRST_CLOSE) < 0:
+			return source
+		var later := source.duplicate(true)
+		if id == CALL:
+			later.description = line("dec_hyunsu")
+			for index in range(3):
+				later.choices[index].result_text = line("dec_hyunsu_%d" % index)
+		else:
+			# Keep each route's original cut to the street bar.
+			for field in ["description", "description_orthodox", "description_unorthodox"]:
+				var blocks := str(later.get(field, "")).split("\n\n")
+				if blocks.size() != 4:
+					return source
+				blocks[0] = line("dec_reunion")
+				if field == "description":
+					blocks[1] = line("dec_picture")
+				elif field == "description_orthodox":
+					blocks[1] = line("dec_meet")
+				# The inherited water-glass passage still names the default
+				# protagonist. Bind the template before formatting user input.
+				var given := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
+				blocks[2] = blocks[2].replace(given, "{name}")
+				later[field] = "\n\n".join(blocks)
+		later.december_call = true
+		return later
+	if week > 48 or GameState.flags.get("father_passed", false) \
+			or GameState.flags.get("arc_father_passing_seen", false) or GameState.get_cast_stage("father") == "passed":
+		return source
+	var route := FLOW.year_one_first_line_outcome()
+	if not DECEMBER_CALLBACKS.has(route):
+		return source
+	var callback: String = DECEMBER_CALLBACKS[route]
+	var event := source.duplicate(true)
+	if week == 47 and id == callback:
+		_december_conversation(event, route)
+	elif week == 48 and id == FIRST_CLOSE:
+		var told := _december_record(47, callback)
+		if told not in [0, 1] and not (route == "refused" and told == 2):
+			return source
+		_december_notebook(event, route, told)
+	else:
+		return source
+	event.erase("description_if_known")
+	event.december_call = true
+	return event
+
+
 static func closing_call() -> bool:
 	return GameState.housing != "gosiwon" and read("arc_y1_hyunsu_relationship_reentry") and not read(CALL)
