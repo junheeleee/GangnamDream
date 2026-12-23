@@ -40,15 +40,15 @@
   {
     "id": "amb_headhunter_00",
     "title": "LinkedIn Message",
-    "description": "A message arrived on LinkedIn.\n\"I came across your profile and believe you'd be an excellent fit for a current opening.\"\n\nBenefits look good. Salary 15% above current.\nPresent job is familiar — that one is unknown.",
+    "description": "A message arrived on LinkedIn.\n\"I came across your profile and believe you'd be an excellent fit for a current opening.\"\n\nThe benefits were good, and the salary was 15 percent higher than what he made now.\nHe was comfortable in his current job, and he did not know what kind of place the other one was.",
     "choices": [
       {
         "text": "Set up a meeting. At least hear them out.",
-        "result_text": "{name} met the HR contact at a café.\nActually not bad terms. Whether to move — still unclear.\nBut {name} learned something: what the market thinks this experience is worth."
+        "result_text": "He met the recruiter at a café.\nThe terms were as good as he had been told. He had not decided yet whether to move.\nStill, it felt good to know there was a company that wanted him."
       },
       {
         "text": "Politely decline. Current role is the right fit.",
-        "result_text": "\"Appreciate the outreach, but I'm staying put for now.\"\nFocused on the present role."
+        "result_text": "He wrote back, \"It's a good offer, but I don't think I can right now.\"\nHe decided to stay with what he was doing a while longer."
       }
     ]
   },
@@ -93,15 +93,15 @@
   {
     "id": "amb_freelance_first",
     "title": "First Commission",
-    "description": "Someone saw the work posted on social media and reached out.\n\"Could you do something similar for me? Budget is around 300,000 won.\"\n\nFirst time. No contract framework, no clear process.\nBut every first job is somebody's first job.",
+    "description": "Someone saw the work posted on social media and reached out.\n\"Could you do something similar for me? Budget is around 300,000 won.\"\n\nIt was the first time anyone had offered to pay him for something he made. He did not even know how to write a contract.\nBut everyone had to start somewhere.",
     "choices": [
       {
         "text": "Take it. Learn while doing.",
-        "result_text": "A week of work. Three rounds of revisions.\nWhen 300,000 won landed — the most satisfying money earned so far."
+        "result_text": "It was a hard week. He had to redo it three times.\n300,000 won came in. Of all the money he had ever made, this was what he was proudest of."
       },
       {
         "text": "Wait until more prepared.",
-        "result_text": "\"I'll reach out when I'm more ready.\"\nThe client moved on.\nThe definition of 'ready' — {name} still isn't sure."
+        "result_text": "He wrote back, \"I'll contact you when I'm a little more ready.\"\nHe never heard from that person again.\n{name} did not know himself when he would be ready."
       }
     ]
   },

@@ -14,18 +14,18 @@ SCENE = "tools/InvestmentLossHoldResultCheck.tscn"
 EVENT = "arc_invest_first_loss"
 LOCALES = ("ko", "en", "ja", "zh-CN", "zh-TW")
 UNCERTAIN = {
-    "ko": "앱을 닫았다는 사실만으로 이번 판단이 옳았다고 말할 수는 없었다.",
-    "en": "Closing the app was not enough to call his decision sound.",
-    "ja": "アプリを閉じたというだけで、今回の判断が正しかったとは言えなかった。",
-    "zh-CN": "仅仅关掉应用，并不能说明这次判断就是对的。",
-    "zh-TW": "光是關掉App，並不能說這次的判斷就是對的。",
+    "ko": "안 팔기로 한 게 잘한 일인지 알 수 없었다",
+    "en": "could not tell if he had been right not to sell",
+    "ja": "売らないと決めたのがよかったのか、わからなかった",
+    "zh-CN": "没有卖，到底对不对，他不知道",
+    "zh-TW": "沒有賣，到底對不對，他不知道",
 }
 HOLDING = {
-    "ko": "계속 팔지 않기로 선택하는 일이었다.",
-    "en": "choosing not to sell over and over.",
-    "ja": "売らないと選び続けることだった。",
-    "zh-CN": "一直在选择不卖。",
-    "zh-TW": "不斷選擇不賣。",
+    "ko": "팔까 말까를 하루에도 몇 번씩 다시 정해야 했다",
+    "en": "decide all over again, several times a day, whether to sell",
+    "ja": "売るか売らないかを一日に何度も決め直さなければならなかった",
+    "zh-CN": "一天里要好几次重新决定，卖还是不卖",
+    "zh-TW": "一天裡要好幾次重新決定，賣還是不賣",
 }
 
 

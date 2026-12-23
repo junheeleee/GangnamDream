@@ -1787,9 +1787,9 @@ def validate_opening_motivation_contract(
         or legacy_send_transition.get("from_location") != "goshiwon_room"
         or legacy_send_transition.get("to_location") != "office_interview_day"
         or legacy_send_transition.get("arrival_cue_ko")
-            != "마포구. 3층. 엘리베이터 없음."
+            != "마포구에 있는 건물 3층이었고 엘리베이터는 없었다"
         or legacy_send_transition.get("arrival_cue_en")
-            != "Mapo-gu. Third floor. No elevator."
+            != "third floor of a building in Mapo-gu"
         or legacy_send_transition.get("queue_only") is not True
         or legacy_send_transition.get("legacy_only") is not True
     ):

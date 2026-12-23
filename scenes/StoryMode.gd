@@ -6562,6 +6562,11 @@ func _full_story_meeting_description(event_id: String, description: String) -> S
 		for phrase: Array in phrases.get(LocaleManager.language, []):
 			description = description.replace(phrase[0], phrase[1])
 		return description
+	# Keep both openings for a saved April introduction shown in another month.
+	if LocaleManager.language == "en" and description.begins_with("April, an "):
+		return "An " + description.trim_prefix("April, an ")
+	if LocaleManager.language == "zh-CN" and description.begins_with("4月，"):
+		return description.trim_prefix("4月，")
 	var prefixes := {
 		"ko": ["4월, ", ""],
 		"en": ["In April, just", "Just"],

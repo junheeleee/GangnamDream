@@ -9704,6 +9704,101 @@ def quantity_context(key: str, source: str, *, templates=_QUANTITY_CONTEXTS) -> 
     return original if re.fullmatch(pattern, source) else source
 
 
+# A number can mark a horse, a telephone ring, a classifier or part of a verb.
+# Pair only the corresponding spans in these scenes. All other numbers and
+# currency labels, and the unmodified text for script/markup checks, still apply.
+_STORY_QUANTITIES = {
+    "arc_ch1_startup_first_idea": ("15번까지", "编号写到15", "編號寫到15"),
+    "arc_ch1_theme_invest_deep": ("세 편", "三个", "三個"),
+    "arc_ch1_theme_network_first": ("둘뿐이었다", "两个人", "兩個人"),
+    "arc_father_02_signal": ("2시간 반", "2个半小时", "2個半小時"),
+    "arc_first_job_week_convenience": ("한 번 열었다", "看了一眼"),
+    "arc_first_job_week_delivery": ("몇천 원", "几千韩元", "幾千韓元"),
+    "arc_late_game_push": ("한 번 더 긋", "一道红线", "一道紅線"),
+    "arc_money_check_low": ("몇천 원", "几千韩元", "幾千韓元"),
+    "arc_money_check_mid": ("0.0몇 퍼센트", "零点零几个百分点", "零點零幾個百分點"),
+    "arc_spec_career": ("둘 다", "两样", "兩樣"),
+    "arc_y2_worn_face": ("한 번 돌아봤", "看了一眼"),
+    "arc_y3_father_avoidance_document": ("둘 다", "两样", "兩樣"),
+    "arc_y3_ledger_grind": ("세 번", "三声", "三聲"),
+    "callback_daeun_year3_stable_echo": ("하루", "一天"),
+    "callback_gangnam_reason_father_echo": ("한번 해 봤다", "一句"),
+    "callback_jiyeon_real_talk_echo": ("각자 어떻게", "两个人", "兩個人"),
+    "callback_reached_out_35_echo": ("한번 보자", "见一面", "見一面"),
+    "gamble_high_room_invite": ("셋이었고", "三张桌子", "三張桌子"),
+    "gamble_y5_empty_hands": ("서른 장 넘게", "30多张", "30多張"),
+    "ng_recovery_echo": ("내일 칠 자리", "明天要画", "明天要畫"),
+    "race_early_lesson": ("여섯 가지", "六种", "六種"),
+    "hyunsu_year4_echo": ("한 번 더 열었다", "看了一眼"),
+}
+
+
+def _cafe_single_call(key: str, source: str) -> bool:
+    # The earlier version of this scene has its own phone/brand checks.
+    return (key == "events:cafe_cb_stole_00:/description"
+            and source.count("010-XXXX") == 1
+            and any("김 부장" in line and "010-XXXX" in line for line in source.splitlines())
+            and "전화 한 통이면 알 수 있었다" in source)
+
+
+def _story_quantities(lang: str, key: str, source: str, target: str):
+    if not key.startswith("events:") or key.count(":") < 2:
+        return None
+    event = key.split(":", 2)[1]
+    tw = lang == "zh-TW"
+    pairs = []
+    if event in _STORY_QUANTITIES:
+        pairs.append(_STORY_QUANTITIES[event])
+    if _cafe_single_call(key, source):
+        pairs.append(("전화 한 통", "一个电话", "一個電話"))
+    if event in ("arc_jiyeon_truth_moment", "arc_jiyeon_truth_warned"):
+        pairs.append(("세 가지", "三个原因", "三個原因"))
+    if event in ("race_number_three", "race_number_three_result", "race_early_lesson"):
+        # The same runner may be mentioned more than once. Keep order and count.
+        ids = re.findall(r"(?<![\d+−-])([378])번(?!째)", source)
+        if ids and ids == re.findall(r"(?<![\d+−-])([378])[号號]", target):
+            for runner in sorted(set(ids)):
+                pairs.append((runner + "번", runner + ("號" if tw else "号")))
+        if "第三。" in target:
+            pairs.append(("3등으로", "第三。"))
+    if event in ("casino_comp_offer", "hyunsu_reunion_later", "sangchul_tip_warning"):
+        # “免费”, “恭喜” and “相哲” are described as two written characters.
+        pairs.append(({"casino_comp_offer": "‘무료’", "hyunsu_reunion_later": "‘축하한다’",
+                       "sangchul_tip_warning": "‘상철’"}[event], "两个字", "兩個字"))
+    if event == "casino_comp_offer":
+        pairs.append(("1박", "一晚"))
+    if event == "arc_sangchul_known_reflex":
+        # The quoted offer is not an agreement to meet or an accomplished visit.
+        pairs.extend([("“한번 보자”", "“见一面吧”", "「見一面吧」"),
+                      ("후배를 한번 만나 봐", "请他见一面", "請他見一面")])
+    if event == "arc_ch1_theme_network_first":
+        pairs.extend([("한 사람이", "一个人", "一個人"), ("한 사람씩", "每个人", "每個人")])
+    if event == "arc_first_job_week_delivery":
+        pairs.append(("30억", "30亿韩元", "30億韓元"))
+    if event == "gamble_high_room_invite":
+        pairs.append(("‘만 원’", "“万韩元”", "「萬韓元」"))
+    if tw:
+        if event == "arc_goshiwon_goodbye":
+            pairs.append(("하루에", "一天"))
+        if event == "arc_money_check_low":
+            pairs.append(("세 개", "三則"))
+        if event == "arc_spec_tech_result":
+            pairs.extend([("한 줄 남겼다", "留了一句話"), ("그 한 줄", "那句話")])
+    before = source, target
+    for pair in pairs:
+        left, right = pair[0], pair[-1 if tw else 1]
+        # Only consume matching quantities. Do not swallow a second amount, a
+        # numeric prefix (12 vs 2), or a changed sign next to the matched span.
+        if left not in source or right not in target:
+            continue
+        boundary = r"(?<![\d+−-])"
+        ko, count = re.subn(boundary + re.escape(left), " ", source)
+        zh, translated = re.subn(boundary + re.escape(right), " ", target)
+        if count and count == translated:
+            source, target = ko, zh
+    return (source, target) if before != (source, target) else None
+
+
 def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     """Validate one Korean-source Chinese target without generating content."""
     if lang not in LANGUAGES:
@@ -9794,6 +9889,9 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
         from daeun_ep4.quantities import chinese
         money_pair = chinese(lang, key, numeric_context, target)
         notice_numbers = (*money_pair, [])
+    if notice_numbers is None and (pair := _story_quantities(lang, key, numeric_context, target)):
+        money_pair = pair
+        notice_numbers = (*pair, [])
     if notice_numbers is None:
         errors.extend(_numeric_errors(numeric_context, target))
     else:
@@ -9809,7 +9907,16 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     errors.extend(_money_errors(lang, *money_pair))
     if not errors and key in _REVIEWED_SLOTS and numeric_context != _QUANTITY_CONTEXTS[key]:
         errors.append("source quantity changed or missing in reviewed scene")
-    errors.extend(_untranslated_english_errors(source, target, catalog=catalog_context))
+    english_target = target
+    if _cafe_single_call(key, source):
+        contact = "金部長" if lang == "zh-TW" else "金部长"
+        if target.count("010-XXXX") != 1 or not any(
+                contact in line and re.search(r"(?<![A-Za-z0-9])010-XXXX(?![A-Za-z0-9])", line)
+                for line in target.splitlines()):
+            errors.append("cafe masked phone number missing, repeated or misplaced")
+        else:
+            english_target = target.replace("010-XXXX", "010", 1)
+    errors.extend(_untranslated_english_errors(source, english_target, catalog=catalog_context))
     return list(dict.fromkeys(errors))
 
 

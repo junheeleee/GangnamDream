@@ -77,7 +77,7 @@
   {
     "id": "callback_called_hyunsu_scam_echo",
     "title": "Calling Hyunsu After the Scam",
-    "description": "The day after being scammed by Jaehyuk, trying not to collapse, {name} called Hyunsu.\n\nToday Hyunsu brought up that day.\n\n'Hyung, you called me then. I remember your voice shaking. But you got back up the next day.'",
+    "description": "The day after Choi Jaehyuk scammed him, {name} had called Hyunsu.\n\nToday Hyunsu brought up that day.\n\n\"Hyung, you called me back then, remember? I remember your voice shaking. But you got back on your feet in no time.\"",
     "choices": [
       {
         "text": "\"I held on because you picked up.\"",
@@ -85,7 +85,7 @@
       },
       {
         "text": "\"Alone, I couldn't have gotten up.\"",
-        "result_text": "Even one person he could show weakness to."
+        "result_text": "\"I'm glad I at least picked up.\" Hyunsu laughed. It meant a lot that there was even one person he could tell when things were hard."
       }
     ]
   },
@@ -107,7 +107,7 @@
   {
     "id": "callback_called_about_medication_echo",
     "title": "Calling Dad Directly",
-    "description": "When {name} heard about Dad's medication, he called Dad directly instead of going through Mom.\n\nToday Dad brought up that call.\n\n'Son. You called me directly that time, not your mother. That was — reassuring.'",
+    "description": "Once, when he heard that his father was on medicine, {name} had called him directly instead of going through his mother.\n\nToday Dad brought up that call.\n\n'Son. You called me directly that time, not your mother. That was — reassuring.'",
     "choices": [
       {
         "text": "\"It's about you, Dad. Of course I'd ask you directly.\"",
@@ -115,7 +115,7 @@
       },
       {
         "text": "\"I'll always ask you directly from now on.\"",
-        "result_text": "'You do that. I'm still fine.'\n\nA faint pride colored Dad's voice."
+        "result_text": "\"You do that. I'm still going strong.\"\n\nThere was strength in his father's voice."
       }
     ]
   },
@@ -167,11 +167,11 @@
   {
     "id": "callback_avoided_comparison_echo",
     "title": "Pretending Not to See",
-    "description": "When {name} ran into a successful classmate at a restaurant, they pretended not to see and found a corner seat.\n\nThat avoidance comes back sometimes.\n\nToday, news that someone was doing well popped up in the group chat.",
+    "description": "Once, when he saw an old classmate who was doing well in a restaurant, {name} had pretended not to see him and gone to a table in the corner.\n\nHe still thought of it now and then.\n\nToday there was news in the group chat that someone was doing well.",
     "choices": [
       {
         "text": "I don't avoid anymore — I stand tall in my place",
-        "result_text": "Back then, hid for fear of comparison. Now, having a path, they stand tall.\n\n{name} knows another's success isn't their failure.\nThe self who sought corners can now sit in the middle."
+        "result_text": "Back then he had hidden because he was afraid of being compared. Now he had no reason to.\n\n{name} wrote 'Congratulations' in the group chat.\nThis time he read everyone else's replies to the end too."
       },
       {
         "text": "Avoiding then — was also a way of protecting myself",
@@ -182,7 +182,7 @@
   {
     "id": "callback_honest_comparison_echo",
     "title": "Speaking Honestly",
-    "description": "When {name} ran into a successful classmate, they didn't avoid it — they walked over and spoke honestly.\n\nThat candor comes back sometimes.\n\nToday that classmate reached out. 'What you said back then stuck with me.'",
+    "description": "Once, when he ran into an old classmate who was doing well, {name} had not avoided him. He had gone up to him and told him honestly how things were.\n\nSometimes he wondered if he should have kept quiet.\n\nToday a message came from that classmate. \"What you told me that time made me think a lot.\"",
     "choices": [
       {
         "text": "\"Honesty's easier. You doing well too?\"",

@@ -21,15 +21,15 @@
   {
     "id": "work_burnout_monday",
     "title": "Monday Felt Different",
-    "description": "Monday, and his shift was getting close. Before, it was just tedious. Now it's different.\n\nHis body feels heavy. Nothing comes to mind. He knows what he has to do when he gets there — but he doesn't want to. Not mildly doesn't want to. Really doesn't.\n\nIs this burnout?",
+    "description": "It was almost time to go to work on Monday. It used to be just a bother. Now it was different.\n\nHis body was heavy, and his mind was blank. He knew what he had to do at work, but he truly did not want to do it.\n\nHe wondered if this was what burnout was.",
     "choices": [
       {
         "text": "It's a burnout signal. Need to adjust.",
-        "result_text": "A 30-minute walk before work. No to extra shifts. Small adjustments.\n\nNothing changed right away. Still, a few mornings later he woke before the alarm."
+        "result_text": "He walked for 30 minutes before work every day and turned down extra shifts.\n\nNothing changed right away. But one morning a few days later he woke up before the alarm."
       },
       {
         "text": "Push through. Can't afford to stop now.",
-        "result_text": "He gritted his teeth. Just until the end of this month.\n\nTurning the desk calendar, he saw the thought had now stretched across several months."
+        "result_text": "He decided to hold out just until the end of this month.\n\nTurning the page of his desk calendar, he realized he had been saying that for months."
       }
     ]
   },

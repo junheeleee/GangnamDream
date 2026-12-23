@@ -2,11 +2,11 @@
   {
     "id": "callback_goal_grounded_echo",
     "title": "Walked to the Han River Again",
-    "description": "On the night the weight of 3 billion won pressed down, {name} closed the plan and the phone and walked all the way to the Han River for air.\n\nToday, head full again, their feet found the same path on their own.\n\nThe river flowed on, indifferent as ever.",
+    "description": "One night, when the number 3 billion weighed on him so much that he could not sleep, {name} had left his plan and his phone behind and walked all the way to the Han River.\n\nToday his head was full again, and he set out on the same road.\n\nThe river was flowing the way it had then.",
     "choices": [
       {
         "text": "Like that day — walking sorts it out",
-        "result_text": "Stepping away from the numbers and moving the body.\n\nThat became {name}'s way of clearing the head.\nThe walk back always felt a little lighter. Today too."
+        "result_text": "As he walked, he thought about money a little less.\n\nWhenever his head was full, {name} walked like this.\nOn the way back he always felt a little lighter. It was the same today."
       },
       {
         "text": "Watch the river, steady the heart again",
@@ -122,7 +122,7 @@
   {
     "id": "callback_reached_out_35_echo",
     "title": "Reaching Out First",
-    "description": "That Saturday in the café, he called someone he hadn’t spoken to in a while. Three rings before they picked up. They said they should get together sometime. Neither suggested a date.\n\nToday there’s an empty chair across from {name} again. He picks up his phone and opens his messages.",
+    "description": "One Saturday, at a café, he had called someone he had not been in touch with for a long time. They had said they should meet sometime, but they never set a date.\n\nToday, too, {name} was sitting alone in a café. He picked up his phone and opened his messages.",
     "choices": [
       {
         "text": "Ask how they’re doing",
@@ -137,7 +137,7 @@
   {
     "id": "callback_walked_alone_35_echo",
     "title": "Walking Alone",
-    "description": "That Saturday, he walked for four hours after leaving the café before the Han River came into view. Even sitting on the bench, he could feel the soles of his feet burning.\n\nToday {name} is back by the river. A bicycle bell rings behind him. He steps to the edge of the path.",
+    "description": "One Saturday he had left a café and walked four hours to the Han River. When he sat down on a bench, the soles of his feet were burning.\n\nToday {name} was at the river again. A bicycle bell rang behind him, and he stepped to the side of the path.",
     "choices": [
       {
         "text": "Walk a little farther along the river",
@@ -197,11 +197,11 @@
   {
     "id": "callback_cut_sns_echo",
     "title": "Cutting SNS Off",
-    "description": "The day his old high school friend’s wedding invitation came, someone posted apartment photos in the group chat. After scrolling through them, {name} deleted the app. He remembers his finger reaching for the spot where the icon used to be.\n\nTonight he hears some good news about someone he knows. Wondering what pictures they might have posted, he reaches for his phone.",
+    "description": "The day a wedding invitation came from an old high school classmate, there had been photos of an apartment in the group chat too. {name} was flipping through them when he deleted the app. For several days after that his hand still went to where the icon had been.\n\nTonight he hears some good news about someone he knows. Wondering what pictures they might have posted, he reaches for his phone.",
     "choices": [
       {
         "text": "Finish the line I was writing",
-        "result_text": "{name} picks up the pen beside his phone. He puts a period at the end of the sentence he’d left unfinished and starts a new line."
+        "result_text": "{name} picked up a pen instead of his phone. He finished the sentence he had left half written and went on to the next line."
       },
       {
         "text": "Let myself wonder and go to bed",

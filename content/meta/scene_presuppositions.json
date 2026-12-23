@@ -89,7 +89,7 @@
     },
     {
      "kind": "housing",
-     "quote": "고시원. 새벽 세 시.",
+     "quote": "고시원, 새벽 세 시.",
      "require": [
       {
        "path": "housing",
@@ -100,7 +100,7 @@
     },
     {
      "kind": "alive",
-     "quote": "폰이 울렸다. 아버지",
+     "quote": "전화가 울렸다. 아버지였다",
      "require": [
       {
        "path": "flags",
@@ -182,7 +182,7 @@
    "checks": [
     {
      "kind": "housing",
-     "quote": "새벽 2시. 고시원 방.",
+     "quote": "새벽 2시, 고시원 방.",
      "require": [
       {
        "path": "housing",
@@ -193,7 +193,7 @@
     },
     {
      "kind": "time",
-     "quote": "이 방에서 일곱 번째 달이었다",
+     "quote": "이 방에서 지낸 지 일곱 달째였다",
      "require": [
       {
        "path": "week",
@@ -205,7 +205,7 @@
     },
     {
      "kind": "choice_ref",
-     "quote": "넘겨준 통장에는 이제 누구의 돈이",
+     "quote": "그 통장으로 지금 누구 돈이",
      "require": [
       {
        "path": "chose",
@@ -216,7 +216,7 @@
     },
     {
      "kind": "choice_ref",
-     "quote": "번호를 막던 날",
+     "quote": "그 번호는 아직 차단해 둔 채였다",
      "require": [
       {
        "path": "chose",
@@ -292,7 +292,7 @@
    "checks": [
     {
      "kind": "happened",
-     "quote": "처음 들어가 본 강남의 어느 카페",
+     "quote": "강남 카페에 처음 가 봤고",
      "require": [
       {
        "path": "seen",
@@ -303,7 +303,7 @@
     },
     {
      "kind": "happened",
-     "quote": "현수의 라면",
+     "quote": "현수와 라면을 먹었다",
      "require": [
       {
        "path": "seen",
@@ -372,7 +372,7 @@
    "checks": [
     {
      "kind": "housing",
-     "quote": "고시원 침대에 누운",
+     "quote": "고시원 침대에 누워",
      "require": [
       {
        "path": "housing",
@@ -431,7 +431,7 @@
    "checks": [
     {
      "kind": "alive",
-     "quote": "전화가 왔다. 아버지.",
+     "quote": "아버지한테서 전화가 왔다.",
      "require": [
       {
        "path": "flags",
@@ -471,7 +471,7 @@
     },
     {
      "kind": "housing",
-     "quote": "고시원을 벗어날 수 있을지 보려고",
+     "quote": "고시원에서 나갈 수 있을까 싶어",
      "require": [
       {
        "path": "housing",
@@ -551,7 +551,7 @@
     },
     {
      "kind": "knows",
-     "quote": "다은 씨가 삼각김밥 두 개에",
+     "quote": "다은 씨가 삼각김밥 하나 사면",
      "require": [
       {
        "path": "seen",
@@ -562,7 +562,7 @@
     },
     {
      "kind": "choice_ref",
-     "quote": "첫 통화에서 겨우 되물었던",
+     "quote": "지난번 전화에서는 “아버지도요?”라고",
      "require": [
       {
        "path": "chose",
@@ -573,7 +573,7 @@
     },
     {
      "kind": "choice_ref",
-     "quote": "잘될 것 같다고 말해 둔 뒤라",
+     "quote": "지난번에 잘 될 것 같다고 말해 버렸다",
      "require": [
       {
        "path": "chose",
@@ -584,7 +584,7 @@
     },
     {
      "kind": "choice_ref",
-     "quote": "지난 통화는 23초였다",
+     "quote": "지난번에는 23초 만에 끊었다",
      "require": [
       {
        "path": "chose",
@@ -600,7 +600,7 @@
    "checks": [
     {
      "kind": "happened",
-     "quote": "2월 회의실의 재고표",
+     "quote": "2월에 본 면접을",
      "require": [
       {
        "path": "seen",
@@ -656,7 +656,7 @@
     },
     {
      "kind": "housing",
-     "quote": "고시원 주인 아주머니",
+     "quote": "고시원 원장 아주머니",
      "require": [
       {
        "path": "housing",
@@ -861,7 +861,7 @@
    "checks": [
     {
      "kind": "happened",
-     "quote": "그날 카페에서 훔쳐본 번호 하나가",
+     "quote": "그날 카페에서 훔쳐본 번호가",
      "require": [
       {
        "path": "seen",
@@ -932,7 +932,7 @@
     },
     {
      "kind": "choice_ref",
-     "quote": "비 오던 날 손에 쥐었던 팔만 원",
+     "quote": "비 오던 날에는 팔만 원을",
      "require": [
       {
        "path": "chose",
@@ -1150,7 +1150,7 @@
    "checks": [
     {
      "kind": "housing",
-     "quote": "고시원 복도를 마지막으로 걸었다",
+     "quote": "고시원 복도를 걸었다",
      "require": [
       {
        "path": "housing",
@@ -1178,7 +1178,7 @@
    "checks": [
     {
      "kind": "met",
-     "quote": "현수의 인강 소리도 없었다",
+     "quote": "현수가 듣던 강의 소리도 없었다",
      "require": [
       {
        "path": "seen",
@@ -1200,7 +1200,7 @@
     },
     {
      "kind": "housing",
-     "quote": "오늘부터 이곳이 집이었다",
+     "quote": "오늘부터 여기가 집이었다",
      "require": [
       {
        "path": "housing",
@@ -1387,7 +1387,7 @@
    "checks": [
     {
      "kind": "housing",
-     "quote": "이 방에서 처음 낸 전기요금이었다",
+     "quote": "이 방에 와서 처음 낸 전기요금이었다",
      "require": [
       {
        "path": "housing",
@@ -1430,7 +1430,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "몇 달을 만들었다",
+     "quote": "몇 달 동안 만들었다",
      "require": [
       {
        "path": "chose",
@@ -1506,7 +1506,7 @@
    "checks": [
     {
      "kind": "happened",
-     "quote": "편의점의 그 신문 아저씨와 비슷한",
+     "quote": "편의점에서 본 신문 아저씨와 비슷한",
      "require": [
       {
        "path": "seen",
@@ -1523,7 +1523,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "누군가 이름을 불렀다. 3번, 3번",
+     "quote": "누군가 계속 3번을 외쳤다",
      "require": [
       {
        "path": "chose",
@@ -1539,7 +1539,7 @@
    "checks": [
     {
      "kind": "job",
-     "quote": "현재 생계처의 회의실에는",
+     "quote": "회의실 책상에는 {name}의 출근 기록",
      "require": [
       {
        "path": "job",
@@ -1737,7 +1737,7 @@
    "checks": [
     {
      "kind": "time",
-     "quote": "서울에 온 지도 반년이 가까웠다",
+     "quote": "서울에 온 지도 반년이 다 돼 갔다",
      "require": [
       {
        "path": "week",
@@ -1758,7 +1758,7 @@
    "checks": [
     {
      "kind": "happened",
-     "quote": "엿들을 대화도, 채울 이력서도 없이",
+     "quote": "이번에는 볼일도 없이 강남에 왔다",
      "require": [
       {
        "path": "seen",
@@ -1775,7 +1775,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "6개월 전에 만난 사람 A가",
+     "quote": "6개월 전에 만난 사람이",
      "require": [
       {
        "path": "chose",
@@ -1820,7 +1820,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "피드를 닫던 새벽에 적은 세 줄이",
+     "quote": "앱을 닫은 새벽에 적은 세 줄이",
      "require": [
       {
        "path": "chose",
@@ -1837,7 +1837,7 @@
    "checks": [
     {
      "kind": "job",
-     "quote": "같은 일터 사람이었다",
+     "quote": "같은 일터에서 제일 조용한 사람이었다",
      "require": [
       {
        "path": "job",
@@ -1857,7 +1857,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "첫 프리랜서 의뢰를 완료한 뒤",
+     "quote": "첫 의뢰를 끝낸 지 두 달이",
      "require": [
       {
        "path": "chose",
@@ -1980,7 +1980,7 @@
    "checks": [
     {
      "kind": "met",
-     "quote": "경마 아저씨가 오늘은 술이",
+     "quote": "경마 아저씨는 오늘 술이",
      "require": [
       {
        "path": "seen",
@@ -2081,7 +2081,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "개찰구 밖에서 먼저 가방을 받아 들었던",
+     "quote": "개찰구까지 나와 {name}의 가방부터",
      "require": [
       {
        "path": "chose",
@@ -2154,7 +2154,7 @@
    "checks": [
     {
      "kind": "happened",
-     "quote": "실패 소식을 들은 날 그 문 앞에서",
+     "quote": "시험에 떨어진 날 현수 방 문 앞에서",
      "require": [
       {
        "path": "seen",
@@ -2198,7 +2198,7 @@
    "checks": [
     {
      "kind": "met",
-     "quote": "고시원 공용 주방에서 라면이 익기를",
+     "quote": "고시원 주방에서 라면이 익기를",
      "require": [
       {
        "path": "seen",
@@ -2671,7 +2671,7 @@
    "checks": [
     {
      "kind": "knows",
-     "quote": "'팔았습니다'라고만 보냈다",
+     "quote": "‘팔았습니다’라고 보냈다",
      "require": [
       {
        "path": "cast.sangchul.met",
@@ -2876,7 +2876,7 @@
    "checks": [
     {
      "kind": "met",
-     "quote": "야간 근무를 마치고 나온 다은이",
+     "quote": "야간 근무를 마친 다은이",
      "require": [
       {
        "path": "seen",
@@ -3000,7 +3000,7 @@
    "checks": [
     {
      "kind": "job",
-     "quote": "맡은 일을 끝낸 표를 저장하다가",
+     "quote": "점심시간에 맡은 일을 다 끝내고",
      "require": [
       {
        "path": "job",
@@ -3091,7 +3091,7 @@
    "checks": [
     {
      "kind": "job",
-     "quote": "지금 직장을 그만두고",
+     "quote": "지금 직장을 그만둘 수 있을지",
      "require": [
       {
        "path": "job",
@@ -3746,7 +3746,7 @@
    "checks": [
     {
      "kind": "happened",
-     "quote": "빈손과 낡은 운동화를 차례로 훑던",
+     "quote": "빈손과 낡은 운동화를 차례로 보던",
      "require": [
       {
        "path": "seen",
@@ -4065,7 +4065,7 @@
    "checks": [
     {
      "kind": "alive",
-     "quote": "아버지에게 전화했다. 자산 얘기는",
+     "quote": "아버지에게 전화했다. 돈 얘기는",
      "require": [
       {
        "path": "flags",
@@ -4690,7 +4690,7 @@
    "checks": [
     {
      "kind": "alive",
-     "quote": "아버지가 먼저 조금 더 말씀하셨다",
+     "quote": "아버지가 먼저 말을 꺼냈다",
      "require": [
       {
        "path": "flags",
@@ -4723,7 +4723,7 @@
    "checks": [
     {
      "kind": "happened",
-     "quote": "서울에 올라온 아버지가 잡은 식당 예약",
+     "quote": "서울에 올라온 아버지가 여섯 시에 식당을",
      "require": [
       {
        "path": "flags",

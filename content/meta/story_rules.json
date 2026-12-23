@@ -274,7 +274,7 @@
       "from_location": "goshiwon_room",
       "to_location": "dad_house",
       "arrival_cue_ko": "스물일곱의 겨울이었다",
-      "arrival_cue_en": "The winter he was twenty-seven"
+      "arrival_cue_en": "It was the winter he was twenty-seven"
     },
     "story_knee_door->story_knee_witness": {
       "mode": "same_location",
@@ -314,8 +314,8 @@
       "mode": "explicit_move",
       "from_location": "street_rainy_bus_stop_wallet",
       "to_location": "goshiwon_room",
-      "arrival_cue_ko": "고시원 책상에 제일 싼 새 수첩을 폈다",
-      "arrival_cue_en": "He opened a cheap notebook still in plastic"
+      "arrival_cue_ko": "고시원 책상에 새 수첩을 폈다",
+      "arrival_cue_en": "opened a new notebook on the desk"
     },
     "story_prologue_goal->story_prologue_meal": {
       "mode": "explicit_move",
@@ -342,8 +342,8 @@
       "mode": "explicit_move",
       "from_location": "goshiwon_room",
       "to_location": "office_interview_day",
-      "arrival_cue_ko": "마포구. 3층. 엘리베이터 없음.",
-      "arrival_cue_en": "Mapo-gu. Third floor. No elevator.",
+      "arrival_cue_ko": "마포구에 있는 건물 3층이었고 엘리베이터는 없었다",
+      "arrival_cue_en": "third floor of a building in Mapo-gu",
       "queue_only": true,
       "legacy_only": true
     },
@@ -412,15 +412,15 @@
       "mode": "time_cut",
       "from_location": "office_interview_day",
       "to_location": "goshiwon_room",
-      "arrival_cue_ko": "고시원. 새벽 세 시.",
-      "arrival_cue_en": "Goshiwon room. 3 AM."
+      "arrival_cue_ko": "고시원, 새벽 세 시.",
+      "arrival_cue_en": "The goshiwon, three in the morning."
     },
     "arc_intro_04_hyunsu->arc_chapter1_close": {
       "mode": "explicit_move",
       "from_location": "goshiwon_shared_kitchen",
       "to_location": "current_housing",
-      "arrival_cue_ko": "현수가 들어간 뒤",
-      "arrival_cue_en": "After Hyunsu went back inside"
+      "arrival_cue_ko": "현수가 들어가고 나서도",
+      "arrival_cue_en": "Even after Hyunsu went in"
     },
     "cafe_00->cafe_listen_01": {
       "mode": "same_location",
@@ -692,7 +692,7 @@
       "from_location": "goshiwon_hallway",
       "to_location": "current_housing",
       "arrival_cue_ko": "마지막 상자를 열었다",
-      "arrival_cue_en": "{name} opened the last box"
+      "arrival_cue_en": "He opened the last box"
     },
     "arc_year_one_mark->arc_34_money_attracts_money": {
       "mode": "same_location",

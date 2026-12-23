@@ -673,19 +673,19 @@
   {
     "id": "unorthodox_gray_zone_tip",
     "title": "Gray Zone Information",
-    "description": "Late night pojangmacha. A middle-aged man strikes up a conversation.\n\n\"...Hold on. I know your type. Someone who doesn't just take the orthodox route.\"\n\nTrue. How did he know?\nHe lowers his voice.\n\"Chip theme stocks will move this month.\nNot internal — just a strong gut feeling.\"\n\nLegally fine. Probably.",
+    "description": "Late at night, in a pojangmacha, a middle-aged man he had never seen before started talking to him.\n\n\"…Hold on. I know your type. The kind who doesn't just do what everyone else does.\"\n\nHe was right. How had he known?\nThe man lowered his voice.\n\"Something's going to move in the semiconductor theme stocks this month.\nIt's not inside information. I just have a good feeling.\"\n\nIt did not sound like anything that would break the law. Probably.",
     "choices": [
       {
         "text": "Act on the information. Take a position.",
-        "result_text": "{name} got into position. Right or wrong, he couldn't tell.\nIf the man is right: profit. If not: loss.\nThe order history now read 'AI chip theme.'"
+        "result_text": "{name} believed him and bought the stock.\nIf the man was right, he would make money. If he was wrong, he would lose it.\nIn his orders the name 'AI Semiconductor Theme' appeared."
       },
       {
         "text": "Ignore it. Rumors are rumors.",
-        "result_text": "Just drank. Good soju.\nThe man left first.\n{name} finished the half bottle of soju he'd left behind."
+        "result_text": "{name} did not answer. He just drank his soju.\nThe man left first.\n{name} finished the half bottle he had left behind."
       },
       {
         "text": "Find out more about this person.",
-        "result_text": "Tracked him down a few days later. Quite an interesting figure.\nSaid he doesn't sell information. Then why did he say it?\n{name} wanted to understand the reason."
+        "result_text": "A few days later he went to look for the man again. Once they talked, he turned out to be quite an interesting person.\nHe said he did not sell information. Then why had he said that?\n{name} wanted to know."
       }
     ]
   },
@@ -779,15 +779,15 @@
   {
     "id": "sangchul_tip_warning",
     "title": "Sangchul's Warning — The Market Is Off",
-    "description": "Gukbap place. Sangchul set down his spoon and spoke.\n\n\"Have you been watching the market lately? Everyone's too excited. I've seen this atmosphere three times in 30 years — all three times it ended badly.\"\n\n\"Selling when it's up is the hardest thing. Because of greed. But the ones who manage to do it — those are the ones who survive.\"\n\nThe portfolio flickered through {name}'s mind.",
+    "description": "Gukbap place. Sangchul set down his spoon and spoke.\n\n\"Have you been watching the market lately? Everyone's too excited. I've seen this atmosphere three times in 30 years — all three times it ended badly.\"\n\n\"Selling when it's up is the hardest thing. Because of greed. But the ones who manage to do it — those are the ones who survive.\"\n\n{name} thought of the stocks he was holding.",
     "choices": [
       {
         "text": "Take the advice. Review the risk exposure.",
-        "result_text": "{name} went back through the portfolio that night.\nHe saw the places too heavily loaded.\nNext to that position, {name} penciled a small note: 'Sangchul.'"
+        "result_text": "That night he looked at his account again.\nToo much of his money was in one stock.\nNext to that stock {name} wrote \"Sangchul\" in small pencil letters."
       },
       {
         "text": "\"This time is different.\" Go with my own judgment.",
-        "result_text": "\"That line — I heard it before each of those three crashes.\"\nSangchul didn't push further. \"It's your money.\""
+        "result_text": "\"I've heard those words three times. Each time it was just before a crash.\"\nIm Sangchul did not try to stop him any more. \"It's your money.\""
       }
     ]
   },
@@ -824,15 +824,15 @@
   {
     "id": "leverage_temptation",
     "title": "The Temptation of Leverage",
-    "description": "The YouTube algorithm served it up.\n'3x Leveraged ETF, 280% Return in One Year'\n\nThe comments were ecstatic; several wrote 'I did it too.'\n\n{name} pulled out the calculator.\nMultiply what he has now by three.",
+    "description": "YouTube recommended a video.\n'3x leveraged ETF: 280% return in one year'\n\nThe comments were full of people saying they were jealous. Some said, 'I did it too.'\n\n{name} took out his calculator\nand multiplied the money he had by three.",
     "choices": [
       {
         "text": "Place a buy order for the 3× ETF",
-        "result_text": "He pressed Buy. The video was still playing in the corner of the screen. When he muted it, he could hear his fingers tapping the desk."
+        "result_text": "He pressed buy. The video was still open on one side of the screen. Even after he turned off the sound, his heart was beating fast."
       },
       {
         "text": "Close the video",
-        "result_text": "He closed the video.\nThe title said '280%,' but the share of people who lost over the same period was nowhere on screen."
+        "result_text": "He turned off the video.\nIt showed people who had made 280 percent. It did not say how many had lost money over the same time."
       }
     ]
   },
@@ -910,9 +910,9 @@
       "Sunday night, when he opened the trading app, next week's calendar popped up first. Two earnings reports, one rate decision.\n\n{name} swiped it away and scrolled down to his watchlist."
     ],
     "description_if_known": {
-      "last_board_gain": "Sunday night. He opened the account.\n\nHe remembered the plus sign that had flashed up when he sold last time. He scrolled slowly to the name he had seen that day.",
-      "last_board_loss": "Sunday night. He opened the account.\n\nHe remembered seeing a little minus sign after a sale on his last visit. He closed the screen once, then opened it again.",
-      "last_board_concentrated": "Sunday night. He opened the account.\n\nMost of what he held last time was in one asset. Its name caught his eye before any of the others."
+      "last_board_gain": "Sunday night. He opened the account.\n\nHe had sold his last stock at a profit. {name} scrolled down slowly until he came to the name he had seen that day.",
+      "last_board_loss": "Sunday night. He opened the account.\n\nHe had sold his last stock at a loss. He closed the screen, then opened it again.",
+      "last_board_concentrated": "Sunday night. He opened the account.\n\nLast time he had put almost all his money into one stock. When he opened the account, that name was the first thing he saw."
     },
     "choices": [
       {

@@ -131,16 +131,16 @@ M54_VARIANTS = {
 }
 CASINO_REPLY_REQUIRED = {
     "KO": (
-        ("가지 않겠습니다", "적어 보냈다", "전송 시각만 남았다", "답장은 아직 없었다",
-         "달력에는 날짜를 더하지 않았다", "방 안의 물건들은 제자리에 있었다"),
-        ("이용 가능한 날짜를 알려주세요", "적어 보냈다", "전송 시각이 떴다",
-         "답장은 아직 없었다", "예약된 날짜도 없었다", "방을 나선 것도, 돈을 건 것도 아닌데"),
+        ("가지 않겠습니다", "적어 보냈다", "문자가 갔다", "답장은 오지 않았다",
+         "휴대폰을 책상에 내려놓았다", "다시 열어 보지는 않았다"),
+        ("이용 가능한 날짜를 알려주세요", "적어 보냈다", "문자가 갔다",
+         "답장은 아직 없었다", "예약을 한 것도 아니었다", "카지노에 간 것도, 돈을 건 것도 아닌데"),
     ),
     "EN": (
-        ("won't be going this time", "and sends it", "Only a sent timestamp",
-         "No reply has arrived", "adds no date to the calendar", "everything in the room stays"),
-        ("Please let me know the available dates", "and sends it", "A sent timestamp appears",
-         "No reply has arrived", "no date is booked", "neither left the room nor placed a bet"),
+        ("won't be going this time", "and sends it", "The text went out",
+         "No answer came", "put the phone down on the desk", "did not open the message again"),
+        ("Please let me know the available dates", "and sends it", "The text went out",
+         "no answer yet", "not even a booking", "had not gone to the casino", "had not bet anything"),
     ),
 }
 
@@ -1370,9 +1370,9 @@ def validate_scene_context_repair(model: AuditModel, errors: list[str]) -> None:
         _require_tokens(
             f"scene-context {language} casino message introduction",
             str(casino.get("description", "")),
-            ("집에 있던", "누구 이름도 적혀 있지 않은 안내", "익숙한 방")
+            ("집에 있던", "받는 사람 이름도 없는 단체 문자", "늘 보던 방")
             if language == "KO" else
-            ("At home", "message names no particular guest", "familiar room is unchanged"),
+            ("At home", "mass text without even a name on it", "same room as always"),
             errors)
         forbidden_visit = (
             "오늘 많이 즐기셨네요", "지배인처럼 보이는 사람이 다가왔다",
@@ -2595,7 +2595,7 @@ def run_self_test() -> int:
     mutated = copy.deepcopy(scene_fixture)
     mutated.en["casino_comp_offer"]["choices"][1]["result_text"] = \
         mutated.en["casino_comp_offer"]["choices"][1]["result_text"].replace(
-            "no date is booked", "the booking was confirmed")
+            "not even a booking", "the booking was confirmed")
     check(bool(scene_errors(mutated)), "casino accepted inquiry became a booking without detection")
     mutated = copy.deepcopy(scene_fixture)
     mutated.ko["age_39_final"]["choices"][0]["result_text"] = \

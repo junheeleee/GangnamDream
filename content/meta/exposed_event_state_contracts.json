@@ -648,6 +648,7 @@
       "location"
     ],
     "arc_four_months_in": [
+      "employment",
       "location"
     ],
     "arc_gangnam_real_estate": [
@@ -709,6 +710,7 @@
       "relationship"
     ],
     "arc_intro_01_meal": [
+      "employment",
       "father_life",
       "location"
     ],
@@ -1217,6 +1219,7 @@
     ],
     "arc_sangchul_human": [
       "father_life",
+      "housing",
       "location",
       "relationship"
     ],
@@ -1367,6 +1370,7 @@
       "relationship"
     ],
     "arc_y1_new_room_first_month": [
+      "employment",
       "father_life",
       "housing",
       "location"
@@ -1391,6 +1395,7 @@
       "relationship"
     ],
     "arc_y2_bank_limit_review": [
+      "employment",
       "location"
     ],
     "arc_y2_fee_call": [
@@ -1915,6 +1920,7 @@
       "relationship"
     ],
     "callback_daeun_committed_gangnam_eve": [
+      "employment",
       "housing",
       "location",
       "relationship"

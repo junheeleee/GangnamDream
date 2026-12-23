@@ -32,15 +32,15 @@
   {
     "id": "callback_daeun_year3_stable_echo",
     "title": "We're Going Together, We Said",
-    "description": "A few years in, {name} and Daeun steadied each other — 'we're going together.'\n\nThat promise of companionship comes back sometimes.\n\nToday is the end of another day endured together.",
+    "description": "Once, on a hard day, the two of them had comforted each other by saying, \"We're in this together.\"\n\nEven now {name} sometimes thought of that.\n\nToday, too, had been a hard day for both of them.",
     "choices": [
       {
         "text": "Because we're together, I could come this far",
-        "result_text": "That day too, {name} sent Daeun a short note about his day. Her reply came with a photo from her commute home."
+        "result_text": "{name} wrote to Daeun about what had happened that day. She answered with a photo she had taken on her way home from work."
       },
       {
         "text": "I want to see the end of this road together",
-        "result_text": "{name} flipped to the last page of the calendar, then asked Daeun if she had time on a weekend that month."
+        "result_text": "{name} flipped through the calendar and asked Daeun if she was free one weekend this month."
       }
     ]
   },

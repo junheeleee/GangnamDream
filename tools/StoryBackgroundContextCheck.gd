@@ -426,8 +426,8 @@ const W234_DOOR := {
 	"zh-CN": "玻璃门在背后", "zh-TW": "玻璃門在背後",
 }
 const M14_EXIT_LINE := {
-	"ko": "문을 나설 때", "en": "He left with a document", "ja": "外へ出るとき",
-	"zh-CN": "走出门时", "zh-TW": "走出銀行時",
+	"ko": "은행을 나설 때", "en": "left the bank,", "ja": "銀行を出る",
+	"zh-CN": "走出银行时", "zh-TW": "走出銀行時",
 }
 const W8_ARRIVAL_TEXT := {
 	"ko": ["은행을 나서자", "사흘 뒤"],

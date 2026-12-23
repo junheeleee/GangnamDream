@@ -17,15 +17,15 @@
   {
     "id": "callback_sangchul_truth_buried_echo",
     "title": "What Was Left Unsaid",
-    "description": "'Forget it.'\n\nSaid that and took it back. Sangchul didn't bring it up again.\nNeither did {name}.\n\nAn agreement without words. Something buried.",
+    "description": "\"It's fine. Forget it.\"\n\nWhat he had said that day still bothered {name}.\n\nIm Sangchul had not asked anything since.\n{name} had not brought it up again either.\n\nThey both went on as if it had never happened.",
     "choices": [
       {
         "text": "This relationship still has value — keep going",
-        "result_text": "What he knows is still needed.\n\nWhether it was right — Gangnam will answer that. Or won't."
+        "result_text": "He still needed the information this man had.\n\nWould he know if this was right once he got to Gangnam?\n{name} thought he probably would not know then either."
       },
       {
         "text": "Carrying this is heavier than expected",
-        "result_text": "It should feel lighter — buried.\nInstead it's the opposite.\n\nThat unfinished moment at the café table — 'you're the one who said the name' left unanswered — is still alive.\nHow to close it remains unknown."
+        "result_text": "He had thought it would be easier to bury it, but it bothered him more and more.\n\nThat day, when Im Sangchul said, \"You're the one who brought up that name,\" {name} had not been able to answer.\nThe answer he did not give was still stuck in his throat.\n\nHe still did not know how to end it."
       }
     ]
   },
@@ -62,11 +62,11 @@
   {
     "id": "callback_chose_money_father_echo",
     "title": "The Number and the Date",
-    "description": "The 5 million won that hit his trading screen on the day Dad died was still in the account, mixed in with everything else.\n\nEvery time the balance rose, {name}'s finger stopped on the line with that date.",
+    "description": "The 5 million won he had made the day his father died was still in his account, mixed in with the rest.\n\nEvery time he looked at his account, {name}'s finger stopped at that date.",
     "choices": [
       {
         "text": "This money has to pay something back",
-        "result_text": "{name} started to list in his notes what that 5 million won could repay, then put the pen down.\n\nNot a single name came to mind that he could write."
+        "result_text": "{name} tried to write in his notes what he could pay back with that 5 million won.\n\nNot one line came to mind."
       },
       {
         "text": "This money doesn't fix what it didn't fix",

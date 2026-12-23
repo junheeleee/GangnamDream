@@ -3577,6 +3577,30 @@ def _ja_scene_fact_numbers(key: str, source: str, target: str, errors: list[str]
     return source, target
 
 
+def _narrative_ja_quantities(event: str, source: str, target: str) -> tuple[str, str]:
+    """Compare the same amounts and ages whether spelled out or printed in digits."""
+    forms = {
+        "arc_ch1_career_first_spec": (("서른셋,", "33,"),),
+        "story_knee_door": (("스물일곱의 겨울", "27의 겨울"),),
+        "arc_paycheck_reality": (("팔만 원", "8만 원"),),
+        "arc_sangchul_01_meet": (("보증금 천", "보증금 1천"), ("월 칠십", "월 70"), ("오십 대", "50대")),
+        "arc_spec_speculator_result": (("두 시간 뒤", "2시간 뒤"),),
+        "arc_y2_worn_face": (("만원짜리 양말", "1만원짜리 양말"),),
+        "ng_recovery_discipline": (("매일 만 원씩", "매일 1만 원씩"),),
+        "race_number_three": (("최근 세 경주", "최근 3경주"),),
+        "race_number_three_result": (("만원이 종잇조각", "1만원이 종잇조각"), ("만원치고는", "1만원치고는")),
+    }
+    for written, digits in forms.get(event, ()):
+        source = source.replace(written, digits)
+    if event == "arc_sangchul_01_meet":
+        target = target.replace("保証金1,000万ウォン", "保証金1千万ウォン")
+    if event == "arc_y3_ledger_grind":
+        target = target.replace("この一年、", "この1年、")
+    if event == "casino_comp_offer":
+        target = target.replace("一泊のお部屋", "1泊のお部屋")
+    return source, target
+
+
 def translation_errors(leaf: Leaf, locale: str, text: Any) -> list[str]:
     import ja_translation_pipeline as ja
     if leaf.group == "endings" and leaf.path == ("condition",):
@@ -3943,6 +3967,7 @@ def translation_errors(leaf: Leaf, locale: str, text: Any) -> list[str]:
         # action or decision. Bind the whole opening and actor; do not accept
         # arbitrary past plans merely because they also end in te/de.
         callback_te_actions = {
+            "첫 의뢰를 끝낸 지 두 달이 지났다.": "最初の依頼を終えて",
             "카페에서 공개적으로 망신을 당한 지 두 달.": "カフェで人前で恥をかいて",
             "카페 일을 일찍 그만둔 지 두 달.": "カフェの仕事を早々に辞めて",
             "카페에서 훔친 돈을 도박에 쓴 지 두 달.": "カフェで盗んだ金を賭け事に使って",
@@ -4260,6 +4285,8 @@ def translation_errors(leaf: Leaf, locale: str, text: Any) -> list[str]:
         if leaf.source_path == "content/events/daeun_store.json" and leaf.id.startswith("events:ep4_"):
             from daeun_ep4.quantities import japanese
             source_numbers, target_numbers = japanese(placeholder_source, placeholder_target)
+        if leaf.group == "events":
+            source_numbers, target_numbers = _narrative_ja_quantities(leaf.owner, source_numbers, target_numbers)
         if sorted(numeric.findall(source_numbers)) != sorted(numeric.findall(target_numbers)):
             errors.append("explicit numeric value/sign mismatch")
         if career_specialization is not None and numeric.findall(source_numbers) != numeric.findall(target_numbers):

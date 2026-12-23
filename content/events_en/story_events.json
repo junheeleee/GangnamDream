@@ -24,7 +24,7 @@
   {
     "id": "story_knee_door",
     "title": "The Gap",
-    "description": "The winter he was twenty-seven. Three unfamiliar pairs of shoes had crowded his father's work boots to one side of the door. A man's voice came through the gap in the living-room door.\n\n“This won't make the money appear, sir.”",
+    "description": "It was the winter he was twenty-seven. Three pairs of strange dress shoes stood inside the front door in Changwon. His father's work shoes had been pushed into the corner. Behind the half-closed living room door, a man was talking.\n\n“This won't make the money appear, sir.”",
     "choices": [
       {
         "text": "Put a hand against the door",
@@ -46,19 +46,19 @@
   {
     "id": "story_knee_choice",
     "title": "Who I Was That Day",
-    "description": "His hand closed around the door handle. There was just room on the floor beside his father for someone to stand.",
+    "description": "Through the gap in the door he saw his father kneeling on the floor. {name} took hold of the doorknob. If he went in now, he could stand beside him.",
     "choices": [
       {
         "text": "Rush in and pull Dad to his feet",
-        "result_text": "“Get up, Dad.” {name} held him by the elbow. His sleeve was damp underneath. Little by little his father let his weight settle on his son's arm."
+        "result_text": "\"Get up.\" {name} held his father by the elbow. The inside of the sleeve was damp with sweat. His father took {name}'s arm and slowly got to his feet."
       },
       {
         "text": "Stay behind the door",
-        "result_text": "He left the door as it was. When he opened his fist there were four little crescents in his palm."
+        "result_text": "{name} left the door as it was. When he opened his fist, there were four fingernail marks in his palm."
       },
       {
         "text": "Turn back to the front door",
-        "result_text": "He took the stairs two at a time. He could still hear “I'm sorry” a floor below. The fire door shut. After that, just his shoes."
+        "result_text": "{name} went down the stairs two at a time. He could hear his father saying \"I'm sorry\" all the way to the floor below. After the fire door closed, there was only the sound of his own footsteps."
       }
     ]
   },
@@ -121,19 +121,19 @@
   {
     "id": "story_prologue_goal",
     "title": "The Notebook",
-    "description": "He opened a cheap notebook still in plastic. A home in Gangnam, the place his father had lost his life's savings trying to buy. Nobody had brought it up since. The doctor had only told his father to be careful. He hadn't said for how long.\n\n{name} left the first line blank. On the next he wrote: Five years. Three billion won. He moved his pen back up.",
+    "description": "{name} opened a new notebook on the desk, the cheapest in the store. His father had lost his life savings to a scam, buying a home in Gangnam. No one at home spoke of it now. The doctor told him to be careful, not how long he had.\n\n{name} left the first line empty and wrote below it, '5 years. 3 billion.' Then he went back to the first line.",
     "choices": [
       {
         "text": "I will give my father a home again.",
-        "result_text": "“Dad's house.” There was room for another word. He put a period there."
+        "result_text": "'A home for Dad.' He wondered whether to add anything, then just put a period."
       },
       {
         "text": "I will stand in my own name inside the world that broke us.",
-        "result_text": "Thinking of the buyer's line on a contract, he wrote his own name. The last stroke slipped below the line."
+        "result_text": "He thought of the box marked \"Buyer\" on the sales contract he had seen. {name} wrote his own name on the first line. He pressed so hard that the last stroke ran off the line."
       },
       {
         "text": "I will never kneel before money again.",
-        "result_text": "“I won't kneel.” On the last letter his pen scratched the paper. The mark went through to the next page."
+        "result_text": "'I will not kneel.' He pressed so hard that it left a mark on the next page."
       }
     ]
   },
@@ -246,7 +246,7 @@
       },
       {
         "text": "Buy himself new sneakers",
-        "result_text": "After a long hesitation, {name} bought a new pair of sneakers. They were not expensive, yet pressing Pay felt like asking himself for permission.\n\nThe box smelled of rubber and new fabric. The next morning the heels rubbed raw, and he kept looking down at them on the way to work."
+        "result_text": "After a lot of hesitation he bought new sneakers. They were not even expensive, but it took him a long time to press the pay button.\n\nWhen he opened the box, it smelled of rubber. On his way to work the next day his heel got a little raw, but he kept looking down at his shoes."
       }
     ]
   },
@@ -430,15 +430,15 @@
   {
     "id": "age_35_checkpoint",
     "title": "Thirty-Five",
-    "description": "Thirty-five. {name} scrolled back through the calendar on his phone to the month he'd come up to Seoul. He swiped again as each date came up.\n\nHe'd given himself 5 years to get to Gangnam. He was nearing the middle of that time.\n\nHe brought the calendar back to today. Past months went by with a swipe. What he had to do today would still be there when he shut the screen.",
+    "description": "Thirty-five. {name} scrolled back through the calendar on his phone to the month he'd come up to Seoul. He swiped again as each date came up.\n\nHe had given himself five years to get to Gangnam, and nearly half of them were already gone.\n\nHe turned the calendar back to today. There were three things written down to do.",
     "choices": [
       {
         "text": "If there’s a time to go all in, it’s now.",
-        "result_text": "The skills have stacked up now. The timing is there too.\n{name} touched the 35 on the calendar once and opened the application file."
+        "result_text": "He felt that he knew more now, and that the time had come.\n{name} opened his application file."
       },
       {
         "text": "Stay unshaken. Protect my foundation.",
-        "result_text": "Whatever anyone said, {name} could take his time. First he had to get on solid ground. Gangnam could come after that."
+        "result_text": "Whatever other people said, he decided not to rush.\nIf he pushed too hard and broke down, he would have to start over from the beginning.\n{name} first checked what he had to pay this month."
       }
     ]
   },
@@ -483,7 +483,7 @@
       },
       {
         "text": "Buy himself new sneakers",
-        "result_text": "After a long hesitation, {name} bought a new pair of sneakers. They were not expensive, yet pressing Pay felt like asking himself for permission.\n\nThe box smelled of rubber and new fabric. The next morning the heels rubbed raw, and he kept looking down at them on the way to work."
+        "result_text": "After a lot of hesitation he bought new sneakers. They were not even expensive, but it took him a long time to press the pay button.\n\nWhen he opened the box, it smelled of rubber. On his way to work the next day his heel got a little raw, but he kept looking down at his shoes."
       }
     ]
   },

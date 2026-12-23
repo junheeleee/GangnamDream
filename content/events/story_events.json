@@ -64,7 +64,7 @@
     "title": "문틈",
     "background": "dad_house",
     "direction": {"pace":"slow","amb":"cut","camera":"drift"},
-    "description": "스물일곱의 겨울이었다. 창원 집 현관에 낯선 구두 세 켤레가 아버지 작업화를 밀어 놓고 있었다. 덜 닫힌 거실문 안에서 남자의 목소리가 났다.\n\n“이러셔도 없는 돈이 생기는 건 아니잖아요.”",
+    "description": "스물일곱의 겨울이었다. 창원 집 현관에 낯선 구두가 세 켤레 놓여 있었다. 아버지 작업화는 구석으로 밀려나 있었다. 덜 닫힌 거실문 안에서 남자의 목소리가 났다.\n\n“이러셔도 없는 돈이 생기는 건 아니잖아요.”",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -113,7 +113,7 @@
     "portrait": "father_past",
     "cg": "cg_story_knee_palm",
     "direction": {"pace":"slow","amb":"duck","hold":1.5},
-    "description": "문고리가 손에 들어왔다. 아버지 옆에 한 사람이 서면 꼭 맞을 만큼 장판이 비어 있었다.",
+    "description": "문틈으로 장판에 무릎을 꿇은 아버지가 보였다. {name}은 문고리를 잡았다. 지금 들어가면 아버지 옆에 설 수 있었다.",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -128,14 +128,14 @@
         "flags": ["knee_day_faced"],
         "follow_up_event": "story_last_payment_wait",
         "result_cg": "cg_story_knee_help",
-        "result_text": "“일어나세요.” {name}은 아버지의 팔꿈치를 받쳤다. 소매 안쪽이 손에 축축했다. 아버지는 아들의 팔에 체중을 조금씩 실었다."
+        "result_text": "“일어나세요.” {name}은 아버지의 팔꿈치를 받쳤다. 소매 안쪽이 땀으로 축축했다. 아버지는 {name}의 팔을 잡고 천천히 일어섰다."
       },
       {
         "text": "문 뒤에 남는다",
         "effects": {"mental": -4},
         "flags": ["knee_day_froze"],
         "follow_up_event": "story_last_payment_wait",
-        "result_text": "문은 그대로 두었다. 주먹을 폈다. 손바닥에 손톱 자국이 반달 네 개로 남았다."
+        "result_text": "{name}은 문을 그대로 두었다. 주먹을 펴 보니 손바닥에 손톱자국이 네 개 나 있었다."
       },
       {
         "text": "현관으로 돌아선다",
@@ -144,7 +144,7 @@
         "follow_up_event": "story_last_payment_wait",
         "result_background": "changwon_family_stairwell",
         "result_ambience": "apartment",
-        "result_text": "계단을 두 칸씩 내려갔다. 아래층까지 “미안합니다”가 따라왔다. 방화문이 닫히고서야 구두 소리만 들렸다."
+        "result_text": "{name}은 계단을 두 칸씩 내려갔다. “미안합니다” 하는 아버지 목소리가 아래층까지 들렸다. 방화문이 닫힌 뒤에는 자기 발소리만 났다."
       }
     ]
   },
@@ -288,7 +288,7 @@
     "background": "goshiwon_room",
     "cg": "cg_notebook_first_line",
     "portrait": "player_normal",
-    "description": "고시원 책상에 제일 싼 새 수첩을 폈다. 표지 비닐도 아직 다 벗기지 않았다. 아버지가 평생 모은 돈으로 사려다 사기로 잃은 강남 집. 그날부터 집 얘기를 먼저 꺼낸 사람은 없었다. 의사는 아버지에게 조심하라고만 했다. 몇 년이라는 말은 없었다.\n\n{name}은 첫 줄을 비워 두고 그 아래에 썼다. 5년. 30억. 펜을 다시 첫 줄로 옮겼다.",
+    "description": "{name}은 고시원 책상에 새 수첩을 폈다. 제일 싼 것이었다. 아버지는 평생 모은 돈으로 강남 집을 사려다 사기로 다 잃었다. 그 뒤로 집 얘기를 꺼내는 식구는 없었다. 의사는 아버지에게 몸조심하라고만 하고, 얼마나 더 괜찮을지는 말하지 않았다.\n\n{name}은 첫 줄을 비워 두고 그 아래에 ‘5년. 30억.’이라고 썼다. 그러고는 다시 첫 줄로 돌아갔다.",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -307,21 +307,21 @@
         "effects": {"mental": 5},
         "flags": ["notebook_motive_family"],
         "follow_up_event": "story_prologue_meal",
-        "result_text": "‘아버지 집.’ 두 글자 더 쓸 자리가 남았는데, 마침표를 찍었다."
+        "result_text": "‘아버지 집.’ 뒤에 뭘 더 쓸까 하다가 그냥 마침표를 찍었다."
       },
       {
         "text": "우리를 무너뜨린 세계에 내 이름으로 선다",
         "effects": {"mental": 3},
         "flags": ["notebook_motive_proof"],
         "follow_up_event": "story_prologue_meal",
-        "result_text": "분양 서류의 매수인 칸을 떠올리며 자기 이름 석 자를 썼다. 마지막 획이 줄을 조금 넘었다."
+        "result_text": "분양 서류에서 본 매수인 칸이 떠올랐다. {name}은 첫 줄에 자기 이름 석 자를 썼다. 힘을 너무 줘서 마지막 획이 줄 밖으로 나갔다."
       },
       {
         "text": "다시는 돈 앞에 무릎 꿇지 않는다",
         "effects": {"mental": 4},
         "flags": ["notebook_motive_survival"],
         "follow_up_event": "story_prologue_meal",
-        "result_text": "‘무릎 꿇지 않는다.’ 마지막 글자를 쓸 때 펜촉이 종이를 긁었다. 다음 장까지 자국이 났다."
+        "result_text": "‘무릎 꿇지 않는다.’ 너무 꾹 눌러써서 다음 장까지 자국이 났다."
       }
     ]
   },
@@ -616,7 +616,7 @@
         "flags": [
           "story_first_paycheck_seen"
         ],
-        "result_text": "오래 망설이다 새 운동화를 샀다. 비싼 것은 아니었지만, 결제 버튼을 누르는 손에는 이상한 허락이 필요했다.\n\n상자를 열자 고무와 새 천 냄새가 났다. 다음 날 출근길, 발뒤꿈치가 조금 까졌는데도 자꾸 아래를 내려다봤다."
+        "result_text": "오래 망설이다 새 운동화를 샀다. 비싼 것도 아닌데 결제 버튼을 누르는 데 한참 걸렸다.\n\n상자를 열자 고무 냄새가 났다. 다음 날 출근길에 발뒤꿈치가 조금 까졌는데도 자꾸 신발을 내려다봤다."
       }
     ]
   },
@@ -1097,7 +1097,7 @@
   {
     "id": "age_35_checkpoint",
     "title": "서른다섯",
-    "description": "서른다섯. {name}은 휴대폰 달력을 거슬러 서울에 올라온 달을 찾았다. 날짜가 바뀔 때마다 손가락을 다시 밀어 올렸다.\n\n강남까지 5년을 잡았다. 그 시간의 한가운데가 이제 가까웠다.\n\n달력을 오늘로 돌렸다. 지나간 달은 손가락을 밀면 넘어갔는데, 오늘 할 일은 화면을 닫아도 남아 있었다.",
+    "description": "서른다섯. {name}은 휴대폰 달력을 거슬러 서울에 올라온 달을 찾았다. 날짜가 바뀔 때마다 손가락을 다시 밀어 올렸다.\n\n강남까지 5년을 잡았는데 벌써 절반이 다 돼 갔다.\n\n달력을 오늘로 돌렸다. 오늘 할 일이 세 개 적혀 있었다.",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -1122,7 +1122,7 @@
         "flags": [
           "age_35_reflected"
         ],
-        "result_text": "이제 실력이 쌓였다. 타이밍도 있다.\n{name}은 달력의 35를 한 번 짚고, 지원서 파일을 열었다."
+        "result_text": "이제 아는 것도 많아졌고 때도 됐다고 생각했다.\n{name}은 지원서 파일을 열었다."
       },
       {
         "text": "흔들리지 않는다. 내 기반을 지킨다.",
@@ -1135,7 +1135,7 @@
         "flags": [
           "age_35_reflected"
         ],
-        "result_text": "남들이 뭐라 하든 {name}만의 속도가 있다.\n무너지지 않는 것이 먼저다.\n단단한 기반 위에서 강남을 노린다."
+        "result_text": "남들이 뭐라 하든 서두르지 않기로 했다.\n무리하다 무너지면 처음부터 다시 해야 했다.\n{name}은 이번 달에 나갈 돈부터 확인했다."
       }
     ]
   },
@@ -1257,7 +1257,7 @@
         "flags": [
           "story_first_paycheck_seen"
         ],
-        "result_text": "오래 망설이다 새 운동화를 샀다. 비싼 것은 아니었지만, 결제 버튼을 누르는 손에는 이상한 허락이 필요했다.\n\n상자를 열자 고무와 새 천 냄새가 났다. 다음 날 출근길, 발뒤꿈치가 조금 까졌는데도 자꾸 아래를 내려다봤다."
+        "result_text": "오래 망설이다 새 운동화를 샀다. 비싼 것도 아닌데 결제 버튼을 누르는 데 한참 걸렸다.\n\n상자를 열자 고무 냄새가 났다. 다음 날 출근길에 발뒤꿈치가 조금 까졌는데도 자꾸 신발을 내려다봤다."
       }
     ]
   },

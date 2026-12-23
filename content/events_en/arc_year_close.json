@@ -168,26 +168,26 @@
   {
     "id": "arc_year2_scene",
     "title": "Scene of the Year",
-    "description": "On the last night of the year, {name} paged through the second year of his notebook from the start. Between the dates and amounts were scenes he had jotted down in a line or two.\n\n{name} decided to mark only one of them: the scene that would come back before the numbers whenever he remembered this year.",
-    "choices": [{"text": "Choose a scene to keep", "result_text": "One scene remained from the second year."}]
+    "description": "On the last night of the year, {name} went through all the pages he had written in his notebook that year. Between the dates and amounts there were short notes on what had happened.\n\nHe decided to mark just one day. He wanted to pick the one he was likely to think of first when he looked back on this year.",
+    "choices": [{"text": "Choose a scene to keep", "result_text": "{name} marked one scene from the second year."}]
   },
   {
     "id": "arc_year3_scene",
     "title": "Scene of the Year",
-    "description": "The pages for the third year were more crowded than the others. Names and dates he had newly learned spilled into the margins.\n\nInstead of adding an explanation, {name} decided to mark just one scene: the moment when what he learned that year was clearest.",
-    "choices": [{"text": "Choose a scene to keep", "result_text": "One scene remained from the third year."}]
+    "description": "The third year was fuller than the others. The names of people he had met and the dates ran right into the margins.\n\n{name} decided to mark just one day. He had learned a lot that year, but he wanted to choose only one.",
+    "choices": [{"text": "Choose a scene to keep", "result_text": "{name} marked one scene from the third year."}]
   },
   {
     "id": "arc_year4_scene",
     "title": "Scene of the Year",
-    "description": "The pages for the fourth year turned quickly. Some weeks held only a date; some days broke off after a few lines.\n\nAmong the half-written lines, {name} chose one scene and marked it.",
-    "choices": [{"text": "Choose a scene to keep", "result_text": "One scene remained from the fourth year."}]
+    "description": "The pages from the fourth year went by quickly. There were weeks when he had written only the date, and days when he had stopped after a few lines.\n\n{name} decided to pick one of those days and mark it.",
+    "choices": [{"text": "Choose a scene to keep", "result_text": "{name} marked one scene from the fourth year."}]
   },
   {
     "id": "arc_year5_scene",
     "title": "Scene of the Final Year",
-    "description": "The end of the calendar was in sight. {name} went back over the scenes of this year one by one.\n\nHis thoughts stopped on one of them for a long time.",
-    "choices": [{"text": "Choose a scene to keep", "result_text": "One scene remained from the final year."}]
+    "description": "There was not much left of the year. {name} went over the things that had happened, one by one.\n\nThere was one day that stayed with him longer than the rest.",
+    "choices": [{"text": "Choose a scene to keep", "result_text": "{name} marked one scene from the last year."}]
   },
   {
     "id": "arc_y1_close_hyunsu_call",

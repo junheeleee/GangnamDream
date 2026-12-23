@@ -14,16 +14,16 @@ LOCALES = ("ko", "en", "ja", "zh-CN", "zh-TW")
 EVENT_ID = "arc_night_routine"
 FIELDS = ("result_text", "bridge_summary")
 REPAIRS = {
-    "ko": (("12시에 잤다.", "더 공부하지 않고 바로 잤다."),
-           ("자정 전에", "공부를 일찍 마치고")),
-    "en": (("Asleep by midnight.", "Went straight to bed without studying any more."),
-           ("turned off his own light before midnight", "finished studying early and turned off his own light")),
-    "ja": (("12時に寝た。", "それ以上勉強せず、すぐに寝た。"),
-           ("日付が変わる前に", "勉強を早めに切り上げて")),
-    "zh-CN": (("12点睡了。", "没再学习，直接睡了。"),
-              ("在午夜前", "提早结束学习，")),
-    "zh-TW": (("午夜12點睡了。", "沒再讀下去，直接睡了。"),
-              ("在午夜前", "提早結束讀書，")),
+    "ko": (("12시에 잤다.", "불을 끄고 바로 누웠다"),
+           ("자정 전에", "일찍 불을 껐다")),
+    "en": (("Asleep by midnight.", "turned off the light and lay down right away"),
+           ("turned off his own light before midnight", "turned off his own light early")),
+    "ja": (("12時に寝た。", "明かりを消してすぐ横になった"),
+           ("日付が変わる前に", "早めに明かりを消した")),
+    "zh-CN": (("12点睡了。", "关了灯，马上躺下"),
+              ("在午夜前", "早早关了灯")),
+    "zh-TW": (("午夜12點睡了。", "關了燈，馬上躺下"),
+              ("在午夜前", "早早關了燈")),
 }
 ABSOLUTE_CLOCK = re.compile(
     r"\d+\s*(?:시|時|点|點|o.clock|a\\.m\\.|p\\.m\\.)|\d{1,2}:\d{2}|"

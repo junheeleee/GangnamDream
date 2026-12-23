@@ -126,26 +126,26 @@
   {
     "id": "callback_declared_dream_check",
     "title": "Hyeonsu's Message",
-    "description": "In the goshiwon shared kitchen, he told Hyeonsu: 'I'm going to Gangnam. In five years.'\nToday a KakaoTalk from Hyeonsu.\n'Hey, you said Gangnam in five years back then. How long's left now?'",
+    "description": "In the goshiwon kitchen he had once told Hyunsu, \"I'm going to Gangnam. Within five years.\"\nToday a KakaoTalk message came from Hyunsu.\n'Hyung, you said you'd be in Gangnam in five years. How long is left now?'",
     "choices": [
       {
         "text": "\"Still on my way.\"",
-        "result_text": "Hyeonsu said 'Okay. When you make it, tell me too.'\nStill on his way.\nThat's true."
+        "result_text": "'Okay. Tell me when you make it, hyung,' Hyunsu wrote.\n{name} answered, 'You'll be the first to know.'"
       },
       {
         "text": "\"My thinking's changed a bit.\"",
-        "result_text": "'...Yeah. A lot has changed.'\nHyeonsu said 'That's part of growing up, you think.'\nThe {name} who made that declaration wasn't wrong.\nThe {name} now is right too."
+        "result_text": "\"…Yeah. It's changed a lot.\"\n'I guess that's part of growing up too,' Hyunsu wrote.\nHe did not think what he had said back then was wrong.\nHe just wanted something else now."
       }
     ]
   },
   {
     "id": "callback_deleted_sns_check",
     "title": "Life After Deleting the App",
-    "description": "It had been a good while since he deleted Instagram.\nToday a friend asked, 'Why don't you have Insta anymore?'\n'I deleted it,' he said.\n'Why?' they asked.\nHe paused for a second thinking about how to explain.",
+    "description": "It had been a good while since he deleted Instagram.\nToday a friend asked, \"How come you're not on Instagram?\"\n\"I deleted it.\" \"Why?\"\n{name} thought for a moment about how to explain it.",
     "choices": [
       {
         "text": "Say honestly: \"I hated the comparison.\"",
-        "result_text": "The friend was quiet for a moment, then said '...Same for me actually.'\nAfter that, things felt easier with that friend.\nA few days later, the friend called first about dinner."
+        "result_text": "The friend was quiet for a moment, then said, \"…I kind of feel that way too.\"\nAfter that it was a little easier to talk with that friend.\nA few days later it was the friend who got in touch first and suggested a meal."
       },
       {
         "text": "\"Just.\" Let it go.",
@@ -156,15 +156,15 @@
   {
     "id": "callback_envy_fuel_cost",
     "title": "The Smell of the Fuel",
-    "description": "He had been running on 'I'll show them' for a long while now.\nToday he was tired for no reason.\nHe didn't want to do anything.\nThe three lines he'd typed the night he closed the feed were still pinned to the top of his phone's notes. He'd written them as the battery dropped to 9%.",
+    "description": "He had been getting by on 'I'll show you all' for quite a while now.\nToday he was tired for no reason.\nHe did not want to do anything.\nAt the top of the notes on his phone were still the three lines he had written the night he closed the app after looking at other people's photos.",
     "choices": [
       {
         "text": "Find a different engine. Not anger.",
-        "result_text": "Anger is fast fuel but it burns to ash.\nHe shifted toward wanting to build something.\nSlower — but it smelled less."
+        "result_text": "He did not think he could last long on anger.\nInstead of the people he wanted to beat, he wrote down what he wanted to do.\nIt took a long time, but it did not feel bad."
       },
       {
         "text": "This tiredness is part of the process. Keep going.",
-        "result_text": "He kept going.\nTired, but not stopped.\n{name} set the alarm 30 minutes earlier."
+        "result_text": "He did what he always did.\nHe was tired, but he did not stop.\n{name} set his alarm 30 minutes earlier."
       }
     ]
   },
@@ -246,15 +246,15 @@
   {
     "id": "callback_freelance_second_client",
     "title": "A Second Client",
-    "description": "Two months since completing the first freelance job.\nToday a text from an unknown number.\n'Hello, I was referred by someone who knows you.\nCould I ask for similar work?'",
+    "description": "Two months had passed since he finished his first job.\nToday a text came from a number he did not know.\n'Hello. Someone gave me your name.\nCould I ask you to do something similar for me?'",
     "choices": [
       {
         "text": "Take it. Raise the rate this time.",
-        "result_text": "{name} agreed on 500,000 won. Up from 300,000 won last time.\nHe wrote a contract this time too."
+        "result_text": "They agreed on 500,000 won. It was more than the 300,000 he had got last time.\nThis time he also wrote a contract."
       },
       {
         "text": "Decline. Want to focus elsewhere right now.",
-        "result_text": "He politely declined.\nHe said to please reach out another time."
+        "result_text": "He politely turned it down.\nHe said he would be glad to do it if there was another chance."
       },
       {
         "text": "Keep the old rate. Deliver the work in four parts.",

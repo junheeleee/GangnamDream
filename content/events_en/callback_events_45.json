@@ -21,15 +21,15 @@
   {
     "id": "callback_enjoyed_work_echo",
     "title": "The Work Itself Was Fine",
-    "description": "During the first week, {name} unexpectedly felt 'the work itself was fine.'\n\nThat feeling resurfaces sometimes.\n\nA moment of unexpected satisfaction in work they'd seen only as a means to money.",
+    "description": "In his first week at work, {name} had been surprised to find that he did not mind the job.\n\nHe still had days like that.\n\nHe had started it for the money, but sometimes it was fun.",
     "choices": [
       {
         "text": "Finding meaning in work isn't bad either",
-        "result_text": "At lunch, saving the finished spreadsheet, {name} nodded to himself.\n\nGangnam was still far off. Still, the afternoon didn't feel long."
+        "result_text": "At lunchtime {name} finished everything he had been given, saved the file, and nodded to himself.\n\nGangnam was still a long way off. But today the afternoon did not feel long."
       },
       {
         "text": "Still, the goal is elsewhere. Don't forget",
-        "result_text": "Even if the work is good, this isn't the destination.\n\n{name} decided not to settle into satisfaction."
+        "result_text": "Even if he liked the work, he had not come to Seoul to do only this for the rest of his life.\n\nAs soon as he got off work, {name} checked his bank balance."
       }
     ]
   },
@@ -55,11 +55,11 @@
     "choices": [
       {
         "text": "That same mindset: make money work",
-        "result_text": "{name} knew from the first payday that salary alone can't reach Gangnam.\n\n{name} moved half of it that same day. Pressing the transfer button took only a few seconds.\nOne more line joined the purchase history that had run since his first payday."
+        "result_text": "He had known since his first payday that he would never get to Gangnam just by saving his wages.\n\n{name} moved half of what had come in that same day. It took only a few seconds to press the transfer button.\nIn the app there was one more line in his list of purchases."
       },
       {
         "text": "Now I watch risk over speed",
-        "result_text": "At first, he believed keeping it all in play was the answer.\n\nNow, before pressing buy, {name} writes down the stop-loss price first."
+        "result_text": "At first he had thought it was right to put in every won that came to him.\n\nNow, before he presses buy, {name} writes down how far it has to fall before he sells."
       }
     ]
   },

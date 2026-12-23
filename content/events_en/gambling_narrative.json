@@ -32,15 +32,15 @@
   {
     "id": "casino_comp_offer",
     "title": "A Complimentary Room Offer",
-    "description": "At home, {name}'s phone gives a short buzz. It is a room promotion from the casino club he was introduced to earlier.\n\n“One night in a guest room, with breakfast, free of charge. Please ask about available dates.”\n\nThe message names no particular guest. Even so, {name}'s finger stops over the word “free.”\n\nHe opens the calendar before writing a reply. A wide bed and a late breakfast fill an empty square in his imagination. Then he thinks of the tables below the hotel.\n\nBeyond the screen, the familiar room is unchanged. The cursor blinks in the message field.",
+    "description": "At home, {name}'s phone gives a short buzz. It is a room promotion from the casino club he was introduced to earlier.\n\n“One night in a guest room, with breakfast, free of charge. Please ask about available dates.”\n\nIt was a mass text without even a name on it. Still, {name}'s hand stopped at the word \"free.\"\n\nHe was about to reply when he opened his calendar. There was one empty day. He imagined sleeping late in a wide bed and having breakfast. After that he thought of the tables downstairs in the hotel.\n\nWhen he looked up, it was the same room as always. The cursor blinked in the reply box.",
     "choices": [
       {
         "text": "“I won't be going this time.” — Decline the room offer",
-        "result_text": "{name} writes, “Thank you for the information. I won't be going this time,” and sends it.\n\nThe input field clears. Only a sent timestamp appears beside his words. No reply has arrived.\n\nHe sets the phone on the desk. He adds no date to the calendar. A car passes outside; everything in the room stays where it is.\n\nThe word “free” remains on the screen. This time, he gives the offer no more of his evening."
+        "result_text": "{name} writes, “Thank you for the information. I won't be going this time,” and sends it.\n\nThe text went out. No answer came.\n\n{name} put the phone down on the desk. A car went by outside the window.\n\nHe did feel a little sorry to pass up something free. But he did not open the message again."
       },
       {
         "text": "“Please let me know the available dates.” — Express interest",
-        "result_text": "{name} writes, “Please let me know the available dates,” and sends it.\n\nA sent timestamp appears. No reply has arrived. The square on the calendar is still empty; no date is booked.\n\nHe sets the phone on the desk, then picks it up again. He has neither left the room nor placed a bet, but he is already waiting for the next screen.\n\nLying on the bed, he keeps picturing the room in the advertisement. Part of the night that remains tilts toward the small screen."
+        "result_text": "{name} writes, “Please let me know the available dates,” and sends it.\n\nThe text went out. There was no answer yet. It was not even a booking.\n\n{name} put the phone down on the desk, then picked it up again. He had not gone to the casino, and he had not bet anything, but he was already waiting for the answer.\n\nEven in bed he kept thinking of the room in the ad. He checked his phone several more times before he fell asleep."
       }
     ]
   },
@@ -77,15 +77,15 @@
   {
     "id": "race_mentor_truth",
     "title": "The Old Man's Real Story",
-    "description": "Gwacheon. The racetrack man had a bit of drink in him today.\n\n\"Back in my day, you know.\" He smiled. But his eyes didn't.\n\n\"I had a house. In Anyang. Two kids, too.\"\n\n{name} listened quietly.\n\n\"Twenty years here. At first I came for fun, like you. But there were days I won. I can't forget the feeling of those days. That's the problem.\"\n\nHe folded his racing paper. \"Take it easy, kid. Don't end up like me.\"",
+    "description": "The racetrack man he met at Gwacheon had had a little to drink today.\n\n\"Back in my day, you know.\" He laughed. But his eyes were not laughing.\n\n\"I had a house. In Anyang. Two kids, too.\"\n\n{name} listened quietly.\n\n\"Twenty years here. At first I came for fun, like you. But there were days I won. I can't forget the feeling of those days. That's the problem.\"\n\nHe folded his racing paper. \"Take it easy, kid. Don't end up like me.\"",
     "choices": [
       {
         "text": "\"Let's leave together today\" — walk out with him",
-        "result_text": "{name} dragged the old man out. The two went to a gukbap place.\n\nThe old man said it'd been a while since he went home without betting.\n\"Thanks, kid.\" He smiled awkwardly.\n\nOn the way back, {name} thought: that man's twenty-years-ago could be me.\nJust having heard that story — today wasn't a wasted trip."
+        "result_text": "{name} dragged the old man out. The two went to a gukbap place.\n\nThe old man said it'd been a while since he went home without betting.\n\"Thanks, kid.\" He smiled awkwardly.\n\nOn the way back {name} thought that could be him in 20 years.\nHe had not even seen a race, but it did not feel like a wasted trip."
       },
       {
         "text": "Sad, but — still watch the race today",
-        "result_text": "The old man's story was sad. But {name} bought a ticket today anyway.\n\n'I'm not that far gone.' That distance was a comfort.\n\nHe lost 30,000 won and caught the last train.\nStaring out the window, he heard the \"don't end up like me\" again.\nIt sounded like a warning sent back from the future. He pretended not to hear it."
+        "result_text": "It was a sad story. {name} bought a ticket today anyway.\n\n'I'm not as bad as that.' Thinking so made him feel better.\n\nHe lost 30,000 won and took the last train.\nLooking out the window, he thought again of the man saying, \"Don't end up like me.\"\n{name} decided he had not heard it."
       }
     ]
   },
@@ -190,7 +190,7 @@
     ],
     "description_if_known": {
       "shuttle_last_entered": "Stepping off the shuttle, he could see the security checkpoint through the revolving door. He remembered crossing it and the machine noise that filled his ears on the other side.\n\nThe round-trip fare and a meal at the rest stop had cost him another 30,000 won.\n\nThe door went around. Through the glass the checkpoint came into view, then slipped out of sight.",
-      "shuttle_last_waited": "As he stepped off the shuttle, his eye went straight to the bench by the shop. He had sat there waiting for the bus back. Forty minutes, long enough for the canned coffee in his hand to go cold.\n\nThe round-trip fare and a meal at the rest stop had cost him another 30,000 won.\n\nIt was only a few steps from the bench to the entrance. An empty section of the revolving door swept past."
+      "shuttle_last_waited": "When he got off the shuttle, the first thing he saw was the bench by the snack stand. Last time he had waited there 40 minutes for the bus back, until his canned coffee went cold.\n\nThe round-trip fare and a meal at the rest stop had cost him another 30,000 won.\n\nIt was only a few steps from the bench to the entrance. The revolving door was turning by itself with no one in it."
     },
     "choices": [
       {
@@ -221,11 +221,11 @@
   {
     "id": "gamble_high_room_invite",
     "title": "The Elevator With No Floor Buttons",
-    "description": "The address Sangchul sent led to a building behind Gangnam-daero. The ground-floor lobby had an unmarked front desk and an elevator with no floor buttons.\n\nThe attendant tapped a card and the doors closed. As the numbers climbed, the mirror showed {name}'s shirt collar folded on one side only.\n\n\"Buy-ins here start at two hundred.\" On this floor, people left off the ten-thousands.\n\nWhen the doors opened there would be green felt. For now they stayed shut.",
+    "description": "The address Sangchul sent led to a building behind Gangnam-daero. The ground-floor lobby had an unmarked front desk and an elevator with no floor buttons.\n\nThe attendant tapped a card and the doors closed. As the numbers climbed, the mirror showed {name}'s shirt collar folded on one side only.\n\n\"The buy-in here starts at 200.\" The attendant left out the \"ten thousand won.\"\n\nWhen the doors opened, he would see the tables. The elevator was still going up.",
     "choices": [
       {
         "text": "Wait for the doors to open",
-        "result_text": "The doors opened.\n\nThe carpet swallowed footsteps. Three tables; at every seat the chips arrived before the people.\nThe attendant already knew {name}'s name. Sangchul must have called ahead.\n\nThe elevator back down had no floor buttons either."
+        "result_text": "The doors opened.\n\nThe carpet was so thick that he could not hear his own footsteps. There were three tables, and chips had already been set out at every seat.\nThe attendant already knew {name}'s name. Sangchul must have told them in advance.\n\nThere were no floor buttons in the elevator going down either. Even to leave, he had to call the attendant."
       },
       {
         "text": "Say he's going back down",
@@ -270,11 +270,11 @@
     "choices": [
       {
         "text": "Print the statements and write it all down",
-        "result_text": "The convenience-store printer spat out more than thirty pages.\n\nHe marked every line with a ballpoint. Losing days, winning days, losing again. When he wrote the total under the last line, his hand stopped for a moment.\nHe read the number out loud. There was no one in the room but {name}, and he still needed to."
+        "result_text": "More than thirty pages came out of the printer at the convenience store.\n\nHe marked every line with a ballpoint pen. Days he had lost, days he had won, days he had lost again. When he wrote the total under the last line, his hand stopped for a moment.\nHe read the number out loud. No one was listening, but he felt he had to."
       },
       {
         "text": "Sweep it all into a bag and throw it out",
-        "result_text": "The trash bag full of paper was lighter than he expected.\n\nWalking back from the recycling area, one number stayed in his head. He could not tell which receipt it came from.\nBack in his room he switched off the lamp and lay down. The number stayed lit in the dark."
+        "result_text": "The trash bag full of paper was lighter than he expected.\n\nOn the way back from the recycling area one number stayed in his head. He could not tell which receipt it was from.\nBack in his room he turned off the light and lay down. He kept thinking about that number."
       }
     ]
   }

@@ -21,19 +21,19 @@
   {
     "id": "drama_startup_offer",
     "title": "The Startup Offer",
-    "description": "A message from a former colleague.\n\n'Want to join our team? We just got seed funding. I'll give you equity.'\n\nThe company is six months old. No salary — stock options only.\nSuccess means nine figures. Failure means unemployed.\n\nIs there enough nerve to quit and jump in?",
+    "description": "A message from a former colleague.\n\n'Want to join our team? We just got seed funding. I'll give you equity.'\n\nThe company was six months old, his old coworker said. There was no salary, only stock options.\nIf it went well, he would make hundreds of millions of won. If it failed, he would be out of work.\n\n{name} thought about whether he could quit his current job.",
     "choices": [
       {
         "text": "Join them — quit the current job",
-        "result_text": "{name} put in the resignation. The account will drain fast. But if this works — everything changes."
+        "result_text": "{name} handed in his resignation. His bank balance would go down fast now. But if this went well, it would change his life."
       },
       {
         "text": "Decline — stability first",
-        "result_text": "Politely declined. Chose stability. No one knows how that friend's startup will turn out."
+        "result_text": "{name} thanked him but said he could not. He chose the side that paid him every month. How that company would turn out, only time would tell."
       },
       {
         "text": "Negotiate: part-time only",
-        "result_text": "{name} agreed to join on weekends. Keep the day job, keep the option open."
+        "result_text": "{name} decided to help out on weekends only. It was a way to try it without quitting his job."
       }
     ]
   },
@@ -210,11 +210,11 @@
   {
     "id": "drama_burnout_warning",
     "title": "The Burnout Edge",
-    "description": "Monday morning. The alarm went off, but the body won't get up.\n\nHead aching. Chest tight. Don't want to do anything.\nCan't tell if this is burnout or just exhaustion.\n\nStop now and fall behind. Keep going and something will break completely.",
+    "description": "On Monday morning the alarm rang, but he could not get up.\n\nHis head hurt, and his chest was tight. He did not want to do anything.\nHe could not tell if it was burnout or if he was just tired.\n\nIf he rested now, he felt he would fall behind. But if he kept going, he felt his body would really break down.",
     "choices": [
       {
         "text": "Go to the hospital",
-        "result_text": "The doctor said: 'You need to rest.' Decided to tap the brakes for a moment."
+        "result_text": "The doctor said, \"You need to rest.\" {name} decided to cut back on work for the time being."
       },
       {
         "text": "Push through anyway",
@@ -222,7 +222,7 @@
       },
       {
         "text": "Take two days off and reset",
-        "result_text": "Cleared two whole days. Walked, ate, slept. By evening, the smell of rice cooking was good again."
+        "result_text": "He rested for two whole days. He went for walks, ate, and slept. On the second evening the food tasted good for the first time in a while."
       }
     ]
   },

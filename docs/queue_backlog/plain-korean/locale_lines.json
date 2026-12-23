@@ -4007,13 +4007,6 @@
    "zh-CN": "扣掉这个月的生活费，还剩%s。今晚怎么过呢？",
    "zh-TW": "扣掉這個月的生活費，還剩%s。今晚怎麼過呢？"
   },
-  "loss0": {
-   "ko": "알람만 맞추고 누웠다. 잃은 돈이 머릿속에서 지워지려면 며칠은 걸리겠다.",
-   "en": "I set the alarm and lay down. It’ll take days to get that lost money out of my head.",
-   "ja": "アラームだけかけて横になった。なくしたお金が頭から消えるまで、何日かはかかりそうだ。",
-   "zh-CN": "我只设好闹钟就躺下了。亏掉的钱要从脑子里消失，恐怕得好几天。",
-   "zh-TW": "我只設好鬧鐘就躺下了。虧掉的錢要從腦子裡消失，恐怕得好幾天。"
-  },
   "loss1": {
    "ko": "뭘 잘못했는지 적다 보니 커튼 사이로 해가 들었다. 앞으로 며칠은 졸음을 참는 게 일이겠다.",
    "en": "I was still writing down what I’d done wrong when sunlight came through the curtains. For the next few days, just staying awake will be hard work.",
@@ -4146,13 +4139,6 @@
    "ja": "その週、ギャンブルで%s勝った。あの日の勝負は今でもはっきり覚えている。",
    "zh-CN": "那一周我赌博赢了%s。那天的牌局，我到现在还记得清清楚楚。",
    "zh-TW": "那一週我賭博贏了%s。那天的牌局，我到現在還記得清清楚楚。"
-  },
-  "repay0": {
-   "ko": "그날 휴대폰 알림을 다 끄고 잤다. 지금도 가끔 다시 켜고 싶어진다.",
-   "en": "I turned off every alert on my phone that night and slept. I still sometimes want to turn them back on.",
-   "ja": "その夜はスマホの通知を全部切って寝た。今でもときどき、またつけたくなる。",
-   "zh-CN": "那晚我把手机提醒全关了才睡。现在偶尔还是会想再打开。",
-   "zh-TW": "那晚我把手機提醒全關了才睡。現在偶爾還是會想再打開。"
   },
   "repay1": {
    "ko": "그날 밤새 뭘 잘못했는지 적은 노트가 아직 서랍에 있다.",

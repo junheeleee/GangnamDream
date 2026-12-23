@@ -17,18 +17,18 @@
   {
     "id": "callback_daeun_committed_gangnam_eve",
     "title": "An Evening to Do the Math Together",
-    "description": "A message came from Daeun.\n'Free this evening? Let's grab something simple to eat.'\n\nHis current assets were {money}. There was no contract date yet. But he no longer had to plan a home alone.",
+    "description": "A message came from Daeun.\n'Free this evening? Let's grab something simple to eat.'\n\nHe had {money} now. There was no contract date yet. Still, he did not have to worry about finding a home alone anymore.",
     "description_if_known": {
-      "arc_almost_there_seen": "Even after crossing 1 billion won, there was still distance left to 3 billion.\nA message came from Daeun.\n'Free this evening? Let's grab something simple to eat.'\n\nBefore setting a contract date, there was something the two of them could decide: what kind of home he wanted and how he wanted to live in it."
+      "arc_almost_there_seen": "He had passed 1 billion won, but 3 billion was still a long way off.\nA message came from Daeun.\n'Are you free this evening? Let's just have dinner. Something simple.'\n\nThere was something to talk about before any contract. What kind of home they wanted, and how they wanted to live in it."
     },
     "choices": [
       {
         "text": "Go",
-        "result_text": "It was a gukbap place.\nDaeun opened a note on her phone and wrote down two bedrooms and commute time. He entered a blank figure beside the budget.\n\nThere was no apartment to sign for yet. But for the first time, the shape of the home they both wanted sat on the same screen.\nThat note stayed with him longer than the target figure that night."
+        "result_text": "They met at a gukbap place.\nOn her phone Daeun wrote two rooms, and less than an hour to work. {name} was going to write the budget next to it, but he left it blank.\n\nThere was no home they could sign for right now. But for the first time they had written down together what kind of home they wanted.\nThat night {name} looked at that note longer than he looked at his bank balance."
       },
       {
         "text": "Say you need to run the numbers and put it off",
-        "result_text": "'I still have some figures to work through.'\nDaeun replied, 'Okay.'\nHe opened the asset sheet alone. The numbers became more precise, but the space for the home he might share remained blank."
+        "result_text": "'I have some numbers to go over today.'\n'Okay,' Daeun answered.\n{name} opened his spreadsheet again, alone. He got the money to add up more exactly, but he could not write a single line about what kind of home the two of them would live in."
       }
     ]
   },
@@ -69,7 +69,7 @@
     "choices": [
       {
         "text": "Meet them",
-        "result_text": "At the tax accountant's office, he cleared up missed deductions and overlapping products.\nThe refund and savings came to 1.2 million won.\nHe texted Jiyeon to thank her.\n'Bring the paperwork first next time,' she replied."
+        "result_text": "He went to the tax accountant's office and sorted out the deductions he had missed and the products that overlapped.\nWhen the filing was done, he had saved 1.2 million won.\nHe sent Han Jiyeon a thank-you text.\n'Next time, start with the paperwork.' That was her reply."
       },
       {
         "text": "Pass — still want to do it solo",
@@ -110,7 +110,7 @@
   {
     "id": "callback_jaehyuk_exploited_retaliate",
     "title": "Jaehyuk's Counteroffer",
-    "description": "A call from Jaehyuk, out on bail.\n'Hey. I thought about it. This isn't fair.\nI want some of what I paid you back. Don't forget I've got leverage on you too.'\n{name} couldn't tell if he was bluffing.",
+    "description": "A call came from Jaehyuk, who said he was out on bail.\n'Hey. I've been thinking, and this isn't fair.\nI want some of the money I gave you back. And don't forget I've got something on you too.'\nThere was no telling if he was bluffing.",
     "choices": [
       {
         "text": "\"I'm keeping the evidence.\" Return 3 million won and refuse any further demands.",

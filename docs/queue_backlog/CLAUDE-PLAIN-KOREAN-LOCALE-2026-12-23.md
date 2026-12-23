@@ -6,14 +6,14 @@
 
 ## 파일
 
-`plain-korean/locale_lines.json`. 5개 국어, `{파일: {키: {언어: 새 문장}}}`. 모두 818줄이다. `chapter_story`의 키는 `28/b`처럼 달과 칸을 빗금으로 이었다.
+`plain-korean/locale_lines.json`. 5개 국어, `{파일: {키: {언어: 새 문장}}}`. 모두 816줄이다. `life_review`의 `loss0`, `repay0`은 main에 들어간 문장을 따르려고 뺐다. `chapter_story`의 키는 `28/b`처럼 달과 칸을 빗금으로 이었다.
 
 - `locale/career_years.json` 225줄
 - `locale/career_timing.json` 102줄
 - `locale/career_afterword.json` 148줄
 - `locale/after_choice.json` 50줄
 - `locale/career_life.json` 34줄
-- `locale/life_review.json` 46줄
+- `locale/life_review.json` 44줄
 - `locale/year_five_choices.json` 9줄
 - `locale/life_paths.json` 194줄 (수첩의 목표 이야기와 자영업 세 갈래. 세 업종에 복사된 같은 문장 포함)
 - `locale/year_one_continuity.json` 6줄

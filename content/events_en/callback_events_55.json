@@ -2,22 +2,22 @@
   {
     "id": "callback_gangnam_reason_father_echo",
     "title": "It Was Always This",
-    "description": "A night when Gangnam's edge grew close.\n\n{name} paused for a moment.\n\nThere'd been a time when the question surfaced: why Gangnam?\nThe answer then was: \"I wanted to pay back my father's debt — my way.\"\n\nIt's been like that from the start.",
+    "description": "It was a night when Gangnam was not far off anymore.\n\n{name} stopped what he was doing for a moment.\n\nHe had once asked himself why it had to be Gangnam.\nThe answer back then had been, 'Because I want to pay back my father's debt in my own way.'\n\nIt's been like that from the start.",
     "choices": [
       {
         "text": "Does he know I made it?",
-        "result_text": "Even if he's gone, {name} got here on what he gave.\n\n{name} turned the words \"I did it\" over once, silently."
+        "result_text": "His father had a part in his getting this far.\n\n{name} tried saying, 'I did it,' without making a sound."
       },
       {
         "text": "The first thought was right",
-        "result_text": "It was never just about the money.\nSomewhere along the way, what began for Dad had come to feel like it was about the money.\n\n{name} opened the notebook to its first page and looked for a long while at the handwriting from the day 3 billion was first written down."
+        "result_text": "It had not been about the money at first.\nHe had started because of his father, and at some point he had begun to look only at the money.\n\n{name} opened the first page of his notebook and looked at the handwriting from the day he first wrote down 3 billion."
       }
     ]
   },
   {
     "id": "callback_called_father_first_echo",
     "title": "The One Who Calls First",
-    "description": "This time, Dad called first.\n\n\"Hey, son. You doing okay?\"\n\nAnswering the call, {name} remembered calling first once.\nNo reason. Sunday morning.\n\nOn the other end, Dad laughed first.",
+    "description": "This time, Dad called first.\n\n\"Hey, son. You doing okay?\"\n\nAs he answered, {name} remembered the Sunday when he had called first.\nNothing in particular had happened that day either.\n\nOn the other end, Dad laughed first.",
     "choices": [
       {
         "text": "\"Yes, Father. I'm good.\" — short and warm",
