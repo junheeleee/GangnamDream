@@ -112,9 +112,9 @@
     "zh-TW": "「你第一句總是一樣的。」\n「我說什麼了？」\n\n父親清了清喉嚨。「您好，我是{name}。」\n\n連尾音微微上揚的那一下都學得一模一樣。{name}先笑了，父親也跟著笑了。"
   },
   "dec_desk": {
-    "ko": "12월 31일 밤. {name}은 영수증을 한쪽으로 밀고 수첩 첫 장을 폈다.\n\n‘{notebook_motive}’\n\n그 아래 ‘30억. 5년.’이라고 꾹꾹 눌러쓴 자국이 뒷장에까지 나 있었다. 휴대폰에 찍힌 총자산은 {assets}.",
-    "en": "On the last night of December, {name} pushed the receipts aside and opened his notebook to the first page.\n\n“{notebook_motive}”\n\nUnderneath he’d pressed so hard writing “Three billion won. Five years.” that he could feel the letters on the next page. His phone showed total assets of {assets}.",
-    "ja": "大晦日の夜。{name}はレシートを脇に寄せ、手帳の最初のページを開いた。\n\n「{notebook_motive}」\n\nその下に「３０億ウォン。５年」と力を込めて書いた跡が、次のページにまでついていた。携帯に表示された総資産は{assets}。",
+    "ko": "12월 31일 밤. {name}은 영수증을 한쪽으로 밀고 수첩 첫 장을 폈다.\n\n‘{notebook_motive}’\n\n그 아래 ‘30억. 5년.’이라고 꾹꾹 눌러 쓴 자국이 뒷장에서도 만져졌다. 휴대폰에 찍힌 총자산은 {assets}.",
+    "en": "On the last night of December, {name} pushed the receipts aside and opened his notebook to the first page.\n\n“{notebook_motive}”\n\nBelow that, he’d written “Three billion won. Five years.” He’d pressed so hard he could feel the letters on the next page. His phone showed total assets of {assets}.",
+    "ja": "大晦日の夜。{name}はレシートを脇に寄せ、手帳の最初のページを開いた。\n\n「{notebook_motive}」\n\nその下には「３０億ウォン。５年」。よほど強く書いたのか、次のページにも指でなぞれるほどの跡が残っていた。携帯に表示された総資産は{assets}。",
     "zh-CN": "十二月三十一日晚上，{name}把一摞收据推到一旁，翻开记事本第一页。\n\n“{notebook_motive}”\n\n下面写着“30亿韩元。5年。”落笔太重，下一页都能摸到笔痕。手机上显示的总资产是{assets}。",
     "zh-TW": "十二月三十一日晚上，{name}把一疊收據推到一旁，翻開記事本第一頁。\n\n「{notebook_motive}」\n\n下面寫著「30億韓元。5年。」下筆太重，下一頁都摸得到筆痕。手機上顯示的總資產是{assets}。"
   },
