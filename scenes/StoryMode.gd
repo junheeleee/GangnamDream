@@ -36,6 +36,7 @@ const STORY_DEMO_RETURN_SCENE := \
 	"res://playtests/order124/StoryChoiceM1M6Playtest.tscn"
 const STORY_DEMO_SESSION_SCHEMA := 1
 const STORY_DEMO_MANUAL_SLOT := 10
+const REUNION := preload("res://systems/BarracksReunion.gd")
 const LOCKER := preload("res://systems/FirstLocker.gd")
 const W4_TEMPTATION := "arc_temptation_01"
 const W4_TEMPTATION_CUTS := preload("res://assets/w4_temptation_result_cuts.tres")
@@ -2981,6 +2982,8 @@ func build_save_resume_context() -> Dictionary:
 			"next_serial": _dialogue_log_next_serial,
 		},
 	}
+	if _current.has("reunion_replies"):
+		resume_context["reunion_replies"] = _current.reunion_replies
 	if _current.has("locker_step"):
 		resume_context["locker_step"] = _current.locker_step
 		resume_context["locker_reply"] = _current.locker_reply
@@ -4148,6 +4151,13 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 			return source
 		if FULL_STORY_FLOW.is_full_run() and id in [LOCKER.OFFER, LOCKER.BANK, LOCKER.SHIFT, LOCKER.TRACE]:
 			return LOCKER.resolve(source, _pending_restore_context, result_page)
+		if FULL_STORY_FLOW.is_full_run():
+			if id in REUNION.FOLLOW:
+				return REUNION.resolve(source, _pending_restore_context, result_page)
+			if id == REUNION.FIRST:
+				var night := REUNION.resolve(source, _pending_restore_context, result_page)
+				if night.has("reunion_replies"):
+					return night
 		# Do not replace a police interview already on screen in an older save.
 		if _pending_restore_context.get("event_id") == id and not _pending_restore_context.get("december_call", false):
 			return YEAR_ONE_CONTINUITY.locker_record(source)
@@ -4171,6 +4181,8 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if event_id == REUNION.FIRST and _current.has("reunion_replies") and not _read_only_replay:
+		return REUNION.resolve(localized, _current, _pending_after_result)
 	if event_id in [LOCKER.OFFER, LOCKER.BANK] and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		return LOCKER.resolve(localized, _current, _pending_after_result)
 	var curation_year := int(localized.get("year_scene_year", 0))
@@ -7051,7 +7063,7 @@ func _dialogue_log_display_entries() -> Array:
 	# Replies in a multi-step offer keep the same weekly event ID. Earlier
 	# prompts were read in full before their choices and are safe to show.
 	var last_reply := 0
-	if _current.has("locker_step") and not _pending_after_result:
+	if (_current.has("locker_step") or _current.has("reunion_replies")) and not _pending_after_result:
 		for i in range(_dialogue_log_entries.size() - 1, -1, -1):
 			var row: Dictionary = _dialogue_log_entries[i]
 			if row.event_serial != _dialogue_log_event_serial:
@@ -7261,7 +7273,7 @@ func _render_current():
 	var cold_w57_result := _is_w57_medication_scene() \
 		and str(_pending_restore_context.get("event_id", "")) == W57_FATHER_MEDICATION \
 		and str(_pending_restore_context.get("phase", "")) == "result"
-	_full_w19_reunion = str(_current.get("id", "")) == W19_JAEHYUK_REUNION \
+	_full_w19_reunion = str(_current.get("id", "")) == W19_JAEHYUK_REUNION and not _current.has("reunion_replies") \
 		and not _read_only_replay and not _is_public_story_demo() \
 		and GameState.story_return_scene != STORY_DEMO_RETURN_SCENE \
 		and FULL_STORY_FLOW.is_full_run() and FULL_STORY_FLOW.valid_session()
@@ -7515,6 +7527,10 @@ func _play_current_paragraph_audio(paragraph_index: int) -> void:
 		AudioManager.stop_sound("handset_tv")
 	if event_id == "arc_father_passing" and paragraph_index >= 2:
 		BGMPlayer.clear_ambience_immediate()
+	if _current.has("reunion_replies"):
+		if not _pending_after_result and paragraph_index == _current.get("vibration_at", -1):
+			AudioManager.play("phone_vibrate", -7.0)
+		return
 	BGMPlayer.play_scene_paragraph_music(_current, _event_cg_id, paragraph_index)
 	if event_id == LOCKER.OFFER and _current.has("locker_step"):
 		# The same phone cue follows the incoming text, not the old paragraph
@@ -7670,7 +7686,7 @@ func _maybe_change_event_background(paragraph_index: int) -> void:
 	_configure_living_scene()
 	# Location-driven ambience follows the rendered place on every prose
 	# cut. Authored sound sequences retain their own paragraph cues.
-	if BGMPlayer.scene_audio_intent_mode(str(_current.get("id", ""))) == "rendered_profile":
+	if _current.has("reunion_replies") or BGMPlayer.scene_audio_intent_mode(str(_current.get("id", ""))) == "rendered_profile":
 		BGMPlayer.update_event_ambience(_current, "", bg_id)
 
 func _w8_result_background_for_page(page_index: int) -> String:
@@ -8760,6 +8776,10 @@ func _w133_listing_is_public(event: Dictionary) -> bool:
 	return choices.size() == 5 and GameState.choice_available(event, choices[3])
 
 func _initial_story_presentation(event: Dictionary) -> Dictionary:
+	if event.has("reunion_replies"):
+		if event.reunion_replies.length() in [0, REUNION.LAST]:
+			return {"channel": "narration", "participants": ["player"], "portrait_role": "none"}
+		return {"channel": "in_person", "participants": ["player", "jaehyuk"], "portrait_role": "present"}
 	var tags: Array = event.get("tags", [])
 	if "year_close" in tags and "year4" in tags and "jiyeon" in tags:
 		return {"channel": "video_call", "participants": ["player", "jiyeon"],
@@ -9092,6 +9112,8 @@ func _place_story_name(by_portrait: bool) -> void:
 
 
 func _dialogue_section() -> Dictionary:
+	if _current.has("reunion_replies"):
+		return {}
 	if not _pending_after_result and _current.get("id") == M23_PARENTS and not _visit_score.is_empty():
 		return _visit_score
 	var score: Dictionary = DataRegistry.story_rules.get("dialogue_staging", {}).get(str(_current.get("id", "")), {})
@@ -11457,7 +11479,7 @@ func _show_choices():
 		group.modulate = Color(1, 1, 1, 0)
 		group.scale = Vector2(0.986, 0.986)
 		_choice_box.add_child(group)
-		var hold_seconds := 0.0 if _read_only_replay or ch.has("locker_prompt") \
+		var hold_seconds := 0.0 if _read_only_replay or ch.has("locker_prompt") or ch.has("scene_prompt") \
 			else _hold_choice_seconds(str(_current.get("id", "")), i)
 		var btn = _make_choice_button(_choice_caption(ch, i), i, display_n, hold_seconds)
 		group.add_child(btn)
@@ -12062,14 +12084,17 @@ func _apply_choice_result_visual(choice: Dictionary) -> void:
 
 # A text reply or a walk to the station must not seal a weekly decision,
 # consume a PIN, award money, or create a second scheduled event.
-func _locker_step(next: Dictionary, index: int) -> void:
+func _advance_prompt(next: Dictionary, index: int) -> void:
 	_record_dialogue_choice(_current.choices[index], index)
 	_stop_story_choice_countdown()
 	_cancel_hold_choice_tween()
 	_set_choice_dock_active(false)
 	_set_portrait_choice_focus(false)
 	_showing_choices = false
-	_current_transition_mode = "explicit_move" if next.background != _current.background else ""
+	# A portrait cut at the new table must start on the first paragraph,
+	# never on the final page index of the previous conversation.
+	_para_index = 0
+	_current_transition_mode = "explicit_move" if _resolve_story_background_id(next.background) != _event_background_id else ""
 	_current = next
 	EventManager.current_event = _current
 	AudioManager.play("ink_confirm", -6.0)
@@ -12089,13 +12114,19 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
+	if _current.has("reunion_replies") and choice.get("scene_prompt", false):
+		if _showing_choices:
+			var path := str(_current.reunion_replies) + str(idx)
+			var fresh: Dictionary = DataRegistry.find_event(REUNION.FIRST)
+			_advance_prompt(REUNION.resolve(fresh, {"id": REUNION.FIRST, "reunion_replies": path}, false), idx)
+		return
 	if _current.has("locker_step"):
 		if not _showing_choices:
 			return
 		var next := LOCKER.next_step(_current, idx)
 		if not next.is_empty():
 			if next.locker_step != "signed":
-				_locker_step(next, idx)
+				_advance_prompt(next, idx)
 				return
 			# All payment sizes settle the same original bank option.
 			_current = next

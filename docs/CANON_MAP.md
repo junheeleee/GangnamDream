@@ -117,6 +117,8 @@ Events: `arc_jaehyuk_01_reunion`, `arc_jaehyuk_01b_real_face`, `arc_jaehyuk_02_b
 
 Purpose: turn Minjun's old debt wound into an active temptation. This is the core fraud/moral-collapse branch.
 
+After the new W50 reunion, both contact names preserve the station photo. Jaehyuk lends Minjun his red scarf before the first train. The earlier street-stall selfie remains in old saves.
+
 Visual canon: `cg_jaehyuk_reveal` belongs only to the hotel-lounge pitch where documents and a drink separate Minjun and Jaehyuk. Ghost discovery, its artifact aftermath, and the guarantee mirror occur in Minjun's actual current housing; Jaehyuk is not physically present there.
 
 ### 7. Father Arc

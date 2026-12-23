@@ -1,0 +1,408 @@
+{
+  "title": {
+    "ko": "같은 내무반",
+    "en": "Back in the Barracks",
+    "ja": "同じ内務班",
+    "zh-CN": "同一个班的老战友",
+    "zh-TW": "同一班的弟兄"
+  },
+  "print_title": {
+    "ko": "첫차 타기 전",
+    "en": "Before the First Train",
+    "ja": "始発に乗る前",
+    "zh-CN": "赶头班车之前",
+    "zh-TW": "搭首班車前"
+  },
+  "midnight": {
+    "ko": "“……최재혁?”\n“오. 바로 맞히네?”\n\n“야, 너 어디야!”\n목소리가 어찌나 크게 나왔는지 {name}은 제 입을 손으로 막았다.",
+    "en": "“…Choi Jaehyuk?”\n“Hey. Got it in one.”\n\n“Where the hell are you?”\n{name} clapped a hand over his mouth. He’d practically shouted.",
+    "ja": "「……チェ・ジェヒョク？」\n「おっ、一発で当てたな」\n\n「おい、今どこだよ！」\n思わず大声が出て、{name}は自分の口を手でふさいだ。",
+    "zh-CN": "“……崔宰赫？”\n“哟，一猜就中啊？”\n\n“你小子在哪儿呢！”\n声音大得吓了自己一跳，{name}赶紧捂住了嘴。",
+    "zh-TW": "「……崔宰赫？」\n「喔，一猜就中耶。」\n\n「你這傢伙在哪裡啊！」\n聲音大得連自己都嚇了一跳，{name}趕緊摀住嘴。"
+  },
+  "ring": {
+    "ko": "모르는 번호로 전화가 왔다. {name}이 숨을 들이마시자 상대가 먼저 웃었다.\n“너 아직도 전화 받을 때 숨부터 들이마시냐?”\n\n“……최재혁?”\n“오. 바로 맞히네?”",
+    "en": "The number was unfamiliar. As {name} drew breath, the caller laughed.\n“You still do that little gasp before you say hello?”\n\n“…Choi Jaehyuk?”\n“Hey. Got it in one.”",
+    "ja": "知らない番号からだった。{name}が息を吸うと、相手が先に笑った。\n「お前、今でも電話に出る時、先に息吸うんだな」\n\n「……チェ・ジェヒョク？」\n「おっ、一発で当てたな」",
+    "zh-CN": "来电是个陌生号码。{name}刚吸了口气，对方就笑了。\n“你怎么接电话还是先吸一口气啊？”\n\n“……崔宰赫？”\n“哟，一猜就中啊？”",
+    "zh-TW": "手機響了，是個陌生號碼。{name}才吸了口氣，對方就笑了。\n「你接電話怎麼還是會先吸一口氣啊？」\n\n「……崔宰赫？」\n「喔，一猜就中耶。」"
+  },
+  "uniform": {
+    "ko": "통화 중에 사진이 한 장 왔다. 군복을 입고 어깨동무를 한 두 사람. 전역하고 십 년 만에 듣는 목소리였다.\n\n“신촌 굴다리 지나서 맨 끝 포장마차. 지금 올 수 있어?”\n{name}은 벌써 한쪽 팔을 패딩 소매에 꿰고 있었다.",
+    "en": "A photo came through while they were talking. Two men in uniform, their arms around each other. He hadn’t heard that voice since they got out of the army ten years ago.\n\n“Last tent past the underpass in Sinchon. Can you get here now?”\n{name} already had one arm in his jacket.",
+    "ja": "話しているうちに写真が一枚届いた。軍服姿で肩を組んだ二人。除隊以来、十年ぶりに聞く声だった。\n\n「新村のガードくぐって、一番奥の屋台。今から来られるか？」\n{name}はもうダウンに片腕を通していた。",
+    "zh-CN": "电话还没挂，手机上就收到了一张照片。两个人穿着军装，勾肩搭背。退伍十年了，还是头一回听到这个声音。\n\n“新村，过了铁路桥底下那个涵洞，最里头那家路边摊。现在能来吗？”\n{name}已经把一条胳膊伸进了羽绒服袖子里。",
+    "zh-TW": "電話還沒掛，手機就收到一張照片。兩個人穿著軍服，勾著彼此的肩。退伍十年，還是第一次聽見這個聲音。\n\n「新村，穿過鐵路橋底下那條涵洞，最裡面那攤。現在能過來嗎？」\n{name}已經把一隻手伸進羽絨外套的袖子裡了。"
+  },
+  "pick00": {
+    "ko": "“거기 꼼짝 마. 뛰어갈게.”",
+    "en": "“Don’t move. I’ll run.”",
+    "ja": "「そこ動くなよ。走ってくから」",
+    "zh-CN": "“别动啊，我跑过去。”",
+    "zh-TW": "「你別跑啊。我跑過去。」"
+  },
+  "pick01": {
+    "ko": "“뭐 먹냐? 내 것도 좀 남겨 놔.”",
+    "en": "“What are you eating? Save me some.”",
+    "ja": "「何食ってんの？　俺の分も残しとけよ」",
+    "zh-CN": "“吃什么呢？给我留点儿。”",
+    "zh-TW": "「在吃什麼？留一點給我。」"
+  },
+  "run0": {
+    "ko": "“야, 천천히 와. 넘어진다.”\n계단을 다 내려가서야 양말이 짝짝이인 걸 알았다. 그대로 뛰었다.",
+    "en": "“Slow down. You’ll trip.”\nHe got to the bottom of the stairs before he noticed his socks didn’t match. He took off running anyway.",
+    "ja": "「おい、ゆっくり来いよ。転ぶぞ」\n階段を下りきってから、靴下が左右ちぐはぐなのに気づいた。そのまま走った。",
+    "zh-CN": "“慢点儿，别摔了。”\n下完楼梯才发现两只袜子不一样。他也顾不上了，拔腿就跑。",
+    "zh-TW": "「慢慢來啦，小心跌倒。」\n下了樓梯才發現兩腳的襪子不一樣。他也沒管，拔腿就跑。"
+  },
+  "run1": {
+    "ko": "“어묵. 늦으면 국물밖에 없다.”\n전화를 끊는 것도 잊고 뛰었다. 주머니에서 재혁이 웃었다. “야, 숨소리 다 들려.”",
+    "en": "“Fish cakes. Take your time and you’ll get broth.”\nHe forgot to hang up. Jaehyuk laughed from his pocket. “I can hear you panting.”",
+    "ja": "「おでん。遅いと汁しか残んねえぞ」\n電話を切るのも忘れて走った。ポケットの中でジェヒョクが笑った。「お前、息遣い丸聞こえだぞ」",
+    "zh-CN": "“鱼饼。来晚了可就剩汤了。”\n他连电话都忘了挂就跑了起来。口袋里传来宰赫的笑声。“喂，你喘气我都听得见。”",
+    "zh-TW": "「魚板。太晚來就只剩湯囉。」\n他跑起來連電話都忘了掛。口袋裡傳來宰赫的笑聲。「欸，你喘成這樣我都聽得到。」"
+  },
+  "stall": {
+    "ko": "비닐을 걷자 재혁이 벌떡 일어나다 의자를 넘어뜨렸다. 코트 소매에 어묵 국물이 튀었다.\n\n“뭐야, 그 코트. 선보러 가냐?”\n“넌 왜 이렇게 늙었냐?”\n\n둘이 끌어안았다. 재혁이 {name}을 번쩍 들어 올리려다 허리를 짚었다. 아주머니가 혀를 차며 의자를 세워 줬다.\n\n자리에 앉자 재혁이 물컵부터 밀어 줬다.\n“훈련 끝나면 너 기침했잖아. 내가 맨날 물 떠다 줬지.”\n“발로 차면서 줬지.”\n“차야 일어나니까.”",
+    "en": "As he lifted the plastic flap, Jaehyuk leapt up, knocking his chair over. Broth splashed up his coat sleeve.\n\n“Look at that coat. Got a blind date?”\n“What happened to you? You got old!”\n\nThey hugged. Jaehyuk tried to lift {name} off the ground and grabbed his lower back instead. The lady running the stall clucked and righted the chair.\n\nAs soon as they sat, Jaehyuk slid a cup of water across.\n“You used to cough after drills. I always brought you water.”\n“With a kick.”\n“Only way to get you up.”",
+    "ja": "ビニールをめくると、ジェヒョクが勢いよく立ち上がって椅子を倒した。コートの袖におでんの汁がはねた。\n\n「何だよそのコート。見合いか？」\n「お前、老けたなあ！」\n\n二人は抱き合った。ジェヒョクは{name}を抱え上げようとして腰を押さえた。屋台のおばちゃんが舌打ちしながら椅子を起こしてくれた。\n\n座るなり、ジェヒョクが水の入ったコップを押してよこした。\n「訓練のあと、よく咳き込んでたろ。いつも俺が水くんできてやったよな」\n「蹴りながらな」\n「蹴らなきゃ起きねえからだろ」",
+    "zh-CN": "塑料帘子一掀，宰赫猛地站了起来，撞翻了椅子。鱼饼汤溅到了大衣袖子上。\n\n“穿这么好的大衣，相亲去啊？”\n“你怎么老成这样了！”\n\n两人抱在了一起。宰赫想把{name}整个儿抱起来，刚一使劲就扶住了腰。老板娘啧了一声，替他们扶起了椅子。\n\n一坐下，宰赫先推了杯水过来。\n“以前一训练完你就咳嗽，每次都是我给你打水吧？”\n“还得踹我一脚。”\n“不踹你起得来吗？”",
+    "zh-TW": "塑膠簾一掀，宰赫猛然站起來，撞翻了椅子。魚板湯濺到大衣袖子上。\n\n「穿這麼好的大衣，去相親喔？」\n「你怎麼老成這樣啦！」\n\n兩個人抱在一起。宰赫想把{name}整個人抱起來，才一使力就扶住了腰。老闆娘嘖了一聲，替他們扶起椅子。\n\n才剛坐下，宰赫就先推了杯水過來。\n「以前操完你就一直咳，每次都是我去裝水給你喝吧？」\n「還會順便踹我一腳。」\n「不踹你哪爬得起來。」"
+  },
+  "card": {
+    "ko": "눈 치우다 부러뜨린 삽 얘기가 나왔다. 들킬까 봐 둘이 눈밭에 묻어 놓고, 봄에 눈 녹을 생각은 못 했다.\n\n“너 마지막 행군 때 내 군장까지 메고 갔잖아. 중대장이 왜 두 개냐니까 다 제 겁니다, 이러고.”\n“내가? 그건 기억 안 나는데.”\n\n“넌 나한테 전화카드 줬잖아. 집에 전화 못 하고 있으니까. 오천 원짜리 새거.”\n“내가?”\n\n{name}은 카드에 그려진 해바라기까지 기억났다. 재혁은 통 모르겠다고 했다.\n“야, 군장 들어 줘서 고맙다. 됐냐? 이제 네 차례야.”\n“그래. 전화카드 고맙다, 인마.”",
+    "en": "They got to talking about the shovel they’d snapped clearing snow. They’d buried it in a snowbank to hide it. Neither had thought as far ahead as spring.\n\n“That last march, you carried my pack too. The captain asked why you had two. ‘Both mine, sir!’”\n“I did? I don’t remember that.”\n\n“You gave me a phone card when I couldn’t call home. Five thousand won, brand new.”\n“I did?”\n\n{name} even remembered the sunflower on it. Jaehyuk drew a blank.\n“Well, thanks for carrying my pack. There. Your turn.”\n“Thanks for the phone card, you idiot.”",
+    "ja": "雪かきで折ったスコップの話になった。ばれないように二人で雪に埋めた。春になれば雪が解けるなんて、二人とも考えもしなかった。\n\n「最後の行軍で俺の背嚢まで背負ってくれたろ。中隊長になんで二つあるって聞かれて、『両方とも自分のです！』って」\n「俺が？　覚えてねえな」\n\n「お前は俺にテレカくれたろ。実家に電話できずにいた時。五千ウォンの新品」\n「俺が？」\n\n{name}はカードのひまわりの絵まで覚えていた。ジェヒョクはさっぱりだと言った。\n「じゃ、背嚢持ってくれてありがとな。ほら、お前の番」\n「テレカありがとよ、ばか」",
+    "zh-CN": "两人聊起了扫雪时弄断的那把铁锹。怕挨骂，他俩把铁锹埋进了雪里。谁也没想到，开春了雪就化了。\n\n“最后一次拉练，你把我的背包也背上了。连长问你怎么背俩，你说，报告，都是我的！”\n“我？怎么一点儿印象都没有。”\n\n“你还给过我一张电话卡呢。那会儿我没钱给家里打电话。五千韩元的，崭新的。”\n“我给的？”\n\n{name}连卡上印着向日葵都记得，宰赫却怎么也想不起来。\n“行，谢谢你帮我背包。轮到你了。”\n“谢了啊，臭小子。谢谢你的电话卡。”",
+    "zh-TW": "兩人聊起了鏟雪時弄斷的那把鏟子。怕被發現，兩人把鏟子埋進雪堆裡。誰也沒想到，春天一到雪就融了。\n\n「最後一次行軍，你連我的背包都背了。連長問你怎麼背兩個，你還說，報告，都是我的！」\n「我？怎麼一點印象都沒有。」\n\n「你還送過我電話卡啊。那時候我沒錢打電話回家。五千韓元的，全新的。」\n「我送的？」\n\n{name}連卡片上印的向日葵都記得，宰赫卻怎麼也想不起來。\n「好啦，謝謝你幫我背背包。換你了。」\n「謝啦，臭小子。謝謝你的電話卡。」"
+  },
+  "mother": {
+    "ko": "새벽 두 시. 탁자 위에서 재혁의 휴대폰이 떨렸다. 화면에 ‘엄마’가 떴다.\n\n“새해엔 내려간다고 했는데 못 갔어. 받으면 우실 텐데. 그럼 나도 울거든.”\n재혁이 전화기를 밀어 줬다.\n\n“네가 좀 받아 봐. 엄마 너 좋아해. 휴가 때 와서 밥 네 그릇 먹은 놈.”\n“다섯 그릇이야.”",
+    "en": "At two in the morning, Jaehyuk’s phone buzzed on the table. Mom.\n\n“I promised I’d go home for New Year’s. Didn’t make it. She’ll cry if I pick up. Then I’ll cry.”\nHe slid the phone across.\n\n“You take it. Mom loves you. The kid who ate four bowls of rice on leave.”\n“Five.”",
+    "ja": "午前二時。テーブルの上でジェヒョクの携帯が震えた。画面には「母さん」。\n\n「正月には帰るって言ったのに帰れなくてさ。出たら泣くんだよ。そしたら俺も泣いちゃうし」\nジェヒョクが携帯を押してよこした。\n\n「お前出てよ。母さん、お前のこと好きだから。休暇でうちに来て飯四杯食ったやつ」\n「五杯だよ」",
+    "zh-CN": "凌晨两点，桌上的手机振了起来。宰赫的屏幕上亮着一个“妈”字。\n\n“说好元旦回家的，没回去。我一接她准哭。她一哭，我也得哭。”\n宰赫把手机推了过来。\n\n“你帮我接吧。我妈可喜欢你了，休假来我家吃了四碗饭那小子。”\n“五碗。”",
+    "zh-TW": "凌晨兩點，桌上的手機震了起來。宰赫的螢幕上亮起一個「媽」字。\n\n「說好元旦要回家的，結果沒回去。電話一接她一定會哭，她哭我就跟著哭。」\n宰赫把手機推了過來。\n\n「你幫我接啦。我媽很喜歡你啊，放假來我家吃了四碗飯那個。」\n「五碗好不好。」"
+  },
+  "pick10": {
+    "ko": "전화를 받는다. “어머니, 저예요!”",
+    "en": "Pick up. “Hi! Remember me?”",
+    "ja": "電話に出る。「おばさん、お久しぶりです！」",
+    "zh-CN": "接起电话。“阿姨，是我呀！”",
+    "zh-TW": "接起電話。「阿姨，是我啦！」"
+  },
+  "pick11": {
+    "ko": "통화 버튼을 누르고 재혁의 귀에 대 준다",
+    "en": "Answer and hold the phone to Jaehyuk’s ear",
+    "ja": "通話ボタンを押してジェヒョクの耳に当てる",
+    "zh-CN": "按下接听键，把手机贴到宰赫耳边",
+    "zh-TW": "按下接聽鍵，把手機貼到宰赫耳邊"
+  },
+  "answer0": {
+    "ko": "“누구? 혹시…… 다섯 그릇?”\n“네, 어머니. {name}이요.”\n수화기 너머로 텔레비전 소리가 작아졌다.\n\n“재혁이 밥은 먹고 다니니? 물어보면 맨날 먹었대.”\n“잘 먹어요. 방금 제 것까지 뺏어 먹었어요.”\n재혁이 입 모양으로만 ‘야’ 했다.\n\n“너희 둘이 같이 있으면 걱정이 없다. 언제 같이 와. 이번엔 여섯 그릇 해 줄게.”\n\n통화가 끝나고도 재혁은 고개를 숙인 채 빈 꼬치를 나란히 놓고 있었다. {name}은 못 본 척 계란말이를 시켰다.",
+    "en": "“Who’s this? Wait. Five Bowls?”\n“Yes, it’s {name}!”\nThe TV went quiet on her end.\n\n“Is Jaehyuk eating properly? He always says he’s eaten.”\n“Oh, he eats. He just stole half my dinner.”\nJaehyuk mouthed, “Hey!”\n\n“I don’t worry when you two are together. Come down sometime. I’ll make you six bowls.”\n\nLong after the call ended, Jaehyuk sat with his head down, lining up empty skewers. {name} pretended not to notice and ordered a rolled omelet.",
+    "ja": "「どなた？　ひょっとして……ご飯五杯の？」\n「はい、{name}です」\n電話の向こうでテレビの音が小さくなった。\n\n「ジェヒョク、ちゃんとご飯食べてる？　いつ聞いても食べたって言うのよ」\n「食べてますよ。さっきも僕の分まで取られました」\nジェヒョクが声を出さずに「おい」と言った。\n\n「二人が一緒なら安心ね。今度一緒においで。六杯用意しとくから」\n\n電話が切れても、ジェヒョクは下を向いて空の串をそろえていた。{name}は気づかないふりで卵焼きを頼んだ。",
+    "zh-CN": "“谁呀？难道是……五碗饭？”\n“对，阿姨，我是{name}。”\n电话那头的电视声小了下去。\n\n“宰赫好好吃饭了吗？每次问他都说吃了。”\n“吃得可好了，刚还把我那份也抢了。”\n宰赫冲他做了个口型。“喂！”\n\n“你俩在一块儿我就放心了。哪天一起来啊，这回给你盛六碗。”\n\n挂了电话，宰赫还低着头，把空竹签一根根排齐。{name}装作没看见，又点了一份鸡蛋卷。",
+    "zh-TW": "「哪位啊？該不會是……五碗飯？」\n「對啊，阿姨，我是{name}。」\n電話那頭的電視聲小了下來。\n\n「宰赫有沒有好好吃飯啊？每次問他都說吃過了。」\n「吃得可多了，剛剛還搶了我那份。」\n宰赫對著他比了個「喂」的嘴型。\n\n「你們兩個在一起我就放心了。改天一起來，這次給你盛六碗。」\n\n掛了電話，宰赫還低著頭，把竹籤一根根排整齊。{name}裝作沒看見，多點了一份煎蛋捲。"
+  },
+  "answer1": {
+    "ko": "“야, 이…… 어, 엄마!”\n재혁이 발끝으로 {name}의 정강이를 찼다. 전화기는 그대로 귀에 대 줬다.\n\n“응. 안 울어. {name}이랑 있어. 응, 밥 많이 먹던 애.”\n재혁의 코끝이 빨개졌다. “미안해. 설엔 갈게. 진짜로.”\n\n“설에 가라.”\n“갈 거야.”\n재혁이 소매로 코를 훔쳤다. 어묵 국물이 묻은 쪽이었다. “아, 짜.”\n\n{name}은 탁자를 치며 웃었다. 재혁이 건너편에 앉아 새 휴지를 한 장씩 뽑아 던졌다.",
+    "en": "“What the… Oh, hi, Mom!”\nJaehyuk kicked {name} in the shin. He kept the phone right where it was.\n\n“No, I’m not crying. I’m with {name}. Yeah, the one who ate all that rice.”\nThe tip of Jaehyuk’s nose turned red. “Sorry, Mom. I’ll come for Lunar New Year. I promise.”\n\n“You’d better go.”\n“I will.”\nJaehyuk wiped his nose on his sleeve. The one with the broth on it. “God, that’s salty.”\n\n{name} pounded the table, laughing. Jaehyuk pulled tissues out of the box one by one and threw them at him.",
+    "ja": "「おい、こら……あ、母さん！」\nジェヒョクがつま先で{name}のすねを蹴った。携帯はそのまま耳に当てておいた。\n\n「うん、泣いてないよ。{name}と一緒。そう、ご飯いっぱい食べたやつ」\nジェヒョクの鼻先が赤くなった。「ごめん。旧正月には帰るから。ほんとに」\n\n「旧正月、ちゃんと帰れよ」\n「帰るよ」\nジェヒョクが袖で鼻をぬぐった。おでんの汁がはねた方だった。「うわ、しょっぱ」\n\n{name}はテーブルをたたいて笑った。向かいからジェヒョクがティッシュを一枚ずつ抜いて投げつけてきた。",
+    "zh-CN": "“你小子……哎，妈！”\n宰赫用鞋尖踢了{name}的小腿一下。手机还贴在耳边。\n\n“嗯，没哭。跟{name}在一块儿呢。对，特能吃饭那个。”\n宰赫的鼻尖红了。“对不起，妈。过年我一定回去。真的。”\n\n“过年记得回去啊。”\n“知道了。”\n宰赫抬起袖子擦了擦鼻子。偏偏是溅了鱼饼汤的那边。“呸，真咸。”\n\n{name}笑得直拍桌子。宰赫坐在对面，抽一张纸巾就往他身上扔一张。",
+    "zh-TW": "「喂，你這……喔，媽！」\n宰赫用鞋尖踢了{name}的小腿一下。手機還是貼在耳邊。\n\n「嗯，沒哭啦。跟{name}在一起。對，很會吃飯那個。」\n宰赫的鼻頭紅了。「對不起，媽。過年我一定回去。真的。」\n\n「過年記得回去啊。」\n「會啦。」\n宰赫抬起袖子擦了擦鼻子。偏偏是濺到魚板湯的那邊。「呸，好鹹。」\n\n{name}笑得直拍桌子。宰赫坐在對面，抽一張面紙就朝他丟一張。"
+  },
+  "bill": {
+    "ko": "계산서가 오자 둘이 동시에 일어났다. 서로 지갑을 뺏겠다고 실랑이를 하자 아주머니가 물컵 두 개를 내려놨다.\n“먼저 마시는 총각이 내. 시끄러워 죽겠네.”\n\n{name}이 컵에 입을 대자 재혁이 코를 찡그리고 중대장 흉내를 냈다.\n“군장이 왜 두 갠가?”\n\n물을 뿜는 사이 재혁이 빈 컵을 뒤집어 보였다. 계산은 재혁이 했다.",
+    "en": "They both jumped up when the bill came. As they wrestled for each other’s wallets, the owner set down two cups of water.\n“First one to finish gets to pay. Give my ears a rest.”\n\nAs {name} raised his cup, Jaehyuk wrinkled his nose and put on the captain’s voice.\n“Soldier, why have you got two packs?”\n\nBy the time he finished sputtering, Jaehyuk had turned his empty cup upside down. Jaehyuk paid.",
+    "ja": "伝票が来ると二人は同時に立った。互いの財布を取り上げようともみ合っていると、おばちゃんが水を二つ置いた。\n「先に飲み干した方がおごりな。うるさくてかなわないよ」\n\n{name}がコップに口をつけたとたん、ジェヒョクが鼻にしわを寄せて中隊長のまねをした。\n「どうして背嚢が二つある！」\n\n水を吹き出した隙に、ジェヒョクが空のコップを伏せてみせた。勘定はジェヒョクが払った。",
+    "zh-CN": "账单一来，两人同时起身，抢着要把对方的钱包夺过来。老板娘往桌上放了两杯水。\n“谁先喝完谁付钱。吵死了。”\n\n{name}刚把杯子凑到嘴边，宰赫就皱起鼻子，学起了连长。\n“你怎么背了两个包！”\n\n一口水喷出来的工夫，宰赫已经把空杯子倒扣了过来。这顿他请了。",
+    "zh-TW": "帳單一來，兩人同時站起來，搶著要拿走對方的皮夾。老闆娘往桌上放了兩杯水。\n「誰先喝完誰付錢。吵死人了。」\n\n{name}才把杯子湊到嘴邊，宰赫就皺起鼻子，學起了連長。\n「你為什麼背兩個背包！」\n\n一口水噴出來的工夫，宰赫已經把空杯子倒扣在桌上。這頓他請了。"
+  },
+  "walk": {
+    "ko": "첫차를 기다리다 한강까지 걸었다. 다리 위에선 목청껏 소리를 질러야 겨우 말이 들렸다.\n\n“근데 너 왜 연락 끊었냐?”\n웃으며 묻던 재혁이 걸음을 늦췄다. {name}은 번호를 바꾸고도 재혁에게 알려 주지 않았다.",
+    "en": "They walked down to the Han to kill time before the first train. On the bridge, they had to shout over the wind.\n\n“So why’d you disappear on me?”\nJaehyuk was smiling, but his steps slowed. {name} had changed his number and never told him.",
+    "ja": "始発を待つ間に漢江まで歩いた。橋の上は大声で叫んでやっと聞こえるほど風が強かった。\n\n「で、お前、なんで連絡くれなくなったんだよ」\n笑ってそう聞いたジェヒョクの足が緩んだ。{name}は番号を変えた時、ジェヒョクに知らせなかった。",
+    "zh-CN": "等头班车的时候，两人一路走到了汉江边。桥上风大，得扯着嗓子喊才能听清。\n\n“对了，你后来怎么就不跟我联系了？”\n宰赫笑着问，脚步却慢了下来。{name}换了号码，一直没告诉他。",
+    "zh-TW": "等首班車的時候，兩人一路走到漢江邊。橋上風很大，得放聲大喊才聽得清楚。\n\n「欸，後來怎麼就不跟我聯絡了？」\n宰赫笑著問，腳步卻慢了下來。{name}換了號碼，一直沒告訴他。"
+  },
+  "pick20": {
+    "ko": "“아버지가 보증을 잘못 섰어. 그때부터 집이 좀……”",
+    "en": "“Dad guaranteed somebody’s loan. After that, things at home…”",
+    "ja": "「親父が借金の保証人になってさ。それから家がちょっと……」",
+    "zh-CN": "“我爸给人担保出了事。打那以后家里就……”",
+    "zh-TW": "「我爸替人作保出了事。從那之後家裡就……」"
+  },
+  "pick21": {
+    "ko": "“사는 꼴 보여 주기가 좀 그랬어. 미안하다.”",
+    "en": "“I didn’t want you seeing how I lived. I’m sorry.”",
+    "ja": "「あんな暮らし、見られたくなくてさ。悪かった」",
+    "zh-CN": "“不想让你看见我过得那么窝囊。对不起。”",
+    "zh-TW": "「不想讓你看到我過得那麼慘。對不起。」"
+  },
+  "tell0": {
+    "ko": "한번 입을 떼니 다리를 다 건널 때까지 말이 이어졌다. 아버지가 무릎을 꿇었던 날 얘기도 했다.\n\n재혁이 목도리를 풀어 {name}의 목에 둘둘 감아 줬다.\n“나한테는 전화하지. 난 네 군장 한 번 못 들어 줬는데.”",
+    "en": "Once he started, it took the length of the bridge to finish. He even told him about the day his father got down on his knees.\n\nJaehyuk unwound his scarf and wrapped it around {name}’s neck.\n“You could’ve called me. I never even got to carry your pack.”",
+    "ja": "話し始めたら、橋を渡りきるまでかかった。父が膝をついた日のことも話した。\n\nジェヒョクがマフラーを外して、{name}の首にぐるぐる巻いた。\n「俺には電話くれよ。俺、お前の荷物一度も持ってやってないのに」",
+    "zh-CN": "这一开口，一直说到走完了整座桥。连父亲那天下跪的事也说了。\n\n宰赫解下围巾，给{name}绕了一圈又一圈。\n“好歹给我打个电话啊。我连你的背包都没帮你背过一次。”",
+    "zh-TW": "話匣子一開，整座橋走完才說完。連父親那天下跪的事也說了。\n\n宰赫解下圍巾，在{name}脖子上繞了好幾圈。\n「至少也打給我啊。我連一次都沒幫你背過背包。」"
+  },
+  "tell1": {
+    "ko": "“뭐가 그렇게 창피했는데?”\n“그냥. 다.”\n\n재혁은 더 묻지 않고 목도리를 풀어 {name}의 목에 감아 줬다.\n“야, 창피하면 나한테 와. 내가 더 심해.”\n“그건 맞지.”\n“죽을래?”",
+    "en": "“What were you so ashamed of?”\n“Everything, I guess.”\n\nJaehyuk let it drop. He took off his scarf and wrapped it around {name}’s neck.\n“If you’re embarrassed, come see me. I’ve done worse.”\n“True.”\n“You wanna die?”",
+    "ja": "「何がそんなに恥ずかしかったんだよ」\n「なんか、全部」\n\nジェヒョクはそれ以上聞かずに、マフラーを外して{name}の首に巻いた。\n「恥ずかしかったら俺んとこ来いよ。俺の方がひどいから」\n「だな」\n「しばくぞ」",
+    "zh-CN": "“有什么好丢人的？”\n“什么都觉得丢人。”\n\n宰赫没再问，解下围巾围在{name}脖子上。\n“嫌丢人就来找我。我比你还丢人。”\n“那倒是。”\n“欠揍啊？”",
+    "zh-TW": "「有什麼好丟臉的？」\n「就……什麼都覺得丟臉。」\n\n宰赫沒再問，解下圍巾，圍在{name}脖子上。\n「覺得丟臉就來找我啊。我比你還丟臉。」\n「那倒是。」\n「欠揍喔？」"
+  },
+  "coffee": {
+    "ko": "다리 건너편 자판기에서 뽑은 따뜻한 캔을 재혁의 볼에 댔다. 재혁은 움찔하더니 손바닥으로 캔을 눌러 그대로 대고 있었다.\n\n“나 스물아홉에 모은 돈 다 날렸어. 친형처럼 따르던 선배한테 맡겼다가.”\n“그 사람 지금 어디 있는데?”\n\n“네가 왜 열을 받아.”\n“받지, 그럼. 이름 대 봐.”\n\n“벌써 오 년 전이야. 근데 그게 아직도 창피하더라. 엄마한텐 말도 못 했어.”",
+    "en": "On the far side, he got a hot can of coffee from a vending machine and held it against Jaehyuk’s cheek. Jaehyuk flinched, then cupped his hand over it to keep it there.\n\n“I lost every penny I’d saved at twenty-nine. Trusted it all to a guy I looked up to like a brother.”\n“Where is he now?”\n\n“What are you getting mad for?”\n“What do you think? Give me a name.”\n\n“It was five years ago. Still makes me feel like an idiot. I haven’t told Mom.”",
+    "ja": "橋を渡った所の自販機で買った缶コーヒーを、ジェヒョクの頬に当てた。ジェヒョクはびくっとしてから、手のひらで缶を押さえてそのまま温まっていた。\n\n「俺、二十九の時に貯金全部なくしたんだ。兄貴みたいに慕ってた先輩に預けてさ」\n「そいつ、今どこにいる？」\n\n「なんでお前が怒るんだよ」\n「怒るだろ。名前言えよ」\n\n「もう五年も前だよ。でも今でも恥ずかしいんだ。母さんにも言えてない」",
+    "zh-CN": "他从桥那头的自动售货机买了罐热咖啡，贴在宰赫脸上。宰赫一哆嗦，又把手掌覆在罐子上，贴着脸没动。\n\n“我二十九岁那年，攒的钱全赔光了。交给了一个我当亲哥看的前辈。”\n“那人现在在哪儿？”\n\n“你生什么气啊。”\n“废话。叫什么名字？”\n\n“都五年前了。可我到现在还觉得丢人，连我妈都没敢告诉。”",
+    "zh-TW": "他在橋另一頭的販賣機買了罐熱咖啡，貼到宰赫臉上。宰赫抖了一下，又用手掌按著罐子，繼續貼著臉。\n\n「我二十九歲那年，存的錢全賠光了。交給了一個我當親哥哥看的學長。」\n「那傢伙現在在哪裡？」\n\n「你氣什麼啊？」\n「廢話。他叫什麼名字？」\n\n「都五年前的事了。可是我到現在還是覺得很丟臉，連我媽都不敢說。」"
+  },
+  "pick30": {
+    "ko": "“나도 너한텐 진작 얘기할걸.”",
+    "en": "“I wish I’d told you sooner, too.”",
+    "ja": "「俺もお前にはもっと早く言えばよかった」",
+    "zh-CN": "“我的事也该早点跟你说的。”",
+    "zh-TW": "「我的事也該早點跟你說的。」"
+  },
+  "unsaid": {
+    "ko": "“나도 너한테 아직 못 한 얘기가 있어.”",
+    "en": "“There’s something I still haven’t told you.”",
+    "ja": "「俺もまだお前に言えてないことがある」",
+    "zh-CN": "“我也有件事，一直没能告诉你。”",
+    "zh-TW": "「我也有件事，一直沒能告訴你。」"
+  },
+  "pick31": {
+    "ko": "“다음에 그런 일 있으면 나 불러.”",
+    "en": "“Next time, call me.”",
+    "ja": "「今度そんなことがあったら俺を呼べよ」",
+    "zh-CN": "“下回再遇上这种事，叫上我。”",
+    "zh-TW": "「下次再碰到這種事，找我。」"
+  },
+  "listen0": {
+    "ko": "“너 아까 얘기 꺼내기 전에 또 흡, 하더라.”\n재혁이 숨을 크게 들이마셨다. 옛날에 부대 공중전화 앞에서 하던 짓 그대로였다.",
+    "en": "“You did that little gasp again before you started talking.”\nJaehyuk sucked in a loud breath, just like he used to in line at the pay phone on base.",
+    "ja": "「お前、さっきも話す前にヒュッてやったぞ」\nジェヒョクが大きく息を吸った。部隊の公衆電話に並んでいた頃とまるで同じだった。",
+    "zh-CN": "“你刚才开口之前，又嘶地吸了口气。”\n宰赫使劲吸了一口气，跟当年在部队排队打公用电话时一模一样。",
+    "zh-TW": "「你剛才開口之前，又嘶地吸了一口氣。」\n宰赫用力吸了一口氣，跟當年在部隊排隊打公共電話時一模一樣。"
+  },
+  "listen1": {
+    "ko": "“와서 뭐 하게.”\n“옆에서 같이 욕해 줄게.”\n재혁이 캔을 입에 댔다. 한참을 마시지 않았다.\n“그거 괜찮네. 너도 나 불러라.”",
+    "en": "“And you’ll do what?”\n“Stand next to you and swear at the guy.”\nJaehyuk lifted the can to his lips. For a while, he didn’t drink.\n“I’d like that. You call me, too.”",
+    "ja": "「来て何すんだよ」\n「隣で一緒に悪口言ってやる」\nジェヒョクは缶に口をつけた。しばらく飲まなかった。\n「いいな、それ。お前も俺を呼べよ」",
+    "zh-CN": "“叫你来干吗？”\n“陪你一起骂他。”\n宰赫把罐子举到嘴边，半天没喝。\n“这倒不错。你也记得叫上我。”",
+    "zh-TW": "「找你來幹嘛？」\n「陪你一起罵他。」\n宰赫把罐子舉到嘴邊，好半天沒喝。\n「好像不錯。你也要記得找我。」"
+  },
+  "stairs": {
+    "ko": "역 입구를 쓸던 아저씨에게 {name}이 사진을 부탁했다.\n“남자끼리 무슨 사진이야.”\n“십 년 만이잖아. 이리 좀 붙어 봐.”",
+    "en": "{name} asked the man sweeping the station steps to take their picture.\n“Come on, two guys posing for a photo?”\n“It’s been ten years. Get over here.”",
+    "ja": "{name}は駅の入り口を掃いていた男性に写真を頼んだ。\n「男二人で写真かよ」\n「十年ぶりだぞ。もっとこっち寄れよ」",
+    "zh-CN": "{name}请在地铁站门口扫地的大叔帮忙拍张照。\n“两个大男人拍什么照啊。”\n“都十年了。靠过来点儿。”",
+    "zh-TW": "{name}請在地鐵站門口掃地的大叔幫忙拍張照。\n「兩個大男人拍什麼照啊。」\n「都十年了。靠過來一點。」"
+  },
+  "snapshot": {
+    "ko": "재혁이 팔을 어깨에 걸쳤다. 아저씨는 “하나, 둘” 하고 둘에 찍었다. 둘 다 웃느라 눈이 반쯤 감겼다.",
+    "en": "Jaehyuk slung an arm around his shoulders. The man counted to two and clicked. Both of them were laughing so hard their eyes were half shut.",
+    "ja": "ジェヒョクが肩に腕を回した。「いち、に」と言って、男性は二でシャッターを切った。二人とも笑って目が半分閉じていた。",
+    "zh-CN": "宰赫一把搂住他的肩膀。大叔喊了声“一、二”，数到二就按下了快门。两个人都笑得眯起了眼。",
+    "zh-TW": "宰赫一把勾住他的肩。大叔喊了聲「一、二」，數到二就按下快門。兩人都笑得瞇起了眼。"
+  },
+  "train": {
+    "ko": "첫차에 타자마자 둘 다 잠들었다. 눈을 뜨니 재혁의 머리가 {name}의 어깨에, {name}의 머리는 그 위에 있었다.\n\n“야, 일어나 봐. 여기 어디야?”\n여섯 정거장을 지나쳤다.",
+    "en": "They fell asleep the second they sat down on the first train. When they woke, Jaehyuk’s head was on {name}’s shoulder, and {name}’s rested on top.\n\n“Hey, wake up. Where are we?”\nSix stops too far.",
+    "ja": "始発の座席に腰を下ろした途端、二人とも眠り込んだ。目を覚ますとジェヒョクの頭が{name}の肩に、その上に{name}の頭が乗っていた。\n\n「おい、起きろ。ここどこだ？」\n六駅も乗り過ごしていた。",
+    "zh-CN": "上了头班车，两人刚坐下就睡着了。醒来时，宰赫的头靠在{name}肩上，{name}的头又歪在他头上。\n\n“喂，醒醒。这是哪儿啊？”\n坐过了六站。",
+    "zh-TW": "搭上首班車，兩人才剛坐下就睡著了。醒來時，宰赫的頭靠在{name}肩上，{name}的頭又歪在他頭上。\n\n「欸，醒醒。這裡是哪裡？」\n坐過了六站。"
+  },
+  "return": {
+    "ko": "사흘 뒤 저녁, {name}은 빨아서 개어 둔 목도리를 찍어 보냈다.\n‘이거 언제 줄까?’\n‘너 해. 목 시려 보이더라.’\n\n‘그럼 다음 주에 고기 내가 산다. 언제 돼?’\n‘너 되는 날 다 돼.’\n\n재혁이 역 앞에서 찍은 사진을 보내 왔다. {name}은 두 얼굴을 번갈아 확대해 봤다.",
+    "en": "Three evenings later, {name} sent a picture of the scarf, washed and folded.\n‘When can I give this back?’\n‘Keep it. You looked cold.’\n\n‘Then barbecue’s on me next week. When’s good?’\n‘Whenever you’re free.’\n\nJaehyuk sent the picture from the station. {name} zoomed in on one face, then the other.",
+    "ja": "三日後の夜、{name}は洗って畳んだマフラーの写真を送った。\n『いつ返そうか？』\n『やるよ。寒そうだったし』\n\n『じゃあ来週、焼肉おごる。いつ空いてる？』\n『お前の都合のいい日でいいよ』\n\nジェヒョクが駅前の写真を送ってきた。{name}は二人の顔を交互に拡大してみた。",
+    "zh-CN": "三天后的晚上，{name}把洗好叠好的围巾拍给了宰赫。\n“什么时候还你？”\n“你留着吧。看你冻得够呛。”\n\n“那下周我请你吃烤肉。哪天有空？”\n“你有空我就有空。”\n\n宰赫发来了在地铁站门口拍的照片。{name}把两张脸轮流放大了看。",
+    "zh-TW": "三天後的晚上，{name}拍了張洗好摺好的圍巾，傳給宰赫。\n「什麼時候還你？」\n「送你啦。看你冷成那樣。」\n\n「那下禮拜我請你吃烤肉。哪天有空？」\n「你有空我就有空。」\n\n宰赫傳來了地鐵站門口那張照片。{name}輪流放大兩人的臉來看。"
+  },
+  "reply0": {
+    "ko": "‘엄마한테도 보냈어. 쌀 많이 사 놓으신대.’\n{name}은 아직 번호도 저장하지 않은 걸 그제야 알았다.",
+    "en": "‘Sent it to Mom, too. She’s stocking up on rice.’\nOnly then did {name} realize he hadn’t saved the number yet.",
+    "ja": "『母さんにも送った。米いっぱい買っとくって』\n{name}はまだ番号すら登録していないことに気づいた。",
+    "zh-CN": "“也发给我妈了。她说要多买点儿米。”\n{name}这才发现，连号码都还没存。",
+    "zh-TW": "「也傳給我媽了。她說要多買點米。」\n{name}這才發現，連電話號碼都還沒存。"
+  },
+  "reply1": {
+    "ko": "‘엄마한테 사진 보냈더니 너도 설에 오냐는데?’\n{name}은 아직 번호도 저장하지 않은 걸 그제야 알았다.",
+    "en": "‘Sent it to Mom. She wants to know if you’re coming for Lunar New Year, too.’\nOnly then did {name} realize he hadn’t saved the number yet.",
+    "ja": "『母さんに写真送ったら、お前も旧正月に来るのかって』\n{name}はまだ番号すら登録していないことに気づいた。",
+    "zh-CN": "“照片发给我妈了。她问你过年也来吗？”\n{name}这才发现，连号码都还没存。",
+    "zh-TW": "「照片傳給我媽了。她問你過年也來嗎？」\n{name}這才發現，連電話號碼都還沒存。"
+  },
+  "pick40": {
+    "ko": "‘재혁이’로 저장한다",
+    "en": "Save him as ‘Jaehyuk’",
+    "ja": "「ジェヒョク」で登録する",
+    "zh-CN": "存成“宰赫”",
+    "zh-TW": "存成「宰赫」"
+  },
+  "pick41": {
+    "ko": "‘군장 두 개’로 저장하고 화면을 찍어 보낸다",
+    "en": "Save him as ‘Two Packs’ and send a screenshot",
+    "ja": "「背嚢二つ」で登録して画面を送る",
+    "zh-CN": "存成“两个背包”，截屏发给他",
+    "zh-TW": "存成「兩個背包」，截圖傳給他"
+  },
+  "saved0": {
+    "ko": "‘금요일 어때, 재혁아?’\n답장 대신 전화가 왔다. {name}이 숨을 들이마시기도 전에 저쪽에서 먼저 “흡” 했다.",
+    "en": "‘How about Friday, Jaehyuk?’\nThe phone rang instead. Before {name} could draw breath, a loud gasp came down the line.",
+    "ja": "『金曜どうだ、ジェヒョク？』\n返信の代わりに電話が鳴った。{name}が息を吸うより先に向こうで「ヒュッ」と音がした。",
+    "zh-CN": "“周五怎么样，宰赫？”\n对方没回消息，直接打了过来。{name}还没来得及吸气，那头已经先“嘶”了一声。",
+    "zh-TW": "「宰赫，禮拜五怎麼樣？」\n對方沒回訊息，直接打了過來。{name}還沒來得及吸氣，那頭已經先「嘶」了一聲。"
+  },
+  "saved1": {
+    "ko": "‘야, 군장 두 개는 너잖아.’\n곧이어 재혁이 연락처 화면을 찍어 보냈다. {name}의 번호 위에 ‘다섯 그릇’이라고 적혀 있었다.",
+    "en": "‘Hey, YOU were the one with two packs.’\nJaehyuk sent a screenshot back. Above {name}’s number it said ‘Five Bowls.’",
+    "ja": "『おい、二つ背負ってたのはお前だろ』\nすぐにジェヒョクからも連絡先の画面が届いた。{name}の番号の上には「ご飯五杯」とあった。",
+    "zh-CN": "“喂，背两个包的明明是你。”\n宰赫也发了张通讯录的截图。{name}的号码上面写着“五碗饭”。",
+    "zh-TW": "「欸，背兩個背包的明明是你。」\n宰赫也傳了張通訊錄的截圖。{name}的號碼上面寫著「五碗飯」。"
+  },
+  "album": {
+    "ko": "사진첩을 넘기던 {name}이 역 앞에서 찍은 사진을 다시 봤다. 재혁은 눈을 가늘게 뜨고 웃고 있었다. 사진을 확대하니 {name}도 똑같은 표정이었다.",
+    "en": "{name} stopped at the station photo. Jaehyuk’s eyes had nearly disappeared when he smiled. Zooming in, he saw {name} had made the very same face.",
+    "ja": "{name}は駅前の写真で指を止めた。ジェヒョクが目を細めて笑っていた。拡大してみると{name}も同じ顔をしていた。",
+    "zh-CN": "{name}翻到地铁站门口那张照片，停了下来。宰赫笑得眯起了眼。放大一看，{name}也是一模一样的表情。",
+    "zh-TW": "{name}翻到地鐵站門口那張照片，停了下來。宰赫笑得瞇起了眼。放大一看，{name}也是一模一樣的表情。"
+  },
+  "rice": {
+    "ko": "그때 어머니가 여섯 그릇 해 주시겠다던 말이 생각났다. 재혁과의 대화창을 열었다.",
+    "en": "He remembered the six bowls Jaehyuk’s mother had promised and opened their chat.",
+    "ja": "六杯用意しておくというお母さんの言葉を思い出し、ジェヒョクとのトークを開いた。",
+    "zh-CN": "他想起宰赫妈妈说要给他盛六碗饭，点开了和宰赫的聊天窗口。",
+    "zh-TW": "他想起宰赫媽媽說要給他盛六碗飯，點開了和宰赫的對話。"
+  },
+  "holiday": {
+    "ko": "설에 내려갈 표는 구했는지 궁금했다. 재혁과의 대화창을 열었다.",
+    "en": "He wondered if Jaehyuk had booked a ticket home for the holiday. He opened their chat.",
+    "ja": "旧正月に帰る切符は取れただろうか。ジェヒョクとのトークを開いた。",
+    "zh-CN": "也不知道宰赫买到过年回家的票没有。他点开了和宰赫的聊天窗口。",
+    "zh-TW": "不知道宰赫買到過年回家的票了沒。他點開了和宰赫的對話。"
+  },
+  "badge": {
+    "ko": "편의점 앞에서 재혁이 사진을 확대했다. “우리 웃으면 눈이 왜 이렇게 작아지냐?” 고개를 숙이자 목에 건 출입증이 달랑거렸다.\n\n“회사 한번 구경 가도 돼?”\n재혁이 출입증을 돌려 회사 이름을 보여 줬다. “저녁에 와. 도착하면 내가 내려갈게.”",
+    "en": "Outside the convenience store, Jaehyuk zoomed in. “Where do our eyes go when we smile?” His work badge swung forward as he bent his head.\n\n“Can I come see your office?”\nJaehyuk flipped the badge over to show the company name. “Come by in the evening. I’ll meet you downstairs.”",
+    "ja": "コンビニの前でジェヒョクが写真を拡大した。「俺ら、笑うと目がなくなるな」下を向くと首から下げた社員証が揺れた。\n\n「一度会社見に行ってもいい？」\nジェヒョクは社員証を裏返して社名を見せた。「夕方来いよ。下まで迎えに行く」",
+    "zh-CN": "便利店门口，宰赫放大了照片。“咱俩怎么一笑眼睛就没了？”他一低头，胸前的工牌晃了起来。\n\n“能去你公司看看吗？”\n宰赫把工牌翻过来，给他看了公司名字。“晚上来吧。到了我下楼接你。”",
+    "zh-TW": "便利商店門口，宰赫放大了照片。「我們兩個怎麼一笑眼睛就不見了？」他一低頭，胸前的員工證就跟著晃。\n\n「可以去你公司看看嗎？」\n宰赫翻過員工證，讓他看了公司名稱。「傍晚來吧。到了我下樓接你。」"
+  },
+  "closed": {
+    "ko": "사진을 다시 줄였다. 두 사람의 얼굴이 엄지손톱 하나에 다 가려졌다.",
+    "en": "He pinched the picture smaller. His thumbnail covered both faces.",
+    "ja": "写真を小さく戻すと、二人の顔が親指の爪にすっぽり隠れた。",
+    "zh-CN": "他把照片缩了回去。一个大拇指的指甲盖就遮住了两张脸。",
+    "zh-TW": "他把照片縮了回去。兩張臉都藏在一個拇指指甲底下。"
+  },
+  "office": {
+    "ko": "저녁에 들러도 되냐고 묻자 재혁이 회사 위치를 보내 왔다. 공동 현관에서 벨을 누르니 목에 출입증을 건 재혁이 내려왔다.\n\n책상 위에 오전에 전화한 거래처 목록과 반송 도장이 찍힌 계약 봉투가 놓여 있었다. 재혁은 야근 식권을 옆으로 밀고 의자를 하나 더 끌어 왔다.\n\n“여기가 내 자리야. 전화 받는 척 좀 해 봐. 나 오늘 이 인사만 여든 번 했다.”",
+    "en": "When he asked if he could drop by that evening, Jaehyuk sent him the location. He rang the buzzer. Jaehyuk came down, his badge still around his neck.\n\nOn the desk lay a list of clients he’d called that morning and a contract envelope stamped ‘Return to sender.’ Jaehyuk pushed aside a dinner voucher and pulled up a chair.\n\n“This is my desk. Pretend you’re picking up the phone. I did this greeting eighty times today.”",
+    "ja": "夕方寄ってもいいかと聞くと、ジェヒョクが会社の場所を送ってくれた。入り口の呼び鈴を押すと、社員証を下げたジェヒョクが下りてきた。\n\n机には午前中に電話した取引先のリストと、返送の印がある契約書の封筒があった。ジェヒョクは残業用の食券を脇に寄せ、椅子をもう一つ引いてきた。\n\n「ここが俺の席。ちょっと電話取るふりしてみて。今日だけで八十回はこの挨拶したんだ」",
+    "zh-CN": "他问晚上能不能过去，宰赫发来了公司的位置。按下大门的门铃，宰赫挂着工牌下楼来了。\n\n桌上放着上午打过电话的客户名单，还有一个盖着退件章的合同信封。宰赫把加班餐券推到一边，又拉了把椅子过来。\n\n“这是我的位子。你假装接一下电话。光是今天，这句开场白我就说了八十遍。”",
+    "zh-TW": "他問傍晚能不能過去，宰赫傳來了公司的位置。按下大門的電鈴，宰赫掛著員工證下樓來了。\n\n桌上放著上午打過電話的客戶名單，還有一個蓋了退件章的合約信封。宰赫把加班餐券推到旁邊，又拉了張椅子過來。\n\n「這裡是我的位子。你假裝接個電話。光是今天，這句開場白我就講了八十次。」"
+  },
+  "leave": {
+    "ko": "“야근이라며. 오늘은 얼굴 봤으니까 갈게.”",
+    "en": "“You’ve got work to finish. I just wanted to see you.”",
+    "ja": "「残業だろ。顔も見られたし、今日は帰るよ」",
+    "zh-CN": "“不是还得加班吗？见着你就行，我先走了。”",
+    "zh-TW": "「你還要加班吧？見到你就好，我先走了。」"
+  },
+  "extension": {
+    "ko": "재혁이 엘리베이터까지 따라 나왔다. “다음엔 여기로 걸어. 바로 내가 받아.” 회사 대표번호 아래에 내선을 적어 줬다.",
+    "en": "Jaehyuk walked him out to the elevator. “Try this next time. It’ll go straight to me.” He wrote his extension under the main number.",
+    "ja": "ジェヒョクはエレベーターまでついてきた。「今度はこっちにかけろよ。直接俺が出るから」代表番号の下に内線を書いてくれた。",
+    "zh-CN": "宰赫一直送到电梯口。“下次打这个，直接就能找到我。”他在公司总机号码下面写了分机号。",
+    "zh-TW": "宰赫一路送到電梯口。「下次打這支，我會直接接。」他在公司總機號碼下面寫了分機號碼。"
+  },
+  "next_title": {
+    "ko": "자판기 앞에서 못 한 얘기",
+    "en": "What He Left Out That Morning",
+    "ja": "自販機の前で言えなかったこと",
+    "zh-CN": "在自动售货机前没说完的话",
+    "zh-TW": "在販賣機前沒說完的話"
+  },
+  "senior": {
+    "ko": "포장마차 아주머니가 두 사람을 알아보고 물컵을 하나씩 내려놨다. 재혁이 먼저 컵을 뒤집었다.\n“오늘은 네가 사라.”\n\n한참 뒤에 재혁이 빈 컵을 손끝으로 돌리며 말했다.\n“그날 자판기 앞에서 얘기한 선배 있잖아. 돈 돌려 달라고 찾아갔더니 같이 일하자더라. 내가 영업하면 잘할 거라고.”\n\n“넌 그때 뭐라고 했는데?”\n“그게, 나 그날 이력서 들고 갔었어. 일자리라도 하나 소개해 달라고.”",
+    "en": "The woman at the stall recognized them and set out two cups of water. Jaehyuk turned his over first.\n“Your turn to pay.”\n\nLater, spinning the empty cup, he said, “Remember the guy I told you about by the vending machine? I asked for my money back. He offered me a job instead. Said I’d be good at sales.”\n\n“What did you say?”\n“Thing is, I’d brought my résumé. Figured I could at least ask him to find me some work.”",
+    "ja": "屋台のおばちゃんは二人の顔を見ると水を一杯ずつ置いた。ジェヒョクが先にコップを伏せた。\n「今日はお前のおごりな」\n\nしばらくして、ジェヒョクが空のコップを指先で回しながら言った。「自販機の前で話した先輩、金返してくれって言いに行ったら、一緒に働かないかってさ。営業に向いてるって」\n\n「で、なんて答えたんだよ」\n「実はあの日、履歴書持っていったんだ。せめて仕事でも紹介してもらおうと思って」",
+    "zh-CN": "老板娘认出了两人，一人给了杯水。宰赫抢先把杯子扣了过来。\n“今天你请。”\n\n过了一阵，宰赫用指尖转着空杯子说：“还记得我在自动售货机前说的那个前辈吗？我去找他讨钱，他倒让我跟他干。说我适合做销售。”\n\n“那你怎么说的？”\n“其实我那天带了简历去的。想着好歹让他给介绍份工作。”",
+    "zh-TW": "老闆娘認出了兩人，各倒了杯水。宰赫搶先把杯子倒扣在桌上。\n「今天你請。」\n\n過了一會兒，宰赫用指尖轉著空杯子說：「記得我在販賣機前說的那個學長嗎？我去找他要錢，他倒叫我跟他一起做。說我適合跑業務。」\n\n「那你怎麼說？」\n「其實我那天帶了履歷去。想說至少請他介紹個工作。」"
+  },
+  "ask0": {
+    "ko": "“돈 받으러 가면서 이력서까지 챙겼어?”",
+    "en": "“You took a résumé to ask for your money back?”",
+    "ja": "「金返してもらいに行くのに履歴書まで？」",
+    "zh-CN": "“你去讨钱还带着简历？”",
+    "zh-TW": "「你去討錢還帶履歷？」"
+  },
+  "ask1": {
+    "ko": "“그 사람이 네 돈을 떼먹었는데 거기서 일을 했어?”",
+    "en": "“He took your money and you went to work for him?”",
+    "ja": "「金を取られたのに、そいつのところで働いたのか？」",
+    "zh-CN": "“他吞了你的钱，你还替他干活了？”",
+    "zh-TW": "「他吞了你的錢，你還去替他工作？」"
+  },
+  "heard0": {
+    "ko": "“접히면 안 된다고 파일에 넣어 갔어. 그 와중에.”\n재혁이 웃었다. 이번에는 {name}도 따라 웃지 못했다.",
+    "en": "“In a folder, so it wouldn’t crease. Can you believe that?”\nJaehyuk laughed. This time {name} couldn’t join in.",
+    "ja": "「折れないようにファイルに入れてさ。あんな時に」\nジェヒョクは笑った。今度は{name}も一緒に笑えなかった。",
+    "zh-CN": "“还怕折了，特意装进文件夹。都那样了。”\n宰赫笑了。这回{name}没能跟着笑。",
+    "zh-TW": "「還怕摺到，特地放進資料夾。都那樣了。」\n宰赫笑了。這回{name}沒能跟著笑。"
+  },
+  "heard1": {
+    "ko": "“나도 먹고살아야 됐으니까.”\n재혁이 빈 컵에 물을 따랐다. 그 일을 맡았는지는 끝내 대답하지 않았다.",
+    "en": "“I had to eat.”\nJaehyuk filled the empty cup. He never did say if he’d taken the job.",
+    "ja": "「俺も食っていかなきゃならなかったから」\nジェヒョクは空のコップに水を注いだ。結局、その仕事を引き受けたかどうかは答えなかった。",
+    "zh-CN": "“我也得吃饭啊。”\n宰赫往空杯里倒了水。到底接没接那份工作，他始终没说。",
+    "zh-TW": "「我也得吃飯啊。」\n宰赫往空杯裡倒了水。到底接沒接那份工作，他始終沒說。"
+  },
+  "favor": {
+    "ko": "카페에서 재혁이 명함 한 장을 내밀었다.\n“아는 형이 인사팀장이야. 이력서 한번 보내 봐. 얘기해 뒀어.”\n\n“나한테 왜 이렇게까지 해 줘?”\n“너 아직도 군장 두 개 멘 거 기억 안 나냐?”\n\n“야, 우리가 남이야?” 재혁이 명함을 테이블 가운데로 밀었다. {name}은 명함에 적힌 이름부터 읽었다.",
+    "en": "At the café, Jaehyuk held out a business card.\n“I know the head of HR. Send him your résumé. I’ve put in a word.”\n\n“Why go this far for me?”\n“You really don’t remember carrying two packs?”\n\n“What are friends for?” Jaehyuk slid the card to the middle of the table. {name} read the name first.",
+    "ja": "カフェでジェヒョクが名刺を一枚差し出した。\n「知り合いが人事課長なんだ。履歴書送ってみろよ。話は通してある」\n\n「なんでそこまでしてくれるんだよ」\n「まだ背嚢二つ背負ったの、思い出せないのか？」\n\n「水くさいこと言うなよ」ジェヒョクが名刺をテーブルの真ん中まで押した。{name}はまず名刺の名前を読んだ。",
+    "zh-CN": "在咖啡馆里，宰赫递来一张名片。\n“我认识个大哥，管人事的。给他发份简历吧。我打过招呼了。”\n\n“你干吗这么帮我？”\n“你真不记得背两个包那回事了？”\n\n“咱俩谁跟谁啊。”宰赫把名片推到桌子中间。{name}先看了眼名片上的名字。",
+    "zh-TW": "在咖啡廳裡，宰赫遞來一張名片。\n「我認識一個人事主管。你寄份履歷給他吧。我打過招呼了。」\n\n「你幹嘛這麼幫我？」\n「你真的不記得背兩個背包那件事了？」\n\n「跟我還客氣什麼。」宰赫把名片推到桌子中間。{name}先看了名片上的名字。"
+  },
+  "dark": {
+    "ko": "{name}은 사진첩에서 역 앞 사진을 찾았다. 어깨에 걸친 재혁의 팔과 목에 감긴 붉은 목도리가 보였다.\n\n사진을 찍어 준 아저씨가 셋까지 세지 않고 둘에서 눌러 버렸다. 둘 다 그때 웃음이 터졌다.\n\n{name}은 사진을 길게 눌렀다. 화면 아래에 ‘삭제’가 떴다.",
+    "en": "{name} found the station picture. Jaehyuk’s arm lay across his shoulders. The red scarf was wrapped around his neck.\n\nThe man had pressed the shutter on two instead of three. They’d both cracked up.\n\n{name} held a finger on the picture. ‘Delete’ appeared at the bottom.",
+    "ja": "{name}は駅前の写真を探し出した。肩に回されたジェヒョクの腕と、首に巻いた赤いマフラーが写っていた。\n\n撮ってくれた男性が三まで数えず二で押してしまった。あの瞬間、二人とも吹き出した。\n\n{name}が写真を長押しすると、画面の下に「削除」と出た。",
+    "zh-CN": "{name}翻出了地铁站门口的照片。宰赫的胳膊搭在他肩上，脖子上围着那条红围巾。\n\n拍照的大叔没数到三，数到二就按了快门。两人就是那时候笑出声的。\n\n{name}长按照片，屏幕下方出现了“删除”。",
+    "zh-TW": "{name}翻出地鐵站門口那張照片。宰赫的手臂搭在他肩上，脖子上圍著那條紅圍巾。\n\n拍照的大叔沒數到三，數到二就按了快門。兩人就是那時候笑出聲的。\n\n{name}長按照片，螢幕下方出現「刪除」。"
+  },
+  "keep0": {
+    "ko": "삭제를 취소한다",
+    "en": "Cancel",
+    "ja": "削除を取り消す",
+    "zh-CN": "取消删除",
+    "zh-TW": "取消刪除"
+  },
+  "keep1": {
+    "ko": "사진을 지운다",
+    "en": "Delete the photo",
+    "ja": "写真を消す",
+    "zh-CN": "删掉照片",
+    "zh-TW": "刪掉照片"
+  },
+  "kept0": {
+    "ko": "손을 떼자 사진 아래에 찍은 시간이 다시 보였다. 오전 5시 40분.",
+    "en": "He lifted his finger. The time reappeared under the picture. 5:40 a.m.",
+    "ja": "指を離すと、写真の下に撮影時刻がまた現れた。午前五時四十分。",
+    "zh-CN": "手指松开，照片下又露出了拍摄时间。上午五点四十分。",
+    "zh-TW": "手指一鬆開，照片下方又露出拍攝時間。上午五點四十分。"
+  },
+  "kept1": {
+    "ko": "한 칸씩 당겨진 사진들 사이에 군복 입은 두 사람이 남았다. 십 년 전 사진까지 지우지는 못했다.",
+    "en": "The pictures shifted over by one. Two young men in uniform were still there. He couldn’t bring himself to delete the old one too.",
+    "ja": "一枚ずつ詰まった写真の間に、軍服姿の二人が残った。十年前の一枚までは消せなかった。",
+    "zh-CN": "照片往前挪了一格。两个穿军装的人还在。他没舍得把十年前那张也删了。",
+    "zh-TW": "照片往前挪了一格。兩個穿軍服的人還在。他捨不得連十年前那張一起刪了。"
+  }
+}

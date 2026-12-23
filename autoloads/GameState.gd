@@ -2586,6 +2586,12 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 func apply_choice(event, authored_choice) -> bool:
 	if not choice_available(event, authored_choice):
 		return false
+	if event.has("reunion_replies"):
+		const NIGHT := preload("res://systems/BarracksReunion.gd")
+		if event.id != NIGHT.FIRST or authored_choice.get("scene_prompt", false) \
+				or str(event.reunion_replies).length() != NIGHT.LAST or not NIGHT.valid(str(event.reunion_replies)) \
+				or not NIGHT.receipt().is_empty() or NIGHT.recorded():
+			return false
 	if event.has("locker_step"):
 		const LOCKER := preload("res://systems/FirstLocker.gd")
 		if authored_choice.get("locker_prompt", false) or event.locker_step == "amount" \
@@ -2848,6 +2854,8 @@ func apply_choice(event, authored_choice) -> bool:
 		"language": LocaleManager.language,
 		"result": format_event_text(str(choice.get("result_text", ""))),
 	}
+	if event.has("reunion_replies"):
+		event_entry["reunion_replies"] = event.reunion_replies
 	if event.has("locker_step"):
 		event_entry["locker_step"] = event.locker_step
 		event_entry["locker_reply"] = event.locker_reply

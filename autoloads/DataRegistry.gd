@@ -1483,6 +1483,8 @@ func _inventory_display_name_snapshot(rows: Array) -> Dictionary:
 
 func get_inventory_display_name(item: Dictionary, legacy_fallback: String) -> String:
 	var raw_id: Variant = item.get("id")
+	if raw_id == "artifact_jaehyuk_photo" and GameState.cast_has_flag("jaehyuk", "first_train"):
+		return preload("res://locale/barracks_reunion.json").data.print_title[LocaleManager.language]
 	if _inventory_display_loaded_language.is_empty() or not raw_id is String:
 		return legacy_fallback
 	var item_id: String = raw_id

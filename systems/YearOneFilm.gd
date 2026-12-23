@@ -563,6 +563,8 @@ static func dinner_booked() -> bool:
 	return choice_receipt(JIYEON).get("choice_index") == 2
 
 static func _warm_reunion() -> bool:
+	if GameState.cast_has_flag("jaehyuk", "first_train"):
+		return true
 	var first := choice_receipt(REUNION)
 	if not first.is_empty():
 		return first.get("choice_index") == 0

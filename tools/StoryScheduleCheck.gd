@@ -44,6 +44,7 @@ func _ready() -> void:
 	_check_first_year_choices()
 	_check_first_line()
 	_check_first_locker()
+	_check_barracks_reunion()
 	_check_december_call()
 	_check_race_return()
 	_check_hanbit_recruitment()
@@ -1216,6 +1217,83 @@ func _check_first_line() -> void:
 
 
 # The same weekly slot now has reversible prompts before the old decision.
+func _check_barracks_reunion() -> void:
+	const N := preload("res://systems/BarracksReunion.gd")
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var before := [GameState.turn, GameState.event_log, GameState.cast, GameState.flags, LocaleManager.language]
+	GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL}}
+	for lang in LocaleManager.SHIPPING_LANGUAGES:
+		LocaleManager.set_language(lang)
+		for key in N.WORDS.data:
+			var text := N.line(key)
+			var ko: String = N.WORDS.data[key].ko
+			if text.is_empty() or text.count("{name}") != ko.count("{name}") or text.count("\n\n") != ko.count("\n\n"):
+				errors.append("Different reunion paragraph or name count " + key + " " + lang)
+		var original: Dictionary = DataRegistry.find_event(N.FIRST)
+		var snapshot := original.duplicate(true)
+		GameState.cast = {}
+		GameState.turn = 19
+		GameState.event_log = []
+		if N.resolve(original, {}, false) != snapshot:
+			errors.append("Replaced a legacy W19 meeting")
+		GameState.turn = 50
+		if N.resolve(original, {"event_id": N.FIRST}, false) != snapshot or N.resolve(original, {}, true) != snapshot:
+			errors.append("Replaced an old reunion in progress")
+		if not N.resolve(original, {}, false).description.begins_with(N.line("ring")):
+			errors.append("Missing call for save without the midnight conversation")
+		var previous := {"turn": 48, "event_id": FILM.FIRST_CLOSE, "choice_index": 1, "december_call": true}
+		for mask in range(32):
+			GameState.event_log = [previous]
+			GameState.cast = {}
+			var path := ""
+			var final: Dictionary
+			for step in range(N.LAST + 1):
+				var event := N.resolve(original, {"event_id": N.FIRST, "reunion_replies": path}, false)
+				if event.description.split("\n\n").size() != event.paragraph_backgrounds.size() or event != N.resolve(original, event, false):
+					errors.append("Reunion restore lost its place " + lang + path)
+				var choice: Dictionary = event.choices[(mask >> step) & 1]
+				if step < N.LAST:
+					if not choice.get("scene_prompt", false) or GameState.apply_choice(event, choice):
+						errors.append("Early reply committed a week")
+					if step == 0 and not event.description.begins_with(N.line("midnight")):
+						errors.append("Midnight call restarted")
+					if step == 3 and (event.choices[0].text == N.line("unsaid")) != (path[2] == "1"):
+						errors.append("Family disclosure was assumed")
+					path += str((mask >> step) & 1)
+				else:
+					final = event
+					if N.PRINT not in event.paragraph_backgrounds or not N.line("reply" + path[1]) in event.description:
+						errors.append("Lost photo or call response " + lang)
+					if choice.effects != snapshot.choices[0].effects or choice.give_items != ["artifact_jaehyuk_photo"] \
+							or choice.cast_effects.jaehyuk.affinity != 12 or "kept_distance" in choice.cast_effects.jaehyuk.flags:
+						errors.append("Nickname cost the friendship " + lang)
+					GameState.apply_cast_effect("jaehyuk", choice.cast_effects.jaehyuk)
+			GameState.event_log.append({"event_id": N.FIRST, "turn": 50, "reunion_replies": path, "choice_index": mask >> N.LAST})
+			if N.resolve(original, {}, true) != final or GameState.apply_choice(final, final.choices[0]):
+				errors.append("Reopened the first train settlement")
+			if not FILM.photo_due(55):
+				errors.append("Lost the invitation after a nickname")
+			var reply := N.resolve(DataRegistry.find_event(N.PHOTO), {}, false)
+			if N.line("rice" if path[1] == "0" else "holiday") not in reply.description:
+				errors.append("Wrong follow-up after the call")
+			for id in N.FOLLOW:
+				var old: Dictionary = DataRegistry.find_event(id)
+				var new := N.resolve(old, {}, false)
+				if new.description == old.description or new.choices.size() != old.choices.size():
+					errors.append("Lost continuation " + id)
+				for i in range(old.choices.size()):
+					for field in ["effects", "flags", "cast_effects", "give_items", "follow_up_event"]:
+						if new.choices[i].get(field) != old.choices[i].get(field):
+							errors.append("Changed continuation " + id + "/" + field)
+		if original != snapshot:
+			errors.append("Reunion changed the catalog")
+	GameState.turn = before[0]
+	GameState.event_log = before[1]
+	GameState.cast = before[2]
+	GameState.flags = before[3]
+	LocaleManager.set_language(before[4])
+
+
 func _check_first_locker() -> void:
 	const L := preload("res://systems/FirstLocker.gd")
 	const FILM := preload("res://systems/YearOneFilm.gd")
@@ -1396,6 +1474,9 @@ func _check_december_call() -> void:
 				errors.append("Changed registry data " + id)
 			GameState.turn = 50
 			var reunion: Dictionary = DataRegistry.find_event(FILM.REUNION)
+			# An existing save at the old message keeps its exact route variant,
+			# including the December-specific replacement when the phone rang.
+			story.set("_pending_restore_context", {"event_id": FILM.REUNION, "december_call": true})
 			if story.call("_spoken_event", reunion, false) != reunion:
 				errors.append("Missed midnight call became a memory " + label)
 			GameState.event_log.append({"turn":48, "event_id":FILM.FIRST_CLOSE, "choice_index":1, "december_call":true})
@@ -1406,6 +1487,12 @@ func _check_december_call() -> void:
 				var given := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
 				if given in str(reply.get(variant, "")):
 					errors.append("Hardcoded player name " + label)
+			story.set("_pending_restore_context", {})
+			const NIGHT := preload("res://systems/BarracksReunion.gd")
+			var fresh: Dictionary = story.call("_spoken_event", reunion, false)
+			if fresh.description != NIGHT.line("midnight") + "\n\n" + NIGHT.line("uniform") \
+					or fresh.has("description_orthodox") or fresh.has("description_unorthodox"):
+				errors.append("The new reunion lost the midnight call " + label)
 			GameState.turn = 48
 			var late: Dictionary = story.call("_spoken_event", DataRegistry.find_event(FILM.CALL), false)
 			if late.get("description") != FILM.line("dec_hyunsu"):

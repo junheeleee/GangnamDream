@@ -526,7 +526,7 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	var before := _state_snapshot()
 	# One scheduled decision can include a reply, a walk or a quote.
 	# Exercise each real button. A preview cannot spend or settle the event.
-	if authored_choice.get("locker_prompt", false):
+	if authored_choice.get("locker_prompt", false) or authored_choice.get("scene_prompt", false):
 		await _activate_button(selected_button)
 		await get_tree().process_frame
 		var preview := _state_snapshot()
@@ -534,7 +534,7 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 				or story.get("_current").get("id") != event_id or story.get("_pending_after_result") \
 				or preview.money != before.money or preview.turn != before.turn \
 				or preview.event_log != before.event_log or preview.deferred_events != before.deferred_events:
-			_fail("locker prompt did not advance cleanly: %s" % current.get("locker_step"))
+			_fail("intermediate reply did not advance cleanly: %s" % event_id)
 		return
 	if not _story_offer_recorded.has(_story_occurrence_id):
 		var offer_rows: Array[Dictionary] = []
