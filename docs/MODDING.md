@@ -493,6 +493,7 @@ python3 tools/generate_mod_manifest.py --check
 | background | `year3_hangang_winter_night` | `backgrounds/year3_hangang_winter_night.png` | 1280x800 |
 | background | `year4_rooftop_door_inside_w192` | `backgrounds/year4_rooftop_door_inside_w192_v1.png` | 1584x990 |
 | background | `year4_winter_rooftop` | `backgrounds/year4_winter_rooftop.png` | 1280x800 |
+| background | `first_fee_taxi` | `cg/first_fee_taxi.png` | 1586x992 |
 | background | `jaehyuk_first_train` | `cg/jaehyuk_first_train.png` | 1586x992 |
 | background | `sangchul_field_door` | `ui/m1m6_promises/sangchul_field_door.png` | 1536x1024 |
 | cg | `cg_demo_daeun_first_kindness` | `cg/demo/daeun_first_kindness_v2.png` | 1280x800 |
@@ -670,6 +671,7 @@ python3 tools/generate_mod_manifest.py --check
 | portrait | `daeun_smile_y5` | `characters/npc_daeun_smile_y5.png` | 1024x1536 |
 | portrait | `daeun_venue_relief` | `characters/npc_daeun_venue_relief.png` | 1024x1536 |
 | portrait | `daeun_wedding_night` | `characters/npc_daeun_wedding_night.png` | 512x768 |
+| portrait | `director_jo` | `characters/npc_director_jo.png` | 1024x1536 |
 | portrait | `father_normal`, `father_proud` | `characters/npc_father.png` | 512x768 |
 | portrait | `father_borrowed_suit` | `characters/npc_father_borrowed_suit.png` | 1024x1536 |
 | portrait | `father_home` | `characters/npc_father_home.png` | 512x768 |

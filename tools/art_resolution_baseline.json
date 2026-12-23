@@ -37,7 +37,7 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 440,
+  "inventory_count": 442,
   "counts": {
     "1080p": {
       "CG": {
@@ -48,7 +48,7 @@
         "severe": 11
       },
       "Portrait": {
-        "native": 112,
+        "native": 113,
         "light": 0,
         "medium": 0,
         "heavy": 0,
@@ -56,7 +56,7 @@
       },
       "Background": {
         "native": 1,
-        "light": 176,
+        "light": 177,
         "medium": 0,
         "heavy": 0,
         "severe": 0
@@ -71,7 +71,7 @@
         "severe": 31
       },
       "Portrait": {
-        "native": 51,
+        "native": 52,
         "light": 2,
         "medium": 59,
         "heavy": 0,
@@ -81,7 +81,7 @@
         "native": 1,
         "light": 0,
         "medium": 0,
-        "heavy": 176,
+        "heavy": 177,
         "severe": 0
       }
     }
@@ -3770,6 +3770,23 @@
         "4k": "heavy"
       }
     },
+    "assets/cg/first_fee_taxi.png": {
+      "kind": "Background",
+      "ids": [
+        "first_fee_taxi"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
     "assets/cg/jaehyuk_first_train.png": {
       "kind": "Background",
       "ids": [
@@ -6599,6 +6616,23 @@
       "band": {
         "1080p": "native",
         "4k": "medium"
+      }
+    },
+    "assets/characters/npc_director_jo.png": {
+      "kind": "Portrait",
+      "ids": [
+        "director_jo"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
       }
     },
     "assets/characters/npc_father.png": {

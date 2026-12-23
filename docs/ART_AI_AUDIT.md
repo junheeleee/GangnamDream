@@ -628,7 +628,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 185 CG / 112 portraits / 177 backgrounds / 474 total.
+Inventory: 185 CG / 113 portraits / 178 backgrounds / 476 total.
 
 2026-12-17 · `assets/cg/life/sunday.png` (1536×1024, e00a6bf55ec1) 한 장에 크레딧 뒤 사물 네 컷. 이미지 생성 도구로 제작하고 머리를 먼저 먹은 붕어빵 한 개가 접시에 온전히 놓이도록 수정했다. 나머지는 물기를 빼는 두 그릇, 도서관의 연필과 차트, 버스의 도시락 가방이다. 게임에서는 한 칸씩 가장자리 5px을 덜어 표시한다. 신규 사람 판정은 받지 않았다.
 
@@ -796,3 +796,13 @@ Inventory: 185 CG / 112 portraits / 177 backgrounds / 474 total.
 | Portrait | `assets/characters/npc_jaehyuk_reunion_mom.png` | `jaehyuk_reunion_mom` | 1024x1536 | yes | `4527b1af7c41` | PASS-B | 어머니가 전화한 자리. 숙인 시선과 소매 경계. |
 | Portrait | `assets/characters/npc_jaehyuk_reunion_river.png` | `jaehyuk_reunion_river` | 1024x1536 | yes | `2d015cc72d79` | PASS-B | 한강에서 목도리를 풀어 준 뒤의 옷깃과 표정. |
 | Background | `assets/cg/jaehyuk_first_train.png` | `jaehyuk_first_train` | 1586x992 | no | `7fe7fb587fb1` | PASS-A | 민준 목에 옮겨 간 목도리, 재혁이 어깨에 두른 팔, 역 계단과 화면 위쪽 여백. |
+
+
+### 2026-12-23 · 값을 안 본 날
+
+원화의 구도와 인물 정합성을 에이전트가 대조했다. 출시 승인과 사람 검수는 별도다.
+
+| Kind | Path | IDs | Size | Alpha | Hash | Verdict | Review |
+|---|---|---|---|---|---|---|---|
+| Portrait | `assets/characters/npc_director_jo.png` | `director_jo` | 1024x1536 | yes | `a261ef0f6422` | PASS-B | 둥근 턱과 안경, 회색 외투. 상철과 구별하고 옆선과 양팔을 확인했다. |
+| Background | `assets/cg/first_fee_taxi.png` | `first_fee_taxi` | 1586x992 | no | `db94dfa84c93` | PASS-A | 재회 사진의 민준, 밤 한강과 뒷좌석 안전띠. 창틀 위 손목과 손가락, 얼굴을 대조했다. |

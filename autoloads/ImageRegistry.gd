@@ -107,6 +107,7 @@ const PORTRAITS = {
 	"daeun_first_snow":  "res://assets/characters/npc_daeun_first_snow.png",
 
 	# 임상철 (인맥 브로커)
+	"director_jo": "res://assets/characters/npc_director_jo.png",
 	"sangchul_normal":    "res://assets/characters/npc_boss.png",
 	"sangchul_normal_y3": "res://assets/characters/npc_sangchul_normal_y3.png",
 	"sangchul_normal_y5": "res://assets/characters/npc_sangchul_normal_y5.png",
@@ -327,6 +328,7 @@ const BACKGROUNDS = {
 	"cold_snap_street":  "res://assets/backgrounds/seoul_cold_snap_street.png",
 	"winter_street_bungeoppang": "res://assets/backgrounds/winter_bungeoppang_stall.png",
 	"year2_winter_street_night": "res://assets/backgrounds/year2_winter_last_night.png",
+	"first_fee_taxi": "res://assets/cg/first_fee_taxi.png",
 	"jaehyuk_first_train": "res://assets/cg/jaehyuk_first_train.png",
 	"pojangmacha":       "res://assets/backgrounds/pojangmacha.png",
 	"trip_map": "res://assets/backgrounds/seoul_trip_map.png",

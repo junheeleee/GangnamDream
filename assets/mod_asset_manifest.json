@@ -1417,6 +1417,14 @@
     {
       "kind": "background",
       "ids": [
+        "first_fee_taxi"
+      ],
+      "relative_path": "cg/first_fee_taxi.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "jaehyuk_first_train"
       ],
       "relative_path": "cg/jaehyuk_first_train.png",
@@ -2838,6 +2846,14 @@
       ],
       "relative_path": "characters/npc_daeun_wedding_night.png",
       "resolution": "512x768"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "director_jo"
+      ],
+      "relative_path": "characters/npc_director_jo.png",
+      "resolution": "1024x1536"
     },
     {
       "kind": "portrait",
