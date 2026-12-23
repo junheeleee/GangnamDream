@@ -1894,6 +1894,7 @@
       "arc_first_real_win",
       "arc_first_real_win_father_passed",
       "arc_minseo_01_meet",
+      "arc_y2_fee_call",
       "arc_year_one_half",
       "arc_year_one_mark",
       "arc_year_three_crossroads",
@@ -2773,8 +2774,8 @@
       "arc_y1_sangchul_open_door",
       "arc_y2_bank_limit_review",
       "arc_y2_chosen_door_none",
-      "arc_y2_fee_invoice",
       "arc_y2_fee_dinner",
+      "arc_y2_fee_invoice",
       "arc_y2_fee_taxi",
       "arc_y2_hospital_door",
       "arc_y2_jiyeon_chosen_door",
@@ -3233,7 +3234,6 @@
       "arc_sangchul_casino_invite",
       "arc_sangchul_casino_people",
       "arc_y1_hyunsu_relationship_reentry",
-      "arc_y2_fee_call",
       "arc_y2_hyunsu_night_bus",
       "arc_y3_cost_of_knowing",
       "arc_y3_father_deferred_call",
@@ -3349,34 +3349,6 @@
     ]
   },
   "transition_edges": {
-    "arc_y2_fee_invoice->arc_y2_fee_price": {
-      "mode": "same_location",
-      "to_surface": "realestate_office",
-      "audio_policy": "continue",
-      "reduced_motion": "static_update",
-      "from_surface": "realestate_office"
-    },
-    "arc_y2_fee_price->arc_y2_fee_dinner": {
-      "mode": "explicit_move",
-      "to_surface": "company_dinner_restaurant",
-      "audio_policy": "crossfade",
-      "reduced_motion": "static_fade",
-      "from_surface": "realestate_office"
-    },
-    "arc_y2_fee_dinner->arc_y2_fee_taxi": {
-      "mode": "explicit_move",
-      "to_surface": "first_fee_taxi",
-      "audio_policy": "crossfade",
-      "reduced_motion": "static_fade",
-      "from_surface": "company_dinner_restaurant"
-    },
-    "arc_y2_fee_taxi->arc_y2_fee_call": {
-      "mode": "explicit_move",
-      "to_surface": "current_housing",
-      "audio_policy": "crossfade",
-      "reduced_motion": "static_fade",
-      "from_surface": "first_fee_taxi"
-    },
     "amb_coin_00->amb_coin_warn": {
       "mode": "remote",
       "to_surface": "investment_phone",
@@ -4338,6 +4310,34 @@
       "from_surface": "busanbound_ktx",
       "arrival_cue_ko": "부산역을 나와",
       "arrival_cue_en": "Out of Busan Station"
+    },
+    "arc_y2_fee_dinner->arc_y2_fee_taxi": {
+      "mode": "explicit_move",
+      "to_surface": "first_fee_taxi",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "company_dinner_restaurant"
+    },
+    "arc_y2_fee_invoice->arc_y2_fee_price": {
+      "mode": "same_location",
+      "to_surface": "realestate_office",
+      "audio_policy": "continue",
+      "reduced_motion": "static_update",
+      "from_surface": "realestate_office"
+    },
+    "arc_y2_fee_price->arc_y2_fee_dinner": {
+      "mode": "explicit_move",
+      "to_surface": "company_dinner_restaurant",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "realestate_office"
+    },
+    "arc_y2_fee_taxi->arc_y2_fee_call": {
+      "mode": "time_cut",
+      "to_surface": "current_housing",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "first_fee_taxi"
     },
     "arc_y4_father_crisis_contact->arc_y4_father_final_contact_called": {
       "mode": "remote",

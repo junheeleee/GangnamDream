@@ -9409,7 +9409,7 @@ func _show_portrait(portrait_id: String, bg_only: bool = false):
 	# 초상화 이미지가 실제로 있을 때만 액자 표시. 없으면(배경전용/플레이스홀더) 프레임 통째로 숨김.
 	if path != "" and ImageRegistry.has_texture(path):
 		_portrait.texture = ImageRegistry.load_texture(path)
-		if portrait_id.begins_with("jaehyuk_reunion_") and not _portrait_remote_inset and _portrait.texture:
+		if (portrait_id.begins_with("jaehyuk_reunion_") or portrait_id == "director_jo") and not _portrait_remote_inset and _portrait.texture:
 			# Keep the hem below the screen and both sleeves clear of the choice rail.
 			_bust_width = 464
 			_portrait_frame.offset_left = _portrait_base_left()
