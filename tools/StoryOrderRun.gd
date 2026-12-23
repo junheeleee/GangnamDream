@@ -27,6 +27,20 @@ func _drive_main(main: Node) -> bool:
 		return false
 	if hub.menu.visible:
 		await _activate_button(hub.buttons[venue])
+	# A return after the player banked a win can ask for confirmation.
+	# Only answer that reminder. A replay guard or failed save must stop QA.
+	var sheet := hub.get_node_or_null("CasinoSheet")
+	if is_instance_valid(sheet) and sheet.is_visible_in_tree():
+		var proceed := sheet.find_child("Proceed", true, false) as Button
+		if venue != "race" or not sheet is VENUES.Sheet \
+				or sheet.heading.text != VENUES.Sheet.line("pause") or not _button_is_usable(proceed):
+			_fail("Unexpected venue prompt at W%d: %s" % [bill, venue])
+			return false
+		print("STORY_ORDER_VISIT_CONFIRM ", bill, " ", sheet.heading.text)
+		await _activate_button(proceed)
+		if not is_instance_valid(hub.session):
+			_fail("Return to race not confirmed at W%d" % bill)
+			return false
 	var settled := 0
 	for step in 4500:
 		if not is_instance_valid(hub) or not is_instance_valid(hub.session) or _fatal:
