@@ -7431,6 +7431,7 @@ func _check_father_passed_nonresult_variant_resume() -> void:
 		LocaleManager.set_language("ko")
 		GameState.start_new_game()
 		GameState.turn = 125
+		GameState.money = 100_000_000.0 # Match the asset gate for both versions.
 		GameState.flags.erase("father_passed")
 		GameState.flags.erase("arc_father_passing_seen")
 		if not await _spawn_story("arc_money_loneliness"):
@@ -7531,7 +7532,7 @@ func _check_father_passed_nonresult_variant_resume() -> void:
 		var page_budget := maxi(
 			16, (_story.get("_paragraphs") as Array).size() * 3)
 		while page_budget > 0 \
-				and not "그 번호는 이제 연결되지 않았다" in safe_text \
+				and not "아버지 번호는 그대로 있었지만 이제 걸 수 없었다" in safe_text \
 				and not bool(_story.get("_showing_choices")):
 			_story.call("_on_advance")
 			var current_serial := int(_story.get(
@@ -7554,7 +7555,8 @@ func _check_father_passed_nonresult_variant_resume() -> void:
 						!= "arc_money_loneliness_father_passed":
 				replacement_entries_are_safe = false
 		_expect(replacement_entries_are_safe \
-				and "그 번호는 이제 연결되지 않았다" in safe_text \
+				and "아버지 번호는 그대로 있었지만 이제 걸 수 없었다" in safe_text \
+				and not "부모님은 위험한 일을" in safe_text \
 				and not "부모님께 말하면" in safe_text \
 				and _count_dialogue_kind(replacement_entries, "prose") > 0 \
 				and _count_dialogue_kind(replacement_entries, "choice") == 0 \
