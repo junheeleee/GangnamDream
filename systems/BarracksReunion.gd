@@ -9,7 +9,10 @@ const VISIT := "arc_y1_jaehyuk_open_door"
 const PAST := "arc_jaehyuk_01b_real_face"
 const FAVOR := "arc_jaehyuk_02b_favor"
 const DARK := "arc_jaehyuk_photo_in_dark"
-const FOLLOW := [PHOTO, VISIT, PAST, FAVOR, DARK]
+const GHOST := "arc_jaehyuk_ghost_decision"
+const RECOVERY := "arc_jaehyuk_04c_stand_up"
+const ECHO := "arc_jaehyuk_sangchul_echo"
+const FOLLOW := [PHOTO, VISIT, PAST, FAVOR, DARK, GHOST, RECOVERY, ECHO]
 const HOME := "current_housing"
 const BAR := "pojangmacha"
 const RIVER := "year3_hangang_winter_night"
@@ -144,9 +147,30 @@ static func _later(source: Dictionary) -> Dictionary:
 				scene.choices[i].result_text = line("heard" + str(i))
 		FAVOR:
 			scene.description = line("favor")
+		ECHO:
+			scene.description = _recall(source.description)
+			for key in scene.description_if_known:
+				scene.description_if_known[key] = _recall(source.description_if_known[key])
+		GHOST:
+			for choice in scene.choices:
+				if choice.get("follow_up_event") == DARK:
+					choice.text = line("find")
+					choice.result_text = line("search")
+		RECOVERY:
+			scene.description_if_known.jaehyuk_night_was_real = line("note_keep")
+			scene.description_if_known.deleted_jaehyuk_photo = line("note_delete")
 		DARK:
 			scene.description = line("dark")
 			for i in range(2):
 				scene.choices[i].text = line("keep" + str(i))
 				scene.choices[i].result_text = line("kept" + str(i))
 	return scene
+
+
+static func _recall(text: String) -> String:
+	# The two openings differ according to whether the news has broken.
+	var parts := text.split("\n\n")
+	if parts.size() != 6:
+		return text
+	parts[3] = line("echo")
+	return "\n\n".join(parts)

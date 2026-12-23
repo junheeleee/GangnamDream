@@ -1297,12 +1297,25 @@ func _check_barracks_reunion() -> void:
 			for id in N.FOLLOW:
 				var old: Dictionary = DataRegistry.find_event(id)
 				var new := N.resolve(old, {}, false)
-				if new.description == old.description or new.choices.size() != old.choices.size():
+				if id == N.GHOST:
+					if new.choices[2].result_text != N.line("search") or new.choices[2].requires_item != "artifact_jaehyuk_photo":
+						errors.append("Photo decision lost the station")
+				elif id == N.RECOVERY:
+					if new.description_if_known.jaehyuk_night_was_real != N.line("note_keep") \
+							or new.description_if_known.deleted_jaehyuk_photo != N.line("note_delete"):
+						errors.append("Wrong page in the loss notebook")
+				elif id == N.ECHO:
+					if N.line("echo") not in new.description or N.line("echo") not in new.description_if_known.arc_jaehyuk_aftermath_seen:
+						errors.append("Recalled a former confession")
+				elif new.description == old.description:
+					errors.append("Old text on " + id)
+				if new.choices.size() != old.choices.size():
 					errors.append("Lost continuation " + id)
 				for i in range(old.choices.size()):
 					for field in ["effects", "flags", "cast_effects", "give_items", "follow_up_event"]:
 						if new.choices[i].get(field) != old.choices[i].get(field):
 							errors.append("Changed continuation " + id + "/" + field)
+		_check_station_memory(lang)
 		if original != snapshot:
 			errors.append("Reunion changed the catalog")
 	GameState.turn = before[0]
@@ -1310,6 +1323,35 @@ func _check_barracks_reunion() -> void:
 	GameState.cast = before[2]
 	GameState.flags = before[3]
 	LocaleManager.set_language(before[4])
+
+
+
+func _check_station_memory(lang: String) -> void:
+	const N := preload("res://systems/BarracksReunion.gd")
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	var old := [GameState.flags, GameState.event_log, GameState.turn]
+	var photo := {"id":"artifact_jaehyuk_photo"}
+	if DataRegistry.get_inventory_display_name(photo, "") != N.line("print_title") \
+			or DataRegistry.get_inventory_display_name({"id":42}, "original") != "original" \
+			or DataRegistry.get_inventory_display_name({"id":photo.id,"name":"personal"}, "personal") != "personal":
+		errors.append("First train inventory name " + lang)
+	for choice in [0, 1]:
+		GameState.turn = 230
+		GameState.event_log = [{"event_id":N.DARK,"turn":116,"choice_index":choice}]
+		GameState.flags = {}
+		if YEAR._jaehyuk_loss() != N.line("jhKept" if choice == 0 else "jhDeleted"):
+			errors.append("Lost the station decision " + lang)
+		for recovery in [0, 1]:
+			GameState.event_log.append({"event_id":N.RECOVERY,"turn":124,"choice_index":recovery})
+			var line := YEAR._jaehyuk_loss()
+			if choice == 0 and line != N.line("jhPhotoNote" if recovery == 0 else "jhPhotoAlarm"):
+				errors.append("Lost the station recovery " + lang)
+			if choice == 1 and line in [N.line("jhPhotoNote"), N.line("jhPhotoAlarm"), N.line("jhKept")]:
+				errors.append("Resurrected a deleted picture " + lang)
+			GameState.event_log.pop_back()
+	GameState.flags = old[0]
+	GameState.event_log = old[1]
+	GameState.turn = old[2]
 
 
 func _check_first_locker() -> void:

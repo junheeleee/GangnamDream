@@ -434,6 +434,13 @@ static func _jaehyuk_loss() -> String:
 	const AFTER := preload("res://systems/AfterChoice.gd")
 	var photo := _jaehyuk_answer(JH_PHOTO, 116, ["jaehyuk_night_was_real", "deleted_jaehyuk_photo"])
 	var recovery := _jaehyuk_answer(JH_RECOVERY, 124)
+	const NIGHT := preload("res://systems/BarracksReunion.gd")
+	if NIGHT.recorded() and photo == 0:
+		if recovery in [0, 1]:
+			return NIGHT.line("jhPhotoNote" if recovery == 0 else "jhPhotoAlarm")
+		return NIGHT.line("jhKept")
+	if NIGHT.recorded() and photo == 1 and recovery not in [0, 1]:
+		return NIGHT.line("jhDeleted")
 	if recovery in [0, 1]:
 		if photo == 0: return line("jhPhotoNote" if recovery == 0 else "jhPhotoAlarm")
 		return AFTER.text("memory_note" if recovery == 0 else "memory_alarm")

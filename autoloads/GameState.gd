@@ -2731,6 +2731,10 @@ func apply_choice(event, authored_choice) -> bool:
 		var item_id := str(raw_item_id)
 		if not effect_grants.has(raw_item_id) and not effect_grants.has(item_id):
 			add_item(item_id, 1)
+	if event.get("id") == "arc_jaehyuk_photo_in_dark" and "deleted_jaehyuk_photo" in choice.get("flags", []) \
+			and cast_has_flag("jaehyuk", "first_train"):
+		# Only the station snapshot was deleted. The original army photo survives.
+		remove_item("artifact_jaehyuk_photo", 1)
 	for rel_effect in choice.get("relationship_effects", []):
 		apply_relationship_effect(rel_effect)
 	var investment_effects: Variant = choice.get("investment_effects", [])

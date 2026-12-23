@@ -481,5 +481,68 @@
     "ja": "夜遅くまで二人で地図を探した哨所の跡を思い出した。あの青い屋根はまだあるだろうか。",
     "zh-CN": "他想起两人对着地图找到半夜的那座岗亭。不知道那片蓝屋顶还在不在。",
     "zh-TW": "他想起兩人對著地圖找到半夜的那座哨亭。不知道那片藍屋頂還在不在。"
+  },
+  "find": {
+    "ko": "첫차를 기다리며 찍은 사진을 찾는다",
+    "en": "Look for the photo from before the first train",
+    "ja": "始発を待つ間に撮った写真を探す",
+    "zh-CN": "找出等首班车时拍的合照",
+    "zh-TW": "找出等首班車時拍的合照"
+  },
+  "search": {
+    "ko": "{name}은 사진첩을 1월까지 거슬러 올라갔다. 역 입구가 보였다.",
+    "en": "{name} scrolled back to January. There was the station entrance.",
+    "ja": "{name}は写真を一月までさかのぼった。駅の入り口が見えた。",
+    "zh-CN": "{name}把相册往回翻到一月，看到了地铁站入口。",
+    "zh-TW": "{name}把相簿往回翻到一月，看到了地鐵站入口。"
+  },
+  "echo": {
+    "ko": "{name}은 잔을 들다 말았다. 한강 다리를 건너 자판기 앞에 섰을 때, 재혁은 스물아홉에 모은 돈을 다 잃었다고 했다.",
+    "en": "{name} stopped with his cup halfway to his mouth. By the vending machine across the river, Jaehyuk had told him he’d lost his savings at twenty-nine.",
+    "ja": "{name}はカップを持ち上げかけて手を止めた。漢江の橋を渡った先の自販機の前で、ジェヒョクは二十九のとき貯金を全部失ったと話していた。",
+    "zh-CN": "{name}端起杯子，手停在半空。他想起那天过了汉江大桥，在自动售货机前，宰赫说自己二十九岁那年赔光了积蓄。",
+    "zh-TW": "{name}端起杯子，手停在半空。他想起那天過了漢江大橋，在自動販賣機前，宰赫說自己二十九歲那年賠光了積蓄。"
+  },
+  "note_keep": {
+    "ko": "{name}은 송금 내역을 캡처해 한 폴더에 모았다. 역 앞에서 찍은 사진까지 선택한 걸 보고 그 한 장만 체크를 풀었다.\n\n노트를 펴고 재혁이 처음 투자 얘기를 꺼낸 날을 적었다.",
+    "en": "{name} gathered the transfer screenshots in a folder. He’d selected the picture at the station too. He unchecked just that one.\n\nHe opened his notebook and wrote down the date Jaehyuk first brought up investing.",
+    "ja": "{name}は振込履歴のスクリーンショットを一つのフォルダにまとめた。駅前の写真まで選んでいたことに気づき、その一枚だけチェックを外した。\n\nノートを開き、ジェヒョクが初めて投資の話をした日を書いた。",
+    "zh-CN": "{name}把转账记录的截图放进同一个文件夹。发现连地铁站前的合照也选上了，他只把那一张的勾去掉了。\n\n他翻开本子，写下宰赫第一次提起投资的日子。",
+    "zh-TW": "{name}把轉帳紀錄的截圖放進同一個資料夾。發現連地鐵站前的合照也選到了，他只取消了那一張的勾選。\n\n他翻開筆記本，寫下宰赫第一次提起投資的日子。"
+  },
+  "note_delete": {
+    "ko": "역 앞 사진을 지우고도 {name}은 한참 휴대폰을 들고 있었다. 군복을 입은 재혁이 어깨에 팔을 걸치고 있었다.\n\n휴대폰을 엎어 놓고 노트를 폈다. 첫 송금 날짜부터 적었다.",
+    "en": "Even after deleting the station photo, {name} sat holding his phone. In the picture on the screen Jaehyuk was in uniform, an arm around his shoulders.\n\nHe put the phone facedown and opened his notebook. He started with the date of the first transfer.",
+    "ja": "駅前の写真を消したあとも、{name}はしばらく携帯を手にしていた。画面の中で軍服姿のジェヒョクが肩に腕を回していた。\n\n携帯を伏せてノートを開いた。最初に振り込んだ日付から書いた。",
+    "zh-CN": "删掉地铁站前的合照后，{name}还握着手机看了好一会儿。屏幕上，穿军装的宰赫把胳膊搭在他肩上。\n\n他把手机扣在桌上，翻开本子，先写下头一次转账的日期。",
+    "zh-TW": "刪掉地鐵站前的合照後，{name}還握著手機看了好一會兒。螢幕上，穿軍服的宰赫把手臂搭在他肩上。\n\n他把手機翻面放下，攤開筆記本，先寫下第一次轉帳的日期。"
+  },
+  "jhPhotoNote": {
+    "ko": "노트 첫 장에는 재혁이 투자 얘기를 꺼낸 날짜가 적혀 있다. 그보다 몇 달 앞서 역에서 찍은 사진은 증거 자료에서 뺐다.",
+    "en": "His notes began the day Jaehyuk first mentioned investing. He left the photo taken months earlier at the station out of the file.",
+    "ja": "ジェヒョクが投資の話をした日からノートに書いた。何か月も前に駅前で撮った写真は資料に入れなかった。",
+    "zh-CN": "笔记从宰赫提起投资那天开始写。几个月前在地铁站前拍的合照，他没放进材料里。",
+    "zh-TW": "筆記從宰赫提起投資那天開始寫。幾個月前在地鐵站前拍的合照，他沒放進資料裡。"
+  },
+  "jhPhotoAlarm": {
+    "ko": "여섯 시 알람을 끄고 이불 속에서 역 앞 사진을 봤다. 사진 아래엔 오전 5시 40분이라고 찍혀 있었다.",
+    "en": "He switched off the six o’clock alarm and looked at the station photo under the covers. The timestamp read 5:40 a.m.",
+    "ja": "六時のアラームを止めて、布団の中で駅前の写真を見た。下に午前五時四十分と出ていた。",
+    "zh-CN": "他关掉六点的闹钟，躺在被窝里看那张地铁站前的合照。照片下方显示着清晨五点四十分。",
+    "zh-TW": "他關掉六點的鬧鐘，躺在被窩裡看那張地鐵站前的合照。照片下方顯示著清晨五點四十分。"
+  },
+  "jhKept": {
+    "ko": "역 앞에서 찍은 사진은 증거 자료에 넣지 않았다. 두 사람이 어깨동무를 한 사진은 아직 휴대폰에 있다.",
+    "en": "He left the station picture out of the evidence folder. The two of them still stood arm in arm on his phone.",
+    "ja": "駅前の写真は証拠に入れなかった。肩を組んだ二人の写真は今も携帯に残っている。",
+    "zh-CN": "他没把地铁站前的合照放进证据里。两人勾肩搭背的那张照片还在手机里。",
+    "zh-TW": "他沒把地鐵站前的合照放進證據裡。兩人勾肩搭背的那張照片還在手機裡。"
+  },
+  "jhDeleted": {
+    "ko": "역 앞에서 찍은 사진을 지웠다. 군복 입은 두 사람의 사진은 남겨 뒀다.",
+    "en": "He deleted the photo at the station. He kept the one of the two of them in uniform.",
+    "ja": "駅前の写真は消した。二人で軍服を着て写っているほうは残した。",
+    "zh-CN": "他删掉了地铁站前的合照，留下了两人穿军装的那张。",
+    "zh-TW": "他刪掉了地鐵站前的合照，留下了兩人穿軍服的那張。"
   }
 }
