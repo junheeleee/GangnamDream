@@ -238,7 +238,7 @@
       "chain_neighbor_kept_distance": "考試院隔壁那個人搬走那天，{name}只說了句保重。做了六個月鄰居，連名字都沒問過。",
       "chain_housing_deadline_missed": "以前住隔壁的人告訴他青年住房補助的訊息，{name}晚了一天，沒申請上。那句謝謝你告訴我，也始終沒發出去。",
       "chain_celeb_photo_kept": "和那位凌晨常來便利商店的藝人拍的合照，還留在手機裡。拍了照之後，那個人就再也沒來過。",
-      "chain_scam_victim_ignored": "在巷尾看見的敞開錢包和文件信封，再度重疊在眼前。那天也把手機翻面放著，就睡了。"
+      "chain_scam_victim_ignored": "在弘大，他曾看見一個大學生在騙子面前掏出錢包，卻就那麼走了過去。{name}明明知道那個人是騙子。"
     },
     "choices": [
       {

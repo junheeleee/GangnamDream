@@ -62700,8 +62700,8 @@
         "target_sha256": "52f2cd11e93a0143acf5141b6f595c6aade07ea6244add6275645880ab7b5435"
       },
       "events:arc_year1_close:/description_memory_if_known/obligation_receipt:demo_collision:selected:hanbit_month_close": {
-        "source_sha256": "8fa6f3ae4f38ad360dec437e449cb3c108a63a1d624a604aab1d76ccce7f7d5c",
-        "target_sha256": "ce10a8978f0d974035379125e24c3ace9550870ce7d02382af59860feca81e5e"
+        "source_sha256": "0664f1e43e1a2c82dd3b523fb44b3f72189d8586e3105104a56f6a646e1a6084",
+        "target_sha256": "7ab40d5f195ced86d0c64cc1b5fe9fc9b8d62e91df00a96c675009d930112d8b"
       },
       "events:arc_year1_close:/description_memory_if_known/obligation_receipt:demo_collision:selected:jaehyuk_reply": {
         "source_sha256": "343223d390f307f0c042a6904ac24734b0c970e4bbb8a5a58fca02c348d50510",
@@ -69728,8 +69728,8 @@
         "target_sha256": "acec1129f2c6f910ad92586b1fc771116fe4528bd0fd489ae5ae353f555bbfbd"
       },
       "events:arc_y4_bill_night:/description_memory_if_known/arc_y4_borrowed_name_reduced_to_self": {
-        "source_sha256": "3134ffd83bd5b2a96f0158bd24261a8b47c06aecd705d994d35e89e7df75ead1",
-        "target_sha256": "65e6711977daa476888422dd4cae985c4414c5b0ff640cf5ea79d02609e890e5"
+        "source_sha256": "52b3cba643f49651e1e6a060d030b383fe0b60ec70056168223d3a30e25123ee",
+        "target_sha256": "8e5ff42861a4c2393b9f098b958c34ce27cd5e9703b8c46e9115c03afd6e240d"
       },
       "events:arc_y4_bill_night:/description_memory_if_known/arc_y4_borrowed_name_requested_complete_terms": {
         "source_sha256": "ab8b2f9068570a33da91f286066d3000a90bc6d9d46c2f55aa29fdd89f7a1152",
@@ -69780,8 +69780,8 @@
         "target_sha256": "acec1129f2c6f910ad92586b1fc771116fe4528bd0fd489ae5ae353f555bbfbd"
       },
       "events:arc_y4_bill_night_jiyeon:/description_memory_if_known/arc_y4_borrowed_name_reduced_to_self": {
-        "source_sha256": "3134ffd83bd5b2a96f0158bd24261a8b47c06aecd705d994d35e89e7df75ead1",
-        "target_sha256": "8afd9502dbd0d8a8dc4741437e420f24379372a565bf4ae2beafb4b76f1fc42f"
+        "source_sha256": "52b3cba643f49651e1e6a060d030b383fe0b60ec70056168223d3a30e25123ee",
+        "target_sha256": "8e5ff42861a4c2393b9f098b958c34ce27cd5e9703b8c46e9115c03afd6e240d"
       },
       "events:arc_y4_bill_night_jiyeon:/description_memory_if_known/arc_y4_borrowed_name_requested_complete_terms": {
         "source_sha256": "ab8b2f9068570a33da91f286066d3000a90bc6d9d46c2f55aa29fdd89f7a1152",
@@ -69832,8 +69832,8 @@
         "target_sha256": "acec1129f2c6f910ad92586b1fc771116fe4528bd0fd489ae5ae353f555bbfbd"
       },
       "events:arc_y4_bill_night_unattached:/description_memory_if_known/arc_y4_borrowed_name_reduced_to_self": {
-        "source_sha256": "3134ffd83bd5b2a96f0158bd24261a8b47c06aecd705d994d35e89e7df75ead1",
-        "target_sha256": "65e6711977daa476888422dd4cae985c4414c5b0ff640cf5ea79d02609e890e5"
+        "source_sha256": "52b3cba643f49651e1e6a060d030b383fe0b60ec70056168223d3a30e25123ee",
+        "target_sha256": "8e5ff42861a4c2393b9f098b958c34ce27cd5e9703b8c46e9115c03afd6e240d"
       },
       "events:arc_y4_bill_night_unattached:/description_memory_if_known/arc_y4_borrowed_name_requested_complete_terms": {
         "source_sha256": "ab8b2f9068570a33da91f286066d3000a90bc6d9d46c2f55aa29fdd89f7a1152",
@@ -78052,8 +78052,8 @@
         "target_sha256": "2d836d1ecef8ebe5f617be443dd7a148e3126d4da956e5c6f39ec43a688c8d29"
       },
       "events:final_last_winter:/description_memory_if_known/chain_scam_victim_ignored": {
-        "source_sha256": "741d82543edb83c727c0aa6ffcc7a3b51b4d657dbc456ec4065a1cf60afc0427",
-        "target_sha256": "d69a6f95bec7fc88244c821c84da452ed3e89fc99681998906566e1f98626f97"
+        "source_sha256": "3c1f143635e45ea90be9f210cc26cafa5915e9bd348cafa0350f98c10d27f23e",
+        "target_sha256": "4c89405b3ef9670cb293ae2faf0ac9b65ca3531e5d483630ac4c0da342300734"
       },
       "events:final_last_winter:/title": {
         "source_sha256": "30e23aa4e2833dabdae7addd052722318e1baf22c11a174b98c30fdd78340b9c",
@@ -110056,8 +110056,8 @@
         "target_sha256": "52f2cd11e93a0143acf5141b6f595c6aade07ea6244add6275645880ab7b5435"
       },
       "events:arc_year1_close_father_passed:/description_memory_if_known/obligation_receipt:demo_collision:selected:hanbit_month_close": {
-        "source_sha256": "8fa6f3ae4f38ad360dec437e449cb3c108a63a1d624a604aab1d76ccce7f7d5c",
-        "target_sha256": "ce10a8978f0d974035379125e24c3ace9550870ce7d02382af59860feca81e5e"
+        "source_sha256": "0664f1e43e1a2c82dd3b523fb44b3f72189d8586e3105104a56f6a646e1a6084",
+        "target_sha256": "7ab40d5f195ced86d0c64cc1b5fe9fc9b8d62e91df00a96c675009d930112d8b"
       },
       "events:arc_year1_close_father_passed:/description_memory_if_known/obligation_receipt:demo_collision:selected:jaehyuk_reply": {
         "source_sha256": "343223d390f307f0c042a6904ac24734b0c970e4bbb8a5a58fca02c348d50510",
@@ -119794,8 +119794,8 @@
         "target_sha256": "a1b8196b01fadd1c0ad568e1bc08304bf7a91b747c6b4bb9fde3a43847c9b22d"
       },
       "events:arc_year1_close:/description_memory_if_known/obligation_receipt:demo_collision:selected:hanbit_month_close": {
-        "source_sha256": "8fa6f3ae4f38ad360dec437e449cb3c108a63a1d624a604aab1d76ccce7f7d5c",
-        "target_sha256": "f329f4a47ce910473c2ab419ea183f06fdccd86a887b5500572674858853784c"
+        "source_sha256": "0664f1e43e1a2c82dd3b523fb44b3f72189d8586e3105104a56f6a646e1a6084",
+        "target_sha256": "17139d25afc66ad3a569cac71bc3f8da9e40f2b93d585fabe5fbf7121ad3aee0"
       },
       "events:arc_year1_close:/description_memory_if_known/obligation_receipt:demo_collision:selected:jaehyuk_reply": {
         "source_sha256": "343223d390f307f0c042a6904ac24734b0c970e4bbb8a5a58fca02c348d50510",
@@ -126822,8 +126822,8 @@
         "target_sha256": "782a35b3eb12789b3f14e79046d01f8c3eb9a50713f8bee0b79f800bab43cc13"
       },
       "events:arc_y4_bill_night:/description_memory_if_known/arc_y4_borrowed_name_reduced_to_self": {
-        "source_sha256": "3134ffd83bd5b2a96f0158bd24261a8b47c06aecd705d994d35e89e7df75ead1",
-        "target_sha256": "8e18de5b5ff33d6e33c07f2f8550acf3179775a588160d6ca63ed8369f66defc"
+        "source_sha256": "52b3cba643f49651e1e6a060d030b383fe0b60ec70056168223d3a30e25123ee",
+        "target_sha256": "1dabd5861feb653ecf66e81b90403180e21cbde071f097796508248ccfc5ba90"
       },
       "events:arc_y4_bill_night:/description_memory_if_known/arc_y4_borrowed_name_requested_complete_terms": {
         "source_sha256": "ab8b2f9068570a33da91f286066d3000a90bc6d9d46c2f55aa29fdd89f7a1152",
@@ -126874,8 +126874,8 @@
         "target_sha256": "782a35b3eb12789b3f14e79046d01f8c3eb9a50713f8bee0b79f800bab43cc13"
       },
       "events:arc_y4_bill_night_jiyeon:/description_memory_if_known/arc_y4_borrowed_name_reduced_to_self": {
-        "source_sha256": "3134ffd83bd5b2a96f0158bd24261a8b47c06aecd705d994d35e89e7df75ead1",
-        "target_sha256": "d4b292749fd7b86fa64b6790e699657a33a71e35cb54973106f96ded97da5449"
+        "source_sha256": "52b3cba643f49651e1e6a060d030b383fe0b60ec70056168223d3a30e25123ee",
+        "target_sha256": "1dabd5861feb653ecf66e81b90403180e21cbde071f097796508248ccfc5ba90"
       },
       "events:arc_y4_bill_night_jiyeon:/description_memory_if_known/arc_y4_borrowed_name_requested_complete_terms": {
         "source_sha256": "ab8b2f9068570a33da91f286066d3000a90bc6d9d46c2f55aa29fdd89f7a1152",
@@ -126926,8 +126926,8 @@
         "target_sha256": "782a35b3eb12789b3f14e79046d01f8c3eb9a50713f8bee0b79f800bab43cc13"
       },
       "events:arc_y4_bill_night_unattached:/description_memory_if_known/arc_y4_borrowed_name_reduced_to_self": {
-        "source_sha256": "3134ffd83bd5b2a96f0158bd24261a8b47c06aecd705d994d35e89e7df75ead1",
-        "target_sha256": "8e18de5b5ff33d6e33c07f2f8550acf3179775a588160d6ca63ed8369f66defc"
+        "source_sha256": "52b3cba643f49651e1e6a060d030b383fe0b60ec70056168223d3a30e25123ee",
+        "target_sha256": "1dabd5861feb653ecf66e81b90403180e21cbde071f097796508248ccfc5ba90"
       },
       "events:arc_y4_bill_night_unattached:/description_memory_if_known/arc_y4_borrowed_name_requested_complete_terms": {
         "source_sha256": "ab8b2f9068570a33da91f286066d3000a90bc6d9d46c2f55aa29fdd89f7a1152",
@@ -135146,8 +135146,8 @@
         "target_sha256": "afa21784c127b8d98f57af8e75f5d232bb92b97074f6960e2143af381163ebdf"
       },
       "events:final_last_winter:/description_memory_if_known/chain_scam_victim_ignored": {
-        "source_sha256": "741d82543edb83c727c0aa6ffcc7a3b51b4d657dbc456ec4065a1cf60afc0427",
-        "target_sha256": "d40eff96810634297e1e0c6aa2a65c702e28dadd6c874fc556b32488a349ad42"
+        "source_sha256": "3c1f143635e45ea90be9f210cc26cafa5915e9bd348cafa0350f98c10d27f23e",
+        "target_sha256": "7e31d5f81f8e295b622a201afd2848240eec0b734d93a3dfa048f1bb2741584f"
       },
       "events:final_last_winter:/title": {
         "source_sha256": "30e23aa4e2833dabdae7addd052722318e1baf22c11a174b98c30fdd78340b9c",
@@ -167150,8 +167150,8 @@
         "target_sha256": "a1b8196b01fadd1c0ad568e1bc08304bf7a91b747c6b4bb9fde3a43847c9b22d"
       },
       "events:arc_year1_close_father_passed:/description_memory_if_known/obligation_receipt:demo_collision:selected:hanbit_month_close": {
-        "source_sha256": "8fa6f3ae4f38ad360dec437e449cb3c108a63a1d624a604aab1d76ccce7f7d5c",
-        "target_sha256": "88b3a2b710da5f6440edfce0010d3cdb395b70063982014975b33a3e3c0378ce"
+        "source_sha256": "0664f1e43e1a2c82dd3b523fb44b3f72189d8586e3105104a56f6a646e1a6084",
+        "target_sha256": "17139d25afc66ad3a569cac71bc3f8da9e40f2b93d585fabe5fbf7121ad3aee0"
       },
       "events:arc_year1_close_father_passed:/description_memory_if_known/obligation_receipt:demo_collision:selected:jaehyuk_reply": {
         "source_sha256": "343223d390f307f0c042a6904ac24734b0c970e4bbb8a5a58fca02c348d50510",
@@ -183072,8 +183072,8 @@
         "target_sha256": "b01b29337171d4532dc7abbde9c4380cbd075a2067105fcafb9d3d09006fe456"
       },
       "events:arc_year1_close:/description_memory_if_known/obligation_receipt:demo_collision:selected:hanbit_month_close": {
-        "source_sha256": "8fa6f3ae4f38ad360dec437e449cb3c108a63a1d624a604aab1d76ccce7f7d5c",
-        "target_sha256": "cdd7bdb31314c7d386100436d66eedc81ff5917de6aeb05ca1e5cb82a6c74a64"
+        "source_sha256": "0664f1e43e1a2c82dd3b523fb44b3f72189d8586e3105104a56f6a646e1a6084",
+        "target_sha256": "8312a68d2b050e791ceca725ff7242bed9e2205f835c3192cc9da59a34ce53d5"
       },
       "events:arc_year1_close:/description_memory_if_known/obligation_receipt:demo_collision:selected:jaehyuk_reply": {
         "source_sha256": "343223d390f307f0c042a6904ac24734b0c970e4bbb8a5a58fca02c348d50510",
@@ -190100,8 +190100,8 @@
         "target_sha256": "5c66d50d4a8bd3285ed177a1f1a0a634cbc847eb51de8992ec0ee6edbfef8e5e"
       },
       "events:arc_y4_bill_night:/description_memory_if_known/arc_y4_borrowed_name_reduced_to_self": {
-        "source_sha256": "3134ffd83bd5b2a96f0158bd24261a8b47c06aecd705d994d35e89e7df75ead1",
-        "target_sha256": "ff2dca6298c28287fb9270973462fbce2f51f0614bdb1b97c3b42c302ca53db1"
+        "source_sha256": "52b3cba643f49651e1e6a060d030b383fe0b60ec70056168223d3a30e25123ee",
+        "target_sha256": "937182aba580034631fb1ff19a3f3767f11416facc1a72df0c7e151b23d6a7b7"
       },
       "events:arc_y4_bill_night:/description_memory_if_known/arc_y4_borrowed_name_requested_complete_terms": {
         "source_sha256": "ab8b2f9068570a33da91f286066d3000a90bc6d9d46c2f55aa29fdd89f7a1152",
@@ -190152,8 +190152,8 @@
         "target_sha256": "5c66d50d4a8bd3285ed177a1f1a0a634cbc847eb51de8992ec0ee6edbfef8e5e"
       },
       "events:arc_y4_bill_night_jiyeon:/description_memory_if_known/arc_y4_borrowed_name_reduced_to_self": {
-        "source_sha256": "3134ffd83bd5b2a96f0158bd24261a8b47c06aecd705d994d35e89e7df75ead1",
-        "target_sha256": "6d2b8dcd76f56b2dcb56f575b9991723890e35f375da06dba3e3c0c812b89a8e"
+        "source_sha256": "52b3cba643f49651e1e6a060d030b383fe0b60ec70056168223d3a30e25123ee",
+        "target_sha256": "937182aba580034631fb1ff19a3f3767f11416facc1a72df0c7e151b23d6a7b7"
       },
       "events:arc_y4_bill_night_jiyeon:/description_memory_if_known/arc_y4_borrowed_name_requested_complete_terms": {
         "source_sha256": "ab8b2f9068570a33da91f286066d3000a90bc6d9d46c2f55aa29fdd89f7a1152",
@@ -190204,8 +190204,8 @@
         "target_sha256": "5c66d50d4a8bd3285ed177a1f1a0a634cbc847eb51de8992ec0ee6edbfef8e5e"
       },
       "events:arc_y4_bill_night_unattached:/description_memory_if_known/arc_y4_borrowed_name_reduced_to_self": {
-        "source_sha256": "3134ffd83bd5b2a96f0158bd24261a8b47c06aecd705d994d35e89e7df75ead1",
-        "target_sha256": "ff2dca6298c28287fb9270973462fbce2f51f0614bdb1b97c3b42c302ca53db1"
+        "source_sha256": "52b3cba643f49651e1e6a060d030b383fe0b60ec70056168223d3a30e25123ee",
+        "target_sha256": "937182aba580034631fb1ff19a3f3767f11416facc1a72df0c7e151b23d6a7b7"
       },
       "events:arc_y4_bill_night_unattached:/description_memory_if_known/arc_y4_borrowed_name_requested_complete_terms": {
         "source_sha256": "ab8b2f9068570a33da91f286066d3000a90bc6d9d46c2f55aa29fdd89f7a1152",
@@ -198424,8 +198424,8 @@
         "target_sha256": "5ba21e02964c2ad68d3956a6bd45f933dcb898a16d3bf55b10701e397ae3d896"
       },
       "events:final_last_winter:/description_memory_if_known/chain_scam_victim_ignored": {
-        "source_sha256": "741d82543edb83c727c0aa6ffcc7a3b51b4d657dbc456ec4065a1cf60afc0427",
-        "target_sha256": "2a7cd7b25919cb97fe555314523ec65e7b76eeedd2d7146d5454f4ab488411ee"
+        "source_sha256": "3c1f143635e45ea90be9f210cc26cafa5915e9bd348cafa0350f98c10d27f23e",
+        "target_sha256": "cfc1ec8dc16db0d6a203ed8facf0929022fc845dedce1fd3526ce9200559af3a"
       },
       "events:final_last_winter:/title": {
         "source_sha256": "30e23aa4e2833dabdae7addd052722318e1baf22c11a174b98c30fdd78340b9c",
@@ -230428,8 +230428,8 @@
         "target_sha256": "b01b29337171d4532dc7abbde9c4380cbd075a2067105fcafb9d3d09006fe456"
       },
       "events:arc_year1_close_father_passed:/description_memory_if_known/obligation_receipt:demo_collision:selected:hanbit_month_close": {
-        "source_sha256": "8fa6f3ae4f38ad360dec437e449cb3c108a63a1d624a604aab1d76ccce7f7d5c",
-        "target_sha256": "e51c848994a0c3ce0ad02eeea50e0b7f2679120d26439331ef44944d4951f613"
+        "source_sha256": "0664f1e43e1a2c82dd3b523fb44b3f72189d8586e3105104a56f6a646e1a6084",
+        "target_sha256": "8312a68d2b050e791ceca725ff7242bed9e2205f835c3192cc9da59a34ce53d5"
       },
       "events:arc_year1_close_father_passed:/description_memory_if_known/obligation_receipt:demo_collision:selected:jaehyuk_reply": {
         "source_sha256": "343223d390f307f0c042a6904ac24734b0c970e4bbb8a5a58fca02c348d50510",
@@ -245985,7 +245985,7 @@
       }
     }
   },
-  "accepted_sha256": "e37174e71f57512cfcbf0f2447c432da7be71c7c42c50dc0588b6e9b75ed62e2",
+  "accepted_sha256": "e4bfa84b70e74130c01bb563d8a475bcf28ca63ea683cac19bc4e36dbdee5fe8",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
