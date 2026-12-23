@@ -108548,8 +108548,8 @@
         "target_sha256": "468d51bf5e4ea0264c6c3ec201b4761733f047932b9a4a8967e6bb17ae413efb"
       },
       "events:arc_invest_guidance:/description_orthodox": {
-        "source_sha256": "90bdbf4712072268c48f30bbaa299c307303575bccbccab021dd7121ed1ed12f",
-        "target_sha256": "e6d1da7ff1e2c0994c55e126e659f59657138c49838e91d786c9578ea946405d"
+        "source_sha256": "68bfea99bb6b4ff101dcc06f35b9e4733ac25bc7828406fa59b22c605cf05931",
+        "target_sha256": "626ef362f21f287908f3c1b70bbed7525d72481691906efe18ec0d6600d2ccc5"
       },
       "events:arc_invest_guidance:/description_unorthodox": {
         "source_sha256": "e75abd3f7e9b69db51396bf8cb163df94f63a1aba3d93233212f729fd1fdad37",
@@ -165458,8 +165458,8 @@
         "target_sha256": "5c0e6cc076d64f812c3c22d9ccfbbae36c8299ab82b24934cefef3c5fa2d9b3c"
       },
       "events:arc_invest_guidance:/description_orthodox": {
-        "source_sha256": "90bdbf4712072268c48f30bbaa299c307303575bccbccab021dd7121ed1ed12f",
-        "target_sha256": "c2b916c7019b0f2b7929475cda34290adbae5a5fbc6578b3c2fb592821d58eec"
+        "source_sha256": "68bfea99bb6b4ff101dcc06f35b9e4733ac25bc7828406fa59b22c605cf05931",
+        "target_sha256": "efa325218936ebbccc016eba0faf9b49ec4a720e36a11fee5391685edd27da9a"
       },
       "events:arc_invest_guidance:/description_unorthodox": {
         "source_sha256": "e75abd3f7e9b69db51396bf8cb163df94f63a1aba3d93233212f729fd1fdad37",
@@ -228552,8 +228552,8 @@
         "target_sha256": "8921d2a6cd3e51aa323d0bac0200bd91384f4838a2f71fc55c3699986c51e6c1"
       },
       "events:arc_invest_guidance:/description_orthodox": {
-        "source_sha256": "90bdbf4712072268c48f30bbaa299c307303575bccbccab021dd7121ed1ed12f",
-        "target_sha256": "17fbff9b0dcfbb257794ff118790b2a11f14d358ca2de1fbc8f11aca763d2299"
+        "source_sha256": "68bfea99bb6b4ff101dcc06f35b9e4733ac25bc7828406fa59b22c605cf05931",
+        "target_sha256": "02c31e10e64c993e2e8cb7d3b414dff466673ade3b77b9bce7976a18af980451"
       },
       "events:arc_invest_guidance:/description_unorthodox": {
         "source_sha256": "e75abd3f7e9b69db51396bf8cb163df94f63a1aba3d93233212f729fd1fdad37",
@@ -245433,7 +245433,7 @@
       }
     }
   },
-  "accepted_sha256": "cf0eca6e774589d4d8ebe0a1d7d9ad602d0bc0726917fee6889f9abf28e7b3ba",
+  "accepted_sha256": "b177917b2bb424f9f714f55b5377394fb4dbff5a436d4b9a71415507a62404f9",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

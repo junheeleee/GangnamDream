@@ -1590,3 +1590,9 @@
 - 일정표와 기존 비교 원본 둘은 유지했다. 방문 후 달라진 응답·순서와 결말만 tools/story_order_room.json에 따로 적었다. 미방문 경로나 33주까지의 장면을 바꾼 여섯 반례는 거절했다. 이관 전 저장 23개도 열렸다.
 - 로컬 근거는 build/schedule731/room45의 old-branches.log, recheck.log, cash-check.log, living.log, control.log, difference.log, verified.log다. 원격 전체 성공 뒤 첫해 「12월의 전화」를 이어간다.
 - 변경 영향 검사 157개와 추가 검사 6개 통과. 사람 플레이와 실기기 검수는 별도다.
+
+### 12월 23일 · 종이컵 다시 읽기
+
+- 이전 회차에서 상철의 진실을 알았거나 아버지의 고백을 들은 상태로 새 게임을 시작했다. 15주에 모른 척해도 아버지를 아느냐고 물어도 28주 「두 번째 커피」에서 옛 원고가 나왔다. 이전 기록이 없는 대조판에서는 옆 가게 사장이 나왔다.
+- Claude가 다시 쓸 곳은 `arc_sangchul_02_coffee.description_if_known.sangchul_truth_known`이다. 시험 이름은 서준인데 민준이 두 번 나왔다. 옆 가게 사장과의 인연, 한 달에 한 번 열리는 모임에 초대하는 말이 빠져 곧바로 수락과 거절이 뜬다. 두 첫 만남에서 모두 이어지므로 문안은 남겼다.
+- `arc_invest_guidance.description_orthodox`의 명함 다음 문장만 다섯 언어로 고쳤다. 거래 전, 시세만 확인, 매수 경험, 다시 보기에서 이름을 넣어 총 20건 확인했다. 근거는 build/schedule731/cup-fix45의 paths.log, words-verified.log, schedule.log다.
