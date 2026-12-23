@@ -4213,6 +4213,9 @@ func _with_minjun_thought(data: Dictionary, choice := -1) -> Dictionary:
 	var id := str(_current.get("id", ""))
 	if _read_only_replay or not FULL_STORY_FLOW.is_full_run():
 		return data
+	# The rent calculation belongs only to the first text, not every stop.
+	if id == LOCKER.OFFER and _current.get("locker_step", "message") != "message":
+		return data
 	var scene: Dictionary = MINJUN_THOUGHTS.data.get(id,{})
 	var key := "before" if choice < 0 else str(choice)
 	if choice < 0 and scene.has("recall"):
@@ -7045,6 +7048,17 @@ func _dialogue_log_display_entries() -> Array:
 	var active_page := not _showing_choices and not _is_chapter_card \
 			and _para_index >= 0 and _para_index < _paragraphs.size()
 	var current_source := _story_source_paragraph_index(_para_index) if active_page else -1
+	# Replies in a multi-step offer keep the same weekly event ID. Earlier
+	# prompts were read in full before their choices and are safe to show.
+	var last_reply := 0
+	if _current.has("locker_step") and not _pending_after_result:
+		for i in range(_dialogue_log_entries.size() - 1, -1, -1):
+			var row: Dictionary = _dialogue_log_entries[i]
+			if row.event_serial != _dialogue_log_event_serial:
+				break
+			if row.kind == "choice":
+				last_reply = int(row.seq)
+				break
 	for entry: Dictionary in _dialogue_log_entries:
 		var kind := str(entry.kind)
 		# Keep the internal choice receipt for save migration, but never show
@@ -7054,6 +7068,9 @@ func _dialogue_log_display_entries() -> Array:
 		if int(entry.event_serial) > _dialogue_log_event_serial:
 			continue
 		if int(entry.event_serial) == _dialogue_log_event_serial:
+			if last_reply > 0 and int(entry.seq) <= last_reply and kind in ["choice", "prose"]:
+				entries.append(entry.duplicate(true))
+				continue
 			if not _pending_after_result and (active_page or _showing_choices) and kind != "prose":
 				continue
 			if kind == "result" and _pending_after_result and int(entry.choice_index) != _pending_result_choice_index:
@@ -7907,7 +7924,7 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 		if _story_source_paragraph_index(_para_index) >= (3 if at_station else 2):
 			background_id = LOCKER.DOCK
 		else:
-			background_id = LOCKER.LOCKERS if at_station else "goshiwon_room"
+			background_id = str(_current.background)
 	elif _pending_after_result and event_id == W4_TEMPTATION \
 			and _pending_result_choice_index == 1 and _result_location_cut_page >= 0:
 		at_w4_locker = (_current.has("locker_step") or _story_source_paragraph_index(_para_index) == 1) \

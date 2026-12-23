@@ -1219,6 +1219,7 @@ func _check_first_line() -> void:
 func _check_first_locker() -> void:
 	const L := preload("res://systems/FirstLocker.gd")
 	const FILM := preload("res://systems/YearOneFilm.gd")
+	var story: Control = preload("res://scenes/StoryMode.gd").new()
 	var previous: Array = [GameState.turn, GameState.event_log, GameState.money, GameState.flags]
 	GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL}}
 	var language := LocaleManager.language
@@ -1247,6 +1248,22 @@ func _check_first_locker() -> void:
 		for scene in [question, room, silent, station]:
 			if scene != L.resolve(offer, scene, false) or offer != snapshot:
 				errors.append("January choice did not restore " + locale)
+		for scene in [question, room, station]:
+			story.set("_current", scene)
+			var data: Dictionary = story.call("_with_minjun_thought", {"source_indices": [0], "pages": ["..."]})
+			if data.has("thought_source") != (scene.locker_step == "message"):
+				errors.append("Repeated rent calculation " + locale)
+		story.set("_dialogue_log_event_serial", 7)
+		story.set("_showing_choices", true)
+		story.set("_dialogue_log_entries", [
+			{"kind": "choice", "seq": 1, "event_id": L.OFFER, "event_serial": 7},
+			{"kind": "prose", "seq": 2, "event_id": L.OFFER, "event_serial": 7},
+			{"kind": "choice", "seq": 3, "event_id": L.OFFER, "event_serial": 7},
+			{"kind": "result", "seq": 4, "event_id": L.OFFER, "event_serial": 7},
+		])
+		var visible: Array = story.call("_dialogue_log_display_entries")
+		if visible.size() != 3 or visible.back().kind != "choice":
+			errors.append("Hidden previous reply or leaked result " + locale)
 		for stop in ["room", "station"]:
 			GameState.event_log = [{"event_id": L.OFFER, "turn": 4, "choice_index": 0, "locker_step": stop}]
 			var call: Dictionary = DataRegistry.find_event(FILM.DECEMBER_CALLBACKS.refused).duplicate(true)
@@ -1296,6 +1313,7 @@ func _check_first_locker() -> void:
 					errors.append("Empty balance was called a refund " + locale)
 				GameState.event_log = []
 				GameState.money = cash
+	story.free()
 	GameState.turn = previous[0]
 	GameState.event_log = previous[1]
 	GameState.money = previous[2]

@@ -7,11 +7,11 @@
     "zh-TW": "17號置物櫃"
   },
   "offer": {
-    "ko": "화요일 새벽 두 시. ‘오늘 물량 없음. 다음에 연락드림.’\n\n야간 상하차가 취소됐다. {name}은 양말까지 신은 채 침대에 도로 앉았다. 벽에 붙인 메모에는 ‘금요일 월세 65’라고 적혀 있었다.\n\n휴대폰이 또 울렸다. 반장인 줄 알았다.\n\n‘통장이랑 체크카드 한 달만 빌려주시면 200만원 드립니다. 오늘 바로요.’\n\n월세를 석 달 내고도 5만원이 남았다. {name}은 문자를 처음부터 다시 읽었다.",
-    "en": "Two on Tuesday morning. “No freight tonight. We’ll be in touch.”\n\nHis shift was off. {name} sat back down on the bed, socks on. The note on the wall read “Friday. Rent. 650,000 won.”\n\nHis phone buzzed again. He thought it was the foreman.\n\n“Lend us your bankbook and debit card for a month. Two million won, paid today.”\n\nThree months’ rent, with 50,000 won left over. {name} read the message again.",
-    "ja": "火曜の午前二時。『今日は荷物なし。また連絡します』\n\n夜間の荷下ろしがなくなった。{name}は靴下を履いたまま、ベッドに座り直した。壁のメモには「金曜　家賃６５万ウォン」。\n\nまた携帯が震えた。班長からだと思った。\n\n『通帳とデビットカードをひと月貸していただければ、今日中に２００万ウォンお支払いします』\n\n家賃を三か月分払っても５万ウォン残る。{name}はもう一度、頭から読み返した。",
-    "zh-CN": "周二凌晨两点。短信上写着：“今晚没货了。回头再联系。”\n\n夜班装卸的活没了。{name}袜子都穿好了，又坐回床上。墙上的便条写着“周五交房租，65万韩元”。\n\n手机又震了一下。他以为是工头。\n\n“存折和借记卡借我们用一个月，给您200万韩元，今天就付。”\n\n交完三个月房租，还能剩5万韩元。{name}从头又读了一遍。",
-    "zh-TW": "週二凌晨兩點。簡訊上寫著：「今晚沒貨了。改天再聯絡。」\n\n夜班裝卸的工作取消了。{name}襪子都穿好了，又坐回床上。牆上的便條寫著「週五繳房租，65萬韓元」。\n\n手機又震了一下。他以為是工頭。\n\n「存摺和簽帳金融卡借我們用一個月，給您200萬韓元，今天就付。」\n\n繳完三個月房租，還剩5萬韓元。{name}從頭又讀了一遍。"
+    "ko": "화요일 새벽 두 시. ‘오늘 물량 없음. 다음에 연락드림.’\n\n야간 상하차가 취소됐다. {name}은 양말까지 신은 채 침대에 도로 앉았다. 벽에 붙인 메모에는 ‘금요일 월세 65’라고 적혀 있었다.\n\n휴대폰이 또 울렸다. 반장인 줄 알았다.\n\n‘통장이랑 체크카드 한 달만 빌려주시면 200만원 드립니다. 오늘 바로요.’\n\n{name}은 문자를 처음부터 다시 읽었다.",
+    "en": "Two on Tuesday morning. “No freight tonight. We’ll be in touch.”\n\nHis shift was off. {name} sat back down on the bed, socks on. The note on the wall read “Friday. Rent. 650,000 won.”\n\nHis phone buzzed again. He thought it was the foreman.\n\n“Lend us your bankbook and debit card for a month. Two million won, paid today.”\n\n{name} read the message again.",
+    "ja": "火曜の午前二時。『今日は荷物なし。また連絡します』\n\n夜間の荷下ろしがなくなった。{name}は靴下を履いたまま、ベッドに座り直した。壁のメモには「金曜　家賃６５万ウォン」。\n\nまた携帯が震えた。班長からだと思った。\n\n『通帳とデビットカードをひと月貸していただければ、今日中に２００万ウォンお支払いします』\n\n{name}はもう一度、頭から読み返した。",
+    "zh-CN": "周二凌晨两点。短信上写着：“今晚没货了。回头再联系。”\n\n夜班装卸的活没了。{name}袜子都穿好了，又坐回床上。墙上的便条写着“周五交房租，65万韩元”。\n\n手机又震了一下。他以为是工头。\n\n“存折和借记卡借我们用一个月，给您200万韩元，今天就付。”\n\n{name}从头又读了一遍。",
+    "zh-TW": "週二凌晨兩點。簡訊上寫著：「今晚沒貨了。改天再聯絡。」\n\n夜班裝卸的工作取消了。{name}襪子都穿好了，又坐回床上。牆上的便條寫著「週五繳房租，65萬韓元」。\n\n手機又震了一下。他以為是工頭。\n\n「存摺和簽帳金融卡借我們用一個月，給您200萬韓元，今天就付。」\n\n{name}從頭又讀了一遍。"
   },
   "ask": {
     "ko": "‘무슨 일에 쓰는데요?’라고 보낸다",
