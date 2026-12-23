@@ -1417,6 +1417,14 @@
     {
       "kind": "background",
       "ids": [
+        "jaehyuk_first_train"
+      ],
+      "relative_path": "cg/jaehyuk_first_train.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "sangchul_field_door"
       ],
       "relative_path": "ui/m1m6_promises/sangchul_field_door.png",
@@ -2976,6 +2984,30 @@
         "jaehyuk_normal_y5"
       ],
       "relative_path": "characters/npc_jaehyuk_normal_y5.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "jaehyuk_reunion_mom"
+      ],
+      "relative_path": "characters/npc_jaehyuk_reunion_mom.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "jaehyuk_reunion_river"
+      ],
+      "relative_path": "characters/npc_jaehyuk_reunion_river.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "jaehyuk_reunion_smile"
+      ],
+      "relative_path": "characters/npc_jaehyuk_reunion_smile.png",
       "resolution": "1024x1536"
     },
     {

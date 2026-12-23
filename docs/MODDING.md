@@ -493,6 +493,7 @@ python3 tools/generate_mod_manifest.py --check
 | background | `year3_hangang_winter_night` | `backgrounds/year3_hangang_winter_night.png` | 1280x800 |
 | background | `year4_rooftop_door_inside_w192` | `backgrounds/year4_rooftop_door_inside_w192_v1.png` | 1584x990 |
 | background | `year4_winter_rooftop` | `backgrounds/year4_winter_rooftop.png` | 1280x800 |
+| background | `jaehyuk_first_train` | `cg/jaehyuk_first_train.png` | 1586x992 |
 | background | `sangchul_field_door` | `ui/m1m6_promises/sangchul_field_door.png` | 1536x1024 |
 | cg | `cg_demo_daeun_first_kindness` | `cg/demo/daeun_first_kindness_v2.png` | 1280x800 |
 | cg | `cg_demo_father_first_call` | `cg/demo/father_first_call_v1.png` | 1280x800 |
@@ -687,6 +688,9 @@ python3 tools/generate_mod_manifest.py --check
 | portrait | `jaehyuk_charisma`, `jaehyuk_cornered`, `jaehyuk_friendly` | `characters/npc_jaehyuk.png` | 512x768 |
 | portrait | `jaehyuk_normal_y3` | `characters/npc_jaehyuk_normal_y3.png` | 1024x1536 |
 | portrait | `jaehyuk_normal_y5` | `characters/npc_jaehyuk_normal_y5.png` | 1024x1536 |
+| portrait | `jaehyuk_reunion_mom` | `characters/npc_jaehyuk_reunion_mom.png` | 1024x1536 |
+| portrait | `jaehyuk_reunion_river` | `characters/npc_jaehyuk_reunion_river.png` | 1024x1536 |
+| portrait | `jaehyuk_reunion_smile` | `characters/npc_jaehyuk_reunion_smile.png` | 1024x1536 |
 | portrait | `jaehyuk_shadow` | `characters/npc_jaehyuk_shadow.png` | 512x768 |
 | portrait | `jaehyuk_shadow_y3` | `characters/npc_jaehyuk_shadow_y3.png` | 1024x1536 |
 | portrait | `jaehyuk_shadow_y5` | `characters/npc_jaehyuk_shadow_y5.png` | 1024x1536 |
