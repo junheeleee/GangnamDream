@@ -16,6 +16,29 @@ from zh_translation_audit import _legacy_fixture_names as legacy_fixture
 
 
 class ExchangeTests(unittest.TestCase):
+    def test_year_end_story_counts_and_times(self):
+        cases = (
+            ("arc_year3_close", "막상 1년을 지내 보니", "いざ一年過ごしてみると", "一年", "二年", "ja"),
+            ("arc_year_three_half", "다른 두 약속은 못 지켰다.", "另外兩個約沒能赴。", "兩個", "三個", "zh-TW"),
+            ("arc_34_routine_trap", "세 번 남아 있었다.", "留着三条。", "三条", "四条", "zh-CN"),
+            ("arc_year_one_half", "저녁 하루를 비운다.", "空出一個晚上。", "一個", "兩個", "zh-TW"),
+            ("arc_y1_relationship_reentry_none", "세 개를 모두 지운다", "把三句都删掉", "三句", "四句", "zh-CN"),
+            ("arc_year3_close", "서류 두 개가 있었다.", "有兩份文件。", "兩份", "三份", "zh-TW"),
+            ("callback_refused_first_line_year_end", "통화는 1분 40초 만에 끝났다.", "通话1分40秒就结束了。",
+             "40秒", "41秒", "zh-CN"),
+            ("arc_jiyeon_year4_call", "괴정동 소형 빌라 매매요.", "槐亭洞一套小型低層公寓的買賣。",
+             "低層公寓", "別墅", "zh-TW"),
+            ("arc_jiyeon_real_reason", "지연은 전화 한 통으로 먼저 볼 수 있었다.", "說起智妍，她打個電話就能先看到。",
+             "她", "她父親", "zh-TW"),
+            ("arc_year1_close", "열두 달 치 월세와 교통비", "十二个月的房租和交通费", "房租", "全租", "zh-CN"),
+        )
+        for event, ko, target, ok, wrong, lang in cases:
+            leaf = tool.Leaf("events", event, "content/events/arc_events.json", ("description",), ko, "events")
+            with self.subTest(event=event, lang=lang):
+                self.assertEqual(tool.translation_errors(leaf, lang, target), [])
+                self.assertTrue(tool.translation_errors(leaf, lang, target.replace(ok, wrong)))
+                self.assertTrue(tool.translation_errors(leaf, lang, target + " 83%"))
+
     def test_recall_numbers_preserve_year_duration_and_people(self):
         cases = (
             ("arc_y4_three_promises", "3년 차에 횡단보도 앞에서", "三年目、横断歩道の前で", "三年目", "四年目", "ja"),

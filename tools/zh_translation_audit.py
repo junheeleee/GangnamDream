@@ -1442,6 +1442,16 @@ def _terminology_errors(lang: str, source: str, target: str, *, key: str = "") -
         if (korean == "월세" and lang == "zh-CN" and key.endswith(":selected:sangchul_ledger")
                 and "월세, 식비, 교통비" in source and "房租、饭钱、交通费" in target):
             continue  # Rent in an expense list, not the housing contract label.
+        if korean == "월세" and lang == "zh-CN" and (
+            (key.startswith(("events:arc_year1_close:", "events:arc_year1_close_father_passed:"))
+             and "열두 달 치 월세와 교통비" in source and "十二个月的房租和" in target)
+            or (key.startswith("events:callback_refused_first_line_year_end:")
+                and "1월 월세 메모" in source and "1月的房租" in target)
+        ):
+            continue
+        if (korean == "빌라" and lang == "zh-TW" and key == "events:arc_jiyeon_year4_call:/description"
+                and "괴정동 소형 빌라 매매" in source and "槐亭洞一套小型低層公寓的買賣" in target):
+            continue  # The broker describes a low-rise apartment in a sale, not a housing tier.
         if korean in source and expected not in target:
             errors.append(f"{label} must use regional form {expected!r}")
     if "9급" in source and any(
@@ -9689,6 +9699,45 @@ def _story_quantities(lang: str, key: str, source: str, target: str):
         return source.replace("오겠다고 한 시간에", "약속 시각에"), target
     if event in ("arc_y4_three_promises", "arc_y4_three_promises_deal_only"):
         pairs.append(("세 약속을 다", "三个约都", "三個約都"))
+    if event in ("arc_34_routine_trap", "arc_year_one_half"):
+        pairs.append(("저녁 하루", "空出一个晚上", "空出一個晚上"))
+    if event == "arc_34_routine_trap":
+        pairs.append(("세 번 남아", "留着三条", "留著三條"))
+    if event == "arc_37_ending_peace":
+        pairs.append(("한 번 더 기다렸다", "又等了一轮", "又等了一輪"))
+    if event == "arc_daeun_trace":
+        pairs.append(("한 번 더 돌아봤다", "又回头看了一眼", "又回頭看了一眼"))
+    if event == "arc_jiyeon_real_reason" and "지연은 전화 한 통으로 먼저 볼 수" in source:
+        # Keep the caller explicit. The older scene has separate actor checks.
+        pairs.append(("지연은 전화 한 통으로 먼저 볼 수", "她打个电话就能先看到", "她打個電話就能先看到"))
+    if event == "arc_jiyeon_year3":
+        pairs.append(("한번 봐요", "见一面吧", "見一面吧"))
+    if event == "arc_jiyeon_year4_call":
+        pairs.append(("우리 둘 다", "我们俩都", "我們倆都"))
+    if event == "arc_jiyeon_year5_news":
+        pairs.append(("물을 한 모금", "喝了口水"))
+    if event == "arc_y1_jiyeon_second_crossing":
+        pairs.append(("처음 잡은 저녁 약속", "两个人第一次约晚饭", "兩個人第一次約晚飯"))
+    if event == "arc_y1_relationship_reentry_none":
+        # The reply quotes the last two written characters, not a second count of messages.
+        pairs.extend([("세 개를 하나씩 지웠다", "一句一句地删", "一句一句地刪"),
+                      ("‘괜찮다’만", "“还行”两个字", "「還行」兩個字"),
+                      ("세 개", "三句")])
+    if event == "arc_y3_jiyeon_departure":
+        pairs.extend([("둘 다 떠올랐다", "两句话都", "兩句話都"),
+                      ("“고마워요”라고 답이 왔다", "“谢谢”。就这两个字", "「謝謝」。就這兩個字")])
+    if event == "arc_year3_close":
+        pairs.extend([("둘 다 열어", "两边他都", "兩邊他都"),
+                      ("서류 두 개", "两份文件", "兩份文件")])
+    if event == "arc_year4_close":
+        pairs.append(("세 약속이 겹친", "三个约撞", "三個約撞"))
+    if event == "arc_year_three_half":
+        pairs.append(("다른 두 약속", "另外两个约", "另外兩個約"))
+    if event in ("arc_year4_close", "arc_year4_close_father_passed"):
+        # 한 is part of the relative clause 만나기로 한, not a headcount.
+        pairs.append(("만나기로 한 사람이", "约好要见的人", "約好要見的人"))
+    if event == "callback_refused_first_line_year_end":
+        pairs.append(("통화는 1분 40초", "通话1分40秒", "通話1分40秒"))
     if event in ("arc_year1_close", "arc_year1_close_father_passed") and "재혁에게" in source:
         pairs.append(("대화가 이어졌다", "两个人还在聊", "兩個人還在聊"))
     if event in ("arc_jiyeon_truth_moment", "arc_jiyeon_truth_warned"):
