@@ -63,7 +63,11 @@ static func _insert(source: String, marker: String, fragment: String) -> String:
 
 # More than one voice per paragraph. The time keeps the clerk anonymous
 # until the incident report, and follows the walk back to the bus stop.
-static func caption(event: Dictionary, index: int, page: int) -> String:
+static func caption(event: Dictionary, index: int, page: int, week: int) -> String:
+	# The ninth month ends on W36. A higher-priority story can delay the
+	# envelope, in which case the September caption would backdate the visit.
+	if event.id == "ep4_envelope" and week > 36:
+		return preload("res://systems/YearOneFilm.gd").line("store_autumn")
 	if index >= 0 and index < event.choices.size():
 		var choice: Dictionary = event.choices[index]
 		if choice.has("result_exit_at") and page >= int(choice.result_exit_at):

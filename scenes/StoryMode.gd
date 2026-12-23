@@ -9142,7 +9142,7 @@ func _sync_dialogue_band_speaker() -> bool:
 	if _current.has("store_lines") and str(_current.get("id", "")).begins_with("ep4_"):
 		_story_handset.hide()
 		_name_tag.text = preload("res://systems/DaeunStore.gd").caption(_current,
-			_pending_result_choice_index if _pending_after_result else -1, _story_source_paragraph_index(_para_index))
+			_pending_result_choice_index if _pending_after_result else -1, _story_source_paragraph_index(_para_index), GameState.turn)
 		_name_panel.visible = not _showing_choices
 		_communication_badge.hide()
 		return true

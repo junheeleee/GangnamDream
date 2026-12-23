@@ -2010,7 +2010,7 @@
   "checks": [
     {
       "tool": "tools/daeun_ep4/check.py",
-      "why": "다은 첫 만남 한국어판의 선택 경로, 기억과 시점, 지출, 친밀도",
+      "why": "다은 첫 만남 체험 앱과 본편 다섯 언어의 선택 경로, 기억과 시점, 지출, 친밀도",
       "paths": ["tools/daeun_ep4/*", "content/events*/daeun_store.json", "systems/DaeunStore.gd"]
     },
     {
@@ -5259,6 +5259,7 @@
         "tools/StoryOrder*.tscn",
         "tools/story_order_check.py",
         "tools/story_order_reference.json",
+        "tools/story_order_store.json",
         "tools/FullGameRuntimeTrace.gd",
         "tools/FullStoryPolicyRun.gd",
         "tools/RomanceChoiceReplay.gd",

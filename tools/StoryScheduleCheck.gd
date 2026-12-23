@@ -929,6 +929,11 @@ func _check_store() -> void:
 	flags.daeun_supportive = true
 	_expect(SCHEDULE.pick(SLOT, 20, flags), "", "dinner memory too soon")
 	_expect(SCHEDULE.pick(SLOT, 21, flags), "callback_daeun_supportive_warmth", "dinner memory")
+	var envelope: Dictionary = DataRegistry.find_event("ep4_envelope")
+	_expect(SHOP.caption(envelope, -1, 0, 36), envelope.store_lines.caption, "September Friday")
+	for week in [37, 40]:
+		if SHOP.caption(envelope, -1, 0, week) == envelope.store_lines.caption:
+			errors.append("late envelope still says September")
 	var article: Dictionary = DataRegistry.find_event(SHOP.MEMORY)
 	for flag in ["ep4_spoke", "ep4_water"]:
 		var recall := SHOP.remember(article, {flag: true})

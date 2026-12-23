@@ -86,16 +86,16 @@ def open_trace(folder, name):
     return gzip.open(gz, "rb")
 
 
-def project(folder, profile, source, commit):
+def project(folder, profile, source, commit, *, duration=WEEKS):
     """No set/sort operation on story IDs. Empty weeks and repeat visits both matter."""
     name = profile["id"]
     report = load(folder / f"{name}.summary.json")
     expected = policy.profile_hash(name, source)
     require(report.get("engine_verified") is True and report.get("rhythm_trace_complete") is True
-            and report.get("last_week") == WEEKS and report["candidate_commit"] == commit
+            and report.get("last_week") == duration and report["candidate_commit"] == commit
             and report.get("profile_id") == name, f"{name}: incomplete run or mixed commits")
     digest = hashlib.sha256()
-    weeks = [[] for _ in range(WEEKS)]
+    weeks = [[] for _ in range(duration)]
     choices = []
     opened = []
     closed = []
@@ -119,7 +119,7 @@ def project(folder, profile, source, commit):
             elif kind == "week_close":
                 closed.append(week)
             elif kind == "story_enter":
-                require(1 <= week <= WEEKS and data["event_id"] and opened
+                require(1 <= week <= duration and data["event_id"] and opened
                         and opened[-1] == week, f"{name}: misplaced story W{week}")
                 weeks[week - 1].append(data["event_id"])
             elif kind == "story_choice":
@@ -133,9 +133,16 @@ def project(folder, profile, source, commit):
                         f"{name}: trace did not pass")
                 final = data["final_state"]
     require(digest.hexdigest() == report["trace_sha256"], f"{name}: stale trace")
-    require(start and opened == closed == list(range(1, WEEKS + 1)) and final
+    # A collapse at the start of the next week has no story or settlement
+    # that week. Count only fully settled weeks and prove the terminal open.
+    completed = list(range(1, duration + 1))
+    if duration != WEEKS:
+        require(final and final["ending_id"] == "burnout" and week == duration + 1,
+                f"{name}: missing terminal event")
+    expected_opens = completed if duration == WEEKS else completed + [duration + 1]
+    require(start and opened == expected_opens and closed == completed and final
             and final["ending_id"] and sum(map(len, weeks)) == report["story_events"],
-            f"{name}: expected a fresh game, all {WEEKS} weeks and an ending")
+            f"{name}: expected a fresh game, all {duration} weeks and an ending")
     flags = final["flags"]
     markers = {
         "job": ("has_job", "arc_first_job_week_seen"),
@@ -155,11 +162,11 @@ def project(folder, profile, source, commit):
             "ending": final["ending_id"], "observed": sorted(evidence)}
 
 
-def compare(reference, candidate):
+def compare(reference, candidate, *, duration=WEEKS):
     require(set(reference) == set(candidate), "missing or extra route")
     for name, prior in reference.items():
         new = candidate[name]
-        require(len(prior["weeks"]) == len(new["weeks"]) == WEEKS, f"{name}: missing week")
+        require(len(prior["weeks"]) == len(new["weeks"]) == duration, f"{name}: missing week")
         for w, (a, b) in enumerate(zip(prior["weeks"], new["weeks"]), 1):
             require(a == b, f"{name} W{w}: {a!r} -> {b!r}")
         for key in ("seed", "policy", "decisions", "ending", "observed"):
@@ -216,6 +223,58 @@ def validate_reference(reference, profiles):
     require(years == set(range(5)), "need original saves from all five years")
 
 
+def store_campaign(original):
+    """An authored episode changed the choices, and thus later policy draws.
+
+    Keep the migration record and its old saves intact. Check every changed
+    week explicitly, including empty weeks and repeated entries. Run the
+    shorter burnout case in addition to a full campaign of at least 12.
+    """
+    import copy
+    data = load(HERE / "story_order_store.json")
+    require(data["parent"] == fingerprint(original), "wrong pre-store reference")
+    cases = {}
+    for name, extra in data["additional"].items():
+        require(name not in original["cases"], "cannot replace an original policy")
+        cases[name] = copy.deepcopy(original["cases"][extra["case"]])
+        cases[name]["choice_policy"]["keyword_weights"][extra["prefer"]] = 10000
+    cases.update(original["cases"])
+    profiles = profiles_for({"cases": cases})
+    baseline = original["routes"]
+    routes = {}
+    for profile in profiles:
+        name = profile["id"]
+        patch = data["routes"][name]
+        parent = data["additional"].get(name, {}).get("case", name)
+        prior = baseline[parent]
+        weeks = prior["weeks"][:patch.get("last_week", WEEKS)]
+        require(0 < len(weeks) == patch.get("last_week", WEEKS), f"{name}: invalid length")
+        for number, ids in patch["weeks"].items():
+            week = int(number)
+            require(1 <= week <= len(weeks) and str(week) == number and
+                    isinstance(ids, list) and all(isinstance(i, str) and i for i in ids)
+                    and weeks[week - 1] != ids, f"{name}: invalid change at {week}")
+            weeks[week - 1] = ids
+        entries = [item for group in weeks for item in group]
+        require(entries.count("ep4_tuna") == 1 and "arc_daeun_01_meet" not in entries
+                and "arc_daeun_02_regular" not in entries, f"{name}: duplicated meeting")
+        require(entries.count("ep4_envelope") == entries.count("ep4_silence")
+                and all(36 <= w <= 40 for w, ids in enumerate(weeks, 1) if "ep4_envelope" in ids),
+                f"{name}: autumn reunion drift")
+        meeting = next(w for w, ids in enumerate(prior["weeks"]) if "arc_daeun_01_meet" in ids)
+        require(weeks[:meeting] == prior["weeks"][:meeting] and "ep4_tuna" in weeks[meeting],
+                f"{name}: changed events before the new episode")
+        routes[name] = dict(seed=prior["seed"], policy=fingerprint(profile), weeks=weeks,
+                            decisions=patch["decisions"], ending=patch["ending"],
+                            observed=patch["observed"])
+        require(len(patch["decisions"]) == 64 and patch["ending"], f"{name}: missing outcome")
+    require(set(routes) == set(data["routes"]), "store case set changed")
+    full = {n: record for n, record in routes.items() if len(record["weeks"]) == WEEKS}
+    require(len(full) >= len(baseline), "cannot trade a 240-week route for a short run")
+    coverage(full)
+    return dict(original, cases=cases, routes=routes), profiles
+
+
 def verify(root, reference, profiles):
     source = root / "profiles.json"
     require(load(source)["profiles"] == profiles, "inputs changed")
@@ -223,17 +282,25 @@ def verify(root, reference, profiles):
     actual = {}
     for profile in profiles:
         name = profile["id"]
-        actual[name] = project(root / name, profile, source, commit)
+        length = len(reference["routes"][name]["weeks"])
+        actual[name] = project(root / name, profile, source, commit, duration=length)
     observations = root / "observed.json"
     if observations.exists():
         require(load(observations) == actual, "observations changed on disk")
     else:
         with observations.open("x", encoding="utf-8") as file:
             json.dump(actual, file, ensure_ascii=False, indent=2)
-    compare(reference["routes"], actual)
-    coverage(actual)
-    print(f"STORY_ORDER_OK {commit} runs={len(actual)} weeks={len(actual)*WEEKS} "
-          f"entries={sum(len(ids) for r in actual.values() for ids in r['weeks'])}")
+    full = {}
+    for name, expected in reference["routes"].items():
+        duration = len(expected["weeks"])
+        compare({name: expected}, {name: actual[name]}, duration=duration)
+        if duration == WEEKS:
+            full[name] = actual[name]
+        else:
+            print(f"STORY_ORDER_SHORT_OK {name} weeks={duration} ending={expected['ending']}")
+    coverage(full)
+    print(f"STORY_ORDER_OK {commit} runs={len(full)} weeks={len(full)*WEEKS} "
+          f"entries={sum(len(ids) for r in full.values() for ids in r['weeks'])}")
 
 
 def failure_annotation(error):
@@ -354,6 +421,7 @@ def main():
     reference = load(REFERENCE)
     profiles = profiles_for(reference)
     validate_reference(reference, profiles)
+    reference, profiles = store_campaign(reference)
     if args.self_test:
         self_test()
         return
