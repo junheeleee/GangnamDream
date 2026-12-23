@@ -1271,6 +1271,24 @@ func _check_barracks_reunion() -> void:
 			GameState.event_log.append({"event_id": N.FIRST, "turn": 50, "reunion_replies": path, "choice_index": mask >> N.LAST})
 			if N.resolve(original, {}, true) != final or GameState.apply_choice(final, final.choices[0]):
 				errors.append("Reopened the first train settlement")
+			const AFTER := preload("res://systems/AfterChoice.gd")
+			var nickname := mask >> N.LAST
+			for answer in [0, 1]:
+				GameState.flags.erase(AFTER.BOOK)
+				var evening := AFTER.scene(50)
+				if evening.get("bg") != N.HOME or evening.get("source_pick") != nickname \
+						or not str(evening.get("text")).begins_with(N.line("call" + str(nickname))) \
+						or AFTER.commit(50, "cup", answer) != N.line("bus" + str(answer)) \
+						or not AFTER.scene(50).is_empty():
+					errors.append("Replayed the old bus stop after the first train " + lang)
+					continue
+				GameState.turn = 103
+				var call := AFTER.scene(103)
+				if not str(call.get("text")).begins_with(N.line("caller" + str(nickname))) \
+						or N.line("echo" + str(answer)) not in str(call.get("text")):
+					errors.append("Lost caller ID or the discharge memory " + lang)
+				GameState.turn = 50
+			GameState.flags.erase(AFTER.BOOK)
 			if not FILM.photo_due(55):
 				errors.append("Lost the invitation after a nickname")
 			var reply := N.resolve(DataRegistry.find_event(N.PHOTO), {}, false)

@@ -2,6 +2,7 @@ extends RefCounted
 ## Consequences between the last story beat and weekly settlement. No entry
 ## means no recollection, including on saves from before these conversations.
 const LINES := preload("res://locale/after_choice.json")
+const REUNION := preload("res://systems/BarracksReunion.gd")
 const FILM := preload("res://systems/YearOneFilm.gd")
 const BUDGET := preload("res://systems/LivingBudget.gd")
 const THREAD := preload("res://systems/LifeThreads.gd")
@@ -281,7 +282,13 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 				offer.text += "\n\n" + text("short_gap") + "   " + BUDGET.won(BUDGET.position().shortfall)
 				return offer
 		50:
-			if pick("arc_jaehyuk_01_reunion") >= 0:
+			var nickname := pick(REUNION.FIRST)
+			if nickname in [0, 1] and REUNION.recorded():
+				# The new scene has already gone home on the first train.
+				return {"id": "cup", "bg": HOME, "source_pick": nickname,
+					"text": REUNION.line("call" + str(nickname)) + "\n\n" + REUNION.line("bus"),
+					"choices": [REUNION.line("bus_a"), REUNION.line("bus_b")]}
+			if nickname >= 0:
 				return _scene("cup", ["cup"], "gangnam_night")
 		84:
 			var bus := pick("arc_y2_hyunsu_night_bus")
@@ -305,6 +312,11 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 		103:
 			var cup := FIFTH._choice(book, "cup", 50)
 			if cup >= 0:
+				var nickname := FIFTH._index(book.cup.get("source_pick"), 2)
+				if nickname >= 0:
+					var day := _scene("name", ["name"])
+					day.text = REUNION.line("caller" + str(nickname)) + " " + REUNION.line("echo" + str(cup)) + "\n\n" + day.text
+					return day
 				return _scene("name", ["cup_return" + str(cup), "name"])
 		105:
 			var pitch := LATE._read(PITCH, 1, week, 3)
@@ -650,6 +662,8 @@ static func commit(week: int, key: String, option: int) -> String:
 		next = text("short_0") + "\n\n" + text("short_confirm") + "\n\n" + text("short_pay") + "   " \
 			+ BUDGET.won(preload("res://systems/CareerLife.gd").starting_salary(DataRegistry.get_job("job_01")))
 		record["pending"] = true
+	elif key == "cup" and day.has("source_pick"):
+		next = REUNION.line("bus" + str(option))
 	elif key.begins_with("late_"):
 		next = LATE.result(day,option,record)
 	elif key in VISIT.KEYS:

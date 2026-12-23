@@ -137,7 +137,8 @@ static func _later(source: Dictionary) -> Dictionary:
 		PAST:
 			scene.title = line("next_title")
 			scene.description = line("senior")
-			scene.portrait = "jaehyuk_reunion_mom"
+			# The scarf stayed with the player after the first train.
+			scene.portrait = "jaehyuk_reunion_river"
 			for i in range(2):
 				scene.choices[i].text = line("ask" + str(i))
 				scene.choices[i].result_text = line("heard" + str(i))
