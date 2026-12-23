@@ -8,7 +8,7 @@
 ## 가장 중요한 범위 판정
 
 `export_presets.cfg`의 10개 retail/legacy preset은 모두 `all_resources`다. 따라서 legacy V2의 공식 24주 경로가
-열지 않는 5년 사건·카지노·경마·홀덤·단타도 패키지에는 포함되며, 사건 128파일은
+열지 않는 5년 사건·카지노·경마·홀덤·단타도 패키지에는 포함되며, 사건 129파일은
 DataRegistry가 부팅 때 등록하고 도박·위험거래 노드 10개(직접 미니게임 9개 + 허브 1개)는 MainGame 진입 때 생성한다.
 `패키지 포함`, `런타임 로드`, `공식 fresh-start 도달`을 같은 값으로 읽지 않는다.
 
@@ -116,13 +116,13 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 ## 현재 개발 소스 코퍼스 (공개 후보 아님)
 
-- KO/EN 사건: 각각 128파일 · 1870건, ID 일치
-- 패키지 사건: 1870건 · 현재 shipping 사건: 1805건 · author-only reference 원고: 65건
+- KO/EN 사건: 각각 129파일 · 1875건, ID 일치
+- 패키지 사건: 1875건 · 현재 shipping 사건: 1810건 · author-only reference 원고: 65건
 - KO/EN 엔딩: 각각 35건
-- 활성 스토리 이미지: 474장 · source raster: 602장
-- 게임 pack 대상 raster: 594장 · ImageRegistry 외부 pack 대상: 120장
+- 활성 스토리 이미지: 476장 · source raster: 604장
+- 게임 pack 대상 raster: 596장 · ImageRegistry 외부 pack 대상: 120장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 169개
-- 사건 ID SHA-256: `e0ead281b767e6cb18915e3f8700e2cf6fd3855b96874fa6651ecc0e6731aacd`
+- 사건 ID SHA-256: `55bded3a9da0636a6ffa2811090fe3797f544781f8ae475e93d5d0e44abe97f7`
 - KO/EN 엔딩 본문 SHA-256: `e791d452b04a2a76e9f1fdc987624f55f5b0db8025a5ddf660d777c399a00fa8`
 
 아래 current-source fingerprint는 표현의 최종 등급이 아니라 개발 코퍼스가 조용히 바뀌는 것을
@@ -136,7 +136,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 | 폭력성 | 14 / 12 | `d1029e9d3d794c325d71c5d69785b0b38ad8c90c59f9965130e47525ca7970bc` | `991396b6bb88901f3a39d7ab8ff5d6059e0a2e25043cc8e0077b504dcbd62a5a` | mild |
 | 공포 | 120 / 43 | `a017fb8273e2d6ea702c56eafb01a7663fac56684d980ed810650edbeadf96fd` | `b82529824ade3ce7fafb35ce831de1e0fde1670f9a3f9780e61e9a6469d3eccf` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `5290a0992fbfee26492c5249880897396412a001911beb92731ec553d61a810e` | mild, moderate |
-| 범죄 | 74 / 43 | `fb46fae59d483f32846b6864508c1e79f9f51e1c4497c2bdd3bd522ca1bb0479` | `9e1339f5e50be5e61746396e526536b2a1929a354436bbde24ab6a615526790b` | moderate, strong |
+| 범죄 | 75 / 44 | `7e692c60114c70fbb1bc99748c0d137c76732628d6ab8d0f22039b34ea7274af` | `0d759362e53d4ec7d4461be649344e4cae47a04280320797b7081bf75131abbc` | moderate, strong |
 | 음주·흡연·약물 | 81 / 39 | `a018e9e3c8804af975341721ddbfe065c4de40f98dd504c56fcdbd1649eb6ab3` | `68f7fc2f6f44c2afe75347f6d614724716ada251ae38678490877ff0b7b05ca9` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
@@ -144,7 +144,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 명시 검토한 검색 오탐(후보 해시에는 남겨 검색 규칙 변화도 드러낸다):
 - 선정성·성적 내용: `callback_cut_sns_echo`, `arc_y4_father_final_contact_present`, `arc_final_week`, `arc_35_path_cost`
 - 폭력성: `arc_sangchul_confrontation`, `cafe_bluff_caught`, `callback_ignored_hyunsu_warning_echo`, `callback_recommitted_to_job_echo`, `inv_portfolio_review`, `job_colleague_conflict`, `kx_coin_noraebang`, `startup_team_conflict`, `story_knee_choice`
-- 범죄: `callback_tried_to_go_father_echo`, `arc_daeun_04b_future`
+- 범죄: `callback_tried_to_go_father_echo`, `arc_daeun_04b_future`, `arc_y2_fee_invoice`
 - 음주·흡연·약물: `arc_year3_close`
 
 ## ImageRegistry 외부 source raster 128장

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 424,
-    "exposed_count": 586,
+    "root_count": 425,
+    "exposed_count": 591,
     "resume_only": [
       "hyunsu_result_pass"
     ],
-    "root_ids_sha256": "fdda6b1998f265d5882e0a635b6d3df5044dc783dcdd5dc6aa57a014f4a52d2c",
-    "exposed_ids_sha256": "aa7c4c2e375a773551fa2f427b9b2d9f4857af1f59d7647926d443df246759b3"
+    "root_ids_sha256": "daa686bebc46b64695726a9fe00b077316900067f2feb94661f154a50883da32",
+    "exposed_ids_sha256": "0e9c71190bbbaa496a801ed42165d95df0805be17750b823f96acca72b3127b1"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -1391,6 +1391,28 @@
       "relationship"
     ],
     "arc_y2_bank_limit_review": [
+      "location"
+    ],
+    "arc_y2_fee_call": [
+      "father_life",
+      "housing",
+      "location"
+    ],
+    "arc_y2_fee_dinner": [
+      "employment",
+      "location",
+      "relationship"
+    ],
+    "arc_y2_fee_invoice": [
+      "location",
+      "relationship"
+    ],
+    "arc_y2_fee_price": [
+      "employment",
+      "location",
+      "relationship"
+    ],
+    "arc_y2_fee_taxi": [
       "location"
     ],
     "arc_y2_hyunsu_night_bus": [

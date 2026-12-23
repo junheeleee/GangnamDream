@@ -2507,6 +2507,8 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if DataRegistry.is_archived_property_execution(event_id) or ((event_id in FOUNDER_CONTRACT.WEEKS.values() or _r3_story_event(event_id) or CAREER_CONTRACT.owns(event_id)) and not chapter5_finale_ingress_available(event_id)):
 		return false
 	var authored: Dictionary = choice
+	if event_id.begins_with("arc_y2_fee_"):
+		return YEAR_TWO.fee_choice_available(event, authored)
 	if event_id == preload("res://systems/YearOneFilm.gd").ROOM_VIEWING:
 		var index: int = event.get("choices", []).find(authored)
 		if flags.get("arc_y1_room_viewing_seen", false) or index not in [0, 1, 2]:
@@ -2585,6 +2587,8 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 
 func apply_choice(event, authored_choice) -> bool:
 	if not choice_available(event, authored_choice):
+		return false
+	if str(event.get("id", "")).begins_with("arc_y2_fee_") and not YEAR_TWO.fee_can_commit(event.id):
 		return false
 	if event.has("reunion_replies"):
 		const NIGHT := preload("res://systems/BarracksReunion.gd")

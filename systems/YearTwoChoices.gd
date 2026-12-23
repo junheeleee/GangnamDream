@@ -15,6 +15,39 @@ const DINNER := "arc_sangchul_human"
 const TABLE := "arc_y1_jiyeon_last_table"
 const BUDGET := 200000
 
+const FEE_STEPS := ["arc_y2_fee_invoice", "arc_y2_fee_price", "arc_y2_fee_dinner",
+	"arc_y2_fee_taxi", "arc_y2_fee_call"]
+
+
+static func fee_choice_available(event: Dictionary, option: Dictionary) -> bool:
+	var step := FEE_STEPS.find(event.id)
+	var index: int = event.choices.find(option)
+	if step < 0 or index < 0:
+		return false
+	if event.id == "arc_y2_fee_dinner":
+		match index:
+			0:
+				return VISITS.channel("hyunsu", GameState.turn) == "local"
+			1:
+				# Before dating, the free-time partner menu is still locked.
+				# Only the shared meal (not exchanging names) earns this call.
+				return GameState.flags.get("ep4_lunch", false) and not VISITS.daeun_ended() \
+					and not VISITS.hometown(GameState.turn) \
+					and GameState.cast.get("daeun", {}).get("stage", "") not in ["uncertain", "wary", "distant"]
+	if event.id == "arc_y2_fee_call" and index == 0:
+		return GameState.money >= 500000 and VISITS.channel("father", GameState.turn) == "phone"
+	return true
+
+
+static func fee_can_commit(id: String) -> bool:
+	var step := FEE_STEPS.find(id)
+	if step < 0 or VISITS.when(id) > 0:
+		return false
+	if step == 0:
+		return not GameState.flags.get("y2_fee_invoice_seen", false)
+	return VISITS.when(FEE_STEPS[step - 1]) == GameState.turn
+
+
 static func line(key: String) -> String:
 	return str(WORDS.data[key][LocaleManager.language])
 

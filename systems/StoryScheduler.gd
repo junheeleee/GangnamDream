@@ -183,6 +183,9 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	if conditions.get("free_week", false) and FILM.week_has_choice(facts.week):
 		return false
 	# photo_due also guards the free-evening fallback in earlier saves.
+	if conditions.get("first_year_office", false):
+		if not preload("res://systems/YearTwoFilm.gd").can_help_at_office(facts.week):
+			return false
 	if conditions.get("reunion_photo", false) and not FILM.photo_due(facts.week):
 		return false
 	if conditions.has("choice_receipt"):

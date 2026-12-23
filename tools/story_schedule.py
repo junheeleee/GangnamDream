@@ -34,7 +34,7 @@ META_FLAGS = frozenset(re.findall(r'data\["(\w+)"\] = true',
                                   (ROOT / "autoloads/MetaProgression.gd").read_text(encoding="utf-8")))
 KEYS = ("present", "all", "none")
 FILM_CHECKS = ("unread_introduction", "track_visited", "second_shop_visit", "free_week", "has_invitations",
-               "jiyeon_shared_number", "pending_invitation", "room_for_introduction", "reunion_photo")
+               "jiyeon_shared_number", "pending_invitation", "room_for_introduction", "reunion_photo", "first_year_office")
 # Each bridge slot can consume a choice and then fall through to the next.
 BRIDGE_SLOTS = ("first_settlement", "thin_wall", "investment_guidance",
                 "first_salary", "office_routine", "night_routine")

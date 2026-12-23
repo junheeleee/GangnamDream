@@ -119242,6 +119242,134 @@
       "events:arc_y1_room_viewing:/description_if_known/arc_sangchul_met_seen": {
         "source_sha256": "a7858efad1721997e399e2c7ab75c8ad7ab00c32274291087acc9fb90ab9e72c",
         "target_sha256": "6aab9d41777fc58c5316891e416735e5e34bd7bc1896046508ef8f0df2ce3a6c"
+      },
+      "events:arc_y2_fee_call:/choices/0/result_text": {
+        "source_sha256": "dee597db76f3b3fb33329c00d5084d60a01bdbbdafa241f4e3ece9fc13778a8d",
+        "target_sha256": "8510b3ea165bab0ad5e2e37edbd59819f53e4e5698ac3e2d0661ff85a82623f6"
+      },
+      "events:arc_y2_fee_call:/choices/0/text": {
+        "source_sha256": "123537fb78e4727c17d54948500716d0fc9dc6162b02642241e32d2b610d43f4",
+        "target_sha256": "b65f8e70289d0bde2d837eebac52606792df48938db84729a26995f00a2c2d90"
+      },
+      "events:arc_y2_fee_call:/choices/1/result_text": {
+        "source_sha256": "8f49fca90a1f61173d3aa342628b5d7a10df773bee69d7eaa9741d68e5b75090",
+        "target_sha256": "ab0ea364a4c98b12fd525e636abb703dbe1d5a49e25b6e582ec26532e6866be4"
+      },
+      "events:arc_y2_fee_call:/choices/1/text": {
+        "source_sha256": "1ab8516c10dfc86823f459511ec927e100fb5c03217c71abfd4d7e71cedff29e",
+        "target_sha256": "d5c9de5599875d2b7e63aeb2ddce5d593b16497b132f1706e85cc846adbad774"
+      },
+      "events:arc_y2_fee_call:/description": {
+        "source_sha256": "c0fc42a086edeee8ad07363efa76dbf7b1598b8bd93ce9e1e64ec3caa55d9559",
+        "target_sha256": "001a37d8ee0aa8222cf677c9a0bd1429de100d12c7344420336ff29e0f27343e"
+      },
+      "events:arc_y2_fee_call:/title": {
+        "source_sha256": "3d9d0b5e24aacd379aded190900cd17d361a538978ad3922af45d1175288bd7f",
+        "target_sha256": "8952bf9110faa8613216701aa93732e9181c09a155d669f2a4e7ffcda698650f"
+      },
+      "events:arc_y2_fee_dinner:/choices/0/result_text": {
+        "source_sha256": "e301f8897f4653e7a4aaed6bf2366ac91d2caf3ca232bf99958dd388207fbd10",
+        "target_sha256": "1f365355e6bc06f8b611d5423b4d59cfbf067e8e6815fd9ddca9cfbce0ec7446"
+      },
+      "events:arc_y2_fee_dinner:/choices/0/text": {
+        "source_sha256": "ecf7a890609093d8d9b27b3a97cc3f3dd13c7fb49d1f3baae3306e613fb6e3c8",
+        "target_sha256": "0c17fd53a7c467e82cd155a255d163a9275874ec05b4c0edae364f89b0bae016"
+      },
+      "events:arc_y2_fee_dinner:/choices/1/result_text": {
+        "source_sha256": "06c6fd85af79756b6b466cd71053898230150d064896b1621adb39eb2e31356c",
+        "target_sha256": "8e39d9ee9df6660d6966ea288f5f400dd44fd8301312fa040e759333b8f7366b"
+      },
+      "events:arc_y2_fee_dinner:/choices/1/text": {
+        "source_sha256": "02a8e9b59566a92aaa21b9297495be423138e759be08b68131ac8b477fd2f8b1",
+        "target_sha256": "1544eb327019f1110df60fce358129d588933b341cc93a3a1ad1101565645693"
+      },
+      "events:arc_y2_fee_dinner:/choices/2/result_text": {
+        "source_sha256": "bade87e3a9d715fb6624361665fd00c8e9ece8f6a574d20edd8d89261c977ad7",
+        "target_sha256": "068f5d6c653813aba1dd76cf5c6bd5ed1410182a92689a6d3d92d1d387b6343e"
+      },
+      "events:arc_y2_fee_dinner:/choices/2/text": {
+        "source_sha256": "f42c8ca6607a4214caa0c439c9859c22790824a120b8b5661ad75d68cadf77ad",
+        "target_sha256": "2fec4f55742653317497499771a2f716832ad797c137757293039a9da9411eee"
+      },
+      "events:arc_y2_fee_dinner:/description": {
+        "source_sha256": "0dba8c00b577781ced76f4a2b6b193dc0bd91dfb1dd6f9f6a6cc959ca38a2190",
+        "target_sha256": "5a7396f52a2da318086f72a4103462ee24fea6ac03ab81263f5ff9e072712d4d"
+      },
+      "events:arc_y2_fee_dinner:/title": {
+        "source_sha256": "2c375ff4bfc2f79dcbff347f97057ad28d80f4e558bc3f114fbff8efc6f9244a",
+        "target_sha256": "41cca8ed63da6e4aa5b1c528a0c38032993c9076072b6d2729fb76238c67f161"
+      },
+      "events:arc_y2_fee_invoice:/choices/0/result_text": {
+        "source_sha256": "da3cfd74b248674f9dd768f585a5ec4e62a58b038ba417f84a175bf02933a31f",
+        "target_sha256": "3a13139548d3374db7a51b3b1f44c004e82a658e3ba6b246ffe322b22101d2c1"
+      },
+      "events:arc_y2_fee_invoice:/choices/0/text": {
+        "source_sha256": "be5c13c03db26b257e772a85e4ffd3966cdea8f65a6ee154e2c4ca2518e88a18",
+        "target_sha256": "8d3e5ffa70c86099ddbbd863e11f99b6dd6c8903075ef786179f6b6155557e6c"
+      },
+      "events:arc_y2_fee_invoice:/choices/1/result_text": {
+        "source_sha256": "9a48320c109865dd415fc658966a35c5b7a567aabd5e485f466c440a4b7d59b7",
+        "target_sha256": "056c1ef4640528a8568c13f1dfd60a1bb149b86a6cf73429bd1b3f1a7222227b"
+      },
+      "events:arc_y2_fee_invoice:/choices/1/text": {
+        "source_sha256": "f2cd59cda5a8106474fa444660e9cb98ff920a2d8b02ce100637a45d36d36b86",
+        "target_sha256": "98522ba5d97dd7ae7a638bf5f996afcad4707fc8858b6c9266d6c57cdb86193d"
+      },
+      "events:arc_y2_fee_invoice:/description": {
+        "source_sha256": "02d676832063e7ebe4194f558f72ae5baf8be91c920a95bf3b2346f188b11d63",
+        "target_sha256": "3816859e504c4a97dca77f8f7f566755dedbb8ca6412f9266cd5254449ed63ed"
+      },
+      "events:arc_y2_fee_invoice:/title": {
+        "source_sha256": "954d6ce352275d9913568a7d71619746681cebbfb3122eed37fccb06c04897e2",
+        "target_sha256": "ef0f93bb5acdc280829c959c1d16554a798cf6990bfde1f2578bb6af8a0c1bbf"
+      },
+      "events:arc_y2_fee_price:/choices/0/result_text": {
+        "source_sha256": "2b332a33a63e7cd0eb3bc1f2ef91c63689ddd9d81e2358e880506766ee93ab7a",
+        "target_sha256": "60347295835249e62099b7b5037b78e3c7dba767910946159fdb849ecdaf31e4"
+      },
+      "events:arc_y2_fee_price:/choices/0/text": {
+        "source_sha256": "e17a2c4e6f8717681e1b88ebda8b1002082add802f5f753522297d30d0d8d2be",
+        "target_sha256": "62db74a73ccb4effbb2f6ba218df165fde22e981d1ea0e712a1755b9d1bcbe56"
+      },
+      "events:arc_y2_fee_price:/choices/1/result_text": {
+        "source_sha256": "9070d03cb0baaebeda154206cc03bcd67dd8ec38544fd058434d9e1e3e0f1568",
+        "target_sha256": "2df41faa17687aa9fbd08aa1bf79b159209239efd36f3dcd80661dc357545136"
+      },
+      "events:arc_y2_fee_price:/choices/1/text": {
+        "source_sha256": "8494f3141e5015e1410affbfbf39b6968cf908251079e843e6babae544424d03",
+        "target_sha256": "3321157fdb81de6a1c258eec7b9957dff29eaa6f90d9f7d6d2d8fcacc28c6cc3"
+      },
+      "events:arc_y2_fee_price:/description": {
+        "source_sha256": "b772319a8c6aa641f72069b7bb84ff8829a186c925afce82cea0dbe1eb9f79fc",
+        "target_sha256": "67365a7d7c92d82d3a52f19f57c432ba1d280486b20bf1a4c596371eac1745a0"
+      },
+      "events:arc_y2_fee_price:/title": {
+        "source_sha256": "d819b98d673f6be3a74f9d48150efc5146d5c87403e13087126bce8e14cb6dc6",
+        "target_sha256": "e1a0f35fd86f26920c7950d578322d7920498aa4b432013ff2bf822339e7f15f"
+      },
+      "events:arc_y2_fee_taxi:/choices/0/result_text": {
+        "source_sha256": "f12157635a8d8f9a04055ed9c3b4f64295c3c2044308f260159af420894c9b07",
+        "target_sha256": "4923dc642d57f86849c4df9ddff41c5373afdc99d9e5c9073bf895426db074e5"
+      },
+      "events:arc_y2_fee_taxi:/choices/0/text": {
+        "source_sha256": "e674a0e9143a5b6bb07c0e1898240b5673423f39c9a5b8d44ee338d6ca98aa0b",
+        "target_sha256": "e8acbd0eb4dfacfa52459d06afc36fe04e392e7c08deaea88ec2fb298bcf5c44"
+      },
+      "events:arc_y2_fee_taxi:/choices/1/result_text": {
+        "source_sha256": "f9e08e99812655858f1040f52c12b7b5195da33c8944ffc973553b20264290c5",
+        "target_sha256": "59a2bc679517c924c3d2bd3aadbb74b1a9d0e3f9a4844bb3b119cd5ca275cfc5"
+      },
+      "events:arc_y2_fee_taxi:/choices/1/text": {
+        "source_sha256": "e9dfa3c8dc996d8cc0098e3d1abcd8c3d90fedb3eecb778c75f26db887da093e",
+        "target_sha256": "cd42318134931eb70ae821bebb0616e17f729a3e86a65eabb8075fa4de936373"
+      },
+      "events:arc_y2_fee_taxi:/description": {
+        "source_sha256": "1acd8295e89ca0a97bdccb75ccb4a343043ffece16e8348789a3c338f3d36182",
+        "target_sha256": "1cdb3a76273b71674aa31ef3e20a9152a78c508fbb51ef8307e886cb30e95aae"
+      },
+      "events:arc_y2_fee_taxi:/title": {
+        "source_sha256": "db2998ea1738af3ec665a33976a2f41b1b3ed4aab11109d13ae971a29a12bf37",
+        "target_sha256": "55ce0a0d8e72a4702b7c9eec305abcc5766f12561d6cf6cafedac36f384c3742"
       }
     },
     "zh-CN": {
@@ -182336,6 +182464,134 @@
       "events:arc_y1_room_viewing:/description_if_known/arc_sangchul_met_seen": {
         "source_sha256": "a7858efad1721997e399e2c7ab75c8ad7ab00c32274291087acc9fb90ab9e72c",
         "target_sha256": "5fefc0b999807deac66a90f876a9ec2331b23f6b09b1ae958fbe5493c622b316"
+      },
+      "events:arc_y2_fee_call:/choices/0/result_text": {
+        "source_sha256": "dee597db76f3b3fb33329c00d5084d60a01bdbbdafa241f4e3ece9fc13778a8d",
+        "target_sha256": "26717336ab0be03dee92c2db9e5fc7047b597a80ef90e19cd152efccf9f3b7ea"
+      },
+      "events:arc_y2_fee_call:/choices/0/text": {
+        "source_sha256": "123537fb78e4727c17d54948500716d0fc9dc6162b02642241e32d2b610d43f4",
+        "target_sha256": "ce31cea79962cb3e0b7af07cba65c0123fa657ffcd9c0ce0e9424c70a8b87599"
+      },
+      "events:arc_y2_fee_call:/choices/1/result_text": {
+        "source_sha256": "8f49fca90a1f61173d3aa342628b5d7a10df773bee69d7eaa9741d68e5b75090",
+        "target_sha256": "3c2d81aa5e5eb353183bb3ed995596e80987f7f3e1cf6713dbb085803049d52a"
+      },
+      "events:arc_y2_fee_call:/choices/1/text": {
+        "source_sha256": "1ab8516c10dfc86823f459511ec927e100fb5c03217c71abfd4d7e71cedff29e",
+        "target_sha256": "bfeab09490bade026cc9418ea36cd42815b6afad66e36d6cbe2267e4407edc17"
+      },
+      "events:arc_y2_fee_call:/description": {
+        "source_sha256": "c0fc42a086edeee8ad07363efa76dbf7b1598b8bd93ce9e1e64ec3caa55d9559",
+        "target_sha256": "488f92a5949763957d1d00488402d28c23a1caa56f547ae698cb8aae3a72f020"
+      },
+      "events:arc_y2_fee_call:/title": {
+        "source_sha256": "3d9d0b5e24aacd379aded190900cd17d361a538978ad3922af45d1175288bd7f",
+        "target_sha256": "9af8724e072fc2823af511393b021d5a1d74590934129d729bf9a168a43ef6c9"
+      },
+      "events:arc_y2_fee_dinner:/choices/0/result_text": {
+        "source_sha256": "e301f8897f4653e7a4aaed6bf2366ac91d2caf3ca232bf99958dd388207fbd10",
+        "target_sha256": "73c58b417cf1f6f688f2ebf686eae48ffb33d87fbf564fc9339592d9d065d248"
+      },
+      "events:arc_y2_fee_dinner:/choices/0/text": {
+        "source_sha256": "ecf7a890609093d8d9b27b3a97cc3f3dd13c7fb49d1f3baae3306e613fb6e3c8",
+        "target_sha256": "b8de2b232e00c5b47862f333ef9b924cf6ba4c1db469e162668cf7525109f93c"
+      },
+      "events:arc_y2_fee_dinner:/choices/1/result_text": {
+        "source_sha256": "06c6fd85af79756b6b466cd71053898230150d064896b1621adb39eb2e31356c",
+        "target_sha256": "c73adb69a957c1cabc0f154bed922973d9f218af104e17dffe25b2abb313b2ba"
+      },
+      "events:arc_y2_fee_dinner:/choices/1/text": {
+        "source_sha256": "02a8e9b59566a92aaa21b9297495be423138e759be08b68131ac8b477fd2f8b1",
+        "target_sha256": "22ef6d526825e93050e4661be6d0f607aa6021363873079140daf3e0183c694b"
+      },
+      "events:arc_y2_fee_dinner:/choices/2/result_text": {
+        "source_sha256": "bade87e3a9d715fb6624361665fd00c8e9ece8f6a574d20edd8d89261c977ad7",
+        "target_sha256": "6bde1568827a73a0d55d74b1e18c64b402b3a008acd8a966db45ec63d5535e00"
+      },
+      "events:arc_y2_fee_dinner:/choices/2/text": {
+        "source_sha256": "f42c8ca6607a4214caa0c439c9859c22790824a120b8b5661ad75d68cadf77ad",
+        "target_sha256": "d20df6b520d29053e0f5687cd346545232d1a0644ee4d194adeb7b0c1359fead"
+      },
+      "events:arc_y2_fee_dinner:/description": {
+        "source_sha256": "0dba8c00b577781ced76f4a2b6b193dc0bd91dfb1dd6f9f6a6cc959ca38a2190",
+        "target_sha256": "7d10ff7ef34e7e50d0a868409d65586b82eb7a05fe236414a070f8a535992189"
+      },
+      "events:arc_y2_fee_dinner:/title": {
+        "source_sha256": "2c375ff4bfc2f79dcbff347f97057ad28d80f4e558bc3f114fbff8efc6f9244a",
+        "target_sha256": "c21496225f4a47bfbd4f8c1e95a0d83bff607f82a266320a1d9e4ac7ab7c826c"
+      },
+      "events:arc_y2_fee_invoice:/choices/0/result_text": {
+        "source_sha256": "da3cfd74b248674f9dd768f585a5ec4e62a58b038ba417f84a175bf02933a31f",
+        "target_sha256": "8d97c42b7c8baabe33449ceb748dca570e84f9cd0494d67e50968033d5c6b5c0"
+      },
+      "events:arc_y2_fee_invoice:/choices/0/text": {
+        "source_sha256": "be5c13c03db26b257e772a85e4ffd3966cdea8f65a6ee154e2c4ca2518e88a18",
+        "target_sha256": "f21723139c04f2a65b62f2cbf995b2883a7e24354c757f962c4324e2525dc516"
+      },
+      "events:arc_y2_fee_invoice:/choices/1/result_text": {
+        "source_sha256": "9a48320c109865dd415fc658966a35c5b7a567aabd5e485f466c440a4b7d59b7",
+        "target_sha256": "b1d6c277ade420f4ecbc8c36d8de884002b913b87f4a03d9f1d9af6294fb50f5"
+      },
+      "events:arc_y2_fee_invoice:/choices/1/text": {
+        "source_sha256": "f2cd59cda5a8106474fa444660e9cb98ff920a2d8b02ce100637a45d36d36b86",
+        "target_sha256": "2bacc4fd01fc59269e454af41573f0472d40d6acdcb96251be9c957cc8f0714a"
+      },
+      "events:arc_y2_fee_invoice:/description": {
+        "source_sha256": "02d676832063e7ebe4194f558f72ae5baf8be91c920a95bf3b2346f188b11d63",
+        "target_sha256": "52b2371efce9118695d488ce40845e2b764165179be62a67574032795a23b174"
+      },
+      "events:arc_y2_fee_invoice:/title": {
+        "source_sha256": "954d6ce352275d9913568a7d71619746681cebbfb3122eed37fccb06c04897e2",
+        "target_sha256": "eaf41a18c9a98dc7b73b0e5298425ec6ad7cfcaf4777c99f9896eeb7f867e467"
+      },
+      "events:arc_y2_fee_price:/choices/0/result_text": {
+        "source_sha256": "2b332a33a63e7cd0eb3bc1f2ef91c63689ddd9d81e2358e880506766ee93ab7a",
+        "target_sha256": "9dc86b8f53ccf25632898cc9b168c0c6ae45f0e4e89d3aef8416e95e71e8bdad"
+      },
+      "events:arc_y2_fee_price:/choices/0/text": {
+        "source_sha256": "e17a2c4e6f8717681e1b88ebda8b1002082add802f5f753522297d30d0d8d2be",
+        "target_sha256": "7b2ab00de8f06be24ebca17a91d52bfb96749d833e5fb41f3662178a862248f1"
+      },
+      "events:arc_y2_fee_price:/choices/1/result_text": {
+        "source_sha256": "9070d03cb0baaebeda154206cc03bcd67dd8ec38544fd058434d9e1e3e0f1568",
+        "target_sha256": "c6c4b39052aaf610a530ff9a420b43ca40587e49818fb3aae29544aa704407f5"
+      },
+      "events:arc_y2_fee_price:/choices/1/text": {
+        "source_sha256": "8494f3141e5015e1410affbfbf39b6968cf908251079e843e6babae544424d03",
+        "target_sha256": "d320d991382036083018f299e77e577a2f3c44a81c375c6e9a1262b1669fe484"
+      },
+      "events:arc_y2_fee_price:/description": {
+        "source_sha256": "b772319a8c6aa641f72069b7bb84ff8829a186c925afce82cea0dbe1eb9f79fc",
+        "target_sha256": "801825f77d0c9175fb5b626a616f99cb03643d9c3e2bfb87084b554cab399a5e"
+      },
+      "events:arc_y2_fee_price:/title": {
+        "source_sha256": "d819b98d673f6be3a74f9d48150efc5146d5c87403e13087126bce8e14cb6dc6",
+        "target_sha256": "bda45cab0960189958dd92f7ebbb77a767b0cc9acaed5c92e387686657514aa8"
+      },
+      "events:arc_y2_fee_taxi:/choices/0/result_text": {
+        "source_sha256": "f12157635a8d8f9a04055ed9c3b4f64295c3c2044308f260159af420894c9b07",
+        "target_sha256": "3e903cb3433c67a3e6a390ed30f41805413af1ac49c6aaba50514d943225fabf"
+      },
+      "events:arc_y2_fee_taxi:/choices/0/text": {
+        "source_sha256": "e674a0e9143a5b6bb07c0e1898240b5673423f39c9a5b8d44ee338d6ca98aa0b",
+        "target_sha256": "4afb5fc8eb203579363597c92eb04235e1a3443a6e87b1ca908621e37f3d168e"
+      },
+      "events:arc_y2_fee_taxi:/choices/1/result_text": {
+        "source_sha256": "f9e08e99812655858f1040f52c12b7b5195da33c8944ffc973553b20264290c5",
+        "target_sha256": "9abce7f6d1ca19836857bab0db8604da7931e9d513309cf5589a2615effd765a"
+      },
+      "events:arc_y2_fee_taxi:/choices/1/text": {
+        "source_sha256": "e9dfa3c8dc996d8cc0098e3d1abcd8c3d90fedb3eecb778c75f26db887da093e",
+        "target_sha256": "e05eb281052b31f71e281ed0ab9a488509cd45c2b942d8d4a0505f4176abcb33"
+      },
+      "events:arc_y2_fee_taxi:/description": {
+        "source_sha256": "1acd8295e89ca0a97bdccb75ccb4a343043ffece16e8348789a3c338f3d36182",
+        "target_sha256": "45a6cdc4ead4e0d46e1b9e94cbabf623dd2145c4f4a557325204da465c2beb61"
+      },
+      "events:arc_y2_fee_taxi:/title": {
+        "source_sha256": "db2998ea1738af3ec665a33976a2f41b1b3ed4aab11109d13ae971a29a12bf37",
+        "target_sha256": "725fb360cc14948797d032367936ea1d0bc4a5a5307fc5c20a10b439203b9f2a"
       }
     },
     "zh-TW": {
@@ -245430,10 +245686,138 @@
       "events:arc_y1_room_viewing:/description_if_known/arc_sangchul_met_seen": {
         "source_sha256": "a7858efad1721997e399e2c7ab75c8ad7ab00c32274291087acc9fb90ab9e72c",
         "target_sha256": "e210794b6b7a67940785de75751db3958c56d2f83f707478ec305474edd84574"
+      },
+      "events:arc_y2_fee_call:/choices/0/result_text": {
+        "source_sha256": "dee597db76f3b3fb33329c00d5084d60a01bdbbdafa241f4e3ece9fc13778a8d",
+        "target_sha256": "2f3e77fe32a538e03778191cc4ff8814418187a109fa9acb19f85ad00d451f2e"
+      },
+      "events:arc_y2_fee_call:/choices/0/text": {
+        "source_sha256": "123537fb78e4727c17d54948500716d0fc9dc6162b02642241e32d2b610d43f4",
+        "target_sha256": "1221868d9f3882933245b015e318499469a351900f0a6a8e6e71aa106671df06"
+      },
+      "events:arc_y2_fee_call:/choices/1/result_text": {
+        "source_sha256": "8f49fca90a1f61173d3aa342628b5d7a10df773bee69d7eaa9741d68e5b75090",
+        "target_sha256": "91931c3289e308b2c5f2a8ff1b741af07af58198c0fe300b5fcab84e16048ac6"
+      },
+      "events:arc_y2_fee_call:/choices/1/text": {
+        "source_sha256": "1ab8516c10dfc86823f459511ec927e100fb5c03217c71abfd4d7e71cedff29e",
+        "target_sha256": "bef99fa40838297577e402bd814916d45fa1419d06e328dcaad8792d0a7b3433"
+      },
+      "events:arc_y2_fee_call:/description": {
+        "source_sha256": "c0fc42a086edeee8ad07363efa76dbf7b1598b8bd93ce9e1e64ec3caa55d9559",
+        "target_sha256": "00d6d37d1410c9983470293d25d7c9475ebd52b00c74be31b6a749172f96edb7"
+      },
+      "events:arc_y2_fee_call:/title": {
+        "source_sha256": "3d9d0b5e24aacd379aded190900cd17d361a538978ad3922af45d1175288bd7f",
+        "target_sha256": "9af8724e072fc2823af511393b021d5a1d74590934129d729bf9a168a43ef6c9"
+      },
+      "events:arc_y2_fee_dinner:/choices/0/result_text": {
+        "source_sha256": "e301f8897f4653e7a4aaed6bf2366ac91d2caf3ca232bf99958dd388207fbd10",
+        "target_sha256": "c38fbaf123302f6bbf3a65079918b11639298a4a13db84215cf685f39e62488c"
+      },
+      "events:arc_y2_fee_dinner:/choices/0/text": {
+        "source_sha256": "ecf7a890609093d8d9b27b3a97cc3f3dd13c7fb49d1f3baae3306e613fb6e3c8",
+        "target_sha256": "decd8bac4523000a89ad3fb9160b984b09cd47da48d9c2b4ff5ae7e31de3be73"
+      },
+      "events:arc_y2_fee_dinner:/choices/1/result_text": {
+        "source_sha256": "06c6fd85af79756b6b466cd71053898230150d064896b1621adb39eb2e31356c",
+        "target_sha256": "eaffd80fc39bc77b74f1bd20c73b1c0d263774471dc7bfbd4bf088c142737566"
+      },
+      "events:arc_y2_fee_dinner:/choices/1/text": {
+        "source_sha256": "02a8e9b59566a92aaa21b9297495be423138e759be08b68131ac8b477fd2f8b1",
+        "target_sha256": "62dee23e0db398513f216d03658da5d815b5a03389f652eb6781f6baf9e1b7e3"
+      },
+      "events:arc_y2_fee_dinner:/choices/2/result_text": {
+        "source_sha256": "bade87e3a9d715fb6624361665fd00c8e9ece8f6a574d20edd8d89261c977ad7",
+        "target_sha256": "447bae68fc7a2098e23105bd832cc7f92dce4220d7afe5cae0fcf0d60c051ab2"
+      },
+      "events:arc_y2_fee_dinner:/choices/2/text": {
+        "source_sha256": "f42c8ca6607a4214caa0c439c9859c22790824a120b8b5661ad75d68cadf77ad",
+        "target_sha256": "0f56f9dd52d474bf0a3fa576e8ef6ff16917ef9082801b069c17acddba817b11"
+      },
+      "events:arc_y2_fee_dinner:/description": {
+        "source_sha256": "0dba8c00b577781ced76f4a2b6b193dc0bd91dfb1dd6f9f6a6cc959ca38a2190",
+        "target_sha256": "eb0bc38c9e058f76164288c5cca19a8b8abc456ad9ee691ffcd5308225bd1822"
+      },
+      "events:arc_y2_fee_dinner:/title": {
+        "source_sha256": "2c375ff4bfc2f79dcbff347f97057ad28d80f4e558bc3f114fbff8efc6f9244a",
+        "target_sha256": "a5cfc62c726b7fe11d3904adcc880d87b18e9d5abf2247eaa1b03628397d77c2"
+      },
+      "events:arc_y2_fee_invoice:/choices/0/result_text": {
+        "source_sha256": "da3cfd74b248674f9dd768f585a5ec4e62a58b038ba417f84a175bf02933a31f",
+        "target_sha256": "b156c645ad31d42024166ae3c13673b2086a91f464124cb5e13a3c8436bc852d"
+      },
+      "events:arc_y2_fee_invoice:/choices/0/text": {
+        "source_sha256": "be5c13c03db26b257e772a85e4ffd3966cdea8f65a6ee154e2c4ca2518e88a18",
+        "target_sha256": "7728575627f96a52f2fde797ae8e02422d952786b7f259babc2d35d455b973a3"
+      },
+      "events:arc_y2_fee_invoice:/choices/1/result_text": {
+        "source_sha256": "9a48320c109865dd415fc658966a35c5b7a567aabd5e485f466c440a4b7d59b7",
+        "target_sha256": "60be7c5626563ad738dcf6e7d19d3cee17f45f7ba7aa08ac5d4db692d26f7f53"
+      },
+      "events:arc_y2_fee_invoice:/choices/1/text": {
+        "source_sha256": "f2cd59cda5a8106474fa444660e9cb98ff920a2d8b02ce100637a45d36d36b86",
+        "target_sha256": "0885dbee5faa96b6b49cb7303449e67bb89d9afbec0208c4169919f96521cfc6"
+      },
+      "events:arc_y2_fee_invoice:/description": {
+        "source_sha256": "02d676832063e7ebe4194f558f72ae5baf8be91c920a95bf3b2346f188b11d63",
+        "target_sha256": "7ef806e60407654d344b5daef7fa7d12df3c21f92afa7ebbcb77475ba7e47cda"
+      },
+      "events:arc_y2_fee_invoice:/title": {
+        "source_sha256": "954d6ce352275d9913568a7d71619746681cebbfb3122eed37fccb06c04897e2",
+        "target_sha256": "4a81a7b92bc44487098d36c8dcddd77f23b4895cf05e55082298939f2cb63071"
+      },
+      "events:arc_y2_fee_price:/choices/0/result_text": {
+        "source_sha256": "2b332a33a63e7cd0eb3bc1f2ef91c63689ddd9d81e2358e880506766ee93ab7a",
+        "target_sha256": "d2ef3b5f6793cc8350d4a6780f63ef702986a0a9595fc1061faa81b0b0deb45d"
+      },
+      "events:arc_y2_fee_price:/choices/0/text": {
+        "source_sha256": "e17a2c4e6f8717681e1b88ebda8b1002082add802f5f753522297d30d0d8d2be",
+        "target_sha256": "cdda4adfa486c546c2554784f5d87cc1c5a05f20a0d02e999a5aead091d38298"
+      },
+      "events:arc_y2_fee_price:/choices/1/result_text": {
+        "source_sha256": "9070d03cb0baaebeda154206cc03bcd67dd8ec38544fd058434d9e1e3e0f1568",
+        "target_sha256": "e2d6dc1ec4145481069ae0e965c7f4c41e750d652128d957fe892a3f2a3b9ec5"
+      },
+      "events:arc_y2_fee_price:/choices/1/text": {
+        "source_sha256": "8494f3141e5015e1410affbfbf39b6968cf908251079e843e6babae544424d03",
+        "target_sha256": "4cb3cc0a9bcd7fd35d75f52f38cb0ec91a0754a73ffb1965cec84e8fdf9a4438"
+      },
+      "events:arc_y2_fee_price:/description": {
+        "source_sha256": "b772319a8c6aa641f72069b7bb84ff8829a186c925afce82cea0dbe1eb9f79fc",
+        "target_sha256": "40b9c8a89aa7757b54f8c4c49603deaadaf9f2f44b1fece5635c36c0152fdafd"
+      },
+      "events:arc_y2_fee_price:/title": {
+        "source_sha256": "d819b98d673f6be3a74f9d48150efc5146d5c87403e13087126bce8e14cb6dc6",
+        "target_sha256": "5512344377bef815b6d690fc0ad7f252daecad8c3270aa3e7c29d01918caf7ab"
+      },
+      "events:arc_y2_fee_taxi:/choices/0/result_text": {
+        "source_sha256": "f12157635a8d8f9a04055ed9c3b4f64295c3c2044308f260159af420894c9b07",
+        "target_sha256": "c59b513bd16bcb7d0f5e8fb24ab5c4835e0ee9481206170a4ab65f4b3f81cf95"
+      },
+      "events:arc_y2_fee_taxi:/choices/0/text": {
+        "source_sha256": "e674a0e9143a5b6bb07c0e1898240b5673423f39c9a5b8d44ee338d6ca98aa0b",
+        "target_sha256": "d8f376b40d0d6a9babcb630cb3fe392ffc4376294621e875bff35934d296fa1a"
+      },
+      "events:arc_y2_fee_taxi:/choices/1/result_text": {
+        "source_sha256": "f9e08e99812655858f1040f52c12b7b5195da33c8944ffc973553b20264290c5",
+        "target_sha256": "b5181c93daa629b409b512887b786bf7a9cf6b1f322b279ca379b4f5ffca9a9b"
+      },
+      "events:arc_y2_fee_taxi:/choices/1/text": {
+        "source_sha256": "e9dfa3c8dc996d8cc0098e3d1abcd8c3d90fedb3eecb778c75f26db887da093e",
+        "target_sha256": "e05eb281052b31f71e281ed0ab9a488509cd45c2b942d8d4a0505f4176abcb33"
+      },
+      "events:arc_y2_fee_taxi:/description": {
+        "source_sha256": "1acd8295e89ca0a97bdccb75ccb4a343043ffece16e8348789a3c338f3d36182",
+        "target_sha256": "6369748b3699c75cf1964ad1f1c08b6d8c6ca1bb4a26383ef388b9b1eed2a8cc"
+      },
+      "events:arc_y2_fee_taxi:/title": {
+        "source_sha256": "db2998ea1738af3ec665a33976a2f41b1b3ed4aab11109d13ae971a29a12bf37",
+        "target_sha256": "e4941ef8beebc31d758a26eba9b8ce0a62a2579b65dc1ac9a3218bc4368dc75e"
       }
     }
   },
-  "accepted_sha256": "042783cc3596bcf7120902fe97ac77642b209df478ecc394e0f90bc0f31a8ffa",
+  "accepted_sha256": "0870cd0946b4779ef05c877348a4b33e2b9916131fb4f6a192eecd3c26098487",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

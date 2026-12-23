@@ -568,6 +568,14 @@
       "intensity": 0.2,
       "weather_source": "background"
     },
+    "first_fee_taxi": {
+      "environment": "transit",
+      "depth": "mid",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
     "jaehyuk_first_train": {
       "environment": "transit",
       "depth": "mid",
@@ -1842,6 +1850,7 @@
       "arc_season_sea_daeun_years",
       "arc_season_sea_jiyeon_route",
       "arc_season_sea_jiyeon_voice",
+      "arc_y2_fee_price",
       "arc_y4_father_call_missed_on_ktx",
       "arc_y4_father_final_contact_missed",
       "arc_y5_jaehyuk_father_document_reference",
@@ -2764,6 +2773,9 @@
       "arc_y1_sangchul_open_door",
       "arc_y2_bank_limit_review",
       "arc_y2_chosen_door_none",
+      "arc_y2_fee_invoice",
+      "arc_y2_fee_dinner",
+      "arc_y2_fee_taxi",
       "arc_y2_hospital_door",
       "arc_y2_jiyeon_chosen_door",
       "arc_y2_open_door_cost",
@@ -3221,6 +3233,7 @@
       "arc_sangchul_casino_invite",
       "arc_sangchul_casino_people",
       "arc_y1_hyunsu_relationship_reentry",
+      "arc_y2_fee_call",
       "arc_y2_hyunsu_night_bus",
       "arc_y3_cost_of_knowing",
       "arc_y3_father_deferred_call",
@@ -3336,6 +3349,34 @@
     ]
   },
   "transition_edges": {
+    "arc_y2_fee_invoice->arc_y2_fee_price": {
+      "mode": "same_location",
+      "to_surface": "realestate_office",
+      "audio_policy": "continue",
+      "reduced_motion": "static_update",
+      "from_surface": "realestate_office"
+    },
+    "arc_y2_fee_price->arc_y2_fee_dinner": {
+      "mode": "explicit_move",
+      "to_surface": "company_dinner_restaurant",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "realestate_office"
+    },
+    "arc_y2_fee_dinner->arc_y2_fee_taxi": {
+      "mode": "explicit_move",
+      "to_surface": "first_fee_taxi",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "company_dinner_restaurant"
+    },
+    "arc_y2_fee_taxi->arc_y2_fee_call": {
+      "mode": "explicit_move",
+      "to_surface": "current_housing",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "first_fee_taxi"
+    },
     "amb_coin_00->amb_coin_warn": {
       "mode": "remote",
       "to_surface": "investment_phone",

@@ -61,6 +61,7 @@
     "convenience_delivery_cart": "intentional_silence",
     "convenience_night_steps": "intentional_silence",
     "subway_station_stairs": "subway",
+    "first_fee_taxi": "car",
     "jaehyuk_first_train": "subway",
     "subway_station_lost_found": "subway",
     "subway_station_coin_lockers": "intentional_silence",
@@ -198,6 +199,7 @@
   },
   "event_intents": {
     "event_contract": [
+          "arc_y2_fee_invoice", "arc_y2_fee_price", "arc_y2_fee_taxi",
           "age_39_final", "amb_hoesik_drink", "anxiety_child_cost_calc", "anxiety_pension_crisis",
           "arc_1b_isolation", "arc_1b_isolation_father_passed", "arc_34_doors_open", "arc_34_money_attracts_money",
           "arc_34_parents_visit", "arc_34_routine_trap", "arc_34_two_years_in", "arc_35_birthday",
@@ -303,6 +305,7 @@
           "arc_season_snow_daeun", "arc_season_snow_jiyeon", "ep4_tuna", "kx_seollal_sebae"
         ],
     "rendered_profile": [
+          "arc_y2_fee_call", "arc_y2_fee_dinner",
           "addiction_clean_hands_echo", "addiction_recovery_step", "age_35_checkpoint", "algorithm_knows_me",
           "amb_coin_00", "amb_coin_warn", "amb_credit_confront", "amb_credit_steal_00",
           "amb_freelance_first", "amb_guarantee_00", "amb_headhunter_00", "amb_health_00",
@@ -780,6 +783,39 @@
     "cg_ending_writer": {"ambience": "room"}
   },
   "events": {
+    "arc_y2_fee_invoice": {
+      "ambience": "office",
+      "suppress_music": true
+    },
+    "arc_y2_fee_price": {
+      "ambience": "office",
+      "suppress_music": true,
+      "result_paragraph_cues": {
+        "0": {
+          "0": [
+            {
+              "sfx": "phone_vibrate",
+              "volume_db": -7.0
+            }
+          ]
+        },
+        "1": {
+          "1": [
+            {
+              "sfx": "phone_vibrate",
+              "volume_db": -7.0
+            }
+          ]
+        }
+      }
+    },
+    "arc_y2_fee_taxi": {
+      "ambience": "car",
+      "music": {
+        "key": "wonder",
+        "start_paragraph": 2
+      }
+    },
     "work_lunch_alone": {
       "ambience": "cafe",
       "suppress_human_ambience": true

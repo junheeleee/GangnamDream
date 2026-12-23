@@ -21,6 +21,7 @@
       {"id":"arc_jaehyuk_01_reunion","weeks":[50,52],"priority":10,"when":{"full_run":true,"free_week":true,"none":["arc_jaehyuk_reunion_seen"],"unread_introduction":true}},
       {"id":"arc_y1_jaehyuk_photo_reply","weeks":[55,56],"priority":20,"when":{"full_run":true,"free_week":true,"reunion_photo":true}},
       {"id":"arc_y1_jaehyuk_open_door","weeks":[57,57],"priority":30,"when":{"full_run":true,"free_week":true,"pending_invitation":true,"choice_receipt":{"event":"arc_y1_jaehyuk_photo_reply","index":0,"min_week":49}}},
+      {"id":"arc_y2_fee_invoice","weeks":[57,58],"priority":35,"when":{"full_run":true,"free_week":true,"all":["arc_sangchul_met_seen"],"none":["y2_fee_invoice_seen","father_passed","arc_father_passing_seen"],"unless_read":"arc_y2_fee_invoice","first_year_office":true}},
       {"id":"arc_jiyeon_01_crash","weeks":[58,80],"priority":40,"when":{"full_run":true,"free_week":true,"none":["arc_jiyeon_crash_seen","arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing","unread_introduction":true,"unmet":"jiyeon"}},
       {"id":"arc_jiyeon_02_store","weeks":[63,80],"priority":50,"when":{"full_run":true,"free_week":true,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing","after_meeting":{"person":"jiyeon","weeks":3}}}
     ],
