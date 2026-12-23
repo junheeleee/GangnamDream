@@ -16,6 +16,37 @@ from zh_translation_audit import _legacy_fixture_names as legacy_fixture
 
 
 class ExchangeTests(unittest.TestCase):
+    def test_story_quantities_follow_meaning(self):
+        def errors(owner, ko, target, lang="zh-CN"):
+            leaf = tool.Leaf("events", owner, "content/events/arc_events.json",
+                             ("description",), ko, "events")
+            return tool.translation_errors(leaf, lang, target)
+
+        samples = (
+            ("race_number_three", "오늘은 3번 말이에요. 3번을 찍었다.",
+             "今天是3号马。押了3号。", "3号马", "8号马", "zh-CN"),
+            ("race_early_lesson", "7번 말을 골랐다.", "選了7號馬。", "7號", "17號", "zh-TW"),
+            ("arc_father_02_signal", "KTX로 2시간 반.", "坐KTX要2个半小时。",
+             "2个半", "3个半", "zh-CN"),
+            ("arc_money_check_mid", "0.0몇 퍼센트였다.", "零點零幾個百分點。",
+             "零點零", "10", "zh-TW"),
+            ("arc_first_job_week_delivery", "목표는 30억이다.", "目标是30亿韩元。",
+             "30亿", "3亿", "zh-CN"),
+            ("arc_ch1_career_first_spec", "서른셋, 경력 없음, 6년 공백.",
+             "33歳、職歴なし、6年の空白。", "33歳", "35歳", "ja"),
+            ("story_knee_door", "스물일곱의 겨울이었다.", "27歳の冬だった。", "27歳", "26歳", "ja"),
+            ("casino_comp_offer", "객실 1박과 조식", "一泊のお部屋と朝食", "一泊", "2泊", "ja"),
+        )
+        for event, ko, text, old, new, lang in samples:
+            with self.subTest(event=event, locale=lang):
+                self.assertEqual(errors(event, ko, text, lang), [])
+                self.assertTrue(errors(event, ko, text.replace(old, new, 1), lang))
+                self.assertTrue(errors(event, ko, text + " 83%", lang))
+                self.assertTrue(errors(event, ko, text + "{name}", lang))
+        self.assertTrue(errors("race_number_three", "오늘은 3번 말이에요.", "今天是13号马。"))
+        self.assertTrue(errors("cafe_cb_stole_00", "010-XXXX. 전화 한 통이면 된다.",
+                               "010-XXXX。打一个电话。 Extra"))
+
     def test_chinese_names_follow_source(self):
         # Independent expected spellings exercise the batch gate as well as
         # the direct audit (including the unpublished Sujin route).

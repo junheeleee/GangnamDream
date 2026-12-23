@@ -75,7 +75,7 @@ STORY_DEMO_BUSINESS_NAMES = {
 }
 ZH_TW_SHARED_SCRIPT_CHARACTERS = frozenset({"床"})
 ORTHODOX_RENT_KEY = "event::arc_sangchul_01_meet::description_orthodox"
-ORTHODOX_RENT_PHRASE = "월 칠십, 별도 관리비."
+ORTHODOX_RENT_PHRASE = "월 칠십, 관리비 별도."
 
 
 @dataclass(frozen=True)
@@ -347,7 +347,7 @@ def _orthodox_rent_validation_source(key: str, source: str) -> str:
     match = re.search(r"(?<![\w+\-−])" + re.escape(ORTHODOX_RENT_PHRASE), source)
     if match is None:
         return source
-    return source[:match.start()] + "월 70만원, 별도 관리비." + source[match.end():]
+    return source[:match.start()] + "월 70만원, 관리비 별도." + source[match.end():]
 
 
 def target_text_errors(
@@ -627,7 +627,7 @@ def _orthodox_rent_self_test() -> tuple[list[str], dict[str, int]]:
     for field in fields:
         key = f"event::{event_id}::{field}"
         source = rows["ko"][field]
-        expected = source.replace(ORTHODOX_RENT_PHRASE, "월 70만원, 별도 관리비.", 1) \
+        expected = source.replace(ORTHODOX_RENT_PHRASE, "월 70만원, 관리비 별도.", 1) \
             if key == ORTHODOX_RENT_KEY else source
         check("boundaries", _orthodox_rent_validation_source(key, source) == expected,
               f"actual {field}: normalization changed outside its exact phrase")
@@ -636,6 +636,8 @@ def _orthodox_rent_self_test() -> tuple[list[str], dict[str, int]]:
             ("zh-TW", "萬韓元", "押金1,000萬韓元"),
         ):
             target = rows[language][field]
+            if language == "zh-TW" and field != "description_unorthodox":
+                deposit = "押金1000萬韓元"
             rent = f"月租70{unit}"
             if target.count(rent) != 1 or target.count(deposit) != 1:
                 failures.append(f"{language} {field}: actual money anchors changed")
@@ -683,11 +685,11 @@ def _orthodox_rent_self_test() -> tuple[list[str], dict[str, int]]:
         check("boundaries", _orthodox_rent_validation_source(key, orthodox) == orthodox,
               f"orthodox rent normalization escaped its exact key: {key}")
     for replacement in (
-        "월 칠십오, 별도 관리비.", "월 칠십만원, 별도 관리비.",
-        "월 -칠십, 별도 관리비.", "월 칠십%, 별도 관리비.",
-        "전월 칠십, 별도 관리비.", "1월 칠십, 별도 관리비.",
-        "+월 칠십, 별도 관리비.", "월 칠십. 별도 관리비.",
-        "월 70만원, 별도 관리비.", ORTHODOX_RENT_PHRASE * 2,
+        "월 칠십오, 관리비 별도.", "월 칠십만원, 관리비 별도.",
+        "월 -칠십, 관리비 별도.", "월 칠십%, 관리비 별도.",
+        "전월 칠십, 관리비 별도.", "1월 칠십, 관리비 별도.",
+        "+월 칠십, 관리비 별도.", "월 칠십. 관리비 별도.",
+        "월 70만원, 관리비 별도.", ORTHODOX_RENT_PHRASE * 2,
     ):
         mutant = orthodox.replace(ORTHODOX_RENT_PHRASE, replacement, 1)
         check("boundaries", mutant != orthodox

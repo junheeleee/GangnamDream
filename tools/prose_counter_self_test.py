@@ -30,15 +30,35 @@ def run():
             "snowflakes": sources["arc_year2_close"]["description"],
             "pen_click": sources["arc_year2_close"]["description_if_known"]["year1_numb"],
             "list_three": sources["arc_year2_close"]["description_if_known"]["jaehyuk_stood_up"]}
-    check(live == audit.SOURCE_PROSE_RECALL, "exact current five source identities")
+    # The revised call removed the figurative span. Exercise the old classifier
+    # below as a compatibility fixture, and the shipped text independently.
+    for kind in ("snowflakes", "pen_click", "list_three"):
+        check(live[kind] == audit.SOURCE_PROSE_RECALL[kind], "current source: " + kind)
+    for locale in ("zh-CN", "zh-TW"):
+        calls = {r["id"]: r for r in json.loads(
+            (ROOT / f"content/events_{locale}/arc_hyunsu.json").read_text())}
+        for event in ("hyunsu_year5_call", "hyunsu_year5_call_father_passed"):
+            for path in (("choices", 1, "result_text"), ("description",)):
+                original, translated = sources[event], calls[event]
+                for piece in path:
+                    original, translated = original[piece], translated[piece]
+                key = "events:" + event + ":/" + "/".join(map(str, path))
+                check(not audit.validate_text(locale, key, original, translated), locale + "/" + key)
+                check(bool(audit.validate_text(locale, key, original, translated + " 17公里。")),
+                      "invented distance: " + key)
     check({(kind, locale) for kind, locale, _target in FIXTURES}
           == {(kind, locale) for kind in live for locale in ("zh-CN", "zh-TW")}
           and len(FIXTURES) == 10, "complete five-kind two-locale fixture population")
-    check(sources["hyunsu_year5_call_father_passed"]["choices"][1]["result_text"] == live["quiet_span"],
-          "father-passed branch uses the same quiet source identity")
+    other = sources["hyunsu_year5_call_father_passed"]["choices"][1]["result_text"]
+    check(other.translate(str.maketrans("“”", '""')) == live["quiet_span"],
+          "father-passed branch differs only by quotation marks")
+    check("좋은 소식" in live["quiet_span"] and "전화를 끊" in live["quiet_span"],
+          "the promise and end of the call precede the quiet room")
+    check("현수" in live["map_pair"] and "영상통화" in live["map_pair"]
+          and "같은 지도" in live["map_pair"], "video call and map comparison")
     for kind, locale, target in FIXTURES:
         target = audit._legacy_fixture_names(locale, target)
-        source = live[kind]
+        source = audit.SOURCE_PROSE_RECALL[kind]
         ss, ts, errors = audit._next_life_slots(source, target)
         label = kind + "/" + locale
         check(not errors and (len(ss), len(ts)) == ((3, 2) if kind == "snowflakes" else (1, 1)), label + "/typed")
