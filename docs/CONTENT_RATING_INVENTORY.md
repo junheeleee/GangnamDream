@@ -135,7 +135,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 | 선정성·성적 내용 | 126 / 25 | `23a3d3505f46cebdebfda9633ef20748faf2c874d85b2dcd42ee7bf2563cb46c` | `ac0284c90d37c19f7dad62b339a7b1fe880f5a9538d28366adfc8aa36a557b8f` | moderate, mild |
 | 폭력성 | 14 / 12 | `d1029e9d3d794c325d71c5d69785b0b38ad8c90c59f9965130e47525ca7970bc` | `991396b6bb88901f3a39d7ab8ff5d6059e0a2e25043cc8e0077b504dcbd62a5a` | mild |
 | 공포 | 120 / 43 | `a017fb8273e2d6ea702c56eafb01a7663fac56684d980ed810650edbeadf96fd` | `b82529824ade3ce7fafb35ce831de1e0fde1670f9a3f9780e61e9a6469d3eccf` | moderate |
-| 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `5290a0992fbfee26492c5249880897396412a001911beb92731ec553d61a810e` | mild |
+| 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `5290a0992fbfee26492c5249880897396412a001911beb92731ec553d61a810e` | mild, moderate |
 | 범죄 | 74 / 43 | `fb46fae59d483f32846b6864508c1e79f9f51e1c4497c2bdd3bd522ca1bb0479` | `9e1339f5e50be5e61746396e526536b2a1929a354436bbde24ab6a615526790b` | moderate, strong |
 | 음주·흡연·약물 | 81 / 39 | `a018e9e3c8804af975341721ddbfe065c4de40f98dd504c56fcdbd1649eb6ab3` | `68f7fc2f6f44c2afe75347f6d614724716ada251ae38678490877ff0b7b05ca9` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
@@ -273,6 +273,13 @@ M01~M06 fresh-start 도달은 아래 세 프로필의 도달 판정으로 대신
   - `legacy_demo`: 패키지 포함 / 부팅 등록 / fresh-start 정적 가능 — MainGame schedules cafe_00 from week 6; the player's listen, peek, and honest-apology choices can reach cafe_caught_honest.
   - `v2_playtest`: 패키지 포함 / 부팅 등록 / fresh-start 명시 계약 — The V2 cafe_world_glimpse bundle owns cafe_00; its authored follow-up closure includes cafe_caught_honest.
   - `story_demo_rc`: frozen 후보에도 동일 사실이 적용됨 / M01~M06 도달은 전용 route audit 소유 — exact source 근거와 1,806사건·PCK JSON/import roster를 분리 대조했다.
+- **barracks_reunion_language · moderate** — 본편 50주 재회에서 민준과 재혁이 반가워서 서로 욕을 섞어 놀린다. 다리 위에서 집안 사정을 털어놓을 때는 욕을 멈춘다. 다리를 건넌 뒤 민준은 재혁의 돈을 잃게 한 선배를 욕한다. 다섯 언어의 별도 대사 파일에 최대 다섯 줄이 있다.
+  - 소유: `locale/barracks_reunion.json`, `systems/BarracksReunion.gd`
+  - 사건: `arc_jaehyuk_01_reunion`
+  - `retail_full`: 패키지 포함 / 부팅 등록 / fresh-start 정적 가능 — Full story W50 uses BarracksReunion. The opening insult follows the W48 midnight call. Without that call the scene uses a different greeting.
+  - `legacy_demo`: 패키지 포함 / 부팅 등록 / fresh-start 차단 — The 24-week demo does not reach the full-story reunion dialogue.
+  - `v2_playtest`: 패키지 포함 / 부팅 등록 / fresh-start 차단 — The V2 playtest does not run the W50 full-story dialogue.
+  - `story_demo_rc`: frozen 후보 fact roster에 없음 — 현재 개발 사실을 공개 후보에 포함됐다고 주장하지 않는다.
 
 ### 범죄
 

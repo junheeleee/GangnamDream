@@ -14,11 +14,11 @@
     "zh-TW": "搭首班車前"
   },
   "midnight": {
-    "ko": "“……최재혁?”\n“오. 바로 맞히네?”\n\n“야, 너 어디야!”\n목소리가 어찌나 크게 나왔는지 {name}은 제 입을 손으로 막았다.",
-    "en": "“…Choi Jaehyuk?”\n“Hey. Got it in one.”\n\n“Where the hell are you?”\n{name} clapped a hand over his mouth. He’d practically shouted.",
-    "ja": "「……チェ・ジェヒョク？」\n「おっ、一発で当てたな」\n\n「おい、今どこだよ！」\n思わず大声が出て、{name}は自分の口を手でふさいだ。",
-    "zh-CN": "“……崔宰赫？”\n“哟，一猜就中啊？”\n\n“你小子在哪儿呢！”\n声音大得吓了自己一跳，{name}赶紧捂住了嘴。",
-    "zh-TW": "「……崔宰赫？」\n「喔，一猜就中耶。」\n\n「你這傢伙在哪裡啊！」\n聲音大得連自己都嚇了一跳，{name}趕緊摀住嘴。"
+    "ko": "“……최재혁?”\n“오. 바로 맞히네?”\n\n“야, 이 미친 새끼야! 너 어디야!”\n목소리가 어찌나 크게 나왔는지 {name}은 제 입을 손으로 막았다.",
+    "en": "“…Choi Jaehyuk?”\n“Hey. Got it in one.”\n\n“You crazy bastard! Where are you?”\n{name} clapped a hand over his mouth. He’d practically shouted.",
+    "ja": "「……チェ・ジェヒョク？」\n「おっ、一発で当てたな」\n\n「おい、この野郎！　今どこにいんだよ！」\n思わず大声が出て、{name}は自分の口を手でふさいだ。",
+    "zh-CN": "“……崔宰赫？”\n“哟，一猜就中啊？”\n\n“你个混蛋！你现在在哪儿呢！”\n声音大得吓了自己一跳，{name}赶紧捂住了嘴。",
+    "zh-TW": "「……崔宰赫？」\n「喔，一猜就中耶。」\n\n「幹，你這混蛋！你現在在哪啦！」\n聲音大得連自己都嚇了一跳，{name}趕緊摀住嘴。"
   },
   "ring": {
     "ko": "모르는 번호로 전화가 왔다. {name}이 숨을 들이마시자 상대가 먼저 웃었다.\n“너 아직도 전화 받을 때 숨부터 들이마시냐?”\n\n“……최재혁?”\n“오. 바로 맞히네?”",
@@ -63,18 +63,18 @@
     "zh-TW": "「魚板。太晚來就只剩湯囉。」\n他跑起來連電話都忘了掛。口袋裡傳來宰赫的笑聲。「欸，你喘成這樣我都聽得到。」"
   },
   "stall": {
-    "ko": "비닐을 걷자 재혁이 벌떡 일어나다 의자를 넘어뜨렸다. 코트 소매에 어묵 국물이 튀었다.\n\n“뭐야, 그 코트. 선보러 가냐?”\n“넌 왜 이렇게 늙었냐?”\n\n둘이 끌어안았다. 재혁이 {name}을 번쩍 들어 올리려다 허리를 짚었다. 아주머니가 혀를 차며 의자를 세워 줬다.\n\n자리에 앉자 재혁이 물컵부터 밀어 줬다.\n“훈련 끝나면 너 기침했잖아. 내가 맨날 물 떠다 줬지.”\n“발로 차면서 줬지.”\n“차야 일어나니까.”",
-    "en": "As he lifted the plastic flap, Jaehyuk leapt up, knocking his chair over. Broth splashed up his coat sleeve.\n\n“Look at that coat. Got a blind date?”\n“What happened to you? You got old!”\n\nThey hugged. Jaehyuk tried to lift {name} off the ground and grabbed his lower back instead. The lady running the stall clucked and righted the chair.\n\nAs soon as they sat, Jaehyuk slid a cup of water across.\n“You used to cough after drills. I always brought you water.”\n“With a kick.”\n“Only way to get you up.”",
-    "ja": "ビニールをめくると、ジェヒョクが勢いよく立ち上がって椅子を倒した。コートの袖におでんの汁がはねた。\n\n「何だよそのコート。見合いか？」\n「お前、老けたなあ！」\n\n二人は抱き合った。ジェヒョクは{name}を抱え上げようとして腰を押さえた。屋台のおばちゃんが舌打ちしながら椅子を起こしてくれた。\n\n座るなり、ジェヒョクが水の入ったコップを押してよこした。\n「訓練のあと、よく咳き込んでたろ。いつも俺が水くんできてやったよな」\n「蹴りながらな」\n「蹴らなきゃ起きねえからだろ」",
-    "zh-CN": "塑料帘子一掀，宰赫猛地站了起来，撞翻了椅子。鱼饼汤溅到了大衣袖子上。\n\n“穿这么好的大衣，相亲去啊？”\n“你怎么老成这样了！”\n\n两人抱在了一起。宰赫想把{name}整个儿抱起来，刚一使劲就扶住了腰。老板娘啧了一声，替他们扶起了椅子。\n\n一坐下，宰赫先推了杯水过来。\n“以前一训练完你就咳嗽，每次都是我给你打水吧？”\n“还得踹我一脚。”\n“不踹你起得来吗？”",
-    "zh-TW": "塑膠簾一掀，宰赫猛然站起來，撞翻了椅子。魚板湯濺到大衣袖子上。\n\n「穿這麼好的大衣，去相親喔？」\n「你怎麼老成這樣啦！」\n\n兩個人抱在一起。宰赫想把{name}整個人抱起來，才一使力就扶住了腰。老闆娘嘖了一聲，替他們扶起椅子。\n\n才剛坐下，宰赫就先推了杯水過來。\n「以前操完你就一直咳，每次都是我去裝水給你喝吧？」\n「還會順便踹我一腳。」\n「不踹你哪爬得起來。」"
+    "ko": "비닐을 걷자 재혁이 벌떡 일어나다 의자를 넘어뜨렸다. 코트 소매에 어묵 국물이 튀었다.\n\n“뭐야, 그 코트. 선보러 가냐, 찌질아.”\n“넌 왜 이렇게 늙었냐, 이 새끼야.”\n\n둘이 끌어안았다. 재혁이 {name}을 번쩍 들어 올리려다 허리를 짚었다. 아주머니가 혀를 차며 의자를 세워 줬다.\n\n자리에 앉자 재혁이 물컵부터 밀어 줬다.\n“훈련 끝나면 너 기침했잖아. 내가 맨날 물 떠다 줬지.”\n“발로 차면서 줬지.”\n“차야 일어나니까.”",
+    "en": "As he lifted the plastic flap, Jaehyuk leapt up, knocking his chair over. Broth splashed up his coat sleeve.\n\n“What’s with the coat? Got a blind date, you dork?”\n“When’d you get so old, you bastard?”\n\nThey hugged. Jaehyuk tried to lift {name} off the ground and grabbed his lower back instead. The lady running the stall clucked and righted the chair.\n\nAs soon as they sat, Jaehyuk slid a cup of water across.\n“You used to cough after drills. I always brought you water.”\n“With a kick.”\n“Only way to get you up.”",
+    "ja": "ビニールをめくると、ジェヒョクが勢いよく立ち上がって椅子を倒した。コートの袖におでんの汁がはねた。\n\n「なんだよ、そのコート。お見合いかよ、ダッセえな」\n「お前こそ、いつの間にそんなに老けたんだよ、この野郎」\n\n二人は抱き合った。ジェヒョクは{name}を抱え上げようとして腰を押さえた。屋台のおばちゃんが舌打ちしながら椅子を起こしてくれた。\n\n座るなり、ジェヒョクが水の入ったコップを押してよこした。\n「訓練のあと、よく咳き込んでたろ。いつも俺が水くんできてやったよな」\n「蹴りながらな」\n「蹴らなきゃ起きねえからだろ」",
+    "zh-CN": "塑料帘子一掀，宰赫猛地站了起来，撞翻了椅子。鱼饼汤溅到了大衣袖子上。\n\n“哟，穿这身去相亲啊？瞧你那傻样。”\n“你个王八蛋，怎么老成这样了？”\n\n两人抱在了一起。宰赫想把{name}整个儿抱起来，刚一使劲就扶住了腰。老板娘啧了一声，替他们扶起了椅子。\n\n一坐下，宰赫先推了杯水过来。\n“以前一训练完你就咳嗽，每次都是我给你打水吧？”\n“还得踹我一脚。”\n“不踹你起得来吗？”",
+    "zh-TW": "塑膠簾一掀，宰赫猛然站起來，撞翻了椅子。魚板湯濺到大衣袖子上。\n\n「你那什麼大衣啊？要去相親喔，俗仔。」\n「你這王八蛋，怎麼老成這樣啦？」\n\n兩個人抱在一起。宰赫想把{name}整個人抱起來，才一使力就扶住了腰。老闆娘嘖了一聲，替他們扶起椅子。\n\n才剛坐下，宰赫就先推了杯水過來。\n「以前操完你就一直咳，每次都是我去裝水給你喝吧？」\n「還會順便踹我一腳。」\n「不踹你哪爬得起來。」"
   },
   "card": {
-    "ko": "눈 치우다 부러뜨린 삽 얘기가 나왔다. 들킬까 봐 둘이 눈밭에 묻어 놓고, 봄에 눈 녹을 생각은 못 했다.\n\n“너 마지막 행군 때 내 군장까지 메고 갔잖아. 중대장이 왜 두 개냐니까 다 제 겁니다, 이러고.”\n“내가? 그건 기억 안 나는데.”\n\n“넌 나한테 전화카드 줬잖아. 집에 전화 못 하고 있으니까. 오천 원짜리 새거.”\n“내가?”\n\n{name}은 카드에 그려진 해바라기까지 기억났다. 재혁은 통 모르겠다고 했다.\n“야, 군장 들어 줘서 고맙다. 됐냐? 이제 네 차례야.”\n“그래. 전화카드 고맙다, 인마.”\n재혁이 웃으면서 {name}의 접시에 남은 어묵을 집어 먹었다.",
-    "en": "They got to talking about the shovel they’d snapped clearing snow. They’d buried it in a snowbank to hide it. Neither had thought as far ahead as spring.\n\n“That last march, you carried my pack too. The captain asked why you had two. ‘Both mine, sir!’”\n“I did? I don’t remember that.”\n\n“You gave me a phone card when I couldn’t call home. Five thousand won, brand new.”\n“I did?”\n\n{name} even remembered the sunflower on it. Jaehyuk drew a blank.\n“Well, thanks for carrying my pack. There. Your turn.”\n“Thanks for the phone card, you idiot.”\nJaehyuk grinned and helped himself to the last fish cake on {name}’s plate.",
-    "ja": "雪かきで折ったスコップの話になった。ばれないように二人で雪に埋めた。春になれば雪が解けるなんて、二人とも考えもしなかった。\n\n「最後の行軍で俺の背嚢まで背負ってくれたろ。中隊長になんで二つあるって聞かれて、『両方とも自分のです！』って」\n「俺が？　覚えてねえな」\n\n「お前は俺にテレカくれたろ。実家に電話できずにいた時。五千ウォンの新品」\n「俺が？」\n\n{name}はカードのひまわりの絵まで覚えていた。ジェヒョクはさっぱりだと言った。\n「じゃ、背嚢持ってくれてありがとな。ほら、お前の番」\n「テレカありがとよ、ばか」\nジェヒョクは笑いながら、{name}の皿に残った最後の練り物をつまんだ。",
-    "zh-CN": "两人聊起了扫雪时弄断的那把铁锹。怕挨骂，他俩把铁锹埋进了雪里。谁也没想到，开春了雪就化了。\n\n“最后一次拉练，你把我的背包也背上了。连长问你怎么背俩，你说，报告，都是我的！”\n“我？怎么一点儿印象都没有。”\n\n“你还给过我一张电话卡呢。那会儿我没钱给家里打电话。五千韩元的，崭新的。”\n“我给的？”\n\n{name}连卡上印着向日葵都记得，宰赫却怎么也想不起来。\n“行，谢谢你帮我背包。轮到你了。”\n“谢了啊，臭小子。谢谢你的电话卡。”\n宰赫笑着夹走了{name}盘里最后一块鱼饼。",
-    "zh-TW": "兩人聊起了鏟雪時弄斷的那把鏟子。怕被發現，兩人把鏟子埋進雪堆裡。誰也沒想到，春天一到雪就融了。\n\n「最後一次行軍，你連我的背包都背了。連長問你怎麼背兩個，你還說，報告，都是我的！」\n「我？怎麼一點印象都沒有。」\n\n「你還送過我電話卡啊。那時候我沒錢打電話回家。五千韓元的，全新的。」\n「我送的？」\n\n{name}連卡片上印的向日葵都記得，宰赫卻怎麼也想不起來。\n「好啦，謝謝你幫我背背包。換你了。」\n「謝啦，臭小子。謝謝你的電話卡。」\n宰赫笑著夾走了{name}盤裡最後一塊魚板。"
+    "ko": "눈 치우다 부러뜨린 삽 얘기가 나왔다. 들킬까 봐 둘이 눈밭에 묻어 놓고, 봄에 눈 녹을 생각은 못 했다.\n\n“너 마지막 행군 때 내 군장까지 메고 갔잖아. 중대장이 왜 두 개냐니까 ‘다 제 겁니다’ 이 지랄.”\n“내가? 그건 기억 안 나는데.”\n\n“넌 나한테 전화카드 줬잖아. 집에 전화 못 하고 있으니까. 오천 원짜리 새거.”\n“내가?”\n\n{name}은 카드에 그려진 해바라기까지 기억났다. 재혁은 통 모르겠다고 했다.\n“야, 군장 들어 줘서 고맙다. 됐냐? 이제 네 차례야.”\n“그래. 전화카드 고맙다, 인마.”\n재혁이 웃으면서 {name}의 접시에 남은 어묵을 집어 먹었다.",
+    "en": "They got to talking about the shovel they’d snapped clearing snow. They’d buried it in a snowbank to hide it. Neither had thought as far ahead as spring.\n\n“That last march, you carried my pack too. The captain asked why you had two, and your smart ass went, ‘Both mine, sir!’”\n“I did? I don’t remember that.”\n\n“You gave me a phone card when I couldn’t call home. Five thousand won, brand new.”\n“I did?”\n\n{name} even remembered the sunflower on it. Jaehyuk drew a blank.\n“Well, thanks for carrying my pack. There. Your turn.”\n“Thanks for the phone card, you idiot.”\nJaehyuk grinned and helped himself to the last fish cake on {name}’s plate.",
+    "ja": "雪かきで折ったスコップの話になった。ばれないように二人で雪に埋めた。春になれば雪が解けるなんて、二人とも考えもしなかった。\n\n「最後の行軍で俺の背嚢まで背負ってくれたろ。中隊長になんで二つあるんだって聞かれて、『両方とも自分のです！』とか抜かしやがって」\n「俺が？　覚えてねえな」\n\n「お前は俺にテレカくれたろ。実家に電話できずにいた時。五千ウォンの新品」\n「俺が？」\n\n{name}はカードのひまわりの絵まで覚えていた。ジェヒョクはさっぱりだと言った。\n「じゃ、背嚢持ってくれてありがとな。ほら、お前の番」\n「テレカありがとよ、ばか」\nジェヒョクは笑いながら、{name}の皿に残った最後の練り物をつまんだ。",
+    "zh-CN": "两人聊起了扫雪时弄断的那把铁锹。怕挨骂，他俩把铁锹埋进了雪里。谁也没想到，开春了雪就化了。\n\n“最后一次拉练，你把我的背包也背上了。连长问你怎么背俩，你他妈还来了句‘报告，都是我的！’”\n“我？怎么一点儿印象都没有。”\n\n“你还给过我一张电话卡呢。那会儿我没钱给家里打电话。五千韩元的，崭新的。”\n“我给的？”\n\n{name}连卡上印着向日葵都记得，宰赫却怎么也想不起来。\n“行，谢谢你帮我背包。轮到你了。”\n“谢了啊，臭小子。谢谢你的电话卡。”\n宰赫笑着夹走了{name}盘里最后一块鱼饼。",
+    "zh-TW": "兩人聊起了鏟雪時弄斷的那把鏟子。怕被發現，兩人把鏟子埋進雪堆裡。誰也沒想到，春天一到雪就融了。\n\n「最後一次行軍，你連我的背包都背了。連長問你幹嘛背兩個，你他媽還回了句『報告連長，兩個都我的！』」\n「我？怎麼一點印象都沒有。」\n\n「你還送過我電話卡啊。那時候我沒錢打電話回家。五千韓元的，全新的。」\n「我送的？」\n\n{name}連卡片上印的向日葵都記得，宰赫卻怎麼也想不起來。\n「好啦，謝謝你幫我背背包。換你了。」\n「謝啦，臭小子。謝謝你的電話卡。」\n宰赫笑著夾走了{name}盤裡最後一塊魚板。"
   },
   "mother": {
     "ko": "새벽 두 시. 탁자 위에서 재혁의 휴대폰이 떨렸다. 화면에 ‘엄마’가 떴다.\n\n“새해엔 내려간다고 했는데 못 갔어. 받으면 우실 텐데. 그럼 나도 울거든.”\n재혁이 전화기를 밀어 줬다.\n\n“네가 좀 받아 봐. 엄마 너 좋아해. 휴가 때 와서 밥 네 그릇 먹은 놈.”\n“다섯 그릇이야.”",
@@ -154,11 +154,11 @@
     "zh-TW": "「有什麼好丟臉的？」\n「就……什麼都覺得丟臉。」\n\n宰赫沒再問，解下圍巾，圍在{name}脖子上。\n「覺得丟臉就來找我啊。我比你還丟臉。」\n「那倒是。」\n「欠揍喔？」"
   },
   "coffee": {
-    "ko": "다리 건너편 자판기에서 뽑은 따뜻한 캔을 재혁의 볼에 댔다. 재혁은 움찔하더니 손바닥으로 캔을 눌러 그대로 대고 있었다.\n\n“나 스물아홉에 모은 돈 다 날렸어. 친형처럼 따르던 선배한테 맡겼다가.”\n“그 사람 지금 어디 있는데?”\n\n“네가 왜 열을 받아.”\n“받지, 그럼. 이름 대 봐.”\n\n“벌써 오 년 전이야. 근데 그게 아직도 창피하더라. 엄마한텐 말도 못 했어.”",
-    "en": "On the far side, he got a hot can of coffee from a vending machine and held it against Jaehyuk’s cheek. Jaehyuk flinched, then cupped his hand over it to keep it there.\n\n“I lost every penny I’d saved at twenty-nine. Trusted it all to a guy I looked up to like a brother.”\n“Where is he now?”\n\n“What are you getting mad for?”\n“What do you think? Give me a name.”\n\n“It was five years ago. Still makes me feel like an idiot. I haven’t told Mom.”",
-    "ja": "橋を渡った所の自販機で買った缶コーヒーを、ジェヒョクの頬に当てた。ジェヒョクはびくっとしてから、手のひらで缶を押さえてそのまま温まっていた。\n\n「俺、二十九の時に貯金全部なくしたんだ。兄貴みたいに慕ってた先輩に預けてさ」\n「そいつ、今どこにいる？」\n\n「なんでお前が怒るんだよ」\n「怒るだろ。名前言えよ」\n\n「もう五年も前だよ。でも今でも恥ずかしいんだ。母さんにも言えてない」",
-    "zh-CN": "他从桥那头的自动售货机买了罐热咖啡，贴在宰赫脸上。宰赫一哆嗦，又把手掌覆在罐子上，贴着脸没动。\n\n“我二十九岁那年，攒的钱全赔光了。交给了一个我当亲哥看的前辈。”\n“那人现在在哪儿？”\n\n“你生什么气啊。”\n“废话。叫什么名字？”\n\n“都五年前了。可我到现在还觉得丢人，连我妈都没敢告诉。”",
-    "zh-TW": "他在橋另一頭的販賣機買了罐熱咖啡，貼到宰赫臉上。宰赫抖了一下，又用手掌按著罐子，繼續貼著臉。\n\n「我二十九歲那年，存的錢全賠光了。交給了一個我當親哥哥看的學長。」\n「那傢伙現在在哪裡？」\n\n「你氣什麼啊？」\n「廢話。他叫什麼名字？」\n\n「都五年前的事了。可是我到現在還是覺得很丟臉，連我媽都不敢說。」"
+    "ko": "다리 건너편 자판기에서 뽑은 따뜻한 캔을 재혁의 볼에 댔다. 재혁은 움찔하더니 손바닥으로 캔을 눌러 그대로 대고 있었다.\n\n“나 스물아홉에 모은 돈 다 날렸어. 친형처럼 따르던 선배한테 맡겼다가.”\n“그 새끼 지금 어디 있는데?”\n\n“네가 왜 열을 받아.”\n“받지, 그럼. 이름 대 봐.”\n\n“벌써 오 년 전이야. 근데 그게 아직도 창피하더라. 엄마한텐 말도 못 했어.”",
+    "en": "On the far side, he got a hot can of coffee from a vending machine and held it against Jaehyuk’s cheek. Jaehyuk flinched, then cupped his hand over it to keep it there.\n\n“I lost every penny I’d saved at twenty-nine. Trusted it all to a guy I looked up to like a brother.”\n“Where’s that bastard now?”\n\n“What are you getting mad for?”\n“What do you think? Give me a name.”\n\n“It was five years ago. Still makes me feel like an idiot. I haven’t told Mom.”",
+    "ja": "橋を渡った所の自販機で買った缶コーヒーを、ジェヒョクの頬に当てた。ジェヒョクはびくっとしてから、手のひらで缶を押さえてそのまま温まっていた。\n\n「俺、二十九の時に貯金全部なくしたんだ。兄貴みたいに慕ってた先輩に預けてさ」\n「そのクソ野郎、今どこにいんだよ？」\n\n「なんでお前が怒るんだよ」\n「怒るだろ。名前言えよ」\n\n「もう五年も前だよ。でも今でも恥ずかしいんだ。母さんにも言えてない」",
+    "zh-CN": "他从桥那头的自动售货机买了罐热咖啡，贴在宰赫脸上。宰赫一哆嗦，又把手掌覆在罐子上，贴着脸没动。\n\n“我二十九岁那年，攒的钱全赔光了。交给了一个我当亲哥看的前辈。”\n“那王八蛋现在在哪儿？”\n\n“你生什么气啊。”\n“废话。叫什么名字？”\n\n“都五年前了。可我到现在还觉得丢人，连我妈都没敢告诉。”",
+    "zh-TW": "他在橋另一頭的販賣機買了罐熱咖啡，貼到宰赫臉上。宰赫抖了一下，又用手掌按著罐子，繼續貼著臉。\n\n「我二十九歲那年，存的錢全賠光了。交給了一個我當親哥哥看的學長。」\n「那個王八蛋現在在哪裡？」\n\n「你氣什麼啊？」\n「廢話。他叫什麼名字？」\n\n「都五年前的事了。可是我到現在還是覺得很丟臉，連我媽都不敢說。」"
   },
   "pick30": {
     "ko": "“나도 너한텐 진작 얘기할걸.”",

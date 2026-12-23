@@ -809,6 +809,21 @@
             "legacy_demo": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "static_possible", "basis": "MainGame schedules cafe_00 from week 6; the player's listen, peek, and honest-apology choices can reach cafe_caught_honest."},
             "v2_playtest": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "contracted", "basis": "The V2 cafe_world_glimpse bundle owns cafe_00; its authored follow-up closure includes cafe_caught_honest."}
           }
+        },
+        {
+          "id": "barracks_reunion_language",
+          "event_backed": true,
+          "summary_ko": "본편 50주 재회에서 민준과 재혁이 반가워서 서로 욕을 섞어 놀린다. 다리 위에서 집안 사정을 털어놓을 때는 욕을 멈춘다. 다리를 건넌 뒤 민준은 재혁의 돈을 잃게 한 선배를 욕한다. 다섯 언어의 별도 대사 파일에 최대 다섯 줄이 있다.",
+          "intensity": "moderate",
+          "media": ["text"],
+          "owner_paths": ["locale/barracks_reunion.json", "systems/BarracksReunion.gd"],
+          "event_ids": ["arc_jaehyuk_01_reunion"],
+          "evidence_tokens": ["미친 새끼", "찌질아", "이 지랄", "crazy bastard", "この野郎", "你个混蛋", "你這混蛋"],
+          "per_profile": {
+            "retail_full": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "static_possible", "basis": "Full story W50 uses BarracksReunion. The opening insult follows the W48 midnight call. Without that call the scene uses a different greeting."},
+            "legacy_demo": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "blocked", "basis": "The 24-week demo does not reach the full-story reunion dialogue."},
+            "v2_playtest": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "blocked", "basis": "The V2 playtest does not run the W50 full-story dialogue."}
+          }
         }
       ]
     },
