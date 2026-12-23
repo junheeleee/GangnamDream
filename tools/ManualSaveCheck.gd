@@ -3443,6 +3443,13 @@ func _read_production_story(main_game: Control, choices_by_id: Dictionary, reads
 		var has_result: bool = not str((choices[choice_index] as Dictionary).get("result_text", "")).is_empty() and not direct_receipt
 		var choice_turn: int = GameState.turn
 		_story.call("_on_choice", choice_index)
+		if choices[choice_index].get("locker_prompt", false):
+			_expect(_story._current.get("locker_step") != event.get("locker_step") \
+					and GameState.turn == choice_turn and not _story._pending_after_result,
+				"locker preview settled the weekly decision")
+			reads.pop_back() # the same source is still open
+			fragments += 1
+			continue
 		var applied: Dictionary = GameState.serialize().duplicate(true)
 		if cut_after_settlement:
 			_expect(GameState.get_year_scene_selection(year) == choices[choice_index].year_scene.scene_id,
@@ -5439,6 +5446,12 @@ func _read_full_story_fixture(main_game: Control, route_case: Dictionary) -> voi
 		_show_current_story_choices()
 		var before: Dictionary = GameState.serialize().duplicate(true)
 		_story.call("_on_choice", choice_index)
+		if choice.get("locker_prompt", false):
+			_expect(not _story._pending_after_result and not FULL_STORY_FLOW.ready_to_advance() \
+					and before.money == GameState.money and before.event_log == GameState.event_log,
+				"locker preview altered funds or committed history")
+			fragments += 1
+			continue
 		var after_choice: Dictionary = GameState.serialize().duplicate(true)
 		_story.call("_after_result")
 		_expect(not FULL_STORY_FLOW.ready_to_advance() \

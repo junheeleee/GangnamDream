@@ -497,21 +497,6 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	if visible_buttons.is_empty():
 		_fail("StoryMode reports choices without visible enabled choice buttons")
 		return
-	if not _story_offer_recorded.has(_story_occurrence_id):
-		var offer_rows: Array[Dictionary] = []
-		for button in visible_buttons:
-			offer_rows.append({
-				"authored_index": int(button.get_meta("choice_index", -1)),
-				"display_index": int(button.get_meta("choice_display_num", -1)),
-				"text": str(button.text),
-				"text_sha256": _sha256_text(str(button.text)),
-			})
-		_record("choice_offer", _story_occurrence_id, {
-			"event_id": str(current.get("id", "")),
-			"choices": offer_rows,
-			"countdown_active": int(story.get("_choice_countdown_deadline_msec")) > 0,
-		}, STORY_SCRIPT)
-		_story_offer_recorded[_story_occurrence_id] = true
 	var event_id := str(current.get("id", ""))
 	var choice_contract: Dictionary = _profile.get(
 		"choice_overrides", {}).get(
@@ -539,6 +524,33 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		return
 	var authored_choice: Dictionary = choices[requested_index]
 	var before := _state_snapshot()
+	# One scheduled decision can include a reply, a walk or a quote.
+	# Exercise each real button. A preview cannot spend or settle the event.
+	if authored_choice.get("locker_prompt", false):
+		await _activate_button(selected_button)
+		await get_tree().process_frame
+		var preview := _state_snapshot()
+		if not is_instance_valid(story) or story.get("_current") == current \
+				or story.get("_current").get("id") != event_id or story.get("_pending_after_result") \
+				or preview.money != before.money or preview.turn != before.turn \
+				or preview.event_log != before.event_log or preview.deferred_events != before.deferred_events:
+			_fail("locker prompt did not advance cleanly: %s" % current.get("locker_step"))
+		return
+	if not _story_offer_recorded.has(_story_occurrence_id):
+		var offer_rows: Array[Dictionary] = []
+		for button in visible_buttons:
+			offer_rows.append({
+				"authored_index": int(button.get_meta("choice_index", -1)),
+				"display_index": int(button.get_meta("choice_display_num", -1)),
+				"text": str(button.text),
+				"text_sha256": _sha256_text(str(button.text)),
+			})
+		_record("choice_offer", _story_occurrence_id, {
+			"event_id": str(current.get("id", "")),
+			"choices": offer_rows,
+			"countdown_active": int(story.get("_choice_countdown_deadline_msec")) > 0,
+		}, STORY_SCRIPT)
+		_story_offer_recorded[_story_occurrence_id] = true
 	# A real button press may free the entire StoryMode scene immediately. Keep
 	# the displayed identity before input instead of dereferencing a dead node.
 	var displayed_index := int(selected_button.get_meta(
@@ -558,7 +570,9 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	if str(authored_choice.get("choice_kind", "")).strip_edges().to_lower() != "expression":
 		var receipts := (after.event_log as Array).slice(before.event_log.size()).filter(func(row):
 			return row.get("event_id") == event_id)
-		if receipts.size() != 1 or receipts[0].get("choice_index") != requested_index:
+		var committed := 0 if authored_choice.has("locker_amount") else requested_index
+		if receipts.size() != 1 or receipts[0].get("choice_index") != committed \
+				or (authored_choice.has("locker_amount") and int(receipts[0].get("choice_cash", 0)) != -int(authored_choice.locker_amount)):
 			_fail("unexpected choice receipt: %s[%d]" % [event_id, requested_index])
 			return
 	_record("story_choice", _story_occurrence_id, {
@@ -643,12 +657,15 @@ func _record_story_result(story: Node, current: Dictionary) -> void:
 			or not _story_choice_by_occurrence.has(_story_occurrence_id):
 		return
 	var choice_index := int(_story_choice_by_occurrence[_story_occurrence_id])
+	# The bank preserves the selected amount's display index in this trace,
+	# while every signed refund uses the same canonical result and save slot.
+	var result_index := 0 if current.get("locker_step") == "signed" else choice_index
 	var choices: Array = current.get("choices", [])
-	if choice_index < 0 or choice_index >= choices.size() \
-			or not choices[choice_index] is Dictionary:
+	if result_index < 0 or result_index >= choices.size() \
+			or not choices[result_index] is Dictionary:
 		_fail("result lost authored choice identity")
 		return
-	var choice: Dictionary = choices[choice_index]
+	var choice: Dictionary = choices[result_index]
 	var source_stats := _text_stats(str(choice.get("result_text", "")))
 	var runtime_stats := _text_stats(_runtime_story_pages(story))
 	_record("story_result", _story_occurrence_id, {

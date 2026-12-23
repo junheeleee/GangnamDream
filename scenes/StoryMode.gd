@@ -36,6 +36,7 @@ const STORY_DEMO_RETURN_SCENE := \
 	"res://playtests/order124/StoryChoiceM1M6Playtest.tscn"
 const STORY_DEMO_SESSION_SCHEMA := 1
 const STORY_DEMO_MANUAL_SLOT := 10
+const LOCKER := preload("res://systems/FirstLocker.gd")
 const W4_TEMPTATION := "arc_temptation_01"
 const W4_TEMPTATION_CUTS := preload("res://assets/w4_temptation_result_cuts.tres")
 const M03_JIYEON_CRASH := "arc_jiyeon_01_crash"
@@ -1526,7 +1527,7 @@ func _open_free_activities() -> void:
 	_activities.scene_place = _event_background_id if not _event_background_id.is_empty() else _opening_background_id()
 	_activities.local_only = true
 	var scene_id := str(_current.get("id", ""))
-	if DECISION_PHONE.shift_at_dawn(scene_id, _pending_result_choice_index, _pending_after_result) and _story_source_paragraph_index(_para_index) == 0:
+	if not _current.has("locker_step") and DECISION_PHONE.shift_at_dawn(scene_id, _pending_result_choice_index, _pending_after_result) and _story_source_paragraph_index(_para_index) == 0:
 		_activities.shift_source = scene_id
 	_activities.visit_finished.connect(_save_free_visit)
 	_activities.returned.connect(_return_from_free_activities)
@@ -2980,6 +2981,9 @@ func build_save_resume_context() -> Dictionary:
 			"next_serial": _dialogue_log_next_serial,
 		},
 	}
+	if _current.has("locker_step"):
+		resume_context["locker_step"] = _current.locker_step
+		resume_context["locker_reply"] = _current.locker_reply
 	if _current.get("december_call", false):
 		resume_context["december_call"] = true
 	var exchange := _exchange_index(saved_paragraph_index)
@@ -4142,10 +4146,12 @@ func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 	if not JIYEON_SPEECH.owns(id):
 		if _read_only_replay:
 			return source
+		if FULL_STORY_FLOW.is_full_run() and id in [LOCKER.OFFER, LOCKER.BANK, LOCKER.SHIFT, LOCKER.TRACE]:
+			return LOCKER.resolve(source, _pending_restore_context, result_page)
 		# Do not replace a police interview already on screen in an older save.
 		if _pending_restore_context.get("event_id") == id and not _pending_restore_context.get("december_call", false):
-			return source
-		return YEAR_ONE_CONTINUITY.december_scene(source, result_page)
+			return YEAR_ONE_CONTINUITY.locker_record(source)
+		return YEAR_ONE_CONTINUITY.locker_record(YEAR_ONE_CONTINUITY.december_scene(source, result_page))
 	var reading := ""
 	if _read_only_replay:
 		for key in JIYEON_SPEECH.READINGS:
@@ -4165,6 +4171,8 @@ func _localized_story_event(event_id: String) -> Dictionary:
 	var localized: Dictionary = DataRegistry.find_event(event_id)
 	if localized.is_empty():
 		return {}
+	if event_id in [LOCKER.OFFER, LOCKER.BANK] and not _read_only_replay and FULL_STORY_FLOW.is_full_run():
+		return LOCKER.resolve(localized, _current, _pending_after_result)
 	var curation_year := int(localized.get("year_scene_year", 0))
 	if curation_year > 0:
 		localized = localized.duplicate(true)
@@ -7370,7 +7378,10 @@ func _render_current():
 	var cold_daeun_outside := str(_current.get("id", "")) == "arc_daeun_02_regular" \
 		and str(_pending_restore_context.get("event_id", "")) == "arc_daeun_02_regular" \
 		and str(_pending_restore_context.get("phase", "")) in ["choices", "result"]
-	if cold_w167_result:
+	if _current.get("locker_step") == "station":
+		# The first offer's room tone belongs to the phone at home.
+		BGMPlayer.clear_ambience_immediate()
+	elif cold_w167_result:
 		BGMPlayer.clear_ambience_immediate()
 	elif w167_family_table:
 		# An old ambience layer cannot ring through into the quiet booking.
@@ -7488,6 +7499,13 @@ func _play_current_paragraph_audio(paragraph_index: int) -> void:
 	if event_id == "arc_father_passing" and paragraph_index >= 2:
 		BGMPlayer.clear_ambience_immediate()
 	BGMPlayer.play_scene_paragraph_music(_current, _event_cg_id, paragraph_index)
+	if event_id == LOCKER.OFFER and _current.has("locker_step"):
+		# The same phone cue follows the incoming text, not the old paragraph
+		# number each time the setting changes. The result has its own cues.
+		var incoming := int({"message": 2, "room": 0, "station": 5}.get(_current.locker_step, -1))
+		if paragraph_index != incoming:
+			return
+		paragraph_index = 1
 	AudioManager.play_scene_paragraph_cues(event_id, _event_cg_id, paragraph_index)
 	_pulse_presence_for_paragraph(event_id, paragraph_index)
 
@@ -7884,9 +7902,15 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	var at_w234_boulevard := _is_w234_boulevard_result()
 	var at_moveout_street := _pending_after_result and event_id == GOSHIWON_MOVEOUT \
 		and _pending_result_choice_index == 0 and _story_source_paragraph_index(_para_index) >= 2
-	if _pending_after_result and event_id == W4_TEMPTATION \
+	if _pending_after_result and _current.has("locker_step") and event_id == W4_TEMPTATION and _pending_result_choice_index == 0:
+		var at_station: bool = _current.locker_step == "station"
+		if _story_source_paragraph_index(_para_index) >= (3 if at_station else 2):
+			background_id = LOCKER.DOCK
+		else:
+			background_id = LOCKER.LOCKERS if at_station else "goshiwon_room"
+	elif _pending_after_result and event_id == W4_TEMPTATION \
 			and _pending_result_choice_index == 1 and _result_location_cut_page >= 0:
-		at_w4_locker = _story_source_paragraph_index(_para_index) == 1 \
+		at_w4_locker = (_current.has("locker_step") or _story_source_paragraph_index(_para_index) == 1) \
 			and _para_index < _result_location_cut_page
 		background_id = "subway_station_coin_lockers" if at_w4_locker else "goshiwon_room"
 	elif _pending_after_result and event_id == W234_SUMMIT:
@@ -7948,7 +7972,9 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 		_show_portrait(_resolved_story_surface_portrait_id(), bool(_current.get("bg_focus", false)))
 	_apply_story_surface_palette(false)
 	_configure_living_scene()
-	if not page_locations.is_empty():
+	if event_id == LOCKER.OFFER and _current.has("locker_step") and background_id == LOCKER.DOCK:
+		BGMPlayer.update_event_ambience({"background": background_id}, "", background_id)
+	elif not page_locations.is_empty():
 		# Let BGMPlayer keep a matching room tone through a closer shot.
 		# A flat and a villa share a texture. Use the saved dwelling
 		# to restore the correct sound on arrival.
@@ -9440,6 +9466,8 @@ func _clear_decision_phone() -> void:
 	_choice_box.offset_bottom = -48
 
 func _present_decision_phone(reply := "", answer := "", reading := false) -> void:
+	if _current.get("locker_step") == "station":
+		return
 	var id := str(_current.get("id", ""))
 	var wallet := ""
 	if id in PORTFOLIO_HABITS and not _read_only_replay and GameState.turn in range(37, 41):
@@ -11412,7 +11440,7 @@ func _show_choices():
 		group.modulate = Color(1, 1, 1, 0)
 		group.scale = Vector2(0.986, 0.986)
 		_choice_box.add_child(group)
-		var hold_seconds := 0.0 if _read_only_replay \
+		var hold_seconds := 0.0 if _read_only_replay or ch.has("locker_prompt") \
 			else _hold_choice_seconds(str(_current.get("id", "")), i)
 		var btn = _make_choice_button(_choice_caption(ch, i), i, display_n, hold_seconds)
 		group.add_child(btn)
@@ -12015,6 +12043,23 @@ func _apply_choice_result_visual(choice: Dictionary) -> void:
 	else:
 		BGMPlayer.update_event_ambience(result_event, "", result_background_id)
 
+# A text reply or a walk to the station must not seal a weekly decision,
+# consume a PIN, award money, or create a second scheduled event.
+func _locker_step(next: Dictionary, index: int) -> void:
+	_record_dialogue_choice(_current.choices[index], index)
+	_stop_story_choice_countdown()
+	_cancel_hold_choice_tween()
+	_set_choice_dock_active(false)
+	_set_portrait_choice_focus(false)
+	_showing_choices = false
+	_current_transition_mode = "explicit_move" if next.background != _current.background else ""
+	_current = next
+	EventManager.current_event = _current
+	AudioManager.play("ink_confirm", -6.0)
+	AudioManager.play_haptic(&"commit_choice")
+	_render_current()
+
+
 func _on_choice(idx: int):
 	if _story_popup_open() or is_instance_valid(_activities):
 		return
@@ -12027,6 +12072,20 @@ func _on_choice(idx: int):
 	var choice: Dictionary = choices[idx]
 	if not _choice_visible(choice, idx):
 		return
+	if _current.has("locker_step"):
+		if not _showing_choices:
+			return
+		var next := LOCKER.next_step(_current, idx)
+		if not next.is_empty():
+			if next.locker_step != "signed":
+				_locker_step(next, idx)
+				return
+			# All payment sizes settle the same original bank option.
+			_current = next
+			EventManager.current_event = next
+			idx = 0
+			choices = _current.choices
+			choice = choices[idx]
 	var expression_choice := GameState.is_expression_choice(choice)
 	var current_event_id := str(_current.get("id", ""))
 	var chapter5_choice_transaction := not _read_only_replay \

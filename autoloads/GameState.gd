@@ -2586,6 +2586,16 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 func apply_choice(event, authored_choice) -> bool:
 	if not choice_available(event, authored_choice):
 		return false
+	if event.has("locker_step"):
+		const LOCKER := preload("res://systems/FirstLocker.gd")
+		if authored_choice.get("locker_prompt", false) or event.locker_step == "amount" \
+				or not LOCKER.receipt(event.id).is_empty():
+			return false
+		if event.locker_step == "signed":
+			var paid := int(authored_choice.get("locker_amount", -1))
+			if paid < 0 or paid > mini(LOCKER.LIMIT, maxi(0, floori(money))) \
+					or paid != -int(authored_choice.get("effects", {}).get("money", 1)):
+				return false
 	var choice: Dictionary = authored_choice
 	# Persist the authored option identity beside its localized prose. StoryMode
 	# result pages are observations of an already-applied choice; on reload this
@@ -2838,6 +2848,11 @@ func apply_choice(event, authored_choice) -> bool:
 		"language": LocaleManager.language,
 		"result": format_event_text(str(choice.get("result_text", ""))),
 	}
+	if event.has("locker_step"):
+		event_entry["locker_step"] = event.locker_step
+		event_entry["locker_reply"] = event.locker_reply
+		if event.has("locker_label"):
+			event_entry["locker_label"] = event.locker_label
 	if event.get("december_call", false):
 		event_entry["december_call"] = true
 	if room_offer:

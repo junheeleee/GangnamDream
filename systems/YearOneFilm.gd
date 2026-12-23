@@ -1,6 +1,7 @@
 extends RefCounted
 
 const CASH_CHECK_LOW := "arc_money_check_low"
+const LOCKER := preload("res://systems/FirstLocker.gd")
 const TEMPTATION_CLEAN := "arc_temptation_clean"
 const RACE_WARNING := "race_addiction_warning"
 const SHIFT_OFFER := "arc_rescue_job"
@@ -417,7 +418,7 @@ static func work_opening() -> String:
 	if not GameState.current_job.is_empty():
 		text = line("work_record").format({"job": GameState.get_job_display_name()}) + "\n\n" + text
 	if int(choice_receipt("arc_temptation_01").get("choice_index", -1)) == 0:
-		text += "\n\n" + line("work_early_call")
+		text += "\n\n" + (LOCKER.line("shift_note") if LOCKER.turned_back() else line("work_early_call"))
 	elif int(FLOW.snapshot().get("routine_receipts", {}).get(str(SHIFT_WEEK), {}).get("warehouse_pay", 0)) > 0:
 		text += "\n\n" + line("work_warehouse")
 	return text
@@ -645,8 +646,9 @@ static func _december_record(week: int, id: String) -> int:
 
 static func _december_conversation(event: Dictionary, route: String) -> void:
 	var blocked := route == "refused"
-	var scenes: Array[String] = [line("dec_" + route)]
-	if not blocked:
+	var witness := blocked and LOCKER.turned_back()
+	var scenes: Array[String] = [LOCKER.line("witness") if witness else line("dec_" + route)]
+	if not blocked or witness:
 		scenes.append(line("dec_pen"))
 		# Call at home, statement and pen in the station, then home again.
 		# Indices follow authored paragraphs, independent of display wrapping.
@@ -663,6 +665,9 @@ static func _december_conversation(event: Dictionary, route: String) -> void:
 	choices[0].result_text = line("dec_say_" + route)
 	choices[1].text = line("dec_quiet")
 	choices[1].result_text = line("dec_short")
+	if witness:
+		choices[0].text = line("dec_tell")
+		choices[0].result_text = LOCKER.line("say")
 	if blocked:
 		choices[2].text = line("dec_ask")
 		choices[2].result_text = line("dec_ask_back")
@@ -670,6 +675,46 @@ static func _december_conversation(event: Dictionary, route: String) -> void:
 		choices[0].result_text += "\n\n" + line("dec_last_bus")
 		for index in [0, 1]:
 			choices[index].result_text += "\n\n" + line("dec_%s_%d" % [route, index])
+	if route == "returned":
+		LOCKER.reconcile(event)
+
+
+# No call with Dad on a bereaved route. Its original paper-only callbacks
+# still need to remember the station and the amount on the bank form.
+static func locker_record(source: Dictionary) -> Dictionary:
+	var id: String = source.get("id", "")
+	if id not in [FIRST_CLOSE, "arc_year1_close_father_passed", DECEMBER_CALLBACKS.refused, DECEMBER_CALLBACKS.returned] \
+			or source.get("december_call", false) or not FLOW.is_full_run():
+		return source
+	var stopped := LOCKER.receipt(LOCKER.OFFER)
+	var paid := LOCKER.returned()
+	if not stopped.has("locker_step") and paid == LOCKER.ORIGINAL:
+		return source
+	var event := source.duplicate(true)
+	if id == DECEMBER_CALLBACKS.refused:
+		var choices: Array = event.choices
+		choices[0].result_text = LOCKER.line("refusal_form")
+		choices[1].text = LOCKER.line("decline_call")
+		choices[1].result_text = LOCKER.line("six") if LOCKER.turned_back() else line("dec_page_refused")
+	elif id == DECEMBER_CALLBACKS.returned and paid != LOCKER.ORIGINAL:
+		event.description = LOCKER.line("date") if paid == 0 else LOCKER.cash_text(event.description, paid)
+		if paid == 0:
+			event.choices[0].text = LOCKER.line("closure_note")
+		event.choices[0].result_text = _bank_note(paid)
+	else:
+		var variants: Dictionary = event.get("description_if_known", {})
+		if LOCKER.turned_back():
+			var pages := str(variants.get("kept_clean_hands", "")).split("\n\n")
+			if pages.size() == 3:
+				pages[1] = LOCKER.line("six")
+				variants.kept_clean_hands = "\n\n".join(pages)
+		if paid != LOCKER.ORIGINAL and variants.has("escaped_dirty_money"):
+			variants.escaped_dirty_money = line("dec_desk") + "\n\n" + _bank_note(paid)
+	return event
+
+
+static func _bank_note(amount: int) -> String:
+	return LOCKER.line("date") if amount == 0 else LOCKER.cash_text(line("dec_page_returned"), amount)
 
 
 static func _december_notebook(event: Dictionary, route: String, told: int) -> void:
@@ -679,7 +724,12 @@ static func _december_notebook(event: Dictionary, route: String, told: int) -> v
 	var memory := "dec_heard" if route == "refused" else "dec_hanger"
 	if told != 0:
 		memory = "dec_unsaid" if told == 1 else "dec_laugh"
-	event.description = "\n\n".join([line("dec_desk"), line(entry), line(memory), line("dec_clock")])
+	var record := line(entry)
+	if route == "refused" and LOCKER.turned_back():
+		record = LOCKER.line("six")
+	if route == "returned" and LOCKER.returned() != LOCKER.ORIGINAL:
+		record = _bank_note(LOCKER.returned())
+	event.description = "\n\n".join([line("dec_desk"), record, line(memory), line("dec_clock")])
 	var labels := ["dec_keep", "dec_revise", "dec_shut"]
 	var answers := ["dec_kept", "dec_revised", "dec_closed"]
 	for index in range(3):

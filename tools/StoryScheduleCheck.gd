@@ -43,6 +43,7 @@ func _ready() -> void:
 	_check_store()
 	_check_first_year_choices()
 	_check_first_line()
+	_check_first_locker()
 	_check_december_call()
 	_check_race_return()
 	_check_hanbit_recruitment()
@@ -1212,6 +1213,94 @@ func _check_first_line() -> void:
 	flags[FLOW.STATE_KEY].profile = ""
 	_expect(SCHEDULE.reserved(SLOT, 46, flags), "", "no reservation outside a full run")
 	_expect(SCHEDULE.pick(SLOT, 47, flags), "", "no callback outside a full run")
+
+
+# The same weekly slot now has reversible prompts before the old decision.
+func _check_first_locker() -> void:
+	const L := preload("res://systems/FirstLocker.gd")
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var previous: Array = [GameState.turn, GameState.event_log, GameState.money, GameState.flags]
+	GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL}}
+	var language := LocaleManager.language
+	for balance in [-1, 0, 1, 649999, 650000, 650001, 1499999, 1500000, 1500001, 2000000, 2150000, 2650000, 7500000]:
+		var paid := []
+		for item in L.amounts(balance, 650000):
+			if item.amount in paid or item.amount < 0 or item.amount > clampi(balance, 0, L.LIMIT):
+				errors.append("Impossible locker refund at %d" % balance)
+			paid.append(item.amount)
+		if not clampi(balance, 0, L.LIMIT) in paid or (balance > 650000 and not mini(balance - 650000, L.LIMIT) in paid):
+			errors.append("Missing full or rent-reserved refund at %d" % balance)
+	for locale in LocaleManager.SHIPPING_LANGUAGES:
+		LocaleManager.set_language(locale)
+		GameState.turn = 4
+		GameState.event_log = []
+		var offer: Dictionary = DataRegistry.find_event(L.OFFER)
+		var snapshot := offer.duplicate(true)
+		var question := L.resolve(offer, {}, false)
+		if L.resolve(offer, {"event_id": L.OFFER}, false) != snapshot or L.resolve(offer, {}, true) != snapshot:
+			errors.append("Old January save acquired a new question " + locale)
+		var room := L.next_step(question, 0)
+		var silent := L.next_step(question, 1)
+		var station := L.next_step(silent, 1)
+		if room.description == silent.description or station.background != L.LOCKERS or station.choices[1].effects.money != 2000000:
+			errors.append("The last station decision was moved to the phone " + locale)
+		for scene in [question, room, silent, station]:
+			if scene != L.resolve(offer, scene, false) or offer != snapshot:
+				errors.append("January choice did not restore " + locale)
+		for stop in ["room", "station"]:
+			GameState.event_log = [{"event_id": L.OFFER, "turn": 4, "choice_index": 0, "locker_step": stop}]
+			var call: Dictionary = DataRegistry.find_event(FILM.DECEMBER_CALLBACKS.refused).duplicate(true)
+			FILM._december_conversation(call, "refused")
+			if (FILM.line("dec_pen") in call.description) != (stop == "station"):
+				errors.append("December remembered an unseen witness " + locale)
+			var alone := FILM.locker_record(DataRegistry.find_event("arc_year1_close_father_passed"))
+			if (L.line("six") in alone.description_if_known.kept_clean_hands) != (stop == "station"):
+				errors.append("Wrong shift in the solo notebook " + locale)
+		GameState.turn = 8
+		GameState.event_log = []
+		GameState.money = 2572300
+		var raw: Dictionary = DataRegistry.find_event(L.BANK)
+		var bank := L.resolve(raw, {}, false)
+		var form := L.next_step(bank, 0)
+		if L.next_step(form, form.choices.size() - 1) != bank or L.resolve(raw, form, false) != form:
+			errors.append("Refund preview/back changed the decision " + locale)
+		if L.resolve(raw, {"event_id": L.BANK}, false) != raw or L.resolve(raw, {}, true) != raw:
+			errors.append("Old February save was re-priced " + locale)
+		for cash in [0, 423000, 2572300]:
+			GameState.money = cash
+			form = L.next_step(bank, 0)
+			for i in range(form.choices.size() - 1):
+				var signed_event := L.next_step(form, i)
+				var payment := int(form.choices[i].locker_amount)
+				var choice: Dictionary = signed_event.choices[0]
+				if choice.effects.money != -payment or choice.flags != raw.choices[0].flags \
+						or choice.deferred_follow_up != L.TRACE or choice.deferred_delay != 16:
+					errors.append("Refund changed the June link " + locale)
+				GameState.event_log = [{"event_id": L.BANK, "turn": 8, "choice_index": 0,
+					"locker_step": "signed", "locker_label": signed_event.locker_label, "choice_cash": -payment}]
+				GameState.money = cash - payment
+				if L.returned() != payment or L.resolve(raw, {}, true).choices[0] != choice:
+					errors.append("February refund depended on today's balance " + locale)
+				var call: Dictionary = DataRegistry.find_event(FILM.DECEMBER_CALLBACKS.returned).duplicate(true)
+				FILM._december_conversation(call, "returned")
+				var book := {}
+				book.choices = [{}, {}, {}]
+				FILM._december_notebook(book, "returned", 0)
+				var june := L.resolve(DataRegistry.find_event(L.TRACE), {}, false)
+				if payment > 0 and payment != L.ORIGINAL:
+					var alone := FILM.locker_record(DataRegistry.find_event("arc_year1_close_father_passed"))
+					for passage in [june.choices[0].result_text, call.description, book.description, alone.description_if_known.escaped_dirty_money]:
+						if L.won(payment) not in passage:
+							errors.append("Wrong remembered payment " + locale + " " + str(payment))
+				if payment == 0 and (L.line("date") not in book.description or L.line("no_cash") not in call.choices[0].result_text):
+					errors.append("Empty balance was called a refund " + locale)
+				GameState.event_log = []
+				GameState.money = cash
+	GameState.turn = previous[0]
+	GameState.event_log = previous[1]
+	GameState.money = previous[2]
+	GameState.flags = previous[3]
+	LocaleManager.set_language(language)
 
 
 # Old saves at the same choice index contain a different conversation.
