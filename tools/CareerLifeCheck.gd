@@ -436,6 +436,14 @@ func _calendars() -> void:
 					check(week not in [98, 113, 126, 139, 142, 157, 174, 187, 188, 191, 192, 204, 222, 227, 234], "conflict " + key)
 					check(day.choices[0] != day.choices[1] and not day.text.contains("%d"), "copy " + key)
 					check(not day.story.is_empty() and not day.story.contains(YEARS.words("body") % [GameState.health, GameState.mental]), "inline stats " + key)
+					if key.ends_with("_close"):
+						var last_page: String = day.story.split("\n\n", false)[-1]
+						if y == 1:
+							check(last_page.contains(YEARS.extra("mentor_call")), "missing night call " + key)
+						if y == 2 and YEARS.THREADS.has(id) and not handoff:
+							var topic: String = YEARS.THREADS[id][first_answer]
+							var prompt: String = YEARS.CONSEQUENCES.text(topic).split("\n\n", false)[-1]
+							check(last_page.contains(prompt), "choice separated from " + topic)
 					if not (y == 2 and key.ends_with("_close")):
 						check(day.terms.size() == 2, "missing choice costs " + key)
 					slots.append(week)
