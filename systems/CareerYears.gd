@@ -275,7 +275,9 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 				body += words("balance") % [amount, LocaleManager.format_whole_won(int(task.pay) / 2)] + "\n" + extra("cover")
 			1:
 				prose = "mentor"
-				story = body + extra("fee") % amount
+				# Keep the night duty decision on screen with both cards.
+				story = (body.strip_edges() + " " + extra("mentor_call")).strip_edges()
+				story += "\n" + extra("fee") % amount
 				cards = [{"when": CLOCK.card("mentor"), "hp": -1, "mind": -2, "note": CLOCK.card("reward"), "won": PREMIUM},
 					{"when": CLOCK.card("no_call"), "note": CLOCK.card("train")}]
 				body += extra("mentor") % amount
@@ -286,7 +288,8 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 					body += extra(prose) + "\n"
 				else:
 					if body != "": body += "\n"
-					body += CONSEQUENCES.text(follow) + "\n\n"
+					# A blank line would leave only the fee above the choices.
+					body += CONSEQUENCES.text(follow) + "\n"
 				if task.pick == 0: body += extra("fee") % amount
 				elif plan.relay: body += CLOCK.text("relay_pay") % LocaleManager.format_whole_won(task.get("pay", 0))
 				else: body += CLOCK.text("paid_back") if task.get("pay", 0) > 0 else extra("no_fee")

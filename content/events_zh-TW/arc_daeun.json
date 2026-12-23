@@ -4,7 +4,7 @@
     "title": "便利商店外的四十分鐘",
     "description": "星期天下午四點，{name}推門走進便利商店，多恩正好交完班。裡頭的收銀台已換上另一位店員。她披著褪了色的深藍針織外套，把貼有折扣貼紙的豆腐和雞蛋放進購物袋。這時的多恩不再是店員，{name}也還不是選好商品的客人。\n\n「不隔著櫃檯見面，感覺有點奇妙呢。」\n\n多恩在自動門外的紅椅子旁查看公車到站時間。{name}的手機還留著這個月的房租通知。便利商店招牌後方，沿河步道一路延伸。再不開口，她就要提著購物袋去站牌了。",
     "description_memory_if_known": {
-      "relationship_memory:daeun:daeun_tuesday_checkin_kept": "上個星期二凌晨，{name}真的在自己說的時間來到便利商店。所以今天多恩沒把他的問話當成隨口說說，而是從公車動態畫面抬起了眼。"
+      "relationship_memory:daeun:daeun_tuesday_checkin_kept": "上週二凌晨，{name}在自己說好的時間來了便利商店。多恩還記得這件事。"
     },
     "choices": [
       {

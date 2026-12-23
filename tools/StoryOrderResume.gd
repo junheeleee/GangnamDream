@@ -3,6 +3,7 @@ extends "res://tools/RomanceChoiceReplay.gd"
 ## including cases where the next destination is a menu or a result paragraph.
 
 var _restored_week := -1
+var _cash_before := 0
 
 
 func _drive_story(story: Node) -> void:
@@ -15,7 +16,9 @@ func _drive_story(story: Node) -> void:
 
 
 func _drive_story_choices(story: Node, current: Dictionary) -> void:
-	_restored_week = GameState.turn
+	if _restored_week == -1:
+		_restored_week = GameState.turn
+		_cash_before = int(GameState.money)
 	await super(story, current)
 
 
@@ -29,8 +32,17 @@ func _done(status: String) -> void:
 		return
 	finished = true
 	var ok := status == "continued" and root_picked >= 0 and decisions.size() == 1
-	print("STORY_ORDER_RESUME ", JSON.stringify({
+	var receipt := {
 		"week": _restored_week, "id": fork_id, "choices": root_offer,
 		"picked": root_picked, "status": status
-	}))
+	}
+	if OS.has_environment("STORY_ORDER_JIYEON"):
+		receipt["cash_change"] = int(GameState.money) - _cash_before
+		receipt["language"] = LocaleManager.language
+		var active: Array[String] = []
+		for key in OS.get_environment("STORY_ORDER_JIYEON").split(",", false):
+			if GameState.flags.get(key, false):
+				active.append(key)
+		receipt["active"] = active
+	print("STORY_ORDER_RESUME ", JSON.stringify(receipt))
 	_graceful_shutdown(0 if ok else 1)

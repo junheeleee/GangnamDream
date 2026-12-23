@@ -49,18 +49,18 @@
     "zh-TW": "他又按了一次，下注欄填不進數字。他把手機擱在膝上，空帳戶還亮著。"
   },
   "counter": {
-    "ko": "자기 명의 반대안 접수 · 원금 {principal} / 손실 상한 {cap}",
-    "en": "File counteroffer in my name · principal {principal} / loss cap {cap}",
-    "ja": "自分名義で対案を提出 · 元金{principal}／損失上限{cap}",
-    "zh-CN": "以本人名义提交反提案 · 本金{principal}／亏损上限{cap}",
-    "zh-TW": "以本人名義提交反提案 · 本金{principal}／虧損上限{cap}"
+    "ko": "내 이름으로만 신청한다 · 원금 {principal} / 손실은 {cap}까지만",
+    "en": "Apply in my name only · principal {principal} / losses up to {cap}",
+    "ja": "自分の名前だけで申し込む · 元金{principal}／損失は{cap}まで",
+    "zh-CN": "只用我的名字申请 · 本金{principal}／亏损最多{cap}",
+    "zh-TW": "只用我的名字申請 · 本金{principal}／虧損最多{cap}"
   },
   "counter_gap": {
-    "ko": "내 명의로 반대안 제출 · 원금 상한 {principal} / 손실 상한 {cap}",
-    "en": "File in my name · principal cap {principal} / loss cap {cap}",
-    "ja": "自分名義で対案を提出 · 元金上限{principal}／損失上限{cap}",
-    "zh-CN": "以本人名义提交反提案 · 本金上限{principal}／亏损上限{cap}",
-    "zh-TW": "以本人名義提交反提案 · 本金上限{principal}／虧損上限{cap}"
+    "ko": "내 이름으로만 신청한다 · 원금 {principal}까지 / 손실은 {cap}까지만",
+    "en": "Apply in my name only · principal up to {principal} / losses up to {cap}",
+    "ja": "自分の名前だけで申し込む · 元金{principal}まで／損失は{cap}まで",
+    "zh-CN": "只用我的名字申请 · 本金最多{principal}／亏损最多{cap}",
+    "zh-TW": "只用我的名字申請 · 本金最多{principal}／虧損最多{cap}"
   },
   "filed_gap": {
     "ko": "화면에 접수증이 떴다. ‘제안자 {applicant}. 단독 명의. 원금 상한 {principal}. 손실 상한 {cap}.’ 맨 아래에 접수 번호가 찍혔다.\n\n접수증을 자기 메모 옆에 뒀다. 거래 책임자가 보낸 요약에는 여전히 빈칸이 있었다. 원금과 만기, 담보, 돈을 빌려주는 곳까지 원문으로 확인할 때까지 서명란은 비워 두기로 했다.",
@@ -77,31 +77,31 @@
     "zh-TW": "回執上只有敏俊的名字，本金{principal}，虧損上限{cap}。負責人只填了受理編號，審批欄空著。"
   },
   "direct": {
-    "ko": "자기 명의 {solo} · 중개소에 담보부터 확인한다",
-    "en": "Sole name, {solo} · check collateral with the listing office",
-    "ja": "単独名義{solo} · 仲介店に担保を確認",
-    "zh-CN": "本人名义{solo} · 向中介核对抵押物",
-    "zh-TW": "本人名義{solo} · 向仲介核對抵押物"
+    "ko": "내 이름으로 {solo} · 중개소에 담보부터 물어본다",
+    "en": "My name only, {solo} · ask the listing office about the collateral",
+    "ja": "自分の名前で{solo} · 仲介店に担保のことを聞く",
+    "zh-CN": "用我的名字{solo} · 先向中介问清抵押物",
+    "zh-TW": "用我的名字{solo} · 先向仲介問清抵押物"
   },
   "direct_result": {
-    "ko": "민준은 ‘아직 볼 수 있을까요?’라고 보냈던 번호로 담보 목록을 확인하는 법을 물었다. “지분 목록을 따로 받으세요. 보증금하고 한 줄에 쓰면 구분이 안 돼요.”\n\n그 말을 듣고 자기 명의 {solo} 검토안에 조건을 적었다. ‘지분 목록 별첨 전에는 서명 보류.’ 책임자가 빈 별지를 끼워 돌려줬다.",
-    "en": "He called the number he’d once texted about a shop. “Ask for a separate schedule of shares. On the same line as a deposit, you can’t tell them apart.”\n\nOn the {solo} draft in his own name he wrote, “Signature pending a separate schedule of shares.” The officer clipped a blank annex to his copy.",
-    "ja": "以前物件を問い合わせた番号に電話した。「持分は保証金と分けた別紙でもらって」。単独名義{solo}の案に「持分一覧の添付まで署名保留」と書いた。担当者は白紙の別紙を挟んだ。",
-    "zh-CN": "他拨通当初询问店面的号码。“股份清单要单列，别和押金写在一起。”他在本人名义的{solo}方案上写下“附股份清单后再签”。负责人夹进一张空白附页。",
-    "zh-TW": "他撥通當初詢問店面的號碼。「股份清單要單列，別和押金寫在一起。」他在本人名義的{solo}方案上寫下「附股份清單後再簽」。負責人夾進一張空白附頁。"
+    "ko": "민준은 전에 ‘아직 볼 수 있을까요?’라고 문자를 보냈던 중개소에 전화해 담보를 어떻게 확인하는지 물었다. “지분 목록은 따로 받으세요. 보증금이랑 한 줄에 써 놓으면 뭐가 뭔지 몰라요.”\n\n그 말을 듣고 {solo}짜리 서류에 조건을 하나 적었다. ‘지분 목록을 받은 뒤에 서명함.’ 책임자가 빈 종이 한 장을 끼워 돌려줬다.",
+    "en": "He called the listing office he’d once texted, “Is it still available?” and asked how to check the collateral. “Get the list of shares separately. Put it on one line with the deposit and you can’t tell what’s what.”\n\nHe wrote one condition on the {solo} papers. “Will sign after receiving the list of shares.” The officer clipped in a blank sheet and handed them back.",
+    "ja": "以前「まだ見られますか」とメッセージを送った仲介店に電話し、担保をどう確かめるのか聞いた。「持分の一覧は別にもらってください。保証金と同じ行に書いてあると、何が何だか分かりませんから」\n\nそれを聞いて、{solo}の書類に条件を一つ書いた。「持分の一覧を受け取ってから署名する」。担当者は白い紙を一枚挟んで返した。",
+    "zh-CN": "他给以前发过“还能看房吗？”的那家中介打了电话，问抵押物该怎么核对。“股份清单要单独拿。跟押金写在一行，根本分不清哪个是哪个。”\n\n听了这话，他在{solo}的文件上加了一个条件：“收到股份清单后再签字。”负责人夹进一张白纸，还给了他。",
+    "zh-TW": "他打電話給以前傳過「還能看房嗎？」的那家仲介，問抵押物該怎麼核對。「股份清單要單獨拿。跟押金寫在同一行，根本分不清哪個是哪個。」\n\n聽了這話，他在{solo}的文件上加了一個條件：「收到股份清單後再簽名。」負責人夾進一張白紙，還給了他。"
   },
   "network": {
-    "ko": "자기 명의 {solo} · 소개인을 밝히고 중개 수수료를 뺀다",
-    "en": "Sole name, {solo} · name my contact for a fee waiver",
-    "ja": "単独名義{solo} · 紹介者を明かし仲介料を外す",
-    "zh-CN": "本人名义{solo} · 报介绍人，免中介费",
-    "zh-TW": "本人名義{solo} · 報介紹人，免仲介費"
+    "ko": "내 이름으로 {solo} · 누구 소개인지 밝히고 중개 수수료를 뺀다",
+    "en": "My name only, {solo} · say who referred me and drop the brokerage fee",
+    "ja": "自分の名前で{solo} · 誰の紹介か明かして仲介料を外す",
+    "zh-CN": "用我的名字{solo} · 说明是谁介绍的，免掉中介费",
+    "zh-TW": "用我的名字{solo} · 說明是誰介紹的，免掉仲介費"
   },
   "network_result": {
-    "ko": "민준은 두 거래를 맡았던 쪽에 전화를 걸었다. 책임자가 소개인을 묻자 이번에는 임상철의 이름을 소리 내어 말했다.\n\n자기 명의 {solo} 견적서가 돌아왔다. 중개 수수료 줄에는 두 줄이 그어졌고, 소개인 칸에는 방금 말한 이름이 남았다.",
-    "en": "He called the contact behind his two deals. When the officer asked who had introduced him, this time he said Sangchul’s name aloud.\n\nThe {solo} quote came back in his name alone. Two strokes crossed out the brokerage fee. The referral box held the name he had just given.",
-    "ja": "二度取引した相手に電話し、紹介者としてサンチョルの名を告げた。単独名義{solo}の見積書が戻った。仲介料には二重線、紹介者欄には今告げた名前が残った。",
-    "zh-CN": "他拨通做过两次交易的联系人，当面报了尚哲的名字。本人名义的{solo}报价单上，中介费被划掉了。介绍人栏里留下了刚说出口的名字。",
-    "zh-TW": "他撥通做過兩次交易的聯絡人，當面報了尚哲的名字。本人名義的{solo}報價單上，仲介費被劃掉了。介紹人欄裡留下了剛說出口的名字。"
+    "ko": "민준은 전에 두 번 거래했던 곳에 전화를 걸었다. 누구 소개냐고 묻자 이번에는 임상철이라고 분명히 말했다.\n\n{solo}짜리 견적서가 왔다. 중개 수수료에는 줄이 그어져 있었고, 소개인 칸에는 임상철의 이름이 적혀 있었다.",
+    "en": "He called the place he had dealt with twice before. When they asked who had referred him, this time he said it clearly. Im Sangchul.\n\nA quote for {solo} arrived. The brokerage fee had been crossed out, and the referral box said Im Sangchul.",
+    "ja": "以前二度取引した所に電話をかけた。誰の紹介かと聞かれ、今度ははっきりイム・サンチョルだと答えた。\n\n{solo}の見積書が届いた。仲介料には線が引かれ、紹介者の欄にはイム・サンチョルの名前が書かれていた。",
+    "zh-CN": "他给以前做过两次交易的地方打了电话。对方问是谁介绍的，这次他清楚地说是林相哲。\n\n{solo}的报价单来了。中介费被划掉了，介绍人一栏写着林相哲的名字。",
+    "zh-TW": "他打電話給以前做過兩次交易的地方。對方問是誰介紹的，這次他清楚地說是林相哲。\n\n{solo}的報價單來了。仲介費被劃掉了，介紹人一欄寫著林相哲的名字。"
   }
 }

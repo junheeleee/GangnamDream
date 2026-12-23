@@ -52,8 +52,8 @@
     "title": "Reaching Out First",
     "description": "Around 11 p.m. In the goshiwon's shared KakaoTalk chat, {name} finds the name of the man next door again. Kang Hyunsu. They have not messaged privately once since meeting.\n\n{name}: \"Want to study together in the kitchen for an hour tomorrow night? I'll work on my resume.\"\n\n{name} presses Send. The read receipt appears, and three minutes later a reply arrives.\n\nHyunsu: \"Sounds good, hyung. I'll bring coffee.\"",
     "description_memory_if_known": {
-      "relationship_memory:hyunsu:hyunsu_honest_uncertainty": "On the night they met, {name} answered, “I don't know yet.” This time, instead of another answer, he sets aside an hour they can share.",
-      "relationship_memory:hyunsu:hyunsu_declared_dream": "{name} said he would make it to Gangnam within five years. Instead of keeping that claim to himself, he messages Hyunsu first and asks to study together."
+      "relationship_memory:hyunsu:hyunsu_honest_uncertainty": "The day they first said hello, {name} had told Hyunsu he didn't know yet what he wanted to do. He still didn't, but this seemed better than sitting alone in his room.",
+      "relationship_memory:hyunsu:hyunsu_declared_dream": "The day they first said hello, {name} had told Hyunsu he would make it to Gangnam within five years. Hyunsu hadn't laughed. He had asked which station. {name} kept thinking about that."
     },
     "choices": [
       {
@@ -82,8 +82,8 @@
     "title": "The Same Time",
     "description": "Some time after their first study session, {name} passes through the shared kitchen on the same evening of the week. Hyunsu looks up from the table. Two paper cups sit beside his worn workbook.\n\n\"Hyung, want to study for an hour again tonight?\"\n\nHe does not ask about an exam date or his chances of passing. He only asks whether they can share another hour like the first one.\n\n{name} looks between the resume that needs another revision and the problem Hyunsu marked. Last time {name} reached out first; this time Hyunsu is the one who asks to do it again.",
     "description_memory_if_known": {
-      "relationship_memory:hyunsu:hyunsu_resume_shared": "Last time, they opened {name}'s resume first. Hyunsu still remembered the final line he had said did not sound like an excuse.",
-      "relationship_memory:hyunsu:hyunsu_problem_set_shared": "Last time, they opened the page Hyunsu had folded first. {name} remembered the one-hour timer they had set and the bent corner of that page."
+      "relationship_memory:hyunsu:hyunsu_resume_shared": "Last time, they had looked at {name}'s résumé first. Hyunsu had said he liked the last sentence because it didn't sound like an excuse.",
+      "relationship_memory:hyunsu:hyunsu_problem_set_shared": "Last time, they had opened Hyunsu's workbook first. They had set a phone timer for one hour and each done their own work."
     },
     "choices": [
       {
@@ -270,9 +270,9 @@
     "title": "The Pharmacy Bag",
     "description": "On Monday morning, June 1, a message arrives from Mr. Choi, Dad's neighbor in Changwon.\n\n“Minjun, I've seen your father come home with a pharmacy bag a few times lately. It looks like he's been going to a hospital, but I couldn't ask what was wrong. Give him a call.”\n\n{name} calls Dad immediately. The phone rings for a long time, but he does not answer. Eleven minutes later, a short text arrives from Dad.\n\n“I'm fine. Don't worry about it.”",
     "description_memory_if_known": {
-      "relationship_memory:father:father_gangnam_words_held_back": "On that call, he had stopped short of saying anything about Gangnam. Today, the unsaid words remain between a short text and the long stretch of ringing.",
-      "relationship_memory:father:father_quiet_call_ended": "On that call, he had let Dad's “Yeah” be the last word and ended the call himself. Today, he keeps the phone to his ear until the ringing stops.",
-      "relationship_memory:father:father_asked_more": "On that call, one more question had brought a brief laugh from the other end. Today, the same number gives him only a long stretch of ringing."
+      "relationship_memory:father:father_gangnam_words_held_back": "On their last call, {name} had almost told his father he would be the first to hear when he made it to Gangnam, but he had held it back. Today his father didn't pick up, so he couldn't say anything at all.",
+      "relationship_memory:father:father_quiet_call_ended": "On their last call, {name} had hung up first without saying much. He wished he had asked a little more.",
+      "relationship_memory:father:father_asked_more": "On their last call, {name} had asked how he was doing, and his father had said he was all right. He wished he had asked more closely."
     },
     "choices": [
       {
@@ -428,11 +428,11 @@
     "title": "The Fourth Night of Barcodes",
     "description": "The wall clock is already past handoff time. In front of the last shelf, {name} lowers the scanner and flexes his stiff wrist once.\n\nThe cart he pushed along the same aisle for four nights rests at an angle by his feet.",
     "description_memory_if_known": {
-      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "A second count still finds eleven items on the shelf. The receiving and returns logs also show that an item moved to the returns holding area the previous night remains in the system count. He found the cause, but his wrist aches and the handoff note lies blank beneath the fluorescent light.",
-      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "A second count still finds eleven items on the shelf. The handoff note records the system's twelve, the shelf's eleven, and the check time. Even after setting the handoff sheet down, the blank line for the cause remains in {name}'s mind.",
-      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "The receiving and returns logs show that one item moved to the returns holding area the previous night. The handoff note records that entry and the difference between the system's twelve and the shelf's eleven. Because he never recounts the shelf, {name} cannot shake the thought that eleven itself might be wrong.",
-      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "A second count still finds eleven items on the shelf. The records show that one item moved to the returns holding area the previous night remains in the system count. The handoff note includes the difference, check time, and cause. By the time all three tasks are done, handoff time is long past. Only then does {name} feel his wrist and lower back stiffen at once.",
-      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "A second count still finds eleven items on the shelf. {name} marks the check time and shelf number beside the discrepancy."
+      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "Counted twice, the shelf still held eleven. The receiving and returns logs showed that one had been moved to the returns bin the day before and never taken off the system. He had found the reason, but his wrist was numb and he still hadn't written the handoff sheet.",
+      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "Counted twice, the shelf still held eleven. On the handoff sheet he wrote 12 in the system, 11 on the shelf, and the time he had checked. He never found out why one was missing.",
+      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "The receiving and returns logs showed that one had been moved to the returns bin the day before. He wrote that on the handoff sheet, along with 12 in the system and 11 on the shelf. But he hadn't counted the shelf again, so he wasn't sure 11 was right.",
+      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "Counted again, the shelf still held eleven. He also found the record of one being moved to the returns bin the day before without being taken off the system. By the time he had written the difference, the time, and the reason on the handoff sheet, his shift had long been over. Only then did he notice how stiff his wrist and back were.",
+      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "Counted twice, the shelf still held eleven. {name} marked that the numbers didn't match and wrote the time and the shelf number beside it."
     },
     "choices": [
       {
@@ -446,11 +446,11 @@
     "title": "The Row That Doesn't Balance",
     "description": "From a seat at the back of the youth-center classroom, {name} watches the instructor project a sheet of receiving, shipping, and returns and ask the class to find the row that does not balance.\n\n{name} copies the inventory-turnover formula into his notebook three times. The first two use the wrong denominator. Only the third matches the sample sheet.",
     "description_memory_if_known": {
-      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "As {name} starts to write beside the mismatched row, he remembers the handoff note he left blank last month even after finding the cause.",
-      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "When he looks back up at the mismatched row, {name} remembers the night he confirmed eleven items and wrote down the difference but never found the entry that caused it. He works through the rows before and after the mismatch one by one.",
-      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "His hand pauses over the figures. He remembers the eleven items on the shelf he never went back to recount last month.",
-      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "As the instructor works through each check, {name} remembers the night he stayed with all three tasks past handoff time.",
-      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "As {name} follows the mismatched row, he remembers the check time and shelf number he wrote beside the discrepancy last month."
+      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "When he counted stock last month, {name} had found out why the numbers didn't match but never got the handoff sheet written. This time he decided to write things down as soon as he found them.",
+      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "When he counted stock last month, {name} never found out why one was missing. This time he checked the lines before and after the wrong one, one by one.",
+      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "When he counted stock last month, it had bothered {name} that he hadn't counted the shelf again. This time he checked every number twice.",
+      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "When he counted stock last month, {name} had stayed long past the end of his shift to get everything done. When the instructor explained where to check first, he wished he had known that then.",
+      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "When he counted stock last month, {name} had written the time and the shelf number where the numbers didn't match. This time, too, he marked the wrong line first."
     },
     "choices": [
       {
@@ -486,9 +486,9 @@
     "title": "The First Bill",
     "description": "At 5:52 p.m. on Friday, June 26, {name} sits down at the desk in his room with the banking app open beside his notebook.\n\n{cash_position}. This month's housing cost of {expense}, along with any loan interest, has not left the account yet; any pay still due has not arrived either.\n\n{v2_first_bill_body}\n\n{v2_first_bill_trace}\n\n{v2_first_bill_evidence}\n\nEach line holds a record he can check now and the time it will take today. Whichever line he reads first, the times on the others keep moving. None is circled yet. {name} decides what to look at first.",
     "description_memory_if_known": {
-      "relationship_memory:father:father_neighbor_detail_checked": "The notebook still holds the two dates confirmed with Mr. Choi and the words “pharmacy bag.”",
-      "relationship_memory:father:father_called_again_that_evening": "The notebook holds the morning text and, on the next line, the time he called again that evening.",
-      "relationship_memory:father:father_health_warning_postponed": "The space left for a call to Dad on the June 1 calendar is still blank."
+      "relationship_memory:father:father_neighbor_detail_checked": "In the notebook were the two dates he had heard from Mr. Choi and the words 'pharmacy bag.'",
+      "relationship_memory:father:father_called_again_that_evening": "On the evening of June 1, {name} had called his father again, but he hadn't picked up. The notebook had that morning's text and the time of the evening call.",
+      "relationship_memory:father:father_health_warning_postponed": "On June 1, {name} had read Mr. Choi's message but hadn't set a day to call his father again. That space on the calendar was still empty."
     },
     "choices": [
       {
@@ -549,8 +549,8 @@
     "title": "The Next Blank",
     "description": "After finishing the task he chose, {name} returned to the notebook.\n\n{v2_first_bill_return}\n\nThe lines he hadn't circled were still there.\n\n{v2_first_bill_done}\n\n{v2_first_bill_not_done}\n\n{v2_first_bill_deadline_missed}\n\n{name} looked over what he'd finished and what he'd left undone.",
     "description_memory_if_known": {
-      "m3_ledger_reasons_named": "The March ledger had reasons beside its entries. The line he circled tonight could not be reduced to one figure either.",
-      "m3_ledger_totals_only": "In March, he had stopped at the total. Tonight, what he finished and what he put off could not be folded into one number."
+      "m3_ledger_reasons_named": "In March, {name} had also written the reason beside each amount. Today, too, he wrote down why he had done that one thing first.",
+      "m3_ledger_totals_only": "In March, {name} had checked the total and left it at that. Today's work wasn't something he could add up, so he wrote what he had done and what he hadn't separately."
     },
     "choices": [
       {

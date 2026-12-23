@@ -52,8 +52,8 @@
     "title": "先发出去的消息",
     "description": "晚上11点左右。{name}在考试院的 KakaoTalk 公共群里，再次找到了隔壁那个人的名字。姜贤秀。第一次碰面之后，还从没单独发过消息。\n\n{name}：“明天晚上，要不要在厨房一起学一个小时？我看看简历。”\n\n按下发送按钮的人，是{name}。已读标记亮起，3分钟后，回复来了。\n\n贤秀：“好啊，哥。我带咖啡。”",
     "description_memory_if_known": {
-      "relationship_memory:hyunsu:hyunsu_honest_uncertainty": "初次见面的那晚，{name}说过“还不知道”。这次，没有给出答案，而是先留出了可以一起坐下的一个小时。",
-      "relationship_memory:hyunsu:hyunsu_declared_dream": "{name}说过，要在五年内去江南。没有把这句话独自揣在心里，而是先联系了对方，约他一起学习。"
+      "relationship_memory:hyunsu:hyunsu_honest_uncertainty": "第一次打招呼那天，{name}对贤秀说，还不知道自己想做什么。现在也还是不知道，但总比一个人待在屋里强。",
+      "relationship_memory:hyunsu:hyunsu_declared_dream": "第一次打招呼那天，{name}对贤秀说，五年之内要去江南。贤秀没有笑，而是问哪一站。{name}老是想起这句话。"
     },
     "choices": [
       {
@@ -82,8 +82,8 @@
     "title": "同一个时间",
     "description": "第一次约好一起学习后，过了一阵。到了和上次同一个星期几的晚上，{name}经过公共厨房时，贤秀从桌前抬起头。桌上放着两个纸杯和那本翻旧了的习题集。\n\n“哥，今天也一起学一个小时吗？”\n\n贤秀没问考试日期，也没问能不能考上。只问能不能像上次一样，一起待上一个小时。\n\n{name}交替看了看待改的简历和贤秀标出的题目。上次是{name}先联系的，这次是贤秀先提议再一起学。",
     "description_memory_if_known": {
-      "relationship_memory:hyunsu:hyunsu_resume_shared": "上次，先摊开的是{name}的简历。贤秀还记得最后那句话，那句他曾说听着不像找借口的话。",
-      "relationship_memory:hyunsu:hyunsu_problem_set_shared": "上次，先翻开的是贤秀折过角的那一页。{name}还记得两人设好的一个小时计时器，以及那页纸的边角。"
+      "relationship_memory:hyunsu:hyunsu_resume_shared": "上次先看了{name}的简历。贤秀说，最后一句听起来不像借口，挺好的。",
+      "relationship_memory:hyunsu:hyunsu_problem_set_shared": "上次先翻开了贤秀的习题集。手机计时器定了一个小时，然后各做各的事。"
     },
     "choices": [
       {
@@ -270,9 +270,9 @@
     "title": "药房的袋子",
     "description": "6月1日星期一早上。住在昌原老家隔壁的崔先生发来了消息。\n\n“敏俊啊，你爸这几天拿着药房的袋子回来，好像在医院看病。哪儿不舒服，我也没问出口。你联系他看看。”\n\n{name}马上给父亲打了电话。铃声响了很久，却没人接。11分钟后，父亲发来一条简短的短信。\n\n“没事，别操心。”",
     "description_memory_if_known": {
-      "relationship_memory:father:father_gangnam_words_held_back": "那次通话里，关于江南的话，终究没能说出口。今天，那句话又留在简短的短信和久久不停的铃声之间。",
-      "relationship_memory:father:father_quiet_call_ended": "那次，“嗯”之后的沉默，是自己先结束的。今天，却直到铃声断了，都没能放下手机。",
-      "relationship_memory:father:father_asked_more": "那次，多问了一句，听筒那边便传来一声轻笑。今天，同一个号码传回的，只有漫长的铃声。"
+      "relationship_memory:father:father_gangnam_words_held_back": "上次通话时，{name}本想说到了江南第一个联系他，话到嘴边又忍住了。今天父亲没接电话，他什么都没能说。",
+      "relationship_memory:father:father_quiet_call_ended": "上次通话时，{name}没说几句就先挂了。早知道就多问几句了。",
+      "relationship_memory:father:father_asked_more": "上次通话时，{name}问最近怎么样，父亲说就那样。那时候要是问得再细一点就好了。"
     },
     "choices": [
       {
@@ -398,11 +398,11 @@
     "title": "第四天的条码",
     "description": "墙上的钟早已过了交班时间。{name}在最后一排货架前放下扫描器，伸了伸僵硬的手腕。\n\n四天来在同一条通道里来回穿梭的推车，斜斜地停在脚边。",
     "description_memory_if_known": {
-      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "货架上的货物数了两遍，还是十一件。入库单和退货记录显示，昨天有一件移到了退货暂存箱，系统里却还留着。找到了原因，手腕却已发麻，交接表在日光灯下仍是一片空白。",
-      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "货架上的货物数了两遍，还是十一件。交接表上写下了系统12件、货架11件，以及核实时间。放下交接表，空着的原因栏仍留在{name}眼前。",
-      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "入库单和退货记录上，留着昨天有一件移入退货暂存箱的记载。交接表上写下了这条记录，以及系统12件与货架11件的差异。没有重新清点货架，十一件这个数字究竟对不对，始终让人放心不下。",
-      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "重新清点，货架上还是十一件。也找到了昨天移入退货暂存箱的一件仍留在系统里的记录。交接表上，差异、核实时间和原因全都写齐了。三件事做完时，早已过了交班时间。直到这时，{name}才觉得手腕和腰同时僵住了。",
-      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "货架上的货物数了两遍，还是十一件。{name}在差异标记旁写下了核实时间和货架编号。"
+      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "货架数了两遍，还是十一件。翻了入库单和退货记录才知道，前一天有一件挪进了退货箱，系统里却没减掉。原因找到了，可手腕发麻，交接表还没写。",
+      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "货架数了两遍，还是十一件。交接表上写了系统12件、货架11件，还有核对的时间。为什么少一件，到最后也没弄明白。",
+      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "看了入库单和退货记录，是前一天有一件挪进了退货箱。他把这件事和系统12件、货架11件都写进了交接表。可货架没有重新数过，11件对不对，他心里没底。",
+      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "货架重新数了一遍，还是十一件。前一天有一件挪进退货箱、系统却没减掉的记录也找到了。等他把差额、核对时间和原因都写进交接表，早就过了交班时间。这时他才觉得手腕和腰又酸又僵。",
+      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "货架数了两遍，还是十一件。{name}标出数目对不上，在旁边写了核对的时间和货架编号。"
     },
     "choices": [
       {
@@ -416,11 +416,11 @@
     "title": "对不上的那一行",
     "description": "青年中心教室后排的座位。讲师在屏幕上放出列着入库、出库、退货的表格，让大家找出数字对不上的那一行。\n\n{name}在记事本上把库存周转率公式重写了三遍。前两遍都把分母写错了，直到第三遍，才对上示例表格的数字。",
     "description_memory_if_known": {
-      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "正要在屏幕上对不上的那一行旁写下答案，忽然想起上个月的交接表——找到了原因，却仍空着没填。",
-      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "从记事本上抬起头，再看屏幕上对不上的那一行，便想起上个月的那个晚上：重新确认了货架上的十一件，记下了差异，却没找到说明原因的记录。{name}沿着那一行的前后，一项项重新核对。",
-      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "沿着表格数字移动的手，停了一下。想起上个月没能重新清点的、货架上的十一件。",
-      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "讲师一一指出要核对的地方，让人想起上个月那个为了把三件事都做完、拖过交班时间的夜晚。",
-      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "{name}沿着屏幕上对不上的那一行看下去，想起上个月在差异标记旁写下的核实时间和货架编号。"
+      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "上个月盘点时，{name}找到了数目对不上的原因，却没来得及写交接表。这次，他决定找到一处就写一处。",
+      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "上个月盘点时，{name}到最后也没找到为什么少一件。这次，他把对不上的那一行前后逐行查了一遍。",
+      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "上个月盘点时，{name}没有重新数货架，一直放心不下。这次，每个数字他都核对了两遍。",
+      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "上个月盘点时，{name}为了把事情都做完，过了交班时间很久才走。讲师讲到该先查哪里，他心想，那时候要是知道就好了。",
+      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "上个月盘点时，{name}在数目对不上的地方写了核对时间和货架编号。这次，他也先把对不上的那一行标了出来。"
     },
     "choices": [
       {
@@ -456,9 +456,9 @@
     "title": "第一张账单",
     "description": "6月26日星期五17:52。{name}在现住的房间书桌前，并排打开银行应用和记事本。\n\n{cash_position}。这个月的住房费用{expense}，以及如果有的话，贷款利息，都还没有扣除；如果有工资可领，也还没有到账。\n\n{v2_first_bill_body}\n\n{v2_first_bill_trace}\n\n{v2_first_bill_evidence}\n\n每一行都写着现在要核对的记录，以及今天要花的时间。不管先读哪一行，其他行的时间也会跟着走。还没有在哪一行画上圆圈。{name}决定先重新看些什么。",
     "description_memory_if_known": {
-      "relationship_memory:father:father_neighbor_detail_checked": "记事本上，还原样记着向崔先生确认的两个日期，以及“药房的袋子”。",
-      "relationship_memory:father:father_called_again_that_evening": "记事本上各用一行，写着早上的短信和当晚再次打电话的时间。",
-      "relationship_memory:father:father_health_warning_postponed": "6月1日在日历上空下来的、给父亲打电话的那一格，还保持原样。"
+      "relationship_memory:father:father_neighbor_detail_checked": "本子上写着从崔先生那里听来的两个日期，和“药店袋子”几个字。",
+      "relationship_memory:father:father_called_again_that_evening": "6月1日晚上，{name}又给父亲打了电话，父亲没接。本子上记着早上收到的短信，和晚上打电话的时间。",
+      "relationship_memory:father:father_health_warning_postponed": "6月1日，{name}看了崔先生的消息，却没定下哪天再给父亲打电话。日历上那一格还空着。"
     },
     "choices": [
       {

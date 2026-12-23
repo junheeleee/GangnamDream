@@ -660,11 +660,11 @@
       "zh-TW": "水杯寫在右邊。那天我在場。"
     },
     "b": {
-      "ko": "물컵을 지운 자리에 종이가 일어났다.",
-      "en": "The paper frayed where I’d crossed out the water.",
-      "ja": "水の字を消した跡が毛羽立った。",
-      "zh-CN": "划掉水杯的地方纸起毛了。",
-      "zh-TW": "划掉水杯的地方紙起毛了。"
+      "ko": "‘물 한 컵’이라고 쓴 걸 지웠더니 종이가 일어났다.",
+      "en": "I erased ‘a cup of water,’ and the paper roughened under the eraser.",
+      "ja": "『水一杯』と書いたのを消したら、紙がけば立った。",
+      "zh-CN": "我把‘一杯水’擦掉，纸都起了毛。",
+      "zh-TW": "我把『一杯水』擦掉，紙都起了毛。"
     }
   },
   "29": {
@@ -699,11 +699,11 @@
     "week": 123,
     "previous": 29,
     "body": {
-      "ko": "접어 둔 종이를 펴니 먹지가 번진 것처럼 양쪽에 같은 이름이 비쳤다. 왼쪽을 사진으로 찍어 엄마에게 보내려다가 멎었다.\n\n엄마는 오래전에 그 사람들을 뭐라고 불렀을까. 이름을 지우고 물어도 알아볼까.",
-      "en": "The names showed through both halves of the paper. I stopped before sending Mom a picture of the left.\n\nWhat did she call those people back then? Would she know without the names?",
-      "ja": "折った紙の両側に名前が透けた。左を撮って母に送ろうとして止まった。\n\n当時母はあの人たちを何と呼んだろう。名前なしでもわかるか。",
-      "zh-CN": "纸一展开，两边都透出同样的名字。我拍了左边，没发出去。\n\n当年妈怎么称呼那些人？遮住名字她还认得吗？",
-      "zh-TW": "紙一展開，兩邊都透出同樣的名字。我拍了左邊，沒發出去。\n\n當年媽怎麼稱呼那些人？遮住名字她還認得嗎？"
+      "ko": "접어 둔 종이를 다시 폈다. ‘들은 말’에도 ‘직접 본 것’에도 같은 이름이 있었다. 사진을 찍어 엄마에게 보내려다 말았다.\n\n이름을 안 쓰고 물어봐도 엄마가 그 사람을 떠올릴까.",
+      "en": "I unfolded the paper again. The same name was under both ‘things I heard’ and ‘things I saw myself.’ I started to send Mom a photo of it, then didn’t.\n\nIf I asked her without the name, would she still think of that person?",
+      "ja": "折っておいた紙をまた開いた。『聞いた話』にも『自分で見たこと』にも同じ名前があった。写真を撮って母に送りかけて、やめた。\n\n名前を書かずに聞いても、母はあの人を思い出すだろうか。",
+      "zh-CN": "我又摊开折好的纸。‘听来的话’和‘亲眼看见的’两边，都有同一个名字。我拍了照想发给妈妈，又算了。\n\n要是不写名字去问，妈妈也会想起那个人吗？",
+      "zh-TW": "我又攤開摺好的紙。『聽來的話』和『親眼看見的』兩邊，都有同一個名字。我拍了照想發給媽媽，又算了。\n\n要是不寫名字去問，媽媽也會想起那個人嗎？"
     },
     "left": {
       "ko": "이름을 가리고 엄마한테 읽어 준다",
@@ -793,11 +793,11 @@
       "zh-TW": "我在信封上寫「不詳」。那晚我為他做了什麼，也不詳。"
     },
     "ba": {
-      "ko": "엄마한테 첫눈 사진을 보냈다. “아버지 옆에 너야. 잘린 쪽에.” 사진을 원래 크기로 돌렸다.",
-      "en": "I sent Mom the snow photo. “That’s you beside Dad, in the part you cropped.” I zoomed out.",
-      "ja": "母に初雪の写真を送った。「お父さんの隣、切れてるのがあんた」元の大きさに戻した。",
-      "zh-CN": "我发去初雪照片。“你在你爸旁边，被裁掉的那边。”我恢复了原图。",
-      "zh-TW": "我發去初雪照片。「你在你爸旁邊，被裁掉的那邊。」我恢復了原圖。"
+      "ko": "엄마한테 첫눈 사진을 보냈다. “아버지 옆에 서 있는 게 너야.” 봉투만 키워 보느라 나는 화면 밖으로 잘려 있었다.",
+      "en": "I sent Mom the photo of the first snow. “That’s you standing next to your father.” I’d zoomed in on the envelope so far that I’d cut myself out of the picture.",
+      "ja": "母に初雪の写真を送った。「お父さんの隣に立ってるのがあんたよ」。封筒ばかり拡大していたせいで、僕は画面の外に切れていた。",
+      "zh-CN": "我把初雪的照片发给妈妈。“站在你爸旁边的就是你啊。”我只顾着放大信封，把自己切到画面外面去了。",
+      "zh-TW": "我把初雪的照片發給媽媽。「站在你爸旁邊的就是你啊。」我只顧著放大信封，把自己切到畫面外面去了。"
     },
     "bb": {
       "ko": "그어진 줄 때문에 수첩이 찢어져 테이프로 붙였다.",
@@ -807,11 +807,11 @@
       "zh-TW": "我用膠帶粘好划破的本子。"
     },
     "tail": {
-      "ko": "새 종이에 날짜를 쓰고 주어부터 바꿨다. ‘나는 그때.’\n\n뒤에 쓸 동사를 고르느라 새벽이 됐다.",
-      "en": "On a clean sheet I wrote the date and started over with myself as the subject. “Back then, I…”\n\nIt was dawn before I found the verb.",
-      "ja": "新しい紙に日付を書き、主語を変えた。「あの時、僕は」\n\n動詞を選ぶうちに夜が明けた。",
-      "zh-CN": "换张纸，写上日期，换了主语。“当时我……”\n\n等想好后面的动词，天亮了。",
-      "zh-TW": "換張紙，寫上日期，換了主語。「當時我……」\n\n等想好後面的動詞，天亮了。"
+      "ko": "새 종이에 날짜를 쓰고 이번엔 내 얘기부터 적었다. ‘나는 그때.’\n\n그다음에 뭐라고 써야 할지 몰라 새벽까지 앉아 있었다.",
+      "en": "I wrote the date on a new sheet and this time started with myself. ‘Back then, I.’\n\nI didn’t know what came next, and I sat there until dawn.",
+      "ja": "新しい紙に日付を書いて、今度は自分のことから書き始めた。『僕はあのとき。』\n\nその次に何と書けばいいかわからなくて、明け方まで座っていた。",
+      "zh-CN": "我在新的纸上写下日期，这次先写自己。‘我那时候。’\n\n后面该写什么，我不知道，一直坐到了天亮。",
+      "zh-TW": "我在新的紙上寫下日期，這次先寫自己。『我那時候。』\n\n後面該寫什麼，我不知道，一直坐到了天亮。"
     }
   },
   "37": {

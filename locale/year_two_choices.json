@@ -49,18 +49,18 @@
     "zh-TW": "他把手機扣在桌上。訂單裡沒多出一行。"
   },
   "cafe_memory": {
-    "ko": "창가의 젖은 잔받침이 먼저 떠올랐다. 각설탕을 집어 제 잔에 옮겨 놓던 손.",
-    "en": "He remembered the wet saucer by the window. The hand lifting a sugar cube into her own cup.",
-    "ja": "窓際の濡れた受け皿が浮かんだ。角砂糖をつまんで自分のカップに移した手。",
-    "zh-CN": "他想起窗边湿漉漉的杯碟，还有那只把方糖移进自己杯里的手。",
-    "zh-TW": "他想起窗邊濕漉漉的杯碟，還有那隻把方糖移進自己杯裡的手。"
+    "ko": "지연과 갔던 카페의 창가 자리가 떠올랐다. 그날 지연은 내 커피에 넣으려던 각설탕을 자기 잔에 넣었다.",
+    "en": "He thought of the window seat at the café with Jiyeon. That day she had put the sugar cube meant for his coffee into her own cup.",
+    "ja": "ジヨンと行ったカフェの窓際の席が浮かんだ。あの日、ジヨンは彼のコーヒーに入れようとしていた角砂糖を、自分のカップに入れた。",
+    "zh-CN": "他想起和智妍去过的那家咖啡馆的靠窗位子。那天，智妍把本来要给他加的方糖放进了自己的杯子。",
+    "zh-TW": "他想起和智妍去過的那家咖啡館的靠窗位子。那天，智妍把本來要幫他加的方糖放進了自己的杯子。"
   },
   "cart_memory": {
-    "ko": "달력을 펴는데 손바닥에 손수레 손잡이의 찬 감촉이 돌아왔다.",
-    "en": "He opened the calendar and felt the cold of the cart handle in his palms again.",
-    "ja": "カレンダーを開くと、手押し車の取っ手の冷たさが手のひらに戻った。",
-    "zh-CN": "他翻开日历，掌心仿佛又碰到了手推车冰凉的把手。",
-    "zh-TW": "他翻開日曆，掌心彷彿又碰到了手推車冰涼的把手。"
+    "ko": "편의점 뒷문에서 직원과 손수레를 같이 밀던 날이 떠올랐다. 그날은 손잡이가 무척 차가웠다.",
+    "en": "He thought of the day he and the clerk had pushed the cart together at the store’s back door. The handle had been freezing that day.",
+    "ja": "コンビニの裏口で、店員と一緒に手押し車を押した日のことが浮かんだ。あの日は、取っ手がひどく冷たかった。",
+    "zh-CN": "他想起在便利店后门和店员一起推手推车的那天。那天，把手冰得很。",
+    "zh-TW": "他想起在便利商店後門和店員一起推手推車的那天。那天，把手冰得很。"
   },
   "text": {
     "ko": "지연에게 “지난번 창가, 이번 금요일에도 비어요?”라고 보낸다",
@@ -154,14 +154,14 @@
     "zh-TW": "口袋裡還留著上週折好的馬票。他把今天的出馬表塞在旁邊。"
   },
   "line_again": {
-    "ko": "지난번 줄이 꺾이던 자리를 지나 창구로 갔다. 출주표를 펼쳤다.",
-    "en": "He passed the spot where the line had turned last week and unfolded the race card at the window.",
-    "ja": "先週、列が折れ曲がっていた場所を通り、窓口で出走表を開いた。",
-    "zh-CN": "他经过上周队伍拐弯的地方，在窗口展开出马表。",
-    "zh-TW": "他經過上週隊伍轉彎的地方，在窗口攤開出馬表。"
+    "ko": "지난주에 줄을 섰던 창구로 다시 갔다. 기다리면서 출주표를 펼쳤다.",
+    "en": "He went back to the window where he had lined up last week and opened the race card while he waited.",
+    "ja": "先週並んだ窓口へまた行った。待ちながら出走表を開いた。",
+    "zh-CN": "他又去了上周排过队的窗口，边等边翻开出马表。",
+    "zh-TW": "他又去了上週排過隊的窗口，邊等邊翻開出馬表。"
   },
   "home_again": {
-    "ko": "전광판에서 시간만 확인하고 역으로 걸었다. 매표소 앞은 지나치지 않아도 됐다.",
+    "ko": "전광판에서 시간만 확인하고 역으로 걸었다. 이제는 매표소 앞을 지나지 않고 가는 길을 알았다.",
     "en": "He checked the time on the board and walked to the station. He knew the way that bypassed the ticket windows.",
     "ja": "電光掲示板で時刻だけ確かめ、駅へ歩いた。窓口の前を通らずに帰れる道を知っていた。",
     "zh-CN": "他只看了一眼电子屏上的时间就往车站走，已经知道哪条路不用经过售票窗口。",

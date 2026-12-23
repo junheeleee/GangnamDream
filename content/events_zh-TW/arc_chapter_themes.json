@@ -23,8 +23,8 @@
     "title": "錢會生錢這句話",
     "description": "夜深了，{name}還是睡不著。他在手機上重新打開第一年的帳戶交易明細，在桌上攤開一張白紙。\n\n錢滾錢。起初，他以為這是有錢人拿來安慰自己的話。他在那張紙上並排寫下100萬韓元和1,000萬韓元。假設兩筆錢照同樣的比率增長，算出來的第二筆收益就多了一位數。\n\n他也看見了另一面。手上沒錢的人，到頭來只是不停繳利息。起跑線不同，就算跑得一樣快，也會越離越遠。\n\n那天，{name}才第一次知道，希望和憤怒可以從同一個數字開始。",
     "description_memory_if_known": {
-      "m3_ledger_reasons_named": "第一年三月的帳本上，相近的金額，有一行是很晚才結束的夜，有一行是撐過隔天的一餐。因為留下了理由，才能先看見數字的結構。",
-      "m3_ledger_totals_only": "第一年三月，只把總數算對。數字是準確的，但同樣金額為什麼會有不同的分量，直到攤開一整年的帳本才看見。"
+      "m3_ledger_reasons_named": "第一年3月，{name}在每筆支出旁邊寫了花錢的原因。「下班晚」、「少吃了一頓」。多虧了那些字，現在一看還知道錢為什麼花的。",
+      "m3_ledger_totals_only": "第一年3月，{name}只對了總數，沒寫花錢的原因。現在再看，有好幾筆已經想不起為什麼花的了。"
     },
     "choices": [
       {
@@ -87,9 +87,9 @@
     "id": "arc_y4_three_promises",
     "title": "一個週末，三個位置",
     "description_memory_if_known": {
-      "never_stop": "在斑馬線前決定不停下來的選擇，也留在這次的行事曆上。硬塞進三個約定，可能只是裝作保住一個，最後卻毀了三個。",
-      "pivoted_to_safe": "就像那天決定轉向、減少損失一樣，這次也得先寫下要放棄的窗口。安全，不是把三個都寫成做得到。",
-      "plays_hand": "曾在斑馬線前，分別列下錢、技能、要聯絡的對象。這個週末有哪些項目能用，現在仍得重新確認。"
+      "never_stop": "第三年，站在斑馬線前，{name}決定不改計劃，一直往前。可今天再怎麼拼，也去不了三個地方。",
+      "pivoted_to_safe": "第三年，站在斑馬線前，{name}畫掉了計劃裡太勉強的部分。今天也一樣，三個約都想赴就太勉強了。",
+      "plays_hand": "第三年，站在斑馬線前，{name}把手頭的錢、會的手藝和能聯絡的人寫在便條上，放進了皮夾。可今天缺的不是錢，也不是人，是時間。"
     },
     "description": "星期六下午三點十八分。手機畫面上，三個時間疊在一起。四點要和再度住院的父親所在的病房通話，核對服藥表；四點半審閱交易原始文件；五點則約了多恩，在初次相遇的便利商店前見面。把三處之間的移動時間也算進去，只能守住一個。\n\n多恩傳來「我會在先前約好的地方等您」，交易負責人說審閱室的席位只留到四點四十分。父親說不能長時間占用病房電話，四點整只接那一次。沒有人替自己取消其他約定。\n\n{name}的拇指停在三則通知上方。畫面頂端的時鐘跳到了三點十九分。",
     "choices": [
@@ -135,9 +135,9 @@
     "id": "arc_y4_three_promises_deal_only",
     "title": "擴音器另一端的證言",
     "description_memory_if_known": {
-      "never_stop": "在斑馬線前決定不停下來的選擇，也留在這次的行事曆上。硬塞進三個約定，可能只是裝作保住一個，最後卻毀了三個。",
-      "pivoted_to_safe": "就像那天決定轉向、減少損失一樣，這次也得先寫下要放棄的窗口。安全，不是把三個都寫成做得到。",
-      "plays_hand": "曾在斑馬線前，分別列下錢、技能、要聯絡的對象。這個週末有哪些項目能用，現在仍得重新確認。"
+      "never_stop": "第三年，站在斑馬線前，{name}決定不改計劃，一直往前。可今天再怎麼拼，也去不了三個地方。",
+      "pivoted_to_safe": "第三年，站在斑馬線前，{name}畫掉了計劃裡太勉強的部分。今天也一樣，三個約都想赴就太勉強了。",
+      "plays_hand": "第三年，站在斑馬線前，{name}把手頭的錢、會的手藝和能聯絡的人寫在便條上，放進了皮夾。可今天缺的不是錢，也不是人，是時間。"
     },
     "description": "星期六下午三點十八分。{name}的手機畫面上，三個時間疊在一起：四點和再度住院的父親所在病房的通話、四點半的契約原始文件審閱，以及五點十分前要完成掛號的自身夜間門診。指尖從上午就一直發抖。\n\n病房說四點只能接通一次，交易負責人傳來已支付席位保證金的消息。夜間門診說明上寫著，必須本人到場確認身分，掛號才算成立。三個窗口，都沒人能代替自己去。\n\n{name}把發抖的雙手夾在膝蓋之間，上下滑著三則通知。",
     "choices": [
@@ -214,9 +214,9 @@
     "title": "凌晨兩點的多恩",
     "description": "凌晨兩點十二分，門鈴第三次響起。{name}打開門，多恩看見汗濕的襯衫、顫抖的手和地上的水杯，在一步之外停下。「{name} 先生，我可以扶住您的手臂嗎？還是先叫119？」\n\n筆電開著兩點三十分傳送截止的檔案。搭計程車到夜間門診掛號櫃檯要十一分鐘，完成檔案還有十八分鐘。兩件事無法都做。\n\n多恩站在玄關，只看著{name}的手腕。",
     "description_memory_if_known": {
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "剛剛才再次打到病房，敲定星期二確認父親用藥的時間。那通電話沒有決定醫療上的後續，而這一夜，又得決定實際要保住的是自己的身體，還是截止時間。",
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "那時，他連路程所需的時間也算進去，把再次前往的時間記在行事曆上。今晚，他輪流看著筆電上的截止時間與夜間門診說明。面對那隻發抖的手腕，多恩還在等。",
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": "剛剛才敲定重新查看契約原始文件的席位與追加保證金。找回的審閱時間讓這次期限更加鮮明，卻不能代替顫抖雙手所需的診治。"
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "不久前，{name}沒打成確認父親用藥的電話，重新約到了星期二。這次，輪到他自己的身體出了問題。",
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "不久前，{name}重新約了那次沒去成的見面，連路程所需的時間都記在了行事曆上。這次，輪到他自己的身體出了問題。",
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": "不久前，{name}錯過了看合約的時間，重新約到了星期三六點。這次，輪到他自己的身體出了問題。"
     },
     "choices": [
       {
@@ -262,9 +262,9 @@
     "title": "沒有打開的門",
     "description": "凌晨兩點十二分，{name}坐在房門前的地板上，打開夜間門診說明畫面。指尖發抖，左側太陽穴到脖子一帶緊繃著。畫面上同時顯示119連線、兩點三十分的檔案期限，以及夜間最後掛號時間。\n\n走廊的感應燈熄了又亮。地磚的冷意透過褲子往上爬，握著手機的掌心直打滑。房間深處，只有筆電風扇的聲音規律轉著。\n\n如果{name}不開口，此刻沒有人知道這個身體的狀況。",
     "description_memory_if_known": {
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "剛剛才再次打到病房，敲定星期二確認父親用藥的時間。那通電話沒有決定醫療上的後續，這一夜，也沒有因此多出能代替自己就診的人。",
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "那時，他連路程所需的時間也算進去，把再次前往的時間記在行事曆上。今天畫面上顯示的是2點30分的截止時間，和最後的掛號時間。指尖發抖，他把同一行又讀了一遍。",
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": "剛剛才敲定重新查看契約原始文件的席位與追加保證金。找回的審閱時間讓這次期限更加鮮明，卻不能代替顫抖雙手所需的診治。"
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "不久前，{name}沒打成確認父親用藥的電話，重新約到了星期二。這次，輪到他自己的身體出了問題。",
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "不久前，{name}重新約了那次沒去成的見面，連路程所需的時間都記在了行事曆上。這次，輪到他自己的身體出了問題。",
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": "不久前，{name}錯過了看合約的時間，重新約到了星期三六點。這次，輪到他自己的身體出了問題。"
     },
     "description_if_known": {
       "hyunsu_reconnected": "凌晨兩點十二分，重新聯絡上的賢秀從視訊畫面裡，看見{name}的指尖發抖。賢秀身後的畫面很暗。「哥，先把地址念給119聽。我不會切掉畫面。」\n\n筆電同時顯示兩點三十分的檔案期限，以及夜間最後掛號時間。賢秀沒辦法替他打電話，也無法替他開門。"
@@ -438,7 +438,7 @@
     "title": "留白的共同欄位",
     "description": "交易負責人面前的提案書載明：貸方漢江第一金融，本金1億8,000萬韓元，到期日2030年11月30日，擔保為契約標的持分與{name}的押金返還債權（若持有）。共同債務人欄位空著，今天沒有其他人的名字來到這個位置。\n\n「多一個名字，就照原來的規模走。不一定要是戀人。」負責人說。",
     "description_memory_if_known": {
-      "arc_y4_family_no_partner": "先前的家人聚餐紀錄裡，沒有會一同前來的伴侶。現在的共同欄位，也不能事後製造戀人或朋友來填入。只剩{name}實際要提交的自身條件。"
+      "arc_y4_family_no_partner": "上次家裡約好吃晚飯時，{name}也沒有能一起去的戀人。現在，他還是沒有能開口請來在這裡寫名字的人。"
     },
     "choices": [
       {
@@ -483,10 +483,10 @@
     "description": "晚上11點47分。昌原 Seongsim 醫院醫務行政處傳來的虛擬帳號，入帳期限是今晚11點59分。487,300韓元。超過期限，就得重新取得帳號。\n\n{name}的指尖從傍晚就開始發抖。首爾東部夜間診療中心的掛號到午夜截止。父親病房的夜班護理師也留了訊息，要在交班前的11點50分，與照護者核對用藥清單、轉院醫院及聯絡順序。\n\n多恩接到{name}聯絡，已經來到玄關裡。她低頭看著{name}的手，說：「{name} 先生，您的手在抖。先做一件現在能做的事吧。」\n\n多恩沒再問。{name}把手機放在桌上，發抖的手撐在旁邊。",
     "description_memory_if_known": {
       "arc_y4_borrowed_name_reduced_to_self": "先前，{name}從名義文件刪去他人的名字，只留下自己名義的縮減方案。今晚把顫抖的手放低，落在帳單旁。",
-      "arc_y4_borrowed_name_partner_review_only": "先前，交給對方的只是名義文件的審閱副本，沒有請求借用名字，也沒有請對方簽名。",
-      "arc_y4_borrowed_name_withdrew_request": "先前，{name}收回借用他人名字的請求。那件契約當天就結束了。",
-      "arc_y4_borrowed_name_own_name_counteroffer": "先前，提出只寫自己名字的反提案，拿到一個受理編號。核准簡訊還沒收到。",
-      "arc_y4_borrowed_name_requested_complete_terms": "先前，{name}要求先送來寫明貸方、本金、到期日及擔保的原始文件，並暫停程序。原始文件還沒收到。"
+      "arc_y4_borrowed_name_partner_review_only": "不久前，{name}只給對方看了合約的影本，沒有請對方寫名字，也沒有請對方簽字。",
+      "arc_y4_borrowed_name_withdrew_request": "不久前，{name}收回了借用別人名字的請求。那份合約當天就作罷了。",
+      "arc_y4_borrowed_name_own_name_counteroffer": "不久前，{name}改成只寫自己名字的條件，重新申請，拿到了受理編號。批准的簡訊還沒來。",
+      "arc_y4_borrowed_name_requested_complete_terms": "不久前，{name}要求先把文件發來，寫清誰借多少錢、借到什麼時候、拿什麼作擔保。文件還沒到。"
     },
     "choices": [
       {
@@ -509,10 +509,10 @@
     "description": "晚上11點47分。昌原 Seongsim 醫院醫務行政處傳來的虛擬帳號，入帳期限是今晚11點59分。487,300韓元。超過期限，就得重新取得帳號。\n\n{name}的指尖從傍晚就開始發抖。首爾東部夜間診療中心的掛號到午夜截止。父親病房的夜班護理師也留了訊息，要在交班前的11點50分，與照護者核對用藥清單、轉院醫院及聯絡順序。\n\n智妍人在釜山，隔著視訊畫面看著{name}的臉。她把三個時間都抄在紙上。「敏俊哥，現在選一件就好。三件都想趕，一件也趕不上。」\n\n智妍把紙轉向鏡頭。最上面寫著11點50分。",
     "description_memory_if_known": {
       "arc_y4_borrowed_name_reduced_to_self": "先前，{name}從文件上劃掉別人的名字，只留下自己名下那份縮小了規模的方案。今晚，他把發抖的手放在帳單旁。",
-      "arc_y4_borrowed_name_partner_review_only": "先前，那份借名文件只交了一份影本讓對方過目。他沒開口借名字，也沒請對方簽名。",
-      "arc_y4_borrowed_name_withdrew_request": "先前，{name}收回了借用別人名字的請求。那件合約的事，當天就到此為止。",
-      "arc_y4_borrowed_name_own_name_counteroffer": "先前，他遞出一份只寫自己名字的替代方案，拿到了一個受理編號。核准的簡訊還沒來。",
-      "arc_y4_borrowed_name_requested_complete_terms": "先前，{name}暫停手續，請對方先把列明貸方、本金、到期日和擔保品的原文傳來。原文還沒到。"
+      "arc_y4_borrowed_name_partner_review_only": "不久前，{name}只給對方看了合約的影本，沒有請對方寫名字，也沒有請對方簽字。",
+      "arc_y4_borrowed_name_withdrew_request": "不久前，{name}收回了借用別人名字的請求。那份合約當天就作罷了。",
+      "arc_y4_borrowed_name_own_name_counteroffer": "不久前，{name}改成只寫自己名字的條件，重新申請，拿到了受理編號。批准的簡訊還沒來。",
+      "arc_y4_borrowed_name_requested_complete_terms": "不久前，{name}要求先把文件發來，寫清誰借多少錢、借到什麼時候、拿什麼作擔保。文件還沒到。"
     },
     "choices": [
       {
@@ -535,10 +535,10 @@
     "description": "晚上11點47分。昌原 Seongsim 醫院醫務行政處傳來的虛擬帳號，入帳期限是今晚11點59分。487,300韓元。超過期限，就得重新取得帳號。\n\n{name}的指尖從傍晚就開始發抖。首爾東部夜間診療中心的掛號到午夜截止。父親病房的夜班護理師也留了訊息，要在交班前的11點50分，與照護者核對用藥清單、轉院醫院及聯絡順序。\n\n房裡只有{name}一個人。手機上方疊著三個通知。顫抖的手背碰了一下桌上的水杯。\n\n{name}把水杯從手機旁推開了一點。杯底積著的水在桌上留下一圈斷斷續續的痕跡。",
     "description_memory_if_known": {
       "arc_y4_borrowed_name_reduced_to_self": "先前，{name}從名義文件刪去他人的名字，只留下自己名義的縮減方案。今晚把顫抖的手放低，落在帳單旁。",
-      "arc_y4_borrowed_name_partner_review_only": "先前，交給對方的只是名義文件的審閱副本，沒有請求借用名字，也沒有請對方簽名。",
-      "arc_y4_borrowed_name_withdrew_request": "先前，{name}收回借用他人名字的請求。那件契約當天就結束了。",
-      "arc_y4_borrowed_name_own_name_counteroffer": "先前，提出只寫自己名字的反提案，拿到一個受理編號。核准簡訊還沒收到。",
-      "arc_y4_borrowed_name_requested_complete_terms": "先前，{name}要求先送來寫明貸方、本金、到期日及擔保的原始文件，並暫停程序。原始文件還沒收到。"
+      "arc_y4_borrowed_name_partner_review_only": "不久前，{name}只給對方看了合約的影本，沒有請對方寫名字，也沒有請對方簽字。",
+      "arc_y4_borrowed_name_withdrew_request": "不久前，{name}收回了借用別人名字的請求。那份合約當天就作罷了。",
+      "arc_y4_borrowed_name_own_name_counteroffer": "不久前，{name}改成只寫自己名字的條件，重新申請，拿到了受理編號。批准的簡訊還沒來。",
+      "arc_y4_borrowed_name_requested_complete_terms": "不久前，{name}要求先把文件發來，寫清誰借多少錢、借到什麼時候、拿什麼作擔保。文件還沒到。"
     },
     "choices": [
       {

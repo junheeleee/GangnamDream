@@ -308,25 +308,25 @@
     "zh-TW": "身後的受理室關上了門。他走到走廊盡頭，停下腳步。"
   },
   "door_passed": {
-    "ko": "그날은 유리에 비친 막차 시간을 보고 정류장으로 걸어갔다.",
-    "en": "That night I checked the bus time in the glass and walked to the stop.",
-    "ja": "あの夜はガラスに映った最終バスの時刻を見て、バス停へ歩いた。",
-    "zh-CN": "那晚我看了玻璃上映出的末班车时间，走向车站。",
-    "zh-TW": "那晚我看了玻璃上映出的末班車時間，走向公車站。"
+    "ko": "정선 카지노 앞까지 갔다가, 유리문에 비친 막차 시간을 보고 정류장으로 돌아간 날이 있었다.",
+    "en": "There was a day I went as far as the doors of the casino in Jeongseon, saw the last bus time reflected in the glass, and walked back to the stop.",
+    "ja": "旌善のカジノの前まで行って、ガラス扉に映った終バスの時間を見て停留所へ引き返した日があった。",
+    "zh-CN": "有一天，我都走到旌善赌场门口了，看见玻璃门上映出的末班车时间，又走回了车站。",
+    "zh-TW": "有一天，我都走到旌善賭場門口了，看見玻璃門上映出的末班車時間，又走回了車站。"
   },
   "door_watched": {
-    "ko": "그날 안쪽에서 들은 건 카드를 섞는 소리였다. 지갑을 열지는 않았다.",
-    "en": "That night I stood inside and listened to the shuffle. My wallet stayed shut.",
-    "ja": "あの夜は中でカードを切る音を聞いた。財布は開かなかった。",
-    "zh-CN": "那晚我站在里面听人洗牌，钱包一直没打开。",
-    "zh-TW": "那晚我站在裡頭聽人洗牌，皮夾一直沒打開。"
+    "ko": "정선 카지노에서 남들이 하는 걸 구경만 한 날이 있었다. 카드 섞는 소리를 한참 들었지만 지갑은 안 열었다.",
+    "en": "There was a day at the casino in Jeongseon when I only watched. I listened to the cards being shuffled for a long time, but I never opened my wallet.",
+    "ja": "旌善のカジノで、人がやるのを見ていただけの日があった。カードを切る音を長いこと聞いていたが、財布は開けなかった。",
+    "zh-CN": "有一天在旌善的赌场，我只是看别人玩。洗牌的声音听了好久，钱包却没打开。",
+    "zh-TW": "有一天在旌善的賭場，我只是看別人玩。洗牌的聲音聽了好久，錢包卻沒打開。"
   },
   "door_played": {
-    "ko": "유리에 비친 버스 시간을 보고도 안으로 들어갔다. 그날 건 돈은 거래 내역에 남았다.",
-    "en": "I saw the bus time in the glass and went in anyway. The wager is still on that night’s statement.",
-    "ja": "ガラスに映ったバスの時刻を見ても、中へ入った。あの夜の賭け金は明細に残っている。",
-    "zh-CN": "我看见了玻璃上的末班车时间，还是走了进去。那晚的赌注留在账上。",
-    "zh-TW": "我看見了玻璃上的末班車時間，還是走了進去。那晚的賭注留在帳上。"
+    "ko": "정선 카지노 유리문에 막차 시간이 비쳤는데도 그냥 안으로 들어간 날이 있었다. 그날 건 돈이 아직 거래 내역에 남아 있다.",
+    "en": "There was a day I saw the last bus time reflected in the casino doors in Jeongseon and went in anyway. What I bet that day is still in my account history.",
+    "ja": "旌善のカジノのガラス扉に終バスの時間が映っていたのに、そのまま中へ入った日があった。あの日賭けたお金は、まだ取引履歴に残っている。",
+    "zh-CN": "有一天，旌善赌场的玻璃门上明明映着末班车时间，我还是走了进去。那天下注的钱，到现在还留在交易记录里。",
+    "zh-TW": "有一天，旌善賭場的玻璃門上明明映著末班車時間，我還是走了進去。那天下注的錢，到現在還留在交易記錄裡。"
   },
   "old_casino_result_0": {
     "ko": "한 판은 두 판이 됐다. 몇 판이었는지는 나중에 세지 못했다.\n\n밖으로 나왔을 때 하늘이 회색이었다. 첫차는 이미 떠났고, 다음 차를 기다리는 사람들은 모두 출근하는 얼굴이었다.\n{name}은 그 사이에 서서, 주머니 속 칩 하나를 바꾸지 않은 채 손가락으로 굴렸다.",
@@ -581,11 +581,11 @@
     "zh-TW": "我回了句「就一次」。回家時已經過了午夜。\n\n我劃掉昨天的圈，差點把之前的也一起劃掉。最後還是放下了筆。"
   },
   "bus_pause": {
-    "ko": "그날은 정류장까지 걸어갔다. 오늘은 왜 또 판돈부터 세고 있지?",
-    "en": "I walked to the bus stop that night. Why am I counting out a stake again?",
-    "ja": "あの晩はバス停まで歩いた。今日はどうしてまた賭け金を数えてるんだろう。",
-    "zh-CN": "那晚我走到了车站。今天怎么又开始算赌注了？",
-    "zh-TW": "那晚我走到了公車站。今天怎麼又開始算賭注了？"
+    "ko": "그날은 막차를 타려고 정류장까지 걸어갔다. 그런데 오늘은 왜 또 걸 돈부터 세고 있지?",
+    "en": "That day I walked to the stop to catch the last bus. So why am I counting out money to bet again today?",
+    "ja": "あの日は終バスに乗ろうと停留所まで歩いた。なのに今日は、どうしてまた賭けるお金から数えているんだろう。",
+    "zh-CN": "那天我为了赶末班车，走到了车站。可今天，怎么又先数起要下注的钱来了？",
+    "zh-TW": "那天我為了趕末班車，走到了車站。可今天，怎麼又先數起要下注的錢來了？"
   },
   "saved_pause": {
     "ko": "도박으로 딴 돈을 은행에 맡기던 날, 이제 끝이라고 생각했다. 그런데 또 ‘한 번만 더’를 생각하고 있다.",
@@ -700,11 +700,11 @@
     "zh-TW": "我和智妍寫過的餐巾紙上，連雨天的通勤時間都算好了。"
   },
   "autumn_jiyeon1": {
-    "ko": "지연과 나란히 걸은 길만 몇 분이 걸렸는지 아직도 모른다.",
-    "en": "The only walk I still can’t put a time to is the one I took beside Jiyeon.",
-    "ja": "ジヨンと並んで歩いたときだけ、何分かかったか今もわからない。",
-    "zh-CN": "只有和智妍并肩走的那一趟，我到现在都不知道用了几分钟。",
-    "zh-TW": "只有和智妍並肩走的那一趟，我到現在都不知道走了幾分鐘。"
+    "ko": "지연과 집을 보러 간 날, 역에서 집까지 걷는 시간을 초시계로 쟀다. 둘이 나란히 걸은 길에서는 재는 걸 깜박했다.",
+    "en": "The day Jiyeon and I went to see a home, I timed the walk from the station. On the stretch where we walked side by side, I forgot to.",
+    "ja": "ジヨンと家を見に行った日、駅から家まで歩く時間をストップウォッチで測った。二人で並んで歩いた道では、測るのを忘れていた。",
+    "zh-CN": "和智妍去看房那天，我用秒表量了从车站走到家的时间。两个人并肩走的那一段，我忘了计时。",
+    "zh-TW": "和智妍去看房那天，我用碼錶量了從車站走到家的時間。兩個人並肩走的那一段，我忘了計時。"
   },
   "autumn_solo0": {
     "ko": "신촌에서 찍은 두 사진에 똑같은 금이 보인다. 이번 사진엔 보도블록이 갈라진 틈에 풀 한 포기가 돋았다.",
@@ -763,11 +763,11 @@
     "zh-TW": "現在畫地圖，我還是先標出停車的位置，再畫箭頭。"
   },
   "autumn_counter0": {
-    "ko": "내 이름보다 먼저 녹음된 건 주머니 속 동전 소리였다.",
-    "en": "The mic caught the change in my pocket before it caught my name.",
-    "ja": "名前より先にポケットの小銭の音が録れた。",
-    "zh-CN": "麦克风先录下了口袋里的硬币声，才录到我的名字。",
-    "zh-TW": "麥克風先錄到口袋裡的零錢聲，才錄到我的名字。"
+    "ko": "도서관에서 녹음을 시작하자, 내 이름을 말하기도 전에 주머니 속 동전 소리부터 들어갔다.",
+    "en": "When I started recording at the library, the coins in my pocket got in before I could even say my name.",
+    "ja": "図書館で録音を始めると、名前を言う前に、ポケットの小銭の音が先に入った。",
+    "zh-CN": "在图书馆一开始录音，我还没报上名字，口袋里硬币的响声就先录进去了。",
+    "zh-TW": "在圖書館一開始錄音，我還沒報上名字，口袋裡硬幣的響聲就先錄進去了。"
   },
   "autumn_counter1": {
     "ko": "내가 그린 야간 정산표엔 서명 칸이 두 개다. 혼자 세지 말라고.",
@@ -798,25 +798,25 @@
     "zh-TW": "我在錄音旁加了一句。「開頭五秒沒聲音，機器沒壞。」"
   },
   "autumn_client1": {
-    "ko": "내가 남긴 답장 견본에서 가장 오래 고민한 부분은 빈칸이었다.",
-    "en": "The blank in my sample reply was the part I thought hardest about.",
-    "ja": "返事の見本で一番悩んだのはあの空欄だ。",
-    "zh-CN": "那份回复样本里，我琢磨最久的是那个空格。",
-    "zh-TW": "那張回覆範例裡，我想最久的是那個空格。"
+    "ko": "거래처에 보낼 답장의 견본을 써서 도서관에 남겼다. 몇 시에 다시 전화하겠다는 칸은 끝내 못 채웠다.",
+    "en": "I left the library a sample reply to a client. The blank for what time I’d call back, I never managed to fill in.",
+    "ja": "取引先に送る返事の見本を書いて、図書館に残した。何時にかけ直すという欄は、とうとう埋められなかった。",
+    "zh-CN": "我写了一份给客户的回信样本，留在图书馆。几点回电的那一格，到最后也没能填上。",
+    "zh-TW": "我寫了一份給客戶的回信樣本，留在圖書館。幾點回電的那一格，到最後也沒能填上。"
   },
   "autumn_shift0": {
-    "ko": "삼십 초도 안 되는 내 첫 이력서에 목소리가 생겼다.",
-    "en": "My first résumé has a voice now. It lasts less than thirty seconds.",
-    "ja": "三十秒にも満たない最初の履歴書に声がついた。",
-    "zh-CN": "第一份简历有了我的声音，还不到三十秒。",
-    "zh-TW": "第一份履歷有了我的聲音，還不到三十秒。"
+    "ko": "첫 이력서를 소리 내 읽어서 도서관에 녹음으로 남겼다. 다 읽는 데 삼십 초도 안 걸렸다.",
+    "en": "I read my first résumé out loud and left the recording at the library. It took less than thirty seconds.",
+    "ja": "最初の履歴書を声に出して読んで、図書館に録音を残した。読み終わるのに三十秒もかからなかった。",
+    "zh-CN": "我把第一份简历念出来，录音留在了图书馆。念完还不到三十秒。",
+    "zh-TW": "我把第一份履歷念出來，錄音留在了圖書館。唸完還不到三十秒。"
   },
   "autumn_shift1": {
-    "ko": "빈 경력란 밑에 적은 날짜들을 보고서야 내 시간이 얼마나 찼는지 알았다.",
-    "en": "The dates under that blank work history showed me how full my days were.",
-    "ja": "空の職歴欄の下に日付を書いて初めて自分の予定がこんなに埋まっていると知った。",
-    "zh-CN": "在空白的履历下写了日期，我才发现自己的日子排得这么满。",
-    "zh-TW": "在空白的經歷欄下寫了日期，我才發現自己的日子排得這麼滿。"
+    "ko": "이력서의 경력란은 비어 있었다. 그 밑에 언제 뭘 하며 지냈는지 날짜를 하나씩 적어 보니 한 장이 꽉 찼다.",
+    "en": "The work history on my résumé was blank. When I wrote down what I’d been doing, date by date, it filled the page.",
+    "ja": "履歴書の職歴欄は空いていた。その下に、いつ何をして過ごしたのか日付を一つずつ書いてみると、一枚がいっぱいになった。",
+    "zh-CN": "简历的工作经历一栏是空的。我在下面一条条写上哪段日子做过什么，竟写满了一整页。",
+    "zh-TW": "履歷的工作經歷一欄是空的。我在下面一條條寫上哪段日子做過什麼，竟寫滿了一整頁。"
   },
   "autumn_after_work0": {
     "ko": "도서관에서 온 메일을 열었다. 사례비가 들어온 날보다 내 녹음을 처음 빌려 간 날을 먼저 적어 뒀다.",

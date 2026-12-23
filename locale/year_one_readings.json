@@ -9,7 +9,7 @@
   },
   "2": {
     "background": "sinchon_bus_stop_after_rain_night",
-    "ko": "비가 그친 뒤의 정류장 의자는 아직 젖어 있었다. {name}은 앉지 않고 서 있었다. 전광판의 '곧 도착'이 세 번째로 '7분'으로 바뀌었다.\n\n옆에 선 사람이 붕어빵 봉투를 가슴께에 안고 있었다. 단팥 냄새가 젖은 아스팔트 냄새 사이로 왔다. {name}은 주머니 속 동전을 손끝으로 세다가 손을 뺐다.\n\n버스가 왔다. 봉투를 안은 사람이 먼저 탔다.",
+    "ko": "비가 그친 뒤의 정류장 의자는 아직 젖어 있었다. {name}은 앉지 않고 서 있었다. 전광판의 ‘곧 도착’이 세 번째로 ‘7분’으로 바뀌었다.\n\n옆에 선 사람이 붕어빵 봉투를 가슴께에 안고 있었다. 젖은 아스팔트 냄새에 단팥 냄새가 섞여 났다. {name}은 주머니 속 동전을 손끝으로 세다가 손을 뺐다.\n\n버스가 왔다. 봉투를 안은 사람이 먼저 탔다.",
     "en": "The bench at the stop was still wet after the rain. {name} stood instead. For the third time, \"Arriving\" on the display turned back into \"7 min.\"\n\nThe person beside him held a paper bag of bungeoppang, fish-shaped red-bean pastries, against their chest. Sweet red bean drifted through the smell of wet asphalt. {name} counted the coins in his pocket with his fingertips, then took his hand out.\n\nThe bus came. The person with the bag got on first.",
     "ja": "雨上がりの停留所のベンチは、まだ濡れていた。{name}は座らずに立っていた。電光掲示板の「まもなく到着」が、三度目に「7分」へ戻った。\n\n隣に立つ人が、プンオパン（あんこ入りの魚形の焼き菓子）の紙袋を胸に抱えていた。あんこの匂いが、濡れたアスファルトの匂いの間から漂ってきた。{name}はポケットの小銭を指先で数え、手を出した。\n\nバスが来た。紙袋を抱えた人が先に乗った。",
     "zh-CN": "雨停后的公交站，长椅还是湿的。{name}没坐，站着等。电子屏上的“即将到站”第三次跳回了“7分钟”。\n\n旁边的人把一袋鲫鱼饼抱在胸前。红豆馅的甜味从湿柏油路的气味里飘过来。{name}用指尖数了数口袋里的硬币，又把手抽了出来。\n\n公交车来了。抱着纸袋的人先上了车。",
@@ -33,7 +33,7 @@
   },
   "10": {
     "background": "sinchon_bus_stop_after_rain_night",
-    "ko": "정류장 의자 밑으로 젖은 은행잎이 몰려 있었다. 버스가 설 때마다 바람이 그것들을 반쯤 들었다가 내려놓았다.\n\n{name}은 의자에 앉았다. 겨울에는 젖어서 앉지 못했던 의자였다.\n\n전광판에 '3분'이 떴다. 그는 이어폰을 한쪽만 끼고 기다렸다.",
+    "ko": "정류장 의자 밑에 젖은 은행잎이 몰려 있었다. 버스가 설 때마다 바람에 들썩였다.\n\n{name}은 의자에 앉았다. 겨울에는 젖어 있어서 앉지 못했던 의자였다.\n\n전광판에 ‘3분’이 떴다. 그는 이어폰을 한쪽만 끼고 기다렸다.",
     "en": "Wet ginkgo leaves had gathered under the bench at the stop. Every time a bus pulled in, the wind lifted them halfway and set them down again.\n\n{name} sat down. In winter, the bench had been too wet to sit on.\n\nThe display read \"3 min.\" He put one earbud in and waited.",
     "ja": "停留所のベンチの下に、濡れたイチョウの葉が吹き寄せられていた。バスが止まるたびに、風がそれを半分持ち上げては下ろした。\n\n{name}はベンチに座った。冬には濡れていて座れなかったベンチだった。\n\n電光掲示板に「3分」と出た。彼は片耳だけイヤホンをして待った。",
     "zh-CN": "公交站长椅下堆着湿透的银杏叶。每有公交车停下，风就把它们掀起一半，又放下。\n\n{name}在长椅上坐下。冬天时，这张长椅湿得没法坐。\n\n电子屏上跳出“3分钟”。他只戴上一边耳机，等着。",

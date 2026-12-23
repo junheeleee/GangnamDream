@@ -1,0 +1,111 @@
+[
+  {
+    "id": "arc_y2_twenty_signal",
+    "title": "Hazard Lights",
+    "description": "On Tuesday evening, a black sedan came around a corner in a side street in Sinchon. {name} squeezed both brakes.\n\nHis front wheel hit the car. The bicycle went over and his knee scraped the asphalt.\n\nA woman jumped out of the driver's seat. The wipers were still going full tilt.\n“Are you all right? Don't move. No, try moving. Oh, what do I do?”\n\n“I'm fine.”\nHe spun the front wheel. It caught before it made half a turn. A truck behind them honked. She flinched.\n\n“Put your hazards on.”\n“Where are they?”\nShe wasn't smiling. She really didn't know.\n\n“Isn't this your car?”\n“It is. I usually have a driver. It's his day off, but Dad needed me to drop something off in a hurry.”\n\n{name} reached through the open door and pressed the triangle. She bent down for a closer look.\n“Oh. That one.”\n\nRain spattered a document envelope on the passenger seat. The ink began to run. She took out a handkerchief, glanced at the envelope, then knelt down to tend to {name}'s knee first.",
+    "choices": [
+      {
+        "text": "“You should've been watching the road.”",
+        "result_text": "“You're right. I didn't see you. I'm sorry.”\nShe turned the wet handkerchief over and dabbed his knee with the clean side. He'd had more to say, but that took the wind out of him.\n\nIt took three tries to convince her he didn't need a hospital. Then she handed him two 50,000-won bills for the repairs.\n“Please call if it's not enough.”\n\nShe pulled out a business card, glanced at the front and put it back. Instead, she wrote her number on the back of {name}'s hand. No name."
+      },
+      {
+        "text": "“Move the car first. You're holding up traffic.”",
+        "result_text": "“I'm terrible at backing up.”\nHe stood in the rain waving her back. On the third try she got the car close to the wall. The trucker gave them a thumbs-up as he passed. Hard to tell which of them it was meant for.\n\nIt took three tries to convince her he didn't need a hospital. Then she handed him two 50,000-won bills for the repairs.\n“Please call if it's not enough.”\n\nShe pulled out a business card, glanced at the front and put it back. Instead, she wrote her number on the back of {name}'s hand. No name."
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_twenty_receipt",
+    "title": "The Receipt",
+    "description": "The next day he stopped outside a bike shop. The owner took off the front wheel and laid it flat. One side sat a couple of inches off the ground.\n\n“New wheel, and your brake pads are shot. That started before the accident. 63,000 won for both.”\n\nWhen he handed over 100,000 won, the owner noticed the blood on his pants.\n“Car hit you?”\n“Yeah.”\n\n“Want me to put 100,000 won on the receipt, then? Nobody ever checks.”\n\nHe already had the pen cap between his teeth. The last digit on the back of his hand had smudged a little.",
+    "choices": [
+      {
+        "text": "“Just put what it cost.”",
+        "result_text": "“An honest man, huh?”\nIt didn't quite sound like a compliment. He listed the wheel and pads separately. Next to the pads he even wrote “already worn.”\n\nHe folded the receipt around the 37,000 won in change and slipped it into his pocket."
+      },
+      {
+        "text": "“…Yes. Make it 100,000 won.”",
+        "result_text": "The owner wrote it out without missing a beat. {name} folded it in half, then in half again.\n\nThat evening he texted the number on his hand.\n“All fixed. You gave me exactly enough.”\n“What a relief. How's your knee?”\n\n“It's fine.”\nHe sent the reply and laid his phone facedown. He tucked the 37,000 won deep inside his wallet.\n\nHe tried the brakes several times on the way home. With the new pads they didn't make a sound."
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_twenty_message",
+    "title": "37,000 Won",
+    "description": "Back in his room that night he sent a photo of the receipt.\n“It's the guy on the bike yesterday. Repairs came to 63,000 won. Could I get your account number to send you the change?”\n\nFifteen minutes later she wrote back.\n“Just keep it.”\n“I can't.”\n“Why?”\n\n{name} stared at the screen. Nobody had ever asked him why he wanted to give their money back.",
+    "choices": [
+      {
+        "text": "“It's not mine.”",
+        "result_text": "“Doesn't feel like mine either.”\n“You're the one who gave it to me.”\n“Good point.”\n\n“But no transfers. Mom asks questions if she sees a deposit she doesn't recognize.”\nAnother message came in as he typed.\n\n“I'll come get it. Friday at seven. I can spare twenty minutes.”\n“I'm giving you money. How come you're the one fitting me in?”\n“Oh. Habit, I guess.”\n\n“I'm Han Jiyeon. I forgot to write my name yesterday.”\n“I'm {name}.”\n\nHe saved her number and found an envelope for the change and the receipt.\n\nWhen he met Jiyeon outside the noodle shop on Friday, the first thing he did was give her the change."
+      },
+      {
+        "text": "“I won't sleep if I keep it.”",
+        "result_text": "“Over 37,000 won?”\n“Yes.”\n“Wow.”\nHe couldn't tell if she was teasing.\n\n“But no transfers. Mom asks questions if she sees a deposit she doesn't recognize.”\nAnother message came in as he typed.\n\n“I'll come get it. Friday at seven. I can spare twenty minutes.”\n“I'm giving you money. How come you're the one fitting me in?”\n“Oh. Habit, I guess.”\n\n“I'm Han Jiyeon. I forgot to write my name yesterday.”\n“I'm {name}.”\n\nHe saved her number and found an envelope for the change and the receipt.\n\nWhen he met Jiyeon outside the noodle shop on Friday, the first thing he did was give her the change."
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_twenty_bus",
+    "title": "Because They're Quiet",
+    "description": "One wet evening in the summer monsoon, a black sedan pulled into the alley by the Sinchon bus stop. The hazards came on first.\n\nThe window rolled down. It was the woman who'd paid for his bike repairs that spring.\n“I know where it is now.”\nShe pointed to the triangle, chin tilted up a little.\n\n“How's the bike? You said the money was just enough, right?”\n\nThe repairs had cost 63,000 won. He'd asked for a receipt for 100,000.",
+    "choices": [
+      {
+        "text": "“Actually, no.” Give back 37,000 won",
+        "result_text": "“It was 63,000 won. I had him put more on the receipt.”\nShe finally looked down at the money.\n“Why tell me now?”\n\n“I think about it every time I brake.”\n“Do they squeak?”\n“No. Because they're so quiet.”\n\nShe burst out laughing. Without counting the bills, she tucked them into the cup holder.\n“Could you get a proper receipt, too? Let's meet here Friday at seven. I can spare twenty minutes.”\n\n“I'm Han Jiyeon.”\n“I'm {name}.”\nOn Friday he stopped by the bike shop for a corrected receipt."
+      },
+      {
+        "text": "“Yes. Exactly enough.”",
+        "result_text": "“I'm so glad. I kept worrying about that.”\nHer shoulders dropped.\n\nThe hazards went off and the car pulled away. {name} stood at the stop and let two buses go by."
+      },
+      {
+        "text": "“There was change. I can't give it all back right now.”",
+        "result_text": "“It cost 63,000 won. I asked him to write down 100,000.”\nShe went quiet.\n“I've spent the money. I'm sorry.”\n\n“What about your knee?”\n“It's healed.”\n“Let's call the rest medical expenses. But get me a proper receipt. Otherwise I'll end up lying to my mom, too.”\n\n“Here, Friday at seven. I can spare twenty minutes. I'm Han Jiyeon.”\n“I'm {name}.”\n\nOn Friday he stopped by the bike shop for a corrected receipt."
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_twenty_menu",
+    "title": "The Menu",
+    "description": "At seven on Friday evening, they walked into a noodle shop on a side street in the market. As soon as she sat down, she set a timer for twenty minutes and propped up her phone on the table.\n\n“Tell me if it bothers you. Otherwise I lose track of when to leave. I've always got somewhere else to be.”\n“What's after this?”\n“Dinner at eight. In Cheongdam.”\n\n“Should you be eating here, then?”\n“Probably not.” She looked up at the wall. “But it smells so good.”\n\nShe read the receipt he handed her twice, top to bottom.\n“Wheel, 45,000 won. Pads, 18,000. It's been ages since I saw what each thing costs. Usually people just tell me it's taken care of.”\n\nThe owner put down a water jug.\n“What'll you have?”\nJiyeon read all eleven dishes from the top, then back up from the bottom.\n\n“What do you usually get?”\n“Whatever's cheapest.”\n“Lucky you.”\n\nHe looked up, expecting a smirk. She was still studying the menu.\n“You have a way to choose. When I go somewhere, the food just comes. Nobody asks me what I'd like.”\n\nThe owner tapped her pen on the table.",
+    "choices": [
+      {
+        "text": "“Noodles in broth for me. Same for you?” 6,000 won",
+        "result_text": "Jiyeon started to nod, then stopped.\n“No. That'd be someone else choosing for me again.”\n\nShe shut her eyes and pointed at the wall.\n“That one.”\nJjolmyeon, chewy noodles in chili sauce. Three red peppers next to it."
+      },
+      {
+        "text": "Pour some water and wait for her to choose",
+        "result_text": "“Just water for me, thanks.”\nThe owner went to another table and came back. Jiyeon was still staring at the wall.\n\n“That one. The one with the funniest name.”\nJjolmyeon, chewy noodles in chili sauce. Three red peppers next to it."
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_twenty_timer",
+    "title": "Zero Seconds",
+    "description": "Jiyeon had tears streaming down her face. A bite of noodles, a glass of water. Another bite, another glass.\n\n“Should we get you something else?”\n“No.” She sniffed, still gripping her chopsticks. “I picked it, I'm eating it. But is it supposed to hurt this much?”\n\n{name} tried to hold it in and let out a snort. She glared at him through watery eyes, then started laughing too.\n\nThe phone rang. Zero minutes, zero seconds. Even the owner turned around.\n\nA message appeared over the timer.\n“Where are you? Everyone's seated.”\n\nJiyeon stared at the screen, chopsticks in hand. Half her noodles were still in the bowl.",
+    "choices": [
+      {
+        "text": "“Shouldn't you be going?”",
+        "result_text": "“I should.”\nShe picked up her bag and put it down on the chair beside her.\n“But it'd be a shame.”\n\nShe silenced the alarm and turned her phone over.\n“I'll tell them I'm stuck in traffic. I've never done this. Will they know?”\n“It's Friday. There'd be traffic.”\n“Right. Friday.”\n\nIt was nearly eight when she took the last bite."
+      },
+      {
+        "text": "Refill her empty glass",
+        "result_text": "The alarm kept ringing as he poured. She looked at the glass, then the screen, then the glass again.\n\nShe silenced the alarm and turned her phone over.\n“I'll tell them I'm stuck in traffic. I've never done this. Will they know?”\n“It's Friday. There'd be traffic.”\n“Right. Friday.”\n\nIt was nearly eight when she took the last bite."
+      }
+    ]
+  },
+  {
+    "id": "arc_y2_twenty_goodbye",
+    "title": "Forty Minutes",
+    "description": "The rain had stopped by the time they left. He walked his bike down the alley to her car.\n\n“It really is quiet.”\nShe leaned toward the front wheel.\n“So that's what 45,000 won sounds like.”\n\nShe hadn't checked her phone since she'd turned it over. She reached into her bag, then drew her hand back out empty.\n“I'm going to be in so much trouble.”\n“Over noodles?”\n\n“Yes. Over noodles.”\nShe laughed, then fell quiet.\n“Funny. I don't regret a minute of it.”\n\nShe opened the car door, shut it again and turned to {name}.\n“I can make time next Friday too.”",
+    "choices": [
+      {
+        "text": "“Twenty minutes again?”",
+        "result_text": "She counted on her fingers.\n“Forty.”\n\nThe hazards flashed twice before the car moved. {name} rang his bicycle bell once.\n\nBack home he opened his calendar. For next Friday he wrote “Han Jiyeon, seven” and left the end time blank."
+      },
+      {
+        "text": "“But I've got nothing left to give you.”",
+        "result_text": "“Oh. Right.”\nShe thought for a moment and tucked the receipt into her bag.\n“Then buy me coffee next week. Two cups.”\n“Will you have time for two?”\n“Forty minutes should do it, right?”\n\nThe hazards flashed twice before the car moved. {name} rang his bicycle bell once.\n\nBack home he opened his calendar. For next Friday he wrote “Han Jiyeon, seven” and left the end time blank."
+      }
+    ]
+  }
+]

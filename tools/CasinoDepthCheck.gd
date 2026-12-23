@@ -207,9 +207,24 @@ func _check_first_track_window() -> void:
 	_expect(FILM.opening_page(FILM.DAEUN_FIRST, original) == original, "first visit lost its opening")
 	var enter: Dictionary = doorway.choices[0]
 	_expect(GameState.apply_choice(doorway, enter), "enter shop")
-	_expect(FLOW._follow_up_id(enter) == FILM.DAEUN_FIRST, "shop skipped the counter")
+	_expect(FLOW._follow_up_id(enter) == "ep4_tuna", "shop skipped the current counter")
 	_expect(not GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 0,
 		"opening the door alone granted a relationship")
+	var store: Dictionary = DataRegistry.find_event("ep4_tuna")
+	if store.get("choices", []).is_empty():
+		_expect(false, "missing counter offer")
+		return
+	var offer: Dictionary = store.choices[0]
+	_expect(GameState.apply_choice(store, offer), "current counter introduction")
+	_expect(GameState.cast_has_met("daeun") and GameState.get_cast_affinity("daeun") == 2
+		and FLOW._follow_up_id(offer) == "ep4_clock", "counter reward or return visit lost")
+
+	# A save already waiting at the original counter must finish that version.
+	_fresh(true, {}, 20, 500000)
+	_expect(GameState.apply_choice(doorway, enter), "enter pre-update shop")
+	GameState.flags[FLOW.STATE_KEY]["chain"] = {"pending_event_ids":[FILM.DAEUN_FIRST]}
+	_expect(FLOW._follow_up_id(enter) == FILM.DAEUN_FIRST, "queued counter was replaced")
+	GameState.flags[FLOW.STATE_KEY].erase("chain")
 	var inside: String = FILM.opening_page(FILM.DAEUN_FIRST, original)
 	# The offer occupies the third paragraph. Its wording varies by locale.
 	var paragraphs := original.split("\n\n")

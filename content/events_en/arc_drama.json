@@ -80,9 +80,9 @@
       "father_closeness_deepened": "After the hospital visit, Dad started calling more often.\nShort calls. How's the weather. Have you eaten.\n\nToday was different.\nHe spoke slowly.\n\"Son, about that debt. It was... Park Sangjin.\"\n\nIt was the first time he'd heard his father say that name.\n\n\"Someone from the Gangnam real estate scene introduced us. A man named Im. He seemed decent at first... He said Park Sangjin was someone you could trust.\"\n\nHe set down the cup he'd been holding.\n\nOnce, when he first admitted he was struggling, his father had answered: \"Your father is right here.\"\nNow it was his father's turn to bring out the hard story.\n{name} decided to be right there, the same way."
     },
     "description_memory_if_known": {
-      "knee_day_faced": "The eyes he'd met when he opened the door and pulled Dad to his feet returned through the phone.",
-      "knee_day_froze": "The hand that had done nothing behind the door went rigid around his cup again.",
-      "knee_day_turned": "The scene he'd tried to erase on the stairs returned at last, carried by the name from Dad's mouth."
+      "knee_day_faced": "On the day his father knelt, {name} had gone into the living room and pulled him to his feet. Today was the first time he heard who had put him there.",
+      "knee_day_froze": "On the day his father knelt, {name} had only stood behind the door and listened. Today was the first time he heard who had put him there.",
+      "knee_day_turned": "On the day his father knelt, {name} had pretended not to see and walked out of the house. Today was the first time he heard who had put him there."
     },
     "choices": [
       {
@@ -178,9 +178,9 @@
       "sangchul_trust_deepened": "Minjun had kept putting off the question.\nHe still met Sangchul. Talked like usual. Charts, markets, strategy for next month.\n\nThen today, he reached his limit.\n\nHe set his coffee down and spoke.\n\"Sangchul. Do you know a man named Park Sangjin?\"\n\nHe remembered the first time one of the man's tips made him money.\n\"It worked out, thanks to you. Thank you.\"\nThat thank-you was lodged somewhere in his throat now."
     },
     "description_memory_if_known": {
-      "knee_day_faced": "The hand that had once gripped his father's elbow set down the cup. Across from him sat the man who had helped put Dad on his knees.",
-      "knee_day_froze": "The fist that had frozen behind the door closed again beneath the table. This time, having no money was not what held him still.",
-      "knee_day_turned": "He had turned away that day. Leaving now would show the same back again. Across from him sat the man who had helped put Dad on his knees."
+      "knee_day_faced": "On the day his father knelt, {name} had gone into the living room and pulled him to his feet. The man who had introduced his father to Park Sangjin was now sitting across from him.",
+      "knee_day_froze": "On the day his father knelt, {name} had only stood behind the door. He didn't want to let it go like that today.",
+      "knee_day_turned": "On the day his father knelt, {name} had pretended not to see and walked out of the house. Today he didn't want to just get up and leave."
     }
   },
   {
@@ -545,9 +545,9 @@
     "title": "The Last Week",
     "description": "A few minutes had passed since the last signature. {name} remained at the same desk, in the same room, on the same night. He closed the notebook after the ink dried. Beneath the cover, the line he had chosen closed beside the spaces left by the two he had not.\n\nHe turned on the phone and the conversation list came up. {name} scrolled slowly with his thumb and stopped at one name. Nothing had come after the last bubble.\n\nHe could ask for a meal, send the apology he had put off, or say he needed to be alone tonight. Whichever he chose, the answer would come from the other side. Or it wouldn't.\n\nThe cursor blinked in the empty box. The charging cable hung off the edge of the desk. {name} held the phone in both hands.",
     "description_memory_if_known": {
-      "m4_housing_priority_runway": "At the housing consultation in the first year, {name} decided that any room he chose had to leave him usable cash after the move. Five years later, his room and his balance together showed how well he had kept that answer.",
-      "m4_housing_priority_privacy": "In the first year, he had made “Can I close the door and be alone?” his first question when looking at a room. He was alone at the desk tonight too, but being alone for one night did not prove that a relationship had ended.",
-      "m4_housing_priority_time": "In the first year, he had decided to cut the time spent in transit when choosing a room. As the final week began, the fact that time could not be bought back became as exact as any number."
+      "m4_housing_priority_runway": "At the housing consultation in the first year, {name} had said he would keep enough money to get by after moving. Five years later, whenever something came up to spend on, he still worked out first what would be left.",
+      "m4_housing_priority_privacy": "At the housing consultation in the first year, {name} had said he wanted a room where he could close the door and be alone. But tonight, alone in it, the room was too quiet.",
+      "m4_housing_priority_time": "At the housing consultation in the first year, {name} had said he wanted to spend less time on the road. Now he had one week left."
     },
     "choices": [
       {

@@ -52,8 +52,8 @@
     "title": "自分から送ったメッセージ",
     "description": "夜11時ごろ。{name}はコシウォンのカカオトークの共有グループで、隣の部屋の住人の名前をもう一度探した。カン・ヒョンス。初めて顔を合わせて以来、個別にメッセージを送ったことは一度もなかった。\n\n{name}：「明日の晩、キッチンで一時間、一緒に勉強しないか？　こっちは履歴書を見直すから」\n\n送信ボタンを押したのは{name}だった。既読がつき、3分後に返事が来た。\n\nヒョンス：「いいですね、ミンジュンさん。コーヒーは僕が持っていきます」",
     "description_memory_if_known": {
-      "relationship_memory:hyunsu:hyunsu_honest_uncertainty": "初めて会った夜に「まだわからない」と答えた{name}は、答えの代わりに、一緒に座る一時間を先に作った。",
-      "relationship_memory:hyunsu:hyunsu_declared_dream": "5年以内にカンナムへ行くと話した{name}は、その言葉を一人で抱える代わりに、自分から一緒に勉強しようと連絡した。"
+      "relationship_memory:hyunsu:hyunsu_honest_uncertainty": "初めてあいさつした日、{name}はヒョンスに、何がしたいのかまだ分からないと言った。今も分からないのは同じだったが、一人で部屋にいるよりはましな気がした。",
+      "relationship_memory:hyunsu:hyunsu_declared_dream": "初めてあいさつした日、{name}はヒョンスに、5年以内にカンナムへ行くと言った。ヒョンスは笑わずに、どの駅かと聞いた。{name}はそれが何度も頭に浮かんだ。"
     },
     "choices": [
       {
@@ -82,8 +82,8 @@
     "title": "同じ時間",
     "description": "初めて一緒に勉強した日からしばらく後、同じ曜日の晩。{name}が共用キッチンを通りかかると、ヒョンスがテーブルから顔を上げた。紙コップが二つと、使い込まれた問題集が置かれていた。\n\n「ミンジュンさん、今日も一時間やりませんか？」\n\nヒョンスは試験の日も、合格できそうかも聞かなかった。前のように一時間、一緒に過ごせるかだけを聞いた。\n\n{name}は直すべき履歴書と、ヒョンスが印をつけた問題を交互に見た。前は{name}から連絡し、今度はヒョンスから、またやろうと言ってくれた。",
     "description_memory_if_known": {
-      "relationship_memory:hyunsu:hyunsu_resume_shared": "前は、まず{name}の履歴書を広げて文を見た。ヒョンスは、言い訳に聞こえないと言った最後の文を覚えていた。",
-      "relationship_memory:hyunsu:hyunsu_problem_set_shared": "前はヒョンスが折っておいたページから開いた。{name}は二人で一時間に設定したタイマーと、そのページの角を覚えていた。"
+      "relationship_memory:hyunsu:hyunsu_resume_shared": "この前は、{name}の履歴書を先に見た。ヒョンスは、最後の文が言い訳に聞こえなくていいと言った。",
+      "relationship_memory:hyunsu:hyunsu_problem_set_shared": "この前は、ヒョンスの問題集を先に開いた。携帯のタイマーを一時間に合わせて、それぞれ自分のことをした。"
     },
     "choices": [
       {
@@ -270,9 +270,9 @@
     "title": "薬局の袋",
     "description": "6月1日月曜日の朝。チャンウォンの実家の隣に住む男性、チェさんからメッセージが届いた。\n\n「ミンジュン、お父さんがこの何日か、薬局の袋を持って帰ってきてるんだ。病院に通っているみたいだけど、どこが悪いのかは私も聞けなかった。一度、連絡してみなさい」\n\n{name}はすぐに父に電話をかけた。呼び出し音は長く鳴ったが、出なかった。11分後、父から短いメッセージが届いた。\n\n「大丈夫だから、気にするな」",
     "description_memory_if_known": {
-      "relationship_memory:father:father_gangnam_words_held_back": "あの時の電話で、最後まで切り出せなかったカンナムの話があった。今日は短いメッセージと長く続く呼び出し音の間に、その言葉がまた残った。",
-      "relationship_memory:father:father_quiet_call_ended": "あの時は、「そうか」の後の沈黙を自分から終わらせた。今日は呼び出し音が切れるまで、スマホを下ろせなかった。",
-      "relationship_memory:father:father_asked_more": "あの時、もうひと言尋ねると、受話器の向こうから短い笑いが返ってきた。今日は同じ番号から、長い呼び出し音だけが返ってきた。"
+      "relationship_memory:father:father_gangnam_words_held_back": "この前の電話で、{name}はカンナムに行ったら一番に連絡すると言いかけて、やめた。今日は父が電話に出なかったので、何も言えなかった。",
+      "relationship_memory:father:father_quiet_call_ended": "この前の電話で、{name}はろくに話もせず、自分から電話を切った。もう少し聞いておけばよかった。",
+      "relationship_memory:father:father_asked_more": "この前の電話で、{name}が最近どうかと聞くと、父はまあ変わらないと答えた。あのとき、もっと詳しく聞いておけばよかった。"
     },
     "choices": [
       {
@@ -398,11 +398,11 @@
     "title": "四日目のバーコード",
     "description": "壁の時計は、もう交代の時刻を過ぎていた。{name}は最後の棚の前でスキャナーを下ろし、こわばった手首を一度伸ばした。\n\n四日間、同じ通路を行き来したカートが、足元で斜めに止まっていた。",
     "description_memory_if_known": {
-      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "棚の品物は二度数えても十一個だった。入庫票と返品記録には、前日に一個を返品保管箱へ移したのに、システムにはまだ残っているという痕跡があった。原因は見つけたが手首はしびれ、引き継ぎ表は蛍光灯の下で空白のままだった。",
-      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "棚の品物は二度数えても十一個だった。引き継ぎ表には、システム上は12個、棚には11個という数量と、確認時刻を書いた。引き継ぎ表を置いても、空いたままの原因欄が{name}の目に残った。",
-      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "入庫票と返品記録には、前日に一個を返品保管箱へ移したと記されていた。引き継ぎ表にはその記録と、システム上の12個、棚の11個という差異を書いた。棚を数え直していないため、十一個という数字が合っているのか、最後まで気にかかった。",
-      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "棚の品物は数え直しても十一個だった。前日に返品保管箱へ移した一個がシステムに残っている記録も見つけた。引き継ぎ表には、差異と確認時刻、原因をすべて書いた。三つを終えた時には、交代の時刻をとうに過ぎていた。その時になってようやく、{name}は手首と腰が一度にこわばったのを感じた。",
-      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "棚の品物は二度数えても十一個だった。{name}は差異の印の横に、確認時刻と棚の番号を書いた。"
+      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "棚を二度数えても十一個だった。入庫票と返品記録を調べると、前日に一個を返品の保管箱へ移したのに、システムから引いていなかったのだ。理由は分かったが、手首がしびれ、引き継ぎ表はまだ書けていなかった。",
+      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "棚を二度数えても十一個だった。引き継ぎ表には、システム12個、棚11個と書き、確認した時刻も書いた。なぜ一個足りないのかは、最後まで分からなかった。",
+      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "入庫票と返品記録を見ると、前日に一個を返品の保管箱へ移していた。引き継ぎ表に、そのことと、システム12個、棚11個という数字を書いた。だが棚を数え直していないので、11個で合っているのか自信がなかった。",
+      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "棚を数え直しても十一個だった。前日に一個を返品の保管箱へ移して、システムから引いていなかった記録も見つけた。引き継ぎ表に差と確認した時刻、理由まで全部書き終えると、交代の時刻はとっくに過ぎていた。そこでやっと、手首と腰がこわばっているのに気づいた。",
+      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "棚を二度数えても十一個だった。{name}は数が合わないと印をつけ、横に確認した時刻と棚の番号を書いた。"
     },
     "choices": [
       {
@@ -416,11 +416,11 @@
     "title": "合わない一行",
     "description": "青年センターの教室、後ろの席。講師は入庫、出庫、返品と書かれた表を画面に映し、数字の合わない行を探すように言った。\n\n{name}は在庫回転率の式を、手帳に三度書き直した。最初の二度は分母を書き間違え、三度目でようやく見本の表の数字と合った。",
     "description_memory_if_known": {
-      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "画面の数字が合わない行の横に答えを書こうとして、原因を見つけたのに空欄のままにした、先月の引き継ぎ表を思い出した。",
-      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "手帳から目を上げ、画面の数字が合わない行をもう一度見ると、先月、棚の十一個を数え直して差異は書き留めたものの、原因となった記録は見つけられなかった夜を思い出した。{name}は数字の合わない行の前後を、一つずつたどり直した。",
-      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "表の数字をたどっていた手が、少し止まった。先月、数え直せなかった棚の十一個を思い出した。",
-      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "講師が確認する箇所を一つずつ示すと、先月、三つともやり遂げようとして交代の時刻を過ぎた夜を思い出した。",
-      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "画面の数字が合わない行をたどっていた{name}は、先月、差異の印の横に書いた確認時刻と棚の番号を思い出した。"
+      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "先月在庫を数えたとき、{name}は数が合わない理由を見つけたのに、引き継ぎ表を書けなかった。今度は、見つけたらすぐに書くことにした。",
+      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "先月在庫を数えたとき、{name}は一個足りない理由を最後まで見つけられなかった。今度は、数が合わない行の前後を一つずつ確かめた。",
+      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "先月在庫を数えたとき、{name}は棚を数え直さなかったことが気になっていた。今度は、数字を二度ずつ確かめた。",
+      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "先月在庫を数えたとき、{name}は全部終わらせようとして、交代の時刻をだいぶ過ぎてしまった。講師がどこから確かめればいいかを教えると、あのとき知っていればと思った。",
+      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "先月在庫を数えたとき、{name}は数が合わない所に、確認した時刻と棚の番号を書いておいた。今度も、合わない行にまず印をつけた。"
     },
     "choices": [
       {
@@ -456,9 +456,9 @@
     "title": "初めての請求書",
     "description": "6月26日金曜日17:52。{name}は今住んでいる部屋の机で、銀行アプリと手帳を並べて開いた。\n\n{cash_position}。今月の住居費{expense}と、借入利息があればその分も、まだ引き落とされる前だった。受け取る給与があるとしても、それもまだ入っていなかった。\n\n{v2_first_bill_body}\n\n{v2_first_bill_trace}\n\n{v2_first_bill_evidence}\n\nそれぞれの行には、今確認する記録と今日使う時間が書かれていた。どの行を先に読んでも、ほかの行の時刻も一緒に進む。まだ、どの行にも丸はついていなかった。{name}は何から見直すかを決めた。",
     "description_memory_if_known": {
-      "relationship_memory:father:father_neighbor_detail_checked": "手帳には、チェさんに確認した二つの日付と「薬局の袋」が、そのまま書かれていた。",
-      "relationship_memory:father:father_called_again_that_evening": "手帳には、朝のメッセージと、その晩もう一度電話をかけた時刻が、一行ずつ書かれていた。",
-      "relationship_memory:father:father_health_warning_postponed": "6月1日のカレンダーで空けておいた、父に電話するための欄は、そのままだった。"
+      "relationship_memory:father:father_neighbor_detail_checked": "手帳には、チェさんから聞いた日付二つと「薬局の袋」という言葉が書いてあった。",
+      "relationship_memory:father:father_called_again_that_evening": "6月1日の夜、{name}は父にもう一度電話をかけたが、父は出なかった。手帳には、朝に来たメッセージと、夜に電話した時刻が書いてあった。",
+      "relationship_memory:father:father_health_warning_postponed": "6月1日、{name}はチェさんのメッセージを読んだのに、父にかけ直す日を決めなかった。カレンダーのその欄は、まだ空いていた。"
     },
     "choices": [
       {

@@ -2009,6 +2009,12 @@
   ],
   "checks": [
     {
+      "tool": "tools/jiyeon_twenty/play.py --check --case return",
+      "godot": true,
+      "why": "지연의 20분 시연 전용. 다섯 언어의 원고와 영수증 정정, 국숫값, 다음 약속을 격리 실행한다.",
+      "paths": ["tools/jiyeon_twenty/*"]
+    },
+    {
       "tool": "tools/daeun_ep4/check.py",
       "why": "다은 첫 만남 체험 앱과 본편 다섯 언어의 선택 경로, 기억과 시점, 지출, 친밀도",
       "paths": ["tools/daeun_ep4/*", "content/events*/daeun_store.json", "systems/DaeunStore.gd"]

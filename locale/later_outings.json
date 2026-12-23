@@ -63,32 +63,32 @@
     "zh-TW": "介紹費收款人"
   },
   "fees_0": {
-    "ko": "소개인의 손가락이 두 번 두드리던 칸. 누가 받는 돈인지는 아직 듣지 못했다.",
-    "en": "The introducer tapped that box twice. He never said who would collect the fee.",
-    "ja": "紹介人が二度たたいた欄。誰が受け取るかはまだ聞いていない。",
-    "zh-CN": "介绍人敲了两下那一栏。钱归谁，他没说。",
-    "zh-TW": "介紹人敲了兩下那一欄。錢歸誰，他沒說。"
+    "ko": "소개인은 ‘수취인’ 칸을 손가락으로 두 번 두드리기만 했다. 누가 받는 돈인지는 말해 주지 않았다.",
+    "en": "The introducer had only tapped the “recipient” box twice with his finger. He never said who would get the money.",
+    "ja": "紹介人は「受取人」の欄を指で二度たたいただけだった。誰が受け取るお金なのかは言わなかった。",
+    "zh-CN": "介绍人只是用手指在“收款人”那一栏敲了两下。这笔钱给谁，他没说。",
+    "zh-TW": "介紹人只是用手指在「收款人」那一欄敲了兩下。這筆錢給誰，他沒說。"
   },
   "ask_fees": {
     "ko": "상철에게 수취인 내역을 청한다",
     "en": "Ask Sangchul who collects each fee",
     "ja": "サンチョルに受取人の内訳を頼む",
-    "zh-CN": "请尚哲写明收款人",
-    "zh-TW": "請尚哲寫明收款人"
+    "zh-CN": "请相哲写明收款人",
+    "zh-TW": "請相哲寫明收款人"
   },
   "fees_1": {
     "ko": "보낸 지 잠깐 지나 상철이 짧은 답을 보냈다.",
     "en": "A moment later, Sangchul sent a short reply.",
     "ja": "少したってサンチョルから短い返事が来た。",
-    "zh-CN": "过了一会儿，尚哲回了一句。",
-    "zh-TW": "過了一會兒，尚哲回了一句。"
+    "zh-CN": "过了一会儿，相哲回了一句。",
+    "zh-TW": "過了一會兒，相哲回了一句。"
   },
   "read_fees": {
     "ko": "상철의 답장 열기",
     "en": "Read Sangchul’s reply",
     "ja": "サンチョルの返信を読む",
-    "zh-CN": "读尚哲的回复",
-    "zh-TW": "讀尚哲的回覆"
+    "zh-CN": "读相哲的回复",
+    "zh-TW": "讀相哲的回覆"
   },
   "fees_2": {
     "ko": "“소개비는 소개한 사람이 받아. 자료비는 현장 담당자한테 물어봐.”",
@@ -122,8 +122,8 @@
     "ko": "재혁이 잔을 들었다. 원금의 세 배라고 했다.",
     "en": "Jaehyuk picked up his glass. Three times the principal, he’d said.",
     "ja": "ジェヒョクがグラスを持った。元手の三倍、と言った。",
-    "zh-CN": "载赫端起杯子。他说的是本金的三倍。",
-    "zh-TW": "載赫端起杯子。他說的是本金的三倍。"
+    "zh-CN": "宰赫端起杯子。他说的是本金的三倍。",
+    "zh-TW": "宰赫端起杯子。他說的是本金的三倍。"
   },
   "note_pitch": {
     "ko": "‘원금의 세 배’를 적는다",
@@ -133,11 +133,11 @@
     "zh-TW": "寫下「本金的三倍」"
   },
   "pitch_1": {
-    "ko": "원금의 세 배. 그 밑에는 계산을 적을 자리가 남았다.",
-    "en": "Three times the principal. There was room below for the arithmetic.",
-    "ja": "元手の三倍。その下に計算を書く余白がある。",
-    "zh-CN": "本金的三倍。下面还空着一行，能写算式。",
-    "zh-TW": "本金的三倍。下面還空著一行，能寫算式。"
+    "ko": "원금의 세 배. 어떻게 세 배가 되는지는 아직 못 들었다.",
+    "en": "Three times the principal. He still hadn’t heard how it would triple.",
+    "ja": "元手の三倍。どうやって三倍になるのかは、まだ聞いていない。",
+    "zh-CN": "本金的三倍。怎么变成三倍，还没听他说。",
+    "zh-TW": "本金的三倍。怎麼變成三倍，還沒聽他說。"
   },
   "ask_pitch": {
     "ko": "수첩을 돌려 세 배의 근거를 묻는다",
@@ -147,11 +147,11 @@
     "zh-TW": "把本子轉過去，問三倍是怎麼算的"
   },
   "pitch_2": {
-    "ko": "재혁은 펜을 받지 않았다. “내가 계산한 건 아니야.” 수첩에는 내가 쓴 한 줄만 남았다.",
-    "en": "He didn’t take the pen. “I didn’t run the numbers myself.” My line was still the only one on the page.",
-    "ja": "彼はペンを取らなかった。「俺が計算したわけじゃない」。手帳には自分の字だけが残った。",
-    "zh-CN": "他没接笔。“不是我算的。”本子上还是只有我写的那一行。",
-    "zh-TW": "他沒接筆。「不是我算的。」本子上還是只有我寫的那一行。"
+    "ko": "재혁은 펜을 받지 않았다. “내가 계산한 건 아니야.” 누가 계산했는지도 말하지 않았다.",
+    "en": "He didn’t take the pen. “I didn’t run the numbers myself.” He didn’t say who had, either.",
+    "ja": "彼はペンを取らなかった。「俺が計算したわけじゃない」。誰が計算したのかも言わなかった。",
+    "zh-CN": "他没接笔。“不是我算的。”是谁算的，他也没说。",
+    "zh-TW": "他沒接筆。「不是我算的。」是誰算的，他也沒說。"
   },
   "ticket": {
     "ko": "부산행 표",
@@ -395,8 +395,8 @@
     "ko": "집에서 수첩을 다시 폈다. 세 배라는 숫자 아래, 재혁에게 내밀었던 한 줄이 비어 있었다.",
     "en": "At home I opened my notebook. Beneath the three, the line I’d offered Jaehyuk was still blank.",
     "ja": "家で手帳を開いた。三倍という数字の下に、ジェヒョクに向けた一行が空いていた。",
-    "zh-CN": "回家打开本子，三倍那个数字下面，留给载赫写的那一行还是空的。",
-    "zh-TW": "回家打開本子，三倍那個數字下面，留給載赫寫的那一行還是空的。"
+    "zh-CN": "回家打开本子，三倍那个数字下面，留给宰赫写的那一行还是空的。",
+    "zh-TW": "回家打開本子，三倍那個數字下面，留給宰赫寫的那一行還是空的。"
   },
   "soup_table": {
     "ko": "토요일 저녁 일곱 시, 고시원 골목 끝 국밥집. 벽 쪽 자리에 먼저 와 있던 현수가 맞은편 의자에서 외투를 집어 무릎에 올려놨다.",

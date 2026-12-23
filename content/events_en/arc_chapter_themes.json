@@ -138,8 +138,8 @@
     "title": "That Saying About Money",
     "description": "It was late, but {name} couldn't sleep. He pulled up the first year's bank transactions on his phone and set a blank sheet of paper on the desk.\n\nMoney attracts money. At first he'd thought it was something rich people told themselves. On the sheet, he wrote 1 million won and 10 million won side by side. He worked out what the same rate of return would give him in each case. The second figure had an extra digit.\n\nHe could see it working the other way, too. Without money of his own, he could end up doing nothing but paying interest. Start far enough behind and the gap widens even at the same speed.\n\nThat night, {name} learned that hope and anger could start with the same number.",
     "description_memory_if_known": {
-      "m3_ledger_reasons_named": "In the ledger from that first March, similar amounts belonged to a late finish on one line and the meal that got him through the next day on another. Writing down the reasons had made the structure visible first.",
-      "m3_ledger_totals_only": "That first March, he had reconciled the total and stopped there. The figures were exact; only a full year of entries revealed why equal amounts could carry different weight."
+      "m3_ledger_reasons_named": "In March of the first year, {name} had written the reason beside each amount he spent. 'Finished late.' 'Skipped a meal.' Thanks to those notes, he could still tell at a glance why he had spent the money.",
+      "m3_ledger_totals_only": "In March of the first year, {name} had only checked the total and hadn't written down why he spent the money. Looking at it again now, there were several lines he couldn't remember the reason for."
     },
     "choices": [
       {
@@ -369,9 +369,9 @@
     "id": "arc_y4_three_promises",
     "title": "Three Places, One Weekend",
     "description_memory_if_known": {
-      "never_stop": "The choice to keep moving at the crosswalk remained in this calendar. Packing in all three commitments could ruin all three while pretending to protect one.",
-      "pivoted_to_safe": "As on the day he changed direction to cap the loss, he had to mark the channel he would surrender first. Safety did not mean writing that all three could still fit.",
-      "plays_hand": "At the crosswalk, he had listed money, skills, and people to contact under separate headings. He still had to check which entries he could use this weekend."
+      "never_stop": "In the third year, standing at the crosswalk, {name} had decided to push ahead without changing his plan. But no matter how hard he pushed today, he couldn't be in all three places.",
+      "pivoted_to_safe": "In the third year, standing at the crosswalk, {name} had crossed out the parts of his plan that asked too much of him. Keeping all three promises today would be asking too much, too.",
+      "plays_hand": "In the third year, standing at the crosswalk, {name} had written down the money, skills, and contacts he had and put the note in his wallet. But what he was short of today wasn't money or people. It was time."
     },
     "description": "Saturday, 3:18 p.m. Three times overlapped on {name}'s phone. At four he had a call to reconcile the medication chart with the ward where Dad had been admitted again; at four thirty, a review of the deal's source terms; at five, a promise with Daeun outside the convenience store where they first met. Once travel was included, he could keep only one.\n\nDaeun wrote, ‘I'll wait where we first agreed.’ The deal lead would hold the review seat only until 4:40. Dad had limited access to the ward phone and would answer once, at four. No one canceled another promise for him.\n\n{name}'s thumb hovered over the three alerts. The clock at the top of the screen turned to 3:19.",
     "choices": [
@@ -417,9 +417,9 @@
     "id": "arc_y4_three_promises_deal_only",
     "title": "A Witness Through the Speaker",
     "description_memory_if_known": {
-      "never_stop": "The choice to keep moving at the crosswalk remained in this calendar. Packing in all three commitments could ruin all three while pretending to protect one.",
-      "pivoted_to_safe": "As on the day he changed direction to cap the loss, he had to mark the channel he would surrender first. Safety did not mean writing that all three could still fit.",
-      "plays_hand": "At the crosswalk, he had listed money, skills, and people to contact under separate headings. He still had to check which entries he could use this weekend."
+      "never_stop": "In the third year, standing at the crosswalk, {name} had decided to push ahead without changing his plan. But no matter how hard he pushed today, he couldn't be in all three places.",
+      "pivoted_to_safe": "In the third year, standing at the crosswalk, {name} had crossed out the parts of his plan that asked too much of him. Keeping all three promises today would be asking too much, too.",
+      "plays_hand": "In the third year, standing at the crosswalk, {name} had written down the money, skills, and contacts he had and put the note in his wallet. But what he was short of today wasn't money or people. It was time."
     },
     "description": "Saturday, 3:18 p.m. Three times overlapped on {name}'s phone: a four o'clock call with the ward where Dad had been admitted again, a four-thirty review of the source terms, and the 5:10 cutoff for his own after-hours clinic. His fingertips had been trembling since morning.\n\nThe ward could connect once at four. The deal lead had already charged a seat deposit. The clinic instructions said intake existed only if the patient arrived and showed identification. No one else could enter any of the three windows for him.\n\n{name} pressed his shaking hands between his knees and scrolled the three alerts up and down.",
     "choices": [
@@ -442,9 +442,9 @@
     "title": "Daeun at Two A.M.",
     "description": "At 2:12 a.m., the bell rang for the third time. When {name} opened the door, Daeun saw his sweat-soaked shirt, shaking hand, and the cup on the floor. She stopped one step short. \"{name}, may I hold your arm? Or should I call emergency services first?\"\n\nThe laptop showed a file deadline of 2:30. After-hours intake was an eleven-minute taxi ride away; eighteen minutes remained to finish the file. He could not do both.\n\nDaeun stood in the entryway, looking only at {name}'s wrist.",
     "description_memory_if_known": {
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "Just before this, {name} had called the ward and confirmed Tuesday's medication-review time with Dad. That call did not decide the medical outcome, and tonight still left a real choice between his own body and the deadline.",
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "Earlier, {name} had allowed for travel time and set down a time to return in his calendar. Tonight he looked between the laptop's deadline and the late-night clinic information. Daeun was still waiting in front of him, watching his trembling wrist.",
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": "Just before this, {name} had confirmed another source-contract review seat and its added deposit. The recovered review time sharpened tonight's deadline but did not examine his trembling hand."
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "Not long ago, {name} had missed a call to check his father's medicine and rescheduled it for Tuesday. This time it was his own body that had given out.",
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "Not long ago, {name} had set a new time for a promise he had missed and even written the travel time on his calendar. This time it was his own body that had given out.",
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": "Not long ago, {name} had missed a contract review and rescheduled it for six o'clock on Wednesday. This time it was his own body that had given out."
     },
     "choices": [
       {
@@ -490,9 +490,9 @@
     "title": "The Door Still Shut",
     "description": "At 2:12 a.m., {name} sat on the floor by his door with an after-hours help page open. His fingertips shook, and a tight line ran from his left temple into his neck. The screen held an emergency-call button, a file deadline of 2:30, and the final intake time.\n\nThe corridor sensor light went off and on again. The cold of the floor tiles came up through his trousers, and the palm gripping his phone was slick. Only the laptop fan kept a steady hum deeper in the room.\n\nUnless {name} spoke, no one knew what was happening to his body.",
     "description_memory_if_known": {
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "Just before this, {name} had called the ward and confirmed Tuesday's medication-review time with Dad. The call did not decide the medical outcome, and no new person appeared to handle his own care tonight.",
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "Earlier, {name} had allowed for travel time and set down a time to return in his calendar. Tonight the screen held a 2:30 deadline and the last intake time. His fingertips trembled as he read the same line again.",
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": "Just before this, {name} had confirmed another source-contract review seat and its added deposit. The recovered review time sharpened tonight's deadline but did not examine his trembling hand."
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "Not long ago, {name} had missed a call to check his father's medicine and rescheduled it for Tuesday. This time it was his own body that had given out.",
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "Not long ago, {name} had set a new time for a promise he had missed and even written the travel time on his calendar. This time it was his own body that had given out.",
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": "Not long ago, {name} had missed a contract review and rescheduled it for six o'clock on Wednesday. This time it was his own body that had given out."
     },
     "description_if_known": {
       "hyunsu_reconnected": "At 2:12 a.m., a reconnected Hyunsu saw {name}'s fingertips shake on a video call. The room behind Hyunsu on the screen was dark. \"Hyung, read your address to emergency services first. I won't end the call.\"\n\nThe laptop showed the deadline of 2:30 and the final after-hours intake time. Hyunsu could neither call nor open the door for him."
@@ -666,7 +666,7 @@
     "title": "The Co-Obligor Box Left Blank",
     "description": "The proposal before the deal lead named Hangang First Finance as lender, 180 million won as principal, November 30, 2030 as maturity, and the project interest plus any deposit-return claim {name} held as collateral. The co-obligor box was blank, and no other person's name entered the room.\n\n\"One other name restores the scale. It does not have to be a lover,\" the lead said.",
     "description_memory_if_known": {
-      "arc_y4_family_no_partner": "The earlier family-table record had no partner who might attend. This co-obligor box could not be filled by inventing a lover or friend later; only terms {name} actually filed under his own name remained."
+      "arc_y4_family_no_partner": "For the last family dinner, too, {name} had no partner to bring along. There was still no one he could ask to put a name here."
     },
     "choices": [
       {
@@ -711,10 +711,10 @@
     "description": "11:47 p.m. The virtual account the billing office at Changwon Sungsim Hospital had sent was due by 11:59 tonight. 487,300 won. Miss it, and he'd have to request a new account.\n\n{name}'s fingertips had been trembling since evening. Seoul East After-Hours Clinic stopped taking patients at midnight. And the night nurse on his father's ward had left a text: at 11:50, before shift change, she wanted to go over the medication list, transfer hospital, and contact order with family.\n\nDaeun had come after {name}'s message and was standing just inside the door. She looked down at {name}'s hands. \"{name}, your hands are shaking. Just do one thing you can do right now.\"\n\nDaeun waited. {name} laid the phone on the desk and steadied his trembling hand against the wood beside it.",
     "description_memory_if_known": {
       "arc_y4_borrowed_name_reduced_to_self": "Earlier, {name} had struck the other names from the documents and left only a reduced proposal in his own name. He lowered his trembling hand beside tonight's bill.",
-      "arc_y4_borrowed_name_partner_review_only": "Earlier, he had handed the other person only a review copy of the documents, and asked for neither name nor signature.",
-      "arc_y4_borrowed_name_withdrew_request": "Earlier, {name} had withdrawn the request to borrow someone else's name. That deal closed the same day.",
-      "arc_y4_borrowed_name_own_name_counteroffer": "Earlier, he had submitted a counteroffer in his own name only and received a reference number. No approval text had come yet.",
-      "arc_y4_borrowed_name_requested_complete_terms": "Earlier, {name} had paused the process and asked first for the full terms: lender, principal, maturity, collateral. They hadn't arrived yet."
+      "arc_y4_borrowed_name_partner_review_only": "Not long ago, {name} had only shown the other person a copy of the contract. He hadn't asked for a name or a signature.",
+      "arc_y4_borrowed_name_withdrew_request": "Not long ago, {name} had taken back his request to borrow someone's name. The deal was off from that day on.",
+      "arc_y4_borrowed_name_own_name_counteroffer": "Not long ago, {name} had applied again with only his own name on it and received a reference number. No text saying it was approved had come yet.",
+      "arc_y4_borrowed_name_requested_complete_terms": "Not long ago, {name} had asked them to first send the paper saying who was lending how much, until when, and against what. It hadn't come yet."
     },
     "choices": [
       {
@@ -737,10 +737,10 @@
     "description": "11:47 p.m. The virtual account the billing office at Changwon Sungsim Hospital had sent was due by 11:59 tonight. 487,300 won. Miss it, and he'd have to request a new account.\n\n{name}'s fingertips had been trembling since evening. Seoul East After-Hours Clinic stopped taking patients at midnight. And the night nurse on his father's ward had left a text: at 11:50, before shift change, she wanted to go over the medication list, transfer hospital, and contact order with family.\n\nFrom Busan, Jiyeon watched his face through the video call. She wrote the three times down on paper. \"Oppa, pick one. Try all three and you'll finish none.\"\n\nJiyeon held the paper up to the camera. At the top she had written 11:50.",
     "description_memory_if_known": {
       "arc_y4_borrowed_name_reduced_to_self": "Earlier, {name} had struck the other names from the documents and left only a reduced proposal in his own name. He lowered his trembling hand beside tonight's bill.",
-      "arc_y4_borrowed_name_partner_review_only": "Earlier, he had handed over only a review copy of the loan papers, and asked for neither name nor signature.",
-      "arc_y4_borrowed_name_withdrew_request": "Earlier, {name} had withdrawn the request to borrow someone else's name. That deal closed the same day.",
-      "arc_y4_borrowed_name_own_name_counteroffer": "Earlier, he had submitted a counteroffer in his own name only and received a reference number. No approval text had come yet.",
-      "arc_y4_borrowed_name_requested_complete_terms": "Earlier, {name} had paused the process and asked first for the full terms: lender, principal, maturity, collateral. They hadn't arrived yet."
+      "arc_y4_borrowed_name_partner_review_only": "Not long ago, {name} had only shown the other person a copy of the contract. He hadn't asked for a name or a signature.",
+      "arc_y4_borrowed_name_withdrew_request": "Not long ago, {name} had taken back his request to borrow someone's name. The deal was off from that day on.",
+      "arc_y4_borrowed_name_own_name_counteroffer": "Not long ago, {name} had applied again with only his own name on it and received a reference number. No text saying it was approved had come yet.",
+      "arc_y4_borrowed_name_requested_complete_terms": "Not long ago, {name} had asked them to first send the paper saying who was lending how much, until when, and against what. It hadn't come yet."
     },
     "choices": [
       {
@@ -763,10 +763,10 @@
     "description": "11:47 p.m. The virtual account the billing office at Changwon Sungsim Hospital had sent was due by 11:59 tonight. 487,300 won. Miss it, and he'd have to request a new account.\n\n{name}'s fingertips had been trembling since evening. Seoul East After-Hours Clinic stopped taking patients at midnight. And the night nurse on his father's ward had left a text: at 11:50, before shift change, she wanted to go over the medication list, transfer hospital, and contact order with family.\n\n{name} was alone in the room. Three notifications were stacked at the top of his phone. The back of his trembling hand knocked the water glass on the desk once.\n\n{name} nudged the glass away from his phone. The water under its base left a broken ring on the desk.",
     "description_memory_if_known": {
       "arc_y4_borrowed_name_reduced_to_self": "Earlier, {name} had struck the other names from the documents and left only a reduced proposal in his own name. He lowered his trembling hand beside tonight's bill.",
-      "arc_y4_borrowed_name_partner_review_only": "Earlier, he had handed the other person only a review copy of the documents, and asked for neither name nor signature.",
-      "arc_y4_borrowed_name_withdrew_request": "Earlier, {name} had withdrawn the request to borrow someone else's name. That deal closed the same day.",
-      "arc_y4_borrowed_name_own_name_counteroffer": "Earlier, he had submitted a counteroffer in his own name only and received a reference number. No approval text had come yet.",
-      "arc_y4_borrowed_name_requested_complete_terms": "Earlier, {name} had paused the process and asked first for the full terms: lender, principal, maturity, collateral. They hadn't arrived yet."
+      "arc_y4_borrowed_name_partner_review_only": "Not long ago, {name} had only shown the other person a copy of the contract. He hadn't asked for a name or a signature.",
+      "arc_y4_borrowed_name_withdrew_request": "Not long ago, {name} had taken back his request to borrow someone's name. The deal was off from that day on.",
+      "arc_y4_borrowed_name_own_name_counteroffer": "Not long ago, {name} had applied again with only his own name on it and received a reference number. No text saying it was approved had come yet.",
+      "arc_y4_borrowed_name_requested_complete_terms": "Not long ago, {name} had asked them to first send the paper saying who was lending how much, until when, and against what. It hadn't come yet."
     },
     "choices": [
       {

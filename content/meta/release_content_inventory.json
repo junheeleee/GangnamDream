@@ -591,7 +591,7 @@
         "expected_event_count": 140,
         "expected_file_count": 40,
         "expected_ids_sha256": "53729d04b2b9ca9e5fa86378729776e9d9a7973db791a7b81a28ca4a3519cc44",
-        "expected_content_sha256": "8a399a3b94804c3c853d74e9f23771aad2cf12073a7f1ad8cfa5ab1fcc0256a8"
+        "expected_content_sha256": "f2a0e8c833ef3f575269f8e212cf3d370cedf37956339ebf86af39f6117163c2"
       },
       "facts": [
         {
@@ -664,7 +664,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost"],
-        "expected_event_count": 127, "expected_file_count": 25, "expected_ids_sha256": "1bf865fee6d0e26939a9b010fdab1cee6ac3667671c4ae316140c30b4c437f1c", "expected_content_sha256": "a9ec5e4215ddd0293dfbbe8ca2dea0eb81a8dc3da21a58d3ad12d2ffd80666fe"
+        "expected_event_count": 127, "expected_file_count": 25, "expected_ids_sha256": "1bf865fee6d0e26939a9b010fdab1cee6ac3667671c4ae316140c30b4c437f1c", "expected_content_sha256": "63d907b0a6ffb5d21d8f7892cbd452a7adaac96003db0767678227de18504b91"
       },
       "facts": [
         {
@@ -722,8 +722,8 @@
         "categories": [], "tags": [],
         "tokens_ko": ["폭행", "폭력", "구타", "뺨", "주먹", "피투성이", "선혈", "살해", "칼로 찔", "목을 졸", "무릎에 피", "앞바퀴를 쳤", "충돌"],
         "tokens_en": ["assault", "violence", "beaten", "slapped", "punched", "bloodied", "murder", "stabbed", "strangled", "knee was bleeding", "clipped the front wheel"],
-        "reviewed_search_noise_ids": ["arc_sangchul_confrontation", "cafe_bluff_caught", "callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
-        "expected_event_count": 14, "expected_file_count": 12, "expected_ids_sha256": "d1029e9d3d794c325d71c5d69785b0b38ad8c90c59f9965130e47525ca7970bc", "expected_content_sha256": "62b6e05e4d9ed5e8f83d98afde4cbcf887cd9aa3b90cb04ef776ef91568fe073"
+        "reviewed_search_noise_ids": ["cafe_bluff_caught", "callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
+        "expected_event_count": 13, "expected_file_count": 11, "expected_ids_sha256": "c44a0a7624a24d831d537a4eeca08bee5a29367be4de6a806599ac39c936b6d8", "expected_content_sha256": "3d8f17c921e9a703acbe68b9e3e05cdea28431a4bc37cb28bb2fce8a2906c3c6"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 123, "expected_file_count": 45, "expected_ids_sha256": "21a4de9471c26dccbd0f78bb97f1dfa6a83304f182b9c1571d03671f3f56ca39", "expected_content_sha256": "70fa048bbc752e91c094722e9f1d207653e8a354f4a4c5d034133c19d28a30c9"
+        "expected_event_count": 123, "expected_file_count": 45, "expected_ids_sha256": "21a4de9471c26dccbd0f78bb97f1dfa6a83304f182b9c1571d03671f3f56ca39", "expected_content_sha256": "fa681ab249caad748785544cbe9b2aacfdf32205a351f809787940e3824143a9"
       },
       "facts": [
         {
@@ -893,7 +893,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_year3_close"],
-        "expected_event_count": 81, "expected_file_count": 39, "expected_ids_sha256": "a018e9e3c8804af975341721ddbfe065c4de40f98dd504c56fcdbd1649eb6ab3", "expected_content_sha256": "a2bd30645f29fd05ada364d8441f0cb3c8bfcb2a924d79ce44298cce2e22ddb4"
+        "expected_event_count": 81, "expected_file_count": 39, "expected_ids_sha256": "a018e9e3c8804af975341721ddbfe065c4de40f98dd504c56fcdbd1649eb6ab3", "expected_content_sha256": "c136cc6f579aef5ffb1b561dda02a6f088e36d3fc41e427ade474032e2479b84"
       },
       "facts": [
         {
