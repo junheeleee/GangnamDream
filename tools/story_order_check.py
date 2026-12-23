@@ -275,6 +275,36 @@ def store_campaign(original):
     return dict(original, cases=cases, routes=routes), profiles
 
 
+def room_campaign(reference):
+    """Only visitors drew another tie-breaker when the fee became optional.
+
+    Do not touch the migration or convenience-store records. A changed scene
+    before or during the visit, even on a patched path, must still fail.
+    """
+    import copy
+    data = load(HERE / "story_order_room.json")
+    routes = copy.deepcopy(reference["routes"])
+    require(data["parent"] == fingerprint(routes), "wrong pre-viewing reference")
+    for name, patch in data["routes"].items():
+        prior = routes[name]
+        visits = [w for w, ids in enumerate(prior["weeks"], 1) if "arc_y1_room_viewing" in ids]
+        require(visits == [33] and len(prior["weeks"]) == WEEKS, f"{name}: not a viewing route")
+        require(set(patch) == {"weeks", "decisions", "ending", "observed"} and
+                len(patch["decisions"]) == 64 and patch["decisions"] != prior["decisions"] and
+                patch["ending"], f"{name}: invalid viewing outcome")
+        for number, ids in patch["weeks"].items():
+            week = int(number)
+            require(visits[0] < week <= WEEKS and str(week) == number and
+                    isinstance(ids, list) and all(isinstance(i, str) and i for i in ids)
+                    and "arc_y1_room_viewing" not in ids and ids != prior["weeks"][week - 1],
+                    f"{name}: invalid post-viewing week {number}")
+            prior["weeks"][week - 1] = ids
+        for field in ("decisions", "ending", "observed"):
+            prior[field] = patch[field]
+    coverage({k: v for k, v in routes.items() if len(v["weeks"]) == WEEKS})
+    return dict(reference, routes=routes)
+
+
 def verify(root, reference, profiles):
     source = root / "profiles.json"
     require(load(source)["profiles"] == profiles, "inputs changed")
@@ -422,6 +452,7 @@ def main():
     profiles = profiles_for(reference)
     validate_reference(reference, profiles)
     reference, profiles = store_campaign(reference)
+    reference = room_campaign(reference)
     if args.self_test:
         self_test()
         return

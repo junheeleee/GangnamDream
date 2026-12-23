@@ -5260,6 +5260,7 @@
         "tools/story_order_check.py",
         "tools/story_order_reference.json",
         "tools/story_order_store.json",
+        "tools/story_order_room.json",
         "tools/FullGameRuntimeTrace.gd",
         "tools/FullStoryPolicyRun.gd",
         "tools/RomanceChoiceReplay.gd",

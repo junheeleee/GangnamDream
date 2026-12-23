@@ -134,6 +134,14 @@ func _check_receipts() -> void:
 				_fail(tag + "wrong cash or equity")
 			if int(row.get("lease_cash", 0)) != -deposit or int(row.get("choice_cash", 0)) != -deposit - fee or int(row.get("room_fee", -1)) != (-1 if index == 1 else fee):
 				_fail(tag + "ledger mixed fee and deposit")
+			# Only the brokerage fee is spent. The deposit moves to the lease line.
+			var cash: Dictionary = game._month_cash_causes({
+				"baseline_turn": 33, "closing_turn": 36, "complete_month": true,
+				"routine_cash": 0, "monthly_income": 0, "housing_expense": 0,
+				"loan_interest": 0, "other_cash": -deposit - fee, "deposit_change": deposit,
+			})
+			if int(cash.get(FILM.line("lease_transfer"), 0)) != -deposit or int(cash.get(choice.text, 0)) != -fee:
+				_fail(tag + "monthly cash lines lost or double-counted the fee")
 			if not FILM.room_offer() or row.get("result") != GameState.format_event_text(result):
 				_fail(tag + "wrong receipt prose")
 			if GameState.apply_choice(event, choice) or GameState.money != 8_000_000 - deposit - fee:
