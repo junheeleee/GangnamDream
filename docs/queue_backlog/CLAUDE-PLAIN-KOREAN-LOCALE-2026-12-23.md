@@ -6,7 +6,7 @@
 
 ## 파일
 
-`plain-korean/locale_lines.json`. 5개 국어, `{파일: {키: {언어: 새 문장}}}`. 모두 614줄이다.
+`plain-korean/locale_lines.json`. 5개 국어, `{파일: {키: {언어: 새 문장}}}`. 모두 818줄이다. `chapter_story`의 키는 `28/b`처럼 달과 칸을 빗금으로 이었다.
 
 - `locale/career_years.json` 225줄
 - `locale/career_timing.json` 102줄
@@ -15,6 +15,9 @@
 - `locale/career_life.json` 34줄
 - `locale/life_review.json` 46줄
 - `locale/year_five_choices.json` 9줄
+- `locale/life_paths.json` 194줄 (수첩의 목표 이야기와 자영업 세 갈래. 세 업종에 복사된 같은 문장 포함)
+- `locale/year_one_continuity.json` 6줄
+- `locale/chapter_story.json` 4줄
 
 ## 고친 기준
 
@@ -34,6 +37,9 @@
 | `life_review.clock` | 근무표에 남은 %d번의 일. 마지막 날에도 손은 먼저 퇴근 칸을 찾았다. | 근무표를 세어 보니 모두 %d번 일했다. 마지막 날에도 몇 시에 끝나는지부터 봤다. |
 | `after_choice.closing_0` | 밖에 나가서 세 걸음 갔다가 돌아왔다. 초인종에 손을 댔다. 불이 켜졌고 반대쪽에서 익숙한 소리가 났다. 그 안에 내가 살고 있었다. 민준은 의식하지 못한 채로 벨을 한 번 더 눌렀다. 창원 집 초인종을 누르던 것처럼. | 양복을 입은 채 현관 밖으로 나가 문을 닫았다. 자기 집 초인종을 눌러 봤다. 안에서 벨 소리가 났다. 밖에서 들으니 꼭 남의 집 같았다. 민준은 한 번 더 눌렀다. 창원 집에 내려갈 때마다 그랬던 것처럼. |
 | `career_life.store_case2_echo1` | 교대자가 매출표를 접었다. 접힌 선 위로 새벽 네 명이 보였다. | 교대자와 시간별로 매출을 다시 셌다. 새벽에 온 손님 네 명이 그제야 표에 나타났다. |
+| `life_paths.proEnd` | 강의가 끝난 뒤 내 풀이를 뒤집는 답안이 왔다. 강사 이름 옆에 빨간 물음표가 달렸다. | 강의를 들은 학생이 내 풀이가 틀렸다며 자기 답을 보내왔다. 읽어 보니 그쪽이 맞았다. |
+| `life_paths.freeEnd0` | 두 사람이 그린 선은 빵집 앞에서 만났다. | 기사님과 새벽길을 같이 걸으며 지도를 그렸다. 둘 다 제일 먼저 표시한 데가 빵집이었다. |
+| `life_paths.coverGrow` | 옆 작업선의 임차인이 나갔다. 우리 반품 도장이 이제는 두 줄을 맡을 만큼 닳았다. | 옆 작업 구역을 쓰던 업체가 나갔다. 그 자리까지 빌리면 일을 두 배로 받을 수 있다. |
 
 ## 넣을 때 (Codex)
 
@@ -41,12 +47,15 @@
 - 화면 글이 전보다 길다. 직업 화면은 대체로 두세 문장이고, 가장 긴 `lane`·`slot`은 세 문단이다. 선택 카드와 겹치지 않는지 화면에서 봐야 한다.
 - 이 묶음을 시험 사본에 넣고 정적 검사 76개를 돌렸다. 앞 묶음에서 이미 알린 것 말고 새로 깨진 검사는 없다. 게임을 띄워 보지는 않았다.
 - 전에 없던 사실을 둘 더했다. 받아들일지 정해 달라. 직업 1: 심야 영업을 그대로 하기로 함(`job_01_2_end0`). 직업 4: 녹음 속 손님이 마지막에 웃는 6초를 빼 달라고 함(`job_04_2_end1`).
+- 수첩 이야기에서도 둘을 정해 달라. 창원 집 문턱을 “잴 수 있겠나”에서 “깎을 수 있겠나”로 바꿨다(`familyEnd`). 강의에서 학생의 답이 맞았다고 분명히 했다(`proEnd`).
 
 ## 읽었지만 두고 온 것
 
 - `after_choice`의 긴 장면은 대체로 괜찮아서 못 알아듣겠는 줄만 고쳤다.
 - `year_five_choices`의 대출 서류 장면(`desk_*`, `window_*`, `filed_*`, `applied_*`)은 읽기 어렵다. 5년 차 원고가 들어가면 바뀔 자리라 손대지 않았다. 원고를 안 쓰기로 하면 다시 써야 한다.
 
+- `life_threads`(게시판 이야기)와 `year_one_continuity`(1년 차 연결)는 대체로 잘 읽힌다. 게시판 이야기는 고치지 않았다.
+
 ## 아직 안 읽은 것
 
-`late_choices`, `life_paths`, `life_threads`, `year_one_continuity`, `return_visit`, `seoul_*`, `chapter_story`, `sunday`, 사건 파일 안의 회상 182칸.
+`late_choices`, `return_visit`, `seoul_*`, `sunday`, `fourth_year`, `fifth_promises`, 사건 파일 안의 회상 182칸.

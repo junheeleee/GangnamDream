@@ -306,7 +306,7 @@
    "en": "The day the new driver finished a first shift alone, the retired one called me. “Everything okay? Let’s all get something to eat.”",
    "ja": "後任が初めて一人で仕事を終えた日、辞めた運転手さんから電話が来た。「変わりないか？みんなで飯でも食おう」",
    "zh-CN": "接班人第一次独自干完活那天，退下来的师傅打来电话：“没什么事吧？大家一起吃个饭。”",
-   "zh-TW": "接班人第一次獨自幹完活那天，退下來的師傅打來電話：「沒什麼事吧？大家一起吃個飯。」"
+   "zh-TW": "接班人第一次獨自做完工作那天，退下來的師傅打來電話：「沒什麼事吧？大家一起吃個飯。」"
   },
   "job_03_3_end1": {
    "ko": "후임이 인계서를 컴퓨터에 저장했다. 파일 이름을 보니 그만둔 기사님 이름이었다.",
@@ -2156,7 +2156,7 @@
    "en": "The shift lead tapped the same line on the screen twice. “Two people worked, but there’s only one employee number.”",
    "ja": "班長が画面の同じ行を二回指した。「働いたのは二人なのに、社員番号が一つなんです」",
    "zh-CN": "班长在屏幕上同一行点了两下：“干活的是两个人，工号却只有一个。”",
-   "zh-TW": "班長在螢幕上同一行點了兩下：「幹活的是兩個人，員工編號卻只有一個。」"
+   "zh-TW": "班長在螢幕上同一行點了兩下：「工作的是兩個人，員工編號卻只有一個。」"
   },
   "job_12_relay": {
    "ko": "주간조와 야간조에서 두 사람이 같은 사원 번호로 출근했다. 프로그램이 중복이라며 한 줄을 지우면 한 사람은 하루치 일당을 못 받는다.",
@@ -2515,7 +2515,7 @@
    "en": "In the last year I did the ten weeks myself. Only when it was over did I ask the people I’d worked with if they’d eaten.",
    "ja": "最後の年は、十週間自分で仕事を受け持った。終わってからやっと、一緒に働いた人たちにご飯は食べたかと聞いた。",
    "zh-CN": "最后一年，那十周的工作是我自己做的。直到结束，我才问一起干活的人吃饭了没有。",
-   "zh-TW": "最後一年，那十週的工作是我自己做的。直到結束，我才問一起幹活的人吃飯了沒有。"
+   "zh-TW": "最後一年，那十週的工作是我自己做的。直到結束，我才問一起工作的人吃飯了沒有。"
   },
   "office_last0": {
    "ko": "첫날 내 이름을 틀리게 적어 줬던 낡은 명찰을 서랍에서 꺼냈다. 신입 명찰은 이름을 두 번 확인하고 건넸다.",
@@ -3616,7 +3616,7 @@
    "en": "It was Minjun who had told Jaehyuk they should work together. Did this person know that too? He copied the number in the chat window onto a piece of paper.",
    "ja": "ジェヒョクに一緒にやろうと先に言ったのはミンジュンだった。この人はそれも知って聞いているのだろうか。ミンジュンはチャットに出た番号を紙に書き写した。",
    "zh-CN": "是敏俊先对宰赫说要一起干的。这个人是不是连这个也知道，才来问的？敏俊把对话框里的号码抄在了纸上。",
-   "zh-TW": "是敏俊先對宰赫說要一起幹的。這個人是不是連這個也知道，才來問的？敏俊把對話框裡的號碼抄在了紙上。"
+   "zh-TW": "是敏俊先對宰赫說要一起做的。這個人是不是連這個也知道，才來問的？敏俊把對話框裡的號碼抄在了紙上。"
   },
   "outside_3": {
    "ko": "상철에게 갚으라고는 했는데 얼마를 갚으라는 말은 못 했다. 아버지가 매달 낸 이자도 있고 어머니가 친척한테 빌려 온 돈도 있어서, 다 하면 얼마인지 민준도 몰랐다.",
@@ -3723,7 +3723,7 @@
    "en": "My name was left off the unloading list. An older guy I work with offers to split his share with me.",
    "ja": "荷下ろしの名簿から僕の名前が漏れていた。一緒に働く先輩が、自分の仕事を半分分けてくれるという。",
    "zh-CN": "卸货名单上漏了我的名字。一起干活的大哥说，把他的活分一半给我。",
-   "zh-TW": "卸貨名單上漏了我的名字。一起幹活的大哥說，把他的活分一半給我。"
+   "zh-TW": "卸貨名單上漏了我的名字。一起工作的大哥說，把他的活分一半給我。"
   },
   "scan": {
    "ko": "상자마다 바코드가 하나 더 붙어 있는 걸 알아챘다. 그걸 찍으면 주소가 같은 상자를 한 번에 넘길 수 있다.",
@@ -3856,7 +3856,7 @@
    "en": "We worked together right through my last dawn. There were four customers, but the clerk had ordered one lunch more. It was for me.",
    "ja": "最後の明け方まで一緒に働いた。客は四人なのに、新人は弁当を一つ多く頼んでいた。僕の分だった。",
    "zh-CN": "我们一起干到最后一个清晨。客人是四位，店员却多订了一份便当，是给我的。",
-   "zh-TW": "我們一起幹到最後一個清晨。客人是四位，店員卻多訂了一份便當，是給我的。"
+   "zh-TW": "我們一起做到最後一個清晨。客人是四位，店員卻多訂了一份便當，是給我的。"
   },
   "office_case0_echo0": {
    "ko": "막차를 보내고 남아서 영상을 돌려 봤다. 없어진 신발 한 짝은 컨베이어 틈에 끼어 있었다.",
@@ -4309,6 +4309,1440 @@
    "ja": "あの日は終バスに乗ろうと停留所まで歩いた。なのに今日は、どうしてまた賭けるお金から数えているんだろう。",
    "zh-CN": "那天我为了赶末班车，走到了车站。可今天，怎么又先数起要下注的钱来了？",
    "zh-TW": "那天我為了趕末班車，走到了車站。可今天，怎麼又先數起要下注的錢來了？"
+  }
+ },
+ "life_paths": {
+  "trial1": {
+   "ko": "다음 달 근무표에서 저녁 하나를 비웠다. 그날은 내 시간으로 쓰기로 했다.",
+   "en": "I left one evening open on next month’s schedule. That one’s for me.",
+   "ja": "来月の勤務表で夜を一つ空けた。その日は自分の時間に使うことにした。",
+   "zh-CN": "下个月的排班表上，我空出了一个晚上。那天留给自己。",
+   "zh-TW": "下個月的班表上，我空出了一個晚上。那天留給自己。"
+  },
+  "storeTrial": {
+   "ko": "야간 근무를 마치는데 계산대에 종이 한 장이 있었다. 내가 일한 날마다 삼각김밥을 몇 개 시켰고 몇 개 팔았는지 사장님이 적어 둔 거였다.\n\n맨 아래에 한 줄이 있었다. “다음 달부터 발주 수량을 네가 정해 볼래?” 잘못 시켜서 남으면 내 책임이다.",
+   "en": "I was finishing a night shift when I found a sheet of paper on the counter. For every night I’d worked, the owner had written down how many triangle gimbap we ordered and how many we sold.\n\nAt the bottom was one line. “Want to set the order numbers yourself from next month?” If I get it wrong, what’s left over is on me.",
+   "ja": "夜勤を終えるころ、レジに紙が一枚あった。僕が働いた日ごとに、おにぎりをいくつ頼んでいくつ売れたか、店長が書いておいたものだった。\n\n一番下に一行あった。「来月から発注の数、自分で決めてみるか？」間違えて余らせたら、僕の責任だ。",
+   "zh-CN": "夜班快结束时，收银台上放着一张纸。老板记下了我上班的每一天，三角紫菜包饭订了多少、卖了多少。\n\n最下面有一行字：“下个月起，订货的数量你来定，要不要试试？”订错剩下的，就算我的责任。",
+   "zh-TW": "夜班快結束時，收銀台上放著一張紙。老闆記下了我上班的每一天，三角飯捲訂了多少、賣了多少。\n\n最下面有一行字：「下個月起，訂貨的數量你來定，要不要試試？」訂錯剩下的，就算我的責任。"
+  },
+  "deliveryTrial": {
+   "ko": "배달 가방 안쪽에서 전에 누가 쓰던 지도가 나왔다. 비가 오면 잠기는 지하도 옆에, 돌아가는 계단이 연필로 그려져 있었다.\n\n기사 단체방에 고정 노선을 맡을 사람을 찾는다는 글이 올라왔다. 맡으면 비 오는 날에도 빠질 수 없다.",
+   "en": "Inside the delivery bag I found a map someone had used before me. Next to an underpass that floods when it rains, they’d penciled in the stairs that go around it.\n\nIn the riders’ group chat, someone was looking for a person to take a fixed route. Take it, and there’s no skipping rainy days.",
+   "ja": "配達バッグの内側から、前に誰かが使っていた地図が出てきた。雨が降ると水に浸かる地下道の横に、迂回する階段が鉛筆で描いてあった。\n\nライダーのグループチャットに、固定ルートを受け持つ人を探しているという書き込みがあった。引き受ければ、雨の日も休めない。",
+   "zh-CN": "我在送餐包里翻出一张别人用过的地图。一下雨就积水的地下通道旁边，用铅笔画着绕行的楼梯。\n\n骑手群里有人发消息，找人负责一条固定路线。接下来，下雨天也不能缺席。",
+   "zh-TW": "我在送餐包裡翻出一張別人用過的地圖。一下雨就積水的地下通道旁邊，用鉛筆畫著繞行的樓梯。\n\n外送員群裡有人發訊息，找人負責一條固定路線。接下來，下雨天也不能缺席。"
+  },
+  "coverTrial": {
+   "ko": "내가 확인해서 보낸 상자가 반품으로 돌아왔다. 테이프를 떼어 보니 밑에 다른 조의 도장이 하나 더 찍혀 있었다.\n\n반장이 야간조 명단을 보냈다. 책임자 칸이 비어 있었다. 맡으면 이런 상자부터 내가 찾아내야 한다.",
+   "en": "A box I’d checked and sent out came back as a return. When I peeled off the tape, there was another crew’s stamp underneath.\n\nThe shift lead sent me the night crew list. The box for the person in charge was empty. If I take it, boxes like this are mine to catch.",
+   "ja": "僕が確認して送り出した箱が返品で戻ってきた。テープを剥がすと、下に別の組の判子がもう一つ押してあった。\n\n班長が夜勤の名簿を送ってきた。責任者の欄が空いていた。引き受ければ、こういう箱をまず自分で見つけないといけない。",
+   "zh-CN": "我检查过发出去的箱子被退了回来。撕开胶带一看，下面还盖着另一组的章。\n\n班长发来夜班名单，负责人那一栏空着。要是接下来，这种箱子就得由我先挑出来。",
+   "zh-TW": "我檢查過發出去的箱子被退了回來。撕開膠帶一看，下面還蓋著另一組的章。\n\n班長髮來夜班名單，負責人那一欄空著。要是接下來，這種箱子就得由我先挑出來。"
+  },
+  "storeLearn": {
+   "ko": "비 오는 날엔 우산이 많이 팔리고 삼각김밥이 남는다고 배웠다. 그런데 내가 발주한 날은 반대였다. 왜 그런지 사장님이 며칠 더 가르쳐 주겠다고 했다.",
+   "en": "I’d been told that on rainy days umbrellas sell and triangle gimbap gets left over. The day I did the ordering, it was the other way around. The owner offered to spend a few more days teaching me why.",
+   "ja": "雨の日は傘が売れて、おにぎりが余ると教わった。ところが僕が発注した日は逆だった。なぜそうなるのか、店長がもう何日か教えてくれるという。",
+   "zh-CN": "我学到的是，下雨天伞好卖，三角紫菜包饭会剩。可我订货那天正好相反。老板说，可以再教我几天，看看是为什么。",
+   "zh-TW": "我學到的是，下雨天傘好賣，三角飯捲會剩。可我訂貨那天正好相反。老闆說，可以再教我幾天，看看是為什麼。"
+  },
+  "deliveryLearn": {
+   "ko": "오르막을 빈 차로 먼저 올라간 다음, 내려오면서 세 집을 들르면 몇 분이나 아낄 수 있을까. 첫 집 앞에서 시간을 재 봤다. 며칠 더 연습하면 알 것 같았다.",
+   "en": "If I ride up the hill empty and stop at three houses on the way down, how many minutes do I save? I started timing it from the first house. A few more days of practice and I’d know.",
+   "ja": "坂を空の車で先に上って、下りながら三軒に寄ったら、何分縮められるだろう。最初の家の前で時間を測ってみた。あと何日か練習すればわかりそうだった。",
+   "zh-CN": "先空车上坡，再一路往下送三家，能省几分钟？我在第一家门口开始计时。再练几天，应该就有数了。",
+   "zh-TW": "先空車上坡，再一路往下送三家，能省幾分鐘？我在第一家門口開始計時。再練幾天，應該就有數了。"
+  },
+  "coverLearn": {
+   "ko": "도장 하나가 잘못 찍혀서 상자 열두 개가 되돌아왔다. 반장이 쪽지를 남겼다. “빈 상자로 순서를 다시 연습해 볼래요?”",
+   "en": "One wrong stamp sent twelve boxes back. The shift lead left me a note. “Want to practice the order again with empty boxes?”",
+   "ja": "判子を一つ間違えたせいで、箱が十二個戻ってきた。班長がメモを残していた。「空の箱で、手順をもう一回練習してみますか？」",
+   "zh-CN": "一个章盖错，十二个箱子全退了回来。班长留了张纸条：“要不要拿空箱子把顺序再练一遍？”",
+   "zh-TW": "一個章蓋錯，十二個箱子全退了回來。班長留了張紙條：「要不要拿空箱子把順序再練一遍？」"
+  },
+  "learn0": {
+   "ko": "두 번째부터는 설명 없이 혼자 해냈다. 교육을 미리 받아서, 나중에 인수할 때 낼 교육비가 빠졌다.",
+   "en": "From the second time on, I did it alone without being told how. Since I’ve already had the training, that cost comes off if I take over later.",
+   "ja": "二回目からは、説明なしで一人でできた。先に研修を受けたので、あとで引き継ぐときの研修費が引かれた。",
+   "zh-CN": "从第二次起，我不用讲解也能独自完成。因为提前受过培训，以后接手时就不用再付培训费了。",
+   "zh-TW": "從第二次起，我不用講解也能獨自完成。因為提前受過培訓，以後接手時就不用再付培訓費了。"
+  },
+  "learn1": {
+   "ko": "기본 교육만 받고 수료증을 챙겼다. 나중에 인수하게 되면 교육을 따로 받아야 한다.",
+   "en": "I took only the basic training and kept the certificate. If I take over later, I’ll need to do the rest.",
+   "ja": "基本の研修だけ受けて、修了証をしまった。あとで引き継ぐことになれば、研修を別に受けないといけない。",
+   "zh-CN": "我只上了基础培训，把结业证收好。以后要是接手，还得另外再受训。",
+   "zh-TW": "我只上了基礎培訓，把結業證收好。以後要是接手，還得另外再受訓。"
+  },
+  "storeBid": {
+   "ko": "사장님이 가게를 넘기기로 했다. 공고를 붙이기 전에 나한테 먼저 연락했다. “네가 해 볼래?”\n\n인수하면 열쇠도, 발주 장부도, 남은 재고도 다 내 몫이 된다.",
+   "en": "The owner has decided to give up the store. Before putting up a notice, they called me first. “Want to run it?”\n\nIf I take it, the keys, the order book and whatever’s on the shelves are all mine.",
+   "ja": "店長が店を譲ることにした。貼り紙を出す前に、まず僕に連絡をくれた。「お前がやってみるか？」\n\n引き継げば、鍵も、発注の帳簿も、残った在庫も全部僕のものになる。",
+   "zh-CN": "老板决定把店转让出去。贴通知之前，先联系了我：“你要不要来做？”\n\n接下来的话，钥匙、订货账本、剩下的库存，就全归我了。",
+   "zh-TW": "老闆決定把店轉讓出去。貼通知之前，先聯繫了我：「你要不要來做？」\n\n接下來的話，鑰匙、訂貨帳本、剩下的庫存，就全歸我了。"
+  },
+  "deliveryBid": {
+   "ko": "내가 늘 오르던 계단 밑에 전용 집하함을 놓을 자리가 났다.\n\n이제 고정 노선을 내 이름으로 계약할 수 있다. 대신 물건이 없어졌다는 전화도 내가 직접 받아야 한다.",
+   "en": "A spot opened up for a drop box of my own, at the foot of the stairs I always climb.\n\nI can sign for the fixed route in my own name now. That also means I’m the one who gets the call when something goes missing.",
+   "ja": "いつも上っていた階段の下に、専用の集荷ボックスを置く場所が空いた。\n\nこれで固定ルートを自分の名前で契約できる。その代わり、荷物がなくなったという電話も自分で受けないといけない。",
+   "zh-CN": "我常爬的那段楼梯下面，空出了一个位置，可以放自己的收件箱。\n\n现在能用我的名字签下固定路线了。不过东西丢了，电话也得我自己接。",
+   "zh-TW": "我常爬的那段樓梯下面，空出了一個位置，可以放自己的收件箱。\n\n現在能用我的名字簽下固定路線了。不過東西丟了，電話也得我自己接。"
+  },
+  "coverBid": {
+   "ko": "창고 안쪽 작업 구역 하나가 통째로 비었다. 밤에만 빌릴 수 있다고 했다.\n\n임차 계약서와 작업대 견적을 받았다. 계약하면 반품표에 내 업체 이름이 찍힌다.",
+   "en": "A whole work area at the back of the warehouse is empty. It’s for rent, nights only.\n\nI got the lease and a quote for the workbench. If I sign, my own company’s name goes on the return forms.",
+   "ja": "倉庫の奥の作業区画が一つ、丸ごと空いた。夜だけ借りられるという。\n\n賃貸契約書と作業台の見積もりをもらった。契約すれば、返品票に僕の会社の名前が入る。",
+   "zh-CN": "仓库里面有一整块作业区空了出来，说是只在夜里出租。\n\n我拿到了租约和工作台的报价。签了约，退货单上就会印上我的公司名。",
+   "zh-TW": "倉庫裡面有一整塊作業區空了出來，說是隻在夜裡出租。\n\n我拿到了租約和工作台的報價。簽了約，退貨單上就會印上我的公司名。"
+  },
+  "bid1": {
+   "ko": "인수하지 않기로 하고 도장을 도로 가방에 넣었다. 내일도 일당을 받으러 간다.",
+   "en": "I decided not to take over and put my seal back in my bag. Tomorrow I go in for a day’s pay, same as always.",
+   "ja": "引き継がないことにして、判子をまた鞄に入れた。明日も日当をもらいに行く。",
+   "zh-CN": "我决定不接手，把印章放回包里。明天照样去挣日薪。",
+   "zh-TW": "我決定不接手，把印章放回包裡。明天照樣去掙日薪。"
+  },
+  "storePartner": {
+   "ko": "야간조 직원이 제안서를 보여 줬다. 둘이 교대로 맡는 공동 점주를 하자는 얘기였다. 도장 찍을 칸이 두 개였다.",
+   "en": "A clerk from the night shift showed me a proposal: run the store together and take turns. There were two places to sign.",
+   "ja": "夜勤の店員が提案書を見せてくれた。二人で交代しながら共同店長をやろうという話だった。判子を押す欄が二つあった。",
+   "zh-CN": "夜班的店员给我看了份提案，说两个人轮班，一起当店主。盖章的地方有两处。",
+   "zh-TW": "夜班的店員給我看了份提案，說兩個人輪班，一起當店主。蓋章的地方有兩處。"
+  },
+  "deliveryPartner": {
+   "ko": "같은 계단으로 배달하는 기사가 물었다. “집하함, 둘이 같이 쓰면 어때요? 열쇠는 두 개 만들고요.”",
+   "en": "A rider who uses the same stairs asked me, “What if we shared the drop box? We could have two keys made.”",
+   "ja": "同じ階段を使うライダーに聞かれた。「集荷ボックス、二人で使うのはどうですか？鍵は二つ作って」",
+   "zh-CN": "走同一段楼梯的骑手问我：“收件箱咱俩合用怎么样？钥匙配两把。”",
+   "zh-TW": "走同一段樓梯的外送員問我：「收件箱咱倆合用怎麼樣？鑰匙配兩把。」"
+  },
+  "coverPartner": {
+   "ko": "작업 구역을 혼자 빌리기엔 너무 비쌌다. 반장이 둘이 나눠 빌리자며 견적을 보내왔다.",
+   "en": "Renting the work area alone cost too much. The shift lead sent me a quote for splitting it.",
+   "ja": "作業区画を一人で借りるには高すぎた。班長が、二人で分けて借りようと見積もりを送ってきた。",
+   "zh-CN": "作业区一个人租太贵了。班长发来报价，说两个人合租。",
+   "zh-TW": "作業區一個人租太貴了。班長髮來報價，說兩個人合租。"
+  },
+  "partner1": {
+   "ko": "동업은 안 하기로 했다. 도장 칸 하나는 비워 두었고, 모은 돈은 통장에 그대로 있다.",
+   "en": "I decided not to become a partner. One of the two boxes stayed empty, and my savings are still in the bank.",
+   "ja": "共同経営はしないことにした。判子の欄は一つ空けたままで、貯めたお金は通帳にそのままある。",
+   "zh-CN": "我决定不合伙。盖章的地方空着一处，攒的钱还原封不动在账户里。",
+   "zh-TW": "我決定不合夥。蓋章的地方空著一處，存的錢還原封不動在帳戶裡。"
+  },
+  "coverStaff": {
+   "ko": "마지막 차가 들어올 때는 짐 내리기와 기록이 겹친다. 혼자 하다 보면 적는 사이에 상자가 세 개씩 밀린다. 한 사람을 더 쓸까.",
+   "en": "When the last truck comes in, the unloading and the paperwork hit at once. Alone, I fall three boxes behind every time I stop to write. Should I hire someone?",
+   "ja": "最後の車が入ると、荷下ろしと記録が重なる。一人でやっていると、書いている間に箱が三つずつたまる。もう一人雇おうか。",
+   "zh-CN": "最后一辆车进来时，卸货和记录撞在一起。一个人干，写字的工夫就积压三箱。要不要再请一个人？",
+   "zh-TW": "最後一輛車進來時，卸貨和記錄撞在一起。一個人做，寫字的工夫就積壓三箱。要不要再請一個人？"
+  },
+  "staff0": {
+   "ko": "직원 첫 월급을 따로 빼 놓았다. 비상 연락망에 적힌 번호가 이제 두 개다.",
+   "en": "I set aside my first employee’s first paycheck. There are two numbers on the emergency contact list now.",
+   "ja": "従業員の初めての給料を別に取り分けた。緊急連絡先の番号が、これで二つになった。",
+   "zh-CN": "我把员工的第一份工资单独留了出来。紧急联络表上，现在有两个号码了。",
+   "zh-TW": "我把員工的第一份薪水單獨留了出來。緊急聯絡表上，現在有兩個號碼了。"
+  },
+  "staff1": {
+   "ko": "비상 연락망에 내 번호만 두 번 적었다. 문제가 한꺼번에 생겨도 대신 받을 사람이 없다.",
+   "en": "I wrote my own number on the emergency contact list twice. If two things go wrong at once, there’s no one else to answer.",
+   "ja": "緊急連絡先に、僕の番号だけを二回書いた。問題が重なっても、代わりに出てくれる人はいない。",
+   "zh-CN": "紧急联络表上，我把自己的号码写了两遍。就算几个问题一起来，也没人能替我接。",
+   "zh-TW": "緊急聯絡表上，我把自己的號碼寫了兩遍。就算幾個問題一起來，也沒人能替我接。"
+  },
+  "storeRisk": {
+   "ko": "냉장고가 고장 났다는 알림이 왔다. 하필 근처에 새 편의점이 문을 여는 날이다. 아침까지 쓸 냉장차는 빌릴 수 있다.",
+   "en": "I got an alert that the fridge had broken down, on the very day a new convenience store opened nearby. I can rent a refrigerated truck until morning.",
+   "ja": "冷蔵庫が故障したと通知が来た。よりによって、近くに新しいコンビニが開店する日だ。朝まで使う冷蔵車なら借りられる。",
+   "zh-CN": "手机提醒冰柜坏了，偏偏是附近新便利店开张的日子。可以租一辆冷藏车用到早上。",
+   "zh-TW": "手機提醒冰櫃壞了，偏偏是附近新便利商店開張的日子。可以租一輛冷藏車用到早上。"
+  },
+  "deliveryRisk": {
+   "ko": "밤새 비가 와서 늘 다니던 계단이 물에 잠겼다. 임시 집하장을 빌려서 돌아가면 반송은 막을 수 있다.",
+   "en": "It rained all night, and the stairs I always use are under water. If I rent a temporary depot and go around, nothing has to be sent back.",
+   "ja": "一晩中雨が降って、いつもの階段が水に浸かった。臨時の集荷場を借りて回り道をすれば、返送は防げる。",
+   "zh-CN": "下了一夜雨，平时走的楼梯被水淹了。租个临时集货点绕过去，就不用退件。",
+   "zh-TW": "下了一夜雨，平時走的樓梯被水淹了。租個臨時集貨點繞過去，就不用退件。"
+  },
+  "coverRisk": {
+   "ko": "컨베이어가 고장 났다. 다른 창고에 빈 작업 구역이 있는데, 지금 바로 계약해야 쓸 수 있다.",
+   "en": "The conveyor broke down. Another warehouse has a free work area, but only if I sign for it right now.",
+   "ja": "コンベヤーが故障した。別の倉庫に空いた作業区画があるが、今すぐ契約しないと使えない。",
+   "zh-CN": "传送带坏了。另一个仓库有空的作业区，但得现在马上签约才能用。",
+   "zh-TW": "輸送帶壞了。另一個倉庫有空的作業區，但得現在馬上籤約才能用。"
+  },
+  "risk0": {
+   "ko": "돈은 많이 들었지만 반품은 한 건도 없었다. 다음 계약도 지켰다.",
+   "en": "It cost a lot, but there wasn’t a single return, and we kept the next contract.",
+   "ja": "お金はかなりかかったけれど、返品は一件もなかった。次の契約も守れた。",
+   "zh-CN": "花了不少钱，不过一件退货都没有，下一份合同也保住了。",
+   "zh-TW": "花了不少錢，不過一件退貨都沒有，下一份合約也保住了。"
+  },
+  "slow": {
+   "ko": "물량을 줄여서 그날은 넘겼다. 대신 일을 키울 수 있던 계약은 다른 업체가 가져갔다.",
+   "en": "We cut back the volume and got through the day. But the contract that would have let us grow went to someone else.",
+   "ja": "量を減らして、その日は乗り切った。その代わり、仕事を広げられたはずの契約はよその業者に行った。",
+   "zh-CN": "减少货量，那天算是熬过去了。可本来能扩大生意的合同，被别家拿走了。",
+   "zh-TW": "減少貨量，那天算是熬過去了。可本來能擴大生意的合約，被別家拿走了。"
+  },
+  "rescue0": {
+   "ko": "밤새 손으로 하나하나 처리하고 나니 해가 떴다. 손목에 감았던 테이프를 풀었다. 내일 주문이 한 건 들어와 있었다.",
+   "en": "I did everything by hand all night, and then the sun was up. I peeled the tape off my wrist. One order had come in for tomorrow.",
+   "ja": "一晩中、一つずつ手で片づけているうちに日が昇った。手首に巻いたテープを外した。明日の注文が一件入っていた。",
+   "zh-CN": "我一整夜全靠手工一件件处理，天就亮了。我解开缠在手腕上的胶布。明天的订单来了一笔。",
+   "zh-TW": "我一整夜全靠手工一件件處理，天就亮了。我解開纏在手腕上的膠布。明天的訂單來了一筆。"
+  },
+  "storeGrow": {
+   "ko": "본사가 두 번째 점포를 맡아 보라고 제안했다. 제안서에 새벽에 불이 켜진 우리 가게 사진이 실려 있었다.",
+   "en": "Head office offered me a second store. In the proposal was a photo of ours, lit up before dawn.",
+   "ja": "本部から、二つ目の店舗をやってみないかと提案された。提案書に、明け方に明かりのついたうちの店の写真が載っていた。",
+   "zh-CN": "总部提议我接手第二家店。提案书里，登着清晨亮着灯的我们店的照片。",
+   "zh-TW": "總部提議我接手第二家店。提案書裡，登著清晨亮著燈的我們店的照片。"
+  },
+  "deliveryGrow": {
+   "ko": "노선을 하나 더 맡을 수 있게 됐다. 지금 도는 길이 끝나는 계단에서 바로 시작하는 노선이다.",
+   "en": "I can take on another route. It starts right at the stairs where my current one ends.",
+   "ja": "ルートをもう一つ受け持てることになった。今回っている道が終わる階段から、そのまま始まるルートだ。",
+   "zh-CN": "我可以再接一条路线了。新路线正好从现在这条的终点，那段楼梯开始。",
+   "zh-TW": "我可以再接一條路線了。新路線正好從現在這條的終點，那段樓梯開始。"
+  },
+  "coverGrow": {
+   "ko": "옆 작업 구역을 쓰던 업체가 나갔다. 그 자리까지 빌리면 일을 두 배로 받을 수 있다.",
+   "en": "The company in the next work area moved out. If I rent that too, I can take on twice the work.",
+   "ja": "隣の作業区画を使っていた業者が出ていった。そこも借りれば、仕事を倍受けられる。",
+   "zh-CN": "隔壁作业区的公司搬走了。把那块也租下来，就能接两倍的活。",
+   "zh-TW": "隔壁作業區的公司搬走了。把那塊也租下來，就能接兩倍的活。"
+  },
+  "grow1": {
+   "ko": "열쇠와 업무용 전화를 새 주인에게 넘겼다. 입금됐다는 문자를 읽는데 그 전화가 울렸다. 이제 내가 받을 전화가 아니었다.",
+   "en": "I handed the keys and the work phone to the new owner. I was reading the text about the payment when that phone rang. It wasn’t mine to answer anymore.",
+   "ja": "鍵と仕事用の電話を新しい持ち主に渡した。入金のメッセージを読んでいると、その電話が鳴った。もう僕が出る電話ではなかった。",
+   "zh-CN": "我把钥匙和工作电话交给了新老板。正看着到账短信，那部电话响了。已经不是该我接的了。",
+   "zh-TW": "我把鑰匙和工作電話交給了新老闆。正看著到帳簡訊，那部電話響了。已經不是該我接的了。"
+  },
+  "stay0": {
+   "ko": "새 계약서를 썼다. 주소는 전과 똑같았다.",
+   "en": "I signed the new contract. The address was the same as before.",
+   "ja": "新しい契約書を書いた。住所は前と同じだった。",
+   "zh-CN": "我签了新合同，地址和以前一样。",
+   "zh-TW": "我簽了新合約，地址和以前一樣。"
+  },
+  "closedAfter": {
+   "ko": "일을 접고 나서도 한동안은 출근하면 맨 먼저 켜던 스위치 쪽으로 손이 갔다. 폐업 신고서는 처음 써 봤다. 전화번호를 두 번이나 틀렸다.",
+   "en": "For a while after I closed the business, my hand still went to the switch I used to turn on first. I’d never filled in a closure form before. I got my own phone number wrong twice.",
+   "ja": "仕事をたたんだあとも、しばらくは、出勤して最初につけていたスイッチのほうへ手が伸びた。廃業届は初めて書いた。電話番号を二回も間違えた。",
+   "zh-CN": "生意收了以后，有一阵子，手还是会伸向以前上班最先打开的那个开关。注销申请我是第一次填，电话号码写错了两次。",
+   "zh-TW": "生意收了以後，有一陣子，手還是會伸向以前上班最先打開的那個開關。註銷申請我是第一次填，電話號碼寫錯了兩次。"
+  },
+  "storeSecondAfter": {
+   "ko": "두 번째 가게의 첫 발주서에 참치마요를 하나 더 적었다. 새로 온 직원이 첫 월급을 받기 전에도 먹고 싶은 걸 먹을 수 있게.",
+   "en": "On the second store’s first order, I put down one extra tuna mayo, so the new clerk could eat what they felt like even before the first payday.",
+   "ja": "二つ目の店の最初の発注書に、ツナマヨを一つ多く書いた。新しい店員が、初給料の前でも食べたいものを食べられるように。",
+   "zh-CN": "第二家店的第一张订货单上，我多写了一份金枪鱼饭团，让新来的店员在发第一份工资之前，也能吃上想吃的。",
+   "zh-TW": "第二家店的第一張訂貨單上，我多寫了一份金槍魚飯糰，讓新來的店員在發第一份薪水之前，也能吃上想吃的。"
+  },
+  "storeKeepAfter": {
+   "ko": "야간 근무표에 밥 먹는 시간을 따로 만들었다. 그 칸에 참치마요를 하나 그려 넣었다. 서울에 온 첫날, 가격표만 한참 보던 거였다.",
+   "en": "I added a meal break to the night schedule and drew a tuna mayo in the box. On my first day in Seoul, I’d stood there a long time just looking at the price of one.",
+   "ja": "夜勤の勤務表に、ご飯の時間を別に作った。その欄にツナマヨを一つ描いた。ソウルに来た最初の日、値札ばかり眺めていたやつだ。",
+   "zh-CN": "我在夜班的排班表上专门留了吃饭时间，在那一格画了个金枪鱼饭团。来首尔第一天，我盯着它的价签看了好久。",
+   "zh-TW": "我在夜班的班表上專門留了吃飯時間，在那一格畫了個金槍魚飯糰。來首爾第一天，我盯著它的價籤看了好久。"
+  },
+  "storeHandAfter": {
+   "ko": "가게를 넘겨받은 사람이 첫 발주를 마쳤다. 나는 계산대 밑에 메모 한 장만 남겼다. ‘비 오는 날은 우산이랑 삼각김밥 수를 같이 볼 것.’",
+   "en": "The person who took over the store finished their first order. I left just one note under the counter. ‘On rainy days, check the umbrellas and the triangle gimbap together.’",
+   "ja": "店を引き継いだ人が、最初の発注を終えた。僕はレジの下にメモを一枚だけ残した。『雨の日は、傘とおにぎりの数を一緒に見ること』",
+   "zh-CN": "接手店铺的人完成了第一次订货。我只在收银台下留了张纸条：‘下雨天，伞和三角紫菜包饭的数量要一起看。’",
+   "zh-TW": "接手店鋪的人完成了第一次訂貨。我只在收銀台下留了張紙條：『下雨天，傘和三角飯捲的數量要一起看。』"
+  },
+  "deliverySecondAfter": {
+   "ko": "두 노선이 만나는 계단에 집하함을 하나 더 놓았다. 예전에 배달 가방에서 나온 낡은 지도는 새로 온 기사에게 줬다.",
+   "en": "I put a second drop box at the stairs where the two routes meet. I gave the old map I’d once found in my delivery bag to the new rider.",
+   "ja": "二つのルートが出会う階段に、集荷ボックスをもう一つ置いた。昔、配達バッグから出てきた古い地図は、新しいライダーに渡した。",
+   "zh-CN": "两条路线交会的楼梯旁，我又放了一个收件箱。当年从送餐包里翻出来的旧地图，我送给了新来的骑手。",
+   "zh-TW": "兩條路線交會的樓梯旁，我又放了一個收件箱。當年從送餐包裡翻出來的舊地圖，我送給了新來的外送員。"
+  },
+  "deliveryKeepAfter": {
+   "ko": "비가 쏟아지자 단골이 먼저 계단 사진을 보내왔다. 물이 고인 자리에 동그라미를 쳐서.",
+   "en": "When it poured, a regular customer sent me a photo of the stairs before I asked, with the puddles circled.",
+   "ja": "大雨になると、常連の客が先に階段の写真を送ってくれた。水のたまった場所に丸をつけて。",
+   "zh-CN": "下起大雨，熟客先给我发来楼梯的照片，把积水的地方圈了出来。",
+   "zh-TW": "下起大雨，熟客先給我發來樓梯的照片，把積水的地方圈了出來。"
+  },
+  "deliveryHandAfter": {
+   "ko": "노선을 넘겨받은 기사가 자기가 그린 지도를 보여 줬다. 내가 늘 돌아서 가던 데에 지름길이 하나 있었다.",
+   "en": "The rider who took over my route showed me a map they’d drawn. Where I’d always gone the long way around, there was a shortcut.",
+   "ja": "ルートを引き継いだライダーが、自分で描いた地図を見せてくれた。僕がいつも遠回りしていたところに、近道が一本あった。",
+   "zh-CN": "接手路线的骑手给我看他自己画的地图。我一直绕远路的地方，原来有一条近道。",
+   "zh-TW": "接手路線的外送員給我看他自己畫的地圖。我一直繞遠路的地方，原來有一條近道。"
+  },
+  "coverSecondAfter": {
+   "ko": "두 작업 구역에 비상 정지 줄을 하나씩 걸었다. 한쪽에서 당겨도 둘 다 멈추는지, 첫날 밤에 직접 당겨 봤다.",
+   "en": "I hung an emergency stop cord in each work area. On the first night I pulled one myself, to make sure both sides would stop.",
+   "ja": "二つの作業区画に、非常停止のひもを一本ずつ掛けた。片方を引いても両方止まるか、最初の夜に自分で引いてみた。",
+   "zh-CN": "我在两个作业区各挂了一根紧急停止绳。第一天夜里，我亲手拉了一下，看是不是拉一边两边都会停。",
+   "zh-TW": "我在兩個作業區各掛了一根緊急停止繩。第一天夜裡，我親手拉了一下，看是不是拉一邊兩邊都會停。"
+  },
+  "coverKeepAfter": {
+   "ko": "반품을 놓는 자리를 사진으로 찍었다. 아무것도 없었다. 여기를 이렇게 비우는 데 5년이 걸렸다.",
+   "en": "I took a photo of the spot where returns are kept. There was nothing there. It took me five years to get it that empty.",
+   "ja": "返品を置く場所を写真に撮った。何もなかった。ここをこうして空にするのに五年かかった。",
+   "zh-CN": "我拍了张放退货的地方的照片，什么都没有。让这里空成这样，花了五年。",
+   "zh-TW": "我拍了張放退貨的地方的照片，什麼都沒有。讓這裡空成這樣，花了五年。"
+  },
+  "coverHandAfter": {
+   "ko": "작업 구역을 넘기고 나서 쓰던 반품 도장을 씻었다. 하도 찍어서 우리 업체 이름이 반쯤 닳아 있었다.",
+   "en": "After I handed over the work area, I washed the stamp I’d used for returns. I’d stamped so many that our company’s name was half worn away.",
+   "ja": "作業区画を引き渡してから、使っていた返品の判子を洗った。押しすぎて、うちの会社の名前が半分すり減っていた。",
+   "zh-CN": "作业区交出去以后，我把用过的退货章洗了洗。盖得太多，我们公司的名字已经磨掉了一半。",
+   "zh-TW": "作業區交出去以後，我把用過的退貨章洗了洗。蓋得太多，我們公司的名字已經磨掉了一半。"
+  },
+  "equity": {
+   "ko": "회사를 통째로 파는 건 거절했다. 며칠 뒤 다른 곳에서 제안이 왔다. 내 지분 20% 가운데 5%p만 사겠다고 했다.\n\n받으면 8억 원이 들어온다. 남은 15%로 일은 계속할 수 있지만, 다음 제품 예산은 새 주주와 같이 정해야 한다.",
+   "en": "I turned down selling the whole company. A few days later, someone else made an offer: just 5 percentage points of my 20% share.\n\nIt would bring in 800 million won. I could keep working with the remaining 15%, but I’d have to agree on the next product’s budget with the new shareholder.",
+   "ja": "会社を丸ごと売る話は断った。数日後、別のところから提案が来た。僕の持ち株20%のうち、5ポイントだけ買いたいという。\n\n受ければ八億ウォンが入る。残りの15%で仕事は続けられるが、次の製品の予算は新しい株主と一緒に決めなければならない。",
+   "zh-CN": "整个公司出售的事，我拒绝了。几天后另一家来谈，说只买我20%股份中的5个百分点。\n\n答应的话，能进账8亿韩元。剩下15%，工作还能继续，不过下一个产品的预算得和新股东一起定。",
+   "zh-TW": "整個公司出售的事，我拒絕了。幾天後另一家來談，說只買我20%股份中的5個百分點。\n\n答應的話，能進帳8億韓元。剩下15%，工作還能繼續，不過下一個產品的預算得和新股東一起定。"
+  },
+  "equity0": {
+   "ko": "통장에 8억 원이 들어왔다. 그런데 새 주주가 첫 예산안을 돌려보냈다. 뭐가 문제인지부터 읽어 봤다.",
+   "en": "800 million won came into my account. Then the new shareholder sent back our first budget. I started by reading what was wrong with it.",
+   "ja": "通帳に八億ウォンが入った。ところが、新しい株主が最初の予算案を突き返してきた。何が問題なのか、まず読んでみた。",
+   "zh-CN": "账户里进了8亿韩元。可是新股东把第一份预算退了回来。我先看哪里有问题。",
+   "zh-TW": "帳戶裡進了8億韓元。可是新股東把第一份預算退了回來。我先看哪裡有問題。"
+  },
+  "equity1": {
+   "ko": "제안을 거절했다. 다음 예산도 우리끼리 짠다.",
+   "en": "I turned the offer down. We’ll draw up the next budget ourselves too.",
+   "ja": "提案を断った。次の予算も僕らだけで組む。",
+   "zh-CN": "我拒绝了提议。下一份预算，还是我们自己来定。",
+   "zh-TW": "我拒絕了提議。下一份預算，還是我們自己來定。"
+  },
+  "transfer0": {
+   "ko": "월말까지 인수인계를 하기로 했다. 회사 관리 화면을 열어 보니 내 이름이 있던 자리에 벌써 동료 이름이 올라 있었다.",
+   "en": "We agreed to finish the handover by the end of the month. When I opened the company’s admin page, a colleague’s name was already where mine used to be.",
+   "ja": "月末までに引き継ぎをすることにした。会社の管理画面を開くと、僕の名前があったところに、もう同僚の名前が載っていた。",
+   "zh-CN": "我们说好月底前完成交接。打开公司的管理页面，原来写着我名字的地方，已经换成了同事的名字。",
+   "zh-TW": "我們說好月底前完成交接。打開公司的管理頁面，原來寫著我名字的地方，已經換成了同事的名字。"
+  },
+  "transfer1": {
+   "ko": "회사를 계속 맡기로 했다. 첫 고객을 만났던 회의실을 다음 달에도 예약했다.",
+   "en": "I decided to stay and run the company. I booked the room where we met our first customer for next month too.",
+   "ja": "会社を続けることにした。最初の客に会った会議室を、来月も予約した。",
+   "zh-CN": "我决定继续经营公司。当初见第一位客户的会议室，下个月我也订了。",
+   "zh-TW": "我決定繼續經營公司。當初見第一位客戶的會議室，下個月我也訂了。"
+  },
+  "equity0After": {
+   "ko": "예산을 줄이려고 내 책상부터 뺐다. 새 주주가 동의한다는 메일을 보냈을 때, 나는 복도에 노트북을 올려놓고 일하고 있었다.",
+   "en": "To cut the budget, I gave up my own desk first. When the new shareholder’s approval came, I was working out in the hallway on my laptop.",
+   "ja": "予算を減らそうと、まず自分の机をなくした。新しい株主が同意のメールを送ってきたとき、僕は廊下にノートパソコンを置いて仕事をしていた。",
+   "zh-CN": "为了削减预算，我先撤掉了自己的办公桌。新股东发来同意邮件时，我正把笔记本电脑架在走廊上干活。",
+   "zh-TW": "為了削減預算，我先撤掉了自己的辦公桌。新股東發來同意郵件時，我正把筆電架在走廊上工作。"
+  },
+  "transfer0After": {
+   "ko": "마지막 급여 명세서를 받았다. 다음 달 회의 초대에 내 이름은 없었다. 그날은 알람을 안 맞추고 잤다.",
+   "en": "I got my last pay slip. My name wasn’t on the invitation to next month’s meeting. That night I went to bed without setting an alarm.",
+   "ja": "最後の給料明細を受け取った。来月の会議の招待に、僕の名前はなかった。その日はアラームをかけずに寝た。",
+   "zh-CN": "我拿到了最后一张工资单。下个月的会议邀请里没有我的名字。那天，我没设闹钟就睡了。",
+   "zh-TW": "我拿到了最後一張薪水單。下個月的會議邀請裡沒有我的名字。那天，我沒設鬧鐘就睡了。"
+  },
+  "transfer1After": {
+   "ko": "회사를 넘기면 얼마를 받을지 계산해 봤던 종이가 나왔다. 그 뒷면에 다음 제품을 그리기 시작했다.",
+   "en": "I came across the paper where I’d worked out what I’d get if I gave up the company. I started sketching our next product on the back.",
+   "ja": "会社を譲ったらいくらもらえるか計算した紙が出てきた。その裏に、次の製品を描き始めた。",
+   "zh-CN": "我翻出当初计算把公司交出去能拿多少钱的那张纸，在背面画起了下一个产品。",
+   "zh-TW": "我翻出當初計算把公司交出去能拿多少錢的那張紙，在背面畫起了下一個產品。"
+  },
+  "intro": {
+   "ko": "서른셋, 통장에 50만 원. 민준은 수첩 첫 장에 ‘5년. 30억.’이라고 적었다.\n\n그 밑에 뭘 더 적게 될지는 아직 모른다. 가게를 하나 맡게 될지, 누구를 만나게 될지, 정말 강남까지 가게 될지.",
+   "en": "Thirty-three years old, 500,000 won in the bank. On the first page of his notebook, Minjun wrote ‘5 years. 3 billion won.’\n\nHe doesn’t know yet what will go below it. Whether he’ll run a shop, who he’ll meet, or if he’ll really make it to Gangnam.",
+   "ja": "三十三歳、通帳に五十万ウォン。ミンジュンは手帳の最初のページに『5年。30億ウォン。』と書いた。\n\nその下に何を書くことになるのかは、まだわからない。店を一つ任されるのか、誰と出会うのか、本当にカンナムまで行けるのか。",
+   "zh-CN": "三十三岁，账户里50万韩元。敏俊在手册第一页写下‘5年。30亿韩元。’\n\n下面还会写上什么，现在还不知道。会不会接手一家店，会遇见谁，是不是真能走到江南。",
+   "zh-TW": "三十三歲，帳戶裡50萬韓元。敏俊在手冊第一頁寫下『5年。30億韓元。』\n\n下面還會寫上什麼，現在還不知道。會不會接手一家店，會遇見誰，是不是真能走到江南。"
+  },
+  "last": {
+   "ko": "5년이 지났는데도 수첩은 첫 장이 제일 잘 펴졌다. 하도 만져서 귀퉁이가 보드라웠다.",
+   "en": "Even after five years, the notebook opened most easily to the first page. I’d touched it so often the corner had gone soft.",
+   "ja": "五年経っても、手帳は最初のページが一番開きやすかった。何度も触ったので、角が柔らかくなっていた。",
+   "zh-CN": "过了五年，手册还是第一页最容易翻开。摸得太多，页角都软了。",
+   "zh-TW": "過了五年，手冊還是第一頁最容易翻開。摸得太多，頁角都軟了。"
+  },
+  "familyNote": {
+   "ko": "‘아버지 집’이라고 쓴 칸에 조그맣게 식탁을 그렸다. 의자를 몇 개나 놓을지 몰라서 우선 두 개만 그려 뒀다.",
+   "en": "In the space where I’d written ‘a house for my father,’ I drew a small table. I didn’t know how many chairs to put, so for now I drew two.",
+   "ja": "『父の家』と書いた欄に、小さく食卓を描いた。椅子をいくつ置けばいいかわからなくて、とりあえず二つだけ描いておいた。",
+   "zh-CN": "在写着‘父亲的房子’的那一格里，我画了张小小的餐桌。不知道该放几把椅子，就先画了两把。",
+   "zh-TW": "在寫著『父親的房子』的那一格裡，我畫了張小小的餐桌。不知道該放幾把椅子，就先畫了兩把。"
+  },
+  "proofNote": {
+   "ko": "첫 장에는 내 이름이 줄 밖으로 삐져나갈 만큼 크게 쓰여 있다. 오늘은 그 옆에 조그맣게 날짜를 적었다.",
+   "en": "On the first page my name is written so big it runs past the line. Today I wrote the date next to it, small.",
+   "ja": "最初のページには、僕の名前が線からはみ出すほど大きく書いてある。今日はその横に、小さく日付を書いた。",
+   "zh-CN": "第一页上，我的名字写得很大，都出了格。今天，我在旁边小小地写上了日期。",
+   "zh-TW": "第一頁上，我的名字寫得很大，都出了格。今天，我在旁邊小小地寫上了日期。"
+  },
+  "survivalNote": {
+   "ko": "‘무릎 꿇지 않는다’고 눌러쓴 자국이 두 장 뒤까지 남아 있다. 손가락으로 한 번 더 만져 봤다.",
+   "en": "I’d pressed so hard writing ‘I won’t kneel’ that you can feel it two pages down. I ran my finger over it once more.",
+   "ja": "『膝はつかない』と強く書いた跡が、二枚あとのページまで残っている。指でもう一度なぞった。",
+   "zh-CN": "‘绝不下跪’写得太用力，印子透到了后面两页。我又用手指摸了一遍。",
+   "zh-TW": "『絕不下跪』寫得太用力，印子透到了後面兩頁。我又用手指摸了一遍。"
+  },
+  "pin": {
+   "ko": "수첩 안쪽에 작은 봉투를 하나 붙였다.\n\n그동안 모은 종이 중에 한 장만 여기 넣고 다니려고 한다. 나머지는 서랍에 둔다.",
+   "en": "I glued a small envelope inside the cover of my notebook.\n\nOf all the papers I’ve kept, I want to carry just one in here. The rest stay in the drawer.",
+   "ja": "手帳の内側に、小さな封筒を一つ貼った。\n\nこれまで集めた紙の中から、一枚だけここに入れて持ち歩こうと思う。残りは引き出しに置いておく。",
+   "zh-CN": "我在手册内侧贴了个小信封。\n\n这些年留下的纸里，我想只挑一张放进去带着，其余的放抽屉。",
+   "zh-TW": "我在手冊內側貼了個小信封。\n\n這些年留下的紙裡，我想只挑一張放進去帶著，其餘的放抽屜。"
+  },
+  "move0": {
+   "ko": "이사하기로 하고, 우편물을 새 주소로 보내 달라고 신청했다. 새 주소를 손으로 써 본 건 그때가 처음이었다.",
+   "en": "I decided to move and filed to have my mail sent on. It was the first time I’d written the new address by hand.",
+   "ja": "引っ越すことにして、郵便物を新しい住所に送ってもらうよう申し込んだ。新しい住所を手で書いたのは、そのときが初めてだった。",
+   "zh-CN": "我决定搬家，申请把邮件转寄到新地址。那是我第一次亲手写下新地址。",
+   "zh-TW": "我決定搬家，申請把郵件轉寄到新地址。那是我第一次親手寫下新地址。"
+  },
+  "fund": {
+   "ko": "수첩에 썼던 30억을 처음 넘긴 날, 몇 시에 낸 주문이 넘겨 줬는지 적어 뒀다.",
+   "en": "The day I first passed the 3 billion won I’d written in my notebook, I wrote down what time I’d placed the order that did it.",
+   "ja": "手帳に書いた三十億ウォンを初めて超えた日、何時に出した注文で超えたのかを書き留めた。",
+   "zh-CN": "第一次超过手册上写的30亿韩元那天，我记下了是几点下的那笔单子让我超过的。",
+   "zh-TW": "第一次超過手冊上寫的30億韓元那天，我記下了是幾點下的那筆單子讓我超過的。"
+  },
+  "logEnd": {
+   "ko": "수첩에 적힌 이름이 많이 늘었다. 사이사이 끼워 둔 종이 때문에 이제 덮어도 잘 안 덮인다.",
+   "en": "There are a lot more names in my notebook now. With all the papers tucked between the pages, it doesn’t close properly anymore.",
+   "ja": "手帳に書いた名前がずいぶん増えた。間に挟んだ紙のせいで、もう閉じてもきちんと閉じない。",
+   "zh-CN": "手册上的名字多了很多。中间夹了太多纸，现在合都合不拢了。",
+   "zh-TW": "手冊上的名字多了很多。中間夾了太多紙，現在合都合不攏了。"
+  },
+  "storeRisk0": {
+   "ko": "아침에 냉장차를 열어 보니 삼각김밥이 전부 멀쩡했다. 하나도 안 버렸다.",
+   "en": "In the morning I opened the refrigerated truck, and every triangle gimbap was fine. We didn’t throw out a single one.",
+   "ja": "朝、冷蔵車を開けると、おにぎりは全部無事だった。一つも捨てずに済んだ。",
+   "zh-CN": "早上打开冷藏车，三角紫菜包饭全都好好的，一个也没扔。",
+   "zh-TW": "早上打開冷藏車，三角飯捲全都好好的，一個也沒扔。"
+  },
+  "coverRisk0": {
+   "ko": "빌린 작업 구역은 컨베이어가 우리 것과 반대로 돌았다. 한 시간쯤 헤매고 나니 손에 익었다. 마지막 차가 제시간에 떠났다.",
+   "en": "The conveyor in the rented area ran the opposite way from ours. After an hour of fumbling, I got used to it. The last truck left on time.",
+   "ja": "借りた作業区画のコンベヤーは、うちと逆向きに動いた。一時間ほど戸惑ううちに手が慣れた。最後の車は時間どおりに出た。",
+   "zh-CN": "租来的作业区，传送带转的方向和我们的相反。手忙脚乱了一个小时，总算顺手了。最后一辆车准时开走了。",
+   "zh-TW": "租來的作業區，輸送帶轉的方向和我們的相反。手忙腳亂了一個小時，總算順手了。最後一輛車準時開走了。"
+  },
+  "deliveryRisk0": {
+   "ko": "잠긴 계단을 피해 6킬로미터를 돌아갔다. 상자는 하나도 안 젖었다.",
+   "en": "I went six kilometers out of my way to avoid the flooded stairs. Not one box got wet.",
+   "ja": "水に浸かった階段を避けて、六キロ回り道をした。箱は一つも濡れなかった。",
+   "zh-CN": "为了避开被淹的楼梯，我绕了六公里。箱子一个都没湿。",
+   "zh-TW": "為了避開被淹的樓梯，我繞了六公里。箱子一個都沒濕。"
+  },
+  "storeGrow0": {
+   "ko": "두 번째 가게 열쇠에 빨간 테이프를 감았다. 어두울 때도 만져서 구분할 수 있게.",
+   "en": "I wrapped red tape around the key to the second store, so I could tell them apart by touch in the dark.",
+   "ja": "二つ目の店の鍵に赤いテープを巻いた。暗いところでも、触って見分けられるように。",
+   "zh-CN": "我在第二家店的钥匙上缠了红胶带，摸黑也能分得出来。",
+   "zh-TW": "我在第二家店的鑰匙上纏了紅膠帶，摸黑也能分得出來。"
+  },
+  "coverGrow0": {
+   "ko": "새로 빌린 작업 구역에서 빈 상자를 하나 돌려 봤다. 한 바퀴 돌아 제자리로 왔다. 내일부터 진짜 짐을 올린다.",
+   "en": "I ran one empty box around the new work area. It made the loop and came back to where it started. Tomorrow the real loads go on.",
+   "ja": "新しく借りた作業区画で、空の箱を一つ流してみた。一周して元の場所に戻ってきた。明日から本物の荷物を載せる。",
+   "zh-CN": "我在新租的作业区放了个空箱子试转。它转了一圈回到原地。明天开始，就上真正的货了。",
+   "zh-TW": "我在新租的作業區放了個空箱子試轉。它轉了一圈回到原地。明天開始，就上真正的貨了。"
+  },
+  "deliveryGrow0": {
+   "ko": "두 노선의 지도를 나란히 폈다. 한쪽이 끝나는 계단에서 다른 쪽이 시작됐다.",
+   "en": "I spread the maps of the two routes side by side. One began at the stairs where the other ended.",
+   "ja": "二つのルートの地図を並べて広げた。片方が終わる階段から、もう片方が始まっていた。",
+   "zh-CN": "我把两条路线的地图并排摊开。一条在楼梯处结束，另一条就从那里开始。",
+   "zh-TW": "我把兩條路線的地圖並排攤開。一條在樓梯處結束，另一條就從那裡開始。"
+  },
+  "storeJoinAfter": {
+   "ko": "새벽에 일할 직원을 뽑았다. 첫날, 손님이 오기도 전에 내 도시락부터 계산대에 찍어 줬다.",
+   "en": "I hired someone for the hours before dawn. On their first day, before any customers came, they rang up a lunch for me.",
+   "ja": "明け方に働く店員を雇った。初日、客が来るより先に、僕の弁当をレジに通してくれた。",
+   "zh-CN": "我请了个清晨上班的店员。第一天，客人还没来，他先替我把便当扫了码。",
+   "zh-TW": "我請了個清晨上班的店員。第一天，客人還沒來，他先替我把便當掃了碼。"
+  },
+  "deliveryJoinAfter": {
+   "ko": "같이 일할 기사를 뽑았다. 계단 아래에서 내 짐을 받아 줄 사람이 생긴 건 처음이었다.",
+   "en": "I hired another rider. For the first time there was someone at the foot of the stairs to take my load.",
+   "ja": "一緒に働くライダーを雇った。階段の下で荷物を受け取ってくれる人ができたのは初めてだった。",
+   "zh-CN": "我请了一位骑手一起干。楼梯下面有人接我手里的货，这还是第一次。",
+   "zh-TW": "我請了一位外送員一起做。樓梯下面有人接我手裡的貨，這還是第一次。"
+  },
+  "coverJoinAfter": {
+   "ko": "마지막 차의 짐을 다 내리고 보니, 새로 뽑은 직원이 수량을 벌써 다 맞춰 놨다.",
+   "en": "When I’d unloaded the last truck, the person I’d hired had already matched every number.",
+   "ja": "最後の車の荷物を下ろし終えると、新しく雇った人がもう数を全部合わせてくれていた。",
+   "zh-CN": "最后一辆车的货卸完，新请的员工已经把数量全对好了。",
+   "zh-TW": "最後一輛車的貨卸完，新請的員工已經把數量全對好了。"
+  },
+  "fifthAfter": {
+   "ko": "근무표에 내가 쉬는 날부터 적었다. 그제야 다른 사람들도 쉬고 싶은 날을 적기 시작했다.",
+   "en": "I wrote my own day off on the schedule first. Only then did the others start writing theirs.",
+   "ja": "勤務表に、まず自分の休む日を書いた。するとほかの人たちも、休みたい日を書き始めた。",
+   "zh-CN": "我先在排班表上写了自己的休息日，别人这才开始写想休哪天。",
+   "zh-TW": "我先在班表上寫了自己的休息日，別人這才開始寫想休哪天。"
+  },
+  "rosterAfter": {
+   "ko": "근무표를 짤 때 언제 나올 수 있느냐보다 언제 못 나오느냐를 먼저 물었다.",
+   "en": "When I made the schedule, I didn’t start with when people could work. I asked when they couldn’t.",
+   "ja": "勤務表を組むとき、いつ出られるかより、いつ出られないかを先に聞いた。",
+   "zh-CN": "排班时，我不先问哪天能来，而是先问哪天来不了。",
+   "zh-TW": "排班時，我不先問哪天能來，而是先問哪天來不了。"
+  },
+  "firstBusAfter": {
+   "ko": "동료와 커피를 다 마실 때까지, 첫차 한 대를 그냥 보냈다.",
+   "en": "We let the first bus go by, my coworker and I, until we’d finished our coffee.",
+   "ja": "同僚とコーヒーを飲み終わるまで、始発を一本見送った。",
+   "zh-CN": "我和同事喝完咖啡之前，放走了一辆首班车。",
+   "zh-TW": "我和同事喝完咖啡之前，放走了一輛首班車。"
+  },
+  "chairAfter": {
+   "ko": "후배한테 일을 가르치느라 늘 서 있던 자리에 의자를 하나 더 놨다. 이제 둘 다 앉아서 한다.",
+   "en": "I used to stand there whenever I taught the junior. Now there’s a second chair, and we both sit.",
+   "ja": "後輩に仕事を教えるとき、いつも立っていた場所に椅子をもう一つ置いた。今は二人とも座ってやる。",
+   "zh-CN": "教后辈做事时我总是站着，现在那里多放了一把椅子，两个人都坐着弄。",
+   "zh-TW": "教後輩做事時我總是站著，現在那裡多放了一把椅子，兩個人都坐著弄。"
+  },
+  "errataAfter": {
+   "ko": "우리가 만든 자료에서 제일 많이 닳은 데는 정답이 아니라 질문이 적힌 쪽이었다.",
+   "en": "The most worn page in the material we made isn’t the one with the answers. It’s the one with the questions.",
+   "ja": "僕らが作った資料で一番すり減っていたのは、正解ではなく質問が書いてあるページだった。",
+   "zh-CN": "我们做的资料里，磨得最旧的不是写着答案的那页，而是写着问题的那页。",
+   "zh-TW": "我們做的資料裡，磨得最舊的不是寫著答案的那頁，而是寫著問題的那頁。"
+  },
+  "crateAfter": {
+   "ko": "다 같이 고친 순서표를, 맨 앞 상자에 눈높이에 맞춰 붙여 뒀다.",
+   "en": "The list of steps we’d all fixed together is on the front box now, right at eye level.",
+   "ja": "みんなで直した手順表を、一番前の箱に、目の高さに合わせて貼っておいた。",
+   "zh-CN": "大家一起改好的顺序表，我贴在最前面的箱子上，正好与视线平齐。",
+   "zh-TW": "大家一起改好的順序表，我貼在最前面的箱子上，正好與視線平齊。"
+  },
+  "storeTrial1": {
+   "ko": "다음 달 근무표에서 저녁 하나를 비웠다. 그날은 내 시간으로 쓰기로 했다.",
+   "en": "I left one evening open on next month’s schedule. That one’s for me.",
+   "ja": "来月の勤務表で夜を一つ空けた。その日は自分の時間に使うことにした。",
+   "zh-CN": "下个月的排班表上，我空出了一个晚上。那天留给自己。",
+   "zh-TW": "下個月的班表上，我空出了一個晚上。那天留給自己。"
+  },
+  "coverTrial1": {
+   "ko": "다음 달 근무표에서 저녁 하나를 비웠다. 그날은 내 시간으로 쓰기로 했다.",
+   "en": "I left one evening open on next month’s schedule. That one’s for me.",
+   "ja": "来月の勤務表で夜を一つ空けた。その日は自分の時間に使うことにした。",
+   "zh-CN": "下个月的排班表上，我空出了一个晚上。那天留给自己。",
+   "zh-TW": "下個月的班表上，我空出了一個晚上。那天留給自己。"
+  },
+  "deliveryTrial1": {
+   "ko": "다음 달 근무표에서 저녁 하나를 비웠다. 그날은 내 시간으로 쓰기로 했다.",
+   "en": "I left one evening open on next month’s schedule. That one’s for me.",
+   "ja": "来月の勤務表で夜を一つ空けた。その日は自分の時間に使うことにした。",
+   "zh-CN": "下个月的排班表上，我空出了一个晚上。那天留给自己。",
+   "zh-TW": "下個月的班表上，我空出了一個晚上。那天留給自己。"
+  },
+  "storeLearn0": {
+   "ko": "두 번째부터는 설명 없이 혼자 해냈다. 교육을 미리 받아서, 나중에 인수할 때 낼 교육비가 빠졌다.",
+   "en": "From the second time on, I did it alone without being told how. Since I’ve already had the training, that cost comes off if I take over later.",
+   "ja": "二回目からは、説明なしで一人でできた。先に研修を受けたので、あとで引き継ぐときの研修費が引かれた。",
+   "zh-CN": "从第二次起，我不用讲解也能独自完成。因为提前受过培训，以后接手时就不用再付培训费了。",
+   "zh-TW": "從第二次起，我不用講解也能獨自完成。因為提前受過培訓，以後接手時就不用再付培訓費了。"
+  },
+  "coverLearn0": {
+   "ko": "두 번째부터는 설명 없이 혼자 해냈다. 교육을 미리 받아서, 나중에 인수할 때 낼 교육비가 빠졌다.",
+   "en": "From the second time on, I did it alone without being told how. Since I’ve already had the training, that cost comes off if I take over later.",
+   "ja": "二回目からは、説明なしで一人でできた。先に研修を受けたので、あとで引き継ぐときの研修費が引かれた。",
+   "zh-CN": "从第二次起，我不用讲解也能独自完成。因为提前受过培训，以后接手时就不用再付培训费了。",
+   "zh-TW": "從第二次起，我不用講解也能獨自完成。因為提前受過培訓，以後接手時就不用再付培訓費了。"
+  },
+  "deliveryLearn0": {
+   "ko": "두 번째부터는 설명 없이 혼자 해냈다. 교육을 미리 받아서, 나중에 인수할 때 낼 교육비가 빠졌다.",
+   "en": "From the second time on, I did it alone without being told how. Since I’ve already had the training, that cost comes off if I take over later.",
+   "ja": "二回目からは、説明なしで一人でできた。先に研修を受けたので、あとで引き継ぐときの研修費が引かれた。",
+   "zh-CN": "从第二次起，我不用讲解也能独自完成。因为提前受过培训，以后接手时就不用再付培训费了。",
+   "zh-TW": "從第二次起，我不用講解也能獨自完成。因為提前受過培訓，以後接手時就不用再付培訓費了。"
+  },
+  "storeLearn1": {
+   "ko": "기본 교육만 받고 수료증을 챙겼다. 나중에 인수하게 되면 교육을 따로 받아야 한다.",
+   "en": "I took only the basic training and kept the certificate. If I take over later, I’ll need to do the rest.",
+   "ja": "基本の研修だけ受けて、修了証をしまった。あとで引き継ぐことになれば、研修を別に受けないといけない。",
+   "zh-CN": "我只上了基础培训，把结业证收好。以后要是接手，还得另外再受训。",
+   "zh-TW": "我只上了基礎培訓，把結業證收好。以後要是接手，還得另外再受訓。"
+  },
+  "coverLearn1": {
+   "ko": "기본 교육만 받고 수료증을 챙겼다. 나중에 인수하게 되면 교육을 따로 받아야 한다.",
+   "en": "I took only the basic training and kept the certificate. If I take over later, I’ll need to do the rest.",
+   "ja": "基本の研修だけ受けて、修了証をしまった。あとで引き継ぐことになれば、研修を別に受けないといけない。",
+   "zh-CN": "我只上了基础培训，把结业证收好。以后要是接手，还得另外再受训。",
+   "zh-TW": "我只上了基礎培訓，把結業證收好。以後要是接手，還得另外再受訓。"
+  },
+  "deliveryLearn1": {
+   "ko": "기본 교육만 받고 수료증을 챙겼다. 나중에 인수하게 되면 교육을 따로 받아야 한다.",
+   "en": "I took only the basic training and kept the certificate. If I take over later, I’ll need to do the rest.",
+   "ja": "基本の研修だけ受けて、修了証をしまった。あとで引き継ぐことになれば、研修を別に受けないといけない。",
+   "zh-CN": "我只上了基础培训，把结业证收好。以后要是接手，还得另外再受训。",
+   "zh-TW": "我只上了基礎培訓，把結業證收好。以後要是接手，還得另外再受訓。"
+  },
+  "storeBid1": {
+   "ko": "인수하지 않기로 하고 도장을 도로 가방에 넣었다. 내일도 일당을 받으러 간다.",
+   "en": "I decided not to take over and put my seal back in my bag. Tomorrow I go in for a day’s pay, same as always.",
+   "ja": "引き継がないことにして、判子をまた鞄に入れた。明日も日当をもらいに行く。",
+   "zh-CN": "我决定不接手，把印章放回包里。明天照样去挣日薪。",
+   "zh-TW": "我決定不接手，把印章放回包裡。明天照樣去掙日薪。"
+  },
+  "coverBid1": {
+   "ko": "인수하지 않기로 하고 도장을 도로 가방에 넣었다. 내일도 일당을 받으러 간다.",
+   "en": "I decided not to take over and put my seal back in my bag. Tomorrow I go in for a day’s pay, same as always.",
+   "ja": "引き継がないことにして、判子をまた鞄に入れた。明日も日当をもらいに行く。",
+   "zh-CN": "我决定不接手，把印章放回包里。明天照样去挣日薪。",
+   "zh-TW": "我決定不接手，把印章放回包裡。明天照樣去掙日薪。"
+  },
+  "deliveryBid1": {
+   "ko": "인수하지 않기로 하고 도장을 도로 가방에 넣었다. 내일도 일당을 받으러 간다.",
+   "en": "I decided not to take over and put my seal back in my bag. Tomorrow I go in for a day’s pay, same as always.",
+   "ja": "引き継がないことにして、判子をまた鞄に入れた。明日も日当をもらいに行く。",
+   "zh-CN": "我决定不接手，把印章放回包里。明天照样去挣日薪。",
+   "zh-TW": "我決定不接手，把印章放回包裡。明天照樣去掙日薪。"
+  },
+  "storePartner1": {
+   "ko": "동업은 안 하기로 했다. 도장 칸 하나는 비워 두었고, 모은 돈은 통장에 그대로 있다.",
+   "en": "I decided not to become a partner. One of the two boxes stayed empty, and my savings are still in the bank.",
+   "ja": "共同経営はしないことにした。判子の欄は一つ空けたままで、貯めたお金は通帳にそのままある。",
+   "zh-CN": "我决定不合伙。盖章的地方空着一处，攒的钱还原封不动在账户里。",
+   "zh-TW": "我決定不合夥。蓋章的地方空著一處，存的錢還原封不動在帳戶裡。"
+  },
+  "coverPartner1": {
+   "ko": "동업은 안 하기로 했다. 도장 칸 하나는 비워 두었고, 모은 돈은 통장에 그대로 있다.",
+   "en": "I decided not to become a partner. One of the two boxes stayed empty, and my savings are still in the bank.",
+   "ja": "共同経営はしないことにした。判子の欄は一つ空けたままで、貯めたお金は通帳にそのままある。",
+   "zh-CN": "我决定不合伙。盖章的地方空着一处，攒的钱还原封不动在账户里。",
+   "zh-TW": "我決定不合夥。蓋章的地方空著一處，存的錢還原封不動在帳戶裡。"
+  },
+  "deliveryPartner1": {
+   "ko": "동업은 안 하기로 했다. 도장 칸 하나는 비워 두었고, 모은 돈은 통장에 그대로 있다.",
+   "en": "I decided not to become a partner. One of the two boxes stayed empty, and my savings are still in the bank.",
+   "ja": "共同経営はしないことにした。判子の欄は一つ空けたままで、貯めたお金は通帳にそのままある。",
+   "zh-CN": "我决定不合伙。盖章的地方空着一处，攒的钱还原封不动在账户里。",
+   "zh-TW": "我決定不合夥。蓋章的地方空著一處，存的錢還原封不動在帳戶裡。"
+  },
+  "storeStaff0": {
+   "ko": "직원 첫 월급을 따로 빼 놓았다. 비상 연락망에 적힌 번호가 이제 두 개다.",
+   "en": "I set aside my first employee’s first paycheck. There are two numbers on the emergency contact list now.",
+   "ja": "従業員の初めての給料を別に取り分けた。緊急連絡先の番号が、これで二つになった。",
+   "zh-CN": "我把员工的第一份工资单独留了出来。紧急联络表上，现在有两个号码了。",
+   "zh-TW": "我把員工的第一份薪水單獨留了出來。緊急聯絡表上，現在有兩個號碼了。"
+  },
+  "coverStaff0": {
+   "ko": "직원 첫 월급을 따로 빼 놓았다. 비상 연락망에 적힌 번호가 이제 두 개다.",
+   "en": "I set aside my first employee’s first paycheck. There are two numbers on the emergency contact list now.",
+   "ja": "従業員の初めての給料を別に取り分けた。緊急連絡先の番号が、これで二つになった。",
+   "zh-CN": "我把员工的第一份工资单独留了出来。紧急联络表上，现在有两个号码了。",
+   "zh-TW": "我把員工的第一份薪水單獨留了出來。緊急聯絡表上，現在有兩個號碼了。"
+  },
+  "deliveryStaff0": {
+   "ko": "직원 첫 월급을 따로 빼 놓았다. 비상 연락망에 적힌 번호가 이제 두 개다.",
+   "en": "I set aside my first employee’s first paycheck. There are two numbers on the emergency contact list now.",
+   "ja": "従業員の初めての給料を別に取り分けた。緊急連絡先の番号が、これで二つになった。",
+   "zh-CN": "我把员工的第一份工资单独留了出来。紧急联络表上，现在有两个号码了。",
+   "zh-TW": "我把員工的第一份薪水單獨留了出來。緊急聯絡表上，現在有兩個號碼了。"
+  },
+  "storeStaff1": {
+   "ko": "비상 연락망에 내 번호만 두 번 적었다. 문제가 한꺼번에 생겨도 대신 받을 사람이 없다.",
+   "en": "I wrote my own number on the emergency contact list twice. If two things go wrong at once, there’s no one else to answer.",
+   "ja": "緊急連絡先に、僕の番号だけを二回書いた。問題が重なっても、代わりに出てくれる人はいない。",
+   "zh-CN": "紧急联络表上，我把自己的号码写了两遍。就算几个问题一起来，也没人能替我接。",
+   "zh-TW": "緊急聯絡表上，我把自己的號碼寫了兩遍。就算幾個問題一起來，也沒人能替我接。"
+  },
+  "coverStaff1": {
+   "ko": "비상 연락망에 내 번호만 두 번 적었다. 문제가 한꺼번에 생겨도 대신 받을 사람이 없다.",
+   "en": "I wrote my own number on the emergency contact list twice. If two things go wrong at once, there’s no one else to answer.",
+   "ja": "緊急連絡先に、僕の番号だけを二回書いた。問題が重なっても、代わりに出てくれる人はいない。",
+   "zh-CN": "紧急联络表上，我把自己的号码写了两遍。就算几个问题一起来，也没人能替我接。",
+   "zh-TW": "緊急聯絡表上，我把自己的號碼寫了兩遍。就算幾個問題一起來，也沒人能替我接。"
+  },
+  "deliveryStaff1": {
+   "ko": "비상 연락망에 내 번호만 두 번 적었다. 문제가 한꺼번에 생겨도 대신 받을 사람이 없다.",
+   "en": "I wrote my own number on the emergency contact list twice. If two things go wrong at once, there’s no one else to answer.",
+   "ja": "緊急連絡先に、僕の番号だけを二回書いた。問題が重なっても、代わりに出てくれる人はいない。",
+   "zh-CN": "紧急联络表上，我把自己的号码写了两遍。就算几个问题一起来，也没人能替我接。",
+   "zh-TW": "緊急聯絡表上，我把自己的號碼寫了兩遍。就算幾個問題一起來，也沒人能替我接。"
+  },
+  "storeGrow1": {
+   "ko": "열쇠와 업무용 전화를 새 주인에게 넘겼다. 입금됐다는 문자를 읽는데 그 전화가 울렸다. 이제 내가 받을 전화가 아니었다.",
+   "en": "I handed the keys and the work phone to the new owner. I was reading the text about the payment when that phone rang. It wasn’t mine to answer anymore.",
+   "ja": "鍵と仕事用の電話を新しい持ち主に渡した。入金のメッセージを読んでいると、その電話が鳴った。もう僕が出る電話ではなかった。",
+   "zh-CN": "我把钥匙和工作电话交给了新老板。正看着到账短信，那部电话响了。已经不是该我接的了。",
+   "zh-TW": "我把鑰匙和工作電話交給了新老闆。正看著到帳簡訊，那部電話響了。已經不是該我接的了。"
+  },
+  "storeStay1": {
+   "ko": "열쇠와 업무용 전화를 새 주인에게 넘겼다. 입금됐다는 문자를 읽는데 그 전화가 울렸다. 이제 내가 받을 전화가 아니었다.",
+   "en": "I handed the keys and the work phone to the new owner. I was reading the text about the payment when that phone rang. It wasn’t mine to answer anymore.",
+   "ja": "鍵と仕事用の電話を新しい持ち主に渡した。入金のメッセージを読んでいると、その電話が鳴った。もう僕が出る電話ではなかった。",
+   "zh-CN": "我把钥匙和工作电话交给了新老板。正看着到账短信，那部电话响了。已经不是该我接的了。",
+   "zh-TW": "我把鑰匙和工作電話交給了新老闆。正看著到帳簡訊，那部電話響了。已經不是該我接的了。"
+  },
+  "coverGrow1": {
+   "ko": "열쇠와 업무용 전화를 새 주인에게 넘겼다. 입금됐다는 문자를 읽는데 그 전화가 울렸다. 이제 내가 받을 전화가 아니었다.",
+   "en": "I handed the keys and the work phone to the new owner. I was reading the text about the payment when that phone rang. It wasn’t mine to answer anymore.",
+   "ja": "鍵と仕事用の電話を新しい持ち主に渡した。入金のメッセージを読んでいると、その電話が鳴った。もう僕が出る電話ではなかった。",
+   "zh-CN": "我把钥匙和工作电话交给了新老板。正看着到账短信，那部电话响了。已经不是该我接的了。",
+   "zh-TW": "我把鑰匙和工作電話交給了新老闆。正看著到帳簡訊，那部電話響了。已經不是該我接的了。"
+  },
+  "coverStay1": {
+   "ko": "열쇠와 업무용 전화를 새 주인에게 넘겼다. 입금됐다는 문자를 읽는데 그 전화가 울렸다. 이제 내가 받을 전화가 아니었다.",
+   "en": "I handed the keys and the work phone to the new owner. I was reading the text about the payment when that phone rang. It wasn’t mine to answer anymore.",
+   "ja": "鍵と仕事用の電話を新しい持ち主に渡した。入金のメッセージを読んでいると、その電話が鳴った。もう僕が出る電話ではなかった。",
+   "zh-CN": "我把钥匙和工作电话交给了新老板。正看着到账短信，那部电话响了。已经不是该我接的了。",
+   "zh-TW": "我把鑰匙和工作電話交給了新老闆。正看著到帳簡訊，那部電話響了。已經不是該我接的了。"
+  },
+  "deliveryGrow1": {
+   "ko": "열쇠와 업무용 전화를 새 주인에게 넘겼다. 입금됐다는 문자를 읽는데 그 전화가 울렸다. 이제 내가 받을 전화가 아니었다.",
+   "en": "I handed the keys and the work phone to the new owner. I was reading the text about the payment when that phone rang. It wasn’t mine to answer anymore.",
+   "ja": "鍵と仕事用の電話を新しい持ち主に渡した。入金のメッセージを読んでいると、その電話が鳴った。もう僕が出る電話ではなかった。",
+   "zh-CN": "我把钥匙和工作电话交给了新老板。正看着到账短信，那部电话响了。已经不是该我接的了。",
+   "zh-TW": "我把鑰匙和工作電話交給了新老闆。正看著到帳簡訊，那部電話響了。已經不是該我接的了。"
+  },
+  "deliveryStay1": {
+   "ko": "열쇠와 업무용 전화를 새 주인에게 넘겼다. 입금됐다는 문자를 읽는데 그 전화가 울렸다. 이제 내가 받을 전화가 아니었다.",
+   "en": "I handed the keys and the work phone to the new owner. I was reading the text about the payment when that phone rang. It wasn’t mine to answer anymore.",
+   "ja": "鍵と仕事用の電話を新しい持ち主に渡した。入金のメッセージを読んでいると、その電話が鳴った。もう僕が出る電話ではなかった。",
+   "zh-CN": "我把钥匙和工作电话交给了新老板。正看着到账短信，那部电话响了。已经不是该我接的了。",
+   "zh-TW": "我把鑰匙和工作電話交給了新老闆。正看著到帳簡訊，那部電話響了。已經不是該我接的了。"
+  },
+  "storeStay0": {
+   "ko": "새 계약서를 썼다. 주소는 전과 똑같았다.",
+   "en": "I signed the new contract. The address was the same as before.",
+   "ja": "新しい契約書を書いた。住所は前と同じだった。",
+   "zh-CN": "我签了新合同，地址和以前一样。",
+   "zh-TW": "我簽了新合約，地址和以前一樣。"
+  },
+  "coverStay0": {
+   "ko": "새 계약서를 썼다. 주소는 전과 똑같았다.",
+   "en": "I signed the new contract. The address was the same as before.",
+   "ja": "新しい契約書を書いた。住所は前と同じだった。",
+   "zh-CN": "我签了新合同，地址和以前一样。",
+   "zh-TW": "我簽了新合約，地址和以前一樣。"
+  },
+  "deliveryStay0": {
+   "ko": "새 계약서를 썼다. 주소는 전과 똑같았다.",
+   "en": "I signed the new contract. The address was the same as before.",
+   "ja": "新しい契約書を書いた。住所は前と同じだった。",
+   "zh-CN": "我签了新合同，地址和以前一样。",
+   "zh-TW": "我簽了新合約，地址和以前一樣。"
+  },
+  "officeStart": {
+   "ko": "우리가 쓴 보고서 덕에 한 달 치 반품을 막았다. 그런데 같이 야근한 사람은 다섯 명이고, 보고서에는 내 이름만 있다.",
+   "en": "Our report stopped a month’s worth of returns. Five of us worked late on it. The only name on it is mine.",
+   "ja": "僕らが書いた報告書のおかげで、一か月分の返品を防げた。一緒に残業したのは五人なのに、報告書には僕の名前しかない。",
+   "zh-CN": "多亏我们写的报告，避免了一个月的退货。一起加班的有五个人，报告上却只有我的名字。",
+   "zh-TW": "多虧我們寫的報告，避免了一個月的退貨。一起加班的有五個人，報告上卻只有我的名字。"
+  },
+  "officeStart0": {
+   "ko": "다 같이 시제품을 만들었다. 안쪽에 다섯 사람 이름의 첫 글자를 새겼다.",
+   "en": "We built a sample together. On the inside we carved the initials of all five of us.",
+   "ja": "みんなで試作品を作った。内側に、五人の頭文字を彫った。",
+   "zh-CN": "我们一起做了样品，里面刻上了五个人名字的首字母。",
+   "zh-TW": "我們一起做了樣品，裡面刻上了五個人名字的首字母。"
+  },
+  "officeStart1": {
+   "ko": "내 이름으로 발표했더니, 고쳐 달라는 요청도 전부 나한테만 왔다.",
+   "en": "I presented it under my own name. Then every request for changes came to me too.",
+   "ja": "僕の名前で発表したら、直してほしいという依頼も全部僕だけに来た。",
+   "zh-CN": "我用自己的名字做了发表，结果要求修改的也全都只来找我。",
+   "zh-TW": "我用自己的名字做了發表，結果要求修改的也全都只來找我。"
+  },
+  "officeEnd": {
+   "ko": "처음으로 사내 공모가 열렸다. 지원하려면 실패한 기록까지 다 공개해야 한다. 나는 그 기록을 지우려다 멈췄다.",
+   "en": "The company is holding its first in-house contest. To enter, you have to publish everything, failures included. I was about to delete ours, then stopped.",
+   "ja": "初めて社内公募が開かれた。応募するには、失敗した記録まで全部公開しなければならない。僕はその記録を消しかけて、手を止めた。",
+   "zh-CN": "公司第一次办内部评选。要报名，连失败的记录也得全部公开。我正要删掉那些记录，又停住了。",
+   "zh-TW": "公司第一次辦內部評選。要報名，連失敗的記錄也得全部公開。我正要刪掉那些記錄，又停住了。"
+  },
+  "officeEnd0": {
+   "ko": "실패한 기록까지 다 올렸다. 제일 크게 틀린 날의 기록 밑에 같이 하고 싶다는 댓글이 달렸다.",
+   "en": "I posted everything, even the failures. Under the record of our worst day, someone left a comment. They wanted to join us.",
+   "ja": "失敗した記録まで全部載せた。一番大きく間違えた日の記録に、一緒にやりたいというコメントがついた。",
+   "zh-CN": "我把失败的记录也全发了上去。错得最厉害那天的记录下面，有人留言说想加入。",
+   "zh-TW": "我把失敗的記錄也全發了上去。錯得最厲害那天的記錄下面，有人留言說想加入。"
+  },
+  "officeEnd1": {
+   "ko": "공모에는 나가지 않았다. 보고서 마지막 장은 반품을 처리하는 작업대 앞에 붙였다.",
+   "en": "I didn’t enter. I taped the last page of the report up in front of the bench where returns are handled.",
+   "ja": "公募には出なかった。報告書の最後の一枚は、返品を処理する作業台の前に貼った。",
+   "zh-CN": "我没有参加评选，把报告的最后一页贴在了处理退货的工作台前。",
+   "zh-TW": "我沒有參加評選，把報告的最後一頁貼在了處理退貨的工作台前。"
+  },
+  "officeEnd0After": {
+   "ko": "처음 꾸린 팀이 모이자 회의실에 의자가 모자랐다. 내가 혼자 서서 발표하던 자리에 의자를 하나 더 갖다 놨다.",
+   "en": "When my first team got together, the meeting room was short of chairs. I put one more where I used to stand and present alone.",
+   "ja": "初めて作ったチームが集まると、会議室の椅子が足りなかった。僕が一人で立って発表していた場所に、椅子をもう一つ持ってきた。",
+   "zh-CN": "我第一次组的团队到齐后，会议室的椅子不够了。我在自己以前独自站着汇报的地方，又搬来一把。",
+   "zh-TW": "我第一次組的團隊到齊後，會議室的椅子不夠了。我在自己以前獨自站著彙報的地方，又搬來一把。"
+  },
+  "officeEnd1After": {
+   "ko": "작업대에 붙여 둔 보고서를 찍은 사진을 봤다. 기름 묻은 손자국이 전부 내가 고친 줄에 몰려 있었다.",
+   "en": "I looked at a photo of the page I’d taped up at the workbench. All the greasy fingerprints were on the line I’d corrected.",
+   "ja": "作業台に貼った報告書の写真を見た。油のついた指の跡が、全部僕の直した行に集まっていた。",
+   "zh-CN": "我看着工作台前那页报告的照片，油乎乎的手印全集中在我改过的那一行。",
+   "zh-TW": "我看著工作台前那頁報告的照片，油乎乎的手印全集中在我改過的那一行。"
+  },
+  "proStart": {
+   "ko": "실무 강의를 해 달라는 요청이 왔다. 성공한 사례를 보내 달라는데, 내가 처음 틀렸던 문제가 먼저 떠올랐다. 넣었다가 다시 뺐다.",
+   "en": "I was asked to teach a practical class. They wanted a success story, but what came to mind was the first problem I ever got wrong. I put it in, then took it out again.",
+   "ja": "実務の講義をしてほしいと頼まれた。成功例を送ってほしいというのに、僕が最初に間違えた問題が先に浮かんだ。入れて、また外した。",
+   "zh-CN": "有人请我去讲实务课，要我提供成功案例。我先想到的却是自己第一次做错的题，放进去，又拿了出来。",
+   "zh-TW": "有人請我去講實務課，要我提供成功案例。我先想到的卻是自己第一次做錯的題，放進去，又拿了出來。"
+  },
+  "proStart0": {
+   "ko": "실제로 있었던 일에서 이름만 가리고 실습 자료를 만들었다.",
+   "en": "I took something that had really happened, blacked out the names, and made it into an exercise.",
+   "ja": "実際にあったことから名前だけ隠して、実習の資料を作った。",
+   "zh-CN": "我拿真实发生过的事，只把名字遮住，做成了练习材料。",
+   "zh-TW": "我拿真實發生過的事，只把名字遮住，做成了練習材料。"
+  },
+  "proStart1": {
+   "ko": "자료 없이 칠판으로만 하기로 했다. 숫자를 써 놓고 맨 뒷자리까지 가서 보이는지 확인했다.",
+   "en": "I decided to use only the board, no handouts. I wrote some numbers and walked to the last row to see if I could read them.",
+   "ja": "資料なしで、黒板だけでやることにした。数字を書いて、一番後ろの席まで行って見えるか確かめた。",
+   "zh-CN": "我决定不发资料，只用黑板讲。写好数字后，我走到最后一排看看清不清楚。",
+   "zh-TW": "我決定不發資料，只用黑板講。寫好數字後，我走到最後一排看看清不清楚。"
+  },
+  "proEnd": {
+   "ko": "강의를 들은 학생이 내 풀이가 틀렸다며 자기 답을 보내왔다. 읽어 보니 그쪽이 맞았다.",
+   "en": "A student from my class wrote to say my solution was wrong and sent theirs. I read it. They were right.",
+   "ja": "講義を聞いた学生が、僕の解き方が違うと言って自分の答えを送ってきた。読んでみると、そちらが正しかった。",
+   "zh-CN": "听课的学生说我的解法不对，把自己的答案发了过来。我看了，他是对的。",
+   "zh-TW": "聽課的學生說我的解法不對，把自己的答案發了過來。我看了，他是對的。"
+  },
+  "proEnd0": {
+   "ko": "틀린 데를 찾아 준 학생과 책을 같이 쓰기로 했다. 제목 밑에 이름이 두 개 들어갔다.",
+   "en": "I asked the student who found my mistake to write a book with me. There are two names under the title.",
+   "ja": "間違いを見つけてくれた学生と、一緒に本を書くことにした。題名の下に名前が二つ入った。",
+   "zh-CN": "我决定和找出错误的那位学生一起写书。书名下面印着两个名字。",
+   "zh-TW": "我決定和找出錯誤的那位學生一起寫書。書名下面印著兩個名字。"
+  },
+  "proEnd1": {
+   "ko": "틀린 데를 정리해서 내 이름으로 올렸다. 수강료를 돌려 달라는 메일에도 하나씩 답했다.",
+   "en": "I listed my mistakes and posted them under my own name. I answered the emails asking for refunds, one by one.",
+   "ja": "間違えたところをまとめて、自分の名前で載せた。受講料を返してほしいというメールにも、一通ずつ返事をした。",
+   "zh-CN": "我把错的地方整理出来，用自己的名字发布了。要求退学费的邮件，我也一封封回了。",
+   "zh-TW": "我把錯的地方整理出來，用自己的名字發布了。要求退學費的郵件，我也一封封回了。"
+  },
+  "proEnd0After": {
+   "ko": "둘이 쓴 책의 첫 문제는 내가 틀린 그 문제였다. 해설에는 두 사람의 풀이를 나란히 실었다.",
+   "en": "The first problem in our book is the one I got wrong. In the answers, both our solutions are printed side by side.",
+   "ja": "二人で書いた本の最初の問題は、僕が間違えたあの問題だった。解説には、二人の解き方を並べて載せた。",
+   "zh-CN": "我们合写的书，第一题就是我做错的那道。解析里，两个人的解法并排放着。",
+   "zh-TW": "我們合寫的書，第一題就是我做錯的那道。解析裡，兩個人的解法並排放著。"
+  },
+  "proEnd1After": {
+   "ko": "다음 강의는 내가 틀렸던 것부터 보여 주고 시작했다. 10초도 안 돼서 질문이 나왔다.",
+   "en": "I opened the next class by showing what I’d gotten wrong. The first question came in less than ten seconds.",
+   "ja": "次の講義は、僕が間違えたところを見せてから始めた。十秒もしないうちに質問が出た。",
+   "zh-CN": "下一次课，我先给大家看自己错过的地方。不到十秒，就有人提问了。",
+   "zh-TW": "下一次課，我先給大家看自己錯過的地方。不到十秒，就有人提問了。"
+  },
+  "freeStart": {
+   "ko": "일이 일찍 끝난 날이면 식당 창가에 앉아 동네를 그렸다. 밤마다 보이던 사람 하나가, 막차가 지나가고 나면 꼭 사라졌다.",
+   "en": "On days I finished early, I sat at a diner window and drew the neighborhood. There was one person I saw every night who was always gone once the last bus had passed.",
+   "ja": "仕事が早く終わった日は、食堂の窓際に座って町を描いた。毎晩見かける人が一人、終バスが通り過ぎると必ずいなくなった。",
+   "zh-CN": "收工早的日子，我就坐在饭馆窗边画这一带的街景。每晚都能看见的一个人，末班车一过就不见了。",
+   "zh-TW": "收工早的日子，我就坐在餐館窗邊畫這一帶的街景。每晚都能看見的一個人，末班車一過就不見了。"
+  },
+  "freeStart0": {
+   "ko": "밤에도 여는 곳을 그린 지도를 인쇄했다. 받아 보니 골목 하나가 빠져 있었다.",
+   "en": "I printed a map of the places that stay open at night. When it came, one alley was missing.",
+   "ja": "夜も開いている店を描いた地図を印刷した。受け取ってみると、路地が一本抜けていた。",
+   "zh-CN": "我印了一份夜里也开门的店铺地图。拿到手一看，漏了一条巷子。",
+   "zh-TW": "我印了一份夜裡也開門的店鋪地圖。拿到手一看，漏了一條巷子。"
+  },
+  "freeStart1": {
+   "ko": "그림은 인쇄하지 않고 수첩에만 모았다. 어느새 한 권을 다 채웠다.",
+   "en": "I didn’t print the drawings. I kept them in a notebook, and before I knew it I’d filled the whole thing.",
+   "ja": "絵は印刷せずに、手帳にだけためた。いつのまにか一冊埋まっていた。",
+   "zh-CN": "画我没拿去印，只收在手册里。不知不觉，画满了一整本。",
+   "zh-TW": "畫我沒拿去印，只收在手冊裡。不知不覺，畫滿了一整本。"
+  },
+  "freeEnd": {
+   "ko": "밤마다 사라지던 그 사람은 새벽 청소차를 모는 기사였다. 기사님이 쪽지를 줬다. “그 시간에 문 여는 집 좀 알려 줄래요?”",
+   "en": "The person who vanished every night turned out to drive the street sweeper before dawn. They handed me a note. “Could you tell me what’s open at that hour?”",
+   "ja": "毎晩いなくなるあの人は、明け方の清掃車の運転手だった。その人がメモをくれた。「その時間に開いている店を教えてくれませんか？」",
+   "zh-CN": "每晚消失的那个人，原来是开清晨清扫车的司机。他递给我一张纸条：“那个时间开门的店，能告诉我几家吗？”",
+   "zh-TW": "每晚消失的那個人，原來是開清晨清掃車的司機。他遞給我一張紙條：「那個時間開門的店，能告訴我幾家嗎？」"
+  },
+  "freeEnd0": {
+   "ko": "기사님과 새벽길을 같이 걸으며 지도를 그렸다. 둘 다 제일 먼저 표시한 데가 빵집이었다.",
+   "en": "The driver and I walked the streets before dawn and drew a map. The first place we both marked was the bakery.",
+   "ja": "運転手さんと明け方の道を一緒に歩いて地図を描いた。二人とも最初に印をつけたのはパン屋だった。",
+   "zh-CN": "我和司机一起走清晨的路，画了张地图。两个人最先标上的，都是面包店。",
+   "zh-TW": "我和司機一起走清晨的路，畫了張地圖。兩個人最先標上的，都是麵包店。"
+  },
+  "freeEnd1": {
+   "ko": "기사님께 지도를 그려 드렸다. 내가 혼자 걷는 길 하나는 빼놓았다.",
+   "en": "I drew the driver a map. I left out one street, the one I walk alone.",
+   "ja": "運転手さんに地図を描いてあげた。僕が一人で歩く道だけは、描かずにおいた。",
+   "zh-CN": "我给司机画了张地图。我独自散步的那条路，没有画上去。",
+   "zh-TW": "我給司機畫了張地圖。我獨自散步的那條路，沒有畫上去。"
+  },
+  "freeEnd0After": {
+   "ko": "새벽 빵집 앞에 줄이 길었다. 내가 그린 지도를 든 사람이 세 명이나 있었다. 네 시에도 이 동네가 이렇게 붐볐구나.",
+   "en": "There was a long line outside the bakery before dawn. Three of the people in it were holding my map. I’d never known this neighborhood was so busy at four.",
+   "ja": "明け方のパン屋の前に長い列ができていた。僕の描いた地図を持った人が三人もいた。四時でも、この町はこんなににぎやかだったのか。",
+   "zh-CN": "清晨的面包店门口排着长队，有三个人手里拿着我画的地图。原来凌晨四点，这一带也这么热闹。",
+   "zh-TW": "清晨的麵包店門口排著長隊，有三個人手裡拿著我畫的地圖。原來凌晨四點，這一帶也這麼熱鬧。"
+  },
+  "freeEnd1After": {
+   "ko": "화요일 저녁은 약속을 안 잡고 혼자 걷는다. 버스에서 내릴 데를 지나쳐도 마음이 안 급하다.",
+   "en": "I keep Tuesday evenings free and walk alone. Even if I miss my stop, I’m in no hurry.",
+   "ja": "火曜の夜は約束を入れずに一人で歩く。バスで降りるところを過ぎても、慌てない。",
+   "zh-CN": "星期二晚上我不约人，一个人散步。就算坐公交坐过了站，也不着急。",
+   "zh-TW": "星期二晚上我不約人，一個人散步。就算坐公車坐過了站，也不著急。"
+  },
+  "familyStart": {
+   "ko": "아버지가 집을 보러 다닐 때 쓰던 줄자 뒤에 숫자 두 개가 적혀 있었다. 82, 14. 집값이라기엔 너무 작았다.",
+   "en": "On the back of the tape measure my father used when he went looking at houses, there were two numbers. 82 and 14. Too small to be prices.",
+   "ja": "父が家を見て回るときに使っていた巻き尺の裏に、数字が二つ書いてあった。82、14。家の値段にしては小さすぎた。",
+   "zh-CN": "父亲当年看房时用的卷尺，背面写着两个数字：82、14。说是房价，也太小了。",
+   "zh-TW": "父親當年看房時用的捲尺，背面寫著兩個數字：82、14。說是房價，也太小了。"
+  },
+  "familyStart0": {
+   "ko": "아버지한테 전화로 물어봤다. “82는 문 폭이고 14는 문턱 높이다. 너거 엄마 장바구니 수레가 맨날 거 걸렸거든.”",
+   "en": "I called my father and asked. “82’s the width of the door. 14’s the step. Your mother’s shopping cart always got stuck there.”",
+   "ja": "父に電話で聞いた。「82は戸の幅、14は敷居の高さや。母さんの買い物カートが、いつもあそこに引っかかったんや」",
+   "zh-CN": "我打电话问父亲。“82是门宽，14是门槛的高度。你妈买菜的小推车，老在那儿卡住。”",
+   "zh-TW": "我打電話問父親。「82是門寬，14是門檻的高度。你媽買菜的小推車，老在那兒卡住。」"
+  },
+  "familyStart1": {
+   "ko": "창원 집의 옛날 도면을 찾아냈다. 현관에 문 폭 82, 문턱 14라고 적혀 있고, 문턱 앞에 작은 수레가 그려져 있었다. 엄마가 장 볼 때 끄는 수레였다.",
+   "en": "I found the old floor plan of the house in Changwon. By the front door it said width 82, step 14. Someone had drawn a little cart in front of the step. It was the one my mother takes shopping.",
+   "ja": "昌原の家の古い図面を見つけた。玄関に、戸の幅82、敷居14と書いてあり、敷居の前に小さなカートが描いてあった。母が買い物に引いていくカートだった。",
+   "zh-CN": "我找出了昌原老家的旧图纸。门口写着门宽82、门槛14，门槛前画着一辆小推车，是妈妈买菜时拉的那辆。",
+   "zh-TW": "我找出了昌原老家的舊圖紙。門口寫著門寬82、門檻14，門檻前畫著一輛小推車，是媽媽買菜時拉的那輛。"
+  },
+  "familyEnd": {
+   "ko": "아버지가 창원 집 현관 사진을 보냈다. 문턱에 수레바퀴가 긁은 자국이 아직 있었다. “이거, 지금이라도 깎을 수 있겠나?”",
+   "en": "My father sent a photo of the front door in Changwon. The cart’s wheels had left scrapes on the step. “Think we could still sand this down?”",
+   "ja": "父が昌原の家の玄関の写真を送ってきた。敷居に、カートの車輪がこすった跡がまだあった。「これ、今からでも削れるやろか？」",
+   "zh-CN": "父亲发来昌原老家门口的照片。门槛上还留着小推车轮子刮过的痕迹。“这个，现在还能磨平吗？”",
+   "zh-TW": "父親發來昌原老家門口的照片。門檻上還留著小推車輪子刮過的痕跡。「這個，現在還能磨平嗎？」"
+  },
+  "familyEnd0": {
+   "ko": "창원에 내려가 문턱을 깎았다. 아버지는 옆에서 줄자 끝을 밟아 줬다.",
+   "en": "I went down to Changwon and sanded the step. My father stood by with his foot on the end of the tape measure.",
+   "ja": "昌原に帰って敷居を削った。父は横で巻き尺の端を踏んでいてくれた。",
+   "zh-CN": "我回昌原把门槛磨了。父亲在旁边替我踩住卷尺的一头。",
+   "zh-TW": "我回昌原把門檻磨了。父親在旁邊替我踩住捲尺的一頭。"
+  },
+  "familyEnd1": {
+   "ko": "어디를 얼마나 깎으면 되는지 적어 보냈다. 며칠 뒤, 전화기 너머로 엄마 수레가 문턱을 넘는 소리가 들렸다.",
+   "en": "I wrote down where to sand and how much, and sent it. A few days later, over the phone, I heard my mother’s cart roll over the step.",
+   "ja": "どこをどれだけ削ればいいか書いて送った。数日後、電話の向こうで、母のカートが敷居を越える音がした。",
+   "zh-CN": "我把该磨哪里、磨多少写好寄了过去。几天后，电话那头传来妈妈的小推车过门槛的声音。",
+   "zh-TW": "我把該磨哪裡、磨多少寫好寄了過去。幾天後，電話那頭傳來媽媽的小推車過門檻的聲音。"
+  },
+  "familyEnd0After": {
+   "ko": "문턱을 깎을 때 나온 나무 부스러기가 아직 지갑에 있다. 부모님 집에 내가 처음 해 드린 일이었다.",
+   "en": "I still have a wood shaving from that step in my wallet. It was the first thing I ever did for my parents’ house.",
+   "ja": "敷居を削ったときの木くずが、まだ財布に入っている。両親の家に、僕が初めてしてあげたことだった。",
+   "zh-CN": "磨门槛时掉下的木屑，还放在我的钱包里。那是我第一次为父母的家做点什么。",
+   "zh-TW": "磨門檻時掉下的木屑，還放在我的錢包裡。那是我第一次為父母的家做點什麼。"
+  },
+  "familyEnd1After": {
+   "ko": "그때 통화를 녹음해 뒀다. 수레가 덜컹하는 소리가 전보다 훨씬 작다. 82와 14 옆에 ‘이제 안 걸림’이라고 적었다.",
+   "en": "I recorded that call. The bump of the cart is much quieter than it used to be. Next to 82 and 14, I wrote, ‘Doesn’t catch anymore.’",
+   "ja": "あのときの電話を録音しておいた。カートのガタンという音が、前よりずっと小さい。82と14の横に『もう引っかからない』と書いた。",
+   "zh-CN": "那次通话我录了下来。小推车颠的那一声，比以前轻多了。我在82和14旁边写上：‘现在不卡了’。",
+   "zh-TW": "那次通話我錄了下來。小推車顛的那一聲，比以前輕多了。我在82和14旁邊寫上：『現在不卡了』。"
+  },
+  "daeunStart": {
+   "ko": "다은이 달력 사진을 보냈다. 어머니를 보러 가는 날마다 빨간 동그라미가 있었다. 이번 달엔 우리가 만나기로 한 토요일과 겹쳤다.",
+   "en": "Daeun sent me a photo of her calendar. Every day she goes to see her mother is circled in red. This month, one of them fell on the Saturday we were supposed to meet.",
+   "ja": "ダウンがカレンダーの写真を送ってきた。お母さんに会いに行く日に、赤い丸がついている。今月は、僕らが会う約束の土曜と重なっていた。",
+   "zh-CN": "多恩发来日历的照片。去看妈妈的日子都画着红圈。这个月，正好和我们约好见面的星期六撞上了。",
+   "zh-TW": "多恩發來日曆的照片。去看媽媽的日子都畫著紅圈。這個月，正好和我們約好見面的星期六撞上了。"
+  },
+  "daeunStart0": {
+   "ko": "토요일 약속을 다른 날로 바꾸자고 했다. “그럼 저 막차 타고 올라와도 되겠네요. 고마워요, 민준씨.”",
+   "en": "I offered to move our Saturday to another day. “Then I can stay until the last bus. Thank you, Minjun.”",
+   "ja": "土曜の約束を別の日にしようと言った。「じゃあ、最終のバスで帰ってきても大丈夫ですね。ありがとう、ミンジュンさん」",
+   "zh-CN": "我说星期六的约会改天吧。“那我坐末班车回来也行了。谢谢你，敏俊。”",
+   "zh-TW": "我說星期六的約會改天吧。「那我坐末班車回來也行了。謝謝你，敏俊。」"
+  },
+  "jiyeonStart0": {
+   "ko": "명함 뒤에 직접 걸어 다니며 그린 지도를 넣으면 어떠냐고 했다. “이 골목은 나도 아직 안 가 봤는데. 어떻게 가?” 지연이 나한테 길을 물은 건 처음이었다.",
+   "en": "I suggested putting a map on the back, one she’d drawn from walking the streets herself. “I haven’t been down this lane yet. How do you get there?” It was the first time Jiyeon had asked me for directions.",
+   "ja": "名刺の裏に、自分で歩いて描いた地図を入れたらどうかと言った。「この路地、私もまだ行ったことない。どうやって行くの？」ジヨンに道を聞かれたのは初めてだった。",
+   "zh-CN": "我提议在名片背面放上她亲自走出来的地图。“这条巷子我也还没去过呢。怎么走？”智妍问我路，这还是头一回。",
+   "zh-TW": "我提議在名片背面放上她親自走出來的地圖。「這條巷子我也還沒去過呢。怎麼走？」智妍問我路，這還是頭一回。"
+  },
+  "jiyeonStart1": {
+   "ko": "비워 두자고 했더니 지연이 말했다. “그래. 나중에 내가 정할게.” 그 뒤로 시안을 더 보내지는 않았다.",
+   "en": "I said she could leave it empty. “All right. I’ll decide later,” Jiyeon said. She didn’t send me another draft.",
+   "ja": "空けておこうと言うと、ジヨンが答えた。「そうだね。あとで自分で決める」。それからは案を送ってこなかった。",
+   "zh-CN": "我说那就先空着吧。智妍说：“好，以后我自己定。”之后她没再发样稿给我。",
+   "zh-TW": "我說那就先空著吧。智妍說：「好，以後我自己定。」之後她沒再發樣稿給我。"
+  },
+  "jiyeonEnd": {
+   "ko": "첫 손님이 아버지 회사 이름부터 묻더라며 지연이 메시지를 보냈다. “오빠, 내 소개 한 줄만 써 줄래? 가족 얘기 없이.”",
+   "en": "Jiyeon texted that her first customer had started by asking about her father’s company. “Oppa, could you write one line about me? Without my family in it.”",
+   "ja": "最初のお客さんに、まずお父さんの会社の名前を聞かれたと、ジヨンからメッセージが来た。「オッパ、私の紹介を一行書いてくれない？家族の話は抜きで」",
+   "zh-CN": "智妍发消息说，第一位客人一开口就问她爸爸公司的名字。“哥，帮我写一句介绍好吗？别提家里。”",
+   "zh-TW": "智妍發訊息說，第一位客人一開口就問她爸爸公司的名字。「哥，幫我寫一句介紹好嗎？別提家裡。」"
+  },
+  "jiyeonEnd0": {
+   "ko": "둘이 걸었던 골목 얘기를 써서 보냈다. “오빠, 여기 길 틀렸어.” 지연이 웃으면서 직접 고쳤다.",
+   "en": "I wrote about the lanes we’d walked together and sent it. “You got the street wrong, oppa.” Jiyeon laughed and fixed it herself.",
+   "ja": "二人で歩いた路地のことを書いて送った。「オッパ、ここ道が違うよ」。ジヨンは笑いながら自分で直した。",
+   "zh-CN": "我写了我们一起走过的巷子，发给她。“哥，这条路你写错了。”智妍笑着自己改了过来。",
+   "zh-TW": "我寫了我們一起走過的巷子，發給她。「哥，這條路你寫錯了。」智妍笑著自己改了過來。"
+  },
+  "jiyeonEnd1": {
+   "ko": "첫 손님한테 한 줄 써 달라고 하는 게 낫겠다고 했다. “그러네. 오빠까지 내 보증인이 될 필요는 없지.”",
+   "en": "I said she’d do better to ask that first customer for a line. “You’re right. You don’t have to vouch for me too, oppa.”",
+   "ja": "最初のお客さんに一行書いてもらうほうがいいと言った。「そうだね。オッパまで私の保証人になることないもんね」",
+   "zh-CN": "我说，不如请第一位客人写一句。“也是。没必要连哥也来替我担保。”",
+   "zh-TW": "我說，不如請第一位客人寫一句。「也是。沒必要連哥也來替我擔保。」"
+  },
+  "jiyeonEnd0After": {
+   "ko": "지연의 명함 뒷면 지도에는, 내가 틀리게 적었던 골목에 작은 별표가 있다. 길을 잃으면 거기서 만나기로 했다.",
+   "en": "On the map on the back of Jiyeon’s card there’s a small star on the lane I got wrong. If we ever get lost, that’s where we’ll meet.",
+   "ja": "ジヨンの名刺の裏の地図には、僕が書き間違えた路地に小さな星印がある。道に迷ったら、そこで会うことにした。",
+   "zh-CN": "智妍名片背面的地图上，我写错的那条巷子画着一颗小星星。我们说好，要是走散了，就在那里碰头。",
+   "zh-TW": "智妍名片背面的地圖上，我寫錯的那條巷子畫著一顆小星星。我們說好，要是走散了，就在那裡碰頭。"
+  },
+  "jiyeonEnd1After": {
+   "ko": "지연의 명함에는 첫 손님이 써 준 한 줄이 들어갔다. 나는 모르는 이름이었다. 내가 쓴 것보다 훨씬 나았다.",
+   "en": "Jiyeon’s card carries the line her first customer wrote. I didn’t know the name. It was far better than anything I’d have written.",
+   "ja": "ジヨンの名刺には、最初のお客さんが書いてくれた一行が入った。僕の知らない名前だった。僕が書くよりずっとよかった。",
+   "zh-CN": "智妍的名片上印着第一位客人写的那句话。名字我不认识，写得比我好多了。",
+   "zh-TW": "智妍的名片上印著第一位客人寫的那句話。名字我不認識，寫得比我好多了。"
+  },
+  "tradeStart": {
+   "ko": "그동안 낸 주문을 다시 봤다. 살 때마다 옆에 기사 제목은 적어 놨는데, 언제 팔지는 한 번도 안 적었다.",
+   "en": "I looked back over all my orders. Every time I bought, I’d written down a headline. I’d never once written down when to sell.",
+   "ja": "これまでの注文を見直した。買うたびに記事の見出しは書いてあるのに、いつ売るかは一度も書いていなかった。",
+   "zh-CN": "我回头看了以前下的单。每次买进，旁边都记着新闻标题，却一次也没写什么时候卖。",
+   "zh-TW": "我回頭看了以前下的單。每次買進，旁邊都記著新聞標題，卻一次也沒寫什麼時候賣。"
+  },
+  "tradeStart0": {
+   "ko": "옛날 공시 자료를 샀다. 내 수익률 옆에 그날 공시가 몇 시에 나왔는지 빨간색으로 적었다.",
+   "en": "I bought the old company filings. Next to each of my returns I wrote, in red, what time the news had come out that day.",
+   "ja": "昔の開示資料を買った。自分の収益率の横に、その日の開示が何時に出たのかを赤で書いた。",
+   "zh-CN": "我买了以前的公告资料，在自己的收益率旁边，用红笔写上当天公告是几点出的。",
+   "zh-TW": "我買了以前的公告資料，在自己的收益率旁邊，用紅筆寫上當天公告是幾點出的。"
+  },
+  "tradeStart1": {
+   "ko": "내가 낸 주문에 하나씩 번호를 매겼다. 냈다가 취소한 것도 빼지 않았다.",
+   "en": "I numbered every order I’d placed. I didn’t leave out the ones I’d canceled.",
+   "ja": "自分の出した注文に、一つずつ番号をつけた。出してから取り消したものも抜かなかった。",
+   "zh-CN": "我给自己下过的单子一个个编了号，下了又撤的也没漏掉。",
+   "zh-TW": "我給自己下過的單子一個個編了號，下了又撤的也沒漏掉。"
+  },
+  "tradeEnd": {
+   "ko": "이름을 숨기고 올린 매매 일지를, 돈을 내고 보겠다는 사람이 나왔다. 대신 수익이 난 날 것만 보내 달라고 했다.",
+   "en": "Someone offered to pay to read the trading journal I’d been posting anonymously. But they only wanted the days I’d made money.",
+   "ja": "名前を隠して載せていた売買日誌を、お金を払って読みたいという人が現れた。ただし、儲かった日の分だけ送ってほしいという。",
+   "zh-CN": "我匿名发的交易日志，有人愿意花钱看。不过对方说，只要赚钱那几天的。",
+   "zh-TW": "我匿名發的交易日誌，有人願意花錢看。不過對方說，只要賺錢那幾天的。"
+  },
+  "tradeEnd0": {
+   "ko": "손실과 수수료까지 다 올리자 그 사람은 신청을 취소했다. 그날 밤, 매매 일지에 첫 댓글이 달렸다.",
+   "en": "When I posted the losses and fees too, that person canceled. That night, my journal got its first comment.",
+   "ja": "損失と手数料まで全部載せると、その人は申し込みを取り消した。その夜、売買日誌に初めてコメントがついた。",
+   "zh-CN": "我把亏损和手续费也全发了出来，那个人就取消了。当天晚上，交易日志收到了第一条评论。",
+   "zh-TW": "我把虧損和手續費也全發了出來，那個人就取消了。當天晚上，交易日誌收到了第一條評論。"
+  },
+  "tradeEnd1": {
+   "ko": "제안을 거절하고 매매 일지를 봉투에 넣었다. 겉에 언제 다시 열어 볼지 날짜를 적었다.",
+   "en": "I said no and put the trading journal in an envelope. On the outside I wrote the date I’d open it again.",
+   "ja": "提案を断って、売買日誌を封筒に入れた。表に、いつまた開けるか日付を書いた。",
+   "zh-CN": "我拒绝了提议，把交易日志装进信封，在外面写上了再打开的日期。",
+   "zh-TW": "我拒絕了提議，把交易日誌裝進信封，在外面寫上了再打開的日期。"
+  },
+  "tradeEnd0After": {
+   "ko": "매매 일지를 읽은 사람이 처음 물은 건 얼마를 벌었느냐가 아니었다. “그날 왜 거기서 멈췄어요?” 답장을 쓰는 데 사흘이 걸렸다.",
+   "en": "The first question I got about my journal wasn’t how much I’d made. “Why did you stop there that day?” It took me three days to write back.",
+   "ja": "売買日誌を読んだ人が最初に聞いたのは、いくら儲けたかではなかった。「あの日、どうしてあそこでやめたんですか？」返事を書くのに三日かかった。",
+   "zh-CN": "看了交易日志的人，第一个问题不是赚了多少：“那天您为什么在那里停手了？”我花了三天才写好回复。",
+   "zh-TW": "看了交易日誌的人，第一個問題不是賺了多少：「那天您為什麼在那裡停手了？」我花了三天才寫好回覆。"
+  },
+  "tradeEnd1After": {
+   "ko": "봉투를 다시 열어 일지를 읽었다. 주문을 넣은 날은 글씨가 전부 급하게 기울어 있었다. 쉰 날은 반듯했다.",
+   "en": "I opened the envelope and read the journal again. On every day I’d placed an order, my handwriting leaned like I was in a hurry. On the days I rested, it was straight.",
+   "ja": "封筒を開けて日誌を読み返した。注文を出した日は、字がどれも急いで傾いていた。休んだ日の字はまっすぐだった。",
+   "zh-CN": "我重新打开信封，读了日志。下单的日子，字全都急匆匆地歪着。没交易的日子，字是端正的。",
+   "zh-TW": "我重新打開信封，讀了日誌。下單的日子，字全都急匆匆地歪著。沒交易的日子，字是端正的。"
+  },
+  "betStart": {
+   "ko": "환전 내역을 보며 몇 번 이겼는지 셌다. 집에 가는 차를 몇 번 놓쳤는지는 어디에도 안 적혀 있었다.",
+   "en": "I went through the exchange slips and counted how many times I’d won. Nowhere did it say how many times I’d missed my ride home.",
+   "ja": "換金の記録を見ながら、何回勝ったか数えた。帰りの車を何回逃したかは、どこにも書いていなかった。",
+   "zh-CN": "我看着兑换记录，数自己赢了几次。错过了几次回家的车，哪里都没写。",
+   "zh-TW": "我看著兌換記錄，數自己贏了幾次。錯過了幾次回家的車，哪裡都沒寫。"
+  },
+  "betStart0": {
+   "ko": "몇 시에 나올지 정하고 알람을 맞췄다. 울리면 바로 일어나 문까지 걷는 연습도 해 봤다.",
+   "en": "I picked a time to leave and set an alarm. I even practiced getting up the moment it rang and walking to the door.",
+   "ja": "何時に出るか決めて、アラームをかけた。鳴ったらすぐ立ってドアまで歩く練習もしてみた。",
+   "zh-CN": "我定好几点离开，设了闹钟，还练习了一响就起身往门口走。",
+   "zh-TW": "我定好幾點離開，設了鬧鐘，還練習了一響就起身往門口走。"
+  },
+  "betStart1": {
+   "ko": "잃은 돈을 전부 적어서 더해 봤다. 종이 한 장으로는 모자랐다.",
+   "en": "I wrote down everything I’d lost and added it up. One sheet of paper wasn’t enough.",
+   "ja": "負けたお金を全部書き出して足してみた。紙一枚では足りなかった。",
+   "zh-CN": "我把输掉的钱全写下来加了加，一张纸都不够写。",
+   "zh-TW": "我把輸掉的錢全寫下來加了加，一張紙都不夠寫。"
+  },
+  "betEnd": {
+   "ko": "내 도박 얘기를 글로 싣고 싶다는 연락이 왔다. 첫 문장은 벌써 정해져 있었다. “마지막 판이 나를 살렸다.”",
+   "en": "Someone wanted to publish my gambling story. They already had the first line. “The last game saved me.”",
+   "ja": "僕のギャンブルの話を記事に載せたいという連絡が来た。最初の一文はもう決まっていた。「最後の勝負が僕を救った」",
+   "zh-CN": "有人联系我，想刊登我赌博的经历。第一句话他们已经定好了：“最后一局救了我。”",
+   "zh-TW": "有人聯繫我，想刊登我賭博的經歷。第一句話他們已經定好了：「最後一局救了我。」"
+  },
+  "betEnd0": {
+   "ko": "잃은 돈까지 다 나온 환전 내역을 보냈다. 편집자가 첫 문장 끝을 물음표로 바꿨다. “마지막 판이 나를 살렸다?”",
+   "en": "I sent them the exchange slips, losses and all. The editor changed the end of the first line to a question mark. “The last game saved me?”",
+   "ja": "負けた分まで全部載った換金の記録を送った。編集者が最初の一文の終わりを疑問符に変えた。「最後の勝負が僕を救った？」",
+   "zh-CN": "我把连输掉的钱都写着的兑换记录寄了过去。编辑把第一句的句号改成了问号：“最后一局救了我？”",
+   "zh-TW": "我把連輸掉的錢都寫著的兌換記錄寄了過去。編輯把第一句的句號改成了問號：「最後一局救了我？」"
+  },
+  "betEnd1": {
+   "ko": "제안을 지우고 집에 가는 막차를 탔다. 그날 마지막으로 돈을 낸 건 그 차표였다.",
+   "en": "I deleted the offer and caught the last ride home. The ticket was the last thing I paid for that day.",
+   "ja": "提案を消して、帰りの終バスに乗った。その日最後にお金を払ったのは、その切符だった。",
+   "zh-CN": "我删掉提议，坐上了回家的末班车。那天最后花的钱，就是那张车票。",
+   "zh-TW": "我刪掉提議，坐上了回家的末班車。那天最後花的錢，就是那張車票。"
+  },
+  "betEnd0After": {
+   "ko": "내 얘기가 실린 책을 도서관에서 봤다. 사람들이 제일 많이 접어 둔 데는 얼마를 땄는지 나온 쪽이 아니었다. 내가 다음 판을 기다리며 몇 시간을 앉아 있었는지 적은 쪽이었다.",
+   "en": "I found the book with my story in the library. The page people had folded down most wasn’t the one about how much I won. It was the one that said how many hours I’d sat waiting for the next game.",
+   "ja": "僕の話が載った本を図書館で見つけた。一番多く折られていたのは、いくら勝ったかのページではなかった。次の勝負を待って何時間座っていたかを書いたページだった。",
+   "zh-CN": "我在图书馆看到了登着我经历的那本书。被折得最多的，不是写赢了多少的那页，而是写我为了等下一局坐了几个小时的那页。",
+   "zh-TW": "我在圖書館看到了登著我經歷的那本書。被折得最多的，不是寫贏了多少的那頁，而是寫我為了等下一局坐了幾個小時的那頁。"
+  },
+  "betEnd1After": {
+   "ko": "막차를 타고 오면서 차표를 얼마나 꽉 쥐었는지, 내려서 보니 손바닥에 네모난 자국이 나 있었다.",
+   "en": "I’d held my ticket so tightly on the ride home that when I got off, there was a square mark in my palm.",
+   "ja": "帰りの終バスで切符をどれだけ強く握っていたのか、降りて見ると手のひらに四角い跡がついていた。",
+   "zh-CN": "坐末班车回来的路上，我把车票攥得太紧，下车一看，手心里印着个方方的印子。",
+   "zh-TW": "坐末班車回來的路上，我把車票攥得太緊，下車一看，手心裡印著個方方的印子。"
+  },
+  "crewStart": {
+   "ko": "배송을 다 마치고 돌아오는 차는 늘 비어 있었다. 시장에서 쪽지가 왔다. “빈 차로 가실 때 저희 물건도 실을 수 있을까요? 상자 크기는 맞출게요.”",
+   "en": "On the way back from deliveries, the truck was always empty. A note came from the market. “When you’re driving back empty, could you carry some of our goods? We’ll match your box size.”",
+   "ja": "配送を終えて戻る車は、いつも空だった。市場からメモが来た。「空で帰るとき、うちの荷物も載せてもらえませんか？箱の大きさは合わせます」",
+   "zh-CN": "送完货回来的车总是空的。市场那边递来纸条：“空车回去的时候，能不能捎上我们的货？箱子大小我们来配合。”",
+   "zh-TW": "送完貨回來的車總是空的。市場那邊遞來紙條：「空車回去的時候，能不能捎上我們的貨？箱子大小我們來配合。」"
+  },
+  "crewStart0": {
+   "ko": "시장 상인들과 돈을 모아 크기가 똑같은 접이식 상자를 만들었다. 접으면 한 손에 들린다.",
+   "en": "The market vendors and I pooled our money and had folding crates made, all the same size. Folded, you can carry one in one hand.",
+   "ja": "市場の店主たちとお金を出し合って、同じ大きさの折りたたみ箱を作った。たたむと片手で持てる。",
+   "zh-CN": "我和市场摊主们凑钱，做了一批一样大小的折叠箱。折起来一只手就能拎。",
+   "zh-TW": "我和市場攤主們湊錢，做了一批一樣大小的摺疊箱。折起來一隻手就能拎。"
+  },
+  "crewStart1": {
+   "ko": "원래 쓰던 상자에 분필로 선을 그어 크기를 맞췄다. 비만 오면 지워져서, 다시 그리다 보니 치수를 다 외웠다.",
+   "en": "We marked the old crates with chalk to match the sizes. Every rain washed it off, and after redrawing it so many times I knew the measurements by heart.",
+   "ja": "もとの箱にチョークで線を引いて大きさを合わせた。雨のたびに消えるので、描き直すうちに寸法を全部覚えた。",
+   "zh-CN": "我们在原来的箱子上用粉笔画线来统一大小。一下雨就被冲掉，重画了好多次，尺寸我全背下来了。",
+   "zh-TW": "我們在原來的箱子上用粉筆畫線來統一大小。一下雨就被沖掉，重畫了好多次，尺寸我全背下來了。"
+  },
+  "crewEnd": {
+   "ko": "돌아오는 차에 처음 보는 가게 물건이 실려 있었다. 알고 보니 단골 가게가 자기 자리를 신입 기사 손님에게 양보한 거였다.",
+   "en": "There were goods from a shop I didn’t know on the truck back. It turned out one of our regulars had given up its space to a new driver’s customer.",
+   "ja": "帰りの車に、見たことのない店の荷物が載っていた。聞いてみると、常連の店が自分の場所を、新人の運転手の客に譲ったのだった。",
+   "zh-CN": "回程的车上装着一家没见过的店的货。一问才知道，是老客户把自己的位置让给了新司机的客人。",
+   "zh-TW": "回程的車上裝著一家沒見過的店的貨。一問才知道，是老客戶把自己的位置讓給了新司機的客人。"
+  },
+  "crewEnd0": {
+   "ko": "빈자리가 나면 어느 기사든 이름을 적을 수 있게 장부를 펼쳐 놨다.",
+   "en": "I left the book open so that any driver could write their name in when there was space.",
+   "ja": "空きが出たらどの運転手でも名前を書けるように、帳簿を開いておいた。",
+   "zh-CN": "我把账本摊开放着，有空位时，哪位司机都可以写上名字。",
+   "zh-TW": "我把帳本攤開放著，有空位時，哪位司機都可以寫上名字。"
+  },
+  "crewEnd1": {
+   "ko": "단골 가게 자리는 목요일마다 비워 두기로 했다.",
+   "en": "We agreed to keep that regular’s space open every Thursday.",
+   "ja": "常連の店の場所は、毎週木曜に空けておくことにした。",
+   "zh-CN": "老客户的位置，我们说好每个星期四都给他留着。",
+   "zh-TW": "老客戶的位置，我們說好每個星期四都給他留著。"
+  },
+  "crewEnd0After": {
+   "ko": "첫 달엔 배차표에 내 이름만 있었다. 지금은 기사들이 저마다 직접 적어서, 누구 글씨인지 한참 들여다봐야 한다.",
+   "en": "In the first month mine was the only name on the schedule. Now all the drivers write in their own, and it takes me a while to work out whose handwriting is whose.",
+   "ja": "最初の月は、配車表に僕の名前しかなかった。今は運転手がそれぞれ自分で書くので、誰の字なのかしばらく見ないとわからない。",
+   "zh-CN": "头一个月，派车表上只有我的名字。现在司机们都自己写，是谁的字，我得看上半天。",
+   "zh-TW": "頭一個月，派車表上只有我的名字。現在司機們都自己寫，是誰的字，我得看上半天。"
+  },
+  "crewEnd1After": {
+   "ko": "단골 가게에서 만든 달력에 우리 목요일 배송이 인쇄돼 있었다. 내가 정한 시간이 달력에 찍힌 건 처음이었다.",
+   "en": "The regular’s shop had printed our Thursday delivery on its own calendar. It was the first time an hour I’d set had made it onto a calendar.",
+   "ja": "常連の店が作ったカレンダーに、僕らの木曜の配送が印刷されていた。僕の決めた時間がカレンダーに載ったのは初めてだった。",
+   "zh-CN": "老客户印的日历上，写着我们星期四的配送。我定的时间印在日历上，这还是第一次。",
+   "zh-TW": "老客戶印的日曆上，寫著我們星期四的配送。我定的時間印在日曆上，這還是第一次。"
+  },
+  "foundStart": {
+   "ko": "첫 고객 한 사람이 부탁해서 만든 버튼이 아직 화면 구석에 있다. 이번에 새 버전을 내면 그 버튼이 없어진다.",
+   "en": "The button we made because our first customer asked for it is still in the corner of the screen. When the new version comes out, it’ll be gone.",
+   "ja": "最初の客一人に頼まれて作ったボタンが、まだ画面の隅にある。今度新しい版を出すと、そのボタンはなくなる。",
+   "zh-CN": "当初应第一位客户的请求做的按钮，还留在屏幕一角。这次出了新版本，那个按钮就没了。",
+   "zh-TW": "當初應第一位客戶的請求做的按鈕，還留在螢幕一角。這次出了新版本，那個按鈕就沒了。"
+  },
+  "foundStart0": {
+   "ko": "옛 버전을 언제까지 남겨 둘지 종이에 써서 모니터에 붙였다. 그때까지 드는 돈은 내가 낸다.",
+   "en": "I wrote down how long we’d keep the old version running and stuck it on my monitor. Until then, I’m paying for it.",
+   "ja": "古い版をいつまで残すか、紙に書いてモニターに貼った。それまでの費用は僕が払う。",
+   "zh-CN": "旧版本保留到什么时候，我写在纸上贴到了显示器旁。到那时为止的费用，由我来出。",
+   "zh-TW": "舊版本保留到什麼時候，我寫在紙上貼到了螢幕旁。到那時為止的費用，由我來出。"
+  },
+  "foundStart1": {
+   "ko": "그 고객이 새 버전을 쓸 수 있게 사용법을 직접 녹음했다. 여러 번 다시 하다 보니 목이 다 쉬었다.",
+   "en": "I recorded the instructions myself so that customer could use the new version. I did so many takes that I lost my voice.",
+   "ja": "その客が新しい版を使えるように、使い方を自分で録音した。何度もやり直すうちに声がかれた。",
+   "zh-CN": "为了让那位客户会用新版本，我亲自录了使用说明。重录太多遍，嗓子都哑了。",
+   "zh-TW": "為了讓那位客戶會用新版本，我親自錄了使用說明。重錄太多遍，嗓子都啞了。"
+  },
+  "foundEnd": {
+   "ko": "그 버튼을 쓰던 사람이 우리 회사에 지원했다. 지원서에 우리가 모르던 오류가 열한 개나 적혀 있었다.",
+   "en": "The person who used that button applied to work for us. Their application listed eleven bugs we hadn’t known about.",
+   "ja": "あのボタンを使っていた人が、うちの会社に応募してきた。応募書類に、僕らの知らないエラーが十一個も書いてあった。",
+   "zh-CN": "用那个按钮的人来应聘我们公司了。申请材料里，写着十一个我们不知道的错误。",
+   "zh-TW": "用那個按鈕的人來應聘我們公司了。申請材料裡，寫著十一個我們不知道的錯誤。"
+  },
+  "foundEnd0": {
+   "ko": "출시를 미루고 그 사람과 같이 시험해 봤다. 시작하자마자 열두 번째 오류가 나왔다.",
+   "en": "We pushed back the release and tested it together. The twelfth bug turned up right away.",
+   "ja": "リリースを延ばして、その人と一緒に試した。始めてすぐ、十二個目のエラーが見つかった。",
+   "zh-CN": "我们推迟了发布，和那个人一起测试。刚开始，就发现了第十二个错误。",
+   "zh-TW": "我們推遲了發布，和那個人一起測試。剛開始，就發現了第十二個錯誤。"
+  },
+  "foundEnd1": {
+   "ko": "예정대로 출시하고, 아직 못 고친 오류를 전부 공개했다. 공지 맨 위에 내 연락처를 적었다.",
+   "en": "We released on schedule and published every bug we hadn’t fixed yet. I put my own number at the top of the notice.",
+   "ja": "予定どおりリリースして、まだ直せていないエラーを全部公開した。お知らせの一番上に僕の連絡先を書いた。",
+   "zh-CN": "我们按计划发布，把还没修好的错误全公开了。公告最上面写着我的联系方式。",
+   "zh-TW": "我們按計劃發布，把還沒修好的錯誤全公開了。公告最上面寫著我的聯繫方式。"
+  },
+  "foundEnd0After": {
+   "ko": "출시한 날 찍은 사진에는 제품보다 손이 더 크게 나왔다. 첫 고객이 예전에 버튼이 있던 자리를 가리키고 있었다.",
+   "en": "In the photo from release day, a hand takes up more room than the product. Our first customer is pointing to where the button used to be.",
+   "ja": "リリースの日に撮った写真には、製品より手のほうが大きく写っていた。最初の客が、昔ボタンがあった場所を指していた。",
+   "zh-CN": "发布那天拍的照片上，手比产品还大。第一位客户正指着以前那个按钮所在的地方。",
+   "zh-TW": "發布那天拍的照片上，手比產品還大。第一位客戶正指著以前那個按鈕所在的地方。"
+  },
+  "foundEnd1After": {
+   "ko": "공지를 보고 온 첫 답장을 출력해 뒀다. “이제 누구한테 전화하면 되는지 알겠네요.”",
+   "en": "I printed out the first reply to our notice. “Now I know who to call.”",
+   "ja": "お知らせを見て届いた最初の返事を印刷しておいた。「これで、誰に電話すればいいかわかりました」",
+   "zh-CN": "看了公告后来的第一封回信，我打印了出来：“现在知道该打给谁了。”",
+   "zh-TW": "看了公告後來的第一封回信，我列印了出來：「現在知道該打給誰了。」"
+  },
+  "fridayCount": {
+   "ko": "일주일에 다섯 번 일한 주를 세어 봤다. 모두 %d주였다. 수첩 %d년 치에 걸쳐 있었다.",
+   "en": "I counted the weeks I’d worked five times. %d weeks in all, spread over %d years of notebooks.",
+   "ja": "週に五回働いた週を数えてみた。全部で%d週だった。手帳%d年分にわたっていた。",
+   "zh-CN": "我数了数一周干了五次活的有几周。一共%d周，分布在%d年的手册里。",
+   "zh-TW": "我數了數一週工作五次的有幾週。一共%d週，分佈在%d年的手冊裡。"
+  },
+  "fridayroster1": {
+   "ko": "쉬는 날을 같이 정하느라 돌려 쓰던 연필이 반으로 줄었다. 지우개는 진작 다 닳았다.",
+   "en": "The pencil we passed around to settle our days off is down to half. The eraser wore out long ago.",
+   "ja": "休みの日を一緒に決めようと回して使っていた鉛筆が、半分の長さになった。消しゴムはとっくにすり減っていた。",
+   "zh-CN": "大家轮着用来商量休息日的铅笔，只剩一半长了。橡皮早就磨光了。",
+   "zh-TW": "大家輪著用來商量休息日的鉛筆，只剩一半長了。橡皮早就磨光了。"
+  },
+  "chairStart": {
+   "ko": "후배가 내가 일하는 걸 옆에서 보고 싶다고 했다. 의자를 하나 갖다 놔 줄까.",
+   "en": "A junior coworker asked if they could watch me work. Should I pull up a chair?",
+   "ja": "後輩が、僕の仕事を横で見たいと言った。椅子を一つ持ってきてやろうか。",
+   "zh-CN": "后辈说想在旁边看我做事。要不要给他搬把椅子？",
+   "zh-TW": "後輩說想在旁邊看我做事。要不要給他搬把椅子？"
+  },
+  "chairStart0": {
+   "ko": "후배가 직접 해 봤다. 내가 설명을 빼먹은 데서 손이 멈췄다.",
+   "en": "The junior tried it. They got stuck right at the step I’d forgotten to explain.",
+   "ja": "後輩が自分でやってみた。僕が説明を抜かしたところで手が止まった。",
+   "zh-CN": "后辈自己动手试了试，正好在我漏讲的那一步停住了。",
+   "zh-TW": "後輩自己動手試了試，正好在我漏講的那一步停住了。"
+  },
+  "chairStart1": {
+   "ko": "다 된 화면만 저장해 줬다. 어떻게 했는지는 여전히 나만 안다.",
+   "en": "I only saved the finished screen for them. How I got there, I’m still the only one who knows.",
+   "ja": "できあがった画面だけ保存して渡した。どうやったのかは、まだ僕しか知らない。",
+   "zh-CN": "我只把做好的画面存给了他。怎么做出来的，还是只有我知道。",
+   "zh-TW": "我只把做好的畫面存給了他。怎麼做出來的，還是只有我知道。"
+  },
+  "chairReturn": {
+   "ko": "이번엔 후배가 신입을 가르친다. 내 자리 옆으로 의자를 하나 더 끌고 왔다.",
+   "en": "Now the junior is teaching someone new. They rolled one more chair over next to mine.",
+   "ja": "今度は後輩が新人に教える番だ。僕の席の横に、椅子をもう一つ引っ張ってきた。",
+   "zh-CN": "这回轮到后辈教新人了。他又拖了把椅子到我座位旁边。",
+   "zh-TW": "這回輪到後輩教新人了。他又拖了把椅子到我座位旁邊。"
+  },
+  "chairReturn0": {
+   "ko": "신입도 내가 설명을 빼먹은 데서 멈췄다. 후배가 말없이 기다려 줬다. 나는 의자를 조금 뒤로 뺐다.",
+   "en": "The new person got stuck at the same step I’d left out. The junior waited without a word. I moved my chair back a little.",
+   "ja": "新人も、僕が説明を抜かしたところで止まった。後輩は黙って待っていた。僕は椅子を少し後ろに引いた。",
+   "zh-CN": "新人也在我漏讲的那一步停住了。后辈一声不吭地等着。我把椅子往后挪了挪。",
+   "zh-TW": "新人也在我漏講的那一步停住了。後輩一聲不吭地等著。我把椅子往後挪了挪。"
+  },
+  "chairReturn1": {
+   "ko": "뒤에서 보면서 물어볼 걸 세 줄 적었다. 둘이 알아서 다 풀어 가길래 하나씩 지웠다.",
+   "en": "I watched from behind and wrote down three questions. The two of them worked everything out on their own, so I crossed them off one by one.",
+   "ja": "後ろで見ながら、聞くことを三行書いた。二人で全部解決していくので、一つずつ消した。",
+   "zh-CN": "我在后面看着，写下三个要问的问题。他们俩自己都解决了，我就一个个划掉。",
+   "zh-TW": "我在後面看著，寫下三個要問的問題。他們倆自己都解決了，我就一個個劃掉。"
+  },
+  "errataStart": {
+   "ko": "내가 만든 자료에 누가 밑줄을 그어 돌려보냈다. 옆에 물음표가 하나 있었다.",
+   "en": "Someone sent back the material I’d made with a line underlined. There was a question mark next to it.",
+   "ja": "僕の作った資料に、誰かが下線を引いて返してきた。横に疑問符が一つあった。",
+   "zh-CN": "我做的资料被人划了下划线退回来，旁边有个问号。",
+   "zh-TW": "我做的資料被人劃了下劃線退回來，旁邊有個問號。"
+  },
+  "errataStart0": {
+   "ko": "질문한 사람과 다시 풀어 봤다. 둘이 헷갈린 단어가 서로 달랐다. 설명을 한 줄 더 넣었다.",
+   "en": "I went through it again with the person who’d asked. We’d each been confused by a different word. I added one more line of explanation.",
+   "ja": "質問した人と一緒に解き直した。二人が迷った言葉はそれぞれ違っていた。説明を一行足した。",
+   "zh-CN": "我和提问的人一起又做了一遍。两个人弄混的词还不一样。我多加了一行说明。",
+   "zh-TW": "我和提問的人一起又做了一遍。兩個人弄混的詞還不一樣。我多加了一行說明。"
+  },
+  "errataStart1": {
+   "ko": "답만 고쳐 보냈다. 며칠 뒤 돌아온 자료에는 답에 동그라미가 쳐져 있었다. 물음표는 그대로였다.",
+   "en": "I just corrected the answer and sent it back. When it came around again, the answer was circled. The question mark was still there.",
+   "ja": "答えだけ直して送った。数日後に戻ってきた資料では、答えに丸がついていた。疑問符はそのままだった。",
+   "zh-CN": "我只改了答案发回去。几天后资料又传回来，答案上打了圈，问号还在。",
+   "zh-TW": "我只改了答案發回去。幾天後資料又傳回來，答案上打了圈，問號還在。"
+  },
+  "errataReturn0": {
+   "ko": "두 풀이를 나란히 싣고, 질문한 사람 이름을 먼저 적었다. 새로 온 사람들은 그쪽부터 읽었다.",
+   "en": "I put the two solutions side by side and listed the person who’d asked first. New people always read that one first.",
+   "ja": "二つの解き方を並べて載せ、質問した人の名前を先に書いた。新しく来た人たちは、そちらから読んだ。",
+   "zh-CN": "我把两种解法并排登出来，先写提问者的名字。新来的人都从那边读起。",
+   "zh-TW": "我把兩種解法並排登出來，先寫提問者的名字。新來的人都從那邊讀起。"
+  },
+  "errataReturn1": {
+   "ko": "이번엔 내가 모르는 걸 물었다. 답장 끝에 이렇게 적혀 있었다. ‘다음엔 같이 해요.’",
+   "en": "This time I was the one who asked. At the end of the reply it said, ‘Let’s do the next one together.’",
+   "ja": "今度は僕がわからないことを聞いた。返事の最後にこう書いてあった。『次は一緒にやりましょう』",
+   "zh-CN": "这次换我去问不懂的地方。回信末尾写着：‘下次一起做吧’。",
+   "zh-TW": "這次換我去問不懂的地方。回信末尾寫著：『下次一起做吧』。"
+  },
+  "crateStart0": {
+   "ko": "일을 멈추고 순서표를 만들어 맨 앞 상자에 붙였다. 다음 조가 연필로 두 줄을 바꿔 적었다.",
+   "en": "We stopped, wrote out the steps and stuck them on the front box. The next crew swapped two of the lines in pencil.",
+   "ja": "仕事を止めて手順表を作り、一番前の箱に貼った。次の組が鉛筆で二行入れ替えた。",
+   "zh-CN": "我们停下手里的活，做了张顺序表贴在最前面的箱子上。下一组用铅笔调换了两行。",
+   "zh-TW": "我們停下手裡的活，做了張順序表貼在最前面的箱子上。下一組用鉛筆調換了兩行。"
+  },
+  "crateStart1": {
+   "ko": "내가 한 바퀴 더 돌아서 일을 끝냈다. 순서를 아는 사람은 여전히 나뿐이었다.",
+   "en": "I went around once more and finished it myself. I was still the only one who knew the steps.",
+   "ja": "僕がもう一周して仕事を終わらせた。手順を知っているのは、相変わらず僕だけだった。",
+   "zh-CN": "我又多跑了一趟，把活干完了。知道顺序的，还是只有我一个。",
+   "zh-TW": "我又多跑了一趟，把事情做完了。知道順序的，還是只有我一個。"
+  },
+  "crateReturn0": {
+   "ko": "막내가 순서를 바꾼 덕에 마지막 차가 제시간에 떠났다. 순서표 밑에 이름이 두 개 적혀 있다.",
+   "en": "Thanks to a change our youngest made, the last truck left on time. There are two names at the bottom of the list now.",
+   "ja": "一番年下の子が順番を変えてくれたおかげで、最後の車が時間どおりに出た。手順表の下に名前が二つ書いてある。",
+   "zh-CN": "多亏老幺调了顺序，最后一辆车准时开走了。顺序表下面写着两个名字。",
+   "zh-TW": "多虧老么調了順序，最後一輛車準時開走了。順序表下面寫著兩個名字。"
+  },
+  "crateReturn1": {
+   "ko": "밤 열한 시에 막내한테서 전화가 왔다. “다 끝났어요. 근데 장갑은 어디다 널어요?”",
+   "en": "At eleven at night, our youngest called. “All done. But where do I hang the gloves?”",
+   "ja": "夜の十一時に、一番年下の子から電話が来た。「全部終わりました。でも、手袋はどこに干すんですか？」",
+   "zh-CN": "晚上十一点，老幺打来电话：“都干完了。不过手套晾哪儿啊？”",
+   "zh-TW": "晚上十一點，老么打來電話：「都做完了。不過手套晾哪裡啊？」"
+  },
+  "costFive": {
+   "ko": "내가 일을 하나 더 잡을 때마다, 같이 밥 먹자던 약속이 다음 주로 밀렸다.",
+   "en": "Every time I picked up one more shift, a dinner I’d promised someone got pushed to the next week.",
+   "ja": "僕が仕事を一つ増やすたびに、一緒にご飯を食べる約束が次の週に延びた。",
+   "zh-CN": "我每多接一份活，说好一起吃的饭就又推到下一周。",
+   "zh-TW": "我每多接一份活，說好一起吃的飯就又推到下一週。"
+  }
+ },
+ "year_one_continuity": {
+  "echo_arc_temptation_01_1": {
+   "ko": "역 물품보관함 앞을 지나는데 누가 문을 쾅 닫았다. 통장을 넣어 두던 날이 생각나 걸음이 멈췄다. 돌아보니 여행 가방이 문에 걸린 것뿐이었다. 그는 괜히 시계를 한 번 보고 다시 걸었다.",
+   "en": "Someone slammed a door as he passed the lockers at the station. It reminded him of the day he’d left his bankbook in one, and he stopped. When he looked back, it was only a suitcase caught in a door. He glanced at his watch for no reason and walked on.",
+   "ja": "駅のロッカーの前を通ると、誰かが扉をバタンと閉めた。通帳を入れた日を思い出して足が止まった。振り返ると、旅行鞄が扉に引っかかっただけだった。彼は意味もなく時計を見て、また歩き出した。",
+   "zh-CN": "经过车站储物柜时，有人砰地关上了柜门。他想起把存折放进去的那天，脚步停住了。回头一看，只是行李箱卡在了柜门上。他没事找事地看了眼表，又继续往前走。",
+   "zh-TW": "經過車站置物櫃時，有人砰地關上了櫃門。他想起把存摺放進去的那天，腳步停住了。回頭一看，只是行李箱卡在了櫃門上。他沒事找事地看了眼表，又繼續往前走。"
+  },
+  "echo_arc_midpoint_reckoning_0": {
+   "ko": "밤에 보던 계획을 낮에 다시 열었다. 어젯밤엔 그렇게 커 보이던 숫자가 낮에 보니 그 정도는 아니었다. 저장한 시각을 확인했다. 새벽 두 시 십칠 분이었다.",
+   "en": "He opened last night’s plan again in the daytime. The number that had looked so huge didn’t seem so bad in daylight. He checked when he’d saved it. 2:17 in the morning.",
+   "ja": "夜に見ていた計画を、昼にもう一度開いた。ゆうべはあんなに大きく見えた数字が、昼に見るとそれほどでもなかった。保存した時刻を確かめた。朝の二時十七分だった。",
+   "zh-CN": "他白天重新打开夜里看过的计划。昨晚觉得大得吓人的数字，白天看也没那么夸张。他看了看保存时间：凌晨两点十七分。",
+   "zh-TW": "他白天重新打開夜裡看過的計劃。昨晚覺得大得嚇人的數字，白天看也沒那麼誇張。他看了看儲存時間：凌晨兩點十七分。"
+  },
+  "echo_arc_endgame_sixmonths_0": {
+   "ko": "계획을 열 때마다 마지막에 비워 둔 칸부터 봤다. 오늘도 거기는 못 채우고 여백에 날짜만 적었다.",
+   "en": "Every time he opened the plan, he looked first at the last box, the one he’d left blank. He couldn’t fill it in today either. He just wrote the date in the margin.",
+   "ja": "計画を開くたびに、最後に空けておいた欄をまず見た。今日もそこは埋められず、余白に日付だけ書いた。",
+   "zh-CN": "每次打开计划，他都先看最后空着的那一格。今天还是没能填上，只在空白处写了日期。",
+   "zh-TW": "每次打開計劃，他都先看最後空著的那一格。今天還是沒能填上，只在空白處寫了日期。"
+  },
+  "echo_arc_endgame_sixmonths_1": {
+   "ko": "계산기로 나온 숫자를 종이에 손으로 다시 더해 봤다. 똑같았다. 더 확인할 것도 없어서 종이를 반으로 접어 수첩에 끼웠다.",
+   "en": "He added up the calculator’s numbers again by hand on paper. They came out the same. There was nothing left to check, so he folded the paper in half and tucked it into his notebook.",
+   "ja": "電卓で出た数字を、紙に手でもう一度足してみた。同じだった。もう確かめることもなくて、紙を半分に折って手帳に挟んだ。",
+   "zh-CN": "他把计算器算出的数字，在纸上又用手加了一遍。一模一样。没什么可再核对的了，他把纸对折，夹进手册里。",
+   "zh-TW": "他把計算機算出的數字，在紙上又用手加了一遍。一模一樣。沒什麼可再核對的了，他把紙對摺，夾進手冊裡。"
+  },
+  "note_arc_36_trust_crack_3": {
+   "ko": "아버지 서류를 찍은 사진을 키워 봤다. 너무 키우니 서명이 점으로 깨져 보였다. 도로 줄이고, 이번엔 아무도 서명하지 않은 빈칸을 오래 봤다.",
+   "en": "He enlarged the photo of his father’s papers. Zoomed in too far, the signature broke up into dots. He shrank it back, and this time he looked for a long while at the space no one had signed.",
+   "ja": "父の書類を撮った写真を拡大してみた。拡大しすぎて、署名が点に崩れて見えた。元に戻して、今度は誰も署名していない空欄を長いこと見た。",
+   "zh-CN": "他把父亲文件的照片放大。放得太大，签名碎成了一个个小点。他缩回原来的大小，这次盯着没人签名的空栏看了很久。",
+   "zh-TW": "他把父親文件的照片放大。放得太大，簽名碎成了一個個小點。他縮回原來的大小，這次盯著沒人簽名的空欄看了很久。"
+  },
+  "race_slip_loss": {
+   "ko": "경마에서 8만 원을 잃었다. 계단을 내려오다 잔액을 또 확인했다. 볼수록 속이 쓰려서 화면을 껐다.",
+   "en": "He’d lost 80,000 won at the races. On the way down the stairs he checked his balance again. The more he looked, the worse he felt, so he turned off the screen.",
+   "ja": "競馬で八万ウォン負けた。階段を下りながら残高をまた確かめた。見るほど胸が痛んで、画面を消した。",
+   "zh-CN": "他赌马输了8万韩元。下楼梯时又看了一眼余额，越看越心疼，干脆关了屏幕。",
+   "zh-TW": "他賭馬輸了8萬韓元。下樓梯時又看了一眼餘額，越看越心疼，乾脆關了螢幕。"
+  }
+ },
+ "chapter_story": {
+  "28/b": {
+   "ko": "‘물 한 컵’이라고 쓴 걸 지웠더니 종이가 일어났다.",
+   "en": "I erased ‘a cup of water,’ and the paper roughened under the eraser.",
+   "ja": "『水一杯』と書いたのを消したら、紙がけば立った。",
+   "zh-CN": "我把‘一杯水’擦掉，纸都起了毛。",
+   "zh-TW": "我把『一杯水』擦掉，紙都起了毛。"
+  },
+  "31/body": {
+   "ko": "접어 둔 종이를 다시 폈다. ‘들은 말’에도 ‘직접 본 것’에도 같은 이름이 있었다. 사진을 찍어 엄마에게 보내려다 말았다.\n\n이름을 안 쓰고 물어봐도 엄마가 그 사람을 떠올릴까.",
+   "en": "I unfolded the paper again. The same name was under both ‘things I heard’ and ‘things I saw myself.’ I started to send Mom a photo of it, then didn’t.\n\nIf I asked her without the name, would she still think of that person?",
+   "ja": "折っておいた紙をまた開いた。『聞いた話』にも『自分で見たこと』にも同じ名前があった。写真を撮って母に送りかけて、やめた。\n\n名前を書かずに聞いても、母はあの人を思い出すだろうか。",
+   "zh-CN": "我又摊开折好的纸。‘听来的话’和‘亲眼看见的’两边，都有同一个名字。我拍了照想发给妈妈，又算了。\n\n要是不写名字去问，妈妈也会想起那个人吗？",
+   "zh-TW": "我又攤開摺好的紙。『聽來的話』和『親眼看見的』兩邊，都有同一個名字。我拍了照想發給媽媽，又算了。\n\n要是不寫名字去問，媽媽也會想起那個人嗎？"
+  },
+  "36/ba": {
+   "ko": "엄마한테 첫눈 사진을 보냈다. “아버지 옆에 서 있는 게 너야.” 봉투만 키워 보느라 나는 화면 밖으로 잘려 있었다.",
+   "en": "I sent Mom the photo of the first snow. “That’s you standing next to your father.” I’d zoomed in on the envelope so far that I’d cut myself out of the picture.",
+   "ja": "母に初雪の写真を送った。「お父さんの隣に立ってるのがあんたよ」。封筒ばかり拡大していたせいで、僕は画面の外に切れていた。",
+   "zh-CN": "我把初雪的照片发给妈妈。“站在你爸旁边的就是你啊。”我只顾着放大信封，把自己切到画面外面去了。",
+   "zh-TW": "我把初雪的照片發給媽媽。「站在你爸旁邊的就是你啊。」我只顧著放大信封，把自己切到畫面外面去了。"
+  },
+  "36/tail": {
+   "ko": "새 종이에 날짜를 쓰고 이번엔 내 얘기부터 적었다. ‘나는 그때.’\n\n그다음에 뭐라고 써야 할지 몰라 새벽까지 앉아 있었다.",
+   "en": "I wrote the date on a new sheet and this time started with myself. ‘Back then, I.’\n\nI didn’t know what came next, and I sat there until dawn.",
+   "ja": "新しい紙に日付を書いて、今度は自分のことから書き始めた。『僕はあのとき。』\n\nその次に何と書けばいいかわからなくて、明け方まで座っていた。",
+   "zh-CN": "我在新的纸上写下日期，这次先写自己。‘我那时候。’\n\n后面该写什么，我不知道，一直坐到了天亮。",
+   "zh-TW": "我在新的紙上寫下日期，這次先寫自己。『我那時候。』\n\n後面該寫什麼，我不知道，一直坐到了天亮。"
   }
  }
 }
