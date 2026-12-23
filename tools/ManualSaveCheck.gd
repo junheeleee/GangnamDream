@@ -2617,11 +2617,11 @@ func _meeting_pages(expected: String, variant := "description") -> Dictionary:
 
 
 func _full_story_date_expected(raw: String, locale: String) -> String:
-	var prefixes: Dictionary = {"ko": "4월, ", "en": "In April, just", \
-		"ja": "4月、", "zh-CN": "四月，", "zh-TW": "4月，"}
+	var prefixes: Dictionary = {"ko": "4월, ", "en": "April, an ", \
+		"ja": "4月、", "zh-CN": "4月，", "zh-TW": "4月，"}
 	var prefix: String = str(prefixes[locale])
 	_expect(raw.begins_with(prefix), "date fixture source prefix differs in %s" % locale)
-	return ("Just" if locale == "en" else "") + raw.substr(prefix.length())
+	return ("An " if locale == "en" else "") + raw.substr(prefix.length())
 
 
 func _check_sangchul_april_copy(meet_event: Dictionary, locale: String) -> void:
@@ -2635,7 +2635,7 @@ func _check_sangchul_april_copy(meet_event: Dictionary, locale: String) -> void:
 		return
 	var expected_by_locale: Dictionary = {
 		"ko": {
-			"clock": "사무실에는 벽시계 초침 소리만 남았다.",
+			"clock": "벽시계 소리가 크게 들렸다.",
 			"prop": "상철이 계약서 더미를 옆으로 밀었다. {name}은 그 자리에 뜨거운 종이컵을 내려놨다.",
 			"reply_one": "\"그럼 보증금 얘긴 잠깐 접어 두고요. 서울에서 계속 살 생각이세요?\"",
 			"reply_two": "\"보증금 적은 데로 옮겼다가 월세가 버거워서 도로 나오는 분들이 있거든요. 오래 살 거면 그런 방은 빼고 봐야죠.\"",
@@ -2643,7 +2643,7 @@ func _check_sangchul_april_copy(meet_event: Dictionary, locale: String) -> void:
 			"tire_token": "타이어",
 		},
 		"en": {
-			"clock": "Only the wall clock ticked in the office.",
+			"clock": "the wall clock sounded loud.",
 			"prop": "Sangchul pushed a stack of contracts aside. {name} set his hot cup down in the space he'd cleared.",
 			"reply_one": "\"Let's put that aside for a minute. Are you planning to stay in Seoul?\"",
 			"reply_two": "\"Some people take a place with a low deposit and move right back out because they can't afford the rent. If you're staying, we can skip those.\"",
@@ -2651,7 +2651,7 @@ func _check_sangchul_april_copy(meet_event: Dictionary, locale: String) -> void:
 			"tire_token": "tires",
 		},
 		"ja": {
-			"clock": "事務所には、壁時計の秒針の音だけが残った。",
+			"clock": "壁時計の音が大きく聞こえた。",
 			"prop": "サンチョルが契約書の束を脇に寄せた。{name}はそこに熱い紙コップを置いた。",
 			"reply_one": "「じゃあ保証金の話はいったん置いといて。これからもソウルに住むつもりですか？」",
 			"reply_two": "「保証金の安い部屋に移ったら、今度は家賃がきつくてすぐ出ていく人がいるんですよ。長く住むなら、そういう部屋は外しましょう」",
@@ -2659,7 +2659,7 @@ func _check_sangchul_april_copy(meet_event: Dictionary, locale: String) -> void:
 			"tire_token": "タイヤ",
 		},
 		"zh-CN": {
-			"clock": "办公室里只剩下挂钟秒针的滴答声。",
+			"clock": "墙上的钟听起来很响。",
 			"prop": "相哲把一摞合同推到一旁。{name}把烫手的纸杯放在腾出来的地方。",
 			"reply_one": "“那就先不谈押金。你打算一直住在首尔吗？”",
 			"reply_two": "“有人挑了押金低的房子，搬进去才发现月租吃不消，没多久又搬出来了。打算长住的话，这种房子咱们就不用看了。”",
@@ -2667,7 +2667,7 @@ func _check_sangchul_april_copy(meet_event: Dictionary, locale: String) -> void:
 			"tire_token": "轮胎",
 		},
 		"zh-TW": {
-			"clock": "辦公室裡只剩掛鐘秒針的滴答聲。",
+			"clock": "牆上的鐘聽起來很響。",
 			"prop": "相哲把一疊合約推到一旁。{name}把燙手的紙杯放在騰出來的地方。",
 			"reply_one": "「那就先不談押金。你打算一直住在首爾嗎？」",
 			"reply_two": "「有人挑了押金低的房子，搬進去才發現月租負擔不起，沒多久又搬出來了。打算長住的話，這種房子咱們就不用看了。」",
