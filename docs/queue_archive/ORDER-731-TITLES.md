@@ -1807,3 +1807,79 @@ PR #122의 두 번째 교정본 818개를 본편과 대조한다. 만지는 파�
 - PR #122의 a6fda8445에서 고친 여섯 곳을 반영했다. 177주에는 공동 채무자 칸을 비운 채 자기 명의로 규모를 줄인다. 서류가 부족해 접수번호만 받은 경우도 있어 계약이 끝났다고 단정하지 않는다. 한빛유통 오류표는 17시 59분에 보냈고 모르는 숫자에는 ‘현장 재확인’이라고 적었다. 홍대에서 민준이 본 건 대학생이 지갑을 꺼내는 데까지였다. 사기꾼을 언급해 등급 검토 목록의 범죄 후보에 마지막 겨울이 추가됐다.
 - 위의 보류 회상 여섯 곳은 해결됐다. 본문 뒤에 붙는 회상 6곳을 다섯 언어, 세 해상도, 글자 크기 세 단계로 확인했다. 270가지 조합 1,530쪽에서 원문 누락과 영역 초과가 없었다. 비교 자료는 `build/schedule731/words56/replies`에 있다.
 - 직업·수첩 842곳과 33개 사건 186곳은 그대로다. 새 번체 목록은 다음 카페 원고와 겹친 3곳을 제외한 98곳이다. 기존에 반영한 세 곳은 유지했다. 97곳이 일치하고 청약 당첨의 籤은 위 판단대로 뒀다. 후속 원고 19편은 이번 요청에 포함되지 않았다.
+
+### 2026-12-24 [~] 착수 · 선택 뒤에 이어지는 19편
+
+PR #122의 후속 원고와 지난 회상 6칸, 33사건, 번체 최신 98줄을 현행 본편과 대조한다. 다섯 언어 사건 파일, 선택지 검사와 선행 장면 인용, 번역·등급·분량 등 관련 원장과 작업 기록을 다룬다. 무작위 추첨과 예약 경로, 2년 차 재혁 원고의 범위를 확인한다. 지연 「20분」의 연결은 별도로 진행한다.
+
+### 2026-12-24 [x] 선택 뒤 19편과 본편에서 실제로 열린 사건
+
+- 다섯 언어 80칸씩 대조했다. 399칸을 바꾸고 이미 같던 일본어 한 칸을 유지했다. 앞선 33편 186칸과 직전에 돌려준 회상 6칸은 모두 일치했다. 다른 회상 122칸은 쓰지 않았다. 번체 최신 98줄 중 97줄이 같았다.
+- 휴지에 전화번호를 적어 주므로 남자가 먼저 전화할 수 있다. 성공 기본값 28%인 거래에 손실 가능성을 알린다. 남자가 무안을 준 말은 나중에도 그대로 떠올린다. 재혁의 문자에서 고정 이름을 빼고 카페에서 계절을 정하지 않았다. 보증 선택지는 승낙을 먼저 밝힌다. 조건과 결과 수치, 시간제한은 유지했다.
+- 5개 언어와 1280×720·1280×800·1920×1080, 글자 3단계에서 본문 2,430건과 선택지 1,170건을 확인했다. 별도로 열린 버튼 360개와 재혁 보증 선택 화면 15장을 검사했다. 보증 부탁의 기본 본문은 3문단, 신고한 판은 4문단으로 열렸다. 현수를 위로한 판과 그냥 돌아선 판도 구분된다.
+- 본편은 _full_story_route_week()에서 주 진행을 맡아 옛 행동 화면의 추첨을 건너뛴다. 시험 사본의 firm_walk와 trade_index_job에서 251회와 252회가 열렸다. 증거는 build/schedule731/follow58의 probe-results.json과 events.csv에 있다.
+
+2026년 12월 24일 · 본편 b21b0cc99의 15판과 PR #122 a6fda8445의 문장을 적용한 두 판을 대조했다.
+
+#### 어떤 원고를 먼저 볼까
+
+일반 상황 카드 추첨만을 기다리는 사건은 보류한다. 일정표 밖에도 예약, 직업·투자·경마에서 직접 부르는 장면, 선택 직후 연결이 있다. 830개 전체를 제외하지 않는다.
+
+이전 15판은 총 3,470주다. 13판은 240주까지, 2판은 175주 정산까지 이어졌다. 장면 ID는 447종이었다. 이 목록에 없는 장면도 다른 선택이나 옛 저장을 통해 나올 수 있다.
+
+교정 후 같은 시드로 다시 돌린 두 판에서 장면 503회와 모든 선택 순서, 결말이 이전 기록과 일치했다. draw_situations 호출은 0회였다. 예약 경로 32회는 같은 주에 실제로 열린 장면과 일치했다.
+
+#### 먼저 볼 회상
+
+선택에서 예약할 수 있고 15판에서 실제로 열린 callback 22종이다. 원고에 개수만 적혀 있던 22개와 동일한 집합인지는 확인할 수 없다. 주차는 관측한 예다.
+
+| 사건 ID | 제목 | 등장한 주 | 예약 출발점 | 두 판에서 예약 경로 확인 |
+|---|---|---|---|---|
+| callback_daeun_supportive_warmth | 한 그릇 먼저 | 21 | arc_daeun_02_regular | 미관측 |
+| callback_escaped_dirty_trace | 경찰 전화 | 24 | arc_temptation_fallout | 미관측 |
+| callback_investment_lesson_echo | 작게 해, 처음엔 | 33, 36 | arc_invest_guidance | 확인 |
+| callback_freelance_second_client | 두 번째 의뢰 | 38, 40 | amb_freelance_first | 미관측 |
+| callback_medication_visited_echo | 승차권과 약봉지 | 71, 72 | arc_father_medication | 확인 |
+| callback_medication_ignored_echo | 그때 안 왔던 것 | 72 | arc_father_medication | 미관측 |
+| callback_sent_money_instead_echo | 돈을 대신 보냈던 것 | 99 | arc_father_03_hospital | 미관측 |
+| callback_jiyeon_honest_referral | 한지연의 소개 | 101, 104 | arc_jiyeon_03_offer | 확인 |
+| callback_rushed_to_father_echo | 그때 달려왔던 것 | 103 | arc_father_03_hospital | 확인 |
+| callback_jiyeon_together_pressure | 한지연 어머니의 전화 | 106 | arc_jiyeon_truth_moment, arc_jiyeon_truth_warned | 미관측 |
+| callback_told_daeun_everything_echo | 그날 말한 잔액 | 107 | arc_daeun_money_gap | 미관측 |
+| callback_daeun_daily_life_echo | 달걀 대신 두부 | 110 | arc_daeun_05_together | 미관측 |
+| callback_daeun_married_echo | 그날 사진 | 123 | arc_daeun_year3_apart | 확인 |
+| callback_father_confession_echo | 그날의 무게 | 124 | arc_father_06_confession | 확인 |
+| callback_jaehyuk_exploited_retaliate | 재혁의 역제안 | 128, 129, 130 | arc_jaehyuk_04b_counter | 미관측 |
+| callback_sangchul_leveraged_cost | 이자 | 146 | arc_sangchul_reckoning | 확인 |
+| callback_used_sangchul_after_echo | 계속 쓰고 있다 | 146, 147 | arc_y3_cost_of_knowing | 확인 |
+| callback_sangchul_truth_buried_echo | 묻어둔 것 | 146 | arc_sangchul_buried_silence | 미관측 |
+| callback_daeun_gangnam_first_echo | 다은씨 회사 앞 | 155, 156, 158 | arc_daeun_year4_together | 미관측 |
+| callback_chose_money_father_echo | 숫자와 날짜 | 200 | arc_father_passing_deal_morning | 미관측 |
+| callback_daeun_committed_gangnam_eve | 같이 계산하는 저녁 | 202 | arc_daeun_y5_feelings | 미관측 |
+| callback_jiyeon_busan_postcard | 부산에서 | 221, 225, 233 | arc_y3_jiyeon_departure | 미관측 |
+
+재혁의 연락 두절 arc_jaehyuk_04a_ghost도 117~118주에 나왔다. 투자한 뒤 116주 이상이고 남아 있는 예약이 없으면 MainGame.gd에서 직접 고를 수 있다.
+
+#### 무작위 목록에 있으면서 별도 경로로 등장한 사건
+
+- amb_freelance_first · 첫 의뢰
+- casino_chip_exchange · 칩으로 바꾸는 순간
+- casino_comp_offer · 무료 숙박 안내
+- race_last_bettor · 마지막 경주, 마지막 사람들
+- race_mentor_truth · 아저씨의 진짜 이야기
+- race_number_three · 3번이 확실해요
+- racetrack_mentor_meet · 과천 경마 아저씨
+
+창업 인수 제안 startup_acquisition_offer는 별도 추첨을 거친다. 이번 두 판에서는 추첨되지 않았다.
+
+#### 재혁 원고
+
+2년 차 「같은 내무반」을 쓴다. 첫차를 본 경로의 60주 선배 이야기와 80주 명함 장면 본문은 locale/barracks_reunion.json에서 가져온다. 기존 원문은 옛 저장에도 필요하다.
+
+68주 arc_jaehyuk_02_bond의 투자 수익 이야기, 80주 arc_jaehyuk_02b_favor의 선택지와 결과는 기존 문장이 남는다. 3년 차 권유는 「이번 주까지만」에 묶는다.
+
+#### 5개 언어 원고 확인 요청
+
+cafe_cb_stole_call의 두 번째 선택지는 돈을 다 넣겠다는 뜻이다. 다음 cafe_cb_stole_allin에서 확인을 누르면 현금의 85%를 건다. 100만 원을 갖고 있다면 85만 원이다. 수치와 원고는 임의로 조정하지 않았다.
+
+arc_intro_03_sns의 description_long_gosiwon은 청약 추첨이므로 中籤을 유지했다. 서명할 때 쓰는 簽으로 바꾸지 않았다.

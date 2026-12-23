@@ -588,10 +588,10 @@
         "tags": ["gambling", "addiction"],
         "tokens_ko": ["도박", "베팅", "카지노", "경마", "마권", "바카라", "블랙잭", "룰렛", "슬롯", "홀덤", "다이사이", "식보"],
         "tokens_en": ["gambl", "betting", "casino", "racetrack", "baccarat", "blackjack", "roulette", "slot machine", "hold'em", "sic bo"],
-        "expected_event_count": 140,
-        "expected_file_count": 40,
-        "expected_ids_sha256": "53729d04b2b9ca9e5fa86378729776e9d9a7973db791a7b81a28ca4a3519cc44",
-        "expected_content_sha256": "f2a0e8c833ef3f575269f8e212cf3d370cedf37956339ebf86af39f6117163c2"
+        "expected_event_count": 139,
+        "expected_file_count": 39,
+        "expected_ids_sha256": "3e42c996696ac7b32973bc0c0cf974bc46dd29dcd69210881660af22c0646e57",
+        "expected_content_sha256": "5b6be37a58eefd9d10d0dd1acdc76b649775d86102b91ca254d3177c2b683c4b"
       },
       "facts": [
         {
@@ -722,8 +722,8 @@
         "categories": [], "tags": [],
         "tokens_ko": ["폭행", "폭력", "구타", "뺨", "주먹", "피투성이", "선혈", "살해", "칼로 찔", "목을 졸", "무릎에 피", "앞바퀴를 쳤", "충돌"],
         "tokens_en": ["assault", "violence", "beaten", "slapped", "punched", "bloodied", "murder", "stabbed", "strangled", "knee was bleeding", "clipped the front wheel"],
-        "reviewed_search_noise_ids": ["cafe_bluff_caught", "callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
-        "expected_event_count": 13, "expected_file_count": 11, "expected_ids_sha256": "c44a0a7624a24d831d537a4eeca08bee5a29367be4de6a806599ac39c936b6d8", "expected_content_sha256": "3d8f17c921e9a703acbe68b9e3e05cdea28431a4bc37cb28bb2fce8a2906c3c6"
+        "reviewed_search_noise_ids": ["callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
+        "expected_event_count": 12, "expected_file_count": 10, "expected_ids_sha256": "04d0021b910d0d469c60b66e824e84d7e0b4376baedab4cb7eff4e63af53d08a", "expected_content_sha256": "cb9f9a89b50a95415f0723372b650654526c5c46893e81046d13a41d2aa7a11e"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 123, "expected_file_count": 45, "expected_ids_sha256": "62f78745909de5548f1751bb3d4a7745e71bea4762f4d39bd4b2c02f723439f8", "expected_content_sha256": "80148108ef3246149bce32e3d4f97066670c940f0a19266ce466c707bba4d470"
+        "expected_event_count": 122, "expected_file_count": 45, "expected_ids_sha256": "7efc7e6563926e56f5585d7e2765631395627c9b144b2d731bbf8f9a349238ab", "expected_content_sha256": "1c6180c1fcc6cfc13aa251d8f4847fc707a46c2db4e98265a9d79c9c2d0c02bd"
       },
       "facts": [
         {
@@ -792,7 +792,7 @@
         "categories": [], "tags": [],
         "tokens_ko": ["씨발", "개새끼", "좆", "미친놈", "미친년"],
         "tokens_en": ["fuck", "fucking", "shit", "bastard", "asshole"],
-        "expected_event_count": 2, "expected_file_count": 2, "expected_ids_sha256": "09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1", "expected_content_sha256": "5290a0992fbfee26492c5249880897396412a001911beb92731ec553d61a810e"
+        "expected_event_count": 2, "expected_file_count": 2, "expected_ids_sha256": "09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1", "expected_content_sha256": "a261d048ec4c052bf5d4511199f194698b709604961ba56b72aef444c5b73efe"
       },
       "facts": [
         {
@@ -835,7 +835,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo", "arc_daeun_04b_future", "arc_y2_fee_invoice"],
-        "expected_event_count": 75, "expected_file_count": 43, "expected_ids_sha256": "9e7079095f5c90861d53f62027b46b3127bc23b295e6e7b766a7b0eef32e4e09", "expected_content_sha256": "b0adebb456e5b899f11b8af5c31583ec6a374189d12cb941615c10c5bf086719"
+        "expected_event_count": 76, "expected_file_count": 44, "expected_ids_sha256": "b41298f3c1abf9c482bfd689ddade52ab22f8f0216060da22fddc854a6b1723c", "expected_content_sha256": "0b0fd87ad2502dfaed5d570741a19fe926e1bfc210264f4ddb3be20520b39430"
       },
       "facts": [
         {

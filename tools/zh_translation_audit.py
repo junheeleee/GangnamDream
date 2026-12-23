@@ -1513,7 +1513,9 @@ def _terminology_errors(lang: str, source: str, target: str, *, key: str = "") -
                 and "월세, 식비, 교통비" in source and "房租、饭钱、交通费" in target):
             continue  # Rent in an expense list, not the housing contract label.
         if korean == "월세" and lang == "zh-CN" and (
-            (key.startswith(("events:arc_year1_close:", "events:arc_year1_close_father_passed:"))
+            (key == "events:arc_daeun_02b_dream:/choices/1/result_text"
+             and "월세와 야간 근무" in source and "房租和夜班" in target)
+            or (key.startswith(("events:arc_year1_close:", "events:arc_year1_close_father_passed:"))
              and "열두 달 치 월세와 교통비" in source and "十二个月的房租和" in target)
             or (key.startswith("events:callback_refused_first_line_year_end:")
                 and "1월 월세 메모" in source and "1月的房租" in target)
@@ -9764,6 +9766,15 @@ def _story_quantities(lang: str, key: str, source: str, target: str):
         pairs.append(_STORY_QUANTITIES[event])
     if _cafe_single_call(key, source):
         pairs.append(("전화 한 통", "一个电话", "一個電話"))
+    if key == "events:cafe_cb_stole_smart:/description" and "천에 해 주세요" in source:
+        # The broker repeats the buyer's 5천 (만원) offer after agreeing.
+        source = re.sub(r"(?<![\d.,])(\d+)천(?=에 해 주세요|[.])", r"\1천만 원", source)
+        return source, target
+    if key == "events:cafe_cb_stole_call:/choices/0/result_text":
+        pairs.append(("공인중개사 두 곳", "两家房产中介", "兩家房仲業者"))
+    if key == "events:arc_jaehyuk_mirror_decision:/choices/0/result_text" and "“못 해.”" in source:
+        # 两个字 counts the characters in 不行, not a second refusal.
+        pairs.append(("그렇게만 보냈다", "“不行。”{name}只发了这两个字", "「不行。」{name}只發了這兩個字"))
     if event == "arc_daeun_02_regular" and "오겠다고 한 시간에" in source:
         # The modifier identifies an agreed time. It never supplies a duration.
         return source.replace("오겠다고 한 시간에", "약속 시각에"), target
@@ -9874,7 +9885,15 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
         errors.append("Hangul remains")
     if KANA.search(target):
         errors.append("Japanese kana remains")
-    if _tokens(source, source=source) != _tokens(target, source=source):
+    token_source = source
+    if key == "events:arc_daeun_02b_dream:/choices/0/result_text" and (
+            "看不起你啊" in target and "{name}住在" in target):
+        # Daeun addresses the same person with a pronoun on the second mention.
+        token_source = source.replace("{name}씨를 무시하면", "너를 무시하면", 1)
+    if key == "events:arc_daeun_02b_dream:/choices/1/result_text" and (
+            "多恩又看了他一会儿" in target or "多恩又看了他一會兒" in target):
+        token_source = source.replace("다은은 {name}을 잠깐 더", "다은은 그를 잠깐 더", 1)
+    if _tokens(token_source, source=source) != _tokens(target, source=source):
         errors.append("placeholder/BBCode mismatch")
     if source.count("\n") != target.count("\n"):
         errors.append(
@@ -23816,7 +23835,8 @@ static func attach_locale_fallbacks(font: FontFile, language: String) -> void:
         "cafe_bluff_01::description": [
             Decimal(500_000_000), Decimal(350_000_000), Decimal(100_000_000),
         ],
-        "cafe_bluff_01::choices::[0]::result_text": [Decimal(200_000_000)],
+        # The man waits for the player to answer. The 2억 guess now appears
+        # once, when the next scene opens.
         "cafe_bluff_caught::description": [
             Decimal(200_000_000), Decimal(500_000_000),
             Decimal(350_000_000), Decimal(100_000_000), Decimal(50_000_000),

@@ -782,7 +782,7 @@
    "checks": [
     {
      "kind": "happened",
-     "quote": "남자가 통화를 끊고 일어선다",
+     "quote": "남자가 전화를 끊고 일어섰다",
      "require": [
       {
        "path": "seen",
@@ -798,7 +798,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "폴더가 열린다",
+     "quote": "{name}은 폴더를 펼쳤다",
      "require": [
       {
        "path": "chose",
@@ -1689,7 +1689,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "아까 말씀하신 거",
+     "quote": "아까 통화하신 거요",
      "require": [
       {
        "path": "chose",
@@ -1705,7 +1705,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "이쪽 일을 하신다. 그래요?",
+     "quote": "이쪽 일을 하신다고요?",
      "require": [
       {
        "path": "chose",
@@ -1721,7 +1721,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "그냥, 너무 절박해서 아는 척했습니다",
+     "quote": "마음이 급해서 아는 척했습니다",
      "require": [
       {
        "path": "chose",
@@ -3677,7 +3677,7 @@
    "checks": [
     {
      "kind": "happened",
-     "quote": "검거 기사 뒤로 끊겼던 대화방",
+     "quote": "잡혔다는 기사를 본 뒤로 처음이었다",
      "require": [
       {
        "path": "seen",

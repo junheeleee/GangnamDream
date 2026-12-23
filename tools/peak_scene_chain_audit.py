@@ -894,7 +894,7 @@ def validate_jaehyuk_contracts(events: dict[str, dict[str, Any]]) -> None:
             "flags": ["arc_jaehyuk_mirror_seen", "refused_jaehyuk_guarantee"],
         },
         {
-            "text": '"얼마짜리야?"',
+            "text": "“알았어. 얼마짜리야?”",
             "effects": {"mental": -15, "tint": -6},
             "flags": [
                 "arc_jaehyuk_mirror_seen",

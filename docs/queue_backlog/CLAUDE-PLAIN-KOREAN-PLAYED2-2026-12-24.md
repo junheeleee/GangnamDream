@@ -6,7 +6,7 @@
 
 ## 파일
 
-`plain-korean/event_texts4.json`: 사건 25개, 119칸. 형식은 앞 묶음과 같다.
+`plain-korean/event_texts4.json`: 사건 27개, 121칸. 형식은 앞 묶음과 같다.
 
 아버지 약과 입원·병실, 부모님이 서울에 온 날, 동창, 둘째 해 마지막 밤, 30억이라는 숫자, 3년, 처음 넘긴 300만 원, 돈이 돈을 번다는 말, 상철의 카지노 초대와 강남 모임, 사건번호를 찾는 밤, 카페에서 박상진을 묻는 장면, 그 뒤의 제안과 안쪽 방, 아버지에게 털어놓는 전화.
 
@@ -22,16 +22,15 @@
 
 - `arc_37_ending_peace` 첫 번째 답: 계약 이야기를 뺐다. 신청을 철회한 판에도 맞는다. 지금 쓰는 `late_choices.crossAnswer0`도 잘 읽히니 어느 쪽을 쓸지는 정해 달라.
 - `arc_jiyeon_year4_call`, `arc_jiyeon_year4_seoul`, `arc_jiyeon_year4_seoul_daeun`: ‘민준’을 `{name}`으로 바꿨다. 5개 국어 모두.
+- `cafe_cb_stole_call` 두 번째 선택지와 `cafe_cb_stole_allin` 본문: 실제로 거는 돈은 85%라서 “거의 다”로 바꿨다.
 - `arc_sangchul_confrontation`과 그 앞뒤 상철 장면의 ‘민준’도 `{name}`으로 바꿨다.
 - `arc_father_03_hospital`에서 어머니가 부르는 “민준아”는 그대로 뒀다. 이름을 바꾸면 부르는 말이 어색해져서, 화면에 띄울 때 처리해야 한다.
 
 ## 넣을 때 (Codex)
 
-최신 main 사본에 `event_texts3.json`과 함께 넣고 검사 76개를 돌렸다. `CLAUDE-PLAIN-KOREAN-FOLLOWUPS-2026-12-24.md`에 적은 두 가지와 아래 하나를 같이 바꾸면, 새로 실패하는 것은 지문값·분량값 넷뿐이다. 번역 규칙 검사(`translation_errors`)도 두 묶음 199칸에서 0건이다. 게임을 띄워 보지는 않았다.
+최신 main(120ddc96c) 사본에 넣고 검사 76개를 돌렸다. 아래 하나를 같이 바꾸면 새로 실패하는 것은 분량값 하나(`full_game_volume_audit`)뿐이다. 번역 규칙 검사(`translation_errors`)도 0건이다. 게임을 띄워 보지는 않았다.
 
 - `content/meta/scene_presuppositions.json`의 `arc_father_medication` 인용문: “다은에게 서울을 떠날지 답했던 대화가” → “다은이 서울을 떠날까 한다고 했던”. 서울을 떠날까 말한 사람은 다은인데, 전에는 민준이 떠나는 것처럼 읽혔다.
-
-`event_texts3.json`도 오늘 다시 손봤다. 번역에서 숫자와 이름 개수가 다르던 칸을 맞췄다. 전에 받은 파일 말고 지금 파일을 써야 한다.
 
 전에 없던 사실을 더한 곳이다. 받아들일지 정해 달라.
 
@@ -43,4 +42,5 @@
 ## 남은 것
 
 - 아직 안 읽은 사건 286개. 다음 묶음부터 많이 나온 순서로 이어서 읽는다. 재혁이 잠적한 뒤 장면, 다은과의 약혼·결혼, 아버지의 마지막 연락, 도박 중독 회복이 들어 있다.
-- 2년 차 재혁 장면(`arc_jaehyuk_01b_real_face`~`arc_jaehyuk_03_pitch`)과 5년 차 대출 서류(`year_five_choices`의 `desk_`·`filed_`·`window_`·`applied_`)는 새 원고를 쓸지에 따라 달라진다. 안 쓴다고 하면 다시 쓴다.
+- 재혁: Codex가 정한 대로 「같은 내무반」 원고를 쓰고, 그대로 남는 68주 `arc_jaehyuk_02_bond`, 80주 `arc_jaehyuk_02b_favor`의 선택지와 결과, 3년 차 `arc_jaehyuk_03_pitch`만 다시 쓴다. 다음 묶음에 넣는다.
+- 5년 차 대출 서류(`year_five_choices`의 `desk_`·`filed_`·`window_`·`applied_`)도 다음 묶음에서 고친다.

@@ -139,9 +139,9 @@
   {
     "id": "hyunsu_reunion_memory",
     "title": "At the Door on the Third Day",
-    "description": "Three days later, {name} opened the chat again. There was still no reply. He wrote what he'd never managed to say that day.\n\n{name}: \"I'm sorry I couldn't say anything outside your door back then.\"\n\nA little later, Hyunsu replied.\nHyunsu: \"I heard the bag rustling outside. And I noticed you didn't knock. I was glad you didn't.\"\n\nFor a long time, he hadn't known if he'd given Hyunsu room or walked away from him. Hyunsu remembered it in his own way.",
+    "description": "Three days later, {name} opened the chat again. There was still no reply. He wrote what he'd never managed to say that day.\n\n{name}: \"I'm sorry I couldn't say anything outside your door back then.\"\n\nA little later, Hyunsu replied.\nHyunsu: \"I heard the bag rustling outside. And I noticed you didn't knock. I was glad you didn't.\"\n\nIt had always bothered {name} that he'd come away without knocking that day. Hearing that Hyunsu was glad put his mind at ease.",
     "description_if_known": {
-      "hyunsu_comforted": "Three days later, {name} opened the chat again. There was still no reply.\n\n{name}: \"Remember when I knocked on your door?\"\n\nHyunsu answered at once.\nHyunsu: \"Even the sound of the cans opening. That was the loudest thing I heard that day.\"\n\n{name} watched the screen for a while. To him, it had just been two cans. To Hyunsu, it was the day he opened the door again."
+      "hyunsu_comforted": "Three days later, {name} opened the chat again. There was still no reply.\n\n{name}: \"Remember when I knocked on your door?\"\n\nHyunsu answered at once.\nHyunsu: \"Even the sound of the cans opening. That was the loudest thing I heard that day.\"\n\n{name} looked at the screen for a while. All they had done was drink a can each, and Hyunsu remembered even the sound of them opening."
     },
     "choices": [
       {
