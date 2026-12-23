@@ -5,7 +5,7 @@
 12판을 끝까지 돌린 기록(`tools/story_order_reference.json`)에 실제로 나온 사건 가운데, 1·2차에서 고친 것과 새 원고가 통째로 대신할 묶음을 뺀 나머지를 모두 읽었다. 그중 114장면 336곳을 고쳤다. 사건 번호, 조건, 수치, 문단 수는 그대로다.
 
 - 1~3차 한국어를 [`plain-korean/ko.json`](plain-korean/ko.json) 한 파일에 모았다. 꼴은 `{사건 번호: {필드 경로: 새 전문}}`이다. 네 언어도 같은 꼴로 붙인다.
-- **네 언어가 다 붙기 전에는 넣지 않는다.**
+- 네 언어가 모두 붙었다. 넣는 법은 [따로 적었다](CLAUDE-PLAIN-KOREAN-APPLY-2026-12-23.md).
 - `chapter_card_34~37`은 연차 전환 개편에서 바뀔 자리라 뺐다(Codex 요청).
 - 선택지 글을 바꾼 곳은 `arc_y2_chosen_door_none`의 2·3번뿐이다. 이 사건은 대신할 원고가 없으면 다음에 “주소를 보낸 사람”이 누구인지도 정해야 한다.
 - 읽고 그대로 둔 장면: `habit_race_saturday`, `race_last_train_home`, `inv_crypto_mania`, `goshiwon_invest_night`, `callback_told_daeun_investing_echo`, `arc_daeun_regret_draft`, `arc_daeun_year3_apart`, `callback_daeun_married_echo`, `arc_daeun_year5_apart`, `arc_y5_final_week_jiyeon_outbound` 등. 이미 잘 읽힌다.

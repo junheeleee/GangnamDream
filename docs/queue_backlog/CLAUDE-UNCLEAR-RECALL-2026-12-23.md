@@ -147,3 +147,15 @@
  }
 }
 ```
+
+## 확인을 부탁했던 다섯 문장 (12-23 밤)
+
+Codex가 적어 준 “다시 쓸 때 필요한 사실”대로 썼다. 다섯 언어는 [`plain-korean/recall.json`](plain-korean/recall.json)에 있다. 두 줄을 넘는지는 화면에서 확인해야 한다.
+
+| 키 | 새 문장 |
+|---|---|
+| `year_five_choices.autumn_team0` | 도서관에서 창업하고 첫 돈이 들어온 날 얘기를 했다. 월급날보다 내 몫부터 계산했다고, 이름까지 밝히고 녹음했다. |
+| `year_five_choices.autumn_team1` | 첫 입금 얘기를 이름 없이 써 냈다. 그 뒤로 달력에 돈 받을 날과 줄 날을 다른 색으로 칠한다. |
+| `year_five_choices.autumn_changed1` | 토요일에 같이 나가기로 한 약속이 없어졌다. 알람을 끄고 다시 누웠다. |
+| `life_review.loss0` | 돈을 잃은 날, 알람만 맞추고 누웠다. 얼마를 잃었는지 며칠은 계속 생각날 것 같다. |
+| `life_review.repay0` | 그날은 알림을 끄고 쉬었다. 가끔 다시 켜고 싶어진다. |
