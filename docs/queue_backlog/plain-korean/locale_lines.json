@@ -1405,7 +1405,7 @@
    "en": "One more sale and I win a trip. As it happens, my first customer’s daughter came in wanting the same policy as her mother. She’d already signed the form.",
    "ja": "あと一件契約すれば、報奨旅行に行ける。ちょうど最初の客の娘さんが、お母さんと同じ保険に入りたいと来た。申込書にはもう署名までしてあった。",
    "zh-CN": "再签一单，我就能拿到奖励旅行。正好第一位客户的女儿来了，说要买和妈妈一样的保险，申请表上连名都签好了。",
-   "zh-TW": "再籤一單，我就能拿到獎勵旅行。正好第一位客戶的女兒來了，說要買和媽媽一樣的保險，申請表上連名都簽好了。"
+   "zh-TW": "再簽一單，我就能拿到獎勵旅行。正好第一位客戶的女兒來了，說要買和媽媽一樣的保險，申請表上連名都簽好了。"
   },
   "job_14_2_reply0": {
    "ko": "다른 보험들과 비교한 표를 만들어 보여 줬다. 딸에게 제일 잘 맞는 건 내 수수료가 제일 적은 보험이었다.",
@@ -1566,7 +1566,7 @@
    "en": "Next to ‘one day’ I added ‘in local time where the goods are received,’ and signed the contract.",
    "ja": "『一日』の横に『商品を受け取った場所の時間で』と書き足して、契約書に署名した。",
    "zh-CN": "我在‘一天’旁边加上‘以收货地时间为准’，在合同上签了名。",
-   "zh-TW": "我在『一天』旁邊加上『以收貨地時間為準』，在合約上籤了名。"
+   "zh-TW": "我在『一天』旁邊加上『以收貨地時間為準』，在合約上簽了名。"
   },
   "job_15_3_end1": {
    "ko": "마지막 번역을 맡은 현지 직원이 첫 문장을 보내왔다. ‘하루는 물건을 받은 날부터 셉니다.’",
@@ -2305,7 +2305,7 @@
    "en": "You still get the %s for the job. Now decide who answers the calls that come at night. Take them yourself for 4 weeks and you earn 180,000 won more, at −1 health and −2 morale a week. Teach a coworker and next year’s work gets lighter.",
    "ja": "引き受けた仕事の手当%sはそのまま受け取れる。今度は、夜にかかってくる電話を誰が取るか決める。4週間自分で取れば18万ウォン増えて、毎週体力−1・メンタル−2。同僚に教えれば来年の仕事が軽くなる。",
    "zh-CN": "这份工作的津贴%s照拿。这次要决定夜里打来的电话由谁接。自己接4周，多得18万韩元，每周体力−1、心态−2。教给同事的话，明年的工作会轻松些。",
-   "zh-TW": "這份工作的津貼%s照拿。這次要決定夜裡打來的電話由誰接。自己接4周，多得18萬韓元，每週體力−1、心態−2。教給同事的話，明年的工作會輕鬆些。"
+   "zh-TW": "這份工作的津貼%s照拿。這次要決定夜裡打來的電話由誰接。自己接4週，多得18萬韓元，每週體力−1、心態−2。教給同事的話，明年的工作會輕鬆些。"
   },
   "ring": {
    "ko": "밤에 걸려 온 전화를 내가 받았다. 전화한 동료는 집에 가는 버스 안이었다. 안내 방송이 들렸다.",
@@ -2417,7 +2417,7 @@
    "en": "Whenever a day opened up on the calendar, I used to count how much more I could earn. Today I just left it empty.",
    "ja": "カレンダーに空きができると、あといくら稼げるかをまず数えていた。今日は空いたままにしておいた。",
    "zh-CN": "以前日历上一有空格，我就先算还能多挣多少。今天，我就让它空着。",
-   "zh-TW": "以前日曆上一有空格，我就先算還能多掙多少。今天，我就讓它空著。"
+   "zh-TW": "以前日曆上一有空格，我就先算還能多賺多少。今天，我就讓它空著。"
   },
   "balance_end": {
    "ko": "다음 달에 한 주를 통째로 비웠다. 그다음 주는 내가 나오기로 했다. 그래야 다른 사람도 휴가를 갈 수 있으니까.",
@@ -2816,7 +2816,7 @@
    "en": "The back-row seat where I sat for my former student’s first class still has my name on it.",
    "ja": "卒業生の最初の授業を聞いた一番後ろの席に、まだ僕の名札が貼ってある。",
    "zh-CN": "听毕业生第一堂课时坐的最后一排，还贴着我的名签。",
-   "zh-TW": "聽畢業生第一堂課時坐的最後一排，還貼著我的名籤。"
+   "zh-TW": "聽畢業生第一堂課時坐的最後一排，還貼著我的名簽。"
   },
   "job_06_signature": {
    "ko": "새 결제 화면을 내보내기 전에 마지막으로 한 번 더 주문해 보기로 했다. 책상에 이어폰이 두 개 놓여 있었다.",
@@ -3299,7 +3299,7 @@
    "en": "The two stores agreed to set their wall clocks together over a video call. Each took theirs down, and it was the same company giveaway. We were laughing before we’d set a thing.",
    "ja": "ビデオ通話で、二つの店舗の壁時計を合わせることにした。両方が時計を外してくると、同じ会社の景品だった。合わせる前にみんなで大笑いした。",
    "zh-CN": "两家门店约好视频通话对一下挂钟。两边把钟取下来一看，是同一家公司送的赠品。还没对时间，大家先笑了半天。",
-   "zh-TW": "兩家門店約好視訊通話對一下掛鐘。兩邊把鍾取下來一看，是同一家公司送的贈品。還沒對時間，大家先笑了半天。"
+   "zh-TW": "兩家門店約好視訊通話對一下掛鐘。兩邊把鐘取下來一看，是同一家公司送的贈品。還沒對時間，大家先笑了半天。"
   },
   "job_15_after0": {
    "ko": "이제 상자마다 서울에 도착한 시각을 적는 칸이 있다. 내가 따로 서명해 줄 필요가 없어졌다.",
@@ -4324,7 +4324,7 @@
    "en": "A box I’d checked and sent out came back as a return. When I peeled off the tape, there was another crew’s stamp underneath.\n\nThe shift lead sent me the night crew list. The box for the person in charge was empty. If I take it, boxes like this are mine to catch.",
    "ja": "僕が確認して送り出した箱が返品で戻ってきた。テープを剥がすと、下に別の組の判子がもう一つ押してあった。\n\n班長が夜勤の名簿を送ってきた。責任者の欄が空いていた。引き受ければ、こういう箱をまず自分で見つけないといけない。",
    "zh-CN": "我检查过发出去的箱子被退了回来。撕开胶带一看，下面还盖着另一组的章。\n\n班长发来夜班名单，负责人那一栏空着。要是接下来，这种箱子就得由我先挑出来。",
-   "zh-TW": "我檢查過發出去的箱子被退了回來。撕開膠帶一看，下面還蓋著另一組的章。\n\n班長髮來夜班名單，負責人那一欄空著。要是接下來，這種箱子就得由我先挑出來。"
+   "zh-TW": "我檢查過發出去的箱子被退了回來。撕開膠帶一看，下面還蓋著另一組的章。\n\n班長發來夜班名單，負責人那一欄空著。要是接下來，這種箱子就得由我先挑出來。"
   },
   "storeLearn": {
    "ko": "비 오는 날엔 우산이 많이 팔리고 삼각김밥이 남는다고 배웠다. 그런데 내가 발주한 날은 반대였다. 왜 그런지 사장님이 며칠 더 가르쳐 주겠다고 했다.",
@@ -4387,7 +4387,7 @@
    "en": "I decided not to take over and put my seal back in my bag. Tomorrow I go in for a day’s pay, same as always.",
    "ja": "引き継がないことにして、判子をまた鞄に入れた。明日も日当をもらいに行く。",
    "zh-CN": "我决定不接手，把印章放回包里。明天照样去挣日薪。",
-   "zh-TW": "我決定不接手，把印章放回包裡。明天照樣去掙日薪。"
+   "zh-TW": "我決定不接手，把印章放回包裡。明天照樣去賺日薪。"
   },
   "storePartner": {
    "ko": "야간조 직원이 제안서를 보여 줬다. 둘이 교대로 맡는 공동 점주를 하자는 얘기였다. 도장 찍을 칸이 두 개였다.",
@@ -4408,7 +4408,7 @@
    "en": "Renting the work area alone cost too much. The shift lead sent me a quote for splitting it.",
    "ja": "作業区画を一人で借りるには高すぎた。班長が、二人で分けて借りようと見積もりを送ってきた。",
    "zh-CN": "作业区一个人租太贵了。班长发来报价，说两个人合租。",
-   "zh-TW": "作業區一個人租太貴了。班長髮來報價，說兩個人合租。"
+   "zh-TW": "作業區一個人租太貴了。班長發來報價，說兩個人合租。"
   },
   "partner1": {
    "ko": "동업은 안 하기로 했다. 도장 칸 하나는 비워 두었고, 모은 돈은 통장에 그대로 있다.",
@@ -4457,7 +4457,7 @@
    "en": "The conveyor broke down. Another warehouse has a free work area, but only if I sign for it right now.",
    "ja": "コンベヤーが故障した。別の倉庫に空いた作業区画があるが、今すぐ契約しないと使えない。",
    "zh-CN": "传送带坏了。另一个仓库有空的作业区，但得现在马上签约才能用。",
-   "zh-TW": "輸送帶壞了。另一個倉庫有空的作業區，但得現在馬上籤約才能用。"
+   "zh-TW": "輸送帶壞了。另一個倉庫有空的作業區，但得現在馬上簽約才能用。"
   },
   "risk0": {
    "ko": "돈은 많이 들었지만 반품은 한 건도 없었다. 다음 계약도 지켰다.",
@@ -4534,7 +4534,7 @@
    "en": "I added a meal break to the night schedule and drew a tuna mayo in the box. On my first day in Seoul, I’d stood there a long time just looking at the price of one.",
    "ja": "夜勤の勤務表に、ご飯の時間を別に作った。その欄にツナマヨを一つ描いた。ソウルに来た最初の日、値札ばかり眺めていたやつだ。",
    "zh-CN": "我在夜班的排班表上专门留了吃饭时间，在那一格画了个金枪鱼饭团。来首尔第一天，我盯着它的价签看了好久。",
-   "zh-TW": "我在夜班的班表上專門留了吃飯時間，在那一格畫了個金槍魚飯糰。來首爾第一天，我盯著它的價籤看了好久。"
+   "zh-TW": "我在夜班的班表上專門留了吃飯時間，在那一格畫了個金槍魚飯糰。來首爾第一天，我盯著它的標價看了好久。"
   },
   "storeHandAfter": {
    "ko": "가게를 넘겨받은 사람이 첫 발주를 마쳤다. 나는 계산대 밑에 메모 한 장만 남겼다. ‘비 오는 날은 우산이랑 삼각김밥 수를 같이 볼 것.’",
@@ -4877,21 +4877,21 @@
    "en": "I decided not to take over and put my seal back in my bag. Tomorrow I go in for a day’s pay, same as always.",
    "ja": "引き継がないことにして、判子をまた鞄に入れた。明日も日当をもらいに行く。",
    "zh-CN": "我决定不接手，把印章放回包里。明天照样去挣日薪。",
-   "zh-TW": "我決定不接手，把印章放回包裡。明天照樣去掙日薪。"
+   "zh-TW": "我決定不接手，把印章放回包裡。明天照樣去賺日薪。"
   },
   "coverBid1": {
    "ko": "인수하지 않기로 하고 도장을 도로 가방에 넣었다. 내일도 일당을 받으러 간다.",
    "en": "I decided not to take over and put my seal back in my bag. Tomorrow I go in for a day’s pay, same as always.",
    "ja": "引き継がないことにして、判子をまた鞄に入れた。明日も日当をもらいに行く。",
    "zh-CN": "我决定不接手，把印章放回包里。明天照样去挣日薪。",
-   "zh-TW": "我決定不接手，把印章放回包裡。明天照樣去掙日薪。"
+   "zh-TW": "我決定不接手，把印章放回包裡。明天照樣去賺日薪。"
   },
   "deliveryBid1": {
    "ko": "인수하지 않기로 하고 도장을 도로 가방에 넣었다. 내일도 일당을 받으러 간다.",
    "en": "I decided not to take over and put my seal back in my bag. Tomorrow I go in for a day’s pay, same as always.",
    "ja": "引き継がないことにして、判子をまた鞄に入れた。明日も日当をもらいに行く。",
    "zh-CN": "我决定不接手，把印章放回包里。明天照样去挣日薪。",
-   "zh-TW": "我決定不接手，把印章放回包裡。明天照樣去掙日薪。"
+   "zh-TW": "我決定不接手，把印章放回包裡。明天照樣去賺日薪。"
   },
   "storePartner1": {
    "ko": "동업은 안 하기로 했다. 도장 칸 하나는 비워 두었고, 모은 돈은 통장에 그대로 있다.",
