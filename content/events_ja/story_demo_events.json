@@ -231,8 +231,8 @@
     "title": "次の空欄",
     "description": "選んだことを終えたあとだった。\n\n{v2_first_bill_return}\n\n決断のページには、丸をつけた行以外のことがそのまま書かれていた。\n\n{v2_first_bill_done}\n\n{v2_first_bill_not_done}\n\n{v2_first_bill_deadline_missed}\n\n{name}は、やったこととできなかったことを同じページで確かめた。",
     "description_memory_if_known": {
-      "m3_ledger_reasons_named": "3月の帳簿では、金額の横に理由が書かれていた。今日丸をつけたことも、一つの金額だけでは終わらなかった。",
-      "m3_ledger_totals_only": "3月は合計だけを合わせた。今日のページでは、やったことと先送りしたことを一つの合計にまとめることはできなかった。"
+      "m3_ledger_reasons_named": "3月に、{name}は金額の横に使った理由も書いた。今日も、やったことの横に、なぜそれを先にしたのかを書いておいた。",
+      "m3_ledger_totals_only": "3月に、{name}は合計だけを合わせて終わりにした。今日のことは足して合わせられるものではなかったので、できたこととできなかったことを別々に書いた。"
     },
     "choices": [
       {

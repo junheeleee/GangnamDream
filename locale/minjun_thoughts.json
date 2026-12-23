@@ -76,11 +76,11 @@
   },
   "arc_paycheck_reality": {
     "before": {
-      "ko": "월급 들어오면 딱 한 번은 가격 안 보고 집어 보려고 했는데. 손이 먼저 뒤집네.",
-      "en": "I promised myself one thing on payday. Pick something without checking the price. My hand turned it over anyway.",
-      "ja": "給料が出たら一度くらい値段を見ずに買おうと思ってたのに。手が勝手に裏返してた。",
-      "zh-CN": "说好发了工资，至少有一次拿东西不看价钱。手倒是先翻过来了。",
-      "zh-TW": "說好領了薪水，至少有一次拿東西不看價錢。手倒是先翻過來了。"
+      "ko": "월급 들어오면 딱 한 번은 가격 안 보고 사 보려고 했는데. 또 가격표부터 봤네.",
+      "en": "I promised myself one thing on payday. Buy something without checking the price. And I looked at the price first again.",
+      "ja": "給料が出たら一度くらい値段を見ずに買おうと思ってたのに。また値札から見てる。",
+      "zh-CN": "说好发了工资，至少有一次买东西不看价钱。结果又先看了价签。",
+      "zh-TW": "說好領了薪水，至少有一次買東西不看價錢。結果又先看了標價。"
     }
   },
   "arc_daeun_02_regular": {

@@ -522,7 +522,7 @@
     }
   },
   "v2_demo_first_bill_ledger": {
-    "behavior_sha256": "ece3aceccdc6c31c50d9ecee880876bd304defb891ad2adc16b836dda06f1e87",
+    "behavior_sha256": "9f93ccaf0964398c67fdc893d557e824633ef063651ee9ac2a681fba818f66a8",
     "quantities": {
       "description_memory_if_known::m3_ledger_reasons_named": ["3월"],
       "description_memory_if_known::m3_ledger_totals_only": ["3월"],
@@ -533,11 +533,12 @@
     }
   },
   "v2_demo_first_bill_opening": {
-    "behavior_sha256": "64aac695000c047cade5e5b5a66dd1384eb2dd27216c91e87754e6280c577cac",
+    "behavior_sha256": "b80dde0ddc2e0b9db645ee29469d83d22c38ebcef15f259043ccb8ebf573bf8a",
     "quantities": {
       "description": ["6월", "26일", "17:52"],
       "description_memory_if_known::relationship_memory:father:father_health_warning_postponed": ["6월", "1일"],
-      "choices::[0]::result_text": ["17:53"]
+      "choices::[0]::result_text": ["17:53"],
+      "description_memory_if_known::relationship_memory:father:father_called_again_that_evening": ["6월", "1일"]
     },
     "required": {
       "description": ["금요일"],
@@ -591,7 +592,7 @@
     }
   },
   "v2_father_health_signal": {
-    "behavior_sha256": "51dce062fdc9e81660cdb0ddde137b3198d114b3ba6b4650b9b23d56d0003731",
+    "behavior_sha256": "7b65647ccbb0a64bdb49ffd1f5208b5c634228c0018984673383570391989f3c",
     "quantities": {
       "description": ["6월", "1일", "11분"]
     },
@@ -681,7 +682,7 @@
     }
   },
   "v2_hyunsu_player_reachout": {
-    "behavior_sha256": "345c3ea11f18a9a03868378675cfc11a676b516a7668d49e9dd5c6994d1cf96e",
+    "behavior_sha256": "55448a29ffc03fc93d5d2f6ff82093c2470b3b026c1c86b345771c50977bb497",
     "quantities": {
       "description": ["11시", "3분"],
       "description_memory_if_known::relationship_memory:hyunsu:hyunsu_declared_dream": ["5년"],
@@ -694,7 +695,7 @@
     }
   },
   "v2_hyunsu_study_followup": {
-    "behavior_sha256": "a422e8b34e21add824ba59a3ac87b46a46129c258219a074f47cdedd3bb94fd8",
+    "behavior_sha256": "10be403855da50d52ef09edbb622b2e9184f43e6d1b87ee736d40c0095e9c687",
     "quantities": {
       "choices::[0]::result_text": ["6월", "27일", "9시"],
       "choices::[1]::result_text": ["40분", "6월", "27일", "9시"]
@@ -709,9 +710,9 @@
     }
   },
   "v2_inventory_count_nights": {
-    "behavior_sha256": "4c10bba6b5e10d9e8f8fd1c439209d4d4f7cb6a402c0201ee8d1a03f8d985d33",
+    "behavior_sha256": "72a69f3d00d363291ac03f807af0db1a77c8490cb86c57ba2f90533261ed37e1",
     "quantities": {
-      "description_memory_if_known::activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": ["12개", "11개"],
+      "description_memory_if_known::activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": ["12개", "11개", "11개"],
       "description_memory_if_known::activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": ["12개", "11개"],
       "choices::[0]::result_text": ["360000원"]
     }
@@ -749,7 +750,7 @@
     }
   },
   "v2_logistics_class_session": {
-    "behavior_sha256": "b8980531dc8a4b409bc6657ecacd6d2256c905e68c2935582acfe3bab89a1dc5"
+    "behavior_sha256": "2875e59d97e33cad55e52a3532c6dfbeecdcd09030b9467c114267ee487a5e29"
   },
   "v2_m3_room_ledger_anchor": {
     "behavior_sha256": "ff67e2ba2edf13605a21b4646297cb4800f8ec05d3fdb3780a28beaf01731b40",

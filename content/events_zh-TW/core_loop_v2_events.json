@@ -52,8 +52,8 @@
     "title": "主動傳出的訊息",
     "description": "晚上11點左右。{name}在考試院共用的KakaoTalk群組裡，再次找到隔壁房客的名字。姜賢秀。第一次碰面後，從沒私下傳過訊息。\n\n{name}：「明天晚上，要不要在廚房一起讀一小時的書？我看履歷。」\n\n按下傳送的是{name}。已讀標示出現後，過了3分鐘，回覆來了。\n\n賢秀：「好啊，哥。我帶咖啡過去。」",
     "description_memory_if_known": {
-      "relationship_memory:hyunsu:hyunsu_honest_uncertainty": "初次見面的那晚，{name}回答「還不知道」。這次沒有給出答案，而是先挪出一小時，好讓兩人坐在一起。",
-      "relationship_memory:hyunsu:hyunsu_declared_dream": "曾說要在五年內去江南的{name}，沒有獨自懷抱那句話，而是主動聯絡，邀他一起讀書。"
+      "relationship_memory:hyunsu:hyunsu_honest_uncertainty": "第一次打招呼那天，{name}對賢秀說，還不知道自己想做什麼。現在也還是不知道，但總比一個人待在屋裡強。",
+      "relationship_memory:hyunsu:hyunsu_declared_dream": "第一次打招呼那天，{name}對賢秀說，五年之內要去江南。賢秀沒有笑，而是問哪一站。{name}老是想起這句話。"
     },
     "choices": [
       {
@@ -82,8 +82,8 @@
     "title": "同樣的時間",
     "description": "第一次約好一起讀書之後不久，又是同一個星期幾的晚上。{name}經過公共廚房時，賢秀從桌前抬起頭。桌上放著兩個紙杯和翻舊的題庫。\n\n「哥，今天也一起讀一小時嗎？」\n\n賢秀沒有問考試日期，也沒問考上的可能性。只問能不能像上次一樣，一起度過一小時。\n\n{name}交替看著得修改的履歷，以及賢秀做了記號的題目。上次是{name}主動聯絡，這次則是賢秀先提議再來一次。",
     "description_memory_if_known": {
-      "relationship_memory:hyunsu:hyunsu_resume_shared": "上次先攤開的是{name}的履歷。賢秀還記得履歷最後那句話——當時他說，那句聽起來不像在找藉口。",
-      "relationship_memory:hyunsu:hyunsu_problem_set_shared": "上次先翻開的是賢秀摺了角的那一頁。{name}記得兩人設好的一小時計時器，還有那頁的邊角。"
+      "relationship_memory:hyunsu:hyunsu_resume_shared": "上次先看了{name}的履歷。賢秀說，最後一句聽起來不像藉口，挺好的。",
+      "relationship_memory:hyunsu:hyunsu_problem_set_shared": "上次先翻開了賢秀的題庫。手機計時器定了一個小時，然後各做各的事。"
     },
     "choices": [
       {
@@ -270,9 +270,9 @@
     "title": "藥局的袋子",
     "description": "6月1日星期一早上。住在昌原老家隔壁的崔先生傳來訊息。\n\n「敏俊，這幾天，我看見你爸拿著藥局的袋子回來。好像在看醫生，不過是哪裡不舒服，我也沒問出口。你聯絡他一下吧。」\n\n{name}立刻打給父親。響了很久，卻沒有人接。11分鐘後，父親傳來一封很短的簡訊。\n\n「我沒事，別操心。」",
     "description_memory_if_known": {
-      "relationship_memory:father:father_gangnam_words_held_back": "那次通話，終究沒能說出口的，是去江南的事。今天，那句話又留在簡短的簡訊和漫長的回鈴聲之間。",
-      "relationship_memory:father:father_quiet_call_ended": "那時，是自己先結束了「嗯」之後的沉默。今天，直到回鈴聲斷掉，都沒能放下手機。",
-      "relationship_memory:father:father_asked_more": "那時多問了一句，電話那端便傳回短短的笑聲。今天，同一個號碼只傳來漫長的回鈴聲。"
+      "relationship_memory:father:father_gangnam_words_held_back": "上次通話時，{name}本想說到了江南第一個聯絡他，話到嘴邊又忍住了。今天父親沒接電話，他什麼都沒能說。",
+      "relationship_memory:father:father_quiet_call_ended": "上次通話時，{name}沒說幾句就先掛了。早知道就多問幾句了。",
+      "relationship_memory:father:father_asked_more": "上次通話時，{name}問最近怎麼樣，父親說就那樣。那時候要是問得再細一點就好了。"
     },
     "choices": [
       {
@@ -398,11 +398,11 @@
     "title": "第四天的條碼",
     "description": "牆上的時鐘，早已過了交班時間。{name}在最後一座貨架前放下掃描器，伸展了一下僵硬的手腕。\n\n四天來在同一條走道往返的推車，歪斜地停在腳邊。",
     "description_memory_if_known": {
-      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "貨架上的東西數了兩次，都只有十一件。進貨單和退貨紀錄裡留著線索：昨天有一件移到退貨暫存區，卻還算在系統裡。原因找到了，手腕卻又痠又麻，交班表仍空白地躺在日光燈下。",
-      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "貨架上的東西數了兩次，都只有十一件。交班表上寫了系統12件、貨架11件，以及確認時間。即使放下交班表，那格空白的原因欄仍留在{name}眼前。",
-      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "進貨單和退貨紀錄裡，留著昨天將一件物品移到退貨暫存區的紀錄。交班表上記下那份紀錄，以及系統12件、貨架11件的差異。因為沒有重新清點貨架，十一件這個數字究竟對不對，始終放不下心。",
-      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "貨架上的東西重新數過，還是十一件。也找到昨天移到退貨暫存區的那一件，仍留在系統裡的紀錄。交班表上寫齊了差異、確認時間和原因。三件事都做完時，交班時間早已過了許久。直到這時，{name}才感覺到手腕和腰同時僵住了。",
-      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "貨架上的東西數了兩次，都只有十一件。{name}在差異記號旁寫下確認時間和貨架編號。"
+      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "貨架數了兩遍，還是十一件。翻了進貨單和退貨紀錄才知道，前一天有一件挪進了退貨箱，系統裡卻沒減掉。原因找到了，可手腕發麻，交班表還沒寫。",
+      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "貨架數了兩遍，還是十一件。交班表上寫了系統12件、貨架11件，還有核對的時間。為什麼少一件，到最後也沒弄明白。",
+      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "看了進貨單和退貨紀錄，是前一天有一件挪進了退貨箱。他把這件事和系統12件、貨架11件都寫進了交班表。可貨架沒有重新數過，11件對不對，他心裡沒底。",
+      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "貨架重新數了一遍，還是十一件。前一天有一件挪進退貨箱、系統卻沒減掉的紀錄也找到了。等他把差額、核對時間和原因都寫進交班表，早就過了交班時間。這時他才覺得手腕和腰又酸又僵。",
+      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "貨架數了兩遍，還是十一件。{name}標出數目對不上，在旁邊寫了核對的時間和貨架編號。"
     },
     "choices": [
       {
@@ -416,11 +416,11 @@
     "title": "對不上的那一行",
     "description": "青年中心教室後排的座位。講師在螢幕上顯示一張寫著進貨、出貨、退貨的表格，要大家找出數字對不上的那一列。\n\n{name}在記事本上，把庫存週轉率公式重新寫了三遍。前兩遍都把分母寫錯，直到第三遍，才和範例表格裡的數字對上。",
     "description_memory_if_known": {
-      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "正要在螢幕上那列對不上的數字旁寫下答案，忽然想起上個月那張交班表——明明找到了原因，卻仍留白。",
-      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "從記事本上抬起眼，再看螢幕上對不上的那一列，便想起上個月那一晚：重新確認貨架上是十一件，也記下了差異，卻沒找到說明原因的紀錄。{name}沿著那一列的前後，逐項重新核對。",
-      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "沿著表格數字移動的手，停了一下。想起上個月沒能重新清點的那座貨架，以及那十一件東西。",
-      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "看著講師逐一指出要確認的地方，上個月那個夜晚浮上心頭：為了把三件事全做完，超過了交班時間。",
-      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "{name}順著螢幕上對不上的那一列往下看，想起上個月寫在差異記號旁的確認時間與貨架編號。"
+      "activity_task_outcome:m3_inventory_shift:inventory_trace_before_handoff": "上個月盤點時，{name}找到了數目對不上的原因，卻沒來得及寫交班表。這次，他決定找到一處就寫一處。",
+      "activity_task_outcome:m3_inventory_shift:inventory_untraced_handoff": "上個月盤點時，{name}到最後也沒找到為什麼少一件。這次，他把對不上的那一行前後逐行查了一遍。",
+      "activity_task_outcome:m3_inventory_shift:inventory_unconfirmed_handoff": "上個月盤點時，{name}沒有重新數貨架，一直放心不下。這次，每個數字他都核對了兩遍。",
+      "activity_task_outcome:m3_inventory_shift:inventory_all_finished": "上個月盤點時，{name}為了把事情都做完，過了交班時間很久才走。講師講到該先查哪裡，他心想，那時候要是知道就好了。",
+      "activity_task_outcome:m3_inventory_shift:inventory_legacy_count_marked": "上個月盤點時，{name}在數目對不上的地方寫了核對時間和貨架編號。這次，他也先把對不上的那一行標了出來。"
     },
     "choices": [
       {
@@ -456,9 +456,9 @@
     "title": "第一張帳單",
     "description": "6月26日星期五17:52。{name}坐在目前住處的書桌前，並排打開手機銀行應用程式和記事本。\n\n{cash_position}。這個月的住房費{expense}，以及如果有的貸款利息，都還沒扣除；若有薪水可領，也還沒入帳。\n\n{v2_first_bill_body}\n\n{v2_first_bill_trace}\n\n{v2_first_bill_evidence}\n\n每一行都寫著現在要確認的紀錄，以及今天要花的時間。無論先讀哪一行，其他行的時間也會一起往前走。還沒有任何一行被圈起來。{name}決定先重新看哪一項。",
     "description_memory_if_known": {
-      "relationship_memory:father:father_neighbor_detail_checked": "記事本上仍寫著向崔先生確認的兩個日期，以及「藥局的袋子」。",
-      "relationship_memory:father:father_called_again_that_evening": "記事本上，早上的簡訊和那天晚上再次撥打電話的時間，各占了一行。",
-      "relationship_memory:father:father_health_warning_postponed": "6月1日月曆上，留白的那格打給父親的時間，仍原封不動。"
+      "relationship_memory:father:father_neighbor_detail_checked": "本子上寫著從崔先生那裡聽來的兩個日期，和「藥局袋子」幾個字。",
+      "relationship_memory:father:father_called_again_that_evening": "6月1日晚上，{name}又給父親打了電話，父親沒接。本子上記著早上收到的簡訊，和晚上打電話的時間。",
+      "relationship_memory:father:father_health_warning_postponed": "6月1日，{name}看了崔先生的訊息，卻沒定下哪天再給父親打電話。日曆上那一格還空著。"
     },
     "choices": [
       {

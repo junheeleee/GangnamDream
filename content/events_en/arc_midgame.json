@@ -812,9 +812,9 @@
   "title": "The First-Year Ledger",
   "description": "One January evening, {name} spread last year’s bank statements across the desk in his current room. Each time he unfolded a sheet, the calendar slid a little closer to the edge.\n\nHe looked up the first date on his phone. The deposit alert from the bank caught his eye before any of the conversations from that day.\n\nWho had tipped him off about work? Who was still waiting for a reply? He balanced the calendar on his knees and scrolled back to the start of his messages.",
     "description_memory_if_known": {
-    "m4_housing_priority_runway": "{name} took out the April housing worksheet. ‘Cash available after the move’ was still underlined. He set the pencil tip between the figures before and after housing costs. Beside the bank statement, the worksheet changed how much of the same deposit he would need to leave untouched.",
-    "m4_housing_priority_privacy": "{name} read the note left on the April housing worksheet: ‘Where does the noise stop?’ The bank statement recorded neither quiet hours nor anyone's name. The pencil tip moved between the note on the worksheet and the deposit lines on the printout.",
-    "m4_housing_priority_time": "{name} found the ‘Round-trip time’ box on the April housing worksheet. Its number appeared on no line of the bank statement. He placed the worksheet beside the printout and looked between the hours spent traveling and the names he had not yet copied down."
+    "m4_housing_priority_runway": "{name} also took out the sheet from last April's housing consultation. 'Usable cash after the move' was underlined. He went through the statement to see whether the money he had meant to keep had really been there.",
+    "m4_housing_priority_privacy": "{name} also took out the sheet from last April's housing consultation. It said, 'Where does the noise stop?' Back then, a room where he could be alone was the first thing he looked for. The bank statement didn't show any of that.",
+    "m4_housing_priority_time": "{name} also took out the sheet from last April's housing consultation. There was a number in the 'round-trip time' box. The bank statement didn't show how much time he had spent on the road. He put the two sheets side by side."
     },
     "choices": [
       {
@@ -983,7 +983,7 @@
       "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen": "On Sunday night, {name} could barely make out the headings of the three records. He had lived through the days of the promise, the body, and the family, but the notes saying how each had ended were smudged with water.\n\nHe didn't force himself to read the smudged lines. He copied only the times he could still make out and carried the rest into next month as blanks."
     },
     "description_memory_if_known": {
-      "arc_y4_three_promises_seen": "The three sheets were different sizes. {name} underlined the times he had kept with a short stroke and closed off the ones that had passed with a capped line. Then he stacked the three and folded them lengthwise, so that next time he opened them he would see at once which square was empty, and why."
+      "arc_y4_three_promises_seen": "On that Saturday, three promises had all landed at once. {name} underlined the ones he had kept, and beside the ones he hadn't, he wrote down why."
     }
   },
   {

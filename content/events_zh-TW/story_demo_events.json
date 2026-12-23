@@ -231,8 +231,8 @@
     "title": "下一處空白",
     "description": "選中的事情已經做完了。\n\n{v2_first_bill_return}\n\n決定頁上，畫圈那一行以外的事情仍原樣寫在那裡。\n\n{v2_first_bill_done}\n\n{v2_first_bill_not_done}\n\n{v2_first_bill_deadline_missed}\n\n{name}在同一頁上看過自己做完和沒能做完的事情。",
     "description_memory_if_known": {
-      "m3_ledger_reasons_named": "3月的帳本上，金額旁寫著理由。今天畫圈的那件事，也無法只用一個數字說清楚。",
-      "m3_ledger_totals_only": "3月時，他只把總額對上。今天這一頁上，做完與拖延的事情無法併進同一個總額裡。"
+      "m3_ledger_reasons_named": "3月，{name}在金額旁邊也寫了花錢的原因。今天，他也在做完的事旁邊寫了為什麼先做它。",
+      "m3_ledger_totals_only": "3月，{name}對完總數就算完事。今天的事沒法加起來核對，他就把做了的和沒做的分開寫。"
     },
     "choices": [
       {
