@@ -122,7 +122,7 @@
   {
     "id": "callback_jaehyuk_stood_up_aftermath",
     "title": "After Standing Your Ground with Jaehyuk",
-    "description": "The day he held his ground in front of Jaehyuk.\nEveryone around went quiet.\nUnclear if that was good or bad.\nToday someone who'd been there reached out separately.",
+    "description": "There had been a day when he did not back down from Choi Jaehyuk.\nAfter that no one around him said anything.\nHe could not tell if they thought he had done well or done something foolish.\nToday someone who had been there that day contacted him separately.",
     "choices": [
       {
         "text": "Respond",
@@ -130,7 +130,7 @@
       },
       {
         "text": "\"It was nothing special.\"",
-        "result_text": "'It was nothing.'\nThey said 'No — it really was something.'"
+        "result_text": "\"It was nothing,\" he said.\n\"No, it wasn't. It really was something,\" said the other person."
       }
     ]
   },

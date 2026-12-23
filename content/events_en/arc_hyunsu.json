@@ -2,15 +2,15 @@
   {
     "id": "hyunsu_study_together",
     "title": "The Guy Who Studies Too",
-    "description": "Two in the morning, the goshiwon's shared kitchen. {name} followed the sound of boiling water and found Hyunsu.\n\nAn exam book lay face-down next to the pot. Administrative law. Its corners were so worn the paper had gone soft as cloth.\n\n\"You prepping for something too, hyung?\"\n\nFour years into the Grade 9 civil service exam, he said. This year was his last shot. Even as he said it, he watched the noodles through their full three minutes. The posture of a man who has learned how to wait.\n\nHis face was tired, but it wasn't the face of someone who had given up.",
+    "description": "Two in the morning, the shared kitchen of the goshiwon. He heard water boiling for ramyeon and went out to look. It was Hyunsu.\n\nAn administrative law prep book lay face down next to the pot. It had been leafed through so much that the corners were worn away.\n\n\"You prepping for something too, hyung?\"\n\nHyunsu said it was his fourth year studying for the civil service exam. He said this year would be the last. Even as he talked, he kept his eyes on the pot until the noodles were done.\n\nHe looked tired. But he did not look like someone who was about to quit.",
     "choices": [
       {
         "text": "Encourage him",
-        "result_text": "\"You'll get it this year.\"\n\nThere was nothing to back it up. Hyunsu grinned anyway. A real one.\n\"You'll be fine too, hyung.\"\n\nBack in his room, lying down, {name} found the words stayed longer than expected. Two baseless sentences traded in a kitchen at dawn, and somehow they held."
+        "result_text": "\"You'll get it this year.\"\n\nThere was no real reason behind those words. Hyunsu grinned anyway.\n\"It'll work out for you too, hyung.\"\n\nHyunsu probably did not know anything either. But even back in the room, lying down, those words would not go away."
       },
       {
         "text": "\"Four years is a long time\"",
-        "result_text": "\"Yeah, it has.\" Hyunsu said it while setting the pot down. \"But quitting now feels like I'd regret it even longer.\"\n\n{name} understood that.\nChoosing a different path, or staying on this one. He only finds out which was right later.\n\nWhile the broth went cold, the two of them quietly went on with their separate arithmetic."
+        "result_text": "\"Yeah, it has.\" Hyunsu said it while setting the pot down. \"But quitting now feels like I'd regret it even longer.\"\n\n{name} knew what he meant.\nThey would only find out later whether it was right to keep going or right to quit.\n\nNeither of them said anything more. The ramyeon broth was getting cold."
       }
     ]
   },
@@ -102,33 +102,33 @@
   {
     "id": "hyunsu_pivot",
     "title": "Hyunsu's New Direction",
-    "description": "Hyunsu called and said, \"I'm packing. Could you come by for a minute?\" {name} went to Hyunsu's goshiwon. Hyunsu stopped packing long enough to open the door.\n\nHe was done with the civil service exam, he said. He'd prepare for a job instead. His major had been accounting; he'd start over on that road.\n\nInside the box, four years of exam books were stacked in neat rows. He wasn't throwing them out — he was packing them. \"If I sell them used, the next person can use them.\" One by one, Hyunsu laid the worn-cornered books in straight.\n\n\"It's not farther, and it's not closer. It's just a different road.\"\n\n{name} turned those words over for a long time. It was a sentence he could hold up against his own road, too.",
+    "description": "\"Hyung, I'm packing right now. Could you come over for a bit?\" It was Hyunsu. {name} went over to Hyunsu's goshiwon. Hyunsu left his packing and opened the door.\n\nHe said he was giving up on the civil service exam and looking for a job. Hyunsu had majored in accounting. He was going to try for something in that field.\n\nFour years of prep books were stacked neatly in a box. \"If I sell them used, someone else can use them.\" Hyunsu put the books in one by one, their corners worn, all facing the same way.\n\n\"It's not farther, and it's not closer. It's just a different road.\"\n\n{name} stood there holding the tape and thought about that.",
     "choices": [
       {
         "text": "Tell him it'll work out",
-        "result_text": "\"You'll do great.\"\n\nHyunsu smiled. A firmer smile this time. Not the face of a man folding up four years — the face of a man starting something.\n\nThe last thing into the box was the calendar, the exam date still circled on it. Hyunsu didn't throw that away.\n\n{name} tore off a strip of tape and handed it over. On the box, in marker, Hyunsu wrote not 'STUDY' but 'NEXT'."
+        "result_text": "\"You'll do great.\"\n\nHyunsu laughed. He looked more at ease than when he talked about the exam.\n\nThe last thing he put in the box was a calendar. The exam date had a circle around it. Hyunsu did not throw it away.\n\n{name} tore off some tape and handed it over. On top of the box Hyunsu began to write \"Study\" in marker, stopped, and wrote \"Next\" instead."
       }
     ]
   },
   {
     "id": "hyunsu_reunion_later",
     "title": "The Face Before the Card",
-    "description": "At 9:18 that evening, the phone gave a short tremor against the desk. Hyunsu.\n\n\"Hyung, I got a job. At an accounting firm. It still doesn't feel real.\"\n\nA photo followed: navy suit, shirt buttoned to the throat, a new business card held too close to the lens. Hyunsu was smiling under the fluorescent light, but his shoulders were drawn high. {name} barely glanced at the job title. There was the Hyunsu he knew, shoulders drawn in, still trying not to impose even on a day like this.\n\n{name} typed Congratulations, then erased it. Praising only the result might press all the years before it into one neat line. He could ask about the face in the photograph, or begin with what he had failed to say outside Hyunsu's door on the day the result came. The cursor kept blinking in the same place.",
+    "description": "At 9:18 that evening, the phone gave a short tremor against the desk. Hyunsu.\n\n\"Hyung, I got a job. At an accounting firm. It still doesn't feel real.\"\n\nA photo came soon after. Hyunsu was in a navy suit with his shirt buttoned to the neck, holding a new business card right up to the camera. He was smiling, but his shoulders were hunched up high. Worrying about other people even on a good day was just like Hyunsu.\n\n{name} typed \"Congratulations,\" then deleted it. Hyunsu had struggled too long for just that one word. Should he start with the photo? Or with what he had not managed to say at Hyunsu's door the day he failed the exam?",
     "choices": [
       {
         "text": "Ask about Hyunsu's face before offering congratulations",
-        "result_text": "{name} enlarged the photo and typed, \"I can't read the card, but why does your face look so stiff?\"\n\nThe three typing dots appeared at once. The tidy title slipped beyond the edge of the screen, leaving the familiar smile beneath his thumb."
+        "result_text": "{name} enlarged the photo and typed, \"I can't read the card, but why does your face look so stiff?\"\n\nThe moment he sent it, he saw that Hyunsu was typing. {name} looked at the face in the photo and smiled."
       },
       {
         "text": "Begin with the first line about that day outside his door",
-        "result_text": "{name} erased Congratulations and began with the sentence he'd put off for so long. \"Hyunsu, there's something I couldn't say outside your door that day.\"\n\nThat night, the message only showed as read. {name} turned off the screen and put the phone down on the desk."
+        "result_text": "{name} deleted \"Congratulations\" and wrote what he had been putting off for a long time. \"Hyunsu, there's something I couldn't say at your door that day.\"\n\nThat night, the message only showed as read. {name} turned off the screen and put the phone down on the desk."
       }
     ]
   },
   {
     "id": "hyunsu_reunion_photo",
     "title": "The Face in the Photo",
-    "description": "The print on the card was too small to read. What he could see was the slight lift in Hyunsu's shoulders and the way one cheek rose first when he smiled. The same face that used to wait for ramyeon in the goshiwon kitchen.\n\n{name}: \"Who took that angle?\"\nHyunsu: \"The youngest guy at the office. He took more than ten. Said this was the best one.\"\n\nFor four years Hyunsu hadn't passed the civil service exam. He left that path and started again on a different one. But his smile hadn't changed. It was strange how glad that made him.",
+    "description": "The writing on the business card was too small to read. What he could see was that the shoulders of the suit did not quite fit, and that when Hyunsu smiled, one cheek still went up first. It was the same face that used to wait for the ramyeon to cook in the goshiwon kitchen.\n\n{name}: \"Who took that angle?\"\nHyunsu: \"The youngest guy at the office. He took more than ten. Said this was the best one.\"\n\nIn four years Hyunsu had not passed the civil service exam. He had given it up and started over. Even so, his smile was the same as before. {name} was glad to see it.",
     "choices": [
       {
         "text": "Ask him to eat near the goshiwon alley this weekend",
@@ -160,11 +160,11 @@
     "choices": [
       {
         "text": "Congratulate him for everything he endured",
-        "result_text": "\"You really did it. Starting over and all of it.\"\n\nHyunsu lowered his head, then smiled instead of answering. The same smile from the days they waited for ramyeon water.\n\nIn Seoul, there were evenings like this."
+        "result_text": "\"You really did it. Starting over and all of it.\"\n\nHyunsu did not answer. He lowered his head, then smiled. It was the same smile he used to have waiting for the ramyeon water in the goshiwon kitchen.\n\nThat night they each ordered an extra bowl of rice."
       },
       {
         "text": "\"From now on, let's be the first to call when things get hard\"",
-        "result_text": "Hyunsu's eyes widened for a moment.\n\"You're really saying that first, hyung?\"\n\nThey laughed and took out their phones. It took only seconds to confirm numbers already saved. They already had the numbers. This time they had only agreed on who would call first."
+        "result_text": "Hyunsu's eyes widened for a moment.\n\"You're really saying that first, hyung?\"\n\nThey laughed and took out their phones. The numbers were already saved. {name} called first anyway, and Hyunsu's phone rang."
       }
     ]
   },
@@ -186,16 +186,16 @@
   {
     "id": "hyunsu_year4_echo",
     "title": "Someone Who Settled In",
-    "description": "Hyunsu reached out after a long while.\n\nA photo. Hyunsu laughing at a work dinner. A suit. Coworkers.\n\n\"Hyung, you good? I've kind of found my footing now.\"\n\n{name} looked at the photo for a long time.\n\nIn the photo, an ID lanyard hung around Hyunsu's neck. {name} didn't swipe away until the screen went dark.",
+    "description": "Hyunsu reached out after a long while.\n\nThere was a photo. Hyunsu was in a suit at a team dinner, laughing with his coworkers.\n\n\"Hyung, you good? I've kind of found my footing now.\"\n\n{name} looked at the photo for a long time.\n\nIn the photo, an ID lanyard hung around Hyunsu's neck. {name} didn't swipe away until the screen went dark.",
     "description_if_known": {
-      "hyunsu_passed&daeun_gangnam_first": "Hyunsu reached out after a long while.\n\nA photo. In front of a county office. Hyunsu, name tag on, smiling awkwardly.\n\n\"Hyung, I'm a public officer now. All settled in.\"\nThe café address Daeun had sent for after her first day was still in their chat. He looked back and forth between the two photos.\n\n{name} looked at the photo for a long time.\n\nHyunsu's name on the badge was only readable when {name} zoomed in. He didn't swipe away until the screen went dark.",
-      "daeun_gangnam_first": "Hyunsu reached out after a long while.\n\nA photo. Hyunsu laughing at a work dinner. A suit. Coworkers.\n\n\"Hyung, you good? I've kind of found my footing now.\"\nThe café address Daeun had sent for after her first day was still in their chat. He looked back and forth between the two photos.\n\n{name} looked at the photo for a long time.\n\nIn the photo, an ID lanyard hung around Hyunsu's neck. {name} didn't swipe away until the screen went dark.",
-      "hyunsu_passed": "Hyunsu reached out after a long while.\n\nA photo. In front of a county office. Hyunsu, name tag on, smiling awkwardly.\n\n\"Hyung, I'm a public officer now. All settled in.\"\n\n{name} looked at the photo for a long time.\n\nHyunsu's name on the badge was only readable when {name} zoomed in. He didn't swipe away until the screen went dark."
+      "hyunsu_passed&daeun_gangnam_first": "Hyunsu reached out after a long while.\n\nThere was a photo. Hyunsu stood in front of the county office with a name tag on, smiling awkwardly.\n\n\"Hyung, I'm a public officer now. All settled in.\"\nThe café address Daeun had sent for after her first day was still in their chat. He looked back and forth between the two photos.\n\n{name} looked at the photo for a long time.\n\nHyunsu's name on the badge was only readable when {name} zoomed in. He didn't swipe away until the screen went dark.",
+      "daeun_gangnam_first": "Hyunsu reached out after a long while.\n\nThere was a photo. Hyunsu was in a suit at a team dinner, laughing with his coworkers.\n\n\"Hyung, you good? I've kind of found my footing now.\"\nThe café address Daeun had sent for after her first day was still in their chat. He looked back and forth between the two photos.\n\n{name} looked at the photo for a long time.\n\nIn the photo, an ID lanyard hung around Hyunsu's neck. {name} didn't swipe away until the screen went dark.",
+      "hyunsu_passed": "Hyunsu reached out after a long while.\n\nThere was a photo. Hyunsu stood in front of the county office with a name tag on, smiling awkwardly.\n\n\"Hyung, I'm a public officer now. All settled in.\"\n\n{name} looked at the photo for a long time.\n\nHyunsu's name on the badge was only readable when {name} zoomed in. He didn't swipe away until the screen went dark."
     },
     "choices": [
       {
         "text": "Say it honestly — \"I'm a little jealous\"",
-        "result_text": "\"Come on, hyung, why?\" A laughing emoji followed.\n\nInstead of replying, {name} opened the photo once more. It was the face of someone whose workday ended at a set hour."
+        "result_text": "\"Come on, hyung, why?\" A laughing emoji followed.\n\n{name} opened the photo once more. He envied someone who had a set time to go home."
       },
       {
         "text": "Send only congratulations and turn back to the screen",
@@ -206,38 +206,38 @@
   {
     "id": "hyunsu_year5_call",
     "title": "A Call in the Final Year",
-    "description": "It was the final year. The weeks left on his phone's target screen had visibly dwindled.\n\nHyunsu called. Video call.\n\n\"Hyung! It's been forever. How are you?\"\n\nBehind Hyunsu on the screen were office fluorescents and stacks of paperwork. Working late, apparently, but his face was at ease. The face of someone settled into his own life. When somebody called him mid-conversation, even his \"Yes, one minute\" carried no strain at all.\n\n{name} looked at his own face in the corner of the screen. All the time since the goshiwon was in it.\n\nHe decided not to measure who had come farther. They had never been walking the same map.",
+    "description": "It was the final year. The weeks left on his phone's target screen had visibly dwindled.\n\nA video call came from Hyunsu.\n\n\"Hyung! It's been forever. How are you?\"\n\nBehind Hyunsu on the screen were office fluorescents and stacks of paperwork. Working late, apparently, but his face was at ease. The face of someone settled into his own life. When somebody called him mid-conversation, even his \"Yes, one minute\" carried no strain at all.\n\n{name} looked at his own face in the corner of the screen. He looked older than he had in the goshiwon.\n\nHe decided not to measure who had come farther. They had never been walking the same map.",
     "description_if_known": {
-      "crossed_line": "It was the final year. The weeks left on his phone's target screen had visibly dwindled.\n\nHyunsu called. Video call.\n\n\"Hyung! It's been forever. How are you?\"\n\nHyunsu was smiling, glad to see him, but {name} found it strangely hard to look straight at the screen. His eyes kept drifting to his own face in the corner.\n\nThe guy he'd shared cup ramyeon with in that dawn goshiwon kitchen: what would he say if he saw who {name} was now?\n\n\"Hyung? Can you not hear me?\"\n\"No — no, I hear you.\"\n\nHe heard him fine. That was the problem — he heard him too well.",
-      "called_hyunsu_first": "It was the final year. The weeks left on his phone's target screen had visibly dwindled.\n\nHyunsu called. Video call.\n\n\"Hyung! It's been forever. How are you?\"\n\nBehind Hyunsu on the screen were office fluorescents and stacks of paperwork. Working late, apparently, but his face was at ease. The face of someone settled into his own life.\n\n{name} looked at his own face in the corner of the screen. All the time since the goshiwon was in it.\n\nA number he had once dialed first, for no reason at all. A number he could call without needing a reason. Since that day, this call has never once felt awkward."
+      "crossed_line": "It was the final year. The weeks left on his phone's target screen had visibly dwindled.\n\nA video call came from Hyunsu.\n\n\"Hyung! It's been forever. How are you?\"\n\nHyunsu was smiling, glad to see him, but {name} found it strangely hard to look straight at the screen. His eyes kept drifting to his own face in the corner.\n\nThis was the Hyunsu who used to eat cup noodles with him in the goshiwon kitchen before dawn. What would he say if he knew how {name} was making his money these days?\n\n\"Hyung? Can you not hear me?\"\n\"No — no, I hear you.\"\n\nHe could hear him fine. That made it even harder to answer.",
+      "called_hyunsu_first": "It was the final year. The weeks left on his phone's target screen had visibly dwindled.\n\nA video call came from Hyunsu.\n\n\"Hyung! It's been forever. How are you?\"\n\nBehind Hyunsu on the screen were fluorescent office lights and piles of paper. He seemed to be working late, but his face was at ease.\n\n{name} looked at his own face in the corner of the screen. He looked older than he had in the goshiwon.\n\nHe had once called Hyunsu first, for no particular reason. Since that day it had never felt awkward to talk to him on the phone."
     },
     "choices": [
       {
         "text": "\"I made it through because of you.\"",
-        "result_text": "\"What are you talking about, hyung, you did all of it.\"\n\nHe hadn't. It was because someone had held on beside him in that 2 AM kitchen that he didn't fold halfway.\n\nHe never quite got the whole thing out. After hanging up, {name} held on to the phone for a long while."
+        "result_text": "\"What are you talking about, hyung, you did all of it.\"\n\nThat was not true. If there had been no one to sit with him in the kitchen at two in the morning, he would have quit long ago.\n\nHe never got to say all of it. Even after the call ended, {name} could not put down his phone."
       },
       {
         "text": "Smile, say \"I'll have good news soon,\" and hang up",
-        "result_text": "\"I'll be waiting, hyung!\"\n\nHe ended the call. When the screen went dark, the room grew one shade quieter.\n\nHe was the one who had said soon. {name} sat back down at the desk. For a moment, the face reflected in the darkened screen looked like the one from that goshiwon kitchen."
+        "result_text": "\"I'll be waiting, hyung!\"\n\nWhen the call ended, the room went quiet.\n\nHe was the one who had said there would be good news. {name} sat down at his desk again. The face in the dark screen looked tired."
       }
     ]
   },
   {
     "id": "hyunsu_year5_call_father_passed",
     "title": "A Call in the Final Year",
-    "description": "It was the final year. The weeks left on his phone's target screen had visibly dwindled.\n\nHyunsu called. Video call.\n\n\"Hyung! It's been forever. How's your father—\"\n\nHyunsu stopped. Apparently some things carry even across a screen. {name} hadn't said a word, and Hyunsu didn't ask.\n\nA short silence passed. Not the silence of choosing words of comfort — the silence of deciding not to.\n\n\"...Hyung, make sure you eat.\"\n\nThat was all he said. It stayed longer than anything else {name} heard that day.",
+    "description": "It was the final year. The weeks left on his phone's target screen had visibly dwindled.\n\nA video call came from Hyunsu.\n\n\"Hyung! It's been forever. How's your father—\"\n\nHyunsu stopped talking. It must have shown even on the screen. {name} had not said a word, but Hyunsu did not ask anything more.\n\nFor a while neither of them spoke. Hyunsu did not try to comfort him.\n\n\"...Hyung, make sure you eat.\"\n\nThat was all he said. Of everything {name} heard that day, he was most grateful for that.",
     "description_if_known": {
-      "crossed_line": "It was the final year. The weeks left on his phone's target screen had visibly dwindled.\n\nHyunsu called. Video call.\n\n\"Hyung! It's been forever. How are you?\"\n\nHyunsu was smiling, glad to see him, but {name} found it strangely hard to look straight at the screen. His eyes kept drifting to his own face in the corner.\n\nThe guy he'd shared cup ramyeon with in that dawn goshiwon kitchen: what would he say if he saw who {name} was now?\n\n\"Hyung? Can you not hear me?\"\n\"No — no, I hear you.\"\n\nHe heard him fine. That was the problem — he heard him too well.",
-      "called_hyunsu_first": "It was the final year. The weeks left on his phone's target screen had visibly dwindled.\n\nHyunsu called. Video call.\n\n\"Hyung! It's been forever. How are you?\"\n\nBehind Hyunsu on the screen were office fluorescents and stacks of paperwork. Working late, apparently, but his face was at ease. The face of someone settled into his own life.\n\n{name} looked at his own face in the corner of the screen. All the time since the goshiwon was in it.\n\nA number he had once dialed first, for no reason at all. A number he could call without needing a reason. Since that day, this call has never once felt awkward."
+      "crossed_line": "It was the final year. The weeks left on his phone's target screen had visibly dwindled.\n\nA video call came from Hyunsu.\n\n\"Hyung! It's been forever. How are you?\"\n\nHyunsu was smiling, glad to see him, but {name} found it strangely hard to look straight at the screen. His eyes kept drifting to his own face in the corner.\n\nThis was the Hyunsu who used to eat cup noodles with him in the goshiwon kitchen before dawn. What would he say if he knew how {name} was making his money these days?\n\n\"Hyung? Can you not hear me?\"\n\"No — no, I hear you.\"\n\nHe could hear him fine. That made it even harder to answer.",
+      "called_hyunsu_first": "It was the final year. The weeks left on his phone's target screen had visibly dwindled.\n\nA video call came from Hyunsu.\n\n\"Hyung! It's been forever. How are you?\"\n\nBehind Hyunsu on the screen were fluorescent office lights and piles of paper. He seemed to be working late, but his face was at ease.\n\n{name} looked at his own face in the corner of the screen. He looked older than he had in the goshiwon.\n\nHe had once called Hyunsu first, for no particular reason. Since that day it had never felt awkward to talk to him on the phone."
     },
     "choices": [
       {
         "text": "\"I made it through because of you.\"",
-        "result_text": "\"What are you talking about, hyung, you did all of it.\"\n\nHe hadn't. It was because someone had held on beside him in that 2 AM kitchen that he didn't fold halfway.\n\nHe never quite got the whole thing out. After hanging up, {name} held on to the phone for a long while."
+        "result_text": "\"What are you talking about, hyung, you did all of it.\"\n\nThat was not true. If there had been no one to sit with him in the kitchen at two in the morning, he would have quit long ago.\n\nHe never got to say all of it. Even after the call ended, {name} could not put down his phone."
       },
       {
         "text": "Smile, say \"I'll have good news soon,\" and hang up",
-        "result_text": "\"I'll be waiting, hyung!\"\n\nHe ended the call. When the screen went dark, the room grew one shade quieter.\n\nHe was the one who had said soon. {name} sat back down at the desk. For a moment, the face reflected in the darkened screen looked like the one from that goshiwon kitchen."
+        "result_text": "\"I'll be waiting, hyung!\"\n\nWhen the call ended, the room went quiet.\n\nHe was the one who had said there would be good news. {name} sat down at his desk again. The face in the dark screen looked tired."
       }
     ]
   }

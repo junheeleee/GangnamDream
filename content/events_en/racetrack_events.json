@@ -36,30 +36,30 @@
   {
     "id": "race_number_three",
     "title": "Number 3 Is a Sure Thing",
-    "description": "Back at Gwacheon.\n\nOut front, a man who looked like the newspaper man from the convenience store was waving printed sheets.\n\"Number 3 is a sure thing. Peak condition today.\"\n\nOnce before, a different man had also said Number 3 was a sure thing.\n\n{name} paused.",
+    "description": "He was at Gwacheon again today.\n\nBy the entrance a man was waving printed sheets. He was dressed much like the newspaper man from the convenience store.\n\"It's horse number 3 today. He's in the best shape of all of them.\"\n\nAnother man had picked number 3 the last time too.\n\n{name} paused.",
     "choices": [
       {
         "text": "Number 3 to win — 10,000 won",
-        "result_text": "{name} took the ticket to the stands."
+        "result_text": "{name} took his ticket and went up to the stands."
       },
       {
         "text": "Ignore him, check the records myself",
-        "result_text": "{name} stood in front of the race information board for ten minutes.\nJockey weight, last three race rankings, track suitability.\nLooking at the numbers, Number 8 seemed better.\nNumber 8 came in 3rd. Would've paid on an exacta."
+        "result_text": "{name} stood in front of the horse information board for 10 minutes.\nHe looked at the jockeys' weights, the results of the last three races, and what kind of track each horse ran well on.\nGoing by the numbers, number 8 looked better.\nNumber 8 came in third. If he had bet on it to place, he would have been paid."
       }
     ]
   },
   {
     "id": "race_number_three_result",
     "title": "Number 3 Result",
-    "description": "The gates broke open.\n\nThe crowd in the stands rose as one. Someone called out — Three, three.\n\nFirst corner. Leading. Hope flickered briefly.\n\nFinal stretch. Number 3 slowly fell back.",
+    "description": "The race began.\n\nEveryone in the stands stood up at once. Someone kept shouting, \"Three!\"\n\nNumber 3 was in front at the first corner. It looked as if it might win.\n\nOn the last straight, number 3 slowly dropped back.",
     "choices": [
       {
         "text": "Crumple the ticket",
-        "result_text": "5th place.\n\nA 10,000 won bill became a scrap of paper.\nLooked for the tip guy. He was already selling a different number to someone else.\n\nWalking down the stairs, {name} checked the time for the next race."
+        "result_text": "It came in fifth.\n\nHis 10,000 won was now a scrap of paper.\nHe looked for the man and found him already giving a different number to someone else.\n\nWalking down the stairs, {name} checked the time for the next race."
       },
       {
         "text": "Just laugh. That's what gambling is",
-        "result_text": "Worth 10,000 won for the experience.\nWatching horses run was more impressive than expected.\n{name} decided to stop there. For today."
+        "result_text": "For 10,000 won it had not been a bad show.\nHorses running looked better than he had expected.\n{name} decided to stop here for today."
       }
     ]
   },
@@ -70,26 +70,26 @@
     "choices": [
       {
         "text": "Collect and leave immediately",
-        "result_text": "10,000 won bet, 180,000 won back.\nWalking to Gyeongmagongwon Station, steps felt light.\n{name} folded the payout slip into the innermost pocket of the wallet."
+        "result_text": "He had bet 10,000 won and got back 180,000.\nHis steps were light on the way to Seoul Racecourse Park Station.\n{name} folded the receipt and put it in the innermost pocket of his wallet."
       },
       {
         "text": "Ride the momentum for one more race",
-        "result_text": "Put in another 10,000 won.\nThe horses ran. Nothing.\n\nLeft with 170,000 won in hand.\nStill, the 10,000 won just lost kept coming back.\nAll the way to the station, {name} was looking up the next race time on the phone."
+        "result_text": "He bet another 10,000 won.\nThis time he got nothing.\n\nWhen he left, he still had 170,000 won.\nBut he kept thinking about the 10,000 won he had just lost, not the money he had won.\nAll the way to the station {name} looked up the time of the next race on his phone."
       }
     ]
   },
   {
     "id": "race_coworker_encounter",
     "title": "A Familiar Face",
-    "description": "Spotted a familiar face by the betting windows.\n\nSomeone from work. The quietest person there.\n\nEyes met. Both froze.\n\nNever expected to run into this person here.",
+    "description": "Spotted a familiar face by the betting windows.\n\nIt was the quietest person at the place where he worked.\n\nEyes met. Both froze.\n\nHe had not expected to run into them here.",
     "choices": [
       {
         "text": "Smile and say hello first",
-        "result_text": "\"Oh, you come here too?\"\nThey smiled back. Awkwardly.\n\"Sometimes.\"\n\nNeither said more. Each went to a different window.\nThe next shift came and went like nothing had happened."
+        "result_text": "\"Oh, you come here too?\"\nThe other person smiled awkwardly.\n\"Sometimes.\"\n\nThey said nothing more and went to different windows.\nOn the next workday both of them acted as if nothing had happened."
       },
       {
         "text": "Pretend not to see them and move away",
-        "result_text": "{name} turned away.\nThe coworker played along. Probably noticed anyway.\n\nNext shift, they made eye contact.\nBoth said hello like always.\n\nSeoul has an unspoken rule — what you see on weekends, you didn't see."
+        "result_text": "He turned his back.\nThe other person pretended not to see him either. They had probably seen.\n\nNext shift, they made eye contact.\nBoth said hello like always.\n\nIt meant that whatever they had seen on the weekend, they had not seen."
       }
     ]
   },
@@ -144,15 +144,15 @@
   {
     "id": "race_early_lesson",
     "title": "Reading the Racing Paper",
-    "description": "The racing man spread out the paper.\n\nNumbers, symbols, horse names, jockey names, track conditions.\n\n\"You memorize all this?\"\n\nHe laughed. \"You don't memorize it. You read it.\"\n\nHe still didn't know what the difference was.",
+    "description": "The racing man spread out the paper.\n\nIt was packed with numbers and symbols, horses' names, jockeys' names, and the condition of the track.\n\n\"You memorize all this?\"\n\nHe laughed. \"You don't memorize it. You read it.\"\n\n{name} did not know the difference yet.",
     "choices": [
       {
         "text": "Learn it seriously — start by memorizing the symbols",
-        "result_text": "He spent an hour reading the racing paper.\n\nTrifecta, win, place, quinella, exacta — there were six betting types alone.\nJockey win rates, trainer records, track-specific traits.\n\nIt amazed him that there were people who looked at all of this.\nHe started to get a little of what 'reading it' meant."
+        "result_text": "He spent an hour reading the racing paper.\n\nWin, place, quinella, exacta… There were six different ways to bet.\nIt also showed how often each jockey had won and what kind of track each horse ran well on.\n\nHe was amazed that there were people who read all of this.\nHe thought he understood a little of what the man meant by \"reading.\""
       },
       {
         "text": "Just bet on a hunch",
-        "result_text": "He picked horse number 7. He liked the name.\n\nIt lost.\n\nThe man said, \"Sometimes the hunch is right. But a hunch is cumulative.\"\nHe felt like he understood, and also like he didn't."
+        "result_text": "He picked horse number 7. He liked the name.\n\nIt lost.\n\nThe man said, \"Sometimes your gut is right. But if gut is all you go on, you lose in the end.\"\nHe was probably right. Still, it was a pity about number 7."
       }
     ]
   }

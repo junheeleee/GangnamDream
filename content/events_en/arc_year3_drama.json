@@ -5,19 +5,19 @@
       "arc_sangchul_reckoning_seen&sangchul_reported": "Sangchul’s picture came up in the news. “Property broker Im under investigation over alleged fraud against investors.”\n\nPolice had begun investigating after a report from a victim’s family member. {name} stopped scrolling at “family member.” He’d given the police his name. The article didn’t use it.\n\nFurther down were accounts from other victims. He thought of the café. “I’m going to report you,” he’d said, and Sangchul had nodded."
     },
     "title": "News Article",
-    "description": "Saw the name in a portal news headline.\n\n\"Real estate broker Im under investigation over suspected fraud against multiple investors\"\n\nThere was a photo. Definitely Im Sangchul.\n\nBeneath the article, other victims' stories ran on and on. Father's case wasn't the only one.\n\n{name} closed the article and looked up. In the notebook on his desk, the calculations Sangchul had taught him were written down in Sangchul's own phrasing. A few pages later was the principal of Dad's debt. The same man's name hung over both pages.",
+    "description": "Saw the name in a portal news headline.\n\n\"Real estate broker Im under investigation over suspected fraud against multiple investors\"\n\nThere was a photo. Definitely Im Sangchul.\n\nBeneath the article, other victims' stories ran on and on. Father's case wasn't the only one.\n\nHe closed the article and looked up. In the notebook on his desk were the ways of calculating he had learned from Sangchul. A few pages on was the debt his father had been left with.",
     "choices": [
       {
         "text": "Closed the article. Back to what needs doing now.",
-        "result_text": "He closed the article. The words spoken in that café remained. Instead of going over them again, {name} slipped the phone into his pocket.\n\nHe did not want the article to dictate what he did with the rest of his day."
+        "result_text": "{name} closed the article and put his phone in his pocket. He did not want to go back over what they had said in that café.\n\nHe still had things to do today."
       },
       {
         "text": "Called his father. He should know about this.",
-        "result_text": "\"Yeah.\" Dad said briefly. \"Good.\"\n\nNothing more. A short silence. Something heavy lifted slightly."
+        "result_text": "\"Is that so,\" his father said. \"Good.\"\n\nAfter that neither of them spoke. Still, {name} felt a little relieved."
       },
       {
         "text": "Feeling sorry for him is strange",
-        "result_text": "Without that man, the {name} of today might not exist. It was also true that Dad had collapsed because of him.\n\n{name} opened the photo in the article again. It was the same face that had offered him coffee the day they met."
+        "result_text": "Without Sangchul, {name} might not be where he was now. But it was also Sangchul who had ruined his father.\n\n{name} looked at the photo in the article again. It was the same face that had offered him coffee the day they first met."
       }
     ]
   },
@@ -647,11 +647,11 @@
       "arc_sangchul_reckoning_seen&sangchul_reported": "Sangchul’s picture came up in the news. “Property broker Im under investigation over alleged fraud against investors.”\n\nPolice had begun investigating after a report from a victim’s family member. {name} stopped scrolling at “family member.” He’d given the police his name. The article didn’t use it.\n\nFurther down were accounts from other victims. He thought of the café. “I’m going to report you,” he’d said, and Sangchul had nodded."
     },
     "title": "News Article",
-    "description": "Saw the name in a portal news headline.\n\n\"Real estate broker Im under investigation over suspected fraud against multiple investors\"\n\nThere was a photo. Definitely Im Sangchul.\n\nBeneath the article, other victims' stories ran on and on. Father's case wasn't the only one.\n\n{name} closed the article and looked up. In the notebook on his desk, the calculations Sangchul had taught him were written down in Sangchul's own phrasing. A few pages later was the principal of Dad's debt. The same man's name hung over both pages.",
+    "description": "Saw the name in a portal news headline.\n\n\"Real estate broker Im under investigation over suspected fraud against multiple investors\"\n\nThere was a photo. Definitely Im Sangchul.\n\nBeneath the article, other victims' stories ran on and on. Father's case wasn't the only one.\n\nHe closed the article and looked up. In the notebook on his desk were the ways of calculating he had learned from Sangchul. A few pages on was the debt his father had been left with.",
     "choices": [
       {
         "text": "Closed the article. Back to what needs doing now.",
-        "result_text": "He closed the article. The words spoken in that café remained. Instead of going over them again, {name} slipped the phone into his pocket.\n\nHe did not want the article to dictate what he did with the rest of his day."
+        "result_text": "{name} closed the article and put his phone in his pocket. He did not want to go back over what they had said in that café.\n\nHe still had things to do today."
       },
       {
         "text": "Open Dad's number",
@@ -659,7 +659,7 @@
       },
       {
         "text": "Feeling sorry for him is strange",
-        "result_text": "Without that man, the {name} of today might not exist. It was also true that Dad had collapsed because of him.\n\n{name} opened the photo in the article again. It was the same face that had offered him coffee the day they met."
+        "result_text": "Without Sangchul, {name} might not be where he was now. But it was also Sangchul who had ruined his father.\n\n{name} looked at the photo in the article again. It was the same face that had offered him coffee the day they first met."
       }
     ]
   }

@@ -1697,3 +1697,7 @@ PR #122 e1dfff8df의 CLAUDE-PLAIN-KOREAN-Y1-2026-12-23.md에서 ‘남은 것’
 | 계속 교정 | 나머지 35개 | arc_intro_03_sns는 5주, arc_first_job_week_convenience는 14·16주에 나왔다. arc_housing_new_life는 이사 후 첫날이다. ‘3층’ 복비 회상은 arc_goshiwon_goodbye에 붙는다. 분양 제안과 당첨·취소는 ‘20분’과 별개다. 제안과 취소는 locale/jiyeon_speech.json의 말투별 원고도 함께 본다. 카페·다회차와 드문 조건은 일반 15판에 없다는 이유로 빼지 않는다. |
 
 2년 차는 「같은 내무반」과 「값을 안 본 날」을 반영했다. 다음 「20분」에서 다시 쓸 네 장면은 arc_jiyeon_01_crash, arc_jiyeon_02_store, arc_y1_jiyeon_second_crossing, arc_y1_jiyeon_relationship_reentry다. arc_y1_jiyeon_last_table은 남긴다. 12월 22일 초안에 적힌 통합 후보 전체를 교정에서 제외하지 않는다.
+
+### 2026-12-23 [~] 본문 174편과 회상 다섯 문장
+
+사용자가 다섯 언어 원고를 확정했다. PR #122의 3dd77d9c5에서 부모 말투와 첫 문장을 먼저 반영하고 겹치는 곳은 적용 문서가 지정한 최종 JSON을 따른다. 본문 580칸, 지연 말투 36칸, 회상 다섯 문장, 전제 인용 45개와 도착 문구 여섯 쌍을 대조한다. 사건이나 일정표를 추가하지 않는다. 새 문장으로 바뀐 사실 검사와 다섯 언어 화면을 확인한 뒤 다음 사건으로 넘어간다.

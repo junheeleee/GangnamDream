@@ -47,30 +47,30 @@
   {
     "id": "callback_gangnam_vow_echo",
     "title": "The Vow That Day",
-    "description": "The first time {name} went to Gangnam alone, he made a silent vow: 'I'll definitely make it here.'\n\nToday he passed that street again.\n\nA little closer than back then. Not arrived yet, but closer.",
+    "description": "The first time he went to Gangnam alone, {name} had promised himself, 'I'm going to make it here.'\n\nToday he passed that street again.\n\nHe still had a long way to go, but he was a little closer than he had been then.",
     "choices": [
       {
         "text": "Renew the vow once more",
-        "result_text": "That day's vow wasn't empty.\n\n{name} paused on that street, then kept walking."
+        "result_text": "He had not just been wasting time since then.\n\n{name} paused on that street, then kept walking."
       },
       {
         "text": "A vow wasn't enough. Audit the actions",
-        "result_text": "{name} coldly retraced what had actually been done since that day."
+        "result_text": "{name} counted off what he had really done since that day. There was less than he had thought."
       }
     ]
   },
   {
     "id": "callback_gangnam_doubt_echo",
     "title": "Being Honest That Day",
-    "description": "The first time {name} went to Gangnam alone, they got honest: 'you don't know if this is really your goal.'\n\nThey carried that doubt and still made it this far.\n\nToday the question surfaced again. Found an answer?",
+    "description": "The first time he went to Gangnam alone, {name} had thought, 'I don't know if this is really my goal.'\n\nAnd yet he had come this far.\n\nToday, out of nowhere, he thought of it again. He asked himself if he knew the answer now.",
     "choices": [
       {
         "text": "Now I know. This is my goal",
-        "result_text": "{name} still remembered the exit he took the first day he got off at Gangnam Station.\n\nToday he walked past that exit without slowing down."
+        "result_text": "{name} still remembered which exit of Gangnam Station he had used that day.\n\nToday he walked out of it without hesitating."
       },
       {
         "text": "Still don't always know. But keep going",
-        "result_text": "Climbing the station stairs, no answer came.\n\nHe decided not to erase the doubt, but to carry it."
+        "result_text": "He reached the top of the station stairs, and he still did not have an answer.\n\nIf he did not know, he did not know. He decided to go a little further."
       }
     ]
   },

@@ -2,15 +2,15 @@
   {
     "id": "cafe_cb_stole_00",
     "title": "The Number Memorized That Day",
-    "description": "Months have passed. {name} scraped together seed money by sheer will.\nAnd — that number memorized in the café that day,\nManager Kim 010-XXXX, still won't leave the mind.\n\n3 AM. {name} picks up the phone. Puts it down.\nThat entry pass — could it still be live? One call would tell.",
+    "description": "Months had passed. {name} had saved up seed money, cutting back even on food.\nBut he could not forget the number he had stolen a look at in the café that day.\nManager Kim. 010-XXXX.\n\nThree in the morning. {name} picked up his phone and put it down.\nWas that right to a new unit still available? One call and he would know.",
     "choices": [
       {
         "text": "Make the call.",
-        "result_text": "It rang three times. My heart pounded along with it."
+        "result_text": "It rang three times. In that time he thought about hanging up at least twice."
       },
       {
         "text": "Delete the number. Don't want to start with something stolen.",
-        "result_text": "{name} deleted it. Fingers trembled slightly.\nAnother easy path discarded.\nHe set the phone face down and lay back down."
+        "result_text": "{name} deleted the number. His fingertips shook a little.\nMaybe it had been a chance. But it was a number he had stolen from someone else's folder.\nHe put the phone face down and lay back down."
       }
     ]
   },
@@ -81,15 +81,15 @@
   {
     "id": "cafe_cb_honest_00",
     "title": "An Incoming Call",
-    "description": "Unknown number. The voice is familiar.\n\"Remember me? I caught you peeking through my folder at that café.\"\nIt was the man from that day. The one {name} received a card from with both hands.\n\n\"Wondering if you've done your homework. Small deal in circulation —\nI only give it to people who are genuinely prepared. Interested?\"",
+    "description": "A call came from a number he did not know. When he answered, he had heard the voice before.\n\"You're the kid I caught looking through my folder in that café. Remember me?\"\nIt was the man who had given {name} his business card that day.\n\n\"Wondered if you'd done some studying. There's a little something going around,\nand it only goes to people who are ready. So? Want to hear it?\"",
     "choices": [
       {
         "text": "\"I'm prepared. I'd like to hear.\"",
-        "result_text": "They named a date and a place. {name} noted it down at once."
+        "result_text": "The man gave him a date and a place. {name} wrote them down right away."
       },
       {
         "text": "\"Not yet. I'll study more and get back to you.\"",
-        "result_text": "The man was quiet a moment, then laughed.\n\"...Someone who can say that always comes eventually. Okay, take your time.\"\nHe hung up. The opportunity was deferred, but the door stayed open.\nIf anything — knowing how to say 'not yet' made him trust {name} more."
+        "result_text": "The man was quiet for a moment, then laughed.\n\"The ones who can say that always turn up in the end. It's fine. Take your time.\"\nThe call ended. Maybe it had been the right thing to do, maybe not. But the man had not sounded displeased."
       }
     ]
   },
@@ -111,15 +111,15 @@
   {
     "id": "cafe_cb_humiliated_00",
     "title": "Back at That Café",
-    "description": "{name} never forgot the humiliation.\n'Learn before you try to run a scam.' Those words became fuel —\nmonths of obsessive grinding through real estate. LTV, gaps — knows it all now.\n\nThen by chance — same café, same man.\nHe recognizes {name}. \"Hey, isn't that the bluffer?\"",
+    "description": "{name} could not forget what he had been told that day.\n'If you want to con people, do your homework first.'\nIt had stung so much that he spent months studying nothing but real estate. Now he knew what LTV was, and what a gap investment was.\n\nThen he saw the same man in the same café.\nThe man recognized him first. \"Hey. Aren't you that guy with the big talk?\"",
     "choices": [
       {
         "text": "Ask properly this time. With what was learned.",
-        "result_text": "{name} spoke clearly. Right terms. Straight to the point.\nThe man's expression shifted. The smirk became curiosity.\n\"...You actually studied. That embarrassment taught you something.\"\nFor the first time, he treated {name} like a person.\nHumiliation had been the sharpest teacher."
+        "result_text": "{name} asked the things he had been wondering about, one by one. This time he did not trip over his words.\nThe man stopped laughing and pulled up a chair.\n\"You really did study. Guess the embarrassment did you good.\"\nThen, for the first time, he asked {name}'s name."
       },
       {
         "text": "Still too embarrassed. Head down, walk away.",
-        "result_text": "{name} avoided his eyes and left the café.\nThe studying was done — but that day's shame still lived somewhere inside.\nSomeday — there'd be a day to face him head-on."
+        "result_text": "{name} looked away and left the café.\nHe had done the studying, but he was still ashamed of that day.\nIt was only at the station that he remembered everything he had meant to ask."
       }
     ]
   }

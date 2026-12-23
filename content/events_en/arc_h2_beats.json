@@ -17,10 +17,10 @@
   {
     "id": "arc_y2_worn_face",
     "title": "Have You Looked in a Mirror?",
-    "description": "Fresh off her night shift, Daeun watched {name} for a long moment over her coffee cup. The fatigue of the night was still in the hands wrapped around the cup, and yet what she was looking at wasn't her own tiredness — it was {name}'s face.\n\n\"Minjun-ssi, have you looked in a mirror lately?\" She asked it smiling, but her eyes weren't.\n\n{name} glanced reflexively at the cafe window. A stranger's face was reflected there. For weeks he'd looked at nothing but his account balance. His face, it seemed, had noticed first.\n\nDaeun didn't push for an answer. She just slowly stirred her cooling coffee.",
+    "description": "Daeun had just come off the night shift. She looked at {name} for a long time over her coffee. She was the one who had been up all night, and she was also the one who was worried.\n\n\"{name}-ssi, have you looked in a mirror lately?\" She asked it smiling, but her eyes weren't.\n\n{name} looked at his face in the café window. It was so worn that it looked like a stranger's. For weeks he had looked at nothing but his bank balance.\n\nDaeun didn't push for an answer. She just slowly stirred her cooling coffee.",
     "description_if_moral": {
-      "black": "Fresh off her night shift, Daeun watched Minjun for a long moment over her coffee cup. He noticed the receipt at the edge of the table before he noticed her gaze. Two coffees, 11,800 won.\n\nThe rest of today's spending added itself up in his head.\n\n\"Minjun-ssi, have you looked in a mirror lately?\" Daeun asked with a smile. Her eyes weren't smiling.\n\nBefore answering, Minjun turned over the phone whose balance alert had just gone dark. He noticed Daeun's expression a moment too late.",
-      "white": "Fresh off her night shift, Daeun still wore a beige cardigan over her uniform. One cuff had stretched slightly out of shape.\n\n\"Minjun-ssi, have you looked in a mirror lately?\" she asked with a smile. Her eyes weren't smiling.\n\nMinjun saw the worry in them before he heard the question. For weeks he'd looked at nothing but his account balance. Someone across the table had recognized his face before he had."
+      "black": "Daeun had just come off the night shift. She looked at {name} for a long time over her coffee. {name} saw the receipt at the end of the table before he saw her. Two coffees, 11,800 won.\n\nIn his head the money he had spent today added itself up.\n\n\"{name}-ssi, have you looked in a mirror lately?\" Daeun asked with a smile. Her eyes weren't smiling.\n\nBefore he answered, {name} turned his phone face down. Only later did he think about the look on Daeun's face.",
+      "white": "Fresh off her night shift, Daeun still wore a beige cardigan over her uniform. One cuff had stretched slightly out of shape.\n\n\"{name}-ssi, have you looked in a mirror lately?\" she asked with a smile. Her eyes weren't smiling.\n\n{name} saw right away that Daeun was worried. For weeks he had looked at nothing but his bank balance. Daeun had noticed what it had done to his face before he did."
     },
     "choices": [
       {
@@ -29,7 +29,7 @@
           "black": "Clear half a day. Make up the lost time later and go to the market with her",
           "white": "Take the day off. Go to the market with Daeun"
         },
-        "result_text": "That evening the two of them walked the market alleys. A bowl of sundae soup, three pairs of ten-thousand-won socks. For once he bought something that wasn't a number.\n\nSteam rose off the fishcake broth, and Daeun held the paper cup in both hands, blowing on it.\n\nDaeun laughed, and this time her eyes laughed too. {name} looked at them for a long while, then picked up another fishcake skewer. It was the first evening in weeks he hadn't taken out his phone."
+        "result_text": "That evening the two of them walked through the market. They each had a bowl of sundae-guk and bought three pairs of socks for 10,000 won. It had been a long time since he bought something without thinking about money.\n\nSteam rose off the fishcake broth, and Daeun held the paper cup in both hands, blowing on it.\n\nDaeun smiled. This time her eyes smiled too. {name} took one more fish cake skewer. For the first time in weeks he had not taken out his phone all evening."
       },
       {
         "text": "\"I'm fine.\" — turn back to work",
@@ -37,37 +37,37 @@
           "black": "\"I'm fine.\" Push the cup away and get back to work",
           "white": "\"I'm fine.\" Look away and get back to work"
         },
-        "result_text": "\"Fine, sure.\" Daeun didn't press further. The sound of her cup meeting the table was a little louder than usual.\n\nThey both knew it was a lie. Daeun finished the rest of her coffee and picked up her bag. She looked back once at the door, but {name} had already opened his laptop."
+        "result_text": "\"Fine, sure.\" Daeun didn't press further. The sound of her cup meeting the table was a little louder than usual.\n\nThey both knew he was not fine. Daeun finished her coffee and picked up her bag. She looked back once at the door, but {name} had already opened his laptop."
       }
     ]
   },
   {
     "id": "arc_y2_hyunsu_night_bus",
     "title": "The Last Bus",
-    "description": "Eleven at night, Hyunsu called. He was at the terminal. Through the receiver came boarding announcements mixed with the sound of suitcase wheels.\n\n\"Heading down to my folks'. My father's memorial rite.\" Not much time before the bus, he said.\n\nAfter a silence Hyunsu asked, \"You're staying in Seoul, aren't you.\"\n\nIt sounded less like a question than a confirmation. Holidays, memorial rites — the one who stays in Seoul. Hyunsu's voice said he already knew that was {name}.\n\nOn the desk, the laptop was still open on unfinished work.",
+    "description": "Eleven at night, Hyunsu called. He was at the terminal. Through the receiver came boarding announcements mixed with the sound of suitcase wheels.\n\n\"Heading down to my folks'. My father's memorial rite.\" Not much time before the bus, he said.\n\nAfter a short silence Hyunsu asked, \"You'll be in Seoul, won't you, hyung?\"\n\nIt sounded less like a question than like making sure. Hyunsu knew that {name} did not go home much, not even for the holidays or the family memorial rites.\n\nOn the desk, the laptop was still open on unfinished work.",
     "choices": [
       {
         "text": "Go to the terminal to see him off",
-        "result_text": "He shut the laptop and caught a cab. Under the terminal lights Hyunsu grinned, startled. \"What'd you come all the way here for.\"\n\nAs the bus backed out, Hyunsu raised a hand behind the window. {name} stood there until the taillights disappeared.\n\nThe way back, strangely, wasn't cold. Apparently the night wind had never been the problem."
+        "result_text": "He shut the laptop and caught a cab. Under the terminal lights Hyunsu grinned, startled. \"What'd you come all the way here for.\"\n\nAs the bus backed out, Hyunsu raised a hand behind the window. {name} stood there until the taillights disappeared.\n\nThere was a night wind on the way back, but strangely he did not feel cold."
       },
       {
         "text": "\"I've got work.\"",
-        "result_text": "\"Oh, okay. Get home safe.\" He hung up and sat back down at the laptop.\n\nThe screen hadn't changed. Nothing had changed in those few minutes, and somehow that was what nagged at him.\n\n{name} only imagined the terminal lights."
+        "result_text": "\"Oh, okay. Get home safe.\" He hung up and sat back down at the laptop.\n\nThe screen was just as he had left it. He tried to pick up where he had stopped, but his hands would not move.\n\nHe thought that Hyunsu must be waiting for the bus alone at the terminal about now."
       }
     ]
   },
   {
     "id": "arc_y3_ledger_grind",
     "title": "A Year Counted on One Hand",
-    "description": "Flipping the calendar, he stopped. He counted how many weeks in the past year he'd actually seen a person.\n\nHe folded his fingers down one at a time. The count ended before one hand was through. The remaining forty-some squares were all numbers. Buys, sells, interest due dates. Ballpoint pressed hard into every square.\n\nThe room was quiet. The kind of quiet where the hum of the refrigerator sounds unusually loud.\n\nThe account had grown. The calendar was honest. The two ledgers were telling different stories.",
+    "description": "Flipping the calendar, he stopped. He counted how many weeks in the past year he'd actually seen a person.\n\nHe folded down his fingers one by one. He did not get through even one hand. The other forty-some weeks were packed in ballpoint with nothing but buy dates, sell dates, and days when interest was due.\n\nThe room was quiet. The hum of the refrigerator sounded unusually loud.\n\nHis bank balance had gone up. But in a whole year he had met fewer than five people.",
     "choices": [
       {
         "text": "This week, call someone",
-        "result_text": "He dialed a number he hadn't used in a long time. Through three rings he considered hanging up. On the fourth, a glad voice answered.\n\nThey said nothing much. What are you even eating these days — that kind of talk. When he hung up, twenty minutes had passed.\n\nIn this week's square on the calendar, he wrote nothing. Some things stay without being written down."
+        "result_text": "He dialed a number he had not used in a long time. While it rang three times, he thought about hanging up. On the fourth ring someone answered, sounding pleased.\n\nThey did not talk about anything much. What they were eating these days, that kind of thing. When he hung up, 20 minutes had gone by.\n\n{name} wrote the name of the person he had called in this week's box on the calendar."
       },
       {
         "text": "Close the ledger",
-        "result_text": "He closed the calendar. Closing it was a kind of answer too.\n\nBack at the desk, he checked the balance. The number was higher than yesterday's, and right now that felt more urgent.\n\nThe feeling of fingers folded partway down lingered faintly, into the night."
+        "result_text": "He closed the calendar.\n\nHe went back to his desk and checked his balance. It was higher than yesterday. Right now this was more urgent.\n\nStill, it bothered him until night that he had not been able to fill one hand."
       }
     ]
   },
@@ -137,15 +137,15 @@
   {
     "id": "arc_y4_marriage_talk",
     "title": "The Talk About After",
-    "description": "The word marriage was set into the air for the first time. No one quite sure who had raised it.\n\nOnce the word was out, the table went a little quiet. The noise of the cafe hadn't changed, but between the two of them the volume seemed to drop.\n\nThe plan for the final sprint was folded in {name}'s bag. It was crowded with dates and amounts, but it had no box for this person's name.\n\n{name} fidgeted with his cup. It had long gone cold. The other person was watching his hand on the cold cup.",
+    "description": "Neither of them could have said who started it, but they were talking about marriage.\n\nAfter that they both went quiet. The café was as noisy as ever.\n\nHis plan for the last year was folded up in {name}'s bag. It was packed with dates and amounts, but nowhere on it was the name of the person sitting across from him.\n\n{name} just turned the cold cup around in his fingers. The person across from him was watching his hands.",
     "description_if_known": {
-      "daeun_romance_started": "Daeun cupped her glass in both hands.\n\n\"Minjun-ssi, I'm good at waiting. I just want to know what I'm waiting for.\" An unhurried voice. That's why it stayed longer.\n\nThe plan sheet before the final sprint, and the weight of this person, sat on the same table for the first time.",
-      "jiyeon_romance_started": "Jiyeon set her glass down.\n\n\"Oppa, let's talk. What comes after Gangnam?\" Half-smiling, but her eyes were serious.\n\nThe plan sheet before the final sprint, and the weight of this person, sat on the same table for the first time."
+      "daeun_romance_started": "Daeun cupped her glass in both hands.\n\n\"{name}, I'm good at waiting. But I'd like to know what I'm waiting for.\" Daeun said it slowly. She did not seem angry.\n\nHis plan for the last year was in {name}'s bag. Daeun's name was not on it.",
+      "jiyeon_romance_started": "Jiyeon set her glass down.\n\n\"Oppa, let's talk. What comes after Gangnam?\" Half-smiling, but her eyes were serious.\n\nHis plan for the last year was in {name}'s bag. Daeun's name was not on it."
     },
     "choices": [
       {
         "text": "\"Once this year is over.\"",
-        "result_text": "Once said, it became a promise. He didn't set a date, but for the first time he spoke 'after' out loud.\n\nThe other person nodded quietly. Even after the nod stopped, the eyes stayed on {name}.\n\nHe pushed the cold cup aside and ordered a fresh one. It felt like an evening where that much, at least, was allowed."
+        "result_text": "Once he had said it, it had become a promise. He had not named a date, but it was the first time he had said anything out loud about what came next.\n\nThe answer was a quiet nod. Even after that, the eyes across the table did not leave {name}.\n\nThey pushed the cold cups aside and ordered another coffee each."
       },
       {
         "text": "\"Just a little longer.\"",
@@ -156,19 +156,19 @@
   {
     "id": "arc_y4_network_bill",
     "title": "A Business Card",
-    "description": "Clearing out a drawer, a single business card turned up. From the network days.\n\nThick stock. Paper heavy enough to feel between the fingertips. The ink was slightly smudged. Sweat on his palm the day he received it, or just the years.\n\nOne card, and the rooms of that time came up with it. Low lighting, big numbers, the things he had agreed not to ask about.\n\nWhat that time had left in his account, {name} tallied with the card still in his hand. The tally didn't finish quickly.",
+    "description": "He was clearing out a drawer when a business card turned up. He had got it when he used to follow Sangchul around to meet people.\n\nThe paper was thick, and the ink was slightly smudged. His hands must have been sweating the day he got it.\n\nHe remembered the rooms he had gone to then. The lights were low, and the sums were large. Even when something was strange, no one asked.\n\n{name} held the card and tried to work out how much he had made back then. He could not come up with it right away.",
     "description_if_known": {
-      "sangchul_network_fully_cut": "Clearing out a drawer, a single business card turned up. The settling-up of one who had cut it off.\n\nSlower, but every line in the account, Minjun could explain.\n\nAn account holding only money whose source he knew — thin, but light.",
-      "used_sangchul_knowingly": "Clearing out a drawer, a single business card turned up. The settling-up of one who had used it to the end.\n\nAmong the numbers stacked up fast, a few lines whose source he couldn't explain were mixed in.\n\nThose few lines didn't erase."
+      "sangchul_network_fully_cut": "He was clearing out a drawer when a business card turned up. He had already cut off contact with Sangchul.\n\nAfter that the money had come slowly. But he could say where every won in his account had come from.\n\nIt was not much, but there was nothing in it to be ashamed of.",
+      "used_sangchul_knowingly": "He was clearing out a drawer when a business card turned up. {name} had used Sangchul to the end.\n\nThe money had come quickly. But some of it was money he could not say the source of.\n\nHe could not erase just that money from his account history either."
     },
     "choices": [
       {
         "text": "Throw the card away",
-        "result_text": "He dropped it in the bin. The smudged name vanished between the papers.\n\nHe finished clearing the drawer. His hands were lighter than before.\n\nWith that, one thing got put in order. The kind of ordering no ledger records."
+        "result_text": "He threw the card in the trash.\n\nHe finished clearing out the drawer. He felt a little lighter.\n\nHe would not be going back to rooms like that."
       },
       {
         "text": "Slip it back into the wallet",
-        "result_text": "He tucked the card back into the inner fold of his wallet. The thick stock stood out slightly among the other cards.\n\nThe thought that he might use it someday hadn't quite disappeared yet.\n\nThe snap of the wallet closing sounded louder than usual."
+        "result_text": "He put the card back in the inside of his wallet. It was so thick that the wallet bulged a little.\n\nHe still could not give up the thought that he might use it one day.\n\n{name} closed the wallet and put it in his pocket."
       }
     ]
   }

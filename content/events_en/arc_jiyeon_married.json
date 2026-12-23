@@ -89,7 +89,7 @@
     "choices": [
       {
         "text": "Do not dismiss that fear as vanity. Listen all the way through.",
-        "result_text": "{name} did not argue. At the end of the silence, it was time to answer what kind of life they could still choose."
+        "result_text": "{name} did not argue. He listened to the end. Jiyeon finished and looked at {name}. Now it was his turn to answer."
       }
     ]
   },
@@ -104,7 +104,7 @@
       },
       {
         "text": "“This is who I am. I can't change. I'm sorry.”",
-        "result_text": "Jiyeon looked at him for a long time. She didn't get angry. She wasn't the type.\n\n\"...I know. You're a good person, oppa. You're just not from my world.\"\n\nShe went back to her world.\n\nThat night, back in a room he returned to alone, {name} sat a long while without turning on the light."
+        "result_text": "Jiyeon looked at {name} for a long time. She did not get angry.\n\n\"…I know. You're a good person, oppa. We just want different things.\"\n\nJiyeon went home.\n\nThat night {name} sat in his room without turning on the light."
       },
       {
         "text": "Show Jiyeon the message she sent the day after she told him the truth",

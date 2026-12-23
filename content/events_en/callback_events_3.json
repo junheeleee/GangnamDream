@@ -96,11 +96,11 @@
   {
     "id": "callback_cafe_kindness_reunion",
     "title": "Meeting Them Again",
-    "description": "At a bus stop, by chance.\nThe person who bought him an americano in the café.\n'Oh, it's you from back then. How have you been?'",
+    "description": "He ran into them by chance at a bus stop.\nIt was the person from the café who had given him a free coffee.\n\"Oh, it's you, from back then. Have you been well?\"",
     "choices": [
       {
         "text": "Greet them warmly and chat",
-        "result_text": "They run a small restaurant, they said.\n'Delivery's been keeping us busy lately.' They smiled.\nJust a short conversation — but somehow energizing.\nThey still seemed like someone who buys coffee for strangers."
+        "result_text": "They said they had opened a small restaurant.\n\"We get a lot of deliveries these days,\" they said, laughing.\nIt had been only a short talk, but strangely it gave him energy.\nThey seemed like someone who would give customers a little extra of everything at that restaurant too."
       },
       {
         "text": "Just say hi and catch the bus",

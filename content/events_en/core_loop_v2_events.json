@@ -103,11 +103,11 @@
     "choices": [
       {
         "text": "\"I would reconcile the receiving and shipping records in chronological order.\"",
-        "result_text": "\"I would start from the last point when the numbers matched. Then I would compare the receiving slips, shipping slips, and return records in order.\"\n\nThe interviewer asks, \"And if none of the records explain it?\"\n\n\"I would report it as an unresolved discrepancy instead of changing the count to make it match.\"\n\nThe interviewer writes down the answer and turns the page. It is not time to give a result yet."
+        "result_text": "\"I would start from the last point when the numbers matched. Then I would compare the receiving slips, shipping slips, and return records in order.\"\n\nThe interviewer asks, \"And if none of the records explain it?\"\n\n\"I would report it as an unresolved discrepancy instead of changing the count to make it match.\"\n\nThe interviewer wrote down the answer and turned the page. They said they would let him know the result later."
       },
       {
         "text": "\"I would recount with the floor lead and find when the discrepancy began.\"",
-        "result_text": "\"Before changing anything in the system, I would recount the same items with the floor lead. We would also check whether anything was moved or staged for shipping.\"\n\nThe interviewer asks, \"What if those items have to ship today?\"\n\n\"I would report the confirmed quantity separately from the quantity still under review. I would not treat the missing five as if they were there.\"\n\nThe interviewer gives a short nod and reads the next question. It is not time to give a result yet."
+        "result_text": "\"Before changing anything in the system, I would recount the same items with the floor lead. We would also check whether anything was moved or staged for shipping.\"\n\nThe interviewer asks, \"What if those items have to ship today?\"\n\n\"I would report the confirmed quantity separately from the quantity still under review. I would not treat the missing five as if they were there.\"\n\nThe interviewer gave a short nod and read the next question. They said they would let him know the result later."
       }
     ]
   },
@@ -148,11 +148,11 @@
     "choices": [
       {
         "text": "\"How did you know about my situation?\"",
-        "result_text": "The man sets down the papers in his hand and looks at {name}.\n\n\"Was I wrong?\"\n\n{name} does not answer. The man motions toward the empty chair with his chin. His gaze now feels less like kindness than verification."
+        "result_text": "The man sets down the papers in his hand and looks at {name}.\n\n\"Was I wrong?\"\n\n{name} did not answer. The man pointed with his chin at the empty chair. It meant sit down, but he also seemed to be waiting to see what would happen."
       },
       {
         "text": "\"I'll have the coffee, then leave.\"",
-        "result_text": "The paper cup is hot enough to warm his hands, and the instant coffee is too sweet.\n\nWhen {name} sits again, the man moves a file aside, revealing the desk plaque beneath it: “Licensed Real-Estate Agent Im Sangchul.”\n\n{name} still does not know why he is spending time on someone who cannot afford the room."
+        "result_text": "The paper cup was hot, and his hands warmed up quickly. The coffee was far too sweet.\n\nWhen {name} sits again, the man moves a file aside, revealing the desk plaque beneath it: “Licensed Real-Estate Agent Im Sangchul.”\n\n{name} still does not know why he is spending time on someone who cannot afford the room."
       }
     ]
   },
@@ -174,15 +174,15 @@
   {
     "id": "v2_hanbit_offer_message",
     "title": "An Offer from Hanbit Distribution",
-    "description": "On Tuesday morning, a text arrives from Hanbit Distribution's recruiting team.\n\n“Following your first interview, we would like to offer you a contract position in logistics-center operations support. Please let us know by 6:00 p.m. today whether you can start Monday.”\n\n{name} remembers the application he sent in January and the inventory sheets on the conference-room table in February. The interview result has returned as a single question: Will he show up for work?",
+    "description": "On Tuesday morning, a text arrives from Hanbit Distribution's recruiting team.\n\n“Following your first interview, we would like to offer you a contract position in logistics-center operations support. Please let us know by 6:00 p.m. today whether you can start Monday.”\n\n{name} thought of the application he had sent in January and the interview in February. He had got the job.",
     "choices": [
       {
         "text": "\"I can start Monday.\"",
-        "result_text": "{name} replies that he can start. A moment later, another message arrives with his start time and a list of things to bring.\n\nHis first paycheck covers the three weeks from Monday's start through month-end: 1.68 million won. Full months after that pay 2.24 million won. What remains is reaching Hanbit Distribution's logistics center on time Monday morning."
+        "result_text": "{name} replies that he can start. A moment later, another message arrives with his start time and a list of things to bring.\n\nHis first pay would be 1.68 million won, for the three weeks from Monday to the end of the month. From the next month on he would get 2.24 million won a month. Now all he had to do was get to the logistics center on time on Monday morning."
       },
       {
         "text": "\"Thank you for the offer, but I have to decline.\"",
-        "result_text": "{name} adds a brief explanation and sends the reply.\n\n“Understood. Thank you for applying.”\n\nThat closes the hiring process. His application record now holds the interview, the offer, and his decision not to take it."
+        "result_text": "{name} adds a brief explanation and sends the reply.\n\n“Understood. Thank you for applying.”\n\nThat was the end of it. In the memo where he kept track of his applications, {name} wrote, 'Got it. Not going.'"
       }
     ]
   },

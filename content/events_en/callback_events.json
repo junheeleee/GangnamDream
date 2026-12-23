@@ -133,15 +133,15 @@
   {
     "id": "callback_father_promise",
     "title": "What You Said That Day",
-    "description": "Sunday night. A call from Dad.\n\n\"Nothing new. You eating properly?\"\n\nThe usual script. About to hang up when Dad paused a beat.\n\n\"...That time at the hospital. You said when you make it to Gangnam, you'd bring me there.\"\n\n\"For me — those words were enough. You really don't have to go.\nI called because I was thankful you said it.\"",
+    "description": "Sunday night. A call from Dad.\n\n\"Nothing new. You eating properly?\"\n\nIt was what he always said. He was about to hang up when his father paused.\n\n\"...That time at the hospital. You said when you make it to Gangnam, you'd bring me there.\"\n\n\"Hearing that was enough for me. You really don't have to go.\nI called because I was grateful you said it.\"",
     "choices": [
       {
         "text": "\"I'm going. I'm keeping that promise.\"",
-        "result_text": "A laugh came through the receiver.\n\n\"Alright. But don't overdo it. To me, you—\"\n\nThe words cut off. Long silence.\n\n\"...Stay healthy. Hanging up.\"\n\nListening to the dial tone, {name} held the phone for a long while.\nThe unfinished sentence hung somewhere in the line.\n{name} had to go and hear the rest of it. Gangnam or Changwon."
+        "result_text": "A laugh came through the receiver.\n\n\"Alright. But don't overdo it. To me, you—\"\n\nThe words cut off. Long silence.\n\n\"...Stay healthy. Hanging up.\"\n\nThe line was beeping, but {name} was still holding the phone.\nWhat had his father been about to say?\nHe wanted to ask the next time they met."
       },
       {
         "text": "\"Father. Even if I never make Gangnam — I'm taking care of you.\"",
-        "result_text": "The other end went quiet.\n\n\"...What nonsense. I have a house.\"\n\nThe voice trembled. The pretending was fully audible.\n\n\"Hanging up. Eat your meals.\"\n\nAfter hanging up, it landed.\nGangnam was a condition, and the condition just got removed.\nRemove the condition from a promise — and it becomes a real one."
+        "result_text": "For a moment his father did not answer.\n\n\"...What nonsense. I have a house.\"\n\nHe pretended it was nothing, but his voice was shaking.\n\n\"Hanging up. Eat your meals.\"\n\nHe realized it after he had hung up.\nIt was the first time he had said he would look after his father even if he did not make it to Gangnam."
       }
     ]
   },

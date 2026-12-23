@@ -122,15 +122,15 @@
   {
     "id": "callback_rushed_to_father_moment",
     "title": "After Running There",
-    "description": "The day he rushed there after hearing the news.\nHis father was better than expected.\nOn the bus home, {name} finally retied a shoelace that had come undone.",
+    "description": "It was the day he heard the news and ran straight to Changwon.\nHis father was better than he had feared.\nOn the bus back, {name} finally tied the shoelace that had been undone all day.",
     "choices": [
       {
         "text": "Decide to go more often",
-        "result_text": "He put the next visit on the calendar.\nIt wasn't odd.\nThat was the natural thing.\nGoing when he felt he should go."
+        "result_text": "{name} decided in advance which day he would go down next month.\nHe did not want to go only when something was wrong anymore."
       },
       {
         "text": "Going often is a burden",
-        "result_text": "It was a burden.\nBut he should go sometimes.\n{name} screenshotted the bus times home ahead of time."
+        "result_text": "To be honest, it was a burden.\nBut he had to go now and then.\n{name} took a screenshot of the bus times to his hometown."
       }
     ]
   },
@@ -242,15 +242,15 @@
   {
     "id": "callback_rushed_to_father_moment_father_passed",
     "title": "What Remained After Running There",
-    "description": "The day {name} rushed there after hearing the news, Dad was better than expected. On the way home, {name} assumed there would be another visit.\n\nThere will be no next visit now.",
+    "description": "There had been a day when he heard the news and ran straight to Changwon.\nHis father was better than he had feared, and on the way back {name} had thought he could always come again.\n\nNow there was no next time.",
     "choices": [
       {
         "text": "Admit that no date was set for going more often",
-        "result_text": "There were dates that never made it onto the calendar.\n{name} did not polish those empty spaces into promises. The fact that it became too late and the fact that {name} once ran there in time went onto the same page.\n\nBoth were real choices."
+        "result_text": "There was a date on the calendar when he had meant to go and had not.\n{name} wrote next to it that he had not gone. Below that he wrote that once he had run there right away."
       },
       {
         "text": "Still remember the self who ran there that day",
-        "result_text": "There was no next visit. That did not erase the choice made that day.\n\n{name} remembered the arrival time and the road home. Even inside regret, one thing actually done remained."
+        "result_text": "There would be no next time. But that did not mean he had not run to him that day.\n\n{name} thought back to what time he had got there that day and how he had come home. There was a lot he regretted, but that one day he had done the right thing."
       }
     ]
   }

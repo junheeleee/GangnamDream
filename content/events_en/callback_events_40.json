@@ -2,15 +2,15 @@
   {
     "id": "callback_shared_doubt_echo",
     "title": "That Scary Line",
-    "description": "A message from Hyunsu.\n\n'Hey — remember what you said over ramyeon back at the goshiwon?'\n\n'If you don't try, it definitely won't happen.'\n\n'That line. Still in my head. Whenever I want to quit.'",
+    "description": "A message from Hyunsu.\n\n'Hey — remember what you said over ramyeon back at the goshiwon?'\n\n'If you don't try, it definitely won't happen.'\n\n\"I still think about that. Every time I want to quit.\"",
     "choices": [
       {
         "text": "\"That line is still in mine too.\"",
-        "result_text": "Hyunsu sent back a grinning emoji. Neither had made it yet; both were still at it.\n\nNeither had expected that dawn ramyeon to stay with them like this.\nSomewhere in Seoul, someone was holding on too."
+        "result_text": "Hyunsu sent a smiley. Neither of them had made it yet, but neither of them had quit.\n\nHyunsu remembered it too, what had been said over ramyeon in the middle of the night.\n{name} was grateful for that."
       },
       {
         "text": "\"How about you these days? The work?\"",
-        "result_text": "'Getting by. If you don't, it definitely won't happen.' He echoed it back.\n\nHad to laugh.\nTwo people chasing different things in different places — still holding words from a goshiwon hallway."
+        "result_text": "\"So-so. If I don't try, it definitely won't happen, right?\" Hyunsu gave him his own words back.\n\n{name} laughed, and then he felt a lump in his throat.\n\nThey lived in different places now, but they both still remembered what had been said in the goshiwon kitchen."
       }
     ]
   },
@@ -32,15 +32,15 @@
   {
     "id": "callback_midpoint_steady_echo",
     "title": "People Who Cashed Out",
-    "description": "Word of people who got out fast.\nBig trades. Crypto. Startup exits.\n\n'This method is right. Don't waver.' {name} opened the notebook again to the line written at the halfway point.",
+    "description": "He kept hearing that someone or other had made a lot of money.\n\nSome were said to have made it trading day to day, some with crypto, some by selling a company.\n\n\"This is the right way. Don't waver.\" {name} opened the page again and looked at the line he had written when half of the five years was gone.",
     "choices": [
       {
         "text": "Still believe the method is right",
-        "result_text": "Other people's numbers were bigger. {name} closed someone's profit-bragging post and tapped this month's auto-invest button."
+        "result_text": "The others had made more. {name} closed the post where someone was showing off their returns and pressed the button for this month's installment."
       },
       {
         "text": "Shaken — what if this pace is too slow?",
-        "result_text": "Rising and falling. Both are visible.\n\nBeing shaken is fine. Changing course while shaken is different from deciding to change course.\nStill here. Still going."
+        "result_text": "Some people had made money, and some had lost it.\n\nHe would be lying if he said he was not jealous.\nStill, he decided to keep doing what he was doing for now."
       }
     ]
   },

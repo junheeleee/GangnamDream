@@ -2,11 +2,11 @@
   {
     "id": "cafe_00",
     "title": "Gangnam Café",
-    "description": "{name} orders a 6,500 won americano.\nJust once, {name} wants to sit in a Gangnam café\nwhere people talk about sums far beyond the price of coffee.\n\nNext table. A man in a suit, on a call.\n\"That's the last right to a new unit in the redevelopment. If you don't lock it in today, it's gone.\nRedevelopment's confirmed. ...Yes, 50 million won in cash is enough.\"\n\n{name}'s ear drifts over on its own.",
+    "description": "{name} ordered a 6,500-won americano.\nIt was expensive, but just once\nhe wanted to sit in a place in Gangnam where people talked about big money.\n\nAt the next table a man in a suit was on the phone.\n\"That's the last right to a new unit. If you don't take it today, it's gone.\nI told you, the redevelopment is confirmed. …Yes, 50 million in cash will do.\"\n\nWithout meaning to, {name} was listening.",
     "choices": [
       {
         "text": "Keep listening. Quietly.",
-        "result_text": "He does not notice. The numbers lodge themselves one by one in {name}'s head."
+        "result_text": "The man did not notice. {name} memorized the numbers one by one as he said them."
       },
       {
         "text": "Tune it out. Focus on the resume.",
@@ -129,15 +129,15 @@
   {
     "id": "cafe_mind_01",
     "title": "The Time of an Americano",
-    "description": "{name} ignores the next table and stares at the resume.\nSix years of blank. How to fill that gap in words — no idea.\n\nTwo hours in. The coffee is long gone.\nThen a part-timer quietly approaches and refills the cup.\n\"...You've been here a while. This one's on the house. It's cold, so I made it hot.\"\nA stranger's small kindness leaves {name} briefly stunned.",
+    "description": "{name} ignored the talk at the next table and looked down at his résumé.\nHe had no idea what to write about the six years with nothing in them.\n\nTwo hours went by. He had finished his coffee long ago.\nThen the part-timer came over and filled his cup.\n\"…You've been here a while. It's on the house. It's cold out, so I made it a hot one.\"\n{name} was dazed for a moment. He was not used to a stranger being kind to him.",
     "choices": [
       {
         "text": "Thank them. Sincerely.",
-        "result_text": "\"...Thank you. Really.\"\nThe warmth of the paper cup makes {name}'s eyes sting.\n\n{name} drinks the coffee and fills in the last blank on the résumé. That is enough for the day."
+        "result_text": "\"...Thank you. Really.\"\nThe warmth of the paper cup makes {name}'s eyes sting.\n\n{name} drank the coffee and filled in the last blank on his résumé. He had done what he had to do that day."
       },
       {
         "text": "Get flustered. Leave without saying much.",
-        "result_text": "{name} murmurs a thank-you and gets up.\nThe warmth of the paper cup lingers in the hand all the way home."
+        "result_text": "{name} said a quiet thank-you and got up.\nHis hands were still warm on the way home."
       }
     ]
   }

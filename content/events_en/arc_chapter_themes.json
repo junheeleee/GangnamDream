@@ -21,15 +21,15 @@
   {
     "id": "arc_35_unorthodox_weight",
     "title": "The Chart at 3AM",
-    "description": "3:07 a.m. His eyes opened again.\n\nLeverage, day-trading, the seats nobody else takes. The words on the screen seemed to promise a faster route. Beneath the prominent returns figures, a warning about losses appeared in small print.\n\nThe problem wasn't the money. It was the sleep. Hand reaches for the phone before the brain does, pulls up the chart. Red and the heart drops; blue and sleep won't come either.\n\nA faster route had seemed like freedom. Now {name} found it hard even to stop his hand from checking the screen.\n\nThe screen's glow spread in a square across the ceiling. His thumb hovered over the refresh button.",
+    "description": "3:07 a.m. His eyes opened again.\n\nHe bought with borrowed money, bought and sold several times a day, and picked only the stocks other people were afraid of. The return was shown in big numbers. The warning about losses was written in small print below it.\n\nThe problem was not money. It was sleep. When he opened his eyes, his hand turned on the phone before he knew it. If the price was down, his heart sank. If it was up, he could sleep even less.\n\nHe had thought that if he made money fast, he could relax. Now he could not even stop looking at the screen.\n\nThe light of the screen shone on the ceiling. His thumb was over the refresh button.",
     "choices": [
       {
         "text": "This is my way. Stop and you lose.",
-        "result_text": "Getting this far came from not stopping. {name} chose to believe that. He looked at the chart again. His hands were shaking. Just the caffeine, he told himself."
+        "result_text": "{name} decided to believe that he had come this far because he had never stopped. He looked at the chart again. His hands were shaking. He told himself it was too much coffee."
       },
       {
         "text": "Decided to set limits. Won't bet it all.",
-        "result_text": "{name} began by writing down the risks he could not afford to take. He decided not to look any further tonight and turned off the screen."
+        "result_text": "{name} first wrote down how much he could afford to lose. He decided not to look any more today and turned off the screen."
       },
       {
         "text": "Admitted the weight, left the phone out of reach",
@@ -63,19 +63,19 @@
   {
     "id": "arc_36_trust_crack",
     "title": "The Bill from Someone You Trusted",
-    "description": "By year four, {name} thought he had learned to read people. The man across from him at the pojangmacha pushed the water glass aside.\n\nThe man pushed over a thin envelope. The papers asked {name} to cover his share for just one month.\n\n\"Just bridge it under your name, hyung.\"\n{name}: \"Why does it need my name?\"\n\"Don't you trust me?\"\n\nThe signature box brought back the blurred name on Dad's guarantee PDF. This was no grand fraud and no amount that would ruin him overnight. That made it hurt more. A large betrayal lets him get angry; a hairline crack first makes him doubt his own judgment.\n\n{name} looked from the envelope to the man's face. When a relationship sends a bill, it usually arrives with trust written across the top.",
+    "description": "By the fourth year he thought he had learned to judge people. The person across from him in the pojangmacha moved a glass of water out of the way.\n\nThen he held out a thin envelope. Inside was a paper saying that {name} would pay his share for him this month.\n\n\"Just bridge it under your name, hyung.\"\n{name}: \"Why does it need my name?\"\n\"Don't you trust me?\"\n\nThe moment he saw the signature line, he thought of the guarantee his father had once signed. It was not a lot of money. You could not even call it a scam. That made it feel worse. If it had been a large amount, he could at least have got angry. Refusing something this small made him feel oversensitive.\n\n{name} looked from the envelope to the man's face. His look said they had trusted each other this long, so surely this much was not too much to ask.",
     "choices": [
       {
         "text": "Cut them off. A crack never seals back.",
-        "result_text": "{name} pushed the envelope back and deleted the number. It was not resolve so much as fatigue. Every person he cut off made the world smaller. This time, at least, he had not put his name in someone else's blank."
+        "result_text": "{name} gave back the envelope and deleted the number. It was not because he was firm. He was tired. If he kept cutting people off one by one like this, he wondered who would be left. But this time, at least, he did not write his name on someone else's paper."
       },
       {
         "text": "Tried to understand. They must've had reasons.",
-        "result_text": "He did not sign, but he listened to how the man had reached this point. People rarely set out to become bad. It might have been foolish to keep believing that. Still, understanding someone and guaranteeing them were different acts, and {name} kept that line."
+        "result_text": "He did not sign. But he listened to the whole story of how it had come to this. Maybe it was foolish even to listen. Still, understanding someone's situation and guaranteeing his debt were two different things."
       },
       {
         "text": "Neither hated nor trusted — just kept distance",
-        "result_text": "He neither cut the man off nor held him close. The envelope went back; the contact stayed. Exactly that much distance. {name} caught himself sorting people by trust rating. He could not tell whether that was adulthood or erosion."
+        "result_text": "{name} gave back only the envelope and did not delete the number. From now on he would keep the man at just that distance. At some point he had started to ask himself, whenever he met someone, how far they could be trusted. He could not tell if he had grown up or just worn down."
       }
     ]
   },
@@ -159,19 +159,19 @@
   {
     "id": "arc_34_doors_open",
     "title": "Doors Are Opened by People",
-    "description": "Nine at night. Only folding chairs remained in the common meeting room after a free public briefing. No one had invited {name} personally. Near the exit, strangers checked the schedule and exchanged contact details while the organizer gathered a few blank visitor cards.\n\n{name} held only the public schedule and one card with no name on it. Opportunity clearly moved through people, but no one he met tonight could yet be called an opportunity.\n\nThe elevator was about to close. The organizer had shouldered their bag, and the ride home was enough time to finish the file he had postponed. {name} had one move left to make.",
+    "description": "At nine in the evening, after the free information session, only folding chairs were left in the shared meeting room. No one had invited him here. By the exit, people who had just met were trading contact details, and the host was putting away the leftover visitor cards.\n\n{name} was holding a schedule and a visitor card with no name on it. People said good opportunities came through someone you knew. But he had not spoken to anyone today.\n\nThe elevator doors looked about to close. The host already had a bag over one shoulder. If he went to the station now, he could finish some work he had been putting off on the train home.",
     "choices": [
       {
         "text": "Tell the three people by the elevator his name first",
-        "result_text": "{name} held the closing door and introduced himself and his work. Two people shared their contact details; another named the next public session. The earlier train left without him, and the file in his bag remained unfinished."
+        "result_text": "{name} caught the closing doors and told them his name and what he did. Two people gave him their contacts, and one told him the date of the next meeting. But he missed the train he had meant to take, and the work in his bag went unfinished again today."
       },
       {
         "text": "Ask the organizer for the admission rules and costs first",
-        "result_text": "The organizer wrote down which meetings were public, which were paid, and who chose the attendees. The elevator closed during the explanation. No contacts were gained, but the conditions for entering were now on paper."
+        "result_text": "The host wrote down how the open meetings differed from the small paid ones, and who chose the people for them. While he was listening, everyone else went down in the elevator. He did not get a single contact, but he found out what kind of group it was."
       },
       {
         "text": "Return the visitor card and go prepare alone",
-        "result_text": "{name} returned the blank card and headed for the station. No new contact entered his phone. On the train, however, he finished the last page of the postponed file. Whether tonight's seat would open again remained unknown."
+        "result_text": "{name} gave back the card without his name on it and went to the station. He had not met anyone new. Instead he finished the work he had been putting off, right to the end, on the train. He had no way of knowing if he would get a chance to come to something like this again."
       }
     ]
   },
@@ -197,19 +197,19 @@
   {
     "id": "arc_y2_bank_limit_review",
     "title": "The Small Print on the Limit Sheet",
-    "description": "The preliminary limit estimate was still warm from the printer, and its small type smelled of toner. At 4:40 p.m., {name} read the larger-than-expected number at the top of the bank sheet and the rate changes, income checks, and rejection conditions below it.\n\nThe banker highlighted the preliminary maximum. “This estimates what may be approved. It is neither what you can carry nor an official limit.” The monthly payment looked manageable against current income. The box for one month of reduced income was still blank.\n\nTwelve minutes remained. {name} could use them for a risk worksheet, lower his own ceiling and receive an official sheet, or take an official sheet at the preliminary maximum.",
+    "description": "At 4:40 in the afternoon {name} was sitting at a loan counter at the bank. The clerk printed out a sheet showing how much he could borrow. The number at the top was bigger than he had expected. Below it, in small print, it said that interest rates could go up, that his income would have to be checked, and that he could be turned down.\n\nThe clerk ran a highlighter over the number at the top. \"This is what we think would be approved. It doesn't mean it's all right for you to borrow this much. It isn't a confirmed limit either.\" With what he was making now, he thought he could pay it back every month. But it did not say what would happen if he made less, even for one month.\n\nThere were 12 minutes left. He could ask more about when it would get dangerous. He could borrow less and get a letter for a lower limit. Or he could take a letter for the full number at the top.",
     "choices": [
       {
         "text": "Ask the banker to note when a loan would be denied and what the monthly payment would be if income fell",
-        "result_text": "The banker printed a separate risk worksheet with three lines: job loss, reduced income, and a higher rate. The payment beneath the preliminary maximum changed three times.\n\n{name} circled the amount in the worst month. The appointment ended before an official limit sheet could be issued. He left without the large number, but the first point of failure now existed on paper."
+        "result_text": "The clerk worked out the monthly payments again for three cases: if he lost his job, if he earned less, and if interest rates went up. The amount was different each time.\n\n{name} circled the amount for the hardest month. The appointment ran out, and he did not get a letter. But he left knowing what would have to happen for him not to be able to pay."
       },
       {
         "text": "Recalculate using only what his own current income can repay",
-        "result_text": "{name} asked the banker to recalculate from his currently verified income and the amount he could still repay after one reduced-income month. The new limit fell sharply below the first number.\n\nThe banker placed both sheets side by side. {name} dated the smaller one. The amount he could be responsible for became clearer than the amount he could obtain."
+        "result_text": "{name} asked the clerk to work it out again, using only what he made himself now, as an amount he could pay back even if he earned less for a month. The new limit was much smaller than the first number.\n\nThe clerk put the two sheets side by side. {name} wrote the date on the letter with the smaller limit. It was a pity, but he thought he could sleep at night with this one."
       },
       {
         "text": "Take the official maximum-limit sheet but do not apply today",
-        "result_text": "{name} had an official limit sheet issued at the preliminary maximum and signed only the explanation acknowledgment. He left the application blank. The banker highlighted the sheet's validity date once more.\n\nHe left with a document he could use immediately, but without the risk worksheet. No money had entered the account. Only the deadline for deciding again was clear."
+        "result_text": "{name} took the letter for the full number at the top and signed only the box saying it had been explained to him. He did not fill in an application. The clerk marked with a highlighter how long the letter was good for.\n\nWhen {name} left the bank, he had a letter in his hand that he could use at any time. No money had come in yet. He had until the marked date to decide whether to borrow it."
       }
     ]
   },
@@ -292,19 +292,19 @@
   {
     "id": "arc_y2_chosen_door_none",
     "title": "A Time Already Past",
-    "description": "One address remained inside a calendar alert that had faded gray. At 11:43 p.m., its visit time still marked the one place {name} could actually have reached today, but no arrival record carried his name.\n\nThe person who sent the address had left one short message: ‘Today's session has ended.’ Beneath it sat the record of the other work {name} had finished at that hour instead. One side of the screen held an address he had not reached; the other held work he had actually finished on the same date.\n\nChoosing no door had still spent the day. Now he had to decide how to record the missed promise: apologize directly, keep the address and time as an open record, or keep only the finished work and close the contact route too.",
+    "description": "At 11:43 at night {name} saw the alert on his calendar. The address he had meant to stop by today was still there. It was already too late to go.\n\nThere was a short text from the person who had sent the address. 'Today's schedule has ended.' At that hour {name} had been doing something else.\n\nNot going had been his own decision too. Now he had to decide whether to apologize after all, just write down that he had not gone, or put it away where he would not see it.",
     "choices": [
       {
         "text": "Contact one person and apologize for not going today",
-        "result_text": "{name} named that place and time and apologized without an excuse. The only reply was, \"Today's session has ended.\" No new date followed. At least one ignored conversation moved from the bottom of the screen to the top."
+        "result_text": "{name} apologized without making excuses. The answer was a single line. \"Today's schedule has ended.\" It said nothing about meeting again. Still, that was one message he no longer had to put off."
       },
       {
-        "text": "Record the missed address, time, and ‘did not arrive’",
-        "result_text": "{name} wrote ‘did not arrive’ beside that address and time. A blank that was neither profit nor expense became a record for the first time. No message went out, and the record of the work he had finished instead remained on its separate line."
+        "text": "Write down the address and time you missed, with 'Did not go' next to them",
+        "result_text": "Next to the address and the time {name} wrote 'Did not go.' He did not contact anyone. Below it he wrote what he had done today instead."
       },
       {
-      "text": "Keep only the finished work and close the missed address and contact thread in the archive",
-      "result_text": "{name} attached only the record of the work he had finished to the ledger. He moved the gray address notice and its conversation into an archive labeled ‘Closed Doors’ and removed them from the first screen.\n\nWhat he had missed on the day he finished other work survived only in the archive title. This month's record kept neither an address to revisit nor an open thread in which to apologize."
+      "text": "Write down only what you did today, and move the address and the chat to the archive",
+      "result_text": "{name} wrote down only what he had done today instead. He moved the alert with the address and the chat to the archive so that they would not show on the first screen.\n\nNow, unless he opened the archive, there was no way to tell where he had not gone today."
       }
     ]
   },
@@ -553,19 +553,19 @@
   {
     "id": "arc_y4_family_commitment_none",
     "title": "Soup Set for Two",
-    "description": "At three on Saturday afternoon, the restaurant reservation Dad had made on his trip up to Seoul was for six. At the same time, a notice offered {name} paid on-site work from five to ten.\n\nThe reservation text read: six o'clock, two people. {name} switched between that message and the site notice. The phone's glow spread across a cup of cold barley tea on the desk. A delivery motorbike passed the window twice; three hours remained until six. The battery icon in the corner of the screen had quietly turned red.",
+    "description": "It was three o'clock on Saturday afternoon. His father was up in Seoul and had booked a restaurant for six. Then a notice came up looking for people to work on a site from five to ten. It paid cash for the day.\n\nThe reservation text said six o'clock, two people. {name} looked from the text to the notice and back. He had three hours before dinner, but if he wanted the work, he had to answer now.",
     "choices": [
       {
         "text": "Decline the paid site and arrive alone at the family table",
-        "result_text": "{name} declined the site and entered the restaurant before six. Dad looked once at the empty chair and said only, \"You came alone.\"\n\nTwo bowls arrived. He did not go to the paid site."
+        "result_text": "{name} turned down the work and got to the restaurant before six. His father looked once at the seat beside {name} and said only, \"You came alone.\"\n\nTwo bowls of soup came out. He did not earn anything that day."
       },
       {
         "text": "Confirm next Saturday with family, then go to the paid site",
-        "result_text": "{name} did not write ‘next time.’ He sent next Saturday at six, the restaurant, and the reservation name. After the family member confirmed the time, he traveled to the five o'clock site.\n\nToday's table did not open. At the site, he left a request to confirm the fee. A new promise appeared in the calendar without erasing the place he left empty today."
+        "result_text": "{name} did not just say \"some other time.\" He booked the same restaurant for six o'clock next Saturday and told his father. When he got an answer saying all right, he left to be at work by five.\n\nHe had made the next plan. Still, it weighed on him that his father had come all the way to Seoul and he had not seen him today."
       },
       {
         "text": "Cancel the table without a new date and go to the paid site",
-        "result_text": "{name} told the restaurant and family that he would not come, adding no new date. At five, his name entered the site log.\n\nHe left a request to confirm the fee, and the family table expired."
+        "result_text": "{name} told the restaurant and his father that he could not come today. He did not write anything about another day. At exactly five he walked onto the site.\n\nHe would get his day's pay. There was no answer from his father."
       }
     ]
   },
@@ -583,11 +583,11 @@
       },
       {
         "text": "Call now and set another date",
-        "result_text": "Before the restaurant closed, {name} called and began by saying he had not come. Dad was quiet for a long while, then said: next Saturday, six o'clock, same place.\n\n{name} wrote six o'clock in next Saturday's square on his calendar. The seat he had left empty today stayed empty."
+        "result_text": "Before the restaurant closed, {name} called and began by saying he had not come. Dad was quiet for a long while, then said: next Saturday, six o'clock, same place.\n\n{name} wrote \"6:00\" in the box for next Saturday on his calendar. Still, it weighed on him that he had not gone today."
       },
       {
         "text": "Don't call, and let eight o'clock pass",
-        "result_text": "{name} closed the draft and watched eight o'clock pass. The reservation canceled automatically, and no new date appeared.\n\nEven after the screen went dark, ‘Are you coming today?’ stayed there, unanswered."
+        "result_text": "{name} deleted the message he had been writing and watched the clock go past eight. The reservation was canceled. He did not set another day.\n\nHe never answered that one line, \"You coming today?\""
       }
     ]
   },

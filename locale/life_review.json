@@ -343,11 +343,11 @@
     "zh-TW": "留在帳上"
   },
   "loss0": {
-    "ko": "내일 일어날 시간만 맞췄다. 그 숫자가 머리에서 지워지려면 며칠은 걸리겠다.",
-    "en": "I set the alarm. It’ll take days to get that number out of my head.",
-    "ja": "目覚ましだけかけた。あの数字が頭を離れるまで数日はかかる。",
-    "zh-CN": "只设了起床闹钟。那个数字恐怕要好几天才能忘掉。",
-    "zh-TW": "只設了起床鬧鐘。那個數字恐怕要好幾天才能忘掉。"
+    "ko": "돈을 잃은 날, 알람만 맞추고 누웠다. 얼마를 잃었는지 며칠은 계속 생각날 것 같다.",
+    "en": "The day I lost the money, I just set my alarm and lay down. That amount will be on my mind for days.",
+    "ja": "金を失った日、目覚ましだけかけて横になった。いくら失ったのか、何日かは頭から離れそうにない。",
+    "zh-CN": "赔了钱的那天，我只定了闹钟就躺下了。赔了多少，恐怕好几天都会想着。",
+    "zh-TW": "賠了錢的那天，我只設了鬧鐘就躺下了。賠了多少，恐怕好幾天都會想著。"
   },
   "loss1": {
     "ko": "커튼 사이로 해가 들었다. 다음 며칠은 눈을 뜨고 버티는 것부터 일이겠다.",
@@ -819,11 +819,11 @@
     "zh-TW": "那週贏了%s。那天的場景格外清晰。"
   },
   "repay0": {
-    "ko": "그날 끈 알림을 가끔 다시 켜고 싶어진다.",
-    "en": "I still want to turn those alerts back on sometimes.",
-    "ja": "あの日切った通知を時々戻したくなる。",
-    "zh-CN": "有时还想重新打开那晚关掉的通知。",
-    "zh-TW": "有時還想重新打開那晚關掉的通知。"
+    "ko": "그날은 알림을 끄고 쉬었다. 가끔 다시 켜고 싶어진다.",
+    "en": "I turned off the alerts that day and rested. Sometimes I still want them back on.",
+    "ja": "あの日は通知を切って休んだ。ときどき、また入れたくなる。",
+    "zh-CN": "那天我关掉通知，休息了。有时还想再打开。",
+    "zh-TW": "那天我關掉通知，休息了。有時還想再打開。"
   },
   "repay1": {
     "ko": "밤새 적은 복기 노트는 서랍 안에 있다.",

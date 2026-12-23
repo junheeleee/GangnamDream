@@ -2,60 +2,60 @@
   {
     "id": "arc_spec_career",
     "title": "What Kind of Professional Will You Be?",
-    "description": "After a full year in the workforce, the office's invisible paths began to show. Reports built through overtime reached executive meetings when their numbers held up. People whose names came up over dinner were invited to the next project first.\n\nOn {name}'s desk, a performance report lay beside a dinner invitation from his team lead. Both offered a way upward: make the result impossible to dispute, or win over the people who would speak for it.\n\nHe could not spend every evening on both. Beneath the fluorescent lights, he had to choose which skill would carry his name first.",
+    "description": "After a year at the company he began to see how it worked. Reports with good numbers went up to the executive meeting, and people whose names came up at team dinners were the first to be called for the next project.\n\nA performance sheet lay on {name}'s desk. The team lead had asked him to dinner. He could keep polishing the report, or he could go to dinner.\n\nThere was no time for both. {name} had to decide which came first.",
     "choices": [
       {
         "text": "Prove it with results — because numbers don't lie  [Elite Track]",
-        "result_text": "{name} politely declined the dinner and reopened the report. In the empty office, he standardized the tables and kept the figures that contradicted his own argument.\n\nAs dawn approached, the screen grew simpler. He wanted a document whose conclusion would survive no matter who presented it.\n\nAfter he sent the email, the office fell quiet again. This road demanded long hours of proving himself alone. In return, the numbers could eventually speak in his place."
+        "result_text": "{name} told the team lead he would join him next time and opened the report again. In the empty office he put every table on the same basis. He did not delete the numbers that went against his own argument.\n\nIt was early morning by the time he finished. It was the kind of report that would lead to the same conclusion no matter who presented it.\n\nOnce he had sent the email, he was hungry. Working like this, it might take a long time before anyone noticed. But he was sure no one would tell him the numbers were wrong."
       },
       {
         "text": "Rise through people — because in this world, it always comes back to people  [Social Climber]",
-        "result_text": "{name} saved the report and went to dinner. He remembered his team lead's preferred menu and asked the quietest colleague a question first. The following week, someone from another department called him directly.\n\nThe work had not disappeared. What changed was who saw it and who brought up his name when opportunities were assigned.\n\nAs his contact list grew, calls came sooner. Reading people required labor every bit as precise as reading numbers."
+        "result_text": "{name} saved the report and went to dinner. He had remembered what the team lead liked to eat, and he was the first to talk to the quiet coworker. The next week someone from another department called him directly.\n\nHe had not been careless with his work. But even when the work was equally good, it mattered whether someone spoke up for you.\n\nThe more contacts he had, the faster people replied. In return, he had no strength left to talk when he got home. Meeting people was work too."
       }
     ]
   },
   {
     "id": "arc_spec_invest",
     "title": "How Will You Make Money Work for You?",
-    "description": "Profits and losses had begun to alternate through {name}'s trading history. Even with the same asset, his reasons for getting in and getting out differed line by line. Three times, beside a day that had simply risen by luck, he had written \"good call.\"\n\nOne page of his notebook held expected value, volatility, and correlation. The other recorded moments that had felt wrong before he could explain them in numbers.\n\nBoth pages held days that made money and days that lost it. Before the next order, he had to decide which page would become his rule.",
+    "description": "He had made money and lost money. Looking through his trades, he saw that he had bought and sold the same stock for different reasons every time. Three times, next to a day he had simply been lucky, he had written \"Good call.\"\n\nOn the left side of the notebook was a table of expected value, volatility, and correlation. On the right he had written down the days when something had felt wrong before he even saw a number.\n\nFollowing the left had sometimes made money and sometimes lost it. So had following the right. Before he placed the next order, he had to decide which to follow.",
     "choices": [
       {
         "text": "Set entry conditions and a stop-loss in numbers first  [Quant]",
-        "result_text": "{name} built a sheet that required an entry condition and stop-loss rule before every position. Even an asset he loved stayed locked unless its figures cleared the threshold.\n\nHis forecasts were still wrong some days. On those days, the blank cells showed him the reason first. He no longer had to invent a new excuse after the loss.\n\nWhen he saved the final formula, the cells aligned into clean rows. Now, when an asset tempted him, his finger opened the sheet before it found the buy button."
+        "result_text": "{name} made a spreadsheet where he had to write down, for every stock, when to buy and when to cut his losses. Even if he liked a stock, he would not buy it unless it met the rules.\n\nThere were still days when he was wrong. On those days he went back to the spreadsheet and saw right away which rule had failed. He did not have to make up an excuse.\n\nNow, when a stock he wanted came to mind, he opened the spreadsheet before the buy button."
       },
       {
         "text": "Go big only when conviction holds  [Speculator]",
-        "result_text": "{name} wrote down three conditions that would justify conviction. Other people's fear alone was not enough. He would size up only when the information read differently to him and he could see the line he could afford to lose.\n\nWhen the next opportunity came, he doubled the order, then stopped his hand at the confirmation screen. Only after rereading the three lines did he press confirm.\n\nUnder the three lines, he added a fourth. If I'm wrong, every loss is mine. He did not erase it."
+        "result_text": "{name} wrote three lines on when to bet big. It was not enough that other people were scared. He would put in more than usual only when he had his own reason for seeing it differently, and only when he could survive being wrong.\n\nWhen the next chance came, he doubled the order. His hand stopped at the confirmation window. He read the three lines again, and only then pressed confirm.\n\nUnder the three lines he wrote one more. \"If I'm wrong, the whole loss is mine.\""
       }
     ]
   },
   {
     "id": "arc_spec_found",
     "title": "What Will You Build?",
-    "description": "Two different pages faced each other in {name}'s startup notebook. One was crowded with problems people encountered repeatedly and features that might solve them.\n\nThe other linked names with arrows, matching people who could supply what the others lacked.\n\nStarting with a product meant finishing something no one else had built. Starting with people meant persuading them to believe in a possibility that had no shape yet. Both were businesses, but their first days required different work.\n\nBefore writing a company name on the blank cover, {name} had to decide whether he wanted to build a thing or a relationship.",
+    "description": "{name} opened his startup notebook. On the left page he had written the things people often found inconvenient and the features that could fix them. On the right were the names of people who ought to meet, joined by arrows.\n\nIf he chose the left, he had to finish building something no one had made yet. If he chose the right, he had to get strangers into the same room. The work would be different from the very first day.\n\nBefore he gave the company a name, he had to decide what it would do.",
     "choices": [
       {
         "text": "Build something nobody else has — product comes first  [Tech Founder]",
-        "result_text": "{name} covered the list of names and drafted his first product brief. Before listing features, he rewrote one sentence describing who faced what problem and when. Anything included merely because he could build it was deleted.\n\nBy dawn, one small problem remained on the screen instead of a grand introduction. If the problem was real, technology could become a tool.\n\nHe decided to shrink the idea until he could put it before a first user."
+        "result_text": "{name} covered the page of names and wrote the plan for his first product. Before adding any feature, he wrote one sentence on who had what problem, and when. He crossed out the features he had put in only because he knew how to build them.\n\nBy early morning there was only one problem left in the plan. If someone out there really struggled with it, he thought they would use this.\n\n{name} decided to build just enough that he could ask one person to try it."
       },
       {
         "text": "Build a place where people gather — the network is the asset  [Social Entrepreneur]",
-        "result_text": "{name} covered the feature list and rearranged the names. Beside each arrow, he wrote what two strangers might offer one another if they met. Six people would be enough for the first gathering.\n\nHis business card carried no grand title, only one line giving people a reason to call. A structure in which one person brought the next would become the product's earliest form.\n\nAs he sent the invitations, read receipts appeared one by one."
+        "result_text": "{name} covered the page of features and looked at the names again. Next to each arrow he wrote what two people who had never met could do for each other. Six people would be enough for the first gathering.\n\nOn his business card, instead of a title, he put one line saying what people could contact him about. His idea was that everyone who came would bring one more person next time.\n\nHe sent out the invitations. One by one they were marked as read."
       }
     ]
   },
   {
     "id": "arc_spec_elite_result",
     "title": "The Day the Numbers Speak",
-    "description": "Quarterly report presentation day.\n\n{name}'s materials were different. In a room full of other teams' 'vibes' and 'directions,'\n{name} spoke only in numbers. Conversion rates, cost efficiency, six-month trends.\n\nAfterwards, the team lead called him aside.\n\"How did you put this together? Your data sources are different.\"\n\nNot a criticism. Recognition.\nA lonely road. But the numbers didn't lie.",
+    "description": "It was the day of the quarterly presentation.\n\nThe other teams said things like \"the mood is good\" and \"we're heading the right way.\"\n{name} gave only numbers. Conversion rate, cost efficiency, the six-month trend.\n\nAfter the presentation the team lead called him over.\n\"How did you put that together? Your numbers seemed to come from somewhere else.\"\n\nHe was not scolding. He was asking because he was curious.\nIt brought back all the nights spent alone in the office, checking those numbers.",
     "choices": [
       {
         "text": "Accept the recognition — this is my method",
-        "result_text": "The team lead cited {name}'s materials in the next quarter's presentation.\nIt was a quiet way to rise.\nNot flashy — but hard to argue with."
+        "result_text": "The team lead drew on {name}'s material for the next quarterly presentation.\n{name}'s name did not come up in the meeting.\nBut no one asked whether the numbers were right."
       },
       {
         "text": "But also know that you walked it alone — this loneliness was my choice too",
-        "result_text": "At the team dinner, {name} sat a little apart.\nRecognized for results, but a bit more distance from the people around him.\nThe good and the bad — both part of the method he'd chosen.\n{name} kept walking this path, knowing that."
+        "result_text": "At the team dinner the seat next to {name} was empty.\nEveryone said {name}'s material was good, but few of them talked to him.\nIt was no wonder. Every time they had asked him to dinner, {name} had been polishing a report."
       }
     ]
   },
@@ -77,60 +77,60 @@
   {
     "id": "arc_spec_quant_result",
     "title": "The Day the Model Was Right",
-    "description": "The market crashed.\n\nEveryone panic-selling. Social media flooded with 'it's over.'\n\n{name} opened the spreadsheet.\nThe numbers said — oversold territory. Expected value positive. Entry timing.\n\nHis hands were shaking. Emotion made him doubt the model.\nBut {name} knew: this was where the real test of the quant approach began.",
+    "description": "The market crashed.\n\nEveryone was scared and selling. Social media was flooded with posts saying it was over.\n\n{name} opened his spreadsheet.\nIt said the price had fallen too far and he should buy now.\n\nThe hand holding the mouse was shaking. {name} had built the spreadsheet himself, and he still could not believe it.\nHe went through it again from the top, looking for a mistake.",
     "choices": [
       {
         "text": "Follow the model — trust the numbers, not the feeling",
-        "result_text": "He took the position. Three weeks later the market bounced back.\nHe'd bought when everyone else was selling.\nThe model was right. But he also understood how hard it was to actually pull the trigger knowing that."
+        "result_text": "{name} bought what the spreadsheet said. Three weeks later the market bounced back.\nHe had bought while everyone else was selling.\nThe math was right. But for those three weeks he had not slept properly once."
       },
       {
         "text": "The model might be wrong this time — hold off for now",
-        "result_text": "The market bounced back. {name}'s model had been right.\nBut without trust in it, he'd missed the call.\nNext time — the person who built the model would trust the model."
+        "result_text": "The market bounced back. The spreadsheet had been right.\n{name} had not bought. He had not trusted something he made himself.\nAt the top of the sheet he wrote, \"Next time, do what it says.\""
       }
     ]
   },
   {
     "id": "arc_spec_speculator_result",
     "title": "What Conviction Is Worth",
-    "description": "{name} had been watching for a long time.\nA sector he'd spotted himself. A stock no one else was paying attention to.\nHe'd read in his gut that institutions were accumulating.\n\nAnd today, he went in big.\nDouble the usual position size.\n\nTwo hours later, major news hit that stock.\nThe price climbed 30%.\n\nIf he'd been wrong, it would have been over. He was right.\nThe speculator's finest moment.",
+    "description": "{name} had waited a long time.\nHe had picked one stock in a sector no one cared about.\nHe had a feeling that some big investor was slowly buying it up.\n\nToday he put in a big order.\nIt was twice his usual amount.\n\nTwo hours later there was good news about the company.\nThe price went up 30 percent.\n\nIf he had been wrong, months of money would have been gone.\n{name} stood up, then sat down again. He could hear his heart beating in his ears.",
     "choices": [
       {
         "text": "Take the profit — my gut called it right",
-        "result_text": "{name} sold. The gain landed in the account.\nThis instinct isn't always right. But today it was.\nThe real question — how he'd handle this instinct when it's wrong —\n{name} didn't yet know."
+        "result_text": "He sold. The money showed up in his account.\nHe had been right this time. He did not know if he would be right next time.\nHe knew that, and he was already looking for the next stock."
       },
       {
         "text": "Stay in — the ceiling isn't here yet",
-        "result_text": "It went up more. Then pulled back.\nHe cut at -15% from the top.\nStill a profit. But he could have made more.\nThe speculator is fated to walk forever between greed and restraint."
+        "result_text": "It went up a little more. Then it fell.\nHe sold at 15 percent below the top.\nHe had still made money. But before he counted that, {name} counted how much more he would have made if he had sold yesterday."
       }
     ]
   },
   {
     "id": "arc_spec_tech_result",
     "title": "First User",
-    "description": "Months of building.\nSomething that might never get used.\n\nThen today, a notification.\nThe first real user.\n\nA stranger had sought out what {name} had made and was using it.\n\"This helped me.\" One line.\n\nThis one line was the first confirmation of what {name} had been enduring these months to reach.",
+    "description": "He had been building it for months.\nIt was something no one might ever use.\n\nToday there was one alert.\nFor the first time, a stranger had signed up.\n\nThat person had found what {name} made and was using it.\nThey had left one line. \"This made things easier for me.\"\n\n{name} read the line out loud.\nThen he took a screenshot.",
     "choices": [
       {
         "text": "Reach out directly — I want to know more",
-        "result_text": "A reply came back. Pain points, wants, reasons for using it.\nDirections {name} hadn't thought of.\nThe product's direction isn't decided by the person who builds it — it's the person who uses it.\nOne person's feedback taught him that."
+        "result_text": "A reply came. It listed what was inconvenient, what features they wished it had, and even why they had started using it.\nThey were using it in a way {name} had never thought of.\nThe feature he had worked hardest on, they had never once tapped."
       },
       {
         "text": "Put your head down and build the next version",
-        "result_text": "Grateful. But now there was work to do.\n{name} opened his notebook and started writing down the next version's list.\nIf one person uses it, ten can.\nIf ten use it, a hundred can."
+        "result_text": "He was grateful. He also had work to do.\n{name} opened his notebook and wrote down what to fix next.\nAt the very top he copied out what that person had said."
       }
     ]
   },
   {
     "id": "arc_spec_social_result",
     "title": "Compound Interest on Connection",
-    "description": "Something strange happened.\n\nPerson A, met six months ago, introduced {name} to person B.\nB told C, and C told D.\n\nD reached out.\n\"Do you know Minjun? I'd like to talk about possibly working together.\"\n\n{name} had never met D. But D already knew {name}.\nThis was the moment the network had started moving on its own.",
+    "description": "Something strange happened.\n\nSomeone he had met six months ago told a friend about {name}.\nThat friend then passed {name}'s name on to someone else.\n\nAnd so, three people along, a call came from a number he did not know.\n\"I was given your name. I'd like to talk about whether we could work together.\"\n\nHe had never heard the caller's name, but the caller knew all about what {name} did.\n{name} tried to trace back who had told whom.",
     "choices": [
       {
         "text": "Set up the meeting with D — this is how network compounding works",
-        "result_text": "He had coffee with D. Around D were E and F.\n{name} handed out five business cards.\nAt first, meeting people had been an investment.\nNow that investment was growing on its own."
+        "result_text": "They met for coffee. The other person said there were two more people to introduce to him.\n{name} gave out five business cards that day.\nAt first he had agonized for days over meeting one person. Now people were contacting him first."
       },
       {
         "text": "Pause and ask — is all of this genuine",
-        "result_text": "He thought about it. How many in this network were actually sincere.\nProbably not half.\nBut if half are genuine, that's enough.\n{name} sent D a reply."
+        "result_text": "{name} scrolled through his contacts. How many of these people really wanted him to do well?\nProbably fewer than half.\nThen he wondered how many people he had felt that way about himself, and he sent a reply."
       }
     ]
   }
