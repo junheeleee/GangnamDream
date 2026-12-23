@@ -6,7 +6,7 @@
 
 ## 파일
 
-`plain-korean/locale_lines.json`. 5개 국어, `{파일: {키: {언어: 새 문장}}}`. 모두 816줄이다. `life_review`의 `loss0`, `repay0`은 main에 들어간 문장을 따르려고 뺐다. `chapter_story`의 키는 `28/b`처럼 달과 칸을 빗금으로 이었다.
+`plain-korean/locale_lines.json`. 5개 국어, `{파일: {키: {언어: 새 문장}}}`. 처음 816줄에 뒤에 읽은 파일의 26줄을 더해 모두 842줄이다(더한 줄은 `CLAUDE-PLAIN-KOREAN-RECALLS-2026-12-23.md`). `life_review`의 `loss0`, `repay0`은 main에 들어간 문장을 따르려고 뺐다. `chapter_story`의 키는 `28/b`처럼 달과 칸을 빗금으로 이었다.
 
 - `locale/career_years.json` 225줄
 - `locale/career_timing.json` 102줄
@@ -58,4 +58,4 @@
 
 ## 아직 안 읽은 것
 
-`late_choices`, `return_visit`, `seoul_*`, `sunday`, `fourth_year`, `fifth_promises`, 사건 파일 안의 회상 182칸.
+사건 파일 밖의 글은 다 읽었다. 남은 것은 `CLAUDE-PLAIN-KOREAN-RECALLS-2026-12-23.md`에 적었다.

@@ -6,6 +6,7 @@
 
 ## 2026-12-23
 
+- 12-23 Claude: 장면 끝에 붙는 ‘지난 선택’ 128칸을 앞에서 한 일이 보이게 5개 국어로 다시 씀(`plain-korean/event_recalls.json`, 넣는 법은 `CLAUDE-PLAIN-KOREAN-RECALLS-2026-12-23.md`). 사건 파일 밖의 짧은 글을 다 읽고 26줄을 `locale_lines.json`에 더함(중국어 상철·재혁 이름 통일, 맞춤법 1곳). 다음은 일정표에 있는데 아직 안 읽은 사건 95개.
 - 12-23 Claude: 직업 이야기(3~5년 차, 직업 15개), 수첩의 목표 이야기, 엔딩 회상에서 뜻을 알기 힘든 816줄을 5개 국어로 다시 씀. 파일은 `docs/queue_backlog/plain-korean/locale_lines.json`, 넣는 법은 `CLAUDE-PLAIN-KOREAN-LOCALE-2026-12-23.md`. 게임에는 아직 안 넣음. 시험 사본 정적 검사에서 새 실패 0.
 - 값을 안 본 날 15판·복원 75건. 회상 9건·5언어·3크기.
 

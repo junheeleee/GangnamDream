@@ -5699,6 +5699,13 @@
    "ja": "競馬で八万ウォン負けた。階段を下りながら残高をまた確かめた。見るほど胸が痛んで、画面を消した。",
    "zh-CN": "他赌马输了8万韩元。下楼梯时又看了一眼余额，越看越心疼，干脆关了屏幕。",
    "zh-TW": "他賭馬輸了8萬韓元。下樓梯時又看了一眼餘額，越看越心疼，乾脆關了螢幕。"
+  },
+  "lesson": {
+   "ko": "“처음엔 작게 해. 잃어도 배울 수 있는 돈으로.” 상철의 말이 떠올랐다.",
+   "en": "“Start small. With money you can afford to lose and learn from.” He remembered Sangchul saying it.",
+   "ja": "「最初は小さく。失っても勉強代にできる額で」サンチョルの声を思い出した。",
+   "zh-CN": "“刚开始要小。用亏了也能当学费的钱。”他想起相哲的声音。",
+   "zh-TW": "「剛開始要小。用虧了也能當學費的錢。」他想起相哲的聲音。"
   }
  },
  "chapter_story": {
@@ -5729,6 +5736,199 @@
    "ja": "新しい紙に日付を書いて、今度は自分のことから書き始めた。『僕はあのとき。』\n\nその次に何と書けばいいかわからなくて、明け方まで座っていた。",
    "zh-CN": "我在新的纸上写下日期，这次先写自己。‘我那时候。’\n\n后面该写什么，我不知道，一直坐到了天亮。",
    "zh-TW": "我在新的紙上寫下日期，這次先寫自己。『我那時候。』\n\n後面該寫什麼，我不知道，一直坐到了天亮。"
+  }
+ },
+ "return_visit": {
+  "jiyeonStart": {
+   "ko": "지연한테서 10초짜리 음성 메시지가 왔다. 딸랑. 덜컹. 아주 작게 “아이고.”\n\n지난번 통화가 끊긴 뒤 어디로 갔는지 맞혀 보라는 거였다.",
+   "en": "Jiyeon sent ten seconds of sound. A bell, a clatter, a very quiet “Oh dear.”\n\nCould he guess where she’d gone after their last call cut out?",
+   "ja": "ジヨンから十秒の録音が届いた。チリン。ガタン。小さく「あらまあ」。\n\nこの前、電話が切れたあとにどこへ行ったか当ててほしいらしい。",
+   "zh-CN": "智妍发来一段十秒的录音。叮当。哐啷。还有很轻的一声“哎呀”。\n\n她让他猜猜上回电话断了以后她去了哪儿。",
+   "zh-TW": "智妍傳來一段十秒的錄音。叮噹。哐啷。還有很輕的一聲「哎呀」。\n\n她讓他猜猜上回電話斷了以後她去了哪兒。"
+  }
+ },
+ "year_two_choices": {
+  "cafe_memory": {
+   "ko": "지연과 갔던 카페의 창가 자리가 떠올랐다. 그날 지연은 내 커피에 넣으려던 각설탕을 자기 잔에 넣었다.",
+   "en": "He thought of the window seat at the café with Jiyeon. That day she had put the sugar cube meant for his coffee into her own cup.",
+   "ja": "ジヨンと行ったカフェの窓際の席が浮かんだ。あの日、ジヨンは彼のコーヒーに入れようとしていた角砂糖を、自分のカップに入れた。",
+   "zh-CN": "他想起和智妍去过的那家咖啡馆的靠窗位子。那天，智妍把本来要给他加的方糖放进了自己的杯子。",
+   "zh-TW": "他想起和智妍去過的那家咖啡館的靠窗位子。那天，智妍把本來要幫他加的方糖放進了自己的杯子。"
+  },
+  "cart_memory": {
+   "ko": "편의점 뒷문에서 직원과 손수레를 같이 밀던 날이 떠올랐다. 그날은 손잡이가 무척 차가웠다.",
+   "en": "He thought of the day he and the clerk had pushed the cart together at the store’s back door. The handle had been freezing that day.",
+   "ja": "コンビニの裏口で、店員と一緒に手押し車を押した日のことが浮かんだ。あの日は、取っ手がひどく冷たかった。",
+   "zh-CN": "他想起在便利店后门和店员一起推手推车的那天。那天，把手冰得很。",
+   "zh-TW": "他想起在便利商店後門和店員一起推手推車的那天。那天，把手冰得很。"
+  },
+  "line_again": {
+   "ko": "지난주에 줄을 섰던 창구로 다시 갔다. 기다리면서 출주표를 펼쳤다.",
+   "en": "He went back to the window where he had lined up last week and opened the race card while he waited.",
+   "ja": "先週並んだ窓口へまた行った。待ちながら出走表を開いた。",
+   "zh-CN": "他又去了上周排过队的窗口，边等边翻开出马表。",
+   "zh-TW": "他又去了上週排過隊的窗口，邊等邊翻開出馬表。"
+  },
+  "home_again": {
+   "ko": "전광판에서 시간만 확인하고 역으로 걸었다. 이제는 매표소 앞을 지나지 않고 가는 길을 알았다.",
+   "en": "He checked the time on the board and walked to the station. He knew the way that bypassed the ticket windows.",
+   "ja": "電光掲示板で時刻だけ確かめ、駅へ歩いた。窓口の前を通らずに帰れる道を知っていた。",
+   "zh-CN": "他只看了一眼电子屏上的时间就往车站走，已经知道哪条路不用经过售票窗口。",
+   "zh-TW": "他只看了一眼電子看板上的時間就往車站走，已經知道哪條路不用經過售票窗口。"
+  }
+ },
+ "later_outings": {
+  "fees_0": {
+   "ko": "소개인은 ‘수취인’ 칸을 손가락으로 두 번 두드리기만 했다. 누가 받는 돈인지는 말해 주지 않았다.",
+   "en": "The introducer had only tapped the “recipient” box twice with his finger. He never said who would get the money.",
+   "ja": "紹介人は「受取人」の欄を指で二度たたいただけだった。誰が受け取るお金なのかは言わなかった。",
+   "zh-CN": "介绍人只是用手指在“收款人”那一栏敲了两下。这笔钱给谁，他没说。",
+   "zh-TW": "介紹人只是用手指在「收款人」那一欄敲了兩下。這筆錢給誰，他沒說。"
+  },
+  "pitch_1": {
+   "ko": "원금의 세 배. 어떻게 세 배가 되는지는 아직 못 들었다.",
+   "en": "Three times the principal. He still hadn’t heard how it would triple.",
+   "ja": "元手の三倍。どうやって三倍になるのかは、まだ聞いていない。",
+   "zh-CN": "本金的三倍。怎么变成三倍，还没听他说。",
+   "zh-TW": "本金的三倍。怎麼變成三倍，還沒聽他說。"
+  },
+  "pitch_2": {
+   "ko": "재혁은 펜을 받지 않았다. “내가 계산한 건 아니야.” 누가 계산했는지도 말하지 않았다.",
+   "en": "He didn’t take the pen. “I didn’t run the numbers myself.” He didn’t say who had, either.",
+   "ja": "彼はペンを取らなかった。「俺が計算したわけじゃない」。誰が計算したのかも言わなかった。",
+   "zh-CN": "他没接笔。“不是我算的。”是谁算的，他也没说。",
+   "zh-TW": "他沒接筆。「不是我算的。」是誰算的，他也沒說。"
+  },
+  "ask_fees": {
+   "ko": "상철에게 수취인 내역을 청한다",
+   "en": "Ask Sangchul who collects each fee",
+   "ja": "サンチョルに受取人の内訳を頼む",
+   "zh-CN": "请相哲写明收款人",
+   "zh-TW": "請相哲寫明收款人"
+  },
+  "fees_1": {
+   "ko": "보낸 지 잠깐 지나 상철이 짧은 답을 보냈다.",
+   "en": "A moment later, Sangchul sent a short reply.",
+   "ja": "少したってサンチョルから短い返事が来た。",
+   "zh-CN": "过了一会儿，相哲回了一句。",
+   "zh-TW": "過了一會兒，相哲回了一句。"
+  },
+  "read_fees": {
+   "ko": "상철의 답장 열기",
+   "en": "Read Sangchul’s reply",
+   "ja": "サンチョルの返信を読む",
+   "zh-CN": "读相哲的回复",
+   "zh-TW": "讀相哲的回覆"
+  },
+  "pitch_0": {
+   "ko": "재혁이 잔을 들었다. 원금의 세 배라고 했다.",
+   "en": "Jaehyuk picked up his glass. Three times the principal, he’d said.",
+   "ja": "ジェヒョクがグラスを持った。元手の三倍、と言った。",
+   "zh-CN": "宰赫端起杯子。他说的是本金的三倍。",
+   "zh-TW": "宰赫端起杯子。他說的是本金的三倍。"
+  },
+  "pitch_home": {
+   "ko": "집에서 수첩을 다시 폈다. 세 배라는 숫자 아래, 재혁에게 내밀었던 한 줄이 비어 있었다.",
+   "en": "At home I opened my notebook. Beneath the three, the line I’d offered Jaehyuk was still blank.",
+   "ja": "家で手帳を開いた。三倍という数字の下に、ジェヒョクに向けた一行が空いていた。",
+   "zh-CN": "回家打开本子，三倍那个数字下面，留给宰赫写的那一行还是空的。",
+   "zh-TW": "回家打開本子，三倍那個數字下面，留給宰赫寫的那一行還是空的。"
+  }
+ },
+ "minjun_thoughts": {
+  "arc_paycheck_reality/before": {
+   "ko": "월급 들어오면 딱 한 번은 가격 안 보고 사 보려고 했는데. 또 가격표부터 봤네.",
+   "en": "I promised myself one thing on payday. Buy something without checking the price. And I looked at the price first again.",
+   "ja": "給料が出たら一度くらい値段を見ずに買おうと思ってたのに。また値札から見てる。",
+   "zh-CN": "说好发了工资，至少有一次买东西不看价钱。结果又先看了价签。",
+   "zh-TW": "說好領了薪水，至少有一次買東西不看價錢。結果又先看了標價。"
+  }
+ },
+ "year_four_choices": {
+  "counter": {
+   "ko": "내 이름으로만 신청한다 · 원금 {principal} / 손실은 {cap}까지만",
+   "en": "Apply in my name only · principal {principal} / losses up to {cap}",
+   "ja": "自分の名前だけで申し込む · 元金{principal}／損失は{cap}まで",
+   "zh-CN": "只用我的名字申请 · 本金{principal}／亏损最多{cap}",
+   "zh-TW": "只用我的名字申請 · 本金{principal}／虧損最多{cap}"
+  },
+  "counter_gap": {
+   "ko": "내 이름으로만 신청한다 · 원금 {principal}까지 / 손실은 {cap}까지만",
+   "en": "Apply in my name only · principal up to {principal} / losses up to {cap}",
+   "ja": "自分の名前だけで申し込む · 元金{principal}まで／損失は{cap}まで",
+   "zh-CN": "只用我的名字申请 · 本金最多{principal}／亏损最多{cap}",
+   "zh-TW": "只用我的名字申請 · 本金最多{principal}／虧損最多{cap}"
+  },
+  "direct": {
+   "ko": "내 이름으로 {solo} · 중개소에 담보부터 물어본다",
+   "en": "My name only, {solo} · ask the listing office about the collateral",
+   "ja": "自分の名前で{solo} · 仲介店に担保のことを聞く",
+   "zh-CN": "用我的名字{solo} · 先向中介问清抵押物",
+   "zh-TW": "用我的名字{solo} · 先向仲介問清抵押物"
+  },
+  "direct_result": {
+   "ko": "민준은 전에 ‘아직 볼 수 있을까요?’라고 문자를 보냈던 중개소에 전화해 담보를 어떻게 확인하는지 물었다. “지분 목록은 따로 받으세요. 보증금이랑 한 줄에 써 놓으면 뭐가 뭔지 몰라요.”\n\n그 말을 듣고 {solo}짜리 서류에 조건을 하나 적었다. ‘지분 목록을 받은 뒤에 서명함.’ 책임자가 빈 종이 한 장을 끼워 돌려줬다.",
+   "en": "He called the listing office he’d once texted, “Is it still available?” and asked how to check the collateral. “Get the list of shares separately. Put it on one line with the deposit and you can’t tell what’s what.”\n\nHe wrote one condition on the {solo} papers. “Will sign after receiving the list of shares.” The officer clipped in a blank sheet and handed them back.",
+   "ja": "以前「まだ見られますか」とメッセージを送った仲介店に電話し、担保をどう確かめるのか聞いた。「持分の一覧は別にもらってください。保証金と同じ行に書いてあると、何が何だか分かりませんから」\n\nそれを聞いて、{solo}の書類に条件を一つ書いた。「持分の一覧を受け取ってから署名する」。担当者は白い紙を一枚挟んで返した。",
+   "zh-CN": "他给以前发过“还能看房吗？”的那家中介打了电话，问抵押物该怎么核对。“股份清单要单独拿。跟押金写在一行，根本分不清哪个是哪个。”\n\n听了这话，他在{solo}的文件上加了一个条件：“收到股份清单后再签字。”负责人夹进一张白纸，还给了他。",
+   "zh-TW": "他打電話給以前傳過「還能看房嗎？」的那家仲介，問抵押物該怎麼核對。「股份清單要單獨拿。跟押金寫在同一行，根本分不清哪個是哪個。」\n\n聽了這話，他在{solo}的文件上加了一個條件：「收到股份清單後再簽名。」負責人夾進一張白紙，還給了他。"
+  },
+  "network": {
+   "ko": "내 이름으로 {solo} · 누구 소개인지 밝히고 중개 수수료를 뺀다",
+   "en": "My name only, {solo} · say who referred me and drop the brokerage fee",
+   "ja": "自分の名前で{solo} · 誰の紹介か明かして仲介料を外す",
+   "zh-CN": "用我的名字{solo} · 说明是谁介绍的，免掉中介费",
+   "zh-TW": "用我的名字{solo} · 說明是誰介紹的，免掉仲介費"
+  },
+  "network_result": {
+   "ko": "민준은 전에 두 번 거래했던 곳에 전화를 걸었다. 누구 소개냐고 묻자 이번에는 임상철이라고 분명히 말했다.\n\n{solo}짜리 견적서가 왔다. 중개 수수료에는 줄이 그어져 있었고, 소개인 칸에는 임상철의 이름이 적혀 있었다.",
+   "en": "He called the place he had dealt with twice before. When they asked who had referred him, this time he said it clearly. Im Sangchul.\n\nA quote for {solo} arrived. The brokerage fee had been crossed out, and the referral box said Im Sangchul.",
+   "ja": "以前二度取引した所に電話をかけた。誰の紹介かと聞かれ、今度ははっきりイム・サンチョルだと答えた。\n\n{solo}の見積書が届いた。仲介料には線が引かれ、紹介者の欄にはイム・サンチョルの名前が書かれていた。",
+   "zh-CN": "他给以前做过两次交易的地方打了电话。对方问是谁介绍的，这次他清楚地说是林相哲。\n\n{solo}的报价单来了。中介费被划掉了，介绍人一栏写着林相哲的名字。",
+   "zh-TW": "他打電話給以前做過兩次交易的地方。對方問是誰介紹的，這次他清楚地說是林相哲。\n\n{solo}的報價單來了。仲介費被劃掉了，介紹人一欄寫著林相哲的名字。"
+  }
+ },
+ "first_shifts": {
+  "retry_end": {
+   "ko": "한 번 잘못 실은 상자는 송장이 기억에 남았다. 다음엔 그 글자부터 보자.",
+   "en": "I knew the label on the box that came back. Next time I’ll look there first.",
+   "ja": "戻ってきた箱の伝票は覚えた。次はそこから見よう。",
+   "zh-CN": "退回的那箱让我记住了面单。下次先看那里。",
+   "zh-TW": "退回的那箱讓我記住了標籤。下次先看那裡。"
+  }
+ },
+ "year_one_readings": {
+  "2": {
+   "ko": "비가 그친 뒤의 정류장 의자는 아직 젖어 있었다. {name}은 앉지 않고 서 있었다. 전광판의 ‘곧 도착’이 세 번째로 ‘7분’으로 바뀌었다.\n\n옆에 선 사람이 붕어빵 봉투를 가슴께에 안고 있었다. 젖은 아스팔트 냄새에 단팥 냄새가 섞여 났다. {name}은 주머니 속 동전을 손끝으로 세다가 손을 뺐다.\n\n버스가 왔다. 봉투를 안은 사람이 먼저 탔다.",
+   "en": "The bench at the stop was still wet after the rain. {name} stood instead. For the third time, \"Arriving\" on the display turned back into \"7 min.\"\n\nThe person beside him held a paper bag of bungeoppang, fish-shaped red-bean pastries, against their chest. Sweet red bean drifted through the smell of wet asphalt. {name} counted the coins in his pocket with his fingertips, then took his hand out.\n\nThe bus came. The person with the bag got on first.",
+   "ja": "雨上がりの停留所のベンチは、まだ濡れていた。{name}は座らずに立っていた。電光掲示板の「まもなく到着」が、三度目に「7分」へ戻った。\n\n隣に立つ人が、プンオパン（あんこ入りの魚形の焼き菓子）の紙袋を胸に抱えていた。あんこの匂いが、濡れたアスファルトの匂いの間から漂ってきた。{name}はポケットの小銭を指先で数え、手を出した。\n\nバスが来た。紙袋を抱えた人が先に乗った。",
+   "zh-CN": "雨停后的公交站，长椅还是湿的。{name}没坐，站着等。电子屏上的“即将到站”第三次跳回了“7分钟”。\n\n旁边的人把一袋鲫鱼饼抱在胸前。红豆馅的甜味从湿柏油路的气味里飘过来。{name}用指尖数了数口袋里的硬币，又把手抽了出来。\n\n公交车来了。抱着纸袋的人先上了车。",
+   "zh-TW": "雨停後的公車站，長椅還是濕的。{name}沒坐，站著等。電子看板上的「即將到站」第三次跳回「7分鐘」。\n\n旁邊的人把一袋鯽魚餅抱在胸前。紅豆餡的甜味從濕柏油路的氣味裡飄過來。{name}用指尖數了數口袋裡的硬幣，又把手抽了出來。\n\n公車來了。抱著紙袋的人先上了車。"
+  },
+  "10": {
+   "ko": "정류장 의자 밑에 젖은 은행잎이 몰려 있었다. 버스가 설 때마다 바람에 들썩였다.\n\n{name}은 의자에 앉았다. 겨울에는 젖어 있어서 앉지 못했던 의자였다.\n\n전광판에 ‘3분’이 떴다. 그는 이어폰을 한쪽만 끼고 기다렸다.",
+   "en": "Wet ginkgo leaves had gathered under the bench at the stop. Every time a bus pulled in, the wind lifted them halfway and set them down again.\n\n{name} sat down. In winter, the bench had been too wet to sit on.\n\nThe display read \"3 min.\" He put one earbud in and waited.",
+   "ja": "停留所のベンチの下に、濡れたイチョウの葉が吹き寄せられていた。バスが止まるたびに、風がそれを半分持ち上げては下ろした。\n\n{name}はベンチに座った。冬には濡れていて座れなかったベンチだった。\n\n電光掲示板に「3分」と出た。彼は片耳だけイヤホンをして待った。",
+   "zh-CN": "公交站长椅下堆着湿透的银杏叶。每有公交车停下，风就把它们掀起一半，又放下。\n\n{name}在长椅上坐下。冬天时，这张长椅湿得没法坐。\n\n电子屏上跳出“3分钟”。他只戴上一边耳机，等着。",
+   "zh-TW": "公車站長椅下堆著濕透的銀杏葉。每有公車停下，風就把它們掀起一半，又放下。\n\n{name}在長椅上坐下。冬天時，這張長椅濕得沒法坐。\n\n電子看板跳出「3分鐘」。他只戴上一邊耳機，等著。"
+  }
+ },
+ "casino_visit": {
+  "solo": {
+   "ko": "그때 상철 씨한텐 안 간다고 했는데. 오늘은 혼자 다녀올까?",
+   "en": "I turned down Sangchul’s invitation. Maybe I’ll go on my own today.",
+   "ja": "あの時はサンチョルさんの誘いを断ったけど、今日は一人で行ってみようか。",
+   "zh-CN": "上次我拒绝了相哲的邀请。今天要不要自己去看看？",
+   "zh-TW": "上次我拒絕了相哲的邀請。今天要不要自己去看看？"
+  }
+ },
+ "trading_bank": {
+  "desk.network": {
+   "ko": "상철 씨가 소개한 자리에서 들었다. “호가야 다들 올리죠. 계약서도 그만큼 쓰느냐는 거지.”",
+   "en": "At Sangchul’s dinner someone said, “Anyone can raise the asking price. Who’s signing?”",
+   "ja": "サンチョルさんの紹介で聞いた。「売値は上げられる。契約が決まるかは別だよ」",
+   "zh-CN": "在相哲介绍的饭局上听到一句话。“谁都能抬高报价，真有那么多人签约吗？”",
+   "zh-TW": "在相哲介紹的飯局上聽到一句話。「誰都能抬高開價，真有那麼多人簽約嗎？」"
   }
  }
 }
