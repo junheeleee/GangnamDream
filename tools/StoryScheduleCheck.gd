@@ -64,6 +64,7 @@ func _ready() -> void:
 	_check_first_and_busan_calls()
 	_check_jiyeon_seoul()
 	_check_paper_cup()
+	_check_reunion_photo_inventory()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
@@ -1324,6 +1325,26 @@ func _check_barracks_reunion() -> void:
 	GameState.flags = before[3]
 	LocaleManager.set_language(before[4])
 
+
+
+func _check_reunion_photo_inventory() -> void:
+	# Last test in the isolated QA profile. Commit both versions of the scene.
+	const N := preload("res://systems/BarracksReunion.gd")
+	const PHOTO := "artifact_jaehyuk_photo"
+	for first_train in [false, true]:
+		for pick in [0, 1]:
+			GameState.turn = 116
+			GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL}}
+			GameState.event_log = []
+			GameState.cast = {}
+			GameState.inventory = [{"id": PHOTO, "quantity": 1}, {"id": "other", "quantity": 1}]
+			if first_train:
+				GameState.apply_cast_effect("jaehyuk", {"flags": ["first_train"]})
+			var event := N.resolve(DataRegistry.find_event(N.DARK), {}, false)
+			if N.recorded() != first_train or not GameState.has_item(PHOTO) \
+					or not GameState.apply_choice(event, event.choices[pick]) \
+					or GameState.has_item(PHOTO) != (pick == 0) or not GameState.has_item("other"):
+				errors.append("Reunion inventory mismatch %s/%d" % [first_train, pick])
 
 
 func _check_station_memory(lang: String) -> void:
