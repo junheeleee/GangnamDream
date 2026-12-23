@@ -5262,6 +5262,7 @@
         "tools/story_order_store.json",
         "tools/story_order_room.json",
         "tools/story_order_reunion.json",
+        "tools/story_order_fee.json",
         "tools/FullGameRuntimeTrace.gd",
         "tools/FullStoryPolicyRun.gd",
         "tools/RomanceChoiceReplay.gd",

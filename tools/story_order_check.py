@@ -25,6 +25,9 @@ HERE = Path(__file__).resolve().parent
 REFERENCE = HERE / "story_order_reference.json"
 WEEKS = 240
 FPS = 60
+FEE_STEPS = ["arc_y2_fee_" + step for step in ("invoice", "price", "dinner", "taxi", "call")]
+FEE_CASH = ((0, 0), (1200000, 2200000), (-147000, -147000, -98000),
+            (-35000, -25000), (-500000, 0))
 
 
 def require(ok, message):
@@ -87,7 +90,7 @@ def open_trace(folder, name):
 
 
 def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=None,
-            reunion_picks=None):
+            reunion_picks=None, fee=None):
     """No set/sort operation on story IDs. Empty weeks and repeat visits both matter."""
     name = profile["id"]
     report = load(folder / f"{name}.summary.json")
@@ -119,6 +122,10 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                 opened.append(week)
             elif kind == "week_close":
                 closed.append(week)
+                if fee and week == fee["start"]:
+                    receipts = [e for e in data["state_after"]["event_log"]
+                                if e.get("turn") == week and e.get("event_id") in FEE_STEPS]
+                    check_fee_receipts(name, fee, choices, receipts)
                 if week == 50 and reunion_picks is not None:
                     # The first four replies share one scene and one transaction.
                     log = data["state_after"]["event_log"]
@@ -381,6 +388,84 @@ def check_reunion_controls(reference, data):
         raise ValueError("accepted a mutated episode record")
 
 
+def check_fee_receipts(name, fee, choices, receipts):
+    week = fee["start"]
+    prior = [row for row in choices if row[0] < week]
+    require(fingerprint(prior) == fee["prior_choices"], f"{name}: changed decisions before W{week}")
+    invited = any(step == "arc_y1_jaehyuk_photo_reply" and index == 0
+                  for _, step, index in prior)
+    require(week == (58 if invited else 57), f"{name}: displaced the W57 invitation")
+    expected = [(step, int(k), amounts[int(k)]) for step, k, amounts in
+                zip(FEE_STEPS, fee["picks"], FEE_CASH)]
+    actual = [(e["event_id"], e["choice_index"], e.get("choice_cash", 0)) for e in receipts]
+    require(actual == expected, f"{name}: fee, guest, taxi or transfer mismatch W{week}")
+
+
+def fee_campaign(reference, data):
+    """A separate story addition, never a re-recording of a schedule migration.
+
+    An office invitation takes precedence, even when the player passes on it.
+    That leaves W57 empty in those recordings. Check the actual reply too.
+    """
+    from copy import deepcopy
+    routes = deepcopy(reference["routes"])
+    require(data["parent"] == fingerprint(routes) and set(data["routes"]) == set(routes)
+            and data["before_fee"] == "43e2d88cc57be8b427f8b138ad9b19011b960a29"
+            and data["commit"] == "9ee7ddf303c6c7ff905b45e55f01bff409c84bcc",
+            "wrong pre-invoice routes or episode recordings")
+    for name, patch in data["routes"].items():
+        route = routes[name]
+        weeks = route["weeks"]
+        start = patch["start"]
+        fields = {"weeks", "start", "prior_choices", "picks", "net", "decisions"}
+        require(fields <= patch.keys() <= fields | {"length", "ending", "observed"}
+                and type(start) is int and start in (57, 58) and len(patch["prior_choices"]) == 64,
+                f"{name}: invalid office appointment")
+        picks = patch["picks"]
+        require(isinstance(picks, str) and len(picks) == len(FEE_STEPS)
+                and all(k in "012" and int(k) < len(row) for k, row in zip(picks, FEE_CASH))
+                and sum(row[int(k)] for k, row in zip(picks, FEE_CASH)) == patch["net"],
+                f"{name}: invalid fee decisions")
+        limit = 175 if name in {"firm_water", "firm_job"} else WEEKS
+        require(patch.get("length", len(weeks)) == limit and len(weeks) <= limit,
+                f"{name}: unexpected final settlement")
+        weeks.extend([None] * (limit - len(weeks)))
+        for key, ids in patch["weeks"].items():
+            w = int(key)
+            require(start <= w <= limit and str(w) == key and isinstance(ids, list)
+                    and all(type(item) is str and item for item in ids) and weeks[w-1] != ids,
+                    f"{name}: invalid edit at W{key}")
+            weeks[w-1] = ids
+        require(None not in weeks and weeks[start-1] == FEE_STEPS
+                and [i for week in weeks for i in week if i in FEE_STEPS] == FEE_STEPS,
+                f"{name}: missing, split or duplicate invoice")
+        for followup in ("arc_jiyeon_01_crash", "arc_father_medication", "arc_jaehyuk_01b_real_face"):
+            require(sum(ids.count(followup) for ids in weeks[start:61]) == 1,
+                    f"{name}: lost or repeated {followup} after the invoice")
+        for field in ("decisions", "ending", "observed"):
+            if field in patch:
+                route[field] = patch[field]
+        require(len(route["decisions"]) == 64 and route["ending"]
+                and (limit == WEEKS or route["ending"] == "burnout"), f"{name}: wrong outcome")
+    full = {k: v for k, v in routes.items() if len(v["weeks"]) == WEEKS}
+    require(len(full) >= 13, "lost complete campaigns")
+    coverage(full)
+    return dict(reference, routes=routes, fee=data["routes"])
+
+
+def check_fee_controls(reference, data):
+    from copy import deepcopy
+    for edit in ({"weeks": {"56": []}}, {"weeks": {"57": FEE_STEPS * 2}}, {"length": 175},
+                 {"net": 0}, {"seed": 0}, {"start": 58}, {"picks": "00112"}):
+        bad = deepcopy(data)
+        bad["routes"]["firm_walk"].update(edit)
+        try:
+            fee_campaign(reference, bad)
+        except ValueError:
+            continue
+        raise ValueError("accepted a mutated fee record")
+
+
 def verify(root, reference, profiles):
     source = root / "profiles.json"
     require(load(source)["profiles"] == profiles, "inputs changed")
@@ -391,7 +476,8 @@ def verify(root, reference, profiles):
         length = len(reference["routes"][name]["weeks"])
         actual[name] = project(root / name, profile, source, commit, duration=length,
                                before_choices=reference["reunion"][name]["through_49_choices"],
-                               reunion_picks=reference["reunion"][name]["reunion_picks"])
+                               reunion_picks=reference["reunion"][name]["reunion_picks"],
+                               fee=reference["fee"][name])
     observations = root / "observed.json"
     if observations.exists():
         require(load(observations) == actual, "observations changed on disk")
@@ -532,9 +618,12 @@ def main():
     reference, profiles = store_campaign(reference)
     previous = room_campaign(reference)
     data = load(HERE / "story_order_reunion.json")
-    reference = reunion_campaign(previous, data)
+    reunion = reunion_campaign(previous, data)
+    episode = load(HERE / "story_order_fee.json")
+    reference = fee_campaign(reunion, episode)
     if args.self_test:
         check_reunion_controls(previous, data)
+        check_fee_controls(reunion, episode)
         self_test()
         return
     # CI does not have the private pre-migration save fixtures. Keep the
