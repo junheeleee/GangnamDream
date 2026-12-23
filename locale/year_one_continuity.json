@@ -238,11 +238,11 @@
     "zh-TW": "他們十一年前住在同一間營房，退伍後斷了聯絡，已經十年了。「今晚見個面吧，我請客。」"
   },
   "dec_hyunsu": {
-    "ko": "날짜가 바뀌었다. 통화 목록에서 모르는 번호 바로 밑에 현수가 있었다. 밤 11시 51분에 끊은 전화였다.\n\n“형 방 비니까 복도 소리가 더 크게 들려요.”\n\n8분 43초나 통화했는데, 그 말에 뭐라고 답했는지만 기억나지 않았다.",
-    "en": "The date had changed. Right below the unfamiliar number in his call log was Hyunsu. They’d hung up at 11:51 p.m.\n\n“The hall sounds louder with your room empty.”\n\nThey’d talked for eight minutes and forty-three seconds. The one thing he couldn’t remember was how he’d answered that.",
-    "ja": "日付が変わった。通話履歴の知らない番号のすぐ下にヒョンスの名前があった。夜１１時５１分に切った電話だ。\n\n「兄さんの部屋が空いたら、廊下の音が前より大きく聞こえるんですよ」\n\n８分４３秒も話したのに、あの時どう答えたかだけ思い出せなかった。",
-    "zh-CN": "日期变了。通话记录里，陌生号码下面就是贤秀。他们在晚上11点51分挂了电话。\n\n“哥，你那间屋一空下来，走廊里的声音听着都比以前响了。”\n\n两个人聊了8分43秒，唯独那句话他是怎么回的，怎么都想不起来。",
-    "zh-TW": "日期變了。通話紀錄裡，陌生號碼下面就是賢秀。他們在晚上11點51分掛了電話。\n\n「哥，你那間房空下來以後，走廊上的聲音聽起來都比以前大了。」\n\n兩個人聊了8分43秒，唯獨那句話他是怎麼回的，怎麼都想不起來。"
+    "ko": "자정이 지났다. {name}은 통화 목록을 내리다 현수 이름에서 손을 멈췄다. 밤 11시 51분에 끊은 전화였다.\n\n“형 방 비니까 복도 소리가 더 크게 들려요.”\n\n8분 43초나 통화했는데, 그 말에 뭐라고 답했는지만 기억나지 않았다.",
+    "en": "It was past midnight. {name} scrolled through his recent calls and stopped at Hyunsu’s name. They’d hung up at 11:51 p.m.\n\n“The hall sounds louder with your room empty.”\n\nThey’d talked for eight minutes and forty-three seconds. The one thing he couldn’t remember was how he’d answered that.",
+    "ja": "日付が変わった。{name}は通話履歴をさかのぼり、ヒョンスの名前で指を止めた。夜１１時５１分に切った電話だ。\n\n「兄さんの部屋が空いたら、廊下の音が前より大きく聞こえるんですよ」\n\n８分４３秒も話したのに、あの時どう答えたかだけ思い出せなかった。",
+    "zh-CN": "已经过了零点。{name}翻着通话记录，手指停在了贤秀的名字上。他们是晚上11点51分挂的电话。\n\n“哥，你那间屋一空下来，走廊里的声音听着都比以前响了。”\n\n两个人聊了8分43秒，唯独那句话他是怎么回的，怎么都想不起来。",
+    "zh-TW": "已經過了午夜。{name}翻著通話紀錄，手指停在賢秀的名字上。他們是晚上11點51分掛的電話。\n\n「哥，你那間房空下來以後，走廊上的聲音聽起來都比以前大了。」\n\n兩個人聊了8分43秒，唯獨那句話他是怎麼回的，怎麼都想不起來。"
   },
   "dec_hyunsu_0": {
     "ko": "‘아까 말 못 했는데, 새벽에 복도에서 네 슬리퍼 소리 들리면 나도 일어났어.’\n\n바로 답이 왔다. ‘형, 저 물 마시러 간 건데요.’\n\n{name}은 웃으면서 ‘덕분에 지각은 안 했잖아’라고 썼다.",
