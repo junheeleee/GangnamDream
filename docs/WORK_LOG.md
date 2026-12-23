@@ -2,6 +2,7 @@
 
 ## 2026-12-23
 
+- 12-23 Claude: 직업 이야기(3~5년 차, 직업 15개)와 엔딩 회상에서 뜻을 알기 힘든 614줄을 5개 국어로 다시 씀. 파일은 `docs/queue_backlog/plain-korean/locale_lines.json`, 넣는 법은 `CLAUDE-PLAIN-KOREAN-LOCALE-2026-12-23.md`. 게임에는 아직 안 넣음. 시험 사본 정적 검사에서 새 실패 0.
 - [값을 안 본 날](queue_archive/ORDER-731-TITLES.md) 15판·복원 75건. 회상 9건·5언어·3크기.
 
 - 같은 내무반 15판·복원 140건. 말투 5언어.
