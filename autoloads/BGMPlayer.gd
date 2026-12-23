@@ -767,8 +767,6 @@ func update_event_ambience(
 	# This version moves from home to the stall, river and train. Keep
 	# the fixed street mix only for the original four-paragraph reunion.
 	var contract: Dictionary = {} if ev.has("reunion_replies") else scene_audio_contract(event_id, cg_id)
-	if ev.has("reunion_replies") and resolved_background_id == "jaehyuk_first_train":
-		resolved_background_id = "subway_station_stairs"
 	var ambience_key := _resolve_dynamic_ambience_key(
 		str(contract.get("ambience", "")), str(contract.get("gosiwon_ambience", "room")))
 	if ambience_key.is_empty():

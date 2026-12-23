@@ -61,6 +61,7 @@
     "convenience_delivery_cart": "intentional_silence",
     "convenience_night_steps": "intentional_silence",
     "subway_station_stairs": "subway",
+    "jaehyuk_first_train": "subway",
     "subway_station_lost_found": "subway",
     "subway_station_coin_lockers": "intentional_silence",
     "seoul_subway_transfer_passage": "intentional_silence",

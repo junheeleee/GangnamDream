@@ -100,6 +100,7 @@ TRANSIT_BACKGROUNDS = {
     "seoul_subway_stopped_w161",
     "seoul_subway_platform_bench_w161",
     "subway_station_stairs",
+    "jaehyuk_first_train",
     "subway_station_lost_found",
     "subway_station_coin_lockers",
     "seoul_subway_transfer_passage",

@@ -568,6 +568,14 @@
       "intensity": 0.2,
       "weather_source": "background"
     },
+    "jaehyuk_first_train": {
+      "environment": "transit",
+      "depth": "mid",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
     "pojangmacha": {
       "environment": "outdoor",
       "depth": "far",
