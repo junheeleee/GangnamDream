@@ -810,7 +810,7 @@
   {
     "id": "arc_year_one_mark",
   "title": "The First-Year Ledger",
-  "description": "After midnight on New Year's Day, {name} spread the printed first-year bank statement, the calendar, and his chat list across the desk in his current room. Reduced to a total, the year fitted on one line. But behind each deposit were predawn hours and deadlines, and beside a few of them a face came to mind: someone who had reached out first. The names of the people he had left waiting appeared on no line at all.\n\nHe rested the tip of a pencil on the first deposit. He had not written a name beside any line yet. The chat list was sorted by the last time he had made contact.\n\nThe first week of the new calendar was still blank. There was room to write one person he would contact first and one time when he would do it.",
+  "description": "One January evening, {name} spread last year’s bank statements across the desk in his current room. Each time he unfolded a sheet, the calendar slid a little closer to the edge.\n\nHe looked up the first date on his phone. The deposit alert from the bank caught his eye before any of the conversations from that day.\n\nWho had tipped him off about work? Who was still waiting for a reply? He balanced the calendar on his knees and scrolled back to the start of his messages.",
     "description_memory_if_known": {
     "m4_housing_priority_runway": "{name} took out the April housing worksheet. ‘Cash available after the move’ was still underlined. He set the pencil tip between the figures before and after housing costs. Beside the bank statement, the worksheet changed how much of the same deposit he would need to leave untouched.",
     "m4_housing_priority_privacy": "{name} read the note left on the April housing worksheet: ‘Where does the noise stop?’ The bank statement recorded neither quiet hours nor anyone's name. The pencil tip moved between the note on the worksheet and the deposit lines on the printout.",
@@ -818,16 +818,16 @@
     },
     "choices": [
       {
-      "text": "Write beside each deposit the name of whoever opened that door",
-      "result_text": "{name} worked down from the first deposit with the pencil. Beside the money he had earned by paying, filing, and enduring on his own, he left the margin empty. Only beside lines where someone had introduced him or waited for him did he write, small, a name he could actually place. Equal amounts read differently with a name beside them.\n\nA few lines remained where he could not be sure who had opened the door. He did not fill them with a guess. He folded the statement with those margins still blank."
+      "text": "Note who referred him for each job beside the payment",
+      "result_text": "He matched names in his messages to the dates on the statement and penciled them in. He skipped the jobs he’d found on his own.\n\nOnly when he reached the last sheet did he remember a name that belonged on the first. {name} unfolded it again."
       },
       {
-      "text": "Settle only the numerical total and leave people's names off the statement",
-      "result_text": "{name} added only the payments, deposits, and remaining balance, then recorded the time after midnight beneath the total on the last page. He excluded people's names and the hours they had waited. The figures balanced at once.\n\nHe didn't look at the chat list again. He folded the statement and put it in a drawer. In the room past midnight, the drawer closed louder than it should have."
+      "text": "Just add up what came in and what went out",
+      "result_text": "{name} opened the calculator on his phone. He added the deposits to the opening balance, then subtracted each withdrawal. The balance matched the bank’s figure.\n\nWhen he closed the calculator, the conversation he’d left open reappeared. He didn’t type a reply."
       },
       {
-      "text": "Prepare one person, one time, and the message he will send in the new calendar",
-      "result_text": "{name} scans the chat list and chooses one actual person. He finds a time he can keep in the first week of the year and writes the name and time into the calendar.\n\nIn the message box, he drafts, “Could we talk for a moment this week?” He does not press send. One calendar space and one unsent sentence now wait for the moment when he actually makes contact."
+      "text": "Pick someone to contact this week and draft a text",
+      "result_text": "{name} picked a conversation he’d left unanswered. “Do you have time for a quick call this week?”\n\nBefore sending it, he checked his calendar. He circled a day he could talk and wrote the time below it. He’d send the text in the morning."
       }
     ]
   },
