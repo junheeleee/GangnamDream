@@ -165,7 +165,7 @@
  },
  "cafe_bluff_01": {
   "/description": {
-   "ko": "“이쪽 일을 하신다고요?”\n남자가 눈을 가늘게 떴다.\n“그럼 매매가 5억, 전세 3억 5천만 원, 대출 1억이면\n취득비 빼고 실투자금이 얼마예요?”\n\n{name}은 바로 대답하지 못했다.\n등에 식은땀이 났다.",
+   "ko": "“이쪽 일을 하신다고요?”\n남자가 눈을 가늘게 떴다.\n“그럼 매매가 5억, 전세 3억 5천, 대출 1억이면\n취득비 빼고 실투자금이 얼마예요?”\n\n{name}은 바로 대답하지 못했다.\n등에 식은땀이 났다.",
    "en": "\"You work in this field?\"\nThe man narrowed his eyes.\n\"Then say the price is 500 million won, the jeonse deposit 350 million, the loan 100 million.\nLeaving out closing costs, how much cash do you put in?\"\n\n{name} couldn't answer right away.\nHe broke into a cold sweat.",
    "ja": "「こっちの仕事をしてるんですか？」\n男が目を細めた。\n「じゃあ、売買価格5億ウォン、チョンセ保証金3億5,000万ウォン、借入1億ウォンなら、\n取得費用を除いて自己資金はいくらですか？」\n\n{name}はすぐに答えられなかった。\n背中に冷や汗が出た。",
    "zh-CN": "“您也做这行？”\n男人眯起了眼。\n“那我问您，买价5亿韩元，全租押金3亿5千万韩元，贷款1亿韩元，\n不算购置费用，自己要出多少钱？”\n\n{name}没能马上答上来。\n背上冒出了冷汗。",
@@ -202,7 +202,7 @@
  },
  "cafe_bluff_caught": {
   "/description": {
-   "ko": "“한 2억쯤요?”\n남자가 코웃음을 쳤다.\n“5억에서 전세 3억 5천만 원 빼고 대출 1억 빼면 5천만 원이잖아. 학생, 사기 치려면 공부부터 하고 와.”\n\n옆 테이블 사람들이 힐끔거렸다.\n{name}은 얼굴이 화끈거렸다.",
+   "ko": "“한 2억쯤요?”\n남자가 코웃음을 쳤다.\n“5억에서 전세 3억 5천 빼고 대출 1억 빼면 5천이잖아. 학생, 사기 치려면 공부부터 하고 와.”\n\n옆 테이블 사람들이 힐끔거렸다.\n{name}은 얼굴이 화끈거렸다.",
    "en": "\"Around 200 million won?\"\nThe man snorted.\n\"Five hundred minus the 350 million deposit, minus the 100 million loan. That's 50 million. Kid, if you want to con people, do your homework first.\"\n\nPeople at the next table glanced over.\n{name}'s face burned.",
    "ja": "「2億ウォンくらいですか？」\n男が鼻で笑った。\n「5億ウォンからチョンセの3億5,000万ウォンを引いて、借入の1億ウォンを引いたら5,000万ウォンだろ。学生さん、人をだまそうってんなら、勉強してから来い」\n\n隣のテーブルの人たちがちらちら見た。\n{name}は顔が熱くなった。",
    "zh-CN": "“大概2亿韩元？”\n男人嗤笑一声。\n“5亿韩元减去全租押金3亿5千万韩元，再减掉贷款1亿韩元，不就是5千万韩元吗。同学，想骗人，先学好了再来。”\n\n邻桌的人往这边瞟。\n{name}脸上火辣辣的。",
@@ -258,8 +258,8 @@
    "ko": "전화를 끊고 {name}은 공인중개사 두 곳에 시세를 물어봤다.",
    "en": "After hanging up, {name} called two real estate offices and asked about the going price.",
    "ja": "電話を切って、{name}は不動産屋二軒に相場を聞いた。",
-   "zh-CN": "挂了电话，{name}向两处房产中介打听了行情。",
-   "zh-TW": "掛了電話，{name}向兩處房產房仲打聽了行情。"
+   "zh-CN": "挂了电话，{name}向两家房产中介打听了行情。",
+   "zh-TW": "掛了電話，{name}向兩家房仲業者打聽了行情。"
   },
   "/choices/1/text": {
    "ko": "더 알아보지 않고 있는 돈을 다 넣기로 한다",
@@ -366,8 +366,8 @@
  },
  "cafe_cb_stole_smart": {
   "/description": {
-   "ko": "{name}은 김 부장 앞에 등기부등본을 내놓았다.\n“2천만 원은 부장님이 얹으신 거죠? 5천만 원에 해 주세요.”\n김 부장은 얼굴을 찌푸렸다가 마지못해 고개를 끄덕였다.\n“…물건 볼 줄 아네. 좋아요, 5천만 원.”\n\n사흘 동안 찾아본 덕에 2천만 원을 깎았다.",
-   "en": "{name} put the registry record in front of Manager Kim.\n\"You added 20 million won for yourself, didn't you? Make it 50 million won.\"\nManager Kim scowled, then nodded reluctantly.\n\"...You know how to read a deal. All right, 50 million won.\"\n\nThree days of digging had taken 20 million won off the price.",
+   "ko": "{name}은 김 부장 앞에 등기부등본을 내놓았다.\n“2천은 부장님이 얹으신 거죠? 5천에 해 주세요.”\n김 부장은 얼굴을 찌푸렸다가 마지못해 고개를 끄덕였다.\n“…물건 볼 줄 아네. 좋아요, 5천.”\n\n사흘 동안 찾아본 덕에 2천만 원을 깎았다.",
+   "en": "{name} put the registry record in front of Manager Kim.\n\"You added 20 million for yourself, didn't you? Make it 50.\"\nManager Kim scowled, then nodded reluctantly.\n\"...You know how to read a deal. All right, 50 million.\"\n\nThree days of digging had taken 20 million won off the price.",
    "ja": "{name}はキム部長の前に登記簿を出した。\n「2,000万ウォンは部長が上乗せした分ですよね。5,000万ウォンにしてください」\nキム部長は顔をしかめ、しぶしぶうなずいた。\n「……物件を見る目があるな。いいですよ、5,000万ウォンで」\n\n三日間調べたおかげで、2,000万ウォン下がった。",
    "zh-CN": "{name}把产权登记放到金部长面前。\n“那2千万韩元是您加上去的吧？5千万韩元给我。”\n金部长皱了皱眉，不情愿地点了头。\n“……你还挺懂行。行，5千万韩元。”\n\n查了三天，便宜了2千万韩元。",
    "zh-TW": "{name}把產權登記放到金部長面前。\n「那2千萬韓元是您加上去的吧？5千萬韓元給我。」\n金部長皺了皺眉，不情願地點了頭。\n「……你還挺懂行。行，5千萬韓元。」\n\n查了三天，便宜了2千萬韓元。"
@@ -526,8 +526,8 @@
    "ko": "“못 해.” {name}은 그렇게만 보냈다. 이유까지 쓰다 보면 마음이 약해질 것 같았다.\n한참 뒤에 재혁이 답했다. “…알겠어.” 화를 내지도, 더 매달리지도 않았다.\n\n{name}은 휴대폰을 엎어 놓았다. 나쁜 놈이 된 기분이었다. 아버지도 이 기분이 싫어서 서명했을 것 같았다.",
    "en": "\"No.\" That was all {name} sent. If he started writing reasons, he was afraid he would give in.\nA long while later, Jaehyuk answered. \"...Okay.\" He didn't get angry, and he didn't beg.\n\n{name} laid the phone face down. He felt like a bad person. He thought Dad had probably signed because he couldn't stand feeling this way.",
    "ja": "「無理だ」{name}はそれだけ送った。理由まで書いていたら、気持ちが揺らぎそうだった。\nしばらくしてジェヒョクが返した。「……わかった」。怒りもせず、それ以上頼みもしなかった。\n\n{name}はスマホを伏せた。悪いやつになった気分だった。父もこの気分が嫌で、署名したのだろうと思った。",
-   "zh-CN": "“不行。”{name}只回了这么一句。要是连理由也写，他怕自己会心软。\n过了很久，宰赫回了。“……知道了。”他没发火，也没再求。\n\n{name}把手机扣在桌上。他觉得自己像个坏人。父亲大概也是受不了这种感觉，才签了名。",
-   "zh-TW": "「不行。」{name}只回了這麼一句。要是連理由也寫，他怕自己會心軟。\n過了很久，宰赫回了。「……知道了。」他沒發火，也沒再求。\n\n{name}把手機扣在桌上。他覺得自己像個壞人。父親大概也是受不了這種感覺，才簽了名。"
+   "zh-CN": "“不行。”{name}只发了这两个字。要是连理由也写，他怕自己会心软。\n过了很久，宰赫回了。“……知道了。”他没发火，也没再求。\n\n{name}把手机扣在桌上。他觉得自己像个坏人。父亲大概也是受不了这种感觉，才签了名。",
+   "zh-TW": "「不行。」{name}只發了這兩個字。要是連理由也寫，他怕自己會心軟。\n過了很久，宰赫回了。「……知道了。」他沒發火，也沒再求。\n\n{name}把手機扣在桌上。他覺得自己像個壞人。父親大概也是受不了這種感覺，才簽了名。"
   },
   "/choices/1/text": {
    "ko": "“알았어. 얼마짜리야?”",
@@ -563,8 +563,8 @@
    "ko": "{name}은 가난한 걸 들킬까 봐 먼저 주눅 들었던 일과, 아버지 빚을 갚는 동안 사람들 눈을 피해 다녔던 일을 처음으로 얘기했다.\n\n다은은 계산대에 손을 얹고 끝까지 들었다. “그 마음은 알아요. 그래도 {name}씨가 어디에 살든, 그걸로 {name}씨를 무시하면 안 되는 거잖아요.”\n\n30억을 어떻게 벌 거냐는 말은 끝까지 하지 않았다. {name}은 그게 고마웠다. 컵라면 국물은 벌써 식어 있었다.",
    "en": "For the first time, {name} told someone how he used to shrink back before anyone could find out he was poor, and how he had avoided people's eyes while he was paying off Dad's debt.\n\nDaeun rested a hand on the counter and listened to the end. \"I know how that feels. But wherever you live, {name}, that's no reason for anyone to look down on you.\"\n\nShe never asked how he planned to make 3 billion won. {name} was grateful for that. The broth in his cup had already gone cold.",
    "ja": "貧しいのがばれるのが怖くて先に萎縮していたこと、父の借金を返している間、人の目を避けていたことを、{name}は初めて話した。\n\nダウンはカウンターに手を置いて、最後まで聞いた。「その気持ちはわかります。でも、{name}さんがどこに住んでいても、それで{name}さんを見下すのは違うでしょう」\n\n30億ウォンをどうやって稼ぐのかとは、最後まで聞かなかった。{name}はそれがありがたかった。カップラーメンのスープはもう冷めていた。",
-   "zh-CN": "{name}头一次跟人说起，自己怕被看出穷，总是先缩起来；还父亲的债那几年，也一直躲着别人的眼光。\n\n多恩把手放在收银台上，一直听到最后。“那种心情，我懂。可是不管{name}住在哪儿，也不能拿这个看不起{name}啊。”\n\n她始终没问那30亿韩元要怎么赚。{name}觉得很感激。杯面的汤已经凉了。",
-   "zh-TW": "{name}頭一次跟人說起，自己怕被看出窮，總是先縮起來；還父親的債那幾年，也一直躲著別人的眼光。\n\n多恩把手放在櫃檯上，一直聽到最後。「那種心情，我懂。可是不管{name}住在哪裡，也不能拿這個看不起{name}啊。」\n\n她始終沒問那30億韓元要怎麼賺。{name}覺得很感激。杯麵的湯已經涼了。"
+   "zh-CN": "{name}头一次跟人说起，自己怕被看出穷，总是先缩起来；还父亲的债那几年，也一直躲着别人的眼光。\n\n多恩把手放在收银台上，一直听到最后。“那种心情，我懂。可是不管{name}住在哪儿，也不能拿这个看不起你啊。”\n\n她始终没问那30亿韩元要怎么赚。{name}觉得很感激。杯面的汤已经凉了。",
+   "zh-TW": "{name}頭一次跟人說起，自己怕被看出窮，總是先縮起來；還父親的債那幾年，也一直躲著別人的眼光。\n\n多恩把手放在櫃檯上，一直聽到最後。「那種心情，我懂。可是不管{name}住在哪裡，也不能拿這個看不起你啊。」\n\n她始終沒問那30億韓元要怎麼賺。{name}覺得很感激。杯麵的湯已經涼了。"
   },
   "/choices/1/text": {
    "ko": "“성공하면 다들 거기 살잖아요.”",
@@ -577,8 +577,8 @@
    "ko": "{name}은 웃으면서 대답했다. 다은은 {name}을 잠깐 더 보다가 “그렇구나” 하고 계산대를 마저 정리했다.\n\n그다음에는 월세와 야간 근무 얘기를 했다. 그런 얘기는 편했다.\n\n컵라면을 다 먹고 나오면서 {name}은 다은이 뭔가 더 물어보려다 만 것 같다고 생각했다.",
    "en": "{name} said it with a smile. Daeun looked at him a moment longer, said, \"I see,\" and finished tidying the counter.\n\nAfter that they talked about rent and night shifts. Those were easy things to talk about.\n\nLeaving after he finished his ramyeon, {name} thought Daeun had been about to ask him something else.",
    "ja": "{name}は笑って答えた。ダウンはもう少し{name}を見てから、「そうなんですね」と言って、カウンターの片づけを続けた。\n\nその後は、家賃と夜勤の話をした。そういう話は気楽だった。\n\nカップラーメンを食べ終えて出るとき、{name}は、ダウンが何かもう一つ聞こうとしてやめたような気がした。",
-   "zh-CN": "{name}笑着回答。多恩又看了{name}一会儿，说了句“这样啊”，接着把收银台收拾完。\n\n后来他们聊了月租和夜班。这种话题说起来轻松。\n\n吃完杯面出来时，{name}觉得多恩好像还想问什么，又没问出口。",
-   "zh-TW": "{name}笑著回答。多恩又看了{name}一會兒，說了句「這樣啊」，接著把櫃檯收拾完。\n\n後來他們聊了月租和夜班。這種話題說起來輕鬆。\n\n吃完杯麵出來時，{name}覺得多恩好像還想問什麼，又沒問出口。"
+   "zh-CN": "{name}笑着回答。多恩又看了他一会儿，说了句“这样啊”，接着把收银台收拾完。\n\n后来他们聊了房租和夜班。这种话题说起来轻松。\n\n吃完杯面出来时，{name}觉得多恩好像还想问什么，又没问出口。",
+   "zh-TW": "{name}笑著回答。多恩又看了他一會兒，說了句「這樣啊」，接著把櫃檯收拾完。\n\n後來他們聊了月租和夜班。這種話題說起來輕鬆。\n\n吃完杯麵出來時，{name}覺得多恩好像還想問什麼，又沒問出口。"
   }
  },
  "hyunsu_reunion_memory": {

@@ -855,6 +855,24 @@
    "zh-TW": "{name}在備忘錄裡寫下「未經允許，不用別人的名字」，上了鎖。信號燈還剩19秒。\n\n這樣往後，他就不能說自己不知道了。{name}踏上了斑馬線的第一條白線。"
   }
  },
+ "cafe_cb_stole_call": {
+  "/choices/1/text": {
+   "ko": "더 알아보지 않고 돈을 거의 다 넣기로 한다",
+   "en": "Decide to put in most of his money without checking further.",
+   "ja": "それ以上調べずに、持っている金をほとんど入れることにする",
+   "zh-CN": "不再打听，决定把手里的钱投进去大半",
+   "zh-TW": "不再打聽，決定把手裡的錢投進去大半"
+  }
+ },
+ "cafe_cb_stole_allin": {
+  "/description": {
+   "ko": "{name}은 은행 앱을 열었다. 등기도 시세도 확인하지 않았다.\n그날 카페에서 훔쳐본 번호 하나만 믿고 여기까지 왔다.\n\n확인 버튼을 누르면 통장에 있던 돈이 거의 다 나간다. 재개발이 진짜면 큰돈을 번다.\n아니면 처음부터 다시 모아야 한다.",
+   "en": "{name} opened the banking app. He hadn't checked the registry or the going price.\nHe had come this far on nothing but a number he'd sneaked a look at in a café.\n\nIf he pressed Confirm, most of the money in his account would be gone. If the redevelopment was real, he would make a lot of money.\nIf not, he would have to start saving all over again.",
+   "ja": "{name}は銀行アプリを開いた。登記も相場も確かめていなかった。\nあの日カフェで盗み見た番号一つだけを信じて、ここまで来た。\n\n確認ボタンを押せば、口座の金はほとんど出ていく。再開発が本当なら大金が入る。\n違えば、また最初から貯めなければならない。",
+   "zh-CN": "{name}打开银行应用。登记和行情，他都没查过。\n他只凭那天在咖啡馆偷看来的一个号码，就走到了这一步。\n\n按下确认键，账户里的钱就会出去大半。再开发是真的，就能赚一大笔。\n不是的话，又得从头攒起。",
+   "zh-TW": "{name}打開銀行App。登記和行情，他都沒查過。\n他只憑那天在咖啡廳偷看來的一個號碼，就走到了這一步。\n\n按下確認鍵，帳戶裡的錢就會出去大半。重建是真的，就能賺一大筆。\n不是的話，又得從頭存起。"
+  }
+ },
  "arc_jiyeon_year4_call": {
   "/choices/0/result_text": {
    "ko": "“정말 잘됐어요. 처음부터 끝까지 지연 씨가 해낸 거잖아요.”\n\n잠깐 조용하던 지연이 웃었다. “{name} 씨가 그렇게 말해 주니까 이제야 좀 실감 나요. 오늘 아무한테나 전화한 거 아니에요.”\n\n오랜만에 듣는 웃음소리였다. {name}은 그날 무슨 일이 있었는지 처음부터 다시 얘기해 달라고 했다.",
