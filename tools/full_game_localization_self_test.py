@@ -16,6 +16,28 @@ from zh_translation_audit import _legacy_fixture_names as legacy_fixture
 
 
 class ExchangeTests(unittest.TestCase):
+    def test_recall_numbers_preserve_year_duration_and_people(self):
+        cases = (
+            ("arc_y4_three_promises", "3년 차에 횡단보도 앞에서", "三年目、横断歩道の前で", "三年目", "四年目", "ja"),
+            ("final_last_winter", "6개월을 옆방에 살았다.", "半年も隣に住んだ。", "半年", "一年", "ja"),
+            ("arc_daeun_02_regular", "오겠다고 한 시간에 왔다.", "在自己说好的时间来了。", "时间", "时间一小时后", "zh-CN"),
+            ("arc_y4_three_promises_deal_only", "세 약속을 다 지킨다.", "三個約都要赴。", "三個", "四個", "zh-TW"),
+            ("arc_year1_close", "재혁에게 물었다. 대화가 이어졌다.", "问宰赫。两个人还在聊。", "两个人", "三个人", "zh-CN"),
+        )
+        for event, ko, target, ok, wrong, lang in cases:
+            leaf = tool.Leaf("events", event, "content/events/arc_events.json",
+                             ("description_memory_if_known", "example"), ko, "events")
+            with self.subTest(event=event, lang=lang):
+                self.assertEqual(tool.translation_errors(leaf, lang, target), [])
+                self.assertTrue(tool.translation_errors(leaf, lang, target.replace(ok, wrong)))
+                self.assertTrue(tool.translation_errors(leaf, lang, target + " 83%"))
+
+        leaf = tool.Leaf("events", "arc_year1_close", "content/events/arc_year_close.json",
+                         ("description_memory_if_known", "obligation_receipt:demo_collision:selected:sangchul_ledger"),
+                         "월세, 식비, 교통비", "events")
+        self.assertEqual(tool.translation_errors(leaf, "zh-CN", "房租、饭钱、交通费"), [])
+        self.assertTrue(tool.translation_errors(leaf, "zh-CN", "全租、饭钱、交通费"))
+
     def test_story_quantities_follow_meaning(self):
         def errors(owner, ko, target, lang="zh-CN"):
             leaf = tool.Leaf("events", owner, "content/events/arc_events.json",

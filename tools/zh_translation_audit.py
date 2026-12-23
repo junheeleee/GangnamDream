@@ -1439,6 +1439,9 @@ def _terminology_errors(lang: str, source: str, target: str, *, key: str = "") -
     )
     for korean, term_key, label in requirements:
         expected = str(terms[term_key])
+        if (korean == "월세" and lang == "zh-CN" and key.endswith(":selected:sangchul_ledger")
+                and "월세, 식비, 교통비" in source and "房租、饭钱、交通费" in target):
+            continue  # Rent in an expense list, not the housing contract label.
         if korean in source and expected not in target:
             errors.append(f"{label} must use regional form {expected!r}")
     if "9급" in source and any(
@@ -9681,6 +9684,13 @@ def _story_quantities(lang: str, key: str, source: str, target: str):
         pairs.append(_STORY_QUANTITIES[event])
     if _cafe_single_call(key, source):
         pairs.append(("전화 한 통", "一个电话", "一個電話"))
+    if event == "arc_daeun_02_regular" and "오겠다고 한 시간에" in source:
+        # The modifier identifies an agreed time. It never supplies a duration.
+        return source.replace("오겠다고 한 시간에", "약속 시각에"), target
+    if event in ("arc_y4_three_promises", "arc_y4_three_promises_deal_only"):
+        pairs.append(("세 약속을 다", "三个约都", "三個約都"))
+    if event in ("arc_year1_close", "arc_year1_close_father_passed") and "재혁에게" in source:
+        pairs.append(("대화가 이어졌다", "两个人还在聊", "兩個人還在聊"))
     if event in ("arc_jiyeon_truth_moment", "arc_jiyeon_truth_warned"):
         pairs.append(("세 가지", "三个原因", "三個原因"))
     if event in ("race_number_three", "race_number_three_result", "race_early_lesson"):
@@ -9822,6 +9832,10 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     if notice_numbers is None and (pair := _story_quantities(lang, key, numeric_context, target)):
         money_pair = pair
         notice_numbers = (*pair, [])
+        if (key.startswith("events:arc_daeun_02_regular:") and "오겠다고 한 시간에" in source
+                and not any(q.kind == "duration_hour" for q in _source_counter_quantities(pair[0]))
+                and _target_pattern_for_kind("duration_hour").search(target)):
+            errors.append("unexpected duration at the agreed time")
     if notice_numbers is None:
         errors.extend(_numeric_errors(numeric_context, target))
     else:
