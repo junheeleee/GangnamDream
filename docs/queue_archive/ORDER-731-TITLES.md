@@ -1628,3 +1628,8 @@
 - 1280×800에서 언어마다 16건씩 선택 직전과 결과를 저장·복원했다. 이전 판의 4주·8주 선택과 새 표에서 같은 번호를 고른 결과를 구분했다. 일정표 이전의 저장 23개와 다섯 언어 체험판 48주 정산·본편 이어하기도 확인했다. 일정표, 장면 번호, 기본 능력치와 다음 사건 조건은 그대로다.
 - 첫 빌드의 대화 기록에는 방에서 누른 답이 보이지 않았고 월세 계산 독백이 되풀이됐다. 같은 장면에서 이미 답한 부분만 보이게 하고, 독백은 첫 문자에 한 번만 남겼다. 새 맥 앱은 YearOneDemo 2026.12.23.2다. 자동 진행·입력·저장과 서명 및 시작 검사를 했으며 사람의 플레이 평가는 별도다.
 - 근거는 build/schedule731/locker48의 proof.log, restore-ko.log, restore-lang.log, recap-before.log, recap-after.log, recap-new.log, legacy.log, demo.log, demo2.log, demo3.log, mac2/evidence.json, combined.json과 preflight.log다. 원격 전체 검사 성공 후 2년 차 「같은 내무반」을 이어 간다.
+
+### 12월 23일 · 보관함 일본어
+
+[~] 착수 — 만지는 파일: locale/first_locker.json, content/events_ja/callback_events_5.json, content/meta/full_game_localization.json, docs/CODEX_QUEUE.md, docs/queue_archive/ORDER-731-TITLES.md, docs/WORK_LOG.md, CLAUDE.md.
+- 첫 문자와 봉투 장면, 같은 문자를 다시 읽는 연말 장면의 카드 이름을 맞춘다. 다른 네 언어와 사건의 조건, 기존 맥 앱은 유지한다.
