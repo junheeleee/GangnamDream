@@ -1,0 +1,66 @@
+{
+  "arc_y2_twenty_signal": {
+    "ambience": "rain",
+    "suppress_human_ambience": true,
+    "music": {
+      "key": "jiyeon",
+      "start_paragraph": 1
+    },
+    "paragraph_cues": {
+      "0": [
+        {
+          "sfx": "traffic_pass",
+          "volume_db": -6.0
+        }
+      ],
+      "1": [
+        {
+          "sfx": "bicycle_impact",
+          "volume_db": -3.0
+        }
+      ]
+    }
+  },
+  "arc_y2_twenty_receipt": {
+    "ambience": "street"
+  },
+  "arc_y2_twenty_message": {
+    "ambience": "current_housing",
+    "paragraph_cues": {
+      "1": [
+        {
+          "sfx": "phone_vibrate",
+          "volume_db": -4.0
+        }
+      ]
+    }
+  },
+  "arc_y2_twenty_bus": {
+    "ambience": "rain",
+    "music": {
+      "key": "jiyeon",
+      "start_paragraph": 1
+    }
+  },
+  "arc_y2_twenty_menu": {
+    "ambience": "cafe"
+  },
+  "arc_y2_twenty_timer": {
+    "ambience": "cafe",
+    "paragraph_cues": {
+      "3": [
+        {
+          "sfx": "phone_vibrate",
+          "volume_db": -4.0
+        }
+      ]
+    }
+  },
+  "arc_y2_twenty_goodbye": {
+    "ambience": "street",
+    "music": {
+      "key": "jiyeon",
+      "start_paragraph": 1
+    }
+  }
+}
