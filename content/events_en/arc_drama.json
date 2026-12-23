@@ -417,7 +417,7 @@
   {
     "id": "arc_36_father_comes_to_seoul",
     "title": "Dad Comes to Seoul",
-    "description": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nSaturday on his calendar already read ‘Confirm buy.’ The line beneath it was empty.",
+    "description": "Dad, only a few days out of the hospital, got in touch to say he was coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nOf all weekends, this was the one when he had to decide whether to buy the stock. If he put it off, he thought he would miss his chance.\n\n{name} set the phone down.\n\nOn the calendar, Saturday already said 'Confirm purchase.'",
     "choices": [
       {
         "text": "Make time for a meal with Dad.",
@@ -433,9 +433,9 @@
       }
     ],
     "description_if_known": {
-      "father_promised_visit": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nSaturday on his calendar already read ‘Confirm buy.’ The line beneath it was empty.\n\nHe remembered the promise made when he skipped the holiday — next time, he'd go down.\nBefore that \"next time\" ever came, his father came up first.",
-      "visited_father_going_soon": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nSaturday on his calendar already read ‘Confirm buy.’ The line beneath it was empty.\n\nOnce, he had gone down to Changwon unannounced.\nThis time it was his father coming up unannounced. It took years for the direction to reverse.",
-      "family_gave_money": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nSaturday on his calendar already read ‘Confirm buy.’ The line beneath it was empty.\n\nOnce, he'd slid grocery money onto the hometown table before leaving.\nNow his father is coming up, fully intending to pay for dinner in Seoul.\nThe direction of giving kept switching."
+      "father_promised_visit": "Dad, only a few days out of the hospital, got in touch to say he was coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nOf all weekends, this was the one when he had to decide whether to buy the stock. If he put it off, he thought he would miss his chance.\n\n{name} set the phone down.\n\nOn the calendar, Saturday already said 'Confirm purchase.'\n\nWhen he couldn't go home for Lunar New Year, he had said he would come next time. Now Dad was coming up first.",
+      "visited_father_going_soon": "Dad, only a few days out of the hospital, got in touch to say he was coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nOf all weekends, this was the one when he had to decide whether to buy the stock. If he put it off, he thought he would miss his chance.\n\n{name} set the phone down.\n\nOn the calendar, Saturday already said 'Confirm purchase.'\n\nOnce, {name} had gone down to Changwon without telling anyone. He remembered Dad's face that day.",
+      "family_gave_money": "Dad, only a few days out of the hospital, got in touch to say he was coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nOf all weekends, this was the one when he had to decide whether to buy the stock. If he put it off, he thought he would miss his chance.\n\n{name} set the phone down.\n\nOn the calendar, Saturday already said 'Confirm purchase.'\n\nOnce, he had left grocery money on the table at home in Changwon. This time, Dad would probably insist on paying for the meal in Seoul."
     }
   },
   {
@@ -488,17 +488,17 @@
       {
         "text": "\"To prove that I wasn't wrong.\"",
         "text_if_moral": {"black": "\"To prove it. So no one can dismiss me again.\"", "white": "\"To prove that I did not break.\""},
-        "result_text": "That answer came first.\nTo someone, or perhaps to nothing at all, he had wanted to say, 'I wasn't wrong.'\n\n{name} woke the assets screen again. The number had not changed. He tried to picture the face he wanted to show it to, but the faces had not yet narrowed to one."
+        "result_text": "That was the first answer that came out. He didn't say who he wanted to prove it to.\n\n{name} turned the asset screen back on. He thought about who he would want to show this number to first. No one person came to mind."
       },
       {
         "text": "\"I think I wanted to answer Father's debt in my own way.\"",
         "text_if_moral": {"black": "\"To replace what Father lost with a number of my own.\"", "white": "\"I think I wanted to answer Father's debt in my own way.\""},
-        "result_text": "His throat loosened a little when he said it to himself.\n\nHe had not meant to repay it with money. What Dad had lost before the world, he had wanted to answer by standing before the world again. Now there was no one left to hear it.\n\n{name} found 'Father' in his contacts and opened it, then drew his finger back from the call button. The lights of Gangnam stayed as they were."
+        "result_text": "Saying it loosened his throat a little.\n\nHe hadn't meant paying it back with money. His father had lived with his head down because of the debt, and he had wanted to live with his own held up, for both of them. Now there was no one left to hear it.\n\n{name} found \"Father\" in his contacts, opened it, and closed it again."
       },
       {
         "text": "\"I thought Gangnam would make things different. Now I'm not sure.\"",
         "text_if_moral": {"black": "\"I thought Gangnam would end it. But the number has not ended anything.\"", "white": "\"I thought Gangnam would make things different. Now I'm not sure.\""},
-        "result_text": "At first, the word \"Gangnam\" had looked like an exit sign.\nNow he could not say exactly where he had meant to go through that door.\n\n{name} did not take that answer back."
+        "result_text": "At first, he had thought everything would be fine once he got to Gangnam. Now he wasn't even sure what was supposed to be fine.\n\nEven so, {name} didn't change his answer. He didn't know."
       }
     ],
     "description_if_known": {
@@ -588,10 +588,10 @@
   {
     "id": "arc_why_gangnam_real",
     "title": "Why Gangnam",
-    "description": "Eleven at night.\n\nHe studied the number on the assets screen.\n{name} stood alone where he could see the lights in the direction of Gangnam.\n\nSomeone asked.\nIt might have been his father, Hyunsu, or simply a voice carried from somewhere else.\n\n\"Why was it Gangnam in the first place?\"\n\nHaving come this far, {name} had an answer different from the one he would have given at the start.",
+    "description": "11 p.m.\n\n{name} was standing alone where he could see the night lights over Gangnam. Until a moment ago, he had been looking at his assets on his phone.\n\nSomeone had asked him this once. He couldn't quite remember whether it was his father or Hyunsu.\n\n\"Why was it Gangnam, in the beginning?\"\n\nHe thought he would answer differently now.",
     "description_if_moral": {
-      "black": "Eleven at night.\n\nHe studied the number on the assets screen.\nBefore looking toward the lights of Gangnam, {name} reopened the assets screen. The number had not changed. He refreshed it once more.\n\nSomeone asked.\nIt might have been his father, Hyunsu, or simply a voice carried from somewhere else.\n\n\"Why was it Gangnam in the first place?\"\n\nThe next target came to mind before an answer did. What had changed since the start was less the reason than the speed of his calculation.",
-      "white": "Eleven at night.\n\nHe studied the number on the assets screen.\n{name} stood alone where he could see the lights in the direction of Gangnam. Below them were people waiting for the last bus and shops whose owners had not yet gone home.\n\nSomeone asked.\nIt might have been his father, Hyunsu, or simply a voice carried from somewhere else. Every voice had a face.\n\n\"Why was it Gangnam in the first place?\"\n\nFor the first time, the answer arrived with names instead of a number."
+      "black": "11 p.m.\n\nEven standing where he could see the night lights over Gangnam, {name} opened his assets first. The number hadn't changed. He refreshed it once more.\n\nSomeone had asked him this once. He couldn't quite remember whether it was his father or Hyunsu.\n\n\"Why was it Gangnam, in the beginning?\"\n\nThe reason didn't come to him right away. All that came was how much more he had to make next.",
+      "white": "11 p.m.\n\n{name} was standing alone where he could see the night lights over Gangnam. On the street below, people were waiting for the last bus, and some shops still hadn't closed.\n\nSomeone had asked him this once. He couldn't quite remember whether it was his father or Hyunsu.\n\n\"Why was it Gangnam, in the beginning?\"\n\nAs he thought about his answer, people's faces came to mind before money did."
     },
     "choices": [
       {
@@ -600,7 +600,7 @@
           "black": "\"To prove it. So no one can dismiss me again.\"",
           "white": "\"To prove that I did not break.\""
         },
-        "result_text": "That answer came first.\nTo someone, or perhaps to nothing at all, he had wanted to say, 'I wasn't wrong.'\n\n{name} woke the assets screen again. The number had not changed. He tried to picture the face he wanted to show it to, but the faces had not yet narrowed to one."
+        "result_text": "That was the first answer that came out. He didn't say who he wanted to prove it to.\n\n{name} turned the asset screen back on. He thought about who he would want to show this number to first. No one person came to mind."
       },
       {
         "text": "Call Dad and say, \"I wanted to answer that debt in my own way.\"",
@@ -616,11 +616,11 @@
           "black": "\"I thought Gangnam would end it. But the number has not ended anything.\"",
           "white": "\"I thought Gangnam would make things different. Now I'm not sure.\""
         },
-        "result_text": "At first, the word \"Gangnam\" had looked like an exit sign.\nNow he could not say exactly where he had meant to go through that door.\n\n{name} did not take that answer back."
+        "result_text": "At first, he had thought everything would be fine once he got to Gangnam. Now he wasn't even sure what was supposed to be fine.\n\nEven so, {name} didn't change his answer. He didn't know."
       }
     ],
     "description_if_known": {
-      "motive_clarified": "Eleven at night.\n\nHe studied the number on the assets screen.\n{name} stood alone where he could see the lights in the direction of Gangnam.\n\nSomeone asked.\nIt might have been his father, Hyunsu, or simply a voice carried from somewhere else.\n\n\"Why was it Gangnam in the first place?\"\n\nHaving come this far, {name} had an answer different from the one he would have given at the start.\n\nHe had asked himself this question once before.\nOn a day when pride and purpose had blurred together, he had sorted through his reasons.\nSo this time, the answer came at once."
+      "motive_clarified": "11 p.m.\n\n{name} was standing alone where he could see the night lights over Gangnam. Until a moment ago, he had been looking at his assets on his phone.\n\nSomeone had asked him this once. He couldn't quite remember whether it was his father or Hyunsu.\n\n\"Why was it Gangnam, in the beginning?\"\n\n{name} had asked himself the same thing. One day, when he couldn't tell whether it was pride or something he really wanted, he had written out his reasons. So this time, the answer came right away."
     }
   },
   {

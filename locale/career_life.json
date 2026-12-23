@@ -172,14 +172,14 @@
     "en": "The rookie whose first mistake I helped fix signed beside me before I could ask.",
     "ja": "初めてのミスを一緒に直した新人が、先に僕の隣に署名してくれた。",
     "zh-CN": "我帮着改过第一次错误的新人，主动在我名字旁签了字。",
-    "zh-TW": "我幫着改過第一次錯誤的新人，主動在我名字旁簽了字。"
+    "zh-TW": "我幫著改過第一次錯誤的新人，主動在我名字旁簽了字。"
   },
   "training1": {
     "ko": "혼자 마감하게 두었던 신입은 이제 자기 장부를 따로 쓴다.",
     "en": "The rookie I left to close alone now keeps a separate log.",
     "ja": "一人で締めを任せた新人は今、自分の帳簿をつけている。",
     "zh-CN": "当初独自收尾的新人如今有了自己的账本。",
-    "zh-TW": "當初獨自收尾的新人如今有了自己的賬本。"
+    "zh-TW": "當初獨自收尾的新人如今有了自己的帳本。"
   },
   "rain0": {
     "ko": "그날 배달을 멈추자던 기사가 우비 두 벌을 챙겨 왔다.",
@@ -214,21 +214,21 @@
     "en": "Our custom screen prints only half a receipt at the next shop.",
     "ja": "一店専用の画面のせいで、別の店では伝票が半分しか印刷できない。",
     "zh-CN": "只为一家店做的界面，在别家只能打印半张单据。",
-    "zh-TW": "只爲一家店做的界面，在別家只能打印半張單據。"
+    "zh-TW": "只為一家店做的界面，在別家只能列印半張單據。"
   },
   "scope1": {
     "ko": "공용 화면을 고집한 탓에 첫 가게 사장님은 아직 장부를 두 번 쓴다.",
     "en": "With our standard screen the first owner still enters every sale twice.",
     "ja": "共通画面にこだわったせいで、一号店ではまだ二重に記帳している。",
     "zh-CN": "坚持用通用界面，第一家店还得记两遍账。",
-    "zh-TW": "堅持用通用界面，第一家店還得記兩遍賬。"
+    "zh-TW": "堅持用通用界面，第一家店還得記兩遍帳。"
   },
   "team0": {
     "ko": "지난번 뽑은 동료가 계약서의 빈칸을 짚었다. “주말 전화는 누가 받죠?”",
     "en": "Our new hire pointed at a blank. “Who takes weekend calls?”",
     "ja": "新しい仲間が空欄を指した。「週末の電話は誰が？」",
     "zh-CN": "新同事指着空白处。“周末谁接电话？”",
-    "zh-TW": "新同事指着空白處。「週末誰接電話？」"
+    "zh-TW": "新同事指著空白處。「週末誰接電話？」"
   },
   "team1": {
     "ko": "둘이서 버티기로 한 뒤, 상대가 처음으로 휴가 날짜를 적어 냈다.",
@@ -249,7 +249,7 @@
     "en": "With the only key in my pocket, everyone waited for my first train.",
     "ja": "僕が鍵を持つ間、みんなが僕の始発を待っていた。",
     "zh-CN": "钥匙在我手里，大家都等着我的第一班车。",
-    "zh-TW": "鑰匙在我手裏，大家都等着我的第一班車。"
+    "zh-TW": "鑰匙在我手裡，大家都等著我的第一班車。"
   },
   "lead0": {
     "ko": "내가 근무표를 짠 날, 딱 한 사람의 막차를 놓쳤다.",
@@ -291,14 +291,14 @@
     "en": "First deal · %s. Same terms add ₩900,000 a month. Switching adds ₩450,000.",
     "ja": "初回は「%s」。継続なら月90万、変更なら45万ウォン昇給。",
     "zh-CN": "首单为“%s”。延续原方案月薪加90万，更改则加45万韩元。",
-    "zh-TW": "首單爲「%s」。延續原方案月薪加90萬，更改則加45萬韓元。"
+    "zh-TW": "首單為「%s」。延續原方案月薪加90萬，更改則加45萬韓元。"
   },
   "renew_pay": {
     "ko": "첫 계약은 ‘%s’. 유지하면 이번에 90만원, 바꾸면 45만원을 받는다.",
     "en": "First deal · %s. Same terms pay ₩900,000 once. Switching pays ₩450,000.",
     "ja": "初回は「%s」。継続なら今回90万、変更なら45万ウォン。",
     "zh-CN": "首单为“%s”。延续原方案一次收90万，更改则收45万韩元。",
-    "zh-TW": "首單爲「%s」。延續原方案一次收90萬，更改則收45萬韓元。"
+    "zh-TW": "首單為「%s」。延續原方案一次收90萬，更改則收45萬韓元。"
   },
   "left": {
     "ko": "%s 지출 · 잔액 %s",
@@ -326,7 +326,7 @@
     "en": "Cold air brushed my hand. I lost count of the meals I had skipped. Week after week I fell short on essentials. Today I could barely reach the door.",
     "ja": "手の甲に冷気だけが触れた。何食抜いたか数えるのをやめた。何週も生活費が足りず、もう外へ出る力もなかった。",
     "zh-CN": "只有冷气拂过手背。我已经数不清少吃了几顿。生活费接连几周不够，终于连出门的力气也没了。",
-    "zh-TW": "只有冷氣拂過手背。我已經數不清少喫了幾頓。生活費接連幾周不夠，終於連出門的力氣也沒了。"
+    "zh-TW": "只有冷氣拂過手背。我已經數不清少吃了幾頓。生活費接連幾週不夠，終於連出門的力氣也沒了。"
   },
   "seat": {
     "ko": "바이인 %s  ·  전액 잃으면 %s 남음",
@@ -361,7 +361,7 @@
     "en": "I turned the calendar after my first allowance. %d weeks left. Leaving early would cost six million won. So many dates still to circle.",
     "ja": "最初の手当を受け取ってカレンダーをめくった。あと%d週間。途中で辞めれば600万ウォンを返す。丸をつける日はまだ多い。",
     "zh-CN": "领了第一笔津贴，我翻开日历。还剩%d周。提前离开得退600万韩元。要画圈的日子还多着呢。",
-    "zh-TW": "領了第一筆津貼，我翻開日曆。還剩%d周。提前離開得退600萬韓元。要畫圈的日子還多着呢。"
+    "zh-TW": "領了第一筆津貼，我翻開日曆。還剩%d周。提前離開得退600萬韓元。要畫圈的日子還多著呢。"
   },
   "store_letter": {
     "ko": "점주가 새벽 두 시에 병원으로 갔다. 대타를 부르면 다음 주 내 쉬는 날을 내줘야 한다.",
@@ -550,7 +550,7 @@
     "en": "Correct only my ledger",
     "ja": "自分の帳簿だけ直す",
     "zh-CN": "只改自己的账",
-    "zh-TW": "只改自己的賬"
+    "zh-TW": "只改自己的帳"
   },
   "store_junior": {
     "ko": "신입이 택배 두 개를 바꿔 보냈다. 내 버스는 8분 뒤에 온다.",
@@ -788,7 +788,7 @@
     "en": "Refrigerated truck waits cost twice as much this week. Someone suggests shorter lunches for drivers.",
     "ja": "冷蔵車の待機料が一週で倍に。運転手の昼休みを削る案が出た。",
     "zh-CN": "冷藏车等候费一周翻倍。有人提议缩短司机吃饭时间。",
-    "zh-TW": "冷藏車等候費一週翻倍。有人提議縮短司機喫飯時間。"
+    "zh-TW": "冷藏車等候費一週翻倍。有人提議縮短司機吃飯時間。"
   },
   "office_cost_a": {
     "ko": "상차 순서를 다시 짠다",
@@ -858,7 +858,7 @@
     "en": "Count weeks my cash covers",
     "ja": "現金で暮らせる週を数える",
     "zh-CN": "算现金够几周",
-    "zh-TW": "算現金夠幾周"
+    "zh-TW": "算現金夠幾週"
   },
   "ledger_b": {
     "ko": "먼저 팔 종목을 정한다",
@@ -893,7 +893,7 @@
     "en": "Back home I find one chip in my pocket. Which number goes in the book tonight?",
     "ja": "帰宅してポケットにチップが一枚。今夜何を記す？",
     "zh-CN": "回家在兜里摸到一枚筹码。今晚记哪个数字？",
-    "zh-TW": "回家在兜裏摸到一枚籌碼。今晚記哪個數字？"
+    "zh-TW": "回家在兜裡摸到一枚籌碼。今晚記哪個數字？"
   },
   "table_a": {
     "ko": "남은 생활비를 적고 덮는다",
@@ -1187,7 +1187,7 @@
     "en": "The holiday rota is empty. Everyone has a reason to go home.",
     "ja": "正月のシフトが空白だ。誰にも帰省の理由がある。",
     "zh-CN": "春节排班空着。谁都有回家的理由。",
-    "zh-TW": "春節排班空着。誰都有回家的理由。"
+    "zh-TW": "春節排班空著。誰都有回家的理由。"
   },
   "store_lead_a": {
     "ko": "내가 교대표를 짠다",
@@ -1229,7 +1229,7 @@
     "en": "Five early shifts in a row. Two new hires bring me the last bus timetable.",
     "ja": "早朝班が五行。新人二人が終バスの時間を持ってきた。",
     "zh-CN": "连着五行早班。两个新人拿来末班车时间。",
-    "zh-TW": "連着五行早班。兩個新人拿來末班車時間。"
+    "zh-TW": "連著五行早班。兩個新人拿來末班車時間。"
   },
   "office_lead_a": {
     "ko": "내가 근무표를 다시 짠다",
@@ -1418,7 +1418,7 @@
     "en": "My first badge is still in the depot drawer. They spelled my name wrong.",
     "ja": "現場の引き出しに、名前を間違えられた初日の名札がまだある。",
     "zh-CN": "仓库抽屉里还放着第一天写错我名字的工牌。",
-    "zh-TW": "倉庫抽屜裏還放着第一天寫錯我名字的工牌。"
+    "zh-TW": "倉庫抽屜裡還放著第一天寫錯我名字的工牌。"
   },
   "office_last_a": {
     "ko": "내 서랍에 가져간다",
@@ -1439,7 +1439,7 @@
     "en": "I thought I'd been cut from the morning list. On the back, under “Call first,” I find my name.",
     "ja": "朝の名簿からまた外れたと思った。裏の「先に呼ぶ人」の一番上に僕の名がある。",
     "zh-CN": "还以为早班名单又漏了我。背面“先联系的人”第一行就是我的名字。",
-    "zh-TW": "還以爲早班名單又漏了我。背面「先聯繫的人」第一行就是我的名字。"
+    "zh-TW": "還以為早班名單又漏了我。背面「先聯繫的人」第一行就是我的名字。"
   },
   "field_last_a": {
     "ko": "첫날 같이 일한 형에게 보여 준다",
@@ -1502,7 +1502,7 @@
     "en": "Our first paid deal. The owner wants an exact copy of the shop's old ledger on screen.",
     "ja": "初めての有料契約だ。店主は自分の帳簿と同じ画面を望んでいる。",
     "zh-CN": "第一份付费合同。店主想照搬店里的旧账本。",
-    "zh-TW": "第一份付費合同。店主想照搬店裏的舊賬本。"
+    "zh-TW": "第一份付費合同。店主想照搬店裡的舊帳本。"
   },
   "invoice_a": {
     "ko": "한 가게 전용",
@@ -1565,7 +1565,7 @@
     "en": "The first shop sends the contract back. My handwritten promise is still in the margin.",
     "ja": "一号店が契約書を送り返してきた。余白に前の約束が僕の字で残っていた。",
     "zh-CN": "第一家店寄回合同。页边还写着我上次的承诺。",
-    "zh-TW": "第一家店寄回合同。頁邊還寫着我上次的承諾。"
+    "zh-TW": "第一家店寄回合同。頁邊還寫著我上次的承諾。"
   },
   "renew_a": {
     "ko": "전용으로 갱신",
@@ -1649,7 +1649,7 @@
     "en": "Our first slip sits framed on my desk. On the back are the dates we all got our first paychecks.",
     "ja": "机に最初の伝票が額に入っていた。裏には皆の初給料日が書いてある。",
     "zh-CN": "桌上摆着装裱好的第一张单据。背面写着大家第一次领工资的日期。",
-    "zh-TW": "桌上擺着裝裱好的第一張單據。背面寫着大家第一次領工資的日期。"
+    "zh-TW": "桌上擺著裝裱好的第一張單據。背面寫著大家第一次領工資的日期。"
   },
   "team_a": {
     "ko": "전표를 첫 가게에 돌려준다",
@@ -1670,7 +1670,7 @@
     "en": "For the first time, the shop key knocked against my house key.",
     "ja": "ポケットで初めて家と店の鍵がぶつかった。",
     "zh-CN": "口袋里，家门和店门的钥匙第一次碰到了一起。",
-    "zh-TW": "口袋裏，家門和店門的鑰匙第一次碰到了一起。"
+    "zh-TW": "口袋裡，家門和店門的鑰匙第一次碰到了一起。"
   },
   "result_store_keys_b": {
     "ko": "열쇠는 돌려드렸다. 내일 아침에 몇 시까지 잘 수 있는지부터 셌다.",
@@ -1719,7 +1719,7 @@
     "en": "Magnets on my new desk showed truck numbers. One by one, I put faces to them.",
     "ja": "新しい机に車番の磁石が並ぶ。一つずつ運転手の顔を思い出した。",
     "zh-CN": "新桌上排着写有车号的磁贴。我一个个想起司机的脸。",
-    "zh-TW": "新桌上排着寫有車號的磁貼。我一個個想起司機的臉。"
+    "zh-TW": "新桌上排著寫有車號的磁貼。我一個個想起司機的臉。"
   },
   "result_route_a": {
     "ko": "보온 가방을 돌려줬다. 다음 주 어느 날 쉴지는 아직 내가 정할 수 있다.",
@@ -1740,14 +1740,14 @@
     "en": "I copied the owner's pencil lines onto the screen. I stared at the first payer's name.",
     "ja": "店主の鉛筆の線を画面に移した。初めての振込人の名を見つめた。",
     "zh-CN": "我把店主用铅笔画的格子搬上屏幕，盯着第一个付款人的名字看了很久。",
-    "zh-TW": "我把店主用鉛筆畫的格子搬上屏幕，盯着第一個付款人的名字看了很久。"
+    "zh-TW": "我把店主用鉛筆畫的格子搬上屏幕，盯著第一個付款人的名字看了很久。"
   },
   "result_invoice_b": {
     "ko": "다른 가게도 쓸 수 있게 만들었다. 사장님이 접어 놓은 옛 장부는 한동안 계산대에 남을 것 같다.",
     "en": "Other shops can use it now. The old ledger will stay by this till for a while.",
     "ja": "他店でも使える形にした。古い帳簿はしばらくレジに残りそうだ。",
     "zh-CN": "别家也能用了。这家收银台上的旧账本，看来还得放一阵子。",
-    "zh-TW": "別家也能用了。這家收銀臺上的舊賬本，看來還得放一陣子。"
+    "zh-TW": "別家也能用了。這家收銀臺上的舊帳本，看來還得放一陣子。"
   },
   "result_ownership_a": {
     "ko": "명단을 앞장에 붙였다. 매각 조건이 오면 누가 남을 수 있는지부터 묻기로 했다.",
@@ -1761,7 +1761,7 @@
     "en": "I wrote my stake below the table. Only part of the price belongs to me.",
     "ja": "自分の持分を下に書いた。会社の値段の一部だけが僕の取り分だ。",
     "zh-CN": "我在表下另记了持股比例。公司标价里只有一部分归我。",
-    "zh-TW": "我在表下另記了持股比例。公司標價裏只有一部分歸我。"
+    "zh-TW": "我在表下另記了持股比例。公司標價裡只有一部分歸我。"
   },
   "result_scan_a": {
     "ko": "같은 주소 세 개를 한 번에 넘겼다. 다음부턴 손에 익은 창고와 매장 일에 이 방식을 쓸 수 있다.",
@@ -1789,7 +1789,7 @@
     "en": "The standard form kept one field from that owner's ledger, right at the top.",
     "ja": "共通書式の一行目に、あの店主の欄を一つ残した。",
     "zh-CN": "通用表格的第一行里，我留了一个当年店主用过的栏位。",
-    "zh-TW": "通用表格的第一行裏，我留了一個當年店主用過的欄位。"
+    "zh-TW": "通用表格的第一行裡，我留了一個當年店主用過的欄位。"
   },
   "payback": {
     "ko": "월급 차이만으로 출자금을 메우려면 20개월이 걸린다.",
@@ -1873,7 +1873,7 @@
     "en": "On a slip I had retyped, I found the number of the shop next door.",
     "ja": "打ち直した伝票に隣の店の電話番号があった。",
     "zh-CN": "我重新录入的单据上写着隔壁店的电话。",
-    "zh-TW": "我重新錄入的單據上寫着隔壁店的電話。"
+    "zh-TW": "我重新錄入的單據上寫著隔壁店的電話。"
   },
   "referral1": {
     "ko": "작업비 영수증을 본 옆 가게에서 같은 가격이냐고 물었다.",
@@ -1964,7 +1964,7 @@
     "en": "The returns warehouse dispatch log.",
     "ja": "返品倉庫の出庫簿だ。",
     "zh-CN": "退货仓的发货账。",
-    "zh-TW": "退貨倉的發貨賬。"
+    "zh-TW": "退貨倉的發貨帳。"
   },
   "job_04": {
     "ko": "반복해서 전화한 고객의 녹취록이다.",
@@ -2062,7 +2062,7 @@
     "en": "An order came from an alley missing on the map.",
     "ja": "地図から消えた路地に注文が入った。",
     "zh-CN": "地图上消失的小巷里有人下了单。",
-    "zh-TW": "地圖上消失的小巷裏有人下了單。"
+    "zh-TW": "地圖上消失的小巷裡有人下了單。"
   },
   "store_case0": {
     "ko": "첫차를 타는 손님이, 매일 남는 도시락을 내일도 하나 빼놓아 달라고 한다. 나는 버릴 도시락에 폐기 스티커를 붙이고 있었다.",
@@ -2139,7 +2139,7 @@
     "en": "Head office wants shorter hours. Four dawn sales are filed under daytime.",
     "ja": "本部は深夜の時短を検討中。早朝の四人分が昼の売上に入っていた。",
     "zh-CN": "总部要缩短营业时间。四位清晨客人的账都记在了白班。",
-    "zh-TW": "總部要縮短營業時間。四位清晨客人的賬都記在了白班。"
+    "zh-TW": "總部要縮短營業時間。四位清晨客人的帳都記在了白班。"
   },
   "store_case2_a": {
     "ko": "혼자 남아 전표를 대조한다",
@@ -2335,7 +2335,7 @@
     "en": "His card lay under my lunch. His home number was on the back.",
     "ja": "弁当の下に運転手の名刺があった。裏には自宅の番号。",
     "zh-CN": "饭盒下放着他的名片。背面是家里的号码。",
-    "zh-TW": "飯盒下放着他的名片。背面是家裏的號碼。"
+    "zh-TW": "飯盒下放著他的名片。背面是家裡的號碼。"
   },
   "office_case3_echo1": {
     "ko": "후임이 낡은 서류를 스캔했다. 파일 이름은 기사님의 이름이었다.",
@@ -2601,14 +2601,14 @@
     "en": "Share my annotated mistakes",
     "ja": "失敗を記した写しを渡す",
     "zh-CN": "交出标着错误的副本",
-    "zh-TW": "交出標着錯誤的副本"
+    "zh-TW": "交出標著錯誤的副本"
   },
   "field_case2_b": {
     "ko": "실수까지 적은 사본을 넘긴다",
     "en": "Share my annotated mistakes",
     "ja": "失敗を記した写しを渡す",
     "zh-CN": "交出标着错误的副本",
-    "zh-TW": "交出標着錯誤的副本"
+    "zh-TW": "交出標著錯誤的副本"
   },
   "rider_case2_b": {
     "ko": "헷갈렸던 건물을 지도에 표시해 건넨다",
@@ -2776,13 +2776,13 @@
     "en": "Two more crates came at dawn. This month the factory is on our client list.",
     "ja": "夜明けに箱が二つ増えた。今月から取引先に工場の名が載った。",
     "zh-CN": "黎明多送来两箱货。从本月起客户栏里有了工厂的名字。",
-    "zh-TW": "黎明多送來兩箱貨。從本月起客戶欄裏有了工廠的名字。"
+    "zh-TW": "黎明多送來兩箱貨。從本月起客戶欄裡有了工廠的名字。"
   },
   "route_credit": {
     "ko": "기사님이 배차표를 들고 왔다. “이 순번 덕에 점심 먹었어요.” 교육을 동료에게 맡기면 배차 개선 포상 90만원을 한 번 받는다.",
     "en": "The driver brings the schedule. “I got my lunch break.” Leave training to a colleague and collect a one-time ₩900,000 dispatch award.",
     "ja": "運転手が配車表を持ってきた。「昼飯が食えたよ」。研修を同僚に任せると改善報奨金90万ウォンが一度出る。",
     "zh-CN": "司机拿来了排班表。“终于能吃上午饭了。”将培训交给同事，一次性领取调度改进奖90万韩元。",
-    "zh-TW": "司機拿來了排班表。「終於能喫上午飯了。」將培訓交給同事，一次性領取調度改進獎90萬韓元。"
+    "zh-TW": "司機拿來了排班表。「終於能吃上午飯了。」將培訓交給同事，一次性領取調度改進獎90萬韓元。"
   }
 }

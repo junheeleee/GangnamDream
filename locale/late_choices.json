@@ -606,7 +606,7 @@
     "en": "The phone charge he’d nearly counted twice topped his card statement.",
     "ja": "二重に足しそうになった携帯代が、今度は明細の一番上にあった。",
     "zh-CN": "上次差点重复算的话费，这回排在账单第一行。",
-    "zh-TW": "上次差點重復算的話費，這回排在帳單第一行。"
+    "zh-TW": "上次差點重複算的話費，這回排在帳單第一行。"
   },
   "tradeBack1": {
     "ko": "주식까지 합쳐 보이던 첫 화면에서 예금만 따로 띄웠다.",
@@ -935,7 +935,7 @@
     "en": "On Saturday morning Minjun opened his brokerage app to set aside next week’s bills. It took him three tries to find the amount he could withdraw.\n\nHe’d looked at the app every day and rarely got past the first screen.",
     "ja": "土曜の朝、ミンジュンは来週の支払い分を移そうと証券アプリを開いた。出金できる金額を探して、三度もメニューを開き直した。\n\n毎日見ていたのは最初の画面だけだった。",
     "zh-CN": "周六早上，敏俊打开证券软件，想把下周要用的钱先转出来。翻了三个菜单才找到可取金额。\n\n他天天看的就只有首页。",
-    "zh-TW": "週六早上，敏俊打開證券軟體，想把下周要用的錢先轉出來。翻了三個菜單才找到可取金額。\n\n他天天看的就只有首頁。"
+    "zh-TW": "週六早上，敏俊打開證券軟體，想把下週要用的錢先轉出來。翻了三個菜單才找到可取金額。\n\n他天天看的就只有首頁。"
   },
   "cashout_a": {
     "ko": "생활비 통장에서 나갈 돈부터 센다",
@@ -998,7 +998,7 @@
     "en": "His mother asked him to repeat the name. After a long pause she asked, “Can you catch a ride home from there?”",
     "ja": "母は地名を聞き返した。もう一度言うと、しばらくして「そこから帰りの便はあるの？」と聞いた。",
     "zh-CN": "母亲把地名又问了一遍。他重复了一次。过了好一会儿，母亲问：“那儿有车回家吗？”",
-    "zh-TW": "母親把地名又問了一遍。他重復了一次。過了好一會兒，母親問：「那兒有車回家嗎？」"
+    "zh-TW": "母親把地名又問了一遍。他重複了一次。過了好一會兒，母親問：「那兒有車回家嗎？」"
   },
   "date_ask": {
     "ko": "“우리 만날 때마다 왜 둘 다 뛰어요?” 다은이 물었다.\n\n다음엔 누가 먼저 도착할지 얘기하다가 벌써 둘 다 평소보다 일찍 집을 나설 생각이었다는 걸 알았다.",
@@ -1159,14 +1159,14 @@
     "en": "The calendar reminder was set to repeat every week. It would ring again on Saturday.",
     "ja": "予定は毎週繰り返しになっていた。今週の土曜にもまた鳴る。",
     "zh-CN": "日历提醒设成了每周重复。这个周六又要响了。",
-    "zh-TW": "月曆提醒設成了每周重復。這個週六又要響了。"
+    "zh-TW": "月曆提醒設成了每週重複。這個週六又要響了。"
   },
   "away_a": {
     "ko": "이번 주부터 반복을 끈다",
     "en": "Stop future reminders",
     "ja": "今週から繰り返しを切る",
     "zh-CN": "从这周起取消重复",
-    "zh-TW": "從這周起取消重復"
+    "zh-TW": "從這週起取消重複"
   },
   "away_b": {
     "ko": "알림을 산책 시간으로 바꾼다",
@@ -1551,7 +1551,7 @@
     "en": "Minjun left the referral box blank. The first appointments were next week, all during working hours. How did anyone with a job get here?",
     "ja": "紹介者を空欄にすると、相談予約は来週からだった。こんな時間、仕事のある人はいつ来ればいいんだろう。",
     "zh-CN": "他把介绍人一栏空着。最快下周能预约，全在工作时间。上班的人哪有空去？",
-    "zh-TW": "他把介紹人一欄空著。最快下周能預約，全在工作時間。上班的人哪有空去？"
+    "zh-TW": "他把介紹人一欄空著。最快下週能預約，全在工作時間。上班的人哪有空去？"
   },
   "direct_a": {
     "ko": "첫 상담에 가져갈 질문을 추린다",
@@ -2447,14 +2447,14 @@
     "en": "He turned over the duplicate bank statement. The first thing he put on the blank side was his birthday next week.",
     "ja": "二枚刷った入金明細の一枚を裏返した。白い裏面に真っ先に書いたのは来週の誕生日だった。",
     "zh-CN": "他把多印的那页进账明细翻过来。空白的背面，头一件写上去的是下周的生日。",
-    "zh-TW": "他把多印的那頁進帳明細翻過來。空白的背面，頭一件寫上去的是下周的生日。"
+    "zh-TW": "他把多印的那頁進帳明細翻過來。空白的背面，頭一件寫上去的是下週的生日。"
   },
   "pendingLast1": {
     "ko": "밑줄 쳐 둔 입금 내역을 세 번 더해 봤다. 세 번 다 같았다. 이제 다음 주 생일에 밥 한 끼 먹는다고 치면 얼마가 남지?",
     "en": "He added up the underlined deposits three times. Same total every time. Now, how much would be left if he went out for his birthday next week?",
     "ja": "下線を引いた入金額を三度足した。三度とも同じだ。来週の誕生日に一度外で食べたら、いくら残るかな。",
     "zh-CN": "他把划了线的进账加了三遍。三遍都一样。下周生日出去吃顿饭，还能剩多少？",
-    "zh-TW": "他把划了線的進帳加了三遍。三遍都一樣。下周生日出去吃頓飯，還能剩多少？"
+    "zh-TW": "他把划了線的進帳加了三遍。三遍都一樣。下週生日出去吃頓飯，還能剩多少？"
   },
   "lastSleep": {
     "ko": "알람을 앞당겨 놓고 자던 때는 밤마다 손가락을 접어 가며 셈을 했다. 지금 자면 몇 시간이나 잘 수 있지? 오늘도 시계를 보자마자 손가락부터 접고 있었다.",
@@ -2489,7 +2489,7 @@
     "en": "He opened his calendar to pick a day to sleep in. He pencilled “sleep late” on his birthday next week. He could rub it out if someone made plans with him.",
     "ja": "家でゆっくり眠れる日を探してカレンダーを開いた。来週の誕生日に鉛筆で「朝寝坊」と書いた。約束が入ったら消すつもりだった。",
     "zh-CN": "他翻开日历，想挑一天在家睡个够。下周生日那格，他用铅笔写了个“睡懒觉”。有人约他的话再擦掉。",
-    "zh-TW": "他翻開月曆，想挑一天在家睡個夠。下周生日那格，他用鉛筆寫了個「睡懶覺」。有人約他的話再擦掉。"
+    "zh-TW": "他翻開月曆，想挑一天在家睡個夠。下週生日那格，他用鉛筆寫了個「睡懶覺」。有人約他的話再擦掉。"
   },
   "nightStart": {
     "ko": "새벽 세 시였다. 민준은 방 불을 켜지 않고 휴대폰 계산기에 30억을 찍었다. 눈이 부셔서 밝기를 줄였다.\n\n아버지 빚을 다 갚던 날에도 이렇게 누워서 계산을 했다. 여섯 해 동안 원금에 이자까지 얼마나 냈나. 다음 달부터 그 돈을 고스란히 모으면 몇 살에 집을 살 수 있나.",

@@ -60,7 +60,7 @@
       },
       {
         "text": "從今天這個時間起，重寫已空掉的生活表",
-        "result_text": "{name}想過要不要給沒做到的日子補上記號，最後還是算了。他從今天晚上重新寫起：幾點吃晚飯，明天幾點起，這周什麼時候休息。再做不到，就再寫一遍。\n\n他放下筆，冰箱馬達停了。在考試院時，從來沒有這麼安靜過。"
+        "result_text": "{name}想過要不要給沒做到的日子補上記號，最後還是算了。他從今天晚上重新寫起：幾點吃晚飯，明天幾點起，這週什麼時候休息。再做不到，就再寫一遍。\n\n他放下筆，冰箱馬達停了。在考試院時，從來沒有這麼安靜過。"
       }
     ]
   },
@@ -173,20 +173,20 @@
   {
     "id": "arc_34_routine_trap",
     "title": "固定生活的陷阱",
-    "description": "星期一晚上，{name}沿著行事曆往下看了四週。每週做事的都是那幾天。給同一個人傳的「明天打給你」，對話裡留了三則。他的拇指停在通話鍵上。\n\n他把鬧鐘設在早上6點40分。最後一件事要到晚上11點10分才做完，再走回去把飯煮上，等到能吃都半夜了。\n\n至少把星期四晚上留空，他就能吃頓飯，再打那通電話。也可以從下週的安排裡，拿掉會忙到最晚的那一件。",
+    "description": "星期一晚上，{name}翻看行事曆上接下來的四週。四週裡，工作的日子一模一樣。手機裡，發給同一個人的「明天給你打電話」留著三條。他想著現在打過去也行，又停了手。\n\n早上6點40分起床，晚上11點10分最後一份工作才結束。走回家把米下鍋，就到零點了。\n\n只要空出星期四晚上，就能吃頓飯再打電話。或者，把下週收工最晚的那份工作去掉一個。",
     "description_orthodox": "星期一晚上，{name}翻開接下來四週的行事曆。出門前留11分鐘，午餐後走一圈樓梯。做事的時間照舊。只有答應要打的那通電話，已經往後挪了三次。\n\n早上6點40分鬧鐘響，晚上11點10分才做完最後一件事。回家先吃飯的話，幾點才躺得下來？他伸手在枕頭旁摸充電線。\n\n下個月就要到了。他得決定：先留出一個晚上，還是從下週打算做的事裡減掉一件最晚才會做完的。",
     "description_unorthodox": "星期一晚上，{name}一一看過接下來四週要去的地方。哪天早點收工，空出來的地方就又填進一件工作。他點開對話，對方還在等他回話。連著三次，他傳的都是「今天會晚」。\n\n晚回家的日子，他把飯碗泡在水裡就上床。早起的日子，關鬧鐘的那隻手接著就去拿枕頭旁脫下的襪子。\n\n下個月就要到了。他得決定：先留出一個晚上，還是從下週打算做的事裡減掉一件最晚才會做完的。",
     "description_if_known": {
-      "set_morning_routine": "星期一晚上，{name}把去年的筆記本攤在接下來四週的行事曆旁。「明天早上7點。」每次準時起床他就畫一筆，那一行已經畫滿了。\n\n手機鬧鐘設在早上6點40分。晚上11點10分做完最後一件事，他回家吃飯。說好吃完再打的電話，已經拖了三次。\n\n下個月就要到了。他得決定：先留出一個晚上，還是從下週打算做的事裡減掉一件最晚才會做完的。"
+      "set_morning_routine": "星期一晚上，{name}在接下來四週的行事曆旁邊，翻開了去年的筆記本。「明早7點。」每個準時起床的日子都畫了一道，整整佔滿了一格。\n\n最近，他6點40分就起了。可晚上11點10分收工，回家吃完飯，就沒有時間打電話了。已經拖了三次。\n\n下個月空出一個晚上，還是把下週收工最晚的那份工作去掉一個，得定下來了。"
     },
     "choices": [
       {
-        "text": "其他照舊，把星期四晚上留給吃飯和打電話",
-        "result_text": "{name}把原想星期四晚上做的另一件事，從當天要做的事裡拿掉。吃過飯，他在拖著沒回的對話裡傳了訊息，說明星期四幾點打電話。\n\n其他日子記下的事沒動。星期四晚上不再添別的事，先留給吃飯和打電話。"
+        "text": "空出星期四晚上，吃飯、打電話",
+        "result_text": "{name}畫掉了星期四晚上要做的工作。然後給那個被他拖了三次的人發了簡訊。「星期四晚上8點給你打電話。這次是真的。」\n\n馬上就有了回覆。「說要打電話，這都第四次了。」{name}寫下「我定好鬧鐘了」，這才真的去定了鬧鐘。別的日子，他沒有動。"
       },
       {
-        "text": "把下週想做的事減一件，挑會忙到深夜的那件",
-        "result_text": "{name}從原本想下週繼續做的事裡，找出最可能忙到深夜的那件，把它從下週要做的事裡拿掉。\n\n他在原來的位置寫下想上床睡覺的時間，以及還沒回覆的人的名字。下面沒有再加別的事。"
+        "text": "下週去掉一份做到深夜的工作",
+        "result_text": "{name}從下週的工作裡畫掉了一份要做到深夜的。\n\n空出來的地方，他寫上「12點前睡覺」，又寫了一個還沒回覆的人的名字。沒有再加別的工作。"
       }
     ]
   },
@@ -219,32 +219,32 @@
   {
     "id": "arc_year_one_half",
     "title": "城市養成的習慣",
-    "description": "來首爾第二年的一個晚上，{name}從便利商店冰箱拿了罐咖啡，揉了揉手腕。轉乘走哪座樓梯快、哪裡的屋簷能躲雨、哪家餐廳的燈亮到很晚，現在腳比腦子先知道。\n\n平常到了這個時間，他會喝了咖啡再回去，把沒做完的事做完。明早起來要做什麼，他也心裡有數。可日子一天天照樣過，原本想回頭再看的契約和數字，不知拖過多少回。\n\n他握著冰冷的罐子，又轉了轉手腕。今天要照平常那條路回去，下個月空出一個晚上看看拖著的事，還是今晚就先回去睡覺？",
+    "description": "來首爾第二年的一個晚上，{name}在便利商店冰箱前拿起一罐咖啡，揉了揉手腕。換乘時哪邊樓梯快，哪裡的屋簷能躲雨，哪家餐館開到很晚，現在不用想也知道。\n\n平時這個點，他會喝罐咖啡，回去把沒做完的事做完。明天要做的事也和今天一樣。就這樣，本來想重新看的合約和帳，一次次往後推。\n\n罐子很涼。今天也回去把事情做完，還是下個月空出一個晚上看看那些拖著的東西，還是今天乾脆睡覺，他拿不定主意。",
     "choices": [
       {
         "text": "把今天的事做完，明天照常起床",
         "result_text": "{name}坐在便利商店的階梯上，確認了明天第一個鬧鐘。幾點出門、明天頭一件事做什麼，都沒改。他站起來，要去把今天沒做完的事做完。\n\n從階梯上站起來時，剛彎過一會兒的膝蓋有點僵。咖啡還是冰的。"
       },
       {
-        "text": "下個月空出晚上，重看一直拖著沒看的契約和數字",
-        "result_text": "{name}挑了下個月的一個晚上，打算回頭看看拖著沒看的契約和數字。本來想再寫一件那天要做的事，最後停了手。\n\n他在罐裝咖啡的收據背面，只寫下最先要確認的一件事。"
+        "text": "下個月空出一個晚上，看看一直拖著的合約",
+        "result_text": "{name}決定下個月空出一個晚上，重新看看拖著的合約和帳。他本想再多寫幾件那天要做的事，又算了。\n\n在咖啡收據背面，他只寫了最先要確認的一件事。"
       },
       {
         "text": "今天先關掉行程表，連明早的鬧鐘也關掉",
-        "result_text": "{name}關掉行程表，也關了明天第一個鬧鐘。沒有事後在沒完成的那一行補上勾號。\n\n他沒買罐裝咖啡，改買水慢慢喝。在便利商店燈光下，好一陣子，沒有打開任何畫面。今天的空格，只留下休息過的紀錄。"
+        "result_text": "{name}闔上日程表，關掉了明天的第一個鬧鐘。沒做完的事，就讓它沒做完。\n\n他沒買咖啡，買了瓶水慢慢喝。一直到回家，手機都沒有從口袋裡拿出來。"
       }
     ]
   },
   {
     "id": "arc_34_two_years_in",
     "title": "第二年的記憶",
-    "description": "站在玄關前，握住口袋裡的鑰匙。這是在首爾度過第二年時，漸漸習慣的動作。\n\n鑰匙齒壓著手指內側。地鐵路線、開到很晚的湯飯店、哪家便利商店便宜，現在身體比腦袋更早知道。站在門前伸手摸口袋，也沒有了遲疑。\n\n在這裡過的日子，忽然顯得很長。現在，算是首爾人了嗎。\n\n鬆開鑰匙，手指上留下紅色的壓痕。首爾依然陌生，故鄉也不再像從前熟悉。{name}用那隻手開了門。",
+    "description": "他在門口摸口袋裡的鑰匙。來首爾第二年，這個動作少說也做過幾百次了。\n\n地鐵在哪裡換乘，哪家湯飯店開到很晚，哪家便利商店便宜，現在他全知道。\n\n那麼，自己算是首爾人了嗎？\n\n這個他說不準。回昌原去，也不像從前那樣了。{name}轉動鑰匙，打開了門。",
     "description_orthodox": "站在玄關前，握住口袋裡的鑰匙。這是在首爾度過第二年時，漸漸習慣的動作。\n\n在手機上叫出今天的餘額。為了不讓握著鑰匙的手擋住畫面，重新調整了拿手機的姿勢。手指被鑰匙齒壓出的痕跡，與畫面上的數字並列在眼前。\n\n覺得不夠的念頭，沒那麼容易消失。{name}再讀了一遍數字，把手機收進口袋。鑰匙碰著掌心，輕輕抵了一下。",
     "description_unorthodox": "站在玄關前，握住口袋裡的鑰匙。這是在首爾度過第二年時，漸漸習慣的動作。\n\n剛來時和現在，有什麼不一樣。{name}把鑰匙在掌心轉了一下，齒尖擦過皮膚。\n\n沒那麼怕了。來往路上熟悉的招牌之間，仍有沒走熟的路。比起「機會」這個詞，更先想弄清楚的是，後面會附帶什麼條件。手裡的鑰匙有些冰涼。",
     "choices": [
       {
-        "text": "握住口袋裡的鑰匙。身體先記熟了首爾",
-        "result_text": "轉乘通道、開到很晚的餐廳、能躲雨的屋簷，比念頭更先浮現。\n\n不能說自己成了首爾人。但身體已經知道，在這座城市該怎麼過一天。"
+        "text": "覺得自己已經挺習慣首爾了",
+        "result_text": "在哪裡換乘，哪家餐館開到很晚，下雨時能跑到哪個屋簷下，他馬上就能想起來。\n\n雖然還算不上首爾人，但現在已經很少迷路了。"
       },
       {
         "text": "想想最熟的那條路上，還沒走過的方向",
@@ -467,54 +467,54 @@
       },
       {
         "text": "先試著寫下現在擁有的東西",
-        "result_text": "在便條紙上列出錢、技能、要聯絡的對象。每個項目旁邊，只填現在能確認的事；沒有把握的欄位，就先留白。\n\n並不急著填滿所有項目。比起把一頁寫得更長，先寫下符合現在實情的話更重要。\n\n{name}在下一個要確認的項目底下畫線，摺好清單，放進錢包。摺起的紙太厚，錢包沒辦法一次闔上。用手掌壓著合起來，再放進口袋。"
+        "result_text": "{name}在便條上寫下錢、手藝、能聯絡的人。旁邊只寫現在確定的，不太清楚的就空著。\n\n空格很多，他也沒有硬填。\n\n他在下次要確認的一項下面畫了線，把便條折起來放進皮夾。皮夾變厚了，不太合得上。"
       }
     ],
     "description_if_known": {
-      "envy_released": "三年過去了。三十六歲的午後，{name}站在江南的斑馬線前等號誌。人潮從玻璃大樓間湧出。\n\n離期限已經不到兩年。這條路是對的嗎？還是因為已經花了三年，所以想相信它是對的？\n\n曾經放下羨慕，試著用自己的話重新寫過自己的故事。此刻，身旁那人的鞋先踏進車道。{name}的腳仍留在人行道邊緣，抬頭看著號誌。在心裡說了一次今天要走過去的理由。\n\n號誌變換了一次。",
-      "envy_still_burning": "三年過去了。三十六歲的午後，{name}站在江南的斑馬線前等號誌。人潮從玻璃大樓間湧出。\n\n離期限已經不到兩年。這條路是對的嗎？還是因為已經花了三年，所以想相信它是對的？\n\n當初決定累了也繼續走時，留下了一句「等著瞧」。現在在心裡說起這句話，下顎便繃緊了。{name}鬆開牙關，吐出氣。後方走近的鞋聲，在人行道邊停了下來。\n\n號誌變了。{name}感覺到重量壓在前腳上。在抬起仍留在人行道上的腳跟前，又望向對面一次。",
-      "trusting_instinct": "三年過去了。三十六歲的午後，{name}站在江南的斑馬線前等號誌。人潮從玻璃大樓間湧出。\n\n離期限已經不到兩年。這條路是對的嗎？還是因為已經花了三年，所以想相信它是對的？\n\n曾有個似曾相識的夜晚，自己決定相信身體先知道的答案。現在腦中仍在計算可能性與損失，腳尖卻已微微轉向其中一邊。\n\n號誌變換了一次。{name}得決定，是把那份傾向當成衝動抹去，還是把它視為長久累積的感覺，接納下來。"
+      "envy_released": "來首爾3年了，{name}已經三十六歲。那天下午，他站在江南的斑馬線前，對面的玻璃門裡湧出一大群人。\n\n剩下的時間不到2年。是現在還想走這條路，還是捨不得已經走到這裡，他也說不清。\n\n他曾經決定不再羨慕老同學，在筆記本裡寫下一行，自己為什麼想去江南。{name}想了想，那個理由現在還對不對。\n\n信號燈變了一次。",
+      "envy_still_burning": "來首爾3年了，{name}已經三十六歲。那天下午，他站在江南的斑馬線前，對面的玻璃門裡湧出一大群人。\n\n剩下的時間不到2年。是現在還想走這條路，還是捨不得已經走到這裡，他也說不清。\n\n以前決定再累也要走下去的時候，他嘟囔過一句「等著瞧」。現在在心裡又說了一遍，{name}發現自己不知不覺咬緊了牙。\n\n信號燈變了一次。",
+      "trusting_instinct": "來首爾3年了，{name}已經三十六歲。那天下午，他站在江南的斑馬線前，對面的玻璃門裡湧出一大群人。\n\n剩下的時間不到2年。是現在還想走這條路，還是捨不得已經走到這裡，他也說不清。\n\n有一回，他覺得這種事以前也發生過，那天他信了感覺，沒信計算。現在腦子裡也還在盤算，可{name}的心已經偏向了一邊。\n\n信號燈變了一次。"
     }
   },
   {
     "id": "arc_year_three_half",
     "title": "三行的代價",
-    "description": "星期天晚上，{name}只留一盞燈，把這個季節的便條按日期攤在地板上。約定、身體、家人。手機日曆與付款紀錄擺在旁邊，逐一核對日期。\n\n要抄下一個日期時，紙的邊緣捲了起來。{name}用手肘壓住，接著寫完最後的數字。手臂移開後，壓過的地方留著淡淡的摺痕。\n\n{name}拿尺畫了三行。沒有留下日期的格子，只畫上斜線。",
+    "description": "星期天晚上，{name}只留了一盞燈，把這個季節寫的便條攤在地上。約定、身體、家人。他看著手機行事曆和付款紀錄，一個一個對日期。\n\n要抄下來時，紙邊捲了起來。{name}用手臂肘壓著，寫完了。\n\n弄不清日期的格子，他只畫了一道斜線。",
     "choices": [
       {
         "text": "把便條摺起，夾進筆記本第一頁",
-        "result_text": "做完事情的時間、錯過的日期，紀錄上還看得清楚的，他才抄下來。空著的地方就留白。\n\n三行字下面還有一點空間。{name}沒寫總計，把筆放下。\n\n他把紙摺成長條，夾進手冊的第一頁。等地上的東西都收好了，闔起的手冊還露出小小一角白紙。"
+        "result_text": "{name}只把認得出的日期和時間抄進筆記本。不清楚的地方就空著。\n\n寫完以後，他把便條折成長條。\n\n夾進第一頁再闔上，紙邊露出來一點。"
       }
     ],
     "description_if_known": {
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，守住了四點和父親通話的約定。另外兩個時間，就這樣過去了。手發抖的那個凌晨，打開門，接受了幫助。在家人的餐桌前，和同行的人並排坐著。\n\n便條之間夾著那天餐廳的一個擦手巾外包裝。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，守住了四點和父親通話的約定。另外兩個時間，就這樣過去了。手發抖的那個凌晨，打開門，接受了幫助。獨自去了家人的聚餐。\n\n獨自去餐廳那天的交通卡紀錄，在便條最底下。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_missed": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，守住了四點和父親通話的約定。另外兩個時間，就這樣過去了。手發抖的那個凌晨，打開門，接受了幫助。沒能赴家人約好的晚餐。\n\n和家人約好的星期六晚餐欄裡，只寫著餐廳名稱。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，守住了四點和父親通話的約定。另外兩個時間，就這樣過去了。手發抖的那個凌晨，先把要交的檔案送了出去。在家人的餐桌前，和同行的人並排坐著。\n\n便條之間夾著那天餐廳的一個擦手巾外包裝。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，守住了四點和父親通話的約定。另外兩個時間，就這樣過去了。手發抖的那個凌晨，先把要交的檔案送了出去。獨自去了家人的聚餐。\n\n獨自去餐廳那天的交通卡紀錄，在便條最底下。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_missed": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，守住了四點和父親通話的約定。另外兩個時間，就這樣過去了。手發抖的那個凌晨，先把要交的檔案送了出去。沒能赴家人約好的晚餐。\n\n和家人約好的星期六晚餐欄裡，只寫著餐廳名稱。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，守住了四點和父親通話的約定。另外兩個時間，就這樣過去了。手發抖的那個凌晨，關上門，獨自撐著。在家人的餐桌前，和同行的人並排坐著。\n\n便條之間夾著那天餐廳的一個擦手巾外包裝。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，守住了四點和父親通話的約定。另外兩個時間，就這樣過去了。手發抖的那個凌晨，關上門，獨自撐著。獨自去了家人的聚餐。\n\n獨自去餐廳那天的交通卡紀錄，在便條最底下。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_missed": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，守住了四點和父親通話的約定。另外兩個時間，就這樣過去了。手發抖的那個凌晨，關上門，獨自撐著。沒能赴家人約好的晚餐。\n\n和家人約好的星期六晚餐欄裡，只寫著餐廳名稱。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，錯過父親的通話和交易審閱，去了剩下的一個地方。手發抖的那個凌晨，打開門，接受了幫助。在家人的餐桌前，和同行的人並排坐著。\n\n便條之間夾著那天餐廳的一個擦手巾外包裝。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，錯過父親的通話和交易審閱，去了剩下的一個地方。手發抖的那個凌晨，打開門，接受了幫助。獨自去了家人的聚餐。\n\n獨自去餐廳那天的交通卡紀錄，在便條最底下。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_missed": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，錯過父親的通話和交易審閱，去了剩下的一個地方。手發抖的那個凌晨，打開門，接受了幫助。沒能赴家人約好的晚餐。\n\n和家人約好的星期六晚餐欄裡，只寫著餐廳名稱。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，錯過父親的通話和交易審閱，去了剩下的一個地方。手發抖的那個凌晨，先把要交的檔案送了出去。在家人的餐桌前，和同行的人並排坐著。\n\n便條之間夾著那天餐廳的一個擦手巾外包裝。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，錯過父親的通話和交易審閱，去了剩下的一個地方。手發抖的那個凌晨，先把要交的檔案送了出去。獨自去了家人的聚餐。\n\n獨自去餐廳那天的交通卡紀錄，在便條最底下。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_missed": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，錯過父親的通話和交易審閱，去了剩下的一個地方。手發抖的那個凌晨，先把要交的檔案送了出去。沒能赴家人約好的晚餐。\n\n和家人約好的星期六晚餐欄裡，只寫著餐廳名稱。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，錯過父親的通話和交易審閱，去了剩下的一個地方。手發抖的那個凌晨，關上門，獨自撐著。在家人的餐桌前，和同行的人並排坐著。\n\n便條之間夾著那天餐廳的一個擦手巾外包裝。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，錯過父親的通話和交易審閱，去了剩下的一個地方。手發抖的那個凌晨，關上門，獨自撐著。獨自去了家人的聚餐。\n\n獨自去餐廳那天的交通卡紀錄，在便條最底下。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_missed": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，錯過父親的通話和交易審閱，去了剩下的一個地方。手發抖的那個凌晨，關上門，獨自撐著。沒能赴家人約好的晚餐。\n\n和家人約好的星期六晚餐欄裡，只寫著餐廳名稱。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_care&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，在審閱室裡把交易原文讀到最後。父親的通話和別的約定，就這樣過去了。手發抖的那個凌晨，打開門，接受了幫助。在家人的餐桌前，和同行的人並排坐著。\n\n便條之間夾著那天餐廳的一個擦手巾外包裝。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_care&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，在審閱室裡把交易原文讀到最後。父親的通話和別的約定，就這樣過去了。手發抖的那個凌晨，打開門，接受了幫助。獨自去了家人的聚餐。\n\n獨自去餐廳那天的交通卡紀錄，在便條最底下。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_care&arc_y4_family_missed": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，在審閱室裡把交易原文讀到最後。父親的通話和別的約定，就這樣過去了。手發抖的那個凌晨，打開門，接受了幫助。沒能赴家人約好的晚餐。\n\n和家人約好的星期六晚餐欄裡，只寫著餐廳名稱。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_deadline&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，在審閱室裡把交易原文讀到最後。父親的通話和別的約定，就這樣過去了。手發抖的那個凌晨，先把要交的檔案送了出去。在家人的餐桌前，和同行的人並排坐著。\n\n便條之間夾著那天餐廳的一個擦手巾外包裝。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_deadline&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，在審閱室裡把交易原文讀到最後。父親的通話和別的約定，就這樣過去了。手發抖的那個凌晨，先把要交的檔案送了出去。獨自去了家人的聚餐。\n\n獨自去餐廳那天的交通卡紀錄，在便條最底下。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_deadline&arc_y4_family_missed": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，在審閱室裡把交易原文讀到最後。父親的通話和別的約定，就這樣過去了。手發抖的那個凌晨，先把要交的檔案送了出去。沒能赴家人約好的晚餐。\n\n和家人約好的星期六晚餐欄裡，只寫著餐廳名稱。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_alone&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，在審閱室裡把交易原文讀到最後。父親的通話和別的約定，就這樣過去了。手發抖的那個凌晨，關上門，獨自撐著。在家人的餐桌前，和同行的人並排坐著。\n\n便條之間夾著那天餐廳的一個擦手巾外包裝。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_alone&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，在審閱室裡把交易原文讀到最後。父親的通話和別的約定，就這樣過去了。手發抖的那個凌晨，關上門，獨自撐著。獨自去了家人的聚餐。\n\n獨自去餐廳那天的交通卡紀錄，在便條最底下。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_alone&arc_y4_family_missed": "星期天晚上，{name}把這個季節的便條依日期攤在地板上。三個時間撞在一起的星期六，在審閱室裡把交易原文讀到最後。父親的通話和別的約定，就這樣過去了。手發抖的那個凌晨，關上門，獨自撐著。沒能赴家人約好的晚餐。\n\n和家人約好的星期六晚餐欄裡，只寫著餐廳名稱。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen": "星期天晚上，{name}只勉強認出了三份紀錄的標題。走過約定、身體、家人那些日子的事實還在，但寫著每件事怎麼收場的便條，已經被水浸濕暈開了。\n\n{name}沒有硬去辨認暈開的格子。只抄下還看得清的時間，其餘留作空白，留到下個月。"
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他四點和父親通了電話。另外兩個約沒能赴。手發抖的那個凌晨，他接受了幫助。和家人吃晚飯那天，是兩個人一起去的。\n\n便條中間夾著那天從餐館帶回來的濕巾袋。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他四點和父親通了電話。另外兩個約沒能赴。手發抖的那個凌晨，他接受了幫助。和家人吃晚飯那天，是他一個人去的。\n\n最下面是那天去餐館時的交通卡紀錄。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_missed": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他四點和父親通了電話。另外兩個約沒能赴。手發抖的那個凌晨，他接受了幫助。約好和家人吃晚飯那天，他沒能去。\n\n那個星期六的格子裡，只寫著餐館的名字。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他四點和父親通了電話。另外兩個約沒能赴。手發抖的那個凌晨，他沒去醫院，先把文件發了出去。和家人吃晚飯那天，是兩個人一起去的。\n\n便條中間夾著那天從餐館帶回來的濕巾袋。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他四點和父親通了電話。另外兩個約沒能赴。手發抖的那個凌晨，他沒去醫院，先把文件發了出去。和家人吃晚飯那天，是他一個人去的。\n\n最下面是那天去餐館時的交通卡紀錄。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_missed": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他四點和父親通了電話。另外兩個約沒能赴。手發抖的那個凌晨，他沒去醫院，先把文件發了出去。約好和家人吃晚飯那天，他沒能去。\n\n那個星期六的格子裡，只寫著餐館的名字。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他四點和父親通了電話。另外兩個約沒能赴。手發抖的那個凌晨，他關上門，一個人撐了過去。和家人吃晚飯那天，是兩個人一起去的。\n\n便條中間夾著那天從餐館帶回來的濕巾袋。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他四點和父親通了電話。另外兩個約沒能赴。手發抖的那個凌晨，他關上門，一個人撐了過去。和家人吃晚飯那天，是他一個人去的。\n\n最下面是那天去餐館時的交通卡紀錄。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_missed": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他四點和父親通了電話。另外兩個約沒能赴。手發抖的那個凌晨，他關上門，一個人撐了過去。約好和家人吃晚飯那天，他沒能去。\n\n那個星期六的格子裡，只寫著餐館的名字。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他沒能給父親打電話，也沒去看合約，去了剩下的那一處。手發抖的那個凌晨，他接受了幫助。和家人吃晚飯那天，是兩個人一起去的。\n\n便條中間夾著那天從餐館帶回來的濕巾袋。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他沒能給父親打電話，也沒去看合約，去了剩下的那一處。手發抖的那個凌晨，他接受了幫助。和家人吃晚飯那天，是他一個人去的。\n\n最下面是那天去餐館時的交通卡紀錄。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_missed": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他沒能給父親打電話，也沒去看合約，去了剩下的那一處。手發抖的那個凌晨，他接受了幫助。約好和家人吃晚飯那天，他沒能去。\n\n那個星期六的格子裡，只寫著餐館的名字。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他沒能給父親打電話，也沒去看合約，去了剩下的那一處。手發抖的那個凌晨，他沒去醫院，先把文件發了出去。和家人吃晚飯那天，是兩個人一起去的。\n\n便條中間夾著那天從餐館帶回來的濕巾袋。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他沒能給父親打電話，也沒去看合約，去了剩下的那一處。手發抖的那個凌晨，他沒去醫院，先把文件發了出去。和家人吃晚飯那天，是他一個人去的。\n\n最下面是那天去餐館時的交通卡紀錄。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_missed": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他沒能給父親打電話，也沒去看合約，去了剩下的那一處。手發抖的那個凌晨，他沒去醫院，先把文件發了出去。約好和家人吃晚飯那天，他沒能去。\n\n那個星期六的格子裡，只寫著餐館的名字。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他沒能給父親打電話，也沒去看合約，去了剩下的那一處。手發抖的那個凌晨，他關上門，一個人撐了過去。和家人吃晚飯那天，是兩個人一起去的。\n\n便條中間夾著那天從餐館帶回來的濕巾袋。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他沒能給父親打電話，也沒去看合約，去了剩下的那一處。手發抖的那個凌晨，他關上門，一個人撐了過去。和家人吃晚飯那天，是他一個人去的。\n\n最下面是那天去餐館時的交通卡紀錄。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_missed": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他沒能給父親打電話，也沒去看合約，去了剩下的那一處。手發抖的那個凌晨，他關上門，一個人撐了過去。約好和家人吃晚飯那天，他沒能去。\n\n那個星期六的格子裡，只寫著餐館的名字。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_care&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他在審閱室把合約讀到了最後。沒能和父親通話，另一個約也沒赴。手發抖的那個凌晨，他接受了幫助。和家人吃晚飯那天，是兩個人一起去的。\n\n便條中間夾著那天從餐館帶回來的濕巾袋。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_care&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他在審閱室把合約讀到了最後。沒能和父親通話，另一個約也沒赴。手發抖的那個凌晨，他接受了幫助。和家人吃晚飯那天，是他一個人去的。\n\n最下面是那天去餐館時的交通卡紀錄。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_care&arc_y4_family_missed": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他在審閱室把合約讀到了最後。沒能和父親通話，另一個約也沒赴。手發抖的那個凌晨，他接受了幫助。約好和家人吃晚飯那天，他沒能去。\n\n那個星期六的格子裡，只寫著餐館的名字。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_deadline&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他在審閱室把合約讀到了最後。沒能和父親通話，另一個約也沒赴。手發抖的那個凌晨，他沒去醫院，先把文件發了出去。和家人吃晚飯那天，是兩個人一起去的。\n\n便條中間夾著那天從餐館帶回來的濕巾袋。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_deadline&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他在審閱室把合約讀到了最後。沒能和父親通話，另一個約也沒赴。手發抖的那個凌晨，他沒去醫院，先把文件發了出去。和家人吃晚飯那天，是他一個人去的。\n\n最下面是那天去餐館時的交通卡紀錄。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_deadline&arc_y4_family_missed": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他在審閱室把合約讀到了最後。沒能和父親通話，另一個約也沒赴。手發抖的那個凌晨，他沒去醫院，先把文件發了出去。約好和家人吃晚飯那天，他沒能去。\n\n那個星期六的格子裡，只寫著餐館的名字。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_alone&arc_y4_family_attended_together": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他在審閱室把合約讀到了最後。沒能和父親通話，另一個約也沒赴。手發抖的那個凌晨，他關上門，一個人撐了過去。和家人吃晚飯那天，是兩個人一起去的。\n\n便條中間夾著那天從餐館帶回來的濕巾袋。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_alone&arc_y4_family_attended_alone": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他在審閱室把合約讀到了最後。沒能和父親通話，另一個約也沒赴。手發抖的那個凌晨，他關上門，一個人撐了過去。和家人吃晚飯那天，是他一個人去的。\n\n最下面是那天去餐館時的交通卡紀錄。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_alone&arc_y4_family_missed": "星期天晚上，{name}把這個季節寫的便條按日期攤在地上。三個約撞在一起的那個星期六，他在審閱室把合約讀到了最後。沒能和父親通話，另一個約也沒赴。手發抖的那個凌晨，他關上門，一個人撐了過去。約好和家人吃晚飯那天，他沒能去。\n\n那個星期六的格子裡，只寫著餐館的名字。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen": "星期天晚上，{name}把三張便條攤在地上。約定、身體、家人。可紙被水浸濕，字都洇開了。寫著那天怎麼做的地方，已經看不清了。\n\n{name}只抄下還能認出的時間，其餘的空著。"
     },
     "description_memory_if_known": {
       "arc_y4_three_promises_seen": "那個星期六，三個約撞在了一起。{name}給赴了的約畫了線，沒赴的，就寫上為什麼沒去成。"
@@ -923,7 +923,7 @@
     "choices": [
       {
         "text": "把17億韓元的物件加入收藏",
-        "result_text": "在地圖上標出位置。離2號線車站步行8分鐘。朝南。33坪。\n\n照片裡的客廳空無一人。第一次開始計算，把現有資產換成現金、繳完稅後，能在那間空客廳裡擺些什麼。\n\n收藏清單裡留下了一筆物件。模糊的江南，第一次成了地址。"
+        "result_text": "他在地圖上看了位置。離2號線地鐵站步行8分鐘。朝南。33坪。\n\n照片裡的客廳空著。要是把現在的東西都換成現金，再交完稅，那裡還放得下一張沙發嗎？{name}第一次這樣算。\n\n收藏裡多了一套房子。以前他想到的只是江南，現在，那個家第一次有了地址。"
       },
       {
         "text": "關掉App",
@@ -931,7 +931,7 @@
       },
       {
         "text": "點開25億韓元的物件",
-        "result_text": "反正只去這一次。那就好好去。放大了25億韓元物件的格局圖。\n\n一間房可以讓父親上來時住，另一間也可以空著。原本數著數字的手，第一次安排起將在裡面生活的人。\n\n30億韓元。在紙上重新寫下的目標金額下面，第一次出現了家的形狀。"
+        "result_text": "反正就買這一次，要買就買好的。他放大了那套25億韓元房子的格局圖。\n\n一間可以留給父親來的時候住，另一間空著也行。那個家裡會住著誰，他還是第一次想。\n\n寫成目標的30億韓元，第一次看起來像一個家。"
       }
     ]
   },
@@ -1084,7 +1084,7 @@
     "choices": [
       {
         "text": "把17億韓元的物件加入收藏",
-        "result_text": "在地圖上標出位置。離2號線車站步行8分鐘。朝南。33坪。\n\n照片裡的客廳空無一人。第一次開始計算，把現有資產換成現金、繳完稅後，能在那間空客廳裡擺些什麼。\n\n收藏清單裡留下了一筆物件。模糊的江南，第一次成了地址。"
+        "result_text": "他在地圖上看了位置。離2號線地鐵站步行8分鐘。朝南。33坪。\n\n照片裡的客廳空著。要是把現在的東西都換成現金，再交完稅，那裡還放得下一張沙發嗎？{name}第一次這樣算。\n\n收藏裡多了一套房子。以前他想到的只是江南，現在，那個家第一次有了地址。"
       },
       {
         "text": "關掉App",
@@ -1092,7 +1092,7 @@
       },
       {
         "text": "點開25億韓元的物件",
-        "result_text": "反正只去這一次。那就好好去。放大了25億韓元物件的格局圖。\n\n手指停在一間房上。以前，大概會把那裡當成父親來首爾時住的房間。父親已經不可能再來了。即使如此，也沒辦法立刻用別人的名字填上那個空格。\n\n30億韓元。在紙上重新寫下的目標金額下面，同時出現了家的形狀，以及一個要空著的位置。"
+        "result_text": "反正就買這一次，要買就買好的。他放大了那套25億韓元房子的格局圖。\n\n手指停在了其中一間上。要是以前，他會想這是父親來首爾時住的房間。現在父親來不了了。那間房該給誰住，他一時想不出來。\n\n寫成目標的30億韓元，第一次看起來像一個家。有一間房空著。"
       }
     ]
   },
@@ -1170,19 +1170,19 @@
   {
     "id": "arc_daeun_trace",
     "title": "多恩的痕跡",
-    "description": "深夜，便利商店的自動門一開，熟悉的迎賓聲便響起。{name}正從冰箱拿出罐裝咖啡，望向櫃台時停住了。\n\n多恩總是站著的螢幕前，換了另一個工讀生。一樣的制服，一樣的名牌位置，看著客人的表情卻完全不同。從前{name}來裝泡麵的熱水，多恩會先開口；結完帳，也還會再找一句話說。\n\n現在櫃台只剩掃描條碼的聲音。罐子表面的冰涼水珠沾濕了手心。直到一切結束，才發現已經數不清在那裡聊過多少次。",
+    "description": "深夜推開便利商店的門，響起了熟悉的聲音。{name}從冰箱裡拿咖啡時，往櫃檯看了一眼。\n\n多恩一直站的地方，站著另一個店員。穿著一樣的制服，名牌也別在一樣的地方。以前{name}來接泡麵的熱水，多恩總是先跟他說話。結完帳，也總要再多說一句。\n\n今天只有掃條碼的聲音。{name}想數數在這裡和多恩說過多少次話，又算了。",
     "choices": [
       {
         "text": "只付罐裝咖啡的錢",
-        "result_text": "只結了罐裝咖啡的帳。工讀生問要不要收據，{name}搖了搖頭。想著都已經過去了，走出自動門。\n\n走到巷子盡頭時，咖啡已經喝完。想分清楚懷念的是那段日子，還是多恩，嘴裡的味道卻早已溫吞。"
+        "result_text": "他只結了咖啡的帳。店員問：「要收據嗎？」{name}搖了搖頭。\n\n走到巷子盡頭，咖啡已經喝完了。是懷念那段日子，還是想見多恩，他也說不清。"
       },
       {
-        "text": "在原地站了一會兒",
-        "result_text": "在櫃台前站了一會兒，工讀生問：「還需要什麼嗎？」{name}回答：「不用了。」\n\n如果是以前，多恩不會任由那段沉默過去吧。會說看起來很累，還是又喝罐裝咖啡了？想不起確切的句子。\n\n{name}離開櫃台。聲音漸漸淡忘，等待她說話的習慣，卻還留在身體裡。"
+        "text": "在櫃檯前站一會兒",
+        "result_text": "他在櫃檯前站了一會兒，店員問：「還需要什麼嗎？」{name}說：「沒有。」\n\n要是多恩，不會就這麼讓他走。她會說他看起來很累，還是會說怎麼又是罐裝咖啡？\n\n{name}離開了櫃檯。總覺得會有人在背後跟他說話，走到門口，他又回頭看了一眼。"
       },
       {
         "text": "給多恩打下「過得好嗎？」",
-        "result_text": "拿出手機，打下「最近好嗎？」拇指在傳送鈕上停了很久。分不清傳出去是留戀還是問候，不傳是禮貌還是害怕。\n\n最後刪掉了那句話。對方大概連正在輸入的提示都沒看見。\n\n自動門打開，冷風吹了進來。{name}一句話也沒傳出去，就離開了便利商店，只有空白的對話視窗在口袋裡跟著移動。"
+        "result_text": "他拿出手機，寫了「過得好嗎？」。正要按發送，又停住了。現在發過去，多恩可能會為難。\n\n最後還是刪了。\n\n自動門打開，冷風吹了進來。{name}把咖啡塞進大衣口袋，走出了便利商店。"
       }
     ]
   },
@@ -1426,30 +1426,30 @@
   {
     "id": "arc_37_ending_peace",
     "title": "無論怎麼結束",
-    "description": "星期二晚上10點47分，{name}停在江南大路長長的斑馬線前。雨停了，玻璃大樓之間透出公寓的燈光。剛到首爾的第一年，走在同一條路上，只會抬頭看價格；今天，手機的一個畫面上卻同時疊著最後一次合約執行的時間、資產總額，還有那些尚未回覆的對話視窗。\n\n剩下的時間不長。有沒有超過30億韓元，看螢幕上一行就知道；借過誰的名字、把誰的電話往後延，卻不在總額裡。\n\n行人綠燈亮起，綠色數字27開始倒數。{name}決定，不用「無論怎麼結束，都是我的」這句話蓋過這些年。",
+    "description": "星期二晚上10點47分，{name}停在江南大路長長的斑馬線前。雨剛停，高樓之間露出公寓的燈光。剛來首爾那年，他也站在這條路上，想過那些房子得多少錢。\n\n剩下的時間不多了。有沒有存到30億韓元，打開手機就知道。可欠了誰的人情，沒接到誰的電話，那上面看不到。\n\n行人綠燈亮了，數字從27開始往下跳。過馬路之前，{name}想在手機裡至少留下一樣東西。",
     "choices": [
       {
-        "text": "寫下並鎖定一條守到最後也不跨越的底線",
-        "result_text": "{name}在備忘錄第一行寫下「不在未經同意時，把別人的名字拿來當條件」，並鎖定編輯。儲存時間記下的那刻，號誌指著19。\n\n一條底線，不會代替自己完成最後的合約。但往後一旦跨越，就不能再說不知道。{name}握著手機，踩上斑馬線的第一道白格。"
+        "text": "寫下一件絕不會做的事，鎖起來",
+        "result_text": "{name}在備忘錄裡寫下「未經允許，不用別人的名字」，上了鎖。信號燈還剩19秒。\n\n寫下這句話，合約也不會自己簽完。可往後，他就不能說自己不知道了。{name}踏上了斑馬線的第一條白線。"
       },
       {
-        "text": "把33歲時50萬韓元的餘額與今天的帳本放在同一個畫面，留下日期",
-        "result_text": "{name}找到剛到首爾第一天、餘額50萬韓元的截圖，放在今天的帳本旁。沒有在兩個數字之間加上解釋，只留下日期和帳戶名稱，存了起來。\n\n差距很大，但兩者都無法加總過去五年裡的人和身體。關掉畫面，建築物的燈光疊上黑色玻璃。{name}把那張截圖移到最後結算資料夾的第一頁。"
+        "text": "把剛到首爾那天的50萬韓元餘額貼在今天的帳本旁邊，存下來",
+        "result_text": "{name}找出剛到首爾第一天截下的餘額。50萬韓元。他把它貼在今天的帳本旁邊，讓日期露出來，存了下來。\n\n差得挺多。可這5年裡遇見了誰，哪裡病過，光看這兩個數字是看不出來的。{name}把那張圖放在了最後結算資料夾的最前面。"
       },
       {
-        "text": "真正錄下要對父親說的第一句話，存成語音備忘錄",
-        "result_text": "{name}按下錄音鈕，開口說：「爸，我為什麼走到這裡，這次不談數字，跟您說說其中的事。」後面的句子沒有接上，但第一句話和錄音時間都留下了。\n\n再也不能拿「之後整理好再說」當藉口。號誌指著8時，{name}按下儲存。"
+        "text": "試著錄下想對父親說的話",
+        "result_text": "{name}按下錄音鍵，說：「爸，我為什麼走到這一步，這次不說數字，好好跟您講講。」接下來的話，沒能說出來。\n\n信號燈還剩8秒時，{name}把這一句存了下來。剩下的，回家再說。"
       }
     ],
     "description_if_known": {
-      "gangnam_reason_prove": "走在江南大路上。\n\n那些公寓，是來首爾第一年就看過的風景。\n\n現在，終點近了。不管有沒有達到30億韓元，已經看得見這條路的盡頭。奇妙的是，並不害怕。\n\n曾有個晚上，有人問過，一開始為什麼是江南？\n為了證明。當時這麼回答。\n現在站在這條路上再問一次，先浮現的不是那個答案，而是一路上的那些名字。",
-      "gangnam_reason_uncertain": "走在江南大路上。\n\n那些公寓，是來首爾第一年就看過的風景。\n\n現在，終點近了。不管有沒有達到30億韓元，已經看得見這條路的盡頭。奇妙的是，並不害怕。\n\n曾有個晚上，被問到為什麼是江南，回答說不知道。\n終點近了，如今仍不知道。\n只是不討厭這條即使不知道，也一路走過來的路。",
-      "happy_consistent": "走在江南大路上。\n\n那些公寓，是來首爾第一年就看過的風景。\n\n現在，終點近了。不管有沒有達到30億韓元，已經看得見這條路的盡頭。奇妙的是，並不害怕。\n\n曾問過自己幸不幸福，當時回答是。\n現在，答案也沒有改變。和數字無關。",
-      "happy_faded": "走在江南大路上。\n\n那些公寓，是來首爾第一年就看過的風景。\n\n現在，終點近了。不管有沒有達到30億韓元，已經看得見這條路的盡頭。奇妙的是，並不害怕。\n\n曾有過回答自己幸福的時候。不知不覺，那個答案模糊了。\n{name}在斑馬線前，放過了一次綠燈。",
-      "happy_recovered": "走在江南大路上。\n\n那些公寓，是來首爾第一年就看過的風景。\n\n現在，終點近了。不管有沒有達到30億韓元，已經看得見這條路的盡頭。奇妙的是，並不害怕。\n\n曾有個晚上，回答自己不幸福。在那之後，一點一點回來了。",
-      "happy_resolved_yes": "走在江南大路上。\n\n那些公寓，是來首爾第一年就看過的風景。\n\n現在，終點近了。不管有沒有達到30億韓元，已經看得見這條路的盡頭。奇妙的是，並不害怕。\n\n曾說不知道、擱著沒答的問題。幸不幸福，不知從什麼時候起，已經能回答是。",
-      "happy_resolved_no": "走在江南大路上。\n\n那些公寓，是來首爾第一年就看過的風景。\n\n現在，終點近了。不管有沒有達到30億韓元，已經看得見這條路的盡頭。奇妙的是，並不害怕。\n\n曾有一天，終於對那個以不知道為由拖著的問題，回答了不是。\n也許正是那份誠實，造就了此刻的平靜。",
-      "happy_still_no": "走在江南大路上。\n\n那些公寓，是來首爾第一年就看過的風景。\n\n現在，終點近了。不管有沒有達到30億韓元，已經看得見這條路的盡頭。奇妙的是，並不害怕。\n\n被問到幸不幸福，現在仍回答不是。\n腳步還是沒有停下。直到最後，都還有事要做。"
+      "gangnam_reason_prove": "他走在江南大路上。那些公寓，剛來首爾那年就看過。\n\n離結束不遠了。不管存沒存到30億韓元，很快就要結束了。這麼一想，奇怪的是，他並不害怕。\n\n以前有人問為什麼是江南，{name}回答說，因為想證明自己。現在再問，他大概不會那麼說了。先想起來的，是這些年遇見的人的臉。",
+      "gangnam_reason_uncertain": "他走在江南大路上。那些公寓，剛來首爾那年就看過。\n\n離結束不遠了。不管存沒存到30億韓元，很快就要結束了。這麼一想，奇怪的是，他並不害怕。\n\n以前有人問為什麼是江南，{name}說不知道。現在也還是不知道。不過，走到這裡，他並不後悔。",
+      "happy_consistent": "他走在江南大路上。那些公寓，剛來首爾那年就看過。\n\n離結束不遠了。不管存沒存到30億韓元，很快就要結束了。這麼一想，奇怪的是，他並不害怕。\n\n以前問過自己幸不幸福，{name}回答說幸福。現在再問，答案還是一樣。有多少錢都沒關係。",
+      "happy_faded": "他走在江南大路上。那些公寓，剛來首爾那年就看過。\n\n離結束不遠了。不管存沒存到30億韓元，很快就要結束了。這麼一想，奇怪的是，他並不害怕。\n\n有段時間，他常說自己很幸福。不知從什麼時候起，這話不太說得出口了。綠燈亮了，{name}沒有過去，又等了一輪。",
+      "happy_recovered": "他走在江南大路上。那些公寓，剛來首爾那年就看過。\n\n離結束不遠了。不管存沒存到30億韓元，很快就要結束了。這麼一想，奇怪的是，他並不害怕。\n\n有一天晚上，他回答說自己不幸福。那以後，一點一點好了起來。從什麼時候開始沒事的，{name}自己也說不清。",
+      "happy_resolved_yes": "他走在江南大路上。那些公寓，剛來首爾那年就看過。\n\n離結束不遠了。不管存沒存到30億韓元，很快就要結束了。這麼一想，奇怪的是，他並不害怕。\n\n問他幸不幸福，{name}有很長一段時間只說不知道。不知從什麼時候起，他能說出「幸福」了。",
+      "happy_resolved_no": "他走在江南大路上。那些公寓，剛來首爾那年就看過。\n\n離結束不遠了。不管存沒存到30億韓元，很快就要結束了。這麼一想，奇怪的是，他並不害怕。\n\n問他幸不幸福，{name}有很長一段時間只說不知道，後來有一天，他回答說不幸福。說出口以後，心裡反倒輕鬆了。",
+      "happy_still_no": "他走在江南大路上。那些公寓，剛來首爾那年就看過。\n\n離結束不遠了。不管存沒存到30億韓元，很快就要結束了。這麼一想，奇怪的是，他並不害怕。\n\n要是問他幸不幸福，他現在還是會說不幸福。可還有事情沒做完，{name}繼續往前走。"
     }
   },
   {
@@ -1480,19 +1480,19 @@
   {
     "id": "arc_y1_relationship_reentry_none",
     "title": "沒傳出去的星期六",
-    "description": "九月第三個星期六傍晚，房間裡沒有洗衣機轉動的聲音，也沒有電視的聲音。手機備忘錄裡留著三個沒傳出去的句子：『換班結束後能見一面嗎』『那時我沒能回答』『我還算過得去。』哪一句都沒有移進真正的聊天室。\n\n今晚他沒發出新訊息。八點四十七分，螢幕亮起一則外送優惠。",
+    "description": "9月第三個星期六的晚上。手機備忘錄裡，有三句寫好了沒發出去的話。「下班後見一面嗎？」「那時候沒能回答你。」「我過得還行。」\n\n今天也沒有發。8點47分來的提醒，是外送優惠券。",
     "choices": [
       {
-        "text": "把三句話全部刪掉",
-        "result_text": "{name}一則則打開備忘錄，從最後一個字開始刪。最後剩下的「過得去」也消失之後，空白頁上只剩一個游標。\n\n關掉螢幕後，拇指又在最下方的空白處按了一下。什麼聲音也沒有。"
+        "text": "把三句都刪掉",
+        "result_text": "{name}一句一句地刪。最後只剩下「還行」兩個字，也刪掉了。\n\n關了螢幕，他還把手機握在手裡好一會兒。"
       },
       {
-        "text": "不傳出去，留作草稿",
-        "result_text": "{name}一句都沒傳，關掉了備忘錄。通知數字沒有增加，清單裡只多了三個儲存的草稿。\n\n他在行事曆上沒寫約定，只小小地寫了「聯絡」。下面的名字和時間，始終空著。"
+        "text": "不發，就那麼留著",
+        "result_text": "{name}沒有刪，關上了備忘錄。\n\n他在行事曆上寫了「聯絡」。聯絡誰，什麼時候，他沒能寫下來。"
       },
       {
         "text": "放下手機，去自助洗衣店",
-        "result_text": "{name}拎著裝髒衣服的袋子，走到巷子盡頭的自助洗衣店。圓窗裡，別人的襯衫和毛巾混在一起轉著，塑膠椅對面空著。\n\n烘乾結束時，星期六也差不多結束了。摺好的衣服是暖的，可是回到房間，手機上沒有新訊息。"
+        "result_text": "{name}拿著髒衣服，去了巷子盡頭的自助洗衣店。他坐在椅子上，看著衣服轉了很久。\n\n等烘乾結束，星期六也快過完了。回到家一看，沒有新訊息。"
       }
     ]
   },

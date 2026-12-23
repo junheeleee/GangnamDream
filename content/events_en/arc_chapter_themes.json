@@ -47,11 +47,11 @@
     },
     "choices": [
       {
-        "text": "Knew the cost going in. See it through.",
-        "result_text": "{name} folded the bill in half and tucked it into the back of his wallet. Stop here, and all he'd have was what he'd already paid. He reopened the budgeting app and checked this month's target."
+        "text": "He was ready for this much. He'll see it through",
+        "result_text": "{name} folded the bill in half and put it in his wallet. He had never thought it would be easy. He opened the budget app again and checked this month's target."
       },
       {
-        "text": "Decided to reclaim one of the things lost",
+        "text": "Do one of the things on the list now",
         "result_text": "{name} circled the line about the last call to Changwon. He made the call right then. After two rings, the house in Changwon picked up. They didn't talk about much. Asked whether he'd eaten, he said he had. After hanging up, he wrote today's date next to the question mark."
       },
       {

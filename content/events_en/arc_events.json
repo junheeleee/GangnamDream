@@ -598,19 +598,19 @@
   {
     "id": "arc_y1_jiyeon_second_crossing",
     "title": "Twenty Minutes Beyond Compensation",
-    "description": "He rewrote the message three times to keep compensation and the bicycle out of it, then contacted her first. 'This has nothing to do with what happened before. I would like to see you again briefly. I will wait across from that street at seven on Friday.'\n\nHer reply came fifteen minutes later. 'I can spare twenty minutes.' The standby list for the weekend loading shift {name} could have taken at that hour filled without him. On Friday, the black sedan stopped across the road, and Jiyeon crossed alone. She checked her watch once and folded her umbrella.\n\n\"If this isn't about compensation, I want to hear why you asked to see me again. Within twenty minutes.\"",
+    "description": "After rewriting it three times so that it wouldn't bring up the bicycle, {name} sent the first message. 'This has nothing to do with last time, but I'd like to see you again for a bit. I'll wait across that street on Friday at seven.'\n\nThe answer came 15 minutes later. 'I can spare 20 minutes.' Meanwhile, the loading shift he could have worked that evening filled up. On Friday, a black sedan stopped across the street, and Jiyeon came over the crosswalk alone. She looked at her watch once and folded her umbrella.\n\n\"If this isn't about compensation, I'd like to know why you wanted to see me again. Within 20 minutes.\"",
     "choices": [
       {
         "text": "\"I contacted you because I was curious about Han Jiyeon, not about that day.\"",
-        "result_text": "Jiyeon did not smile right away. Instead, they stepped into a small café across the road. She set a timer on her phone, placed it on the table, and asked first about {name}'s work and why he had come to Seoul. Her questions were short, but she did not let gaps in his answers pass.\n\nWhen the twenty-minute alarm sounded, she turned it off and stood. \"This time is open next Friday too. Then you can ask the questions.\" The date went into the calendar. The closed loading-shift list stayed closed."
+        "result_text": "Jiyeon didn't smile right away. In a small café across the street, she set a timer on her phone and asked first what {name} did for work and why he had come to Seoul. If he gave a vague answer, she asked again.\n\nWhen the alarm rang after 20 minutes, Jiyeon stood up. \"I'm free at this time next Friday, too. You can ask the questions then.\" {name} wrote next Friday on his calendar."
       },
       {
         "text": "\"Instead of sitting in the car, would you walk one block with me?\"",
-        "result_text": "Jiyeon glanced back at the sedan across the road, then opened her umbrella again. \"One block.\" They avoided the alley where the accident had happened and walked along the main road. She said her driver had the day off and she had driven herself. {name} said he still had not repaired the bicycle.\n\nAt the end of the block, Jiyeon stopped. \"Next Friday, let's sit down and talk. Same time, at a café nearby.\" After she returned to the car, one exact date remained beneath the empty umbrella."
+        "result_text": "Jiyeon looked back at the sedan across the street, then opened her umbrella again. \"One block is enough.\" They kept away from the alley where the accident had happened and walked along the main road. Jiyeon said she had been driving that day because her driver was off. {name} said he still hadn't fixed the bicycle.\n\nAt the end of the block, Jiyeon stopped. \"Next Friday, let's sit down and talk. Same time, a café nearby.\" Even after she went back to the car, {name} stood there for a while."
       },
       {
         "text": "\"I'm sorry I asked so late. Let me buy dinner next Friday.\"",
-        "result_text": "Jiyeon's gaze moved once between {name}'s worn cuff and the restaurant sign across the street. \"If you're turning accident money into dinner money, I'm not coming.\"\n\n\"That isn't what I mean.\"\n\nAfter a silence, she opened her own calendar. \"Then we pay separately. Next Friday at seven.\" She sent him a location. On {name}'s screen, the closed work roster and the first dinner appointment he had set sat one above the other."
+        "result_text": "Jiyeon looked at {name}'s worn sleeve, then at the restaurant sign across the street. \"If you're trying to turn the accident money into dinner, I'm not coming.\"\n\n\"That's not what I mean.\"\n\nAfter a short silence, Jiyeon opened the calendar on her phone. \"Then we each pay for ourselves. Next Friday at seven.\" She sent him a place, too. It was the first dinner they had arranged."
       }
     ]
   },
@@ -643,8 +643,8 @@
         "result_text": "“Here. From the window you can see them turn out the lights at the bookshop.” She turned the handle of her cup inward. This time she left the twenty-minute timer off."
       },
       {
-        "text": "\"It is also true that I was curious about the world you live in. I wanted to hide that.\"",
-        "result_text": "Jiyeon's hand left the glass. \"At least you aren't using the same word for me and my background now.\" She asked him to separate what she had received from her family name from what she had chosen herself. {name} also separated his desire for Gangnam from his reason for seeing Jiyeon again.\n\nThey reached no shared conclusion and each took a separate check. At the door, Jiyeon said, \"An honest answer isn't necessarily a comfortable one.\" Even so, she did not turn away first."
+        "text": "\"I was curious about how you live. And I wanted to hide that.\"",
+        "result_text": "Jiyeon took her hand off the cup. \"At least you don't see me and my family as the same thing.\" She told him what she had been given because of her family and what she had chosen for herself. {name} said that wanting to go to Gangnam and wanting to see her again were two different things.\n\nJiyeon didn't look entirely convinced. They paid separately. At the door she said, \"Honest isn't very comfortable to listen to.\" But she didn't walk off first."
       },
       {
         "text": "“Give me a second. There’s a lot I want to ask.”",
