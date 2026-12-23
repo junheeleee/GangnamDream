@@ -4311,6 +4311,9 @@ func _introduce_at_bus_stop(id: String, idx: int) -> bool:
 		and idx in [0, 1, 2] and not YEAR_ONE_CONTINUITY.has_first_name()
 
 func _decision_result(id: String, idx: int, source: String) -> String:
+	if id == YEAR_ONE_CONTINUITY.ROOM_VIEWING:
+		var offered := _gallery_selector_matches(id, "arc_sangchul_met_seen") if _read_only_replay else YEAR_ONE_CONTINUITY.room_offer()
+		return YEAR_ONE_CONTINUITY.room_result(idx, source, offered)
 	if not _read_only_replay:
 		source = YEAR_ONE_CONTINUITY.opening_result(id, idx, source)
 		if id == YEAR_ONE_CONTINUITY.TEMPTATION_CLEAN and idx == 0 and GameState.turn == 8:
@@ -11247,6 +11250,10 @@ func _choice_amounts(button: Button, quote: Dictionary, pay: int) -> VBoxContain
 			var delta: int = quote[key]
 			Readout.field(Readout.row(cash), Readout.word("deposit" if key == "cost" else "more_rent"),
 					("+" if delta > 0 else "") + LIVING.won(delta), Readout.sign_color(-delta), 18)
+		if quote.has("fee"):
+			var fee := int(quote.fee)
+			Readout.field(Readout.row(cash), YEAR_ONE_CONTINUITY.line("room_fee"),
+					("−" if fee > 0 else "") + LIVING.won(fee), Readout.sign_color(-fee), 18)
 	elif not quote.is_empty():
 		Readout.field(Readout.row(cash), Readout.word("paid"), "−" + LIVING.won(quote.cost), Readout.Brand.PAPER, 19)
 		var caption := str(quote.get("caption", Readout.word("short" if quote.left < 0 else "paid_left")))
@@ -11298,6 +11305,8 @@ func _add_choice_budget(button: Button, choice: Dictionary, index: int) -> void:
 			var deposit := int(next.deposit) - int(home.deposit)
 			var rent := int(next.expense) - int(home.expense)
 			quote = {"room": true, "cost": deposit, "left": rent}
+			if YEAR_ONE_CONTINUITY.room_offer():
+				quote["fee"] = -int(choice.get("effects", {}).get("money", 0))
 	var compare := _is_body_decision(str(_current.get("id", "")))
 	# Without a losing holding, this choice just closes the quote in apply_choice.
 	var observe_only: bool = GameState.is_expression_choice(choice) or (

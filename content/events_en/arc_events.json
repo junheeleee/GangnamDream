@@ -1484,14 +1484,21 @@
     "id": "arc_y1_room_viewing",
     "title": "Saturday Room Viewing",
     "description": "At eleven on Saturday morning, {name} stood on the third floor of a studio building seven minutes' walk from the subway station. The agent entered the door code, went in first, and switched on the fluorescent light. The empty room was three times the size of a goshiwon room, and a window took up nearly one whole wall.\n\n\"Five million won deposit, and one point one million a month for rent and maintenance together.\"\n\nThe goshiwon cost 650,000 won a month. This would be 450,000 won more each month, 5.4 million won a year. But this room had its own refrigerator, and no stranger's cough came through the wall. When he turned on the sink tap, the water knocked once and then ran straight.",
+    "description_if_known": {
+      "arc_sangchul_met_seen": "At eleven on Saturday morning, {name} reached the third floor and held the door for Sangchul. A paper cup in each hand, Sangchul nudged the door the rest of the way open with his shoulder. He hadn't spilled a drop of coffee.\n\n“Try the tap. It'll knock a bit at first.”\n\nSomething clunked under the sink and the water came gushing out. {name} turned off the tap and opened the window. The patch of sunlight on the floor was bigger than his room at the gosiwon.\n\n“The deposit's 5 million won. Rent's 1.1 million won a month, fees included. How was the walk from the station?”\n\n“Seven minutes on the dot.” The gosiwon cost 650,000 won a month. For another 450,000 won a month, he could stop queuing for the shower every morning.\n\nSangchul spread the lease on the windowsill. “The deposit goes straight to the landlord. My fee comes to 340,000 won…” He switched off his calculator. “Forget the fee. It's your first place.”\n\n“Why?”\n\nSangchul ran a finger through the dust on the sill. “Someone did the same for me when I got my first place.”"
+    },
     "choices": [
       {
-        "text": "\"I'll take this room.\" Sign the contract",
+        "text": "Sign and pay just the deposit",
         "result_text": "The agent spread two copies of the contract on the windowsill. {name} transferred the 5 million won deposit and picked up the pen only after the confirmation text arrived. The name box was narrower than he expected.\n\nThere were two door keys. He put one in his pocket and kept the other in his hand as he looked around the empty room once more. Four boxes would probably be enough for everything in the goshiwon room."
       },
       {
         "text": "Stay at the goshiwon for now",
         "result_text": "\"I'll save a little more and call you again.\" The agent nodded as if it were nothing and switched off the light. Only the light from the window stayed on the empty floor.\n\nOn the bus back, {name} typed \"5.4 million won\" into his phone notes and did not delete it. As he stepped into the goshiwon hallway, someone was putting water on for ramyeon. Today the sound felt a little less foreign."
+      },
+      {
+        "text": "Sign and pay the fee too",
+        "result_text": "{name} transferred the 5 million won deposit to the landlord and signed the lease. He sent Sangchul 340,000 won. A phone chimed in Sangchul’s pocket.\n\n“Please take it. I won’t sleep a wink otherwise.”\n\nSangchul looked at his phone for a long time before writing out a receipt. “Sleep well tonight, then.” He laid two keys on top of it."
       }
     ]
   }

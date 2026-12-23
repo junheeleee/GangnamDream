@@ -1380,7 +1380,8 @@
     ],
     "arc_y1_room_viewing": [
       "housing",
-      "location"
+      "location",
+      "relationship"
     ],
     "arc_y1_sangchul_open_door": [
       "employment",

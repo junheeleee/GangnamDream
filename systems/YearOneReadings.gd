@@ -32,6 +32,11 @@ static func month_text(month: int, language: String, saw_stop: bool) -> String:
 static func with_departure(event_id: String, body: String) -> String:
 	if event_id != "arc_goshiwon_goodbye":
 		return body
+	var echo := preload("res://systems/YearOneFilm.gd").room_echo()
+	if not echo.is_empty():
+		var parts := body.split("\n\n")
+		parts[0] += ("" if LocaleManager.language in ["ja", "zh-CN", "zh-TW"] else " ") + echo
+		body = "\n\n".join(parts)
 	for record in GameState.event_log:
 		if record.get("event_id") == "hyunsu_pass_news" and int(record.get("turn", GameState.turn)) < GameState.turn:
 			return departure(body, true)

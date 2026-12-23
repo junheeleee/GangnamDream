@@ -2507,6 +2507,17 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if DataRegistry.is_archived_property_execution(event_id) or ((event_id in FOUNDER_CONTRACT.WEEKS.values() or _r3_story_event(event_id) or CAREER_CONTRACT.owns(event_id)) and not chapter5_finale_ingress_available(event_id)):
 		return false
 	var authored: Dictionary = choice
+	if event_id == preload("res://systems/YearOneFilm.gd").ROOM_VIEWING:
+		var index: int = event.get("choices", []).find(authored)
+		if flags.get("arc_y1_room_viewing_seen", false) or index not in [0, 1, 2]:
+			return false
+		if index == 1:
+			return true
+		if housing != "gosiwon" or uses_shared_home_presentation() or not can_upgrade_housing():
+			return false
+		if index == 2 and not preload("res://systems/YearOneFilm.gd").room_offer():
+			return false
+		return money >= int(next_housing_quote().due) - int(authored.get("effects", {}).get("money", 0))
 	if event_id == preload("res://systems/CareerLife.gd").WEDDING and int(authored.get("effects", {}).get("money", 0)) < 0:
 		return money >= -int(authored.effects.money)
 	if event_id == YEAR_FIVE.WEDDING and int(authored.get("effects", {}).get("money", 0)) < 0:
@@ -2644,6 +2655,11 @@ func apply_choice(event, authored_choice) -> bool:
 	var cash_before_choice: float = money
 	var deposit_before_choice := housing_deposit(housing)
 	var id := str(event.get("id", ""))
+	var room_offer := false
+	if id == preload("res://systems/YearOneFilm.gd").ROOM_VIEWING:
+		room_offer = preload("res://systems/YearOneFilm.gd").room_offer()
+		choice = choice.duplicate()
+		choice.result_text = preload("res://systems/YearOneFilm.gd").room_result(receipt_choice_index, choice.result_text, room_offer)
 	# The goodbye choice itself can end the relationship. Bind the spoken
 	# register before applying effects and preserve it only on a valid receipt.
 	var speech := JIYEON_SPEECH.live(id) if receipt_choice_index >= 0 else ""
@@ -2668,6 +2684,10 @@ func apply_choice(event, authored_choice) -> bool:
 	if event.get("id") == "story_startup_bank_offer" and receipt_choice_index == 0:
 		if not borrow("bank", STARTUP_BANK_PRINCIPAL):
 			return false
+	# Qualify on the cash brought to the viewing. Reserve the deposit before
+	# charging the optional fee, so a valid 8M signing cannot become fee-only.
+	if choice.get("housing_upgrade", false) and not upgrade_housing().get("success", false):
+		return false
 	if not event.is_empty() and event.has("id"):
 		events_seen += 1
 		EventManager.register_directed_event(event)
@@ -2728,9 +2748,6 @@ func apply_choice(event, authored_choice) -> bool:
 	# 이사 전 유물 비트 — 선택 결과와 원래 요청한 주거 상승을 한 원자적 장면으로 마친다.
 	if choice.has("housing_keepsake"):
 		resolve_housing_keepsake(str(choice["housing_keepsake"]))
-	# 방을 직접 보고 서명한 선택만 다음 주거로 올린다. 퇴실·입주 장면은 기존 주거 라우터가 잇는다.
-	if bool(choice.get("housing_upgrade", false)) and can_upgrade_housing():
-		upgrade_housing()
 	# 연말 큐레이션은 수치 효과 없이, 플레이어가 고른 실제 장면 ID만 런 기록에 남긴다.
 	var year_scene: Variant = choice.get("year_scene", null)
 	if year_scene is Dictionary:
@@ -2821,6 +2838,10 @@ func apply_choice(event, authored_choice) -> bool:
 		"language": LocaleManager.language,
 		"result": format_event_text(str(choice.get("result_text", ""))),
 	}
+	if room_offer:
+		event_entry["room_offer"] = true
+		if choice.get("housing_upgrade", false):
+			event_entry["room_fee"] = -roundi(cash_paid)
 	if not speech.is_empty():
 		event_entry[speech] = true
 	if workday_employed:

@@ -202,6 +202,30 @@ const MOTIVES := {"notebook_motive_family": "open_family", "notebook_motive_proo
 	"notebook_motive_survival": "open_survival"}
 
 
+# Old completed viewings only have the anonymous broker's receipt. Meeting
+# Sangchul later must never turn one of those into an offer or an expense.
+static func room_receipt() -> Dictionary:
+	for entry in GameState.event_log:
+		if entry.get("event_id") == ROOM_VIEWING:
+			return entry
+	return {}
+
+static func room_offer() -> bool:
+	if GameState.flags.get("arc_y1_room_viewing_seen", false):
+		return bool(room_receipt().get("room_offer", false))
+	return bool(GameState.flags.get("arc_sangchul_met_seen", false))
+
+static func room_result(idx: int, source: String, offered: bool) -> String:
+	if offered and idx in [0, 1]:
+		return line("room_waived" if idx == 0 else "room_wait")
+	return source
+
+static func room_echo() -> String:
+	var entry := room_receipt()
+	if not entry.get("room_offer", false) or not entry.has("room_fee") or int(entry.get("lease_cash", 0)) >= 0:
+		return ""
+	return line("room_paid_echo" if int(entry.room_fee) > 0 else "room_waived_echo")
+
 static func opening_result(id: String, idx: int, source: String) -> String:
 	if id == FIRST_PAGE and idx in [0, 1, 2]:
 		return source + "\n\n" + line("open_date")

@@ -1,4 +1,39 @@
 {
+  "room_fee": {
+    "ko": "복비",
+    "en": "Broker fee",
+    "ja": "仲介手数料",
+    "zh-CN": "中介费",
+    "zh-TW": "仲介費"
+  },
+  "room_waived": {
+    "ko": "“고맙습니다.” {name}은 집주인에게 보증금 500만 원을 이체하고 계약서에 이름을 썼다. 수첩 맨 뒷장에 34만 원이라고 적는데 상철이 들여다봤다.\n\n“그건 왜 적어?”\n\n“나중에 갚으려고요.”\n\n상철이 열쇠 두 개를 건네주면서도 손을 안 놨다. “그건 안 갚아도 돼.”",
+    "en": "“Thank you.” {name} transferred the 5 million won deposit to the landlord and signed the lease. Sangchul leaned over as he wrote “340,000 won” on the last page of his notebook.\n\n“What are you writing that down for?”\n\n“So I can pay you back someday.”\n\nSangchul put two keys in his hand but held on to them a moment longer. “You don’t owe me that.”",
+    "ja": "「ありがとうございます」{name}は大家に保証金の500万ウォンを振り込み、契約書に署名した。手帳の最後のページに「34万ウォン」と書き込むと、サンチョルがのぞき込んだ。\n\n「何でそれ、書いとくの？」\n\n「いつかお返ししようと思って」\n\nサンチョルは鍵を二つ渡しかけて、手を離さなかった。「それは返さなくていいんだよ」",
+    "zh-CN": "“谢谢您。”{name}把500万韩元的押金转给房东，在合同上签了字。他在记事本最后一页写下“34万韩元”，相哲凑过来看了一眼。\n\n“你记这个干什么？”\n\n“以后好还您。”\n\n相哲把两把钥匙递到他手里，却没松手。“这钱不用还。”",
+    "zh-TW": "「謝謝您。」{name}把500萬韓元的押金轉給房東，在租約上簽了名。他在記事本最後一頁寫下「34萬韓元」，相哲湊過來看了一眼。\n\n「你記這個做什麼？」\n\n「以後才好還您。」\n\n相哲把兩把鑰匙遞到他手裡，卻沒鬆手。「這筆錢不用還。」"
+  },
+  "room_wait": {
+    "ko": "“조금 더 모으고 다시 올게요.”\n\n“그래요. 방은 또 나와요.” 상철이 계약서를 접어 넣었다. “다음에도 나한테 와요. 복비 얘기는 오늘 다 했으니까.”\n\n이번엔 {name}이 종이컵 두 개를 들었다. 상철이 현관문을 잡아 줬다.",
+    "en": "“I’ll come back when I’ve saved a bit more.”\n\n“Sure. There’ll be other places.” Sangchul folded the lease and put it away. “Come see me next time. We’ve already settled the fee.”\n\nThis time {name} carried both cups. Sangchul held the door for him.",
+    "ja": "「もう少し貯めてからまた来ます」\n\n「うん。部屋ならまた空くよ」サンチョルは契約書を畳んでしまった。「次もうちにおいで。手数料の話は今日済んだからね」\n\n今度は{name}が紙コップを二つ持った。サンチョルが玄関のドアを押さえてくれた。",
+    "zh-CN": "“我再攒点钱，到时候再来。”\n\n“行，还会有别的房子。”相哲把合同折好收了起来。“下回还来找我。中介费的事，咱们今天就说定了。”\n\n这回换{name}端着两个纸杯。相哲替他扶住了门。",
+    "zh-TW": "「我再存點錢，到時候再來。」\n\n「好，還會有別的房子。」相哲把租約摺好收了起來。「下回還是來找我。仲介費的事，咱們今天就說定了。」\n\n這回換{name}端著兩個紙杯。相哲替他扶住了門。"
+  },
+  "room_waived_echo": {
+    "ko": "수첩 맨 뒷장에 쓴 34만 원을 지우려다 그 옆에 상철의 이름을 적었다.",
+    "en": "He nearly erased the 340,000 won on the last page of his notebook. Instead he wrote Sangchul’s name beside it.",
+    "ja": "手帳の最後のページの34万ウォンを消しかけて、横にサンチョルの名前を書き添えた。",
+    "zh-CN": "他本想擦掉记事本最后一页的34万韩元，想了想，又在旁边写下了相哲的名字。",
+    "zh-TW": "他本想擦掉記事本最後一頁的34萬韓元，想了想，又在旁邊寫下相哲的名字。"
+  },
+  "room_paid_echo": {
+    "ko": "복비 영수증을 계약서에 끼우다 뒷면에 적힌 글씨를 봤다. ‘집주인이 수도 안 고쳐 주면 전화해요.’",
+    "en": "As he slipped the receipt inside the lease, he saw a note on the back. “Call me if the landlord doesn’t fix that tap.”",
+    "ja": "仲介手数料の領収書を契約書に挟もうとしたら、裏にひと言書いてあった。「大家さんが水道を直してくれなかったら電話して」",
+    "zh-CN": "他正要把中介费收据夹进合同，才看到背面写着一行字。“房东要是不给修水管，就给我打电话。”",
+    "zh-TW": "他正要把仲介費收據夾進租約，才看到背面寫著一行字。「房東要是不幫忙修水管，就打電話給我。」"
+  },
   "store_lunch": {
     "ko": "다은이 마트 이름에 밑줄을 그었다. “그때 점심에 점심 먹고 싶다고 했잖아요. 여기 가면 그건 되겠네요.”",
     "en": "Daeun underlined the name of the grocery store. “Remember how I wanted to eat lunch at lunchtime? I could do that there.”",
