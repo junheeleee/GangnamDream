@@ -558,7 +558,7 @@ def test_trace_formats():
             raise ValueError(f"accepted missing, duplicate or truncated trace: {name}")
 
 
-def restore(saves, slots, output):
+def restore(saves, slots, output, *, ordinal=0, language="ko"):
     output.mkdir(parents=True)
     for label, expected in slots.items():
         week, event = label.split("-", 1)
@@ -574,7 +574,10 @@ def restore(saves, slots, output):
                    XDG_DATA_HOME=str(dst / "data"), XDG_CONFIG_HOME=str(dst / "config"),
                    STORY_NAMEPLATE_QA_NAMESPACE="GangnamDream_StoryNameplateQA_" + secrets.token_hex(16),
                    ROMANCE_SOURCE_SAVE=str(src.resolve()), ROMANCE_PROFILE="romance_jiyeon_s01",
-                   ROMANCE_PICK="0", ROMANCE_LANGUAGE="ko")
+                   ROMANCE_PICK=str(ordinal), ROMANCE_LANGUAGE=language)
+        env.pop("STORY_ORDER_JIYEON", None)
+        if "watch" in expected:
+            env["STORY_ORDER_JIYEON"] = ",".join(expected["watch"])
         command = [env.get("GODOT", "godot"), "--headless", "--fixed-fps", str(FPS),
                    "--path", str(policy.ROOT), "--script", "res://tools/StoryNameplateBootstrap.gd",
                    "--scene", "res://tools/StoryOrderResume.tscn"]
@@ -587,17 +590,64 @@ def restore(saves, slots, output):
         receipts = [json.loads(line[len(prefix):]) for line in log.read_text().splitlines()
                     if line.startswith(prefix)]
         choices = expected["choices"]
-        require(not process.returncode and "ERROR:" not in log.read_text() and receipts == [
-            dict(id=event, week=int(week), choices=choices, picked=choices[0], status="continued")
-        ], f"{label}: restore mismatch {receipts} (see {log})")
-        print(f"RESTORED {label} {choices}", flush=True)
-    print(f"STORY_ORDER_SAVES_OK count={len(slots)}")
+        reply = dict(id=event, week=int(week), choices=choices, picked=choices[ordinal], status="continued")
+        if "watch" in expected:
+            reply.update(language=language, active=expected["active"], cash_change=expected["cash_change"])
+        require(not process.returncode and "ERROR:" not in log.read_text() and receipts == [reply],
+                f"{label}: restore mismatch {receipts}, expected {reply} (see {log})")
+        print(f"RESTORED {label} {choices} {language} pick={choices[ordinal]}", flush=True)
+    if slots and "watch" not in next(iter(slots.values())):
+        print(f"STORY_ORDER_SAVES_OK count={len(slots)}")
+
+
+# Private firm_walk fixtures from before the new accident. Keep these expectations
+# independent of the live event data. Each entry gives common flags, then one
+# (cash delta, additional flags) per button in the original on-screen order.
+JIYEON_SLOTS = {
+    "058-arc_jiyeon_01_crash": (("arc_jiyeon_crash_seen", "bicycle_wheel_bent"), (
+        (0, "jiyeon_walked_away"), (80000, "jiyeon_repair_cash_received"), (0, "jiyeon_got_angry"))),
+    "063-arc_jiyeon_02_store": (("arc_jiyeon_store_seen",), (
+        (0,), (0, "jiyeon_acknowledged", "jiyeon_shared_phone"))),
+    "066-arc_y1_jiyeon_second_crossing": (("jiyeon_shared_phone",), ((0,),) * 3),
+    "067-arc_y1_jiyeon_relationship_reentry": (
+        ("jiyeon_shared_phone", "jiyeon_kept_cafe_appointment"), ((0,),) * 3),
+    "071-arc_y1_jiyeon_last_table": (("jiyeon_kept_cafe_appointment",), ((0,),) * 2),
+    "078-arc_y2_jiyeon_chosen_door": (("arc_y2_jiyeon_door_seen",), ((0,),) * 3),
+    "088-arc_jiyeon_03_offer": (("arc_jiyeon_offer_seen", "jiyeon_shared_phone"), (
+        (0, "jiyeon_refused_coffee"), (0, "jiyeon_had_coffee"), (0, "jiyeon_honest"))),
+}
+
+
+def restore_jiyeon(root, jobs):
+    hashes = load(root / "sha256.json")
+    require(set(hashes) == set(JIYEON_SLOTS), "incomplete pre-episode Jiyeon fixtures")
+    output = root / ("restore-" + secrets.token_hex(8))
+    output.mkdir()
+    tasks = []
+    for label, (common, results) in JIYEON_SLOTS.items():
+        watch = set(common).union(*(result[1:] for result in results))
+        if label.startswith("066-"):
+            watch.add("jiyeon_kept_cafe_appointment")
+        for ordinal, (cash, *flags) in enumerate(results):
+            slot = dict(sha256=hashes[label], choices=list(range(len(results))),
+                        watch=sorted(watch), active=sorted((*common, *flags)), cash_change=cash)
+            for language in ("ko", "en", "ja", "zh-CN", "zh-TW"):
+                tasks.append((label, slot, ordinal, language))
+    def run_one(task):
+        label, slot, ordinal, language = task
+        restore(root / "slots", {label: slot}, output / f"{label}-{language}-{ordinal}",
+                ordinal=ordinal, language=language)
+    with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+        list(pool.map(run_one, tasks))
+    print(f"STORY_ORDER_JIYEON_OK slots={len(hashes)} replies={len(tasks)}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--self-test", action="store_true")
+    modes.add_argument("--jiyeon-saves", type=Path,
+                       help="pre-episode firm_walk archive with slots/*.save and sha256.json by slot stem")
     modes.add_argument("--run", type=Path, help="new directory for fresh runs and comparison")
     modes.add_argument("--ci-run", type=Path,
                        help="compare fresh routes on CI without the local QA save archive")
@@ -610,6 +660,11 @@ def main():
     args = parser.parse_args()
     if args.compact and not args.run:
         parser.error("--compact requires --run")
+    if args.jiyeon_saves:
+        if args.saves:
+            parser.error("--jiyeon-saves uses a separate pre-episode archive")
+        restore_jiyeon(args.jiyeon_saves.resolve(), args.jobs or 3)
+        return
     if args.run and not args.saves:
         parser.error("--run requires --saves to guard old in-progress stories")
     reference = load(REFERENCE)

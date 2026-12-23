@@ -38,6 +38,7 @@ func _ready() -> void:
 	_check_calendar()
 	_check_encounters()
 	_check_jiyeon_promises()
+	_check_jiyeon_window()
 	_check_jiyeon_disclosure()
 	_check_first_year_reunion()
 	_check_store()
@@ -1029,6 +1030,41 @@ func _check_jiyeon_promises() -> void:
 	flags.erase("year_one_passed_invitations")
 	reads["68"] = [{"event_id": FILM.FRIDAY, "turn": 68}]
 	_expect(SCHEDULE.pick(slot, 68, flags), "", "already met")
+
+
+func _check_jiyeon_window() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	const YEAR_TWO := preload("res://systems/YearTwoFilm.gd")
+	const TABLE := "arc_y1_jiyeon_last_table"
+	GameState.event_log = []
+	for visit in [67, 68]:
+		for answer in range(3):
+			var reads := {}
+			reads[str(visit)] = [{"event_id": FILM.FRIDAY, "turn": visit, "choice_index": answer}]
+			GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}}
+			for week in [70, 71, 72]:
+				GameState.turn = week
+				var expected := TABLE if week == 71 and answer == 0 else ""
+				_expect(FILM.dated_october_scene(), expected, "legacy Friday %d/%d week %d" % [visit, answer, week])
+	for answer in range(2):
+		var reads := {"71": [{"event_id": TABLE, "turn": 71, "choice_index": answer}],
+				"67": [{"event_id": FILM.FRIDAY, "turn": 67, "choice_index": 0}]}
+		GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}}
+		GameState.turn = 71
+		_expect(FILM.dated_october_scene(), "", "do not offer the same window seat twice")
+		for week in [77, 78, 79, 80]:
+			GameState.turn = week
+			var expected := YEAR_TWO.JIYEON_DOOR if week in [78, 79] and answer == 0 else ""
+			_expect(YEAR_TWO.scheduled(week, false), expected, "legacy window %d week %d" % [answer, week])
+		GameState.turn = 79
+		GameState.flags.daeun_romance_started = true
+		_expect(YEAR_TWO.scheduled(79, false), "", "Daeun relationship after window")
+		GameState.flags.erase("daeun_romance_started")
+		reads["54"] = [{"event_id": YEAR_TWO.SOURCE_REVIEW, "turn": 54, "choice_index": 0}]
+		_expect(YEAR_TWO.scheduled(79, false), YEAR_TWO.SANGCHUL_DOOR, "Sangchul takes priority")
+		reads.erase("54")
+		reads["78"] = [{"event_id": YEAR_TWO.JIYEON_DOOR, "turn": 78, "choice_index": 0}]
+		_expect(YEAR_TWO.scheduled(79, false), "", "do not offer the same door twice")
 
 
 func _check_jiyeon_disclosure() -> void:
