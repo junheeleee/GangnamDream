@@ -917,11 +917,11 @@
     "zh-TW": "留下來，押3萬韓元"
   },
   "race_slip_loss": {
-    "ko": "8만 원. 계단을 내려오다 잔액을 확인했다. 지운 화면에 손가락 자국이 남았다.",
-    "en": "₩80,000 gone. Halfway down the steps, he checked his balance. His thumbprint stayed on the dark screen.",
-    "ja": "8万ウォン。階段の途中で残高を確かめた。消した画面に指の跡が残っていた。",
-    "zh-CN": "8万韩元。下台阶时他看了眼余额。屏幕暗下来，留下一枚指印。",
-    "zh-TW": "8萬韓元。下台階時他看了眼餘額。螢幕暗下來，留下一枚指印。"
+    "ko": "경마에서 8만 원을 잃었다. 계단을 내려오다 잔액을 또 확인했다. 볼수록 속이 쓰려서 화면을 껐다.",
+    "en": "He’d lost 80,000 won at the races. On the way down the stairs he checked his balance again. The more he looked, the worse he felt, so he turned off the screen.",
+    "ja": "競馬で八万ウォン負けた。階段を下りながら残高をまた確かめた。見るほど胸が痛んで、画面を消した。",
+    "zh-CN": "他赌马输了8万韩元。下楼梯时又看了一眼余额，越看越心疼，干脆关了屏幕。",
+    "zh-TW": "他賭馬輸了8萬韓元。下樓梯時又看了一眼餘額，越看越心疼，乾脆關了螢幕。"
   },
   "daeun_dinner_window": {
     "ko": "분식집 창가",
@@ -987,11 +987,11 @@
     "zh-TW": "鞋帶都綁好了，他才看鬧鐘。三點五十。自從上過那次早班，有時身體比手機先醒。他怕躺下又睡著，便坐著把鞋帶解開重綁。"
   },
   "echo_arc_temptation_01_1": {
-    "ko": "역 물품보관함 앞에서 누군가 문을 세게 닫았다. 발이 먼저 멎었다. 돌아보니 여행 가방 바퀴가 문틈에 걸려 있었다. 주인이 가방을 옆으로 눕히자 문은 조용히 닫혔다. 그는 다음 열차를 탔다.",
-    "en": "A locker slammed at the station. He stopped before he knew why. A suitcase wheel had caught in the door. Its owner turned the case sideways and closed it quietly. He took the next train.",
-    "ja": "駅のロッカーが大きな音を立てた。考えるより先に足が止まった。スーツケースの車輪が挟まっていた。持ち主が横に倒すと扉は静かに閉まった。彼は次の電車に乗った。",
-    "zh-CN": "车站寄存柜砰地响了一声。他下意识停住脚。原来是行李箱的轮子卡住了。主人把箱子侧过来，轻轻关上门。他坐了下一班车。",
-    "zh-TW": "車站置物櫃砰地響了一聲。他下意識停下腳步。原來是行李箱的輪子卡住了。主人把箱子側過來，輕輕關上門。他搭了下一班車。"
+    "ko": "역 물품보관함 앞을 지나는데 누가 문을 쾅 닫았다. 통장을 넣어 두던 날이 생각나 걸음이 멈췄다. 돌아보니 여행 가방이 문에 걸린 것뿐이었다. 그는 괜히 시계를 한 번 보고 다시 걸었다.",
+    "en": "Someone slammed a door as he passed the lockers at the station. It reminded him of the day he’d left his bankbook in one, and he stopped. When he looked back, it was only a suitcase caught in a door. He glanced at his watch for no reason and walked on.",
+    "ja": "駅のロッカーの前を通ると、誰かが扉をバタンと閉めた。通帳を入れた日を思い出して足が止まった。振り返ると、旅行鞄が扉に引っかかっただけだった。彼は意味もなく時計を見て、また歩き出した。",
+    "zh-CN": "经过车站储物柜时，有人砰地关上了柜门。他想起把存折放进去的那天，脚步停住了。回头一看，只是行李箱卡在了柜门上。他没事找事地看了眼表，又继续往前走。",
+    "zh-TW": "經過車站置物櫃時，有人砰地關上了櫃門。他想起把存摺放進去的那天，腳步停住了。回頭一看，只是行李箱卡在了櫃門上。他沒事找事地看了眼表，又繼續往前走。"
   },
   "echo_arc_jaehyuk_02b_favor_0": {
     "ko": "지갑에서 명함이 교통카드와 함께 딸려 나왔다. 재혁이 건네줬을 때는 연락처부터 봤다. 이번에는 회사 이름 아래 작게 적힌 ‘채용’ 두 글자가 보였다. 집에 돌아와 이력서를 열고, 추천인 칸을 채우기 전에 한참 커서를 세워 뒀다.",
@@ -1008,11 +1008,11 @@
     "zh-TW": "給宰赫的訊息，第一句改了三次。「那天我之所以問」，聽起來又像找藉口。最後他打了句「吃了嗎」。還沒送出，那幾個字就像在等人回覆。"
   },
   "echo_arc_midpoint_reckoning_0": {
-    "ko": "지난번 열어 둔 창을 다시 띄웠다. 어젯밤에 유난히 커 보이던 숫자가 낮에는 작게 읽혔다. 화면 밝기는 어제와 같았다. 그는 저장한 시각을 확인했다. 새벽 두 시 십칠 분이었다.",
-    "en": "He reopened the window. The figure that had loomed so large at night looked smaller in daylight. The brightness setting was the same. He checked when he’d saved it. 2:17 a.m.",
-    "ja": "あの画面を開き直した。夜には大きく見えた数字が昼には小さい。画面の明るさは同じだ。保存時刻を確かめた。午前二時十七分。",
-    "zh-CN": "他重新打开那个窗口。昨晚大得扎眼的数字，白天看起来小了。屏幕亮度没变。他看了眼保存时间，凌晨两点十七分。",
-    "zh-TW": "他重新打開那個視窗。昨晚大得刺眼的數字，白天看起來小了。螢幕亮度沒變。他看了眼儲存時間，凌晨兩點十七分。"
+    "ko": "밤에 보던 계획을 낮에 다시 열었다. 어젯밤엔 그렇게 커 보이던 숫자가 낮에 보니 그 정도는 아니었다. 저장한 시각을 확인했다. 새벽 두 시 십칠 분이었다.",
+    "en": "He opened last night’s plan again in the daytime. The number that had looked so huge didn’t seem so bad in daylight. He checked when he’d saved it. 2:17 in the morning.",
+    "ja": "夜に見ていた計画を、昼にもう一度開いた。ゆうべはあんなに大きく見えた数字が、昼に見るとそれほどでもなかった。保存した時刻を確かめた。朝の二時十七分だった。",
+    "zh-CN": "他白天重新打开夜里看过的计划。昨晚觉得大得吓人的数字，白天看也没那么夸张。他看了看保存时间：凌晨两点十七分。",
+    "zh-TW": "他白天重新打開夜裡看過的計劃。昨晚覺得大得嚇人的數字，白天看也沒那麼誇張。他看了看儲存時間：凌晨兩點十七分。"
   },
   "echo_arc_midpoint_reckoning_1": {
     "ko": "오늘 할 일 하나를 긋고 나니 다음 줄이 비었다. 전 같으면 뭔가 더 적었을 텐데, 그는 펜을 뚜껑부터 닫았다.",
@@ -1050,18 +1050,18 @@
     "zh-TW": "又經過小吃攤時，他看到上回座位旁空了一張凳子。有個客人挪開外套給他讓座。他點頭道謝，繼續往家走。"
   },
   "echo_arc_endgame_sixmonths_0": {
-    "ko": "계획 파일을 열 때마다 커서는 마지막에 비워 둔 칸으로 갔다. 오늘 날짜만 여백에 적었다.",
-    "en": "Each time he opened the plan, the cursor landed in the field he’d left blank. He wrote today’s date in the margin.",
-    "ja": "計画を開くたびカーソルは空けた欄に戻った。余白に今日の日付だけ書いた。",
-    "zh-CN": "每次打开计划，光标都落在留白的那格。他只在页边写下今天的日期。",
-    "zh-TW": "每次打開計畫，游標都落在留白的那格。他只在頁邊寫下今天的日期。"
+    "ko": "계획을 열 때마다 마지막에 비워 둔 칸부터 봤다. 오늘도 거기는 못 채우고 여백에 날짜만 적었다.",
+    "en": "Every time he opened the plan, he looked first at the last box, the one he’d left blank. He couldn’t fill it in today either. He just wrote the date in the margin.",
+    "ja": "計画を開くたびに、最後に空けておいた欄をまず見た。今日もそこは埋められず、余白に日付だけ書いた。",
+    "zh-CN": "每次打开计划，他都先看最后空着的那一格。今天还是没能填上，只在空白处写了日期。",
+    "zh-TW": "每次打開計劃，他都先看最後空著的那一格。今天還是沒能填上，只在空白處寫了日期。"
   },
   "echo_arc_endgame_sixmonths_1": {
-    "ko": "같은 숫자를 종이에 손으로 더했다. 끝자리가 같았다. 계산기를 다시 누를 핑계가 없어졌다. 남은 종이를 반으로 접어 수첩에 끼웠다.",
-    "en": "He added the figures again by hand. Even the last digit matched. He was out of excuses to pick up the calculator. He folded the paper and slipped it into the notebook.",
-    "ja": "同じ数字を紙で足した。一の位まで合った。もう一度電卓を押す口実がなくなった。紙を半分に折り、手帳に挟んだ。",
-    "zh-CN": "他又在纸上把那些数字加了一遍，连个位都一样。再按一遍计算器的借口也没了。他把纸对折，夹进本子里。",
-    "zh-TW": "他又在紙上把那些數字加了一遍，連個位都一樣。再按一遍計算機的藉口也沒了。他把紙對摺，夾進本子裡。"
+    "ko": "계산기로 나온 숫자를 종이에 손으로 다시 더해 봤다. 똑같았다. 더 확인할 것도 없어서 종이를 반으로 접어 수첩에 끼웠다.",
+    "en": "He added up the calculator’s numbers again by hand on paper. They came out the same. There was nothing left to check, so he folded the paper in half and tucked it into his notebook.",
+    "ja": "電卓で出た数字を、紙に手でもう一度足してみた。同じだった。もう確かめることもなくて、紙を半分に折って手帳に挟んだ。",
+    "zh-CN": "他把计算器算出的数字，在纸上又用手加了一遍。一模一样。没什么可再核对的了，他把纸对折，夹进手册里。",
+    "zh-TW": "他把計算機算出的數字，在紙上又用手加了一遍。一模一樣。沒什麼可再核對的了，他把紙對摺，夾進手冊裡。"
   },
   "echo_arc_endgame_sixmonths_2": {
     "ko": "비가 들이쳐 창문을 닫았다. 유리에 등 뒤의 방이 비쳤다. 강남 야경 사진을 들여다보던 날에도 저 의자에 옷을 벗어 놨던가. 돌아보니 오늘 입었던 옷이 등받이에 걸려 있었다.",
@@ -1197,11 +1197,11 @@
     "zh-TW": "「今天沒辦法答覆。」上個月只在沒人的屋裡練過。這回電話裡有人託他幫個小忙，他順口就說出來了。「那就明天。」對方掛了。"
   },
   "note_arc_36_trust_crack_3": {
-    "ko": "화면을 확대하자 아버지 서명의 마지막 획이 네모난 점들로 부서졌다. 그는 배율을 원래대로 돌렸다. 이번에는 빈 서명란 쪽을 오래 봤다.",
-    "en": "Zooming in broke the last stroke of his father’s signature into squares. He reset the zoom. This time he studied the empty signature line.",
-    "ja": "拡大すると父の署名の最後の一画が四角い点になった。倍率を戻した。今度は空の署名欄を長く見た。",
-    "zh-CN": "放大后，父亲签名的最后一笔碎成小方块。他恢复原来的比例，这次看了空的签名栏很久。",
-    "zh-TW": "放大後，父親簽名的最後一筆碎成小方塊。他恢復原來的比例，這次看了空的簽名欄很久。"
+    "ko": "아버지 서류를 찍은 사진을 키워 봤다. 너무 키우니 서명이 점으로 깨져 보였다. 도로 줄이고, 이번엔 아무도 서명하지 않은 빈칸을 오래 봤다.",
+    "en": "He enlarged the photo of his father’s papers. Zoomed in too far, the signature broke up into dots. He shrank it back, and this time he looked for a long while at the space no one had signed.",
+    "ja": "父の書類を撮った写真を拡大してみた。拡大しすぎて、署名が点に崩れて見えた。元に戻して、今度は誰も署名していない空欄を長いこと見た。",
+    "zh-CN": "他把父亲文件的照片放大。放得太大，签名碎成了一个个小点。他缩回原来的大小，这次盯着没人签名的空栏看了很久。",
+    "zh-TW": "他把父親文件的照片放大。放得太大，簽名碎成了一個個小點。他縮回原來的大小，這次盯著沒人簽名的空欄看了很久。"
   },
   "note_arc_endgame_sixmonths_0": {
     "ko": "마지막 날 스스로에게 물을 것을 적는다",
