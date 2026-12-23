@@ -518,6 +518,14 @@ FLAG_READ_GD  = [
     re.compile(r'\bflags\["([A-Za-z0-9_]+)"\]\s*=='),
 ]
 CAST_READ_GD  = re.compile(r'cast_has_flag\(\s*"([a-z0-9_]+)"\s*,\s*"([A-Za-z0-9_]+)"')
+# Localized event builders also write cast_effects on a duplicated choice.
+# Only accept actual single-line assignments or appends with literal flags.
+CAST_WRITE_GD = re.compile(
+    r'^\s*\w+\.cast_effects\.([a-z0-9_]+)\.flags'
+    r'(?:\s*=\s*\[\s*((?:"[a-zA-Z0-9_]+"\s*,\s*)*"[a-zA-Z0-9_]+"\s*,?)\s*\]'
+    r'|\.append\(\s*("[a-zA-Z0-9_]+")\s*\))\s*(?:#.*)?$'
+)
+
 
 # Old saves can legitimately carry these receipts even after the current
 # authored producer has been retired. Keep each exception pinned to its exact
@@ -690,6 +698,10 @@ def check_flags():
                 for pat in FLAG_READ_GD:
                     for name in pat.findall(line):
                         game_reads_gd.setdefault(name, []).append("%s:%d" % (rel(f), ln_no))
+                write = CAST_WRITE_GD.fullmatch(line)
+                if write:
+                    for flag in re.findall(r'"([a-zA-Z0-9_]+)"', write[2] or write[3]):
+                        cast_sets.add((write[1], flag))
                 for m in CAST_READ_GD.finditer(line):
                     cast_reads_gd.setdefault((m.group(1), m.group(2)), []).append(
                         "%s:%d" % (rel(f), ln_no))

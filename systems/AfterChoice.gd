@@ -312,7 +312,7 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 		103:
 			var cup := FIFTH._choice(book, "cup", 50)
 			if cup >= 0:
-				var nickname := FIFTH._index(book.cup.get("source_pick"), 2)
+				var nickname: int = FIFTH._index(book.cup.get("source_pick"), 2)
 				if nickname >= 0:
 					var day := _scene("name", ["name"])
 					day.text = REUNION.line("caller" + str(nickname)) + " " + REUNION.line("echo" + str(cup)) + "\n\n" + day.text
