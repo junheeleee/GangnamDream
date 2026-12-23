@@ -168,25 +168,16 @@ func _check_story_text_pagination() -> bool:
 	if choices.is_empty():
 		_fail("long-result fixture has no choice")
 		return false
-	var result_text := str((choices[0] as Dictionary).get("result_text", ""))
+	# Exercise a guaranteed long paragraph even when the writer splits the
+	# original speech into several exchanges. Also verify each real answer.
+	var speech := str(choices[0].get("result_text", "")).replace("\n\n", " ")
+	var stress := " ".join([speech, speech, speech])
 	for size_level in ["standard", "large"]:
 		_story.call("_set_story_text_size", size_level)
-		var page_data: Dictionary = _story.call("_story_page_data", result_text)
-		var pages: Array = page_data.get("pages", [])
-		var source_indices: Array = page_data.get("source_indices", [])
-		if pages.size() < 2:
-			_fail("%s story text did not paginate the clipped Sangchul result" % size_level)
+		if not _check_result_pages(stress, size_level, true):
 			return false
-		if source_indices.size() != pages.size():
-			_fail("%s story pagination lost source paragraph mapping" % size_level)
-			return false
-		for page_index in range(pages.size()):
-			if int(source_indices[page_index]) != 0:
-				_fail("%s story pagination changed the authored paragraph index" % size_level)
-				return false
-			if not bool(_story.call("_story_page_fits", str(pages[page_index]))):
-				_fail("%s story page %d still overflows the dialogue panel" % [
-					size_level, page_index])
+		for choice in choices:
+			if not _check_result_pages(str(choice.get("result_text", "")), size_level, false):
 				return false
 	_story.call("_show_story_result_record", choices[0])
 	if _story.get("_result_record_card") != null:
@@ -194,6 +185,33 @@ func _check_story_text_pagination() -> bool:
 		return false
 	_story.call("_set_story_text_size", original_size)
 	return true
+
+func _check_result_pages(text: String, size_level: String, require_split: bool) -> bool:
+	var page_data: Dictionary = _story.call("_story_page_data", text)
+	var pages: Array = page_data.get("pages", [])
+	var indices: Array = page_data.get("source_indices", [])
+	if text.strip_edges().is_empty() or pages.size() != indices.size() or (require_split and pages.size() < 2):
+		_fail("%s story result missing text, page breaks or source indices" % size_level)
+		return false
+	var paragraphs := text.split("\n\n")
+	var cursor := 0
+	for source in paragraphs.size():
+		var remaining := paragraphs[source].strip_edges()
+		while cursor < pages.size() and int(indices[cursor]) == source:
+			var page := str(pages[cursor])
+			if page.is_empty() or not remaining.begins_with(page) or not _story.call("_story_page_fits", page):
+				_fail("%s story page %d clipped or changed paragraph %d" % [size_level, cursor, source])
+				return false
+			remaining = remaining.substr(page.length()).strip_edges()
+			cursor += 1
+		if not remaining.is_empty():
+			_fail("%s story pagination lost text from paragraph %d" % [size_level, source])
+			return false
+	if cursor != pages.size():
+		_fail("%s story pagination returned stray pages" % size_level)
+		return false
+	return true
+
 
 func _spawn_story_fixture(
 		event_id: String = "story_prologue_dad",

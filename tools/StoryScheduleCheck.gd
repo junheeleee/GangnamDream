@@ -60,11 +60,60 @@ func _ready() -> void:
 	_check_third_year_returns()
 	_check_first_and_busan_calls()
 	_check_jiyeon_seoul()
+	_check_paper_cup()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
 		push_error("STORY_SCHEDULE_CHECK_FAIL " + str(errors))
 	get_tree().quit(0 if errors.is_empty() else 1)
+
+
+# The route selects Minjun's observation. A quote screen or a filled order
+# changes only the conversation that follows it, never the observation.
+func _check_paper_cup() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	var story: Control = preload("res://scenes/StoryMode.gd").new()
+	var language := LocaleManager.language
+	var flags := GameState.flags
+	var portfolio := GameState.portfolio
+	var orthodox := GameState.route_orthodox
+	var unorthodox := GameState.route_unorthodox
+	GameState.portfolio = {}
+	for locale in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(locale)
+		var event: Dictionary = DataRegistry.events_by_id.get("arc_invest_guidance", {})
+		for field in ["description", "description_orthodox", "description_unorthodox"]:
+			GameState.route_orthodox = 30 if field == "description_orthodox" else 0
+			GameState.route_unorthodox = 30 if field == "description_unorthodox" else 0
+			var blocks := str(event.get(field, "")).split("\n\n")
+			if blocks.size() != 5:
+				errors.append("Missing coffee conversation in %s %s" % [locale, field])
+				continue
+			for advice in ["", "advice_quote", "advice_fill"]:
+				GameState.flags = {}
+				if advice != "":
+					GameState.flags.trading_board_opened = true
+				if advice == "advice_fill":
+					GameState.flags.full_story_market_purchase_completed = true
+				var tail := "\n\n".join(blocks.slice(3)) if advice == "" else FILM.line(advice)
+				var expected := "\n\n".join(blocks.slice(0, 3)) + "\n\n" + tail
+				_expect(story.call("_resolved_story_description", event), story.call("_fmt", expected),
+					"paper cup %s %s %s" % [locale, field, advice])
+			# Reopening an old page cannot borrow an order from this run.
+			story.set("_read_only_replay", true)
+			story.set("_gallery_replay_snapshot", {
+				"player_name": "Minjun", "selector_matches": {"arc_invest_guidance": [field]},
+			})
+			_expect(story.call("_resolved_story_description", event), story.call("_fmt", event[field]),
+				"paper cup replay %s %s" % [locale, field])
+			story.set("_read_only_replay", false)
+			story.set("_gallery_replay_snapshot", {})
+	LocaleManager.set_language(language)
+	GameState.flags = flags
+	GameState.portfolio = portfolio
+	GameState.route_orthodox = orthodox
+	GameState.route_unorthodox = unorthodox
+	story.free()
 
 
 func _check_opening() -> void:

@@ -734,6 +734,7 @@
     ],
     "arc_invest_guidance": [
       "employment",
+      "father_life",
       "location",
       "relationship"
     ],
@@ -1117,6 +1118,7 @@
       "location"
     ],
     "arc_sangchul_01_answer": [
+      "employment",
       "father_life",
       "location",
       "relationship"
