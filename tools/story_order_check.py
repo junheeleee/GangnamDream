@@ -86,7 +86,8 @@ def open_trace(folder, name):
     return gzip.open(gz, "rb")
 
 
-def project(folder, profile, source, commit, *, duration=WEEKS):
+def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=None,
+            reunion_picks=None):
     """No set/sort operation on story IDs. Empty weeks and repeat visits both matter."""
     name = profile["id"]
     report = load(folder / f"{name}.summary.json")
@@ -118,6 +119,14 @@ def project(folder, profile, source, commit, *, duration=WEEKS):
                 opened.append(week)
             elif kind == "week_close":
                 closed.append(week)
+                if week == 50 and reunion_picks is not None:
+                    # The first four replies share one scene and one transaction.
+                    log = data["state_after"]["event_log"]
+                    receipts = [entry for entry in log if entry.get("turn") == 50
+                                and entry.get("event_id") == "arc_jaehyuk_01_reunion"]
+                    require(len(receipts) == 1 and receipts[0].get("reunion_replies") == reunion_picks[:4]
+                            and receipts[0].get("choice_index") == int(reunion_picks[4]),
+                            f"{name}: changed a reply or saved contact at W50")
             elif kind == "story_enter":
                 require(1 <= week <= duration and data["event_id"] and opened
                         and opened[-1] == week, f"{name}: misplaced story W{week}")
@@ -143,6 +152,9 @@ def project(folder, profile, source, commit, *, duration=WEEKS):
     require(start and opened == expected_opens and closed == completed and final
             and final["ending_id"] and sum(map(len, weeks)) == report["story_events"],
             f"{name}: expected a fresh game, all {duration} weeks and an ending")
+    if before_choices is not None:
+        require(fingerprint([row for row in choices if row[0] < 50]) == before_choices,
+                f"{name}: changed decisions before the reunion")
     flags = final["flags"]
     markers = {
         "job": ("has_job", "arc_first_job_week_seen"),
@@ -305,6 +317,70 @@ def room_campaign(reference):
     return dict(reference, routes=routes)
 
 
+def reunion_campaign(reference, data):
+    """Story edits only. Keep the earlier schedules and run inputs immutable.
+
+    The locker predates this episode. The last build with the locker and
+    without the reunion supplies an independent W1–50 scene commitment.
+    Only the decision at the reunion itself may change within that prefix.
+    """
+    from copy import deepcopy
+    routes = deepcopy(reference["routes"])
+    require(data["parent"] == fingerprint(routes) and set(data["routes"]) == set(routes),
+            "wrong reference or route set before the first train")
+    require(data["before_reunion"] == "533746d855f24f58896e14b3da7ddb93c6fcdd69"
+            and data["commit"] == "0064384cafffc85b093e1e01cca5f365ffef32c5",
+            "unrecognized episode recordings")
+    for name, patch in data["routes"].items():
+        route = routes[name]
+        weeks = route["weeks"]
+        limit = patch.get("length", len(weeks))
+        fields = {"weeks", "through_50", "through_49_choices", "reunion_picks"}
+        require(fields <= patch.keys() <= fields | {"decisions", "ending", "observed", "length"}
+                and type(limit) is int and (limit == WEEKS or
+                     (limit == 170 and name in {"firm_job", "firm_water"})),
+                f"{name}: invalid first-train outcome")
+        require("arc_temptation_01" in weeks[3], f"{name}: missing January decision")
+        del weeks[limit:]
+        weeks.extend([None] * (limit - len(weeks)))
+        for key, ids in patch["weeks"].items():
+            w = int(key)
+            require(4 < w <= limit and str(w) == key and isinstance(ids, list)
+                    and all(type(item) is str and item for item in ids) and weeks[w-1] != ids,
+                    f"{name}: invalid story edit at W{key}")
+            weeks[w-1] = ids
+        require(None not in weeks and patch["through_50"] == fingerprint(weeks[:50])
+                and "arc_jaehyuk_01_reunion" in weeks[49],
+                f"{name}: changed a scene before the reunion")
+        for field in ("decisions", "ending", "observed"):
+            if field in patch:
+                route[field] = patch[field]
+        picks = patch["reunion_picks"]
+        require(isinstance(picks, str) and len(picks) == 5 and set(picks) <= {"0", "1"},
+                f"{name}: invalid reunion replies")
+        require(len(route["decisions"]) == len(patch["through_49_choices"]) == 64
+                and route["ending"] and (limit == WEEKS or route["ending"] == "burnout"),
+                f"{name}: incomplete reunion path")
+    full = {k: v for k, v in routes.items() if len(v["weeks"]) == WEEKS}
+    require(len(full) >= 13, "lost complete campaigns")
+    coverage(full)
+    return dict(reference, routes=routes, reunion=data["routes"])
+
+
+def check_reunion_controls(reference, data):
+    from copy import deepcopy
+    name = "firm_walk"
+    for edit in ({"weeks": {"2": []}}, {"weeks": {"49": ["unexpected"]}},
+                 {"length": 170}, {"seed": 0}, {"through_50": ""}, {"reunion_picks": "0012"}):
+        bad = deepcopy(data)
+        bad["routes"][name].update(edit)
+        try:
+            reunion_campaign(reference, bad)
+        except ValueError:
+            continue
+        raise ValueError("accepted a mutated episode record")
+
+
 def verify(root, reference, profiles):
     source = root / "profiles.json"
     require(load(source)["profiles"] == profiles, "inputs changed")
@@ -313,7 +389,9 @@ def verify(root, reference, profiles):
     for profile in profiles:
         name = profile["id"]
         length = len(reference["routes"][name]["weeks"])
-        actual[name] = project(root / name, profile, source, commit, duration=length)
+        actual[name] = project(root / name, profile, source, commit, duration=length,
+                               before_choices=reference["reunion"][name]["through_49_choices"],
+                               reunion_picks=reference["reunion"][name]["reunion_picks"])
     observations = root / "observed.json"
     if observations.exists():
         require(load(observations) == actual, "observations changed on disk")
@@ -369,7 +447,7 @@ def self_test():
             "::error title=Story order check::route W220: 10%25%0D%0A::endgroup::",
             "unsafe story order annotation")
     test_trace_formats()
-    print("STORY_ORDER_SELF_TEST_OK controls=9 traces=6")
+    print("STORY_ORDER_SELF_TEST_OK controls=9 episode_controls=6 traces=6")
 
 
 def test_trace_formats():
@@ -452,8 +530,11 @@ def main():
     profiles = profiles_for(reference)
     validate_reference(reference, profiles)
     reference, profiles = store_campaign(reference)
-    reference = room_campaign(reference)
+    previous = room_campaign(reference)
+    data = load(HERE / "story_order_reunion.json")
+    reference = reunion_campaign(previous, data)
     if args.self_test:
+        check_reunion_controls(previous, data)
         self_test()
         return
     # CI does not have the private pre-migration save fixtures. Keep the
