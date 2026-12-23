@@ -2676,6 +2676,17 @@ func _full_card_surface(event_id: String) -> bool:
 		and BGMPlayer._current_season_key.is_empty() and not BGMPlayer._season_player.playing
 	if not valid:
 		_fail("locationless full card showed a place or kept a physical layer")
+		return false
+	var years := canvas.find_child("ChapterYears", true, false) as HBoxContainer
+	if not is_instance_valid(years) or years.get_child_count() != FULL_CHAPTER_WEEKS.size():
+		_fail("chapter card lost the five year marks")
+		return false
+	var active := int((int(FULL_CHAPTER_WEEKS[event_id]) - 1) / 48.0)
+	var current := years.get_child(active) as ColorRect
+	for mark in years.get_children():
+		if mark != current and (mark.size.x >= current.size.x or mark.color.a >= current.color.a):
+			_fail("chapter mark does not match the displayed year: " + event_id)
+			return false
 	return valid
 
 func _check_daeun_store_audio(smoke: bool = false, capture_dir: String = "") -> bool:

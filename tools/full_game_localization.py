@@ -3596,6 +3596,8 @@ def _narrative_ja_quantities(event: str, source: str, target: str) -> tuple[str,
         target = target.replace("保証金1,000万ウォン", "保証金1千万ウォン")
     if event == "arc_y3_ledger_grind":
         target = target.replace("この一年、", "この1年、")
+    if event == "arc_year3_close" and "막상 1년을 지내" in source:
+        target = target.replace("いざ一年過ごして", "いざ1年過ごして")
     if event in {"arc_y4_three_promises", "arc_y4_three_promises_deal_only"} and source.startswith("3년 차에 횡단보도"):
         target = re.sub(r"^三年目、", "3年目、", target)
     if event == "final_last_winter" and "6개월을 옆방에" in source:

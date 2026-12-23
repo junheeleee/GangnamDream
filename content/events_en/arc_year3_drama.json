@@ -24,18 +24,18 @@
   {
     "id": "arc_jiyeon_year3",
     "title": "Asking Again",
-    "description": "Han Jiyeon's name appeared in a KakaoTalk alert. A new message sat below their earlier exchanges. It was a brief, polite inquiry.\n\n\"How have you been lately?\"\n\n{name} swiped up on the screen once, then returned to the new message. His thumb stopped at \"How.\" Saying he was doing well would take only a few words. Choosing the days to put behind those words took longer.\n\nTapping the reply field raised a keyboard that covered their earlier exchanges. {name} shifted the phone into both hands. Jiyeon's single line of inquiry remained above the keys.",
+    "description": "Han Jiyeon's name came up in a KakaoTalk alert. It had been a long time since he had heard from her.\n\n\"How have you been lately?\"\n\n{name} tapped the reply box and thought for a long time about what to write. Saying he was fine would have kept it short, but too much had happened since then.",
     "description_if_known": {
-      "jiyeon_referral_met": "Han Jiyeon's name appeared in a KakaoTalk alert. A new message sat below their earlier exchanges. It was a brief, polite inquiry.\nA little higher up was her reply from the day he’d seen the tax accountant. Next time, she’d said, bring the paperwork first.\n\n\"How have you been lately?\"\n\n{name} swiped up on the screen once, then returned to the new message. His thumb stopped at \"How.\" Saying he was doing well would take only a few words. Choosing the days to put behind those words took longer.\n\nTapping the reply field raised a keyboard that covered their earlier exchanges. {name} shifted the phone into both hands. Jiyeon's single line of inquiry remained above the keys."
+      "jiyeon_referral_met": "Han Jiyeon's name came up in a KakaoTalk alert. It had been a long time since he had heard from her. When he scrolled up a little, there was the reply she had sent the day he went to the tax accountant's office. She had told him to get his papers together first next time.\n\n\"How have you been lately?\"\n\n{name} tapped the reply box and thought for a long time about what to write. Saying he was fine would have kept it short, but too much had happened since then."
     },
     "choices": [
       {
         "text": "\"I'm doing okay. Good to hear from you.\"",
-        "result_text": "\"I've been doing all right. It's good to hear from you.\"\n\nHer reply came quickly. \"I'm glad. I've been changing direction a little too. We should meet sometime.\" No date followed the invitation.\n\n{name} sent a smiling face and closed the chat. They retreated again to the edges of each other's lives. This time, at least, one small light remained at the edge."
+        "result_text": "\"Yes, I've been all right. It's good to hear from you.\"\n\nJiyeon answered right away. \"I'm glad. I've changed what I'm doing a little, too. Let's meet up sometime.\" She didn't say when.\n\n{name} sent a smiley and closed the chat. Still, it had been nice to talk after so long."
       },
       {
         "text": "\"You helped me a lot back then. I think I've found my own way now.\"",
-        "result_text": "\"You helped me a great deal back then. I think I've started finding my own way.\"\n\nAfter a pause, Jiyeon asked, \"What kind of way?\" {name} expected to answer in a few lines. Writing about what he had chosen, what he had hesitated over, and the standards he had reconsidered gave the intervening time a shape for the first time.\n\nJiyeon sent a long reply of her own. \"I'm looking for something I can do under my own name too.\" What began as a brief inquiry opened into things they had not finished saying."
+        "result_text": "\"I owed you a lot back then. I think I've found my own way of doing things, a little.\"\n\nAfter a moment, Jiyeon asked, \"What kind of way?\" He had thought a few lines would do, but the reply got long. As he wrote what he had decided to do and what he had given up, it finally became clear to {name}, too.\n\nJiyeon's answer was long as well. \"I'm looking for something I can do in my own name, too.\" They went on messaging for a good while after that."
       }
     ]
   },
@@ -143,38 +143,38 @@
   {
     "id": "arc_jiyeon_real_reason",
     "title": "Not Her Dad's Company",
-    "description": "When they finally met, the corner of a thick exam guide protruded from Jiyeon's bag. She pushed it down while they waited for coffee, then spoke first.\n\n\"I'm studying for the licensed real-estate agent exam.\"\n\n{name} stopped with his cup halfway raised. Her father ran a property company; she had once received early listings with a single phone call. He could not see why she would spend evenings adding highlighter marks to an exam book.\n\nJiyeon rested a hand on its cover as if she had expected the question. Her expression waited for a story about her, not her father's company.",
+    "description": "The corner of a thick study guide was sticking out of Jiyeon's bag when they sat down together after a long time. She pushed the book back in and spoke first.\n\n\"I've been studying for the real estate license exam.\"\n\n{name} stopped with his cup halfway up. Jiyeon's father ran a real estate company. When a good home came up, one phone call was all she needed to see it first. He couldn't quite see why someone like that would be studying for an exam after work.\n\nJiyeon looked as if she had expected that. She rested her hand on the book and waited for {name} to ask.",
     "choices": [
       {
         "text": "\"Is it for your father's company?\"",
-        "result_text": "\"Is it for your father's company?\"\n\nJiyeon gave the short smile of someone who had expected exactly that. \"No. I want one thing that's mine. Something I can do under my own name, not as the property owner's daughter.\" Her fingertips pressed the book's cover.\n\n{name} did not ask another question. For the first time, he understood that even someone born far ahead might need money and a place carrying only her own name. The word \"mine\" lingered longer than the coffee."
+        "result_text": "\"Is it because of your father's company?\"\n\nJiyeon gave a short laugh. \"No. I want to have one thing that's mine. Wherever I go, everyone just sees me as the daughter from my father's company.\"\n\n{name} couldn't ask any more. He had thought Jiyeon had everything. Jiyeon thought she had nothing of her own."
       },
       {
         "text": "\"Isn't that exam hard?\"",
-        "result_text": "\"That exam is difficult, isn't it?\"\n\n\"It is.\" Jiyeon opened the guide to a page dense with notes. \"That's why I want to do it. If it were easy, how would it be different from working for my father?\"\n\n{name} noticed how the page corners had worn soft. He did not fully understand why someone with every advantage would choose an inconvenient road. The frayed paper explained more accurately than she could."
+        "result_text": "\"Isn't that exam hard?\"\n\n\"It is.\" Jiyeon took out the study guide and showed him pages packed with notes. \"That's why I'm trying it. If it were easy, how would it be any different from what I did at my father's company?\"\n\nThe corners of the book were worn down. {name} didn't fully understand why she would take the hard way when there was an easy one. But he could tell she meant it."
       },
       {
         "text": "\"I think you'll do well.\"",
-        "result_text": "\"I think you'll do well. You've always been good at anything you try.\"\n\nJiyeon smiled and thanked him. The conversation moved on without harming the mood. The compliment was not false.\n\nOnly after they parted did {name} understand that he had praised what she already possessed without asking why she needed to build what she did not. Easy sentences always ended safely."
+        "result_text": "\"I think you'll do well. You're good at everything, Jiyeon.\"\n\nJiyeon smiled and said, \"Thank you.\" The conversation soon moved on.\n\nIt was only after they parted that {name} realized he hadn't asked why she was taking the exam. She had looked like she wanted to tell him."
       }
     ]
   },
   {
     "id": "arc_y3_jiyeon_departure",
     "title": "Different Directions",
-    "description": "A photograph of a train ticket and a short message arrived from Han Jiyeon. It was one way from Seoul Station to Busan.\n\n\"I'm moving down to Busan. I'm going to open a small brokerage under my own name.\"\n\n{name} read the departure time and seat number three times for no reason. He tapped the photograph to open it, then spread two fingers over it. The arrow between Seoul and Busan stretched across the screen. The words \"under my own name\" were hidden behind the image.\n\nPressing Back returned him to the conversation, bringing those words and the one-way ticket onto the same screen again.\n\nThe cursor blinked in the reply field. On a screen, the distance between sending someone off and asking her to stay was only a few words.",
+    "description": "A photo of a train ticket and a short text came from Han Jiyeon. It was a one-way ticket from Seoul Station to Busan.\n\n\"I'm moving down to Busan. I'm going to open a small real estate office there, in my own name.\"\n\n{name} read the departure time and the seat number three times. He reread the words \"in my own name,\" too.\n\nWhen he went to reply, both \"take care\" and \"don't go\" came to mind.",
     "choices": [
       {
         "text": "\"Take care. I mean it.\"",
-        "result_text": "\"Take care. I truly hope it works out.\"\n\nJiyeon replied, \"Thank you. I'll call when I come up to Seoul.\" A blurred photograph of the platform arrived a moment later, taken through the train window.\n\n{name} wrote nothing more and locked the screen. It felt as though he had sent her off properly, yet words remained in his hand. Even after the departure time passed, the final photograph in the chat did not move."
+        "result_text": "\"Take care. I really hope it goes well.\"\n\nJiyeon replied, \"Thank you. I'll call you when I come up to Seoul.\" A little later, she sent a photo of the platform taken from the train window.\n\n{name} didn't write any more and turned off his phone. He thought he had said goodbye properly, but it still felt as if there were something left to say."
       },
       {
         "text": "\"You should have done this ages ago.\"",
-        "result_text": "\"You should have done this years ago.\"\n\nAfter a pause, Jiyeon answered, \"You're right. It's late.\" Another bubble followed. \"Still, I'm glad it's now. Before it gets any later.\"\n\n{name} looked at that sentence for a long time. Then, instead of the reply box, he opened his notes and moved one thing he had been putting off to the top."
+        "result_text": "\"You should have done that a long time ago.\"\n\nAfter a moment, Jiyeon answered, \"You're right. I'm late.\" Another message soon followed. \"But I'm glad I did it before it got any later.\"\n\n{name} looked at that for a long time. Then he opened his notes and wrote one thing he had been putting off at the very top."
       },
       {
         "text": "\"You could stay here, you know.\"",
-        "result_text": "\"You could stay here, you know.\"\n\nThe read receipt appeared, followed by a long silence. {name} began another sentence and stopped. At last, Jiyeon sent only, \"Thank you.\" She did not say what she was thanking him for.\n\nHe had meant to hold her, but the conversation ended sooner instead. The departure time kept approaching unchanged. Only his words remained on the Seoul side."
+        "result_text": "\"You could just stay here.\"\n\nIt showed as read, but there was no answer for a long time. {name} was about to write another line when Jiyeon replied, \"Thank you.\" That was all.\n\nHe had meant to hold on to her, but it only ended the conversation sooner. The departure time on the ticket didn't change."
       }
     ]
   },
@@ -203,26 +203,26 @@
   {
     "id": "arc_jiyeon_year4_call",
     "title": "A Call from Busan",
-    "description": "Rain tapped the window. When {name} picked up Han Jiyeon’s call, he heard paper moving at her end. “Can you talk?”\n\n\"The deal closed. A small villa in Goejeong-dong. My first sale from start to finish.\"\n\nShe did not sound as lightly triumphant as she once had. Papers shifted and a bus braked outside her office at the other end of the call.\n\nJiyeon laughed, caught her breath, then spoke longer about the instant her own stamp met the contract than about the price.\n\nBefore congratulating her, {name} wondered why she had wanted him to hear this first.",
+    "description": "Raindrops hit the window. When he answered Han Jiyeon's call, the first thing he heard was pages turning. \"Can you talk for a minute?\"\n\n\"The deal went through. A sale, a small low-rise apartment in Goejeong-dong. It's the first contract I've handled from start to finish.\"\n\nJiyeon was excited. Over the phone he could hear papers being turned and a bus going by. She got through the price quickly, then talked for a long time about how nervous she had been when she stamped her own seal on it.\n\n{name} wondered why she had called him.",
     "choices": [
       {
         "text": "\"That's great. Genuinely. You made it happen.\"",
-        "result_text": "\"That's wonderful. You carried it from beginning to end.\"\n\nThe line went quiet for a moment. Jiyeon laughed softly. \"It finally feels real when you say it. I didn't call just anyone tonight.\"\n\n{name} watched the rain run down the window. Her first contract in Busan, a rainy evening in Seoul. It had been a year since he’d heard her laugh."
+        "result_text": "\"That's really great. You did it all yourself, from start to finish.\"\n\nJiyeon was quiet for a moment, then laughed. \"It only feels real now that you've said it, Minjun. I didn't call just anyone today.\"\n\nHe hadn't heard her laugh in a long time. {name} asked her to tell him about the day again, from the beginning."
       },
       {
         "text": "\"Can I say I've missed you? After this long?\"",
-        "result_text": "\"May I finally say that I've missed you?\"\n\nThe papers went still. Jiyeon drew a short breath before laughing. \"I wanted to hear that. I missed you too.\" Her usually poised voice dropped on the final words.\n\nAfter the call, {name} stared at the ceiling. The bus outside her Busan office was gone, but the half beat in which she had inhaled remained in his ear."
+        "result_text": "\"Is it all right to say I miss you now?\"\n\nThe sound of papers stopped. Jiyeon laughed. \"I've been wanting to hear that. I've missed you, too.\" Her voice was small on the last words.\n\nEven after he hung up, {name} lay looking at the ceiling for a long time. He kept thinking about her saying she had missed him."
       },
       {
         "text": "\"I'm holding on here too. Each in our own direction.\"",
-        "result_text": "\"I'm holding on here too. Each in our own direction.\"\n\nJiyeon was quiet, then said, \"Yes. We're both still on the way.\" The celebratory call soon ended with ordinary questions about life.\n\nDifferent directions was still a true phrase. After they hung up, the Seoul night and the lights of her Busan office seemed level for one moment, then moved apart again."
+        "result_text": "\"I'm hanging in there, too. Each of us in our own direction.\"\n\nJiyeon was quiet for a moment. \"Right. We're both still on our way.\" After a few more pleasantries, they hung up.\n\nOnce the call was over, he had the feeling she'd had more to say."
       }
     ]
   },
   {
     "id": "arc_jiyeon_year4_seoul",
     "title": "Briefly in Seoul",
-    "description": "Jiyeon came up to Seoul for two days of continuing education. A KTX ticket back to Busan the next morning was folded into the side pocket of her bag.\n\nThey met not in some glittering Cheongdam café, but in a small place near {name}'s neighborhood.\n\nJiyeon watched the street for a long time. \"Seoul feels strangely unfamiliar. It's only been a year.\" She took two sips without setting down the cup.\n\n\"Still, having you here makes it feel like Seoul again.\"\n\nShe kept the line light, but one finger slowly traced the paper cup's seam. Tomorrow, she would be back in Busan.",
+    "description": "Jiyeon came up to Seoul for just two days, for a licensed agents' training course. The KTX ticket back to Busan the next day was folded in the side pocket of her bag. They met at a small place in {name}'s neighborhood.\n\nJiyeon looked out the window for a long time before she spoke. \"Seoul feels strangely unfamiliar. It's only been a year.\"\n\n\"But with you here, Minjun, it finally feels a bit like Seoul.\"\n\nShe said it as if in passing, but she kept fiddling with her paper cup. Tomorrow she had to go back down to Busan.",
     "choices": [
       {
         "text": "\"Come back soon. I’ll be waiting.\"",
@@ -230,11 +230,11 @@
       },
       {
         "text": "\"Don't let this dismantle what you built in Busan. That's real, what you made there.\"",
-        "result_text": "\"Don't dismantle the life you built in Busan. What you made there is real.\"\n\nJiyeon touched the rim of her cup for a long time. \"Thank you. That's what I wanted to hear. I wasn't asking you to hold me back.\"\n\nHer ticket south remained unchanged. When they parted, her step looked lighter than when she arrived. {name} learned that he could face someone without pulling her toward him."
+        "result_text": "\"Don't tear down the life you've made in Busan. What you've built there is real.\"\n\nFor a while Jiyeon only touched her cup. Then she said, \"Thank you. That's what I wanted to hear. I wasn't asking you to hold on to me.\"\n\nThe next day, Jiyeon went back down to Busan as planned. {name} was a little sorry he hadn't asked her to stay. But when they parted, she had looked at ease."
       },
       {
-        "text": "(Couldn't find words. That was the answer.)",
-        "result_text": "{name} looked only at his cup. He could say neither that he would wait nor that returning to Busan was all right. As the silence lengthened, Jiyeon picked up her bag.\n\n\"I should go. I have class again tomorrow.\" Her politeness remained perfectly composed.\n\nTwo cold coffees stayed on the table after the door closed."
+        "text": "Can't say anything",
+        "result_text": "{name} only looked down at his cup. He couldn't say he would wait, and he couldn't say goodbye. When he said nothing, Jiyeon picked up her bag.\n\n\"I think I should go. I have the course tomorrow, too.\"\n\nAfter she left, there were two cups of cold coffee on the table."
       }
     ]
   },
@@ -256,34 +256,34 @@
   {
     "id": "arc_jiyeon_year5_news",
     "title": "Word from Busan",
-    "description": "Jiyeon's name came up over lunch with a mutual contact. Her Busan office had settled in; she had hired staff and earned a local reputation for careful work. News {name} had not asked for arrived one piece at a time across the table.\n\nThe contact took a drink of water, then added, \"Oh, and I hear she's seeing someone there. Someone from Busan.\"\n\n{name}'s chopsticks stopped above a side dish. Relief that she was doing well arrived beside the knowledge that seasons he knew nothing about had accumulated.\n\nNeither feeling was false, which made it difficult to give the whole thing one name.",
+    "description": "Over lunch with an acquaintance, Jiyeon's name came up. Her Busan office was doing well enough to have hired staff, and she was getting known in the neighborhood as a careful agent. {name} hadn't even asked, but the acquaintance went on.\n\nAfter a sip of water, they added, \"Oh, and I hear she's seeing someone there. Someone from Busan.\"\n\n{name} stopped with his chopsticks over the side dishes. He was glad for her. But it hurt a little that he was the only one who hadn't known.",
     "choices": [
       {
         "text": "\"That's good news.\"",
-        "result_text": "\"That's wonderful. I mean it.\"\n\nOnce the words were out, {name} knew they were true. In Busan, Jiyeon had built an office and relationships under her own name. The \"something of mine\" she once described had become a life concrete enough for other people to report.\n\nThe conversation moved on. {name} picked up the cold side dish. \"Different directions\" had first sounded like goodbye. Today it remained as the sentence that had let neither of them be wrong."
+        "result_text": "\"Good for her. Really.\"\n\nOnce he had said it, he found he meant it. In Busan, Jiyeon was doing the work she had said she wanted to do.\n\nThe acquaintance moved on to something else. {name} went back to the side dishes, which had gone cold."
       },
       {
         "text": "(Nodded. Nothing to say.)",
-        "result_text": "{name} only nodded. Congratulations reached his throat and stopped.\n\nAfter lunch, he stepped into the street alone. The signal changed and people crossed as always. Nothing in Seoul looked different.\n\nSomewhere unseen, a new season that had begun in Busan continued without him."
+        "result_text": "{name} only nodded. He couldn't bring himself to say he was glad for her.\n\nAfter lunch, he was out on the street alone. Waiting for the light, he finally wished he had said it.\n\nHe thought about texting Jiyeon, then decided not to."
       }
     ],
     "description_if_known": {
-      "jiyeon_respectfully_distanced": "Jiyeon's name came up over lunch. Her Busan office had settled in; she had hired staff and made a name locally. Then came the news that she was seeing someone there.\n\n{name}'s chopsticks paused, but he soon said, \"That's wonderful.\" When Jiyeon visited Seoul, he had honestly told her there was someone in his life. She had neither clung to him nor blamed him. Afterward, she had spoken of Busan with greater ease.\n\nA door closed properly did not invite anyone to look through its cracks. That was why today's news could arrive shaped more like congratulations than regret.",
-      "jiyeon_hidden_feelings": "Jiyeon's name came up over lunch. Her Busan office had settled in; she had hired staff and made a name locally. Then came the news that she was seeing someone there.\n\n{name}'s chopsticks stopped. When Jiyeon visited Seoul, he had chosen silence, and she had left two cold coffees behind. A conversation left unfinished hardens into different sentences inside each person.\n\nThat day's silence remained between congratulations and regret. There was no one left to ask what meaning time had given it."
+      "jiyeon_respectfully_distanced": "Over lunch with an acquaintance, Jiyeon's name came up. Her Busan office was doing well enough to have hired staff, and she was seeing someone there.\n\n{name} paused with his chopsticks, then said, \"Good for her.\" The last time they met in Seoul, {name} had told her honestly that he was seeing someone. Jiyeon had said she knew, and even after that she told him about Busan now and then.\n\n{name} was glad he had told her then.",
+      "jiyeon_hidden_feelings": "Over lunch with an acquaintance, Jiyeon's name came up. Her Busan office was doing well enough to have hired staff, and she was seeing someone there.\n\n{name}'s chopsticks stopped. The last time they met in Seoul, {name} hadn't told her he was seeing someone. Jiyeon had smiled and said, see you next time.\n\nWhat if he had told her the truth then? It was too late to ask her now."
     }
   },
   {
     "id": "arc_jiyeon_year4_seoul_daeun",
     "title": "Briefly in Seoul (Two Hearts)",
-    "description": "Jiyeon came to Seoul. Two-day continuing education for licensed brokers.\n\nThe same café. Jiyeon spoke first. \"Seoul feels strangely unfamiliar. It's only been a year.\"\n\nAfter two sips of coffee, she added: \"Having you here makes it feel like Seoul again.\"\n\n{name} paused.\nHe knew the weight of those words. And also — knew there was already someone else.",
+    "description": "Jiyeon came to Seoul. Two days of continuing education for licensed agents.\n\nThe same café. Jiyeon spoke first. \"Seoul feels strangely unfamiliar. It's only been a year.\"\n\nShe took two sips of coffee and added, \"Now that I've seen you, Minjun, it finally feels a bit like Seoul.\"\n\n{name} couldn't answer right away. He thought he knew what she meant. But {name} was already seeing someone.",
     "choices": [
       {
         "text": "“I'm seeing someone.”",
         "result_text": "Jiyeon set her cup down. “I know. I just meant seeing you makes it feel like I’m back in Seoul.”\n\n“Do you have class tomorrow too?” She nodded. There was a little coffee left. They both picked up their cups again."
       },
       {
-        "text": "(Said nothing. Let her misread it.)",
-        "result_text": "{name} said nothing.\n\nJiyeon smiled and stood up. \"See you again.\"\n\n{name} sat there. The gap between 'not being honest' and 'lying' — narrower than expected."
+        "text": "Don't mention that he is seeing someone",
+        "result_text": "{name} said nothing about it.\n\nJiyeon stood up with a smile. \"See you next time.\"\n\n{name} stayed in his seat a while longer. He hadn't lied. But he hadn't been honest, either."
       }
     ]
   },

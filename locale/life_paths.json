@@ -900,7 +900,7 @@
     "en": "Work up to five shifts per week. Accurate work leads to harder assignments and business offers. Free evenings open other plans.",
     "ja": "週五回まで働けます。正確に働くと難しい仕事や独立の機会が生まれます。空けた夜には別の約束ができます。",
     "zh-CN": "每周最多工作五次。准确完成任务可解锁高难工作与独立机会。空下的夜晚也会有别的约定。",
-    "zh-TW": "每周最多工作五次。準確完成任務可解鎖高難工作與獨立機會。空下的夜晚也會有別的約定。"
+    "zh-TW": "每週最多工作五次。準確完成任務可解鎖高難工作與獨立機會。空下的夜晚也會有別的約定。"
   },
   "next": {
     "ko": "다른 기억 넘겨 보기",
@@ -998,14 +998,14 @@
     "en": "Final Ledger",
     "ja": "帳簿の末尾",
     "zh-CN": "账簿末栏",
-    "zh-TW": "賬簿末欄"
+    "zh-TW": "帳簿末欄"
   },
   "years": {
     "ko": "한 달은 4주, 다섯 해는 240주입니다.",
     "en": "Four weeks per month, 240 weeks in five years.",
     "ja": "一月は4週、五年間で240週です。",
     "zh-CN": "每月4周，五年共240周。",
-    "zh-TW": "每月4周，五年共240周。"
+    "zh-TW": "每月4週，五年共240週。"
   },
   "firstGoal": {
     "ko": "처음 적은 꿈 · 5년, 30억",
@@ -3686,7 +3686,7 @@
     "en": "An unanswered ticket landed in the account we opened on day one.",
     "ja": "創業初日のアカウントに未対応の問い合わせが届いた。",
     "zh-CN": "创业第一天开的账号收到了一条没人接手的咨询。",
-    "zh-TW": "創業第一天開的賬號收到了一條沒人接手的諮詢。"
+    "zh-TW": "創業第一天開的帳號收到了一條沒人接手的諮詢。"
   },
   "job_12Replay": {
     "ko": "자동 분류가 빈칸을 전부 승인으로 읽었다.",

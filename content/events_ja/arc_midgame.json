@@ -222,32 +222,32 @@
   {
     "id": "arc_year_one_half",
     "title": "街で身についた習慣",
-    "description": "ソウルで迎えた二年目のある夜、{name}はコンビニの冷蔵庫から缶コーヒーを取り、手首をもんだ。乗り換えで早い階段も、雨をしのげる軒も、遅くまで明かりのついた食堂も、今では考える前に足が向いた。\n\n普段ならこの時刻にコーヒーを飲んで帰り、やりかけのことを片づける。明日起きてから何をするかもわかっていた。同じ一日を繰り返すうちに、見直すつもりだった契約や数字は何度も後回しになっていた。\n\n冷たい缶を握ったまま、手首をもう一度回した。今日もいつもどおりに帰るか。来月はどこかの晩を空けて、後回しにしたものを見直すか。それとも今夜だけは帰って寝るか。",
+    "description": "ソウルで迎えた二年目のある夜、{name}はコンビニの冷蔵庫の前で缶コーヒーを手に取り、手首をもんだ。乗り換えに早い階段、雨をしのげる軒先、遅くまで開いている食堂は、もう考えなくても分かった。\n\nいつもならこの時間にコーヒーを飲み、帰ってやりかけの仕事を続けた。明日やることも今日と同じだった。そうしているうちに、見直すつもりだった契約書と計算は、何度も後回しになった。\n\n缶が冷たかった。今日も帰って仕事を片付けるか、来月に夜を一日空けて後回しにしたものを見るか、それとも今日はもう寝るか、迷った。",
     "choices": [
       {
         "text": "今日のやりかけを片づけ、明日もいつもの時刻に起きる",
         "result_text": "{name}はコンビニの階段に座り、明日の最初のアラームを確かめた。出かける時刻も、明日まずやることも変えなかった。今日やり残したことを終わらせようと立ち上がった。\n\n階段から立ち上がると、しばらく曲げていた膝がこわばっていた。コーヒーはまだ冷たかった。"
       },
       {
-        "text": "来月は晩を空け、後回しにした契約と数字を見直す",
-        "result_text": "{name}は来月の晩を一つ選び、後回しにした契約と数字をそのとき見直すことにした。その日にやることをもう一つ書きそうになって、やめた。\n\n缶コーヒーのレシートの裏に、最初に確かめることを一つだけ書いた。"
+        "text": "来月、夜を一日空けて、後回しにした契約書を見る",
+        "result_text": "{name}は来月の夜を一日空けて、後回しにしていた契約書と計算を見直すことにした。その日にやることをもっと書こうとして、やめた。\n\n缶コーヒーのレシートの裏に、最初に確かめることを一つだけ書いた。"
       },
       {
         "text": "今日だけは予定表を閉じ、明日の朝のアラームも切る",
-        "result_text": "{name}は予定表を閉じ、明日の最初のアラームを切った。終えられなかった一行に、今さらチェックをつけることはしなかった。\n\n缶コーヒーの代わりに水を買い、ゆっくり飲んだ。コンビニの明かりの下で、しばらく何の画面も開かなかった。今日の空欄は、休んだという記録だけになった。"
+        "result_text": "{name}は予定表を閉じて、明日の最初のアラームを切った。終わらなかった仕事は、終わらないままにした。\n\n缶コーヒーの代わりに水を買って、ゆっくり飲んだ。家に帰るまで、スマホはポケットから出さなかった。"
       }
     ]
   },
   {
     "id": "arc_34_two_years_in",
     "title": "二年目の記憶",
-    "description": "玄関の前で、ポケットの中の鍵を握った。ソウルで二年目を過ごすうちに、なじんだ動作だった。\n\n鍵の歯が指の内側を押した。地下鉄の路線も、遅くまで開いているクッパ屋も、どのコンビニが安いかも、今は体が先に知っていた。ドアの前でポケットに手をやる動きにも、ためらいはなかった。\n\nここで過ごした時間が、不意に長く感じられた。もう、ソウルの人間になったのだろうか。\n\n鍵を放すと、指に赤い跡が残った。ソウルはまだなじみきらず、故郷も以前ほどなじみ深くはなかった。{name}はその手でドアを開けた。",
+    "description": "玄関の前で、ポケットの中の鍵を探した。ソウルで二年目を過ごす間に、何百回もしたことだった。\n\n地下鉄はどこで乗り換えるのか、遅くまでやっているクッパ屋はどこか、どのコンビニが安いのか、もう全部分かっていた。\n\nそれなら、もうソウルの人になったのだろうか。\n\nそれはよく分からない。チャンウォンに帰っても、昔と同じではなかった。{name}は鍵を回してドアを開けた。",
     "description_orthodox": "玄関の前で、ポケットの中の鍵を握った。ソウルで二年目を過ごすうちに、なじんだ動作だった。\n\n携帯に今日の残高を表示した。鍵を握った手で画面を隠さないよう、携帯を持ち直した。指についた鍵の歯の跡と、画面の数字が並んで見えた。\n\n足りないという思いは、簡単には消えなかった。{name}は数字をもう一度読み、携帯をポケットに入れた。鍵が手のひらにこつりと当たった。",
     "description_unorthodox": "玄関の前で、ポケットの中の鍵を握った。ソウルで二年目を過ごすうちに、なじんだ動作だった。\n\n初めて来た時と今とで、何が変わったのか。{name}は手のひらで鍵を一度転がした。歯の先が皮膚をかすめた。\n\n少し、怖さが減った。行き帰りに見慣れた看板の間にも、まだ知らない道があった。チャンスという言葉より、その後につく条件のほうが先に気になった。手の中の鍵は、少し冷たかった。",
     "choices": [
       {
-        "text": "ポケットの鍵を握った。体が先にソウルを覚えていた",
-        "result_text": "乗り換え通路、遅くまで開く食堂、雨をしのげる軒が、考えるより先に浮かんだ。\n\nソウルの人間になったとは言えなかった。それでも、この街で一日を過ごす方法は、もう体が知っていた。"
+        "text": "もうソウルにはかなり慣れたと思う",
+        "result_text": "乗り換える所も、遅くまでやっている食堂も、雨のときに駆け込む軒先も、すぐに浮かんだ。\n\nソウルの人とは言えなくても、もう道に迷うことはあまりなかった。"
       },
       {
         "text": "慣れた道で、まだ曲がったことのない方を思い浮かべる",
@@ -274,21 +274,21 @@
   {
     "id": "arc_34_routine_trap",
     "title": "日課の罠",
-    "description": "月曜の夜、{name}はカレンダーを指で四週間分たどった。働く曜日は毎週同じだった。同じ相手に送った「明日電話する」が三つ残っていた。通話ボタンの上で親指が止まった。\n\n朝6時40分にアラームをかけた。最後の仕事が終わるのは夜11時10分。歩いて帰って米を炊いたら、食べるころには日付が変わる。\n\nせめて木曜の夜を空ければ、飯を食べてから電話できる。来週の用事のうち、いちばん遅くまでかかるものを一つ減らす手もあった。",
+    "description": "月曜の夜、{name}はカレンダーで次の四週間をめくってみた。働く曜日が四週間ずっと同じだった。スマホには、同じ人に送った「明日電話するね」が三回残っていた。今からでもかけようかと思って、手を止めた。\n\n朝6時40分に起きて、夜11時10分に最後の仕事が終わる。家まで歩いて帰り、ご飯を炊き始めると、もう零時だった。\n\n木曜の夜だけでも空ければ、ご飯を食べて電話できる。来週、一番遅く終わる仕事を一つ減らす手もあった。",
     "description_orthodox": "月曜の夜、{name}はこれから四週間の予定を開いた。出かける前に11分、昼食のあとに階段を一周。仕事の時刻はいつも通りだった。電話の約束だけ、もう三度ずらした。\n\n朝6時40分にアラームが鳴る。最後の仕事は夜11時10分まで。帰ってご飯を食べたら、寝るのは何時だろう。枕元で充電ケーブルを探った。\n\n来月を迎える前に、夜の予定を空けておくか、来週いちばん遅くまでかかる用事を一つ減らすか、決めなければならなかった。",
     "description_unorthodox": "月曜の夜、{name}は次の四週間に出かける先を一つずつたどった。早く終わる日の空きには別の仕事が入っていた。返事を待たせている相手との画面には、自分が送った「今日遅くなる」が三つ続いていた。\n\n遅く帰った日は茶碗を水につけてすぐ横になった。朝早い日はアラームを止めた手で、そのまま枕元に脱いでおいた靴下を取った。\n\n来月を迎える前に、夜の予定を空けておくか、来週いちばん遅くまでかかる用事を一つ減らすか、決めなければならなかった。",
     "choices": [
       {
-        "text": "ほかはそのままにして、木曜の夜は食事と電話にあてる",
-        "result_text": "{name}は木曜の晩にやるつもりだった別の用事を、その日の予定から外した。夕飯のあと、返事を延ばしていたトークに、木曜の何時に電話するかを書いて送った。\n\nほかの日に書いたことはそのままにした。木曜の晩は用事を書き足さず、食事と電話のために空けておくことにした。"
+        "text": "木曜の夜は空けて、ご飯を食べて電話する",
+        "result_text": "{name}は木曜の夜にするつもりだった仕事を消した。そして、三回も電話を先延ばしにした人にメッセージを送った。『木曜の夜8時に電話する。今度は本当に』\n\nすぐに返事が来た。『電話するって、それ四回目だよ』{name}は『アラームかけたから』と書いて、それから本当にアラームをかけた。ほかの曜日の仕事はそのままにした。"
       },
       {
-        "text": "来週やることから、夜までかかりそうな用事を一つ減らす",
-        "result_text": "{name}は来週もやるつもりで書き留めたことの中から、いちばん夜遅くまでかかりそうな用事を探した。それを来週やることから外した。\n\nその場所に、寝る時刻と、まだ返事をしていない相手の名前を書いた。その下には何も書き足さなかった。"
+        "text": "来週、夜遅くに終わる仕事を一つ減らす",
+        "result_text": "{name}は来週の仕事の中から、夜遅くまでかかるものを一つ消した。\n\nその場所に『12時前に寝る』と書き、まだ返事をしていない人の名前を書いた。ほかの仕事はもう入れなかった。"
       }
     ],
     "description_if_known": {
-      "set_morning_routine": "月曜の夜、{name}はこれから四週間の予定の横に去年の手帳を開いた。「明日の朝7時」。時間通りに起きるたびに引いた線で、その一行が埋まっていた。\n\n携帯のアラームは朝6時40分。夜11時10分に最後の仕事を終えると、家に帰ってご飯を食べた。そのあとで電話すると言って、もう三度も延ばしていた。\n\n来月を迎える前に、夜の予定を空けておくか、来週いちばん遅くまでかかる用事を一つ減らすか、決めなければならなかった。"
+      "set_morning_routine": "月曜の夜、{name}は次の四週間のカレンダーの横に、去年の手帳を開いた。『明日の朝7時』。時間どおりに起きた日ごとに引いた線が、一つの欄をびっしり埋めていた。\n\nこのごろは6時40分に起きていた。だが夜11時10分に仕事を終え、家に帰ってご飯を食べると、電話をする時間がなかった。もう三回も先延ばしにしていた。\n\n来月は夜を一日空けるのか、来週、一番遅く終わる仕事を一つ減らすのか、決めなければならなかった。"
     }
   },
   {
@@ -467,54 +467,54 @@
       },
       {
         "text": "今持っているものから書き出してみた",
-        "result_text": "メモ用紙に、お金、技術、連絡する相手という項目を作った。それぞれの横には今確かめられることだけを書き、確信のない欄は空けておいた。\n\nすべての項目を埋めようと急ぎはしなかった。ページを長くするより、今の事実に合う言葉を書くことが先だった。\n\n{name}は次に確かめる項目一つに下線を引き、リストを折って財布に入れた。折った紙が厚く、財布は一度では閉じなかった。手のひらで押して閉じ、ポケットに入れた。"
+        "result_text": "{name}はメモ用紙に、お金、技術、連絡できる人と書いた。その横には今はっきりしていることだけを書き、よく分からないことは空けておいた。\n\n空欄は多かったが、無理に埋めなかった。\n\n次に確かめることの一つに線を引き、メモを折って財布に入れた。財布が厚くなって、うまく閉まらなかった。"
       }
     ],
     "description_if_known": {
-      "envy_released": "3年が過ぎた。三十六歳の午後、{name}はカンナムの横断歩道の前で信号を待っていた。ガラス張りのビルの間から人々があふれ出していた。\n\n期限までは、もう2年も残っていない。この道でいいのか。それとも、3年を費やしたから正しいと信じたいのか。\n\nかつて羨ましさを手放し、自分の物語を自分の言葉で書き直してみた。今は、隣にいた人の靴が先に車道へ踏み出した。{name}は歩道の端に足を置いたまま、信号を見上げた。今日渡ろうとする理由を、心の中で一度口にした。\n\n信号が一度変わった。",
-      "envy_still_burning": "3年が過ぎた。三十六歳の午後、{name}はカンナムの横断歩道の前で信号を待っていた。ガラス張りのビルの間から人々があふれ出していた。\n\n期限までは、もう2年も残っていない。この道でいいのか。それとも、3年を費やしたから正しいと信じたいのか。\n\n疲れても進み続けようと決めたとき、「見ていろ」という言葉が残っていた。今その言葉を心の中で言うと、あごに力が入った。{name}は歯の間を開け、息を吐いた。後ろから近づいてきた靴音が、歩道の端で止まった。\n\n信号が変わった。{name}は前に出した足にかかる重みを感じた。まだ歩道に残るかかとを上げる前に、向こう側をもう一度見た。",
-      "trusting_instinct": "3年が過ぎた。三十六歳の午後、{name}はカンナムの横断歩道の前で信号を待っていた。ガラス張りのビルの間から人々があふれ出していた。\n\n期限まで、もう2年も残っていない。この道でいいのか。それとも、3年を費やしたから正しいと信じたいのか。\n\nいつか、既視感に包まれた夜、体が先に知っている答えを信じることにした。今も頭は可能性と損失を数えていたが、つま先はかすかに一方を向いていた。\n\n信号が一度変わった。{name}はその傾きを衝動として退けるか、積み重ねてきた感覚として受け入れるか、決めなければならなかった。"
+      "envy_released": "ソウルに来て3年、{name}はもう三十六歳だった。その日の午後、カンナムの横断歩道の前に立つと、向かいのガラス扉から人がどっと出てきた。\n\n残り時間は2年もなかった。今もこの道を行きたいのか、ここまで来たのが惜しいだけなのか、よく分からなかった。\n\n同級生をうらやむのをやめて、自分がなぜカンナムに行きたいのか、手帳に一行書いたことがあった。{name}は、その理由が今も合っているか考えてみた。\n\n信号が一度変わった。",
+      "envy_still_burning": "ソウルに来て3年、{name}はもう三十六歳だった。その日の午後、カンナムの横断歩道の前に立つと、向かいのガラス扉から人がどっと出てきた。\n\n残り時間は2年もなかった。今もこの道を行きたいのか、ここまで来たのが惜しいだけなのか、よく分からなかった。\n\n疲れていても続けると決めたとき、『見てろよ』とつぶやいたことがあった。今また心の中で言ってみると、{name}は知らないうちに歯を食いしばっていた。\n\n信号が一度変わった。",
+      "trusting_instinct": "ソウルに来て3年、{name}はもう三十六歳だった。その日の午後、カンナムの横断歩道の前に立つと、向かいのガラス扉から人がどっと出てきた。\n\n残り時間は2年もなかった。今もこの道を行きたいのか、ここまで来たのが惜しいだけなのか、よく分からなかった。\n\nいつか、前にもこんなことがあった気がして、その日は計算より感覚を信じた。今も頭ではあれこれ考えていたが、{name}の気持ちはもう片方に傾いていた。\n\n信号が一度変わった。"
     }
   },
   {
     "id": "arc_year_three_half",
     "title": "三行の代価",
-    "description": "日曜日の夜、{name}は部屋の明かりを一つだけ残し、今の季節のメモを床に日付順に並べた。約束、体、家族。スマホのカレンダーと決済履歴をそばに置き、日付を一つずつ照合した。\n\n一つの日付を書き写そうとすると、紙の端が丸まって浮いた。{name}は肘で押さえ、最後の数字を書き終えた。腕を離すと、押さえたところに薄いしわが残った。\n\n{name}は定規を当て、三行を引いた。日付の残っていない欄には斜線だけを引いた。",
+    "description": "日曜の夜、{name}は部屋の明かりを一つだけつけて、この季節に書いたメモを床に広げた。約束、体、家族。スマホのカレンダーと決済の履歴を見ながら、日付を一つずつ合わせた。\n\n書き写そうとすると、紙の端が丸まっていた。{name}は肘で押さえて最後まで書いた。\n\n日付の分からない欄には、斜線だけを引いた。",
     "choices": [
       {
         "text": "メモを折り、手帳の最初のページに挟む",
-        "result_text": "終えた時刻と逃した日付のうち、読み取れるものだけを書き写した。空いているところにはペンを入れなかった。\n\n三行の下には、まだ少し余白があった。{name}は合計を書かずにペンを置いた。\n\n紙を縦長に折って、手帳の最初のページに挟んだ。床を片づけると、閉じた手帳から白い角が少しのぞいていた。"
+        "result_text": "{name}は読み取れる日付と時刻だけを手帳に書き写した。分からない所は空けておいた。\n\n書き終えると、メモを細長く折った。\n\n手帳の最初のページに挟んで閉じると、紙の端が少しはみ出した。"
       }
     ],
     "description_if_known": {
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_together": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、四時の父との通話を守った。ほかの二つの時刻は、そのまま過ぎていった。手が震えていた明け方には、扉を開けて助けを受けた。家族の食卓では、一緒に行った人と並んで座った。\n\nメモの間に、その日の店のおしぼりの包み紙が一枚挟まっていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_alone": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、四時の父との通話を守った。ほかの二つの時刻は、そのまま過ぎていった。手が震えていた明け方には、扉を開けて助けを受けた。家族の食卓には一人で行った。\n\n店まで一人で行った日の交通カードの利用明細が、メモの一番下にあった。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_missed": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、四時の父との通話を守った。ほかの二つの時刻は、そのまま過ぎていった。手が震えていた明け方には、扉を開けて助けを受けた。家族と約束した夕食には行けなかった。\n\n家族と約束していた土曜日の夕食の欄には、店の名前だけが書かれていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_together": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、四時の父との通話を守った。ほかの二つの時刻は、そのまま過ぎていった。手が震えていた明け方には、締め切りのファイルを先に送った。家族の食卓では、一緒に行った人と並んで座った。\n\nメモの間に、その日の店のおしぼりの包み紙が一枚挟まっていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_alone": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、四時の父との通話を守った。ほかの二つの時刻は、そのまま過ぎていった。手が震えていた明け方には、締め切りのファイルを先に送った。家族の食卓には一人で行った。\n\n店まで一人で行った日の交通カードの利用明細が、メモの一番下にあった。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_missed": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、四時の父との通話を守った。ほかの二つの時刻は、そのまま過ぎていった。手が震えていた明け方には、締め切りのファイルを先に送った。家族と約束した夕食には行けなかった。\n\n家族と約束していた土曜日の夕食の欄には、店の名前だけが書かれていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_together": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、四時の父との通話を守った。ほかの二つの時刻は、そのまま過ぎていった。手が震えていた明け方には、扉を閉めて一人で耐えた。家族の食卓では、一緒に行った人と並んで座った。\n\nメモの間に、その日の店のおしぼりの包み紙が一枚挟まっていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_alone": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、四時の父との通話を守った。ほかの二つの時刻は、そのまま過ぎていった。手が震えていた明け方には、扉を閉めて一人で耐えた。家族の食卓には一人で行った。\n\n店まで一人で行った日の交通カードの利用明細が、メモの一番下にあった。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_missed": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、四時の父との通話を守った。ほかの二つの時刻は、そのまま過ぎていった。手が震えていた明け方には、扉を閉めて一人で耐えた。家族と約束した夕食には行けなかった。\n\n家族と約束していた土曜日の夕食の欄には、店の名前だけが書かれていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_together": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、父との通話と取引の検討を逃し、残った一か所へ行った。手が震えていた明け方には、扉を開けて助けを受けた。家族の食卓では、一緒に行った人と並んで座った。\n\nメモの間に、その日の店のおしぼりの包み紙が一枚挟まっていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_alone": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、父との通話と取引の検討を逃し、残った一か所へ行った。手が震えていた明け方には、扉を開けて助けを受けた。家族の食卓には一人で行った。\n\n店まで一人で行った日の交通カードの利用明細が、メモの一番下にあった。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_missed": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、父との通話と取引の検討を逃し、残った一か所へ行った。手が震えていた明け方には、扉を開けて助けを受けた。家族と約束した夕食には行けなかった。\n\n家族と約束していた土曜日の夕食の欄には、店の名前だけが書かれていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_together": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、父との通話と取引の検討を逃し、残った一か所へ行った。手が震えていた明け方には、締め切りのファイルを先に送った。家族の食卓では、一緒に行った人と並んで座った。\n\nメモの間に、その日の店のおしぼりの包み紙が一枚挟まっていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_alone": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、父との通話と取引の検討を逃し、残った一か所へ行った。手が震えていた明け方には、締め切りのファイルを先に送った。家族の食卓には一人で行った。\n\n店まで一人で行った日の交通カードの利用明細が、メモの一番下にあった。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_missed": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、父との通話と取引の検討を逃し、残った一か所へ行った。手が震えていた明け方には、締め切りのファイルを先に送った。家族と約束した夕食には行けなかった。\n\n家族と約束していた土曜日の夕食の欄には、店の名前だけが書かれていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_together": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、父との通話と取引の検討を逃し、残った一か所へ行った。手が震えていた明け方には、扉を閉めて一人で耐えた。家族の食卓では、一緒に行った人と並んで座った。\n\nメモの間に、その日の店のおしぼりの包み紙が一枚挟まっていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_alone": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、父との通話と取引の検討を逃し、残った一か所へ行った。手が震えていた明け方には、扉を閉めて一人で耐えた。家族の食卓には一人で行った。\n\n店まで一人で行った日の交通カードの利用明細が、メモの一番下にあった。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_missed": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、父との通話と取引の検討を逃し、残った一か所へ行った。手が震えていた明け方には、扉を閉めて一人で耐えた。家族と約束した夕食には行けなかった。\n\n家族と約束していた土曜日の夕食の欄には、店の名前だけが書かれていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_care&arc_y4_family_attended_together": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、検討室で取引の原文を最後まで読んだ。父との通話とほかの約束は、そのまま過ぎていった。手が震えていた明け方には、扉を開けて助けを受けた。家族の食卓では、一緒に行った人と並んで座った。\n\nメモの間に、その日の店のおしぼりの包み紙が一枚挟まっていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_care&arc_y4_family_attended_alone": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、検討室で取引の原文を最後まで読んだ。父との通話とほかの約束は、そのまま過ぎていった。手が震えていた明け方には、扉を開けて助けを受けた。家族の食卓には一人で行った。\n\n店まで一人で行った日の交通カードの利用明細が、メモの一番下にあった。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_care&arc_y4_family_missed": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、検討室で取引の原文を最後まで読んだ。父との通話とほかの約束は、そのまま過ぎていった。手が震えていた明け方には、扉を開けて助けを受けた。家族と約束した夕食には行けなかった。\n\n家族と約束していた土曜日の夕食の欄には、店の名前だけが書かれていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_deadline&arc_y4_family_attended_together": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、検討室で取引の原文を最後まで読んだ。父との通話とほかの約束は、そのまま過ぎていった。手が震えていた明け方には、締め切りのファイルを先に送った。家族の食卓では、一緒に行った人と並んで座った。\n\nメモの間に、その日の店のおしぼりの包み紙が一枚挟まっていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_deadline&arc_y4_family_attended_alone": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、検討室で取引の原文を最後まで読んだ。父との通話とほかの約束は、そのまま過ぎていった。手が震えていた明け方には、締め切りのファイルを先に送った。家族の食卓には一人で行った。\n\n店まで一人で行った日の交通カードの利用明細が、メモの一番下にあった。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_deadline&arc_y4_family_missed": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、検討室で取引の原文を最後まで読んだ。父との通話とほかの約束は、そのまま過ぎていった。手が震えていた明け方には、締め切りのファイルを先に送った。家族と約束した夕食には行けなかった。\n\n家族と約束していた土曜日の夕食の欄には、店の名前だけが書かれていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_alone&arc_y4_family_attended_together": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、検討室で取引の原文を最後まで読んだ。父との通話とほかの約束は、そのまま過ぎていった。手が震えていた明け方には、扉を閉めて一人で耐えた。家族の食卓では、一緒に行った人と並んで座った。\n\nメモの間に、その日の店のおしぼりの包み紙が一枚挟まっていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_alone&arc_y4_family_attended_alone": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、検討室で取引の原文を最後まで読んだ。父との通話とほかの約束は、そのまま過ぎていった。手が震えていた明け方には、扉を閉めて一人で耐えた。家族の食卓には一人で行った。\n\n店まで一人で行った日の交通カードの利用明細が、メモの一番下にあった。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_alone&arc_y4_family_missed": "日曜日の夜、{name}はこの季節のメモを床に日付順で広げた。三つの時刻が重なった土曜日には、検討室で取引の原文を最後まで読んだ。父との通話とほかの約束は、そのまま過ぎていった。手が震えていた明け方には、扉を閉めて一人で耐えた。家族と約束した夕食には行けなかった。\n\n家族と約束していた土曜日の夕食の欄には、店の名前だけが書かれていた。",
-      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen": "日曜日の夜、{name}は三つの記録の見出しだけを、やっと読み取れた。約束・体・家族の日々を過ごしてきた事実は残っていたが、それぞれがどう終わったかを書いたメモは、水に濡れてにじんでいた。\n\n{name}はにじんだ欄を無理に読もうとしなかった。読める時刻だけを書き写し、残りは空欄のまま翌月へ渡した。"
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_together": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、四時に父と電話で話した。ほかの二つは守れなかった。手が震えた明け方には、助けてもらった。家族との夕食には、二人で一緒に行った。\n\nメモの間に、その日食堂から持ってきたおしぼりの袋が挟まっていた。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_alone": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、四時に父と電話で話した。ほかの二つは守れなかった。手が震えた明け方には、助けてもらった。家族との夕食には、一人で行った。\n\n一番下には、その日食堂へ行ったときの交通カードの履歴があった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_missed": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、四時に父と電話で話した。ほかの二つは守れなかった。手が震えた明け方には、助けてもらった。家族と夕食を食べることにしていた日には、行けなかった。\n\nその土曜日の欄には、食堂の名前だけが書いてあった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_together": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、四時に父と電話で話した。ほかの二つは守れなかった。手が震えた明け方には、病院に行かず、先にファイルを送った。家族との夕食には、二人で一緒に行った。\n\nメモの間に、その日食堂から持ってきたおしぼりの袋が挟まっていた。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_alone": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、四時に父と電話で話した。ほかの二つは守れなかった。手が震えた明け方には、病院に行かず、先にファイルを送った。家族との夕食には、一人で行った。\n\n一番下には、その日食堂へ行ったときの交通カードの履歴があった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_missed": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、四時に父と電話で話した。ほかの二つは守れなかった。手が震えた明け方には、病院に行かず、先にファイルを送った。家族と夕食を食べることにしていた日には、行けなかった。\n\nその土曜日の欄には、食堂の名前だけが書いてあった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_together": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、四時に父と電話で話した。ほかの二つは守れなかった。手が震えた明け方には、ドアを閉めて一人で耐えた。家族との夕食には、二人で一緒に行った。\n\nメモの間に、その日食堂から持ってきたおしぼりの袋が挟まっていた。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_alone": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、四時に父と電話で話した。ほかの二つは守れなかった。手が震えた明け方には、ドアを閉めて一人で耐えた。家族との夕食には、一人で行った。\n\n一番下には、その日食堂へ行ったときの交通カードの履歴があった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_father&arc_y4_three_promises_missed_person&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_missed": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、四時に父と電話で話した。ほかの二つは守れなかった。手が震えた明け方には、ドアを閉めて一人で耐えた。家族と夕食を食べることにしていた日には、行けなかった。\n\nその土曜日の欄には、食堂の名前だけが書いてあった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_together": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、父に電話もできず、契約書も見に行けなかった。残りの一か所へ行った。手が震えた明け方には、助けてもらった。家族との夕食には、二人で一緒に行った。\n\nメモの間に、その日食堂から持ってきたおしぼりの袋が挟まっていた。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_attended_alone": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、父に電話もできず、契約書も見に行けなかった。残りの一か所へ行った。手が震えた明け方には、助けてもらった。家族との夕食には、一人で行った。\n\n一番下には、その日食堂へ行ったときの交通カードの履歴があった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_care&arc_y4_family_missed": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、父に電話もできず、契約書も見に行けなかった。残りの一か所へ行った。手が震えた明け方には、助けてもらった。家族と夕食を食べることにしていた日には、行けなかった。\n\nその土曜日の欄には、食堂の名前だけが書いてあった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_together": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、父に電話もできず、契約書も見に行けなかった。残りの一か所へ行った。手が震えた明け方には、病院に行かず、先にファイルを送った。家族との夕食には、二人で一緒に行った。\n\nメモの間に、その日食堂から持ってきたおしぼりの袋が挟まっていた。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_attended_alone": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、父に電話もできず、契約書も見に行けなかった。残りの一か所へ行った。手が震えた明け方には、病院に行かず、先にファイルを送った。家族との夕食には、一人で行った。\n\n一番下には、その日食堂へ行ったときの交通カードの履歴があった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_deadline&arc_y4_family_missed": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、父に電話もできず、契約書も見に行けなかった。残りの一か所へ行った。手が震えた明け方には、病院に行かず、先にファイルを送った。家族と夕食を食べることにしていた日には、行けなかった。\n\nその土曜日の欄には、食堂の名前だけが書いてあった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_together": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、父に電話もできず、契約書も見に行けなかった。残りの一か所へ行った。手が震えた明け方には、ドアを閉めて一人で耐えた。家族との夕食には、二人で一緒に行った。\n\nメモの間に、その日食堂から持ってきたおしぼりの袋が挟まっていた。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_attended_alone": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、父に電話もできず、契約書も見に行けなかった。残りの一か所へ行った。手が震えた明け方には、ドアを閉めて一人で耐えた。家族との夕食には、一人で行った。\n\n一番下には、その日食堂へ行ったときの交通カードの履歴があった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_person&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_deal&arc_y4_body_chose_alone&arc_y4_family_missed": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、父に電話もできず、契約書も見に行けなかった。残りの一か所へ行った。手が震えた明け方には、ドアを閉めて一人で耐えた。家族と夕食を食べることにしていた日には、行けなかった。\n\nその土曜日の欄には、食堂の名前だけが書いてあった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_care&arc_y4_family_attended_together": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、検討室で契約書を最後まで読んだ。父と電話で話せず、もう一つの約束も守れなかった。手が震えた明け方には、助けてもらった。家族との夕食には、二人で一緒に行った。\n\nメモの間に、その日食堂から持ってきたおしぼりの袋が挟まっていた。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_care&arc_y4_family_attended_alone": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、検討室で契約書を最後まで読んだ。父と電話で話せず、もう一つの約束も守れなかった。手が震えた明け方には、助けてもらった。家族との夕食には、一人で行った。\n\n一番下には、その日食堂へ行ったときの交通カードの履歴があった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_care&arc_y4_family_missed": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、検討室で契約書を最後まで読んだ。父と電話で話せず、もう一つの約束も守れなかった。手が震えた明け方には、助けてもらった。家族と夕食を食べることにしていた日には、行けなかった。\n\nその土曜日の欄には、食堂の名前だけが書いてあった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_deadline&arc_y4_family_attended_together": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、検討室で契約書を最後まで読んだ。父と電話で話せず、もう一つの約束も守れなかった。手が震えた明け方には、病院に行かず、先にファイルを送った。家族との夕食には、二人で一緒に行った。\n\nメモの間に、その日食堂から持ってきたおしぼりの袋が挟まっていた。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_deadline&arc_y4_family_attended_alone": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、検討室で契約書を最後まで読んだ。父と電話で話せず、もう一つの約束も守れなかった。手が震えた明け方には、病院に行かず、先にファイルを送った。家族との夕食には、一人で行った。\n\n一番下には、その日食堂へ行ったときの交通カードの履歴があった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_deadline&arc_y4_family_missed": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、検討室で契約書を最後まで読んだ。父と電話で話せず、もう一つの約束も守れなかった。手が震えた明け方には、病院に行かず、先にファイルを送った。家族と夕食を食べることにしていた日には、行けなかった。\n\nその土曜日の欄には、食堂の名前だけが書いてあった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_alone&arc_y4_family_attended_together": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、検討室で契約書を最後まで読んだ。父と電話で話せず、もう一つの約束も守れなかった。手が震えた明け方には、ドアを閉めて一人で耐えた。家族との夕食には、二人で一緒に行った。\n\nメモの間に、その日食堂から持ってきたおしぼりの袋が挟まっていた。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_alone&arc_y4_family_attended_alone": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、検討室で契約書を最後まで読んだ。父と電話で話せず、もう一つの約束も守れなかった。手が震えた明け方には、ドアを閉めて一人で耐えた。家族との夕食には、一人で行った。\n\n一番下には、その日食堂へ行ったときの交通カードの履歴があった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen&arc_y4_three_promises_protected_deal&arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person&arc_y4_body_chose_alone&arc_y4_family_missed": "日曜の夜、{name}はこの季節に書いたメモを、日付の順に床に広げた。三つの約束が重なった土曜日には、検討室で契約書を最後まで読んだ。父と電話で話せず、もう一つの約束も守れなかった。手が震えた明け方には、ドアを閉めて一人で耐えた。家族と夕食を食べることにしていた日には、行けなかった。\n\nその土曜日の欄には、食堂の名前だけが書いてあった。",
+      "arc_y4_three_promises_seen&arc_y4_body_witness_seen&arc_y4_family_table_seen": "日曜の夜、{name}はメモを三枚、床に広げた。約束、体、家族。だが紙が水にぬれて、字がにじんでいた。その日どうしたのかを書いた所は、読めなかった。\n\n{name}は読み取れる時刻だけを書き写し、残りは空けておいた。"
     },
     "description_memory_if_known": {
       "arc_y4_three_promises_seen": "あの土曜日は、三つの約束が一度に重なった。{name}は守れた約束には線を引き、守れなかった約束には、なぜ行けなかったのかを書いた。"
@@ -923,7 +923,7 @@
     "choices": [
       {
         "text": "17億ウォンの物件をお気に入りに入れる",
-        "result_text": "地図で場所に印をつけた。地下鉄2号線の駅から徒歩8分。南向き。33坪（ピョン）。\n\n写真の中のリビングには、誰もいなかった。もし今持っている資産を現金に変え、税金を払ったら、その空のリビングに何を置けるのか。初めてそれを計算した。\n\nお気に入りの一覧に、物件が一つ残った。漠然としていたカンナムが、初めて住所になった。"
+        "result_text": "地図で場所を確かめた。2号線の駅から徒歩8分。南向き。33坪。\n\n写真の中のリビングは空っぽだった。今持っているものを全部現金に換えて、税金まで払ったら、あそこにソファの一つくらいは置けるだろうか。{name}は初めてそんな計算をしてみた。\n\nお気に入りに家が一つ入った。カンナムとしか考えていなかった家に、初めて住所がついた。"
       },
       {
         "text": "アプリを閉じる",
@@ -931,7 +931,7 @@
       },
       {
         "text": "25億ウォンの物件を開いてみる",
-        "result_text": "どうせ一度きりなら、ちゃんと行こう。25億ウォンの物件の間取り図を拡大した。\n\n一部屋は父が出てきたときに使える。もう一部屋は空けておいてもよかった。数字を数えていた手が、初めてそこで暮らす人を配置した。\n\n30億ウォン。紙に書き直した目標額の下に、初めて家の形が生まれた。"
+        "result_text": "どうせ一度きりだ。ちゃんとした所に行こう。25億ウォンの物件の間取り図を拡大した。\n\n部屋の一つは父が来たときに使えばいいし、もう一つは空けておいてもよかった。その家に誰が住むのか考えたのは、初めてだった。\n\n目標として書いた30億ウォンが、初めて家のように見えた。"
       }
     ]
   },
@@ -1084,7 +1084,7 @@
     "choices": [
       {
         "text": "17億ウォンの物件をお気に入りに入れる",
-        "result_text": "地図で場所に印をつけた。地下鉄2号線の駅から徒歩8分。南向き。33坪（ピョン）。\n\n写真の中のリビングには、誰もいなかった。もし今持っている資産を現金に変え、税金を払ったら、その空のリビングに何を置けるのか。初めてそれを計算した。\n\nお気に入りの一覧に、物件が一つ残った。漠然としていたカンナムが、初めて住所になった。"
+        "result_text": "地図で場所を確かめた。2号線の駅から徒歩8分。南向き。33坪。\n\n写真の中のリビングは空っぽだった。今持っているものを全部現金に換えて、税金まで払ったら、あそこにソファの一つくらいは置けるだろうか。{name}は初めてそんな計算をしてみた。\n\nお気に入りに家が一つ入った。カンナムとしか考えていなかった家に、初めて住所がついた。"
       },
       {
         "text": "アプリを閉じる",
@@ -1092,7 +1092,7 @@
       },
       {
         "text": "25億ウォンの物件を開いてみる",
-        "result_text": "どうせ一度きりなら、ちゃんと行こう。25億ウォンの物件の間取り図を拡大した。\n\n一つの部屋で指が止まった。以前なら、父がソウルに来たときに使う部屋だと思ったはずの場所だった。父はもう来られない。だからといって、その空欄をすぐ別の名前で埋めることもできなかった。\n\n30億ウォン。紙に書き直した目標額の下に、家の形と、空けておく場所が一つ、一緒に生まれた。"
+        "result_text": "どうせ一度きりだ。ちゃんとした所に行こう。25億ウォンの物件の間取り図を拡大した。\n\n部屋の一つで指が止まった。前なら、父がソウルに来たときに使う部屋だと思っただろう。もう父は来られない。その部屋を誰が使えばいいのか、すぐには浮かばなかった。\n\n目標として書いた30億ウォンが、初めて家のように見えた。部屋が一つ、空いていた。"
       }
     ]
   },
@@ -1170,19 +1170,19 @@
   {
     "id": "arc_daeun_trace",
     "title": "ダウンの面影",
-    "description": "夜遅く、コンビニの自動ドアが開き、聞き慣れた入店音が鳴った。冷蔵庫の前で缶コーヒーを取り出していた{name}は、カウンターを見て足を止めた。\n\nダウンがいつも立っていたモニターの前には、別のアルバイトがいた。同じ制服、同じ名札の位置。それでも客を見る表情は、まるで違った。ダウンはカップラーメンのお湯を入れに来た{name}に先に声をかけ、会計が終わってからも、もう一つ話すことを見つけていた。\n\n今、カウンターではバーコードの音だけがしていた。缶の表面の冷たい水気が、手のひらに広がった。あの場所で何度話したのか。終わってから初めて、数えられないとわかった。",
+    "description": "夜遅く、コンビニのドアを開けると聞き慣れた音がした。{name}は冷蔵庫から缶コーヒーを出しながら、レジのほうを見た。\n\nダウンがいつも立っていた場所に、別のアルバイトがいた。同じ制服を着て、同じ所に名札をつけていた。ダウンは、{name}がカップ麺のお湯を入れに来ると、先に話しかけてくれた。会計が終わっても、必ずもう一言あった。\n\n今日はバーコードを読む音だけがした。{name}はここでダウンと何度話したのか数えようとして、やめた。",
     "choices": [
       {
         "text": "缶コーヒーだけ会計する",
-        "result_text": "缶コーヒーだけを買った。アルバイトにレシートが要るか聞かれ、{name}は首を振った。過ぎたことだと思いながら、自動ドアを出た。\n\n路地の端に着くまでに、缶を飲み干した。あの頃が恋しいのか、ダウンが恋しいのか、区別しようとしたが、中身はもうぬるくなっていた。"
+        "result_text": "缶コーヒーだけを会計した。「レシートはご利用ですか」と聞かれ、{name}は首を振った。\n\n路地の端まで歩く間に、缶を飲み干した。あのころが懐かしいのか、ダウンに会いたいのか、よく分からなかった。"
       },
       {
-        "text": "しばらく、その場に立っていた",
-        "result_text": "カウンターの前に少し立っていると、アルバイトが「ほかに何かお探しですか？」と聞いた。{name}は「いいえ」と答えた。\n\n以前なら、ダウンはその沈黙をそのままにはしなかっただろう。疲れて見えると言っただろうか。また缶コーヒーですか、と言っただろうか。正確な言葉は浮かばなかった。\n\n{name}はレジを離れた。声は忘れかけているのに、言葉を待つ癖だけが体に残っていた。"
+        "text": "レジの前に少しだけ立っている",
+        "result_text": "レジの前に少し立っていると、アルバイトが「ほかに何かご利用ですか」と聞いた。{name}は「いえ」と答えた。\n\nダウンなら、そのまま帰さなかっただろう。疲れて見えると言っただろうか。また缶コーヒーですかと言っただろうか。\n\n{name}はレジの前を離れた。後ろから誰かが声をかけてくれそうな気がして、ドアの前でもう一度振り返った。"
       },
       {
         "text": "ダウンに「元気？」と打つ",
-        "result_text": "スマホを出し、「元気ですか？」と打った。送信ボタンの上で、親指が長く止まった。送るのは未練なのか、ただの挨拶なのか。送らないのは礼儀なのか、怖いだけなのか。区別がつかなかった。\n\n結局、文を消した。入力中の表示すら、相手には残らなかっただろう。\n\n自動ドアが開き、冷たい風が入ってきた。{name}は何も送らずにコンビニを出た。空のトーク画面だけが、ポケットの中で一緒に揺れていた。"
+        "result_text": "スマホを出して『元気？』と書いた。送信を押しかけて、止めた。今送ったら、ダウンを困らせそうだった。\n\n結局、消した。\n\n自動ドアが開くと、冷たい風が入ってきた。{name}は缶コーヒーをコートのポケットに入れて、コンビニを出た。"
       }
     ]
   },
@@ -1426,30 +1426,30 @@
   {
     "id": "arc_37_ending_peace",
     "title": "どう終わっても",
-    "description": "火曜日、午後10時47分。{name}はカンナム大路の長い横断歩道の前で足を止めた。雨の上がったガラス張りの建物の間に、マンションの明かりが見えた。ソウルに来た最初の年、同じ道で見上げたのは値札ばかりだった。だが今日、スマホの一つの画面には、最後の契約を実行した時刻と資産の合計、まだ返事のできていない人たちのトーク画面が重なっていた。\n\n残された時間は長くなかった。30億ウォンを超えたかどうかは、画面の一行で確かめられる。だが、誰の名前を借り、誰への電話を後回しにしたかは、合計には入らなかった。\n\n歩行者信号が青になると、緑の数字27が減り始めた。{name}は「どう終わっても自分のものだ」という文で、過去の時間を覆わないことにした。",
+    "description": "火曜の夜10時47分、{name}はカンナム大路の長い横断歩道の前で足を止めた。雨が上がったばかりで、ビルの間にマンションの明かりが見えた。ソウルに来た最初の年にも、この道に立って、あの家はいくらするのだろうと思った。\n\nもう残り時間はあまりなかった。30億ウォンを貯めたかどうかは、スマホをつければ分かる。だが、誰に世話になり、誰の電話に出られなかったのかは、そこには出てこなかった。\n\n歩行者信号が青になり、27という数字が減り始めた。{name}は渡る前に、スマホに何か一つ残しておきたかった。",
     "choices": [
       {
-        "text": "最後まで越えない一線を一つ書き、ロックする",
-        "result_text": "{name}はメモの最初の行に「同意なしに、人の名前を条件として使わない」と書き、編集をロックした。保存時刻が刻まれたのは、信号が19を示したときだった。\n\n一線を一つ引いても、最後の契約を代わりに終えてくれるわけではない。ただ、これからその線を越えた瞬間、知らなかったとは言えなくなった。{name}はスマホを握ったまま、横断歩道の最初の白い帯を踏んだ。"
+        "text": "絶対にしないことを一つ書いて、ロックしておく",
+        "result_text": "{name}はメモに『許しなく人の名前を使わない』と書いて、ロックをかけた。信号は残り19秒だった。\n\nこれを書いたからといって、契約がひとりでに終わるわけではない。それでも後になって、知らなかったとは言えないだろう。{name}は横断歩道の最初の白い線を踏んだ。"
       },
       {
-        "text": "33歳の50万ウォンの残高と今日の帳簿を一つの画面に並べ、日付を残す",
-        "result_text": "{name}はソウルに来た初日の、50万ウォンの残高が映る画像を探し、今日の帳簿の横に置いた。二つの数字の間に説明は書かず、日付と口座名だけが見えるよう保存した。\n\n差は大きかったが、どちらも過去5年の人や体を合計することはできなかった。画面を閉じると、黒いガラスに建物の明かりが重なった。{name}はその画像を、最後の決算フォルダの最初の一枚に移した。"
+        "text": "ソウルに来た日の残高50万ウォンを、今日の帳簿の横に貼って保存する",
+        "result_text": "{name}は、ソウルに来た最初の日に撮っておいた残高の画面を探した。50万ウォン。今日の帳簿の横に貼り、日付が見えるように保存した。\n\n差はかなり大きかった。だがその5年の間に誰に会い、どこを悪くしたのかは、二つの数字だけでは分からなかった。{name}はその画像を、最後の精算フォルダの一番前に入れた。"
       },
       {
-        "text": "父に伝える最初の一文を、実際に音声メモへ録る",
-        "result_text": "{name}は録音ボタンを押して言った。「父さん、なぜここまで来たのか、今度は数字ではなく、言葉で話します」その先の文は続かなかったが、最初の一文と録音時刻は残った。\n\n「あとで整理してから」という言い訳は消えた。信号が8を示したとき、{name}は保存を押した。"
+        "text": "父に言いたいことを録音してみる",
+        "result_text": "{name}は録音ボタンを押して言った。「父さん、俺がなんでここまで来たのか、今度は数字じゃなくて話すよ」。その次の言葉は出てこなかった。\n\n信号が残り8秒になったとき、{name}はそこまでを保存した。残りは家に帰ってからにした。"
       }
     ],
     "description_if_known": {
-      "gangnam_reason_prove": "カンナム大路を歩いた。\n\nあのマンションは、ソウルに来た最初の年にも見ていた景色だった。\n\nいよいよ終わりが近かった。30億ウォンに届いていても、いなくても、この道の終わりが見えた。不思議と、怖くなかった。\n\nいつかの夜、誰かに聞かれた。初めに、なぜカンナムだったのかと。\n証明するために。そう答えた。\n今、この道の上でもう一度聞かれたら、その答えより先に、歩いてきた道の名前が浮かんだ。",
-      "gangnam_reason_uncertain": "カンナム大路を歩いた。\n\nあのマンションは、ソウルに来た最初の年にも見ていた景色だった。\n\nいよいよ終わりが近かった。30億ウォンに届いていても、いなくても、この道の終わりが見えた。不思議と、怖くなかった。\n\nいつかの夜、なぜカンナムなのかと聞かれ、わからないと答えた。\n終わりが近づいた今も、わからない。\nただ、わからないまま歩いてきたこの道が、嫌いではない。",
-      "happy_consistent": "カンナム大路を歩いた。\n\nあのマンションは、ソウルに来た最初の年にも見ていた景色だった。\n\nいよいよ終わりが近かった。30億ウォンに届いていても、いなくても、この道の終わりが見えた。不思議と、怖くなかった。\n\nいつか自分に、幸せかと問い、そうだと答えた。\n今も、その答えは変わらない。数字とは関係なく。",
-      "happy_faded": "カンナム大路を歩いた。\n\nあのマンションは、ソウルに来た最初の年にも見ていた景色だった。\n\nいよいよ終わりが近かった。30億ウォンに届いていても、いなくても、この道の終わりが見えた。不思議と、怖くなかった。\n\n幸せだと答えた頃があった。いつの間にか、その答えはかすんだ。\n{name}は横断歩道の前で、信号を一度そのまま見送った。",
-      "happy_recovered": "カンナム大路を歩いた。\n\nあのマンションは、ソウルに来た最初の年にも見ていた景色だった。\n\nいよいよ終わりが近かった。30億ウォンに届いていても、いなくても、この道の終わりが見えた。不思議と、怖くなかった。\n\n幸せではないと答えた夜があった。そのあと、少しずつ戻ってきた。",
-      "happy_resolved_yes": "カンナム大路を歩いた。\n\nあのマンションは、ソウルに来た最初の年にも見ていた景色だった。\n\nいよいよ終わりが近かった。30億ウォンに届いていても、いなくても、この道の終わりが見えた。不思議と、怖くなかった。\n\nわからないと先延ばしにしていた問い。幸せかという問いに、いつからか、そうだと答えられるようになった。",
-      "happy_resolved_no": "カンナム大路を歩いた。\n\nあのマンションは、ソウルに来た最初の年にも見ていた景色だった。\n\nいよいよ終わりが近かった。30億ウォンに届いていても、いなくても、この道の終わりが見えた。不思議と、怖くなかった。\n\nわからないと先延ばしにしていた問いに、結局、違うと答えた日があった。\nあの正直さが、今のこの静けさを作ったのかもしれない。",
-      "happy_still_no": "カンナム大路を歩いた。\n\nあのマンションは、ソウルに来た最初の年にも見ていた景色だった。\n\nいよいよ終わりが近かった。30億ウォンに届いていても、いなくても、この道の終わりが見えた。不思議と、怖くなかった。\n\n幸せかと聞かれれば、今も違うと答える。\nそれでも歩みは止まらなかった。最後まで、まだやることが残っていた。"
+      "gangnam_reason_prove": "カンナム大路を歩いた。ソウルに来た最初の年にも見ていたマンションだった。\n\nもう終わりは近かった。30億ウォンを貯められても、貯められなくても、もうすぐ終わる。そう思うと、不思議と怖くなかった。\n\n前に誰かに、なぜカンナムなのかと聞かれたとき、{name}は証明したいからだと答えた。今また聞かれたら、そうは答えない気がした。これまで会ってきた人たちの顔が先に浮かんだ。",
+      "gangnam_reason_uncertain": "カンナム大路を歩いた。ソウルに来た最初の年にも見ていたマンションだった。\n\nもう終わりは近かった。30億ウォンを貯められても、貯められなくても、もうすぐ終わる。そう思うと、不思議と怖くなかった。\n\n前に誰かに、なぜカンナムなのかと聞かれたとき、{name}は分からないと答えた。今も分からない。それでも、ここまで来たことは嫌ではなかった。",
+      "happy_consistent": "カンナム大路を歩いた。ソウルに来た最初の年にも見ていたマンションだった。\n\nもう終わりは近かった。30億ウォンを貯められても、貯められなくても、もうすぐ終わる。そう思うと、不思議と怖くなかった。\n\n前に、自分は幸せかと自分に聞いたとき、{name}はそうだと答えた。今聞いても、答えは同じだった。お金がいくらあるかは関係なかった。",
+      "happy_faded": "カンナム大路を歩いた。ソウルに来た最初の年にも見ていたマンションだった。\n\nもう終わりは近かった。30億ウォンを貯められても、貯められなくても、もうすぐ終わる。そう思うと、不思議と怖くなかった。\n\n幸せだと言っていたころがあった。いつからか、その言葉がなかなか出てこなくなった。信号が変わっても{name}は渡らず、もう一度待った。",
+      "happy_recovered": "カンナム大路を歩いた。ソウルに来た最初の年にも見ていたマンションだった。\n\nもう終わりは近かった。30億ウォンを貯められても、貯められなくても、もうすぐ終わる。そう思うと、不思議と怖くなかった。\n\n幸せではないと答えた夜があった。それから少しずつ良くなった。いつから大丈夫になったのかは、{name}にもよく分からなかった。",
+      "happy_resolved_yes": "カンナム大路を歩いた。ソウルに来た最初の年にも見ていたマンションだった。\n\nもう終わりは近かった。30億ウォンを貯められても、貯められなくても、もうすぐ終わる。そう思うと、不思議と怖くなかった。\n\n幸せかと聞かれると、{name}はしばらくの間、分からないとしか言えなかった。いつからか、そうだと言えるようになった。",
+      "happy_resolved_no": "カンナム大路を歩いた。ソウルに来た最初の年にも見ていたマンションだった。\n\nもう終わりは近かった。30億ウォンを貯められても、貯められなくても、もうすぐ終わる。そう思うと、不思議と怖くなかった。\n\n幸せかと聞かれると、{name}はしばらくの間、分からないとしか言えなかった。だがある日、違うと答えた。そう言ってしまうと、かえって気が楽になった。",
+      "happy_still_no": "カンナム大路を歩いた。ソウルに来た最初の年にも見ていたマンションだった。\n\nもう終わりは近かった。30億ウォンを貯められても、貯められなくても、もうすぐ終わる。そう思うと、不思議と怖くなかった。\n\n幸せかと聞かれたら、今も違うと言うだろう。それでもまだやることが残っているので、{name}は歩き続けた。"
     }
   },
   {
@@ -1480,19 +1480,19 @@
   {
     "id": "arc_y1_relationship_reentry_none",
     "title": "送らなかった土曜日",
-    "description": "9月第三土曜日の夕方、部屋には洗濯機の回る音もテレビの音もなかった。携帯のメモには、送らなかった文が三つ残っていた。『交代が終わったら少し会えませんか』『あのとき答えられませんでした』『俺はなんとか大丈夫だ』。どの文も、実際のトーク画面には移していなかった。\n\n今夜はまだ何も送っていない。8時47分、配達の割引通知が光った。",
+    "description": "9月第三土曜日の夜だった。スマホのメモには、書いたまま送っていない言葉が三つあった。『交代が終わったら少し会えますか』、『あのとき返事ができませんでした』、『自分はなんとかやっています』。\n\n今日も送らなかった。8時47分に来た通知は、デリバリーの割引クーポンだった。",
     "choices": [
       {
-        "text": "三つの文をすべて消す",
-        "result_text": "{name}はメモを一つずつ開き、最後の文字から消していった。最後に残った「大丈夫だ」まで消えると、空のページの上にカーソルだけが残った。\n\n画面を消したあとも、親指がいちばん下の空白をもう一度押した。何の音もしなかった。"
+        "text": "三つとも消す",
+        "result_text": "{name}は三つを一つずつ消した。最後に『やっています』だけが残り、それも消えた。\n\n画面を消してからも、しばらくスマホを手に握っていた。"
       },
       {
-        "text": "送らないまま下書きとして残しておく",
-        "result_text": "{name}はどの文も送らずにメモを閉じた。通知の数は増えず、保存された下書きが三つ、一覧に残っただけだった。\n\nカレンダーには約束の代わりに「連絡」とだけ小さく書いた。その下の名前と時間は、最後まで空けたままだった。"
+        "text": "送らずにそのまま残す",
+        "result_text": "{name}は消さずにメモを閉じた。\n\nカレンダーに『連絡する』と書いた。誰に、いつするのかは書けなかった。"
       },
       {
         "text": "携帯を置いてコインランドリーへ行く",
-        "result_text": "{name}は洗濯物の袋を提げて、路地の端のコインランドリーまで歩いた。丸い窓の中で他人のシャツとタオルが混ざって回り、プラスチックの椅子の向かい側は空いていた。\n\n乾燥が終わったとき、土曜日もほとんど終わっていた。畳んだ服は温かかったが、戻った部屋の携帯に新しいメッセージはなかった。"
+        "result_text": "{name}は洗濯物を持って、路地の突き当たりのコインランドリーへ行った。椅子に座って、洗濯物が回るのを長いこと見ていた。\n\n乾燥まで終わると、土曜日はほとんど過ぎていた。家に帰って見ると、新しい連絡はなかった。"
       }
     ]
   },

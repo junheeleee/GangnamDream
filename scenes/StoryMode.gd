@@ -12654,9 +12654,9 @@ func _add_chapter_ink_frame(ov: Control, palette: Dictionary) -> void:
 
 	var case_lbl := Label.new()
 	case_lbl.text = _tr("기록 번호", "CASE FILE")
-	_register_story_font(case_lbl, "font_size", 11)
+	_register_story_font(case_lbl, "font_size", 13)
 	case_lbl.add_theme_color_override("font_color", text_col)
-	case_lbl.modulate.a = 0.42
+	case_lbl.modulate.a = 0.82
 	_apply_font(case_lbl)
 	file_box.add_child(case_lbl)
 
@@ -12664,7 +12664,7 @@ func _add_chapter_ink_frame(ov: Control, palette: Dictionary) -> void:
 	run_lbl.text = _tr("50만원 / 30억 / 5년", "500 thousand won / 3 billion won / 5 YEARS")
 	_register_story_font(run_lbl, "font_size", 13)
 	run_lbl.add_theme_color_override("font_color", Color("#d7dce5").lerp(Color("#f8fbff"), white * 0.45))
-	run_lbl.modulate.a = 0.48
+	run_lbl.modulate.a = 0.78
 	_apply_font(run_lbl, true)
 	file_box.add_child(run_lbl)
 
@@ -12678,7 +12678,6 @@ func _render_chapter_card_cinematic():
 	var focus_col: Color = palette["focus"]
 	var text_col: Color = palette["text"]
 	var dim_col: Color = palette["dim"]
-	var line_col: Color = palette["line"]
 	# 배경: Gangnam Ink 챕터 카드
 	_bg_img.texture = null
 	_bg_dim.color = Color("#030405", 0.98).lerp(Color("#000000", 0.99), black).lerp(Color("#101820", 0.96), white)
@@ -12712,7 +12711,7 @@ func _render_chapter_card_cinematic():
 	vbox.anchor_top = 0.22
 	vbox.anchor_bottom = 0.78
 	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	vbox.add_theme_constant_override("separation", 28)
+	vbox.add_theme_constant_override("separation", 18)
 	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ov.add_child(vbox)
 
@@ -12721,21 +12720,26 @@ func _render_chapter_card_cinematic():
 	num_lbl.name = "ChapterTitle"
 	num_lbl.text = _fmt(str(_current.get("title", "")))
 	num_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_register_story_font(num_lbl, "font_size", 15)
+	_register_story_font(num_lbl, "font_size", 17)
 	num_lbl.add_theme_color_override("font_color", focus_col)
 	num_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_apply_font(num_lbl)
 	num_lbl.modulate.a = 0.0
 	vbox.add_child(num_lbl)
 
-	# ② 구분선
-	var sep := HSeparator.new()
-	var sep_style := StyleBoxFlat.new()
-	sep_style.bg_color = line_col
-	sep_style.set_content_margin_all(0)
-	sep.add_theme_stylebox_override("separator", sep_style)
-	sep.custom_minimum_size.y = 1
+	# 회상에서도 해당 장의 연차를 표시한다.
+	var chapter := str(_current.get("id", "")).trim_prefix("chapter_card_").to_int() - 32
+	var sep := HBoxContainer.new()
+	sep.name = "ChapterYears"
+	sep.alignment = BoxContainer.ALIGNMENT_CENTER
+	sep.add_theme_constant_override("separation", 7)
 	sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for year in range(1, 6):
+		var mark := ColorRect.new()
+		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		mark.custom_minimum_size = Vector2(36 if year == chapter else 20, 3)
+		mark.color = focus_col if year == chapter else Color(dim_col, 0.60 if year < chapter else 0.24)
+		sep.add_child(mark)
 	sep.modulate.a = 0.0
 	vbox.add_child(sep)
 
@@ -12772,8 +12776,8 @@ func _render_chapter_card_cinematic():
 		desc_lbl.fit_content = true
 		desc_lbl.scroll_active = false
 		desc_lbl.text = "[center]" + body_text + "[/center]"
-		_register_story_font(desc_lbl, "normal_font_size", 19)
-		desc_lbl.add_theme_color_override("default_color", dim_col)
+		_register_story_font(desc_lbl, "normal_font_size", 21)
+		desc_lbl.add_theme_color_override("default_color", dim_col.lerp(text_col, 0.3))
 		if _font:
 			desc_lbl.add_theme_font_override("normal_font", _font)
 		desc_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -12785,8 +12789,8 @@ func _render_chapter_card_cinematic():
 	hint.name = "ChapterHint"
 	hint.text = _advance_legend()
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_register_story_font(hint, "font_size", 13)
-	hint.add_theme_color_override("font_color", palette["dead"])
+	_register_story_font(hint, "font_size", 16)
+	hint.add_theme_color_override("font_color", dim_col)
 	_apply_font(hint)
 	hint.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	hint.offset_bottom = -32
@@ -12806,7 +12810,7 @@ func _render_chapter_card_cinematic():
 		tw.tween_interval(0.3)
 		tw.tween_property(desc_lbl, "modulate:a", 1.0, 0.6).set_trans(Tween.TRANS_SINE)
 	tw.tween_interval(0.5)
-	tw.tween_property(hint, "modulate:a", 0.55, 0.4).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(hint, "modulate:a", 1.0, 0.4).set_trans(Tween.TRANS_SINE)
 
 func _refresh_chapter_card_language() -> void:
 	if not is_instance_valid(_chapter_overlay):
