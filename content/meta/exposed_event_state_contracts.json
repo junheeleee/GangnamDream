@@ -1243,7 +1243,9 @@
       "relationship"
     ],
     "arc_sangchul_ng_meet": [
+      "employment",
       "father_life",
+      "housing",
       "location",
       "relationship"
     ],

@@ -491,12 +491,14 @@ DEMO_SCORE_ANCHORS = {
 }
 MIN_DEMO_FOLEY_EVENTS = 24
 PRIVATE_OFFICE_EVENT_IDS = {
+    "arc_sangchul_ng_meet",
     "arc_sangchul_01_meet",
     "arc_sangchul_01_measure",
     "arc_sangchul_01_coffee",
     "arc_sangchul_01_answer",
 }
 PRIVATE_OFFICE_FOLEY = {
+    "arc_sangchul_ng_meet": {"1": [{"sfx": "cup_set", "volume_db": -5.0}]},
     "arc_sangchul_01_meet": {"4": [{"sfx": "cup_set", "volume_db": -5.0}]},
     "arc_sangchul_01_measure": {},
     "arc_sangchul_01_coffee": {},
@@ -1558,6 +1560,8 @@ def main() -> int:
         errors.append(f"{M23_PARENTS_EVENT}: station/home result locations must not override authored audio cuts")
 
     for event_id in sorted(PRIVATE_OFFICE_EVENT_IDS):
+        if events.get(event_id, {}).get("background") != "realestate_office":
+            errors.append(f"{event_id}: the visit must take place in Sangchul's office")
         contract = event_contracts.get(event_id, {})
         if not isinstance(contract, dict):
             errors.append(f"{event_id}: private-office audio contract is missing")

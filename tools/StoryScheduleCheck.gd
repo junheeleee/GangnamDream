@@ -81,6 +81,7 @@ func _check_paper_cup() -> void:
 	GameState.portfolio = {}
 	for locale in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 		LocaleManager.set_language(locale)
+		_check_returning_broker(story, locale)
 		var event: Dictionary = DataRegistry.events_by_id.get("arc_invest_guidance", {})
 		for field in ["description", "description_orthodox", "description_unorthodox"]:
 			GameState.route_orthodox = 30 if field == "description_orthodox" else 0
@@ -114,6 +115,49 @@ func _check_paper_cup() -> void:
 	GameState.route_orthodox = orthodox
 	GameState.route_unorthodox = unorthodox
 	story.free()
+
+
+# The return visit must use the stored version and name even after the player
+# starts another run with the opposite knowledge of Sangchul's past.
+func _check_returning_broker(story: Control, locale: String) -> void:
+	var intro: Dictionary = DataRegistry.events_by_id.get("arc_sangchul_ng_meet", {})
+	var coffee: Dictionary = DataRegistry.events_by_id.get("arc_sangchul_02_coffee", {})
+	var known: String = coffee.get("description_if_known", {}).get("sangchul_truth_known", "")
+	var first: String = coffee.get("description", "")
+	if known.is_empty() or first.is_empty() or first == known:
+		errors.append("Missing separate coffee invitation in " + locale)
+		return
+	var dinner: Dictionary = DataRegistry.events_by_id.get("arc_sangchul_03_network", {})
+	var name := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
+	var invitation: String = dinner.get("description_if_known", {}).get("sangchul_truth_known", "")
+	if str(intro.get("description", "")).contains(name) or known.contains(name) or invitation.contains(name):
+		errors.append("Fixed player name in returning broker visit in " + locale)
+	var answers: Array = intro.get("choices", [])
+	if answers.size() != 2:
+		errors.append("Missing response to the broker's card in " + locale)
+	for answer in answers:
+		if str(answer.get("result_text", "")).contains(name):
+			errors.append("Fixed player name in broker response in " + locale)
+		if "sangchul_truth_known" not in answer.get("flags", []):
+			errors.append("Returning introduction lost Sangchul's history in " + locale)
+	story.set("_current", coffee)
+	for remembers in [false, true]:
+		var prose := known if remembers else first
+		GameState.flags = {"sangchul_truth_known": remembers}
+		_expect(story.call("_resolved_story_description", coffee), story.call("_fmt", prose),
+			"coffee invitation %s %s" % [locale, remembers])
+		GameState.flags = {"sangchul_truth_known": not remembers}
+		story.set("_read_only_replay", true)
+		story.set("_gallery_replay_snapshot", {
+			"player_name": "서준",
+			"selector_matches": {"arc_sangchul_02_coffee": ["sangchul_truth_known"] if remembers else []},
+		})
+		_expect(story.call("_resolved_story_description", coffee),
+			LocaleManager.format_story_player_name(prose, "서준"),
+			"saved coffee invitation %s %s" % [locale, remembers])
+		story.set("_read_only_replay", false)
+		story.set("_gallery_replay_snapshot", {})
+	story.set("_current", {})
 
 
 func _check_opening() -> void:
