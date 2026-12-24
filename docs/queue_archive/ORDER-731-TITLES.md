@@ -2144,3 +2144,9 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 문구 확인 요청. loss_s01은 85주, people_s03과 gamble_chase_job은 88주에 arc_jiyeon_03_offer의 description_if_known/jiyeon_kept_cafe_appointment를 읽는다. 세 판 모두 64주 창가 초대에 못 간다고 답했다. 지연이 말하는 “지난번 그 카페”는 사진으로만 본 곳일 수도 있다. 함께 간 곳으로 읽히지 않도록 이 경우만 국숫집을 가리키는 짧은 대사를 권한다. 원문과 번역은 유지했다. 78주 설명회에 간 판은 설명회 문장이 먼저 나온다.
 - 검증 자료는 build/schedule731/twenty76에 보관했다. closing/screens.log, closing/review.html은 5언어 9경로의 실제 화면 515장이다. closing/cash.log에서 잔액 경계와 중복 입력 175경로 7,375항목을 확인했다. legacy.log는 기존 지연 저장 7개에서 95응답과 별도 옛 저장 23개, saves/resume.log는 새 게임 두 경로에서 만든 저장 14개로 두 답과 5언어를 조합한 140응답이다. 원본 저장은 수정하지 않았다.
 - 두 번째 자동 비교에서는 firm_walk가 4주 정산 뒤 Godot 4.6.2의 AudioDriverDummy에서 신호 11로 종료됐다. 원인은 미확정이다. 같은 커밋과 시드로 이 판만 다시 시작했다. 중단 전 장면·선택·주차 등 70건이 일치했고 240주를 마쳤다. 다른 15판은 첫 실행 결과를 사용했다. 두 차례 검증의 일반 15판 기록이 같고 휴식 대조판도 각각 통과했다. 근거는 prefix.log, retry.log, branches.json, verified-pair.log와 combined.json이다. 다음은 원격 검사 결과와 위 카페 회상의 검수다.
+
+### 2026-12-25 [~] 정선 동행과 실제 베팅 구분
+
+- 76주 정선에 도착한 직후와 79주에 칩만 바꾼 뒤 모두 정산한 판은 0이었다. 그런데 174주 직업 장면과 파산 화면은 도박을 한 것으로 판정했다. 방문 기록만 있는 경마장과 홀덤에서도 재현했다.
+- systems/GambleSettlement.gd의 회차 판정과 tools/GambleSettlementCheck.gd의 재현 검사만 다룬다. 직업 장면과 결말의 기존 문장·금액·조건표·결말 ID, 방문 권한과 초대는 유지한다. 구경, 칩 교환, 무승부, 손실, 기존 저장의 판수, 투자와 섞인 판을 대조한다.
+- 기록은 이 문서와 docs/CODEX_QUEUE.md, docs/WORK_LOG.md, CLAUDE.md에 남긴다. PR 원고는 포함하지 않는다.
