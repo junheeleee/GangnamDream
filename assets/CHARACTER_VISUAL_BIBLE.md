@@ -1,6 +1,6 @@
 # Gangnam Dream Character Visual Bible
 
-Updated: 2026-12-14
+Updated: 2026-12-24
 
 This file is the visual canon for recurring characters. It overrides older one-off prompt notes when there is a conflict. Recurring character portraits must be generated as transparent-background PNGs and then composited over location backgrounds in Godot.
 
@@ -33,7 +33,11 @@ This file is the visual canon for recurring characters. It overrides older one-o
 
 - Kim Minjun: black worn sweatshirt, short messy black hair, no glasses, lean debt-fatigue posture.
 - Kang Hyunsu: chubby but likable 26-27-year-old exam-prep neighbor, round wire-frame glasses, soft round face, messy medium black hair, faded olive-gray zip hoodie, muted burgundy striped shirt, awkward warm half-smile.
-- Choi Jaehyuk: sharp hair, dark suit, confident/charming smile or shadowed pressure, polished success signal.
+- Choi Jaehyuk: use `npc_jaehyuk_reunion_smile.png` for face, hair and age.
+  In the year-three pitch he still looks 34. Match the open eyes, even smile
+  and slight fatigue below the eyes in the light gray suit and white shirt.
+  In the year-five meeting, keep his gaze level across the table. His cheeks
+  are leaner and he wears a dark zip jacket over a light crewneck.
 - Im Sangchul: 52-year-old broker, salt-and-pepper hair, practical suit jacket, weathered mentor expression.
 - Cafe Folder Owner: lean 39-year-old investor, angular face, swept-back black hair, teal open collar, charcoal micro-check suit, blank black folio, skeptical screen-left gaze.
 - Manager Kim: stocky 45-year-old broker, round-square face, close side part, cheek mole, taupe blazer, oxblood knit, blank black phone, practiced sales smile.
@@ -55,9 +59,9 @@ This file is the visual canon for recurring characters. It overrides older one-o
   Minjun or Hyunsu.
 - Kang Hyunsu: soft rounded build and relaxed weight, with an approachable
   slouch only in study/rest contexts. His neck and chest do not collapse.
-- Choi Jaehyuk: polished upright posture and deliberate shoulder line, even
-  when exhausted. Pressure tightens his stillness rather than bending him into
-  Minjun.
+- Choi Jaehyuk: at the daytime lounge, lean forward to show Minjun the
+  chart between the two coffees and water glasses. Relax the shoulders.
+  At the late meeting, keep one hand resting on the guarantee paperwork.
 - Im Sangchul: grounded, practiced adult posture with a slight conversational
   lean. He is not a second Jaehyuk and not an elderly stoop.
 - Father: a mild working-life stoop belongs to his age and history. It becomes
@@ -244,7 +248,7 @@ These characters are not main routes, but they have stable IDs and can recur. Th
 
 **Current Asset Status:** `npc_cafe_investor.png` is the transparent 512x768 source for `cafe_investor`. It owns the initial cafe chain, honest/humiliated callbacks, and explicit later mentor messages. `cafe_peek_01` reveals it only when the man returns in paragraph 1.
 
-**Negative Prompt / Prohibited:** Manager Kim's broad body or taupe/oxblood palette, rectangular office glasses, salt-and-pepper mentor hair, young all-black Jaehyuk styling, readable folio text, cafe background baked into the portrait.
+**Negative Prompt / Prohibited:** Manager Kim's broad body or taupe/oxblood palette, rectangular office glasses, salt-and-pepper mentor hair, Jaehyuk’s light gray lounge suit, readable folio text, cafe background baked into the portrait.
 
 ### Manager Kim
 

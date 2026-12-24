@@ -371,6 +371,7 @@ const BACKGROUNDS = {
 	"villa_renovation_day": "res://assets/backgrounds/villa_renovation_day.png",
 	"realestate_office": "res://assets/backgrounds/realestate_office_day.png",
 	"meeting":           "res://assets/backgrounds/meeting_day.png",
+	"hotel_lounge_day": "res://assets/backgrounds/hotel_lounge_day.png",
 	"hotel_lounge_night": "res://assets/backgrounds/hotel_lounge_night.png",
 	"withdrawal_corridor_w177": "res://assets/backgrounds/withdrawal_corridor_w177_v1.png",
 	"sangchul_private_dining": "res://assets/backgrounds/sangchul_private_dining.png",

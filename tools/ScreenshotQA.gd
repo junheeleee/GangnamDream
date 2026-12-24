@@ -1059,6 +1059,8 @@ func _ready() -> void:
 		var lang := _qa_language("en")
 		await _shot_jaehyuk_peak_surfaces(
 				lang, "jaehyuk_en_" if lang == "en" else "jaehyuk_ko_")
+		# Release the final story score after capture, before the audio thread exits.
+		await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 		if _qa_failed:
 			get_tree().quit(1)
 			return
@@ -9939,8 +9941,10 @@ func _assert_story_cg(story: Node, expected_cg_id: String, context: String, allo
 		_fail("%s portrait frame should be hidden while full-scene CG is active." % context)
 		return
 	var grade := bg_img.material as ShaderMaterial
-	var ceremony := expected_cg_id.begins_with("cg_romance_wedding_daeun_")
-	if grade == null or bool(grade.get_shader_parameter("use_authored_exposure")) != ceremony:
+	var expect_painted_light := expected_cg_id.begins_with("cg_romance_wedding_daeun_") \
+		or expected_cg_id in ["cg_romance_hometown_night_bus_daeun", "cg_jaehyuk_reveal", "cg_y5_three_in_room"] \
+		or ImageRegistry.FAMILY_TABLE_CUTS.has(story.get("_current").get("cg", ""))
+	if grade == null or bool(grade.get_shader_parameter("use_authored_exposure")) != expect_painted_light:
 		_fail("%s has the wrong exposure for %s." % [context, expected_cg_id])
 		return
 	if not allow_result_record and story.find_child("StoryResultRecord", true, false) != null:
@@ -22244,9 +22248,13 @@ func _shot_jaehyuk_peak_surfaces(
 		lang: String = "en", prefix: String = "jaehyuk_en_") -> void:
 	_set_qa_language(lang)
 
-	_prepare_jaehyuk_peak_qa_state()
-	await _shot_story_event(
-		"arc_jaehyuk_03_pitch", prefix + "01_hotel_lounge", "", 0.55, true)
+	# The shared fixture starts in year two. Capture both sides of the W104 cut.
+	for paragraph in [0, 1]:
+		_prepare_jaehyuk_peak_qa_state()
+		_set_chapter5_finale_calendar(104)
+		var shot := "01_hotel_lounge" if paragraph == 0 else "01b_hotel_pitch"
+		await _shot_story_event(
+			"arc_jaehyuk_03_pitch", prefix + shot, "", 0.55, true, false, -1, 0, false, 0, paragraph)
 
 	_prepare_jaehyuk_peak_qa_state()
 	await _shot_story_event(
@@ -22406,8 +22414,11 @@ func _assert_jaehyuk_visual_state(story: Node, event_id: String) -> void:
 	if event_id == "arc_jaehyuk_03_pitch":
 		if int(story.get("_para_index")) == 0 and not bool(story.get("_showing_choices")):
 			var plate := story.get("_bg_img") as TextureRect
-			if plate.texture == null or plate.texture.resource_path != ImageRegistry.get_background("hotel_lounge_night"):
-				_fail("M27 opening did not establish the window table")
+			if plate.texture == null or plate.texture.resource_path != ImageRegistry.get_background("hotel_lounge_day"):
+				_fail("M27 opening did not establish the daytime window table")
+			var face := story.get("_portrait") as TextureRect
+			if face.texture == null or face.texture.resource_path != "res://assets/characters/npc_jaehyuk_normal_y3.png":
+				_fail("M27 opening did not show Jaehyuk in his year-three suit")
 		else:
 			_assert_story_cg(story, "cg_jaehyuk_reveal", event_id)
 		return

@@ -263,8 +263,8 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | CG | `assets/cg/ending_unorthodox_legend_v1.png` | `cg_ending_unorthodox_legend` | 1280x800 | no | `978e2d3c0f95` | PASS-A | 출근 인파와 교차하는 진행축, 수첩을 잡은 손·메신저백 손, 젖은 횡단보도와 비렌즈 시선을 확인했다. |
 | CG | `assets/cg/ending_with_daeun_v1.png` | `cg_ending_with_daeun` | 1280x800 | no | `21c36e45f590` | PASS-A | 라면/물 정확히 2인분, 상호 시선, 가까운 손, 작은 집의 존엄 통과. |
 | CG | `assets/cg/ending_writer_v1.png` | `cg_ending_writer` | 1280x800 | no | `03d330c703d4` | PASS-A | 정본 고시원 구조, 원고 위 손, 작은 창을 보는 38세 민준, 책·봉투·휴대폰의 무문자 상태를 확인했다. |
-| CG | `assets/cg/jaehyuk_reveal.png` | `cg_jaehyuk_reveal` | 1280x800 | no | `18243d73b73f` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/y5_three_in_room_v2.png` | `cg_y5_three_in_room` | 1280x800 | no | `d18a9c38300e` | PASS-A | 민준·다은·재혁·상철 신원·나이·시선, 다은의 무상표 차콜 재킷·청회색 블라우스, 별도 제안서/PDF/미서명 사본, 놓인 빨간 펜, 단일 계산기, 네 개 종이컵, 자연스러운 손·회의실 동선·하단 안전 크롭·무서명을 원본에서 확인. |
+| CG | `assets/cg/jaehyuk_reveal.png` | `cg_jaehyuk_reveal` | 1280x800 | no | `b4f69aece45b` | PASS-B | 12/24 독립 에이전트 검수. 낮 창가에서 민준을 보며 수익표를 짚는 손, 웃는 눈, 양쪽 커피와 물컵, 16:9 머리 여백. |
+| CG | `assets/cg/y5_three_in_room_v2.png` | `cg_y5_three_in_room` | 1280x800 | no | `13f72a73a5de` | PASS-B | 12/24 독립 에이전트 검수. 가운데 재혁의 마른 뺨과 점퍼, 왼쪽 상철의 흰머리, 다은과 민준의 자리, 보증 서류 위 손과 펜·계산기 배치. |
 | CG | `assets/cg/jiyeon_crash_day_v3.png` | `cg_jiyeon_crash` | 1280x800 | no | `a714c2c2bc7e` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/romance/amusement_lost_child_daeun_v1.png` | `cg_romance_amusement_lost_child_daeun` | 1280x800 | no | `2bcf894fbedf` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/romance/amusement_photo_strip_jiyeon_v1.png` | `cg_romance_amusement_photo_strip_jiyeon` | 1280x800 | no | `f77e4c758f9c` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
@@ -385,9 +385,9 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_father_home_y5.png` | `father_home_y5` | 1024x1536 | yes | `5c1d65242400` | PASS-B | 아버지 얼굴·세대감 있는 생활복·최종 연차 노화와 투명 가장자리 확인. |
 | Portrait | `assets/characters/npc_hyunsu_normal_y3.png` | `hyunsu_normal_y3` | 1024x1536 | yes | `26afe50c8c60` | PASS-B | 현수 둥근 안경·통통한 체형·올리브/버건디 실루엣과 중간 연차 확인. |
 | Portrait | `assets/characters/npc_hyunsu_normal_y5.png` | `hyunsu_normal_y5` | 1024x1536 | yes | `25eb07f7209d` | PASS-B | 현수 둥근 안경·통통한 체형·올리브/버건디 실루엣과 최종 연차 확인. |
-| Portrait | `assets/characters/npc_jaehyuk_normal_y3.png` | `jaehyuk_normal_y3` | 1024x1536 | yes | `23b8268d444d` | PASS-B | 재혁 날카로운 얼굴·정장·중간 연차 절제와 상철 비유사성 확인. |
+| Portrait | `assets/characters/npc_jaehyuk_normal_y3.png` | `jaehyuk_normal_y3` | 1024x1536 | yes | `6458095b4616` | PASS-B | 12/24 독립 에이전트 검수. 역 앞 사진과 재회 때의 웃는 눈, 흰 셔츠와 밝은 회색 정장, 양쪽 어깨선. |
 | Portrait | `assets/characters/npc_jaehyuk_normal_y5.png` | `jaehyuk_normal_y5` | 1024x1536 | yes | `3e32baf8cd39` | PASS-B | 재혁 날카로운 얼굴·정장·최종 연차 절제와 상철 비유사성 확인. |
-| Portrait | `assets/characters/npc_jaehyuk_shadow_y3.png` | `jaehyuk_shadow_y3` | 1024x1536 | yes | `3f186a2c641a` | PASS-B | 재혁 정체성·압박 표정·중간 연차와 투명 가장자리 확인. |
+| Portrait | `assets/characters/npc_jaehyuk_shadow_y3.png` | `jaehyuk_shadow_y3` | 1024x1536 | yes | `966ea9bf2d17` | PASS-B | 12/24 독립 에이전트 검수. 평소와 같은 머리·옷·골격, 입을 다물 때의 눈썹과 눈 밑, 투명 소매 가장자리. |
 | Portrait | `assets/characters/npc_jaehyuk_shadow_y5.png` | `jaehyuk_shadow_y5` | 1024x1536 | yes | `b832e7ee21ca` | PASS-B | 재혁 정체성·압박 표정·최종 연차와 투명 가장자리 확인. |
 | Portrait | `assets/characters/npc_jiyeon_cold_y3.png` | `jiyeon_cold_y3` | 1024x1536 | yes | `3cc09f6e047b` | PASS-B | 지연 긴 흑발·고급 재단·차가운 표정의 중간 연차와 게임 크롭 확인. |
 | Portrait | `assets/characters/npc_jiyeon_cold_y5.png` | `jiyeon_cold_y5` | 1024x1536 | yes | `3726690585c6` | PASS-B | 지연 긴 흑발·고급 재단·차가운 표정의 최종 연차와 게임 크롭 확인. |
@@ -464,7 +464,8 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/heatwave_city.png` | `heatwave_city` | 1672x941 | no | `f1bd780a20d9` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/holdem_club_interior.png` | `holdem_club` | 1280x800 | no | `88906def8eb0` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/hometown_train_station.png` | `hometown_train_station` | 1280x800 | no | `23055ac86c5b` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/hotel_lounge_night.png` | `hotel_lounge_night` | 1584x990 | no | `4919d36af286` | PASS-B | 844 §21 비저자 원화 검수. 창가 2인석, 탁자 왼쪽 잔 받침·오른쪽 신청서 세 장과 PIN 근접의 창틀·가로수 일치. |
+| Background | `assets/backgrounds/hotel_lounge_day.png` | `hotel_lounge_day` | 1584x990 | no | `859461ece33e` | PASS-B | 12/24 독립 에이전트 검수. 창가 2인석, 가로수, 택시, 커피·물컵 두 쌍. 송금 근접에서도 잔과 서류 크기 확인. |
+| Background | `assets/backgrounds/hotel_lounge_night.png` | `hotel_lounge_night` | 1584x990 | no | `4919d36af286` | PASS-B | 밤 8시 37분의 보관 원고용. 낮 제안과 분리. |
 | Background | `assets/backgrounds/hospital_clinic.png` | `hospital_clinic` | 1280x800 | no | `b3bf477bde01` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/hospital_clinic_day.png` | `hospital_clinic_day` | 1280x800 | no | `250f9aee9639` | PASS-B | 금요일 오전 9:20 서울 동네 외래 진료실, 책상·환자 의자·진찰대·커튼·진단기기와 무인·무문자·비입원실 확인. P1 마스터 아님. |
 | Background | `assets/backgrounds/hospital_outpatient_cashier_w161_v1.png` | `hospital_outpatient_cashier_w161` | 1584x990 | no | `b34faf05ebea` | PASS-B | W161 진료 선택 마무리 한 문단. 기존 외래 재질의 낮은 수납대·빈 트레이·통행 가능한 짧은 복도. 독립 원화 검수; 실화면 별도. |
@@ -628,7 +629,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 185 CG / 113 portraits / 178 backgrounds / 476 total.
+Inventory: 185 CG / 113 portraits / 179 backgrounds / 477 total.
 
 2026-12-17 · `assets/cg/life/sunday.png` (1536×1024, e00a6bf55ec1) 한 장에 크레딧 뒤 사물 네 컷. 이미지 생성 도구로 제작하고 머리를 먼저 먹은 붕어빵 한 개가 접시에 온전히 놓이도록 수정했다. 나머지는 물기를 빼는 두 그릇, 도서관의 연필과 차트, 버스의 도시락 가방이다. 게임에서는 한 칸씩 가장자리 5px을 덜어 표시한다. 신규 사람 판정은 받지 않았다.
 

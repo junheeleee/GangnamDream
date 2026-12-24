@@ -390,6 +390,7 @@ python3 tools/generate_mod_manifest.py --check
 | background | `hospital` | `backgrounds/hospital_corridor.png` | 1280x800 |
 | background | `hospital_night_intake_w164` | `backgrounds/hospital_night_intake_w164_v1.png` | 1584x990 |
 | background | `hospital_outpatient_cashier_w161` | `backgrounds/hospital_outpatient_cashier_w161_v1.png` | 1584x990 |
+| background | `hotel_lounge_day` | `backgrounds/hotel_lounge_day.png` | 1584x990 |
 | background | `hotel_lounge_night` | `backgrounds/hotel_lounge_night.png` | 1584x990 |
 | background | `hyunsu_exam_room` | `backgrounds/hyunsu_exam_room_v2.png` | 1584x990 |
 | background | `intercity_coach_window` | `backgrounds/intercity_coach_window.png` | 1586x992 |

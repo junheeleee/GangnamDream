@@ -1,6 +1,6 @@
 # Gangnam Dream Cast Time Visual Bible
 
-Updated: 2026-12-14
+Updated: 2026-12-24
 Runtime contract: `content/meta/cast_visual_years.json` (`CAST_VISUAL_TIME_V1`)
 
 This file owns visible time progression for recurring characters. Relationship
@@ -107,11 +107,13 @@ breaking old saves. No time stage is serialized; it is derived from the turn.
 
 ### Choi Jaehyuk
 
-- Anchor ages: `y1` 34-35, `y3` 36-37, `y5` 38-39.
-- Identity locks: sharp swept hair, narrow polished face, dark suit, controlled
-  charisma, success-class posture.
-- Time signal: the smile tightens and controlled exhaustion appears. He must not
-  drift toward Sangchul's age, hair, or weathered broker silhouette.
+- Visual age: keep the reunion face at 34 for the year-three pitch. Retain
+  the same black forelock, jaw and eyes in the year-five meeting.
+- Identity locks: open gaze and a smile that lifts both cheeks. The lighter
+  year-three suit and white shirt match across both portraits and the pitch.
+- Time signal: slight under-eye fatigue at the pitch, then leaner cheeks and
+  a plain dark zip jacket in the meeting. Reserve graying hair, heavy lines
+  and the dark broker suit for Sangchul.
 - Runtime families: public charm and shadow.
 
 ### Im Sangchul

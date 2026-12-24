@@ -586,6 +586,14 @@
     {
       "kind": "background",
       "ids": [
+        "hotel_lounge_day"
+      ],
+      "relative_path": "backgrounds/hotel_lounge_day.png",
+      "resolution": "1584x990"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "hotel_lounge_night"
       ],
       "relative_path": "backgrounds/hotel_lounge_night.png",

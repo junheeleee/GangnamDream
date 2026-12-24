@@ -18945,7 +18945,7 @@ func _m27_surface(at_home: bool, housing: String, scored: bool, establishing := 
 	var texture_ok := _expect_surface(_m23_home_background(housing), ambience, "M27 home") if at_home \
 		else (plate.texture != null and plate.texture.resource_path == "res://assets/cg/jaehyuk_reveal.png")
 	if establishing:
-		texture_ok = plate.texture != null and plate.texture.resource_path == ImageRegistry.get_background("hotel_lounge_night")
+		texture_ok = plate.texture != null and plate.texture.resource_path == ImageRegistry.get_background("hotel_lounge_day")
 	var observed: Array = AudioManager._story_audio_seen.keys().filter(func(key: String) -> bool:
 		return key.begins_with(M27_PITCH + ":"))
 	if not texture_ok or bool(_story.get("_current_uses_cg")) != (not at_home and not establishing) \

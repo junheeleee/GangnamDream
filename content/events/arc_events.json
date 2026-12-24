@@ -1256,7 +1256,7 @@
   {
     "id": "arc_jaehyuk_03_pitch",
     "title": "마지막 기회",
-    "background": "hotel_lounge_night",
+    "background": "hotel_lounge_day",
     "portrait": "jaehyuk_charisma",
     "cg": "cg_jaehyuk_reveal",
     "cg_reveal_paragraph": 1,

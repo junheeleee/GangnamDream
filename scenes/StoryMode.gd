@@ -740,10 +740,11 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 	if _story_bg_material:
 		# Reusable locations stay documentary. One-off CGs are the emotional
 		# reward surface, so they keep color until Black-route damage earns its removal.
-		# These night interiors already have their shadows painted in. Sampling
-		# them twice crushes detail in the booth and the seats by the window.
+		# These illustrations already include the cast and their painted shadows.
+		# Sampling twice deepens the shadows and changes the actors’ skin tones.
 		var preset: Dictionary = STORY_PRESENCE.SCENES.data.get(_event_background_id, {})
-		var authored_exposure: bool = (_event_cg_id.begins_with("cg_romance_wedding_daeun_") or _event_cg_id == "cg_romance_hometown_night_bus_daeun" \
+		var authored_exposure: bool = (_event_cg_id.begins_with("cg_romance_wedding_daeun_") \
+			or _event_cg_id in ["cg_romance_hometown_night_bus_daeun", "cg_jaehyuk_reveal", "cg_y5_three_in_room"] \
 			or ImageRegistry.FAMILY_TABLE_CUTS.has(_current.get("cg", ""))) \
 			if has_cg else bool(preset.get("authored_exposure", false))
 		_story_bg_material.set_shader_parameter("use_authored_exposure", authored_exposure)
@@ -822,10 +823,8 @@ const SLEEVE_EDGES := {
 	"npc_father_past": Vector4(0.000, 0.801, 0.000, 0.596),
 	"npc_father_weak": Vector4(0.042, 0.617, 0.042, 0.588),
 	"npc_jaehyuk": Vector4(0.0, 0.0, 0.042, 0.557),
-	"npc_jaehyuk_normal_y3": Vector4(0.000, 0.786, 0.000, 0.570),
 	"npc_jaehyuk_normal_y5": Vector4(0.0, 0.0, 0.000, 0.567),
 	"npc_jaehyuk_shadow": Vector4(0.040, 0.591, 0.040, 0.583),
-	"npc_jaehyuk_shadow_y3": Vector4(0.000, 0.873, 0.000, 0.577),
 	"npc_jaehyuk_shadow_y5": Vector4(0.000, 0.657, 0.000, 0.583),
 	"npc_sangchul_normal_y3": Vector4(0.000, 0.683, 0.000, 0.579),
 	"npc_sangchul_normal_y5": Vector4(0.000, 0.762, 0.000, 0.577),

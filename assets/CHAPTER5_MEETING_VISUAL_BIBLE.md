@@ -1,6 +1,6 @@
 # Chapter 5 Meeting Visual Bible
 
-Updated: 2026-08-27
+Updated: 2026-12-24
 
 ## Owner and Use
 
@@ -17,7 +17,7 @@ meeting, and no separate meeting-attire portrait is registered for reuse.
 
 - Time and place: late night in a modest glass-walled Seoul meeting room.
 - Exactly four named adults appear: 37–38-year-old Minjun, 37–38-year-old Daeun,
-  38–39-year-old Jaehyuk, and 56–57-year-old Sangchul.
+  Jaehyuk in his mid-thirties, and 56–57-year-old Sangchul.
 - Minjun is the near rear-three-quarter anchor. Daeun looks at him from the
   right; Jaehyuk holds the far center; Sangchul holds the far left. Nobody looks
   at the lens.
@@ -36,8 +36,8 @@ meeting, and no separate meeting-attire portrait is registered for reuse.
   tailoring. She is dressed as an equal consent party for this late-night
   meeting, not in her convenience-store uniform, romance wardrobe, or luxury
   businesswear; upright and direct, never pleading or glamorous.
-- Jaehyuk: swept black hair, narrow polished face, black suit, controlled
-  exhaustion; not Sangchul's age and not a theatrical villain.
+- Jaehyuk: the reunion face with leaner cheeks, dark zip jacket, light
+  crewneck, one hand resting on the guarantee. His eyes meet Minjun's.
 - Sangchul: salt-and-pepper hair, weathered broker face, practical dark suit;
   grounded rather than frail or triumphant.
 - Every visible hand must be anatomically coherent. Documents, pen, sleeve,
@@ -56,17 +56,21 @@ gaze line, the separate document ownership, or the laid-down red pen.
 
 - Mode: OpenAI built-in ImageGen, reference-guided generation followed by one
   identity-preserving wardrobe correction.
-- Identity references: `main_character_corporate_y5.png`,
+- Original identity references: `main_character_corporate_y5.png`,
   `npc_daeun_normal_y5.png`, `npc_jaehyuk_shadow_y5.png`,
   `npc_sangchul_serious_y5.png`.
-- Style reference: `assets/cg/jaehyuk_reveal.png`.
+- The former night lounge reference is retired. The meeting retains its own lighting.
 - Original generated source:
   `$CODEX_HOME/generated_images/019fabe6-f383-7b53-a060-7220e3ce36f4/exec-b795aa6d-a371-4e74-a13d-5ccd41f84815.png`.
 - Wardrobe-corrected source:
   `$CODEX_HOME/generated_images/019fabe6-f383-7b53-a060-7220e3ce36f4/exec-714436d2-4463-4b19-b8d0-3373afca4190.png`.
+- December revision based on the previous meeting frame, the reunion smile,
+  the station photo and the year-three second expression. Keep the seating
+  and positions of the four sets of papers. ImageGen source
+  `exec-146abc47-110e-4984-976d-33cf2e14071b.png`.
 - Release image: near-exact 16:10 source resized to 1280×800 at
   `assets/cg/y5_three_in_room_v2.png`.
-- Release SHA-256: `d18a9c38300eb33f18a87c79f7fe05f8f9e1015cda55907a9b4390625e862d9c`.
+- Release SHA-256: `13f72a73a5defbabc894662533fc72bc09007c639eb2ebf225721a31fb15f1d9`.
 - `assets/cg/y5_three_in_room_v1.png` remains an inactive provenance copy. It is
   not registered because its default convenience-store uniform implies an
   unsupported straight-from-shift arrival and visually weakens Daeun's equal

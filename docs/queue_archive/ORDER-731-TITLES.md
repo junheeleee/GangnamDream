@@ -1963,3 +1963,10 @@ review.html에 screens2의 장면·선택 266장과 sign4의 직접 쓰기·결�
 추가 점검 범위는 systems/MinjunYears.gd, tools/CastVisualTimeCheck.gd와 scenes/StoryMode.gd의 소매 경계다. 새 구도를 그리면서 민준의 뒷머리가 왼쪽으로 옮겨졌다. 예전 위치에 머리카락을 한 번 더 그리지 않도록 하고 새 회색 소매의 잘린 부분이 있는지 확인한다.
 
 추가 점검에서 보관 원고 arc_y3_jaehyuk_pitch_questions의 밤 8시 37분과 송금 화면의 택시 야경을 확인했다. 밤 그림은 보존하고 낮 배경과 같은 자리의 이체 그림을 준비한다. 만지는 파일은 assets/backgrounds/hotel_lounge_day.png와 import, assets/interaction/lounge_pin.jpg, autoloads/ImageRegistry.gd, content/events/arc_events.json의 arc_jaehyuk_03_pitch 배경, content/meta의 hands_on_locations·scene_presence, assets의 연출·소리·장면·모드 목록, tools의 scene_direction_catalog·scene_audio_contract_check·ScreenshotQA·StoryBackgroundContextCheck와 필요한 파생 목록이다. 대사, 조건과 선택 결과는 유지한다.
+
+### 2026-12-24 [x] 재혁의 투자 제안과 5년 차 회의실
+
+- 재회 때 웃는 얼굴과 역 앞에서의 얼굴을 함께 참고했다. 104주 재혁은 34세로 보이도록 눈 밑에 가벼운 피로만 남겼다. 밝은 회색 정장에 흰 셔츠를 입고 민준을 보며 자료를 짚는다. 기본과 그늘 표정, 투자 제안, 낮의 라운지, 이체 화면, 회의실까지 여섯 장이다. 게임의 나이 계산, 대사, 조건, 돈과 선택 결과는 그대로다.
+- 낮의 제안과 밤 8시 37분의 별도 질문에 서로 다른 배경을 연결했다. 5년 차에는 cg_y5_three_in_room이 실제로 읽는 y5_three_in_room_v2.png의 가운데 재혁을 고쳤다. 상철과의 차이는 눈매와 턱선, 짙은 남색 점퍼와 자세로 살렸다. 민준의 뒷머리에 예전 그림 조각이 덮이지 않게 했다.
+- 별도 검토자가 두 해의 인물과 실제 대화 구도를 대조했다. 송금 화면에서 종이가 너무 크고 잔이 빠져서 다시 그린 뒤 두 화면비에서 재확인했다. 16:9 투자 제안에서 머리 위 여백은 약 6픽셀이고, 컷에 따라 재혁 쪽 커피와 물컵의 좌우가 달라 보인다. 제작 도구와 검토 기록은 ART_AI_AUDIT에 남겼다. 사람의 최종 검수는 남아 있다.
+- build/schedule731/jaehyuk62 아래 review.html에 수정 전후와 실제 화면이 있다. official6에 한국어와 영어 각 18장, shot3에 두 화면비의 217·219주 등, close에 5언어 3해상도 이체 화면 15장을 보관했다. m27.log에 전액·일부·거절 15경로와 저장 복원, inputs/test.log에 모의 패드·마우스 10건이 있다. 영향 검사 146개는 재검사 결과를 포함해 combined.json에 기록했다.

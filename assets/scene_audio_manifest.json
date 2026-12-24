@@ -123,6 +123,7 @@
     "villa_renovation_day": "street",
     "realestate_office": "office",
     "meeting": "office",
+    "hotel_lounge_day": "cafe",
     "hotel_lounge_night": "cafe",
     "police_evidence_reception": "intentional_silence",
     "rental_viewing": "oneroom",
