@@ -1,0 +1,102 @@
+[
+ {
+  "file": "tools/chapter4_causal_route_audit.py",
+  "before": "사망 소식을 듣고도 그날은 거래를 택했다.",
+  "after": "아버지가 돌아가셨다는 소식을 듣고도 그날은 미팅에 갔다."
+ },
+ {
+  "file": "tools/chapter4_causal_route_audit.py",
+  "before": "I chose the deal even after I heard that Father had died.",
+  "after": "He heard that his father had died, and went to the meeting anyway."
+ },
+ {
+  "file": "tools/chapter4_causal_route_audit.py",
+  "before": "사망 소식을 들은 뒤 창원행 열차를 탔다.",
+  "after": "아버지가 돌아가셨다는 소식을 듣고 창원행 열차를 탔다."
+ },
+ {
+  "file": "tools/chapter4_causal_route_audit.py",
+  "before": "I took the train to Changwon after I heard that Father had died.",
+  "after": "He heard that his father had died and took the train to Changwon."
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"숨이 고르게 돌아왔다\"",
+  "after": "\"계단도 가볍게 올랐다\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"Breathing settled\"",
+  "after": "\"Took the stairs easily\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"하루 끝엔 몸이 무거웠다\"",
+  "after": "\"저녁이면 몸이 무거웠다\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"Heavy by day\\'s end\"",
+  "after": "\"Tired by evening\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"잠 뒤에도 떨림이 남았다\"",
+  "after": "\"자고 나도 손이 떨렸다\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"Trembling after sleep\"",
+  "after": "\"Hands shook even after sleep\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"잠이 제때 왔다\"",
+  "after": "\"제때 잠들었다\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"Sleep came on time\"",
+  "after": "\"Fell asleep on time\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"생각은 남아도 잠은 왔다\"",
+  "after": "\"생각이 많아도 잠은 잤다\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"Sleep came despite thoughts\"",
+  "after": "\"Slept despite his worries\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"생각이 오래 남았다\"",
+  "after": "\"생각이 많아 늦게 잠들었다\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"Thoughts lingered\"",
+  "after": "\"Too many thoughts, fell asleep late\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"숫자를 보고도 거래를 서두르지 않았다\"",
+  "after": "\"값이 올라도 서둘러 사지 않았다\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"Read the numbers without rushing into a trade\"",
+  "after": "\"Didn’t rush to buy when the price went up\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"가격표 너머의 위험을 살피기 시작했다\"",
+  "after": "\"사기 전에 얼마나 잃을 수 있는지부터 따졌다\""
+ },
+ {
+  "file": "tools/chapter1_core_loop_v2_causal_ledger_check.py",
+  "before": "\"Began looking past the price tag to the risk\"",
+  "after": "\"Worked out how much he could lose before he bought\""
+ }
+]
