@@ -2008,3 +2008,5 @@ PR #122 f20ba46c9의 PLAYED5 원고를 검토한다. 만지는 파일은 content
 PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 content/events*의 arc_chapter_themes, arc_daeun_married, arc_daeun_romance, arc_jiyeon_married, arc_midgame, arc_pre_ending, arc_romance_specials, arc_year3_drama, callback_events_2·40·52·6의 다섯 언어, 번역·분량·등급 원장과 파생 문서, 해당 장면의 연출·화면 검사, 작업 기록이다. 계약과 부고를 포함한 앞 346칸은 본편과 대조했다. 아버지 생사와 화해, 현수와의 연락, 지연의 말투 조건을 살핀다. 배치와 수치, 사용자 저장은 유지한다.
 
 [~] 착수 · 추가로 만지는 파일은 locale/jiyeon_speech.json이다. 분양 이야기를 털어놓고 16주 뒤 지연 어머니를 만나는 사건은 연애 전에도 열린다. 기존 말투 선택에 따라 같은 전화에서 두 사람이 모두 존댓말을 쓰거나 모두 말을 놓도록 한다. 사건의 다섯 언어 원고는 유지하고 한국어와 일본어의 기존 말투별 대사를 맞춘다.
+
+[~] 착수 · Godot의 YearThreeFilmCheck에서 다은 어머니의 반찬통 문장 다섯 언어가 바뀐 것을 확인했다. 추가로 만지는 파일은 locale/year_three_choices.json이다. 어머니가 딸에게 반찬을 싸 준 사실은 남기고, 다은이 찾아왔던 집에 관한 회상은 실제로 방문 기록이 있을 때만 붙도록 기존 치환 위치를 새 문구에 맞춘다. 검사와 방문 판정은 유지한다.
