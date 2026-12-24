@@ -77,15 +77,15 @@
   {
     "id": "callback_daeun_guarded_distance",
     "title": "The Distance That Grew",
-    "description": "He'd kept drawing lines around Daeun.\nToday he heard through a mutual friend.\nDaeun had moved to a different neighborhood.",
+    "description": "The day he walked along the stream with Daeun, {name} said he had to go the moment his 40-minute alarm rang. She said it was better than disappearing without a word. After that they only said hello now and then.\n\nToday he heard from someone they both knew that Daeun had moved to another neighborhood.",
     "choices": [
       {
-        "text": "Try reaching out",
-        "result_text": "He sent a text. 'Heard you moved. How are you?'\nOnly the read receipt appeared.\nNo reply.\nHe was the one who drew the lines."
+        "text": "Send her a message",
+        "result_text": "'I heard you moved. Are you doing well?'\n\nIt was marked as read, but no reply came. Come to think of it, {name} had always been the one who left first."
       },
       {
         "text": "Leave it",
-        "result_text": "He left it.\nThe next week, the chat with Daeun stayed closed too."
+        "result_text": "{name} opened his chat with Daeun, then closed it.\n\nWhen he went to the convenience store the next week, a stranger was standing at the register."
       }
     ]
   },

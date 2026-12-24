@@ -168,7 +168,7 @@
   {
     "id": "callback_jiyeon_referral_met_echo",
     "title": "지연의 소개",
-    "description": "지연이 소개해준 사람을 만났던 게 두 달 전이다.\n오늘 그 사람에게서 또 연락이 왔다.",
+    "description": "지연이 소개해 준 세무사를 만난 지 두 달이 됐다. 그때 세금을 120만 원 아꼈다.\n\n오늘 그 세무사에게서 연락이 왔다. 새로 바뀐 공제가 있으니 시간 되면 들르라고 했다.",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -186,7 +186,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "다시 만났다",
+        "text": "찾아간다",
         "effects": {
           "social_skill": 3,
           "reputation": 2,
@@ -194,23 +194,23 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "다시 만났다.\n지연의 소개로 시작된 인연이, 지연과 상관없이 이어졌다."
+        "result_text": "서류를 고치는 데 한 시간쯤 걸렸다. 세무사는 옆 사무실에서 일하는 사람도 소개해 줬다.\n\n나오는 길에 {name}은 새로 받은 명함을 지갑에 넣었다."
       },
       {
-        "text": "\"이번엔 좀 바빠서요\"라고 했다",
+        "text": "요즘은 바쁘다고 한다",
         "effects": {
           "mental": 3
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"요즘 바빠서요.\"라고 했다.\n상대는 이해한다고 했다."
+        "result_text": "세무사는 괜찮다며 바뀐 내용을 문자로 보내 줬다.\n\n{name}은 그 문자를 지우지 않고 저장해 뒀다."
       }
     ]
   },
   {
     "id": "callback_jiyeon_deflected_business_echo",
     "title": "사업 이야기를 피했을 때",
-    "description": "지연의 사업 이야기를 흘려넘겼던 게 두 달 전이다.\n오늘 지연이 다시 그 이야기를 꺼냈다.\n이번엔 직접적으로.",
+    "description": "청담에서 점심을 먹던 날, 지연이 투자 얘기를 꺼냈는데 {name}은 밥이나 맛있게 먹자며 넘겼다. 두 달 전 일이다.\n\n오늘 지연이 그 얘기를 또 꺼냈다.\n“같이 공부할 사람이 필요해요.”",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -227,30 +227,30 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "이번엔 제대로 들었다",
+        "text": "이번에는 제대로 듣는다",
         "effects": {
           "intelligence": 3,
           "social_skill": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "들어봤다.\n흘려넘겼을 때보다, 들어 보니 더 명확했다."
+        "result_text": "지연은 수첩을 펴고 모르는 것부터 물었다. 아는 척은 하지 않았다.\n\n듣고 보니 {name}도 궁금했던 것들이었다. 지난번에 그냥 들어 볼 걸 그랬다."
       },
       {
-        "text": "이번에도 부드럽게 넘긴다",
+        "text": "이번에도 다른 얘기를 한다",
         "effects": {
           "mental": 3
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "또 넘겼다.\n지연이 잠깐 표정이 달라졌다.\n\"알겠어요.\"라고 했다."
+        "result_text": "“알겠어요.” 지연은 {name}을 잠깐 보다가 수첩을 가방에 넣었다.\n\n그 뒤로 둘은 날씨 얘기만 했다."
       }
     ]
   },
   {
     "id": "callback_jiyeon_mother_direct_echo",
     "title": "지연 어머니와 직접",
-    "description": "지연 어머니와 직접 이야기를 나눴던 게 두 달 전이다.\n오늘 지연이 그 이야기를 꺼냈다.\n'어머니가 오빠 칭찬하시더라고요.'",
+    "description": "카페에서 지연의 어머니를 만난 지 두 달이 됐다. 어머니는 그날 끝까지 웃지 않았다.\n\n오늘 지연이 그 얘기를 꺼냈다.\n“엄마가 칭찬하셨어요. 약속 시간에 딱 맞춰 왔다고.”",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -267,7 +267,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "\"그러셨어요? 감사하다고 전해주세요.\"",
+        "text": "“감사하다고 전해 주세요.”",
         "effects": {
           "mental": 10,
           "reputation": 3,
@@ -275,16 +275,16 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "지연이 웃었다.\n\"전할게요.\""
+        "result_text": "“전할게요.” 지연이 웃었다. “칭찬 잘 안 하는 분이거든요.”"
       },
       {
-        "text": "\"잘 됐네요.\" 담담하게 받는다",
+        "text": "“다행이네요” 하고 만다",
         "effects": {
           "mental": 8
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "담담하게 받았다.\n지연이 \"담담하네요.\"라고 했다."
+        "result_text": "“별로 안 기쁜가 봐요?” 지연이 {name}을 빤히 봤다.\n\n사실 그날 {name}은 셔츠가 땀에 다 젖을 만큼 긴장했다. 그 얘기는 하지 않았다."
       }
     ]
   },

@@ -91,31 +91,31 @@
   },
   {
     "id": "callback_daeun_chose_her_echo",
-    "title": "After Choosing Daeun",
-    "description": "Two months since he gave something up to choose Daeun.\nThat choice had changed the relationship.\nToday Daeun brought up that choice.",
+    "title": "After Asking Her to Stay",
+    "description": "Two months had passed since {name} asked Daeun not to go back down to Busan. She was still in Seoul.\n\nToday she was the one who brought it up.\n\"I was really going to leave, you know.\"",
     "choices": [
       {
-        "text": "Say it was the right call",
-        "result_text": "He said it was.\nDaeun asked, \"Was it hard back then?\""
+        "text": "\"I'm glad you didn't.\"",
+        "result_text": "\"Me too.\" Daeun laughed. \"But when I asked you how, you couldn't say a thing.\""
       },
       {
-        "text": "Acknowledge the complicated feelings",
-        "result_text": "He said it was complicated.\nDaeun nodded."
+        "text": "\"I don't know if I was right to stop you.\"",
+        "result_text": "Daeun nodded. \"I don't always know either. But you were the only one who asked me not to go, {name}.\""
       }
     ]
   },
   {
     "id": "callback_daeun_committed_echo",
-    "title": "After Making a Real Commitment to Daeun",
-    "description": "Two months since he decided to stay by Daeun's side.\nSmall promises had piled up.\nToday, without thinking, Daeun used the word \"we.\"",
+    "title": "She Said \"We\"",
+    "description": "Two months had passed since Daeun asked if he would still want to be with her in Gangnam. Since then they had often made small plans.\n\nToday, as they were walking, she spoke up.\n\"What should we eat next week?\"",
     "choices": [
       {
-        "text": "Take it naturally",
-        "result_text": "He took it in stride.\nDaeun said \"we\" without a second thought, and {name} didn't correct it."
+        "text": "\"Good question. What should we eat?\"",
+        "result_text": "Daeun didn't seem to notice she had said 'we.'\n\n{name} kept it to himself and helped pick a place."
       },
       {
-        "text": "Hold onto that moment",
-        "result_text": "He held onto it.\nSmall promises, and then \"we.\""
+        "text": "\"You just said 'we.'\"",
+        "result_text": "Daeun stopped walking. \"What else would I say?\"\n\n{name} had no answer. They both burst out laughing."
       }
     ]
   },
@@ -151,16 +151,16 @@
   },
   {
     "id": "callback_cafe_stole_lead_echo",
-    "title": "After Using the Café Incident as a Stepping Stone",
-    "description": "Two months since he used the café situation to open a new opportunity.\nIt had been an unexpected path.\nToday he looked back at how that opportunity had unfolded.",
+    "title": "The Number He Memorized",
+    "description": "Two months had passed since {name} secretly looked in someone's folder at the Gangnam café.\n\nThe number he had memorized was still in his phone's notes, under the name 'Manager Kim.'",
     "choices": [
       {
-        "text": "Keep going",
-        "result_text": "He kept at it.\nIt had started on muddy ground. Still, {name} wrote next week's meeting into the calendar."
+        "text": "Delete the note",
+        "result_text": "{name} deleted the note. He still knew the number by heart."
       },
       {
-        "text": "Admit the path now is different from how it began",
-        "result_text": "He admitted it was different."
+        "text": "Leave it there",
+        "result_text": "He almost deleted it, then didn't. He could still picture the red 'CONFIRMED' stamp in the folder."
       }
     ]
   },
@@ -182,30 +182,30 @@
   {
     "id": "callback_cafe_humiliated_echo",
     "title": "After Being Humiliated at the Café",
-    "description": "Two months since he was publicly humiliated at the café.\nThe memory was still with him.\nToday he found himself in a similar situation again.",
+    "description": "Two months had passed since {name} got the math wrong at the café and was humiliated.\n\nToday, at a real estate briefing, the person sitting next to him asked, \"So how much of my own money would I actually need?\"",
     "choices": [
       {
-        "text": "Handle it differently this time",
-        "result_text": "He handled it differently.\nThe humiliation back then had changed how he judged things now."
+        "text": "Work it out step by step on paper",
+        "result_text": "He took the jeonse deposit off the price, then the loan. He had done this sum over and over in his notebook that night.\n\nThis time he got it right."
       },
       {
-        "text": "Repeat the same mistake",
-        "result_text": "He made the same mistake again.\nEvery time he passed the café, the look from that day came back first."
+        "text": "Pretend to know and give a rough answer",
+        "result_text": "\"About 100 million won should do it.\" The person nodded and wrote it down.\n\nBack home, {name} did the math again. He was wrong again."
       }
     ]
   },
   {
     "id": "callback_cafe_left_early_echo",
-    "title": "After Leaving the Café Early",
-    "description": "Two months since he quit the café job ahead of schedule.\nThere had been various reasons.\nToday he ran into someone who used to work there with him.",
+    "title": "The Café He Walked Out Of",
+    "description": "Two months had passed since {name} left a café in Gangnam because the money talk at the next table made him uncomfortable.\n\nToday he happened to pass in front of it.",
     "choices": [
       {
-        "text": "Say hello warmly",
-        "result_text": "He greeted them warmly.\nThey were glad to see him too.\nFor a minute they talked about the espresso machine they used to clean together."
+        "text": "Look in through the window",
+        "result_text": "Someone had a laptop open. Someone was dozing. The man who had been on the phone that day wasn't there.\n\nSeen again, it was just an ordinary café."
       },
       {
-        "text": "Walk past awkwardly",
-        "result_text": "He walked past awkwardly.\nMaybe leaving early still bothered him; his steps quickened first."
+        "text": "Walk on by",
+        "result_text": "He still regretted leaving that 6,500 won coffee unfinished."
       }
     ]
   }

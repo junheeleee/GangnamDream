@@ -2,45 +2,45 @@
   {
     "id": "callback_jiyeon_accepted_echo",
     "title": "After Accepting",
-    "description": "Two months since he decided to accept what Jiyeon said.\nHe thought it was the right call.\nToday a short message from Jiyeon.\n'Oppa — how've you been?'",
+    "description": "Jiyeon had once asked if she was a strange person, and {name} had told her she wasn't. That was already two months ago.\n\nToday a text came from her.\n'How have you been?'",
     "choices": [
       {
-        "text": "Answer honestly",
-        "result_text": "'Hanging in there, more or less,' he said.\nJiyeon replied 'That means you're okay.'"
+        "text": "'Barely hanging in there.'",
+        "result_text": "Jiyeon answered right away. 'Hanging in there is enough. Have you eaten?'"
       },
       {
-        "text": "Just say \"I'm good\"",
-        "result_text": "'I'm good,' he said.\nJiyeon said 'Good to hear.'"
+        "text": "'I'm doing fine.'",
+        "result_text": "'I'm glad.' Jiyeon's reply was short, too.\n\nA little later another one came. 'Really?'"
       }
     ]
   },
   {
     "id": "callback_jiyeon_refused_coffee_echo",
     "title": "After Turning Down Coffee",
-    "description": "A month since he declined Jiyeon's invitation for coffee.\nToday he ran into her in the hallway.\nShe gave an awkward smile.",
+    "description": "When Jiyeon had offered to buy him a coffee, {name} had said it was fine and walked off. That was a month ago.\n\nToday he ran into her in front of the subway station. She smiled awkwardly.",
     "choices": [
       {
-        "text": "\"I'm sorry I said no back then.\"",
-        "result_text": "'I didn't have the bandwidth then.'\nJiyeon said 'It's okay. I kind of sprung it on you.'"
+        "text": "\"I'm sorry I just walked off that time.\"",
+        "result_text": "\"No, I asked too suddenly.\"\n\nJiyeon looked a little more at ease. They walked to the ticket gates together."
       },
       {
-        "text": "Just exchange a natural nod",
-        "result_text": "He nodded.\nShe nodded back."
+        "text": "Just nod and walk on",
+        "result_text": "{name} nodded, and Jiyeon nodded back.\n\nThis time he heard nothing from behind him."
       }
     ]
   },
   {
     "id": "callback_jiyeon_prioritized_goal_echo",
-    "title": "What Choosing the Goal Meant",
-    "description": "Three months since he chose his goal over the relationship with Jiyeon.\nToday he looked back at whether that was right.\nHis assets had grown since then.",
+    "title": "After Putting Gangnam First",
+    "description": "Three months had passed since {name} told Jiyeon that Gangnam still came first. She had said that was more honest.\n\nToday {name} opened his account book and added up what he had saved so far.",
     "choices": [
       {
-        "text": "It was the right call",
-        "result_text": "The number had grown."
+        "text": "Decide he had no other choice then",
+        "result_text": "He hadn't been confident he could do both well. {name} wrote down how much he would save next month."
       },
       {
-        "text": "I think I was too cold",
-        "result_text": "There was a lingering regret.\n{name} opened the chat with Jiyeon, then closed it without typing anything."
+        "text": "Wish he had said it more gently",
+        "result_text": "{name} opened his chat with Jiyeon. He typed 'Back then' and erased it."
       }
     ]
   },
@@ -61,31 +61,31 @@
   },
   {
     "id": "callback_daeun_kept_distance_echo",
-    "title": "After Keeping Distance",
-    "description": "Two months since he decided to keep his distance from Daeun.\nToday he spotted her from far away.\nHe passed without saying anything.",
+    "title": "The Clerk Who Recommended Tuna",
+    "description": "Two months ago, when the convenience store clerk told him the rice balls were buy one, get one free, {name} had just thanked her and left.\n\nToday that clerk was standing on the other side of the crosswalk.",
     "choices": [
       {
-        "text": "This is the right distance",
-        "result_text": "He passed.\n{name} didn't look back until Daeun had turned the corner."
+        "text": "Walk past",
+        "result_text": "When the light changed, the clerk crossed first. She walked faster than she did in the store.\n\n{name} went on his way."
       },
       {
-        "text": "Maybe I could at least say hello",
-        "result_text": "'Hello, Daeun-ssi,' he said.\nShe said, 'Oh, {name}-ssi. Long time.'"
+        "text": "Say hello first",
+        "result_text": "\"Hello.\"\n\nThe clerk looked at him for a moment and smiled. \"Oh, I recommended the tuna to you, right?\"\n\n{name} nodded. That was all they said before walking off in opposite directions."
       }
     ]
   },
   {
     "id": "callback_daeun_saw_her_ok_echo",
     "title": "Knowing Daeun Is Fine",
-    "description": "A month since he confirmed Daeun was doing well.\nHis mind felt a little lighter after.\nToday he heard about her again.",
+    "description": "A month had passed since {name} saw the photo of Daeun and her mother online.\n\nToday Daeun posted a new one. The potted plant in front of the mart had bloomed.",
     "choices": [
       {
-        "text": "Glad to hear it",
-        "result_text": "Good for her.\nEven with the connection cut, knowing Daeun was okay made the weight lift."
+        "text": "Look at the photo again",
+        "result_text": "Daeun seemed to be doing well, and that put his mind at ease.\n\n{name} put his phone away and went on his way."
       },
       {
-        "text": "The thought of reaching out crosses my mind",
-        "result_text": "He wanted to reach out.\nBut he couldn't tell if it was for her or for himself."
+        "text": "Think about asking how she is",
+        "result_text": "{name} typed 'How are you?' He couldn't tell if he really wanted to know or was just lonely.\n\nHe erased it and put his phone away."
       }
     ]
   },
@@ -107,45 +107,45 @@
   {
     "id": "callback_jaehyuk_heard_his_story_echo",
     "title": "After Hearing Jaehyuk's Story",
-    "description": "Two months since he heard Jaehyuk's story.\nWhat he heard that day was still in a corner of {name}'s notebook, in a few words.\nToday he ran into Jaehyuk.",
+    "description": "Two months had passed since Jaehyuk started to tell him how a senior had swindled him, then stopped. {name} had asked what happened next, but Jaehyuk laughed it off as ancient history.\n\nToday they met again.",
     "choices": [
       {
-        "text": "\"Thanks for telling me back then.\"",
-        "result_text": "Jaehyuk said '...It was nothing.'\nHe said nothing more, but he didn't look away."
+        "text": "\"Thanks for telling me about that.\"",
+        "result_text": "\"It's nothing.\" Jaehyuk looked away for a second.\n\nThen he asked if {name} had eaten."
       },
       {
-        "text": "Just say hello naturally",
-        "result_text": "{name} said hello.\nJaehyuk said hello back."
+        "text": "Don't bring it up",
+        "result_text": "\"You're here?\" \"Yeah, I'm here.\"\n\nOver the meal they only talked about their army days. Jaehyuk seemed to prefer it that way, too."
       }
     ]
   },
   {
     "id": "callback_jaehyuk_01b_pressed_result",
     "title": "After Pushing Jaehyuk",
-    "description": "A month since he pushed Jaehyuk to the wall.\nToday word came that Jaehyuk had left the company.",
+    "description": "A month had passed since {name} asked Jaehyuk whether he had worked for that senior. Jaehyuk hadn't answered. He had only filled {name}'s glass.\n\nToday {name} heard that Jaehyuk had quit his company.",
     "choices": [
       {
-        "text": "Wonder if pushing him made a difference",
-        "result_text": "The causation wasn't clear.\nBut it might have been the final push."
+        "text": "Wonder if he shouldn't have pushed",
+        "result_text": "It probably wasn't because of that. Still, {name} kept remembering how Jaehyuk had lifted his glass to his lips that night and not drunk."
       },
       {
-        "text": "It was probably the right move for him",
-        "result_text": "Whatever the reason, he hoped leaving was better for Jaehyuk."
+        "text": "Decide he was right to ask",
+        "result_text": "He hadn't gotten an answer. But now he knew that Jaehyuk was avoiding one."
       }
     ]
   },
   {
     "id": "callback_sangchul_invited_echo",
     "title": "After Sangchul's Invitation",
-    "description": "A month since Sangchul invited him to that gathering.\nSome of the people he met there reached out today.",
+    "description": "A month had passed since Sangchul said he would take {name} to a gathering.\n\nToday Sangchul called. \"The date's been pushed back a bit. If you're busy, you can skip this one.\"",
     "choices": [
       {
-        "text": "Keep building these connections",
-        "result_text": "He met them again.\nTwo new business cards went into {name}'s wallet."
+        "text": "\"No, I'll wait.\"",
+        "result_text": "\"Then write down what you want to ask. They all like people who ask questions.\"\n\nAfter hanging up, {name} began writing questions in his notebook."
       },
       {
-        "text": "Say you're busy this time",
-        "result_text": "\"Can't make it this time,\" he said.\nThey understood."
+        "text": "\"I have been a bit busy lately.\"",
+        "result_text": "\"Come when it suits you, then.\" Sangchul didn't seem offended.\n\nAfter hanging up, {name} felt a little relieved."
       }
     ]
   },
@@ -167,15 +167,15 @@
   {
     "id": "callback_dismissed_sangchul_warning_result",
     "title": "Ignoring Sangchul's Warning",
-    "description": "Two months since he dismissed Sangchul's warning.\nToday the outcome landed.\nExactly as he'd said.",
+    "description": "When Sangchul warned him about the Han Dowon Construction sale, {name} had asked if he was only saying that because they were competitors. That was two months ago.\n\nToday an article said the sale was in trouble. Sangchul had been right.",
     "choices": [
       {
-        "text": "Tell Sangchul honestly",
-        "result_text": "'You were right,' he said.\nSangchul said 'Listen next time.'"
+        "text": "\"You were right, Sangchul.\"",
+        "result_text": "Sangchul didn't gloat. \"You don't have to believe me. But next time, hear me out before you decide.\""
       },
       {
-        "text": "Just take the lesson quietly",
-        "result_text": "He didn't say anything.\nBut he remembered."
+        "text": "Say nothing to Sangchul",
+        "result_text": "Instead of telling him, {name} wrote it in his notebook.\n\n'Look at what was said before who said it.'"
       }
     ]
   },
@@ -197,30 +197,30 @@
   {
     "id": "callback_jiyeon_forgave_complexity_echo",
     "title": "After Forgiving the Complexity",
-    "description": "Two months since he understood Jiyeon's complicated situation and forgave her.\nIt wasn't easy.\nToday Jiyeon reached out first.",
+    "description": "'Those three reasons. I understand all of them.' Two months had passed since {name} sent Jiyeon that text. It hadn't been easy to send.\n\nToday Jiyeon called.",
     "choices": [
       {
         "text": "Receive it warmly",
-        "result_text": "They talked for a long time.\nWhen the call ended, it had gone dark outside the window."
+        "result_text": "She said nothing was wrong. They talked for a long time about nothing in particular.\n\nWhen he hung up, it was dark outside."
       },
       {
         "text": "Keep it short, just check in",
-        "result_text": "They exchanged brief updates.\nForgiveness doesn't always bring everything back."
+        "result_text": "They each said they were doing fine and hung up.\n\nHe had said he understood, but he still wasn't comfortable talking with Jiyeon for long."
       }
     ]
   },
   {
     "id": "callback_jiyeon_acknowledged_echo",
-    "title": "After Acknowledging It",
-    "description": "A month since he admitted his mistake to Jiyeon.\nToday he thought back to her reaction.\nShe hadn't said anything at the time.",
+    "title": "A Saved Number",
+    "description": "A month had passed since {name} and Jiyeon exchanged numbers at the bus stop in Sinchon.\n\nScrolling through his contacts, {name} stopped at 'Han Jiyeon.' He had never expected to save the number of the person who hit his bike.",
     "choices": [
       {
-        "text": "Silence was also a response",
-        "result_text": "Jiyeon hadn't said anything then, but she hadn't gotten up and left either."
+        "text": "Be glad he spoke to her first that day",
+        "result_text": "If he had just gotten on the bus, she would have stayed 'the person who hit my bike.'\n\n{name} added 'Sinchon' next to Jiyeon's name."
       },
       {
-        "text": "She might not have accepted it yet",
-        "result_text": "She was still processing, it seemed.\nEven accepting an acknowledgment takes time."
+        "text": "Think he was too quick to ask for her number",
+        "result_text": "Maybe Jiyeon had only typed it in because he caught her off guard. {name} closed his contacts and put the phone down."
       }
     ]
   }

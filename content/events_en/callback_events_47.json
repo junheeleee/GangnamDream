@@ -47,15 +47,15 @@
   {
     "id": "callback_sangchul_deflected_echo",
     "title": "Deflecting into Investing Talk",
-    "description": "When Sangchul brought up his life story, {name} deflected into investing — 'How much was that place?'\n\nAvoiding the deeper conversation comes back sometimes.\n\nToday he sat across from Sangchul again.",
+    "description": "When Sangchul had begun to talk about himself, {name} asked how much his first apartment had cost. Sangchul wrote some numbers on a napkin, and that was the end of the story.\n\nToday {name} sat across from Im Sangchul again.",
     "choices": [
       {
-        "text": "This time, listen to his story",
-        "result_text": "The conversation he'd deflected last time, he heard to the end this time.\n\nSangchul unexpectedly opened up about a lot.\n{name} didn't bring up investing that day."
+        "text": "Say he'd like to hear about the old days this time",
+        "result_text": "\"You want to know about that?\" Sangchul turned his glass slowly, then began to talk.\n\nMost of it was new to {name}. But here and there, he skipped over something."
       },
       {
-        "text": "I'm comfortable with a transactional bond. Keep the line",
-        "result_text": "{name} decided to keep a measured distance from Sangchul."
+        "text": "Stick to housing prices again",
+        "result_text": "Sangchul seemed more comfortable that way, too.\n\n{name} wrote down the numbers he gave. The old days didn't come up again."
       }
     ]
   },
@@ -77,15 +77,15 @@
   {
     "id": "callback_slept_early_echo",
     "title": "The Night I Told Hyunsu to Sleep",
-    "description": "One night in the goshiwon days, instead of overdoing it, {name} told Hyunsu 'get some sleep' and turned in early.\n\nThose nights of looking out for each other.\n\nToday the air of that era suddenly came to mind.",
+    "description": "Once, late at night, {name} had called \"Go to sleep\" through the wall and gone to bed first. Hyunsu had answered, \"You too, hyung.\" He slept well that night for the first time in a long while.\n\nTonight, when he looked at the clock, it was already 1 a.m.",
     "choices": [
       {
-        "text": "Looking out for each other then was what got us through",
-        "result_text": "Just having someone enduring in the next room made the night less long.\n{name} missed the small care of those days."
+        "text": "Stop for tonight and sleep",
+        "result_text": "Before turning off the light, {name} sent Hyunsu a text. 'Go to sleep.'\n\nThe answer came right away. 'You too, hyung.'"
       },
       {
-        "text": "Past that time, I've grown a little sturdier",
-        "result_text": "Past the days of leaning on each other, they now stand alone.\n\nBut the warmth received then is melted into the present sturdiness."
+        "text": "Do a little more first",
+        "result_text": "A little more turned into 2 a.m.\n\nHow had he fallen asleep so easily that night? {name} turned off the light and lay awake for a long time."
       }
     ]
   },
@@ -107,30 +107,30 @@
   {
     "id": "callback_demo_resolved_echo",
     "title": "Saying I'll Go Anyway",
-    "description": "Four months into Seoul, stuck in a sense of stagnation on a Han River bridge, {name} started walking again: 'I'll go anyway.'\n\nThat one step carried all the way here.\n\nToday is another similar moment of stagnation.",
+    "description": "One night 4 months ago, {name} had been leaning on the railing by the Han River when he started walking again. He had no reason to think things would work out.\n\nToday he was crossing that bridge again.",
     "choices": [
       {
-        "text": "Like then: even if I stop, I walk again",
-        "result_text": "Like walking again on that bridge four months in, he decided to walk again today.\n{name} knows that stopping and going again is stronger than giving up."
+        "text": "Cross without stopping this time",
+        "result_text": "He still had no reason to be sure. But it was less frightening than it had been that night.\n\n{name} didn't look back until he reached the end of the bridge."
       },
       {
-        "text": "This time, change the method and go again",
-        "result_text": "Instead of blindly enduring, {name} opened the notebook and redrew the path."
+        "text": "Stop for a moment and do the math again",
+        "result_text": "3 billion won was still a long way off.\n\nThis time {name} also wrote down how much to save each month before he walked on."
       }
     ]
   },
   {
     "id": "callback_demo_shortcut_echo",
     "title": "Thinking of a Shortcut",
-    "description": "Four months into Seoul, stuck in stagnation, {name} thought 'there has to be another way' and considered a shortcut.\n\nThat temptation still visits sometimes.\n\nToday 'a faster way' crossed the mind again.",
+    "description": "One night 4 months ago, standing on a bridge over the Han River, {name} had searched for ways to make a lot of money at once.\n\nToday an ad like the ones he saw then popped up on his phone. 'Double your money in a month.'",
     "choices": [
       {
-        "text": "I know the pull of shortcuts. So I stay on guard",
-        "result_text": "The mind seeking shortcuts then could have led to scams or gambling.\nBecause {name} knew that temptation, he paused a beat each time."
+        "text": "Close the ad",
+        "result_text": "4 months ago he would have tapped it. {name} closed the ad and went back to what he was doing."
       },
       {
-        "text": "Seek legitimate shortcuts, but keep the principles",
-        "result_text": "{name} sought smarter paths but held the lines not to cross."
+        "text": "Read to the end to see how it works",
+        "result_text": "Even at the end, it didn't say who ran it or what happened if you lost money.\n\n{name} made sure of that and closed the window."
       }
     ]
   },

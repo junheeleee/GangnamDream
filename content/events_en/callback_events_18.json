@@ -1,16 +1,16 @@
 [
   {
     "id": "callback_daeun_supportive_echo",
-    "title": "After Daeun's Support",
-    "description": "Two months since Daeun was there for him.\nThat support had stayed with him.\nToday a message came from her.",
+    "title": "After Dinner at the Snack Shop",
+    "description": "Two months had passed since {name} had dinner with Daeun at the snack shop. That night she had said she couldn't sleep even after work.\n\nToday a text came from her.\n'Are you doing well these days?'",
     "choices": [
       {
-        "text": "Tell her things are going well",
-        "result_text": "He said things were going well.\nShe said 'Glad to hear it.'"
+        "text": "'I'm doing well.'",
+        "result_text": "'I'm glad. I've been sleeping a bit better, too.'\n\n{name} was relieved to read that."
       },
       {
-        "text": "Ask how she's been first",
-        "result_text": "He asked how she was first.\nShe paused a moment before answering."
+        "text": "'Are you getting any sleep lately?'",
+        "result_text": "Her reply took a little while. 'You remember that?'\n\nSoon another came. 'I slept eight hours last night.'"
       }
     ]
   },
@@ -46,16 +46,16 @@
   },
   {
     "id": "callback_daeun_deflected_echo",
-    "title": "After Letting Her Pass",
-    "description": "Two months since he let Daeun pass.\nShe still crossed his path now and then.\nToday their paths crossed again.",
+    "title": "After a Careless Answer",
+    "description": "When Daeun asked him why it had to be Gangnam, {name} had laughed and given her a careless answer. That was two months ago.\n\nToday he ran into her on the street.",
     "choices": [
       {
-        "text": "Greet her properly this time",
-        "result_text": "He said hello first.\nShe looked briefly surprised."
+        "text": "Tell her it was a careless answer",
+        "result_text": "\"The truth is, I don't really know why it's Gangnam either.\"\n\nDaeun looked a little surprised. \"Then tell me when you figure it out.\""
       },
       {
-        "text": "Let her pass again",
-        "result_text": "He let her go again.\nShe passed too."
+        "text": "Say hello and walk on",
+        "result_text": "\"Hello.\" \"Hi. Take care.\"\n\nDaeun didn't ask him anything more, the way she had back then."
       }
     ]
   },
@@ -211,16 +211,16 @@
   },
   {
     "id": "callback_father_reconciled_started_echo",
-    "title": "After the Reconciliation Began",
-    "description": "Two months since the careful beginning of reconciliation with his father.\nAt first it had been awkward.\nToday a text came from his father.",
+    "title": "After Sharing a Tangerine",
+    "description": "Two months had passed since {name} shared a tangerine with his father in the hospital room.\n\nToday a text came from his father.\n'Sent you some tangerines. Eat them.'",
     "choices": [
       {
         "text": "Reply right away",
-        "result_text": "He replied immediately.\nA short text, but this time it ended with a question mark instead of a period."
+        "result_text": "'Thank you, I will. Did you have some, too?'\n\nA little later the answer came. 'I did.'"
       },
       {
-        "text": "Think carefully about what to say",
-        "result_text": "He sat with what to write for a while.\nHe sent 'Yeah. Me too.'"
+        "text": "Think for a long time about what to write",
+        "result_text": "{name} typed and erased, then just sent, 'Okay. Thank you.'\n\nNo reply came. That evening his father called instead."
       }
     ]
   }

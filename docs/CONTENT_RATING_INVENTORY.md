@@ -131,20 +131,20 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
-| 사행성·도박 | 139 / 39 | `3e42c996696ac7b32973bc0c0cf974bc46dd29dcd69210881660af22c0646e57` | `41fb032afbb194eea3b3397d2938b58ba75e547f91066c052ca10bfe3d414531` | strong, moderate |
-| 선정성·성적 내용 | 128 / 26 | `65eaa8a65db6d3b915b3e91d66f014d532b2ad203238e4c1b0005a1d80f5fcb0` | `b7b714dad1fcfd9db6256f98ded5e59d92590667293c8444f51503d255e0ed7e` | moderate, mild |
-| 폭력성 | 13 / 11 | `95cdade72760bab621da51086c11a8f7488b26296718dadb6645e2570a1b6cce` | `82f9b05d53c22f29cd947fd5a67f7ec086344cfa3c7b6177f106e835256c8053` | mild |
-| 공포 | 119 / 44 | `051c7a704b700a8cce9addc47fcf2c3ee495a3ccca03fc019fbfa7ecb53966b9` | `09340c57bfac80f25633a238ed2deb3e44035e6516162aac6d270ff9f2b42856` | moderate |
+| 사행성·도박 | 137 / 37 | `f2d7c1ec7f6fe201bff1cdb4bf89b2630ef522b58e8c03bd44a62ea7b488314e` | `95ba03a16ef7ec861acdbdfde7434f6db18992e12f9250007747c20fb183ec2a` | strong, moderate |
+| 선정성·성적 내용 | 131 / 28 | `5a848e4e286ea1a4e3c14701599a1eddb32c4dac3f07d13e7e9d5212c524ef4c` | `2746e42fb9567e079690070794f3248ad45118ccd1969ea4ea8bf9d822744658` | moderate, mild |
+| 폭력성 | 14 / 12 | `684ac39d646c69b6d6d0f0bad7405819a45340999ca68a0007e906258c68939c` | `e473e7947e406c75bc971c9fcf1d91a74698ea7e50ee9109bcde350498eeac89` | mild |
+| 공포 | 126 / 47 | `7d29003e72c0f88b147383567eff8c967150f78a1cd5673686d264f8de3f489e` | `422a3a704538f9628660e38393fe46010c1cf965cbde2163f98dd01675075876` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `a261d048ec4c052bf5d4511199f194698b709604961ba56b72aef444c5b73efe` | mild, moderate |
-| 범죄 | 73 / 44 | `bc963d8954cc5d2d3262e872595cebcb61b610ee9b9bf9b7ea02be657a22a5b2` | `9b9dd3c5e698df5296511cfed307a6f642a346a1329cfe200e61d8dc9a8ef245` | moderate, strong |
-| 음주·흡연·약물 | 75 / 38 | `76bd45e48582f07a85bb028eb224304303bdecdeb3fbfae9b18feb6cdae08a76` | `4b4e3e7599fff4636ec74cd564630119deb043db0c9fe08fec31d2f4795765c7` | moderate, mild |
+| 범죄 | 73 / 44 | `0a07dff13cec17d050076025b629cb172be0cc0bf0a1b1a4350cdd88e7d65e97` | `f02b0dcdfc0a8fbd2e8d54d0d2305e277f89412c61ee51accba091aad7d5fd1f` | moderate, strong |
+| 음주·흡연·약물 | 75 / 38 | `ea2d928519935c0b372688ed9e71d102da7d5d559b6370f5301640fbda5934f6` | `b7e10d3c9b18a37126190c044de581df24682ed58507d9082dc1dcfccf29f7aa` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 
 명시 검토한 검색 오탐(후보 해시에는 남겨 검색 규칙 변화도 드러낸다):
-- 선정성·성적 내용: `callback_cut_sns_echo`, `arc_final_week`, `arc_35_path_cost`, `arc_year1_close_father_passed`
-- 폭력성: `arc_daeun_hometown_2`, `arc_daeun_hometown_2_father_passed`, `callback_ignored_hyunsu_warning_echo`, `callback_recommitted_to_job_echo`, `inv_portfolio_review`, `job_colleague_conflict`, `kx_coin_noraebang`, `startup_team_conflict`, `story_knee_choice`
-- 범죄: `callback_tried_to_go_father_echo`, `arc_daeun_04b_future`, `arc_y2_fee_invoice`
+- 선정성·성적 내용: `callback_cut_sns_echo`, `arc_final_week`, `arc_35_path_cost`, `arc_year1_close_father_passed`, `callback_grind_mentality_echo`, `callback_slept_early_echo`, `callback_stayed_up_studying_echo`
+- 폭력성: `arc_daeun_hometown_2`, `arc_daeun_hometown_2_father_passed`, `callback_ignored_hyunsu_warning_echo`, `callback_recommitted_to_job_echo`, `inv_portfolio_review`, `job_colleague_conflict`, `kx_coin_noraebang`, `startup_team_conflict`, `story_knee_choice`, `callback_jaehyuk_felt_kindness_echo`
+- 범죄: `callback_tried_to_go_father_echo`, `arc_daeun_04b_future`, `arc_y2_fee_invoice`, `callback_midpoint_bet_echo`
 
 ## ImageRegistry 외부 source raster 129장
 
@@ -154,9 +154,9 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 여전히 `user_required`다. 실제 pack 검사는 대상 raster의 각 `.import`가 가리키는 `.ctex`까지 확인한다.
 
 - 경로 SHA-256: `b25821c29d1d6f3ecb81a931a3db976f1a43ed7956af167002258620f9b5d7c9`
-- 경로+파일 SHA-256: `94246b00698893449d8aec926d380efd59ab51e4743e99cd632ae0e2b8521a79`
+- 경로+파일 SHA-256: `244430a1e8eb907c0932883ca21b21eb3cecc9588ec64e1d2ea80cc129addb72`
 - 실제 pack 대상 외부 raster 경로 SHA-256: `f732beab753fffc34c230752d6371efc691eff1a9dd4b8e0abd943b1889aedad`
-- 실제 pack 대상 외부 raster 경로+파일 SHA-256: `215069c3ed192dbe037731a46242727f510ce88b1526e4ccfbc7a9042ad07611`
+- 실제 pack 대상 외부 raster 경로+파일 SHA-256: `fc4f9634fb81ce6126dda2fd6be9438d0ca5d163d689a1649c22e8c85a799e91`
 - `.gdignore` source-only 경로 SHA-256: `f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4`
 - `story_and_legacy` 15장 · 게임 pack 포함 — 원본 해상도와 접촉표에서 나체·성행위·가시적 혈흔/고어·자해·흡연·불법 약물 묘사는 확인되지 않았다. 이전 수영복, 경제적 절망/도박 회복, 상처가 보이지 않는 충돌 구도는 축별 사실에 따로 기록했으며 최종 사용자 검토가 남는다.
 - `retained_wedding_daeun_small_v1` 1장 · 게임 pack 포함 — 2026-11-14 원본 확인. wedding_daeun_small_v1은 다은 소형 결혼식 입장 와이드의 이전 원화다. 현행 ImageRegistry는 같은 ID의 v2를 가리키지만 v1도 all_resources 패키지 대상이다. 예복·부케·하객 실루엣·빈 좌석이 보이며 나체·성행위·가시적 혈흔/고어·자해·흡연·불법 약물 묘사는 확인되지 않았다. 최종 사람 검토는 별도다.

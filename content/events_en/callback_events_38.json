@@ -2,30 +2,30 @@
   {
     "id": "callback_minseo_card_echo",
     "title": "The Card in the Wallet",
-    "description": "Cleaning out the wallet — a business card.\n\nLee Minseo. The woman who owns the Gangnam apartment.\n\n'If you want to know how I did it, reach out.'\n\nMonths since she said that.",
+    "description": "Cleaning out his wallet, {name} found Lee Minseo's business card. He had gotten it after the seminar.\n\n\"If you want to know how I did it, call me.\"\n\nMonths had passed since then, and he still hadn't called.",
     "choices": [
       {
         "text": "Send a message asking to meet",
-        "result_text": "'I've been waiting to hear from you. Let's meet sometime.'\n\nFast reply.\n\nA card that sat in a wallet for three months finally got used."
+        "result_text": "The reply came quickly. 'I thought you wouldn't call. Let's meet soon.'\n\n{name} moved the card to the very front of his wallet."
       },
       {
-        "text": "Not yet. not ready to stand in front of her",
-        "result_text": "Wants to show up with something to show.\nNot empty-handed.\n\nPut the card back. Still there when it's time."
+        "text": "Don't call yet",
+        "result_text": "If they met, he felt he would first have to say how much he had saved.\n\n{name} put the card back in his wallet."
       }
     ]
   },
   {
     "id": "callback_minseo_real_talk_echo",
     "title": "When the Goal Disappears",
-    "description": "Something Minseo said keeps coming back.\n\n'When you have a goal — prepare for when it disappears.'\n\nMade no sense back then — what it meant that the 3 billion won would vanish the moment he had it.\nLately he thinks he's starting to understand.",
+    "description": "At the café once, Lee Minseo had said, \"If you have a goal, you also need to think about what you'll do after you reach it.\"\n\n{name} hadn't understood then. Lately he kept thinking about it.",
     "choices": [
       {
-        "text": "Think about what comes after 3 billion won",
-        "result_text": "If 3 billion won came in, then what?\n\nThe question was strangely uncomfortable.\nThe goal had been the engine all along. Without it, who would be left?\n\n{name} copied what Minseo said that day under the 3 billion in the notebook."
+        "text": "Imagine the day after buying a home in Gangnam",
+        "result_text": "What would he do when he woke up? Have a coffee. Nothing came to mind after that.\n\n{name} drew a line under the 3 billion won in his notebook and left the space below it empty."
       },
       {
-        "text": "Not there yet — focus on the goal first",
-        "result_text": "That's a problem for a later version of {name}.\nGet there first.\n\nBut her expression when she said it — 'that's the hardest part' — doesn't fully leave."
+        "text": "Think about it after he gets there",
+        "result_text": "Right now, the goal itself was already more than enough.\n\nStill, he couldn't forget Minseo's face when she said it. She hadn't looked very happy."
       }
     ]
   }

@@ -23,30 +23,28 @@ const BOOK_SCALE := 0.39
 # Silhouette on the existing 1280 x 800 inserts, including the worn cover.
 const EDGE := [
 	Vector2(112, 693), Vector2(225, 353), Vector2(235, 337), Vector2(246, 330),
-	Vector2(346, 324), Vector2(476, 313), Vector2(578, 307), Vector2(618, 306),
-	Vector2(657, 310), Vector2(682, 317),
-	Vector2(698, 326), Vector2(715, 316), Vector2(752, 306), Vector2(780, 302),
+	Vector2(346, 324), Vector2(463, 314), Vector2(541, 309), Vector2(576, 308),
+	Vector2(614, 312), Vector2(638, 319),
+	Vector2(650, 328), Vector2(671, 318), Vector2(709, 308), Vector2(741, 304),
 	Vector2(1004, 284), Vector2(1036, 285), Vector2(1052, 294), Vector2(1268, 605),
-	Vector2(1270, 621), Vector2(1264, 628), Vector2(1247, 631), Vector2(869, 667),
-	Vector2(800, 676), Vector2(780, 677), Vector2(747, 668), Vector2(683, 665),
-	Vector2(644, 669), Vector2(141, 715), Vector2(122, 712), Vector2(113, 705)
+	Vector2(1270, 621), Vector2(1264, 628), Vector2(1247, 631), Vector2(799, 671),
+	Vector2(726, 680), Vector2(705, 681), Vector2(674, 672), Vector2(613, 669),
+	Vector2(579, 673), Vector2(141, 715), Vector2(122, 712), Vector2(113, 705)
 ]
 
-# Project the two sides of the oblique source onto a desk seen straight on.
-# At each depth the spine is the origin. Top and bottom corners in the source
-# are at different distances from it on the two sides.
-const HINGE_TOP := Vector2(698, 326)
-const HINGE_FOOT := Vector2(780, 677)
+# The painted pages already have equal widths in perspective. Undo only
+# the tilt of the binding and the small remaining foreshortening of the
+# far leaf. Both the textured outline and the ink use this projection.
+const HINGE_TOP := Vector2(650, 328)
+const HINGE_FOOT := Vector2(705, 681)
 
 static func on_desk(point: Vector2) -> Vector2:
-	var depth := (point.y - HINGE_TOP.y) / (HINGE_FOOT.y - HINGE_TOP.y)
+	var depth := inverse_lerp(HINGE_TOP.y, HINGE_FOOT.y, point.y)
 	var across := point.x - lerpf(HINGE_TOP.x, HINGE_FOOT.x, depth)
-	var left := across <= 0.0
-	var lean := lerpf(0.056, 0.06, depth) if left else lerpf(0.055, 0.091, depth)
-	var y := point.y + across * lean
-	var t := clampf((y - 306.0) / 366.0, 0.0, 1.0)
-	var source_half := lerpf(459.0, 668.0, t) if left else lerpf(354.0, 504.0, t)
-	return Vector2(BOOK_CENTER.x + across * lerpf(394.0, 572.0, t) / source_half, y)
+	var y := point.y + across * lerpf(0.054, 0.067, depth)
+	# At the middle rule the cover extends 514 px left and 500 px right.
+	var x := across * (0.985 if across < 0.0 else 1.015)
+	return Vector2(BOOK_CENTER.x + x, y)
 
 
 static func outline() -> PackedVector2Array:

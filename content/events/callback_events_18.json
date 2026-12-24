@@ -1,16 +1,16 @@
 [
   {
     "id": "callback_daeun_supportive_echo",
-    "title": "다은의 응원 이후",
-    "description": "다은이 응원해준 지 두 달이 지났다.\n그 지지가 오래 남았다.\n오늘 다은에게서 연락이 왔다.",
+    "title": "분식집에서 저녁을 먹은 뒤",
+    "description": "다은과 분식집에서 저녁을 먹은 지 두 달이 됐다. 그날 다은은 일이 끝나도 잠이 안 온다고 했다.\n\n오늘 다은에게서 문자가 왔다.\n‘요즘 잘 지내세요?’",
     "conditions": {
       "flag": "daeun_supportive",
       "min_turn": 8
     },
     "choices": [
       {
-        "text": "잘 지내고 있다고 하다",
-        "result_text": "잘 지낸다고 했다.\n다은이 \"다행이다\"라고 했다.",
+        "text": "‘잘 지내요.’",
+        "result_text": "‘다행이에요. 저도 요즘은 좀 자요.’\n\n{name}은 그 답장을 보고 마음이 놓였다.",
         "effects": {
           "mental": 3
         },
@@ -21,8 +21,8 @@
         }
       },
       {
-        "text": "먼저 안부를 물어보다",
-        "result_text": "어떻게 지내냐고 먼저 물었다.\n다은이 잠깐 멈췄다가 답했다.",
+        "text": "‘요즘은 잠 좀 자요?’",
+        "result_text": "답장이 조금 늦게 왔다. ‘그걸 기억하세요?’\n\n곧 하나가 더 왔다. ‘어제는 여덟 시간 잤어요.’",
         "effects": {
           "mental": 2,
           "social_skill": 1
@@ -115,16 +115,16 @@
   },
   {
     "id": "callback_daeun_deflected_echo",
-    "title": "흘려보낸 뒤",
-    "description": "그때 다은을 흘려보낸 지 두 달.\n다은은 여전히 가끔 눈에 띄었다.\n오늘 또 마주쳤다.",
+    "title": "대충 대답한 뒤",
+    "description": "왜 하필 강남이냐고 다은이 물었을 때 {name}은 웃으면서 대충 대답했다. 두 달 전 일이다.\n\n오늘 길에서 다은과 마주쳤다.",
     "conditions": {
       "flag": "daeun_deflected",
       "min_turn": 8
     },
     "choices": [
       {
-        "text": "이번엔 제대로 인사하다",
-        "result_text": "이번엔 먼저 인사했다.\n다은이 잠깐 놀란 표정을 지었다.",
+        "text": "그때 대충 대답했다고 말한다",
+        "result_text": "“사실 저도 왜 강남인지 잘 모르겠어요.”\n\n다은이 조금 놀란 얼굴을 했다. “그럼 생각나면 알려 주세요.”",
         "effects": {
           "mental": 3
         },
@@ -135,8 +135,8 @@
         }
       },
       {
-        "text": "또 그냥 지나치다",
-        "result_text": "또 그냥 지나쳤다.\n다은도 그냥 지나갔다.",
+        "text": "인사만 하고 지나간다",
+        "result_text": "“안녕하세요.” “네, 안녕히 가세요.”\n\n다은은 그때처럼 뭘 더 물어보지 않았다.",
         "effects": {
           "mental": -2
         },
@@ -447,8 +447,8 @@
   },
   {
     "id": "callback_father_reconciled_started_echo",
-    "title": "화해가 시작된 뒤",
-    "description": "아버지와의 화해가 조심스럽게 시작된 지 두 달.\n처음엔 어색했다.\n오늘 아버지에게서 문자가 왔다.",
+    "title": "귤을 나눠 먹은 뒤",
+    "description": "병실에서 아버지와 귤을 나눠 먹은 지 두 달이 됐다.\n\n오늘 아버지에게서 문자가 왔다.\n‘귤 좀 보냈다. 묵어라.’",
     "conditions": {
       "flag": "father_reconciled_started",
       "min_turn": 8,
@@ -456,8 +456,8 @@
     },
     "choices": [
       {
-        "text": "바로 답장하다",
-        "result_text": "바로 답장했다.\n짧은 문자였지만, 이번에는 끝에 마침표 대신 물음표를 붙였다.",
+        "text": "바로 답장한다",
+        "result_text": "‘잘 먹을게요. 아버지도 드셨어요?’\n\n조금 있다가 답이 왔다. ‘묵었다.’",
         "effects": {
           "mental": 4
         },
@@ -468,8 +468,8 @@
         }
       },
       {
-        "text": "뭐라고 답할지 고민하다",
-        "result_text": "뭐라고 써야 할지 한참 고민했다.\n결국 \"예, 저도요\"라고 보냈다.",
+        "text": "뭐라고 쓸지 한참 고민한다",
+        "result_text": "{name}은 썼다 지웠다 하다가 ‘예. 고맙습니다’라고만 보냈다.\n\n답장은 안 왔다. 대신 저녁에 전화가 왔다.",
         "effects": {
           "mental": 3
         },

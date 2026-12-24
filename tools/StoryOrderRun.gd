@@ -2,7 +2,52 @@ extends "res://tools/FullStoryPolicyRun.gd"
 ## Exercise real orders and settled races from the month-end menu.
 ## Merely receiving an invitation or entering the lobby does not count.
 const VENUES := preload("res://scenes/ui/FreeActivities.gd")
+
+# Only the order regression needs the pre-copyedit policy inputs. Each row
+# contains the keyword hits in authored order at 86ea04dc5, never a pick or
+# weight. E.g. removing "전화를 끊었다" changed the hospital visit at W89.
+# Keep the live flags, effects, eligibility and seeded tie breaking.
+const ORDER_CHOICE_CUES := {
+	"arc_father_03_hospital": ["", "전화", "", ""],
+	"arc_jaehyuk_mirror_father": [""],
+	"arc_jaehyuk_mirror_reply": ["재혁"],
+	"arc_y1_jiyeon_relationship_reentry": ["", "", ""],
+	"arc_y2_chosen_door_none": ["연락", "", "연락"],
+	"arc_y3_truth_heard_by_none": ["함께", "", ""],
+	"arc_y4_body_witness_hyunsu": ["", "", "전화"],
+	"arc_y4_borrowed_name": ["", "다은", "다은"],
+	"arc_y4_borrowed_name_self": ["", "", "함께"],
+	"arc_y4_father_crisis_stabilized": ["", "전화"],
+	"arc_y4_father_final_contact_present": ["아버지", "", "아버지 함께"],
+	"arc_y4_three_promises": ["아버지 함께", "다은", ""],
+	"arc_y5_contract_execution_career": ["", "함께", ""],
+	"arc_y5_final_offer_jiyeon_reference": ["", "지연", ""],
+	"arc_year2_close": ["", "만나", ""],
+	"callback_jiyeon_together_pressure": ["", "지연"],
+	"callback_keeps_records_echo": ["", ""],
+}
+
 var _last_bill := -1
+
+
+func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
+	var event_id := str(current.get("id", ""))
+	if not ORDER_CHOICE_CUES.has(event_id):
+		return super(current, visible_indices)
+	var cues: Array = ORDER_CHOICE_CUES[event_id]
+	var choices: Array = current.get("choices", [])
+	if choices.size() != cues.size():
+		_fail("Order policy needs review after choices changed: %s" % event_id)
+		return -1
+	# The UI, receipt and replay must still see the original choice text.
+	var scoring_event := current.duplicate()
+	var scoring_choices := choices.duplicate()
+	for index in choices.size():
+		var choice: Dictionary = choices[index].duplicate()
+		choice["text"] = cues[index]
+		scoring_choices[index] = choice
+	scoring_event["choices"] = scoring_choices
+	return super(scoring_event, visible_indices)
 
 
 func _drive_main(main: Node) -> bool:

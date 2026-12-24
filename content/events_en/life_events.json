@@ -1215,15 +1215,15 @@
   {
     "id": "startup_opportunity",
     "title": "Startup Co-Founder Offer",
-    "description": "An acquaintance reached out about co-founding a B2B SaaS startup. They say the idea is solid and investor talks are underway. They're offering 20% equity if he comes on as co-founder. They need 3 million won to start.",
+    "description": "Someone he knew asked {name} to start a company together. It would make software for businesses. There was already an idea, they said, and talk of investors.\n\nIf he came in as a co-founder, he would get a 20% stake. In return, he would need to put in 3 million won.",
     "choices": [
       {
-        "text": "Join them — come on as co-founder (invest 3 million won)",
-        "result_text": "He signed the co-founder agreement. Three million won left his account, and his business card now reads 'Co-Founder.' Exciting and terrifying at the same time."
+        "text": "Put in 3 million won and join as a co-founder",
+        "result_text": "{name} stamped the contract. 3 million won left his account.\n\nA few days later he received a business card that said 'Co-Founder.' He was as scared as he was excited."
       },
       {
-        "text": "Decline — the risk is too high right now",
-        "result_text": "He declined politely. His current situation can't absorb that kind of risk."
+        "text": "Turn it down. It's too risky right now",
+        "result_text": "{name} apologized and turned it down. If it did well, he would probably be sorry. But this was money he couldn't afford to lose right now."
       }
     ]
   },

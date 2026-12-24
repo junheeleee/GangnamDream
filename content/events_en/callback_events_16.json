@@ -118,30 +118,30 @@
   {
     "id": "callback_jaehyuk_02b_questioned_echo",
     "title": "After Questioning Jaehyuk",
-    "description": "A month since he questioned Jaehyuk's behavior directly.\nToday Jaehyuk came to find him first.",
+    "description": "A month had passed since {name} hurt Jaehyuk by asking why he was being so nice.\n\nToday Jaehyuk came to see him.",
     "choices": [
       {
         "text": "Hear what he has to say",
-        "result_text": "Jaehyuk said 'I'm glad you asked directly.'"
+        "result_text": "\"I was kind of hurt. But when I thought about it, I would have asked, too.\"\n\nJaehyuk laughed. {name} laughed with him."
       },
       {
-        "text": "Ask first: \"Something you want to say?\"",
-        "result_text": "{name} said, 'Is there something you want to tell me?'\nJaehyuk said 'Yeah — it's about back then.'"
+        "text": "\"Got something to say?\"",
+        "result_text": "\"What, no. I was nearby, so I dropped in.\"\n\nJaehyuk held out a coffee. He didn't mention that day."
       }
     ]
   },
   {
     "id": "callback_jaehyuk_final_break_echo",
     "title": "The Final Break with Jaehyuk",
-    "description": "Two months since he completely cut ties with Jaehyuk.\nToday he heard about Jaehyuk from a mutual contact.",
+    "description": "Two months had passed since {name} split the money with Jaehyuk and cut off contact.\n\nToday a friend from the army brought him up. \"He's still the same as ever.\"",
     "choices": [
       {
         "text": "Just listen",
-        "result_text": "He listened.\nJaehyuk was the same.\n{name} just nodded and moved on to something else."
+        "result_text": "{name} only nodded. There was nothing more he wanted to know."
       },
       {
-        "text": "\"Can we not talk about him?\"",
-        "result_text": "'Let's not,' he said.\nThey said 'Okay.'"
+        "text": "\"Let's not talk about him.\"",
+        "result_text": "His friend looked at {name}'s face and said all right. He didn't ask why."
       }
     ]
   },

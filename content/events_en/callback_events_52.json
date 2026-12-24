@@ -51,15 +51,15 @@
   {
     "id": "callback_cafe_redeemed_echo",
     "title": "Asking Again, with What I'd Learned",
-    "description": "At the spot where they were once humiliated, {name} asked again 'properly this time,' with what they'd learned.\n\nThat moment of redemption comes back sometimes.\n\nToday they face an area that was once a weakness.",
+    "description": "The day he met the man who had humiliated him at the café and asked him proper questions, the man finally asked {name} his name.\n\nToday, at a briefing, the topic was taxes. Again there were many words he didn't know.",
     "choices": [
       {
-        "text": "Repaid the humiliation with growth",
-        "result_text": "That embarrassing moment made them grit their teeth and learn.\n\n{name} turned a former weakness into a strength."
+        "text": "Write down the words and study them later",
+        "result_text": "{name} looked up the words one by one until late at night. That was how he had started with real estate, too."
       },
       {
-        "text": "Now I'm not ashamed of not knowing",
-        "result_text": "When a term came up he didn't know, {name} raised a hand and asked.\n\nThe person beside him nodded and wrote the same thing down."
+        "text": "Raise his hand and ask",
+        "result_text": "\"Sorry, what does that mean?\"\n\nThe person beside him whispered, \"I was wondering that, too.\""
       }
     ]
   },

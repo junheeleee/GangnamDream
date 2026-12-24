@@ -43,7 +43,7 @@
   {
     "id": "callback_stayed_clean_echo",
     "title": "깨끗하게 버텼던 것",
-    "description": "유혹이 있었지만 깨끗하게 버텼던 게 석 달 전이다.\n오늘, 그 선택이 옳았는지 뒤돌아봤다.\n당시의 유혹 쪽이 최근 문제가 됐다는 소식이 들렸다.",
+    "description": "통장을 넘기면 돈을 준다는 제안을 거절하고 새벽 상하차를 나간 지 석 달이 됐다.\n\n오늘 뉴스에서 통장을 빌려준 사람들도 처벌을 받는다고 했다.",
     "category": "jobs",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -60,7 +60,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "잘 버텼다고 생각했다",
+        "text": "안 하길 잘했다고 생각한다",
         "effects": {
           "mental": 12,
           "reputation": 2,
@@ -68,16 +68,16 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "버텼던 것이 맞았다.\n{name}은 그때 받았던 제안 메시지를 이제야 삭제했다."
+        "result_text": "{name}은 아직 휴대폰에 남아 있던 제안 문자를 그제야 지웠다."
       },
       {
-        "text": "운이 좋았던 것 같다",
+        "text": "운이 좋았다고 생각한다",
         "effects": {
           "mental": 8
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "운이기도 했다.\n하지만 그때 거절 버튼을 누른 건 {name}의 손이었다."
+        "result_text": "그날 상하차 일이 없었으면 어떻게 했을까. {name}은 쉽게 대답할 수 없었다."
       }
     ]
   },
@@ -519,7 +519,7 @@
   {
     "id": "callback_joined_victims_echo",
     "title": "피해자 모임에 합류한 것",
-    "description": "피해자 모임에 합류했던 게 두 달 전이다.\n오늘 모임에서 집단 소송 진행 상황을 공유받았다.",
+    "description": "재혁에게 당한 사람들 단톡방에 들어간 지 두 달이 됐다. {name}은 자료 정리를 맡고 있었다.\n\n오늘 공지가 올라왔다. 같이 낸 고소장이 접수됐다고 했다.",
     "category": "social",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -536,7 +536,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "계속 함께한다",
+        "text": "자료 정리를 계속 맡는다",
         "effects": {
           "mental": 10,
           "intelligence": 3,
@@ -544,16 +544,16 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "소송이 진행 중이었다.\n혼자였다면 포기했을 것이었다."
+        "result_text": "‘고생하셨어요’라는 말이 줄줄이 올라왔다.\n\n{name}은 새로 들어온 사람의 송금 내역을 표에 적어 넣었다."
       },
       {
-        "text": "에너지가 많이 든다. 거리를 둔다",
+        "text": "자료 정리를 다른 사람에게 넘긴다",
         "effects": {
           "mental": 8
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "거리를 뒀다.\n지치기 시작했다."
+        "result_text": "남이 당한 얘기를 매일 읽는 게 생각보다 힘들었다.\n\n{name}은 정리한 파일을 넘기고 단톡방 알림을 껐다."
       }
     ]
   },

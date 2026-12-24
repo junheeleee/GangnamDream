@@ -2,7 +2,7 @@
   {
     "id": "callback_jiyeon_accepted_echo",
     "title": "받아들인 이후",
-    "description": "지연의 말을 받아들이기로 했던 게 두 달 전이다.\n그게 옳다고 생각했다.\n오늘 지연에게서 짧은 연락이 왔다.\n'오빠, 요즘 어때요?'",
+    "description": "이상한 사람 아니냐고 묻는 지연에게 {name}은 이상하지 않다고 답했다. 벌써 두 달 전이다.\n\n오늘 지연에게서 문자가 왔다.\n‘요즘 어때요?’",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -19,30 +19,30 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "솔직하게 답했다",
+        "text": "‘겨우 버티고 있어요.’",
         "effects": {
           "mental": 8,
           "social_skill": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"뭐, 나름 버티고 있어요.\"라고 했다.\n지연이 \"그래도 괜찮다는 뜻이죠\"라고 했다."
+        "result_text": "지연의 답장이 금방 왔다. ‘버티고 있으면 된 거예요. 밥은 먹었어요?’"
       },
       {
-        "text": "\"잘 지내요\"라고만 한다",
+        "text": "‘잘 지내요.’",
         "effects": {
           "mental": 5
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"잘 지내요.\"라고 했다.\n지연이 \"다행이에요.\"라고 했다."
+        "result_text": "‘다행이에요.’ 지연의 답장도 짧았다.\n\n조금 뒤에 하나가 더 왔다. ‘진짜죠?’"
       }
     ]
   },
   {
     "id": "callback_jiyeon_refused_coffee_echo",
     "title": "커피 거절 이후",
-    "description": "지연의 커피 제안을 거절했던 게 한 달 전이다.\n오늘 복도에서 지연을 마주쳤다.\n지연이 어색하게 웃었다.",
+    "description": "지연이 커피라도 사겠다고 했을 때 {name}은 괜찮다며 먼저 가 버렸다. 한 달 전 일이다.\n\n오늘 지하철역 앞에서 지연과 마주쳤다. 지연이 어색하게 웃었다.",
     "category": "relationship",
     "rarity": "common",
     "weight": 1.0,
@@ -59,30 +59,30 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "\"그때 거절해서 미안해요\"",
+        "text": "“그때 그냥 가 버려서 미안했어요.”",
         "effects": {
           "mental": 5,
           "social_skill": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"그때는 여유가 없었어요.\"\n지연이 \"아, 괜찮아요. 저도 갑자기였으니까요.\"라고 했다."
+        "result_text": "“아니에요. 제가 너무 갑자기 말했죠.”\n\n지연의 얼굴이 조금 편해졌다. 둘은 개찰구까지 같이 걸었다."
       },
       {
-        "text": "인사만 하고 지나쳤다",
+        "text": "인사만 하고 지나간다",
         "effects": {
           "mental": 3
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "눈인사를 했다.\n지연도 눈인사를 했다."
+        "result_text": "{name}이 고개를 숙이자 지연도 고개를 숙였다.\n\n이번에는 뒤에서 아무 말도 들리지 않았다."
       }
     ]
   },
   {
     "id": "callback_jiyeon_prioritized_goal_echo",
-    "title": "목표를 택했던 결과",
-    "description": "지연과의 관계보다 목표를 우선했던 게 석 달 전이다.\n그때의 선택이 옳았는지 오늘 정리해봤다.\n자산이 그때보다 늘었다.",
+    "title": "강남이 먼저라고 한 뒤",
+    "description": "지연에게 아직은 강남이 먼저라고 말한 지 석 달이 됐다. 지연은 그게 더 솔직한 거라고 했다.\n\n오늘 {name}은 가계부를 펴고 지금까지 모은 돈을 다시 계산했다.",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -99,24 +99,24 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "그 선택이 맞았다고 생각했다",
+        "text": "그때는 그럴 수밖에 없었다고 생각한다",
         "effects": {
           "mental": 8,
           "intelligence": 3
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "숫자가 늘었다."
+        "result_text": "양쪽 다 잘할 자신은 없었다. {name}은 다음 달에 모을 금액을 가계부에 적었다."
       },
       {
-        "text": "너무 차갑게 굴었던 것 같다",
+        "text": "좀 더 부드럽게 말할 걸 그랬다고 생각한다",
         "effects": {
           "mental": -3,
           "intelligence": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "아쉬움이 남았다.\n{name}은 지연과의 대화창을 열었다가, 아무것도 쓰지 못하고 닫았다."
+        "result_text": "{name}은 지연과의 대화창을 열었다. ‘그때는’까지 썼다가 지웠다."
       }
     ]
   },
@@ -163,8 +163,8 @@
   },
   {
     "id": "callback_daeun_kept_distance_echo",
-    "title": "거리를 둔 뒤",
-    "description": "다은과 거리를 두기로 했던 게 두 달 전이다.\n오늘 다은을 멀리서 봤다.\n아무 말도 하지 않고 지나쳤다.",
+    "title": "참치를 권해 준 직원",
+    "description": "두 달 전 편의점 직원이 삼각김밥이 1+1이라고 알려 줬을 때, {name}은 고맙다는 인사만 하고 나왔다.\n\n오늘 횡단보도 건너편에 그 직원이 서 있었다.",
     "category": "relationship",
     "rarity": "common",
     "weight": 1.0,
@@ -181,31 +181,31 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "이대로도 괜찮다고 생각했다",
+        "text": "그냥 지나간다",
         "effects": {
           "mental": 5,
           "intelligence": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "지나쳤다.\n{name}은 다은이 길모퉁이를 돌 때까지 뒤돌아보지 않았다."
+        "result_text": "신호가 바뀌자 직원이 먼저 길을 건넜다. 편의점에서 볼 때보다 걸음이 빨랐다.\n\n{name}도 가던 길을 갔다."
       },
       {
-        "text": "한 번 인사라도 해볼까",
+        "text": "먼저 인사한다",
         "effects": {
           "mental": 8,
           "social_skill": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"안녕하세요, 다은 씨.\"라고 했다.\n다은이 \"어, {name} 씨. 오랜만이에요.\"라고 했다."
+        "result_text": "“안녕하세요.”\n\n직원이 잠깐 보더니 웃었다. “아, 참치 드린 분이죠?”\n\n{name}은 고개를 끄덕였다. 그 말만 하고 둘은 반대쪽으로 걸어갔다."
       }
     ]
   },
   {
     "id": "callback_daeun_saw_her_ok_echo",
     "title": "잘 지내는 다은",
-    "description": "다은이 잘 지내고 있다는 걸 확인했던 게 한 달 전이다.\n그 뒤로 마음이 조금 가벼워졌다.\n오늘 다은 이야기를 다시 들었다.",
+    "description": "SNS에서 다은이 어머니와 찍은 사진을 본 지 한 달이 됐다.\n\n오늘 다은이 새 사진을 올렸다. 그때 마트 앞에 있던 화분에 꽃이 피어 있었다.",
     "category": "relationship",
     "rarity": "common",
     "weight": 1.0,
@@ -222,23 +222,23 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "잘 됐다고 생각했다",
+        "text": "사진을 다시 본다",
         "effects": {
           "mental": 8
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "잘 됐다.\n연결이 끊겼어도, 다은이 잘 지낸다는 걸 아는 것만으로도 마음이 가벼웠다."
+        "result_text": "다은이 잘 지내는 것 같아서 마음이 놓였다.\n\n{name}은 휴대폰을 넣고 가던 길을 갔다."
       },
       {
-        "text": "연락해볼까 생각이 든다",
+        "text": "안부를 물어볼까 생각한다",
         "effects": {
           "mental": 5,
           "social_skill": 1
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "연락하고 싶었다.\n하지만 그 감정이 다은을 위한 건지, 자신을 위한 건지 구분이 잘 안 됐다."
+        "result_text": "{name}은 ‘잘 지내요?’까지 썼다. 다은이 정말 궁금한 건지, 그냥 자기가 외로운 건지 알 수 없었다.\n\n다 지우고 휴대폰을 넣었다."
       }
     ]
   },
@@ -286,7 +286,7 @@
   {
     "id": "callback_jaehyuk_heard_his_story_echo",
     "title": "재혁의 이야기를 들은 뒤",
-    "description": "재혁의 이야기를 들었던 게 두 달 전이다.\n그날 들은 이야기는 {name}의 수첩 귀퉁이에 몇 단어로 남아 있었다.\n오늘 재혁과 마주쳤다.",
+    "description": "재혁이 선배에게 사기당한 얘기를 하다 만 지 두 달이 됐다. 그래서 어떻게 됐냐고 물었지만, 재혁은 옛날 얘기라며 웃고 넘겼다.\n\n오늘 재혁을 또 만났다.",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -303,7 +303,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "\"그때 이야기 해줘서 고마워\"",
+        "text": "“그때 그 얘기, 해 줘서 고마웠어.”",
         "effects": {
           "mental": 8,
           "social_skill": 3,
@@ -311,23 +311,23 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "재혁이 \"...뭘.\"이라고 했다.\n그 뒤로 말은 없었지만, 재혁은 시선을 피하지 않았다."
+        "result_text": "“뭘.” 재혁은 잠깐 다른 데를 봤다.\n\n그러고는 밥은 먹었냐고 물었다."
       },
       {
-        "text": "자연스럽게 인사한다",
+        "text": "그 얘기는 꺼내지 않는다",
         "effects": {
           "mental": 5
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "인사를 했다.\n재혁도 인사를 했다."
+        "result_text": "“왔냐?” “어, 왔다.”\n\n둘은 밥을 먹으면서 군대 때 얘기만 했다. 재혁도 그편이 편해 보였다."
       }
     ]
   },
   {
     "id": "callback_jaehyuk_01b_pressed_result",
     "title": "재혁을 몰아붙인 결과",
-    "description": "재혁을 끝까지 몰아붙였던 게 한 달 전이다.\n오늘 재혁이 회사를 그만뒀다는 소식이 들렸다.",
+    "description": "재혁에게 그 선배 밑에서 일했냐고 물은 지 한 달이 됐다. 재혁은 그때 대답하지 않고 {name}의 잔만 채웠다.\n\n오늘 재혁이 다니던 회사를 그만뒀다는 얘기를 들었다.",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -344,30 +344,30 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "내가 몰아붙인 게 영향이 있었나 생각해본다",
+        "text": "괜히 캐물었나 생각한다",
         "effects": {
           "intelligence": 3,
           "mental": -3
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "인과관계는 불분명했다.\n하지만 그게 마지막 계기가 됐을 수도 있었다."
+        "result_text": "그 말 때문은 아닐 것이다. 그래도 그날 재혁이 술잔을 입에 대고도 안 마시던 게 자꾸 생각났다."
       },
       {
-        "text": "그게 맞는 결정이었을 거다",
+        "text": "물어보길 잘했다고 생각한다",
         "effects": {
           "mental": 5
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "재혁에게 맞는 결정이었을 것이다."
+        "result_text": "대답은 못 들었다. 그래도 재혁이 대답을 피한다는 건 알게 됐다."
       }
     ]
   },
   {
     "id": "callback_sangchul_invited_echo",
     "title": "상철의 초대 이후",
-    "description": "상철이 자리에 초대했던 게 한 달 전이다.\n그 자리에서 만난 사람들이 오늘 다시 연락을 해왔다.",
+    "description": "상철이 모임에 데려가겠다고 한 지 한 달이 됐다.\n\n오늘 상철에게서 전화가 왔다. “날짜가 좀 밀렸어요. 바쁘면 이번에는 빠져도 되고.”",
     "category": "social",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -385,7 +385,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "만남을 이어간다",
+        "text": "“아니요. 기다릴게요.”",
         "effects": {
           "social_skill": 3,
           "reputation": 2,
@@ -393,16 +393,16 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "다시 만났다.\n명함 두 장이 {name}의 지갑에 새로 들어갔다."
+        "result_text": "“그럼 궁금한 거나 적어 둬요. 다들 물어보는 사람을 좋아하니까.”\n\n{name}은 전화를 끊고 물어볼 말을 수첩에 적기 시작했다."
       },
       {
-        "text": "이번엔 시간이 없다고 한다",
+        "text": "“요즘 좀 바쁘긴 해요.”",
         "effects": {
           "mental": 3
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"이번엔 어렵다\"고 했다.\n이해했다."
+        "result_text": "“그럼 편할 때 와요.” 상철은 서운해하지 않았다.\n\n전화를 끊고 나니 {name}은 조금 마음이 놓였다."
       }
     ]
   },
@@ -450,7 +450,7 @@
   {
     "id": "callback_dismissed_sangchul_warning_result",
     "title": "상철 경고를 무시했을 때",
-    "description": "상철의 경고를 무시했던 게 두 달 전이다.\n오늘 결과가 나왔다.\n경고대로였다.",
+    "description": "한도원건설 분양은 조심하라던 상철에게 {name}은 경쟁이라서 그러는 거 아니냐고 했다. 두 달 전 일이다.\n\n오늘 그 분양에 문제가 생겼다는 기사가 났다. 상철의 말이 맞았다.",
     "category": "social",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -467,7 +467,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "상철에게 솔직하게 말한다",
+        "text": "“말씀이 맞았어요.”",
         "effects": {
           "mental": 5,
           "social_skill": 2,
@@ -475,16 +475,16 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"말씀이 맞았어요.\"라고 했다.\n상철이 \"다음엔 들어라.\"라고 했다."
+        "result_text": "상철은 잘난 척하지 않았다. “안 믿어도 돼. 그래도 다음에는 끝까지 듣고 정해.”"
       },
       {
-        "text": "조용히 교훈만 새긴다",
+        "text": "상철에게는 말하지 않는다",
         "effects": {
           "intelligence": 3
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "말하지 않았다.\n하지만 기억했다."
+        "result_text": "{name}은 말하는 대신 수첩에 적었다.\n\n‘누가 말했는지보다 무슨 말을 했는지 먼저 볼 것.’"
       }
     ]
   },
@@ -534,7 +534,7 @@
   {
     "id": "callback_jiyeon_forgave_complexity_echo",
     "title": "복잡한 걸 용서한 뒤",
-    "description": "지연의 복잡한 상황을 이해하고 용서했던 게 두 달 전이다.\n그게 쉽지 않았다.\n오늘 지연이 먼저 연락을 해왔다.",
+    "description": "‘그 세 가지 이유, 전부 이해해요.’ 지연에게 그렇게 보낸 지 두 달이 됐다. 쉽게 보낸 문자는 아니었다.\n\n오늘 지연에게서 전화가 왔다.",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -558,7 +558,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "오래 이야기했다.\n전화를 끊고 보니 창밖이 어두워져 있었다."
+        "result_text": "무슨 일이 있는 건 아니라고 했다. 둘은 별것도 아닌 얘기를 오래 했다.\n\n전화를 끊고 보니 창밖이 어두워져 있었다."
       },
       {
         "text": "짧게 안부만 묻는다",
@@ -567,14 +567,14 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "짧게 안부를 나눴다.\n용서한다고 모든 게 돌아오는 건 아니었다."
+        "result_text": "서로 잘 지낸다는 얘기만 하고 끊었다.\n\n이해한다고 했는데도, 아직은 지연과 오래 통화하기가 불편했다."
       }
     ]
   },
   {
     "id": "callback_jiyeon_acknowledged_echo",
-    "title": "인정했던 것",
-    "description": "지연에게 자신의 잘못을 인정했던 게 한 달 전이다.\n오늘 지연의 반응을 다시 생각해봤다.\n그때 지연은 아무 말도 하지 않았다.",
+    "title": "저장해 둔 번호",
+    "description": "신촌 버스정류장에서 지연과 번호를 주고받은 지 한 달이 됐다.\n\n{name}은 연락처를 내리다가 ‘한지연’에서 손을 멈췄다. 자전거를 친 사람 번호를 저장하게 될 줄은 몰랐다.",
     "category": "relationship",
     "rarity": "common",
     "weight": 1.0,
@@ -591,24 +591,24 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "침묵도 반응이었다고 생각한다",
+        "text": "그날 먼저 인사하길 잘했다고 생각한다",
         "effects": {
           "intelligence": 3,
           "mental": 5
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "그때 지연은 아무 말도 하지 않았지만, 자리에서 일어나지도 않았다."
+        "result_text": "그냥 버스를 탔으면 끝까지 ‘자전거를 친 사람’으로만 알았을 것이다.\n\n{name}은 지연의 이름 옆에 ‘신촌’이라고 적어 뒀다."
       },
       {
-        "text": "아직 받아들이지 않은 것 같다",
+        "text": "번호까지 물어본 건 좀 성급했다고 생각한다",
         "effects": {
           "mental": -3,
           "intelligence": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "아직 처리 중인 것 같았다.\n인정을 받아들이는 데도 시간이 필요했다."
+        "result_text": "지연도 얼떨결에 찍어 줬을지 모른다. {name}은 연락처를 닫고 휴대폰을 내려놨다."
       }
     ]
   }

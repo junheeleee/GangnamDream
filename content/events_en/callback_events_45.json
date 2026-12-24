@@ -126,45 +126,45 @@
   {
     "id": "callback_stayed_up_studying_echo",
     "title": "The Night I Studied Till 2 a.m.",
-    "description": "In the goshiwon days, even after Hyunsu went to sleep, {name} studied until 2 a.m.\n\nThose dawns stacked into the present.\n\nTonight too, sitting at the desk late.",
+    "description": "One night, while Hyunsu listened to lectures on the other side of the wall, {name} had studied charts until 2 a.m. His eyes were dry, but he had learned one new thing.\n\nIt was late again tonight, and {name} was still at his desk.",
     "choices": [
       {
-        "text": "Those dawns weren't wasted",
-        "result_text": "A light left on while others slept.\n\nThose hours built an invisible gap.\nTonight too, {name} left the desk lamp on and opened the book."
+        "text": "Finish what he was on",
+        "result_text": "By the time he finished, his eyes were dry again.\n\n{name} wrote down what he had learned before he could forget it."
       },
       {
-        "text": "Cut the reckless all-nighters and watch efficiency",
-        "result_text": "All-nighters powered by desperation were needed, but can't last forever.\n\nWhen midnight came, {name} closed the book and switched off the desk lamp."
+        "text": "Go to bed for tonight",
+        "result_text": "{name} closed the book and turned off the light. Reading it in the morning seemed better than nodding off over it now."
       }
     ]
   },
   {
     "id": "callback_keeps_records_echo",
     "title": "The Day I Organized a Year's Records",
-    "description": "In the first year in Seoul, {name} organized a year of records to 'confirm in numbers how far I'd come.'\n\nThat habit continued.\n\nToday he opened those records again.",
+    "description": "A year ago, {name} had written the names of the people who had found him work next to the deposits in his bank records.\n\nToday, when he took the pages out again, he saw he had left someone out.",
     "choices": [
       {
-        "text": "Records steady me when I waver",
-        "result_text": "The numbers compared to a year ago gave {name} objective comfort.\n{name} folded down the corner of that page."
+        "text": "Write in the missing name",
+        "result_text": "{name} wrote it in, folded the page and tucked it into his notebook. Had he ever said thank you? He couldn't remember."
       },
       {
-        "text": "Beyond records, design the next year",
-        "result_text": "Didn't stop at writing down the road traveled.\n\n{name} used that data to plan the next year's strategy."
+        "text": "Go through this year's records as well",
+        "result_text": "{name} spread out this year's records, too, and began writing names. Some of them hadn't been there last year."
       }
     ]
   },
   {
     "id": "callback_grind_mentality_echo",
-    "title": "Year One Was the Warm-up",
-    "description": "In the first year in Seoul, {name} vowed, 'year one was the warm-up — push harder.'\n\nThat ferocity carried all the way here.\n\nThat vow came to mind today.",
+    "title": "The Text He Wrote a Year Ago",
+    "description": "Around this time a year ago, {name} was going through his chats and wrote a text to someone he had never answered. He had also marked a day for the call on his calendar.\n\nToday, turning the calendar, he remembered it.",
     "choices": [
       {
-        "text": "That ferocity dragged me this far",
-        "result_text": "Even the year called a warm-up was a full sprint to someone.\n\nPushing that hard produced a speed unlike others'.\n{name} didn't regret the ferocity."
+        "text": "Start with the overdue replies this year, too",
+        "result_text": "Sending all the overdue replies took less than 10 minutes. Finding those 10 minutes had been the hard part."
       },
       {
-        "text": "Ferocity alone won't last. Pace it sustainably",
-        "result_text": "Early explosive drive was needed. But five years isn't a sprint.\n\n{name} converted ferocity into a sustainable pace."
+        "text": "Pick a day for the replies and rest early",
+        "result_text": "{name} circled Saturday and turned off the light. Tonight his body came first."
       }
     ]
   },

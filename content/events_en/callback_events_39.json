@@ -47,15 +47,15 @@
   {
     "id": "callback_sangchul_news_father_echo",
     "title": "Good, Said Dad",
-    "description": "Sunday evening call.\n\nDad brought it up.\n'That man was in the news. The one you called me about.'\n\n{name} paused.",
+    "description": "On Sunday evening, {name} talked with his father on the phone.\n\nHis father brought it up first.\n\"That man was in the news again. The one you called me about.\"\n\n{name} thought for a moment about what to say.",
     "choices": [
       {
         "text": "\"Yes. But I learned things from him.\"",
-        "result_text": "Dad thought about it, then:\n'Even a flawed person teaches something.'\n\nAn unexpected kind of comfort.\nThat night, {name} still kept the books the way Sangchul had taught."
+        "result_text": "His father was quiet for a moment.\n\"Well. You can learn things from bad people, too.\"\n\n{name} was a little surprised. He had expected his father to get angry.\n\nThat night, too, {name} kept his books the way Sangchul had taught him."
       },
       {
         "text": "\"That chapter's over, Dad.\"",
-        "result_text": "'Right,' Dad said. Moved on.\n\nIt was in the past. Im Sangchul had become a name in the newspaper.\n{name} closed the article without reading to the end."
+        "result_text": "\"Right.\" His father changed the subject.\n\nAfter hanging up, {name} looked up the article. He closed it halfway through."
       }
     ]
   },

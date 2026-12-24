@@ -46,16 +46,16 @@
   },
   {
     "id": "callback_hyunsu_reconnected_echo",
-    "title": "Because You Knocked",
-    "description": "Hyunsu got placed.\n\n'Hyung, I got a job at an accounting firm.'\n\nA photo: suit, business card.\n\n'Thank you. For knocking that day.'\n\n{name} held the screen for a while.",
+    "title": "No One Else to Tell",
+    "description": "Since receiving Hyunsu's new business card at the soup place, {name} had kept in touch with him now and then.\n\nToday a text came from Hyunsu.\n\n'Hyung, I got praised at work for the first time today. You're the only one I could tell, haha'",
     "choices": [
       {
-        "text": "\"Nice. Keep going out there.\"",
-        "result_text": "'Will do, hyung haha.'\n\nFive years in Seoul. Some days end like this.\n\nHyunsu went a different direction. {name} is still here.\n{name} tapped Hyunsu's profile picture and closed the chat."
+        "text": "'Nice work. What did they praise you for?'",
+        "result_text": "'Excel. All those study timetables I made turned out to be useful.'\n\n{name} remembered the lectures he used to hear through the goshiwon wall."
       },
       {
-        "text": "Think: I'll get out too — my own way",
-        "result_text": "{name} sent Hyunsu a short reply.\n\nPutting the phone down, {name} thought it over.\nHyunsu dropped the public service exam, found a new path, and made it out in the end.\n{name} was still looking. A half-finished job application was still open on the phone."
+        "text": "Send a short 'Congrats'",
+        "result_text": "Even after replying, {name} read Hyunsu's text again.\n\nHe was glad things were going well for him. He was a little envious, too."
       }
     ]
   }

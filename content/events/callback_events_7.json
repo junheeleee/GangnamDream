@@ -218,7 +218,7 @@
   {
     "id": "callback_sangchul_jiyeon_connection",
     "title": "상철이 먼저 꺼낸 이름",
-    "description": "오늘 상철과 밥을 먹다가 상철이 먼저 물었다.\n\"한지연 씨 알아?\n그 사람 요즘 네 이야기 하더라.\"",
+    "description": "같이 밥을 먹는데 상철이 먼저 물었다.\n\n“한지연 씨, 요즘도 만나나?”",
     "category": "social",
     "rarity": "rare",
     "weight": 0.8,
@@ -236,30 +236,30 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "\"어떤 이야기요?\" 더 묻는다",
+        "text": "“왜요?”",
         "effects": {
           "intelligence": 3,
           "social_skill": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "상철이 \"좋은 얘기였어. 믿을 수 있는 사람이라고\"라고 했다.\n{name}이 없는 자리에서도 그 이름이 오가고 있었다."
+        "result_text": "“그 집 분양 얘기, 내가 좀 알아봤거든. 아직 확실한 건 없어.”\n\n상철이 숟가락을 내려놨다. “그래도 도장 찍을 일 생기면 나한테 먼저 보여 줘.”"
       },
       {
-        "text": "\"그래요?\" 하고 넘어간다",
+        "text": "“가끔요” 하고 넘긴다",
         "effects": {
           "mental": 5
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "자연스럽게 넘어갔다.\n상철이 다른 이야기를 꺼냈다.\n그 한 마디가 생각보다 오래 남았다."
+        "result_text": "상철은 더 묻지 않고 반찬을 집었다.\n\n그런데 밥을 다 먹을 때까지 뭔가 할 말이 있는 얼굴이었다."
       }
     ]
   },
   {
     "id": "callback_forgave_jiyeon_outcome",
     "title": "용서 이후",
-    "description": "지연을 용서했던 그 대화.\n그 이후로 지연과의 관계가 달라졌다.\n오늘 지연이 뭔가를 들고 나타났다.\n\"오빠한테 주고 싶었던 게 있어.\"",
+    "description": "카페에서 지연의 얘기를 다 듣고도 {name}은 화내지 않았다. 지연은 그렇게 말해 주는 사람이 별로 없다고 했다.\n\n그 뒤로 지연은 {name}을 만나면 조금 편해 보였다. 오늘 지연이 뭔가를 들고 나타났다.\n\n“이거 주고 싶었어요.”",
     "category": "relationship",
     "rarity": "rare",
     "weight": 0.8,
@@ -287,24 +287,24 @@
           "jiyeon_gratitude_returned"
         ],
         "follow_up_event": "",
-        "result_text": "책 한 권이었다.\n안쪽에 펜으로 짧게 써 있었다.\n'이게 제가 처음 이 세계를 배운 책이에요.'\n용서가 이런 것으로 돌아왔다."
+        "result_text": "책이었다. 표지 안쪽에 지연의 글씨가 있었다.\n\n‘제가 처음 부동산 공부할 때 본 책이에요.’\n\n군데군데 연필로 줄이 그어져 있었다. 줄 옆에 ‘모르겠음’이라고 써 놓은 데도 있었다."
       },
       {
-        "text": "\"괜찮아요. 그냥 잘 지내면 돼요\"",
+        "text": "“괜찮아요. 그냥 잘 지내면 돼요.”",
         "effects": {
           "mental": 8,
           "social_skill": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "지연이 잠깐 있다가 \"그래요. 감사해요\"라고 했다.\n용서는 선물을 받기 위한 것이 아니었다.\n그걸 지연도 알았다."
+        "result_text": "지연은 들고 있던 걸 도로 가방에 넣었다. “그것도 좋네요.”\n\n조금 있다가 지연이 웃으면서 덧붙였다. “그래도 나중에 다시 가져올 거예요.”"
       }
     ]
   },
   {
     "id": "callback_jaehyuk_felt_kindness_echo",
     "title": "재혁의 다른 면",
-    "description": "최재혁이 뜻밖에 도와줬던 그 일.\n그 이후로 재혁을 보는 눈이 조금 달라졌다.\n오늘 재혁을 다시 마주쳤다.\n여전히 불편한 사람이었지만, 이번엔 재혁이 먼저 고개를 까딱했다.",
+    "description": "이력서를 보내 보라며 재혁이 준 명함은 아직 지갑에 있었다.\n\n오늘 재혁을 다시 만났다. 재혁은 멀리서부터 손을 흔들었다.",
     "category": "social",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -322,23 +322,23 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "먼저 말을 건다",
+        "text": "“그때 고마웠어.”",
         "effects": {
           "social_skill": 2,
           "mental": 5
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "재혁이 짧게 답했다. 여전히 어색했다.\n하지만 그게 전부가 아니라는 걸 이제는 알고 있었다."
+        "result_text": "“야, 됐어. 고마우면 밥이나 사.”\n\n재혁이 {name}의 등을 툭 쳤다."
       },
       {
-        "text": "그냥 지나친다",
+        "text": "같이 손만 흔든다",
         "effects": {
           "mental": 3
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "지나쳤다.\n재혁도 지나쳤다.\n{name}은 재혁의 뒷모습을 돌아보지 않았다."
+        "result_text": "재혁은 전화를 받으면서 지나갔다. 바쁜 것 같았다.\n\n저만치 가서는 뒤돌아보고 손을 또 흔들었다."
       }
     ]
   },
