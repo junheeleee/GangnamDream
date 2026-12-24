@@ -1908,3 +1908,5 @@ build/schedule731/played59 아래 content-final.log, combined.json, focus1·focu
 ### 2026-12-24 [~] 착수 · 재혁과 대출 서류
 
 PR #122 ff0b0b2a8의 PLAYED3 두 파일을 「같은 내무반」과 분기별로 대조한다. 각 언어의 content/events 계열 arc_events, arc_midgame, arc_h2_beats, arc_drama, story_events, arc_chapter_themes와 locale/year_five_choices.json, content/meta/scene_presuppositions.json 및 관련 번역·분량·등급 원장과 작업 기록이 대상이다. 이전 27편과 약 인용은 확인만 한다. 게임 조건과 수치는 보존한다.
+
+[~] 장면 전환과 이름 점검. 호텔에서 집으로, 경찰서에서 돌아오는 시점, 다은과 병원에 도착하는 시점을 새 문장과 맞춘다. assets/m27_jaehyuk_pitch_cuts.tres, w117_jaehyuk_counter_cuts.tres, w164_daeun_intake_cut.tres 및 scenes/StoryMode.gd, autoloads/LocaleManager.gd와 관련 검사 tools/StoryBackgroundContextCheck.gd, ManualSaveCheck.gd에서 연출, 호칭, 저장을 확인한다.
