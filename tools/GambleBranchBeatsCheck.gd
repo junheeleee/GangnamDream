@@ -17,6 +17,7 @@ func _ready() -> void:
 	_check_gates_order_gap()
 	_check_job_and_exits()
 	_check_casino_and_holdem()
+	_check_casino_time()
 	_check_json_round_trip()
 	_check_years_three_four()
 	if not _failures.is_empty():
@@ -114,6 +115,46 @@ func _check_casino_and_holdem() -> void:
 		base[proof] = true
 		_expect(BEATS.take_scene(base, 117, true, selected) == id, "earned recollection missing " + id)
 		_expect(BEATS.take_scene(base, 132, true, selected) == "", "duplicate recollection " + id)
+
+
+func _check_casino_time() -> void:
+	const FLOW := preload("res://systems/FullStoryFlow.gd")
+	const CLOCKS := "casino_no_clocks"
+	var only_clock := func(id: String) -> bool: return id == CLOCKS
+	var visit := {"casino_club_introduced": true}
+	_expect(BEATS.take_scene(visit, 123, true, only_clock).is_empty(),
+		"late arrival without chips or play implied hours at a table")
+	_expect(not visit.has(BEATS.STATE_FLAG), "blocked clock consumed a branch slot")
+	for activity in ["holdem", "racetrack", "jeongseon_casino"]:
+		var receipt := {"activity_id": activity, "status": "closed", "rounds": 1, "net": 0}
+		var flags := {"casino_club_introduced": true, "casino_chips_loaded": true,
+			FLOW.STATE_KEY: {"activity_receipts": {"78": receipt}}}
+		if activity == "jeongseon_casino":
+			receipt.status = "cancelled"
+			receipt.rounds = 0
+			_expect(BEATS.take_scene(flags, 81, true, only_clock).is_empty(), "walkout counted as play")
+			receipt.status = "closed"
+			receipt.rounds = 1
+		var expected := CLOCKS if activity == "jeongseon_casino" else ""
+		_expect(BEATS.take_scene(flags, 84, true, only_clock) == expected, "clock eligibility " + activity)
+		_expect(BEATS.take_scene(flags, 87, true, only_clock).is_empty(), "repeated clock " + activity)
+	var free := {"casino_club_introduced": true, "free_casino_rounds": 1}
+	var old := free.duplicate(true)
+	old[FLOW.STATE_KEY] = {"read_receipts": {"78": [{"event_id": CLOCKS}]}}
+	_expect(BEATS.take_scene(old, 106, false, only_clock).is_empty(), "old follow-up repeated after save")
+	_expect(BEATS.take_scene(free, 106, false, only_clock) == CLOCKS, "settled free play ignored")
+	var limit := {"casino_club_introduced": true, "casino_set_limit": true, "free_casino_rounds": 1}
+	_expect(BEATS.take_scene(limit, 106, true, only_clock).is_empty(), "bypassed the existing limit choice")
+	var original := GameState.flags
+	GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL, "chain": {}}}
+	var chain: Dictionary = GameState.flags[FLOW.STATE_KEY].chain
+	_expect(FLOW.live_follow_up_id(CLOCKS).is_empty(), "chip counter still goes straight to the late night")
+	chain.pending_event_ids = [CLOCKS]
+	_expect(FLOW.live_follow_up_id(CLOCKS) == CLOCKS, "old pending clock lost")
+	chain.pending_event_ids = []
+	chain.closed_results = [{"event_id": CLOCKS}]
+	_expect(FLOW.live_follow_up_id(CLOCKS) == CLOCKS, "old answered clock lost")
+	GameState.flags = original
 
 
 func _check_json_round_trip() -> void:

@@ -3229,6 +3229,10 @@ func _restore_story_result(context: Dictionary) -> void:
 	_pending_follow_up = str(context.get(
 		"pending_follow_up", _choice_follow_up_id(
 			choice, str(_current.get("id", "")), choice_index)))
+	# An old result-page save can still name the late-night scene before
+	# close_result has handed anything to the story queue.
+	if not _read_only_replay and _pending_follow_up == FULL_STORY_FLOW.CASINO_CLOCKS:
+		_pending_follow_up = FULL_STORY_FLOW.live_follow_up_id(_pending_follow_up)
 	if GameState.chapter5_causal_is_owned_event(str(_current.get("id", ""))):
 		# The W217 source still carries an old immediate follow-up to the W219
 		# decision. Exact-week routing owns every Chapter 5 edge, including resume.

@@ -11,6 +11,8 @@ extends RefCounted
 ## carry the authored wagers and addiction tendency that later years read.
 ## A run that never took the bait never sees any of this. Deterministic.
 
+const FLOW := preload("res://systems/FullStoryFlow.gd")
+const SETTLEMENT := preload("res://systems/GambleSettlement.gd")
 const ENGINE := preload("res://systems/BranchBeats.gd")
 const LEDGER_PATH := "res://content/meta/gamble_branch_ledger.json"
 const STATE_FLAG := "gamble_branch_state"
@@ -39,5 +41,12 @@ static func take_scene(flags: Dictionary, turn: int, has_job: bool, event_exists
 	var source: Dictionary = data if not data.is_empty() else ledger()
 	var ctx := {"turn": turn, "has_job": has_job}
 	ctx.merge(extra)
-	ctx["casino_opportunity"] = preload("res://systems/GambleSettlement.gd").last_table_available(flags)
-	return ENGINE.take(source, STATE_FLAG, flags, ctx, event_exists)
+	ctx["casino_opportunity"] = SETTLEMENT.last_table_available(flags)
+	return ENGINE.take(source, STATE_FLAG, flags, ctx, func(id: String) -> bool:
+		if id == FLOW.CASINO_CLOCKS:
+			# A direct follow-up in older saves bypassed the branch ledger.
+			# Its read receipt survives truncation of the visible event log.
+			if SETTLEMENT.casino_rounds(flags) <= 0 \
+					or FLOW.read_in_session(flags.get(FLOW.STATE_KEY, {}), id, turn):
+				return false
+		return bool(event_exists.call(id)))
