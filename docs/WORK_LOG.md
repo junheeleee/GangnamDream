@@ -2,7 +2,8 @@
 
 ## 2026-12-24
 
-- Claude: 한 판에 최대 24번 나오던 습관 장면(경마·투자·카지노·홀덤) 8개를 5개 국어로 다시 쓰고 본문 가짓수를 늘림. 결혼식 문장 6칸은 그림의 이름표에 맞춤. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-HABITS-2026-12-25.md`.
+- Claude: 결혼식 하객 명단 8칸을 그림의 이름표에 맞춤(`plain-korean/event_texts14.json`). 습관 장면 반복 횟수는 옛 빌드 기준이었음을 바로잡음.
+- Claude: 옛 빌드에서 한 판에 최대 24번 나오던 습관 장면(경마·투자·카지노·홀덤) 8개를 5개 국어로 다시 쓰고 본문 가짓수를 늘림. 결혼식 문장 6칸은 그림의 이름표에 맞춤. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-HABITS-2026-12-25.md`.
 - Claude: Codex가 돌려준 회상 네 가지를 고침(31칸, 5개 국어). 마지막 주 옛 문장 13개, 다은·지연을 마주치는 장소, 맞지 않던 ‘1년 전’. 파일은 `docs/queue_backlog/plain-korean/event_texts12.json`.
 - Claude: 읽을 목록의 마지막 119개를 다 읽고 88개(450칸)를 5개 국어로 다시 씀. 지난 선택을 떠올리는 장면이 대부분. 앞 장면과 말이 안 맞던 회상 11개도 바로잡음. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED7-2026-12-24.md`.
 - Claude: 많이 나온 순서로 사건 59개를 더 읽고 29개(100칸)를 5개 국어로 다시 씀. 다은의 고향·청혼·결혼식, 상철의 모임, 5년 차 발령이 중심. 결혼식 본문의 ‘화면 왼쪽’ 같은 말도 뺌. 남은 것은 119개. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED6-2026-12-24.md`.
