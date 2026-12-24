@@ -1,0 +1,760 @@
+{
+ "arc_daeun_first_night_truth": {
+  "/description": {
+   "ko": "“별일은 아니에요.”\n\n다은은 그렇게 시작했다. 새벽에 술 취한 손님에게 들은 말, 점장이 다음 주 근무를 또 바꾼 일, 집에 들어가면 걱정할까 봐 웃어야 하는 것까지. 별일 아니라더니 얘기는 쉽게 끝나지 않았다.\n\n“나도 가끔은 안 괜찮다고 말해도 되나 봐요. {name} 씨 앞에서는.”\n“안 괜찮아도 돼요. 오늘은.”\n\n다은은 입술을 다물고 고개를 한 번 끄덕였다. 눈가가 젖었지만 울지는 않았다. 빗소리가 조금 작아져 있었다.",
+   "en": "\"It's nothing much.\"\n\nThat was how Daeun began. What a drunk customer had said to her before dawn, how the manager had changed next week's shifts again, how she had to smile at home so no one would worry. For nothing much, it took a long time to tell.\n\n\"Maybe I can say I'm not okay sometimes, {name}. When I'm with you.\"\n\"You don't have to be okay. Not tonight.\"\n\nDaeun pressed her lips together and nodded once. Her eyes were wet, but she didn't cry. The rain had grown a little quieter.",
+   "ja": "「大したことじゃないんです」\n\nダウンはそう話し始めた。明け方に酔った客に言われたこと、店長が来週のシフトをまた変えたこと、家に帰れば心配をかけまいと笑っていなければならないことまで。大したことじゃないと言ったのに、話はなかなか終わらなかった。\n\n「私も、たまには大丈夫じゃないって言っていいのかもしれませんね。{name}さんの前では」\n「大丈夫じゃなくていいですよ。今日は」\n\nダウンは唇を結んで、一度うなずいた。目元は濡れていたが、泣きはしなかった。雨の音が少し小さくなっていた。",
+   "zh-CN": "“没什么大事。”\n\n多恩是这样开头的。凌晨被喝醉的客人说了什么，店长又改了下周的排班，回到家怕家里担心还得笑着。说是没什么大事，却怎么也说不完。\n\n“也许我偶尔也可以说自己不太好吧，{name}。在你面前的话。”\n“不好也没关系。今天。”\n\n多恩抿着嘴，点了一下头。眼角湿了，但没有哭。雨声小了一些。",
+   "zh-TW": "「沒什麼大事。」\n\n多恩是這樣開頭的。凌晨被喝醉的客人說了什麼，店長又改了下週的排班，回到家怕家裡擔心還得笑著。說是沒什麼大事，卻怎麼也說不完。\n\n「也許我偶爾也可以說自己不太好吧，{name}。在你面前的話。」\n「不好也沒關係。今天。」\n\n多恩抿著嘴，點了一下頭。眼角濕了，但沒有哭。雨聲小了一些。"
+  }
+ },
+ "arc_daeun_hometown_1": {
+  "/description": {
+   "ko": "다은이 조심스럽게 부탁을 꺼냈다.\n“{name}씨… 이번 주말에, 저랑 시골 좀 같이 가 줄 수 있어요? 엄마가 병원 진료가 있어서요.”\n\n기차표 두 장. 창가에 나란히 앉았다. 서울을 벗어나자 논밭이 보이기 시작했다.\n\n한참 창밖만 보던 다은이 입을 뗐다.\n“{name}씨, 나 사실 무서워요.”\n“엄마 모시고 살려고 서울 올라온 건데… 그게 진짜 되는 일인지, 요즘은 잘 모르겠어요.”\n\n{name}은 다은이 무섭다고 하는 걸 처음 들었다.",
+   "en": "Daeun brought it up carefully.\n\"{name}... could you come down to the countryside with me this weekend? My mom has a hospital appointment.\"\n\nTwo train tickets. They sat side by side by the window. Once they were out of Seoul, rice fields began to appear.\n\nDaeun had been looking out the window for a long time when she spoke.\n\"{name}, the truth is, I'm scared.\"\n\"I came up to Seoul so my mom could live with me... Lately I'm not sure that can really happen.\"\n\nIt was the first time {name} had heard Daeun say she was scared.",
+   "ja": "ダウンがおずおずと頼みを切り出した。\n「{name}さん……今週末、一緒に田舎へ行ってもらえませんか？　母が病院で診てもらうんです」\n\n列車の切符が二枚。窓際に並んで座った。ソウルを出ると、田畑が見え始めた。\n\n長いあいだ窓の外ばかり見ていたダウンが、口を開いた。\n「{name}さん、私、実は怖いんです」\n「母と一緒に暮らしたくてソウルに来たのに……本当にできることなのか、最近はよく分からなくて」\n\nダウンが怖いと言うのを、{name}は初めて聞いた。",
+   "zh-CN": "多恩小心地开口拜托。\n“{name}……这周末，能陪我回趟乡下吗？我妈要去医院看诊。”\n\n两张火车票。靠窗并排坐下。一出首尔，就看得见田地了。\n\n多恩望了窗外很久，才开口。\n“{name}，其实，我害怕。”\n“我来首尔，是想把我妈接过来一起住……可那到底能不能做到，最近我越来越不知道了。”\n\n{name}第一次听多恩说害怕。",
+   "zh-TW": "多恩小心地開口拜託。\n「{name}……這週末，能陪我回趟鄉下嗎？我媽要去醫院看診。」\n\n兩張火車票。靠窗並排坐下。一出首爾，就看得見田地了。\n\n多恩望了窗外很久，才開口。\n「{name}，其實，我害怕。」\n「我來首爾，是想把我媽接過來一起住……可那到底能不能做到，最近我越來越不知道了。」\n\n{name}第一次聽多恩說害怕。"
+  },
+  "/choices/0/result_text": {
+   "ko": "다은이 잡힌 손을 내려다봤다. 그리고 조금 웃었다.\n“…{name}씨는 그런 말을 참 쉽게 하네요.”\n“쉽게 하는 거 아니에요.” 다은은 대답 대신 창에 머리를 기댔다.\n기차에서 내릴 때까지 {name}의 손을 놓지 않았다.",
+   "en": "Daeun looked down at the hand holding hers. Then she smiled a little.\n\"...You say things like that so easily, {name}.\"\n\"It isn't easy.\" Instead of answering, Daeun leaned her head against the window.\nShe didn't let go of {name}'s hand until they got off the train.",
+   "ja": "ダウンは握られた手を見下ろした。それから少し笑った。\n「……{name}さんは、そういうことを簡単に言いますね」\n「簡単に言ってるわけじゃありません」。ダウンは答える代わりに、窓に頭を預けた。\n列車を降りるまで、{name}の手を離さなかった。",
+   "zh-CN": "多恩低头看着被握住的手，笑了一下。\n“……{name}，这种话你说得真轻松。”\n“不是轻松说的。”多恩没有回答，把头靠在车窗上。\n直到下火车，她都没有放开{name}的手。",
+   "zh-TW": "多恩低頭看著被握住的手，笑了一下。\n「……{name}，這種話你說得真輕鬆。」\n「不是輕鬆說的。」多恩沒有回答，把頭靠在車窗上。\n直到下火車，她都沒有放開{name}的手。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 아무 말 없이, 다은이 보는 쪽을 같이 봤다.\n\n괜찮을 거라는 말은 하지 않았다. 정말 괜찮을지는 {name}도 몰랐다.\n한참 뒤에 다은이 작게 말했다. “…이렇게 같이 봐 주니까, 좀 낫네요.”\n기차는 다은의 고향으로 계속 내려갔다.",
+   "en": "{name} said nothing and looked the same way Daeun was looking.\n\nHe didn't tell her it would be all right. {name} didn't know if it really would be.\nAfter a long while Daeun said quietly, \"...It helps, having you look with me.\"\nThe train kept going down toward Daeun's hometown.",
+   "ja": "{name}は何も言わずに、ダウンが見ているほうを一緒に見た。\n\n大丈夫だとは言わなかった。本当に大丈夫なのかは、{name}にも分からなかった。\nしばらくして、ダウンが小さく言った。「……こうして一緒に見てくれると、少し楽です」\n列車はダウンの故郷へ下り続けた。",
+   "zh-CN": "{name}什么也没说，和多恩看着同一个方向。\n\n他没有说会没事的。是不是真的会没事，{name}也不知道。\n过了好久，多恩小声说：“……你这样陪我看着，我好多了。”\n火车继续往多恩的老家开去。",
+   "zh-TW": "{name}什麼也沒說，和多恩看著同一個方向。\n\n他沒有說會沒事的。是不是真的會沒事，{name}也不知道。\n過了好久，多恩小聲說：「……你這樣陪我看著，我好多了。」\n火車繼續往多恩的老家開去。"
+  }
+ },
+ "arc_daeun_hometown_2": {
+  "/choices/0/result_text": {
+   "ko": "{name}은 숟가락을 내려놓고 식탁 아래에서 손바닥을 펴 보았다. 굳은살이 그대로 보였다. 괜히 다시 주먹을 쥐었다.\n\n어머니는 못 본 척 반찬 접시를 가까이 밀어 주었다. 다은이 그걸 보고 웃었다.",
+   "en": "{name} put down his spoon and opened his palm under the table. The calluses were plain to see. He closed his fist again for no reason.\n\nHer mother pretended not to notice and slid a side dish closer to him. Daeun saw it and smiled.",
+   "ja": "{name}はスプーンを置いて、テーブルの下で手のひらを開いてみた。たこがそのまま見えた。なんとなくまた拳を握った。\n\n母親は見ないふりをして、おかずの皿を近くへ押してくれた。ダウンがそれを見て笑った。",
+   "zh-CN": "{name}放下勺子，在桌子底下摊开手掌看了看。老茧清清楚楚。他又莫名地握起了拳头。\n\n妈妈装作没看见，把小菜盘推近了一些。多恩看到了，笑了。",
+   "zh-TW": "{name}放下勺子，在桌子底下攤開手掌看了看。老繭清清楚楚。他又莫名地握起了拳頭。\n\n媽媽裝作沒看見，把小菜盤推近了一些。多恩看到了，笑了。"
+  },
+  "/choices/1/result_text": {
+   "ko": "다은의 젓가락이 계란말이 위에서 잠깐 멈췄다. 어머니는 그걸 보고도 아무 말 없이, 모양이 가장 반듯한 한 점을 딸의 밥그릇에 올렸다.\n\n다은의 계란말이가 누구 솜씨를 닮았는지, {name}은 이제 알았다.",
+   "en": "Daeun's chopsticks paused over the omelet. Her mother saw it and, without a word, placed the neatest slice in her daughter's bowl.\n\nNow {name} knew whose cooking Daeun's rolled omelet took after.",
+   "ja": "ダウンの箸が、卵焼きの上で一瞬止まった。母はそれを見ても何も言わず、一番形の整った一切れを娘の茶碗にのせた。\n\nダウンの卵焼きが誰の腕に似たのか、{name}にはもう分かった。",
+   "zh-CN": "多恩的筷子在鸡蛋卷上停了一会儿。母亲看见了，仍什么也没说，把形状最齐整的一块夹到女儿碗里。\n\n多恩的鸡蛋卷是像了谁的手艺，{name}现在知道了。",
+   "zh-TW": "多恩的筷子在煎蛋捲上停了一下。母親看見了，仍什麼也沒說，只把形狀最端正的一塊，放到女兒的飯碗裡。\n\n多恩的雞蛋卷是像了誰的手藝，{name}現在知道了。"
+  }
+ },
+ "arc_daeun_hometown_2_father_passed": {
+  "/choices/0/result_text": {
+   "ko": "{name}은 숟가락을 내려놓고 식탁 아래에서 손바닥을 펴 보았다. 굳은살이 그대로 보였다. 괜히 다시 주먹을 쥐었다.\n\n어머니는 못 본 척 반찬 접시를 가까이 밀어 주었다. 다은이 그걸 보고 웃었다.",
+   "en": "{name} put down his spoon and opened his palm under the table. The calluses were plain to see. He closed his fist again for no reason.\n\nHer mother pretended not to notice and slid a side dish closer to him. Daeun saw it and smiled.",
+   "ja": "{name}はスプーンを置いて、テーブルの下で手のひらを開いてみた。たこがそのまま見えた。なんとなくまた拳を握った。\n\n母親は見ないふりをして、おかずの皿を近くへ押してくれた。ダウンがそれを見て笑った。",
+   "zh-CN": "{name}放下勺子，在桌子底下摊开手掌看了看。老茧清清楚楚。他又莫名地握起了拳头。\n\n妈妈装作没看见，把小菜盘推近了一些。多恩看到了，笑了。",
+   "zh-TW": "{name}放下勺子，在桌子底下攤開手掌看了看。老繭清清楚楚。他又莫名地握起了拳頭。\n\n媽媽裝作沒看見，把小菜盤推近了一些。多恩看到了，笑了。"
+  },
+  "/choices/1/result_text": {
+   "ko": "다은의 젓가락이 계란말이 위에서 잠깐 멈췄다. 어머니는 그걸 보고도 아무 말 없이, 모양이 가장 반듯한 한 점을 딸의 밥그릇에 올렸다.\n\n다은의 계란말이가 누구 솜씨를 닮았는지, {name}은 이제 알았다.",
+   "en": "Daeun's chopsticks paused over the omelet. Her mother saw it and, without a word, placed the neatest slice in her daughter's bowl.\n\nNow {name} knew whose cooking Daeun's rolled omelet took after.",
+   "ja": "ダウンの箸が、卵焼きの上で一瞬止まった。母はそれを見ても何も言わず、一番形の整った一切れを娘の茶碗にのせた。\n\nダウンの卵焼きが誰の腕に似たのか、{name}にはもう分かった。",
+   "zh-CN": "多恩的筷子在鸡蛋卷上停了一会儿。母亲看见了，仍什么也没说，把形状最齐整的一块夹到女儿碗里。\n\n多恩的鸡蛋卷是像了谁的手艺，{name}现在知道了。",
+   "zh-TW": "多恩的筷子在煎蛋捲上停了一下。母親看見了，仍什麼也沒說，只把形狀最端正的一塊，放到女兒的飯碗裡。\n\n多恩的雞蛋卷是像了誰的手藝，{name}現在知道了。"
+  }
+ },
+ "arc_daeun_hometown_table_decision": {
+  "/description": {
+   "ko": "밥그릇이 반쯤 비고, 진료 봉투는 식탁 한쪽으로 밀려나 있었다.\n\n아무도 {name}에게 앞으로 어떻게 할 거냐고 묻지 않았다. 어머니는 {name}의 빈 그릇을 기다렸다. 비면 또 퍼 줄 생각인 것 같았다. 다은은 그런 {name}을 보고 있었다.\n\n{name}은 뭐라고 한마디 하고 싶었다.",
+   "en": "The rice bowls were half empty, and the envelope from the hospital had been pushed to one side of the table.\n\nNo one asked {name} what he meant to do from now on. Her mother was waiting for {name}'s empty bowl. She seemed ready to fill it again the moment it was. Daeun was watching him.\n\n{name} wanted to say something.",
+   "ja": "ご飯の茶碗は半分ほど空き、病院の封筒はテーブルの端に押しやられていた。\n\n誰も{name}に、これからどうするつもりかとは聞かなかった。母親は{name}の茶碗が空くのを待っていた。空いたらまたよそうつもりらしかった。ダウンはそんな{name}を見ていた。\n\n{name}は何か一言、言いたかった。",
+   "zh-CN": "饭碗空了一半，医院的信封被推到了桌子一边。\n\n谁也没有问{name}今后打算怎么办。妈妈等着{name}的碗见底，好像一空就要再添。多恩看着这样的{name}。\n\n{name}想说点什么。",
+   "zh-TW": "飯碗空了一半，醫院的信封被推到了桌子一邊。\n\n誰也沒有問{name}今後打算怎麼辦。媽媽等著{name}的碗見底，好像一空就要再添。多恩看著這樣的{name}。\n\n{name}想說點什麼。"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 밥 한 톨 남기지 않고 그릇을 비웠다. 어머니가 그걸 보고 처음으로 조금 웃었다.\n\n돌아오는 밤 버스에서 다은은 창에 기대 잠들었다. 시골 불빛이 하나둘 멀어졌다.\n\n30억까지 얼마가 남았는지, 그날 밤에는 한 번도 계산하지 않았다.",
+   "en": "{name} emptied his bowl down to the last grain. Seeing that, her mother smiled a little for the first time.\n\nOn the night bus home, Daeun fell asleep against the window. One by one the country lights fell behind.\n\nThat night he didn't once work out how far he was from 3 billion won.",
+   "ja": "{name}は一粒も残さずに茶碗を空けた。母親がそれを見て、初めて少し笑った。\n\n帰りの夜行バスで、ダウンは窓にもたれて眠った。田舎の明かりが一つずつ遠ざかった。\n\n30億ウォンまであといくらなのか、その夜は一度も計算しなかった。",
+   "zh-CN": "{name}一粒米都没剩，把碗吃空了。妈妈看见了，第一次笑了一下。\n\n回程的夜班巴士上，多恩靠着车窗睡着了。乡下的灯光一盏盏远了。\n\n离30亿韩元还差多少，那天晚上他一次也没有算。",
+   "zh-TW": "{name}一粒米都沒剩，把碗吃空了。媽媽看見了，第一次笑了一下。\n\n回程的夜班巴士上，多恩靠著車窗睡著了。鄉下的燈光一盞盞遠了。\n\n離30億韓元還差多少，那天晚上他一次也沒有算。"
+  },
+  "/choices/1/result_text": {
+   "ko": "다은이 젓가락을 멈췄다. 얼굴이 조금 붉어졌다.\n“…엄마 거 따라 한 거예요. 아직 엄마만큼은 안 돼요.”\n어머니가 그 말에 딸을 오래 바라봤다.\n\n돌아오는 밤 버스에서 다은은 창에 기대 잠들었다. 시골 불빛이 하나둘 멀어졌다.\n\n30억까지 얼마가 남았는지, 그날 밤에는 한 번도 계산하지 않았다.",
+   "en": "Daeun's chopsticks stopped. Her face turned a little red.\n\"...I copied my mom's. Mine still aren't as good as hers.\"\nAt that, her mother looked at her daughter for a long time.\n\nOn the night bus home, Daeun fell asleep against the window. One by one the country lights fell behind.\n\nThat night he didn't once work out how far he was from 3 billion won.",
+   "ja": "ダウンの箸が止まった。顔が少し赤くなった。\n「……お母さんのを真似したんです。まだお母さんほどうまくはできません」\n母親はその言葉に、娘を長いこと見つめた。\n\n帰りの夜行バスで、ダウンは窓にもたれて眠った。田舎の明かりが一つずつ遠ざかった。\n\n30億ウォンまであといくらなのか、その夜は一度も計算しなかった。",
+   "zh-CN": "多恩停下了筷子，脸有点红。\n“……我是照着妈妈做的。还没有妈妈做得好。”\n妈妈听了，望了女儿很久。\n\n回程的夜班巴士上，多恩靠着车窗睡着了。乡下的灯光一盏盏远了。\n\n离30亿韩元还差多少，那天晚上他一次也没有算。",
+   "zh-TW": "多恩停下了筷子，臉有點紅。\n「……我是照著媽媽做的。還沒有媽媽做得好。」\n媽媽聽了，望了女兒很久。\n\n回程的夜班巴士上，多恩靠著車窗睡著了。鄉下的燈光一盞盞遠了。\n\n離30億韓元還差多少，那天晚上他一次也沒有算。"
+  }
+ },
+ "arc_daeun_hometown_table_daughter": {
+  "/description": {
+   "ko": "어머니가 계란말이의 비뚤어진 끝을 자기 접시에 가져가며 말했다.\n\n\"얘가 서울 올라갈 때도 이거 하나 싸줬어요. 해줄 게 없어서.\"\n\n\"엄마.\" 다은이 난처한 듯 웃었다. \"처음엔 다 풀렸잖아. 역에서 열어보니까 반은 스크램블이었어.\"\n\"그래도 다 먹었으면서.\"\n\n두 사람이 웃는 동안 {name}은 낡은 반찬통을 보았다. 어머니가 다은에게 싸 주고, 다은이 {name}에게 싸 오던 그 통이었다.",
+   "en": "Her mother took the crooked end of the rolled omelet for herself.\n\n\"I packed this when she first left for Seoul. There wasn't much else I could give her.\"\n\n\"Mom.\" Daeun laughed, embarrassed. \"The first one fell apart. I opened it at the station and half of it was scrambled eggs.\"\n\"You still ate all of it.\"\n\nWhile the two of them laughed, {name} looked at the old food container. It was the one her mother used to pack for Daeun, and Daeun used to bring to {name}.",
+   "ja": "母が卵焼きの曲がった端を自分の皿に取りながら言った。\n\n「この子がソウルへ行く時も、これを一つ包んでやったの。ほかにしてやれることがなくて」\n\n「お母さん」ダウンが困ったように笑った。「最初は全部崩れたじゃない。駅で開けたら、半分スクランブルエッグだったよ」\n「それでも全部食べたくせに」\n\n二人が笑っているあいだ、{name}は古いおかず入れを見ていた。母親がダウンに持たせ、ダウンが{name}に持ってきてくれた、あの入れ物だった。",
+   "zh-CN": "母亲把鸡蛋卷歪斜的边角夹到自己碟子里，说。\n\n“这孩子去首尔的时候，我也就给她包了这么一个。没别的能为她做。”\n\n“妈。”多恩有些难为情地笑了。“刚开始不都散了吗。在车站打开一看，一半都成炒蛋了。”\n“还不是全吃光了。”\n\n两人笑着的时候，{name}看着那个旧饭盒。妈妈用它给多恩装菜，多恩又用它给{name}带菜，就是那一个。",
+   "zh-TW": "母親把煎蛋捲歪斜的尾端夾到自己盤裡，說道。\n\n「這孩子去首爾的時候，我也給她包了一條。沒別的能為她做的。」\n\n「媽。」多恩有些難為情地笑了。「一開始不都散開了嗎？到車站打開一看，有一半都是炒蛋了。」\n「還不是全吃光了。」\n\n兩人笑著的時候，{name}看著那個舊飯盒。媽媽用它給多恩裝菜，多恩又用它給{name}帶菜，就是那一個。"
+  },
+  "/choices/0/result_text": {
+   "ko": "다은이 그 한 점을 보다가 {name}을 봤다. 웃지는 않았지만, 눈가가 먼저 풀렸다.\n\n어머니는 못 본 척 국그릇만 정리했다.",
+   "en": "Daeun looked at the slice, then at {name}. She did not smile, but the tension left her eyes first.\n\nHer mother pretended not to see and went on tidying the soup bowls.",
+   "ja": "ダウンがその一切れを見てから、{name}を見た。笑いはしなかったが、目元が先に緩んだ。\n\n母親は見ないふりをして、汁椀だけを片づけた。",
+   "zh-CN": "多恩看了那一块，又看{name}。没有笑，眼角却先松开了。\n\n妈妈装作没看见，只顾收拾汤碗。",
+   "zh-TW": "多恩看著那一塊，又看向{name}。沒有笑，眼角卻先柔和下來。\n\n媽媽裝作沒看見，只顧收拾湯碗。"
+  }
+ },
+ "arc_y2_open_door_cost_explanation": {
+  "/description": {
+   "ko": "밤 9시 18분, 고속버스터미널 대합실. 지난달 만났던 현장 담당자는 마주 앉아서도 새 자료를 꺼내지 않았다. 종이컵의 커피는 식어 있었다. {name}은 약속보다 38분 늦게 왔다.\n\n“제시간에 못 올 거였으면, 누구 이름으로 잡은 자리였는지는 알고 있었습니까?”\n\n휴대폰을 보여 주면 왜 늦었는지는 설명할 수 있었다. 상철이 보낸 주소도, 다른 일을 끝낸 시각도 거기 있었다. 대신 상철의 이름까지 꺼내야 했다.",
+   "en": "9:18 p.m., the waiting hall of the express bus terminal. Even sitting across from him, the site coordinator he had met last month didn't take out the new materials. The coffee in the paper cup was cold. {name} had come 38 minutes late.\n\n\"If you weren't going to make it on time, did you at least know whose name this meeting was booked under?\"\n\nIf he showed his phone, he could explain why he was late. The address Sangchul had sent was there, and the time he had finished his other work. But then he would have to bring up Sangchul's name.",
+   "ja": "夜9時18分、高速バスターミナルの待合室。先月会った現場の担当者は、向かい合って座っても新しい資料を出さなかった。紙コップのコーヒーは冷めていた。{name}は約束より38分遅れて来た。\n\n「時間どおりに来られないなら、誰の名前で取った席だったのかは分かっていましたか」\n\n携帯を見せれば、なぜ遅れたのかは説明できた。サンチョルが送ってきた住所も、別の用事を終えた時刻もそこにあった。その代わり、サンチョルの名前まで出さなければならなかった。",
+   "zh-CN": "晚上9点18分，长途汽车站候车室。上个月见过的现场负责人坐在对面，却没有拿出新资料。纸杯里的咖啡已经凉了。{name}比约好的时间晚到了38分钟。\n\n“要是没法准时来，那你知不知道这是用谁的名义约的？”\n\n把手机给他看，就能说明为什么迟到。相哲发来的地址、办完别的事的时间，都在里面。可那样一来，就得把相哲的名字也说出来。",
+   "zh-TW": "晚上9點18分，長途汽車站候車室。上個月見過的現場負責人坐在對面，卻沒有拿出新資料。紙杯裡的咖啡已經涼了。{name}比約好的時間晚到了38分鐘。\n\n「要是沒法準時來，那你知不知道這是用誰的名義約的？」\n\n把手機給他看，就能說明為什麼遲到。相哲發來的地址、辦完別的事的時間，都在裡面。可那樣一來，就得把相哲的名字也說出來。"
+  },
+  "/choices/0/text": {
+   "ko": "상철이 보낸 주소와 시각을 보여 주고 처음부터 설명한다",
+   "en": "Show him the address and times from Sangchul and explain from the beginning",
+   "ja": "サンチョルが送ってきた住所と時刻を見せて、最初から説明する",
+   "zh-CN": "给他看相哲发来的地址和时间，从头解释",
+   "zh-TW": "給他看相哲發來的地址和時間，從頭解釋"
+  },
+  "/choices/1/text": {
+   "ko": "다른 사람 이름은 빼고, 내가 다른 일을 먼저 했다고만 말한다",
+   "en": "Leave out anyone else's name and say only that he did something else first",
+   "ja": "ほかの人の名前は出さず、自分が別の用事を先にしたとだけ言う",
+   "zh-CN": "不提别人的名字，只说自己先去办了别的事",
+   "zh-TW": "不提別人的名字，只說自己先去辦了別的事"
+  },
+  "/choices/2/text": {
+   "ko": "사과만 하고, 다시 만나 달라는 말은 하지 않는다",
+   "en": "Just apologize, and don't ask to meet again",
+   "ja": "謝るだけにして、また会ってほしいとは言わない",
+   "zh-CN": "只道歉，不请对方再见一次",
+   "zh-TW": "只道歉，不請對方再見一次"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 화면을 보여 주며 주소를 언제 받았고 왜 늦었는지 차례로 설명했다. 담당자는 상철의 이름에서 잠깐 멈췄다.\n\n“이제 이유는 알겠습니다. 다음 약속은 제가 정해서 연락하죠.” 언제인지는 말하지 않았다.",
+   "en": "{name} showed him the screen and explained, step by step, when he had gotten the address and why he was late. The coordinator paused for a moment at Sangchul's name.\n\n\"Now I know the reason. I'll decide on the next meeting and contact you.\" He didn't say when.",
+   "ja": "{name}は画面を見せながら、住所をいつ受け取り、なぜ遅れたのかを順に説明した。担当者はサンチョルの名前のところで、少し手を止めた。\n\n「理由は分かりました。次の約束は、こちらで決めて連絡します」。いつなのかは言わなかった。",
+   "zh-CN": "{name}给他看手机屏幕，按顺序说明了什么时候收到地址、为什么迟到。负责人看到相哲的名字，停了一下。\n\n“原因我明白了。下次见面我来定，再联系你。”什么时候，他没有说。",
+   "zh-TW": "{name}給他看手機螢幕，按順序說明了什麼時候收到地址、為什麼遲到。負責人看到相哲的名字，停了一下。\n\n「原因我明白了。下次見面我來定，再聯絡你。」什麼時候，他沒有說。"
+  },
+  "/choices/1/result_text": {
+   "ko": "“제가 다른 일을 먼저 끝냈고, 늦는다는 연락도 제때 하지 않았습니다.” {name}은 상철의 이름은 꺼내지 않았다.\n\n담당자는 더 묻지 않고 약속표에 ‘38분 지각’이라고 썼다. 다음에 언제 볼지는 말해 주지 않았다.",
+   "en": "\"I finished something else first, and I didn't tell you in time that I'd be late.\" {name} didn't bring up Sangchul's name.\n\nThe coordinator asked nothing more and wrote \"38 minutes late\" on his schedule. He didn't say when they would meet next.",
+   "ja": "「私が別の用事を先に済ませて、遅れるという連絡もすぐにしませんでした」。{name}はサンチョルの名前は出さなかった。\n\n担当者はそれ以上聞かず、予定表に「38分遅刻」と書いた。次にいつ会うのかは教えてくれなかった。",
+   "zh-CN": "“是我先去办完了别的事，要迟到也没有及时告诉您。”{name}没有提相哲的名字。\n\n负责人没有再问，在日程表上写下“迟到38分钟”。下次什么时候见，他没有说。",
+   "zh-TW": "「是我先去辦完了別的事，要遲到也沒有及時告訴您。」{name}沒有提相哲的名字。\n\n負責人沒有再問，在日程表上寫下「遲到38分鐘」。下次什麼時候見，他沒有說。"
+  },
+  "/choices/2/result_text": {
+   "ko": "{name}은 늦은 것과 기다리게 한 것을 변명 없이 사과했다. “다시 볼지는 담당자님이 정해 주세요.”\n\n담당자는 종이컵을 버리고 일어났다. 대답은 없었다. {name}은 대합실에 한동안 더 앉아 있었다.",
+   "en": "{name} apologized, without excuses, for being late and for making him wait. \"Whether we meet again is up to you.\"\n\nThe coordinator threw away his paper cup and stood up. He gave no answer. {name} sat in the waiting hall a while longer.",
+   "ja": "{name}は、遅れたことと待たせたことを、言い訳せずに謝った。「また会うかどうかは、そちらで決めてください」\n\n担当者は紙コップを捨てて立ち上がった。返事はなかった。{name}は待合室にもうしばらく座っていた。",
+   "zh-CN": "{name}没有找借口，为迟到、为让对方久等道了歉。“要不要再见，由您决定。”\n\n负责人扔掉纸杯，站了起来。没有回答。{name}在候车室又坐了一会儿。",
+   "zh-TW": "{name}沒有找藉口，為遲到、為讓對方久等道了歉。「要不要再見，由您決定。」\n\n負責人扔掉紙杯，站了起來。沒有回答。{name}在候車室又坐了一會兒。"
+  }
+ },
+ "callback_cafe_awkward_echo": {
+  "/description": {
+   "ko": "얼마 전 {name}은 민망해서 자리를 먼저 뜬 적이 있었다.\n\n할 말이 없어서 그랬는데, 가끔 그날 일이 생각났다.\n\n오늘도 비슷한 자리였다. 할 말이 떨어지자 다들 컵만 만지고 있었다.",
+   "en": "Not long ago, {name} had gotten embarrassed and left a gathering early.\n\nHe'd had nothing to say, that was all, but now and then he thought of that day.\n\nToday was much the same. Everyone had run out of things to say and was just fiddling with their cups.",
+   "ja": "この前、{name}は気まずくなって先に席を立ったことがあった。\n\n話すことがなかっただけなのに、ときどきあの日のことを思い出した。\n\n今日も似たような席だった。話が尽きると、みんなカップを触っているだけだった。",
+   "zh-CN": "前阵子，{name}因为尴尬，先离开过一次座位。\n\n不过是没话可说，可他时不时会想起那天。\n\n今天也是差不多的场合。话说完了，大家都只是摸着杯子。",
+   "zh-TW": "前陣子，{name}因為尷尬，先離開過一次座位。\n\n不過是沒話可說，可他時不時會想起那天。\n\n今天也是差不多的場合。話說完了，大家都只是摸著杯子。"
+  },
+  "/choices/0/text": {
+   "ko": "이번에는 어색해도 앉아 있는다",
+   "en": "Stay this time, awkward or not",
+   "ja": "今度は気まずくても座っている",
+   "zh-CN": "这次就算尴尬也坐着不走",
+   "zh-TW": "這次就算尷尬也坐著不走"
+  },
+  "/choices/1/text": {
+   "ko": "할 말이 없으니 인사하고 먼저 일어난다",
+   "en": "There's nothing to say, so say goodbye and leave first",
+   "ja": "話すことがないので、挨拶して先に立つ",
+   "zh-CN": "反正没话说，打个招呼先走",
+   "zh-TW": "反正沒話說，打個招呼先走"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 일어나지 않았다. 한참 뒤에 누가 날씨 얘기를 꺼냈고, 다들 그 얘기를 조금 했다.\n\n생각보다 견딜 만했다.",
+   "en": "{name} didn't get up. After a long while someone brought up the weather, and they all talked about that for a bit.\n\nIt was easier to bear than he had expected.",
+   "ja": "{name}は立たなかった。しばらくして誰かが天気の話を持ち出し、みんなでその話を少しした。\n\n思ったより平気だった。",
+   "zh-CN": "{name}没有起身。过了好久，有人提起天气，大家就聊了几句天气。\n\n比想象中要好受。",
+   "zh-TW": "{name}沒有起身。過了好久，有人提起天氣，大家就聊了幾句天氣。\n\n比想像中要好受。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 먼저 가 보겠다고 인사하고 일어났다. 지난번처럼 도망치듯 나오지는 않았다.\n\n밖에 나오니 숨이 좀 트였다.",
+   "en": "{name} said he'd be going first and stood up. This time he didn't rush out as if he were running away.\n\nOnce he was outside, he could breathe a little easier.",
+   "ja": "{name}はお先に失礼しますと挨拶して立ち上がった。この前のように逃げるように出てはこなかった。\n\n外に出ると、少し息がつけた。",
+   "zh-CN": "{name}说了声先走一步，站了起来。没有像上次那样逃也似的跑出去。\n\n到了外面，总算能喘口气了。",
+   "zh-TW": "{name}說了聲先走一步，站了起來。沒有像上次那樣逃也似的跑出去。\n\n到了外面，總算能喘口氣了。"
+  }
+ },
+ "callback_jiyeon_together_pressure": {
+  "/description": {
+   "ko": "모르는 번호로 전화가 왔다.\n“저 지연이 엄마예요. 잠깐 얘기할 수 있을까요?”\n지연이 요즘 많이 힘들어한다고 했다. 집에서 반대가 심하다고도 했다.",
+   "en": "A call came from an unknown number.\n\"This is Jiyeon's mother. Do you have a moment to talk?\"\nShe said Jiyeon had been having a hard time lately. She said the family was strongly against it.",
+   "ja": "知らない番号から電話が来た。\n「ジヨンの母です。少しお話しできますか」\nジヨンが最近とてもつらそうだと言った。家族の反対が強いとも言った。",
+   "zh-CN": "一个陌生号码打了进来。\n“我是智妍的妈妈。能聊几句吗？”\n她说智妍最近很难受，还说家里反对得很厉害。",
+   "zh-TW": "一個陌生號碼打了進來。\n「我是智妍的媽媽。能聊幾句嗎？」\n她說智妍最近很難受，還說家裡反對得很厲害。"
+  },
+  "/choices/0/text": {
+   "ko": "만나서 얘기하기로 하고 날짜를 잡는다",
+   "en": "Agree to meet and set a date",
+   "ja": "会って話すことにして、日を決める",
+   "zh-CN": "答应见面谈，定下日子",
+   "zh-TW": "答應見面談，定下日子"
+  },
+  "/choices/1/text": {
+   "ko": "지연이 스스로 정할 일이라고 말한다",
+   "en": "Say it's for Jiyeon to decide",
+   "ja": "ジヨンが自分で決めることだと言う",
+   "zh-CN": "说这是智妍自己该决定的事",
+   "zh-TW": "說這是智妍自己該決定的事"
+  },
+  "/choices/0/result_text": {
+   "ko": "카페에서 한 시간을 만났다.\n어머니는 끝까지 표정을 바꾸지 않았다.\n나오면서 지연에게 전화했다. “어머님 만나 뵙고 왔어요.”\n잠깐 말이 없었다. “…알고 있었어. 고마워.”",
+   "en": "They met at a café for an hour.\nHer mother's expression never changed.\nOn the way out he called Jiyeon. \"I just met your mother.\"\nShe was quiet for a moment. \"...I knew. Thank you.\"",
+   "ja": "カフェで一時間会った。\n母親は最後まで表情を変えなかった。\n出てきてからジヨンに電話した。「お母さまに会ってきました」\n少し黙っていた。「……知ってた。ありがとう」",
+   "zh-CN": "在咖啡馆见了一个小时。\n她妈妈的表情从头到尾没有变过。\n出来以后，他给智妍打了电话。“我刚见过伯母了。”\n她沉默了一会儿。“……我知道。谢谢。”",
+   "zh-TW": "在咖啡廳見了一個小時。\n她媽媽的表情從頭到尾沒有變過。\n出來以後，他給智妍打了電話。「我剛見過伯母了。」\n她沉默了一會兒。「……我知道。謝謝。」"
+  },
+  "/choices/1/result_text": {
+   "ko": "“지연 씨가 결정할 일이에요. 저는 끼어들지 않겠습니다.”\n어머니는 잠깐 말이 없다가 전화를 끊었다.\n{name}은 그 전화를 지연에게 말하지 않았다.",
+   "en": "\"That's for Jiyeon to decide. I won't step in.\"\nHer mother was silent for a moment, then hung up.\n{name} didn't tell Jiyeon about the call.",
+   "ja": "「ジヨンさんが決めることです。私は口を挟みません」\n母親は少し黙ってから、電話を切った。\n{name}はその電話のことをジヨンに言わなかった。",
+   "zh-CN": "“这该由智妍自己决定。我不会插手。”\n她妈妈沉默了一下，挂了电话。\n{name}没有把这通电话告诉智妍。",
+   "zh-TW": "「這該由智妍自己決定。我不會插手。」\n她媽媽沉默了一下，掛了電話。\n{name}沒有把這通電話告訴智妍。"
+  }
+ },
+ "callback_sangchul_personal_echo": {
+  "/choices/0/result_text": {
+   "ko": "뭐가 보이려면 아직 더 버텨야 하는 모양이었다.\n\n아들 전화를 받고 넋이 나가 있던 상철의 얼굴도 떠올랐다. 그 사람도 그렇게 버텨 온 것이었다.\n{name}은 오늘 하루만 더 해 보기로 했다.",
+   "en": "It seemed he had to hold on longer before he would see anything.\n\nHe remembered Sangchul's face too, blank after the call from his son. That was how he had held on as well.\n{name} decided to try for just one more day.",
+   "ja": "何かが見えるまでには、まだ踏ん張らないといけないらしかった。\n\n息子からの電話を受けて呆然としていたサンチョルの顔も浮かんだ。あの人も、そうやって踏ん張ってきたのだった。\n{name}は今日一日だけ、もう少しやってみることにした。",
+   "zh-CN": "看来，要看见点什么，还得再撑下去。\n\n他也想起相哲接了儿子电话后失神的脸。那个人也是这样撑过来的。\n{name}决定，就今天这一天，再试试。",
+   "zh-TW": "看來，要看見點什麼，還得再撐下去。\n\n他也想起相哲接了兒子電話後失神的臉。那個人也是這樣撐過來的。\n{name}決定，就今天這一天，再試試。"
+  },
+  "/choices/1/result_text": {
+   "ko": "30년을 버텨서 상철에게 뭐가 보였는지, {name}은 들은 적이 없었다.\n\n수첩에는 상철의 말을 받아 적은 장이 있었다. {name}은 그 옆에 ‘나는 어떻게 하지?’라고 적었다.",
+   "en": "What Sangchul had seen after holding on for 30 years, {name} had never heard.\n\nThere was a page in his notebook where he had written down Sangchul's words. Beside them {name} wrote, \"What do I do?\"",
+   "ja": "30年踏ん張ってサンチョルに何が見えたのか、{name}は聞いたことがなかった。\n\n手帳には、サンチョルの言葉を書き取ったページがあった。{name}はその横に「俺はどうする？」と書いた。",
+   "zh-CN": "撑了30年，相哲到底看见了什么，{name}从没听他说过。\n\n本子上有一页记着相哲的话。{name}在旁边写下“那我该怎么办？”",
+   "zh-TW": "撐了30年，相哲到底看見了什麼，{name}從沒聽他說過。\n\n本子上有一頁記著相哲的話。{name}在旁邊寫下「那我該怎麼辦？」"
+  }
+ },
+ "arc_y3_cost_after_forgiven": {
+  "/description": {
+   "ko": "용서한 뒤 처음 다시 마주한 상철은 작은 카페 창가에 앉아 있었다. 예전 부동산 근처였다. 커피 두 잔은 이미 식어 있었다. 상철은 설탕 봉지를 밀어 주려다 그만두었다.\n\n“이렇게 앉아 주니, 예전처럼 커피 한 번은 마실 수 있겠네.”\n\n{name}은 잔을 들지 않았다. “사과를 받은 건 맞습니다. 예전처럼 지내자는 건 아닙니다.”\n\n상철은 웃지 않고 자기 잔을 천천히 돌렸다. 용서한다고 하고 나면 편해질 줄 알았는데, 마주 앉는 건 아직 불편했다.",
+   "en": "It was the first time {name} had faced Sangchul since forgiving him. Sangchul sat by the window of a small café near the old real-estate office. The two cups of coffee had already gone cold. He started to push over a packet of sugar, then didn't.\n\n\"Now that you've sat down like this, I suppose we can have a coffee like the old days.\"\n\n{name} didn't pick up his cup. \"I did accept your apology. That doesn't mean we go back to the way things were.\"\n\nSangchul didn't smile. He slowly turned his cup. {name} had thought it would be easier once he said he forgave him, but sitting face to face was still uncomfortable.",
+   "ja": "許してから初めてまた向き合ったサンチョルは、小さなカフェの窓際に座っていた。昔の不動産屋の近くだった。コーヒー二杯はもう冷めていた。サンチョルは砂糖の袋を押してくれようとして、やめた。\n\n「こうして座ってくれたんだから、昔みたいにコーヒーの一杯くらいは飲めそうだな」\n\n{name}はカップを持たなかった。「謝罪は受け入れました。昔のように付き合おうということではありません」\n\nサンチョルは笑わずに、自分のカップをゆっくり回した。許すと言えば楽になると思っていたのに、向かい合って座るのはまだ居心地が悪かった。",
+   "zh-CN": "原谅之后第一次重新面对的相哲，坐在一家小咖啡馆的窗边。就在从前的中介所附近。两杯咖啡已经凉了。相哲想把糖包推过来，又停住了。\n\n“你肯这样坐下来，总算能像从前那样喝一次咖啡了。”\n\n{name}没有端杯子。“我是接受了道歉。但不是说要像从前那样来往。”\n\n相哲没有笑，慢慢转着自己的杯子。他以为说了原谅就会轻松些，可面对面坐着，还是不自在。",
+   "zh-TW": "原諒之後第一次重新面對的相哲，坐在一家小咖啡廳的窗邊。就在從前的房仲所附近。兩杯咖啡已經涼了。相哲想把糖包推過來，又停住了。\n\n「你肯這樣坐下來，總算能像從前那樣喝一次咖啡了。」\n\n{name}沒有端杯子。「我是接受了道歉。但不是說要像從前那樣來往。」\n\n相哲沒有笑，慢慢轉著自己的杯子。他以為說了原諒就會輕鬆些，可面對面坐著，還是不自在。"
+  },
+  "/choices/0/text": {
+   "ko": "식은 커피를 한 모금 마신다",
+   "en": "Take a sip of the cold coffee",
+   "ja": "冷めたコーヒーを一口飲む",
+   "zh-CN": "喝一口凉掉的咖啡",
+   "zh-TW": "喝一口涼掉的咖啡"
+  },
+  "/choices/0/result_text": {
+   "ko": "커피는 식어서 쓴맛만 났다. {name}은 한 모금 마시고 잔을 내려놓았다.\n\n상철은 할 말이 있는 것 같았지만 설탕 봉지 모서리만 접었다. 부동산에서 같이 마시던 믹스커피 얘기는 둘 다 꺼내지 않았다. {name}은 남은 커피를 그대로 두고 의자에 등을 기댔다.",
+   "en": "The coffee was cold and tasted only bitter. {name} took one sip and put the cup down.\n\nSangchul seemed to have something to say, but he only folded the corner of the sugar packet. Neither of them mentioned the instant coffee they used to drink at the office. {name} left the rest of the coffee and leaned back in his chair.",
+   "ja": "コーヒーは冷めて、苦みしかなかった。{name}は一口飲んで、カップを置いた。\n\nサンチョルは何か言いたそうだったが、砂糖の袋の角を折っているだけだった。不動産屋で一緒に飲んでいたインスタントコーヒーの話は、どちらも出さなかった。{name}は残ったコーヒーをそのままにして、椅子にもたれた。",
+   "zh-CN": "咖啡凉了，只剩苦味。{name}喝了一口，放下杯子。\n\n相哲像是有话要说，却只是折着糖包的角。从前在中介所一起喝速溶咖啡的事，两个人都没有提。{name}把剩下的咖啡放在那里，靠在了椅背上。",
+   "zh-TW": "咖啡涼了，只剩苦味。{name}喝了一口，放下杯子。\n\n相哲像是有話要說，卻只是折著糖包的角。從前在房仲所一起喝速溶咖啡的事，兩個人都沒有提。{name}把剩下的咖啡放在那裡，靠在了椅背上。"
+  }
+ },
+ "arc_daeun_proposal": {
+  "/description": {
+   "ko": "서른셋에 5년을 계획했는데, 벌써 반이 넘게 지나 있었다.\n\n저녁의 카페. 다은은 맞은편에 앉아 식은 커피의 종이 띠를 만지작거렸다. {name}의 휴대폰에는 며칠째 같은 숫자들이 떠 있었다. 반지 값, 남은 현금, 강남까지 모자란 돈.\n\n“{name}씨, 오늘 왜 이렇게 조용해요?”\n\n{name}은 대답 대신 주머니에 손을 넣었다가 뺐다. 손끝에 작은 상자의 모서리가 걸렸다. 다은은 아직 아무것도 모르는 얼굴로 기다리고 있었다.",
+   "en": "He had planned on five years when he was thirty-three. More than half of them were already gone.\n\nEvening, a café. Daeun sat across from him, fiddling with the paper sleeve of her cold coffee. The same numbers had been on {name}'s phone for days. The price of the ring, the cash he had left, how much he was short of Gangnam.\n\n\"{name}, why are you so quiet today?\"\n\nInstead of answering, {name} put his hand in his pocket and took it out again. The corner of a small box caught on his fingertips. Daeun waited, still looking as if she knew nothing.",
+   "ja": "三十三歳で5年の計画を立てたのに、もう半分以上が過ぎていた。\n\n夜のカフェ。ダウンは向かいに座り、冷めたコーヒーの紙スリーブをいじっていた。{name}のスマホには、何日も同じ数字が出ていた。指輪の値段、残りの現金、カンナムまで足りない金。\n\n「{name}さん、今日はどうしてそんなに静かなんですか」\n\n{name}は答える代わりに、ポケットに手を入れて、また出した。指先に小さな箱の角が触れた。ダウンはまだ何も知らない顔で待っていた。",
+   "zh-CN": "三十三岁时定下的5年计划，已经过去一大半了。\n\n傍晚的咖啡馆。多恩坐在对面，摆弄着凉咖啡的纸杯套。{name}的手机上，好几天都是同样的数字。戒指的价钱、剩下的现金、离江南还差的钱。\n\n“{name}，今天怎么这么安静？”\n\n{name}没有回答，把手伸进口袋，又抽了出来。指尖碰到了小盒子的角。多恩还什么都不知道的样子，等着他。",
+   "zh-TW": "三十三歲時定下的5年計劃，已經過去一大半了。\n\n傍晚的咖啡廳。多恩坐在對面，擺弄著涼咖啡的紙杯套。{name}的手機上，好幾天都是同樣的數字。戒指的價錢、剩下的現金、離江南還差的錢。\n\n「{name}，今天怎麼這麼安靜？」\n\n{name}沒有回答，把手伸進口袋，又抽了出來。指尖碰到了小盒子的角。多恩還什麼都不知道的樣子，等著他。"
+  },
+  "/choices/0/result_text": {
+   "ko": "\"다은씨는, 내년 이맘때 어디에 있고 싶어요?\"\n\n다은은 잠시 생각하더니 종이 띠에서 손을 뗐다. “어디든요. 문 열었을 때 {name}씨 신발이 있는 데면 돼요.”\n\n농담처럼 말했지만, 웃고 나서도 눈을 피하지 않았다. {name}은 엎어 둔 휴대폰을 다시 뒤집지 않았다.",
+   "en": "\"Daeun, where do you want to be this time next year?\"\n\nDaeun thought for a moment and let go of the paper sleeve. \"Anywhere. Anywhere I open the door and find your shoes there, {name}.\"\n\nShe said it like a joke, but even after she'd laughed, she didn't look away. {name} left his phone face down.",
+   "ja": "「ダウンさんは、来年の今ごろ、どこにいたいですか？」\n\nダウンは少し考えてから、紙スリーブから手を離した。「どこでもいいです。ドアを開けたとき、{name}さんの靴があるところなら」\n\n冗談のように言ったが、笑ったあとも目をそらさなかった。{name}は伏せたスマホを、もう裏返さなかった。",
+   "zh-CN": "“多恩，明年这个时候，你想在哪里？”\n\n多恩想了想，松开了纸杯套。“哪儿都行。只要一开门，能看见{name}你的鞋。”\n\n她说得像开玩笑，可笑完了，也没有移开目光。{name}没有再把扣着的手机翻过来。",
+   "zh-TW": "「多恩，明年這個時候，妳想在哪裡？」\n\n多恩想了想，鬆開了紙杯套。「哪裡都行。只要一開門，能看見{name}你的鞋。」\n\n她說得像開玩笑，可笑完了，也沒有移開目光。{name}沒有再把扣著的手機翻過來。"
+  }
+ },
+ "arc_daeun_proposal_answer": {
+  "/description": {
+   "ko": "다은이 다시 앉았다. 카페 안의 다른 소리는 잘 들리지 않았다.\n\n{name}의 엄지가 주머니 속 상자 모서리를 눌렀다. 며칠을 망설였다. 이 반지 값이면 투자를 더 할 수 있는데. 그런 계산을 하는 자기가 처음으로 부끄러웠다.\n\n맞은편에는 서울에서 여러 해를 같이 버틴 사람이 있었다. {name}이 강남에 갔든 못 갔든, 떠나지 않은 사람이었다.\n\n다은은 재촉하지 않고 {name}을 보면서 기다렸다.\n\n지금이었다.",
+   "en": "Daeun sat back down. He could hardly hear the other sounds in the café.\n\n{name}'s thumb pressed the corner of the box in his pocket. He had hesitated for days. With what this ring cost, he could invest more. For the first time, he was ashamed of himself for doing that math.\n\nAcross from him was someone who had gotten through years in Seoul with him. Whether {name} had made it to Gangnam or not, she hadn't left.\n\nDaeun waited, looking at {name}, without rushing him.\n\nIt was now.",
+   "ja": "ダウンがもう一度座った。カフェのほかの音は、よく聞こえなかった。\n\n{name}の親指がポケットの中の箱の角を押した。何日も迷っていた。この指輪の値段があれば、もっと投資できるのに。そんな計算をしている自分が、初めて恥ずかしくなった。\n\n向かいには、ソウルで何年も一緒に踏ん張ってきた人がいた。{name}がカンナムに行けても行けなくても、離れなかった人だった。\n\nダウンは急かさずに、{name}を見ながら待っていた。\n\n今だった。",
+   "zh-CN": "多恩又坐了下来。咖啡馆里别的声音，他都听不太清了。\n\n{name}的拇指按着口袋里盒子的角。他犹豫了好几天。这枚戒指的钱，可以再多投资一些。会这样算账的自己，第一次让他觉得羞愧。\n\n对面坐着的，是在首尔跟他一起撑过好多年的人。不管{name}去没去成江南，她都没有离开。\n\n多恩没有催他，看着{name}，等着。\n\n就是现在。",
+   "zh-TW": "多恩又坐了下來。咖啡廳裡別的聲音，他都聽不太清了。\n\n{name}的拇指按著口袋裡盒子的角。他猶豫了好幾天。這枚戒指的錢，可以再多投資一些。會這樣算帳的自己，第一次讓他覺得羞愧。\n\n對面坐著的，是在首爾跟他一起撐過好多年的人。不管{name}去沒去成江南，她都沒有離開。\n\n多恩沒有催他，看著{name}，等著。\n\n就是現在。"
+  },
+  "/description_if_known/daeun_first_night": {
+   "ko": "다은이 다시 앉았다. 카페 안의 다른 소리는 잘 들리지 않았다.\n\n{name}의 엄지가 주머니 속 상자 모서리를 눌렀다. 며칠을 망설였다. 이 반지 값이면 투자를 더 할 수 있는데. 그런 계산을 하는 자기가 처음으로 부끄러웠다.\n\n맞은편에는 서울에서 여러 해를 같이 버틴 사람이 있었다. {name}이 강남에 갔든 못 갔든, 떠나지 않은 사람이었다.\n\n비 오던 그 밤이 떠올랐다. 불을 끄기 전에 닿았던 손, 다음 날 아침의 흐린 빛. 이 사람이면 된다고, 그때 이미 생각했던 것 같다.\n\n다은은 재촉하지 않고 {name}을 보면서 기다렸다.\n\n지금이었다.",
+   "en": "Daeun sat back down. He could hardly hear the other sounds in the café.\n\n{name}'s thumb pressed the corner of the box in his pocket. He had hesitated for days. With what this ring cost, he could invest more. For the first time, he was ashamed of himself for doing that math.\n\nAcross from him was someone who had gotten through years in Seoul with him. Whether {name} had made it to Gangnam or not, she hadn't left.\n\nHe thought of that rainy night. The hand that touched his before the light went out, the gray light the next morning. He thought he had known even then that she was the one.\n\nDaeun waited, looking at {name}, without rushing him.\n\nIt was now.",
+   "ja": "ダウンがもう一度座った。カフェのほかの音は、よく聞こえなかった。\n\n{name}の親指がポケットの中の箱の角を押した。何日も迷っていた。この指輪の値段があれば、もっと投資できるのに。そんな計算をしている自分が、初めて恥ずかしくなった。\n\n向かいには、ソウルで何年も一緒に踏ん張ってきた人がいた。{name}がカンナムに行けても行けなくても、離れなかった人だった。\n\n雨の降っていたあの夜を思い出した。明かりを消す前に触れた手、翌朝の曇った光。この人ならいいと、あのときもう思っていた気がする。\n\nダウンは急かさずに、{name}を見ながら待っていた。\n\n今だった。",
+   "zh-CN": "多恩又坐了下来。咖啡馆里别的声音，他都听不太清了。\n\n{name}的拇指按着口袋里盒子的角。他犹豫了好几天。这枚戒指的钱，可以再多投资一些。会这样算账的自己，第一次让他觉得羞愧。\n\n对面坐着的，是在首尔跟他一起撑过好多年的人。不管{name}去没去成江南，她都没有离开。\n\n他想起下雨的那个晚上。关灯之前碰到的那只手，第二天早上灰蒙蒙的光。就是这个人了，好像那时候他就已经这么想了。\n\n多恩没有催他，看着{name}，等着。\n\n就是现在。",
+   "zh-TW": "多恩又坐了下來。咖啡廳裡別的聲音，他都聽不太清了。\n\n{name}的拇指按著口袋裡盒子的角。他猶豫了好幾天。這枚戒指的錢，可以再多投資一些。會這樣算帳的自己，第一次讓他覺得羞愧。\n\n對面坐著的，是在首爾跟他一起撐過好多年的人。不管{name}去沒去成江南，她都沒有離開。\n\n他想起下雨的那個晚上。關燈之前碰到的那隻手，第二天早上灰濛濛的光。就是這個人了，好像那時候他就已經這麼想了。\n\n多恩沒有催他，看著{name}，等著。\n\n就是現在。"
+  },
+  "/description_if_known/daeun_seen_by_gifts": {
+   "ko": "다은이 다시 앉았다. 카페 안의 다른 소리는 잘 들리지 않았다.\n\n{name}의 엄지가 주머니 속 상자 모서리를 눌렀다. 며칠을 망설였다. 이 반지 값이면 투자를 더 할 수 있는데. 그런 계산을 하는 자기가 처음으로 부끄러웠다.\n\n캔커피, 양말, 목도리. 얼마 안 하는 것들이었는데 다은은 받을 때마다 오래 웃었다. 비싼 걸 사 준 적은 없었다. 그래도 다은이 뭘 좋아하는지는 늘 알고 있었다.\n\n다은은 재촉하지 않고 {name}을 보면서 기다렸다.\n\n지금이었다.",
+   "en": "Daeun sat back down. He could hardly hear the other sounds in the café.\n\n{name}'s thumb pressed the corner of the box in his pocket. He had hesitated for days. With what this ring cost, he could invest more. For the first time, he was ashamed of himself for doing that math.\n\nCanned coffee, socks, a scarf. None of it had cost much, but Daeun had smiled for a long time over each one. He had never bought her anything expensive. Still, he had always known what she liked.\n\nDaeun waited, looking at {name}, without rushing him.\n\nIt was now.",
+   "ja": "ダウンがもう一度座った。カフェのほかの音は、よく聞こえなかった。\n\n{name}の親指がポケットの中の箱の角を押した。何日も迷っていた。この指輪の値段があれば、もっと投資できるのに。そんな計算をしている自分が、初めて恥ずかしくなった。\n\n缶コーヒー、靴下、マフラー。大した値段のものではなかったのに、ダウンはもらうたびに長いこと笑っていた。高いものを買ってあげたことはなかった。それでも、ダウンが何を好きなのかは、いつも分かっていた。\n\nダウンは急かさずに、{name}を見ながら待っていた。\n\n今だった。",
+   "zh-CN": "多恩又坐了下来。咖啡馆里别的声音，他都听不太清了。\n\n{name}的拇指按着口袋里盒子的角。他犹豫了好几天。这枚戒指的钱，可以再多投资一些。会这样算账的自己，第一次让他觉得羞愧。\n\n罐装咖啡、袜子、围巾。都不是什么贵东西，可多恩每次收到都要笑好久。他没买过贵的给她。不过多恩喜欢什么，他一直都知道。\n\n多恩没有催他，看着{name}，等着。\n\n就是现在。",
+   "zh-TW": "多恩又坐了下來。咖啡廳裡別的聲音，他都聽不太清了。\n\n{name}的拇指按著口袋裡盒子的角。他猶豫了好幾天。這枚戒指的錢，可以再多投資一些。會這樣算帳的自己，第一次讓他覺得羞愧。\n\n罐裝咖啡、襪子、圍巾。都不是什麼貴東西，可多恩每次收到都要笑好久。他沒買過貴的給她。不過多恩喜歡什麼，他一直都知道。\n\n多恩沒有催他，看著{name}，等著。\n\n就是現在。"
+  },
+  "/choices/0/result_text": {
+   "ko": "상자가 테이블 위에서 열렸다. 다은은 반지를 보고 숨을 들이마신 채 아무 말도 하지 못했다.\n\n다은의 손이 입을 막았다. 눈이 순식간에 붉어졌다.\n\"...바보. 강남 안 가도 된다니까 몇 번을 말해요.\"\n\"그러니까 하는 거예요. 강남 없이도, 다은씨면 됐어요.\"\n\n다은이 고개를 끄덕였다. 여러 번, 세게.\n\n서른셋의 새벽, 편의점에서 삼각김밥을 건네던 사람이었다. {name}은 그 사람의 손가락에 반지를 끼워 주었다.",
+   "en": "The box opened on the table. Daeun saw the ring, drew in her breath, and couldn't say a word.\n\nHer hand flew to her mouth. Her eyes reddened in an instant.\n\"...Idiot. How many times do I have to tell you? Gangnam doesn't matter.\"\n\"That's why I'm asking. Even without Gangnam, you were enough for me.\"\n\nDaeun nodded. Again and again, hard.\n\nShe was the one who had handed him a triangle kimbap at the convenience store before dawn, the year he was thirty-three. {name} put the ring on her finger.",
+   "ja": "テーブルの上で箱が開いた。ダウンは指輪を見て息をのんだまま、何も言えなかった。\n\nダウンの手が口を覆った。目が見る間に赤くなった。\n「……ばか。カンナムに行かなくてもいいって、何度言えばいいんですか」\n「だから、するんです。カンナムがなくても、ダウンさんがいれば十分でした」\n\nダウンはうなずいた。何度も、強く。\n\n三十三歳の明け方、コンビニで三角キンパを渡してくれた人だった。{name}はその人の指に指輪をはめた。",
+   "zh-CN": "盒子在桌上打开了。多恩看着戒指，倒吸了一口气，什么话也说不出来。\n\n多恩用手捂住嘴。眼睛一下红了。\n“……傻瓜。要说多少次，不去江南也没关系。”\n“所以才这么做。没有江南，有多恩就够了。”\n\n多恩点了点头。一次又一次，很用力。\n\n三十三岁那年的凌晨，在便利店递给他三角紫菜包饭的，就是这个人。{name}把戒指戴在了她的手指上。",
+   "zh-TW": "盒子在桌上打開了。多恩看著戒指，倒吸了一口氣，什麼話也說不出來。\n\n多恩用手摀住嘴。眼睛一下子紅了。\n「……笨蛋。要說幾次，不去江南也沒關係啊。」\n「所以才這麼做的。沒有江南，只要是妳，多恩，就夠了。」\n\n多恩點了點頭。一次又一次，很用力。\n\n三十三歲那年的凌晨，在便利商店遞給他三角飯捲的，就是這個人。{name}把戒指戴在了她的手指上。"
+  },
+  "/choices/1/result_text": {
+   "ko": "상자는 그날 밤에도 {name}의 주머니에 있었다.\n\n다은은 눈치챈 것 같기도, 아닌 것 같기도 했다.\n\"무슨 할 말 있었어요?\"\n\"...아니. 밥이나 먹어요.\"\n\n준비되면. 그게 언제인지는 {name}도 몰랐다.\n강남이 먼저인지 다은이 먼저인지, 아직 대답하지 못했다.",
+   "en": "That night the box was still in {name}'s pocket.\n\nDaeun seemed to notice, or maybe not.\n\"Were you going to say something?\"\n\"...No. Let's eat.\"\n\nWhen he was ready. {name} didn't know when that would be.\nWas it Gangnam first, or Daeun first? He still had no answer.",
+   "ja": "その夜も、箱は{name}のポケットにあった。\n\nダウンは気づいたようにも、気づいていないようにも見えた。\n「何か、話したいことがあったんですか？」\n「……いえ。ご飯でも食べましょう」\n\n準備ができたら。それがいつなのか、{name}にも分からなかった。\nカンナムが先なのか、ダウンが先なのか、まだ答えられなかった。",
+   "zh-CN": "那天晚上，盒子还在{name}的口袋里。\n\n多恩像是察觉了，又像没有。\n“刚才有什么话想说吗？”\n“……没有。去吃饭吧。”\n\n等准备好了。那是什么时候，{name}也不知道。\n是江南在先，还是多恩在先，他还是回答不出来。",
+   "zh-TW": "那天晚上，盒子還在{name}的口袋裡。\n\n多恩好像察覺了，又好像沒有。\n「有什麼話想說嗎？」\n「……沒有。吃飯吧。」\n\n等準備好了。那是什麼時候，{name}也不知道。\n是江南在先，還是多恩在先，他還是回答不出來。"
+  }
+ },
+ "arc_daeun_proposal_last_cup": {
+  "/description": {
+   "ko": "잔 속의 얼음이 거의 다 녹았다. 카운터 위 조명 하나가 꺼졌고, 남은 손님들도 하나둘 자리에서 일어났다.\n\n“{name}씨.”\n“네.”\n“내년 이맘때도 이렇게 마주 앉아 있으면 좋겠어요.”\n\n다은은 재촉하지 않았다. {name}이 뭔가 말하려고 하자 고개를 조금 기울였다.\n\n다은이 가방 끈에 손을 얹었다. 이대로 일어서면 오늘도 그냥 지나갈 것 같았다.",
+   "en": "The ice in their cups had nearly melted. One of the lights above the counter went dark, and the remaining customers began to leave.\n\n\"{name}.\"\n\"Yes.\"\n\"I hope we're sitting across from each other like this around this time next year, too.\"\n\nDaeun didn't press him. When {name} seemed about to say something, she tilted her head a little.\n\nDaeun put her hand on the strap of her bag. If they got up now, today would slip by like any other.",
+   "ja": "カップの中の氷が、ほとんど溶けた。カウンターの上の明かりが一つ消え、残っていた客も、一人、また一人と席を立った。\n\n「{name}さん」\n「はい」\n「来年の今ごろも、こうして向かい合って座っていられたらいいですね」\n\nダウンは急かさなかった。{name}が何か言いかけると、少し首をかしげた。\n\nダウンがバッグの紐に手をかけた。このまま立てば、今日もただ過ぎてしまいそうだった。",
+   "zh-CN": "杯里的冰几乎全化了。柜台上方熄了一盏灯，剩下的客人也陆续起身。\n\n“{name}。”\n“嗯。”\n“希望明年这个时候，我们也能这样面对面坐着。”\n\n多恩没有催他。见{name}像是要说什么，她微微歪了歪头。\n\n多恩把手放在了包带上。要是就这样起身，今天也就这么过去了。",
+   "zh-TW": "杯子裡的冰，幾乎全融了。櫃檯上的一盞燈熄掉，剩下的客人也陸續起身。\n\n「{name}。」\n「嗯。」\n「希望明年這個時候，我們也能這樣面對面坐著。」\n\n多恩沒有催他。見{name}像是要說什麼，她微微歪了歪頭。\n\n多恩把手放在了包帶上。要是就這樣起身，今天也就這麼過去了。"
+  },
+  "/choices/0/result_text": {
+   "ko": "다은의 손이 가방 끈 위에서 멈췄다.\n\n“네, {name}씨.”\n\n다은은 다시 앉았다. {name}은 주머니 속의 상자를 이번에는 놓지 않았다.",
+   "en": "Daeun's hand stopped on the strap.\n\n\"Yes, {name}?\"\n\nDaeun sat back down. This time {name} didn't let go of the box in his pocket.",
+   "ja": "ダウンの手が、バッグのストラップの上で止まった。\n\n「はい、{name}さん」\n\nダウンはもう一度座った。{name}はポケットの中の箱を、今度は離さなかった。",
+   "zh-CN": "多恩的手停在包带上。\n\n“怎么了，{name}？”\n\n多恩又坐了下来。这一次，{name}没有松开口袋里的盒子。",
+   "zh-TW": "多恩放在背帶上的手，停了。\n\n「怎麼了，{name}？」\n\n多恩又坐了下來。這一次，{name}沒有鬆開口袋裡的盒子。"
+  }
+ },
+ "arc_y2_open_door_cost_cancel_repeat": {
+  "/description": {
+   "ko": "상철이 보낸 좌석 번호 밑에 한 줄이 더 있었다. ‘지난번 사람들 그대로.’ 저녁 8시 50분이었다. 답장은 9시까지 해야 했다. {name}의 달력에는 다음 모임까지 벌써 들어와 있었다.\n\n이번만 안 간다고 하면 다음에 또 연락이 올 것이다. 명단에서 빼 달라고 하면 이런 자리는 다시 안 올지도 모른다.\n\n{name}은 ‘못 갑니다’라고 쓰고, 그다음에 뭐라고 쓸지 생각했다.",
+   "en": "Under the seat number Sangchul had sent was one more line. \"Same people as last time.\" It was 8:50 p.m. He had to answer by 9. The next gathering was already on {name}'s calendar too.\n\nIf he said he couldn't make it this once, he'd be contacted again next time. If he asked to be taken off the list, there might never be another seat like this.\n\n{name} typed \"I can't come,\" then thought about what to write after it.",
+   "ja": "サンチョルが送ってきた座席番号の下に、もう一行あった。「前回と同じ顔ぶれ」。夜8時50分だった。返事は9時までにしなければならない。{name}のカレンダーには、次の集まりまでもう入っていた。\n\n今回だけ行かないと言えば、次もまた連絡が来るだろう。名簿から外してくれと言えば、こういう席はもう来ないかもしれない。\n\n{name}は「行けません」と書いて、その次に何と書くか考えた。",
+   "zh-CN": "相哲发来的座位号下面，还有一行字。“还是上次那些人。”晚上8点50分。9点前必须回复。{name}的日历里，连下一次聚会都已经排进去了。\n\n说这次不去，下次还会来联系。说把自己从名单上去掉，这样的位子也许就再也不会有了。\n\n{name}写下“我去不了”，想着后面该写什么。",
+   "zh-TW": "相哲發來的座位號下面，還有一行字。「還是上次那些人。」晚上8點50分。9點前必須回覆。{name}的行事曆裡，連下一次聚會都已經排進去了。\n\n說這次不去，下次還會來聯絡。說把自己從名單上去掉，這樣的位子也許就再也不會有了。\n\n{name}寫下「我去不了」，想著後面該寫什麼。"
+  },
+  "/choices/0/text": {
+   "ko": "이번만 못 간다고 하고, 다음 제안은 그때 보겠다고 한다",
+   "en": "Say he can't make it this once and will look at the next offer when it comes",
+   "ja": "今回だけ行けないと言い、次の話はそのとき見ると言う",
+   "zh-CN": "说这次去不了，下次的到时候再看",
+   "zh-TW": "說這次去不了，下次的到時候再看"
+  },
+  "/choices/1/text": {
+   "ko": "앞으로 이 모임 명단에서 이름을 빼 달라고 한다",
+   "en": "Ask to be taken off the list for these gatherings from now on",
+   "ja": "これからは、この集まりの名簿から名前を外してほしいと言う",
+   "zh-CN": "请对方以后把自己从聚会名单上去掉",
+   "zh-TW": "請對方以後把自己從聚會名單上去掉"
+  },
+  "/choices/2/text": {
+   "ko": "조건을 글로 적어 주기 전에는 어떤 자리에도 안 가겠다고 한다",
+   "en": "Say he won't go to anything until the terms are in writing",
+   "ja": "条件を書いてくれるまでは、どの席にも行かないと言う",
+   "zh-CN": "说条件没写下来之前，什么聚会都不去",
+   "zh-TW": "說條件沒寫下來之前，什麼聚會都不去"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 이번 모임에는 못 간다고 보냈다. 상철이 답했다. “알겠네. 다음 건 따로 보지.”\n\n{name}은 달력에서 오늘 일정을 지웠다. 다음 모임은 그대로 남아 있었다.",
+   "en": "{name} wrote that he couldn't come to this one. Sangchul answered, \"Understood. We'll see about the next one.\"\n\n{name} deleted today's entry from his calendar. The next gathering was still there.",
+   "ja": "{name}は今回の集まりには行けないと送った。サンチョルが返事をした。「分かった。次のはまた別に話そう」\n\n{name}はカレンダーから今日の予定を消した。次の集まりは、そのまま残っていた。",
+   "zh-CN": "{name}发消息说这次聚会去不了。相哲回道：“知道了。下次的再说。”\n\n{name}从日历上删掉了今天的安排。下一次聚会还留在那里。",
+   "zh-TW": "{name}發訊息說這次聚會去不了。相哲回道：「知道了。下次的再說。」\n\n{name}從行事曆上刪掉了今天的安排。下一次聚會還留在那裡。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 이번만이 아니라 앞으로도 명단에서 빼 달라고 썼다. 상철은 바로 읽었지만 한참 답이 없었다.\n\n9시가 지나서야 답이 왔다. “그렇게 하지.” 달력에 들어와 있던 다음 모임도 사라졌다.",
+   "en": "{name} asked to be taken off the list, not just this time but from now on. Sangchul read it at once but didn't answer for a long while.\n\nIt was past 9 when the reply came. \"Fine, we'll do that.\" The next gathering disappeared from his calendar too.",
+   "ja": "{name}は、今回だけでなくこれからも名簿から外してほしいと書いた。サンチョルはすぐに読んだが、しばらく返事がなかった。\n\n9時を過ぎてから返事が来た。「そうしよう」。カレンダーに入っていた次の集まりも消えた。",
+   "zh-CN": "{name}写道，不只这次，以后也请把他从名单上去掉。相哲马上就看了，却很久没有回复。\n\n过了9点，回复才来。“那就这样吧。”日历里排好的下一次聚会也不见了。",
+   "zh-TW": "{name}寫道，不只這次，以後也請把他從名單上去掉。相哲馬上就看了，卻很久沒有回覆。\n\n過了9點，回覆才來。「那就這樣吧。」行事曆裡排好的下一次聚會也不見了。"
+  },
+  "/choices/2/result_text": {
+   "ko": "{name}은 누가 소개하는지, 돈이 드는지, 누가 오는지 적어 달라고 했다. 그 전에는 이번 자리에도 안 가겠다고 했다.\n\n상철이 답했다. “자네가 요즘 종이를 좋아하네.” 적어 달라고 한 건 오지 않았다.",
+   "en": "{name} asked for it in writing, who was making the introductions, whether it cost anything, who would be there. Until then, he said, he wouldn't come to this one either.\n\nSangchul answered, \"You've grown fond of paper lately.\" What he had asked for never came.",
+   "ja": "{name}は、誰が紹介するのか、金がかかるのか、誰が来るのかを書いてほしいと言った。それまでは今回の席にも行かないと言った。\n\nサンチョルが返事をした。「君は最近、紙が好きだな」。頼んだものは来なかった。",
+   "zh-CN": "{name}要求写清楚是谁介绍的，要不要花钱，都有谁来。在那之前，这次他也不去。\n\n相哲回道：“你最近还真喜欢白纸黑字。”他要的东西，没有发来。",
+   "zh-TW": "{name}要求寫清楚是誰介紹的，要不要花錢，都有誰來。在那之前，這次他也不去。\n\n相哲回道：「你最近還真喜歡白紙黑字。」他要的東西，沒有發來。"
+  }
+ },
+ "arc_y5_contract_cover_career": {
+  "/description": {
+   "ko": "월요일 오전 8시 37분, 팀장이 신규사업 회의실 앞에서 {name}에게 첫 발령 제안서를 내밀었다. 열두 달 동안 월 45만원을 더 받고, 중간에 나가면 교육비 600만원을 돌려줘야 했다. 그런데 팀장은 제안서보다 회의실의 빈 의자를 먼저 가리켰다.\n\n“서명은 나중에 해도 됩니다. 오늘은 저 자리에 앉아서 팀을 움직여 봐요.” 팀장이 임시 출입증을 건넸다. “회사가 아직 권한을 준 건 아니지만, 사람들은 일단 책임자로 볼 겁니다.”\n\n회의는 아홉 시였다. 안에서는 벌써 세 사람이 기다리고 있었다.",
+   "en": "At 8:37 Monday morning, outside the new-business meeting room, the team lead held out {name}'s first appointment offer. It paid an extra 450,000 won a month for twelve months, and if he left partway he would have to pay back 6 million won in training costs. But before the offer, the team lead pointed to an empty chair in the room.\n\n\"You can sign later. Today, sit in that chair and get the team moving.\" The team lead handed him a temporary pass. \"The company hasn't given you the authority yet, but people will take you for the one in charge.\"\n\nThe meeting was at nine. Three people were already waiting inside.",
+   "ja": "月曜の午前8時37分、チーム長が新規事業の会議室の前で、{name}に最初の発令の提案書を差し出した。十二か月のあいだ月45万ウォンが上乗せされ、途中で辞めれば研修費600万ウォンを返さなければならない。だがチーム長は、提案書より先に会議室の空いた椅子を指した。\n\n「署名は後でいいです。今日はあの席に座って、チームを動かしてみてください」。チーム長が仮の入館証を渡した。「会社がまだ権限を渡したわけではありませんが、みんなはひとまず責任者として見るはずです」\n\n会議は九時だった。中ではもう三人が待っていた。",
+   "zh-CN": "星期一上午8点37分，组长在新业务会议室门口，把第一份任命提案递给{name}。12个月里每月多拿45万韩元，中途离开就要退还600万韩元培训费。不过组长没先说提案，而是先指了指会议室里的空椅子。\n\n“签字可以晚点再说。今天先坐到那个位置上，带着团队动起来。”组长递过来一张临时出入证。“公司还没给你权限，不过大家会先把你当负责人看。”\n\n会议是九点。里面已经有三个人在等了。",
+   "zh-TW": "星期一上午8點37分，組長在新業務會議室門口，把第一份任命提案遞給{name}。12個月裡每月多拿45萬韓元，中途離開就要退還600萬韓元培訓費。不過組長沒先說提案，而是先指了指會議室裡的空椅子。\n\n「簽字可以晚點再說。今天先坐到那個位置上，帶著團隊動起來。」組長遞過來一張臨時出入證。「公司還沒給你權限，不過大家會先把你當負責人看。」\n\n會議是九點。裡面已經有三個人在等了。"
+  },
+  "/choices/0/text": {
+   "ko": "회의에 들어가되, 아직 책임자가 아니라고 팀원들에게 먼저 말한다",
+   "en": "Go into the meeting, but tell the team first that he isn't in charge yet",
+   "ja": "会議に出るが、まだ責任者ではないとチームに先に言う",
+   "zh-CN": "去开会，但先告诉组员自己还不是负责人",
+   "zh-TW": "去開會，但先告訴組員自己還不是負責人"
+  },
+  "/choices/1/text": {
+   "ko": "회의에 들어가기 전에, 왜 나를 골랐는지 팀장에게 묻는다",
+   "en": "Before going in, ask the team lead why he was chosen",
+   "ja": "会議に入る前に、なぜ自分を選んだのかチーム長に聞く",
+   "zh-CN": "进会议室之前，先问组长为什么选自己",
+   "zh-TW": "進會議室之前，先問組長為什麼選自己"
+  },
+  "/choices/2/text": {
+   "ko": "오늘 일은 내가 맡고, 팀원들은 제시간에 퇴근시킨다",
+   "en": "Take on today's work himself and send the team home on time",
+   "ja": "今日の仕事は自分が引き受け、チームは定時に帰す",
+   "zh-CN": "今天的活自己扛，让组员准时下班",
+   "zh-TW": "今天的活自己扛，讓組員準時下班"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 빈 의자에 앉아 말했다. “발령 제안을 받은 건 맞습니다. 하지만 아직 책임자는 아닙니다.” 한 직원이 노트북을 덮으려다가, {name}이 이번 주 일을 묻자 다시 화면을 돌려 보여 주었다.\n\n팀장은 문밖에서 회의를 끝까지 들었다. 그리고 출입증을 도로 가져갔다. “솔직한 건 좋습니다. 다만 회사가 맡기기도 전에 한발 뺀 것도 기억하죠.” 정식 발령은 다음 월요일에 다시 얘기하기로 했다.",
+   "en": "{name} sat down in the empty chair and spoke. \"It's true I've been offered the appointment. But I'm not in charge yet.\" One of the staff had started to close a laptop, but when {name} asked about this week's work, turned the screen back to show him.\n\nThe team lead listened from outside the door until the meeting ended, then took back the pass. \"Being honest is good. But I'll also remember that you took a step back before the company had even handed it to you.\" They would talk about the formal appointment again next Monday.",
+   "ja": "{name}は空いた椅子に座って言った。「発令の提案を受けたのは本当です。でも、まだ責任者ではありません」。一人の社員がノートパソコンを閉じかけたが、{name}が今週の仕事を聞くと、また画面を向けて見せてくれた。\n\nチーム長はドアの外で会議を最後まで聞いていた。そして入館証を引き取った。「正直なのはいいことです。ただ、会社が任せる前に一歩引いたことも覚えておきますよ」。正式な発令は、次の月曜にまた話すことになった。",
+   "zh-CN": "{name}在空椅子上坐下，说：“我是收到了任命提案，但还不是负责人。”一位同事正要合上笔记本电脑，听{name}问起这周的工作，又把屏幕转过来给他看。\n\n组长在门外一直听到会议结束，然后把出入证收了回去。“坦率是好事。不过公司还没交给你，你就先退了一步，这个我也会记着。”正式任命，下周一再谈。",
+   "zh-TW": "{name}在空椅子上坐下，說：「我是收到了任命提案，但還不是負責人。」一位同事正要闔上筆電，聽{name}問起這週的工作，又把螢幕轉過來給他看。\n\n組長在門外一直聽到會議結束，然後把出入證收了回去。「坦率是好事。不過公司還沒交給你，你就先退了一步，這個我也會記著。」正式任命，下週一再談。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}이 물었다. “제가 잘해서입니까, 아니면 지금 책임질 사람이 없어서입니까.” 팀장은 시계를 봤다. 다시 묻자 그제야 의자에 앉았다. 지난 분기에 실패한 일을 맡겨도 도망가지 않을 사람을 골랐다고 했다.\n\n{name}이 회의실에 들어갔을 때는 다른 선임이 방향을 다 정한 뒤였다. {name}은 그 결정을 그대로 두고, 남은 보고와 오후 설명을 맡았다. 왜 자기를 골랐는지는 들었다. 잘 고른 건지는 아직 아무도 몰랐다.",
+   "en": "{name} asked, \"Is it because I'm good at this, or because there's no one else to take the blame right now?\" The team lead looked at the clock, and only sat down when he asked again. They had picked someone who wouldn't run away even if handed the work that failed last quarter.\n\nBy the time {name} went into the room, another senior had already set the direction. {name} left that decision as it was and took on the remaining reports and the afternoon briefing. He had heard why he was chosen. Whether it was a good choice, no one knew yet.",
+   "ja": "{name}は聞いた。「私ができるからですか。それとも、今責任を取る人がいないからですか」。チーム長は時計を見た。もう一度聞くと、ようやく椅子に座った。前の四半期に失敗した仕事を任せても逃げない人を選んだ、と言った。\n\n{name}が会議室に入ったときには、別の先輩が方向を全部決めたあとだった。{name}はその決定をそのままにして、残りの報告と午後の説明を引き受けた。なぜ自分を選んだのかは聞けた。いい選択だったのかは、まだ誰にも分からなかった。",
+   "zh-CN": "{name}问：“是因为我做得好，还是因为现在没人担责任？”组长看了看钟。他又问了一遍，组长才坐下来，说选的是把上个季度搞砸的活交过去也不会逃跑的人。\n\n{name}走进会议室时，另一位前辈已经把方向都定好了。{name}没有动那个决定，接下了剩余的报告和下午的说明。为什么选他，他听到了。选得对不对，现在谁也不知道。",
+   "zh-TW": "{name}問：「是因為我做得好，還是因為現在沒人擔責任？」組長看了看鐘。他又問了一遍，組長才坐下來，說選的是把上個季搞砸的活交過去也不會逃跑的人。\n\n{name}走進會議室時，另一位前輩已經把方向都定好了。{name}沒有動那個決定，接下了剩餘的報告和下午的說明。為什麼選他，他聽到了。選得對不對，現在誰也不知道。"
+  },
+  "/choices/2/result_text": {
+   "ko": "{name}은 임시 출입증을 목에 걸고 빈 의자에 앉았다. 밀린 보고는 자기가 맡고, 세 사람에게는 퇴근 전까지 할 일만 나눠 주었다. “남는 건 제가 하겠습니다.”\n\n밤 열 시가 넘어 사무실에는 {name}만 남았다. 세 사람은 제시간에 퇴근했다. 제안서에는 아직 서명하지 않았다. 팀장에게서 내일까지 답을 달라는 문자가 와 있었다.",
+   "en": "{name} hung the temporary pass around his neck and sat down in the empty chair. He took the overdue reports himself and gave the three of them only what they could finish before the end of the day. \"I'll do whatever's left.\"\n\nAfter ten at night, {name} was the only one in the office. The three had gone home on time. He still hadn't signed the offer. There was a text from the team lead asking for an answer by tomorrow.",
+   "ja": "{name}は仮の入館証を首にかけ、空いた椅子に座った。たまった報告は自分が引き受け、三人には退勤までにできる仕事だけを分けた。「残りは私がやります」\n\n夜十時を過ぎて、オフィスには{name}だけが残った。三人は定時に帰った。提案書にはまだ署名していなかった。チーム長から、明日までに返事がほしいというメッセージが来ていた。",
+   "zh-CN": "{name}把临时出入证挂在脖子上，坐进空椅子。积压的报告他自己扛，只给三个人分了下班前能做完的活。“剩下的我来做。”\n\n晚上过了十点，办公室里只剩{name}一个人。三个人都准时下班了。提案上，他还没有签字。组长发来消息，要他明天之前答复。",
+   "zh-TW": "{name}把臨時出入證掛在脖子上，坐進空椅子。積壓的報告他自己扛，只給三個人分了下班前能做完的活。「剩下的我來做。」\n\n晚上過了十點，辦公室裡只剩{name}一個人。三個人都準時下班了。提案上，他還沒有簽字。組長傳來訊息，要他明天之前答覆。"
+  }
+ },
+ "arc_y5_contract_execution_career": {
+  "/description": {
+   "ko": "인사 창구 너머로 문이 두 개 보였다. 왼쪽은 지금 팀, 오른쪽은 새 전담팀 방이었다. 새 방에는 책임자 의자가 비어 있었고, 월요일 회의에서 만난 직원이 가방을 멘 채 서 있었다. 팀장이 {name}의 낡은 출입카드를 집어 들었다. “서명은 한 장이지만 내일 아침 들어갈 문은 하나야.”\n\n발령을 받으면 월 45만원을 더 받는다. 대신 열두 달을 책임지고, 중간에 나가면 600만원을 돌려줘야 한다.\n\n새 팀 사람이 내일 몇 시에 오면 되느냐고 물었다. 지금 팀에서는 누가 {name}의 서랍 열쇠를 들고 기다리고 있었다.",
+   "en": "Beyond the HR window he could see two doors. On the left was his team now, on the right the room of the new dedicated team. In the new room the chair for the person in charge was empty, and the worker he had met at Monday's meeting stood there with a bag still on. The team lead picked up {name}'s old access card. \"It's one signature, but there's only one door you can walk through tomorrow morning.\"\n\nIf he took the appointment, he would get 450,000 won more a month. In return he'd be responsible for twelve months, and if he left partway he'd have to pay back 6 million won.\n\nSomeone from the new team asked what time to come in tomorrow. On his current team, someone was waiting with the key to {name}'s drawer.",
+   "ja": "人事の窓口の向こうに、ドアが二つ見えた。左は今のチーム、右は新しい専任チームの部屋だった。新しい部屋では責任者の椅子が空いていて、月曜の会議で会った社員がかばんを肩にかけたまま立っていた。チーム長が{name}の古い入館カードを手に取った。「署名は一枚でも、明日の朝入るドアは一つだ」\n\n発令を受ければ、月45万ウォン多くもらえる。その代わり十二か月責任を負い、途中で辞めれば600万ウォンを返さなければならない。\n\n新しいチームの人が、明日は何時に来ればいいかと聞いた。今のチームでは、誰かが{name}の引き出しの鍵を持って待っていた。",
+   "zh-CN": "人事窗口那头，看得见两个门。左边是现在的团队，右边是新专项组的房间。新房间里，负责人的椅子空着，星期一会上见过的那位同事背着包站在那里。组长拿起{name}的旧门禁卡。“签字只有一张，明天早上要进的门也只有一扇。”\n\n接受任命，每月能多拿45万韩元。相应地，要负责12个月，中途离开得退还600万韩元。\n\n新团队里有人问，明天几点来合适。现在的团队里，有人拿着{name}抽屉的钥匙在等。",
+   "zh-TW": "人事櫃檯那頭，看得見兩個門。左邊是現在的團隊，右邊是新專項組的房間。新房間裡，負責人的椅子空著，星期一會上見過的那位同事揹著包站在那裡。組長拿起{name}的舊門禁卡。「簽字只有一張，明天早上要進的門也只有一扇。」\n\n接受任命，每月能多拿45萬韓元。相應地，要負責12個月，中途離開得退還600萬韓元。\n\n新團隊裡有人問，明天幾點來合適。現在的團隊裡，有人拿著{name}抽屜的鑰匙在等。"
+  },
+  "/choices/0/text": {
+   "ko": "발령을 받고, 첫 주 야근은 내가 맡겠다고 새 팀에 약속한다.",
+   "en": "Take the appointment and promise the new team he'll cover the first week's late nights.",
+   "ja": "発令を受け、最初の週の残業は自分が引き受けると新しいチームに約束する。",
+   "zh-CN": "接受任命，向新团队保证第一周的夜班由自己来扛。",
+   "zh-TW": "接受任命，向新團隊保證第一週的夜班由自己來扛。"
+  },
+  "/choices/1/text": {
+   "ko": "발령을 거절하고 지금 팀으로 돌아간다.",
+   "en": "Turn down the appointment and go back to his current team.",
+   "ja": "発令を断り、今のチームに戻る。",
+   "zh-CN": "拒绝任命，回到现在的团队。",
+   "zh-TW": "拒絕任命，回到現在的團隊。"
+  },
+  "/choices/2/text": {
+   "ko": "어느 쪽도 받지 않고 회사를 그만둔다.",
+   "en": "Take neither, and quit the company.",
+   "ja": "どちらも受けずに、会社を辞める。",
+   "zh-CN": "两边都不要，辞职离开公司。",
+   "zh-TW": "兩邊都不要，辭職離開公司。"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 발령서에 서명하고 새 출입카드를 받았다. 오른쪽 방에 들어가 첫 주 야근은 자기가 맡겠다고 했다. 가방을 메고 있던 직원이 그제야 가방을 내려놓았다. 떼어 두었던 이름표도 책상에 다시 세웠다.\n\n팀장이 문밖에서 말했다. “약속은 오늘 쉬워. 한 달 뒤가 네 책임이야.” 지금까지 쓰던 서랍 열쇠는 다른 사람에게 넘어갔다. 새 팀 사람들은 축하한다는 말보다 내일 몇 시에 나오면 되는지를 먼저 물었다.",
+   "en": "{name} signed the appointment and got a new access card. He went into the room on the right and said he would cover the late nights for the first week. Only then did the worker put down the bag, and stand the nameplate back up on the desk.\n\nThe team lead spoke from outside the door. \"Promises are easy today. It's a month from now you'll answer for.\" The key to his old drawer went to someone else. Before they congratulated him, the new team asked what time to come in tomorrow.",
+   "ja": "{name}は発令書に署名し、新しい入館カードを受け取った。右の部屋に入り、最初の週の残業は自分が引き受けると言った。かばんをかけていた社員が、ようやくかばんを下ろした。外してあった名札も、机にまた立てた。\n\nチーム長がドアの外で言った。「約束は今日なら簡単だ。一か月後がお前の責任だぞ」。今まで使っていた引き出しの鍵は、別の人に渡った。新しいチームの人たちは、おめでとうと言うより先に、明日何時に出ればいいのかを聞いた。",
+   "zh-CN": "{name}在任命书上签字，领了新的门禁卡。他走进右边的房间，说第一周的夜班由他来扛。背着包的那位同事这才把包放下，收起来的名牌也重新立在了桌上。\n\n组长在门外说：“今天许诺容易。一个月以后才是你的责任。”一直用的抽屉钥匙，交到了别人手里。新团队的人还没说恭喜，先问明天几点来。",
+   "zh-TW": "{name}在任命書上簽字，領了新的門禁卡。他走進右邊的房間，說第一週的夜班由他來扛。揹著包的那位同事這才把包放下，收起來的名牌也重新立在了桌上。\n\n組長在門外說：「今天許諾容易。一個月以後才是你的責任。」一直用的抽屜鑰匙，交到了別人手裡。新團隊的人還沒說恭喜，先問明天幾點來。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 새 출입카드를 받지 않았다. 팀장은 이번 분기로 추천은 끝이라고 하고 새 전담팀 방의 문을 닫았다. {name}은 왼쪽으로 돌아가 서랍 열쇠를 돌려받았다.\n\n지금 팀 사람들은 별말 없이 인수인계 자료를 접었다. 내일 출근길도 월급도 그대로였다. 팀장이 이름을 걸고 올려 주던 자리만 없어졌다. 퇴근할 때 보니 오른쪽 방에는 아직 불이 켜져 있었다.",
+   "en": "{name} didn't take the new access card. The team lead said the recommendation ended with this quarter and shut the door of the new team's room. {name} went back to the left and got his drawer key back.\n\nHis team folded up the handover papers without saying much. Tomorrow's commute and his pay were the same as before. Only the position the team lead had put his own name behind was gone. When {name} left for the day, the light in the room on the right was still on.",
+   "ja": "{name}は新しい入館カードを受け取らなかった。チーム長は、推薦は今期で終わりだと言って、新しいチームの部屋のドアを閉めた。{name}は左に戻り、引き出しの鍵を返してもらった。\n\n今のチームの人たちは、特に何も言わずに引き継ぎの資料を畳んだ。明日の通勤も月給もそのままだった。チーム長が自分の名前をかけて推してくれた席だけがなくなった。帰るとき見ると、右の部屋にはまだ明かりがついていた。",
+   "zh-CN": "{name}没有接新的门禁卡。组长说推荐到这个季度为止，关上了新专项组的门。{name}回到左边，拿回了抽屉钥匙。\n\n现在的团队没多说什么，把交接资料收了起来。明天上班的路和工资都跟以前一样。只有组长拿自己的名字担保推荐的那个位置没了。下班时一看，右边房间的灯还亮着。",
+   "zh-TW": "{name}沒有接新的門禁卡。組長說推薦到這個季為止，關上了新專項組的門。{name}回到左邊，拿回了抽屜鑰匙。\n\n現在的團隊沒多說什麼，把交接資料收了起來。明天上班的路和薪水都跟以前一樣。只有組長拿自己的名字擔保推薦的那個位置沒了。下班時一看，右邊房間的燈還亮著。"
+  },
+  "/choices/2/result_text": {
+   "ko": "{name}은 그만두겠다고 하고 목에 건 출입카드를 풀었다. 팀장은 붙잡지 않고 남은 휴가와 마지막 월급날을 알려 주었다. “밖이 자유인지는 모르겠다. 다만 여기 문은 오늘 닫힌다.”\n\n{name}은 서랍 열쇠를 넘겨주고 로비로 내려왔다. 회전문을 나와서도 한 번 목을 만져 보았다. 출입카드는 없었다.",
+   "en": "{name} said he was quitting and took the access card from around his neck. The team lead didn't try to stop him, just told him how much leave he had left and when his last pay would come. \"I don't know if it's freedom out there. But this door closes today.\"\n\n{name} handed over the drawer key and went down to the lobby. Even after he was through the revolving door, he touched his neck once. The access card wasn't there.",
+   "ja": "{name}は辞めると言って、首にかけた入館カードを外した。チーム長は引き止めず、残りの休暇と最後の給料日を教えてくれた。「外が自由かどうかは知らん。ただ、ここのドアは今日閉まる」\n\n{name}は引き出しの鍵を渡して、ロビーに下りた。回転ドアを出てからも、一度首に手をやった。入館カードはなかった。",
+   "zh-CN": "{name}说要辞职，摘下了脖子上的门禁卡。组长没有挽留，告诉他还剩多少假、最后一次发工资是哪天。“外面是不是自由，我不知道。不过这里的门，今天就关了。”\n\n{name}交出抽屉钥匙，下楼到了大厅。出了旋转门，他还摸了一下脖子。门禁卡已经不在了。",
+   "zh-TW": "{name}說要辭職，摘下了脖子上的門禁卡。組長沒有挽留，告訴他還剩多少假、最後一次發薪水是哪天。「外面是不是自由，我不知道。不過這裡的門，今天就關了。」\n\n{name}交出抽屜鑰匙，下樓到了大廳。出了旋轉門，他還摸了一下脖子。門禁卡已經不在了。"
+  }
+ },
+ "callback_inv_ipo_hot_tip_win_listing": {
+  "/description": {
+   "ko": "기다리던 상장일이 왔다. 배정받은 주식을 판 돈이 계좌에 들어와 있었다. {name}은 그 숫자를 몇 번이나 다시 보았다.",
+   "en": "The listing day he had been waiting for came. The money from selling the shares he'd been allotted was in his account. {name} looked at the number again and again.",
+   "ja": "待っていた上場日が来た。割り当てられた株を売った金が口座に入っていた。{name}はその数字を何度も見直した。",
+   "zh-CN": "等了好久的上市日到了。卖掉分到的股票，钱已经进了账户。{name}把那个数字看了一遍又一遍。",
+   "zh-TW": "等了好久的上市日到了。賣掉分到的股票，錢已經進了帳戶。{name}把那個數字看了一遍又一遍。"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 얼마를 묶었고 얼마를 벌었는지 적었다. 그 밑에 ‘운이 좋았다’고도 적었다. 다음에도 이럴 거라고 생각하지 않으려고 적은 말이었다.",
+   "en": "{name} wrote down how much he had tied up and how much he had made. Below that he wrote, \"I was lucky.\" He wrote it so he wouldn't expect it to go like this next time.",
+   "ja": "{name}は、いくら入れていくら稼いだのかを書いた。その下に「運がよかった」とも書いた。次もこうなると思わないように書いた言葉だった。",
+   "zh-CN": "{name}写下投进去多少、赚了多少。下面又写了一句“是运气好”。写这句，是为了不去想下次也会这样。",
+   "zh-TW": "{name}寫下投進去多少、賺了多少。下面又寫了一句「是運氣好」。寫這句，是為了不去想下次也會這樣。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 원금을 다른 계좌로 옮겨 두었다. 남은 수익만 보니 아까보다 적어 보였다. 그래도 번 건 번 거였다.",
+   "en": "{name} moved the principal to another account. With only the profit left, it looked smaller than before. Still, a gain was a gain.",
+   "ja": "{name}は元金を別の口座に移しておいた。残った利益だけを見ると、さっきより少なく見えた。それでも、稼いだことに変わりはなかった。",
+   "zh-CN": "{name}把本金转到了别的账户。只看剩下的收益，好像比刚才少了。不过赚了就是赚了。",
+   "zh-TW": "{name}把本金轉到了別的帳戶。只看剩下的收益，好像比剛才少了。不過賺了就是賺了。"
+  }
+ },
+ "arc_jiyeon_wedding_gap_decision": {
+  "/description": {
+   "ko": "장인이 다시 다가왔다. 명단을 못 본 척했지만 이미 다 본 얼굴이었다.\n\n“결혼식은 집안끼리 하는 거야.” 그가 말했다. “사람들이 자네를 볼 거고, 우리 딸 옆에 선 사람을 볼 거야.”\n\n지연은 아버지를 말리려다 말을 삼켰다. 지연도 평생 그런 말을 듣고 자랐다.\n\n{name} 앞에는 몇 줄 적지 못한 하객 명단과 견적서가 놓여 있었다. 빚을 내면 맞출 수는 있었다.",
+   "en": "Her father came over again. He pretended not to have seen the list, but his face said he'd seen all of it.\n\n\"A wedding is between families,\" he said. \"People will look at you. They'll look at the man standing next to my daughter.\"\n\nJiyeon started to stop him, then swallowed the words. She had grown up hearing things like that all her life.\n\nIn front of {name} lay a guest list with only a few lines filled in, and an estimate. If he borrowed, he could match it.",
+   "ja": "義父がまた近づいてきた。名簿を見ていないふりをしていたが、もう全部見た顔だった。\n\n「結婚式は家同士でするものだ」と彼は言った。「人は君を見る。うちの娘の隣に立つ人を見るんだ」\n\nジヨンは父を止めようとして、言葉をのみ込んだ。ジヨンもずっと、そういう言葉を聞いて育った。\n\n{name}の前には、数行しか書けなかった招待客の名簿と見積書が置かれていた。借金をすれば、合わせることはできた。",
+   "zh-CN": "岳父又走了过来。他装作没看见名单，可那张脸分明已经全看过了。\n\n“婚礼是两家人的事。”他说。“大家会看你，会看站在我女儿身边的人。”\n\n智妍想拦住父亲，又把话咽了回去。她也是从小听着这种话长大的。\n\n{name}面前放着只写了几行的宾客名单和报价单。要是借钱，倒是凑得上。",
+   "zh-TW": "岳父又走了過來。他裝作沒看見名單，可那張臉分明已經全看過了。\n\n「婚禮是兩家人的事。」他說。「大家會看你，會看站在我女兒身邊的人。」\n\n智妍想攔住父親，又把話嚥了回去。她也是從小聽著這種話長大的。\n\n{name}面前放著只寫了幾行的賓客名單和報價單。要是借錢，倒是湊得上。"
+  },
+  "/choices/0/result_text": {
+   "ko": "빚을 내서 예단을 맞추고, 비어 있는 신랑 측 자리는 지연 회사 직원들로 채웠다.\n\n누가 봐도 번듯한 결혼식이었다.\n\n식이 끝나고 {name}은 신랑 측 자리를 다시 봤다. 대부분 모르는 얼굴이었다.\n빚은 이제부터 갚아야 했다.",
+   "en": "He borrowed to match the wedding gifts, and the empty seats on the groom's side were filled with people from Jiyeon's company.\n\nAnyone would have called it a proper wedding.\n\nWhen it was over, {name} looked at the groom's side again. Most of the faces were strangers.\nNow he had to start paying the debt back.",
+   "ja": "借金をして結納の品を合わせ、空いている新郎側の席はジヨンの会社の社員で埋めた。\n\n誰が見ても立派な結婚式だった。\n\n式が終わって、{name}は新郎側の席をもう一度見た。ほとんどが知らない顔だった。\n借金は、これから返さなければならなかった。",
+   "zh-CN": "他借钱凑齐了聘礼，新郎这边空着的座位，用智妍公司的员工坐满了。\n\n谁看了都说是场体面的婚礼。\n\n仪式结束后，{name}又看了看新郎这边的座位。大多是不认识的脸。\n欠的钱，从现在起要还了。",
+   "zh-TW": "他借錢湊齊了聘禮，新郎這邊空著的座位，用智妍公司的員工坐滿了。\n\n誰看了都說是場體面的婚禮。\n\n儀式結束後，{name}又看了看新郎這邊的座位。大多是不認識的臉。\n欠的錢，從現在起要還了。"
+  },
+  "/choices/1/result_text": {
+   "ko": "장인의 표정이 굳었다. 지연은 아무 말 없이 {name}을 봤다.\n\n“결혼은 오빠랑 하는 거야.” 지연이 말했다. 잠깐 숨을 고른 뒤 한마디를 더 붙였다. “대신 우리, 여기서 멈추진 말자.”\n\n{name}은 하객 명단을 고치지 않고 그대로 냈다.",
+   "en": "Her father's face hardened. Jiyeon looked at {name} without a word.\n\n\"I'm marrying you, Oppa,\" Jiyeon said. She took a breath and added one more thing. \"But let's not stop here.\"\n\n{name} handed in the guest list as it was, without changing it.",
+   "ja": "義父の表情がこわばった。ジヨンは何も言わずに{name}を見た。\n\n「結婚はオッパとするんだよ」とジヨンが言った。少し息を整えてから、もう一言つけ加えた。「その代わり私たち、ここで止まるのはやめよう」\n\n{name}は招待客の名簿を直さず、そのまま出した。",
+   "zh-CN": "岳父的脸色沉了下来。智妍一言不发地看着{name}。\n\n“我是跟哥结婚。”智妍说。她缓了口气，又补了一句：“不过，咱们别停在这里。”\n\n{name}没有改宾客名单，原样交了上去。",
+   "zh-TW": "岳父的臉色沉了下來。智妍一言不發地看著{name}。\n\n「我是跟哥結婚。」智妍說。她緩了口氣，又補了一句：「不過，咱們別停在這裡。」\n\n{name}沒有改賓客名單，原樣交了上去。"
+  }
+ },
+ "arc_jiyeon_wedding_night_choice": {
+  "/description": {
+   "ko": "창밖은 그대로였다. 지연은 이제 와인잔도 창밖도 보지 않고 {name}을 보고 있었다.\n\n늘 할 말이 준비돼 있던 사람인데 이 밤에는 자꾸 말이 늦었다. 긴장한 티가 다 났다.\n\n“…왜 그렇게 봐.”\n\n도도하게 말하려던 것 같은데 끝이 흐려졌다. {name}은 모른 척할 수도, 웃게 해 줄 수도 있었다.",
+   "en": "Nothing outside had changed. Jiyeon wasn't looking at the wineglass or the window anymore. She was looking at {name}.\n\nShe always had something ready to say, but tonight her words kept coming late. Anyone could see she was nervous.\n\n\"...Why are you looking at me like that?\"\n\nShe seemed to have meant it to sound haughty, but it trailed off. {name} could pretend not to notice, or he could make her laugh.",
+   "ja": "窓の外はそのままだった。ジヨンはもうワイングラスも窓の外も見ずに、{name}を見ていた。\n\nいつも言うことが用意してある人なのに、この夜は何度も言葉が遅れた。緊張しているのが丸わかりだった。\n\n「……なんでそんなに見るの」\n\nつんと言うつもりだったようだが、最後が曖昧になった。{name}は知らないふりをすることも、笑わせることもできた。",
+   "zh-CN": "窗外还是老样子。智妍不再看酒杯，也不看窗外，正看着{name}。\n\n她平时总有现成的话，今晚却老是慢半拍。紧张得一眼就看得出来。\n\n“……干吗那样看我。”\n\n她大概是想说得傲气一点，可尾音弱了下去。{name}可以装作没发现，也可以逗她笑。",
+   "zh-TW": "窗外還是老樣子。智妍不再看酒杯，也不看窗外，正看著{name}。\n\n她平時總有現成的話，今晚卻老是慢半拍。緊張得一眼就看得出來。\n\n「……幹嗎那樣看我。」\n\n她大概是想說得傲氣一點，可尾音弱了下去。{name}可以裝作沒發現，也可以逗她笑。"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 아무것도 더 묻지 않고 손을 내밀었다. 지연이 그 손을 내려다봤다. 평소 같으면 벌써 한마디 쏘아붙였을 텐데, 이 밤엔 말없이 그 손을 잡았다. 손끝이 조금 떨렸다. 와인 때문은 아니었다. {name}이 가볍게 당기자 지연이 다가왔다. 방의 불이 조용히 꺼졌다.\n\n다음 날 아침. 옆에서 눈을 뜬 {name}은 처음 보는 얼굴을 봤다. 화장을 다 지우고 눈이 조금 부은 얼굴이었다. 지연은 시선을 느끼고 이불을 코까지 끌어올렸다.\n\n\"…뭘 봐. 아침엔 원래 이래.\" 목소리는 퉁명스러웠지만 이불 위로 나온 귀 끝이 빨갰다. {name}은 웃지 않으려고 꽤 애를 써야 했다.",
+   "en": "{name} asked nothing more and held out his hand. Jiyeon looked down at it. Normally she would have snapped at him by now, but tonight she took it without a word. Her fingertips trembled a little. It wasn't the wine. {name} pulled lightly and she came closer. The light in the room went quietly out.\n\nThe next morning. Waking beside her, {name} saw a face he had never seen. No makeup, eyes a little puffy. Feeling his gaze, Jiyeon pulled the blanket up to her nose.\n\n\"...What are you looking at? I always look like this in the morning.\" Her voice was curt, but the tips of her ears above the duvet were red. {name} had to work not to smile.",
+   "ja": "{name}はそれ以上何も聞かずに、手を差し出した。ジヨンがその手を見下ろした。いつもならもう一言言い返しているはずなのに、この夜は黙ってその手を取った。指先が少し震えていた。ワインのせいではなかった。{name}が軽く引くと、ジヨンが近づいてきた。部屋の明かりが静かに消えた。\n\n翌朝。隣で目を覚ました{name}は、初めて見る顔を見た。化粧をすっかり落とし、目が少し腫れた顔だった。ジヨンは視線に気づいて、布団を鼻まで引き上げた。\n\n「……何見てるの。朝はもともとこうなの」声はぶっきらぼうだったが、布団から出た耳の先は赤かった。{name}は笑わないよう、ずいぶん苦労した。",
+   "zh-CN": "{name}没有再问什么，伸出了手。智妍低头看着那只手。换作平时，她早就顶回来一句了，今晚却一声不响地握住了它。指尖微微发抖。不是因为酒。{name}轻轻一拉，智妍就靠了过来。房间的灯静静地灭了。\n\n第二天早上。在她身边醒来的{name}，看见了一张没见过的脸。妆全卸了，眼睛有点肿。智妍察觉到他的目光，把被子拉到了鼻子上。\n\n“……看什么。早上本来就这样。”声音生硬，露在被子外的耳尖却红了。{name}费了好大劲，才忍住没笑。",
+   "zh-TW": "{name}沒有再問什麼，伸出了手。智妍低頭看著那隻手。換作平時，她早就頂回來一句了，今晚卻一聲不響地握住了它。指尖微微發抖。不是因為酒。{name}輕輕一拉，智妍就靠了過來。房間的燈靜靜地滅了。\n\n第二天早上。在她身邊醒來的{name}，看見了一張沒見過的臉。妝全卸了，眼睛有點腫。智妍察覺到他的目光，把被子拉到了鼻子上。\n\n「……看什麼。早上本來就這樣。」語氣很生硬，露在被子外的耳尖卻紅了。{name}費了好大力氣，才忍住沒笑。"
+  },
+  "/choices/1/result_text": {
+   "ko": "\"천하의 한지연이 말이 없네요.\" {name}이 그러자 지연이 홱 돌아봤다. \"…시끄러워.\" 쏘아붙였지만 굳어 있던 얼굴이 조금 풀렸다. 긴장을 들킨 게 차라리 다행이라는 듯이. 지연이 한 걸음 다가왔다. \"…웃으면 진짜 죽어.\" 말과 달리 목소리는 아주 조금 떨렸다. 방의 불이 조용히 꺼졌다.\n\n다음 날 아침. 옆에서 눈을 뜬 {name}은 처음 보는 얼굴을 봤다. 화장을 다 지우고 눈이 조금 부은 얼굴이었다. 지연은 시선을 느끼고 이불을 코까지 끌어올렸다.\n\n\"…뭘 봐. 아침엔 원래 이래.\" 목소리는 퉁명스러웠지만 이불 위로 나온 귀 끝이 빨갰다. 잠깐 뒤, 이불 속에서 낮은 목소리가 덧붙었다. \"커피는 오빠가 내려.\"",
+   "en": "\"Han Jiyeon, lost for words. That's a first.\" Jiyeon spun around. \"...Shut up.\" The words came sharp, but the tension in her face eased. Maybe being caught nervous was a relief. She stepped closer. \"...Laugh and you're dead.\" The words were steady; her voice was not. The room went quietly dark.\n\nThe next morning. Waking beside her, {name} saw a face he had never seen. No makeup, eyes a little puffy. Feeling his gaze, Jiyeon pulled the blanket up to her nose.\n\n\"...What are you looking at? I always look like this in the morning.\" Her voice was curt, but the tips of her ears above the duvet were red. A moment later, a low voice came from under the covers. \"You're making the coffee, oppa.\"",
+   "ja": "「あのハン・ジヨンが無口ですね」{name}がそう言うと、ジヨンが勢いよく振り向いた。「……うるさい」言い返したが、こわばっていた顔が少し緩んだ。緊張がばれた方が、むしろよかったように。ジヨンが一歩近づいた。「……笑ったら本当にただじゃおかないから」言葉とは違い、声はほんの少し震えた。部屋の明かりが静かに消えた。\n\n翌朝。隣で目を覚ました{name}は、初めて見る顔を見た。化粧をすっかり落とし、目が少し腫れた顔だった。ジヨンは視線に気づいて、布団を鼻まで引き上げた。\n\n「……何見てるの。朝はもともとこうなの」声はぶっきらぼうだったが、布団から出た耳の先は赤かった。少しして、布団の中から低い声が付け足した。「コーヒーはオッパが淹れて」",
+   "zh-CN": "“大名鼎鼎的韩智妍，居然没话了。”{name}这么一说，智妍猛地转过头。“……闭嘴。”顶了回来，僵着的脸却稍稍松开。仿佛紧张被看穿，反倒是一件幸事。智妍走近一步。“……敢笑，你就死定了。”与话里的气势不同，声音微微颤着。房间的灯静静熄灭了。\n\n第二天早上。在她身边醒来的{name}，看见了一张没见过的脸。妆全卸了，眼睛有点肿。智妍察觉到他的目光，把被子拉到了鼻子上。\n\n“……看什么。早上本来就这样。”声音生硬，露在被子外的耳尖却红了。过了一会儿，被子里又添了句低低的话。“咖啡归敏俊哥来冲。”",
+   "zh-TW": "「連堂堂韓智妍，都沒話說了呢。」{name}一說，智妍猛地回頭。「……吵死了。」雖然回了嘴，繃緊的臉卻稍稍鬆開。彷彿被看穿緊張，反而是件好事。智妍走近一步。「……敢笑你就死定了。」嘴上這樣說，聲音卻有一點點發抖。房裡的燈靜靜熄滅。\n\n第二天早上。在她身邊醒來的{name}，看見了一張沒見過的臉。妝全卸了，眼睛有點腫。智妍察覺到他的目光，把被子拉到了鼻子上。\n\n「……看什麼。早上本來就這樣。」語氣很生硬，露在被子外的耳尖卻紅了。過了一下，被子裡又低低補上一句。「咖啡，哥去沖。」"
+  }
+ },
+ "arc_y4_borrowed_name": {
+  "/description": {
+   "ko": "검토실 탁자에 공동 채무자 제안서가 펼쳐졌다. 대주는 한강제일금융, 원금은 1억 8천만원, 만기는 2030년 11월 30일이었다. 담보로는 이번에 계약할 지분을 잡고, {name}이 돌려받을 보증금이 있으면 그것도 잡는다고 했다. 다은의 이름이 들어갈 칸은 아직 비어 있었다.\n\n다은은 어디까지 같이 책임지는지 읽고 나서 말했다. “같이 보낸 시간이 있다고 제 이름을 빌려 써도 되는 건 아니에요. 저한테 읽어 봐 달라는 건지, 책임져 달라는 건지부터 정하세요.”",
+   "en": "The co-debtor offer lay open on the table in the review room. The lender was Hangang First Finance, the principal 180 million won, the maturity date November 30, 2030. The share he was buying would be the collateral, and so would any deposit due back to {name}. The field for Daeun's name was still empty.\n\nDaeun read how much she would be sharing the liability for, then spoke. \"The time we've spent together doesn't mean you can borrow my name. First decide whether you're asking me to read this or to answer for it.\"",
+   "ja": "検討室のテーブルに共同債務者の提案書が広げられた。貸し手はハンガン第一金融、元金は1億8千万ウォン、満期は2030年11月30日だった。担保には今回契約する持分を取り、{name}に戻ってくる保証金があればそれも取るという。ダウンの名前が入る欄は、まだ空いていた。\n\nダウンは、どこまで一緒に責任を負うのかを読んでから言った。「一緒に過ごした時間があるからって、私の名前を借りていいわけじゃありません。私に読んでほしいのか、責任を負ってほしいのか、先に決めてください」",
+   "zh-CN": "审阅室的桌上摊开了共同债务人提案。贷款方是汉江第一金融，本金1亿8千万韩元，到期日2030年11月30日。这次要签的份额拿来抵押，{name}要是有能退回的押金，也一并抵押。要填多恩名字的那一格还空着。\n\n多恩看完自己要一起负责到哪一步，说：“我们一起过了这么久，不等于你就能借用我的名字。你是想让我帮你看看，还是想让我负责，先想清楚。”",
+   "zh-TW": "審閱室的桌上攤開了共同債務人提案。貸款方是漢江第一金融，本金1億8千萬韓元，到期日2030年11月30日。這次要簽的份額拿來抵押，{name}要是有能退回的押金，也一併抵押。要填多恩名字的那一格還空著。\n\n多恩看完自己要一起負責到哪一步，說：「我們一起過了這麼久，不等於你就能借用我的名字。你是想讓我幫你看看，還是想讓我負責，先想清楚。」"
+  },
+  "/choices/0/text": {
+   "ko": "다은의 이름 칸을 지우고, 내 이름으로만 다시 신청한다",
+   "en": "Remove the field for Daeun's name and apply again in his own name only",
+   "ja": "ダウンの名前の欄を消し、自分の名前だけで申し込み直す",
+   "zh-CN": "去掉多恩的姓名栏，只用自己的名字重新申请",
+   "zh-TW": "去掉多恩的姓名欄，只用自己的名字重新申請"
+  },
+  "/choices/1/text": {
+   "ko": "계약서 사본을 다은에게 주고, 사흘 뒤에 더 읽어 볼지만 묻겠다고 한다",
+   "en": "Give Daeun a copy and say he'll only ask in three days whether she wants to keep reading",
+   "ja": "契約書の写しをダウンに渡し、三日後にもっと読んでみるかどうかだけ聞くと言う",
+   "zh-CN": "把合同副本给多恩，说三天后只问她愿不愿意继续看",
+   "zh-TW": "把合約副本給多恩，說三天後只問她願不願意繼續看"
+  },
+  "/choices/2/text": {
+   "ko": "다은에게 한 부탁을 거두고, 이 계약도 하지 않는다",
+   "en": "Take back what he asked of Daeun, and don't make this contract either",
+   "ja": "ダウンへの頼みを取り下げ、この契約もしない",
+   "zh-CN": "收回对多恩的请求，这份合同也不签了",
+   "zh-TW": "收回對多恩的請求，這份合約也不簽了"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 공동 채무자 칸에 줄을 긋고, 자기 이름만 넣어 다시 뽑아 달라고 했다. 빌릴 수 있는 돈은 1억 1천만원으로 줄었고, 자기 돈을 더 넣어야 했다.\n\n다은은 지워진 칸을 확인하고 펜을 내려놓았다. “고마워요. {name}씨 일이니까 {name}씨 이름으로 하는 게 맞아요.”",
+   "en": "{name} drew a line through the co-debtor field and asked for it to be printed again with only his name. The amount he could borrow fell to 110 million won, and he had to put in more of his own.\n\nDaeun checked the crossed-out field and put down her pen. \"Thank you. It's your business, {name}, so it should be in {name}'s name.\"",
+   "ja": "{name}は共同債務者の欄に線を引き、自分の名前だけを入れて印刷し直してほしいと言った。借りられる金は1億1千万ウォンに減り、自分の金をもっと入れなければならなかった。\n\nダウンは消された欄を確かめて、ペンを置いた。「ありがとうございます。{name}さんのことだから、{name}さんの名前でするのが筋ですよ」",
+   "zh-CN": "{name}在共同债务人一栏画了线，要求只写自己的名字重新打印。能借的钱减到1亿1千万韩元，自己还得多出钱。\n\n多恩确认那一栏已经划掉，放下了笔。“谢谢。这是{name}你的事，用{name}你的名字才对。”",
+   "zh-TW": "{name}在共同債務人一欄畫了線，要求只寫自己的名字重新列印。能借的錢減到1億1千萬韓元，自己還得多出錢。\n\n多恩確認那一欄已經畫掉，放下了筆。「謝謝。這是{name}你的事，用{name}你的名字才對。」"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 계약서 전체 사본을 다은에게 건넸다. “사흘 뒤에 더 읽어 볼 건지만 물을게요. 이름을 써 달라거나 서명해 달라고는 안 할게요.”\n\n다은은 받은 시각만 적고 펜을 돌려주었다. 그 사흘 동안 계약은 줄어든 조건으로 미뤄 두었다. 둘은 만나지 않고 저녁마다 각자 서류를 읽었다.",
+   "en": "{name} handed Daeun a full copy of the contract. \"In three days I'll only ask whether you want to keep reading. I won't ask you to write your name or sign.\"\n\nDaeun wrote down only the time she got it and gave the pen back. For those three days the contract was put off, on smaller terms. They didn't meet, and each evening they read the papers on their own.",
+   "ja": "{name}は契約書全体の写しをダウンに渡した。「三日後に、もっと読んでみるかどうかだけ聞きます。名前を書いてくれとも、署名してくれとも言いません」\n\nダウンは受け取った時刻だけを書いて、ペンを返した。その三日間、契約は下がった条件で先延ばしにした。二人は会わず、夜ごとにそれぞれ書類を読んだ。",
+   "zh-CN": "{name}把合同的完整副本递给多恩。“三天后，我只问你愿不愿意继续看。不会让你写名字，也不会让你签字。”\n\n多恩只写下收到的时间，把笔还了回去。那三天，合同按减少后的条件往后推了。两个人没有见面，每天晚上各自看文件。",
+   "zh-TW": "{name}把合約的完整副本遞給多恩。「三天後，我只問你願不願意繼續看。不會讓你寫名字，也不會讓你簽字。」\n\n多恩只寫下收到的時間，把筆還了回去。那三天，合約按減少後的條件往後推了。兩個人沒有見面，每天晚上各自看文件。"
+  },
+  "/choices/2/result_text": {
+   "ko": "{name}은 공동 채무자 칸을 지우고 ‘다른 사람 이름은 쓰지 않음’이라고 적어 냈다. 담당자는 지금 조건으로는 더 기다려 줄 수 없다고 했다.\n\n다은은 자기 이름이 빠진 걸 끝까지 확인하고 먼저 일어났다.",
+   "en": "{name} removed the co-debtor field, wrote \"No one else's name will be used,\" and handed it in. The man in charge said he couldn't hold the current terms any longer.\n\nDaeun checked to the end that her name was gone, then got up first.",
+   "ja": "{name}は共同債務者の欄を消し、「ほかの人の名前は使わない」と書いて出した。担当者は、今の条件はこれ以上取っておけないと言った。\n\nダウンは自分の名前が外れたのを最後まで確かめて、先に立った。",
+   "zh-CN": "{name}去掉共同债务人一栏，写上“不使用别人的名字”，交了上去。负责人说，现在的条件没法再留了。\n\n多恩确认自己的名字已经拿掉，看到了最后，先站了起来。",
+   "zh-TW": "{name}去掉共同債務人一欄，寫上「不使用別人的名字」，交了上去。負責人說，現在的條件沒法再留了。\n\n多恩確認自己的名字已經拿掉，看到了最後，先站了起來。"
+  }
+ },
+ "arc_daeun_wedding_aisle": {
+  "/description": {
+   "ko": "다은이 버진로드의 절반을 지났다.\n\n편의점 계산대에서 삼각김밥을 건네던 사람, 비 오는 밤 좁은 방에서 {name}의 어깨를 빌려 잠들던 사람이 걸어오고 있었다.\n\n그 옆으로 신랑석의 빈 의자들이 보였다. 강남만 보고 달리는 동안 연락을 미룬 사람들이 앉았을 자리였다.\n\n다은이 꽃다발 너머로 입 모양을 만들었다. “괜찮아요.” 빈자리 얘기인지, 떨리는 손 얘기인지 알 수 없었다.\n\n이제 몇 걸음만 더 오면 됐다.",
+   "en": "Daeun was halfway down the aisle.\n\nThe one who had handed him triangle kimbap over the convenience store counter, who had fallen asleep on {name}'s shoulder in a small room on a rainy night, was walking toward him.\n\nBeside her he could see the empty chairs on the groom's side. They were for the people he had put off calling while he ran toward nothing but Gangnam.\n\nOver her bouquet, Daeun mouthed the words. \"It's okay.\" He couldn't tell whether she meant the empty seats or his shaking hands.\n\nJust a few more steps now.",
+   "ja": "ダウンがバージンロードの半分を過ぎた。\n\nコンビニのレジで三角キンパを渡してくれた人、雨の夜に狭い部屋で{name}の肩を借りて眠った人が、歩いてきていた。\n\nその横に、新郎側の空いた椅子が見えた。カンナムだけを見て走っているあいだに連絡を先延ばしにした人たちが、座るはずの席だった。\n\nダウンが花束の向こうで口を動かした。「大丈夫」。空席のことなのか、震えている手のことなのか分からなかった。\n\nあと数歩だった。",
+   "zh-CN": "多恩走过了婚礼通道的一半。\n\n在便利店收银台递给他三角紫菜包饭的人，下雨的夜晚在小房间里靠着{name}的肩膀睡着的人，正朝他走来。\n\n旁边看得见新郎席上的空椅子。那是他一心奔着江南的时候，一直拖着没联系的人本该坐的位子。\n\n多恩隔着捧花动了动嘴。“没关系。”说的是空着的座位，还是他发抖的手，他分不清。\n\n再走几步就到了。",
+   "zh-TW": "多恩走過了婚禮通道的一半。\n\n在便利商店櫃檯遞給他三角飯捲的人，下雨的夜晚在小房間裡靠著{name}的肩膀睡著的人，正朝他走來。\n\n旁邊看得見新郎席上的空椅子。那是他一心奔著江南的時候，一直拖著沒聯絡的人本該坐的位子。\n\n多恩隔著捧花動了動嘴。「沒關係。」說的是空著的座位，還是他發抖的手，他分不清。\n\n再走幾步就到了。"
+  },
+  "/choices/0/result_text": {
+   "ko": "다은이 {name}에게 걸어왔다. {name}은 옆의 빈자리를 보지 않고 다은만 봤다.\n\n하객이 몇이든 상관없었다. 평생 같이 살 사람은 다은이었다.\n다은이 단상 앞에 멈췄다. {name}은 그제야 숨을 내쉬었다.",
+   "en": "Daeun walked to {name}. {name} didn't look at the empty seats beside them, only at Daeun.\n\nIt didn't matter how many guests there were. Daeun was the one he would spend his life with.\nDaeun stopped in front of the altar. Only then did {name} breathe out.",
+   "ja": "ダウンが{name}のところへ歩いてきた。{name}は横の空席を見ずに、ダウンだけを見た。\n\n招待客が何人でも構わなかった。一生一緒に暮らすのはダウンだった。\nダウンが壇の前で止まった。{name}はようやく息を吐いた。",
+   "zh-CN": "多恩向{name}走来。{name}没有看旁边的空位，只看着多恩。\n\n来了多少宾客都无所谓。要一起过一辈子的人，是多恩。\n多恩在台前停下。{name}这才呼出一口气。",
+   "zh-TW": "多恩向{name}走來。{name}沒有看旁邊的空位，只看著多恩。\n\n來了多少賓客都無所謂。要一起過一輩子的人，是多恩。\n多恩在台前停下。{name}這才呼出一口氣。"
+  },
+  "/choices/1/result_text": {
+   "ko": "단상에 선 {name}의 눈에 자꾸 빈 의자들이 들어왔다.\n\n결혼한다고 연락할 사람이 이렇게 없을 줄은 몰랐다. 강남만 보고 사는 동안 하나둘 멀어진 사람들이었다.\n다은이 걸어오는 그 짧은 시간이 유난히 길었다.",
+   "en": "Standing at the altar, {name} kept seeing the empty chairs.\n\nHe hadn't known there would be so few people to tell that he was getting married. One by one they had drifted away while he lived for nothing but Gangnam.\nThe short time it took Daeun to walk to him felt unusually long.",
+   "ja": "壇に立つ{name}の目に、空いた椅子が何度も入ってきた。\n\n結婚すると知らせる人が、こんなにいないとは思わなかった。カンナムだけを見て生きているあいだに、一人また一人と離れていった人たちだった。\nダウンが歩いてくる短い時間が、やけに長かった。",
+   "zh-CN": "站在台上的{name}，眼里老是看到那些空椅子。\n\n要结婚了，能通知的人竟然这么少，他没想到。都是在他一心只看着江南的日子里，一个个疏远了的人。\n多恩走过来的那一小段时间，格外地长。",
+   "zh-TW": "站在台上的{name}，眼裡老是看到那些空椅子。\n\n要結婚了，能通知的人竟然這麼少，他沒想到。都是在他一心只看著江南的日子裡，一個個疏遠了的人。\n多恩走過來的那一小段時間，格外地長。"
+  }
+ },
+ "arc_daeun_wedding_day": {
+  "/description": {
+   "ko": "결혼식 당일. 신랑 입장은 먼저 끝났다.\n\n{name}은 혼자 버진로드를 걸어 단상 앞에 섰다. 뒤쪽 문은 아직 닫혀 있었다. 신부석 맨 앞, 통로에서 제일 가까운 자리에 다은의 어머니가 앉아 있었다.\n\n연분홍 저고리에 짙은 자주색 치마였다. 두 손을 무릎 위에 포개고 앉아서도, 눈은 딸이 들어올 문을 떠나지 않았다.\n\n다은이 오래 참을 때 짓는 표정이 어머니 얼굴에도 있었다. 울지 않으려고 입을 꼭 다문 얼굴이었다.",
+   "en": "The wedding day. The groom's entrance was already over.\n\n{name} had walked down the aisle alone and stood at the altar. The doors at the back were still closed. In the front row of the bride's side, in the seat nearest the aisle, sat Daeun's mother.\n\nShe wore a pale pink jeogori and a deep purple skirt. Her hands were folded in her lap, but her eyes never left the doors her daughter would come through.\n\nThe look Daeun got when she had been holding back for a long time was on her mother's face, too. Her lips were pressed tight so she wouldn't cry.",
+   "ja": "結婚式当日。新郎の入場は先に終わった。\n\n{name}は一人でバージンロードを歩き、壇の前に立った。後ろの扉はまだ閉まっていた。新婦側の最前列、通路に一番近い席に、ダウンの母が座っていた。\n\n淡い桃色のチョゴリに、濃い赤紫のチマだった。両手を膝に重ねて座っていても、目は娘が入ってくる扉を離れなかった。\n\nダウンが長くこらえるときの表情が、母の顔にもあった。泣くまいと口をぎゅっと結んだ顔だった。",
+   "zh-CN": "婚礼当天。新郎已经先入场了。\n\n{name}一个人走过婚礼通道，站在台前。后面的门还关着。新娘席最前排，离过道最近的位子上，坐着多恩的妈妈。\n\n浅粉色的韩服上衣，深紫红色的裙子。她双手叠放在膝上，眼睛却始终没有离开女儿要走进来的那扇门。\n\n多恩忍了很久时的那种表情，妈妈脸上也有。为了不哭出来，嘴抿得紧紧的。",
+   "zh-TW": "婚禮當天。新郎已經先入場了。\n\n{name}一個人走過婚禮通道，站在台前。後面的門還關著。新娘席最前排，離過道最近的位子上，坐著多恩的媽媽。\n\n淺粉色的韓服上衣，深紫紅色的裙子。她雙手疊放在膝上，眼睛卻始終沒有離開女兒要走進來的那扇門。\n\n多恩忍了很久時的那種表情，媽媽臉上也有。為了不哭出來，嘴抿得緊緊的。"
+  },
+  "/description_if_known/daeun_hometown_visited": {
+   "ko": "결혼식 당일. 신랑 입장은 먼저 끝났다.\n\n{name}은 혼자 버진로드를 걸어 단상 앞에 섰다. 신부석 맨 앞 통로 쪽에는 시골에서 새벽 버스로 올라온 다은의 어머니가 앉아 있었다.\n\n연분홍 저고리에 짙은 자주색 치마였다. 그날 밥상에서 본 마디 굵은 손이 무릎 위에 포개져 있었다. 눈은 딸이 들어올 문을 떠나지 않았다. 잠깐 {name}과 눈이 마주치자, 어머니는 그날 저녁처럼 말없이 고개를 한 번 끄덕였다.\n\n다은이 오래 참을 때 짓는 표정이 어머니 얼굴에도 있었다. 울지 않으려고 입을 꼭 다문 얼굴이었다.",
+   "en": "The wedding day. The groom's entrance was already over.\n\n{name} had walked down the aisle alone and stood at the altar. By the aisle in the front row of the bride's side sat Daeun's mother, who had come up from the country on the early morning bus.\n\nShe wore a pale pink jeogori and a deep purple skirt. The thick-knuckled hands he had seen at dinner that day were folded in her lap. Her eyes never left the doors her daughter would come through. When they met {name}'s for a moment, she nodded once without a word, as she had that evening.\n\nThe look Daeun got when she had been holding back for a long time was on her mother's face, too. Her lips were pressed tight so she wouldn't cry.",
+   "ja": "結婚式当日。新郎の入場は先に終わった。\n\n{name}は一人でバージンロードを歩き、壇の前に立った。新婦側の最前列の通路側に、田舎から早朝のバスで上ってきたダウンの母が座っていた。\n\n淡い桃色のチョゴリに、濃い赤紫のチマだった。あの日の食卓で見た節の太い手が、膝の上に重ねられていた。目は娘が入ってくる扉を離れなかった。ふと{name}と目が合うと、母はあの日の夕食のときのように、黙って一度うなずいた。\n\nダウンが長くこらえるときの表情が、母の顔にもあった。泣くまいと口をぎゅっと結んだ顔だった。",
+   "zh-CN": "婚礼当天。新郎已经先入场了。\n\n{name}一个人走过婚礼通道，站在台前。新娘席最前排靠过道的位子上，坐着从乡下赶清晨巴士来的多恩妈妈。\n\n浅粉色的韩服上衣，深紫红色的裙子。那天在饭桌上见过的、骨节粗大的手，叠放在膝上。眼睛始终没有离开女儿要走进来的那扇门。偶然跟{name}对上目光时，妈妈像那天晚上一样，不说话，只点了一下头。\n\n多恩忍了很久时的那种表情，妈妈脸上也有。为了不哭出来，嘴抿得紧紧的。",
+   "zh-TW": "婚禮當天。新郎已經先入場了。\n\n{name}一個人走過婚禮通道，站在台前。新娘席最前排靠過道的位子上，坐著從鄉下趕清晨巴士來的多恩媽媽。\n\n淺粉色的韓服上衣，深紫紅色的裙子。那天在飯桌上見過的、骨節粗大的手，疊放在膝上。眼睛始終沒有離開女兒要走進來的那扇門。偶然跟{name}對上目光時，媽媽像那天晚上一樣，不說話，只點了一下頭。\n\n多恩忍了很久時的那種表情，媽媽臉上也有。為了不哭出來，嘴抿得緊緊的。"
+  },
+  "/choices/0/result_text": {
+   "ko": "어머니는 문에서 눈을 떼지 않은 채 아주 천천히 숨을 내쉬었다.\n\n재촉하는 얼굴은 아니었다. 딸이 천천히 걸어 나올 거라고 믿는 것 같았다.\n\n{name}은 짧게 고개를 숙인 뒤 반대편 신랑석을 보았다.",
+   "en": "Without taking her eyes off the doors, her mother breathed out very slowly.\n\nThere was no hurry in her face. She seemed sure her daughter would come out at her own pace.\n\n{name} gave a short bow and looked across at the groom's side.",
+   "ja": "母は扉から目を離さないまま、とてもゆっくり息を吐いた。\n\n急かすような顔ではなかった。娘がゆっくり歩いてくると信じているようだった。\n\n{name}は短く頭を下げてから、反対側の新郎席を見た。",
+   "zh-CN": "妈妈没有把眼睛从门上移开，慢慢地呼出一口气。\n\n脸上没有着急的样子。她好像相信，女儿会慢慢走出来。\n\n{name}微微低头致意，然后看向对面的新郎席。",
+   "zh-TW": "媽媽沒有把眼睛從門上移開，慢慢地呼出一口氣。\n\n臉上沒有著急的樣子。她好像相信，女兒會慢慢走出來。\n\n{name}微微低頭致意，然後看向對面的新郎席。"
+  }
+ },
+ "arc_daeun_wedding_groom_side": {
+  "/description": {
+   "ko": "신랑석에는 사람이 적었다. 맨 앞 통로 쪽에 아버지와 어머니가 한 뼘 떨어져 앉아 있었다. 짙은 회색 정장이 몸에 익지 않은 듯 아버지의 어깨가 굳어 있었다. 어머니는 회청색 한복 무릎 위에 손수건을 쥐고 있었다.\n\n두 사람 다 다은이 들어올 문을 보고 있었다. 평생 공장에서 일한 아버지의 손은 무릎 위에 가지런히 놓여 있었다. 그 뒤의 의자들은 대부분 비어 있었다.\n\n5년 동안 {name}은 사람을 만날 시간에 차트를 봤고, 술자리 대신 야근을 했다. 그래도 부모님은 와 있었다.",
+   "en": "There weren't many people on the groom's side. In the front row by the aisle, his father and mother sat a hand's width apart. His father's shoulders were stiff, as if he weren't used to the dark gray suit. His mother held a handkerchief in the lap of her blue-gray hanbok.\n\nBoth of them were watching the doors Daeun would come through. His father's hands, which had worked in a factory all his life, lay neatly on his knees. Most of the chairs behind them were empty.\n\nFor five years {name} had looked at charts when he could have been seeing people, and worked late instead of going out for drinks. Still, his parents had come.",
+   "ja": "新郎側の席には人が少なかった。最前列の通路側に、父と母が手のひら一つ分離れて座っていた。濃い灰色のスーツが体になじまないのか、父の肩はこわばっていた。母は青灰色の韓服の膝の上で、ハンカチを握っていた。\n\n二人とも、ダウンが入ってくる扉を見ていた。一生工場で働いてきた父の手は、膝の上にきちんと置かれていた。その後ろの椅子は、ほとんど空いていた。\n\n5年間、{name}は人に会う時間にチャートを見て、飲み会の代わりに残業をした。それでも、両親は来てくれていた。",
+   "zh-CN": "新郎席上人不多。最前排靠过道的位子上，父亲和母亲隔着一拃坐着。深灰色的西装大概还没穿惯，父亲的肩膀有些僵。母亲穿着蓝灰色的韩服，膝上攥着手帕。\n\n两个人都看着多恩要走进来的那扇门。父亲在工厂干了一辈子的手，整齐地放在膝上。后面的椅子大多空着。\n\n5年来，{name}把该见人的时间拿去看行情图，酒局也换成了加班。可是，父母来了。",
+   "zh-TW": "新郎席上人不多。最前排靠過道的位子上，父親和母親隔著一拃坐著。深灰色的西裝大概還沒穿慣，父親的肩膀有些僵。母親穿著藍灰色的韓服，膝上攥著手帕。\n\n兩個人都看著多恩要走進來的那扇門。父親在工廠幹了一輩子的手，整齊地放在膝上。後面的椅子大多空著。\n\n5年來，{name}把該見人的時間拿去看行情圖，酒局也換成了加班。可是，父母來了。"
+  },
+  "/description_if_known/father_reconciled&hyunsu_reconnected": {
+   "ko": "신랑석 맨 앞에서 아버지가 허리를 세웠다. 한 뼘 옆에서 어머니가 손수건을 쥐었다. 그 뒤에는 현수가 혼자 앉아 있었다. 다들 아직 닫힌 문을 보고 있었다.\n\n빈 의자가 몇 줄이나 됐다. 그래도 {name}의 눈에는 와 준 사람들이 먼저 들어왔다.\n\n현수가 안경을 밀어 올리고 입 모양으로 말했다. “형, 앞만 봐요. 사진 이상하게 나와.”",
+   "en": "In the front row of the groom's side, his father straightened his back. A hand's width away, his mother gripped her handkerchief. Behind them Hyunsu sat alone. They were all watching the doors, still closed.\n\nThere were rows of empty chairs. Still, what {name} saw first were the people who had come.\n\nHyunsu pushed up his glasses and mouthed, \"Eyes front, man. You'll look weird in the photos.\"",
+   "ja": "新郎側の最前列で、父が背筋を伸ばした。手のひら一つ分横で、母がハンカチを握った。その後ろにはヒョンスが一人で座っていた。みんな、まだ閉まっている扉を見ていた。\n\n空いた椅子が何列もあった。それでも{name}の目には、来てくれた人たちが先に入ってきた。\n\nヒョンスが眼鏡を押し上げて、口の動きで言った。「ヒョン、前だけ見て。写真、変に写るよ」",
+   "zh-CN": "新郎席最前排，父亲挺直了腰。隔着一拃，母亲攥紧了手帕。后面，贤秀一个人坐着。大家都看着那扇还关着的门。\n\n空椅子有好几排。可{name}最先看到的，还是来了的人。\n\n贤秀推了推眼镜，用口型说：“哥，看前面。照片会拍得很怪的。”",
+   "zh-TW": "新郎席最前排，父親挺直了腰。隔著一拃，母親攥緊了手帕。後面，賢秀一個人坐著。大家都看著那扇還關著的門。\n\n空椅子有好幾排。可{name}最先看到的，還是來了的人。\n\n賢秀推了推眼鏡，用口型說：「哥，看前面。照片會拍得很怪的。」"
+  },
+  "/description_if_known/hyunsu_reconnected": {
+   "ko": "신랑석에는 사람이 적었다. 맨 앞 통로 쪽에 아버지와 어머니가 한 뼘 떨어져 앉아 있었고, 그 뒤에 현수가 혼자 와 있었다. 다들 아직 닫힌 문을 보고 있었다.\n\n현수는 오겠다고 했고, 정말 와 주었다. {name}은 그게 고마웠다.\n\n꽃 장식 너머에서 현수가 안경을 밀어 올렸다. {name}은 웃다가 목이 메었다.",
+   "en": "There weren't many people on the groom's side. By the aisle in the front row, his father and mother sat a hand's width apart, and behind them Hyunsu had come alone. They were all watching the doors, still closed.\n\nHyunsu had said he would come, and he really had. {name} was grateful for that.\n\nBeyond the flowers, Hyunsu pushed up his glasses. {name} started to smile, and his throat tightened.",
+   "ja": "新郎側の席には人が少なかった。最前列の通路側に父と母が手のひら一つ分離れて座り、その後ろにヒョンスが一人で来ていた。みんな、まだ閉まっている扉を見ていた。\n\nヒョンスは来ると言って、本当に来てくれた。{name}はそれがありがたかった。\n\n花飾りの向こうで、ヒョンスが眼鏡を押し上げた。{name}は笑いかけて、喉が詰まった。",
+   "zh-CN": "新郎席上人不多。最前排靠过道的位子上，父亲和母亲隔着一拃坐着，后面是一个人来的贤秀。大家都看着那扇还关着的门。\n\n贤秀说会来，就真的来了。{name}很感激。\n\n隔着花饰，贤秀推了推眼镜。{name}笑着笑着，喉咙就哽住了。",
+   "zh-TW": "新郎席上人不多。最前排靠過道的位子上，父親和母親隔著一拃坐著，後面是一個人來的賢秀。大家都看著那扇還關著的門。\n\n賢秀說會來，就真的來了。{name}很感激。\n\n隔著花飾，賢秀推了推眼鏡。{name}笑著笑著，喉嚨就哽住了。"
+  },
+  "/description_if_known/father_reconciled": {
+   "ko": "신랑석에는 사람이 적었다. 그래도 맨 앞에서 아버지가 허리를 세웠다. 한 뼘 옆에서 어머니가 손수건을 쥐었다. 두 사람 다 다은이 들어올 문을 보고 있었다.\n\n빈 의자가 몇 줄이나 됐지만, 맨 앞줄은 비어 있지 않았다.\n\n{name}은 아버지의 옆얼굴을 보다가 같은 문 쪽으로 고개를 돌렸다.",
+   "en": "There weren't many people on the groom's side. Even so, in the front row his father straightened his back. A hand's width away, his mother gripped her handkerchief. Both of them were watching the doors Daeun would come through.\n\nThere were rows of empty chairs, but the front row wasn't empty.\n\n{name} looked at his father's profile, then turned his head toward the same doors.",
+   "ja": "新郎側の席には人が少なかった。それでも最前列で、父が背筋を伸ばした。手のひら一つ分横で、母がハンカチを握った。二人とも、ダウンが入ってくる扉を見ていた。\n\n空いた椅子が何列もあったが、最前列は空いていなかった。\n\n{name}は父の横顔を見てから、同じ扉のほうへ顔を向けた。",
+   "zh-CN": "新郎席上人不多。可最前排，父亲挺直了腰。隔着一拃，母亲攥紧了手帕。两个人都看着多恩要走进来的那扇门。\n\n空椅子有好几排，不过最前排没有空着。\n\n{name}看了看父亲的侧脸，也把头转向同一扇门。",
+   "zh-TW": "新郎席上人不多。可最前排，父親挺直了腰。隔著一拃，母親攥緊了手帕。兩個人都看著多恩要走進來的那扇門。\n\n空椅子有好幾排，不過最前排沒有空著。\n\n{name}看了看父親的側臉，也把頭轉向同一扇門。"
+  },
+  "/choices/0/result_text": {
+   "ko": "보지 않고 넘어갈 수도 있었다. {name}은 그래도 빈 의자를 하나씩 보았다.\n\n안부를 미룬 사람, 돈 계산부터 하느라 만나지 않은 사람, 언젠가 연락하겠다고 하고 잊은 사람의 얼굴이 떠올랐다.\n\n숨이 막혔다. 그래도 눈을 돌리지는 않았다.",
+   "en": "He could have gotten through it without looking. {name} looked at the empty chairs anyway, one by one.\n\nFaces came to him. People he had put off calling, people he hadn't met because he counted the money first, people he'd said he would call someday and then forgotten.\n\nFor a moment he couldn't breathe. Still, he didn't look away.",
+   "ja": "見ないままやり過ごすこともできた。それでも{name}は、空いた椅子を一つずつ見た。\n\n連絡を先延ばしにした人、金の計算を先にして会わなかった人、いつか連絡すると言って忘れてしまった人の顔が浮かんだ。\n\n一瞬、息が詰まった。それでも目はそらさなかった。",
+   "zh-CN": "不去看，也就过去了。可{name}还是把空椅子一张张看过去。\n\n一张张脸浮了上来。一直拖着没问候的人，先算钱就没去见的人，说好哪天联系却忘了的人。\n\n他一时喘不过气来。可还是没有移开目光。",
+   "zh-TW": "不去看，也就過去了。可{name}還是把空椅子一張張看過去。\n\n一張張臉浮了上來。一直拖著沒問候的人，先算錢就沒去見的人，說好哪天聯絡卻忘了的人。\n\n他一時喘不過氣來。可還是沒有移開目光。"
+  }
+ },
+ "arc_daeun_wedding_groom_side_father_passed": {
+  "/choices/0/result_text": {
+   "ko": "보지 않고 넘어갈 수도 있었다. {name}은 그래도 빈 의자를 하나씩 보았다.\n\n안부를 미룬 사람, 돈 계산부터 하느라 만나지 않은 사람, 언젠가 연락하겠다고 하고 잊은 사람의 얼굴이 떠올랐다.\n\n숨이 막혔다. 그래도 눈을 돌리지는 않았다.",
+   "en": "He could have gotten through it without looking. {name} looked at the empty chairs anyway, one by one.\n\nFaces came to him. People he had put off calling, people he hadn't met because he counted the money first, people he'd said he would call someday and then forgotten.\n\nFor a moment he couldn't breathe. Still, he didn't look away.",
+   "ja": "見ないままやり過ごすこともできた。それでも{name}は、空いた椅子を一つずつ見た。\n\n連絡を先延ばしにした人、金の計算を先にして会わなかった人、いつか連絡すると言って忘れてしまった人の顔が浮かんだ。\n\n一瞬、息が詰まった。それでも目はそらさなかった。",
+   "zh-CN": "不去看，也就过去了。可{name}还是把空椅子一张张看过去。\n\n一张张脸浮了上来。一直拖着没问候的人，先算钱就没去见的人，说好哪天联系却忘了的人。\n\n他一时喘不过气来。可还是没有移开目光。",
+   "zh-TW": "不去看，也就過去了。可{name}還是把空椅子一張張看過去。\n\n一張張臉浮了上來。一直拖著沒問候的人，先算錢就沒去見的人，說好哪天聯絡卻忘了的人。\n\n他一時喘不過氣來。可還是沒有移開目光。"
+  },
+  "/description": {
+   "ko": "신랑석 맨 앞 통로 쪽 의자가 하나 비어 있었다. 아버지가 앉았어야 할 자리였다.\n\n조금만 더 서둘렀으면 아버지가 저기 앉아서 봤을 텐데. 서른셋부터 {name}은 늘 돈이 먼저라고 생각했다.\n\n{name}은 빈 의자를 오래 보았다. 다른 빈자리는 눈에 들어오지 않았다.",
+   "en": "In the front row of the groom's side, one chair by the aisle was empty. It was where his father should have been sitting.\n\nIf he had hurried just a little more, his father could have sat there and seen this. Ever since he was thirty-three, {name} had always thought the money came first.\n\n{name} looked at the empty chair for a long time. He didn't notice the other empty seats.",
+   "ja": "新郎側の最前列、通路側の椅子が一つ空いていた。父が座るはずの席だった。\n\nもう少し急いでいたら、父があそこに座って見ていただろうに。三十三歳のときから、{name}はいつも金が先だと思っていた。\n\n{name}は空いた椅子を長いこと見ていた。ほかの空席は目に入らなかった。",
+   "zh-CN": "新郎席最前排，靠过道的椅子空着一把。那是父亲本该坐的位子。\n\n要是再快一点，父亲就能坐在那里看着了。从三十三岁起，{name}一直觉得钱要紧。\n\n{name}看着那把空椅子，看了很久。别的空位，他都没看进眼里。",
+   "zh-TW": "新郎席最前排，靠過道的椅子空著一把。那是父親本該坐的位子。\n\n要是再快一點，父親就能坐在那裡看著了。從三十三歲起，{name}一直覺得錢要緊。\n\n{name}看著那把空椅子，看了很久。別的空位，他都沒看進眼裡。"
+  },
+  "/description_if_known/hyunsu_reconnected": {
+   "ko": "신랑석 맨 앞 통로 쪽, 아버지가 앉았어야 할 의자가 비어 있었다. 그 뒤에 현수가 혼자 앉아 있었다.\n\n현수는 안경을 밀어 올리고 아직 닫힌 문 쪽을 보았다. 현수는 와 있었다. 이 모습을 제일 보여 주고 싶던 아버지는 없었다.\n\n{name}은 웃으려다 목이 메었다. 돈으로 시간을 앞당길 수 있었다면, 얼마가 들어도 냈을 것이다.",
+   "en": "In the front row of the groom's side, the chair by the aisle where his father should have been was empty. Behind it Hyunsu sat alone.\n\nHyunsu pushed up his glasses and looked toward the doors, still closed. Hyunsu had come. His father, the one he most wanted to show this to, wasn't there.\n\n{name} tried to smile and his throat tightened. If money could have brought this day sooner, he would have paid whatever it cost.",
+   "ja": "新郎側の最前列、通路側の、父が座るはずだった椅子が空いていた。その後ろにヒョンスが一人で座っていた。\n\nヒョンスは眼鏡を押し上げて、まだ閉まっている扉のほうを見た。ヒョンスは来てくれていた。この姿を一番見せたかった父は、いなかった。\n\n{name}は笑おうとして、喉が詰まった。金で時間を早められたなら、いくらかかっても払っただろう。",
+   "zh-CN": "新郎席最前排，靠过道、父亲本该坐的椅子空着。后面，贤秀一个人坐着。\n\n贤秀推了推眼镜，看向那扇还关着的门。贤秀来了。他最想让他看见这一幕的父亲，却不在。\n\n{name}想笑，喉咙却哽住了。要是钱能让时间提前，花多少他都会给。",
+   "zh-TW": "新郎席最前排，靠過道、父親本該坐的椅子空著。後面，賢秀一個人坐著。\n\n賢秀推了推眼鏡，看向那扇還關著的門。賢秀來了。他最想讓他看見這一幕的父親，卻不在。\n\n{name}想笑，喉嚨卻哽住了。要是錢能讓時間提前，花多少他都會給。"
+  }
+ },
+ "arc_daeun_wedding_walk": {
+  "/choices/0/result_text": {
+   "ko": "눈이 마주치자 다은의 입가가 조금 풀렸다.\n\n박수와 카메라 소리가 잘 들리지 않았다. 꽃다발을 쥔 손, 울지 않으려고 다문 입술, 눈가의 웃음이 차례로 보였다.\n\n이제 몇 걸음만 더 오면 손이 닿는다. 다은의 옆으로 신랑석의 빈 의자들도 보였다.",
+   "en": "When their eyes met, the corners of Daeun's mouth softened a little.\n\nHe could barely hear the applause and the cameras. He saw the hand holding the bouquet, the lips pressed shut so she wouldn't cry, the smile around her eyes.\n\nA few more steps and he could reach her hand. Beside her, he could also see the empty chairs on the groom's side.",
+   "ja": "目が合うと、ダウンの口元が少しほぐれた。\n\n拍手もカメラの音も、よく聞こえなかった。花束を握る手、泣くまいと結んだ唇、目元の笑みが順に見えた。\n\nあと数歩で手が届く。ダウンの横に、新郎側の空いた椅子も見えた。",
+   "zh-CN": "目光一对上，多恩的嘴角松了一些。\n\n掌声和快门声，他都听不太清了。握着捧花的手，为了不哭抿着的嘴，眼角的笑，一样样看在眼里。\n\n再走几步，手就够得着了。多恩的旁边，也看得见新郎席上的空椅子。",
+   "zh-TW": "目光一對上，多恩的嘴角鬆了一些。\n\n掌聲和快門聲，他都聽不太清了。握著捧花的手，為了不哭抿著的嘴，眼角的笑，一樣樣看在眼裡。\n\n再走幾步，手就夠得著了。多恩的旁邊，也看得見新郎席上的空椅子。"
+  }
+ },
+ "arc_daeun_wedding_night": {
+  "/choices/1/result_text": {
+   "ko": "\"저도 오늘은 낯설어요.\"\n\n다은이 눈을 동그랗게 떴다. 잠깐 뒤, 참았던 숨과 함께 웃음이 새어 나왔다. “{name}씨도요? 다 아는 얼굴 하고 있었으면서.”",
+   "en": "\"Tonight feels strange to me too.\"\n\nDaeun's eyes went round. A moment later a laugh slipped out with the breath she'd been holding. \"You too, {name}? You had a face like you knew it all.\"",
+   "ja": "「僕も、今日はまだ慣れません」\n\nダウンが目を丸くした。少しして、こらえていた息と一緒に笑いが漏れた。「{name}さんもですか？　何でも知ってるみたいな顔をしてたのに」",
+   "zh-CN": "“我今天也觉得陌生。”\n\n多恩睁大了眼睛。过了一会儿，笑声跟着憋住的那口气一起漏了出来。“{name}你也是？明明一副什么都懂的样子。”",
+   "zh-TW": "「今天對我來說，也很陌生。」\n\n多恩睜大了眼睛。過了一會兒，笑聲跟著憋住的那口氣一起漏了出來。「{name}你也是？明明一副什麼都懂的樣子。」"
+  }
+ },
+ "arc_daeun_wedding_night_choice": {
+  "/description": {
+   "ko": "차를 다 마시고 오늘 하루 얘기도 끝나자, 두 사람은 작은 거실 한가운데 마주 섰다. 갑자기 냉장고 소리가 크게 들렸다.\n\n다은은 반지를 만지던 손을 멈췄다. {name}을 보고, 눈을 피하지 않았다.\n\n“이제… 어떻게 해요?”\n\n{name}도 뭐라고 대답해야 할지 몰랐다. 서두르지 않아도 된다는 것만은 둘 다 알고 있었다.",
+   "en": "When the tea was gone and they had talked through the day, the two of them stood facing each other in the middle of the small living room. Suddenly the refrigerator sounded loud.\n\nDaeun's hand stopped turning her ring. She looked at {name} and didn't look away.\n\n\"So... what do we do now?\"\n\n{name} didn't know what to answer either. The one thing they both knew was that there was no need to hurry.",
+   "ja": "お茶を飲み終え、今日一日の話も終わると、二人は小さな居間の真ん中で向かい合って立った。急に冷蔵庫の音が大きく聞こえた。\n\nダウンは指輪を触っていた手を止めた。{name}を見て、目をそらさなかった。\n\n「これから……どうするんですか」\n\n{name}も何と答えればいいのか分からなかった。急がなくていいことだけは、二人とも分かっていた。",
+   "zh-CN": "茶喝完了，今天一天的事也聊完了，两个人面对面站在小小的客厅中间。冰箱的声音忽然变得很响。\n\n多恩停下了摸戒指的手。她看着{name}，没有躲开目光。\n\n“现在……该怎么办？”\n\n{name}也不知道该怎么回答。只有一点两个人都清楚，不用着急。",
+   "zh-TW": "茶喝完了，今天一天的事也聊完了，兩個人面對面站在小小的客廳中間。冰箱的聲音忽然變得很響。\n\n多恩停下了摸戒指的手。她看著{name}，沒有躲開目光。\n\n「現在……該怎麼辦？」\n\n{name}也不知道該怎麼回答。只有一點兩個人都清楚，不用著急。"
+  },
+  "/choices/0/result_text": {
+   "ko": "“저도… 떨려요.” {name}의 목소리도 평소 같지 않았다. 다은이 눈을 동그랗게 떴다가 참지 못하고 웃었다. “…뭐예요. {name}씨가 더 떨고 있잖아요.” 그 웃음에 둘 다 긴장이 풀렸다. 두 사람의 이마가 가까워졌다. 다은이 눈을 감았다. 방의 불이 조용히 꺼졌다.\n\n다음 날 아침. {name}은 익숙한 냄새와 부엌에서 나는 작은 지글거림에 눈을 떴다. 다은이 먼저 일어나, 어젯밤과 같은 옷차림으로 계란말이를 굽고 있었다. 떨리던 손에는 이제 팬과 나무 주걱이 들려 있었다.\n\n{name}은 한참 그 뒷모습만 봤다. 둘이 먹을 계란말이가 익는 냄새가 났다. 결혼하고 처음 맞는 아침이었다.",
+   "en": "\"I'm... nervous too.\" {name}'s voice wasn't quite itself either. Daeun's eyes went round, and then she couldn't hold back a laugh. \"...What? You're shaking more than I am, {name}.\" With that laugh, they both relaxed. Their foreheads drew close. Daeun closed her eyes. The light in the room went quietly out.\n\nThe next morning, {name} woke to a familiar smell and a soft sizzle from the kitchen. Daeun had risen first. Still in the same clothes as last night, she was rolling gyeran-mari. The hands that had trembled now held a pan and wooden spatula.\n\nFor a long while {name} just watched her back. He could smell a rolled omelet cooking, enough for two. It was their first morning as a married couple.",
+   "ja": "「俺も……緊張してます」。{name}の声もいつもどおりではなかった。ダウンは目を丸くして、それからこらえきれずに笑った。「……何ですか。{name}さんのほうが震えてるじゃないですか」。その笑いで、二人とも緊張がほどけた。二人の額が近づいた。ダウンが目を閉じた。部屋の明かりが静かに消えた。\n\n翌朝。{name}はなじみのある匂いと、台所の小さな焼ける音で目を覚ました。ダウンが先に起き、昨夜と同じ服で卵焼きを焼いていた。震えていた手は、今はフライパンと木べらを持っていた。\n\n{name}はしばらくその後ろ姿だけを見ていた。二人で食べる卵焼きの焼けるにおいがした。結婚して初めて迎える朝だった。",
+   "zh-CN": "“我也……紧张。”{name}的声音也跟平时不一样。多恩睁大了眼睛，忍不住笑了。“……什么嘛。{name}你抖得比我还厉害。”这一笑，两个人都放松下来。两人的额头靠近了。多恩闭上眼睛。房间的灯静静地灭了。\n\n第二天早上。{name}被熟悉的气味和厨房里轻轻的滋滋声唤醒。多恩先起了床，穿着与昨晚一样的衣服，正在煎鸡蛋卷。曾发抖的手，如今拿着锅和木铲。\n\n{name}看着她的背影看了很久。闻得到煎鸡蛋卷的香味，是两个人吃的份。这是结婚后的第一个早晨。",
+   "zh-TW": "「我也……緊張。」{name}的聲音也跟平時不一樣。多恩睜大了眼睛，忍不住笑了。「……什麼嘛。{name}你抖得比我還厲害。」這一笑，兩個人都放鬆下來。兩人的額頭靠近了。多恩閉上眼睛。房間的燈靜靜地滅了。\n\n隔天早上。{name}在熟悉的香味，與廚房裡細小的滋滋聲中醒來。多恩已經先起床，穿著和昨晚相同的衣服，煎著煎蛋捲。原本發抖的手，此刻拿著平底鍋與木鏟。\n\n{name}看著她的背影看了很久。聞得到煎雞蛋卷的香味，是兩個人吃的份。這是結婚後的第一個早晨。"
+  }
+ },
+ "arc_father_legacy": {
+  "/description": {
+   "ko": "아버지가 떠난 지 여덟 달이 넘었다. 달력의 그날에는 작은 점이 하나 찍혀 있었다.\n\n제사상은 차리지 않았다. 서울의 지금 사는 방, 접어 둔 약봉지 옆에 아버지 사진 하나를 세웠다. 방은 바뀌었지만 사진 속 작업복은 그대로였다.\n\n30억까지 얼마가 남았는지는 계산기 없이도 알았다. 그걸 아버지에게 뭐라고 말해야 할지는 몰랐다.\n\n“이렇게까지 고생했나.” 하셨을까. 아니면 “그래서 니가 얻은 기 뭐고.” 물으셨을까.\n\n{name}은 사진 맞은편에 빈 의자를 놓고 한참 앉아 있었다.",
+   "en": "It had been more than eight months since his father passed away. On the calendar, there was a small dot on that date.\n\nHe hadn't set a memorial table. In the room in Seoul where he lived now, he stood a photo of his father beside the folded medicine packet. The room had changed, but the work clothes in the photo were the same.\n\nHe knew without a calculator how far he was from 3 billion won. What he didn't know was how to tell his father.\n\nWould he have said, \"You went through all this?\" Or would he have asked, \"So what did you get for it?\"\n\n{name} set an empty chair across from the photo and sat there for a long time.",
+   "ja": "父が逝って八か月が過ぎていた。カレンダーのその日には、小さな点が一つついていた。\n\n法事の膳は用意しなかった。ソウルの今住んでいる部屋で、畳んでおいた薬袋の横に父の写真を一枚立てた。部屋は変わったが、写真の中の作業着はそのままだった。\n\n30億ウォンまであといくらなのかは、電卓がなくても分かった。それを父に何と言えばいいのかは、分からなかった。\n\n「ここまで苦労したんか」と言っただろうか。それとも「それでお前が得たもんは何や」と聞いただろうか。\n\n{name}は写真の向かいに空いた椅子を置いて、長いこと座っていた。",
+   "zh-CN": "父亲走了八个多月了。日历上的那一天，点着一个小点。\n\n他没有摆祭桌。在首尔现在住的房间里，他把父亲的一张照片立在折好的药袋旁边。房间换了，照片里的工作服还是那一身。\n\n离30亿韩元还差多少，不用计算器他也知道。这件事该怎么跟父亲说，他却不知道。\n\n父亲会说“你吃了这么多苦啊”吗？还是会问“那你到底得了什么？”\n\n{name}在照片对面放了一把空椅子，坐了很久。",
+   "zh-TW": "父親走了八個多月了。行事曆上的那一天，點著一個小點。\n\n他沒有擺祭桌。在首爾現在住的房間裡，他把父親的一張照片立在摺好的藥袋旁邊。房間換了，照片裡的工作服還是那一身。\n\n離30億韓元還差多少，不用計算機他也知道。這件事該怎麼跟父親說，他卻不知道。\n\n父親會說「你吃了這麼多苦啊」嗎？還是會問「那你到底得了什麼？」\n\n{name}在照片對面放了一把空椅子，坐了很久。"
+  }
+ }
+}
