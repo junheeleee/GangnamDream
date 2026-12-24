@@ -17,6 +17,7 @@ const MAX_TURN := 8
 const THIRD_MONTH_MAX_TURN := 12
 # SaveManager.save_game retains this many event-log entries, not the full run.
 const SAVED_EVENT_LOG_LIMIT := 100
+const CASINO_CLOCKS := "casino_no_clocks"
 const PROPERTY_OFFER := "arc_sangchul_known_offer"
 const PROPERTY_TERM := 24
 const PROPERTY_SHARE := 1800000
@@ -973,7 +974,10 @@ static func year_one_first_line_outcome() -> String:
 
 
 static func read_through(event_id: String, last_week: int) -> bool:
-	var state := _session_state()
+	return read_in_session(_session_state(), event_id, last_week)
+
+
+static func read_in_session(state: Dictionary, event_id: String, last_week: int) -> bool:
 	for week in range(1, last_week + 1):
 		if not _read_record(state, week, event_id).is_empty():
 			return true
@@ -981,6 +985,16 @@ static func read_through(event_id: String, last_week: int) -> bool:
 
 
 static func live_follow_up_id(event_id: String) -> String:
+	# A chip exchange opens the playable table first. Only a pre-update
+	# chain that already entered the late-night scene owns this old edge.
+	if event_id == CASINO_CLOCKS and is_full_run():
+		var casino_chain: Dictionary = _session_state().get("chain", {})
+		if event_id in casino_chain.get("pending_event_ids", []):
+			return event_id
+		for record in casino_chain.get("closed_results", []):
+			if record is Dictionary and record.get("event_id") == event_id:
+				return event_id
+		return ""
 	# A repeat player can walk past the window. Only entering the shop
 	# starts the week. Keep a queued or already completed pre-update cut.
 	if event_id == "arc_daeun_01_meet" and is_full_run() and GameState.flags.get("daeun_entered_shop", false):

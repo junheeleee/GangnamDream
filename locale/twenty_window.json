@@ -1,0 +1,30 @@
+{
+  "scene": {
+    "ko": "다음 금요일 저녁 여섯 시 사십칠 분, 지연이 사진을 보내왔다. 카페 창가에 빈 의자가 있었다. 등받이에 코트가 걸려 있었다.\n\n‘저 먼저 왔어요. 오늘은 타이머 안 맞췄어요.’",
+    "en": "At 6:47 the following Friday evening, Jiyeon sent him a photo of an empty chair by the café window. Her coat hung over the back.\n\n“I got here early. Didn't set a timer today.”",
+    "ja": "翌週の金曜、午後六時四十七分。ジヨンから写真が届いた。カフェの窓際の空いた椅子に、コートが掛かっていた。\n\n『先に着きました。今日はタイマー、かけてません』",
+    "zh-CN": "下周五傍晚六点四十七分，智妍发来一张照片。咖啡馆窗边的椅子空着，椅背上搭着她的大衣。\n\n“我先到了。今天没设倒计时。”",
+    "zh-TW": "下週五傍晚六點四十七分，智妍發來一張照片。咖啡館窗邊的椅子空著，椅背上搭著她的大衣。\n\n「我先到了。今天沒設倒數計時。」"
+  },
+  "message": {
+    "ko": "저 먼저 왔어요. 오늘은 타이머 안 맞췄어요.",
+    "en": "I got here early. Didn't set a timer today.",
+    "ja": "先に着きました。今日はタイマー、かけてません",
+    "zh-CN": "我先到了。今天没设倒计时。",
+    "zh-TW": "我先到了。今天沒設倒數計時。"
+  },
+  "meal": {
+    "ko": "국숫집에서 보낸 40분",
+    "en": "40 minutes at the noodle shop",
+    "ja": "麺屋での40分",
+    "zh-CN": "面馆里的40分钟",
+    "zh-TW": "麵店裡的40分鐘"
+  },
+  "meeting": {
+    "ko": "두 번째 만남",
+    "en": "Meeting again",
+    "ja": "二度目の出会い",
+    "zh-CN": "第二次见面",
+    "zh-TW": "第二次見面"
+  }
+}

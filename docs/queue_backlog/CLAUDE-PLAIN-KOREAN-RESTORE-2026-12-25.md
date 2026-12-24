@@ -21,7 +21,8 @@
 ## 넣는 법 (Codex)
 
 - `plain-korean/event_texts15.json`. 형식은 `event_texts14.json`과 같다. 2~14를 넣은 뒤에 넣는다.
-- 지연 말투 원장(`jiyeon_speech.json`)과 검사 기준 문구는 바꿀 것이 없다.
+- `plain-korean/jiyeon_speech15.json`을 같은 커밋에 넣는다. 지연과의 첫날밤 두 번째 선택지는 말투 원장이 본문을 덮어써서, 한국어와 일본어 한 칸을 따로 바꿔야 한다.
+- 검사 기준 문구는 바꿀 것이 없다.
 - `arc_year3_close`의 번체 오자 두 개(`籤錯`, `衝過咖啡`)도 이 칸에서 함께 고쳐진다.
 
 main(42ef394e8) 사본에 넣고 정적 검사 76개를 돌렸다. 원래 실패하던 8개와 글자 수 기준표(`full_game_volume_audit`) 말고 새 실패는 없다. 게임은 실행하지 않았다.

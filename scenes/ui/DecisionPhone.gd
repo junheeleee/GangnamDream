@@ -8,6 +8,11 @@ const TICKET := "arc_y3_jiyeon_departure"
 const CALL := "arc_jiyeon_year4_call"
 const KEY_PHOTO := "arc_jiyeon_year5_return"
 const REMOTE_OBJECTS := [TICKET, CALL, KEY_PHOTO]
+const WINDOW := preload("res://locale/twenty_window.json")
+
+static func _second_friday() -> bool:
+	return GameState.flags.get("twenty_repair_advance", false) and GameState.flags.get("jiyeon_kept_cafe_appointment", false)
+
 const TABLE := "arc_y1_jiyeon_last_table"
 const OFFER := "arc_temptation_01"
 const JOB_APP := "story_pressure"
@@ -36,6 +41,8 @@ static func overlapping_evening() -> String:
 	return ""
 
 static func scene_opening(id: String, original: String) -> String:
+	if id == TABLE and _second_friday():
+		return WINDOW.data.scene[LocaleManager.language]
 	if id == "arc_intro_03_sns":
 		return line("sns_open")
 	if id == SHIFT and int(GameState.flags.get("casino_shift_travel_week", -1)) == 4:
@@ -144,7 +151,7 @@ func display(event_id: String, conflict: String, reply: String = "", answer: Str
 	image.texture = CHAIR
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	_caption(phone, line("chair_invite"), "#f5eee0", Rect2(0.06, 0.72 if reading else 0.54, 0.88, 0.11), 22)
+	_caption(phone, WINDOW.data.message[LocaleManager.language] if _second_friday() else line("chair_invite"), "#f5eee0", Rect2(0.06, 0.72 if reading else 0.54, 0.88, 0.11), 22)
 	if not reading and not conflict.is_empty():
 		_caption(phone, conflict, "#d8bb91", Rect2(0.06, 0.65, 0.88, 0.075), 17)
 

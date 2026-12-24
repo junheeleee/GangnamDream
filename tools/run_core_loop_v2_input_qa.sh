@@ -70,18 +70,15 @@ GANGNAM_QA_USER_DIR="${isolated_user_dir}" \
   run_qa_limited "${qa_command[@]}" \
     2>&1 | tee "${log_path}"
 
-grep -F "${marker}" "${log_path}" >/dev/null
-runtime_error_pattern='ERROR:|SCRIPT ERROR|Parse Error|Compile Error|Failed to load script'
-if {
-  grep -iE "${runtime_error_pattern}" "${log_path}" 2>/dev/null
-  grep -iE "${runtime_error_pattern}" "${qa_root}/godot.log" 2>/dev/null
-} | grep -viE 'ERROR: [0-9]+ resources still in use at exit' >/dev/null; then
-  echo "Core Loop V2 QA printed an engine/script error despite its success marker:" >&2
-  {
-    grep -iE "${runtime_error_pattern}" "${log_path}" 2>/dev/null
-    grep -iE "${runtime_error_pattern}" "${qa_root}/godot.log" 2>/dev/null
-  } | grep -viE 'ERROR: [0-9]+ resources still in use at exit' \
-    | sed 's/^/  /' >&2
+grep -Fx "${marker}" "${log_path}" >/dev/null
+# A failure can reach only one output. A second grep returning no matches
+# used to hide errors that were present only in the console.
+runtime_error_pattern='ERROR:|SCRIPT ERROR|Parse Error|Compile Error|Failed to load script|ObjectDB instances leaked at exit'
+if grep -iHE "${runtime_error_pattern}" "${log_path}" "${qa_root}/godot.log" >&2; then
+  echo "Core Loop V2 QA reported errors despite its success marker." >&2
+  exit 1
+elif [[ $? -ne 1 ]]; then
+  echo "Core Loop V2 QA could not check both logs." >&2
   exit 1
 fi
 echo "CORE_LOOP_V2_QA_EVIDENCE mode=${mode} log=${log_path} shots=${output_dir}"

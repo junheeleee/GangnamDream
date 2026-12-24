@@ -798,6 +798,10 @@ func _ready() -> void:
 		return
 	if scope == QA_SCOPE_LOCALE_GATE:
 		await _shot_language_gate()
+		if _qa_failed:
+			return
+		# The final story capture can finish during a score or ambience fade.
+		await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 		print("SCREENSHOT_QA_DONE scope=locale-gate dir=%s" % OUT_DIR)
 		get_tree().quit(0)
 		return
@@ -5940,6 +5944,23 @@ func _shot_language_gate() -> void:
 	get_tree().root.add_child.call_deferred(splash)
 	await get_tree().process_frame
 	await _settle(0.7)
+	# Check the rendered buttons, including the second row that used to show
+	# translation notices in place of language codes. Ignore optional packs.
+	var buttons: Dictionary = splash.get("_language_buttons")
+	for code in LocaleManager.SHIPPING_LANGUAGES:
+		var button := buttons.get(code) as Button
+		if not is_instance_valid(button) or not button.is_visible_in_tree() \
+				or button.disabled or button.focus_mode != Control.FOCUS_ALL:
+			_fail("First launch cannot select language %s." % code)
+			return
+		var expected := LocaleManager.get_language_display_name(code) + "\n" + code.to_upper()
+		if button.text.strip_edges() != expected:
+			_fail("First launch language %s has unexpected label %s." % [code, button.text])
+			return
+	var focused := splash.get_viewport().gui_get_focus_owner()
+	if focused == null or focused not in buttons.values():
+		_fail("First launch has no focused language choice.")
+		return
 	await _save("locale_00_first_language_choice")
 	_remove_nodes_by_script("res://scenes/SplashScreen.gd")
 	await _settle(0.25)
@@ -5948,6 +5969,9 @@ func _shot_language_gate() -> void:
 	_set_qa_language("ko")
 	GameState.player_name = LocaleManager.DEFAULT_NAME_EN
 	LocaleManager.set_language("ko")
+	if GameState.player_name != LocaleManager.DEFAULT_NAME_KO:
+		_fail("Reselecting Korean did not restore the Korean default name.")
+		return
 	await _shot_start_menu("ko", "locale_01_korean_start_menu")
 	await _shot_story_event("arc_jiyeon_narrow_room_1", "locale_02_korean_jiyeon_name", "ko", 0.45, true, false, -1, 2, true)
 
@@ -12007,6 +12031,8 @@ func _run_core_loop_v2_modal_priority_component(lang: String, input_mode: String
 		await _dispose_main_game()
 	if not _assert_core_loop_v2_input_purity(input_mode):
 		return false
+	# Both fixtures have closed. Let the mixer release their last UI sounds.
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	print("CORE_LOOP_V2_MODAL_PRIORITY_OK device=%s lang=%s fixture=controlled-w17" % [input_mode, lang])
 	return true
 

@@ -1,6 +1,6 @@
 extends "res://scenes/StoryMode.gd"
 ## Standalone reading of Jiyeon's second-year encounter. No retail calendar or save slots.
-const CUT := "res://tools/jiyeon_twenty/"
+const INVITATION := preload("res://locale/twenty_window.json")
 const FIRST := "arc_y2_twenty_signal"
 const BUS := "arc_y2_twenty_bus"
 const WINDOW := "arc_y1_jiyeon_last_table"
@@ -28,34 +28,15 @@ func _ready() -> void:
 		GameState.start_new_game()
 	GameState.money = OS.get_environment("TWENTY_CASH").to_int()
 	_set_week(63)
-	var originals: Array = _cut_data("ko")
-	var translations: Array = _cut_data(_cut_language)
-	var scenes: Dictionary = _cut_data("audio")
 	BGMPlayer.start()
-	for i in originals.size():
-		var base: Dictionary = originals[i]
-		if _cut_language != "ko":
-			base = DataRegistry._merge_event_overlay(base, translations[i])
-		# The retail formatter recognizes the Korean clause. Keep the new
-		# non-Korean introductions local to these four replies. Custom names
-		# always go through the engine's single-pass formatter unchanged.
-		if i in [2, 3]:
-			var full_name := LocaleManager.localize_player_name(GameState.player_name)
-			var given := LocaleManager.localize_story_player_name(GameState.player_name)
-			for n in [0, 1] if i == 2 else [0, 2]:
-				var reply: Dictionary = base.choices[n]
-				if _cut_language != "ko" and full_name != given:
-					reply.result_text = str(reply.result_text).replace("{name}", full_name)
-				if not full_name in _fmt(reply.result_text):
-					push_error("Wrong introduction: " + base.id)
-					get_tree().quit(1)
-					return
-		DataRegistry.events_by_id[base.id] = base
-		BGMPlayer._scene_audio_events[base.id] = scenes[base.id]
-		BGMPlayer._scene_audio_intents[base.id] = "authored_scene"
-	var table: Dictionary = DataRegistry.find_event(WINDOW).duplicate(true)
-	table.description = _cut_data("window")[_cut_language]
-	DataRegistry.events_by_id[WINDOW] = table
+	for step in ["arc_y2_twenty_message", BUS]:
+		var event: Dictionary = DataRegistry.find_event(step)
+		var full_name := LocaleManager.localize_player_name(GameState.player_name)
+		for n in [0, 2] if step == BUS else [0, 1]:
+			if not full_name in _fmt(event.choices[n].result_text):
+				push_error("Wrong introduction " + step)
+				get_tree().quit(1)
+				return
 	GameState.pending_story_queue = [FIRST]
 	GameState.returning_from_story = false
 	super._ready()
@@ -64,58 +45,11 @@ func _ready() -> void:
 		_drive.call_deferred()
 
 
-func _cut_data(file: String) -> Variant:
-	return JSON.parse_string(FileAccess.get_file_as_string(CUT + file + ".json"))
-
-
 func _set_week(week: int) -> void:
 	GameState.turn = week
 	GameState.year = 2027
 	GameState.month = 1 + ((week - 1) % 48) / 4
 	GameState.week_of_month = 1 + ((week - 1) % 4)
-
-
-func _story_selectable_languages() -> Array[String]:
-	# Opening another language would reload the retail registry mid-cut.
-	return [_cut_language]
-
-
-func _choice_visible(choice: Dictionary, index: int = -1) -> bool:
-	# No FullStoryFlow ledger in a standalone reading. Use its normal predicate.
-	return EventManager._check_conditions(choice.get("conditions", {})) and super._choice_visible(choice, index)
-
-
-func _story_nameplate_hidden() -> bool:
-	# The number on his hand has no name yet.
-	return _current.get("id", "") in [FIRST, BUS] or super._story_nameplate_hidden()
-
-
-func _present_decision_phone(reply := "", answer := "", reading := false) -> void:
-	super._present_decision_phone(reply, answer, reading)
-	if _current.get("id") != WINDOW or not is_instance_valid(_decision_phone) or not reply.is_empty():
-		return
-	# The retail prop carries a separate 19:10 deadline. Mirror this cut's
-	# actual text in both views without changing any old-save language keys.
-	var invitation := str(_current.description).get_slice("\n\n", 1)
-	for label in _decision_phone.find_children("*", "Label", true, false):
-		if label.text == DECISION_PHONE.line("chair_invite"):
-			label.text = invitation.substr(1, invitation.length() - 2)
-			return
-	if not reading:
-		push_error("The photo is missing the new appointment.")
-
-
-func _show_portrait(portrait_id: String, bg_only: bool = false):
-	super._show_portrait(portrait_id, bg_only)
-	if not _portrait_frame.visible or _portrait_remote_inset or not portrait_id.begins_with("jiyeon_"):
-		return
-	# Anchor the hem below the viewport even when the dialogue band is gone.
-	_bust_width = 464
-	_portrait_frame.offset_left = _portrait_base_left()
-	_portrait_frame.offset_right = _portrait_base_right()
-	_portrait_frame.offset_bottom = 22
-	_portrait_frame.offset_top = 22 - _bust_width / _portrait.texture.get_size().aspect()
-	_shade_seated_choice(_showing_choices)
 
 
 func _load_next_event():
@@ -207,10 +141,10 @@ func _drive() -> void:
 			get_tree().quit(1)
 			return
 		if key == WINDOW:
-			var invitation := str(_current.description).get_slice("\n\n", 1)
+			var invitation := str(INVITATION.data.message[_cut_language])
 			var matched := false
 			for label in _decision_phone.find_children("*", "Label", true, false):
-				if label.text == invitation.substr(1, invitation.length() - 2):
+				if label.text == invitation:
 					matched = label.is_visible_in_tree() and label.get_global_rect().end.y <= pick.get_global_rect().position.y
 			if not matched:
 				push_error("The new invitation was missing or crossed the reply rail.")

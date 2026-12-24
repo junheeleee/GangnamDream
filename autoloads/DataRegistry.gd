@@ -17,6 +17,7 @@ const EVENT_PATHS = [
 	"res://content/events/arc_housing_keepsake.json",
 	"res://content/events/ng_plus_events.json",
 	"res://content/events/first_fee.json",
+	"res://content/events/jiyeon_twenty.json",
 	"res://content/events/daeun_store.json",
 	"res://content/events/arc_daeun.json",
 	"res://content/events/arc_specialization.json",

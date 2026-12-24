@@ -88,7 +88,8 @@ jobs:
                content/meta/story_schedule.json systems/StoryScheduler.gd \
                scenes/MainGame.gd tools/story_schedule.py tools/story_order_check.py \
                tools/story_order_reference.json tools/story_order_store.json tools/story_order_room.json \
-               tools/story_order_reunion.json tools/story_order_fee.json tools/StoryOrderRun.* \
+               tools/story_order_reunion.json tools/story_order_fee.json tools/story_order_twenty.json tools/StoryOrderRun.* \
+               content/events/jiyeon_twenty.json systems/YearTwoChoices.gd \
                tools/full_story_policy_run.py .github/workflows/ci.yml; then
             echo "일정표와 판정기, 비교 도구 변경 없음"
           else

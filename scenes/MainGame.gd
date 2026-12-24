@@ -11265,7 +11265,7 @@ func _refresh_arc_box() -> void:
 			"done": f.get("arc_jiyeon_truth_seen", false) or f.get("arc_jiyeon_epilogue_seen", false),
 			"stages": [
 				{"label": _tr("빗길의 사고", "The accident"), "done": f.get("arc_jiyeon_crash_seen", false)},
-				{"label": _tr("정류장의 재회", "The bus stop"), "done": bool(f.get("arc_jiyeon_store_seen", false)) or YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON)},
+				{"label": YEAR_ONE_FILM.jiyeon_second_meeting(_tr("정류장의 재회", "The bus stop")), "done": bool(f.get("arc_jiyeon_store_seen", false)) or YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON)},
 				{"label": _tr("커피 한 잔", "Coffee"), "done": f.get("arc_jiyeon_offer_seen", false)},
 				{"label": _tr("그녀의 세계", "Her world"), "done": f.get("arc_jiyeon_03b_seen", false)},
 				{"label": _tr("진실", "Truth"), "done": f.get("arc_jiyeon_truth_seen", false)},
@@ -23141,13 +23141,13 @@ func _ending_run_summary(ending_id: String) -> String:
 	if YEAR_FIVE.dating_ending(ending_id): return YEAR_FIVE.line("datingRecord")
 	match ending_id:
 		"gangnam_dream_white":
-			return _tr("30억에 도착한 뒤에도 자기 손을 돌아봤다. 사람으로 남으려 한 강남입성.", "Reached ₩3B and still looked back at what those hands had done. Made it to Gangnam still trying to remain human.")
+			return _tr("30억을 쥐고도 자기 손부터 내려다봤다. 부끄러운 돈은 없었다.", "With 3 billion won to his name, he looked down at his own hands first. None of it was money he was ashamed of.")
 		"gangnam_dream":
 			if f.get("startup_exit", false):
-				return _tr("작은 아이디어 하나가 강남드림으로 이어졌다", "One small idea led all the way to the Gangnam Dream.")
-			return _tr("5년의 고군분투 끝에 강남드림을 이뤘다", "After five years of struggle, the Gangnam Dream came true.")
+				return _tr("작은 아이디어 하나를 들고 강남까지 왔다.", "One small idea took him all the way to Gangnam.")
+			return _tr("주머니에 50만원을 넣고 와서, 5년 만에 강남에 닿았다.", "He came with 500,000 won in his pocket. Five years later, he reached Gangnam.")
 		"instant_legend":
-			return _tr("고시원 백수가 첫해에 30억을 만들었다 — 아무도 믿지 않을 것이다", "A jobless goshiwon dweller made 3 billion won in the first year — no one will believe it.")
+			return _tr("고시원에 살던 백수가 첫해에 30억을 벌었다. 말해도 아무도 안 믿을 것이다.", "An unemployed guy living in a goshiwon made 3 billion won in his first year. No one would believe him if he told them.")
 		"burnout":
 			return _tr("강남 야경보다 병실 천장을 먼저 봤다. 서울은 그런 도시다.", "He saw a hospital ceiling before the Gangnam skyline. Seoul is that kind of city.")
 		"mental_break":
@@ -23155,15 +23155,15 @@ func _ending_run_summary(ending_id: String) -> String:
 		"bankruptcy":
 			return _tr("순자산 마이너스 1억. 몇 번을 다시 눌러도 답은 같았다.", "Net worth below negative 100 million won. Every recalculation gave the same answer.")
 		"stable_success":
-			return _tr("강남은 아니었지만 흔들리지 않는 삶을 쌓았다", "Not Gangnam, but he built a life that does not waver.")
+			return _tr("강남은 못 갔지만, 월말마다 계산기를 두드리지 않아도 됐다.", "He didn’t make it to Gangnam, but he no longer had to reach for the calculator at the end of every month.")
 		"ordinary_life":
 			if f.get("daeun_divorced", false):
-				return _tr("다은을 밀어내고도 강남에 닿지 못했다. 남은 것은 그 선택의 기록이었다.", "He pushed Daeun away and still missed Gangnam. What remained was the record of that choice.")
+				return _tr("다은을 밀어내고도 강남에 닿지 못했다.", "He pushed Daeun away and still didn’t reach Gangnam.")
 			if f.get("startup_launched", false):
-				return _tr("창업의 꿈을 꿨지만 결국 평범한 오늘을 선택했다", "He dreamed of a startup, but in the end chose an ordinary today.")
-			return _tr("특별하지 않아도 괜찮다 — 그것도 하나의 삶이다", "It's okay to not be special — that too is a life.")
+				return _tr("창업도 해 봤다. 지금은 다시 회사에 다닌다.", "He tried running his own company. Now he’s back at a regular job.")
+			return _tr("강남은 못 갔지만, 오늘 저녁밥은 맛있었다.", "He didn’t make it to Gangnam, but dinner tonight was good.")
 		"startup_exit":
-			return _tr("작은 아이디어 하나가 첫 엑싯으로 이어졌다", "One small idea became his first startup exit.")
+			return _tr("작은 아이디어로 차린 회사를 처음으로 팔았다.", "He sold his first company, built on one small idea.")
 		"crypto_ghost":
 			if _ending_data.has("gamble_subtitle"):
 				return str(_ending_data["gamble_subtitle"])
@@ -23173,11 +23173,11 @@ func _ending_run_summary(ending_id: String) -> String:
 		"lonely_rich":
 			return _tr("30억은 모였다. 네 자리 식탁에는 혼자였다.", "He reached three billion won. At a table for four, he sat alone.")
 		"political_fix":
-			return _tr("강남이 아닌 더 높은 곳으로 — 정계에 발을 들였다", "Not Gangnam, but somewhere higher — he stepped into politics.")
+			return _tr("강남에 살러 왔다가 국회의원이 됐다.", "He came to live in Gangnam and ended up in the National Assembly.")
 		"investment_master":
-			return _tr("돈이 돈을 버는 법을 깨달았다 — 투자의 달인", "He learned how money makes money — an investment master.")
+			return _tr("살 때마다 왜 샀는지 수첩에 적었다. 그렇게 5년 동안 돈을 모았다.", "Every time he bought, he wrote down why. That’s how he built up his money over five years.")
 		"healthy_retirement":
-			return _tr("강남보다 건강을 택한 선택, 후회 없는 삶", "He chose health over Gangnam — a life without regret.")
+			return _tr("강남은 못 갔지만, 아침마다 한강을 뛴다.", "He didn’t make it to Gangnam, but every morning he jogs along the Han River.")
 		"reputation_legend":
 			return _tr("자산보다 이름이 먼저 강남에 닿았다", "His name reached Gangnam before his assets did.")
 		"empty_house":
@@ -23185,25 +23185,25 @@ func _ending_run_summary(ending_id: String) -> String:
 		"jaehyuk_way":
 			return _tr("최재혁의 방식으로 강남에 입성했다. 거울을 자주 피하게 됐다.", "He entered Gangnam the Choi Jaehyuk way. He started avoiding mirrors.")
 		"with_daeun":
-			return _tr("30억보다 소중한 것을 알게 됐다. 그게 다은이었다.", "He learned what mattered more than three billion won. It was Daeun.")
+			return _tr("30억은 못 모았다. 대신 다은과 저녁을 먹는다.", "He never saved the 3 billion won. But he has dinner with Daeun.")
 		"jiyeon_man":
 			return _tr("다른 세계의 사람이 그를 선택했다. 강남은 그렇게 왔다.", "Someone from another world chose him. That was how Gangnam came to him.")
 		"orthodox_pinnacle":
-			return _tr("가장 정직한 길이 결국 가장 높은 곳으로 이어졌다", "The most honest path led, in the end, to the highest place.")
+			return _tr("월급으로 10억을 넘겼다. 매번 다음 달까지만 버텼다.", "He passed 1 billion won on a salary. Each time, he only held on until the next month.")
 		"unorthodox_legend":
 			return _tr("모두가 실패라 했던 방식으로 서울을 뒤집었다", "He turned Seoul upside down with the method everyone called failure.")
 		"early_retirement":
 			return _tr("충분히 벌었다. 더 이상 돈을 위해 아침을 팔지 않기로 했다.", "He earned enough. He decided to stop selling his mornings for money.")
 		"balanced_life":
-			return _tr("돈만 세지도, 사람만 세지도 않은 생활을 끝까지 만들었다.", "He built a life that made room for both money and people.")
+			return _tr("회사도 다니고 투자도 하고 부업도 했다. 저녁 시간은 비워 뒀다.", "He held a job, invested, and did side work. He kept his evenings free.")
 		"orthodox_hollow":
 			return _tr("성공했다. 그런데 누가 왜 성공했냐고 물으면 대답이 없다.", "He succeeded. But if asked why, he has no answer.")
 		"late_call":
-			return _tr("화해는 늦었지만, 늦었다는 것을 알았기에 의미가 있었다", "The reconciliation came late. Knowing that was what made it matter.")
+			return _tr("강남 대신 창원 가는 기차를 탔다.", "Instead of Gangnam, he took the train to Changwon.")
 		"sangchul_reckoning":
-			return _tr("강남은 포기했다. 대신 아버지를 빚에서 해방시켰다.", "He gave up Gangnam. Instead, he freed his father from debt.")
+			return _tr("강남은 포기했다. 대신 아버지 잘못이 아니었다는 걸 밝혀냈다.", "He gave up on Gangnam. But he proved it was never his father’s fault.")
 		"creator_success":
-			return _tr("구독자가 100만을 넘은 날, 강남보다 더 넓은 세계가 열렸다", "The day subscribers passed one million, a world wider than Gangnam opened.")
+			return _tr("구독자가 백만 명이 됐다. 첫 영상 조회수는 43이었다.", "He reached one million subscribers. His first video got 43 views.")
 		"full_circle":
 			return _tr("임상철에게서 아버지 빚을 되찾았다. 강남과 가족, 둘 다 지켰다.", "He reclaimed his father's debt from Im Sangchul. He kept both Gangnam and family.")
 		"second_love":
@@ -23254,26 +23254,26 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		elif bad:
 			lines.append(_tr("아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.", "His father listened for a long time. “Come down for a visit,” he said. “We can get something to eat.”"))
 		else:
-			lines.append(_tr("아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.", "I call Father twice a month now. Not long, but never broken off."))
+			lines.append(_tr("아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.", "He calls his father twice a month now. The calls aren’t long, but they never stop."))
 	elif fs == "passed":
 		if GameState.flags.get("chose_money_over_father", false):
-			lines.append(_tr("사망 소식을 듣고도 그날은 거래를 택했다. 입금된 5백만원을 확인하고 병동 번호를 다시 찾았다.", "I chose the deal even after I heard that Father had died. I checked the deposit of 5 million won, then looked up the ward's number again."))
+			lines.append(_tr("사망 소식을 듣고도 그날은 거래를 택했다. 입금된 5백만원을 확인하고 병동 번호를 다시 찾았다.", "He heard that his father had died, and still chose the deal that day. He checked the deposit of 5 million won, then looked up the ward’s number again."))
 		elif GameState.flags.get("tried_to_go_to_father", false):
-			lines.append(_tr("사망 소식을 들은 뒤 창원행 열차를 탔다. 빈 병실에 한참 앉아 있다가 돌아왔다.", "I took the train to Changwon after I heard that Father had died. I sat in the empty hospital room for a long time before I came back."))
+			lines.append(_tr("사망 소식을 들은 뒤 창원행 열차를 탔다. 빈 병실에 한참 앉아 있다가 돌아왔다.", "He took the train to Changwon after he heard that his father had died. He sat in the empty hospital room for a long time before he came back."))
 		else:
-			lines.append(_tr("아버지가 떠난 후 창원에 한 번 내려갔다. 아무것도 없는 방에 한참 앉아 있었다.", "After Father passed, I went down to Changwon once. I sat for a long time in an empty room."))
+			lines.append(_tr("아버지가 떠난 후 창원에 한 번 내려갔다. 아무것도 없는 방에 한참 앉아 있었다.", "After his father died, he went down to Changwon once. He sat for a long time in an empty room."))
 	elif fs in ["worried", "health_crisis", "quiet"]:
-		lines.append(_tr("아버지의 번호를 누르다 만 밤이 많았다. 다음에, 다음에 하다가 5년이 갔다.", "Many nights I dialed Father's number and stopped. Next time, next time — and five years passed."))
+		lines.append(_tr("아버지의 번호를 누르다 만 밤이 많았다. 다음에, 다음에 하다가 5년이 갔다.", "Many nights he started dialing his father’s number and stopped. Next time, next time, he said, and five years went by."))
 	else:
-		lines.append(_tr("창원에는 끝내 한 번도 내려가지 못했다.", "I never once made it down to Changwon."))
+		lines.append(_tr("창원에는 끝내 한 번도 내려가지 못했다.", "He never once made it down to Changwon."))
 
 	# 어머니 — 아버지 곁의 또 한 사람 (화해했을 때만 한 줄)
 	lines = people.mother
 	if GameState.flags.get("mother_reconciled", false) or GameState.flags.get("mother_reconnected", false):
 		if good and _father_death_is_monotonic(GameState.flags, false):
-			lines.append(_tr("어머니는 「니 아버지가 봤으면 좋아했을 텐데」라고 하셨다. 이제는 그 말이 아프지 않다.", "Mother said, \"Your father would have loved to see this.\" The words don't sting anymore."))
+			lines.append(_tr("어머니는 「니 아버지가 봤으면 좋아했을 텐데」라고 하셨다. 이제는 그 말이 아프지 않다.", "His mother said, “Your father would have loved to see this.” The words don’t hurt anymore."))
 		else:
-			lines.append(_tr("어머니와는 이제 길게 통화한다. 별 내용은 없다. 근데 그게 필요한 통화라는 걸 안다.", "Mother and I have long calls now. Nothing much to them. But I know they're the calls I needed."))
+			lines.append(_tr("어머니와는 통화가 길어졌다. 저녁에 뭘 먹었는지부터 동네 사람들 얘기까지 듣다 보면 30분이 금방 간다.", "His calls with his mother have gotten longer. By the time she’s gone from what she had for dinner to what the neighbors are up to, thirty minutes are gone."))
 
 	# 한지연 — 세계가 다른 사람과 어디까지 갔는가
 	lines = people.jiyeon
@@ -23297,15 +23297,15 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		elif not married_after.is_empty():
 			lines.append(married_after)
 		elif bad:
-			lines.append(_tr("다 무너진 날에도 한지연은 떠나지 않았다. 「처음부터 돈 보고 만난 거 아니잖아.」", "Even the day everything collapsed, Jiyeon didn't leave. \"I never came for the money in the first place.\""))
+			lines.append(_tr("다 무너진 날에도 한지연은 떠나지 않았다. 「처음부터 돈 보고 만난 거 아니잖아.」", "Even the day everything fell apart, Jiyeon didn’t leave. “I was never with you for the money.”"))
 		else:
-			lines.append(_tr("한지연은 「그러게, 내 눈이 맞았지」라며 웃었다. 그 옆자리가 강남보다 좋다.", "Jiyeon smiled, \"See, my eye was right.\" That seat beside her is better than Gangnam."))
+			lines.append(_tr("한지연은 「그러게, 내 눈이 맞았지」라며 웃었다. 그 옆자리가 강남보다 좋다.", "“See? I was right about you,” Jiyeon said, smiling. He likes the seat beside her better than Gangnam."))
 	elif not VISITS.busan(GameState.turn) and js in ["honest_together", "respected", "trust", "close", "connected", "business_partner", "indebted"]:
-		lines.append(_tr("한지연과는 가끔 만나 커피를 마신다. 서로의 세계를 인정한 사이로 남았다.", "I meet Jiyeon for coffee now and then. We remain people who acknowledged each other's worlds."))
+		lines.append(_tr("지연과는 지금도 가끔 만나 커피를 마신다. 만나면 두 시간은 금방 간다.", "He still meets Jiyeon for coffee now and then. Two hours go by before they know it."))
 	elif js in ["hurt", "disillusioned", "distant", "rejected_help"]:
-		lines.append(_tr("한지연의 SNS를 가끔 본다. 연락은 하지 않는다. 그날의 말을 둘 다 기억하니까.", "I check Jiyeon's social media sometimes. I don't reach out. We both remember what was said that day."))
+		lines.append(_tr("한지연의 SNS를 가끔 본다. 연락은 하지 않는다. 그날의 말을 둘 다 기억하니까.", "He checks Jiyeon’s social media sometimes. He doesn’t write. They both remember what was said that day."))
 	elif js != "unknown":
-		lines.append(_tr("한지연과는 그 이상 가까워지지 못했다. 인연은 거기까지였다.", "Jiyeon and I never grew closer than that. The connection ended there."))
+		lines.append(_tr("한지연과는 그 이상 가까워지지 못했다. 인연은 거기까지였다.", "He and Jiyeon never grew any closer. That was as far as it went."))
 
 	# 김다은
 	lines = people.daeun
@@ -23339,22 +23339,22 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	if not petition.is_empty():
 		lines.append(petition)
 	elif GameState.flags.get("sangchul_used_fully", false):
-		lines.append(_tr("임상철과는 아직도 연락한다. 필요하면 또 쓸 것이다. 그는 그걸 알면서도 전화를 받는다.", "I still keep in touch with Im Sangchul. I'll use him again if I need to. He knows that, and still picks up the phone."))
+		lines.append(_tr("임상철과는 아직도 연락한다. 필요하면 또 쓸 것이다. 그는 그걸 알면서도 전화를 받는다.", "He still keeps in touch with Im Sangchul. He’ll use him again if he needs to. Sangchul knows that, and picks up anyway."))
 	elif GameState.flags.get("sangchul_leveraged", false):
-		lines.append(_tr("임상철의 죄책감은 좋은 지렛대였다. 그 사실이 가끔, 아주 가끔 마음에 걸린다.", "Im Sangchul's guilt made a good lever. That fact catches in my chest sometimes — just sometimes."))
+		lines.append(_tr("임상철의 죄책감은 좋은 지렛대였다. 그 사실이 가끔, 아주 가끔 마음에 걸린다.", "Im Sangchul’s guilt made a good lever. Sometimes, only sometimes, that bothers him."))
 	elif ss in ["trusted", "mentoring", "guardian"]:
 		if good:
 			lines.append(_tr("임상철은 「내가 사람 하나는 잘 본다」며 자기 일처럼 웃었다.", "Im Sangchul laughed as if it were his own. \"I sure know how to read people.\""))
 		elif bad:
-			lines.append(_tr("임상철은 「강남이 뭐라고. 살아 있으면 된 거야」라고 했다. 처음 듣는 부드러운 목소리였다.", "Im Sangchul said, \"Gangnam, who cares. As long as you're alive.\" It was the gentlest I'd ever heard him."))
+			lines.append(_tr("임상철은 「강남이 뭐라고. 살아 있으면 된 거야」라고 했다. 처음 듣는 부드러운 목소리였다.", "“Gangnam, who cares,” Im Sangchul said. “You’re alive. That’s enough.” He had never heard that voice so gentle."))
 		else:
-			lines.append(_tr("임상철 사장과는 지금도 가끔 국밥을 먹는다. 계산은 번갈아 한다.", "I still grab gukbap with Boss Im Sangchul sometimes. We take turns paying."))
+			lines.append(_tr("임상철 사장과는 지금도 가끔 국밥을 먹는다. 계산은 번갈아 한다.", "He still has gukbap with Im Sangchul sometimes. They take turns paying."))
 	elif ss == "cut_off":
-		lines.append(_tr("임상철은 조사를 받고 업계에서 사라졌다. 그 카페 자리가 가끔 생각난다.", "Im Sangchul was investigated and vanished from the industry. That cafe seat comes to mind sometimes."))
+		lines.append(_tr("임상철은 조사를 받고 업계에서 사라졌다. 그 카페 자리가 가끔 생각난다.", "Im Sangchul was investigated and vanished from the business. Sometimes he thinks of that seat in the café."))
 	elif ss == "strained":
-		lines.append(_tr("임상철 사장과는 그 일 이후 연락이 끊겼다.", "Boss Im Sangchul and I lost contact after that incident."))
+		lines.append(_tr("임상철 사장과는 그 일 이후 연락이 끊겼다.", "He and Im Sangchul lost touch after what happened."))
 	elif ss != "unknown":
-		lines.append(_tr("부동산 앞을 지나면 임상철 사장이 보인다. 목례만 하는 사이로 남았다.", "When I pass the realty office, I see Boss Im Sangchul. We remain people who only nod."))
+		lines.append(_tr("부동산 앞을 지나면 임상철 사장이 보인다. 목례만 하는 사이로 남았다.", "When he passes the realty office, he sees Im Sangchul. All they do now is nod."))
 
 	# 최재혁 — 그 제안의 끝
 	lines = people.jaehyuk
@@ -23365,15 +23365,15 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		lines.append(jaehyuk)
 	elif hs == "trusted":
 		if hf.get("felt_jaehyuk_kindness", false):
-			lines.append(_tr("최재혁이 조건 없이 명함을 내밀던 날이 있었다. 그게 진심이었는지는 모른다. 그래도 그날의 그 마음만은 — 진짜였다고 생각한다.", "There was a day Choi Jaehyuk handed me his card, no strings attached. I don't know if it was sincere. But I think that gesture, in that moment, was real."))
+			lines.append(_tr("재혁이 아무 조건 없이 명함을 건네던 날이 가끔 생각난다. 진심이었는지는 지금도 모르겠다. 그래도 그날은 정말 고마웠다.", "Sometimes he thinks of the day Jaehyuk handed him that card and asked for nothing. He still doesn’t know if Jaehyuk meant it. But that day he was truly grateful."))
 		else:
-			lines.append(_tr("최재혁과는 그 뒤로 멀어졌다. 그가 아무 조건 없이 도와줬던 날이 가끔 생각난다.", "Choi Jaehyuk and I drifted apart. I still think sometimes about the day he helped without asking anything in return."))
+			lines.append(_tr("최재혁과는 그 뒤로 멀어졌다. 그가 아무 조건 없이 도와줬던 날이 가끔 생각난다.", "He and Jaehyuk drifted apart after that. He still thinks sometimes of the day Jaehyuk helped him and asked for nothing."))
 	elif hs == "opening_up":
-		lines.append(_tr("최재혁이 자기 이야기를 했던 날이 있었다. 아무한테도 못 했던 말이라고. 그 무게를 기억한다.", "There was a day Choi Jaehyuk told me his story. Said he'd never told anyone. I remember the weight of it."))
+		lines.append(_tr("언젠가 재혁이 아무한테도 못 한 얘기라며 자기 사정을 털어놓은 적이 있다. 그날 들은 얘기를 아직도 기억한다.", "Jaehyuk once told him something about himself, something he said he’d never told anyone. He still remembers what he heard that day."))
 	elif hs in ["suspect", "retreating", "guarded"]:
-		lines.append(_tr("최재혁과는 적당한 거리를 유지했다. 그게 맞았던 것 같다.", "I kept a careful distance from Choi Jaehyuk. I think that was right."))
+		lines.append(_tr("최재혁과는 적당한 거리를 유지했다. 그게 맞았던 것 같다.", "He kept his distance from Jaehyuk. He thinks that was right."))
 	elif hs != "unknown":
-		lines.append(_tr("최재혁에게서 가끔 연락이 온다. 받을지 말지는 그때그때 다르다.", "Choi Jaehyuk reaches out now and then. Whether I answer depends on the day."))
+		lines.append(_tr("최재혁에게서 가끔 연락이 온다. 받을지 말지는 그때그때 다르다.", "Jaehyuk still calls now and then. Whether he answers depends on the day."))
 
 	lines = people.hyunsu
 	var hyunsu := YEAR_FIVE.hyunsu_afterword()
@@ -23540,18 +23540,18 @@ func _ending_next_run_hints(parent: Control):
 	var hints: Array = LIFE_REVIEW.hints() if FULL_STORY_FLOW.is_full_run() else []
 
 	if total < 1_000_000_000.0 and GameState.investment_skill < 50:
-		hints.append(_tr("투자 기술을 먼저 키웠다면 결과가 달랐을까요?", "Would the result differ if you grew your investing skill first?"))
+		hints.append(_tr("투자 공부를 먼저 했다면 어땠을까?", "What if he had learned to invest first?"))
 
 	# The profile already counts this ending. A repeat save may also be
 	# opened without the original profile, so keep its own starting flags.
 	var runs := int(MetaProgression.data.get("total_runs", 0))
 	if runs <= 1 and not f.get("is_repeat_run", false) and not f.get("is_veteran_run", false):
 		if f.get("sangchul_truth_known", false) or f.get("father_confession_heard", false):
-			hints.append(_tr("다시 시작한다면, 임상철을 처음부터 다르게 대할 수 있을지 모른다...", "If you start over, maybe you can treat Im Sangchul differently from the start..."))
+			hints.append(_tr("임상철을 만난 첫날부터 다르게 대했다면 어땠을까?", "What if he had treated Im Sangchul differently from the day they met?"))
 		if _father_death_is_monotonic(f):
-			hints.append(_tr("다시 시작한다면, 아버지 전화를 먼저 받을 수 있을지 모른다...", "If you start over, maybe you can answer Father's call first..."))
+			hints.append(_tr("아버지에게 조금 더 일찍 전화했다면 어땠을까?", "What if he had called his father a little sooner?"))
 		if f.get("daeun_let_her_go", false):
-			hints.append(_tr("다시 시작한다면, 다은을 처음부터 놓치지 않을 수 있을지 모른다...", "If you start over, maybe you won't lose Daeun from the start..."))
+			hints.append(_tr("그때 다은을 붙잡았다면 어땠을까?", "What if he had asked Daeun to stay?"))
 
 	if hints.is_empty():
 		return
@@ -23692,7 +23692,7 @@ func _ending_playstyle(parent: Control):
 	if peak >= 100_000_000.0 and final_total < peak * 0.9:
 		var kept_pct: int = int(round(clampf(final_total / peak, 0.0, 1.0) * 100.0))
 		parent.add_child(_wrap_label(
-			_tr("  최고 자산 %s 중 결말에 %d%% 지킴", "  Peak assets %s — kept %d%% at the end") % [GameState.format_money(peak), kept_pct],
+			_tr("  가장 많았을 때 %s · 끝에 남은 돈 %d%%", "  At his peak %s · %d%% left at the end") % [GameState.format_money(peak), kept_pct],
 			12, "#7a8496"))
 
 func _full_story_cash_signed(amount: float) -> String:

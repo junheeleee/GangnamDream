@@ -16,6 +16,8 @@ const KNEE_CG_OWNERS := {
 # other story CG keeps single-owner enforcement.
 const ALLOWED_STORY_CG_CONTINUITY := {
 	# Each shot has two mutually exclusive versions of the same moment.
+	# A save made during the earlier accident still shows the same impact and exit.
+	"cg_jiyeon_crash": ["arc_jiyeon_01_crash", "arc_y2_twenty_signal"],
 	# The old owners can still be resumed from a pre-store manual save.
 	"cg_demo_daeun_first_kindness": ["ep4_tuna", "arc_daeun_01_meet"],
 	"cg_daeun_regular_bunsik": ["ep4_bus#choice0", "arc_daeun_02_regular#choice0"],
@@ -76,6 +78,7 @@ func _ready() -> void:
 func _check_story_mode_cg() -> void:
 	await _check_story_event_cg("arc_intro_01_meal", "cg_demo_first_interview")
 	await _check_story_event_cg("arc_jiyeon_01_crash", "cg_jiyeon_crash")
+	await _check_story_event_cg("arc_y2_twenty_signal", "cg_jiyeon_crash")
 	await _check_story_event_cg("arc_daeun_01_meet", "cg_demo_daeun_first_kindness")
 	await _check_story_event_cg("arc_father_01_call", "cg_demo_father_first_call")
 	await _check_story_event_cg("arc_season_sea_daeun_decision", "cg_romance_sea_daeun")
@@ -183,12 +186,12 @@ func _check_story_event_cg(event_id: String, cg_id: String) -> void:
 	if reveal_paragraph > 0:
 		if bg_img != null and bg_img.texture != null and bg_img.texture.resource_path == expected_path:
 			_failures.append("StoryMode revealed %s before paragraph %d" % [event_id, reveal_paragraph])
-		if event_id == "arc_jiyeon_01_crash":
+		if event_id in ALLOWED_STORY_CG_CONTINUITY["cg_jiyeon_crash"]:
 			var impact := ImageRegistry.get_background("sinchon_crash_impact_rain_dusk")
 			if reveal_paragraph != 2 or not await _advance_story_to_source_paragraph(story, event_id, 1) \
 					or bg_img == null or bg_img.texture == null or bg_img.texture.resource_path != impact \
 					or (story.get("_portrait_frame") as Control).visible:
-				_failures.append("M03 impact prematurely showed the driver's exit")
+				_failures.append("%s prematurely showed the driver or missed the impact" % event_id)
 		if not await _advance_story_to_source_paragraph(
 				story, event_id, reveal_paragraph):
 			remove_child(story)

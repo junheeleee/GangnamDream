@@ -21,11 +21,11 @@
   {
     "id": "arc_jiyeon_wedding_guest_list",
     "title": "The Empty Side",
-    "description": "The seating chart was laid out neatly.\n\nThe bride's list was full of people everyone had heard of. Some would come to congratulate Jiyeon. Others would come to be seen at Chairman Han's daughter's wedding.\n\nThe groom's side was almost empty. {name} wrote his parents' names, then held the pen for a long time. He couldn't think of anyone else.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\"",
+    "description": "The place cards on the table were crowded on one side.\n\nMany of the names on the bride's side were people everyone had heard of. Some would come to congratulate Jiyeon. Others would come to be seen at Chairman Han's daughter's wedding.\n\nApart from his parents' seats, the groom's side was almost empty. {name} tried to think of someone else to invite. No one came to mind.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\"",
     "choices": [
       {
-        "text": "\"If there isn't, there isn't.\" Leave the blanks as they are",
-        "result_text": "{name} put down the pen. He didn't want to make up names of people who wouldn't come.\n\nJiyeon looked from one list to the other, then at {name}. \"That's so like you, Oppa.\" It sounded like praise, but she wasn't smiling."
+        "text": "\"If there isn't, there isn't.\" Leave the empty seats as they are",
+        "result_text": "{name} didn't want to make cards for people who wouldn't come.\n\nJiyeon looked from the bride's side to the groom's, then at {name}. \"That's so like you, Oppa.\" It sounded like praise, but she wasn't smiling."
       },
       {
         "text": "\"There must be a way to fill it.\" Think of how to find more guests",
@@ -33,7 +33,7 @@
       }
     ],
     "description_if_known": {
-      "hyunsu_reconnected": "The seating chart was laid out neatly.\n\nThe bride's list was full of people everyone had heard of. The groom's side was almost empty.\n\n{name} wrote Hyunsu's name under his parents'. After that he couldn't think of anyone else. Hyunsu, at least, would definitely come.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\""
+      "hyunsu_reconnected": "The place cards on the table were crowded on one side.\n\nMany of the names on the bride's side were people everyone had heard of. The groom's side was almost empty.\n\nHyunsu's card sat next to his parents'. {name} couldn't think of anyone after that. Hyunsu, at least, would definitely come.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\""
     }
   },
   {
@@ -134,11 +134,11 @@
   {
     "id": "arc_jiyeon_wedding_guest_list_father_passed",
     "title": "The Empty Side",
-    "description": "The seating chart was laid out neatly.\n\nThe bride's list was full of people everyone had heard of. The groom's side was almost empty.\n\n{name} wrote his mother's name. He was about to write his father's beside it when the pen stopped. For a moment he had forgotten that he was gone.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\"",
+    "description": "The place cards on the table were crowded on one side.\n\nMany of the names on the bride's side were people everyone had heard of. The groom's side was almost empty.\n\nThere was no card for his father next to his mother's, and {name} thought someone had left it out. For a moment he had forgotten that he was gone.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\"",
     "choices": [
       {
-        "text": "\"If there isn't, there isn't.\" Leave the blanks as they are",
-        "result_text": "{name} put down the pen. He didn't want to make up names of people who wouldn't come.\n\nJiyeon looked from one list to the other, then at {name}. \"That's so like you, Oppa.\" It sounded like praise, but she wasn't smiling."
+        "text": "\"If there isn't, there isn't.\" Leave the empty seats as they are",
+        "result_text": "{name} didn't want to make cards for people who wouldn't come.\n\nJiyeon looked from the bride's side to the groom's, then at {name}. \"That's so like you, Oppa.\" It sounded like praise, but she wasn't smiling."
       },
       {
         "text": "\"There must be a way to fill it.\" Think of how to find more guests",
@@ -146,7 +146,7 @@
       }
     ],
     "description_if_known": {
-      "hyunsu_reconnected": "The seating chart was laid out neatly.\n\nThe bride's list was full of people everyone had heard of. The groom's side was almost empty.\n\n{name} wrote his mother's name, and Hyunsu's below it. He was about to write his father's beside his mother's when the pen stopped. For a moment he had forgotten that he was gone.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\""
+      "hyunsu_reconnected": "The place cards on the table were crowded on one side.\n\nMany of the names on the bride's side were people everyone had heard of. The groom's side was almost empty.\n\nHyunsu's card sat next to his mother's. {name} thought his father's card was missing from between them. For a moment he had forgotten that he was gone.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\""
     }
   }
 ]

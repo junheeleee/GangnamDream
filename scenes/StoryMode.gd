@@ -3191,7 +3191,7 @@ func _apply_story_resume_context(context: Dictionary) -> void:
 			# Reaching the rail proves its pre-choice interaction already ended.
 			_interaction_before_choices_done = str(_current.id)
 			_restore_story_paragraph(context, false)
-			if str(_current.get("id", "")) in [M03_JIYEON_CRASH, M27_JAEHYUK_PITCH]:
+			if str(_current.get("id", "")) in [M03_JIYEON_CRASH, YEAR_TWO.TWENTY_SIGNAL, M27_JAEHYUK_PITCH]:
 				_maybe_reveal_event_cg(_event_cg_reveal_paragraph)
 			elif str(_current.get("id", "")) in [SINCHON_REUNION, SINCHON_OFFER]:
 				_maybe_change_event_background(1)
@@ -3228,6 +3228,10 @@ func _restore_story_result(context: Dictionary) -> void:
 	_pending_follow_up = str(context.get(
 		"pending_follow_up", _choice_follow_up_id(
 			choice, str(_current.get("id", "")), choice_index)))
+	# An old result-page save can still name the late-night scene before
+	# close_result has handed anything to the story queue.
+	if not _read_only_replay and _pending_follow_up == FULL_STORY_FLOW.CASINO_CLOCKS:
+		_pending_follow_up = FULL_STORY_FLOW.live_follow_up_id(_pending_follow_up)
 	if GameState.chapter5_causal_is_owned_event(str(_current.get("id", ""))):
 		# The W217 source still carries an old immediate follow-up to the W219
 		# decision. Exact-week routing owns every Chapter 5 edge, including resume.
@@ -7501,7 +7505,7 @@ func _render_current():
 	# 초상화 + 이름표 — bg_focus:true 장면은 배경만(초상화 생략)
 	var pid := _resolved_event_portrait_id()
 	var bg_only := bool(_current.get("bg_focus", false)) or _current_uses_cg \
-		or str(_current.get("id", "")) == M03_JIYEON_CRASH
+		or str(_current.get("id", "")) in [M03_JIYEON_CRASH, YEAR_TWO.TWENTY_SIGNAL]
 	if _event_portrait_revealed:
 		_show_portrait(pid, bg_only)
 	else:
@@ -7560,7 +7564,7 @@ func _start_first_paragraph() -> void:
 	_start_typing(_paragraphs[_para_index])
 
 func _resume_first_year_room_only() -> bool:
-	return _current.get("id") in [DECISION_PHONE.TABLE, _object_insert.BROKER, _object_insert.CLERK, _object_insert.HALLWAY_MEETING, M03_JIYEON_CRASH]
+	return _current.get("id") in [DECISION_PHONE.TABLE, _object_insert.BROKER, _object_insert.CLERK, _object_insert.HALLWAY_MEETING, M03_JIYEON_CRASH, YEAR_TWO.TWENTY_SIGNAL]
 
 func _play_current_paragraph_audio(paragraph_index: int) -> void:
 	var event_id := str(_current.get("id", ""))
@@ -7641,7 +7645,7 @@ func _event_background_id_for_paragraph(paragraph_index: int) -> String:
 		return FIRST_SAVINGS_BANK_OVERVIEW
 	# All three routes share the impact, but have different prose lengths.
 	# Keep the map exact instead of adding placeholder paragraphs to the source.
-	if paragraph_index == 1 and str(_current.get("id", "")) == M03_JIYEON_CRASH:
+	if paragraph_index == 1 and str(_current.get("id", "")) in [M03_JIYEON_CRASH, YEAR_TWO.TWENTY_SIGNAL]:
 		return M03_CRASH_IMPACT
 	if _event_paragraph_backgrounds.is_empty():
 		return ""
@@ -9449,7 +9453,7 @@ func _show_portrait(portrait_id: String, bg_only: bool = false):
 	# 초상화 이미지가 실제로 있을 때만 액자 표시. 없으면(배경전용/플레이스홀더) 프레임 통째로 숨김.
 	if path != "" and ImageRegistry.has_texture(path):
 		_portrait.texture = ImageRegistry.load_texture(path)
-		if (portrait_id.begins_with("jaehyuk_reunion_") or portrait_id == "director_jo") and not _portrait_remote_inset and _portrait.texture:
+		if (portrait_id.begins_with("jaehyuk_reunion_") or portrait_id == "director_jo" or (portrait_id.begins_with("jiyeon_") and str(_current.get("id", "")).begins_with("arc_y2_twenty_"))) and not _portrait_remote_inset and _portrait.texture:
 			# Keep the hem below the screen and both sleeves clear of the choice rail.
 			_bust_width = 464
 			_portrait_frame.offset_left = _portrait_base_left()

@@ -16,6 +16,17 @@ from zh_translation_audit import _legacy_fixture_names as legacy_fixture
 
 
 class ExchangeTests(unittest.TestCase):
+    def test_twenty_repair_receipts(self):
+        for language, amount, wrong in (("ja", "三万七千ウォン", "三万三千ウォン"),
+                                        ("zh-CN", "三万七千韩元", "三万三千韩元"),
+                                        ("zh-TW", "三萬七千韓元", "三萬三千韓元")):
+            leaf = tool.Leaf("events", "arc_y2_twenty_message", "content/events/jiyeon_twenty.json",
+                             ("title",), "삼만 칠천 원", "events")
+            self.assertEqual(tool.translation_errors(leaf, language, amount), [])
+            for changed in (wrong, "−" + amount, amount + " " + amount):
+                self.assertTrue(tool.translation_errors(leaf, language, changed), changed)
+
+
     def test_cafe_followups_retain_amounts_people_and_names(self):
         # Exercise the leaf checks directly, independent of the accepted receipts.
         cases = (
