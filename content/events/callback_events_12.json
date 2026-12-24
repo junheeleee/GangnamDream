@@ -41,6 +41,7 @@
   },
   {
     "id": "callback_jiyeon_refused_coffee_echo",
+    "background": "cafe",
     "title": "커피 거절 이후",
     "description": "지연이 커피라도 사겠다고 했을 때 {name}은 괜찮다며 먼저 가 버렸다. 한 달 전 일이다.\n\n오늘 카페에 들어갔다가 지연과 마주쳤다. 지연이 어색하게 웃었다.",
     "category": "relationship",
@@ -163,6 +164,7 @@
   },
   {
     "id": "callback_daeun_kept_distance_echo",
+    "background": "convenience_night",
     "title": "참치를 권해 준 사람",
     "description": "두 달 전, 삼각김밥이 1+1이라고 알려 준 사람에게 {name}은 고맙다는 인사만 하고 편의점을 나왔다.\n\n오늘 편의점 문을 열자 계산대에서 그때 그 목소리가 들렸다. “어서 오세요.”",
     "category": "relationship",

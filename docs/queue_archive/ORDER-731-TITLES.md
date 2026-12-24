@@ -2087,3 +2087,5 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 
 - 바로 전 8ce04f1d0의 CI 51579305502는 두 작업과 전체가 통과했다. 사용자 지정 PR #122 f4f794925의 7편 31칸과 지연의 카페 답변 한 칸을 반영한다. 마지막 주 본문·238주 달력의 중복, 이름 교환, 지연의 말투와 장소, 기억한 시점, 예식장의 서류 묘사를 확인한다.
 - 만지는 파일은 content/events 및 en·ja·zh-CN·zh-TW의 arc_drama.json, callback_events_12.json, callback_events_45.json, callback_chapter_themes.json, locale/jiyeon_speech.json, tools/ScreenshotQA.gd, content/meta/full_game_localization.json, tools/full_game_volume_baseline.json과 필요할 경우 content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md다. 작업 기록은 이 파일과 docs/CODEX_QUEUE.md, docs/WORK_LOG.md, CLAUDE.md에 남긴다. 기존 선택·효과·일정표와 예식장 그림 및 대사는 유지한다.
+
+- 화면 대조 중 번체 중국어에서 다은이 참치를 권한 편의점 회상에 카페가 뜨는 문제를 확인했다. 한국어와 영어의 장소 단어에 의존하던 두 회상은 content/events/callback_events_12.json에서 편의점·카페를 직접 지정한다. tools/StoryBackgroundContextCheck.gd에서 두 선택 전후의 배경과 환경음을 5개 언어로 함께 검사한다.
