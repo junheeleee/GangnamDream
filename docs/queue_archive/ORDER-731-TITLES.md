@@ -2193,3 +2193,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 수정 전후 5언어 245조합에서 순서가 뒤바뀐 60개와 대기가 빠진 90개를 바로잡았다. 104·105주 송금과 모든 거절 95개는 장면, 금액, 예약이 같았다. 수정 후 저장 상태를 665번 복원했다. 별도로 수정 전 경고까지 본 시험 저장 120개에서 경고와 환급이 반복되지 않았다.
 - 80주 명함부터 121주 보증 답변까지 직장 경로 150조합에서 신고·돈 요구·동업·두 송금액에 따른 검거 기사 선택과 보증 거절·승낙·무응답을 확인했다. 실제 15판은 기존 기록을 읽었다. 245조합과 150조합은 다른 사건이 끼어들지 않게 준비한 시험이다. 근거는 build/schedule731/pitch88의 comparison.log, endcheck.log, review.md다.
 - 이전 언어 화면과 확인 창 입력 검사는 원격 CI 51675433600, 51679302340에서 모두 통과했다. 이번 변경은 검사에서 빠졌던 장면 세 가지를 복구한 뒤 로컬 영향 검사 114종을 통과했다. 수정 전후 일정에서 뽑는 장면 347개, 전체 시작점 428개와 연결 장면 포함 599개가 일치했다. 시험에서 반환문을 하나씩 지울 때 해당 장면만 정확히 빠졌다. 다음에는 원격의 240주 비교와 전체 검사를 확인한다. 새 설계 결정은 없다.
+
+### 2026-12-25 [~] 비유 복원과 첫인사 성명
+
+- 착수. 사용자 지정 b5d9e00b2의 40사건 61칸과 지연 첫날밤 말투를 함께 반영한다. ac4e8d465의 첫인사를 현재 다섯 언어에 대조한다. 결말 파일과 브랜치의 다른 제안은 제외한다.
+- 만지는 파일은 지정한 content/events 및 네 언어 대응 파일, locale/jiyeon_speech.json, content/meta/full_game_localization.json과 필요한 경우 release_content_inventory.json, tools/full_game_volume_baseline.json, autoloads/LocaleManager.gd, tools/CommunicationPhoneCheck.gd, 이 기록과 docs/CODEX_QUEUE.md, docs/WORK_LOG.md, CLAUDE.md다.
