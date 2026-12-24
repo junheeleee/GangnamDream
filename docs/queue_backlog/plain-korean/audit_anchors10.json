@@ -1,0 +1,16 @@
+[
+ {
+  "file": "content/meta/scene_presuppositions.json",
+  "event": "callback_asked_hyunsu_next_echo",
+  "before": "다음 시험 날짜를 물었다",
+  "after": "시험에 떨어지고 시간표를 뗐다는 현수",
+  "pack": "event_texts10.json"
+ },
+ {
+  "file": "content/meta/scene_presuppositions.json",
+  "event": "callback_jaehyuk_felt_kindness_echo",
+  "before": "재혁이 먼저 고개를 까딱했다",
+  "after": "재혁은 멀리서부터 손을 흔들었다",
+  "pack": "event_texts11.json"
+ }
+]

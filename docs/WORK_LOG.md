@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- Claude: 읽을 목록의 마지막 119개를 다 읽고 88개(450칸)를 5개 국어로 다시 씀. 지난 선택을 떠올리는 장면이 대부분. 앞 장면과 말이 안 맞던 회상 11개도 바로잡음. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED7-2026-12-24.md`.
 - Claude: 많이 나온 순서로 사건 59개를 더 읽고 29개(100칸)를 5개 국어로 다시 씀. 다은의 고향·청혼·결혼식, 상철의 모임, 5년 차 발령이 중심. 결혼식 본문의 ‘화면 왼쪽’ 같은 말도 뺌. 남은 것은 119개. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED6-2026-12-24.md`.
 - Claude: 많이 나온 순서로 사건 64개를 더 읽고 22개(94칸)를 5개 국어로 다시 씀. 마지막 해의 새벽, 아버지 부고, 3년 차 상철 뒷이야기가 중심. 남은 것은 178개. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED5-2026-12-24.md`.
 - Claude: 5년 차 계약 장면 38개를 읽고 33개(252칸)를 5개 국어로 다시 씀. 계약서가 온 날부터 네 사람 회의, 접수 창구, 마지막 서명까지. 검사 문구를 고칠 곳과 정할 것은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED4-2026-12-24.md`.

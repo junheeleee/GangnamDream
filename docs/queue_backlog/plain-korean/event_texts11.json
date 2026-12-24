@@ -1,0 +1,1836 @@
+{
+ "callback_jaehyuk_felt_kindness_echo": {
+  "/description": {
+   "ko": "이력서를 보내 보라며 재혁이 준 명함은 아직 지갑에 있었다.\n\n오늘 재혁을 다시 만났다. 재혁은 멀리서부터 손을 흔들었다.",
+   "en": "The business card Jaehyuk had given him, telling him to send his résumé, was still in his wallet.\n\nToday {name} met Jaehyuk again. Jaehyuk started waving from far away.",
+   "ja": "履歴書を送ってみろと言ってジェヒョクがくれた名刺は、まだ財布に入っていた。\n\n今日、またジェヒョクに会った。ジェヒョクは遠くから手を振っていた。",
+   "zh-CN": "宰赫让他把简历发过去时给的那张名片，还在钱包里。\n\n今天，又见到了宰赫。宰赫老远就挥起手来。",
+   "zh-TW": "宰赫讓他把履歷發過去時給的那張名片，還在皮夾裡。\n\n今天，又見到了宰赫。宰赫老遠就揮起手來。"
+  },
+  "/choices/0/text": {
+   "ko": "“그때 고마웠어.”",
+   "en": "\"Thanks for that time.\"",
+   "ja": "「あのときはありがとな」",
+   "zh-CN": "“上次谢了。”",
+   "zh-TW": "「上次謝了。」"
+  },
+  "/choices/0/result_text": {
+   "ko": "“야, 됐어. 고마우면 밥이나 사.”\n\n재혁이 {name}의 등을 툭 쳤다.",
+   "en": "\"Oh, forget it. If you're grateful, buy me a meal.\"\n\nJaehyuk slapped {name} on the back.",
+   "ja": "「いいって。ありがたいなら飯おごれよ」\n\nジェヒョクが{name}の背中をぽんとたたいた。",
+   "zh-CN": "“行了行了。真要谢，就请我吃饭。”\n\n宰赫拍了一下{name}的背。",
+   "zh-TW": "「行了行了。真要謝，就請我吃飯。」\n\n宰赫拍了一下{name}的背。"
+  },
+  "/choices/1/text": {
+   "ko": "같이 손만 흔든다",
+   "en": "Just wave back",
+   "ja": "手だけ振り返す",
+   "zh-CN": "只挥了挥手",
+   "zh-TW": "只揮了揮手"
+  },
+  "/choices/1/result_text": {
+   "ko": "재혁은 전화를 받으면서 지나갔다. 바쁜 것 같았다.\n\n저만치 가서는 뒤돌아보고 손을 또 흔들었다.",
+   "en": "Jaehyuk went by talking on the phone. He seemed busy.\n\nA little way off, he turned around and waved again.",
+   "ja": "ジェヒョクは電話をしながら通り過ぎた。忙しそうだった。\n\n少し行ったところで振り返って、また手を振った。",
+   "zh-CN": "宰赫打着电话走了过去。好像很忙。\n\n走出一段路，他又回头挥了挥手。",
+   "zh-TW": "宰赫打著電話走了過去。好像很忙。\n\n走出一段路，他又回頭揮了揮手。"
+  }
+ },
+ "callback_sangchul_deflected_echo": {
+  "/description": {
+   "ko": "상철이 자기 얘기를 꺼냈을 때 {name}은 첫 아파트가 얼마였냐고 물었다. 상철은 냅킨에 숫자를 써 줬고, 얘기는 거기서 끝났다.\n\n오늘 다시 임상철과 마주 앉았다.",
+   "en": "When Sangchul had begun to talk about himself, {name} asked how much his first apartment had cost. Sangchul wrote some numbers on a napkin, and that was the end of the story.\n\nToday {name} sat across from Im Sangchul again.",
+   "ja": "サンチョルが自分の話を始めたとき、{name}は最初のマンションはいくらだったのかと聞いた。サンチョルはナプキンに数字を書いてくれて、話はそこで終わった。\n\n今日、またイム・サンチョルと向かい合って座った。",
+   "zh-CN": "相哲说起自己的事时，{name}问的却是第一套公寓多少钱。相哲在餐巾纸上写了几个数字，话就到此为止了。\n\n今天，又和林相哲面对面坐下了。",
+   "zh-TW": "相哲說起自己的事時，{name}問的卻是第一套公寓多少錢。相哲在餐巾紙上寫了幾個數字，話就到此為止了。\n\n今天，又和林相哲面對面坐下了。"
+  },
+  "/choices/0/text": {
+   "ko": "이번에는 상철의 옛날얘기를 듣고 싶다고 한다",
+   "en": "Say he'd like to hear about the old days this time",
+   "ja": "今度は、サンチョルの昔の話が聞きたいと言う",
+   "zh-CN": "说这次想听听相哲以前的事",
+   "zh-TW": "說這次想聽聽相哲以前的事"
+  },
+  "/choices/0/result_text": {
+   "ko": "“그게 궁금해?” 상철은 잔을 천천히 돌리다가 얘기를 시작했다.\n\n처음 듣는 얘기가 많았다. 그런데 중간중간 건너뛰는 데가 있었다.",
+   "en": "\"You want to know about that?\" Sangchul turned his glass slowly, then began to talk.\n\nMost of it was new to {name}. But here and there, he skipped over something.",
+   "ja": "「それが気になるのか？」サンチョルはグラスをゆっくり回してから、話し始めた。\n\n初めて聞く話が多かった。ただ、ところどころ飛ばしているところがあった。",
+   "zh-CN": "“你想知道这个？”相哲慢慢转着杯子，说了起来。\n\n有很多是第一次听到的。只是，中间有些地方被他跳过去了。",
+   "zh-TW": "「你想知道這個？」相哲慢慢轉著杯子，說了起來。\n\n有很多是第一次聽到的。只是，中間有些地方被他跳過去了。"
+  },
+  "/choices/1/text": {
+   "ko": "이번에도 집값 얘기만 한다",
+   "en": "Stick to housing prices again",
+   "ja": "今度も家の値段の話だけする",
+   "zh-CN": "这次还是只聊房价",
+   "zh-TW": "這次還是只聊房價"
+  },
+  "/choices/1/result_text": {
+   "ko": "상철도 그쪽이 편한 것 같았다.\n\n{name}은 상철이 부르는 숫자를 받아 적었다. 옛날얘기는 다시 나오지 않았다.",
+   "en": "Sangchul seemed more comfortable that way, too.\n\n{name} wrote down the numbers he gave. The old days didn't come up again.",
+   "ja": "サンチョルも、そのほうが楽そうだった。\n\n{name}はサンチョルの言う数字を書き取った。昔の話はもう出てこなかった。",
+   "zh-CN": "相哲好像也觉得这样更自在。\n\n{name}把相哲说的数字记了下来。以前的事，再也没有提起。",
+   "zh-TW": "相哲好像也覺得這樣更自在。\n\n{name}把相哲說的數字記了下來。以前的事，再也沒有提起。"
+  }
+ },
+ "callback_cafe_humiliated_echo": {
+  "/description": {
+   "ko": "카페에서 계산을 틀려 망신을 당한 지 두 달이 됐다.\n\n오늘 부동산 설명회에서 옆에 앉은 사람이 {name}에게 물었다. “그럼 내 돈은 실제로 얼마나 들어가는 거예요?”",
+   "en": "Two months had passed since {name} got the math wrong at the café and was humiliated.\n\nToday, at a real estate briefing, the person sitting next to him asked, \"So how much of my own money would I actually need?\"",
+   "ja": "カフェで計算を間違えて恥をかいてから、二か月がたった。\n\n今日、不動産の説明会で、隣に座った人が{name}に聞いた。「じゃあ、自分のお金は実際いくらかかるんですか？」",
+   "zh-CN": "在咖啡馆算错账、丢了脸，已经过去两个月。\n\n今天，在房地产说明会上，坐在旁边的人问{name}：“那自己实际要出多少钱呢？”",
+   "zh-TW": "在咖啡廳算錯帳、丟了臉，已經過去兩個月。\n\n今天，在房地產說明會上，坐在旁邊的人問{name}：「那自己實際要出多少錢呢？」"
+  },
+  "/choices/0/text": {
+   "ko": "종이에 하나씩 빼 가며 계산한다",
+   "en": "Work it out step by step on paper",
+   "ja": "紙に書いて、一つずつ引いて計算する",
+   "zh-CN": "在纸上一项一项减着算",
+   "zh-TW": "在紙上一項一項減著算"
+  },
+  "/choices/0/result_text": {
+   "ko": "집값에서 전세금을 빼고, 대출을 뺐다. 그날 밤 수첩에 몇 번이나 다시 해 본 계산이었다.\n\n이번에는 맞았다.",
+   "en": "He took the jeonse deposit off the price, then the loan. He had done this sum over and over in his notebook that night.\n\nThis time he got it right.",
+   "ja": "家の値段からチョンセの保証金を引いて、ローンを引いた。あの夜、手帳で何度もやり直した計算だった。\n\n今度は合っていた。",
+   "zh-CN": "房价减去全租保证金，再减去贷款。那天夜里，他在手册上反复算过这笔账。\n\n这次算对了。",
+   "zh-TW": "房價減去全租保證金，再減去貸款。那天夜裡，他在手冊上反覆算過這筆帳。\n\n這次算對了。"
+  },
+  "/choices/1/text": {
+   "ko": "아는 척하고 대충 대답한다",
+   "en": "Pretend to know and give a rough answer",
+   "ja": "知ったかぶりをして適当に答える",
+   "zh-CN": "装懂，随便答一句",
+   "zh-TW": "裝懂，隨便答一句"
+  },
+  "/choices/1/result_text": {
+   "ko": "“1억쯤이면 될걸요.” 옆 사람은 고개를 끄덕이며 받아 적었다.\n\n{name}은 집에 와서 다시 계산해 봤다. 또 틀렸다.",
+   "en": "\"About 100 million won should do it.\" The person nodded and wrote it down.\n\nBack home, {name} did the math again. He was wrong again.",
+   "ja": "「1億ウォンくらいあればいけますよ」隣の人はうなずいて書き留めた。\n\n{name}は家に帰って計算し直した。また間違っていた。",
+   "zh-CN": "“1亿韩元左右就够了吧。”旁边的人点着头记了下来。\n\n{name}回到家重新算了一遍。又算错了。",
+   "zh-TW": "「1億韓元左右就夠了吧。」旁邊的人點著頭記了下來。\n\n{name}回到家重新算了一遍。又算錯了。"
+  }
+ },
+ "callback_cafe_learned_humility_test": {
+  "/description": {
+   "ko": "‘모르면 모른다고 할 것.’ 수첩에 그렇게 적은 지 반년이 지났다.\n\n오늘 아는 사람이 링크를 하나 보냈다. ‘이거 확실해. 나도 넣었어.’",
+   "en": "'If you don't know, say so.' Half a year had passed since {name} wrote that in his notebook.\n\nToday someone he knew sent him a link. 'This one's a sure thing. I put money in, too.'",
+   "ja": "「分からないなら、分からないと言うこと」手帳にそう書いてから半年が過ぎた。\n\n今日、知り合いがリンクを送ってきた。「これは確実だよ。俺も入れた」",
+   "zh-CN": "“不懂就说不懂。”在手册上写下这句话，已经过去半年。\n\n今天，认识的人发来一个链接。“这个稳赚。我也投了。”",
+   "zh-TW": "「不懂就說不懂。」在手冊上寫下這句話，已經過去半年。\n\n今天，認識的人傳來一個連結。「這個穩賺。我也投了。」"
+  },
+  "/choices/0/text": {
+   "ko": "누가 운영하는 곳인지부터 찾아본다",
+   "en": "First look up who runs it",
+   "ja": "まず、誰がやっているのか調べる",
+   "zh-CN": "先查查是谁在经营",
+   "zh-TW": "先查查是誰在經營"
+  },
+  "/choices/0/result_text": {
+   "ko": "만든 지 한 달도 안 된 사이트였다. 회사 주소도 없었다.\n\n{name}은 링크를 지우고, 아는 사람에게도 돈을 빼라고 했다.",
+   "en": "The site was less than a month old. There was no company address.\n\n{name} deleted the link and told the person to take their money out.",
+   "ja": "できて一か月もたっていないサイトだった。会社の住所もなかった。\n\n{name}はリンクを消して、知り合いにもお金を引き上げるように言った。",
+   "zh-CN": "网站建了还不到一个月。连公司地址都没有。\n\n{name}删掉链接，也叫那个人赶紧把钱取出来。",
+   "zh-TW": "網站建了還不到一個月。連公司地址都沒有。\n\n{name}刪掉連結，也叫那個人趕緊把錢取出來。"
+  },
+  "/choices/1/text": {
+   "ko": "늦기 전에 돈부터 보내려고 한다",
+   "en": "Try to send money before it's too late",
+   "ja": "遅れる前に、まずお金を送ろうとする",
+   "zh-CN": "趁还来得及，先把钱打过去",
+   "zh-TW": "趁還來得及，先把錢打過去"
+  },
+  "/choices/1/result_text": {
+   "ko": "송금하려고 링크를 다시 눌렀는데 사이트가 열리지 않았다. 그사이에 없어진 것이었다.\n\n조금만 빨랐으면 돈을 보냈을 것이다. {name}은 손이 떨렸다.",
+   "en": "He tapped the link again to send the money, but the site wouldn't open. It had already disappeared.\n\nIf he had been a little faster, the money would be gone. {name}'s hands were shaking.",
+   "ja": "送金しようともう一度リンクを押したが、サイトは開かなかった。その間に消えていた。\n\nもう少し早かったら、お金を送っていただろう。{name}は手が震えた。",
+   "zh-CN": "正要转账，再点开链接，网站却打不开了。就在这会儿工夫，它已经没了。\n\n再快一点，钱就打过去了。{name}的手在发抖。",
+   "zh-TW": "正要轉帳，再點開連結，網站卻打不開了。就在這會兒工夫，它已經沒了。\n\n再快一點，錢就打過去了。{name}的手在發抖。"
+  }
+ },
+ "callback_cafe_left_early_echo": {
+  "/title": {
+   "ko": "그냥 나왔던 카페",
+   "en": "The Café He Walked Out Of",
+   "ja": "すぐに出たカフェ",
+   "zh-CN": "坐了一会儿就走的咖啡馆",
+   "zh-TW": "坐了一會兒就走的咖啡廳"
+  },
+  "/description": {
+   "ko": "옆 테이블에서 돈 얘기를 하는 게 불편해서 강남 카페를 나온 지 두 달이 됐다.\n\n오늘 그 카페 앞을 지나게 됐다.",
+   "en": "Two months had passed since {name} left a café in Gangnam because the money talk at the next table made him uncomfortable.\n\nToday he happened to pass in front of it.",
+   "ja": "隣のテーブルのお金の話に居心地が悪くなって、カンナムのカフェを出てから二か月がたった。\n\n今日、そのカフェの前を通りかかった。",
+   "zh-CN": "因为邻桌谈钱谈得他不自在，从江南那家咖啡馆出来，已经过去两个月。\n\n今天，正好路过那家咖啡馆。",
+   "zh-TW": "因為鄰桌談錢談得他不自在，從江南那家咖啡廳出來，已經過去兩個月。\n\n今天，正好路過那家咖啡廳。"
+  },
+  "/choices/0/text": {
+   "ko": "창문으로 안을 들여다본다",
+   "en": "Look in through the window",
+   "ja": "窓から中をのぞく",
+   "zh-CN": "透过窗户往里看看",
+   "zh-TW": "透過窗戶往裡看看"
+  },
+  "/choices/0/result_text": {
+   "ko": "노트북을 펴 놓은 사람, 졸고 있는 사람. 그날 통화하던 남자는 없었다.\n\n다시 보니 그냥 평범한 카페였다.",
+   "en": "Someone had a laptop open. Someone was dozing. The man who had been on the phone that day wasn't there.\n\nSeen again, it was just an ordinary café.",
+   "ja": "ノートパソコンを広げた人、うとうとしている人。あの日電話していた男はいなかった。\n\n見直してみると、ただの普通のカフェだった。",
+   "zh-CN": "有人开着笔记本电脑，有人在打瞌睡。那天打电话的男人不在。\n\n再看一遍，也就是一家普通的咖啡馆。",
+   "zh-TW": "有人開著筆電，有人在打瞌睡。那天打電話的男人不在。\n\n再看一遍，也就是一家普通的咖啡廳。"
+  },
+  "/choices/1/text": {
+   "ko": "그냥 지나간다",
+   "en": "Walk on by",
+   "ja": "そのまま通り過ぎる",
+   "zh-CN": "直接走过去",
+   "zh-TW": "直接走過去"
+  },
+  "/choices/1/result_text": {
+   "ko": "6,500원짜리 커피를 다 마시지도 않고 나온 게 아직도 아까웠다.",
+   "en": "He still regretted leaving that 6,500 won coffee unfinished.",
+   "ja": "6,500ウォンのコーヒーを飲みきらずに出たのが、今でも惜しかった。",
+   "zh-CN": "那杯6,500韩元的咖啡没喝完就走了，到现在还觉得可惜。",
+   "zh-TW": "那杯6,500韓元的咖啡沒喝完就走了，到現在還覺得可惜。"
+  }
+ },
+ "callback_cafe_overheard_encounter": {
+  "/description": {
+   "ko": "오늘 길에서 낯익은 남자와 마주쳤다. 강남 카페에서 입주권 얘기를 하던 사람이었다. 그날 {name}은 테이블에 놓인 폴더를 못 본 척했다.",
+   "en": "Today {name} came across a familiar man on the street. It was the one who had been talking about presale rights in the Gangnam café. That day {name} had pretended not to see the folder on the table.",
+   "ja": "今日、道で見覚えのある男に出くわした。カンナムのカフェで入居権の話をしていた人だった。あの日{name}は、テーブルに置かれたフォルダーを見ないふりをした。",
+   "zh-CN": "今天在路上碰见一个眼熟的男人。就是在江南咖啡馆里谈入住权的那个人。那天，{name}假装没看见桌上的文件夹。",
+   "zh-TW": "今天在路上碰見一個眼熟的男人。就是在江南咖啡廳裡談入住權的那個人。那天，{name}假裝沒看見桌上的資料夾。"
+  },
+  "/choices/0/text": {
+   "ko": "모른 척 지나간다",
+   "en": "Pass by as if he didn't know him",
+   "ja": "知らないふりをして通り過ぎる",
+   "zh-CN": "装作不认识，走过去",
+   "zh-TW": "裝作不認識，走過去"
+  },
+  "/choices/0/result_text": {
+   "ko": "남자는 또 통화를 하고 있었다. “마지막 한 자리예요. 오늘 안 잡으면 끝나요.”\n\n그때와 똑같은 말이었다.",
+   "en": "The man was on the phone again. \"It's the last one. If you don't take it today, it's over.\"\n\nThey were the exact same words.",
+   "ja": "男はまた電話をしていた。「最後の一つです。今日押さえないと終わりですよ」\n\nあのときとまったく同じ言葉だった。",
+   "zh-CN": "男人又在打电话。“最后一个名额了。今天不定就没了。”\n\n和那时候的话一模一样。",
+   "zh-TW": "男人又在打電話。「最後一個名額了。今天不定就沒了。」\n\n和那時候的話一模一樣。"
+  },
+  "/choices/1/text": {
+   "ko": "말을 건다",
+   "en": "Speak to him",
+   "ja": "声をかける",
+   "zh-CN": "上前搭话",
+   "zh-TW": "上前搭話"
+  },
+  "/choices/1/result_text": {
+   "ko": "“전에 강남 카페에서 뵌 것 같은데요.” 남자는 {name}을 못 알아봤다. 그러면서도 명함부터 꺼냈다.\n\n{name}은 명함을 받아서 이름만 읽어 봤다.",
+   "en": "\"I think I saw you at a café in Gangnam.\" The man didn't recognize {name}, but he pulled out a business card anyway.\n\n{name} took it and read only the name.",
+   "ja": "「前にカンナムのカフェでお見かけした気がするんですが」男は{name}に見覚えがないようだった。それでも、まず名刺を出してきた。\n\n{name}は名刺を受け取って、名前だけ読んだ。",
+   "zh-CN": "“我好像在江南的咖啡馆见过您。”男人没认出{name}，却先掏出了名片。\n\n{name}接过名片，只看了看名字。",
+   "zh-TW": "「我好像在江南的咖啡廳見過您。」男人沒認出{name}，卻先掏出了名片。\n\n{name}接過名片，只看了看名字。"
+  }
+ },
+ "callback_cafe_redeemed_echo": {
+  "/description": {
+   "ko": "카페에서 망신을 준 남자를 다시 만나 제대로 물어봤던 날, 남자는 그제야 {name}의 이름을 물었다.\n\n오늘 설명회에서는 세금 얘기가 나왔다. 이번에도 모르는 말이 많았다.",
+   "en": "The day he met the man who had humiliated him at the café and asked him proper questions, the man finally asked {name} his name.\n\nToday, at a briefing, the topic was taxes. Again there were many words he didn't know.",
+   "ja": "カフェで恥をかかされた男にもう一度会って、ちゃんと質問した日、男はやっと{name}の名前を聞いた。\n\n今日の説明会では、税金の話が出た。今度も知らない言葉が多かった。",
+   "zh-CN": "在咖啡馆让他丢脸的那个男人，再见面时认真请教了他，那人这才问起{name}的名字。\n\n今天的说明会上讲到了税。这次又有很多听不懂的词。",
+   "zh-TW": "在咖啡廳讓他丟臉的那個男人，再見面時認真請教了他，那人這才問起{name}的名字。\n\n今天的說明會上講到了稅。這次又有很多聽不懂的詞。"
+  },
+  "/choices/0/text": {
+   "ko": "모르는 말을 적어 와서 공부한다",
+   "en": "Write down the words and study them later",
+   "ja": "知らない言葉を書いて帰って勉強する",
+   "zh-CN": "把不懂的词记下来，回去学",
+   "zh-TW": "把不懂的詞記下來，回去學"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 적어 온 말을 밤늦게까지 하나씩 찾아봤다. 부동산도 처음에는 이렇게 시작했다.",
+   "en": "{name} looked up the words one by one until late at night. That was how he had started with real estate, too.",
+   "ja": "{name}は書いてきた言葉を、夜遅くまで一つずつ調べた。不動産も、最初はこうやって始めた。",
+   "zh-CN": "{name}把记下来的词一个一个查到深夜。房地产，当初也是这么开始的。",
+   "zh-TW": "{name}把記下來的詞一個一個查到深夜。房地產，當初也是這麼開始的。"
+  },
+  "/choices/1/text": {
+   "ko": "손을 들고 물어본다",
+   "en": "Raise his hand and ask",
+   "ja": "手を挙げて聞く",
+   "zh-CN": "举手提问",
+   "zh-TW": "舉手提問"
+  },
+  "/choices/1/result_text": {
+   "ko": "“죄송한데, 그게 무슨 뜻이에요?”\n\n옆에 앉은 사람이 작게 말했다. “저도 그거 궁금했어요.”",
+   "en": "\"Sorry, what does that mean?\"\n\nThe person beside him whispered, \"I was wondering that, too.\"",
+   "ja": "「すみません、それはどういう意味ですか？」\n\n隣に座った人が小さく言った。「私もそれ、気になってました」",
+   "zh-CN": "“不好意思，那是什么意思？”\n\n坐在旁边的人小声说：“我也正想问这个。”",
+   "zh-TW": "「不好意思，那是什麼意思？」\n\n坐在旁邊的人小聲說：「我也正想問這個。」"
+  }
+ },
+ "callback_cafe_stole_lead_echo": {
+  "/title": {
+   "ko": "외워 온 번호",
+   "en": "The Number He Memorized",
+   "ja": "覚えてきた番号",
+   "zh-CN": "记下来的号码",
+   "zh-TW": "記下來的號碼"
+  },
+  "/description": {
+   "ko": "강남 카페에서 남의 폴더를 몰래 본 지 두 달이 됐다.\n\n그때 외운 번호는 아직 휴대폰 메모장에 있었다. 이름은 ‘김 부장’.",
+   "en": "Two months had passed since {name} secretly looked in someone's folder at the Gangnam café.\n\nThe number he had memorized was still in his phone's notes, under the name 'Manager Kim.'",
+   "ja": "カンナムのカフェで人のフォルダーをこっそり見てから、二か月がたった。\n\nあのとき覚えた番号は、まだスマホのメモに残っていた。名前は「キム部長」。",
+   "zh-CN": "在江南的咖啡馆偷看别人的文件夹，已经过去两个月。\n\n当时背下来的号码，还在手机备忘录里。名字写的是“金部长”。",
+   "zh-TW": "在江南的咖啡廳偷看別人的資料夾，已經過去兩個月。\n\n當時背下來的號碼，還在手機備忘錄裡。名字寫的是「金部長」。"
+  },
+  "/choices/0/text": {
+   "ko": "메모를 지운다",
+   "en": "Delete the note",
+   "ja": "メモを消す",
+   "zh-CN": "删掉备忘录",
+   "zh-TW": "刪掉備忘錄"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 메모를 지웠다. 그런데 번호는 여전히 외우고 있었다.",
+   "en": "{name} deleted the note. He still knew the number by heart.",
+   "ja": "{name}はメモを消した。でも、番号はまだ覚えていた。",
+   "zh-CN": "{name}删掉了备忘录。可那个号码，他还是背得出来。",
+   "zh-TW": "{name}刪掉了備忘錄。可那個號碼，他還是背得出來。"
+  },
+  "/choices/1/text": {
+   "ko": "그대로 둔다",
+   "en": "Leave it there",
+   "ja": "そのままにしておく",
+   "zh-CN": "就那么留着",
+   "zh-TW": "就那麼留著"
+  },
+  "/choices/1/result_text": {
+   "ko": "지우려다가 말았다. 폴더에 찍혀 있던 ‘확정’이라는 빨간 도장이 아직도 생각났다.",
+   "en": "He almost deleted it, then didn't. He could still picture the red 'CONFIRMED' stamp in the folder.",
+   "ja": "消そうとしてやめた。フォルダーに押してあった「確定」という赤いはんこが、まだ頭に残っていた。",
+   "zh-CN": "本想删掉，又作罢了。文件夹里那个红色的“确定”印章，他到现在还记得。",
+   "zh-TW": "本想刪掉，又作罷了。資料夾裡那個紅色的「確定」印章，他到現在還記得。"
+  }
+ },
+ "callback_cafe_stole_walked_echo": {
+  "/description": {
+   "ko": "김 부장에게 입주권을 안 사겠다고 한 지 반년이 지났다.\n\n오늘 뉴스에 그 구역 이름이 나왔다. 입주권 값이 그때보다 3.4배 올랐다고 했다.",
+   "en": "Half a year had passed since {name} told Manager Kim he wouldn't buy the presale right.\n\nToday that district was in the news. The rights were now worth 3.4 times what they had been.",
+   "ja": "キム部長に入居権は買わないと言ってから、半年が過ぎた。\n\n今日、ニュースにその区域の名前が出た。入居権の値段が、あのときより3.4倍上がったという。",
+   "zh-CN": "对金部长说不买入住权，已经过去半年。\n\n今天，新闻里提到了那个区域。说入住权的价格涨到了当时的3.4倍。",
+   "zh-TW": "對金部長說不買入住權，已經過去半年。\n\n今天，新聞裡提到了那個區域。說入住權的價格漲到了當時的3.4倍。"
+  },
+  "/choices/0/text": {
+   "ko": "그래도 안 사길 잘했다고 생각한다",
+   "en": "Decide he was still right not to buy",
+   "ja": "それでも買わなくてよかったと思う",
+   "zh-CN": "觉得没买还是对的",
+   "zh-TW": "覺得沒買還是對的"
+  },
+  "/choices/0/result_text": {
+   "ko": "다시 그 전화를 받아도 안 샀을 것 같았다. 하루 만에 7천만 원을 정하라는 사람에게 돈을 보낼 수는 없었다.",
+   "en": "Even if he got that call again, he didn't think he would buy. He couldn't send money to someone who wanted a decision on 70 million won within a day.",
+   "ja": "もう一度あの電話を受けても、買わなかったと思う。7千万ウォンを一日で決めろという人に、お金を送ることはできなかった。",
+   "zh-CN": "就算再接到那通电话，大概也不会买。一天之内就要人决定7千万韩元，这种人不能把钱打给他。",
+   "zh-TW": "就算再接到那通電話，大概也不會買。一天之內就要人決定7千萬韓元，這種人不能把錢打給他。"
+  },
+  "/choices/1/text": {
+   "ko": "그때 살걸 그랬다고 생각한다",
+   "en": "Wish he had bought it",
+   "ja": "あのとき買えばよかったと思う",
+   "zh-CN": "觉得当时该买的",
+   "zh-TW": "覺得當時該買的"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 계산기에 7천만 원을 넣고 3.4를 곱해 봤다.\n\n계산기를 끄고 누워도 그 숫자가 계속 생각났다.",
+   "en": "{name} typed 70 million won into the calculator and multiplied it by 3.4.\n\nEven after he turned it off and lay down, the number stayed in his head.",
+   "ja": "{name}は計算機に7千万ウォンと入れて、3.4をかけてみた。\n\n計算機を閉じて横になっても、その数字がずっと頭から離れなかった。",
+   "zh-CN": "{name}在计算器里输入7千万韩元，乘以3.4。\n\n关掉计算器躺下，那个数字还是一直在脑子里。",
+   "zh-TW": "{name}在計算機裡輸入7千萬韓元，乘以3.4。\n\n關掉計算機躺下，那個數字還是一直在腦子裡。"
+  }
+ },
+ "callback_contacted_jaehyuk_early_echo": {
+  "/description": {
+   "ko": "‘야 재혁아, 요즘 어때?’\n\n돈을 맡기고 나서 재혁에게 보낸 문자였다. 그날은 몇 시간이 지나도 읽었다는 표시가 뜨지 않았다.\n\n{name}은 오늘 그 대화창을 다시 열어 봤다.",
+   "en": "'Hey Jaehyuk, how's it going?'\n\nIt was the text {name} had sent Jaehyuk after handing over the money. Hours went by that day, and it was never marked as read.\n\nToday he opened that chat again.",
+   "ja": "「なあジェヒョク、最近どう？」\n\nお金を預けたあと、ジェヒョクに送ったメッセージだった。あの日は、何時間たっても既読がつかなかった。\n\n{name}は今日、そのトーク画面をもう一度開いてみた。",
+   "zh-CN": "“喂，宰赫，最近怎么样？”\n\n这是把钱交给宰赫之后发的短信。那天过了好几个小时，都没显示已读。\n\n今天，{name}又打开了那个聊天页面。",
+   "zh-TW": "「喂，宰赫，最近怎麼樣？」\n\n這是把錢交給宰赫之後傳的簡訊。那天過了好幾個小時，都沒顯示已讀。\n\n今天，{name}又打開了那個聊天頁面。"
+  },
+  "/choices/0/text": {
+   "ko": "그때 연락해 보길 잘했다고 생각한다",
+   "en": "Be glad he had tried to reach him",
+   "ja": "あのとき連絡してみてよかったと思う",
+   "zh-CN": "觉得当时联系他是对的",
+   "zh-TW": "覺得當時聯絡他是對的"
+  },
+  "/choices/0/result_text": {
+   "ko": "답은 못 받았지만, 뭔가 이상하다는 건 그날 알았다. 가만히 있었으면 재혁이 바쁜 줄로만 알았을 것이다.",
+   "en": "He got no answer, but that was the day he knew something was wrong. If he had done nothing, he would have just thought Jaehyuk was busy.",
+   "ja": "返事はもらえなかったが、何かおかしいと気づいたのはあの日だった。何もしなかったら、ジェヒョクは忙しいだけだと思っていただろう。",
+   "zh-CN": "虽然没收到回复，但就是那天，他察觉到不对劲。要是什么都没做，大概只会以为宰赫在忙。",
+   "zh-TW": "雖然沒收到回覆，但就是那天，他察覺到不對勁。要是什麼都沒做，大概只會以為宰赫在忙。"
+  },
+  "/choices/1/text": {
+   "ko": "이제 그만 들여다보기로 한다",
+   "en": "Decide to stop checking it",
+   "ja": "もう見るのをやめることにする",
+   "zh-CN": "决定不再去看了",
+   "zh-TW": "決定不再去看了"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 대화창을 목록에서 숨겼다. 지우지는 못했다.",
+   "en": "{name} hid the chat from his list. He couldn't bring himself to delete it.",
+   "ja": "{name}はトークを一覧から非表示にした。消すことはできなかった。",
+   "zh-CN": "{name}把聊天从列表里隐藏了。他没能狠下心删掉。",
+   "zh-TW": "{name}把聊天從清單裡隱藏了。他沒能狠下心刪掉。"
+  }
+ },
+ "callback_cut_sangchul_network_echo": {
+  "/description": {
+   "ko": "부동산 투자를 권하는 전화가 왔다. 상철의 이름은 나오지 않았는데 말하는 순서가 익숙했다.\n\n몇 달 전에도 이런 연락이 왔다. 그때 {name}은 상철이 소개한 일은 받지 않겠다고 했다.",
+   "en": "Someone called to recommend a real estate investment. Sangchul's name never came up, but the way the pitch went was familiar.\n\n{name} had gotten a message like this a few months ago. He had said then that he wouldn't take anything that came through Sangchul.",
+   "ja": "不動産投資をすすめる電話が来た。サンチョルの名前は出なかったが、話の順番に覚えがあった。\n\n何か月か前にも、こんな連絡が来た。あのとき{name}は、サンチョルの紹介の話は受けないと言った。",
+   "zh-CN": "有人打来电话，推荐房地产投资。虽然没提相哲的名字，说话的顺序却很熟悉。\n\n几个月前也来过这样的联系。当时{name}说，相哲介绍的事他不会接。",
+   "zh-TW": "有人打來電話，推薦房地產投資。雖然沒提相哲的名字，說話的順序卻很熟悉。\n\n幾個月前也來過這樣的聯絡。當時{name}說，相哲介紹的事他不會接。"
+  },
+  "/choices/0/text": {
+   "ko": "바로 거절한다",
+   "en": "Refuse right away",
+   "ja": "すぐに断る",
+   "zh-CN": "马上拒绝",
+   "zh-TW": "馬上拒絕"
+  },
+  "/choices/0/result_text": {
+   "ko": "“관심 없습니다.”\n\n전화를 끊고 나니 홀가분했다. 조건이 뭐였는지 궁금하지도 않았다.",
+   "en": "\"I'm not interested.\"\n\nAfter hanging up, he felt light. He wasn't even curious what the terms were.",
+   "ja": "「興味ありません」\n\n電話を切ると、気が軽くなった。条件がどうだったのか、気にもならなかった。",
+   "zh-CN": "“我没兴趣。”\n\n挂掉电话，心里一阵轻松。连条件是什么都不想知道。",
+   "zh-TW": "「我沒興趣。」\n\n掛掉電話，心裡一陣輕鬆。連條件是什麼都不想知道。"
+  },
+  "/choices/1/text": {
+   "ko": "조건만 들어 보고 거절한다",
+   "en": "Hear the terms, then refuse",
+   "ja": "条件だけ聞いて断る",
+   "zh-CN": "听完条件再拒绝",
+   "zh-TW": "聽完條件再拒絕"
+  },
+  "/choices/1/result_text": {
+   "ko": "조건은 좋았다. {name}은 그래서 더 빨리 끊었다.\n\n좋은 조건부터 말하고 위험한 건 나중에 말한다. 상철도 그랬다.",
+   "en": "The terms were good. That made {name} hang up even faster.\n\nSay the good part first and the risky part later. Sangchul had done the same.",
+   "ja": "条件はよかった。だから{name}は、余計に早く切った。\n\nいい条件から話して、危ないことは後で言う。サンチョルもそうだった。",
+   "zh-CN": "条件很好。{name}反而挂得更快了。\n\n先说好条件，危险的事后面再说。相哲当初也是这样。",
+   "zh-TW": "條件很好。{name}反而掛得更快了。\n\n先說好條件，危險的事後面再說。相哲當初也是這樣。"
+  }
+ },
+ "callback_demo_resolved_echo": {
+  "/description": {
+   "ko": "4개월 전 밤, {name}은 한강 난간에 기대 있다가 다시 걷기 시작했다. 잘될 거라는 근거는 없었다.\n\n오늘 또 그 다리를 건너게 됐다.",
+   "en": "One night 4 months ago, {name} had been leaning on the railing by the Han River when he started walking again. He had no reason to think things would work out.\n\nToday he was crossing that bridge again.",
+   "ja": "4か月前の夜、{name}は漢江の欄干にもたれていて、また歩き始めた。うまくいくという根拠はなかった。\n\n今日、またその橋を渡ることになった。",
+   "zh-CN": "4个月前的一个晚上，{name}靠着汉江边的栏杆，后来又迈开了步子。没有什么依据能说一定会顺利。\n\n今天，又要走过那座桥。",
+   "zh-TW": "4個月前的一個晚上，{name}靠著漢江邊的欄杆，後來又邁開了步子。沒有什麼依據能說一定會順利。\n\n今天，又要走過那座橋。"
+  },
+  "/choices/0/text": {
+   "ko": "이번에는 멈추지 않고 건넌다",
+   "en": "Cross without stopping this time",
+   "ja": "今度は止まらずに渡る",
+   "zh-CN": "这次不停下，直接走过去",
+   "zh-TW": "這次不停下，直接走過去"
+  },
+  "/choices/0/result_text": {
+   "ko": "근거가 없는 건 여전했다. 그래도 그날보다는 덜 무서웠다.\n\n{name}은 다리 끝에 와서야 뒤를 돌아봤다.",
+   "en": "He still had no reason to be sure. But it was less frightening than it had been that night.\n\n{name} didn't look back until he reached the end of the bridge.",
+   "ja": "根拠がないのは相変わらずだった。それでも、あの夜ほど怖くはなかった。\n\n{name}は橋の端まで来て、やっと振り返った。",
+   "zh-CN": "依据还是没有。但没有那晚那么怕了。\n\n直到走到桥头，{name}才回头看了一眼。",
+   "zh-TW": "依據還是沒有。但沒有那晚那麼怕了。\n\n直到走到橋頭，{name}才回頭看了一眼。"
+  },
+  "/choices/1/text": {
+   "ko": "잠깐 서서 다시 계산해 본다",
+   "en": "Stop for a moment and do the math again",
+   "ja": "少し立ち止まって計算し直す",
+   "zh-CN": "停下来重新算一遍",
+   "zh-TW": "停下來重新算一遍"
+  },
+  "/choices/1/result_text": {
+   "ko": "30억까지는 아직 한참 남아 있었다.\n\n{name}은 매달 얼마씩 모을지까지 적고 나서 걸음을 옮겼다.",
+   "en": "3 billion won was still a long way off.\n\nThis time {name} also wrote down how much to save each month before he walked on.",
+   "ja": "30億ウォンまでは、まだずいぶん残っていた。\n\n{name}は今度は、ひと月にいくら貯めるかまで書いてから歩き出した。",
+   "zh-CN": "离30亿韩元还差得很远。\n\n这次，{name}连每个月要攒多少都写下来，才继续往前走。",
+   "zh-TW": "離30億韓元還差得很遠。\n\n這次，{name}連每個月要存多少都寫下來，才繼續往前走。"
+  }
+ },
+ "callback_demo_shortcut_echo": {
+  "/description": {
+   "ko": "4개월 전 밤, {name}은 한강 다리 위에서 한 번에 크게 버는 방법을 검색했다.\n\n오늘 휴대폰에 그때 본 것과 비슷한 광고가 떴다. ‘한 달 만에 두 배.’",
+   "en": "One night 4 months ago, standing on a bridge over the Han River, {name} had searched for ways to make a lot of money at once.\n\nToday an ad like the ones he saw then popped up on his phone. 'Double your money in a month.'",
+   "ja": "4か月前の夜、{name}は漢江の橋の上で、一度に大きく稼ぐ方法を検索した。\n\n今日、あのとき見たのと似た広告がスマホに出た。「一か月で二倍」",
+   "zh-CN": "4个月前的一个晚上，{name}在汉江桥上搜索过一次就能赚大钱的方法。\n\n今天，手机上弹出了和当时看到的差不多的广告。“一个月翻两倍。”",
+   "zh-TW": "4個月前的一個晚上，{name}在漢江橋上搜尋過一次就能賺大錢的方法。\n\n今天，手機上彈出了和當時看到的差不多的廣告。「一個月翻兩倍。」"
+  },
+  "/choices/0/text": {
+   "ko": "광고를 닫는다",
+   "en": "Close the ad",
+   "ja": "広告を閉じる",
+   "zh-CN": "关掉广告",
+   "zh-TW": "關掉廣告"
+  },
+  "/choices/0/result_text": {
+   "ko": "4개월 전 같았으면 눌러 봤을 것이다. {name}은 광고를 닫고 하던 일을 마저 했다.",
+   "en": "4 months ago he would have tapped it. {name} closed the ad and went back to what he was doing.",
+   "ja": "4か月前なら押していただろう。{name}は広告を閉じて、やっていたことを続けた。",
+   "zh-CN": "要是4个月前，他肯定会点开。{name}关掉广告，继续做手头的事。",
+   "zh-TW": "要是4個月前，他肯定會點開。{name}關掉廣告，繼續做手頭的事。"
+  },
+  "/choices/1/text": {
+   "ko": "어떤 방식인지 끝까지 읽어 본다",
+   "en": "Read to the end to see how it works",
+   "ja": "どういう仕組みか最後まで読んでみる",
+   "zh-CN": "把它的做法读到最后",
+   "zh-TW": "把它的做法讀到最後"
+  },
+  "/choices/1/result_text": {
+   "ko": "끝까지 읽어도 누가 운영하는지, 돈을 잃으면 어떻게 되는지는 나오지 않았다.\n\n{name}은 그것만 확인하고 창을 닫았다.",
+   "en": "Even at the end, it didn't say who ran it or what happened if you lost money.\n\n{name} made sure of that and closed the window.",
+   "ja": "最後まで読んでも、誰がやっているのか、お金を失ったらどうなるのかは書いていなかった。\n\n{name}はそれだけ確かめて閉じた。",
+   "zh-CN": "读到最后，也没写是谁在经营，亏了钱会怎么样。\n\n{name}确认了这一点，就关掉了。",
+   "zh-TW": "讀到最後，也沒寫是誰在經營，虧了錢會怎麼樣。\n\n{name}確認了這一點，就關掉了。"
+  }
+ },
+ "callback_dismissed_sangchul_warning_result": {
+  "/description": {
+   "ko": "한도원건설 분양은 조심하라던 상철에게 {name}은 경쟁이라서 그러는 거 아니냐고 했다. 두 달 전 일이다.\n\n오늘 그 분양에 문제가 생겼다는 기사가 났다. 상철의 말이 맞았다.",
+   "en": "When Sangchul warned him about the Han Dowon Construction sale, {name} had asked if he was only saying that because they were competitors. That was two months ago.\n\nToday an article said the sale was in trouble. Sangchul had been right.",
+   "ja": "ハン・ドウォン建設の分譲には気をつけろと言うサンチョルに、{name}は競争相手だからそう言うんじゃないかと言った。二か月前のことだ。\n\n今日、その分譲に問題が起きたという記事が出た。サンチョルの言うとおりだった。",
+   "zh-CN": "相哲提醒他小心韩道源建设的楼盘，{name}却说，是不是因为你们是竞争对手才这么说。那是两个月前的事。\n\n今天有报道说，那个楼盘出了问题。相哲说对了。",
+   "zh-TW": "相哲提醒他小心韓道源建設的建案，{name}卻說，是不是因為你們是競爭對手才這麼說。那是兩個月前的事。\n\n今天有報導說，那個建案出了問題。相哲說對了。"
+  },
+  "/choices/0/text": {
+   "ko": "“말씀이 맞았어요.”",
+   "en": "\"You were right, Sangchul.\"",
+   "ja": "「サンチョルさんの言うとおりでした」",
+   "zh-CN": "“相哲先生，您说对了。”",
+   "zh-TW": "「相哲先生，您說對了。」"
+  },
+  "/choices/0/result_text": {
+   "ko": "상철은 잘난 척하지 않았다. “안 믿어도 돼. 그래도 다음에는 끝까지 듣고 정해.”",
+   "en": "Sangchul didn't gloat. \"You don't have to believe me. But next time, hear me out before you decide.\"",
+   "ja": "サンチョルは偉そうにしなかった。「信じなくてもいい。でも次は、最後まで聞いてから決めろ」",
+   "zh-CN": "相哲没有得意。“不信我也行。不过下次，听完了再决定。”",
+   "zh-TW": "相哲沒有得意。「不信我也行。不過下次，聽完了再決定。」"
+  },
+  "/choices/1/text": {
+   "ko": "상철에게는 말하지 않는다",
+   "en": "Say nothing to Sangchul",
+   "ja": "サンチョルには言わない",
+   "zh-CN": "不跟相哲说",
+   "zh-TW": "不跟相哲說"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 말하는 대신 수첩에 적었다.\n\n‘누가 말했는지보다 무슨 말을 했는지 먼저 볼 것.’",
+   "en": "Instead of telling him, {name} wrote it in his notebook.\n\n'Look at what was said before who said it.'",
+   "ja": "{name}は言う代わりに、手帳に書いた。\n\n「誰が言ったかより、何を言ったかを先に見ること」",
+   "zh-CN": "{name}没有说，而是写在了手册上。\n\n“先看说了什么，再看是谁说的。”",
+   "zh-TW": "{name}沒有說，而是寫在了手冊上。\n\n「先看說了什麼，再看是誰說的。」"
+  }
+ },
+ "callback_faced_comparison_echo": {
+  "/description": {
+   "ko": "예전에 고등학교 친구와 마주쳤던 식당에 또 들어갔다. 그날 {name}은 혼자 먹을 식권을 들고 있었다.\n\n밥을 먹고 있는데 문이 열리고 아는 얼굴이 들어왔다. 고등학교 후배였다.",
+   "en": "{name} went back to the restaurant where he had once run into a high school friend. That day he had been holding a meal ticket for one.\n\nHe was eating when the door opened and a familiar face came in. It was someone from a lower grade at his high school.",
+   "ja": "以前、高校の友達と出くわした食堂にまた入った。あの日{name}は、一人分の食券を持っていた。\n\n食べていると扉が開いて、知っている顔が入ってきた。高校の後輩だった。",
+   "zh-CN": "又走进了以前碰见高中同学的那家餐馆。那天，{name}手里拿着一个人的餐券。\n\n正吃着，门开了，进来一张熟悉的面孔。是高中的学弟。",
+   "zh-TW": "又走進了以前碰見高中同學的那家餐館。那天，{name}手裡拿著一個人的餐券。\n\n正吃著，門開了，進來一張熟悉的面孔。是高中的學弟。"
+  },
+  "/choices/0/text": {
+   "ko": "“야, 오랜만이다.”",
+   "en": "\"Hey, long time no see.\"",
+   "ja": "「おう、久しぶり」",
+   "zh-CN": "“喂，好久不见。”",
+   "zh-TW": "「喂，好久不見。」"
+  },
+  "/choices/0/result_text": {
+   "ko": "“어, 형! 여기서 다 보네요.” 후배는 {name}의 앞자리에 앉았다.\n\n둘은 고등학교 때 얘기를 하면서 먹었다. 이번에는 국이 식기 전에 다 비웠다.",
+   "en": "\"Oh, hyung! Fancy seeing you here.\" He sat down across from {name}.\n\nThey talked about high school while they ate. This time {name} finished his soup before it got cold.",
+   "ja": "「あ、兄さん！　こんなところで会うなんて」後輩は{name}の向かいに座った。\n\n二人は高校のころの話をしながら食べた。今度は、スープが冷める前に飲みきった。",
+   "zh-CN": "“啊，哥！居然在这儿碰上。”学弟在{name}对面坐下。\n\n两人边吃边聊高中时的事。这次，汤还没凉就喝完了。",
+   "zh-TW": "「啊，哥！居然在這裡碰上。」學弟在{name}對面坐下。\n\n兩人邊吃邊聊高中時的事。這次，湯還沒涼就喝完了。"
+  },
+  "/choices/1/text": {
+   "ko": "눈인사만 한다",
+   "en": "Just nod to him",
+   "ja": "目で挨拶だけする",
+   "zh-CN": "只用眼神打个招呼",
+   "zh-TW": "只用眼神打個招呼"
+  },
+  "/choices/1/result_text": {
+   "ko": "후배도 고개를 숙이고 다른 자리에 앉았다.\n\n{name}은 서두르지 않고 밥을 끝까지 먹었다.",
+   "en": "He nodded back and sat at another table.\n\n{name} took his time and finished his meal.",
+   "ja": "後輩も頭を下げて、別の席に座った。\n\n{name}は急がずに、最後まで食べた。",
+   "zh-CN": "学弟也点了点头，坐到了别的位子。\n\n{name}不慌不忙地把饭吃完了。",
+   "zh-TW": "學弟也點了點頭，坐到了別的位子。\n\n{name}不慌不忙地把飯吃完了。"
+  }
+ },
+ "callback_fell_to_darkness_echo": {
+  "/description": {
+   "ko": "남의 통장과 체크카드를 보관함에 넘긴 지 두 달이 됐다. 돈은 바로 들어왔었다.\n\n오늘 또 문자가 왔다. ‘형님, 이번에도 되죠?’",
+   "en": "Two months had passed since {name} left other people's bank books and debit cards in a locker. The money had come right away.\n\nToday another text came. 'You're in again this time, right, hyung?'",
+   "ja": "他人の通帳とデビットカードをロッカーに入れて渡してから、二か月がたった。お金はすぐに入った。\n\n今日、またメッセージが来た。「兄さん、今回もいけますよね？」",
+   "zh-CN": "把别人的存折和借记卡放进储物柜交出去，已经过去两个月。钱当时马上就到了。\n\n今天又来了短信。“大哥，这次也行吧？”",
+   "zh-TW": "把別人的存摺和金融卡放進置物櫃交出去，已經過去兩個月。錢當時馬上就到了。\n\n今天又來了簡訊。「大哥，這次也行吧？」"
+  },
+  "/choices/0/text": {
+   "ko": "한 번 더 한다",
+   "en": "Do it once more",
+   "ja": "もう一度やる",
+   "zh-CN": "再干一次",
+   "zh-TW": "再做一次"
+  },
+  "/choices/0/result_text": {
+   "ko": "이번에는 망설이지도 않았다. 50만 원이 들어왔다.\n\n{name}은 그게 누구 돈인지 생각하지 않으려고 했다.",
+   "en": "This time he didn't even hesitate. 500,000 won came in.\n\n{name} tried not to think about whose money it was.",
+   "ja": "今度はためらいもしなかった。50万ウォンが入った。\n\n{name}は、それが誰のお金なのか考えないようにした。",
+   "zh-CN": "这次他连犹豫都没有。50万韩元进了账。\n\n{name}尽量不去想，那是谁的钱。",
+   "zh-TW": "這次他連猶豫都沒有。50萬韓元進了帳。\n\n{name}儘量不去想，那是誰的錢。"
+  },
+  "/choices/1/text": {
+   "ko": "답하지 않고 번호를 차단한다",
+   "en": "Block the number without answering",
+   "ja": "返事をせずに番号をブロックする",
+   "zh-CN": "不回复，直接拉黑号码",
+   "zh-TW": "不回覆，直接封鎖號碼"
+  },
+  "/choices/1/result_text": {
+   "ko": "차단하고 나서도 며칠은 모르는 번호가 뜰 때마다 깜짝깜짝 놀랐다.",
+   "en": "For days after blocking it, he jumped every time an unknown number came up.",
+   "ja": "ブロックしてからも何日かは、知らない番号が出るたびにびくっとした。",
+   "zh-CN": "拉黑以后的几天里，一有陌生号码打来，他就吓一跳。",
+   "zh-TW": "封鎖以後的幾天裡，一有陌生號碼打來，他就嚇一跳。"
+  }
+ },
+ "callback_goal_questioned_echo": {
+  "/description": {
+   "ko": "계획표에 30억을 쓰다가, 그게 얼마나 큰 돈인지 모르겠어서 그냥 누운 밤이 있었다.\n\n오늘도 {name}은 계획표를 열어 놓고 한참 같은 칸을 보고 있었다.",
+   "en": "There had been a night when {name} was typing 3 billion won into his plan, realized he couldn't picture how much money that was, and just went to bed.\n\nTonight he had the plan open again, staring at the same box.",
+   "ja": "計画表に30億ウォンと書いていて、それがどれほど大きなお金なのか分からなくなり、そのまま寝た夜があった。\n\n今日も{name}は計画表を開いたまま、長いこと同じ欄を見ていた。",
+   "zh-CN": "有天晚上，{name}在计划表上写30亿韩元，写着写着弄不清那到底是多大一笔钱，就直接躺下了。\n\n今天他又打开计划表，盯着同一格看了很久。",
+   "zh-TW": "有天晚上，{name}在計畫表上寫30億韓元，寫著寫著弄不清那到底是多大一筆錢，就直接躺下了。\n\n今天他又打開計畫表，盯著同一格看了很久。"
+  },
+  "/choices/0/text": {
+   "ko": "오늘도 그냥 잔다",
+   "en": "Just go to bed tonight, too",
+   "ja": "今日もそのまま寝る",
+   "zh-CN": "今天也直接睡",
+   "zh-TW": "今天也直接睡"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 노트북을 덮고 누웠다. 이번에는 금방 잠들었다.",
+   "en": "{name} closed the laptop and lay down. This time he fell asleep quickly.",
+   "ja": "{name}はノートパソコンを閉じて横になった。今度はすぐに眠れた。",
+   "zh-CN": "{name}合上笔记本电脑躺下。这次很快就睡着了。",
+   "zh-TW": "{name}闔上筆電躺下。這次很快就睡著了。"
+  },
+  "/choices/1/text": {
+   "ko": "이번 달 칸만 채운다",
+   "en": "Fill in only this month's box",
+   "ja": "今月の欄だけ埋める",
+   "zh-CN": "只填这个月的那一格",
+   "zh-TW": "只填這個月的那一格"
+  },
+  "/choices/1/result_text": {
+   "ko": "30억은 그대로 두고 이번 달에 모을 돈만 썼다. 그건 얼마나 되는 돈인지 알 수 있었다.",
+   "en": "He left the 3 billion won alone and wrote only what he would save this month. That was an amount he could picture.",
+   "ja": "30億ウォンはそのままにして、今月貯めるお金だけ書いた。それなら、どれくらいのお金なのか分かった。",
+   "zh-CN": "30亿韩元先放着，只写了这个月要攒的钱。那是多少钱，他心里有数。",
+   "zh-TW": "30億韓元先放著，只寫了這個月要存的錢。那是多少錢，他心裡有數。"
+  }
+ },
+ "callback_grind_mentality_echo": {
+  "/title": {
+   "ko": "1년 전에 써 둔 문자",
+   "en": "The Text He Wrote a Year Ago",
+   "ja": "1年前に書いておいたメッセージ",
+   "zh-CN": "1年前写好的短信",
+   "zh-TW": "1年前寫好的簡訊"
+  },
+  "/description": {
+   "ko": "1년 전 이맘때 {name}은 대화 목록을 뒤지다가, 답장을 못 한 사람에게 보낼 문자를 써 뒀다. 통화할 날도 달력에 적었다.\n\n오늘 달력을 넘기다가 그 생각이 났다.",
+   "en": "Around this time a year ago, {name} was going through his chats and wrote a text to someone he had never answered. He had also marked a day for the call on his calendar.\n\nToday, turning the calendar, he remembered it.",
+   "ja": "1年前の今ごろ、{name}はトークの一覧を見返していて、返事をしていなかった人へのメッセージを書いておいた。電話する日もカレンダーに書いた。\n\n今日、カレンダーをめくっていて、それを思い出した。",
+   "zh-CN": "1年前的这个时候，{name}翻着聊天列表，给一直没回复的人写好了短信。连通话的日子都记在了日历上。\n\n今天翻日历时，他想起了这件事。",
+   "zh-TW": "1年前的這個時候，{name}翻著聊天清單，給一直沒回覆的人寫好了簡訊。連通話的日子都記在了行事曆上。\n\n今天翻行事曆時，他想起了這件事。"
+  },
+  "/choices/0/text": {
+   "ko": "올해도 미뤄 둔 답장부터 한다",
+   "en": "Start with the overdue replies this year, too",
+   "ja": "今年も、後回しにした返事から始める",
+   "zh-CN": "今年也先回拖着没回的短信",
+   "zh-TW": "今年也先回拖著沒回的簡訊"
+  },
+  "/choices/0/result_text": {
+   "ko": "밀린 답장을 다 보내는 데 10분도 안 걸렸다. 그 10분을 내기가 그렇게 어려웠다.",
+   "en": "Sending all the overdue replies took less than 10 minutes. Finding those 10 minutes had been the hard part.",
+   "ja": "たまっていた返事を全部送るのに10分もかからなかった。その10分を作るのが、あんなに難しかった。",
+   "zh-CN": "把拖着的回复全发完，连10分钟都没用到。可要抽出这10分钟，就是那么难。",
+   "zh-TW": "把拖著的回覆全發完，連10分鐘都沒用到。可要抽出這10分鐘，就是那麼難。"
+  },
+  "/choices/1/text": {
+   "ko": "답장할 날만 정하고 일찍 쉰다",
+   "en": "Pick a day for the replies and rest early",
+   "ja": "返事をする日だけ決めて、早く休む",
+   "zh-CN": "只定好回复的日子，早点休息",
+   "zh-TW": "只定好回覆的日子，早點休息"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 토요일에 동그라미를 치고 불을 껐다. 오늘은 몸이 먼저였다.",
+   "en": "{name} circled Saturday and turned off the light. Tonight his body came first.",
+   "ja": "{name}は土曜日に丸をつけて、明かりを消した。今日は体が先だった。",
+   "zh-CN": "{name}在星期六上画了个圈，关了灯。今天，身体要紧。",
+   "zh-TW": "{name}在星期六上畫了個圈，關了燈。今天，身體要緊。"
+  }
+ },
+ "callback_jaehyuk_01b_pressed_result": {
+  "/description": {
+   "ko": "재혁에게 그 선배 밑에서 일했냐고 물은 지 한 달이 됐다. 재혁은 그때 대답하지 않고 {name}의 잔만 채웠다.\n\n오늘 재혁이 다니던 회사를 그만뒀다는 얘기를 들었다.",
+   "en": "A month had passed since {name} asked Jaehyuk whether he had worked for that senior. Jaehyuk hadn't answered. He had only filled {name}'s glass.\n\nToday {name} heard that Jaehyuk had quit his company.",
+   "ja": "ジェヒョクに、あの先輩の下で働いたのかと聞いてから一か月がたった。ジェヒョクはあのとき答えずに、{name}のグラスを満たしただけだった。\n\n今日、ジェヒョクが勤めていた会社を辞めたと聞いた。",
+   "zh-CN": "问宰赫是不是在那个前辈手下干过，已经过去一个月。宰赫当时没有回答，只给{name}倒满了酒。\n\n今天，听说宰赫辞掉了原来的公司。",
+   "zh-TW": "問宰赫是不是在那個前輩手下做過，已經過去一個月。宰赫當時沒有回答，只給{name}倒滿了酒。\n\n今天，聽說宰赫辭掉了原來的公司。"
+  },
+  "/choices/0/text": {
+   "ko": "괜히 캐물었나 생각한다",
+   "en": "Wonder if he shouldn't have pushed",
+   "ja": "聞かなければよかったかと思う",
+   "zh-CN": "想着是不是不该追问",
+   "zh-TW": "想著是不是不該追問"
+  },
+  "/choices/0/result_text": {
+   "ko": "그 말 때문은 아닐 것이다. 그래도 그날 재혁이 술잔을 입에 대고도 안 마시던 게 자꾸 생각났다.",
+   "en": "It probably wasn't because of that. Still, {name} kept remembering how Jaehyuk had lifted his glass to his lips that night and not drunk.",
+   "ja": "あの話のせいではないだろう。それでも、あの日ジェヒョクがグラスを口につけて飲まなかったのが、何度も頭に浮かんだ。",
+   "zh-CN": "应该不是因为那句话。可那天宰赫把酒杯送到嘴边却没喝的样子，总是浮现在眼前。",
+   "zh-TW": "應該不是因為那句話。可那天宰赫把酒杯送到嘴邊卻沒喝的樣子，總是浮現在眼前。"
+  },
+  "/choices/1/text": {
+   "ko": "물어보길 잘했다고 생각한다",
+   "en": "Decide he was right to ask",
+   "ja": "聞いてよかったと思う",
+   "zh-CN": "觉得问了是对的",
+   "zh-TW": "覺得問了是對的"
+  },
+  "/choices/1/result_text": {
+   "ko": "대답은 못 들었다. 그래도 재혁이 대답을 피한다는 건 알게 됐다.",
+   "en": "He hadn't gotten an answer. But now he knew that Jaehyuk was avoiding one.",
+   "ja": "答えは聞けなかった。それでも、ジェヒョクが答えを避けていることは分かった。",
+   "zh-CN": "虽然没听到回答，但至少知道，宰赫在回避。",
+   "zh-TW": "雖然沒聽到回答，但至少知道，宰赫在迴避。"
+  }
+ },
+ "callback_jaehyuk_02b_questioned_echo": {
+  "/description": {
+   "ko": "왜 이렇게 잘해 주냐고 물었다가 재혁을 서운하게 한 지 한 달이 됐다.\n\n오늘 재혁이 먼저 찾아왔다.",
+   "en": "A month had passed since {name} hurt Jaehyuk by asking why he was being so nice.\n\nToday Jaehyuk came to see him.",
+   "ja": "どうしてこんなによくしてくれるのかと聞いて、ジェヒョクをがっかりさせてから一か月がたった。\n\n今日、ジェヒョクのほうから訪ねてきた。",
+   "zh-CN": "问宰赫为什么对自己这么好，让他难过了，已经过去一个月。\n\n今天，宰赫自己找上门来。",
+   "zh-TW": "問宰赫為什麼對自己這麼好，讓他難過了，已經過去一個月。\n\n今天，宰赫自己找上門來。"
+  },
+  "/choices/0/text": {
+   "ko": "무슨 말을 하는지 듣는다",
+   "en": "Hear what he has to say",
+   "ja": "何を言うのか聞く",
+   "zh-CN": "听听他要说什么",
+   "zh-TW": "聽聽他要說什麼"
+  },
+  "/choices/0/result_text": {
+   "ko": "“그때 좀 섭섭했다. 근데 생각해 보니까 나라도 물어봤겠더라.”\n\n재혁이 웃었다. {name}도 따라 웃었다.",
+   "en": "\"I was kind of hurt. But when I thought about it, I would have asked, too.\"\n\nJaehyuk laughed. {name} laughed with him.",
+   "ja": "「あのときはちょっと寂しかったよ。でも考えてみたら、俺でも聞いたと思う」\n\nジェヒョクが笑った。{name}もつられて笑った。",
+   "zh-CN": "“那时候我是有点难过。不过后来想想，换成我也会问。”\n\n宰赫笑了。{name}也跟着笑了。",
+   "zh-TW": "「那時候我是有點難過。不過後來想想，換成我也會問。」\n\n宰赫笑了。{name}也跟著笑了。"
+  },
+  "/choices/1/text": {
+   "ko": "“할 말 있어?”",
+   "en": "\"Got something to say?\"",
+   "ja": "「何か話でもあるのか？」",
+   "zh-CN": "“有话要说？”",
+   "zh-TW": "「有話要說？」"
+  },
+  "/choices/1/result_text": {
+   "ko": "“할 말은 무슨. 근처 왔다가 들렀지.”\n\n재혁은 커피를 내밀었다. 그때 일은 꺼내지 않았다.",
+   "en": "\"What, no. I was nearby, so I dropped in.\"\n\nJaehyuk held out a coffee. He didn't mention that day.",
+   "ja": "「話なんかないよ。近くまで来たから寄っただけ」\n\nジェヒョクはコーヒーを差し出した。あのときのことは口にしなかった。",
+   "zh-CN": "“哪有什么话。路过，顺便来看看。”\n\n宰赫递来一杯咖啡，没有提那天的事。",
+   "zh-TW": "「哪有什麼話。路過，順便來看看。」\n\n宰赫遞來一杯咖啡，沒有提那天的事。"
+  }
+ },
+ "callback_jaehyuk_exploited_echo": {
+  "/title": {
+   "ko": "두 달 만에 온 전화",
+   "en": "A Call After Two Months",
+   "ja": "二か月ぶりの電話",
+   "zh-CN": "隔了两个月的电话",
+   "zh-TW": "隔了兩個月的電話"
+  },
+  "/description": {
+   "ko": "재혁에게서 전화가 왔다. 돈 얘기를 하고 헤어진 뒤로 두 달 만이었다.\n\n휴대폰은 계속 울리고 있었다.",
+   "en": "Jaehyuk was calling. It was the first time in two months, since the day they had talked about money and parted.\n\nThe phone kept ringing.",
+   "ja": "ジェヒョクから電話がかかってきた。お金の話をして別れてから、二か月ぶりだった。\n\nスマホは鳴り続けていた。",
+   "zh-CN": "宰赫打来了电话。上次谈完钱分开以后，已经隔了两个月。\n\n手机一直在响。",
+   "zh-TW": "宰赫打來了電話。上次談完錢分開以後，已經隔了兩個月。\n\n手機一直在響。"
+  },
+  "/choices/0/text": {
+   "ko": "받지 않는다",
+   "en": "Don't answer",
+   "ja": "出ない",
+   "zh-CN": "不接",
+   "zh-TW": "不接"
+  },
+  "/choices/0/result_text": {
+   "ko": "한참 울리다가 끊겼다. 문자도 오지 않았다.\n\n{name}은 그제야 휴대폰에서 눈을 뗐다.",
+   "en": "It rang for a long time and stopped. No text came, either.\n\nOnly then did {name} look away from the phone.",
+   "ja": "長いこと鳴って切れた。メッセージも来なかった。\n\n{name}はそこでやっと、スマホから目を離した。",
+   "zh-CN": "响了很久才停。也没有短信来。\n\n{name}这才把目光从手机上移开。",
+   "zh-TW": "響了很久才停。也沒有簡訊來。\n\n{name}這才把目光從手機上移開。"
+  },
+  "/choices/1/text": {
+   "ko": "무슨 말을 하는지 듣는다",
+   "en": "Hear what he has to say",
+   "ja": "何を言うのか聞く",
+   "zh-CN": "听听他要说什么",
+   "zh-TW": "聽聽他要說什麼"
+  },
+  "/choices/1/result_text": {
+   "ko": "“야, 이번에 진짜 괜찮은 게 하나 있는데.”\n\n재혁은 지난번 일은 꺼내지도 않았다. {name}은 듣다가 전화를 끊었다.",
+   "en": "\"Hey, I've got something really good this time.\"\n\nJaehyuk didn't even mention what had happened. {name} listened for a bit, then hung up.",
+   "ja": "「なあ、今回は本当にいいのが一つあるんだけど」\n\nジェヒョクは前のことには触れもしなかった。{name}は途中で電話を切った。",
+   "zh-CN": "“喂，这次真有个不错的。”\n\n宰赫对上次的事只字不提。{name}听到一半就挂了电话。",
+   "zh-TW": "「喂，這次真有個不錯的。」\n\n宰赫對上次的事隻字不提。{name}聽到一半就掛了電話。"
+  }
+ },
+ "callback_jaehyuk_final_break_echo": {
+  "/description": {
+   "ko": "재혁과 돈을 나누고 연락을 끊은 지 두 달이 됐다.\n\n오늘 만난 군대 동기가 재혁 얘기를 꺼냈다. “걔는 요즘도 똑같더라.”",
+   "en": "Two months had passed since {name} split the money with Jaehyuk and cut off contact.\n\nToday a friend from the army brought him up. \"He's still the same as ever.\"",
+   "ja": "ジェヒョクとお金を分けて連絡を絶ってから、二か月がたった。\n\n今日会った軍隊の同期が、ジェヒョクの話を出した。「あいつ、今も変わらないよ」",
+   "zh-CN": "和宰赫分完钱、断了联系，已经过去两个月。\n\n今天见面的部队战友提起了宰赫。“那家伙现在还是老样子。”",
+   "zh-TW": "和宰赫分完錢、斷了聯絡，已經過去兩個月。\n\n今天見面的部隊戰友提起了宰赫。「那傢伙現在還是老樣子。」"
+  },
+  "/choices/0/text": {
+   "ko": "그냥 듣는다",
+   "en": "Just listen",
+   "ja": "ただ聞く",
+   "zh-CN": "就听着",
+   "zh-TW": "就聽著"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 고개만 끄덕였다. 더 알고 싶은 건 없었다.",
+   "en": "{name} only nodded. There was nothing more he wanted to know.",
+   "ja": "{name}はうなずいただけだった。それ以上知りたいことはなかった。",
+   "zh-CN": "{name}只点了点头。没有什么还想知道的了。",
+   "zh-TW": "{name}只點了點頭。沒有什麼還想知道的了。"
+  },
+  "/choices/1/text": {
+   "ko": "“걔 얘기는 그만하자.”",
+   "en": "\"Let's not talk about him.\"",
+   "ja": "「あいつの話はやめよう」",
+   "zh-CN": "“别说他了。”",
+   "zh-TW": "「別說他了。」"
+  },
+  "/choices/1/result_text": {
+   "ko": "동기는 {name}의 얼굴을 보더니 알겠다고 했다. 왜 그러냐고는 묻지 않았다.",
+   "en": "His friend looked at {name}'s face and said all right. He didn't ask why.",
+   "ja": "同期は{name}の顔を見て、分かったと言った。どうしてかとは聞かなかった。",
+   "zh-CN": "战友看了看{name}的脸，说知道了。没有问为什么。",
+   "zh-TW": "戰友看了看{name}的臉，說知道了。沒有問為什麼。"
+  }
+ },
+ "callback_jaehyuk_heard_his_story_echo": {
+  "/description": {
+   "ko": "재혁이 선배에게 사기당한 얘기를 하다 만 지 두 달이 됐다. 그래서 어떻게 됐냐고 물었지만, 재혁은 옛날 얘기라며 웃고 넘겼다.\n\n오늘 재혁을 또 만났다.",
+   "en": "Two months had passed since Jaehyuk started to tell him how a senior had swindled him, then stopped. {name} had asked what happened next, but Jaehyuk laughed it off as ancient history.\n\nToday they met again.",
+   "ja": "ジェヒョクが先輩にだまされた話をしかけてやめてから、二か月がたった。それでどうなったのかと聞いたが、ジェヒョクは昔の話だと笑って流した。\n\n今日、またジェヒョクに会った。",
+   "zh-CN": "宰赫说起被前辈骗钱的事，说到一半没说完，已经过去两个月。问他后来怎么样了，宰赫只笑着说那是老皇历了。\n\n今天，又见到了宰赫。",
+   "zh-TW": "宰赫說起被前輩騙錢的事，說到一半沒說完，已經過去兩個月。問他後來怎麼樣了，宰赫只笑著說那是老皇曆了。\n\n今天，又見到了宰赫。"
+  },
+  "/choices/0/text": {
+   "ko": "“그때 그 얘기, 해 줘서 고마웠어.”",
+   "en": "\"Thanks for telling me about that.\"",
+   "ja": "「あのときの話、してくれてありがとな」",
+   "zh-CN": "“上次那件事，谢谢你跟我说。”",
+   "zh-TW": "「上次那件事，謝謝你跟我說。」"
+  },
+  "/choices/0/result_text": {
+   "ko": "“뭘.” 재혁은 잠깐 다른 데를 봤다.\n\n그러고는 밥은 먹었냐고 물었다.",
+   "en": "\"It's nothing.\" Jaehyuk looked away for a second.\n\nThen he asked if {name} had eaten.",
+   "ja": "「別に」ジェヒョクは少し目をそらした。\n\nそれから、飯は食ったかと聞いてきた。",
+   "zh-CN": "“这有什么。”宰赫把目光移开了一会儿。\n\n然后问他吃饭了没有。",
+   "zh-TW": "「這有什麼。」宰赫把目光移開了一會兒。\n\n然後問他吃飯了沒有。"
+  },
+  "/choices/1/text": {
+   "ko": "그 얘기는 꺼내지 않는다",
+   "en": "Don't bring it up",
+   "ja": "その話は出さない",
+   "zh-CN": "不提那件事",
+   "zh-TW": "不提那件事"
+  },
+  "/choices/1/result_text": {
+   "ko": "“왔냐?” “어, 왔다.”\n\n둘은 밥을 먹으면서 군대 때 얘기만 했다. 재혁도 그편이 편해 보였다.",
+   "en": "\"You're here?\" \"Yeah, I'm here.\"\n\nOver the meal they only talked about their army days. Jaehyuk seemed to prefer it that way, too.",
+   "ja": "「来たか？」「おう、来た」\n\n飯を食べながら、二人は軍隊のころの話ばかりした。ジェヒョクもそのほうが楽そうだった。",
+   "zh-CN": "“来啦？”“嗯，来了。”\n\n两人边吃饭边聊当兵时的事。宰赫看上去也觉得这样自在。",
+   "zh-TW": "「來啦？」「嗯，來了。」\n\n兩人邊吃飯邊聊當兵時的事。宰赫看上去也覺得這樣自在。"
+  }
+ },
+ "callback_jaehyuk_partnered_echo": {
+  "/description": {
+   "ko": "재혁을 신고하는 대신 같이 일하기로 한 지 두 달이 됐다.\n\n오늘 재혁이 서류를 내밀며 물었다. “이 사람한테는 어디까지 말해야 될까?”",
+   "en": "Two months had passed since {name} decided to work with Jaehyuk instead of reporting him.\n\nToday Jaehyuk held out some papers and asked, \"How much should I tell this person?\"",
+   "ja": "ジェヒョクを通報する代わりに一緒にやると決めてから、二か月がたった。\n\n今日、ジェヒョクが書類を出しながら聞いた。「この人には、どこまで話せばいいかな？」",
+   "zh-CN": "没有报警，而是决定和宰赫一起干，已经过去两个月。\n\n今天，宰赫递来文件问：“跟这个人，该说到什么程度？”",
+   "zh-TW": "沒有報警，而是決定和宰赫一起做，已經過去兩個月。\n\n今天，宰赫遞來文件問：「跟這個人，該說到什麼程度？」"
+  },
+  "/choices/0/text": {
+   "ko": "“돈을 잃을 수도 있다는 것부터 말해.”",
+   "en": "\"Start by saying they could lose the money.\"",
+   "ja": "「損するかもしれないってことから話せ」",
+   "zh-CN": "“先告诉他，钱可能会亏掉。”",
+   "zh-TW": "「先告訴他，錢可能會虧掉。」"
+  },
+  "/choices/0/result_text": {
+   "ko": "재혁은 잠깐 생각하다가 고개를 끄덕였다. “…그래. 그게 맞지.”",
+   "en": "Jaehyuk thought for a moment, then nodded. \"…Yeah. That's right.\"",
+   "ja": "ジェヒョクは少し考えてから、うなずいた。「……そうだな。それが正しいよな」",
+   "zh-CN": "宰赫想了一会儿，点了点头。“……也是。是该这样。”",
+   "zh-TW": "宰赫想了一會兒，點了點頭。「……也是。是該這樣。」"
+  },
+  "/choices/1/text": {
+   "ko": "“네가 알아서 해.”",
+   "en": "\"You figure it out.\"",
+   "ja": "「お前に任せる」",
+   "zh-CN": "“你看着办。”",
+   "zh-TW": "「你看著辦。」"
+  },
+  "/choices/1/result_text": {
+   "ko": "재혁은 알겠다고 했다. 그 사람에게 뭐라고 말했는지는 나중에도 알려 주지 않았다.",
+   "en": "Jaehyuk said okay. Even later, he never told {name} what he had said.",
+   "ja": "ジェヒョクは分かったと言った。その人に何と言ったのかは、あとになっても教えてくれなかった。",
+   "zh-CN": "宰赫说知道了。至于跟那个人说了什么，后来他也没有说。",
+   "zh-TW": "宰赫說知道了。至於跟那個人說了什麼，後來他也沒有說。"
+  }
+ },
+ "callback_jaehyuk_partnered_reckoning": {
+  "/description": {
+   "ko": "보석으로 나온 재혁과 같이 한 일이 끝났다. 생각보다 크게 벌었다.\n\n그런데 돈을 나누는 날, 재혁이 처음에 정한 것과 다른 금액을 불렀다.\n“야, 원래 이런 일이 다 그래.” 재혁이 웃었다.",
+   "en": "The job he had done with Jaehyuk, who was out on bail, was over. They had made more than expected.\n\nBut on the day they split the money, Jaehyuk named a different amount from what they had agreed on.\n\"Hey, that's how these things go.\" Jaehyuk laughed.",
+   "ja": "保釈で出てきたジェヒョクと一緒にやった仕事が終わった。思ったより大きく稼いだ。\n\nところがお金を分ける日、ジェヒョクは最初に決めたのと違う金額を言った。\n「まあ、こういうのは普通そんなもんだよ」ジェヒョクが笑った。",
+   "zh-CN": "和保释出来的宰赫一起干的活结束了。赚得比想象中多。\n\n可到了分钱那天，宰赫报出的金额和当初说好的不一样。\n“喂，这种事向来都是这样的。”宰赫笑了。",
+   "zh-TW": "和保釋出來的宰赫一起做的工作結束了。賺得比想像中多。\n\n可到了分錢那天，宰赫報出的金額和當初說好的不一樣。\n「喂，這種事向來都是這樣的。」宰赫笑了。"
+  },
+  "/choices/0/text": {
+   "ko": "녹음해 둔 걸 들려주고 정한 대로 받는다",
+   "en": "Play the recording and take what was agreed",
+   "ja": "録音しておいたものを聞かせて、決めたとおり受け取る",
+   "zh-CN": "放出录音，按说好的拿钱",
+   "zh-TW": "放出錄音，按說好的拿錢"
+  },
+  "/choices/0/result_text": {
+   "ko": "녹음을 듣던 재혁이 웃음을 거뒀다.\n\n{name}은 정한 대로 1500만 원을 받았다. 재혁을 만난 건 그날이 마지막이었다.",
+   "en": "As Jaehyuk listened to the recording, he stopped smiling.\n\n{name} got the agreed 15 million won. That was the last time he saw Jaehyuk.",
+   "ja": "録音を聞いていたジェヒョクの顔から、笑いが消えた。\n\n{name}は決めたとおり1500万ウォンを受け取った。ジェヒョクに会ったのは、その日が最後だった。",
+   "zh-CN": "听着录音，宰赫不笑了。\n\n{name}按说好的拿了1500万韩元。那天是他最后一次见宰赫。",
+   "zh-TW": "聽著錄音，宰赫不笑了。\n\n{name}按說好的拿了1500萬韓元。那天是他最後一次見宰赫。"
+  },
+  "/choices/1/text": {
+   "ko": "주는 대로 받는다. 더 엮이기 싫다",
+   "en": "Take what he gives. No more ties",
+   "ja": "もらえるだけ受け取る。もう関わりたくない",
+   "zh-CN": "给多少拿多少。不想再有牵扯",
+   "zh-TW": "給多少拿多少。不想再有牽扯"
+  },
+  "/choices/1/result_text": {
+   "ko": "800만 원을 받았다. 정한 것보다 700만 원 적었다.\n\n“됐지?” 재혁이 어깨를 두드렸다. {name}은 나오자마자 손부터 씻었다.",
+   "en": "He got 8 million won. It was 7 million won less than agreed.\n\n\"We good?\" Jaehyuk patted him on the shoulder. The first thing {name} did after leaving was wash his hands.",
+   "ja": "800万ウォンを受け取った。決めたのより700万ウォン少なかった。\n\n「これでいいよな？」ジェヒョクが肩をたたいた。{name}は出てすぐに手を洗った。",
+   "zh-CN": "拿到了800万韩元。比说好的少了700万韩元。\n\n“行了吧？”宰赫拍拍他的肩膀。{name}一出来就先去洗了手。",
+   "zh-TW": "拿到了800萬韓元。比說好的少了700萬韓元。\n\n「行了吧？」宰赫拍拍他的肩膀。{name}一出來就先去洗了手。"
+  }
+ },
+ "callback_jaehyuk_refused_echo": {
+  "/description": {
+   "ko": "생각해 보겠다고 하고 재혁의 투자 제안을 미룬 지 두 달이 됐다. 그 뒤로 재혁은 전화하지 않았다.\n\n오늘 만난 군대 동기가 재혁 얘기를 꺼냈다. “걔 요즘 잘나간대.”",
+   "en": "Two months had passed since {name} put off Jaehyuk's investment offer by saying he would think about it. Jaehyuk hadn't called since.\n\nToday a friend from the army brought him up. \"I hear he's doing really well.\"",
+   "ja": "考えてみると言ってジェヒョクの投資話を先延ばしにしてから、二か月がたった。それからジェヒョクは電話をしてこなかった。\n\n今日会った軍隊の同期が、ジェヒョクの話を出した。「あいつ、最近調子いいらしいよ」",
+   "zh-CN": "说要考虑考虑，把宰赫的投资提议拖了下来，已经过去两个月。之后宰赫没有再打过电话。\n\n今天见面的部队战友提起了宰赫。“听说他最近混得不错。”",
+   "zh-TW": "說要考慮考慮，把宰赫的投資提議拖了下來，已經過去兩個月。之後宰赫沒有再打過電話。\n\n今天見面的部隊戰友提起了宰赫。「聽說他最近混得不錯。」"
+  },
+  "/choices/0/text": {
+   "ko": "혹시 돈을 넣었는지 묻는다",
+   "en": "Ask if he put any money in",
+   "ja": "お金を入れたのかと聞く",
+   "zh-CN": "问他有没有投钱",
+   "zh-TW": "問他有沒有投錢"
+  },
+  "/choices/0/result_text": {
+   "ko": "동기는 아직이라고 했다. 넣을까 고민하고 있다고 했다.\n\n{name}은 하지 말라고 했다. 검색해서 본 글들도 보내 줬다.",
+   "en": "Not yet, his friend said. He was still thinking about it.\n\n{name} told him not to. He sent him the posts he had found, too.",
+   "ja": "同期は、まだだと言った。入れようか迷っているところだと言った。\n\n{name}はやめておけと言った。検索して見つけた書き込みも送った。",
+   "zh-CN": "战友说还没有，正在犹豫要不要投。\n\n{name}劝他别投，还把搜到的那些帖子发给了他。",
+   "zh-TW": "戰友說還沒有，正在猶豫要不要投。\n\n{name}勸他別投，還把搜到的那些貼文傳給了他。"
+  },
+  "/choices/1/text": {
+   "ko": "더 묻지 않는다",
+   "en": "Ask nothing more",
+   "ja": "それ以上聞かない",
+   "zh-CN": "不再多问",
+   "zh-TW": "不再多問"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 그러냐고만 했다. 검색해서 본 글들이 생각났지만 말하지 않았다.",
+   "en": "{name} only said, \"Is that so.\" He remembered the posts he had found, but he didn't mention them.",
+   "ja": "{name}は、そうかとだけ言った。検索して見た書き込みを思い出したが、言わなかった。",
+   "zh-CN": "{name}只说了句“是吗”。他想起搜到的那些帖子，但没有说。",
+   "zh-TW": "{name}只說了句「是嗎」。他想起搜到的那些貼文，但沒有說。"
+  }
+ },
+ "callback_jaehyuk_reported_witness": {
+  "/description": {
+   "ko": "모르는 번호로 전화가 왔다. 재혁의 사건을 맡은 형사였다.\n\n“재판이 열립니다. 피해자들 자료를 내셨던 분이라, 증인으로 나와 주실 수 있나 해서요.”",
+   "en": "A call came from an unknown number. It was the detective in charge of Jaehyuk's case.\n\n\"The trial is starting. You're the one who turned in the victims' materials, so we'd like to ask if you could testify.\"",
+   "ja": "知らない番号から電話がかかってきた。ジェヒョクの事件を担当している刑事だった。\n\n「裁判が開かれます。被害者の資料を出された方なので、証人として来ていただけないかと思いまして」",
+   "zh-CN": "一个陌生号码打来电话。是负责宰赫案子的刑警。\n\n“要开庭了。受害人的材料是您交的，所以想问问您能不能出庭作证。”",
+   "zh-TW": "一個陌生號碼打來電話。是負責宰赫案子的刑警。\n\n「要開庭了。受害人的材料是您交的，所以想問問您能不能出庭作證。」"
+  },
+  "/choices/0/text": {
+   "ko": "증인으로 나간다",
+   "en": "Testify",
+   "ja": "証人として出る",
+   "zh-CN": "出庭作证",
+   "zh-TW": "出庭作證"
+  },
+  "/choices/0/result_text": {
+   "ko": "법정에서 재혁과 눈이 마주쳤다. 재혁이 먼저 고개를 돌렸다.\n\n{name}은 아는 대로만 대답하고 나왔다. 하루를 비우느라 10만 원쯤 손해를 봤다.",
+   "en": "In the courtroom, his eyes met Jaehyuk's. Jaehyuk looked away first.\n\n{name} answered only what he knew and left. Taking the day off had cost him about 100,000 won.",
+   "ja": "法廷でジェヒョクと目が合った。ジェヒョクが先に顔をそむけた。\n\n{name}は知っていることだけ答えて出てきた。一日空けたせいで、10万ウォンほど損をした。",
+   "zh-CN": "在法庭上，他和宰赫对上了目光。宰赫先别过了头。\n\n{name}只照自己知道的回答，然后就出来了。空出一天，损失了10万韩元左右。",
+   "zh-TW": "在法庭上，他和宰赫對上了目光。宰赫先別過了頭。\n\n{name}只照自己知道的回答，然後就出來了。空出一天，損失了10萬韓元左右。"
+  },
+  "/choices/1/text": {
+   "ko": "진술서로 대신한다",
+   "en": "Send a written statement instead",
+   "ja": "陳述書で済ませる",
+   "zh-CN": "改交书面陈述",
+   "zh-TW": "改交書面陳述"
+  },
+  "/choices/1/result_text": {
+   "ko": "“사정이 있어서 진술서만 내겠습니다.” 형사는 알겠다고 했다.\n\n그날 밤 {name}은 검색창에 재혁의 이름을 쳤다가 지웠다.",
+   "en": "\"I can't make it, so I'll just send a written statement.\" The detective said that was fine.\n\nThat night {name} typed Jaehyuk's name into the search bar, then erased it.",
+   "ja": "「事情があるので、陳述書だけ出します」刑事は分かりましたと言った。\n\nその夜、{name}は検索欄にジェヒョクの名前を打って、消した。",
+   "zh-CN": "“我有些事情，就只交书面陈述吧。”刑警说好的。\n\n那天夜里，{name}在搜索栏里打下宰赫的名字，又删掉了。",
+   "zh-TW": "「我有些事情，就只交書面陳述吧。」刑警說好的。\n\n那天夜裡，{name}在搜尋欄裡打下宰赫的名字，又刪掉了。"
+  }
+ },
+ "callback_jaehyuk_scammed_echo": {
+  "/description": {
+   "ko": "재혁에게 돈을 떼인 게 확실해진 지 두 달이 됐다.\n\n오늘 상담을 받았던 변호사에게서 전화가 왔다. 고소를 할 건지 정해야 한다고 했다.",
+   "en": "Two months had passed since it became certain that Jaehyuk had taken his money.\n\nToday the lawyer {name} had consulted called. He needed to decide whether to press charges.",
+   "ja": "ジェヒョクにお金をだまし取られたのが確実になってから、二か月がたった。\n\n今日、相談した弁護士から電話がかかってきた。告訴するかどうか決めなければならないという。",
+   "zh-CN": "确定被宰赫骗走了钱，已经过去两个月。\n\n今天，之前咨询过的律师打来电话，说得决定要不要提告了。",
+   "zh-TW": "確定被宰赫騙走了錢，已經過去兩個月。\n\n今天，之前諮詢過的律師打來電話，說得決定要不要提告了。"
+  },
+  "/choices/0/text": {
+   "ko": "고소한다",
+   "en": "Press charges",
+   "ja": "告訴する",
+   "zh-CN": "提告",
+   "zh-TW": "提告"
+  },
+  "/choices/0/result_text": {
+   "ko": "낼 서류가 많았다. 송금 내역, 문자, 재혁과 찍은 사진까지.\n\n“친하셨어요?” 변호사가 물었다. {name}은 네, 하고 대답했다.",
+   "en": "There was a lot to submit. Transfer records, texts, even photos with Jaehyuk.\n\n\"Were you close?\" the lawyer asked. {name} said yes.",
+   "ja": "出す書類が多かった。送金の記録、メッセージ、ジェヒョクと撮った写真まで。\n\n「親しかったんですか？」弁護士が聞いた。{name}は、はい、と答えた。",
+   "zh-CN": "要交的材料很多。转账记录、短信，还有和宰赫的合照。\n\n“你们关系很好吗？”律师问。{name}回答说，是的。",
+   "zh-TW": "要交的材料很多。轉帳紀錄、簡訊，還有和宰赫的合照。\n\n「你們關係很好嗎？」律師問。{name}回答說，是的。"
+  },
+  "/choices/1/text": {
+   "ko": "비용이 걱정돼서 망설인다",
+   "en": "Hesitate over the cost",
+   "ja": "費用が心配で迷う",
+   "zh-CN": "担心费用，拿不定主意",
+   "zh-TW": "擔心費用，拿不定主意"
+  },
+  "/choices/1/result_text": {
+   "ko": "“혼자 하기 부담되시면 다른 피해자분들이랑 같이 하는 방법도 있어요.”\n\n{name}은 며칠만 더 생각해 보겠다고 했다.",
+   "en": "\"If it's too much on your own, you can also do it together with the other victims.\"\n\n{name} said he would think about it for a few more days.",
+   "ja": "「お一人で負担が大きければ、ほかの被害者の方と一緒に進める方法もありますよ」\n\n{name}は、もう何日か考えてみると言った。",
+   "zh-CN": "“如果一个人负担太重，也可以和其他受害人一起提。”\n\n{name}说，再考虑几天。",
+   "zh-TW": "「如果一個人負擔太重，也可以和其他受害人一起提。」\n\n{name}說，再考慮幾天。"
+  }
+ },
+ "callback_jaehyuk_standoff_won_echo": {
+  "/description": {
+   "ko": "재혁이 돈을 더 돌려달라고 했을 때, {name}은 300만 원만 보내고 전화를 끊었다. 두 달 전 일이다.\n\n그 뒤로 재혁에게서는 연락이 없었다.",
+   "en": "When Jaehyuk had demanded more of the money back, {name} sent only 3 million won and ended it there. That was two months ago.\n\nJaehyuk hadn't been in touch since.",
+   "ja": "ジェヒョクがもっとお金を返せと言ってきたとき、{name}は300万ウォンだけ送って、話を終わらせた。二か月前のことだ。\n\nそれから、ジェヒョクからの連絡はなかった。",
+   "zh-CN": "宰赫要他多还些钱的时候，{name}只转了300万韩元，就到此为止了。那是两个月前的事。\n\n之后，宰赫再没有联系过他。",
+   "zh-TW": "宰赫要他多還些錢的時候，{name}只轉了300萬韓元，就到此為止了。那是兩個月前的事。\n\n之後，宰赫再沒有聯絡過他。"
+  },
+  "/choices/0/text": {
+   "ko": "그때 잘 끊었다고 생각한다",
+   "en": "Decide he was right to end it there",
+   "ja": "あそこで終わらせてよかったと思う",
+   "zh-CN": "觉得当时断得对",
+   "zh-TW": "覺得當時斷得對"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 증거를 모아 둔 봉투를 서랍 깊숙이 넣었다. 버리지는 않았다.",
+   "en": "{name} pushed the envelope of evidence to the back of a drawer. He didn't throw it away.",
+   "ja": "{name}は証拠を集めた封筒を、引き出しの奥にしまった。捨てはしなかった。",
+   "zh-CN": "{name}把装着证据的信封塞进抽屉深处。没有扔掉。",
+   "zh-TW": "{name}把裝著證據的信封塞進抽屜深處。沒有扔掉。"
+  },
+  "/choices/1/text": {
+   "ko": "왜 안 밀렸는지 생각해 본다",
+   "en": "Think about why he hadn't given in",
+   "ja": "どうして押し切られなかったのか考えてみる",
+   "zh-CN": "想想当时为什么没有退让",
+   "zh-TW": "想想當時為什麼沒有退讓"
+  },
+  "/choices/1/result_text": {
+   "ko": "증거를 미리 모아 둔 덕이었다. 겁이 안 난 건 아니었다. 할 말이 준비돼 있었을 뿐이다.",
+   "en": "It was because he had gathered the evidence beforehand. It wasn't that he hadn't been scared. He had just been ready with what to say.",
+   "ja": "証拠を先に集めておいたおかげだった。怖くなかったわけではない。言うことが用意できていただけだ。",
+   "zh-CN": "多亏事先收集好了证据。不是不怕，只是早就想好了该怎么说。",
+   "zh-TW": "多虧事先收集好了證據。不是不怕，只是早就想好了該怎麼說。"
+  }
+ },
+ "callback_joined_victims_echo": {
+  "/description": {
+   "ko": "재혁에게 당한 사람들 단톡방에 들어간 지 두 달이 됐다. {name}은 자료 정리를 맡고 있었다.\n\n오늘 공지가 올라왔다. 같이 낸 고소장이 접수됐다고 했다.",
+   "en": "Two months had passed since {name} joined the group chat for people Jaehyuk had swindled. He was in charge of organizing the documents.\n\nToday a notice went up. The complaint they had filed together had been accepted.",
+   "ja": "ジェヒョクにだまされた人たちのグループトークに入ってから、二か月がたった。{name}は資料の整理を担当していた。\n\n今日、お知らせが出た。一緒に出した告訴状が受理されたという。",
+   "zh-CN": "加入被宰赫骗过的人的群聊，已经过去两个月。{name}负责整理材料。\n\n今天群里发了公告，说大家一起提交的告诉状已经受理了。",
+   "zh-TW": "加入被宰赫騙過的人的群組，已經過去兩個月。{name}負責整理材料。\n\n今天群組裡貼了公告，說大家一起提交的告訴狀已經受理了。"
+  },
+  "/choices/0/text": {
+   "ko": "자료 정리를 계속 맡는다",
+   "en": "Keep organizing the documents",
+   "ja": "資料の整理を続ける",
+   "zh-CN": "继续负责整理材料",
+   "zh-TW": "繼續負責整理材料"
+  },
+  "/choices/0/result_text": {
+   "ko": "‘고생하셨어요’라는 말이 줄줄이 올라왔다.\n\n{name}은 새로 들어온 사람의 송금 내역을 표에 적어 넣었다.",
+   "en": "Messages saying 'Thank you for your hard work' came up in a row.\n\n{name} entered a new member's transfer records into the table.",
+   "ja": "「お疲れさまでした」という言葉が次々に上がった。\n\n{name}は、新しく入った人の送金の記録を表に書き入れた。",
+   "zh-CN": "“辛苦了”的消息接连冒了出来。\n\n{name}把新加入的人的转账记录填进了表里。",
+   "zh-TW": "「辛苦了」的訊息接連冒了出來。\n\n{name}把新加入的人的轉帳紀錄填進了表裡。"
+  },
+  "/choices/1/text": {
+   "ko": "자료 정리를 다른 사람에게 넘긴다",
+   "en": "Hand the documents over to someone else",
+   "ja": "資料の整理をほかの人に任せる",
+   "zh-CN": "把整理材料的事交给别人",
+   "zh-TW": "把整理材料的事交給別人"
+  },
+  "/choices/1/result_text": {
+   "ko": "남이 당한 얘기를 매일 읽는 게 생각보다 힘들었다.\n\n{name}은 정리한 파일을 넘기고 단톡방 알림을 껐다.",
+   "en": "Reading every day about what had happened to others was harder than he had expected.\n\n{name} handed over the files and turned off the chat notifications.",
+   "ja": "ほかの人がだまされた話を毎日読むのは、思ったよりつらかった。\n\n{name}は整理したファイルを渡して、グループトークの通知を切った。",
+   "zh-CN": "每天读别人被骗的经过，比想象中难受。\n\n{name}交出整理好的文件，关掉了群聊通知。",
+   "zh-TW": "每天讀別人被騙的經過，比想像中難受。\n\n{name}交出整理好的文件，關掉了群組通知。"
+  }
+ },
+ "callback_keeps_records_echo": {
+  "/description": {
+   "ko": "1년 전, {name}은 통장 입금 내역 옆에 일을 소개해 준 사람들 이름을 적었다.\n\n오늘 그 종이를 다시 꺼내 보니, 그때 빠뜨린 이름이 있었다.",
+   "en": "A year ago, {name} had written the names of the people who had found him work next to the deposits in his bank records.\n\nToday, when he took the pages out again, he saw he had left someone out.",
+   "ja": "1年前、{name}は通帳の入金の記録の横に、仕事を紹介してくれた人たちの名前を書いた。\n\n今日、その紙をもう一度出してみると、あのとき抜かした名前があった。",
+   "zh-CN": "1年前，{name}在存折的入账记录旁边，写下了给他介绍工作的人的名字。\n\n今天再拿出那些纸，发现当时漏掉了名字。",
+   "zh-TW": "1年前，{name}在存摺的入帳紀錄旁邊，寫下了給他介紹工作的人的名字。\n\n今天再拿出那些紙，發現當時漏掉了名字。"
+  },
+  "/choices/0/text": {
+   "ko": "빠뜨린 이름을 적는다",
+   "en": "Write in the missing name",
+   "ja": "抜かした名前を書く",
+   "zh-CN": "补上漏掉的名字",
+   "zh-TW": "補上漏掉的名字"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 이름을 적고 종이를 접어 수첩에 끼웠다. 고맙다는 말은 했었나. 기억이 나지 않았다.",
+   "en": "{name} wrote it in, folded the page and tucked it into his notebook. Had he ever said thank you? He couldn't remember.",
+   "ja": "{name}は名前を書いて、紙を折って手帳にはさんだ。お礼は言っただろうか。思い出せなかった。",
+   "zh-CN": "{name}写上名字，把纸折好夹进手册里。当时道过谢吗？想不起来了。",
+   "zh-TW": "{name}寫上名字，把紙摺好夾進手冊裡。當時道過謝嗎？想不起來了。"
+  },
+  "/choices/1/text": {
+   "ko": "올해 내역도 같이 정리한다",
+   "en": "Go through this year's records as well",
+   "ja": "今年の分も一緒に整理する",
+   "zh-CN": "把今年的记录也一起整理",
+   "zh-TW": "把今年的紀錄也一起整理"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 올해 거래내역도 펼쳐 놓고 이름을 적어 나갔다. 작년에는 없던 이름도 있었다.",
+   "en": "{name} spread out this year's records, too, and began writing names. Some of them hadn't been there last year.",
+   "ja": "{name}は今年の取引の記録も広げて、名前を書いていった。去年はなかった名前もあった。",
+   "zh-CN": "{name}把今年的交易记录也摊开，一个个写上名字。有些名字去年还没有。",
+   "zh-TW": "{name}把今年的交易紀錄也攤開，一個個寫上名字。有些名字去年還沒有。"
+  }
+ },
+ "callback_mid_goal_echo": {
+  "/description": {
+   "ko": "월말이 다가오자 {name}은 메모장 맨 위에 고정해 둔 목표 금액을 다시 봤다.\n\n다음 달 목표를 적을 차례였다.",
+   "en": "As the end of the month came closer, {name} looked again at the target he had pinned to the top of his notes.\n\nIt was time to write down next month's.",
+   "ja": "月末が近づいて、{name}はメモの一番上に固定しておいた目標の金額をもう一度見た。\n\n来月の目標を書く番だった。",
+   "zh-CN": "快到月底了，{name}又看了看置顶在备忘录里的目标金额。\n\n该写下个月的目标了。",
+   "zh-TW": "快到月底了，{name}又看了看置頂在備忘錄裡的目標金額。\n\n該寫下個月的目標了。"
+  },
+  "/choices/0/text": {
+   "ko": "목표를 더 높인다",
+   "en": "Raise the target",
+   "ja": "目標を上げる",
+   "zh-CN": "把目标定得更高",
+   "zh-TW": "把目標定得更高"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 이번 달보다 큰 금액을 적었다. 그만큼 더 일하거나 덜 써야 했다.",
+   "en": "{name} wrote a bigger amount than this month's. That meant working more or spending less.",
+   "ja": "{name}は今月より大きな金額を書いた。その分、もっと働くか、使うのを減らさなければならなかった。",
+   "zh-CN": "{name}写下了比这个月更高的金额。那就得多干活，或者少花钱。",
+   "zh-TW": "{name}寫下了比這個月更高的金額。那就得多工作，或者少花錢。"
+  },
+  "/choices/1/text": {
+   "ko": "같은 금액으로 둔다",
+   "en": "Keep the same amount",
+   "ja": "同じ金額にする",
+   "zh-CN": "保持同样的金额",
+   "zh-TW": "保持同樣的金額"
+  },
+  "/choices/1/result_text": {
+   "ko": "금액은 그대로 두고 달만 바꿔 적었다. 이 정도면 다음 달에도 무리 없이 할 수 있을 것 같았다.",
+   "en": "He left the amount as it was and changed only the month. This much he could manage next month, too.",
+   "ja": "金額はそのままにして、月だけ書き換えた。これくらいなら、来月も無理なくできそうだった。",
+   "zh-CN": "金额不变，只改了月份。这个数，下个月应该也不会太吃力。",
+   "zh-TW": "金額不變，只改了月份。這個數，下個月應該也不會太吃力。"
+  }
+ },
+ "callback_midpoint_bet_echo": {
+  "/description": {
+   "ko": "5년의 반이 지났던 날, {name}은 안전하게만 해서는 안 되겠다며 증권 앱을 열었다.\n\n오늘도 같은 화면 앞에서 망설이고 있었다. 이번에는 얼마나 살까.",
+   "en": "The day half of the five years had passed, {name} decided that playing it safe wasn't enough and opened the trading app.\n\nToday he was hesitating in front of the same screen. How much should he buy this time?",
+   "ja": "5年の半分が過ぎた日、{name}は安全にやるだけではだめだと思って証券アプリを開いた。\n\n今日も同じ画面の前で迷っていた。今度はどれくらい買おうか。",
+   "zh-CN": "5年过去一半的那天，{name}觉得光求稳不行，打开了证券应用。\n\n今天，他又在同样的画面前犹豫。这次该买多少呢。",
+   "zh-TW": "5年過去一半的那天，{name}覺得光求穩不行，打開了證券App。\n\n今天，他又在同樣的畫面前猶豫。這次該買多少呢。"
+  },
+  "/choices/0/text": {
+   "ko": "이번에도 크게 산다",
+   "en": "Buy big again",
+   "ja": "今度も大きく買う",
+   "zh-CN": "这次还是大手笔买",
+   "zh-TW": "這次還是大手筆買"
+  },
+  "/choices/0/result_text": {
+   "ko": "주문을 누를 때 손은 지난번보다 덜 떨렸다.\n\n그날 장이 끝났을 때는 20만 원을 잃고 있었다.",
+   "en": "His hand shook less than last time when he pressed the order.\n\nBy the time the market closed that day, he was down 200,000 won.",
+   "ja": "注文を押すとき、手は前ほど震えなかった。\n\nその日、市場が閉まったときには20万ウォン損していた。",
+   "zh-CN": "按下委托时，手没有上次抖得那么厉害。\n\n那天收盘时，已经亏了20万韩元。",
+   "zh-TW": "按下委託時，手沒有上次抖得那麼厲害。\n\n那天收盤時，已經虧了20萬韓元。"
+  },
+  "/choices/1/text": {
+   "ko": "조금씩 나눠서 산다",
+   "en": "Buy a little at a time",
+   "ja": "少しずつ分けて買う",
+   "zh-CN": "一点一点分开买",
+   "zh-TW": "一點一點分開買"
+  },
+  "/choices/1/result_text": {
+   "ko": "오늘은 정한 금액에서 조금만 샀다. 나머지는 며칠 지켜보고 사기로 했다.\n\n이렇게 하면 잠은 잘 수 있을 것 같았다.",
+   "en": "Today he bought only part of the amount he had set. He would watch for a few days before buying the rest.\n\nThis way, he thought, he could at least sleep.",
+   "ja": "今日は決めた金額のうち、少しだけ買った。残りは何日か様子を見て買うことにした。\n\nこうすれば、眠ることはできそうだった。",
+   "zh-CN": "今天只买了定好金额里的一小部分。剩下的打算观察几天再买。\n\n这样的话，至少能睡得着觉。",
+   "zh-TW": "今天只買了定好金額裡的一小部分。剩下的打算觀察幾天再買。\n\n這樣的話，至少能睡得著覺。"
+  }
+ },
+ "callback_minseo_card_echo": {
+  "/description": {
+   "ko": "지갑을 정리하다가 이민서의 명함이 나왔다. 세미나가 끝나고 받은 것이었다.\n\n“어떻게 했는지 알고 싶으면 연락해요.”\n\n그 말을 듣고도 몇 달이나 연락하지 못했다.",
+   "en": "Cleaning out his wallet, {name} found Lee Minseo's business card. He had gotten it after the seminar.\n\n\"If you want to know how I did it, call me.\"\n\nMonths had passed since then, and he still hadn't called.",
+   "ja": "財布を整理していると、イ・ミンソの名刺が出てきた。セミナーのあとにもらったものだった。\n\n「どうやったのか知りたければ、連絡してください」\n\nそう言われたのに、何か月も連絡できずにいた。",
+   "zh-CN": "整理钱包时，翻出了李敏瑞的名片。是讲座结束后拿到的。\n\n“想知道我是怎么做到的，就联系我。”\n\n听了那句话，却好几个月都没有联系。",
+   "zh-TW": "整理皮夾時，翻出了李敏瑞的名片。是講座結束後拿到的。\n\n「想知道我是怎麼做到的，就聯絡我。」\n\n聽了那句話，卻好幾個月都沒有聯絡。"
+  },
+  "/choices/0/result_text": {
+   "ko": "답장은 금방 왔다. ‘연락 안 하실 줄 알았어요. 조만간 봐요.’\n\n{name}은 명함을 지갑 맨 앞에 꽂았다.",
+   "en": "The reply came quickly. 'I thought you wouldn't call. Let's meet soon.'\n\n{name} moved the card to the very front of his wallet.",
+   "ja": "返事はすぐに来た。「連絡、来ないかと思ってました。近いうちに会いましょう」\n\n{name}は名刺を財布の一番前に入れた。",
+   "zh-CN": "很快就有了回复。“我还以为你不会联系呢。过几天见个面吧。”\n\n{name}把名片插到了钱包最前面。",
+   "zh-TW": "很快就有了回覆。「我還以為你不會聯絡呢。過幾天見個面吧。」\n\n{name}把名片插到了皮夾最前面。"
+  },
+  "/choices/1/text": {
+   "ko": "아직은 연락하지 않는다",
+   "en": "Don't call yet",
+   "ja": "まだ連絡しない",
+   "zh-CN": "现在还不联系",
+   "zh-TW": "現在還不聯絡"
+  },
+  "/choices/1/result_text": {
+   "ko": "만나면 지금까지 얼마를 모았는지부터 말해야 할 것 같았다.\n\n{name}은 명함을 도로 지갑에 넣었다.",
+   "en": "If they met, he felt he would first have to say how much he had saved.\n\n{name} put the card back in his wallet.",
+   "ja": "会ったら、これまでいくら貯めたのかから話さなければならない気がした。\n\n{name}は名刺を財布に戻した。",
+   "zh-CN": "见了面，恐怕得先说自己攒了多少钱。\n\n{name}把名片放回了钱包。",
+   "zh-TW": "見了面，恐怕得先說自己存了多少錢。\n\n{name}把名片放回了皮夾。"
+  }
+ },
+ "callback_minseo_real_talk_echo": {
+  "/description": {
+   "ko": "전에 카페에서 이민서가 그랬다. “목표가 있으면요, 그걸 이룬 다음에 뭘 할지도 생각해 둬야 돼요.”\n\n그때는 무슨 말인지 몰랐는데 요즘 자꾸 생각났다.",
+   "en": "At the café once, Lee Minseo had said, \"If you have a goal, you also need to think about what you'll do after you reach it.\"\n\n{name} hadn't understood then. Lately he kept thinking about it.",
+   "ja": "前にカフェでイ・ミンソが言った。「目標があるなら、それをかなえたあとに何をするかも考えておかないとだめですよ」\n\nあのときは意味が分からなかったが、最近よく思い出した。",
+   "zh-CN": "以前在咖啡馆，李敏瑞说过：“有了目标，也得想好实现之后要做什么。”\n\n当时没听懂，最近却老是想起来。",
+   "zh-TW": "以前在咖啡廳，李敏瑞說過：「有了目標，也得想好實現之後要做什麼。」\n\n當時沒聽懂，最近卻老是想起來。"
+  },
+  "/choices/0/text": {
+   "ko": "강남에 집을 산 다음 날을 생각해 본다",
+   "en": "Imagine the day after buying a home in Gangnam",
+   "ja": "カンナムに家を買った次の日を考えてみる",
+   "zh-CN": "想想在江南买下房子的第二天",
+   "zh-TW": "想想在江南買下房子的第二天"
+  },
+  "/choices/0/result_text": {
+   "ko": "아침에 일어나서 뭘 할까. 커피를 마신다. 그다음은 떠오르지 않았다.\n\n{name}은 수첩에 적힌 30억 밑에 줄을 긋고, 그 아래를 비워 뒀다.",
+   "en": "What would he do when he woke up? Have a coffee. Nothing came to mind after that.\n\n{name} drew a line under the 3 billion won in his notebook and left the space below it empty.",
+   "ja": "朝起きて、何をしようか。コーヒーを飲む。その次が浮かばなかった。\n\n{name}は手帳に書いた30億ウォンの下に線を引いて、その下を空けておいた。",
+   "zh-CN": "早上起来做什么呢。喝杯咖啡。然后就想不出来了。\n\n{name}在手册上写的30亿韩元下面画了条线，把再往下的地方空着。",
+   "zh-TW": "早上起來做什麼呢。喝杯咖啡。然後就想不出來了。\n\n{name}在手冊上寫的30億韓元下面畫了條線，把再往下的地方空著。"
+  },
+  "/choices/1/text": {
+   "ko": "일단 이루고 나서 생각한다",
+   "en": "Think about it after he gets there",
+   "ja": "まずかなえてから考える",
+   "zh-CN": "先实现了再说",
+   "zh-TW": "先實現了再說"
+  },
+  "/choices/1/result_text": {
+   "ko": "지금은 목표만으로도 벅찼다.\n\n그래도 그 말을 하던 민서의 얼굴은 잊히지 않았다. 별로 행복해 보이지 않았다.",
+   "en": "Right now, the goal itself was already more than enough.\n\nStill, he couldn't forget Minseo's face when she said it. She hadn't looked very happy.",
+   "ja": "今は目標だけで精いっぱいだった。\n\nそれでも、そう言ったときのミンソの顔は忘れられなかった。あまり幸せそうには見えなかった。",
+   "zh-CN": "现在光是目标就够他受的了。\n\n可他忘不了敏瑞说那句话时的表情。看上去并不怎么幸福。",
+   "zh-TW": "現在光是目標就夠他受的了。\n\n可他忘不了敏瑞說那句話時的表情。看上去並不怎麼幸福。"
+  }
+ },
+ "callback_next_milestone_set_echo": {
+  "/description": {
+   "ko": "순자산이 5천만 원이 됐던 날, {name}은 5분도 좋아하지 않고 수첩에 5억을 적었다.\n\n오늘 그 페이지를 다시 폈다. 5천만 원에 그은 밑줄이 그대로 있었다.",
+   "en": "The day his net worth reached 50 million won, {name} had celebrated for less than five minutes before writing 500 million won in his notebook.\n\nToday he opened that page again. The line under 50 million won was still there.",
+   "ja": "純資産が5千万ウォンになった日、{name}は5分も喜ばずに、手帳に5億ウォンと書いた。\n\n今日、そのページをもう一度開いた。5千万ウォンに引いた下線がそのまま残っていた。",
+   "zh-CN": "净资产达到5千万韩元那天，{name}高兴了不到5分钟，就在手册上写下了5亿韩元。\n\n今天，他又翻开那一页。5千万韩元下面画的线还在。",
+   "zh-TW": "淨資產達到5千萬韓元那天，{name}高興了不到5分鐘，就在手冊上寫下了5億韓元。\n\n今天，他又翻開那一頁。5千萬韓元下面畫的線還在。"
+  },
+  "/choices/0/text": {
+   "ko": "다음 목표까지 얼마나 남았는지 계산한다",
+   "en": "Work out how far the next goal is",
+   "ja": "次の目標まであといくらか計算する",
+   "zh-CN": "算算离下一个目标还差多少",
+   "zh-TW": "算算離下一個目標還差多少"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 5억 옆에 지금 가진 돈을 작게 적었다. 그리고 남은 돈을 남은 달로 나눠 봤다.",
+   "en": "Next to 500 million won, {name} wrote in small letters what he had now. Then he divided the rest by the months he had left.",
+   "ja": "{name}は5億ウォンの横に、今あるお金を小さく書いた。そして、足りない分を残りの月数で割ってみた。",
+   "zh-CN": "{name}在5亿韩元旁边，用小字写下现在有多少钱。然后用差额除以剩下的月数。",
+   "zh-TW": "{name}在5億韓元旁邊，用小字寫下現在有多少錢。然後用差額除以剩下的月數。"
+  },
+  "/choices/1/text": {
+   "ko": "그날 못 한 축하를 한다",
+   "en": "Celebrate what he didn't celebrate that day",
+   "ja": "あの日できなかったお祝いをする",
+   "zh-CN": "补上那天没做的庆祝",
+   "zh-TW": "補上那天沒做的慶祝"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 라면에 달걀을 두 개 넣었다. 그날 이렇게 할 걸 그랬다.",
+   "en": "{name} put two eggs in his ramyeon. He should have done this that day.",
+   "ja": "{name}はラーメンに卵を二つ入れた。あの日、こうすればよかった。",
+   "zh-CN": "{name}往泡面里打了两个鸡蛋。那天就该这么做的。",
+   "zh-TW": "{name}往泡麵裡打了兩個雞蛋。那天就該這麼做的。"
+  }
+ },
+ "callback_parttime_survived": {
+  "/description": {
+   "ko": "통장이 바닥나 갈 때 {name}은 알바 공고 세 개를 저장해 뒀다. 지원은 내일 하기로 하고 결국 하지 않았다.\n\n오늘 편의점 앞을 지나다가 유리문에 붙은 구인 공고를 봤다.",
+   "en": "When his account was running dry, {name} had saved three part-time job postings. He had planned to apply the next day and never did.\n\nToday, passing a convenience store, he saw a help-wanted notice on the glass door.",
+   "ja": "通帳のお金がなくなりかけたとき、{name}はアルバイトの求人を三つ保存しておいた。応募は明日にしようと思って、結局しなかった。\n\n今日、コンビニの前を通って、ガラス戸に貼られた求人を見た。",
+   "zh-CN": "存折快见底的时候，{name}存下了三条兼职招聘。想着明天再报名，结果一直没报。\n\n今天路过便利店，看到玻璃门上贴着招聘启事。",
+   "zh-TW": "存摺快見底的時候，{name}存下了三條兼職徵才。想著明天再報名，結果一直沒報。\n\n今天路過便利商店，看到玻璃門上貼著徵才啟事。"
+  },
+  "/choices/0/text": {
+   "ko": "안 하길 잘했다고 생각한다",
+   "en": "Decide he was right not to do it",
+   "ja": "やらなくてよかったと思う",
+   "zh-CN": "觉得没做是对的",
+   "zh-TW": "覺得沒做是對的"
+  },
+  "/choices/0/result_text": {
+   "ko": "그 시간에 공부한 게 아직 돈이 된 건 아니었다. 그래도 {name}은 후회하지 않고 가던 길을 갔다.",
+   "en": "What he had studied in that time hadn't turned into money yet. Still, {name} had no regrets and went on his way.",
+   "ja": "その時間に勉強したことが、まだお金になったわけではなかった。それでも{name}は後悔せずに、そのまま歩いた。",
+   "zh-CN": "那段时间学的东西还没变成钱。不过{name}并不后悔，继续走自己的路。",
+   "zh-TW": "那段時間學的東西還沒變成錢。不過{name}並不後悔，繼續走自己的路。"
+  },
+  "/choices/1/text": {
+   "ko": "아직은 잘 모르겠다고 생각한다",
+   "en": "Decide he still doesn't know",
+   "ja": "まだよく分からないと思う",
+   "zh-CN": "觉得现在还说不准",
+   "zh-TW": "覺得現在還說不準"
+  },
+  "/choices/1/result_text": {
+   "ko": "그때 시작했으면 지금쯤 얼마를 모았을까. {name}은 걸으면서 암산을 해 봤다.",
+   "en": "How much would he have saved by now if he had started then? {name} did the math in his head as he walked.",
+   "ja": "あのとき始めていたら、今ごろいくら貯まっていただろう。{name}は歩きながら暗算してみた。",
+   "zh-CN": "要是那时候开始做，现在能攒下多少呢。{name}边走边在心里算。",
+   "zh-TW": "要是那時候開始做，現在能存下多少呢。{name}邊走邊在心裡算。"
+  }
+ },
+ "callback_racetrack_bet_first_reflection": {
+  "/description": {
+   "ko": "경마장에서 처음 마권을 산 지 석 달이 됐다.\n\n말들이 마지막 코너를 돌 때 손에 땀이 나던 게 요즘도 가끔 생각났다.",
+   "en": "Three months had passed since {name} bought his first betting ticket at the racetrack.\n\nEven now he sometimes remembered how his palms had sweated when the horses came around the last corner.",
+   "ja": "競馬場で初めて馬券を買ってから、三か月がたった。\n\n馬たちが最後のコーナーを回るとき、手に汗をかいたのを、今でもときどき思い出した。",
+   "zh-CN": "第一次在赛马场买马票，已经过去三个月。\n\n马群转过最后一个弯时手心冒汗的感觉，到现在还会偶尔想起。",
+   "zh-TW": "第一次在賽馬場買馬票，已經過去三個月。\n\n馬群轉過最後一個彎時手心冒汗的感覺，到現在還會偶爾想起。"
+  },
+  "/choices/0/text": {
+   "ko": "뭐가 그렇게 좋았는지 따져 본다",
+   "en": "Work out what had felt so good",
+   "ja": "何があんなによかったのか考えてみる",
+   "zh-CN": "想想到底是什么让他那么兴奋",
+   "zh-TW": "想想到底是什麼讓他那麼興奮"
+  },
+  "/choices/0/result_text": {
+   "ko": "딸 것 같은 기분이 좋았다. 실제로 땄는지는 별로 중요하지 않았던 것 같다.\n\n그걸 알고 나니 조금 무서워졌다.",
+   "en": "It was the feeling that he was about to win. Whether he really won didn't seem to have mattered much.\n\nKnowing that scared him a little.",
+   "ja": "勝てそうな気分がよかったのだ。本当に勝ったかどうかは、あまり大事ではなかった気がする。\n\nそれが分かると、少し怖くなった。",
+   "zh-CN": "让人上瘾的，是快要赢的那种感觉。到底赢没赢，好像并不重要。\n\n明白了这一点，他有点害怕。",
+   "zh-TW": "讓人上癮的，是快要贏的那種感覺。到底贏沒贏，好像並不重要。\n\n明白了這一點，他有點害怕。"
+  },
+  "/choices/1/text": {
+   "ko": "그냥 재미있었던 걸로 한다",
+   "en": "Call it simple fun",
+   "ja": "ただ楽しかったことにする",
+   "zh-CN": "就当是玩得开心",
+   "zh-TW": "就當是玩得開心"
+  },
+  "/choices/1/result_text": {
+   "ko": "재미있었으면 된 거다. {name}은 경마 일정 알림을 끄지 않고 그대로 뒀다.",
+   "en": "It had been fun, and that was enough. {name} left the race schedule alerts on.",
+   "ja": "楽しかったなら、それでいい。{name}は競馬の日程の通知を切らずに、そのままにした。",
+   "zh-CN": "开心就行了。{name}没有关掉赛马日程的提醒，就那么留着。",
+   "zh-TW": "開心就行了。{name}沒有關掉賽馬賽程的提醒，就那麼留著。"
+  }
+ },
+ "callback_sangchul_cut_ties_echo": {
+  "/description": {
+   "ko": "신고하겠다고 했을 때 상철은 그게 맞는 것 같다고 했다. 놀라지도, 붙잡지도 않았다.\n\n오늘 부동산 앞을 지나는데 그날 상철의 얼굴이 생각났다.",
+   "en": "When {name} had said he would report him, Sangchul said that seemed right. He hadn't looked surprised or tried to stop him.\n\nToday, passing a real estate office, {name} remembered his face that day.",
+   "ja": "通報すると言ったとき、サンチョルは、それが正しい気がすると言った。驚きもしなかったし、引き止めもしなかった。\n\n今日、不動産屋の前を通って、あの日のサンチョルの顔を思い出した。",
+   "zh-CN": "说要举报的时候，相哲说，那样大概才是对的。他没有吃惊，也没有挽留。\n\n今天路过房产中介，想起了那天相哲的脸。",
+   "zh-TW": "說要舉報的時候，相哲說，那樣大概才是對的。他沒有吃驚，也沒有挽留。\n\n今天路過房仲公司，想起了那天相哲的臉。"
+  },
+  "/choices/0/text": {
+   "ko": "신고하길 잘했다고 생각한다",
+   "en": "Decide he was right to report him",
+   "ja": "通報してよかったと思う",
+   "zh-CN": "觉得举报是对的",
+   "zh-TW": "覺得舉報是對的"
+  },
+  "/choices/0/result_text": {
+   "ko": "상철에게 배운 것도 많았다. 그래도 아버지에게 박상진을 소개한 건 상철이었다.",
+   "en": "He had learned a lot from Sangchul. But it was Sangchul who had introduced Park Sangjin to his father.",
+   "ja": "サンチョルに教わったことも多かった。それでも、父にパク・サンジンを紹介したのはサンチョルだった。",
+   "zh-CN": "他从相哲那里学到了很多。可把朴相镇介绍给父亲的，也是相哲。",
+   "zh-TW": "他從相哲那裡學到了很多。可把朴相鎮介紹給父親的，也是相哲。"
+  },
+  "/choices/1/text": {
+   "ko": "이제는 혼자서도 한다고 생각한다",
+   "en": "Tell himself he can manage alone now",
+   "ja": "今は一人でもやれていると思う",
+   "zh-CN": "觉得现在一个人也行",
+   "zh-TW": "覺得現在一個人也行"
+  },
+  "/choices/1/result_text": {
+   "ko": "물어볼 사람이 없어서 뭐든 직접 찾아봐야 했다. 느리긴 해도 틀리면 자기 탓이라는 건 분명했다.",
+   "en": "With no one to ask, he had to look everything up himself. It was slow, but at least when he was wrong, it was clearly his own fault.",
+   "ja": "聞ける人がいないので、何でも自分で調べなければならなかった。遅くはあったが、間違えたら自分のせいだということははっきりしていた。",
+   "zh-CN": "没有人可以问，什么都得自己查。虽然慢，但至少错了是谁的责任，清清楚楚。",
+   "zh-TW": "沒有人可以問，什麼都得自己查。雖然慢，但至少錯了是誰的責任，清清楚楚。"
+  }
+ },
+ "callback_sangchul_invited_echo": {
+  "/description": {
+   "ko": "상철이 모임에 데려가겠다고 한 지 한 달이 됐다.\n\n오늘 상철에게서 전화가 왔다. “날짜가 좀 밀렸어요. 바쁘면 이번에는 빠져도 되고.”",
+   "en": "A month had passed since Sangchul said he would take {name} to a gathering.\n\nToday Sangchul called. \"The date's been pushed back a bit. If you're busy, you can skip this one.\"",
+   "ja": "サンチョルが集まりに連れていくと言ってから、一か月がたった。\n\n今日、サンチョルから電話が来た。「日にちが少し延びました。忙しければ、今回は抜けてもいいですよ」",
+   "zh-CN": "相哲说要带他去聚会，已经过去一个月。\n\n今天，相哲打来电话。“日子往后推了。你要是忙，这次不来也行。”",
+   "zh-TW": "相哲說要帶他去聚會，已經過去一個月。\n\n今天，相哲打來電話。「日子往後推了。你要是忙，這次不來也行。」"
+  },
+  "/choices/0/text": {
+   "ko": "“아니요. 기다릴게요.”",
+   "en": "\"No, I'll wait.\"",
+   "ja": "「いいえ。待ってます」",
+   "zh-CN": "“不，我等着。”",
+   "zh-TW": "「不，我等著。」"
+  },
+  "/choices/0/result_text": {
+   "ko": "“그럼 궁금한 거나 적어 둬요. 다들 물어보는 사람을 좋아하니까.”\n\n{name}은 전화를 끊고 물어볼 말을 수첩에 적기 시작했다.",
+   "en": "\"Then write down what you want to ask. They all like people who ask questions.\"\n\nAfter hanging up, {name} began writing questions in his notebook.",
+   "ja": "「じゃあ、聞きたいことを書いておいてください。みんな、質問する人が好きですから」\n\n{name}は電話を切って、聞きたいことを手帳に書き始めた。",
+   "zh-CN": "“那就把想问的先记下来。他们都喜欢会提问的人。”\n\n{name}挂了电话，开始在手册上写要问的问题。",
+   "zh-TW": "「那就把想問的先記下來。他們都喜歡會提問的人。」\n\n{name}掛了電話，開始在手冊上寫要問的問題。"
+  },
+  "/choices/1/text": {
+   "ko": "“요즘 좀 바쁘긴 해요.”",
+   "en": "\"I have been a bit busy lately.\"",
+   "ja": "「最近、ちょっと忙しいですね」",
+   "zh-CN": "“最近确实有点忙。”",
+   "zh-TW": "「最近確實有點忙。」"
+  },
+  "/choices/1/result_text": {
+   "ko": "“그럼 편할 때 와요.” 상철은 서운해하지 않았다.\n\n전화를 끊고 나니 {name}은 조금 마음이 놓였다.",
+   "en": "\"Come when it suits you, then.\" Sangchul didn't seem offended.\n\nAfter hanging up, {name} felt a little relieved.",
+   "ja": "「じゃあ、都合のいいときに来てください」サンチョルは気を悪くしなかった。\n\n電話を切ると、{name}は少しほっとした。",
+   "zh-CN": "“那就等你方便的时候来。”相哲没有不高兴。\n\n挂了电话，{name}稍微松了口气。",
+   "zh-TW": "「那就等你方便的時候來。」相哲沒有不高興。\n\n掛了電話，{name}稍微鬆了口氣。"
+  }
+ },
+ "callback_sangchul_jiyeon_connection": {
+  "/description": {
+   "ko": "같이 밥을 먹는데 상철이 먼저 물었다.\n\n“한지연 씨, 요즘도 만나나?”",
+   "en": "They were eating together when Sangchul asked.\n\n\"Are you still seeing Han Jiyeon?\"",
+   "ja": "一緒にご飯を食べていると、サンチョルのほうから聞いてきた。\n\n「ハン・ジヨンさんとは、最近も会ってるのか？」",
+   "zh-CN": "一起吃饭时，相哲先问了起来。\n\n“韩智妍，你最近还见她吗？”",
+   "zh-TW": "一起吃飯時，相哲先問了起來。\n\n「韓智妍，你最近還見她嗎？」"
+  },
+  "/choices/0/text": {
+   "ko": "“왜요?”",
+   "en": "\"Why?\"",
+   "ja": "「どうしてですか？」",
+   "zh-CN": "“怎么了？”",
+   "zh-TW": "「怎麼了？」"
+  },
+  "/choices/0/result_text": {
+   "ko": "“그 집 분양 얘기, 내가 좀 알아봤거든. 아직 확실한 건 없어.”\n\n상철이 숟가락을 내려놨다. “그래도 도장 찍을 일 생기면 나한테 먼저 보여 줘.”",
+   "en": "\"I've been looking into that family's housing sale. Nothing certain yet.\"\n\nSangchul put down his spoon. \"Still, if there's anything to sign, show it to me first.\"",
+   "ja": "「あの家の分譲の話、少し調べてみたんだ。まだはっきりしたことはない」\n\nサンチョルがスプーンを置いた。「それでも、判を押すことになったら、先に俺に見せてくれ」",
+   "zh-CN": "“她家楼盘的事，我打听了一下。还没有什么确定的。”\n\n相哲放下勺子。“不过，要是到了盖章的时候，先拿给我看看。”",
+   "zh-TW": "「她家建案的事，我打聽了一下。還沒有什麼確定的。」\n\n相哲放下湯匙。「不過，要是到了蓋章的時候，先拿給我看看。」"
+  },
+  "/choices/1/text": {
+   "ko": "“가끔요” 하고 넘긴다",
+   "en": "Brush it off with \"Sometimes\"",
+   "ja": "「たまに」と言って流す",
+   "zh-CN": "说句“偶尔”带过去",
+   "zh-TW": "說句「偶爾」帶過去"
+  },
+  "/choices/1/result_text": {
+   "ko": "상철은 더 묻지 않고 반찬을 집었다.\n\n그런데 밥을 다 먹을 때까지 뭔가 할 말이 있는 얼굴이었다.",
+   "en": "Sangchul didn't ask any more and reached for a side dish.\n\nBut until the meal was over, he looked as if he had something to say.",
+   "ja": "サンチョルはそれ以上聞かずに、おかずを取った。\n\nでも、食べ終わるまで、何か言いたそうな顔をしていた。",
+   "zh-CN": "相哲没再问，夹了一筷子菜。\n\n可直到饭吃完，他脸上都是一副有话要说的样子。",
+   "zh-TW": "相哲沒再問，夾了一筷子菜。\n\n可直到飯吃完，他臉上都是一副有話要說的樣子。"
+  }
+ },
+ "callback_sangchul_quietly_distanced_echo": {
+  "/description": {
+   "ko": "상철을 카페에 두고 먼저 나온 뒤로, 서로 연락하지 않았다.\n\n오늘 장부를 정리하다가 {name}은 상철이 알려 준 계산법을 아직도 쓰고 있다는 걸 알았다.",
+   "en": "Since the day {name} left Sangchul at the café and walked out, neither of them had been in touch.\n\nToday, going over his books, he noticed he was still using the method Sangchul had taught him.",
+   "ja": "サンチョルをカフェに残して先に出てから、どちらも連絡しなかった。\n\n今日、帳簿を整理していて、{name}はサンチョルに教わった計算のやり方をまだ使っていることに気づいた。",
+   "zh-CN": "把相哲留在咖啡馆、自己先走以后，双方都没有再联系。\n\n今天整理账本时，{name}发现自己还在用相哲教的算法。",
+   "zh-TW": "把相哲留在咖啡廳、自己先走以後，雙方都沒有再聯絡。\n\n今天整理帳本時，{name}發現自己還在用相哲教的算法。"
+  },
+  "/choices/0/text": {
+   "ko": "그래도 나오길 잘했다고 생각한다",
+   "en": "Decide he was still right to leave",
+   "ja": "それでも出てきてよかったと思う",
+   "zh-CN": "觉得离开还是对的",
+   "zh-TW": "覺得離開還是對的"
+  },
+  "/choices/0/result_text": {
+   "ko": "혼자 하면 오래 걸렸다. 대신 뭘 알고 뭘 모르는지는 분명해졌다.",
+   "en": "Doing it alone took longer. But it became clear what he knew and what he didn't.",
+   "ja": "一人でやると時間がかかった。その代わり、何が分かっていて何が分かっていないのかがはっきりした。",
+   "zh-CN": "一个人做要花很久。不过，自己懂什么、不懂什么，倒是清楚了。",
+   "zh-TW": "一個人做要花很久。不過，自己懂什麼、不懂什麼，倒是清楚了。"
+  },
+  "/choices/1/text": {
+   "ko": "가끔은 아쉽다고 생각한다",
+   "en": "Miss him now and then",
+   "ja": "たまには惜しいと思う",
+   "zh-CN": "觉得有时也挺可惜",
+   "zh-TW": "覺得有時也挺可惜"
+  },
+  "/choices/1/result_text": {
+   "ko": "이럴 때는 상철에게 전화해서 물어보면 됐는데.\n\n{name}은 연락처에서 상철의 이름을 찾았다가 도로 닫았다.",
+   "en": "At times like this, he could have just called Sangchul and asked.\n\n{name} found his name in the contacts, then closed them again.",
+   "ja": "こういうときは、サンチョルに電話して聞けばよかったのに。\n\n{name}は連絡先でサンチョルの名前を探して、また閉じた。",
+   "zh-CN": "这种时候，以前打个电话问相哲就行了。\n\n{name}在通讯录里找到相哲的名字，又关上了。",
+   "zh-TW": "這種時候，以前打個電話問相哲就行了。\n\n{name}在通訊錄裡找到相哲的名字，又關上了。"
+  }
+ },
+ "callback_shadow_investigated_echo": {
+  "/description": {
+   "ko": "석 달에 22%를 준다던 사람의 전화를 끊은 지 두 달이 됐다.\n\n오늘 뉴스에 비슷한 회사가 나왔다. 투자금을 돌려주지 못해서 대표가 조사를 받는다고 했다.",
+   "en": "Two months had passed since {name} hung up on the person who promised 22% in three months.\n\nToday a similar company was in the news. It couldn't pay investors back, and its head was under investigation.",
+   "ja": "三か月で22%を出すと言った人の電話を切ってから、二か月がたった。\n\n今日、ニュースに似たような会社が出た。投資金を返せず、代表が取り調べを受けているという。",
+   "zh-CN": "对方说三个月给22%，挂掉那通电话已经过去两个月。\n\n今天，新闻里出现了一家类似的公司。说是还不出投资款，老板正在接受调查。",
+   "zh-TW": "對方說三個月給22%，掛掉那通電話已經過去兩個月。\n\n今天，新聞裡出現了一家類似的公司。說是還不出投資款，老闆正在接受調查。"
+  },
+  "/choices/0/text": {
+   "ko": "안 넣길 잘했다고 생각한다",
+   "en": "Be glad he didn't put money in",
+   "ja": "入れなくてよかったと思う",
+   "zh-CN": "庆幸没有投钱",
+   "zh-TW": "慶幸沒有投錢"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 그때 찾아본 금융감독원 사이트에 다시 들어가 봤다. 비슷한 사례가 더 늘어 있었다.",
+   "en": "{name} went back to the Financial Supervisory Service site he had searched then. There were more cases like it now.",
+   "ja": "{name}は、あのとき調べた金融監督院のサイトをもう一度見てみた。似た事例がさらに増えていた。",
+   "zh-CN": "{name}又上了当时查过的金融监督院网站。类似的案例更多了。",
+   "zh-TW": "{name}又上了當時查過的金融監督院網站。類似的案例更多了。"
+  },
+  "/choices/1/text": {
+   "ko": "돈을 넣은 사람들을 생각한다",
+   "en": "Think of the people who put money in",
+   "ja": "お金を入れた人たちのことを考える",
+   "zh-CN": "想到那些投了钱的人",
+   "zh-TW": "想到那些投了錢的人"
+  },
+  "/choices/1/result_text": {
+   "ko": "그 전화를 받은 사람이 {name}만은 아니었을 것이다. 알아보지 않고 돈을 보낸 사람도 있었을 것이다.",
+   "en": "{name} couldn't have been the only one who got that call. Some people must have sent money without checking.",
+   "ja": "あの電話を受けたのは、{name}だけではなかったはずだ。調べずにお金を送った人もいただろう。",
+   "zh-CN": "接到那种电话的，不会只有{name}。应该也有人没去查，就把钱打了过去。",
+   "zh-TW": "接到那種電話的，不會只有{name}。應該也有人沒去查，就把錢打了過去。"
+  }
+ },
+ "callback_shared_with_sangchul_echo": {
+  "/description": {
+   "ko": "상철이 처음 아파트를 샀던 얘기를 하던 날, {name}은 자기도 비슷한 데서 시작했다고 말했다.\n\n오늘 상철이 그 얘기를 다시 꺼냈다.\n\n“그런 말 먼저 하는 사람 별로 없어. 다들 있는 척하지.”",
+   "en": "The day Sangchul talked about buying his first apartment, {name} had said he started from a similar place.\n\nToday Sangchul brought it up again.\n\n\"Not many people say that first. Everyone pretends to have money.\"",
+   "ja": "サンチョルが最初のマンションを買ったころの話をした日、{name}は自分も似たようなところから始めたと言った。\n\n今日、サンチョルがまたその話を出した。\n\n「自分からああいうことを言う人は、あまりいない。みんな、あるふりをするからな」",
+   "zh-CN": "相哲说起买第一套公寓的那天，{name}说自己也是从差不多的地方开始的。\n\n今天，相哲又提起了这件事。\n\n“会先说这种话的人不多。大家都爱装有钱。”",
+   "zh-TW": "相哲說起買第一套公寓的那天，{name}說自己也是從差不多的地方開始的。\n\n今天，相哲又提起了這件事。\n\n「會先說這種話的人不多。大家都愛裝有錢。」"
+  },
+  "/choices/0/text": {
+   "ko": "“그때는 진심이었어요.”",
+   "en": "\"I meant it.\"",
+   "ja": "「あのときは本心でした」",
+   "zh-CN": "“那时候我是真心的。”",
+   "zh-TW": "「那時候我是真心的。」"
+  },
+  "/choices/0/result_text": {
+   "ko": "상철이 고개를 끄덕였다. “알아. 그러니까 기억하지.”",
+   "en": "Sangchul nodded. \"I know. That's why I remember.\"",
+   "ja": "サンチョルがうなずいた。「分かってる。だから覚えてるんだ」",
+   "zh-CN": "相哲点了点头。“我知道。所以才记得。”",
+   "zh-TW": "相哲點了點頭。「我知道。所以才記得。」"
+  },
+  "/choices/1/text": {
+   "ko": "“말하고 나서 좀 후회했어요.”",
+   "en": "\"I kind of regretted saying it.\"",
+   "ja": "「言ってから、少し後悔しました」",
+   "zh-CN": "“说完我有点后悔。”",
+   "zh-TW": "「說完我有點後悔。」"
+  },
+  "/choices/1/result_text": {
+   "ko": "상철이 웃었다. “왜? 내가 약점이라도 잡을까 봐?”\n\n{name}은 바로 대답하지 못했다. 상철은 농담이라며 물을 따라 줬다.",
+   "en": "Sangchul laughed. \"Why? Afraid I'd use it against you?\"\n\n{name} couldn't answer right away. Sangchul said he was joking and poured him some water.",
+   "ja": "サンチョルが笑った。「どうして？　俺が弱みでも握ると思ったか？」\n\n{name}はすぐに答えられなかった。サンチョルは冗談だと言って、水をついでくれた。",
+   "zh-CN": "相哲笑了。“怎么？怕我抓你的把柄？”\n\n{name}一时答不上来。相哲说是开玩笑，给他倒了杯水。",
+   "zh-TW": "相哲笑了。「怎麼？怕我抓你的把柄？」\n\n{name}一時答不上來。相哲說是開玩笑，給他倒了杯水。"
+  }
+ },
+ "callback_stayed_clean_echo": {
+  "/description": {
+   "ko": "통장을 넘기면 돈을 준다는 제안을 거절하고 새벽 상하차를 나간 지 석 달이 됐다.\n\n오늘 뉴스에서 통장을 빌려준 사람들도 처벌을 받는다고 했다.",
+   "en": "Three months had passed since {name} turned down money for handing over his bank account and went to unload trucks before dawn instead.\n\nToday the news said that people who lent out their accounts were being punished, too.",
+   "ja": "通帳を渡せば金をやるという誘いを断って、夜明け前の荷降ろしに出てから三か月がたった。\n\n今日のニュースで、通帳を貸した人たちも処罰されると言っていた。",
+   "zh-CN": "拒绝了交出存折就给钱的提议，凌晨去装卸货物，已经过去三个月。\n\n今天新闻里说，出借存折的人也会受到处罚。",
+   "zh-TW": "拒絕了交出存摺就給錢的提議，凌晨去裝卸貨物，已經過去三個月。\n\n今天新聞裡說，出借存摺的人也會受到處罰。"
+  },
+  "/choices/0/text": {
+   "ko": "안 하길 잘했다고 생각한다",
+   "en": "Be glad he didn't do it",
+   "ja": "やらなくてよかったと思う",
+   "zh-CN": "庆幸当时没做",
+   "zh-TW": "慶幸當時沒做"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 아직 휴대폰에 남아 있던 제안 문자를 그제야 지웠다.",
+   "en": "Only then did {name} delete the offer that was still on his phone.",
+   "ja": "{name}は、まだスマホに残っていた誘いのメッセージを、そこでやっと消した。",
+   "zh-CN": "{name}这才把手机里还留着的那条邀约短信删掉。",
+   "zh-TW": "{name}這才把手機裡還留著的那則邀約簡訊刪掉。"
+  },
+  "/choices/1/text": {
+   "ko": "운이 좋았다고 생각한다",
+   "en": "Think he was lucky",
+   "ja": "運がよかったと思う",
+   "zh-CN": "觉得是运气好",
+   "zh-TW": "覺得是運氣好"
+  },
+  "/choices/1/result_text": {
+   "ko": "그날 상하차 일이 없었으면 어떻게 했을까. {name}은 쉽게 대답할 수 없었다.",
+   "en": "What would he have done if there had been no trucks to unload that day? {name} couldn't answer easily.",
+   "ja": "あの日、荷降ろしの仕事がなかったら、どうしていただろう。{name}は簡単には答えられなかった。",
+   "zh-CN": "要是那天没有装卸的活，自己会怎么做呢。{name}没法轻易回答。",
+   "zh-TW": "要是那天沒有裝卸的工作，自己會怎麼做呢。{name}沒法輕易回答。"
+  }
+ },
+ "callback_took_high_road_echo": {
+  "/description": {
+   "ko": "재혁을 신고한 지 두 달이 됐다. 군대 친구들 중에는 너무했다고 하는 사람도 있었다.\n\n오늘 모르는 번호로 전화가 왔다. 재혁에게 돈을 맡겼던 사람이라고 했다.",
+   "en": "Two months had passed since {name} reported Jaehyuk. Some of his army friends had said he went too far.\n\nToday a call came from an unknown number. It was someone who had given Jaehyuk money.",
+   "ja": "ジェヒョクを通報してから、二か月がたった。軍隊の友達の中には、やりすぎだと言う人もいた。\n\n今日、知らない番号から電話がかかってきた。ジェヒョクにお金を預けた人だという。",
+   "zh-CN": "举报宰赫，已经过去两个月。部队的朋友里，也有人说他做得太绝。\n\n今天，一个陌生号码打来电话。对方说自己也把钱交给过宰赫。",
+   "zh-TW": "舉報宰赫，已經過去兩個月。部隊的朋友裡，也有人說他做得太絕。\n\n今天，一個陌生號碼打來電話。對方說自己也把錢交給過宰赫。"
+  },
+  "/choices/0/text": {
+   "ko": "무슨 일인지 듣는다",
+   "en": "Hear what it's about",
+   "ja": "用件を聞く",
+   "zh-CN": "听听是什么事",
+   "zh-TW": "聽聽是什麼事"
+  },
+  "/choices/0/result_text": {
+   "ko": "“자료 내 주신 분 맞죠? 덕분에 저도 신고했어요.”\n\n{name}은 네, 네, 하기만 했다. 전화를 끊고도 한참 서 있었다.",
+   "en": "\"You're the one who turned in the materials, right? Thanks to you, I reported him, too.\"\n\n{name} could only say yes, yes. After hanging up, he stood there for a long time.",
+   "ja": "「資料を出してくださった方ですよね？　おかげで、私も通報できました」\n\n{name}は、はい、はい、としか言えなかった。電話を切ってからも、しばらく立っていた。",
+   "zh-CN": "“材料是您交的吧？多亏了您，我也报警了。”\n\n{name}只是“嗯、嗯”地应着。挂了电话，他还站了很久。",
+   "zh-TW": "「材料是您交的吧？多虧了您，我也報警了。」\n\n{name}只是「嗯、嗯」地應著。掛了電話，他還站了很久。"
+  },
+  "/choices/1/text": {
+   "ko": "문자로 해 달라고 하고 끊는다",
+   "en": "Ask them to text instead and hang up",
+   "ja": "メッセージでお願いしますと言って切る",
+   "zh-CN": "请对方发短信，挂了电话",
+   "zh-TW": "請對方傳簡訊，掛了電話"
+  },
+  "/choices/1/result_text": {
+   "ko": "조금 뒤에 문자가 왔다. ‘덕분에 저도 신고했습니다. 고맙습니다.’\n\n{name}은 뭐라고 답할지 몰라서 그 문자를 며칠 동안 그대로 뒀다.",
+   "en": "A little later a text came. 'Thanks to you, I reported him, too. Thank you.'\n\n{name} didn't know what to answer and left it there for days.",
+   "ja": "少ししてメッセージが来た。「おかげで私も通報しました。ありがとうございます」\n\n{name}は何と返せばいいか分からず、そのメッセージを何日もそのままにした。",
+   "zh-CN": "过了一会儿，短信来了。“多亏了您，我也报警了。谢谢。”\n\n{name}不知道该怎么回，那条短信就那么放了好几天。",
+   "zh-TW": "過了一會兒，簡訊來了。「多虧了您，我也報警了。謝謝。」\n\n{name}不知道該怎麼回，那則簡訊就那麼放了好幾天。"
+  }
+ },
+ "cb_weight_adjusted_echo": {
+  "/description": {
+   "ko": "이제 마지막 해였다.\n\n2년 전 어느 밤, {name}은 딱 한 번만이라며 그동안 피하던 차트를 열었다. 차곡차곡 모으기만 하는 게 답답하던 때였다.\n\n오늘도 같은 차트를 열어 놓고 있었다.",
+   "en": "This was the last year.\n\nOne night two years ago, {name} had told himself just once and opened a chart he had been avoiding. He had been tired of only saving, bit by bit.\n\nTonight he had the same chart open.",
+   "ja": "もう最後の年だった。\n\n2年前のある夜、{name}は一度だけと言いながら、避けていたチャートを開いた。こつこつ貯めるだけなのがもどかしかったころだ。\n\n今日も、同じチャートを開いていた。",
+   "zh-CN": "这已经是最后一年了。\n\n2年前的一个晚上，{name}说着就这一次，打开了一直回避的图表。那时候，他对一点一点攒钱已经感到憋闷。\n\n今天，他又开着同一张图表。",
+   "zh-TW": "這已經是最後一年了。\n\n2年前的一個晚上，{name}說著就這一次，打開了一直迴避的圖表。那時候，他對一點一點存錢已經感到憋悶。\n\n今天，他又開著同一張圖表。"
+  },
+  "/choices/0/text": {
+   "ko": "그때 열어 보길 잘했다고 생각한다",
+   "en": "Be glad he had opened it",
+   "ja": "あのとき開いてみてよかったと思う",
+   "zh-CN": "觉得当时打开看是对的",
+   "zh-TW": "覺得當時打開看是對的"
+  },
+  "/choices/0/result_text": {
+   "ko": "안 열어 봤으면 끝까지 무서운 줄로만 알았을 것이다. 이제는 뭐가 위험한지 조금은 안다.",
+   "en": "If he hadn't, he would have just gone on being afraid of it. Now he knew a little about what was dangerous.",
+   "ja": "開かなかったら、最後まで怖いものだとしか思わなかっただろう。今は、何が危ないのか少しは分かる。",
+   "zh-CN": "要是没打开，恐怕到最后都只会觉得可怕。现在，多少知道什么才是危险的了。",
+   "zh-TW": "要是沒打開，恐怕到最後都只會覺得可怕。現在，多少知道什麼才是危險的了。"
+  },
+  "/choices/1/text": {
+   "ko": "안 열었으면 어땠을까 생각한다",
+   "en": "Wonder what would have happened if he hadn't",
+   "ja": "開かなかったらどうだったかと思う",
+   "zh-CN": "想着要是没打开会怎样",
+   "zh-TW": "想著要是沒打開會怎樣"
+  },
+  "/choices/1/result_text": {
+   "ko": "돈은 더 천천히 모였을 것이다. 잠은 더 잘 잤을지도 모른다.",
+   "en": "The money would have come more slowly. He might have slept better.",
+   "ja": "お金は、もっとゆっくりたまっただろう。もっとよく眠れていたかもしれない。",
+   "zh-CN": "钱会攒得更慢。觉也许会睡得更好。",
+   "zh-TW": "錢會存得更慢。覺也許會睡得更好。"
+  }
+ },
+ "cb_weight_stayed_echo": {
+  "/description": {
+   "ko": "이제 마지막 해였다.\n\n2년 전 이맘때, {name}은 방식을 바꿀까 고민하다가 결국 하던 대로 하기로 했다.\n\n오늘 장부를 넘기다가 그날 적은 메모를 다시 봤다.",
+   "en": "This was the last year.\n\nAround this time two years ago, {name} had thought about changing his way of doing things and decided to keep going as he was.\n\nToday, turning the pages of his account book, he saw the note he had written that day.",
+   "ja": "もう最後の年だった。\n\n2年前の今ごろ、{name}はやり方を変えようか悩んで、結局これまでどおりやることにした。\n\n今日、帳簿をめくっていて、あの日書いたメモをまた見た。",
+   "zh-CN": "这已经是最后一年了。\n\n2年前的这个时候，{name}犹豫过要不要改变做法，最后决定还是照旧。\n\n今天翻账本时，又看到了那天写的笔记。",
+   "zh-TW": "這已經是最後一年了。\n\n2年前的這個時候，{name}猶豫過要不要改變做法，最後決定還是照舊。\n\n今天翻帳本時，又看到了那天寫的筆記。"
+  },
+  "/choices/0/text": {
+   "ko": "끝까지 이대로 한다",
+   "en": "Keep going this way to the end",
+   "ja": "最後までこのままやる",
+   "zh-CN": "就这样坚持到底",
+   "zh-TW": "就這樣堅持到底"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 메모를 다시 읽어 봤다. 지금 써도 같은 말을 쓸 것 같았다.",
+   "en": "{name} read the note again. If he wrote one now, it would probably say the same thing.",
+   "ja": "{name}はメモを読み返した。今書いても、同じことを書く気がした。",
+   "zh-CN": "{name}又读了一遍笔记。就算现在写，大概也会写同样的话。",
+   "zh-TW": "{name}又讀了一遍筆記。就算現在寫，大概也會寫同樣的話。"
+  },
+  "/choices/1/text": {
+   "ko": "이제 와서 조금 겁이 난다",
+   "en": "Feel a little scared now",
+   "ja": "今になって少し怖くなる",
+   "zh-CN": "到了现在，有点害怕",
+   "zh-TW": "到了現在，有點害怕"
+  },
+  "/choices/1/result_text": {
+   "ko": "그냥 고집을 부린 건지도 모른다. 그런데 지금 바꾸기에는 늦은 것 같았다.\n\n{name}은 메모를 덮고 다음 장으로 넘겼다.",
+   "en": "Maybe he had only been stubborn. But it seemed too late to change now.\n\n{name} covered the note and turned to the next page.",
+   "ja": "ただ意地を張っただけかもしれない。でも、今から変えるには遅い気がした。\n\n{name}はメモを閉じて、次のページをめくった。",
+   "zh-CN": "也许只是自己在固执。可现在再改，好像已经晚了。\n\n{name}盖住笔记，翻到了下一页。",
+   "zh-TW": "也許只是自己在固執。可現在再改，好像已經晚了。\n\n{name}蓋住筆記，翻到了下一頁。"
+  }
+ },
+ "startup_opportunity": {
+  "/description": {
+   "ko": "아는 사람이 스타트업을 같이 해 보자고 연락했다. 기업용 소프트웨어를 만들 거라고 했다. 아이디어도 있고 투자받을 얘기도 돼 있다고 했다.\n\n공동창업자로 들어오면 지분 20%를 주겠다고 했다. 대신 300만 원이 필요했다.",
+   "en": "Someone he knew asked {name} to start a company together. It would make software for businesses. There was already an idea, they said, and talk of investors.\n\nIf he came in as a co-founder, he would get a 20% stake. In return, he would need to put in 3 million won.",
+   "ja": "知り合いが、一緒にスタートアップをやろうと連絡してきた。企業向けのソフトウェアを作るという。アイデアもあり、投資を受ける話もついているそうだ。\n\n共同創業者として入れば、持分を20%くれるという。その代わり、300万ウォンが必要だった。",
+   "zh-CN": "有个认识的人联系他，想一起创业。说是要做企业软件，点子有了，投资也谈好了。\n\n如果以联合创始人的身份加入，就给20%的股份。条件是要出300万韩元。",
+   "zh-TW": "有個認識的人聯絡他，想一起創業。說是要做企業軟體，點子有了，投資也談好了。\n\n如果以共同創辦人的身份加入，就給20%的股份。條件是要出300萬韓元。"
+  },
+  "/choices/0/text": {
+   "ko": "300만 원을 내고 공동창업자로 들어간다",
+   "en": "Put in 3 million won and join as a co-founder",
+   "ja": "300万ウォンを出して共同創業者になる",
+   "zh-CN": "出300万韩元，成为联合创始人",
+   "zh-TW": "出300萬韓元，成為共同創辦人"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 계약서에 도장을 찍었다. 통장에서 300만 원이 빠져나갔다.\n\n며칠 뒤 ‘공동창업자’라고 적힌 명함을 받았다. 설레는 만큼 무서웠다.",
+   "en": "{name} stamped the contract. 3 million won left his account.\n\nA few days later he received a business card that said 'Co-Founder.' He was as scared as he was excited.",
+   "ja": "{name}は契約書に判を押した。口座から300万ウォンが引き落とされた。\n\n何日か後に「共同創業者」と書かれた名刺を受け取った。わくわくするのと同じくらい、怖かった。",
+   "zh-CN": "{name}在合同上盖了章。账户里转出了300万韩元。\n\n几天后，他拿到了印着“联合创始人”的名片。有多兴奋，就有多害怕。",
+   "zh-TW": "{name}在合約上蓋了章。帳戶裡轉出了300萬韓元。\n\n幾天後，他拿到了印著「共同創辦人」的名片。有多興奮，就有多害怕。"
+  },
+  "/choices/1/text": {
+   "ko": "거절한다. 지금은 너무 위험하다",
+   "en": "Turn it down. It's too risky right now",
+   "ja": "断る。今は危険すぎる",
+   "zh-CN": "拒绝。现在太冒险了",
+   "zh-TW": "拒絕。現在太冒險了"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 미안하다고 하고 거절했다. 잘되면 아쉬울 것 같았다. 그래도 지금은 잃으면 안 되는 돈이었다.",
+   "en": "{name} apologized and turned it down. If it did well, he would probably be sorry. But this was money he couldn't afford to lose right now.",
+   "ja": "{name}は謝って断った。うまくいったら惜しい気がするだろう。それでも、今は失ってはいけないお金だった。",
+   "zh-CN": "{name}道了歉，拒绝了。要是做成了，大概会觉得可惜。可这笔钱，现在亏不起。",
+   "zh-TW": "{name}道了歉，拒絕了。要是做成了，大概會覺得可惜。可這筆錢，現在虧不起。"
+  }
+ }
+}
