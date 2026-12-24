@@ -1883,3 +1883,7 @@ PR #122의 후속 원고와 지난 회상 6칸, 33사건, 번체 최신 98줄을
 cafe_cb_stole_call의 두 번째 선택지는 돈을 다 넣겠다는 뜻이다. 다음 cafe_cb_stole_allin에서 확인을 누르면 현금의 85%를 건다. 100만 원을 갖고 있다면 85만 원이다. 수치와 원고는 임의로 조정하지 않았다.
 
 arc_intro_03_sns의 description_long_gosiwon은 청약 추첨이므로 中籤을 유지했다. 서명할 때 쓰는 簽으로 바꾸지 않았다.
+
+### 2026-12-24 [~] 착수 · 플레이에서 확인한 27편
+
+PR #122의 926c4c6a7에서 받은 event_texts4 121칸을 5개 언어로 대조한다. 대상은 events 각 언어의 arc_drama, arc_events, arc_midgame, arc_chapter_themes, arc_web_crossbeams, story_events, arc_h2_beats, arc_year_close, scenario_cafe_callback, arc_year3_drama와 scene_presuppositions의 약 장면, 관련 번역·분량·등급 원장, 호칭·횡단보도 표시와 그 검사, 작업 기록이다. 새 사실 네 곳과 횡단보도 결과를 판정한다. 재혁의 68주·80주·3년 차 제안과 지연 20분 연결은 섞지 않는다.
