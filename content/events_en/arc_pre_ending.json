@@ -55,28 +55,28 @@
   {
     "id": "arc_y5_final_offer",
     "title": "Page Seven",
-    "description": "Sangchul arrived before the appointed time. A seven-page offer and two paper cups sat on the meeting-room table. He pushed the less-cold cup toward {name} and tapped the figure on page one.\n\n\"You made it all the way to the end. Lock this today and 3 billion won becomes a number we can discuss.\"\n\nPage seven held a blank marked CONSENTING PARTY'S NAME. The addendum beneath it borrowed Daeun's name in exchange for priority over her weekends and nights. When {name} pulled the staple, the tablet in his bag briefly lit up with his father's old guarantee PDF. The two documents hid the scope of liability in sentences of the same shape.\n\n\"Does Daeun know?\"\nSangchul swallowed cold coffee. \"She'll sign for herself. You explain it.\"\n\nHe pushed over the calculator. The figure was close to the goal. Daeun's blank name field was directly under his fingertip.",
+    "description": "Sangchul was already in the meeting room. On the table were a seven-page offer and two paper cups. He pushed one cup over to {name} and tapped the figure on the first page.\n\n\"You've come all the way to the end. Sign today, and 3 billion won isn't just a dream.\"\n\nOn the last page was a blank marked \"Name of consenting party.\" Below it were two clauses, one for the use of Daeun's name and one giving priority to weekends and nights. {name} thought of his father's old guarantee. In that document, too, how far the liability went was in small print on a back page.\n\n\"Does Daeun know?\"\nSangchul drank his cold coffee. \"She'll be the one signing. You do the explaining.\"\n\nHe pushed the calculator toward {name}. The number on it was close to the goal. The blank for Daeun's name was still empty.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "The calendar still held the slash after seven on Thursday and the two hours that could no longer be sold. Sangchul's today demanded that {name} turn that line back into contract time.",
-          "The first Sunday of next month remained circled on both screens, with neither person having marked the promise complete. Sangchul's seven pages demanded an answer before that unfinished day did.",
-          "Beside the line joining the clinic record to family calls were Daeun's words: TELL ME BEFORE. When Sangchul pushed over the calculator, {name} saw the promise to speak before stopping."
+          "On his calendar, Daeun's name was written at 7 p.m. on Thursday. He had promised not to take calls about the contract at that hour.",
+          "On his calendar, the first Sunday of next month was circled. He had kept it free for Daeun before anything else.",
+          "\"Tell me first.\" Daeun had written it on the napkin for him. If it got hard, he was to tell her before he collapsed."
         ]
       ]
     },
     "choices": [
       {
-        "text": "Set Dad's guarantee PDF beside it. Ask whether Sangchul can review his own offer.",
-        "result_text": "{name} opened his father's guarantee PDF beside the offer. The two name fields shared one screen.\n\n\"Can the person who brought the deal review it too?\"\n\nSangchul did not pick up the red pen. \"If I read my own contract for you, that isn't verification. You hear my word twice. Bring both documents to the old office. I can at least tell you where my interests collide.\"\n\n{name} said he would give no answer today. Sangchul left the calculator where it was. Its blinking display and the cold coffee remained on the table."
+        "text": "Take out his father's guarantee and ask whether Sangchul should be the one reviewing this offer.",
+        "result_text": "{name} took out his tablet and set his father's guarantee beside the offer.\n\n\"Should the person making the offer be the one reviewing it?\"\n\nSangchul didn't pick up the red pen. \"If I read you a contract I brought myself, you're just hearing me twice. Bring all the papers to the old office. I'll at least tell you where I stand to gain.\"\n\n{name} said he wouldn't answer today and stood up."
       },
       {
-        "text": "Cover Daeun's name field. Ask what terms remain without her name.",
-        "result_text": "{name} covered Daeun's name field with a memo slip.\n\"How far does this go without her name?\"\n\nSangchul asked, \"Do you really have to take it out now?\" but finally turned the calculator around. With every deleted line, the figure stepped lower. The goal moved farther away, but so did the name the contract had meant to borrow in secret.\n\nWhile the printer released the new figure, Sangchul never touched the cold coffee."
+        "text": "Ask what the terms would be without Daeun's name.",
+        "result_text": "{name} covered the \"Name of consenting party\" blank with a memo slip.\n\"Without this name, how much can I get?\"\n\n\"Do you really have to take that out now?\" Sangchul said, but he worked the calculator anyway. Each time he took out a term, the number shrank. The goal was far away again.\n\nSangchul wrote the new figure on the memo slip. {name} looked at it for a long time."
       },
       {
-        "text": "Take the addendum to Daeun first.",
-        "result_text": "Beside the cafe's closing checklist, {name} placed the papers before Daeun with the signature field still blank. He first told her that, as he left the meeting room, Sangchul had said the deadline was that day.\n\nDaeun opened the page bearing her name before the page of figures. Her finger stopped on WEEKENDS AND NIGHTS.\n\"Tell me what I'm lending you first, {name}. Is it my name or all the time after it? I decide after that.\""
+        "text": "Take the offer to Daeun first.",
+        "result_text": "At the café, {name} put the offer in front of Daeun. The signature line was empty. He didn't hide that Sangchul wanted an answer today.\n\nDaeun skipped the figures and opened the page where her name would go. Her finger stopped at \"weekends and nights.\"\n\"{name}, what are you asking to borrow from me? My name, or my time from now on? Explain that first. I'll decide after that.\""
       }
     ]
   },
@@ -87,16 +87,16 @@
     "chapter5_causal_reads": {
       "texts": [
         [
-          "Jaehyuk's chat held the sent refusal with its time while the input remained open. The PDF signature line was still blank, so {name} placed before Sangchul the screen where refusal—not silence—had been recorded.",
-          "Black letters and an authentication time filled the guarantee field, while Jaehyuk's chat contained no sentence from {name}. Sangchul looked at the completed signature first and asked what had been read before that name entered it.",
-          "A block notice sat at the bottom of Jaehyuk's chat; the input and call button were gone. The signature line remained blank, but the hand that had closed contact was now asking Sangchul for review."
+          "He had told Jaehyuk he wouldn't guarantee it. Still, {name} took the unsigned guarantee to Sangchul's old office.",
+          "Jaehyuk's guarantee already had {name}'s name on it. {name} took it to Sangchul's old office.",
+          "He had blocked Jaehyuk and hadn't signed the guarantee. Still, {name} took it to Sangchul's old office."
         ]
       ]
     },
     "choices": [
       {
         "text": "Ask him to circle only the single most dangerous clause.",
-        "result_text": "Sangchul drew one line from the scope of liability in the guarantee PDF to the name field in the offer. The red circle was small, but it held both pages in its bite.\n\n\"If you can't explain this, you can't sign. Not to me. Not to that person.\"\n\n{name} took back the pen. Sangchul said nothing more and slid his own coffee farther from {name}."
+        "result_text": "Sangchul put the guarantee's liability clause next to the name field on the offer and drew one red circle around both.\n\n\"If you can't explain this part, don't sign. Not with me, not with him.\"\n\n{name} took the pen back. Sangchul said nothing more and cleared away the cold coffee."
       },
       {
         "text": "Ask whether the terms would change with Sangchul's name in the field.",
@@ -111,36 +111,36 @@
   {
     "id": "arc_y5_three_in_room",
     "title": "Four at the Table",
-    "description": "Four people sat inside the glass meeting room. Sangchul had the offer he had brought and a red pen. Jaehyuk had his own guarantee PDF. Daeun had a copy opened to the field for her name. Only {name} had a calculator in front of him.\n\nSangchul opened the returns table. \"Lock it today and these are the terms. But don't call it safe just because I reviewed the deal I brought.\" He left the red pen down. Jaehyuk's knee bounced as he cut in. \"I know what you left in the guarantee field. But here, at this table, let's read all the way through what my document binds.\"\n\nDaeun peeled the sleeve from a paper cup gone cold and laid it across the name field. \"You two finished the whole conversation with my name before I even answered.\"\n\nSangchul looked at Jaehyuk. Jaehyuk looked at {name}. Daeun let neither man choose where she looked. The wall clock cut the time left before the transfer deadline into small pieces.",
+    "description": "Four people sat in the meeting room. In front of Sangchul was the offer he had brought, and in front of Jaehyuk was the guarantee. Daeun had her copy open to the page for her name. {name} had a calculator.\n\nSangchul opened the table of returns. \"Decide today and these are the terms. But I brought this deal, so I can't tell you it's safe just because I looked it over.\" Jaehyuk stopped jiggling his leg and cut in. \"I know what you did about the guarantee. But let's read my document right here, all the way through, and see how far the liability goes.\"\n\nDaeun set her paper cup on top of the blank for her name. \"Before I even answered, you'd already decided everything you would do with my name.\"\n\nSangchul and Jaehyuk looked at {name}. So did Daeun. There wasn't much time left before the money had to be sent.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "On the table, Jaehyuk's chat showed the guarantee refusal beside an open input. There was no read mark, but the sent sentence and blank signature line now lay together before Jaehyuk's chair.",
-          "Black letters and an authentication time already occupied {name}'s field in Jaehyuk's guarantee PDF. Beside that field, Jaehyuk now had to read his own liability aloud.",
-          "Jaehyuk's chat input was gray and locked, and its call button had vanished. Yet he occupied the chair across the table, forcing the document's liability back into the room outside the blocked screen."
+          "{name} had told Jaehyuk he wouldn't guarantee it. Jaehyuk came to the meeting room anyway.",
+          "Jaehyuk's guarantee already had {name}'s name on it. Jaehyuk brought it with him to the meeting room.",
+          "{name} had blocked Jaehyuk. Even so, Jaehyuk came to the meeting room and sat down across from him."
         ],
         [
-          "Sangchul's red circle bit both the liability clause and the name field, but he had already said he could not call it safe. Here too, the circle marked his conflict rather than an answer.",
-          "Sangchul had folded his own business card and thrown it away; the name field remained blank. He sat at the table unable to substitute his name for safety.",
-          "On the cover of the offer, in {name}’s own handwriting: forty minutes. The coffee on the meeting table had gone cold. He remembered the heat against his palm when Sangchul handed him a paper cup at the old office door."
+          "At the old office, Sangchul had drawn a red circle around the dangerous clause. He told {name} not to sign if he couldn't explain it.",
+          "At the old office, {name} had asked whether the terms would change with Sangchul's name on them. Sangchul asked back if his name would make {name} feel safe.",
+          "On the cover of the offer was the \"40 minutes\" {name} had written. That was how long Sangchul had spent on the papers at the old office. On the way out, Sangchul had handed him a hot coffee."
         ],
         [
-          "The phone photograph preserved the unbroken red circle across both originals with its capture time. {name} left that frame open too, so the proposer's review could not masquerade as independent verification."
+          "On his phone was the photo he had taken of that circle. The file name was \"Dangerous clause, pointed out by the person making the offer.\""
         ]
       ]
     },
     "choices": [
       {
-        "text": "Open the main contract, addendum, and name field all at once.",
-        "result_text": "{name} pulled the staple and laid the offer, addendum, and Jaehyuk's guarantee PDF in one row. Sangchul read the offer amount aloud. Jaehyuk read the term of his liability. Daeun pulled the last page closer and read CONSENTING PARTY'S NAME, then PRIORITY OVER WEEKENDS AND NIGHTS.\n\n\"Why are these two sentences on different pages?\" Daeun asked. Sangchul finally picked up the red pen and connected them. Jaehyuk's knee stopped bouncing. {name} turned off the calculator."
+        "text": "Spread out all the documents and read them together.",
+        "result_text": "{name} laid out the offer, the side agreement, and Jaehyuk's guarantee side by side. Sangchul read the amount aloud, and Jaehyuk read how long he would be liable. Daeun read \"Name of consenting party\" on the last page and \"priority on weekends and at night\" in the side agreement.\n\n\"Why are these two on different pages?\" Daeun asked. Sangchul picked up the red pen and drew a line joining them. Jaehyuk's leg had stopped. {name} turned off the calculator."
       },
       {
-        "text": "Give Sangchul the first question.",
-        "result_text": "Sangchul laid Jaehyuk's guarantee PDF over the offer.\n\"If Daeun's name comes out, does the deal fail, does your liability grow, or does my share shrink? Pick one.\"\n\nJaehyuk's hand stopped above the calculator. \"You brought the deal too.\"\n\n\"Which is why my answer can't be verification. I'm asking for yours.\" Sangchul set the red pen down. Daeun did not watch the two of them. She watched {name}, asking with her eyes who had postponed answering her."
+        "text": "Let Sangchul ask the first question.",
+        "result_text": "Sangchul put Jaehyuk's guarantee on top of the offer.\n\"If Daeun's name comes out, does the deal fall through, do you owe more, or does my share shrink? Pick one and tell me.\"\n\nJaehyuk couldn't answer. \"You're the one who brought this deal too, sir.\"\n\n\"That's why I can't be the one to answer. I want to hear it from you first.\" Sangchul put down the red pen. Daeun was looking only at {name}. {name} was the one who should have talked about this long ago."
       },
       {
         "text": "Hand the contract to Daeun first.",
-        "result_text": "Daeun read from the last page backward: the field for her name, the term of liability, the date she could withdraw.\n\n\"Which parts do I actually get to choose? Does not using my name count?\"\n\nBefore {name} could answer, Jaehyuk put down the pen. Sangchul took out a blank sheet and placed it before Daeun. \"Of course it does. Write every term in your own hand.\" The first record of the meeting was Daeun's question, not the projected return."
+        "result_text": "Daeun read the contract from the back. The blank for her name, how long she'd be liable, the date she could get out.\n\n\"How much of this do I get to choose? Can I choose not to use my name at all?\"\n\nBefore {name} could answer, Sangchul put a blank sheet in front of Daeun. \"Of course you can. Write the conditions yourself.\" The first thing Daeun wrote on it was the question she had just asked."
       }
     ]
   },
@@ -152,22 +152,22 @@
       "texts": [
         [
           "Sangchul read the amount on the offer aloud. Jaehyuk read out the liability period on the guarantee he had printed, and Daeun read the name on the addendum. {name} turned off the calculator.",
-          "Sangchul had asked the first question and set down the red pen, while Daeun had kept her gaze on {name}. The proposer had asked but could not verify the answer, and that conflict remained on the table.",
-          "After Sangchul placed the blank sheet before Daeun, her question—WHAT DO I GET TO CHOOSE—became the meeting's first record, ahead of the projected return. It now demanded {name}'s answer."
+          "Sangchul had asked first, but Jaehyuk couldn't give him a real answer. Daeun had been looking only at {name} the whole time.",
+          "On the sheet Sangchul gave her, Daeun had started with a question. \"How much of this do I get to choose?\" No one had answered it yet."
         ]
       ]
     },
     "choices": [
       {
-        "text": "Remove that name and recalculate the smaller terms.",
-        "result_text": "{name} drew a diagonal line across Daeun's name field. Sangchul read out the smaller limit. Jaehyuk read again the sentence that expanded his guarantee.\n\nDaeun left her copy open on the table. \"At least this line never required me to draw it.\"\n\nSangchul wrote down the new figure but did not add the word safe. The original blank still showed faintly through the diagonal line."
+        "text": "Take Daeun's name out and recalculate with the smaller terms.",
+        "result_text": "{name} drew a line through the blank for Daeun's name. Sangchul read out the lower limit. Jaehyuk reread the sentence saying he would be liable for more.\n\nDaeun put her copy down on the table. \"So you could have drawn that line without me.\"\n\nSangchul wrote the new figure on a blank sheet. He didn't say it was safe."
       },
       {
-        "text": "Postpone the decision. Let the consenting person write the limits and deadline.",
+        "text": "Put off the decision and let Daeun write the conditions and the end date herself.",
         "result_text": "The transfer alert sounded once. {name} turned the screen facedown.\n\nDaeun wrote the permitted scope and an end date in her own hand. At the bottom she added, I DO NOT CONSENT BEYOND THESE TERMS. Sangchul listed the clauses he had not verified below it. Jaehyuk held his printout of the guarantee flat in his hands. No one took an original. Each of the four left with only a copy."
       },
       {
-        "text": "Declare the review finished and resume signing on the original terms.",
+        "text": "Say the review is finished and go on signing under the original terms.",
         "result_text": "{name} unlocked the transfer. Sangchul pushed the offer toward him. \"I read it. I never said I agreed to it.\"\n\nJaehyuk breathed out and slipped his copy of the guarantee under the contract. Daeun picked up her copy instead of the pen. \"Leave the space next to my name blank until I sign it myself.\"\n\nNobody got up. All he could hear was the ticking of the wall clock."
       }
     ]
@@ -394,7 +394,7 @@
           "black": "I did this. Sign my name alone",
           "white": "Leave their names where they are and sign my own"
         },
-        "result_text": "{name} slowly wrote his own name on the blank line. The old paper drank the ink a little at a time.\n\nHe didn't erase the dates and names on the earlier pages. He left the people who had helped him where they were, and took only the responsibility for the path that help had let him choose.\n\n{name} set down the pen and waited for the ink to dry. A few of the lights outside went out in the meantime."
+        "result_text": "{name} slowly wrote his own name on the blank line. The old paper drank the ink a little at a time.\n\nHe didn't erase the dates and names on the earlier pages. There were many people who had helped him, but he was the one who had chosen.\n\n{name} set down the pen and waited for the ink to dry. A few of the lights outside went out in the meantime."
       },
       {
         "text": "Work out what I gained or lost from each relationship",
@@ -402,7 +402,7 @@
           "black": "Write how much each person made me next to their name",
           "white": "Include the time others gave me when I tally the costs"
         },
-        "result_text": "{name} moved the names in the notebook into columns of gain and cost. Beside each name he wrote what he had gained, what he had lost, and the time he had borrowed.\n\nHe drew every arrow at the end of every line toward the 3 billion. Once different circumstances became the same unit, the voices grew small between the numbers.\n\n{name} wrote his own name large on the last line. When he closed the notebook, the arrows showed faintly through the cover."
+        "result_text": "Beside each name in the notebook, {name} wrote what he had earned and what he had spent. People who had given him their time went on the spending side.\n\nWhen he was done, he could see at a glance how much he had made thanks to whom. What they had talked about that day wasn't written anywhere.\n\n{name} wrote his own name on the last line, large, and closed the notebook."
       },
       {
         "text": "Write their names first and mine last",
@@ -436,78 +436,78 @@
   {
     "id": "arc_y5_final_offer_reference_delivery",
     "title": "The Same Seven Pages",
-    "description": "The copier outside the meeting room held the same seven pages twice. {name} flattened every sticky note and folded corner in Sangchul's proposal, then scanned the addendum into the same file. He did not hide the final page bearing Daeun's name field.\n\nOne send window held Sangchul's name; the other held Daeun's conversation. If the proposer and the person whose name might be used received different versions, even the order of the words could later be replaced by money's account of them. {name} compared both attachments from the first sentence to the last.\n\nAs the copier cooled, only the two blue send buttons remained. Neither window showed a read mark yet.",
+    "description": "{name} scanned all seven pages of the offer on the copier outside the meeting room. He didn't leave out the last page, where Daeun's name would go.\n\nHe meant to send the same file to Sangchul and Daeun. If they were talking from different documents, no one could tell later who was right.\n\n{name} opened two chats. One was Sangchul's, one was Daeun's.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "After Sangchul was asked whether he could review his own offer, the red pen remained untouched and Dad's guarantee PDF stayed open beside the seven pages. {name} had to preserve that conflict in the same file.",
-          "Beside the copier lay the version where a memo had covered Daeun's name and the calculator had stepped down to the lower terms. {name} could not send only the smaller figure and hide the name that had been covered.",
-          "Daeun had read the page bearing her name before the figures and stopped on WEEKENDS AND NIGHTS. {name} had to ensure that the original carrying her question matched Sangchul's original word for word."
+          "{name} had asked Sangchul whether the person making the offer should also review it. Even Sangchul said that wasn't a review.",
+          "Without Daeun's name, there was less money. {name} still had the memo slip with the new figure Sangchul had written.",
+          "Daeun had read the page for her name before the figures. Was he borrowing her name or her time? {name} still hadn't explained it properly."
         ]
       ]
     },
     "choices": [
       {
-        "text": "Check both files against each other to the last page, then send the same file to each in turn.",
-        "result_text": "After confirming page 7 of 7, {name} sent the file to Sangchul, then the identical file to Daeun two minutes later. To Sangchul he added, 'Record that the proposer and reviewer are the same person.' To Daeun: 'I did not remove the page with your name.'\n\nNo answer appeared. The same filename and two sent times remained beneath the message bubbles. {name} did not slide a blank cover sheet between them."
+        "text": "Check that no page is missing, then send them both the same file.",
+        "result_text": "All seven pages were there. {name} sent it to Sangchul first, and to Daeun two minutes later. To Sangchul he added, \"Please note that the person who made the offer also reviewed it.\" To Daeun, \"I didn't leave out the page for your name.\"\n\nNeither of them had read it yet. Still, now they would both be looking at the same document."
       }
     ]
   },
   {
     "id": "arc_y5_sangchul_review_receipt",
     "title": "A Copy of the Red Circle",
-    "description": "On the landing outside the old office, {name} reopened the two documents Sangchul had returned. The red circle joined the guarantee PDF's liability clause to the proposal's consenting-party field; separate the pages, and only half remained on each. No time had been written on the cover. The copier downstairs was already dark.\n\nA paper cup struck the bin behind the door, but Sangchul did not come out again. {name} needed one frame to hold both the dangerous clause and the fact that the man who had identified it was also the proposer.\n\nThe camera square caught both pages and the current capture time. The red line stayed unbroken at the center of the screen.",
+    "description": "Outside the old office, {name} opened the two pages again on the stairs. They were from Jaehyuk's guarantee and Sangchul's offer. Sangchul's red circle ran across both. Pull them apart, and each held only half.\n\nFrom behind the door came the sound of a paper cup hitting the bin. Sangchul didn't come out. The man who had pointed out the dangerous clause was also the man who had brought the offer. {name} wanted to keep a record of that so he wouldn't forget it.\n\n{name} opened the camera on his phone.",
     "choices": [
       {
-        "text": "Lay the two pages side by side and photograph them with the red circle in view.",
-        "result_text": "{name} did not tape the guarantee PDF to the proposal. To leave no claim that he had altered the originals, he photographed the pages together, then each original separately.\n\nHe named the file PROPOSER REVIEW — RISK CLAUSE, not SANGCHUL REVIEW. When the stairwell light went out, only the red line and capture time remained bright on the screen."
+        "text": "Put the two pages side by side and take a photo with the whole circle in it.",
+        "result_text": "{name} didn't tape the pages together. He laid them side by side and took the photo, then took one of each page. He didn't want anyone saying later that he had tampered with them.\n\nHe named the file \"Dangerous clause, pointed out by the person making the offer.\" The stairwell light went off. {name} gathered up the papers by the light of his phone."
       }
     ]
   },
   {
     "id": "arc_y5_room_consent_receipt",
     "title": "The Clear Clip",
-    "description": "Even after the meeting ended, Daeun's handwritten sheet was not attached to the contract. In black ink it held the permitted scope, its end date, and the sentence, 'I do not consent beyond this range.' There were only two figures: 200 million won, and 2.8 million won a month copied from her employment certificate. Under the end date she had written: until the balance is paid. Sangchul's unverified clauses appeared below in a different hand. Jaehyuk's guarantee PDF lay in a separate stack.\n\nDaeun picked up a clear clip. \"Keep this separate from the contract. I wrote down what you can use my name for. The end date is on there, too.\"\n\n{name} matched the page counts on the four copies. One original remained at the center of the table, the rounded back of the clip catching the ceiling light.",
+    "description": "When the meeting was over, one sheet in Daeun's own hand was left on the table. She would be liable for up to 200 million won, until the day the balance was paid. She had also copied down her monthly pay of 2.8 million won from her employment certificate. At the bottom she wrote, \"I do not consent to anything beyond this.\" Below it, Sangchul had listed the clauses he hadn't been able to check.\n\nDaeun picked up a clear clip. \"Keep this apart from the contract. I've written here where my name can be used, and until when.\"\n\n{name} handed out the four copies, one for each of them. Only the original was left on the table.",
     "choices": [
       {
-        "text": "Keep the sheet Daeun wrote by hand off the contract, clip it separately, and take a photo of it.",
-        "result_text": "{name} wrote the same time at the lower-right corner of Daeun's sheet and on the contract cover, but did not staple them together. Daeun checked the photograph herself with every handwritten line visible. Sangchul initialed only beside the clauses he had not verified. No one added a signature to Jaehyuk's PDF.\n\nAfter four copies disappeared into four bags, one clear clip remained on the empty table, holding the distance between the original and the contract exactly as it was."
+        "text": "Clip Daeun's sheet separately from the contract and take a photo of it.",
+        "result_text": "{name} wrote the same time on Daeun's sheet and on the contract, but he didn't bind them together. Daeun checked that all her writing showed in the photo. Sangchul put his initials beside the clauses he hadn't checked. No one added a signature to Jaehyuk's guarantee.\n\nThe four of them each put a copy in their bag and stood up."
       }
     ]
   },
   {
     "id": "arc_y5_name_on_line_daeun_routed",
     "title": "Daeun Beside the Blue Pen",
-    "description": "A blue pen was tethered to the filing counter by a short metal chain. Daeun separated the pages bearing her name from those without it.\n\nThe clerk set the application beside the pen. Daeun looked at the blue pen. “Before you put my name down, ask me what I’m willing to agree to today.” The chime sounded again. The form still lay between her and the clerk.",
+    "description": "At the filing counter, a blue pen was tied to a short chain. Daeun separated the papers with her name from the ones without it.\n\nThe clerk held out the application. Daeun only looked at the blue pen. \"Before you write my name, ask me what I'm agreeing to today.\" Behind them, the next number was called.",
     "chapter5_finale_reads": {
       "texts": [
         [
-          "At the four-person meeting, Daeun's name was struck and only the time of the smaller recalculation remained. There was no handwritten scope original.",
-          "At the four-person meeting, Daeun wrote the permitted scope and end date herself. The clerk aligned the papers only inside the boundary on that original.",
-          "At the four-person meeting, {name} chose to return to the original terms while Daeun's pen stayed beside the paper. Her name field at today's counter was still blank."
+          "At the meeting, Daeun's name had come out, and the terms had shrunk to match. There was no sheet in Daeun's own hand.",
+          "At the meeting, Daeun had written herself what she agreed to and until when. The clerk compared that sheet with the application.",
+          "At the meeting, {name} had said he'd go with the original terms. Daeun never signed. On the application, too, the field for her name was empty."
         ],
         [
-          "On the night the comparison was handled, Daeun took one copy into her own file. The same delivery time showed on both covers today.",
-          "On the night the comparison was handled, the copy remained sealed in {name}'s file. Daeun set apart every page she was seeing for the first time today."
+          "The day they divided up the copies, Daeun had taken one herself. She had brought it with her today.",
+          "The day they divided up the copies, {name} had kept Daeun's for her. Today was the first time she opened it."
         ]
       ]
     },
     "choices": [
       {
-        "text": "Withdraw today's application and leave only the withdrawal mark",
-        "result_text": "{name} did not press Submit. He turned the application back toward the clerk, who stamped WITHDRAWN in red and wrote the time the window closed.\n\nThe queue ticket and the receipt for the copies were still there. Daeun looked at the dry ink of the stamp. “I know you decided not to file it. But we both waited here today.”"
+        "text": "Withdraw today's application",
+        "result_text": "{name} gave the application back to the clerk. The clerk stamped it \"Withdrawn\" in the upper right corner.\n\nDaeun watched the ink dry. \"I understand you've decided not to file. But both of us waited here today.\""
       },
       {
-        "text": "Apply only for a lower limit he can carry in his own name",
-        "result_text": "The clerk removed every field requiring another person's new consent and left only the lower limit {name} would carry. When he signed, the clerk marked the cover LIMITED FILING. The copy held that limit and the submitter's name; Daeun's hand never touched the blue pen."
+        "text": "Apply for a lower amount he can be liable for on his own",
+        "result_text": "The clerk took out the fields that needed someone else's consent and left only the lower limit {name} could be liable for alone.\n\nWhen {name} signed, \"Limited filing\" was written on the cover. Daeun never picked up the pen."
       },
       {
-        "text": "Request verification while leaving the unverified name field unresolved",
-        "result_text": "{name} requested verification with the unverified name field left as it was. Instead of a final stamp, the clerk marked CURRENT CONSENT VERIFICATION HOLD and issued a provisional number.\n\nThe completion time beneath the number stayed blank, and Daeun did not take the pen. The clerk placed the page in the hold tray."
+        "text": "Leave the field for Daeun's name empty and ask for verification",
+        "result_text": "\"This field hasn't been confirmed yet,\" {name} said. The clerk stamped it \"Consent verification on hold\" and gave him a temporary number.\n\nThere was no telling when it would be settled. Daeun didn't pick up the pen, and the application went into the hold tray."
       },
       {
-        "text": "Set Daeun’s papers aside and apply in my name only",
-        "result_text": "{name} removed every Daeun document from the submission stack and wrote NOT APPLICABLE in the consenting-party field. Only his name remained on the application signature line.\n\nThe clerk stamped number 227 and the date. Without taking a copy, Daeun said, “Not using my name isn't the same as not using my time.”"
+        "text": "Take out all of Daeun's papers and apply in his own name only",
+        "result_text": "{name} took out all of Daeun's papers and wrote \"Not applicable\" in the consenting-party field. On the signature line he wrote only his own name.\n\nThe clerk stamped it with filing number 227. Daeun said, \"You didn't use my name. That doesn't mean you didn't use my time.\""
       }
     ]
   },
@@ -537,29 +537,29 @@
     "chapter5_finale_reads": {
       "texts": [
         [
-          "At a small table toward the back of the cafe, Daeun took out the comparison she had received that night and set it beside today's counter paper. The door opened, and Minseo came in and pulled out the empty chair across from Daeun.",
-          "The comparison that had remained in {name}'s file that night lay on a small table toward the back of the cafe. Daeun marked every page she was seeing for the first time today. The door opened, and Minseo came in and pulled out the empty chair across from Daeun."
+          "At a small table at the back of the café, Daeun took out the copy she had been given and put it beside the filing papers. The door opened, and Minseo came in and pulled out the empty chair across from Daeun.",
+          "The copy {name} had been keeping lay on a small table at the back of the café. Daeun marked every page she was seeing for the first time. The door opened, and Minseo came in and pulled out the empty chair across from Daeun."
         ],
         [
-          "The paper from filing day held a red WITHDRAWN mark and the time the counter closed. The queue ticket and copy receipt remained beside it.",
-          "The paper from filing day held the lower amount, LIMITED FILING, and {name}'s signature. Daeun's name field was blank.",
-          "The record from filing day held CURRENT CONSENT VERIFICATION HOLD and a provisional number, with the completion time beneath it blank.",
-          "The self-filed copy held number 227, the date, {name}'s signature, and NOT APPLICABLE in the consenting-party field."
+          "The papers from filing day were stamped \"Withdrawn.\" They hadn't applied.",
+          "The papers from filing day said \"Limited filing.\" The only signature was {name}'s.",
+          "The papers from filing day had a \"Consent verification on hold\" stamp and a temporary number. It wasn't over yet.",
+          "The papers from filing day had filing number 227 and {name}'s name on them. The consenting-party field said \"Not applicable.\""
         ]
       ]
     },
     "choices": [
       {
-        "text": "Ask Daeun first to finish naming the time she spent on these papers",
-      "result_text": "Daeun named the meeting night, the night she read the comparison, and the time at the counter in date order. {name} did not interrupt as he filled the first line.\n\nOnly after Daeun took her hand from the paper did Minseo write the current label and the document's last state on the second line. Their order remained."
+        "text": "Ask Daeun first to tell him about all the evenings she spent on this",
+      "result_text": "Daeun went through the night of the meeting, the night she read her copy, and the hours she waited at the counter, in order of date. {name} did not interrupt as he filled the first line.\n\nWhen Daeun had finished, Minseo wrote on the second line how far the paperwork had gone. They kept that order."
       },
       {
-      "text": "Ask Minseo first to point to the last state the paper reached",
-      "result_text": "Minseo moved her finger from the label to the number, then to the place where the last state was recorded. “Here. Nothing after this proves execution.” {name} put that location on the first line.\n\nDaeun wrote the dates of her evenings on the second. The document state occupied the first line and the record of her time the second."
+      "text": "Ask Minseo first how far the paperwork has gone",
+      "result_text": "Minseo went through the papers to the end and pointed to one spot. \"This is as far as it goes. There's nothing here that says a contract was made.\" {name} wrote that on the first line.\n\nDaeun wrote the dates of her evenings on the second. They wouldn't all fit on one line, so her writing got smaller and smaller."
       },
       {
-        "text": "Leave the same page open and ask each woman to write one line",
-      "result_text": "{name} placed the notebook sideways between them. Daeun wrote the evenings she had spent and the hours she had waited on the left line; Minseo wrote the label and the document's last state on the right.\n\nNeither line received a number marking it first. When both women set down their pens, two lines in different hands and measured by different standards remained on the same page."
+        "text": "Open the same page to them both and have each write a line",
+      "result_text": "{name} put the notebook between them. On the left, Daeun wrote down her evenings and the hours she had waited. On the right, Minseo wrote how far the paperwork had gone.\n\nNo one decided whose came first. {name} read one, then the other."
       }
     ]
   },
@@ -585,50 +585,50 @@
   {
     "id": "arc_y5_final_offer_jiyeon_reference",
     "title": "Three Places for the Same Seven Pages",
-    "description": "Three copies of the same seven-page offer emerged from the conference-room printer. One went before Sangchul, one before Minseo, and one before Jiyeon. Their sentences matched from first page to last; their sent times differed by seconds.\n\nSangchul occupied the seats of proposer and counterparty. Minseo held a gray pencil instead of a red pen. “I'll mark what I verified separately from what Mr. Sangchul promised.” Jiyeon read that her name could enter a joint-liability field but did not take a pen.\n\n“Oppa, we're not at the point of using my name yet, right?”\n\n{name} showed her the blank signature line.",
+    "description": "{name} handed one copy of the seven-page offer each to Sangchul, Minseo, and Jiyeon. They were all the same.\n\nMinseo picked up a gray pencil. \"I'll mark what I've checked separately from what Sangchul has promised.\" Jiyeon read the sentence saying her name could go in the \"joint liability\" field. She didn't pick up a pen.\n\n\"Oppa, we're not putting my name down yet, are we?\"\n\n{name} showed her the empty signature line.",
     "choices": [
-      {"text": "Mark first the difference between the total and the liability cap.", "result_text": "{name} marked the total and the joint-liability cap in different colors. Sangchul began to discuss returns, then stopped. Minseo wrote in the margin the conditions under which the two figures diverged.\n\nJiyeon studied the line that ended beside her name longer than the largest number. The size of the money came forward; custody of the copies and the review deadline remained on later pages."},
-      {"text": "Open first the field where Jiyeon's name could appear and the conditions on its use.", "result_text": "{name} placed the joint-liability field beside the appendix governing name use. Jiyeon confirmed that her name had not been printed, then left the page corner unfolded.\n\n“A blank isn't permission.” Minseo copied Jiyeon's sentence into the first line of her review note. The name came forward, and the returns table moved one page back."},
-      {"text": "Have Minseo read aloud the clauses she could not verify first.", "result_text": "Minseo drew three small boxes in gray pencil: the termination time, the copy-retention period, and the condition that expanded joint liability.\n\n“If these have no answer today, I can't mark the review complete.” Sangchul checked the clock once. Jiyeon wrote her own question beside each box. Review time grew, and the time left to preserve the day's terms shrank by the same amount."}
+      {"text": "Start by comparing the total with what Jiyeon would be liable for.", "result_text": "{name} marked the total and the amount Jiyeon would be liable for. Sangchul started to talk about returns, then stopped. Minseo wrote beside them the conditions that would change the amounts.\n\nJiyeon looked for a long time at the figure next to the field for her name. \"So this is money I might end up paying back.\""},
+      {"text": "Start with where and how Jiyeon's name would be used.", "result_text": "{name} put the joint-liability field next to the page with the conditions for using a name. Jiyeon's name wasn't anywhere yet.\n\n\"Just because it's blank doesn't mean I've agreed,\" Jiyeon said. Minseo copied that down as the first line of her notes. No one brought up the returns."},
+      {"text": "Start by hearing the clauses Minseo couldn't check.", "result_text": "Minseo drew boxes in three places with her gray pencil. When the contract could be ended, how long copies were kept, and what would make Jiyeon's liability grow.\n\n\"If I don't get answers on these today, I can't write that they've been checked.\" Sangchul looked at the clock. Jiyeon wrote her own questions beside the boxes."}
     ]
   },
   {
     "id": "arc_y5_three_in_room_other_actor",
     "title": "Five People in the Room",
-    "description": "Five chairs filled the conference room. Sangchul had the seven-page offer; Minseo, an identical copy with gray pencil marks; Jiyeon, a copy open to the joint-liability field. Jaehyuk held his guarantee PDF upright on his lap. Only a calculator sat before {name}.\n\n“I brought the terms, but that isn't the same as Ms. Minseo's review,” Sangchul said. Minseo began where his red marks and her gray boxes did not overlap. Jaehyuk said, “My name is on the guarantee side too.” Jiyeon covered her blank field with one palm.\n\nThe five sets of papers pointed in different directions beneath the wall clock. Whichever document moved to the center first would push another question behind it.",
+    "description": "Five people sat in the meeting room. In front of Sangchul was the offer, and in front of Minseo was the copy she had marked in gray pencil. Jiyeon had the page with the joint-liability field open, and Jaehyuk was holding the guarantee. {name} had a calculator.\n\n\"These are the terms I brought,\" Sangchul said. \"That's not the same as Minseo having checked them.\" Jaehyuk spoke up too. \"My name's in there as a guarantor.\" Hearing that, Jiyeon covered the field for her name with her palm.\n\nThere wasn't much time left before the money had to be sent. {name} had to decide whom to hear first.",
     "choices": [
-      {"text": "Align the offer, review copy, and guarantee PDF. Have each person read their own field.", "result_text": "{name} aligned the three documents without removing their staples. Sangchul read the offer amount, Minseo the three unverified clauses, and Jaehyuk his guarantee cap.\n\nJiyeon spoke last, stating that the joint-liability field was blank. Each of the four voices remained once in the room, but the reading took the most time. The minute hand moved one mark closer to the transfer lock."},
-      {"text": "Have Minseo ask first where Sangchul's proposal conflicts with his review.", "result_text": "Minseo set her copy beside, not over, Sangchul's returns table. “These are the parts you called safe that I haven't verified.”\n\nSangchul lowered the red pen instead of arguing. Jaehyuk could not close his guarantee PDF. Jiyeon copied the three gray boxes onto her own sheet. The conflict was exposed, but Jaehyuk's reason for returning and Jiyeon's scope moved behind it."},
-      {"text": "Give Jiyeon a blank page before anyone reads the numbers.", "result_text": "{name} turned over the calculator and put a blank page before Jiyeon. She wrote three questions: What cap can I carry? Does anything take effect before review ends? Which copies must remain?\n\nSangchul rolled his pen without starting the calculation. Jaehyuk covered his PDF's empty signature line. Minseo left an unverified gray box at the end of each question. No answer was fixed, and only the time for negotiating numbers grew shorter."}
+      {"text": "Set the documents side by side and have each person read their own part.", "result_text": "Sangchul read out the amount he was offering, Minseo the three clauses she couldn't check, and Jaehyuk the amount he was guaranteeing.\n\nJiyeon spoke last. \"My field is still empty.\" By the time they had all read, a lot of time had gone by."},
+      {"text": "Ask Minseo to start with what she couldn't check in Sangchul's offer.", "result_text": "Minseo put her copy next to Sangchul's table of returns. \"Of the things you called safe, these are the ones I still haven't been able to check.\"\n\nSangchul didn't argue. He put down the red pen. Jiyeon marked the same places on her own copy."},
+      {"text": "Leave the numbers for later and hand Jiyeon a blank sheet first.", "result_text": "{name} turned the calculator face down and put a blank sheet in front of Jiyeon. She wrote down what she wanted to ask. \"What is the most I could owe? Is it void until the review is finished? Who keeps the copies?\"\n\nSangchul had no answer and only twirled his pen. Beside Jiyeon's questions, Minseo wrote, \"Not yet checked.\""}
     ]
   },
   {
     "id": "arc_y5_three_in_room_decision_other_actor",
     "title": "The Three Lines Jiyeon Narrowed",
-    "description": "9:41 p.m. Minseo's three gray boxes were still open. Sangchul's calculator showed the lower limit if Jiyeon's name came out. Jaehyuk's guarantee PDF lay closed at the edge of the table.\n\nAt the bottom of the blank page Jiyeon wrote: I DO NOT CONSENT BEYOND THIS SCOPE. She looked at {name}. “Before we discuss why you want my name, I'm deciding what I can be responsible for.”\n\nA lower liability cap meant less available money. Requiring completed independent review consumed tonight's time. A wider destruction rule removed backup copies that might be useful later. Each route left the same limited consent and refusal beyond it in Jiyeon's hand, but took a different thing now.",
+    "description": "9:41 p.m. The clauses Minseo had marked still hadn't been checked. Sangchul's calculator showed how much could be borrowed without Jiyeon's name. It was a lot less.\n\nJiyeon wrote the bottom line of the sheet first. \"I do not consent to anything outside this.\" Then she looked at {name}. \"I get why you need my name, Oppa. But I'll decide how much I can be responsible for.\"\n\nIf they lowered the amount she was liable for, they could borrow less. If they waited for Minseo's review, today would be over. What to write above that line still wasn't settled.",
     "choices": [
-      {"text": "Fix Jiyeon's liability cap as a number and strike every amount above it.", "result_text": "Jiyeon wrote one joint-liability cap and its end date on the same line, then struck the amounts above it. {name} copied into his notebook the lower limit Sangchul recalculated.\n\nThe amount Sangchul could offer fell, while Jaehyuk's guarantee cap did not change. Minseo checked Jiyeon's figure against the end of the clause and left one gray verification mark. Jiyeon kept the pen before her instead of returning it."},
-      {"text": "Make consent valid only after Minseo completes independent review.", "result_text": "Jiyeon wrote ONLY AFTER MINSEO'S REVIEW IS COMPLETE above the name field. Minseo read the three open clauses and the time each required.\n\nThe review could not finish before tonight's lock. Sangchul said the day's terms might disappear, but Jiyeon did not erase the sentence. {name} watched the empty completion time rather than the shrinking clock. The gray boxes remained."},
-      {"text": "After the review, keep only the sheet Jiyeon wrote and Minseo's reviewed copy, and agree to destroy the identical copy Sangchul holds.", "result_text": "Jiyeon allowed only her own copy and one bearing Minseo's review marks to remain. Sangchul's one identical copy went onto a numbered destruction list.\n\n{name} lost one backup document he might have reopened later. Sangchul checked the count, and Minseo wrote down the first and last sentences for comparison before destruction. Jiyeon pressed the sentence refusing anything beyond scope once more."}
+      {"text": "Have Jiyeon write down, in numbers, the most she'll be liable for.", "result_text": "Jiyeon wrote down the amount she'd be liable for and the end date. Sangchul read out the lower limit again, and {name} took it down in his notebook.\n\nMinseo compared Jiyeon's figure with the contract and put a check mark beside it. Jiyeon laid the pen down in front of her."},
+      {"text": "Have her write that her consent counts only after Minseo's review is finished.", "result_text": "Above the name field, Jiyeon wrote, \"Only from when Minseo's review is finished.\" Minseo said which clauses she still hadn't checked and how long it would take to get through them.\n\nIt wasn't something that would be done today. Sangchul said the terms might be gone once today was over. Jiyeon didn't erase what she had written."},
+      {"text": "Have her write that only her papers and Minseo's stay, and Sangchul's copy is destroyed.", "result_text": "Jiyeon wrote that only her own sheet and Minseo's reviewed copy would be kept. Sangchul's copy would be destroyed.\n\nIf they ever needed to check the terms again, Minseo's copy would be the only place to look. Sangchul agreed. Jiyeon read the bottom line once more."}
     ]
   },
   {
     "id": "arc_y5_room_consent_receipt_jiyeon",
     "title": "Gray Marks and Jiyeon's Hand",
-    "description": "After the meeting, three kinds of marks remained on the table: Jiyeon's limited consent and refusal beyond it, Minseo's gray boxes separating verified from unverified lines, and a first-and-last-page comparison showing the three copies shared one original. Jiyeon's limited consent held three figures: 300 million won, the balance date, and 4.2 million won a month, documented from her brokerage income.\n\n{name} aligned only the upper corners of Jiyeon's original, Minseo's review sheet, and the matching-copy comparison. Sangchul's calculations and Jaehyuk's guarantee PDF remained open at opposite ends of the table, a handspan from the clear clip.\n\nOne clear clip held only Jiyeon's original, Minseo's review sheet, and that comparison. The wall clock had crossed into the next minute. The final stroke of the refusal remained visible beneath the clip.",
+    "description": "When the meeting was over, the sheet in Jiyeon's own hand was left on the desk. She would be liable for up to 300 million won, until the day the balance was paid. It also gave the 4.2 million won a month she earned at the real-estate office. At the bottom it said, \"I do not consent to anything outside this.\"\n\nMinseo had made a table of the clauses she had checked and the ones she hadn't. She had also noted separately that every copy of the offer was the same.\n\nSangchul's calculations and Jaehyuk's guarantee lay at the end of the desk.",
     "choices": [
-      {"text": "Clip together only the sheet Jiyeon wrote, Minseo's review notes, and the side-by-side check.", "result_text": "{name} aligned the upper corners and attached the clear clip. Jiyeon's limited consent went first, Minseo's gray-marked review second, and the same-original confirmation with its preservation time last.\n\nThe clip held only the three pages that remained when the meeting ended. Sangchul's calculations and Jaehyuk's PDF returned to their own files. Jiyeon pressed the clip once, then turned the packet until her original faced her."}
+      {"text": "Clip together only Jiyeon's sheet and the tables Minseo made.", "result_text": "{name} put Jiyeon's sheet on top, placed Minseo's tables behind it, and clipped them together.\n\nSangchul and Jaehyuk gathered up their own papers. Jiyeon took the clipped sheets and checked that her handwriting was in front."}
     ]
   },
   {
     "id": "arc_y5_name_on_line_jiyeon",
     "title": "Jiyeon's Name at the Filing Counter",
-    "description": "The blue pen at the filing counter was tethered by a short metal chain. Jiyeon stood opposite the clerk, not beside {name}, moving between her limited-consent original and Minseo's gray review sheet.\n\n“Oppa, my cap and end date stop here.” Jiyeon pressed a nail beneath her refusal beyond scope. The clerk checked the liability cap, Minseo's verified and unverified marks, and copy-retention terms against the contract. A withdrawal stamp sat on one side, a filing stamp on the other, and an electronic form capable of copying her name beyond the limit glowed on the screen.\n\nThe number sounded again. Today could leave one thing: withdrawal, limited filing, use beyond scope, or a smaller filing in his name alone.",
+    "description": "At the filing counter, a blue pen was tied to a short chain. Jiyeon stood in front of the clerk and looked once more at the sheet she had written and at Minseo's table.\n\n\"Oppa, this is as far as I'm responsible.\" Jiyeon pointed to the amount and the date. The clerk compared the sheet with the contract. The application also had fields Jiyeon hadn't agreed to.\n\nThe next number was called. Now {name} had to decide.",
     "choices": [
-      {"text": "Admit some clauses go beyond what Jiyeon agreed to, and withdraw today's application.", "result_text": "{name} did not lift the blue pen. The clerk stamped WITHDRAWN at the upper right and read the nonrefundable fee and the counter time that would not reopen today.\n\nJiyeon did not thank him. She placed her original and Minseo's review sheet in a clear folder. “Not filing was your choice, Oppa. My name didn't make it clean.” They held opposite ends of the paper until the red ink dried."},
-      {"text": "Apply only within the limit Jiyeon wrote down, and strike out every other field.", "result_text": "The clerk compared Jiyeon's hand, date, and Minseo's verified and unverified marks, then ruled through every line beyond scope. After hearing the reduced limit, {name} filled his own signature field. Jiyeon signed the limited-consenting-party field once, matching her original.\n\nThe filing stamp and number did not bind her original to the contract. One filed copy slid toward Jiyeon. She left it on the counter and began by reading where her name ended."},
-      {"text": "Attach the sheet Jiyeon wrote and submit it online with her name in the fields beyond its limit too.", "result_text": "{name} attached the limited-consent original, then entered Jiyeon's name in fields beyond it. “Did she consent to this line today?” the clerk asked. Jiyeon raised her head first.\n\n“No. That's the line I struck.” Instead of the final stamp, the clerk marked SCOPE CHECK PENDING and issued a temporary number. Jiyeon removed her original. Her entered name and the hold notice remained together on the screen."},
-      {"text": "Remove Jiyeon's materials and switch to the smaller estimate in his name alone.", "result_text": "The new limit stood farther from the goal. {name} removed Jiyeon's original and the personal portions of the review sheet, wrote NOT APPLICABLE in the consenting-party field, and left only his own name in the signature line.\n\nWhile the clerk stamped the smaller filing, Jiyeon read the reduced figure to the end. “Not using my name isn't the same as not using my time.” Each took one copy of the thinner packet."}
+      {"text": "Some clauses go beyond what Jiyeon agreed to, so withdraw today's application.", "result_text": "{name} didn't pick up the pen. The clerk stamped it \"Withdrawn\" and told him the fee wouldn't be refunded.\n\nJiyeon didn't thank him. \"Not filing was your decision too, Oppa. Don't say you did it because of me.\""},
+      {"text": "Apply only within the limit Jiyeon wrote down, and strike out every other field.", "result_text": "The clerk checked Jiyeon's handwriting and the date, then Minseo's table. With a ruler, the clerk crossed out the fields Jiyeon hadn't agreed to. {name} heard the lower limit and signed. Jiyeon signed the consenting-party field too.\n\nThe filing stamp came down. As soon as Jiyeon got her copy, she checked where her liability ended."},
+      {"text": "Apply with Jiyeon's name even in the fields she didn't agree to.", "result_text": "{name} typed Jiyeon's name even into the fields she hadn't agreed to. The clerk asked, \"Did you agree to this line today as well?\"\n\n\"No. I didn't agree to that part,\" Jiyeon answered first. The clerk stamped it \"Scope verification on hold\" and gave them a temporary number. Jiyeon took back the sheet she had written."},
+      {"text": "Take out all of Jiyeon's papers and apply for a smaller amount in his own name.", "result_text": "{name} took out all of Jiyeon's papers and wrote \"Not applicable\" in the consenting-party field. On the signature line he wrote only his own name. The amount he could borrow shrank further.\n\nThe clerk stamped the filing. Jiyeon read the smaller figure to the end. \"You didn't use my name. That doesn't mean you didn't use my time.\""}
     ]
   },
   {
@@ -652,11 +652,11 @@
   {
     "id": "arc_y5_contract_execution_property_jiyeon_filing",
     "title": "A Deposit Inside Her Line",
-    "description": "The printer pushed out two filing copies. One bore {name}'s name. The other bore Jiyeon's, with the limit she had drawn herself: never past the figure written at the end of her consent.\n\nThe agent tapped two lines. Sale price: 2.58 billion won. Deposit: 258 million won, today. “The balance is due on registration day. Only the deposit moves today.”\n\nSangchul stood by the wall. Jiyeon's name was there only on paper.",
+    "description": "The printer at the real-estate office put out two pages of the filed copy. One had {name}'s name, the other had Jiyeon's. Beside Jiyeon's name it said she was liable for up to 300 million won only.\n\nThe agent tapped two lines. Sale price: 2.58 billion won. Deposit: 258 million won, today. “The balance is due on registration day. Only the deposit moves today.”\n\nSangchul stood by the wall. Jiyeon hadn't come.",
     "choices": [
       {
-        "text": "Send the 258 million won deposit, signing only within Jiyeon's limit",
-        "result_text": "{name} checked once more that the transfer sat inside Jiyeon's line, then pressed the button. The chime sounded. The agent stamped “Deposit received.”\n\nIf the balance was not ready by registration day, the deposit would not come back. Beside that clause {name} copied the number of Jiyeon's limit in pen, so he could find again, with his own eyes, where her responsibility ended."
+        "text": "Send the 258 million won deposit and sign only within what Jiyeon agreed to",
+        "result_text": "{name} checked once more that it didn't go over what Jiyeon had agreed to, then pressed the transfer button. The agent stamped it \"Deposit received.\"\n\nIf the balance isn't ready by registration day, the deposit won't come back. Beside that clause, {name} wrote that Jiyeon was liable for up to 300 million won."
       },
       {
         "text": "Close the transfer screen and leave without using Jiyeon's consent",
@@ -664,7 +664,7 @@
       },
       {
         "text": "Tell Sangchul you're out, and let Jiyeon know you didn't use her consent",
-        "result_text": "“This is as far as I go.” {name} handed the copy back to Sangchul, stepped into the hallway and typed to Jiyeon. ‘I didn't use the consent. No money moved under your name.’\n\nThe send time appeared. No reply came, but under Jiyeon's name only the figure from the first day remained."
+        "result_text": "“This is as far as I go.” {name} handed the copy back to Sangchul, stepped into the hallway and typed to Jiyeon. ‘I didn't use the consent. No money moved under your name.’\n\nThe time appeared beside the message. No reply came. No money had been borrowed in Jiyeon's name."
       }
     ]
   },
@@ -687,19 +687,19 @@
   {
     "id": "arc_final_countdown_other_filing_executed",
     "title": "The Last Page with Two Names",
-    "description": "Seven days until his thirty-eighth birthday. Back from the registry office, {name} spread the registration text and Jiyeon's limited consent beside the notebook where he had first written 3 billion won. The owner line held one name: his. In the loan statement's co-borrower line stood Jiyeon's name, and a figure inside the line she had drawn.\n\nThe key envelope sat closed at the edge of the desk. The home was in {name}'s name. Part of the debt carried Jiyeon's name too.\n\nOnly one line on the last page was empty.",
+    "description": "Seven days until his 38th birthday. Back from the registry office, {name} put Jiyeon's consent form beside the notebook where he had first written 3 billion won, and looked again at the registration text on his phone. The home had one owner, {name}. On the loan papers, the co-debtor field had Jiyeon's name and the amount she had said she would be liable for.\n\nHe still hadn't opened the envelope with the keys. The home was in {name}'s name, but part of the debt had Jiyeon's name on it too.\n\nOn the last page of the notebook, only one line was empty.",
     "choices": [
       {
-        "text": "Write your name on the last line, and count everything beyond Jiyeon's limit as yours",
-        "result_text": "{name} lined up his name on the owner line with the empty line in the notebook. He did not erase Jiyeon's name. Beneath it he wrote, ‘Any debt past this line is {name}'s.’\n\nTwo names and a limit stayed on the same page. He didn't open the key envelope. Between Jiyeon's handwriting and his own, a single line of paper was left."
+        "text": "Sign the last line and write that all the debt Jiyeon didn't take on is mine",
+        "result_text": "{name} wrote his name on the empty line. Below it he wrote, \"Except for Jiyeon's share, I pay back all of it.\"\n\nHe didn't erase Jiyeon's name. While the ink dried, {name} looked from her name to his."
       },
       {
-        "text": "Put Jiyeon's name and Minseo's time in the cost column, and calculate once more",
-        "result_text": "{name} moved Jiyeon's co-borrowing limit, Minseo's review hours and Sangchul's route into columns of gain and cost. People's names drifted back toward numbers.\n\nOn the last line he wrote his name large. The pen pressed through to the next page. The metal in the key envelope gave one small clink at the edge of the desk."
+        "text": "Add in Jiyeon's share of the debt and Minseo's time, and calculate once more",
+        "result_text": "{name} wrote what he had earned and what he had spent in separate columns. On the spending side he put the debt Jiyeon had taken on and the time Minseo had spent on his papers. He wrote numbers beside their names too.\n\nOn the last line he wrote his own name, large. He pressed so hard that the pen left marks on the next page."
       },
       {
-        "text": "Write first the names of those who called you by name, and put yours last",
-        "result_text": "{name} turned the consent over and, on the blank side, wrote Jiyeon, Minseo, Hyunsu, Sangchul, Jaehyuk, Dad, one letter at a time. His own name went last.\n\nThe limited consent and the debt had not gone anywhere. But on the paper, people's names came first. {name} opened the first contact who could still answer."
+        "text": "Write the names of the people who helped first, and my own last",
+        "result_text": "{name} wrote the names of Jiyeon, Minseo, Hyunsu, Sangchul, Jaehyuk, and his father, one at a time. He wrote his own name last.\n\nThe debt hadn't gone away. Still, there was someone he wanted to call first. {name} picked up his phone and opened his contacts."
       }
     ]
   },
@@ -765,15 +765,15 @@
     "chapter5_finale_reads": {
       "texts": [
         [
-          "The red withdrawal mark and counter closing time became the first page of today's notice.",
-          "The limited filing held only the lower amount and {name}'s signature.",
-          "The provisional number sat beside CURRENT CONSENT VERIFICATION HOLD and a blank completion time.",
-          "The self-filed copy bore number 227, the date, and {name}'s name."
+          "On filing day, he had withdrawn the application. The papers were stamped \"Withdrawn.\"",
+          "On filing day, {name} had applied only for the lower limit. The papers had only {name}'s signature.",
+          "All he had gotten on filing day was a temporary number. Consent verification was still on hold.",
+          "On filing day, {name} had applied in his own name only. The papers were stamped with filing number 227."
         ],
         [
-        "That night, the dates of Daeun's time came first and the document's last state, as Minseo identified it, followed on the second line.",
-        "That night, Minseo identified the document's last state first, and Daeun's dates followed on the second line.",
-          "That night, Daeun's time and the document state Minseo identified remained on two separate lines."
+        "The day they met at the café, {name} had written down Daeun's evenings in the notebook first. What Minseo had checked in the papers came after.",
+        "The day they met at the café, {name} had written down what Minseo had checked in the papers first. Daeun's evenings came after.",
+          "The day they met at the café, Daeun and Minseo had each written a line in {name}'s notebook."
         ]
       ]
     },
@@ -802,34 +802,34 @@
   {
     "id": "arc_final_countdown_property_not_executed",
     "title": "The Signature After Nothing Moved",
-    "description": "In the final week, seven days remained until {name}'s thirty-eighth birthday. Beneath the night lights of Gangnam-daero, he opened the notebook where he had first written 3 billion won. On its left he placed [[c5read:0]]. Beside [[c5read:1]], he set [[c5read:2]]. [[c5read:3]] held down the final page. Only the next line remained blank.\n\nNone of the papers contained a purchase amount, payment terms, or a completed original. There was no signed purchase agreement, registration receipt, or key handed over. What remained was the place where no money had moved and the time each person had spent. The blank line waited only for the sentence of responsibility that would end that record.",
+    "description": "The last week, seven days until his 38th birthday. Under the lights of Gangnam-daero, {name} opened the notebook where he had first written 3 billion won and put beside it [[c5read:0]]. In the notebook were [[c5read:1]]. On his phone was still [[c5read:2]]. Just before the last page, he could see [[c5read:3]]. Now only one line was empty.\n\nThere was no signed contract, no registration papers, no keys. He hadn't bought the home, and he hadn't sent any money. Still, the time people had given him to get this far hadn't gone anywhere.",
     "chapter5_finale_reads": {
       "texts": [
         [
-          "the red withdrawal cover and the time the counter closed",
-          "the limited filing bearing the lower amount and {name}'s signature",
-          "the provisional number, CURRENT CONSENT VERIFICATION HOLD, and the blank completion time",
-          "the self-filed copy bearing number 227, the date, and {name}'s name"
+          "the application stamped \"Withdrawn\"",
+          "the application {name} had made for the lower limit",
+          "the application that had only gotten a temporary number",
+          "the application with filing number 227, made in {name}'s name alone"
         ],
         [
-          "the two lines that placed the date of Daeun's evening before the final document state Minseo confirmed",
-          "the two lines that placed the final document state Minseo confirmed before the date of Daeun's evening",
-          "the two separate lines that held Daeun's time and Minseo's document state"
+          "Daeun's evenings and, below them, what Minseo had checked in the papers",
+          "what Minseo had checked in the papers and, below it, Daeun's evenings",
+          "what Daeun and Minseo had each written themselves"
         ],
         [
-          "the non-transfer notice to Sangchul and its sent time"
+          "the message telling Sangchul that no money had been sent"
         ],
         [
-          "the sentence of responsibility {name} had left toward Dad the day before",
-          "the words {name} had chosen the day before to tell his father where he'd stopped this time",
-          "that day's date, left beside Father's record the day before"
+          "the words he had left for his father yesterday",
+          "the words he had chosen yesterday to say to his father",
+          "the date he had written beside his father's records yesterday"
         ]
       ]
     },
     "choices": [
-      {"text": "Write his name on the final line and gather the choices so far into his own sentence", "text_if_moral": {"black": "Fix the subject of the result under his own name.", "white": "Leave his name as the subject of both beginning and stopping."}, "result_text": "{name} copied the actual label on the paper and the sent time of the non-transfer notice onto one line. Beneath them he wrote, ‘Beginning it and stopping it were both my choices,’ then signed his name.\n\nWhile the ink dried, the dates on the earlier pages stayed visible. His name became the subject of the final line without covering their time."},
-      {"text": "Record every person's time and the weight of each name in the cost column", "text_if_moral": {"black": "Put names and time in the same ledger and calculate them to the end.", "white": "Record entries without amounts by their dates and states."}, "result_text": "{name} moved the time Daeun and Minseo had spent, Sangchul's review, and the names of Jaehyuk and Dad into the cost column. Where there was no amount, he wrote dates and document states.\n\nSet in one column, the things that could be compared appeared beside those that would never share a unit. At the bottom, {name} signed as the person who had chosen to calculate them."},
-      {"text": "Begin the final line with other people's names and leave his own name until the end", "text_if_moral": {"black": "Write the contacts that remain, then decide his own place.", "white": "Write the names preserved in the record first and leave his own until the end."}, "result_text": "Beside the dates and labels on the earlier pages, {name} wrote Daeun, Minseo, Sangchul, Jaehyuk, and Dad. His own name came last. When he half-closed the notebook, the filing number remained, but the names were what the final page made him read first."}
+      {"text": "Sign the last line and write that starting and stopping were both my choice", "text_if_moral": {"black": "Fix the subject of the result under his own name.", "white": "Leave his name as the subject of both beginning and stopping."}, "result_text": "\"Starting was my choice, and so was stopping.\" {name} wrote that and put his name below it.\n\nHe hadn't bought the home. Until the ink dried, {name} slowly turned back through the earlier pages."},
+      {"text": "Write down how much time each person gave, leaving no one out", "text_if_moral": {"black": "Put names and time in the same ledger and calculate them to the end.", "white": "Record entries without amounts by their dates and states."}, "result_text": "{name} wrote down the time Daeun and Minseo had spent, and the time Sangchul had given his papers. He wrote Jaehyuk's name and his father's too. Where something couldn't be counted in money, he put only the date.\n\nWhen he was done, there was no way to add it up. {name} left the total blank and signed at the bottom."},
+      {"text": "Write everyone's names first, and my own at the very end", "text_if_moral": {"black": "Write the contacts that remain, then decide his own place.", "white": "Write the names preserved in the record first and leave his own until the end."}, "result_text": "{name} wrote the names of Daeun, Minseo, Sangchul, Jaehyuk, and his father, one at a time. He wrote his own name last. Before closing the notebook, he read them once more. Now, when the last page was opened, the names came first."}
     ]
   },
   {
@@ -1035,19 +1035,19 @@
   {
     "id": "arc_final_countdown_property_self_executed",
     "title": "The Last Page, in My Name",
-    "description": "Seven days until his thirty-eighth birthday. Back from the registry office, {name} set the registration text beside the notebook where he had first written 3 billion won. The owner line held one name: his. Below it, the loan statement listed the debt he had taken on to close the balance.\n\nThe keys sat at the edge of the desk, still in their envelope. Minseo's gray marks, Sangchul's red line, the name Hyunsu had asked about twice were all still in the notebook.\n\nOnly one line on the last page was empty.",
+    "description": "Seven days until his 38th birthday. Back from the registry office, {name} opened the notebook where he had first written 3 billion won and looked again at the registration text on his phone. The home had one owner, {name}. The loan statement listed, line after line, what he had borrowed to pay the balance.\n\nThe keys were still in their envelope at the end of the desk. In the notebook were the names of the people he had met on the way here.\n\nOn the last page of the notebook, only one line was empty.",
     "choices": [
       {
         "text": "Write your name on the last line, and count the debt on this home as yours",
         "result_text": "{name} lined up the owner's name in the text with the empty line in the notebook. Beneath it he copied the loan figures exactly and wrote ‘mine.’\n\nThe name and the debt stayed on the same page. He didn't open the key envelope. When he set the pen down, a faint groove from it was left in his palm."
       },
       {
-        "text": "Put the home's value, the debt and everyone's time in the cost column, and calculate once more",
-        "result_text": "{name} moved the appraisal, the loan balance, Minseo's review hours and Sangchul's route into columns of gain and cost. The net-worth figure flickered once and settled.\n\nOn the last line he wrote his name large beside that figure. The pen pressed hard enough to leave the same stroke on the next page."
+        "text": "Add in the price, the debt, and the time people gave, and calculate once more",
+        "result_text": "{name} wrote down the price and the debt, and counted the time Minseo and Sangchul had spent on his papers as a cost too. He calculated once more how much was left.\n\nBeside that number he wrote his own name, large. He pressed so hard that the pen left marks on the next page."
       },
       {
-        "text": "Write first the names of those who called you by name, and put yours last",
-        "result_text": "{name} turned off the registration text and, on a blank page, wrote Minseo, Hyunsu, Sangchul, Jaehyuk, Dad, one letter at a time. His own name went last.\n\nThere was one name on the owner line, but many on the paper. {name} opened the first contact who could still answer."
+        "text": "Write the names of the people who helped first, and my own last",
+        "result_text": "{name} wrote the names of Minseo, Hyunsu, Sangchul, Jaehyuk, and his father, one at a time. He wrote his own name last.\n\nThe home had one owner, but he hadn't gotten here alone. {name} picked up his phone and opened his contacts."
       }
     ]
   },
@@ -1115,11 +1115,11 @@
       },
       {
         "text": "Calculate once more, in numbers, what fell short",
-        "result_text": "{name} wrote down the balance, the money he had gathered and the limit he could have borrowed, one after another. The shortfall was the last figure left.\n\nUnder it he wrote his name. The math was right. Right math did not stand in for a home."
+        "result_text": "{name} wrote down the balance, what he had saved, and what he had been able to borrow, in that order. At the bottom was the amount he had fallen short.\n\nHe wrote his name under that number. The math was right. There was still no home."
       },
       {
-        "text": "Turn the notice over and write first the names of those who called you by name",
-        "result_text": "{name} turned the notice over and, on the blank side, wrote people's names one letter at a time. His own name went last.\n\nThe lost money did not come back. Not one of the names on the paper was crossed out. {name} opened the first contact who could still answer."
+        "text": "Turn the notice over and write the names of the people who helped first",
+        "result_text": "{name} turned the notice over and, on the blank side, wrote the names of the people who had helped him, one at a time. He wrote his own name last.\n\nThe money he had lost wasn't coming back. Still, there were people he could call. {name} picked up his phone and opened his contacts."
       }
     ]
   },

@@ -621,7 +621,7 @@ def _guarantee_window_errors(model: AuditModel) -> list[str]:
         _require_tokens(
             "authored Jaehyuk refusal open channel",
             str(refusal.get("result_text", "")),
-            ("대화방은 닫히지 않았다",),
+            ("재혁을 차단하지 않고",),
             errors,
         )
     finale = _event(model.ko, "arc_y5_remaining_jaehyuk_or_self", "KO", errors)

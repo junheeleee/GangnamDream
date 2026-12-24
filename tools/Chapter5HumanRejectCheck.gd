@@ -727,7 +727,7 @@ func _check_legacy_guarantee_window_runtime() -> void:
 				and not refusal_flags.has("guarantee_signed") \
 				and not refusal_flags.has("guarantee_compromise") \
 				and str(refusal.get("result_text", "")).contains(
-					"대화방은 닫히지 않았다"),
+					"재혁을 차단하지 않고"),
 			"authored Jaehyuk refusal lost its distinct open-channel receipt")
 	_check_authored_jaehyuk_w238_runtime()
 	LocaleManager.language = original_language

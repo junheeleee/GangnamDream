@@ -723,7 +723,7 @@
         "tokens_ko": ["폭행", "폭력", "구타", "뺨", "주먹", "피투성이", "선혈", "살해", "칼로 찔", "목을 졸", "무릎에 피", "앞바퀴를 쳤", "충돌"],
         "tokens_en": ["assault", "violence", "beaten", "slapped", "punched", "bloodied", "murder", "stabbed", "strangled", "knee was bleeding", "clipped the front wheel"],
         "reviewed_search_noise_ids": ["callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
-        "expected_event_count": 12, "expected_file_count": 10, "expected_ids_sha256": "04d0021b910d0d469c60b66e824e84d7e0b4376baedab4cb7eff4e63af53d08a", "expected_content_sha256": "cb9f9a89b50a95415f0723372b650654526c5c46893e81046d13a41d2aa7a11e"
+        "expected_event_count": 11, "expected_file_count": 10, "expected_ids_sha256": "12a2a0de984615230be7b4e345f67447c4290998e9c3d9ce8720d7ce979185ff", "expected_content_sha256": "da9e96e862a3bcc2e0b289423f2956ad4ed7b6d5de7a49b0082d171ff4e5a953"
       },
       "facts": [
         {
@@ -835,7 +835,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo", "arc_daeun_04b_future", "arc_y2_fee_invoice"],
-        "expected_event_count": 76, "expected_file_count": 44, "expected_ids_sha256": "cc368c8061afb5ed4a9c17b102b9301aa7ab694a9675ca0ab5d4ebe3b815e33a", "expected_content_sha256": "fff1e21b8dc45957e579eb7fea212c1af7dcea34ee67ae3bc64e509ca5acf2fa"
+        "expected_event_count": 74, "expected_file_count": 44, "expected_ids_sha256": "85cba96fd2c9270718085486bbdb56684734a518cb2ecfd11d9f963d21794111", "expected_content_sha256": "a8c2d71523e91a3bc23c77a0ec0eeb333fc624e1a88b6aeaf6d242977a6cff02"
       },
       "facts": [
         {

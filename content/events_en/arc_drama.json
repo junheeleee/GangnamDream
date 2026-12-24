@@ -847,86 +847,86 @@
   {
     "id": "arc_y5_jaehyuk_guarantee_request_reference",
     "title": "The Night the Guarantee PDF Arrived",
-    "description": "A file notification brought the long-quiet chat with Jaehyuk back to the top. The PDF preview showed a debtor field under the heading GUARANTEE REQUEST. Beside it, the guarantor’s signature line was blank. Jaehyuk had left a short message below the file.\n\n“{name}, look at this before we talk. I’ll tell you why I’m asking you after all this time.”\n\nSangchul’s seven-page offer and the identical copy sent to Daeun sat side by side in Downloads. The new PDF was separate from both. He left the signing screen unopened. The reply box beneath Jaehyuk’s message was empty.",
+    "description": "A file came from Jaehyuk, who had been quiet for a while. It was titled \"Guarantee request.\" The preview showed the name of whoever had borrowed the money, and the guarantor's signature line beside it was empty. Below it, Jaehyuk had written a short message.\n\n\"{name}, look at this before you call me. I'll tell you everything, including why I'm asking you after all this time.\"\n\n{name} didn't open the signing screen. He couldn't write back right away, either.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "Downloads held the same filename sent first to Sangchul and two minutes later to Daeun. One copy carried the note that proposer and reviewer were the same person; the other said the name page had not been removed. The new guarantee request could not be recorded apart from its recipient and original either."
+          "It was after he had sent Sangchul and Daeun the same offer. Waiting for their answers, {name} kept checking his phone."
         ]
       ]
     },
     "choices": [
-      {"text": "Move Jaehyuk's message and the PDF into a separate folder", "result_text": "{name} placed Jaehyuk's message and attachment in the same locked folder. He added only the received date and time to the filename, no verdict such as safe or fraud.\n\nInside the folder, the request sat above the empty signature line. No message bubble of his own appeared in the chat. When he closed the screen, the download bar vanished and one lock symbol remained beside the new PDF."}
+      {"text": "Save Jaehyuk's message and the guarantee separately", "result_text": "{name} put the message and the file in one folder and added the date and time to the file name. He still couldn't tell whether the document could be trusted.\n\nHe didn't write back. He felt he had to ask Jaehyuk himself, over the phone."}
     ]
   },
   {
     "id": "arc_y5_jaehyuk_return_call_reference",
     "title": "The Call About Why He Returned",
-    "description": "The call {name} placed connected on the third ring. Traffic and a hastily swallowed breath overlapped on Jaehyuk's end.\n\n“I did run. I was one of the people trapped at first. But the debt stayed under my name, and the old crowd started avoiding my calls. I thought if I finished this document, I could start again. That's why I thought of you.”\n\nJaehyuk carried his mixture of excuse and circumstance to the end. {name} did not interrupt. Beneath the call screen, the archived PDF remained open. Its debtor field, separate lines for the total and guarantee limit, and the first message using a friend's name each raised a different question. Asking all three at once would leave none heard through. {name} chose the first question he would finish.",
+    "description": "Jaehyuk picked up on the third ring. {name} could hear cars passing on his end.\n\n\"Yeah, I was running. I got cheated too, at first. But the debt stayed in my name, and the people I used to know wouldn't take my calls. I thought if I could just finish this paperwork, I could start over. So I thought of you.\"\n\nThere was no telling how much was the truth and how much was an excuse. {name} heard him out without cutting in.\nHe had plenty to ask, but Jaehyuk didn't sound like he would stay on long. He had to start with what he wanted to know most.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "The locked folder held Jaehyuk's original request, its received time, and the still-empty guarantor signature line together. No reply bubble from {name} existed, making this call the first direct act toward the request he had preserved."
+          "He had saved the guarantee Jaehyuk sent. Instead of writing back, {name} decided to call."
         ]
       ]
     },
     "choices": [
-      {"text": "Ask first for the name in the debtor field and Jaehyuk's relationship to it", "result_text": "“What is your relationship to the name in the debtor field?”\n\nJaehyuk read the corporate name once, then stopped. “I'm not listed as the borrower. My name is tied to the guarantee side too.”\n\n{name} wrote his explanation beside the field. He did not reach the total or why Jaehyuk had chosen him. When the call fell quiet, the long name in the debtor box seemed darker on the screen."},
-      {"text": "Have him read where the total and the guarantee liability part ways", "result_text": "“Not the total. Read exactly what you would be liable for.”\n\nJaehyuk first said the figures were the same, then reopened the PDF. After a pause, he read the total and the guarantee cap separately. The two lines did not end in the same place.\n\n{name} marked their different endings. The debtor relationship and the reason for choosing a friend's name stayed beyond this question. Only the sound of Jaehyuk turning pages moved between the figures."},
-      {"text": "Ask why he chose a friend's name instead of anyone else's", "result_text": "“Why me? Not the document—the reason you chose my name.”\n\nJaehyuk gave a short laugh and stopped. “In the army, you were the one who stayed to the end. Even after I went under, your name still felt like it did then.”\n\nFriend was both an answer and material for the request. {name} copied the sentence into the call note. The debtor and guarantee-limit questions remained open, but his own name looked heavier on the screen."}
+      {"text": "Ask how Jaehyuk is connected to whoever borrowed the money", "result_text": "\"How are you connected to whoever borrowed the money?\"\n\nJaehyuk started reading out the company's name and stopped. \"I'm not the one who borrowed it. But I'm in there as a guarantor too.\"\n\n{name} wrote that down beside the document. The call ended before he could ask how much it was, or why Jaehyuk had come to him."},
+      {"text": "Have him read out how much the guarantor is liable for", "result_text": "\"Not the total. Read me exactly what it says about how much the guarantor is liable for.\"\n\nAt first Jaehyuk said they were the same amount. Then he went through the pages again and took it back. The total and the guarantor's share were different.\n\n{name} wrote the two amounts down separately. The call ended before he could ask who had borrowed the money, or why Jaehyuk had come to him."},
+      {"text": "Ask why he's asking me, of all people", "result_text": "\"Why me? Forget the paperwork. Tell me that first.\"\n\nJaehyuk gave a short laugh and stopped. \"Back in the army, you stuck by me to the end. Even after I lost everything, I'd think of you.\"\n\nIt was a kind thing to say. It was also something he said because he wanted a favor. The call ended before {name} could ask who had borrowed the money, or how much the guarantor would owe."}
     ]
   },
   {
     "id": "arc_y5_jaehyuk_father_document_reference",
     "title": "The Same Fields on Two Documents",
-    "description": "Jaehyuk's PDF remained open after the call. {name} took the copy of Father's old guarantee document from his private files. One was a gray scan of paper long kept folded; the other was a white PDF received earlier.\n\nTheir eras and typefaces differed. Yet both placed a guarantor's name after the debtor and pushed the fine print defining liability onto the next page. Father's document carried a signature that had long since set. The line waiting for him on Jaehyuk's file was still empty.\n\nHis father’s name stayed in view on one side of the screen. {name} turned to the next page in Jaehyuk’s PDF and took his time reading the fine print.",
+    "description": "Even after hanging up, {name} couldn't close Jaehyuk's guarantee. He took out the copy he had kept of his father's old guarantee and set it beside it.\n\nThe old document followed the same order. First came the name of whoever borrowed the money, then the guarantor. How much the guarantor was liable for was on the next page, in small print.\n\nHis father's document had his father's signature. On Jaehyuk's, the line where {name} would sign was still empty.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "The call note placed the debtor's corporate name, Jaehyuk's relationship to it, and his admission that his own name sat on the guarantee side beside the debtor field. {name} aligned that field first with the debtor-and-guarantor order in Dad's document.",
-          "The call note marked the total and guarantee-cap lines ending at different places. {name} found the separate ends of total and liability in Dad's document and set them at the same height.",
-          "The call note preserved Jaehyuk's reason for choosing a friend's name verbatim beside the PDF. {name} opened a separate comparison so that sentence could not stand in for the guarantor field."
+          "On the phone, Jaehyuk had said he wasn't the one who borrowed the money, and that he was in there as a guarantor too.",
+          "Jaehyuk had thought the total and the guarantor's share were the same. Only when he reread the document on the phone did he say they were different.",
+          "\"Back in the army, you stuck by me to the end.\" What Jaehyuk had said on the phone kept coming back."
         ]
       ]
     },
     "choices": [
-      {"text": "Lay the name fields and liability clauses of both papers side by side and copy them onto one sheet", "result_text": "{name} set the guarantor field on Dad's document level with the empty signature line in Jaehyuk's PDF. On the next screen he marked only where each liability clause began and ended.\n\nHe added neither conclusion nor arrow. Dad's settled name remained on the left; his own empty field remained on the right. The cursor blinked once between them and stopped."}
+      {"text": "Copy the guarantor's name and liability from both documents onto one sheet", "result_text": "{name} copied his father's guarantee on the left side of the sheet and Jaehyuk's on the right. He wrote down only who the guarantor was and what they were liable for.\n\nOn the left he wrote his father's name. On the right, he left the name blank."}
     ]
   },
   {
     "id": "arc_y5_guarantee_protected_show_daeun",
     "title": "The Guarantee Request Before Daeun",
-    "description": "Across the laptop, Daeun read Jaehyuk's original request, the verified guarantee scope, and the comparison with Father's document. None of the files carried {name}'s signature yet.\n\n“{name}, you didn’t ask me here just so you could say you showed me, did you?”\n\n{name} kept all three screens open. He still had to choose what to move forward first. Starting with money pushed aside who had made the request and why. Starting with names exposed Jaehyuk's and Father's circumstances to Daeun. Starting with the arrival time meant accounting for the hours he had held the file alone before discussing the paper.\n\nDaeun did not choose for him. She withdrew her hand from the laptop. “Show me what you most want to hide first. Then I can read the rest with my own eyes.”",
+    "description": "{name} sat across from Daeun with the laptop between them. There were Jaehyuk's message, the guarantee, and the sheet comparing it with his father's document. He hadn't signed anything yet.\n\n\"{name}, you didn't call me here just so you could say later that you'd shown me, did you?\"\n\nHe wanted to say no, but it was also true that he had kept it to himself for a while. {name} wasn't sure what to show her first.\n\nDaeun took her hand off the laptop. \"Start with whatever you least want me to see. I'll look through the rest myself.\"",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "The separate comparison aligned Dad's settled name, Jaehyuk's empty field, and only the beginnings and ends of both liability clauses. With neither conclusion nor arrow added, Daeun could ask what judgment the arrangement itself concealed."
+          "{name} had copied his father's guarantee and Jaehyuk's side by side on one sheet. He decided to show it to Daeun."
         ]
       ]
     },
     "choices": [
-      {"text": "Open with the total and guarantee scope, showing the size of the money first", "result_text": "{name} enlarged the total and the line where guarantee liability ended. Daeun read both figures, then placed one finger in the gap between them.\n\n“Did Jaehyuk point out the difference himself, or did you have to ask?”\n\n{name} distinguished what Jaehyuk had volunteered from the line verified directly in the PDF. The shape of the money was clear. The reason for choosing a friend's name and the time he had kept the file alone remained on the screens behind it. Daeun did not look away from the figures."},
-      {"text": "Open with Jaehyuk's and Father's name fields and show the repeated structure", "result_text": "{name} brought the comparison forward. Daeun looked from Dad's name on the left to the empty field on the right, then read the original request in which Jaehyuk had called him by name.\n\n“I see how the two boxes look alike. But they’re not for the same person to sign. You haven’t signed here, have you?”\n\n{name} showed her the blank. Two men's circumstances were now exposed; the numerical difference and the hours he had held the file remained behind them."},
-      {"text": "Disclose first the time between the file's arrival and showing it to Daeun", "result_text": "{name} read the received time, the call time, and the time he opened the file before Daeun. He stated without defense why he had held it alone between those moments.\n\nDaeun did not immediately say it was all right. “Was my name beside this request during those hours too?”\n\n{name} reopened all three screens. The withheld time was exposed, but judgment over the amount and names had not been handed to Daeun. Three timestamps and one empty signature line remained in the room."}
+      {"text": "Show her the total and the guarantor's share first", "result_text": "{name} pointed to where the total and the guarantor's share were written. Daeun looked from one number to the other.\n\n\"Did Jaehyuk tell you about this difference himself? Or did you find out because you asked, {name}?\"\n\n{name} answered with what he had heard from Jaehyuk and what he had found in the document himself, one after the other. Daeun nodded, but kept looking at the numbers for a while."},
+      {"text": "Show her the sheet comparing it with his father's document first", "result_text": "Daeun looked at his father's name, then at the blank beside it. She read Jaehyuk's message to the end, too.\n\n\"I can see the two documents are alike. But the person who'd sign here isn't your father. You haven't signed yet, right?\"\n\n\"I haven't.\" {name} showed her the empty signature line."},
+      {"text": "Tell her first when he got it and why he's only showing her now", "result_text": "{name} told her the day he got the guarantee and the day he talked to Jaehyuk. He told her why he had kept it to himself, without making excuses.\n\nDaeun didn't say it was all right. \"And all that time, you were holding the papers with my name on them too?\"\n\n\"Yes,\" {name} answered. Now there was nothing left that he had hidden."}
     ]
   },
   {
     "id": "arc_y5_jaehyuk_guarantee_decision_reference",
     "title": "The Act Left in the Guarantee Field",
-    "description": "The message box in Jaehyuk’s chat was open. In the next window he could still see when he’d shown Daeun the document, along with the copy he’d made to compare it with his father’s papers.\n\nHe remembered Jaehyuk’s voice on the phone. “It’s up to you. Just don’t pretend you never saw it.”\n\nHis father’s signature was there on the comparison copy. The line on the guarantee Jaehyuk had sent was still blank. Beside it was a button to sign electronically. He could still call from the chat. The contact menu read “Block.”",
+    "description": "Jaehyuk was waiting for an answer. {name} opened Jaehyuk's guarantee and put the sheet comparing it with his father's document beside it.\n\nHe remembered what Jaehyuk had said on the phone. \"It's up to you. Just don't pretend you never saw it.\"\n\nHis father's document was signed. On the guarantee from Jaehyuk, the signature line was still empty.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "Daeun had placed one finger between the total and guarantee scope, asking whether their difference came from Jaehyuk or only after {name}'s question. Before touching e-signature, {name} reread the record where he separated those two sources.",
-          "Looking at his father’s signature and the empty line on Jaehyuk’s PDF, Daeun had asked, “You haven’t signed here, have you?” The line was still blank. If he signed it electronically, he wouldn’t be able to take his name off it.",
-          "When {name} read the received time, call time, and disclosure time, Daeun asked whether her name had sat beside the request during those hours. Those three times and her question would remain even if he pressed Block."
+          "\"Did Jaehyuk tell you himself? Or did you find out because you asked?\" That was the first thing Daeun had asked. {name} had been thinking about it for days.",
+          "\"You haven't signed yet, right?\" Daeun had asked. Back then he could say he hadn't. Once he signed, there would be no taking it back.",
+          "{name} had told Daeun everything about why he kept the guarantee to himself. Daeun hadn't said it was all right. Now it was time to answer Jaehyuk."
         ]
       ]
     },
     "choices": [
-      {"text": "Tell Jaehyuk he won’t guarantee the loan. Keep the conversation open.", "result_text": "{name} wrote, ‘I will not sign this guarantee. Do not put my name on this document,’ and sent it. The signature line remained blank, and the conversation stayed open.\n\nOnly a sent time appeared beneath his bubble. The place for Jaehyuk's response remained as it was, but the refusal could no longer be mistaken for silence. The call button remained at one edge of the screen; the signature button went untouched."},
-      {"text": "Enter his name in the electronic-signature field and complete authentication", "result_text": "{name} read the guarantee scope once more from top to bottom, then entered his name in the electronic-signature field. When authentication finished, black letters filled the blank and the signing time appeared automatically.\n\nHe sent no new sentence in Jaehyuk's chat. The screen held only the completed-authentication mark, the liability scope, and his name. The field that had let light through before Daeun no longer did."},
-      {"text": "Tell Jaehyuk not to contact him again about this guarantee, then block him", "result_text": "{name} wrote, ‘Do not contact me again about this document or guarantee request.’ After the sent time appeared, he selected Block in the contact menu.\n\nThe chat preserved every earlier word while closing its input. The PDF signature line stayed blank, and the call button disappeared. A short block notice appeared at the bottom; Jaehyuk's familiar voice and request remained above it."}
+      {"text": "Say he won't guarantee it, but stay in touch with Jaehyuk", "result_text": "\"I'm not going to guarantee it. Don't use my name.\" {name} read it once more before he sent it.\n\nThere was no answer from Jaehyuk. {name} didn't block him, and he left the chat as it was. At least he hadn't pretended not to see it."},
+      {"text": "Write his name on the guarantee and sign it electronically", "result_text": "{name} read the guarantee clauses again from beginning to end. Then he wrote his name on the signature line and completed the verification. The time of signing was stamped automatically.\n\nHe sent Jaehyuk nothing. The line that had been empty when he showed Daeun now had {name}'s name on it."},
+      {"text": "Tell him not to contact him about this again, then block him", "result_text": "\"Don't contact me about this again.\" Once he saw the message had gone through, {name} blocked Jaehyuk.\n\nHe didn't sign the guarantee. In the chat, the last favor Jaehyuk had asked was still there."}
     ]
   },
   {

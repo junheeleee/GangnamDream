@@ -2,9 +2,9 @@
 
 [resource]
 metadata/folder_anchors = {
-"ko": "{name}은 R3 원문이 든 투명 폴더를 키보드 옆에 놓고",
-"en": "{name} set the clear folder holding R3 beside the keyboard",
-"ja": "{name}はR3の原文が入った透明フォルダーをキーボードの横に置き、",
-"zh-CN": "{name}把装有R3原文的透明文件夹放在键盘旁，",
-"zh-TW": "{name}把裝有 R3 原文的透明資料夾放在鍵盤旁，"
+"ko": "{name}은 계약서를 키보드 옆에 놓고 답장 창을 열었다.",
+"en": "{name} set the contract beside the keyboard and opened a reply.",
+"ja": "{name}は契約書をキーボードの横に置いて、返信画面を開いた。",
+"zh-CN": "{name}把合同放在键盘旁，打开了回复窗口。",
+"zh-TW": "{name}把合約放在鍵盤旁，打開了回覆視窗。"
 }

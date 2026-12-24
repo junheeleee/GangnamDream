@@ -2,9 +2,9 @@
 
 [resource]
 metadata/page_anchors = {
-"ko": "다은은 숫자보다 자기 이름이 있는 장을 먼저 폈다.",
-"en": "Daeun opened the page bearing her name before the page of figures.",
-"ja": "ダウンは数字より、自分の名前があるページを先に開いた。",
-"zh-CN": "多恩先翻开的不是数字，而是写着自己名字的那一页。",
-"zh-TW": "多恩沒先看數字，而是先翻開有自己名字的那頁。"
+"ko": "다은은 금액은 보지 않고 자기 이름이 들어갈 장부터 폈다.",
+"en": "Daeun skipped the figures and opened the page where her name would go.",
+"ja": "ダウンは金額を見ずに、自分の名前が入るページから開いた。",
+"zh-CN": "多恩没看金额，先翻到要写自己名字的那一页。",
+"zh-TW": "多恩沒看金額，先翻到要寫自己名字的那一頁。"
 }

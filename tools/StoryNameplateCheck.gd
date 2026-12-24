@@ -589,11 +589,11 @@ func _custody_result_fact_is_preserved(choice_index: int) -> bool:
 
 func _target_quote() -> String:
 	if _expected_id == TARGETS[1]:
-		return "“30억 다음에도 우리가 같이 지킬 하루가 뭐예요?”" if LocaleManager.language == "ko" \
-			else "“After three billion won, what kind of day should we still protect together?”"
-	return "“한 번 본 걸로 이름부터 붙이지 않겠습니다. 대신 빼지 말아야 할 정보를 고르세요. 잠, 떨림, 일한 시간 중 무엇을 먼저 보여 주실 겁니까.”" \
+		return "“30억을 모은 다음에도, 우리가 꼭 같이 보낼 시간을 정해 두고 싶어요. 언제가 좋아요?”" if LocaleManager.language == "ko" \
+			else "\"Even after I've saved 3 billion won, I want us to have time we always spend together. When would be good?\""
+	return "“오늘 한 번 보고 병명부터 붙이지는 않을게요. 잠, 손 떨림, 일한 시간. 뭐가 제일 걱정되세요? 그것부터 봅시다.”" \
 		if LocaleManager.language == "ko" \
-		else "“I won't name this from one screen. Choose the information we must not leave out: sleep, tremors, or the hours you worked.”"
+		else "\"I won't put a name to it after one visit. Sleep, the shaking in your hands, your working hours. Which worries you most? Let's start there.\""
 
 func _finish_page() -> void:
 	if bool(_story.get("_direction_beat_waiting")):

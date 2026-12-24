@@ -4570,17 +4570,16 @@ func _result_page_data(choice_index: int) -> Dictionary:
 
 func _w200_daeun_pencil_pages(prose: String, choice_index: int) -> Dictionary:
 	var anchors: Dictionary = W200_PENCIL_CUT.get_meta(
-		"underline_anchors" if choice_index == 0 else "vertical_anchors", {})
+		"underline_anchors" if choice_index == 0 else "circle_anchors", {})
 	var anchor: String = str(anchors.get(LocaleManager.language, ""))
 	var sources := prose.split("\n\n")
 	if sources.size() != 3 or anchor.is_empty():
 		return _story_page_data(prose)
-	if choice_index == 0:
-		return _split_formatted_story_page(prose, 0, anchor)
+	# Both pencil actions now open a paragraph. Keep original source indices.
 	var data := _story_page_data(prose)
-	# Drawing the vertical line already opens this paragraph; don't add a page.
-	if sources[2].begins_with(anchor) and sources[2].count(anchor) == 1:
-		data["result_location_cut_page"] = (data["source_indices"] as Array).find(2)
+	var source := 1 if choice_index == 0 else 2
+	if sources[source].begins_with(anchor) and sources[source].count(anchor) == 1:
+		data["result_location_cut_page"] = (data["source_indices"] as Array).find(source)
 	return data
 
 func _split_formatted_story_page(prose: String, source_index: int, anchor: String) -> Dictionary:
@@ -4731,13 +4730,14 @@ func _restore_localized_story_text(
 			# from the normal prose position alone.
 			source_page_progress = maxf(source_page_progress, scan_range.y) if _w208_scan_consumed \
 				else minf(source_page_progress, scan_range.x)
-	if source_paragraph_index == 0:
+	if _w227_pen_result_active() and source_paragraph_index == _w227_write_source():
 		var pen_range := _w227_pen_progress_range()
 		if pen_range.y >= 0.0:
 			# Preserve which side of the writing clause was read when a language or
 			# font changes its page. Ordinary source progress remains the save owner.
 			source_page_progress = maxf(source_page_progress, pen_range.y) if _w227_pen_consumed \
 				else minf(source_page_progress, pen_range.x)
+	if source_paragraph_index == 0:
 		var father_pen_range := _w239_pen_progress_range()
 		if father_pen_range.y >= 0.0:
 			source_page_progress = maxf(source_page_progress, father_pen_range.y) if _w239_pen_consumed \
@@ -4823,7 +4823,7 @@ func _restore_localized_story_text(
 			and _w190_paper_prose_active() and source_paragraph_index == _w190_paper_source_index() \
 			and _w190_paper_reveal_position(str(_paragraphs[_para_index])) > 0:
 		was_typing = true
-	if not was_typing and not _w227_pen_consumed and source_paragraph_index == 0 \
+	if not was_typing and not _w227_pen_consumed and source_paragraph_index == _w227_write_source() \
 			and _w227_pen_reveal_position(str(_paragraphs[_para_index])) > 0:
 		# A reflow can merge the unread writing clause into a finished prior page.
 		was_typing = true
@@ -10370,6 +10370,10 @@ func _maybe_play_w190_paper() -> void:
 	_w190_paper_consumed = true
 	AudioManager.play("paper_handle", -8.0)
 
+func _w227_write_source() -> int:
+	# Limited filing starts with the clerk removing fields. Only then does Minjun sign.
+	return 1 if _pending_result_choice_index == 1 else 0
+
 func _w227_pen_result_active() -> bool:
 	return not _read_only_replay and _pending_after_result \
 		and str(_current.get("id", "")) == W227_FILING \
@@ -10458,10 +10462,9 @@ func _physical_cue_contract(page_index: int = -1) -> Dictionary:
 	var volume_db := -5.0
 	var sound_id: String = "pen_ballpoint"
 	# Closed to these eight reviewed events; no inferred action/tag fallback.
-	if _w227_pen_result_active() and source_index == 0 and choices.size() == 4:
+	if _w227_pen_result_active() and source_index == _w227_write_source() and choices.size() == 4:
 		var rows: Dictionary = W227_BALLPOINT_WRITE.get_meta("write_anchors", {})
 		anchors = rows.get(str(_pending_result_choice_index), {})
-		expected_sources = 1 if _pending_result_choice_index == 1 else 2
 	elif _w230_pen_result_active() and source_index in [0, 1] and choices.size() == 3:
 		var rows: Dictionary = W230_CAFE_WRITE.get_meta("write_anchors", {})
 		var by_source: Dictionary = rows.get(str(_pending_result_choice_index), {})
@@ -10533,7 +10536,7 @@ func _physical_cue_reveal_position(full_text: String, page_index: int = -1) -> i
 func _w227_pen_progress_range() -> Vector2:
 	if not _w227_pen_result_active():
 		return Vector2(-1.0, -1.0)
-	return _ballpoint_write_progress_range(0)
+	return _ballpoint_write_progress_range(_w227_write_source())
 
 func _w230_pen_progress_range(source_index: int = -1) -> Vector2:
 	if not _w230_pen_result_active():
@@ -10669,7 +10672,7 @@ func _rebind_physical_cue(event_id: String) -> void:
 			or not _physical_cue_result_active():
 		return
 	var source_index := _story_source_paragraph_index(_para_index)
-	if event_id == W227_FILING and source_index > 0:
+	if event_id == W227_FILING and source_index > _w227_write_source():
 		_w227_pen_consumed = true
 		return
 	if event_id == W239_FATHER_ALIVE and source_index > 0:
