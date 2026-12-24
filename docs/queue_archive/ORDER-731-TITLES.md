@@ -2128,3 +2128,9 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 0f84e7792. 기존 어깨선과 옷깃을 유지하고 옆머리와 정수리의 부피를 줄였다. 1280×800에서 정수리 y≈133, 턱 y≈213, 테이블 y≈425다. 머리 높이는 86→80px, 테이블까지 약 3.65배다. 같은 거리에 선 민준과 비교했다. 전신과 무릎 위 장면의 체격 비교법을 ASSET_CONTINUITY_CHECKLIST에 추가했다.
 - 적용 전 실제 게임에서 이전 c876030e3f84, 수정 전 9029a79661ef, 최종 62dc408b02a7을 나란히 대조했다. 첫 시험의 색상 정보 때문에 민준 얼굴 주위에 사각 경계가 나타나 폐기했다. 최종 파일은 기존 sRGB를 유지한다. 하객 명단과 앞뒤 장면 한국어 22쌍 모두 지연 머리와 목 주변 밖의 픽셀 차이 0. 볼펜과 명단을 쓰는 문장은 원고 대기 상태를 유지한다.
 - build/schedule731/jiyeon74의 review.html, game-candidate, final-measure.log, diff-game.log, screens.log와 tests.log. 아버지 생존·별세와 현수 연락 여부에 따라 다섯 언어 네 경로에서 60장면을 실행했다. 328장 중 같은 연출 단계의 인물 영역을 비교했고 차이가 없었다. 영향 검사 15개 통과.
+
+### 2026-12-25 [~] 착수 · 지연 「20분」 본편 연결
+
+- 12월 24일 3단계를 이어 간다. 다섯 언어의 본편 사건과 금요일 연락, 연출·소리, 일정표, 조건·선택 검증, 인물 기록의 장소 표시를 다룬다. 새 원고를 일괄로 가져오지 않는다.
+- 대상은 content/events*/jiyeon_twenty.json, content/meta의 일정표와 해당 원장, locale/twenty_window.json, assets의 두 연출 목록, DataRegistry·GameState·LocaleManager, StoryMode·DecisionPhone·MainGame의 기존 인물 기록, StoryScheduler·YearOneFilm·YearTwoChoices다. 시연 도구와 관련 감사, 자동 비교, CI 실행 조건, 등급표와 진행 문서를 함께 맞춘다.
+- 기존 선택과 주차별 순서의 기준은 유지한다. 새 사건을 처음 만나는 주 전까지의 선택과 정산을 대조하고, 이후 달라진 답과 과로로 정산하지 못한 주의 장면도 따로 확인한다.
