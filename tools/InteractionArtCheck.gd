@@ -68,6 +68,52 @@ func _range(image: Image) -> Rect2:
 	var hi := Vector2(sats[-3], temps[-3]) + TOLERANCE
 	return Rect2(lo, hi - lo)
 
+# Projected midlines from the outer page corners of the six 1280x800
+# illustrations. Check the actual stitches, not just the desk transform.
+const BINDINGS := {
+	"notebook": [Vector2(644, 116), Vector2(628, 683)],
+	"studio_notebook": [Vector2(646, 304), Vector2(702, 655)],
+	"villa_notebook": [Vector2(538, 391), Vector2(633, 665)],
+	"apartment_notebook": [Vector2(667, 306), Vector2(760, 705)],
+	"gangnam_notebook": [Vector2(619, 357), Vector2(737, 683)],
+	"newlywed_notebook": [Vector2(641, 347), Vector2(711, 684)],
+}
+
+func _check_binding(id: String, path: String, page: Dictionary, errors: Array[String]) -> void:
+	var paper := Image.new()
+	if paper.load_jpg_from_buffer(FileAccess.get_file_as_bytes(path)) != OK or paper.get_size() != Vector2i(1280, 800):
+		errors.append("invalid notebook source " + path)
+		return
+	var top: Vector2 = BINDINGS[id][0]
+	var bottom: Vector2 = BINDINGS[id][1]
+	if page.baselines.size() < 5:
+		errors.append("not enough lines for long journal entries " + path)
+	for rule: Array in page.baselines:
+		var end := Vector2(rule[1][0], rule[1][1]) * Vector2(paper.get_size())
+		if end.y <= top.y or end.y >= bottom.y:
+			errors.append("writing off the page " + path)
+			continue
+		var center := top.lerp(bottom, inverse_lerp(top.y, bottom.y, end.y))
+		if end.x + float(page.pen_size) > center.x:
+			errors.append("writing reaches the binding " + path)
+		# Average over several rows so a horizontal rule or a single speck
+		# on a well-worn page cannot stand in for the binding.
+		var contrast := 0.0
+		for dy in range(-6, 7):
+			var y := roundi(end.y) + dy
+			var x := roundi(top.lerp(bottom, inverse_lerp(top.y, bottom.y, y)).x)
+			var seam := 1.0
+			for dx in range(-4, 5):
+				seam = minf(seam, paper.get_pixel(x + dx, y).get_luminance())
+			var left := paper.get_pixel(x - 20, y).get_luminance()
+			var right := paper.get_pixel(x + 20, y).get_luminance()
+			contrast += (left + right) * 0.5 - seam
+		# In the 18 plates the paper alone reached 0.042 on worn pages.
+		# The faintest binding measured 0.097 at the same writing rows.
+		if contrast / 13.0 < 0.065:
+			errors.append("missing centered binding at row %d in %s" % [roundi(end.y), path])
+
+
 func _ready() -> void:
 	var errors: Array[String] = []
 	var used := {}
@@ -91,6 +137,8 @@ func _ready() -> void:
 			var expected := book if stage == 1 else ROOT + "notebook_wear/%s_y%d.jpg" % [id, stage]
 			if path != expected or not ResourceLoader.exists(path):
 				errors.append("missing painted year %d for %s" % [year, id])
+			if id in BINDINGS and year == stage and pages.has(id):
+				_check_binding(id, path, pages[id], errors)
 			if id in studio.ROOMS and year in [1, 3, 5]:
 				var paper_path: String = expected.replace(id, "studio_notebook")
 				var room_path: String = studio.DESK.resource_path if id == "studio_notebook" else expected
@@ -140,9 +188,11 @@ func _ready() -> void:
 	var ratio := limits.size.x * studio.BOOK_SCALE / pen
 	if ratio < 1.85 or ratio > 2.45:
 		errors.append("studio notebook/pen scale drifted")
-	for row in studio.writing_page(pages.studio_notebook).baselines:
+	var writing: Dictionary = studio.writing_page(pages.studio_notebook)
+	for row in writing.baselines:
 		for point in row:
-			if not Geometry2D.is_point_in_polygon(Vector2(point[0], point[1]) * studio.CANVAS, shape):
+			var pos := Vector2(point[0], point[1]) * studio.CANVAS
+			if pos.x + float(writing.pen_size) > studio.BOOK_CENTER.x or not Geometry2D.is_point_in_polygon(pos, shape):
 				errors.append("studio writing off paper")
 	for family: Dictionary in LOCATIONS.data.home_surfaces.values():
 		for home: String in LOCATIONS.data.home_locations:
