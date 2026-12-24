@@ -141,12 +141,8 @@ func _build_language_gate(saved_language: String = "") -> void:
 		UIStyle.override_constant(community_row, "separation", 10)
 		content.add_child(community_row)
 		for code: String in community_languages:
-			var language_button := _language_choice_button(LocaleManager.get_language_display_name(code), code)
+			var language_button := _language_choice_button(LocaleManager.get_language_display_name(code), code.to_upper())
 			language_button.custom_minimum_size = Vector2(166, 68)
-			match code:
-				"ja": language_button.text = "日本語\nAI支援翻訳"
-				"zh-CN": language_button.text = "简体中文\nAI 辅助翻译"
-				"zh-TW": language_button.text = "繁體中文\nAI 輔助翻譯"
 			language_button.add_theme_font_override("font", FontKit.language_name_font(code))
 			language_button.pressed.connect(_select_language.bind(code))
 			community_row.add_child(language_button)
