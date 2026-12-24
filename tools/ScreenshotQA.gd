@@ -7954,7 +7954,7 @@ func _assert_chapter5_finale_ending_people_surface(
 		return
 	var surface_text := _collect_control_text(page)
 	for legacy_sentence in [
-		"5년 전의 그 사람이 지금의 나를 보면",
+		"38세 생일이 일주일 남았다.",
 		"여기서 포기하지 않아서 다행이야",
 		"the man from five years ago",
 		"I'm glad I didn't give up here",

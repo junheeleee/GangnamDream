@@ -665,7 +665,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_final_week", "arc_35_path_cost", "arc_year1_close_father_passed", "callback_grind_mentality_echo", "callback_slept_early_echo", "callback_stayed_up_studying_echo"],
-        "expected_event_count": 131, "expected_file_count": 28, "expected_ids_sha256": "5a848e4e286ea1a4e3c14701599a1eddb32c4dac3f07d13e7e9d5212c524ef4c", "expected_content_sha256": "2746e42fb9567e079690070794f3248ad45118ccd1969ea4ea8bf9d822744658"
+        "expected_event_count": 131, "expected_file_count": 28, "expected_ids_sha256": "5a848e4e286ea1a4e3c14701599a1eddb32c4dac3f07d13e7e9d5212c524ef4c", "expected_content_sha256": "10a647751dbfa25559de969ea623e06fc0c69cbb6acc06b9e200939f18c4fe9f"
       },
       "facts": [
         {
@@ -751,7 +751,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 126, "expected_file_count": 47, "expected_ids_sha256": "7d29003e72c0f88b147383567eff8c967150f78a1cd5673686d264f8de3f489e", "expected_content_sha256": "422a3a704538f9628660e38393fe46010c1cf965cbde2163f98dd01675075876"
+        "expected_event_count": 126, "expected_file_count": 47, "expected_ids_sha256": "7d29003e72c0f88b147383567eff8c967150f78a1cd5673686d264f8de3f489e", "expected_content_sha256": "9ce54e95b8c0b9269bc177f4aa06ea79330a909eb285e8bc9889aaf48fa0f111"
       },
       "facts": [
         {

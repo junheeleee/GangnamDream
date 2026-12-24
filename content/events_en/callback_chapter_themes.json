@@ -2,7 +2,7 @@
   {
     "id": "cb_weight_stayed_echo",
     "title": "The Price of Not Wavering",
-    "description": "This was the last year.\n\nAround this time two years ago, {name} had thought about changing his way of doing things and decided to keep going as he was.\n\nToday, turning the pages of his account book, he saw the note he had written that day.",
+    "description": "This was the last year.\n\nWhen he was 35, {name} had thought about changing his way of doing things and decided to keep going as he was.\n\nToday, turning the pages of his account book, he saw the note he had written that day.",
     "choices": [
       {
         "text": "Keep going this way to the end",
@@ -17,7 +17,7 @@
   {
     "id": "cb_weight_adjusted_echo",
     "title": "The Price of Turning",
-    "description": "This was the last year.\n\nOne night two years ago, {name} had told himself just once and opened a chart he had been avoiding. He had been tired of only saving, bit by bit.\n\nTonight he had the same chart open.",
+    "description": "This was the last year.\n\nOne night when he was 35, {name} had told himself just once and opened a chart he had been avoiding. He had been tired of only saving, bit by bit.\n\nTonight he had the same chart open.",
     "choices": [
       {
         "text": "Be glad he had opened it",

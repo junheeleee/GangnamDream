@@ -11,7 +11,7 @@
     "conditions": { "flag": "stayed_my_path", "min_turn": 196 },
     "tags": ["callback", "story", "chapter5", "weight"],
     "cooldown": 999,
-    "description": "이제 마지막 해였다.\n\n2년 전 이맘때, {name}은 방식을 바꿀까 고민하다가 결국 하던 대로 하기로 했다.\n\n오늘 장부를 넘기다가 그날 적은 메모를 다시 봤다.",
+    "description": "이제 마지막 해였다.\n\n35세 때 {name}은 방식을 바꿀까 고민하다가 결국 하던 대로 하기로 했다.\n\n오늘 장부를 넘기다가 그날 적은 메모를 다시 봤다.",
     "choices": [
       {
         "text": "끝까지 이대로 한다",
@@ -41,7 +41,7 @@
     "conditions": { "flag": "adjusted_my_path", "min_turn": 196 },
     "tags": ["callback", "story", "chapter5", "weight"],
     "cooldown": 999,
-    "description": "이제 마지막 해였다.\n\n2년 전 어느 밤, {name}은 딱 한 번만이라며 그동안 피하던 차트를 열었다. 차곡차곡 모으기만 하는 게 답답하던 때였다.\n\n오늘도 같은 차트를 열어 놓고 있었다.",
+    "description": "이제 마지막 해였다.\n\n35세 때 어느 밤, {name}은 딱 한 번만이라며 그동안 피하던 차트를 열었다. 차곡차곡 모으기만 하는 게 답답하던 때였다.\n\n오늘도 같은 차트를 열어 놓고 있었다.",
     "choices": [
       {
         "text": "그때 열어 보길 잘했다고 생각한다",
