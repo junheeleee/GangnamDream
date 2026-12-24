@@ -17,15 +17,15 @@
   {
     "id": "callback_jiyeon_refused_coffee_echo",
     "title": "After Turning Down Coffee",
-    "description": "When Jiyeon had offered to buy him a coffee, {name} had said it was fine and walked off. That was a month ago.\n\nToday he ran into her in front of the subway station. She smiled awkwardly.",
+    "description": "When Jiyeon had offered to buy him a coffee, {name} had said it was fine and walked off. That was a month ago.\n\nToday he went into a café and ran into her. She smiled awkwardly.",
     "choices": [
       {
         "text": "\"I'm sorry I just walked off that time.\"",
-        "result_text": "\"No, I asked too suddenly.\"\n\nJiyeon looked a little more at ease. They walked to the ticket gates together."
+        "result_text": "\"No, I asked too suddenly.\"\n\nJiyeon looked a little more at ease. They stood together until their coffee was ready."
       },
       {
-        "text": "Just nod and walk on",
-        "result_text": "{name} nodded, and Jiyeon nodded back.\n\nThis time he heard nothing from behind him."
+        "text": "Just nod and take a seat",
+        "result_text": "{name} nodded, and Jiyeon nodded back.\n\nShe took her coffee and left first. This time she said nothing to him from behind."
       }
     ]
   },
@@ -61,16 +61,16 @@
   },
   {
     "id": "callback_daeun_kept_distance_echo",
-    "title": "The Clerk Who Recommended Tuna",
-    "description": "Two months ago, when the convenience store clerk told him the rice balls were buy one, get one free, {name} had just thanked her and left.\n\nToday that clerk was standing on the other side of the crosswalk.",
+    "title": "The One Who Recommended Tuna",
+    "description": "Two months ago, {name} had only said thank you to the person who told him the rice balls were buy one, get one free, and left the convenience store.\n\nToday, when he opened the door, he heard the same voice from the register. \"Welcome.\"",
     "choices": [
       {
-        "text": "Walk past",
-        "result_text": "When the light changed, the clerk crossed first. She walked faster than she did in the store.\n\n{name} went on his way."
+        "text": "Buy what he needs and leave",
+        "result_text": "\"Goodbye.\"\n\n{name} only nodded and left. After the door closed, he thought he should have said something."
       },
       {
-        "text": "Say hello first",
-        "result_text": "\"Hello.\"\n\nThe clerk looked at him for a moment and smiled. \"Oh, I recommended the tuna to you, right?\"\n\n{name} nodded. That was all they said before walking off in opposite directions."
+        "text": "\"You recommended the tuna that time.\"",
+        "result_text": "\"Oh, yes. It was good, wasn't it?\"\n\n{name} said it was. When he added that he would get it next time, too, there was a laugh from the register."
       }
     ]
   },

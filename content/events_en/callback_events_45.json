@@ -141,25 +141,25 @@
   {
     "id": "callback_keeps_records_echo",
     "title": "The Day I Organized a Year's Records",
-    "description": "A year ago, {name} had written the names of the people who had found him work next to the deposits in his bank records.\n\nToday, when he took the pages out again, he saw he had left someone out.",
+    "description": "The day he went over his first year, {name} had written the names of the people who had found him work next to the deposits in his bank records.\n\nToday, when he took the pages out again, he saw he had left someone out.",
     "choices": [
       {
         "text": "Write in the missing name",
         "result_text": "{name} wrote it in, folded the page and tucked it into his notebook. Had he ever said thank you? He couldn't remember."
       },
       {
-        "text": "Go through this year's records as well",
-        "result_text": "{name} spread out this year's records, too, and began writing names. Some of them hadn't been there last year."
+        "text": "Go through the recent records as well",
+        "result_text": "{name} spread out his recent records, too, and began writing names. Some of them hadn't been there in the first year."
       }
     ]
   },
   {
     "id": "callback_grind_mentality_echo",
-    "title": "The Text He Wrote a Year Ago",
-    "description": "Around this time a year ago, {name} was going through his chats and wrote a text to someone he had never answered. He had also marked a day for the call on his calendar.\n\nToday, turning the calendar, he remembered it.",
+    "title": "The Text He Wrote That First Year",
+    "description": "The day he went over his first year, {name} was going through his chats and wrote a text to someone he had never answered. He had also marked a day for the call on his calendar.\n\nToday, turning the calendar, he remembered it.",
     "choices": [
       {
-        "text": "Start with the overdue replies this year, too",
+        "text": "Start with the overdue replies this time, too",
         "result_text": "Sending all the overdue replies took less than 10 minutes. Finding those 10 minutes had been the hard part."
       },
       {

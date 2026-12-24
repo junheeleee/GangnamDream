@@ -511,6 +511,22 @@ const CASES := [
 	},
 ]
 
+# Translated descriptions must not send either reunion to a different venue.
+const RECALL_PLACES := [
+	{
+		"id": "callback_daeun_kept_distance_echo", "turn": 29,
+		"root": "convenience_night", "root_ambience": "convenience",
+		"results": ["convenience_night", "convenience_night"],
+		"result_ambience": ["convenience", "convenience"],
+	},
+	{
+		"id": "callback_jiyeon_refused_coffee_echo", "turn": 85,
+		"root": "cafe", "root_ambience": "cafe",
+		"results": ["cafe", "cafe"],
+		"result_ambience": ["cafe", "cafe"],
+	},
+]
+
 const EXACT_PATHS := {
 	W216_LANDING: "res://assets/backgrounds/sangchul_old_office_landing_w216_v1.png",
 	W227_BACKGROUND: "res://assets/backgrounds/finale_intake_blue_pen_v1.png",
@@ -1133,6 +1149,9 @@ func _ready() -> void:
 				await _play_case(language, fixture, choice_index)
 	for language in W8_ARRIVAL_TEXT:
 		LocaleManager.set_language(language)
+		for fixture in RECALL_PLACES:
+			for choice_index in range(2):
+				await _play_case(language, fixture, choice_index)
 		for choice_index in range(2):
 			await _play_w8_case(language, choice_index)
 		for choice_index in range(3):
@@ -1173,7 +1192,8 @@ func _ready() -> void:
 		_fail("W126/W205 location regression smoke failed")
 	await _remove_story()
 	await _stop_audio()
-	if _cases != 48 or _intro_pages < 48 or _result_pages < 48:
+	# 48 original routes plus two choices at each of two venues in five locales.
+	if _cases != 68 or _intro_pages < 68 or _result_pages < 68:
 		_fail("fixture inventory incomplete cases=%d intro_pages=%d result_pages=%d" % [
 			_cases, _intro_pages, _result_pages])
 	if _w8_cases != 10 or _w8_pages < 30 or _w8_reloads != 10 \

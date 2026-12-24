@@ -409,7 +409,7 @@
       "story"
     ],
     "cooldown": 999,
-    "description": "1년 전, {name}은 통장 입금 내역 옆에 일을 소개해 준 사람들 이름을 적었다.\n\n오늘 그 종이를 다시 꺼내 보니, 그때 빠뜨린 이름이 있었다.",
+    "description": "첫해를 정리하던 날, {name}은 통장 입금 내역 옆에 일을 소개해 준 사람들 이름을 적었다.\n\n오늘 그 종이를 다시 꺼내 보니, 그때 빠뜨린 이름이 있었다.",
     "choices": [
       {
         "text": "빠뜨린 이름을 적는다",
@@ -422,20 +422,20 @@
         "result_text": "{name}은 이름을 적고 종이를 접어 수첩에 끼웠다. 고맙다는 말은 했었나. 기억이 나지 않았다."
       },
       {
-        "text": "올해 내역도 같이 정리한다",
+        "text": "최근 내역도 같이 정리한다",
         "effects": {
           "mental": 4,
           "investment_skill": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "{name}은 올해 거래내역도 펼쳐 놓고 이름을 적어 나갔다. 작년에는 없던 이름도 있었다."
+        "result_text": "{name}은 최근 거래내역도 펼쳐 놓고 이름을 적어 나갔다. 첫해에는 없던 이름도 있었다."
       }
     ]
   },
   {
     "id": "callback_grind_mentality_echo",
-    "title": "1년 전에 써 둔 문자",
+    "title": "첫해에 써 둔 문자",
     "background": "goshiwon_room",
     "portrait": "player_determined",
     "category": "story",
@@ -451,10 +451,10 @@
       "story"
     ],
     "cooldown": 999,
-    "description": "1년 전 이맘때 {name}은 대화 목록을 뒤지다가, 답장을 못 한 사람에게 보낼 문자를 써 뒀다. 통화할 날도 달력에 적었다.\n\n오늘 달력을 넘기다가 그 생각이 났다.",
+    "description": "첫해를 정리하던 날 {name}은 대화 목록을 뒤지다가, 답장을 못 한 사람에게 보낼 문자를 써 뒀다. 통화할 날도 달력에 적었다.\n\n오늘 달력을 넘기다가 그 생각이 났다.",
     "choices": [
       {
-        "text": "올해도 미뤄 둔 답장부터 한다",
+        "text": "이번에도 미뤄 둔 답장부터 한다",
         "effects": {
           "mental": 5,
           "investment_skill": 1
