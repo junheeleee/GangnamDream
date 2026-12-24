@@ -1974,3 +1974,5 @@ review.html에 screens2의 장면·선택 266장과 sign4의 직접 쓰기·결�
 ### 2026-12-24 [~] 착수 · 민준과 재혁의 인상 구분
 
 사용자가 두 사람이 닮아 언어와 이름표에 기대야 한다고 짚었다. 직전 작업은 작업 브랜치에만 두고 민준의 원화는 유지한다. 만지는 파일은 assets/characters/npc_jaehyuk*.png, assets/cg/{jaehyuk_first_train,jaehyuk_reveal,y5_three_in_room_v2}.png, 이 그림을 쓰는 초상 경계와 연출, 그림 기준 문서, 파생 목록, 화면 검사와 작업 기록이다. 재회 때부터 머리 모양, 턱 너비, 볼과 웃는 표정으로 구분하고 두 사람이 함께 찍은 사진, 초상과 회의실을 같이 확인한다.
+
+추가 확인에서 휴대폰 프로필에도 검은 정장과 옛 얼굴이 남아 있었다. 같은 내무반의 첫 통화 직후에는 군복 사진을 받았는데 포장마차에서 시계를 보는 화면이 나왔다. 재혁 프로필과 두 친구의 군 시절 사진, 첫 회신을 앞둔 집에서의 화면, 회신 뒤 재개를 점검한다. 만지는 파일은 assets/interaction/feed_jaehyuk_{profile,uniform}.jpg, 새 import, scenes/StoryMode.gd, tools/InteractionArtCheck.gd와 관련 검사·파생 목록이다. 옛 만남과 기다리는 돈의 사진 순서는 유지한다.
