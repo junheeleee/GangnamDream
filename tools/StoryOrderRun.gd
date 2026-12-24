@@ -25,6 +25,7 @@ const ORDER_CHOICE_CUES := {
 	"arc_year2_close": ["", "만나", ""],
 	"callback_jiyeon_together_pressure": ["", "지연"],
 	"callback_keeps_records_echo": ["", ""],
+	"habit_race_regular": ["", ""],
 }
 
 var _last_bill := -1

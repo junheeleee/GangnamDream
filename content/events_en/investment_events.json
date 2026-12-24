@@ -903,50 +903,52 @@
   {
     "id": "habit_portfolio_check",
     "title": "Opening the Account",
-    "description": "On Sunday night he opened the brokerage app.\n\nHe rested his thumb on a name in his watchlist. It covered the last digit of the price.\n\nHe moved his thumb a little to the side.",
+    "description": "On Sunday night, {name} opened the trading app. He wanted to decide in advance what to do when the market opened in the morning.\n\nBut the longer he looked, the harder it was to decide.",
     "description_cycle": [
-      "Sunday night, he opened the trading app. The charts had stood still all weekend at Friday's close.\n\nHe tapped through his watchlist one by one. Nothing moved. His thumb drifted near the order button.",
-      "Sunday night, after the dishes, he opened the trading app with wet hands. A drop of water on the screen made one number look bigger.\n\nHe wiped the screen with his sleeve. The number went back to its normal size.",
-      "Sunday night, when he opened the trading app, next week's calendar popped up first. Two earnings reports, one rate decision.\n\n{name} swiped it away and scrolled down to his watchlist."
+      "On Sunday night, the charts in the trading app had stopped at Friday.\n\n{name} knew that, and still he tapped every stock on his watchlist.",
+      "On Sunday night, {name} stopped in the middle of the dishes and opened the trading app. His hands were wet, and the wrong stock opened.\n\nIt was a company he had never heard of. He read for a long time about what it did.",
+      "On Sunday night, a notification came from the trading app. There would be earnings reports and an interest rate announcement this week.\n\nAt first he hadn't even known what these notices meant. Now {name} checked the dates first."
     ],
     "description_if_known": {
-      "last_board_gain": "Sunday night. He opened the account.\n\nHe had sold his last stock at a profit. {name} scrolled down slowly until he came to the name he had seen that day.",
-      "last_board_loss": "Sunday night. He opened the account.\n\nHe had sold his last stock at a loss. He closed the screen, then opened it again.",
-      "last_board_concentrated": "Sunday night. He opened the account.\n\nLast time he had put almost all his money into one stock. When he opened the account, that name was the first thing he saw."
+      "last_board_gain": "On Sunday night he opened his account.\n\nThe stock he sold last time had made a profit. {name} looked at the amount again, then started looking for the next one to buy.",
+      "last_board_loss": "On Sunday night he opened his account.\n\nThe stock he sold last time had lost money. This time {name} badly wanted to make it back.",
+      "last_board_concentrated": "On Sunday night he opened his account.\n\nLast time he had put almost all his money into one stock. It was easy to have only one to watch. It was just as frightening."
     },
     "choices": [
       {
         "text": "Open the order screen",
-        "result_text": "The order screen opened. When he lifted his hand, he could see a small fingerprint on the glass."
+        "result_text": "{name} opened the order screen. Now he had to decide what to buy or sell, and how much."
       },
       {
         "text": "Close the app and leave it",
-        "result_text": "When the screen went off, the room went dark. He set the phone face down and lay back."
+        "result_text": "{name} closed the app and turned off the light. It could probably wait until tomorrow."
       }
     ]
   },
   {
     "id": "habit_portfolio_regular",
     "title": "The Order Book at Dawn",
-    "description": "Three in the morning. The screen cast a square of light on the ceiling.\n\nHis eyes hurt. He turned the brightness down a notch. He could read the names on his watchlist, but he had to bring the phone closer to make out the little numbers beside them.\n\nHis thumb hovered over the order book. The hand sticking out from under the covers was cold.",
+    "description": "{name} woke up at 3 a.m. He picked up his phone to check the time and opened the trading app instead.\n\nThe Korean market was closed. The numbers were just as he had seen them last night.",
     "description_cycle": [
-      "Two in the morning. The charger cable was short, so he held the phone right up against the pillow.\n\nThe numbers in the order book changed one line at a time. Each time, the light from the screen flickered a little in his palm.",
-      "Four in the morning. A notification said overseas markets had closed. He tapped it half asleep, and the app opened.\n\nThe first line of his watchlist glowed red. He rubbed his eyes and looked again. Still red.",
-      "Three in the morning. The first delivery scooter of the day passed under the window. {name} scrolled down once, in time with the sound.\n\nThe number at the top of the order book wasn't the one he'd just seen. He scrolled up, then down again. His toes, sticking out from the blanket, were cold."
+      "2 a.m. The charger cord was short, so {name} lay right up against the wall to look at his phone.\n\nHe went through his watchlist from top to bottom. Then he went back to the top.",
+      "At 4 a.m. a notification came about overseas markets. Half asleep, {name} read the article to the end.\n\nOnly then did he realize it had nothing to do with the stocks he followed.",
+      "At 3 a.m. he heard a delivery motorbike outside. Someone else was awake at this hour.\n\nThat person was working. {name} was looking at the same numbers again.",
+      "Even in his dream he was looking at the trading app. The red numbers kept climbing.\n\n{name} woke at 4 a.m. and opened the app at once. It wasn't like the dream.",
+      "At 2 a.m. he put the phone by his pillow to finally get some sleep. Less than 5 minutes later he picked it up again.\n\nNothing had changed."
     ],
     "description_if_known": {
-      "last_board_gain": "Last time, when a plus sign flashed up after a sale, he had written the name in the corner of a piece of paper.\n\nHe unfolded the corner and looked for today’s price.",
-      "last_board_loss": "A minus sign had flashed up after a sale last time.\n\nToday his thumb stopped at the same name. He let it rest there.",
-      "last_board_concentrated": "One name had stayed with him after he closed the account last time. Most of what he held was in it.\n\nToday he looked for it first."
+      "last_board_gain": "There was a stock he had sold at a profit last time. In the middle of the night, {name} looked up what had happened to it since.\n\nHe wanted to hear that he had been right to sell. There was no one to ask.",
+      "last_board_loss": "There was a stock he had sold at a loss last time. {name} woke before dawn and looked for that one first.\n\nWhat if it had gone up after he sold it? That scared him the most.",
+      "last_board_concentrated": "Last time he had put almost all his money into one stock. Since that day he kept waking up at night.\n\n{name} looked only at that stock. He didn't notice anything else."
     },
     "choices": [
       {
         "text": "Scroll the order book all the way down",
-        "result_text": "He reached the bottom, but his thumb stayed on the screen. “Just this, then I’ll close it.” He’d said that already."
+        "result_text": "'Just this, then sleep.' He had said that earlier, too.\n\n{name} reached the bottom and found himself starting again from the top."
       },
       {
         "text": "Sell everything and delete the app",
-        "result_text": "He pressed delete. The icon wobbled and vanished, leaving one empty slot on the home screen."
+        "result_text": "When he deleted the app, an empty space appeared on his home screen.\n\nOut of habit, {name} tapped that spot. Nothing opened."
       }
     ]
   }

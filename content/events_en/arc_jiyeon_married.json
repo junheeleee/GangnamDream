@@ -2,15 +2,15 @@
   {
     "id": "arc_jiyeon_wedding_gap",
     "title": "Her Wedding",
-    "description": "A hotel employee opened the heavy door, and light from the chandeliers poured out.\n\nIt was the grand ballroom of a five-star hotel. Flower estimates, a list of wedding gifts and a guest seating plan lay open on a long table. Jiyeon, in an ivory suit, was holding down the edge of the papers. She looked as calm as ever, but the tips of her ears were a little red.\n\nHis future father-in-law looked around the ballroom.\n\"It's my daughter's wedding. We can't have people talking. You understand that much, don't you?\"\n\nEven all the money {name} had wouldn't cover \"that much.\" Beside him, Jiyeon spoke softly.\n\"Oppa, wait. Let's look at it first, just the two of us.\"",
+    "description": "A hotel employee opened the heavy door onto the grand ballroom of a five-star hotel. Several chandeliers were lit.\n\nPlace cards for the guests were set out on a long table. The bride's side ran row after row. The groom's side had only a few. Jiyeon was looking at them, too. She seemed as calm as ever, but she said nothing.\n\nHis future father-in-law looked around the ballroom.\n\"It's my daughter's wedding. We can't have people talking. You understand that much, don't you?\"\n\nEven all the money {name} had wouldn't cover \"that much.\" Beside him, Jiyeon spoke softly.\n\"Oppa, wait. Let's look at it first, just the two of us.\"",
     "choices": [
       {
         "text": "\"Yes. We'll look first, then decide.\" Meet her father's eyes.",
-        "result_text": "Jiyeon's father looked {name} up and down for a moment.\n\nJiyeon closed the folder and picked it up. \"Oppa, over here.\" Her voice was quieter than usual. The two of them walked to the table with the guest list. The carpet was so thick their steps made no sound."
+        "result_text": "Jiyeon's father looked {name} up and down for a moment.\n\n\"Oppa, look at this.\" Jiyeon glanced toward the place cards on the groom's side. Her voice was quieter than usual."
       },
       {
         "text": "Check on Jiyeon first",
-        "result_text": "Jiyeon was gripping the corner of the papers. They had creased a little.\n\nWhen her eyes met {name}'s, she almost smiled. \"I'm fine. It's just… this is how my family does things.\"\n\nShe walked ahead to the table with the guest list. {name} followed."
+        "result_text": "Jiyeon was looking straight at her father across the table. But one of her hands never left her pocket.\n\nWhen her eyes met {name}'s, she almost smiled. \"I'm fine. It's just… this is how my family does things.\""
       }
     ],
     "description_if_known": {
@@ -39,7 +39,7 @@
   {
     "id": "arc_jiyeon_wedding_gap_decision",
     "title": "That Much",
-    "description": "Her father came over again. He pretended not to have seen the list, but his face said he'd seen all of it.\n\n\"A wedding is between families,\" he said. \"People will look at you. They'll look at the man standing next to my daughter.\"\n\nJiyeon started to stop him, then swallowed the words. She had grown up hearing things like that all her life.\n\nIn front of {name} lay a guest list with only a few lines filled in, and an estimate. If he borrowed, he could match it.",
+    "description": "Jiyeon's father rested one hand on the table. His face said he had already seen how empty the groom's side was.\n\n\"A wedding is between families,\" he said. \"People will look at you. They'll look at the man standing next to my daughter.\"\n\nJiyeon started to stop him, then swallowed her words. She had grown up hearing things like that all her life.\n\n{name} looked down at the few place cards on the groom's side. If he went into debt, he could match it.",
     "choices": [
       {
         "text": "\"I'll make it work.\" Go into debt to stand at that level.",
@@ -119,11 +119,11 @@
     "choices": [
       {
         "text": "\"Yes. We'll look first, then decide.\" Meet her father's eyes.",
-        "result_text": "Jiyeon's father looked {name} up and down for a moment.\n\nJiyeon closed the folder and picked it up. \"Oppa, over here.\" Her voice was quieter than usual. The two of them walked to the table with the guest list. The carpet was so thick their steps made no sound."
+        "result_text": "Jiyeon's father looked {name} up and down for a moment.\n\n\"Oppa, look at this.\" Jiyeon glanced toward the place cards on the groom's side. Her voice was quieter than usual."
       },
       {
         "text": "Check on Jiyeon first",
-        "result_text": "Jiyeon was gripping the corner of the papers. They had creased a little.\n\nWhen her eyes met {name}'s, she almost smiled. \"I'm fine. It's just… this is how my family does things.\"\n\nShe walked ahead to the table with the guest list. {name} followed."
+        "result_text": "Jiyeon was looking straight at her father across the table. But one of her hands never left her pocket.\n\nWhen her eyes met {name}'s, she almost smiled. \"I'm fine. It's just… this is how my family does things.\""
       }
     ],
     "description_if_known": {
