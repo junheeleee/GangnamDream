@@ -131,13 +131,13 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
-| 사행성·도박 | 139 / 39 | `3e42c996696ac7b32973bc0c0cf974bc46dd29dcd69210881660af22c0646e57` | `d2f9cb68ce921676227ac0d46a4c10fe6eac2081ea229649ee18ede314cc245c` | strong, moderate |
+| 사행성·도박 | 139 / 39 | `3e42c996696ac7b32973bc0c0cf974bc46dd29dcd69210881660af22c0646e57` | `d7d2dd3b62a4fdd548f894119e70e6ba4b073d433a81b286009eb2c54146de2f` | strong, moderate |
 | 선정성·성적 내용 | 129 / 26 | `57f49e178b1ec4fe9a6379cc763545eb795877ebcd26c985d3c3d70a5c85b5b0` | `2a373016c7c479aebc648b429964dfaed88f12b39780eb722b68552c37ed5ab2` | moderate, mild |
 | 폭력성 | 12 / 10 | `04d0021b910d0d469c60b66e824e84d7e0b4376baedab4cb7eff4e63af53d08a` | `cb9f9a89b50a95415f0723372b650654526c5c46893e81046d13a41d2aa7a11e` | mild |
-| 공포 | 120 / 44 | `dff6c4bec4680783cf9a9d30ce6e88265bcc5a27993855f85b379b1df29de55c` | `2c67594dfdbcd21393214fd2bb5b5ed817739588243ca0c428339c50184372a1` | moderate |
+| 공포 | 119 / 44 | `485f1daf99d587474cab9fc87d65b280d4bf2924f0cfed10cdedb0dacf50e87d` | `09d9a3b2ced7b462ffb17a44e99e32ee87bb513d88fea053e2ecf1e1f759fe6d` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `a261d048ec4c052bf5d4511199f194698b709604961ba56b72aef444c5b73efe` | mild, moderate |
-| 범죄 | 77 / 44 | `f33df0843ffa85c3bcaa979eb2747ab240a4b4b078c42cdd6e31580914de5d44` | `1b07d81e896fdde99d8c628e04dcdc09eabf7957ad4b3b95bcf639e5694eecee` | moderate, strong |
-| 음주·흡연·약물 | 79 / 38 | `d6361ec935ddd5d4b353cfaf232d33015ae229db0ab0a33e5972160a794e5e73` | `31890ec4950e81dd5c4fdae4a50cdeab807aca28f8fe3b64eec41cd878de0226` | moderate, mild |
+| 범죄 | 76 / 44 | `cc368c8061afb5ed4a9c17b102b9301aa7ab694a9675ca0ab5d4ebe3b815e33a` | `fff1e21b8dc45957e579eb7fea212c1af7dcea34ee67ae3bc64e509ca5acf2fa` | moderate, strong |
+| 음주·흡연·약물 | 76 / 38 | `34326d3ac02262e22c7cab7fe633dc4a71de00f5e327fbad613e298ac8845672` | `a6fbbc87153869e55d0030ae1a60c032cf4d16b08815aa595b8e094152e08c0f` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 
@@ -302,7 +302,7 @@ M01~M06 fresh-start 도달은 아래 세 프로필의 도달 판정으로 대신
   - `retail_full`: 패키지 포함 / 부팅 등록 / fresh-start 정적 가능 — The authored Jaehyuk counter route and weighted amb_wallet_00 event can reach extortion/continued-fraud and direct cash-theft choices. inv_insider_tip is packaged and registered but is not a normal foreground route.
   - `legacy_demo`: 패키지 포함 / 부팅 등록 / fresh-start 정적 가능 — amb_wallet_00 is a weighted foreground event with min_turn 3, so its direct cash-theft choice can occur before week 24; the other listed crimes remain later.
   - `v2_playtest`: 패키지 포함 / 부팅 등록 / fresh-start 차단 — No V2 1-24 bundle enters the later crime set.
-  - `story_demo_rc`: frozen 후보에도 동일 사실이 적용됨 / M01~M06 도달은 전용 route audit 소유 — exact source 근거와 1,806사건·PCK JSON/import roster를 분리 대조했다.
+  - `story_demo_rc`: 동일 ID의 frozen 후보 정의만 적용 — 현재 개발 정의를 공개 후보에 소급하지 않는다.
 
 ### 음주·흡연·약물
 

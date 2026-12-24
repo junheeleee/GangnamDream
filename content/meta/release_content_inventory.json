@@ -591,7 +591,7 @@
         "expected_event_count": 139,
         "expected_file_count": 39,
         "expected_ids_sha256": "3e42c996696ac7b32973bc0c0cf974bc46dd29dcd69210881660af22c0646e57",
-        "expected_content_sha256": "d2f9cb68ce921676227ac0d46a4c10fe6eac2081ea229649ee18ede314cc245c"
+        "expected_content_sha256": "d7d2dd3b62a4fdd548f894119e70e6ba4b073d433a81b286009eb2c54146de2f"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 120, "expected_file_count": 44, "expected_ids_sha256": "dff6c4bec4680783cf9a9d30ce6e88265bcc5a27993855f85b379b1df29de55c", "expected_content_sha256": "2c67594dfdbcd21393214fd2bb5b5ed817739588243ca0c428339c50184372a1"
+        "expected_event_count": 119, "expected_file_count": 44, "expected_ids_sha256": "485f1daf99d587474cab9fc87d65b280d4bf2924f0cfed10cdedb0dacf50e87d", "expected_content_sha256": "09d9a3b2ced7b462ffb17a44e99e32ee87bb513d88fea053e2ecf1e1f759fe6d"
       },
       "facts": [
         {
@@ -835,7 +835,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo", "arc_daeun_04b_future", "arc_y2_fee_invoice"],
-        "expected_event_count": 77, "expected_file_count": 44, "expected_ids_sha256": "f33df0843ffa85c3bcaa979eb2747ab240a4b4b078c42cdd6e31580914de5d44", "expected_content_sha256": "1b07d81e896fdde99d8c628e04dcdc09eabf7957ad4b3b95bcf639e5694eecee"
+        "expected_event_count": 76, "expected_file_count": 44, "expected_ids_sha256": "cc368c8061afb5ed4a9c17b102b9301aa7ab694a9675ca0ab5d4ebe3b815e33a", "expected_content_sha256": "fff1e21b8dc45957e579eb7fea212c1af7dcea34ee67ae3bc64e509ca5acf2fa"
       },
       "facts": [
         {
@@ -876,7 +876,7 @@
           "media": ["interactive_choice", "text"],
           "owner_paths": ["content/events/arc_events.json", "content/events/investment_events.json", "content/events/amb_scenarios4.json", "content/events/shadow_events.json"],
           "event_ids": ["arc_jaehyuk_04b_counter", "inv_insider_tip", "amb_wallet_00"],
-          "evidence_tokens": ["내부 정보를 이용한 매매", "지갑", "신고 대신, 같이 하자"],
+          "evidence_tokens": ["내부 정보를 이용한 매매", "지갑", "신고 대신 같이 하자"],
           "per_profile": {
             "retail_full": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "static_possible", "basis": "The authored Jaehyuk counter route and weighted amb_wallet_00 event can reach extortion/continued-fraud and direct cash-theft choices. inv_insider_tip is packaged and registered but is not a normal foreground route."},
             "legacy_demo": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "static_possible", "basis": "amb_wallet_00 is a weighted foreground event with min_turn 3, so its direct cash-theft choice can occur before week 24; the other listed crimes remain later."},
@@ -892,7 +892,7 @@
         "categories": [], "tags": [],
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
-        "expected_event_count": 79, "expected_file_count": 38, "expected_ids_sha256": "d6361ec935ddd5d4b353cfaf232d33015ae229db0ab0a33e5972160a794e5e73", "expected_content_sha256": "31890ec4950e81dd5c4fdae4a50cdeab807aca28f8fe3b64eec41cd878de0226"
+        "expected_event_count": 76, "expected_file_count": 38, "expected_ids_sha256": "34326d3ac02262e22c7cab7fe633dc4a71de00f5e327fbad613e298ac8845672", "expected_content_sha256": "a6fbbc87153869e55d0030ae1a60c032cf4d16b08815aa595b8e094152e08c0f"
       },
       "facts": [
         {
