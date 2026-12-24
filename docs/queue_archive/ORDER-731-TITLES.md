@@ -1929,3 +1929,7 @@ PR #122 ff0b0b2a8의 PLAYED3 원고만 가져왔다. 사건 22편의 102칸과 y
 build/schedule731/played60의 content-final.log와 combined.json에 대조 결과를 남겼다. layout-final에서 5언어·3해상도·3글자 크기로 본문과 결과 4,995건, 버튼 1,305건을 확인했다. 177주 증빙, 219주 조건, 220주 서류와 227주 옛 저장의 조합을 포함한다. review.html에 1280×800 본문 113장과 선택지 75장을 모았다. focus1과 final_focus에서 7개 장면별 검사를 통과했다. 108·116주 검사는 앞서 300만 원을 송금할 잔액을 준비했다. 민준 독백과 이름표, 영수증, 화면 전환, 기존 220주 사무실의 배경음악 종료와 환경음을 실제 동작에 맞게 검사했다. 음원이나 게임의 재생 규칙은 바꾸지 않았다. 장면 검사를 240주 완주에 더하지 않는다.
 
 다음은 이 원고의 원격 검사 통과 뒤 지연 「20분」을 연결하기 전 67주 자동 응답과 15판을 별도로 대조하는 일이다.
+
+### 2026-12-24 [~] 착수 · 5년 차 계약과 마지막 서명
+
+PR #122 74e9d62d5의 PLAYED4만 대조한다. 5언어 content/events 계열 arc_midgame, arc_new_characters, arc_drama, arc_pre_ending 33편과 번역·등급·분량 목록, docs 기록, tools/scene_audio_contract_check.py, chapter5_human_reject_audit.py, peak_scene_chain_audit.py 및 Chapter5HumanRejectCheck.gd, StoryBackgroundContextCheck.gd, StoryNameplateCheck.gd가 대상이다. assets/w196, w197, w200, w207, w208, w230의 문장에 맞춘 연출과 scenes/StoryMode.gd의 연출 시점을 점검한다. 금요일 기한과 실제 235주 납부는 구별한다. 미집행 본문과 삽입문 네 개를 동시에 적용하고 회의부터 서명까지 다섯 언어 화면을 확인한다. 조건·수치·저장 형식은 유지한다.
