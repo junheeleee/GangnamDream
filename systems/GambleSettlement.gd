@@ -6,8 +6,8 @@ extends RefCounted
 ## story wrote (the year-5 settlement choices, the hold'em regulars).
 ## - gamble_net(): lifetime net across closed gambling sessions, whole won.
 ##   The settlement beats read it ("gamble_net_min"/"gamble_net_max").
-## - is_gamble_run(): the run's money went through the tables more than
-##   through the trading board. The ruin ending (crypto_ghost) is then shown
+## - is_gamble_run(): actual wagers and at least as many settled visits as
+##   trading sessions. The ruin ending (crypto_ghost) is then shown
 ##   with its gambling title and text; the ending id never changes.
 ## - aftermath(): the year-5 lines the ending's aftermath page reads.
 
@@ -17,7 +17,6 @@ const GAMBLE_ACTIVITIES := ["racetrack", "holdem", "jeongseon_casino"]
 # can repeat in the same week, so their counters live outside that contract.
 const FREE_VISITS := "free_gamble_visits"
 const FREE_VENUES := {"race": "racetrack", "holdem": "holdem", "casino": "jeongseon_casino"}
-const GAMBLE_VISIT_FLAGS := ["racetrack_visited", "holdem_visited", "casino_club_introduced"]
 
 ## Year-5 decisions (content/events/gamble_settlement_events.json).
 const STOPPED_AHEAD_FLAG := "gamble_stopped_ahead"
@@ -139,11 +138,9 @@ static func sessions(flags: Dictionary, activities: Array) -> int:
 
 static func is_gamble_run(flags: Dictionary) -> bool:
 	var played := sessions(flags, GAMBLE_ACTIVITIES)
-	var visited := played > 0
-	for flag_id in GAMBLE_VISIT_FLAGS:
-		if bool(flags.get(flag_id, false)):
-			visited = true
-	if not visited:
+	# Visiting a venue or exchanging chips opens its doors without placing a bet.
+	# Some older saves have casino hand counts but no per-visit ledger.
+	if played == 0 and int(flags.get("free_casino_rounds", 0)) <= 0:
 		return false
 	return played >= sessions(flags, ["trading_floor"])
 
@@ -350,7 +347,7 @@ static func _race_word(key: String) -> String:
 
 
 ## The ruin ending (crypto_ghost) as a gambling run sees it. Same id, grade,
-## route and CG; only the words change.
+## route. The ending screen also selects the matching illustration.
 static func ruin_text() -> Dictionary:
 	return {
 		"title": _tr("다음 판", "The Next Hand"),

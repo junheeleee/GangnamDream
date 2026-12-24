@@ -148,6 +148,39 @@ func _check_ladder() -> void:
 		"declining still leads to the private game")
 
 
+func _check_visits_without_wagers(mg: Node, base: Dictionary) -> void:
+	const LIFE := preload("res://systems/CareerLife.gd")
+	var flags := _receipts([])
+	var turn: int = GameState.turn
+	GameState.turn = 174
+	GameState.flags = flags
+	for flag in ["casino_club_introduced", "casino_arrived", "casino_set_limit", "racetrack_visited", "holdem_visited"]:
+		flags[flag] = true
+		_expect(not SET.is_gamble_run(flags), "%s alone counted as a wager" % flag)
+		flags.erase(flag)
+
+	flags["casino_club_introduced"] = true
+	flags["casino_arrived"] = true
+	flags["casino_chips_loaded"] = true
+	flags[FLOW.STATE_KEY].activity_receipts["78"] = {
+		"turn": 78, "activity_id": "jeongseon_casino", "status": "cancelled",
+		"source_event_id": "casino_chip_exchange", "choice_index": 1, "rounds": 0, "net": 0,
+	}
+	_expect(SET.close_free_visit(flags, 80, "casino", 1, 0, 0), "could not record a walk through the lobby")
+	_expect(SET.last_table_available(flags) and LIFE.scene(174).get("id") == "field_turn",
+		"browsing must keep the invitation and the ordinary work scene")
+	_expect(mg.call("_gamble_ending_display", base) == base, "an unplayed visit changed the ruin ending")
+
+	_expect(SET.close_free_visit(flags, 80, "casino", 2, 1, 0) and LIFE.scene(174).get("id") == "table",
+		"one real push must count even with zero net winnings")
+	_expect(mg.call("_gamble_ending_display", base).has("gamble_subtitle"), "a played visit lost its ending")
+	GameState.turn = turn
+	var legacy := _receipts([])
+	legacy["free_casino_rounds"] = 1
+	_expect(SET.is_gamble_run(legacy) and SET.sessions(legacy, SET.GAMBLE_ACTIVITIES) == 0,
+		"old casino rounds must survive without inventing a session count")
+
+
 func _check_ending() -> void:
 	var words: Dictionary = SET.ruin_text()
 	_expect(str(words.get("title", "")) != "" and str(words.get("subtitle", "")) != ""
@@ -160,9 +193,10 @@ func _check_ending() -> void:
 				"the gambling ruin %s has no %s text" % [key, lang])
 	var mg: Node = load("res://scenes/MainGame.gd").new()
 	GameState.start_new_game()
+	var base: Dictionary = EndingSystem.get_ending("crypto_ghost")
+	_check_visits_without_wagers(mg, base)
 	GameState.flags = _receipts([-5000000, -3000000])
 	GameState.flags["racetrack_visited"] = true
-	var base: Dictionary = EndingSystem.get_ending("crypto_ghost")
 	var shown: Dictionary = mg.call("_gamble_ending_display", base)
 	_expect(str(shown.get("id", "")) == "crypto_ghost" and str(shown.get("title", "")) != str(base.get("title", ""))
 		and shown.has("gamble_subtitle") and not shown.has("description_if_known"),
