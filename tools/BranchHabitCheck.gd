@@ -20,6 +20,7 @@ func _ready() -> void:
 	_check_habitual_variant()
 	_check_description_cycles()
 	_check_shuttle_revisit()
+	_check_shuttle_window()
 	_check_return_openings()
 	_check_year_three_journal()
 	_check_rest_quit_and_holding()
@@ -278,6 +279,23 @@ func _check_habitual_variant() -> void:
 		"the first hold'em visits did not use the first variant: %s" % str(seen))
 	_expect(seen[4] == "habit_holdem_regular" and seen[5] == "habit_holdem_regular",
 		"four visits did not turn the call habitual: %s" % str(seen))
+
+
+func _check_shuttle_window() -> void:
+	var story := preload("res://scenes/StoryMode.gd").new()
+	story._shuttle_window = Control.new()
+	story.add_child(story._shuttle_window)
+	for id: String in ["habit_casino_trip", "habit_casino_regular"]:
+		story._current = {"id": id}
+		story._pending_after_result = false
+		story._sync_shuttle_window(0)
+		_expect(story._shuttle_window.visible, id + ": lost shuttle window on the road")
+		story._sync_shuttle_window(1)
+		_expect(not story._shuttle_window.visible, id + ": window still visible at arrival")
+		story._pending_after_result = true
+		story._sync_shuttle_window(0)
+		_expect(not story._shuttle_window.visible, id + ": window returned after choice")
+	story.free()
 
 
 func _check_shuttle_revisit() -> void:

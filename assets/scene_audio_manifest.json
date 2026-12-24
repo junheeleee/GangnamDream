@@ -828,7 +828,7 @@
     },
     "habit_casino_regular": {
       "ambience": "street",
-      "paragraph_cues": {"0": [{"sfx": "bus_arrival", "volume_db": -9.0}], "2": [{"sfx": "door_latch", "volume_db": -7.0}]}
+      "paragraph_cues": {"0": [{"sfx": "bus_arrival", "volume_db": -9.0}], "1": [{"sfx": "door_latch", "volume_db": -7.0}]}
     },
     "age_39_final": {"ambience": "current_housing"},
     "casino_chip_exchange": {"ambience": "casino", "suppress_human_ambience": true, "suppress_season_ambience": true},
