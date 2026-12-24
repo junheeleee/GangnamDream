@@ -133,6 +133,16 @@ func localize_story_player_name(raw_name: String) -> String:
 			return "敏俊"
 	return "Minjun"
 
+## Vocative attached to a Korean given name in direct, familiar speech.
+## Do not guess pronunciation for nicknames or non-Hangul names.
+func story_vocative_suffix(given_name: String) -> String:
+	if language != "ko" or given_name.is_empty():
+		return ""
+	var last := given_name.unicode_at(given_name.length() - 1)
+	if last < 0xAC00 or last > 0xD7A3:
+		return ""
+	return "야" if (last - 0xAC00) % 28 == 0 else "아"
+
 ## These are the authored formal clauses, not whole-event exceptions. In the
 ## hospital result, two narrative tokens and one formal token share one leaf.
 ## Keep raw content/translation receipts intact and project only that occurrence.

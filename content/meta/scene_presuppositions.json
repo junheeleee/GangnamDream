@@ -1963,7 +1963,7 @@
     },
     {
      "kind": "choice_ref",
-     "quote": "다은에게 서울을 떠날지 답했던 대화가",
+     "quote": "다은이 서울을 떠날까 한다고 했던",
      "require": [
       {
        "path": "seen",

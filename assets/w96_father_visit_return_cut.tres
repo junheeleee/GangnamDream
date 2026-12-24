@@ -3,8 +3,8 @@
 [resource]
 metadata/arrival_anchors = {
 "ko": "서울역에 내려",
-"en": "At Seoul Station,",
-"ja": "ソウル駅で降り、",
-"zh-CN": "到了首尔站，",
+"en": "When he got off at Seoul Station",
+"ja": "ソウル駅で降りて",
+"zh-CN": "在首尔站下车，",
 "zh-TW": "在首爾站下車，"
 }

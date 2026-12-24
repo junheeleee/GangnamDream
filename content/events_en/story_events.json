@@ -340,19 +340,19 @@
   {
     "id": "story_first_savings_milestone",
     "title": "The First Three Million Won",
-    "description": "{name} opened the banking app. {cash_position}.\n\nHe'd come to Seoul with 500,000 won. He scrolled back to the day the balance had first reached 3 million won. He read through the deposits and withdrawals around it again.\n\nWhatever the account showed now, the transaction history still held the day he had first reached that mark.",
+    "description": "{name} opened the banking app. {cash_position}.\n\nHe'd come to Seoul with 500,000 won. He scrolled back to the day the balance had first reached 3 million won. He read through the deposits and withdrawals around it again.\n\nWhatever the balance was now, the day he first passed 3 million won was still there.",
     "choices": [
       {
         "text": "Protect this money and grow it further",
-        "result_text": "He renamed his savings account ‘Do not touch,’ so he'd see the words before he tapped Transfer.\n\nWhen he'd started out with 500,000 won, the next rent payment had been his first worry. Now, when money came in, he decided to think first about how much to leave untouched.\n\n{name} closed the app without moving any money. Only the account name had changed."
+        "result_text": "He renamed his savings account \"Money I Won't Touch.\" He would see that name every time he tried to take money out.\n\nWhen he'd started out with 500,000 won, the next rent payment had been his first worry. Now, when money came in, he decided to think first about how much to leave untouched.\n\n{name} closed the app without moving any money."
       },
       {
         "text": "It's time to move more aggressively",
-        "result_text": "{name} opened the trading app and looked again at an asset he'd only watched before. Choosing an amount was easy if he thought only about the price going up.\n\nBut once he'd entered an amount, he couldn't say how much of it he could afford to lose. His finger hovered over Confirm. He didn't press it.\n\nWhen he closed the app, the amount he'd typed disappeared. He still couldn't say how much of a loss he could live with."
+        "result_text": "{name} opened the investment app and looked again at the stocks he had only been watching.\n\nAs he typed in how much to buy, he couldn't say whether he'd be all right if he lost it. He couldn't press Confirm.\n\n{name} closed the app. First he had to decide how much he could afford to lose."
       },
       {
         "text": "Record this moment",
-        "result_text": "{name} wrote down the date and balance, then took a screenshot. In the photo roll it looked like an ordinary banking screen.\n\nBeneath it he added: 'Started with 500,000 won.' He could not know whether this amount would someday look tiny or remain the largest moment of all.\n\nHe closed the note. The goal was still far away, but one piece of evidence now proved that he had begun."
+        "result_text": "{name} wrote the date and balance in his notes and took a screenshot.\n\nUnder it he wrote a short line. \"Started from 500,000 won.\" He hoped this number would look small to him one day.\n\n{name} closed his notes. The goal was still a long way off."
       }
     ]
   },
@@ -396,19 +396,19 @@
   {
     "id": "story_three_year",
     "title": "Three Years",
-    "description": "He opened the group chat. The screen's light washed over his fingertips.\n\nWedding links, housewarming photos, and airport departures took turns appearing in the group chat. People who had worn the same school uniform now answered to different addresses and titles. Each time {name} pressed Congratulations, his own three years appeared beside theirs.\n\nGangnam was still far away. His fingertip stopped over a housewarming photo, resting against the smooth screen. Yet imagining himself folding up the goal made it harder to breathe.\n\n{name} watched the chat go dark. What kept him here was less certainty than an inability to let go.",
+    "description": "Wedding invitations, housewarming photos and pictures from the airport kept coming up in the high school group chat. {name} congratulated them one by one.\n\nGangnam was still a long way off. It had been three years since he set out to make 3 billion won, and {name} had no photo to put in the chat.\n\nEven so, he hated the thought of quitting more.\n\n{name} closed the chat.",
     "choices": [
       {
-        "text": "My path is the right one. Different pace is fine.",
-        "result_text": "{name} looked through the wedding and housewarming photos again and left congratulations. Then he opened his own ledger. Erasing other people's milestones would not create a road of his own.\n\nHe wrote the balance from three years ago beside today's. The start and speed were different. Movement was still visible.\n\nHe did not yet know whether the direction was right. Under the two numbers, {name} wrote one line of next month's plan."
+        "text": "Tell himself it's all right to be slower than the others.",
+        "result_text": "{name} went back and wrote proper congratulations under the invitations and the housewarming photos. Then he opened his own ledger.\n\nHe wrote his balance from three years ago and today's balance side by side. They were very different.\n\nUnder them he wrote one thing to do next month."
       },
       {
-        "text": "I have to move faster. Three years is long enough.",
-        "result_text": "{name} marked the two years remaining and cut the plan into smaller pieces. Monthly goals became weekly goals; weekly goals became tonight's tasks.\n\nThis time, impatience seemed to have a direction. He postponed several plans and moved the alarm earlier.\n\nAs the desk calendar grew denser, other things were pushed off its edge. The gear went up. The view outside began to blur."
+        "text": "Decide to move faster for the remaining two years.",
+        "result_text": "{name} marked the remaining two years on the calendar and planned again. What he had meant to do in a month, he would do in a week.\n\nHe put off several plans and set his alarm an hour earlier.\n\nThe calendar was full. There was no time to see anyone."
       },
       {
-        "text": "Do everything I can right where I am",
-        "result_text": "Instead of another grand plan, {name} wrote down three things for today: groceries, exercise, one hour of study. When each was done, he crossed it out.\n\nThe goal remained three billion won, but the only things within reach were these three boxes. Their smallness felt comforting rather than pathetic.\n\nHe closed the list before bed."
+        "text": "Start with what he can do today.",
+        "result_text": "{name} wrote down only three things to do today. Groceries, exercise, an hour of studying. He crossed each one off as he finished it.\n\nThe goal was still 3 billion won. But he had done everything he had to do today.\n\n{name} fell asleep early that night."
       }
     ]
   },

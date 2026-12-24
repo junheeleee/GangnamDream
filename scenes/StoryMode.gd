@@ -3402,10 +3402,17 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 					or str(_current.get("id", "")) in [M23_PARENTS, W197_DEADLINE])):
 			var saved_page := int(context.get("paragraph_index", -1))
 			var saved_ratio: float = clampf(float(context.get("paragraph_type_ratio", 1.0)), 0.0, 1.0)
+			# A v4 save at either side of the return to Seoul has an exact
+			# physical page and cursor. Rewording the corridor changes the
+			# paragraph ratio, but must not move an unread arrival backwards.
+			var at_return_cut := result_phase and _is_w96_return_choice() and saved_source == 1 \
+					and saved_progress > 0.0 and saved_progress < 1.0 \
+					and ((saved_page == _result_location_cut_page and was_typing and is_zero_approx(saved_ratio)) \
+						or (saved_page + 1 == _result_location_cut_page and not was_typing and is_equal_approx(saved_ratio, 1.0)))
 			if saved_locale == LocaleManager.language and saved_page >= 0 \
 					and saved_page < _paragraphs.size() \
 					and _story_source_paragraph_index(saved_page) == saved_source \
-					and is_equal_approx(_story_source_page_progress(saved_page, saved_ratio), saved_progress):
+					and (at_return_cut or is_equal_approx(_story_source_page_progress(saved_page, saved_ratio), saved_progress)):
 				# Adjacent physical pages share an offset at the exact cut.
 				_para_index = saved_page
 				restored_type_ratio = saved_ratio
@@ -4414,6 +4421,12 @@ func _result_page_data(choice_index: int) -> Dictionary:
 			"train_anchors" if choice_index == 1 else "arrival_anchors")
 		var anchor := str(anchors.get(LocaleManager.language, ""))
 		if raw.split("\n\n").size() == 3 and not anchor.is_empty():
+			# The reply now ends on the platform. The next paragraph
+			# opens two stops later, so no empty pre-boarding page.
+			if choice_index == 1 and raw.get_slice("\n\n", 1).begins_with(anchor):
+				var onboard := _story_page_data(_fmt(raw))
+				onboard.result_location_cut_page = onboard.source_indices.find(1)
+				return onboard
 			return _split_formatted_story_page(_fmt(raw), 1, _fmt(anchor))
 		return _story_page_data(_fmt(raw))
 	if event_id == W82_HYUNSU_BUS:
@@ -4595,6 +4608,11 @@ func _first_ktx_result_pages(prose: String) -> Dictionary:
 		return _story_page_data(prose)
 	var station := str(anchors[0])
 	var cabin := str(anchors[1])
+	# The revised booking sentence includes the departure time. Keep the
+	# established station caption as its own shot, never split a name or clause.
+	var lines := prose.split("\n")
+	if lines.size() == 3 and lines[1].begins_with(cabin):
+		prose = lines[0] + "\n" + station + "\n" + lines[1] + "\n" + lines[2]
 	var station_at := prose.find(station)
 	var cabin_at := prose.find(cabin)
 	if station_at <= 0 or cabin_at < station_at + station.length() \
@@ -6535,6 +6553,8 @@ func _resolved_story_description(event: Dictionary) -> String:
 				desc_raw = YEAR_ONE_CONTINUITY.line("race_return_" + str(history.last))
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		desc_raw = RECRUIT.prose(event_id, desc_raw, false)
+	if event_id == M23_MOTHER_CALL:
+		desc_raw = _mother_call_greeting(desc_raw)
 	var desc := _fmt(_full_story_meeting_description(event_id, desc_raw))
 	# The schema does not store a current-run action echo. Gallery roots are
 	# authored without one, so a later run must not invent a new preface.
@@ -6543,6 +6563,25 @@ func _resolved_story_description(event: Dictionary) -> String:
 	if not causal_frame.is_empty():
 		desc = "[color=#9aa4b2][i]%s[/i][/color]\n%s" % [_fmt(causal_frame), desc]
 	return desc
+
+# Only Mom's standalone greeting in the hospital call uses a literal given
+# name. Work on the template so a replay uses its own name and custom input
+# is substituted exactly once, even when it contains braces.
+func _mother_call_greeting(prose: String) -> String:
+	var blocks := prose.split("\n\n")
+	if blocks.size() < 2:
+		return prose
+	var reference := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
+	var name := LocaleManager.localize_story_player_name(_story_player_display_name())
+	if name.is_empty() or name == reference:
+		return prose
+	reference += LocaleManager.story_vocative_suffix(reference)
+	var suffix := LocaleManager.story_vocative_suffix(name)
+	if blocks[1].strip_edges() in ['"%s."' % reference, "「%s」" % reference,
+			"“%s。”" % reference, "「%s。」" % reference]:
+		blocks[1] = blocks[1].replace(reference, "{name}" + suffix)
+	return "\n\n".join(blocks)
+
 
 func _full_story_meeting_description(event_id: String, description: String) -> String:
 	# The 24-week prototype keeps its dated source. The year-one demo shares
@@ -12454,7 +12493,8 @@ func _year_journal_line() -> String:
 
 
 func _quoted_reply(choice: Dictionary) -> String:
-	var text: String = _fmt(str(choice.get("result_text", "")))
+	# Inspect the template so punctuation in a custom name cannot be a reply.
+	var text := str(choice.get("result_text", ""))
 	var pairs := {"“": "”", "‘": "’", "「": "」", "『": "』", "\"": "\""}
 	var start := text.length()
 	var end := -1
@@ -12465,7 +12505,13 @@ func _quoted_reply(choice: Dictionary) -> String:
 			if right > left + 1:
 				start = left
 				end = right
-	return text.substr(start + 1, end - start - 1) if end > start else ""
+	# Straight single quotes may surround English texts. Ignore apostrophes
+	# inside names and contractions, including those inside the quoted line.
+	if text.contains("'"):
+		var quoted := RegEx.create_from_string(r"(?<![\p{L}\p{N}])'([^\n]+?)'(?![\p{L}\p{N}])").search(text)
+		if quoted != null and quoted.get_start() < start:
+			return _fmt(quoted.get_string(1))
+	return _fmt(text.substr(start + 1, end - start - 1)) if end > start else ""
 
 
 func _open_interaction_on_result_start(event_id: String, choice_index: int) -> bool:

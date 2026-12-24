@@ -81,19 +81,19 @@
   {
     "id": "arc_social_comparison",
     "title": "Old Classmate",
-    "description": "At lunch, an old laugh met {name} as soon as he opened the restaurant door. A face from his high-school class. Back then they had worn the same uniform and waited for the same final bell. He remembered them starting from the same line.\n\nHis classmate sat among colleagues in a crisp suit, choosing dishes and calling the server with the ease of someone who belonged. {name} held a meal ticket for one.\n\nTheir eyes met. The laughter at the other table stopped half a beat late. In the clink of a spoon against a bowl, both men calculated whether to acknowledge each other.",
+    "description": "At lunchtime, as {name} opened the restaurant door, he heard a laugh he knew. It was a friend from his high school class.\n\nThe friend was sitting with his coworkers in a suit. {name} was holding a meal ticket for one.\n\nTheir eyes met. The friend stopped laughing. Both of them seemed unsure whether to say hello.",
     "choices": [
       {
         "text": "\"Hey, long time no see.\"",
-        "result_text": "\"Hey. Long time no see.\"\n\nHis classmate stood at once and shook his hand. \"What are you doing these days?\" As {name} answered, the man's eyes flicked toward his employee badge and back. \"I see. That's great.\" The response was quick and impeccably polite.\n\nHe returned to his colleagues, and their laughter soon resumed. A thin skin formed over the cooling soup in front of {name}."
+        "result_text": "\"Hey, long time no see.\"\n\nThe friend got up at once and shook his hand. \"What are you up to these days?\" While {name} answered, the friend glanced at his clothes. \"Oh, I see. That's great.\"\n\nHe soon went back to his coworkers, and the laughter started again. {name}'s soup had already gone cold."
       },
       {
         "text": "Pretend not to see him",
-        "result_text": "{name} chose a corner seat and turned his back. Each time the laughter rose across the room, his spoon paused. The stainless-steel cup held a tiny, warped reflection of the other table.\n\nHe left half his meal and stood. No one called his name on the walk to the register."
+        "result_text": "{name} went to a corner table and sat with his back to them. Every time they laughed, his spoon slowed down.\n\nHe got up with half his rice still in the bowl. Nobody called his name on the way to the door."
       },
       {
-        "text": "Go over and have an honest conversation",
-        "result_text": "After the colleagues left, the two men stayed for another coffee. His classmate spoke of late nights, loans, and the sleep that had stopped coming. His voice was lower than the laughter had sounded from across the room.\n\n{name} offered some of his own story, though not all of it. They laughed once without deciding who had built the better life.\n\nOutside the restaurant, his classmate said, \"We're both still on the way, aren't we?\" Perhaps even the memory of a shared starting line had never been entirely true."
+        "text": "Go over and suggest a coffee.",
+        "result_text": "The friend sent his coworkers on ahead, and the two of them had coffee. He talked about overtime and his loan. He said he couldn't sleep well these days.\n\n{name} told him a little about himself, too. Neither of them tried to work out who was better off.\n\nWhen they said goodbye, the friend said, \"I'm glad I ran into you. I've got nobody to talk to about high school.\""
       }
     ]
   },
@@ -351,19 +351,19 @@
   {
     "id": "arc_goal_vertigo",
     "title": "The Number: 3 Billion Won",
-    "description": "It was past midnight. When the room light went out, only the spreadsheet remained. The laptop fan turned softly; the cursor blinked in the same total-assets cell.\n\n{name} stopped midway through typing three billion won into the target column. At the beginning, the number had been so large it felt weightless. Now it held the housing-cost figures and projected rates of return in his spreadsheet, and the blinking total-assets cell.\n\nStill, it did not feel real. The longer {name} stared, the more meaning drained away until only commas and zeroes remained. Was the goal getting closer, or was {name} disappearing inside the number?",
+    "description": "It was past midnight. {name} turned off the light and opened his plan on the laptop.\n\nAs he typed 3,000,000,000 into the goal cell, he stopped. When he first wrote that number down, it was so big that he hadn't really thought about it. These days, whenever he saw it, he started working out how much he had to save each month.\n\nBut after staring at it for a while, he felt he no longer knew how much money 3 billion won was. It was just a number with nine zeros.",
     "choices": [
       {
         "text": "Open the plan again",
-        "result_text": "The plan is sound, he wrote. The figures are real. Feelings are noise in the calculation. {name} began filling the empty cells one by one.\n\nChange the rate of return and the arrival date moved. Cut living costs and the line climbed a little. Inside the screen, everything had a cause and an effect.\n\nAt two in the morning, his wrist had stiffened by the time he closed the final cell. The plan was more precise. The space for why he had begun had not widened at all."
+        "result_text": "{name} filled in the blanks one by one.\n\nWhen he put in a higher return, the target date moved closer. When he cut his living costs, it moved a little closer still.\n\nHe closed the file at two in the morning. The plan was more detailed now, but he still had no answer for why it had to be 3 billion won."
       },
       {
         "text": "Just lay down to sleep.",
-        "result_text": "{name} closed the laptop and lay down. In the dark, he said \"three billion won\" aloud twice. The words had all the meaning of a stranger's password.\n\nThe refrigerator motor stopped, and a car passed somewhere in the distance. Those sounds were real in a way the goal was not.\n\nHe closed his eyes. Even if he could not feel the destination, his body would rise at the same time tomorrow. Lately, that was how he kept moving."
+        "result_text": "{name} closed the laptop and lay down. In the dark he said \"3 billion\" out loud, twice. It sounded like someone else's life.\n\nThe refrigerator went quiet, and a car passed far away.\n\n{name} closed his eyes. Whether it felt real or not, he had to get up at the same time tomorrow."
       },
       {
         "text": "Went out for some air. Walked all the way to the Han River.",
-        "result_text": "{name} put on his sneakers and walked to the Han River. Dawn wind slipped under his shirt; dew had made the bench cold. Across the water, lights stretched and trembled.\n\nThere was no target sum in the river, no rate of return. For thirty minutes, he listened to the current with his phone out.\n\nThe soles of his feet hurt on the walk back. The ache felt strangely welcome, proof that his body still existed somewhere outside the numbers."
+        "result_text": "{name} put on his sneakers and walked to the Han River. The early morning wind got in under his shirt. The bench was cold and wet with dew.\n\nFor thirty minutes {name} didn't look at his phone. He just listened to the water.\n\nOn the way back his feet hurt. It was the first time in a long while that he hadn't thought about numbers."
       }
     ]
   },
@@ -432,22 +432,22 @@
   {
     "id": "arc_father_medication",
     "title": "The Name of the Medication",
-    "description": "At seven in the evening, {name}'s phone gives a short buzz in a subway transfer corridor. It is his mother.\n\n\"Your father started taking medication. He says it's nothing serious. Don't worry.\"\n\n{name} reads it twice. What medication? Since when? What did the doctor say? His father always removes the important details first when telling people not to worry, and his mother seems to have copied the habit word for word.\n\nNo one in Changwon is asking anything of him through the screen. There is only the instruction not to worry and a blinking reply cursor. When a family says \"nothing serious\" before anyone has asked, it usually means someone is already afraid.",
+    "description": "At seven in the evening, in a subway transfer passage, his phone buzzed once. It was Mom.\n\n'Your dad's started taking some medicine. They say it's nothing serious. Don't worry.'\n\n{name} read the text twice. It didn't say what the medicine was, when he had started, or what the hospital had told them.\n\nBeing told not to worry only made him worry more. The bigger something was, the more his parents said it was nothing.",
     "description_if_known": {
-      "arc_daeun_fork_seen": "Daeun's question about leaving Seoul is still visible in the chat list when the phone gives a short buzz in the subway transfer corridor. It is his mother.\n\n\"Your father started taking medication. He says it's nothing serious. Don't worry.\"\n\n{name} reads it twice. What medication? Since when? What did the doctor say? His father always removes the important details first when telling people not to worry, and his mother seems to have copied the habit word for word.\n\nThe person who asked whether to leave Seoul waited for an answer. The person in Changwon asks nothing. The reply cursor blinks. When a family says \"nothing serious\" before anyone has asked, it usually means someone is already afraid."
+      "arc_daeun_fork_seen": "He kept thinking about Daeun saying she might leave Seoul. At seven in the evening, as he walked to change subway lines, his phone buzzed once. It was Mom.\n\n'Your dad's started taking some medicine. They say it's nothing serious. Don't worry.'\n\n{name} read the text twice. It didn't say what the medicine was, when he had started, or what the hospital had told them.\n\nBeing told not to worry only made him worry more. The bigger something was, the more his parents said it was nothing."
     },
     "choices": [
       {
       "text": "Step aside in the corridor and call Dad directly",
-      "result_text": "{name} steps out of the flow of people and calls Dad. “I saw Mom's message. Read me the medication packet first.” Paper rustles on the other end.\n\n“What good will knowing do?” Dad reads the name and directions one character at a time. When {name} asks again, he pauses for breath and says only, “They told me to take it, so I take it.”\n\n{name} lets one train pass while copying the words into Notes. When the call ends, the medication name and the time of his next call remain on the same screen."
+      "result_text": "{name} stepped out of the crowd to the wall and called Dad. \"I saw Mom's text. Read me what's on the medicine packet first.\" Paper rustled on the other end.\n\n\"What good will that do you?\" Even so, Dad read out the name of the medicine letter by letter. When {name} asked again what it was for, he only said, \"They told me to take it, so I take it.\"\n\n{name} let one train go by while he wrote the name down. After he hung up, he wrote under it when he would call next."
       },
       {
       "text": "Reply only to Mother: “Okay. Make sure he takes it.”",
-      "result_text": "{name} writes, “Okay. Make sure he takes it,” and sends it only to Mother. He erases the question about the medication just before pressing Send.\n\nWhen the train arrives, he joins the crowd. Two stops later, only Mother's read receipt has appeared. He never opens Father's chat.\n\nBy the time he reaches home, he has learned nothing new. Only the timestamp of his short answer remains in the family chat."
+      "result_text": "{name} texted Mom, 'Okay. Please take good care of him.' He started to ask what the medicine was, then deleted it.\n\nHe had gone about two stops when Mom read the text. He didn't contact Dad himself.\n\nBack home, he still didn't know what the medicine was."
       },
       {
       "text": "Book the first weekend train and send the arrival time",
-        "result_text": "{name} books the first weekend train and sends the arrival time. The fare notification appears as the round trip to Changwon enters his weekend calendar.\n\nDad replies only, “Meet me outside the station.” When {name} arrives that weekend, Dad waits beyond the gate and takes his bag first. His steps are shorter than before, but he does not hurry.\n\nAt home, the medication packet sits beside a water glass. {name} checks its name and directions himself, then chooses the return train at the table."
+        "result_text": "{name} booked the first train that weekend and sent them his arrival time.\n\nDad only answered, 'See you outside the station.' When {name} got there, Dad was already waiting outside the ticket gate. He took {name}'s bag and walked ahead, more slowly than he used to.\n\nThe medicine packet was on the table at home. {name} checked the name and the times for himself before he bought his ticket back."
       }
     ]
   },
@@ -567,22 +567,22 @@
   {
     "id": "arc_sangchul_known_offer",
     "title": "Knowing",
-    "description": "Sangchul set his coffee down and spoke.\n\n\"This is just between us, Minjun.\"\n\nHe slid a single sheet across. A property not on the market yet. Redevelopment about to be confirmed.\nTwo lines at the foot of the sheet. “Minjun’s share: 1.8 million won. Payable six months from today.”\n\n\"Trust me and go in. You won't lose.\"\n\nMinjun looked at the sheet.\nAnd he knew who this man was.\nThe man who pushed his father into that debt.\n\nAnd yet right now, the hand reaching out held a real opportunity.",
+    "description": "Sangchul put down his coffee and spoke.\n\n\"I'm only telling you this.\"\n\nHe slid a sheet of paper across. It was a redevelopment property that wasn't on the market yet, he said.\nThere were two lines at the bottom. '{name}'s share: 1.8 million won. Payable six months from today.'\n\n\"Trust me and go in. You won't lose.\"\n\n{name} looked at the paper.\nAnd he knew who this man was.\nHe was the man who had introduced Park Sangjin to Dad.\n\nEven so, his eyes kept going back to 1.8 million won.",
     "description_if_known": {
-      "sangchul_helped_with_father": "Sangchul slid a single sheet across.\nA property not on the market yet. Redevelopment about to be confirmed.\nTwo lines at the foot of the sheet. “Minjun’s share: 1.8 million won. Payable six months from today.”\n\n\"Trust me and go in. You won't lose.\"\n\nMinjun knew who this man was.\nThe man who pushed his father into that debt.\nAnd the man who got the hospital room when his father collapsed.\n\nThe same hand. The same hand was holding out an opportunity now."
+      "sangchul_helped_with_father": "Sangchul slid a sheet of paper across.\nIt was a redevelopment property that wasn't on the market yet, he said.\nThere were two lines at the bottom. '{name}'s share: 1.8 million won. Payable six months from today.'\n\n\"Trust me and go in. You won't lose.\"\n\n{name} knew who this man was.\nHe was the man who had introduced Park Sangjin to Dad.\nHe was also the man who had found Dad a room when he collapsed.\n\nThat was why {name} couldn't say no right away."
     },
     "choices": [
       {
-        "text": "Took the sheet",
-        "result_text": "He took the sheet. Sangchul smiled and wrote the payment date in his own notebook. Minjun folded the paper with the date facing out."
+        "text": "Pick up the paper.",
+        "result_text": "{name} picked up the paper. Sangchul smiled and wrote the payment date in his own notebook, too. {name} folded the sheet so that the date still showed."
       },
       {
-        "text": "Took it. His fingers caught for a second",
-        "result_text": "His finger stopped on the payment date. Only when Sangchul started to draw the sheet back did he catch its corner.\n\nThat night he brought up his father’s number, then turned the screen off."
+        "text": "Hesitate, then pick up the paper.",
+        "result_text": "{name} couldn't pick it up right away. Only when Sangchul started to take the paper back did he catch it by the corner.\n\nThat night {name} started to call Dad, then didn't."
       },
       {
         "text": "“Not this time.”",
-        "result_text": "Sangchul took the sheet back. “Why? That's not like you.”\n\nMinjun didn't answer. Sangchul didn't ask again."
+        "result_text": "Sangchul took the paper back. \"Why? That's not like you.\"\n\n{name} didn't answer. Sangchul didn't ask again."
       }
     ]
   },
@@ -1217,7 +1217,7 @@
     "choices": [
       {
       "text": "Write down one thing he will never do, and lock the note",
-        "result_text": "{name} wrote in his notes, 'I won't use anyone's name without their permission,' and locked it. There were 19 seconds left on the signal.\n\nWriting it down wouldn't finish the contract for him. But later, he wouldn't be able to say he hadn't known. {name} stepped onto the first white stripe of the crosswalk."
+        "result_text": "{name} wrote in his notes, 'I won't use anyone's name without their permission,' and locked it. There were 19 seconds left on the signal.\n\nNow he wouldn't be able to say later that he hadn't known. {name} stepped onto the first white stripe of the crosswalk."
       },
       {
         "text": "Save the 500,000-won balance from his first day in Seoul beside today's ledger",
@@ -1262,16 +1262,16 @@
   {
     "id": "arc_34_parents_visit",
     "title": "Mom and Dad Come to Seoul",
-    "description": "On the Saturday his parents come to Seoul, their train arrives at Seoul Station at five. Their return ticket to Changwon is for 9:10 that night.\n\n“We're coming to Seoul Saturday. Your mother too.”\n“What for?”\n“Do I need a reason to see your face?”\n\nAt Seoul Station, Dad checks the return ticket before anything else. Mother hands {name} a bag of side dishes. “After dinner, let us see where you live for a minute.”\n\nIt is past six when the food arrives near the station. To visit the room and make the train, they have to pay and leave now. Staying at the table gives the three of them a longer dinner, but his parents will once again leave without seeing the door where he lives. Dad puts down his chopsticks. “You decide. The train won't wait.”",
+    "description": "On the Saturday his parents come to Seoul, their train arrives at Seoul Station at five. Their return ticket to Changwon is for 9:10 that night.\n\n“We're coming to Seoul Saturday. Your mother too.”\n“What for?”\n“Do I need a reason to see your face?”\n\nAt Seoul Station, Dad checks the return ticket before anything else. Mother hands {name} a bag of side dishes. “After dinner, let us see where you live for a minute.”\n\nIt was past six when the food came at a restaurant near the station. To see the room and still make the train, they had to pay and leave now. If they took their time over dinner, his parents would go home without seeing where {name} lived. Dad put down his chopsticks. \"You decide. The train won't wait.\"",
     "description_low_mental": "On the Saturday his parents come to Seoul, their train arrives at five and their return ticket to Changwon is for 9:10 that night. {name} pushes the laundry in his room to one side. There is nowhere to put the face of a man who has not slept.\n\nAt the station, Dad asks instead of greeting him, “Are you sleeping?” “I am.” Dad studies his face longer than the answer. Mother hands him a bag of side dishes heavy enough for both hands.\n\nAt the restaurant, Mother says she wants to see his room. To visit it and make the train, they have to pay and leave now. If they stay at the table, his parents will once again return to Changwon knowing only the station and restaurant. Dad lays the return ticket on the table. “You decide whether we eat longer or see where you live.”",
     "choices": [
       {
         "text": "Stay at the table, finish dinner, and do not show them the room",
-        "result_text": "{name} orders another stew and turns his phone facedown. Mother places meat on his plate. Dad starts the story of the Changwon factory again from the beginning.\n\nAt the gate, Dad pushes the side-dish bag toward {name}. “We'll see the address next time.” While his parents tap their tickets, he never says where the room is.\n\nAfter the train leaves, sesame oil slips through the closed lids when he lifts the bag. Dinner lasted longer. The Seoul his parents know still ends at the station and restaurant."
+        "result_text": "{name} ordered one more stew and turned his phone face down. Mom put meat on his plate, and Dad started the story of the factory in Changwon all over again.\n\nAt the ticket gate Dad pushed the bag of side dishes toward {name}. \"We'll see your place next time.\" The two of them went through the gate before {name} could tell them where he lived.\n\nAfter the train left, he picked up the bag and smelled sesame oil. They had taken their time over dinner, but his parents had gone home without knowing what kind of place {name} lived in."
       },
       {
         "text": "Cut dinner short and take them to his current room",
-        "result_text": "{name} packs the remaining food and heads to his current room with his parents. Mother keeps the side-dish bag on her knees during the ride. Dad checks the return-train time twice.\n\nWhen the door opens, Mother asks where to put the side dishes. Dad removes his shoes and looks slowly around the room. “So this is where you live.” He adds neither judgment nor comfort.\n\nThe three drink a brief cup of tea from paper cups on the desk. The words they did not finish over dinner remain. His parents save the room's address in their message for the trip home."
+        "result_text": "{name} had the leftovers packed and took his parents to the room where he lived. On the way Mom held the bag of side dishes on her lap, and Dad checked the time of their train back twice.\n\nWhen the door opened, Mom asked where to put the side dishes. Dad took off his shoes and looked slowly around the room. \"So this is where you live.\" He said nothing more.\n\nThe three of them set three paper cups on the desk and drank tea. Before they went back to the station, Mom typed {name}'s address into her phone."
       }
     ]
   },

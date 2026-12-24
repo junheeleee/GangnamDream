@@ -24,7 +24,7 @@
         "result_text": "After hanging up, {name} called two real estate offices and asked about the going price."
       },
       {
-        "text": "Decide to put in all his money without checking further.",
+        "text": "Decide to put in most of his money without checking further.",
         "result_text": "{name} said yes before he could think. Manager Kim read out an account number at once."
       },
       {
@@ -51,7 +51,7 @@
   {
     "id": "cafe_cb_stole_allin",
     "title": "All In",
-    "description": "{name} opened the banking app. He hadn't checked the registry or the going price.\nHe had come this far on nothing but a number he'd sneaked a look at in a café.\n\nAll that was left was to press Confirm. If the redevelopment was real, he would make a lot of money.\nIf not, he would be broke again.",
+    "description": "{name} opened the banking app. He hadn't checked the registry or the going price.\nHe had come this far on nothing but a number he'd sneaked a look at in a café.\n\nIf he pressed Confirm, most of the money in his account would be gone. If the redevelopment was real, he would make a lot of money.\nIf not, he would have to start saving all over again.",
     "choices": [
       {
         "text": "Press Confirm.",

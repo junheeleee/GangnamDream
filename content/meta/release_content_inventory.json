@@ -591,7 +591,7 @@
         "expected_event_count": 139,
         "expected_file_count": 39,
         "expected_ids_sha256": "3e42c996696ac7b32973bc0c0cf974bc46dd29dcd69210881660af22c0646e57",
-        "expected_content_sha256": "5b6be37a58eefd9d10d0dd1acdc76b649775d86102b91ca254d3177c2b683c4b"
+        "expected_content_sha256": "d2f9cb68ce921676227ac0d46a4c10fe6eac2081ea229649ee18ede314cc245c"
       },
       "facts": [
         {
@@ -664,7 +664,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost", "arc_year1_close_father_passed"],
-        "expected_event_count": 128, "expected_file_count": 26, "expected_ids_sha256": "aacf8994d40adf3114878039239a8845ee686f2663ecb8f003256c859fc5a5fb", "expected_content_sha256": "64761898a4e19b16187ad65e38f18d3694a05f1d5a13a2c08d71a7998c695d26"
+        "expected_event_count": 129, "expected_file_count": 26, "expected_ids_sha256": "57f49e178b1ec4fe9a6379cc763545eb795877ebcd26c985d3c3d70a5c85b5b0", "expected_content_sha256": "2a373016c7c479aebc648b429964dfaed88f12b39780eb722b68552c37ed5ab2"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 122, "expected_file_count": 45, "expected_ids_sha256": "7efc7e6563926e56f5585d7e2765631395627c9b144b2d731bbf8f9a349238ab", "expected_content_sha256": "1c6180c1fcc6cfc13aa251d8f4847fc707a46c2db4e98265a9d79c9c2d0c02bd"
+        "expected_event_count": 120, "expected_file_count": 44, "expected_ids_sha256": "dff6c4bec4680783cf9a9d30ce6e88265bcc5a27993855f85b379b1df29de55c", "expected_content_sha256": "2c67594dfdbcd21393214fd2bb5b5ed817739588243ca0c428339c50184372a1"
       },
       "facts": [
         {
@@ -835,7 +835,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo", "arc_daeun_04b_future", "arc_y2_fee_invoice"],
-        "expected_event_count": 76, "expected_file_count": 44, "expected_ids_sha256": "b41298f3c1abf9c482bfd689ddade52ab22f8f0216060da22fddc854a6b1723c", "expected_content_sha256": "0b0fd87ad2502dfaed5d570741a19fe926e1bfc210264f4ddb3be20520b39430"
+        "expected_event_count": 77, "expected_file_count": 44, "expected_ids_sha256": "f33df0843ffa85c3bcaa979eb2747ab240a4b4b078c42cdd6e31580914de5d44", "expected_content_sha256": "1b07d81e896fdde99d8c628e04dcdc09eabf7957ad4b3b95bcf639e5694eecee"
       },
       "facts": [
         {
@@ -892,7 +892,7 @@
         "categories": [], "tags": [],
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
-        "expected_event_count": 80, "expected_file_count": 38, "expected_ids_sha256": "d41aa262201c404399cdd09644ee541e4c7e282bdc8ecbf94364d47778297d07", "expected_content_sha256": "0b710c9465839bfa524a8db35b353893459abced47c2ae7b7a89d9e0bf59f826"
+        "expected_event_count": 79, "expected_file_count": 38, "expected_ids_sha256": "d6361ec935ddd5d4b353cfaf232d33015ae229db0ab0a33e5972160a794e5e73", "expected_content_sha256": "31890ec4950e81dd5c4fdae4a50cdeab807aca28f8fe3b64eec41cd878de0226"
       },
       "facts": [
         {

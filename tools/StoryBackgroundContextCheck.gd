@@ -292,12 +292,12 @@ const W57_CAR := "seoul_subway_commuters_w57"
 const W57_GATE := "changwon_station_arrival_gate"
 const W57_TABLE := "changwon_home_medication_table"
 const W57_GATE_START := {
-	"ko": "주말에 도착했을 때", "en": "When {name} arrives that weekend,",
-	"ja": "週末、到着すると、", "zh-CN": "周末到了，", "zh-TW": "週末抵達時，",
+	"ko": "내려가 보니", "en": "When {name} got there,",
+	"ja": "着いてみると、", "zh-CN": "他到的时候，", "zh-TW": "他到的時候，",
 }
 const W57_CAR_START := {
-	"ko": "두 정거장을 지나는 동안", "en": "Two stops later,",
-	"ja": "二駅過ぎる間に", "zh-CN": "经过两站，", "zh-TW": "經過兩站的時間裡，",
+	"ko": "열차를 타고 두 정거장", "en": "He had gone about two stops",
+	"ja": "電車で二駅ほど", "zh-CN": "坐了大概两站地铁", "zh-TW": "坐了大概兩站地鐵",
 }
 const HYUNSU_CALL := "arc_hyunsu_new_path"
 const HYUNSU_KEYBOARD := "keyboard_phone"
@@ -363,31 +363,30 @@ const W108_CONTACT := {
 	"zh-CN": ["消息", "通话中"], "zh-TW": ["訊息", "通話中"],
 }
 const W96_ARRIVAL := {
+	"ko": "서울역에 내려", "en": "When he got off at Seoul Station", "ja": "ソウル駅で降り",
+	"zh-CN": "在首尔站下车", "zh-TW": "在首爾站下車",
+}
+# Frozen v4 source for replaying old progress independently of current copy.
+const W96_OLD_ARRIVAL := {
 	"ko": "서울역에 내려", "en": "At Seoul Station,", "ja": "ソウル駅で降り",
 	"zh-CN": "到了首尔站", "zh-TW": "在首爾站下車",
 }
-# Baseline from 6f1a763, before the isolated closing-sentence revision. The
-# hashes authenticate the whole old raw source, not just the replaced suffix.
+# 6f1a763, before the first closing-sentence edit and the later full rewrite.
 const W96_PRE_REVISION := {
-	"ko": ["열지 않은 문은 {name}이 고른 채로 남았다.", "병실 문 앞에서 돌아선 사람은 {name}이었다.",
-		"2eedebc512bf29ca530d8c3e5601992cfef0e9d45c1e6eca54258b57e913e6a2"],
-	"en": ["The unopened door remained his choice.", "He had chosen not to go into the room.",
-		"d2cbc00e8b9a6f61d26ece29f02296e0c05128c2d1033a4f5fb0d7a672cbea55"],
-	"ja": ["開けなかったドアは、{name}が選んだまま残った。", "病室のドアの前で引き返したのは、{name}だった。",
-		"305c4a037eef2f95385790dde1118cee1821ca46c26a08f23452c353488eb020"],
-	"zh-CN": ["那扇没开的门，留下来，是{name}自己选的。", "是{name}自己在那间病房的门口转身离开的。",
-		"111754333e420ff9a64e54610f590a0289339e36d3ab3480404a25a1947bcf9b"],
-	"zh-TW": ["那扇沒開的門，留下了{name}自己的選擇。", "是{name}自己從那間病房門口轉身離開的。",
-		"ae2e862275aa13e60e9751cd9130ad07670c7ecba5be5416b21b7a41add41f75"],
+	"ko": "{name}은 문손잡이에서 손을 떼었다. 엘리베이터 문이 닫히기 직전 어머니에게서 '도착했니?'가 왔다. {name}은 '복도까지 왔어요'라고 썼다가 지웠다.\n\n서울행 표를 다시 끊는 동안 병실 유리창은 복도 끝으로 밀려났다. 서울역에 내려 코트 주머니에 손을 넣자, 접히지 않은 병원 방문객 스티커가 손가락에 붙었다. 기회를 놓쳤다는 핑계도, 일이 생겼다는 핑계도 없었다. 열지 않은 문은 {name}이 고른 채로 남았다.",
+	"en": "{name} let go of the handle. Just before the elevator closed, Mother wrote, \"Did you get there?\" {name} typed, \"I made it to the corridor,\" then erased it.\n\nAs he booked a ticket to Seoul, the hospital window receded to the end of the corridor. At Seoul Station, the unused hospital visitor sticker adhered to his fingertip. There was no missed opportunity and no sudden work to use as an excuse. The unopened door remained his choice.",
+	"ja": "{name}はドアノブから手を離した。エレベーターのドアが閉まる直前、母から『着いた？』と来た。{name}は『廊下まで来ました』と書いては消した。\n\nソウル行きの切符を取り直す間に、病室の窓は廊下の奥へ押しやられた。ソウル駅で降り、コートのポケットに手を入れると、折られていない病院の面会者シールが指にくっついた。機会を逃したという言い訳も、仕事ができたという言い訳もなかった。開けなかったドアは、{name}が選んだまま残った。",
+	"zh-CN": "{name}把手从门把上拿开。电梯门合上前，母亲发来‘到了吗？’。{name}写了句‘走到走廊了’，又删掉。\n\n重新买回首尔的车票时，病房的玻璃窗被留在走廊尽头。到了首尔站，把手伸进大衣口袋，一张没折过的医院访客贴纸粘在指尖。没有错失机会的借口，也没有临时有事的借口。那扇没开的门，留下来，是{name}自己选的。",
+	"zh-TW": "{name}把手從門把上鬆開。電梯門即將關上時，母親傳來「到了嗎？」。{name}寫下「走到走廊了」，又刪掉。\n\n重新買回首爾的車票時，病房玻璃窗被推到了走廊盡頭。在首爾站下車，手伸進大衣口袋，沒有摺過的醫院訪客貼紙，黏上指尖。沒有錯過機會的藉口，也沒有臨時有事的藉口。那扇沒開的門，留下了{name}自己的選擇。"
 }
 const M23_KTX_STATION := "seoul_station_first_ktx_predawn"
 const M23_KTX_COACH := "ktx_changwon_first_train_predawn"
 const M23_KTX_ANCHORS := {
 	"ko": ["새벽 다섯 시 서울역.", "기차 안에서"],
-	"en": ["5 a.m. from Seoul Station.", "On the train"],
+	"en": ["5 a.m. from Seoul Station.", "He didn't sleep"],
 	"ja": ["明け方五時、ソウル駅。", "列車の中で"],
-	"zh-CN": ["凌晨五点，首尔站。", "在列车上"],
-	"zh-TW": ["凌晨五點，首爾站。", "在列車上"],
+	"zh-CN": ["凌晨五点，首尔站。", "在车上"],
+	"zh-TW": ["凌晨五點，首爾站。", "在車上"],
 }
 const M23_CONCOURSE := "seoul_station_parents_concourse"
 const M23_GATE := "seoul_station_parents_ticket_gate"
@@ -396,8 +395,8 @@ const M23_RESTAURANT := "restaurant"
 const M23_HOME := "current_housing"
 const M23_HOUSING := ["gosiwon", "oneroom", "apartment"]
 const M23_CUT_ANCHORS := {
-	"ko": ["{name}은 방에 널린 빨래를", "이동하는 동안"],
-	"en": ["{name} pushes the laundry", "Mother keeps the side-dish bag"],
+	"ko": ["{name}은 방에 널린 빨래를", "가는 동안 어머니는"],
+	"en": ["{name} pushes the laundry", "On the way Mom held"],
 	"ja": ["{name}は部屋に散らばった洗濯物を", "移動の間"],
 	"zh-CN": ["{name}把房里散着的衣服", "路上，母亲"],
 	"zh-TW": ["{name}把散在房裡的衣物", "路上，母親"],
@@ -3011,6 +3010,12 @@ func _check_w57_message_audio(smoke: bool = false) -> bool:
 					if not is_instance_valid(reply) or reply.name != "TypeReplyBeat":
 						_fail("W57 reply did not open before travel")
 						return false
+					var original := str((_story.get("_current") as Dictionary).choices[choice].result_text)
+					var message := str(reply.get("reply_text"))
+					if language == "en" and (message.is_empty() or not original.contains("'" + message + "'") \
+							or _story.call("_quoted_reply", {"result_text": "O'Neil replied, 'I'm here.' Then left."}) != "I'm here."):
+						_fail("W57 extracted something other than the quoted reply")
+						return false
 					reply.call("auto_complete")
 				await _wait_stable()
 				if not bool(_story.get("_pending_after_result")) or int(_story.call("_story_source_paragraph_count")) != 3:
@@ -3042,9 +3047,10 @@ func _check_w57_message_audio(smoke: bool = false) -> bool:
 						return false
 					if not smoke and choice > 0 and page == cut - 1:
 						var reply_context: Dictionary = _story.call("build_save_resume_context")
-						if not await _reload_authored_result_context(reply_context, language, 3, 1, true) \
+						var reply_source := 0 if choice == 1 else 1
+						if not await _reload_authored_result_context(reply_context, language, 3, reply_source, true) \
 								or not _expect_w57_saved_boundary(reply_context, page, false) \
-								or not _expect_w57_art(choice, 1, false) \
+								or not _expect_w57_art(choice, reply_source, false) \
 								or not _expect_w57_audio(false, "restored before travel"):
 							return false
 						expect_vibration = false
@@ -3054,7 +3060,7 @@ func _check_w57_message_audio(smoke: bool = false) -> bool:
 							var cursor: float = BGMPlayer._ambience_player.get_playback_position()
 							_story.call("_set_story_language", target)
 							await _wait_stable()
-							if LocaleManager.language != target or not _expect_w57_art(choice, 1, after_cut) \
+							if LocaleManager.language != target or not _expect_w57_art(choice, source, after_cut) \
 									or not _expect_w57_audio(false, "language switch", onboard) \
 									or (onboard and BGMPlayer._ambience_player.get_playback_position() + 0.03 < cursor):
 								return false
@@ -19196,18 +19202,12 @@ func _w96_rebind(language: String, at_station: bool) -> bool:
 func _w96_previous_prose_resume(current_raw: String, current_context: Dictionary, current_cut: int,
 		expected: Array, deferred: Array) -> bool:
 	var language := LocaleManager.language
-	var baseline: Array = W96_PRE_REVISION[language]
-	var old_suffix: String = baseline[0]
-	var replacement: String = baseline[1]
-	if not current_raw.ends_with(replacement) or current_raw.ends_with(old_suffix):
-		_fail("W96 prior-prose compatibility requires the corrected live sentence")
-		return false
-	var old_raw := current_raw.substr(0, current_raw.length() - replacement.length()) + old_suffix
-	if old_raw.sha256_text() != baseline[2]:
-		_fail("W96 reconstructed previous source did not match the independently extracted Git blob text")
+	var old_raw: String = W96_PRE_REVISION[language]
+	if current_raw == old_raw or current_raw.ends_with(old_raw.split("\n\n")[-1]):
+		_fail("W96 old prose unexpectedly restored as the live result")
 		return false
 	var old_display: String = _story.call("_fmt", old_raw)
-	var old_data: Dictionary = _story.call("_split_formatted_story_page", old_display, 1, W96_ARRIVAL[language])
+	var old_data: Dictionary = _story.call("_split_formatted_story_page", old_display, 1, W96_OLD_ARRIVAL[language])
 	var old_pages: Array = old_data.get("pages", [])
 	var indices: Array = old_data.get("source_indices", [])
 	var old_cut := int(old_data.get("result_location_cut_page", -1))
@@ -19343,7 +19343,14 @@ func _read_first_ktx(housing: String, capture: bool, smoke: bool) -> bool:
 	var authored := str(_story.call("_fmt", event["choices"][0]["result_text"]))
 	var pages: Array = (_story.get("_paragraphs") as Array).duplicate()
 	var cuts := _first_ktx_expected_cuts(pages)
-	if cuts.is_empty() or not _m23_same_prose(pages, authored):
+	var lines := authored.split("\n")
+	if lines.size() != 3:
+		_fail("expected booking, train and reason for going")
+		return false
+	# The departure label is a station cutaway, outside the original text.
+	var caption: String = M23_KTX_ANCHORS[language][0]
+	var presented := lines[0] + "\n" + caption + "\n" + lines[1] + "\n" + lines[2]
+	if cuts.is_empty() or not _m23_same_prose(pages, presented):
 		_fail("first KTX changed/lost author text or its exact location anchors")
 		return false
 	for page in range(pages.size()):
@@ -19372,7 +19379,7 @@ func _read_first_ktx(housing: String, capture: bool, smoke: bool) -> bool:
 			await _wait_stable()
 	if not capture and not smoke:
 		for stage in range(3):
-			if not await _reload_legacy_first_ktx(authored, stage, housing, expected):
+			if not await _reload_legacy_first_ktx(presented, stage, housing, expected):
 				return false
 		var different_language := "en" if language == "ko" else "ko"
 		var last_context: Dictionary = _story.call("build_save_resume_context")

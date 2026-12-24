@@ -116,19 +116,19 @@
       "sangchul_cut_ties": "Nobody picked out listings for him anymore. {name} lingered outside the estate agent’s on the corner. A photo of a shop hung crooked in the window. He had to shade the glass with his hand to see it.\n\n“Text for details.” He copied the number from the photo into his phone. To find out the terms, he’d have to start a conversation with a stranger."
     },
     "title": "The Cost of Knowing",
-    "description": "After {name}'s café meeting with Sangchul, a real-estate consultant sent a message and a proposal, saying Sangchul had passed on the contact details. The review deadline was 6 p.m.\n\nSangchul's name appeared nowhere in the attachment. {name} returned to the conversation and touched the introducer's name. Reopening the proposal put the return terms beside the e-signature field. Declining this contact would close it for good.\n\nAt the roadside, {name} supported the notebook in his palm and wrote the contact's source. Im Sangchul. The pen caught on the last stroke, deepening a black dot. The phone read 5:12 p.m. The e-signature field was still empty.",
+    "description": "After {name} brought up Park Sangjin with Sangchul at the café, a real estate consultant messaged him. He said he'd gotten the number from Sangchul, and sent an investment proposal. He wanted an answer by 6 p.m. today.\n\nSangchul's name was nowhere in the proposal. The terms were good. If he turned this one down, he probably wouldn't hear from them again.\n\nStanding at the roadside, {name} wrote in his notebook, \"Introduced by: Im Sangchul.\" It was 5:12 p.m. The e-signature field was still empty.",
     "choices": [
       {
-        "text": "Use it. This is my network now. His crimes don't transfer to me.",
-        "result_text": "{name} closed the notebook that named the source and sent the e-signature. The deal closed and the return arrived.\n\nSangchul's name was absent beside the consultant's. But {name} could not forget the introducer named in the message. At the bottom of the notebook, the source he had written that day was still there."
+        "text": "Sign it. Sangchul made the introduction, but this deal is his own.",
+        "result_text": "{name} closed the notebook and sent the e-signature. The deal went well, and the money came in.\n\nSangchul's name wasn't on the papers. In the notebook, the line \"Introduced by: Im Sangchul\" was still there."
       },
       {
-        "text": "Not doing this deal. If it came from there, it all gets cut.",
-        "result_text": "{name} declined and added one line refusing future proposals from the same introduction chain. The consultant did not ask why.\n\nAfter sending the reply, {name} deleted the contact and attachment together. On the first day in Seoul, he would not have known the source. Now he did, and closed one real door because of it."
+        "text": "Turn it down. He won't do business with anyone Sangchul introduces.",
+        "result_text": "{name} turned down the offer and wrote that he wouldn't take anything introduced by Sangchul from now on. The consultant didn't ask why.\n\n{name} deleted the contact and the attachment. He wouldn't be hearing from them again."
       },
       {
-        "text": "Do the deal — but this is the last one. The line gets drawn here.",
-        "result_text": "After sending the signature for this deal, {name} wrote that no later proposal would be accepted. The return, sent time, and refusal remained in the same conversation.\n\nCalling it the last one in silence would have proved nothing. This time another person could read the boundary. The duty to keep it arrived with the next message."
+        "text": "Take this one, and no more after it.",
+        "result_text": "{name} sent the e-signature, then wrote to the consultant that he wouldn't take any more offers.\n\nIf he only told himself it was the last time, he would probably take another. So he put it in writing where the other person could read it."
       },
       {
         "text": "Text to ask if the shop is still available to view.",
@@ -207,7 +207,7 @@
     "choices": [
       {
         "text": "\"That's great. Genuinely. You made it happen.\"",
-        "result_text": "\"That's really great. You did it all yourself, from start to finish.\"\n\nJiyeon was quiet for a moment, then laughed. \"It only feels real now that you've said it, Minjun. I didn't call just anyone today.\"\n\nHe hadn't heard her laugh in a long time. {name} asked her to tell him about the day again, from the beginning."
+        "result_text": "\"That's really great. You did it all yourself, from start to finish.\"\n\nJiyeon was quiet for a moment, then laughed. \"It only feels real now that you've said it, {name}. I didn't call just anyone today.\"\n\nHe hadn't heard her laugh in a long time. {name} asked her to tell him about the day again, from the beginning."
       },
       {
         "text": "\"Can I say I've missed you? After this long?\"",
@@ -222,7 +222,7 @@
   {
     "id": "arc_jiyeon_year4_seoul",
     "title": "Briefly in Seoul",
-    "description": "Jiyeon came up to Seoul for just two days, for a licensed agents' training course. The KTX ticket back to Busan the next day was folded in the side pocket of her bag. They met at a small place in {name}'s neighborhood.\n\nJiyeon looked out the window for a long time before she spoke. \"Seoul feels strangely unfamiliar. It's only been a year.\"\n\n\"But with you here, Minjun, it finally feels a bit like Seoul.\"\n\nShe said it as if in passing, but she kept fiddling with her paper cup. Tomorrow she had to go back down to Busan.",
+    "description": "Jiyeon came up to Seoul for just two days, for a licensed agents' training course. The KTX ticket back to Busan the next day was folded in the side pocket of her bag. They met at a small place in {name}'s neighborhood.\n\nJiyeon looked out the window for a long time before she spoke. \"Seoul feels strangely unfamiliar. It's only been a year.\"\n\n\"But with you here, {name}, it finally feels a bit like Seoul.\"\n\nShe said it as if in passing, but she kept fiddling with her paper cup. Tomorrow she had to go back down to Busan.",
     "choices": [
       {
         "text": "\"Come back soon. I’ll be waiting.\"",
@@ -275,7 +275,7 @@
   {
     "id": "arc_jiyeon_year4_seoul_daeun",
     "title": "Briefly in Seoul (Two Hearts)",
-    "description": "Jiyeon came to Seoul. Two days of continuing education for licensed agents.\n\nThe same café. Jiyeon spoke first. \"Seoul feels strangely unfamiliar. It's only been a year.\"\n\nShe took two sips of coffee and added, \"Now that I've seen you, Minjun, it finally feels a bit like Seoul.\"\n\n{name} couldn't answer right away. He thought he knew what she meant. But {name} was already seeing someone.",
+    "description": "Jiyeon came to Seoul. Two days of continuing education for licensed agents.\n\nThe same café. Jiyeon spoke first. \"Seoul feels strangely unfamiliar. It's only been a year.\"\n\nShe took two sips of coffee and added, \"Now that I've seen you, {name}, it finally feels a bit like Seoul.\"\n\n{name} couldn't answer right away. He thought he knew what she meant. But {name} was already seeing someone.",
     "choices": [
       {
         "text": "“I'm seeing someone.”",
@@ -394,19 +394,19 @@
   {
     "id": "arc_y3_truth_heard_by_father",
     "title": "The Choice Dad Heard",
-    "description": "When Dad answered, {name} did not begin by asking how he was. He named Park Sangjin, repeated that Sangchul had introduced and vouched for him, described Sangchul's reaction in the café, and said exactly what answer he had given there. He neither softened nor shortened the words he had spoken in the café.\n\nThe television went silent in Changwon. Dad did not interrupt. Even after the last sentence, he said nothing for a long time. Then he asked quietly, \"So are you all right now?\"\n\nIt was not a question about whether {name} had done right or wrong. On his desk lay whatever paper the choice had left. On the line waited the man whose guarantee had begun the debt. Only the focus of the explanation remained to be chosen.",
+    "description": "When Dad answered, {name} said what he had to say without even asking how he was. That Sangchul was the one who had introduced Park Sangjin, that he had asked Sangchul about that name at the café, and what he himself had decided to do. He left nothing out.\n\nIn Changwon the TV went quiet. Even after {name} finished, Dad said nothing for a while. Then he asked in a low voice, \"So are you all right now?\"\n\nHe didn't say {name} had done right, and he didn't say he had done wrong. {name} didn't know where to begin.",
     "choices": [
       {
-        "text": "Explain the records and his actions in chronological order",
-        "result_text": "{name} recited everything, from the case number on the paid-in-full certificate to the record now in his hands. Dad listened to the end. \"Trusting that man was my part,\" he said. \"Don't turn your choice into another piece of my debt.\"\n\nThe facts lay precisely between them. {name} never managed to say he had been afraid. The call became orderly, but his son's voice remained as dry as a report."
+        "text": "Explain from the beginning how he found out.",
+        "result_text": "{name} explained it step by step, starting with the case number on the paid-in-full certificate. Dad listened to the end, then said, \"Trusting that man was my doing. Don't turn what you chose into my debt, too.\"\n\n{name} had explained everything, but he hadn't said he'd been scared. He only realized it after he hung up."
       },
       {
         "text": "\"What I did after that was my choice. I won't make excuses.\"",
-        "result_text": "Dad drew a short breath. \"Right. If you chose it, you have to look at it.\" After a pause he added, \"That doesn't mean you have to look alone.\"\n\n{name} did not use Sangchul or the debt as an excuse. In taking responsibility back into his own sentence, he also gave up the chance to say why he had chosen that way. They remained connected in silence for a while."
+        "result_text": "Dad drew a short breath. \"Right. If you chose it, you have to look at it.\" After a pause he added, \"That doesn't mean you have to look alone.\"\n\n{name} didn't blame Sangchul, and he didn't blame the debt. The two of them stayed on the line for a while without saying anything."
       },
       {
         "text": "\"When you wrote your name in the guarantor field, what did Sangchul say?\"",
-        "result_text": "Dad was silent a long time. \"He said Park Sangjin could be trusted. Said I only had to fill in the guarantor field.\" His voice fell. \"I suppose I wanted to believe him too.\"\n\n{name} pictured the paper at the other end of the line. He finally recovered the sentence spoken over the guarantee, but the words meant to explain his own choice stopped before it. After the call ended, ‘only the guarantor field’ remained in the room."
+        "result_text": "Dad was silent a long time. \"He said Park Sangjin could be trusted. Said I only had to fill in the guarantor field.\" His voice fell. \"I suppose I wanted to believe him too.\"\n\n{name} couldn't ask any more. Even after he hung up, he kept thinking of the words \"only the guarantor's line.\""
       }
     ]
   },

@@ -752,36 +752,36 @@
   {
     "id": "arc_sangchul_03_network",
     "title": "How Gangnam Turns",
-    "description": "About a month after {name} closed his first-year ledger, Sangchul called.\n\"If you want to see that structure working in the real world, come with me this month.\"\n\nA private restaurant room in the heart of Gangnam. Business cards moved across every table, and big numbers were exchanged in soft voices. Construction firms, developers, investment syndicates. Sangchul introduced him to each one.\n\"This one's a friend of mine. Someone I'm keeping an eye on.\"\n\nOne name came up in conversation. \"What about Han Dowon Construction?\" someone asked. Sangchul changed the subject without a flicker. {name} made a point of remembering the name.\n\nOff to one side were people of a different air. 'Guaranteed returns.' 'Short-term high yield.' Spoken quietly, but the words resembled structures from the ledger.\n\nSangchul gave him a look. \"Don't mix with that lot. There's the real thing and the fake. Telling them apart is the skill.\"",
+    "description": "About a month after {name} closed his first-year ledger, Sangchul called.\n\"If you want to see for yourself how the money moves, come with me this month.\"\n\nIt was a private room in a restaurant in the middle of Gangnam. People traded business cards and talked about hundreds of millions of won as if it were nothing. Sangchul introduced him to people from construction firms, developers and investment funds, one by one.\n\"This is a friend I'm looking after.\"\n\nIn the middle of the conversation, a builder's name came up.\n\"What about Han Dowon Construction?\" someone asked. Sangchul changed the subject without a flicker. {name} made a point of remembering the name.\n\nOn one side of the room, people were saying things like \"guaranteed returns\" and \"quick, high yields\" in low voices.\n\nSangchul gave him a look. \"Don't mix with that lot. Some are real and some are fake. Telling them apart is the skill.\"",
     "description_if_known": {
-      "sangchul_truth_known": "Sangchul made the introductions. \"This is a friend of mine. Someone I'm keeping an eye on.\"\n\n{name} turned the words over in his mind.\n'Someone I'm keeping an eye on.' Had his father been introduced that way too?\n\nOne name came up: Han Dowon Construction.\nSangchul changed the subject without a flicker.\n\nHe knew what that name meant now.\nThe hardest part was sitting there and pretending he didn't."
+      "sangchul_truth_known": "Sangchul introduced {name} to the others. \"This is a friend I'm looking after.\"\n\nHad he introduced Dad to people that way, too?\n\nIn the middle of the conversation someone brought up Han Dowon Construction.\nSangchul changed the subject without a flicker.\n\n{name} knew now what that name meant.\nIt was hard to sit there as if he knew nothing."
     },
     "choices": [
       {
-        "text": "Stay beside Sangchul and take each card",
-        "result_text": "He took a card from everyone Sangchul introduced.\nJust listening, he could tell how much the information in this room was worth.\nIt wasn't the buildings that made Gangnam work. It was the people behind them.\n{name} had just got a foot in the door."
+        "text": "Stay beside Sangchul and take each card.",
+        "result_text": "{name} stayed beside Sangchul and took the cards one by one.\nPeople talked about what was going up where and who was buying land, things that hadn't been on the news.\nBack home he counted eleven cards.\nIn the order he'd received them, he wrote beside each name what that person had talked about."
       },
       {
-        "text": "Drift toward the corner, toward the people talking guaranteed returns",
-        "result_text": "Their words were sweet. Concrete figures, a plausible structure.\nThe longer {name} listened, the faster his heart beat.\n\nOn the way out, Sangchul said quietly,\n\"Those people — a lot of them get hauled in a few years later.\nAnd the people around them go down with them.\"\n{name} nodded. A little late."
+        "text": "Go over to the people talking about \"guaranteed returns.\"",
+        "result_text": "What they said was tempting. The numbers were specific and sounded right.\nAs {name} listened, his heart beat faster.\n\nOn the way out, Sangchul said quietly,\n\"A lot of people like that get arrested a few years later.\nAnd whoever was standing next to them goes down, too.\"\n{name} nodded, a little late."
       }
     ]
   },
   {
     "id": "arc_sangchul_casino_invite",
     "title": "The Casino Invitation",
-    "description": "It was a text, not a call. Two short messages sat beneath Sangchul's name.\n\n\"How does this weekend sound? A few of us are going to Jeongseon Casino.\"\n\"I'll arrange the ride. I've found us seats near the tables, so just come and take it easy.\"\n\nThe room sounded exactly as it had a moment ago, but the words on the screen seemed to carry a different temperature. Jeongseon. Chips. Businesspeople. It smelled like the kind of door Sangchul had promised to open.\n\nMoney he could bring and money he could afford to lose were not the same sum. Who put him at the table might matter as much as what he put on it.\n\nWithout answering, {name} checked his balance.",
+    "description": "It was a text, not a call. Two short messages sat beneath Sangchul's name.\n\n\"How does this weekend sound? A few of us are going to Jeongseon Casino.\"\n\"I'll arrange the ride. I've found us seats near the tables, so just come and take it easy.\"\n\nJeongseon Casino. Businesspeople. They had to be the ones Sangchul had said he would introduce someday.\n\nEven if Sangchul paid for the ride, {name} would have to bring his own money to spend there. He had never thought about how much he could afford to lose.\n\nWithout answering, {name} checked his balance.",
     "description_if_known": {
-      "sangchul_truth_known": "It was a text, not a call. Two short messages sat beneath Sangchul's name.\n\n\"How does this weekend sound? A few of us are going to Jeongseon Casino.\"\n\"I'll arrange the ride. I've found us seats near the tables, so just come and take it easy.\"\n\nNow that {name} knew the truth, that phrase - take it easy - caught in his mind. What broke Dad had also begun with someone arranging the room and introducing a man worth trusting.\n\nCasino. Money. Network. Sangchul's world. This time the question was whether to enter it as his guest while knowing how it worked.\n\nWithout answering, {name} checked his balance."
+      "sangchul_truth_known": "It was a text, not a call. Two short messages sat beneath Sangchul's name.\n\n\"How does this weekend sound? A few of us are going to Jeongseon Casino.\"\n\"I'll arrange the ride. I've found us seats near the tables, so just come and take it easy.\"\n\n\"Take it easy\" bothered him. Dad, too, had trusted someone Sangchul introduced, and signed as guarantor.\n\nThis time, {name} didn't know who Sangchul meant to introduce him to.\n\nWithout answering, {name} checked his balance."
     },
     "choices": [
       {
         "text": "\"Who else is going?\" - ask about the people first",
-        "result_text": "As soon as he sent the question, the read marker vanished. Sangchul replied as though he had been waiting, listing professions before names.\n\nTwo people in development, one small-business owner, and one other acquaintance Sangchul said would be joining them.\n\nThe final line was short. \"I've known all of them a long time.\""
+        "result_text": "Sangchul read it right away and answered. He wrote what they did before he wrote their names.\n\nTwo from a property developer, one who ran his own business, and one friend of Sangchul's.\n\nOne last line followed. \"I've known them all for years.\""
       },
       {
         "text": "Work out what the trip will really cost",
-        "result_text": "He looked up the route and the last ride home, then listed what he would wear and what he would carry as separate expenses.\n\nEven if Sangchul covered the ride, sitting at a table empty-handed felt impossible. Being invited did not turn money he could not afford into money he could.\n\nThe calculation left one question: not whether he could go, but how much he could lose and still come home."
+        "result_text": "{name} looked up the way to Jeongseon and the time he could be back, and wrote down separately how much money to take.\n\nEven if Sangchul paid for the ride, sitting at a table would cost money. Being invited didn't give him money he didn't have.\n\nHow much could he lose before he stopped and came home? {name} couldn't settle on an amount."
       }
     ]
   },
@@ -816,9 +816,9 @@
   {
     "id": "arc_sangchul_casino_decision",
     "title": "The Reply",
-    "description": "The cursor blinked in the reply box.\n\nHis balance sat on one side. On the other was the seat Sangchul had saved. It would take only seconds to say yes. Behind that answer waited a mountain road, a table, and the eyes of strangers.\n\nDeclining would not close the door. Accepting would not tell him what he would see before he came back through it.\n\n{name} read the message once without the words take it easy. What remained was the invitation.",
+    "description": "{name} had the reply window open but hadn't typed a single letter.\n\nHe only had to write that he'd go. But he couldn't quite picture himself at a casino table with people he had never met.\n\nHe didn't think Sangchul would stop contacting him if he said no.\n\n'Just come and take it easy.' {name} read Sangchul's text once more.",
     "description_if_known": {
-      "sangchul_truth_known": "The cursor blinked in the reply box.\n\nHis balance sat on one side. On the other was the seat Sangchul had saved. Now {name} knew what kinds of doors this man had opened before. Accepting would not mean being tricked inside.\n\nDeclining would not erase what he knew. Accepting would not protect his boundary for him.\n\n{name} read the message once without the words take it easy."
+      "sangchul_truth_known": "{name} had the reply window open but hadn't typed a single letter.\n\nHe only had to write that he'd go. But {name} knew now that Sangchul was the one who used to introduce people to Park Sangjin.\n\nSaying no wouldn't undo that. If he went, he would have to keep his wits about him.\n\n'Just come and take it easy.' {name} read Sangchul's text once more."
     },
     "choices": [
       {
@@ -1109,19 +1109,19 @@
   {
     "id": "arc_father_03_hospital",
     "title": "Mom's Call",
-    "description": "Four days after his parents returned from Seoul, Mom called.\n\n\"Minjun.\"\n\nHer voice carried what neither of them had said at dinner.\n\nDad had collapsed. The doctors said it could be a warning sign of a stroke. He was in the ER at Changwon Sungsim Hospital. He was stable now, conscious and talking.\n\n\"No surgery. They're admitting him and won't decide when he can come home until they've seen how he does. The doctor said... he needs to take care of himself from now on. It could happen again.\"\n\n{name} remembered Dad's face from their last meeting. He'd come all the way to Seoul and still said he was fine. His hand shook for a moment.",
+    "description": "Four days after his parents returned from Seoul, Mom called.\n\n\"Minjun.\"\n\nMom didn't sound like herself.\n\nDad had collapsed, she said. The doctors called it a warning sign that comes before a stroke. He was in the ER at Changwon Sungsim Hospital now, conscious and able to talk.\n\n\"No surgery. They're admitting him and won't decide when he can come home until they've seen how he does. The doctor said... he needs to take care of himself from now on. It could happen again.\"\n\nEven when he came to Seoul, all Dad had said was that he was fine. {name}'s hand was shaking, and he had to take a better grip on the phone.",
     "choices": [
       {
         "text": "Book the first KTX to Changwon",
-        "result_text": "{name} booked the first KTX to Changwon. 5 a.m. from Seoul Station.\nOn the train, tried to picture Dad's face.\nHe clasped his hands in his lap. Each sway of the train pressed his knuckles together."
+        "result_text": "{name} booked the first KTX to Changwon, leaving Seoul Station at five in the morning.\nHe didn't sleep at all on the train.\nHe wouldn't be able to relax until he saw for himself that Dad was really all right."
       },
       {
-        "text": "“I'll come on the weekend.”",
-        "result_text": "\"I'll come on the weekend.\"\nMom went quiet for a moment.\n\"Yeah. I called because I thought your dad would worry a lot.\"\nSomething buried under those words.\n{name} hung up, then thought about how far away the weekend felt."
+        "text": "\"I'll come this weekend.\"",
+        "result_text": "\"I'll come this weekend.\"\nMom was quiet for a moment.\n\"All right. I just thought you ought to know.\"\n{name} hung up and looked at the calendar. The weekend was still days away."
       },
       {
         "text": "Send money to help with the hospital bill",
-        "result_text": "{name} sent money to help with the hospital bill.\nMom said, \"Thank you.\"\nDad would ask who had sent it.\n{name} decided not to think about what Mom would tell him."
+        "result_text": "{name} sent money to help with the hospital bill.\nMom said, \"Thank you.\"\nWhat would she say if Dad asked where the money came from? {name} decided not to think about it."
       },
       {
         "text": "Ask Sangchul whether he knows anyone at a hospital",
@@ -1134,10 +1134,10 @@
   {
     "id": "arc_father_04_visit",
     "title": "Changwon",
-    "description": "Changwon Sungsim Hospital, Room 301. {name} checked Mother's message again in the third-floor corridor. The air smelled of disinfectant. Through the narrow window, Dad sat at the edge of the bed and asked a nurse, \"Can I go back to the factory Monday?\" She shook her head before she answered. Dad said nothing and looked toward the smokestacks outside.\n\nThe hands that had worked a factory floor all his life kept smoothing the blanket even here. {name} held the handle without moving. The time spent coming down and the six years he could no longer avoid overlapped across one palm.\n\nThe trip from Seoul had taken nearly three hours. Opening the door would take one second. Dad still did not know his son was there.",
+    "description": "Changwon Sungsim Hospital, Room 301. {name} checked Mother's message again in the third-floor corridor. The air smelled of disinfectant. Through the narrow window, Dad sat at the edge of the bed and asked a nurse, \"Can I go back to the factory Monday?\" She shook her head before she answered. Dad said nothing and looked toward the smokestacks outside.\n\nEven on the blanket Dad's hands wouldn't keep still, and he kept smoothing out the creases. {name} took hold of the door handle but couldn't open it right away. If he went in, he felt, they would have to talk about the last six years.\n\nHe had come nearly three hours from Seoul, and he couldn't open one door. Dad still didn't know his son was there.",
     "description_if_known": {
-      "arc_sangchul_03_seen": "Outside Room 301 at Changwon Sungsim Hospital, {name} checked his phone. A message sent by a contact he had met through Sangchul, when the train reached Daejeon on the way down, was still on the screen: \"A seat opened tonight. You can come straight back to Seoul, right?\"\n\nThe third-floor corridor smelled of disinfectant. Through the narrow window, Dad asked a nurse, \"Can I go back to the factory Monday?\" She shook her head. Dad said nothing and looked toward the smokestacks outside.\n\nWhen {name} touched the handle, the phone buzzed again: \"Please answer by seven.\" The trip from Seoul had taken nearly three hours. Opening the door would take one second. Dad still did not know his son was there.",
-      "y2_hospital_weekend_visited": "Room 301 at Changwon Sungsim Hospital. The third-floor corridor smelled of the same disinfectant as that Saturday. Through the narrow window {name} could see the bedside cabinet. The ticket he had left was still on top, Dad's reading glasses holding it down.\n\nDad sat at the edge of the bed and asked a nurse, \"Can I go back to the factory Monday?\" She shook her head before she answered. Dad said nothing and looked toward the smokestacks outside.\n\nThat day, all Dad had said was \"You came.\" {name} had managed to open the door. Today needed the words after that. He put his hand on the handle. Dad did not yet know his son had come again."
+      "arc_sangchul_03_seen": "Outside Room 301 at Changwon Sungsim Hospital, {name} checked his phone. A message sent by a contact he had met through Sangchul, when the train reached Daejeon on the way down, was still on the screen: \"A seat opened tonight. You can come straight back to Seoul, right?\"\n\nThe third-floor corridor smelled of disinfectant. Through the narrow window, Dad asked a nurse, \"Can I go back to the factory Monday?\" She shook her head. Dad said nothing and looked toward the smokestacks outside.\n\nAs {name} put his hand on the door handle, the phone buzzed again. 'Please reply by seven.' He had come nearly three hours from Seoul, and here he was outside the room, still getting messages from Seoul. Dad still didn't know his son was there.",
+      "y2_hospital_weekend_visited": "Room 301 at Changwon Sungsim Hospital. The third-floor corridor smelled of the same disinfectant as that Saturday. Through the narrow window {name} could see the bedside cabinet. The ticket he had left was still on top, Dad's reading glasses holding it down.\n\nDad sat at the edge of the bed and asked a nurse, \"Can I go back to the factory Monday?\" She shook her head before she answered. Dad said nothing and looked toward the smokestacks outside.\n\nLast Saturday all Dad had said was, \"You're here.\" Today {name} wanted to be the one to speak first. He put his hand on the door handle. Dad still didn't know his son had come again."
     },
     "choices": [
       {
@@ -1154,7 +1154,7 @@
       },
       {
         "text": "Return to Seoul without going into the hospital room",
-        "result_text": "{name} let go of the handle. Just before the elevator closed, Mother wrote, \"Did you get there?\" {name} typed, \"I made it to the corridor,\" then erased it.\n\nAs he booked a ticket to Seoul, the hospital window receded to the end of the corridor. At Seoul Station, the unused hospital visitor sticker adhered to his fingertip. There was no missed opportunity and no sudden work to use as an excuse. He had chosen not to go into the room."
+        "result_text": "{name} took his hand off the door handle. In the elevator, a text came from Mom. 'Are you there yet?' {name} typed, 'I got as far as the hallway,' and deleted it.\n\nHe went to the station and bought another ticket to Seoul. When he got off at Seoul Station and put his hand in his coat pocket, he found the visitor sticker from the hospital. There was no excuse to make. {name} had come back because he couldn't open the door."
       }
     ]
   },
