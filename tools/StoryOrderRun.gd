@@ -24,6 +24,7 @@ const ORDER_CHOICE_CUES := {
 	"arc_y5_final_offer_jiyeon_reference": ["", "지연", ""],
 	"arc_year2_close": ["", "만나", ""],
 	"callback_jiyeon_together_pressure": ["", "지연"],
+	"callback_keeps_records_echo": ["", ""],
 }
 
 var _last_bill := -1
