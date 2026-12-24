@@ -1985,3 +1985,7 @@ review.html에 screens2의 장면·선택 266장과 sign4의 직접 쓰기·결�
 - 별도 AI 검토자가 14장과 기존 자료 및 게임 화면을 보고 두 인물의 구분과 재혁의 연차별 인상을 확인했다. 외국인 플레이어를 대상으로 한 식별 시험과 실물 패드 확인은 남아 있다.
 - build/schedule731/jaehyuk63/review.html에서 전후 비교와 흑백·작은 화면 보기를 제공한다. frames.log와 other.log에서 13장면씩 다섯 언어 1280×800, 한국어·영어 1280×720을 검사했다. control, transfer, wait, phone50의 test.log에 패드·마우스 모의 입력 40건, preview/frames에 역 앞 사진 전후의 채도 복귀 기록을 보관했다.
 - combined.json에 영향 검사 146개 통과를 기록했다. 역 앞 채도 조정 뒤 컴파일, 실제 대화 재생, 배경·이름표 등 관련 검사 11개를 다시 통과했다. 다음에는 원격 검사 성공과 새 사용자 요청을 확인하고 지연 「20분」 연결 전 자동 응답 비교를 계속한다.
+
+### 2026-12-24 [~] 착수 · 마지막 해의 새벽과 아버지 부고
+
+PR #122 f20ba46c9의 PLAYED5 원고를 검토한다. 만지는 파일은 content/events*의 arc_chapter_themes, arc_drama, arc_events, arc_year3_drama, callback_events_10, callback_events_6, gambling_narrative, racetrack_events, story_events 다섯 언어, 번역·분량·등급 원장과 파생 문서, tools/chapter4_causal_route_audit.py, chapter5_human_reject_audit.py, Chapter5HumanRejectCheck.gd, 관련 장면 검사의 인용, 연출 시점과 작업 기록이다. PLAYED4의 계약 33편은 이미 5언어 원고와 금요일 기한 보충까지 일치한다. 188주 부고는 생전 기억·열차 통화·약속의 앞뒤와 선택 결과를 따로 검토한다. 수치와 조건, 옛 저장은 유지한다.
