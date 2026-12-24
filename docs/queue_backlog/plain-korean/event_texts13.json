@@ -1,0 +1,544 @@
+{
+ "habit_race_saturday": {
+  "/description": {
+   "ko": "토요일 오후, 과천 경마장에 왔다. 매표소 앞에 줄이 길었다.\n\n구경만 하려고 왔는데, {name}은 어느새 전광판에서 아는 말 이름을 찾고 있었다.",
+   "en": "On Saturday afternoon he came to the racetrack in Gwacheon. The line at the ticket office was long.\n\nHe had only meant to watch, but before he knew it, {name} was looking for a horse's name he knew on the board.",
+   "ja": "土曜の午後、クァチョンの競馬場に来た。券売所の前には長い列ができていた。\n\n見るだけのつもりで来たのに、{name}はいつの間にか電光掲示板で知っている馬の名前を探していた。",
+   "zh-CN": "周六下午，来到了果川赛马场。售票处前排着长队。\n\n本来只想看看，{name}却不知不觉在电子屏上找起了认识的马名。",
+   "zh-TW": "週六下午，來到了果川賽馬場。售票處前排著長隊。\n\n本來只想看看，{name}卻不知不覺在電子看板上找起了認識的馬名。"
+  },
+  "/description_cycle/0": {
+   "ko": "토요일 오후, 과천 경마장. 그늘진 자리는 벌써 다 찼다. {name}은 햇볕이 드는 계단에 앉았다.\n\n앞줄에 앉은 아저씨가 전광판을 보다가 혀를 찼다. “아까 살걸.”",
+   "en": "Saturday afternoon at the Gwacheon racetrack. All the seats in the shade were taken. {name} sat on the steps in the sun.\n\nA man in the row ahead looked at the board and clicked his tongue. \"Should've bought it before.\"",
+   "ja": "土曜の午後、クァチョンの競馬場。日陰の席はもう全部埋まっていた。{name}は日の当たる階段に座った。\n\n前の列のおじさんが電光掲示板を見て舌打ちした。「さっき買っとけばよかった」",
+   "zh-CN": "周六下午，果川赛马场。阴凉的座位早就坐满了。{name}坐在晒得到太阳的台阶上。\n\n前排的大叔看着电子屏，啧了一声。“刚才该买的。”",
+   "zh-TW": "週六下午，果川賽馬場。陰涼的座位早就坐滿了。{name}坐在曬得到太陽的台階上。\n\n前排的大叔看著電子看板，嘖了一聲。「剛才該買的。」"
+  },
+  "/description_cycle/1": {
+   "ko": "토요일 오후, 과천 경마장. 매표소 옆 쓰레기통에 버린 마권이 가득했다. 전부 누군가 맞을 줄 알고 산 것이었다.\n\n그런데도 매표소 앞 줄은 아까보다 길어져 있었다.",
+   "en": "Saturday afternoon at the Gwacheon racetrack. The trash can by the ticket office was full of discarded tickets. Someone had bought each of them expecting to win.\n\nEven so, the line was longer than before.",
+   "ja": "土曜の午後、クァチョンの競馬場。券売所の横のごみ箱は、捨てられた馬券でいっぱいだった。どれも、誰かが当たると思って買ったものだ。\n\nそれでも、券売所の前の列はさっきより長くなっていた。",
+   "zh-CN": "周六下午，果川赛马场。售票处旁的垃圾桶里塞满了扔掉的马票。每一张，都是有人以为会中才买的。\n\n可是，售票处前的队伍比刚才更长了。",
+   "zh-TW": "週六下午，果川賽馬場。售票處旁的垃圾桶裡塞滿了扔掉的馬票。每一張，都是有人以為會中才買的。\n\n可是，售票處前的隊伍比剛才更長了。"
+  },
+  "/description_cycle/2": {
+   "ko": "토요일 오후, 과천 경마장. 비가 그친 뒤라 경주로가 질었다.\n\n옆에 선 사람들이 젖은 땅에서 잘 뛰는 말은 따로 있다고 했다. {name}은 어떤 말인지 듣고 싶어서 조금 가까이 갔다.",
+   "en": "Saturday afternoon at the Gwacheon racetrack. The rain had stopped, and the track was muddy.\n\nThe people next to him said some horses ran better on wet ground. {name} moved a little closer to hear which ones.",
+   "ja": "土曜の午後、クァチョンの競馬場。雨がやんだばかりで、コースはぬかるんでいた。\n\n隣に立っている人たちが、ぬれた馬場でよく走る馬は別にいると話していた。{name}はどの馬なのか聞きたくて、少し近づいた。",
+   "zh-CN": "周六下午，果川赛马场。雨刚停，跑道很泥泞。\n\n旁边的人说，有些马在湿地上跑得特别好。{name}想听听是哪几匹，往前凑了凑。",
+   "zh-TW": "週六下午，果川賽馬場。雨剛停，跑道很泥濘。\n\n旁邊的人說，有些馬在濕地上跑得特別好。{name}想聽聽是哪幾匹，往前湊了湊。"
+  },
+  "/description_cycle/3": {
+   "ko": "토요일 오후, 과천 경마장. 아이를 목말 태운 남자가 옆에 섰다. 말들이 지나갈 때마다 아이가 손을 흔들었다.\n\n남자는 말은 안 보고 손에 든 마권만 보고 있었다.",
+   "en": "Saturday afternoon at the Gwacheon racetrack. A man with a child on his shoulders stood next to {name}. The child waved every time the horses went by.\n\nThe man wasn't watching the horses. He was looking at the ticket in his hand.",
+   "ja": "土曜の午後、クァチョンの競馬場。子どもを肩車した男が隣に立った。馬が通るたびに、子どもが手を振った。\n\n男は馬を見ずに、手に持った馬券ばかり見ていた。",
+   "zh-CN": "周六下午，果川赛马场。一个男人让孩子骑在肩上，站到了旁边。马群每次跑过，孩子都挥手。\n\n男人没有看马，只盯着手里的马票。",
+   "zh-TW": "週六下午，果川賽馬場。一個男人讓孩子騎在肩上，站到了旁邊。馬群每次跑過，孩子都揮手。\n\n男人沒有看馬，只盯著手裡的馬票。"
+  },
+  "/description_cycle/4": {
+   "ko": "토요일 오후, 과천 경마장. 경주가 막 끝났는지 관람대가 시끄러웠다. 소리를 지르는 사람도 있고, 말없이 일어나 나가는 사람도 있었다.\n\n다음 경주까지는 시간이 조금 있었다. {name}은 주머니에 든 돈을 세어 봤다.",
+   "en": "Saturday afternoon at the Gwacheon racetrack. A race must have just ended, because the stands were loud. Some people were shouting. Others stood up and left without a word.\n\nThere was a little time before the next race. {name} counted the money in his pocket.",
+   "ja": "土曜の午後、クァチョンの競馬場。レースが終わったばかりなのか、スタンドは騒がしかった。叫んでいる人もいれば、黙って立ち上がって出ていく人もいた。\n\n次のレースまで、少し時間があった。{name}はポケットのお金を数えてみた。",
+   "zh-CN": "周六下午，果川赛马场。一场比赛好像刚结束，看台上闹哄哄的。有人在喊叫，也有人一声不吭地起身离开。\n\n离下一场还有点时间。{name}数了数口袋里的钱。",
+   "zh-TW": "週六下午，果川賽馬場。一場比賽好像剛結束，看台上鬧哄哄的。有人在喊叫，也有人一聲不吭地起身離開。\n\n離下一場還有點時間。{name}數了數口袋裡的錢。"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 줄 맨 뒤에 섰다. 앞사람이 든 신문에는 볼펜으로 친 동그라미가 가득했다.",
+   "en": "{name} joined the end of the line. The newspaper in the hands of the person ahead was covered in ballpoint circles.",
+   "ja": "{name}は列の一番後ろに並んだ。前の人が持っている新聞は、ボールペンの丸だらけだった。",
+   "zh-CN": "{name}排到了队伍最后。前面那人手里的报纸上，画满了圆珠笔圈。",
+   "zh-TW": "{name}排到了隊伍最後。前面那人手裡的報紙上，畫滿了原子筆圈。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 경마장을 나왔다. 등 뒤에서 함성이 들렸다.\n\n어느 말이 이겼는지는 찾아보지 않기로 했다.",
+   "en": "{name} left the racetrack. He heard the crowd roar behind him.\n\nHe decided not to look up which horse had won.",
+   "ja": "{name}は競馬場を出た。背中のほうから歓声が聞こえた。\n\nどの馬が勝ったのかは、調べないことにした。",
+   "zh-CN": "{name}离开了赛马场。身后传来一阵欢呼。\n\n哪匹马赢了，他决定不去查。",
+   "zh-TW": "{name}離開了賽馬場。身後傳來一陣歡呼。\n\n哪匹馬贏了，他決定不去查。"
+  }
+ },
+ "habit_race_regular": {
+  "/description": {
+   "ko": "토요일 아침, 알람이 울리기도 전에 눈이 떠졌다. 다른 날에는 없는 일이었다.\n\n{name}은 과천행 4호선에 앉아 어젯밤에 받아 둔 출주표를 봤다.\n\n‘오늘은 잠깐만 보고 오자.’ 지난번에도 그렇게 생각하고 저녁까지 있었다.",
+   "en": "On Saturday morning he woke up before the alarm. That never happened on other days.\n\n{name} sat on Line 4 to Gwacheon and looked at the race card he had downloaded the night before.\n\n'I'll only stay a little while today.' He had thought the same last time and stayed until evening.",
+   "ja": "土曜の朝、アラームが鳴る前に目が覚めた。ほかの日にはないことだった。\n\n{name}はクァチョン行きの4号線に座って、昨夜ダウンロードした出走表を見た。\n\n「今日は少し見るだけにしよう」前もそう思って、夕方までいた。",
+   "zh-CN": "周六早上，闹钟还没响就醒了。别的日子从来不会这样。\n\n{name}坐在开往果川的4号线上，看着昨晚下载好的出赛表。\n\n“今天看一会儿就回来。”上次他也是这么想的，结果待到了傍晚。",
+   "zh-TW": "週六早上，鬧鐘還沒響就醒了。別的日子從來不會這樣。\n\n{name}坐在開往果川的4號線上，看著昨晚下載好的出賽表。\n\n「今天看一會兒就回來。」上次他也是這麼想的，結果待到了傍晚。"
+  },
+  "/description_cycle/0": {
+   "ko": "토요일 아침, 과천행 4호선에는 빈자리가 많았다. {name}은 휴대폰 메모를 열었다. 경마로 딴 돈과 잃은 돈을 적어 두는 메모였다.\n\n합계는 일부러 내지 않고 있었다.",
+   "en": "On Saturday morning, Line 4 to Gwacheon had plenty of empty seats. {name} opened a note on his phone. It was where he wrote down what he won and lost on the races.\n\nHe had been avoiding adding it up.",
+   "ja": "土曜の朝、クァチョン行きの4号線は空席が多かった。{name}はスマホのメモを開いた。競馬で勝ったお金と負けたお金を書いておくメモだった。\n\n合計は、わざと出さないでいた。",
+   "zh-CN": "周六早上，开往果川的4号线上空位很多。{name}打开手机备忘录。里面记着赛马赢了多少、输了多少。\n\n总数，他一直故意没算。",
+   "zh-TW": "週六早上，開往果川的4號線上空位很多。{name}打開手機備忘錄。裡面記著賽馬贏了多少、輸了多少。\n\n總數，他一直故意沒算。"
+  },
+  "/description_cycle/1": {
+   "ko": "토요일 아침, 과천행 4호선. 맞은편에 앉은 할아버지도 출주표를 보고 있었다.\n\n눈이 마주치자 할아버지가 고개를 까딱했다. 지난번에도 본 얼굴이었다.",
+   "en": "Saturday morning on Line 4 to Gwacheon. The old man sitting across from {name} was looking at a race card, too.\n\nWhen their eyes met, the old man gave him a nod. {name} had seen that face last time, too.",
+   "ja": "土曜の朝、クァチョン行きの4号線。向かいに座ったおじいさんも出走表を見ていた。\n\n目が合うと、おじいさんが軽くうなずいた。前にも見た顔だった。",
+   "zh-CN": "周六早上，开往果川的4号线。对面坐着的老爷爷也在看出赛表。\n\n目光对上时，老爷爷朝他点了点头。那张脸，上次也见过。",
+   "zh-TW": "週六早上，開往果川的4號線。對面坐著的老爺爺也在看出賽表。\n\n目光對上時，老爺爺朝他點了點頭。那張臉，上次也見過。"
+  },
+  "/description_cycle/2": {
+   "ko": "토요일 아침, 집을 나서면서 오늘은 조금만 쓰기로 했다.\n\n과천행 4호선에 앉고 나니, 지난번에도 똑같은 말을 했던 게 생각났다.",
+   "en": "On Saturday morning, leaving home, {name} decided to spend only a little today.\n\nOnce he sat down on Line 4 to Gwacheon, he remembered saying the very same thing last time.",
+   "ja": "土曜の朝、家を出ながら、今日は少しだけ使うことにした。\n\nクァチョン行きの4号線に座ってから、前にもまったく同じことを言ったのを思い出した。",
+   "zh-CN": "周六早上出门时，他决定今天只花一点点。\n\n坐上开往果川的4号线，才想起上次也说过一模一样的话。",
+   "zh-TW": "週六早上出門時，他決定今天只花一點點。\n\n坐上開往果川的4號線，才想起上次也說過一模一樣的話。"
+  },
+  "/description_cycle/3": {
+   "ko": "토요일 아침, 4호선이 과천에 가까워지자 출주표를 든 사람이 하나둘 늘었다.\n\n아무도 말은 안 했지만, 다들 어디서 내릴지 알 것 같았다.",
+   "en": "On Saturday morning, as Line 4 got closer to Gwacheon, more and more people were holding race cards.\n\nNobody said anything, but {name} could tell where they would all get off.",
+   "ja": "土曜の朝、4号線がクァチョンに近づくと、出走表を持った人が増えてきた。\n\n誰も何も言わなかったが、みんながどこで降りるのか分かる気がした。",
+   "zh-CN": "周六早上，4号线快到果川时，拿着出赛表的人渐渐多了起来。\n\n谁也没说话，可大家会在哪里下车，好像都看得出来。",
+   "zh-TW": "週六早上，4號線快到果川時，拿著出賽表的人漸漸多了起來。\n\n誰也沒說話，可大家會在哪裡下車，好像都看得出來。"
+  },
+  "/description_cycle/4": {
+   "ko": "토요일 아침, 과천행 4호선에서 문자가 왔다. 오늘 뭐 하냐고 묻는 아는 사람의 문자였다.\n\n{name}은 볼일이 있다고 답했다. 무슨 볼일인지는 쓰지 않았다.",
+   "en": "On Saturday morning, on Line 4 to Gwacheon, a text came. Someone he knew was asking what he was doing today.\n\n{name} answered that he had something to take care of. He didn't write what it was.",
+   "ja": "土曜の朝、クァチョン行きの4号線でメッセージが来た。今日は何をしているのかと聞く、知り合いからのメッセージだった。\n\n{name}は用事があると返した。何の用事なのかは書かなかった。",
+   "zh-CN": "周六早上，在开往果川的4号线上来了条短信。是认识的人问他今天做什么。\n\n{name}回说有事要办。是什么事，他没写。",
+   "zh-TW": "週六早上，在開往果川的4號線上來了條簡訊。是認識的人問他今天做什麼。\n\n{name}回說有事要辦。是什麼事，他沒寫。"
+  },
+  "/choices/0/text": {
+   "ko": "오늘도 경마장에 간다",
+   "en": "Go to the racetrack again today",
+   "ja": "今日も競馬場に行く",
+   "zh-CN": "今天也去赛马场",
+   "zh-TW": "今天也去賽馬場"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 경마공원역에서 내렸다. 이제는 표지판을 안 봐도 길을 알았다.",
+   "en": "{name} got off at Seoul Racecourse Park Station. He no longer needed the signs to find his way.",
+   "ja": "{name}は競馬公園駅で降りた。もう案内板を見なくても道が分かった。",
+   "zh-CN": "{name}在赛马公园站下了车。现在不看指示牌，也认得路了。",
+   "zh-TW": "{name}在賽馬公園站下了車。現在不看指示牌，也認得路了。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 다음 역에서 내려 반대편 승강장 의자에 앉았다.\n\n집에 가면 뭘 하지. 토요일이 갑자기 길게 느껴졌다.",
+   "en": "{name} got off at the next station and sat on a bench on the opposite platform.\n\nWhat would he do at home? Saturday suddenly felt long.",
+   "ja": "{name}は次の駅で降りて、反対側のホームの椅子に座った。\n\n家に帰って何をしよう。土曜日が急に長く感じられた。",
+   "zh-CN": "{name}在下一站下车，坐到了对面站台的椅子上。\n\n回家做什么呢。周六一下子显得好长。",
+   "zh-TW": "{name}在下一站下車，坐到了對面月台的椅子上。\n\n回家做什麼呢。週六一下子顯得好長。"
+  }
+ },
+ "habit_portfolio_regular": {
+  "/description": {
+   "ko": "새벽 3시에 잠이 깼다. {name}은 몇 시인지 보려고 휴대폰을 들었다가 증권 앱을 열었다.\n\n국내 장은 닫혀 있었다. 숫자는 어젯밤에 본 그대로였다.",
+   "en": "{name} woke up at 3 a.m. He picked up his phone to check the time and opened the trading app instead.\n\nThe Korean market was closed. The numbers were just as he had seen them last night.",
+   "ja": "午前3時に目が覚めた。{name}は時間を見ようとスマホを取って、証券アプリを開いた。\n\n国内の市場は閉まっていた。数字は昨夜見たままだった。",
+   "zh-CN": "凌晨3点醒了。{name}拿起手机想看看几点，却打开了证券应用。\n\n国内市场已经收盘。数字和昨晚看到的一样。",
+   "zh-TW": "凌晨3點醒了。{name}拿起手機想看看幾點，卻打開了證券App。\n\n國內市場已經收盤。數字和昨晚看到的一樣。"
+  },
+  "/description_cycle/0": {
+   "ko": "새벽 2시. 충전기 줄이 짧아서 {name}은 벽 쪽에 바짝 붙어 누워 휴대폰을 봤다.\n\n관심 종목을 맨 위부터 맨 아래까지 봤다. 그러고는 다시 맨 위로 올라갔다.",
+   "en": "2 a.m. The charger cord was short, so {name} lay right up against the wall to look at his phone.\n\nHe went through his watchlist from top to bottom. Then he went back to the top.",
+   "ja": "午前2時。充電コードが短いので、{name}は壁にぴったりくっついて横になり、スマホを見た。\n\n気になる銘柄を一番上から一番下まで見た。そして、また一番上に戻った。",
+   "zh-CN": "凌晨2点。充电线太短，{name}紧贴着墙躺着看手机。\n\n他把自选股从最上面看到最下面。然后又回到最上面。",
+   "zh-TW": "凌晨2點。充電線太短，{name}緊貼著牆躺著看手機。\n\n他把自選股從最上面看到最下面。然後又回到最上面。"
+  },
+  "/description_cycle/1": {
+   "ko": "새벽 4시, 해외 시장 소식이 알림으로 왔다. {name}은 자다 깨서 기사를 끝까지 읽었다.\n\n다 읽고 나서야 자기가 관심 있는 종목 얘기가 아니라는 걸 알았다.",
+   "en": "At 4 a.m. a notification came about overseas markets. Half asleep, {name} read the article to the end.\n\nOnly then did he realize it had nothing to do with the stocks he followed.",
+   "ja": "午前4時、海外市場のニュースが通知で来た。{name}は寝ぼけたまま、記事を最後まで読んだ。\n\n読み終わってから、自分の気になる銘柄の話ではないと気づいた。",
+   "zh-CN": "凌晨4点，手机推送了海外市场的消息。{name}迷迷糊糊地把报道读到了最后。\n\n读完才发现，说的根本不是他关注的股票。",
+   "zh-TW": "凌晨4點，手機推送了海外市場的訊息。{name}迷迷糊糊地把報導讀到了最後。\n\n讀完才發現，說的根本不是他關注的股票。"
+  },
+  "/description_cycle/2": {
+   "ko": "새벽 3시, 창밖에서 배달 오토바이 소리가 났다. 이 시간에 깨어 있는 사람이 또 있었다.\n\n그 사람은 일을 하는 중이었고, {name}은 아까 본 숫자를 또 보고 있었다.",
+   "en": "At 3 a.m. he heard a delivery motorbike outside. Someone else was awake at this hour.\n\nThat person was working. {name} was looking at the same numbers again.",
+   "ja": "午前3時、窓の外で配達のバイクの音がした。この時間に起きている人が、ほかにもいた。\n\nその人は仕事中で、{name}はさっき見た数字をまた見ていた。",
+   "zh-CN": "凌晨3点，窗外传来送货摩托车的声音。这个时间，还有别人醒着。\n\n那个人在工作，而{name}又在看刚才看过的数字。",
+   "zh-TW": "凌晨3點，窗外傳來送貨機車的聲音。這個時間，還有別人醒著。\n\n那個人在工作，而{name}又在看剛才看過的數字。"
+  },
+  "/description_cycle/3": {
+   "ko": "꿈에서도 증권 앱을 보고 있었다. 빨간 숫자가 계속 올라가는 꿈이었다.\n\n새벽 4시에 깨자마자 {name}은 앱을 열었다. 꿈과는 달랐다.",
+   "en": "Even in his dream he was looking at the trading app. The red numbers kept climbing.\n\n{name} woke at 4 a.m. and opened the app at once. It wasn't like the dream.",
+   "ja": "夢の中でも証券アプリを見ていた。赤い数字がどんどん上がっていく夢だった。\n\n午前4時に目が覚めるとすぐ、{name}はアプリを開いた。夢とは違っていた。",
+   "zh-CN": "连做梦都在看证券应用。梦里红色的数字一直往上涨。\n\n凌晨4点一醒，{name}就打开了应用。和梦里不一样。",
+   "zh-TW": "連做夢都在看證券App。夢裡紅色的數字一直往上漲。\n\n凌晨4點一醒，{name}就打開了App。和夢裡不一樣。"
+  },
+  "/description_cycle/4": {
+   "ko": "새벽 2시, 이제 그만 자려고 휴대폰을 머리맡에 놨다. 5분도 안 돼서 다시 집었다.\n\n그사이에 바뀐 건 없었다.",
+   "en": "At 2 a.m. he put the phone by his pillow to finally get some sleep. Less than 5 minutes later he picked it up again.\n\nNothing had changed.",
+   "ja": "午前2時、もう寝ようとスマホを枕元に置いた。5分もたたないうちに、また手に取った。\n\nその間に変わったことは何もなかった。",
+   "zh-CN": "凌晨2点，他把手机放到枕边，打算睡了。不到5分钟又拿了起来。\n\n这期间什么都没变。",
+   "zh-TW": "凌晨2點，他把手機放到枕邊，打算睡了。不到5分鐘又拿了起來。\n\n這期間什麼都沒變。"
+  },
+  "/description_if_known/last_board_gain": {
+   "ko": "지난번에 이익을 보고 판 종목이 있었다. {name}은 자다 말고 그 종목이 그 뒤로 어떻게 됐는지 찾아봤다.\n\n팔길 잘했다는 말을 듣고 싶었다. 물어볼 사람은 없었다.",
+   "en": "There was a stock he had sold at a profit last time. In the middle of the night, {name} looked up what had happened to it since.\n\nHe wanted to hear that he had been right to sell. There was no one to ask.",
+   "ja": "前に利益を出して売った銘柄があった。{name}は夜中に起きて、その銘柄があのあとどうなったのか調べた。\n\n売ってよかったと言ってほしかった。聞ける人はいなかった。",
+   "zh-CN": "上次有只股票赚了钱卖掉了。{name}半夜醒来，查了查它后来怎么样了。\n\n他想听人说一句“卖得好”。可没有人可以问。",
+   "zh-TW": "上次有支股票賺了錢賣掉了。{name}半夜醒來，查了查它後來怎麼樣了。\n\n他想聽人說一句「賣得好」。可沒有人可以問。"
+  },
+  "/description_if_known/last_board_loss": {
+   "ko": "지난번에 손해를 보고 판 종목이 있었다. {name}은 새벽에 깨서 그 종목부터 찾았다.\n\n팔고 나서 올랐으면 어떡하지. 그게 제일 무서웠다.",
+   "en": "There was a stock he had sold at a loss last time. {name} woke before dawn and looked for that one first.\n\nWhat if it had gone up after he sold it? That scared him the most.",
+   "ja": "前に損をして売った銘柄があった。{name}は夜明け前に目が覚めて、まずその銘柄を探した。\n\n売ったあとに上がっていたらどうしよう。それが一番怖かった。",
+   "zh-CN": "上次有只股票亏着卖掉了。{name}凌晨醒来，先去找那只股票。\n\n要是卖了以后又涨了怎么办。他最怕的就是这个。",
+   "zh-TW": "上次有支股票虧著賣掉了。{name}凌晨醒來，先去找那支股票。\n\n要是賣了以後又漲了怎麼辦。他最怕的就是這個。"
+  },
+  "/description_if_known/last_board_concentrated": {
+   "ko": "지난번에 가진 돈을 거의 다 한 종목에 넣었다. 그날부터 자다가 자꾸 깼다.\n\n{name}은 그 종목만 봤다. 다른 건 눈에 들어오지 않았다.",
+   "en": "Last time he had put almost all his money into one stock. Since that day he kept waking up at night.\n\n{name} looked only at that stock. He didn't notice anything else.",
+   "ja": "前に、持っているお金をほとんど一つの銘柄に入れた。その日から、夜中に何度も目が覚めた。\n\n{name}はその銘柄だけを見た。ほかのものは目に入らなかった。",
+   "zh-CN": "上次他把手里的钱几乎都投进了一只股票。从那天起，夜里老是醒。\n\n{name}只看那只股票。别的都看不进去。",
+   "zh-TW": "上次他把手裡的錢幾乎都投進了一支股票。從那天起，夜裡老是醒。\n\n{name}只看那支股票。別的都看不進去。"
+  },
+  "/choices/0/result_text": {
+   "ko": "‘이것만 보고 자자.’ 아까도 그렇게 말했다.\n\n맨 아래까지 내린 {name}은 어느새 맨 위부터 다시 보고 있었다.",
+   "en": "'Just this, then sleep.' He had said that earlier, too.\n\n{name} reached the bottom and found himself starting again from the top.",
+   "ja": "「これだけ見て寝よう」さっきもそう言った。\n\n一番下まで見た{name}は、いつの間にかまた一番上から見ていた。",
+   "zh-CN": "“看完这个就睡。”刚才他也是这么说的。\n\n翻到最下面的{name}，不知不觉又从最上面看了起来。",
+   "zh-TW": "「看完這個就睡。」剛才他也是這麼說的。\n\n翻到最下面的{name}，不知不覺又從最上面看了起來。"
+  },
+  "/choices/1/result_text": {
+   "ko": "앱을 지우자 휴대폰 첫 화면에 빈칸이 하나 생겼다.\n\n{name}은 습관처럼 그 자리를 눌러 봤다. 아무것도 열리지 않았다.",
+   "en": "When he deleted the app, an empty space appeared on his home screen.\n\nOut of habit, {name} tapped that spot. Nothing opened.",
+   "ja": "アプリを消すと、スマホの最初の画面に空きが一つできた。\n\n{name}は癖でその場所を押してみた。何も開かなかった。",
+   "zh-CN": "删掉应用后，手机首页空出了一格。\n\n{name}习惯性地点了点那个位置。什么也没打开。",
+   "zh-TW": "刪掉App後，手機主畫面空出了一格。\n\n{name}習慣性地點了點那個位置。什麼也沒打開。"
+  }
+ },
+ "habit_portfolio_check": {
+  "/description": {
+   "ko": "일요일 밤, {name}은 증권 앱을 켰다. 내일 아침에 장이 열리면 뭘 할지 미리 정해 두고 싶었다.\n\n그런데 볼수록 정하기가 어려웠다.",
+   "en": "On Sunday night, {name} opened the trading app. He wanted to decide in advance what to do when the market opened in the morning.\n\nBut the longer he looked, the harder it was to decide.",
+   "ja": "日曜の夜、{name}は証券アプリを開いた。明日の朝、市場が開いたらどうするか、先に決めておきたかった。\n\nところが、見れば見るほど決められなくなった。",
+   "zh-CN": "周日晚上，{name}打开了证券应用。他想先定好，明早开盘后要怎么做。\n\n可是越看越定不下来。",
+   "zh-TW": "週日晚上，{name}打開了證券App。他想先定好，明早開盤後要怎麼做。\n\n可是越看越定不下來。"
+  },
+  "/description_cycle/0": {
+   "ko": "일요일 밤, 증권 앱의 차트는 금요일에 멈춰 있었다.\n\n{name}은 그걸 알면서도 관심 종목을 하나씩 다 눌러 봤다.",
+   "en": "On Sunday night, the charts in the trading app had stopped at Friday.\n\n{name} knew that, and still he tapped every stock on his watchlist.",
+   "ja": "日曜の夜、証券アプリのチャートは金曜日で止まっていた。\n\n{name}はそれを知っていながら、気になる銘柄を一つずつ全部押してみた。",
+   "zh-CN": "周日晚上，证券应用里的图表停在周五。\n\n{name}明明知道，还是把自选股一只一只全点了一遍。",
+   "zh-TW": "週日晚上，證券App裡的圖表停在週五。\n\n{name}明明知道，還是把自選股一支一支全點了一遍。"
+  },
+  "/description_cycle/1": {
+   "ko": "일요일 밤, 설거지를 하다 말고 증권 앱을 켰다. 젖은 손으로 누르는 바람에 엉뚱한 종목이 열렸다.\n\n처음 보는 회사였다. {name}은 거기가 뭘 하는 회사인지 한참 읽었다.",
+   "en": "On Sunday night, {name} stopped in the middle of the dishes and opened the trading app. His hands were wet, and the wrong stock opened.\n\nIt was a company he had never heard of. He read for a long time about what it did.",
+   "ja": "日曜の夜、皿洗いの途中で証券アプリを開いた。ぬれた手で押したせいで、関係のない銘柄が開いた。\n\n初めて見る会社だった。{name}は、そこが何をしている会社なのか、長いこと読んだ。",
+   "zh-CN": "周日晚上，碗洗到一半，他打开了证券应用。手是湿的，点错了，打开了别的股票。\n\n是一家没见过的公司。{name}看了很久，想弄清楚那是做什么的。",
+   "zh-TW": "週日晚上，碗洗到一半，他打開了證券App。手是濕的，點錯了，打開了別的股票。\n\n是一家沒見過的公司。{name}看了很久，想弄清楚那是做什麼的。"
+  },
+  "/description_cycle/2": {
+   "ko": "일요일 밤, 증권 앱에서 알림이 왔다. 이번 주에 실적 발표와 금리 발표가 있다고 했다.\n\n처음에는 무슨 말인지도 몰랐던 알림이었다. 이제 {name}은 날짜부터 확인했다.",
+   "en": "On Sunday night, a notification came from the trading app. There would be earnings reports and an interest rate announcement this week.\n\nAt first he hadn't even known what these notices meant. Now {name} checked the dates first.",
+   "ja": "日曜の夜、証券アプリから通知が来た。今週は決算発表と金利の発表があるという。\n\n最初は何のことかも分からなかった通知だ。今の{name}は、まず日付を確かめた。",
+   "zh-CN": "周日晚上，证券应用发来提醒，说这周有财报和利率公布。\n\n刚开始时，他连这些提醒说的是什么都看不懂。现在，{name}会先看日期。",
+   "zh-TW": "週日晚上，證券App發來提醒，說這週有財報和利率公布。\n\n剛開始時，他連這些提醒說的是什麼都看不懂。現在，{name}會先看日期。"
+  },
+  "/description_if_known/last_board_gain": {
+   "ko": "일요일 밤, 계좌를 열었다.\n\n지난번에 판 종목은 이익이었다. {name}은 그 금액을 다시 보고 나서 다음에 살 종목을 찾기 시작했다.",
+   "en": "On Sunday night he opened his account.\n\nThe stock he sold last time had made a profit. {name} looked at the amount again, then started looking for the next one to buy.",
+   "ja": "日曜の夜、口座を開いた。\n\n前に売った銘柄は利益が出ていた。{name}はその金額をもう一度見てから、次に買う銘柄を探し始めた。",
+   "zh-CN": "周日晚上，他打开了账户。\n\n上次卖掉的股票赚了钱。{name}又看了看那个金额，然后开始找下一只要买的股票。",
+   "zh-TW": "週日晚上，他打開了帳戶。\n\n上次賣掉的股票賺了錢。{name}又看了看那個金額，然後開始找下一支要買的股票。"
+  },
+  "/description_if_known/last_board_loss": {
+   "ko": "일요일 밤, 계좌를 열었다.\n\n지난번에 판 종목은 손해였다. {name}은 이번에는 꼭 만회하고 싶었다.",
+   "en": "On Sunday night he opened his account.\n\nThe stock he sold last time had lost money. This time {name} badly wanted to make it back.",
+   "ja": "日曜の夜、口座を開いた。\n\n前に売った銘柄は損だった。{name}は、今度こそ取り返したかった。",
+   "zh-CN": "周日晚上，他打开了账户。\n\n上次卖掉的股票亏了钱。{name}这次一定要赚回来。",
+   "zh-TW": "週日晚上，他打開了帳戶。\n\n上次賣掉的股票虧了錢。{name}這次一定要賺回來。"
+  },
+  "/description_if_known/last_board_concentrated": {
+   "ko": "일요일 밤, 계좌를 열었다.\n\n지난번에 돈을 거의 다 한 종목에 넣었다. 그 종목만 보면 되니까 편했다. 그만큼 무섭기도 했다.",
+   "en": "On Sunday night he opened his account.\n\nLast time he had put almost all his money into one stock. It was easy to have only one to watch. It was just as frightening.",
+   "ja": "日曜の夜、口座を開いた。\n\n前に、お金をほとんど一つの銘柄に入れた。その銘柄だけ見ていればいいので楽だった。その分、怖くもあった。",
+   "zh-CN": "周日晚上，他打开了账户。\n\n上次他把钱几乎都投进了一只股票。只看那一只就行，倒是省事。可也一样让人害怕。",
+   "zh-TW": "週日晚上，他打開了帳戶。\n\n上次他把錢幾乎都投進了一支股票。只看那一支就行，倒是省事。可也一樣讓人害怕。"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 주문 화면을 열었다. 뭘 얼마나 사고팔지는 이제부터 정해야 했다.",
+   "en": "{name} opened the order screen. Now he had to decide what to buy or sell, and how much.",
+   "ja": "{name}は注文画面を開いた。何をどれだけ売り買いするかは、これから決めなければならなかった。",
+   "zh-CN": "{name}打开了委托页面。买卖什么、买卖多少，现在才开始想。",
+   "zh-TW": "{name}打開了委託頁面。買賣什麼、買賣多少，現在才開始想。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 앱을 닫고 불을 껐다. 내일 봐도 늦지 않을 것 같았다.",
+   "en": "{name} closed the app and turned off the light. It could probably wait until tomorrow.",
+   "ja": "{name}はアプリを閉じて、明かりを消した。明日見ても遅くはない気がした。",
+   "zh-CN": "{name}关掉应用，熄了灯。明天再看应该也不晚。",
+   "zh-TW": "{name}關掉App，熄了燈。明天再看應該也不晚。"
+  }
+ },
+ "habit_casino_trip": {
+  "/description": {
+   "ko": "셔틀버스가 산을 넘자 카지노 건물이 보였다. 주변은 캄캄한데 거기만 환했다.\n\n왕복 차비와 휴게소 밥값으로 벌써 3만 원을 썼다. 아직 들어가지도 않았는데.",
+   "en": "When the shuttle bus crossed the mountain, the casino came into view. Everything around it was dark. Only that building was bright.\n\nThe round-trip fare and a meal at the rest stop had already cost 30,000 won. He hadn't even gone in yet.",
+   "ja": "シャトルバスが山を越えると、カジノの建物が見えた。周りは真っ暗なのに、そこだけ明るかった。\n\n往復の運賃とサービスエリアの食事代で、もう3万ウォン使っていた。まだ中に入ってもいないのに。",
+   "zh-CN": "班车翻过山，看到了赌场大楼。四周漆黑，只有那里灯火通明。\n\n往返车费加上服务区的饭钱，已经花了3万韩元。人还没进去呢。",
+   "zh-TW": "班車翻過山，看到了賭場大樓。四周漆黑，只有那裡燈火通明。\n\n往返車費加上服務區的餐費，已經花了3萬韓元。人還沒進去呢。"
+  },
+  "/description_cycle/0": {
+   "ko": "셔틀버스가 서자 사람들이 서둘러 내렸다. 늦게 들어간다고 손해 보는 것도 아닌데 다들 걸음이 빨랐다.\n\n{name}도 어느새 빨리 걷고 있었다. 왕복 차비와 밥값으로 오늘도 3만 원이 들었다.",
+   "en": "When the shuttle bus stopped, people hurried off. Nobody would lose anything by going in late, but they all walked fast.\n\nBefore he knew it, {name} was walking fast, too. The round-trip fare and a meal had cost 30,000 won again today.",
+   "ja": "シャトルバスが止まると、みんな急いで降りた。遅く入ったからといって損をするわけでもないのに、誰もが早足だった。\n\n{name}もいつの間にか早足になっていた。往復の運賃と食事代で、今日も3万ウォンかかった。",
+   "zh-CN": "班车一停，大家就急着下车。晚点进去又不会吃亏，可每个人都走得很快。\n\n不知不觉，{name}也加快了脚步。往返车费加饭钱，今天又花了3万韩元。",
+   "zh-TW": "班車一停，大家就急著下車。晚點進去又不會吃虧，可每個人都走得很快。\n\n不知不覺，{name}也加快了腳步。往返車費加餐費，今天又花了3萬韓元。"
+  },
+  "/description_cycle/1": {
+   "ko": "고개를 넘는 동안 귀가 먹먹했다. 셔틀버스 옆자리 아주머니가 껌을 하나 줬다. “처음이에요?”\n\n{name}은 아니라고 했다. 왕복 차비와 밥값은 이번에도 3만 원이었다.",
+   "en": "His ears felt blocked as they crossed the pass. The woman in the next seat on the shuttle bus gave him a stick of gum. \"First time?\"\n\n{name} said no. The round-trip fare and a meal had come to 30,000 won again.",
+   "ja": "峠を越える間、耳がつまった感じがした。シャトルバスの隣の席のおばさんが、ガムを一つくれた。「初めて？」\n\n{name}は違うと答えた。往復の運賃と食事代は、今回も3万ウォンだった。",
+   "zh-CN": "翻山的时候耳朵发闷。班车上邻座的阿姨给了他一片口香糖。“第一次来？”\n\n{name}说不是。往返车费加饭钱，这次也是3万韩元。",
+   "zh-TW": "翻山的時候耳朵發悶。班車上鄰座的阿姨給了他一片口香糖。「第一次來？」\n\n{name}說不是。往返車費加餐費，這次也是3萬韓元。"
+  },
+  "/description_cycle/2": {
+   "ko": "주차장에 돌아가는 셔틀버스 시간표가 붙어 있었다. 막차 시간에 누가 볼펜으로 밑줄을 그어 놨다.\n\n왕복 차비와 밥값으로 3만 원을 썼다. 그냥 돌아가면 그 돈이 아까울 것 같았다.",
+   "en": "The timetable for the return shuttle bus was posted in the parking lot. Someone had underlined the last departure in pen.\n\nThe round-trip fare and a meal had cost 30,000 won. If he just went back, it would feel like a waste.",
+   "ja": "駐車場に、帰りのシャトルバスの時刻表が貼ってあった。最終の時間に、誰かがボールペンで線を引いていた。\n\n往復の運賃と食事代で3万ウォン使った。このまま帰ったら、そのお金がもったいない気がした。",
+   "zh-CN": "停车场贴着回程班车的时刻表。有人用圆珠笔在末班车时间下面画了线。\n\n往返车费加饭钱花了3万韩元。就这么回去的话，总觉得这钱白花了。",
+   "zh-TW": "停車場貼著回程班車的時刻表。有人用原子筆在末班車時間下面畫了線。\n\n往返車費加餐費花了3萬韓元。就這麼回去的話，總覺得這錢白花了。"
+  },
+  "/description_cycle/3": {
+   "ko": "셔틀버스에서 자다가 깨니 벌써 고한이었다.\n\n{name}은 오늘 쓸 돈을 다시 세어 봤다. 왕복 차비와 밥값으로 3만 원을 써서, 그만큼 줄어 있었다.",
+   "en": "He had fallen asleep on the shuttle bus, and when he woke up they were already in Gohan.\n\n{name} counted the money he had set aside for today. The round-trip fare and a meal had taken 30,000 won of it.",
+   "ja": "シャトルバスで寝てしまい、目が覚めるともうコハンだった。\n\n{name}は今日使うお金を数え直した。往復の運賃と食事代で3万ウォン使ったので、その分減っていた。",
+   "zh-CN": "在班车上睡着了，醒来已经到了古汗。\n\n{name}又数了数今天要用的钱。往返车费加饭钱花掉3万韩元，少了这么多。",
+   "zh-TW": "在班車上睡著了，醒來已經到了古汗。\n\n{name}又數了數今天要用的錢。往返車費加餐費花掉3萬韓元，少了這麼多。"
+  },
+  "/description_cycle/4": {
+   "ko": "{name}이 내린 셔틀버스에 돌아가는 사람들이 올라탔다. 웃는 사람은 거의 없었다.\n\n왕복 차비와 밥값으로 3만 원을 썼다. 이따가 저 자리에 앉을 때는 어떤 얼굴일까.",
+   "en": "People going home got on the shuttle bus {name} had just left. Hardly any of them were smiling.\n\nThe round-trip fare and a meal had cost 30,000 won. What would his own face look like when he sat in one of those seats later?",
+   "ja": "{name}が降りたシャトルバスに、帰る人たちが乗り込んだ。笑っている人はほとんどいなかった。\n\n往復の運賃と食事代で3万ウォン使った。あとであの席に座るとき、自分はどんな顔をしているだろう。",
+   "zh-CN": "{name}下来的班车，坐上了要回去的人。几乎没有人在笑。\n\n往返车费加饭钱花了3万韩元。等会儿坐到那个位子上时，自己会是什么表情呢。",
+   "zh-TW": "{name}下來的班車，坐上了要回去的人。幾乎沒有人在笑。\n\n往返車費加餐費花了3萬韓元。等會兒坐到那個位子上時，自己會是什麼表情呢。"
+  },
+  "/description_if_known/shuttle_last_entered": {
+   "ko": "셔틀버스에서 내리자 회전문 너머로 보안 검색대가 보였다. 지난번에는 저기를 지나 안으로 들어갔다.\n\n이번에도 왕복 차비와 밥값으로 3만 원이 들었다. {name}은 회전문 앞에서 잠깐 섰다.",
+   "en": "When he got off the shuttle bus, he could see the security gate beyond the revolving door. Last time he had gone through it and inside.\n\nThe round-trip fare and a meal had cost 30,000 won this time, too. {name} stopped for a moment in front of the revolving door.",
+   "ja": "シャトルバスを降りると、回転ドアの向こうに保安検査場が見えた。前は、あそこを通って中に入った。\n\n今回も、往復の運賃と食事代で3万ウォンかかった。{name}は回転ドアの前で少し立ち止まった。",
+   "zh-CN": "下了班车，隔着旋转门能看到安检口。上次他就是从那里进去的。\n\n这次往返车费加饭钱也花了3万韩元。{name}在旋转门前停了一下。",
+   "zh-TW": "下了班車，隔著旋轉門能看到安檢口。上次他就是從那裡進去的。\n\n這次往返車費加餐費也花了3萬韓元。{name}在旋轉門前停了一下。"
+  },
+  "/description_if_known/shuttle_last_waited": {
+   "ko": "셔틀버스에서 내리자 매점 옆 벤치가 보였다. 지난번에는 저기서 40분이나 돌아가는 차를 기다렸다.\n\n이번에도 왕복 차비와 밥값으로 3만 원이 들었다. 또 저기 앉아 있을 거면 왜 왔을까.",
+   "en": "When he got off the shuttle bus, he saw the bench by the snack shop. Last time he had waited there for 40 minutes for the bus back.\n\nThe round-trip fare and a meal had cost 30,000 won this time, too. If he was only going to sit there again, why had he come?",
+   "ja": "シャトルバスを降りると、売店の横のベンチが見えた。前は、あそこで40分も帰りのバスを待った。\n\n今回も、往復の運賃と食事代で3万ウォンかかった。またあそこに座るだけなら、どうして来たのだろう。",
+   "zh-CN": "下了班车，看到了小卖部旁的长椅。上次他在那里等回程的车，等了40分钟。\n\n这次往返车费加饭钱也花了3万韩元。要是又去坐在那里，何必来呢。",
+   "zh-TW": "下了班車，看到了販賣部旁的長椅。上次他在那裡等回程的車，等了40分鐘。\n\n這次往返車費加餐費也花了3萬韓元。要是又去坐在那裡，何必來呢。"
+  },
+  "/choices/0/result_text": {
+   "ko": "보안 검색대를 지나자 기계 소리가 한꺼번에 들렸다. 옆 사람이 하는 말도 잘 안 들렸다.",
+   "en": "Past the security gate, the noise of the machines hit him all at once. He could hardly hear the person next to him.",
+   "ja": "保安検査場を過ぎると、機械の音が一度に聞こえてきた。隣の人の声もよく聞こえなかった。",
+   "zh-CN": "过了安检，机器的声音一下子涌了过来。连旁边的人说话都听不清。",
+   "zh-TW": "過了安檢，機台的聲音一下子湧了過來。連旁邊的人說話都聽不清。"
+  },
+  "/choices/1/result_text": {
+   "ko": "다음 셔틀버스까지는 40분이 남아 있었다.\n\n{name}은 매점에서 캔커피를 사서 벤치에 앉았다. 커피가 다 식을 때까지 회전문 쪽은 보지 않았다.",
+   "en": "There were 40 minutes until the next shuttle bus.\n\n{name} bought a can of coffee at the snack shop and sat on the bench. He didn't look at the revolving door until the coffee had gone cold.",
+   "ja": "次のシャトルバスまで40分あった。\n\n{name}は売店で缶コーヒーを買って、ベンチに座った。コーヒーが冷めるまで、回転ドアのほうは見なかった。",
+   "zh-CN": "离下一班车还有40分钟。\n\n{name}在小卖部买了罐咖啡，坐到长椅上。直到咖啡凉透，他都没往旋转门那边看。",
+   "zh-TW": "離下一班車還有40分鐘。\n\n{name}在販賣部買了罐咖啡，坐到長椅上。直到咖啡涼透，他都沒往旋轉門那邊看。"
+  }
+ },
+ "habit_casino_regular": {
+  "/description": {
+   "ko": "셔틀버스 창밖으로 사북의 모텔 간판들이 지나갔다. ‘장기 투숙 환영’이라고 쓴 현수막도 있었다. 처음에는 누가 여기서 오래 묵을까 싶었다. 이제는 알 것 같았다.\n\n왕복 차비와 밥값으로 3만 원을 썼다. 카지노 앞에서 버스 문이 열렸다.",
+   "en": "Motel signs in Sabuk passed by the shuttle bus window. One banner said, 'Long stays welcome.' At first he had wondered who would stay here for long. Now he thought he knew.\n\nThe round-trip fare and a meal had cost 30,000 won. The bus doors opened in front of the casino.",
+   "ja": "シャトルバスの窓の外を、サブクのモーテルの看板が過ぎていった。「長期滞在歓迎」と書いた横断幕もあった。最初は、誰がこんなところに長くいるのかと思った。今は分かる気がした。\n\n往復の運賃と食事代で3万ウォン使った。カジノの前でバスのドアが開いた。",
+   "zh-CN": "班车窗外，舍北的汽车旅馆招牌一块块掠过。还有条横幅写着“欢迎长住”。起初他想，谁会在这种地方久住。现在，他好像明白了。\n\n往返车费加饭钱花了3万韩元。班车在赌场门前开了门。",
+   "zh-TW": "班車窗外，舍北的汽車旅館招牌一塊塊掠過。還有條橫幅寫著「歡迎長住」。起初他想，誰會在這種地方久住。現在，他好像明白了。\n\n往返車費加餐費花了3萬韓元。班車在賭場門前開了門。"
+  },
+  "/description_cycle/0": {
+   "ko": "셔틀버스 기사가 {name}을 알아봤다. “오늘도 오셨네.” {name}은 웃기만 했다.\n\n왕복 차비와 밥값으로 3만 원을 썼다. 카지노 앞에서 버스 문이 열렸다.",
+   "en": "The shuttle bus driver recognized {name}. \"You're here again today.\" {name} only smiled.\n\nThe round-trip fare and a meal had cost 30,000 won. The bus doors opened in front of the casino.",
+   "ja": "シャトルバスの運転手が{name}に気づいた。「今日も来たんですね」{name}は笑うだけだった。\n\n往復の運賃と食事代で3万ウォン使った。カジノの前でバスのドアが開いた。",
+   "zh-CN": "班车司机认出了{name}。“今天又来啦。”{name}只是笑了笑。\n\n往返车费加饭钱花了3万韩元。班车在赌场门前开了门。",
+   "zh-TW": "班車司機認出了{name}。「今天又來啦。」{name}只是笑了笑。\n\n往返車費加餐費花了3萬韓元。班車在賭場門前開了門。"
+  },
+  "/description_cycle/1": {
+   "ko": "셔틀버스 창밖으로 사북의 전당포 간판들이 지나갔다. 가게 앞에 세워 둔 차들은 전부 맡겨진 것이라고 했다.\n\n왕복 차비와 밥값으로 3만 원을 썼다. 버스가 카지노 앞에 섰다.",
+   "en": "Pawnshop signs in Sabuk passed by the shuttle bus window. People said all the cars parked in front of the shops had been pawned.\n\nThe round-trip fare and a meal had cost 30,000 won. The bus stopped in front of the casino.",
+   "ja": "シャトルバスの窓の外を、サブクの質屋の看板が過ぎていった。店の前に止めてある車は、全部質に入れられたものだという。\n\n往復の運賃と食事代で3万ウォン使った。バスがカジノの前に止まった。",
+   "zh-CN": "班车窗外，舍北的当铺招牌一块块掠过。听说停在店门口的车，全都是当掉的。\n\n往返车费加饭钱花了3万韩元。班车停在了赌场门前。",
+   "zh-TW": "班車窗外，舍北的當鋪招牌一塊塊掠過。聽說停在店門口的車，全都是當掉的。\n\n往返車費加餐費花了3萬韓元。班車停在了賭場門前。"
+  },
+  "/description_cycle/2": {
+   "ko": "셔틀버스 옆자리 남자가 전화로 출장 중이라고 말하고 있었다. 전화를 끊고는 {name}을 보고 멋쩍게 웃었다.\n\n왕복 차비와 밥값으로 3만 원을 썼다. 버스가 카지노 앞에 서자 남자가 먼저 일어났다.",
+   "en": "On the shuttle bus, the man in the next seat was telling someone on the phone that he was on a business trip. When he hung up, he gave {name} an embarrassed smile.\n\nThe round-trip fare and a meal had cost 30,000 won. When the bus stopped in front of the casino, the man stood up first.",
+   "ja": "シャトルバスの隣の席の男が、電話で出張中だと言っていた。電話を切ると、{name}を見て気まずそうに笑った。\n\n往復の運賃と食事代で3万ウォン使った。バスがカジノの前に止まると、男が先に立ち上がった。",
+   "zh-CN": "班车上，邻座的男人在电话里说自己正在出差。挂了电话，他看着{name}，不好意思地笑了笑。\n\n往返车费加饭钱花了3万韩元。班车停在赌场门前，男人先站了起来。",
+   "zh-TW": "班車上，鄰座的男人在電話裡說自己正在出差。掛了電話，他看著{name}，不好意思地笑了笑。\n\n往返車費加餐費花了3萬韓元。班車停在賭場門前，男人先站了起來。"
+  },
+  "/description_cycle/3": {
+   "ko": "휴게소 식당 아주머니는 이제 {name}이 말하기도 전에 늘 먹던 걸 내줬다.\n\n왕복 차비와 밥값으로 3만 원을 썼다. 셔틀버스가 카지노 앞에 섰다. 거기서도 {name}은 늘 앉던 테이블이 있었다.",
+   "en": "The woman at the rest stop restaurant now served {name} his usual before he said a word.\n\nThe round-trip fare and a meal had cost 30,000 won. The shuttle bus stopped in front of the casino. There, too, {name} had his usual table.",
+   "ja": "サービスエリアの食堂のおばさんは、もう{name}が言う前にいつものを出してくれた。\n\n往復の運賃と食事代で3万ウォン使った。シャトルバスがカジノの前に止まった。そこにも、{name}がいつも座るテーブルがあった。",
+   "zh-CN": "服务区餐馆的阿姨，现在不等{name}开口，就把他常吃的端了上来。\n\n往返车费加饭钱花了3万韩元。班车停在了赌场门前。在那里，{name}也有常坐的赌桌。",
+   "zh-TW": "服務區餐館的阿姨，現在不等{name}開口，就把他常吃的端了上來。\n\n往返車費加餐費花了3萬韓元。班車停在了賭場門前。在那裡，{name}也有常坐的賭桌。"
+  },
+  "/description_cycle/4": {
+   "ko": "셔틀버스를 타고 오는 동안 전화가 왔는데 {name}은 받지 않았다. 어디냐고 물으면 대답하기 곤란했다.\n\n왕복 차비와 밥값으로 3만 원을 썼다. 카지노 앞에서 버스 문이 열렸다.",
+   "en": "A call had come while he was on the shuttle bus, but {name} hadn't answered. If they asked where he was, he wouldn't know what to say.\n\nThe round-trip fare and a meal had cost 30,000 won. The bus doors opened in front of the casino.",
+   "ja": "シャトルバスに乗っている間に電話が来たが、{name}は出なかった。どこにいるのかと聞かれたら困るからだ。\n\n往復の運賃と食事代で3万ウォン使った。カジノの前でバスのドアが開いた。",
+   "zh-CN": "坐班车来的路上有人打来电话，{name}没有接。要是问他在哪里，他不好回答。\n\n往返车费加饭钱花了3万韩元。班车在赌场门前开了门。",
+   "zh-TW": "坐班車來的路上有人打來電話，{name}沒有接。要是問他在哪裡，他不好回答。\n\n往返車費加餐費花了3萬韓元。班車在賭場門前開了門。"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 회전문을 지나면서 휴대폰을 무음으로 바꿨다.",
+   "en": "{name} switched his phone to silent as he went through the revolving door.",
+   "ja": "{name}は回転ドアを通りながら、スマホをマナーモードにした。",
+   "zh-CN": "{name}穿过旋转门时，把手机调成了静音。",
+   "zh-TW": "{name}穿過旋轉門時，把手機調成了靜音。"
+  },
+  "/choices/1/result_text": {
+   "ko": "고한역에 돌아오니 오후 2시였다.\n\n여기까지 와서 그냥 가는 게 아까웠다. {name}은 서울행 표를 손에 쥐고 열차가 들어올 때까지 밖으로 나가지 않았다.",
+   "en": "It was 2 p.m. when he got back to Gohan Station.\n\nIt felt like a waste to come all this way and just leave. {name} held his ticket to Seoul and didn't step outside until the train came in.",
+   "ja": "コハン駅に戻ると、午後2時だった。\n\nここまで来てそのまま帰るのは惜しかった。{name}はソウル行きの切符を握って、列車が来るまで外に出なかった。",
+   "zh-CN": "回到古汗站，已经下午2点。\n\n大老远跑来，就这么回去，有点不甘心。{name}攥着去首尔的车票，直到列车进站都没有走出去。",
+   "zh-TW": "回到古汗站，已經下午2點。\n\n大老遠跑來，就這麼回去，有點不甘心。{name}攥著去首爾的車票，直到列車進站都沒有走出去。"
+  }
+ },
+ "habit_holdem_night": {
+  "/description": {
+   "ko": "금요일 밤, 홀덤 클럽에서 문자가 왔다. “오늘 한 자리 비어요.”\n\n{name}은 마침 그 건물 앞을 지나고 있었다. 마침이라고 하기에는 집과 반대 방향이었다.",
+   "en": "On Friday night a text came from the hold'em club. \"One seat open tonight.\"\n\n{name} just happened to be passing the building. Then again, it was in the opposite direction from home.",
+   "ja": "金曜の夜、ホールデムクラブからメッセージが来た。「今日、一席空いてますよ」\n\n{name}はちょうど、その建物の前を通りかかったところだった。ちょうどと言うには、家と反対の方向だった。",
+   "zh-CN": "周五晚上，德州扑克俱乐部发来短信。“今天空一个位子。”\n\n{name}正好路过那栋楼。说是正好，其实和回家的方向相反。",
+   "zh-TW": "週五晚上，德州撲克俱樂部傳來簡訊。「今天空一個位子。」\n\n{name}正好路過那棟樓。說是正好，其實和回家的方向相反。"
+  },
+  "/description_cycle/0": {
+   "ko": "금요일 밤, 비가 왔다. “늦게 와도 돼요. 자리 잡아 둘게요.” 홀덤 클럽에서 온 문자였다.\n\n{name}은 우산을 쓰고 지하로 내려가는 계단 앞까지 왔다. 아래에서 웃는 소리가 들렸다.",
+   "en": "It was raining on Friday night. \"You can come late. We'll save you a seat.\" The text was from the hold'em club.\n\n{name} had come with his umbrella as far as the stairs to the basement. He could hear laughter below.",
+   "ja": "金曜の夜、雨が降っていた。「遅くても大丈夫です。席を取っておきますね」ホールデムクラブからのメッセージだった。\n\n{name}は傘をさして、地下に下りる階段の前まで来た。下から笑い声が聞こえた。",
+   "zh-CN": "周五晚上下着雨。“晚点来也行。给你留位子。”是德州扑克俱乐部发来的短信。\n\n{name}撑着伞，走到了通往地下的楼梯前。下面传来笑声。",
+   "zh-TW": "週五晚上下著雨。「晚點來也行。給你留位子。」是德州撲克俱樂部發來的簡訊。\n\n{name}撐著傘，走到了通往地下的樓梯前。下面傳來笑聲。"
+  },
+  "/description_cycle/1": {
+   "ko": "금요일 밤, {name}은 홀덤 클럽이 있는 건물 앞 자판기에서 캔커피를 뽑았다. “한 자리 남았어요.” 조금 전에 온 문자였다.\n\n커피를 다 마실 때까지만 고민하기로 했다.",
+   "en": "On Friday night, {name} bought a can of coffee from the vending machine in front of the hold'em club's building. \"One seat left.\" The text had just come.\n\nHe gave himself until he finished the coffee to decide.",
+   "ja": "金曜の夜、{name}はホールデムクラブのある建物の前の自販機で、缶コーヒーを買った。「あと一席です」少し前に来たメッセージだった。\n\nコーヒーを飲み終わるまでに決めることにした。",
+   "zh-CN": "周五晚上，{name}在德州扑克俱乐部那栋楼前的自动售货机买了罐咖啡。“还剩一个位子。”是刚发来的短信。\n\n他决定，咖啡喝完之前想好去不去。",
+   "zh-TW": "週五晚上，{name}在德州撲克俱樂部那棟樓前的自動販賣機買了罐咖啡。「還剩一個位子。」是剛發來的簡訊。\n\n他決定，咖啡喝完之前想好去不去。"
+  },
+  "/description_cycle/2": {
+   "ko": "금요일 밤, 버스에서 내리자 홀덤 클럽에서 문자가 왔다. “9시 반 테이블, 한 자리요.”\n\n{name}은 시계를 봤다. 9시 20분이었다. 뛰지 않아도 될 시간이었다.",
+   "en": "On Friday night, as he got off the bus, a text came from the hold'em club. \"9:30 table, one seat.\"\n\n{name} looked at the time. It was 9:20. He wouldn't even have to run.",
+   "ja": "金曜の夜、バスを降りるとホールデムクラブからメッセージが来た。「9時半のテーブル、一席です」\n\n{name}は時計を見た。9時20分だった。走らなくても間に合う時間だった。",
+   "zh-CN": "周五晚上，刚下公交车，德州扑克俱乐部就发来短信。“9点半那桌，一个位子。”\n\n{name}看了看时间。9点20分。不用跑也来得及。",
+   "zh-TW": "週五晚上，剛下公車，德州撲克俱樂部就傳來簡訊。「9點半那桌，一個位子。」\n\n{name}看了看時間。9點20分。不用跑也來得及。"
+  },
+  "/choices/0/result_text": {
+   "ko": "“오셨네요.” 딜러가 {name}을 보고 고개를 까딱했다.\n\n{name}이 자리에 앉자 옆 사람이 의자를 조금 비켜 줬다.",
+   "en": "\"You made it.\" The dealer gave {name} a nod.\n\nWhen he sat down, the person next to him moved over a little.",
+   "ja": "「いらっしゃい」ディーラーが{name}を見て軽くうなずいた。\n\n{name}が席に着くと、隣の人が椅子を少しずらしてくれた。",
+   "zh-CN": "“你来啦。”荷官看到{name}，点了点头。\n\n{name}坐下时，旁边的人把椅子挪了挪。",
+   "zh-TW": "「你來啦。」荷官看到{name}，點了點頭。\n\n{name}坐下時，旁邊的人把椅子挪了挪。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 답장하지 않고 집 쪽으로 걸었다.\n\n집에 거의 다 왔을 때 문자가 하나 더 왔다. “다음에는 꼭 오세요.”",
+   "en": "{name} walked toward home without answering.\n\nHe was almost there when another text came. \"Make sure you come next time.\"",
+   "ja": "{name}は返事をせずに、家のほうへ歩いた。\n\n家のすぐ近くまで来たとき、もう一つメッセージが来た。「次はぜひ来てくださいね」",
+   "zh-CN": "{name}没有回复，朝家的方向走去。\n\n快到家时，又来了一条短信。“下次一定要来啊。”",
+   "zh-TW": "{name}沒有回覆，朝家的方向走去。\n\n快到家時，又來了一則簡訊。「下次一定要來啊。」"
+  }
+ },
+ "habit_holdem_regular": {
+  "/description": {
+   "ko": "홀덤 클럽에 들어가자 딜러 왼쪽 세 번째 자리가 비어 있었다. 언제부턴가 {name}이 늘 앉는 자리였다.\n\n“거기 비워 놨어요.” 딜러가 말했다. 고마워해야 할지 알 수 없었다.",
+   "en": "When he walked into the hold'em club, the third seat to the dealer's left was empty. At some point it had become {name}'s usual seat.\n\n\"I kept it open for you,\" the dealer said. {name} wasn't sure whether to be grateful.",
+   "ja": "ホールデムクラブに入ると、ディーラーの左、三つ目の席が空いていた。いつからか、{name}がいつも座る席になっていた。\n\n「そこ、空けておきました」ディーラーが言った。ありがたいと思うべきなのか分からなかった。",
+   "zh-CN": "走进德州扑克俱乐部，荷官左手边第三个位子空着。不知从什么时候起，那成了{name}常坐的位子。\n\n“那儿给你留着呢。”荷官说。他不知道该不该高兴。",
+   "zh-TW": "走進德州撲克俱樂部，荷官左手邊第三個位子空著。不知從什麼時候起，那成了{name}常坐的位子。\n\n「那裡給你留著呢。」荷官說。他不知道該不該高興。"
+  },
+  "/description_cycle/0": {
+   "ko": "홀덤 클럽에 들어가자 늘 앉던 자리에 모르는 사람이 앉아 있었다. {name}이 그 옆에 서자 그 사람은 눈치를 보더니 다른 자리로 옮겼다.\n\n아무도 뭐라고 하지 않았다. 여기서는 그게 당연한 것 같았다.",
+   "en": "When he walked into the hold'em club, a stranger was in his usual seat. {name} stood beside it, and after a glance around the person moved to another one.\n\nNobody said anything. Here, that seemed to be normal.",
+   "ja": "ホールデムクラブに入ると、いつもの席に知らない人が座っていた。{name}がその横に立つと、その人は周りの様子を見て、別の席に移った。\n\n誰も何も言わなかった。ここでは、それが当たり前のようだった。",
+   "zh-CN": "走进德州扑克俱乐部，常坐的位子上坐着个陌生人。{name}站到旁边，那人看了看周围，换到了别的位子。\n\n谁也没说什么。在这里，这好像是理所当然的。",
+   "zh-TW": "走進德州撲克俱樂部，常坐的位子上坐著個陌生人。{name}站到旁邊，那人看了看周圍，換到了別的位子。\n\n誰也沒說什麼。在這裡，這好像是理所當然的。"
+  },
+  "/description_cycle/1": {
+   "ko": "홀덤 클럽 직원이 {name}이 늘 마시는 음료를 먼저 갖다 놨다. 이제는 뭘 마실지 묻지도 않았다.\n\n음료는 늘 앉던 자리 앞에 놓여 있었다.",
+   "en": "The hold'em club staff had already put out the drink {name} always had. They no longer asked what he wanted.\n\nIt was waiting in front of his usual seat.",
+   "ja": "ホールデムクラブの店員が、{name}がいつも飲むものを先に置いてくれていた。もう何を飲むか聞きもしなかった。\n\n飲み物は、いつもの席の前に置いてあった。",
+   "zh-CN": "德州扑克俱乐部的店员，已经把{name}常喝的饮料端了上来。现在连喝什么都不问了。\n\n饮料就放在他常坐的位子前。",
+   "zh-TW": "德州撲克俱樂部的店員，已經把{name}常喝的飲料端了上來。現在連喝什麼都不問了。\n\n飲料就放在他常坐的位子前。"
+  },
+  "/description_cycle/2": {
+   "ko": "홀덤 클럽에 처음 온 사람이 딜러에게 규칙을 묻고 있었다. {name}도 처음에는 저랬다.\n\n그 사람 옆에, {name}이 늘 앉던 자리가 비어 있었다.",
+   "en": "Someone new to the hold'em club was asking the dealer about the rules. {name} had been like that at first, too.\n\nBeside that person, {name}'s usual seat was empty.",
+   "ja": "ホールデムクラブに初めて来た人が、ディーラーにルールを聞いていた。{name}も最初はああだった。\n\nその人の隣に、{name}がいつも座る席が空いていた。",
+   "zh-CN": "一个第一次来德州扑克俱乐部的人，正在问荷官规则。{name}刚开始时也是那样。\n\n那个人旁边，{name}常坐的位子空着。",
+   "zh-TW": "一個第一次來德州撲克俱樂部的人，正在問荷官規則。{name}剛開始時也是那樣。\n\n那個人旁邊，{name}常坐的位子空著。"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 그 자리에 앉아 칩을 바꿨다. 바꾸려던 것보다 조금 많았다.",
+   "en": "{name} sat down there and bought his chips. It was a little more than he had planned.",
+   "ja": "{name}はその席に座って、チップに替えた。替えるつもりだった額より、少し多かった。",
+   "zh-CN": "{name}坐到那个位子上，换了筹码。比原本打算换的多了一点。",
+   "zh-TW": "{name}坐到那個位子上，換了籌碼。比原本打算換的多了一點。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 인사만 하고 계단을 올라왔다.\n\n밖으로 나오니 금요일 밤이었다. 그동안 금요일마다 저 아래에 있었다는 게 생각났다.",
+   "en": "{name} only said hello and went back up the stairs.\n\nOutside it was Friday night. It struck him that he had been spending every Friday down there.",
+   "ja": "{name}は挨拶だけして、階段を上がってきた。\n\n外に出ると、金曜の夜だった。これまで金曜のたびに、あの下にいたのだと気づいた。",
+   "zh-CN": "{name}只打了个招呼，就走上了楼梯。\n\n外面是周五的夜晚。他这才想起，这阵子每个周五，自己都待在那下面。",
+   "zh-TW": "{name}只打了個招呼，就走上了樓梯。\n\n外面是週五的夜晚。他這才想起，這陣子每個週五，自己都待在那下面。"
+  }
+ },
+ "arc_jiyeon_wedding_gap": {
+  "/description": {
+   "ko": "호텔 직원이 두꺼운 문을 열자 5성급 호텔 그랜드볼룸이 보였다. 샹들리에가 여러 개 켜져 있었다.\n\n긴 테이블 위에 하객 이름표가 놓여 있었다. 신부 쪽은 몇 줄씩 늘어서 있는데 신랑 쪽은 몇 장뿐이었다. 지연도 그걸 보고 있었다. 평소처럼 침착해 보였지만 말이 없었다.\n\n장인이 될 사람이 볼룸을 둘러보며 말했다.\n“우리 딸 결혼식인데 남부끄럽지 않게는 해야지. 자네도 그 정도는 이해하지?”\n\n‘그 정도’를 하려면 {name}이 가진 돈을 다 써도 모자랐다. 지연이 옆에서 작게 말했다.\n“오빠, 잠깐만. 우리 둘이 먼저 보자.”",
+   "en": "A hotel employee opened the heavy door onto the grand ballroom of a five-star hotel. Several chandeliers were lit.\n\nPlace cards for the guests were set out on a long table. The bride's side ran row after row. The groom's side had only a few. Jiyeon was looking at them, too. She seemed as calm as ever, but she said nothing.\n\nHis future father-in-law looked around the ballroom.\n\"It's my daughter's wedding. We can't have people talking. You understand that much, don't you?\"\n\nEven all the money {name} had wouldn't cover \"that much.\" Beside him, Jiyeon spoke softly.\n\"Oppa, wait. Let's look at it first, just the two of us.\"",
+   "ja": "ホテルのスタッフが厚い扉を開けると、5つ星ホテルのグランドボールルームが見えた。シャンデリアがいくつもともっていた。\n\n長いテーブルに、招待客の名札が並べてあった。新婦側は何列も続いているのに、新郎側は数枚だけだった。ジヨンもそれを見ていた。いつもどおり落ち着いて見えたが、何も言わなかった。\n\n義父になる人が、ボールルームを見回しながら言った。\n「うちの娘の結婚式だ。人に笑われない程度にはしないと。君もそのくらいは分かるだろう？」\n\n「そのくらい」をするには、{name}の持っているお金を全部使っても足りなかった。隣でジヨンが小さく言った。\n「オッパ、ちょっと待って。まず二人で見よう」",
+   "zh-CN": "酒店员工推开厚重的门，眼前是五星级酒店的大宴会厅。好几盏水晶吊灯都亮着。\n\n长桌上摆着宾客的名牌。新娘那边排了好几行，新郎这边却只有几张。智妍也在看着那些名牌。她看上去和平时一样沉着，却没有说话。\n\n未来的岳父环顾着宴会厅说。\n“我女儿的婚礼，总不能让人看笑话。这点你也能理解吧？”\n\n要做到“这点”，{name}把手里的钱全花光也不够。智妍在旁边小声说。\n“哥，等一下。我们两个先看看。”",
+   "zh-TW": "飯店員工推開厚重的門，眼前是五星級飯店的大宴會廳。好幾盞水晶吊燈都亮著。\n\n長桌上擺著賓客的名牌。新娘那邊排了好幾行，新郎這邊卻只有幾張。智妍也在看著那些名牌。她看上去和平時一樣沉著，卻沒有說話。\n\n未來的岳父環顧著宴會廳說。\n「我女兒的婚禮，總不能讓人看笑話。這點你也能理解吧？」\n\n要做到「這點」，{name}把手裡的錢全花光也不夠。智妍在旁邊小聲說。\n「哥，等一下。我們兩個先看看。」"
+  },
+  "/choices/0/result_text": {
+   "ko": "장인이 될 사람은 {name}을 위아래로 잠깐 훑어봤다.\n\n“오빠, 이것 좀 봐.” 지연이 신랑 쪽 이름표를 눈으로 가리켰다. 목소리가 평소보다 작았다.",
+   "en": "Jiyeon's father looked {name} up and down for a moment.\n\n\"Oppa, look at this.\" Jiyeon glanced toward the place cards on the groom's side. Her voice was quieter than usual.",
+   "ja": "義父になる人は、{name}を上から下までさっと見た。\n\n「オッパ、これ見て」ジヨンが新郎側の名札を目で示した。声がいつもより小さかった。",
+   "zh-CN": "未来的岳父把{name}上下打量了一下。\n\n“哥，你看这个。”智妍用眼神示意新郎这边的名牌。声音比平时小。",
+   "zh-TW": "未來的岳父把{name}上下打量了一下。\n\n「哥，你看這個。」智妍用眼神示意新郎這邊的名牌。聲音比平時小。"
+  },
+  "/choices/1/result_text": {
+   "ko": "지연은 테이블 건너편의 아버지를 똑바로 보고 있었다. 그런데 한 손은 주머니에서 나오지 않았다.\n\n{name}과 눈이 마주치자 지연이 웃으려다 말았다. “괜찮아. 그냥… 우리 집은 원래 이런 식이야.”",
+   "en": "Jiyeon was looking straight at her father across the table. But one of her hands never left her pocket.\n\nWhen her eyes met {name}'s, she almost smiled. \"I'm fine. It's just… this is how my family does things.\"",
+   "ja": "ジヨンはテーブルの向こうの父をまっすぐ見ていた。でも、片手はポケットから出てこなかった。\n\n{name}と目が合うと、ジヨンは笑いかけてやめた。「大丈夫。ただ……うちは昔からこうなの」",
+   "zh-CN": "智妍直直地看着桌子对面的父亲。只是，有一只手始终没从口袋里拿出来。\n\n和{name}对上目光时，智妍想笑，又没笑出来。“没事。只是……我们家一直都是这样。”",
+   "zh-TW": "智妍直直地看著桌子對面的父親。只是，有一隻手始終沒從口袋裡拿出來。\n\n和{name}對上目光時，智妍想笑，又沒笑出來。「沒事。只是……我們家一直都是這樣。」"
+  }
+ },
+ "arc_jiyeon_wedding_gap_father_passed": {
+  "/choices/0/result_text": {
+   "ko": "장인이 될 사람은 {name}을 위아래로 잠깐 훑어봤다.\n\n“오빠, 이것 좀 봐.” 지연이 신랑 쪽 이름표를 눈으로 가리켰다. 목소리가 평소보다 작았다.",
+   "en": "Jiyeon's father looked {name} up and down for a moment.\n\n\"Oppa, look at this.\" Jiyeon glanced toward the place cards on the groom's side. Her voice was quieter than usual.",
+   "ja": "義父になる人は、{name}を上から下までさっと見た。\n\n「オッパ、これ見て」ジヨンが新郎側の名札を目で示した。声がいつもより小さかった。",
+   "zh-CN": "未来的岳父把{name}上下打量了一下。\n\n“哥，你看这个。”智妍用眼神示意新郎这边的名牌。声音比平时小。",
+   "zh-TW": "未來的岳父把{name}上下打量了一下。\n\n「哥，你看這個。」智妍用眼神示意新郎這邊的名牌。聲音比平時小。"
+  },
+  "/choices/1/result_text": {
+   "ko": "지연은 테이블 건너편의 아버지를 똑바로 보고 있었다. 그런데 한 손은 주머니에서 나오지 않았다.\n\n{name}과 눈이 마주치자 지연이 웃으려다 말았다. “괜찮아. 그냥… 우리 집은 원래 이런 식이야.”",
+   "en": "Jiyeon was looking straight at her father across the table. But one of her hands never left her pocket.\n\nWhen her eyes met {name}'s, she almost smiled. \"I'm fine. It's just… this is how my family does things.\"",
+   "ja": "ジヨンはテーブルの向こうの父をまっすぐ見ていた。でも、片手はポケットから出てこなかった。\n\n{name}と目が合うと、ジヨンは笑いかけてやめた。「大丈夫。ただ……うちは昔からこうなの」",
+   "zh-CN": "智妍直直地看着桌子对面的父亲。只是，有一只手始终没从口袋里拿出来。\n\n和{name}对上目光时，智妍想笑，又没笑出来。“没事。只是……我们家一直都是这样。”",
+   "zh-TW": "智妍直直地看著桌子對面的父親。只是，有一隻手始終沒從口袋裡拿出來。\n\n和{name}對上目光時，智妍想笑，又沒笑出來。「沒事。只是……我們家一直都是這樣。」"
+  }
+ },
+ "arc_jiyeon_wedding_gap_decision": {
+  "/description": {
+   "ko": "장인이 될 사람이 테이블을 한 손으로 짚었다. 신랑 쪽이 비어 있는 걸 벌써 다 본 얼굴이었다.\n\n“결혼식은 집안끼리 하는 거야.” 그가 말했다. “사람들이 자네를 볼 거고, 우리 딸 옆에 선 사람을 볼 거야.”\n\n지연은 아버지를 말리려다 말을 삼켰다. 지연도 평생 그런 말을 듣고 자랐다.\n\n{name}은 신랑 쪽에 놓인 이름표 몇 장을 내려다봤다. 빚을 내면 맞출 수는 있었다.",
+   "en": "Jiyeon's father rested one hand on the table. His face said he had already seen how empty the groom's side was.\n\n\"A wedding is between families,\" he said. \"People will look at you. They'll look at the man standing next to my daughter.\"\n\nJiyeon started to stop him, then swallowed her words. She had grown up hearing things like that all her life.\n\n{name} looked down at the few place cards on the groom's side. If he went into debt, he could match it.",
+   "ja": "義父になる人が、片手をテーブルについた。新郎側が空いているのを、もう全部見た顔だった。\n\n「結婚式は家同士でするものだ」彼が言った。「みんなが君を見る。うちの娘の隣に立つ人間を見るんだ」\n\nジヨンは父を止めようとして、言葉をのみ込んだ。ジヨンも、ずっとそういう言葉を聞いて育った。\n\n{name}は、新郎側に置かれた数枚の名札を見下ろした。借金をすれば、合わせることはできた。",
+   "zh-CN": "未来的岳父一只手撑在桌上。看他的表情，新郎这边空着的事，他早就看在眼里了。\n\n“婚礼是两家人的事。”他说。“大家会看你，会看站在我女儿身边的是什么人。”\n\n智妍想拦住父亲，又把话咽了回去。她也是从小听着这种话长大的。\n\n{name}低头看着新郎这边的几张名牌。借钱的话，倒也能凑得上。",
+   "zh-TW": "未來的岳父一隻手撐在桌上。看他的表情，新郎這邊空著的事，他早就看在眼裡了。\n\n「婚禮是兩家人的事。」他說。「大家會看你，會看站在我女兒身邊的是什麼人。」\n\n智妍想攔住父親，又把話嚥了回去。她也是從小聽著這種話長大的。\n\n{name}低頭看著新郎這邊的幾張名牌。借錢的話，倒也能湊得上。"
+  }
+ },
+ "callback_grind_mentality_echo": {
+  "/title": {
+   "ko": "새해에 써 둔 문자",
+   "en": "The Text He Wrote in the New Year",
+   "ja": "新年に書いておいたメッセージ",
+   "zh-CN": "新年时写好的短信",
+   "zh-TW": "新年時寫好的簡訊"
+  }
+ }
+}
