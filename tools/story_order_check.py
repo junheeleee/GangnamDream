@@ -65,13 +65,21 @@ def play(job):
     return name
 
 
-def capture(destination, profiles, jobs, compact=False):
+def capture(destination, profiles, jobs, compact=False, *, paired=False):
     require(not policy.git("status", "--porcelain", "-uno"), "tracked changes in game checkout")
     head = policy.git("rev-parse", "HEAD")
     destination.mkdir(parents=True)
     source = destination / "profiles.json"
     source.write_text(json.dumps({"profiles": profiles}, ensure_ascii=False, indent=2) + "\n")
     pending = [(row["id"], destination, source, compact) for row in profiles]
+    if paired:
+        # A second profile file preserves the original 15 profile hashes.
+        rest = destination / "rest"
+        rest.mkdir()
+        alternate = rest / "profiles.json"
+        alternate.write_text(json.dumps({"profiles": [rest_profile(profiles)]},
+                                         ensure_ascii=False, indent=2) + "\n")
+        pending.insert(0, (CHASE, rest, alternate, compact))
     with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:
         for name in pool.map(play, pending):
             print("Finished", name, flush=True)
@@ -90,7 +98,7 @@ def open_trace(folder, name):
 
 
 def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=None,
-            reunion_picks=None, fee=None):
+            reunion_picks=None, fee=None, twenty=None, paired_choices=None):
     """No set/sort operation on story IDs. Empty weeks and repeat visits both matter."""
     name = profile["id"]
     report = load(folder / f"{name}.summary.json")
@@ -99,6 +107,9 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
             and report.get("last_week") == duration and report["candidate_commit"] == commit
             and report.get("profile_id") == name, f"{name}: incomplete run or mixed commits")
     digest = hashlib.sha256()
+    paid = []
+    terminal = []
+    early = None
     weeks = [[] for _ in range(duration)]
     choices = []
     opened = []
@@ -122,6 +133,14 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                 opened.append(week)
             elif kind == "week_close":
                 closed.append(week)
+                if twenty and week in (63, 74):
+                    after = data["state_after"]
+                    require(not after["flags"].get("jiyeon_repair_cash_received"),
+                            f"{name}: new advance also recorded as the old compensation")
+                    for item in after["event_log"]:
+                        if item.get("turn") == week and item["event_id"].startswith(TWENTY_PREFIX):
+                            paid.append([week, item["event_id"][len(TWENTY_PREFIX):],
+                                         item["choice_index"], item.get("choice_cash", 0)])
                 if fee and week == fee["start"]:
                     receipts = [e for e in data["state_after"]["event_log"]
                                 if e.get("turn") == week and e.get("event_id") in FEE_STEPS]
@@ -135,9 +154,17 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                             and receipts[0].get("choice_index") == int(reunion_picks[4]),
                             f"{name}: changed a reply or saved contact at W50")
             elif kind == "story_enter":
-                require(1 <= week <= duration and data["event_id"] and opened
+                require(1 <= week <= min(WEEKS, duration + 1) and data["event_id"] and early is None and opened
                         and opened[-1] == week, f"{name}: misplaced story W{week}")
-                weeks[week - 1].append(data["event_id"])
+                if week == duration + 1:
+                    require(len(closed) == duration, f"{name} premature ending")
+                    terminal.append(data["event_id"])
+                else:
+                    weeks[week - 1].append(data["event_id"])
+            elif kind == "early_ending":
+                require(early is None and week == duration + 1 and opened and opened[-1] == week
+                        and duration < WEEKS, f"{name} unexpected early ending")
+                early = data["ending_id"]
             elif kind == "story_choice":
                 choices.append([week, data["event_id"], data["authored_index"]])
             elif kind == "trading_order" and data.get("filled"):
@@ -149,16 +176,25 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
                         f"{name}: trace did not pass")
                 final = data["final_state"]
     require(digest.hexdigest() == report["trace_sha256"], f"{name}: stale trace")
-    # A collapse at the start of the next week has no story or settlement
-    # that week. Count only fully settled weeks and prove the terminal open.
+    # An early ending may follow story choices but has no settlement.
+    # Compare its ordered scenes separately from the closed weeks.
     completed = list(range(1, duration + 1))
     if duration != WEEKS:
-        require(final and final["ending_id"] == "burnout" and week == duration + 1,
+        require(final and final["ending_id"] == early == "burnout" and week == duration + 1,
                 f"{name}: missing terminal event")
     expected_opens = completed if duration == WEEKS else completed + [duration + 1]
     require(start and opened == expected_opens and closed == completed and final
-            and final["ending_id"] and sum(map(len, weeks)) == report["story_events"],
+            and final["ending_id"] and sum(map(len, weeks)) + len(terminal) == report["story_events"],
             f"{name}: expected a fresh game, all {duration} weeks and an ending")
+    if twenty:
+        require(fingerprint([r for r in choices if r[0] < twenty["start"]]) == twenty["prior_choices"],
+                f"{name}: different choices before the original accident")
+        entered = [r for r in choices if r[1].startswith(TWENTY_PREFIX)]
+        require(paid == twenty["receipts"] and entered ==
+                [[w, TWENTY_PREFIX + step, i] for w, step, i, _ in paid],
+                f"{name}: reply or transfer changed")
+    if paired_choices is not None:
+        paired_choices.extend(choices)
     if before_choices is not None:
         require(fingerprint([row for row in choices if row[0] < 50]) == before_choices,
                 f"{name}: changed decisions before the reunion")
@@ -178,7 +214,7 @@ def project(folder, profile, source, commit, *, duration=WEEKS, before_choices=N
             f"{name}: contradictory father outcome")
     return {"seed": profile["seed"], "policy": fingerprint(profile),
             "weeks": weeks, "decisions": fingerprint(choices),
-            "ending": final["ending_id"], "observed": sorted(evidence)}
+            "ending": final["ending_id"], "observed": sorted(evidence), **({"terminal": terminal} if terminal else {})}
 
 
 def compare(reference, candidate, *, duration=WEEKS):
@@ -188,6 +224,7 @@ def compare(reference, candidate, *, duration=WEEKS):
         require(len(prior["weeks"]) == len(new["weeks"]) == duration, f"{name}: missing week")
         for w, (a, b) in enumerate(zip(prior["weeks"], new["weeks"]), 1):
             require(a == b, f"{name} W{w}: {a!r} -> {b!r}")
+        require(prior.get("terminal", []) == new.get("terminal", []), f"{name}: terminal story changed")
         for key in ("seed", "policy", "decisions", "ending", "observed"):
             require(prior[key] == new[key], f"{name}: {key} changed")
 
@@ -466,18 +503,157 @@ def check_fee_controls(reference, data):
         raise ValueError("accepted a mutated fee record")
 
 
+CHASE = "gamble_chase_job"
+REST_WARNING = [166, "drama_burnout_warning"]
+TWENTY_PREFIX = "arc_y2_twenty_"
+TWENTY_AMOUNTS = {
+    "signal": (100000, 100000), "receipt": (-63000, -63000),
+    "message": (-37000, -37000), "bus": (-37000, 0, 0),
+    "menu": (-6000, 0), "timer": (0, 0), "goodbye": (0, 0),
+}
+
+
+def rest_profile(profiles):
+    """Same seed and loss-chasing strategy, with a preference for two days off."""
+    from copy import deepcopy
+    case = deepcopy(next(p for p in profiles if p["id"] == CHASE))
+    case["choice_policy"]["keyword_weights"]["이틀 쉬면서"] = 5.0
+    return case
+
+
+def check_twenty_path(name, receipts, weeks):
+    """Prove both the actual cash and how the second encounter was earned."""
+    require(isinstance(receipts, list) and len(receipts) in (3, 6), f"{name}: missing Jiyeon replies")
+    for row in receipts:
+        require(isinstance(row, list) and len(row) == 4, f"{name}: broken receipt")
+        week, step, pick, delta = row
+        require(type(week) is int and step in TWENTY_AMOUNTS and type(pick) is int and
+                0 <= pick < len(TWENTY_AMOUNTS[step]) and type(delta) is int and
+                TWENTY_AMOUNTS[step][pick] == delta, f"{name}: malformed payment for {step}")
+    inflated = receipts[1][2] == 1
+    meal_week = 74 if inflated else 63
+    meal = not inflated or receipts[2][2] != 1
+    itinerary = [(63, "signal"), (63, "receipt"), (meal_week, "bus" if inflated else "message")]
+    if meal:
+        itinerary.extend((meal_week, step) for step in ("menu", "timer", "goodbye"))
+    require([(w, step) for w, step, _, _ in receipts] == itinerary,
+            f"{name}: missing or repeated transfer, appointment or meal")
+    actual = [(w, event[len(TWENTY_PREFIX):]) for w, ids in enumerate(weeks, 1)
+              for event in ids if event.startswith(TWENTY_PREFIX)]
+    require(actual == itinerary, f"{name}: different Jiyeon scene order")
+    table = [w for w, ids in enumerate(weeks, 1) for event in ids if event == "arc_y1_jiyeon_last_table"]
+    require(table == ([meal_week + 1] if meal else []), f"{name}: incorrect next Friday")
+    excluded = {"arc_jiyeon_01_crash", "arc_jiyeon_02_store", "arc_y1_jiyeon_second_crossing",
+                "arc_y1_jiyeon_relationship_reentry"}
+    if not meal:
+        excluded.update(("arc_opp_jiyeon_bunyang", "arc_jiyeon_03_offer"))
+    require(not excluded.intersection(event for week in weeks for event in week),
+            f"{name}: old accident or unearned invitation")
+
+
+def twenty_campaign(reference, data):
+    """Layer the new episode only after the first replaced accident, never before it."""
+    from copy import deepcopy
+    routes = deepcopy(reference["routes"])
+    require(data["parent"] == fingerprint(routes) and set(data["routes"]) == set(routes) and
+            data["before_twenty"] == "c8b374673e97ed3374dc997dd5ab76b705248912" and
+            data["commit"] == "375024fac658380c5c764677d01730d9bdf74d13",
+            "wrong pre-episode routes or twenty-minute recordings")
+    for name, patch in data["routes"].items():
+        route = routes[name]
+        weeks = route["weeks"]
+        required = {"start", "prior_choices", "receipts", "weeks", "decisions"}
+        require(required <= patch.keys() <= required | {"length", "ending", "observed", "terminal"}
+                and len(patch["prior_choices"]) == 64 and len(patch["decisions"]) == 64,
+                f"{name}: invalid episode records")
+        start = patch["start"]
+        require([w for w, ids in enumerate(weeks, 1) if "arc_jiyeon_01_crash" in ids] == [start]
+                and start in (58, 59), f"{name}: missing original accident")
+        length = patch.get("length", len(weeks))
+        require(length == {CHASE: 170, "firm_job": 173, "firm_water": 173}.get(name, WEEKS),
+                f"{name}: different last settlement")
+        del weeks[length:]
+        for key, ids in patch["weeks"].items():
+            w = int(key)
+            require(start <= w <= length and key == str(w) and isinstance(ids, list)
+                    and all(type(i) is str and i for i in ids) and ids != weeks[w - 1],
+                    f"{name}: invalid W{key} change")
+            weeks[w - 1] = ids
+        for key in ("decisions", "ending", "observed", "terminal"):
+            if key in patch:
+                route[key] = patch[key]
+        if length < WEEKS:
+            # The two founders take a phone call on their last Monday. The
+            # gambler collapses before the first story of the unsettled week.
+            terminal = [] if name == CHASE else [
+                "arc_father_call_on_ktx_number", "arc_y4_father_call_answered_on_ktx", "work_burnout_monday"]
+            require(route["ending"] == "burnout" and route.get("terminal", []) == terminal,
+                    f"{name}: unexpected unclosed week")
+        else:
+            require(route["ending"] and not route.get("terminal"), f"{name}: extra terminal events")
+        check_twenty_path(name, patch["receipts"], weeks)
+    full = {k: r for k, r in routes.items() if len(r["weeks"]) == WEEKS}
+    require(len(full) == 12, "missing full-length episode route")
+    coverage(full)
+    paired = data["rest"]
+    require(len(paired["after_warning"]) == WEEKS - REST_WARNING[0] and
+            paired["ending"] == "career_climber" and "gambling" in paired["observed"],
+            "missing recovery route")
+    recovery = dict(routes[CHASE], weeks=routes[CHASE]["weeks"][:REST_WARNING[0]] + paired["after_warning"])
+    for key in ("policy", "decisions", "ending", "observed"):
+        recovery[key] = paired[key]
+    coverage({**full, "chase_rest": recovery})
+    return dict(reference, routes=routes, twenty=data["routes"], rest=recovery)
+
+
+def check_twenty_controls(reference, data):
+    from copy import deepcopy
+    for mutate in (
+        lambda r: r["receipts"][1].__setitem__(3, -80000),
+        lambda r: r["receipts"][0].__setitem__(0, 62),
+        lambda r: r["receipts"].pop(),
+        lambda r: r["receipts"].append(r["receipts"][0]),
+        lambda r: r["weeks"].__setitem__("57", []),
+        lambda r: r["weeks"].__setitem__("64", ["arc_y1_jiyeon_last_table"]),
+        lambda r: r["weeks"].__setitem__("75", ["arc_opp_jiyeon_bunyang"]),
+    ):
+        bad = deepcopy(data)
+        mutate(bad["routes"]["firm_walk"])
+        try:
+            twenty_campaign(reference, bad)
+        except ValueError:
+            continue
+        raise ValueError("accepted a broken appointment or payment")
+    expected = twenty_campaign(reference, data)["routes"]["firm_water"]
+    bad = deepcopy(expected)
+    bad["terminal"].pop(0)
+    try:
+        compare({"trial": expected}, {"trial": bad}, duration=len(expected["weeks"]))
+    except ValueError:
+        return
+    raise ValueError("ignored a lost choice on an unsettled week")
+
+
+def check_pair(chase, rest):
+    first = next(((a, b) for a, b in zip(chase, rest) if a != b), None)
+    require(first == (REST_WARNING + [1], REST_WARNING + [2]),
+            f"loss-chasing control first changed at {first}")
+
+
 def verify(root, reference, profiles):
     source = root / "profiles.json"
     require(load(source)["profiles"] == profiles, "inputs changed")
     commit = policy.git("rev-parse", "HEAD")
     actual = {}
+    chase, recovered = [], []
     for profile in profiles:
         name = profile["id"]
         length = len(reference["routes"][name]["weeks"])
         actual[name] = project(root / name, profile, source, commit, duration=length,
                                before_choices=reference["reunion"][name]["through_49_choices"],
                                reunion_picks=reference["reunion"][name]["reunion_picks"],
-                               fee=reference["fee"][name])
+                               fee=reference["fee"][name], twenty=reference["twenty"][name],
+                               paired_choices=chase if name == CHASE else None)
     observations = root / "observed.json"
     if observations.exists():
         require(load(observations) == actual, "observations changed on disk")
@@ -493,6 +669,19 @@ def verify(root, reference, profiles):
         else:
             print(f"STORY_ORDER_SHORT_OK {name} weeks={duration} ending={expected['ending']}")
     coverage(full)
+    rest = root / "rest"
+    alt = rest_profile(profiles)
+    require(load(rest / "profiles.json") == {"profiles": [alt]}, "recovery policy changed")
+    other = project(rest / CHASE, alt, rest / "profiles.json", commit,
+                    before_choices=reference["reunion"][CHASE]["through_49_choices"],
+                    reunion_picks=reference["reunion"][CHASE]["reunion_picks"],
+                    fee=reference["fee"][CHASE], twenty=reference["twenty"][CHASE],
+                    paired_choices=recovered)
+    check_pair(chase, recovered)
+    compare({"chase_rest": reference["rest"]}, {"chase_rest": other})
+    full["chase_rest"] = other
+    require(len(full) == 13, "missing full runs including the recovery case")
+    print("STORY_ORDER_PAIR_OK same seed, first differing reply W166, W171 burnout vs W240")
     print(f"STORY_ORDER_OK {commit} runs={len(full)} weeks={len(full)*WEEKS} "
           f"entries={sum(len(ids) for r in full.values() for ids in r['weeks'])}")
 
@@ -675,10 +864,20 @@ def main():
     data = load(HERE / "story_order_reunion.json")
     reunion = reunion_campaign(previous, data)
     episode = load(HERE / "story_order_fee.json")
-    reference = fee_campaign(reunion, episode)
+    fee = fee_campaign(reunion, episode)
+    twenty = load(HERE / "story_order_twenty.json")
+    reference = twenty_campaign(fee, twenty)
     if args.self_test:
         check_reunion_controls(previous, data)
         check_fee_controls(reunion, episode)
+        check_twenty_controls(fee, twenty)
+        check_pair([REST_WARNING + [1]], [REST_WARNING + [2]])
+        for mutated in ([], [[165, REST_WARNING[1], 2]], [REST_WARNING + [1]]):
+            try:
+                check_pair([REST_WARNING + [1]], mutated)
+            except ValueError:
+                continue
+            raise ValueError("accepted an unrelated recovery choice")
         self_test()
         return
     # CI does not have the private pre-migration save fixtures. Keep the
@@ -686,7 +885,7 @@ def main():
     root = (args.run or args.ci_run or args.verify).resolve()
     if args.run or args.ci_run:
         jobs = args.jobs or (1 if args.compact else 4)
-        capture(root, profiles, jobs, compact=args.compact)
+        capture(root, profiles, jobs, compact=args.compact, paired=True)
     if args.saves:
         restore(args.saves, reference["saves"], root / ("restore-" + secrets.token_hex(8)))
     verify(root, reference, profiles)

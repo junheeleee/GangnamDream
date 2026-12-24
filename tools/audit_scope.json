@@ -2011,8 +2011,8 @@
     {
       "tool": "tools/jiyeon_twenty/play.py --check --case return",
       "godot": true,
-      "why": "지연의 20분 시연 전용. 다섯 언어의 원고와 영수증 정정, 국숫값, 다음 약속을 격리 실행한다.",
-      "paths": ["tools/jiyeon_twenty/*"]
+      "why": "지연의 20분 본편 자료로 다섯 언어의 영수증 정정, 국숫값, 다음 약속을 격리 실행한다.",
+      "paths": ["tools/jiyeon_twenty/*", "content/events*/jiyeon_twenty.json", "locale/twenty_window.json", "systems/YearTwoChoices.gd", "scenes/ui/DecisionPhone.gd"]
     },
     {
       "tool": "tools/daeun_ep4/check.py",
@@ -5269,6 +5269,7 @@
         "tools/story_order_room.json",
         "tools/story_order_reunion.json",
         "tools/story_order_fee.json",
+        "tools/story_order_twenty.json",
         "tools/FullGameRuntimeTrace.gd",
         "tools/FullStoryPolicyRun.gd",
         "tools/RomanceChoiceReplay.gd",
