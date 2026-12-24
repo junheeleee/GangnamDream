@@ -2030,3 +2030,5 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 ### 2026-12-24 [~] 착수 · 집별 공책 제본과 손글씨
 
 사용자가 확인한 고시원과 다른 다섯 집의 양쪽 장 너비를 측정한다. 범위는 assets/interaction의 notebook.jpg와 studio·villa·apartment·gangnam·newlywed의 *_notebook.jpg 및 notebook_wear의 해당 y3·y5, content/meta/hands_on_locations.json의 notebook_pages, scenes/fx/StudioDesk.gd, tools/InteractionArtCheck.gd, 관련 기록이다. 기존 그림의 펜과 조명, 바깥 테두리를 보존한다. 손글씨가 실선을 건너는지 5개 언어의 첫 목표와 연말 문장을 실제 화면에서 확인한다.
+
+[~] 착수 · 공책 18장 교체로 바뀐 외부 이미지와 패키지 내용 지문 두 개를 content/meta/release_content_inventory.json에 반영한다. docs/CONTENT_RATING_INVENTORY.md는 보고서가 바뀌는 경우에만 갱신한다. 등급 결정, 이미지 목록과 사건은 유지한다.
