@@ -2118,3 +2118,7 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - [x] 1280×800에서 아버지 생존·별세와 현수 재연락 여부 네 경로를 다섯 언어로 확인했다. `gap`, `guest_list`, `gap_decision`의 60장면 모두 `wedding_gap_jiyeon_v1.png`다. 원고를 받은 여섯 칸은 반영했다. 후속 하객 명단은 이름표만 보이고 볼펜과 종이 명단은 보이지 않는다. 원고 대기 중이다.
 - 원고 전달 위치는 `arc_jiyeon_wedding_guest_list`와 `arc_jiyeon_wedding_guest_list_father_passed` 각각 `description`, `description_if_known/hyunsu_reconnected`, `choices/0/text`, `choices/0/result_text`다. 한국어와 일본어는 `locale/jiyeon_speech.json`의 `jiyeon_plain_speech` 아래 같은 사건의 `description`, `known/hyunsu_reconnected`, `text0`, `result_text0`도 함께 검토한다. 아버지의 빈자리와 현수의 재연락은 유지한다.
 - 근거는 `build/schedule731/habits73` 아래 complete, verified-order.log, raw.json, frequency.md, review.html, handback.md, second/freshscore, second/offers, branch/tests.log에 남겼다. 다음은 원격 검사 통과 후 지연 「20분」 본편 연결이다.
+
+### 2026-12-24 [~] 착수 · 예식장 인물 비율 재검토
+
+- 예식장 하객 명단에서 지연의 어깨와 주변을 그대로 두고 머리와 목만 다시 맞춘다. c876030e3f84와 9029a79661ef, 후보를 세 장면의 실제 크기로 대조한 뒤 적용한다. 대상은 assets/cg/romance/wedding_gap_jiyeon_v1.png, assets/IMAGE_PROMPTS.md, docs/ART_AI_AUDIT.md, docs/ASSET_CONTINUITY_CHECKLIST.md와 진행 기록이다.
