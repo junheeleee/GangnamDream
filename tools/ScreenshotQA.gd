@@ -12031,6 +12031,8 @@ func _run_core_loop_v2_modal_priority_component(lang: String, input_mode: String
 		await _dispose_main_game()
 	if not _assert_core_loop_v2_input_purity(input_mode):
 		return false
+	# Both fixtures have closed. Let the mixer release their last UI sounds.
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	print("CORE_LOOP_V2_MODAL_PRIORITY_OK device=%s lang=%s fixture=controlled-w17" % [input_mode, lang])
 	return true
 
