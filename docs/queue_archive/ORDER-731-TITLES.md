@@ -2050,3 +2050,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 86ea04dc5의 15경로에서 나왔던 사건 448개의 선택지 1,028개를 대조했다. 자동 채점에서 감지하는 단어가 달라진 16개 사건 18칸을 찾았다. StoryOrderRun은 이 16개 사건에서만 기존의 단어 단서를 채점용 사본에 쓴다. 어느 답을 고를지는 여전히 그 판의 성향, 선택 가능한 항목, 효과와 난수에 달렸다. 플레이 화면과 기록은 최신 문장을 쓴다. 일반 자동 플레이와 게임, 일정표, 시드와 비교 기준은 그대로다.
 - Godot에서 15개 성향별로 보이는 답의 조합 1,500건을 대조했다. 효과·금지 플래그만 변경하는 경우와 선택지 수가 달라지면 멈추는 경우까지 6,005항목 통과. 실제 15판 3,470주 3,578장면에서 답·순서·결말 차이는 각각 0판이었다. 13판 240주 완주, 두 창업 경로는 종전대로 175주 정산 뒤 과로했다. 옛 저장 23개가 진행 중이던 장면으로 복원됐다.
 - 근거는 build/schedule731/order68/recheck와 order69의 cue-coverage.log, qa/first.log, controls.log, story.log, diagnostic.log, differences.json에 있다. c86e4995e에서 얻은 runs/observed.json은 plain52와 twenty57/control 양쪽 기록과 바이트까지 같다. 이후 문장을 다듬을 때도 일정표 검사에서 첫 답이 달라지면 해당 선택지와 실제 효과를 먼저 대조한다. 다음은 원격 검사 통과 후 지연 「20분」 본편 연결이다.
+
+### 2026-12-24 [~] 착수 · 지난 선택을 떠올리는 88개 사건과 지연의 말투
+
+- 사용자 지정 PR #122 352f99b7a의 10·11번 원고 450칸, 지연 말투표, 앞 장면 인용 두 곳을 함께 대조한다. 앞 장면의 실제 선택과 회상 11개, 다은의 이름을 아는 시점, 마지막 주 서명 뒤 16개 본문의 새 게임·옛 저장·다시 보기 노출을 확인한다. 이전 작업의 원격 검사도 확인한다.
+- 만지는 파일은 content/events 및 같은 경로의 en·ja·zh-CN·zh-TW에서 arc_h2_beats, arc_jiyeon_married, life_events, callback_chapter_themes, callback_events_{2,6,7,8,10,11,12,13,14,15,16,17,18,19,20,23,24,27,38,39,40,41,42,43,45,46,47,52,54,55}의 JSON, locale/jiyeon_speech.json, content/meta/scene_presuppositions.json, content/meta/full_game_localization.json, content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md, tools/full_game_volume_baseline.json, docs/I18N_GLOSSARY.md, CLAUDE.md, docs/WORK_LOG.md, docs/CODEX_QUEUE.md와 이 기록이다. 조건과 효과, 원고 밖 장면, 다른 작업 파일은 보존한다.
