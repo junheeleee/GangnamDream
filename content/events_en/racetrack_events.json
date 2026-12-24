@@ -114,11 +114,11 @@
   {
     "id": "race_addiction_warning",
     "title": "Every Weekend, Gwacheon",
-    "description": "Third weekend without realizing it.\n\nOn Line 4 now, {name}'s body automatically stands up at Gyeongmagongwon Station.\n\nA betting pattern has formed. A favorite jockey too.\n\nThat part was fine. The problem — the thought of covering this week's losses next week had appeared.",
+    "description": "It was already the third weekend.\n\nRiding Line 4, he now got up at Seoul Racecourse Park Station without needing the announcement.\n\nHe had his usual way of betting. He even had a favorite jockey.\n\nThat much was fine. The trouble was that he had started thinking he could win back this week's losses next week.",
     "choices": [
       {
         "text": "Take a month off. This pattern is dangerous",
-        "result_text": "Rode past Gyeongmagongwon Station.\nThe building slid past the window.\n\nDidn't know stopping something could feel this easy.\nBecause the engine hadn't fully started yet.\n\n{name} read a book that weekend. Strangely light."
+        "result_text": "{name} stayed on the train past Seoul Racecourse Park Station.\n\nIt was easier than he had expected. Probably because he could still stop.\n\nThat weekend he read a book. He felt strangely light."
       },
       {
         "text": "I can make it back. I actually prepared this week",

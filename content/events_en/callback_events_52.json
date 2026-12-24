@@ -81,15 +81,15 @@
   {
     "id": "callback_cafe_awkward_echo",
     "title": "Leaving Awkwardly",
-    "description": "{name} once left an awkward situation uncomfortably.\n\nThat moment of avoidance comes back sometimes.\n\nToday they face an uncomfortable situation again.",
+    "description": "Not long ago, {name} had gotten embarrassed and left a gathering early.\n\nHe'd had nothing to say, that was all, but now and then he thought of that day.\n\nToday was much the same. Everyone had run out of things to say and was just fiddling with their cups.",
     "choices": [
       {
-        "text": "Now I hold my ground, even when it's uncomfortable",
-        "result_text": "Flee every awkward thing and the chance to toughen up vanishes too.\n\n{name} slowly built the strength to endure discomfort.\nJust staying instead of fleeing made some situations familiar."
+        "text": "Stay this time, awkward or not",
+        "result_text": "{name} didn't get up. After a long while someone brought up the weather, and they all talked about that for a bit.\n\nIt was easier to bear than he had expected."
       },
       {
-        "text": "Sometimes stepping away is better. I choose when",
-        "result_text": "No need to endure every discomfort.\n\n{name} learned to tell which to weather and which to leave."
+        "text": "There's nothing to say, so say goodbye and leave first",
+        "result_text": "{name} said he'd be going first and stood up. This time he didn't rush out as if he were running away.\n\nOnce he was outside, he could breathe a little easier."
       }
     ]
   },

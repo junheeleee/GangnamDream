@@ -204,11 +204,11 @@ const W196_VIBRATE_CUT := preload("res://assets/w196_friday_notice_cut.tres")
 const W196_TRACKED_SFX := ["phone_vibrate", "phone_notification", "paper_handle", "page_turn"]
 const W197_PUSH := "arc_y5_final_push_deadline_investment"
 const W197_FOLDER_STARTS := {
-	"ko": "{name}은 R3 원문이 든 투명 폴더를 키보드 옆에 놓고",
-	"en": "{name} set the clear folder holding R3 beside the keyboard",
-	"ja": "{name}はR3の原文が入った透明フォルダーをキーボードの横に置き、",
-	"zh-CN": "{name}把装有R3原文的透明文件夹放在键盘旁，",
-	"zh-TW": "{name}把裝有 R3 原文的透明資料夾放在鍵盤旁，",
+	"ko": "{name}은 계약서를 키보드 옆에 놓고 답장 창을 열었다.",
+	"en": "{name} set the contract beside the keyboard and opened a reply.",
+	"ja": "{name}は契約書をキーボードの横に置いて、返信画面を開いた。",
+	"zh-CN": "{name}把合同放在键盘旁，打开了回复窗口。",
+	"zh-TW": "{name}把合約放在鍵盤旁，打開了回覆視窗。",
 }
 const W200_BOUNDARY := "arc_y5_protection_boundary_daeun"
 const W200_PENCIL_CUT := preload("res://assets/w200_daeun_pencil_cut.tres")
@@ -517,7 +517,7 @@ const EXACT_PATHS := {
 	W230_BACKGROUND: "res://assets/backgrounds/finale_cafe_rear_papers_v1.png",
 	W235_NOTICE_DESK: "res://assets/backgrounds/finale_notice_desk_v1.png",
 	"daeun_newlywed_home": "res://assets/backgrounds/daeun_newlywed_home_night.png",
-	"office": "res://assets/backgrounds/office_desk.png",
+	"office": "res://assets/backgrounds/office_day.png",
 	W132_STAIRS: "res://assets/backgrounds/sangchul_cafe_stairs_v2.png",
 	"hangang_riverside": "res://assets/backgrounds/hangang_riverside_walk.png",
 	W82_TERMINAL: "res://assets/backgrounds/seoul_bus_terminal_night.png",
@@ -4501,9 +4501,8 @@ func _check_w227_ballpoint() -> bool:
 			if not await _w227_open(language) or not await _w227_read_intro():
 				return false
 			_w227_clear_tracked()
-			_story.call("_on_choice", choice)
-			_story.set_process(false)
-			await _wait_stable()
+			if not await _w227_choose(choice):
+				return false
 			var applied := _w227_state_bytes()
 			if not _w227_result_layout(choice) \
 					or not GameState.chapter5_finale_receipt_matches(W227_FILING, choice, 227) \
@@ -4550,15 +4549,15 @@ func _check_w227_ballpoint() -> bool:
 			return false
 		var mapping := _w227_pen_mapping()
 		_w227_clear_tracked()
-		if int(mapping.get("page", -1)) != 0:
-			_fail("W227 c%d writing clause left initial result page0" % choice)
+		if int(mapping.get("page", -1)) < 0 or not await _w227_seek_pen_page(_w227_state_bytes()):
+			_fail("W227 c%d could not reach the writing page" % choice)
 			return false
 		_story.call("_complete_typing")
 		var played_at := int(AudioManager._last_sfx_ms.get("pen_ballpoint", -1))
 		_story.call("_complete_typing")
 		if played_at < 0 or int(AudioManager._last_sfx_ms.get("pen_ballpoint", -1)) != played_at \
-				or not _w227_audio_matches("pen", "W227 page0 skip", true):
-			_fail("W227 c%d page0 completion did not emit one ballpoint action" % choice)
+				or not _w227_audio_matches("pen", "W227 writing-page skip", true):
+			_fail("W227 c%d writing-page completion did not emit one ballpoint action" % choice)
 			return false
 		skip_ink += 1
 
@@ -4882,13 +4881,27 @@ func _w227_read_intro() -> bool:
 		and _w227_surface("W227 choices", true) \
 		and _w227_audio_matches("none", "W227 choices")
 
+func _w227_choose(choice: int) -> bool:
+	_story.call("_on_choice", choice)
+	_story.set_process(false)
+	await _wait_stable()
+	# The signature pad owns the first press. Snapshot only once result
+	# typing actually starts, including when the pen cue is on page zero.
+	if choice in [1, 3]:
+		if not is_instance_valid(_story.get("_interaction_beat")):
+			_fail("W227 missing signature pad")
+			return false
+		_story.call("_on_advance")
+		await _wait_stable()
+	return not is_instance_valid(_story.get("_interaction_beat"))
+
+
 func _w227_prepare_result(language: String, choice: int) -> bool:
 	if not await _w227_open(language) or not await _w227_read_intro():
 		return false
 	_w227_clear_tracked()
-	_story.call("_on_choice", choice)
-	_story.set_process(false)
-	await _wait_stable()
+	if not await _w227_choose(choice):
+		return false
 	return _w227_result_layout(choice) \
 		and GameState.chapter5_finale_receipt_matches(W227_FILING, choice, 227) \
 		and _w227_surface("W227 prepared result", true)
@@ -4899,8 +4912,7 @@ func _w227_result_layout(choice: int) -> bool:
 	if choice < 0 or choice >= choices.size() or pages.is_empty():
 		return false
 	var authored := str(_story.call("_fmt", (choices[choice] as Dictionary).get("result_text", "")))
-	var expected_sources: Array = [2, 1, 2, 2]
-	if int(_story.call("_story_source_paragraph_count")) != int(expected_sources[choice]) \
+	if int(_story.call("_story_source_paragraph_count")) != 2 \
 			or not _m23_same_prose(pages, authored) \
 			or int(_story.get("_result_location_cut_page")) >= 0:
 		return false
@@ -4967,7 +4979,7 @@ func _w227_finish_result(applied: String, audio_mode: String, played_at: int) ->
 func _w227_boundary_side(before_pen: bool) -> bool:
 	if not bool(_story.get("_pending_after_result")) \
 			or int(_story.get("_pending_result_choice_index")) not in [1, 3] \
-			or int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index")))) != 0:
+			or int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index")))) != (1 if int(_story.get("_pending_result_choice_index")) == 1 else 0):
 		return false
 	var pen_range: Vector2 = _story.call("_w227_pen_progress_range")
 	var context: Dictionary = _story.call("build_save_resume_context")
@@ -4988,7 +5000,7 @@ func _w227_cold_boundary(choice: int, before_pen: bool, applied: String,
 	var saved_progress := float(context.get("source_text_progress", -1.0))
 	if context.get("event_id") != W227_FILING or context.get("phase") != "result" \
 			or int(context.get("pending_result_choice_index", -1)) != choice \
-			or int(context.get("source_paragraph_index", -1)) != 0 \
+			or int(context.get("source_paragraph_index", -1)) != (1 if choice == 1 else 0) \
 			or not bool(context.get("paragraph_was_typing", false)) \
 			or not SaveManager.save_game(W8_QA_SLOT, context, {"qa_fixture": true}):
 		_fail("W227 could not save its exact typing boundary")
@@ -5018,7 +5030,7 @@ func _w227_cold_boundary(choice: int, before_pen: bool, applied: String,
 		var pen_range: Vector2 = _story.call("_w227_pen_progress_range")
 		var source_characters := 0
 		for page_index: int in range((_story.get("_paragraphs") as Array).size()):
-			if int(_story.call("_story_source_paragraph_index", page_index)) == 0:
+			if int(_story.call("_story_source_paragraph_index", page_index)) == (1 if choice == 1 else 0):
 				source_characters += str((_story.get("_paragraphs") as Array)[page_index]).length()
 		var quantization_bound := 0.5 / float(source_characters) + 0.000001 \
 			if source_characters > 0 else -1.0
@@ -5030,7 +5042,7 @@ func _w227_cold_boundary(choice: int, before_pen: bool, applied: String,
 	if LocaleManager.language != target_locale or restored.get("event_id") != W227_FILING \
 			or restored.get("phase") != "result" \
 			or int(restored.get("pending_result_choice_index", -1)) != choice \
-			or int(restored.get("source_paragraph_index", -1)) != 0 \
+			or int(restored.get("source_paragraph_index", -1)) != (1 if choice == 1 else 0) \
 			or (not cross_locale and not is_equal_approx(restored_progress, saved_progress)) \
 			or not side_ok \
 			or not _w227_state_matches(applied, "W227 cold result", cross_locale) \
@@ -5244,8 +5256,8 @@ func _w227_state_matches(expected: String, label: String,
 		for key: String in expected_state:
 			if expected_state[key] != (actual_state as Dictionary).get(key):
 				changed.append(key)
-		var expected_flags: Dictionary = (expected_state as Dictionary).get("flags", {})
-		var actual_flags: Dictionary = (actual_state as Dictionary).get("flags", {})
+		var expected_flags: Dictionary = (expected_state as Dictionary).get("game", {}).get("flags", {})
+		var actual_flags: Dictionary = (actual_state as Dictionary).get("game", {}).get("flags", {})
 		var flag_keys: Array = expected_flags.keys()
 		for key: Variant in actual_flags:
 			if not flag_keys.has(key):
@@ -13251,11 +13263,11 @@ func _w208_audio_matches(expect_scan: bool, label: String) -> bool:
 func _check_w200_pencil_audio() -> bool:
 	var contract: Dictionary = BGMPlayer.scene_audio_contract(W200_BOUNDARY)
 	if str(contract.get("ambience", "")) != "cafe" \
-			or contract.get("music", {}) != {"key": "reckoning", "start_paragraph": 2.0} \
+			or contract.get("music", {}) != {"key": "daeun", "start_paragraph": 2.0} \
 			or contract.has("paragraph_cues") or contract.has("result_paragraph_cues"):
-		_fail("W200 changed its cafe/reckoning contract or retained an authored cup/paper cue")
+		_fail("W200 changed its cafe/daeun contract or retained an authored cup/paper cue")
 		return false
-	for key in ["underline_anchors", "vertical_anchors"]:
+	for key in ["underline_anchors", "circle_anchors"]:
 		var anchors: Dictionary = W200_PENCIL_CUT.get_meta(key, {})
 		if anchors.size() != LocaleManager.SUPPORTED_LANGUAGES.size():
 			_fail("W200 %s lost its five-locale pencil anchors" % key)
@@ -13474,7 +13486,7 @@ func _w200_cut_layout(choice: int) -> bool:
 	var pages: Array = _story.get("_paragraphs")
 	var cut := int(_story.get("_result_location_cut_page"))
 	var anchors: Dictionary = W200_PENCIL_CUT.get_meta(
-		"underline_anchors" if choice == 0 else "vertical_anchors", {})
+		"underline_anchors" if choice == 0 else "circle_anchors", {})
 	var anchor := str(_story.call("_fmt", anchors.get(LocaleManager.language, "")))
 	var choices: Array = (_story.get("_current") as Dictionary).get("choices", [])
 	var authored := str(_story.call("_fmt", (choices[choice] as Dictionary).get("result_text", "")))
@@ -13483,11 +13495,9 @@ func _w200_cut_layout(choice: int) -> bool:
 			or cut <= 0 or cut >= pages.size() or anchor.is_empty() \
 			or not str(pages[cut]).begins_with(anchor):
 		return false
-	if choice == 0:
-		return int(_story.call("_story_source_paragraph_index", cut - 1)) == 0 \
-			and int(_story.call("_story_source_paragraph_index", cut)) == 0
-	return int(_story.call("_story_source_paragraph_index", cut - 1)) == 1 \
-		and int(_story.call("_story_source_paragraph_index", cut)) == 2
+	var source := 1 if choice == 0 else 2
+	return int(_story.call("_story_source_paragraph_index", cut - 1)) == source - 1 \
+		and int(_story.call("_story_source_paragraph_index", cut)) == source
 
 func _w200_cut_structure(choice: int, after_cut: bool) -> bool:
 	var page := int(_story.get("_para_index"))
@@ -13497,7 +13507,7 @@ func _w200_cut_structure(choice: int, after_cut: bool) -> bool:
 			or (page >= cut) != after_cut:
 		return false
 	var source := int(_story.call("_story_source_paragraph_index", page))
-	return source == (0 if choice == 0 else (2 if after_cut else 1))
+	return source == (0 if choice == 0 else 1) + int(after_cut)
 
 func _w200_seek_before_cut(choice: int, applied: Dictionary) -> bool:
 	var cut := int(_story.get("_result_location_cut_page"))
@@ -13518,7 +13528,7 @@ func _w200_seek_before_cut(choice: int, applied: Dictionary) -> bool:
 
 func _w200_cold_boundary(choice: int, after_cut: bool, applied: Dictionary) -> bool:
 	var context: Dictionary = _story.call("build_save_resume_context")
-	var expected_source := 0 if choice == 0 else (2 if after_cut else 1)
+	var expected_source := (0 if choice == 0 else 1) + int(after_cut)
 	_w200_clear_tracked()
 	if int(context.get("source_paragraph_index", -1)) != expected_source \
 			or not await _reload_authored_result_context(
@@ -13558,8 +13568,8 @@ func _w200_surface(label: String, expect_score: bool, verify_score: bool = true)
 	if str((_story.get("_current") as Dictionary).get("id", "")) != W200_BOUNDARY \
 			or str(_story.get("_event_background_id")) != "cafe" \
 			or str(BGMPlayer.get("_current_ambience_key")) != "cafe" \
-			or (verify_score and current_key != ("reckoning" if expect_score else "")):
-		_fail("%s changed W200 cafe or reckoning phase expected_score=%s actual=%s" % [
+			or (verify_score and current_key != ("daeun" if expect_score else "")):
+		_fail("%s changed W200 cafe or daeun phase expected_score=%s actual=%s" % [
 			label, expect_score, current_key])
 		return false
 	return true
@@ -18935,7 +18945,7 @@ func _m27_surface(at_home: bool, housing: String, scored: bool, establishing := 
 	var texture_ok := _expect_surface(_m23_home_background(housing), ambience, "M27 home") if at_home \
 		else (plate.texture != null and plate.texture.resource_path == "res://assets/cg/jaehyuk_reveal.png")
 	if establishing:
-		texture_ok = plate.texture != null and plate.texture.resource_path == ImageRegistry.get_background("hotel_lounge_night")
+		texture_ok = plate.texture != null and plate.texture.resource_path == ImageRegistry.get_background("hotel_lounge_day")
 	var observed: Array = AudioManager._story_audio_seen.keys().filter(func(key: String) -> bool:
 		return key.begins_with(M27_PITCH + ":"))
 	if not texture_ok or bool(_story.get("_current_uses_cg")) != (not at_home and not establishing) \

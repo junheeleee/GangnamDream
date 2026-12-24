@@ -621,7 +621,7 @@ def _guarantee_window_errors(model: AuditModel) -> list[str]:
         _require_tokens(
             "authored Jaehyuk refusal open channel",
             str(refusal.get("result_text", "")),
-            ("대화방은 닫히지 않았다",),
+            ("재혁을 차단하지 않고",),
             errors,
         )
     finale = _event(model.ko, "arc_y5_remaining_jaehyuk_or_self", "KO", errors)
@@ -1363,7 +1363,7 @@ def validate_scene_context_repair(model: AuditModel, errors: list[str]) -> None:
             _require_tokens(
                 f"scene-context {language} M54 plan not order",
                 str(milestone_choices[0].get("result_text", "")),
-                ("주문창은 열지 않고",) if language == "KO" else ("leaves the order screen closed",),
+                ("주문창은 열지 않고",) if language == "KO" else ("left the order screen closed",),
                 errors)
 
         casino = _event(catalog, "casino_comp_offer", language, errors)

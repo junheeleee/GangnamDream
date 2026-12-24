@@ -74,84 +74,84 @@
   {
     "id": "arc_y5_minseo_goal_cost_reference",
     "title": "The Cost Sheet After Arrival",
-    "description": "At 11:30 Saturday morning, Minseo entered the cafe near the seminar at the time {name} had arranged. In {name}'s bag, the fourth revision with only his own name (R4-SELF) and the copy from the earlier clinic visit shared one clear folder. Minseo offered neither congratulations nor consolation. She turned her calculator facedown and asked,\n\n“The contract has a loss cap. How much of your day can you lose before you stop?”\n\n{name} began to explain whether he had reached the goal, then closed his mouth. Minseo drew three boxes on a napkin—money, body, people—and pushed it over while they were still blank. “Not your balance. Write one price you've already paid.” As the foam sank in his coffee, {name} chose one box he could no longer keep hidden.",
+    "description": "At 11:30 on Saturday morning, {name} met Minseo at a café near where her seminar was. He had also brought the fourth draft of the contract, the one with only his name. When she finished reading it, Minseo turned her calculator face down.\n\n\"The contract has a limit on losses. What about your days, {name}? How much do you have to lose before you stop?\"\n\n{name} started to say how far he was from his goal, then didn't. Minseo drew three boxes on a napkin and wrote \"Money,\" \"Body,\" and \"People.\"\n\"Not your bank balance. Put down just one thing you've already paid.\"",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "Inside the clear folder, the doctor's marks on the fourteen-day record and the circles around nights below four hours remained beneath the clinic stamp. Minseo saw the folded copy and pushed the calculator farther away.",
-          "The phone held three hand-tremor videos with different timestamps, while the meal and caffeine fields on the clinic form remained unanswered. Minseo had {name} place the screen on the table with those blanks visible too.",
-          "On the clinic copy, one color marked work past midnight and another marked missed meals. Both colors appeared in each of the four weeks. Minseo spread the schedule beside the napkin first. The amounts were covered."
+          "At the clinic last time, the doctor had circled every night he slept less than four hours. The paper was still in his bag.",
+          "At the clinic last time, the doctor had told him to write down the time whenever his hands shook. The chart he had been given was still in his bag.",
+          "At the clinic last time, the doctor had colored in the days he worked past midnight and the days he skipped meals. The paper was still in his bag."
         ]
       ]
     },
     "choices": [
       {
-        "text": "Put the clinic intake slip in the body box",
-        "result_text": "{name} opened the copy from the earlier clinic visit and turned the observation material marked by the doctor toward Minseo. She entered neither its figures nor its times into the calculator.\n\n“That's principal, not yield. If the principal is wearing away while you count only returns, the ledger is lying.”\n\n{name} folded the clinic copy again. The crease ran through the body box, leaving only what the clinic had actually observed on the sheet."
+        "text": "Put the paper from the clinic in the \"Body\" box",
+        "result_text": "Minseo read the paper slowly. She didn't put its numbers into the calculator.\n\n\"Your body isn't the profit. It's the principal. If the principal is shrinking and you only count what you earned, the books are wrong.\"\n\n{name} had nothing to say to that. He folded the paper and put it back in his bag."
       },
       {
-        "text": "Put the fourth draft with only his name, the one he'd opened with Daeun, in the people box, turned to the weekend-and-night clause",
-        "result_text": "{name} took out the R4-SELF he had opened with Daeun and set it down with the weekend-and-night clause visible. Minseo read the sentence containing those two words slowly.\n\n“That's not time spent on a person. It's a contract spending the time that belonged to one. Those use different arithmetic.”\n\nMinseo did not say Daeun's name aloud. The cafe light narrowed over the words weekend and night."
+        "text": "Put the contract's weekend and night clause in the \"People\" box",
+        "result_text": "{name} opened the page he had also shown Daeun. Her name was gone, but the clause giving priority on weekends and at night was still there. Minseo read the sentence slowly.\n\n\"So you put in the time you owed to the person beside you, too.\"\n\nMinseo didn't ask who that was. {name} didn't say."
       },
       {
-        "text": "Write the extra 70 million won to borrow in the money box as it is",
-        "result_text": "{name} wrote R3's 70 million won additional-funding figure in the money box and added the Friday deadline. Minseo asked, “When you fill that figure, what goes in the next blank?”\n\n{name} had no immediate answer. Minseo left the napkin open beneath her cup. Only the money box was dark with ink; the body and people boxes remained empty at the edge of the coffee ring."
+        "text": "Write the 70 million won he still has to borrow in the \"Money\" box",
+        "result_text": "{name} wrote \"70 million won\" in the \"Money\" box.\n\n\"And once you've filled that? What will you write in the next one?\"\n\n{name} couldn't answer right away. The \"Body\" and \"People\" boxes were empty. Minseo slid the napkin over to {name}."
       }
     ]
   },
   {
     "id": "arc_y5_burnout_check_reference",
     "title": "The Sheet Before a Diagnosis",
-    "description": "At 9:20 Friday morning, {name} sat in the family-medicine exam room he had booked. On the desk lay fourteen days of sleep records, a blank form for the times his hand trembled, and a blood-pressure slip. The doctor looked at {name}'s hands before the monitor and capped the pen.\n\n“I won't name this from one screen. Choose the information we must not leave out: sleep, tremors, or the hours you worked.”\n\nA registration band was already fastened around {name}'s wrist. He had to slide one set of records across without hiding it. A queue number sounded once in the corridor, and fluorescent light spread over the still-empty diagnosis field.",
+    "description": "At 9:20 on Friday morning, {name} sat down in a family doctor's office. He put his sleep record for the past 14 days on the desk. The doctor looked at {name}'s hands before the paper.\n\n\"I won't put a name to it after one visit. Sleep, the shaking in your hands, your working hours. Which worries you most? Let's start there.\"\n\nHe hadn't come here to pretend he was fine. {name} thought about what to bring up first.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "Daeun's blue line under 420 million won showed through the clear folder on the exam-room chair. When {name} moved to cover that page, the doctor looked at his hand before the screen.",
-          "{name} remembered Daeun's finger tracing R3's authoring time and the revised document's modification time in turn. Until his queue number sounded, he compared the document times with the dates in his sleep and tremor records.",
-          "Daeun's blue vertical line still split NIGHT from PRIORITY in the weekend-and-night clause. As {name} put that page into the folder, the schedule of hours actually worked past midnight showed directly behind it."
+          "What Daeun had said at the café kept coming back. \"Tell me why you gave it up.\" {name} still hadn't given her an answer.",
+          "What Daeun had said at the café kept coming back. \"All that time, I didn't even know my name was in there.\" {name} hadn't been sleeping well lately.",
+          "At the café, Daeun had circled the word \"night\" in the contract. Even without that clause, {name} was already working past midnight on many days."
         ]
       ]
     },
     "choices": [
       {
-        "text": "Hand over all fourteen days of sleep records with the dates visible",
-        "result_text": "{name} handed over all fourteen days instead of selecting only the nights he slept well. The doctor circled the nights below four hours and left a field beside them for follow-up.\n\nNo diagnosis was added. The stamped copy held only dense rows of sleep and waking times. {name} folded it in half and placed it in the clear folder."
+        "text": "Hand over all 14 days of the sleep record",
+        "result_text": "{name} handed over all 14 days instead of picking out the good nights. The doctor circled every night he had slept less than four hours. There were more than {name} had thought.\n\nThe doctor didn't name an illness, only wrote down beside it what else needed checking. {name} folded his copy and put it in his bag."
       },
       {
         "text": "Show the videos he took of his shaking hands",
-        "result_text": "{name} played three videos of his hand trembling around a water bottle, keeping each timestamp visible. The doctor paused the images to ask about caffeine and meal intervals, leaving unanswered fields blank.\n\nInstead of a confirmed name, three observation times entered the form. When the phone went dark, a steady hand appeared briefly in the black glass."
+        "result_text": "There were three videos of his hand shaking as he reached for a water bottle. The doctor paused each one and asked. \"Had you had coffee then? Had you eaten?\"\n\nSome days he couldn't remember. The doctor left those boxes blank. Without naming an illness, the doctor told him to write down the time whenever his hands shook."
       },
       {
-        "text": "Open the contract calendar and the hours actually worked",
-        "result_text": "{name} hid the income figures and contract names, then showed the start and finish times from the last four weeks. The doctor marked the blocks past midnight and the missing meals in different colors.\n\n“You don't have to discuss the money. We do need the hours your body worked.”\n\nThe clinic copy held time without amounts. Neither color skipped a single week."
+        "text": "Show how late he worked over the past four weeks",
+        "result_text": "{name} covered the contract names and amounts and showed when he had started and stopped work over the past four weeks. The doctor marked the days past midnight in one color and the days with skipped meals in another.\n\n\"You don't have to tell me about the money. I just need to know how late your body was working.\"\n\nThere wasn't a single week without both colors."
       }
     ]
   },
   {
     "id": "arc_y5_after_goal_daeun",
     "title": "Not Whatever Day Is Left",
-    "description": "At 7:40 on Sunday evening, the napkin lay open in front of Daeun, with the three boxes Minseo had drawn. {name} held down one edge with his fingertips and asked,\n\n“After three billion won, what kind of day should we still protect together?”\n\nDaeun didn’t answer right away. The fourth draft, with Daeun's name taken out, bore only {name}’s name. She set her phone face down and drew the papers alongside the napkin so the clause about weekends and nights was in view.\n\n“{name}, don't give me time left after you've counted all the money. Tell me what time is mine from the beginning. Then I'll tell you what I would give up for it.”\n\n{name} looked at the calendar. “When I have time” wasn’t an answer.",
+    "description": "At 7:40 on Sunday evening, the napkin with Minseo's three boxes lay between {name} and Daeun. {name} asked,\n\n\"Even after I've saved 3 billion won, I want us to have time we always spend together. When would be good?\"\n\nDaeun didn't answer right away. She pulled over the contract beside the napkin and looked again at the clause about weekends and nights.\n\n\"{name}, not the time that's left once you've made all your money. Tell me the time you'll keep free for me from the start. Then I'll tell you what I'll give up for it too.\"\n\n{name} opened the calendar on his phone. \"Let's meet when I have time\" wasn't going to be enough.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "The body box held the crease left by the clinic copy. When {name} repeated Minseo's word for that evidence—principal—Daeun asked whether this promise would spend the body as another cost.",
-          "That revision lay open over the people box. When {name} repeated Minseo's warning that the contract was spending time that belonged to a person, Daeun refused to call that time whatever remained for her.",
-          "Only R3's 70 million won additional-funding figure and the Friday deadline darkened the money box; body and people stayed blank. Daeun pointed to both empty boxes before she opened the calendar."
+          "When Minseo saw the paper from the clinic, she had said the body was the principal. {name} told Daeun what she'd said.",
+          "Minseo had said he'd put the time he owed to the person beside him into the contract too. {name} told Daeun what she'd said.",
+          "In front of Minseo, {name} had filled in only the \"Money\" box. When Daeun heard that, she pointed to the empty \"Body\" and \"People\" boxes."
         ]
       ]
     },
     "choices": [
       {
-        "text": "Say one evening a week will take no contract calls",
-        "result_text": "{name} pointed to one Thursday evening. Daeun did not begin by believing the word every.\n\n“Leave this Thursday open first. If you don't keep it, don't stop at saying you were busy. Tell me what you chose instead.”\n\n{name} drew a slash through the contract-alert block after seven. No number showed the money lost, but two hours that could not be sold appeared on the calendar for the first time."
+        "text": "Say he won't take calls about the contract on Thursday evenings",
+        "result_text": "\"I'll keep Thursday evenings free. Every week.\"\n\n\"I can't believe every week. Start with this Thursday. If you can't keep it, don't just say you were busy. Tell me what you did with the time.\"\n\nOn the calendar, {name} wrote Daeun's name at 7 p.m. this Thursday."
       },
       {
-        "text": "Say one Sunday a month will be blocked first, not left over",
-        "result_text": "{name} circled the first Sunday of the next month. Daeun opened her schedule to the same date but did not mark the promise complete.\n\n“I don't want a day you meet me because it happened to remain. If you leave it open first, I'll check what I would have to clear that day too.”\n\nThe same date glowed on both screens. Daeun set her phone facedown beside the napkin instead of marking anything complete."
+        "text": "Say he'll keep one Sunday a month free before anything else",
+        "result_text": "\"The first Sunday of next month. I'll keep that day free before anything else.\"\n\nDaeun checked that day on her own phone.\n\"I don't want it if it's just what's left after everything else. If you kept it free first, I'll try to clear my day too.\"\n\n{name} circled that Sunday on the calendar."
       },
       {
-        "text": "Say a call about health or family will stop the calculation first",
-        "result_text": "{name} drew one line between the clinic form and the family-call entry. Daeun did not nod; she wrote ‘tell me before’ in the people box.\n\n“Explaining after you collapse isn't protecting something together. Let me know before you stop too.”\n\nNeither of them folded the paper until the blue ink dried. The calculator screen went dark first."
+        "text": "Say that if he gets sick or his family calls, he'll stop work first",
+        "result_text": "\"If I get sick, or if my family calls, I'll stop what I'm doing first.\"\n\nDaeun didn't nod. In the \"People\" box on the napkin, she wrote \"Tell me first.\"\n\"It's no use explaining after you've collapsed. If it gets hard, tell me before that.\"\n\n{name} didn't throw the napkin away. He folded it and kept it."
       }
     ]
   },

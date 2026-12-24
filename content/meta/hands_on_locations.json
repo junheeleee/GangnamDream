@@ -36,7 +36,7 @@
     "signature_intake": "finale_intake_blue_pen",
     "association_folder": "cafe",
     "broker_pin": "realestate_office",
-    "lounge_pin": "hotel_lounge_night",
+    "lounge_pin": "hotel_lounge_day",
     "tent_phone": "pojangmacha",
     "transit_phone": "seoul_subway_transfer_passage",
     "street_phone": "street",
@@ -77,7 +77,7 @@
     "gangnam_phone": [482, 108, 308, 558],
     "newlywed_phone": [486, 99, 302, 570],
     "bank_keypad": [437, 232, 403, 333],
-    "lounge_pin": [491, 110, 280, 447],
+    "lounge_pin": [500, 105, 284, 461],
     "broker_pin": [494, 155, 281, 501]
   },
   "phone_glass_centers": {

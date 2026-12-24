@@ -2,15 +2,15 @@
   {
     "id": "arc_daeun_hometown_1",
     "title": "The Way Down",
-    "description": "Daeun brought it up carefully.\n\"Minjun... this weekend, could you come down to the countryside with me? My mom has a hospital appointment.\"\n\nTwo train tickets. They sat side by side at the window. Seoul slid backward; rice paddies filled the glass.\n\nAfter staring out the window a long while, Daeun spoke.\n\"Minjun, honestly — I'm scared.\"\n\"I came up to Seoul to be able to take care of her someday... and lately I'm not sure that's even a thing that can happen.\"\n\nFor the first time, the reason she'd held on for five years came out of her mouth with weight.",
+    "description": "Daeun brought it up carefully.\n\"{name}... could you come down to the countryside with me this weekend? My mom has a hospital appointment.\"\n\nTwo train tickets. They sat side by side by the window. Once they were out of Seoul, rice fields began to appear.\n\nDaeun had been looking out the window for a long time when she spoke.\n\"{name}, the truth is, I'm scared.\"\n\"I came up to Seoul so my mom could live with me... Lately I'm not sure that can really happen.\"\n\nIt was the first time {name} had heard Daeun say she was scared.",
     "choices": [
       {
         "text": "\"Whatever happens, I'll be right beside you.\" (Take her hand)",
-        "result_text": "Daeun looked down at the hand holding hers. And smiled, a little.\n\"...You say things like that so easily, Minjun.\"\n\"I'm not saying it easily.\" When {name} said that, Daeun leaned her head against the window instead of answering.\nThe train kept going down, toward her hometown."
+        "result_text": "Daeun looked down at the hand holding hers. Then she smiled a little.\n\"...You say things like that so easily, {name}.\"\n\"It isn't easy.\" Instead of answering, Daeun leaned her head against the window.\nShe didn't let go of {name}'s hand until they got off the train."
       },
       {
         "text": "Say nothing, and look out the window with her.",
-        "result_text": "{name} said nothing. Instead, he looked where she was looking.\n\nInstead of answering 'scared' with 'it'll be fine,' he just sat beside that fear.\nAfter a long while Daeun said, quietly, \"...It's a little easier, you looking at it with me.\"\nThe train kept going down, toward her hometown."
+        "result_text": "{name} said nothing and looked the same way Daeun was looking.\n\nHe didn't tell her it would be all right. {name} didn't know if it really would be.\nAfter a long while Daeun said quietly, \"...It helps, having you look with me.\"\nThe train kept going down toward Daeun's hometown."
       }
     ]
   },
@@ -21,11 +21,11 @@
     "choices": [
       {
         "text": "Follow her mother's gaze and open your palm beneath the table.",
-        "result_text": "{name} set down his spoon and opened his palm. It felt as if even the fatigue caught between the lines had been read, and he closed it again without meaning to.\n\nHer mother pretended not to notice. She only slid a plate of side dishes closer. Daeun was the one who caught the small movement."
+        "result_text": "{name} put down his spoon and opened his palm under the table. The calluses were plain to see. He closed his fist again for no reason.\n\nHer mother pretended not to notice and slid a side dish closer to him. Daeun saw it and smiled."
       },
       {
         "text": "Look from the rolled omelet to Daeun, then back again.",
-        "result_text": "Daeun's chopsticks paused over the omelet. Her mother saw it and, without a word, placed the neatest slice in her daughter's bowl.\n\n{name} was beginning to understand how one plate had traveled between two homes."
+        "result_text": "Daeun's chopsticks paused over the omelet. Her mother saw it and, without a word, placed the neatest slice in her daughter's bowl.\n\nNow {name} knew whose cooking Daeun's rolled omelet took after."
       }
     ]
   },
@@ -43,26 +43,26 @@
   {
     "id": "arc_daeun_hometown_table_daughter",
     "title": "The Same Shape",
-    "description": "Her mother took the crooked end of the rolled omelet for herself.\n\n\"I packed this when she first left for Seoul. There wasn't much else I could give her.\"\n\n\"Mom.\" Daeun laughed, embarrassed. \"The first one fell apart. I opened it at the station and half of it was scrambled eggs.\"\n\"You still ate all of it.\"\n\nAn old side-dish container passed through their laughter: countryside to Seoul, mother to daughter, then daughter to {name}'s room.",
+    "description": "Her mother took the crooked end of the rolled omelet for herself.\n\n\"I packed this when she first left for Seoul. There wasn't much else I could give her.\"\n\n\"Mom.\" Daeun laughed, embarrassed. \"The first one fell apart. I opened it at the station and half of it was scrambled eggs.\"\n\"You still ate all of it.\"\n\nWhile the two of them laughed, {name} looked at the old food container. It was the one her mother used to pack for Daeun, and Daeun used to bring to {name}.",
     "choices": [
       {
         "text": "Slide one piece of omelet toward Daeun's empty plate.",
-        "result_text": "Daeun looked at the slice, then at {name}. She did not smile, but the tension left her eyes first.\n\nHer mother pretended not to see as she cleared the soup bowls. Something had passed among the three of them before words could reach it."
+        "result_text": "Daeun looked at the slice, then at {name}. She did not smile, but the tension left her eyes first.\n\nHer mother pretended not to see and went on tidying the soup bowls."
       }
     ]
   },
   {
     "id": "arc_daeun_hometown_table_decision",
     "title": "What You Leave Behind",
-    "description": "The rice bowls were half empty now, and the hospital envelope had been pushed to one end of the table.\n\nHer mother's hands, Daeun's old side-dish container, the nights {name} had eaten alone in Seoul — all of them overlapped here. No one asked him for a grand promise. Her mother only waited for the empty bowl. Daeun waited to see what he had understood.\n\nNow it was {name}'s turn to decide how to name what he had received.",
+    "description": "The rice bowls were half empty, and the envelope from the hospital had been pushed to one side of the table.\n\nNo one asked {name} what he meant to do from now on. Her mother was waiting for {name}'s empty bowl. She seemed ready to fill it again the moment it was. Daeun was watching him.\n\n{name} wanted to say something.",
     "choices": [
       {
         "text": "\"Thank you for the meal, Mother.\" Finish the bowl with care.",
-        "result_text": "{name} finished the bowl without leaving a single grain. Her mother saw it, and smiled for the first time, a little.\n\nThe night bus back. Daeun slept leaning against the window.\nIn one pane, the receding lights of the countryside and the approaching lights of Seoul were held together.\n\nThere had been nights spent counting three billion won. Tonight, for the first time, was a night he didn't have to count."
+        "result_text": "{name} emptied his bowl down to the last grain. Seeing that, her mother smiled a little for the first time.\n\nOn the night bus home, Daeun fell asleep against the window. One by one the country lights fell behind.\n\nThat night he didn't once work out how far he was from 3 billion won."
       },
       {
         "text": "\"...So the gyeran-mari you used to make — it was your mother's.\"",
-        "result_text": "Daeun stopped her chopsticks. Her face went a little red.\n\"...I copied hers. I'm still not as good as her.\"\nAt those words, her mother looked at her daughter for a long moment.\n\nThe night bus back. Daeun slept leaning against the window.\nIn one pane, the receding lights of the countryside and the approaching lights of Seoul were held together.\n\nThere had been nights spent counting three billion won. Tonight, for the first time, was a night he didn't have to count."
+        "result_text": "Daeun's chopsticks stopped. Her face turned a little red.\n\"...I copied my mom's. Mine still aren't as good as hers.\"\nAt that, her mother looked at her daughter for a long time.\n\nOn the night bus home, Daeun fell asleep against the window. One by one the country lights fell behind.\n\nThat night he didn't once work out how far he was from 3 billion won."
       }
     ]
   },
@@ -153,7 +153,7 @@
       },
       {
         "text": "Don't hide it. \"Tonight feels strange to me too.\"",
-        "result_text": "\"Tonight feels strange to me too.\"\n\nDaeun's eyes widened. A moment later, a small laugh escaped with the breath she had been holding. \"You too, Minjun? You looked like you knew exactly what you were doing.\""
+        "result_text": "\"Tonight feels strange to me too.\"\n\nDaeun's eyes went round. A moment later a laugh slipped out with the breath she'd been holding. \"You too, {name}? You had a face like you knew it all.\""
       }
     ],
     "description_if_known": {
@@ -167,7 +167,7 @@
     "choices": [
       {
         "text": "Set down the last cup and stand before her again.",
-        "result_text": "The silence of this little home felt larger than the empty wedding hall. Daeun set down her mug and stood too.\n\n\"Minjun.\" Her voice still trembled, but this time she did not swallow what came next. \"Come slowly.\""
+        "result_text": "The silence of this little home felt larger than the empty wedding hall. Daeun set down her mug and stood too.\n\n\"{name}.\" Her voice still trembled, but this time she did not swallow what came next. \"Come slowly.\""
       }
     ]
   },
@@ -185,11 +185,11 @@
   {
     "id": "arc_daeun_wedding_night_choice",
     "title": "Before the Lights Go Out",
-    "description": "When the tea, the laughter, and the story of the day had all run quiet, they stood facing each other in the middle of the little living room. Even the refrigerator motor and the paper smell of unopened boxes felt sharp.\n\nDaeun stopped turning her ring. Her eyes asked first, and she did not look away while {name} understood the question.\n\n\"What do we... do now?\"\n\nThere was no correct answer. They only knew that neither of them had to hurry, and neither of them was going anywhere.",
+    "description": "When the tea was gone and they had talked through the day, the two of them stood facing each other in the middle of the small living room. Suddenly the refrigerator sounded loud.\n\nDaeun's hand stopped turning her ring. She looked at {name} and didn't look away.\n\n\"So... what do we do now?\"\n\n{name} didn't know what to answer either. The one thing they both knew was that there was no need to hurry.",
     "choices": [
       {
         "text": "Take her hand. \"We can take it slow. I'm... nervous too.\"",
-        "result_text": "\"I'm... nervous too.\" His voice did not sound like itself either. Daeun's eyes widened, then she burst out laughing. \"...What? You're shaking more than I am, Minjun.\" Her laughter loosened the taut air like a pulled thread. Their joined hands relaxed. Their foreheads drew close. Daeun closed her eyes, and the room went quietly dark.\n\nThe next morning, {name} woke to a familiar smell and a soft sizzle from the kitchen. Daeun had risen first. Still in the same clothes as last night, she was rolling gyeran-mari. The hands that had trembled now held a pan and wooden spatula.\n\n{name} watched her from behind for a long while. Their first morning as a married couple began without a grand declaration, only the smell of breakfast meant for two."
+        "result_text": "\"I'm... nervous too.\" {name}'s voice wasn't quite itself either. Daeun's eyes went round, and then she couldn't hold back a laugh. \"...What? You're shaking more than I am, {name}.\" With that laugh, they both relaxed. Their foreheads drew close. Daeun closed her eyes. The light in the room went quietly out.\n\nThe next morning, {name} woke to a familiar smell and a soft sizzle from the kitchen. Daeun had risen first. Still in the same clothes as last night, she was rolling gyeran-mari. The hands that had trembled now held a pan and wooden spatula.\n\nFor a long while {name} just watched her back. He could smell a rolled omelet cooking, enough for two. It was their first morning as a married couple."
       },
       {
         "text": "Ease her nerves with a joke. \"Then let's call it my first time too.\"",
@@ -237,30 +237,30 @@
   {
     "id": "arc_jiyeon_wedding_night_choice",
     "title": "The Night She Set Down Her Armor",
-    "description": "The city lights had not changed, but the distance between their reflections had. Jiyeon was no longer watching the wineglass or the window.\n\nThe words she normally selected and placed with perfect control came late tonight. In that brief gap, tension and expectation occupied the same face.\n\n\"...Why are you looking at me like that?\"\n\nThe sentence tried to sound proud and did not quite make it. {name} could leave the crack untouched, or give her something to push against.",
+    "description": "Nothing outside had changed. Jiyeon wasn't looking at the wineglass or the window anymore. She was looking at {name}.\n\nShe always had something ready to say, but tonight her words kept coming late. Anyone could see she was nervous.\n\n\"...Why are you looking at me like that?\"\n\nShe seemed to have meant it to sound haughty, but it trailed off. {name} could pretend not to notice, or he could make her laugh.",
     "choices": [
       {
         "text": "Respect her silence and offer a hand.",
-        "result_text": "{name} asked nothing more. He simply held out his hand. Jiyeon looked down at it. One beat, then two. The Jiyeon he knew would have fired off a remark by now. Tonight, she took his hand without a word. Her fingers trembled faintly, and not from the wine. When {name} gently drew her closer, she came without resisting. The city lights blurred over them, and the room went quietly dark.\n\nThe next morning, {name} woke beside a face he had never seen before. Her makeup was gone. Her eyes were slightly puffy. None of the armor she normally kept perfectly in place remained. Jiyeon felt his gaze and pulled the duvet up to her nose.\n\n\"...What are you looking at? I always look like this in the morning.\" Her voice was curt, but the tips of her ears above the duvet were red. {name} had to work not to smile."
+        "result_text": "{name} asked nothing more and held out his hand. Jiyeon looked down at it. Normally she would have snapped at him by now, but tonight she took it without a word. Her fingertips trembled a little. It wasn't the wine. {name} pulled lightly and she came closer. The light in the room went quietly out.\n\nThe next morning. Waking beside her, {name} saw a face he had never seen. No makeup, eyes a little puffy. Feeling his gaze, Jiyeon pulled the blanket up to her nose.\n\n\"...What are you looking at? I always look like this in the morning.\" Her voice was curt, but the tips of her ears above the duvet were red. {name} had to work not to smile."
       },
       {
         "text": "Tease her gently. \"Han Jiyeon, lost for words. That's a first.\"",
-        "result_text": "\"Han Jiyeon, lost for words. That's a first.\" Jiyeon spun around. \"...Shut up.\" The words came sharp, but the tension in her face eased. Maybe being caught nervous was a relief. She stepped closer. \"...Laugh and you're dead.\" The words were steady; her voice was not. The room went quietly dark.\n\nThe next morning, {name} woke beside a face he had never seen before. Her makeup was gone. Her eyes were slightly puffy. None of the armor she normally kept perfectly in place remained. Jiyeon felt his gaze and pulled the duvet up to her nose.\n\n\"...What are you looking at? I always look like this in the morning.\" Her voice was curt, but the tips of her ears above the duvet were red. A moment later, a low voice came from under the covers. \"You're making the coffee, oppa.\""
+        "result_text": "\"Han Jiyeon, lost for words. That's a first.\" Jiyeon spun around. \"...Shut up.\" The words came sharp, but the tension in her face eased. Maybe being caught nervous was a relief. She stepped closer. \"...Laugh and you're dead.\" The words were steady; her voice was not. The room went quietly dark.\n\nThe next morning. Waking beside her, {name} saw a face he had never seen. No makeup, eyes a little puffy. Feeling his gaze, Jiyeon pulled the blanket up to her nose.\n\n\"...What are you looking at? I always look like this in the morning.\" Her voice was curt, but the tips of her ears above the duvet were red. A moment later, a low voice came from under the covers. \"You're making the coffee, oppa.\""
       }
     ]
   },
   {
     "id": "arc_daeun_hometown_2_father_passed",
     "title": "Her Mother's Table",
-    "description": "After the appointment, they had dinner at Daeun's country home.\n\nHer mother wasn't one for words. Instead she kept heaping more rice into {name}'s bowl.\nThen she asked, \"And your parents, Minjun — what do they do?\"\n\n{name} lost his answer for a moment. His father was gone now. Not knowing what to say, he just looked at his bowl.\nHer mother must have read the silence; she didn't ask again, only glanced at {name}'s hands.\n\"...Hands that have worked hard.\"\n\nIn the middle of the table sat a gyeran-mari, the rolled omelet — the very same one Daeun used to bring to his goshiwon.\nWithout a word, {name} picked up a piece of it.",
+    "description": "After the appointment, they had dinner at Daeun's country home.\n\nHer mother wasn't one for words. Instead she kept heaping more rice into {name}'s bowl.\nThen she asked, \"And your parents, {name} — what do they do?\"\n\n{name} lost his answer for a moment. His father was gone now. Not knowing what to say, he just looked at his bowl.\nHer mother must have read the silence; she didn't ask again, only glanced at {name}'s hands.\n\"...Hands that have worked hard.\"\n\nIn the middle of the table sat a gyeran-mari, the rolled omelet — the very same one Daeun used to bring to his goshiwon.\nWithout a word, {name} picked up a piece of it.",
     "choices": [
       {
         "text": "Follow her mother's gaze and open your palm beneath the table.",
-        "result_text": "{name} set down his spoon and opened his palm. It felt as if even the fatigue caught between the lines had been read, and he closed it again without meaning to.\n\nHer mother pretended not to notice. She only slid a plate of side dishes closer. Daeun was the one who caught the small movement."
+        "result_text": "{name} put down his spoon and opened his palm under the table. The calluses were plain to see. He closed his fist again for no reason.\n\nHer mother pretended not to notice and slid a side dish closer to him. Daeun saw it and smiled."
       },
       {
         "text": "Look from the rolled omelet to Daeun, then back again.",
-        "result_text": "Daeun's chopsticks paused over the omelet. Her mother saw it and, without a word, placed the neatest slice in her daughter's bowl.\n\n{name} was beginning to understand how one plate had traveled between two homes."
+        "result_text": "Daeun's chopsticks paused over the omelet. Her mother saw it and, without a word, placed the neatest slice in her daughter's bowl.\n\nNow {name} knew whose cooking Daeun's rolled omelet took after."
       }
     ]
   }

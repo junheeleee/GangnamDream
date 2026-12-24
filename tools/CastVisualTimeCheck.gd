@@ -288,6 +288,12 @@ func _check_minjun_paintings() -> void:
 		var fixed := ImageRegistry.get_cg(id)
 		if ImageRegistry.load_texture(fixed, 240) != load(fixed):
 			_fail("first-year, painted 38-year-old or hands-only scene changed " + id)
+	# The new lounge composition already includes Minjun at the left edge.
+	var pitch := ImageRegistry.get_cg("cg_jaehyuk_reveal")
+	var original_pitch := load("res://assets/cg/jaehyuk_reveal.png") as Texture2D
+	for week in [104, 240]:
+		if original_pitch == null or ImageRegistry.load_texture(pitch, week) != original_pitch:
+			_fail("Old hair framing painted over Jaehyuk's pitch at W%d" % week)
 	# The eyebrow and kiss sit inside the rectangles used for his hair.
 	# Verify that both sides of the contact keep their own registration.
 	var booth := ImageRegistry.get_cg("cg_romance_amusement_photo_strip_jiyeon")

@@ -390,6 +390,7 @@ python3 tools/generate_mod_manifest.py --check
 | background | `hospital` | `backgrounds/hospital_corridor.png` | 1280x800 |
 | background | `hospital_night_intake_w164` | `backgrounds/hospital_night_intake_w164_v1.png` | 1584x990 |
 | background | `hospital_outpatient_cashier_w161` | `backgrounds/hospital_outpatient_cashier_w161_v1.png` | 1584x990 |
+| background | `hotel_lounge_day` | `backgrounds/hotel_lounge_day.png` | 1584x990 |
 | background | `hotel_lounge_night` | `backgrounds/hotel_lounge_night.png` | 1584x990 |
 | background | `hyunsu_exam_room` | `backgrounds/hyunsu_exam_room_v2.png` | 1584x990 |
 | background | `intercity_coach_window` | `backgrounds/intercity_coach_window.png` | 1586x992 |
@@ -687,13 +688,13 @@ python3 tools/generate_mod_manifest.py --check
 | portrait | `hyunsu_civil_service` | `characters/npc_hyunsu_civil_service.png` | 512x768 |
 | portrait | `hyunsu_normal_y3` | `characters/npc_hyunsu_normal_y3.png` | 1024x1536 |
 | portrait | `hyunsu_normal_y5` | `characters/npc_hyunsu_normal_y5.png` | 1024x1536 |
-| portrait | `jaehyuk_charisma`, `jaehyuk_cornered`, `jaehyuk_friendly` | `characters/npc_jaehyuk.png` | 512x768 |
+| portrait | `jaehyuk_charisma`, `jaehyuk_cornered`, `jaehyuk_friendly` | `characters/npc_jaehyuk.png` | 1024x1536 |
 | portrait | `jaehyuk_normal_y3` | `characters/npc_jaehyuk_normal_y3.png` | 1024x1536 |
 | portrait | `jaehyuk_normal_y5` | `characters/npc_jaehyuk_normal_y5.png` | 1024x1536 |
 | portrait | `jaehyuk_reunion_mom` | `characters/npc_jaehyuk_reunion_mom.png` | 1024x1536 |
 | portrait | `jaehyuk_reunion_river` | `characters/npc_jaehyuk_reunion_river.png` | 1024x1536 |
 | portrait | `jaehyuk_reunion_smile` | `characters/npc_jaehyuk_reunion_smile.png` | 1024x1536 |
-| portrait | `jaehyuk_shadow` | `characters/npc_jaehyuk_shadow.png` | 512x768 |
+| portrait | `jaehyuk_shadow` | `characters/npc_jaehyuk_shadow.png` | 1024x1536 |
 | portrait | `jaehyuk_shadow_y3` | `characters/npc_jaehyuk_shadow_y3.png` | 1024x1536 |
 | portrait | `jaehyuk_shadow_y5` | `characters/npc_jaehyuk_shadow_y5.png` | 1024x1536 |
 | portrait | `jiyeon_amusement` | `characters/npc_jiyeon_amusement.png` | 512x768 |

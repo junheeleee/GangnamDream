@@ -179,7 +179,7 @@
     "cg_jaehyuk_reveal": {
       "path": "assets/cg/jaehyuk_reveal.png",
       "camera_role": "over_minjun_shoulder",
-      "story_action": "At the hotel-lounge pitch, Jaehyuk uses the documents, drink, and their shared history to close the distance before Minjun commits his money.",
+      "story_action": "At the daytime hotel table, Jaehyuk leans past the coffee and water to point out a return on the chart while watching Minjun.",
       "actors": [
         {"id": "jaehyuk", "gaze_target": "Minjun across the table", "pose_support": "Face and torso stay oriented toward the foreground Minjun."},
         {"id": "minjun", "gaze_target": "Jaehyuk and the documents", "pose_support": "Back and shoulder line frame Jaehyuk rather than the lens."}

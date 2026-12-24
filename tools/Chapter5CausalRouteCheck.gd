@@ -949,7 +949,7 @@ func _check_opening_receipt_audio_alignment() -> void:
 			},
 			{
 				"index": 5, "producer": 4, "background": "cafe",
-				"source_count": 4, "result_counts": [3, 3, 2],
+				"source_count": 4, "result_counts": [3, 3, 3],
 			},
 			{
 				"index": 6, "producer": 5, "background": "cafe",

@@ -305,19 +305,19 @@
   {
     "id": "arc_father_passing",
     "title": "The Call from the Ward",
-    "description": "The ward called. His father had taken a sudden turn before dawn, the nurse said. They had kept treating him, but he had died.\n\n{name} asked what time. The nurse repeated it slowly. “Come to the ward when you can.”\n\nThe call ended. As the screen dimmed, a meeting reminder lit it up again.",
+    "description": "The ward called. His father had taken a sudden turn before dawn, the nurse said. They had kept treating him, but he had died.\n\n{name} asked what time. The nurse repeated it slowly. “Come to the ward when you can.”\n\nThe call ended. Before the screen could even go dark, a reminder came up. His meeting was about to start.",
     "description_if_moral": {
-      "black": "The ward called.\nThe nurse gave the acute-deterioration time, the treatment window, and the time Dad died. A reminder for the deal about to start appeared over the call. The ward number and the calendar alert were rectangles of the same size.\n\nNo train could arrive before the confirmed time. He might still reach the meeting room. The fact that this calculation finished so quickly was another thing Minjun could not erase.",
-      "white": "The ward called.\nThe nurse said Dad had suffered an acute deterioration before dawn. The staff had continued treatment, but his father had died. The word father reached {name} before the time of death.\n\n\"Please come to the ward when you are able.\"\n\nNo train could arrive before that time. But where he went from here was still his to choose."
+      "black": "The ward called.\nThe nurse said his father had suddenly gotten worse before dawn and had passed away. While they were still talking, a reminder came up for the meeting about to start.\n\nWhatever train he took, he was already too late. He wasn't too late for the meeting. It frightened {name} that he had already worked that out.",
+      "white": "The ward called.\n\"It's about your father,\" the nurse began. He had suddenly gotten worse before dawn and had passed away.\n\n\"Please come to the ward when you can.\"\n\nWhatever train he took, he was already too late. Still, the first thing {name} thought of was when the next train to Changwon left."
     },
     "description_if_known": {
-      "called_father_on_ktx": "The ward called.\nThe nurse said Dad's condition had worsened sharply before dawn and that he had died.\n\n{name} remembered calling Dad on the Seoul-bound KTX out of Changwon. That day, between short breaths, Dad had listened to what Minjun said.\n\nHis grip tightened on the phone.",
-      "did_not_call_father_on_ktx": "The ward called.\nThe nurse said Dad's condition had worsened sharply before dawn and that he had died.\n\n{name} remembered opening Dad's number on the Seoul-bound KTX out of Changwon and not calling. No missed call had come in that day. There had only been a button he did not press.",
+      "called_father_on_ktx": "The ward called.\nThe nurse said his father had suddenly gotten worse before dawn and had passed away.\n\nHe remembered the day he called his father from the KTX, on the way up from Changwon to Seoul. Short of breath as he was, his father had listened to {name} to the end.\n\nHis hand tightened around the phone.",
+      "did_not_call_father_on_ktx": "The ward called.\nThe nurse said his father had suddenly gotten worse before dawn and had passed away.\n\nHe remembered the KTX up from Changwon to Seoul, when he had found his father's number and not called it. He even remembered the person asleep in the next seat, but {name} never pressed the call button.",
       "father_heard_gangnam_reason": "The ward called.\n\nDad had not survived the acute deterioration before dawn.\n\nThere had been one conversation in which {name} spoke without hiding his life. Dad listened and said he hoped things would work out. His father's voice saying he hoped things would work out came back, layered over the nurse's voice on the line.",
-      "father_knew_i_came": "The ward called.\n\nDad had not survived the acute deterioration before dawn.\n\nThe ticket and the medicine-bag photo he had saved in the family album came back to him. That day, instead of saying thank you, Dad had put another piece of fish in his bowl.",
-      "father_calls_often": "The ward called.\n\nDad had not survived the acute deterioration before dawn.\n\nAt some point, he had started calling first. \"Hey, Minjun. Doing all right?\" Today, the screen showed not Dad's name but the ward's number.",
+      "father_knew_i_came": "The ward called.\n\nHis father had gotten worse before dawn, they said, and had passed away.\n\nHe thought of the train ticket in the family album, and the photo of the medicine packets. That day, instead of thanking him, his father had put more fish on {name}'s rice.",
+      "father_calls_often": "The ward called.\n\nHis father had gotten worse before dawn, they said, and had passed away.\n\nAt some point his father had started calling first. \"Hey, {name}. Doing all right?\" The name on the screen today wasn't his father's. It was the ward's number.",
       "apologized_for_ignoring": "The ward called.\n\nDad had not survived the acute deterioration before dawn.\n\n{name} remembered the text apologizing to Mother for brushing aside the medication news. \"I treated it too lightly then. I'm sorry.\" After a long pause, Mother had replied, \"I know.\"",
-      "father_debt_felt": "The ward called.\n\nDad had not survived the acute deterioration before dawn. Every time the number grew, he had thought that someday he could pay it back. On the screen, a deal alert sat above the ward's number."
+      "father_debt_felt": "The ward called.\n\nHis father had gotten worse before dawn, they said, and had passed away. Every time the money added up, {name} had thought that one day he could pay his father back for everything. Now there was no one to pay back. On the screen was a reminder for the meeting about to start."
     },
     "choices": [
       {
@@ -334,7 +334,7 @@
           "black": "Go to the investment meeting. I could lose the deal if I miss it.",
           "white": "Go to the investment meeting and call the ward as soon as it’s over."
         },
-        "result_text": "The meeting was due to start in twenty-eight minutes. Minjun looked up the venue on his phone and picked up his bag.\n\nThe cabdriver asked where he was headed. Minjun slowly read out the address on the screen."
+        "result_text": "There were 28 minutes until the meeting. {name} looked up the place on his map app and picked up his bag.\n\nThe taxi driver asked where to. {name} slowly read out the address on his phone."
       }
     ]
   },
@@ -760,19 +760,19 @@
   {
     "id": "arc_y4_father_final_contact_present",
     "title": "Counting the Same Breath",
-    "description": "The hospital window was open the width of a palm. Late rain and antiseptic met above the bed. {name} had actually reached the room and pulled up a chair. Tape marks crossed Dad's hand, and the fingers outside the blanket looked thinner than they had when he worked at the factory.\n\n\"You came.\"\n\"Yes.\"\n\nDad asked nothing else. Arriving did not erase the time before it or decide what came next. Beside the bed were only a hand whose permission could still be asked, one sentence left unsaid when they spoke of the guarantee, and breathing that would not keep a schedule.\n\n{name} sat at the edge of the chair, close enough for Dad to notice whatever he chose.",
+    "description": "The window of the hospital room was open a little. The smell of rain mixed with disinfectant. {name} pulled a chair up to the bed. There were tape marks on the back of his father's hand. The fingers outside the blanket were thinner than when he had worked at the factory.\n\n\"You came.\"\n\"Yes.\"\n\nHis father didn't ask anything after that. Coming today didn't undo all the times he hadn't come. There was also what he had left unsaid the day they talked about the guarantee. His father's breaths ran long, then short.\n\n{name} sat where his father could reach him.",
     "choices": [
       {
         "text": "Ask Dad for permission before holding his hand",
-        "result_text": "\"Can I hold your hand?\"\n\nDad opened his eyes, looked once at {name}, and turned his hand slightly. {name} rested his palm on only the space offered. He did not call it cold or tighten his grip.\n\nThe prepared sentence went unsaid while he asked permission. Instead, Dad did not pull his fingers away."
+        "result_text": "\"Can I hold your hand?\"\n\nDad opened his eyes, looked once at {name}, and turned his hand slightly. {name} rested his palm on only the space offered. He did not call it cold or tighten his grip.\n\nIn the end he couldn't say what he had come to say. Still, his father didn't pull his fingers away."
       },
       {
-        "text": "Say the one honest sentence he withheld when Dad signed the guarantee",
-        "result_text": "\"When you signed the guarantee, I knew something was wrong and pretended I didn't.\"\n\nDad's gaze lowered slowly from the ceiling. \"Don't come now and say you'll settle it all with money.\"\n\nThat sentence closed the path to ending this as a number. {name} could not continue his explanation. He had to receive Dad's answer without revising it."
+        "text": "Say now what he couldn't say when his father signed the guarantee",
+        "result_text": "\"When you signed the guarantee, I knew something was wrong and pretended I didn't.\"\n\nHis father looked away from the ceiling and at {name}. \"Don't come here now and tell me you'll just pay it back with money.\"\n\nHe had been about to bring up money. {name} had nothing left to say and only nodded."
       },
       {
-        "text": "Add no words and count Dad's breaths with him",
-        "result_text": "{name} folded his fingers over his knee. One, two, three. The seventh breath came late; the eighth ran long.\n\n\"What are you counting?\"\n\"I'm just here.\"\n\nHe did not explain. His questions and the guarantee remained untouched, but for those few minutes he did not force Dad's breathing to match his schedule."
+        "text": "Say nothing and count his father's breaths with him",
+        "result_text": "{name} folded his fingers over his knee. One, two, three. The seventh breath came late; the eighth ran long.\n\n\"What are you counting?\"\n\"I'm just here.\"\n\n{name} said nothing more. He didn't bring up what he wanted to ask, or the guarantee. That day, he didn't look at the clock either."
       }
     ]
   },
@@ -801,16 +801,16 @@
     "description": "Below the time of the ward’s first message sat the reply {name} had sent: “I can’t come to Changwon or call today.” His reply had its own time beside it.\n\nUnderneath was a message from the ward. “The patient can’t take calls at the moment.” He had no missed call from Dad. {name} hadn’t called him, either.\n\n“Today.” He read the word he’d typed out loud. Alone in the room, he startled himself with the sound of it.",
     "choices": [
       {
-        "text": "Copy only the dates and times of the ward contact and his reply",
-        "result_text": "{name} copied the ward number, first contact time, and his reply time exactly. He added neither cause nor guess. The two lines were too short to fill even half the page.\n\nIn preserving the exact times, he left the voice and words he might have heard blank. The space did not shrink when he lifted the pen."
+        "text": "Write down in his notebook when the ward called and when he answered",
+        "result_text": "{name} wrote down when the ward had called and when he had answered. He didn't write why he had said he couldn't go.\n\nIt was only two lines. What his father would have said if he had phoned, he couldn't write."
       },
       {
-        "text": "Record only the ward's confirmed sentence inside quotation marks",
-        "result_text": "\"The patient is not available for calls at present.\"\n\n{name} copied the message through its final period. He wrote neither critical nor fine.\n\nHe invented no outcome beyond what was known, but Dad's voice was replaced by an institution's sentence. On the page, a person narrowed into one status line."
+        "text": "Copy down only what the ward wrote, word for word",
+        "result_text": "\"The patient is unable to take calls at this time.\"\n\n{name} copied it down exactly. It didn't say he was critical, and it didn't say he was all right.\n\nIt was about his father, but there wasn't a word from his father in it."
       },
       {
-        "text": "Finish the unsent sentence, but do not send it",
-        "result_text": "{name} finished the line: \"Dad, I received the contact today and still chose to postpone it myself.\" He added the time and moved his hand away from send.\n\nThe sentence was complete but did not reach Dad. What {name} had meant to say remained. The place for a response from the person who might hear it was blank for now."
+        "text": "Write out what he couldn't say, and don't send it",
+        "result_text": "{name} finished the message he had left half written. \"Dad, I heard from the ward today, and I was the one who put it off.\" He didn't press send.\n\nHe had written everything he wanted to say. He couldn't know what his father would say to it."
       },
       {
         "text": "Put the phone down",
@@ -821,15 +821,15 @@
   {
     "id": "arc_y4_father_crisis_stabilized",
     "title": "Until the Next Test",
-    "description": "The ward called again. After oxygen support and a medication adjustment, Dad's acute respiratory deterioration had stopped getting worse. The doctor used the word stable, not discharge. The chronic illness remained, and Dad would stay admitted for the next test and continued observation.\n\nThe nurse read out the current medications, the next oxygen check, and the next test time. Surviving one crisis had not finished the work of care. {name} still had to decide who would confirm what from this point forward.",
+    "description": "The ward called again. With oxygen and medicine, they said, they had kept his father's sudden breathing trouble from getting worse. The doctor said \"stable\" but didn't mention going home. The illness he'd had all along was still there.\n\nThe nurse read out the medicine he was on, when they checked his oxygen, and when the next test was. They were past the worst for now. Now someone had to be the one to take the hospital's calls.",
     "choices": [
       {
-        "text": "Read back the medications, oxygen-check time, and next test, then take the guardian contact",
-        "result_text": "{name} read back each medication name and administration time, the oxygen-check time, and the next test. The nurse corrected one time, and {name}'s number remained first on the guardian contact list.\n\nNo sentence said that Dad was cured. What had been settled was who would answer the next call and what he would ask. {name} left the list open and set the first alarm."
+        "text": "Go over what the nurse read out, point by point, and say he'll take the hospital's calls",
+        "result_text": "{name} read back the names of the medicines and the times, one by one. The nurse corrected a time he had taken down wrong. He left his own number at the top of the family contacts.\n\nHis father wasn't cured. {name} set an alarm for the next test."
       },
       {
-        "text": "Keep the next test time free on his calendar and make time to receive ward calls",
-        "result_text": "{name} marked the next test time on his calendar and kept that time free. He would not schedule anything else over it.\n\nHe disabled silent mode and exempted the ward number. The acute deterioration had stopped, but admission and chronic illness continued."
+        "text": "Keep the day of the next test free and make sure he can always take the ward's calls",
+        "result_text": "{name} wrote the time of the next test on his calendar and decided not to plan anything else that day.\n\nHe set his phone so the ward's calls would ring even on silent. His father was still in the hospital."
       }
     ]
   },
@@ -847,86 +847,86 @@
   {
     "id": "arc_y5_jaehyuk_guarantee_request_reference",
     "title": "The Night the Guarantee PDF Arrived",
-    "description": "A file notification brought the long-quiet chat with Jaehyuk back to the top. The PDF preview showed a debtor field under the heading GUARANTEE REQUEST. Beside it, the guarantor’s signature line was blank. Jaehyuk had left a short message below the file.\n\n“{name}, look at this before we talk. I’ll tell you why I’m asking you after all this time.”\n\nSangchul’s seven-page offer and the identical copy sent to Daeun sat side by side in Downloads. The new PDF was separate from both. He left the signing screen unopened. The reply box beneath Jaehyuk’s message was empty.",
+    "description": "A file came from Jaehyuk, who had been quiet for a while. It was titled \"Guarantee request.\" The preview showed the name of whoever had borrowed the money, and the guarantor's signature line beside it was empty. Below it, Jaehyuk had written a short message.\n\n\"{name}, look at this before you call me. I'll tell you everything, including why I'm asking you after all this time.\"\n\n{name} didn't open the signing screen. He couldn't write back right away, either.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "Downloads held the same filename sent first to Sangchul and two minutes later to Daeun. One copy carried the note that proposer and reviewer were the same person; the other said the name page had not been removed. The new guarantee request could not be recorded apart from its recipient and original either."
+          "It was after he had sent Sangchul and Daeun the same offer. Waiting for their answers, {name} kept checking his phone."
         ]
       ]
     },
     "choices": [
-      {"text": "Move Jaehyuk's message and the PDF into a separate folder", "result_text": "{name} placed Jaehyuk's message and attachment in the same locked folder. He added only the received date and time to the filename, no verdict such as safe or fraud.\n\nInside the folder, the request sat above the empty signature line. No message bubble of his own appeared in the chat. When he closed the screen, the download bar vanished and one lock symbol remained beside the new PDF."}
+      {"text": "Save Jaehyuk's message and the guarantee separately", "result_text": "{name} put the message and the file in one folder and added the date and time to the file name. He still couldn't tell whether the document could be trusted.\n\nHe didn't write back. He felt he had to ask Jaehyuk himself, over the phone."}
     ]
   },
   {
     "id": "arc_y5_jaehyuk_return_call_reference",
     "title": "The Call About Why He Returned",
-    "description": "The call {name} placed connected on the third ring. Traffic and a hastily swallowed breath overlapped on Jaehyuk's end.\n\n“I did run. I was one of the people trapped at first. But the debt stayed under my name, and the old crowd started avoiding my calls. I thought if I finished this document, I could start again. That's why I thought of you.”\n\nJaehyuk carried his mixture of excuse and circumstance to the end. {name} did not interrupt. Beneath the call screen, the archived PDF remained open. Its debtor field, separate lines for the total and guarantee limit, and the first message using a friend's name each raised a different question. Asking all three at once would leave none heard through. {name} chose the first question he would finish.",
+    "description": "Jaehyuk picked up on the third ring. {name} could hear cars passing on his end.\n\n\"Yeah, I was running. I got cheated too, at first. But the debt stayed in my name, and the people I used to know wouldn't take my calls. I thought if I could just finish this paperwork, I could start over. So I thought of you.\"\n\nThere was no telling how much was the truth and how much was an excuse. {name} heard him out without cutting in.\nHe had plenty to ask, but Jaehyuk didn't sound like he would stay on long. He had to start with what he wanted to know most.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "The locked folder held Jaehyuk's original request, its received time, and the still-empty guarantor signature line together. No reply bubble from {name} existed, making this call the first direct act toward the request he had preserved."
+          "He had saved the guarantee Jaehyuk sent. Instead of writing back, {name} decided to call."
         ]
       ]
     },
     "choices": [
-      {"text": "Ask first for the name in the debtor field and Jaehyuk's relationship to it", "result_text": "“What is your relationship to the name in the debtor field?”\n\nJaehyuk read the corporate name once, then stopped. “I'm not listed as the borrower. My name is tied to the guarantee side too.”\n\n{name} wrote his explanation beside the field. He did not reach the total or why Jaehyuk had chosen him. When the call fell quiet, the long name in the debtor box seemed darker on the screen."},
-      {"text": "Have him read where the total and the guarantee liability part ways", "result_text": "“Not the total. Read exactly what you would be liable for.”\n\nJaehyuk first said the figures were the same, then reopened the PDF. After a pause, he read the total and the guarantee cap separately. The two lines did not end in the same place.\n\n{name} marked their different endings. The debtor relationship and the reason for choosing a friend's name stayed beyond this question. Only the sound of Jaehyuk turning pages moved between the figures."},
-      {"text": "Ask why he chose a friend's name instead of anyone else's", "result_text": "“Why me? Not the document—the reason you chose my name.”\n\nJaehyuk gave a short laugh and stopped. “In the army, you were the one who stayed to the end. Even after I went under, your name still felt like it did then.”\n\nFriend was both an answer and material for the request. {name} copied the sentence into the call note. The debtor and guarantee-limit questions remained open, but his own name looked heavier on the screen."}
+      {"text": "Ask how Jaehyuk is connected to whoever borrowed the money", "result_text": "\"How are you connected to whoever borrowed the money?\"\n\nJaehyuk started reading out the company's name and stopped. \"I'm not the one who borrowed it. But I'm in there as a guarantor too.\"\n\n{name} wrote that down beside the document. The call ended before he could ask how much it was, or why Jaehyuk had come to him."},
+      {"text": "Have him read out how much the guarantor is liable for", "result_text": "\"Not the total. Read me exactly what it says about how much the guarantor is liable for.\"\n\nAt first Jaehyuk said they were the same amount. Then he went through the pages again and took it back. The total and the guarantor's share were different.\n\n{name} wrote the two amounts down separately. The call ended before he could ask who had borrowed the money, or why Jaehyuk had come to him."},
+      {"text": "Ask why he's asking me, of all people", "result_text": "\"Why me? Forget the paperwork. Tell me that first.\"\n\nJaehyuk gave a short laugh and stopped. \"Back in the army, you stuck by me to the end. Even after I lost everything, I'd think of you.\"\n\nIt was a kind thing to say. It was also something he said because he wanted a favor. The call ended before {name} could ask who had borrowed the money, or how much the guarantor would owe."}
     ]
   },
   {
     "id": "arc_y5_jaehyuk_father_document_reference",
     "title": "The Same Fields on Two Documents",
-    "description": "Jaehyuk's PDF remained open after the call. {name} took the copy of Father's old guarantee document from his private files. One was a gray scan of paper long kept folded; the other was a white PDF received earlier.\n\nTheir eras and typefaces differed. Yet both placed a guarantor's name after the debtor and pushed the fine print defining liability onto the next page. Father's document carried a signature that had long since set. The line waiting for him on Jaehyuk's file was still empty.\n\nHis father’s name stayed in view on one side of the screen. {name} turned to the next page in Jaehyuk’s PDF and took his time reading the fine print.",
+    "description": "Even after hanging up, {name} couldn't close Jaehyuk's guarantee. He took out the copy he had kept of his father's old guarantee and set it beside it.\n\nThe old document followed the same order. First came the name of whoever borrowed the money, then the guarantor. How much the guarantor was liable for was on the next page, in small print.\n\nHis father's document had his father's signature. On Jaehyuk's, the line where {name} would sign was still empty.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "The call note placed the debtor's corporate name, Jaehyuk's relationship to it, and his admission that his own name sat on the guarantee side beside the debtor field. {name} aligned that field first with the debtor-and-guarantor order in Dad's document.",
-          "The call note marked the total and guarantee-cap lines ending at different places. {name} found the separate ends of total and liability in Dad's document and set them at the same height.",
-          "The call note preserved Jaehyuk's reason for choosing a friend's name verbatim beside the PDF. {name} opened a separate comparison so that sentence could not stand in for the guarantor field."
+          "On the phone, Jaehyuk had said he wasn't the one who borrowed the money, and that he was in there as a guarantor too.",
+          "Jaehyuk had thought the total and the guarantor's share were the same. Only when he reread the document on the phone did he say they were different.",
+          "\"Back in the army, you stuck by me to the end.\" What Jaehyuk had said on the phone kept coming back."
         ]
       ]
     },
     "choices": [
-      {"text": "Lay the name fields and liability clauses of both papers side by side and copy them onto one sheet", "result_text": "{name} set the guarantor field on Dad's document level with the empty signature line in Jaehyuk's PDF. On the next screen he marked only where each liability clause began and ended.\n\nHe added neither conclusion nor arrow. Dad's settled name remained on the left; his own empty field remained on the right. The cursor blinked once between them and stopped."}
+      {"text": "Copy the guarantor's name and liability from both documents onto one sheet", "result_text": "{name} copied his father's guarantee on the left side of the sheet and Jaehyuk's on the right. He wrote down only who the guarantor was and what they were liable for.\n\nOn the left he wrote his father's name. On the right, he left the name blank."}
     ]
   },
   {
     "id": "arc_y5_guarantee_protected_show_daeun",
     "title": "The Guarantee Request Before Daeun",
-    "description": "Across the laptop, Daeun read Jaehyuk's original request, the verified guarantee scope, and the comparison with Father's document. None of the files carried {name}'s signature yet.\n\n“{name}, you didn’t ask me here just so you could say you showed me, did you?”\n\n{name} kept all three screens open. He still had to choose what to move forward first. Starting with money pushed aside who had made the request and why. Starting with names exposed Jaehyuk's and Father's circumstances to Daeun. Starting with the arrival time meant accounting for the hours he had held the file alone before discussing the paper.\n\nDaeun did not choose for him. She withdrew her hand from the laptop. “Show me what you most want to hide first. Then I can read the rest with my own eyes.”",
+    "description": "{name} sat across from Daeun with the laptop between them. There were Jaehyuk's message, the guarantee, and the sheet comparing it with his father's document. He hadn't signed anything yet.\n\n\"{name}, you didn't call me here just so you could say later that you'd shown me, did you?\"\n\nHe wanted to say no, but it was also true that he had kept it to himself for a while. {name} wasn't sure what to show her first.\n\nDaeun took her hand off the laptop. \"Start with whatever you least want me to see. I'll look through the rest myself.\"",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "The separate comparison aligned Dad's settled name, Jaehyuk's empty field, and only the beginnings and ends of both liability clauses. With neither conclusion nor arrow added, Daeun could ask what judgment the arrangement itself concealed."
+          "{name} had copied his father's guarantee and Jaehyuk's side by side on one sheet. He decided to show it to Daeun."
         ]
       ]
     },
     "choices": [
-      {"text": "Open with the total and guarantee scope, showing the size of the money first", "result_text": "{name} enlarged the total and the line where guarantee liability ended. Daeun read both figures, then placed one finger in the gap between them.\n\n“Did Jaehyuk point out the difference himself, or did you have to ask?”\n\n{name} distinguished what Jaehyuk had volunteered from the line verified directly in the PDF. The shape of the money was clear. The reason for choosing a friend's name and the time he had kept the file alone remained on the screens behind it. Daeun did not look away from the figures."},
-      {"text": "Open with Jaehyuk's and Father's name fields and show the repeated structure", "result_text": "{name} brought the comparison forward. Daeun looked from Dad's name on the left to the empty field on the right, then read the original request in which Jaehyuk had called him by name.\n\n“I see how the two boxes look alike. But they’re not for the same person to sign. You haven’t signed here, have you?”\n\n{name} showed her the blank. Two men's circumstances were now exposed; the numerical difference and the hours he had held the file remained behind them."},
-      {"text": "Disclose first the time between the file's arrival and showing it to Daeun", "result_text": "{name} read the received time, the call time, and the time he opened the file before Daeun. He stated without defense why he had held it alone between those moments.\n\nDaeun did not immediately say it was all right. “Was my name beside this request during those hours too?”\n\n{name} reopened all three screens. The withheld time was exposed, but judgment over the amount and names had not been handed to Daeun. Three timestamps and one empty signature line remained in the room."}
+      {"text": "Show her the total and the guarantor's share first", "result_text": "{name} pointed to where the total and the guarantor's share were written. Daeun looked from one number to the other.\n\n\"Did Jaehyuk tell you about this difference himself? Or did you find out because you asked, {name}?\"\n\n{name} answered with what he had heard from Jaehyuk and what he had found in the document himself, one after the other. Daeun nodded, but kept looking at the numbers for a while."},
+      {"text": "Show her the sheet comparing it with his father's document first", "result_text": "Daeun looked at his father's name, then at the blank beside it. She read Jaehyuk's message to the end, too.\n\n\"I can see the two documents are alike. But the person who'd sign here isn't your father. You haven't signed yet, right?\"\n\n\"I haven't.\" {name} showed her the empty signature line."},
+      {"text": "Tell her first when he got it and why he's only showing her now", "result_text": "{name} told her the day he got the guarantee and the day he talked to Jaehyuk. He told her why he had kept it to himself, without making excuses.\n\nDaeun didn't say it was all right. \"And all that time, you were holding the papers with my name on them too?\"\n\n\"Yes,\" {name} answered. Now there was nothing left that he had hidden."}
     ]
   },
   {
     "id": "arc_y5_jaehyuk_guarantee_decision_reference",
     "title": "The Act Left in the Guarantee Field",
-    "description": "The message box in Jaehyuk’s chat was open. In the next window he could still see when he’d shown Daeun the document, along with the copy he’d made to compare it with his father’s papers.\n\nHe remembered Jaehyuk’s voice on the phone. “It’s up to you. Just don’t pretend you never saw it.”\n\nHis father’s signature was there on the comparison copy. The line on the guarantee Jaehyuk had sent was still blank. Beside it was a button to sign electronically. He could still call from the chat. The contact menu read “Block.”",
+    "description": "Jaehyuk was waiting for an answer. {name} opened Jaehyuk's guarantee and put the sheet comparing it with his father's document beside it.\n\nHe remembered what Jaehyuk had said on the phone. \"It's up to you. Just don't pretend you never saw it.\"\n\nHis father's document was signed. On the guarantee from Jaehyuk, the signature line was still empty.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "Daeun had placed one finger between the total and guarantee scope, asking whether their difference came from Jaehyuk or only after {name}'s question. Before touching e-signature, {name} reread the record where he separated those two sources.",
-          "Looking at his father’s signature and the empty line on Jaehyuk’s PDF, Daeun had asked, “You haven’t signed here, have you?” The line was still blank. If he signed it electronically, he wouldn’t be able to take his name off it.",
-          "When {name} read the received time, call time, and disclosure time, Daeun asked whether her name had sat beside the request during those hours. Those three times and her question would remain even if he pressed Block."
+          "\"Did Jaehyuk tell you himself? Or did you find out because you asked?\" That was the first thing Daeun had asked. {name} had been thinking about it for days.",
+          "\"You haven't signed yet, right?\" Daeun had asked. Back then he could say he hadn't. Once he signed, there would be no taking it back.",
+          "{name} had told Daeun everything about why he kept the guarantee to himself. Daeun hadn't said it was all right. Now it was time to answer Jaehyuk."
         ]
       ]
     },
     "choices": [
-      {"text": "Tell Jaehyuk he won’t guarantee the loan. Keep the conversation open.", "result_text": "{name} wrote, ‘I will not sign this guarantee. Do not put my name on this document,’ and sent it. The signature line remained blank, and the conversation stayed open.\n\nOnly a sent time appeared beneath his bubble. The place for Jaehyuk's response remained as it was, but the refusal could no longer be mistaken for silence. The call button remained at one edge of the screen; the signature button went untouched."},
-      {"text": "Enter his name in the electronic-signature field and complete authentication", "result_text": "{name} read the guarantee scope once more from top to bottom, then entered his name in the electronic-signature field. When authentication finished, black letters filled the blank and the signing time appeared automatically.\n\nHe sent no new sentence in Jaehyuk's chat. The screen held only the completed-authentication mark, the liability scope, and his name. The field that had let light through before Daeun no longer did."},
-      {"text": "Tell Jaehyuk not to contact him again about this guarantee, then block him", "result_text": "{name} wrote, ‘Do not contact me again about this document or guarantee request.’ After the sent time appeared, he selected Block in the contact menu.\n\nThe chat preserved every earlier word while closing its input. The PDF signature line stayed blank, and the call button disappeared. A short block notice appeared at the bottom; Jaehyuk's familiar voice and request remained above it."}
+      {"text": "Say he won't guarantee it, but stay in touch with Jaehyuk", "result_text": "\"I'm not going to guarantee it. Don't use my name.\" {name} read it once more before he sent it.\n\nThere was no answer from Jaehyuk. {name} didn't block him, and he left the chat as it was. At least he hadn't pretended not to see it."},
+      {"text": "Write his name on the guarantee and sign it electronically", "result_text": "{name} read the guarantee clauses again from beginning to end. Then he wrote his name on the signature line and completed the verification. The time of signing was stamped automatically.\n\nHe sent Jaehyuk nothing. The line that had been empty when he showed Daeun now had {name}'s name on it."},
+      {"text": "Tell him not to contact him about this again, then block him", "result_text": "\"Don't contact me about this again.\" Once he saw the message had gone through, {name} blocked Jaehyuk.\n\nHe didn't sign the guarantee. In the chat, the last favor Jaehyuk had asked was still there."}
     ]
   },
   {

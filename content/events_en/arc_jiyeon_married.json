@@ -39,15 +39,15 @@
   {
     "id": "arc_jiyeon_wedding_gap_decision",
     "title": "That Much",
-    "description": "Her father came back over. He pretended not to look at the list, but his face said he had already seen it.\n\n\"A wedding is between families,\" he said. \"People will look at you. They'll look at the man standing beside my daughter.\"\n\nJiyeon drew breath half a beat too late. She looked as if she wanted to stop him, and as if she knew that world had lived inside her for too long.\n\n{name} looked from the paper full of blanks to the estimate full of numbers. Now he had to choose. Stand in her world on tiptoe, or stand at his own height.",
+    "description": "Her father came over again. He pretended not to have seen the list, but his face said he'd seen all of it.\n\n\"A wedding is between families,\" he said. \"People will look at you. They'll look at the man standing next to my daughter.\"\n\nJiyeon started to stop him, then swallowed the words. She had grown up hearing things like that all her life.\n\nIn front of {name} lay a guest list with only a few lines filled in, and an estimate. If he borrowed, he could match it.",
     "choices": [
       {
         "text": "\"I'll make it work.\" Go into debt to stand at that level.",
-        "result_text": "He took on debt to match the ye-dan, and filled the empty groom's seats with employees from Jiyeon's company.\n\nA wedding without embarrassment. On the surface.\n\nAfter the ceremony, {name} looked at his side again. Most were faces he didn't know.\nHe'd stood at the level of her world. On the very tips of his toes."
+        "result_text": "He borrowed to match the wedding gifts, and the empty seats on the groom's side were filled with people from Jiyeon's company.\n\nAnyone would have called it a proper wedding.\n\nWhen it was over, {name} looked at the groom's side again. Most of the faces were strangers.\nNow he had to start paying the debt back."
       },
       {
         "text": "\"I can't do that. I want to do it within my means.\"",
-        "result_text": "His father-in-law's face hardened. Jiyeon looked at {name} without a word.\n\n\"You're the one I'm marrying, oppa.\" She paused, then added one more thing. \"But let's not stop here.\"\n\n{name} stood at his own height."
+        "result_text": "Her father's face hardened. Jiyeon looked at {name} without a word.\n\n\"I'm marrying you, Oppa,\" Jiyeon said. She took a breath and added one more thing. \"But let's not stop here.\"\n\n{name} handed in the guest list as it was, without changing it."
       }
     ]
   },

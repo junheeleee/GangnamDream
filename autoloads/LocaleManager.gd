@@ -184,6 +184,10 @@ var _zh_default_name_space := RegEx.create_from_string(
 	r"(?<=[一-鿿]) +(?=\{name\})|(?<=\{name\}) +(?=[一-鿿])")
 
 func format_story_player_name(text: String, raw_name: String) -> String:
+	# In Chinese dialogue 오빠 may include the default given name. Expand the
+	# address in the source only, before inserting a live or recorded name.
+	if language in ["zh-CN", "zh-TW"] and text.contains("敏俊哥"):
+		text = text.replace("敏俊哥", "{name}哥")
 	if not text.contains("{name}"):
 		return text
 	var story_name := localize_story_player_name(raw_name)

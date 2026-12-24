@@ -1818,10 +1818,7 @@ func _check_w227_ballpoint_audio_alignment() -> void:
 							"_fmt", str((choices[choice_index] as Dictionary).get(
 								"result_text", ""))))
 						var indices := _father_trace_source_indices(story, formatted_result)
-						var expected_indices: Array[int] = []
-						expected_indices.append(0)
-						if choice_index != 1:
-							expected_indices.append(1)
+						var expected_indices: Array[int] = [0, 1]
 						_expect(indices == expected_indices,
 							context + " changed result source counts for choice%d" % choice_index)
 						result_sources.append(indices)
@@ -1849,8 +1846,8 @@ func _check_w227_result_anchor(
 		story: Node, anchors: Dictionary, language: String,
 		choice_index: int, formatted_result: String, context: String) -> void:
 	var source_paragraphs := formatted_result.split("\n\n")
-	var source_zero := str(source_paragraphs[0]) \
-		if not source_paragraphs.is_empty() else ""
+	var write_index := 1 if choice_index == 1 else 0
+	var writing := str(source_paragraphs[write_index]) if source_paragraphs.size() > write_index else ""
 	var localized_anchors: Array[String] = []
 	for choice_key: String in ["1", "3"]:
 		var locales: Dictionary = anchors.get(choice_key, {}) \
@@ -1859,12 +1856,12 @@ func _check_w227_result_anchor(
 			"_fmt", str(locales.get(language, "")))))
 	if choice_index in [1, 3]:
 		var expected_anchor: String = localized_anchors[0 if choice_index == 1 else 1]
-		var anchor_at := source_zero.find(expected_anchor)
+		var anchor_at := writing.find(expected_anchor)
 		_expect(not expected_anchor.is_empty() \
 			and formatted_result.count(expected_anchor) == 1 \
-			and source_zero.count(expected_anchor) == 1 \
-			and anchor_at > 0 \
-			and anchor_at + expected_anchor.length() <= source_zero.length(),
+			and writing.count(expected_anchor) == 1 \
+			and (anchor_at == 0 if choice_index == 1 else anchor_at > 0) \
+			and anchor_at + expected_anchor.length() <= writing.length(),
 			context + " choice%d lost its unique in-clause write boundary" % choice_index)
 		return
 	for anchor: String in localized_anchors:

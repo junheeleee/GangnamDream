@@ -96,7 +96,7 @@
     "choices": [
       {
         "text": "\"I remember. I had completely missed the offer.\"",
-        "result_text": "Daeun laughed. \"You were the first customer who asked my name that night.\"\nThe short exchange at the register remained between them exactly as it happened."
+        "result_text": "Daeun laughed. \"You were the first customer who ever asked my name.\"\nThinking back to that day, {name} felt a little embarrassed."
       },
       {
         "text": "\"Those two kimbap covered two meals.\"",

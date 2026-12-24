@@ -728,6 +728,9 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 	var focus_col: Color = palette["focus"]
 	var line_col: Color = palette["line"]
 
+	# The station photo is a paragraph background for save compatibility.
+	# Grade the two faces and the scarf as a story illustration on this page.
+	var illustration := has_cg or _event_background_id == REUNION.PRINT
 	if is_instance_valid(_bg_dim):
 		_bg_dim.color = Color("#111216") if (_full_w19_reunion \
 			or _is_w53_network_scene() \
@@ -736,24 +739,25 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 			or str(_current.get("id", "")) == W82_HYUNSU_BUS \
 			or str(_current.get("id", "")) == W205_MINSEO_CALL \
 			or str(_current.get("id", "")) == W117_JAEHYUK_COUNTER) \
-			and _event_background_id.is_empty() else _story_dim_color(has_cg)
+			and _event_background_id.is_empty() else _story_dim_color(illustration)
 	if _story_bg_material:
 		# Reusable locations stay documentary. One-off CGs are the emotional
 		# reward surface, so they keep color until Black-route damage earns its removal.
-		# These night interiors already have their shadows painted in. Sampling
-		# them twice crushes detail in the booth and the seats by the window.
+		# These illustrations already include the cast and their painted shadows.
+		# Sampling twice deepens the shadows and changes the actors’ skin tones.
 		var preset: Dictionary = STORY_PRESENCE.SCENES.data.get(_event_background_id, {})
-		var authored_exposure: bool = (_event_cg_id.begins_with("cg_romance_wedding_daeun_") or _event_cg_id == "cg_romance_hometown_night_bus_daeun" \
+		var authored_exposure: bool = (_event_cg_id.begins_with("cg_romance_wedding_daeun_") \
+			or _event_cg_id in ["cg_romance_hometown_night_bus_daeun", "cg_jaehyuk_reveal", "cg_y5_three_in_room"] \
 			or ImageRegistry.FAMILY_TABLE_CUTS.has(_current.get("cg", ""))) \
 			if has_cg else bool(preset.get("authored_exposure", false))
 		_story_bg_material.set_shader_parameter("use_authored_exposure", authored_exposure)
-		var base_desaturation := 0.12 if has_cg else 0.68
-		var black_desaturation := 0.76 if has_cg else 0.32
-		var white_clearance := 0.08 if has_cg else 0.38
+		var base_desaturation := 0.12 if illustration else 0.68
+		var black_desaturation := 0.76 if illustration else 0.32
+		var white_clearance := 0.08 if illustration else 0.38
 		_story_bg_material.set_shader_parameter("desaturation", clampf(base_desaturation + black * black_desaturation - white * white_clearance, 0.04, 1.0))
-		_story_bg_material.set_shader_parameter("brightness", clampf((1.04 if has_cg else 1.06) - black * (0.04 if has_cg else 0.10) + white * 0.06, 0.90, 1.16))
-		_story_bg_material.set_shader_parameter("contrast", clampf((0.98 if has_cg else 1.00) - black * 0.04 + white * 0.04, 0.90, 1.08))
-		_story_bg_material.set_shader_parameter("mid_gamma", clampf((0.96 if has_cg else 0.86) + black * (0.02 if has_cg else -0.08) - white * 0.05, 0.72, 1.04))
+		_story_bg_material.set_shader_parameter("brightness", clampf((1.04 if illustration else 1.06) - black * (0.04 if illustration else 0.10) + white * 0.06, 0.90, 1.16))
+		_story_bg_material.set_shader_parameter("contrast", clampf((0.98 if illustration else 1.00) - black * 0.04 + white * 0.04, 0.90, 1.08))
+		_story_bg_material.set_shader_parameter("mid_gamma", clampf((0.96 if illustration else 0.86) + black * (0.02 if illustration else -0.08) - white * 0.05, 0.72, 1.04))
 		_story_bg_material.set_shader_parameter("tint_amount", clampf(black * 0.07 + white * 0.035, 0.0, 0.12))
 		_story_bg_material.set_shader_parameter("tint_color", Color("#020303").lerp(Color("#f7fbff"), white))
 		_story_bg_material.set_shader_parameter("grain_amount", clampf(0.012 + black * 0.038 - white * 0.009, 0.0, 0.075))
@@ -821,12 +825,6 @@ const SLEEVE_EDGES := {
 	"npc_father_home_y5": Vector4(0.0, 0.0, 0.000, 0.624),
 	"npc_father_past": Vector4(0.000, 0.801, 0.000, 0.596),
 	"npc_father_weak": Vector4(0.042, 0.617, 0.042, 0.588),
-	"npc_jaehyuk": Vector4(0.0, 0.0, 0.042, 0.557),
-	"npc_jaehyuk_normal_y3": Vector4(0.000, 0.786, 0.000, 0.570),
-	"npc_jaehyuk_normal_y5": Vector4(0.0, 0.0, 0.000, 0.567),
-	"npc_jaehyuk_shadow": Vector4(0.040, 0.591, 0.040, 0.583),
-	"npc_jaehyuk_shadow_y3": Vector4(0.000, 0.873, 0.000, 0.577),
-	"npc_jaehyuk_shadow_y5": Vector4(0.000, 0.657, 0.000, 0.583),
 	"npc_sangchul_normal_y3": Vector4(0.000, 0.683, 0.000, 0.579),
 	"npc_sangchul_normal_y5": Vector4(0.000, 0.762, 0.000, 0.577),
 	"npc_sangchul_serious": Vector4(0.042, 0.741, 0.042, 0.551),
@@ -4569,17 +4567,16 @@ func _result_page_data(choice_index: int) -> Dictionary:
 
 func _w200_daeun_pencil_pages(prose: String, choice_index: int) -> Dictionary:
 	var anchors: Dictionary = W200_PENCIL_CUT.get_meta(
-		"underline_anchors" if choice_index == 0 else "vertical_anchors", {})
+		"underline_anchors" if choice_index == 0 else "circle_anchors", {})
 	var anchor: String = str(anchors.get(LocaleManager.language, ""))
 	var sources := prose.split("\n\n")
 	if sources.size() != 3 or anchor.is_empty():
 		return _story_page_data(prose)
-	if choice_index == 0:
-		return _split_formatted_story_page(prose, 0, anchor)
+	# Both pencil actions now open a paragraph. Keep original source indices.
 	var data := _story_page_data(prose)
-	# Drawing the vertical line already opens this paragraph; don't add a page.
-	if sources[2].begins_with(anchor) and sources[2].count(anchor) == 1:
-		data["result_location_cut_page"] = (data["source_indices"] as Array).find(2)
+	var source := 1 if choice_index == 0 else 2
+	if sources[source].begins_with(anchor) and sources[source].count(anchor) == 1:
+		data["result_location_cut_page"] = (data["source_indices"] as Array).find(source)
 	return data
 
 func _split_formatted_story_page(prose: String, source_index: int, anchor: String) -> Dictionary:
@@ -4730,13 +4727,14 @@ func _restore_localized_story_text(
 			# from the normal prose position alone.
 			source_page_progress = maxf(source_page_progress, scan_range.y) if _w208_scan_consumed \
 				else minf(source_page_progress, scan_range.x)
-	if source_paragraph_index == 0:
+	if _w227_pen_result_active() and source_paragraph_index == _w227_write_source():
 		var pen_range := _w227_pen_progress_range()
 		if pen_range.y >= 0.0:
 			# Preserve which side of the writing clause was read when a language or
 			# font changes its page. Ordinary source progress remains the save owner.
 			source_page_progress = maxf(source_page_progress, pen_range.y) if _w227_pen_consumed \
 				else minf(source_page_progress, pen_range.x)
+	if source_paragraph_index == 0:
 		var father_pen_range := _w239_pen_progress_range()
 		if father_pen_range.y >= 0.0:
 			source_page_progress = maxf(source_page_progress, father_pen_range.y) if _w239_pen_consumed \
@@ -4822,7 +4820,7 @@ func _restore_localized_story_text(
 			and _w190_paper_prose_active() and source_paragraph_index == _w190_paper_source_index() \
 			and _w190_paper_reveal_position(str(_paragraphs[_para_index])) > 0:
 		was_typing = true
-	if not was_typing and not _w227_pen_consumed and source_paragraph_index == 0 \
+	if not was_typing and not _w227_pen_consumed and source_paragraph_index == _w227_write_source() \
 			and _w227_pen_reveal_position(str(_paragraphs[_para_index])) > 0:
 		# A reflow can merge the unread writing clause into a finished prior page.
 		was_typing = true
@@ -10369,6 +10367,10 @@ func _maybe_play_w190_paper() -> void:
 	_w190_paper_consumed = true
 	AudioManager.play("paper_handle", -8.0)
 
+func _w227_write_source() -> int:
+	# Limited filing starts with the clerk removing fields. Only then does Minjun sign.
+	return 1 if _pending_result_choice_index == 1 else 0
+
 func _w227_pen_result_active() -> bool:
 	return not _read_only_replay and _pending_after_result \
 		and str(_current.get("id", "")) == W227_FILING \
@@ -10457,10 +10459,9 @@ func _physical_cue_contract(page_index: int = -1) -> Dictionary:
 	var volume_db := -5.0
 	var sound_id: String = "pen_ballpoint"
 	# Closed to these eight reviewed events; no inferred action/tag fallback.
-	if _w227_pen_result_active() and source_index == 0 and choices.size() == 4:
+	if _w227_pen_result_active() and source_index == _w227_write_source() and choices.size() == 4:
 		var rows: Dictionary = W227_BALLPOINT_WRITE.get_meta("write_anchors", {})
 		anchors = rows.get(str(_pending_result_choice_index), {})
-		expected_sources = 1 if _pending_result_choice_index == 1 else 2
 	elif _w230_pen_result_active() and source_index in [0, 1] and choices.size() == 3:
 		var rows: Dictionary = W230_CAFE_WRITE.get_meta("write_anchors", {})
 		var by_source: Dictionary = rows.get(str(_pending_result_choice_index), {})
@@ -10532,7 +10533,7 @@ func _physical_cue_reveal_position(full_text: String, page_index: int = -1) -> i
 func _w227_pen_progress_range() -> Vector2:
 	if not _w227_pen_result_active():
 		return Vector2(-1.0, -1.0)
-	return _ballpoint_write_progress_range(0)
+	return _ballpoint_write_progress_range(_w227_write_source())
 
 func _w230_pen_progress_range(source_index: int = -1) -> Vector2:
 	if not _w230_pen_result_active():
@@ -10668,7 +10669,7 @@ func _rebind_physical_cue(event_id: String) -> void:
 			or not _physical_cue_result_active():
 		return
 	var source_index := _story_source_paragraph_index(_para_index)
-	if event_id == W227_FILING and source_index > 0:
+	if event_id == W227_FILING and source_index > _w227_write_source():
 		_w227_pen_consumed = true
 		return
 	if event_id == W239_FATHER_ALIVE and source_index > 0:
@@ -11885,11 +11886,21 @@ func _hands_on_rule(event_id: String, hook: String, choice_index := -1, hold := 
 			var selected := row.duplicate(true)
 			selected.params.backdrop_path = choice_art[str(choice_index)]
 			return selected
-		if not row.params.has("home_surface"):
+		# The new reunion starts with a call at home. The older save starts
+		# at the stall, where the second picture is the watch on his wrist.
+		var reunion_call := event_id == REUNION.FIRST and _current.has("reunion_replies")
+		if reunion_call and not str(_current.reunion_replies).is_empty():
+			return {} # A resumed reply has already passed the phone.
+		if not reunion_call and not row.params.has("home_surface"):
 			return row
 		var resolved := row.duplicate(true)
+		if reunion_call:
+			resolved.params.home_surface = "phone"
+			resolved.params.images = [
+				"res://assets/interaction/feed_jaehyuk_uniform.jpg", row.params.images.front(),
+			]
 		var overrides: Dictionary = row.get("event_backdrops", {})
-		var homes: Dictionary = HANDS_ON_LOCATIONS.data.home_surfaces[row.params.home_surface]
+		var homes: Dictionary = HANDS_ON_LOCATIONS.data.home_surfaces[resolved.params.home_surface]
 		var housing_key := GameState.get_presentation_home_background_id()
 		if housing_key.is_empty():
 			housing_key = GameState.housing

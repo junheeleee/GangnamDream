@@ -110,12 +110,12 @@ W227_INTAKE_AUDIO = {
     },
 }
 W227_WRITE_ANCHORS = {
-    "1": {"ko": "{name}이 서명하자", "en": "When he signed,",
-          "ja": "{name}が署名すると、", "zh-CN": "{name}签名后，", "zh-TW": "{name}簽名後，"},
+    "1": {"ko": "{name}이 서명하자", "en": "When {name} signed,",
+          "ja": "{name}が署名すると、", "zh-CN": "{name}签了字，", "zh-TW": "{name}簽了字，"},
     "3": {"ko": "동의자 칸에 ‘해당 없음’이라고 적었다.",
-          "en": "wrote NOT APPLICABLE in the consenting-party field.",
-          "ja": "同意者欄に「該当なし」と書いた。", "zh-CN": "在同意人栏写下“不适用”。",
-          "zh-TW": "在同意人欄寫下「不適用」。"},
+          "en": "wrote \"Not applicable\" in the consenting-party field.",
+          "ja": "同意者の欄に「該当なし」と書いた。", "zh-CN": "在同意人一栏写上“不适用”。",
+          "zh-TW": "在同意人一欄寫上「不適用」。"},
 }
 W230_VERDICT_EVENT = "arc_y5_people_verdict_daeun_exact"
 W230_VERDICT_AUDIO = {
@@ -133,20 +133,20 @@ W230_WRITE_ANCHORS = {
             "zh-TW": "{name}沒有打斷，填滿第一行。",
         },
         "1": {
-            "ko": "민서가 현재 표지와 문서의 마지막 상태를 둘째 줄에 적었다.",
-            "en": "Minseo write the current label and the document's last state on the second line.",
-            "ja": "ミンソが現在の表紙と書類の最後の状態を二行目に書いた。",
-            "zh-CN": "敏瑞才在第二行写下当前的封面和文件的最终状态。",
-            "zh-TW": "敏瑞才在第二行寫下目前的封面和文件最後的狀態。",
+            "ko": "민서가 서류가 어디까지 됐는지를 둘째 줄에 적었다.",
+            "en": "Minseo wrote on the second line how far the paperwork had gone.",
+            "ja": "ミンソが書類がどこまで進んだのかを二行目に書いた。",
+            "zh-CN": "敏瑞才在第二行写下文件办到了哪一步。",
+            "zh-TW": "敏瑞才在第二行寫下文件辦到了哪一步。",
         },
     },
     "1": {
         "0": {
-            "ko": "{name}은 그 위치를 첫 줄에 적었다.",
-            "en": "{name} put that location on the first line.",
-            "ja": "{name}はその場所を最初の行に書いた。",
-            "zh-CN": "{name}把那个位置写进第一行。",
-            "zh-TW": "{name}把那個位置記在第一行。",
+            "ko": "{name}은 그 말을 첫 줄에 적었다.",
+            "en": "{name} wrote that on the first line.",
+            "ja": "{name}はその言葉を最初の行に書いた。",
+            "zh-CN": "{name}把这句话写进第一行。",
+            "zh-TW": "{name}把這句話寫進第一行。",
         },
         "1": {
             "ko": "다은은 둘째 줄에 자기가 쓴 저녁의 날짜를 적었다.",
@@ -158,11 +158,11 @@ W230_WRITE_ANCHORS = {
     },
     "2": {
         "0": {
-            "ko": "민서는 표지와 문서의 마지막 상태를 오른쪽 줄에 직접 적었다.",
-            "en": "Minseo wrote the label and the document's last state on the right.",
-            "ja": "ミンソは表紙と書類の最後の状態を右の行に、自分で書いた。",
-            "zh-CN": "敏瑞在右边一行写下封面和文件的最终状态。",
-            "zh-TW": "敏瑞在右側那行，親手寫下封面和文件最後的狀態。",
+            "ko": "민서는 서류가 어디까지 됐는지를 오른쪽에 적었다.",
+            "en": "On the right, Minseo wrote how far the paperwork had gone.",
+            "ja": "ミンソは書類がどこまで進んだのかを右に書いた。",
+            "zh-CN": "敏瑞在右边写下文件办到了哪一步。",
+            "zh-TW": "敏瑞在右邊寫下文件辦到了哪一步。",
         },
     },
 }
@@ -592,8 +592,10 @@ def check_w227_write_anchors(errors: list[str]) -> None:
             index = int(choice)
             source = str(choices[index].get("result_text", "")) if len(choices) > index else ""
             paragraphs = source.split("\n\n")
-            if len(paragraphs) != (1 if index == 1 else 2) or paragraphs[0].count(localized[locale]) != 1:
-                errors.append(f"W227 ballpoint: {locale} result {choice} lost its unique first-source writing clause")
+            writing = 1 if index == 1 else 0
+            if (len(paragraphs) != 2 or source.count(localized[locale]) != 1
+                    or paragraphs[writing].count(localized[locale]) != 1):
+                errors.append(f"W227 ballpoint: {locale} result {choice} lost its unique writing clause in paragraph {writing + 1}")
 
 
 def check_w230_write_anchors(errors: list[str]) -> None:
@@ -1478,7 +1480,7 @@ def main() -> int:
     pitch = events.get(M27_JAEHYUK_PITCH_EVENT, {})
     if (event_contracts.get(M27_JAEHYUK_PITCH_EVENT) != M27_JAEHYUK_PITCH_AUDIO
             or cg_contracts.get(M27_JAEHYUK_PITCH_CG) != {"ambience": "cafe"}
-            or pitch.get("background") != "hotel_lounge_night"
+            or pitch.get("background") != "hotel_lounge_day"
             or events.get("arc_y3_jaehyuk_pitch_questions", {}).get("background") != "hotel_lounge_night" or pitch.get("cg") != M27_JAEHYUK_PITCH_CG):
         errors.append(f"{M27_JAEHYUK_PITCH_EVENT}: preserve the hotel ambience and prose P3 score")
     pitch_choices = pitch.get("choices", [])

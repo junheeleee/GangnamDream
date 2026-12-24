@@ -61,7 +61,6 @@ const REGIONS := {
 	"res://assets/cg/romance/first_kiss_daeun.png": ["nights", 2, Rect2i(150, 0, 500, 500)],
 	"res://assets/cg/romance/first_kiss_jiyeon.png": ["nights", 3, Rect2i(622, 0, 524, 524)],
 	"res://assets/cg/romance/amusement_photo_strip_jiyeon_v1.png": ["strip", 0, Rect2i(86, 38, 220, 220), Rect2i(404, 36, 224, 224), Rect2i(736, 36, 224, 224), Rect2i(1056, 36, 224, 224)],
-	"res://assets/cg/jaehyuk_reveal.png": ["rear", 0, Rect2i(128, 0, 376, 376)],
 	"res://assets/cg/y5_three_in_room_v2.png": ["rear", 1, Rect2i(350, 150, 276, 276)],
 	"res://assets/cg/romance/proposal_daeun_v1.png": ["rear", 2, Rect2i(308, 112, 304, 304)],
 	"res://assets/cg/romance/wedding_daeun_small_v2.png": ["rear", 3, Rect2i(56, 0, 304, 304)],

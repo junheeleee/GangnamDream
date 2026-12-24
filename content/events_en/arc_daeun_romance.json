@@ -34,7 +34,7 @@
   {
     "id": "arc_daeun_first_night_truth",
     "title": "A Place Where She Could Be Not Fine",
-    "description": "\"It was nothing serious.\"\n\nThat was how Daeun began. The words a drunk had thrown at her, the manager changing next week's shifts again, having to smile at home so no one would worry. One by one, the things she called nothing serious came to rest on the table.\n\n\"Maybe I'm allowed to say I'm not fine sometimes. When I'm with you, {name}.\"\n\"You don't have to be fine tonight.\"\n\nDaeun pressed her lips together and nodded once. Her eyes were wet, but she did not cry. Light blurred by the rain moved slowly across her face.",
+    "description": "\"It's nothing much.\"\n\nThat was how Daeun began. What a drunk customer had said to her before dawn, how the manager had changed next week's shifts again, how she had to smile at home so no one would worry. For nothing much, it took a long time to tell.\n\n\"Maybe I can say I'm not okay sometimes, {name}. When I'm with you.\"\n\"You don't have to be okay. Not tonight.\"\n\nDaeun pressed her lips together and nodded once. Her eyes were wet, but she didn't cry. The rain had grown a little quieter.",
     "description_if_known": {
       "arc_daeun_year4_together_seen": "“I sent the wrong attachment.”\n\nDaeun ran a finger around the rim of her glass. “Yesterday’s file and today’s have the same name. I got it right the second time. But I kept going back to my sent mail until I left work.”\n\n“Even now I want to check one more time, {name}.”\n“Want me to take a look with you?”\n\nAfter a moment she turned her phone facedown. “No. I didn’t come all this way to open it again.”"
     },
@@ -63,11 +63,11 @@
   {
     "id": "arc_daeun_proposal",
     "title": "The Last Cup",
-    "description": "The five years he had set at thirty-three were already more than half gone.\n\nAn evening cafe. Across the table, Daeun worried at the paper sleeve around her cold coffee. The same figures had sat on {name}'s phone for days: the price of a ring, the cash he had left, the distance still separating him from Gangnam.\n\n\"Minjun, why are you so quiet tonight?\"\n\nInstead of answering, {name} slipped a hand into his pocket, then pulled it back out. His fingertips had caught the corner of a small box. Daeun waited with no idea what was there.",
+    "description": "He had planned on five years when he was thirty-three. More than half of them were already gone.\n\nEvening, a café. Daeun sat across from him, fiddling with the paper sleeve of her cold coffee. The same numbers had been on {name}'s phone for days. The price of the ring, the cash he had left, how much he was short of Gangnam.\n\n\"{name}, why are you so quiet today?\"\n\nInstead of answering, {name} put his hand in his pocket and took it out again. The corner of a small box caught on his fingertips. Daeun waited, still looking as if she knew nothing.",
     "choices": [
       {
         "text": "Turn the phone face down. Ask where she wants to be next year.",
-        "result_text": "\"Daeun, where do you want to be this time next year?\"\n\nShe thought for a moment, then let go of the paper sleeve. \"Anywhere. Somewhere I open the door and find your shoes beside mine.\"\n\nShe said it like a joke, but her eyes did not leave his after the smile. Beneath the face-down phone, {name} felt the numbers fall quiet."
+        "result_text": "\"Daeun, where do you want to be this time next year?\"\n\nDaeun thought for a moment and let go of the paper sleeve. \"Anywhere. Anywhere I open the door and find your shoes there, {name}.\"\n\nShe said it like a joke, but even after she'd laughed, she didn't look away. {name} left his phone face down."
       },
       {
         "text": "Admit what he was calculating. \"The truth is, I'm scared.\"",
@@ -78,31 +78,31 @@
   {
     "id": "arc_daeun_proposal_last_cup",
     "title": "This Time Next Year",
-    "description": "The ice in their cups had nearly melted. One of the lights above the counter went dark, and the remaining customers began to leave.\n\n\"Minjun.\"\n\"Yes?\"\n\"A year from now, I'd like to be sitting across from you like this.\"\n\nDaeun waited. When {name} parted his lips, she tilted her head a little to listen.\n\nDaeun put a hand on the strap of her bag. If she stood now, tonight would end like any other night.",
+    "description": "The ice in their cups had nearly melted. One of the lights above the counter went dark, and the remaining customers began to leave.\n\n\"{name}.\"\n\"Yes.\"\n\"I hope we're sitting across from each other like this around this time next year, too.\"\n\nDaeun didn't press him. When {name} seemed about to say something, she tilted her head a little.\n\nDaeun put her hand on the strap of her bag. If they got up now, today would slip by like any other.",
     "choices": [
       {
         "text": "Call to her before she stands. \"Wait.\"",
-        "result_text": "Daeun's hand stopped on the strap.\n\n\"Yes, Minjun?\"\n\nShe sat back down. This time, the corner of the box did not slip away from his fingertips."
+        "result_text": "Daeun's hand stopped on the strap.\n\n\"Yes, {name}?\"\n\nDaeun sat back down. This time {name} didn't let go of the box in his pocket."
       }
     ]
   },
   {
     "id": "arc_daeun_proposal_answer",
     "title": "The Proposal",
-    "description": "Daeun sat down again. The sounds of the cafe seemed to take one step back from the table.\n\n{name}'s thumb pressed against the corner of the box in his pocket. He had hesitated for days. The price of a ring could have been seed money. For the first time, doing that math made him ashamed.\n\nAcross from him sat the person who had endured year after year in this cramped city beside him. Whether he reached Gangnam or not, she had stayed.\n\nDaeun waited. Not rushing him, simply looking at him.\n\nThis was the moment.",
+    "description": "Daeun sat back down. He could hardly hear the other sounds in the café.\n\n{name}'s thumb pressed the corner of the box in his pocket. He had hesitated for days. With what this ring cost, he could invest more. For the first time, he was ashamed of himself for doing that math.\n\nAcross from him was someone who had gotten through years in Seoul with him. Whether {name} had made it to Gangnam or not, she hadn't left.\n\nDaeun waited, looking at {name}, without rushing him.\n\nIt was now.",
     "choices": [
       {
         "text": "Take out the box. \"I haven't reached Gangnam yet — but I want to make this promise first.\"",
-        "result_text": "The box opened on the table. Daeun's gaze stopped on the ring. She drew one breath and found no words.\n\nHer hand flew to her mouth. Her eyes reddened in an instant.\n\"...Idiot. How many times do I have to tell you? Gangnam doesn't matter.\"\n\"That's why I'm asking. Even without Gangnam, you were enough for me.\"\n\nDaeun nodded hard, over and over.\n\nThe woman who had handed him a rice ball at a convenience store at dawn when he was thirty-three was now the person he had promised his life to.\nAll the time that couldn't be counted in numbers, all fit into one ring on one finger."
+        "result_text": "The box opened on the table. Daeun saw the ring, drew in her breath, and couldn't say a word.\n\nHer hand flew to her mouth. Her eyes reddened in an instant.\n\"...Idiot. How many times do I have to tell you? Gangnam doesn't matter.\"\n\"That's why I'm asking. Even without Gangnam, you were enough for me.\"\n\nDaeun nodded. Again and again, hard.\n\nShe was the one who had handed him a triangle kimbap at the convenience store before dawn, the year he was thirty-three. {name} put the ring on her finger."
       },
       {
         "text": "Put the box away. \"Just a little more... when I'm ready.\" (Not yet)",
-        "result_text": "The box spent another night in his pocket.\n\nDaeun seemed to notice, or maybe not.\n\"Were you going to say something?\"\n\"...No. Let's eat.\"\n\nWhen he was ready. Even {name} could not say what 'ready' meant.\nWhether Gangnam came first, or she did, he had postponed the answer again."
+        "result_text": "That night the box was still in {name}'s pocket.\n\nDaeun seemed to notice, or maybe not.\n\"Were you going to say something?\"\n\"...No. Let's eat.\"\n\nWhen he was ready. {name} didn't know when that would be.\nWas it Gangnam first, or Daeun first? He still had no answer."
       }
     ],
     "description_if_known": {
-      "daeun_first_night": "Daeun sat down again. The sounds of the cafe seemed to take one step back from the table.\n\n{name}'s thumb pressed against the corner of the box in his pocket. He had hesitated for days. The price of a ring could have been seed money. For the first time, doing that math made him ashamed.\n\nAcross from him sat the person who had endured year after year in this cramped city beside him. Whether he reached Gangnam or not, she had stayed.\n\nHe remembered that rainy night: her hand before the light went out, the grey light of morning. Perhaps he had already known then that she was the one.\n\nDaeun waited. Not rushing him, simply looking at him.\n\nThis was the moment.",
-      "daeun_seen_by_gifts": "Daeun sat down again. The sounds of the cafe seemed to take one step back from the table.\n\n{name}'s thumb pressed against the corner of the box in his pocket. He had hesitated for days. The price of a ring could have been seed money. For the first time, doing that math made him ashamed.\n\nCanned coffee, socks, a scarf. Things that cost very little, yet Daeun had smiled for so long each time. He had never given her anything expensive. Instead, each time, he had truly seen her.\n\nDaeun waited. Not rushing him, simply looking at him.\n\nThis was the moment."
+      "daeun_first_night": "Daeun sat back down. He could hardly hear the other sounds in the café.\n\n{name}'s thumb pressed the corner of the box in his pocket. He had hesitated for days. With what this ring cost, he could invest more. For the first time, he was ashamed of himself for doing that math.\n\nAcross from him was someone who had gotten through years in Seoul with him. Whether {name} had made it to Gangnam or not, she hadn't left.\n\nHe thought of that rainy night. The hand that touched his before the light went out, the gray light the next morning. He thought he had known even then that she was the one.\n\nDaeun waited, looking at {name}, without rushing him.\n\nIt was now.",
+      "daeun_seen_by_gifts": "Daeun sat back down. He could hardly hear the other sounds in the café.\n\n{name}'s thumb pressed the corner of the box in his pocket. He had hesitated for days. With what this ring cost, he could invest more. For the first time, he was ashamed of himself for doing that math.\n\nCanned coffee, socks, a scarf. None of it had cost much, but Daeun had smiled for a long time over each one. He had never bought her anything expensive. Still, he had always known what she liked.\n\nDaeun waited, looking at {name}, without rushing him.\n\nIt was now."
     }
   }
 ]

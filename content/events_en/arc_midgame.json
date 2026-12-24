@@ -1371,103 +1371,103 @@
   {
     "id": "arc_y5_contract_cover_investment",
     "title": "A Name on Page Eighteen",
-    "description": "At 8:42 Monday morning, a property purchase agreement arrived in the contract inbox. The file was called GD-P25-R3. {name} downloaded all eighteen pages. The first listed a purchase price of 2.58 billion won and a 258 million won deposit. Page eleven set a 320 million won equity-loss cap, followed in small type by costs excluded from that cap.\n\nKim Daeun's name was already on the last page under proposed joint liability. The signature box beside it was empty. The deposit was due Friday at 3 p.m. The R3 funding table set aside the money already spoken for. That left 70 million won to find by Friday. {name} zoomed out until he could see the amount and Daeun's name together.",
+    "description": "At 8:42 on Monday morning, a property purchase contract arrived in {name}'s e-contract inbox. The file was called \"GD-P25-R3.\" It meant the third revision.\n{name} downloaded all eighteen pages and read from the first. The price was 2.58 billion won, and the deposit was 258 million won. Page 11 said the most he could lose was 320 million won. Below it, in small print, were costs that didn't count toward that limit.\n\nOn the last page, his hand stopped. In the field marked \"Prospective co-obligor,\" Kim Daeun's name was already written. The signature line beside it was empty.\nThe deposit was due by 3 p.m. on Friday. Once he set aside the money already spoken for, he would have to borrow another 70 million won.",
     "choices": [
       {
-        "text": "Write the purchase price, the deposit, and the extra money the third draft needs on one line",
-        "result_text": "{name} wrote down 2.58 billion won, 258 million won, and R3's 70 million won additional-funding figure in order. Beneath them, he copied the document's assumption excluding capital reserved for existing obligations.\n\nOnce every figure was written, the blank looked sharper than before. His pen stopped beside the additional funding while the time left before the deposit deadline kept shrinking on-screen."
+        "text": "Write the price, the deposit, and the money he still has to borrow in his notebook",
+        "result_text": "{name} wrote the numbers in his notebook. Price, 2.58 billion won. Deposit, 258 million won. Still to borrow, 70 million won.\n\nThen he circled the last one. Friday was four days away."
       },
       {
-        "text": "Open and read only the exceptions to the loss cap",
-        "result_text": "{name} enlarged the fine print beneath the bold 320 million won figure. Dispute costs and early-recovery fees sat outside the cap.\n\nHe underlined both exceptions and saved one screenshot. The bold ceiling and the small exceptions glowed at different sizes inside the same image."
+        "text": "Read the costs that don't count toward the loss limit",
+        "result_text": "{name} enlarged the small print below the 320 million won and read it. The cost of a dispute and the fee for pulling the money out early didn't count toward the limit.\n\nThat meant the loss might not stop at 320 million won. {name} underlined that part and took a screenshot."
       },
       {
-        "text": "Keep Daeun's name field and the unsigned line in the same image",
-        "result_text": "{name} enlarged the last page and saved the typed name with the empty signature line. Not one character had been written by Daeun. The file properties showed only the R3 revision time and the author account.\n\nHe noted, ‘No confirmation from the named party.’ He did not send a removal request yet. The cursor blinked steadily over the white signature line."
+        "text": "Take a screenshot of Daeun's name and the empty signature line",
+        "result_text": "{name} took a screenshot of the last page, with Daeun's name and the empty signature line both showing. Not one letter there was in Daeun's own hand. The file information showed only the time of the last edit and the author's account.\n\nUnder the screenshot he wrote, \"Haven't checked with Daeun.\" He hadn't yet asked anyone to take her name out."
       }
     ]
   },
   {
     "id": "arc_y5_contract_reviewer_delivery_sangchul",
     "title": "The Uncut File",
-    "description": "At 9:16 Wednesday night, {name} staged the GD-P25-R3 original in his chat with Sangchul: eighteen pages, 6.4 megabytes. He attached no summary and no cropped image hiding the name field. The preview included the purchase price, loss cap, and the final page bearing Daeun's name.\n\nUnder the attachment, {name} typed “It's due Friday at 3 p.m.” Then he erased it. He tapped the preview. There was the 70 million won in the R3 funding table again, and Daeun's name on the last page. Back in the chat, the cursor blinked on an empty line.",
+    "description": "Wednesday, 9:16 p.m. {name} had attached the contract in his chat with Sangchul but hadn't sent it yet. It was all eighteen pages. He hadn't taken out the last page, the one with Daeun's name.\n\n\"It's due Friday at 3 p.m.\" He typed the line, then erased it. He couldn't decide what to ask Sangchul to look at first.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "Below the window to Sangchul lay the notebook line joining the purchase price, deposit, and R3's 70 million won additional-funding figure. The funding gap disclosed by the original was now a weakness another person could inspect.",
-          "Beside the original was the screenshot holding the 320 million won cap with the two costs excluded from it. The small clauses demanded review before the bold figure did.",
-          "The last-page capture held Daeun's typed name, the empty signature line, and {name}'s note: NO CONFIRMATION FROM THE NAMED PARTY. He could not send the file while hiding the record made before removal was requested."
+          "On Monday, {name} had written down the price, the deposit, and the 70 million won he still had to borrow. If he sent the file, Sangchul would know he was short.",
+          "On Monday, {name} had underlined the costs that didn't count toward the loss limit. He wondered what Sangchul would make of that small print.",
+          "On Monday, {name} had taken a screenshot of Daeun's name and the empty signature line. He still hadn't said a word to Daeun."
         ]
       ]
     },
     "choices": [
       {
-        "text": "Send the whole file, with the extra 70 million won to borrow in the first line",
-        "result_text": "{name} wrote, ‘R3's funding table requires another 70 million won. Please start with that assumption,’ and sent all eighteen pages. At 9:18, the screen recorded one file sent.\n\nThere was no room left to hide the document's funding premise. Sangchul had not answered; only the gap {name} chose to expose remained at the bottom of the chat."
+        "text": "Send the file and say up front that he still has to borrow 70 million won",
+        "result_text": "\"I still have to borrow 70 million won. Please look at that first.\" {name} wrote that and sent the file. It was 9:18.\n\nHe had told Sangchul himself that he was short. No answer came right away."
       },
       {
-        "text": "Send the whole file and mark the shared-liability line first",
-        "result_text": "{name} wrote, ‘Please read the name field on the last page with the liability range on page eleven,’ then sent the original. The transfer record showed that no page had been cut.\n\nThere was no indication that Sangchul had read it. The time Daeun's name had remained in the draft passed into the chat along with the revision history."
+        "text": "Send the file and ask him to look first at Daeun's name and the shared-liability clause",
+        "result_text": "\"Please look at the name on the last page together with the liability clause on page 11.\" {name} wrote that and sent the file.\n\nHe couldn't tell whether Sangchul had read it. It bothered him that he had shown Sangchul before he had shown Daeun."
       },
       {
-        "text": "Send the whole file and lead with the Friday 3 p.m. deadline",
-        "result_text": "{name} wrote, ‘The deposit deadline is Friday at 3 p.m.,’ and transmitted the whole file. The timestamp beside its name read 9:19.\n\nNow the other side knew who was short on time. He added no line demanding an answer. A Friday calendar alert vibrated once above the chat he had left open."
+        "text": "Send the file and write that the deadline is Friday at 3 p.m.",
+        "result_text": "\"The deposit is due Friday at 3 p.m.\" {name} wrote that and sent the file. It was 9:19.\n\nNow Sangchul knew which of them was in a hurry. {name} stopped short of asking him to answer quickly. His phone buzzed once. It was a reminder for Friday."
       }
     ]
   },
   {
     "id": "arc_y5_final_push_deadline_investment",
     "title": "The Six O'Clock Answer",
-    "description": "At 4:12 the following Monday, the coordinator for an acquisition-advisory proposal asked for a reply. The proposed fee for the final reconciliation was 18 million won. Delivering the reconciled material by midnight kept the terms intact. Disclosing R3's 70 million won additional-funding figure allowed a request for one more day. A third closing sheet reduced the fee to 12 million won in exchange for providing no additional joint-liability material.\n\nThe response window ended at 6 p.m. R3 was already open behind it. At six, the thing that would close was not the contract but this reply field. {name} set the clear folder holding R3 beside the keyboard and moved one of the three sentences into the actual reply field.",
+    "description": "By three on Friday afternoon, {name} still hadn’t sent the deposit. The agent texted him. “Let’s agree on the terms first. Then we can set a new date for the deposit.”\nAt 4:12 p.m. on Monday, {name} heard from the coordinator of a purchase-advisory job. He had taken on sorting its documents. They wanted an answer by 6 p.m. today.\n\nIf he handed everything over by midnight, he would get the full fee of 18 million won. If he explained that he still had to borrow 70 million won, he could apply for one more day. If he refused to submit any more papers from a co-obligor, the fee would drop to 12 million won.\n{name} set the contract beside the keyboard and opened a reply.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "Sangchul's chat still held the full eighteen-page file sent at 9:18 and R3's 70 million won additional-funding figure {name} had disclosed first. The document's funding premise had already entered another person's review record before this closing reply.",
-          "The uncut eighteen-page file remained in Sangchul's chat with the instruction to read the name field beside the liability range. The name and obligation {name} had exposed could not be reduced again in this reply.",
-          "Friday at 3 p.m. and the 9:19 send time sat side by side beside the original in Sangchul's chat. The deadline {name} had revealed first tightened the six o'clock reply now in front of him."
+          "Last Wednesday, {name} had sent Sangchul the contract and told him he still had to borrow 70 million won. He might have to say the same thing again this time.",
+          "Last Wednesday, {name} had sent Sangchul the contract and asked him to look first at Daeun's name and the liability clause. He didn't want that name going onto yet another document.",
+          "Last Wednesday, {name} had sent Sangchul the contract and told him the deadline was Friday at 3 p.m. This week, another deadline was waiting."
         ]
       ]
     },
     "choices": [
       {
-        "text": "Say how much more he needs to borrow and ask for one more day",
-        "result_text": "{name} entered R3's 70 million won additional-funding figure and the single day he needed, then sent the extension request. A receipt time of 4:37 appeared, but no approval did.\n\nA chance to buy time had placed the document's funding premise in the other side's hands. The monitor held an unanswered request number on one side and the unchanged additional-funding figure on the other."
+        "text": "Say he still has to borrow 70 million won and ask for one more day",
+        "result_text": "{name} wrote that he still had to borrow 70 million won and asked for one more day. At 4:37 p.m., a notice said the request had been received.\n\nIt didn't say it had been approved. He didn't know if he would get the extra day. All he had really done was tell them he was short."
       },
       {
-        "text": "Keep the current terms and commit to the midnight delivery",
-        "result_text": "{name} accepted the current terms and opened the submission window due before midnight. Once travel and a meal were removed from the seven hours left, only six working hours remained.\n\nThe 18 million won fee did not shrink. Instead, every open block that evening turned into a file number. The phone lit and went dark several times beneath the clear folder."
+        "text": "Hand over the documents by midnight and take the full fee",
+        "result_text": "{name} answered that he would hand it over by midnight. Leaving out travel and dinner, he had six hours to work.\n\nThe fee stayed at 18 million won. In return, he spent the whole evening staring at documents. His phone lit up a few times, but {name} never got to check it."
       },
       {
-        "text": "Refuse the added liability material and close at the lower fee",
-        "result_text": "{name} wrote that he would provide no additional joint-liability material and selected the 12 million won closing sheet. The expected fee fell by 6 million won when the response was recorded.\n\nThe price of withholding another person's name became a number immediately. Only the reduced fee and the 4:41 submission time remained side by side."
+        "text": "Refuse to submit anyone else's liability papers and take a smaller fee",
+        "result_text": "{name} answered that he wouldn't submit any more liability papers from other people. It was 4:41 p.m. His fee dropped by 6 million won.\n\nIt wasn't as if he didn't mind losing it. Still, it was better than writing down someone else's name again."
       }
     ]
   },
   {
     "id": "arc_y5_protection_boundary_daeun",
     "title": "Where Her Name Was Removed",
-    "description": "At 8:10 on Saturday night, at a café table by the window, {name} opened the clear folder. “Third draft” was printed on the cover of the contract. On its last page, Kim Daeun was listed as a prospective co-obligor. The next cover read “Fourth draft.” It carried only his name. The same field was blank. The financing ceiling on the first document was 1.18 billion won. On the second it was 760 million.\n\nDaeun looked first at her unsigned name, then at the blank. She set a blue mechanical pencil between the two documents.\n\n“Minjun, am I supposed to say it's all right now that my name is gone? Why didn't you tell me when it went in?”\n\n{name} turned both documents toward Daeun. From under the clear folder the difference came into view. 420 million won.",
+    "description": "At 8:10 on Saturday night, at a window table in a café, {name} showed Daeun two copies of the contract. One was the third draft. On its last page, the \"Prospective co-obligor\" field read \"Kim Daeun.\" The other was the fourth draft. That field was empty, and only {name}'s name was left. In exchange, the amount he could borrow had dropped from 1.18 billion won to 760 million won.\n\nDaeun looked first at the field with her name, then at the empty one. She put down the blue mechanical pencil she was holding.\n\n\"{name}, so my name's out and now everything's fine? Why didn't you tell me when it went in?\"\n\n{name} couldn't answer right away.",
     "chapter5_causal_reads": {
       "texts": [
         [
-          "At the top of the clear folder sat the one-day extension request disclosing R3's 70 million won additional-funding figure and its 4:37 receipt time. No approval had appeared yet, putting the price of removing Daeun's name beside a day {name} had not secured.",
-          "While the six actual work blocks before midnight turned into file numbers that night, the phone lit and went dark several times. Any claim that {name} had protected Daeun's nights now had to pass through those six blocks.",
-          "The reply in the folder recorded 12 million won after refusing more liability material, with 6 million removed from the fee. Once withholding another name had become a number, {name} still had to show Daeun where hers had already appeared."
+          "There was still no answer about the extra day he had asked for on Monday. In the meantime, {name} had taken Daeun's name out of the contract.",
+          "On Monday night, {name} had done nothing but go through documents until midnight. He hadn't even had time to message Daeun that day.",
+          "On Monday, {name} had agreed to take 6 million won less rather than submit anyone else's liability papers. But he still hadn't told Daeun that her name had already been in the contract."
         ]
       ]
     },
     "choices": [
       {
-        "text": "Read the lost 420 million won aloud first",
-        "result_text": "{name} read the old ceiling, the new ceiling, and the difference in order. Daeun drew a short line beneath 420 million won.\n\n“Don't say it like that was the price of my name. If it's money you gave up, tell me in your own words why you gave it up.”\n\n{name} could not erase the figure. The blue line remained under it, and the empty name field looked whiter beside it."
+        "text": "Start with the 420 million won he gave up",
+        "result_text": "\"With your name out, I can borrow 420 million won less.\"\n\nDaeun drew a short line under the figure.\n\"Don't say it like that's what my name is worth. If it's money you gave up, {name}, tell me why you gave it up.\"\n\n{name} searched for something to say. He wished he hadn't started with the money."
       },
       {
-        "text": "Show her when he made the draft with her name, and when he took it out",
-        "result_text": "{name} placed the R3 authoring time beside the revised document's modification time. Daeun traced the times and the name fields in turn with one finger.\n\n“Keeping me safe and deciding without me aren't the same. During that time, I didn't even know where my name was.”\n\n{name} looked up without turning off the screen. The corners of the two versions sat misaligned inside the clear folder."
+        "text": "Show her when the name went in and when it came out",
+        "result_text": "{name} showed her when each file had been changed. For the days in between, Daeun's name had been in the contract.\n\n\"Protecting me and deciding things without telling me aren't the same. All that time, I didn't even know my name was in there.\"\n\n\"I'm sorry,\" {name} said. Daeun didn't say it was all right."
       },
       {
-        "text": "Open the weekend-and-night clause beside the name field",
-        "result_text": "{name} unfolded the addendum promising priority access to weekends and nights. Daeun studied that sentence longer than the blank name field.\n\n“My name is gone. But if all your nights are in here, this contract is still spending my time too.”\n\nWith the blue pencil, Daeun drew a vertical line between ‘nights’ and ‘priority.’ The paper did not tear; only the sentence split in two."
+        "text": "Show her the clause about weekends and nights too",
+        "result_text": "{name} also opened the side agreement attached to the contract. One clause said he would \"give priority to it on weekends and at night.\"\n\nDaeun looked at that sentence for a long time.\n\"My name's out. But {name}, if all your nights and weekends go in here, then this contract is taking the time you'd spend with me too.\"\n\nWith the blue pencil, Daeun circled the word \"night.\""
       }
     ]
   },
@@ -1493,19 +1493,19 @@
   {
     "id": "arc_y5_contract_cover_career",
     "title": "The Empty Chair at Nine",
-    "description": "At 8:37 Monday morning, the team lead held open the new-business meeting room and handed {name} an appointment proposal. The role lasted twelve months, added 450,000 won a month, and required repayment of six million won in training costs if he left early. But the team lead pointed not to a clause, but to the empty chair in the nine o'clock meeting.\n\n“You can sign later. Sit there today and move the team.” He slid over a temporary pass. “The company hasn't granted the authority yet. The people in that room will still see a lead.”\n\nThree people waited inside for someone to speak first. The company could reclaim borrowed authority that evening. Before then, it would wear down the team lead's expectation, his coworkers' trust, or {name}'s time. The proposal was only the paper left afterward.",
+    "description": "At 8:37 Monday morning, outside the new-business meeting room, the team lead held out {name}'s first appointment offer. It paid an extra 450,000 won a month for twelve months, and if he left partway he would have to pay back 6 million won in training costs. But before the offer, the team lead pointed to an empty chair in the room.\n\n\"You can sign later. Today, sit in that chair and get the team moving.\" The team lead handed him a temporary pass. \"The company hasn't given you the authority yet, but people will take you for the one in charge.\"\n\nThe meeting was at nine. Three people were already waiting inside.",
     "choices": [
       {
-        "text": "Enter the meeting, but tell the team he is not their lead yet",
-        "result_text": "{name} sat in the empty chair and placed the temporary pass on the table. “I did receive an appointment proposal. Today's authority is only borrowed.” The last employee to arrive pulled the laptop closer, then turned it back when {name} asked about the week's work.\n\nThe team lead listened from the doorway until the meeting ended. Taking back the pass, he said, “Transparency is good. I'll also remember that you deferred the authority before the company entrusted you.” The meeting was finished, but the formal appointment decision moved to Monday. No one said whether the next proposal would carry the same name."
+        "text": "Go into the meeting, but tell the team first that he isn't in charge yet",
+        "result_text": "{name} sat down in the empty chair and spoke. \"It's true I've been offered the appointment. But I'm not in charge yet.\" One of the staff had started to close a laptop, but when {name} asked about this week's work, turned the screen back to show him.\n\nThe team lead listened from outside the door until the meeting ended, then took back the pass. \"Being honest is good. But I'll also remember that you took a step back before the company had even handed it to you.\" They would talk about the formal appointment again next Monday."
       },
       {
-        "text": "Stay with the team lead until he hears why he was chosen",
-        "result_text": "{name} pushed the pass aside. “Did you choose me because I'm good, or because no one else will carry this?” The team lead checked the time after the first question. After the second, he sat down. He said he needed someone who would remain after inheriting last quarter's failure.\n\nAfter hearing him, {name} picked up the pass, entered late, and sat in the empty chair. Another senior employee had already set the first direction. He did not reverse it; he took the remaining reports and the afternoon explanation himself. He used the borrowed authority, but lost the right to set the first course. He knew why he had been chosen. The team now waited to see whether the reason was true."
+        "text": "Before going in, ask the team lead why he was chosen",
+        "result_text": "{name} asked, \"Is it because I'm good at this, or because there's no one else to take the blame right now?\" The team lead looked at the clock, and only sat down when he asked again. They had picked someone who wouldn't run away even if handed the work that failed last quarter.\n\nBy the time {name} went into the room, another senior had already set the direction. {name} left that decision as it was and took on the remaining reports and the afternoon briefing. He had heard why he was chosen. Whether it was a good choice, no one knew yet."
       },
       {
-        "text": "Take today's work under borrowed authority and send the team home on time",
-        "result_text": "{name} hung the temporary pass around his neck and sat in the empty chair. He moved the overdue reports to his own queue and gave the three employees only what they could finish before leaving. “I'll stay with the rest.” The team lead did not stop him. The team did not thank him yet.\n\nAfter ten, one block of office light remained. The first proposal lay folded beneath the monitor; the temporary pass was still on {name}'s neck. He had protected everyone else's evening, but the authority had never become his. The team lead left only a message asking for his answer tomorrow."
+        "text": "Take on today's work himself and send the team home on time",
+        "result_text": "{name} hung the temporary pass around his neck and sat down in the empty chair. He took the overdue reports himself and gave the three of them only what they could finish before the end of the day. \"I'll do whatever's left.\"\n\nAfter ten at night, {name} was the only one in the office. The three had gone home on time. He still hadn't signed the offer. There was a text from the team lead asking for an answer by tomorrow."
       }
     ]
   },

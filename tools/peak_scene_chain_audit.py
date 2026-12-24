@@ -3017,10 +3017,10 @@ def _validate_finale_meanings(
     countdown_results = {
         "ko": (
             {
-                "countdown.owned_result": ((r"수첩의 빈 줄에 자기 이름",), (r"날짜와 이름은 지우지",), (r"도와준 사람",), (r"책임만 자기 쪽",), (r"잉크가 마를 때까지 기다렸",), (r"창밖의 불빛[^.]{0,25}꺼졌",)),
+                "countdown.owned_result": ((r"수첩의 빈 줄에 자기 이름",), (r"날짜와 이름은 지우지",), (r"도와준 사람",), (r"고른 건 자기",), (r"잉크가 마를 때까지 기다렸",), (r"창밖의 불빛[^.]{0,25}꺼졌",)),
             },
             {
-                "countdown.collateral_result": ((r"수첩에 적힌 이름",), (r"수익|얻은 것",), (r"비용|잃은 것",), (r"화살표를 30\s*억 쪽",), (r"목소리[^.]{0,25}작아",), (r"마지막 줄에 자기 이름",), (r"표지[^.]{0,25}화살표 자국",)),
+                "countdown.collateral_result": ((r"수첩에 적힌 이름",), (r"번 돈",), (r"쓴 돈",), (r"누구 덕에 얼마를 벌었는지",), (r"무슨 얘기를 했는지",), (r"마지막 줄에 자기 이름",), (r"수첩을 덮었",)),
             },
             {
                 "countdown.people_result": ((r"자산 화면을 끄고",), (r"앞장의 이름[^.]{0,30}옮겨 적었",), (r"마지막으로 나눈 말",), (r"자기 이름[^.]{0,15}맨 마지막",), (r"조용한 휴대폰",), (r"페이지[^.]{0,25}스탠드 불빛",)),
@@ -3028,10 +3028,10 @@ def _validate_finale_meanings(
         ),
         "en": (
             {
-                "countdown.owned_result": ((r"his own name on the blank line",), (r"didn't erase the dates and names",), (r"people who had helped him",), (r"took only the responsibility",), (r"waited for the ink to dry",), (r"lights outside went out",)),
+                "countdown.owned_result": ((r"his own name on the blank line",), (r"didn't erase the dates and names",), (r"people who had helped him",), (r"he was the one who had chosen",), (r"waited for the ink to dry",), (r"lights outside went out",)),
             },
             {
-                "countdown.collateral_result": ((r"names in the notebook",), (r"gain",), (r"cost",), (r"arrow[^.]{0,55}toward the 3 billion",), (r"voices grew small",), (r"his own name large on the last line",), (r"arrows showed faintly through the cover",)),
+                "countdown.collateral_result": ((r"name in the notebook",), (r"earned",), (r"spent",), (r"how much he had made thanks to whom",), (r"talked about that day",), (r"his own name on the last line, large",), (r"closed the notebook",)),
             },
             {
                 "countdown.people_result": ((r"switched off the asset screen",), (r"copied the names from the earlier pages",), (r"last words he had shared",), (r"his own name last",), (r"silent phone",), (r"page of names caught the lamplight",)),

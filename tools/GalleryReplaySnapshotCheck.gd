@@ -13,6 +13,8 @@ const FROZEN_SELECTOR_ROOT := "arc_jiyeon_narrow_room_1"
 const FROZEN_SELECTOR_ID := "arc_y3_jiyeon_departure_seen"
 const HYUNSU_ECHO_ID := "v2_hyunsu_exam_morning_echo"
 const EXPECTED_GENERIC_EVENTS := 48
+const EXPECTED_NAMED_EVENTS := 45
+const TEA_EVENT_ID := "arc_daeun_wedding_night_tea"
 
 var _failures: Array[String] = []
 var _meta_backup: Dictionary = {}
@@ -91,7 +93,9 @@ func _check_catalog_and_authored_closure() -> void:
 		"gallery authored closure is not exact 51: %d" % authored_closure)
 	_expect(generic_events == EXPECTED_GENERIC_EVENTS,
 		"ordinary gallery closure is not exact 48: %d" % generic_events)
-	_expect(name_events == 44, "frozen-name event count drifted: %d" % name_events)
+	_expect(name_events == EXPECTED_NAMED_EVENTS, "frozen-name event count drifted: %d" % name_events)
+	_expect(TEA_EVENT_ID in MetaProgression.gallery_replay_closure_ids("arc_daeun_wedding_night"),
+		"Wedding night replay lost the tea choice")
 	_expect(portrait_events == 12,
 		"turn-dependent portrait event count drifted: %d" % portrait_events)
 	_expect(housing_events == 5,
@@ -488,12 +492,18 @@ func _check_frozen_narrative_names() -> void:
 					_expect(source.contains("{name}") \
 						and str(story.call("_fmt", source)) == source.replace("{name}", expected_story),
 						"%s ordinary authored replay name did not use frozen value" % language)
+					var tea: Dictionary = DataRegistry.find_event(TEA_EVENT_ID)
+					var replies: Array = tea.get("choices", [])
+					var result := "" if replies.is_empty() else str(replies[0].get("result_text", ""))
+					story.set("_current", tea)
+					_expect(result.contains("{name}") and str(story.call("_fmt", result)) == result.replace("{name}", expected_story),
+						"%s wedding night reply lost the recorded name" % language)
 				_expect(GameState.serialize() == before and MetaProgression.data == meta_before \
 					and snapshot == snapshot_before,
 					"%s frozen name reader mutated state/meta/snapshot" % language)
 				story.free()
 	LocaleManager.set_language(original_language)
-	print("GALLERY_REPLAY_NARRATIVE_NAME_DETAIL locales=5 frozen-default/live-custom+frozen-custom/live-default ordinary/FirstBill=20 ui=full custom=literal snapshots/state/meta=inert prepared=1")
+	print("GALLERY_REPLAY_NARRATIVE_NAME_DETAIL locales=5 frozen-default/live-custom+frozen-custom/live-default ordinary/FirstBill=20 tea=10 ui=full custom=literal snapshots/state/meta=inert prepared=1")
 
 
 # The job announcement is shared by both replies. Accepting a coffee invite
@@ -769,7 +779,7 @@ func _finish() -> void:
 	print(
 		"GALLERY_REPLAY_SNAPSHOT_CHECK_OK "
 		+ "roots=20 authored_closure=51 runtime_max=52 "
-		+ "name=44 portraits=12 moral=48 housing=5 selectors=10 choices=86 "
+		+ "name=%d portraits=12 moral=48 housing=5 selectors=10 choices=86 " % EXPECTED_NAMED_EVENTS
 		+ "write_once=20 fail_closed=seen_only+orphan+corrupt+direct "
 		+ "frozen=7 hud=0 mutation=0 m3=3+legacy")
 	get_tree().quit(0)

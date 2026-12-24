@@ -128,25 +128,25 @@
   {
     "id": "arc_daeun_wedding_day",
     "title": "Daeun's Side",
-    "description": "The wedding day. The groom's entrance was already over.\n\n{name} had walked the aisle alone and taken his place at the altar. The rear doors were still closed. The first person he noticed was Daeun's mother, in the screen-left bride's front row, seated closest to the aisle.\n\nA dusty-rose jeogori and deep raspberry chima. Her hands rested one over the other on her lap. Her body faced the altar, but her eyes never left the door her daughter would enter through. The guests behind her receded into dark outlines, leaving only the mother in warm color.\n\n{name} recognized in her face the expression Daeun wore when she had been holding something in for too long: the mouth of someone trying not to cry.",
+    "description": "The wedding day. The groom's entrance was already over.\n\n{name} had walked down the aisle alone and stood at the altar. The doors at the back were still closed. In the front row of the bride's side, in the seat nearest the aisle, sat Daeun's mother.\n\nShe wore a pale pink jeogori and a deep purple skirt. Her hands were folded in her lap, but her eyes never left the doors her daughter would come through.\n\nThe look Daeun got when she had been holding back for a long time was on her mother's face, too. Her lips were pressed tight so she wouldn't cry.",
     "choices": [
       {
         "text": "Follow her gaze to the doors that are still closed.",
-        "result_text": "Without looking away from the doors, her mother let out one slow breath.\n\nThere was no impatience in the way she waited. It was the patience of someone who had always known her daughter would come out at her own pace.\n\n{name} bowed once, then looked across to the groom's side."
+        "result_text": "Without taking her eyes off the doors, her mother breathed out very slowly.\n\nThere was no hurry in her face. She seemed sure her daughter would come out at her own pace.\n\n{name} gave a short bow and looked across at the groom's side."
       }
     ],
     "description_if_known": {
-      "daeun_hometown_visited": "The wedding day. The groom's entrance was already over.\n\n{name} had walked the aisle alone and taken his place at the altar. Daeun's mother, up on the dawn bus from the countryside, sat closest to the aisle in the screen-left bride's front row.\n\nOn the dusty-rose jeogori and deep raspberry chima rested the same work-thickened hands he had seen at her table. Her body faced the altar, but her eyes never left the door her daughter would enter through. When her gaze briefly met {name}'s, she gave one silent nod, just as she had that night over dinner.\n\n{name} recognized in her face the expression Daeun wore when she had been holding something in for too long: the mouth of someone trying not to cry."
+      "daeun_hometown_visited": "The wedding day. The groom's entrance was already over.\n\n{name} had walked down the aisle alone and stood at the altar. By the aisle in the front row of the bride's side sat Daeun's mother, who had come up from the country on the early morning bus.\n\nShe wore a pale pink jeogori and a deep purple skirt. The thick-knuckled hands he had seen at dinner that day were folded in her lap. Her eyes never left the doors her daughter would come through. When they met {name}'s for a moment, she nodded once without a word, as she had that evening.\n\nThe look Daeun got when she had been holding back for a long time was on her mother's face, too. Her lips were pressed tight so she wouldn't cry."
     }
   },
   {
     "id": "arc_daeun_wedding_groom_side",
     "title": "The Groom's Side",
-    "description": "The screen-right groom's side was sparse. His father and mother sat in the front row by the aisle, a hand's width apart. The dark charcoal honju suit still seemed unfamiliar on his father; his shoulders held a little too stiffly. His mother held a handkerchief on the lap of her blue-gray hanbok.\n\nBoth faced the altar, but their faces and eyes had turned toward the door Daeun would enter through. His father's hands, which had worked a factory floor for a lifetime, lay neatly on his knees. Most of the chairs behind them were empty.\n\nFor five years, {name} had watched charts instead of meeting people and worked overtime instead of going out. Still, today, his parents were keeping the seats they had promised to take.",
+    "description": "There weren't many people on the groom's side. In the front row by the aisle, his father and mother sat a hand's width apart. His father's shoulders were stiff, as if he weren't used to the dark gray suit. His mother held a handkerchief in the lap of her blue-gray hanbok.\n\nBoth of them were watching the doors Daeun would come through. His father's hands, which had worked in a factory all his life, lay neatly on his knees. Most of the chairs behind them were empty.\n\nFor five years {name} had looked at charts when he could have been seeing people, and worked late instead of going out for drinks. Still, his parents had come.",
     "choices": [
       {
         "text": "Don't avoid the empty groom's chairs. Look all the way down the rows.",
-        "result_text": "He had thought that if he didn't look, it might not count. So {name} looked at the chairs one by one.\n\nThe seats were empty, but faces came to mind: people whose calls he had put off, people he hadn't met because the numbers came first, people he'd promised to call as one season passed into another.\n\nHis breath caught once. He did not look away."
+        "result_text": "He could have gotten through it without looking. {name} looked at the empty chairs anyway, one by one.\n\nFaces came to him. People he had put off calling, people he hadn't met because he counted the money first, people he'd said he would call someday and then forgotten.\n\nFor a moment he couldn't breathe. Still, he didn't look away."
       },
       {
         "text": "Turn to the bride's side and bow first to the people who came today.",
@@ -154,22 +154,22 @@
       }
     ],
     "description_if_known": {
-      "father_reconciled&hyunsu_reconnected": "His father straightened in the front-row aisle seat on the screen-right groom's side. A hand's width away, his mother gripped a handkerchief. Hyunsu sat alone one row behind them. All three faces pointed toward the doors that were still closed.\n\nHis father, whose hands had worked a factory floor for a lifetime, his mother beside him, and the friend who knew these five years had all come. Rows of empty chairs or not, those three reached him first.\n\nHyunsu pushed up his glasses and mouthed, \"Hyung, look ahead. You'll ruin the photos.\"",
-      "hyunsu_reconnected": "The screen-right groom's side was sparse. His father and mother sat in the front-row aisle seats, a hand's width apart; Hyunsu had come alone and sat one row behind them. All three watched the doors that were still closed.\n\nHyunsu had not come as someone's husband or father. He had come simply as Hyunsu, taking the seat he had promised to take.\n\nBeyond the flowers, Hyunsu pushed up his glasses. {name} laughed, and his throat tightened.",
-      "father_reconciled": "The screen-right groom's side was sparse. Still, his father straightened in the front-row seat closest to the aisle. A hand's width away, his mother gripped a handkerchief. His father's hands, which had worked a factory floor for a lifetime, rested on his knees; both of them turned their faces and eyes toward the door Daeun would enter through.\n\nRows of empty chairs or not, the front row was not empty.\n\n{name} watched his father's profile, then turned toward the same doors."
+      "father_reconciled&hyunsu_reconnected": "In the front row of the groom's side, his father straightened his back. A hand's width away, his mother gripped her handkerchief. Behind them Hyunsu sat alone. They were all watching the doors, still closed.\n\nThere were rows of empty chairs. Still, what {name} saw first were the people who had come.\n\nHyunsu pushed up his glasses and mouthed, \"Eyes front, man. You'll look weird in the photos.\"",
+      "hyunsu_reconnected": "There weren't many people on the groom's side. By the aisle in the front row, his father and mother sat a hand's width apart, and behind them Hyunsu had come alone. They were all watching the doors, still closed.\n\nHyunsu had said he would come, and he really had. {name} was grateful for that.\n\nBeyond the flowers, Hyunsu pushed up his glasses. {name} started to smile, and his throat tightened.",
+      "father_reconciled": "There weren't many people on the groom's side. Even so, in the front row his father straightened his back. A hand's width away, his mother gripped her handkerchief. Both of them were watching the doors Daeun would come through.\n\nThere were rows of empty chairs, but the front row wasn't empty.\n\n{name} looked at his father's profile, then turned his head toward the same doors."
     }
   },
   {
     "id": "arc_daeun_wedding_groom_side_father_passed",
     "title": "The Groom's Side",
-    "description": "One front-row seat closest to the aisle on the screen-right groom's side stood out more sharply than all the other empty chairs. It was where Dad should have been.\n\nIf only he had been a little faster, Dad could have sat there and seen this. Not even money could move time forward today.\n\n{name} looked at the empty chair back for a long time. No one sat there, yet the seat already belonged to someone.",
+    "description": "In the front row of the groom's side, one chair by the aisle was empty. It was where his father should have been sitting.\n\nIf he had hurried just a little more, his father could have sat there and seen this. Ever since he was thirty-three, {name} had always thought the money came first.\n\n{name} looked at the empty chair for a long time. He didn't notice the other empty seats.",
     "description_if_known": {
-      "hyunsu_reconnected": "The front-row seat closest to the aisle on the screen-right groom's side—the seat where Dad should have been—stood empty. Hyunsu sat alone one row behind it.\n\nHyunsu pushed up his glasses, then looked not at {name} but toward the still-closed doors. Someone who knew these five years was here. The person he most wanted to show this moment was not.\n\n{name} tried to smile, and his throat tightened. If money could have moved time forward, today he would have paid anything."
+      "hyunsu_reconnected": "In the front row of the groom's side, the chair by the aisle where his father should have been was empty. Behind it Hyunsu sat alone.\n\nHyunsu pushed up his glasses and looked toward the doors, still closed. Hyunsu had come. His father, the one he most wanted to show this to, wasn't there.\n\n{name} tried to smile and his throat tightened. If money could have brought this day sooner, he would have paid whatever it cost."
     },
     "choices": [
       {
         "text": "Don't avoid the empty groom's chairs. Look all the way down the rows.",
-        "result_text": "He had thought that if he didn't look, it might not count. So {name} looked at the chairs one by one.\n\nThe seats were empty, but faces came to mind: people whose calls he had put off, people he hadn't met because the numbers came first, people he'd promised to call as one season passed into another.\n\nHis breath caught once. He did not look away."
+        "result_text": "He could have gotten through it without looking. {name} looked at the empty chairs anyway, one by one.\n\nFaces came to him. People he had put off calling, people he hadn't met because he counted the money first, people he'd said he would call someday and then forgotten.\n\nFor a moment he couldn't breathe. Still, he didn't look away."
       },
       {
         "text": "Turn to the bride's side and bow first to the people who came today.",
@@ -184,7 +184,7 @@
     "choices": [
       {
         "text": "As if he heard his name, loosen his rigid shoulders and meet Daeun's eyes.",
-        "result_text": "When their eyes met, Daeun's mouth softened.\n\nThe applause and camera shutters moved one step farther away. He saw, in order, her hands around the bouquet, the lips pressed together to hold back tears, the smile spreading at the corners of her eyes.\n\nOnly a few steps remained. The empty groom's section and the person approaching him now fit in the same view."
+        "result_text": "When their eyes met, the corners of Daeun's mouth softened a little.\n\nHe could barely hear the applause and the cameras. He saw the hand holding the bouquet, the lips pressed shut so she wouldn't cry, the smile around her eyes.\n\nA few more steps and he could reach her hand. Beside her, he could also see the empty chairs on the groom's side."
       }
     ],
     "description_if_known": {
@@ -194,15 +194,15 @@
   {
     "id": "arc_daeun_wedding_aisle",
     "title": "Before She Reaches Him",
-    "description": "Daeun was halfway down the aisle.\n\nOn one side was Daeun coming closer: the person who had passed him triangle kimbap across a convenience-store counter, the person who had fallen asleep on his shoulder in that narrow room on a rainy night.\n\nOn the other were the empty chairs. The calls he had put off and the faces he'd lost while chasing Gangnam remained in the shape of neat chair backs.\n\nBehind her bouquet, Daeun quietly formed the words, \"It's okay.\" He couldn't tell whether she meant the empty seats, his shaking hands, or the last five years.\n\nBefore Daeun reached the altar, {name}'s gaze stood one last time between the two.",
+    "description": "Daeun was halfway down the aisle.\n\nThe one who had handed him triangle kimbap over the convenience store counter, who had fallen asleep on {name}'s shoulder in a small room on a rainy night, was walking toward him.\n\nBeside her he could see the empty chairs on the groom's side. They were for the people he had put off calling while he ran toward nothing but Gangnam.\n\nOver her bouquet, Daeun mouthed the words. \"It's okay.\" He couldn't tell whether she meant the empty seats or his shaking hands.\n\nJust a few more steps now.",
     "choices": [
       {
         "text": "Look only at Daeun. The groom's side is empty, but she's coming toward him.",
-        "result_text": "Daeun walked down the aisle toward {name}. Instead of the empty seats beside him, {name} watched the person coming closer.\n\nHowever many guests there were, it didn't matter. One person to spend a life with was enough.\nDaeun stopped before the altar. The empty groom's section, strangely, no longer stung."
+        "result_text": "Daeun walked to {name}. {name} didn't look at the empty seats beside them, only at Daeun.\n\nIt didn't matter how many guests there were. Daeun was the one he would spend his life with.\nDaeun stopped in front of the altar. Only then did {name} breathe out."
       },
       {
         "text": "Beyond Daeun approaching him, the empty groom's section stings. What did he run five years for?",
-        "result_text": "From the altar, {name}'s eyes kept catching on the empty chairs.\n\nGangnam had come closer, and along that road people had dropped away one by one.\nOnly today could he see the tally. What he'd gained, and what he'd lost without even a goodbye.\nThe short time it took Daeun to reach him felt unusually long."
+        "result_text": "Standing at the altar, {name} kept seeing the empty chairs.\n\nHe hadn't known there would be so few people to tell that he was getting married. One by one they had drifted away while he lived for nothing but Gangnam.\nThe short time it took Daeun to walk to him felt unusually long."
       }
     ]
   },

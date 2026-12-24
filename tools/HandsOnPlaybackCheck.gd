@@ -307,11 +307,39 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 	await get_tree().process_frame
 
 
+func _check_reunion_photos(row: Dictionary, phones: Dictionary) -> void:
+	var original: Dictionary = _story.get("_current")
+	var home := GameState.housing
+	var photos := ["res://assets/interaction/feed_jaehyuk_uniform.jpg",
+		"res://assets/interaction/feed_jaehyuk_profile.jpg"]
+	for path in photos:
+		if not load(path) is Texture2D:
+			_fail(row, "missing reunion photo " + path)
+	for address in ["gosiwon", "oneroom", "villa", "apartment", "gangnam"]:
+		GameState.housing = address
+		_story.set("_current", {"id": row.event_id, "reunion_replies": ""})
+		var call: Dictionary = _story.call("_hands_on_rule", row.event_id, row.hook)
+		if call.params.images != photos or call.params.backdrop_path != phones[address]:
+			_fail(row, "wrong opening photo or phone for " + address)
+	_story.set("_current", {"id": row.event_id, "reunion_replies": "0"})
+	if not _story.call("_hands_on_rule", row.event_id, row.hook).is_empty():
+		_fail(row, "phone repeated after first answer")
+	_story.set("_current", {"id": row.event_id})
+	var legacy: Dictionary = _story.call("_hands_on_rule", row.event_id, row.hook)
+	if legacy.params.images != [photos[1], "res://assets/interaction/feed_jaehyuk_watch.jpg"] \
+			or not str(legacy.params.backdrop_path).ends_with("/tent_phone.jpg"):
+		_fail(row, "new photos leaked into old reunion")
+	_story.set("_current", original)
+	GameState.housing = home
+
+
 func _check_home_variants() -> void:
 	var original_housing := GameState.housing
 	var original_flags := GameState.flags.duplicate(true)
 	var locations: Dictionary = preload("res://content/meta/hands_on_locations.json").data
 	for row: Dictionary in RULES.data:
+		if row.id == "arc_jaehyuk_01_reunion_feed":
+			_check_reunion_photos(row, locations.home_surfaces.phone)
 		if not row.params.has("home_surface"):
 			continue
 		var surfaces: Dictionary = locations.home_surfaces[row.params.home_surface]

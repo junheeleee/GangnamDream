@@ -9596,34 +9596,27 @@ def _ui_casino_glossary_numbers(lang: str, key: str, source: str, target: str):
 # The M55 actors count specific things. Chinese orders number, classifier and
 # noun differently from Korean, e.g. "회색 네모 세 곳" / "三个灰色方框".
 _JIYEON_MEETING_COUNTS = {
+    "events:arc_y5_final_offer_jiyeon_reference:/description": (
+        ("일곱 장짜리 제안서", 7, r"[页頁]的提案"),
+        ("한 부씩", 1, r"份"),
+    ),
     "events:arc_y5_final_offer_jiyeon_reference:/choices/2/result_text": (
-        ("세 곳에 작은 네모", 3, r"[个個]小方框"),
-        ("이 셋", 3, r"[项項]"),
-        ("시계를 한 번", 1, r"眼(?:手?[表錶])"),
+        ("세 군데", 3, r"[处處]"),
     ),
     "events:arc_y5_three_in_room_other_actor:/description": (
-        ("의자가 다섯 개", 5, r"[把张張]椅子"),
-        ("일곱 장 제안서", 7, r"[页頁]的提案[书書]"),
+        ("다섯 사람", 5, r"[个個]人"),
     ),
     "events:arc_y5_three_in_room_other_actor:/choices/0/result_text": (
-        ("세 문서", 3, r"份文件"),
-        ("세 조항", 3, r"[条條][条條]款"),
-        ("네 목소리", 4, r"[个個][声聲]音"),
-    ),
-    "events:arc_y5_three_in_room_other_actor:/choices/1/result_text": (
-        ("회색 네모 세 곳", 3, r"[个個]灰色方框"),
+        ("조항 세 개", 3, r"[个個][条條]款"),
     ),
     "events:arc_y5_three_in_room_other_actor:/choices/2/text": (
-        ("빈 종이 한 장", 1, r"[张張]白[纸紙]"),
+        ("빈 종이", 1, r"[张張]白[纸紙]"),
     ),
     "events:arc_y5_three_in_room_other_actor:/choices/2/result_text": (
-        ("세 질문", 3, r"[个個][问問][题題]"),
+        ("빈 종이", 1, r"[张張]白[纸紙]"),
     ),
-    "events:arc_y5_three_in_room_decision_other_actor:/description": (
-        ("회색 네모 세 곳", 3, r"[个個]灰色方框"),
-    ),
-    "events:arc_y5_three_in_room_decision_other_actor:/choices/1/result_text": (
-        ("세 조항", 3, r"[条條][条條]款"),
+    "events:arc_y5_three_in_room_decision_other_actor:/choices/2/result_text": (
+        ("한 번 더 읽었다", 1, r"遍"),
     ),
 }
 
@@ -22043,6 +22036,9 @@ def _jiyeon_meeting_quantity_self_test() -> tuple[int, list[str]]:
             for phrase, _, classifier in contracts:
                 match = re.search(r"[0-9零〇一二两兩三四五六七八九十百千万萬]+"
                                   + classifier, target)
+                if not match or source.count(phrase) != 1:
+                    failures.append(f"M55 missing source or classifier {lang} {key} {phrase}")
+                    continue
                 for damage in ("九" + match.group()[1:], "", match.group() * 2):
                     changed = target[:match.start()] + damage + target[match.end():]
                     cases += 1
