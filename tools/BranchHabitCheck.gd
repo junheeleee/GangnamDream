@@ -110,7 +110,7 @@ func _check_description_cycles() -> void:
 		GameState.event_log = [_log("habit_casino_trip", 60, 0)]
 		var shuttle: Dictionary = DataRegistry.find_event("habit_casino_trip")
 		story._current = shuttle
-		_expect(story._resolved_story_description(shuttle) == shuttle.description_if_known.shuttle_last_entered,
+		_expect(story._resolved_story_description(shuttle) == story._fmt(shuttle.description_if_known.shuttle_last_entered),
 			"cycle replaced a known shuttle outcome")
 		GameState.event_log = []
 	GameState.flags = old_flags
@@ -325,7 +325,7 @@ func _check_shuttle_revisit() -> void:
 			GameState.event_log = JSON.parse_string(JSON.stringify(case[0]))
 			var key: String = case[1]
 			var expected: String = event["description"] if key.is_empty() else variants.get(key, "")
-			_expect(not expected.is_empty() and story._resolved_story_description(event) == expected,
+			_expect(not expected.is_empty() and story._resolved_story_description(event) == story._fmt(expected),
 				"shuttle introduction did not match the prior receipt: %s %s %s" % [locale, case[0], key])
 	GameState.event_log = [waited]
 	var record: Dictionary = DataRegistry.find_event(shuttle)
@@ -335,7 +335,7 @@ func _check_shuttle_revisit() -> void:
 	story._gallery_replay_snapshot = {"selector_matches": {shuttle: matches}}
 	story._read_only_replay = true
 	GameState.event_log = [entered]
-	_expect(story._resolved_story_description(record) == record.description_if_known.shuttle_last_waited,
+	_expect(story._resolved_story_description(record) == story._fmt(record.description_if_known.shuttle_last_waited),
 		"replay changed its shuttle memory with the live run")
 	story._read_only_replay = false
 	# A disk save may keep 100 newer, unrelated rows. Only a verified
