@@ -3657,7 +3657,7 @@
    "checks": [
     {
      "kind": "choice_ref",
-     "quote": "돈을 잃었다는 사실은 이미 확정됐다",
+     "quote": "돈을 잃은 건 이제 분명했다",
      "require": [
       {
        "path": "flags",

@@ -200,9 +200,32 @@ func format_story_player_name(text: String, raw_name: String) -> String:
 		parts.append(text.substr(cursor, offset - cursor))
 		parts.append(full_name if formal_offsets.has(offset) else story_name)
 		cursor = offset + "{name}".length()
+		if language == "ko":
+			var particle := text.substr(cursor, 1)
+			# Only standalone particles in the template. Never rescan user
+			# input or rewrite word prefixes such as 아파트, 이름 or 이었다.
+			if particle in ["아", "야", "은", "는", "이", "가", "을", "를", "과", "와"] \
+					and (cursor + 1 == text.length() or text.substr(cursor + 1, 1) in [" ", "\n", "\t", "!", "?", ",", ".", "…", "”", '"']):
+				var name := full_name if formal_offsets.has(offset) else story_name
+				parts.append(_story_particle(name, particle))
+				cursor += 1
 		offset = text.find("{name}", cursor)
 	parts.append(text.substr(cursor))
 	return "".join(parts)
+
+func _story_particle(player: String, particle: String) -> String:
+	var address := story_vocative_suffix(player)
+	if particle in ["아", "야"]:
+		return address
+	if address.is_empty():
+		return particle
+	var vowel := address == "야"
+	match particle:
+		"은", "는": return "는" if vowel else "은"
+		"이", "가": return "가" if vowel else "이"
+		"을", "를": return "를" if vowel else "을"
+		"과", "와": return "와" if vowel else "과"
+	return particle
 
 func _is_default_player_name(raw_name: String) -> bool:
 	if raw_name in [DEFAULT_NAME_KO, DEFAULT_NAME_EN]:

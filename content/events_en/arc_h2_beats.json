@@ -2,11 +2,11 @@
   {
     "id": "arc_y2_sangchul_first_favor",
     "title": "An Envelope",
-    "description": "Sangchul's office. As he set down the coffee, he slid a document envelope across the desk.\n\n\"Drop this off somewhere for me. An office in Yeoksam.\" A sticky note with the address was on it.\n\n\"It's easier for both of us if you don't ask what's inside.\" He smiled.\n\nIt was the first time. The first time this man had ever asked Minjun for anything.",
+    "description": "Sangchul's office. As he set down the coffee, he slid a document envelope across the desk.\n\n\"Drop this off somewhere for me. An office in Yeoksam.\" A sticky note with the address was on it.\n\n\"It's easier for both of us if you don't ask what's inside.\" He smiled.\n\nIt was the first time Sangchul had ever asked {name} to do something for him.",
     "choices": [
       {
         "text": "Take the envelope and ask nothing",
-        "result_text": "The envelope was light, but his hand was heavy.\n\nUntil he walked back out of that Yeoksam office, he never once asked what was inside."
+        "result_text": "The envelope was light, but it was on his mind the whole way.\n\n{name} delivered it to the office in Yeoksam-dong and left. He never asked what was inside."
       },
       {
         "text": "\"I can't do this kind of thing.\"",

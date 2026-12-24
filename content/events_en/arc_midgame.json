@@ -291,7 +291,7 @@
   {
     "id": "arc_jaehyuk_wait",
     "title": "Waiting for the Money",
-    "description": "He kept wondering when the money he had entrusted to Jaehyuk would come back.\n\nStill no word about the payout today. Maybe he was busy. That thought brought a moment of relief.\n\nAnd yet. Why does he keep checking his phone?\n\nHe taps Jaehyuk's name in KakaoTalk.\n{name} touches the empty message field, then pulls his hand away without typing anything.\n\nThe money put in keeps cycling as a number in his head.",
+    "description": "He kept wondering when the money he had entrusted to Jaehyuk would come back.\n\nStill no word about the payout today. Maybe he was busy. That thought brought a moment of relief.\n\nAnd yet. Why does he keep checking his phone?\n\nHe taps Jaehyuk's name in KakaoTalk.\n{name} touches the empty message field, then pulls his hand away without typing anything.\n\nHe kept counting again how much he had put in.",
     "choices": [
       {
         "text": "\"Hey Jaehyuk, how's everything?\"",
@@ -299,7 +299,7 @@
       },
       {
         "text": "Wait a little longer. The message will come.",
-        "result_text": "He told himself the message would come and turned off the screen. Even after deciding to wait, his hand moved toward the phone again.\n\n{name} pulled his hand back and turned the phone face-down. Just sitting beside it was draining."
+        "result_text": "He told himself Jaehyuk would call, and turned off the screen. Even though he had decided to wait, his hand went back to the phone.\n\n{name} turned the phone face down. He was only waiting, and it wore him out."
       },
       {
         "text": "Message asking to get at least part of it back.",

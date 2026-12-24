@@ -49,8 +49,8 @@ const W161_STATION_SHOP := "seoul_station_convenience_w161"
 const W164_DAEUN := "arc_y4_body_witness"
 const W164_UNATTACHED := "arc_y4_body_witness_hyunsu"
 const W164_INTAKE := "hospital_night_intake_w164"
-const W164_START := {"ko": "접수대에서", "en": "At intake,", "ja": "受付で",
-	"zh-CN": "在挂号台，", "zh-TW": "在掛號櫃檯，"}
+const W164_START := {"ko": "접수대에서", "en": "At the front desk", "ja": "受付で",
+	"zh-CN": "在挂号台，", "zh-TW": "在掛號台，"}
 const W167_DAEUN := "arc_y4_family_partner_collision"
 const W167_UNATTACHED := "arc_y4_family_commitment_none"
 const W167_LATE := "arc_y4_family_table_missed"
@@ -345,8 +345,8 @@ const W112_ANSWER := {"ko": "세 번째 신호에 아버지가 받았다.", "en"
 	"ja": "三度目の呼び出し音で父が出た。", "zh-CN": "第三声铃，父亲接了。", "zh-TW": "第三聲鈴響，父親接了。"}
 const M27_PITCH := "arc_jaehyuk_03_pitch"
 const M27_FLAGS := ["jaehyuk_trusted_fully", "jaehyuk_partial", "jaehyuk_refused"]
-const M27_HOME := {"ko": "그리고 집에 와서 검색을 시작했다.", "en": "Back home, he starts searching.",
-	"ja": "そして家に帰り、検索を始めた。", "zh-CN": "回家后，开始搜索。", "zh-TW": "接著，回到家開始搜尋。"}
+const M27_HOME := {"ko": "집에 와서 재혁이", "en": "At home he searched",
+	"ja": "家に帰って、", "zh-CN": "回到家，他搜了", "zh-TW": "回到家，他搜了"}
 const W108_WARNING := "arc_jaehyuk_hyunsu_warning"
 const W116_GHOST := "arc_jaehyuk_04a_ghost"
 const W116_CHILDREN := ["arc_jaehyuk_ghost_read", "arc_jaehyuk_ghost_message"]
@@ -357,7 +357,7 @@ const W116_AFTERMATH := "arc_jaehyuk_aftermath"
 const W117_COUNTER := "arc_jaehyuk_04b_counter"
 const W117_POLICE := "police_evidence_reception"
 const W117_ARREST := {"ko": "재혁은 구속됐다.", "en": "Jaehyuk was arrested.",
-	"ja": "ジェヒョクは身柄を拘束された。", "zh-CN": "宰赫被羁押了。", "zh-TW": "宰赫遭到羈押。"}
+	"ja": "ジェヒョクは逮捕された。", "zh-CN": "宰赫被捕了。", "zh-TW": "宰赫被捕了。"}
 const W108_CONTACT := {
 	"ko": ["메시지", "통화 중"], "en": ["MESSAGE", "VOICE CALL"], "ja": ["メッセージ", "通話中"],
 	"zh-CN": ["消息", "通话中"], "zh-TW": ["訊息", "通話中"],
@@ -12615,7 +12615,12 @@ func _w220_receipt_route(language: String, choice: int) -> bool:
 	if choice != 1:
 		return true
 	_w197_clear_paper()
-	return await _w216_open_owned_root(W220_CONSENT_RECEIPT)
+	if not await _w216_open_owned_root(W220_CONSENT_RECEIPT):
+		return false
+	# The handoff fades the preceding meeting out over 0.4 seconds.
+	# Test the settled room, not the part of the previous cue still fading.
+	await get_tree().create_timer(0.55).timeout
+	return true
 
 func _w220_receipt_finish_predecessor(result: bool) -> bool:
 	var pages: Array = (_story.get("_paragraphs") as Array).duplicate()
@@ -12689,8 +12694,11 @@ func _w220_receipt_surface(label: String) -> bool:
 	if AudioManager._story_audio_seen.keys() != expected_tokens \
 			or AudioManager._last_sfx_ms.has("paper_handle") != _w220_receipt_paper_expected:
 		_fail("W220 %s changed its paper timing/count: %s" % [label, AudioManager._story_audio_seen.keys()])
-	if not _w216_score_playing():
-		_fail("W220 %s lost its actual reckoning playback" % label)
+	var mix: Dictionary = BGMPlayer.scene_audio_contract(W220_CONSENT_RECEIPT)
+	if not mix.get("suppress_music", false) or not BGMPlayer._current_key.is_empty() \
+			or BGMPlayer._player_a.playing or BGMPlayer._player_b.playing:
+		_fail("W220 %s kept the prior meeting score over the office ambience" % label)
+		return false
 	return true
 
 func _w220_receipt_cold(result: bool, boundary: String) -> bool:
@@ -17718,7 +17726,7 @@ func _check_w116_ghost() -> bool:
 		_context = "W116/prepare/photo=%s" % photo
 		var history := _jaehyuk_calendar_fixture_history(photo, [[104, M27_PITCH],
 			[106, "arc_jaehyuk_wait"], [108, W108_WARNING, 1]])
-		if not _prepare_full_owner_history(116, history):
+		if not _prepare_full_owner_history(116, history, 5_000_000):
 			return false
 		var due := GameState.deferred_events.filter(func(e: Dictionary) -> bool:
 			return e.get("event_id") == W116_GHOST)
@@ -17865,11 +17873,14 @@ func _w116_surface(event_id: String, background: String, scored: bool, prior_sco
 	var score := _score_playback_position("reckoning")
 	var visible_portrait := (_story.get("_portrait_frame") as Control).visible
 	var direction: Dictionary = _story.get("_direction")
+	# These are internal narration. The shocked portrait ID is preserved in
+	# the event but an unstaged player is not a second person in the room.
 	var valid: bool = _expect_surface(background, "apartment", "W116 home") \
 		and str(_story.get_meta("living_scene_effect", "")) == "none" and BGMPlayer._ambience_player.playing \
 		and BGMPlayer._current_human_ambience_key.is_empty() and not BGMPlayer._human_ambience_player.playing \
 		and BGMPlayer._current_season_key.is_empty() and not BGMPlayer._season_player.playing \
-		and visible_portrait == (event_id != W116_PHOTO) \
+		and not visible_portrait \
+		and str(_story.call("_resolved_story_surface_portrait_id")) == ("" if event_id == W116_PHOTO else "player_shocked") \
 		and (event_id != W116_DECISION or direction.get("sting") == "loss") \
 		and (cold or (scored == (score >= 0.0) and (not scored or score + 0.060 >= prior_score)))
 	if not valid:
@@ -18630,7 +18641,9 @@ func _check_w108_warning() -> bool:
 	await _remove_story()
 	await _stop_audio()
 	_context = "W108/prepare"
-	if not _prepare_full_owner_history(108, _jaehyuk_pitch_history() + [[104, M27_PITCH], [106, "arc_jaehyuk_wait"]]):
+	# This path paid the full 3 million at W104. Fund the fixture before
+	# replaying the real choice, just as in the hotel test.
+	if not _prepare_full_owner_history(108, _jaehyuk_pitch_history() + [[104, M27_PITCH], [106, "arc_jaehyuk_wait"]], 5_000_000):
 		return false
 	# Both authored roots exclude ordinary deferred draws via min_turn=9999.
 	# MainGame drops their due reservations before the dedicated arc fallback.
@@ -18721,6 +18734,7 @@ func _play_w108_warning(choice: int, housing: String) -> bool:
 				or not _w108_surface(background, _w108_channel(choice, source), false) \
 				or not _w108_receipt(choice, original, deferred, false):
 			return false
+	await _finish_page()
 	_story.set_meta("_screenshot_qa_static_surface", true)
 	_story.call("_on_advance")
 	await _wait_stable()
@@ -18852,6 +18866,12 @@ func _play_m27_pitch(choice: int, housing: String) -> bool:
 	var pages: Array = (_story.get("_paragraphs") as Array).duplicate()
 	var source_count := 1 if choice == 1 else 2
 	var authored := str(_story.call("_fmt", event["choices"][choice]["result_text"]))
+	var thought: String = preload("res://locale/minjun_thoughts.json").data[M27_PITCH][str(choice)][LocaleManager.language]
+	if thought.is_empty() or int(_story.get("_thought_source")) != source_count:
+		_fail("M27 missing Minjun's reply to his own choice")
+		return false
+	authored += "\n\n" + thought
+	source_count += 1
 	if int(_story.call("_story_source_paragraph_count")) != source_count or not _m23_same_prose(pages, authored):
 		_fail("M27 changed original result prose or source paragraphs")
 		return false
@@ -18895,6 +18915,7 @@ func _play_m27_pitch(choice: int, housing: String) -> bool:
 	await _wait_stable()
 	if not _m27_surface(choice != 1, housing, false) or not _m27_receipt(choice, stats, deferred, witness_turn, false):
 		return false
+	await _finish_page()
 	_story.set_meta("_screenshot_qa_static_surface", true)
 	_story.call("_on_advance")
 	await _wait_stable()
@@ -18903,6 +18924,14 @@ func _play_m27_pitch(choice: int, housing: String) -> bool:
 func _m27_surface(at_home: bool, housing: String, scored: bool, establishing := false) -> bool:
 	var plate := _story.get("_bg_img") as TextureRect
 	var ambience := "apartment" if at_home else "cafe"
+	var thought_source := int(_story.get("_thought_source"))
+	var is_thought := thought_source >= 0 and not bool(_story.get("_showing_choices")) \
+			and int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index")))) == thought_source
+	if is_thought:
+		var name_tag := _story.get("_name_tag") as Label
+		if not name_tag.text.contains(LocaleManager.localize_player_name(GameState.player_name)):
+			_fail("M27 thought mislabeled as an interlocutor")
+			return false
 	var texture_ok := _expect_surface(_m23_home_background(housing), ambience, "M27 home") if at_home \
 		else (plate.texture != null and plate.texture.resource_path == "res://assets/cg/jaehyuk_reveal.png")
 	if establishing:
@@ -18913,7 +18942,7 @@ func _m27_surface(at_home: bool, housing: String, scored: bool, establishing := 
 			or BGMPlayer._current_ambience_key != ambience or not BGMPlayer._ambience_player.playing \
 			or BGMPlayer._current_human_ambience_key != ("" if at_home else "cafe") \
 			or BGMPlayer._human_ambience_player.playing == at_home or not BGMPlayer._current_season_key.is_empty() \
-			or (at_home and (BGMPlayer._season_player.playing or (_story.get("_name_panel") as Control).visible \
+			or (at_home and (BGMPlayer._season_player.playing or (_story.get("_name_panel") as Control).visible != is_thought \
 				or (_story.get("_portrait_frame") as Control).visible or str(_story.get_meta("living_scene_effect", "")) != "none")) \
 			or BGMPlayer._current_key != ("reckoning" if scored else "") \
 			or (_score_playback_position("reckoning") >= 0.0) != scored or not observed.is_empty():
@@ -19725,8 +19754,10 @@ func _play_sinchon_offer(choice: int, known: bool) -> bool:
 	if not await _open_sinchon_offer():
 		return false
 	var intro: Array = (_story.get("_paragraphs") as Array).duplicate()
-	if int(_story.call("_story_source_paragraph_count")) != 5:
-		_fail("Sinchon offer lost a source paragraph")
+	var thought: String = preload("res://locale/minjun_thoughts.json").data[OFFER]["before"][LocaleManager.language]
+	if int(_story.call("_story_source_paragraph_count")) != 6 or int(_story.get("_thought_source")) != 5 \
+			or not _m23_same_prose(intro, str(_story.call("_resolved_story_description", _story.get("_current"))) + "\n\n" + thought):
+		_fail("Sinchon offer lost a source paragraph or the final thought")
 		return false
 	for page in range(intro.size()):
 		var source := int(_story.call("_story_source_paragraph_index", page))
@@ -19769,8 +19800,12 @@ func _play_sinchon_offer(choice: int, known: bool) -> bool:
 		var exchange := paragraphs[paragraphs.size() - 1]
 		paragraphs.remove_at(paragraphs.size() - 1)
 		if choice == 1:
-			var stop := "." if LocaleManager.language in ["en", "ko"] else "。"
-			paragraphs.append(exchange.substr(exchange.find(stop) + 1).strip_edges())
+			var known_reply: String = preload("res://locale/year_two_choices.json").data.offer_coffee_known[LocaleManager.language]
+			var message := str(_story.call("_fmt", known_reply))
+			if not exchange.ends_with(message):
+				_fail("Sinchon coffee message differs from the first number exchange")
+				return false
+			paragraphs.append(message)
 	var expected_text := "\n\n".join(paragraphs)
 	var compact := whitespace.sub(expected_text, "", true)
 	var receipt: Dictionary = GameState.event_log.back()
@@ -19918,8 +19953,8 @@ func _expect_offer_surface(background: String, portrait_id: String, car_cue: boo
 		expected_cues.append(OFFER + "::result:1:3:0:phone_vibrate")
 	var weather: Dictionary = _story.get_meta("living_scene_profile", {})
 	var expect_name := not portrait_id.is_empty() and not bool(_story.get("_showing_choices"))
-	var expected_stretch := TextureRect.STRETCH_KEEP_ASPECT_CENTERED if portrait_id == OFFER_UMBRELLA \
-		else TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	# Every in-person portrait preserves the sleeve contours, including the cafe.
+	var expected_stretch := TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	if str(_story.get_meta("living_scene_effect", "")) != ("rain" if rain else "none") \
 			or not is_equal_approx(float(weather.get("base_intensity", -1.0)), 0.12 if rain else 0.0) \
 			or portrait.visible != (not portrait_id.is_empty()) or nameplate.visible != expect_name \

@@ -373,19 +373,19 @@
       "pivoted_to_safe": "In the third year, standing at the crosswalk, {name} had crossed out the parts of his plan that asked too much of him. Keeping all three promises today would be asking too much, too.",
       "plays_hand": "In the third year, standing at the crosswalk, {name} had written down the money, skills, and contacts he had and put the note in his wallet. But what he was short of today wasn't money or people. It was time."
     },
-    "description": "Saturday, 3:18 p.m. Three times overlapped on {name}'s phone. At four he had a call to reconcile the medication chart with the ward where Dad had been admitted again; at four thirty, a review of the deal's source terms; at five, a promise with Daeun outside the convenience store where they first met. Once travel was included, he could keep only one.\n\nDaeun wrote, ‘I'll wait where we first agreed.’ The deal lead would hold the review seat only until 4:40. Dad had limited access to the ward phone and would answer once, at four. No one canceled another promise for him.\n\n{name}'s thumb hovered over the three alerts. The clock at the top of the screen turned to 3:19.",
+    "description": "Saturday, 3:18 p.m. Three alerts were on {name}'s phone. At 4:00, the call with the ward where Dad had been admitted again. At 4:30, the contract review. At 5:00, meeting Daeun outside the convenience store where they first met. Counting the time to get around, he could keep only one.\n\nDaeun had sent, 'I'll go first and wait for you.' The contract office said the seat would be held only until 4:40. Dad said he couldn't use the ward phone for long, so he would answer just once, at 4:00 sharp.\n\n{name} looked at the alerts again, one by one. The clock changed to 3:19.",
     "choices": [
       {
-        "text": "Keep the four o'clock call and reconcile Father's medications",
-        "result_text": "{name} called the ward and matched each medication the nurse read against the times in Dad's notebook. At the second drug, Dad caught his breath. \"I missed the evening one.\" {name} did not switch screens before the call ended.\n\nAt 4:40, the deal seat was canceled. Daeun sent one photograph of the convenience store's refrigerator light. One call had been kept, and the timestamps of two empty places were stored with it."
+        "text": "Take the 4:00 call with Dad and check his medicine.",
+        "result_text": "{name} called the ward. The nurse read out the names of the medicines, and he checked them one by one against the times in Dad's notebook. At the second one Dad said, \"I missed the evening dose of that.\" Until the call was over, {name} didn't look at any other alert.\n\nAt 4:40 a text came saying the contract seat had been canceled. Daeun sent one photo of the refrigerators in the convenience store. She didn't write anything else."
       },
       {
-        "text": "Cancel the review and go to where Daeun is waiting",
-        "result_text": "{name} told the deal lead he was giving up today's seat and boarded the subway. Daeun was waiting outside the convenience store, a can of coffee in her hand. \"Please don't tell me you missed those other two appointments because of me. It makes me feel like I owe you. Just tell me you came.\"\n\n{name} didn't check his phone again. He walked with Daeun for an hour. He missed the call with the ward, and the deposit for the contract review was no longer refundable."
+        "text": "Cancel the contract review and go to Daeun.",
+        "result_text": "{name} told the contract office he couldn't make it today and got on the subway. Daeun was waiting outside the convenience store with a can of coffee. \"Don't say you couldn't keep your other plans because of me. It makes me feel like I owe you something. Today just say you came here.\"\n\n{name} put his phone in his pocket and walked with Daeun for an hour. He missed the call from the ward, and he didn't get the contract deposit back."
       },
       {
-        "text": "Go to the review room and finish the source terms and gap",
-        "result_text": "{name} logged his arrival in the review room at 4:27. When the deal lead opened the source terms and financing-gap table, he marked the issuer, recovery date, and added fees in order. The last line was confirmed at 5:12.\n\nThe ward phone took no more calls, and Daeun wrote, ‘I'm going home today.’ The document gained a completed-review mark. The time two people had spent waiting entered no attachment."
+        "text": "Go to the review room and check the contract and how much he's short.",
+        "result_text": "{name} got to the review room at 4:27. The agent laid out the contract and a table of how much he was short. {name} checked who was lending the money, when it had to be paid back, and how much more the fees would be. When he finished, it was 5:12.\n\nThe ward didn't answer anymore. There was a message from Daeun. 'I'm going home for today.'"
       }
     ]
   },
@@ -421,26 +421,26 @@
       "pivoted_to_safe": "In the third year, standing at the crosswalk, {name} had crossed out the parts of his plan that asked too much of him. Keeping all three promises today would be asking too much, too.",
       "plays_hand": "In the third year, standing at the crosswalk, {name} had written down the money, skills, and contacts he had and put the note in his wallet. But what he was short of today wasn't money or people. It was time."
     },
-    "description": "Saturday, 3:18 p.m. Three times overlapped on {name}'s phone: a four o'clock call with the ward where Dad had been admitted again, a four-thirty review of the source terms, and the 5:10 cutoff for his own after-hours clinic. His fingertips had been trembling since morning.\n\nThe ward could connect once at four. The deal lead had already charged a seat deposit. The clinic instructions said intake existed only if the patient arrived and showed identification. No one else could enter any of the three windows for him.\n\n{name} pressed his shaking hands between his knees and scrolled the three alerts up and down.",
+    "description": "Saturday, 3:18 p.m. Three alerts were on {name}'s phone. At 4:00, the call with the ward where Dad had been admitted again. At 4:30, the contract review. By 5:10, check-in at the night clinic. {name}'s hands had been shaking since morning.\n\nThe ward said it could put the call through only once, at 4:00. The contract office said the deposit for the seat had already been paid. For the night clinic, he had to go himself and show his ID. No one could do any of the three for him.\n\n{name} squeezed his shaking hands between his knees and looked at the alerts again, one by one. He could do only one of the three.",
     "choices": [
       {
-        "text": "Keep the ward call at four and verify Dad's medications",
-        "result_text": "{name} connected to the ward and read the names and times on each medication packet. Dad admitted missing one evening dose, and the nurse recorded the next check. {name} did not open another alert before the call ended.\n\nThe deal-seat deposit was lost, and after-hours intake closed. One person's medication had been verified; {name}'s trembling hand and the closed deal window remained."
+        "text": "Take the 4:00 call and check Dad's medicine.",
+        "result_text": "{name} called the ward and checked the name and time of each of Dad's medicines, one by one. Dad admitted he had missed his evening dose once. The nurse wrote down when to check next.\n\nMeanwhile the contract deposit was gone, and check-in at the night clinic had closed. {name}'s hands were still shaking."
       },
       {
-        "text": "Go to after-hours intake and show someone his own symptoms",
-        "result_text": "{name} placed his identification on the intake desk and gave the time the tremor had started. A nurse repeated his blood pressure and sent the symptom record to the night physician. Only after a waiting number appeared did {name} sit down.\n\nThe ward call closed, and the deal lead canceled the seat."
+        "text": "Go to the night clinic.",
+        "result_text": "{name} gave his ID at the night clinic's front desk and told them when his hands had started shaking. A nurse took his blood pressure again and told the doctor. Only after he got his number did {name} sit down.\n\nHe missed the call from the ward, and the contract office canceled the booking."
       },
       {
-        "text": "Go to the review room and verify the source terms and gap",
-        "result_text": "{name} reached the review room at 4:27 and marked in the original who was lending, when the liability ended, and how much the added fees came to. The deal lead pointed first to the guarantor box when he saw that {name} had come alone; {name} said he was confirming figures only.\n\nThe ward took no more calls, and clinic intake closed. The document kept a completed-review time, and the guarantor box stayed empty."
+        "text": "Go to the review room and check the contract and how much he's short.",
+        "result_text": "{name} got to the review room at 4:27. He found and marked who was lending the money, how long he would be responsible, and how much the fees were. The agent pointed to the guarantor's line first, but {name} said he was only looking at the numbers today.\n\nHe couldn't get through to the ward again, and check-in at the night clinic had closed. He left the guarantor's line on the contract blank."
       }
     ]
   },
   {
     "id": "arc_y4_body_witness",
     "title": "Daeun at Two A.M.",
-    "description": "At 2:12 a.m., the bell rang for the third time. When {name} opened the door, Daeun saw his sweat-soaked shirt, shaking hand, and the cup on the floor. She stopped one step short. \"{name}, may I hold your arm? Or should I call emergency services first?\"\n\nThe laptop showed a file deadline of 2:30. After-hours intake was an eleven-minute taxi ride away; eighteen minutes remained to finish the file. He could not do both.\n\nDaeun stood in the entryway, looking only at {name}'s wrist.",
+    "description": "At 2:12 a.m., the doorbell rang for the third time. When {name} opened the door, Daeun saw his sweat-soaked shirt, his shaking hands, and the water cup lying on the floor. \"{name}, can I hold your arm? Or should I call 119 first?\"\n\nOn the laptop was a file he had to send by 2:30. It would take all 18 minutes to finish. The night clinic was 11 minutes away by taxi. He couldn't do both.\n\nDaeun stood in the entryway and waited for {name}'s answer.",
     "description_memory_if_known": {
       "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "Not long ago, {name} had missed a call to check his father's medicine and rescheduled it for Tuesday. This time it was his own body that had given out.",
       "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "Not long ago, {name} had set a new time for a promise he had missed and even written the travel time on his calendar. This time it was his own body that had given out.",
@@ -448,16 +448,16 @@
     },
     "choices": [
       {
-        "text": "Let Daeun support his arm and go to after-hours intake",
-        "result_text": "\"Below the elbow. I'll call the taxi myself.\" Daeun held only the place {name} allowed and matched his pace into the hall. At intake, {name} gave the onset time and the moment his vision doubled.\n\nAt 2:30, the file closed unsubmitted. Daeun sat outside the exam-room door, and {name}'s name remained on the night intake list."
+        "text": "Let Daeun hold his arm and go to the night clinic.",
+        "result_text": "\"Just hold me below the elbow. I'll call the taxi.\" Daeun held him only where {name} said and walked at his pace. At the front desk {name} told them himself when his hands had started shaking and when he had seen double.\n\nHe couldn't send the file. Daeun sat on a chair outside the examining room and waited with him for {name}'s name to be called."
       },
       {
-        "text": "Ask Daeun to leave and finish the file",
-        "result_text": "Holding the handle, {name} said, \"I have to send this file. I'll contact you when it is done. Please go now.\" Daeun sent the clinic address and stood outside until the door closed.\n\nThe file was submitted at 2:28. Intake ended, and Daeun's final message gained only a read mark. The tremor continued above the keyboard."
+        "text": "Send Daeun home and finish the file.",
+        "result_text": "\"I have to send a file tonight. I'll call you when I'm done. Please go home for now.\" Instead of answering, Daeun texted him the address of the night clinic, and she stood there until the door closed.\n\nHe sent the file at 2:28. Check-in at the night clinic had closed. Even after he took his hands off the keyboard, they kept shaking."
       },
       {
-        "text": "Close the door and endure alone without handing it to anyone",
-        "result_text": "{name} accepted only the water bottle and closed the door. Daeun said from the hall, \"I'll contact you once in ten minutes,\" but {name} turned the phone facedown.\n\nThe file was not sent, and he did not reach intake. After the corridor light went out, only the refrigerator motor and uneven breathing remained in the room."
+        "text": "Close the door and get through it alone.",
+        "result_text": "{name} took only the water bottle Daeun held out and closed the door. From the hallway Daeun said, \"I'll call once more in 10 minutes.\" {name} turned his phone face down.\n\nHe didn't send the file, and he didn't go to a hospital. {name} couldn't tell whether Daeun was still in the hallway or had gone home."
       }
     ]
   },
@@ -488,27 +488,27 @@
   {
     "id": "arc_y4_body_witness_hyunsu",
     "title": "The Door Still Shut",
-    "description": "At 2:12 a.m., {name} sat on the floor by his door with an after-hours help page open. His fingertips shook, and a tight line ran from his left temple into his neck. The screen held an emergency-call button, a file deadline of 2:30, and the final intake time.\n\nThe corridor sensor light went off and on again. The cold of the floor tiles came up through his trousers, and the palm gripping his phone was slick. Only the laptop fan kept a steady hum deeper in the room.\n\nUnless {name} spoke, no one knew what was happening to his body.",
+    "description": "At 2:12 a.m., {name} sat on the floor by his door and looked up the night clinic on his phone. His hands were shaking, and it felt tight from his left temple down to his neck. There was a file he had to send by 2:30, and check-in at the night clinic would close soon, too.\n\nThe floor was cold. His hands were sweating, and the phone kept slipping. The only sound in the room was the laptop fan.\n\nUnless {name} said something, nobody would know that he was sick right now.",
     "description_memory_if_known": {
       "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "Not long ago, {name} had missed a call to check his father's medicine and rescheduled it for Tuesday. This time it was his own body that had given out.",
       "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "Not long ago, {name} had set a new time for a promise he had missed and even written the travel time on his calendar. This time it was his own body that had given out.",
       "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": "Not long ago, {name} had missed a contract review and rescheduled it for six o'clock on Wednesday. This time it was his own body that had given out."
     },
     "description_if_known": {
-      "hyunsu_reconnected": "At 2:12 a.m., a reconnected Hyunsu saw {name}'s fingertips shake on a video call. The room behind Hyunsu on the screen was dark. \"Hyung, read your address to emergency services first. I won't end the call.\"\n\nThe laptop showed the deadline of 2:30 and the final after-hours intake time. Hyunsu could neither call nor open the door for him."
+      "hyunsu_reconnected": "At 2:12 a.m., on a video call, Hyunsu saw that {name}'s hands were shaking. \"Hyung, call 119 and give them your address first. I won't hang up.\"\n\nOn the laptop was a file he had to send by 2:30. Check-in at the night clinic would close soon, too. Hyunsu couldn't make the call for him, and he couldn't open the door for him."
     },
     "choices": [
       {
-        "text": "Read the address and onset time to emergency services, then unlock the door",
-        "result_text": "{name} read the address, onset time, and location of the pain in separate sentences. He kept the call open, unlocked his door, and let the corridor light into the room.\n\nThe file closed unsubmitted. A little later, paramedics' footsteps sounded in the corridor."
+        "text": "Call 119 and leave the door open.",
+        "result_text": "{name} called 119, gave his address, and explained where it hurt and since when. Without hanging up, he unlocked the door and left it open.\n\nHe couldn't send the file. A little later he heard the paramedics' footsteps in the hallway."
       },
       {
-        "text": "Close the help screen and submit the file by 2:30",
-        "result_text": "{name} canceled the assistance screen and returned to the keyboard. The file was submitted at 2:29, and the submission screen showed its timestamp.\n\nAfter-hours care closed. Even after the completed mark appeared, his fingertips did not stop, and no one verified that fact."
+        "text": "Send the file by 2:30 first.",
+        "result_text": "{name} put down the phone and went back to the laptop. He sent the file at 2:29.\n\nCheck-in at the night clinic had closed. Even after he sent the file, his hands kept shaking."
       },
       {
-        "text": "Close the call and file, lock the door, and endure alone",
-        "result_text": "{name} shut every screen and checked the lock on his door. He lay back against the floor and waited for the shaking to ease.\n\nThe file was not sent, and no medical intake was created. Until morning, the only evidence was the time the work log stopped."
+        "text": "Contact no one, keep the door locked and wait it out.",
+        "result_text": "{name} turned off the phone and the laptop and checked that the door was locked. He lay down on the floor and waited for the shaking to stop.\n\nHe didn't send the file, and he didn't go to a hospital. {name} lay there until morning."
       }
     ]
   },

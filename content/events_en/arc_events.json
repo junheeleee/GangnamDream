@@ -202,23 +202,23 @@
   {
     "id": "arc_jiyeon_03_offer",
     "title": "Let Me Make It Up to You",
-    "description": "On a main road in the same neighborhood. Rain was falling again.\n\nA black sedan pulled up at the stop. Han Jiyeon paused halfway through opening her umbrella. “Waiting for the bus here?”\n\n\"Just let me buy you one coffee. If not that, then a meal. It's been weighing on me. That day was my fault.\"\n\nFor days, a message about his father's medication and job alerts had been piling up on the same phone screen. Now Jiyeon wanted to repay a debt of conscience.\n\nShe seemed sincere. But if one coffee became a beginning, the distance between their worlds would come into sharper focus.",
+    "description": "It was the main road in the same neighborhood. It was raining again.\n\nA black sedan pulled up at the stop. Han Jiyeon paused halfway through opening her umbrella. “Waiting for the bus here?”\n\n\"Just let me buy you one coffee. If not that, then a meal. It's been weighing on me. That day was my fault.\"\n\nFor days {name} had been worrying about Dad's medicine and about finding work, and he had forgotten about that day. Jiyeon still had it on her mind.\n\nShe seemed to mean it. Even so, {name} couldn't answer right away. He couldn't think what the two of them would talk about across a table.",
     "description_if_known": {
       "arc_y2_jiyeon_door_seen": "At the main-road stop in Sinchon, rain was blurring the timetable. {name} reread Jiyeon’s message. “We never really talked about that briefing, did we?”\n\nThe black sedan pulled up. Jiyeon opened her umbrella and took a folded handout from the passenger seat. It was the sheet from the housing-briefing desk, the guest line still printed on it: ‘Han Jiyeon — one guest.’\n\n“I meant to throw it away and couldn’t. I still haven’t heard what the person standing beside my name was thinking that day.” Water ran off the tip of her umbrella.\n\n“Coffee? Today we talk about you, {name}, not my family.” She waited where she was.\n\nThe café lights shone across the crossing. {name} hadn’t said whether he’d step under the umbrella or stay at the stop.",
       "jiyeon_kept_cafe_appointment": "At the main-road stop in Sinchon, rain was blurring the timetable. {name} reread Jiyeon’s message. “My turn to ask you out today?”\n\nThe black sedan pulled up. Jiyeon opened her umbrella but left the car door ajar. She felt around the passenger seat until her fingers found her phone.\n\n“I passed that café on my way here. It occurred to me you always end up listening to me.” Water ran off the tip of her umbrella.\n\n“I’d like to listen today. Coffee?” She waited where she was.\n\nThe café lights shone across the crossing. {name} hadn’t said whether he’d step under the umbrella or stay at the stop."
     },
     "choices": [
       {
-        "text": "Decline — \"Don't worry about it. I'm really fine.\"",
-        "result_text": "{name} shakes his head and walks toward the subway station.\n\nJiyeon doesn't follow. Instead, she calls out behind him.\n\"Are you trying to get away from me?\"\n\n{name} doesn't stop. But the words keep following him.\n— Running? Is this running away?\nThat day, Jiyeon grew more curious about the person called {name}."
+        "text": "\"Don't worry about it. I'm really fine.\"",
+        "result_text": "{name} shook his head and walked toward the subway station.\n\nJiyeon didn't follow him. She spoke to his back instead.\n\"Are you avoiding me right now?\"\n\n{name} didn't stop. But even when he reached the station, he was still thinking about it.\nHe was avoiding her.\nHe just didn't know what he would say if he went back."
       },
       {
-        "text": "Accept the coffee — just once",
-        "result_text": "They sat across from each other at a cafe. She had a 6,500 won latte; {name}, the cheapest americano.\n\nJiyeon talked a lot. About studying abroad, her father's company, her stifling family.\n{name} mostly just listened.\n\n\"And you? What do you do?\"\n\"...A bit of this and that.\"\nShe didn't press further. She just smiled.\n\"Let's meet again. Next time you're buying, not me.\"\nAs if there would be a next time.\n\nBy the till they checked the numbers on their screens. “My treat next time,” {name} texted. It lit up Jiyeon’s phone."
+        "text": "Go into the café. Just one cup.",
+        "result_text": "They sat across from each other at the café. Jiyeon ordered a 6,500 won latte. {name} ordered the cheapest americano.\n\nJiyeon talked a lot. About studying abroad, about her father's company, about how stifling her family was.\n{name} mostly just listened.\n\n\"What about you? What do you do?\"\n\"...This and that.\"\nJiyeon didn't ask any more. She smiled.\n\"Let's meet again. Next time you're buying.\"\n\nBy the till they checked the numbers on their screens. “My treat next time,” {name} texted. It lit up Jiyeon’s phone."
       },
       {
-        "text": "Be honest — \"The worlds we live in are too different.\"",
-        "result_text": "{name} pointed at the wet car door.\n\"Do you know how many months of my rent your car is worth? Buying one coffee is nothing to you, but to me it isn't.\"\n\nJiyeon was quiet for a while.\n\"...Is it because I went ahead and said I’d pay?\"\n\"Yes.\"\n\"But you know what.\" She looked {name} straight in the eye.\n\"I've never met someone like that. Which makes me want to know you more.\"\nThat look shook {name}.\n\nJiyeon showed him her number on her screen. {name} called it. Her phone rang under the umbrella."
+        "text": "\"We live in worlds that are too different.\"",
+        "result_text": "{name} pointed at the wet car.\n\"Do you know how many times my monthly rent that car costs? Buying a coffee may be nothing to you, but it isn't nothing to me.\"\n\nJiyeon didn't say anything for a while.\n\"...Is it because I decided to pay without asking you?\"\n\"Yes.\"\n\"But you know.\" Jiyeon looked straight at {name}.\n\"You're the first person who's ever said that to me. That makes me want to know you better.\"\n{name} didn't know what to answer.\n\nJiyeon showed him her number on her screen. {name} called it. Her phone rang under the umbrella."
       }
     ]
   },
@@ -295,19 +295,19 @@
   {
     "id": "arc_jaehyuk_02_bond",
     "title": "Brothers",
-    "description": "After that, Jaehyuk kept in touch.\nBought meals, bought drinks, sometimes tried to slip money over.\n\n'You're struggling lately, aren't you? Take this, come on, we're not strangers.'\n{name} didn't take it. But the gesture felt genuine.\n\nToday: a café. Jaehyuk takes out his phone.\n'{name}, honestly I've been making pretty good money investing. Pretty good money.'\nShows the screen. Profit graph. Numbers going sharply up.\n'If you're interested I'll fill you in. No pressure.'",
+    "description": "After that, Jaehyuk called often.\nHe paid for meals and drinks. Sometimes he even tried to press cash into {name}'s hand, like pocket money.\n\n\"Hey, things are tight lately, right? Just take it. We're friends.\"\n{name} didn't take it. Still, he was grateful for the thought.\n\nToday they met at a café. Jaehyuk took out his phone.\n\"{name}, the truth is I've been making some money investing lately. Quite a lot.\"\nOn the screen was a graph of his returns. The line only went up.\n\"If you're interested, I'll show you. No pressure.\"",
     "choices": [
       {
-        "text": "Show interest — 'How does it work?'",
-        "result_text": "Jaehyuk's eyes lit up.\n“I knew you had a feel for it. I'll show you, a little at a time.”\n{name} started to ask how many months the graph covered, then looked again at the return shown at the top.\nHis eyes stayed on that number until Jaehyuk turned the screen back toward himself."
+        "text": "\"How does it work?\"",
+        "result_text": "Jaehyuk pulled his chair closer.\n\"I knew you had a feel for it. I'll walk you through it.\"\n{name} was about to ask how many months the graph covered, but he looked again at the return written at the top.\nUntil Jaehyuk took the phone back, he looked at nothing but that number."
       },
       {
-        "text": "Thanks, but pass — 'Investing isn't really my thing.'",
-        "result_text": "'Ah, I'm not saying do it now. Just saying.'\nJaehyuk laughed and changed subjects.\nBut that profit graph stayed in the mind.\nIf it's real... {name} shook the thought off. For now."
+        "text": "\"I don't know much about investing.\"",
+        "result_text": "\"Come on, who said you had to do it now? I'm just telling you.\"\nJaehyuk laughed and changed the subject.\nOn the way home {name} was still thinking about that graph.\nIf it was real, how much had he made? {name} shook his head."
       },
       {
         "text": "“This looks too good. Is this actually real?”",
-        "result_text": "“Jaehyuk, this looks too good. Is this actually real?”\nThere was a gap of about 0.5 seconds in Jaehyuk's laugh.\n“Ha, that's exactly why everyone doubts it and passes. You don't have to get in, either.”\n{name} looked back down at the graph. The numbers hadn't changed."
+        "result_text": "Jaehyuk stopped laughing for a second.\n\"Haha, that's why people don't believe it and don't do it. You don't have to, either.\"\n{name} looked at the graph again. It had never gone down, not once."
       }
     ]
   },
@@ -390,51 +390,51 @@
   {
     "id": "arc_jaehyuk_03_pitch",
     "title": "The Offer",
-    "description": "Jaehyuk calls him in for a serious talk. Hotel lounge.\n\n\"I'll be straight with you. {name}, this is just for you.\nSomething big has come in. Triple the principal. But the window closes this week.\"\n\nHe leans forward. His voice drops.\n\n\"You want Gangnam, right? How long will that take on a salary? At our age, there's no answer in a paycheck.\nYou trust me, right? We lived and died together in there.\"\n\nTriple the principal. This week only.\nBoth sentences land at the same time.",
+    "description": "Jaehyuk said he had something to tell him and called him to a hotel lounge. Today he didn't even joke.\n\n\"I'll be straight with you. {name}, I'm only telling you this.\nSomething really big has come in. Triple the principal. But there's only room until the end of this week.\"\n\nJaehyuk leaned forward and lowered his voice.\n\n\"You said you wanted to go to Gangnam. When are you going to get there on a salary? At our age, a paycheck won't do it.\nYou trust me, right? We lived and died together in there.\"\n\nTriple the principal. Until the end of this week.\nThe first thing {name} thought of was how much he had in his account.",
     "choices": [
       {
-        "text": "Send the 3 million won Jaehyuk asked for.",
-        "result_text": "He sends Jaehyuk the requested 3 million won.\nJaehyuk pats his shoulder. \"Good call. You'll be smiling soon.\"\n\nThat night, {name} can't sleep.\nThe amount he has just sent keeps looking larger than everything left in the account."
+        "text": "Send the full 3 million won Jaehyuk asked for.",
+        "result_text": "\"Good call. You'll be smiling soon.\"\nJaehyuk patted {name} on the shoulder.\n\nThat night {name} slept badly.\nHe kept thinking about the 3 million won he had sent, more than about the money left in his account."
       },
       {
         "text": "“Jaehyuk, I can send you 1 million won. That’s my limit.”",
-        "result_text": "\"Jaehyuk, this much is all I can do. More would be too much.\"\nJaehyuk looks faintly disappointed. \"Well... still something. Thanks.\"\n{name} was a beat late taking Jaehyuk’s hand. His other hand was still curled around the memory of pressing Send."
+        "result_text": "Jaehyuk looked a little disappointed. \"Well, it's better than nothing. Thanks.\"\nJaehyuk held out his hand across the table. {name} took it only after he had pressed the transfer button."
       },
       {
-        "text": "Say you'll think about it—and start looking into it.",
-        "result_text": "\"Let me think about it.\" {name} leaves.\nBack home, he starts searching.\nThe investment product from Jaehyuk's pitch. The company name. Similar fraud cases.\n\nResults begin appearing one by one.\nA chill runs down his spine."
+        "text": "\"Let me think about it.\"",
+        "result_text": "{name} left first.\nAt home he searched for the investment product Jaehyuk had mentioned and the name of the company.\n\nSeveral posts came up from people who said they had been cheated the same way.\nA chill ran down {name}'s back."
       }
     ],
-    "description_orthodox": "Hotel lounge. Jaehyuk's expression turns serious.\n\nTriple the principal. This week only.\n\n{name} analyzes the structure of those two sentences.\nIf \"triple\" is the hook, \"this week only\" is the device that kills thinking time.\nTextbook pattern.\n\nJaehyuk says, \"We lived and died together in there.\"\n\nBecause that sentence is true, he knows he should be more careful. {name} wavers anyway.",
+    "description_orthodox": "Jaehyuk said he had something to tell him and called him to a hotel lounge.\n\nTriple the principal. Room only until the end of this week.\n\n{name} went over Jaehyuk's words in his head. \"Triple\" was there to tempt him, and \"this week\" was there to leave him no time to think.\n\nJaehyuk said, \"We lived and died together in there.\"\n\nThat was true. {name} knew that was all the more reason to be careful, and still he wavered for a moment.",
     "description_unorthodox": "Hotel lounge. Jaehyuk leaned across the table.\n\n\"Triple the principal.\"\n\nBefore {name} could ask how, he was leaning forward too. The edge of the table pressed against his forearms.\n\n\"This week only.\"\n\nThe voices at the other tables grew distant.\n\"We lived and died together in there.\"\n\n{name} opened his mouth, then closed it. Jaehyuk stayed leaning forward, waiting for an answer."
   },
   {
     "id": "arc_jaehyuk_04a_ghost",
     "title": "No Answer",
-    "description": "On settlement day, the only thing growing in Jaehyuk's chat was the row of question marks {name} had sent. No Read receipt appeared. Calls rang out and disconnected; the profile photo and status line vanished.\n\nOn the third night, {name} searched the company name. The first result was an investment-fraud victims' forum. A pinned post said, \"Do not delete contracts or transfer records.\" Beneath it was the name being reported: Choi Jaehyuk.\n\n{name} took out the application copy from the hotel lounge. His own signature was on the last page, Jaehyuk's name in the introducer box. He opened the old PDF of Father's guarantee from the bottom of the drawer. Different documents, but the same rectangular space where someone who trusted another person surrendered his name.\n\nA forum message arrived: \"If it's the same man, send the records first.\" What {name} wanted to ask Jaehyuk and the time already lost by strangers now occupied the same screen.",
+    "description": "On the day he was supposed to get his returns, the only thing growing in the chat with Jaehyuk was the row of question marks {name} had sent. They weren't marked as read, and Jaehyuk didn't pick up the phone. His profile photo and status line were gone, too.\n\nOn the third night, {name} searched for the company Jaehyuk had mentioned. At the top was an online group called \"Investment Fraud Victims.\" The notice said, \"Do not delete contracts or transfer records,\" and below it was the name that had been reported. Choi Jaehyuk.\n\n{name} took out the application he had brought back from the hotel lounge. His own signature was on the last page, and Jaehyuk's name was on the line for the introducer. He thought of Dad's guarantee. Dad, too, had trusted someone he knew and written his name on a line like this.\n\nA message came from the group. \"If it's the same person, send us your records first.\" {name} couldn't decide whether to ask Jaehyuk first or read the other victims' posts.",
     "choices": [
       {
-        "text": "Preserve the application and read the victims' posts first",
-        "result_text": "{name} muted Jaehyuk's chat and renamed both PDFs by date. He opened the first victim's post. The join date and amount were different. The opening sentence was disturbingly familiar."
+        "text": "Keep the application safe and read the victims' posts first.",
+        "result_text": "{name} muted the chat with Jaehyuk, took photos of the application and saved them. He opened the first victim's post. The date and the amount were different, but from the first sentence it sounded like his own story."
       },
       {
         "text": "Leave Jaehyuk one last voice message",
-        "result_text": "He pressed Call again. Jaehyuk didn’t answer. This time, {name} didn’t hang up first."
+        "result_text": "{name} pressed the call button again. Jaehyuk didn't pick up. This time {name} didn't hang up. He waited until it went to voicemail."
       }
     ],
     "description_if_known": {
-      "felt_jaehyuk_kindness": "On settlement day, the only thing growing in Jaehyuk's chat was the row of question marks {name} had sent. No Read receipt appeared. Calls rang out and disconnected; the profile photo and status line vanished.\n\nOn the third night, a search for the company brought up an investment-fraud victims' forum. The reported name was Choi Jaehyuk. A pinned post warned visitors not to delete contracts or transfer records.\n\n{name} opened the hotel application beside the old PDF of Dad's guarantee. His signature, Jaehyuk's name, and Dad's faded signature sat inside nearly identical boxes. Then he remembered Jaehyuk offering the HR manager's card. \"We're not strangers, are we?\"\n\nCalling every kindness part of the scheme would make anger easy. Believing the kindness was real would make closing the screen easy. With neither answer proven, the victims' message and Jaehyuk's empty chat remained lit together.",
-      "asked_partial_return": "On settlement day, the only thing growing in Jaehyuk's chat was the row of question marks {name} had sent. No Read receipt appeared. Calls rang out and disconnected; the profile photo vanished.\n\nOn the third night, a search for the company brought up an investment-fraud victims' forum. The reported name was Choi Jaehyuk. A pinned post warned visitors not to delete contracts or transfer records.\n\nWhen {name} asked for even part of his money back, Jaehyuk replied within five minutes. \"Why all of a sudden? Don't you trust me?\" Below that reply, only his own unread messages now stretched down the screen. {name} took the application copy from the drawer. The edge curled inward under his fingers. Its last page showed his own signature and Jaehyuk's name. Beside it, Father's old guarantee still held Dad's faded signature inside its box.\n\nA forum message arrived: \"If it's the same man, send the records first.\" {name} had to choose between waiting longer for Jaehyuk's answer and reading the words of people who already had."
+      "felt_jaehyuk_kindness": "On the day he was supposed to get his returns, the only thing growing in the chat with Jaehyuk was the row of question marks {name} had sent. They weren't marked as read, and Jaehyuk didn't pick up the phone. His profile photo and status line were gone, too.\n\nOn the third night, {name} searched for the company's name, and an online group called \"Investment Fraud Victims\" came up at the top. The name reported there was Choi Jaehyuk. The notice said not to delete contracts or transfer records.\n\n{name} took out the application he had brought back from the hotel lounge. Jaehyuk's name was on the line for the introducer. He remembered what Jaehyuk had said when he held out the HR manager's card. \"We're not strangers, are we?\"\n\nHad even that help been a lie? {name} wanted to believe it hadn't. There was a message from the group, and in the chat with Jaehyuk there was still no answer.",
+      "asked_partial_return": "On the day he was supposed to get his returns, the only thing growing in the chat with Jaehyuk was the row of question marks {name} had sent. They weren't marked as read, and Jaehyuk didn't pick up the phone. His profile photo was gone, too.\n\nOn the third night, {name} searched for the company's name, and an online group called \"Investment Fraud Victims\" came up at the top. The name reported there was Choi Jaehyuk. The notice said not to delete contracts or transfer records.\n\nWhen he had asked for at least part of it back, the answer had come in 5 minutes. \"Why all of a sudden? You don't trust me?\" Now there was only what {name} had sent, piling up. {name} took the application out of the drawer. On the last page were his own signature and Jaehyuk's name.\n\nA message came from the group. \"If it's the same person, send us your records first.\" {name} had to decide whether to wait longer for Jaehyuk's answer or read the other victims' posts first."
     }
   },
   {
     "id": "arc_jaehyuk_ghost_read",
     "title": "The Same Sentence",
-    "description": "The first post read, \"We went to high school together. I trusted him.\"\n\nThe second began with an army photo. \"He said we had lived and died together.\"\n\nA third victim had uploaded a profit screenshot. \"He said he had put in his own money first.\" The dates and numbers differed; the layout matched the one Jaehyuk had shown {name}.\n\nClassmate, senior, friend of a cousin. Only the relationship changed. He presented closeness as proof, and people collateralized their own memories.",
+    "description": "The first post read, \"We went to high school together. I trusted him.\"\n\nThe second began with an army photo. \"He said we had lived and died together.\"\n\nThe third person had posted a screenshot of the returns. \"He said he put in his own money first.\" Only the numbers and dates were different. It looked exactly like the screen Jaehyuk had shown {name}.\n\nClassmates, army juniors and seniors, a relative's friend. They had all known Jaehyuk. That was why they trusted him and sent the money.",
     "choices": [
       {
-        "text": "Read every account the other victims left behind.",
-        "result_text": "He finished the last page. Before adding up the losses, {name} counted how many people had believed the same line he had."
+        "text": "Read the victims' posts to the end.",
+        "result_text": "{name} read to the last page. He counted how many people had heard the same words he had and sent their money."
       }
     ]
   },
@@ -452,15 +452,15 @@
   {
     "id": "arc_jaehyuk_ghost_decision",
     "title": "The Empty Place",
-    "description": "Two in the morning. No answer came.\n\nInstead of Jaehyuk, the screen kept filling with posts from the people he had passed through. {name} was one of them now.\n\nThe photograph of them laughing and the bank transfer lived on the same phone. The loss was already decided. What remained was deciding who {name} would be after it.",
+    "description": "Two in the morning. No answer came.\n\nPosts from people Jaehyuk had cheated kept going up in the group. {name} was one of them now.\n\nThere was no doubt now that he had lost the money. In his phone, a photo of him and Jaehyuk laughing was still there along with the record of the transfer. He had to decide what to do.",
     "choices": [
       {
         "text": "Stay in bed for the next few days.",
-        "result_text": "For days, {name} stayed in bed, staring at the ceiling. Whenever he opened the transfer history on his phone, the amount he had sent Jaehyuk was still there. He held the phone until his wrist hurt, then lowered it onto his chest.\n\nWhen he sat up to get water, the elbow he had been lying on ached. {name} sat on the edge of the bed and planted both feet on the floor.\nSomeday, no matter what, he would get that money back."
+        "result_text": "{name} just lay in his room for days.\nEvery time he turned on his phone, the money he had sent Jaehyuk was still there in the transfer record.\n\nWhen he got up for some water, the elbow he had been lying on throbbed.\nSomeday he would get this money back, {name} thought. No matter what."
       },
       {
         "text": "Join the forum and post: 'He scammed me too.'",
-        "result_text": "{name} joined the forum and posted.\n'He scammed me too. We were army buddies.'\n\nReplies appeared. 'Same here.' 'He was my classmate.'\nHe always targeted someone close and used trust as a weapon.\n\nThe victims began to gather, with {name} near the center. Getting something back might not be impossible."
+        "result_text": "{name} joined the group and left a post.\n\"He got me, too. We were in the army together.\"\n\nComments came in. \"Me, too.\" \"He was my classmate.\"\nJaehyuk had always gone to the people closest to him first.\n\nThe victims set up a group chat. {name} took on the job of sorting the records people sent in.\nThere might still be a way to get the money back."
       },
       {
         "text": "(The photo from that night came to mind.)",
@@ -471,19 +471,19 @@
   {
     "id": "arc_jaehyuk_04b_counter",
     "title": "Counter",
-    "description": "{name} spent a month quietly gathering.\nJaehyuk's investment product structure. Money flow. Testimony from other victims.\n\nIt was a textbook Ponzi scheme. New money covering old payouts.\nOnce the structure was understood, the weak points appeared.\n\nMet Jaehyuk again. This time {name} called the meeting.\n'Jaehyuk. I know everything. The company structure. The victims.'\nJaehyuk's face goes white.\n'...What are you going to do.'\n\nJaehyuk looked down at the papers {name} had placed on the table.\nHis fingertips touched a corner, then pulled away.",
+    "description": "{name} quietly collected records for a month.\nHow the product Jaehyuk had pushed really worked, where the money had gone, what the other victims had been told.\n\nIt was a Ponzi scheme. New money was used to pay returns to the people who had put theirs in first.\nThere was plenty of proof.\n\nHe met Jaehyuk again. This time it was {name} who called him.\n\"Jaehyuk, I know everything. How the company works, and who the victims are.\"\nJaehyuk turned pale.\n\"...What are you going to do?\"\n\nJaehyuk looked down at the papers {name} had put on the table.\nHe reached for them, then pulled his hand back.",
     "choices": [
       {
-        "text": "Turn him in — do the right thing.",
-        "result_text": "He handed the evidence to the police, along with the victims' statements.\nJaehyuk was arrested. {name} put copies of the papers he had submitted\nin an envelope and took them with him.\n\n“You did the right thing,” Sangchul said.\n{name} stopped folding the envelope shut. “Would you have handed it in? Even with the name of someone you knew in there?”\n“Keep that envelope safe.” That was all Sangchul said."
+        "text": "Take the evidence to the police.",
+        "result_text": "{name} handed the evidence to the police along with the victims' statements.\nJaehyuk was arrested. {name} put copies of what he had submitted in an envelope and took them home.\n\n“You did the right thing,” Sangchul said.\n{name} stopped folding the envelope shut. “Would you have handed it in? Even with the name of someone you knew in there?”\n“Keep that envelope safe.” That was all Sangchul said."
       },
       {
-        "text": "\"I won't report you. Send me eight million won instead.\"",
-        "result_text": "\"I won't report you. Send me eight million won instead. Now.\"\nJaehyuk nodded, trembling. The money came.\n\nOne step closer to Gangnam. But that night, {name} kept asking himself the same question: was he any different from Jaehyuk?\nHe couldn't find an answer."
+        "text": "\"I won't report you. But send me 8 million won.\"",
+        "result_text": "\"I won't report you. But send me 8 million won. Now.\"\nJaehyuk nodded, shaking. The money came in.\n\nThat night {name} couldn't sleep.\nHe had used what he had on someone to get money out of him.\nHe thought for a long time about how that made him different from Jaehyuk, and he had nothing to say."
       },
       {
-        "text": "Pull him in and run a bigger scheme — turn fraud into business.",
-        "result_text": "'Instead of reporting you, let's work together. But this time, properly.'\nRelief and fear mingled in Jaehyuk's eyes.\n\n{name} slid the papers toward Jaehyuk.\nWhen Jaehyuk set his hand on them, they shifted slightly askew.\n{name} looked at the deposit notification on his phone.\nThe hand he had taken off the papers closed around it."
+        "text": "\"Instead of reporting you, let me in. And do it right this time.\"",
+        "result_text": "\"Instead of reporting you, let me in. And do it right this time.\"\nJaehyuk let out his breath, but he kept watching {name}'s face.\n\n{name} pushed the papers toward Jaehyuk.\nJust then his phone lit up with a deposit.\n{name} let go of the papers and picked up the phone first."
       }
     ]
   },
@@ -788,28 +788,28 @@
   {
     "id": "arc_sangchul_casino_people",
     "title": "Someone's Guest",
-    "description": "{name} sent one more line.\n\n\"I've never met any of them.\"\n\nSangchul answered almost at once.\n\"I'll be there. No one is asking you to bet the moment you sit down.\"\n\"Then what am I supposed to watch?\"\n\"Faces before money. Watch who can lose and still smile.\"\n\nIt read like reassurance and a test at the same time. In Jeongseon, {name} would be Sangchul's guest before he was the casino's.\n\nAn invitation saved a seat, but it also showed everyone who had seated him there.",
+    "description": "{name} sent one more line.\n\n\"I've never met any of them.\"\n\nSangchul answered almost at once.\n\"I'll be there. No one is asking you to bet the moment you sit down.\"\n\"Then what am I supposed to watch?\"\n\"Faces before money. Watch who can lose and still smile.\"\n\nIt could have meant \"don't worry,\" and it could have meant \"I'll be watching you.\"\n\nIn Jeongseon, everyone would see {name} as the person Sangchul had brought.",
     "description_if_known": {
-      "sangchul_truth_known": "{name} sent one more line.\n\n\"I've never met any of them.\"\n\nSangchul answered almost at once.\n\"I'll be there. No one is asking you to bet the moment you sit down.\"\n\"Then what am I supposed to watch?\"\n\"Faces before money. Watch who can lose and still smile.\"\n\nNow {name} knew what Sangchul's introductions could set in motion. I'll be there no longer sounded like protection. It sounded like a guarantee.\n\nThis time he would not be led in blind. The question was whether to enter as Sangchul's guest with his eyes open."
+      "sangchul_truth_known": "{name} sent one more line.\n\n\"I've never met any of them.\"\n\nSangchul answered almost at once.\n\"I'll be there. No one is asking you to bet the moment you sit down.\"\n\"Then what am I supposed to watch?\"\n\"Faces before money. Watch who can lose and still smile.\"\n\n{name} knew now what had come of Sangchul introducing people. \"I'll be there with you\" didn't put his mind at ease.\n\nKnowing that, {name} had to decide whether to go along anyway."
     },
     "choices": [
       {
         "text": "Check the balance once more before replying",
-        "result_text": "Sangchul's last line remained on the screen: watch who can lose and still smile.\n\n{name} held it beside his balance. Even if the point was to study people, the money he lost would still be his."
+        "result_text": "Sangchul's last message was still on the screen. 'Who can lose and still smile.'\n\n{name} looked at his balance again. Even if he was only going to watch people, the money he spent there would be {name}'s own."
       }
     ]
   },
   {
     "id": "arc_sangchul_casino_cost",
     "title": "Money He Could Bring",
-    "description": "{name} wrote two lines in a note.\n\nMoney he could bring.\nMoney he could afford to lose.\n\nHis balance went on the first line. The second resisted a number. After rent, next month's living costs, and every problem that had not happened yet, what could honestly be called a stake was much smaller.\n\nMaybe the real price of entering a casino was not admission, but a number at which he would stop - and the ability to keep that number hidden from everyone else.\n\nSangchul's take it easy was still lit on the phone.",
+    "description": "{name} wrote two lines in a note.\n\nMoney in the account.\nMoney he could afford to lose.\n\nHe filled in the first line right away. At the second line his hand stopped. After rent and next month's living costs, there wasn't much left.\n\nIf he lost all of that, could he really stop? With everyone next to him still playing?\n\nSangchul's 'just come and take it easy' was still on the screen.",
     "description_if_known": {
-      "sangchul_truth_known": "{name} wrote two lines in a note.\n\nMoney he could bring.\nMoney he could afford to lose.\n\nHis balance went on the first line. A name came before any number on the second. Dad had lost more than principal. He had spent years repaying the feeling that anyone could be trusted.\n\nMaybe the real price of entering a casino was a number at which he would stop. This time {name} would also have to remember the name of the man who brought him there.\n\nSangchul's take it easy was still lit on the phone."
+      "sangchul_truth_known": "{name} wrote two lines in a note.\n\nMoney in the account.\nMoney he could afford to lose.\n\nHe filled in the first line right away. At the second line he thought of Dad. Dad had trusted someone Sangchul introduced and ended up with six years of debt.\n\nHow much he could lose before he stopped, and who had invited him there. {name} decided not to forget either one.\n\nSangchul's 'just come and take it easy' was still on the screen."
     },
     "choices": [
       {
         "text": "Write down a separate amount he can afford to lose",
-        "result_text": "He wrote a number, erased it, then wrote a smaller one and erased that too.\n\nWhat remained was less an amount than a boundary. If he could not hold it, being invited would offer no protection at all.\n\n{name} opened the reply box."
+        "result_text": "{name} wrote an amount and erased it. He wrote a smaller one and erased that, too.\n\nHe didn't erase the third one. If he lost that much, he would get up and leave, no matter what.\n\n{name} opened the message window to answer Sangchul."
       }
     ]
   },
@@ -834,14 +834,14 @@
   {
     "id": "arc_sangchul_casino_arrival",
     "title": "Lights Below the Mountain",
-    "description": "The bus to Jeongseon stopped at the end of the mountain road.\n\nAll the way there, Sangchul had explained the basic rules of baccarat. Banker and player. Martingale and commission. He finished with one line.\n\"Winning isn't the goal. The strategy is how little you lose.\"\n\nWhen the door opened, cold air and the smell of wet asphalt came inside. Every window in the building against the mountain was lit. The lights were farther from Seoul, but the way money gathered here looked more explicit.\n\nSangchul stepped down first and pointed toward the entrance.\n\"For your first time, watch the people before the game. Not who wins. Who can lose and still smile.\"\n\nHe did not ask how much {name} had brought. Whether not asking was kindness or the first part of the test, {name} could not tell. Maybe the strategy outside the game was also how little he lost.",
+    "description": "The bus to Jeongseon stopped at the end of the mountain road.\n\nAll the way there, Sangchul had explained the basic rules of baccarat. Banker and player. Martingale and commission. He finished with one line.\n\"Winning isn't the goal. The strategy is how little you lose.\"\n\nWhen the door opened, cold air and the smell of wet asphalt came in. A huge building stood at the foot of the mountain, with a light in every window.\n\nSangchul stepped down first and pointed toward the entrance.\n\"For your first time, watch the people before the game. Not who wins. Who can lose and still smile.\"\n\nHe didn't ask how much {name} had brought. There was no telling whether he was being considerate or waiting to see.",
     "description_if_known": {
-      "sangchul_truth_known": "The bus to Jeongseon stopped at the end of the mountain road.\n\nAll the way there, Sangchul had explained the basic rules of baccarat. Banker and player. Martingale and commission. He finished with one line.\n\"Winning isn't the goal. The strategy is how little you lose.\"\n\nWhen the door opened, cold air and the smell of wet asphalt came inside. Every window in the building against the mountain was lit. This time {name} stepped down knowing who had arranged the seat and what an introduction could demand.\n\nSangchul stepped down first and pointed toward the entrance.\n\"For your first time, watch the people before the game. Not who wins. Who can lose and still smile.\"\n\n{name} stood half a step behind him rather than at his side. They could enter through the same door without becoming the same kind of man."
+      "sangchul_truth_known": "The bus to Jeongseon stopped at the end of the mountain road.\n\nAll the way there, Sangchul had explained the basic rules of baccarat. Banker and player. Martingale and commission. He finished with one line.\n\"Winning isn't the goal. The strategy is how little you lose.\"\n\nWhen the door opened, cold air and the smell of wet asphalt came in. A huge building stood at the foot of the mountain, with a light in every window.\n\nSangchul stepped down first and pointed toward the entrance.\n\"For your first time, watch the people before the game. Not who wins. Who can lose and still smile.\"\n\n{name} walked half a step behind Sangchul, not beside him. Even inside, he didn't mean to do whatever Sangchul told him."
     },
     "choices": [
       {
         "text": "Follow Sangchul toward the lights",
-        "result_text": "When the automatic doors opened, distant slot tones and the murmur of the crowd rushed closer.\n\nSangchul went in first. At the threshold, {name} opened one hand, then closed it again.\n\nThe first hand had not been dealt yet."
+        "result_text": "When the automatic doors opened, the sound of slot machines and people's voices came all at once.\n\nSangchul went in first.\n\n{name} touched the wallet in his pocket and followed him."
       }
     ]
   },
@@ -866,19 +866,19 @@
   {
     "id": "arc_jaehyuk_hyunsu_warning",
     "title": "A Call That Came Too Late",
-    "description": "A KakaoTalk came from Hyunsu.\n\n\"Hyung, do you happen to know Choi Jaehyuk?\"\n\n{name} set the phone down, then picked it up again.\n\"My army buddy. Why?\"\n\"...Hyung, did you put money in with him?\"\n\nA brief silence.\n\n\"I joined an investment forum. I saw his name there.\nChoi Jaehyuk. Victim warning. Suspected Ponzi structure. The posts go back a few months.\nI didn't get tangled up in it myself... but you, hyung?\"",
+    "description": "A KakaoTalk came from Hyunsu.\n\n\"Hyung, do you happen to know Choi Jaehyuk?\"\n\n{name} set the phone down, then picked it up again.\n\"My army buddy. Why?\"\n\"...Hyung, did you put money in with him?\"\n\nHyunsu didn't answer right away.\n\n\"I joined an investment forum. I saw his name there.\nChoi Jaehyuk. Victim warning. Suspected Ponzi structure. The posts go back a few months.\nI didn't get tangled up in it myself... but you, hyung?\"",
     "choices": [
       {
-        "text": "Call Jaehyuk right now and demand it back — maybe I can still pull it out",
-        "result_text": "He made the call. Jaehyuk picked up. He could still be reached, for now.\n\"Hey, I think I need to pull my money out. Something urgent came up.\"\nJaehyuk went quiet for a beat, then said with a laugh,\n\"What are you talking about, man. You'll lose if you pull out now. Just a little longer and...\"\n\nWith great difficulty, he salvaged only a part of it.\nWhere the rest had gone, there was no way to know.\n\nHyunsu said, \"Hyung, I should've told you sooner. I'm sorry.\"\n{name} tried to say it wasn't his fault, but his throat closed and he only shook his head."
+        "text": "Call Jaehyuk and ask to take his money out.",
+        "result_text": "{name} called. Jaehyuk picked up. He could still be reached.\n\"Hey, I think I need to take my money out. Something urgent came up.\"\nJaehyuk said nothing for a moment, then laughed.\n\"Hey, what are you talking about? You'll lose money if you pull out now. Just wait a little longer and...\"\n\nAfter several more calls he got only part of it back.\nJaehyuk wouldn't say where the rest was.\n\nHyunsu said, \"Hyung, I should have told you sooner. I'm sorry.\"\n{name} wanted to say it wasn't his fault, but his throat closed up and he only shook his head."
       },
       {
         "text": "\"...It can't be Jaehyuk.\"",
-        "result_text": "\"Hyunsu, not everything in those forum posts is necessarily true.\nJaehyuk's a real friend of mine. We went through the army together, lived and died side by side.\"\nHyunsu was quiet for a moment, then said, \"...Right. I guess I worried for nothing.\"\n\n{name} set the phone down.\nHis heart beat a little faster.\nWhether it was because he wanted to believe, or because he already knew, he couldn't tell."
+        "result_text": "\"Hyunsu, not everything in those forum posts is necessarily true.\nJaehyuk's a real friend of mine. We went through the army together, lived and died side by side.\"\nHyunsu was quiet for a moment, then said, \"...Right. I guess I worried for nothing.\"\n\n{name} put the phone down.\nHis heart was beating a little fast.\nHad he said it because he trusted Jaehyuk, or because he wanted to? {name} didn't know."
       },
       {
         "text": "\"I thought something was off too. Let's look into it together\"",
-        "result_text": "\"Hyunsu, send me that forum link.\nI'd been doing some digging myself, actually.\"\n\"You suspected it too, hyung?\" \"Yeah. But I wasn't sure.\"\n\nThe two of them started gathering information.\nThe pattern of relationships Jaehyuk had built, the flow of the money.\nThe picture grew sharper and sharper.\nAnd the sharper it got, the more it made him sick."
+        "result_text": "\"Hyunsu, send me that forum link.\nI'd been doing some digging myself, actually.\"\n\"You suspected it too, hyung?\" \"Yeah. But I wasn't sure.\"\n\nThe two of them started collecting information together.\nLittle by little they learned whom Jaehyuk had contacted and where the money had gone.\nThe more {name} learned, the sicker he felt."
       }
     ]
   },
@@ -1194,32 +1194,32 @@
     "description": "They met at a café. Jaehyuk said he had good news.\n\nIt wasn't about investing.\n\n“Hey, I know someone who runs HR at a smaller company. Send him your résumé. I've already mentioned you.”\n\n{name} paused.\n\n“Why are you doing this for me?”\n\nJaehyuk laughed. “Come on, we're not strangers. Have you forgotten how good you were to me in the army? I haven't.”\n\nHe held out a business card with a contact on it.\n\n{name} read the name on the card first. Jaehyuk's hand was still there in the middle of the table.",
     "choices": [
       {
-        "text": "\"Thanks. You're a real friend.\" — accept the offer",
-        "result_text": "{name} took the card. He meant to get in touch once he got home.\nJaehyuk's words were still in his ear: “We're not strangers, are we?”\n{name} opened his wallet so the card wouldn't crease."
+        "text": "\"Thanks. You're a real friend.\"",
+        "result_text": "{name} took the card. He meant to call the number on it when he got home.\n\"We're not strangers, are we?\" He kept thinking of what Jaehyuk had said, and it made him smile.\n{name} put the card in his wallet so it wouldn't get bent."
       },
       {
-        "text": "\"Jaehyuk, honestly — why are you so good to me?\" — probe the motive",
-        "result_text": "A flash of hurt crossed Jaehyuk's face.\n'...You think I'm doing this for something? That hurts.'\n{name} hovered somewhere between guilt and suspicion.\nHe took the card. He never called."
+        "text": "\"Honestly, why are you being so good to me?\"",
+        "result_text": "Jaehyuk looked hurt.\n\"Hey, you think I'm doing this because I want something? That stings.\"\n{name} felt sorry. But something still bothered him.\nHe took the card, but he didn't call."
       }
     ]
   },
   {
     "id": "arc_jaehyuk_04c_stand_up",
     "title": "Back from Zero",
-    "description": "The word “scam” wouldn’t leave his head.\n\nHe added up what he’d lost, then did it again. The number didn’t change.\n\n{name} took out his notebook.\n\nWhat had he had in the bank when he first came to this city? Next to nothing. He’d got by somehow.\n\nBack then he hadn’t known anyone like Choi Jaehyuk. Now he’d met one, and he knew why the offer had sounded so good.\n\n{name} began to write.",
+    "description": "He couldn't stop thinking that he had been cheated.\n\n{name} worked out how much money he had lost.\nHe worked it out again, and it was the same.\n\n{name} took out his notebook.\n\nWhen he first came to Seoul, there had been hardly any money in his account, either.\nHe had managed somehow.\n\nThis time he knew one more thing. Why Jaehyuk's words had sounded so good.\n\n{name} began to write.",
     "choices": [
       {
-        "text": "Copied Jaehyuk's words into the notebook.",
-        "result_text": "{name} wrote down everything Jaehyuk had said.\nHow he'd played on emotions. Which words had made the heart waver.\nUnder the last line he wrote the date and drew two lines beneath it.\n{name} closed the notebook and turned the computer back on."
+        "text": "Write down what Jaehyuk said.",
+        "result_text": "{name} wrote down what Jaehyuk had said, as much as he could remember.\nHe also wrote down which words had moved him.\nBelow the last line he wrote the date and drew two lines.\n{name} closed the notebook and turned the computer back on."
       },
       {
-        "text": "Set the alarm for 6 a.m. Start there.",
-        "result_text": "He set the alarm for six. No grand plan. Get up, eat something, do something. He could start there.\n\nHe thought of Jaehyuk for a moment, then opened his notebook."
+        "text": "Set the alarm for 6 tomorrow morning.",
+        "result_text": "{name} set the alarm for 6 a.m.\nHe had no big plan. Get up in the morning, eat breakfast, and do something, anything.\nHe decided to start with that."
       }
     ],
     "description_if_known": {
-      "jaehyuk_night_was_real": "The word 'scam' would not leave his head.\n\nThe number hadn't changed.\n\nBut {name} didn't delete the photo.\nThe two of them in front of the pojangmacha.\nThat night was that night.\n\n{name} took out his notebook. He would start with what happened after that night.",
-      "deleted_jaehyuk_photo": "The word 'scam' would not leave his head.\n\nThe number hadn't changed.\n\n{name} deleted the photo.\nThe pojangmacha, the army stories, the laughter of that night.\nerased all of it together.\n\n{name} took out the notebook. Started over from the beginning."
+      "jaehyuk_night_was_real": "He couldn't stop thinking that he had been cheated.\n\nHowever many times he worked it out, he had lost the same amount.\n\nStill, {name} didn't delete the photo of the two of them.\nWhatever happened later,\nhe really had been glad to see Jaehyuk that night.\n\n{name} took out his notebook and started writing from what had happened after that night.",
+      "deleted_jaehyuk_photo": "He couldn't stop thinking that he had been cheated.\n\nHowever many times he worked it out, he had lost the same amount.\n\n{name} had deleted the photo of him and Jaehyuk.\nEven with the photo gone,\nhe kept remembering how they had laughed and talked that night.\n\n{name} took out his notebook and wrote it all down from the beginning."
     }
   },
   {

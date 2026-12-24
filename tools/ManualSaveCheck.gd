@@ -5854,6 +5854,17 @@ func _check_narrative_name_resume() -> void:
 			GameState.player_name = raw_name
 			if not await _spawn_story("arc_father_medication"):
 				return
+			if language == "ko":
+				for address in [["서준", "서준아"], ["지우", "지우야"], ["Robin", "Robin"], ["A{name}", "A{name}"]]:
+					for id in ["arc_jaehyuk_02_bond", "arc_jaehyuk_03_pitch"]:
+						var invitation := str(DataRegistry.find_event(id).description)
+						var displayed := LocaleManager.format_story_player_name(invitation, address[0])
+						_expect(displayed.contains(address[1] + ","), "%s %s lost the player's vocative" % [label, id])
+				var subject := "{name}은 {name}이 {name}을 {name}과 {name}아파트 {name}이었다."
+				_expect(LocaleManager.format_story_player_name(subject, "지우") == "지우는 지우가 지우를 지우와 지우아파트 지우이었다.",
+					"vowel-final name should change only standalone Korean particles")
+				_expect(LocaleManager.format_story_player_name(subject, "민준") == subject.replace("{name}", "민준"),
+					"default name should keep its consonant endings")
 			var opening := str(DataRegistry.find_event("arc_father_03_hospital").description)
 			for name in [raw_name, "서준", "지우", "O'Neil"]:
 				GameState.player_name = name

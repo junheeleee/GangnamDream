@@ -3,8 +3,8 @@
 [resource]
 metadata/arrival_anchors = {
 "ko": "접수대에서",
-"en": "At intake,",
+"en": "At the front desk",
 "ja": "受付で",
 "zh-CN": "在挂号台，",
-"zh-TW": "在掛號櫃檯，"
+"zh-TW": "在掛號台，"
 }

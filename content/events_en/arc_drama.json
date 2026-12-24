@@ -36,22 +36,22 @@
   {
     "id": "arc_sangchul_deduction_case",
     "title": "The Case Number",
-    "description": "Minjun placed the article and the paid-in-full certificate side by side.\n\nThe case number in the article. The case number on the certificate.\nThe same year, court, and opening digits.\n\nThe article said Park Sangjin had bundled several people's guarantees and diverted the money. A real-estate broker identified as Mr. Im had introduced him to the victims as someone they could trust.\n\nDad had never told Minjun that part. But the certificate Minjun had spent six years earning pointed to the rest of the story.\n\nMr. Im's full name was still hidden. The article did reveal the old brokerage address.",
+    "description": "{name} put the article and the certificate side by side.\n\nHe compared the case numbers on the two.\nThe year, the court, and the first digits were the same.\n\nThe article said Park Sangjin had made several people sign as guarantors and then run off with the money. It also said a \"broker surnamed Im\" had told the victims that Park Sangjin could be trusted.\n\nDad had never told him any of this. {name} had spent six years paying off the debt without knowing how it had happened.\n\nThe article didn't say who \"Im\" was. But it had the address of the old agency. {name} copied it.",
     "choices": [
       {
         "text": "Match the brokerage address against old registrations",
-        "result_text": "An archived business registration surfaced.\n\nThe same Mapo address. Registered owner: Im Sangchul. Opened two months before the case.\n\nMinjun left both windows open and pulled them together at the center of the screen."
+        "result_text": "One record of a closed business came up.\n\nIt was the same address in Mapo. The representative was Im Sangchul. It had opened two months before the case in the article.\n\n{name} left the two windows side by side and looked at them for a long time."
       }
     ]
   },
   {
     "id": "arc_sangchul_deduction_career",
     "title": "The Road Up",
-    "description": "The old business record preserved Sangchul's full name. Second floor of an aging building in Mapo. Smaller than the office he had now, and closed in the year the Han Dowon Construction case broke.\n\nSangchul had told him about coming up from Chungcheong with no connections, and about night school. He had never said what he did in the ten-odd years between night school and his first apartment.\n\nWhat he had said was true. The birth year matched. This office had opened and closed inside the years he left out.\n\nMinjun returned to the article. The address beside 'Mr. Im, real-estate broker' was partly redacted. What remained said Mapo, the same neighborhood.\n\nOne more match would turn suspicion into a name. Dad's paid-in-full certificate carried the case number.",
+    "description": "Sangchul's name was still there in the old business records. It had been an agency on the second floor of an old shopping building in Mapo. It had closed the year the Han Dowon Construction case broke.\n\nSangchul had told him about coming up from Chungcheong-do without any connections, and about night college. He had never said what he did in the ten-odd years between night college and his first apartment.\n\nHe hadn't lied. He had only left out this agency.\n\n{name} went back to the PDF of the article. The end of the office address of the \"broker surnamed Im\" was covered. The beginning was Mapo, the same neighborhood.\n\nOne more match and he would be sure. The paid-in-full certificate in his drawer had a case number.",
     "choices": [
       {
         "text": "Match it against the case number on Dad's certificate",
-        "result_text": "The article and the certificate matched on the same year, court, and opening digits.\n\nPark Sangjin. Han Dowon Construction. A Mapo brokerage. Registered owner: Im Sangchul.\n\nMinjun placed all four lines on one screen. The only choice left was whether to keep searching or stop here."
+        "result_text": "The case numbers in the article and on the certificate matched: the year, the court, and the first digits.\n\nPark Sangjin. Han Dowon Construction. The agency in Mapo. Representative, Im Sangchul.\n\n{name} wrote the four lines on one screen and looked at them. He had to decide whether to keep looking or stop here."
       }
     ]
   },

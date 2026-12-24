@@ -1910,3 +1910,22 @@ build/schedule731/played59 아래 content-final.log, combined.json, focus1·focu
 PR #122 ff0b0b2a8의 PLAYED3 두 파일을 「같은 내무반」과 분기별로 대조한다. 각 언어의 content/events 계열 arc_events, arc_midgame, arc_h2_beats, arc_drama, story_events, arc_chapter_themes와 locale/year_five_choices.json, content/meta/scene_presuppositions.json 및 관련 번역·분량·등급 원장과 작업 기록이 대상이다. 이전 27편과 약 인용은 확인만 한다. 게임 조건과 수치는 보존한다.
 
 [~] 장면 전환과 이름 점검. 호텔에서 집으로, 경찰서에서 돌아오는 시점, 다은과 병원에 도착하는 시점을 새 문장과 맞춘다. assets/m27_jaehyuk_pitch_cuts.tres, w117_jaehyuk_counter_cuts.tres, w164_daeun_intake_cut.tres 및 scenes/StoryMode.gd, autoloads/LocaleManager.gd와 관련 검사 tools/StoryBackgroundContextCheck.gd, ManualSaveCheck.gd에서 연출, 호칭, 저장을 확인한다.
+
+### 2026-12-24 [x] 재혁과 대출 서류
+
+PR #122 ff0b0b2a8의 PLAYED3 원고만 가져왔다. 사건 22편의 102칸과 year_five_choices 17줄이 다섯 언어 모두 일치한다. arc_jaehyuk_03_pitch의 description_orthodox도 포함한다. arc_jaehyuk_ghost_decision의 인용을 바꾸고 PLAYED2 27편과 arc_father_medication의 인용은 이미 반영됐음을 대조했다. 두 묶음은 대상 사건이 겹치지 않는다. 일정표, 선택 순서, 돈, 조건, 관계, 저장 형식은 유지했다.
+
+다섯 변경을 채택했다. 피해 모임에서 자료를 정리하는 일은 실제로 기록을 보내는 선택과 맞는다. 정선에서 감당할 액수를 적는 것은 민준이 자신에게 한 약속이다. 베팅을 강제로 막는 조건은 추가하지 않았다. 신촌에서 지연이 무슨 생각을 했는지, 문을 닫은 뒤 다은이 어디에 있는지는 민준이 알 수 있는 범위까지만 쓴다. 220주에 돌아보는 177주 서류는 작년이 맞다.
+
+「같은 내무반」의 군장과 역 앞 사진이 이어지고 돈 얘기를 하면서 욕이 사라진다. 다음은 원고 재검토 요청이다. 아래 문장은 다섯 언어 모두 받은 그대로 뒀다.
+
+- 68주 arc_jaehyuk_02_bond의 기존 제목 ‘형 동생’은 동기 둘이 반말하는 본문에서 누가 형인지 알기 어렵다.
+- 80주 arc_jaehyuk_02b_favor의 두 번째 선택은 barracks_reunion.favor에서 묻고 군장 얘기로 답을 들은 질문을 반복한다. 두 번째는 투자 얘기와 관계있는지 묻는 편이 뒤의 서운한 대답과 맞는다. 옛 저장의 기존 본문도 같은 질문을 한다.
+- 104주 arc_jaehyuk_03_pitch 두 본문에 액수가 없는데 첫 선택지가 ‘재혁이 말한 300만원’이다. 116주 arc_jaehyuk_04a_ghost에서는 호텔에서 받아 온 신청서가 처음 등장한다. 제안할 때 액수를 말하고 300만 원과 100만 원 송금 결과에만 신청서 서명과 보관을 넣으면 거절한 판과 구별된다.
+- 164주 arc_y4_body_witness는 2시 12분부터 18분을 다 써야 한다고 한 뒤 두 번째 결과에서 2시 28분에 전송한다. 두 시각의 차이는 16분이다.
+
+호텔에서 집으로, 경찰에 자료를 건넨 뒤 재혁의 체포로, 다은과 병원 접수대로 넘어가는 문장에 장소 전환을 다시 맞췄다. 한글 이름을 넣을 때 받침에 맞게 독립된 조사와 호칭을 붙인다. 원고나 입력값을 다시 치환하지 않는다. 번역·분량·등급 목록을 갱신했다.
+
+build/schedule731/played60의 content-final.log와 combined.json에 대조 결과를 남겼다. layout-final에서 5언어·3해상도·3글자 크기로 본문과 결과 4,995건, 버튼 1,305건을 확인했다. 177주 증빙, 219주 조건, 220주 서류와 227주 옛 저장의 조합을 포함한다. review.html에 1280×800 본문 113장과 선택지 75장을 모았다. focus1과 final_focus에서 7개 장면별 검사를 통과했다. 108·116주 검사는 앞서 300만 원을 송금할 잔액을 준비했다. 민준 독백과 이름표, 영수증, 화면 전환, 기존 220주 사무실의 배경음악 종료와 환경음을 실제 동작에 맞게 검사했다. 음원이나 게임의 재생 규칙은 바꾸지 않았다. 장면 검사를 240주 완주에 더하지 않는다.
+
+다음은 이 원고의 원격 검사 통과 뒤 지연 「20분」을 연결하기 전 67주 자동 응답과 15판을 별도로 대조하는 일이다.
