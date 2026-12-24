@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 425,
-    "exposed_count": 591,
+    "root_count": 428,
+    "exposed_count": 599,
     "resume_only": [
       "hyunsu_result_pass"
     ],
-    "root_ids_sha256": "daa686bebc46b64695726a9fe00b077316900067f2feb94661f154a50883da32",
-    "exposed_ids_sha256": "0e9c71190bbbaa496a801ed42165d95df0805be17750b823f96acca72b3127b1"
+    "root_ids_sha256": "06964a8d1abf48b469a22bfbe881a2cd82f639d25f71b9937fa126894ca9f7d1",
+    "exposed_ids_sha256": "502242e906b8da286d8e65ee31eddbe4b37cc03cb4d997774888228e352b64d1"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -1361,6 +1361,11 @@
       "location",
       "relationship"
     ],
+    "arc_y1_jiyeon_last_table": [
+      "housing",
+      "location",
+      "relationship"
+    ],
     "arc_y1_jiyeon_relationship_reentry": [
       "location",
       "relationship"
@@ -1432,6 +1437,36 @@
     ],
     "arc_y2_sangchul_first_favor": [
       "employment",
+      "location",
+      "relationship"
+    ],
+    "arc_y2_twenty_bus": [
+      "location",
+      "relationship"
+    ],
+    "arc_y2_twenty_goodbye": [
+      "location",
+      "relationship"
+    ],
+    "arc_y2_twenty_menu": [
+      "location",
+      "relationship"
+    ],
+    "arc_y2_twenty_message": [
+      "housing",
+      "location",
+      "relationship"
+    ],
+    "arc_y2_twenty_receipt": [
+      "location",
+      "relationship"
+    ],
+    "arc_y2_twenty_signal": [
+      "father_life",
+      "location",
+      "relationship"
+    ],
+    "arc_y2_twenty_timer": [
       "location",
       "relationship"
     ],

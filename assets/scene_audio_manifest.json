@@ -200,6 +200,7 @@
   },
   "event_intents": {
     "event_contract": [
+          "arc_y2_twenty_signal", "arc_y2_twenty_receipt", "arc_y2_twenty_message", "arc_y2_twenty_bus", "arc_y2_twenty_menu", "arc_y2_twenty_timer", "arc_y2_twenty_goodbye",
           "arc_y2_fee_invoice", "arc_y2_fee_price", "arc_y2_fee_taxi",
           "age_39_final", "amb_hoesik_drink", "anxiety_child_cost_calc", "anxiety_pension_crisis",
           "arc_1b_isolation", "arc_1b_isolation_father_passed", "arc_34_doors_open", "arc_34_money_attracts_money",
@@ -784,6 +785,70 @@
     "cg_ending_writer": {"ambience": "room"}
   },
   "events": {
+    "arc_y2_twenty_signal": {
+      "ambience": "rain",
+      "suppress_human_ambience": true,
+      "music": {
+        "key": "jiyeon",
+        "start_paragraph": 1
+      },
+      "paragraph_cues": {
+        "0": [
+          {
+            "sfx": "traffic_pass",
+            "volume_db": -6.0
+          }
+        ],
+        "1": [
+          {
+            "sfx": "bicycle_impact",
+            "volume_db": -3.0
+          }
+        ]
+      }
+    },
+    "arc_y2_twenty_receipt": {
+      "ambience": "street"
+    },
+    "arc_y2_twenty_message": {
+      "ambience": "current_housing",
+      "paragraph_cues": {
+        "1": [
+          {
+            "sfx": "phone_vibrate",
+            "volume_db": -4.0
+          }
+        ]
+      }
+    },
+    "arc_y2_twenty_bus": {
+      "ambience": "rain",
+      "music": {
+        "key": "jiyeon",
+        "start_paragraph": 1
+      }
+    },
+    "arc_y2_twenty_menu": {
+      "ambience": "cafe"
+    },
+    "arc_y2_twenty_timer": {
+      "ambience": "cafe",
+      "paragraph_cues": {
+        "3": [
+          {
+            "sfx": "phone_vibrate",
+            "volume_db": -4.0
+          }
+        ]
+      }
+    },
+    "arc_y2_twenty_goodbye": {
+      "ambience": "street",
+      "music": {
+        "key": "jiyeon",
+        "start_paragraph": 1
+      }
+    },
     "arc_y2_fee_invoice": {
       "ambience": "office",
       "suppress_music": true

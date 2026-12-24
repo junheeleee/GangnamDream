@@ -175,8 +175,11 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	if conditions.has("week_after_choice") and facts.week != FILM.appointment_week(conditions.week_after_choice):
 		return false
-	if conditions.has("unless_read") and FILM.read(conditions.unless_read):
-		return false
+	if conditions.has("unless_read"):
+		var blocked: Variant = conditions.unless_read
+		for prior in (blocked if blocked is Array else [blocked]):
+			if FILM.read(prior):
+				return false
 	if conditions.get("pending_invitation", false) and (FILM.read(facts.event_id) or FILM.passed(facts.event_id)):
 		return false
 	# A preview checks the requested week. Looking up the invitations can

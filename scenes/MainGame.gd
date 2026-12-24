@@ -11265,7 +11265,7 @@ func _refresh_arc_box() -> void:
 			"done": f.get("arc_jiyeon_truth_seen", false) or f.get("arc_jiyeon_epilogue_seen", false),
 			"stages": [
 				{"label": _tr("빗길의 사고", "The accident"), "done": f.get("arc_jiyeon_crash_seen", false)},
-				{"label": _tr("정류장의 재회", "The bus stop"), "done": bool(f.get("arc_jiyeon_store_seen", false)) or YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON)},
+				{"label": YEAR_ONE_FILM.jiyeon_second_meeting(_tr("정류장의 재회", "The bus stop")), "done": bool(f.get("arc_jiyeon_store_seen", false)) or YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON)},
 				{"label": _tr("커피 한 잔", "Coffee"), "done": f.get("arc_jiyeon_offer_seen", false)},
 				{"label": _tr("그녀의 세계", "Her world"), "done": f.get("arc_jiyeon_03b_seen", false)},
 				{"label": _tr("진실", "Truth"), "done": f.get("arc_jiyeon_truth_seen", false)},

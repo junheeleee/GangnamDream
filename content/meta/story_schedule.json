@@ -22,12 +22,15 @@
       {"id":"arc_y1_jaehyuk_photo_reply","weeks":[55,56],"priority":20,"when":{"full_run":true,"free_week":true,"reunion_photo":true}},
       {"id":"arc_y1_jaehyuk_open_door","weeks":[57,57],"priority":30,"when":{"full_run":true,"free_week":true,"pending_invitation":true,"choice_receipt":{"event":"arc_y1_jaehyuk_photo_reply","index":0,"min_week":49}}},
       {"id":"arc_y2_fee_invoice","weeks":[57,58],"priority":35,"when":{"full_run":true,"free_week":true,"all":["arc_sangchul_met_seen"],"none":["y2_fee_invoice_seen","father_passed","arc_father_passing_seen"],"unless_read":"arc_y2_fee_invoice","first_year_office":true}},
-      {"id":"arc_jiyeon_01_crash","weeks":[58,80],"priority":40,"when":{"full_run":true,"free_week":true,"none":["arc_jiyeon_crash_seen","arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing","unread_introduction":true,"unmet":"jiyeon"}},
-      {"id":"arc_jiyeon_02_store","weeks":[63,80],"priority":50,"when":{"full_run":true,"free_week":true,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing","after_meeting":{"person":"jiyeon","weeks":3}}}
+      {"id":"arc_y2_twenty_signal","weeks":[63,73],"priority":40,"when":{"full_run":true,"free_week":true,"none":["arc_jiyeon_crash_seen","arc_jiyeon_store_seen","twenty_repair_advance","jiyeon_shared_phone","jiyeon_kept_cafe_appointment"],"unless_read":["arc_y1_jiyeon_second_crossing","arc_jiyeon_01_crash"],"unread_introduction":true,"unmet":"jiyeon"}},
+      {"id":"arc_jiyeon_01_crash","weeks":[74,80],"priority":45,"when":{"full_run":true,"free_week":true,"none":["arc_jiyeon_crash_seen","arc_jiyeon_store_seen","twenty_repair_advance","jiyeon_shared_phone","jiyeon_kept_cafe_appointment"],"unless_read":["arc_y1_jiyeon_second_crossing","arc_y2_twenty_signal"],"unread_introduction":true,"unmet":"jiyeon"}},
+      {"id":"arc_jiyeon_02_store","weeks":[63,80],"priority":50,"when":{"full_run":true,"free_week":true,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen","twenty_repair_advance"],"unless_read":"arc_y1_jiyeon_second_crossing","after_meeting":{"person":"jiyeon","weeks":3}}}
     ],
     "jiyeon_promises": [
+      {"id":"arc_y2_twenty_bus","weeks":[74,74],"priority":4,"when":{"full_run":true,"choice_receipt":{"event":"arc_y2_twenty_receipt","index":1,"min_week":63},"all":["twenty_inflated"],"none":["twenty_closed","arc_jiyeon_store_seen"],"pending_invitation":true}},
+      {"id":"arc_y1_jiyeon_last_table","weeks":[64,75],"priority":5,"when":{"full_run":true,"all":["twenty_repair_advance","jiyeon_kept_cafe_appointment"],"week_after_choice":"arc_y2_twenty_goodbye","pending_invitation":true}},
       {"id":"arc_y1_jiyeon_second_crossing","weeks":[20,34],"priority":10,"when":{"full_run":true,"jiyeon_shared_number":true,"pending_invitation":true}},
-      {"id":"arc_y1_jiyeon_second_crossing","weeks":[66,67],"priority":20,"when":{"full_run":true,"jiyeon_shared_number":true,"pending_invitation":true}},
+      {"id":"arc_y1_jiyeon_second_crossing","weeks":[66,67],"priority":20,"when":{"full_run":true,"jiyeon_shared_number":true,"pending_invitation":true,"none":["twenty_repair_advance"]}},
       {"id":"arc_y1_jiyeon_relationship_reentry","weeks":[1,null],"priority":30,"when":{"full_run":true,"week_after_choice":"arc_y1_jiyeon_second_crossing","pending_invitation":true}}
     ],
     "first_year_reunion": [
@@ -156,7 +159,7 @@
       {"id":"arc_jiyeon_01_crash","weeks":[17,null],"priority":10,"when":{"full_run":false,"none":["arc_jiyeon_crash_seen"]}},
       {"id":"arc_jiyeon_02_store","weeks":[34,null],"priority":20,"when":{"full_run":false,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"]}},
       {"id":"arc_jiyeon_02_store","weeks":[34,48],"priority":30,"when":{"full_run":true,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing"}},
-      {"id":"arc_jiyeon_02_store","weeks":[63,null],"priority":40,"when":{"full_run":true,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing"}}
+      {"id":"arc_jiyeon_02_store","weeks":[63,null],"priority":40,"when":{"full_run":true,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen","twenty_repair_advance"],"unless_read":"arc_y1_jiyeon_second_crossing"}}
     ],
     "visit_followups": [
       {"id":"arc_sangchul_02_coffee","weeks":[28,null],"priority":10,"when":{"all":["arc_sangchul_met_seen"],"none":["arc_sangchul_02_seen"]}},
@@ -209,7 +212,7 @@
       {"id":"arc_daeun_trace","weeks":[76,84],"priority":20,"when":{"all":["daeun_let_her_go","arc_daeun_ghost_seen"],"none":["arc_daeun_trace_seen"]}},
       {"id":"arc_final_stretch","weeks":[47,null],"priority":30,"when":{"min_assets":2000000000,"none":["arc_final_stretch_seen"]}},
       {"id":"arc_gangnam_real_estate","weeks":[50,null],"priority":40,"when":{"min_assets":2500000000,"all":["arc_final_stretch_seen"],"none":["arc_gangnam_real_estate_seen"]},"prefer":{"father_passed":false},"fallback":"arc_gangnam_real_estate_father_passed"},
-      {"id":"arc_opp_jiyeon_bunyang","weeks":[45,null],"priority":50,"read_affinity_first":true,"when":{"relationship":{"person":"jiyeon","min_affinity":25},"min_assets":200000000,"none":["arc_opp_jiyeon_seen"]}},
+      {"id":"arc_opp_jiyeon_bunyang","weeks":[45,null],"priority":50,"read_affinity_first":true,"when":{"relationship":{"person":"jiyeon","min_affinity":25},"min_assets":200000000,"none":["arc_opp_jiyeon_seen","twenty_closed"],"any_of":[{"none":["twenty_repair_advance"]},{"all":["jiyeon_shared_phone"]}]}},
       {"id":"arc_opp_jiyeon_win","weeks":[1,null],"priority":60,"when":{"all":["arc_opp_jiyeon_seen"],"none":["arc_opp_jiyeon_result_seen"],"any_of":[{"all":["jiyeon_deal_won"]},{"all":["jiyeon_deal_lost"]}]},"prefer":{"all":["jiyeon_deal_won"]},"fallback":"arc_opp_jiyeon_lose"}
     ],
     "jiyeon_disclosure": [

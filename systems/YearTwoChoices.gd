@@ -9,6 +9,7 @@ const HOLD := "arc_daeun_03_fork_hold_receipt"
 const RELEASE := "arc_daeun_03_fork_release_receipt"
 const DINNER_DATE := "arc_daeun_03b_date"
 const OFFER := "arc_jiyeon_03_offer"
+const TWENTY_SIGNAL := "arc_y2_twenty_signal"
 const LOSS := "arc_invest_first_loss"
 const JANUARY := "arc_year_one_mark"
 const DINNER := "arc_sangchul_human"
@@ -17,6 +18,38 @@ const BUDGET := 200000
 
 const FEE_STEPS := ["arc_y2_fee_invoice", "arc_y2_fee_price", "arc_y2_fee_dinner",
 	"arc_y2_fee_taxi", "arc_y2_fee_call"]
+
+
+# The budget is checked again when an answer is committed, including after a reload.
+static func twenty_available(event: Dictionary, option: Dictionary) -> bool:
+	var id: String = event.id
+	if VISITS.when(id) > 0 or event.choices.find(option) < 0:
+		return false
+	var conditions: Dictionary = option.get("conditions", {})
+	# Prices are whole won. A fractional balance below the refund must still
+	# leave the apology available, even after selling an investment.
+	if conditions.has("max_money"):
+		if floori(GameState.money) > int(conditions.max_money):
+			return false
+	elif not EventManager._check_conditions(conditions):
+		return false
+	match id:
+		TWENTY_SIGNAL:
+			return not GameState.flags.get("arc_jiyeon_crash_seen", false)
+		"arc_y2_twenty_bus":
+			return (GameState.turn == 74 and VISITS.chose("arc_y2_twenty_receipt") == 1
+				and GameState.flags.get("twenty_bicycle_fixed", false)
+				and GameState.flags.get("twenty_inflated", false)
+				and not VISITS.any_flag(["twenty_closed", "twenty_medical", "arc_jiyeon_store_seen"]))
+	# Require the actual path, not just another choice made that week.
+	if GameState.event_log.is_empty():
+		return false
+	var last: Dictionary = GameState.event_log.back()
+	if last.get("turn") != GameState.turn or not str(last.get("event_id","")).begins_with("arc_y2_twenty_"):
+		return false
+	var previous: Dictionary = DataRegistry.find_event(last.event_id)
+	var index := int(last.get("choice_index", -1))
+	return index >= 0 and index < previous.get("choices", []).size() and previous.choices[index].get("follow_up_event") == id
 
 
 static func fee_choice_available(event: Dictionary, option: Dictionary) -> bool:

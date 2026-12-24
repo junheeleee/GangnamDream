@@ -29,7 +29,7 @@ EXPECTED_BRIDGE_RANDOM = 19
 # Core V2's authored hidden beats include the First Bill fragments plus the
 # fresh-only application Send and pre-plan calculation. They are reached by
 # runtime substitution or bundle/story links, never by the random director.
-EXPECTED_REGISTERED_EVENTS = 1810
+EXPECTED_REGISTERED_EVENTS = 1817
 EXPECTED_DIRECT_ONLY_EVENTS = {
     "story_startup_bank_offer",
     "story_month_cash_note",
@@ -388,8 +388,10 @@ def scheduled_arc_ids(events: list[dict[str, Any]]) -> set[str]:
     }
     for rows in story_schedule.read().values():
         for row in rows:
+            prior = row["when"].get("unless_read", [])
             for event in (row["when"].get("meeting_receipt", {}).get("event"),
-                          row["when"].get("closed_visit", {}).get("after"), row["when"].get("unless_read")):
+                          row["when"].get("closed_visit", {}).get("after"),
+                          *([prior] if isinstance(prior, str) else prior)):
                 if event and event not in by_id:
                     raise ValueError(f"Unregistered reading before {row['id']}: {event}")
             answer = row["when"].get("choice_receipt")

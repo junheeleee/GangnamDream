@@ -2401,6 +2401,44 @@
         "expected_ambience": "convenience"
       }
     },
+    "arc_y2_twenty_signal": {
+      "presentation": {
+        "channel": "in_person",
+        "scene_location": "sinchon_crash_approach_rain_dusk",
+        "participants": [
+          "player",
+          "jiyeon"
+        ],
+        "participant_roles": {
+          "player": "cyclist",
+          "jiyeon": "driver"
+        },
+        "portrait_role": "present",
+        "nameplate_role": "hidden",
+        "expected_background": "sinchon_crash_approach_rain_dusk",
+        "expected_portrait": "jiyeon_normal",
+        "expected_ambience": "rain"
+      }
+    },
+    "arc_y2_twenty_bus": {
+      "presentation": {
+        "channel": "in_person",
+        "scene_location": "sinchon_bus_stop",
+        "participants": [
+          "player",
+          "jiyeon"
+        ],
+        "participant_roles": {
+          "player": "passenger",
+          "jiyeon": "driver"
+        },
+        "portrait_role": "present",
+        "nameplate_role": "hidden",
+        "expected_background": "sinchon_offer_sedan_rain",
+        "expected_portrait": "jiyeon_normal",
+        "expected_ambience": "rain"
+      }
+    },
     "arc_jiyeon_01_crash": {
       "presentation": {
         "channel": "in_person",

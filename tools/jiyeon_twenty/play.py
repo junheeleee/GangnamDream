@@ -11,7 +11,13 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 LANGS = ("ko", "en", "ja", "zh-CN", "zh-TW")
-IDS = [x["id"] for x in json.loads((HERE / "ko.json").read_text(encoding="utf-8"))]
+
+def events_for(lang):
+    folder = "events" if lang == "ko" else "events_" + lang
+    return json.loads((ROOT / "content" / folder / "jiyeon_twenty.json").read_text(encoding="utf-8"))
+
+
+IDS = [x["id"] for x in events_for("ko")]
 IDS.append("arc_y1_jiyeon_last_table")
 # Name, answers in file order (dash = MUST NOT APPEAR), start, optional balance on reunion.
 CASES = [
@@ -28,16 +34,16 @@ CASES = [
 
 
 def check_sources():
-    def read(name):
-        return json.loads((HERE / f"{name}.json").read_text(encoding="utf-8"))
-
-    originals = read("ko")
-    assert len(set(IDS)) == len(IDS) == 8 and set(read("audio")) == set(IDS[:-1])
-    assert set(read("window")) == set(LANGS)
+    originals = events_for("ko")
+    audio = json.loads((ROOT / "assets/scene_audio_manifest.json").read_text(encoding="utf-8"))
+    window = json.loads((ROOT / "locale/twenty_window.json").read_text(encoding="utf-8"))
+    assert len(set(IDS)) == len(IDS) == 8 and set(IDS[:-1]) <= audio["events"].keys()
+    for key in ("scene", "message", "meeting", "meal"):
+        assert set(window[key]) == set(LANGS)
     for lang in LANGS:
-        events = read(lang)
+        events = events_for(lang)
         assert [e["id"] for e in events] == IDS[:-1]
-        assert read("window")[lang].strip()
+        assert window["message"][lang].strip() and window["message"][lang] in window["scene"][lang]
         for src, event in zip(originals, events):
             if lang != "ko":
                 assert set(event) == {"id", "title", "description", "choices"}

@@ -1153,6 +1153,19 @@ def check_event_keys():
                     cash_transfer = (conditions == {"min_money": cash} and type(cash) is int and cash > 0
                                      and type(debit) is int and debit == -cash and not buy
                                      and "skill_blocked_cue" not in ch and "body_blocked_cue" not in ch)
+                    # A non-paying answer can replace a transfer below its exact
+                    # threshold. The unconditional alternative must still exist.
+                    ceiling = bounds.get("max_money")
+                    shortfall = (conditions == {"max_money": ceiling} and type(ceiling) is int
+                                 and ceiling >= 0 and debit is None and not buy
+                                 and "skill_blocked_cue" not in ch and "body_blocked_cue" not in ch
+                                 and bool(ch.get("follow_up_event")) and any(
+                                     isinstance(other, dict)
+                                     and other.get("conditions") == {"min_money": ceiling + 1}
+                                     and isinstance(other.get("effects"), dict)
+                                     and other["effects"].get("money") == -(ceiling + 1)
+                                     and other.get("follow_up_event") == ch["follow_up_event"]
+                                     for other in event_choices))
                     valid_threshold = (len(bounds) == 1 and set(bounds) <= allowed
                                        and all(type(value) is int and 1 <= value <= 100 for value in bounds.values())
                                        and ("min_money" not in conditions or
@@ -1160,7 +1173,7 @@ def check_event_keys():
                                              and cash > 0 and cash == buy.get("amount")))
                                        and not (skill_gate and "body_blocked_cue" in ch)
                                        and isinstance(cue, str) and bool(cue.strip()))
-                    if not has_alternative or not (cash_transfer or valid_threshold):
+                    if not has_alternative or not (cash_transfer or shortfall or valid_threshold):
                         err(f"{rel(p)} [{eid}] choice {ci} has an invalid story action condition or no alternative")
                 if "choice_kind" in ch:
                     choice_kind = ch.get("choice_kind")

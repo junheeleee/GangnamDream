@@ -29,7 +29,7 @@ const FREE_EVENING_BACKGROUNDS := ["current_housing", "goshiwon_room", "goshiwon
 const FREE_EVENING_EVENTS := ["arc_job_vs_invest", "arc_first_job_week"]
 const CALL := "arc_y1_close_hyunsu_call"
 const FIRST_MEETINGS := {
-	"jiyeon": ["arc_jiyeon_01_crash"],
+	"jiyeon": ["arc_jiyeon_01_crash", "arc_y2_twenty_signal"],
 	"jaehyuk": ["arc_jaehyuk_01_reunion"],
 	"hyunsu": ["arc_intro_04_hyunsu"],
 	"mentor": ["racetrack_mentor_meet"],
@@ -96,6 +96,17 @@ static func ready_for_daeun_invitation() -> bool:
 	return int(visit.get("week", 0)) > 0 and GameState.turn >= int(visit.week) + 4 and (visit.get("spoke", false) or visit.has("eggs_paid"))
 
 
+static func jiyeon_second_meeting(bus_label: String) -> String:
+	if not GameState.flags.get("twenty_repair_advance", false):
+		return bus_label
+	var words := preload("res://locale/twenty_window.json")
+	if GameState.flags.get("twenty_inflated", false) and (GameState.flags.get("arc_jiyeon_store_seen", false) or GameState.flags.get("twenty_closed", false)):
+		return bus_label
+	if GameState.flags.get("jiyeon_kept_cafe_appointment", false):
+		return words.data.meal[LocaleManager.language]
+	return words.data.meeting[LocaleManager.language]
+
+
 # The original invitation needs a previous visit. Give a returning customer
 # the option to go independently, without inserting a compulsory encounter.
 static func first_track_outing() -> bool:
@@ -112,7 +123,7 @@ static func shop_regular_can_meet_mentor(week: int) -> bool:
 	if week not in [28, 32, 33, 34, 41, 42] or not (read(DAEUN_FIRST) or read("ep4_tuna")):
 		return false
 	for row in GameState.event_log:
-		if int(row.get("turn", 0)) >= week - 1 and row.get("event_id") in ["arc_jaehyuk_01_reunion", "arc_jiyeon_01_crash", "arc_daeun_01_meet", "ep4_tuna", "arc_sangchul_01_meet"]:
+		if int(row.get("turn", 0)) >= week - 1 and row.get("event_id") in ["arc_jaehyuk_01_reunion", "arc_jiyeon_01_crash", "arc_y2_twenty_signal", "arc_daeun_01_meet", "ep4_tuna", "arc_sangchul_01_meet"]:
 			return false
 	return true
 

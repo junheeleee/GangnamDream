@@ -3786,6 +3786,10 @@ def translation_errors(leaf: Leaf, locale: str, text: Any) -> list[str]:
                 else:
                     target_numbers = value
         # A banknote must keep its count before generic currency normalization.
+        if leaf.id.startswith("events:arc_y2_twenty_"):
+            from jiyeon_twenty.quantities import compare
+            source_numbers, target_numbers, issues = compare(locale, leaf.id, source_numbers, target_numbers)
+            errors.extend(issues)
         if leaf.id in _JA_SCENE_FACTS:
             source_numbers, target_numbers = _ja_scene_fact_numbers(
                 leaf.id, source_numbers, target_numbers, errors)

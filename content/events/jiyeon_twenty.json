@@ -1,0 +1,377 @@
+[
+  {
+    "id": "arc_y2_twenty_signal",
+    "title": "비상등",
+    "description": "화요일 저녁, 신촌 골목에서 검은 세단이 모퉁이를 돌아 나왔다. {name}은 두 손으로 브레이크를 잡았다.\n\n앞바퀴가 차에 부딪혔다. 자전거가 옆으로 넘어지면서 무릎이 아스팔트에 쓸렸다.\n\n운전석에서 여자가 뛰어나왔다. 와이퍼는 아직도 제일 빠른 속도로 움직이고 있었다.\n“괜찮으세요? 움직이지 마세요. 아니, 움직여 보세요. 어떡하지.”\n\n“저는 괜찮아요.”\n앞바퀴를 돌려 봤다. 반 바퀴도 안 돌고 걸렸다. 뒤에 선 트럭이 경적을 울리자 여자가 움찔했다.\n\n“비상등부터 켜세요.”\n“그게 어디 있어요?”\n웃지도 않았다. 진짜 모르는 눈치였다.\n\n“본인 차 아니에요?”\n“제 차 맞아요. 평소엔 기사님이 운전하세요. 오늘 쉬시는데 아빠가 급히 뭐 좀 갖다 달라고 하셔서요.”\n\n{name}은 열린 차 문으로 팔을 뻗어 세모난 단추를 눌렀다. 여자가 허리를 숙여 단추를 들여다봤다.\n“아, 이거.”\n\n조수석에 있던 서류 봉투에 빗물이 튀었다. 잉크가 번지기 시작했다. 여자는 손수건을 꺼내 들고 봉투를 한 번 보더니, 먼저 {name}의 무릎 앞에 쪼그려 앉았다.",
+    "choices": [
+      {
+        "text": "“앞을 보고 운전하셨어야죠.”",
+        "result_text": "“맞아요. 제가 못 봤어요. 죄송합니다.”\n여자가 젖은 손수건을 뒤집어 깨끗한 쪽으로 무릎을 닦아 줬다. 더 따지려던 말이 쏙 들어갔다.\n\n병원에는 안 가겠다고 세 번이나 말하고 나서야 여자는 지갑을 열었다. 수리비로 오만 원짜리 두 장을 건넸다.\n“모자라면 꼭 연락 주세요.”\n\n명함을 꺼냈다가 앞면을 보고 다시 넣었다. 대신 볼펜으로 {name}의 손등에 전화번호를 적었다. 이름은 안 적었다.",
+        "effects": {
+          "money": 100000
+        },
+        "cast_effects": {
+          "jiyeon": {
+            "met": true,
+            "affinity": 2,
+            "stage": "transaction"
+          }
+        },
+        "follow_up_event": "arc_y2_twenty_receipt",
+        "flags": [
+          "arc_jiyeon_crash_seen",
+          "bicycle_wheel_bent",
+          "twenty_repair_advance"
+        ]
+      },
+      {
+        "text": "“차부터 빼세요. 뒤에 밀려요.”",
+        "result_text": "“저 후진 잘 못 해요.”\n빗속에서 손짓으로 방향을 알려 줬다. 세 번 만에 차가 벽 쪽으로 붙었다. 지나가던 트럭 기사가 엄지를 치켜세웠다. 둘 중 누구한테 한 건지 몰랐다.\n\n병원에는 안 가겠다고 세 번이나 말하고 나서야 여자는 지갑을 열었다. 수리비로 오만 원짜리 두 장을 건넸다.\n“모자라면 꼭 연락 주세요.”\n\n명함을 꺼냈다가 앞면을 보고 다시 넣었다. 대신 볼펜으로 {name}의 손등에 전화번호를 적었다. 이름은 안 적었다.",
+        "effects": {
+          "money": 100000
+        },
+        "cast_effects": {
+          "jiyeon": {
+            "met": true,
+            "affinity": 2,
+            "stage": "transaction"
+          }
+        },
+        "follow_up_event": "arc_y2_twenty_receipt",
+        "flags": [
+          "arc_jiyeon_crash_seen",
+          "bicycle_wheel_bent",
+          "twenty_repair_advance"
+        ]
+      }
+    ],
+    "direction": {
+      "camera": "drift"
+    },
+    "background": "sinchon_crash_approach_rain_dusk",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "jiyeon",
+      "chapter2"
+    ],
+    "cooldown": 9999,
+    "portrait": "jiyeon_normal",
+    "cg": "cg_jiyeon_crash",
+    "cg_reveal_paragraph": 2
+  },
+  {
+    "id": "arc_y2_twenty_receipt",
+    "title": "영수증",
+    "description": "다음 날, 자전거포 앞에 자전거를 세웠다. 사장이 앞바퀴를 빼서 바닥에 눕혔다. 한쪽이 바닥에서 손가락 두 마디만큼 떠 있었다.\n\n“바퀴 갈고, 브레이크 고무도 다 닳았네. 이건 사고 나기 전부터 이랬을 거야. 둘이 합쳐서 육만 삼천 원.”\n\n십만 원을 내밀자 사장이 바지에 묻은 핏자국을 봤다.\n“차에 받혔어?”\n“네.”\n\n“그럼 영수증 십만 원으로 써 줄까? 저쪽에선 확인도 안 해.”\n\n사장은 벌써 볼펜 뚜껑을 이로 물고 있었다. 손등에 적힌 전화번호 끝자리가 조금 번졌다.",
+    "choices": [
+      {
+        "text": "“나온 대로 써 주세요.”",
+        "result_text": "“정직하네.”\n칭찬인지 아닌지 모를 말투였다. 사장은 바퀴값과 고무값을 따로 적었다. 고무 옆에는 ‘원래 닳음’이라고까지 썼다.\n\n거스름돈 삼만 칠천 원을 영수증에 싸서 주머니에 넣었다.",
+        "effects": {
+          "money": -63000
+        },
+        "flags": [
+          "twenty_bicycle_fixed"
+        ],
+        "follow_up_event": "arc_y2_twenty_message"
+      },
+      {
+        "text": "“…네. 십만 원으로요.”",
+        "result_text": "사장이 익숙한 손놀림으로 영수증을 썼다. {name}은 종이를 반으로 접고 또 접었다.\n\n저녁에 손등의 번호로 문자를 보냈다.\n‘다 고쳤습니다. 주신 돈이 딱 맞았어요.’\n‘다행이다. 무릎은요?’\n\n‘괜찮습니다.’\n답을 보내고 휴대폰을 엎었다. 거스름돈 삼만 칠천 원은 지갑 안쪽 깊숙이 넣어 뒀다.\n\n집으로 가는 길에 브레이크를 몇 번이나 잡아 봤다. 고무가 새것이라 소리가 하나도 안 났다.",
+        "effects": {
+          "money": -63000
+        },
+        "flags": [
+          "twenty_bicycle_fixed",
+          "twenty_inflated"
+        ]
+      }
+    ],
+    "direction": {
+      "camera": "drift"
+    },
+    "background": "street_day",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "jiyeon",
+      "chapter2"
+    ],
+    "cooldown": 9999
+  },
+  {
+    "id": "arc_y2_twenty_message",
+    "title": "삼만 칠천 원",
+    "description": "그날 밤, 방에 돌아와 영수증 사진을 찍어 보냈다.\n‘어제 자전거 타고 있던 사람입니다. 수리비가 육만 삼천 원 나왔어요. 남은 돈 보내 드리게 계좌번호 좀 알려 주세요.’\n\n15분 뒤에 답이 왔다.\n‘그냥 쓰세요.’\n‘안 됩니다.’\n‘왜요?’\n\n{name}은 한참 화면만 봤다. 돈을 돌려주겠다는데 왜냐고 묻는 사람은 처음이었다.",
+    "choices": [
+      {
+        "text": "‘제 돈이 아니잖아요.’",
+        "result_text": "‘제 돈도 아닌 것 같은데.’\n‘그쪽이 주셨잖아요.’\n‘그러네요.’\n\n‘근데 계좌로는 안 돼요. 통장에 모르는 돈 들어오면 엄마가 물어보세요.’\n답장을 쓰는 사이에 문자가 하나 더 왔다.\n\n‘제가 받으러 갈게요. 금요일 일곱 시. 20분은 낼 수 있어요.’\n‘제가 드리는 건데 왜 시간을 내 주세요?’\n‘그러게요. 버릇이에요.’\n\n‘저 한지연이에요. 어제 이름을 안 적었더라고요.’\n‘저는 {name}입니다.’\n\n번호를 저장하고 봉투를 찾았다. 거스름돈이랑 영수증을 같이 넣었다.\n\n금요일, 국숫집 앞에서 지연을 만나 거스름돈부터 돌려줬다.",
+        "flags": [
+          "arc_jiyeon_store_seen",
+          "jiyeon_acknowledged",
+          "jiyeon_shared_phone"
+        ],
+        "effects": {
+          "money": -37000
+        },
+        "cast_effects": {
+          "jiyeon": {
+            "met": true,
+            "affinity": 12,
+            "stage": "interest"
+          }
+        },
+        "follow_up_event": "arc_y2_twenty_menu"
+      },
+      {
+        "text": "‘갖고 있으면 잠이 안 와요.’",
+        "result_text": "‘삼만 칠천 원 때문에요?’\n‘네.’\n‘와.’\n놀리는 건지 아닌지 알 수가 없었다.\n\n‘근데 계좌로는 안 돼요. 통장에 모르는 돈 들어오면 엄마가 물어보세요.’\n답장을 쓰는 사이에 문자가 하나 더 왔다.\n\n‘제가 받으러 갈게요. 금요일 일곱 시. 20분은 낼 수 있어요.’\n‘제가 드리는 건데 왜 시간을 내 주세요?’\n‘그러게요. 버릇이에요.’\n\n‘저 한지연이에요. 어제 이름을 안 적었더라고요.’\n‘저는 {name}입니다.’\n\n번호를 저장하고 봉투를 찾았다. 거스름돈이랑 영수증을 같이 넣었다.\n\n금요일, 국숫집 앞에서 지연을 만나 거스름돈부터 돌려줬다.",
+        "flags": [
+          "arc_jiyeon_store_seen",
+          "jiyeon_acknowledged",
+          "jiyeon_shared_phone"
+        ],
+        "effects": {
+          "money": -37000
+        },
+        "cast_effects": {
+          "jiyeon": {
+            "met": true,
+            "affinity": 12,
+            "stage": "interest"
+          }
+        },
+        "follow_up_event": "arc_y2_twenty_menu"
+      }
+    ],
+    "direction": {
+      "camera": "drift"
+    },
+    "background": "current_housing",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "jiyeon",
+      "chapter2"
+    ],
+    "cooldown": 9999
+  },
+  {
+    "id": "arc_y2_twenty_bus",
+    "title": "소리가 안 나서요",
+    "description": "장맛비가 쏟아지던 저녁, 신촌 버스 정류장 옆 골목에 검은 세단이 멈췄다. 비상등부터 켜졌다.\n\n창문이 내려갔다. 봄에 자전거 수리비를 줬던 여자였다.\n“저 이제 이거 알아요.”\n세모난 단추를 가리키며 턱을 살짝 치켜들었다.\n\n“자전거는요? 수리비 딱 맞았다고 하셨죠?”\n\n수리비는 육만 삼천 원이었다. 영수증에는 십만 원이라고 써 달랬다.",
+    "choices": [
+      {
+        "text": "“안 맞았어요.” 삼만 칠천 원을 돌려준다",
+        "result_text": "“육만 삼천 원이었어요. 영수증을 부풀렸어요.”\n여자는 그제야 돈을 내려다봤다.\n“그걸 왜 지금 말해요?”\n\n“브레이크 잡을 때마다 생각나서요.”\n“소리 나요?”\n“아뇨. 하나도 안 나서요.”\n\n여자가 웃음을 터뜨렸다. 돈을 받아 세지도 않고 컵 놓는 자리에 넣었다.\n“제대로 쓴 영수증도 받을 수 있어요? 금요일 일곱 시에 여기서 봐요. 20분은 낼 수 있어요.”\n\n“저 한지연이에요.”\n“저는 {name}입니다.”\n금요일에는 자전거포에 들러 영수증을 다시 받았다.",
+        "flags": [
+          "arc_jiyeon_store_seen",
+          "jiyeon_acknowledged",
+          "jiyeon_shared_phone"
+        ],
+        "conditions": {
+          "min_money": 37000
+        },
+        "effects": {
+          "money": -37000
+        },
+        "cast_effects": {
+          "jiyeon": {
+            "met": true,
+            "affinity": 8,
+            "stage": "interest"
+          }
+        },
+        "follow_up_event": "arc_y2_twenty_menu"
+      },
+      {
+        "text": "“네. 딱 맞았어요.”",
+        "result_text": "“다행이다. 저 그거 계속 걱정했거든요.”\n여자의 어깨가 툭 내려갔다.\n\n비상등이 꺼지고 차가 떠났다. {name}은 정류장에 서서 버스를 두 대나 그냥 보냈다.",
+        "flags": [
+          "twenty_closed"
+        ]
+      },
+      {
+        "text": "“거스름돈이 있었는데, 지금은 다 못 돌려드려요.”",
+        "result_text": "“육만 삼천 원 들었어요. 십만 원으로 써 달라고 한 건 저예요.”\n여자가 한동안 말이 없었다.\n“주신 돈을 제가 다 썼어요. 죄송합니다.”\n\n“그럼 그날 무릎 다친 건요?”\n“다 나았어요.”\n“남은 건 치료비로 쳐요. 대신 영수증은 다시 받아 주세요. 엄마한테 저도 거짓말하게 생겼잖아요.”\n\n“금요일 일곱 시, 여기서 봐요. 20분은 낼 수 있어요. 저 한지연이에요.”\n“저는 {name}입니다.”\n\n금요일에는 자전거포에 들러 영수증을 다시 받았다.",
+        "flags": [
+          "arc_jiyeon_store_seen",
+          "jiyeon_acknowledged",
+          "jiyeon_shared_phone",
+          "twenty_medical"
+        ],
+        "conditions": {
+          "max_money": 36999
+        },
+        "cast_effects": {
+          "jiyeon": {
+            "met": true,
+            "affinity": 5,
+            "stage": "interest"
+          }
+        },
+        "follow_up_event": "arc_y2_twenty_menu"
+      }
+    ],
+    "direction": {
+      "camera": "drift"
+    },
+    "background": "sinchon_offer_sedan_rain",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "jiyeon",
+      "chapter2"
+    ],
+    "cooldown": 9999,
+    "portrait": "jiyeon_normal"
+  },
+  {
+    "id": "arc_y2_twenty_menu",
+    "title": "메뉴판",
+    "description": "금요일 저녁 일곱 시. 시장 골목 국숫집에 지연과 함께 들어갔다. 앉자마자 휴대폰 타이머를 20분에 맞춰 탁자에 세워 뒀다.\n\n“기분 나쁘시면 말씀하세요. 이거 안 해 놓으면 언제 나가야 되는지 몰라요. 뒤에 늘 뭐가 있어서.”\n“오늘은 뭔데요?”\n“여덟 시에 저녁이요. 청담동에서.”\n\n“그럼 여기서 드시면 안 되는 거 아니에요?”\n“그렇죠.” 지연이 벽을 올려다봤다. “근데 냄새가 너무 좋은데.”\n\n지연은 건네받은 영수증을 처음부터 끝까지 두 번 읽었다.\n“바퀴가 사만 오천 원, 고무가 만 팔천 원. 저 이렇게 뭐가 얼마인지 적힌 거 오랜만에 봐요. 보통은 다 됐다고만 해요.”\n\n주인아주머니가 물통을 내려놨다.\n“뭐 드려?”\n지연은 메뉴 열한 개를 위에서부터 읽었다. 밑에서부터 또 읽었다.\n\n“보통 뭐 드세요?”\n“저는 제일 싼 거요.”\n“좋겠다.”\n\n비꼬는 줄 알고 고개를 들었다. 지연은 여전히 메뉴판을 보고 있었다.\n“정하는 방법이 있잖아요. 저는 가면 그냥 나와요. 뭘 먹을지 물어보는 사람이 없어요.”\n\n아주머니가 볼펜으로 탁자를 톡톡 쳤다.",
+    "choices": [
+      {
+        "text": "“저는 잔치국수요. 같은 거 드실래요?” 6,000원",
+        "result_text": "지연이 고개를 끄덕이다 말았다.\n“아뇨. 그럼 또 남이 정한 거잖아요.”\n\n눈을 감고 손가락으로 벽을 가리켰다.\n“저거요.”\n쫄면이었다. 옆에 고추가 세 개 그려져 있었다.",
+        "effects": {
+          "money": -6000
+        },
+        "conditions": {
+          "min_money": 6000
+        },
+        "follow_up_event": "arc_y2_twenty_timer"
+      },
+      {
+        "text": "물을 따라 놓고 지연이 고를 때까지 기다린다",
+        "result_text": "“저는 물만 주세요.”\n아주머니가 다른 상에 갔다 돌아올 때까지 지연은 벽을 보고 있었다.\n\n“저거요. 이름이 제일 이상한 거.”\n쫄면이었다. 옆에 고추가 세 개 그려져 있었다.",
+        "follow_up_event": "arc_y2_twenty_timer"
+      }
+    ],
+    "direction": {
+      "camera": "drift"
+    },
+    "background": "gukbap_restaurant_night",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "jiyeon",
+      "chapter2"
+    ],
+    "cooldown": 9999,
+    "portrait": "jiyeon_normal"
+  },
+  {
+    "id": "arc_y2_twenty_timer",
+    "title": "0초",
+    "description": "지연은 울고 있었다. 한 젓가락 먹고 물 한 컵, 또 한 젓가락 먹고 물 한 컵이었다.\n\n“다른 거 시킬까요?”\n“아뇨.” 코를 훌쩍이면서도 젓가락을 놓지 않았다. “제가 고른 거니까 제가 먹을 거예요. 근데 이거 원래 이렇게 아파요?”\n\n웃음을 참다가 {name}의 코에서 픽 소리가 났다. 지연이 눈물이 그렁그렁한 채로 노려보다가 같이 웃고 말았다.\n\n휴대폰이 울렸다. 0분 0초. 아주머니까지 돌아봤다.\n\n그 위로 문자가 떴다.\n‘어디니. 다들 앉으셨다.’\n\n지연은 젓가락을 든 채로 화면을 봤다. 쫄면은 반이나 남아 있었다.",
+    "choices": [
+      {
+        "text": "“가셔야 되는 거 아니에요?”",
+        "result_text": "“가야죠.”\n가방을 들더니 바로 옆 의자에 내려놨다.\n“근데 아까워서.”\n\n알림을 끄고 휴대폰을 엎었다.\n“차가 막힌다고 하려고요. 저 이런 거 처음인데 티 날까요?”\n“금요일이니까 막힐 만해요.”\n“맞다. 금요일이지.”\n\n지연이 마지막 한 젓가락을 입에 넣었을 때는 여덟 시가 다 돼 있었다.",
+        "follow_up_event": "arc_y2_twenty_goodbye"
+      },
+      {
+        "text": "빈 컵에 물을 따라 준다",
+        "result_text": "물이 차는 동안 알림이 계속 울렸다. 지연은 컵을 보고 화면을 보고 다시 컵을 봤다.\n\n알림을 끄고 휴대폰을 엎었다.\n“차가 막힌다고 하려고요. 저 이런 거 처음인데 티 날까요?”\n“금요일이니까 막힐 만해요.”\n“맞다. 금요일이지.”\n\n지연이 마지막 한 젓가락을 입에 넣었을 때는 여덟 시가 다 돼 있었다.",
+        "follow_up_event": "arc_y2_twenty_goodbye"
+      }
+    ],
+    "direction": {
+      "camera": "drift"
+    },
+    "background": "gukbap_restaurant_night",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "jiyeon",
+      "chapter2"
+    ],
+    "cooldown": 9999,
+    "portrait": "jiyeon_warm"
+  },
+  {
+    "id": "arc_y2_twenty_goodbye",
+    "title": "40분",
+    "description": "국숫집을 나오니 비가 그쳐 있었다. 자전거를 끌고 지연의 차가 있는 골목까지 걸었다.\n\n“진짜 조용하네요.”\n지연이 앞바퀴 쪽으로 귀를 기울였다.\n“사만 오천 원짜리 소리네요.”\n\n휴대폰은 식당에서 엎어 둔 뒤로 한 번도 안 봤다. 지연이 가방에 손을 넣었다가 그냥 뺐다.\n“엄청 혼나겠죠?”\n“쫄면 때문에요?”\n\n“네. 쫄면 때문에.”\n웃다가 잠깐 말이 없었다.\n“이상하다. 하나도 안 아까워요.”\n\n차 문을 열었다가 도로 닫더니 {name}을 돌아봤다.\n“다음 금요일에도 낼 수 있어요. 시간.”",
+    "choices": [
+      {
+        "text": "“이번에도 20분이요?”",
+        "result_text": "지연이 손가락까지 꼽아 가며 계산했다.\n“40분이요.”\n\n차가 움직이기 전에 비상등이 두 번 깜빡였다. {name}도 자전거 벨을 한 번 눌렀다.\n\n집에 와서 달력을 열었다. 다음 금요일에 ‘한지연 7시’라고 적고 끝나는 시간은 비워 뒀다.",
+        "flags": [
+          "jiyeon_kept_cafe_appointment"
+        ]
+      },
+      {
+        "text": "“이젠 드릴 게 없는데요.”",
+        "result_text": "“그러네.”\n지연은 잠시 고민하더니 영수증을 가방에 넣었다.\n“그럼 다음 주엔 커피 사 주세요. 두 잔이요.”\n“커피 두 잔 마실 시간이 돼요?”\n“40분이면 되지 않아요?”\n\n차가 움직이기 전에 비상등이 두 번 깜빡였다. {name}도 자전거 벨을 한 번 눌렀다.\n\n집에 와서 달력을 열었다. 다음 금요일에 ‘한지연 7시’라고 적고 끝나는 시간은 비워 뒀다.",
+        "flags": [
+          "jiyeon_kept_cafe_appointment"
+        ]
+      }
+    ],
+    "direction": {
+      "camera": "drift"
+    },
+    "background": "sinchon_bus_stop_sedan_night",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "arc",
+      "jiyeon",
+      "chapter2"
+    ],
+    "cooldown": 9999,
+    "portrait": "jiyeon_warm"
+  }
+]

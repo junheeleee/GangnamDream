@@ -9883,6 +9883,10 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     casino_glossary_numbers = _ui_casino_glossary_numbers(lang, key, source, target)
     if casino_glossary_numbers is not None:
         notice_numbers = casino_glossary_numbers
+    if key.startswith("events:arc_y2_twenty_"):
+        from jiyeon_twenty.quantities import compare
+        notice_numbers = compare(lang, key, numeric_context, target)
+        money_pair = notice_numbers[:2]
     meeting_numbers = _jiyeon_meeting_numbers(key, source, target)
     if meeting_numbers is not None:
         notice_numbers = meeting_numbers

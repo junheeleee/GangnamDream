@@ -1859,6 +1859,7 @@
       "arc_season_sea_jiyeon_route",
       "arc_season_sea_jiyeon_voice",
       "arc_y2_fee_price",
+      "arc_y2_twenty_timer",
       "arc_y4_father_call_missed_on_ktx",
       "arc_y4_father_final_contact_missed",
       "arc_y5_jaehyuk_father_document_reference",
@@ -2794,6 +2795,12 @@
       "arc_y2_sangchul_chosen_door",
       "arc_y2_sangchul_first_favor",
       "arc_y2_sangchul_source_review",
+      "arc_y2_twenty_bus",
+      "arc_y2_twenty_goodbye",
+      "arc_y2_twenty_menu",
+      "arc_y2_twenty_message",
+      "arc_y2_twenty_receipt",
+      "arc_y2_twenty_signal",
       "arc_y2_worn_face",
       "arc_y3_cost_after_buried",
       "arc_y3_cost_after_distanced",
@@ -4346,6 +4353,48 @@
       "audio_policy": "crossfade",
       "reduced_motion": "static_fade",
       "from_surface": "first_fee_taxi"
+    },
+    "arc_y2_twenty_bus->arc_y2_twenty_menu": {
+      "mode": "explicit_move",
+      "to_surface": "gukbap_restaurant_night",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "sinchon_bus_stop"
+    },
+    "arc_y2_twenty_menu->arc_y2_twenty_timer": {
+      "mode": "same_location",
+      "to_surface": "gukbap_restaurant_night",
+      "audio_policy": "continue",
+      "reduced_motion": "static_update",
+      "from_surface": "gukbap_restaurant_night"
+    },
+    "arc_y2_twenty_message->arc_y2_twenty_menu": {
+      "mode": "explicit_move",
+      "to_surface": "gukbap_restaurant_night",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "current_housing"
+    },
+    "arc_y2_twenty_receipt->arc_y2_twenty_message": {
+      "mode": "explicit_move",
+      "to_surface": "current_housing",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "street_day"
+    },
+    "arc_y2_twenty_signal->arc_y2_twenty_receipt": {
+      "mode": "explicit_move",
+      "to_surface": "street_day",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "sinchon_crash_approach_rain_dusk"
+    },
+    "arc_y2_twenty_timer->arc_y2_twenty_goodbye": {
+      "mode": "explicit_move",
+      "to_surface": "sinchon_bus_stop_sedan_night",
+      "audio_policy": "crossfade",
+      "reduced_motion": "static_fade",
+      "from_surface": "gukbap_restaurant_night"
     },
     "arc_y4_father_crisis_contact->arc_y4_father_final_contact_called": {
       "mode": "remote",

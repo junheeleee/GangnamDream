@@ -138,8 +138,11 @@ def validate_conditions(conditions, where, *, alternative=False):
                 and all(type(n) is int for n in span) and 1 <= span[0] <= span[1] <= 240,
                 where + " receipt interval")
     if "unless_read" in conditions:
-        require(not alternative and name(conditions["unless_read"])
-                and conditions.get("full_run") is True, where + " prior reading")
+        blocked = conditions["unless_read"]
+        require(not alternative and conditions.get("full_run") is True and
+                (name(blocked) or (isinstance(blocked, list) and len(blocked) >= 2
+                 and all(map(name, blocked)) and len(set(blocked)) == len(blocked))),
+                where + " prior reading")
     if "after_meeting" in conditions:
         delay = conditions["after_meeting"]
         require(isinstance(delay, dict) and set(delay) == {"person", "weeks"}
@@ -392,8 +395,8 @@ def validate(table, main):
             if slot == "jiyeon_promises":
                 require(row["when"].get("pending_invitation") and not row["when"].get("free_week"),
                         where + " promised contact must check its own read and pass history")
-                require(("jiyeon_shared_number" in row["when"]) != ("week_after_choice" in row["when"]),
-                        where + " expected either a contact or a dated appointment")
+                sources = {"jiyeon_shared_number", "week_after_choice", "choice_receipt"} & row["when"].keys()
+                require(len(sources) == 1, where + " needs exactly one contact or prior answer")
             require(("first_line" in row["when"]) == ("reserve_from" in row), where + " missing reservation")
             if "reserve_from" in row:
                 require(slot == "first_year_returns" and first == last

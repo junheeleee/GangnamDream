@@ -67,11 +67,53 @@ func _ready() -> void:
 	_check_paper_cup()
 	_check_reunion_photo_inventory()
 	_check_first_fee()
+	_check_twenty()
 	if errors.is_empty():
 		print("STORY_SCHEDULE_CHECK_OK")
 	else:
 		push_error("STORY_SCHEDULE_CHECK_FAIL " + str(errors))
 	get_tree().quit(0 if errors.is_empty() else 1)
+
+
+func _check_twenty() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	const WORDS := preload("res://locale/twenty_window.json")
+	var bus: Dictionary = DataRegistry.find_event("arc_y2_twenty_bus")
+	var menu: Dictionary = DataRegistry.find_event("arc_y2_twenty_menu")
+	GameState.flags = {}
+	_expect(FILM.jiyeon_second_meeting("old"), "old", "prior relationship")
+	GameState.turn = 74
+	GameState.story_facts = {}
+	GameState.event_log = []
+	GameState.flags = {"twenty_inflated":true, "twenty_bicycle_fixed":true, "twenty_repair_advance":true}
+	if GameState.choice_available(bus, bus.choices[1]):
+		errors.append("Summer reunion without a receipt")
+	GameState.event_log = [{"turn":63, "event_id":"arc_y2_twenty_receipt", "choice_index":1}]
+	for balance in [0, 36999, 36999.5, 37000, 43000]:
+		GameState.money = balance
+		for i in range(3):
+			var expected: bool = i == 1 or (i == 0 and balance >= 37000) or (i == 2 and balance < 37000)
+			if GameState.choice_available(bus, bus.choices[i]) != expected:
+				errors.append("Summer offer %d with %s" % [i, balance])
+	GameState.turn = 73
+	if GameState.choice_available(bus, bus.choices[1]):
+		errors.append("Summer receipt spent a week early")
+	GameState.turn = 74
+	GameState.flags.twenty_medical = true
+	if GameState.choice_available(bus, bus.choices[0]):
+		errors.append("Refund reoffered after accepting medical costs")
+	GameState.event_log.append({"turn":74, "event_id":bus.id, "choice_index":2})
+	for balance in [0, 5999, 6000]:
+		GameState.money = balance
+		if GameState.choice_available(menu, menu.choices[0]) != (balance >= 6000) or not GameState.choice_available(menu, menu.choices[1]):
+			errors.append("Noodles with %d" % balance)
+	GameState.flags.arc_jiyeon_store_seen = true
+	GameState.flags.jiyeon_kept_cafe_appointment = true
+	_expect(FILM.jiyeon_second_meeting("stop"), "stop", "summer encounter")
+	GameState.flags = {"twenty_repair_advance":true}
+	_expect(FILM.jiyeon_second_meeting("stop"), WORDS.data.meeting[LocaleManager.language], "no spoiler")
+	GameState.flags.jiyeon_kept_cafe_appointment = true
+	_expect(FILM.jiyeon_second_meeting("stop"), WORDS.data.meal[LocaleManager.language], "honest encounter")
 
 
 func _fee_start() -> void:
@@ -1812,7 +1854,9 @@ func _check_spring_meetings() -> void:
 	flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": reads}
 	for week in range(1, 241):
 		var expected := FILM.REUNION if week in [50, 51, 52] else ""
-		if week >= 58 and week <= 80:
+		if week >= 63 and week <= 73:
+			expected = "arc_y2_twenty_signal"
+		elif week >= 74 and week <= 80:
 			expected = CRASH
 		_expect(SCHEDULE.select(rows, week, flags), expected, "unmet at week %d" % week)
 		_expect(SCHEDULE.pick("jaehyuk_recovery", week, flags),
@@ -1852,15 +1896,21 @@ func _check_spring_meetings() -> void:
 	reads.clear()
 	GameState.cast = {}
 	GameState.event_log = []
-	reads["58"] = [{"event_id": "arc_father_medication", "turn": 58}]
-	_expect(SCHEDULE.pick(SPRING, 58, flags), "", "no introduction on a busy week")
-	reads["58"][0].event_id = CRASH
-	_expect(SCHEDULE.pick(SPRING, 59, flags), "", "crash already read")
+	reads["63"] = [{"event_id": "arc_father_medication", "turn": 63}]
+	_expect(SCHEDULE.pick(SPRING, 63, flags), "", "no introduction on a busy week")
+	_expect(SCHEDULE.pick(SPRING, 64, flags), "arc_y2_twenty_signal", "first open evening after a busy week")
+	GameState.cast = {}
+	reads["63"][0].event_id = "arc_y2_twenty_signal"
+	_expect(SCHEDULE.pick(SPRING, 64, flags), "", "crash already read")
+	_expect(SCHEDULE.pick(SPRING, 74, flags), "", "new accident precludes legacy recovery")
+	reads["63"][0].event_id = CRASH
+	_expect(SCHEDULE.pick(SPRING, 74, flags), "", "old accident already read")
+	_expect(SCHEDULE.pick(SPRING, 65, flags), "", "no new advance after the old accident")
 	if GameState.cast.has("jiyeon"):
 		errors.append("blocked preview initialized Jiyeon")
 	reads.clear()
 	GameState.cast.jiyeon = {"met": true}
-	_expect(SCHEDULE.pick(SPRING, 60, flags), "", "old save already knows Jiyeon")
+	_expect(SCHEDULE.pick(SPRING, 63, flags), "", "old save already knows Jiyeon")
 	flags.arc_jiyeon_crash_seen = true
 	GameState.event_log = [{"event_id": CRASH, "turn": 61}]
 	_expect(SCHEDULE.pick(SPRING, 63, flags), "", "only two weeks since the accident")
@@ -1871,6 +1921,27 @@ func _check_spring_meetings() -> void:
 	reads["66"] = [{"event_id": FILM.JIYEON, "turn": 66}]
 	_expect(SCHEDULE.pick(SPRING, 67, flags), "", "second meeting supersedes bus stop")
 	_expect(SCHEDULE.pick("jiyeon_recovery", 81, flags), "", "do not recover after second meeting")
+	reads.clear()
+	flags.twenty_repair_advance = true
+	flags.twenty_inflated = true
+	_expect(SCHEDULE.pick(SPRING, 64, flags), "", "no old accident follow-up on the repair route")
+	_expect(SCHEDULE.pick("jiyeon_recovery", 81, flags), "", "no duplicate after the missed evening")
+	_expect(SCHEDULE.pick("jiyeon_promises", 74, flags), "", "flag alone cannot schedule an encounter")
+	reads["63"] = [{"event_id":"arc_y2_twenty_receipt","turn":63,"choice_index":1}]
+	for t in [73,74,75]:
+		_expect(SCHEDULE.pick("jiyeon_promises", t, flags), "arc_y2_twenty_bus" if t == 74 else "", "summer re-entry %d" % t)
+	flags.twenty_closed = true
+	_expect(SCHEDULE.pick("jiyeon_promises", 74, flags), "", "closed door stays shut")
+	flags.erase("twenty_closed")
+	flags.jiyeon_shared_phone = true
+	flags.arc_jiyeon_store_seen = true
+	flags.jiyeon_kept_cafe_appointment = true
+	_expect(SCHEDULE.pick("jiyeon_promises", 66, flags), "", "the new receipt supersedes an old invitation")
+	for week in [63,74]:
+		reads[str(week)] = [{"event_id":"arc_y2_twenty_goodbye","turn":week,"choice_index":1}]
+		_expect(SCHEDULE.pick("jiyeon_promises", week+1, flags), "arc_y1_jiyeon_last_table", "next Friday %d" % week)
+		_expect(SCHEDULE.pick("jiyeon_promises", week+2, flags), "", "no second invitation")
+		reads.clear()
 
 
 func _check_asset_milestones() -> void:
