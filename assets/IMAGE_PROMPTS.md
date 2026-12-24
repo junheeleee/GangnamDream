@@ -963,6 +963,7 @@ Move into a restrained medium-close wedding shot containing only Minjun and Daeu
 
 ### wedding_gap_jiyeon_v1.png
 
+- **2026-12-24 하객 명단 재검수** ImageGen 부분 편집 `exec-7c159d94-93fb-4c6e-892c-15680acb1a27.png`. 9029a79661ef에서 지연의 머리와 목만 다시 맞췄다. 새 그림은 정수리와 옆머리를 눌러 c876030e3f84의 머리 크기에 맞추고 턱 아래 여백을 확보했다. 얼굴은 5년 차 초상, 비율은 같은 거리에 선 민준을 참고했다. 기존 원화의 어깨선·의상·이름표·두 남자와 sRGB 정보를 보존했다.
 - **2026-12-24 비율 수정** ImageGen 참고 편집 `exec-c0e8ff2a-cab9-4819-b62a-f2e0075d1d2b.png`. 기존 예식장 구도와 좌석표, 아이보리 정장을 유지하며 5년 차 지연의 초상과 결혼식 아침 그림에 맞춰 좁아진 얼굴과 어깨, 긴 목을 조정했다. 전체 그림을 1280×800으로 적용해 민준의 눈매와 조명에도 미세한 차이가 있다.
 - **최종 경로**: `assets/cg/romance/wedding_gap_jiyeon_v1.png`
 - **초기 생성 원본**: `/Users/junheelee/.codex/generated_images/019ea951-048b-7770-a3e3-ff333c6843da/exec-2d977509-6eb6-47c6-86af-a7537e947cf3.png`

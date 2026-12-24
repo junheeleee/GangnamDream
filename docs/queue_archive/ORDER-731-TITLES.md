@@ -2118,3 +2118,13 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - [x] 1280×800에서 아버지 생존·별세와 현수 재연락 여부 네 경로를 다섯 언어로 확인했다. `gap`, `guest_list`, `gap_decision`의 60장면 모두 `wedding_gap_jiyeon_v1.png`다. 원고를 받은 여섯 칸은 반영했다. 후속 하객 명단은 이름표만 보이고 볼펜과 종이 명단은 보이지 않는다. 원고 대기 중이다.
 - 원고 전달 위치는 `arc_jiyeon_wedding_guest_list`와 `arc_jiyeon_wedding_guest_list_father_passed` 각각 `description`, `description_if_known/hyunsu_reconnected`, `choices/0/text`, `choices/0/result_text`다. 한국어와 일본어는 `locale/jiyeon_speech.json`의 `jiyeon_plain_speech` 아래 같은 사건의 `description`, `known/hyunsu_reconnected`, `text0`, `result_text0`도 함께 검토한다. 아버지의 빈자리와 현수의 재연락은 유지한다.
 - 근거는 `build/schedule731/habits73` 아래 complete, verified-order.log, raw.json, frequency.md, review.html, handback.md, second/freshscore, second/offers, branch/tests.log에 남겼다. 다음은 원격 검사 통과 후 지연 「20분」 본편 연결이다.
+
+### 2026-12-24 [~] 착수 · 예식장 인물 비율 재검토
+
+- 예식장 하객 명단에서 지연의 어깨와 주변을 그대로 두고 머리와 목만 다시 맞춘다. c876030e3f84와 9029a79661ef, 후보를 세 장면의 실제 크기로 대조한 뒤 적용한다. 대상은 assets/cg/romance/wedding_gap_jiyeon_v1.png, assets/IMAGE_PROMPTS.md, docs/ART_AI_AUDIT.md, docs/ASSET_CONTINUITY_CHECKLIST.md와 진행 기록이다.
+
+### 2026-12-24 [x] 예식장 하객 명단 · 지연
+
+- 0f84e7792. 기존 어깨선과 옷깃을 유지하고 옆머리와 정수리의 부피를 줄였다. 1280×800에서 정수리 y≈133, 턱 y≈213, 테이블 y≈425다. 머리 높이는 86→80px, 테이블까지 약 3.65배다. 같은 거리에 선 민준과 비교했다. 전신과 무릎 위 장면의 체격 비교법을 ASSET_CONTINUITY_CHECKLIST에 추가했다.
+- 적용 전 실제 게임에서 이전 c876030e3f84, 수정 전 9029a79661ef, 최종 62dc408b02a7을 나란히 대조했다. 첫 시험의 색상 정보 때문에 민준 얼굴 주위에 사각 경계가 나타나 폐기했다. 최종 파일은 기존 sRGB를 유지한다. 하객 명단과 앞뒤 장면 한국어 22쌍 모두 지연 머리와 목 주변 밖의 픽셀 차이 0. 볼펜과 명단을 쓰는 문장은 원고 대기 상태를 유지한다.
+- build/schedule731/jiyeon74의 review.html, game-candidate, final-measure.log, diff-game.log, screens.log와 tests.log. 아버지 생존·별세와 현수 연락 여부에 따라 다섯 언어 네 경로에서 60장면을 실행했다. 328장 중 같은 연출 단계의 인물 영역을 비교했고 차이가 없었다. 영향 검사 15개 통과.
