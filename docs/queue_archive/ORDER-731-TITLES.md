@@ -1904,3 +1904,7 @@ PR #122의 926c4c6a7에서 받은 PLAYED2 문서와 event_texts4는 ff0b0b2a8에
 부모님과 헤어지는 장소, 첫차를 타는 순서, 57주 답장과 전철 이동, 96주 병실에서 돌아오는 장면의 배경 전환을 새 문단에 맞췄다. 57주 영어의 작은따옴표 안 답장도 입력 연출에 나온다. 96주는 직전 본문의 저장 10건을 포함해 도착 전후와 언어 전환을 확인했다. 3년 차 재직 중인 판의 출근 문구도 확인했다. 번역·분량·등급 목록을 갱신했다. arc_goal_vertigo의 영어 소등 장면은 성적 묘사가 아니다.
 
 build/schedule731/played59 아래 content-final.log, combined.json, focus1·focus2·focus5, layout-final, review.html에 근거를 남겼다. 본문과 결과 98칸, 선택지 23칸을 5개 언어, 1280×720·1280×800·1920×1080, 세 가지 글자 크기로 검사했다. 총 5,445건에서 잘림은 없었다. 1280×800에서 본문과 선택지 화면 155장을 따로 찍었다. 장면별 검증이며 240주 완주 횟수에는 더하지 않았다.
+
+### 2026-12-24 [~] 착수 · 재혁과 대출 서류
+
+PR #122 ff0b0b2a8의 PLAYED3 두 파일을 「같은 내무반」과 분기별로 대조한다. 각 언어의 content/events 계열 arc_events, arc_midgame, arc_h2_beats, arc_drama, story_events, arc_chapter_themes와 locale/year_five_choices.json, content/meta/scene_presuppositions.json 및 관련 번역·분량·등급 원장과 작업 기록이 대상이다. 이전 27편과 약 인용은 확인만 한다. 게임 조건과 수치는 보존한다.
