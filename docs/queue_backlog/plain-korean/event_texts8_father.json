@@ -1,0 +1,67 @@
+{
+ "arc_father_passing": {
+  "/description": {
+   "ko": "병동에서 전화가 왔다. 간호사는 새벽에 아버지 상태가 급격히 나빠졌다고 했다. 처치를 이어 갔지만 끝내 숨을 거두셨다고.\n\n{name}이 시각을 되물었다. 간호사는 숫자를 천천히 다시 불러 주었다. “오실 수 있을 때 병동으로 와 주세요.”\n\n통화가 끊겼다. 화면이 꺼지기도 전에 미팅 시작 알림이 떴다.",
+   "en": "The ward called. His father had taken a sudden turn before dawn, the nurse said. They had kept treating him, but he had died.\n\n{name} asked what time. The nurse repeated it slowly. “Come to the ward when you can.”\n\nThe call ended. Before the screen could even go dark, a reminder came up. His meeting was about to start.",
+   "ja": "病棟から電話が来た。明け方に父の容体が急変したと看護師は言った。処置を続けたが、息を引き取ったという。\n\n{name}は時刻を聞き返した。看護師は数字をゆっくり繰り返した。「来られる時に病棟へお越しください」\n\n電話が切れた。画面が消えるより先に、会議の開始を知らせる通知が出た。",
+   "zh-CN": "病房打来电话。护士说，父亲的病情在天亮前突然恶化。他们一直在抢救，人还是走了。\n\n{name}又问了一遍时间。护士慢慢重复了那几个数字。“您方便的时候来一趟病房。”\n\n电话挂断了。屏幕还没暗下去，会议开始的提醒就跳了出来。",
+   "zh-TW": "病房打來電話。護理師說，父親的病情在天亮前突然惡化。他們一直急救，人還是走了。\n\n{name}又問了一遍時間。護理師慢慢重複了那幾個數字。「您方便的時候來一趟病房。」\n\n電話掛斷了。螢幕還沒暗下去，會議開始的提醒就跳了出來。"
+  },
+  "/description_if_moral/black": {
+   "ko": "병동에서 전화가 왔다.\n간호사는 새벽에 아버지 상태가 급격히 나빠졌고, 끝내 숨을 거두셨다고 했다. 통화 중인 화면에 곧 시작할 미팅 알림이 떴다.\n\n어떤 열차를 타도 이미 늦었다. 미팅에는 아직 늦지 않았다. {name}은 그 계산을 벌써 끝낸 자기가 무서웠다.",
+   "en": "The ward called.\nThe nurse said his father had suddenly gotten worse before dawn and had passed away. While they were still talking, a reminder came up for the meeting about to start.\n\nWhatever train he took, he was already too late. He wasn't too late for the meeting. It frightened {name} that he had already worked that out.",
+   "ja": "病棟から電話が来た。\n看護師は、明け方に父の容体が急に悪くなり、息を引き取ったと言った。通話中の画面に、もうすぐ始まる会議の通知が出た。\n\nどの列車に乗っても、もう遅い。会議にはまだ間に合う。{name}は、もうその計算を終えている自分が怖かった。",
+   "zh-CN": "病区打来电话。\n护士说，父亲天亮前病情突然恶化，还是走了。通话的画面上，跳出了会议即将开始的提醒。\n\n坐哪趟车，都已经来不及了。会议倒还来得及。{name}发现自己已经算完了这笔账，他害怕起来。",
+   "zh-TW": "病區打來電話。\n護士說，父親天亮前病情突然惡化，還是走了。通話的畫面上，跳出了會議即將開始的提醒。\n\n坐哪趟車，都已經來不及了。會議倒還來得及。{name}發現自己已經算完了這筆帳，他害怕起來。"
+  },
+  "/description_if_moral/white": {
+   "ko": "병동에서 전화가 왔다.\n“아버님께서요.” 간호사는 그렇게 말을 꺼냈다. 새벽에 상태가 급격히 나빠졌고, 끝내 숨을 거두셨다고 했다.\n\n“오실 수 있을 때 병동으로 와 주세요.”\n\n어떤 열차를 타도 이미 늦었다. 그래도 {name}은 제일 빠른 창원행이 몇 시인지부터 생각했다.",
+   "en": "The ward called.\n\"It's about your father,\" the nurse began. He had suddenly gotten worse before dawn and had passed away.\n\n\"Please come to the ward when you can.\"\n\nWhatever train he took, he was already too late. Still, the first thing {name} thought of was when the next train to Changwon left.",
+   "ja": "病棟から電話が来た。\n「お父さまが」。看護師はそう切り出した。明け方に容体が急に悪くなり、息を引き取ったという。\n\n「来られるときに病棟へお越しください」\n\nどの列車に乗っても、もう遅い。それでも{name}は、一番早いチャンウォン行きが何時なのかをまず考えた。",
+   "zh-CN": "病区打来电话。\n“您父亲他……”护士这样开了口。天亮前病情突然恶化，还是走了。\n\n“您方便的时候来一趟病区。”\n\n坐哪趟车，都已经来不及了。可{name}先想到的，还是最早去昌原的车是几点。",
+   "zh-TW": "病區打來電話。\n「您父親他……」護士這樣開了口。天亮前病情突然惡化，還是走了。\n\n「您方便的時候來一趟病區。」\n\n坐哪趟車，都已經來不及了。可{name}先想到的，還是最早去昌原的車是幾點。"
+  },
+  "/description_if_known/called_father_on_ktx": {
+   "ko": "병동에서 전화가 왔다.\n간호사는 새벽에 아버지 상태가 급격히 나빠졌고, 끝내 숨을 거두셨다고 했다.\n\n창원에서 서울로 올라오던 KTX에서 아버지에게 전화했던 날이 떠올랐다. 그날 아버지는 숨이 차면서도 {name}의 말을 끝까지 들어 주었다.\n\n휴대폰을 쥔 손에 힘이 들어갔다.",
+   "en": "The ward called.\nThe nurse said his father had suddenly gotten worse before dawn and had passed away.\n\nHe remembered the day he called his father from the KTX, on the way up from Changwon to Seoul. Short of breath as he was, his father had listened to {name} to the end.\n\nHis hand tightened around the phone.",
+   "ja": "病棟から電話が来た。\n看護師は、明け方に父の容体が急に悪くなり、息を引き取ったと言った。\n\nチャンウォンからソウルへ上るKTXの中で、父に電話した日のことが浮かんだ。あの日、父は息を切らしながらも{name}の話を最後まで聞いてくれた。\n\nスマホを握る手に力が入った。",
+   "zh-CN": "病区打来电话。\n护士说，父亲天亮前病情突然恶化，还是走了。\n\n他想起从昌原回首尔的KTX上，给父亲打电话的那天。那天父亲虽然喘着，还是把{name}的话听到了最后。\n\n握着手机的手，攥紧了。",
+   "zh-TW": "病區打來電話。\n護士說，父親天亮前病情突然惡化，還是走了。\n\n他想起從昌原回首爾的KTX上，給父親打電話的那天。那天父親雖然喘著，還是把{name}的話聽到了最後。\n\n握著手機的手，攥緊了。"
+  },
+  "/description_if_known/did_not_call_father_on_ktx": {
+   "ko": "병동에서 전화가 왔다.\n간호사는 새벽에 아버지 상태가 급격히 나빠졌고, 끝내 숨을 거두셨다고 했다.\n\n창원에서 서울로 올라오던 KTX에서 아버지 번호를 찾아 놓고 걸지 않았던 게 떠올랐다. 옆자리 사람이 잠든 것까지 기억나는데, {name}은 끝내 통화 버튼을 누르지 않았다.",
+   "en": "The ward called.\nThe nurse said his father had suddenly gotten worse before dawn and had passed away.\n\nHe remembered the KTX up from Changwon to Seoul, when he had found his father's number and not called it. He even remembered the person asleep in the next seat, but {name} never pressed the call button.",
+   "ja": "病棟から電話が来た。\n看護師は、明け方に父の容体が急に悪くなり、息を引き取ったと言った。\n\nチャンウォンからソウルへ上るKTXの中で、父の番号を出しておきながらかけなかったことが浮かんだ。隣の席の人が眠っていたことまで覚えているのに、{name}は最後まで発信ボタンを押さなかった。",
+   "zh-CN": "病区打来电话。\n护士说，父亲天亮前病情突然恶化，还是走了。\n\n他想起从昌原回首尔的KTX上，找出了父亲的号码，却没有打。连邻座的人睡着了他都记得，可{name}到最后也没有按下拨号键。",
+   "zh-TW": "病區打來電話。\n護士說，父親天亮前病情突然惡化，還是走了。\n\n他想起從昌原回首爾的KTX上，找出了父親的號碼，卻沒有打。連鄰座的人睡著了他都記得，可{name}到最後也沒有按下撥號鍵。"
+  },
+  "/description_if_known/father_knew_i_came": {
+   "ko": "병동에서 전화가 왔다.\n\n아버지는 새벽에 상태가 나빠져 끝내 숨을 거두셨다고 했다.\n\n가족 앨범에 넣어 둔 승차권과 약봉지 사진이 떠올랐다. 그날 아버지는 고맙다는 말 대신 {name}의 밥그릇에 생선을 더 놓아 주었다.",
+   "en": "The ward called.\n\nHis father had gotten worse before dawn, they said, and had passed away.\n\nHe thought of the train ticket in the family album, and the photo of the medicine packets. That day, instead of thanking him, his father had put more fish on {name}'s rice.",
+   "ja": "病棟から電話が来た。\n\n父は明け方に容体が悪くなり、息を引き取ったという。\n\n家族のアルバムに入れておいた乗車券と、薬袋の写真が浮かんだ。あの日、父はありがとうと言う代わりに、{name}の茶碗に魚をもう一切れのせてくれた。",
+   "zh-CN": "病区打来电话。\n\n说父亲天亮前病情恶化，还是走了。\n\n他想起放在家庭相册里的车票，和药袋的照片。那天父亲没有道谢，只是往{name}的饭碗里多夹了些鱼。",
+   "zh-TW": "病區打來電話。\n\n說父親天亮前病情惡化，還是走了。\n\n他想起放在家庭相簿裡的車票，和藥袋的照片。那天父親沒有道謝，只是往{name}的飯碗裡多夾了些魚。"
+  },
+  "/description_if_known/father_calls_often": {
+   "ko": "병동에서 전화가 왔다.\n\n아버지는 새벽에 상태가 나빠져 끝내 숨을 거두셨다고 했다.\n\n언젠가부터 아버지가 먼저 전화를 걸어오곤 했다. “어, {name}아. 잘 있나?” 오늘 화면에 뜬 것은 아버지 이름이 아니라 병동 번호였다.",
+   "en": "The ward called.\n\nHis father had gotten worse before dawn, they said, and had passed away.\n\nAt some point his father had started calling first. \"Hey, {name}. Doing all right?\" The name on the screen today wasn't his father's. It was the ward's number.",
+   "ja": "病棟から電話が来た。\n\n父は明け方に容体が悪くなり、息を引き取ったという。\n\nいつからか、父のほうから電話をかけてくるようになっていた。「おう、{name}。元気か」。今日画面に出たのは父の名前ではなく、病棟の番号だった。",
+   "zh-CN": "病区打来电话。\n\n说父亲天亮前病情恶化，还是走了。\n\n不知从什么时候起，父亲会先打电话过来。“喂，{name}啊，还好吧？”今天屏幕上显示的，不是父亲的名字，而是病区的号码。",
+   "zh-TW": "病區打來電話。\n\n說父親天亮前病情惡化，還是走了。\n\n不知從什麼時候起，父親會先打電話過來。「喂，{name}啊，還好吧？」今天螢幕上顯示的，不是父親的名字，而是病區的號碼。"
+  },
+  "/description_if_known/father_debt_felt": {
+   "ko": "병동에서 전화가 왔다.\n\n아버지는 새벽에 상태가 나빠져 끝내 숨을 거두셨다고 했다. 돈이 모일 때마다 {name}은 언젠가 아버지에게 다 갚을 수 있을 거라고 생각했다. 이제는 갚을 사람이 없었다. 화면에는 곧 시작할 미팅 알림이 떠 있었다.",
+   "en": "The ward called.\n\nHis father had gotten worse before dawn, they said, and had passed away. Every time the money added up, {name} had thought that one day he could pay his father back for everything. Now there was no one to pay back. On the screen was a reminder for the meeting about to start.",
+   "ja": "病棟から電話が来た。\n\n父は明け方に容体が悪くなり、息を引き取ったという。金が貯まるたびに{name}は、いつか父に全部返せると思っていた。もう、返す相手がいなかった。画面には、もうすぐ始まる会議の通知が出ていた。",
+   "zh-CN": "病区打来电话。\n\n说父亲天亮前病情恶化，还是走了。每次攒下一点钱，{name}都想，总有一天能把欠父亲的都还上。现在，要还的人不在了。屏幕上，是会议即将开始的提醒。",
+   "zh-TW": "病區打來電話。\n\n說父親天亮前病情惡化，還是走了。每次存下一點錢，{name}都想，總有一天能把欠父親的都還上。現在，要還的人不在了。螢幕上，是會議即將開始的提醒。"
+  },
+  "/choices/1/result_text": {
+   "ko": "미팅 시작까지 28분 남았다. {name}은 지도 앱에서 약속 장소를 찾아보고 가방을 들었다.\n\n택시 기사가 어디로 가느냐고 물었다. {name}은 휴대폰에 뜬 주소를 천천히 읽어 주었다.",
+   "en": "There were 28 minutes until the meeting. {name} looked up the place on his map app and picked up his bag.\n\nThe taxi driver asked where to. {name} slowly read out the address on his phone.",
+   "ja": "会議の開始まで28分。{name}は地図アプリで約束の場所を調べ、鞄を持った。\n\nタクシーの運転手が、どちらまでと聞いた。{name}はスマホに出た住所をゆっくり読み上げた。",
+   "zh-CN": "离会议开始还有28分钟。{name}在地图应用上查了见面的地点，拎起了包。\n\n出租车司机问去哪儿。{name}慢慢念出手机上的地址。",
+   "zh-TW": "離會議開始還有28分鐘。{name}在地圖App上查了見面的地點，拎起了包。\n\n計程車司機問去哪裡。{name}慢慢念出手機上的地址。"
+  }
+ }
+}

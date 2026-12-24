@@ -98,5 +98,11 @@
   "file": "tools/peak_scene_chain_audit.py",
   "before": "(r\"names in the notebook\",), (r\"gain\",), (r\"cost\",), (r\"arrow[^.]{0,55}toward the 3 billion\",), (r\"voices grew small\",), (r\"his own name large on the last line\",), (r\"arrows showed faintly through the cover\",)",
   "after": "(r\"name in the notebook\",), (r\"earned\",), (r\"spent\",), (r\"how much he had made thanks to whom\",), (r\"talked about that day\",), (r\"his own name on the last line, large\",), (r\"closed the notebook\",)"
+ },
+ {
+  "file": "tools/chapter5_human_reject_audit.py",
+  "before": "leaves the order screen closed",
+  "after": "left the order screen closed",
+  "pack": "event_texts8.json"
  }
 ]
