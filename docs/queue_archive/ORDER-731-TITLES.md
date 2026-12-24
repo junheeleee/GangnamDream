@@ -2082,3 +2082,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 1280×800에서 지연의 머리 높이는 약 80픽셀에서 86픽셀이 됐다. 같은 자리에 선 민준은 약 88픽셀이다. 세 사람, 좌석표, 시선, 옷을 유지한 전체 그림을 적용했다. 민준의 눈매와 조명이 미세하게 달라졌다. 기존 원화 c876030e3f84, 적용본 9029a79661ef. 독립 검수 visual_review는 두 초상과 인접 그림 두 장, 실제 화면 164장 중 15장을 비교해 비율과 인물 구분을 승인했다. 화면 전환은 이 독립 검수 범위에서 뺐다.
 - 아버지 생존·별세 두 경로에서 예식장 진입부터 명단과 결정까지 5언어로 30회, 190쪽, 버튼 60개를 확인했다. 원화 검사 10개 통과. 기존과 교체본 모두 손으로 서류를 누르거나 드는 대목에서 지연의 손에 문서가 보이지 않는다. 별도 연출 검토 대상으로 남겼다. 근거는 build/schedule731/jiyeon71의 checkA.log, checkA, impact-final.log와 played70/review.html에 있다.
 - 다음은 이 묶음의 원격 검사를 확인하고, 기존 15판 비교를 유지하며 지연 「20분」 본편 연결을 따로 검증한다.
+
+### 2026-12-24 [~] 착수 · 생일 일주일 전, 편의점과 카페의 회상
+
+- 바로 전 8ce04f1d0의 CI 51579305502는 두 작업과 전체가 통과했다. 사용자 지정 PR #122 f4f794925의 7편 31칸과 지연의 카페 답변 한 칸을 반영한다. 마지막 주 본문·238주 달력의 중복, 이름 교환, 지연의 말투와 장소, 기억한 시점, 예식장의 서류 묘사를 확인한다.
+- 만지는 파일은 content/events 및 en·ja·zh-CN·zh-TW의 arc_drama.json, callback_events_12.json, callback_events_45.json, callback_chapter_themes.json, locale/jiyeon_speech.json, tools/ScreenshotQA.gd, content/meta/full_game_localization.json, tools/full_game_volume_baseline.json과 필요할 경우 content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md다. 작업 기록은 이 파일과 docs/CODEX_QUEUE.md, docs/WORK_LOG.md, CLAUDE.md에 남긴다. 기존 선택·효과·일정표와 예식장 그림 및 대사는 유지한다.
