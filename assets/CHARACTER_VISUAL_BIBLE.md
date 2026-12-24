@@ -34,6 +34,10 @@ This file is the visual canon for recurring characters. It overrides older one-o
 - Kim Minjun: black worn sweatshirt, short messy black hair, no glasses, lean debt-fatigue posture.
 - Kang Hyunsu: chubby but likable 26-27-year-old exam-prep neighbor, round wire-frame glasses, soft round face, messy medium black hair, faded olive-gray zip hoodie, muted burgundy striped shirt, awkward warm half-smile.
 - Choi Jaehyuk: use `npc_jaehyuk_reunion_smile.png` for face, hair and age.
+  Keep a short warm chestnut crop brushed up off his forehead, a broad jaw
+  with a rounded chin, thick straight brows and two dimples. In both photos
+  Minjun is on the left with a dark fringe and a narrower chin. Jaehyuk
+  stands on the right. Check that they read even in a tiny phone preview.
   In the year-three pitch he still looks 34. Match the open eyes, even smile
   and slight fatigue below the eyes in the light gray suit and white shirt.
   In the year-five meeting, keep his gaze level across the table. His cheeks

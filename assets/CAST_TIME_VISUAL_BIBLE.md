@@ -108,8 +108,13 @@ breaking old saves. No time stage is serialized; it is derived from the turn.
 ### Choi Jaehyuk
 
 - Visual age: keep the reunion face at 34 for the year-three pitch. Retain
-  the same black forelock, jaw and eyes in the year-five meeting.
-- Identity locks: open gaze and a smile that lifts both cheeks. The lighter
+  the exposed hairline, short chestnut waves, broad jaw and eyes at the
+  year-five meeting. Both the station and uniform pictures place him on the
+  right with his arm around Minjun. Minjun has a dark fringe and finer chin.
+- Identity locks: open gaze, visible dimples and a smile that lifts both
+  cheeks. A camel coat and scarf mark the reunion. After he gives Minjun
+  his scarf, the bare lapels and cream knit show. At the café he wears a
+  camel overshirt. The lighter
   year-three suit and white shirt match across both portraits and the pitch.
 - Time signal: slight under-eye fatigue at the pitch, then leaner cheeks and
   a plain dark zip jacket in the meeting. Reserve graying hair, heavy lines

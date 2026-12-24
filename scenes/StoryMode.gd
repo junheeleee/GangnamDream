@@ -728,6 +728,9 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 	var focus_col: Color = palette["focus"]
 	var line_col: Color = palette["line"]
 
+	# The station photo is a paragraph background for save compatibility.
+	# Grade the two faces and the scarf as a story illustration on this page.
+	var illustration := has_cg or _event_background_id == REUNION.PRINT
 	if is_instance_valid(_bg_dim):
 		_bg_dim.color = Color("#111216") if (_full_w19_reunion \
 			or _is_w53_network_scene() \
@@ -736,7 +739,7 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 			or str(_current.get("id", "")) == W82_HYUNSU_BUS \
 			or str(_current.get("id", "")) == W205_MINSEO_CALL \
 			or str(_current.get("id", "")) == W117_JAEHYUK_COUNTER) \
-			and _event_background_id.is_empty() else _story_dim_color(has_cg)
+			and _event_background_id.is_empty() else _story_dim_color(illustration)
 	if _story_bg_material:
 		# Reusable locations stay documentary. One-off CGs are the emotional
 		# reward surface, so they keep color until Black-route damage earns its removal.
@@ -748,13 +751,13 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 			or ImageRegistry.FAMILY_TABLE_CUTS.has(_current.get("cg", ""))) \
 			if has_cg else bool(preset.get("authored_exposure", false))
 		_story_bg_material.set_shader_parameter("use_authored_exposure", authored_exposure)
-		var base_desaturation := 0.12 if has_cg else 0.68
-		var black_desaturation := 0.76 if has_cg else 0.32
-		var white_clearance := 0.08 if has_cg else 0.38
+		var base_desaturation := 0.12 if illustration else 0.68
+		var black_desaturation := 0.76 if illustration else 0.32
+		var white_clearance := 0.08 if illustration else 0.38
 		_story_bg_material.set_shader_parameter("desaturation", clampf(base_desaturation + black * black_desaturation - white * white_clearance, 0.04, 1.0))
-		_story_bg_material.set_shader_parameter("brightness", clampf((1.04 if has_cg else 1.06) - black * (0.04 if has_cg else 0.10) + white * 0.06, 0.90, 1.16))
-		_story_bg_material.set_shader_parameter("contrast", clampf((0.98 if has_cg else 1.00) - black * 0.04 + white * 0.04, 0.90, 1.08))
-		_story_bg_material.set_shader_parameter("mid_gamma", clampf((0.96 if has_cg else 0.86) + black * (0.02 if has_cg else -0.08) - white * 0.05, 0.72, 1.04))
+		_story_bg_material.set_shader_parameter("brightness", clampf((1.04 if illustration else 1.06) - black * (0.04 if illustration else 0.10) + white * 0.06, 0.90, 1.16))
+		_story_bg_material.set_shader_parameter("contrast", clampf((0.98 if illustration else 1.00) - black * 0.04 + white * 0.04, 0.90, 1.08))
+		_story_bg_material.set_shader_parameter("mid_gamma", clampf((0.96 if illustration else 0.86) + black * (0.02 if illustration else -0.08) - white * 0.05, 0.72, 1.04))
 		_story_bg_material.set_shader_parameter("tint_amount", clampf(black * 0.07 + white * 0.035, 0.0, 0.12))
 		_story_bg_material.set_shader_parameter("tint_color", Color("#020303").lerp(Color("#f7fbff"), white))
 		_story_bg_material.set_shader_parameter("grain_amount", clampf(0.012 + black * 0.038 - white * 0.009, 0.0, 0.075))
@@ -822,10 +825,6 @@ const SLEEVE_EDGES := {
 	"npc_father_home_y5": Vector4(0.0, 0.0, 0.000, 0.624),
 	"npc_father_past": Vector4(0.000, 0.801, 0.000, 0.596),
 	"npc_father_weak": Vector4(0.042, 0.617, 0.042, 0.588),
-	"npc_jaehyuk": Vector4(0.0, 0.0, 0.042, 0.557),
-	"npc_jaehyuk_normal_y5": Vector4(0.0, 0.0, 0.000, 0.567),
-	"npc_jaehyuk_shadow": Vector4(0.040, 0.591, 0.040, 0.583),
-	"npc_jaehyuk_shadow_y5": Vector4(0.000, 0.657, 0.000, 0.583),
 	"npc_sangchul_normal_y3": Vector4(0.000, 0.683, 0.000, 0.579),
 	"npc_sangchul_normal_y5": Vector4(0.000, 0.762, 0.000, 0.577),
 	"npc_sangchul_serious": Vector4(0.042, 0.741, 0.042, 0.551),
@@ -11888,11 +11887,21 @@ func _hands_on_rule(event_id: String, hook: String, choice_index := -1, hold := 
 			var selected := row.duplicate(true)
 			selected.params.backdrop_path = choice_art[str(choice_index)]
 			return selected
-		if not row.params.has("home_surface"):
+		# The new reunion starts with a call at home. The older save starts
+		# at the stall, where the second picture is the watch on his wrist.
+		var reunion_call := event_id == REUNION.FIRST and _current.has("reunion_replies")
+		if reunion_call and not str(_current.reunion_replies).is_empty():
+			return {} # A resumed reply has already passed the phone.
+		if not reunion_call and not row.params.has("home_surface"):
 			return row
 		var resolved := row.duplicate(true)
+		if reunion_call:
+			resolved.params.home_surface = "phone"
+			resolved.params.images = [
+				"res://assets/interaction/feed_jaehyuk_uniform.jpg", row.params.images.front(),
+			]
 		var overrides: Dictionary = row.get("event_backdrops", {})
-		var homes: Dictionary = HANDS_ON_LOCATIONS.data.home_surfaces[row.params.home_surface]
+		var homes: Dictionary = HANDS_ON_LOCATIONS.data.home_surfaces[resolved.params.home_surface]
 		var housing_key := GameState.get_presentation_home_background_id()
 		if housing_key.is_empty():
 			housing_key = GameState.housing

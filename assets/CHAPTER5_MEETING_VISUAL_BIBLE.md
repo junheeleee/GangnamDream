@@ -36,7 +36,8 @@ meeting, and no separate meeting-attire portrait is registered for reuse.
   tailoring. She is dressed as an equal consent party for this late-night
   meeting, not in her convenience-store uniform, romance wardrobe, or luxury
   businesswear; upright and direct, never pleading or glamorous.
-- Jaehyuk: the reunion face with leaner cheeks, dark zip jacket, light
+- Jaehyuk: keep the exposed hairline, short chestnut waves and broad
+  jaw from the reunion, with slightly leaner cheeks, dark zip jacket, light
   crewneck, one hand resting on the guarantee. His eyes meet Minjun's.
 - Sangchul: salt-and-pepper hair, weathered broker face, practical dark suit;
   grounded rather than frail or triumphant.
@@ -68,9 +69,12 @@ gaze line, the separate document ownership, or the laid-down red pen.
   the station photo and the year-three second expression. Keep the seating
   and positions of the four sets of papers. ImageGen source
   `exec-146abc47-110e-4984-976d-33cf2e14071b.png`.
+- The final face pass uses Jaehyuk's revised reunion and riverside
+  portraits to distinguish him from Minjun. ImageGen source
+  `exec-e89d7721-494f-430c-a197-378d191678d1.png`.
 - Release image: near-exact 16:10 source resized to 1280×800 at
   `assets/cg/y5_three_in_room_v2.png`.
-- Release SHA-256: `13f72a73a5defbabc894662533fc72bc09007c639eb2ebf225721a31fb15f1d9`.
+- Release SHA-256: `1cd4ec82fa411a9b05dc4763e03ac02be747417e852860f0b674b029ce40e4ad`.
 - `assets/cg/y5_three_in_room_v1.png` remains an inactive provenance copy. It is
   not registered because its default convenience-store uniform implies an
   unsupported straight-from-shift arrival and visually weakens Daeun's equal

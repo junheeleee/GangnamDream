@@ -2992,7 +2992,7 @@
         "jaehyuk_friendly"
       ],
       "relative_path": "characters/npc_jaehyuk.png",
-      "resolution": "512x768"
+      "resolution": "1024x1536"
     },
     {
       "kind": "portrait",
@@ -3040,7 +3040,7 @@
         "jaehyuk_shadow"
       ],
       "relative_path": "characters/npc_jaehyuk_shadow.png",
-      "resolution": "512x768"
+      "resolution": "1024x1536"
     },
     {
       "kind": "portrait",

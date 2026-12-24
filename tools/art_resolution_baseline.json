@@ -71,9 +71,9 @@
         "severe": 31
       },
       "Portrait": {
-        "native": 52,
+        "native": 54,
         "light": 2,
-        "medium": 59,
+        "medium": 57,
         "heavy": 0,
         "severe": 0
       },
@@ -6915,16 +6915,16 @@
         "jaehyuk_cornered",
         "jaehyuk_friendly"
       ],
-      "width": 512,
-      "height": 768,
+      "width": 1024,
+      "height": 1536,
       "alpha": true,
       "scale": {
-        "1080p": 1.0,
-        "4k": 2.0
+        "1080p": 0.5,
+        "4k": 1.0
       },
       "band": {
         "1080p": "native",
-        "4k": "medium"
+        "4k": "native"
       }
     },
     "assets/characters/npc_jaehyuk_normal_y3.png": {
@@ -7017,16 +7017,16 @@
       "ids": [
         "jaehyuk_shadow"
       ],
-      "width": 512,
-      "height": 768,
+      "width": 1024,
+      "height": 1536,
       "alpha": true,
       "scale": {
-        "1080p": 1.0,
-        "4k": 2.0
+        "1080p": 0.5,
+        "4k": 1.0
       },
       "band": {
         "1080p": "native",
-        "4k": "medium"
+        "4k": "native"
       }
     },
     "assets/characters/npc_jaehyuk_shadow_y3.png": {

@@ -3,7 +3,7 @@ extends Node
 ## Sample the neutral indoor Gangnam Ink transfer before spatial grain and edge burn.
 const ROOT := "res://assets/interaction/"
 const LOCATIONS: JSON = preload("res://content/meta/hands_on_locations.json")
-const PHONE_MEDIA := ["feed_car", "feed_home", "feed_honeymoon", "feed_jaehyuk_watch", "feed_jaehyuk_profile"]
+const PHONE_MEDIA := ["feed_car", "feed_home", "feed_honeymoon", "feed_jaehyuk_watch", "feed_jaehyuk_profile", "feed_jaehyuk_uniform"]
 const PROPS := preload("res://scenes/ui/FirstYearObjectInsert.gd")
 const PHONE := preload("res://scenes/ui/DecisionPhone.gd")
 # Objects photographed for a story scene use the light of that specific place.
