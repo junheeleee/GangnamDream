@@ -7,13 +7,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "요즘은 한 달에 두 번 아버지와 통화한다. 할 말이 없는 날에도 날씨 얘기는 하고 끊는다.",
-    "en": "These days he calls his father twice a month. Even when there’s nothing to say, they talk about the weather before hanging up.",
-    "ja": "最近は月に二回、父と電話で話す。話すことがない日でも、天気の話くらいはしてから切る。",
-    "zh-CN": "现在每个月和父亲通两次电话。没什么可说的日子，也会聊几句天气再挂。",
-    "zh-TW": "現在每個月和父親通兩次電話。沒什麼可說的日子，也會聊幾句天氣再掛。"
+    "ko": "아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.",
+    "en": "He calls his father twice a month now. The calls aren’t long, but they never stop.",
+    "ja": "父とは今では月に二度通話する。短いけれど、途切れることはない。",
+    "zh-CN": "现在每个月和父亲通两次电话。时间不长，联系却一直没断。",
+    "zh-TW": "現在每個月和父親通兩次電話。聊得不長，聯繫卻沒有斷。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -22,13 +22,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "아버지가 돌아가셨다는 소식을 듣고도 그날은 미팅에 갔다. 5백만원이 입금된 걸 확인하고 나서야 병동 번호를 다시 찾았다.",
-    "en": "He heard that his father had died, and went to the meeting anyway. Only after checking that 5 million won had come in did he look up the ward’s number again.",
-    "ja": "父が亡くなったと聞いても、その日は商談に行った。500万ウォンの入金を確かめてから、ようやく病棟の番号をもう一度探した。",
-    "zh-CN": "听到父亲去世的消息，他那天还是去谈了生意。确认500万韩元到账以后，才重新去找病房的电话号码。",
-    "zh-TW": "聽到父親去世的消息，他那天還是去談了生意。確認500萬韓元到帳以後，才重新去找病房的電話號碼。"
+    "ko": "사망 소식을 듣고도 그날은 거래를 택했다. 입금된 5백만원을 확인하고 병동 번호를 다시 찾았다.",
+    "en": "He heard that his father had died, and still chose the deal that day. He checked the deposit of 5 million won, then looked up the ward’s number again.",
+    "ja": "死亡の知らせを聞いても、私はその日、取引を選んだ。振り込まれた500万ウォンを確認し、病棟の番号をもう一度探した。",
+    "zh-CN": "得知父亲去世后，那天我仍选择了交易。我确认了500万韩元的入账，又找出了病区的号码。",
+    "zh-TW": "那天聽到死訊，我還是選了交易。確認500萬韓元入帳後，我又找出病房的號碼。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -37,13 +37,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "아버지가 돌아가셨다는 소식을 듣고 창원행 열차를 탔다. 병실은 이미 비어 있었다. 거기 한참 앉아 있다가 서울로 돌아왔다.",
-    "en": "He heard that his father had died and took the train to Changwon. The hospital room was already empty. He sat there for a long time before going back to Seoul.",
-    "ja": "父が亡くなったと聞いて、昌原行きの列車に乗った。病室はもう空だった。そこに長いこと座ってから、ソウルに戻った。",
-    "zh-CN": "听到父亲去世的消息，他坐上了去昌原的列车。病房已经空了。他在那里坐了很久，才回首尔。",
-    "zh-TW": "聽到父親去世的消息，他坐上了去昌原的列車。病房已經空了。他在那裡坐了很久，才回首爾。"
+    "ko": "사망 소식을 들은 뒤 창원행 열차를 탔다. 빈 병실에 한참 앉아 있다가 돌아왔다.",
+    "en": "He took the train to Changwon after he heard that his father had died. He sat in the empty hospital room for a long time before he came back.",
+    "ja": "死亡の知らせを聞いてから、私はチャンウォン行きの列車に乗った。空の病室に長いあいだ座ってから、帰ってきた。",
+    "zh-CN": "得知父亲去世后，我搭上了开往昌原的列车。在空病房里坐了很久，才回来。",
+    "zh-TW": "聽到死訊後，我搭上開往昌原的列車。在空病房裡坐了很久，才回來。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -52,13 +52,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "아버지가 돌아가신 뒤 창원에 한 번 내려갔다. 아버지가 쓰시던 방에 한참 앉아 있었다.",
-    "en": "After his father died, he went down to Changwon once. He sat for a long time in the room his father used to use.",
-    "ja": "父が亡くなったあと、昌原に一度帰った。父が使っていた部屋に、長いこと座っていた。",
-    "zh-CN": "父亲去世后，他回过一次昌原，在父亲住过的房间里坐了很久。",
-    "zh-TW": "父親去世後，他回過一次昌原，在父親住過的房間裡坐了很久。"
+    "ko": "아버지가 떠난 후 창원에 한 번 내려갔다. 아무것도 없는 방에 한참 앉아 있었다.",
+    "en": "After his father died, he went down to Changwon once. He sat for a long time in an empty room.",
+    "ja": "父が亡くなった後、チャンウォンに一度帰った。何もない部屋で長い時間座っていた。",
+    "zh-CN": "父亲去世后，我回过一次昌原。在空无一物的房间里坐了很久。",
+    "zh-TW": "父親過世後，去過昌原一次。在空無一物的房間裡坐了很久。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -67,13 +67,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "밤에 아버지 번호를 누르다 만 적이 많았다. 다음에 하자, 다음에 하자 하다가 5년이 지났다.",
-    "en": "Many nights he started dialing his father’s number and stopped. Next time, he told himself, next time. Five years went by.",
-    "ja": "夜、父の番号を押しかけてやめたことが何度もあった。今度にしよう、また今度にしようと言っているうちに、5年が過ぎた。",
-    "zh-CN": "有很多个晚上，父亲的号码拨到一半又放下了。总想着下次吧，下次吧，5年就这么过去了。",
-    "zh-TW": "有很多個晚上，父親的號碼撥到一半又放下了。總想著下次吧，下次吧，5年就這麼過去了。"
+    "ko": "아버지의 번호를 누르다 만 밤이 많았다. 다음에, 다음에 하다가 5년이 갔다.",
+    "en": "Many nights he started dialing his father’s number and stopped. Next time, next time, he said, and five years went by.",
+    "ja": "父の番号を押す途中でやめた夜が何度もあった。また今度、また今度と思っているうちに5年が過ぎた。",
+    "zh-CN": "很多个夜晚，拨着父亲的号码，却又停了下来。下次，下次，5年就这样过去了。",
+    "zh-TW": "有很多個夜晚，撥父親的號碼撥到一半就停下了。想著下次、下次，5年就過去了。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -97,13 +97,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "“니 아버지가 봤으면 좋아했을 텐데.” 어머니가 그 말을 할 때마다 말을 돌리곤 했다. 이번에는 “그러게요” 하고 대답했다.",
-    "en": "“Your father would have loved to see this.” He used to change the subject whenever his mother said that. This time he said, “Yeah. He would have.”",
-    "ja": "「お父さんが見たら喜んだだろうにね」。母がそう言うたびに、いつも話をそらしていた。今度は「そうだね」と答えた。",
-    "zh-CN": "“你爸要是能看到，该多高兴啊。”以前母亲一说这话，他就岔开话题。这一次，他应了一声：“是啊。”",
-    "zh-TW": "「你爸要是能看到，該多高興啊。」以前母親一說這話，他就岔開話題。這一次，他應了一聲：「是啊。」"
+    "ko": "어머니는 「니 아버지가 봤으면 좋아했을 텐데」라고 하셨다. 이제는 그 말이 아프지 않다.",
+    "en": "His mother said, “Your father would have loved to see this.” The words don’t hurt anymore.",
+    "ja": "母は「お父さんが見たら、きっと喜んだだろう」と言った。今は、その言葉が痛くはない。",
+    "zh-CN": "母亲说「你爸要是看到了，该多高兴啊」。如今，这句话已经不会让我心痛了。",
+    "zh-TW": "母親說：「你爸要是看到了，會很高興吧。」現在，這句話已不再刺痛我。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -127,13 +127,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "제일 힘들던 날에도 지연은 옆에 있었다. “처음부터 돈 보고 만난 거 아니잖아.”",
-    "en": "Even on the worst day, Jiyeon stayed beside him. “I was never with you for the money.”",
-    "ja": "いちばんつらかった日も、ジヨンはそばにいた。「最初から、お金目当てで付き合ったわけじゃないでしょ」",
-    "zh-CN": "最难熬的那天，智妍也陪在他身边。“我从一开始就不是冲着钱跟你在一起的。”",
-    "zh-TW": "最難熬的那天，智妍也陪在他身邊。「我從一開始就不是衝著錢跟你在一起的。」"
+    "ko": "다 무너진 날에도 한지연은 떠나지 않았다. 「처음부터 돈 보고 만난 거 아니잖아.」",
+    "en": "Even the day everything fell apart, Jiyeon didn’t leave. “I was never with you for the money.”",
+    "ja": "すべてが崩れ落ちた日にも、ハン・ジヨンは去らなかった。「最初からお金目当てで付き合ったわけじゃないでしょう。」",
+    "zh-CN": "一切崩塌的那天，韩智妍也没有离开。“我一开始就不是因为钱才和你在一起的啊。”",
+    "zh-TW": "即使在一切崩塌的那天，韓智妍也沒有離開。「從一開始，就不是為了錢才跟你在一起的啊。」"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -142,13 +142,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "지연이 옆 의자를 빼 주며 물었다. “오늘 저녁은 뭐 먹을까?”",
-    "en": "Jiyeon pulled out the chair next to hers. “What should we have for dinner tonight?”",
-    "ja": "ジヨンが隣の椅子を引いて聞いた。「今日の夕飯、何にする？」",
-    "zh-CN": "智妍替他拉开旁边的椅子，问：“今天晚饭吃什么？”",
-    "zh-TW": "智妍替他拉開旁邊的椅子，問：「今天晚餐吃什麼？」"
+    "ko": "한지연은 「그러게, 내 눈이 맞았지」라며 웃었다. 그 옆자리가 강남보다 좋다.",
+    "en": "“See? I was right about you,” Jiyeon said, smiling. He likes the seat beside her better than Gangnam.",
+    "ja": "ハン・ジヨンは「そうでしょう、私の目が確かだったわ」と笑った。その隣の席はカンナムより良い。",
+    "zh-CN": "韩智妍笑着说：“看吧，我的眼光没错。”坐在她身旁，比身在江南更好。",
+    "zh-TW": "韓智妍笑著說：「你看，我的眼光沒錯吧。」在她身邊，比在江南更好。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -172,13 +172,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "지연의 SNS는 가끔 들어가 본다. 사진만 보고 연락은 하지 않는다. 그날 자기가 한 말이 아직도 마음에 걸린다.",
-    "en": "He checks Jiyeon’s social media now and then. He looks at the photos and doesn’t write. What he said to her that day still bothers him.",
-    "ja": "ジヨンのSNSはたまにのぞく。写真を見るだけで、連絡はしない。あの日自分が言ったことが、今も心に引っかかっている。",
-    "zh-CN": "他偶尔会去看智妍的社交账号，只看照片，不联系。那天自己说过的话，到现在还放不下。",
-    "zh-TW": "他偶爾會去看智妍的社群帳號，只看照片，不聯絡。那天自己說過的話，到現在還放不下。"
+    "ko": "한지연의 SNS를 가끔 본다. 연락은 하지 않는다. 그날의 말을 둘 다 기억하니까.",
+    "en": "He checks Jiyeon’s social media sometimes. He doesn’t write. They both remember what was said that day.",
+    "ja": "ハン・ジヨンのSNSをたまに見る。連絡はしない。あの日の言葉を二人とも覚えているから。",
+    "zh-CN": "偶尔会看看韩智妍的社交媒体。不联系她。因为我们两个人都记得那天说过的话。",
+    "zh-TW": "偶爾會看韓智妍的社群動態。沒有聯絡。因為那天說過的話，我們兩人都記得。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -187,13 +187,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "지연과는 더 만날 일이 없었다. 연락처에 이름만 남아 있다.",
-    "en": "He and Jiyeon had no more reason to meet. Only her name is left in his contacts.",
-    "ja": "ジヨンとは、もう会うことがなかった。連絡先に名前だけが残っている。",
-    "zh-CN": "他和智妍再没有什么见面的机会，只剩通讯录里还有她的名字。",
-    "zh-TW": "他和智妍再沒有什麼見面的機會，只剩通訊錄裡還有她的名字。"
+    "ko": "한지연과는 그 이상 가까워지지 못했다. 인연은 거기까지였다.",
+    "en": "He and Jiyeon never grew any closer. That was as far as it went.",
+    "ja": "ハン・ジヨンとはそれ以上近づけなかった。縁はそこまでだった。",
+    "zh-CN": "我和韩智妍没能更亲近。缘分就到这里为止了。",
+    "zh-TW": "和韓智妍沒能再更親近。彼此的緣分就到這裡。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -202,13 +202,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "임상철과는 아직도 연락한다. 부탁할 일이 있을 때만 전화하는데, 상철도 그걸 알면서 받는다.",
-    "en": "He still keeps in touch with Im Sangchul. He only calls when he needs a favor. Sangchul knows that, and picks up anyway.",
-    "ja": "イム・サンチョルとは今も連絡を取っている。電話するのは頼みごとがあるときだけだ。サンチョルもそれをわかっていて出る。",
-    "zh-CN": "他和林相哲现在还有联系，不过只在有事相求的时候才打电话。相哲心里清楚，还是会接。",
-    "zh-TW": "他和林相哲現在還有聯絡，不過只在有事相求的時候才打電話。相哲心裡清楚，還是會接。"
+    "ko": "임상철과는 아직도 연락한다. 필요하면 또 쓸 것이다. 그는 그걸 알면서도 전화를 받는다.",
+    "en": "He still keeps in touch with Im Sangchul. He’ll use him again if he needs to. Sangchul knows that, and picks up anyway.",
+    "ja": "イム・サンチョルとはまだ連絡を取る。必要ならまた使うつもりだ。彼はそれを承知で電話に出る。",
+    "zh-CN": "我和林相哲仍有联系。需要的话，还会再利用他。他明知如此，却依然接我的电话。",
+    "zh-TW": "至今仍和林相哲聯絡。需要的話，還會再利用他。他明知如此，仍會接電話。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -217,28 +217,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "임상철이 아버지 일로 미안해하는 걸 알고 그걸 이용했다. 가끔 그 생각이 나면 마음이 편치 않다.",
-    "en": "He knew Im Sangchul felt guilty about his father, and he used it. When he thinks of that now, it doesn’t sit right with him.",
-    "ja": "イム・サンチョルが父のことで負い目を感じているのを知って、それを利用した。たまに思い出すと、落ち着かない気持ちになる。",
-    "zh-CN": "他知道林相哲因为父亲的事心里有愧，就利用了这一点。偶尔想起来，心里总不是滋味。",
-    "zh-TW": "他知道林相哲因為父親的事心裡有愧，就利用了這一點。偶爾想起來，心裡總不是滋味。"
+    "ko": "임상철의 죄책감은 좋은 지렛대였다. 그 사실이 가끔, 아주 가끔 마음에 걸린다.",
+    "en": "Im Sangchul’s guilt made a good lever. Sometimes, only sometimes, that bothers him.",
+    "ja": "イム・サンチョルの罪悪感は良いレバレッジだった。その事実が時々、本当に稀に、心に引っかかる。",
+    "zh-CN": "林相哲的愧疚，是个好用的筹码。这件事偶尔，极偶尔，也会让我心里不安。",
+    "zh-TW": "林相哲的罪惡感，是很好用的槓桿。想到這件事，偶爾——真的只是偶爾——心裡還是會有些過不去。"
    },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "임상철은 「내가 사람 하나는 잘 본다」며 자기 일처럼 웃었다.",
-    "en": "Im Sangchul laughed as if it were his own. \"I sure know how to read people.\""
-   },
-   "count": 1,
-   "after": {
-    "ko": "소식을 들은 상철은 자기 일처럼 좋아했다. “내가 사람 하나는 잘 본다니까.”",
-    "en": "When Sangchul heard the news, he was as happy as if it were his own. “I told you I know how to read people.”",
-    "ja": "知らせを聞いたサンチョルは、自分のことのように喜んだ。「俺は人を見る目だけは確かなんだって」",
-    "zh-CN": "听到消息，相哲高兴得像是自己的事。“我就说嘛，我看人准得很。”",
-    "zh-TW": "聽到消息，相哲高興得像是自己的事。「我就說嘛，我看人準得很。」"
-   },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -247,13 +232,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "“강남이 뭐라고. 살아 있으면 됐지.” 상철이 그런 말을 하는 건 처음 들었다.",
-    "en": "“Who cares about Gangnam. You’re alive, aren’t you?” He had never heard Sangchul say anything like that before.",
-    "ja": "「カンナムがなんだ。生きてりゃいいんだよ」。サンチョルがそんなことを言うのは初めて聞いた。",
-    "zh-CN": "“江南算什么，人活着就行。”他还是头一回听相哲说这种话。",
-    "zh-TW": "「江南算什麼，人活著就行。」他還是頭一回聽相哲說這種話。"
+    "ko": "임상철은 「강남이 뭐라고. 살아 있으면 된 거야」라고 했다. 처음 듣는 부드러운 목소리였다.",
+    "en": "“Gangnam, who cares,” Im Sangchul said. “You’re alive. That’s enough.” He had never heard that voice so gentle.",
+    "ja": "イム・サンチョルは『カンナムが何だっていうんだ。生きてさえいればいい』と言った。初めて聞く、柔らかな声だった。",
+    "zh-CN": "林相哲说「江南有什么了不起，活着就好」。我第一次听见他用这样温柔的语气说话。",
+    "zh-TW": "林相哲說：「江南算什麼。人活著就好了。」第一次聽見他這麼柔和的聲音。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -277,13 +262,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "상철은 조사를 받은 뒤로 업계에서 보이지 않았다. 둘이 자주 앉던 카페를 지날 때면 가끔 생각이 난다.",
-    "en": "After the investigation, no one in the business saw Sangchul again. Sometimes he thinks of him when he passes the café where the two of them used to sit.",
-    "ja": "サンチョルは取り調べを受けてから、業界で見かけなくなった。二人でよく座ったカフェの前を通ると、たまに思い出す。",
-    "zh-CN": "相哲接受调查以后，就再没在业内露过面。偶尔路过两人常坐的那家咖啡馆，他还会想起相哲。",
-    "zh-TW": "相哲接受調查以後，就再沒在業內露過面。偶爾路過兩人常坐的那家咖啡廳，他還會想起相哲。"
+    "ko": "임상철은 조사를 받고 업계에서 사라졌다. 그 카페 자리가 가끔 생각난다.",
+    "en": "Im Sangchul was investigated and vanished from the business. Sometimes he thinks of that seat in the café.",
+    "ja": "イム・サンチョルは調査を受け、業界から姿を消した。あのカフェの席が時々思い浮かぶ。",
+    "zh-CN": "林相哲接受调查后，从这个行业里消失了。偶尔会想起那家咖啡馆里的座位。",
+    "zh-TW": "林相哲接受調查後，消失在業界。偶爾還會想起咖啡館裡那個位子。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -307,13 +292,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "부동산 앞을 지나다 임상철 사장과 눈이 마주칠 때가 있다. 고개만 숙여 인사하고 지나간다.",
-    "en": "Sometimes he passes the realty office and catches Im Sangchul’s eye. They nod to each other, and he walks on.",
-    "ja": "不動産屋の前を通ると、イム・サンチョル社長と目が合うことがある。頭だけ下げて通り過ぎる。",
-    "zh-CN": "有时路过房产中介，会和林相哲老板对上眼。他点点头打个招呼，就走过去了。",
-    "zh-TW": "有時路過房仲公司，會和林相哲老闆對上眼。他點點頭打個招呼，就走過去了。"
+    "ko": "부동산 앞을 지나면 임상철 사장이 보인다. 목례만 하는 사이로 남았다.",
+    "en": "When he passes the realty office, he sees Im Sangchul. All they do now is nod.",
+    "ja": "不動産の前を通りかかると、イム・サンチョル社長の姿が見えた。軽く会釈を交わす間柄だった。",
+    "zh-CN": "经过房产中介门口时，会看见林相哲老板。如今，我们只剩点头之交。",
+    "zh-TW": "經過房仲店時，會看見林相哲老闆。我們之間，只剩點頭打招呼。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -337,13 +322,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "재혁과는 그 뒤로 연락이 뜸해졌다. 재혁이 아무 조건 없이 도와준 날은 아직도 가끔 생각난다.",
-    "en": "He and Jaehyuk talked less and less after that. He still thinks now and then of the day Jaehyuk helped him and asked for nothing.",
-    "ja": "ジェヒョクとはその後、連絡が減っていった。ジェヒョクが何の条件もつけずに助けてくれた日のことは、今もたまに思い出す。",
-    "zh-CN": "后来他和宰赫的联系渐渐少了。宰赫什么条件都没提就帮了他的那天，他现在偶尔还会想起。",
-    "zh-TW": "後來他和宰赫的聯絡漸漸少了。宰赫什麼條件都沒提就幫了他的那天，他現在偶爾還會想起。"
+    "ko": "최재혁과는 그 뒤로 멀어졌다. 그가 아무 조건 없이 도와줬던 날이 가끔 생각난다.",
+    "en": "He and Jaehyuk drifted apart after that. He still thinks sometimes of the day Jaehyuk helped him and asked for nothing.",
+    "ja": "ジェヒョクとはその後、遠ざかった。彼が何の条件もなく助けてくれた日を、たまに思い出す。",
+    "zh-CN": "那之后，我和崔宰赫渐渐疏远了。偶尔还会想起，他不求任何回报地帮我的那天。",
+    "zh-TW": "後來和崔宰赫漸漸疏遠了。偶爾，會想起他沒有附帶任何條件就幫了我的那天。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -367,13 +352,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "재혁과는 깊이 엮이지 않았다. 그러길 잘했다고 생각한다.",
-    "en": "He never got in too deep with Jaehyuk. He thinks he was right not to.",
-    "ja": "ジェヒョクとは深く関わらなかった。それでよかったと思っている。",
-    "zh-CN": "他没有和宰赫牵扯太深。现在想想，幸好如此。",
-    "zh-TW": "他沒有和宰赫牽扯太深。現在想想，幸好如此。"
+    "ko": "최재혁과는 적당한 거리를 유지했다. 그게 맞았던 것 같다.",
+    "en": "He kept his distance from Jaehyuk. He thinks that was right.",
+    "ja": "ジェヒョクとは適度な距離感を保っていた。それが正しい選択だったと思う。",
+    "zh-CN": "我和崔宰赫保持着适当的距离。想来，那样是对的。",
+    "zh-TW": "和崔宰赫保持著適當的距離。覺得那樣應該沒錯。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -382,13 +367,13 @@
    },
    "count": 1,
    "after": {
-    "ko": "재혁에게서 가끔 전화가 온다. 받는 날도 있고 안 받는 날도 있다.",
-    "en": "Jaehyuk calls now and then. Some days he answers, some days he doesn’t.",
-    "ja": "ジェヒョクからたまに電話が来る。出る日もあれば、出ない日もある。",
-    "zh-CN": "宰赫偶尔会打来电话。有时他接，有时不接。",
-    "zh-TW": "宰赫偶爾會打來電話。有時他接，有時不接。"
+    "ko": "최재혁에게서 가끔 연락이 온다. 받을지 말지는 그때그때 다르다.",
+    "en": "Jaehyuk still calls now and then. Whether he answers depends on the day.",
+    "ja": "ジェヒョクからたまに連絡が来る。受けるかどうかは、その時次第だ。",
+    "zh-CN": "崔宰赫偶尔会联系我。接不接，每次都不一样。",
+    "zh-TW": "崔宰赫偶爾會聯絡。要不要接，每次都不一定。"
    },
-   "anchor_ko_changes": true
+   "anchor_ko_changes": false
   },
   {
    "before": {
@@ -397,11 +382,11 @@
    },
    "count": 1,
    "after": {
-    "ko": "30억을 모아 강남에 집을 샀다. 그 돈을 어떻게 벌었는지 누가 물어도 대답할 수 있었다.",
-    "en": "He saved 3 billion won and bought a home in Gangnam. If anyone asked how he made it, he could tell them.",
-    "ja": "30億ウォンを貯めてカンナムに家を買った。その金をどうやって稼いだのか、誰に聞かれても答えられた。",
-    "zh-CN": "他攒够30亿韩元，在江南买了房。谁问起这钱是怎么挣来的，他都答得上来。",
-    "zh-TW": "他存夠30億韓元，在江南買了房。誰問起這錢是怎麼賺來的，他都答得上來。"
+    "ko": "30억을 쥐고도 자기 손부터 내려다봤다. 부끄러운 돈은 없었다.",
+    "en": "With 3 billion won to his name, he looked down at his own hands first. None of it was money he was ashamed of.",
+    "ja": "30億ウォンを手にしても、まず自分の手を見下ろした。恥じるような金はなかった。",
+    "zh-CN": "手里有了30亿韩元，他先低头看了看自己的手。没有一分钱让他觉得羞愧。",
+    "zh-TW": "手裡有了30億韓元，他先低頭看了看自己的手。沒有一分錢讓他覺得羞愧。"
    },
    "anchor_ko_changes": true
   },
@@ -412,11 +397,11 @@
    },
    "count": 1,
    "after": {
-    "ko": "작은 아이디어로 차린 회사를 팔아 강남에 집을 샀다.",
-    "en": "He sold the company he’d built on one small idea and bought a home in Gangnam.",
-    "ja": "小さなアイデアで始めた会社を売って、カンナムに家を買った。",
-    "zh-CN": "他卖掉靠一个小点子办起来的公司，在江南买了房。",
-    "zh-TW": "他賣掉靠一個小點子辦起來的公司，在江南買了房。"
+    "ko": "작은 아이디어 하나를 들고 강남까지 왔다.",
+    "en": "One small idea took him all the way to Gangnam.",
+    "ja": "小さなアイデアひとつを手に、カンナムまで来た。",
+    "zh-CN": "他带着一个小点子，一路走到了江南。",
+    "zh-TW": "他帶著一個小點子，一路走到了江南。"
    },
    "anchor_ko_changes": true
   },
@@ -427,11 +412,11 @@
    },
    "count": 1,
    "after": {
-    "ko": "5년 만에 30억을 모아 강남에 집을 샀다.",
-    "en": "In five years he saved 3 billion won and bought a home in Gangnam.",
-    "ja": "5年で30億ウォンを貯めて、カンナムに家を買った。",
-    "zh-CN": "他用5年攒够30亿韩元，在江南买了房。",
-    "zh-TW": "他用5年存夠30億韓元，在江南買了房。"
+    "ko": "주머니에 50만원을 넣고 와서, 5년 만에 강남에 닿았다.",
+    "en": "He came with 500,000 won in his pocket. Five years later, he reached Gangnam.",
+    "ja": "50万ウォンをポケットに入れて来て、5年でカンナムにたどり着いた。",
+    "zh-CN": "他兜里揣着50万韩元来到这里，5年后，终于到了江南。",
+    "zh-TW": "他兜裡揣著50萬韓元來到這裡，5年後，終於到了江南。"
    },
    "anchor_ko_changes": true
   },
@@ -447,51 +432,6 @@
     "ja": "コシウォンに住んでいた無職の男が、最初の年に30億ウォンを稼いだ。話しても誰も信じないだろう。",
     "zh-CN": "一个住考试院的无业青年，第一年就挣了30亿韩元。说出去也没人会信。",
     "zh-TW": "一個住考試院的無業青年，第一年就賺了30億韓元。說出去也沒人會信。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "강남 야경보다 병실 천장을 먼저 봤다. 서울은 그런 도시다.",
-    "en": "He saw a hospital ceiling before the Gangnam skyline. Seoul is that kind of city."
-   },
-   "count": 1,
-   "after": {
-    "ko": "강남에 가기 전에 응급실부터 실려 갔다.",
-    "en": "He ended up in the emergency room before he ever got to Gangnam.",
-    "ja": "カンナムに行く前に、救急室に運ばれた。",
-    "zh-CN": "还没去成江南，先被送进了急诊室。",
-    "zh-TW": "還沒去成江南，先被送進了急診室。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "가장 강해야 할 때 마음이 제일 먼저 떠났다",
-    "en": "When he needed to be strongest, his mind left first."
-   },
-   "count": 1,
-   "after": {
-    "ko": "버티고 버티다 병원에 예약 전화를 걸었다.",
-    "en": "He held on as long as he could, then called a clinic for an appointment.",
-    "ja": "耐えに耐えて、病院に予約の電話を入れた。",
-    "zh-CN": "他撑了又撑，最后给医院打了预约电话。",
-    "zh-TW": "他撐了又撐，最後給醫院打了預約電話。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "순자산 마이너스 1억. 몇 번을 다시 눌러도 답은 같았다.",
-    "en": "Net worth below negative 100 million won. Every recalculation gave the same answer."
-   },
-   "count": 1,
-   "after": {
-    "ko": "순자산 마이너스 1억. 계산기를 다시 두드려 봐도 똑같았다.",
-    "en": "Net worth: minus 100 million won. He ran it through the calculator again and got the same number.",
-    "ja": "純資産はマイナス1億ウォン。電卓を叩き直しても同じだった。",
-    "zh-CN": "净资产负1亿韩元。重新按了一遍计算器，还是一样。",
-    "zh-TW": "淨資產負1億韓元。重新按了一遍計算機，還是一樣。"
    },
    "anchor_ko_changes": true
   },
@@ -517,11 +457,11 @@
    },
    "count": 1,
    "after": {
-    "ko": "다은과 헤어졌고, 강남에도 못 갔다.",
-    "en": "He and Daeun split up, and he didn’t make it to Gangnam either.",
-    "ja": "ダウンと別れ、カンナムにも行けなかった。",
-    "zh-CN": "他和多恩分开了，江南也没去成。",
-    "zh-TW": "他和多恩分開了，江南也沒去成。"
+    "ko": "다은을 밀어내고도 강남에 닿지 못했다.",
+    "en": "He pushed Daeun away and still didn’t reach Gangnam.",
+    "ja": "ダウンを遠ざけても、カンナムには届かなかった。",
+    "zh-CN": "他推开了多恩，却还是没能到江南。",
+    "zh-TW": "他推開了多恩，卻還是沒能到江南。"
    },
    "anchor_ko_changes": true
   },
@@ -572,51 +512,6 @@
   },
   {
    "before": {
-    "ko": "차트가 현실이 되고, 현실이 배경이 됐다. 결국 전부를 가져갔다.",
-    "en": "The chart became reality, and reality became background. In the end it took everything."
-   },
-   "count": 1,
-   "after": {
-    "ko": "밥을 먹다가도 차트부터 봤다. 결국 다 잃었다.",
-    "en": "Even in the middle of a meal he checked the chart. In the end he lost it all.",
-    "ja": "ご飯の途中でもチャートを見ていた。結局、全部失った。",
-    "zh-CN": "吃着饭也要先看走势图。最后全赔光了。",
-    "zh-TW": "吃著飯也要先看線圖。最後全賠光了。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "계산기를 뒤집었다. 빚은 그대로였다.",
-    "en": "He turned the calculator face-down. The debt remained."
-   },
-   "count": 1,
-   "after": {
-    "ko": "빚을 갚으려고 또 빚을 냈다.",
-    "en": "He borrowed again to pay back what he’d borrowed.",
-    "ja": "借金を返すために、また借金をした。",
-    "zh-CN": "为了还债，又借了债。",
-    "zh-TW": "為了還債，又借了債。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "30억은 모였다. 네 자리 식탁에는 혼자였다.",
-    "en": "He reached three billion won. At a table for four, he sat alone."
-   },
-   "count": 1,
-   "after": {
-    "ko": "30억을 모았다. 네 명이 앉는 식탁에서 혼자 밥을 먹는다.",
-    "en": "He saved 3 billion won. He eats alone at a table for four.",
-    "ja": "30億ウォンを貯めた。四人掛けの食卓で、ひとりでご飯を食べている。",
-    "zh-CN": "他攒够了30亿韩元，在四人餐桌上一个人吃饭。",
-    "zh-TW": "他存夠了30億韓元，在四人餐桌上一個人吃飯。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
     "ko": "강남이 아닌 더 높은 곳으로 — 정계에 발을 들였다",
     "en": "Not Gangnam, but somewhere higher — he stepped into politics."
    },
@@ -662,51 +557,6 @@
   },
   {
    "before": {
-    "ko": "자산보다 이름이 먼저 강남에 닿았다",
-    "en": "His name reached Gangnam before his assets did."
-   },
-   "count": 1,
-   "after": {
-    "ko": "강남에 집은 없지만, 업계에서는 이름만 대도 알아본다.",
-    "en": "He has no home in Gangnam, but people in the business know his name.",
-    "ja": "カンナムに家はないが、業界では名前を言えば通じる。",
-    "zh-CN": "他在江南没有房子，但在业内一报名字，大家都知道。",
-    "zh-TW": "他在江南沒有房子，但在業內一報名字，大家都知道。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "30억을 쥐었다. 입성한 강남 아파트에 아무도 없었다.",
-    "en": "He held three billion won. But the Gangnam apartment he walked into was empty."
-   },
-   "count": 1,
-   "after": {
-    "ko": "강남에 집을 샀는데, 보여 줄 사람이 없었다.",
-    "en": "He bought a home in Gangnam and had no one to show it to.",
-    "ja": "カンナムに家を買ったのに、見せる相手がいなかった。",
-    "zh-CN": "在江南买了房，却没有人可以带来看看。",
-    "zh-TW": "在江南買了房，卻沒有人可以帶來看看。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "최재혁의 방식으로 강남에 입성했다. 거울을 자주 피하게 됐다.",
-    "en": "He entered Gangnam the Choi Jaehyuk way. He started avoiding mirrors."
-   },
-   "count": 1,
-   "after": {
-    "ko": "재혁처럼 벌어서 강남에 집을 샀다. 아버지가 대단하다고 하는데 웃을 수가 없었다.",
-    "en": "He made his money the way Jaehyuk does and bought a home in Gangnam. His father told him how impressive it was, and he couldn’t smile.",
-    "ja": "ジェヒョクのようなやり方で稼いで、カンナムに家を買った。父に「たいしたもんだ」と言われても、笑えなかった。",
-    "zh-CN": "他用宰赫那种办法挣了钱，在江南买了房。父亲夸他了不起，他却笑不出来。",
-    "zh-TW": "他用宰赫那種辦法賺了錢，在江南買了房。父親誇他了不起，他卻笑不出來。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
     "ko": "30억보다 소중한 것을 알게 됐다. 그게 다은이었다.",
     "en": "He learned what mattered more than three billion won. It was Daeun."
    },
@@ -722,61 +572,16 @@
   },
   {
    "before": {
-    "ko": "다른 세계의 사람이 그를 선택했다. 강남은 그렇게 왔다.",
-    "en": "Someone from another world chose him. That was how Gangnam came to him."
-   },
-   "count": 1,
-   "after": {
-    "ko": "강남에 산다. 지연과 함께 사는 집이다.",
-    "en": "He lives in Gangnam now, in the home he shares with Jiyeon.",
-    "ja": "カンナムに住んでいる。ジヨンと暮らす家だ。",
-    "zh-CN": "他现在住在江南，和智妍一起。",
-    "zh-TW": "他現在住在江南，和智妍一起。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
     "ko": "가장 정직한 길이 결국 가장 높은 곳으로 이어졌다",
     "en": "The most honest path led, in the end, to the highest place."
    },
    "count": 1,
    "after": {
-    "ko": "회사를 다니며 10억을 넘게 모았다.",
-    "en": "He kept his job and saved more than 1 billion won.",
-    "ja": "会社に勤めながら、10億ウォン以上を貯めた。",
-    "zh-CN": "他一直在公司上班，攒下了超过10亿韩元。",
-    "zh-TW": "他一直在公司上班，存下了超過10億韓元。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "모두가 실패라 했던 방식으로 서울을 뒤집었다",
-    "en": "He turned Seoul upside down with the method everyone called failure."
-   },
-   "count": 1,
-   "after": {
-    "ko": "남들이 말리던 방법으로 5억을 넘게 모았다.",
-    "en": "He saved more than 500 million won doing what everyone told him not to do.",
-    "ja": "まわりに止められたやり方で、5億ウォン以上を貯めた。",
-    "zh-CN": "他用别人都劝他别用的办法，攒下了超过5亿韩元。",
-    "zh-TW": "他用別人都勸他別用的辦法，存下了超過5億韓元。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "충분히 벌었다. 더 이상 돈을 위해 아침을 팔지 않기로 했다.",
-    "en": "He earned enough. He decided to stop selling his mornings for money."
-   },
-   "count": 1,
-   "after": {
-    "ko": "모아 둔 돈으로 당분간 회사를 쉬기로 했다.",
-    "en": "He had enough saved to take some time off work.",
-    "ja": "貯めた金で、しばらく仕事を休むことにした。",
-    "zh-CN": "靠攒下的钱，他决定先歇一阵子，不去上班了。",
-    "zh-TW": "靠存下的錢，他決定先歇一陣子，不去上班了。"
+    "ko": "월급으로 10억을 넘겼다. 매번 다음 달까지만 버텼다.",
+    "en": "He passed 1 billion won on a salary. Each time, he only held on until the next month.",
+    "ja": "給料で10億ウォンを超えた。毎回、次の月までだけ耐えた。",
+    "zh-CN": "靠工资，他攒下了超过10亿韩元。每次都只想着撑到下个月。",
+    "zh-TW": "靠薪水，他存下了超過10億韓元。每次都只想著撐到下個月。"
    },
    "anchor_ko_changes": true
   },
@@ -792,21 +597,6 @@
     "ja": "会社にも通い、投資も副業もした。夕方の時間は空けておいた。",
     "zh-CN": "他上班，也投资，还做副业。晚上的时间留给了自己。",
     "zh-TW": "他上班，也投資，還做副業。晚上的時間留給了自己。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "성공했다. 그런데 누가 왜 성공했냐고 물으면 대답이 없다.",
-    "en": "He succeeded. But if asked why, he has no answer."
-   },
-   "count": 1,
-   "after": {
-    "ko": "돈은 모았는데, 어디에 쓰고 싶은지 떠오르지 않았다.",
-    "en": "He had the money. He couldn’t think of anything he wanted to spend it on.",
-    "ja": "金は貯まったのに、何に使いたいのか思い浮かばなかった。",
-    "zh-CN": "钱是攒下了，却想不出想花在什么地方。",
-    "zh-TW": "錢是存下了，卻想不出想花在什麼地方。"
    },
    "anchor_ko_changes": true
   },
@@ -852,216 +642,6 @@
     "ja": "登録者が百万人になった。最初の動画の再生回数は43回だった。",
     "zh-CN": "订阅者满了一百万。他第一个视频的播放量是43。",
     "zh-TW": "訂閱者滿了一百萬。他第一個影片的觀看次數是43。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "임상철에게서 아버지 빚을 되찾았다. 강남과 가족, 둘 다 지켰다.",
-    "en": "He reclaimed his father's debt from Im Sangchul. He kept both Gangnam and family."
-   },
-   "count": 1,
-   "after": {
-    "ko": "아버지가 떠안았던 빚을 임상철에게서 받아 냈다. 강남에 집도 샀다.",
-    "en": "He made Im Sangchul pay back the debt his father had been left with. He bought a home in Gangnam, too.",
-    "ja": "父が背負わされた借金を、イム・サンチョルから取り戻した。カンナムに家も買った。",
-    "zh-CN": "父亲背上的那笔债，他从林相哲那里讨了回来。江南的房子也买了。",
-    "zh-TW": "父親背上的那筆債，他從林相哲那裡討了回來。江南的房子也買了。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "다은과 함께 강 너머 강남의 불빛을 본다. 이번엔 혼자가 아니다.",
-    "en": "With Daeun, he watches Gangnam's lights from across the river. This time he isn't alone."
-   },
-   "count": 1,
-   "after": {
-    "ko": "강 건너로 강남 불빛이 보이는 집에서 다은과 산다.",
-    "en": "He lives with Daeun in a home where they can see the lights of Gangnam across the river.",
-    "ja": "川の向こうにカンナムの明かりが見える家で、ダウンと暮らしている。",
-    "zh-CN": "他和多恩住在一起，从家里能望见江对岸江南的灯火。",
-    "zh-TW": "他和多恩住在一起，從家裡能望見江對岸江南的燈火。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "강남은 아직 없었다. 하지만 아버지가 살아있었다.",
-    "en": "There was no Gangnam yet. But his father was alive."
-   },
-   "count": 1,
-   "after": {
-    "ko": "강남에는 못 갔다. 아버지는 무사히 퇴원했다.",
-    "en": "He didn’t make it to Gangnam. His father came home from the hospital.",
-    "ja": "カンナムには行けなかった。父は無事に退院した。",
-    "zh-CN": "没去成江南。父亲平安出院了。",
-    "zh-TW": "沒去成江南。父親平安出院了。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "도박의 바닥에서 올라왔다. 달력에 동그라미 30개. 강남보다 어려운 승리.",
-    "en": "He climbed out of gambling's deepest hole. Thirty circles on the calendar. A victory harder than Gangnam."
-   },
-   "count": 1,
-   "after": {
-    "ko": "도박을 끊었다. 달력에 동그라미가 서른 개를 넘었다.",
-    "en": "He quit gambling. There are more than thirty circles on his calendar.",
-    "ja": "ギャンブルをやめた。カレンダーの丸は三十個を超えた。",
-    "zh-CN": "他戒了赌。日历上的圆圈已经超过三十个。",
-    "zh-TW": "他戒了賭。日曆上的圓圈已經超過三十個。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "강남에 닿지 못한 이야기가 가장 많은 사람에게 닿았다.",
-    "en": "A story that never reached Gangnam reached the most people of all."
-   },
-   "count": 1,
-   "after": {
-    "ko": "강남에 못 간 얘기를 책으로 냈다. 서점 맨 앞에 놓였다.",
-    "en": "He wrote a book about not making it to Gangnam. It went on the front table at the bookstore.",
-    "ja": "カンナムに行けなかった話を本にした。書店のいちばん前に並んだ。",
-    "zh-CN": "他把没去成江南的事写成了书，摆在书店最前面。",
-    "zh-TW": "他把沒去成江南的事寫成了書，擺在書店最前面。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "한자리에 머물지 않았다. 더 나은 사다리로 계속 갈아탔다.",
-    "en": "He never stayed put. He kept switching to a better ladder."
-   },
-   "count": 1,
-   "after": {
-    "ko": "명함이 세 번 바뀌었다. 연봉은 해마다 올랐다.",
-    "en": "His business card changed three times. His salary went up every year.",
-    "ja": "名刺が三回変わった。年俸は毎年上がった。",
-    "zh-CN": "名片换了三次，年薪每年都涨。",
-    "zh-TW": "名片換了三次，年薪每年都漲。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "이직하고, 버텼다. 통장보다 무거운 것들을 들고 5년을 걸었다.",
-    "en": "He switched. He endured. He carried things heavier than his balance for five years."
-   },
-   "count": 1,
-   "after": {
-    "ko": "5년 동안 거의 빠지지 않고 출근했다. 모은 돈은 1억이 안 된다.",
-    "en": "In five years he hardly missed a day of work. He has less than 100 million won to show for it.",
-    "ja": "5年間、ほとんど休まずに出勤した。貯めた金は1億ウォンに届かない。",
-    "zh-CN": "5年里他几乎没缺过勤，攒下的钱还不到1亿韩元。",
-    "zh-TW": "5年裡他幾乎沒缺過勤，存下的錢還不到1億韓元。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "도박의 문 앞에서 멈췄다. 전생의 기억이 발을 붙잡았다.",
-    "en": "He stopped at the gambling door. A memory from a past life held his feet."
-   },
-   "count": 1,
-   "after": {
-    "ko": "도박장 문 앞에서 돌아섰다. 언젠가 거기서 다 잃었던 것 같은 기분이 들었다.",
-    "en": "He turned back at the casino door. He had the feeling he’d lost everything in there once before.",
-    "ja": "賭博場の入口で引き返した。いつかそこで全部失ったことがあるような気がした。",
-    "zh-CN": "他在赌场门口转身走了。总觉得以前在里面输光过一切。",
-    "zh-TW": "他在賭場門口轉身走了。總覺得以前在裡面輸光過一切。"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "숨이 고르게 돌아왔다",
-    "en": "Breathing settled"
-   },
-   "count": 1,
-   "after": {
-    "ko": "계단도 가볍게 올랐다",
-    "en": "Took the stairs easily",
-    "ja": "階段も軽く上れた",
-    "zh-CN": "爬楼梯也不费劲",
-    "zh-TW": "爬樓梯也不費勁"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "하루 끝엔 몸이 무거웠다",
-    "en": "Heavy by day's end"
-   },
-   "count": 1,
-   "after": {
-    "ko": "저녁이면 몸이 무거웠다",
-    "en": "Tired by evening",
-    "ja": "夕方には体が重かった",
-    "zh-CN": "一到晚上就浑身发沉",
-    "zh-TW": "一到晚上就渾身發沉"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "잠 뒤에도 떨림이 남았다",
-    "en": "Trembling after sleep"
-   },
-   "count": 1,
-   "after": {
-    "ko": "자고 나도 손이 떨렸다",
-    "en": "Hands shook even after sleep",
-    "ja": "寝ても手が震えた",
-    "zh-CN": "睡醒了手还在抖",
-    "zh-TW": "睡醒了手還在抖"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "잠이 제때 왔다",
-    "en": "Sleep came on time"
-   },
-   "count": 1,
-   "after": {
-    "ko": "제때 잠들었다",
-    "en": "Fell asleep on time",
-    "ja": "すぐに眠れた",
-    "zh-CN": "按时睡着了",
-    "zh-TW": "按時睡著了"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "생각은 남아도 잠은 왔다",
-    "en": "Sleep came despite thoughts"
-   },
-   "count": 1,
-   "after": {
-    "ko": "생각이 많아도 잠은 잤다",
-    "en": "Slept despite his worries",
-    "ja": "考えごとはあっても眠れた",
-    "zh-CN": "心事不少，但睡得着",
-    "zh-TW": "心事不少，但睡得著"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "생각이 오래 남았다",
-    "en": "Thoughts lingered"
-   },
-   "count": 1,
-   "after": {
-    "ko": "생각이 많아 늦게 잠들었다",
-    "en": "Too many thoughts, fell asleep late",
-    "ja": "考えごとで寝つくのが遅かった",
-    "zh-CN": "想得太多，很晚才睡着",
-    "zh-TW": "想得太多，很晚才睡著"
    },
    "anchor_ko_changes": true
   },
@@ -1122,36 +702,6 @@
     "ja": "あのときダウンを引き止めていたら、どうなっていただろう？",
     "zh-CN": "如果那时候留住了多恩，会怎么样呢？",
     "zh-TW": "如果那時候留住了多恩，會怎麼樣呢？"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "숫자를 보고도 거래를 서두르지 않았다",
-    "en": "Read the numbers without rushing into a trade"
-   },
-   "count": 1,
-   "after": {
-    "ko": "값이 올라도 서둘러 사지 않았다",
-    "en": "Didn’t rush to buy when the price went up",
-    "ja": "値が上がっても、慌てて買わなかった",
-    "zh-CN": "价格涨了也不急着买",
-    "zh-TW": "價格漲了也不急著買"
-   },
-   "anchor_ko_changes": true
-  },
-  {
-   "before": {
-    "ko": "가격표 너머의 위험을 살피기 시작했다",
-    "en": "Began looking past the price tag to the risk"
-   },
-   "count": 1,
-   "after": {
-    "ko": "사기 전에 얼마나 잃을 수 있는지부터 따졌다",
-    "en": "Worked out how much he could lose before he bought",
-    "ja": "買う前に、どれだけ損をしうるかを先に考えた",
-    "zh-CN": "买之前先算清可能会亏多少",
-    "zh-TW": "買之前先算清可能會虧多少"
    },
    "anchor_ko_changes": true
   },
