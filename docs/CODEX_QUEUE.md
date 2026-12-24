@@ -95,7 +95,7 @@
 
 [활성 L3 검수 대기 행 이어보기](CODEX_QUEUE_L3_PENDING.md) <!-- queue-index-include -->
 
-| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [x] [정선 밤샘 회상·동행·지연 20분·예식장 비율](queue_archive/ORDER-731-TITLES.md) |
+| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [~] [결말·수첩·언어 선택·하객 명단](queue_archive/ORDER-731-TITLES.md) |
 
 ### legacy V2 보존선과 본편 M07~M60 관리선
 

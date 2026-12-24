@@ -2160,3 +2160,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - build/schedule731/jeongseon77 아래 red80·green80은 수정 전후 검사다. beforeclock80의 시험 저장 5개를 다섯 언어로 25회 복원했다. restored80은 복원, 늦은 초대, 칩 두 선택과 취소·정산을 합쳐 431항목이다. origdisk80은 이전 코드의 실제 StoryMode에서 두 번째 답을 고른 직후 저장했다. disk80-*와 cold80-*는 수정 후 다른 프로세스에서 이 결과를 다섯 언어로 불러왔다. 잔액과 사건 수가 유지됐고 월말 방문 권한이 열렸다.
 - cold80-*에서 월말 방문 화면을 따로 열고 구경만 한 경우와 준비한 카드로 바카라 한 판을 끝낸 경우를 대조했다. 전자는 손익 0원, 후자는 수수료 반영 후 +95,000원이었다. 다시 저장하고 불러와 81주에 회상 하나만 후보로 주면 후자에서만 선택됐다. 84주에는 다시 뽑히지 않았다. 전체 주차를 새로 플레이한 결과는 아니다.
 - 초기 시험은 단일 장소 메뉴가 닫힐 때 사라진 화면에 재진입해 중단됐다. 다음 시험에서는 같은 저장을 다시 불러온 뒤 두 번째 언어에서 베팅이 처리되지 않았고 즉시 종료할 때 자원이 남았다. 최종 시험은 방문마다 새 화면을 열고 언어별로 독립된 시험 저장에 연결했다. 종료 전 오디오 정리를 마쳐 다섯 언어에서 경고와 오류가 없었다. 제품의 저장·베팅 제한은 유지했다. clock80/impact.log의 영향 검사 92개 통과.
+
+### 2026-12-25 [~] 결말과 월말 수첩 문구, 언어 선택과 하객 이름표
+
+- 착수. 만지는 파일은 scenes/MainGame.gd, systems/MonthCashRecall.gd, tools/chapter4_causal_route_audit.py, autoloads/UIStyle.gd, scenes/SplashScreen.gd, scenes/StartMenu.gd, scenes/StoryMode.gd, locale/ui_{ja,zh-CN,zh-TW}.json, locale/jiyeon_speech.json, 다섯 언어의 arc_jiyeon_married.json, content/meta/full_game_localization.json과 관련 생성 원장, docs/DECISIONS.md, 이 기록, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, CLAUDE.md.
+- PR #122의 977a8e768에서 52개와 영어 검사 두 줄, 하객 명단 14번 두 파일만 사용한다. b67c74ced의 게임 내 언어 선택 고지 제거를 반영하며 상점 고지와 기존 원고는 보존한다.
