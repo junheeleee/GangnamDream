@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- Claude: 너무 풀어 쓴 문장을 원문과 대조해 61칸을 5개 국어로 되살림(`plain-korean/event_texts15.json`, 사용자 지적). 기준과 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-RESTORE-2026-12-25.md`.
 - Claude: 결말 화면의 인물 후일담·한 줄 요약·몸과 밤 기록·다음 회차 힌트, 월말 수첩 문구 52개를 5개 국어로 다시 씀(처음 82개에서 뜻이 통하는 비유는 원문으로 되돌림, 사용자 지적). 코드 안 문자열이라 빠져 있던 자리. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-ENDING-UI-2026-12-25.md`.
 - Claude: 결혼식 하객 명단 8칸을 그림의 이름표에 맞춤(`plain-korean/event_texts14.json`). 습관 장면 반복 횟수는 옛 빌드 기준이었음을 바로잡음.
 - Claude: 옛 빌드에서 한 판에 최대 24번 나오던 습관 장면(경마·투자·카지노·홀덤) 8개를 5개 국어로 다시 쓰고 본문 가짓수를 늘림. 결혼식 문장 6칸은 그림의 이름표에 맞춤. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-HABITS-2026-12-25.md`.
