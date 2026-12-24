@@ -963,10 +963,11 @@ Move into a restrained medium-close wedding shot containing only Minjun and Daeu
 
 ### wedding_gap_jiyeon_v1.png
 
+- **2026-12-24 비율 수정** ImageGen 참고 편집 `exec-c0e8ff2a-cab9-4819-b62a-f2e0075d1d2b.png`. 기존 예식장 구도와 좌석표, 아이보리 정장을 유지하며 5년 차 지연의 초상과 결혼식 아침 그림에 맞춰 좁아진 얼굴과 어깨, 긴 목을 조정했다. 전체 그림을 1280×800으로 적용해 민준의 눈매와 조명에도 미세한 차이가 있다.
 - **최종 경로**: `assets/cg/romance/wedding_gap_jiyeon_v1.png`
-- **최종 생성 원본**: `/Users/junheelee/.codex/generated_images/019ea951-048b-7770-a3e3-ff333c6843da/exec-2d977509-6eb6-47c6-86af-a7537e947cf3.png`
+- **초기 생성 원본**: `/Users/junheelee/.codex/generated_images/019ea951-048b-7770-a3e3-ff333c6843da/exec-2d977509-6eb6-47c6-86af-a7537e947cf3.png`
 - **탈락 원본**: `exec-6a829914...`은 하객 명단/카드 대비가 하단 UI에 가려져 탈락.
-- **최종 프롬프트**:
+- **초기 프롬프트**:
 
 ```text
 Stage a pre-decision wedding-scale negotiation in an empty prepared five-star Seoul hotel ballroom, not a proposal or completed ceremony. From behind Jiyeon's older navy-suited father, show Jiyeon in a tailored ivory planning suit and black silk inner layer watching him with controlled tension; her long black waves, sharp eyes, and geometric earrings preserve her canonical identity. Minjun stands beside her in an inexpensive fitted charcoal suit, looking down at exactly three blank groom-side invitation cards. Contrast those with a visibly larger group of blank bride-side cards and the grand aisle beyond. Keep all faces, hands, and unequal card groups above the lower 34% UI-safe area. No bridal gown, choice outcome, readable names, brands, villain gesture, lens gaze, extra named person, or text.
