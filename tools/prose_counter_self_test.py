@@ -30,11 +30,21 @@ def run():
             "snowflakes": sources["arc_year2_close"]["description"],
             "pen_click": sources["arc_year2_close"]["description_if_known"]["year1_numb"],
             "list_three": sources["arc_year2_close"]["description_if_known"]["jaehyuk_stood_up"]}
-    # The revised call removed the figurative span. Exercise the old classifier
-    # below as a compatibility fixture, and the shipped text independently.
-    for kind in ("snowflakes", "pen_click", "list_three"):
-        check(live[kind] == audit.SOURCE_PROSE_RECALL[kind], "current source: " + kind)
+    # Keep the five original classifiers below as compatibility fixtures.
+    # Current copy may change: test the live variants in both locales, not
+    # byte equality with the sentences which originally exercised the parser.
     for locale in ("zh-CN", "zh-TW"):
+        closes = {r["id"]: r for r in json.loads(
+            (ROOT / f"content/events_{locale}/arc_year_close.json").read_text())}
+        for path in (("description",), ("description_if_known", "year1_numb"),
+                     ("description_if_known", "jaehyuk_stood_up")):
+            original, translated = sources["arc_year2_close"], closes["arc_year2_close"]
+            for piece in path:
+                original, translated = original[piece], translated[piece]
+            key = "events:arc_year2_close:/" + "/".join(path)
+            check(not audit.validate_text(locale, key, original, translated), locale + "/" + key)
+            check(bool(audit.validate_text(locale, key, original, translated + " 17公里。")),
+                  "invented distance: " + key)
         calls = {r["id"]: r for r in json.loads(
             (ROOT / f"content/events_{locale}/arc_hyunsu.json").read_text())}
         for event in ("hyunsu_year5_call", "hyunsu_year5_call_father_passed"):

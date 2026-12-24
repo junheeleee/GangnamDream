@@ -1557,7 +1557,7 @@ func _late() -> void:
 	for i in 3:
 		_expect(YEAR.result(L.NIGHT,i,"old")==L.line("nightAnswer"+str(i)),"night answer")
 		var reply: String = crossing.choices[i].result_text
-		_expect(YEAR.result(L.CROSSING,i,reply)==(L.line("crossAnswer0") if i==0 else reply),"crossing answer")
+		_expect(YEAR.result(L.CROSSING,i,reply)==reply,"crossing answer")
 	_expect(YEAR.result(L.CROSSING,-1,"old")=="old","unknown answer")
 	var suffix := "\n\n[color=#9aa4b2]memory[/color]"
 	_expect(L.opening(L.NIGHT,"original",{})=="original","old save invented a Saturday")

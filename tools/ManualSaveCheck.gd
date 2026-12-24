@@ -5854,9 +5854,27 @@ func _check_narrative_name_resume() -> void:
 			GameState.player_name = raw_name
 			if not await _spawn_story("arc_father_medication"):
 				return
+			var opening := str(DataRegistry.find_event("arc_father_03_hospital").description)
+			for name in [raw_name, "서준", "지우", "O'Neil"]:
+				GameState.player_name = name
+				var expected: String = story_name if name == raw_name else name
+				if language == "ko":
+					if name == "서준" or expected == given:
+						expected += "아"
+					elif name == "지우":
+						expected += "야"
+				var call: String = _story.call("_fmt", _story.call("_mother_call_greeting", opening))
+				_expect(call.get_slice("\n\n", 1).contains(expected),
+					"%s hospital greeting did not address %s" % [label, expected])
+			GameState.player_name = raw_name
 			var event: Dictionary = DataRegistry.find_event("arc_father_medication")
 			var prose := str(event.get("description", ""))
-			_expect(prose.count("{name}") == 2 \
+			# The number of mentions varies with the wording and the language.
+			# Exercise repeated tokens separately, including literal tokens in a custom name.
+			var twice := "{name} / {name}"
+			_expect(_story.call("_fmt", twice) == twice.replace("{name}", story_name),
+				"%s repeated names must expand in a single pass" % label)
+			_expect(prose.contains("{name}") \
 				and str(_story.call("_fmt", prose)) == prose.replace("{name}", story_name) \
 				and _current_story_text().replace("\n", "").replace(" ", "") \
 					== prose.replace("{name}", story_name).replace("\n", "").replace(" ", "") \
@@ -5896,7 +5914,7 @@ func _check_narrative_name_resume() -> void:
 			_story.call("_on_choice", 0)
 			var choices: Array = event.get("choices", [])
 			var result := str((choices[0] as Dictionary).get("result_text", ""))
-			_expect(result.count("{name}") == 3 \
+			_expect(result.contains("{name}") \
 				and str(_story.call("_fmt", result)) == result.replace("{name}", story_name) \
 				and _current_story_text().replace("\n", "").replace(" ", "") \
 					== result.replace("{name}", story_name).replace("\n", "").replace(" ", "") \

@@ -9,11 +9,11 @@
     "choices": [
       {
         "text": "\"Did that happen to you too, Sangchul?\"",
-        "result_text": "Instead of answering, Sangchul drank his coffee.\n\nAfter a long while, still looking out the window, he said,\n\"I was somebody's 'senior' too, once.\"\n\nSuddenly Jaehyuk and Sangchul looked like the same man to Minjun. Whenever they'd started, they'd arrived at the same place. Minjun reached for his cold coffee and stopped halfway.\n"
+        "result_text": "Sangchul drank his coffee instead of answering.\n\nAfter a long while, still looking out the window, he said,\n\"I suppose I was that older friend to somebody, too.\"\n\nSuddenly Jaehyuk and Sangchul seemed alike to {name}.\nHe didn't know what to say, so he just looked at his cold coffee."
       },
       {
         "text": "\"That won't be me.\"",
-        "result_text": "This time Sangchul really laughed.\n\"Everyone says that.\"\n\nThe words landed like a threat, a warning, and a tired truth all at once.\nMinjun couldn't shake the thought that Jaehyuk, too, had once said the exact same thing — 'that won't be me.'"
+        "result_text": "This time Sangchul laughed out loud.\n\"Everybody says that.\"\n\nHe might have been teasing, or he might have been warning him.\n{name} thought Jaehyuk had probably said the same thing at first."
       }
     ]
   },

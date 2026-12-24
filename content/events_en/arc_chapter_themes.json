@@ -136,23 +136,23 @@
   {
     "id": "arc_34_money_attracts_money",
     "title": "That Saying About Money",
-    "description": "It was late, but {name} couldn't sleep. He pulled up the first year's bank transactions on his phone and set a blank sheet of paper on the desk.\n\nMoney attracts money. At first he'd thought it was something rich people told themselves. On the sheet, he wrote 1 million won and 10 million won side by side. He worked out what the same rate of return would give him in each case. The second figure had an extra digit.\n\nHe could see it working the other way, too. Without money of his own, he could end up doing nothing but paying interest. Start far enough behind and the gap widens even at the same speed.\n\nThat night, {name} learned that hope and anger could start with the same number.",
+    "description": "It was late, and {name} couldn't sleep. He opened his first year's transactions on his phone again and laid a blank sheet of paper on the desk.\n\nHe thought of the saying that money makes money. He wrote 1 million won and 10 million won side by side and worked out what happened if both went up 10%. One made 100,000 won. The other made 1 million.\n\nDebt worked the other way. However much you paid, the interest went out first. {name} had lived like that for six years.\n\nEven with the same effort, the result depended on how much you had to begin with.",
     "description_memory_if_known": {
       "m3_ledger_reasons_named": "In March of the first year, {name} had written the reason beside each amount he spent. 'Finished late.' 'Skipped a meal.' Thanks to those notes, he could still tell at a glance why he had spent the money.",
       "m3_ledger_totals_only": "In March of the first year, {name} had only checked the total and hadn't written down why he spent the money. Looking at it again now, there were several lines he couldn't remember the reason for."
     },
     "choices": [
       {
-        "text": "Understand the system and ride it",
-        "result_text": "Cursing an unfair world and understanding the system to use it are two different things. {name} chose the latter. Anger he'd keep only as fuel."
+        "text": "Stop complaining and save up some money to put to work.",
+        "result_text": "Getting angry about how unfair it was wouldn't change anything. At the bottom of the sheet {name} wrote, \"First, save money to invest.\""
       },
       {
-        "text": "Ride it, but never forget the starting lines differed",
-        "result_text": "If he ever climbed up, he didn't want to become someone who forgot the days of just paying interest at the bottom. {name} wrote the vow down somewhere. Because forgetting was a sure thing."
+        "text": "Even if he makes money, don't forget the years of paying interest.",
+        "result_text": "Once he had money, he thought, he would probably forget how hard it had been to keep up with the interest. {name} wrote today's date on the sheet and slipped it into his notebook."
       },
       {
-        "text": "Honestly, the anger was bigger",
-        "result_text": "Why does one person start with 10 million won and another with 1 million won? {name} knew there was no answer and still held the question a long while. Anger was energy too."
+        "text": "Honestly, it makes him angry.",
+        "result_text": "Some people start with 10 million won, and some start with debt. However much he thought about it, he couldn't see why. Even after he put down the pen, {name} went on looking at the sheet for a long time."
       }
     ]
   },
