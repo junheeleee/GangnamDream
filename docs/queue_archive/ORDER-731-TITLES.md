@@ -2055,3 +2055,5 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 
 - 사용자 지정 PR #122 352f99b7a의 10·11번 원고 450칸, 지연 말투표, 앞 장면 인용 두 곳을 함께 대조한다. 앞 장면의 실제 선택과 회상 11개, 다은의 이름을 아는 시점, 마지막 주 서명 뒤 16개 본문의 새 게임·옛 저장·다시 보기 노출을 확인한다. 이전 작업의 원격 검사도 확인한다.
 - 만지는 파일은 content/events 및 같은 경로의 en·ja·zh-CN·zh-TW에서 arc_h2_beats, arc_jiyeon_married, life_events, callback_chapter_themes, callback_events_{2,6,7,8,10,11,12,13,14,15,16,17,18,19,20,23,24,27,38,39,40,41,42,43,45,46,47,52,54,55}의 JSON, locale/jiyeon_speech.json, content/meta/scene_presuppositions.json, content/meta/full_game_localization.json, content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md, tools/full_game_volume_baseline.json, docs/I18N_GLOSSARY.md, CLAUDE.md, docs/WORK_LOG.md, docs/CODEX_QUEUE.md와 이 기록이다. 조건과 효과, 원고 밖 장면, 다른 작업 파일은 보존한다.
+
+- 추가 범위는 tools/StoryOrderRun.gd의 자동 응답 단서 한 행이다. 새 일 소개 회상 두 번째 선택지의 ‘같이’가 다은 경로 113주 점수에만 1점을 더해 2.5 대 2.0을 2.5 대 3.0으로 바꾸는 것을 확인했다. 기존 86ea04dc5 시점의 단서로 비교한다. 실제 선택이나 효과, 전후 비교 기준 파일은 바꾸지 않는다.
