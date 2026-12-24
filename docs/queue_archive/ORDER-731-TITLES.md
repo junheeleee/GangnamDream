@@ -2102,3 +2102,7 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 
 - PR #122의 22fb8ef72에서 event_texts13과 locale_lines3만 대조한다. 다섯 언어의 gambling_narrative, investment_events, arc_jiyeon_married, callback_events_45 및 year_one_continuity, 번역·등급·분량 원장과 등급 보고서가 대상이다.
 - BranchHabitCheck에서 새 본문 수와 재개 및 다시 보기를 검증한다. StoryOrderRun의 경마 자동 선택 단서와 판별 노출 횟수를 확인하고 하객 명단 그림과 대사를 대조한다. 조건과 수치, 기존 순서 비교 기준은 유지한다.
+
+#### 습관 검증 범위 추가 · 셔틀버스
+
+- habit_casino_regular의 도착이 두 번째 문단으로 당겨졌다. 기존 세 번째 문단을 가리킨 assets/scene_audio_manifest.json의 문 소리와 scenes/StoryMode.gd의 차창을 맞추고 tools/scene_audio_contract_check.py가 배열의 본문도 검사하도록 한다. BranchHabitCheck에서 차창 표시를 확인한다.
