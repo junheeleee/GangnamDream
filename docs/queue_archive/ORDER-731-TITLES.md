@@ -2057,3 +2057,7 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 만지는 파일은 content/events 및 같은 경로의 en·ja·zh-CN·zh-TW에서 arc_h2_beats, arc_jiyeon_married, life_events, callback_chapter_themes, callback_events_{2,6,7,8,10,11,12,13,14,15,16,17,18,19,20,23,24,27,38,39,40,41,42,43,45,46,47,52,54,55}의 JSON, locale/jiyeon_speech.json, content/meta/scene_presuppositions.json, content/meta/full_game_localization.json, content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md, tools/full_game_volume_baseline.json, docs/I18N_GLOSSARY.md, CLAUDE.md, docs/WORK_LOG.md, docs/CODEX_QUEUE.md와 이 기록이다. 조건과 효과, 원고 밖 장면, 다른 작업 파일은 보존한다.
 
 - 추가 범위는 tools/StoryOrderRun.gd의 자동 응답 단서 한 행이다. 새 일 소개 회상 두 번째 선택지의 ‘같이’가 다은 경로 113주 점수에만 1점을 더해 2.5 대 2.0을 2.5 대 3.0으로 바꾸는 것을 확인했다. 기존 86ea04dc5 시점의 단서로 비교한다. 실제 선택이나 효과, 전후 비교 기준 파일은 바꾸지 않는다.
+
+### 2026-12-24 [~] 착수 · 결혼식 좌석표 앞 지연의 비율
+
+- 추가 제보에 따라 하객 명단의 원본과 npc_jiyeon_normal_y5, npc_mentor, wedding_morning_jiyeon_v1을 대조한다. 검토 범위는 assets/cg/romance/wedding_gap_jiyeon_v1.png, assets/IMAGE_PROMPTS.md, 이 기록과 작업 상태 문서다. 기존 좌석표와 민준, 한 회장, 구도와 복장을 보존하고 아버지 생존·별세 장면을 함께 확인한다. 원고·검사와 그림은 각각 별도 커밋으로 다룬다.
