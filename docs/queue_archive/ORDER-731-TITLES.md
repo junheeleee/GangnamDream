@@ -1989,3 +1989,5 @@ review.html에 screens2의 장면·선택 266장과 sign4의 직접 쓰기·결�
 ### 2026-12-24 [~] 착수 · 마지막 해의 새벽과 아버지 부고
 
 PR #122 f20ba46c9의 PLAYED5 원고를 검토한다. 만지는 파일은 content/events*의 arc_chapter_themes, arc_drama, arc_events, arc_year3_drama, callback_events_10, callback_events_6, gambling_narrative, racetrack_events, story_events 다섯 언어, 번역·분량·등급 원장과 파생 문서, tools/chapter4_causal_route_audit.py, chapter5_human_reject_audit.py, Chapter5HumanRejectCheck.gd, 관련 장면 검사의 인용, 연출 시점과 작업 기록이다. PLAYED4의 계약 33편은 이미 5언어 원고와 금요일 기한 보충까지 일치한다. 188주 부고는 생전 기억·열차 통화·약속의 앞뒤와 선택 결과를 따로 검토한다. 수치와 조건, 옛 저장은 유지한다.
+
+부고 화면 검사 중 영어판 마지막 캡처를 마친 뒤에만 두 번 연속으로 음악 재생 객체가 남았다. tools/ScreenshotQA.gd의 father-peaks 종료 직전에 기존 정리 절차를 적용하고 두 언어를 다시 확인한다. 게임 본편의 재생 방식과 원음은 유지한다.
