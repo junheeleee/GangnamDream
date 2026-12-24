@@ -592,7 +592,7 @@
         "expected_event_count": 137,
         "expected_file_count": 37,
         "expected_ids_sha256": "f2d7c1ec7f6fe201bff1cdb4bf89b2630ef522b58e8c03bd44a62ea7b488314e",
-        "expected_content_sha256": "95ba03a16ef7ec861acdbdfde7434f6db18992e12f9250007747c20fb183ec2a"
+        "expected_content_sha256": "223d2f7ab8f6d2bb380c1ae1ea353bc539613b8bf7b1f09bc537ca800aa4fec4"
       },
       "facts": [
         {
@@ -664,8 +664,8 @@
         "categories": [], "tags": ["romance"],
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
-        "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_final_week", "arc_35_path_cost", "arc_year1_close_father_passed", "callback_grind_mentality_echo", "callback_slept_early_echo", "callback_stayed_up_studying_echo"],
-        "expected_event_count": 131, "expected_file_count": 28, "expected_ids_sha256": "5a848e4e286ea1a4e3c14701599a1eddb32c4dac3f07d13e7e9d5212c524ef4c", "expected_content_sha256": "10a647751dbfa25559de969ea623e06fc0c69cbb6acc06b9e200939f18c4fe9f"
+        "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_final_week", "arc_35_path_cost", "arc_year1_close_father_passed", "callback_grind_mentality_echo", "callback_slept_early_echo", "callback_stayed_up_studying_echo", "habit_portfolio_check"],
+        "expected_event_count": 132, "expected_file_count": 29, "expected_ids_sha256": "81b1b3a8840d0819046d0e12a03f3c18cb5ed4d13fab902b744c7cbe167f861a", "expected_content_sha256": "f868d6fce69cbe697cf4b819a2479f70ddb62de196b9fa477337abe028008658"
       },
       "facts": [
         {
@@ -751,7 +751,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 126, "expected_file_count": 47, "expected_ids_sha256": "7d29003e72c0f88b147383567eff8c967150f78a1cd5673686d264f8de3f489e", "expected_content_sha256": "9ce54e95b8c0b9269bc177f4aa06ea79330a909eb285e8bc9889aaf48fa0f111"
+        "expected_event_count": 127, "expected_file_count": 47, "expected_ids_sha256": "f4d997e58ecec509906b33fd36f2fc8162c4f2d557796499915fa09932d29923", "expected_content_sha256": "9b76b882902736ddb39843518cec68b2aa2602ee2e68068f802eb8e2d7243196"
       },
       "facts": [
         {

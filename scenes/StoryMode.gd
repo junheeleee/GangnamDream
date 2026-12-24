@@ -8868,9 +8868,8 @@ func _draw_shuttle_window() -> void:
 func _sync_shuttle_window(source_paragraph_index: int) -> void:
 	var event_id := str(_current.get("id", ""))
 	if is_instance_valid(_shuttle_window):
-		var door_paragraph := 2 if event_id == "habit_casino_regular" else 1
 		_shuttle_window.visible = event_id in ["habit_casino_trip", "habit_casino_regular"] \
-				and not _pending_after_result and source_paragraph_index < door_paragraph
+				and not _pending_after_result and source_paragraph_index == 0
 
 
 func _cash_slip_blocks_advance() -> bool:

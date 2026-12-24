@@ -561,6 +561,8 @@ def description_variants(event: dict) -> list[str]:
             continue
         if isinstance(value, str):
             variants.append(value)
+        elif key == "description_cycle" and isinstance(value, list):
+            variants.extend(item for item in value if isinstance(item, str))
         elif isinstance(value, dict):
             variants.extend(str(item) for item in value.values() if isinstance(item, str))
     return [value for value in variants if value.strip()]

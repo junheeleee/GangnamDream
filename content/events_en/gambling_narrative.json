@@ -107,114 +107,132 @@
   {
     "id": "habit_race_saturday",
     "title": "Saturday at the Track",
-    "description": "Saturday afternoon in Gwacheon. The queue for the betting windows stretched to the foot of the stairs.\n\nThe board showed the names of today’s runners beside their odds to win. He was reading one of the names when the brim of a cap cut off the last letter.\n\nHe rose onto his toes to read the rest. Even after he’d made it out, he stayed on his toes a little longer.",
+    "description": "On Saturday afternoon he came to the racetrack in Gwacheon. The line at the ticket office was long.\n\nHe had only meant to watch, but before he knew it, {name} was looking for a horse's name he knew on the board.",
     "description_cycle": [
-      "Saturday afternoon, Gwacheon. The shaded seats in the stands were already taken. When he sat on the sunny steps, the concrete was hot through his trousers.\n\nThe odds on the board changed one slot at a time. Each time, someone in the row in front clicked his tongue.",
-      "Saturday afternoon, Gwacheon. The bin beside the ticket windows was heaped with crumpled betting slips. The one on top was stamped with the number of the last race.\n\nOn the board, the win odds for the next race blinked. {name} took his eyes off the bin and turned toward the board.",
-      "Saturday afternoon, Gwacheon. The rain had stopped, and the track dirt was a deep brown. Water pooled in every hoofprint.\n\nUnder the board, people held their folded umbrellas and looked up at the odds. {name} tapped the ground twice with the tip of his own."
+      "Saturday afternoon at the Gwacheon racetrack. All the seats in the shade were taken. {name} sat on the steps in the sun.\n\nA man in the row ahead looked at the board and clicked his tongue. \"Should've bought it before.\"",
+      "Saturday afternoon at the Gwacheon racetrack. The trash can by the ticket office was full of discarded tickets. Someone had bought each of them expecting to win.\n\nEven so, the line was longer than before.",
+      "Saturday afternoon at the Gwacheon racetrack. The rain had stopped, and the track was muddy.\n\nThe people next to him said some horses ran better on wet ground. {name} moved a little closer to hear which ones.",
+      "Saturday afternoon at the Gwacheon racetrack. A man with a child on his shoulders stood next to {name}. The child waved every time the horses went by.\n\nThe man wasn't watching the horses. He was looking at the ticket in his hand.",
+      "Saturday afternoon at the Gwacheon racetrack. A race must have just ended, because the stands were loud. Some people were shouting. Others stood up and left without a word.\n\nThere was a little time before the next race. {name} counted the money in his pocket."
     ],
     "choices": [
       {
         "text": "Go to the betting windows and look over the racecard",
-        "result_text": "He joined the end of the line. The man ahead of him held a racing form, its margin crowded with ballpoint circles."
+        "result_text": "{name} joined the end of the line. The newspaper in the hands of the person ahead was covered in ballpoint circles."
       },
       {
         "text": "Look at the board and go home",
-        "result_text": "He pushed through the revolving door by the exit. Behind him, the starting bell rang.\n\nHe didn't look back once on the walk to the station."
+        "result_text": "{name} left the racetrack. He heard the crowd roar behind him.\n\nHe decided not to look up which horse had won."
       }
     ]
   },
   {
     "id": "habit_race_regular",
     "title": "Saturday Again",
-    "description": "He had downloaded the race card on Friday night. On Saturday he woke before the alarm.\n\nOn Line 4 to Gwacheon, the passenger opposite folded his paper. A corner of the race card stuck out over his knee.\n\nHe opened the notes on his phone and typed today’s date. The line beneath it was still blank when the train reached the next station.",
+    "description": "On Saturday morning he woke up before the alarm. That never happened on other days.\n\n{name} sat on Line 4 to Gwacheon and looked at the race card he had downloaded the night before.\n\n'I'll only stay a little while today.' He had thought the same last time and stayed until evening.",
     "description_cycle": [
-      "The Line 4 train was half empty on Saturday morning. The Han River slid past over his reflection in the window across from him.\n\nIn his phone notes, a few numbers sat under last week's date. Below them, he wrote today's date.",
-      "He folded the race card into the inside pocket of his coat and left. Standing by the door on Line 4, his hand kept brushing that pocket.\n\nHe opened his phone notes. Once he'd written today's date, the line beneath it sat white and empty.",
-      "On the train to Gwacheon, the man beside him opened the racing page of a newspaper. One of his red circles sat on the same horse {name} had marked last night.\n\n{name} opened his phone notes and wrote today's date. He didn't go on to the next line."
+      "On Saturday morning, Line 4 to Gwacheon had plenty of empty seats. {name} opened a note on his phone. It was where he wrote down what he won and lost on the races.\n\nHe had been avoiding adding it up.",
+      "Saturday morning on Line 4 to Gwacheon. The old man sitting across from {name} was looking at a race card, too.\n\nWhen their eyes met, the old man gave him a nod. {name} had seen that face last time, too.",
+      "On Saturday morning, leaving home, {name} decided to spend only a little today.\n\nOnce he sat down on Line 4 to Gwacheon, he remembered saying the very same thing last time.",
+      "On Saturday morning, as Line 4 got closer to Gwacheon, more and more people were holding race cards.\n\nNobody said anything, but {name} could tell where they would all get off.",
+      "On Saturday morning, on Line 4 to Gwacheon, a text came. Someone he knew was asking what he was doing today.\n\n{name} answered that he had something to take care of. He didn't write what it was."
     ],
     "choices": [
       {
-        "text": "Go fill in today's line",
-        "result_text": "He got off at Racecourse Park. His feet knew the stairs before he did."
+        "text": "Go to the racetrack again today",
+        "result_text": "{name} got off at Seoul Racecourse Park Station. He no longer needed the signs to find his way."
       },
       {
         "text": "Get off at the next stop and take the train back",
-        "result_text": "He sat on a bench on the other platform and closed the notes app.\n\nFor a while his thumb hovered over the dark screen."
+        "result_text": "{name} got off at the next station and sat on a bench on the opposite platform.\n\nWhat would he do at home? Saturday suddenly felt long."
       }
     ]
   },
   {
     "id": "habit_holdem_night",
     "title": "The Stairs on Friday Night",
-    "description": "His steps slowed at the top of the basement stairs that Friday night. He could hear chips clicking beyond the steel door.\n\nThere was a message on his phone. “One seat open tonight.”\n\nHe typed “On my way.” The door below swung open and shut. His thumb was still resting beside Send.",
+    "description": "On Friday night a text came from the hold'em club. \"One seat open tonight.\"\n\n{name} just happened to be passing the building. Then again, it was in the opposite direction from home.",
     "description_cycle": [
-      "Friday night, it was raining. Water from umbrellas had pooled on the top step down to the basement.\n\nHis phone buzzed once. “Come late if you need to. I'll hold your seat.” Yellow light leaked through the gap in the steel door below.",
-      "Friday night, he got a can of coffee from the vending machine by the stairs. He stood there until his hands warmed up.\n\nThe chat still showed “One seat left.” Someone's loud laugh came up the stairwell from below.",
-      "Friday night, when he got off the bus, the fluorescent light over the basement stairs of that building was flickering.\n\nA message was waiting. “Nine-thirty table, one seat.” He typed “On my way,” deleted it, and typed it again."
+      "It was raining on Friday night. \"You can come late. We'll save you a seat.\" The text was from the hold'em club.\n\n{name} had come with his umbrella as far as the stairs to the basement. He could hear laughter below.",
+      "On Friday night, {name} bought a can of coffee from the vending machine in front of the hold'em club's building. \"One seat left.\" The text had just come.\n\nHe gave himself until he finished the coffee to decide.",
+      "On Friday night, as he got off the bus, a text came from the hold'em club. \"9:30 table, one seat.\"\n\n{name} looked at the time. It was 9:20. He wouldn't even have to run."
     ],
     "choices": [
       {
         "text": "Go down and take the open seat",
-        "result_text": "The dealer gave him a nod. He pulled out the chair and sat down. The chips he’d heard from the stairs were clicking at his elbow now."
+        "result_text": "\"You made it.\" The dealer gave {name} a nod.\n\nWhen he sat down, the person next to him moved over a little."
       },
       {
         "text": "Walk past without replying",
-        "result_text": "Under the convenience store lights he read the message again.\n\nHe left it on read and put the phone back in his pocket."
+        "result_text": "{name} walked toward home without answering.\n\nHe was almost there when another text came. \"Make sure you come next time.\""
       }
     ]
   },
   {
     "id": "habit_holdem_regular",
     "title": "The Usual Seat",
-    "description": "The third chair to the dealer’s left was empty. As {name} squeezed behind the other players, he kept his eyes on that seat.\n\nAt the top of the chair back, a patch the size of his palm had worn smooth. He laid his hand on it. His thumb came to rest right at the edge.\n\nA stack this high would do. He measured it between his thumb and forefinger. After a moment he raised his forefinger a little higher.",
+    "description": "When he walked into the hold'em club, the third seat to the dealer's left was empty. At some point it had become {name}'s usual seat.\n\n\"I kept it open for you,\" the dealer said. {name} wasn't sure whether to be grateful.",
+    "description_cycle": [
+      "When he walked into the hold'em club, a stranger was in his usual seat. {name} stood beside it, and after a glance around the person moved to another one.\n\nNobody said anything. Here, that seemed to be normal.",
+      "The hold'em club staff had already put out the drink {name} always had. They no longer asked what he wanted.\n\nIt was waiting in front of his usual seat.",
+      "Someone new to the hold'em club was asking the dealer about the rules. {name} had been like that at first, too.\n\nBeside that person, {name}'s usual seat was empty."
+    ],
     "choices": [
       {
         "text": "Sit there and buy in",
-        "result_text": "The chair was still warm. Someone had just gotten up from it."
+        "result_text": "{name} sat down there and bought his chips. It was a little more than he had planned."
       },
       {
         "text": "Leave the seat empty tonight",
-        "result_text": "He paused once at the top of the stairs. Below, someone pulled that chair out."
+        "result_text": "{name} only said hello and went back up the stairs.\n\nOutside it was Friday night. It struck him that he had been spending every Friday down there."
       }
     ]
   },
   {
     "id": "habit_casino_trip",
     "title": "The Shuttle to Gohan",
-    "description": "When the shuttle doors opened, cold air came in. Between the mountains, the casino's lights showed first.\n\nThe round-trip fare and a rest-stop meal had already cost 30,000 won.\n\nThe sign by the revolving door had no clock. Only the date.",
+    "description": "When the shuttle bus crossed the mountain, the casino came into view. Everything around it was dark. Only that building was bright.\n\nThe round-trip fare and a meal at the rest stop had already cost 30,000 won. He hadn't even gone in yet.",
     "description_cycle": [
-      "As the shuttle cleared the last ridge, the window suddenly went bright. Halfway up the mountain, only the casino stood with its lights on.\n\nThe round-trip fare and a rest-stop meal had cost 30,000 won again.\n\nMost of the passengers walked the same way. Toward the revolving door.",
-      "When he stepped off the shuttle, his ears felt blocked from the pressure change over the pass.\n\nWith the rest-stop udon, today had cost 30,000 won too.\n\nHe swallowed once, and his ears popped. The noise of the machines beyond the revolving door reached him first.",
-      "Wind off the mountain came in through the gap in the shuttle door. At the edge of the parking lot stood a board with the return shuttle times.\n\nThe round-trip fare and a rest-stop meal had cost 30,000 won.\n\nFrom the timetable board to the revolving door was about twenty steps."
+      "When the shuttle bus stopped, people hurried off. Nobody would lose anything by going in late, but they all walked fast.\n\nBefore he knew it, {name} was walking fast, too. The round-trip fare and a meal had cost 30,000 won again today.",
+      "His ears felt blocked as they crossed the pass. The woman in the next seat on the shuttle bus gave him a stick of gum. \"First time?\"\n\n{name} said no. The round-trip fare and a meal had come to 30,000 won again.",
+      "The timetable for the return shuttle bus was posted in the parking lot. Someone had underlined the last departure in pen.\n\nThe round-trip fare and a meal had cost 30,000 won. If he just went back, it would feel like a waste.",
+      "He had fallen asleep on the shuttle bus, and when he woke up they were already in Gohan.\n\n{name} counted the money he had set aside for today. The round-trip fare and a meal had taken 30,000 won of it.",
+      "People going home got on the shuttle bus {name} had just left. Hardly any of them were smiling.\n\nThe round-trip fare and a meal had cost 30,000 won. What would his own face look like when he sat in one of those seats later?"
     ],
     "description_if_known": {
-      "shuttle_last_entered": "Stepping off the shuttle, he could see the security checkpoint through the revolving door. He remembered crossing it and the machine noise that filled his ears on the other side.\n\nThe round-trip fare and a meal at the rest stop had cost him another 30,000 won.\n\nThe door went around. Through the glass the checkpoint came into view, then slipped out of sight.",
-      "shuttle_last_waited": "When he got off the shuttle, the first thing he saw was the bench by the snack stand. Last time he had waited there 40 minutes for the bus back, until his canned coffee went cold.\n\nThe round-trip fare and a meal at the rest stop had cost him another 30,000 won.\n\nIt was only a few steps from the bench to the entrance. The revolving door was turning by itself with no one in it."
+      "shuttle_last_entered": "When he got off the shuttle bus, he could see the security gate beyond the revolving door. Last time he had gone through it and inside.\n\nThe round-trip fare and a meal had cost 30,000 won this time, too. {name} stopped for a moment in front of the revolving door.",
+      "shuttle_last_waited": "When he got off the shuttle bus, he saw the bench by the snack shop. Last time he had waited there for 40 minutes for the bus back.\n\nThe round-trip fare and a meal had cost 30,000 won this time, too. If he was only going to sit there again, why had he come?"
     },
     "choices": [
       {
         "text": "Push through the revolving door",
-        "result_text": "Past the security check, the noise of the machines closed over his ears."
+        "result_text": "Past the security gate, the noise of the machines hit him all at once. He could hardly hear the person next to him."
       },
       {
         "text": "Check when the shuttle goes back",
-        "result_text": "Forty minutes to the next one. He sat on a bench until the canned coffee from the kiosk went cold."
+        "result_text": "There were 40 minutes until the next shuttle bus.\n\n{name} bought a can of coffee at the snack shop and sat on the bench. He didn't look at the revolving door until the coffee had gone cold."
       }
     ]
   },
   {
     "id": "habit_casino_regular",
     "title": "Motel Signs in Sabuk",
-    "description": "Motel signs slid past the shuttle window in Sabuk. Below one window, a banner advertising long stays flapped loose at one corner.\n\nThirty thousand won for the round trip and a meal. He took the ticket out of his pocket and pressed a bent corner flat with his thumb. It curled up again when he let go.\n\nThe shuttle doors opened outside the casino. Cold air brushed his ankles.",
+    "description": "Motel signs in Sabuk passed by the shuttle bus window. One banner said, 'Long stays welcome.' At first he had wondered who would stay here for long. Now he thought he knew.\n\nThe round-trip fare and a meal had cost 30,000 won. The bus doors opened in front of the casino.",
+    "description_cycle": [
+      "The shuttle bus driver recognized {name}. \"You're here again today.\" {name} only smiled.\n\nThe round-trip fare and a meal had cost 30,000 won. The bus doors opened in front of the casino.",
+      "Pawnshop signs in Sabuk passed by the shuttle bus window. People said all the cars parked in front of the shops had been pawned.\n\nThe round-trip fare and a meal had cost 30,000 won. The bus stopped in front of the casino.",
+      "On the shuttle bus, the man in the next seat was telling someone on the phone that he was on a business trip. When he hung up, he gave {name} an embarrassed smile.\n\nThe round-trip fare and a meal had cost 30,000 won. When the bus stopped in front of the casino, the man stood up first.",
+      "The woman at the rest stop restaurant now served {name} his usual before he said a word.\n\nThe round-trip fare and a meal had cost 30,000 won. The shuttle bus stopped in front of the casino. There, too, {name} had his usual table.",
+      "A call had come while he was on the shuttle bus, but {name} hadn't answered. If they asked where he was, he wouldn't know what to say.\n\nThe round-trip fare and a meal had cost 30,000 won. The bus doors opened in front of the casino."
+    ],
     "choices": [
       {
         "text": "Get off and go straight to the tables",
-        "result_text": "Passing through the revolving door, he switched his phone to silent."
+        "result_text": "{name} switched his phone to silent as he went through the revolving door."
       },
       {
         "text": "Stay on the shuttle back to the station",
-        "result_text": "The clock in the waiting room at Gohan Station read two in the afternoon.\n\nHe took the ticket to Seoul out of his pocket. His hand shook a little as he flattened the bent corner."
+        "result_text": "It was 2 p.m. when he got back to Gohan Station.\n\nIt felt like a waste to come all this way and just leave. {name} held his ticket to Seoul and didn't step outside until the train came in."
       }
     ]
   },

@@ -2097,3 +2097,24 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 21주 옛 첫 만남과 29주 늦은 첫 만남에서 인사만 한 뒤 2주 뒤 편의점에서 이름을 교환했다. 각각 8주 뒤 회상에서 새 본문이 나왔다. 번체 화면에서 카페가 뜨던 원인은 장소를 본문 단어로 추론한 것이었다. 다은은 convenience_night, 지연은 cafe로 지정했다. 실제 배경·환경음 검사 68경로 중 20개가 두 회상의 5언어 양쪽 결과다. 45가지 해상도·언어·글자 크기 조합에서 1,395항목을 확인했다. 1280×800에서 5언어 본문·결과 295쪽과 선택지 135개를 확인했다.
 - 원고 요청. arc_jiyeon_married.json에서 arc_jiyeon_wedding_gap의 description, 이 장면과 _father_passed의 choices/0/result_text 및 choices/1/result_text, arc_jiyeon_wedding_gap_decision의 description까지 여섯 칸이다. 같은 그림에서 이미 자리표 앞에 선 지연은 한 손을 주머니에 넣고 다른 손은 내렸다. 서류를 누르거나 접어 들거나 구기는 동작, 테이블까지 걸어가는 대목, 펼쳐진 견적서를 함께 검토한다. 그림과 문장은 유지했다. callback_grind_mentality_echo의 title도 검토가 필요하다. ‘첫해에 써 둔 문자’라고 하지만 arc_year_one_mark에서 문자를 쓰는 때는 2년 차 1월이다. 앞서 확인한 15판 모두 51주였다.
 - 자료는 build/schedule731/played72 아래 review.html, handback.md, against-head.log, calendar3, paths, evidence, finale.log, Layout.log, Buttons.log, tests.log와 places의 display, tests.log에 있다. 다음은 원격 검사를 확인하고 지연 「20분」 연결을 별도로 검증한다.
+
+### 2026-12-24 [x] 습관과 이름표
+
+- PR #122의 22fb8ef72에서 event_texts13과 locale_lines3만 대조한다. 다섯 언어의 gambling_narrative, investment_events, arc_jiyeon_married, callback_events_45 및 year_one_continuity, 번역·등급·분량 원장과 등급 보고서가 대상이다.
+- BranchHabitCheck에서 새 본문 수와 재개 및 다시 보기를 검증한다. StoryOrderRun의 경마 자동 선택 단서와 판별 노출 횟수를 확인하고 하객 명단 그림과 대사를 대조한다. 조건과 수치, 기존 순서 비교 기준은 유지한다.
+
+#### 습관 검증 범위 추가 · 셔틀버스
+
+- habit_casino_regular의 도착이 두 번째 문단으로 당겨졌다. 기존 세 번째 문단을 가리킨 assets/scene_audio_manifest.json의 문 소리와 scenes/StoryMode.gd의 차창을 맞추고 tools/scene_audio_contract_check.py가 배열의 본문도 검사하도록 한다. BranchHabitCheck에서 차창 표시를 확인한다.
+
+#### 12월 24일 · 본편에서 보는 횟수
+
+- [x] PR #122의 `22fb8ef72`에서 지정한 12개 사건 74칸과 경마 정산 한 줄을 다섯 언어에 반영했다. 선택 순서, 효과, 일정표는 그대로다. `6525d8bac`의 번역 원장을 다시 읽어 일본어와 두 중국어판에서 남은 변경이 없음을 확인했다. 등급 검색에서 투자 앱을 닫고 불을 끈 장면은 성적 내용에서 제외했다.
+- [x] 여덟 사건의 기본·순환 본문은 언어마다 42개다. `9c2e54f7d`에서 사북에 도착하는 둘째 문단에 셔틀 차창이 걷히고 문 소리가 나도록 맞췄다. `53b42d9dc`에서 이름을 넣은 셔틀 원고를 실제 표시명으로 대조했다. BranchHabitCheck에서 순환 끝과 처음, 다시 그리기, 저장 복원, 앞선 방문에 따른 문장, 사진첩 재생을 확인했다. 세 해상도와 세 글자 크기에서 다섯 언어 본문·결과·제목·정산 3,330건을 점검했다.
+- [x] 경마 첫 답의 ‘경마’ 때문에 자동 응답 33종 중 여섯 설정의 점수가 10에서 13으로 올랐다. 반대편 열차를 타는 답은 이 여섯 설정에서 −1점이다. 기존과 새 문장을 각각 넣었을 때 33종 모두 같은 답을 골랐다. 15판 비교 중 영향이 있는 것은 손실 추격형 하나다. 장면 순서를 비교하는 도구에서만 예전 단서로 채점한다. 일반 자동 플레이와 게임 선택 효과는 유지했다.
+- [x] 본문을 반영한 `6525d8bac`로 새 게임 15판을 돌렸다. 13판 240주, 창업 두 판 175주 정산 뒤 과로로 총 3,470주 3,578장면이다. 시험 사본에서 두 그림의 변환 파일이 없어 오류가 난 일곱 판은 같은 원본의 변환 파일을 복구하고 다시 돌렸다. 검증된 열다섯 판의 장면 순서·선택·결말이 기존 기록과 일치했다. 옛 저장 23개가 복원됐다.
+- [x] 습관 장면은 0회 3판, 1회 8판, 2회 4판이다. 고한행 셔틀 9회, 일요일 계좌 6회, 토요일 경마장 1회였다. 같은 장면은 한 판에 최대 한 번이다. 완주한 13판만 보면 14회다. 미니게임에서 건 돈이나 방문 횟수는 이 수에 포함하지 않았다.
+- 12월 12일 `2dd361bbfc` 이후 MainGame의 `_full_story_habit_id`는 같은 사건의 선택 기록이 있으면 다시 권하지 않는다. 월말에 직접 방문해도 BranchHabit의 권유를 받아들인 횟수는 늘지 않는다. 새 판에서 네 번 수락해야 나오는 단골용 본문과 반복용 본문은 이 경로로 볼 수 없다. 네 활동을 각각 240주 내내 열 수 있게 둔 별도 시험에서도 첫 방문과 예전 방문 네 번, 수락과 거절을 조합한 16건 모두 한 번만 나왔다. 권유를 다시 늘리거나 방문 수를 바꾸지 않았다.
+- [x] 1280×800에서 아버지 생존·별세와 현수 재연락 여부 네 경로를 다섯 언어로 확인했다. `gap`, `guest_list`, `gap_decision`의 60장면 모두 `wedding_gap_jiyeon_v1.png`다. 원고를 받은 여섯 칸은 반영했다. 후속 하객 명단은 이름표만 보이고 볼펜과 종이 명단은 보이지 않는다. 원고 대기 중이다.
+- 원고 전달 위치는 `arc_jiyeon_wedding_guest_list`와 `arc_jiyeon_wedding_guest_list_father_passed` 각각 `description`, `description_if_known/hyunsu_reconnected`, `choices/0/text`, `choices/0/result_text`다. 한국어와 일본어는 `locale/jiyeon_speech.json`의 `jiyeon_plain_speech` 아래 같은 사건의 `description`, `known/hyunsu_reconnected`, `text0`, `result_text0`도 함께 검토한다. 아버지의 빈자리와 현수의 재연락은 유지한다.
+- 근거는 `build/schedule731/habits73` 아래 complete, verified-order.log, raw.json, frequency.md, review.html, handback.md, second/freshscore, second/offers, branch/tests.log에 남겼다. 다음은 원격 검사 통과 후 지연 「20분」 본편 연결이다.
