@@ -179,8 +179,8 @@
         "ending": ""
       },
       "arc_daeun_hometown_table_daughter": {
-        "clause": ", 다시 {name}의 방으로.",
-        "ending": "."
+        "clause": "싸 주고, 다은이 {name}에게 싸 오던 그 통이었다.",
+        "ending": "싸 주던 그 통이었다."
       },
       "arc_daeun_wedding_night": {
         "clause": " 딸이 고시원까지 반찬통에 담아 오던 바로 그 맛.",
@@ -205,7 +205,7 @@
         "ending": "."
       },
       "arc_daeun_hometown_table_daughter": {
-        "clause": ", then daughter to {name}'s room.",
+        "clause": ", and Daeun used to bring to {name}.",
         "ending": "."
       },
       "arc_daeun_wedding_night": {
@@ -231,8 +231,8 @@
         "ending": ""
       },
       "arc_daeun_hometown_table_daughter": {
-        "clause": "、そして{name}の部屋へ。",
-        "ending": "。"
+        "clause": "持たせ、ダウンが{name}に持ってきてくれた、あの入れ物だった。",
+        "ending": "持たせた、あの入れ物だった。"
       },
       "arc_daeun_wedding_night": {
         "clause": "娘がコシウォンまでおかず入れに詰めて持ってきた、まさにあの味。",
@@ -257,8 +257,8 @@
         "ending": ""
       },
       "arc_daeun_hometown_table_daughter": {
-        "clause": "，又到了{name}的屋里。",
-        "ending": "。"
+        "clause": "妈妈用它给多恩装菜，多恩又用它给{name}带菜，就是那一个。",
+        "ending": "妈妈给多恩带菜用的就是这个饭盒。"
       },
       "arc_daeun_wedding_night": {
         "clause": "正是女儿装进饭盒，一路带到考试院的那个味道。",
@@ -283,8 +283,8 @@
         "ending": ""
       },
       "arc_daeun_hometown_table_daughter": {
-        "clause": "，再到{name}的屋裡。",
-        "ending": "。"
+        "clause": "媽媽用它給多恩裝菜，多恩又用它給{name}帶菜，就是那一個。",
+        "ending": "媽媽給多恩帶菜用的就是這個飯盒。"
       },
       "arc_daeun_wedding_night": {
         "clause": "正是女兒用保鮮盒裝著，帶到考試院的味道。",

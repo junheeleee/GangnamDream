@@ -665,7 +665,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_final_week", "arc_35_path_cost", "arc_year1_close_father_passed"],
-        "expected_event_count": 128, "expected_file_count": 26, "expected_ids_sha256": "65eaa8a65db6d3b915b3e91d66f014d532b2ad203238e4c1b0005a1d80f5fcb0", "expected_content_sha256": "ce2aa4cb5226183640154d560be3f62cddbb538027d48278c364208c73028340"
+        "expected_event_count": 128, "expected_file_count": 26, "expected_ids_sha256": "65eaa8a65db6d3b915b3e91d66f014d532b2ad203238e4c1b0005a1d80f5fcb0", "expected_content_sha256": "b7b714dad1fcfd9db6256f98ded5e59d92590667293c8444f51503d255e0ed7e"
       },
       "facts": [
         {
@@ -723,8 +723,8 @@
         "categories": [], "tags": [],
         "tokens_ko": ["폭행", "폭력", "구타", "뺨", "주먹", "피투성이", "선혈", "살해", "칼로 찔", "목을 졸", "무릎에 피", "앞바퀴를 쳤", "충돌"],
         "tokens_en": ["assault", "violence", "beaten", "slapped", "punched", "bloodied", "murder", "stabbed", "strangled", "knee was bleeding", "clipped the front wheel"],
-        "reviewed_search_noise_ids": ["callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
-        "expected_event_count": 11, "expected_file_count": 10, "expected_ids_sha256": "12a2a0de984615230be7b4e345f67447c4290998e9c3d9ce8720d7ce979185ff", "expected_content_sha256": "da9e96e862a3bcc2e0b289423f2956ad4ed7b6d5de7a49b0082d171ff4e5a953"
+        "reviewed_search_noise_ids": ["arc_daeun_hometown_2", "arc_daeun_hometown_2_father_passed", "callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
+        "expected_event_count": 13, "expected_file_count": 11, "expected_ids_sha256": "95cdade72760bab621da51086c11a8f7488b26296718dadb6645e2570a1b6cce", "expected_content_sha256": "82f9b05d53c22f29cd947fd5a67f7ec086344cfa3c7b6177f106e835256c8053"
       },
       "facts": [
         {
@@ -751,7 +751,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 118, "expected_file_count": 44, "expected_ids_sha256": "fcd1bbc1d16cc8da98fb28be8b774ab4c192005c591dbae69e53ab838c66d033", "expected_content_sha256": "ca3fac438581ffc68cbf25baf445d3c4b3537f1182cf1a969adfd502b0b46f3e"
+        "expected_event_count": 119, "expected_file_count": 44, "expected_ids_sha256": "051c7a704b700a8cce9addc47fcf2c3ee495a3ccca03fc019fbfa7ecb53966b9", "expected_content_sha256": "09340c57bfac80f25633a238ed2deb3e44035e6516162aac6d270ff9f2b42856"
       },
       "facts": [
         {
@@ -893,7 +893,7 @@
         "categories": [], "tags": [],
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
-        "expected_event_count": 75, "expected_file_count": 38, "expected_ids_sha256": "76bd45e48582f07a85bb028eb224304303bdecdeb3fbfae9b18feb6cdae08a76", "expected_content_sha256": "fa2ca457a63880827d8db3b729055e382399c52415dbd782977bd76abf596af3"
+        "expected_event_count": 75, "expected_file_count": 38, "expected_ids_sha256": "76bd45e48582f07a85bb028eb224304303bdecdeb3fbfae9b18feb6cdae08a76", "expected_content_sha256": "4b4e3e7599fff4636ec74cd564630119deb043db0c9fe08fec31d2f4795765c7"
       },
       "facts": [
         {

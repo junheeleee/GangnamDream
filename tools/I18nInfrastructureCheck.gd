@@ -20,6 +20,7 @@ func _run() -> void:
 	var original_language := LocaleManager.language
 	_check_year_scene_templates()
 	_check_language_codes()
+	_check_story_address()
 	_check_existing_translated_overlay()
 	_check_ui_context_contract()
 	_check_ui_format_contract()
@@ -103,6 +104,26 @@ func _check_full_story_slot_label_projection() -> void:
 	story_ui.free()
 	if _failures.size() == start:
 		print("FULL_STORY_SLOT_LABEL_CHECK_OK localized=9 story_reader=3 preserved=44 immutable=3 real_saved_slots=0")
+
+func _check_story_address() -> void:
+	var original_language := LocaleManager.language
+	var story := preload("res://scenes/StoryMode.tscn").instantiate()
+	story.set("_read_only_replay", true)
+	story.set("_gallery_replay_snapshot", {"player_name": "Jiu"})
+	for lang in ["zh-CN", "zh-TW"]:
+		LocaleManager.language = lang
+		_expect(LocaleManager.format_story_player_name("敏俊哥", "김민준") == "敏俊哥",
+			"Default story address changed: " + lang)
+		_expect(LocaleManager.format_story_player_name("{name} / 敏俊哥", "Jiu") == "Jiu / Jiu哥",
+			"Mixed player and address: " + lang)
+		_expect(LocaleManager.format_story_player_name("敏俊 / {name}", "敏俊哥{name}") == "敏俊 / 敏俊哥{name}",
+			"Standalone names and player input must stay literal: " + lang)
+		_expect(story.call("_fmt", "敏俊哥") == "Jiu哥", "Gallery address must use the recorded name: " + lang)
+	LocaleManager.language = "ko"
+	_expect(LocaleManager.format_story_player_name("敏俊哥", "Jiu") == "敏俊哥",
+		"Chinese address expanded outside a Chinese locale")
+	story.free()
+	LocaleManager.language = original_language
 
 func _check_language_codes() -> void:
 	_expect(LocaleManager.normalize_language("ja_JP") == "ja", "ja_JP alias did not normalize.")

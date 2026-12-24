@@ -51,11 +51,11 @@
     "choices": [
       {
         "text": "Hold onto that — get through today",
-        "result_text": "Need to go further before anything comes into view.\n\nSangchul kept going even when his son called to say he was dropping out.\nHe got through it. Something showed up.\nToday was kept."
+        "result_text": "It seemed he had to hold on longer before he would see anything.\n\nHe remembered Sangchul's face too, blank after the call from his son. That was how he had held on as well.\n{name} decided to try for just one more day."
       },
       {
         "text": "His method might not be the right one for this",
-        "result_text": "Endurance is a method. So is changing course.\n\nSangchul's way isn't automatically {name}'s way.\nNext to the page with Sangchul's words, {name} wrote one line about doing it differently."
+        "result_text": "What Sangchul had seen after holding on for 30 years, {name} had never heard.\n\nThere was a page in his notebook where he had written down Sangchul's words. Beside them {name} wrote, \"What do I do?\""
       }
     ]
   },

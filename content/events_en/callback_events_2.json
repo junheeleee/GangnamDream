@@ -80,15 +80,15 @@
   {
     "id": "callback_jiyeon_together_pressure",
     "title": "A Call from Han Jiyeon's Mother",
-    "description": "An unknown number.\n'I'm Jiyeon's mother. Do you have a moment to talk?'\nIt seems Jiyeon has been struggling. Her family is strongly opposed.",
+    "description": "A call came from an unknown number.\n\"This is Jiyeon's mother. Do you have a moment to talk?\"\nShe said Jiyeon had been having a hard time lately. She said the family was strongly against it.",
     "choices": [
       {
-        "text": "Meet and talk directly",
-        "result_text": "A café for one hour.\nHer mother's expression never changed.\nComing out, he called Jiyeon. 'I met your mother.'\nA brief silence. '...I know. Thank you.'"
+        "text": "Agree to meet and set a date",
+        "result_text": "They met at a café for an hour.\nHer mother's expression never changed.\nOn the way out he called Jiyeon. \"I just met your mother.\"\nShe was quiet for a moment. \"...I knew. Thank you.\""
       },
       {
-        "text": "This is Jiyeon's choice to make",
-        "result_text": "'Jiyeon should decide that. I'm not going to interfere.'\nHer mother paused, then hung up.\nHe didn't tell Jiyeon."
+        "text": "Say it's for Jiyeon to decide",
+        "result_text": "\"That's for Jiyeon to decide. I won't step in.\"\nHer mother was silent for a moment, then hung up.\n{name} didn't tell Jiyeon about the call."
       }
     ]
   },

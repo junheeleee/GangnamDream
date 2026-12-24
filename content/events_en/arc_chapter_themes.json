@@ -330,38 +330,38 @@
   {
     "id": "arc_y2_open_door_cost_explanation",
     "title": "Before the Person Who Waited",
-    "description": "The coordinator from last month's site left the new materials closed, a cold paper cup between them. At 9:18 p.m., when {name} sat across from him in the express-bus terminal, their review appointment was already thirty-eight minutes late.\n\n“If you couldn't make the agreed time, did you at least know whose name held the seat?”\n\nOn {name}'s phone, Sangchul's address, the time he had read it, and the record of the other work he had actually finished remained separate. Showing everything would explain the delay and hand over another person's name. Naming only his own choice would preserve responsibility and conceal part of the cause. Apologizing without asking for another date would return the power to reopen the relationship to the person who had waited.",
+    "description": "9:18 p.m., the waiting hall of the express bus terminal. Even sitting across from him, the site coordinator he had met last month didn't take out the new materials. The coffee in the paper cup was cold. {name} had come 38 minutes late.\n\n\"If you weren't going to make it on time, did you at least know whose name this meeting was booked under?\"\n\nIf he showed his phone, he could explain why he was late. The address Sangchul had sent was there, and the time he had finished his other work. But then he would have to bring up Sangchul's name.",
     "choices": [
       {
-        "text": "Show Sangchul's address and the actual times, then explain from the beginning",
-        "result_text": "{name} placed the phone on the table and showed Sangchul's address, the time he had seen it, and the order in which the delay happened. The coordinator paused at Sangchul's name.\n\n“Now I know why. I'll decide whether to contact you for another review.” No new date was set. The explanation and the time spent waiting remained beside the cold coffee."
+        "text": "Show him the address and times from Sangchul and explain from the beginning",
+        "result_text": "{name} showed him the screen and explained, step by step, when he had gotten the address and why he was late. The coordinator paused for a moment at Sangchul's name.\n\n\"Now I know the reason. I'll decide on the next meeting and contact you.\" He didn't say when."
       },
       {
-        "text": "Leave out other names and say only what he chose first",
-        "result_text": "{name} did not open anyone else's message. “I finished something else first, and I also failed to warn you in time.”\n\nThe coordinator asked for no further reason and wrote ‘thirty-eight minutes late’ on the appointment sheet. One name stayed private; an empty part of the explanation stayed too. No new date was offered."
+        "text": "Leave out anyone else's name and say only that he did something else first",
+        "result_text": "\"I finished something else first, and I didn't tell you in time that I'd be late.\" {name} didn't bring up Sangchul's name.\n\nThe coordinator asked nothing more and wrote \"38 minutes late\" on his schedule. He didn't say when they would meet next."
       },
       {
-        "text": "Apologize without asking for another date",
-        "result_text": "{name} named the late time and the waiting he had caused, then apologized without an excuse. “Whether we meet again should be your decision.”\n\nThe coordinator threw away the paper cup and stood. No answer and no new appointment remained. On the terminal bench, only {name} and the original meeting time were left."
+        "text": "Just apologize, and don't ask to meet again",
+        "result_text": "{name} apologized, without excuses, for being late and for making him wait. \"Whether we meet again is up to you.\"\n\nThe coordinator threw away his paper cup and stood up. He gave no answer. {name} sat in the waiting hall a while longer."
       }
     ]
   },
   {
     "id": "arc_y2_open_door_cost_cancel_repeat",
     "title": "How Far to Erase the Next Seat",
-    "description": "Beneath the seat number Sangchul had sent, one more line read, ‘the same people as last time.’ At 8:50 p.m., the address for the next private dinner and the ten minutes left before the reply deadline shared one screen, while {name}'s calendar already held another repeating invitation at the same hour.\n\nCanceling only tonight would leave the channel open. Asking to be removed from the invitation list could also cut off the next proposal. Refusing every seat until written terms arrived would close the door and leave a reason on record.\n\nNo typing indicator appeared in Sangchul's chat. After ‘I can't come,’ {name} had to decide in his own words how much else to close.",
+    "description": "Under the seat number Sangchul had sent was one more line. \"Same people as last time.\" It was 8:50 p.m. He had to answer by 9. The next gathering was already on {name}'s calendar too.\n\nIf he said he couldn't make it this once, he'd be contacted again next time. If he asked to be taken off the list, there might never be another seat like this.\n\n{name} typed \"I can't come,\" then thought about what to write after it.",
     "choices": [
       {
-        "text": "Cancel only this seat and say he will review future proposals separately",
-        "result_text": "{name} named the date and seat number and declined only this invitation. Sangchul replied, “Understood. We'll look at the next one separately.”\n\nA strike appeared through tonight's address. The conversation and the route for another proposal remained open; only one seat had closed."
+        "text": "Say he can't make it this once and will look at the next offer when it comes",
+        "result_text": "{name} wrote that he couldn't come to this one. Sangchul answered, \"Understood. We'll see about the next one.\"\n\n{name} deleted today's entry from his calendar. The next gathering was still there."
       },
       {
-        "text": "Ask for his name to be removed from the repeating invitation list",
-        "result_text": "{name} asked to be removed not only from tonight's seat but from the list that kept bringing the same group together. Sangchul read it at once and did not answer for a long time.\n\nAfter the deadline, four words arrived: “I'll do that, then.” The address disappeared, and no next date stayed pinned above the conversation."
+        "text": "Ask to be taken off the list for these gatherings from now on",
+        "result_text": "{name} asked to be taken off the list, not just this time but from now on. Sangchul read it at once but didn't answer for a long while.\n\nIt was past 9 when the reply came. \"Fine, we'll do that.\" The next gathering disappeared from his calendar too."
       },
       {
-        "text": "Refuse every seat until the terms arrive in writing",
-        "result_text": "{name} asked for the introducer, fees, and attendance terms in writing and said he would not attend tonight or any later seat before receiving them.\n\nSangchul replied, “You've grown fond of paper.” The address vanished from the calendar, but no document arrived. The reason for canceling and an empty attachment box remained on the same screen."
+        "text": "Say he won't go to anything until the terms are in writing",
+        "result_text": "{name} asked for it in writing, who was making the introductions, whether it cost anything, who would be there. Until then, he said, he wouldn't come to this one either.\n\nSangchul answered, \"You've grown fond of paper lately.\" What he had asked for never came."
       }
     ]
   },
@@ -594,22 +594,22 @@
   {
     "id": "arc_y4_borrowed_name",
     "title": "The Blank for a Name",
-    "description": "A proposed co-obligor agreement lay open in the review room. It named Hangang First Finance as lender, 180 million won as principal, November 30, 2030 as maturity, and the project interest plus any deposit-return claim {name} held as collateral. Daeun's proposed box was empty, and neither signature line held a mark.\n\nAfter reading early recovery and joint liability, Daeun said, \"The time we have spent together does not mean you may borrow my name. Decide whether you want time to review or a person to carry the liability.\"",
+    "description": "The co-debtor offer lay open on the table in the review room. The lender was Hangang First Finance, the principal 180 million won, the maturity date November 30, 2030. The share he was buying would be the collateral, and so would any deposit due back to {name}. The field for Daeun's name was still empty.\n\nDaeun read how much she would be sharing the liability for, then spoke. \"The time we've spent together doesn't mean you can borrow my name. First decide whether you're asking me to read this or to answer for it.\"",
     "description_memory_if_known": {
       "arc_y4_family_partner_daeun": "Saying Daeun’s name at the table had been easy. On paper the pen kept slipping."
     },
     "choices": [
       {
-        "text": "Delete the co-obligor box and receive a revision under his name",
-        "result_text": "{name} struck out the co-obligor box and requested a revision with only his name. The principal ceiling fell to 110 million won, and the required equity line grew.\n\nDaeun checked the deleted box and put down the pen. \"I can see that the time we have spent together was not converted into contract scale.\""
+        "text": "Remove the field for Daeun's name and apply again in his own name only",
+        "result_text": "{name} drew a line through the co-debtor field and asked for it to be printed again with only his name. The amount he could borrow fell to 110 million won, and he had to put in more of his own.\n\nDaeun checked the crossed-out field and put down her pen. \"Thank you. It's your business, {name}, so it should be in {name}'s name.\""
       },
       {
-        "text": "Give Daeun the full copy and ask only about review in three days",
-        "result_text": "{name} gave Daeun the full four-field copy and joint-liability schedule. \"In three days I will ask only whether you want to keep reading. I will not ask for a name or signature.\"\n\nDaeun recorded only the receipt time and returned the pen. The deal seat remained on narrower terms for three days, while their evening became separate time to read the document."
+        "text": "Give Daeun a copy and say he'll only ask in three days whether she wants to keep reading",
+        "result_text": "{name} handed Daeun a full copy of the contract. \"In three days I'll only ask whether you want to keep reading. I won't ask you to write your name or sign.\"\n\nDaeun wrote down only the time she got it and gave the pen back. For those three days the contract was put off, on smaller terms. They didn't meet, and each evening they read the papers on their own."
       },
       {
-        "text": "Withdraw the request for Daeun's name and close the deal window",
-        "result_text": "{name} deleted the co-obligor box, wrote ‘request to use another person's name withdrawn,’ and filed it. The deal lead confirmed that the current scale and rate would not be preserved.\n\nDaeun watched until the filing screen showed no trace of her name, then stood first."
+        "text": "Take back what he asked of Daeun, and don't make this contract either",
+        "result_text": "{name} removed the co-debtor field, wrote \"No one else's name will be used,\" and handed it in. The man in charge said he couldn't hold the current terms any longer.\n\nDaeun checked to the end that her name was gone, then got up first."
       }
     ]
   },

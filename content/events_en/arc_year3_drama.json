@@ -42,7 +42,7 @@
   {
     "id": "arc_father_legacy",
     "title": "An Empty Chair",
-    "description": "More than eight months had passed since Dad died. The calendar marked the same place with one small dot.\n\nThere was no memorial table. In whatever room {name} now called home in Seoul, he stood Dad's photograph beside the folded medicine packet. The room had changed; the work clothes and braced shoulders in the photograph had not.\n\nHe knew the distance to three billion won without opening a calculator. Today the harder figure was how he would explain that distance to Dad.\n\n\"Did you have to suffer this much?\" Dad might have asked. Or perhaps, \"What did you get for it?\"\n\n{name} placed an empty chair across from the photograph and sat for a long time.",
+    "description": "It had been more than eight months since his father passed away. On the calendar, there was a small dot on that date.\n\nHe hadn't set a memorial table. In the room in Seoul where he lived now, he stood a photo of his father beside the folded medicine packet. The room had changed, but the work clothes in the photo were the same.\n\nHe knew without a calculator how far he was from 3 billion won. What he didn't know was how to tell his father.\n\nWould he have said, \"You went through all this?\" Or would he have asked, \"So what did you get for it?\"\n\n{name} set an empty chair across from the photo and sat there for a long time.",
     "description_memory_if_known": {
       "chapter5_general_debt_memory_reconnect_0": "Four weeks ago, {name} had recorded a 31-second voice memo with the date the debt was paid off and the answer he had given Minseo. It was a memo he could never play for his father.",
       "chapter5_general_debt_memory_reconnect_1": "Four weeks ago, {name} had sat alone in a café with the copy of the paper saying the debt was paid off. The seat across from him had been empty that day, too."
@@ -339,11 +339,11 @@
   {
     "id": "arc_y3_cost_after_forgiven",
     "title": "The Distance in Cold Coffee",
-    "description": "For their first meeting after the forgiveness, Sangchul sat by the window of a small café two alleys from the old real-estate office. The foam had fallen from both coffees, and a thin brown skin had formed around {name}'s cup. Sangchul started to push a sugar packet toward the center, then drew back his hand.\n\n\"Since you came, perhaps we can at least have coffee like before.\"\n\n{name} left two handspans of bare table between them. \"I accepted the apology. I did not accept the words like before.\"\n\nSangchul rotated his cup without smiling. Cold coffee left a ring on the saucer. The forgiveness had already been given; what it did not erase now occupied a measurable distance between their chairs.",
+    "description": "It was the first time {name} had faced Sangchul since forgiving him. Sangchul sat by the window of a small café near the old real-estate office. The two cups of coffee had already gone cold. He started to push over a packet of sugar, then didn't.\n\n\"Now that you've sat down like this, I suppose we can have a coffee like the old days.\"\n\n{name} didn't pick up his cup. \"I did accept your apology. That doesn't mean we go back to the way things were.\"\n\nSangchul didn't smile. He slowly turned his cup. {name} had thought it would be easier once he said he forgave him, but sitting face to face was still uncomfortable.",
     "choices": [
       {
-        "text": "Take one sip of the cold coffee and set the cup between them",
-        "result_text": "{name} swallowed the cold coffee. Bitterness arrived before the aroma. He pulled the cup toward neither man and set it at the table's center, where its wet ring crossed the empty space.\n\nSangchul seemed to swallow the words he had prepared and folded only the corner of the sugar packet. Both men watched the same ring without mentioning the instant coffee from the old office. {name} left half the cup untouched and pressed his back to the chair."
+        "text": "Take a sip of the cold coffee",
+        "result_text": "The coffee was cold and tasted only bitter. {name} took one sip and put the cup down.\n\nSangchul seemed to have something to say, but he only folded the corner of the sugar packet. Neither of them mentioned the instant coffee they used to drink at the office. {name} left the rest of the coffee and leaned back in his chair."
       }
     ]
   },
