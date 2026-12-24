@@ -21,15 +21,15 @@
   {
     "id": "callback_cafe_stole_walked_echo",
     "title": "The Information You Didn't Use",
-    "description": "He overheard the tip at the café — and ultimately walked away without using it.\nToday that ticker made the news.\n[OO Stock Up 3.4x in Six Months]",
+    "description": "Half a year had passed since {name} told Manager Kim he wouldn't buy the presale right.\n\nToday that district was in the news. The rights were now worth 3.4 times what they had been.",
     "choices": [
       {
-        "text": "Disappointing, but it was the right call.",
-        "result_text": "3.4x.\nThe number stayed in front of his eyes for a while.\nBut so did how he would have made that money.\nIt was the right call.\nEven if it hurt."
+        "text": "Decide he was still right not to buy",
+        "result_text": "Even if he got that call again, he didn't think he would buy. He couldn't send money to someone who wanted a decision on 70 million won within a day."
       },
       {
-        "text": "Should've just put it in.",
-        "result_text": "3.4x.\nKeep thinking about it and next time he'd do it again.\n{name} typed the number into his notes, then closed the app without saving."
+        "text": "Wish he had bought it",
+        "result_text": "{name} typed 70 million won into the calculator and multiplied it by 3.4.\n\nEven after he turned it off and lay down, the number stayed in his head."
       }
     ]
   },
@@ -96,30 +96,30 @@
   {
     "id": "callback_cafe_overheard_encounter",
     "title": "Someone from That Café",
-    "description": "He overheard investment talk at the café and did nothing with it.\nToday on the street he ran into one of the two people from that conversation.\nThey were close enough to recognize each other.",
+    "description": "Today {name} came across a familiar man on the street. It was the one who had been talking about presale rights in the Gangnam café. That day {name} had pretended not to see the folder on the table.",
     "choices": [
       {
-        "text": "Pass without a word",
-        "result_text": "He passed.\nThey didn't seem to notice.\nThe judgment from that day felt vindicated.\nNot using what he overheard."
+        "text": "Pass by as if he didn't know him",
+        "result_text": "The man was on the phone again. \"It's the last one. If you don't take it today, it's over.\"\n\nThey were the exact same words."
       },
       {
-        "text": "Speak first",
-        "result_text": "He spoke.\nThey asked where they'd seen him.\n'That café. Briefly.'\nA short exchange.\nBefore parting, they asked if he'd be back."
+        "text": "Speak to him",
+        "result_text": "\"I think I saw you at a café in Gangnam.\" The man didn't recognize {name}, but he pulled out a business card anyway.\n\n{name} took it and read only the name."
       }
     ]
   },
   {
     "id": "callback_cafe_learned_humility_test",
     "title": "Humility's Expiration Date",
-    "description": "After what happened at the café, he was humble for a while.\nSix months passed.\nToday another strong-sounding tip came in.\nSame feeling as back then.",
+    "description": "'If you don't know, say so.' Half a year had passed since {name} wrote that in his notebook.\n\nToday someone he knew sent him a link. 'This one's a sure thing. I put money in, too.'",
     "choices": [
       {
-        "text": "Verify it first, like last time",
-        "result_text": "He checked first.\nThis one was fake.\n{name} deleted the link and put a note on his phone's home screen: check the source first."
+        "text": "First look up who runs it",
+        "result_text": "The site was less than a month old. There was no company address.\n\n{name} deleted the link and told the person to take their money out."
       },
       {
-        "text": "This time is different. Go straight in.",
-        "result_text": "He went straight in.\nWrong.\nThe humility learned at the café was tested again six months later.\nAnd failed again."
+        "text": "Try to send money before it's too late",
+        "result_text": "He tapped the link again to send the money, but the site wouldn't open. It had already disappeared.\n\nIf he had been a little faster, the money would be gone. {name}'s hands were shaking."
       }
     ]
   },

@@ -17,15 +17,15 @@
   {
     "id": "callback_stayed_clean_echo",
     "title": "Staying Clean",
-    "description": "Three months since he held the line against temptation.\nToday he looked back at whether that was right.\nWord came that the path he'd been tempted toward had run into trouble.",
+    "description": "Three months had passed since {name} turned down money for handing over his bank account and went to unload trucks before dawn instead.\n\nToday the news said that people who lent out their accounts were being punished, too.",
     "choices": [
       {
-        "text": "It was right to hold it",
-        "result_text": "Holding out had been right.\nOnly now did {name} delete the offer message from back then."
+        "text": "Be glad he didn't do it",
+        "result_text": "Only then did {name} delete the offer that was still on his phone."
       },
       {
-        "text": "Partly feels like luck",
-        "result_text": "Partly luck.\nBut it was {name}'s own hand that pressed decline back then."
+        "text": "Think he was lucky",
+        "result_text": "What would he have done if there had been no trucks to unload that day? {name} couldn't answer easily."
       }
     ]
   },
@@ -193,15 +193,15 @@
   {
     "id": "callback_joined_victims_echo",
     "title": "Joining the Group",
-    "description": "Two months since he joined the victim group.\nToday he received an update on the class action progress.",
+    "description": "Two months had passed since {name} joined the group chat for people Jaehyuk had swindled. He was in charge of organizing the documents.\n\nToday a notice went up. The complaint they had filed together had been accepted.",
     "choices": [
       {
-        "text": "Stay with it",
-        "result_text": "The suit was moving forward.\nAlone, he'd have given up."
+        "text": "Keep organizing the documents",
+        "result_text": "Messages saying 'Thank you for your hard work' came up in a row.\n\n{name} entered a new member's transfer records into the table."
       },
       {
-        "text": "It takes a lot of energy. Pull back a little.",
-        "result_text": "He pulled back.\nHe was starting to drain."
+        "text": "Hand the documents over to someone else",
+        "result_text": "Reading every day about what had happened to others was harder than he had expected.\n\n{name} handed over the files and turned off the chat notifications."
       }
     ]
   },

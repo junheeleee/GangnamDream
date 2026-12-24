@@ -1,16 +1,16 @@
 [
   {
     "id": "callback_jaehyuk_exploited_echo",
-    "title": "재혁에게 이용당한 뒤",
-    "description": "재혁에게 이용당했다는 걸 알게 된 지 두 달.\n정리가 됐다고 생각했다.\n오늘 재혁에게서 연락이 왔다.",
+    "title": "두 달 만에 온 전화",
+    "description": "재혁에게서 전화가 왔다. 돈 얘기를 하고 헤어진 뒤로 두 달 만이었다.\n\n휴대폰은 계속 울리고 있었다.",
     "conditions": {
       "flag": "jaehyuk_exploited",
       "min_turn": 8
     },
     "choices": [
       {
-        "text": "받지 않다",
-        "result_text": "받지 않았다.\n한 번 이용당해 본 손가락이 이번엔 먼저 거절 버튼을 눌렀다.",
+        "text": "받지 않는다",
+        "result_text": "한참 울리다가 끊겼다. 문자도 오지 않았다.\n\n{name}은 그제야 휴대폰에서 눈을 뗐다.",
         "effects": {
           "mental": 3
         },
@@ -21,8 +21,8 @@
         }
       },
       {
-        "text": "뭐라고 하는지 듣다",
-        "result_text": "들었다.\n사과가 아니었다.\n또 다른 제안이었다.",
+        "text": "무슨 말을 하는지 듣는다",
+        "result_text": "“야, 이번에 진짜 괜찮은 게 하나 있는데.”\n\n재혁은 지난번 일은 꺼내지도 않았다. {name}은 듣다가 전화를 끊었다.",
         "effects": {
           "mental": -1
         },
@@ -39,15 +39,15 @@
   {
     "id": "callback_jaehyuk_partnered_echo",
     "title": "재혁과 파트너가 된 뒤",
-    "description": "재혁과 파트너십을 맺은 지 두 달.\n일은 진행되고 있었다.\n오늘 재혁이 중요한 결정을 앞두고 의견을 물었다.",
+    "description": "재혁을 신고하는 대신 같이 일하기로 한 지 두 달이 됐다.\n\n오늘 재혁이 서류를 내밀며 물었다. “이 사람한테는 어디까지 말해야 될까?”",
     "conditions": {
       "flag": "jaehyuk_partnered",
       "min_turn": 8
     },
     "choices": [
       {
-        "text": "솔직하게 의견을 내다",
-        "result_text": "솔직하게 말했다.\n재혁이 잠시 생각했다.\n\"그거 맞는 말이야\"라고 했다.",
+        "text": "“돈을 잃을 수도 있다는 것부터 말해.”",
+        "result_text": "재혁은 잠깐 생각하다가 고개를 끄덕였다. “…그래. 그게 맞지.”",
         "effects": {
           "mental": 4,
           "social_skill": 1
@@ -59,8 +59,8 @@
         }
       },
       {
-        "text": "재혁의 판단을 따르다",
-        "result_text": "재혁 판단에 맡겼다.\n그가 결정했다.",
+        "text": "“네가 알아서 해.”",
+        "result_text": "재혁은 알겠다고 했다. 그 사람에게 뭐라고 말했는지는 나중에도 알려 주지 않았다.",
         "effects": {
           "mental": 2
         },
@@ -77,23 +77,23 @@
   {
     "id": "callback_jaehyuk_refused_echo",
     "title": "재혁의 제안을 거절한 뒤",
-    "description": "재혁의 제안을 거절한 지 두 달.\n그 이후로 관계가 어색해졌다.\n오늘 공통 지인을 통해 재혁 소식을 들었다.",
+    "description": "생각해 보겠다고 하고 재혁의 투자 제안을 미룬 지 두 달이 됐다. 그 뒤로 재혁은 전화하지 않았다.\n\n오늘 만난 군대 동기가 재혁 얘기를 꺼냈다. “걔 요즘 잘나간대.”",
     "conditions": {
       "flag": "jaehyuk_refused",
       "min_turn": 8
     },
     "choices": [
       {
-        "text": "어떻게 됐는지 듣다",
-        "result_text": "그 제안이 잘 됐는지 아닌지는 알 수 없었다.\n하지만 거절이 맞았다는 느낌은 여전했다.",
+        "text": "혹시 돈을 넣었는지 묻는다",
+        "result_text": "동기는 아직이라고 했다. 넣을까 고민하고 있다고 했다.\n\n{name}은 하지 말라고 했다. 검색해서 본 글들도 보내 줬다.",
         "effects": {
           "mental": 3,
           "intelligence": 1
         }
       },
       {
-        "text": "신경 쓰지 않다",
-        "result_text": "신경 쓰지 않았다.\n재혁 쪽 이야기가 어떻게 됐든, {name}은 그 이름을 검색해 보지 않았다.",
+        "text": "더 묻지 않는다",
+        "result_text": "{name}은 그러냐고만 했다. 검색해서 본 글들이 생각났지만 말하지 않았다.",
         "effects": {
           "mental": 3
         }
@@ -105,15 +105,15 @@
   {
     "id": "callback_jaehyuk_scammed_echo",
     "title": "재혁에게 사기당한 뒤",
-    "description": "재혁에게 사기당했다는 게 확정된 지 두 달.\n법적 대응을 검토했다.\n오늘 변호사에게서 연락이 왔다.",
+    "description": "재혁에게 돈을 떼인 게 확실해진 지 두 달이 됐다.\n\n오늘 상담을 받았던 변호사에게서 전화가 왔다. 고소를 할 건지 정해야 한다고 했다.",
     "conditions": {
       "flag": "jaehyuk_scammed",
       "min_turn": 8
     },
     "choices": [
       {
-        "text": "절차를 밟는다",
-        "result_text": "절차대로 했다.\n복잡했다.\n하지만 그냥 넘어갔다면 더 비싼 대가를 치렀을 수도 있었다.",
+        "text": "고소한다",
+        "result_text": "낼 서류가 많았다. 송금 내역, 문자, 재혁과 찍은 사진까지.\n\n“친하셨어요?” 변호사가 물었다. {name}은 네, 하고 대답했다.",
         "effects": {
           "mental": 2,
           "intelligence": 2
@@ -125,8 +125,8 @@
         }
       },
       {
-        "text": "비용과 에너지 대비 포기를 고민하다",
-        "result_text": "포기도 고민했다.\n변호사가 말했다. \"이건 당신만의 문제가 아닐 수 있어요.\"",
+        "text": "비용이 걱정돼서 망설인다",
+        "result_text": "“혼자 하기 부담되시면 다른 피해자분들이랑 같이 하는 방법도 있어요.”\n\n{name}은 며칠만 더 생각해 보겠다고 했다.",
         "effects": {
           "mental": -1,
           "intelligence": 1
@@ -139,15 +139,15 @@
   {
     "id": "callback_jiyeon_together_echo",
     "title": "지연과 함께하기로 한 뒤",
-    "description": "지연과 함께하기로 한 지 두 달.\n처음엔 낯선 감각이었다.\n오늘 지연이 먼저 연락해왔다.",
+    "description": "지연과 같이 방법을 찾아보기로 한 지 두 달이 됐다. 처음에는 연락이 올 때마다 무슨 일이 생겼나 싶었다.\n\n오늘도 지연이 먼저 전화를 했다.",
     "conditions": {
       "flag": "jiyeon_together",
       "min_turn": 8
     },
     "choices": [
       {
-        "text": "반갑게 받다",
-        "result_text": "반갑게 받았다.\n지연이 \"별거 아닌데, 밥 먹었어?\"라고 했다.",
+        "text": "반갑게 받는다",
+        "result_text": "“별일은 아니고, 밥 먹었나 해서.”\n\n{name}은 먹었다고 했다. 전화를 끊고 나서야 아직 안 먹었다는 게 생각났다.",
         "effects": {
           "mental": 4
         },
@@ -158,8 +158,8 @@
         }
       },
       {
-        "text": "먼저 어떤 연락인지 물어보는 습관을 버리다",
-        "result_text": "그냥 받았다.\n지연이 웃으며 말했다. \"왜 항상 뭔 일이냐고 물어봤잖아.\"",
+        "text": "이번에는 무슨 일이냐고 묻지 않는다",
+        "result_text": "“어? 오늘은 무슨 일이냐고 안 물어보네?”\n\n지연이 웃었다. 그동안 늘 그것부터 물었나 보다.",
         "effects": {
           "mental": 4,
           "social_skill": 1
@@ -278,23 +278,23 @@
   {
     "id": "callback_daeun_let_her_go_echo",
     "title": "다은을 놓아준 뒤",
-    "description": "다은을 보내준 지 두 달.\n직접 선택한 것이었다.\n오늘 다은과 우연히 마주쳤다.",
+    "description": "다은에게 끝내 가지 말라는 말을 못 한 지 두 달이 됐다.\n\n오늘 지하철역에서 다은과 마주쳤다.",
     "conditions": {
       "flag": "daeun_let_her_go",
       "min_turn": 8
     },
     "choices": [
       {
-        "text": "자연스럽게 인사하다",
-        "result_text": "자연스럽게 인사했다.\n다은도 그랬다.\n둘은 각자 가던 방향으로 걸었다.",
+        "text": "먼저 인사한다",
+        "result_text": "“잘 지냈어요?” “네. {name}씨는요?”\n\n서로 잘 지낸다고만 했다. 열차가 들어오자 다은이 먼저 손을 흔들었다.",
         "effects": {
           "mental": 4,
           "social_skill": 1
         }
       },
       {
-        "text": "눈이 마주쳤지만 지나치다",
-        "result_text": "지나쳤다.\n그 편이 나을 것 같았다.",
+        "text": "못 본 척 지나간다",
+        "result_text": "{name}은 계단 쪽으로 먼저 걸었다. 인사를 하면 그날 못 한 말까지 나올 것 같았다.",
         "effects": {
           "mental": 2
         }
@@ -398,23 +398,23 @@
   {
     "id": "callback_fell_to_darkness_echo",
     "title": "어두운 길로 들어선 뒤",
-    "description": "명확하지 않은 경계를 넘어선 지 두 달.\n돈은 됐다.\n하지만 가끔 찜찜했다.\n오늘 그 이후가 어떻게 흘러가는지 봤다.",
+    "description": "남의 통장과 체크카드를 보관함에 넘긴 지 두 달이 됐다. 돈은 바로 들어왔었다.\n\n오늘 또 문자가 왔다. ‘형님, 이번에도 되죠?’",
     "conditions": {
       "flag": "fell_to_darkness",
       "min_turn": 8
     },
     "choices": [
       {
-        "text": "계속 갔다",
-        "result_text": "계속 갔다.\n통장에 숫자가 찍히는 동안은 그만둘 이유가 보이지 않았다.",
+        "text": "한 번 더 한다",
+        "result_text": "이번에는 망설이지도 않았다. 50만 원이 들어왔다.\n\n{name}은 그게 누구 돈인지 생각하지 않으려고 했다.",
         "effects": {
           "mental": -3,
           "money": 500000
         }
       },
       {
-        "text": "여기서 멈출 수 있다",
-        "result_text": "멈췄다.\n찜찜함이 멈추게 했다.",
+        "text": "답하지 않고 번호를 차단한다",
+        "result_text": "차단하고 나서도 며칠은 모르는 번호가 뜰 때마다 깜짝깜짝 놀랐다.",
         "effects": {
           "mental": 5,
           "reputation": 1

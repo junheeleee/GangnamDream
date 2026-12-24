@@ -32,15 +32,15 @@
   {
     "id": "callback_sangchul_quietly_distanced_echo",
     "title": "He Called Your Name",
-    "description": "He called out as {name} left the café.\nDidn't turn around.\n\nThat voice still carries.\n\nWorked without him since then.\nWithout a mentor. Without a network.",
+    "description": "Since the day {name} left Sangchul at the café and walked out, neither of them had been in touch.\n\nToday, going over his books, he noticed he was still using the method Sangchul had taught him.",
     "choices": [
       {
-        "text": "That was the right call — still believe it",
-        "result_text": "Harder without a guide. But more earned.\n\nWhat Sangchul taught is still in the toolkit. Even without him."
+        "text": "Decide he was still right to leave",
+        "result_text": "Doing it alone took longer. But it became clear what he knew and what he didn't."
       },
       {
-        "text": "Sometimes that connection is missed",
-        "result_text": "His knowledge was useful. His network still comes to mind.\n\nBut not turning around was right.\n{name} remembered the voice at his back and closed the contact again."
+        "text": "Miss him now and then",
+        "result_text": "At times like this, he could have just called Sangchul and asked.\n\n{name} found his name in the contacts, then closed them again."
       }
     ]
   },

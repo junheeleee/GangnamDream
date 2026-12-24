@@ -2,30 +2,30 @@
   {
     "id": "callback_next_milestone_set_echo",
     "title": "Setting the Next Goal Right Away",
-    "description": "The day {name} first hit 50 million won, before even celebrating, he set the next goal. '500 million won.'\n\nThat immediacy carried all the way here.\n\nToday, before another milestone, that day came to mind.",
+    "description": "The day his net worth reached 50 million won, {name} had celebrated for less than five minutes before writing 500 million won in his notebook.\n\nToday he opened that page again. The line under 50 million won was still there.",
     "choices": [
       {
-        "text": "Like then, don't stop, look at the next number",
-        "result_text": "A habit of not lingering on achievement.\n\nThat pushed {name} quickly to the next stage.\nFrom 50 million won to 500 million won, that gaze eventually aimed at 3 billion won."
+        "text": "Work out how far the next goal is",
+        "result_text": "Next to 500 million won, {name} wrote in small letters what he had now. Then he divided the rest by the months he had left."
       },
       {
-        "text": "This time, pause, acknowledge coming this far",
-        "result_text": "{name} paused to acknowledge how far he'd come."
+        "text": "Celebrate what he didn't celebrate that day",
+        "result_text": "{name} put two eggs in his ramyeon. He should have done this that day."
       }
     ]
   },
   {
     "id": "callback_asked_hyunsu_next_echo",
     "title": "Asking What's Next",
-    "description": "When Hyunsu failed the exam, instead of comfort {name} asked practically, 'What will you do next?'\n\nToday Hyunsu reached out.\n\n'Hyung, you didn't comfort me — you asked about my next plan. That actually snapped me out of it.'",
+    "description": "When Hyunsu failed the exam and took down his timetable, {name} had asked what he would do next. Hyunsu had said he was the fourth person to ask.\n\nToday Hyunsu got in touch.\n\n\"Hyung, you asked me what I'd do next, remember? I've finally given it some thought.\"",
     "choices": [
       {
-        "text": "\"Because I believed you'd get back up.\"",
-        "result_text": "'...That helped more than comfort would have.'\n\nInstead of answering, {name} asked when the next exam was."
+        "text": "\"So what did you decide?\"",
+        "result_text": "\"I haven't worked it all out. But I'm not putting the timetable back up.\"\n\n{name} told him to let him know first once he decided."
       },
       {
-        "text": "\"I wished someone had asked me that too.\"",
-        "result_text": "{name} had offered Hyunsu the words he'd wanted to hear."
+        "text": "\"I wished I hadn't asked. Sorry about that.\"",
+        "result_text": "Hyunsu said it was nothing to be sorry about. He laughed and said everyone had asked, but only {name} had ever apologized."
       }
     ]
   },

@@ -1,16 +1,16 @@
 [
   {
     "id": "callback_father_going_soon_echo",
-    "title": "After Learning Dad Doesn't Have Long",
-    "description": "Two months since he learned his father didn't have much time left.\nHe'd been carrying that knowledge.\nToday a call came from his father.",
+    "title": "After Saying He'd Go Down to Changwon",
+    "description": "Two months had passed since {name} texted his father that he would come down to Changwon. The payment notice for the train ticket was still on his phone.\n\nToday his father called.",
     "choices": [
       {
-        "text": "Pick up right away",
-        "result_text": "He picked up.\nHis voice was weaker than before."
+        "text": "Answer right away",
+        "result_text": "\"Have you eaten?\" It was what he always said, but his voice was quieter than before.\n\n{name} held the phone closer to his ear."
       },
       {
         "text": "Call back later",
-        "result_text": "He called back later.\nHe was already asleep."
+        "result_text": "When he called that night, his mother answered. \"Your father's already asleep.\"\n\n{name} said he would call again tomorrow."
       }
     ]
   },
@@ -212,15 +212,15 @@
   {
     "id": "callback_took_high_road_echo",
     "title": "After Taking the High Road",
-    "description": "Two months since he chose the harder right over the easier wrong.\nIn the short term it had cost him.\nToday something came back.",
+    "description": "Two months had passed since {name} reported Jaehyuk. Some of his army friends had said he went too far.\n\nToday a call came from an unknown number. It was someone who had given Jaehyuk money.",
     "choices": [
       {
-        "text": "Something came back",
-        "result_text": "It came back.\nNot right away, but it came."
+        "text": "Hear what it's about",
+        "result_text": "\"You're the one who turned in the materials, right? Thanks to you, I reported him, too.\"\n\n{name} could only say yes, yes. After hanging up, he stood there for a long time."
       },
       {
-        "text": "Still nothing yet",
-        "result_text": "Still nothing.\nBut there was also something he hadn't lost."
+        "text": "Ask them to text instead and hang up",
+        "result_text": "A little later a text came. 'Thanks to you, I reported him, too. Thank you.'\n\n{name} didn't know what to answer and left it there for days."
       }
     ]
   }

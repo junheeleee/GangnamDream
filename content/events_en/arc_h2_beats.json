@@ -122,15 +122,15 @@
   {
     "id": "arc_y4_folded_time",
     "title": "Folded Time",
-    "description": "Washing his face, he looked up. The face in the mirror was unfamiliar.\n\nThe shadows under the eyes he knew; the look above them he didn't. While water dripped from his chin, {name} stood facing that face.\n\nHe'd run this far by folding time. Weekends that vanished for days at a stretch, calls put off, things stacked up still folded. The folded things hadn't disappeared — they had piled up somewhere. In this face, too.\n\nOne year left. How would he spend that year.",
+    "description": "{name} looked up while washing his face. The face in the mirror looked unfamiliar.\n\nThere were dark circles under his eyes. When had that happened? He stared at the mirror without noticing the water dripping from his chin.\n\nThe last few years had gone by fast. Often he couldn't remember how he had spent a weekend. There were plenty of calls he had put off for later.\n\nOne year was left. How should he spend that year?",
     "choices": [
       {
         "text": "Spend the last year differently",
-        "result_text": "Drying his face with the towel, he decided. To unfold the folded things, one at a time.\n\nBack in his room, the first thing he did was call one of the numbers he'd been putting off. While it rang, his heart beat a little fast.\n\nEven if the account came a little later — so this face wouldn't turn unfamiliar again."
+        "result_text": "Drying his face with a towel, {name} decided to start with the things he had put off.\n\nBack in his room, he made a call he hadn't made in a long time. His heart beat a little faster while it rang.\n\nIt was all right if the money came a little later. He didn't want to be startled by the mirror again."
       },
       {
         "text": "Keep this pace",
-        "result_text": "Almost there. {name} thought so and sat back down at the desk. The water marks on the mirror he left to dry.\n\nAlmost there — how far does that phrase actually reach? He folded the question and put it in the drawer.\n\nHis hands knew the folding motion well by now."
+        "result_text": "'Almost there.' Telling himself that, {name} sat back down at his desk.\n\nHe decided not to think about where \"there\" was. When he did, his hands stopped working."
       }
     ]
   },

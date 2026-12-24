@@ -355,7 +355,7 @@
   {
     "id": "callback_jaehyuk_partnered_reckoning",
     "title": "파트너십의 끝",
-    "description": "보석으로 나온 재혁과 같이 짠 판이 마무리됐다.\n생각보다 크게 벌었다. 근데 마지막 정산에서 재혁이 숫자를 좀 다르게 제시했다.\n\"합의한 대로 나눠야지.\" 재혁이 웃는다. \"야, 원래 이런 판이 다 그래.\"",
+    "description": "보석으로 나온 재혁과 같이 한 일이 끝났다. 생각보다 크게 벌었다.\n\n그런데 돈을 나누는 날, 재혁이 처음에 정한 것과 다른 금액을 불렀다.\n“야, 원래 이런 일이 다 그래.” 재혁이 웃었다.",
     "background": "meeting",
     "portrait": "jaehyuk_cornered",
     "category": "social",
@@ -374,7 +374,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "증거 들이밀고 원래 비율대로 받는다",
+        "text": "녹음해 둔 걸 들려주고 정한 대로 받는다",
         "effects": {
           "money": 15000000,
           "reputation": -2,
@@ -384,10 +384,10 @@
           "jaehyuk_final_break"
         ],
         "follow_up_event": "",
-        "result_text": "녹취가 있었다. 재혁이 식었다.\n원래 비율대로 받았다. 1500만원.\n재혁과는 그걸로 끝이다. 처음부터 끝날 관계였다."
+        "result_text": "녹음을 듣던 재혁이 웃음을 거뒀다.\n\n{name}은 정한 대로 1500만 원을 받았다. 재혁을 만난 건 그날이 마지막이었다."
       },
       {
-        "text": "그냥 받는다. 더 엮이기 싫다",
+        "text": "주는 대로 받는다. 더 엮이기 싫다",
         "effects": {
           "money": 8000000,
           "mental": -3
@@ -396,14 +396,14 @@
           "jaehyuk_final_break"
         ],
         "follow_up_event": "",
-        "result_text": "800만원을 받았다. 합의한 것보다 700만원 적었다.\n\"됐어.\" 재혁이 어깨를 두드렸다.\n나오는 길에 손을 씻었다. 두 번."
+        "result_text": "800만 원을 받았다. 정한 것보다 700만 원 적었다.\n\n“됐지?” 재혁이 어깨를 두드렸다. {name}은 나오자마자 손부터 씻었다."
       }
     ]
   },
   {
     "id": "callback_jaehyuk_reported_witness",
     "title": "형사의 전화",
-    "description": "모르는 번호로 전화가 왔다.\n\"최재혁 피해 건으로 진술 부탁드리려고요. 피해자 명단에 성함이 있어서요.\n재판이 열렸습니다. 증인으로 출석 가능하세요?\"",
+    "description": "모르는 번호로 전화가 왔다. 재혁의 사건을 맡은 형사였다.\n\n“재판이 열립니다. 피해자들 자료를 내셨던 분이라, 증인으로 나와 주실 수 있나 해서요.”",
     "category": "social",
     "rarity": "uncommon",
     "weight": 0.9,
@@ -420,7 +420,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "출석했다",
+        "text": "증인으로 나간다",
         "effects": {
           "mental": 3,
           "reputation": 2,
@@ -430,16 +430,16 @@
           "jaehyuk_testified"
         ],
         "follow_up_event": "",
-        "result_text": "법정이었다.\n재혁과 눈이 마주쳤다. 그는 시선을 피했다.\n진술을 마치고 나왔다.\n하늘이 맑았다."
+        "result_text": "법정에서 재혁과 눈이 마주쳤다. 재혁이 먼저 고개를 돌렸다.\n\n{name}은 아는 대로만 대답하고 나왔다. 하루를 비우느라 10만 원쯤 손해를 봤다."
       },
       {
-        "text": "거절한다. 이미 신고는 했다",
+        "text": "진술서로 대신한다",
         "effects": {
           "mental": -5
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"개인 사정이 있어서요. 진술서는 제출하겠습니다.\"\n형사가 알겠다고 했다.\n그날 밤 재혁 이름으로 뉴스 검색을 했다가, 안 했다."
+        "result_text": "“사정이 있어서 진술서만 내겠습니다.” 형사는 알겠다고 했다.\n\n그날 밤 {name}은 검색창에 재혁의 이름을 쳤다가 지웠다."
       }
     ]
   },

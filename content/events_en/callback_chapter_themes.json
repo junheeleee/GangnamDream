@@ -2,30 +2,30 @@
   {
     "id": "cb_weight_stayed_echo",
     "title": "The Price of Not Wavering",
-    "description": "The last year.\n\nTwo years ago around this time, there was a day {name} nearly cracked under the weight. He pushed his own way through to the end instead.\n\nThe ledger hadn't yet said whether that choice was right. {name} kept the note written while pushing through that day.",
+    "description": "This was the last year.\n\nAround this time two years ago, {name} had thought about changing his way of doing things and decided to keep going as he was.\n\nToday, turning the pages of his account book, he saw the note he had written that day.",
     "choices": [
       {
-        "text": "Go my own way to the end",
-        "result_text": "There's something only those who endured understand. Not pride, exactly — but not regret either. {name} started the last year the same way."
+        "text": "Keep going this way to the end",
+        "result_text": "{name} read the note again. If he wrote one now, it would probably say the same thing."
       },
       {
-        "text": "Honestly, it scared him a little now",
-        "result_text": "The thought flickered — maybe pushing to the end had just been stubbornness. But it was too far to turn back. {name} let the thought go."
+        "text": "Feel a little scared now",
+        "result_text": "Maybe he had only been stubborn. But it seemed too late to change now.\n\n{name} covered the note and turned to the next page."
       }
     ]
   },
   {
     "id": "cb_weight_adjusted_echo",
     "title": "The Price of Turning",
-    "description": "The last year.\n\nTwo years ago, under the weight, {name} changed direction once. The straight-and-narrow type let in some risk; the risk-taker added a safety net.\n\nBack then it felt like wavering, and that was embarrassing. Opening the ledger now, a few entries were still there thanks to that adjustment.",
+    "description": "This was the last year.\n\nOne night two years ago, {name} had told himself just once and opened a chart he had been avoiding. He had been tired of only saving, bit by bit.\n\nTonight he had the same chart open.",
     "choices": [
       {
-        "text": "Being flexible is what protected me",
-        "result_text": "No telling how it'd have gone, locked onto one road. Knowing when to turn brought {name} this far."
+        "text": "Be glad he had opened it",
+        "result_text": "If he hadn't, he would have just gone on being afraid of it. Now he knew a little about what was dangerous."
       },
       {
-        "text": "Wondered for a second if he'd have earned more without turning",
-        "result_text": "The road not taken always looks better. {name} knew that. Without turning, he wouldn't have slept."
+        "text": "Wonder what would have happened if he hadn't",
+        "result_text": "The money would have come more slowly. He might have slept better."
       }
     ]
   },

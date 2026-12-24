@@ -17,15 +17,15 @@
   {
     "id": "callback_midpoint_bet_echo",
     "title": "Same Fork Again",
-    "description": "Similar situation. Again.\n\nChecking the numbers, weighing it again: push harder, or pull back?\n\nAt the halfway point, said: 'Have to bet bigger.'\nThe result of that choice is what brought this moment.",
+    "description": "The day half of the five years had passed, {name} decided that playing it safe wasn't enough and opened the trading app.\n\nToday he was hesitating in front of the same screen. How much should he buy this time?",
     "choices": [
       {
-        "text": "That call was right. Same logic applies.",
-        "result_text": "Less hand-trembling this time. Done it before.\n\nThe fear was the same, but this time it was a known one.\nNo result yet."
+        "text": "Buy big again",
+        "result_text": "His hand shook less than last time when he pressed the order.\n\nBy the time the market closed that day, he was down 200,000 won."
       },
       {
-        "text": "Learned something that day. Different play this time.",
-        "result_text": "Something had been learned last time. Big bets brought big results, but the shaking hands lasted longer too.\n\nThis time the money went in split up."
+        "text": "Buy a little at a time",
+        "result_text": "Today he bought only part of the amount he had set. He would watch for a few days before buying the rest.\n\nThis way, he thought, he could at least sleep."
       }
     ]
   },
@@ -77,15 +77,15 @@
   {
     "id": "callback_faced_comparison_echo",
     "title": "This Time It Was Different",
-    "description": "Same restaurant.\n\nSomeone came in the door — someone from high school.\nEyes met.\n\nNot the polished classmate from before. A different face. Looking at {name}.",
+    "description": "{name} went back to the restaurant where he had once run into a high school friend. That day he had been holding a meal ticket for one.\n\nHe was eating when the door opened and a familiar face came in. It was someone from a lower grade at his high school.",
     "choices": [
       {
-        "text": "Walk over — 'Long time no see'",
-        "result_text": "'Oh — you! What have you been up to?'\n\nExplained. The response wasn't hollow this time.\n'Wow, seriously?' Eyes went wide.\n\nSame restaurant. Something had changed.\nAt the counter, {name} noticed the hand reaching for the wallet wasn't shaking."
+        "text": "\"Hey, long time no see.\"",
+        "result_text": "\"Oh, hyung! Fancy seeing you here.\" He sat down across from {name}.\n\nThey talked about high school while they ate. This time {name} finished his soup before it got cold."
       },
       {
-        "text": "Just nod — each to their own table",
-        "result_text": "Small acknowledgment. Both sat down separately.\n\nThe last time, left before finishing. This time, ate everything."
+        "text": "Just nod to him",
+        "result_text": "He nodded back and sat at another table.\n\n{name} took his time and finished his meal."
       }
     ]
   }

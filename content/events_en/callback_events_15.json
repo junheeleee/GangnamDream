@@ -62,45 +62,45 @@
   {
     "id": "callback_jiyeon_referral_met_echo",
     "title": "Jiyeon's Introduction",
-    "description": "Two months since he met someone Jiyeon introduced him to.\nToday they reached out again.",
+    "description": "Two months had passed since {name} met the tax accountant Jiyeon had introduced. He had saved 1.2 million won in taxes.\n\nToday the accountant called. Some deductions had changed, and {name} should drop by when he had time.",
     "choices": [
       {
-        "text": "Continue building this connection",
-        "result_text": "They met again.\nThe introduction through Jiyeon had continued beyond Jiyeon."
+        "text": "Go see him",
+        "result_text": "Fixing the paperwork took about an hour. The accountant also introduced him to someone who worked in the office next door.\n\nOn his way out, {name} put the new business card in his wallet."
       },
       {
-        "text": "Say you're busy this time",
-        "result_text": "'Busy these days,' he said.\nThey said they understood."
+        "text": "Say he's busy these days",
+        "result_text": "The accountant said that was fine and texted him the changes.\n\n{name} saved the message."
       }
     ]
   },
   {
     "id": "callback_jiyeon_deflected_business_echo",
     "title": "After Deflecting the Business Talk",
-    "description": "Two months since he brushed off Jiyeon's business pitch.\nToday she brought it up again.\nThis time, directly.",
+    "description": "At lunch in Cheongdam, Jiyeon had brought up investing, and {name} had said they should just enjoy the food. That was two months ago.\n\nToday she brought it up again.\n\"I need someone to study with.\"",
     "choices": [
       {
-        "text": "Hear it out properly this time",
-        "result_text": "He listened.\nWith actual attention, it was clearer than he'd let it be."
+        "text": "Really listen this time",
+        "result_text": "Jiyeon opened her notebook and started with what she didn't know. She didn't pretend otherwise.\n\nThey were things {name} had wondered about, too. He should have just listened last time."
       },
       {
-        "text": "Deflect it gently again",
-        "result_text": "He slid past it again.\nJiyeon's expression shifted for a moment.\nShe said 'I see.'"
+        "text": "Change the subject again",
+        "result_text": "\"All right.\" Jiyeon looked at {name} for a moment, then put her notebook in her bag.\n\nAfter that they only talked about the weather."
       }
     ]
   },
   {
     "id": "callback_jiyeon_mother_direct_echo",
     "title": "Directly with Jiyeon's Mother",
-    "description": "Two months since he had a direct conversation with Jiyeon's mother.\nToday Jiyeon brought it up.\n'My mother was saying good things about you, oppa.'",
+    "description": "Two months had passed since {name} met Jiyeon's mother at the café. She hadn't smiled once that day.\n\nToday Jiyeon brought it up.\n\"My mom said something nice about you. That you came exactly on time.\"",
     "choices": [
       {
-        "text": "\"Was she? Please pass on my thanks.\"",
-        "result_text": "Jiyeon smiled.\n'I will.'"
+        "text": "\"Please tell her thank you.\"",
+        "result_text": "\"I will.\" Jiyeon smiled. \"She doesn't say nice things often.\""
       },
       {
-        "text": "\"That's nice.\" Take it calmly.",
-        "result_text": "He received it calmly.\nJiyeon said 'You're so unfazed.'"
+        "text": "Just say, \"That's a relief\"",
+        "result_text": "\"You don't seem very happy about it.\" Jiyeon looked straight at {name}.\n\nIn fact, he had been so nervous that day that he sweated through his shirt. He didn't tell her that."
       }
     ]
   },

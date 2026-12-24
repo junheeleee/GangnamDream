@@ -92,15 +92,15 @@
   {
     "id": "callback_goal_questioned_echo",
     "title": "The Night I Just Lay Down",
-    "description": "On the night the weight of 3 billion won pressed down, {name} did nothing and just lay down to sleep.\n\nThe doubt of that day.\n\nTonight a similar night returned.",
+    "description": "There had been a night when {name} was typing 3 billion won into his plan, realized he couldn't picture how much money that was, and just went to bed.\n\nTonight he had the plan open again, staring at the same box.",
     "choices": [
       {
-        "text": "Like that day, sleep first, look again tomorrow",
-        "result_text": "{name} turned the phone face down and lay down.\nThe next morning the numbers were the same, but the person was a little different."
+        "text": "Just go to bed tonight, too",
+        "result_text": "{name} closed the laptop and lay down. This time he fell asleep quickly."
       },
       {
-        "text": "Not just lying down this time. do one small thing",
-        "result_text": "Remembering that day's helplessness.\n\nDecided to do one tiny thing before sleep today."
+        "text": "Fill in only this month's box",
+        "result_text": "He left the 3 billion won alone and wrote only what he would save this month. That was an amount he could picture."
       }
     ]
   },
@@ -152,15 +152,15 @@
   {
     "id": "callback_shared_with_sangchul_echo",
     "title": "When I Opened Up",
-    "description": "When Sangchul shared his own beginning, {name} had related: 'I started from a similar place.'\n\nToday Sangchul mentioned it again.\n\n'You told me about yourself that time. That's when I started seeing you differently.'",
+    "description": "The day Sangchul talked about buying his first apartment, {name} had said he started from a similar place.\n\nToday Sangchul brought it up again.\n\n\"Not many people say that first. Everyone pretends to have money.\"",
     "choices": [
       {
         "text": "\"I meant it.\"",
-        "result_text": "Sangchul nodded.\n\n'I know you don't say things like that lightly. That's why I trust you more.'"
+        "result_text": "Sangchul nodded. \"I know. That's why I remember.\""
       },
       {
-        "text": "\"Honestly, I regretted saying it. Thought maybe I was too open.\"",
-        "result_text": "Sangchul laughed.\n\n'You think honesty's a weakness? In this business it's the rarest weapon there is.'"
+        "text": "\"I kind of regretted saying it.\"",
+        "result_text": "Sangchul laughed. \"Why? Afraid I'd use it against you?\"\n\n{name} couldn't answer right away. Sangchul said he was joking and poured him some water."
       }
     ]
   },

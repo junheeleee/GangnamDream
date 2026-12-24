@@ -77,45 +77,45 @@
   {
     "id": "callback_sangchul_jiyeon_connection",
     "title": "The Name Sangchul Brought Up",
-    "description": "Over dinner today, Sangchul brought it up first.\n\"You know Han Jiyeon?\nShe's been mentioning your name lately.\"",
+    "description": "They were eating together when Sangchul asked.\n\n\"Are you still seeing Han Jiyeon?\"",
     "choices": [
       {
-        "text": "\"What kind of things?\" — ask more",
-        "result_text": "Sangchul said 'Good things. That you're someone who can be trusted.'\nEven where {name} wasn't, his name was going around."
+        "text": "\"Why?\"",
+        "result_text": "\"I've been looking into that family's housing sale. Nothing certain yet.\"\n\nSangchul put down his spoon. \"Still, if there's anything to sign, show it to me first.\""
       },
       {
-        "text": "\"Is that so?\" and move on",
-        "result_text": "He moved on naturally.\nSangchul changed the subject.\nThat one line stayed longer than expected."
+        "text": "Brush it off with \"Sometimes\"",
+        "result_text": "Sangchul didn't ask any more and reached for a side dish.\n\nBut until the meal was over, he looked as if he had something to say."
       }
     ]
   },
   {
     "id": "callback_forgave_jiyeon_outcome",
     "title": "After the Forgiveness",
-    "description": "That conversation where he forgave Jiyeon.\nAfter that, something between them shifted.\nToday Jiyeon appeared with something.\n\"There's something I've been wanting to give you, oppa.\"",
+    "description": "Even after hearing everything Jiyeon had to say at the café, {name} hadn't gotten angry. Jiyeon had said not many people talked to her that way.\n\nSince then she had seemed a little more at ease around him. Today Jiyeon showed up with something in her hands.\n\n\"I wanted to give you this.\"",
     "choices": [
       {
         "text": "Accept it",
-        "result_text": "A book.\nInside, a few words in pen.\n'This is the first book I used to learn this world.'\nForgiveness came back like this."
+        "result_text": "It was a book. Jiyeon had written inside the cover.\n\n'This is the book I used when I first studied real estate.'\n\nLines were marked in pencil here and there. Next to some of them she had written, 'Don't get it.'"
       },
       {
-        "text": "\"It's okay. Just do well.\"",
-        "result_text": "Jiyeon was quiet for a moment, then said 'Thank you. I mean it.'\nForgiveness wasn't for a gift in return.\nJiyeon knew that too."
+        "text": "\"That's all right. Let's just get along.\"",
+        "result_text": "Jiyeon put it back in her bag. \"That works too.\"\n\nA moment later she smiled and added, \"I'm still going to bring it again sometime.\""
       }
     ]
   },
   {
     "id": "callback_jaehyuk_felt_kindness_echo",
     "title": "A Different Side of Jaehyuk",
-    "description": "After Jaehyuk unexpectedly helped him that time, {name} had been seeing him differently.\nToday he ran into Jaehyuk again.\nStill an uncomfortable person, but this time he nodded first.",
+    "description": "The business card Jaehyuk had given him, telling him to send his résumé, was still in his wallet.\n\nToday {name} met Jaehyuk again. Jaehyuk started waving from far away.",
     "choices": [
       {
-        "text": "Start a conversation",
-        "result_text": "Jaehyuk gave a short answer. Still awkward.\nBut he knew that wasn't the whole story anymore."
+        "text": "\"Thanks for that time.\"",
+        "result_text": "\"Oh, forget it. If you're grateful, buy me a meal.\"\n\nJaehyuk slapped {name} on the back."
       },
       {
-        "text": "Keep walking",
-        "result_text": "He walked past.\nSo did Jaehyuk.\n{name} didn't look back to watch him go."
+        "text": "Just wave back",
+        "result_text": "Jaehyuk went by talking on the phone. He seemed busy.\n\nA little way off, he turned around and waved again."
       }
     ]
   },

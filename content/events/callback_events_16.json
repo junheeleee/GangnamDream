@@ -324,7 +324,7 @@
   {
     "id": "callback_jaehyuk_02b_questioned_echo",
     "title": "재혁에게 물었던 것",
-    "description": "재혁의 행동에 의문을 가지고 직접 물었던 게 한 달 전이다.\n오늘 재혁이 먼저 찾아왔다.",
+    "description": "왜 이렇게 잘해 주냐고 물었다가 재혁을 서운하게 한 지 한 달이 됐다.\n\n오늘 재혁이 먼저 찾아왔다.",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -349,24 +349,24 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "재혁이 \"그때 직접 물어봐줘서 고마워.\"라고 했다."
+        "result_text": "“그때 좀 섭섭했다. 근데 생각해 보니까 나라도 물어봤겠더라.”\n\n재혁이 웃었다. {name}도 따라 웃었다."
       },
       {
-        "text": "\"할 말 있어?\"라고 먼저 묻는다",
+        "text": "“할 말 있어?”",
         "effects": {
           "mental": 5,
           "social_skill": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"할 말 있어?\"라고 했다.\n재혁이 \"응, 그때 얘기야.\"라고 했다."
+        "result_text": "“할 말은 무슨. 근처 왔다가 들렀지.”\n\n재혁은 커피를 내밀었다. 그때 일은 꺼내지 않았다."
       }
     ]
   },
   {
     "id": "callback_jaehyuk_final_break_echo",
     "title": "재혁과의 결별",
-    "description": "재혁과 완전히 관계를 끊었던 게 두 달 전이다.\n오늘 공통 지인에게서 재혁 이야기를 들었다.",
+    "description": "재혁과 돈을 나누고 연락을 끊은 지 두 달이 됐다.\n\n오늘 만난 군대 동기가 재혁 얘기를 꺼냈다. “걔는 요즘도 똑같더라.”",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -390,16 +390,16 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "들었다.\n재혁은 여전했다.\n{name}은 고개만 끄덕이고 다른 이야기로 넘어갔다."
+        "result_text": "{name}은 고개만 끄덕였다. 더 알고 싶은 건 없었다."
       },
       {
-        "text": "\"그 사람 이야기는 좀 그만\"이라고 한다",
+        "text": "“걔 얘기는 그만하자.”",
         "effects": {
           "mental": 8
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"그 이야기는 좀 그만 하자.\"라고 했다.\n지인이 \"알겠어.\"라고 했다."
+        "result_text": "동기는 {name}의 얼굴을 보더니 알겠다고 했다. 왜 그러냐고는 묻지 않았다."
       }
     ]
   },

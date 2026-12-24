@@ -367,27 +367,27 @@
       "story"
     ],
     "cooldown": 999,
-    "description": "고시원 시절, 현수가 자러 간 뒤에도 {name}은 새벽 2시까지 공부했었다.\n\n그 새벽들이 쌓여 지금이 됐다.\n\n오늘도 늦은 밤, 책상 앞에 앉아 있다.",
+    "description": "벽 너머에서 현수가 강의를 듣던 밤, {name}은 새벽 2시까지 차트를 봤다. 눈은 뻑뻑했지만 새로 안 게 하나는 있었다.\n\n오늘도 밤이 늦었는데 {name}은 아직 책상에 앉아 있었다.",
     "choices": [
       {
-        "text": "그 새벽들이 헛되지 않았다",
+        "text": "하던 데까지는 마저 본다",
         "effects": {
           "mental": 5,
           "investment_skill": 1
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "남들이 잘 때 켜둔 불빛.\n\n그 시간들이 보이지 않게 격차를 만들었다.\n{name}은 오늘도 스탠드를 켜 두고 책을 폈다."
+        "result_text": "다 보고 나니 눈이 또 뻑뻑했다.\n\n{name}은 오늘 새로 안 걸 잊어버리기 전에 수첩에 적었다."
       },
       {
-        "text": "이젠 무리한 밤샘은 줄이고 효율을 본다",
+        "text": "오늘은 그만 잔다",
         "effects": {
           "mental": 4,
           "health": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "절박함으로 버틴 밤샘은 필요했지만, 영원히 그럴 순 없다.\n\n{name}은 자정이 되자 책을 덮고 스탠드를 껐다."
+        "result_text": "{name}은 책을 덮고 불을 껐다. 졸면서 보는 것보다 내일 아침에 보는 게 나을 것 같았다."
       }
     ]
   },
@@ -409,33 +409,33 @@
       "story"
     ],
     "cooldown": 999,
-    "description": "서울살이 1년째, {name}은 1년치 기록을 정리하며 '내가 얼마나 왔는지 숫자로 확인'했었다.\n\n그 습관이 이어졌다.\n\n오늘 다시 그 기록을 펼쳐봤다.",
+    "description": "1년 전, {name}은 통장 입금 내역 옆에 일을 소개해 준 사람들 이름을 적었다.\n\n오늘 그 종이를 다시 꺼내 보니, 그때 빠뜨린 이름이 있었다.",
     "choices": [
       {
-        "text": "기록은 흔들릴 때 나를 잡아준다",
+        "text": "빠뜨린 이름을 적는다",
         "effects": {
           "mental": 5,
           "intelligence": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "1년 전과 비교한 숫자가 {name}에게 객관적 위안을 줬다.\n{name}은 그 페이지의 모서리를 접어 두었다."
+        "result_text": "{name}은 이름을 적고 종이를 접어 수첩에 끼웠다. 고맙다는 말은 했었나. 기억이 나지 않았다."
       },
       {
-        "text": "기록을 넘어, 다음 1년을 설계한다",
+        "text": "올해 내역도 같이 정리한다",
         "effects": {
           "mental": 4,
           "investment_skill": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "지나온 길을 적는 데서 멈추지 않았다.\n\n{name}은 그 데이터로 다음 1년의 전략을 짰다."
+        "result_text": "{name}은 올해 거래내역도 펼쳐 놓고 이름을 적어 나갔다. 작년에는 없던 이름도 있었다."
       }
     ]
   },
   {
     "id": "callback_grind_mentality_echo",
-    "title": "1년은 워밍업이었다",
+    "title": "1년 전에 써 둔 문자",
     "background": "goshiwon_room",
     "portrait": "player_determined",
     "category": "story",
@@ -451,27 +451,27 @@
       "story"
     ],
     "cooldown": 999,
-    "description": "서울살이 1년째, {name}은 '1년은 워밍업이었다, 더 세게 밀어붙여야 한다'고 다짐했었다.\n\n그 독기가 지금까지 왔다.\n\n오늘 문득 그때의 다짐이 떠올랐다.",
+    "description": "1년 전 이맘때 {name}은 대화 목록을 뒤지다가, 답장을 못 한 사람에게 보낼 문자를 써 뒀다. 통화할 날도 달력에 적었다.\n\n오늘 달력을 넘기다가 그 생각이 났다.",
     "choices": [
       {
-        "text": "그 독기가 여기까지 끌고 왔다",
+        "text": "올해도 미뤄 둔 답장부터 한다",
         "effects": {
           "mental": 5,
           "investment_skill": 1
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "워밍업이라 부른 1년조차 누군가에겐 전력질주였다.\n\n그렇게까지 밀어붙였기에 남들과 다른 속도가 나왔다.\n{name}은 그 독기를 후회하지 않았다."
+        "result_text": "밀린 답장을 다 보내는 데 10분도 안 걸렸다. 그 10분을 내기가 그렇게 어려웠다."
       },
       {
-        "text": "독기만으론 못 버틴다. 지속 가능하게 조절한다",
+        "text": "답장할 날만 정하고 일찍 쉰다",
         "effects": {
           "mental": 5,
           "health": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "초반의 폭발적 추진력은 필요했다. 하지만 5년은 단거리가 아니다.\n\n{name}은 독기를 지속 가능한 속도로 바꿔갔다."
+        "result_text": "{name}은 토요일에 동그라미를 치고 불을 껐다. 오늘은 몸이 먼저였다."
       }
     ]
   },

@@ -32,30 +32,30 @@
   {
     "id": "callback_jiyeon_busan_postcard",
     "title": "From Busan",
-    "description": "A message from Han Jiyeon.\n\n\"I opened the office. It's small. I wanted to send you a photo when I hung the sign.\"\n\nA photo was attached. A back street in Busan somewhere. A small sign. Han Jiyeon Real Estate.\n\n{name} looked at it for a long time.",
+    "description": "A message came from Han Jiyeon.\n\n\"I opened my office. It's small. I wanted to send you a photo once the sign was up.\"\n\nIt was a photo of a small sign on a back street somewhere in Busan. Han Jiyeon Real Estate.\n\n{name} zoomed in and read the sign letter by letter.",
     "choices": [
       {
-        "text": "\"I'm really glad for you.\" Brief, sincere",
-        "result_text": "Jiyeon replied. \"Thank you. For seeing me off well.\"\n\nThat felt like a proper ending.\nDifferent directions, but both knew they'd seen each other off well."
+        "text": "\"I'm really happy for you.\"",
+        "result_text": "\"Thank you. On the train down, I read your message over and over.\"\n\nA little later another one came. \"I'm glad you said that to me then.\""
       },
       {
-        "text": "\"That's really yours now.\" Her words from back then came back",
-        "result_text": "Jiyeon just said \"Yes.\"\n\nThat short reply felt like it had a long silence behind it.\n\nNot her father's firm. Her name on the door."
+        "text": "\"That one's really yours, Jiyeon.\"",
+        "result_text": "\"It is.\" That was all Jiyeon wrote.\n\nA little later another photo came. Jiyeon was standing awkwardly under the sign."
       }
     ]
   },
   {
     "id": "callback_cut_sangchul_network_echo",
     "title": "Right to Cut It",
-    "description": "A similar name reached out. Real estate investment tip, they said.\n\n{name} recognized immediately where this came from.\n\nMonths ago, there was a decision to cut that network.",
+    "description": "Someone called to recommend a real estate investment. Sangchul's name never came up, but the way the pitch went was familiar.\n\n{name} had gotten a message like this a few months ago. He had said then that he wouldn't take anything that came through Sangchul.",
     "choices": [
       {
-        "text": "Turned it down again. That decision was right.",
-        "result_text": "{name} declined.\n\nHanging up, {name} knew this wasn't a loss.\nHaving cut it, he no longer needed to depend on it."
+        "text": "Refuse right away",
+        "result_text": "\"I'm not interested.\"\n\nAfter hanging up, he felt light. He wasn't even curious what the terms were."
       },
       {
-        "text": "Hesitated for a moment. Declined anyway.",
-        "result_text": "The hesitation was honest.\n\nGood terms. Declined anyway.\nStill remembered why the line was drawn then."
+        "text": "Hear the terms, then refuse",
+        "result_text": "The terms were good. That made {name} hang up even faster.\n\nSay the good part first and the risky part later. Sangchul had done the same."
       }
     ]
   },

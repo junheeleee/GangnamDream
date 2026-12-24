@@ -2,15 +2,15 @@
   {
     "id": "callback_parttime_survived",
     "title": "The Choice He Didn't Make",
-    "description": "Passing a convenience store, a job posting catches his eye.\n\nAutumn at 33, when the bank account dropped below 300,000 won, he had seriously considered a posting in this same spot. In the end, he didn't take it.\n\nOnly the hourly wage on the glass door had gone up since then.",
+    "description": "When his account was running dry, {name} had saved three part-time job postings. He had planned to apply the next day and never did.\n\nToday, passing a convenience store, he saw a help-wanted notice on the glass door.",
     "choices": [
       {
-        "text": "That was the right call. What I'm doing now is proof",
-        "result_text": "He walked on.\n{name} looked away from the flyer and kept going the way he'd been going."
+        "text": "Decide he was right not to do it",
+        "result_text": "What he had studied in that time hadn't turned into money yet. Still, {name} had no regrets and went on his way."
       },
       {
-        "text": "Still not sure. Just holding on",
-        "result_text": "Too early to judge.\nSurviving and making the right choice aren't the same thing. He keeps going either way."
+        "text": "Decide he still doesn't know",
+        "result_text": "How much would he have saved by now if he had started then? {name} did the math in his head as he walked."
       }
     ]
   },
@@ -32,15 +32,15 @@
   {
     "id": "callback_mid_goal_echo",
     "title": "The Number He Set",
-    "description": "When his assets were just beginning to grow, he wrote down monthly targets.\n\nToday he looked at those numbers again. The months he hit and the months he missed carried the same pen marks.",
+    "description": "As the end of the month came closer, {name} looked again at the target he had pinned to the top of his notes.\n\nIt was time to write down next month's.",
     "choices": [
       {
-        "text": "Raise the goal higher",
-        "result_text": "He revised the number upward. Bigger.\nBigger also means he has to endure more."
+        "text": "Raise the target",
+        "result_text": "{name} wrote a bigger amount than this month's. That meant working more or spending less."
       },
       {
-        "text": "Keep the current pace. No overreaching",
-        "result_text": "He left the numbers as they were.\n{name} wrote the same amount into next month's box."
+        "text": "Keep the same amount",
+        "result_text": "He left the amount as it was and changed only the month. This much he could manage next month, too."
       }
     ]
   },

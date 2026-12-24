@@ -125,30 +125,30 @@
   {
     "id": "callback_jaehyuk_partnered_reckoning",
     "title": "End of the Partnership",
-    "description": "The scheme {name} ran with Jaehyuk, now out on bail, wrapped up.\nHe made more than expected. But at the final settlement, Jaehyuk quoted a different number.\n'We agreed to split it this way.' Jaehyuk smiles. 'Hey, that's just how these things go.'",
+    "description": "The job he had done with Jaehyuk, who was out on bail, was over. They had made more than expected.\n\nBut on the day they split the money, Jaehyuk named a different amount from what they had agreed on.\n\"Hey, that's how these things go.\" Jaehyuk laughed.",
     "choices": [
       {
-        "text": "Show the evidence — take the agreed split",
-        "result_text": "He had a recording. Jaehyuk went cold.\nHe got the agreed cut. 15 million won.\nThat's the end with Jaehyuk. It was always going to end this way."
+        "text": "Play the recording and take what was agreed",
+        "result_text": "As Jaehyuk listened to the recording, he stopped smiling.\n\n{name} got the agreed 15 million won. That was the last time he saw Jaehyuk."
       },
       {
-        "text": "Take what he offers — don't want more entanglement",
-        "result_text": "He took 8 million won, 7 million less than agreed.\n'Fine.' Jaehyuk patted his shoulder.\nOn the way out he washed his hands. Twice."
+        "text": "Take what he gives. No more ties",
+        "result_text": "He got 8 million won. It was 7 million won less than agreed.\n\n\"We good?\" Jaehyuk patted him on the shoulder. The first thing {name} did after leaving was wash his hands."
       }
     ]
   },
   {
     "id": "callback_jaehyuk_reported_witness",
     "title": "The Detective's Call",
-    "description": "An unknown number.\n'I'm calling about the Choi Jaehyuk case. Your name is on the victim list.\nA trial has been scheduled. Are you available to testify as a witness?'",
+    "description": "A call came from an unknown number. It was the detective in charge of Jaehyuk's case.\n\n\"The trial is starting. You're the one who turned in the victims' materials, so we'd like to ask if you could testify.\"",
     "choices": [
       {
-        "text": "Appear",
-        "result_text": "A courtroom.\n{name}'s eyes met Jaehyuk's. Jaehyuk looked away.\n{name} gave his testimony and walked out.\nThe sky was clear."
+        "text": "Testify",
+        "result_text": "In the courtroom, his eyes met Jaehyuk's. Jaehyuk looked away first.\n\n{name} answered only what he knew and left. Taking the day off had cost him about 100,000 won."
       },
       {
-        "text": "Decline. The report is already filed",
-        "result_text": "'I have personal circumstances. I'll submit a written statement.'\nThe detective said that was fine.\nThat night he searched Jaehyuk's name in the news — then stopped."
+        "text": "Send a written statement instead",
+        "result_text": "\"I can't make it, so I'll just send a written statement.\" The detective said that was fine.\n\nThat night {name} typed Jaehyuk's name into the search bar, then erased it."
       }
     ]
   },

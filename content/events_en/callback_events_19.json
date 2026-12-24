@@ -17,15 +17,15 @@
   {
     "id": "callback_shadow_investigated_echo",
     "title": "After Investigating the Shadow",
-    "description": "Two months since he dug into the gray-market structure himself.\nIt hadn't been easy.\nToday it collapsed — and the news broke.",
+    "description": "Two months had passed since {name} hung up on the person who promised 22% in three months.\n\nToday a similar company was in the news. It couldn't pay investors back, and its head was under investigation.",
     "choices": [
       {
-        "text": "Saw it coming",
-        "result_text": "He'd seen it coming."
+        "text": "Be glad he didn't put money in",
+        "result_text": "{name} went back to the Financial Supervisory Service site he had searched then. There were more cases like it now."
       },
       {
-        "text": "Still feels bitter",
-        "result_text": "It felt bitter.\nHe thought about the people who got hurt."
+        "text": "Think of the people who put money in",
+        "result_text": "{name} couldn't have been the only one who got that call. Some people must have sent money without checking."
       }
     ]
   },

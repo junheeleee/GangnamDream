@@ -124,7 +124,7 @@
   {
     "id": "callback_delayed_visiting_dad_consequence",
     "title": "못 갔던 것의 무게",
-    "description": "바빠서 아버지 방문을 미뤘던 게 두 달이 됐다.\n오늘 아버지에게서 문자가 왔다.\n'아들. 잘 지내나.'",
+    "description": "돈이 조금만 더 모이면 창원에 내려가겠다고 미룬 지 두 달이 됐다.\n\n오늘 아버지에게서 문자가 왔다.\n‘아들. 잘 지내나.’",
     "category": "family",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -142,22 +142,22 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "전화드린다",
+        "text": "전화를 건다",
         "effects": {
           "mental": 11
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "전화를 드렸다.\n아버지가 \"오랜만이다\"라고 하셨다.\n통화 끝에 아버지가 언제 한번 내려오라고 덧붙였다."
+        "result_text": "“오랜만이네.” 아버지는 병원에 다닌다는 얘기는 하지 않았다.\n\n끊기 전에 지나가는 말처럼 덧붙였다. “시간 되면 내려온나.”"
       },
       {
-        "text": "\"잘 지내요\"라고 문자로 답한다",
+        "text": "‘잘 지내요’라고 답장한다",
         "effects": {
           "mental": -3
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "문자로 \"잘 지내요.\"라고만 했다.\n아버지가 \"그래, 건강해라\"라고 답하셨다."
+        "result_text": "‘그래. 건강해라.’\n\n{name}은 병원은 다녀오셨냐고 쓰다가 말았다."
       }
     ]
   },
@@ -203,8 +203,8 @@
   },
   {
     "id": "callback_told_dad_okay_echo",
-    "title": "괜찮다고 했던 것",
-    "description": "아버지께 \"괜찮아요\"라고 했던 게 두 달 전이다.\n사실 괜찮지 않았지만.\n오늘 아버지께서 다시 물으셨다.\n'요즘은 어떻노. 진짜로.'",
+    "title": "잘될 것 같다고 한 뒤",
+    "description": "아버지에게 잘될 것 같다고 말한 지 두 달이 됐다. 뭐가 잘될 것 같은지는 그때도 몰랐다.\n\n오늘 아버지에게서 전화가 왔다.\n“요새는 어떻노. 진짜로.”",
     "category": "family",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -222,22 +222,22 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "이번엔 솔직하게 말했다",
+        "text": "“사실은 좀 힘들어요.”",
         "effects": {
           "mental": 20
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"사실 좀 힘들었어요.\"라고 했다.\n아버지가 오래 침묵하시다가 \"그랬나\"라고 하셨다."
+        "result_text": "아버지는 한참 말이 없었다. “…그랬나. 밥은 묵고 댕기라.”\n\n{name}은 예, 하고 대답했다. 말하고 나니 조금 편해졌다."
       },
       {
-        "text": "\"여전히 괜찮아요\"라고 한다",
+        "text": "“괜찮아요.”",
         "effects": {
           "mental": -3
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"여전히 괜찮아요.\"라고 했다.\n아버지가 \"...그래\"라고 하셨다.\n알면서도 \"그래\"라고 하신 것 같았다."
+        "result_text": "“…그래.” 아버지는 더 묻지 않았다. 믿는 것 같지는 않았다."
       }
     ]
   },

@@ -1,76 +1,76 @@
 [
   {
     "id": "callback_jaehyuk_exploited_echo",
-    "title": "After Being Used by Jaehyuk",
-    "description": "Two months since he found out Jaehyuk had used him.\nHe thought he'd sorted it out.\nToday, Jaehyuk contacted him.",
+    "title": "A Call After Two Months",
+    "description": "Jaehyuk was calling. It was the first time in two months, since the day they had talked about money and parted.\n\nThe phone kept ringing.",
     "choices": [
       {
         "text": "Don't answer",
-        "result_text": "He didn't pick up.\nHaving been used once, his thumb hit decline first this time."
+        "result_text": "It rang for a long time and stopped. No text came, either.\n\nOnly then did {name} look away from the phone."
       },
       {
         "text": "Hear what he has to say",
-        "result_text": "He listened.\nIt wasn't an apology.\nIt was another proposal."
+        "result_text": "\"Hey, I've got something really good this time.\"\n\nJaehyuk didn't even mention what had happened. {name} listened for a bit, then hung up."
       }
     ]
   },
   {
     "id": "callback_jaehyuk_partnered_echo",
     "title": "After Partnering with Jaehyuk",
-    "description": "Two months into the partnership with Jaehyuk.\nThings were moving along.\nToday Jaehyuk asked for {name}'s opinion on an important decision.",
+    "description": "Two months had passed since {name} decided to work with Jaehyuk instead of reporting him.\n\nToday Jaehyuk held out some papers and asked, \"How much should I tell this person?\"",
     "choices": [
       {
-        "text": "Speak your mind honestly",
-        "result_text": "{name} told him straight.\nJaehyuk paused to think.\n\"That's a fair point,\" he said."
+        "text": "\"Start by saying they could lose the money.\"",
+        "result_text": "Jaehyuk thought for a moment, then nodded. \"…Yeah. That's right.\""
       },
       {
-        "text": "Defer to Jaehyuk's judgment",
-        "result_text": "{name} left it to Jaehyuk.\nJaehyuk decided."
+        "text": "\"You figure it out.\"",
+        "result_text": "Jaehyuk said okay. Even later, he never told {name} what he had said."
       }
     ]
   },
   {
     "id": "callback_jaehyuk_refused_echo",
     "title": "After Turning Down Jaehyuk's Offer",
-    "description": "Two months since he turned down Jaehyuk's offer.\nThe relationship had been awkward ever since.\nToday he heard news about Jaehyuk through a mutual contact.",
+    "description": "Two months had passed since {name} put off Jaehyuk's investment offer by saying he would think about it. Jaehyuk hadn't called since.\n\nToday a friend from the army brought him up. \"I hear he's doing really well.\"",
     "choices": [
       {
-        "text": "Find out what happened",
-        "result_text": "He couldn't tell whether the deal had worked out or not.\nBut the feeling that he was right to say no was still there."
+        "text": "Ask if he put any money in",
+        "result_text": "Not yet, his friend said. He was still thinking about it.\n\n{name} told him not to. He sent him the posts he had found, too."
       },
       {
-        "text": "Don't give it a second thought",
-        "result_text": "He let it go.\nHowever things turned out on Jaehyuk's side, {name} didn't search his name."
+        "text": "Ask nothing more",
+        "result_text": "{name} only said, \"Is that so.\" He remembered the posts he had found, but he didn't mention them."
       }
     ]
   },
   {
     "id": "callback_jaehyuk_scammed_echo",
     "title": "After Being Scammed by Jaehyuk",
-    "description": "Two months since it was confirmed that Jaehyuk had scammed him.\nHe had looked into legal options.\nToday a lawyer got in touch.",
+    "description": "Two months had passed since it became certain that Jaehyuk had taken his money.\n\nToday the lawyer {name} had consulted called. He needed to decide whether to press charges.",
     "choices": [
       {
-        "text": "Go through the process",
-        "result_text": "He followed the proper steps.\nIt was complicated.\nBut letting it go could have cost even more in the long run."
+        "text": "Press charges",
+        "result_text": "There was a lot to submit. Transfer records, texts, even photos with Jaehyuk.\n\n\"Were you close?\" the lawyer asked. {name} said yes."
       },
       {
-        "text": "Weigh whether it's worth the cost and energy",
-        "result_text": "He considered dropping it.\nThe lawyer said, \"This might not be just your problem.\""
+        "text": "Hesitate over the cost",
+        "result_text": "\"If it's too much on your own, you can also do it together with the other victims.\"\n\n{name} said he would think about it for a few more days."
       }
     ]
   },
   {
     "id": "callback_jiyeon_together_echo",
     "title": "After Deciding to Be with Jiyeon",
-    "description": "Two months since he decided to be together with Jiyeon.\nIt had felt unfamiliar at first.\nToday Jiyeon reached out first.",
+    "description": "Two months had passed since he and Jiyeon agreed to find a way through it together. At first, every time she called, {name} wondered what had gone wrong.\n\nToday, again, Jiyeon called first.",
     "choices": [
       {
-        "text": "Answer warmly",
-        "result_text": "He answered warmly.\nJiyeon said, \"Nothing special—have you eaten?\""
+        "text": "Answer gladly",
+        "result_text": "\"It's nothing. I just wondered if you'd eaten.\"\n\n{name} said he had. Only after hanging up did he remember that he hadn't."
       },
       {
-        "text": "Stop asking why she's calling first",
-        "result_text": "He just picked up.\nJiyeon laughed. \"You always used to ask what was up.\""
+        "text": "This time, don't ask what's wrong",
+        "result_text": "\"Huh? You're not asking what's wrong today?\"\n\nJiyeon laughed. He must have been asking that first every time."
       }
     ]
   },
@@ -122,15 +122,15 @@
   {
     "id": "callback_daeun_let_her_go_echo",
     "title": "After Letting Daeun Go",
-    "description": "Two months since he chose to let Daeun go.\nIt had been his decision.\nToday he ran into Daeun by chance.",
+    "description": "Two months had passed since {name} failed to tell Daeun not to go.\n\nToday he ran into her at a subway station.",
     "choices": [
       {
-        "text": "Say hello naturally",
-        "result_text": "He said hello naturally.\nShe did too.\nEach of them walked on the way they'd been going."
+        "text": "Say hello first",
+        "result_text": "\"Have you been well?\" \"Yes. What about you, {name}?\"\n\nThey both just said they were fine. When the train came in, Daeun waved first."
       },
       {
-        "text": "Make eye contact but walk past",
-        "result_text": "He walked past.\nIt felt like the right call."
+        "text": "Pretend not to see her",
+        "result_text": "{name} walked ahead to the stairs. If he said hello, he was afraid he would also say what he couldn't that day."
       }
     ]
   },
@@ -182,15 +182,15 @@
   {
     "id": "callback_fell_to_darkness_echo",
     "title": "After Crossing Into Darker Territory",
-    "description": "Two months since he crossed a line that wasn't clearly drawn.\nThe money had come in.\nBut something nagged at him sometimes.\nToday he saw where things were heading.",
+    "description": "Two months had passed since {name} left other people's bank books and debit cards in a locker. The money had come right away.\n\nToday another text came. 'You're in again this time, right, hyung?'",
     "choices": [
       {
-        "text": "Keep going",
-        "result_text": "He kept going.\nWhile the numbers kept landing in the account, he couldn't see a reason to stop."
+        "text": "Do it once more",
+        "result_text": "This time he didn't even hesitate. 500,000 won came in.\n\n{name} tried not to think about whose money it was."
       },
       {
-        "text": "You can still stop here",
-        "result_text": "He stopped.\nThe unease had made him stop."
+        "text": "Block the number without answering",
+        "result_text": "For days after blocking it, he jumped every time an unknown number came up."
       }
     ]
   },

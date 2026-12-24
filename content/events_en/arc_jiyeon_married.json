@@ -2,38 +2,38 @@
   {
     "id": "arc_jiyeon_wedding_gap",
     "title": "Her Wedding",
-    "description": "When the hotel staff opened the heavy doors, chandelier light spilled out first.\n\nA five-star hotel grand ballroom. Floral estimates, ye-dan lists, and guest-flow charts lay across the long table. Jiyeon stood in an ivory planning suit, holding one edge of the papers down with her fingertips. She looked composed as ever, except for the faint red at the tips of her ears.\n\nHis future father-in-law looked across the ballroom and said,\n\"It's my daughter's wedding. It has to be done without embarrassment. You understand that much, don't you?\"\n\n{name} understood that 'that much' exceeded his entire net worth. Jiyeon did not cut in right away. Instead she said, very low,\n\"Oppa, wait. Let's look at it ourselves first.\"",
+    "description": "A hotel employee opened the heavy door, and light from the chandeliers poured out.\n\nIt was the grand ballroom of a five-star hotel. Flower estimates, a list of wedding gifts and a guest seating plan lay open on a long table. Jiyeon, in an ivory suit, was holding down the edge of the papers. She looked as calm as ever, but the tips of her ears were a little red.\n\nHis future father-in-law looked around the ballroom.\n\"It's my daughter's wedding. We can't have people talking. You understand that much, don't you?\"\n\nEven all the money {name} had wouldn't cover \"that much.\" Beside him, Jiyeon spoke softly.\n\"Oppa, wait. Let's look at it first, just the two of us.\"",
     "choices": [
       {
         "text": "\"Yes. We'll look first, then decide.\" Meet her father's eyes.",
-        "result_text": "Her father looked at {name} for a moment. It was the look of someone measuring him.\n\nJiyeon folded the file shut. \"Oppa, this way.\" Her voice had gone thin and low. The ballroom carpet swallowed their footsteps as the two of them walked toward the seating-plan table."
+        "result_text": "Jiyeon's father looked {name} up and down for a moment.\n\nJiyeon closed the folder and picked it up. \"Oppa, over here.\" Her voice was quieter than usual. The two of them walked to the table with the guest list. The carpet was so thick their steps made no sound."
       },
       {
-        "text": "Look at Jiyeon's hand first. See whether she is shaking.",
-        "result_text": "Jiyeon's fingers were gripping the edge of the file too hard. The paper had bent slightly.\n\nShe noticed {name}'s gaze and tried to smile, then failed. \"It's okay. It's just... this is how my family does things.\" The end of the sentence came half a beat late.\n\nShe walked first to the seating-plan table. {name} followed."
+        "text": "Check on Jiyeon first",
+        "result_text": "Jiyeon was gripping the corner of the papers. They had creased a little.\n\nWhen her eyes met {name}'s, she almost smiled. \"I'm fine. It's just… this is how my family does things.\"\n\nShe walked ahead to the table with the guest list. {name} followed."
       }
     ],
     "description_if_known": {
-      "told_jiyeon_about_records": "The Han family's wedding was on another scale.\n\nA five-star hotel grand ballroom. The ye-dan alone ran to tens of millions of won. The guest list traded names from business and politics. His future father-in-law said,\n\"It's my daughter's wedding. It has to be done without embarrassment.\"\n\n{name} knows where all of it — the ballroom, the ye-dan, those names — came from. Han Dowon Construction. The name at the bottom of a list from back then, the list that ruined his father.\nAnd Jiyeon knows it now too.\n\nThey stand facing each other in a hall paid for with that money, both of them knowing. The groom's seats were still bare. {name} looked back and forth between those empty chairs and the bride's side across from them.",
-      "jiyeon_narrow_room": "The Han family's wedding was on another scale.\n\nA five-star hotel grand ballroom. The ye-dan alone ran to tens of millions of won. The guest list traded names from business and politics. His future father-in-law said,\n\"It's my daughter's wedding. It has to be done without embarrassment. You understand that much, don't you?\"\n\nStanding in this wide ballroom, {name} suddenly thought of that narrow room. Two cup ramyeon, a fogged window. The night she said, \"This room is like you, oppa — narrow, and all of it real.\"\nTwo people who knew that night now stood facing each other in a wide place with barely anything real in it.\n\nThe groom's seats were bare. {name} looked back and forth between those empty chairs and the bride's side across from them."
+      "told_jiyeon_about_records": "Jiyeon's father had booked the grand ballroom of a five-star hotel. The wedding gifts alone came to tens of millions of won, and the guest list had several names {name} knew from the news.\n\nJiyeon's father spoke.\n\"It's my daughter's wedding. We can't have people talking.\"\n\n{name} knew where this money came from. Han Dowon Construction. It was the last name on the list of firms tied to what had ruined his father. Jiyeon knew that now, too.\n\nEven so, they were standing in a hall rented with that money. Only a few people would be sitting on the groom's side. {name} looked back and forth between the two sides.",
+      "jiyeon_narrow_room": "Jiyeon's father had booked the grand ballroom of a five-star hotel. The wedding gifts alone came to tens of millions of won, and the guest list had several names {name} knew from the news.\n\nJiyeon's father spoke.\n\"It's my daughter's wedding. We can't have people talking. You understand that much, don't you?\"\n\nStanding in the huge ballroom, {name} remembered the night Jiyeon came to that narrow room. They were sharing cup noodles beside a steamed-up window when she said, \"This room is like you, Oppa. It's small, but everything in it is real.\" He and Jiyeon hadn't picked out a single thing here together.\n\nOnly a few people would be sitting on the groom's side. {name} looked back and forth between the two sides."
     }
   },
   {
     "id": "arc_jiyeon_wedding_guest_list",
     "title": "The Empty Side",
-    "description": "The seating chart was cruel in how neatly it was laid out.\n\nThe bride's side ran line after line with names everyone would recognize. Business, politics, real estate. Some would come to congratulate Jiyeon. Some would come to be seen at Chairman Han's daughter's wedding.\n\nThe groom's side had been left wide and blank. {name} held the pen and stopped for a long time. After writing his father's name, only empty lines continued below it. The empty space looked clearer than people.\n\nJiyeon asked quietly,\n\"Oppa's side... is there no one else?\"",
+    "description": "The seating chart was laid out neatly.\n\nThe bride's list was full of people everyone had heard of. Some would come to congratulate Jiyeon. Others would come to be seen at Chairman Han's daughter's wedding.\n\nThe groom's side was almost empty. {name} wrote his parents' names, then held the pen for a long time. He couldn't think of anyone else.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\"",
     "choices": [
       {
-        "text": "\"If there isn't, then that's what we write.\" Do not hide the blanks.",
-        "result_text": "The pen touched the paper. {name} did not borrow people who were not there.\n\nJiyeon looked at the groom's list, then the bride's list, then back at {name}. \"That's like you, oppa.\" It sounded like praise, but the weight of the whole hall was folded inside it."
+        "text": "\"If there isn't, there isn't.\" Leave the blanks as they are",
+        "result_text": "{name} put down the pen. He didn't want to make up names of people who wouldn't come.\n\nJiyeon looked from one list to the other, then at {name}. \"That's so like you, Oppa.\" It sounded like praise, but she wasn't smiling."
       },
       {
-        "text": "\"There are ways to fill it.\" Start calculating the blanks first.",
-        "result_text": "{name} thought of hired guests, coworkers, even Jiyeon's company staff.\n\nHis head started counting seats before it counted people. Jiyeon seemed to notice. She said nothing. She only looked once at {name}'s hand on the papers, then looked away."
+        "text": "\"There must be a way to fill it.\" Think of how to find more guests",
+        "result_text": "Hire some stand-in guests? Ask people he knew? Could they seat some of her father's staff on this side?\n\nBefore he knew it, {name} was counting how many seats to fill instead of thinking about whom to invite. Jiyeon seemed to know what he was thinking. She said nothing."
       }
     ],
     "description_if_known": {
-      "hyunsu_reconnected": "The seating chart was cruel in how neatly it was laid out.\n\nThe bride's side ran line after line with names everyone would recognize. The groom's side had been left wide and blank. {name} held the pen and stopped for a long time.\n\nHis father. Hyunsu. After those two names, his hand stopped. Still, those letters held out longer than a completely blank page.\n\nJiyeon asked quietly,\n\"Oppa's side... is there no one else?\""
+      "hyunsu_reconnected": "The seating chart was laid out neatly.\n\nThe bride's list was full of people everyone had heard of. The groom's side was almost empty.\n\n{name} wrote Hyunsu's name under his parents'. After that he couldn't think of anyone else. Hyunsu, at least, would definitely come.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\""
     }
   },
   {
@@ -54,31 +54,31 @@
   {
     "id": "arc_jiyeon_verdict",
     "title": "The Kind of Man He'd Be",
-    "description": "Their five years were almost up. Gangnam stayed out of reach.\n\nFor the first time in a while, Jiyeon sat him down, serious.\n\"I knew you had no money from the beginning, oppa. If that were the problem, I wouldn't have married you.\"\n\nShe looked once around the home leased in her name.\n\"What I believed in wasn't the money you had. It was that you'd keep moving. But somewhere along the way, you just stopped. Dodging anything risky, settling for something small.\"\n\n\"I can't tell if that's stability or giving up. My father calls it giving up. Worse... part of me is starting to believe him.\"\n\nInstead of choosing an answer first, {name} decided to ask where those words had come from.",
+    "description": "The five years were almost up. Buying a home in Gangnam no longer looked possible.\n\nJiyeon said they needed to talk and sat down across from him.\n\"I knew from the start you had no money, Oppa. If that bothered me, I wouldn't have married you.\"\n\nShe looked around the home she had leased in her own name.\n\"I married you because you were someone who kept trying things. But at some point you just stopped. You avoid anything a little risky and say this is good enough.\"\n\n\"I don't know if you've settled down or given up. Dad says you've given up. What I hate more is that I keep wondering if he's right.\"\n\n{name} didn't answer right away. First he wanted to know how much of this was Jiyeon's own thinking.",
     "choices": [
       {
         "text": "\"When you say I 'stopped' — is that you talking, or your father?\"",
-        "result_text": "Jiyeon's lips parted, then closed. For the first time, a gap opened in the sentence she had made sound so certain."
+        "result_text": "Jiyeon started to answer, then closed her mouth. She always had an answer ready, but this time she thought for a long while."
       },
       {
         "text": "\"What are you most afraid of right now?\"",
-        "result_text": "Jiyeon looked out the window instead of answering. In the expensive glow of the skyline, the fear she had not named slowly showed itself."
+        "result_text": "Jiyeon looked out the window and said nothing for a long while. She seemed to be deciding whether to say it."
       }
     ],
     "description_if_known": {
-      "told_jiyeon_about_records": "Five years are ending. Gangnam stayed out of reach.\n\nFor the first time in a while, Jiyeon sat him down, serious.\n\"I knew you had no money from the beginning, oppa. If that were the problem, I wouldn't have married you. I believed you'd keep moving.\"\n\n\"But my father calls this giving up.\"\nAt that, {name} paused. A life that dodges risk and settles for something small — the man handing down that verdict was the owner of the company that, back then, made his own father exactly that small.\nJiyeon knew it now too. \"Worse... part of me is starting to believe him.\" They sat facing each other with that knowledge between them.\n\nHer eyes waited for an answer. Whatever {name} said now, this marriage hung on it.",
-      "jiyeon_narrow_room": "Five years are ending. Gangnam stayed out of reach.\n\nFor the first time in a while, Jiyeon sat him down, serious.\n\"I knew you had no money from the beginning, oppa. If that were the problem, I wouldn't have married you. I believed you'd keep moving.\"\n\n\"But somewhere along the way, you just stopped. I can't tell if that's stability or giving up.\"\n\n{name} thought of that narrow room. Sharing two cup ramyeon, the night she said, \"This room is like you, oppa — narrow, and all of it real.\"\n\nHer eyes waited for an answer. Whatever {name} said now, this marriage hung on it.",
-      "namsan_lock_jiyeon": "Five years are ending. Gangnam stayed out of reach.\n\nJiyeon sat across from him, serious for once.\n\"I knew you had no money from the beginning, oppa. If that were the problem, I wouldn't have married you. I believed you'd keep moving.\"\n\nNamsan came to mind. The night she called it childish and took a photo anyway, and hung the lock.\nThat lock would still be there. Whatever became of us.\n\nShe was not accusing him of living small. She was asking whether either of them could bear a life that had stopped moving. Whatever {name} said now, this marriage hung on it."
+      "told_jiyeon_about_records": "The five years were almost up. Buying a home in Gangnam no longer looked possible.\n\nJiyeon said they needed to talk and sat down across from him.\n\"I knew from the start you had no money, Oppa. If that bothered me, I wouldn't have married you. I married you because you were someone who kept trying things.\"\n\n\"But lately it feels like you've just stopped. Dad says you've given up.\"\nThe man who said that was the chairman of Han Dowon Construction. The company was on the list of firms tied to what had ruined {name}'s father. Jiyeon knew that now, too.\n\"What I hate more is that I keep wondering if he's right.\"\n\nJiyeon waited for {name}'s answer.",
+      "jiyeon_narrow_room": "The five years were almost up. Buying a home in Gangnam no longer looked possible.\n\nJiyeon said they needed to talk and sat down across from him.\n\"I knew from the start you had no money, Oppa. If that bothered me, I wouldn't have married you. I married you because you were someone who kept trying things.\"\n\n\"But at some point you just stopped. I don't know if you've settled down or given up. Dad says you've given up.\"\n\n{name} remembered the night Jiyeon came to that narrow room. They were sharing cup noodles when she said, \"This room is like you, Oppa. It's small, but everything in it is real.\"\n\nThe person who had said that was now waiting for his answer.",
+      "namsan_lock_jiyeon": "The five years were almost up. Buying a home in Gangnam no longer looked possible.\n\nJiyeon said they needed to talk and sat down across from him.\n\"I knew from the start you had no money, Oppa. If that bothered me, I wouldn't have married you. I married you because you were someone who kept trying things.\"\n\n\"But at some point you just stopped. Dad says you've given up.\"\n\n{name} remembered the night they hung a lock on Namsan. Jiyeon had called it childish and still made sure to take a photo. The lock was probably still there.\n\nJiyeon wasn't saying she disliked a small home. She was asking whether they were both all right staying stopped like this."
     }
   },
   {
     "id": "arc_jiyeon_verdict_voice",
     "title": "A Borrowed Voice",
-    "description": "\"At first, it was Dad talking.\"\n\nJiyeon ran one finger along the seam of the sofa.\n\"But after hearing it long enough... one day it started sounding like what I was about to say. That's the part I hate most.\"\n\n{name} was no longer facing only her father's judgment. He was facing Jiyeon after that judgment had begun to sound like her own voice — and deciding whether to make himself smaller to fit it.",
+    "description": "\"At first it was just something Dad said.\"\n\nJiyeon rubbed the seam of the sofa with her finger.\n\"But after hearing it so many times… one day it started to feel like my own thought. That's what I hate most.\"\n\nWhatever her father said, {name} could put up with it. If Jiyeon thought so too, that was different. He wanted to hear what she really wanted to say.",
     "choices": [
       {
-        "text": "Wait until Jiyeon's own voice is all that remains.",
-        "result_text": "Her father's voice receded a little from the room."
+        "text": "Wait until Jiyeon says what she thinks herself",
+        "result_text": "Jiyeon was quiet for a long time. Then she took her hand off the seam of the sofa."
       }
     ]
   },
@@ -115,38 +115,38 @@
   {
     "id": "arc_jiyeon_wedding_gap_father_passed",
     "title": "Her Wedding",
-    "description": "The Han family's wedding was on another scale.\n\nA five-star hotel grand ballroom. The ye-dan alone ran to tens of millions of won. The guest list traded names from business and politics. His future father-in-law said,\n\"It's my daughter's wedding. It has to be done without embarrassment. You understand that much, don't you?\"\n\n{name} understood that 'that much' exceeded his entire net worth.\n\nAnd the seating — the bride's side would fill with names everyone knew.\nOn the groom's list, {name}'s hand stopped as he went to write his father's name. He could not write another name below it. That seat, now, couldn't be filled — not even with a photo.",
+    "description": "Jiyeon's father had booked the grand ballroom of a five-star hotel. The wedding gifts alone came to tens of millions of won, and the guest list had several names {name} knew from the news.\n\nJiyeon's father spoke.\n\"It's my daughter's wedding. We can't have people talking. You understand that much, don't you?\"\n\nEven all the money {name} had wouldn't cover \"that much.\"\n\nThe bride's side would fill up with people everyone had heard of.\n{name} thought about who would sit on the groom's side. He didn't know what to do about his father's seat, and he stopped there.",
     "choices": [
       {
         "text": "\"Yes. We'll look first, then decide.\" Meet her father's eyes.",
-        "result_text": "Her father looked at {name} for a moment. It was the look of someone measuring him.\n\nJiyeon folded the file shut. \"Oppa, this way.\" Her voice had gone thin and low. The ballroom carpet swallowed their footsteps as the two of them walked toward the seating-plan table."
+        "result_text": "Jiyeon's father looked {name} up and down for a moment.\n\nJiyeon closed the folder and picked it up. \"Oppa, over here.\" Her voice was quieter than usual. The two of them walked to the table with the guest list. The carpet was so thick their steps made no sound."
       },
       {
-        "text": "Look at Jiyeon's hand first. See whether she is shaking.",
-        "result_text": "Jiyeon's fingers were gripping the edge of the file too hard. The paper had bent slightly.\n\nShe noticed {name}'s gaze and tried to smile, then failed. \"It's okay. It's just... this is how my family does things.\" The end of the sentence came half a beat late.\n\nShe walked first to the seating-plan table. {name} followed."
+        "text": "Check on Jiyeon first",
+        "result_text": "Jiyeon was gripping the corner of the papers. They had creased a little.\n\nWhen her eyes met {name}'s, she almost smiled. \"I'm fine. It's just… this is how my family does things.\"\n\nShe walked ahead to the table with the guest list. {name} followed."
       }
     ],
     "description_if_known": {
-      "told_jiyeon_about_records": "The Han family's wedding was on another scale.\n\nA five-star hotel grand ballroom. The ye-dan alone ran to tens of millions of won. The guest list traded names from business and politics. His future father-in-law said,\n\"It's my daughter's wedding. It has to be done without embarrassment.\"\n\n{name} knows where all of it — the ballroom, the ye-dan, those names — came from. Han Dowon Construction. The name at the bottom of a list from back then, the list that ruined his father.\nAnd Jiyeon knows it now too.\n\nThey stand facing each other in a hall paid for with that money, both of them knowing. The groom's seats were still bare. {name} looked back and forth between those empty chairs and the bride's side across from them.",
-      "jiyeon_narrow_room": "The Han family's wedding was on another scale.\n\nA five-star hotel grand ballroom. The ye-dan alone ran to tens of millions of won. The guest list traded names from business and politics. His future father-in-law said,\n\"It's my daughter's wedding. It has to be done without embarrassment. You understand that much, don't you?\"\n\nStanding in this wide ballroom, {name} suddenly thought of that narrow room. Two cup ramyeon, a fogged window. The night she said, \"This room is like you, oppa — narrow, and all of it real.\"\nTwo people who knew that night now stood facing each other in a wide place with barely anything real in it.\n\nThe groom's seats were bare. {name} looked back and forth between those empty chairs and the bride's side across from them."
+      "told_jiyeon_about_records": "Jiyeon's father had booked the grand ballroom of a five-star hotel. The wedding gifts alone came to tens of millions of won, and the guest list had several names {name} knew from the news.\n\nJiyeon's father spoke.\n\"It's my daughter's wedding. We can't have people talking.\"\n\n{name} knew where this money came from. Han Dowon Construction. It was the last name on the list of firms tied to what had ruined his father. Jiyeon knew that now, too.\n\nEven so, they were standing in a hall rented with that money. Only a few people would be sitting on the groom's side. {name} looked back and forth between the two sides.",
+      "jiyeon_narrow_room": "Jiyeon's father had booked the grand ballroom of a five-star hotel. The wedding gifts alone came to tens of millions of won, and the guest list had several names {name} knew from the news.\n\nJiyeon's father spoke.\n\"It's my daughter's wedding. We can't have people talking. You understand that much, don't you?\"\n\nStanding in the huge ballroom, {name} remembered the night Jiyeon came to that narrow room. They were sharing cup noodles beside a steamed-up window when she said, \"This room is like you, Oppa. It's small, but everything in it is real.\" He and Jiyeon hadn't picked out a single thing here together.\n\nOnly a few people would be sitting on the groom's side. {name} looked back and forth between the two sides."
     }
   },
   {
     "id": "arc_jiyeon_wedding_guest_list_father_passed",
     "title": "The Empty Side",
-    "description": "The seating chart was cruel in how neatly it was laid out.\n\nThe bride's side ran line after line with names everyone would recognize. The groom's side had been left wide and blank. {name} held the pen and stopped for a long time.\n\nHis hand stopped as he went to write his father's name. He could not write another name below it. That seat, now, couldn't be filled — not even with a photo.\n\nJiyeon asked quietly,\n\"Oppa's side... is there no one else?\"",
+    "description": "The seating chart was laid out neatly.\n\nThe bride's list was full of people everyone had heard of. The groom's side was almost empty.\n\n{name} wrote his mother's name. He was about to write his father's beside it when the pen stopped. For a moment he had forgotten that he was gone.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\"",
     "choices": [
       {
-        "text": "\"If there isn't, then that's what we write.\" Do not hide the blanks.",
-        "result_text": "The pen touched the paper. {name} did not borrow people who were not there.\n\nJiyeon looked at the groom's list, then the bride's list, then back at {name}. \"That's like you, oppa.\" It sounded like praise, but the weight of the whole hall was folded inside it."
+        "text": "\"If there isn't, there isn't.\" Leave the blanks as they are",
+        "result_text": "{name} put down the pen. He didn't want to make up names of people who wouldn't come.\n\nJiyeon looked from one list to the other, then at {name}. \"That's so like you, Oppa.\" It sounded like praise, but she wasn't smiling."
       },
       {
-        "text": "\"There are ways to fill it.\" Start calculating the blanks first.",
-        "result_text": "{name} thought of hired guests, coworkers, even Jiyeon's company staff.\n\nHis head started counting seats before it counted people. Jiyeon seemed to notice. She said nothing. She only looked once at {name}'s hand on the papers, then looked away."
+        "text": "\"There must be a way to fill it.\" Think of how to find more guests",
+        "result_text": "Hire some stand-in guests? Ask people he knew? Could they seat some of her father's staff on this side?\n\nBefore he knew it, {name} was counting how many seats to fill instead of thinking about whom to invite. Jiyeon seemed to know what he was thinking. She said nothing."
       }
     ],
     "description_if_known": {
-      "hyunsu_reconnected": "The seating chart was cruel in how neatly it was laid out.\n\nThe bride's side ran line after line with names everyone would recognize. The groom's side had been left wide and blank. {name} held the pen and stopped for a long time.\n\nHe wrote Hyunsu's name—the friend whose number had found its way back into his life—and then stopped. His pen stalled where his father's name would have gone. That seat, now, couldn't be filled—not even with a photo.\n\nJiyeon asked quietly,\n\"Oppa's side... is there no one else?\""
+      "hyunsu_reconnected": "The seating chart was laid out neatly.\n\nThe bride's list was full of people everyone had heard of. The groom's side was almost empty.\n\n{name} wrote his mother's name, and Hyunsu's below it. He was about to write his father's beside his mother's when the pen stopped. For a moment he had forgotten that he was gone.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\""
     }
   }
 ]

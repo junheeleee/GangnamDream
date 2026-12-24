@@ -2,15 +2,15 @@
   {
     "id": "callback_jiyeon_got_angry_aftermath",
     "title": "After Getting Angry",
-    "description": "The day he got angry at Jiyeon.\nHe realized the words had gone too far once he got home.\nToday a short text from Jiyeon.\n'I've been thinking.'",
+    "description": "The day he got angry at Jiyeon, {name} still felt uneasy after he got home. Telling her to watch where she was driving wasn't wrong, but he had snapped at her.\n\nToday a text came from Jiyeon.\n'I've kept thinking about what you said that day.'",
     "choices": [
       {
-        "text": "Apologize first",
-        "result_text": "'I went too far that day. I'm sorry.'\nJiyeon was quiet for a moment. '...I wasn't without fault either.'\nAfter closing the chat, {name} held the phone for a long while."
+        "text": "'I was too harsh that day.'",
+        "result_text": "The reply came quickly. 'No. It's true I wasn't watching where I was going.'\n\n{name} read it again and smiled a little."
       },
       {
-        "text": "Hear Jiyeon out first",
-        "result_text": "'What did you think about?' he asked.\nJiyeon said 'I think we need to talk honestly.'\nThe anger became the start of a conversation."
+        "text": "'Thinking what?'",
+        "result_text": "'I was so busy apologizing that I couldn't really talk that day. Next time we meet, I'll do it right.'\n\n{name} had thought things would be more awkward after he got angry. They weren't."
       }
     ]
   },
@@ -32,45 +32,45 @@
   {
     "id": "callback_confronted_jiyeon_respect",
     "title": "What Changed After Calling Her Out",
-    "description": "A month since he confronted Jiyeon directly.\nHer manner has shifted slightly since.\nToday Jiyeon brought up something serious first.",
+    "description": "A month had passed since {name} asked Jiyeon at the café whether he had just been used. She hadn't made excuses that day.\n\nToday Jiyeon asked him to come, saying she had something to tell him.",
     "choices": [
       {
-        "text": "Listen carefully",
-        "result_text": "Jiyeon acknowledged a mistake she'd made.\nShe also said 'You did well saying that.'"
+        "text": "Hear her out",
+        "result_text": "\"I should have told you about my father's company from the start. I was wrong.\"\n\nJiyeon drank some water. \"Thank you for getting angry at me. Most people just stop calling.\""
       },
       {
-        "text": "\"It was nothing\" — keep it light",
-        "result_text": "'It was nothing.'\nJiyeon said '...No — it was something.'\nThat stayed longer than expected."
+        "text": "Brush it off with \"It was nothing\"",
+        "result_text": "\"No. It was a big thing to me.\"\n\nJiyeon wasn't smiling. {name} wished he hadn't said it so lightly."
       }
     ]
   },
   {
     "id": "callback_jiyeon_came_clean_result",
-    "title": "The Weight of Honesty",
-    "description": "Two months since he opened up to Jiyeon.\nToday she said:\n\"Oppa — what you told me then. I've been sitting with it.\"",
+    "title": "After She Told Him",
+    "description": "Two months had passed since Jiyeon told him everything about her father's company.\n\nToday, over coffee, she spoke up.\n\"After I told you, I couldn't sleep for days. I kept wondering if I shouldn't have.\"",
     "choices": [
       {
-        "text": "\"I'm glad I said it.\"",
-        "result_text": "Jiyeon said 'There's something I want to tell you too.'\nHonesty called honesty back.\nThat conversation lasted another hour."
+        "text": "\"I'm glad you told me.\"",
+        "result_text": "\"Then can I tell you one more thing?\" Jiyeon pulled her chair closer.\n\nThis time it wasn't about the company. It was about when she was little. They stayed for another hour."
       },
       {
-        "text": "\"You can forget about it.\"",
-        "result_text": "'You can forget it.'\nJiyeon said '...That's not something to forget.'\nWhat he had said honestly, Jiyeon had kept."
+        "text": "Brush it off with \"I've forgotten it all\"",
+        "result_text": "\"You're not supposed to forget that.\"\n\nJiyeon said it with a smile. {name} thought she was joking, but she kept looking at her cup."
       }
     ]
   },
   {
     "id": "callback_daeun_first_date_next",
     "title": "What Came After",
-    "description": "A month since he had a first meal alone with Daeun.\nToday a KakaoTalk from Daeun.\n'Minjun. Are you free next week?'",
+    "description": "A month had passed since {name} and Daeun ate kimchi pancakes at the street stall.\n\nToday a message came from Daeun.\n'{name}, are you free next week?'",
     "choices": [
       {
-        "text": "\"Yes. Where?\"",
-        "result_text": "Daeun sent a place.\nIt was easier than the first time.\nThis time, choosing from the menu didn't take long."
+        "text": "'I am. Where should we meet?'",
+        "result_text": "'The same place. I want those kimchi pancakes again.'\n\nThis time there was no need to think about what to eat."
       },
       {
-        "text": "\"Been a bit busy lately. Let's do it next time.\"",
-        "result_text": "Daeun said 'Sure, whenever.'\nA second chance materialized.\nUsing it or not — that was his call."
+        "text": "'I'm a bit busy these days. Maybe next time.'",
+        "result_text": "'Okay. Let me know when you have time.'\n\nNow it was {name}'s turn to get in touch."
       }
     ]
   },

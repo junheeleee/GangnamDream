@@ -2,7 +2,7 @@
   {
     "id": "callback_jiyeon_got_angry_aftermath",
     "title": "화 낸 뒤",
-    "description": "지연에게 화를 냈던 그날.\n말이 과했다는 걸 집에 돌아와서야 알았다.\n오늘 지연에게서 짧은 문자가 왔다.\n'생각해봤어요.'",
+    "description": "지연에게 화를 냈던 그날, {name}은 집에 와서도 마음이 불편했다. 앞을 보고 운전하라는 말이 틀린 건 아니었지만 너무 쏘아붙인 것 같았다.\n\n오늘 지연에게서 문자가 왔다.\n‘그날 하신 말씀, 계속 생각했어요.’",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -20,7 +20,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "먼저 연락했다. \"제가 그날 과했어요\"",
+        "text": "‘제가 그날 좀 심했어요.’",
         "effects": {
           "mental": 10,
           "social_skill": 3
@@ -29,17 +29,17 @@
           "jiyeon_apology_made"
         ],
         "follow_up_event": "",
-        "result_text": "\"그날 제가 과했어요. 죄송합니다.\"\n지연이 잠깐 있다가 \"...저도 잘못한 게 있었어요\"라고 했다.\n메시지 창을 닫은 뒤에도 {name}은 한참 휴대폰을 쥐고 있었다."
+        "result_text": "금방 답이 왔다. ‘아니에요. 제가 앞을 안 본 건 맞잖아요.’\n\n{name}은 답장을 다시 읽고 조금 웃었다."
       },
       {
-        "text": "지연의 말을 먼저 듣는다",
+        "text": "‘무슨 생각이요?’",
         "effects": {
           "social_skill": 2,
           "intelligence": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"뭘 생각하셨어요?\" 물었다.\n지연이 \"우리 솔직하게 얘기해볼 필요가 있어요\"라고 했다.\n화가 대화의 시작이 됐다."
+        "result_text": "‘그날은 사과만 하느라 제대로 얘기를 못 했어요. 다음에 만나면 제대로 할게요.’\n\n화를 낸 뒤로 더 어색해질 줄 알았는데 그렇지는 않았다."
       }
     ]
   },
@@ -87,7 +87,7 @@
   {
     "id": "callback_confronted_jiyeon_respect",
     "title": "따진 뒤 달라진 것",
-    "description": "지연에게 직접 따졌던 게 한 달 전이다.\n그 이후 지연의 태도가 조금 달라졌다.\n오늘 지연이 먼저 진지한 이야기를 꺼냈다.",
+    "description": "카페에서 지연에게 이용당한 거 아니냐고 따진 지 한 달이 됐다. 지연은 그날 변명하지 않았다.\n\n오늘은 지연이 할 말이 있다며 {name}을 불렀다.",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -104,7 +104,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "진지하게 듣는다",
+        "text": "끝까지 듣는다",
         "effects": {
           "mental": 10,
           "intelligence": 3,
@@ -114,23 +114,23 @@
           "jiyeon_opens_up"
         ],
         "follow_up_event": "",
-        "result_text": "지연이 자신의 실수를 인정했다.\n\"그때 말할 수 있어서 잘 하셨어요\"라고도 했다."
+        "result_text": "“처음부터 아버지 회사 얘기를 했어야 했어요. 제가 잘못했어요.”\n\n지연은 그렇게 말하고 물을 마셨다. “그때 화내 줘서 고마웠어요. 다들 그냥 연락을 끊거든요.”"
       },
       {
-        "text": "\"별 거 아니었어요\" 하고 가볍게 넘긴다",
+        "text": "“별거 아니었어요” 하고 넘긴다",
         "effects": {
           "mental": 5
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "가볍게 넘겼다.\n지연이 \"...아니에요. 별 거 맞아요\"라고 했다.\n그 말이 생각보다 오래 남았다."
+        "result_text": "“아니에요. 저한테는 큰일이었어요.”\n\n지연이 웃지 않고 말했다. {name}은 괜히 가볍게 말했다 싶었다."
       }
     ]
   },
   {
     "id": "callback_jiyeon_came_clean_result",
-    "title": "솔직함의 무게",
-    "description": "지연에게 솔직하게 털어놨던 게 두 달 전이다.\n오늘 지연이 말했다.\n\"오빠 그때 저한테 말해줘서, 계속 생각하고 있었어요.\"",
+    "title": "털어놓은 뒤",
+    "description": "지연이 아버지 회사 얘기를 다 털어놓은 지 두 달이 됐다.\n\n오늘 지연이 커피를 마시다가 말했다.\n“그날 얘기하고 나서 며칠은 잠을 못 잤어요. 괜히 말했나 싶어서.”",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -147,7 +147,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "\"그때 말하길 잘 한 것 같아요\"",
+        "text": "“말해 줘서 다행이에요.”",
         "effects": {
           "mental": 10,
           "social_skill": 2
@@ -156,23 +156,23 @@
           "jiyeon_trust_built"
         ],
         "follow_up_event": "",
-        "result_text": "지연이 \"저도 한 가지 말할 게 있어요\"라고 했다.\n솔직함이 솔직함을 불렀다.\n그 대화가 한 시간 더 이어졌다."
+        "result_text": "“그럼 하나만 더 말해도 돼요?” 지연이 의자를 당겨 앉았다.\n\n이번에는 회사 얘기가 아니라 지연이 어렸을 때 얘기였다. 둘은 한 시간을 더 앉아 있었다."
       },
       {
-        "text": "\"잊어버리셔도 돼요\" 하고 넘긴다",
+        "text": "“저는 다 잊었어요” 하고 넘긴다",
         "effects": {
           "mental": 5
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"잊어버리셔도 돼요.\"\n지연이 \"...그건 잊으면 안 되는 거예요\"라고 했다.\n솔직하게 한 말은 상대가 기억해준다."
+        "result_text": "“그건 잊으면 안 되는데.”\n\n지연이 웃으면서 말했다. 농담인 줄 알았는데 지연은 커피잔만 보고 있었다."
       }
     ]
   },
   {
     "id": "callback_daeun_first_date_next",
     "title": "그 다음",
-    "description": "다은과 처음 둘이 밥을 먹었던 날.\n한 달이 지났다.\n오늘 다은에게서 카톡이 왔다.\n'민준씨. 다음 주에 혹시 시간 되세요?'",
+    "description": "포장마차에서 다은과 김치전을 먹은 지 한 달이 됐다.\n\n오늘 다은에게서 카톡이 왔다.\n‘{name}씨, 다음 주에 시간 되세요?’",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -189,7 +189,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "\"돼요. 어디로?\"",
+        "text": "‘돼요. 어디서 볼까요?’",
         "effects": {
           "mental": 15,
           "social_skill": 2
@@ -198,16 +198,16 @@
           "daeun_second_date"
         ],
         "follow_up_event": "",
-        "result_text": "다은이 장소를 보내왔다.\n처음보다 편했다.\n이번에는 메뉴를 고르는 데 오래 걸리지 않았다."
+        "result_text": "‘그때 거기요. 김치전 또 먹고 싶어요.’\n\n이번에는 뭘 먹을지 고민할 필요가 없었다."
       },
       {
-        "text": "\"요즘 좀 바빠서요. 다음에 해요\"",
+        "text": "‘요즘 좀 바빠서요. 다음에 봐요.’",
         "effects": {
           "mental": 3
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "다은이 \"그래요. 언제든요\"라고 했다.\n두 번째 기회가 생겼다.\n쓸지 말지는 내 선택이었다."
+        "result_text": "‘네. 그럼 시간 될 때 알려 주세요.’\n\n이제는 {name}이 먼저 연락할 차례였다."
       }
     ]
   },
