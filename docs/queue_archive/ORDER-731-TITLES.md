@@ -1959,3 +1959,5 @@ review.html에 screens2의 장면·선택 266장과 sign4의 직접 쓰기·결�
 ### 2026-12-24 [~] 착수 · 재혁의 투자 제안과 5년 차 회의
 
 사용자가 지정한 Claude 브랜치 9fe432637의 CHARACTER_VISUAL_BIBLE 12월 22일 기준을 사용한다. 만지는 파일은 assets/characters/npc_jaehyuk_{normal,shadow}_y3.png, assets/cg/jaehyuk_reveal.png, y5_three_in_room_v2.png, 제안과 추가 질문의 호텔 라운지 배경, 연결된 시각 기준·매니페스트와 검증 기록이다. 재회 초상과 역 앞 사진을 기준으로 재혁의 얼굴과 자세를 대조한다. 회의실의 다른 세 사람과 소품 배치는 보존한다. 모든 후보를 함께 확인하고 반영한다.
+
+추가 점검 범위는 systems/MinjunYears.gd, tools/CastVisualTimeCheck.gd와 scenes/StoryMode.gd의 소매 경계다. 새 구도를 그리면서 민준의 뒷머리가 왼쪽으로 옮겨졌다. 예전 위치에 머리카락을 한 번 더 그리지 않도록 하고 새 회색 소매의 잘린 부분이 있는지 확인한다.
