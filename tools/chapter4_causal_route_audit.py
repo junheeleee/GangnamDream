@@ -1080,9 +1080,9 @@ def validate_father_p0_content(
             errors.append(f"father P0 ending still carries obsolete fact: {obsolete}")
     for required in (
         "사망 소식을 듣고도 그날은 거래를 택했다.",
-        "I chose the deal even after I heard that Father had died.",
+        "He heard that his father had died, and still chose the deal that day.",
         "사망 소식을 들은 뒤 창원행 열차를 탔다.",
-        "I took the train to Changwon after I heard that Father had died.",
+        "He took the train to Changwon after he heard that his father had died.",
     ):
         if required not in ending:
             errors.append(f"father P0 ending missing exact chronology: {required}")
