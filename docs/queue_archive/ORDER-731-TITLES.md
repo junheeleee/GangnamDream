@@ -2002,3 +2002,7 @@ PR #122 f20ba46c9의 PLAYED5 원고를 검토한다. 만지는 파일은 content
 - 부고의 father_debt_felt는 본편에서 사망 뒤의 callback_chose_money_father_echo만 만든다. 새 회차 부고에서 이 기억이 먼저 나왔다고 볼 수 없다. 기록 호환을 위해 원고를 반영하고 조건을 따로 설정해 표시만 확인했다. arc_y4_father_final_contact_missed의 0~2번도 과거 재생용이다. 현재 진행에서는 3번으로 이어진다.
 - Godot에서 새벽 6가지와 부고 8가지를 5개 언어로 확인했다. 1280×720, 1280×800, 1920×1080과 글자 크기 세 단계에서 본문과 선택지 영역을 확인했다. 화면 비교는 build/schedule731/played64/review.html, 문안 대조는 verify.log에 있다. 부고 촬영 도구는 마지막 병원 음악이 정리된 뒤 종료한다. 한국어와 영어 각 24장씩 다시 찍었을 때 종료 경고가 없었다.
 - PLAYED5 관련 검사와 이전 main의 CI를 확인한 뒤 올린다. 다음은 기존 67주 자동 응답 검사와 지연 「20분」 순서다. 기준은 바꾸지 않는다.
+
+### 2026-12-24 [~] 착수 · 다은의 고향과 청혼, 결혼식과 첫날밤
+
+PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 content/events*의 arc_chapter_themes, arc_daeun_married, arc_daeun_romance, arc_jiyeon_married, arc_midgame, arc_pre_ending, arc_romance_specials, arc_year3_drama, callback_events_2·40·52·6의 다섯 언어, 번역·분량·등급 원장과 파생 문서, 해당 장면의 연출·화면 검사, 작업 기록이다. 계약과 부고를 포함한 앞 346칸은 본편과 대조했다. 아버지 생사와 화해, 현수와의 연락, 지연의 말투 조건을 살핀다. 배치와 수치, 사용자 저장은 유지한다.
