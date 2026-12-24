@@ -2089,3 +2089,11 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 만지는 파일은 content/events 및 en·ja·zh-CN·zh-TW의 arc_drama.json, callback_events_12.json, callback_events_45.json, callback_chapter_themes.json, locale/jiyeon_speech.json, tools/ScreenshotQA.gd, content/meta/full_game_localization.json, tools/full_game_volume_baseline.json과 필요할 경우 content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md다. 작업 기록은 이 파일과 docs/CODEX_QUEUE.md, docs/WORK_LOG.md, CLAUDE.md에 남긴다. 기존 선택·효과·일정표와 예식장 그림 및 대사는 유지한다.
 
 - 화면 대조 중 번체 중국어에서 다은이 참치를 권한 편의점 회상에 카페가 뜨는 문제를 확인했다. 한국어와 영어의 장소 단어에 의존하던 두 회상은 content/events/callback_events_12.json에서 편의점·카페를 직접 지정한다. tools/StoryBackgroundContextCheck.gd에서 두 선택 전후의 배경과 환경음을 5개 언어로 함께 검사한다.
+
+### 2026-12-24 [x] 마지막 주의 생일과 회상 7편 · PR #122 f4f794925
+
+- event_texts12의 7편 31칸을 다섯 언어로 반영하고 155칸을 원고와 대조했다. 지연 말투표의 callback_jiyeon_refused_coffee_echo.result_text0 한 칸에서 한국어와 일본어만 바꿨다. text0 등 나머지 값은 동일하다. 번역·분량·등급 원장을 갱신했다. 후일담 ‘그 사람들은’에 마지막 주 문단이 섞이는지 찾는 ScreenshotQA 문구를 ‘38세 생일이 일주일 남았다.’로 바꾸고 한영 76장을 검사했다.
+- 서명 3개와 뒤의 16개 조건, 238주 달력의 두 선택과 기록 유무를 다섯 언어로 조합한 380건에서 본문 순서와 첫 문단이 맞았다. 서명 없는 옛 저장 조건 16개를 각각 만들어 복원했다. 직장·창업의 일반 서명 우회 경로 각 세 가지는 저장 전후 모두 216주 선택을 먼저 읽었다. 13개를 새 회차에서 전부 봤다는 의미는 아니다. 일정표·선택·효과는 유지했고 기존 15판을 다시 돌리지는 않았다.
+- 21주 옛 첫 만남과 29주 늦은 첫 만남에서 인사만 한 뒤 2주 뒤 편의점에서 이름을 교환했다. 각각 8주 뒤 회상에서 새 본문이 나왔다. 번체 화면에서 카페가 뜨던 원인은 장소를 본문 단어로 추론한 것이었다. 다은은 convenience_night, 지연은 cafe로 지정했다. 실제 배경·환경음 검사 68경로 중 20개가 두 회상의 5언어 양쪽 결과다. 45가지 해상도·언어·글자 크기 조합에서 1,395항목을 확인했다. 1280×800에서 5언어 본문·결과 295쪽과 선택지 135개를 확인했다.
+- 원고 요청. arc_jiyeon_married.json에서 arc_jiyeon_wedding_gap의 description, 이 장면과 _father_passed의 choices/0/result_text 및 choices/1/result_text, arc_jiyeon_wedding_gap_decision의 description까지 여섯 칸이다. 같은 그림에서 이미 자리표 앞에 선 지연은 한 손을 주머니에 넣고 다른 손은 내렸다. 서류를 누르거나 접어 들거나 구기는 동작, 테이블까지 걸어가는 대목, 펼쳐진 견적서를 함께 검토한다. 그림과 문장은 유지했다. callback_grind_mentality_echo의 title도 검토가 필요하다. ‘첫해에 써 둔 문자’라고 하지만 arc_year_one_mark에서 문자를 쓰는 때는 2년 차 1월이다. 앞서 확인한 15판 모두 51주였다.
+- 자료는 build/schedule731/played72 아래 review.html, handback.md, against-head.log, calendar3, paths, evidence, finale.log, Layout.log, Buttons.log, tests.log와 places의 display, tests.log에 있다. 다음은 원격 검사를 확인하고 지연 「20분」 연결을 별도로 검증한다.
