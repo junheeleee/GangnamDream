@@ -305,19 +305,19 @@
   {
     "id": "arc_father_passing",
     "title": "The Call from the Ward",
-    "description": "The ward called. His father had taken a sudden turn before dawn, the nurse said. They had kept treating him, but he had died.\n\n{name} asked what time. The nurse repeated it slowly. “Come to the ward when you can.”\n\nThe call ended. As the screen dimmed, a meeting reminder lit it up again.",
+    "description": "The ward called. His father had taken a sudden turn before dawn, the nurse said. They had kept treating him, but he had died.\n\n{name} asked what time. The nurse repeated it slowly. “Come to the ward when you can.”\n\nThe call ended. Before the screen could even go dark, a reminder came up. His meeting was about to start.",
     "description_if_moral": {
-      "black": "The ward called.\nThe nurse gave the acute-deterioration time, the treatment window, and the time Dad died. A reminder for the deal about to start appeared over the call. The ward number and the calendar alert were rectangles of the same size.\n\nNo train could arrive before the confirmed time. He might still reach the meeting room. The fact that this calculation finished so quickly was another thing Minjun could not erase.",
-      "white": "The ward called.\nThe nurse said Dad had suffered an acute deterioration before dawn. The staff had continued treatment, but his father had died. The word father reached {name} before the time of death.\n\n\"Please come to the ward when you are able.\"\n\nNo train could arrive before that time. But where he went from here was still his to choose."
+      "black": "The ward called.\nThe nurse said his father had suddenly gotten worse before dawn and had passed away. While they were still talking, a reminder came up for the meeting about to start.\n\nWhatever train he took, he was already too late. He wasn't too late for the meeting. It frightened {name} that he had already worked that out.",
+      "white": "The ward called.\n\"It's about your father,\" the nurse began. He had suddenly gotten worse before dawn and had passed away.\n\n\"Please come to the ward when you can.\"\n\nWhatever train he took, he was already too late. Still, the first thing {name} thought of was when the next train to Changwon left."
     },
     "description_if_known": {
-      "called_father_on_ktx": "The ward called.\nThe nurse said Dad's condition had worsened sharply before dawn and that he had died.\n\n{name} remembered calling Dad on the Seoul-bound KTX out of Changwon. That day, between short breaths, Dad had listened to what Minjun said.\n\nHis grip tightened on the phone.",
-      "did_not_call_father_on_ktx": "The ward called.\nThe nurse said Dad's condition had worsened sharply before dawn and that he had died.\n\n{name} remembered opening Dad's number on the Seoul-bound KTX out of Changwon and not calling. No missed call had come in that day. There had only been a button he did not press.",
+      "called_father_on_ktx": "The ward called.\nThe nurse said his father had suddenly gotten worse before dawn and had passed away.\n\nHe remembered the day he called his father from the KTX, on the way up from Changwon to Seoul. Short of breath as he was, his father had listened to {name} to the end.\n\nHis hand tightened around the phone.",
+      "did_not_call_father_on_ktx": "The ward called.\nThe nurse said his father had suddenly gotten worse before dawn and had passed away.\n\nHe remembered the KTX up from Changwon to Seoul, when he had found his father's number and not called it. He even remembered the person asleep in the next seat, but {name} never pressed the call button.",
       "father_heard_gangnam_reason": "The ward called.\n\nDad had not survived the acute deterioration before dawn.\n\nThere had been one conversation in which {name} spoke without hiding his life. Dad listened and said he hoped things would work out. His father's voice saying he hoped things would work out came back, layered over the nurse's voice on the line.",
-      "father_knew_i_came": "The ward called.\n\nDad had not survived the acute deterioration before dawn.\n\nThe ticket and the medicine-bag photo he had saved in the family album came back to him. That day, instead of saying thank you, Dad had put another piece of fish in his bowl.",
-      "father_calls_often": "The ward called.\n\nDad had not survived the acute deterioration before dawn.\n\nAt some point, he had started calling first. \"Hey, Minjun. Doing all right?\" Today, the screen showed not Dad's name but the ward's number.",
+      "father_knew_i_came": "The ward called.\n\nHis father had gotten worse before dawn, they said, and had passed away.\n\nHe thought of the train ticket in the family album, and the photo of the medicine packets. That day, instead of thanking him, his father had put more fish on {name}'s rice.",
+      "father_calls_often": "The ward called.\n\nHis father had gotten worse before dawn, they said, and had passed away.\n\nAt some point his father had started calling first. \"Hey, {name}. Doing all right?\" The name on the screen today wasn't his father's. It was the ward's number.",
       "apologized_for_ignoring": "The ward called.\n\nDad had not survived the acute deterioration before dawn.\n\n{name} remembered the text apologizing to Mother for brushing aside the medication news. \"I treated it too lightly then. I'm sorry.\" After a long pause, Mother had replied, \"I know.\"",
-      "father_debt_felt": "The ward called.\n\nDad had not survived the acute deterioration before dawn. Every time the number grew, he had thought that someday he could pay it back. On the screen, a deal alert sat above the ward's number."
+      "father_debt_felt": "The ward called.\n\nHis father had gotten worse before dawn, they said, and had passed away. Every time the money added up, {name} had thought that one day he could pay his father back for everything. Now there was no one to pay back. On the screen was a reminder for the meeting about to start."
     },
     "choices": [
       {
@@ -334,7 +334,7 @@
           "black": "Go to the investment meeting. I could lose the deal if I miss it.",
           "white": "Go to the investment meeting and call the ward as soon as it’s over."
         },
-        "result_text": "The meeting was due to start in twenty-eight minutes. Minjun looked up the venue on his phone and picked up his bag.\n\nThe cabdriver asked where he was headed. Minjun slowly read out the address on the screen."
+        "result_text": "There were 28 minutes until the meeting. {name} looked up the place on his map app and picked up his bag.\n\nThe taxi driver asked where to. {name} slowly read out the address on his phone."
       }
     ]
   },
@@ -760,19 +760,19 @@
   {
     "id": "arc_y4_father_final_contact_present",
     "title": "Counting the Same Breath",
-    "description": "The hospital window was open the width of a palm. Late rain and antiseptic met above the bed. {name} had actually reached the room and pulled up a chair. Tape marks crossed Dad's hand, and the fingers outside the blanket looked thinner than they had when he worked at the factory.\n\n\"You came.\"\n\"Yes.\"\n\nDad asked nothing else. Arriving did not erase the time before it or decide what came next. Beside the bed were only a hand whose permission could still be asked, one sentence left unsaid when they spoke of the guarantee, and breathing that would not keep a schedule.\n\n{name} sat at the edge of the chair, close enough for Dad to notice whatever he chose.",
+    "description": "The window of the hospital room was open a little. The smell of rain mixed with disinfectant. {name} pulled a chair up to the bed. There were tape marks on the back of his father's hand. The fingers outside the blanket were thinner than when he had worked at the factory.\n\n\"You came.\"\n\"Yes.\"\n\nHis father didn't ask anything after that. Coming today didn't undo all the times he hadn't come. There was also what he had left unsaid the day they talked about the guarantee. His father's breaths ran long, then short.\n\n{name} sat where his father could reach him.",
     "choices": [
       {
         "text": "Ask Dad for permission before holding his hand",
-        "result_text": "\"Can I hold your hand?\"\n\nDad opened his eyes, looked once at {name}, and turned his hand slightly. {name} rested his palm on only the space offered. He did not call it cold or tighten his grip.\n\nThe prepared sentence went unsaid while he asked permission. Instead, Dad did not pull his fingers away."
+        "result_text": "\"Can I hold your hand?\"\n\nDad opened his eyes, looked once at {name}, and turned his hand slightly. {name} rested his palm on only the space offered. He did not call it cold or tighten his grip.\n\nIn the end he couldn't say what he had come to say. Still, his father didn't pull his fingers away."
       },
       {
-        "text": "Say the one honest sentence he withheld when Dad signed the guarantee",
-        "result_text": "\"When you signed the guarantee, I knew something was wrong and pretended I didn't.\"\n\nDad's gaze lowered slowly from the ceiling. \"Don't come now and say you'll settle it all with money.\"\n\nThat sentence closed the path to ending this as a number. {name} could not continue his explanation. He had to receive Dad's answer without revising it."
+        "text": "Say now what he couldn't say when his father signed the guarantee",
+        "result_text": "\"When you signed the guarantee, I knew something was wrong and pretended I didn't.\"\n\nHis father looked away from the ceiling and at {name}. \"Don't come here now and tell me you'll just pay it back with money.\"\n\nHe had been about to bring up money. {name} had nothing left to say and only nodded."
       },
       {
-        "text": "Add no words and count Dad's breaths with him",
-        "result_text": "{name} folded his fingers over his knee. One, two, three. The seventh breath came late; the eighth ran long.\n\n\"What are you counting?\"\n\"I'm just here.\"\n\nHe did not explain. His questions and the guarantee remained untouched, but for those few minutes he did not force Dad's breathing to match his schedule."
+        "text": "Say nothing and count his father's breaths with him",
+        "result_text": "{name} folded his fingers over his knee. One, two, three. The seventh breath came late; the eighth ran long.\n\n\"What are you counting?\"\n\"I'm just here.\"\n\n{name} said nothing more. He didn't bring up what he wanted to ask, or the guarantee. That day, he didn't look at the clock either."
       }
     ]
   },
@@ -801,16 +801,16 @@
     "description": "Below the time of the ward’s first message sat the reply {name} had sent: “I can’t come to Changwon or call today.” His reply had its own time beside it.\n\nUnderneath was a message from the ward. “The patient can’t take calls at the moment.” He had no missed call from Dad. {name} hadn’t called him, either.\n\n“Today.” He read the word he’d typed out loud. Alone in the room, he startled himself with the sound of it.",
     "choices": [
       {
-        "text": "Copy only the dates and times of the ward contact and his reply",
-        "result_text": "{name} copied the ward number, first contact time, and his reply time exactly. He added neither cause nor guess. The two lines were too short to fill even half the page.\n\nIn preserving the exact times, he left the voice and words he might have heard blank. The space did not shrink when he lifted the pen."
+        "text": "Write down in his notebook when the ward called and when he answered",
+        "result_text": "{name} wrote down when the ward had called and when he had answered. He didn't write why he had said he couldn't go.\n\nIt was only two lines. What his father would have said if he had phoned, he couldn't write."
       },
       {
-        "text": "Record only the ward's confirmed sentence inside quotation marks",
-        "result_text": "\"The patient is not available for calls at present.\"\n\n{name} copied the message through its final period. He wrote neither critical nor fine.\n\nHe invented no outcome beyond what was known, but Dad's voice was replaced by an institution's sentence. On the page, a person narrowed into one status line."
+        "text": "Copy down only what the ward wrote, word for word",
+        "result_text": "\"The patient is unable to take calls at this time.\"\n\n{name} copied it down exactly. It didn't say he was critical, and it didn't say he was all right.\n\nIt was about his father, but there wasn't a word from his father in it."
       },
       {
-        "text": "Finish the unsent sentence, but do not send it",
-        "result_text": "{name} finished the line: \"Dad, I received the contact today and still chose to postpone it myself.\" He added the time and moved his hand away from send.\n\nThe sentence was complete but did not reach Dad. What {name} had meant to say remained. The place for a response from the person who might hear it was blank for now."
+        "text": "Write out what he couldn't say, and don't send it",
+        "result_text": "{name} finished the message he had left half written. \"Dad, I heard from the ward today, and I was the one who put it off.\" He didn't press send.\n\nHe had written everything he wanted to say. He couldn't know what his father would say to it."
       },
       {
         "text": "Put the phone down",
@@ -821,15 +821,15 @@
   {
     "id": "arc_y4_father_crisis_stabilized",
     "title": "Until the Next Test",
-    "description": "The ward called again. After oxygen support and a medication adjustment, Dad's acute respiratory deterioration had stopped getting worse. The doctor used the word stable, not discharge. The chronic illness remained, and Dad would stay admitted for the next test and continued observation.\n\nThe nurse read out the current medications, the next oxygen check, and the next test time. Surviving one crisis had not finished the work of care. {name} still had to decide who would confirm what from this point forward.",
+    "description": "The ward called again. With oxygen and medicine, they said, they had kept his father's sudden breathing trouble from getting worse. The doctor said \"stable\" but didn't mention going home. The illness he'd had all along was still there.\n\nThe nurse read out the medicine he was on, when they checked his oxygen, and when the next test was. They were past the worst for now. Now someone had to be the one to take the hospital's calls.",
     "choices": [
       {
-        "text": "Read back the medications, oxygen-check time, and next test, then take the guardian contact",
-        "result_text": "{name} read back each medication name and administration time, the oxygen-check time, and the next test. The nurse corrected one time, and {name}'s number remained first on the guardian contact list.\n\nNo sentence said that Dad was cured. What had been settled was who would answer the next call and what he would ask. {name} left the list open and set the first alarm."
+        "text": "Go over what the nurse read out, point by point, and say he'll take the hospital's calls",
+        "result_text": "{name} read back the names of the medicines and the times, one by one. The nurse corrected a time he had taken down wrong. He left his own number at the top of the family contacts.\n\nHis father wasn't cured. {name} set an alarm for the next test."
       },
       {
-        "text": "Keep the next test time free on his calendar and make time to receive ward calls",
-        "result_text": "{name} marked the next test time on his calendar and kept that time free. He would not schedule anything else over it.\n\nHe disabled silent mode and exempted the ward number. The acute deterioration had stopped, but admission and chronic illness continued."
+        "text": "Keep the day of the next test free and make sure he can always take the ward's calls",
+        "result_text": "{name} wrote the time of the next test on his calendar and decided not to plan anything else that day.\n\nHe set his phone so the ward's calls would ring even on silent. His father was still in the hospital."
       }
     ]
   },

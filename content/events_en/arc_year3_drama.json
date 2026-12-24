@@ -328,11 +328,11 @@
   {
     "id": "arc_y3_cost_after_reported",
     "title": "The Witness Queue Number",
-    "description": "The sheet fresh from the police case window was still warm beneath the fluorescent lights. The witness attendance notice carried the report filing number at the top and today's queue number, 47, below the perforation. On one page, finishing the report and surrendering more of his own time had been fastened together.\n\nBehind the clear partition, the clerk told {name} not to fold it twice. \"When your number is called, use the interview room on the right.\" Toner and wet umbrellas mixed in the corridor lined with gray plastic chairs. {name} covered the case number with one finger and spread the queue number across his knees. The display advanced one place at a time, counting an afternoon the original filing had not taken.",
+    "description": "The paper that had just come out at the police station window was still warm. It was a notice asking him to come in as a witness. At the top was the report's filing number, and at the bottom was today's waiting number, 47. He had thought reporting it would be the end of it.\n\n\"When your number's called, go into the interview room on the right,\" the officer at the window said. Gray chairs stood in a row at the end of the hall. It smelled of wet umbrellas. The numbers on the board changed slowly. It looked like the whole afternoon would go here.",
     "choices": [
       {
-        "text": "Open the notice across his knees and sit in the witness waiting area",
-        "result_text": "{name} sat in the gray waiting row and held his thumb over the perforation dividing the filing number from the queue number. A drop from the umbrella beside him ran across the floor tile.\n\nEach chime from the display made the lower edge of the sheet tremble. The filing receipt proved an act already finished; the attached 47 counted the time being given today. {name} kept the paper unfolded and listened for the next call."
+        "text": "Sit down and wait for his number to be called",
+        "result_text": "{name} sat down and put the notice on his lap. Water dripped from a wet umbrella propped against the next seat.\n\nEach time the board chimed, he looked up. It still wasn't his turn. In his head, {name} practiced what to say first."
       }
     ]
   },
@@ -350,11 +350,11 @@
   {
     "id": "arc_y3_cost_after_leveraged",
     "title": "The Priority Badge with an Introducer",
-    "description": "The printer at the financial counseling desk pushed out a badge and a fee sheet in succession. Beneath {name}'s name, the white badge said PRIORITY in heavy type and, in smaller letters, \"Introducer: Im Sangchul.\" Beside it, the standard fee sheet listed the ordinary cost and waiting order for the same consultation.\n\nThe clerk fitted the badge into a clear clip. \"They will check this in the front line. Keep the fee sheet with you.\" People in the general queue held the same sheet folded around their numbered tickets. The faster place and lower fee {name} had already gained had become a mark worn on his chest. Sangchul's name was smaller than the benefit, but it remained directly under his own.",
+    "description": "The printer at the financial counseling center's front desk put out a badge and a fee sheet. The white badge had {name}'s name on it, with \"PRIORITY\" in bold below. In smaller print it said, \"Referred by: Im Sangchul.\"\n\nThe clerk put the badge in a clip and handed it over. \"Wear this and go to the front line. Take the fee sheet with you, too.\" In the regular line, people stood holding number slips. {name} would go in ahead of them and pay less. It was thanks to Sangchul's name.",
     "choices": [
       {
-        "text": "Clip on the priority badge and enter the front line with the fee sheet open",
-        "result_text": "{name} clipped the badge to his shirt. Its plastic corner scratched his chest once; the standard amount stayed visible beneath his palm on the open sheet.\n\nWhen the clerk pointed to the priority line, several numbered tickets shifted behind him. {name} stepped inside the front marker without folding the prices out of sight. His pager sounded first, and the small words \"Introducer: Im Sangchul\" moved forward with his body."
+        "text": "Put on the priority badge and go to the front line",
+        "result_text": "{name} clipped the badge to his shirt. Its corner scratched his chest.\n\nWhen the clerk pointed to the front line, the people standing behind looked over. {name}'s name was called first. He thought of covering \"Referred by: Im Sangchul\" with his hand, then just went in."
       }
     ]
   },
@@ -383,11 +383,11 @@
   {
     "id": "arc_y3_cost_after_distanced",
     "title": "The Unmarked Envelope by the Mailboxes",
-    "description": "A yellow document envelope waited on the storage rack beside the ground-floor mailboxes of {name}'s current building. Only his name and unit appeared on the front; there was no sender, postal stamp, or tracking number. The building manager opened the handover ledger. \"Someone from Im Sangchul's Sinchon office left it in person. They only asked us to confirm the resident.\"\n\nThe current address {name} had kept outside their contact after cutting ties was written carefully across the envelope. The corner of a rectangular document pressed through the thin paper, but no title showed. The stairs home rose right beside the mailboxes.",
+    "description": "A brown document envelope lay beside the mailboxes on the first floor. On the front were only {name}'s name and unit number. There was no sender and no postmark. The building manager opened a ledger. \"Someone from Im Sangchul's office over in Sinchon dropped it off in person. They just asked me to make sure you live here.\"\n\nSince he had put distance between himself and Sangchul, {name} had never told him where he lived now. Yet the address was written on the envelope in neat letters. Nothing on the outside said what was in it.",
     "choices": [
       {
-        "text": "Sign the manager's ledger and take the envelope with its seal intact",
-        "result_text": "{name} checked the unit and his name, then signed the receipt column. When the manager passed him the envelope, the paper inside slid once; the glued flap remained closed.\n\nThe stairwell window reflected his current address on the front. The manager's ledger now held the received time, but its sender field was blank. As he climbed the stairs, {name} did not break the seal. He held only the edges with both hands."
+        "text": "Sign the ledger and take the envelope unopened",
+        "result_text": "{name} checked the name and unit number in the ledger and signed. The manager handed him the envelope. Paper slid inside it.\n\nThe sender column in the ledger was empty. {name} climbed the stairs without opening the envelope. More than what the papers were, it bothered him how they had found his address."
       }
     ]
   },
@@ -432,19 +432,19 @@
   {
     "id": "arc_y3_truth_heard_by_none",
     "title": "The Unsent Sentence",
-    "description": "Late that night, after the month's appointments and alerts had all gone quiet, {name} sat alone at the desk in his current room. An unsent sentence remained open on the laptop: ‘I need to tell you about Sangchul.’ The recipient field was blank. The fact that no one had heard him this month was visible as one empty box.\n\nBeside it lay a personal clear folder holding the paid-in-full certificate and a folded copy of the article. It was not a copy being filed anywhere, nor an envelope promised to anyone. Each past hour already carried its mark on the calendar; none could be taken back and spent on a different act. Only the aftermath of being unheard remained: save the dated statement, seal the personal copy without a destination, or erase the draft and keep one question for later.",
+    "description": "Late at night, with the month's business finished, {name} sat alone at the desk in the room where he lived now. On the laptop was something he had written but not sent. \"There's something I need to say about Sangchul.\" The recipient line was empty. No one had heard that story this month.\n\nBeside him was the file holding the repayment confirmation and a copy of the article. He hadn't put it together to give to anyone. {name} wondered what to do with what he had written.",
     "choices": [
       {
-        "text": "Keep the unsent statement in his notebook with the date",
-        "result_text": "{name} copied down the answer he had given Sangchul and what frightened him now. At the bottom he added the date and, ‘Heard by no one.’\n\nThe sequence of the case and his own words remained. A recipient never appeared. When he closed the notebook, the loss became clearer: recording something exactly and telling it to another person were not the same act."
+        "text": "Copy it into his notebook and write today's date",
+        "result_text": "{name} copied all of it into his notebook, the answer he had given Sangchul and what scared him now. At the bottom he put today's date and wrote, \"No one heard.\"\n\nEven with everything written down, it didn't feel like he had told anyone. {name} closed the notebook and sat there for a while."
       },
       {
-        "text": "Seal the personal copies in an envelope with no destination",
-        "result_text": "{name} ordered the paid-in-full certificate and article copy, then placed them in an envelope. On the front he wrote only today's date and ‘personal copies.’ He added no recipient.\n\nThe pages could no longer scatter, but the choice inside them reached no human voice. Once the envelope closed, the unsent sentence remained open on the screen and the room's silence grew more solid."
+        "text": "Put the papers in an envelope and leave it unaddressed",
+        "result_text": "{name} put the repayment confirmation and the copy of the article in an envelope. On the front he wrote only today's date and \"Personal copy.\"\n\nOnce the envelope was in the drawer, there was nothing left to do. What he hadn't sent was still up on the laptop."
       },
       {
-        "text": "Delete the draft and leave only ‘Who can I say this in front of?’ on the calendar",
-        "result_text": "{name} erased the long statement and emptied the trash. In the next blank space on the calendar he wrote only, ‘Who can I say this in front of?’ He attached neither a person's name nor a time.\n\nThe question remained; today's exact words disappeared. No one having heard him remained true as well. In the dark screen, his face overlapped faintly with a question that had no one waiting for it."
+        "text": "Delete it and write down only, \"Who could I say this to?\"",
+        "result_text": "{name} deleted everything he had written. In an empty space on the calendar he wrote one line. \"Who could I say this to?\"\n\nHe couldn't bring himself to put a name. It wasn't that no one came to mind."
       }
     ]
   },

@@ -109,31 +109,30 @@ W188_PRESERVED_PROSE_SHA256 = {
     "zh-CN": "52373e8916ebc4cbb52c74a7584f19699703fddf813decd7946d020a5671d8a0",
     "zh-TW": "52cc4db306d51f10e9eeef8cb36d82e8f73663322c92cf4cadf7351f6042050e",
 }
-# Split from commit 6b9b09c, not recomputed from the edited product: neither
-# moral branch nor any of the five older recollections belongs to this repair.
+# PLAYED5 at f20ba46c9 updates the two moral branches and three of the five
+# older memories. Keep the other memories, their order and all legacy edges.
 W188_PROTECTED_PROSE_SHA256 = {
-    "ko": "8aa3ade52f43ab6aa436643b4567f18f7805df22f8f316b56aef1b98e1a516cd",
-    "en": "16cc355348cba5230d0803f01764f100ae65582cf5c101c2cd4244555bd3d9d2",
-    "ja": "b02c38430afbef3e57e4d30cfcf581338afda145ab9e299193acadfb2cb51009",
-    "zh-CN": "39709e342f02ae8a214efe73d295f431697038c711419683dfedf8563b26bf7c",
-    "zh-TW": "94e1aad688e6dadbdaddfdb1c788337dc5f145093861aec59880e084dfda621b",
+    "ko": "f751659fb1bfe0bea53578b967594c545124be89a74fd730207219722896dd3b",
+    "en": "28a21c4187e6ba5db304eb880bf47ce0b6f051719a88c52fdaf9e98227f6c56f",
+    "ja": "778e719076c775a49e64b38a21d2cdcbc87a270c86c9090d0db75103e66012e8",
+    "zh-CN": "f60f95e736a2d4ceec57dc6df39aa19dc16e3be490c5a15cfff3935e6f743727",
+    "zh-TW": "22536c971b58c11ad1cd5fd5edd9c92f2533394cd84b21c97b2c64a4dd101d82",
 }
-# Those two KTX recollections were repaired in the earlier P0 unit.  They are
-# now accepted history too, not permission for this direct-progress edit.
+# PLAYED5 distinguishes the call from the missed opportunity in all five locales.
 W188_ACCEPTED_KTX_KNOWN_SHA256 = {
-    "ko": "321318385aa6ca769be1be266415ff851afdab780548bc875c362c1656fc30f6",
-    "en": "2ef1e17f80b2bf212e28b9ddda1cad825b22b38fde4c0edc5f8361b7666ed3ab",
-    "ja": "a70456c6c346e6397239d872ea7248d31c2fc0d3636cdc65746a9ecce309bdfe",
-    "zh-CN": "d7eff517fcb79da2e651a9b91a4eab34e82e80caf7cd811abf99c48c6cda1363",
-    "zh-TW": "70dfc1dab80dac6171a95868edbce66a4b3be0b0408941df3a7ce378e01d1333",
+    "ko": "77a8e34647c3c320dbd5b4e3800ded77728507eb3f8b8cb15b8eb5db65e948cc",
+    "en": "bbf2107a238d7006585da97b94cd0da6a84f4e5832010a75b552ef1f52d3ae21",
+    "ja": "fe2cc4274e73fdc1c93d2a713a94484b2480733c30f72b0ba8347bec5f7bf8e3",
+    "zh-CN": "1a81030ad577cfc25fb05b22f9e731a2d1dc1d95d4edbf7e1803ee969ee5d92b",
+    "zh-TW": "471cc5e2017a4af97bc44d9d938371c88836683d8eccaee3ea995639264da336",
 }
-# Five-locale ward call from the staged hospital journey in ab7fc27.
+# Five-locale ward call reviewed with the PLAYED5 memories.
 W188_ROOT_DEFAULT_SHA256 = {
-    "ko": "d0721f24247705ed93dfa3d22cd1701298ed64f34b6bb7e00fde4f4fdbd747e3",
-    "en": "4604ccc5c6f4a9cb3d6c0613393432a3dfeb189cbb5d44ab19d2f4f0688afd8a",
-    "ja": "6910e0350e631f58c2aae35961c2ef153c9e5f64902164730d99632882d4acbf",
-    "zh-CN": "3d400905fe758f9bc2b86f8765e9e226019d232dd04f5ddaa7751829f7de91a3",
-    "zh-TW": "ee23f8789eb548dd2fe2d1d79b2a579c95b40259b63a54ec73302b4066bf29e7",
+    "ko": "3874063f0dbc4498f729cbe6bbdc20135cff395f2b778599ad23bea701e89430",
+    "en": "09e795a9a6d368ceb8e928328769958bad85b0dd968570ee090d63af43552de0",
+    "ja": "1198aee47d17e5f15dcee087afa58d18c1b164179c3f5701ef01050b1d5bd283",
+    "zh-CN": "671610164626554f4d0461322015d6dec2af26835dc77e6167773937c2a7e738",
+    "zh-TW": "f9f67ef2f22a9b242e1325c7d97acd25609f72e5c0ccbb822a05c666212cb87f",
 }
 W188_DIRECT_EDGES = {
     "arc_father_passing_platform": "arc_father_passing_hospital_room",

@@ -969,6 +969,8 @@ func _ready() -> void:
 		var lang := _qa_language("en")
 		await _shot_father_peak_surfaces(
 				lang, "father_peaks_en_" if lang == "en" else "father_peaks_ko_")
+		# Let the audio mixer finish the last hospital cue before quitting.
+		await _finish_ending_capture()
 		if _qa_failed:
 			get_tree().quit(1)
 			return

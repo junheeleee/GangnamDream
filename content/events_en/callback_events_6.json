@@ -47,11 +47,11 @@
   {
     "id": "callback_inv_ipo_hot_tip_lose_listing",
     "title": "The Loss on Listing Day",
-    "description": "On listing morning, the chart broke downward. The shares had been allocated, but the price slid and the account showed the loss first. Neither the senior's confidence nor the institutional rumor would carry that number for him.",
+    "description": "On the morning of the listing, the price fell as soon as trading opened. The shares he'd been allotted were already at a loss. There was no word from the coworker who had said the institutions were behind it.",
     "choices": [
       {
-        "text": "Record the loss and the reason without editing either",
-        "result_text": "He wrote why he entered, not who recommended it. Borrowed conviction had become a loss; next time, he would need grounds of his own."
+        "text": "Write down how much he lost and why he bought in",
+        "result_text": "{name} wrote down how much he had lost, then tried to write why he had bought in. \"Because a coworker said it was good.\" That was all there was to write."
       },
       {
         "text": "Check what remains and do not average down",

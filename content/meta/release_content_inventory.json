@@ -592,7 +592,7 @@
         "expected_event_count": 139,
         "expected_file_count": 39,
         "expected_ids_sha256": "3e42c996696ac7b32973bc0c0cf974bc46dd29dcd69210881660af22c0646e57",
-        "expected_content_sha256": "d7d2dd3b62a4fdd548f894119e70e6ba4b073d433a81b286009eb2c54146de2f"
+        "expected_content_sha256": "41fb032afbb194eea3b3397d2938b58ba75e547f91066c052ca10bfe3d414531"
       },
       "facts": [
         {
@@ -664,8 +664,8 @@
         "categories": [], "tags": ["romance"],
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
-        "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week", "arc_35_path_cost", "arc_year1_close_father_passed"],
-        "expected_event_count": 129, "expected_file_count": 26, "expected_ids_sha256": "57f49e178b1ec4fe9a6379cc763545eb795877ebcd26c985d3c3d70a5c85b5b0", "expected_content_sha256": "2a373016c7c479aebc648b429964dfaed88f12b39780eb722b68552c37ed5ab2"
+        "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_final_week", "arc_35_path_cost", "arc_year1_close_father_passed"],
+        "expected_event_count": 128, "expected_file_count": 26, "expected_ids_sha256": "65eaa8a65db6d3b915b3e91d66f014d532b2ad203238e4c1b0005a1d80f5fcb0", "expected_content_sha256": "ce2aa4cb5226183640154d560be3f62cddbb538027d48278c364208c73028340"
       },
       "facts": [
         {
@@ -751,7 +751,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 119, "expected_file_count": 44, "expected_ids_sha256": "485f1daf99d587474cab9fc87d65b280d4bf2924f0cfed10cdedb0dacf50e87d", "expected_content_sha256": "09d9a3b2ced7b462ffb17a44e99e32ee87bb513d88fea053e2ecf1e1f759fe6d"
+        "expected_event_count": 118, "expected_file_count": 44, "expected_ids_sha256": "fcd1bbc1d16cc8da98fb28be8b774ab4c192005c591dbae69e53ab838c66d033", "expected_content_sha256": "ca3fac438581ffc68cbf25baf445d3c4b3537f1182cf1a969adfd502b0b46f3e"
       },
       "facts": [
         {
@@ -777,7 +777,7 @@
           "media": ["interactive_choice", "text", "audio"],
           "owner_paths": ["content/events/arc_drama.json", "content/events_en/arc_drama.json", "scenes/MainGame.gd", "assets/scene_audio_manifest.json"],
           "event_ids": ["arc_y4_father_crisis_contact", "arc_y4_father_final_contact_present", "arc_y4_father_final_contact_called", "arc_y4_father_final_contact_missed", "arc_y4_father_crisis_stabilized", "arc_y4_father_outcome_unknown", "arc_father_passing", "arc_father_passing_platform", "arc_father_passing_deal_room", "arc_father_passing_hospital_room", "arc_father_passing_deal_morning"],
-          "evidence_tokens": ["호흡이 갑자기 나빠져", "끝내 숨을 거두었다", "급성 호흡 악화", "딜 알림"],
+          "evidence_tokens": ["호흡이 갑자기 나빠져", "끝내 숨을 거두셨다고", "급성 호흡 악화", "미팅 시작 알림"],
           "per_profile": {
             "retail_full": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "static_possible", "basis": "The late full-game father-health chain separates crisis contact from its receipt-backed stable, death, or unknown medical outcome; confirmed death can then enter hospital/grief or deal-over-family follow-ups."},
             "legacy_demo": {"packaged": true, "runtime_load": "boot_eager", "fresh_start_reachability": "blocked", "basis": "The official legacy 24 weeks stop before the late father illness/death chain."},
@@ -836,7 +836,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["callback_tried_to_go_father_echo", "arc_daeun_04b_future", "arc_y2_fee_invoice"],
-        "expected_event_count": 74, "expected_file_count": 44, "expected_ids_sha256": "85cba96fd2c9270718085486bbdb56684734a518cb2ecfd11d9f963d21794111", "expected_content_sha256": "a8c2d71523e91a3bc23c77a0ec0eeb333fc624e1a88b6aeaf6d242977a6cff02"
+        "expected_event_count": 73, "expected_file_count": 44, "expected_ids_sha256": "bc963d8954cc5d2d3262e872595cebcb61b610ee9b9bf9b7ea02be657a22a5b2", "expected_content_sha256": "9b9dd3c5e698df5296511cfed307a6f642a346a1329cfe200e61d8dc9a8ef245"
       },
       "facts": [
         {
@@ -893,7 +893,7 @@
         "categories": [], "tags": [],
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
-        "expected_event_count": 76, "expected_file_count": 38, "expected_ids_sha256": "34326d3ac02262e22c7cab7fe633dc4a71de00f5e327fbad613e298ac8845672", "expected_content_sha256": "a6fbbc87153869e55d0030ae1a60c032cf4d16b08815aa595b8e094152e08c0f"
+        "expected_event_count": 75, "expected_file_count": 38, "expected_ids_sha256": "76bd45e48582f07a85bb028eb224304303bdecdeb3fbfae9b18feb6cdae08a76", "expected_content_sha256": "fa2ca457a63880827d8db3b729055e382399c52415dbd782977bd76abf596af3"
       },
       "facts": [
         {

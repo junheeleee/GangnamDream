@@ -110,7 +110,7 @@
       },
       {
         "text": "Confirm a new time to read the source contract in the review room",
-        "result_text": "{name} asked the deal lead to send, before they met again, where the document came from and how much money was still short. He confirmed a Wednesday six o'clock seat and put the added deposit and liability-end-date check in the same note.\n\nHe did not reschedule the ward call. No time was written beside the ward number."
+        "result_text": "{name} asked the man handling the deal to send the contract ahead of time, and asked how much money was still short. He booked Wednesday at 6 and wrote down what to check that day.\n\nHe couldn't find the time to call the ward again. The space beside its number stayed empty."
       }
     ]
   },
@@ -125,11 +125,11 @@
     "choices": [
       {
         "text": "Set aside a time this week for the visit he missed that day",
-        "result_text": "{name} sent two times he could make up the visit he’d missed. Once a time was settled, he put it in his calendar along with the time he’d need to leave home.\n\nHe let this week’s review slot go. His departure and arrival times stood side by side."
+        "result_text": "{name} let the place he had missed that day know when he could come this week. Once the time was set, he even wrote on his calendar when he had to leave home.\n\nHe couldn't get a slot to review the contract this week."
       },
       {
-        "text": "Set a new time to go over the original",
-        "result_text": "{name} asked the deal lead to send, before they met again, where the document came from and how much money was still short. He confirmed a Wednesday 6 o'clock seat and put the added deposit and liability-end-date check in the same note.\n\nOnly the Wednesday appointment and the journey remained in his calendar. There was no room left this week to reschedule the other visit."
+        "text": "Set a date to look at the contract again",
+        "result_text": "{name} asked the man handling the deal to send the contract ahead of time, and asked how much money was still short. He booked Wednesday at 6 and wrote down what to check that day.\n\nThat was all the time he had this week. What he had missed that day, he couldn't reschedule."
       }
     ]
   },
@@ -216,38 +216,38 @@
   {
     "id": "arc_y2_sangchul_source_review",
     "title": "Across from the Introducer",
-    "description": "The unfamiliar introducer's fingernail tapped the empty recipient box twice. At 5:03 p.m. in Sangchul's office, {name}, Sangchul, and the introducer faced one another across a sheet with only the projected return in bold and blanks for the source of the money and the introduction-fee recipient.\n\nSangchul pushed over a cup of cold instant coffee. “If you write every name first, the good seats are already gone. You enter by judging the person.” The introducer pinned down the corner of the sheet but did not offer a name.\n\nFifteen minutes remained before the next appointment. Asking about the source, forcing the costs onto paper, or stopping at the blank terms would each leave a different loss.",
+    "description": "An introducer he had never met tapped the paper with a fingernail. It was 5:03 p.m., and {name} sat across from the two men in Sangchul's office. Only the expected return was printed in bold. Where the money came from and who got the introduction fee had been left blank.\n\nSangchul pushed over a cold instant coffee. \"Wait till everyone's written their names and the good spots are gone. You go in on the strength of the people.\" The introducer didn't give his name.\n\nThere were 15 minutes to set up the next meeting. If he kept asking, he might lose it.",
     "choices": [
       {
-        "text": "Make both men write their names and identify who supplies the money",
-        "result_text": "{name} pointed to the two blank boxes. The introducer produced a card; Sangchul wrote only the funding company's name. The pen stopped when {name} asked for the individual behind it.\n\nThe next appointment time passed. The answer was incomplete, but the paper and card now showed exactly who had refused to write a name."
+        "text": "Ask the two of them to write down their own names and who's putting up the money",
+        "result_text": "{name} pointed to the blanks. The introducer took out a business card, and Sangchul wrote only the name of the company putting up the money. When {name} asked whose money it was, the pen stopped.\n\nMeanwhile the time for the next meeting went by. He didn't get all the answers. But now he knew who didn't want to write a name."
       },
       {
-        "text": "Have them itemize the introduction fee and every later charge",
-        "result_text": "The introducer first called it ‘customary.’ When {name} pushed over a blank page, the man separated an opening fee, materials, and a success charge. Sangchul stirred the cold coffee.\n\nBy the time three cost lines and their billing dates existed, the time to leave for the next address had passed. The cost sheet remained, but the individual funder's name was still blank, and that day's next door had closed."
+        "text": "Ask them to write out the introduction fee and every later cost",
+        "result_text": "At first the introducer only said it was \"customary.\" When {name} pushed a blank sheet over, he wrote it out separately, the money to start, the money for papers, the money after the contract. Sangchul just stirred his cold coffee.\n\nBy the time it was all written down, the time for the next meeting had passed. Now he knew the costs, but the name of the person putting up the money never came out."
       },
       {
-        "text": "Say there will be no next meeting without written terms",
-        "result_text": "{name} left the sheet unfolded at the center of the table. “I won't go to the next address while those boxes are blank.”\n\nThe introducer stood first. Sangchul did not stop him. No next address arrived from this meeting. What remained on {name}'s phone was a photograph of the blank boxes and the time the man left."
+        "text": "Say he won't set up another meeting unless it's in writing",
+        "result_text": "{name} put the paper in the middle of the table. \"As long as there are blanks, I won't go to the next place.\"\n\nThe introducer got up first, and Sangchul didn't stop him. No address came for a next meeting. {name} took a photo of the paper with the blanks showing."
       }
     ]
   },
   {
     "id": "arc_y2_sangchul_chosen_door",
     "title": "The Name Behind the Card",
-    "description": "A temporary site office occupied the second floor of a shopping block marked for demolition. Redevelopment plans covered the walls; zone passes and hard hats lay across folding tables. Before the attendees, Sangchul rested a hand lightly on {name}'s shoulder.\n\n\"I brought this man.\"\n\nThe introducer column already read ‘Im Sangchul’ beside {name}'s name. Nothing stated what the visit would demand later or whether the next seat carried a charge. The site coordinator said the elevator would leave soon with a small group for one zone. Sangchul fanned three passes in one hand.\n\n\"Questions come after you get inside.\"\n\n{name} had to decide whether to demand terms first, narrow the visit, or stop at an unwritten condition.",
+    "description": "A temporary site office occupied the second floor of a shopping block marked for demolition. Redevelopment plans covered the walls; zone passes and hard hats lay across folding tables. Before the attendees, Sangchul rested a hand lightly on {name}'s shoulder.\n\n\"I brought this man.\"\n\n\"Im Sangchul\" was already written in the introducer column of the sign-in sheet. No one had said what was expected after the site visit, or whether it would cost anything. The man in charge said he would soon take just a few people around first. Sangchul fanned out three passes and smiled.\n\n\"Questions come after you get inside.\"\n\nPeople were gathering in front of the elevator. {name} had to decide now.",
     "choices": [
       {
         "text": "Ask about the introducer and costs in front of everyone",
-        "result_text": "{name} pointed to the attendance sheet and asked them to write down who introduced whom and which later costs could arise. While the coordinator added two lines, the elevator left. The terms remained on paper; the first site walk did not."
+        "result_text": "{name} pointed to the sign-in sheet and asked for it in writing, who had introduced whom and whether there would be costs later. While the man in charge was writing it down, the elevator left. He had his answers on paper, but he didn't get to see the site."
       },
       {
         "text": "Accept one person's pass for one zone only",
-        "result_text": "{name} chose one coordinator and one zone to inspect. Sangchul collected the other two passes. The broad introduction disappeared, but who he was meeting and where they were going stayed clear to the end."
+        "result_text": "{name} chose just one person to go with and one zone to see. Sangchul took back the other two passes. He didn't see much, but he knew exactly who he had gone with and what he had seen."
       },
       {
         "text": "Return the pass unless the terms are written down",
-        "result_text": "When Sangchul did not answer, {name} placed the pass back on the table and asked for ‘entry declined because terms were not disclosed’ to be written beside his name. The coordinator added the reason to the visit record and let him photograph that line.\n\nThe safety briefing began and the group moved through the inner door. {name} lost the site walk, but kept one record showing that he had not entered under unexplained terms."
+        "result_text": "When Sangchul didn't answer, {name} put the pass down on the table. He asked them to write on the sign-in sheet, \"Did not enter. Terms not explained.\" The man in charge wrote it and let him take a photo.\n\nThe safety announcement began, and everyone went in through the inner door. {name} walked down the stairs alone."
       }
     ]
   },
@@ -664,44 +664,44 @@
   {
     "id": "arc_y4_borrowed_name_self",
     "title": "The Co-Obligor Box Left Blank",
-    "description": "The proposal before the deal lead named Hangang First Finance as lender, 180 million won as principal, November 30, 2030 as maturity, and the project interest plus any deposit-return claim {name} held as collateral. The co-obligor box was blank, and no other person's name entered the room.\n\n\"One other name restores the scale. It does not have to be a lover,\" the lead said.",
+    "description": "The man handling the deal held out the offer. He would borrow 180 million won from Hangang First Finance and pay it back by November 30, 2030. The share he was buying would be the security, and so would any deposit due back to {name}. The co-debtor field was empty.\n\n\"Put in one more name and we go ahead at the original amount. It doesn't have to be a girlfriend,\" the man said.",
     "description_memory_if_known": {
       "arc_y4_family_no_partner": "For the last family dinner, too, {name} had no partner to bring along. There was still no one he could ask to put a name here."
     },
     "choices": [
       {
-        "text": "Delete the co-obligor box and take the 110-million-won solo offer",
-        "result_text": "{name} deleted the co-obligor box and asked for a new printout at the 110-million-won ceiling under his name. The lead raised the rate and required equity.\n\n{name} checked the figures and issue time. Only his name and the reduced scale remained on paper."
+        "text": "Have the co-debtor field removed and take terms to borrow 110 million won in his name alone",
+        "result_text": "{name} asked for the co-debtor field to be removed. The man printed a new offer that cut the loan to 110 million won and raised the interest. {name} would have to put in more of his own money, too.\n\n{name} checked the numbers one by one. The terms were worse, but the only name on the paper was his own."
       },
       {
-        "text": "File a counteroffer with only his name, ceiling, and loss limit",
-        "result_text": "{name} filed a counteroffer for 90 million won in principal, a 20-million-won loss ceiling, and his name alone. The lead promised no approval and returned only a filing number.\n\nThe scale fell again. The other-name box disappeared from the document."
+        "text": "Write down an amount he can handle and make a counteroffer",
+        "result_text": "{name} wrote that he would borrow only 90 million won and take a loss of no more than 20 million won. He said he would use only his own name. The man didn't say whether it would go through and just gave him a receipt number.\n\nIt was far smaller than the deal he had planned. But there was no longer a space for anyone else's name."
       },
       {
-        "text": "Withdraw both the other-name request and today's deal window",
-        "result_text": "{name} filed: ‘No use of another person's name; current proposal withdrawn.’ The lead confirmed that the same terms would not reopen.\n\nBeneath the corridor light, only the withdrawal number remained visible."
+        "text": "Say he won't use anyone else's name, and withdraw from the deal",
+        "result_text": "{name} wrote that he wouldn't use anyone else's name and was withdrawing from the offer. The man said there wouldn't be terms like these again.\n\nUnder the hallway lights, {name} was alone. All he had left in his hand was the receipt."
       }
     ]
   },
   {
     "id": "arc_y4_borrowed_name_document_gap",
     "title": "A Blank Among the Records",
-    "description": "A public terms page, the deal lead's summary, and {name}'s calculation notes lay on the desk. No single source stated lender, principal, maturity, and collateral together. A name box existed while the beginning and end of liability could not be confirmed.\n\n{name} laid the three pages side by side and ran a finger down the same line on each. All three times, the finger stopped at the lender field. The highlighter stayed capped, and only the monitor's glow floated on the cold coffee.\n\nAt the bottom of his notes {name} wrote one line: ‘If any of the four lines is blank, no one's name goes in.’",
+    "description": "{name} spread his papers on the desk. There were the terms posted online, the summary from the man handling the deal, and his own notes and sums.\n\n{name} listed what he had to check. Lender, principal, maturity, collateral. Who was lending how much, until when, and what they would hold in return. Not one of the papers had it all. Yet there was a space to write a name.\n\nHe looked until his coffee went cold, but who the lender was wasn't written anywhere. At the bottom of his memo {name} wrote, \"If even one of these is blank, nobody's name goes on it.\"",
     "description_memory_if_known": {
       "arc_y4_family_no_partner": "He’d left the seat beside him empty too. He laid down the pen. A deep groove ran across his palm."
     },
     "choices": [
       {
-        "text": "Ask for an original that lists all four terms, and stop there",
-        "result_text": "{name} texted the officer. He numbered four lines, lender, principal, maturity, collateral, and wrote that nothing would move forward, no name and no signature, until the original arrived.\n\nThe message showed as read, but no new document came. The name line and the signature line stayed empty."
+        "text": "Ask for a contract with everything filled in, and stop until it comes",
+        "result_text": "{name} texted the man in charge. He listed what was missing, numbered, and said nobody's name would go on it until the contract came.\n\nThe man read the message. The contract didn't come."
       },
       {
-        "text": "Leave other names out and file only his own terms",
-        "result_text": "On the first line {name} wrote ‘No other person's name,’ then sent only the caps on principal and loss he could carry in his own name. He added that he would sign nothing until the lender, maturity, and collateral were confirmed.\n\nA filing number came back by text. That did not make it a contract. The four blank lines were still blank."
+        "text": "Leave out anyone else's name and send only the terms he'd take in his own",
+        "result_text": "On the first line {name} wrote, \"No one else's name will be used.\" Below it he put how much he would borrow in his own name and how much he could stand to lose, and sent it. He added that he wouldn't sign until he had checked the rest.\n\nA text said it had been received. It wasn't a contract. He still didn't know who was lending the money."
       },
       {
-        "text": "Drop the name request and close the deal window",
-        "result_text": "{name} told the officer he would not proceed, since the four terms could not be confirmed together.\n\nThat sentence stayed as the last line in the chat. No one's name and no new file came after it."
+        "text": "Give up on borrowing a name and say he won't do this deal",
+        "result_text": "{name} wrote to the man in charge that too much was unconfirmed and he wouldn't go ahead.\n\nAfter that, the messages stopped. {name} hadn't handed over anyone's name."
       }
     ]
   },

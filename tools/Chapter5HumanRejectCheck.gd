@@ -1200,7 +1200,7 @@ func _check_scene_context_repair_runtime() -> void:
 		var milestone_choices: Array = milestone.get("choices", [])
 		if milestone_choices.size() == 3:
 			var plan_result := str((milestone_choices[0] as Dictionary).get("result_text", ""))
-			_expect(plan_result.contains("주문창은 열지 않고" if language == "ko" else "leaves the order screen closed"),
+			_expect(plan_result.contains("주문창은 열지 않고" if language == "ko" else "left the order screen closed"),
 				"%s M54 planning result became an executed trade" % language)
 
 		for event_id in home_events:

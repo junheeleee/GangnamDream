@@ -131,18 +131,18 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
-| 사행성·도박 | 139 / 39 | `3e42c996696ac7b32973bc0c0cf974bc46dd29dcd69210881660af22c0646e57` | `d7d2dd3b62a4fdd548f894119e70e6ba4b073d433a81b286009eb2c54146de2f` | strong, moderate |
-| 선정성·성적 내용 | 129 / 26 | `57f49e178b1ec4fe9a6379cc763545eb795877ebcd26c985d3c3d70a5c85b5b0` | `2a373016c7c479aebc648b429964dfaed88f12b39780eb722b68552c37ed5ab2` | moderate, mild |
+| 사행성·도박 | 139 / 39 | `3e42c996696ac7b32973bc0c0cf974bc46dd29dcd69210881660af22c0646e57` | `41fb032afbb194eea3b3397d2938b58ba75e547f91066c052ca10bfe3d414531` | strong, moderate |
+| 선정성·성적 내용 | 128 / 26 | `65eaa8a65db6d3b915b3e91d66f014d532b2ad203238e4c1b0005a1d80f5fcb0` | `ce2aa4cb5226183640154d560be3f62cddbb538027d48278c364208c73028340` | moderate, mild |
 | 폭력성 | 11 / 10 | `12a2a0de984615230be7b4e345f67447c4290998e9c3d9ce8720d7ce979185ff` | `da9e96e862a3bcc2e0b289423f2956ad4ed7b6d5de7a49b0082d171ff4e5a953` | mild |
-| 공포 | 119 / 44 | `485f1daf99d587474cab9fc87d65b280d4bf2924f0cfed10cdedb0dacf50e87d` | `09d9a3b2ced7b462ffb17a44e99e32ee87bb513d88fea053e2ecf1e1f759fe6d` | moderate |
+| 공포 | 118 / 44 | `fcd1bbc1d16cc8da98fb28be8b774ab4c192005c591dbae69e53ab838c66d033` | `ca3fac438581ffc68cbf25baf445d3c4b3537f1182cf1a969adfd502b0b46f3e` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `a261d048ec4c052bf5d4511199f194698b709604961ba56b72aef444c5b73efe` | mild, moderate |
-| 범죄 | 74 / 44 | `85cba96fd2c9270718085486bbdb56684734a518cb2ecfd11d9f963d21794111` | `a8c2d71523e91a3bc23c77a0ec0eeb333fc624e1a88b6aeaf6d242977a6cff02` | moderate, strong |
-| 음주·흡연·약물 | 76 / 38 | `34326d3ac02262e22c7cab7fe633dc4a71de00f5e327fbad613e298ac8845672` | `a6fbbc87153869e55d0030ae1a60c032cf4d16b08815aa595b8e094152e08c0f` | moderate, mild |
+| 범죄 | 73 / 44 | `bc963d8954cc5d2d3262e872595cebcb61b610ee9b9bf9b7ea02be657a22a5b2` | `9b9dd3c5e698df5296511cfed307a6f642a346a1329cfe200e61d8dc9a8ef245` | moderate, strong |
+| 음주·흡연·약물 | 75 / 38 | `76bd45e48582f07a85bb028eb224304303bdecdeb3fbfae9b18feb6cdae08a76` | `fa2ca457a63880827d8db3b729055e382399c52415dbd782977bd76abf596af3` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 
 명시 검토한 검색 오탐(후보 해시에는 남겨 검색 규칙 변화도 드러낸다):
-- 선정성·성적 내용: `callback_cut_sns_echo`, `arc_y4_father_final_contact_present`, `arc_final_week`, `arc_35_path_cost`, `arc_year1_close_father_passed`
+- 선정성·성적 내용: `callback_cut_sns_echo`, `arc_final_week`, `arc_35_path_cost`, `arc_year1_close_father_passed`
 - 폭력성: `callback_ignored_hyunsu_warning_echo`, `callback_recommitted_to_job_echo`, `inv_portfolio_review`, `job_colleague_conflict`, `kx_coin_noraebang`, `startup_team_conflict`, `story_knee_choice`
 - 범죄: `callback_tried_to_go_father_echo`, `arc_daeun_04b_future`, `arc_y2_fee_invoice`
 
@@ -261,7 +261,7 @@ M01~M06 fresh-start 도달은 아래 세 프로필의 도달 판정으로 대신
   - `retail_full`: 패키지 포함 / 부팅 등록 / fresh-start 정적 가능 — The late full-game father-health chain separates crisis contact from its receipt-backed stable, death, or unknown medical outcome; confirmed death can then enter hospital/grief or deal-over-family follow-ups.
   - `legacy_demo`: 패키지 포함 / 부팅 등록 / fresh-start 차단 — The official legacy 24 weeks stop before the late father illness/death chain.
   - `v2_playtest`: 패키지 포함 / 부팅 등록 / fresh-start 차단 — V2 week 21 signals health uncertainty but does not enter the later death/grief events before week 24.
-  - `story_demo_rc`: frozen 후보에도 동일 사실이 적용됨 / M01~M06 도달은 전용 route audit 소유 — exact source 근거와 1,806사건·PCK JSON/import roster를 분리 대조했다.
+  - `story_demo_rc`: 동일 ID의 frozen 후보 정의만 적용 — 현재 개발 정의를 공개 후보에 소급하지 않는다.
 
 ### 언어
 

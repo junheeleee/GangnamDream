@@ -143,7 +143,7 @@
   {
     "id": "callback_inv_ipo_hot_tip_lose_listing",
     "title": "상장일의 손실",
-    "description": "상장일 아침, 기대했던 그래프는 아래로 꺾였다. 배정은 받았지만 가격이 밀렸고 계좌에는 손실이 먼저 찍혔다. 선배의 확신도 기관의 소문도 그 숫자를 대신 책임져 주지 않았다.",
+    "description": "상장일 아침, 주가는 시작하자마자 떨어졌다. 배정받은 주식은 벌써 손실이었다. 기관들이 밀고 있다던 선배에게서는 연락이 없었다.",
     "category": "investment",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -160,7 +160,7 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "손실과 근거를 그대로 기록한다",
+        "text": "얼마를 잃었고 왜 샀는지 적어 둔다",
         "effects": {
           "intelligence": 3,
           "investment_skill": 2,
@@ -170,7 +170,7 @@
           "inv_ipo_hot_tip_closed"
         ],
         "follow_up_event": "",
-        "result_text": "누가 추천했는지가 아니라 왜 들어갔는지를 적었다. 확신을 빌려 쓴 대가는 손실이었고, 다음번에는 자기 근거가 필요했다."
+        "result_text": "{name}은 잃은 금액을 적고, 왜 샀는지도 적으려고 했다. ‘선배가 좋다고 해서.’ 쓸 말이 그것밖에 없었다."
       },
       {
         "text": "남은 금액을 확인하고 더 사지 않는다",

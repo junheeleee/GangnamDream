@@ -1363,7 +1363,7 @@ def validate_scene_context_repair(model: AuditModel, errors: list[str]) -> None:
             _require_tokens(
                 f"scene-context {language} M54 plan not order",
                 str(milestone_choices[0].get("result_text", "")),
-                ("주문창은 열지 않고",) if language == "KO" else ("leaves the order screen closed",),
+                ("주문창은 열지 않고",) if language == "KO" else ("left the order screen closed",),
                 errors)
 
         casino = _event(catalog, "casino_comp_offer", language, errors)

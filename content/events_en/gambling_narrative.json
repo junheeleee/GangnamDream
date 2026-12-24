@@ -6,18 +6,18 @@
     "choices": [
       {
         "text": "Exchange only what he decided beforehand",
-        "result_text": "Only 100,000 won worth. Zipped the wallet into the bottom of the bag.\n\nTwo chips. That's all there is today.\nLose it, he's done. Win, he gets up. Setting the rule in advance made his mind lighter.\n\nThe lighter the chips look, the more the person who sets a limit wins."
+        "result_text": "He changed only 100,000 won. He put his wallet at the very bottom of his bag and zipped it shut.\n\nTwo chips. That was all he would spend today.\nIf he lost them, he would get up and leave. Having decided that, he felt lighter."
       },
       {
         "text": "Exchange plenty — running short kills the mood",
-        "result_text": "{name} got 300,000 won in chips. Heavy.\n\nHe figured having plenty meant playing with peace of mind.\nBut that 'plenty' quickly became the baseline. 300,000 had somehow become 'today's spending money.'\n\nThat the more he exchanges, the more he loses — no one at the cashier's cage tells him that."
+        "result_text": "He took 300,000 won in chips. They were heavy.\n\nWith plenty, he thought, he could play at ease.\nBut once the chips were in his hand, 300,000 won simply felt like the money to spend today.\n\nThe cashier was already calling the next person."
       }
     ]
   },
   {
     "id": "casino_no_clocks",
     "title": "A Room With No Clocks",
-    "description": "Feels like he's been playing a while, but he can't tell the time.\n\n{name} scanned the walls. No clocks.\nNo windows either. No way to tell if it was day or night outside.\n\nThe lighting, always the same brightness. The air, always the same temperature.\nA waiter brought a drink. It was free.\n\nIn here, everyone had silently agreed to pretend time wasn't passing.",
+    "description": "He felt he had been playing a long time, but he couldn't tell what time it was.\n\n{name} looked around the walls. There was no clock.\nThere were no windows either, so he didn't know if it was day or night outside.\n\nThe lights never changed. A server brought him a drink. It was free.\n\n{name} seemed to be the only one here wondering about the time.",
     "choices": [
       {
         "text": "Check the time on his phone and get up",
@@ -25,7 +25,7 @@
       },
       {
         "text": "One more game — the time to quit is after a win",
-        "result_text": "'I'll end it on a win.' And so another hour passed.\n\nThen another. Win and he wants more, lose and he wants it back.\nThe time to quit was structurally designed to never arrive.\n\nWhen he came to, five empty glasses were stacked beside him.\nA room with no clocks also makes the exit hard to find."
+        "result_text": "\"I'll stop on a win.\" Another hour went by like that.\n\nThen another hour. When he won he wanted more, and when he lost he wanted it back.\n\nBy the time he came to himself, five empty glasses had piled up. For a moment he couldn't remember which way the exit was."
       }
     ]
   },
@@ -96,11 +96,11 @@
     "choices": [
       {
         "text": "Step out of the line — he knows where it ends",
-        "result_text": "{name} stepped out of the line.\n\nEveryone in that line had the same face. Desperate, exhausted, believing in one big hit.\nThat face scared him because it looked like his own.\n\nHe walked to the station without betting. The last train was empty.\nGoing home without winning it back."
+        "result_text": "{name} stepped out of the line.\n\nThe faces in it all looked alike. They were worn out, and still sure that this one would hit.\nHe thought his own face probably looked the same.\n\nHe walked to the station without betting again. The last train was nearly empty.\nThe money he'd lost was still lost. But he hadn't lost any more."
       },
       {
         "text": "Last one, so bet big — a chance to recover",
-        "result_text": "{name} bet everything he'd lost today. Because it was the last one.\n\nThe horses ran. He watched to the end. It wasn't it.\n\nThe betting window was empty by then. Everyone scattered with the same expression.\n\nOn the last train he opened his banking app. Chasing the loss had doubled it in a day.\nThe phrase 'last race' was dangerous precisely because it was never the last."
+        "result_text": "{name} bet everything he'd lost today in one go. It was the last race, after all.\n\nThe horses ran. He watched to the end. It wasn't his.\n\nBefore he knew it, the betting windows were deserted. Everyone had drifted off with much the same look.\n\nOn the last train he opened his bank app. He had lost twice as much.\nThere would be a last race next week, too."
       }
     ]
   },
