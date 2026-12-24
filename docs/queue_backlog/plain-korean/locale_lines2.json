@@ -1,0 +1,123 @@
+{
+ "year_five_choices": {
+  "desk_cap": {
+   "ko": "상철이 뽑아 온 신청서에는 더 큰 금액이 적혀 있었다. 그 옆에 지연이 어젯밤 ‘3억 원까지’라고 쓴 종이를 놓고 두 금액을 비교했다.",
+   "en": "The application Sangchul had printed had a bigger amount on it. He put the paper where Jiyeon had written “up to 300 million won” last night next to it and compared the two.",
+   "ja": "サンチョルが印刷してきた申請書には、もっと大きな金額が書いてあった。その横に、昨夜ジヨンが「3億ウォンまで」と書いた紙を置いて、二つの金額を見比べた。",
+   "zh-CN": "相哲打印来的申请表上，写的金额更大。他把智妍昨晚写着“最多3亿韩元”的纸放在旁边，比较两个金额。",
+   "zh-TW": "相哲列印來的申請表上，寫的金額更大。他把智妍昨晚寫著「最多3億韓元」的紙放在旁邊，比較兩個金額。"
+  },
+  "desk_review": {
+   "ko": "민서가 아직 확인하지 못한 조항이 세 개 있었다. 창구에 낼 봉투에는 아무것도 넣지 않았다.",
+   "en": "There were three clauses Minseo hadn’t been able to check yet. He put nothing in the envelope for the filing desk.",
+   "ja": "ミンソがまだ確認できていない条項が三つあった。窓口に出す封筒には、何も入れなかった。",
+   "zh-CN": "还有三个条款，敏瑞没能核实。要交到窗口的信封里，他什么也没放。",
+   "zh-TW": "還有三個條款，敏瑞沒能核實。要交到窗口的信封裡，他什麼也沒放。"
+  },
+  "desk_copies": {
+   "ko": "책상에 계약서를 펼쳤다. 지연이 가진 원본과 민서가 검토한 사본, 두 부만 남아 있었다. 상철이 갖고 있던 사본은 없앴다고 목록에 적혀 있었다.",
+   "en": "He spread the contracts out on the desk. Only two were left, Jiyeon’s original and the copy Minseo had reviewed. The list said the copy Sangchul used to have had been destroyed.",
+   "ja": "机に契約書を広げた。残っているのは、ジヨンが持っている原本と、ミンソが確認した写しの二部だけだった。サンチョルが持っていた写しは処分したと、一覧に書いてあった。",
+   "zh-CN": "他把合同摊在桌上。只剩下两份，一份是智妍手里的原件，一份是敏瑞审过的副本。清单上写着，相哲手里的副本已经销毁。",
+   "zh-TW": "他把合約攤在桌上。只剩下兩份，一份是智妍手裡的原件，一份是敏瑞審過的副本。清單上寫著，相哲手裡的副本已經銷毀。"
+  },
+  "filed_cap": {
+   "ko": "신청서에 적힌 큰 금액을 지우고 지연이 정한 3억 원을 적었다. 새로 쓴 신청서에만 ‘접수용’이라고 붙였다.",
+   "en": "He crossed out the bigger amount on the application and wrote in the 300 million won Jiyeon had decided on. He put a “to be filed” label only on the new one.",
+   "ja": "申請書の大きな金額を消して、ジヨンが決めた3億ウォンを書いた。新しく書いた申請書にだけ「提出用」の付箋を貼った。",
+   "zh-CN": "他划掉申请表上的大金额，写上智妍定的3亿韩元。只有新写的那张，贴上了“提交用”的标签。",
+   "zh-TW": "他畫掉申請表上的大金額，寫上智妍定的3億韓元。只有新寫的那張，貼上了「提交用」的標籤。"
+  },
+  "filed_review": {
+   "ko": "봉투를 서랍에 넣었다. 민서는 남은 조항 세 개를 확인하면 직접 창구로 가져가겠다며 검토표를 챙겼다.",
+   "en": "He put the envelope in the drawer. Minseo took the review sheet, saying she would bring it to the filing desk herself once she had checked the last three clauses.",
+   "ja": "封筒を引き出しにしまった。ミンソは、残りの条項三つを確認したら自分で窓口に持っていくと言って、確認表を持っていった。",
+   "zh-CN": "他把信封放进抽屉。敏瑞拿走了审核表，说等剩下的三个条款核实完，她会亲自送到窗口。",
+   "zh-TW": "他把信封放進抽屜。敏瑞拿走了審核表，說等剩下的三個條款核實完，她會親自送到窗口。"
+  },
+  "filed_copies": {
+   "ko": "두 부의 쪽번호를 첫 장부터 끝 장까지 맞춰 보고 봉투에 넣었다. 없앤 사본은 목록에 줄을 그어 표시했다.",
+   "en": "He checked the page numbers of the two copies against each other from the first page to the last and put them in the envelope. On the list he drew a line through the copy that had been destroyed.",
+   "ja": "二部のページ番号を最初から最後まで照らし合わせて、封筒に入れた。処分した写しは、一覧に線を引いて印をつけた。",
+   "zh-CN": "他把两份的页码从第一页到最后一页对了一遍，装进信封。销毁的那份，在清单上画线标了出来。",
+   "zh-TW": "他把兩份的頁碼從第一頁到最後一頁對了一遍，裝進信封。銷毀的那份，在清單上畫線標了出來。"
+  },
+  "window_cap": {
+   "ko": "창구 직원은 금액이 큰 신청서부터 집었다. 지연이 그 밑에 있는 신청서를 가리켰다. ‘접수용’이라고 붙여 둔 것이었다.",
+   "en": "The clerk picked up the application with the bigger amount first. Jiyeon pointed to the one under it, the one with the “to be filed” label.",
+   "ja": "窓口の職員は、金額の大きい申請書から手に取った。ジヨンがその下の申請書を指した。「提出用」と貼ってあるほうだった。",
+   "zh-CN": "窗口职员先拿起了金额大的申请表。智妍指了指下面那张，就是贴着“提交用”的那张。",
+   "zh-TW": "窗口職員先拿起了金額大的申請表。智妍指了指下面那張，就是貼著「提交用」的那張。"
+  },
+  "window_review": {
+   "ko": "민서가 창구로 검토표를 가져왔다. 지난번에 비어 있던 조항 세 개를 모두 확인했고, 옆에는 확인한 시각이 적혀 있었다. 지연은 아직 서명하지 않았다.",
+   "en": "Minseo brought the review sheet to the filing desk. She had checked all three clauses that were blank last time and written the times beside them. Jiyeon hadn’t signed yet.",
+   "ja": "ミンソが窓口に確認表を持ってきた。前回空いていた条項三つを全部確認し、横に確認した時刻が書いてあった。ジヨンはまだ署名していなかった。",
+   "zh-CN": "敏瑞把审核表送到了窗口。上次空着的三个条款都核实完了，旁边写着核实的时间。智妍还没有签名。",
+   "zh-TW": "敏瑞把審核表送到了窗口。上次空著的三個條款都核實完了，旁邊寫著核實的時間。智妍還沒有簽名。"
+  },
+  "window_copies": {
+   "ko": "창구에서는 계약서를 세 부 달라고 했다. 지연은 봉투에서 두 부를 꺼내고, 나머지 한 부는 없앴다고 적힌 목록을 같이 보여 줬다.",
+   "en": "The filing desk asked for three copies of the contract. Jiyeon took two out of the envelope and showed them the list saying the other one had been destroyed.",
+   "ja": "窓口では契約書を三部出すように言われた。ジヨンは封筒から二部を取り出し、残りの一部は処分したと書いてある一覧も一緒に見せた。",
+   "zh-CN": "窗口要三份合同。智妍从信封里拿出两份，又把写着另一份已销毁的清单给他们看。",
+   "zh-TW": "窗口要三份合約。智妍從信封裡拿出兩份，又把寫著另一份已銷毀的清單給他們看。"
+  },
+  "applied_cap": {
+   "ko": "직원은 금액이 큰 신청서를 돌려줬다. 3억 원으로 낮춰 쓴 신청서에만 접수 번호가 찍혔다.",
+   "en": "The clerk gave back the application with the bigger amount. Only the one lowered to 300 million won was stamped with a filing number.",
+   "ja": "職員は金額の大きい申請書を返した。3億ウォンに下げて書いた申請書にだけ、受付番号が押された。",
+   "zh-CN": "职员退回了金额大的申请表。只有降到3亿韩元的那张，盖上了受理编号。",
+   "zh-TW": "職員退回了金額大的申請表。只有降到3億韓元的那張，蓋上了受理編號。"
+  },
+  "applied_review": {
+   "ko": "지연은 민서가 확인한 조항 세 개를 다 읽고 나서 서명했다. 직원이 접수 도장을 찍었다.",
+   "en": "Jiyeon read all three clauses Minseo had checked, then signed. The clerk stamped it as received.",
+   "ja": "ジヨンは、ミンソが確認した条項三つを全部読んでから署名した。職員が受付印を押した。",
+   "zh-CN": "智妍把敏瑞核实过的三个条款全看完，才签了名。职员盖上了受理章。",
+   "zh-TW": "智妍把敏瑞核實過的三個條款全看完，才簽了名。職員蓋上了受理章。"
+  },
+  "applied_copies": {
+   "ko": "직원은 두 부의 첫 장과 끝 장을 맞춰 봤다. 똑같은 걸 확인하고 지연의 원본에 접수 도장을 찍었다.",
+   "en": "The clerk compared the first and last pages of the two copies. After seeing they were the same, the clerk stamped Jiyeon’s original as received.",
+   "ja": "職員は二部の最初と最後のページを照らし合わせた。同じだと確かめて、ジヨンの原本に受付印を押した。",
+   "zh-CN": "职员对了对两份的第一页和最后一页。确认一样以后，在智妍的原件上盖了受理章。",
+   "zh-TW": "職員對了對兩份的第一頁和最後一頁。確認一樣以後，在智妍的原件上蓋了受理章。"
+  },
+  "old_counter": {
+   "ko": "작년에 혼자 이름으로 냈던 신청서 접수증도 꺼내 봤다. 거기 적힌 한도는 혼자 책임질 수 있는 금액이었다. 지연의 금액을 정하는 데 쓰지는 않았다.",
+   "en": "He also took out the receipt for the application he had filed last year in his own name only. The limit on it was what he could answer for by himself. He didn’t use it to set Jiyeon’s amount.",
+   "ja": "去年、自分一人の名前で出した申請書の控えも出してみた。そこに書いてある上限は、一人で責任を負える金額だった。ジヨンの金額を決めるのには使わなかった。",
+   "zh-CN": "他也拿出了去年只用自己名字交的那张申请回执。上面的上限，是他一个人担得起的金额。他没有拿它来定智妍的金额。",
+   "zh-TW": "他也拿出了去年只用自己名字交的那張申請回執。上面的上限，是他一個人擔得起的金額。他沒有拿它來定智妍的金額。"
+  },
+  "old_annex": {
+   "ko": "작년에 중개소에 물어보고 따로 받기로 한 지분 목록은 아직 비어 있었다. 이번에도 보증금과 지분은 따로 적었다.",
+   "en": "The list of shares he had asked the agency for last year was still blank. This time, too, he wrote the deposit and the shares separately.",
+   "ja": "去年、不動産屋に聞いて別にもらうことにした持分の一覧は、まだ空いていた。今回も、保証金と持分は別々に書いた。",
+   "zh-CN": "去年问过中介、说好另外要的那份股份清单，还是空白的。这次他也把押金和股份分开写了。",
+   "zh-TW": "去年問過房仲、說好另外要的那份股份清單，還是空白的。這次他也把押金和股份分開寫了。"
+  },
+  "old_window_cap": {
+   "ko": "창구에 신청서와 지연이 직접 쓴 종이를 같이 펼쳤다. 신청서에 적힌 금액이 지연이 정한 금액보다 컸다.",
+   "en": "At the filing desk they spread out the application together with the paper Jiyeon had written herself. The amount on the application was bigger than the one Jiyeon had decided on.",
+   "ja": "窓口で、申請書とジヨンが自分で書いた紙を一緒に広げた。申請書の金額は、ジヨンが決めた金額より大きかった。",
+   "zh-CN": "他们在窗口把申请表和智妍亲手写的那张纸一起摊开。申请表上的金额，比智妍定的要大。",
+   "zh-TW": "他們在窗口把申請表和智妍親手寫的那張紙一起攤開。申請表上的金額，比智妍定的要大。"
+  },
+  "old_window_review": {
+   "ko": "민서가 창구로 검토표를 가져왔다. 조항 세 개를 언제 확인했는지 하나씩 보여 줬다. 지연은 아직 서명하지 않았다.",
+   "en": "Minseo brought the review sheet to the filing desk. She showed them, one by one, when she had checked the three clauses. Jiyeon hadn’t signed yet.",
+   "ja": "ミンソが窓口に確認表を持ってきた。条項三つをいつ確認したのか、一つずつ見せた。ジヨンはまだ署名していなかった。",
+   "zh-CN": "敏瑞把审核表送到了窗口，一条条指给他们看三个条款是什么时候核实的。智妍还没有签名。",
+   "zh-TW": "敏瑞把審核表送到了窗口，一條條指給他們看三個條款是什麼時候核實的。智妍還沒有簽名。"
+  },
+  "old_window_copies": {
+   "ko": "직원이 사본이 몇 부냐고 물었다. 지연은 자기 원본과 민서가 검토한 사본, 그리고 두 부가 똑같은지 맞춰 본 표를 펼쳤다.",
+   "en": "The clerk asked how many copies there were. Jiyeon laid out her original, the copy Minseo had reviewed, and the sheet showing the two had been checked against each other.",
+   "ja": "職員が写しは何部あるかと聞いた。ジヨンは自分の原本と、ミンソが確認した写し、そして二部が同じか照らし合わせた表を広げた。",
+   "zh-CN": "职员问副本有几份。智妍摊开自己的原件、敏瑞审过的副本，还有核对两份是否一致的表。",
+   "zh-TW": "職員問副本有幾份。智妍攤開自己的原件、敏瑞審過的副本，還有核對兩份是否一致的表。"
+  }
+ }
+}

@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- Claude: 많이 나온 사건 43개를 더 읽고 22개(102칸)와 5년 차 대출 서류 17줄을 5개 국어로 다시 씀. 재혁이 잠적한 뒤 이야기, 정선, 4년 차 토요일과 새벽이 중심. 남은 243개도 이어 감. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED3-2026-12-24.md`.
 - Claude: 플레이 기록 353개로 실제로 나온 사건을 세어, 많이 나온 51개를 읽고 21개를 5개 국어로 다시 씀(121칸, Codex 요청 포함). 아버지 입원과 상철 장면이 중심. 남은 286개도 많이 나온 순서로 이어 감. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-PLAYED2-2026-12-24.md`.
 - Claude: 선택 뒤에 이어지는 사건 35개를 읽고 19개(80칸)를 5개 국어로 다시 씀. 강남 카페와 재혁 보증 부탁이 대부분. Codex가 돌려준 회상 6칸도 고침. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-FOLLOWUPS-2026-12-24.md`.
 - Claude: 일정표에 있는데 안 읽었던 사건 95개를 읽고 33개(186칸)를 5개 국어로 다시 씀. 챕터 2~5 카드, 1·3·4년 차 연말, 5년 차 횡단보도, 지연의 부산 이야기. 번체 글자 오류 101줄 고침 목록도 만듦. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-SCHEDULE-2026-12-24.md`. 다음은 가끔 뜨는 사건.
