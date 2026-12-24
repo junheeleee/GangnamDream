@@ -2026,3 +2026,7 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 찻잔을 내려놓은 뒤의 결과 대사가 사진첩에서 당시 이름을 쓰는 45번째 사건이다. GalleryReplaySnapshotCheck에서 다섯 언어로 현재 이름과 다른 이름을 기록해 둔 열 가지 경우를 확인했다. 전체 20개 회상과 51개 사건, 선택지 86개는 그대로다.
 - build/schedule731/played65의 review.html에 신랑석 여섯 가지, 청혼과 예식, 첫날밤과 아침 등 확인 화면 1,174장을 모았다. Godot에서 장면별로 주차와 이전 선택을 설정한 뒤 실제 선택과 다음 장면을 확인했다. 1280×800 기본 글자와 1280×720 큰 글자로 다섯 언어에서 설정별 56회 진입, 본문 396쪽과 버튼 80개를 검사했다. verify.log에는 본문 대조와 1920×1080을 포함한 45개 조합 검사, balance.log에는 밸런스 검사, check/combined.json에는 관련 검사 결과를 보관한다.
 - 이전 main의 원격 검사 통과를 확인한 뒤 올린다. 새 원고의 원격 검사까지 통과하면 67주 자동 응답 비교 후 지연 「20분」 본편 연결을 계속한다.
+
+### 2026-12-24 [~] 착수 · 집별 공책 제본과 손글씨
+
+사용자가 확인한 고시원과 다른 다섯 집의 양쪽 장 너비를 측정한다. 범위는 assets/interaction의 notebook.jpg와 studio·villa·apartment·gangnam·newlywed의 *_notebook.jpg 및 notebook_wear의 해당 y3·y5, content/meta/hands_on_locations.json의 notebook_pages, scenes/fx/StudioDesk.gd, tools/InteractionArtCheck.gd, 관련 기록이다. 기존 그림의 펜과 조명, 바깥 테두리를 보존한다. 손글씨가 실선을 건너는지 5개 언어의 첫 목표와 연말 문장을 실제 화면에서 확인한다.
