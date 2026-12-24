@@ -8820,6 +8820,37 @@ func _jiyeon_consent_scene(at_turn: int, f: Dictionary) -> String:
 	return ""
 
 
+func _jaehyuk_investment_event_id(week: int, flags: Dictionary) -> String:
+	if week < 106 or flags.get("arc_jaehyuk_ghost_seen", false):
+		return ""
+	# Three dedicated fallbacks share one timeline. A later fallback must not
+	# overtake a pending reservation when the offer came after week 104.
+	if GameState.has_deferred_event("arc_jaehyuk_04a_ghost"):
+		return ""
+	var paid: bool = flags.get("arc_jaehyuk_pitch_seen", false) \
+			and (flags.get("jaehyuk_trusted_fully", false) or flags.get("jaehyuk_partial", false))
+	if paid and not flags.get("arc_jaehyuk_hyunsu_warning_seen", false):
+		if GameState.has_deferred_event("arc_jaehyuk_hyunsu_warning"):
+			return ""
+		if not flags.get("arc_jaehyuk_wait_seen", false):
+			if GameState.has_deferred_event("arc_jaehyuk_wait"):
+				return ""
+			# An undated save keeps its old deadline. A dated transfer can
+			# put the two-week wait after week 114.
+			const WAIT_END := 114
+			var pitch := YEAR_ONE_FILM.choice_receipt("arc_jaehyuk_03_pitch")
+			var sent := int(pitch.get("turn", 0))
+			if sent > 0 and week < sent + 2:
+				return ""
+			if week <= WAIT_END or sent + 2 > WAIT_END:
+				return "arc_jaehyuk_wait"
+		if week >= 108:
+			return "arc_jaehyuk_hyunsu_warning"
+	if week >= 116 and GameState.cast_has_flag("jaehyuk", "invested"):
+		return "arc_jaehyuk_04a_ghost"
+	return ""
+
+
 func _next_arc_id(
 		at_turn: int = -1, preview_only: bool = false, resolve_bridges: bool = false) -> String:
 	var t = GameState.turn if at_turn < 0 else at_turn
@@ -9278,25 +9309,9 @@ func _next_arc_id(
 	if not jaehyuk_recovery.is_empty():
 		return jaehyuk_recovery
 
-	# ── 재혁 수익 정산 대기 — 투자 후 불안의 일주일 ──
-	if t >= 106 and t <= 114 \
-			and f.get("arc_jaehyuk_pitch_seen", false) \
-			and (f.get("jaehyuk_trusted_fully", false) or f.get("jaehyuk_partial", false)) \
-			and not GameState.has_deferred_event("arc_jaehyuk_wait") \
-			and not f.get("arc_jaehyuk_wait_seen", false):
-		return "arc_jaehyuk_wait"
-
-	# ── 현수의 경고 — 피치 이후, 아직 도주 전 ──
-	if t >= 108 and f.get("arc_jaehyuk_pitch_seen", false) \
-			and not f.get("arc_jaehyuk_ghost_seen", false) \
-			and not f.get("arc_jaehyuk_hyunsu_warning_seen", false) \
-			and not GameState.has_deferred_event("arc_jaehyuk_hyunsu_warning") \
-			and (f.get("jaehyuk_trusted_fully", false) or f.get("jaehyuk_partial", false)):
-		return "arc_jaehyuk_hyunsu_warning"
-	if GameState.cast_has_flag("jaehyuk", "invested") \
-			and not GameState.has_deferred_event("arc_jaehyuk_04a_ghost") \
-			and not f.get("arc_jaehyuk_ghost_seen", false) and t >= 116:
-		return "arc_jaehyuk_04a_ghost"
+	var investment_followup := _jaehyuk_investment_event_id(t, f)
+	if not investment_followup.is_empty():
+		return investment_followup
 	if GameState.cast_has_flag("jaehyuk", "suspected") \
 			and not GameState.has_deferred_event("arc_jaehyuk_04b_counter") \
 			and not f.get("arc_jaehyuk_counter_seen", false) and t >= 116:
