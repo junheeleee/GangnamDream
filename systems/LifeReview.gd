@@ -19,7 +19,7 @@ static func contract() -> int:
 
 
 static func _father() -> String:
-	if GameState.flags.get("father_passed", false):
+	if EventManager.father_death_is_monotonic():
 		# Older saves allowed a change of mind at the platform or in the meeting.
 		# Today's continuation (index 2) keeps the original destination.
 		match pick("arc_father_passing"):

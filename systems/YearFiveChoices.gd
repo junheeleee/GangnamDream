@@ -370,45 +370,55 @@ static func _petition_memory() -> String:
 # The bereavement belongs to the call, even if Father died later on another
 # route. A later attempt to ask for help can supersede either video call.
 static func hyunsu_afterword() -> String:
-	var video := _dated_choice(HY_VIDEO, 200)
-	var bereaved := _dated_choice(HY_BEREAVED, 200)
-	var help := _dated_choice(HY_HELP, 145)
-	var met := _dated_choice(HY_MEET, 73)
+	var video := _friend_answer(HY_VIDEO, 200)
+	var bereaved := _friend_answer(HY_BEREAVED, 200)
+	var help := _friend_answer(HY_HELP, 145)
+	var met := _friend_answer(HY_MEET, 73)
 	var call_id := HY_BEREAVED if bereaved in [0, 1] else HY_VIDEO
 	var reply := bereaved if call_id == HY_BEREAVED else video
 	# These versions are mutually exclusive. Never guess which one was seen.
 	if video in [0, 1] and bereaved in [0, 1]: reply = UNCERTAIN
-	var week := VISITS.when(call_id) if reply in [0, 1] else 0
-	if help in [0, 1] and VISITS.when(HY_HELP) >= week:
+	var week := _friend_week(call_id) if reply in [0, 1] else 0
+	if help in [0, 1] and _friend_week(HY_HELP) >= week:
 		if help == 1: return line("hyNoCall")
-		var promised := met == 1 and VISITS.when(HY_MEET) < VISITS.when(HY_HELP)
+		var promised := met == 1 and _friend_week(HY_MEET) < _friend_week(HY_HELP)
 		return line("hyKeptCall" if promised else "hyHelp")
 	if reply in [0, 1]:
 		if call_id == HY_BEREAVED:
 			return line("hyBereaved" if reply == 0 else "hyBereavedSoon")
 		if reply == 1: return line("hySoon")
 		# Recall the exchange itself, not just the choice to start it.
-		if _dated_choice("hyunsu_reunion_memory", 73) == 0 and VISITS.when("hyunsu_reunion_memory") < week:
+		if _friend_answer("hyunsu_reunion_memory", 73) == 0 and _friend_week("hyunsu_reunion_memory") < week:
 			return line("hyDoor")
-		if _dated_choice("hyunsu_reunion_photo", 73) == 0 and VISITS.when("hyunsu_reunion_photo") < week:
+		if _friend_answer("hyunsu_reunion_photo", 73) == 0 and _friend_week("hyunsu_reunion_photo") < week:
 			return line("hyPhoto")
-		return line("hyKitchen" if _dated_choice("arc_hyunsu_night_talk", 1) >= 0 else "hyThanks")
+		var kitchen := _friend_answer("arc_hyunsu_night_talk", 1) >= 0 and _friend_week("arc_hyunsu_night_talk") < week
+		return line("hyKitchen" if kitchen else "hyThanks")
 	if help == NO_RECORD and is_same(GameState.flags.get("called_hyunsu_for_help"), true):
 		return line("hyHelp")
 	# Passing the exam, receiving a posting, and taking a private job are
 	# different events. Friendship alone proves none of them.
-	var news := _dated_choice("hyunsu_pass_news", 80)
+	var news := _friend_answer("hyunsu_pass_news", 80)
 	if news in [0, 1]: return line("hySoup" if news == 0 else "hyBoxes")
 	if met in [0, 1]: return line("hyCard")
-	if _dated_choice("hyunsu_reunion_later", 73) in [0, 1]: return line("hyFirstJob")
-	var exam := _dated_choice("hyunsu_result_pass", 25)
+	if _friend_answer("hyunsu_reunion_later", 73) in [0, 1]: return line("hyFirstJob")
+	var exam := _friend_answer("hyunsu_result_pass", 25)
 	if exam == 0 or (exam == NO_RECORD and is_same(GameState.flags.get("hyunsu_passed"), true)):
 		return line("hyExam")
 	if met == NO_RECORD and is_same(GameState.flags.get("hyunsu_reconnected"), true): return line("hyCard")
 	return ""
 
 
-static func _jaehyuk_answer(id: String, earliest: int, markers: Array = []) -> int:
+# Only called after validating the answer. The rolling log can have lost both
+# conversations. Their order must then come from the same weekly receipts.
+static func _friend_week(id: String) -> int:
+	var week := VISITS.when(id)
+	if week > 0: return week
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	return int(FILM.choice_receipt(id).get("turn", 0))
+
+
+static func _friend_answer(id: String, earliest: int, markers: Array = []) -> int:
 	const FILM := preload("res://systems/YearOneFilm.gd")
 	var answer := _dated_choice(id, earliest)
 	# Some saves retain only the read receipt. Never let an older receipt
@@ -432,8 +442,8 @@ static func _jaehyuk_answer(id: String, earliest: int, markers: Array = []) -> i
 
 static func _jaehyuk_loss() -> String:
 	const AFTER := preload("res://systems/AfterChoice.gd")
-	var photo := _jaehyuk_answer(JH_PHOTO, 116, ["jaehyuk_night_was_real", "deleted_jaehyuk_photo"])
-	var recovery := _jaehyuk_answer(JH_RECOVERY, 124)
+	var photo := _friend_answer(JH_PHOTO, 116, ["jaehyuk_night_was_real", "deleted_jaehyuk_photo"])
+	var recovery := _friend_answer(JH_RECOVERY, 124)
 	const NIGHT := preload("res://systems/BarracksReunion.gd")
 	if NIGHT.recorded() and photo == 0:
 		if recovery in [0, 1]:
@@ -445,7 +455,7 @@ static func _jaehyuk_loss() -> String:
 		if photo == 0: return line("jhPhotoNote" if recovery == 0 else "jhPhotoAlarm")
 		return AFTER.text("memory_note" if recovery == 0 else "memory_alarm")
 	if photo == 0:
-		return AFTER.text("memory_photo") if _dated_choice("arc_jaehyuk_aftermath", 116) >= 0 else line("jhKept")
+		return AFTER.text("memory_photo") if _friend_answer("arc_jaehyuk_aftermath", 116) >= 0 else line("jhKept")
 	return line("jhDeleted" if photo == 1 else "jhLoss")
 
 
@@ -453,27 +463,28 @@ static func jaehyuk_afterword(stage: String) -> String:
 	const STAGES := ["reported", "blackmailed", "partner_in_crime"]
 	if stage == "betrayed": return _jaehyuk_loss()
 	if stage not in STAGES: return ""
-	var counter := _jaehyuk_answer(JH_COUNTER, 116)
+	var counter := _friend_answer(JH_COUNTER, 116)
 	if counter != NO_RECORD and counter != STAGES.find(stage): return line("jhTable")
-	var week := maxi(116, VISITS.when(JH_COUNTER))
+	var week := maxi(116, _friend_week(JH_COUNTER))
 	if stage == "partner_in_crime":
-		var share := _jaehyuk_answer(JH_PARTNER, week + 14)
+		var share := _friend_answer(JH_PARTNER, week + 14)
 		if share in [0, 1]: return line("jhRecording" if share == 0 else "jhShort")
 		return line("jhPartner")
-	var guarantee := _jaehyuk_answer(JH_MIRROR, week, [
+	var guarantee := _friend_answer(JH_MIRROR, week, [
 		"refused_jaehyuk_guarantee", "vouched_jaehyuk_guarantee", "blocked_jaehyuk_guarantee"])
 	if stage == "reported":
-		var witness := _jaehyuk_answer(JH_WITNESS, week, ["jaehyuk_testified"])
+		var witness := _friend_answer(JH_WITNESS, week, ["jaehyuk_testified"])
 		if witness in [0, 1]: return line("jhCourt" if witness == 0 else "jhStatement")
 		if guarantee == 0: return line("jhReportNo")
 		if guarantee == 1: return line("jhReportSigned")
 		if guarantee == 2: return line("jhReportUnread")
 		return line("jhReport")
-	var refund := _jaehyuk_answer(JH_RETURN, week + 12, ["jaehyuk_standoff_won"])
+	var refund := _friend_answer(JH_RETURN, week + 12, ["jaehyuk_standoff_won"])
 	if refund == 0: return line("jhTransfer")
 	if refund != 1: return line("jhDemand")
 	# The request may arrive in year five, long after the phone call.
-	var asked := VISITS.when(JH_MIRROR)
-	if guarantee in [0, 1, 2] and asked >= week and asked < VISITS.when(JH_RETURN):
+	if guarantee not in [0, 1, 2]: return line("jhSettled")
+	var asked := _friend_week(JH_MIRROR)
+	if asked >= week and asked < _friend_week(JH_RETURN):
 		return line(["jhSettledNo", "jhSettledSigned", "jhSettledUnread"][guarantee])
 	return line("jhSettled")

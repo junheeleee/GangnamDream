@@ -48,6 +48,7 @@ func _ready() -> void:
 	_check_jiyeon_dating_ending()
 	_check_jiyeon_married_afterword()
 	_check_hyunsu_afterword()
+	_check_weekly_friend_receipts()
 	_check_petition_afterword()
 	_check_jaehyuk_afterword()
 	_check_fifth()
@@ -761,6 +762,13 @@ func _check_father_weekend() -> void:
 
 func _check_contract() -> void:
 	reset_life(240)
+	GameState.event_log.append({"event_id":"arc_y4_father_crisis_contact", "turn":185, "choice_index":0})
+	GameState.event_log.append({"event_id":"arc_y4_father_crisis_stabilized", "turn":188, "choice_index":0})
+	GameState.flags.arc_father_passing_seen = true
+	_expect(REVIEW._father().is_empty(), "revived a deceased father in an older save")
+	GameState.event_log.append({"event_id":"arc_father_passing", "turn":188, "choice_index":0})
+	_expect(REVIEW._father() == "train", "lost the train on a legacy bereavement")
+	reset_life(240)
 	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 		LocaleManager.set_language(lang)
 		for key in LIFE.COPY.data:
@@ -1014,6 +1022,41 @@ func _check_jiyeon_married_afterword() -> void:
 	GameState.story_facts.scenes[VERDICT].last_week = 228
 	GameState.story_facts.scenes[VERDICT].choice = 0.5
 	_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "fractional decision")
+	reset_life(1)
+
+
+func _check_weekly_friend_receipts() -> void:
+	const Y := preload("res://systems/YearFiveChoices.gd")
+	var original := LocaleManager.language
+	reset_life(240)
+	# The summary and last hundred log entries no longer contain these events.
+	GameState.flags[FULL.STATE_KEY].read_receipts = {
+		"73":[{"event_id":"hyunsu_reunion_memory","turn":73,"choice_index":0}],
+		"118":[{"event_id":Y.JH_COUNTER,"turn":118,"choice_index":1}],
+		"127":[{"event_id":Y.JH_MIRROR,"turn":127,"choice_index":0}],
+		"130":[{"event_id":Y.JH_RETURN,"turn":130,"choice_index":1}],
+		"163":[{"event_id":Y.HY_HELP,"turn":163,"choice_index":1}],
+		"200":[{"event_id":Y.HY_VIDEO,"turn":200,"choice_index":0}],
+	}
+	_cold_load()
+	var reads: Dictionary = GameState.flags[FULL.STATE_KEY].read_receipts
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		_expect(Y.hyunsu_afterword() == Y.line("hyDoor"), "missed later video call " + lang)
+		_expect(Y.jaehyuk_afterword("blackmailed") == Y.line("jhSettledNo"), "lost refusal " + lang)
+	LocaleManager.set_language(original)
+	reads["209"] = reads["127"]
+	reads.erase("127")
+	reads["209"][0].turn = 209
+	_expect(Y.jaehyuk_afterword("blackmailed") == Y.line("jhSettled"), "late guarantee moved before refund")
+	reads["130"][0].turn = 129
+	_expect(Y.jaehyuk_afterword("blackmailed") == Y.line("jhDemand"), "refund too early for actual counteroffer")
+	reads.erase("163")
+	GameState.event_log.append({"event_id":Y.HY_VIDEO, "turn":200, "choice_index":1})
+	_expect(Y.hyunsu_afterword().is_empty(), "conflicting video call answers")
+	GameState.event_log.clear()
+	reads["200"][0].choice_index = 0.5
+	_expect(Y.hyunsu_afterword().is_empty(), "fractional video call reply")
 	reset_life(1)
 
 
