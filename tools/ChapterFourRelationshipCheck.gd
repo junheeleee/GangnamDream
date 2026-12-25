@@ -542,6 +542,40 @@ func _check_contract_room() -> void:
 				failures.append(language + "/filing/" + printed)
 
 
+func _check_sangchul_referral() -> void:
+	const YEAR_FOUR = preload("res://systems/YearFourChoices.gd")
+	const VISITS = preload("res://systems/StoryVisits.gd")
+	var old_flags: Dictionary = GameState.flags
+	var old_log: Array = GameState.event_log
+	var event := {"id": YEAR_FOUR.CONTRACT}
+	for language: String in PERSON_DEAL_LOCALES:
+		LocaleManager.set_language(language)
+		GameState.flags = {"sangchul_used_fully": true, "used_sangchul_network_after": true}
+		GameState.event_log = []
+		var issued: Dictionary = YEAR_FOUR.terms(0)
+		var quote: String = YEAR_FOUR.result(event.id, 0, "base")
+		if issued.condition != "network" or quote == "base" or YEAR_FOUR.choice_text(event, 0, "base") == "base":
+			failures.append(language + "/referral/active")
+		for marker in VISITS.SANGCHUL_CLOSED + ["sangchul_leverage_stopped"]:
+			GameState.flags[marker] = true
+			GameState.event_log = []
+			var next_offer: Dictionary = YEAR_FOUR.terms(0)
+			if next_offer.condition != "" or next_offer.principal != issued.principal \
+					or YEAR_FOUR.choice_text(event, 0, "base") != "base" or YEAR_FOUR.result(event.id, 0, "base") != "base":
+				failures.append(language + "/referral/" + marker)
+			# Reopening an issued quote retains the original terms, even in older saves.
+			GameState.event_log = [{"event_id": event.id, "choice_index": 0, "turn": GameState.turn, "contract_terms": issued}]
+			if YEAR_FOUR.result(event.id, 0, "base") != quote:
+				failures.append(language + "/issued/" + marker)
+			GameState.flags.erase(marker)
+		GameState.flags = {"sangchul_reported": true}
+		GameState.event_log = [{"event_id": "arc_y3_cost_of_knowing", "choice_index": 3}]
+		if YEAR_FOUR.negotiation() != "direct":
+			failures.append(language + "/referral/direct")
+	GameState.flags = old_flags
+	GameState.event_log = old_log
+
+
 func _run() -> void:
 	var qa_namespace469 := OS.get_environment("STORY_NAMEPLATE_QA_NAMESPACE")
 	if not qa_namespace469.begins_with("GangnamDream_StoryNameplateQA_") \
@@ -567,6 +601,7 @@ func _run() -> void:
 				_check(game, slot, relationship, true)
 	var story: Node = STORY.new()
 	_check_contract_room()
+	_check_sangchul_referral()
 	_check_person_deal_locales(game, story)
 	_check_father_p0_medical(game)
 	_check_father_p0_passed_w190_routes(game)
