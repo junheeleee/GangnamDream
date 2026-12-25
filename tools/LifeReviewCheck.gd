@@ -51,6 +51,7 @@ func _ready() -> void:
 	_check_weekly_friend_receipts()
 	_check_petition_afterword()
 	_check_jaehyuk_afterword()
+	_check_friend_names()
 	_check_fifth()
 	_check_seoul()
 	_check_outing_records()
@@ -1057,6 +1058,37 @@ func _check_weekly_friend_receipts() -> void:
 	GameState.event_log.clear()
 	reads["200"][0].choice_index = 0.5
 	_expect(Y.hyunsu_afterword().is_empty(), "fractional video call reply")
+	reset_life(1)
+
+
+func _check_friend_names() -> void:
+	const Y := preload("res://systems/YearFiveChoices.gd")
+	const FACTS := preload("res://systems/StoryFacts.gd")
+	const GIVEN := {"ko":"민준", "en":"Minjun", "ja":"ミンジュン", "zh-CN":"敏俊", "zh-TW":"敏俊"}
+	var original := LocaleManager.language
+	reset_life(241)
+	FACTS.record(GameState.story_facts, Y.JH_COUNTER, 1, 116)
+	FACTS.record(GameState.story_facts, Y.HY_MEET, 1, 73)
+	FACTS.record(GameState.story_facts, Y.HY_HELP, 0, 223)
+	for lang in GIVEN:
+		LocaleManager.set_language(lang)
+		for note in [Y.hyunsu_afterword(), Y.jaehyuk_afterword("blackmailed")]:
+			_expect(GIVEN[lang] in note and GameState.player_name not in note, "friend given name " + lang)
+	GameState.player_name = "준하"
+	_cold_load()
+	for lang in GIVEN:
+		LocaleManager.set_language(lang)
+		for note in [Y.hyunsu_afterword(), Y.jaehyuk_afterword("blackmailed")]:
+			_expect("준하" in note and GIVEN[lang] not in note and "{name}" not in note, "saved friend name " + lang)
+	LocaleManager.set_language("ko")
+	_expect("준하였다." in Y.hyunsu_afterword() and "준하는 " in Y.jaehyuk_afterword("blackmailed"), "friend vowel")
+	_expect("준하가 " in Y.line("jhReportNo"), "friend subject")
+	GameState.player_name = "한별"
+	_expect("한별이었다." in Y.hyunsu_afterword() and "한별은 " in Y.jaehyuk_afterword("blackmailed"), "friend consonant")
+	GameState.player_name = "봄{name}"
+	_expect(Y.jaehyuk_afterword("blackmailed").count("봄{name}") == 2, "reparsed player input")
+	_expect("{name}" in Y.line("old_casino_result_0"), "expanded a story template too early")
+	LocaleManager.set_language(original)
 	reset_life(1)
 
 

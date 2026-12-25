@@ -32,7 +32,14 @@ const CONDITIONS := ["cap", "review", "copies"]
 
 
 static func line(key: String, fields: Dictionary = {}) -> String:
-	return str(WORDS.data[key][LocaleManager.language]).format(fields)
+	var text := str(WORDS.data[key][LocaleManager.language])
+	# The two friends' notes go straight to ending labels. Other lines can
+	# still pass through StoryMode, which expands its own name tokens.
+	if key.begins_with("hy") or key.begins_with("jh"):
+		if LocaleManager.story_vocative_suffix(GameState.player_name) == "야":
+			text = text.replace("{name}이었다.", "{name}였다.")
+		return LocaleManager.format_story_player_name(text, GameState.player_name)
+	return text.format(fields)
 
 
 static func receipt(id: String, week: int) -> Dictionary:
