@@ -2374,3 +2374,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 
 - 사용자가 Claude에게 맡긴 건이다. 정류장 커피에 관한 `arc_jiyeon_offer_seen`과 실제 분양 제안 `arc_opp_jiyeon_seen`을 구분한다. 28주에 상철의 초대를 수락한 지연 경로에서 실제 분양 제안을 한 번도 받지 않고도 88주에 권유 이유를 듣고 127주에 제안서를 들고 찾아간다. 자산은 각각 21,113,538원과 33,683,538원이었다.
 - 확인 위치는 `arc_jiyeon_truth_moment` 본문·선물 회상·첫 선택 결과와 `locale/jiyeon_speech.json`의 대응 대사, `arc_sangchul_jiyeon_reveal` 기본 본문과 `description_if_known/arc_sangchul_deduction_seen`이다. 제안 전, 제안 후 거절, 계약을 한 경우를 구분한다. 시드 2026129400의 실제 경로는 추론 후 본문이었다. 이 장면들의 문구와 조건은 건드리지 않았다.
+
+### 2026-12-26 [~] 착수 · 반환점과 목표
+
+- 92~104주 동창과의 만남, 121주부터의 반환점, 126~144주 목표 장면을 기존 순서대로 옮긴다. 반환점과 목표는 같은 장면이 예약돼 있으면 주간 후보에서 제외한다. 동창 장면에는 이 조건을 추가하지 않는다.
+- 만지는 파일은 `scenes/MainGame.gd`, `content/meta/story_schedule.json`, `tools/StoryScheduleCheck.gd`, `tools/story_schedule.py`와 작업 기록이다. 원고와 저장 형식은 유지한다. 미리 보기·예약·기존 저장과 240주 기록을 대조한다.
