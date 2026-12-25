@@ -118,6 +118,18 @@ static func result(day: Dictionary, pick: int, record: Dictionary) -> String:
 	return ""
 
 
+# These two notes quote the default name directly. Keep the authored
+# spelling for a default run. For old saves, let LifeReview expand the
+# placeholder once, together with the other lines in this memory.
+static func _ending_echo(key: String) -> String:
+	var text := line(key)
+	if key not in ["daeun2End", "rent2End"] or LocaleManager._is_default_player_name(GameState.player_name):
+		return text
+	var full := LocaleManager.localize_player_name(LocaleManager.DEFAULT_NAME_KO)
+	var given := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
+	return text.replace(full if full in text else given, "{name}")
+
+
 static func ending(id: String, book: Dictionary) -> Dictionary:
 	if GameState.turn < 240 or id == "" or GameState.flags.get("full_story_ending_id") != id: return {}
 	var facts := _source(book)
@@ -131,7 +143,7 @@ static func ending(id: String, book: Dictionary) -> Dictionary:
 	if last < 0: return {}
 	var path: String = facts.route
 	var page := "page"+str(facts.goal)+str(last)
-	var echo := line(path+str(facts.first if facts.second == 0 else 2)+"End")
+	var echo := _ending_echo(path+str(facts.first if facts.second == 0 else 2)+"End")
 	var partner := S.VISITS.partner()
 	if not S._couple(book,id).is_empty():
 		echo += "\n"+line(partner+"Home")

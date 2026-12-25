@@ -1976,6 +1976,15 @@ func _check_notebook_names() -> void:
 	for lang in GIVEN:
 		LocaleManager.set_language(lang)
 		reset_life(241)
+		for key in ["daeun2End", "rent2End"]:
+			GameState.player_name = LocaleManager.DEFAULT_NAME_KO
+			var original := A.VISIT.line(key)
+			var shown := REVIEW._notebook_text(A.VISIT._ending_echo(key))
+			_expect(GIVEN[lang] in shown and shown == REVIEW._notebook_text(original), "default note " + key + lang)
+			GameState.player_name = "봄{name}"
+			var custom := REVIEW._notebook_text(A.VISIT._ending_echo(key))
+			_expect(custom.count("봄{name}") == 1 and GIVEN[lang] not in custom and "김봄" not in custom, "custom note " + key + lang)
+		GameState.player_name = LocaleManager.DEFAULT_NAME_KO
 		var memory := A.FOUR.line("mother_end1")
 		_expect(GIVEN[lang] in REVIEW._notebook_text(memory), "mother's video, default name " + lang)
 		GameState.player_name = "준하"
