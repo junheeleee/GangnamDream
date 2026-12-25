@@ -161,6 +161,13 @@
       {"id":"arc_jiyeon_02_store","weeks":[34,48],"priority":30,"when":{"full_run":true,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen"],"unless_read":"arc_y1_jiyeon_second_crossing"}},
       {"id":"arc_jiyeon_02_store","weeks":[63,null],"priority":40,"when":{"full_run":true,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen","twenty_repair_advance"],"unless_read":"arc_y1_jiyeon_second_crossing"}}
     ],
+    "sangchul_family": [
+      {"id":"arc_sangchul_offguard","weeks":[65,null],"priority":10,"when":{"all":["arc_sangchul_03_seen"],"none":["arc_sangchul_offguard_seen"],"unless_sangchul_closed":true}},
+      {"id":"arc_sangchul_human","weeks":[72,96],"priority":20,"when":{"all":["arc_sangchul_offguard_seen"],"none":["arc_sangchul_human_seen"]}}
+    ],
+    "sangchul_reflex": [
+      {"id":"arc_sangchul_known_reflex","weeks":[120,132],"priority":10,"when":{"all":["sangchul_truth_known","arc_sangchul_known_offer_seen"],"none":["arc_sangchul_confrontation_seen","arc_sangchul_known_reflex_seen"],"unless_deferred":true}}
+    ],
     "visit_followups": [
       {"id":"arc_sangchul_02_coffee","weeks":[28,null],"priority":10,"when":{"all":["arc_sangchul_met_seen"],"none":["arc_sangchul_02_seen"],"unless_sangchul_closed":true}},
       {"id":"arc_four_months_in","weeks":[22,null],"priority":20,"when":{"all":["arc_gangnam_visit_alone_seen"],"none":["arc_four_months_seen"]}}
@@ -173,6 +180,9 @@
     ],
     "office_routine": [
       {"id":"arc_office_routine","weeks":[16,19],"priority":10,"when":{"min_job_tenure":3,"exclude_job_category":"survival","none":["arc_office_routine_seen"]}}
+    ],
+    "sangchul_jiyeon": [
+      {"id":"arc_sangchul_jiyeon_reveal","weeks":[124,null],"priority":10,"when":{"all":["arc_jiyeon_offer_seen","arc_sangchul_03_seen"],"none":["arc_sangchul_jiyeon_reveal_seen"],"unless_sangchul_closed":true}}
     ],
     "work_and_assets": [
       {"id":"arc_job_vs_invest","weeks":[20,30],"priority":10,"when":{"story_rule":true}},

@@ -30,6 +30,7 @@ func _ready() -> void:
 	_check_father_calls()
 	_check_exam_calendar()
 	_check_exam_recovery()
+	_check_sangchul_followups()
 	_check_salary_and_office()
 	_check_work_and_assets()
 	_check_specialization()
@@ -661,6 +662,58 @@ func _check_exam_recovery() -> void:
 			GameState.deferred_events = []
 		flags[event_id + "_seen"] = true
 	_expect(SCHEDULE.pick(slot, 36, flags), "", "completed chain")
+
+
+func _check_sangchul_followups() -> void:
+	const VISITS := preload("res://systems/StoryVisits.gd")
+	var met := {"arc_sangchul_03_seen": true, "arc_jiyeon_offer_seen": true}
+	_expect(SCHEDULE.pick("sangchul_family", 65, {}), "", "no network meeting")
+	_expect(SCHEDULE.pick("sangchul_family", 64, met), "", "before son's call")
+	for week in [65, 240]:
+		_expect(SCHEDULE.pick("sangchul_family", week, met), "arc_sangchul_offguard", "son's call")
+	_expect(SCHEDULE.pick("sangchul_jiyeon", 123, met), "", "before surname")
+	for week in [124, 240]:
+		_expect(SCHEDULE.pick("sangchul_jiyeon", week, met), "arc_sangchul_jiyeon_reveal", "surname")
+	for missing in met:
+		var partial := met.duplicate()
+		partial.erase(missing)
+		_expect(SCHEDULE.pick("sangchul_jiyeon", 124, partial), "", missing)
+	for key in VISITS.SANGCHUL_CLOSED:
+		var closed := met.duplicate()
+		closed[key] = true
+		_expect(SCHEDULE.pick("sangchul_family", 72, closed), "", key)
+		_expect(SCHEDULE.pick("sangchul_jiyeon", 124, closed), "", key)
+	met.arc_sangchul_jiyeon_reveal_seen = true
+	_expect(SCHEDULE.pick("sangchul_jiyeon", 124, met), "", "surname already heard")
+
+	# Old saves can retain just the phone call. The meal has its own window.
+	var called := {"arc_sangchul_offguard_seen": true}
+	for week in [71, 72, 96, 97]:
+		var meal := "arc_sangchul_human" if week in [72, 96] else ""
+		_expect(SCHEDULE.pick("sangchul_family", week, called), meal, "meal week %d" % week)
+	called.arc_sangchul_human_seen = true
+	called.arc_sangchul_03_seen = true
+	_expect(SCHEDULE.pick("sangchul_family", 72, called), "", "family already seen")
+
+	const REFLEX := "arc_sangchul_known_reflex"
+	var known := {"sangchul_truth_known": true, "arc_sangchul_known_offer_seen": true}
+	var previous := GameState.deferred_events
+	GameState.deferred_events = [{"event_id": "arc_sangchul_human", "trigger_turn": 122}]
+	for week in [119, 120, 132, 133]:
+		var expected := REFLEX if week in [120, 132] else ""
+		_expect(SCHEDULE.pick("sangchul_reflex", week, known), expected, "reflex week %d" % week)
+	for key in known:
+		var missing := known.duplicate()
+		missing.erase(key)
+		_expect(SCHEDULE.pick("sangchul_reflex", 120, missing), "", key)
+	for key in ["arc_sangchul_confrontation_seen", "arc_sangchul_known_reflex_seen"]:
+		var finished := known.duplicate()
+		finished[key] = true
+		_expect(SCHEDULE.pick("sangchul_reflex", 120, finished), "", key)
+	GameState.deferred_events = [{"event_id": REFLEX, "trigger_turn": 122}]
+	for week in [120, 122, 132]:
+		_expect(SCHEDULE.pick("sangchul_reflex", week, known), "", "do not duplicate a reservation")
+	GameState.deferred_events = previous
 
 
 func _check_salary_and_office() -> void:

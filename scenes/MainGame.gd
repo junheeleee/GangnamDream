@@ -9187,17 +9187,9 @@ func _next_arc_id(
 			and not f.get("arc_sangchul_deduction_seen", false):
 		return "arc_sangchul_deduction"
 
-	# ── 임상철 인간적 면 — 아들 전화 이후 빈틈 (네트워크 이벤트 이후) ──
-	if t >= 65 and f.get("arc_sangchul_03_seen", false) \
-			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
-			and not f.get("arc_sangchul_offguard_seen", false):
-		return "arc_sangchul_offguard"
-
-	# ── 임상철의 이름 — 2장에서 처음 사람으로 보인 날 ──
-	if t >= 72 and t <= 96 \
-			and f.get("arc_sangchul_offguard_seen", false) \
-			and not f.get("arc_sangchul_human_seen", false):
-		return "arc_sangchul_human"
+	var family_id := STORY_SCHEDULER.pick("sangchul_family", t, f)
+	if not family_id.is_empty():
+		return family_id
 
 	# ── 알면서도 — 3장에서 진실을 안 채 상철을 계속 이용하는 구간 ──
 	# 사람이 도구가 되는 순간: 알고도 멈추지 않는다.
@@ -9206,13 +9198,9 @@ func _next_arc_id(
 			and not f.get("arc_sangchul_confrontation_seen", false) \
 			and not f.get("arc_sangchul_known_offer_seen", false):
 		return "arc_sangchul_known_offer"
-	# ── 버릇 — 자기가 상철처럼 사람을 계산하는 걸 발견하는 거울 씬 ──
-	if t >= 120 and t <= 132 and f.get("sangchul_truth_known", false) \
-			and f.get("arc_sangchul_known_offer_seen", false) \
-			and not f.get("arc_sangchul_confrontation_seen", false) \
-			and not GameState.has_deferred_event("arc_sangchul_known_reflex") \
-			and not f.get("arc_sangchul_known_reflex_seen", false):
-		return "arc_sangchul_known_reflex"
+	var reflex_id := STORY_SCHEDULER.pick("sangchul_reflex", t, f)
+	if not reflex_id.is_empty():
+		return reflex_id
 
 	# ── 인물망 크로스빔: 재혁 ↔ 상철 — 두 포식자가 한 종(種)임을 화면에서 ──
 	# 재혁의 '피해자→운영자' 고백(01b)과 상철의 humanizing 씬을 둘 다 본 뒤,
@@ -9247,12 +9235,9 @@ func _next_arc_id(
 			and GameState.money >= 3_000_000 \
 			and not f.get("arc_sangchul_casino_seen", false):
 		return "arc_sangchul_casino_invite"
-	# ── 임상철×지연 교차점 — 두 세계의 충돌 ──
-	if t >= 124 and f.get("arc_jiyeon_offer_seen", false) \
-			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
-			and f.get("arc_sangchul_03_seen", false) \
-			and not f.get("arc_sangchul_jiyeon_reveal_seen", false):
-		return "arc_sangchul_jiyeon_reveal"
+	var reveal_id := STORY_SCHEDULER.pick("sangchul_jiyeon", t, f)
+	if not reveal_id.is_empty():
+		return reveal_id
 
 	var work_id := STORY_SCHEDULER.pick("work_and_assets", t, f, {"father_passed": father_is_passed, "story_rule": _story_event_prerequisites_met})
 	if not work_id.is_empty():
