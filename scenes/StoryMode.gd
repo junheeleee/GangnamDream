@@ -5329,20 +5329,10 @@ func _w157_recorded_selector(id: String) -> String:
 	return selected
 
 func _live_description_selector_allowed(id: String, selector: String) -> bool:
-	# Use the same reading for the live scene and its new gallery snapshot.
-	if id == "arc_y4_network_bill" and selector == "used_sangchul_knowingly":
-		for flag in preload("res://systems/StoryVisits.gd").SANGCHUL_CLOSED:
-			if not GameState.flags.get(flag, false):
-				continue
-			# W146 can reverse W134, but not a later refusal or a report.
-			if flag in ["cut_sangchul_network", "sangchul_network_final_use"] \
-					and GameState.flags.get("sangchul_used_fully", false):
-				continue
-			return false
 	# The invitation and the meal on the next visit have separate receipts.
 	if id == YEAR_THREE.WEDDING_NIGHT and selector == "daeun_hometown_visited":
 		return bool(GameState.flags.get("arc_daeun_hometown_2_seen", false))
-	return true
+	return preload("res://systems/StoryVisits.gd").sangchul_recall_allowed(id, selector)
 
 func _live_gallery_selector_matches(event: Dictionary) -> Array[String]:
 	var matches: Array[String] = []

@@ -120,6 +120,21 @@ static func daeun_recall_ready(id: String, week: int) -> bool:
 	return last == 0 or week >= last + 8
 
 
+# Both the scene and its new gallery snapshot use the same reading.
+static func sangchul_recall_allowed(id: String, selector: String) -> bool:
+	if id != "arc_y4_network_bill" or selector != "used_sangchul_knowingly":
+		return true
+	for flag in SANGCHUL_CLOSED:
+		if not GameState.flags.get(flag, false):
+			continue
+		# W146 can reverse W134, but not a later refusal or a report.
+		if flag in ["cut_sangchul_network", "sangchul_network_final_use"] \
+				and GameState.flags.get("sangchul_used_fully", false):
+			continue
+		return false
+	return true
+
+
 static func daeun_live() -> bool:
 	return any_flag(["daeun_romance_started","daeun_married"]) and not daeun_ended()
 
