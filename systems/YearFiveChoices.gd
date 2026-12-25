@@ -30,16 +30,24 @@ const FATHER_CALL := "arc_pre_ending_father_call"
 const APPLY_RETURN_BACKGROUND := "office"
 const CONDITIONS := ["cap", "review", "copies"]
 
+# StoryMode and the ending narration resolve names after joining the
+# paragraphs. Do not expand a token inside a saved name a second time.
+const DEFERRED_NAME_LINES := [
+	"casino_return", "old_casino_result_0", "old_casino_result_1", "gift_paid", "gift_debt",
+	"left_first", "together_first", "talkLater", "talkWait", "talkYear", "talkUnknown",
+	"dinnerPlace", "nameOnPaper", "callFirst", "beforeCalling",
+	"far_coda_y5_far_signed_petition", "far_coda_y5_far_refused_petition",
+]
+
 
 static func line(key: String, fields: Dictionary = {}) -> String:
-	var text := str(WORDS.data[key][LocaleManager.language])
-	# The two friends' notes go straight to ending labels. Other lines can
-	# still pass through StoryMode, which expands its own name tokens.
-	if key.begins_with("hy") or key.begins_with("jh"):
-		if LocaleManager.story_vocative_suffix(GameState.player_name) == "야":
-			text = text.replace("{name}이었다.", "{name}였다.")
-		return LocaleManager.format_story_player_name(text, GameState.player_name)
-	return text.format(fields)
+	var text := str(WORDS.data[key][LocaleManager.language]).format(fields)
+	if not text.contains("{name}") or key in DEFERRED_NAME_LINES:
+		return text
+	# Person notes, the last message and the record are printed directly.
+	if LocaleManager.story_vocative_suffix(GameState.player_name) == "야":
+		text = text.replace("{name}이었다.", "{name}였다.")
+	return LocaleManager.format_story_player_name(text, GameState.player_name)
 
 
 static func receipt(id: String, week: int) -> Dictionary:

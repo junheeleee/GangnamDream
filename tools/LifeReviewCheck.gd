@@ -52,6 +52,7 @@ func _ready() -> void:
 	_check_petition_afterword()
 	_check_jaehyuk_afterword()
 	_check_friend_names()
+	_check_ending_names()
 	_check_fifth()
 	_check_seoul()
 	_check_outing_records()
@@ -1088,6 +1089,32 @@ func _check_friend_names() -> void:
 	GameState.player_name = "봄{name}"
 	_expect(Y.jaehyuk_afterword("blackmailed").count("봄{name}") == 2, "reparsed player input")
 	_expect("{name}" in Y.line("old_casino_result_0"), "expanded a story template too early")
+	LocaleManager.set_language(original)
+	reset_life(1)
+
+
+func _check_ending_names() -> void:
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	const FILM := preload("res://systems/YearFiveFilm.gd")
+	const FACTS := preload("res://systems/StoryFacts.gd")
+	var original := LocaleManager.language
+	reset_life(241)
+	GameState.player_name = "봄{name}"
+	GameState.flags.arc_jiyeon_wedding_gap_seen = true
+	FACTS.record(GameState.story_facts, YEAR.WEDDING, 1, 206)
+	FACTS.record(GameState.story_facts, FILM.PETITION, 0, 230)
+	_cold_load()
+	for lang in LocaleManager.SHIPPING_LANGUAGES:
+		LocaleManager.set_language(lang)
+		var label := YEAR.married_afterword()
+		var petition := YEAR.petition_afterword()
+		_expect("봄{name}" in label and "봄{name}" in petition, "unresolved ending label " + lang)
+		var narration := YEAR.dating_finale()
+		_expect("봄" not in narration and "봄{name}" in GameState.format_event_text(narration), "ending narration " + lang)
+	LocaleManager.set_language("ko")
+	var payment := YEAR.payment_text(YEAR.WEDDING, "", {"cost":2000000, "cash":600000, "gap":0})
+	_expect("봄" not in payment and "봄{name}" in GameState.format_event_text(payment), "wedding receipt name")
+	_expect("봄{name}" in YEAR.line("datingRecord") and "봄{name}" in YEAR.line("eight"), "record and message")
 	LocaleManager.set_language(original)
 	reset_life(1)
 
