@@ -1,0 +1,772 @@
+{
+ "locale/return_visit.json": {
+  "page10End": {
+   "ko": {
+    "before": "첫 장에 포개 둔 종이를 창에 대 봤다. 다섯 해 전의 {name}과 오늘의 {name}이 끝에서 조금 갈라졌다. 둘 다 줄 밖이었다.",
+    "after": "첫 장에 포개 둔 종이를 창에 대 봤다. 다섯 해 전에 쓴 이름과 오늘 쓴 이름이 마지막 획에서 살짝 어긋났다. 둘 다 줄 밖으로 삐져나가 있었다."
+   }
+  },
+  "daeun0End": {
+   "ko": {
+    "before": "{name}은 부엌 그림에 소매를 걷은 팔 하나를 그려 넣었다.",
+    "after": "다은이 고쳐 준 부엌 그림에 {name}은 소매를 걷은 팔 하나를 그려 넣었다. 냄비 손잡이에 걸린 게 하필 소매였으니까."
+   }
+  },
+  "daeun2End": {
+   "ko": {
+    "before": "{name}은 ‘검사’ 옆에 물때가 제일 잘 보이는 유리컵을 그려 넣었다.",
+    "after": "‘{name}, 설거지. 다은, 검사.’ {name}은 ‘검사’ 옆에 물때가 제일 잘 보이는 유리컵을 그려 넣었다."
+   }
+  },
+  "mother0End": {
+   "ko": {
+    "before": "{name}은 수첩의 ‘한 숟갈’ 밑에 ‘수북이 말고 깎아서’라고 덧붙였다.",
+    "after": "엄마가 보낸 새우젓. {name}은 수첩에 적은 ‘한 숟갈’ 밑에 ‘수북이 말고 깎아서’라고 덧붙였다."
+   }
+  },
+  "solo2End": {
+   "ko": {
+    "before": "‘저도요.’ {name}은 같은 말을 두 번 더 옮겨 적었다.",
+    "after": "혼자 본 심야 영화 후기에 달린 댓글, ‘저도요.’ {name}은 같은 말을 두 번 더 옮겨 적었다."
+   }
+  },
+  "bus0End": {
+   "ko": {
+    "before": "{name}은 길 이름 옆에 그날 걸었던 두 정거장을 그렸다. 집 앞 정류장에 작은 지붕을 얹었다.",
+    "after": "돈을 건 날이면 두 정거장 먼저 내려 걷던 길. {name}은 수첩에 그 길을 그리고 집 앞 정류장에 작은 지붕을 얹었다."
+   }
+  },
+  "proof0End": {
+   "ko": {
+    "before": "{name}은 지운 자리 아래 아침 신문의 제목을 오려 붙였다. ‘계약 협의 중.’",
+    "after": "주식을 판 이유를 썼다 지운 자리. {name}은 그 아래 아침 신문의 제목을 오려 붙였다. ‘계약 협의 중.’"
+   }
+  }
+ },
+ "locale/late_choices.json": {
+  "aloneEnd0": {
+   "ko": {
+    "before": "영화관에서 못 들은 답을 혼자 정했다. 그 집 안에는 누가 있었다.",
+    "after": "영화 속 주인공은 왜 집 열쇠를 두고 갔을까. 영화관에서 못 들은 답을 혼자 정했다. 집 안에 누가 있었던 거다."
+   },
+   "en": {
+    "before": "He settled the unanswered question himself. Someone was inside that house.",
+    "after": "Why had the lead left the house key behind? He never got an answer at the theater, so he settled it himself. Someone was still inside."
+   },
+   "ja": {
+    "before": "映画館で聞けなかった答えを自分で決めた。家には誰かいた。",
+    "after": "主人公はなぜ家の鍵を置いていったのか。映画館で聞けなかった答えを自分で決めた。家に誰かいたのだ。"
+   },
+   "zh-CN": {
+    "before": "影院里没听到的答案，他自己定了。那间房子里有人。",
+    "after": "电影主角为什么把家门钥匙留下了？影院里没听到答案，他就自己定了。屋里还有人。"
+   },
+   "zh-TW": {
+    "before": "影院裡沒聽到的答案，他自己定了。那間房子里有人。",
+    "after": "電影主角為什麼把家門鑰匙留下了？影院裡沒聽到答案，他就自己定了。屋裡還有人。"
+   }
+  },
+  "rideEnd0": {
+   "ko": {
+    "before": "주머니에서 ‘신발 신어’가 울렸다. {name}은 벌써 신었다고 혼잣말을 했다.",
+    "after": "막차 시간에 맞춰 둔 알람이 주머니에서 울렸다. 이름은 ‘신발 신어’. {name}은 벌써 신었다고 혼잣말을 했다."
+   },
+   "en": {
+    "before": "“Shoes on” chimed in his pocket. “Already on,” he muttered.",
+    "after": "His last-train alarm went off in his pocket. He’d named it “Shoes on.” “Already on,” he muttered."
+   },
+   "ja": {
+    "before": "ポケットで「靴を履け」が鳴った。「もう履いたよ」とつぶやいた。",
+    "after": "終電に合わせたアラームがポケットで鳴った。名前は「靴を履け」。「もう履いたよ」とつぶやいた。"
+   },
+   "zh-CN": {
+    "before": "口袋里响起“穿鞋”的提醒。他嘀咕了一句：“早穿好了。”",
+    "after": "为赶末班车定的闹钟在口袋里响了，名字叫“穿鞋”。他嘀咕了一句：“早穿好了。”"
+   },
+   "zh-TW": {
+    "before": "口袋里響起「穿鞋」的提醒。他嘀咕了一句：「早穿好了。」",
+    "after": "為趕末班車定的鬧鐘在口袋裡響了，名字叫「穿鞋」。他嘀咕了一句：「早穿好了。」"
+   }
+  },
+  "listenEnd0": {
+   "ko": {
+    "before": "지연이 웃느라 놓친 그 소절은 이제 가사를 안 보고도 불렀다.",
+    "after": "지연과 전화로 같이 부르다 지연이 웃느라 놓친 그 소절은 이제 가사를 안 보고도 불렀다."
+   },
+   "en": {
+    "before": "He could sing the line Jiyeon had laughed through without looking at the words now.",
+    "after": "It was the line Jiyeon had laughed right through when they sang together on the phone. He could sing it now without looking at the words."
+   },
+   "ja": {
+    "before": "ジヨンが笑って歌いそびれたあの一節は、もう歌詞を見ずに歌えた。",
+    "after": "電話で一緒に歌ったとき、ジヨンが笑って歌いそびれた一節。もう歌詞を見ずに歌えた。"
+   },
+   "zh-CN": {
+    "before": "智妍笑得没唱出来的那一句，他现在不用看歌词也会唱了。",
+    "after": "那次和智妍在电话里合唱，她笑得漏掉了一句。那一句他现在不用看歌词也会唱了。"
+   },
+   "zh-TW": {
+    "before": "智妍笑得沒唱出來的那一句，他現在不用看歌詞也會唱了。",
+    "after": "那次和智妍在電話裡合唱，她笑得漏掉了一句。那一句他現在不用看歌詞也會唱了。"
+   }
+  },
+  "listenEnd1": {
+   "ko": {
+    "before": "녹음 끝에 둘이 가사를 틀리고 웃는 소리가 남아 있었다.",
+    "after": "지연과 통화하며 노래를 녹음해 둔 파일. 끝에 둘이 같은 가사를 틀리고 웃는 소리가 남아 있었다."
+   },
+   "en": {
+    "before": "The recording ended with two voices getting the words wrong and laughing.",
+    "after": "He still had the recording of the song he and Jiyeon had played over the phone. It ended with the two of them getting the same words wrong and laughing."
+   },
+   "ja": {
+    "before": "録音の最後には二人で歌詞を間違えた笑い声が残っていた。",
+    "after": "ジヨンと電話しながら歌を録った音声。最後には、二人で同じ歌詞を間違えた笑い声が残っていた。"
+   },
+   "zh-CN": {
+    "before": "录音最后留着两人唱错词后的笑声。",
+    "after": "和智妍打电话时录下的那首歌。最后留着两人唱错同一句词后的笑声。"
+   },
+   "zh-TW": {
+    "before": "錄音最後留著兩人唱錯詞後的笑聲。",
+    "after": "和智妍打電話時錄下的那首歌。最後留著兩人唱錯同一句詞後的笑聲。"
+   }
+  },
+  "dateEnd0": {
+   "ko": {
+    "before": "‘팔 흔들면 실격.’ 다은과 정한 규칙대로 걸어 봤다. 팔을 옆구리에 붙이고 걷자니 자꾸 발까지 모였다.",
+    "after": "만나러 갈 때 뛰기 금지. 팔 흔들면 실격. 다은과 정한 규칙대로 걸어 봤다. 팔을 옆구리에 붙이고 걷자니 자꾸 발까지 모였다."
+   },
+   "en": {
+    "before": "“Swing your arms and you’re out.” He tried walking by Daeun’s rules. With his arms pressed to his sides, his feet kept coming together too.",
+    "after": "No running to their dates. Swing your arms and you’re out. He tried walking by Daeun’s rules. With his arms pressed to his sides, his feet kept coming together too."
+   },
+   "ja": {
+    "before": "「腕を振ったら失格」ダウンと決めたとおりに歩いてみた。腕を脇につけると、なぜか足までそろってしまった。",
+    "after": "待ち合わせに走るのは禁止。腕を振ったら失格。ダウンと決めたとおりに歩いてみた。腕を脇につけると、なぜか足までそろってしまった。"
+   },
+   "zh-CN": {
+    "before": "“摆臂就算出局。”他照着和多恩定的规矩走了几步。胳膊夹紧了，连两只脚也不由得往一块儿靠。",
+    "after": "去见面时不许跑，摆臂就算出局。他照着和多恩定的规矩走了几步。胳膊夹紧了，连两只脚也不由得往一块儿靠。"
+   },
+   "zh-TW": {
+    "before": "「擺臂就算出局。」他照著和多恩定的規矩走了幾步。胳膊夾緊了，連兩隻腳也不由得往一塊兒靠。",
+    "after": "去見面時不許跑，擺臂就算出局。他照著和多恩定的規矩走了幾步。胳膊夾緊了，連兩隻腳也不由得往一塊兒靠。"
+   }
+  },
+  "dateEnd1": {
+   "ko": {
+    "before": "다은이 입으로 내던 문 닫는 소리가 생각나서, 현관에 서서 혼자 한 번 더 해 봤다.",
+    "after": "통화하면서 같이 출발하자고 했을 때, 다은은 입으로 문 닫는 소리까지 냈다. 현관에 서서 혼자 한 번 더 해 봤다."
+   },
+   "en": {
+    "before": "At the door he remembered Daeun doing the sound of the lock. He tried it again on his own.",
+    "after": "When they agreed to set out together, still on the phone, Daeun had even done the sound of the door closing. He stood in his entryway and tried it again on his own."
+   },
+   "ja": {
+    "before": "玄関でダウンがまねたドアの音を思い出し、一人でもう一度やってみた。",
+    "after": "電話しながら一緒に出発しようと決めたとき、ダウンはドアの閉まる音まで口でまねた。玄関で一人、もう一度やってみた。"
+   },
+   "zh-CN": {
+    "before": "站在门口，他想起多恩学的关门声，自己又学了一遍。",
+    "after": "说好打着电话一起出门时，多恩还用嘴学了关门声。他站在门口，自己又学了一遍。"
+   },
+   "zh-TW": {
+    "before": "站在門口，他想起多恩學的關門聲，自己又學了一遍。",
+    "after": "說好打著電話一起出門時，多恩還用嘴學了關門聲。他站在門口，自己又學了一遍。"
+   }
+  },
+  "dinnerEnd0": {
+   "ko": {
+    "before": "부엌에서 물이 흐르면 가끔 전화기 너머로 들리던 물소리가 겹쳐 들렸다.",
+    "after": "엄마와 통화하며 같이 국을 끓인 뒤로, 부엌에서 물을 틀면 가끔 전화기 너머로 들리던 물소리가 겹쳐 들렸다."
+   },
+   "en": {
+    "before": "Sometimes the kitchen tap brought back the sound of water on the phone.",
+    "after": "Ever since he and his mother made soup together over the phone, the kitchen tap sometimes brought back the sound of water at her end."
+   },
+   "ja": {
+    "before": "台所の水音に、電話の向こうの水音が重なった。",
+    "after": "母と電話しながら一緒にスープを作ってから、台所で水を出すと、電話の向こうの水音が重なることがあった。"
+   },
+   "zh-CN": {
+    "before": "厨房响起水声时，他有时还会想起电话那头的水声。",
+    "after": "自从和妈妈打着电话一起煮汤，厨房响起水声时，他有时还会想起电话那头的水声。"
+   },
+   "zh-TW": {
+    "before": "廚房響起水聲時，他有時還會想起電話那頭的水聲。",
+    "after": "自從和媽媽打著電話一起煮湯，廚房響起水聲時，他有時還會想起電話那頭的水聲。"
+   }
+  },
+  "cashoutEnd0": {
+   "ko": {
+    "before": "한 달 치 지출을 다시 더하던 날, ‘토요일 아침’ 옆에 메뉴도 써 놨다. 두 번 먹은 적 없는 달걀밥이었다.",
+    "after": "토요일 아침값을 두 번 뺀 적이 있어서 이번엔 옆에 메뉴도 써 놨다. 달걀밥. 아무리 생각해도 한 번밖에 안 먹었다."
+   },
+   "en": {
+    "before": "Going back over his bills, he wrote down what he’d had for Saturday breakfast. Rice with an egg. He was certain he hadn’t eaten it twice.",
+    "after": "He’d once deducted Saturday’s breakfast twice, so this time he wrote down what he’d had. Rice with an egg. He was certain he’d eaten it only once."
+   },
+   "ja": {
+    "before": "一か月の支出を足し直して、「土曜の朝食」の横に献立も書いた。卵ご飯。二回も食べた覚えはない。",
+    "after": "土曜の朝食代を二回引いたことがあるので、今度は横に献立も書いた。卵ご飯。どう考えても一回しか食べていない。"
+   },
+   "zh-CN": {
+    "before": "重新算那个月的开销时，他在“周六早餐”旁写下了吃的东西。鸡蛋拌饭。怎么也不记得吃过两回。",
+    "after": "他有一次把周六的早饭钱扣了两遍，所以这回连吃的什么也写在旁边。鸡蛋拌饭。怎么想都只吃过一回。"
+   },
+   "zh-TW": {
+    "before": "重算那個月的開銷時，他在「週六早餐」旁寫下吃了什麼。雞蛋拌飯。怎麼也不記得吃過兩回。",
+    "after": "他有一次把週六的早飯錢扣了兩遍，所以這回連吃了什麼也寫在旁邊。雞蛋拌飯。怎麼想都只吃過一回。"
+   }
+  },
+  "cashout0": {
+   "ko": {
+    "before": "아침값을 두 번 뺐다. 달력에 토요일을 하나 더 세고 있었다. 민준은 식은 밥을 데우러 일어났다.",
+    "after": "아침값을 두 번 뺐다. 토요일을 하나 더 센 탓이었다. 민준은 식은 밥을 데우러 일어났다."
+   }
+  },
+  "solo_ask": {
+   "ko": {
+    "before": "영화 예매 화면에서 한 자리를 고르자 양쪽에 한 칸씩 비었다. 맨 뒤로 물러나면 둘이 앉을 수 있는 자리가 생겼다. 민준은 이미 본편이 시작한 것도 아닌데 목이 아픈 것 같았다.",
+    "after": "예매 화면에서 가운데 자리를 고르자 양옆에 한 칸씩만 남았다. 민준이 통로 쪽으로 옮기면 둘이 나란히 앉을 자리가 났다. 아직 영화는 시작도 안 했는데 벌써 누가 뒤에서 쳐다보는 것 같았다."
+   },
+   "en": {
+    "before": "He picked a seat and left a single on either side. Moving to the back would free a pair. His neck seemed to hurt already.",
+    "after": "He picked a seat in the middle, which left a single on either side. If he moved to the aisle, two people could sit together. The film hadn’t even started, and already he felt someone staring at the back of his head."
+   },
+   "ja": {
+    "before": "一席選ぶと両隣が一席ずつ空いた。最後列に移れば二人並んで座れる。もう首が痛い気がした。",
+    "after": "真ん中の席を選ぶと両隣が一席ずつ空いた。通路側に移れば二人並んで座れる。まだ上映前なのに、もう誰かに後ろから見られている気がした。"
+   },
+   "zh-CN": {
+    "before": "他选了一个座位，左右各空一个。换到最后一排就能腾出两个连座。电影还没开始，他脖子已经有点酸了。",
+    "after": "他选了中间的座位，左右就各剩一个空位。要是换到过道边，就能腾出两个连座。电影还没开始，他已经觉得背后有人盯着自己了。"
+   },
+   "zh-TW": {
+    "before": "他選了一個座位，左右各空一個。換到最後一排就能騰出兩個連座。電影還沒開始，他脖子已經有點酸了。",
+    "after": "他選了中間的座位，左右就各剩一個空位。要是換到過道邊，就能騰出兩個連座。電影還沒開始，他已經覺得背後有人盯著自己了。"
+   }
+  }
+ },
+ "locale/life_threads.json": {
+  "work_end0": {
+   "ko": {
+    "before": "‘오늘 신입이 물어볼 게 있대서 옆에 앉았어요. 제가 첫날에 뭘 몰랐는지 얘기하다 보니 둘 다 점심시간을 놓쳤네요.’",
+    "after": "서울 온 지 사흘째라며 첫 출근을 걱정하던 사람에게서 쪽지가 왔다. ‘오늘은 신입이 물어볼 게 있대서 옆에 앉았어요. 제가 첫날에 뭘 몰랐는지 얘기하다 보니 둘 다 점심시간을 놓쳤네요.’"
+   },
+   "en": {
+    "before": "“The new hire had a question, so I pulled up a chair. By the time I’d gone through everything I got wrong on my first day, we’d both missed lunch.”",
+    "after": "A message came from the person who’d been in Seoul three days and was dreading a first day at work. “The new hire had a question, so I pulled up a chair. By the time I’d gone through everything I got wrong on my first day, we’d both missed lunch.”"
+   },
+   "ja": {
+    "before": "「新人さんが聞きたいことがあるって言うから、隣に座ったんです。私が初日に何が分からなかったか話してたら、二人ともお昼を食べそびれました」",
+    "after": "上京三日目で初出勤を心配していた人から連絡が来た。「新人さんが聞きたいことがあるって言うから、隣に座ったんです。私が初日に何が分からなかったか話してたら、二人ともお昼を食べそびれました」"
+   },
+   "zh-CN": {
+    "before": "“今天新人有事要问，我就坐到了旁边。光说我第一天上班有多少事不懂，就说得我俩都错过了午饭。”",
+    "after": "当初来首尔第三天、为第一天上班发愁的那个人发来了消息。“今天新人有事要问，我就坐到了旁边。光说我第一天上班有多少事不懂，就说得我俩都错过了午饭。”"
+   },
+   "zh-TW": {
+    "before": "「今天新人有事想問我，我就坐到他旁邊。聊起我第一天上班有多少事不懂，聊到兩個人都錯過了午餐。」",
+    "after": "當初來首爾第三天、為第一天上班發愁的那個人傳來了訊息。「今天新人有事想問我，我就坐到他旁邊。聊起我第一天上班有多少事不懂，聊到兩個人都錯過了午餐。」"
+   }
+  },
+  "work_end1": {
+   "ko": {
+    "before": "‘여기까지는 해 봤는데요.’ {name}은 하도 여러 번 써서 이제 ‘여기’만 쳐도 휴대폰이 나머지를 알아서 붙였다.",
+    "after": "‘여기까지는 해 봤는데요.’ 게시판에서 만난 사람과 같이 쓴 문장이었다. {name}은 하도 여러 번 써서 이제 ‘여기’만 쳐도 휴대폰이 나머지를 알아서 붙였다."
+   },
+   "en": {
+    "before": "“Here’s what I’ve tried so far.” He’d typed it so often his phone finished the sentence after “Here’s.”",
+    "after": "“Here’s what I’ve tried so far.” He’d worked that line out with someone from the board. He’d typed it so often since that his phone finished it after “Here’s.”"
+   },
+   "ja": {
+    "before": "「ここまではやってみたんですが」。今では「ここ」と打つだけで最後まで予測変換に出てくる。",
+    "after": "「ここまではやってみたんですが」。掲示板で知り合った人と一緒に考えた一文だ。今では「ここ」と打つだけで最後まで予測変換に出てくる。"
+   },
+   "zh-CN": {
+    "before": "“我试着做到了这一步。”这句话打过太多次，现在他打出“我试”，手机就帮他补完了。",
+    "after": "“我试着做到了这一步。”这句话是他和论坛上认识的人一起想的。后来打过太多次，现在他打出“我试”，手机就帮他补完了。"
+   },
+   "zh-TW": {
+    "before": "“我試著做到了這一步。”這句話打過太多次，現在他打出“我試”，手機就幫他補完了。",
+    "after": "“我試著做到了這一步。”這句話是他和論壇上認識的人一起想的。後來打過太多次，現在他打出“我試”，手機就幫他補完了。"
+   }
+  },
+  "buy_end0": {
+   "ko": {
+    "before": "그 사람이 가계부를 새로 샀다며 사진을 보냈다. 반으로 접는 대신 양쪽에 실로 책갈피를 달아 뒀다.",
+    "after": "주식 산 돈을 가계부 어디에 적느냐고 묻던 사람이 새로 산 가계부를 찍어 보냈다. 반으로 접는 대신 양쪽에 실로 책갈피를 달아 뒀다."
+   },
+   "en": {
+    "before": "A picture arrived of a new budget book. Two thread bookmarks now did the work of that fold.",
+    "after": "The person who’d asked where stock purchases go in a budget book sent a picture of a new one. Two thread bookmarks now did the work of that fold."
+   },
+   "ja": {
+    "before": "新しい家計簿の写真が届いた。折り目の代わりに左右に一本ずつ糸のしおりがついていた。",
+    "after": "株を買ったお金は家計簿のどこに書くのか、と聞いていた人から新しい家計簿の写真が届いた。折り目の代わりに左右に一本ずつ糸のしおりがついていた。"
+   },
+   "zh-CN": {
+    "before": "对方发来新账本的照片。不用再对折了，两边各缝了一条书签绳。",
+    "after": "当初问买股票的钱该记在账本哪儿的那个人，发来了新账本的照片。不用再对折了，两边各缝了一条书签绳。"
+   },
+   "zh-TW": {
+    "before": "對方發來新帳本的照片。不用再對折了，兩邊各縫了一條書簽繩。",
+    "after": "當初問買股票的錢該記在帳本哪裡的那個人，發來了新帳本的照片。不用再對折了，兩邊各縫了一條書簽繩。"
+   }
+  },
+  "buy_end1": {
+   "ko": {
+    "before": "‘오늘은 계란말이예요. 몇 개 썼게요?’ 사진 한쪽에 달걀 열 개짜리 한 판이 보였다. {name}은 저도 모르게 빈칸부터 셌다.",
+    "after": "냉장고에 뭐가 있는지 서로 적어 보내던 사람이었다. ‘오늘은 계란말이예요. 몇 개 썼게요?’ 사진 한쪽에 달걀 열 개짜리 한 판이 보였다. {name}은 저도 모르게 빈칸부터 셌다."
+   },
+   "en": {
+    "before": "“Rolled omelet today. Guess how many eggs I used?” There was a carton of ten in the corner of the photo. Before he knew it, {name} was counting the empty spaces.",
+    "after": "It was the person he’d been trading fridge lists with. “Rolled omelet today. Guess how many eggs I used?” There was a carton of ten in the corner of the photo. Before he knew it, {name} was counting the empty spaces."
+   },
+   "ja": {
+    "before": "「今日は卵焼きです。いくつ使ったと思います？」写真の隅に卵の十個入りパックが写っていた。{name}はつい、空いたところから数えた。",
+    "after": "冷蔵庫の中身を書いて送り合っていた人からだった。「今日は卵焼きです。いくつ使ったと思います？」写真の隅に卵の十個入りパックが写っていた。{name}はつい、空いたところから数えた。"
+   },
+   "zh-CN": {
+    "before": "“今天做了鸡蛋卷。猜猜我用了几个鸡蛋？”照片一角露出一个十枚装的鸡蛋盒。{name}下意识地数起了空格。",
+    "after": "是那个和他互相报冰箱里还剩什么的人。“今天做了鸡蛋卷。猜猜我用了几个鸡蛋？”照片一角露出一个十枚装的鸡蛋盒。{name}下意识地数起了空格。"
+   },
+   "zh-TW": {
+    "before": "「今天做了雞蛋捲。猜猜我用了幾顆蛋？」照片角落拍到一個十入裝的蛋盒。{name}不自覺地數起了空格。",
+    "after": "是那個和他互相報冰箱裡還剩什麼的人。「今天做了雞蛋捲。猜猜我用了幾顆蛋？」照片角落拍到一個十入裝的蛋盒。{name}不自覺地數起了空格。"
+   }
+  },
+  "room_end0": {
+   "ko": {
+    "before": "그 방에선 여전히 버스 번호가 천장에 비친다고 했다. 이젠 눈을 감고 소리만 들어도 몇 번인지 안다고.",
+    "after": "창문 앞에 버스가 서는 방을 구한 사람은 아직 거기 살았다. 밤이면 여전히 버스 번호가 천장에 비친다고 했다. 이젠 눈을 감고 소리만 들어도 몇 번인지 안다고."
+   },
+   "en": {
+    "before": "Bus numbers still lit up the ceiling. The writer could tell which bus it was with eyes shut now.",
+    "after": "The person who’d taken the room by the bus stop was still there. Bus numbers still lit up the ceiling at night. They could tell which bus it was with eyes shut now."
+   },
+   "ja": {
+    "before": "今も天井にバスの番号が映るという。もう目を閉じていても音でわかるそうだ。",
+    "after": "窓の前にバスが停まる部屋を借りた人は、まだそこに住んでいた。今も夜は天井にバスの番号が映るという。もう目を閉じていても音でわかるそうだ。"
+   },
+   "zh-CN": {
+    "before": "车号依旧映在那间房的天花板上。现在对方闭着眼听声音也知道是哪一路了。",
+    "after": "租下窗前就是公交站那间房的人，还住在那儿。夜里车号依旧映在天花板上。现在对方闭着眼听声音也知道是哪一路了。"
+   },
+   "zh-TW": {
+    "before": "車號依舊映在那間房的天花板上。現在對方閉著眼聽聲音也知道是哪一路了。",
+    "after": "租下窗前就是公車站那間房的人，還住在那裡。夜裡車號依舊映在天花板上。現在對方閉著眼聽聲音也知道是哪一路了。"
+   }
+  },
+  "room_end1": {
+   "ko": {
+    "before": "‘이사 나올 때 집주인아저씨가 제 직업을 물어보셨어요. 이사 올 때부터 궁금하셨대요.’ {name}은 집 안에서 혼자 웃었다.",
+    "after": "방을 보러 다니며 직업 칸을 비워 뒀던 사람의 쪽지였다. ‘이사 나올 때 집주인아저씨가 제 직업을 물어보셨어요. 이사 올 때부터 궁금하셨대요.’ {name}은 집 안에서 혼자 웃었다."
+   },
+   "en": {
+    "before": "“When I moved out, the landlord finally asked what I did. He’d been wondering since the day I arrived.” {name} laughed to himself.",
+    "after": "It was from the person who’d left the job box blank when looking for a room. “When I moved out, the landlord finally asked what I did. He’d been wondering since the day I arrived.” {name} laughed to himself."
+   },
+   "ja": {
+    "before": "「引っ越す時やっと大家さんに職業を聞かれました。初日から気になってたそうです」。思わず一人で笑った。",
+    "after": "部屋探しで職業欄を空けておいた人からだった。「引っ越す時やっと大家さんに職業を聞かれました。初日から気になってたそうです」。思わず一人で笑った。"
+   },
+   "zh-CN": {
+    "before": "“搬走时房东终于问我做什么工作了。说我搬来头一天他就想问。”{name}一个人笑了起来。",
+    "after": "是当初找房时把职业那栏空着的那个人。“搬走时房东终于问我做什么工作了。说我搬来头一天他就想问。”{name}一个人笑了起来。"
+   },
+   "zh-TW": {
+    "before": "“搬走時房東終於問我做什麼工作了。說我搬來頭一天他就想問。”{name}一個人笑了起來。",
+    "after": "是當初找房時把職業那欄空著的那個人。“搬走時房東終於問我做什麼工作了。說我搬來頭一天他就想問。”{name}一個人笑了起來。"
+   }
+  },
+  "wish1": {
+   "ko": {
+    "before": "첫 줄 밖으로 삐져나간 이름의 마지막 획을 손끝으로 따라갔다.",
+    "after": "수첩 첫 장, 줄 밖으로 삐져나간 이름의 마지막 획을 손끝으로 따라갔다."
+   },
+   "en": {
+    "before": "He traced the last stroke of his name beyond the edge of the first line.",
+    "after": "On the first page of his notebook, he traced the last stroke of his name past the end of the line."
+   },
+   "ja": {
+    "before": "一行目からはみ出した名前の最後の一画を指でなぞった。",
+    "after": "手帳の最初のページ。線からはみ出した名前の最後の一画を指でなぞった。"
+   },
+   "zh-CN": {
+    "before": "他用指尖沿着名字最后一笔，划到第一行外。",
+    "after": "本子的首页上，他用指尖沿着名字最后一笔，一直划到格子外。"
+   },
+   "zh-TW": {
+    "before": "他用指尖沿著名字最後一筆，划到第一行外。",
+    "after": "筆記本的首頁上，他用指尖沿著名字最後一筆，一直劃到格子外。"
+   }
+  },
+  "wish2": {
+   "ko": {
+    "before": "‘무릎 꿇지 않는다.’ 다음 장에 눌린 자국이 아직 손끝에 걸렸다.",
+    "after": "수첩 첫 장에 ‘무릎 꿇지 않는다’를 얼마나 눌러썼는지, 다음 장에 남은 자국이 아직 손끝에 걸렸다."
+   },
+   "en": {
+    "before": "“I won’t kneel.” He could still feel the grooves on the next page.",
+    "after": "“I won’t kneel.” He’d pressed so hard on the first page of his notebook that he could still feel the grooves on the next."
+   },
+   "ja": {
+    "before": "「膝はつかない」。次のページに残った筆圧がまだ指に触れた。",
+    "after": "手帳の最初のページの「膝はつかない」。よほど強く書いたのか、次のページに残った跡がまだ指に触れた。"
+   },
+   "zh-CN": {
+    "before": "“我不会再下跪。”指尖仍摸得到下一页的凹痕。",
+    "after": "本子首页上的“我不下跪”写得太用力，指尖仍摸得到下一页的凹痕。"
+   },
+   "zh-TW": {
+    "before": "“我不會再下跪。”指尖仍摸得到下一頁的凹痕。",
+    "after": "筆記本首頁上的“我不下跪”寫得太用力，指尖仍摸得到下一頁的凹痕。"
+   }
+  },
+  "bowl_end0": {
+   "ko": {
+    "before": "‘그날은 저녁 못 먹었는데요. 오늘은 자랑 좀 할게요.’ 뚜껑에 밥풀이 잔뜩 붙은 도시락 사진이 왔다.",
+    "after": "저녁은 먹었느냐고 물어봤던 새 글쓴이에게서 답이 왔다. ‘그날은 저녁 못 먹었는데요. 오늘은 자랑 좀 할게요.’ 뚜껑에 밥풀이 잔뜩 붙은 도시락 사진이 왔다."
+   },
+   "en": {
+    "before": "“I hadn’t eaten that night. Mind if I show off today?” A photo came through of a lunch box with rice stuck all over the lid.",
+    "after": "The newcomer he’d asked about dinner wrote back. “I hadn’t eaten that night. Mind if I show off today?” A photo came through of a lunch box with rice stuck all over the lid."
+   },
+   "ja": {
+    "before": "「あの日は食べそびれました。今日はちょっと自慢していいですか」。ふたにご飯粒がいっぱいついたお弁当の写真が届いた。",
+    "after": "夕食は食べたかと聞いた新しい投稿者から返事が来た。「あの日は食べそびれました。今日はちょっと自慢していいですか」。ふたにご飯粒がいっぱいついたお弁当の写真が届いた。"
+   },
+   "zh-CN": {
+    "before": "“那天没吃上。今天让我显摆一下。”对方发来一张便当的照片，盒盖上粘满了饭粒。",
+    "after": "他问过吃没吃晚饭的那个新来的人回信了。“那天没吃上。今天让我显摆一下。”对方发来一张便当的照片，盒盖上粘满了饭粒。"
+   },
+   "zh-TW": {
+    "before": "「那天沒吃到。今天讓我炫耀一下。」對方傳來一張便當的照片，盒蓋上黏滿了飯粒。",
+    "after": "他問過吃了晚飯沒有的那個新來的人回信了。「那天沒吃到。今天讓我炫耀一下。」對方傳來一張便當的照片，盒蓋上黏滿了飯粒。"
+   }
+  },
+  "cup_end0": {
+   "ko": {
+    "before": "‘거기서 오늘은 늘 먹던 거냐고 물어봤어요.’ {name}은 그 집 벽에 붙은 메뉴판을 떠올렸다. 뭘 시켰을까.",
+    "after": "혼자 가기 편한 식당을 알려 준 새 글쓴이에게서 답이 왔다. ‘거기서 오늘은 늘 먹던 거냐고 물어봤어요.’ {name}은 그 집 벽에 붙은 메뉴판을 떠올렸다. 뭘 시켰을까."
+   },
+   "en": {
+    "before": "“Today they asked if I wanted my usual.” {name} pictured the menu on the wall. He wondered what they always ordered.",
+    "after": "The newcomer he’d sent to a good place for eating alone wrote back. “Today they asked if I wanted my usual.” {name} pictured the menu on the wall. He wondered what they always ordered."
+   },
+   "ja": {
+    "before": "「今日、いつもの？って聞かれました」。{name}はあの店の壁のメニューを思い浮かべた。何を頼んでいるんだろう。",
+    "after": "一人でも入りやすい店を教えた新しい投稿者から返事が来た。「今日、いつもの？って聞かれました」。{name}はあの店の壁のメニューを思い浮かべた。何を頼んでいるんだろう。"
+   },
+   "zh-CN": {
+    "before": "“今天老板问我，还是老样子吗？”他想起店里墙上贴的菜单。点的是什么呢？",
+    "after": "他把适合一个人吃饭的馆子告诉了新来的人，对方回信了。“今天老板问我，还是老样子吗？”他想起店里墙上贴的菜单。点的是什么呢？"
+   },
+   "zh-TW": {
+    "before": "「今天老闆問我，照舊嗎？」他想起店裡牆上貼的菜單。點的是什麼呢？",
+    "after": "他把適合一個人吃飯的餐館告訴了新來的人，對方回信了。「今天老闆問我，照舊嗎？」他想起店裡牆上貼的菜單。點的是什麼呢？"
+   }
+  },
+  "call_end0": {
+   "ko": {
+    "before": "‘그때 집에 전화했어요. 아빠가 서울 날씨를 벌써 다 아시던데요.’ {name}도 날씨 앱을 열었다. 서울 아래 창원이 있었다.",
+    "after": "집에 도착했다고 전화는 했느냐고 물어봤던 새 글쓴이에게서 답이 왔다. ‘그때 집에 전화했어요. 아빠가 서울 날씨를 벌써 다 아시던데요.’ {name}도 날씨 앱을 열었다. 서울 아래 창원이 있었다."
+   },
+   "en": {
+    "before": "“I called home that night. Dad already knew the whole forecast for Seoul.” {name} opened his weather app. Below Seoul was Changwon.",
+    "after": "The newcomer he’d asked about calling home wrote back. “I called home that night. Dad already knew the whole forecast for Seoul.” {name} opened his weather app. Below Seoul was Changwon."
+   },
+   "ja": {
+    "before": "「あの晩、家に電話しました。父がソウルの天気を全部知ってて」。{name}も天気アプリを開いた。ソウルの下に昌原があった。",
+    "after": "家に着いたと電話したかと聞いた新しい投稿者から返事が来た。「あの晩、家に電話しました。父がソウルの天気を全部知ってて」。{name}も天気アプリを開いた。ソウルの下に昌原があった。"
+   },
+   "zh-CN": {
+    "before": "“那天晚上我给家里打了电话。我爸连首尔的天气都知道。”他也打开了天气应用。首尔下面是昌原。",
+    "after": "他问过有没有给家里报平安的那个新来的人回信了。“那天晚上我给家里打了电话。我爸连首尔的天气都知道。”他也打开了天气应用。首尔下面是昌原。"
+   },
+   "zh-TW": {
+    "before": "「那天晚上我打了電話回家。我爸連首爾的天氣都知道。」他也打開天氣 App。首爾下面是昌原。",
+    "after": "他問過有沒有打電話回家報平安的那個新來的人回信了。「那天晚上我打了電話回家。我爸連首爾的天氣都知道。」他也打開天氣 App。首爾下面是昌原。"
+   }
+  },
+  "post_end0": {
+   "ko": {
+    "before": "‘방 구했어요. 오늘부터 여기서 자요.’ {name}은 ‘잘 자요’라고 썼다가 한 줄 더 보탰다. ‘오늘은 푹 자요.’",
+    "after": "방은 구했느냐고 물어봤던 새 글쓴이에게서 답이 왔다. ‘방 구했어요. 오늘부터 여기서 자요.’ {name}은 ‘잘 자요’라고 썼다가 한 줄 더 보탰다. ‘오늘은 푹 자요.’"
+   },
+   "en": {
+    "before": "“Found a room. My first night here.” {name} typed “Sleep well,” then added, “Get a good night’s sleep tonight.”",
+    "after": "The newcomer he’d asked about a room wrote back. “Found a room. My first night here.” {name} typed “Sleep well,” then added, “Get a good night’s sleep tonight.”"
+   },
+   "ja": {
+    "before": "「部屋、決まりました。今日からここで寝ます」。おやすみ、と打ってから「もう、ゆっくり休んでくださいね」と書き足した。",
+    "after": "部屋は見つかったかと聞いた新しい投稿者から返事が来た。「部屋、決まりました。今日からここで寝ます」。おやすみ、と打ってから「もう、ゆっくり休んでくださいね」と書き足した。"
+   },
+   "zh-CN": {
+    "before": "“找到房了，今晚开始住这儿。”他打了句“晚安”，又在前面加了一句。“这下能安心睡了。晚安。”",
+    "after": "他问过找没找到房的那个新来的人回信了。“找到房了，今晚开始住这儿。”他打了句“晚安”，又在前面加了一句。“这下能安心睡了。晚安。”"
+   },
+   "zh-TW": {
+    "before": "“找到房了，今晚開始住這兒。”他打了句“晚安”，又在前面加了一句。“這下能安心睡了。晚安。”",
+    "after": "他問過找到房了沒有的那個新來的人回信了。“找到房了，今晚開始住這兒。”他打了句“晚安”，又在前面加了一句。“這下能安心睡了。晚安。”"
+   }
+  }
+ },
+ "locale/fifth_promises.json": {
+  "countEnd0": {
+   "ko": {
+    "before": "일곱 번째 전화를 건 사람이 직접 쓴 경위서가 왔다. 마지막 줄에 ‘그날은 제가 당번이 아니었습니다’라고 적혀 있었다.",
+    "after": "한 달간 온 야간 전화 서른한 통. 그중 일곱 번째를 건 사람이 직접 쓴 경위서를 보내왔다. 마지막 줄에 ‘그날은 제가 당번이 아니었습니다’라고 적혀 있었다."
+   },
+   "en": {
+    "before": "The seventh caller sent a statement. The last line read, “I wasn’t on duty that night.”",
+    "after": "There had been thirty-one late-night calls that month. The seventh caller sent a statement. The last line read, “I wasn’t on duty that night.”"
+   },
+   "ja": {
+    "before": "七件目の本人から報告書が届いた。最後の一行に「当日、私は当番ではありませんでした」とあった。",
+    "after": "一か月に来た夜間の電話は三十一件。七件目の本人から報告書が届いた。最後の一行に「当日、私は当番ではありませんでした」とあった。"
+   },
+   "zh-CN": {
+    "before": "第七通电话的当事人亲自写来了情况说明。最后一句是：“那晚不该我值班。”",
+    "after": "一个月里来了三十一通夜间电话。第七通的当事人亲自写来了情况说明。最后一句是：“那晚不该我值班。”"
+   },
+   "zh-TW": {
+    "before": "第七通電話的當事人親自寫了說明寄來。最後一句是：「那晚不是我值班。」",
+    "after": "一個月裡來了三十一通夜間電話。第七通的當事人親自寫了說明寄來。最後一句是：「那晚不是我值班。」"
+   }
+  },
+  "heard0": {
+   "ko": {
+    "before": "엄마가 그날 들은 얘기를 되짚다 물었다. “니 이름 석 자 다 쓸 동안 그 사람은 뭐 했노?”\n{name}은 대답을 못 했다. 자기 손만 내려다봤었다.",
+    "after": "엄마가 상철의 탄원서에 서명하던 때 얘기를 되짚다 물었다. “니 이름 석 자 다 쓸 동안 그 사람은 뭐 했노?”\n{name}은 대답을 못 했다. 자기 손만 내려다봤었다."
+   },
+   "en": {
+    "before": "His mother asked, “While you were signing, what was he doing?”\nHe couldn’t say. He’d only looked at his hand.",
+    "after": "Going back over the day he signed Sangchul’s petition, his mother asked, “While you were signing, what was he doing?”\nHe couldn’t say. He’d only looked at his hand."
+   },
+   "ja": {
+    "before": "母が聞いた。「あんたが署名してる間、あの人は何してたん？」\n答えられなかった。自分の手ばかり見ていた。",
+    "after": "サンチョルの嘆願書に署名した日のことを、母がもう一度聞いた。「あんたが署名してる間、あの人は何してたん？」\n答えられなかった。自分の手ばかり見ていた。"
+   },
+   "zh-CN": {
+    "before": "妈妈问：“你签名的时候，那个人在干吗？”\n他答不上来。当时光顾着看自己的手了。",
+    "after": "说起他在相哲的求情书上签名那天，妈妈问：“你签名的时候，那个人在干吗？”\n他答不上来。当时光顾着看自己的手了。"
+   },
+   "zh-TW": {
+    "before": "媽媽問：「你簽名的時候，那個人在做什麼？」\n他答不上來。當時只顧著看自己的手。",
+    "after": "說起他在相哲的陳情書上簽名那天，媽媽問：「你簽名的時候，那個人在做什麼？」\n他答不上來。當時只顧著看自己的手。"
+   }
+  },
+  "heard1": {
+   "ko": {
+    "before": "“안 된다고 니가 먼저 말했나?”\n“네.”\n엄마가 누구한테 들려주듯 작게 따라 했다. “우리 아들이 안 된다고 했다.”",
+    "after": "엄마는 상철의 탄원서 얘기를 다시 꺼냈다. “안 된다고 니가 먼저 말했나?”\n“네.”\n엄마가 누구한테 들려주듯 작게 따라 했다. “우리 아들이 안 된다고 했다.”"
+   },
+   "en": {
+    "before": "“You said no? All on your own?”\n“Yes.”\nShe repeated it softly, as if telling someone else. “My boy said no.”",
+    "after": "His mother brought up Sangchul’s petition again. “You said no? All on your own?”\n“Yes.”\nShe repeated it softly, as if telling someone else. “My boy said no.”"
+   },
+   "ja": {
+    "before": "「あんたが自分から断ったんか」\n「うん」\n母は誰かに聞かせるように小さく繰り返した。「うちの子が断ったんや」",
+    "after": "母がまたサンチョルの嘆願書の話をした。「あんたが自分から断ったんか」\n「うん」\n母は誰かに聞かせるように小さく繰り返した。「うちの子が断ったんや」"
+   },
+   "zh-CN": {
+    "before": "“是你自己开口拒绝的？”\n“嗯。”\n妈妈像说给谁听似的，轻声重复了一遍。“我儿子说不行。”",
+    "after": "妈妈又提起了相哲的求情书。“是你自己开口拒绝的？”\n“嗯。”\n妈妈像说给谁听似的，轻声重复了一遍。“我儿子说不行。”"
+   },
+   "zh-TW": {
+    "before": "「是你自己開口拒絕的？」\n「嗯。」\n媽媽像說給誰聽似的，輕聲重複了一遍。「我兒子說不行。」",
+    "after": "媽媽又提起了相哲的陳情書。「是你自己開口拒絕的？」\n「嗯。」\n媽媽像說給誰聽似的，輕聲重複了一遍。「我兒子說不行。」"
+   }
+  },
+  "heard2": {
+   "ko": {
+    "before": "“그 사람이 언제까지 답 달라 캤노?”\n전화기 너머로 달력 넘기는 소리가 났다. “그 전날에 엄마가 한 번 더 전화하께.”",
+    "after": "엄마가 상철의 탄원서 얘기를 다시 꺼냈다. “그 사람이 언제까지 답 달라 캤노?”\n전화기 너머로 달력 넘기는 소리가 났다. “그 전날에 엄마가 한 번 더 전화하께.”"
+   },
+   "en": {
+    "before": "“When did he say he needed an answer?”\n{name} heard her flip the calendar. “I’ll call you again the day before.”",
+    "after": "His mother brought up Sangchul’s petition again. “When did he say he needed an answer?”\n{name} heard her flip the calendar. “I’ll call you again the day before.”"
+   },
+   "ja": {
+    "before": "「いつまでに返事せえって？」\n電話の向こうでカレンダーをめくる音がした。「前の日にもう一遍電話するわ」",
+    "after": "母がまたサンチョルの嘆願書の話をした。「いつまでに返事せえって？」\n電話の向こうでカレンダーをめくる音がした。「前の日にもう一遍電話するわ」"
+   },
+   "zh-CN": {
+    "before": "“他说哪天前得答复？”\n电话里传来翻日历的声音。“前一天妈再给你打电话。”",
+    "after": "妈妈又提起了相哲的求情书。“他说哪天前得答复？”\n电话里传来翻日历的声音。“前一天妈再给你打电话。”"
+   },
+   "zh-TW": {
+    "before": "「他說哪天前得答覆？」\n電話裡傳來翻日曆的聲音。「前一天媽再打給你。」",
+    "after": "媽媽又提起了相哲的陳情書。「他說哪天前得答覆？」\n電話裡傳來翻日曆的聲音。「前一天媽再打給你。」"
+   }
+  }
+ },
+ "locale/sunday.json": {
+  "clock0BackEnd0": {
+   "ko": {
+    "before": "아저씨가 돋보기를 건넸다. “이번엔 내가 초판을 가져왔어요.”",
+    "after": "도서관 주식 모임 아저씨가 돋보기를 건넸다. “이번엔 내가 초판을 가져왔어요.”"
+   },
+   "en": {
+    "before": "The man passed him the magnifier. “I brought the first edition this time.”",
+    "after": "The man from the library stock group passed him the magnifier. “I brought the first edition this time.”"
+   },
+   "ja": {
+    "before": "男性が虫眼鏡を差し出した。「今日は初版ですよ」",
+    "after": "図書館の株の会の男性が虫眼鏡を差し出した。「今日は初版ですよ」"
+   },
+   "zh-CN": {
+    "before": "大叔递来放大镜。“这次我带了初版。”",
+    "after": "图书馆炒股小组的大叔递来放大镜。“这次我带了初版。”"
+   },
+   "zh-TW": {
+    "before": "大叔遞來放大鏡。「這次我帶了初版。」",
+    "after": "圖書館炒股小組的大叔遞來放大鏡。「這次我帶了初版。」"
+   }
+  },
+  "clock1BackEnd1": {
+   "ko": {
+    "before": "두 기사를 포개 창에 댔다. 이름 한 글자만 까맣게 겹쳤다.",
+    "after": "사장 이름을 잘못 쓴 기사와 고친 기사를 포개 창에 댔다. 바뀐 성 한 글자만 까맣게 뭉쳤다."
+   },
+   "en": {
+    "before": "He held the two articles up to the window. One letter in the name made a dark smudge.",
+    "after": "He held the article with the CEO’s name wrong and the corrected one up to the window together. Only the changed letter made a dark smudge."
+   },
+   "ja": {
+    "before": "記事を重ねて窓にかざした。名前の一字だけが黒く重なった。",
+    "after": "社長の名前を間違えた記事と訂正後の記事を重ねて窓にかざした。直された名字の一字だけが黒くつぶれた。"
+   },
+   "zh-CN": {
+    "before": "两篇报道叠起来对着窗，只有那个姓黑成一团。",
+    "after": "写错社长名字的报道和更正后的报道叠起来对着窗，只有改过的那个姓黑成一团。"
+   },
+   "zh-TW": {
+    "before": "兩篇報導疊起來對著窗，只有那個姓黑成一團。",
+    "after": "寫錯社長名字的報導和更正後的報導疊起來對著窗，只有改過的那個姓黑成一團。"
+   }
+  },
+  "desk0BackEnd0": {
+   "ko": {
+    "before": "버스에서 그때 명단을 다시 봤다. 후배 이름 맨 끝 글자가 선 밖으로 삐져나와 있었다.",
+    "after": "버스에서 후배와 나란히 이름을 올린 담당자 명단을 다시 봤다. 후배 이름 맨 끝 글자가 선 밖으로 삐져나와 있었다."
+   },
+   "en": {
+    "before": "On the bus he found the old list. The junior’s name ran one letter past the line.",
+    "after": "On the bus he looked again at the list of people to check with, the junior’s name now beside his. It ran one letter past the line."
+   },
+   "ja": {
+    "before": "バスであの名簿を見つけた。後輩の名前の最後の一字が枠をはみ出していた。",
+    "after": "バスで、後輩と並んで名前を載せた担当者名簿を見直した。後輩の名前の最後の一字が枠をはみ出していた。"
+   },
+   "zh-CN": {
+    "before": "在车上又看见那张名单。后辈名字的最后一个字挤出了格子。",
+    "after": "在车上他又看了看那张负责人名单，后辈的名字就写在他旁边，最后一个字挤出了格子。"
+   },
+   "zh-TW": {
+    "before": "在車上又看見那張名單。後輩名字的最後一個字擠出了格子。",
+    "after": "在車上他又看了看那張負責人名單，後輩的名字就寫在他旁邊，最後一個字擠出了格子。"
+   }
+  },
+  "desk1BackEnd0": {
+   "ko": {
+    "before": "가방 밑에서 그날 쓴 종이가 나왔다. 누구 글씨인지 보려고 창에 비춰 봤다.",
+    "after": "막히면 누구한테 물어볼지 회의 때 적어 냈던 종이가 가방 밑에서 나왔다. 누구 글씨인지 보려고 창에 비춰 봤다."
+   },
+   "en": {
+    "before": "A slip turned up under the bag. He held it to the window to see whose writing it was.",
+    "after": "Under the bag he found one of the slips from the meeting, the ones naming who to ask for help. He held it to the window to see whose writing it was."
+   },
+   "ja": {
+    "before": "袋の下からあの日の紙が出てきた。誰の字かと窓に透かした。",
+    "after": "困ったら誰に聞くか、会議で書いた紙が袋の下から出てきた。誰の字かと窓に透かした。"
+   },
+   "zh-CN": {
+    "before": "袋子底下露出那天的纸条。他对着窗看是谁的笔迹。",
+    "after": "袋子底下露出一张开会时写的纸条，写的是卡住时会找谁。他对着窗看是谁的笔迹。"
+   },
+   "zh-TW": {
+    "before": "袋子底下露出那天的紙條。他對著窗看是誰的筆跡。",
+    "after": "袋子底下露出一張開會時寫的紙條，寫的是卡住時會找誰。他對著窗看是誰的筆跡。"
+   }
+  },
+  "desk1BackEnd1": {
+   "ko": {
+    "before": "그날 같이 있던 사람의 이름이 이제야 생각났다. {name}은 잊기 전에 가방 속 수첩에 적었다.",
+    "after": "일하다 막혔던 날 자기도 거기 있었다던 사람. 그 이름이 이제야 생각났다. {name}은 잊기 전에 가방 속 수첩에 적었다."
+   },
+   "en": {
+    "before": "He finally remembered who else had been there. He wrote the name down before it slipped away.",
+    "after": "Someone had told him they’d been there the day he got stuck at work. Now he finally remembered their name. He wrote it down before it slipped away."
+   },
+   "ja": {
+    "before": "あの日一緒だった人の名前がやっと浮かんだ。忘れないうちに袋の中の手帳に書いた。",
+    "after": "仕事で行き詰まったあの日、自分もいたと言ってくれた人。その名前がやっと浮かんだ。忘れないうちに袋の中の手帳に書いた。"
+   },
+   "zh-CN": {
+    "before": "终于想起那天在场的人叫什么。他赶快记在袋里的本子上。",
+    "after": "他工作卡住的那天，有个人说自己也在场。现在终于想起那人叫什么了。他赶快记在袋里的本子上。"
+   },
+   "zh-TW": {
+    "before": "終於想起那天在場的人叫什麼。他趕快記在袋裡的本子上。",
+    "after": "他工作卡住的那天，有個人說自己也在場。現在終於想起那人叫什麼了。他趕快記在袋裡的本子上。"
+   }
+  }
+ },
+ "locale/later_outings.json": {
+  "ask_fees": {
+   "ko": {
+    "before": "상철에게 수취인 내역을 청한다",
+    "after": "상철에게 그 돈을 누가 받는지 묻는다"
+   },
+   "ja": {
+    "before": "サンチョルに受取人の内訳を頼む",
+    "after": "サンチョルに誰が受け取るお金か聞く"
+   },
+   "zh-CN": {
+    "before": "请相哲写明收款人",
+    "after": "问相哲这些钱分别由谁收"
+   },
+   "zh-TW": {
+    "before": "請相哲寫明收款人",
+    "after": "問相哲這些錢分別由誰收"
+   }
+  },
+  "ask_copy": {
+   "ko": {
+    "before": "담당자에게 표시한 쪽의 사본을 청한다",
+    "after": "담당자에게 표시한 쪽을 복사해 달라고 한다"
+   },
+   "ja": {
+    "before": "印のあるページの控えを頼む",
+    "after": "印のあるページのコピーを頼む"
+   }
+  },
+  "ticket_0": {
+   "ko": {
+    "before": "사진에 서울역 출발 시각이 찍혀 있다. 지연이 아직 역에 있는지 물을 수 있다.",
+    "after": "사진에 서울역 출발 시각이 찍혀 있다. 지연은 아직 역에 있을까."
+   },
+   "en": {
+    "before": "The photo shows the departure from Seoul Station. I could ask if she’s still there.",
+    "after": "The photo shows the departure from Seoul Station. Was Jiyeon still there?"
+   },
+   "ja": {
+    "before": "写真にはソウル駅の発車時刻。まだ駅にいるか聞ける。",
+    "after": "写真にはソウル駅の発車時刻。ジヨンはまだ駅にいるだろうか。"
+   },
+   "zh-CN": {
+    "before": "照片上有首尔站的发车时间。可以问她还在不在车站。",
+    "after": "照片上有首尔站的发车时间。智妍还在车站吗？"
+   },
+   "zh-TW": {
+    "before": "照片上有首爾站的發車時間。可以問她還在不在車站。",
+    "after": "照片上有首爾站的發車時間。智妍還在車站嗎？"
+   }
+  }
+ }
+}
