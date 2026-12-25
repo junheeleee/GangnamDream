@@ -39,6 +39,7 @@ func _ready() -> void:
 	_check_trade_memory()
 	_check_diner_memory()
 	_check_ending_work()
+	_check_father_weekend()
 	_check_contract()
 	_check_paths()
 	_check_moving_day()
@@ -691,6 +692,71 @@ func _check_work_panel(game: Object, value: String, result: bool, keep_job: bool
 		_expect(page.get_child_count() == 1, "empty milestones section " + context)
 	_expect(before == GameState.serialize(), "record changed save " + context)
 	page.free()
+
+
+func _check_father_weekend() -> void:
+	const ID := "arc_36_father_comes_to_seoul"
+	const FLAGS := ["made_time_for_father", "delayed_father_visit", "brief_father_meeting"]
+	const PLACES := ["family_soup_restaurant_w167", "goshiwon_room", "seoul_station_parents_concourse"]
+	var old := LocaleManager.language
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		var source: Dictionary = DataRegistry.get_ending("late_call")
+		var original := source.duplicate(true)
+		for i in 3:
+			reset_life(241)
+			GameState.is_game_over = true
+			GameState.housing = "gangnam"
+			var flags := GameState.flags
+			flags.full_story_ending_id = "late_call"
+			flags.father_reconciled = true
+			flags[FLAGS[i]] = true
+			flags.later_year_memory_cuts = {"4": {ID: {"path": ImageRegistry.BACKGROUNDS.goshiwon_room}}}
+			var receipt := {"event_id": ID, "turn": 178.0 if i == 2 else 155.0, "choice_index": float(i)}
+			GameState.event_log.append(receipt)
+			GameState.event_log.append({"event_id": "arc_y4_father_crisis_contact", "turn": 185, "choice_index": 0})
+			GameState.event_log.append({"event_id": "arc_y4_father_crisis_stabilized", "turn": 188, "choice_index": 0})
+			var text := GameState.format_event_text(DataRegistry.find_event(ID).choices[i].result_text)
+			var plain := GameState.CAREER_AFTERWORD.read()
+			REVIEW.edition(source, plain)
+			_expect(text not in plain.beats, "weekend already in phone call " + lang)
+			for prior in ["sangchul_used_fully", "sangchul_network_finally_cut", "sangchul_truth_known", "jaehyuk_trusted_fully"]:
+				flags[prior] = true
+				var work := GameState.CAREER_AFTERWORD.read()
+				var shown := REVIEW.edition(source, work)
+				var at: int = work.beats.find(text)
+				_expect(shown.description_if_known == original.description_if_known and source == original, "call changed " + prior)
+				_expect(at >= 0 and work.beats.count(text) == 1 and at + 1 == work.beats.find(LIFE.line("visit")) \
+						and work.images[at] == PLACES[i] and work.titles[at] == ("2029.09" if i == 2 else "2029.03"), "weekend " + lang + prior + str(i))
+				flags.erase(prior)
+			flags.sangchul_truth_known = true
+			var other := GameState.CAREER_AFTERWORD.read()
+			REVIEW.edition(DataRegistry.get_ending("ordinary_life"), other)
+			_expect(text not in other.beats, "weekend in another ending")
+			if lang != "ko" or i != 1: continue
+			var baseline := flags.duplicate(true)
+			for invalid in ["unsealed", "passed", "other", "unconfirmed", "duplicate", "stale", "week", "answer", "photo", "missing"]:
+				GameState.is_game_over = true
+				flags.clear()
+				flags.merge(baseline, true)
+				GameState.story_facts.scenes = {}
+				receipt.turn = 155
+				receipt.choice_index = i
+				match invalid:
+					"unsealed": GameState.is_game_over = false
+					"passed": flags.arc_father_passing_seen = true
+					"other": flags.full_story_ending_id = "ordinary_life"
+					"unconfirmed": flags.erase(FLAGS[i])
+					"duplicate": flags[FLAGS[0]] = true
+					"stale": GameState.story_facts.scenes = {ID: {"choice": 2, "count": 1, "first_week": 155, "last_week": 155}}
+					"week": receipt.turn = 154
+					"answer": receipt.choice_index = 1.5
+					"photo": flags.erase("later_year_memory_cuts")
+					"missing": GameState.event_log.clear()
+				var skipped := GameState.CAREER_AFTERWORD.read()
+				REVIEW.edition(source, skipped)
+				_expect(text not in skipped.beats, "unsafe weekend " + invalid)
+	LocaleManager.set_language(old)
 
 
 func _check_contract() -> void:
