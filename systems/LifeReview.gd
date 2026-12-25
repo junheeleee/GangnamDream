@@ -233,7 +233,7 @@ static func _push_weekend(ending: Dictionary, work: Dictionary) -> void:
 	var choice: Dictionary = choices[int(index)]
 	var place := _weekend_place(choice, int(index))
 	if place.is_empty() or not ImageRegistry.has_texture(ImageRegistry.BACKGROUNDS.get(place, "")): return
-	var text := GameState.format_event_text(choice.get("result_text", ""))
+	var text: String = GameState.format_event_text(choice.get("result_text", ""))
 	if not text.is_empty(): _push(work, text, place, ALBUM.date(int(week)))
 
 
