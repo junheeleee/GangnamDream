@@ -2,7 +2,7 @@
 
 ## 2026-12-26
 
-- [사기·투자 16판과 반환점 18판](queue_archive/ORDER-731-TITLES.md)
+- [지연 분양·Mac .1·이관 42~43](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-25
 
