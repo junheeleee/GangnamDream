@@ -2358,7 +2358,19 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 
 근거는 `build/schedule731/batch41`의 `verified-impact.json`, `before.log`, `after.log`, `compared.log`, `order.log`, `capture-full.log`, `resume.log`, `extra.log`, `last-base.log`, `last-candidate.log`다. 127주에 중단을 요청한 첫 저장 도구는 종료 중 오류가 나서 제외했다. 4a6e41a5f에서 240주와 260개 답이 원본과 같은 완주 기록의 `old-verified`만 사용했다.
 
-### 2026-12-25 [~] 착수 · 창업 제안과 결말 41칸
+### 2026-12-25 [x] 창업 제안과 결말 41칸
 
 - Claude 브랜치 e7d092e26에서 지정한 두 파일만 대조한다. 일반 제안과 공동창업자 이탈 후 제안의 금액과 기한을 함께 맞춘다.
-- 범위는 다섯 언어 `arc_midgame.json`, 번역·등급·분량 원장의 해당 항목, 결말 여섯 파일 대조와 ORDER-844·731 기록이다. 추가 원고가 필요하면 해당 ORDER에 **Claude 원고 필요**라고 남긴다.
+- 범위는 다섯 언어 `arc_midgame.json`, 번역·등급·분량 원장의 해당 항목, 결말 여섯 파일 대조와 ORDER-844·731 기록이다. ORDER-845의 이사 비용 안내도 이미 반영됐는지 대조했다.
+
+#### 창업 제안과 결말 검증
+
+- 9fde776ac의 `arc_y5_startup_offer_c0` 기본 본문과 `description_if_known/startup_going_solo` 각각 5개 언어가 지정된 원고와 일치한다. 207주 제안, 219주 협의, 235주 서명 또는 거절을 유지했다. 선택지와 지분, 지급액, 이름 변수, 일정표에는 변경이 없다. 번역 원장의 해당 두 칸씩만 재승인했고 등급과 분량 기준표는 재계산 결과가 같았다.
+- 시드 84426278의 207주 선택 직전 시험 기록을 격리된 1번 칸에서 읽고 장면 처음부터 재생했다. 공동창업자가 떠난 경우는 같은 시점의 사본에서 이탈 조건을 켜서 확인했다. 다섯 언어에서 1280×800 기본 글씨, 960×600 큰 글씨, 1280×720 작은 글씨로 본문 120쪽과 버튼 60개가 들어갔다. 앞의 두 설정은 화면으로도 확인했다.
+- `ending_echo1.json`은 c471d9da7과 같은 파일이다. 본편 여섯 파일의 41칸, 169문장이 이미 수정 후 원고와 일치했다. 김민준으로 1280×800과 960×600의 영어 결말을 열어 `work_end0` 4줄, `buy_end1` 3줄, `dateEnd0` 2줄과 영화 예매 `solo_ask` 3줄을 확인했다. 영향 검사 92개가 통과했고 창업 계약 검사에서 매각·거절과 저장 복원 후 대금 1회 지급을 확인했다. 검증 자료는 `build/schedule731/echo113`의 `review.html`, `screen-ok.log`, `verified-before.log`, `impact.log`에 있다.
+- 영어 최종 검수 메모. 207주 기본 본문 첫 문단의 “the first customer who had ever written to them was still open”은 고객의 이메일이 열려 있었다는 뜻이다. 이번에 받은 두 본문의 첫 문단은 그대로 유지했다. 최종 검수 때 이탈 분기의 “the first customer's email”과 함께 확인한다.
+
+#### Claude 원고 필요 · 분양을 권하지 않은 지연
+
+- 사용자가 Claude에게 맡긴 건이다. 정류장 커피에 관한 `arc_jiyeon_offer_seen`과 실제 분양 제안 `arc_opp_jiyeon_seen`을 구분한다. 28주에 상철의 초대를 수락한 지연 경로에서 실제 분양 제안을 한 번도 받지 않고도 88주에 권유 이유를 듣고 127주에 제안서를 들고 찾아간다. 자산은 각각 21,113,538원과 33,683,538원이었다.
+- 확인 위치는 `arc_jiyeon_truth_moment` 본문·선물 회상·첫 선택 결과와 `locale/jiyeon_speech.json`의 대응 대사, `arc_sangchul_jiyeon_reveal` 기본 본문과 `description_if_known/arc_sangchul_deduction_seen`이다. 제안 전, 제안 후 거절, 계약을 한 경우를 구분한다. 시드 2026129400의 실제 경로는 추론 후 본문이었다. 이 장면들의 문구와 조건은 건드리지 않았다.

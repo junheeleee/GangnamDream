@@ -2,7 +2,7 @@
 
 ## 2026-12-25
 
-- [저장명·결말 41칸·상철 4편](queue_archive/ORDER-731-TITLES.md)
+- [창업·결말 41칸·상철·이름](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-24
 
