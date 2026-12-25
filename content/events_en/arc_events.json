@@ -770,7 +770,7 @@
   {
     "id": "arc_sangchul_casino_invite",
     "title": "The Casino Invitation",
-    "description": "It was a text, not a call. Two short messages sat beneath Sangchul's name.\n\n\"How does this weekend sound? A few of us are going to Jeongseon Casino.\"\n\"I'll arrange the ride. I've found us seats near the tables, so just come and take it easy.\"\n\nJeongseon Casino. Businesspeople. They had to be the ones Sangchul had said he would introduce someday.\n\nEven if Sangchul paid for the ride, {name} would have to bring his own money to spend there. He had never thought about how much he could afford to lose.\n\nWithout answering, {name} checked his balance.",
+    "description": "It was a text, not a call. Two short messages sat beneath Sangchul's name.\n\n\"How does this weekend sound? A few of us are going to Jeongseon Casino.\"\n\"I'll arrange the ride. I've found us seats near the tables, so just come and take it easy.\"\n\nJeongseon Casino. Businesspeople. They had to be the ones Sangchul had said he would introduce someday.\n\nEven if Sangchul paid for the ride, {name} would have to bring his own money to spend there. Money he could bring and money he could afford to lose were not the same amount.\n\nWithout answering, {name} checked his balance.",
     "description_if_known": {
       "sangchul_truth_known": "It was a text, not a call. Two short messages sat beneath Sangchul's name.\n\n\"How does this weekend sound? A few of us are going to Jeongseon Casino.\"\n\"I'll arrange the ride. I've found us seats near the tables, so just come and take it easy.\"\n\n\"Take it easy\" bothered him. Dad, too, had trusted someone Sangchul introduced, and signed as guarantor.\n\nThis time, {name} didn't know who Sangchul meant to introduce him to.\n\nWithout answering, {name} checked his balance."
     },
@@ -1137,7 +1137,7 @@
     "description": "Changwon Sungsim Hospital, Room 301. {name} checked Mother's message again in the third-floor corridor. The air smelled of disinfectant. Through the narrow window, Dad sat at the edge of the bed and asked a nurse, \"Can I go back to the factory Monday?\" She shook her head before she answered. Dad said nothing and looked toward the smokestacks outside.\n\nEven on the blanket Dad's hands wouldn't keep still, and he kept smoothing out the creases. {name} took hold of the door handle but couldn't open it right away. If he went in, he felt, they would have to talk about the last six years.\n\nHe had come nearly three hours from Seoul, and he couldn't open one door. Dad still didn't know his son was there.",
     "description_if_known": {
       "arc_sangchul_03_seen": "Outside Room 301 at Changwon Sungsim Hospital, {name} checked his phone. A message sent by a contact he had met through Sangchul, when the train reached Daejeon on the way down, was still on the screen: \"A seat opened tonight. You can come straight back to Seoul, right?\"\n\nThe third-floor corridor smelled of disinfectant. Through the narrow window, Dad asked a nurse, \"Can I go back to the factory Monday?\" She shook her head. Dad said nothing and looked toward the smokestacks outside.\n\nAs {name} put his hand on the door handle, the phone buzzed again. 'Please reply by seven.' He had come nearly three hours from Seoul, and here he was outside the room, still getting messages from Seoul. Dad still didn't know his son was there.",
-      "y2_hospital_weekend_visited": "Room 301 at Changwon Sungsim Hospital. The third-floor corridor smelled of the same disinfectant as that Saturday. Through the narrow window {name} could see the bedside cabinet. The ticket he had left was still on top, Dad's reading glasses holding it down.\n\nDad sat at the edge of the bed and asked a nurse, \"Can I go back to the factory Monday?\" She shook her head before she answered. Dad said nothing and looked toward the smokestacks outside.\n\nLast Saturday all Dad had said was, \"You're here.\" Today {name} wanted to be the one to speak first. He put his hand on the door handle. Dad still didn't know his son had come again."
+      "y2_hospital_weekend_visited": "Room 301 at Changwon Sungsim Hospital. The third-floor corridor smelled of the same disinfectant as that Saturday. Through the narrow window {name} could see the bedside cabinet. The ticket he had left was still on top, Dad's reading glasses holding it down.\n\nDad sat at the edge of the bed and asked a nurse, \"Can I go back to the factory Monday?\" She shook her head before she answered. Dad said nothing and looked toward the smokestacks outside.\n\nLast Saturday all Dad had said was, \"You're here.\" He had managed to open the door. Today he needed the words that came after. {name} put his hand on the door handle. Dad still didn't know his son had come again."
     },
     "choices": [
       {
@@ -1154,7 +1154,7 @@
       },
       {
         "text": "Return to Seoul without going into the hospital room",
-        "result_text": "{name} took his hand off the door handle. In the elevator, a text came from Mom. 'Are you there yet?' {name} typed, 'I got as far as the hallway,' and deleted it.\n\nHe went to the station and bought another ticket to Seoul. When he got off at Seoul Station and put his hand in his coat pocket, he found the visitor sticker from the hospital. There was no excuse to make. {name} had come back because he couldn't open the door."
+        "result_text": "{name} took his hand off the door handle. In the elevator, a text came from Mom. 'Are you there yet?' {name} typed, 'I got as far as the hallway,' and deleted it.\n\nHe went to the station and bought another ticket to Seoul. When he got off at Seoul Station and put his hand in his coat pocket, he found the visitor sticker from the hospital. He couldn't say he had missed his chance, or that something had come up. The one who turned around at that door was {name}."
       }
     ]
   },
@@ -1218,7 +1218,7 @@
       }
     ],
     "description_if_known": {
-      "jaehyuk_night_was_real": "He couldn't stop thinking that he had been cheated.\n\nHowever many times he worked it out, he had lost the same amount.\n\nStill, {name} didn't delete the photo of the two of them.\nWhatever happened later,\nhe really had been glad to see Jaehyuk that night.\n\n{name} took out his notebook and started writing from what had happened after that night.",
+      "jaehyuk_night_was_real": "He couldn't stop thinking that he had been cheated.\n\nHowever many times he worked it out, he had lost the same amount.\n\nStill, {name} didn't delete the photo of the two of them.\nThey were standing in front of the pojangmacha.\nThat night was that night.\n\n{name} took out his notebook and started writing from what had happened after that night.",
       "deleted_jaehyuk_photo": "He couldn't stop thinking that he had been cheated.\n\nHowever many times he worked it out, he had lost the same amount.\n\n{name} had deleted the photo of him and Jaehyuk.\nEven with the photo gone,\nhe kept remembering how they had laughed and talked that night.\n\n{name} took out his notebook and wrote it all down from the beginning."
     }
   },

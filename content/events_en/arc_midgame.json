@@ -359,11 +359,11 @@
       },
       {
         "text": "Just lay down to sleep.",
-        "result_text": "{name} closed the laptop and lay down. In the dark he said \"3 billion\" out loud, twice. It sounded like someone else's life.\n\nThe refrigerator went quiet, and a car passed far away.\n\n{name} closed his eyes. Whether it felt real or not, he had to get up at the same time tomorrow."
+        "result_text": "{name} closed the laptop and lay down. In the dark he said \"3 billion\" out loud, twice. It was like reading out someone else's password.\n\nThe refrigerator went quiet, and a car passed far away.\n\n{name} closed his eyes. Whether it felt real or not, he had to get up at the same time tomorrow."
       },
       {
         "text": "Went out for some air. Walked all the way to the Han River.",
-        "result_text": "{name} put on his sneakers and walked to the Han River. The early morning wind got in under his shirt. The bench was cold and wet with dew.\n\nFor thirty minutes {name} didn't look at his phone. He just listened to the water.\n\nOn the way back his feet hurt. It was the first time in a long while that he hadn't thought about numbers."
+        "result_text": "{name} put on his sneakers and walked to the Han River. The early morning wind got in under his shirt. The bench was cold and wet with dew.\n\nThere was no target amount in the river, no rate of return. For thirty minutes {name} didn't look at his phone. He just listened to the water.\n\nOn the way back his feet hurt. The ache felt strangely welcome."
       }
     ]
   },
@@ -492,11 +492,11 @@
       },
       {
         "text": "Stand at the counter for a moment",
-        "result_text": "When he lingered at the counter, the part-timer asked, \"Did you need anything else?\" {name} said, \"No.\"\n\nDaeun wouldn't have just let him go. Would she have said he looked tired, or teased him for buying canned coffee again?\n\n{name} left the counter. At the door he looked back once more, as if someone might still say something behind him."
+        "result_text": "When he lingered at the counter, the part-timer asked, \"Did you need anything else?\" {name} said, \"No.\"\n\nDaeun wouldn't have just let him go. Would she have said he looked tired, or teased him for buying canned coffee again?\n\n{name} left the counter. Her voice was fading, but the habit of waiting for it was still in his body."
       },
       {
         "text": "Type \"How have you been?\" to Daeun",
-        "result_text": "He took out his phone and typed, 'How have you been?' He was about to press send, then stopped. If he sent it now, it might put Daeun in a difficult spot.\n\nIn the end, he deleted it.\n\nThe automatic door opened and cold air came in. {name} put the coffee in his coat pocket and left the store."
+        "result_text": "He took out his phone and typed, 'How have you been?' He was about to press send, then stopped. If he sent it, was he checking on her, or holding on? If he didn't, was it courtesy, or fear? He couldn't tell.\n\nIn the end, he deleted it.\n\nThe automatic door opened and cold air came in. {name} put the coffee in his coat pocket and left the store."
       }
     ]
   },
@@ -569,7 +569,7 @@
     "title": "Knowing",
     "description": "Sangchul put down his coffee and spoke.\n\n\"I'm only telling you this.\"\n\nHe slid a sheet of paper across. It was a redevelopment property that wasn't on the market yet, he said.\nThere were two lines at the bottom. '{name}'s share: 1.8 million won. Payable six months from today.'\n\n\"Trust me and go in. You won't lose.\"\n\n{name} looked at the paper.\nAnd he knew who this man was.\nHe was the man who had introduced Park Sangjin to Dad.\n\nEven so, his eyes kept going back to 1.8 million won.",
     "description_if_known": {
-      "sangchul_helped_with_father": "Sangchul slid a sheet of paper across.\nIt was a redevelopment property that wasn't on the market yet, he said.\nThere were two lines at the bottom. '{name}'s share: 1.8 million won. Payable six months from today.'\n\n\"Trust me and go in. You won't lose.\"\n\n{name} knew who this man was.\nHe was the man who had introduced Park Sangjin to Dad.\nHe was also the man who had found Dad a room when he collapsed.\n\nThat was why {name} couldn't say no right away."
+      "sangchul_helped_with_father": "Sangchul slid a sheet of paper across.\nIt was a redevelopment property that wasn't on the market yet, he said.\nThere were two lines at the bottom. '{name}'s share: 1.8 million won. Payable six months from today.'\n\n\"Trust me and go in. You won't lose.\"\n\n{name} knew who this man was.\nHe was the man who had introduced Park Sangjin to Dad.\nHe was also the man who had found Dad a room when he collapsed.\n\nIt was the same hand. Now that hand was holding out an opportunity."
     },
     "choices": [
       {
@@ -1230,7 +1230,7 @@
     ],
     "description_if_known": {
       "gangnam_reason_prove": "He walked along Gangnam-daero. They were the same apartments he had seen in his first year in Seoul.\n\nThe end wasn't far off now. Whether he made the 3 billion won or not, it would soon be over, and strangely, he wasn't afraid.\n\nWhen someone once asked him why Gangnam, {name} had said he wanted to prove himself. If they asked again now, he didn't think he would say that. The faces of the people he had met along the way came to mind first.",
-      "gangnam_reason_uncertain": "He walked along Gangnam-daero. They were the same apartments he had seen in his first year in Seoul.\n\nThe end wasn't far off now. Whether he made the 3 billion won or not, it would soon be over, and strangely, he wasn't afraid.\n\nWhen someone once asked him why Gangnam, {name} had said he didn't know. He still didn't. Even so, he didn't mind having come this far.",
+      "gangnam_reason_uncertain": "He walked along Gangnam-daero. They were the same apartments he had seen in his first year in Seoul.\n\nThe end wasn't far off now. Whether he made the 3 billion won or not, it would soon be over, and strangely, he wasn't afraid.\n\nWhen someone once asked him why Gangnam, {name} had said he didn't know. He still didn't. But he didn't hate the road he had walked without knowing.",
       "happy_consistent": "He walked along Gangnam-daero. They were the same apartments he had seen in his first year in Seoul.\n\nThe end wasn't far off now. Whether he made the 3 billion won or not, it would soon be over, and strangely, he wasn't afraid.\n\nWhen he once asked himself whether he was happy, {name} had said yes. The answer was still the same. It didn't matter how much money he had.",
       "happy_faded": "He walked along Gangnam-daero. They were the same apartments he had seen in his first year in Seoul.\n\nThe end wasn't far off now. Whether he made the 3 billion won or not, it would soon be over, and strangely, he wasn't afraid.\n\nThere was a time when he used to say he was happy. At some point, the words had stopped coming easily. The light changed, but {name} didn't cross. He waited for the next one.",
       "happy_recovered": "He walked along Gangnam-daero. They were the same apartments he had seen in his first year in Seoul.\n\nThe end wasn't far off now. Whether he made the 3 billion won or not, it would soon be over, and strangely, he wasn't afraid.\n\nThere had been a night when he answered that he wasn't happy. After that, things got better little by little. {name} wasn't sure himself when it had started to be all right.",
@@ -1284,7 +1284,7 @@
     "choices": [
       {
       "text": "Think that he has gotten pretty used to Seoul",
-      "result_text": "Where to change trains, where to eat late, which eaves to run under when it rained. They all came to mind at once.\n\nHe couldn't call himself a Seoul person, but he didn't get lost much anymore."
+      "result_text": "Where to change trains, where to eat late, which eaves to run under when it rained. They all came to mind at once.\n\nHe couldn't call himself a Seoulite. But his body had learned how to get through a day in this city."
       },
       {
       "text": "Think of a turn he hasn't taken on a route he knows by heart.",

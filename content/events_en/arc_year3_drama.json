@@ -264,7 +264,7 @@
       },
       {
         "text": "(Nodded. Nothing to say.)",
-        "result_text": "{name} only nodded. He couldn't bring himself to say he was glad for her.\n\nAfter lunch, he was out on the street alone. Waiting for the light, he finally wished he had said it.\n\nHe thought about texting Jiyeon, then decided not to."
+        "result_text": "{name} only nodded. \"Good for her\" got as far as his throat and stopped.\n\nAfter lunch, he was out on the street alone. Waiting for the light, he finally wished he had said it.\n\nHe thought about texting Jiyeon, then decided not to."
       }
     ],
     "description_if_known": {
@@ -283,7 +283,7 @@
       },
       {
         "text": "Don't mention that he is seeing someone",
-        "result_text": "{name} said nothing about it.\n\nJiyeon stood up with a smile. \"See you next time.\"\n\n{name} stayed in his seat a while longer. He hadn't lied. But he hadn't been honest, either."
+        "result_text": "{name} said nothing about it.\n\nJiyeon stood up with a smile. \"See you next time.\"\n\n{name} stayed in his seat a while longer. He hadn't known how little space there was between not being honest and lying."
       }
     ]
   },

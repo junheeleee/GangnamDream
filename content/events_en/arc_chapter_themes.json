@@ -136,7 +136,7 @@
   {
     "id": "arc_34_money_attracts_money",
     "title": "That Saying About Money",
-    "description": "It was late, and {name} couldn't sleep. He opened his first year's transactions on his phone again and laid a blank sheet of paper on the desk.\n\nHe thought of the saying that money makes money. He wrote 1 million won and 10 million won side by side and worked out what happened if both went up 10%. One made 100,000 won. The other made 1 million.\n\nDebt worked the other way. However much you paid, the interest went out first. {name} had lived like that for six years.\n\nEven with the same effort, the result depended on how much you had to begin with.",
+    "description": "It was late, and {name} couldn't sleep. He opened his first year's transactions on his phone again and laid a blank sheet of paper on the desk.\n\nHe thought of the saying that money makes money. He wrote 1 million won and 10 million won side by side and worked out what happened if both went up 10%. One made 100,000 won. The other made 1 million.\n\nDebt worked the other way. However much you paid, the interest went out first. {name} had lived like that for six years.\n\nIf you started from behind, the gap only grew, even running at the same speed.",
     "description_memory_if_known": {
       "m3_ledger_reasons_named": "In March of the first year, {name} had written the reason beside each amount he spent. 'Finished late.' 'Skipped a meal.' Thanks to those notes, he could still tell at a glance why he had spent the money.",
       "m3_ledger_totals_only": "In March of the first year, {name} had only checked the total and hadn't written down why he spent the money. Looking at it again now, there were several lines he couldn't remember the reason for."
@@ -144,7 +144,7 @@
     "choices": [
       {
         "text": "Stop complaining and save up some money to put to work.",
-        "result_text": "Getting angry about how unfair it was wouldn't change anything. At the bottom of the sheet {name} wrote, \"First, save money to invest.\""
+        "result_text": "Cursing how unfair it was wouldn't change anything. He would use the anger only as fuel. At the bottom of the sheet {name} wrote, \"First, save money to invest.\""
       },
       {
         "text": "Even if he makes money, don't forget the years of paying interest.",

@@ -216,7 +216,7 @@
     "choices": [
       {
         "text": "Reply right away",
-        "result_text": "'Thank you, I will. Did you have some, too?'\n\nA little later the answer came. 'I did.'"
+        "result_text": "'Thank you, I will. Did you have some, too?' It was a short text, but this time it ended with a question mark instead of a period.\n\nA little later the answer came. 'I did.'"
       },
       {
         "text": "Think for a long time about what to write",

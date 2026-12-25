@@ -10,7 +10,7 @@
       },
       {
         "text": "Say nothing, and look out the window with her.",
-        "result_text": "{name} said nothing and looked the same way Daeun was looking.\n\nHe didn't tell her it would be all right. {name} didn't know if it really would be.\nAfter a long while Daeun said quietly, \"...It helps, having you look with me.\"\nThe train kept going down toward Daeun's hometown."
+        "result_text": "{name} said nothing and looked the same way Daeun was looking.\n\nHe didn't tell her it would be all right. He just sat beside that fear with her.\nAfter a long while Daeun said quietly, \"...It helps, having you look with me.\"\nThe train kept going down toward Daeun's hometown."
       }
     ]
   },
@@ -58,11 +58,11 @@
     "choices": [
       {
         "text": "\"Thank you for the meal, Mother.\" Finish the bowl with care.",
-        "result_text": "{name} emptied his bowl down to the last grain. Seeing that, her mother smiled a little for the first time.\n\nOn the night bus home, Daeun fell asleep against the window. One by one the country lights fell behind.\n\nThat night he didn't once work out how far he was from 3 billion won."
+        "result_text": "{name} emptied his bowl down to the last grain. Seeing that, her mother smiled a little for the first time.\n\nOn the night bus home, Daeun fell asleep against the window. One by one the country lights fell behind.\n\nThere had been nights spent counting toward 3 billion won. Tonight was the first night he didn't have to count."
       },
       {
         "text": "\"...So the gyeran-mari you used to make — it was your mother's.\"",
-        "result_text": "Daeun's chopsticks stopped. Her face turned a little red.\n\"...I copied my mom's. Mine still aren't as good as hers.\"\nAt that, her mother looked at her daughter for a long time.\n\nOn the night bus home, Daeun fell asleep against the window. One by one the country lights fell behind.\n\nThat night he didn't once work out how far he was from 3 billion won."
+        "result_text": "Daeun's chopsticks stopped. Her face turned a little red.\n\"...I copied my mom's. Mine still aren't as good as hers.\"\nAt that, her mother looked at her daughter for a long time.\n\nOn the night bus home, Daeun fell asleep against the window. One by one the country lights fell behind.\n\nThere had been nights spent counting toward 3 billion won. Tonight was the first night he didn't have to count."
       }
     ]
   },
@@ -241,11 +241,11 @@
     "choices": [
       {
         "text": "Respect her silence and offer a hand.",
-        "result_text": "{name} asked nothing more and held out his hand. Jiyeon looked down at it. Normally she would have snapped at him by now, but tonight she took it without a word. Her fingertips trembled a little. It wasn't the wine. {name} pulled lightly and she came closer. The light in the room went quietly out.\n\nThe next morning. Waking beside her, {name} saw a face he had never seen. No makeup, eyes a little puffy. Feeling his gaze, Jiyeon pulled the blanket up to her nose.\n\n\"...What are you looking at? I always look like this in the morning.\" Her voice was curt, but the tips of her ears above the duvet were red. {name} had to work not to smile."
+        "result_text": "{name} asked nothing more and held out his hand. Jiyeon looked down at it. Normally she would have snapped at him by now, but tonight she took it without a word. Her fingertips trembled a little. It wasn't the wine. {name} pulled lightly and she came closer. The light in the room went quietly out.\n\nThe next morning. Waking beside her, {name} saw a face he had never seen. No makeup, eyes a little puffy, and none of the armor she always wore. Feeling his gaze, Jiyeon pulled the blanket up to her nose.\n\n\"...What are you looking at? I always look like this in the morning.\" Her voice was curt, but the tips of her ears above the duvet were red. {name} had to work not to smile."
       },
       {
         "text": "Tease her gently. \"Han Jiyeon, lost for words. That's a first.\"",
-        "result_text": "\"Han Jiyeon, lost for words. That's a first.\" Jiyeon spun around. \"...Shut up.\" The words came sharp, but the tension in her face eased. Maybe being caught nervous was a relief. She stepped closer. \"...Laugh and you're dead.\" The words were steady; her voice was not. The room went quietly dark.\n\nThe next morning. Waking beside her, {name} saw a face he had never seen. No makeup, eyes a little puffy. Feeling his gaze, Jiyeon pulled the blanket up to her nose.\n\n\"...What are you looking at? I always look like this in the morning.\" Her voice was curt, but the tips of her ears above the duvet were red. A moment later, a low voice came from under the covers. \"You're making the coffee, oppa.\""
+        "result_text": "\"Han Jiyeon, lost for words. That's a first.\" Jiyeon spun around. \"...Shut up.\" The words came sharp, but the tension in her face eased. Maybe being caught nervous was a relief. She stepped closer. \"...Laugh and you're dead.\" The words were steady; her voice was not. The room went quietly dark.\n\nThe next morning. Waking beside her, {name} saw a face he had never seen. No makeup, eyes a little puffy, and none of the armor she always wore. Feeling his gaze, Jiyeon pulled the blanket up to her nose.\n\n\"...What are you looking at? I always look like this in the morning.\" Her voice was curt, but the tips of her ears above the duvet were red. A moment later, a low voice came from under the covers. \"You're making the coffee, oppa.\""
       }
     ]
   },
