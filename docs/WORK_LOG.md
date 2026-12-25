@@ -2,6 +2,7 @@
 
 ## 2026-12-25
 
+- Claude: 12월 11일 Codex 요청(ORDER-844) 처리. 207주 인수 제안의 회신 기한을 ‘다음 달’에서 ‘올해 안’으로, 실제 잔액과 안 맞던 “통장 전부” 문장을 계약서 금액 300만원으로 고침(`plain-korean/event_texts16.json`, 2칸, 5개 국어). 이로써 문서에 남은 Claude 원고 요청은 없다.
 - Claude: 결말에 다시 나오는 짧은 줄 41칸을 앞 장면을 잊어도 알아보게 고침(`plain-korean/ending_echo1.json`, 5개 국어 169문장). Codex가 보류한 「수첩」 7칸 포함. [내용](queue_backlog/CLAUDE-ENDING-ECHO-2026-12-25.md)
 - Claude: 결말 「수첩」 화면에서 앞 장면을 잊으면 뜻을 모를 10칸을 고침(`plain-korean/return_visit1.json`, 사용자 질문 “준하가 누구야?”). 준하는 시험용 이름이다. [내용](queue_backlog/CLAUDE-RETURN-VISIT-ENDING-2026-12-25.md)
 - Claude: 결말 35종을 다 읽고 18종 55칸을 5개 국어로 다듬음. 실제 선택과 다르게 기억하던 네 곳과 아버지의 어색한 사투리도 고침. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-ENDINGS-2026-12-25.md`.
