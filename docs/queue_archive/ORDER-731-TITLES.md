@@ -2357,3 +2357,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 5. 영향 검사 116개 통과. 다음 후보는 반환점과 목표 세 장면이다. 이관 전 원격 검사를 확인한다.
 
 근거는 `build/schedule731/batch41`의 `verified-impact.json`, `before.log`, `after.log`, `compared.log`, `order.log`, `capture-full.log`, `resume.log`, `extra.log`, `last-base.log`, `last-candidate.log`다. 127주에 중단을 요청한 첫 저장 도구는 종료 중 오류가 나서 제외했다. 4a6e41a5f에서 240주와 260개 답이 원본과 같은 완주 기록의 `old-verified`만 사용했다.
+
+### 2026-12-25 [~] 착수 · 창업 제안과 결말 41칸
+
+- Claude 브랜치 e7d092e26에서 지정한 두 파일만 대조한다. 일반 제안과 공동창업자 이탈 후 제안의 금액과 기한을 함께 맞춘다.
+- 범위는 다섯 언어 `arc_midgame.json`, 번역·등급·분량 원장의 해당 항목, 결말 여섯 파일 대조와 ORDER-844·731 기록이다. 추가 원고가 필요하면 해당 ORDER에 **Claude 원고 필요**라고 남긴다.
