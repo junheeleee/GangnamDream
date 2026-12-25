@@ -28,7 +28,10 @@ const RETURN := {"office":173,"pro":176,"free":185,"trade":206,"bet":209,"family
 
 
 static func line(key: String) -> String:
-	return TEXT.data[key][LocaleManager.language]
+	var text: String = TEXT.data[key][LocaleManager.language]
+	if text.contains("{name}"):
+		return LocaleManager.format_story_player_name(text, GameState.player_name)
+	return text
 
 
 static func book() -> Dictionary:

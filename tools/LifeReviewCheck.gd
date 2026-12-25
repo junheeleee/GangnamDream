@@ -53,6 +53,7 @@ func _ready() -> void:
 	_check_jaehyuk_afterword()
 	_check_friend_names()
 	_check_ending_names()
+	_check_family_names()
 	_check_fifth()
 	_check_seoul()
 	_check_outing_records()
@@ -505,6 +506,7 @@ func _check_daeun_evenings() -> void:
 		flags.father_passed = true
 		_expect(game.call("_resolved_ending_description", saved) == saved.description + "\n\n" + LIFE.line("heldDinner"),
 			"phone call after father's death " + lang)
+		GameState.player_name = "준하"
 		for stage in ["held", "vow", "wed", "apart", "friend"]:
 			if stage == "vow": flags.daeun_married = true
 			if stage == "wed": flags.arc_daeun_wedding_day_seen = true
@@ -526,6 +528,11 @@ func _check_daeun_evenings() -> void:
 			for variant in ["held","vow","wed"]:
 				_expect(cards.count(LIFE.line(variant + "After")) == int(variant == stage),
 					"wrong card " + stage + " " + variant + " " + lang)
+			if stage in ["held", "vow", "wed"]:
+				var note := LIFE.line(stage + "After")
+				_expect("준하" in note and "{name}" not in note, "Daeun saved name " + stage + lang)
+				if lang == "ko":
+					_expect(("준하는 " if stage == "vow" else "준하가 ") in note, "Daeun particle " + stage)
 		_expect(saved == before, "overwrote ending " + lang)
 	LocaleManager.set_language(old)
 	game.free()
@@ -1115,6 +1122,36 @@ func _check_ending_names() -> void:
 	var payment := YEAR.payment_text(YEAR.WEDDING, "", {"cost":2000000, "cash":600000, "gap":0})
 	_expect("봄" not in payment and "봄{name}" in GameState.format_event_text(payment), "wedding receipt name")
 	_expect("봄{name}" in YEAR.line("datingRecord") and "봄{name}" in YEAR.line("eight"), "record and message")
+	LocaleManager.set_language(original)
+	reset_life(1)
+
+
+func _check_family_names() -> void:
+	var original := LocaleManager.language
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	reset_life(241)
+	GameState.player_name = "준하"
+	for who in ["father", "daeun"]:
+		GameState.get_cast_stage(who)
+		GameState.cast[who].stage = "close"
+	GameState.flags[PATHS.BOOK] = {"movevilla":{"week":165, "pick":0}}
+	_cold_load()
+	for lang in LocaleManager.SHIPPING_LANGUAGES:
+		LocaleManager.set_language(lang)
+		var page := VBoxContainer.new()
+		game._ending_cast_epilogue(page, "balanced_life", true)
+		var names := {}
+		for entry in page.find_children("*", "VBoxContainer", true, false):
+			if entry.has_meta("ending_person"):
+				names[entry.get_meta("ending_person")] = entry.get_child(-1).text
+		page.free()
+		for who in ["father", "daeun"]:
+			var text := str(names.get(who, ""))
+			_expect("준하" in text and "{name}" not in text, "saved family name " + lang + who)
+		if lang == "ko":
+			_expect("준하가 " in names.father and "준하는 " in names.daeun, "family note particles")
+		_expect(("준하" in PATHS._moving_day()) == (lang in ["en", "zh-CN", "zh-TW"]), "moving name " + lang)
+	game.free()
 	LocaleManager.set_language(original)
 	reset_life(1)
 

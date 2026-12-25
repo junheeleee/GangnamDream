@@ -23266,9 +23266,9 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		pass # The dated paragraph is moved out of the memories below.
 	elif fs in ["reconciled", "connected", "hopeful", "close"]:
 		if good:
-			lines.append(_tr("아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.", "Just before hanging up, his father always asked, “Oh, have you eaten?” That day Minjun beat him to it."))
+			lines.append(_fmt(_tr("아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 {name}이 먼저 여쭤봤다.", "Just before hanging up, his father always asked, “Oh, have you eaten?” That day {name} beat him to it.")))
 		elif bad:
-			lines.append(_tr("아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.", "His father listened for a long time. “Come down for a visit,” he said. “We can get something to eat.”"))
+			lines.append(_fmt(_tr("아버지는 {name}의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.", "His father listened for a long time. “Come down for a visit,” he said. “We can get something to eat.”")))
 		else:
 			lines.append(_tr("아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.", "He calls his father twice a month now. The calls aren’t long, but they never stop."))
 	elif fs == "passed":
@@ -23337,15 +23337,15 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		if evening != "":
 			lines.append(LIFE_REVIEW.LIFE.line(evening + "After"))
 		elif good:
-			lines.append(_tr("다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.", "“Next one’s on me,” Daeun texted. “How about tomorrow?” Minjun wrote back."))
+			lines.append(_fmt(_tr("다은이 “다음엔 제가 살게요”라고 문자를 보냈다. {name}은 “그럼 내일은 어때요?” 하고 답장을 보냈다.", "“Next one’s on me,” Daeun texted. “How about tomorrow?” {name} wrote back.")))
 		elif bad:
 			lines.append(_tr("다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.", "Daeun called. “If it’s hard to talk, let’s just stay on the line for a bit.” He could hear water boiling on her end."))
 		else:
-			lines.append(_tr("민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.", "Over dinner, Minjun and Daeun picked a place to try next. They read the whole menu before either of them thought to check when it was closed."))
+			lines.append(_fmt(_tr("{name}과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.", "Over dinner, {name} and Daeun picked a place to try next. They read the whole menu before either of them thought to check when it was closed.")))
 	elif ds in ["together", "close", "warm", "interest", "acquaintance"]:
-		lines.append(_tr("민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.", "Minjun picked up a new kind of rice ball at the convenience store. He wondered if Daeun had tried it yet."))
+		lines.append(_fmt(_tr("{name}은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.", "{name} picked up a new kind of rice ball at the convenience store. He wondered if Daeun had tried it yet.")))
 	elif ds in ["distant", "wary", "uncertain"]:
-		lines.append(_tr("민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.", "In front of a convenience store, Minjun saw someone who looked like Daeun from behind. When the light changed, he crossed the street."))
+		lines.append(_fmt(_tr("{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.", "In front of a convenience store, {name} saw someone who looked like Daeun from behind. When the light changed, he crossed the street.")))
 
 	# 임상철 — 멘토였는가 / 도구였는가
 	lines = people.sangchul
