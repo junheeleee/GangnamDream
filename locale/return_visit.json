@@ -112,7 +112,7 @@
     "zh-TW": "「多恩，洗碗。」筆記本裡夾的紙條上還有她抗議後改的分工。「敏俊，洗碗。多恩，檢查。」"
   },
   "daeun0End": {
-    "ko": "{name}은 부엌 그림에 소매를 걷은 팔 하나를 그려 넣었다.",
+    "ko": "다은이 고쳐 준 부엌 그림에 {name}은 소매를 걷은 팔 하나를 그려 넣었다. 냄비 손잡이에 걸린 게 하필 소매였으니까.",
     "en": "He added an arm with its sleeve rolled up to the kitchen sketch Daeun had fixed. It was his sleeve, after all, that had caught on the pot.",
     "ja": "ダウンが直してくれた台所の絵に、袖をまくった腕を一本描き足した。鍋の取っ手に引っかかったのは、よりによって袖だったから。",
     "zh-CN": "他在多恩改过的厨房草图上添了条挽起袖子的胳膊。谁让上回勾住锅把的偏偏是袖子呢。",
@@ -126,7 +126,7 @@
     "zh-TW": "那晚兩人嘴上擺的一桌菜，光湯就有三種。"
   },
   "daeun2End": {
-    "ko": "{name}은 ‘검사’ 옆에 물때가 제일 잘 보이는 유리컵을 그려 넣었다.",
+    "ko": "‘{name}, 설거지. 다은, 검사.’ {name}은 ‘검사’ 옆에 물때가 제일 잘 보이는 유리컵을 그려 넣었다.",
     "en": "“Minjun, dishes. Daeun, inspection.” Beside “inspection” he drew a glass that showed every water spot.",
     "ja": "「ミンジュン、皿洗い。ダウン、検査」。「検査」の横に、水垢の目立つガラスのコップを描いた。",
     "zh-CN": "“敏俊，洗碗。多恩，检查。”他在“检查”旁画了个最显水渍的玻璃杯。",
@@ -378,7 +378,7 @@
     "zh-TW": "媽媽連有幾雙筷子都數過。他把筆記本翻到那天，動手打蛋。"
   },
   "mother0End": {
-    "ko": "{name}은 수첩의 ‘한 숟갈’ 밑에 ‘수북이 말고 깎아서’라고 덧붙였다.",
+    "ko": "엄마가 보낸 새우젓. {name}은 수첩에 적은 ‘한 숟갈’ 밑에 ‘수북이 말고 깎아서’라고 덧붙였다.",
     "en": "The salted shrimp Mom had sent. Under “one spoonful” in his notebook he added “level, not heaped.”",
     "ja": "母が送ってくれたアミの塩辛。手帳の「一さじ」に「山盛りじゃなくてすり切り」と書き添えた。",
     "zh-CN": "妈妈寄来的腌虾。他在本子上的“一勺”下面添了句“刮平，别冒尖”。",
@@ -525,7 +525,7 @@
     "zh-TW": "三十七分十二秒，電影裡主角鎖門的那一刻。他在旁邊畫了個箭頭，標出轉鑰匙的方向。"
   },
   "solo2End": {
-    "ko": "‘저도요.’ {name}은 같은 말을 두 번 더 옮겨 적었다.",
+    "ko": "혼자 본 심야 영화 후기에 달린 댓글, ‘저도요.’ {name}은 같은 말을 두 번 더 옮겨 적었다.",
     "en": "“Me too,” said the comments on his review of the late film he’d seen alone. He copied it out twice more.",
     "ja": "一人で観た深夜映画の感想についたコメント、「私も」。同じ言葉をあと二つ書き写した。",
     "zh-CN": "那是他独自看完午夜场后写的观后感底下的留言：“我也是。”他又抄了两遍。",
@@ -791,7 +791,7 @@
     "zh-TW": "他翻到記回家時間的那一頁。拖得最久的是到了樓下，到掏鑰匙開門那一段。"
   },
   "bus0End": {
-    "ko": "{name}은 길 이름 옆에 그날 걸었던 두 정거장을 그렸다. 집 앞 정류장에 작은 지붕을 얹었다.",
+    "ko": "돈을 건 날이면 두 정거장 먼저 내려 걷던 길. {name}은 수첩에 그 길을 그리고 집 앞 정류장에 작은 지붕을 얹었다.",
     "en": "It was the stretch he used to walk after a bet, getting off two stops early. He sketched it in his notebook and gave the stop by his home a little roof.",
     "ja": "賭けた日に二つ手前で降りて歩いた道。手帳にその道を描き、家の前の停留所に小さな屋根をつけた。",
     "zh-CN": "那是他下了注就提前两站下车走回家的路。他把那段路画进本子，又给家门口的站台添了个小顶棚。",
@@ -924,7 +924,7 @@
     "zh-TW": "貼在筆記本上的剪報折了起來，擋住了賣出時間。他用指甲把紙角撫平。"
   },
   "proof0End": {
-    "ko": "{name}은 지운 자리 아래 아침 신문의 제목을 오려 붙였다. ‘계약 협의 중.’",
+    "ko": "주식을 판 이유를 썼다 지운 자리. {name}은 그 아래 아침 신문의 제목을 오려 붙였다. ‘계약 협의 중.’",
     "en": "Here he’d written why he sold, then rubbed it out. He pasted the morning headline below. “Talks underway.”",
     "ja": "株を売った理由を書いて消した行。その下に朝の見出しを貼った。「交渉中」",
     "zh-CN": "卖股的理由写了又擦掉。他在那行下面贴了早报的标题。“洽谈中”。",
@@ -1190,7 +1190,7 @@
     "zh-TW": "斜著的名字"
   },
   "page10End": {
-    "ko": "첫 장에 포개 둔 종이를 창에 대 봤다. 다섯 해 전의 {name}과 오늘의 {name}이 끝에서 조금 갈라졌다. 둘 다 줄 밖이었다.",
+    "ko": "첫 장에 포개 둔 종이를 창에 대 봤다. 다섯 해 전에 쓴 이름과 오늘 쓴 이름이 마지막 획에서 살짝 어긋났다. 둘 다 줄 밖으로 삐져나가 있었다.",
     "en": "He held the sheets up to the window. The two signatures, five years apart, parted a little at the end. Both ran past the line.",
     "ja": "重ねた紙を窓にかざした。五年前の名前と今日の名前は最後だけ少しずれた。どちらもはみ出していた。",
     "zh-CN": "他把两张纸叠起来对着窗。隔了五年的两个签名，在末尾稍稍分开。两个都越了格。",

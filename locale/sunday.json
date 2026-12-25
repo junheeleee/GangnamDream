@@ -189,11 +189,11 @@
     "zh-TW": "這次選了同一天。圓圈下的鉛筆印擦不掉。"
   },
   "clock0BackEnd0": {
-    "ko": "아저씨가 돋보기를 건넸다. “이번엔 내가 초판을 가져왔어요.”",
-    "en": "The man passed him the magnifier. “I brought the first edition this time.”",
-    "ja": "男性が虫眼鏡を差し出した。「今日は初版ですよ」",
-    "zh-CN": "大叔递来放大镜。“这次我带了初版。”",
-    "zh-TW": "大叔遞來放大鏡。「這次我帶了初版。」"
+    "ko": "도서관 주식 모임 아저씨가 돋보기를 건넸다. “이번엔 내가 초판을 가져왔어요.”",
+    "en": "The man from the library stock group passed him the magnifier. “I brought the first edition this time.”",
+    "ja": "図書館の株の会の男性が虫眼鏡を差し出した。「今日は初版ですよ」",
+    "zh-CN": "图书馆炒股小组的大叔递来放大镜。“这次我带了初版。”",
+    "zh-TW": "圖書館炒股小組的大叔遞來放大鏡。「這次我帶了初版。」"
   },
   "clock0BackEnd1": {
     "ko": "맞은편에서 종이를 뒤집었다. “꾹 눌러 썼죠? 여기 다 보여요.”",
@@ -245,11 +245,11 @@
     "zh-TW": "大叔今天又帶了整份報紙。「怕又剪掉一截。」"
   },
   "clock1BackEnd1": {
-    "ko": "두 기사를 포개 창에 댔다. 이름 한 글자만 까맣게 겹쳤다.",
-    "en": "He held the two articles up to the window. One letter in the name made a dark smudge.",
-    "ja": "記事を重ねて窓にかざした。名前の一字だけが黒く重なった。",
-    "zh-CN": "两篇报道叠起来对着窗，只有那个姓黑成一团。",
-    "zh-TW": "兩篇報導疊起來對著窗，只有那個姓黑成一團。"
+    "ko": "사장 이름을 잘못 쓴 기사와 고친 기사를 포개 창에 댔다. 바뀐 성 한 글자만 까맣게 뭉쳤다.",
+    "en": "He held the article with the CEO’s name wrong and the corrected one up to the window together. Only the changed letter made a dark smudge.",
+    "ja": "社長の名前を間違えた記事と訂正後の記事を重ねて窓にかざした。直された名字の一字だけが黒くつぶれた。",
+    "zh-CN": "写错社长名字的报道和更正后的报道叠起来对着窗，只有改过的那个姓黑成一团。",
+    "zh-TW": "寫錯社長名字的報導和更正後的報導疊起來對著窗，只有改過的那個姓黑成一團。"
   },
   "bill0Back": {
     "ko": "도서관 가계부 모임에서 월세를 따로 떼어 둔다던 버스 기사님을 만났다. 기사님이 달력에서 나란히 붙은 두 날짜를 짚었다.\n“이날이 월세 내는 날이고 그다음 날이 월급날이에요. 딱 하루가 모자라서요.”",
@@ -406,11 +406,11 @@
     "zh-TW": "後輩第一個點了敏俊。「請解釋一下為什麼午休還要複核。」"
   },
   "desk0BackEnd0": {
-    "ko": "버스에서 그때 명단을 다시 봤다. 후배 이름 맨 끝 글자가 선 밖으로 삐져나와 있었다.",
-    "en": "On the bus he found the old list. The junior’s name ran one letter past the line.",
-    "ja": "バスであの名簿を見つけた。後輩の名前の最後の一字が枠をはみ出していた。",
-    "zh-CN": "在车上又看见那张名单。后辈名字的最后一个字挤出了格子。",
-    "zh-TW": "在車上又看見那張名單。後輩名字的最後一個字擠出了格子。"
+    "ko": "버스에서 후배와 나란히 이름을 올린 담당자 명단을 다시 봤다. 후배 이름 맨 끝 글자가 선 밖으로 삐져나와 있었다.",
+    "en": "On the bus he looked again at the list of people to check with, the junior’s name now beside his. It ran one letter past the line.",
+    "ja": "バスで、後輩と並んで名前を載せた担当者名簿を見直した。後輩の名前の最後の一字が枠をはみ出していた。",
+    "zh-CN": "在车上他又看了看那张负责人名单，后辈的名字就写在他旁边，最后一个字挤出了格子。",
+    "zh-TW": "在車上他又看了看那張負責人名單，後輩的名字就寫在他旁邊，最後一個字擠出了格子。"
   },
   "desk0BackEnd1": {
     "ko": "도시락 가방 안쪽에 후배가 붙여 준 쪽지가 있었다. ‘점심시간에 열어 볼 것.’",
@@ -455,18 +455,18 @@
     "zh-TW": "有人聽完才翻開那張白紙。「那天我也在。」"
   },
   "desk1BackEnd0": {
-    "ko": "가방 밑에서 그날 쓴 종이가 나왔다. 누구 글씨인지 보려고 창에 비춰 봤다.",
-    "en": "A slip turned up under the bag. He held it to the window to see whose writing it was.",
-    "ja": "袋の下からあの日の紙が出てきた。誰の字かと窓に透かした。",
-    "zh-CN": "袋子底下露出那天的纸条。他对着窗看是谁的笔迹。",
-    "zh-TW": "袋子底下露出那天的紙條。他對著窗看是誰的筆跡。"
+    "ko": "막히면 누구한테 물어볼지 회의 때 적어 냈던 종이가 가방 밑에서 나왔다. 누구 글씨인지 보려고 창에 비춰 봤다.",
+    "en": "Under the bag he found one of the slips from the meeting, the ones naming who to ask for help. He held it to the window to see whose writing it was.",
+    "ja": "困ったら誰に聞くか、会議で書いた紙が袋の下から出てきた。誰の字かと窓に透かした。",
+    "zh-CN": "袋子底下露出一张开会时写的纸条，写的是卡住时会找谁。他对着窗看是谁的笔迹。",
+    "zh-TW": "袋子底下露出一張開會時寫的紙條，寫的是卡住時會找誰。他對著窗看是誰的筆跡。"
   },
   "desk1BackEnd1": {
-    "ko": "그날 같이 있던 사람의 이름이 이제야 생각났다. {name}은 잊기 전에 가방 속 수첩에 적었다.",
-    "en": "He finally remembered who else had been there. He wrote the name down before it slipped away.",
-    "ja": "あの日一緒だった人の名前がやっと浮かんだ。忘れないうちに袋の中の手帳に書いた。",
-    "zh-CN": "终于想起那天在场的人叫什么。他赶快记在袋里的本子上。",
-    "zh-TW": "終於想起那天在場的人叫什麼。他趕快記在袋裡的本子上。"
+    "ko": "일하다 막혔던 날 자기도 거기 있었다던 사람. 그 이름이 이제야 생각났다. {name}은 잊기 전에 가방 속 수첩에 적었다.",
+    "en": "Someone had told him they’d been there the day he got stuck at work. Now he finally remembered their name. He wrote it down before it slipped away.",
+    "ja": "仕事で行き詰まったあの日、自分もいたと言ってくれた人。その名前がやっと浮かんだ。忘れないうちに袋の中の手帳に書いた。",
+    "zh-CN": "他工作卡住的那天，有个人说自己也在场。现在终于想起那人叫什么了。他赶快记在袋里的本子上。",
+    "zh-TW": "他工作卡住的那天，有個人說自己也在場。現在終於想起那人叫什麼了。他趕快記在袋裡的本子上。"
   },
   "bag0Back": {
     "ko": "퇴근길 전철에서 후배를 만났다. 후배가 무릎 위에 올려놓은 도시락 가방을 내려다봤다.\n“선배님이 확인해 주셔야 끝나는데, 답 기다리다가 점심을 못 먹었어요.”",

@@ -812,11 +812,11 @@
     "zh-TW": "用了小勺，母親的湯還是盛了三碗。"
   },
   "solo_ask": {
-    "ko": "영화 예매 화면에서 한 자리를 고르자 양쪽에 한 칸씩 비었다. 맨 뒤로 물러나면 둘이 앉을 수 있는 자리가 생겼다. 민준은 이미 본편이 시작한 것도 아닌데 목이 아픈 것 같았다.",
-    "en": "He picked a seat and left a single on either side. Moving to the back would free a pair. His neck seemed to hurt already.",
-    "ja": "一席選ぶと両隣が一席ずつ空いた。最後列に移れば二人並んで座れる。もう首が痛い気がした。",
-    "zh-CN": "他选了一个座位，左右各空一个。换到最后一排就能腾出两个连座。电影还没开始，他脖子已经有点酸了。",
-    "zh-TW": "他選了一個座位，左右各空一個。換到最後一排就能騰出兩個連座。電影還沒開始，他脖子已經有點酸了。"
+    "ko": "예매 화면에서 가운데 자리를 고르자 양옆에 한 칸씩만 남았다. 민준이 통로 쪽으로 옮기면 둘이 나란히 앉을 자리가 났다. 아직 영화는 시작도 안 했는데 벌써 누가 뒤에서 쳐다보는 것 같았다.",
+    "en": "He picked a seat in the middle, which left a single on either side. If he moved to the aisle, two people could sit together. The film hadn’t even started, and already he felt someone staring at the back of his head.",
+    "ja": "真ん中の席を選ぶと両隣が一席ずつ空いた。通路側に移れば二人並んで座れる。まだ上映前なのに、もう誰かに後ろから見られている気がした。",
+    "zh-CN": "他选了中间的座位，左右就各剩一个空位。要是换到过道边，就能腾出两个连座。电影还没开始，他已经觉得背后有人盯着自己了。",
+    "zh-TW": "他選了中間的座位，左右就各剩一個空位。要是換到過道邊，就能騰出兩個連座。電影還沒開始，他已經覺得背後有人盯著自己了。"
   },
   "solo_a": {
     "ko": "가운데 자리에 그대로 앉는다",
@@ -952,7 +952,7 @@
     "zh-TW": "先查可提現日期"
   },
   "cashout0": {
-    "ko": "아침값을 두 번 뺐다. 달력에 토요일을 하나 더 세고 있었다. 민준은 식은 밥을 데우러 일어났다.",
+    "ko": "아침값을 두 번 뺐다. 토요일을 하나 더 센 탓이었다. 민준은 식은 밥을 데우러 일어났다.",
     "en": "He’d deducted breakfast twice. He had counted an extra Saturday. He got up to heat some rice.",
     "ja": "朝食代を二回引いていた。土曜を一つ多く数えた。冷やご飯を温めに立った。",
     "zh-CN": "早饭钱扣了两遍，原来多算了一个周六。他起身去热剩饭。",
@@ -2289,11 +2289,11 @@
     "zh-TW": "店裡排班表旁並排貼了兩張公車時刻表。"
   },
   "cashoutEnd0": {
-    "ko": "한 달 치 지출을 다시 더하던 날, ‘토요일 아침’ 옆에 메뉴도 써 놨다. 두 번 먹은 적 없는 달걀밥이었다.",
-    "en": "Going back over his bills, he wrote down what he’d had for Saturday breakfast. Rice with an egg. He was certain he hadn’t eaten it twice.",
-    "ja": "一か月の支出を足し直して、「土曜の朝食」の横に献立も書いた。卵ご飯。二回も食べた覚えはない。",
-    "zh-CN": "重新算那个月的开销时，他在“周六早餐”旁写下了吃的东西。鸡蛋拌饭。怎么也不记得吃过两回。",
-    "zh-TW": "重算那個月的開銷時，他在「週六早餐」旁寫下吃了什麼。雞蛋拌飯。怎麼也不記得吃過兩回。"
+    "ko": "토요일 아침값을 두 번 뺀 적이 있어서 이번엔 옆에 메뉴도 써 놨다. 달걀밥. 아무리 생각해도 한 번밖에 안 먹었다.",
+    "en": "He’d once deducted Saturday’s breakfast twice, so this time he wrote down what he’d had. Rice with an egg. He was certain he’d eaten it only once.",
+    "ja": "土曜の朝食代を二回引いたことがあるので、今度は横に献立も書いた。卵ご飯。どう考えても一回しか食べていない。",
+    "zh-CN": "他有一次把周六的早饭钱扣了两遍，所以这回连吃的什么也写在旁边。鸡蛋拌饭。怎么想都只吃过一回。",
+    "zh-TW": "他有一次把週六的早飯錢扣了兩遍，所以這回連吃了什麼也寫在旁邊。雞蛋拌飯。怎麼想都只吃過一回。"
   },
   "cashoutEnd1": {
     "ko": "달력에는 주식을 판 날과 돈을 꺼낼 수 있는 날을 따로 표시했다.",
@@ -2303,11 +2303,11 @@
     "zh-TW": "他在月曆上分別標出了賣股票和能提現的日子。"
   },
   "rideEnd0": {
-    "ko": "주머니에서 ‘신발 신어’가 울렸다. {name}은 벌써 신었다고 혼잣말을 했다.",
-    "en": "“Shoes on” chimed in his pocket. “Already on,” he muttered.",
-    "ja": "ポケットで「靴を履け」が鳴った。「もう履いたよ」とつぶやいた。",
-    "zh-CN": "口袋里响起“穿鞋”的提醒。他嘀咕了一句：“早穿好了。”",
-    "zh-TW": "口袋里響起「穿鞋」的提醒。他嘀咕了一句：「早穿好了。」"
+    "ko": "막차 시간에 맞춰 둔 알람이 주머니에서 울렸다. 이름은 ‘신발 신어’. {name}은 벌써 신었다고 혼잣말을 했다.",
+    "en": "His last-train alarm went off in his pocket. He’d named it “Shoes on.” “Already on,” he muttered.",
+    "ja": "終電に合わせたアラームがポケットで鳴った。名前は「靴を履け」。「もう履いたよ」とつぶやいた。",
+    "zh-CN": "为赶末班车定的闹钟在口袋里响了，名字叫“穿鞋”。他嘀咕了一句：“早穿好了。”",
+    "zh-TW": "為趕末班車定的鬧鐘在口袋裡響了，名字叫「穿鞋」。他嘀咕了一句：「早穿好了。」"
   },
   "rideEnd1": {
     "ko": "어머니는 늦은 밤 전화할 때마다 아직 차가 다니느냐고 물었다.",
@@ -2317,39 +2317,39 @@
     "zh-TW": "母親每次深夜打電話都問他還有沒有車回家。"
   },
   "dateEnd0": {
-    "ko": "‘팔 흔들면 실격.’ 다은과 정한 규칙대로 걸어 봤다. 팔을 옆구리에 붙이고 걷자니 자꾸 발까지 모였다.",
-    "en": "“Swing your arms and you’re out.” He tried walking by Daeun’s rules. With his arms pressed to his sides, his feet kept coming together too.",
-    "ja": "「腕を振ったら失格」ダウンと決めたとおりに歩いてみた。腕を脇につけると、なぜか足までそろってしまった。",
-    "zh-CN": "“摆臂就算出局。”他照着和多恩定的规矩走了几步。胳膊夹紧了，连两只脚也不由得往一块儿靠。",
-    "zh-TW": "「擺臂就算出局。」他照著和多恩定的規矩走了幾步。胳膊夾緊了，連兩隻腳也不由得往一塊兒靠。"
+    "ko": "만나러 갈 때 뛰기 금지. 팔 흔들면 실격. 다은과 정한 규칙대로 걸어 봤다. 팔을 옆구리에 붙이고 걷자니 자꾸 발까지 모였다.",
+    "en": "No running to their dates. Swing your arms and you’re out. He tried walking by Daeun’s rules. With his arms pressed to his sides, his feet kept coming together too.",
+    "ja": "待ち合わせに走るのは禁止。腕を振ったら失格。ダウンと決めたとおりに歩いてみた。腕を脇につけると、なぜか足までそろってしまった。",
+    "zh-CN": "去见面时不许跑，摆臂就算出局。他照着和多恩定的规矩走了几步。胳膊夹紧了，连两只脚也不由得往一块儿靠。",
+    "zh-TW": "去見面時不許跑，擺臂就算出局。他照著和多恩定的規矩走了幾步。胳膊夾緊了，連兩隻腳也不由得往一塊兒靠。"
   },
   "dateEnd1": {
-    "ko": "다은이 입으로 내던 문 닫는 소리가 생각나서, 현관에 서서 혼자 한 번 더 해 봤다.",
-    "en": "At the door he remembered Daeun doing the sound of the lock. He tried it again on his own.",
-    "ja": "玄関でダウンがまねたドアの音を思い出し、一人でもう一度やってみた。",
-    "zh-CN": "站在门口，他想起多恩学的关门声，自己又学了一遍。",
-    "zh-TW": "站在門口，他想起多恩學的關門聲，自己又學了一遍。"
+    "ko": "통화하면서 같이 출발하자고 했을 때, 다은은 입으로 문 닫는 소리까지 냈다. 현관에 서서 혼자 한 번 더 해 봤다.",
+    "en": "When they agreed to set out together, still on the phone, Daeun had even done the sound of the door closing. He stood in his entryway and tried it again on his own.",
+    "ja": "電話しながら一緒に出発しようと決めたとき、ダウンはドアの閉まる音まで口でまねた。玄関で一人、もう一度やってみた。",
+    "zh-CN": "说好打着电话一起出门时，多恩还用嘴学了关门声。他站在门口，自己又学了一遍。",
+    "zh-TW": "說好打著電話一起出門時，多恩還用嘴學了關門聲。他站在門口，自己又學了一遍。"
   },
   "listenEnd0": {
-    "ko": "지연이 웃느라 놓친 그 소절은 이제 가사를 안 보고도 불렀다.",
-    "en": "He could sing the line Jiyeon had laughed through without looking at the words now.",
-    "ja": "ジヨンが笑って歌いそびれたあの一節は、もう歌詞を見ずに歌えた。",
-    "zh-CN": "智妍笑得没唱出来的那一句，他现在不用看歌词也会唱了。",
-    "zh-TW": "智妍笑得沒唱出來的那一句，他現在不用看歌詞也會唱了。"
+    "ko": "지연과 전화로 같이 부르다 지연이 웃느라 놓친 그 소절은 이제 가사를 안 보고도 불렀다.",
+    "en": "It was the line Jiyeon had laughed right through when they sang together on the phone. He could sing it now without looking at the words.",
+    "ja": "電話で一緒に歌ったとき、ジヨンが笑って歌いそびれた一節。もう歌詞を見ずに歌えた。",
+    "zh-CN": "那次和智妍在电话里合唱，她笑得漏掉了一句。那一句他现在不用看歌词也会唱了。",
+    "zh-TW": "那次和智妍在電話裡合唱，她笑得漏掉了一句。那一句他現在不用看歌詞也會唱了。"
   },
   "listenEnd1": {
-    "ko": "녹음 끝에 둘이 가사를 틀리고 웃는 소리가 남아 있었다.",
-    "en": "The recording ended with two voices getting the words wrong and laughing.",
-    "ja": "録音の最後には二人で歌詞を間違えた笑い声が残っていた。",
-    "zh-CN": "录音最后留着两人唱错词后的笑声。",
-    "zh-TW": "錄音最後留著兩人唱錯詞後的笑聲。"
+    "ko": "지연과 통화하며 노래를 녹음해 둔 파일. 끝에 둘이 같은 가사를 틀리고 웃는 소리가 남아 있었다.",
+    "en": "He still had the recording of the song he and Jiyeon had played over the phone. It ended with the two of them getting the same words wrong and laughing.",
+    "ja": "ジヨンと電話しながら歌を録った音声。最後には、二人で同じ歌詞を間違えた笑い声が残っていた。",
+    "zh-CN": "和智妍打电话时录下的那首歌。最后留着两人唱错同一句词后的笑声。",
+    "zh-TW": "和智妍打電話時錄下的那首歌。最後留著兩人唱錯同一句詞後的笑聲。"
   },
   "dinnerEnd0": {
-    "ko": "부엌에서 물이 흐르면 가끔 전화기 너머로 들리던 물소리가 겹쳐 들렸다.",
-    "en": "Sometimes the kitchen tap brought back the sound of water on the phone.",
-    "ja": "台所の水音に、電話の向こうの水音が重なった。",
-    "zh-CN": "厨房响起水声时，他有时还会想起电话那头的水声。",
-    "zh-TW": "廚房響起水聲時，他有時還會想起電話那頭的水聲。"
+    "ko": "엄마와 통화하며 같이 국을 끓인 뒤로, 부엌에서 물을 틀면 가끔 전화기 너머로 들리던 물소리가 겹쳐 들렸다.",
+    "en": "Ever since he and his mother made soup together over the phone, the kitchen tap sometimes brought back the sound of water at her end.",
+    "ja": "母と電話しながら一緒にスープを作ってから、台所で水を出すと、電話の向こうの水音が重なることがあった。",
+    "zh-CN": "自从和妈妈打着电话一起煮汤，厨房响起水声时，他有时还会想起电话那头的水声。",
+    "zh-TW": "自從和媽媽打著電話一起煮湯，廚房響起水聲時，他有時還會想起電話那頭的水聲。"
   },
   "dinnerEnd1": {
     "ko": "큰 냄비에 국을 끓였다. 한 그릇은 내일 아침에 먹을 참이었다.",
@@ -2359,11 +2359,11 @@
     "zh-TW": "他用大鍋煮了湯，留了一碗明早喝。"
   },
   "aloneEnd0": {
-    "ko": "영화관에서 못 들은 답을 혼자 정했다. 그 집 안에는 누가 있었다.",
-    "en": "He settled the unanswered question himself. Someone was inside that house.",
-    "ja": "映画館で聞けなかった答えを自分で決めた。家には誰かいた。",
-    "zh-CN": "影院里没听到的答案，他自己定了。那间房子里有人。",
-    "zh-TW": "影院裡沒聽到的答案，他自己定了。那間房子里有人。"
+    "ko": "영화 속 주인공은 왜 집 열쇠를 두고 갔을까. 영화관에서 못 들은 답을 혼자 정했다. 집 안에 누가 있었던 거다.",
+    "en": "Why had the lead left the house key behind? He never got an answer at the theater, so he settled it himself. Someone was still inside.",
+    "ja": "主人公はなぜ家の鍵を置いていったのか。映画館で聞けなかった答えを自分で決めた。家に誰かいたのだ。",
+    "zh-CN": "电影主角为什么把家门钥匙留下了？影院里没听到答案，他就自己定了。屋里还有人。",
+    "zh-TW": "電影主角為什麼把家門鑰匙留下了？影院裡沒聽到答案，他就自己定了。屋裡還有人。"
   },
   "aloneEnd1": {
     "ko": "밤에 커튼이 움직일 때마다 다시 본 영화의 마지막 장면이 떠올랐다.",

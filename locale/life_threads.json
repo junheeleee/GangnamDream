@@ -714,18 +714,18 @@
     "zh-TW": "只給彼此看的話"
   },
   "work_end0": {
-    "ko": "‘오늘 신입이 물어볼 게 있대서 옆에 앉았어요. 제가 첫날에 뭘 몰랐는지 얘기하다 보니 둘 다 점심시간을 놓쳤네요.’",
-    "en": "“The new hire had a question, so I pulled up a chair. By the time I’d gone through everything I got wrong on my first day, we’d both missed lunch.”",
-    "ja": "「新人さんが聞きたいことがあるって言うから、隣に座ったんです。私が初日に何が分からなかったか話してたら、二人ともお昼を食べそびれました」",
-    "zh-CN": "“今天新人有事要问，我就坐到了旁边。光说我第一天上班有多少事不懂，就说得我俩都错过了午饭。”",
-    "zh-TW": "「今天新人有事想問我，我就坐到他旁邊。聊起我第一天上班有多少事不懂，聊到兩個人都錯過了午餐。」"
+    "ko": "서울 온 지 사흘째라며 첫 출근을 걱정하던 사람에게서 쪽지가 왔다. ‘오늘은 신입이 물어볼 게 있대서 옆에 앉았어요. 제가 첫날에 뭘 몰랐는지 얘기하다 보니 둘 다 점심시간을 놓쳤네요.’",
+    "en": "A message came from the person who’d been in Seoul three days and was dreading a first day at work. “The new hire had a question, so I pulled up a chair. By the time I’d gone through everything I got wrong on my first day, we’d both missed lunch.”",
+    "ja": "上京三日目で初出勤を心配していた人から連絡が来た。「新人さんが聞きたいことがあるって言うから、隣に座ったんです。私が初日に何が分からなかったか話してたら、二人ともお昼を食べそびれました」",
+    "zh-CN": "当初来首尔第三天、为第一天上班发愁的那个人发来了消息。“今天新人有事要问，我就坐到了旁边。光说我第一天上班有多少事不懂，就说得我俩都错过了午饭。”",
+    "zh-TW": "當初來首爾第三天、為第一天上班發愁的那個人傳來了訊息。「今天新人有事想問我，我就坐到他旁邊。聊起我第一天上班有多少事不懂，聊到兩個人都錯過了午餐。」"
   },
   "work_end1": {
-    "ko": "‘여기까지는 해 봤는데요.’ {name}은 하도 여러 번 써서 이제 ‘여기’만 쳐도 휴대폰이 나머지를 알아서 붙였다.",
-    "en": "“Here’s what I’ve tried so far.” He’d typed it so often his phone finished the sentence after “Here’s.”",
-    "ja": "「ここまではやってみたんですが」。今では「ここ」と打つだけで最後まで予測変換に出てくる。",
-    "zh-CN": "“我试着做到了这一步。”这句话打过太多次，现在他打出“我试”，手机就帮他补完了。",
-    "zh-TW": "“我試著做到了這一步。”這句話打過太多次，現在他打出“我試”，手機就幫他補完了。"
+    "ko": "‘여기까지는 해 봤는데요.’ 게시판에서 만난 사람과 같이 쓴 문장이었다. {name}은 하도 여러 번 써서 이제 ‘여기’만 쳐도 휴대폰이 나머지를 알아서 붙였다.",
+    "en": "“Here’s what I’ve tried so far.” He’d worked that line out with someone from the board. He’d typed it so often since that his phone finished it after “Here’s.”",
+    "ja": "「ここまではやってみたんですが」。掲示板で知り合った人と一緒に考えた一文だ。今では「ここ」と打つだけで最後まで予測変換に出てくる。",
+    "zh-CN": "“我试着做到了这一步。”这句话是他和论坛上认识的人一起想的。后来打过太多次，现在他打出“我试”，手机就帮他补完了。",
+    "zh-TW": "“我試著做到了這一步。”這句話是他和論壇上認識的人一起想的。後來打過太多次，現在他打出“我試”，手機就幫他補完了。"
   },
   "trade_end0": {
     "ko": "생일에도 주식을 샀다는 사람이 올해는 어머니랑 찍은 사진을 보냈다. 케이크를 자르느라 두 사람 다 아래를 보고 있었다.",
@@ -742,18 +742,18 @@
     "zh-TW": "遮住帳號的照片還在。如今只看一個手掌表情，他就知道是誰發來的。"
   },
   "buy_end0": {
-    "ko": "그 사람이 가계부를 새로 샀다며 사진을 보냈다. 반으로 접는 대신 양쪽에 실로 책갈피를 달아 뒀다.",
-    "en": "A picture arrived of a new budget book. Two thread bookmarks now did the work of that fold.",
-    "ja": "新しい家計簿の写真が届いた。折り目の代わりに左右に一本ずつ糸のしおりがついていた。",
-    "zh-CN": "对方发来新账本的照片。不用再对折了，两边各缝了一条书签绳。",
-    "zh-TW": "對方發來新帳本的照片。不用再對折了，兩邊各縫了一條書簽繩。"
+    "ko": "주식 산 돈을 가계부 어디에 적느냐고 묻던 사람이 새로 산 가계부를 찍어 보냈다. 반으로 접는 대신 양쪽에 실로 책갈피를 달아 뒀다.",
+    "en": "The person who’d asked where stock purchases go in a budget book sent a picture of a new one. Two thread bookmarks now did the work of that fold.",
+    "ja": "株を買ったお金は家計簿のどこに書くのか、と聞いていた人から新しい家計簿の写真が届いた。折り目の代わりに左右に一本ずつ糸のしおりがついていた。",
+    "zh-CN": "当初问买股票的钱该记在账本哪儿的那个人，发来了新账本的照片。不用再对折了，两边各缝了一条书签绳。",
+    "zh-TW": "當初問買股票的錢該記在帳本哪裡的那個人，發來了新帳本的照片。不用再對折了，兩邊各縫了一條書簽繩。"
   },
   "buy_end1": {
-    "ko": "‘오늘은 계란말이예요. 몇 개 썼게요?’ 사진 한쪽에 달걀 열 개짜리 한 판이 보였다. {name}은 저도 모르게 빈칸부터 셌다.",
-    "en": "“Rolled omelet today. Guess how many eggs I used?” There was a carton of ten in the corner of the photo. Before he knew it, {name} was counting the empty spaces.",
-    "ja": "「今日は卵焼きです。いくつ使ったと思います？」写真の隅に卵の十個入りパックが写っていた。{name}はつい、空いたところから数えた。",
-    "zh-CN": "“今天做了鸡蛋卷。猜猜我用了几个鸡蛋？”照片一角露出一个十枚装的鸡蛋盒。{name}下意识地数起了空格。",
-    "zh-TW": "「今天做了雞蛋捲。猜猜我用了幾顆蛋？」照片角落拍到一個十入裝的蛋盒。{name}不自覺地數起了空格。"
+    "ko": "냉장고에 뭐가 있는지 서로 적어 보내던 사람이었다. ‘오늘은 계란말이예요. 몇 개 썼게요?’ 사진 한쪽에 달걀 열 개짜리 한 판이 보였다. {name}은 저도 모르게 빈칸부터 셌다.",
+    "en": "It was the person he’d been trading fridge lists with. “Rolled omelet today. Guess how many eggs I used?” There was a carton of ten in the corner of the photo. Before he knew it, {name} was counting the empty spaces.",
+    "ja": "冷蔵庫の中身を書いて送り合っていた人からだった。「今日は卵焼きです。いくつ使ったと思います？」写真の隅に卵の十個入りパックが写っていた。{name}はつい、空いたところから数えた。",
+    "zh-CN": "是那个和他互相报冰箱里还剩什么的人。“今天做了鸡蛋卷。猜猜我用了几个鸡蛋？”照片一角露出一个十枚装的鸡蛋盒。{name}下意识地数起了空格。",
+    "zh-TW": "是那個和他互相報冰箱裡還剩什麼的人。「今天做了雞蛋捲。猜猜我用了幾顆蛋？」照片角落拍到一個十入裝的蛋盒。{name}不自覺地數起了空格。"
   },
   "bet_end0": {
     "ko": "현금 인출기 앞에 두 번 섰다던 사람이 물어 왔다. ‘그때 왜 얼마 땄냐고는 안 물어보셨어요?’ {name}은 한참 생각했다.",
@@ -770,18 +770,18 @@
     "zh-TW": "說起過凌晨長椅的那個人發來一張照片。兩只運動鞋並排放在首班車的第一排。"
   },
   "room_end0": {
-    "ko": "그 방에선 여전히 버스 번호가 천장에 비친다고 했다. 이젠 눈을 감고 소리만 들어도 몇 번인지 안다고.",
-    "en": "Bus numbers still lit up the ceiling. The writer could tell which bus it was with eyes shut now.",
-    "ja": "今も天井にバスの番号が映るという。もう目を閉じていても音でわかるそうだ。",
-    "zh-CN": "车号依旧映在那间房的天花板上。现在对方闭着眼听声音也知道是哪一路了。",
-    "zh-TW": "車號依舊映在那間房的天花板上。現在對方閉著眼聽聲音也知道是哪一路了。"
+    "ko": "창문 앞에 버스가 서는 방을 구한 사람은 아직 거기 살았다. 밤이면 여전히 버스 번호가 천장에 비친다고 했다. 이젠 눈을 감고 소리만 들어도 몇 번인지 안다고.",
+    "en": "The person who’d taken the room by the bus stop was still there. Bus numbers still lit up the ceiling at night. They could tell which bus it was with eyes shut now.",
+    "ja": "窓の前にバスが停まる部屋を借りた人は、まだそこに住んでいた。今も夜は天井にバスの番号が映るという。もう目を閉じていても音でわかるそうだ。",
+    "zh-CN": "租下窗前就是公交站那间房的人，还住在那儿。夜里车号依旧映在天花板上。现在对方闭着眼听声音也知道是哪一路了。",
+    "zh-TW": "租下窗前就是公車站那間房的人，還住在那裡。夜裡車號依舊映在天花板上。現在對方閉著眼聽聲音也知道是哪一路了。"
   },
   "room_end1": {
-    "ko": "‘이사 나올 때 집주인아저씨가 제 직업을 물어보셨어요. 이사 올 때부터 궁금하셨대요.’ {name}은 집 안에서 혼자 웃었다.",
-    "en": "“When I moved out, the landlord finally asked what I did. He’d been wondering since the day I arrived.” {name} laughed to himself.",
-    "ja": "「引っ越す時やっと大家さんに職業を聞かれました。初日から気になってたそうです」。思わず一人で笑った。",
-    "zh-CN": "“搬走时房东终于问我做什么工作了。说我搬来头一天他就想问。”{name}一个人笑了起来。",
-    "zh-TW": "“搬走時房東終於問我做什麼工作了。說我搬來頭一天他就想問。”{name}一個人笑了起來。"
+    "ko": "방을 보러 다니며 직업 칸을 비워 뒀던 사람의 쪽지였다. ‘이사 나올 때 집주인아저씨가 제 직업을 물어보셨어요. 이사 올 때부터 궁금하셨대요.’ {name}은 집 안에서 혼자 웃었다.",
+    "en": "It was from the person who’d left the job box blank when looking for a room. “When I moved out, the landlord finally asked what I did. He’d been wondering since the day I arrived.” {name} laughed to himself.",
+    "ja": "部屋探しで職業欄を空けておいた人からだった。「引っ越す時やっと大家さんに職業を聞かれました。初日から気になってたそうです」。思わず一人で笑った。",
+    "zh-CN": "是当初找房时把职业那栏空着的那个人。“搬走时房东终于问我做什么工作了。说我搬来头一天他就想问。”{name}一个人笑了起来。",
+    "zh-TW": "是當初找房時把職業那欄空著的那個人。“搬走時房東終於問我做什麼工作了。說我搬來頭一天他就想問。”{name}一個人笑了起來。"
   },
   "wish0": {
     "ko": "{name}은 수첩의 ‘아버지 집’ 옆에 오늘 날짜를 적었다.",
@@ -791,18 +791,18 @@
     "zh-TW": "他在“爸爸的房子”旁寫下今天的日期。"
   },
   "wish1": {
-    "ko": "첫 줄 밖으로 삐져나간 이름의 마지막 획을 손끝으로 따라갔다.",
-    "en": "He traced the last stroke of his name beyond the edge of the first line.",
-    "ja": "一行目からはみ出した名前の最後の一画を指でなぞった。",
-    "zh-CN": "他用指尖沿着名字最后一笔，划到第一行外。",
-    "zh-TW": "他用指尖沿著名字最後一筆，划到第一行外。"
+    "ko": "수첩 첫 장, 줄 밖으로 삐져나간 이름의 마지막 획을 손끝으로 따라갔다.",
+    "en": "On the first page of his notebook, he traced the last stroke of his name past the end of the line.",
+    "ja": "手帳の最初のページ。線からはみ出した名前の最後の一画を指でなぞった。",
+    "zh-CN": "本子的首页上，他用指尖沿着名字最后一笔，一直划到格子外。",
+    "zh-TW": "筆記本的首頁上，他用指尖沿著名字最後一筆，一直劃到格子外。"
   },
   "wish2": {
-    "ko": "‘무릎 꿇지 않는다.’ 다음 장에 눌린 자국이 아직 손끝에 걸렸다.",
-    "en": "“I won’t kneel.” He could still feel the grooves on the next page.",
-    "ja": "「膝はつかない」。次のページに残った筆圧がまだ指に触れた。",
-    "zh-CN": "“我不会再下跪。”指尖仍摸得到下一页的凹痕。",
-    "zh-TW": "“我不會再下跪。”指尖仍摸得到下一頁的凹痕。"
+    "ko": "수첩 첫 장에 ‘무릎 꿇지 않는다’를 얼마나 눌러썼는지, 다음 장에 남은 자국이 아직 손끝에 걸렸다.",
+    "en": "“I won’t kneel.” He’d pressed so hard on the first page of his notebook that he could still feel the grooves on the next.",
+    "ja": "手帳の最初のページの「膝はつかない」。よほど強く書いたのか、次のページに残った跡がまだ指に触れた。",
+    "zh-CN": "本子首页上的“我不下跪”写得太用力，指尖仍摸得到下一页的凹痕。",
+    "zh-TW": "筆記本首頁上的“我不下跪”寫得太用力，指尖仍摸得到下一頁的凹痕。"
   },
   "wish": {
     "ko": "{name}은 수첩을 덮으려다 휴대폰을 집었다.",
@@ -812,11 +812,11 @@
     "zh-TW": "合上本子前，他拿起手機。"
   },
   "post_end0": {
-    "ko": "‘방 구했어요. 오늘부터 여기서 자요.’ {name}은 ‘잘 자요’라고 썼다가 한 줄 더 보탰다. ‘오늘은 푹 자요.’",
-    "en": "“Found a room. My first night here.” {name} typed “Sleep well,” then added, “Get a good night’s sleep tonight.”",
-    "ja": "「部屋、決まりました。今日からここで寝ます」。おやすみ、と打ってから「もう、ゆっくり休んでくださいね」と書き足した。",
-    "zh-CN": "“找到房了，今晚开始住这儿。”他打了句“晚安”，又在前面加了一句。“这下能安心睡了。晚安。”",
-    "zh-TW": "“找到房了，今晚開始住這兒。”他打了句“晚安”，又在前面加了一句。“這下能安心睡了。晚安。”"
+    "ko": "방은 구했느냐고 물어봤던 새 글쓴이에게서 답이 왔다. ‘방 구했어요. 오늘부터 여기서 자요.’ {name}은 ‘잘 자요’라고 썼다가 한 줄 더 보탰다. ‘오늘은 푹 자요.’",
+    "en": "The newcomer he’d asked about a room wrote back. “Found a room. My first night here.” {name} typed “Sleep well,” then added, “Get a good night’s sleep tonight.”",
+    "ja": "部屋は見つかったかと聞いた新しい投稿者から返事が来た。「部屋、決まりました。今日からここで寝ます」。おやすみ、と打ってから「もう、ゆっくり休んでくださいね」と書き足した。",
+    "zh-CN": "他问过找没找到房的那个新来的人回信了。“找到房了，今晚开始住这儿。”他打了句“晚安”，又在前面加了一句。“这下能安心睡了。晚安。”",
+    "zh-TW": "他問過找到房了沒有的那個新來的人回信了。“找到房了，今晚開始住這兒。”他打了句“晚安”，又在前面加了一句。“這下能安心睡了。晚安。”"
   },
   "post_end1": {
     "ko": "새 글 밑에 낯익은 아이디가 보였다. ‘방은 구하셨어요?’ {name}은 쓰고 있던 똑같은 한 줄을 지웠다.",
@@ -1855,11 +1855,11 @@
     "zh-TW": "「吃過晚餐了嗎？」傳出去才覺得餓。熱飯的時候，他把手機擱在微波爐上。"
   },
   "bowl_end0": {
-    "ko": "‘그날은 저녁 못 먹었는데요. 오늘은 자랑 좀 할게요.’ 뚜껑에 밥풀이 잔뜩 붙은 도시락 사진이 왔다.",
-    "en": "“I hadn’t eaten that night. Mind if I show off today?” A photo came through of a lunch box with rice stuck all over the lid.",
-    "ja": "「あの日は食べそびれました。今日はちょっと自慢していいですか」。ふたにご飯粒がいっぱいついたお弁当の写真が届いた。",
-    "zh-CN": "“那天没吃上。今天让我显摆一下。”对方发来一张便当的照片，盒盖上粘满了饭粒。",
-    "zh-TW": "「那天沒吃到。今天讓我炫耀一下。」對方傳來一張便當的照片，盒蓋上黏滿了飯粒。"
+    "ko": "저녁은 먹었느냐고 물어봤던 새 글쓴이에게서 답이 왔다. ‘그날은 저녁 못 먹었는데요. 오늘은 자랑 좀 할게요.’ 뚜껑에 밥풀이 잔뜩 붙은 도시락 사진이 왔다.",
+    "en": "The newcomer he’d asked about dinner wrote back. “I hadn’t eaten that night. Mind if I show off today?” A photo came through of a lunch box with rice stuck all over the lid.",
+    "ja": "夕食は食べたかと聞いた新しい投稿者から返事が来た。「あの日は食べそびれました。今日はちょっと自慢していいですか」。ふたにご飯粒がいっぱいついたお弁当の写真が届いた。",
+    "zh-CN": "他问过吃没吃晚饭的那个新来的人回信了。“那天没吃上。今天让我显摆一下。”对方发来一张便当的照片，盒盖上粘满了饭粒。",
+    "zh-TW": "他問過吃了晚飯沒有的那個新來的人回信了。「那天沒吃到。今天讓我炫耀一下。」對方傳來一張便當的照片，盒蓋上黏滿了飯粒。"
   },
   "bowl_end1": {
     "ko": "낯익은 아이디가 ‘저녁은 드셨어요?’ 하고 물었다. 이번엔 밥그릇 사진이 세 장 나란히 올라왔다.",
@@ -1883,11 +1883,11 @@
     "zh-TW": "「那家店不問幾位，一進門就問想吃什麼。」怕店名改了，他又看了一遍地圖。"
   },
   "cup_end0": {
-    "ko": "‘거기서 오늘은 늘 먹던 거냐고 물어봤어요.’ {name}은 그 집 벽에 붙은 메뉴판을 떠올렸다. 뭘 시켰을까.",
-    "en": "“Today they asked if I wanted my usual.” {name} pictured the menu on the wall. He wondered what they always ordered.",
-    "ja": "「今日、いつもの？って聞かれました」。{name}はあの店の壁のメニューを思い浮かべた。何を頼んでいるんだろう。",
-    "zh-CN": "“今天老板问我，还是老样子吗？”他想起店里墙上贴的菜单。点的是什么呢？",
-    "zh-TW": "「今天老闆問我，照舊嗎？」他想起店裡牆上貼的菜單。點的是什麼呢？"
+    "ko": "혼자 가기 편한 식당을 알려 준 새 글쓴이에게서 답이 왔다. ‘거기서 오늘은 늘 먹던 거냐고 물어봤어요.’ {name}은 그 집 벽에 붙은 메뉴판을 떠올렸다. 뭘 시켰을까.",
+    "en": "The newcomer he’d sent to a good place for eating alone wrote back. “Today they asked if I wanted my usual.” {name} pictured the menu on the wall. He wondered what they always ordered.",
+    "ja": "一人でも入りやすい店を教えた新しい投稿者から返事が来た。「今日、いつもの？って聞かれました」。{name}はあの店の壁のメニューを思い浮かべた。何を頼んでいるんだろう。",
+    "zh-CN": "他把适合一个人吃饭的馆子告诉了新来的人，对方回信了。“今天老板问我，还是老样子吗？”他想起店里墙上贴的菜单。点的是什么呢？",
+    "zh-TW": "他把適合一個人吃飯的餐館告訴了新來的人，對方回信了。「今天老闆問我，照舊嗎？」他想起店裡牆上貼的菜單。點的是什麼呢？"
   },
   "cup_end1": {
     "ko": "낯익은 아이디 밑에 식당 가는 길이 그려져 있었다. 약국에서 오른쪽으로 꺾는 자리엔 물컵이 두 개였다.",
@@ -1911,11 +1911,11 @@
     "zh-TW": "「到了以後有打電話回家嗎？」他傳完打開通話紀錄。上次打給媽媽是什麼時候了？"
   },
   "call_end0": {
-    "ko": "‘그때 집에 전화했어요. 아빠가 서울 날씨를 벌써 다 아시던데요.’ {name}도 날씨 앱을 열었다. 서울 아래 창원이 있었다.",
-    "en": "“I called home that night. Dad already knew the whole forecast for Seoul.” {name} opened his weather app. Below Seoul was Changwon.",
-    "ja": "「あの晩、家に電話しました。父がソウルの天気を全部知ってて」。{name}も天気アプリを開いた。ソウルの下に昌原があった。",
-    "zh-CN": "“那天晚上我给家里打了电话。我爸连首尔的天气都知道。”他也打开了天气应用。首尔下面是昌原。",
-    "zh-TW": "「那天晚上我打了電話回家。我爸連首爾的天氣都知道。」他也打開天氣 App。首爾下面是昌原。"
+    "ko": "집에 도착했다고 전화는 했느냐고 물어봤던 새 글쓴이에게서 답이 왔다. ‘그때 집에 전화했어요. 아빠가 서울 날씨를 벌써 다 아시던데요.’ {name}도 날씨 앱을 열었다. 서울 아래 창원이 있었다.",
+    "en": "The newcomer he’d asked about calling home wrote back. “I called home that night. Dad already knew the whole forecast for Seoul.” {name} opened his weather app. Below Seoul was Changwon.",
+    "ja": "家に着いたと電話したかと聞いた新しい投稿者から返事が来た。「あの晩、家に電話しました。父がソウルの天気を全部知ってて」。{name}も天気アプリを開いた。ソウルの下に昌原があった。",
+    "zh-CN": "他问过有没有给家里报平安的那个新来的人回信了。“那天晚上我给家里打了电话。我爸连首尔的天气都知道。”他也打开了天气应用。首尔下面是昌原。",
+    "zh-TW": "他問過有沒有打電話回家報平安的那個新來的人回信了。「那天晚上我打了電話回家。我爸連首爾的天氣都知道。」他也打開天氣 App。首爾下面是昌原。"
   },
   "call_end1": {
     "ko": "‘밤이라도 그냥 걸어요. 우리 엄마는 모른 채 잔 게 더 속상하대요.’ {name}은 쪽지함에서 전에 자기가 받은 답을 찾아봤다.",
