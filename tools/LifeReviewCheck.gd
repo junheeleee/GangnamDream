@@ -1964,11 +1964,24 @@ func _check_ending_replies() -> void:
 		flags.y5_far_refused_petition = true
 		GameState.event_log.append(_applied(P.YEAR.PETITION,229,1))
 		var train := {"id":"late_call","description_if_known":{"sangchul_used_fully":"train"}}
+		var refused := train.duplicate(true)
+		refused.description_if_known.sangchul_network_finally_cut = "refused"
+		flags.sangchul_network_finally_cut = true
+		var no_call := refused.duplicate(true)
+		P.close(no_call,{})
+		_expect(no_call.description_if_known == {"sangchul_network_finally_cut":"refused"}, "refusal without petition")
+		_expect(flags.sangchul_used_fully and flags.sangchul_network_finally_cut, "keep both decisions")
+		flags.erase("sangchul_network_finally_cut")
 		for call in 2:
 			var book := {P.FAMILY:{"week":229,"pick":call,"at":229,"source":1}}
 			var shown := train.duplicate(true)
 			P.close(shown,book)
 			_expect(shown.description_if_known.sangchul_used_fully == "train\n\n"+P.line("ride"+str(call)),"late call")
+			flags.sangchul_network_finally_cut = true
+			shown = refused.duplicate(true)
+			P.close(shown,book)
+			_expect(shown.description_if_known == {"sangchul_network_finally_cut":"refused\n\n"+P.line("ride"+str(call))}, "refusal with petition")
+			flags.erase("sangchul_network_finally_cut")
 			flags.father_passed = true
 			shown = train.duplicate(true)
 			P.close(shown,book)

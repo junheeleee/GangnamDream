@@ -198,8 +198,15 @@ static func close(ending: Dictionary, book: Dictionary) -> void:
 			variants[TOGETHER] = reply.replace(before, "\n" + line("closeReply") + "\n")
 		return
 	if id == "late_call":
+		if EventManager.father_death_is_monotonic(): return
+		# The later refusal supersedes the earlier introduction even without a petition.
+		# Only the presentation copy changes. Both decisions stay in the save.
+		if is_same(GameState.flags.get("sangchul_used_fully"), true) \
+				and is_same(GameState.flags.get("sangchul_network_finally_cut"), true) \
+				and not str(variants.get("sangchul_network_finally_cut", "")).is_empty():
+			variants.erase("sangchul_used_fully")
 		var call := _call(book,_petition())
-		if call < 0 or EventManager.father_death_is_monotonic(): return
+		if call < 0: return
 		for key in ["sangchul_used_fully","sangchul_network_finally_cut","sangchul_truth_known"]:
 			if not variants.has(key) or not GameState.flags.get(key,false): continue
 			var prose: String = variants[key]
