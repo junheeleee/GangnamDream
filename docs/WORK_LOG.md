@@ -2,7 +2,7 @@
 
 ## 2026-12-25
 
-- [명함·이직·결말 이름 89](queue_archive/ORDER-731-TITLES.md)
+- [명함·이직·결말 이름 89+67](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-24
 
