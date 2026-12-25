@@ -2316,7 +2316,13 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 이름이 고정됐던 15항목 62칸과 다른 언어의 자수 묘사 4칸을 함께 처리했다. 5개 언어에서 97주 뒤 저장 복원 550회, 기본 이름 150건은 원문과 같고 직접 지은 이름 1,500건은 이름과 관련된 부분만 달라졌다. 방문 기록, 집, 선택지, 답변 기록과 수치는 그대로다.
 - build/schedule731/coat108의 compare.log, proof.log, review.html과 impact.log. 해당 장면을 열어 패드 입력을 모의한 450쪽의 글자 잘림과 선택 이동을 확인했다. 저장한 화면 109장은 모두 기본 이름 김민준이다. 영향 검사 29종과 영어 누출 검사도 통과했다.
 
-### 2026-12-25 [~] 착수 · 저장한 이름과 도장
+### 2026-12-25 [x] 저장한 이름과 도장
 
 - 주간 본문·답변, 이야기와 회상, 서울 방문과 거래 화면에서 이름을 정했던 저장을 비교한다. 민준의 첫 도장과 나중에 인쇄소에서 꺼내는 이야기를 이어 본다.
 - 만지는 파일은 `autoloads/LocaleManager.gd`, `systems/AfterChoice.gd`, `locale/after_choice.json`, `systems/LifeDecisions.gd`, `systems/LifePaths.gd`, `systems/LifePrints.gd`, `systems/MonthVisits.gd`, `systems/SeoulAlbum.gd`, `systems/SeoulDate.gd`, `systems/SeoulTrails.gd`, `systems/SeoulMemories.gd`, `systems/EveningKeepsakes.gd`, `systems/GambleSettlement.gd`, `scenes/ui/CasinoSheet.gd`, `scenes/TradingFloor.gd`, `scenes/HoldemClub.gd`, `tools/AfterChoiceCheck.gd`다.
+- 번역 키를 찾은 뒤에 이름을 넣는 순서와 중국어 이름·호칭을 함께 확인한다. 검사 범위에 `tools/third_party_notice_ui.py`, `tools/holdem_tutorial_ui.py`, `tools/full_game_localization.py`, `tools/I18nInfrastructureCheck.gd`를 더한다.
+- 접수증에 이미 넣은 이름을 화면과 기록에서 다시 읽는 문제가 있어 `systems/YearFourChoices.gd`도 포함한다.
+- 109주에 아버지와 도장집에 가던 날을 떠올릴 때 기본 이름이면 원래의 ‘김민주’와 빠진 니은이 남는다. 직접 지은 이름이면 손바닥에 찍힌 이름에서 한 획이 보이지 않는다. 뒤에 이어지는 인쇄소 회상도 같은 이름을 쓴다.
+- 4년 차 단독 접수증은 금액부터 정하고 마지막에 신청자 이름을 한 번만 넣는다. 기본 이름이 일부 겹치거나 중괄호가 있는 입력을 포함해 5개 언어 35건에서 화면과 기록 불일치가 15건에서 0건이 됐다. 회차별 이름과 다시 보기에 저장된 이름을 구분하고 프로필과 원본 번역 키를 보존했다.
+- 71개 장면의 응답을 바꿔 보며 언어 5개와 이름 7종으로 수정 전후 각 4,760건을 비교했다. 같은 사용자 이름 한 종으로 본문·회상·선택·답변에서 기본 이름이 잘못 남았던 표시 674건이 모두 사라졌다. 반복해서 본 칸을 포함한다. 기본 이름 680건과 검사한 선택 결과·수치는 같다.
+- 이름이 적힌 원문 2,715칸은 표시 함수와 다시 보기에서 대조했다. 별도로 김민준으로 장면 395쪽을 패드 입력으로 확인하고 120장을 남겼다. 저장 상태를 재현해 해당 장면을 열었다. 근거는 `build/schedule731/live109`의 `combined.json` 63종, `proof-diff.log`, `leaf1.log`, `sealafter.log`, `review.html`이다.

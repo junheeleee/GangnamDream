@@ -2,7 +2,7 @@
 
 ## 2026-12-25
 
-- [이름 156·수첩39·주간147](queue_archive/ORDER-731-TITLES.md)
+- [저장한 이름과 도장](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-24
 
