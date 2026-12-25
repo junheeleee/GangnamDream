@@ -16,6 +16,7 @@ func _ready() -> void:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
 	_paper_and_walk()
 	_changwon()
+	_embroidery_names()
 	_third_year()
 	_train_and_bench()
 	_station()
@@ -992,6 +993,37 @@ func _late_pick(week: int, branch: String, option: int) -> void:
 	_expect(AFTER.commit(week,key,option)==L.line(branch+str(option)), "answer " + branch)
 	_expect(AFTER.commit(week,key,option).is_empty(), "duplicate " + key)
 	_expect(before == [GameState.money,GameState.health,GameState.mental,GameState.get_total_asset_value()], "double settlement " + key)
+
+
+func _embroidery_names() -> void:
+	var previous := LocaleManager.language
+	var second := {"ko":"옆으로 길게", "en":"The second", "ja":"次の字", "zh-CN":"第二个字", "zh-TW":"第二個字"}
+	for code in second:
+		LocaleManager.set_language(code)
+		var original := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
+		for player in [LocaleManager.DEFAULT_NAME_KO, "소라", "한별", "봄", "박소라", "Jo", "별{name}{pair}"]:
+			GameState.start_new_game()
+			GameState.player_name = player
+			var name_on_coat := LocaleManager.localize_story_player_name(player)
+			var paired: bool = player in [LocaleManager.DEFAULT_NAME_KO, "소라", "한별"]
+			var phone := AFTER.text("coat")
+			_expect(name_on_coat in phone, "caller name " + code)
+			GameState.turn = 97
+			AFTER.commit(97, "coat", 1)
+			_cold_load()
+			GameState.turn = 99
+			var box: String = AFTER.scene(99).get("text", "")
+			_expect((second[code] in box) == paired, "embroidery length " + code)
+			if player != LocaleManager.DEFAULT_NAME_KO:
+				_expect(original not in phone + box, "stale suit name " + code)
+			if code != "ko": continue
+			_expect(("두 글자" in phone) == paired and "‘" + name_on_coat + "’" in box, "blue thread")
+			if player == "소라":
+				_expect("소라 맞제?" in phone and "소라가 가져간" in phone and "‘소’ 자는" in box and "‘라’ 자는" in box, "sewn vowels")
+			if player == "한별":
+				_expect("한별이 맞제?" in phone and "한별은" in phone and "‘한’ 자는" in box and "‘별’ 자는" in box, "sewn consonants")
+	LocaleManager.set_language(previous)
+	GameState.start_new_game()
 
 
 func _changwon() -> void:

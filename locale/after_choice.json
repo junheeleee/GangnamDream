@@ -161,11 +161,11 @@
     "zh-TW": "三種拌菜裡，有兩種到最後也沒認出名字。吃完最後一口，他們才看見飯盒底下貼著膠帶。媽媽用工整的字，全都寫在了上面。\n\n{name}說飯盒他來洗。賢秀說帶回家自己洗，蓋上蓋子，又開啟，往剩下的醬汁裡再拌了一勺飯。\n\n分開以後，{name}給媽媽打了電話。吃晚飯了嗎？媽媽說剛把大醬化開，正琢磨往裡放點什麼。{name}報出剛學會的兩種拌菜名字。\n\n「傻孩子，那個放湯裡煮就老了，沒法吃。」\n來首爾以後，這是頭一回，媽媽在電話那頭因為{name}說的話笑了好半天。"
   },
   "coat": {
-    "ko": "「세탁물 찾아가세요. 이달 말까지만 영업합니다.」\n\n맡긴 옷이 없었다. 잘못 보내셨다고 답장을 쓰는데 같은 번호로 전화가 왔다.\n“민준이 맞제? 양복 안에 니 이름이 있는데.”\n\n창원에서 어머니가 다니던 세탁소였다. 아주머니가 옷걸이를 밀 때마다 철컥철컥 소리가 났다.\n“면접 보러 다닐 때 입던 거. 안주머니 옆에 파란 실로 민준, 이렇게 두 글자.”\n\n서울로 올라오기 전에 맡긴 양복이었다. 어머니는 민준이 가져간 줄 알았고, 민준은 어머니가 찾아 놓은 줄 알았다.\n\n“아버지한테 들르시라 할까? 우리 가게 앞에서 버스 타시잖아.”",
-    "en": "“Please pick up your dry cleaning. We’re closing for good at the end of the month.”\n\nMinjun hadn’t left anything at the cleaner’s. As he typed a reply about the wrong number, the same number called.\n“Minjun, is that you? Your name’s inside this jacket.”\n\nIt was the woman at the dry cleaner’s his mother used in Changwon. He could hear the hangers clacking as she slid them along the rail.\n“The suit you wore to interviews. Minjun, in blue thread by the inside pocket.”\n\nHe’d dropped it off before moving to Seoul. His mother thought he’d taken it with him. He thought she’d picked it up.\n\n“Shall I ask your dad to stop by? He catches the bus outside the shop.”",
-    "ja": "「お預かりのお品を取りにお越しください。今月末で閉店いたします」\n\nクリーニングに出した覚えはない。番号が違いますと打っていると、その番号から電話が来た。\n「ミンジュンでしょ？　背広の内側にあんたの名前があるんだけど」\n\n昌原で母が通っていたクリーニング屋のおばさんだった。ハンガーをずらすたびにカチャカチャと音がした。\n「面接のときに着てたやつ。内ポケットの横に青い糸でミンジュンって」\n\nソウルに出る前に預けた背広だった。母は息子が持っていったと思い、ミンジュンは母が引き取ったと思っていた。\n\n「お父さんに寄ってもらおうか。うちの前からバスに乗るでしょ」",
-    "zh-CN": "“请来领取送洗的衣物。本店月底歇业。”\n\n敏俊没送衣服去洗。他正要回短信说发错了，那个号码就打来了。\n“是敏俊吧？这件西装里有你的名字啊。”\n\n是妈妈在昌原常去的干洗店的老板娘。听筒里传来衣架滑动时哗啦哗啦的响声。\n“你去面试穿的那套。内袋旁边用蓝线绣着你的名字。”\n\n搬来首尔前，他把西装送去了店里。妈妈以为他带走了，他以为妈妈取回去了。\n\n“要不要叫你爸顺路来拿？他就在店门口坐公交车呀。”",
-    "zh-TW": "「請來領取送洗的衣物。本店月底歇業。」\n\n敏俊沒送衣服去洗。他正要回訊息說傳錯了，那個號碼就打來了。\n「是敏俊吧？這件西裝裡有你的名字啊。」\n\n是媽媽在昌原常去的洗衣店老闆娘。電話那頭傳來衣架滑動的喀啦聲。\n「你去面試穿的那套。內袋旁邊用藍線繡著你的名字。」\n\n搬來首爾前，他把西裝送去了店裡。媽媽以為他帶走了，他以為媽媽領回去了。\n\n「要不要請你爸順路來拿？他就在店門口搭公車啊。」"
+    "ko": "「세탁물 찾아가세요. 이달 말까지만 영업합니다.」\n\n맡긴 옷이 없었다. 잘못 보내셨다고 답장을 쓰는데 같은 번호로 전화가 왔다.\n“{name}{familiar} 맞제? 양복 안에 니 이름이 있는데.”\n\n창원에서 어머니가 다니던 세탁소였다. 아주머니가 옷걸이를 밀 때마다 철컥철컥 소리가 났다.\n“면접 보러 다닐 때 입던 거. 안주머니 옆에 파란 실로 {name}{pair}, 이렇게 두 글자{pair}.”\n\n서울로 올라오기 전에 맡긴 양복이었다. 어머니는 {name}이 가져간 줄 알았고, {name}은 어머니가 찾아 놓은 줄 알았다.\n\n“아버지한테 들르시라 할까? 우리 가게 앞에서 버스 타시잖아.”",
+    "en": "“Please pick up your dry cleaning. We’re closing for good at the end of the month.”\n\n{name} hadn’t left anything at the cleaner’s. As he typed a reply about the wrong number, the same number called.\n“{name}, is that you? Your name’s inside this jacket.”\n\nIt was the woman at the dry cleaner’s his mother used in Changwon. He could hear the hangers clacking as she slid them along the rail.\n“The suit you wore to interviews. {name}, in blue thread by the inside pocket.”\n\nHe’d dropped it off before moving to Seoul. His mother thought he’d taken it with him. He thought she’d picked it up.\n\n“Shall I ask your dad to stop by? He catches the bus outside the shop.”",
+    "ja": "「お預かりのお品を取りにお越しください。今月末で閉店いたします」\n\nクリーニングに出した覚えはない。番号が違いますと打っていると、その番号から電話が来た。\n「{name}でしょ？　背広の内側にあんたの名前があるんだけど」\n\n昌原で母が通っていたクリーニング屋のおばさんだった。ハンガーをずらすたびにカチャカチャと音がした。\n「面接のときに着てたやつ。内ポケットの横に青い糸で{name}って」\n\nソウルに出る前に預けた背広だった。母は息子が持っていったと思い、{name}は母が引き取ったと思っていた。\n\n「お父さんに寄ってもらおうか。うちの前からバスに乗るでしょ」",
+    "zh-CN": "“请来领取送洗的衣物。本店月底歇业。”\n\n{name}没送衣服去洗。他正要回短信说发错了，那个号码就打来了。\n“是{name}吧？这件西装里有你的名字啊。”\n\n是妈妈在昌原常去的干洗店的老板娘。听筒里传来衣架滑动时哗啦哗啦的响声。\n“你去面试穿的那套。内袋旁边用蓝线绣着你的名字。”\n\n搬来首尔前，他把西装送去了店里。妈妈以为他带走了，他以为妈妈取回去了。\n\n“要不要叫你爸顺路来拿？他就在店门口坐公交车呀。”",
+    "zh-TW": "「請來領取送洗的衣物。本店月底歇業。」\n\n{name}沒送衣服去洗。他正要回訊息說傳錯了，那個號碼就打來了。\n「是{name}吧？這件西裝裡有你的名字啊。」\n\n是媽媽在昌原常去的洗衣店老闆娘。電話那頭傳來衣架滑動的喀啦聲。\n「你去面試穿的那套。內袋旁邊用藍線繡著你的名字。」\n\n搬來首爾前，他把西裝送去了店裡。媽媽以為他帶走了，他以為媽媽領回去了。\n\n「要不要請你爸順路來拿？他就在店門口搭公車啊。」"
   },
   "coat_address": {
     "ko": "“제가 서울에서 받을게요. 주소 불러 드릴게요.”",
@@ -182,18 +182,18 @@
     "zh-TW": "「我爸這陣子住院了。」\n「很嚴重嗎？」\n\n他想起爸爸剝了顆橘子，分給他一半。指甲縫裡全是白色的橘絡。\n「我去看他，還一起吃了顆橘子。西裝麻煩您寄給我吧。」"
   },
   "coat_visit1": {
-    "ko": "“아버지 입원하셔서요. 저한테 보내 주세요.”\n“그래. 서울 어디로?”\n\n강남 가면 제일 먼저 모시겠다고 했을 때 아버지는 “니 살 데부터 챙겨라” 하셨다. 민준은 지금 사는 동네 이름부터 또박또박 불러 줬다.",
-    "en": "“He’s in the hospital. Could you send it to me?”\n“Of course. Where in Seoul?”\n\nWhen Minjun had promised his father he’d be his first guest in Gangnam, Dad had told him to find a place of his own first. Minjun carefully pronounced the name of the neighborhood where he lived now.",
-    "ja": "「父は入院中なので、僕に送ってください」\n「そう。ソウルのどこ？」\n\n江南に行ったら真っ先に連れていくと言ったとき、父はまず自分の住むところを何とかしろと言った。ミンジュンは今住んでいる町の名前から、一音ずつはっきり伝えた。",
-    "zh-CN": "“我爸住院了，麻烦您寄给我吧。”\n“好。首尔哪儿？”\n\n他说搬去江南就先接爸爸过去，爸爸却叫他先把自己住的地方安顿好。敏俊一字一顿，先报了现在住的街区名。",
-    "zh-TW": "「我爸住院了，麻煩您寄給我吧。」\n「好。首爾哪裡？」\n\n他說搬去江南就先接爸爸過去，爸爸卻叫他先把自己住的地方安頓好。敏俊一字一句，先報了現在住的地區名。"
+    "ko": "“아버지 입원하셔서요. 저한테 보내 주세요.”\n“그래. 서울 어디로?”\n\n강남 가면 제일 먼저 모시겠다고 했을 때 아버지는 “니 살 데부터 챙겨라” 하셨다. {name}은 지금 사는 동네 이름부터 또박또박 불러 줬다.",
+    "en": "“He’s in the hospital. Could you send it to me?”\n“Of course. Where in Seoul?”\n\nWhen {name} had promised his father he’d be his first guest in Gangnam, Dad had told him to find a place of his own first. {name} carefully pronounced the name of the neighborhood where he lived now.",
+    "ja": "「父は入院中なので、僕に送ってください」\n「そう。ソウルのどこ？」\n\n江南に行ったら真っ先に連れていくと言ったとき、父はまず自分の住むところを何とかしろと言った。{name}は今住んでいる町の名前から、一音ずつはっきり伝えた。",
+    "zh-CN": "“我爸住院了，麻烦您寄给我吧。”\n“好。首尔哪儿？”\n\n他说搬去江南就先接爸爸过去，爸爸却叫他先把自己住的地方安顿好。{name}一字一顿，先报了现在住的街区名。",
+    "zh-TW": "「我爸住院了，麻煩您寄給我吧。」\n「好。首爾哪裡？」\n\n他說搬去江南就先接爸爸過去，爸爸卻叫他先把自己住的地方安頓好。{name}一字一句，先報了現在住的地區名。"
   },
   "coat_visit2": {
-    "ko": "“아버지 병원에 계세요.”\n“아이고. 식사는 좀 하셔?”\n\n밥은 먹었다고 하셨다. 민준이 따라 드린 물은 두 시간이 지나도록 종이컵에 반 넘게 남아 있었다.\n“드셨대요. 양복은 저한테 부쳐 주세요.”",
-    "en": "“Dad’s in the hospital.”\n“Oh dear. Is he eating?”\n\nHis father had said he’d eaten. Two hours after Minjun poured him some water, the paper cup was still more than half full.\n“He said he’d had a meal. Could you send the suit to me?”",
+    "ko": "“아버지 병원에 계세요.”\n“아이고. 식사는 좀 하셔?”\n\n밥은 먹었다고 하셨다. {name}이 따라 드린 물은 두 시간이 지나도록 종이컵에 반 넘게 남아 있었다.\n“드셨대요. 양복은 저한테 부쳐 주세요.”",
+    "en": "“Dad’s in the hospital.”\n“Oh dear. Is he eating?”\n\nHis father had said he’d eaten. Two hours after {name} poured him some water, the paper cup was still more than half full.\n“He said he’d had a meal. Could you send the suit to me?”",
     "ja": "「父は病院にいます」\n「まあ。ご飯は食べられてるの？」\n\n食べたと父は言った。二時間そばにいて、口にするのを見たのは紙コップの水だけだ。帰るときも半分以上残っていた。\n「食べたって言ってました。背広は僕に送ってください」",
-    "zh-CN": "“我爸在医院。”\n“哎哟，饭还吃得下吗？”\n\n爸爸说吃过了。敏俊坐了两个小时，只见他碰过那杯水。走时纸杯里还剩大半杯。\n“他说吃过了。西装麻烦寄给我吧。”",
-    "zh-TW": "「我爸在醫院。」\n「哎呀，飯還吃得下嗎？」\n\n爸爸說吃過了。敏俊坐了兩個鐘頭，只見他碰過那杯水。離開時紙杯裡還剩大半杯。\n「他說吃過了。西裝麻煩寄給我吧。」"
+    "zh-CN": "“我爸在医院。”\n“哎哟，饭还吃得下吗？”\n\n爸爸说吃过了。{name}坐了两个小时，只见他碰过那杯水。走时纸杯里还剩大半杯。\n“他说吃过了。西装麻烦寄给我吧。”",
+    "zh-TW": "「我爸在醫院。」\n「哎呀，飯還吃得下嗎？」\n\n爸爸說吃過了。{name}坐了兩個鐘頭，只見他碰過那杯水。離開時紙杯裡還剩大半杯。\n「他說吃過了。西裝麻煩寄給我吧。」"
   },
   "coat_visit3": {
     "ko": "“아버지 병원에 계셔서요.”\n“니도 창원 왔다 갔겠네. 얼굴은 보고 갔어?”\n\n코트 주머니에서 손가락에 들러붙던 병원 방문 스티커가 생각났다.\n“병원까진 갔어요.”\n\n아주머니가 잠시 말이 없었다.\n“그럼 내가 택배로 부쳐 줄게.”",
@@ -224,11 +224,11 @@
     "zh-TW": "問名字是誰繡的"
   },
   "coat_0": {
-    "ko": "“집에서 입는 건 이거 하나예요. 빨아도 아침이면 마르거든요.”\n“그렇게 자주 빨면 목 다 늘어날 텐데. 뒤집어서 망에 넣어라. 지퍼 달린 거랑 같이 돌리지 말고.”\n\n민준은 티셔츠 목둘레에 검지를 걸어 봤다. 손을 뗐는데도 한쪽이 축 늘어져 있었다.\n“아주머니, 이거 벌써 늘어난 건요?”",
-    "en": "“I wear the same T-shirt at home every day. If I wash it at night it’s dry by morning.”\n“You’ll stretch the neck out. Turn it inside out and use a wash bag. Keep it away from zippers.”\n\nMinjun hooked a finger under the collar. Even after he let go, one side sagged.\n“What if it’s already stretched?”",
+    "ko": "“집에서 입는 건 이거 하나예요. 빨아도 아침이면 마르거든요.”\n“그렇게 자주 빨면 목 다 늘어날 텐데. 뒤집어서 망에 넣어라. 지퍼 달린 거랑 같이 돌리지 말고.”\n\n{name}은 티셔츠 목둘레에 검지를 걸어 봤다. 손을 뗐는데도 한쪽이 축 늘어져 있었다.\n“아주머니, 이거 벌써 늘어난 건요?”",
+    "en": "“I wear the same T-shirt at home every day. If I wash it at night it’s dry by morning.”\n“You’ll stretch the neck out. Turn it inside out and use a wash bag. Keep it away from zippers.”\n\n{name} hooked a finger under the collar. Even after he let go, one side sagged.\n“What if it’s already stretched?”",
     "ja": "「家じゃこのＴシャツ一枚ですよ。洗っても朝には乾くから」\n「そんなに洗ったら首が伸びるよ。裏返してネットに入れなさい。ファスナーのついたものと一緒に洗わないでね」\n\n襟に指を引っかけて離しても、片側がだらりと下がったままだった。\n「おばさん、もう伸びてたら？」",
-    "zh-CN": "“在家我就穿这件T恤。晚上洗，早上就干了。”\n“洗这么勤，领口都松了吧。翻过来套个洗衣袋，别跟带拉链的一起洗。”\n\n敏俊用手指勾了勾领口。松开手，一边还是耷拉着。\n“阿姨，那已经松了怎么办？”",
-    "zh-TW": "「在家我就穿這件T恤。晚上洗，早上就乾了。」\n「這麼常洗，領口都鬆了吧。翻過來套個洗衣袋，別跟有拉鍊的一起洗。」\n\n敏俊用手指勾了勾領口。鬆開手，一邊還是垮著。\n「阿姨，那已經鬆了怎麼辦？」"
+    "zh-CN": "“在家我就穿这件T恤。晚上洗，早上就干了。”\n“洗这么勤，领口都松了吧。翻过来套个洗衣袋，别跟带拉链的一起洗。”\n\n{name}用手指勾了勾领口。松开手，一边还是耷拉着。\n“阿姨，那已经松了怎么办？”",
+    "zh-TW": "「在家我就穿這件T恤。晚上洗，早上就乾了。」\n「這麼常洗，領口都鬆了吧。翻過來套個洗衣袋，別跟有拉鍊的一起洗。」\n\n{name}用手指勾了勾領口。鬆開手，一邊還是垮著。\n「阿姨，那已經鬆了怎麼辦？」"
   },
   "coat_1": {
     "ko": "“제 이름은 누가 수놓은 거예요?”\n“니가 여기 앉아서 했잖아. 이름표 붙이면 빌린 옷 같다고. 매듭도 못 지으면서.”\n\n그제야 가게에 있던 빨간 플라스틱 의자가 생각났다. 아주머니가 바늘에 실을 꿰어 주실 때까지 양복을 무릎에 펴 놓고 앉아 있었다.",
@@ -427,25 +427,25 @@
     "zh-TW": "寄件人是昌原洗衣店的老闆娘。西裝對摺，摺的地方墊了捲紙，免得壓出摺痕。衣領背面還用線繫著店裡的號碼牌。"
   },
   "parcel_gosiwon": {
-    "ko": "고시원 방문을 열자 발치에 상자가 놓여 있었다. 맞은편 방 사람이 옆으로 비켜 지나갔다. 민준은 얼른 상자를 세워 방으로 들였다.",
-    "en": "His door at the gosiwon caught on a box. The tenant opposite had to turn sideways to get past. Minjun stood the box on end and hurried it inside.",
-    "ja": "下宿のドアを開けると、足元に箱があった。向かいの部屋の人が体を横にして通り抜けた。ミンジュンは慌てて箱を立てて部屋に入れた。",
-    "zh-CN": "考试院的房门一开，脚边就抵着个纸箱。对门的人侧着身才挤过去。敏俊赶紧把箱子竖起来搬进屋。",
-    "zh-TW": "考試院的房門一開，腳邊就抵著一只紙箱。對門的房客側身才擠得過去。敏俊趕緊把箱子豎起來搬進房裡。"
+    "ko": "고시원 방문을 열자 발치에 상자가 놓여 있었다. 맞은편 방 사람이 옆으로 비켜 지나갔다. {name}은 얼른 상자를 세워 방으로 들였다.",
+    "en": "His door at the gosiwon caught on a box. The tenant opposite had to turn sideways to get past. {name} stood the box on end and hurried it inside.",
+    "ja": "下宿のドアを開けると、足元に箱があった。向かいの部屋の人が体を横にして通り抜けた。{name}は慌てて箱を立てて部屋に入れた。",
+    "zh-CN": "考试院的房门一开，脚边就抵着个纸箱。对门的人侧着身才挤过去。{name}赶紧把箱子竖起来搬进屋。",
+    "zh-TW": "考試院的房門一開，腳邊就抵著一只紙箱。對門的房客側身才擠得過去。{name}趕緊把箱子豎起來搬進房裡。"
   },
   "parcel_oneroom": {
     "ko": "원룸 문 앞에 납작한 상자가 놓여 있었다. 식탁에 올리니 양쪽 끝이 다 삐져나왔다. 바닥에 내려놓고 테이프를 뜯었다.",
-    "en": "A flat box was waiting outside his studio. Both ends stuck out over the edge of his little table. Minjun sat down on the floor to peel off the tape.",
-    "ja": "ワンルームの玄関前に平たい箱が届いていた。テーブルに載せると両端がはみ出した。ミンジュンは床に座ってテープを剥がした。",
-    "zh-CN": "单间门口放着个扁纸箱，往小饭桌上一搁，两头都悬在外面。敏俊索性坐到地板上撕胶带。",
-    "zh-TW": "套房門前放了個扁紙箱，擱在小餐桌上，兩頭都懸在外面。敏俊乾脆坐到地板上拆膠帶。"
+    "en": "A flat box was waiting outside his studio. Both ends stuck out over the edge of his little table. {name} sat down on the floor to peel off the tape.",
+    "ja": "ワンルームの玄関前に平たい箱が届いていた。テーブルに載せると両端がはみ出した。{name}は床に座ってテープを剥がした。",
+    "zh-CN": "单间门口放着个扁纸箱，往小饭桌上一搁，两头都悬在外面。{name}索性坐到地板上撕胶带。",
+    "zh-TW": "套房門前放了個扁紙箱，擱在小餐桌上，兩頭都懸在外面。{name}乾脆坐到地板上拆膠帶。"
   },
   "parcel_villa": {
-    "ko": "택배 기사가 보낸 사진에 현관문이 두 개 찍혔다. 민준은 빌라 계단을 올라가다 웃었다. 옆집에서 내놓은 우산이 쓰러지면서 상자 위에 딱 걸쳐 있었다.",
-    "en": "The delivery photo showed two front doors. Halfway up the stairs of his low-rise, Minjun laughed. His neighbor’s umbrella had tipped over and landed squarely across the box.",
-    "ja": "配達の写真には玄関が二軒分写っていた。アパートの階段を上りながらミンジュンは笑った。隣の家の傘が倒れて、ちょうど箱の上に引っかかっていた。",
-    "zh-CN": "送货照片里拍进了两扇门。敏俊爬上公寓楼的楼梯，忍不住笑了。邻居放在门口的伞倒了，正好横在纸箱上。",
-    "zh-TW": "送貨照片裡拍到了兩扇門。敏俊走上公寓樓梯，忍不住笑了。隔壁擱在門外的傘倒了，正好橫在紙箱上。"
+    "ko": "택배 기사가 보낸 사진에 현관문이 두 개 찍혔다. {name}은 빌라 계단을 올라가다 웃었다. 옆집에서 내놓은 우산이 쓰러지면서 상자 위에 딱 걸쳐 있었다.",
+    "en": "The delivery photo showed two front doors. Halfway up the stairs of his low-rise, {name} laughed. His neighbor’s umbrella had tipped over and landed squarely across the box.",
+    "ja": "配達の写真には玄関が二軒分写っていた。アパートの階段を上りながら{name}は笑った。隣の家の傘が倒れて、ちょうど箱の上に引っかかっていた。",
+    "zh-CN": "送货照片里拍进了两扇门。{name}爬上公寓楼的楼梯，忍不住笑了。邻居放在门口的伞倒了，正好横在纸箱上。",
+    "zh-TW": "送貨照片裡拍到了兩扇門。{name}走上公寓樓梯，忍不住笑了。隔壁擱在門外的傘倒了，正好橫在紙箱上。"
   },
   "parcel_apartment": {
     "ko": "아파트 현관 앞에 놓인 상자에 동과 호수가 두 번 적혀 있었다. 인쇄된 송장 위에 한 번, 그 옆에 굵은 매직으로 한 번 더.",
@@ -462,25 +462,25 @@
     "zh-TW": "回到家，昌原寄來的扁紙箱已經到了。"
   },
   "parcel_0": {
-    "ko": "양복 밑에 세탁망이 하나 깔려 있었다. 지퍼 손잡이에 종이가 달려 있었다. ‘이건 티셔츠 빨 때. 늘어난 건 나도 못 고친다.’\n\n민준은 소리 내서 웃었다. 망을 펴 보니 지금 입은 티셔츠 한 장이 딱 들어갈 크기였다.",
-    "en": "Under the suit was a mesh laundry bag with a note tied to the zipper. “For your T-shirt. Even I can’t fix a stretched collar.”\n\nMinjun laughed out loud. He shook out the bag. Just room for the shirt he had on.",
-    "ja": "背広の下に洗濯ネットが一枚。ファスナーの引き手に紙がついていた。「これはＴシャツ用。もう伸びたのは私にも直せないよ」\n\nミンジュンは声を上げて笑った。広げてみると、今着ているＴシャツがちょうど一枚入る大きさだった。",
-    "zh-CN": "西装底下垫着个洗衣袋，拉链头上系了张纸条。“洗T恤用的。领口已经松了的，我也没辙。”\n\n敏俊笑出了声。抖开一看，刚好够装下身上这件T恤。",
-    "zh-TW": "西裝底下墊著個洗衣袋，拉鍊頭上繫了張紙條。「洗Ｔ恤用的。領口已經鬆掉的，我也沒轍。」\n\n敏俊笑出聲來。攤開一看，剛好裝得下身上這件Ｔ恤。"
+    "ko": "양복 밑에 세탁망이 하나 깔려 있었다. 지퍼 손잡이에 종이가 달려 있었다. ‘이건 티셔츠 빨 때. 늘어난 건 나도 못 고친다.’\n\n{name}은 소리 내서 웃었다. 망을 펴 보니 지금 입은 티셔츠 한 장이 딱 들어갈 크기였다.",
+    "en": "Under the suit was a mesh laundry bag with a note tied to the zipper. “For your T-shirt. Even I can’t fix a stretched collar.”\n\n{name} laughed out loud. He shook out the bag. Just room for the shirt he had on.",
+    "ja": "背広の下に洗濯ネットが一枚。ファスナーの引き手に紙がついていた。「これはＴシャツ用。もう伸びたのは私にも直せないよ」\n\n{name}は声を上げて笑った。広げてみると、今着ているＴシャツがちょうど一枚入る大きさだった。",
+    "zh-CN": "西装底下垫着个洗衣袋，拉链头上系了张纸条。“洗T恤用的。领口已经松了的，我也没辙。”\n\n{name}笑出了声。抖开一看，刚好够装下身上这件T恤。",
+    "zh-TW": "西裝底下墊著個洗衣袋，拉鍊頭上繫了張紙條。「洗Ｔ恤用的。領口已經鬆掉的，我也沒轍。」\n\n{name}笑出聲來。攤開一看，剛好裝得下身上這件Ｔ恤。"
   },
   "parcel_1": {
-    "ko": "안주머니 옆에 파란 글씨로 ‘민준’. ‘민’ 자는 손톱만 한데 ‘준’ 자는 옆으로 길게 누웠다. 손끝으로 짚어 보니 마지막 획에 밥풀만 한 매듭이 세 개나 잡혔다.",
-    "en": "There by the inside pocket was his name in blue. The first syllable was the size of a fingernail. The second sprawled sideways. His fingertip found three knots the size of rice grains on that last stroke.",
-    "ja": "内ポケットの横に青い糸で縫った自分の名前があった。最初の字は爪ほどの大きさで、次の字は横に長く寝そべっていた。最後の一画を指でなぞると、米粒ほどの結び目が三つもあった。",
-    "zh-CN": "内袋旁用蓝线绣着他的名字。头一个字才指甲盖大，第二个字横着躺了下来。指尖顺着最后一笔摸过去，竟摸到三个米粒大的线结。",
-    "zh-TW": "內袋旁用藍線繡著他的名字。頭一個字才指甲片大，第二個字橫著躺了下來。指尖順著最後一筆摸過去，竟摸到三個米粒大的線結。"
+    "ko": "안주머니 옆에 파란 글씨로 ‘{name}’. {pair}‘{first}’ 자는 손톱만 한데 ‘{second}’ 자는 옆으로 길게 누웠다. {pair}손끝으로 짚어 보니 마지막 획에 밥풀만 한 매듭이 세 개나 잡혔다.",
+    "en": "There by the inside pocket was his name in blue. {pair}The first syllable was the size of a fingernail. The second sprawled sideways. {pair}His fingertip found three knots the size of rice grains on that last stroke.",
+    "ja": "内ポケットの横に青い糸で縫った自分の名前があった。{pair}最初の字は爪ほどの大きさで、次の字は横に長く寝そべっていた。最後の一画を指でなぞると、米粒ほどの結び目が三つもあった。{pair}",
+    "zh-CN": "内袋旁用蓝线绣着他的名字。{pair}头一个字才指甲盖大，第二个字横着躺了下来。指尖顺着最后一笔摸过去，竟摸到三个米粒大的线结。{pair}",
+    "zh-TW": "內袋旁用藍線繡著他的名字。{pair}頭一個字才指甲片大，第二個字橫著躺了下來。指尖順著最後一筆摸過去，竟摸到三個米粒大的線結。{pair}"
   },
   "parcel_end": {
-    "ko": "안주머니에서는 증명사진이 한 장 나왔다. 모서리 한쪽이 어깨까지 접혀 있었다. 정장을 처음 입은 민준이 눈을 잔뜩 뜨고 있었다. 사진관 아저씨가 졸려 보인다고 해서 애를 쓴 얼굴이었다.\n\n양복은 아직 맞았다. 팔을 뻗으면 소매가 손목 위로 조금 올라갔다.\n\n면접 보러 가던 날 아침, 아버지가 다 맨 넥타이를 굳이 풀었다. 매듭 바로 밑이 희게 닳아 있었다. 아버지는 긴 쪽을 손가락 두 마디쯤 당겨 놓고 다시 매 줬다. 닳은 데가 매듭 속으로 쏙 들어갔다.\n\n민준은 거울 속 자기한테 넥타이를 매 주듯 양손을 들어 봤다. 아버지가 먼저 당긴 게 이쪽이었나. 손을 엇갈렸다가 다시 풀었다.",
-    "en": "He found an ID photo in the inside pocket. One corner was folded down to his shoulder. There he was in his first suit, eyes wide. The photographer had told him he looked sleepy. He’d tried his best.\n\nThe suit still fit. When he reached out, the cuffs rode up just past his wrists.\n\nThe morning of his interview, his father had undone the tie Minjun had just knotted. A patch just below the knot had worn white. His father tugged the long end down about an inch and tied it again. The worn spot slipped neatly inside the knot.\n\nMinjun raised his hands as if to tie a tie for the man in the mirror. Was this the end Dad had pulled first? He crossed his hands and uncrossed them.",
-    "ja": "内ポケットから証明写真が一枚出てきた。角が片方、肩のところまで折れている。初めて背広を着たミンジュンが目を見開いていた。眠そうだと写真屋に言われて、精いっぱい開けた目だ。\n\n背広はまだ着られた。腕を伸ばすと袖口が手首の少し上まで上がった。\n\n面接の朝、父はせっかく結んだネクタイをほどいた。結び目のすぐ下が白く擦り切れていた。父が長い方を指二節分ほど引いて結び直すと、白いところがすっぽり結び目に隠れた。\n\n鏡の中の自分に結んでやるつもりで両手を上げた。父さんが先に引いたのはこっちだっけ。両手を交差させて、またほどいた。",
-    "zh-CN": "内袋里有张证件照，一个角折到了肩上。头一回穿西装的敏俊瞪大了眼睛。照相馆师傅说他看着困，他可使足了劲。\n\n西装还合身。手臂一伸，袖口就往手腕上方缩了一点。\n\n面试那天早上，爸爸偏把他刚打好的领带解开了。领结下边磨白了一小块。爸爸把长的那头往下扯了两指节，重新一打，磨白的地方恰好藏进了结里。\n\n敏俊举起双手，试着给镜子里的人打领带。爸先拉的是这头吗？两手交叉了一下，又松开了。",
-    "zh-TW": "內袋裡有張證件照，一角折到了肩膀。頭一回穿西裝的敏俊瞪大了眼睛。照相館老闆說他看起來一臉睏意，他可是拚命睜了。\n\n西裝還合身。手臂一伸，袖口就往手腕上方縮了一點。\n\n面試那天早上，爸爸偏把他剛打好的領帶解開了。領結下方磨白了一小塊。爸爸把長的那頭往下拉了兩指節，重新一打，磨白的地方剛好藏進了結裡。\n\n敏俊舉起雙手，試著替鏡子裡的人打領帶。爸先拉的是這頭嗎？雙手交叉了一下，又鬆開了。"
+    "ko": "안주머니에서는 증명사진이 한 장 나왔다. 모서리 한쪽이 어깨까지 접혀 있었다. 정장을 처음 입은 {name}이 눈을 잔뜩 뜨고 있었다. 사진관 아저씨가 졸려 보인다고 해서 애를 쓴 얼굴이었다.\n\n양복은 아직 맞았다. 팔을 뻗으면 소매가 손목 위로 조금 올라갔다.\n\n면접 보러 가던 날 아침, 아버지가 다 맨 넥타이를 굳이 풀었다. 매듭 바로 밑이 희게 닳아 있었다. 아버지는 긴 쪽을 손가락 두 마디쯤 당겨 놓고 다시 매 줬다. 닳은 데가 매듭 속으로 쏙 들어갔다.\n\n{name}은 거울 속 자기한테 넥타이를 매 주듯 양손을 들어 봤다. 아버지가 먼저 당긴 게 이쪽이었나. 손을 엇갈렸다가 다시 풀었다.",
+    "en": "He found an ID photo in the inside pocket. One corner was folded down to his shoulder. There he was in his first suit, eyes wide. The photographer had told him he looked sleepy. He’d tried his best.\n\nThe suit still fit. When he reached out, the cuffs rode up just past his wrists.\n\nThe morning of his interview, his father had undone the tie {name} had just knotted. A patch just below the knot had worn white. His father tugged the long end down about an inch and tied it again. The worn spot slipped neatly inside the knot.\n\n{name} raised his hands as if to tie a tie for the man in the mirror. Was this the end Dad had pulled first? He crossed his hands and uncrossed them.",
+    "ja": "内ポケットから証明写真が一枚出てきた。角が片方、肩のところまで折れている。初めて背広を着た{name}が目を見開いていた。眠そうだと写真屋に言われて、精いっぱい開けた目だ。\n\n背広はまだ着られた。腕を伸ばすと袖口が手首の少し上まで上がった。\n\n面接の朝、父はせっかく結んだネクタイをほどいた。結び目のすぐ下が白く擦り切れていた。父が長い方を指二節分ほど引いて結び直すと、白いところがすっぽり結び目に隠れた。\n\n鏡の中の自分に結んでやるつもりで両手を上げた。父さんが先に引いたのはこっちだっけ。両手を交差させて、またほどいた。",
+    "zh-CN": "内袋里有张证件照，一个角折到了肩上。头一回穿西装的{name}瞪大了眼睛。照相馆师傅说他看着困，他可使足了劲。\n\n西装还合身。手臂一伸，袖口就往手腕上方缩了一点。\n\n面试那天早上，爸爸偏把他刚打好的领带解开了。领结下边磨白了一小块。爸爸把长的那头往下扯了两指节，重新一打，磨白的地方恰好藏进了结里。\n\n{name}举起双手，试着给镜子里的人打领带。爸先拉的是这头吗？两手交叉了一下，又松开了。",
+    "zh-TW": "內袋裡有張證件照，一角折到了肩膀。頭一回穿西裝的{name}瞪大了眼睛。照相館老闆說他看起來一臉睏意，他可是拚命睜了。\n\n西裝還合身。手臂一伸，袖口就往手腕上方縮了一點。\n\n面試那天早上，爸爸偏把他剛打好的領帶解開了。領結下方磨白了一小塊。爸爸把長的那頭往下拉了兩指節，重新一打，磨白的地方剛好藏進了結裡。\n\n{name}舉起雙手，試著替鏡子裡的人打領帶。爸先拉的是這頭嗎？雙手交叉了一下，又鬆開了。"
   },
   "lost": {
     "ko": "낮 열두 시가 조금 지나 모르는 번호로 전화가 왔다. 대뜸 최재혁을 아느냐고 했다. 민준은 이번엔 무슨 얘기를 하려고 그러느냐고 되물었다.\n“아, 저도 당한 쪽이에요.”\n\n저쪽에서 종이 넘기는 소리가 났다. 여자 목소리였다. 마지막으로 재혁을 본 날을 찾고 있는데, 호텔에서 만난 게 맞냐고 물었다.\n\n“그걸 어떻게 아세요?” “제 번호 바로 위에 적혀 있던데요. 이름은 없이.”\n\n여자는 그날 애를 데리러 가야 해서 민준보다 먼저 들어갔다고 했다. 음료가 나오기도 전에 일어났다. 가는 길에 회전문에서 누굴 마주친 것 같긴 한데.\n“혹시 남색 옷 입으셨어요?”\n\n민준은 대답하기 전에 생각했다. 이 사람은 내가 입었던 옷을 아는데, 나는 저 사람에 대해 아는 게 하나도 없다. 민준은 전화를 귀에서 떼고 번호를 다시 봤다.",
@@ -3269,11 +3269,11 @@
     "zh-TW": "掛衣服時，他碰到昌原寄來的那套面試西裝。有東西沿著下襬滾了一截。手往左邊口袋一伸，手指一下就穿進了夾層。"
   },
   "pocket_night0": {
-    "ko": "어머니가 영수증 번호를 물으셨다. 어젯밤 11시 58분에 결제한 화면을 보내 드렸다. 문자 목록으로 돌아가니 그때 답을 못 한 병동 문자가 보였다.\n\n민준은 휴대폰을 엎어 놓고 의자에 걸쳐 둔 옷을 걷었다.",
-    "en": "His mother wanted to check the receipt number. He sent her the screenshot. Payment time, 11:58 the night before. Back in his inbox he saw the message from the ward he hadn’t answered in time.\n\nMinjun put his phone facedown and gathered the clothes off the chair.",
+    "ko": "어머니가 영수증 번호를 물으셨다. 어젯밤 11시 58분에 결제한 화면을 보내 드렸다. 문자 목록으로 돌아가니 그때 답을 못 한 병동 문자가 보였다.\n\n{name}은 휴대폰을 엎어 놓고 의자에 걸쳐 둔 옷을 걷었다.",
+    "en": "His mother wanted to check the receipt number. He sent her the screenshot. Payment time, 11:58 the night before. Back in his inbox he saw the message from the ward he hadn’t answered in time.\n\n{name} put his phone facedown and gathered the clothes off the chair.",
     "ja": "母から領収書の番号を確かめたいと連絡が来た。保存しておいた画面を送った。支払いは昨夜の十一時五十八分。受信一覧に戻ると、返事が間に合わなかった病棟からのメッセージが目に入った。\n\nスマホを伏せ、椅子に掛けてあった服を手に取った。",
-    "zh-CN": "妈妈发来消息，想核对一下收据编号。他把截图发了过去。付款时间是昨晚十一点五十八分。回到收件箱，他看见了那条没来得及回复的病房短信。\n\n敏俊把手机扣在桌上，收起搭在椅背上的衣服。",
-    "zh-TW": "媽媽傳訊息來，想核對收據編號。他把截圖傳了過去。付款時間是昨晚十一點五十八分。回到訊息列表，就看見那則沒來得及回覆的病房簡訊。\n\n敏俊把手機翻面擱下，收起掛在椅背上的衣服。"
+    "zh-CN": "妈妈发来消息，想核对一下收据编号。他把截图发了过去。付款时间是昨晚十一点五十八分。回到收件箱，他看见了那条没来得及回复的病房短信。\n\n{name}把手机扣在桌上，收起搭在椅背上的衣服。",
+    "zh-TW": "媽媽傳訊息來，想核對收據編號。他把截圖傳了過去。付款時間是昨晚十一點五十八分。回到訊息列表，就看見那則沒來得及回覆的病房簡訊。\n\n{name}把手機翻面擱下，收起掛在椅背上的衣服。"
   },
   "pocket_night1": {
     "ko": "지갑에 신분증이 없었다. 어젯밤 병원에서 접수할 때 꺼낸 게 마지막이었다. 병원에 전화하려다 의자에 걸쳐 둔 옷을 털어 봤다. 신분증이 바닥에 떨어졌다.",
@@ -3283,11 +3283,11 @@
     "zh-TW": "皮夾裡找不到身分證。上次拿出來還是昨晚看夜診掛號的時候。正想打電話問醫院，他先抖了抖椅背上的衣服。身分證掉到了地上。"
   },
   "pocket_night2": {
-    "ko": "병동에서 전화가 오면 못 들을까 봐 벨소리를 끝까지 키워 뒀다. 의자에 걸린 옷을 걷다 말고 첫 신호에 전화를 받았다.\n\n“안녕하세요. 고객님께 딱 맞는 요금제를…”\n\n민준은 전화를 끊고 의자에서 흘러내린 옷을 다시 주워 들었다.",
-    "en": "He’d turned his ringer all the way up in case the ward called. Sorting through his clothes, he picked up on the first ring.\n\n“Hello! We have just the phone plan for…”\n\nMinjun hung up and picked up the clothes that had slipped off the chair.",
-    "ja": "病棟からの電話を聞き逃さないよう着信音を最大にしておいた。服を片づけていたら電話が鳴った。一度で出た。\n\n「お客様にぴったりの料金プランを……」\n\nミンジュンは電話を切り、椅子から滑り落ちた服を拾い直した。",
-    "zh-CN": "怕漏接病房的电话，他把铃声音量调到了最大。收拾衣服时手机一响，他立刻接了。\n\n“您好，我们有一款特别适合您的手机套餐……”\n\n敏俊挂了电话，捡起从椅背滑落的衣服。",
-    "zh-TW": "怕漏接病房的電話，他把鈴聲調到最大。收拾衣服時手機才響了一聲，他就接了。\n\n「您好，這裡有個很適合您的資費方案……」\n\n敏俊掛掉電話，撿起從椅背滑落的衣服。"
+    "ko": "병동에서 전화가 오면 못 들을까 봐 벨소리를 끝까지 키워 뒀다. 의자에 걸린 옷을 걷다 말고 첫 신호에 전화를 받았다.\n\n“안녕하세요. 고객님께 딱 맞는 요금제를…”\n\n{name}은 전화를 끊고 의자에서 흘러내린 옷을 다시 주워 들었다.",
+    "en": "He’d turned his ringer all the way up in case the ward called. Sorting through his clothes, he picked up on the first ring.\n\n“Hello! We have just the phone plan for…”\n\n{name} hung up and picked up the clothes that had slipped off the chair.",
+    "ja": "病棟からの電話を聞き逃さないよう着信音を最大にしておいた。服を片づけていたら電話が鳴った。一度で出た。\n\n「お客様にぴったりの料金プランを……」\n\n{name}は電話を切り、椅子から滑り落ちた服を拾い直した。",
+    "zh-CN": "怕漏接病房的电话，他把铃声音量调到了最大。收拾衣服时手机一响，他立刻接了。\n\n“您好，我们有一款特别适合您的手机套餐……”\n\n{name}挂了电话，捡起从椅背滑落的衣服。",
+    "zh-TW": "怕漏接病房的電話，他把鈴聲調到最大。收拾衣服時手機才響了一聲，他就接了。\n\n「您好，這裡有個很適合您的資費方案……」\n\n{name}掛掉電話，撿起從椅背滑落的衣服。"
   },
   "pocket_lift": {
     "ko": "서울역에서 엘리베이터를 거꾸로 탔던 그 아저씨도 이랬다. 그땐 아들이 아버지 손가락을 도로 밀어 넣어 드렸다.",
@@ -3297,11 +3297,11 @@
     "zh-TW": "在首爾站跟他一起搭錯方向的那位大叔也是這樣。那次是兒子幫爸爸把手指按回去的。"
   },
   "pocket_supper": {
-    "ko": "“니가 꿰맨 건 이쪽이고.” 서울역에서 국숫집을 알려 드린 아저씨도 반대쪽은 멀쩡했다. 민준은 오른쪽 주머니에도 손가락을 넣어 봤다. 이쪽은 괜찮네.",
-    "en": "“You sewed up this one.” The man he’d pointed to the noodle shop at Seoul Station had one good pocket too. Minjun tried his right pocket with a finger. Still holding.",
+    "ko": "“니가 꿰맨 건 이쪽이고.” 서울역에서 국숫집을 알려 드린 아저씨도 반대쪽은 멀쩡했다. {name}은 오른쪽 주머니에도 손가락을 넣어 봤다. 이쪽은 괜찮네.",
+    "en": "“You sewed up this one.” The man he’d pointed to the noodle shop at Seoul Station had one good pocket too. {name} tried his right pocket with a finger. Still holding.",
     "ja": "「お前が縫ったのはこっちだろ」ソウル駅で麺屋の場所を教えたおじさんも、反対側は無事だった。右のポケットにも指を入れてみた。こっちは大丈夫だ。",
-    "zh-CN": "“你缝的是这边。”首尔站那位问面馆在哪儿的大叔，另一边口袋也是好的。敏俊往右兜里探了探。这边没事。",
-    "zh-TW": "「你縫的是這邊。」首爾站那位問麵店在哪裡的大叔，另一邊口袋也是好的。敏俊往右邊口袋探了探。這邊沒事。"
+    "zh-CN": "“你缝的是这边。”首尔站那位问面馆在哪儿的大叔，另一边口袋也是好的。{name}往右兜里探了探。这边没事。",
+    "zh-TW": "「你縫的是這邊。」首爾站那位問麵店在哪裡的大叔，另一邊口袋也是好的。{name}往右邊口袋探了探。這邊沒事。"
   },
   "pocket_sew": {
     "ko": "뜯어진 데가 두 마디는 됐다. 티셔츠 목 늘어났다고 했을 때는 세탁소 아주머니가 대번에 빨래하는 법부터 알려 주셨는데. 그 가게는 벌써 문을 닫았다.",
@@ -3318,11 +3318,11 @@
     "zh-TW": "他掀開衣襟看了眼內袋旁邊。歪歪扭扭的藍字一針都沒鬆，倒是看起來好好的外口袋先破了。"
   },
   "pocket_end": {
-    "ko": "양복을 거꾸로 들고 흔들자 구멍으로 갈색 단추가 떨어졌다. 아버지 재킷 단추였다.\n\n면접 날 아침, 양복 윗단추가 없어진 걸 보고 아버지가 가위를 가져왔다.\n“맨 밑에 거는 원래 안 잠근다.”\n\n아랫단추를 잘라 위로 옮겨 달고는 당신 옷에서 단추 하나를 떼어 민준의 주머니에 넣어 주셨다.\n“정 신경 쓰이면 이거라도 달아라. 늦겠다. 가라.”\n\n맨 아래엔 아직도 검은 실 두 가닥만 나와 있었다.",
-    "en": "He held the jacket upside down and shook it. A brown button fell through the hole. It was from his father’s jacket.\n\nThe morning of his interview, his father had seen the top button missing and fetched the scissors.\n“You never do up the bottom one anyway.”\n\nHe’d moved the bottom button up, cut one off his own jacket and slipped it into Minjun’s pocket.\n“If it really bothers you, use this one. You’ll be late. Go on.”\n\nTwo ends of black thread still marked the empty spot at the bottom.",
-    "ja": "背広を逆さにして振ると、穴から茶色いボタンが落ちた。父の上着のボタンだった。\n\n面接の朝、上のボタンがないのに気づいた父がはさみを持ってきた。\n「一番下はどうせ留めないんだ」\n\n下のボタンを上に付け替えると、自分の上着から一つ切り取ってミンジュンのポケットに入れた。\n「どうしても気になるならこれをつけろ。遅れるぞ。行ってこい」\n\n一番下にはまだ黒い糸が二本だけ出ていた。",
-    "zh-CN": "他把西装倒过来抖了抖，一颗棕色扣子从破洞里掉了出来。是爸爸外套上的扣子。\n\n面试那天早上，爸爸发现西装最上面的扣子不见了，拿来了剪刀。\n“最底下那颗本来就不用扣。”\n\n他把底下那颗剪下来缝到上面，又从自己外套上剪了一颗塞进敏俊兜里。\n“实在在意就缝上这个。快迟到了，走吧。”\n\n最底下还是只有两根黑线头。",
-    "zh-TW": "他把西裝倒過來抖了抖，一顆咖啡色鈕扣從破洞裡掉了出來。是爸爸外套上的鈕扣。\n\n面試那天早上，爸爸發現西裝最上面的鈕扣不見了，拿來剪刀。\n「最下面那顆本來就不用扣。」\n\n爸爸把底下那顆剪下來縫到上面，又從自己外套剪了一顆塞進敏俊口袋裡。\n「真那麼在意就縫這顆。快遲到了，走吧。」\n\n最下面還是只有兩截黑線頭。"
+    "ko": "양복을 거꾸로 들고 흔들자 구멍으로 갈색 단추가 떨어졌다. 아버지 재킷 단추였다.\n\n면접 날 아침, 양복 윗단추가 없어진 걸 보고 아버지가 가위를 가져왔다.\n“맨 밑에 거는 원래 안 잠근다.”\n\n아랫단추를 잘라 위로 옮겨 달고는 당신 옷에서 단추 하나를 떼어 {name}의 주머니에 넣어 주셨다.\n“정 신경 쓰이면 이거라도 달아라. 늦겠다. 가라.”\n\n맨 아래엔 아직도 검은 실 두 가닥만 나와 있었다.",
+    "en": "He held the jacket upside down and shook it. A brown button fell through the hole. It was from his father’s jacket.\n\nThe morning of his interview, his father had seen the top button missing and fetched the scissors.\n“You never do up the bottom one anyway.”\n\nHe’d moved the bottom button up, cut one off his own jacket and slipped it into {name}’s pocket.\n“If it really bothers you, use this one. You’ll be late. Go on.”\n\nTwo ends of black thread still marked the empty spot at the bottom.",
+    "ja": "背広を逆さにして振ると、穴から茶色いボタンが落ちた。父の上着のボタンだった。\n\n面接の朝、上のボタンがないのに気づいた父がはさみを持ってきた。\n「一番下はどうせ留めないんだ」\n\n下のボタンを上に付け替えると、自分の上着から一つ切り取って{name}のポケットに入れた。\n「どうしても気になるならこれをつけろ。遅れるぞ。行ってこい」\n\n一番下にはまだ黒い糸が二本だけ出ていた。",
+    "zh-CN": "他把西装倒过来抖了抖，一颗棕色扣子从破洞里掉了出来。是爸爸外套上的扣子。\n\n面试那天早上，爸爸发现西装最上面的扣子不见了，拿来了剪刀。\n“最底下那颗本来就不用扣。”\n\n他把底下那颗剪下来缝到上面，又从自己外套上剪了一颗塞进{name}兜里。\n“实在在意就缝上这个。快迟到了，走吧。”\n\n最底下还是只有两根黑线头。",
+    "zh-TW": "他把西裝倒過來抖了抖，一顆咖啡色鈕扣從破洞裡掉了出來。是爸爸外套上的鈕扣。\n\n面試那天早上，爸爸發現西裝最上面的鈕扣不見了，拿來剪刀。\n「最下面那顆本來就不用扣。」\n\n爸爸把底下那顆剪下來縫到上面，又從自己外套剪了一顆塞進{name}口袋裡。\n「真那麼在意就縫這顆。快遲到了，走吧。」\n\n最下面還是只有兩截黑線頭。"
   },
   "pocket_a": {
     "ko": "터진 주머니를 꿰맨다",
@@ -3340,7 +3340,7 @@
   },
   "pocket_0": {
     "ko": "다 꿰매고 보니 손가락 두 개밖에 안 들어갔다. 방금 넣은 실을 한 땀씩 끊었다.\n\n이번엔 주머니를 뒤집어 터진 솔기만 맞대고 꿰맸다. 갈색 단추를 넣고 몇 번 흔들었다. 손을 넣자 금방 집혔다.",
-    "en": "He finished sewing. Only two fingers fit. Minjun snipped the stitches out one by one.\n\nThis time he turned the pocket inside out and stitched just the torn edges together. He dropped the button in and shook the jacket. When he reached in, the button was right there.",
+    "en": "He finished sewing. Only two fingers fit. {name} snipped the stitches out one by one.\n\nThis time he turned the pocket inside out and stitched just the torn edges together. He dropped the button in and shook the jacket. When he reached in, the button was right there.",
     "ja": "縫い終わると指が二本しか入らなかった。縫ったばかりの糸を一針ずつ切った。\n\n今度は袋を引き出し、ほつれた縫い目だけを合わせて縫った。茶色いボタンを入れて振ってみた。手を入れるとすぐにつまめた。",
     "zh-CN": "缝完一试，只伸得进两根手指。他把刚缝好的线一针针剪断。\n\n这回他把口袋翻出来，只对准开线的两边缝。放进棕色扣子，抖了几下。手一伸进去就捏住了。",
     "zh-TW": "縫完一試，只伸得進兩根手指。他把剛縫好的線一針一針剪斷。\n\n這回他把口袋翻出來，只把脫線的兩邊對齊縫好。放進咖啡色鈕扣，抖了幾下。手一伸進去就捏到了。"
