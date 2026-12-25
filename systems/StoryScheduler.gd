@@ -236,6 +236,9 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	if conditions.get("orthodox_at_least_tied", false) and GameState.route_orthodox < GameState.route_unorthodox:
 		return false
+	# Old saves may carry a route flag even after the player changed paths.
+	if conditions.has("player_route") and GameState.player_route != conditions.player_route:
+		return false
 	if conditions.has("tendency") and GameState.tendency_realized != conditions.tendency:
 		return false
 	if conditions.get("unless_daeun_ended", false) and VISITS.daeun_ended():

@@ -130,8 +130,14 @@ def scheduled_sections():
                 label += f" · 순자산 {row['when']['min_assets'] // 100_000_000}억 원 이상"
             if row["id"] == "arc_36_body_signal":
                 label = f"161주 · 놓친 경우 {label}"
+            if "jaehyuk_scammed" in row["when"].get("all", []):
+                label += " · 재혁이 연락을 끊고 사기 피해를 확인한 뒤"
             if slot == "asset_milestones":
                 cond = row["when"]
+                if "player_route" in cond:
+                    label += f" · {cond['player_route']}"
+                if "assets_below" in cond:
+                    label += f" · 순자산 {cond['assets_below']:,}원 미만"
                 if "arc_final_stretch_seen" in cond.get("all", []):
                     label += " · 20억 장면 이후"
                 if "daeun_let_her_go" in cond.get("all", []):

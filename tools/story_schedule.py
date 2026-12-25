@@ -64,7 +64,7 @@ def name(key):
 def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
-        "first_line", "closed_visit", "full_run", "tendency", "any_of", "unless_daeun_ended", "unless_sangchul_closed", "min_assets", "assets_below", "housing",
+        "first_line", "closed_visit", "full_run", "player_route", "tendency", "any_of", "unless_daeun_ended", "unless_sangchul_closed", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read", "choice_receipt", "unmet",
         "unless_finale_locked", "unless_w220_reserved", "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week", "guarantee_reserved",
@@ -161,6 +161,8 @@ def validate_conditions(conditions, where, *, alternative=False):
             require(name(conditions[field]), where + " " + field)
     require(not {"housing", "exclude_housing"} <= conditions.keys(), where + " conflicting housing filters")
     require(type(conditions.get("full_run", False)) is bool, where + " full_run")
+    if "player_route" in conditions:
+        require(conditions["player_route"] in ("none", "직장형", "투자형", "창업형"), where + " player route")
     require(conditions.get("tendency", "") in ("", "career", "invest", "found"),
             where + " tendency")
     if "any_of" in conditions:
@@ -603,6 +605,8 @@ def legacy_pick(rows, state, *, father_passed=None, finale_locked=None):
         if "min_route_total" in c and state.route_orthodox + state.route_unorthodox < c["min_route_total"]:
             return False
         if c.get("orthodox_at_least_tied") and state.route_orthodox < state.route_unorthodox:
+            return False
+        if "player_route" in c and c["player_route"] != state.player_route:
             return False
         if "tendency" in c and c["tendency"] != getattr(state, "tendency_realized", ""):
             return False

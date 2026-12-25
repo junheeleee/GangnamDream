@@ -9301,12 +9301,6 @@ func _next_arc_id(
 			and not f.get("arc_jaehyuk_standup_seen", false):
 		return "arc_jaehyuk_04c_stand_up"
 
-	# ── 사기 당한 다음 날 — 재기 이벤트 직전 내적 독백 ──
-	if t >= 120 and f.get("arc_jaehyuk_ghost_seen", false) \
-			and f.get("jaehyuk_scammed", false) \
-			and not f.get("arc_after_scam_seen", false):
-		return "arc_after_scam"
-
 	var isolation_id := STORY_SCHEDULER.pick("wealth_isolation", t, f, {"father_passed": father_is_passed})
 	if not isolation_id.is_empty():
 		return isolation_id
@@ -9316,16 +9310,6 @@ func _next_arc_id(
 		if not preview_only:
 			GameState.flags.erase("just_quit_job")
 		return resignation_id
-
-	# ── 막판 한 방 — 마지막 해 선언 뒤, 6개월 카운트다운 전의 짧은 창. ──
-	if t >= 205 and t <= 215 \
-			and f.get("arc_37_reckoning_seen", false) \
-			and f.get("arc_final_year_start_seen", false) \
-			and GameState.player_route == CHAPTER5_CAUSAL_ROUTE.ENTRY_PLAYER_ROUTE \
-			and f.get("route_invest", false) \
-			and GameState.get_total_asset_value() < 2_800_000_000.0 \
-			and not f.get("arc_late_game_push_seen", false):
-		return "arc_late_game_push"
 
 	var milestone_id := STORY_SCHEDULER.pick("asset_milestones", t, f, {"father_passed": father_is_passed})
 	if not milestone_id.is_empty():

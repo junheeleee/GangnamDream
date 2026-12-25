@@ -52,6 +52,7 @@ func _ready() -> void:
 	_check_race_return()
 	_check_hanbit_recruitment()
 	_check_spring_meetings()
+	_check_scam_and_final_investment()
 	_check_asset_milestones()
 	_check_jaehyuk_approach()
 	_check_jaehyuk_investment_order()
@@ -2031,6 +2032,55 @@ func _check_spring_meetings() -> void:
 		_expect(SCHEDULE.pick("jiyeon_promises", week+1, flags), "arc_y1_jiyeon_last_table", "next Friday %d" % week)
 		_expect(SCHEDULE.pick("jiyeon_promises", week+2, flags), "", "no second invitation")
 		reads.clear()
+
+
+func _check_scam_and_final_investment() -> void:
+	const LOSS := "wealth_isolation"
+	const ASSETS := "asset_milestones"
+	const PUSH := "arc_late_game_push"
+	const FIRST := "arc_almost_there"
+	var ctx := {"father_passed": false}
+	var original_route = GameState.player_route
+	var original_money = GameState.money
+	var original_cast = GameState.cast
+	GameState.money += 2_799_999_999 - GameState.get_total_asset_value()
+	var scammed := {"arc_jaehyuk_ghost_seen": true, "jaehyuk_scammed": true}
+	_expect(SCHEDULE.pick(LOSS, 119, scammed, ctx), "arc_money_loneliness", "before scam reflection")
+	for week in [120, 240]:
+		_expect(SCHEDULE.pick(LOSS, week, scammed, ctx), "arc_after_scam", "loss before wealth")
+	for key in scammed:
+		var partial := scammed.duplicate()
+		partial.erase(key)
+		_expect(SCHEDULE.pick(LOSS, 120, partial, ctx), "arc_money_loneliness", "missing " + key)
+	scammed.arc_after_scam_seen = true
+	_expect(SCHEDULE.pick(LOSS, 120, scammed, {"father_passed": true}),
+			"arc_money_loneliness_father_passed", "loss already read")
+
+	var ready := {"arc_37_reckoning_seen": true, "arc_final_year_start_seen": true, "route_invest": true}
+	GameState.cast = {}
+	for route in ["none", "직장형", "창업형"]:
+		GameState.player_route = route
+		_expect(SCHEDULE.pick(ASSETS, 205, ready, ctx), FIRST, "old investment flag on " + route)
+	GameState.player_route = GameState.CHAPTER5_CAUSAL_ROUTE.ENTRY_PLAYER_ROUTE
+	for week in [204, 205, 215, 216]:
+		_expect(SCHEDULE.pick(ASSETS, week, ready, ctx), PUSH if week in [205, 215] else FIRST,
+				"investment review %d" % week)
+	for key in ready:
+		var missing := ready.duplicate()
+		missing.erase(key)
+		_expect(SCHEDULE.pick(ASSETS, 205, missing, ctx), FIRST, "missing " + key)
+	GameState.money += 1
+	_expect(SCHEDULE.pick(ASSETS, 205, ready, ctx), FIRST, "asset ceiling is exclusive")
+	GameState.loans.bank += 1
+	_expect(SCHEDULE.pick(ASSETS, 205, ready, ctx), PUSH, "debt brings net assets below ceiling")
+	ready.arc_late_game_push_seen = true
+	_expect(SCHEDULE.pick(ASSETS, 205, ready, ctx), FIRST, "investment review cannot repeat")
+	if GameState.cast.has("jiyeon"):
+		errors.append("early asset choice must not initialize presale affinity")
+	GameState.loans.bank -= 1
+	GameState.cast = original_cast
+	GameState.money = original_money
+	GameState.player_route = original_route
 
 
 func _check_asset_milestones() -> void:
