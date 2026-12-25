@@ -1983,7 +1983,12 @@ func _check_notebook_names() -> void:
 			_expect(GIVEN[lang] in shown and shown == REVIEW._notebook_text(original), "default note " + key + lang)
 			GameState.player_name = "봄{name}"
 			var custom := REVIEW._notebook_text(A.VISIT._ending_echo(key))
-			_expect(custom.count("봄{name}") == 1 and GIVEN[lang] not in custom and "김봄" not in custom, "custom note " + key + lang)
+			# The Korean dishwashing note names both the person on duty
+			# and the person who drew the glass.
+			var mentions := 2 if key == "daeun2End" and lang == "ko" else 1
+			_expect(custom.count("봄{name}") == mentions and GIVEN[lang] not in custom and "김봄" not in custom, "custom note " + key + lang)
+			if mentions == 2:
+				_expect("봄{name}" in custom.get_slice("’", 0) and "봄{name}" in custom.get_slice("’", 1), "dishwashing note owner")
 		GameState.player_name = LocaleManager.DEFAULT_NAME_KO
 		var memory := A.FOUR.line("mother_end1")
 		_expect(GIVEN[lang] in REVIEW._notebook_text(memory), "mother's video, default name " + lang)
@@ -2005,7 +2010,11 @@ func _check_notebook_names() -> void:
 	var signed := A.VISIT.line("page10End")
 	for pair in [["김민준","김민준과 오늘의 김민준이"], ["준하","준하와 오늘의 준하가"], ["한별","한별과 오늘의 한별이"]]:
 		GameState.player_name = pair[0]
-		_expect(pair[1] in REVIEW._notebook_text(signed), "both signatures " + pair[0])
+		# The current line describes two signatures without spelling out
+		# the name. Keep old saves with both name tokens covered as well.
+		_expect(not signed.is_empty() and "{name}" not in signed and REVIEW._notebook_text(signed) == signed,
+			"notebook compares handwriting " + pair[0])
+		_expect(pair[1] in REVIEW._notebook_text("다섯 해 전의 {name}과 오늘의 {name}이"), "both signatures " + pair[0])
 	GameState.player_name = "준하"
 	_expect("준하는 " in REVIEW._notebook_text(A.LATE.line("reliefEnd0")), "Saturday roster")
 	_expect(REVIEW._notebook_text(A.VISIT.line("daeunHome")).count("준하") == 2, "Daeun reads aloud")
