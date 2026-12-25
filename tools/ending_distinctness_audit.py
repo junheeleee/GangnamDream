@@ -388,9 +388,9 @@ def main() -> int:
     daeun_married_en = str(
         by_en_id["gangnam_dream"].get("description_if_known", {}).get("daeun_married", "")
     )
-    if "그녀의 이름을 지름길의 서류로 쓰지 않고" not in daeun_married_ko:
+    if "급하다고 다은의 이름을 서류에 쓴 적은 없었다" not in daeun_married_ko:
         errors.append("gangnam_dream/daeun_married: Korean claim must stay limited to Daeun's paperwork")
-    if "without putting her name on the paperwork for a shortcut" not in daeun_married_en:
+    if "never put her name on the paperwork for a shortcut" not in daeun_married_en:
         errors.append("gangnam_dream/daeun_married: English claim must stay limited to Daeun's paperwork")
 
     for ending_id, required_keys in REQUIRED_PEAK_DIK.items():

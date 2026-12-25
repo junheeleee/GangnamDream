@@ -23156,7 +23156,7 @@ func _ending_run_summary(ending_id: String) -> String:
 	if YEAR_FIVE.dating_ending(ending_id): return YEAR_FIVE.line("datingRecord")
 	match ending_id:
 		"gangnam_dream_white":
-			return _tr("30억을 쥐고도 자기 손부터 내려다봤다. 부끄러운 돈은 없었다.", "With 3 billion won to his name, he looked down at his own hands first. None of it was money he was ashamed of.")
+			return _tr("30억을 쥐고도 자기 손부터 내려다봤다.", "With 3 billion won to his name, he looked down at his own hands first.")
 		"gangnam_dream":
 			if f.get("startup_exit", false):
 				return _tr("작은 아이디어 하나를 들고 강남까지 왔다.", "One small idea took him all the way to Gangnam.")
