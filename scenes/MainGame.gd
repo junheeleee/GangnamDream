@@ -8795,6 +8795,9 @@ const JIYEON_CONSENT_WEEKS := {
 func _jiyeon_consent_scene(at_turn: int, f: Dictionary) -> String:
 	if not JIYEON_CONSENT_WEEKS.has(at_turn) or not FULL_STORY_FLOW.is_full_run():
 		return ""
+	# 옛 저장에서 이미 시작한 계약은 아래의 선택 기록으로 이어 간다.
+	if at_turn == 208 and VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f):
+		return ""
 	if not f.get("jiyeon_romance_started", false) or not f.get("arc_jiyeon_wedding_gap_seen", false) \
 			or f.get("jiyeon_left", false) or f.get("jiyeon_beautifully_apart", false) \
 			or not f.get("arc_sangchul_met_seen", false) or not f.get("arc_jaehyuk_reunion_seen", false) \
@@ -9136,13 +9139,7 @@ func _next_arc_id(
 	#    예식을 치른 뒤에는 밀린 혼전 제안을 소급하지 않는다.
 	if t >= 182 and not VISITS.daeun_ended() and f.get("arc_daeun_our_home_seen", false) \
 			and not f.get("arc_daeun_wedding_day_seen", false) \
-			and not f.get("sangchul_quietly_distanced", false) \
-			and not f.get("sangchul_reported", false) \
-			and not f.get("sangchul_cut_ties", false) \
-			and not f.get("cut_sangchul_network", false) \
-			and not f.get("sangchul_network_final_use", false) \
-			and not f.get("sangchul_network_finally_cut", false) \
-			and not f.get("sangchul_network_fully_cut", false) \
+			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
 			and not f.get("arc_daeun_test_seen", false):
 		return "arc_daeun_the_test"
 	# ④ 최종 선택 — 돈이냐 배우자냐. 마감 임박 또는 30억 달성 시,

@@ -370,6 +370,10 @@ class State:
             return ""
         selectable = []
         for entry in ready:
+            if entry[1] == "callback_used_sangchul_after_echo" and any(
+                    s.flags.get(flag) for flag in story_schedule.SANGCHUL_CLOSED):
+                s.deferred_events.remove(entry)
+                continue
             if entry[1] != "arc_jaehyuk_mirror":
                 selectable.append(entry)
                 continue
@@ -469,10 +473,7 @@ def chapter5_guarantee_relocation_reserved(S):
 def chapter5_participants_ready(S):
     return bool(
         S.flags.get("arc_sangchul_met_seen")
-        and not any(S.flags.get(flag) for flag in (
-            "sangchul_reported", "sangchul_cut_ties",
-            "sangchul_quietly_distanced",
-        ))
+        and not any(S.flags.get(flag) for flag in story_schedule.SANGCHUL_CLOSED)
         and chapter5_daeun_path_live(S)
         and S.flags.get("arc_minseo_02_seen")
         and chapter5_guarantee_relocation_reserved(S)
@@ -2223,10 +2224,8 @@ else:
 # daeun_married is set at engagement. The ceremony closes an unclaimed offer.
 credit_offer_cases = [(181, None, False), (182, None, True)]
 credit_offer_cases.extend((201, flag, False) for flag in (
-    "arc_daeun_wedding_day_seen", "arc_daeun_test_seen", "sangchul_reported",
-    "daeun_divorced", "daeun_breakup_accepted",
-    "sangchul_quietly_distanced", "sangchul_cut_ties", "cut_sangchul_network",
-    "sangchul_network_final_use", "sangchul_network_finally_cut", "sangchul_network_fully_cut",
+    "arc_daeun_wedding_day_seen", "arc_daeun_test_seen",
+    "daeun_divorced", "daeun_breakup_accepted", *sorted(story_schedule.SANGCHUL_CLOSED),
 ))
 for week, blocker, expected in credit_offer_cases:
     flags = {"daeun_married": True, "arc_daeun_our_home_seen": True}

@@ -131,6 +131,8 @@ REQUIRED_ENTRY_FLAGS = (
     "arc_jaehyuk_reunion_seen", "arc_jaehyuk_aftermath_seen",
 )
 EXCLUDED_ENTRY_FLAGS = (
+    "sangchul_network_final_use", "sangchul_leverage_stopped",
+    "cut_sangchul_network", "sangchul_network_finally_cut", "sangchul_network_fully_cut",
     "sangchul_reported", "sangchul_cut_ties",
     "sangchul_quietly_distanced", "daeun_let_her_go", "daeun_divorced",
     "arc_jaehyuk_mirror_seen", "refused_jaehyuk_guarantee",
@@ -482,6 +484,15 @@ def _instant_legend_block(source: str) -> str:
     return source[start:end] if end >= 0 else ""
 
 
+def _sangchul_exclusions(game_state: str, visits: str) -> set[str]:
+    live = _function_block(game_state, "_chapter5_causal_entry_participants_ready")
+    if ('const VISITS := preload("res://systems/StoryVisits.gd")' not in game_state
+            or "and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED)" not in live):
+        return set()
+    flags = re.search(r"const SANGCHUL_CLOSED := \[([^\]]*)\]", visits)
+    return set(re.findall(r'"(\w+)"', flags[1])) if flags else set()
+
+
 def _daeun_exclusions(game_state: str, visits: str) -> set[str]:
     """Only count shared exclusions reached from the live Chapter 5 predicate."""
     live = _function_block(game_state, "_chapter5_causal_daeun_path_live")
@@ -658,7 +669,7 @@ def validate_source_contracts(
         if flag not in daeun_block:
             errors.append(f"GameState active Daeun path lost flag: {flag}")
     visits = (ROOT / "systems/StoryVisits.gd").read_text(encoding="utf-8")
-    exclusions = _daeun_exclusions(game_state_source, visits)
+    exclusions = _daeun_exclusions(game_state_source, visits) | _sangchul_exclusions(game_state_source, visits)
     for flag in ("daeun_let_her_go", "daeun_divorced"):
         if flag not in exclusions:
             errors.append(f"GameState active Daeun path lost exclusion: {flag}")
@@ -1200,6 +1211,12 @@ def run_self_test() -> int:
 
     actual = (ROOT / "autoloads/GameState.gd").read_text(encoding="utf-8")
     visits = (ROOT / "systems/StoryVisits.gd").read_text(encoding="utf-8")
+    check("sangchul_network_final_use" in _sangchul_exclusions(actual, visits),
+          "missing final referral guard")
+    check(not _sangchul_exclusions(actual.replace("and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED)", ""), visits),
+          "unused refusal list was accepted")
+    check("sangchul_reported" not in _sangchul_exclusions(actual, visits.replace('"sangchul_reported"', '')),
+          "removed report marker was accepted")
     check("daeun_divorced" in _daeun_exclusions(actual, visits), "missing shared divorce guard")
     check(not _daeun_exclusions(actual.replace("and not VISITS.daeun_ended()", ""), visits),
           "detached relationship guard accepted")

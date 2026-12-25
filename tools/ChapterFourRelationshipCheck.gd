@@ -556,7 +556,7 @@ func _check_sangchul_referral() -> void:
 		var quote: String = YEAR_FOUR.result(event.id, 0, "base")
 		if issued.condition != "network" or quote == "base" or YEAR_FOUR.choice_text(event, 0, "base") == "base":
 			failures.append(language + "/referral/active")
-		for marker in VISITS.SANGCHUL_CLOSED + ["sangchul_leverage_stopped"]:
+		for marker in VISITS.SANGCHUL_CLOSED:
 			GameState.flags[marker] = true
 			GameState.event_log = []
 			var next_offer: Dictionary = YEAR_FOUR.terms(0)

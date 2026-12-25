@@ -54,7 +54,6 @@ static func opening(event: Dictionary, original: String) -> String:
 
 static func negotiation() -> String:
 	if GameState.flags.get("sangchul_used_fully", false) and GameState.flags.get("used_sangchul_network_after", false) \
-			and not GameState.flags.get("sangchul_leverage_stopped", false) \
 			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED):
 		return "network"
 	for entry in GameState.event_log:

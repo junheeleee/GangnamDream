@@ -19,7 +19,8 @@ const DA_END := ["daeun_ended", "daeun_moved_on_accepted", "arc_daeun_05_breakin
 const J_END := ["jiyeon_left", "jiyeon_beautifully_apart", "jiyeon_respectfully_distanced",
 	"jiyeon_hidden_feelings", "arc_jiyeon_year5_news_seen"]
 const SANGCHUL_CLOSED := ["cut_sangchul_network","sangchul_network_finally_cut","sangchul_network_fully_cut",
-		"sangchul_reported","sangchul_cut_ties","sangchul_quietly_distanced"]
+		"sangchul_reported","sangchul_cut_ties","sangchul_quietly_distanced",
+		"sangchul_network_final_use","sangchul_leverage_stopped"]
 const BLOCKED := {
 	"jaehyuk":["jaehyuk_final_break","blocked_jaehyuk_guarantee","jaehyuk_reported",
 		"jaehyuk_scammed","jaehyuk_publicly_exposed","took_high_road"],

@@ -267,9 +267,7 @@ func _chapter5_causal_entry_participants_ready() -> bool:
 	# gap, or a run that let Daeun go/cut Sangchul off must not fabricate four
 	# people around a property contract merely because the calendar says W195.
 	return bool(flags.get("arc_sangchul_met_seen", false)) \
-		and not bool(flags.get("sangchul_reported", false)) \
-		and not bool(flags.get("sangchul_cut_ties", false)) \
-		and not bool(flags.get("sangchul_quietly_distanced", false)) \
+		and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED) \
 		and _chapter5_causal_daeun_path_live() \
 		and bool(flags.get("arc_minseo_02_seen", false)) \
 		and chapter5_causal_guarantee_relocation_reserved()
