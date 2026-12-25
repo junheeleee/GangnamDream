@@ -421,7 +421,9 @@ static func commit(week: int, id: String, pick: int) -> String:
 
 
 static func label(key: String, pick: int) -> String:
-	if _annual(key): return YEARS.label(book().get(key, {}).get("chapter", key), pick)
+	if _annual(key):
+		var entry: Dictionary = book().get(key, {})
+		return YEARS.recorded_label(entry, entry.get("chapter", key), pick)
 	return line(key + ("_a" if pick == 0 else "_b"))
 
 

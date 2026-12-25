@@ -127,8 +127,10 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 		var offer := _job(235)
 		var contact := _contact(book)
 		if offer < 0 or contact < 0: return {}
-		# The execution receipt is recorded immediately before leave_current_job.
-		if not _same_team(book) and not (offer == 2 and GameState.current_job.is_empty()): return {}
+		# Resignation clears current_job but retains the start week of the job just left.
+		if offer == 2:
+			if not GameState.current_job.is_empty() or book[CONTACT].start != GameState.flags.get("job_started_turn"): return {}
+		elif not _same_team(book): return {}
 		var path := "hand" if contact == 0 else "count"
 		return {"id":HANDOVER, "bg":"office" if offer != 2 else "street_day", "source":offer, "via":contact,
 			"text":line("door"+str(offer)), "choices":[line(path+"0"),line(path+"1")]}
