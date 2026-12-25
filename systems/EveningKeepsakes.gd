@@ -28,7 +28,7 @@ const FRAME_SIZE := Vector2(.325,.36)
 
 
 static func line(id: String) -> String:
-	return TEXT.data[id][LocaleManager.language]
+	return LocaleManager.saved_story_line(TEXT.data[id][LocaleManager.language])
 
 
 static func state() -> Dictionary:

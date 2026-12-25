@@ -16,7 +16,7 @@ var host_unhandled := false
 
 static func line(key: String) -> String:
 	var row: Dictionary = Words.data[key]
-	return str(row.get(LocaleManager.language, row.en))
+	return LocaleManager.saved_story_line(str(row.get(LocaleManager.language, row.en)))
 
 
 # Use the same notice for scripted visits and free time. The optional

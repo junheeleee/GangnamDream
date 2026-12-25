@@ -19,7 +19,7 @@ const SHEETS := {
 
 
 static func label(key: String) -> String:
-	return TEXT.data[key][LocaleManager.language]
+	return LocaleManager.saved_story_line(TEXT.data[key][LocaleManager.language])
 
 
 static func sheet(key: String) -> String:

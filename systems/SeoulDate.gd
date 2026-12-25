@@ -35,7 +35,7 @@ var switches := 0
 
 
 static func t(key: String) -> String:
-	return WORDS.data[key][LocaleManager.language]
+	return LocaleManager.saved_story_line(WORDS.data[key][LocaleManager.language])
 
 
 static func present(person: String, at: int) -> bool:

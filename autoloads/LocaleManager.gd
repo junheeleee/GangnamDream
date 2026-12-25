@@ -148,6 +148,11 @@ func story_vocative_suffix(given_name: String) -> String:
 ## Keep raw content/translation receipts intact and project only that occurrence.
 const FORMAL_STORY_NAME_CLAUSES: Array[String] = [
 	"네, {name}입니다",
+	"제안자 {name}. 단독 명의.",
+	"Submitted by {name}, in his name alone.",
+	"提案者{name}。単独名義。",
+	"提案人{name}，仅以本人名义。",
+	"提案人{name}，僅以本人名義。",
 	"Hello, {name} speaking.",
 	"はい、{name}でございます",
 	"您好，我是{name}。",
@@ -188,15 +193,32 @@ const FORMAL_STORY_NAME_CLAUSES: Array[String] = [
 var _zh_default_name_space := RegEx.create_from_string(
 	r"(?<=[一-鿿]) +(?=\{name\})|(?<=\{name\}) +(?=[一-鿿])")
 
+# Legacy prose sometimes names the protagonist directly. Only convert the
+# localized source, never the recorded name, registry, or replay snapshot.
+# Full names have to go first (e.g. 金敏俊 before 敏俊).
+func _story_name_source(text: String, raw_name: String) -> String:
+	var given := localize_story_player_name(DEFAULT_NAME_KO)
+	if not text.contains(given) or raw_name.is_empty() or _is_default_player_name(raw_name):
+		return text
+	var full := localize_player_name(DEFAULT_NAME_KO)
+	return text.replace(full, "{name}").replace(given, "{name}")
+
+
+# Only use on a translated line that goes straight to the current screen.
+# StoryMode and gallery playback pass their own name at the final formatting step.
+func saved_story_line(text: String) -> String:
+	return format_story_player_name(text, GameState.player_name)
+
+
 func format_story_player_name(text: String, raw_name: String) -> String:
-	# In Chinese dialogue 오빠 may include the default given name. Expand the
-	# address in the source only, before inserting a live or recorded name.
-	if language in ["zh-CN", "zh-TW"] and text.contains("敏俊哥"):
-		text = text.replace("敏俊哥", "{name}哥")
+	text = _story_name_source(text, raw_name)
 	if not text.contains("{name}"):
 		return text
 	var story_name := localize_story_player_name(raw_name)
 	var full_name := localize_player_name(raw_name)
+	if story_vocative_suffix(story_name) == "야":
+		text = text.replace("{name}이었다", "{name}였다").replace("{name}이랑", "{name}랑")
+		text = text.replace("{name}’이라고", "{name}’라고").replace("{name}이다.", "{name}다.")
 	var formal_offsets: Dictionary = {}
 	if story_name != full_name:
 		if language in ["zh-CN", "zh-TW"]:
@@ -218,9 +240,9 @@ func format_story_player_name(text: String, raw_name: String) -> String:
 		if language == "ko":
 			var particle := text.substr(cursor, 1)
 			# Only standalone particles in the template. Never rescan user
-			# input or rewrite word prefixes such as 아파트, 이름 or 이었다.
+			# input or rewrite word prefixes such as 아파트 or 이름.
 			if particle in ["아", "야", "은", "는", "이", "가", "을", "를", "과", "와"] \
-					and (cursor + 1 == text.length() or text.substr(cursor + 1, 1) in [" ", "\n", "\t", "!", "?", ",", ".", "…", "”", '"']):
+					and (cursor + 1 == text.length() or text.substr(cursor + 1, 1) in [" ", "\n", "\t", "!", "?", ",", ".", "…", "”", "’", '"']):
 				var name := full_name if formal_offsets.has(offset) else story_name
 				parts.append(_story_particle(name, particle))
 				cursor += 1
@@ -317,6 +339,16 @@ func full_story_slot_display_label(info: Dictionary) -> String:
 ## 기존 2인자 호출부를 유지한다. 준비 언어는 한국어 원문을 안정적인 키로
 ## 사용하며, 미스 시 영어를 반환해 한국어가 외국어 플레이에 새지 않게 한다.
 func ui(ko_text: String, en_text: String) -> String:
+	var translated := _ui_translation(ko_text, en_text)
+	# The exact identity key is also used before a save is open. Legacy
+	# dialogue, however, must be localized by its original key first.
+	if ko_text != DEFAULT_NAME_KO and ("민준" in ko_text or "Minjun" in en_text) \
+			and "%" not in translated and is_inside_tree() and has_node("/root/GameState"):
+		return saved_story_line(translated)
+	return translated
+
+
+func _ui_translation(ko_text: String, en_text: String) -> String:
 	if language == "ko":
 		return ko_text
 	if language == "en":

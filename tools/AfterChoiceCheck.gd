@@ -38,6 +38,7 @@ func _ready() -> void:
 	_saturday_and_bell()
 	_promises()
 	_weekly_names()
+	_saved_story_names()
 	_routes()
 	_work()
 	await _release_audio_for_exit()
@@ -342,6 +343,52 @@ func _weekly_names() -> void:
 	_expect("소라가 가리킨" in AFTER.text("cup") and "소라는" in AFTER.text("rice_end"), "weekly particles")
 	_expect("소라에게" in AFTER.text("birthday") and "소라한테" in AFTER.text("name"), "indirect address")
 	LocaleManager.set_language(previous)
+	GameState.start_new_game()
+
+
+func _saved_story_names() -> void:
+	var old := LocaleManager.language
+	var stamp := {"ko":"김민주.", "en":"Kim Minju.", "ja":"キム・ミンジュ。", "zh-CN":"金敏俊", "zh-TW":"金敏俊"}
+	for lang in stamp:
+		LocaleManager.set_language(lang)
+		GameState.start_new_game()
+		var given := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
+		var full := LocaleManager.localize_player_name(LocaleManager.DEFAULT_NAME_KO)
+		var template := full + " / " + given + " / {name}"
+		_expect(stamp[lang] in AFTER.text("window_end"), "default seal " + lang)
+		const Y4 := preload("res://systems/YearFourChoices.gd")
+		for applicant in [LocaleManager.DEFAULT_NAME_KO, given + "별", "별{name}", "별{money}"]:
+			GameState.player_name = applicant
+			var receipt := Y4.contract_result(Y4.DOCUMENT_GAP, "", Y4.terms(1))
+			var rendered := GameState.format_event_text(receipt)
+			var expected := LocaleManager.localize_player_name(applicant)
+			_expect(rendered == receipt.replace("{name}", expected) and expected in rendered,
+				"single full name on filing receipt " + lang)
+		var saved := "봄{name}"
+		GameState.player_name = saved
+		GameState.turn = 105
+		GameState.event_log.append(_applied(AFTER.PITCH, 104, 0))
+		AFTER.commit(105, "envelope", 1)
+		_cold_load()
+		GameState.turn = 109
+		var window := AFTER.scene(109)
+		_expect(window.text.contains(saved) and given not in window.text and stamp[lang] not in window.text,
+			"old save seal " + lang)
+		_expect(window.places.values().has("bank_statement_kiosk"), "bank transition " + lang)
+		_expect(LocaleManager.saved_story_line(template) == " / ".join([saved,saved,saved]), "literal saved name " + lang)
+		_expect(LocaleManager.format_story_player_name(template, "가을") == "가을 / 가을 / 가을", "gallery name " + lang)
+		_expect(LocaleManager.localize_player_name(LocaleManager.DEFAULT_NAME_KO) == full, "separate profile " + lang)
+		_expect(saved in preload("res://systems/SeoulDate.gd").t("album"), "Seoul date " + lang)
+		_expect(saved in preload("res://scenes/ui/CasinoSheet.gd").line("pin_room"), "pin " + lang)
+	LocaleManager.set_language("ko")
+	GameState.start_new_game()
+	GameState.player_name = "소라"
+	_expect("소라였다." in AFTER.text("other_2"), "counteroffer vowel")
+	_expect("‘소라’라고" in AFTER.text("saturday_1"), "calendar quote")
+	_expect(LocaleManager.saved_story_line("‘민준아’ 민준이랑 민준이다.") == "‘소라야’ 소라랑 소라다.", "quoted name")
+	GameState.player_name = "한별"
+	_expect("한별이었다." in AFTER.text("other_2") and "‘한별’이라고" in AFTER.text("saturday_1"), "final consonant")
+	LocaleManager.set_language(old)
 	GameState.start_new_game()
 
 

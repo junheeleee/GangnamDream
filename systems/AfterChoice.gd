@@ -22,11 +22,15 @@ const OCTOBER := {"sound": "tune", "commute": "cross", "counter": "counter", "ph
 
 
 static func text(key: String) -> String:
+	# The miscut seal spells out Minjun minus a final consonant. Other
+	# names may be a single character or have no final consonant at all.
+	if key == "window_end" and not LocaleManager._is_default_player_name(GameState.player_name):
+		key = "window_end_saved"
 	var template: String = LINES.data[key][LocaleManager.language]
 	if template.contains("{pair}"):
 		template = _embroidery(template)
 	if not template.contains("{signature}"):
-		return LocaleManager.format_story_player_name(template, GameState.player_name) if template.contains("{name}") else template
+		return LocaleManager.saved_story_line(template)
 	# The saved Army contact uses the full name. Format the prose on either
 	# side first, so tokens in a player's name never get expanded again.
 	var parts := template.split("{signature}")
@@ -128,11 +132,23 @@ static func _vacancy() -> bool:
 		and not DataRegistry.get_job("job_01").is_empty()
 
 
+# The same source lines are also used in the epilogue, where names are
+# inserted later. Only render the weekly view, before joining other scenes.
+static func _weekly_view(day: Dictionary) -> Dictionary:
+	if day.is_empty(): return day
+	for key in ["text", "memory"]:
+		if day.has(key): day[key] = LocaleManager.saved_story_line(day[key])
+	for i in day.choices.size():
+		day.choices[i] = LocaleManager.saved_story_line(day.choices[i])
+	return day
+
+
 static func scene(week: int) -> Dictionary:
 	if week != GameState.turn or GameState.is_game_over or week < 49: return {}
 	var day: Dictionary = THREAD.scene(week, GameState.flags.get(BOOK, {}))
 	if day.is_empty() and week >= 207: day = FIFTH.scene(week, GameState.flags.get(BOOK, {}))
 	var book: Dictionary = GameState.flags.get(BOOK, {})
+	day = _weekly_view(day)
 	if day.get("id") == FIFTH.FAMILY: SUNDAY.phone(day,book)
 	if day.get("id") == FIFTH.FAMILY and week == 229 and not book.has("petition"):
 		# Leave the cafe before going home. Previously the player answered
@@ -141,10 +157,10 @@ static func scene(week: int) -> Dictionary:
 		if not crossing.is_empty():
 			day.places = {0:crossing.bg, crossing.text.split("\n\n",false).size():day.bg}
 			day.text = crossing.text + "\n\n" + day.text
-	if day.is_empty(): day = VISIT.scene(week,book)
+	if day.is_empty(): day = _weekly_view(VISIT.scene(week,book))
 	if day.is_empty(): day = _day(week, book)
 	if day.is_empty(): day = SUNDAY.scene(week,book)
-	if day.is_empty(): day = LATE.scene(week,book)
+	if day.is_empty(): day = _weekly_view(LATE.scene(week,book))
 	# The board post can arrive on the last day of its three-week window.
 	# Never take the Sunday appointment's slot to make up a late reply.
 	if day.is_empty() and week in [211, 212] and not book.has("table"):
@@ -420,13 +436,13 @@ static func _day(week: int, book: Dictionary) -> Dictionary:
 				return _scene("walkback", [walk, "walkback_end",
 					_memory(book, "walk", 149, "walk_pair", "walk_seat")], "park_bench_day")
 		163:
-			var plan := FOUR.scene(week, book)
+			var plan := _weekly_view(FOUR.scene(week, book))
 			if not plan.is_empty():
 				var repair := _rescheduled_appointment()
 				if repair != "": plan.text = text(repair) + "\n\n" + plan.text
 			return plan
 		176, 179, 215, 219:
-			return FOUR.scene(week, book)
+			return _weekly_view(FOUR.scene(week, book))
 		165:
 			return _signal()
 		168:
@@ -665,10 +681,12 @@ static func morning(source: Dictionary) -> Dictionary:
 		detail = "pass_train" if pick("arc_father_passing") == 0 else "pass_deal"
 	else:
 		detail = "stable_ask" if pick("arc_y4_father_crisis_stabilized") == 0 else "stable_time"
-	variant.description = _words([key, detail, key + "_end"])
+	# StoryMode will format these lines once, using the correct snapshot.
+	var lang := LocaleManager.language
+	variant.description = "\n\n".join([LINES.data[key][lang], LINES.data[detail][lang], LINES.data[key + "_end"][lang]])
 	for i in 2:
-		variant.choices[i].text = text(key + ("_a" if i == 0 else "_b"))
-		variant.choices[i].result_text = text(key + "_" + str(i))
+		variant.choices[i].text = LINES.data[key + ("_a" if i == 0 else "_b")][lang]
+		variant.choices[i].result_text = LINES.data[key + "_" + str(i)][lang]
 	return variant
 
 
@@ -695,19 +713,19 @@ static func commit(week: int, key: String, option: int) -> String:
 	elif key == "cup" and day.has("source_pick"):
 		next = REUNION.line("bus" + str(option))
 	elif key.begins_with("late_"):
-		next = LATE.result(day,option,record)
+		next = LocaleManager.saved_story_line(LATE.result(day,option,record))
 	elif key in VISIT.KEYS:
-		next = VISIT.result(day,option,record)
+		next = LocaleManager.saved_story_line(VISIT.result(day,option,record))
 	elif key in SUNDAY.KEYS:
 		next = SUNDAY.result(day,option,record)
 	elif key in FIFTH.KEYS:
-		next = FIFTH.result(day, option, record)
+		next = LocaleManager.saved_story_line(FIFTH.result(day, option, record))
 		if key == FIFTH.FAMILY and day.has("places"):
 			book["petition"] = {"week":week,"pick":0}
 	elif key in THREAD.STEPS:
-		next = THREAD.result(day, option, record)
+		next = LocaleManager.saved_story_line(THREAD.result(day, option, record))
 	elif key in [FOUR.PLAN, FOUR.ACT, FOUR.RETURN]:
-		next = FOUR.result(day, option, record)
+		next = LocaleManager.saved_story_line(FOUR.result(day, option, record))
 	elif key == "signal":
 		next = _words(["signal_" + str(option) + "r", day.caller + str(option) + "r"])
 	elif not silent:

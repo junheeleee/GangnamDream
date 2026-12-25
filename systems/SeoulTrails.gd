@@ -30,7 +30,7 @@ var done := false
 
 
 static func t(key: String) -> String:
-	return TEXT.data[key][LocaleManager.language]
+	return LocaleManager.saved_story_line(TEXT.data[key][LocaleManager.language])
 
 
 static func voice(person: String, i: int, key: String) -> String:

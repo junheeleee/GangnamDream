@@ -585,6 +585,14 @@ def ending_coda_ui_leaves(
     ''')
     shape(2, "ui", '''
         func ui(ko_text: String, en_text: String) -> String:
+            var translated := _ui_translation(ko_text, en_text)
+            if ko_text != DEFAULT_NAME_KO and ("민준" in ko_text or "Minjun" in en_text) \\
+                    and "%" not in translated and is_inside_tree() and has_node("/root/GameState"):
+                return saved_story_line(translated)
+            return translated
+    ''')
+    shape(2, "_ui_translation", '''
+        func _ui_translation(ko_text: String, en_text: String) -> String:
             if language == "ko":
                 return ko_text
             if language == "en":

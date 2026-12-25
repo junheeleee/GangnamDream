@@ -17,7 +17,7 @@ const REPLIES := {
 
 
 static func line(key: String) -> String:
-	return WORDS.data[key][LocaleManager.language]
+	return LocaleManager.saved_story_line(WORDS.data[key][LocaleManager.language])
 
 
 static func book() -> Dictionary:

@@ -142,7 +142,7 @@ func _opp_name(idx: int) -> String:
 	return "?"
 
 func _player_display_name() -> String:
-	return LocaleManager.ui("김민준", "Kim Minjun")
+	return LocaleManager.localize_player_name(GameState.player_name)
 
 # ── 진입 ──────────────────────────────────────────────────────────
 ## ORDER-840 G1: fix this visit's buy-ins and blinds before the session opens.

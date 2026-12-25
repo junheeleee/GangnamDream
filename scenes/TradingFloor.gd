@@ -945,7 +945,7 @@ func _refresh() -> void:
 	var price := float(GameState.market_prices.get(_selected, 0))
 	var owned: Dictionary = GameState.portfolio.get(_selected, {})
 	var qty := float(owned.get("quantity", 0))
-	_title_label.text = _word("title")
+	_title_label.text = LocaleManager.saved_story_line(_word("title"))
 	_week_label.text = _word("week", {"n": GameState.turn})
 	_account_button.text = _word("account")
 	_account_title.text = _word("account")

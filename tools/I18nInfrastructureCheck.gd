@@ -116,9 +116,9 @@ func _check_story_address() -> void:
 			"Default story address changed: " + lang)
 		_expect(LocaleManager.format_story_player_name("{name} / 敏俊哥", "Jiu") == "Jiu / Jiu哥",
 			"Mixed player and address: " + lang)
-		_expect(LocaleManager.format_story_player_name("敏俊 / {name}", "敏俊哥{name}") == "敏俊 / 敏俊哥{name}",
-			"Standalone names and player input must stay literal: " + lang)
-		_expect(story.call("_fmt", "敏俊哥") == "Jiu哥", "Gallery address must use the recorded name: " + lang)
+		_expect(LocaleManager.format_story_player_name("敏俊 / {name}", "敏俊哥{name}") == "敏俊哥{name} / 敏俊哥{name}",
+			"Story name and token must insert user input exactly once: " + lang)
+		_expect(story.call("_fmt", "金敏俊 / 敏俊 / 敏俊哥") == "Jiu / Jiu / Jiu哥", "Gallery address must use the recorded name: " + lang)
 	LocaleManager.language = "ko"
 	_expect(LocaleManager.format_story_player_name("敏俊哥", "Jiu") == "敏俊哥",
 		"Chinese address expanded outside a Chinese locale")
