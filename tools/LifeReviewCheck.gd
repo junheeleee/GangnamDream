@@ -1960,6 +1960,39 @@ func _check_ending_replies() -> void:
 		reset_life(241)
 		flags = GameState.flags
 		flags.full_story_ending_id = "late_call"
+		flags.sangchul_truth_known = true
+		flags.sangchul_leveraged = true
+		flags.sangchul_leverage_stopped = true
+		var past := {"id":"late_call","description_if_known":{
+			"sangchul_network_finally_cut":"released","sangchul_truth_known":"truth"}}
+		var missing := past.duplicate(true)
+		P.close(missing,{})
+		_expect(missing == past, "unrecorded phone call invented")
+		for test in [[75,1,false],[146,0,false],[146,1,true],[241,1,false]]:
+			GameState.event_log.append(_applied("callback_sangchul_leveraged_cost",test[0],test[1]))
+			var seen := past.duplicate(true)
+			P.close(seen,{})
+			_expect(seen.description_if_known.sangchul_truth_known == ("released" if test[2] else "truth"),
+				"last phone call without a petition " + str(test))
+			GameState.event_log.pop_back()
+		GameState.event_log.append(_applied("callback_sangchul_leveraged_cost",146,1))
+		GameState.event_log.append(_applied(P.YEAR.PETITION,229,1))
+		flags.y5_far_refused_petition = true
+		var family_answer := {P.FAMILY:{"week":229,"pick":0,"at":229,"source":1}}
+		var stopped := past.duplicate(true)
+		P.close(stopped,family_answer)
+		_expect(stopped.description_if_known.sangchul_truth_known == "released\n\n"+P.line("ride0"),
+			"family reply lost the last call")
+		_expect(not flags.has("sangchul_network_finally_cut"), "invented consultant refusal")
+		for blocked in ["father_passed","sangchul_reported"]:
+			flags[blocked] = true
+			var other := past.duplicate(true)
+			P.close(other,{})
+			_expect(other == past, "unrelated refusal " + blocked)
+			flags.erase(blocked)
+		reset_life(241)
+		flags = GameState.flags
+		flags.full_story_ending_id = "late_call"
 		flags.sangchul_used_fully = true
 		flags.y5_far_refused_petition = true
 		GameState.event_log.append(_applied(P.YEAR.PETITION,229,1))
