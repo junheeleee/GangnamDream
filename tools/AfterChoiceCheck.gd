@@ -28,6 +28,7 @@ func _ready() -> void:
 	_sleep_again()
 	_late()
 	_saturday()
+	_check_cookie_names()
 	_coat()
 	_check_threads()
 	_night_calls()
@@ -421,6 +422,30 @@ func _saturday() -> void:
 			GameState.turn = 240
 			_expect(FOUR.memory(GameState.flags[AFTER.BOOK]).get("line") == FOUR.line(road+"_end"+str(pick)), "ending " + road)
 			_expect(GameState.money == money, "Saturday changed balance")
+
+
+func _check_cookie_names() -> void:
+	const S := AFTER.SUNDAY
+	const GIVEN := {"ko":"민준", "en":"Minjun", "ja":"ミンジュン", "zh-CN":"敏俊", "zh-TW":"敏俊"}
+	var previous := LocaleManager.language
+	for code in GIVEN:
+		LocaleManager.set_language(code)
+		GameState.start_new_game()
+		_expect(LocaleManager.localize_player_name("김민준") in S.line("bag1BackEnd0"), "signature " + code)
+		_expect(GIVEN[code] in S.line("rainEnd0"), "default name " + code)
+		GameState.player_name = "봄{name}"
+		_cold_load()
+		for key in ["rainEnd0", "sinkEnd0", "bag1BackEnd0", "alarm0"]:
+			var caption := S.line(key)
+			_expect("봄{name}" in caption and GIVEN[code] not in caption, "saved name " + key + code)
+	LocaleManager.set_language("ko")
+	GameState.player_name = "준하"
+	_expect("준하가 " in S.line("rainEnd0") and "준하는 " in S.line("alarm0"), "cookie particles")
+	_expect("준하.’ 끝에 ‘하’" in S.line("bag1BackEnd0"), "wrong last letter")
+	GameState.player_name = "Eve👩‍💻"
+	_expect("끝에 ‘👩‍💻’" in S.line("bag1BackEnd0"), "split signature")
+	LocaleManager.set_language(previous)
+	GameState.start_new_game()
 
 
 func _sunday_trades(act: int) -> void:
