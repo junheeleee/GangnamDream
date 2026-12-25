@@ -2,7 +2,7 @@
 
 ## 2026-12-25
 
-- [저장한 이름과 도장](queue_archive/ORDER-731-TITLES.md)
+- [이름·도장·저장 복원](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-24
 
