@@ -2333,3 +2333,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 언어 처리 파일만 바꾸면 체험판 전용 검사가 선택된다. 이때는 `tools/I18nInfrastructureCheck.gd`에서 다시 보기에 저장된 이름의 받침을 확인한다. 본편 연동 변경은 수동 저장 검사도 거친다.
 - 받침이 없으면 ‘지우였다’, 있으면 ‘서준이었다’를 확인한다. ‘아파트’와 ‘이름’의 첫 글자는 조사로 처리하지 않는다. 표시와 저장 동작에는 추가 변경이 없다.
 - 같은 이름 재개 검사에서 수정 전 두 번 실패한 조건을 확인했다. 수정 후 다섯 언어의 기본 이름과 직접 지은 이름을 저장하고 새 장면에서 20번 복구했다. 수동 저장 전체와 다시 보기, 한국어 단어 경계를 포함한 25개 검사를 통과했다. 근거는 `build/schedule731/particle110`의 `old/stdout`, `fixed/stdout`, `combined.json`에 있다.
+
+### 2026-12-25 [~] 착수 · 결말에서 다시 만나는 사람들
+
+- 지정한 c471d9da7의 결말 회상과 연결 문장을 언어별로 원문과 대조한다. 파일은 `locale/return_visit.json`, `locale/late_choices.json`, `locale/life_threads.json`, `locale/fifth_promises.json`, `locale/sunday.json`, `locale/later_outings.json`, `tools/LifeReviewCheck.gd`다.
+- 일자리와 달걀 사진, 혼자 간 영화관, 다은과 걷는 장면을 기본 이름으로 확인한다. 수첩의 두 서명과 설거지 당번에 적힌 이름도 따로 검사한다.
