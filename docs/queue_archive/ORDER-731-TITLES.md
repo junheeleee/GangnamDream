@@ -2230,3 +2230,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 별도 두 판의 첫 선택 차이는 147주다. quoteFix/paired.json에서 제안서를 그만 받겠다고 한 판만 177주 새 견적에서 소개인 혜택을 제외했다. 두 판 모두 본인 명의 1억 1천만 원, 수정 전후 각 판의 주별 잔액·선택·결말은 같다. 5언어에서 이전 견적과 직접 문의도 확인했다.
 - 같은 판에서 과거 거래와 나중 거절을 모두 기억할 때, 늦은 전화의 이번 회상만 나중 결정에 맞췄다. train/review.html에 수정 전 3장, 수정 후 동일 저장 15장과 새 견적을 거친 10장 중 대표 장면을 비교했다. 1280×800 다섯 언어에서 탄원서 회신과 별도로 회상 문구와 영역을 확인했다. 첫 LifeReviewCheck에서 단절만 기록된 저장의 다른 회상 후보까지 바뀌는 문제가 나왔다. 두 표식이 모두 있을 때로 좁혀 기존 검사를 그대로 통과했다(train/again.log). 최종본에서 다섯 언어 25개 화면의 문구와 위치를 다시 대조했다. 원고·결말 판정·옛 저장은 그대로다.
 - sequence.log에서 방문 수정 후 기존 15판과 휴식 대조판의 주차별 장면·답·결말 및 옛 저장 23개가 일치했다. 기본 12판과 휴식 판은 240주, 기존 과로 3판은 동일한 주에 종료했다. 기준 갱신 없음. combined.json은 방문 120건, 견적 24건, 결말 25건을 각각 검증한 내역이다.
+
+### 2026-12-25 [~] 상철의 마지막 소개와 계약·후일담
+
+- 착수. 134주에 이번만 받는다고 쓴 뒤 136주에 새 거래가 열리고, 146주에 상철에게 직접 연락을 끊겠다고 한 뒤에도 147주에 추가 수익을 얻었다. 5년 차 계약에 상철이 새로 들어오는 조건과 이미 시작한 계약을 분리해 검증한다. 229주 탄원서, 정산, 거래 기록과 원고를 보존한다.
+- 만지는 파일은 systems/{StoryVisits,YearFourChoices}.gd, autoloads/{EventManager,GameState}.gd, scenes/MainGame.gd의 기존 분기, tools/{EventDirectorCheck,CoreChoiceSliceCheck,ChapterFourRelationshipCheck}.gd, tools/{arc_flow_sim,chapter5_causal_route_audit}.py, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록이다. 결말 판정과 저장 형식은 변경하지 않는다.
