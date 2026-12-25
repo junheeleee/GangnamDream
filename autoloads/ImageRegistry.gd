@@ -202,6 +202,7 @@ const PLAYER_MORAL_BLACK = "res://assets/characters/main_character_determined.pn
 const PLAYER_MORAL_WHITE = "res://assets/characters/main_character_happy.png"
 
 # ── 인물 표시 정보 (플레이스홀더용 — 이름 + 테마색) ──────────────
+const CONTACT_NAMES := preload("res://locale/month_visits.json")
 const PERSON_INFO = {
 	"player":   {"name": "{name}",       "color": "#c9a227"},
 	"jiyeon":   {"name": "한지연",        "color": "#e8a0c0"},
@@ -213,7 +214,7 @@ const PERSON_INFO = {
 	"cafe_broker_kim": {"name": "김 부장",   "color": "#9a7a72"},
 	"goshiwon_owner": {"name": "고시원 원장", "color": "#a0907a"},
 	"housing_counselor": {"name": "주거복지 상담사", "color": "#71899a"},
-	"hyunsu":   {"name": "현수",          "color": "#7a8a9a"},
+	"hyunsu":   {"name": "강현수",        "color": "#7a8a9a"},
 	"seongjun": {"name": "박성준",        "color": "#6a9ab0"},
 	"yeon_mom": {"name": "지연의 어머니", "color": "#b09a9a"},
 	"eun_mom": {"name": "다은의 어머니", "color": "#b09a9a"},
@@ -1291,6 +1292,10 @@ func get_person_info(portrait_id: String) -> Dictionary:
 			if name_ko == "{name}" and name_en == "{name}":
 				info["name"] = LocaleManager.localize_player_name(
 					str(GameState.player_name))
+			elif LocaleManager.language not in ["ko", "en"] and CONTACT_NAMES.data.has("name_" + key):
+				# Share the phone's translations without losing a player's language pack.
+				var custom: Variant = LocaleManager._lookup_legacy_ui(LocaleManager.language, name_ko)
+				info["name"] = custom if custom != null else CONTACT_NAMES.data["name_" + key].get(LocaleManager.language, name_en)
 			else:
 				info["name"] = LocaleManager.ui(name_ko, name_en)
 			return info

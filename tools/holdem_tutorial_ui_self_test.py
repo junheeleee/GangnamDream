@@ -195,10 +195,10 @@ class HoldemTutorialTests(unittest.TestCase):
                 self.assertEqual(leaf.source_path, tutorial.SOURCE_PATH)
                 self.assertEqual(leaf.runtime_support, "builtin_overlay_static_only")
                 self.assertFalse(leaf.protected)
-        with self.case("same 701 demo and UiCall inventories"):
+        with self.case("unchanged demo and UiCall inventories"):
             self.assertEqual(len(demo_views), 2)
             self.assertEqual(demo_views[0], demo_views[1])
-            self.assertEqual(len(demo_views[0][1]["merged_pairs"]), 701)
+            self.assertEqual(len(demo_views[0][1]["merged_pairs"]), demo.CURRENT_CONTRACT_SCENE_PINS["dynamic_unique_keys"])
             self.assertEqual(len(static_views), 2)
             self.assertEqual(static_views[0], static_views[1])
 

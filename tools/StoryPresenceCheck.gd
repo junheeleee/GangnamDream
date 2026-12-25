@@ -257,6 +257,14 @@ func _check_next_door() -> bool:
 			_story._finish_story_scene_transition()
 			_story._set_story_language(lang)
 			var who := str(ImageRegistry.get_person_info("hyunsu").name)
+			if not LocaleManager.ui("강현수 (친구)", "Kang Hyunsu (Friend)").begins_with(who) or who.is_empty():
+				return _fail("Hyunsu nameplate differs from the friend list in " + lang)
+			if lang in ["ja", "zh-CN", "zh-TW"] and sample[1] == 9 and sample[3] == 1:
+				for id in ImageRegistry.PERSON_INFO:
+					if id == "player": continue
+					var label := str(ImageRegistry.get_person_info(id).name)
+					if label.is_empty() or label == ImageRegistry.PERSON_NAMES_EN[id]:
+						return _fail("Untranslated nameplate in %s: %s" % [lang, id])
 			if sample[4] == "player":
 				who = LocaleManager.localize_player_name(_story._story_player_display_name())
 			if _story._event_background_id != "goshiwon_shared_kitchen" or _story._dialogue_log_screen_name() != who:

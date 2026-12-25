@@ -67,7 +67,7 @@ EXPECTED_STORY_UI_KEYS = 79
 EXPECTED_TARGET_UI_KEYS = 121
 HANGUL = re.compile(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]")
 ASCII_WORD = re.compile(r"[A-Za-z]{3,}")
-CHINESE_EXACT_NAMES = {"김민준", "한지연", "김다은", "최재혁", "임상철", "현수"}
+CHINESE_EXACT_NAMES = {"김민준", "한지연", "김다은", "최재혁", "임상철", "현수", "강현수"}
 STORY_DEMO_BUSINESS_NAMES = {
     "ja": "ハンビッ流通",
     "zh-CN": "Hanbit 流通",
