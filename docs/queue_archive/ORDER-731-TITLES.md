@@ -2315,3 +2315,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 세탁소 아주머니가 부르는 이름과 양복에 파란 실로 수놓은 글자를 옛 저장에 맞췄다. 기본 이름과 한글 두 글자 이름에만 두 글자의 모양을 비교한다. 나머지는 이름과 마지막 매듭을 남기고 글자 수와 글자별 설명은 생략한다. 입력한 이름에 중괄호가 있어도 다시 해석하지 않는다.
 - 이름이 고정됐던 15항목 62칸과 다른 언어의 자수 묘사 4칸을 함께 처리했다. 5개 언어에서 97주 뒤 저장 복원 550회, 기본 이름 150건은 원문과 같고 직접 지은 이름 1,500건은 이름과 관련된 부분만 달라졌다. 방문 기록, 집, 선택지, 답변 기록과 수치는 그대로다.
 - build/schedule731/coat108의 compare.log, proof.log, review.html과 impact.log. 해당 장면을 열어 패드 입력을 모의한 450쪽의 글자 잘림과 선택 이동을 확인했다. 저장한 화면 109장은 모두 기본 이름 김민준이다. 영향 검사 29종과 영어 누출 검사도 통과했다.
+
+### 2026-12-25 [~] 착수 · 저장한 이름과 도장
+
+- 주간 본문·답변, 이야기와 회상, 서울 방문과 거래 화면에서 이름을 정했던 저장을 비교한다. 민준의 첫 도장과 나중에 인쇄소에서 꺼내는 이야기를 이어 본다.
+- 만지는 파일은 `autoloads/LocaleManager.gd`, `systems/AfterChoice.gd`, `locale/after_choice.json`, `systems/LifeDecisions.gd`, `systems/LifePaths.gd`, `systems/LifePrints.gd`, `systems/MonthVisits.gd`, `systems/SeoulAlbum.gd`, `systems/SeoulDate.gd`, `systems/SeoulTrails.gd`, `systems/SeoulMemories.gd`, `systems/EveningKeepsakes.gd`, `systems/GambleSettlement.gd`, `scenes/ui/CasinoSheet.gd`, `scenes/TradingFloor.gd`, `scenes/HoldemClub.gd`, `tools/AfterChoiceCheck.gd`다.
