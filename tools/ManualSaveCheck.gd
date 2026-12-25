@@ -5860,9 +5860,14 @@ func _check_narrative_name_resume() -> void:
 						var invitation := str(DataRegistry.find_event(id).description)
 						var displayed := LocaleManager.format_story_player_name(invitation, address[0])
 						_expect(displayed.contains(address[1] + ","), "%s %s lost the player's vocative" % [label, id])
-				var subject := "{name}은 {name}이 {name}을 {name}과 {name}아파트 {name}이었다."
-				_expect(LocaleManager.format_story_player_name(subject, "지우") == "지우는 지우가 지우를 지우와 지우아파트 지우이었다.",
-					"vowel-final name should change only standalone Korean particles")
+				var subject := "{name}은 {name}이 {name}을 {name}과 {name}아파트 {name}이름"
+				_expect(LocaleManager.format_story_player_name(subject, "지우") == "지우는 지우가 지우를 지우와 지우아파트 지우이름",
+					"vowel-final particles must not change the start of a word")
+				var past := "{name}이었다. {name}이랑 ‘{name}’이라고 썼다."
+				_expect(LocaleManager.format_story_player_name(past, "지우") == "지우였다. 지우랑 ‘지우’라고 썼다.",
+					"vowel-final name should use 였다, 랑 and 라고")
+				_expect(LocaleManager.format_story_player_name(past, "서준") == past.replace("{name}", "서준"),
+					"consonant-final name should keep 이었다, 이랑 and 이라고")
 				_expect(LocaleManager.format_story_player_name(subject, "민준") == subject.replace("{name}", "민준"),
 					"default name should keep its consonant endings")
 			var opening := str(DataRegistry.find_event("arc_father_03_hospital").description)
