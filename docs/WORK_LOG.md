@@ -2,7 +2,7 @@
 
 ## 2026-12-25
 
-- [이름·도장·저장 복원](queue_archive/ORDER-731-TITLES.md)
+- [저장 이름·결말 회상 41칸](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-24
 
