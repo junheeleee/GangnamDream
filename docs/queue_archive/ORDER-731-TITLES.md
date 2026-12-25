@@ -2235,3 +2235,4 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 
 - 착수. 134주에 이번만 받는다고 쓴 뒤 136주에 새 거래가 열리고, 146주에 상철에게 직접 연락을 끊겠다고 한 뒤에도 147주에 추가 수익을 얻었다. 5년 차 계약에 상철이 새로 들어오는 조건과 이미 시작한 계약을 분리해 검증한다. 229주 탄원서, 정산, 거래 기록과 원고를 보존한다.
 - 만지는 파일은 systems/{StoryVisits,YearFourChoices}.gd, autoloads/{EventManager,GameState}.gd, scenes/MainGame.gd의 기존 분기, tools/{EventDirectorCheck,CoreChoiceSliceCheck,ChapterFourRelationshipCheck}.gd, tools/{arc_flow_sim,chapter5_causal_route_audit}.py, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록이다. 결말 판정과 저장 형식은 변경하지 않는다.
+- 범위 추가. 146주에 직접 연락을 끊은 판의 「늦은 전화」에서는 상철의 정체를 안다는 기억만 나왔다. systems/FifthPromises.gd와 tools/LifeReviewCheck.gd에서 직접 한 마지막 통화의 기록을 확인해 이미 번역된 거래 중단 회상을 연결한다. 이후 결말이나 저장에는 새 표식을 쓰지 않는다.
