@@ -9,7 +9,7 @@ const COLLECTION := "seoul_cards"
 
 
 static func line(id: String) -> String:
-	return TEXT.data[id][LocaleManager.language]
+	return LocaleManager.saved_story_line(TEXT.data[id][LocaleManager.language])
 
 
 static func picture(id: String) -> AtlasTexture:

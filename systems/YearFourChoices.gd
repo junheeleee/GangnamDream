@@ -72,7 +72,9 @@ static func contract_text(key: String, terms_used: Dictionary) -> String:
 		amounts["principal"] = LocaleManager.format_whole_won(terms_used.principal)
 		amounts["cap"] = LocaleManager.format_whole_won(terms_used.loss_cap)
 		if key == "filed_gap":
-			amounts["applicant"] = LocaleManager.localize_player_name(GameState.player_name)
+			# Both the story view and the log resolve names after amounts.
+			# User input must never be read as part of the receipt template.
+			amounts["applicant"] = "{name}"
 	else:
 		amounts["solo"] = LocaleManager.format_whole_won(terms_used.principal)
 	return line(key).format(amounts)

@@ -11,9 +11,7 @@ const FEE := 3000000
 
 static func line(key: String) -> String:
 	var text: String = COPY.data[key][LocaleManager.language]
-	if text.contains("{name}"):
-		return LocaleManager.format_story_player_name(text, GameState.player_name)
-	return text
+	return LocaleManager.saved_story_line(text)
 
 
 static func won(amount: int) -> String:

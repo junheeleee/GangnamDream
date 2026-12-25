@@ -35,7 +35,8 @@ READER_FUNCTIONS = {
         "_third_party_notice_entry": "1fe6c9fc23c452c817a462fac18ff18e0aa416264e22050145583ecba734da30",
     },
     LOCALE_PATH: {
-        "ui": "f635420ba5c8e4be2b0eb3c0a012a38fe52e775f56124b838a5bda5ca5ebf83f",
+        "ui": "dec17373a3756b7c5261455ba872ad2abcf571fd8462f677ff182c5687fb5feb",
+        "_ui_translation": "612886901a58c64d39293fa4373343e265c74c1be50a6f7aad569177d808b000",
         "_lookup_legacy_ui": "509e2cc7c662d1a634eb7dd54a4ee22df1959fc4856532005cbbb976ea19a8d6",
     },
 }

@@ -343,7 +343,7 @@ static func race_memory(flags: Dictionary) -> String:
 
 static func _race_word(key: String) -> String:
 	var row: Dictionary = preload("res://locale/casino_visit.json").data["book_" + key]
-	return str(row.get(LocaleManager.language, row.en))
+	return LocaleManager.saved_story_line(str(row.get(LocaleManager.language, row.en)))
 
 
 ## The ruin ending (crypto_ghost) as a gambling run sees it. Same id, grade,

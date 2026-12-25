@@ -29,9 +29,9 @@ const RETURN := {"office":173,"pro":176,"free":185,"trade":206,"bet":209,"family
 
 static func line(key: String) -> String:
 	var text: String = TEXT.data[key][LocaleManager.language]
-	if text.contains("{name}"):
-		return LocaleManager.format_story_player_name(text, GameState.player_name)
-	return text
+	# A name can contain a percent sign. Substitute the rent destination first.
+	if key == "move": return text
+	return LocaleManager.saved_story_line(text)
 
 
 static func book() -> Dictionary:
@@ -190,7 +190,7 @@ static func scene(week: int, free: int) -> Dictionary:
 			if free >= lease.due + lease.monthly * 2:
 				var move := _offer(move_id,"move","move",lease.due)
 				move["lease"] = lease
-				move.text = line("move") % GameState.get_housing_display_name(next)
+				move.text = LocaleManager.saved_story_line(line("move") % GameState.get_housing_display_name(next))
 				if revisit: move.text = line("secondroom") + "\n\n" + move.text
 				return move
 	for k in RETURN:

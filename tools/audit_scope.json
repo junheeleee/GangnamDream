@@ -4143,6 +4143,7 @@
       "paths": [
         "content/meta/story_schedule.json",
         "systems/StoryScheduler.gd",
+        "autoloads/LocaleManager.gd",
         "autoloads/SaveManager.gd",
         "autoloads/GameState.gd",
         "content/meta/chapter5_causal_ledger.json",
