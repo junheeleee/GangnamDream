@@ -2289,3 +2289,6 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 ### 2026-12-25 [~] 착수 · 결말 첫 쪽 수첩과 서명
 - 다른 이름으로 불러온 기록에서 수첩과 마지막 대화에 기본 이름이 남는다. 수첩과 결말 대사를 나눠 표시 직전에 이름을 한 번만 넣는다. 자기 서명 두 곳은 성명으로 읽고 다른 문장은 이름만 읽는다. 기본 판의 문장, 선택과 결말 조건은 보존한다.
 - 만지는 파일은 autoloads/LocaleManager.gd, systems/LifeReview.gd, locale/{return_visit,life_threads,late_choices,fourth_year,fifth_promises}.json, tools/LifeReviewCheck.gd와 현재 상태·큐·작업 일지·이 기록. 다섯 언어, 저장 복원, 한국어 조사, 문장별 대조와 결말 화면 확인. 일회성.
+
+### 2026-12-25 [~] 착수 · 크레딧 뒤 쿠키 장면
+- 첫 쪽과 별도로 크레딧 뒤에 나오는 사진과 문장도 확인한다. 후배가 찍은 메모에는 서명과 끝 글자가 함께 나온다. systems/Sunday.gd와 locale/sunday.json의 쿠키 장면, tools/AfterChoiceCheck.gd만 추가한다. 선택과 사진은 그대로 두고 기본 이름과 옛 저장의 다른 이름을 화면에서 대조한다. 일회성.
