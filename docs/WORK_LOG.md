@@ -2,7 +2,7 @@
 
 ## 2026-12-25
 
-- [직업 인계·후일담·이름표](queue_archive/ORDER-731-TITLES.md)
+- [인계·후일담·상철의 명함](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-24
 
