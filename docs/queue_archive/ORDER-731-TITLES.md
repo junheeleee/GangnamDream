@@ -2247,3 +2247,4 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 착수. 20판의 완주 기록과 인물 후일담을 대조한다. 퇴직·재입사 전후의 인계, 가족의 연락과 부고, 현수와 재혁의 답을 저장에서 다시 읽고 다섯 언어로 확인한다. 선택 결과와 판정, 저장 형식, 원고는 유지한다.
 - 확인 범위는 systems/{CareerYears,CareerLife,CareerAfterword,FifthPromises,LifeReview,YearFiveChoices}.gd와 tools/{AfterChoiceCheck,CareerLifeCheck,LifeReviewCheck}.gd, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG}.md와 이 기록이다.
 - 추가 범위. 후일담에서 다른 친구와 달리 현수만 성이 없었다. autoloads/ImageRegistry.gd와 locale/ui_{ja,zh-CN,zh-TW}.json에서 이름표를 맞춘다. 이민서 등 같은 명부의 일곱 이름·직함에 빠진 번역은 이미 승인된 월말 연락처 표기를 쓴다. tools/StoryPresenceCheck.gd에서 이름표와 대화 기록을 함께 확인한다. 본문 속 호칭은 유지한다.
+- 강현수 이름표와 시험 전날 발신자가 같은 한국어·영어 짝을 쓰면서 체험판의 고유 문구가 하나 줄어든다. tools/{demo_localization_scope,story_demo_localization_audit,holdem_tutorial_ui_self_test}.py에서 현재 이름과 중복 수를 검증한다. 기존 보관본과 게임 동작 검사는 유지한다.
