@@ -438,6 +438,12 @@ static func contract_notes(ending: Dictionary) -> PackedStringArray:
 	return notes
 
 
+# Notebook pages are already complete when drawn. The final conversation
+# (including FIFTH.close) still goes through the scene formatter afterwards.
+static func _notebook_text(template: String) -> String:
+	return LocaleManager.format_story_player_name(template, GameState.player_name)
+
+
 static func _last_notes(ending: Dictionary, work: Dictionary) -> void:
 	const Y5 := preload("res://systems/YearFiveFilm.gd")
 	for event in [Y5.TRAY, Y5.PETITION]:
@@ -528,7 +534,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	after.append_array(LAST_YEAR.first_night_pages())
 	var saturday: Dictionary = CONSEQUENCES.FOUR.memory(GameState.flags.get(CONSEQUENCES.BOOK, {}))
 	if not saturday.is_empty():
-		_push(work, saturday.line, saturday.place, saturday.title)
+		_push(work, _notebook_text(saturday.line), saturday.place, saturday.title)
 	var autumn := LAST_YEAR.autumn_memory()
 	if not autumn.is_empty():
 		_push(work, autumn.line, autumn.place, autumn.title)
@@ -601,7 +607,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		_last_notes(shown, work)
 		var decisions: Dictionary = GameState.flags.get(CONSEQUENCES.BOOK, {})
 		for note in CONSEQUENCES.FIFTH.notes(decisions):
-			work.beats.append(note.text)
+			work.beats.append(_notebook_text(note.text))
 			work.titles.append(note.title)
 			work.images.append(CONSEQUENCES.HOME)
 		CONSEQUENCES.FIFTH.close(shown, decisions)
@@ -609,7 +615,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 				CONSEQUENCES.LATE.ending(id,decisions),
 				CONSEQUENCES.VISIT.ending(id,decisions)]:
 			if extra.is_empty(): continue
-			work.beats.append(extra.text)
+			work.beats.append(_notebook_text(extra.text))
 			work.titles.append(extra.title)
 			work.images.append(CONSEQUENCES.HOME)
 		shown["notes_in_book"] = true
@@ -622,7 +628,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 			work["thread_photo"] = photo.code
 			work["thread_at"] = work.beats.size()
 		for beat in thread:
-			work.beats.append(beat.line)
+			work.beats.append(_notebook_text(beat.line))
 			work.images.append(CONSEQUENCES.HOME)
 			work.titles.append(beat.title)
 	return shown

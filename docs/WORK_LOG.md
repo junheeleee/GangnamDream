@@ -4,7 +4,7 @@
 
 - Claude: 결말 「수첩」 화면에서 앞 장면을 잊으면 뜻을 모를 10칸을 고침(`plain-korean/return_visit1.json`, 사용자 질문 “준하가 누구야?”). 준하는 시험용 이름이다. [내용](queue_backlog/CLAUDE-RETURN-VISIT-ENDING-2026-12-25.md)
 - Claude: 결말 35종을 다 읽고 18종 55칸을 5개 국어로 다듬음. 실제 선택과 다르게 기억하던 네 곳과 아버지의 어색한 사투리도 고침. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-ENDINGS-2026-12-25.md`.
-- [명함·이직·결말 이름 89](queue_archive/ORDER-731-TITLES.md)
+- [이름 156·수첩39·주간147](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-24
 

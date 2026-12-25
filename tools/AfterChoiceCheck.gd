@@ -16,6 +16,7 @@ func _ready() -> void:
 			_expect(not str(row.get(code, "")).strip_edges().is_empty(), "missing " + code)
 	_paper_and_walk()
 	_changwon()
+	_embroidery_names()
 	_third_year()
 	_train_and_bench()
 	_station()
@@ -28,6 +29,7 @@ func _ready() -> void:
 	_sleep_again()
 	_late()
 	_saturday()
+	_check_cookie_names()
 	_coat()
 	_check_threads()
 	_night_calls()
@@ -35,6 +37,7 @@ func _ready() -> void:
 	_continuity()
 	_saturday_and_bell()
 	_promises()
+	_weekly_names()
 	_routes()
 	_work()
 	await _release_audio_for_exit()
@@ -314,6 +317,34 @@ func _work() -> void:
 			_expect(JOB.YEARS._thread(id) == "" and JOB.YEARS.extra(id + "_end0") != AFTER.text(follow + "_end0"), "changed employer")
 
 
+func _weekly_names() -> void:
+	var previous := LocaleManager.language
+	for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(code)
+		var given := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
+		var full := LocaleManager.localize_player_name(LocaleManager.DEFAULT_NAME_KO)
+		for player in [LocaleManager.DEFAULT_NAME_KO, "봄{name}", "별{signature}"]:
+			GameState.start_new_game()
+			GameState.player_name = player
+			var contact: String = full if player == LocaleManager.DEFAULT_NAME_KO else player
+			var subject: String = given if player == LocaleManager.DEFAULT_NAME_KO else player
+			GameState.turn = 50
+			GameState.event_log.append(_applied(AFTER.REUNION.FIRST, 50, 0))
+			var reply := AFTER.commit(50, "cup", 0)
+			var start := reply.find(contact)
+			_expect(start >= 0 and reply.find(subject, start + contact.length()) >= 0, "Army contact and narration " + code)
+			_cold_load()
+			GameState.turn = 103
+			_expect(contact in AFTER.scene(103).get("text", ""), "saved caller " + code)
+	LocaleManager.set_language("ko")
+	GameState.start_new_game()
+	GameState.player_name = "소라"
+	_expect("소라가 가리킨" in AFTER.text("cup") and "소라는" in AFTER.text("rice_end"), "weekly particles")
+	_expect("소라에게" in AFTER.text("birthday") and "소라한테" in AFTER.text("name"), "indirect address")
+	LocaleManager.set_language(previous)
+	GameState.start_new_game()
+
+
 func _routes() -> void:
 	# Replay both answers through the live weekly resolver, including a
 	# serialized receipt round trip. Empty slots must remain empty.
@@ -421,6 +452,30 @@ func _saturday() -> void:
 			GameState.turn = 240
 			_expect(FOUR.memory(GameState.flags[AFTER.BOOK]).get("line") == FOUR.line(road+"_end"+str(pick)), "ending " + road)
 			_expect(GameState.money == money, "Saturday changed balance")
+
+
+func _check_cookie_names() -> void:
+	const S := AFTER.SUNDAY
+	const GIVEN := {"ko":"민준", "en":"Minjun", "ja":"ミンジュン", "zh-CN":"敏俊", "zh-TW":"敏俊"}
+	var previous := LocaleManager.language
+	for code in GIVEN:
+		LocaleManager.set_language(code)
+		GameState.start_new_game()
+		_expect(LocaleManager.localize_player_name("김민준") in S.line("bag1BackEnd0"), "signature " + code)
+		_expect(GIVEN[code] in S.line("rainEnd0"), "default name " + code)
+		GameState.player_name = "봄{name}"
+		_cold_load()
+		for key in ["rainEnd0", "sinkEnd0", "bag1BackEnd0", "alarm0"]:
+			var caption := S.line(key)
+			_expect("봄{name}" in caption and GIVEN[code] not in caption, "saved name " + key + code)
+	LocaleManager.set_language("ko")
+	GameState.player_name = "준하"
+	_expect("준하가 " in S.line("rainEnd0") and "준하는 " in S.line("alarm0"), "cookie particles")
+	_expect("준하.’ 끝에 ‘하’" in S.line("bag1BackEnd0"), "wrong last letter")
+	GameState.player_name = "Eve👩‍💻"
+	_expect("끝에 ‘👩‍💻’" in S.line("bag1BackEnd0"), "split signature")
+	LocaleManager.set_language(previous)
+	GameState.start_new_game()
 
 
 func _sunday_trades(act: int) -> void:
@@ -938,6 +993,37 @@ func _late_pick(week: int, branch: String, option: int) -> void:
 	_expect(AFTER.commit(week,key,option)==L.line(branch+str(option)), "answer " + branch)
 	_expect(AFTER.commit(week,key,option).is_empty(), "duplicate " + key)
 	_expect(before == [GameState.money,GameState.health,GameState.mental,GameState.get_total_asset_value()], "double settlement " + key)
+
+
+func _embroidery_names() -> void:
+	var previous := LocaleManager.language
+	var second := {"ko":"옆으로 길게", "en":"The second", "ja":"次の字", "zh-CN":"第二个字", "zh-TW":"第二個字"}
+	for code in second:
+		LocaleManager.set_language(code)
+		var original := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
+		for player in [LocaleManager.DEFAULT_NAME_KO, "소라", "한별", "봄", "박소라", "Jo", "별{name}{pair}"]:
+			GameState.start_new_game()
+			GameState.player_name = player
+			var name_on_coat := LocaleManager.localize_story_player_name(player)
+			var paired: bool = player in [LocaleManager.DEFAULT_NAME_KO, "소라", "한별"]
+			var phone := AFTER.text("coat")
+			_expect(name_on_coat in phone, "caller name " + code)
+			GameState.turn = 97
+			AFTER.commit(97, "coat", 1)
+			_cold_load()
+			GameState.turn = 99
+			var box: String = AFTER.scene(99).get("text", "")
+			_expect((second[code] in box) == paired, "embroidery length " + code)
+			if player != LocaleManager.DEFAULT_NAME_KO:
+				_expect(original not in phone + box, "stale suit name " + code)
+			if code != "ko": continue
+			_expect(("두 글자" in phone) == paired and "‘" + name_on_coat + "’" in box, "blue thread")
+			if player == "소라":
+				_expect("소라 맞제?" in phone and "소라가 가져간" in phone and "‘소’ 자는" in box and "‘라’ 자는" in box, "sewn vowels")
+			if player == "한별":
+				_expect("한별이 맞제?" in phone and "한별은" in phone and "‘한’ 자는" in box and "‘별’ 자는" in box, "sewn consonants")
+	LocaleManager.set_language(previous)
+	GameState.start_new_game()
 
 
 func _changwon() -> void:

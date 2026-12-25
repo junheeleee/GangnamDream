@@ -152,6 +152,8 @@ const FORMAL_STORY_NAME_CLAUSES: Array[String] = [
 	"はい、{name}でございます",
 	"您好，我是{name}。",
 	"보호자 {name}입니다",
+	"다섯 해 전의 {name}과",
+	"오늘의 {name}이",
 	"저는 {name}입니다.",
 	"저는 {name}이에요.",
 	"저 {name}이에요.",

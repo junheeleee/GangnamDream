@@ -22,7 +22,37 @@ const OCTOBER := {"sound": "tune", "commute": "cross", "counter": "counter", "ph
 
 
 static func text(key: String) -> String:
-	return LINES.data[key][LocaleManager.language]
+	var template: String = LINES.data[key][LocaleManager.language]
+	if template.contains("{pair}"):
+		template = _embroidery(template)
+	if not template.contains("{signature}"):
+		return LocaleManager.format_story_player_name(template, GameState.player_name) if template.contains("{name}") else template
+	# The saved Army contact uses the full name. Format the prose on either
+	# side first, so tokens in a player's name never get expanded again.
+	var parts := template.split("{signature}")
+	for i in parts.size():
+		parts[i] = LocaleManager.format_story_player_name(parts[i], GameState.player_name)
+	return LocaleManager.localize_player_name(GameState.player_name).join(parts)
+
+
+# Only the original name and two Hangul syllables match the stitched detail.
+# Resolve the paired clause before inserting any free-form saved name.
+static func _embroidery(template: String) -> String:
+	var given := LocaleManager.localize_story_player_name(GameState.player_name)
+	var suffix := "이" if LocaleManager.story_vocative_suffix(given) == "아" else ""
+	var parts := template.replace("{familiar}", suffix).split("{pair}")
+	if parts.size() != 3:
+		return "".join(parts)
+	var detail := parts[1]
+	if given.length() == 2 and _is_syllable(given.unicode_at(0)) and _is_syllable(given.unicode_at(1)):
+		detail = detail.replace("{first}", given[0]).replace("{second}", given[1])
+	elif not LocaleManager._is_default_player_name(GameState.player_name):
+		detail = ""
+	return parts[0] + detail + parts[2]
+
+
+static func _is_syllable(point: int) -> bool:
+	return point >= 0xAC00 and point <= 0xD7A3
 
 
 static func _passage(key: String) -> String:

@@ -13,7 +13,16 @@ const KEYS := [INVITE, REPLY, HOME, PRACTICE]
 
 
 static func line(key: String) -> String:
-	return WORDS.data[key][LocaleManager.language]
+	var text: String = WORDS.data[key][LocaleManager.language]
+	if text.contains("{signature}"):
+		# The photographed note is signed in full. The Korean caption
+		# quotes its final written character, which can span code points.
+		var signature := LocaleManager.localize_player_name(GameState.player_name)
+		if text.contains("{last_letter}"):
+			var last := RegEx.create_from_string(r"\X\z").search(signature.strip_edges())
+			text = text.replace("{last_letter}", last.get_string() if last else "")
+		return text.replace("{signature}", signature)
+	return LocaleManager.format_story_player_name(text, GameState.player_name)
 
 
 static func _day(id: String, route: String, place: String, memory := "") -> Dictionary:
