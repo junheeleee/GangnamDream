@@ -2198,3 +2198,4 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 
 - 착수. 사용자 지정 b5d9e00b2의 40사건 61칸과 지연 첫날밤 말투를 함께 반영한다. ac4e8d465의 첫인사를 현재 다섯 언어에 대조한다. 결말 파일과 브랜치의 다른 제안은 제외한다.
 - 만지는 파일은 지정한 content/events 및 네 언어 대응 파일, locale/jiyeon_speech.json, content/meta/full_game_localization.json과 필요한 경우 release_content_inventory.json, tools/full_game_volume_baseline.json, autoloads/LocaleManager.gd, tools/CommunicationPhoneCheck.gd, 이 기록과 docs/CODEX_QUEUE.md, docs/WORK_LOG.md, CLAUDE.md다.
+- 등급 검사에서 다은 장면의 검색 결과가 1건 늘어 docs/CONTENT_RATING_INVENTORY.md도 원장에서 다시 생성한다.
