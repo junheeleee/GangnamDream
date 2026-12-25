@@ -2285,3 +2285,7 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - 완주 기록 20개의 복사본에서 이름을 바꿔 다섯 언어로 인물란을 불러왔다. 그중 다은과 결혼한 네 판에는 집에 돌아온 다은에게 손을 씻으라고 한 사람이 여전히 민준으로 나왔다. systems/LifeDecisions.gd와 locale/life_review.json에서 이 회상과 청혼을 미룬 날·청첩장 이야기도 같은 기준으로 맞췄다. tools/LifeReviewCheck.gd에 언어 전환, 조사, 저장 복원 검사를 넣었다.
 - 여섯 인물 문장과 이사 세 곳은 이름 다섯 가지로 225건, 다은의 청혼과 결혼은 75건을 대조했다. 기본 이름으로 읽은 문장과 지난 선택은 그대로다. 완주 기록과 언어를 조합한 후일담 3/6쪽 100개에서 문구 3,075개를 확인했다. 결혼한 네 판은 수정 후 다시 열어 최종 대조했다. 6판은 1280×800에서 패드로 위아래 끝까지 읽고 다음 쪽에서 돌아와 같은 회상인지 확인했다. 새로 게임을 완주한 횟수에 넣지 않는다.
 - build/schedule731/family104의 match.log, paired/check.log, paired/final.log, screen/full/screens, paired/screen/full/screens, combined.json 참조. 영향 검사 127종에 이어 결혼 후일담 변경에 관련된 29종을 다시 통과했다. 결말 첫 쪽과 수첩 본문은 이번 인물란과 다른 경로다. other-panels.json의 other에 기본 이름이 있는 문단 후보를 남겼다. 실제로 화면에 나오는지와 누구를 가리키는지 더 확인한다.
+
+### 2026-12-25 [~] 착수 · 결말 첫 쪽 수첩과 서명
+- 다른 이름으로 불러온 기록에서 수첩과 마지막 대화에 기본 이름이 남는다. 수첩과 결말 대사를 나눠 표시 직전에 이름을 한 번만 넣는다. 자기 서명 두 곳은 성명으로 읽고 다른 문장은 이름만 읽는다. 기본 판의 문장, 선택과 결말 조건은 보존한다.
+- 만지는 파일은 autoloads/LocaleManager.gd, systems/LifeReview.gd, locale/{return_visit,life_threads,late_choices,fourth_year,fifth_promises}.json, tools/LifeReviewCheck.gd와 현재 상태·큐·작업 일지·이 기록. 다섯 언어, 저장 복원, 한국어 조사, 문장별 대조와 결말 화면 확인. 일회성.
