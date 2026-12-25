@@ -32,7 +32,7 @@
   {
     "id": "callback_confronted_jiyeon_respect",
     "title": "當面質問之後，改變的事",
-    "description": "在咖啡廳質問智妍自己是不是被利用了，已經過去一個月。那天智妍沒有辯解。\n\n今天，智妍說有話要講，把{name}叫了出來。",
+    "description": "在咖啡廳質問智妍是不是為了利用他才見面，已經過去一個月。那天智妍沒有辯解。\n\n今天，智妍說有話要講，把{name}叫了出來。",
     "choices": [
       {
         "text": "聽她說完",
