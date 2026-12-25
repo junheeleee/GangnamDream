@@ -2,7 +2,7 @@
 
 ## 2026-12-25
 
-- [결말55·첫인사·문장61 외](queue_archive/ORDER-731-TITLES.md)
+- [주말·결말55·첫인사·문장61 외](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-24
 
