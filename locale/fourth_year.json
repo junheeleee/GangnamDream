@@ -77,7 +77,7 @@
     "zh-TW": "翻開新本子，他提筆先寫了時間。去年的紙還折著一邊。"
   },
   "trade_end1": {
-    "ko": "이번 달 마지막 자동이체에 줄을 그었다. 민준은 주가를 적으려고 비워 둔 자리에 전기 요금 영수증을 붙였다.",
+    "ko": "이번 달 마지막 자동이체에 줄을 그었다. {name}은 주가를 적으려고 비워 둔 자리에 전기 요금 영수증을 붙였다.",
     "en": "He crossed off the last payment of the month and stuck his electricity receipt in the space he'd left for a stock price.",
     "ja": "今月最後の引き落としに線を引いた。株価のために空けておいた所に電気代の領収書を貼った。",
     "zh-CN": "划掉这个月最后一笔扣款，他把电费收据贴在了预留给股价的位置。",
@@ -140,14 +140,14 @@
     "zh-TW": "早上的鬧鐘設到一半，他先關了燈。過了一會兒又爬起來刷牙。"
   },
   "bet_end0": {
-    "ko": "열한 시. ‘휴대폰 챙겼어?’ 민준은 반사적으로 바지 뒷주머니를 더듬었다. 손에 든 전화가 계속 울렸다.",
+    "ko": "열한 시. ‘휴대폰 챙겼어?’ {name}은 반사적으로 바지 뒷주머니를 더듬었다. 손에 든 전화가 계속 울렸다.",
     "en": "Eleven. “Got your phone?” He patted his back pocket out of habit. The phone in his hand kept ringing.",
     "ja": "十一時。「携帯、持った？」。つい尻のポケットを探った。手の中で携帯が鳴り続けていた。",
     "zh-CN": "十一点。“手机带了吗？”他下意识摸了摸后裤袋。手里的手机还在响。",
     "zh-TW": "十一點。「手機帶了嗎？」他下意識摸了摸後褲袋。手裡的手機還在響。"
   },
   "bet_end1": {
-    "ko": "‘집에 있으면 그냥 자.’ 민준은 알람을 끄고 베개 밑에서 충전선을 끌어냈다. 오늘은 벌써 이를 닦았다.",
+    "ko": "‘집에 있으면 그냥 자.’ {name}은 알람을 끄고 베개 밑에서 충전선을 끌어냈다. 오늘은 벌써 이를 닦았다.",
     "en": "“Home already? Go to bed.” He silenced the alarm and pulled the charging cable out from under his pillow. Tonight he'd already brushed his teeth.",
     "ja": "「家ならもう寝ろ」。アラームを止め、枕の下から充電器のコードを引っ張り出した。今日はもう歯も磨いた。",
     "zh-CN": "“到家了就睡吧。”他关掉闹钟，从枕头下拉出充电线。今天牙都刷好了。",
@@ -245,7 +245,7 @@
     "zh-TW": "把紙翻過來，擦掉重畫的水槽留下三道痕跡，高度各不相同。最低的那道旁邊，是他照著多恩的照片描下來的小腳凳。"
   },
   "daeun_end1": {
-    "ko": "종이를 접으려다 민준이 손을 멈췄다. 다은의 앞치마 주머니가 너무 커져서 둘이 손을 한쪽씩 넣고 있었다.",
+    "ko": "종이를 접으려다 {name}이 손을 멈췄다. 다은의 앞치마 주머니가 너무 커져서 둘이 손을 한쪽씩 넣고 있었다.",
     "en": "He stopped mid-fold. The pocket on Daeun's apron had got so big that each of them had a hand in it.",
     "ja": "折りかけて手を止めた。ダウンのポケットは、二人が片手ずつ入れているくらい大きくなっていた。",
     "zh-CN": "纸折到一半，他停了下来。多恩的围裙口袋大得两个人各伸了一只手进去。",
@@ -336,7 +336,7 @@
     "zh-TW": "敏俊走了一趟大路，又繞過自助洗衣店走了一趟。他只把花比較久的那次截圖傳了過去。\n「走大路要幾分鐘？」"
   },
   "jiyeon_end0": {
-    "ko": "녹음 두 개 중에 민준이 남겨 둔 건 처음 것이었다. 숨을 고른 다음 자기도 모르게 “도착.” 하고 웃는 소리가 거기 들어 있었다.",
+    "ko": "녹음 두 개 중에 {name}이 남겨 둔 건 처음 것이었다. 숨을 고른 다음 자기도 모르게 “도착.” 하고 웃는 소리가 거기 들어 있었다.",
     "en": "He kept the first recording. After he caught his breath, he could hear himself laugh and say, “Home.”",
     "ja": "残しておいたのは最初の録音だった。息を整えたあと、思わず「到着」と笑う自分の声が入っていた。",
     "zh-CN": "他留下了第一段录音。喘匀了气，他在里面笑着说了声“到了”。",
@@ -344,10 +344,10 @@
   },
   "jiyeon_end1": {
     "ko": "큰길로는 오 분. 빨래방을 끼고 돌아가면 이십 분. 지연한테는 이십 분이 찍힌 화면만 보냈다. 십오 분이라도 더 통화하고 싶었다.",
-    "en": "It took five minutes to walk home along the main road, twenty by way of the laundromat. Minjun kept the shorter time to himself. He wanted fifteen more minutes on the phone with Jiyeon.",
+    "en": "It took five minutes to walk home along the main road, twenty by way of the laundromat. {name} kept the shorter time to himself. He wanted fifteen more minutes on the phone with Jiyeon.",
     "ja": "大通りなら五分。コインランドリーを回れば二十分。ジヨンとあと十五分話していたくて、五分のほうは送らなかった。",
-    "zh-CN": "走大路回家要五分钟，绕过自助洗衣店要二十分钟。想跟智妍多聊十五分钟，敏俊就没把走大路的计时截图发给她。",
-    "zh-TW": "走大路回家要五分鐘，繞過自助洗衣店要二十分鐘。敏俊想跟智妍多聊十五分鐘，就沒傳走大路的那張計時截圖。"
+    "zh-CN": "走大路回家要五分钟，绕过自助洗衣店要二十分钟。想跟智妍多聊十五分钟，{name}就没把走大路的计时截图发给她。",
+    "zh-TW": "走大路回家要五分鐘，繞過自助洗衣店要二十分鐘。{name}想跟智妍多聊十五分鐘，就沒傳走大路的那張計時截圖。"
   },
   "job": {
     "ko": "후배가 처음 맡을 일의 순서를 짠다",
@@ -539,11 +539,11 @@
     "zh-TW": "媽媽的手機桌布是那口黑鍋。「一看就想起你在廚房裡手忙腳亂的樣子，每次都想笑。」"
   },
   "mother_end1": {
-    "ko": "엄마가 돌려보낸 영상은 거꾸로 재생됐다. 쪼그라든 계란찜이 뚝배기 위로 한껏 부풀고, 마지막에 민준이 뚜껑을 덮었다.",
-    "en": "Mom sent the video back in reverse. The eggs rose high over the rim, and at the very end Minjun put the lid on.",
-    "ja": "母が送り返した動画は逆再生だった。卵がふっくらと鍋から盛り上がり、最後にミンジュンがふたをした。",
-    "zh-CN": "妈妈把视频倒放了发回来。蒸蛋高高鼓出锅沿，最后敏俊盖上了盖子。",
-    "zh-TW": "媽媽把影片倒放再傳回來。蒸蛋高高鼓出鍋沿，最後敏俊蓋上了蓋子。"
+    "ko": "엄마가 돌려보낸 영상은 거꾸로 재생됐다. 쪼그라든 계란찜이 뚝배기 위로 한껏 부풀고, 마지막에 {name}이 뚜껑을 덮었다.",
+    "en": "Mom sent the video back in reverse. The eggs rose high over the rim, and at the very end {name} put the lid on.",
+    "ja": "母が送り返した動画は逆再生だった。卵がふっくらと鍋から盛り上がり、最後に{name}がふたをした。",
+    "zh-CN": "妈妈把视频倒放了发回来。蒸蛋高高鼓出锅沿，最后{name}盖上了盖子。",
+    "zh-TW": "媽媽把影片倒放再傳回來。蒸蛋高高鼓出鍋沿，最後{name}蓋上了蓋子。"
   },
   "solo": {
     "ko": "혼자 영화 보러 간다",
@@ -630,7 +630,7 @@
     "zh-TW": "前排有人問：「導演，您也聽見那張椅子響了嗎？」他坐直了身子。"
   },
   "solo_end0": {
-    "ko": "지갑에 남은 표 한 장. 민준이 귀퉁이에 조그맣게 그려 놓은 개가 두 마리였다.",
+    "ko": "지갑에 남은 표 한 장. {name}이 귀퉁이에 조그맣게 그려 놓은 개가 두 마리였다.",
     "en": "He had one ticket left in his wallet. In the corner he'd drawn two tiny dogs.",
     "ja": "財布に残った一枚の隅に、小さな犬を二匹描いていた。",
     "zh-CN": "钱包里还留着一张票。角落里他画了两条小狗。",

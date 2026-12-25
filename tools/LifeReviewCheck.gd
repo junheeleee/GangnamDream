@@ -20,6 +20,7 @@ func _ready() -> void:
 		return
 	AudioManager.sfx_enabled = false
 	_check_saturday()
+	_check_notebook_names()
 	_check_photographs()
 	_check_final_conversation()
 	_check_ending_replies()
@@ -1958,7 +1959,7 @@ func _check_saturday() -> void:
 	GameState.flags[AFTER.BOOK] = book
 	var original := {"id":"ordinary_life","title":"base"}
 	var work := GameState.CAREER_AFTERWORD.read()
-	var words := AFTER.FOUR.line("mother_end1")
+	var words := REVIEW._notebook_text(AFTER.FOUR.line("mother_end1"))
 	REVIEW.edition(original,work)
 	_expect(words not in work.beats, "unfinished Saturday")
 	book.sat_return = {"week":219,"pick":1,"road":"mother"}
@@ -1967,6 +1968,41 @@ func _check_saturday() -> void:
 	REVIEW.edition(original,work)
 	_expect(work.beats.count(words) == 1 and AFTER.FOUR.line("mother_right") in work.titles, "Saturday missing after reload")
 	_expect(original.title == "base", "Saturday mutated original ending")
+
+func _check_notebook_names() -> void:
+	const A := REVIEW.CONSEQUENCES
+	const GIVEN := {"ko":"민준", "en":"Minjun", "ja":"ミンジュン", "zh-CN":"敏俊", "zh-TW":"敏俊"}
+	var old := LocaleManager.language
+	for lang in GIVEN:
+		LocaleManager.set_language(lang)
+		reset_life(241)
+		var memory := A.FOUR.line("mother_end1")
+		_expect(GIVEN[lang] in REVIEW._notebook_text(memory), "mother's video, default name " + lang)
+		GameState.player_name = "준하"
+		GameState.flags[A.BOOK] = {
+			"saturday":{"week":154,"pick":0}, "sat_plan":{"week":163,"pick":0,"road":"mother"},
+			"sat_act":{"week":179,"pick":1,"road":"mother"}, "sat_return":{"week":219,"pick":1,"road":"mother"}}
+		_cold_load()
+		var work := GameState.CAREER_AFTERWORD.read()
+		REVIEW.edition({"id":"ordinary_life","title":"base"}, work)
+		var saved := REVIEW._notebook_text(memory)
+		_expect("준하" in saved and GIVEN[lang] not in saved and work.beats.count(saved) == 1, "saved video " + lang)
+		GameState.player_name = "봄{name}"
+		var ride := A.FIFTH.line("ride0")
+		_expect("봄" not in ride and GameState.format_event_text(ride).count("봄{name}") == 1, "train dialogue " + lang)
+		var task := REVIEW._notebook_text(A.THREAD.line("job_11_end"))
+		_expect(task.count("봄{name}") == 1, "work notebook " + lang)
+	LocaleManager.set_language("ko")
+	var signed := A.VISIT.line("page10End")
+	for pair in [["김민준","김민준과 오늘의 김민준이"], ["준하","준하와 오늘의 준하가"], ["한별","한별과 오늘의 한별이"]]:
+		GameState.player_name = pair[0]
+		_expect(pair[1] in REVIEW._notebook_text(signed), "both signatures " + pair[0])
+	GameState.player_name = "준하"
+	_expect("준하는 " in REVIEW._notebook_text(A.LATE.line("reliefEnd0")), "Saturday roster")
+	_expect(REVIEW._notebook_text(A.VISIT.line("daeunHome")).count("준하") == 2, "Daeun reads aloud")
+	LocaleManager.set_language(old)
+	reset_life(240)
+
 
 func _check_photographs() -> void:
 	const ALBUM := REVIEW.ALBUM
