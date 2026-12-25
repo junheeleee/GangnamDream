@@ -316,6 +316,10 @@ def validate(table, main):
             < order.index("first_year_returns") < order.index("year_boundary")
             < order.index("first_night_recovery") < order.index("first_month_home")
             < order.index("move_out"), "year and moving-day priority")
+    require(order.index("work_and_assets") < order.index("midpoint_and_peers")
+            < order.index("exam_recovery") < order.index("night_routine")
+            < order.index("goal_review") < order.index("study_and_exam"),
+            "midpoint and goal review must stay on opposite sides of the night bridge")
     require(order.index("study_and_exam") < order.index("jaehyuk_recovery") < order.index("wealth_isolation"),
             "Jaehyuk recovery priority")
     require(order.index("father_calls") < order.index("jiyeon_recovery")

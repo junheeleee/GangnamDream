@@ -33,6 +33,7 @@ func _ready() -> void:
 	_check_sangchul_followups()
 	_check_salary_and_office()
 	_check_work_and_assets()
+	_check_midpoint_and_goal()
 	_check_specialization()
 	_check_employment_changes()
 	_check_moving_day()
@@ -795,6 +796,40 @@ func _check_work_and_assets() -> void:
 	_expect(SCHEDULE.pick("wealth_isolation", 21, flags, ctx), "", "already saw isolation")
 	_expect(SCHEDULE.pick(slot, 21, flags, ctx), "", "already saw first win")
 	game.free()
+
+
+func _check_midpoint_and_goal() -> void:
+	const SLOT := "midpoint_and_peers"
+	const PEERS := "arc_social_comparison"
+	const MIDPOINT := "arc_midpoint_reckoning"
+	const GOAL := "arc_goal_vertigo"
+	var previous := GameState.deferred_events
+	# Only the midpoint and goal check for an existing reservation.
+	GameState.deferred_events = [{"event_id": PEERS, "trigger_turn": 100}]
+	for week in [91, 92, 104, 105]:
+		_expect(SCHEDULE.pick(SLOT, week, {}), PEERS if week in [92, 104] else "", "peers %d" % week)
+	_expect(SCHEDULE.pick(SLOT, 92, {"arc_social_comparison_seen": true}), "", "already met")
+	_expect(SCHEDULE.pick(SLOT, 120, {}), "", "before midpoint")
+	for week in [121, 240]:
+		_expect(SCHEDULE.pick(SLOT, week, {}), MIDPOINT, "midpoint %d" % week)
+	var read := {"arc_midpoint_reckoning_seen": true, "arc_year_two_half_seen": true}
+	_expect(SCHEDULE.pick(SLOT, 121, read), "", "already at midpoint")
+	for week in [125, 126, 144, 145]:
+		var expected := GOAL if week in [126, 144] else ""
+		_expect(SCHEDULE.pick("goal_review", week, read), expected, "goal %d" % week)
+	for key in read:
+		var partial := read.duplicate()
+		partial.erase(key)
+		_expect(SCHEDULE.pick("goal_review", 126, partial), "", "missing " + key)
+	GameState.deferred_events = [{"event_id": MIDPOINT, "trigger_turn": 125}]
+	_expect(SCHEDULE.pick(SLOT, 121, {}), "", "midpoint reserved")
+	_expect(SCHEDULE.pick("goal_review", 126, read), GOAL, "unrelated reservation")
+	GameState.deferred_events = [{"event_id": GOAL, "trigger_turn": 130}]
+	_expect(SCHEDULE.pick("goal_review", 126, read), "", "goal reserved")
+	GameState.deferred_events = []
+	read.arc_goal_vertigo_seen = true
+	_expect(SCHEDULE.pick("goal_review", 126, read), "", "already reviewed")
+	GameState.deferred_events = previous
 
 
 func _check_specialization() -> void:

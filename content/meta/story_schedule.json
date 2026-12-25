@@ -188,6 +188,10 @@
       {"id":"arc_job_vs_invest","weeks":[20,30],"priority":10,"when":{"story_rule":true}},
       {"id":"arc_first_real_win","weeks":[15,null],"priority":20,"when":{"min_assets":50000000,"none":["arc_first_real_win_seen"]},"prefer":{"father_passed":false},"fallback":"arc_first_real_win_father_passed"}
     ],
+    "midpoint_and_peers": [
+      {"id":"arc_midpoint_reckoning","weeks":[121,null],"priority":10,"when":{"none":["arc_midpoint_reckoning_seen"],"unless_deferred":true}},
+      {"id":"arc_social_comparison","weeks":[92,104],"priority":20,"when":{"none":["arc_social_comparison_seen"]}}
+    ],
     "exam_recovery": [
       {"id":"arc_hyunsu_exam_fail","weeks":[25,45],"priority":10,"when":{"all":["hyunsu_failed"],"none":["arc_hyunsu_exam_fail_seen"],"unless_deferred":true}},
       {"id":"arc_hyunsu_drift","weeks":[30,50],"priority":20,"when":{"all":["arc_hyunsu_exam_fail_seen"],"none":["arc_hyunsu_drift_seen","arc_hyunsu_new_path_seen"],"unless_deferred":true}},
@@ -195,6 +199,9 @@
     ],
     "night_routine": [
       {"id":"arc_night_routine","weeks":[12,22],"priority":10,"when":{"housing":"gosiwon","all":["arc_intro_hyunsu_seen"],"none":["arc_night_routine_seen"]}}
+    ],
+    "goal_review": [
+      {"id":"arc_goal_vertigo","weeks":[126,144],"priority":10,"when":{"all":["arc_midpoint_reckoning_seen","arc_year_two_half_seen"],"none":["arc_goal_vertigo_seen"],"unless_deferred":true}}
     ],
     "study_and_exam": [
       {"id":"arc_gangnam_visit_alone","weeks":[22,28],"priority":10,"when":{"none":["arc_gangnam_visit_alone_seen"]}},

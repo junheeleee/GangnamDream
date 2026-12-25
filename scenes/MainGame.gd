@@ -9243,16 +9243,9 @@ func _next_arc_id(
 	if not work_id.is_empty():
 		return work_id
 
-	# ── 반환점 — 35세의 길을 고른 뒤 도착하는 시간축 정산 ──
-	if t >= 121 \
-			and not GameState.has_deferred_event("arc_midpoint_reckoning") \
-			and not f.get("arc_midpoint_reckoning_seen", false):
-		return "arc_midpoint_reckoning"
-
-	# ── 동창 조우 — 2년 차 전반, 대면 비교를 먼저 겪는다 ──
-	if t >= 92 and t <= 104 \
-			and not f.get("arc_social_comparison_seen", false):
-		return "arc_social_comparison"
+	var midpoint_id := STORY_SCHEDULER.pick("midpoint_and_peers", t, f)
+	if not midpoint_id.is_empty():
+		return midpoint_id
 
 	var recovery_id := STORY_SCHEDULER.pick("exam_recovery", t, f)
 	if not recovery_id.is_empty():
@@ -9263,13 +9256,9 @@ func _next_arc_id(
 			routine_id, t, preview_only, resolve_bridges):
 		return routine_id
 
-	# ── 30억이라는 숫자 — 반환점과 2년 반 장부를 읽은 뒤의 현기증 ──
-	if t >= 126 and t <= 144 \
-			and f.get("arc_midpoint_reckoning_seen", false) \
-			and f.get("arc_year_two_half_seen", false) \
-			and not GameState.has_deferred_event("arc_goal_vertigo") \
-			and not f.get("arc_goal_vertigo_seen", false):
-		return "arc_goal_vertigo"
+	var goal_id := STORY_SCHEDULER.pick("goal_review", t, f)
+	if not goal_id.is_empty():
+		return goal_id
 
 	# The legacy fallback uses the snapshot taken after the V2 result check.
 	var study_id := STORY_SCHEDULER.pick("study_and_exam", t, f, {"hyunsu_receipt": v2_hyunsu_receipt_known})
