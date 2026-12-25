@@ -2,7 +2,7 @@
 
 ## 2026-12-25
 
-- [저장 이름·결말 회상 41칸](queue_archive/ORDER-731-TITLES.md)
+- [저장명·결말 41칸·상철 4편](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-24
 
