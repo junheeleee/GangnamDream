@@ -125,7 +125,7 @@ static func _return(book: Dictionary) -> Dictionary:
 	if old.branch == "shop" and (not CAREER.founder() or GameState.flags.get("startup_exit",false)): present = false
 	var lead := str(old.branch)+"Back"+str(int(old.pick))
 	if not present: return _prompt(195,"away",["leftJob" if road == "job" else "leftChat"])
-	if road == "job" and CAREER.answer("buy_shop") == 0 and CAREER.field() == "store":
+	if road == "job" and CAREER.owns_shop():
 		return _prompt(195,"owner",[lead])
 	return _prompt(195,RETURN_BY_ROAD[road],[lead])
 
