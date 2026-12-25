@@ -2217,3 +2217,10 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - systems/LifeReview.gd에서 실제 결말의 통화가 주말을 가릴 때만 그날의 선택 결과와 당시 장소를 수첩에 한 번 담는다. tools/LifeReviewCheck.gd에 다섯 언어, 옛 저장과 잘못된 기록, 다른 결말과 중복 방지 검사를 추가한다. 이 기록, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md를 갱신한다. 원고, 금액, 일정, 저장 형식, 결말 판정과 마지막 약속은 그대로 둔다.
 - 완료. 화해한 아버지가 살아 있는 본편의 늦은 전화에서, 먼저 선택된 다른 통화가 그날을 가릴 때만 병동 회상 앞에 당시 날짜·장소와 선택 결과를 한 쪽 넣었다. 당시 집은 저장된 장면에서만 찾는다. 통화에 이미 주말이 나오거나 주차·선택과 사건 기록이 어긋나면 넣지 않는다. 옛 저장의 사건 기록만으로도 복원한다.
 - build/schedule731/call92의 compare.log·review.html에 완주 저장 두 개와 155주 답·상철의 진실 여부를 달리한 사본 대조를 남겼다. 5언어와 3해상도에서 180건 중 90건만 한 쪽 늘고 나머지 회상·통화·약속·후일담과 순서는 모두 같았다. 1280×800 화면 60장, nav.log의 진행 버튼 신호 360회와 뒤로 가기 30회, 그중 10경로는 크레딧 진입까지 확인했다. 새 완주 기록으로 세지 않는다. 문자열 타입을 명시한 뒤 정적 감사·컴파일을 다시 통과했다. combined.json에 영향 검사 28종 결과를 모았다.
+
+### 2026-12-25 [~] 상철과 관계를 끊은 뒤 밀린 방문 차단
+
+- 착수. 상철을 신고한 판에서 128~131주에 다른 일이 먼저 생겼다. 132주 신고, 134주 소개 중단, 135주 입건 기사 뒤에도 136주에 상철이 안쪽 방을 보여 주고 새 거래로 250만 원을 줬다. 수정 전 5년 기록은 build/schedule731/share94/report-proof.json에 있다.
+- 만지는 파일은 scenes/MainGame.gd, systems/StoryVisits.gd, systems/StoryScheduler.gd, content/meta/story_schedule.json, tools/CoreChoiceSliceCheck.gd, tools/story_schedule.py, tools/arc_flow_sim.py, systems/YearFourChoices.gd, tools/ChapterFourRelationshipCheck.gd, systems/FifthPromises.gd, tools/LifeReviewCheck.gd, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md와 이 기록이다.
+- 새로 열리는 방문과 초대에 연락처에서 이미 쓰던 단절 조건을 적용한다. 113주에 수락한 180만 원의 지급, 신고 결과와 아버지의 반응, 원고·수치·저장 형식은 바꾸지 않는다. 136주 방문을 보류한 경우와 정상 방문, 미리보기와 실제 진행, 5년 차 탄원서를 대조한다. 기존 비교 기준은 갱신하지 않는다.
+- 이어서 따로 수정한다. 147주에 제안서 수신을 거절해도 177주에 소개인 수수료 면제가 붙고, 아버지에게 전화하는 결말에서도 끝까지 상철을 이용했다고 회상했다. 새 견적과 이번 완주의 회상만 바로잡고, 이미 발급한 견적과 이전 거래, 정본 문구는 보존한다.
