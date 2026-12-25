@@ -61,6 +61,8 @@ func _run() -> void:
 		return
 	if not await _check_night_homes():
 		return
+	if not await _check_network_bill():
+		return
 
 	LocaleManager.language = _original_language
 	DataRegistry.reload()
@@ -257,6 +259,14 @@ func _check_next_door() -> bool:
 			_story._finish_story_scene_transition()
 			_story._set_story_language(lang)
 			var who := str(ImageRegistry.get_person_info("hyunsu").name)
+			if not LocaleManager.ui("강현수 (친구)", "Kang Hyunsu (Friend)").begins_with(who) or who.is_empty():
+				return _fail("Hyunsu nameplate differs from the friend list in " + lang)
+			if lang in ["ja", "zh-CN", "zh-TW"] and sample[1] == 9 and sample[3] == 1:
+				for id in ImageRegistry.PERSON_INFO:
+					if id == "player": continue
+					var label := str(ImageRegistry.get_person_info(id).name)
+					if label.is_empty() or label == ImageRegistry.PERSON_NAMES_EN[id]:
+						return _fail("Untranslated nameplate in %s: %s" % [lang, id])
 			if sample[4] == "player":
 				who = LocaleManager.localize_player_name(_story._story_player_display_name())
 			if _story._event_background_id != "goshiwon_shared_kitchen" or _story._dialogue_log_screen_name() != who:
@@ -899,6 +909,50 @@ func _night_surface(place: String, sound: String) -> bool:
 	return _story.get("_event_background_id") == place and image != null \
 			and image.resource_path == ImageRegistry.get_background(place) \
 			and BGMPlayer._current_ambience_key == sound
+
+
+func _check_network_bill() -> bool:
+	const ID := "arc_y4_network_bill"
+	const USED := "used_sangchul_knowingly"
+	const CUT := "sangchul_network_fully_cut"
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.language = lang
+		DataRegistry.reload()
+		GameState.start_new_game()
+		GameState.turn = 171
+		_story = await _boot_story(ID)
+		if not _story:
+			return false
+		var event: Dictionary = _story._current
+		for sample in [
+			[[], USED], [["sangchul_leverage_stopped"], ""],
+			[["sangchul_used_fully", "sangchul_network_finally_cut"], ""],
+			[["cut_sangchul_network"], ""], [["sangchul_network_final_use"], ""],
+			[["cut_sangchul_network", "sangchul_used_fully"], USED],
+			[["sangchul_network_final_use", "sangchul_used_fully"], USED],
+			[["sangchul_reported"], ""], [["sangchul_cut_ties"], ""],
+			[["sangchul_quietly_distanced"], ""], [[CUT], CUT],
+		]:
+			GameState.flags[USED] = true
+			for flag in sample[0]:
+				GameState.flags[flag] = true
+			var expected: String = event.description_if_known.get(sample[1], event.description)
+			var selectors: Array = _story._live_gallery_selector_matches(event)
+			var text: String = _story._resolved_story_description(event)
+			if text != _story._fmt(expected) or selectors.has(USED) != (sample[1] == USED):
+				return _fail("Network bill reading %s %s %s" % [lang, sample, selectors])
+			for flag in sample[0]:
+				GameState.flags.erase(flag)
+			# A later change in the live relationship must not rewrite this page.
+			GameState.flags[USED] = sample[1] != USED
+			_story._gallery_replay_snapshot = {"player_name": GameState.player_name, "selector_matches": {ID: selectors}}
+			_story._read_only_replay = true
+			if _story._resolved_story_description(event) != text:
+				return _fail("Network bill replay %s %s" % [lang, sample])
+			_story._read_only_replay = false
+			_story._gallery_replay_snapshot = {}
+		await _remove_story()
+	return true
 
 
 func _boot_story(event_id: String) -> Node:

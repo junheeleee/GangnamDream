@@ -152,7 +152,7 @@
   {
     "id": "arc_sangchul_confrontation",
     "title": "The Question",
-    "description": "At the appointed time, Sangchul came through the café's glass door and sat down across from {name}.\n\n{name} had put off this question for a long time. Whenever he met Sangchul, he had talked about charts and the market as usual. When Sangchul laughed, he laughed along.\n\nToday, too, Sangchul held out a printed chart. \"You're quieter than last time. Are you sick?\"\n\n\"No.\"\n\nHe had answered too fast. Sangchul looked at {name} for a moment, then pointed at the chart again. There was no telling whether he had noticed.\n\nThe coffee was getting cold. {name} had practiced the words a hundred times in his head. If he couldn't say them today, another month would go by.\n\n{name} covered the chart and put down his cup.\n\n\"Sangchul.\"\n\nSangchul looked up.\n\n\"Do you know Park Sangjin?\"",
+    "description": "At the appointed time, Sangchul came through the café's glass door and sat down across from {name}.\n\n{name} had put off this question for a long time. Whenever he met Sangchul, he had talked about charts and the market as usual. When Sangchul laughed, he laughed along.\n\nToday, too, Sangchul held out a printed chart. \"You're quieter than last time. Are you sick?\"\n\n\"No.\"\n\nHe had answered too fast. Sangchul looked at {name} for a moment, then pointed at the chart again. There was no telling whether he had noticed.\n\nThe coffee was getting cold. Now that he knew, it tasted a little more bitter every time. {name} had practiced the words a hundred times in his head. If he couldn't say them today, another month would go by.\n\n{name} covered the chart and put down his cup.\n\n\"Sangchul.\"\n\nSangchul looked up.\n\n\"Do you know Park Sangjin?\"",
     "choices": [
       {
         "text": "Wait to hear what Sangchul says.",
@@ -175,7 +175,7 @@
       "sangchul_helped_with_father": "{name} had put off this question for a long time.\nWhenever he met Sangchul, he had talked about charts and the market as usual.\n\nBut today he couldn't put it off any longer.\n\n{name} put down his coffee and spoke.\n\"Sangchul. Do you know Park Sangjin?\"\n\nWhen Dad collapsed, it was Sangchul who had found him a room.\nBack then, {name} had thanked him.",
       "ng_confronted_sangchul_early": "{name} had put off this question for a long time.\nWhenever he met Sangchul, he had talked about charts and the market as usual.\n\nOn the day he got the card, {name} had already asked once. 'Do you know my father?' That time it had ended there.\nAnd still he had gone on seeing Sangchul all this while.\n\n{name} put down his coffee and spoke.\n\"Sangchul. Do you know Park Sangjin?\"\n\nThis time he meant to hear the whole answer.",
       "ng_playing_sangchul": "{name} had put off this question for a long time.\nWhenever he met Sangchul, he had talked about charts and the market as usual.\n\nBut today he couldn't put it off any longer.\n\n{name} put down his coffee and spoke.\n\"Sangchul. Do you know Park Sangjin?\"\n\n{name} had known from the beginning. Even on the first day, when he took the card, he had acted as if he didn't.\nHe hadn't thought he would have to keep it up this long.",
-      "sangchul_trust_deepened": "{name} had put off this question for a long time.\nWhenever he met Sangchul, he had talked about charts and the market as usual.\n\nBut today he couldn't put it off any longer.\n\n{name} put down his coffee and spoke.\n\"Sangchul. Do you know Park Sangjin?\"\n\nHe remembered the first day he had made money by doing what Sangchul told him.\nThat day {name} had said, \"It worked out, thanks to you. I appreciate it.\""
+      "sangchul_trust_deepened": "{name} had put off this question for a long time.\nWhenever he met Sangchul, he had talked about charts and the market as usual.\n\nBut today he couldn't put it off any longer.\n\n{name} put down his coffee and spoke.\n\"Sangchul. Do you know Park Sangjin?\"\n\nHe remembered the first day he had made money by doing what Sangchul told him.\nThat day {name} had said, \"It worked out, thanks to you. I appreciate it.\" Those words were stuck somewhere in his throat now."
     },
     "description_memory_if_known": {
       "knee_day_faced": "On the day his father knelt, {name} had gone into the living room and pulled him to his feet. The man who had introduced his father to Park Sangjin was now sitting across from him.",
@@ -256,7 +256,7 @@
       },
       {
         "text": "Put the phone down and think of when Dad co-signed.",
-        "result_text": "{name} put the phone down without answering. He remembered the evening Dad first told him about co-signing."
+        "result_text": "When the screen went dark, {name}'s face appeared in the black glass. Behind it, he could almost see the table where Dad first told him about co-signing."
       }
     ]
   },
@@ -274,7 +274,7 @@
   {
     "id": "arc_jaehyuk_mirror_father",
     "title": "One Signature",
-    "description": "That evening Dad had sat at the table, fiddling with the corner of a sheet of paper. \"My friend said it was urgent. I only lent him my name, just the once.\"\n\n{name}, twenty-seven then, had asked, \"Why couldn't you say no?\" For a long time Dad couldn't answer.\n\nThe phone buzzed again. It was Jaehyuk. \"Hey, you're reading this, right? I'm sending the agreement.\"\n\nBack then it was Dad who had been asked. This time it was {name}.",
+    "description": "That evening Dad had sat at the table, fiddling with the corner of a sheet of paper. \"My friend said it was urgent. I only lent him my name, just the once.\"\n\n{name}, twenty-seven then, had asked, \"Why couldn't you say no?\" For a long time Dad couldn't answer.\n\nThe phone buzzed again. It was Jaehyuk. \"Hey, you're reading this, right? I'm sending the agreement.\"\n\nThere was no real difference between the paper then and the screen now. Only this time, the one holding the pen was {name}.",
     "choices": [
       {
         "text": "Open the agreement Jaehyuk sent.",
@@ -289,16 +289,16 @@
     "choices": [
       {
         "text": "\"No.\"",
-        "result_text": "\"No.\" That was all {name} sent. If he started writing reasons, he was afraid he would give in.\nA long while later, Jaehyuk answered. \"...Okay.\" He didn't get angry, and he didn't beg.\n\n{name} laid the phone face down. He felt like a bad person. He thought Dad had probably signed because he couldn't stand feeling this way."
+        "result_text": "\"No.\" That was all {name} sent. If he started writing reasons, he was afraid he would give in.\nA long while later, Jaehyuk answered. \"...Okay.\" He didn't get angry, and he didn't beg.\n\n{name} laid the phone face down. Dad must have had an evening like this too, an evening when saying no to a friend felt like becoming a bad person. Dad signed that evening. {name} turned his phone over."
       },
       {
         "text": "\"All right. How much is it for?\"",
-        "result_text": "\"All right. How much is it for?\" Jaehyuk sent the amount and the terms.\nEven after reading it all, {name} couldn't tell whether it was really fine this time or whether Jaehyuk had left something out again.\n\nStill, {name} wrote his name on the signature line with his finger. He didn't want to be someone who couldn't trust an old friend.\nOnly when he had finished did he think of Dad. Dad must have wanted to trust his friend, too.",
+        "result_text": "\"All right. How much is it for?\" Jaehyuk sent the amount and the terms.\nEven after reading it all, {name} couldn't tell whether it was really fine this time or whether Jaehyuk had left something out again.\n\nStill, {name} wrote his name on the signature line with his finger. He didn't want to be someone who couldn't trust an old friend.\nBefore the last stroke was done, he thought of Dad's hand. It must have moved first, just like this. Because he wanted to believe.",
         "foreshadow": "Maybe Jaehyuk wasn’t so wrong. Gangnam needed people like him, he told himself."
       },
       {
         "text": "Close the message as if unread",
-        "result_text": "{name} opened another app without answering.\nHe didn't want to get mixed up with Jaehyuk again. He thought it would go away if he didn't answer.\n\nOne more unread message appeared in the messenger. Jaehyuk must have sent something else. {name} didn't open it."
+        "result_text": "{name} opened another app without answering.\nHe didn't want to get mixed up with Jaehyuk again. He thought it would go away if he didn't answer.\n\nOn the day Dad co-signed, someone must have contacted him just like this. Cheerful, urgent, friendly. One more unread message appeared in the messenger. {name} didn't open it."
       }
     ]
   },
@@ -498,7 +498,7 @@
       {
         "text": "\"I thought Gangnam would make things different. Now I'm not sure.\"",
         "text_if_moral": {"black": "\"I thought Gangnam would end it. But the number has not ended anything.\"", "white": "\"I thought Gangnam would make things different. Now I'm not sure.\""},
-        "result_text": "At first, he had thought everything would be fine once he got to Gangnam. Now he wasn't even sure what was supposed to be fine.\n\nEven so, {name} didn't change his answer. He didn't know."
+        "result_text": "At first, the word \"Gangnam\" had looked like an exit sign. Now he didn't know where that door led.\n\nEven so, {name} didn't change his answer. He didn't know."
       }
     ],
     "description_if_known": {
@@ -616,7 +616,7 @@
           "black": "\"I thought Gangnam would end it. But the number has not ended anything.\"",
           "white": "\"I thought Gangnam would make things different. Now I'm not sure.\""
         },
-        "result_text": "At first, he had thought everything would be fine once he got to Gangnam. Now he wasn't even sure what was supposed to be fine.\n\nEven so, {name} didn't change his answer. He didn't know."
+        "result_text": "At first, the word \"Gangnam\" had looked like an exit sign. Now he didn't know where that door led.\n\nEven so, {name} didn't change his answer. He didn't know."
       }
     ],
     "description_if_known": {

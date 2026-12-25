@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Don't answer",
-        "result_text": "It rang for a long time and stopped. No text came, either.\n\nOnly then did {name} look away from the phone."
+        "result_text": "He didn't pick up. His thumb had been used once before, and this time it hit decline first.\n\nOnly then did {name} look away from the phone."
       },
       {
         "text": "Hear what he has to say",

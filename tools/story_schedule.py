@@ -49,6 +49,7 @@ def gd_flag_list(path, key):
 # Use the same separation receipts as StoryVisits.daeun_ended and arc_flow_sim.
 DAEUN_EXITS = (gd_flag_list("autoloads/GameState.gd", "DAEUN_CHOICE_SEPARATION_FLAGS")
                | gd_flag_list("systems/StoryVisits.gd", "DA_END"))
+SANGCHUL_CLOSED = gd_flag_list("systems/StoryVisits.gd", "SANGCHUL_CLOSED")
 
 
 def require(ok, where):
@@ -63,7 +64,7 @@ def name(key):
 def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
-        "first_line", "closed_visit", "full_run", "tendency", "any_of", "unless_daeun_ended", "min_assets", "assets_below", "housing",
+        "first_line", "closed_visit", "full_run", "tendency", "any_of", "unless_daeun_ended", "unless_sangchul_closed", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read", "choice_receipt", "unmet",
         "unless_finale_locked", "unless_w220_reserved", "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week", "guarantee_reserved",
@@ -82,7 +83,7 @@ def validate_conditions(conditions, where, *, alternative=False):
     for field in ("min_job_tenure", "max_job_tenure", "min_investment_skill", "min_route_total"):
         if field in conditions:
             require(type(conditions[field]) is int and conditions[field] >= 0, where + " " + field)
-    for field in (*FILM_CHECKS, "unless_daeun_ended", "unless_finale_locked", "unless_w220_reserved",
+    for field in (*FILM_CHECKS, "unless_daeun_ended", "unless_sangchul_closed", "unless_finale_locked", "unless_w220_reserved",
                   "can_upgrade_housing", "paid_job", "standard_pay_window",
                   "unrealized_loss", "story_rule", "unless_shared_home", "orthodox_at_least_tied"):
         if field in conditions:
@@ -510,6 +511,9 @@ def flag_reads():
                     if branch.get("unless_daeun_ended"):
                         for flag in sorted(DAEUN_EXITS):
                             yield flag, f"story_schedule.json [{slot}/{row['id']}]"
+                    if branch.get("unless_sangchul_closed"):
+                        for flag in sorted(SANGCHUL_CLOSED):
+                            yield flag, f"story_schedule.json [{slot}/{row['id']}]"
                     if branch.get("jiyeon_shared_number"):
                         yield "jiyeon_shared_phone", f"story_schedule.json [{slot}/{row['id']}]"
                     if branch.get("pending_invitation"):
@@ -599,6 +603,8 @@ def legacy_pick(rows, state, *, father_passed=None, finale_locked=None):
         if "tendency" in c and c["tendency"] != getattr(state, "tendency_realized", ""):
             return False
         if c.get("unless_daeun_ended") and any(state.flags.get(k) for k in DAEUN_EXITS):
+            return False
+        if c.get("unless_sangchul_closed") and any(state.flags.get(k) for k in SANGCHUL_CLOSED):
             return False
         if "any_of" in c and not any(matches(branch) for branch in c["any_of"]):
             return False

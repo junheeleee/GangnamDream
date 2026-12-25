@@ -1575,24 +1575,24 @@
     "zh-TW": "多恩放下筷子。\n「敏俊，那天在咖啡廳，你本來想跟我說什麼？」\n\n那天，敏俊在口袋裡摸著戒指盒，最後卻只說了句去吃飯吧。\n「我想問妳願不願意嫁給我。」\n「那你怎麼沒問？」\n「我連我們要住的地方都沒找好，怎麼好意思開口？」\n\n「我還以為你要跟我分手。」\n敏俊抬起頭。\n「所以聽你說去吃飯吧，我才那麼高興。」"
   },
   "heldAfter": {
-    "ko": "집에 도착하자마자 민준이 다은에게 전화했다. “이 말도 또 미룰까 봐요. 사랑해요, 다은씨.” 수화기 너머로 다은이 웃었다. “저 아직 집에 다 못 갔는데.”",
-    "en": "Minjun called Daeun as soon as he got home. “I didn’t want to put this off too. I love you, Daeun.” She laughed softly. “I’m not even home yet.”",
-    "ja": "家に着くなりミンジュンはダウンに電話をかけた。「これもまた言いそびれそうで。ダウンさん、愛してます」。電話の向こうでダウンが笑った。「私、まだ家にも着いてませんよ」",
-    "zh-CN": "敏俊一到家就给多恩打了电话。“我怕这句话又拖着没说。多恩，我爱你。”电话那头的多恩笑了。“我都还没到家呢。”",
-    "zh-TW": "敏俊一到家就打給多恩。「我怕這句話又拖著沒說。多恩，我愛妳。」電話那頭的多恩笑了。「我都還沒到家呢。」"
+    "ko": "집에 도착하자마자 {name}이 다은에게 전화했다. “이 말도 또 미룰까 봐요. 사랑해요, 다은씨.” 수화기 너머로 다은이 웃었다. “저 아직 집에 다 못 갔는데.”",
+    "en": "{name} called Daeun as soon as he got home. “I didn’t want to put this off too. I love you, Daeun.” She laughed softly. “I’m not even home yet.”",
+    "ja": "家に着くなり{name}はダウンに電話をかけた。「これもまた言いそびれそうで。ダウンさん、愛してます」。電話の向こうでダウンが笑った。「私、まだ家にも着いてませんよ」",
+    "zh-CN": "{name}一到家就给多恩打了电话。“我怕这句话又拖着没说。多恩，我爱你。”电话那头的多恩笑了。“我都还没到家呢。”",
+    "zh-TW": "{name}一到家就打給多恩。「我怕這句話又拖著沒說。多恩，我愛妳。」電話那頭的多恩笑了。「我都還沒到家呢。」"
   },
   "vowAfter": {
-    "ko": "다은은 청첩장에 들어갈 두 사람의 이름을 종이에 써 봤다. 민준은 이름 사이에 그려 놓은 작은 하트를 손끝으로 짚었다. “이것도 넣어요.”",
-    "en": "Daeun tried writing their names as they might look on a wedding invitation. Minjun pointed to the little heart she’d drawn between them. “Let’s keep that, too.”",
-    "ja": "ダウンは招待状に載せる二人の名前を紙に書いてみた。ミンジュンが名前の間の小さなハートを指さした。「これも入れましょう」",
-    "zh-CN": "多恩在纸上试写了请柬上两个人的名字。敏俊指了指名字中间那颗小爱心。“这个也印上吧。”",
-    "zh-TW": "多恩在紙上試寫喜帖上兩個人的名字。敏俊指著名字中間的小愛心。「這個也印上去吧。」"
+    "ko": "다은은 청첩장에 들어갈 두 사람의 이름을 종이에 써 봤다. {name}은 이름 사이에 그려 놓은 작은 하트를 손끝으로 짚었다. “이것도 넣어요.”",
+    "en": "Daeun tried writing their names as they might look on a wedding invitation. {name} pointed to the little heart she’d drawn between them. “Let’s keep that, too.”",
+    "ja": "ダウンは招待状に載せる二人の名前を紙に書いてみた。{name}が名前の間の小さなハートを指さした。「これも入れましょう」",
+    "zh-CN": "多恩在纸上试写了请柬上两个人的名字。{name}指了指名字中间那颗小爱心。“这个也印上吧。”",
+    "zh-TW": "多恩在紙上試寫喜帖上兩個人的名字。{name}指著名字中間的小愛心。「這個也印上去吧。」"
   },
   "wedAfter": {
-    "ko": "현관에서 열쇠 돌아가는 소리가 났다. 다은이 “다녀왔어요” 하고, 민준이 주방에서 “손부터 씻고 와요” 하고 대답했다.",
-    "en": "A key turned in the lock. “I’m home,” Daeun called. “Wash your hands first,” Minjun called back from the kitchen.",
-    "ja": "玄関で鍵が回った。「ただいま」とダウンの声がした。「先に手を洗ってきてくださいね」とミンジュンが台所から答えた。",
-    "zh-CN": "门口传来钥匙转动的声音。“我回来了。”多恩说。敏俊在厨房里应了一声：“先去洗手吧。”",
-    "zh-TW": "玄關傳來鑰匙轉動的聲音。「我回來了。」多恩說。敏俊在廚房裡回她：「先去洗手吧。」"
+    "ko": "현관에서 열쇠 돌아가는 소리가 났다. 다은이 “다녀왔어요” 하고, {name}이 주방에서 “손부터 씻고 와요” 하고 대답했다.",
+    "en": "A key turned in the lock. “I’m home,” Daeun called. “Wash your hands first,” {name} called back from the kitchen.",
+    "ja": "玄関で鍵が回った。「ただいま」とダウンの声がした。「先に手を洗ってきてくださいね」と{name}が台所から答えた。",
+    "zh-CN": "门口传来钥匙转动的声音。“我回来了。”多恩说。{name}在厨房里应了一声：“先去洗手吧。”",
+    "zh-TW": "玄關傳來鑰匙轉動的聲音。「我回來了。」多恩說。{name}在廚房裡回她：「先去洗手吧。」"
   }
 }

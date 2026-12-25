@@ -4,6 +4,7 @@ extends Node
 const PHONE_SCRIPT := preload("res://scenes/CommunicationPhone.gd")
 const CORE_LOOP := preload("res://systems/DemoCoreLoopV2.gd")
 const STORY_SCRIPT := preload("res://scenes/StoryMode.gd")
+const YEAR_ONE_FILM := preload("res://systems/YearOneFilm.gd")
 const FLAGSHIP_PATH := "res://assets/ui/phone/phone_frame_flagship.png"
 
 var _failures: Array[String] = []
@@ -26,7 +27,7 @@ func _run() -> void:
 	LocaleManager.language = original_language
 	LocaleManager.language_changed.emit(original_language)
 	if _failures.is_empty():
-		print("COMMUNICATION_PHONE_NARRATIVE_NAME_CHECK_OK locales=5 aliases=4 custom=7 formal=4/mixed2+1 source=actual ui=full state=inert")
+		print("COMMUNICATION_PHONE_NARRATIVE_NAME_CHECK_OK locales=5 aliases=4 custom=7 formal=event+insert mixed=given+full source=actual ui=full state=inert")
 		print(
 			"COMMUNICATION_PHONE_CHECK_OK geometry=1280x800/392+960x600/320 "
 			+ "frame=flagship/portrait/90deg reveal=right_slide/reduced_static "
@@ -102,6 +103,13 @@ func _check_narrative_names() -> void:
 func _check_formal_name_sources(language: String, full: String, given: String) -> void:
 	var cases := [
 		{"id": "arc_sangchul_mirror_receipt", "field": "result_text", "choice": 0, "full": 1, "given": 2},
+		{"id": "arc_jiyeon_02_store", "field": "result_text", "choice": 1, "full": 1, "given": 0},
+		{"id": "arc_daeun_01_meet", "field": "result_text", "choice": 0, "full": 1, "given": 0},
+		{"id": "arc_y1_daeun_second_crossing", "field": "description", "full": 1, "given": 0},
+		{"id": "arc_y2_twenty_message", "field": "result_text", "choice": 0, "full": 1, "given": 0},
+		{"id": "arc_y2_twenty_message", "field": "result_text", "choice": 1, "full": 1, "given": 0},
+		{"id": "arc_y2_twenty_bus", "field": "result_text", "choice": 0, "full": 1, "given": 0},
+		{"id": "arc_y2_twenty_bus", "field": "result_text", "choice": 2, "full": 1, "given": 0},
 		{"id": "v2_daeun_return_after_distance", "field": "text", "choice": 0, "full": 1, "given": 0},
 		{"id": "arc_temptation_fallout", "field": "description", "full": 0 if language == "zh-CN" else 1, "given": 2 if language == "zh-CN" else 1},
 		{"id": "hidden_011", "field": "description", "full": 1, "given": 0},
@@ -136,6 +144,24 @@ func _check_formal_name_sources(language: String, full: String, given: String) -
 		var custom := "  Kim{name}{money}  "
 		_expect(LocaleManager.format_story_player_name(raw, custom) == raw.replace("{name}", custom),
 			"%s formal source re-expanded custom name: %s" % [language, spec["id"]])
+
+	# Inserted introductions and the narration beside them must use different forms.
+	var store: Dictionary = DataRegistry.find_event("ep4_envelope").get("store_lines", {})
+	var introductions := {
+		"envelope": str(store.get("names:default", "")),
+		"bus_stop": YEAR_ONE_FILM.line("introduce"),
+		"outing": YEAR_ONE_FILM.line("introduce_self"),
+	}
+	for key in introductions:
+		var clause: String = introductions[key]
+		var mixed := clause + "\n{name}"
+		_expect(clause.count("{name}") == 1 \
+			and GameState.format_event_text(mixed) == clause.replace("{name}", full) + "\n" + given,
+			"%s introduction or adjoining narration changed: %s" % [language, key])
+		_expect(LocaleManager.format_story_player_name(mixed, "한별") == mixed.replace("{name}", "한별"),
+			"%s introduction changed a custom name: %s" % [language, key])
+	_expect(YEAR_ONE_FILM.outing_line("introduce_self") == YEAR_ONE_FILM.line("introduce_self").replace("{name}", full),
+		"%s outing introduction lost surname" % language)
 
 
 func _prepare_contact_fixture() -> void:

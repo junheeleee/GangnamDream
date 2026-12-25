@@ -52,6 +52,7 @@ func _ready() -> void:
 	_check_spring_meetings()
 	_check_asset_milestones()
 	_check_jaehyuk_approach()
+	_check_jaehyuk_investment_order()
 	_check_jaehyuk_consequences()
 	_check_hyunsu_recovery()
 	_check_second_year_memories()
@@ -2535,6 +2536,50 @@ func _check_jaehyuk_approach() -> void:
 		_expect(SCHEDULE.select(rows, 105, flags), "" if full else "arc_jaehyuk_01_reunion",
 				"missing reunion must not skip to friendship")
 		GameState.event_log = []
+
+
+func _check_jaehyuk_investment_order() -> void:
+	const WAIT := "arc_jaehyuk_wait"
+	const WARNING := "arc_jaehyuk_hyunsu_warning"
+	const GHOST := "arc_jaehyuk_04a_ghost"
+	var saved_flags := GameState.flags
+	var saved_cast := GameState.cast
+	var saved_log := GameState.event_log
+	var saved_queue := GameState.deferred_events
+	var saved_turn: int = GameState.turn
+	var game = load("res://scenes/MainGame.gd").new()
+	GameState.cast = {"jaehyuk": {"flags": {"invested": true}}}
+	for paid_flag in ["jaehyuk_partial", "jaehyuk_trusted_fully"]:
+		for start in [104, 107, 112, 113, 116]:
+			var flags := {"arc_jaehyuk_pitch_seen": true}
+			flags[paid_flag] = true
+			GameState.flags = flags
+			GameState.event_log = [{"event_id": "arc_jaehyuk_03_pitch", "turn": start,
+					"choice_index": 1 if paid_flag == "jaehyuk_partial" else 0}]
+			GameState.deferred_events = []
+			for stage in [[WAIT, 2], [WARNING, 4], [GHOST, 12]]:
+				var due: int = start + stage[1]
+				GameState.deferred_events = [{"event_id": stage[0], "trigger_turn": due}]
+				_expect(game._jaehyuk_investment_event_id(due - 1, flags), "", "pending " + stage[0])
+				_expect(str(GameState.deferred_events.size()), "1", "preview kept " + stage[0])
+				GameState.turn = due
+				GameState.claim_deferred_event(stage[0], due)
+				_expect(game._jaehyuk_investment_event_id(due, flags), stage[0], "due " + stage[0])
+				flags["arc_jaehyuk_ghost_seen" if stage[0] == GHOST else stage[0] + "_seen"] = true
+			_expect(game._jaehyuk_investment_event_id(start + 13, flags), "", "no repeat after loss")
+	GameState.event_log = []
+	var old := {"arc_jaehyuk_pitch_seen": true, "jaehyuk_partial": true}
+	GameState.flags = old
+	_expect(game._jaehyuk_investment_event_id(115, old), WARNING, "undated late save")
+	old.arc_jaehyuk_hyunsu_warning_seen = true
+	_expect(game._jaehyuk_investment_event_id(109, old), "", "old warning predated wait")
+	_expect(game._jaehyuk_investment_event_id(116, old), GHOST, "old investment still resolves")
+	GameState.flags = saved_flags
+	GameState.cast = saved_cast
+	GameState.event_log = saved_log
+	GameState.deferred_events = saved_queue
+	GameState.turn = saved_turn
+	game.free()
 
 
 func _check_jaehyuk_consequences() -> void:

@@ -18,17 +18,19 @@ const DA_CROSSING := "arc_daeun_year5_apart"
 const DA_END := ["daeun_ended", "daeun_moved_on_accepted", "arc_daeun_05_breaking_seen"]
 const J_END := ["jiyeon_left", "jiyeon_beautifully_apart", "jiyeon_respectfully_distanced",
 	"jiyeon_hidden_feelings", "arc_jiyeon_year5_news_seen"]
+const SANGCHUL_CLOSED := ["cut_sangchul_network","sangchul_network_finally_cut","sangchul_network_fully_cut",
+		"sangchul_reported","sangchul_cut_ties","sangchul_quietly_distanced",
+		"sangchul_network_final_use","sangchul_leverage_stopped"]
 const BLOCKED := {
 	"jaehyuk":["jaehyuk_final_break","blocked_jaehyuk_guarantee","jaehyuk_reported",
 		"jaehyuk_scammed","jaehyuk_publicly_exposed","took_high_road"],
-	"sangchul":["cut_sangchul_network","sangchul_network_finally_cut","sangchul_network_fully_cut",
-		"sangchul_reported","sangchul_cut_ties","sangchul_quietly_distanced"],
+	"sangchul":SANGCHUL_CLOSED,
 }
 
 
-static func any_flag(keys: Array) -> bool:
+static func any_flag(keys: Array, flags: Dictionary = GameState.flags) -> bool:
 	for key in keys:
-		if GameState.flags.get(key, false): return true
+		if flags.get(key, false): return true
 	return false
 
 
@@ -116,6 +118,21 @@ static func daeun_recall_ready(id: String, week: int) -> bool:
 		return true
 	var last := _read_week(previous)
 	return last == 0 or week >= last + 8
+
+
+# Both the scene and its new gallery snapshot use the same reading.
+static func sangchul_recall_allowed(id: String, selector: String) -> bool:
+	if id != "arc_y4_network_bill" or selector != "used_sangchul_knowingly":
+		return true
+	for flag in SANGCHUL_CLOSED:
+		if not GameState.flags.get(flag, false):
+			continue
+		# W146 can reverse W134, but not a later refusal or a report.
+		if flag in ["cut_sangchul_network", "sangchul_network_final_use"] \
+				and GameState.flags.get("sangchul_used_fully", false):
+			continue
+		return false
+	return true
 
 
 static func daeun_live() -> bool:

@@ -134,7 +134,7 @@
       {"id":"arc_sangchul_01_meet","weeks":[10,null],"priority":10,"when":{"none":["arc_sangchul_met_seen"],"first_meeting":"sangchul"}}
     ],
     "investment_guidance": [
-      {"id":"arc_invest_guidance","weeks":[12,null],"priority":10,"when":{"all":["arc_sangchul_met_seen"],"none":["arc_invest_guidance_seen"],"after_meeting":{"person":"sangchul","weeks":2},"hanbit_requires":"has_received_paycheck"}}
+      {"id":"arc_invest_guidance","weeks":[12,null],"priority":10,"when":{"all":["arc_sangchul_met_seen"],"none":["arc_invest_guidance_seen"],"unless_sangchul_closed":true,"after_meeting":{"person":"sangchul","weeks":2},"hanbit_requires":"has_received_paycheck"}}
     ],
     "corner_store": [
       {"id":"ep4_tuna","weeks":[15,28],"priority":5,"when":{"full_run":true,"none":["arc_daeun_met"],"first_meeting":"daeun"}},
@@ -162,7 +162,7 @@
       {"id":"arc_jiyeon_02_store","weeks":[63,null],"priority":40,"when":{"full_run":true,"all":["arc_jiyeon_crash_seen"],"none":["arc_jiyeon_store_seen","twenty_repair_advance"],"unless_read":"arc_y1_jiyeon_second_crossing"}}
     ],
     "visit_followups": [
-      {"id":"arc_sangchul_02_coffee","weeks":[28,null],"priority":10,"when":{"all":["arc_sangchul_met_seen"],"none":["arc_sangchul_02_seen"]}},
+      {"id":"arc_sangchul_02_coffee","weeks":[28,null],"priority":10,"when":{"all":["arc_sangchul_met_seen"],"none":["arc_sangchul_02_seen"],"unless_sangchul_closed":true}},
       {"id":"arc_four_months_in","weeks":[22,null],"priority":20,"when":{"all":["arc_gangnam_visit_alone_seen"],"none":["arc_four_months_seen"]}}
     ],
     "first_salary": [

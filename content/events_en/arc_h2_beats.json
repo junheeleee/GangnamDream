@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Take the envelope and ask nothing",
-        "result_text": "The envelope was light, but it was on his mind the whole way.\n\n{name} delivered it to the office in Yeoksam-dong and left. He never asked what was inside."
+        "result_text": "The envelope was light, but his hand was heavy.\n\n{name} delivered it to the office in Yeoksam-dong and left. He never asked what was inside."
       },
       {
         "text": "\"I can't do this kind of thing.\"",
@@ -89,9 +89,9 @@
   {
     "id": "arc_y3_sangchul_deeper_room",
     "title": "The Inner Room",
-    "description": "Sangchul led {name} to a room at the end of the hall.\n\nIt was darker than the office he usually came to. The blinds were all the way down, and the papers on the table had bigger sums on them than {name} had ever seen. Beside the ashtray, a few business cards lay face down.\n\n\"I think you're ready to sit in here now.\" Sangchul offered him a chair. His voice was as warm as ever.\n\nIf he sat down here, {name} felt, he wouldn't be able to tell anyone what he heard today.",
+    "description": "Sangchul led {name} to a room at the end of the hall.\n\nIt was darker than the office he usually came to. The blinds were all the way down, and the papers on the table had bigger sums on them than {name} had ever seen. Beside the ashtray, a few business cards lay face down.\n\n\"I think you're ready to sit in here now.\" Sangchul offered him a chair. His voice was as warm as ever.\n\nThe chair looked comfortable. He felt that something would begin if he sat down. The kind of beginning you can't go back from.",
     "description_if_known": {
-      "sangchul_truth_known": "Sangchul led {name} to a room at the end of the hall.\n\n{name} hesitated at the door. The man who had introduced Park Sangjin to Dad was holding it open.\n\n\"I think you're ready to sit in here now.\" His voice was as warm as ever."
+      "sangchul_truth_known": "Sangchul led {name} to a room at the end of the hall.\n\n{name} hesitated at the door. The hand that had brought Dad down was holding this door open now.\n\n\"I think you're ready to sit in here now.\" His voice was as warm as ever."
     },
     "choices": [
       {
@@ -100,7 +100,7 @@
       },
       {
         "text": "Turn back at the door",
-        "result_text": "\"Next time.\" {name} closed the door and went back out to the hallway.\n\nSangchul didn't follow him, and he didn't call him back."
+        "result_text": "\"Next time.\" {name} closed the door and went back out to the hallway.\n\nAs he walked out under the fluorescent lights, there wasn't a sound behind him. Sangchul was not a man who held people back."
       }
     ]
   },

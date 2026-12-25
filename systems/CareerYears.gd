@@ -95,7 +95,7 @@ static func memory(key: String) -> String:
 	if incident.get("week", 999) <= GameState.turn:
 		followup += " · " + label(incident.chapter, incident.pick)
 	if paid.get("week", 999) <= GameState.turn and paid.get("chapter", "") != key + "_close" and paid.has("chapter"):
-		return " · ".join([label(task.chapter, task.pick), label(paid.chapter, paid.pick)]) + followup
+		return " · ".join([label(task.chapter, task.pick), recorded_label(paid, paid.chapter, paid.pick)]) + followup
 	if int(task.pick) == 1: return words("passed") % words(stem + "_pass") + followup
 	if paid.is_empty() or paid.week > GameState.turn: return words(stem + follow) + followup
 	return words("remember" + str(int(paid.pick))) % words(stem + follow) + followup
@@ -202,6 +202,14 @@ static func pressure(week: int) -> Vector2i:
 			var rule: Array = CLOCK.INCIDENT[task.job]
 			load += Vector2i(rule[2], rule[3])
 	return load
+
+
+# History belongs to the signed assignment, even after leaving or rejoining.
+# The live prompt still uses the current employment through label().
+static func recorded_label(entry: Dictionary, chapter: String, pick: int) -> String:
+	if chapter.ends_with("_signature"):
+		return signed_text(chapter + ("_a" if pick == 0 else "_b"), entry)
+	return label(chapter, pick)
 
 
 static func label(key: String, pick: int) -> String:

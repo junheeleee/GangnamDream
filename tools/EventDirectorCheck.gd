@@ -312,11 +312,30 @@ func _check_consultant_delivery() -> void:
 		_expect(EventManager.deferred_event_is_eligible(other) == control[2]
 			and game.call("_deferred_foreground_event_id", false) == (other if control[2] else "")
 			and GameState.has_deferred_event(other), "%s changed normal eligibility" % other)
+		GameState.flags.erase(control[1])
 	GameState.deferred_events = []
 	_expect(not EventManager.reserved_foreground_event_is_eligible(pending),
 		"unauthored reservation bypassed the minimum")
 	GameState.turn = 145
 	_expect(EventManager.deferred_event_is_eligible(target), "unconsumed W145 recall lost")
+	# Both a reserved proposal and a later quiet-week recall must honor the refusal.
+	for week in [144, 147]:
+		GameState.start_new_game()
+		GameState.turn = 134
+		_expect(GameState.apply_choice(source, source.choices[0]), "earn consultant offer")
+		var cash: int = GameState.money
+		GameState.turn = week - 1
+		var stop: Dictionary = DataRegistry.find_event("callback_sangchul_leveraged_cost")
+		GameState.flags.sangchul_leveraged = true
+		_expect(GameState.apply_choice(stop, stop.choices[1]), "stop using referrals")
+		GameState.turn = week
+		_expect(not EventManager.deferred_event_is_eligible(target), "quiet week revived " + str(week))
+		_expect(game.call("_deferred_foreground_event_id", false) == "" and GameState.has_deferred_event(target),
+			"refusal preview consumed or offered a proposal " + str(week))
+		_expect(game.call("_deferred_foreground_event_id", true) == "" and not GameState.has_deferred_event(target),
+			"refused proposal still available " + str(week))
+		_expect(GameState.money == cash and GameState.flags.used_sangchul_network_after,
+			"refusal changed the earlier trade")
 	game.free()
 	if _failures.size() == before:
 		print("W143_CONSULTANT_RESERVATION_OK due=143,144 fallback=145 claim=once")

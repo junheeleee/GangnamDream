@@ -5332,7 +5332,7 @@ func _live_description_selector_allowed(id: String, selector: String) -> bool:
 	# The invitation and the meal on the next visit have separate receipts.
 	if id == YEAR_THREE.WEDDING_NIGHT and selector == "daeun_hometown_visited":
 		return bool(GameState.flags.get("arc_daeun_hometown_2_seen", false))
-	return true
+	return preload("res://systems/StoryVisits.gd").sangchul_recall_allowed(id, selector)
 
 func _live_gallery_selector_matches(event: Dictionary) -> Array[String]:
 	var matches: Array[String] = []

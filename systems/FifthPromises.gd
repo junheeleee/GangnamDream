@@ -127,8 +127,10 @@ static func scene(week: int, book: Dictionary) -> Dictionary:
 		var offer := _job(235)
 		var contact := _contact(book)
 		if offer < 0 or contact < 0: return {}
-		# The execution receipt is recorded immediately before leave_current_job.
-		if not _same_team(book) and not (offer == 2 and GameState.current_job.is_empty()): return {}
+		# Resignation clears current_job but retains the start week of the job just left.
+		if offer == 2:
+			if not GameState.current_job.is_empty() or book[CONTACT].start != GameState.flags.get("job_started_turn"): return {}
+		elif not _same_team(book): return {}
 		var path := "hand" if contact == 0 else "count"
 		return {"id":HANDOVER, "bg":"office" if offer != 2 else "street_day", "source":offer, "via":contact,
 			"text":line("door"+str(offer)), "choices":[line(path+"0"),line(path+"1")]}
@@ -181,6 +183,17 @@ static func notes(book: Dictionary) -> Array:
 	return beats
 
 
+static func _stopped_by_phone() -> bool:
+	var flags := GameState.flags
+	if not is_same(flags.get("sangchul_leverage_stopped"), true) \
+			or not is_same(flags.get("sangchul_leveraged"), true) \
+			or not is_same(flags.get("sangchul_truth_known"), true) \
+			or flags.get("sangchul_used_fully", false) or flags.get("sangchul_reported", false):
+		return false
+	var read := FILM.choice_receipt("callback_sangchul_leveraged_cost")
+	return _index(read.get("turn"), 241) >= 76 and _index(read.get("choice_index"), 2) == 1
+
+
 # Only the copy used by the current finale is edited. Never replace a base
 # ending, a replay from the gallery, or a proposal without the wedding.
 static func close(ending: Dictionary, book: Dictionary) -> void:
@@ -198,12 +211,25 @@ static func close(ending: Dictionary, book: Dictionary) -> void:
 			variants[TOGETHER] = reply.replace(before, "\n" + line("closeReply") + "\n")
 		return
 	if id == "late_call":
+		if EventManager.father_death_is_monotonic(): return
+		# The later refusal supersedes the earlier introduction even without a petition.
+		# Only the presentation copy changes. Both decisions stay in the save.
+		if is_same(GameState.flags.get("sangchul_used_fully"), true) \
+				and is_same(GameState.flags.get("sangchul_network_finally_cut"), true) \
+				and not str(variants.get("sangchul_network_finally_cut", "")).is_empty():
+			variants.erase("sangchul_used_fully")
+		# He can end the relationship on the phone before the consultant writes
+		# again. Reuse the translated memory, without claiming he got that offer.
+		var stopped: bool = _stopped_by_phone() and variants.has("sangchul_truth_known") \
+				and not str(variants.get("sangchul_network_finally_cut", "")).is_empty()
+		if stopped:
+			variants["sangchul_truth_known"] = variants["sangchul_network_finally_cut"]
 		var call := _call(book,_petition())
-		if call < 0 or EventManager.father_death_is_monotonic(): return
+		if call < 0: return
 		for key in ["sangchul_used_fully","sangchul_network_finally_cut","sangchul_truth_known"]:
 			if not variants.has(key) or not GameState.flags.get(key,false): continue
 			var prose: String = variants[key]
-			if key == "sangchul_truth_known": prose = prose.rsplit("\n\n",true,1)[0]
+			if key == "sangchul_truth_known" and not stopped: prose = prose.rsplit("\n\n",true,1)[0]
 			match _handover(book):
 				"handEnd0": prose += "\n\n" + line("noRing")
 				"countEnd1": prose += "\n\n" + line("noClock")

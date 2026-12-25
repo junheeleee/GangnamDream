@@ -99,24 +99,24 @@
   },
   "movedStudio": {
     "ko": "원룸으로 이사하던 날, 우편물 전송 신청서에 옛 방 번호를 적었다. 그것도 새 주소 칸에.",
-    "en": "On moving day, Minjun had put his old room number on the mail forwarding form, right where the number of his new studio belonged.",
+    "en": "On moving day, {name} had put his old room number on the mail forwarding form, right where the number of his new studio belonged.",
     "ja": "ワンルームに引っ越した日、転居届につい前の部屋番号を書いた。新しい住所を書く欄に。",
-    "zh-CN": "搬进单间那天，敏俊在邮件转寄单上顺手写下了原来的房号。写在了新地址那一栏。",
-    "zh-TW": "搬進套房那天，敏俊在郵件轉寄單上順手填了原來的房號。填在新地址那一欄。"
+    "zh-CN": "搬进单间那天，{name}在邮件转寄单上顺手写下了原来的房号。写在了新地址那一栏。",
+    "zh-TW": "搬進套房那天，{name}在郵件轉寄單上順手填了原來的房號。填在新地址那一欄。"
   },
   "movedVilla": {
     "ko": "빌라로 이사한 날, 우편물 전송 신청서에 쓴 새 주소를 계약서와 한 글자씩 맞춰 봤다. 호수는 두 번 확인했다.",
-    "en": "When he moved into the low-rise building, Minjun had checked the new address on his mail forwarding form against the lease. He checked the unit number twice.",
+    "en": "When he moved into the low-rise building, {name} had checked the new address on his mail forwarding form against the lease. He checked the unit number twice.",
     "ja": "低層マンションに引っ越した日、転居届に書いた新住所を契約書と一文字ずつ照らし合わせた。部屋番号は二度確かめた。",
-    "zh-CN": "搬进那栋低层公寓那天，敏俊拿着租约，逐字核对邮件转寄单上的新地址。房号核对了两遍。",
-    "zh-TW": "搬進那棟低樓層公寓那天，敏俊拿著租約，逐字核對郵件轉寄單上的新地址。門牌號碼又多看了一遍。"
+    "zh-CN": "搬进那栋低层公寓那天，{name}拿着租约，逐字核对邮件转寄单上的新地址。房号核对了两遍。",
+    "zh-TW": "搬進那棟低樓層公寓那天，{name}拿著租約，逐字核對郵件轉寄單上的新地址。門牌號碼又多看了一遍。"
   },
   "movedApartment": {
     "ko": "아파트로 이사하던 날, 우편물 전송 신청서를 쓰다 보니 동과 호수를 벌써 외우고 있었다. 펴 놓은 계약서를 덮었다.",
-    "en": "By the time he filled out the mail forwarding form, Minjun already knew his new apartment number and the building number by heart. He folded up the lease.",
+    "en": "By the time he filled out the mail forwarding form, {name} already knew his new apartment number and the building number by heart. He folded up the lease.",
     "ja": "マンションに引っ越した日、転居届を書きながら、もう棟番号も部屋番号も覚えていることに気づいた。開いておいた契約書を閉じた。",
-    "zh-CN": "搬进公寓那天，敏俊填邮件转寄单时才发现，楼号和房号已经记熟了。他合上了摊在一旁的租约。",
-    "zh-TW": "搬進公寓那天，敏俊填郵件轉寄單時才發現，棟別和房號早就記熟了。他把攤在一旁的租約闔上了。"
+    "zh-CN": "搬进公寓那天，{name}填邮件转寄单时才发现，楼号和房号已经记熟了。他合上了摊在一旁的租约。",
+    "zh-TW": "搬進公寓那天，{name}填郵件轉寄單時才發現，棟別和房號早就記熟了。他把攤在一旁的租約闔上了。"
   },
   "shiftRole": {
     "ko": "현장 근무",

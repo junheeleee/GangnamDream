@@ -17,7 +17,7 @@
   {
     "id": "casino_no_clocks",
     "title": "A Room With No Clocks",
-    "description": "He felt he had been playing a long time, but he couldn't tell what time it was.\n\n{name} looked around the walls. There was no clock.\nThere were no windows either, so he didn't know if it was day or night outside.\n\nThe lights never changed. A server brought him a drink. It was free.\n\n{name} seemed to be the only one here wondering about the time.",
+    "description": "He felt he had been playing a long time, but he couldn't tell what time it was.\n\n{name} looked around the walls. There was no clock.\nThere were no windows either, so he didn't know if it was day or night outside.\n\nThe lights never changed. A server brought him a drink. It was free.\n\nIt was as if everyone in here had agreed to pretend time wasn't passing. Everyone but {name}.",
     "choices": [
       {
         "text": "Check the time on his phone and get up",
@@ -140,7 +140,7 @@
     "choices": [
       {
         "text": "Go to the racetrack again today",
-        "result_text": "{name} got off at Seoul Racecourse Park Station. He no longer needed the signs to find his way."
+        "result_text": "{name} got off at Seoul Racecourse Park Station. His feet knew the stairs before he did."
       },
       {
         "text": "Get off at the next stop and take the train back",

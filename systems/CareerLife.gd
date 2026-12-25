@@ -38,11 +38,30 @@ static func book() -> Dictionary:
 	return GameState.flags.get(BOOK, {})
 
 
+# Historical receipts survive a job change. Only decisions in this posting
+# can earn a bonus or supply the previous shift for a live prompt. Receipts
+# before job_started_turn was recorded still carry the job and decision week.
+static func _work_pick(key: String) -> int:
+	var note: Dictionary = book().get(key, {})
+	if note.get("job") != GameState.current_job.get("id", ""): return -1
+	var hired := int(GameState.flags.get("job_started_turn", 0))
+	var week := int(note.get("week", 0))
+	if week < maxi(1, hired) or week > GameState.turn or note.get("started", hired) != hired: return -1
+	return int(note.get("pick", -1))
+
+
 static func answer(key: String) -> int:
 	if key in ["store_case1", "store_case2", "office_case2"]:
-		var current := ("job_01_" if key.begins_with("store") else "job_03_") + key.right(1)
-		if not YEARS.row(current).is_empty(): return int(YEARS.row(current).pick)
+		var slot := ("job_01_" if key.begins_with("store") else "job_03_") + key.right(1)
+		if not book().has(slot): return _work_pick(key)
+		# A late hire's first assignment can occupy the second calendar slot.
+		if book()[slot].get("chapter", slot) != slot: return -1
+		return _work_pick(slot)
 	return int(book().get(key, {}).get("pick", -1))
+
+
+static func owns_shop() -> bool:
+	return field() == "store" and _work_pick("buy_shop") == 0
 
 
 static func role(job: Dictionary) -> String:
@@ -125,9 +144,9 @@ static func context(key: String, track: String) -> String:
 		var previous := PROJECT_WEEKS.find(GameState.turn) - 1
 		if previous >= 0:
 			var old := project(PROJECT_WEEKS[previous], track)
-			var entry: Dictionary = book().get(old, {})
-			if entry.get("job") == subject and entry.has("pick"):
-				return "「" + line(old + ("_a" if int(entry.pick) == 0 else "_b")) + "」\n"
+			var pick := _work_pick(old)
+			if pick >= 0:
+				return "「" + line(old + ("_a" if pick == 0 else "_b")) + "」\n"
 	return ""
 
 
@@ -185,12 +204,12 @@ static func _due(week: int, track: String) -> String:
 				157: return track + "_trust"
 				174: return "table" if preload("res://systems/GambleSettlement.gd").is_gamble_run(f) else track + "_turn"
 				191:
-					if track == "store" and answer("store_keys") == 0 and GameState.money >= SHOP_PRICE + BUDGET.position().due + 200000:
+					if track == "store" and _work_pick("store_keys") == 0 and GameState.money >= SHOP_PRICE + BUDGET.position().due + 200000:
 						return "buy_shop"
 					return track + "_offer"
-				204: return "shop_books" if answer("buy_shop") == 0 else track + "_lead"
+				204: return "shop_books" if owns_shop() else track + "_lead"
 				222: return track + "_handover"
-				234: return "shop_last" if answer("buy_shop") == 0 else track + "_last"
+				234: return "shop_last" if owns_shop() else track + "_last"
 	return ""
 
 
@@ -242,11 +261,14 @@ static func scene(week: int) -> Dictionary:
 			var door: Dictionary = preload("res://systems/YearOneFilm.gd").choice_receipt("arc_y1_current_route_open_door")
 			if door.get("choice_index", -1) in [0, 1, 2]: echo = line("door" + str(door.choice_index))
 		"office_return", "store_return":
-			if answer(track + "_count") >= 0: echo = line("count" + str(answer(track + "_count")))
+			var prior := _work_pick(track + "_count")
+			if prior >= 0: echo = line("count" + str(prior))
 		"office_trust", "store_trust":
-			if answer(track + "_junior") >= 0: echo = line("training" + str(answer(track + "_junior")))
+			var prior := _work_pick(track + "_junior")
+			if prior >= 0: echo = line("training" + str(prior))
 		"rider_return":
-			if answer("rain") >= 0: echo = line("rain" + str(answer("rain")))
+			var prior := _work_pick("rain")
+			if prior >= 0: echo = line("rain" + str(prior))
 		"field_return":
 			if answer("dock") >= 0: echo = line("dock" + str(answer("dock")))
 		"refund":
@@ -256,8 +278,9 @@ static func scene(week: int) -> Dictionary:
 		"team":
 			if answer("key") >= 0: echo = line("access" + str(answer("key")))
 		"office_handover", "store_handover", "field_handover", "rider_handover":
-			var lead := "shop_books" if answer("buy_shop") == 0 else track + "_lead"
-			if answer(lead) >= 0: echo = line("lead" + str(answer(lead)))
+			var lead := "shop_books" if owns_shop() else track + "_lead"
+			var prior := _work_pick(lead)
+			if prior >= 0: echo = line("lead" + str(prior))
 		"ledger", "reserve", "buy_shop", "table":
 			echo = line("liquid") % BUDGET.won(roundi(GameState.money))
 	var story := prompt
@@ -280,7 +303,7 @@ static func scene(week: int) -> Dictionary:
 
 
 static func _breakfast() -> bool:
-	return field() == "store" and answer("buy_shop") == 0 and answer("store_case1") >= 0 and answer("store_case2") >= 0
+	return owns_shop() and answer("store_case1") >= 0 and answer("store_case2") >= 0
 
 
 static func _support_cost(pick: int) -> int:
@@ -421,7 +444,9 @@ static func commit(week: int, id: String, pick: int) -> String:
 
 
 static func label(key: String, pick: int) -> String:
-	if _annual(key): return YEARS.label(book().get(key, {}).get("chapter", key), pick)
+	if _annual(key):
+		var entry: Dictionary = book().get(key, {})
+		return YEARS.recorded_label(entry, entry.get("chapter", key), pick)
 	return line(key + ("_a" if pick == 0 else "_b"))
 
 

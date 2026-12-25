@@ -381,6 +381,13 @@ def scheduled_arc_ids(events: list[dict[str, Any]]) -> set[str]:
         block = source.split("func _next_arc_id(", 1)[1].split("\nfunc ", 1)[0]
     except IndexError as exc:
         raise RuntimeError("MainGame._next_arc_id could not be parsed") from exc
+    # Count only returned scenes. The offer ID in the helper is a receipt
+    # lookup, and a pending reservation alone cannot open a scene.
+    if "_jaehyuk_investment_event_id(" in block:
+        try:
+            block += "\n" + source.split("func _jaehyuk_investment_event_id(", 1)[1].split("\nfunc ", 1)[0]
+        except IndexError as exc:
+            raise RuntimeError("Missing Jaehyuk investment follow-up router") from exc
     scheduled = {
         event_id
         for event_id in re.findall(r'\breturn\s+"([^"]+)"', block)

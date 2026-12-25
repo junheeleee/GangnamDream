@@ -19,7 +19,7 @@ static func contract() -> int:
 
 
 static func _father() -> String:
-	if GameState.flags.get("father_passed", false):
+	if EventManager.father_death_is_monotonic():
 		# Older saves allowed a change of mind at the platform or in the meeting.
 		# Today's continuation (index 2) keeps the original destination.
 		match pick("arc_father_passing"):
@@ -179,6 +179,62 @@ static func _push(work: Dictionary, words: String, picture: String, title: Strin
 	work.beats.push_front(words)
 	work.images.push_front(picture)
 	work.titles.push_front(title)
+
+
+const WEEKEND := "arc_36_father_comes_to_seoul"
+const WEEKEND_FLAGS := ["made_time_for_father", "delayed_father_visit", "brief_father_meeting"]
+
+
+static func _weekend_place(choice: Dictionary, index: int) -> String:
+	if index != 1:
+		var places: Array = choice.get("result_paragraph_backgrounds", [])
+		return "" if places.is_empty() else places[0]
+	# The trade took place at home. Resolving current_housing now can show a later move.
+	const MEMORY := preload("res://systems/YearOneMemory.gd")
+	if not GameState.flags.get("later_year_memory_cuts") is Dictionary: return ""
+	var still: Variant = MEMORY._cuts(4).get(WEEKEND)
+	if still is Dictionary:
+		for home in ["goshiwon_room", "apartment", "gangnam_apartment"]:
+			if still.get("path") == ImageRegistry.BACKGROUNDS[home]: return home
+	return ""
+
+
+# Late Call uses the first active variant. Leave the call and its final promise
+# intact, and recall the weekend once only if another story took its place.
+static func _push_weekend(ending: Dictionary, work: Dictionary) -> void:
+	var flags := GameState.flags
+	if not FILM.FLOW.is_full_run() or not GameState.is_game_over or GameState.turn < GameState.RUN_TURN_LIMIT \
+			or flags.get("full_story_ending_id") != "late_call" or not is_same(flags.get("father_reconciled"), true) \
+			or EventManager.father_death_is_monotonic(): return
+	var variants: Dictionary = ending.get("description_if_known", {})
+	var first := ""
+	for key in variants:
+		if is_same(flags.get(key), true):
+			first = key
+			break
+	if first.is_empty() or first in WEEKEND_FLAGS: return
+	var receipt := FILM.choice_receipt(WEEKEND)
+	var week: Variant = receipt.get("turn")
+	var index: Variant = receipt.get("choice_index")
+	if typeof(week) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(week) or week < 155 or week > 178 or week != int(week): return
+	if typeof(index) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(index) or index < 0 or index >= WEEKEND_FLAGS.size() or index != int(index): return
+	if not variants.has(WEEKEND_FLAGS[int(index)]): return
+	for i in WEEKEND_FLAGS.size():
+		if not is_same(flags.get(WEEKEND_FLAGS[i], false), i == index): return
+	# Old saves may have only the event log. If both records exist they must agree.
+	var scenes: Variant = GameState.story_facts.get("scenes", {})
+	if not scenes is Dictionary: return
+	if scenes.has(WEEKEND):
+		var fact: Variant = scenes[WEEKEND]
+		if not fact is Dictionary or fact.get("choice") != index or fact.get("count") != 1 \
+				or fact.get("first_week") != week or fact.get("last_week") != week: return
+	var choices: Array = DataRegistry.find_event(WEEKEND).get("choices", [])
+	if index >= choices.size(): return
+	var choice: Dictionary = choices[int(index)]
+	var place := _weekend_place(choice, int(index))
+	if place.is_empty() or not ImageRegistry.has_texture(ImageRegistry.BACKGROUNDS.get(place, "")): return
+	var text: String = GameState.format_event_text(choice.get("result_text", ""))
+	if not text.is_empty(): _push(work, text, place, ALBUM.date(int(week)))
 
 
 static func _house_choice() -> int:
@@ -521,6 +577,8 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 			prose = prose % LIFE.won(absi(money.net))
 		if key == "shift": prose = prose % shifts
 		_push(work, prose, images[i], title)
+		if id == "late_call" and key == father: _push_weekend(shown, work)
+	if id == "late_call" and father.is_empty(): _push_weekend(shown, work)
 	# Keep authored conditionals and the signature / hospital coda. Replace
 	# only generic prose that guesses the rent, employer or wedding status.
 	if id == "ordinary_life":

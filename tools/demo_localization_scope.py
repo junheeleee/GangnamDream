@@ -903,9 +903,16 @@ CURRENT_CONTRACT_PAIR_PINS = (
         "aab3c978b149a4e7dd2de31b7a27c2f6ce35e1592c952a58338895649f5fe674",
         "f39cca26332108c7189f414aee751d6cafd75f7a2a67140da47d9cd7b435d70c",
     ),
+    (
+        "2026-12-25 Hyunsu nameplate matches the exam eve sender",
+        "722087bb45dc0dfb6c7b43ef745d1744c44f9bdface4b93788cbe239f4ce4bda",
+        "e11a29adf02395c49c37bcf382cf5bd9f8cb2f13165d991a6294dc260c9ccaf0",
+        "780c8137f1eaffe404a2fe809ec25ce6198d67178794cdf644ec17cb0d791afa",
+    ),
 )
-# These two subsets changed for the first time since the archived manifest.
 CURRENT_CONTRACT_SCENE_PINS = {
+    # Two occurrences now share the same Korean name and English translation.
+    "dynamic_unique_keys": 700,
     "opening_pairs_sha256": "a984b522213628544bde10f67b224c80fedd24115a1d34398377c48bd8bb7a87",
     "activity_gd_pairs_sha256": "cd3df6b50456566ff5e0761c571ae8ef9e117b78d227d1192584302a15a64062",
 }

@@ -300,12 +300,17 @@ func _work() -> void:
 			GameState.turn = 240
 			GameState.current_job = {}
 			var past := preload("res://systems/CareerAfterword.gd").read()
+			var key: String = id + "_3_close"
+			var expected := AFTER.text(follow + "_a")
+			_expect(JOB.label(key, 0) == expected, "quit changed monthly choice " + follow)
+			_expect(JOB.year_memory("arc_year5_scene", "").contains(expected), "quit changed annual choice " + follow)
 			_expect(AFTER.text(follow + "_end0") in past.beats, "retired beat " + follow)
 			_expect("gangnam_boulevard_final_notebook" not in past.images, "work recap at a crosswalk")
 			_expect(past.people.contains(AFTER.text(follow + "_after0")), "retired reply " + follow)
 			_expect(AFTER.text(follow + "_a") in past.titles, "retired heading " + follow)
 			JOB.appoint(id, "", 2100000)
 			GameState.flags.job_started_turn = 225
+			_expect(JOB.label(key, 0) == expected, "rehire changed signed choice " + follow)
 			_expect(JOB.YEARS._thread(id) == "" and JOB.YEARS.extra(id + "_end0") != AFTER.text(follow + "_end0"), "changed employer")
 
 
@@ -683,8 +688,10 @@ func _night_calls() -> void:
 			GameState.career_contract_receipts["235"] = {"event_id":GameState.CAREER_CONTRACT.STORY.data.execution,"choice_index":offer}
 			GameState.flags.job_started_turn = 222
 			_expect(AFTER.scene(235).is_empty(),"new employer inherited a call list")
+			if offer == 2:
+				GameState.current_job = {}
+				_expect(AFTER.scene(235).is_empty(), "resignation inherited previous employer's contact list")
 			GameState.flags.job_started_turn = 25
-			if offer == 2: GameState.current_job = {}
 			var last := AFTER.scene(235)
 			_expect(last.get("choices") == [P.line(stem+"0"),P.line(stem+"1")],"wrong evidence "+stem)
 			_expect(P.line("door"+str(offer)) in last.get("text",""), "wrong job result")

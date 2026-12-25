@@ -8795,6 +8795,9 @@ const JIYEON_CONSENT_WEEKS := {
 func _jiyeon_consent_scene(at_turn: int, f: Dictionary) -> String:
 	if not JIYEON_CONSENT_WEEKS.has(at_turn) or not FULL_STORY_FLOW.is_full_run():
 		return ""
+	# 옛 저장에서 이미 시작한 계약은 아래의 선택 기록으로 이어 간다.
+	if at_turn == 208 and VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f):
+		return ""
 	if not f.get("jiyeon_romance_started", false) or not f.get("arc_jiyeon_wedding_gap_seen", false) \
 			or f.get("jiyeon_left", false) or f.get("jiyeon_beautifully_apart", false) \
 			or not f.get("arc_sangchul_met_seen", false) or not f.get("arc_jaehyuk_reunion_seen", false) \
@@ -8817,6 +8820,37 @@ func _jiyeon_consent_scene(at_turn: int, f: Dictionary) -> String:
 			return "" if applied else id
 		if not applied:
 			return ""
+	return ""
+
+
+func _jaehyuk_investment_event_id(week: int, flags: Dictionary) -> String:
+	if week < 106 or flags.get("arc_jaehyuk_ghost_seen", false):
+		return ""
+	# Three dedicated fallbacks share one timeline. A later fallback must not
+	# overtake a pending reservation when the offer came after week 104.
+	if GameState.has_deferred_event("arc_jaehyuk_04a_ghost"):
+		return ""
+	var paid: bool = flags.get("arc_jaehyuk_pitch_seen", false) \
+			and (flags.get("jaehyuk_trusted_fully", false) or flags.get("jaehyuk_partial", false))
+	if paid and not flags.get("arc_jaehyuk_hyunsu_warning_seen", false):
+		if GameState.has_deferred_event("arc_jaehyuk_hyunsu_warning"):
+			return ""
+		if not flags.get("arc_jaehyuk_wait_seen", false):
+			if GameState.has_deferred_event("arc_jaehyuk_wait"):
+				return ""
+			# An undated save keeps its old deadline. A dated transfer can
+			# put the two-week wait after week 114.
+			const WAIT_END := 114
+			var pitch := YEAR_ONE_FILM.choice_receipt("arc_jaehyuk_03_pitch")
+			var sent := int(pitch.get("turn", 0))
+			if sent > 0 and week < sent + 2:
+				return ""
+			if week <= WAIT_END or sent + 2 > WAIT_END:
+				return "arc_jaehyuk_wait"
+		if week >= 108:
+			return "arc_jaehyuk_hyunsu_warning"
+	if week >= 116 and GameState.cast_has_flag("jaehyuk", "invested"):
+		return "arc_jaehyuk_04a_ghost"
 	return ""
 
 
@@ -9105,13 +9139,7 @@ func _next_arc_id(
 	#    예식을 치른 뒤에는 밀린 혼전 제안을 소급하지 않는다.
 	if t >= 182 and not VISITS.daeun_ended() and f.get("arc_daeun_our_home_seen", false) \
 			and not f.get("arc_daeun_wedding_day_seen", false) \
-			and not f.get("sangchul_quietly_distanced", false) \
-			and not f.get("sangchul_reported", false) \
-			and not f.get("sangchul_cut_ties", false) \
-			and not f.get("cut_sangchul_network", false) \
-			and not f.get("sangchul_network_final_use", false) \
-			and not f.get("sangchul_network_finally_cut", false) \
-			and not f.get("sangchul_network_fully_cut", false) \
+			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
 			and not f.get("arc_daeun_test_seen", false):
 		return "arc_daeun_the_test"
 	# ④ 최종 선택 — 돈이냐 배우자냐. 마감 임박 또는 30억 달성 시,
@@ -9161,6 +9189,7 @@ func _next_arc_id(
 
 	# ── 임상철 인간적 면 — 아들 전화 이후 빈틈 (네트워크 이벤트 이후) ──
 	if t >= 65 and f.get("arc_sangchul_03_seen", false) \
+			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
 			and not f.get("arc_sangchul_offguard_seen", false):
 		return "arc_sangchul_offguard"
 
@@ -9214,11 +9243,13 @@ func _next_arc_id(
 
 	# ── 임상철 정선 카지노 초대 — 커피(02) 이후, 자금 300만 이상이면 초대 가능 ──
 	if t >= 76 and f.get("arc_sangchul_02_seen", false) \
+			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
 			and GameState.money >= 3_000_000 \
 			and not f.get("arc_sangchul_casino_seen", false):
 		return "arc_sangchul_casino_invite"
 	# ── 임상철×지연 교차점 — 두 세계의 충돌 ──
 	if t >= 124 and f.get("arc_jiyeon_offer_seen", false) \
+			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
 			and f.get("arc_sangchul_03_seen", false) \
 			and not f.get("arc_sangchul_jiyeon_reveal_seen", false):
 		return "arc_sangchul_jiyeon_reveal"
@@ -9278,25 +9309,9 @@ func _next_arc_id(
 	if not jaehyuk_recovery.is_empty():
 		return jaehyuk_recovery
 
-	# ── 재혁 수익 정산 대기 — 투자 후 불안의 일주일 ──
-	if t >= 106 and t <= 114 \
-			and f.get("arc_jaehyuk_pitch_seen", false) \
-			and (f.get("jaehyuk_trusted_fully", false) or f.get("jaehyuk_partial", false)) \
-			and not GameState.has_deferred_event("arc_jaehyuk_wait") \
-			and not f.get("arc_jaehyuk_wait_seen", false):
-		return "arc_jaehyuk_wait"
-
-	# ── 현수의 경고 — 피치 이후, 아직 도주 전 ──
-	if t >= 108 and f.get("arc_jaehyuk_pitch_seen", false) \
-			and not f.get("arc_jaehyuk_ghost_seen", false) \
-			and not f.get("arc_jaehyuk_hyunsu_warning_seen", false) \
-			and not GameState.has_deferred_event("arc_jaehyuk_hyunsu_warning") \
-			and (f.get("jaehyuk_trusted_fully", false) or f.get("jaehyuk_partial", false)):
-		return "arc_jaehyuk_hyunsu_warning"
-	if GameState.cast_has_flag("jaehyuk", "invested") \
-			and not GameState.has_deferred_event("arc_jaehyuk_04a_ghost") \
-			and not f.get("arc_jaehyuk_ghost_seen", false) and t >= 116:
-		return "arc_jaehyuk_04a_ghost"
+	var investment_followup := _jaehyuk_investment_event_id(t, f)
+	if not investment_followup.is_empty():
+		return investment_followup
 	if GameState.cast_has_flag("jaehyuk", "suspected") \
 			and not GameState.has_deferred_event("arc_jaehyuk_04b_counter") \
 			and not f.get("arc_jaehyuk_counter_seen", false) and t >= 116:
@@ -9578,6 +9593,7 @@ func _next_arc_id(
 			return "arc_y3_ledger_kept"
 		# B2 — 상철이 더 안쪽 방으로 (중반: t128~)
 		if t >= 128 and (f.get("used_sangchul_knowingly", false) or f.get("sangchul_truth_known", false)) \
+				and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
 				and not GameState.has_deferred_event("arc_y3_sangchul_deeper_room") \
 				and not f.get("arc_y3_sangchul_deeper_room_seen", false):
 			return "arc_y3_sangchul_deeper_room"
@@ -23141,7 +23157,7 @@ func _ending_run_summary(ending_id: String) -> String:
 	if YEAR_FIVE.dating_ending(ending_id): return YEAR_FIVE.line("datingRecord")
 	match ending_id:
 		"gangnam_dream_white":
-			return _tr("30억을 쥐고도 자기 손부터 내려다봤다. 부끄러운 돈은 없었다.", "With 3 billion won to his name, he looked down at his own hands first. None of it was money he was ashamed of.")
+			return _tr("30억을 쥐고도 자기 손부터 내려다봤다.", "With 3 billion won to his name, he looked down at his own hands first.")
 		"gangnam_dream":
 			if f.get("startup_exit", false):
 				return _tr("작은 아이디어 하나를 들고 강남까지 왔다.", "One small idea took him all the way to Gangnam.")
@@ -23250,9 +23266,9 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		pass # The dated paragraph is moved out of the memories below.
 	elif fs in ["reconciled", "connected", "hopeful", "close"]:
 		if good:
-			lines.append(_tr("아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.", "Just before hanging up, his father always asked, “Oh, have you eaten?” That day Minjun beat him to it."))
+			lines.append(_fmt(_tr("아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 {name}이 먼저 여쭤봤다.", "Just before hanging up, his father always asked, “Oh, have you eaten?” That day {name} beat him to it.")))
 		elif bad:
-			lines.append(_tr("아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.", "His father listened for a long time. “Come down for a visit,” he said. “We can get something to eat.”"))
+			lines.append(_fmt(_tr("아버지는 {name}의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.", "His father listened for a long time. “Come down for a visit,” he said. “We can get something to eat.”")))
 		else:
 			lines.append(_tr("아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.", "He calls his father twice a month now. The calls aren’t long, but they never stop."))
 	elif fs == "passed":
@@ -23321,15 +23337,15 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		if evening != "":
 			lines.append(LIFE_REVIEW.LIFE.line(evening + "After"))
 		elif good:
-			lines.append(_tr("다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.", "“Next one’s on me,” Daeun texted. “How about tomorrow?” Minjun wrote back."))
+			lines.append(_fmt(_tr("다은이 “다음엔 제가 살게요”라고 문자를 보냈다. {name}은 “그럼 내일은 어때요?” 하고 답장을 보냈다.", "“Next one’s on me,” Daeun texted. “How about tomorrow?” {name} wrote back.")))
 		elif bad:
 			lines.append(_tr("다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.", "Daeun called. “If it’s hard to talk, let’s just stay on the line for a bit.” He could hear water boiling on her end."))
 		else:
-			lines.append(_tr("민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.", "Over dinner, Minjun and Daeun picked a place to try next. They read the whole menu before either of them thought to check when it was closed."))
+			lines.append(_fmt(_tr("{name}과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.", "Over dinner, {name} and Daeun picked a place to try next. They read the whole menu before either of them thought to check when it was closed.")))
 	elif ds in ["together", "close", "warm", "interest", "acquaintance"]:
-		lines.append(_tr("민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.", "Minjun picked up a new kind of rice ball at the convenience store. He wondered if Daeun had tried it yet."))
+		lines.append(_fmt(_tr("{name}은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.", "{name} picked up a new kind of rice ball at the convenience store. He wondered if Daeun had tried it yet.")))
 	elif ds in ["distant", "wary", "uncertain"]:
-		lines.append(_tr("민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.", "In front of a convenience store, Minjun saw someone who looked like Daeun from behind. When the light changed, he crossed the street."))
+		lines.append(_fmt(_tr("{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.", "In front of a convenience store, {name} saw someone who looked like Daeun from behind. When the light changed, he crossed the street.")))
 
 	# 임상철 — 멘토였는가 / 도구였는가
 	lines = people.sangchul

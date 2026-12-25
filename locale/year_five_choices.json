@@ -14,14 +14,14 @@
     "zh-TW": "禮金{cost} · 向{bank}借差額{gap}"
   },
   "gift_debt": {
-    "ko": "예단 값 {cost}이 나갔다. 통장에 남은 돈은 {cash}. 민준은 {bank} 대출 내역을 다시 열었다. 이번에 빌린 {gap}에는 다음 달부터 이자가 붙는다.",
+    "ko": "예단 값 {cost}이 나갔다. 통장에 남은 돈은 {cash}. {name}은 {bank} 대출 내역을 다시 열었다. 이번에 빌린 {gap}에는 다음 달부터 이자가 붙는다.",
     "en": "The gifts cost {cost}. Cash left, {cash}. He opened the {bank} statement again. Next month he would owe interest on the {gap} he had just borrowed.",
     "ja": "結納品に{cost}を払い、残高は{cash}。もう一度{bank}の明細を開いた。今回借りた{gap}には来月から利息がつく。",
     "zh-CN": "礼金付了{cost}，余额{cash}。他又打开{bank}的借款明细。刚借的{gap}，下个月就要付利息了。",
     "zh-TW": "禮金付了{cost}，餘額{cash}。他又打開{bank}的借款明細。剛借的{gap}，下個月就要付利息了。"
   },
   "gift_paid": {
-    "ko": "예단 값 {cost}이 빠지고 통장에 {cash}이 남았다. 민준은 영수증을 접어 양복 안주머니에 넣고 식장으로 돌아갔다.",
+    "ko": "예단 값 {cost}이 빠지고 통장에 {cash}이 남았다. {name}은 영수증을 접어 양복 안주머니에 넣고 식장으로 돌아갔다.",
     "en": "The gifts cost {cost}, leaving {cash} in his account. He folded the receipt into his suit pocket and went back inside.",
     "ja": "結納品に{cost}を払い、残高は{cash}。領収書を畳んで上着の内ポケットに入れ、式場に戻った。",
     "zh-CN": "礼金付了{cost}，账户里还剩{cash}。他把收据折好放进西装内袋，回到婚宴厅。",
@@ -189,7 +189,7 @@
     "zh-TW": "去年問過房仲、說好另外要的那份股份清單，還是空白的。這次他也把押金和股份分開寫了。"
   },
   "left_first": {
-    "ko": "강남은 못 갔다. 지연과 마지막으로 마주 앉았던 날, 민준은 바꾸겠다는 말을 끝내 하지 않았다. 둘이 살던 방 창문을 이제는 혼자 닫는다.",
+    "ko": "강남은 못 갔다. 지연과 마지막으로 마주 앉았던 날, {name}은 바꾸겠다는 말을 끝내 하지 않았다. 둘이 살던 방 창문을 이제는 혼자 닫는다.",
     "en": "He never made it to Gangnam. The last time he sat across from Jiyeon, he couldn’t promise to change. Now he shuts the window of the room they shared by himself.",
     "ja": "江南には届かなかった。最後に向かい合った日、変わるとは言えなかった。二人で暮らした部屋の窓を、今は一人で閉める。",
     "zh-CN": "他没能去成江南。最后一次和智妍面对面，他没能说出自己会改。曾经两个人住的房间，如今由他一个人关窗。",
@@ -203,14 +203,14 @@
     "zh-TW": "他記得和智妍最後說過的話。至於她後來在哪裡生活，他不知道。"
   },
   "apart": {
-    "ko": "마지막으로 인사를 건넨 뒤, 민준은 지연에게 다시 만나자는 말을 보내지 않았다.",
+    "ko": "마지막으로 인사를 건넨 뒤, {name}은 지연에게 다시 만나자는 말을 보내지 않았다.",
     "en": "After their goodbye, he never wrote to ask Jiyeon to meet again.",
     "ja": "最後の挨拶を交わしてから、ジヨンにまた会おうとは送らなかった。",
     "zh-CN": "道别后，他没有再给智妍发消息约她见面。",
     "zh-TW": "道別後，他沒有再給智妍發訊息約她見面。"
   },
   "together_first": {
-    "ko": "강남은 못 갔다. 민준이 창문을 닫으려는데 지연이 손을 뻗었다. “조금만 더 열어 두자.” 민준은 손을 놓았다.",
+    "ko": "강남은 못 갔다. {name}이 창문을 닫으려는데 지연이 손을 뻗었다. “조금만 더 열어 두자.” {name}은 손을 놓았다.",
     "en": "Gangnam was still out of reach. As he went to shut the window, Jiyeon put out a hand. “Leave it open a little longer.” He let go.",
     "ja": "江南には届かなかった。窓を閉めようとするとジヨンが手を伸ばした。「もう少し開けとこう」。手を離した。",
     "zh-CN": "他没能去成江南。正要关窗，智妍伸出手。“再开一会儿吧。”他松了手。",
@@ -231,7 +231,7 @@
     "zh-TW": "他重讀了發出的訊息。道歉後沒有辯解，也沒有催人回覆的問號。"
   },
   "eight": {
-    "ko": "알람 목록 맨 위에 ‘여덟 시, 내가 먼저 연락’이 남았다. 민준은 소리가 켜져 있는지 확인했다.",
+    "ko": "알람 목록 맨 위에 ‘여덟 시, 내가 먼저 연락’이 남았다. {name}은 소리가 켜져 있는지 확인했다.",
     "en": "At the top of his alarms was “Eight. I’ll call first.” He checked that the sound was on.",
     "ja": "アラームの一番上に「八時、自分から連絡」。音が出る設定か確かめた。",
     "zh-CN": "闹钟列表顶上写着“八点，我先联系”。他确认了铃声开着。",
@@ -945,500 +945,500 @@
     "zh-TW": "我拉著行李箱沿第四條線走了一遍。四個輪子一次也沒離地。"
   },
   "jiyeon_meal": {
-    "ko": "다음 주 일요일 일곱 시. 민준은 달력에 신촌이라고 썼다가 뒤에 물음표를 붙였다.",
-    "en": "Next Sunday at seven. Minjun wrote Sinchon on the calendar, then added a question mark.",
-    "ja": "来週の日曜、夜七時。ミンジュンはカレンダーに「新村」と書いて、その後ろに「？」をつけた。",
-    "zh-CN": "下周日晚上七点。敏俊在日历上写下“新村”，又在后面加了个问号。",
-    "zh-TW": "下週日晚上七點。敏俊在日曆上寫下「新村」，又在後面加了個問號。"
+    "ko": "다음 주 일요일 일곱 시. {name}은 달력에 신촌이라고 썼다가 뒤에 물음표를 붙였다.",
+    "en": "Next Sunday at seven. {name} wrote Sinchon on the calendar, then added a question mark.",
+    "ja": "来週の日曜、夜七時。{name}はカレンダーに「新村」と書いて、その後ろに「？」をつけた。",
+    "zh-CN": "下周日晚上七点。{name}在日历上写下“新村”，又在后面加了个问号。",
+    "zh-TW": "下週日晚上七點。{name}在日曆上寫下「新村」，又在後面加了個問號。"
   },
   "talkLater": {
-    "ko": "그날 카페에서 민준은 지연에게 올해가 끝나면 같이 살자고 했다. 그러고는 식은 커피를 옆으로 밀고 한 잔을 더 시켰다.\n\n같이 살자는 말은 했으면서, 조금만 더 있다 가라는 말은 어쩐지 쑥스러웠다.",
-    "en": "That day at the café, Minjun had asked Jiyeon to move in with him at the end of the year. Then he’d pushed his cold coffee aside and ordered another.\n\nSomehow, after asking her to live with him, he’d been too shy to ask her to stay a little longer.",
-    "ja": "あの日、カフェでミンジュンはジヨンに、今年が終わったら一緒に暮らそうと言った。それから冷めたコーヒーを脇に寄せて、もう一杯頼んだ。\n\n一緒に暮らそうとは言えたのに、もう少しいてほしいと言うのは、なぜか照れくさかった。",
-    "zh-CN": "那天在咖啡馆，敏俊跟智妍说，等今年过完就一起住吧。说完，他把凉了的咖啡往旁边一推，又点了一杯。\n\n一起住这样的话都说出口了，可要他开口留她多坐一会儿，他反倒不好意思了。",
-    "zh-TW": "那天在咖啡廳，敏俊跟智妍說，等今年過完就一起住吧。說完，他把涼掉的咖啡推到一旁，又點了一杯。\n\n一起住這種話都說出口了，想請她再多坐一會兒，他反倒不好意思開口。"
+    "ko": "그날 카페에서 {name}은 지연에게 올해가 끝나면 같이 살자고 했다. 그러고는 식은 커피를 옆으로 밀고 한 잔을 더 시켰다.\n\n같이 살자는 말은 했으면서, 조금만 더 있다 가라는 말은 어쩐지 쑥스러웠다.",
+    "en": "That day at the café, {name} had asked Jiyeon to move in with him at the end of the year. Then he’d pushed his cold coffee aside and ordered another.\n\nSomehow, after asking her to live with him, he’d been too shy to ask her to stay a little longer.",
+    "ja": "あの日、カフェで{name}はジヨンに、今年が終わったら一緒に暮らそうと言った。それから冷めたコーヒーを脇に寄せて、もう一杯頼んだ。\n\n一緒に暮らそうとは言えたのに、もう少しいてほしいと言うのは、なぜか照れくさかった。",
+    "zh-CN": "那天在咖啡馆，{name}跟智妍说，等今年过完就一起住吧。说完，他把凉了的咖啡往旁边一推，又点了一杯。\n\n一起住这样的话都说出口了，可要他开口留她多坐一会儿，他反倒不好意思了。",
+    "zh-TW": "那天在咖啡廳，{name}跟智妍說，等今年過完就一起住吧。說完，他把涼掉的咖啡推到一旁，又點了一杯。\n\n一起住這種話都說出口了，想請她再多坐一會兒，他反倒不好意思開口。"
   },
   "talkWait": {
-    "ko": "카페에서 민준이 조금만 더 기다려 달라고 했을 때, 지연은 알겠다며 가방 끈을 고쳐 멨다.\n\n문을 나서기 전에 한 번 더. 그날 지연이 어떤 표정이었는지는 잘 생각나지 않는데 가방 끈을 쥔 손은 또렷했다.",
-    "en": "When Minjun had asked Jiyeon to wait a little longer at the café, she’d said okay and adjusted her bag strap.\n\nThen she’d adjusted it again before they left. He could barely remember the look on her face, but he could still picture her hand gripping the strap.",
-    "ja": "カフェでミンジュンがもう少しだけ待ってほしいと言うと、ジヨンはわかったと言ってバッグを肩にかけ直した。\n\n店を出る前に、もう一度。あの日のジヨンの顔はよく思い出せないのに、バッグの紐を握る手ははっきり覚えていた。",
-    "zh-CN": "在咖啡馆里，敏俊请智妍再等他一阵子。她说好，把肩上的包带往上提了提。\n\n出门前，她又提了一次。那天她脸上是什么表情，他已经记不清了，唯独她攥着包带的那只手，他还记得清清楚楚。",
-    "zh-TW": "在咖啡廳裡，敏俊請智妍再等他一陣子。她說好，把肩上的背帶往上拉了拉。\n\n走出店門前，她又拉了一次。那天她臉上是什麼表情，他已經記不太清楚了，倒是她握著背帶的那隻手，他還記得一清二楚。"
+    "ko": "카페에서 {name}이 조금만 더 기다려 달라고 했을 때, 지연은 알겠다며 가방 끈을 고쳐 멨다.\n\n문을 나서기 전에 한 번 더. 그날 지연이 어떤 표정이었는지는 잘 생각나지 않는데 가방 끈을 쥔 손은 또렷했다.",
+    "en": "When {name} had asked Jiyeon to wait a little longer at the café, she’d said okay and adjusted her bag strap.\n\nThen she’d adjusted it again before they left. He could barely remember the look on her face, but he could still picture her hand gripping the strap.",
+    "ja": "カフェで{name}がもう少しだけ待ってほしいと言うと、ジヨンはわかったと言ってバッグを肩にかけ直した。\n\n店を出る前に、もう一度。あの日のジヨンの顔はよく思い出せないのに、バッグの紐を握る手ははっきり覚えていた。",
+    "zh-CN": "在咖啡馆里，{name}请智妍再等他一阵子。她说好，把肩上的包带往上提了提。\n\n出门前，她又提了一次。那天她脸上是什么表情，他已经记不清了，唯独她攥着包带的那只手，他还记得清清楚楚。",
+    "zh-TW": "在咖啡廳裡，{name}請智妍再等他一陣子。她說好，把肩上的背帶往上拉了拉。\n\n走出店門前，她又拉了一次。那天她臉上是什麼表情，他已經記不太清楚了，倒是她握著背帶的那隻手，他還記得一清二楚。"
   },
   "talkYear": {
-    "ko": "카페에서 지연과 결혼 얘기를 하던 날, 민준은 올해가 끝나면 어떻겠냐고 했다.\n\n지연이 고개를 끄덕였다. 그때는 연말까지 한참 남은 줄 알았다.",
-    "en": "At the café, when the talk had turned to marriage, Minjun had suggested the end of the year.\n\nJiyeon had nodded. December had seemed so far away.",
-    "ja": "カフェでジヨンと結婚の話をした日、ミンジュンは今年が終わったらどうかと言った。\n\nジヨンはうなずいた。あの頃は年末なんてまだずっと先だと思っていた。",
-    "zh-CN": "那天在咖啡馆聊到结婚，敏俊问智妍，等今年过完怎么样。\n\n智妍点了点头。那时他总觉得离年底还早。",
-    "zh-TW": "那天在咖啡廳聊到結婚，敏俊問智妍，等今年過完好不好。\n\n智妍點了點頭。那時他總覺得離年底還久。"
+    "ko": "카페에서 지연과 결혼 얘기를 하던 날, {name}은 올해가 끝나면 어떻겠냐고 했다.\n\n지연이 고개를 끄덕였다. 그때는 연말까지 한참 남은 줄 알았다.",
+    "en": "At the café, when the talk had turned to marriage, {name} had suggested the end of the year.\n\nJiyeon had nodded. December had seemed so far away.",
+    "ja": "カフェでジヨンと結婚の話をした日、{name}は今年が終わったらどうかと言った。\n\nジヨンはうなずいた。あの頃は年末なんてまだずっと先だと思っていた。",
+    "zh-CN": "那天在咖啡馆聊到结婚，{name}问智妍，等今年过完怎么样。\n\n智妍点了点头。那时他总觉得离年底还早。",
+    "zh-TW": "那天在咖啡廳聊到結婚，{name}問智妍，等今年過完好不好。\n\n智妍點了點頭。那時他總覺得離年底還久。"
   },
   "talkUnknown": {
-    "ko": "민준은 지연을 처음 만난 날을 떠올리다 피식 웃었다.\n\n그날 누가 우리 둘이 사귀게 된다고 했으면 내가 뭐라고 했을까.",
-    "en": "Minjun smiled as he thought back to the day he met Jiyeon.\n\nWhat would he have said if someone had told him that day they’d end up dating?",
-    "ja": "ジヨンと初めて会った日を思い出して、ミンジュンは思わず笑った。\n\nあの日、二人はそのうち付き合うよって誰かに言われたら、なんて答えただろう。",
-    "zh-CN": "想起第一次见到智妍的那天，敏俊忍不住笑了。\n\n要是那天有人告诉他，以后他俩会在一起，他会怎么回答呢？",
-    "zh-TW": "想起第一次見到智妍的那天，敏俊忍不住笑了。\n\n要是那天有人告訴他，以後他們兩個會交往，他會怎麼回答呢？"
+    "ko": "{name}은 지연을 처음 만난 날을 떠올리다 피식 웃었다.\n\n그날 누가 우리 둘이 사귀게 된다고 했으면 내가 뭐라고 했을까.",
+    "en": "{name} smiled as he thought back to the day he met Jiyeon.\n\nWhat would he have said if someone had told him that day they’d end up dating?",
+    "ja": "ジヨンと初めて会った日を思い出して、{name}は思わず笑った。\n\nあの日、二人はそのうち付き合うよって誰かに言われたら、なんて答えただろう。",
+    "zh-CN": "想起第一次见到智妍的那天，{name}忍不住笑了。\n\n要是那天有人告诉他，以后他俩会在一起，他会怎么回答呢？",
+    "zh-TW": "想起第一次見到智妍的那天，{name}忍不住笑了。\n\n要是那天有人告訴他，以後他們兩個會交往，他會怎麼回答呢？"
   },
   "dinnerPlace": {
-    "ko": "민준은 신촌에서 일요일에도 문을 여는 식당을 찾았다. 사진을 몇 장 넘기자 정류장이 내다보이는 창가 자리가 나왔다.\n\n저기 앉으면 버스 오는 게 다 보이겠네.\n한 대쯤은 그냥 보내도 되겠다.",
-    "en": "Minjun found a restaurant in Sinchon that was open on Sundays. A few photos in, he spotted a table by the window overlooking the bus stop.\n\nFrom there they’d see the bus coming.\nMaybe they could let the first one go by.",
-    "ja": "ミンジュンは新村で日曜も開いている店を見つけた。写真を何枚かめくると、バス停が見える窓際の席があった。\n\nあそこなら、バスが来るのもよく見えるな。\n一本くらい、見送ってもいいか。",
-    "zh-CN": "敏俊在新村找到一家周日也营业的餐馆。往后翻了几张照片，他看见一张靠窗的桌子，窗外就是公交站。\n\n坐那儿，车一来就能看见。\n让它先开走，坐下一班也行。",
-    "zh-TW": "敏俊在新村找到一家星期天也有開的餐廳。往後翻了幾張照片，他看見一張靠窗的桌子，窗外就是公車站。\n\n坐那裡，車一來就看得見。\n讓它先開走，搭下一班也好。"
+    "ko": "{name}은 신촌에서 일요일에도 문을 여는 식당을 찾았다. 사진을 몇 장 넘기자 정류장이 내다보이는 창가 자리가 나왔다.\n\n저기 앉으면 버스 오는 게 다 보이겠네.\n한 대쯤은 그냥 보내도 되겠다.",
+    "en": "{name} found a restaurant in Sinchon that was open on Sundays. A few photos in, he spotted a table by the window overlooking the bus stop.\n\nFrom there they’d see the bus coming.\nMaybe they could let the first one go by.",
+    "ja": "{name}は新村で日曜も開いている店を見つけた。写真を何枚かめくると、バス停が見える窓際の席があった。\n\nあそこなら、バスが来るのもよく見えるな。\n一本くらい、見送ってもいいか。",
+    "zh-CN": "{name}在新村找到一家周日也营业的餐馆。往后翻了几张照片，他看见一张靠窗的桌子，窗外就是公交站。\n\n坐那儿，车一来就能看见。\n让它先开走，坐下一班也行。",
+    "zh-TW": "{name}在新村找到一家星期天也有開的餐廳。往後翻了幾張照片，他看見一張靠窗的桌子，窗外就是公車站。\n\n坐那裡，車一來就看得見。\n讓它先開走，搭下一班也好。"
   },
   "nameOnPaper": {
-    "ko": "지연이 괜찮다고 한마디만 해 줬으면 좋겠어서 자꾸 휴대폰에 손이 갔다.\n\n민준은 충전기를 뽑아 침대에서 제일 먼 콘센트에 꽂았다. 휴대폰도 거기 뒀다.",
-    "en": "Minjun kept reaching for his phone. He wanted so badly to hear Jiyeon say it was okay.\n\nHe unplugged the charger and plugged it into the outlet farthest from his bed. He left his phone there, too.",
-    "ja": "ジヨンにひと言、大丈夫と言ってほしくて、何度もスマホに手が伸びた。\n\nミンジュンは充電器を抜いて、ベッドからいちばん遠いコンセントに差し替えた。スマホもそこに置いた。",
-    "zh-CN": "敏俊就盼着智妍说声没事，手总忍不住去摸手机。\n\n他拔下充电器，换到了离床最远的那个插座上。手机也留在了那儿。",
-    "zh-TW": "敏俊好想聽智妍說一聲沒關係，總忍不住伸手去拿手機。\n\n他拔下充電器，改插在離床最遠的插座上。手機也留在那裡。"
+    "ko": "지연이 괜찮다고 한마디만 해 줬으면 좋겠어서 자꾸 휴대폰에 손이 갔다.\n\n{name}은 충전기를 뽑아 침대에서 제일 먼 콘센트에 꽂았다. 휴대폰도 거기 뒀다.",
+    "en": "{name} kept reaching for his phone. He wanted so badly to hear Jiyeon say it was okay.\n\nHe unplugged the charger and plugged it into the outlet farthest from his bed. He left his phone there, too.",
+    "ja": "ジヨンにひと言、大丈夫と言ってほしくて、何度もスマホに手が伸びた。\n\n{name}は充電器を抜いて、ベッドからいちばん遠いコンセントに差し替えた。スマホもそこに置いた。",
+    "zh-CN": "{name}就盼着智妍说声没事，手总忍不住去摸手机。\n\n他拔下充电器，换到了离床最远的那个插座上。手机也留在了那儿。",
+    "zh-TW": "{name}好想聽智妍說一聲沒關係，總忍不住伸手去拿手機。\n\n他拔下充電器，改插在離床最遠的插座上。手機也留在那裡。"
   },
   "callFirst": {
-    "ko": "민준은 내일 지연에게 전화해서 할 말을 작은 소리로 연습했다. 한참을 혼자 떠들었다. 지연이 대답할 틈도 없었다.\n\n두 번째엔 오늘 하루 어땠냐고 묻고 입을 다물었다.",
-    "en": "Minjun quietly rehearsed what he’d say when he called Jiyeon tomorrow. He went on so long he hadn’t left her a moment to answer.\n\nThe second time, he asked how her day had been and stopped to listen.",
-    "ja": "明日ジヨンに電話したら何を話そうか。ミンジュンは小声で練習してみた。ひとりでずいぶんしゃべった。これじゃジヨンが返事をする暇もない。\n\n二度目は、今日はどんな一日だったかと聞いて、そこで口を閉じた。",
-    "zh-CN": "敏俊小声练习明天给智妍打电话时要说的话。一个人说了好半天，连个让她接话的空当都没留。\n\n第二遍，他问她今天过得怎么样，问完就停了下来。",
-    "zh-TW": "敏俊小聲練習明天打電話給智妍時要說的話。一個人講了老半天，連讓她接話的空檔都沒留。\n\n第二遍，他問她今天過得怎麼樣，問完就停了下來。"
+    "ko": "{name}은 내일 지연에게 전화해서 할 말을 작은 소리로 연습했다. 한참을 혼자 떠들었다. 지연이 대답할 틈도 없었다.\n\n두 번째엔 오늘 하루 어땠냐고 묻고 입을 다물었다.",
+    "en": "{name} quietly rehearsed what he’d say when he called Jiyeon tomorrow. He went on so long he hadn’t left her a moment to answer.\n\nThe second time, he asked how her day had been and stopped to listen.",
+    "ja": "明日ジヨンに電話したら何を話そうか。{name}は小声で練習してみた。ひとりでずいぶんしゃべった。これじゃジヨンが返事をする暇もない。\n\n二度目は、今日はどんな一日だったかと聞いて、そこで口を閉じた。",
+    "zh-CN": "{name}小声练习明天给智妍打电话时要说的话。一个人说了好半天，连个让她接话的空当都没留。\n\n第二遍，他问她今天过得怎么样，问完就停了下来。",
+    "zh-TW": "{name}小聲練習明天打電話給智妍時要說的話。一個人講了老半天，連讓她接話的空檔都沒留。\n\n第二遍，他問她今天過得怎麼樣，問完就停了下來。"
   },
   "beforeCalling": {
-    "ko": "지연한테 처음 서울에 왔을 때 살던 방 얘기를 했던가.\n\n민준은 양팔을 벌려 봤다. 그때 그 방이 딱 이만했는데. 잠깐 생각하다 팔을 조금 오므렸다.",
-    "en": "Had he ever told Jiyeon about his first room in Seoul?\n\nMinjun spread his arms. It had been about that wide. He thought for a moment and brought his hands a little closer together.",
-    "ja": "ソウルに来て最初に住んだ部屋のこと、ジヨンに話したっけ。\n\nミンジュンは両腕を広げてみた。ちょうどこれくらいだったな。少し考えてから、両手の幅をほんの少し狭めた。",
-    "zh-CN": "刚来首尔时住的那间屋子，跟智妍提过吗？\n\n敏俊张开双臂。那间屋子差不多就这么宽。他想了想，又把两只手往回收了收。",
-    "zh-TW": "剛到首爾時住的那間房，跟智妍提過嗎？\n\n敏俊張開雙臂。那間房差不多就這麼寬。他想了想，又把雙手往回收了一點。"
+    "ko": "지연한테 처음 서울에 왔을 때 살던 방 얘기를 했던가.\n\n{name}은 양팔을 벌려 봤다. 그때 그 방이 딱 이만했는데. 잠깐 생각하다 팔을 조금 오므렸다.",
+    "en": "Had he ever told Jiyeon about his first room in Seoul?\n\n{name} spread his arms. It had been about that wide. He thought for a moment and brought his hands a little closer together.",
+    "ja": "ソウルに来て最初に住んだ部屋のこと、ジヨンに話したっけ。\n\n{name}は両腕を広げてみた。ちょうどこれくらいだったな。少し考えてから、両手の幅をほんの少し狭めた。",
+    "zh-CN": "刚来首尔时住的那间屋子，跟智妍提过吗？\n\n{name}张开双臂。那间屋子差不多就这么宽。他想了想，又把两只手往回收了收。",
+    "zh-TW": "剛到首爾時住的那間房，跟智妍提過嗎？\n\n{name}張開雙臂。那間房差不多就這麼寬。他想了想，又把雙手往回收了一點。"
   },
   "datingAfter": {
-    "ko": "민준은 수첩 맨 뒷장에 지연에게 물어보고 싶은 걸 적었다. 강남 다음엔 뭘 하고 싶은지.",
-    "en": "On the last page of his notebook, Minjun wrote down what he wanted to ask Jiyeon. What did she want to do after Gangnam?",
-    "ja": "ミンジュンは手帳の最後のページに、ジヨンに聞きたいことを書いた。「カンナムの次は、何がしたい？」",
-    "zh-CN": "敏俊在记事本的最后一页写下了一个想问智妍的问题。“江南之后，你想做什么？”",
-    "zh-TW": "敏俊在記事本的最後一頁寫下一個想問智妍的問題。「江南之後，妳想做什麼？」"
+    "ko": "{name}은 수첩 맨 뒷장에 지연에게 물어보고 싶은 걸 적었다. 강남 다음엔 뭘 하고 싶은지.",
+    "en": "On the last page of his notebook, {name} wrote down what he wanted to ask Jiyeon. What did she want to do after Gangnam?",
+    "ja": "{name}は手帳の最後のページに、ジヨンに聞きたいことを書いた。「カンナムの次は、何がしたい？」",
+    "zh-CN": "{name}在记事本的最后一页写下了一个想问智妍的问题。“江南之后，你想做什么？”",
+    "zh-TW": "{name}在記事本的最後一頁寫下一個想問智妍的問題。「江南之後，妳想做什麼？」"
   },
   "datingRecord": {
-    "ko": "다섯 해가 끝날 무렵, 민준은 지연과 만나고 있었다.",
-    "en": "At the end of those five years, Minjun and Jiyeon were dating.",
-    "ja": "五年目の終わり、ミンジュンはジヨンと付き合っていた。",
-    "zh-CN": "第五年快结束时，敏俊和智妍正在交往。",
-    "zh-TW": "第五年快結束時，敏俊和智妍正在交往。"
+    "ko": "다섯 해가 끝날 무렵, {name}은 지연과 만나고 있었다.",
+    "en": "At the end of those five years, {name} and Jiyeon were dating.",
+    "ja": "五年目の終わり、{name}はジヨンと付き合っていた。",
+    "zh-CN": "第五年快结束时，{name}和智妍正在交往。",
+    "zh-TW": "第五年快結束時，{name}和智妍正在交往。"
   },
   "fatherOffice": {
-    "ko": "아침에 현관에서 지연이 민준의 넥타이를 조금 풀어 줬다. 민준은 장인 사무실 앞에서 매듭을 다시 조였다.",
-    "en": "That morning, Jiyeon loosened Minjun’s tie a little as he left home. Outside his father-in-law’s office, he tightened the knot again.",
-    "ja": "朝、玄関でジヨンがミンジュンのネクタイを少し緩めてくれた。義父の執務室の前で、ミンジュンはもう一度結び目を締めた。",
-    "zh-CN": "早上出门时，智妍帮敏俊把领带松了松。走到岳父办公室门口，敏俊又把领带紧了紧。",
-    "zh-TW": "早上出門時，智妍幫敏俊把領帶鬆了鬆。到了岳父辦公室門口，敏俊又把領帶拉緊了。"
+    "ko": "아침에 현관에서 지연이 {name}의 넥타이를 조금 풀어 줬다. {name}은 장인 사무실 앞에서 매듭을 다시 조였다.",
+    "en": "That morning, Jiyeon loosened {name}’s tie a little as he left home. Outside his father-in-law’s office, he tightened the knot again.",
+    "ja": "朝、玄関でジヨンが{name}のネクタイを少し緩めてくれた。義父の執務室の前で、{name}はもう一度結び目を締めた。",
+    "zh-CN": "早上出门时，智妍帮{name}把领带松了松。走到岳父办公室门口，{name}又把领带紧了紧。",
+    "zh-TW": "早上出門時，智妍幫{name}把領帶鬆了鬆。到了岳父辦公室門口，{name}又把領帶拉緊了。"
   },
   "firstTextTogether": {
-    "ko": "민준이 지연한테 처음 받은 문자를 다시 띄웠다. 지연이 베개를 끌고 다가오자 민준은 둘이 같이 보게 휴대폰을 기울였다.",
-    "en": "Minjun pulled up the first text Jiyeon had sent him. She slid her pillow closer, and he tilted the phone so they could read it together.",
-    "ja": "ミンジュンはジヨンから初めてもらったメッセージをもう一度開いた。ジヨンが枕ごと寄ってきたので、二人で読めるようにスマホを傾けた。",
-    "zh-CN": "敏俊又翻出了智妍发给他的第一条短信。智妍把枕头挪过来，凑到他身边。他把手机斜了斜，两个人一起看。",
-    "zh-TW": "敏俊又翻出智妍傳給他的第一封簡訊。智妍把枕頭挪過來，湊到他身邊。他稍微轉了轉手機，兩個人一起看。"
+    "ko": "{name}이 지연한테 처음 받은 문자를 다시 띄웠다. 지연이 베개를 끌고 다가오자 {name}은 둘이 같이 보게 휴대폰을 기울였다.",
+    "en": "{name} pulled up the first text Jiyeon had sent him. She slid her pillow closer, and he tilted the phone so they could read it together.",
+    "ja": "{name}はジヨンから初めてもらったメッセージをもう一度開いた。ジヨンが枕ごと寄ってきたので、二人で読めるようにスマホを傾けた。",
+    "zh-CN": "{name}又翻出了智妍发给他的第一条短信。智妍把枕头挪过来，凑到他身边。他把手机斜了斜，两个人一起看。",
+    "zh-TW": "{name}又翻出智妍傳給他的第一封簡訊。智妍把枕頭挪過來，湊到他身邊。他稍微轉了轉手機，兩個人一起看。"
   },
   "groomGuests": {
-    "ko": "결혼사진을 보며 지연이 회사 사람들 이름을 하나씩 짚어 줬다. 다들 민준 쪽에 서 있었다.",
-    "en": "Jiyeon pointed out her coworkers in the wedding photo and told Minjun their names, one by one. They were all standing on his side.",
-    "ja": "結婚写真を見ながら、ジヨンが会社の人たちを一人ずつ指さして、名前を教えてくれた。みんなミンジュンの側に並んでいた。",
-    "zh-CN": "看婚礼合照时，智妍指着自己的同事，一个个告诉敏俊他们叫什么。那些人全都站在新郎这边。",
-    "zh-TW": "看婚禮合照時，智妍指著自己的同事，一個個告訴敏俊他們的名字。他們全都站在新郎這一邊。"
+    "ko": "결혼사진을 보며 지연이 회사 사람들 이름을 하나씩 짚어 줬다. 다들 {name} 쪽에 서 있었다.",
+    "en": "Jiyeon pointed out her coworkers in the wedding photo and told {name} their names, one by one. They were all standing on his side.",
+    "ja": "結婚写真を見ながら、ジヨンが会社の人たちを一人ずつ指さして、名前を教えてくれた。みんな{name}の側に並んでいた。",
+    "zh-CN": "看婚礼合照时，智妍指着自己的同事，一个个告诉{name}他们叫什么。那些人全都站在新郎这边。",
+    "zh-TW": "看婚禮合照時，智妍指著自己的同事，一個個告訴{name}他們的名字。他們全都站在新郎這一邊。"
   },
   "guestList": {
-    "ko": "민준은 결혼식 하객 명단을 꺼내 보고 웃었다. 비워 둔 칸에 지연이 장 볼 걸 적어 놨다. 달걀, 대파, 고무장갑.",
-    "en": "Minjun smiled when he pulled out their wedding guest list. Jiyeon had filled the empty spaces with a shopping list. Eggs, green onions, rubber gloves.",
-    "ja": "結婚式の招待客リストを取り出して、ミンジュンは笑った。空けておいた欄にジヨンの買い物メモがあった。卵、長ねぎ、ゴム手袋。",
-    "zh-CN": "敏俊翻出婚礼宾客名单，忍不住笑了。空着的几栏里，智妍写下了要买的东西。鸡蛋、大葱、橡胶手套。",
-    "zh-TW": "敏俊翻出婚禮賓客名單，忍不住笑了。空著的幾欄裡，智妍寫下了要買的東西。雞蛋、青蔥、橡膠手套。"
+    "ko": "{name}은 결혼식 하객 명단을 꺼내 보고 웃었다. 비워 둔 칸에 지연이 장 볼 걸 적어 놨다. 달걀, 대파, 고무장갑.",
+    "en": "{name} smiled when he pulled out their wedding guest list. Jiyeon had filled the empty spaces with a shopping list. Eggs, green onions, rubber gloves.",
+    "ja": "結婚式の招待客リストを取り出して、{name}は笑った。空けておいた欄にジヨンの買い物メモがあった。卵、長ねぎ、ゴム手袋。",
+    "zh-CN": "{name}翻出婚礼宾客名单，忍不住笑了。空着的几栏里，智妍写下了要买的东西。鸡蛋、大葱、橡胶手套。",
+    "zh-TW": "{name}翻出婚禮賓客名單，忍不住笑了。空著的幾欄裡，智妍寫下了要買的東西。雞蛋、青蔥、橡膠手套。"
   },
   "notebookEdge": {
-    "ko": "민준은 지연에게 들려줄 얘기를 수첩 맨 뒷장에 적었다. 자리가 모자라 수첩을 옆으로 돌려 한 줄 더 썼다.",
-    "en": "On the last page of his notebook, Minjun jotted down things he wanted to tell Jiyeon. When he ran out of room, he turned the notebook sideways and squeezed in one more line.",
-    "ja": "ミンジュンはジヨンに話したいことを手帳の最後のページに書き留めた。余白が足りなくなって、手帳を横にしてもう一行書き足した。",
-    "zh-CN": "敏俊把想讲给智妍听的事记在了本子的最后一页。写不下了，他把本子横过来，又挤了一行。",
-    "zh-TW": "敏俊把想說給智妍聽的事記在筆記本的最後一頁。寫不下了，他把本子橫過來，又擠了一行。"
+    "ko": "{name}은 지연에게 들려줄 얘기를 수첩 맨 뒷장에 적었다. 자리가 모자라 수첩을 옆으로 돌려 한 줄 더 썼다.",
+    "en": "On the last page of his notebook, {name} jotted down things he wanted to tell Jiyeon. When he ran out of room, he turned the notebook sideways and squeezed in one more line.",
+    "ja": "{name}はジヨンに話したいことを手帳の最後のページに書き留めた。余白が足りなくなって、手帳を横にしてもう一行書き足した。",
+    "zh-CN": "{name}把想讲给智妍听的事记在了本子的最后一页。写不下了，他把本子横过来，又挤了一行。",
+    "zh-TW": "{name}把想說給智妍聽的事記在筆記本的最後一頁。寫不下了，他把本子橫過來，又擠了一行。"
   },
   "hyPhoto": {
-    "ko": "현수한테 고맙다고 한 날, 민준은 현수가 취직했다며 보내 온 사진을 다시 봤다. 명함 글씨는 안 보이는데 웃을 때 한쪽 볼부터 올라가는 건 참 잘 보였다.",
-    "en": "After thanking Hyunsu, Minjun dug up the photo Hyunsu had sent when he got the job. He still couldn’t read the business card. He could see just fine how one cheek lifted first when Hyunsu smiled.",
-    "ja": "ヒョンスに礼を言った日、ミンジュンは就職が決まったときに送られてきた写真を見返した。名刺の字は読めないのに、笑うと片方の頬が先に上がるのはよくわかった。",
-    "zh-CN": "向贤秀道谢那天，敏俊又翻出了他找到工作时发来的照片。名片上的字看不清，他笑起来总有一边脸颊先扬起来，倒是看得清清楚楚。",
-    "zh-TW": "向賢秀道謝那天，敏俊又翻出他找到工作時傳來的照片。名片上的字看不清楚，他笑起來總有一邊臉頰先揚起來，倒是看得一清二楚。"
+    "ko": "현수한테 고맙다고 한 날, {name}은 현수가 취직했다며 보내 온 사진을 다시 봤다. 명함 글씨는 안 보이는데 웃을 때 한쪽 볼부터 올라가는 건 참 잘 보였다.",
+    "en": "After thanking Hyunsu, {name} dug up the photo Hyunsu had sent when he got the job. He still couldn’t read the business card. He could see just fine how one cheek lifted first when Hyunsu smiled.",
+    "ja": "ヒョンスに礼を言った日、{name}は就職が決まったときに送られてきた写真を見返した。名刺の字は読めないのに、笑うと片方の頬が先に上がるのはよくわかった。",
+    "zh-CN": "向贤秀道谢那天，{name}又翻出了他找到工作时发来的照片。名片上的字看不清，他笑起来总有一边脸颊先扬起来，倒是看得清清楚楚。",
+    "zh-TW": "向賢秀道謝那天，{name}又翻出他找到工作時傳來的照片。名片上的字看不清楚，他笑起來總有一邊臉頰先揚起來，倒是看得一清二楚。"
   },
   "hyDoor": {
-    "ko": "현수한테 고맙다고 하고 나서 민준은 예전 문자를 찾아봤다. 그날 문밖에서 봉지가 바스락거리는 소리까지 들었다던 현수의 답장이었다.",
-    "en": "After thanking Hyunsu, Minjun went looking for an old reply. Hyunsu had heard him outside the door that day, right down to the rustle of the bag.",
-    "ja": "ヒョンスに礼を言ったあと、ミンジュンは昔のメッセージを探した。あの日、ドアの外で袋がかさかさ鳴る音まで聞こえていたという、ヒョンスからの返事だった。",
-    "zh-CN": "向贤秀道过谢后，敏俊翻出了他以前的一条回复。原来那天，连门外袋子窸窸窣窣的声音，贤秀都听见了。",
-    "zh-TW": "向賢秀道過謝後，敏俊翻出他以前的一則回覆。原來那天，連門外袋子窸窸窣窣的聲音，賢秀都聽見了。"
+    "ko": "현수한테 고맙다고 하고 나서 {name}은 예전 문자를 찾아봤다. 그날 문밖에서 봉지가 바스락거리는 소리까지 들었다던 현수의 답장이었다.",
+    "en": "After thanking Hyunsu, {name} went looking for an old reply. Hyunsu had heard him outside the door that day, right down to the rustle of the bag.",
+    "ja": "ヒョンスに礼を言ったあと、{name}は昔のメッセージを探した。あの日、ドアの外で袋がかさかさ鳴る音まで聞こえていたという、ヒョンスからの返事だった。",
+    "zh-CN": "向贤秀道过谢后，{name}翻出了他以前的一条回复。原来那天，连门外袋子窸窸窣窣的声音，贤秀都听见了。",
+    "zh-TW": "向賢秀道過謝後，{name}翻出他以前的一則回覆。原來那天，連門外袋子窸窸窣窣的聲音，賢秀都聽見了。"
   },
   "hyKitchen": {
     "ko": "현수 덕분에 버텼다고 말은 했다. 새벽 두 시에 부엌 문을 열었을 때 현수가 거기 앉아 있어 얼마나 반가웠는지, 그 얘기까진 못 했다.",
-    "en": "Minjun told Hyunsu he’d helped him get through it. He never quite got to the part about how glad he’d been to open the kitchen door at two in the morning and find Hyunsu there.",
+    "en": "{name} told Hyunsu he’d helped him get through it. He never quite got to the part about how glad he’d been to open the kitchen door at two in the morning and find Hyunsu there.",
     "ja": "ヒョンスのおかげで踏ん張れた。そこまでは言えた。夜中の二時に台所のドアを開けて、ヒョンスがいるとどれほどうれしかったか。そこまでは言えなかった。",
-    "zh-CN": "敏俊告诉贤秀，自己多亏有他才撑了过来。还有一句话没能说出口。凌晨两点推开厨房的门，看见贤秀也在，他心里有多高兴。",
-    "zh-TW": "敏俊告訴賢秀，自己多虧有他才撐了過來。還有一句話沒能說出口。凌晨兩點推開廚房的門，看見賢秀也在，他心裡有多高興。"
+    "zh-CN": "{name}告诉贤秀，自己多亏有他才撑了过来。还有一句话没能说出口。凌晨两点推开厨房的门，看见贤秀也在，他心里有多高兴。",
+    "zh-TW": "{name}告訴賢秀，自己多虧有他才撐了過來。還有一句話沒能說出口。凌晨兩點推開廚房的門，看見賢秀也在，他心裡有多高興。"
   },
   "hyThanks": {
-    "ko": "민준은 현수 덕분에 버텼다고 했다. 형이 다 한 거라던 현수한테 한 번 더 고맙다고 할걸 그랬다.",
-    "en": "Minjun told Hyunsu he’d helped him through it. Hyunsu gave him all the credit. Minjun wished he’d thanked him once more.",
+    "ko": "{name}은 현수 덕분에 버텼다고 했다. 형이 다 한 거라던 현수한테 한 번 더 고맙다고 할걸 그랬다.",
+    "en": "{name} told Hyunsu he’d helped him through it. Hyunsu gave him all the credit. {name} wished he’d thanked him once more.",
     "ja": "ヒョンスのおかげで踏ん張れたと伝えたら、自分の力でやったんじゃないですかと返された。もう一度、ありがとうと言えばよかった。",
-    "zh-CN": "敏俊说，多亏有贤秀才撑得过来。贤秀却说，全是哥自己努力的结果。敏俊想，当时该再说一声谢谢的。",
-    "zh-TW": "敏俊說，多虧有賢秀才撐得過來。賢秀卻說，全是哥自己努力的結果。敏俊想，當時應該再說一聲謝謝的。"
+    "zh-CN": "{name}说，多亏有贤秀才撑得过来。贤秀却说，全是哥自己努力的结果。{name}想，当时该再说一声谢谢的。",
+    "zh-TW": "{name}說，多虧有賢秀才撐得過來。賢秀卻說，全是哥自己努力的結果。{name}想，當時應該再說一聲謝謝的。"
   },
   "hySoon": {
     "ko": "현수한테 곧 좋은 소식이 있을 거라고 큰소리를 쳤다. 전화를 끊고 나니 ‘곧’이라고 한 게 자꾸 마음에 걸렸다.",
-    "en": "Minjun had sounded so sure when he told Hyunsu there’d be good news soon. After they hung up, one word kept bothering him. Soon.",
+    "en": "{name} had sounded so sure when he told Hyunsu there’d be good news soon. After they hung up, one word kept bothering him. Soon.",
     "ja": "もうすぐいい知らせがあると、ヒョンスに大見得を切った。電話を切ってからも、自分で言った「もうすぐ」が妙に引っかかった。",
-    "zh-CN": "敏俊跟贤秀夸下海口，说很快就会有好消息。挂了电话，自己说的那句“很快”却一直让他放心不下。",
-    "zh-TW": "敏俊跟賢秀誇下海口，說很快就會有好消息。掛了電話，自己說的那句「很快」卻讓他一直掛在心上。"
+    "zh-CN": "{name}跟贤秀夸下海口，说很快就会有好消息。挂了电话，自己说的那句“很快”却一直让他放心不下。",
+    "zh-TW": "{name}跟賢秀誇下海口，說很快就會有好消息。掛了電話，自己說的那句「很快」卻讓他一直掛在心上。"
   },
   "hyBereaved": {
-    "ko": "아버지가 돌아가신 뒤 현수와 영상통화를 했다. 네 덕분에 버텼다는 말까지 하고 나니 목이 메었다. 민준은 통화가 끝나고도 한참 휴대폰을 쥐고 있었다.",
-    "en": "On a video call after his father died, Minjun told Hyunsu he’d helped him through it. His throat tightened. Long after the call ended, he was still holding the phone.",
-    "ja": "父が亡くなったあと、ヒョンスとビデオ通話をした。おまえのおかげで踏ん張れたと伝えたところで、声が詰まった。通話が終わっても、ミンジュンはしばらくスマホを握っていた。",
-    "zh-CN": "父亲去世后，敏俊和贤秀通了视频电话。说到“多亏有你我才撑了过来”，他哽咽了。通话结束了好一会儿，他还握着手机。",
-    "zh-TW": "父親過世後，敏俊和賢秀通了視訊電話。說到「多虧有你我才撐了過來」，他哽咽了。通話結束了好一會兒，他還握著手機。"
+    "ko": "아버지가 돌아가신 뒤 현수와 영상통화를 했다. 네 덕분에 버텼다는 말까지 하고 나니 목이 메었다. {name}은 통화가 끝나고도 한참 휴대폰을 쥐고 있었다.",
+    "en": "On a video call after his father died, {name} told Hyunsu he’d helped him through it. His throat tightened. Long after the call ended, he was still holding the phone.",
+    "ja": "父が亡くなったあと、ヒョンスとビデオ通話をした。おまえのおかげで踏ん張れたと伝えたところで、声が詰まった。通話が終わっても、{name}はしばらくスマホを握っていた。",
+    "zh-CN": "父亲去世后，{name}和贤秀通了视频电话。说到“多亏有你我才撑了过来”，他哽咽了。通话结束了好一会儿，他还握着手机。",
+    "zh-TW": "父親過世後，{name}和賢秀通了視訊電話。說到「多虧有你我才撐了過來」，他哽咽了。通話結束了好一會兒，他還握著手機。"
   },
   "hyBereavedSoon": {
-    "ko": "아버지가 돌아가신 뒤, 민준은 현수한테 곧 좋은 소식이 있을 거라고 했다. 전화를 끊고 나니 아버지한테도 그 말을 해 드리고 싶었다.",
-    "en": "After his father died, Minjun told Hyunsu there’d be good news soon. When he hung up, he wished he could tell his father the same thing.",
-    "ja": "父が亡くなったあと、ミンジュンはヒョンスに、もうすぐいい知らせがあると伝えた。電話を切ると、父にもそう言ってやりたくなった。",
-    "zh-CN": "父亲去世后，敏俊跟贤秀说，很快就会有好消息。挂了电话，他也想把这句话说给父亲听。",
-    "zh-TW": "父親過世後，敏俊跟賢秀說，很快就會有好消息。掛了電話，他也想把這句話說給父親聽。"
+    "ko": "아버지가 돌아가신 뒤, {name}은 현수한테 곧 좋은 소식이 있을 거라고 했다. 전화를 끊고 나니 아버지한테도 그 말을 해 드리고 싶었다.",
+    "en": "After his father died, {name} told Hyunsu there’d be good news soon. When he hung up, he wished he could tell his father the same thing.",
+    "ja": "父が亡くなったあと、{name}はヒョンスに、もうすぐいい知らせがあると伝えた。電話を切ると、父にもそう言ってやりたくなった。",
+    "zh-CN": "父亲去世后，{name}跟贤秀说，很快就会有好消息。挂了电话，他也想把这句话说给父亲听。",
+    "zh-TW": "父親過世後，{name}跟賢秀說，很快就會有好消息。掛了電話，他也想把這句話說給父親聽。"
   },
   "hyKeptCall": {
-    "ko": "국밥집에서 힘들면 먼저 연락하자고 한 건 민준이었다. 막상 현수한테 전화를 걸고는 한참 만에야 요즘 좀 힘들다고 털어놨다.",
-    "en": "Over bowls of soup, Minjun had been the one to suggest they call each other when things got rough. Now, with Hyunsu on the line, he could barely get out how hard it had been lately.",
-    "ja": "クッパを食べながら、つらいときは自分から連絡しようと言い出したのはミンジュンだった。いざヒョンスに電話をかけると、最近ちょっとつらいんだという一言がなかなか出てこなかった。",
-    "zh-CN": "在汤饭店，先提出有难处就给对方打电话的人是敏俊。可真拨通了贤秀的电话，那句“我最近有点难熬”却怎么也说不出口。过了好一会儿，他才说了出来。",
-    "zh-TW": "在湯飯店，先提議遇到難處就打給對方的人是敏俊。可真的打給賢秀時，光是那句「我最近有點難熬」，他就花了好一會兒才說出口。"
+    "ko": "국밥집에서 힘들면 먼저 연락하자고 한 건 {name}이었다. 막상 현수한테 전화를 걸고는 한참 만에야 요즘 좀 힘들다고 털어놨다.",
+    "en": "Over bowls of soup, {name} had been the one to suggest they call each other when things got rough. Now, with Hyunsu on the line, he could barely get out how hard it had been lately.",
+    "ja": "クッパを食べながら、つらいときは自分から連絡しようと言い出したのは{name}だった。いざヒョンスに電話をかけると、最近ちょっとつらいんだという一言がなかなか出てこなかった。",
+    "zh-CN": "在汤饭店，先提出有难处就给对方打电话的人是{name}。可真拨通了贤秀的电话，那句“我最近有点难熬”却怎么也说不出口。过了好一会儿，他才说了出来。",
+    "zh-TW": "在湯飯店，先提議遇到難處就打給對方的人是{name}。可真的打給賢秀時，光是那句「我最近有點難熬」，他就花了好一會兒才說出口。"
   },
   "hyHelp": {
-    "ko": "민준은 현수에게 요즘 힘들다고 했다. 한동안 말이 끊겼다. 현수는 재촉하지도, 전화를 끊지도 않았다.",
-    "en": "Minjun told Hyunsu he’d been having a hard time. For a while neither spoke. Hyunsu didn’t rush him or hang up.",
-    "ja": "最近つらいんだとヒョンスに打ち明けた。しばらく言葉が途切れた。ヒョンスはミンジュンを急かさず、電話も切らなかった。",
-    "zh-CN": "敏俊告诉贤秀，自己最近过得很难。两人沉默了好一会儿。贤秀没催他，也没挂电话。",
-    "zh-TW": "敏俊告訴賢秀，自己最近過得很辛苦。兩人沉默了好一會兒。賢秀沒催他，也沒掛電話。"
+    "ko": "{name}은 현수에게 요즘 힘들다고 했다. 한동안 말이 끊겼다. 현수는 재촉하지도, 전화를 끊지도 않았다.",
+    "en": "{name} told Hyunsu he’d been having a hard time. For a while neither spoke. Hyunsu didn’t rush him or hang up.",
+    "ja": "最近つらいんだとヒョンスに打ち明けた。しばらく言葉が途切れた。ヒョンスは{name}を急かさず、電話も切らなかった。",
+    "zh-CN": "{name}告诉贤秀，自己最近过得很难。两人沉默了好一会儿。贤秀没催他，也没挂电话。",
+    "zh-TW": "{name}告訴賢秀，自己最近過得很辛苦。兩人沉默了好一會兒。賢秀沒催他，也沒掛電話。"
   },
   "hyNoCall": {
-    "ko": "민준은 현수의 이름을 띄워 놓고 한참 망설였다. 그날은 끝내 통화 버튼을 누르지 못했다.",
-    "en": "Minjun lingered over Hyunsu’s name on the screen. That day, he couldn’t bring himself to tap Call.",
-    "ja": "ミンジュンは画面にヒョンスの名前を出したまま、ずいぶん迷った。その日はとうとう発信ボタンを押せなかった。",
-    "zh-CN": "敏俊盯着屏幕上贤秀的名字，犹豫了很久。那天，他终究没能按下拨号键。",
-    "zh-TW": "敏俊看著螢幕上賢秀的名字，猶豫了很久。那天，他終究沒能按下撥號鍵。"
+    "ko": "{name}은 현수의 이름을 띄워 놓고 한참 망설였다. 그날은 끝내 통화 버튼을 누르지 못했다.",
+    "en": "{name} lingered over Hyunsu’s name on the screen. That day, he couldn’t bring himself to tap Call.",
+    "ja": "{name}は画面にヒョンスの名前を出したまま、ずいぶん迷った。その日はとうとう発信ボタンを押せなかった。",
+    "zh-CN": "{name}盯着屏幕上贤秀的名字，犹豫了很久。那天，他终究没能按下拨号键。",
+    "zh-TW": "{name}看著螢幕上賢秀的名字，猶豫了很久。那天，他終究沒能按下撥號鍵。"
   },
   "hySoup": {
-    "ko": "군청 발령을 받고 떠나는 현수가 형은 다음에 어디로 갈 거냐고 물었다. 민준은 그때 대답 대신 현수 쪽으로 밀어 줬던 깍두기 접시를 기억했다.",
-    "en": "Before leaving for his county office job, Hyunsu had asked where Minjun would go next. Minjun remembered sliding the dish of radish kimchi across the table instead of answering.",
-    "ja": "郡庁への配属が決まって引っ越す前に、ヒョンスが兄さんは次にどこに行くんですかと聞いた。ミンジュンは答える代わりにカクテキの皿を押しやったのを覚えていた。",
-    "zh-CN": "去郡厅报到前，贤秀问敏俊接下来打算去哪儿。敏俊记得，当时他没回答，只把那碟萝卜泡菜往贤秀那边推了推。",
-    "zh-TW": "去郡廳報到前，賢秀問敏俊接下來打算去哪裡。敏俊記得，當時他沒回答，只把那碟蘿蔔泡菜往賢秀那邊推了推。"
+    "ko": "군청 발령을 받고 떠나는 현수가 형은 다음에 어디로 갈 거냐고 물었다. {name}은 그때 대답 대신 현수 쪽으로 밀어 줬던 깍두기 접시를 기억했다.",
+    "en": "Before leaving for his county office job, Hyunsu had asked where {name} would go next. {name} remembered sliding the dish of radish kimchi across the table instead of answering.",
+    "ja": "郡庁への配属が決まって引っ越す前に、ヒョンスが兄さんは次にどこに行くんですかと聞いた。{name}は答える代わりにカクテキの皿を押しやったのを覚えていた。",
+    "zh-CN": "去郡厅报到前，贤秀问{name}接下来打算去哪儿。{name}记得，当时他没回答，只把那碟萝卜泡菜往贤秀那边推了推。",
+    "zh-TW": "去郡廳報到前，賢秀問{name}接下來打算去哪裡。{name}記得，當時他沒回答，只把那碟蘿蔔泡菜往賢秀那邊推了推。"
   },
   "hyBoxes": {
-    "ko": "현수가 군청 발령을 받고 짐을 싸던 날, 라면 냄비 손잡이가 종이 상자 옆면을 긁었다. 민준은 그 소리를 아직도 기억했다.",
-    "en": "On the day Hyunsu packed up for his job at the county office, the handle of his noodle pot scraped against the cardboard box. Minjun could still hear it.",
-    "ja": "郡庁への配属が決まってヒョンスが荷造りをした日、ラーメン鍋の柄が段ボールをこすった。ミンジュンは今もその音を覚えていた。",
-    "zh-CN": "贤秀接到郡厅的任命，收拾行李那天，煮面的锅柄刮过了纸箱内壁。敏俊还记得那个声音。",
-    "zh-TW": "賢秀接到郡廳的派令，收拾行李那天，煮麵的鍋柄刮過了紙箱內側。敏俊還記得那個聲音。"
+    "ko": "현수가 군청 발령을 받고 짐을 싸던 날, 라면 냄비 손잡이가 종이 상자 옆면을 긁었다. {name}은 그 소리를 아직도 기억했다.",
+    "en": "On the day Hyunsu packed up for his job at the county office, the handle of his noodle pot scraped against the cardboard box. {name} could still hear it.",
+    "ja": "郡庁への配属が決まってヒョンスが荷造りをした日、ラーメン鍋の柄が段ボールをこすった。{name}は今もその音を覚えていた。",
+    "zh-CN": "贤秀接到郡厅的任命，收拾行李那天，煮面的锅柄刮过了纸箱内壁。{name}还记得那个声音。",
+    "zh-TW": "賢秀接到郡廳的派令，收拾行李那天，煮麵的鍋柄刮過了紙箱內側。{name}還記得那個聲音。"
   },
   "hyExam": {
-    "ko": "현수가 시험에 붙었다고 했을 때 정작 목소리가 커진 건 민준이었다. 고시원 복도에 불이 꺼질 때까지 현수의 어깨를 붙잡고 있었다.",
-    "en": "When Hyunsu said he’d passed the exam, Minjun was the one who raised his voice. His hand was still on Hyunsu’s shoulder when the hallway light went out.",
-    "ja": "ヒョンスが試験に受かったと告げたとき、思わず大声を出したのはミンジュンだった。廊下の明かりが消えるまで、ヒョンスの肩に手を置いたままだった。",
-    "zh-CN": "贤秀说自己考上了，激动得喊出声的却是敏俊。走廊的灯都灭了，他的手还搭在贤秀肩上。",
-    "zh-TW": "賢秀說自己考上了，激動得喊出聲的卻是敏俊。走廊的燈都熄了，他的手還搭在賢秀肩上。"
+    "ko": "현수가 시험에 붙었다고 했을 때 정작 목소리가 커진 건 {name}이었다. 고시원 복도에 불이 꺼질 때까지 현수의 어깨를 붙잡고 있었다.",
+    "en": "When Hyunsu said he’d passed the exam, {name} was the one who raised his voice. His hand was still on Hyunsu’s shoulder when the hallway light went out.",
+    "ja": "ヒョンスが試験に受かったと告げたとき、思わず大声を出したのは{name}だった。廊下の明かりが消えるまで、ヒョンスの肩に手を置いたままだった。",
+    "zh-CN": "贤秀说自己考上了，激动得喊出声的却是{name}。走廊的灯都灭了，他的手还搭在贤秀肩上。",
+    "zh-TW": "賢秀說自己考上了，激動得喊出聲的卻是{name}。走廊的燈都熄了，他的手還搭在賢秀肩上。"
   },
   "hyCard": {
-    "ko": "현수가 민준한테 제일 먼저 주고 싶다던 명함이었다. 국밥집 식탁을 미끄러져 오다 물컵에 톡 부딪혔다.",
-    "en": "Hyunsu had wanted Minjun to be the first to get his new business card. It slid across the table at the soup shop and tapped against the water glass.",
+    "ko": "현수가 {name}한테 제일 먼저 주고 싶다던 명함이었다. 국밥집 식탁을 미끄러져 오다 물컵에 톡 부딪혔다.",
+    "en": "Hyunsu had wanted {name} to be the first to get his new business card. It slid across the table at the soup shop and tapped against the water glass.",
     "ja": "一番に渡したかったんです、とヒョンスが差し出した名刺。クッパ屋のテーブルを滑ってきて、水のコップにこつんと当たった。",
-    "zh-CN": "贤秀说，新名片最想先给敏俊。那张名片滑过汤饭店的桌面，轻轻碰了一下水杯。",
-    "zh-TW": "賢秀說，新名片最想先給敏俊。那張名片滑過湯飯店的桌面，輕輕碰了一下水杯。"
+    "zh-CN": "贤秀说，新名片最想先给{name}。那张名片滑过汤饭店的桌面，轻轻碰了一下水杯。",
+    "zh-TW": "賢秀說，新名片最想先給{name}。那張名片滑過湯飯店的桌面，輕輕碰了一下水杯。"
   },
   "hyFirstJob": {
-    "ko": "현수가 회계법인에 취직했다며 사진을 보내 왔다. 민준은 사진을 확대해 봤다. 활짝 웃는 현수가 두 어깨를 잔뜩 움츠리고 있었다.",
-    "en": "Hyunsu sent a photo when he got the job at the accounting firm. Minjun zoomed in. Hyunsu was grinning, his shoulders hunched almost up to his ears.",
+    "ko": "현수가 회계법인에 취직했다며 사진을 보내 왔다. {name}은 사진을 확대해 봤다. 활짝 웃는 현수가 두 어깨를 잔뜩 움츠리고 있었다.",
+    "en": "Hyunsu sent a photo when he got the job at the accounting firm. {name} zoomed in. Hyunsu was grinning, his shoulders hunched almost up to his ears.",
     "ja": "会計事務所に就職が決まったと、ヒョンスが写真を送ってきた。拡大してみると、ヒョンスは満面の笑みで両肩をすくめていた。",
-    "zh-CN": "贤秀发来照片，说自己进了会计师事务所。敏俊放大照片一看，贤秀笑得很开心，双肩却耸得高高的。",
-    "zh-TW": "賢秀傳來照片，說自己進了會計師事務所。敏俊放大照片一看，賢秀笑得很開心，雙肩卻聳得高高的。"
+    "zh-CN": "贤秀发来照片，说自己进了会计师事务所。{name}放大照片一看，贤秀笑得很开心，双肩却耸得高高的。",
+    "zh-TW": "賢秀傳來照片，說自己進了會計師事務所。{name}放大照片一看，賢秀笑得很開心，雙肩卻聳得高高的。"
   },
   "coffeeSigned": {
     "ko": "상철의 탄원서에 서명할 때는 망설이지 않았다. 그런데 헤어질 때 “다음에 커피 한잔하시죠” 하는 인사 한마디는 끝내 입에서 안 나왔다.",
-    "en": "Minjun hadn’t hesitated to sign Sangchul’s petition. But when it came time to say goodbye, he couldn’t manage even a casual “Let’s get coffee sometime.”",
+    "en": "{name} hadn’t hesitated to sign Sangchul’s petition. But when it came time to say goodbye, he couldn’t manage even a casual “Let’s get coffee sometime.”",
     "ja": "サンチョルの嘆願書に署名するときは迷わなかった。なのに別れ際、いつもの挨拶のように「またコーヒーでも」とは、どうしても言えなかった。",
-    "zh-CN": "给相哲的求情书签名时，敏俊没犹豫。可临走时，连句客套的“改天一起喝杯咖啡吧”都没能说出口。",
-    "zh-TW": "替相哲簽陳情書時，敏俊一點也沒猶豫。到了要道別的時候，卻連一句「改天再喝杯咖啡吧」都說不出口。"
+    "zh-CN": "给相哲的求情书签名时，{name}没犹豫。可临走时，连句客套的“改天一起喝杯咖啡吧”都没能说出口。",
+    "zh-TW": "替相哲簽陳情書時，{name}一點也沒猶豫。到了要道別的時候，卻連一句「改天再喝杯咖啡吧」都說不出口。"
   },
   "coffeeDeclined": {
-    "ko": "상철의 사과를 받아 주던 날엔 민준이 커피를 반쯤 남겼다. 서명을 거절한 날엔 상철이 식은 커피를 다 마실 때까지 자리에 앉아 있었다.",
-    "en": "Minjun had left half his coffee the day he accepted Sangchul’s apology. The day he refused to sign, he sat there until Sangchul finished every last drop of his cold coffee.",
-    "ja": "サンチョルの謝罪を受け入れた日、ミンジュンはコーヒーを半分残した。署名を断った日は、サンチョルが冷めたコーヒーを飲み干すのを見ていた。",
-    "zh-CN": "接受相哲道歉那天，敏俊剩了半杯咖啡。拒绝签名那天，他看着相哲把凉透的咖啡喝得一滴不剩。",
-    "zh-TW": "接受相哲道歉那天，敏俊留了半杯咖啡沒喝。拒絕簽名那天，他看著相哲把冷掉的咖啡喝到一滴不剩。"
+    "ko": "상철의 사과를 받아 주던 날엔 {name}이 커피를 반쯤 남겼다. 서명을 거절한 날엔 상철이 식은 커피를 다 마실 때까지 자리에 앉아 있었다.",
+    "en": "{name} had left half his coffee the day he accepted Sangchul’s apology. The day he refused to sign, he sat there until Sangchul finished every last drop of his cold coffee.",
+    "ja": "サンチョルの謝罪を受け入れた日、{name}はコーヒーを半分残した。署名を断った日は、サンチョルが冷めたコーヒーを飲み干すのを見ていた。",
+    "zh-CN": "接受相哲道歉那天，{name}剩了半杯咖啡。拒绝签名那天，他看着相哲把凉透的咖啡喝得一滴不剩。",
+    "zh-TW": "接受相哲道歉那天，{name}留了半杯咖啡沒喝。拒絕簽名那天，他看著相哲把冷掉的咖啡喝到一滴不剩。"
   },
   "coffeeWaited": {
     "ko": "사과는 받겠지만 예전처럼 지낼 수는 없다고, 그때는 상철 앞에서 분명히 말했다. 이번엔 생각해 보겠다고 해 놓고 집에 와서도 답장을 썼다 지웠다 했다.",
-    "en": "Minjun had told Sangchul to his face that he accepted the apology but couldn’t go back to the way things were. This time he’d said he’d think it over. Back home, he kept typing a reply and erasing it.",
+    "en": "{name} had told Sangchul to his face that he accepted the apology but couldn’t go back to the way things were. This time he’d said he’d think it over. Back home, he kept typing a reply and erasing it.",
     "ja": "あのときは、謝罪は受け入れても以前のようには付き合えないと、サンチョルにはっきり言えた。今度は「考えてみます」と答え、家に帰ってからも返事を書いては消した。",
-    "zh-CN": "上回敏俊当着相哲的面把话说得很清楚。道歉他接受，可两个人回不到从前了。这回只说了句“我考虑一下”，回到家还在反反复复地写了又删。",
-    "zh-TW": "上次敏俊當面跟相哲說得很清楚。道歉他接受，但兩人沒辦法再像以前那樣相處了。這次只說了句「我再想想」，回到家，回覆的簡訊寫了又刪。"
+    "zh-CN": "上回{name}当着相哲的面把话说得很清楚。道歉他接受，可两个人回不到从前了。这回只说了句“我考虑一下”，回到家还在反反复复地写了又删。",
+    "zh-TW": "上次{name}當面跟相哲說得很清楚。道歉他接受，但兩人沒辦法再像以前那樣相處了。這次只說了句「我再想想」，回到家，回覆的簡訊寫了又刪。"
   },
   "badgeSigned": {
-    "ko": "상철에게 서명해 주고 나오는 길에 민준은 셔츠 앞섶을 한 번 쓸었다. 우대 배지 모서리에 가슴을 긁혔던 자리가 꼭 그쯤이었다.",
-    "en": "On his way out after signing for Sangchul, Minjun brushed his hand over the front of his shirt. That was about where the corner of the priority badge had scratched his chest.",
-    "ja": "サンチョルのために署名して店を出るとき、ミンジュンはシャツの胸元を手でなでた。あの優待バッジの角が引っかかったのは、ちょうどその辺りだった。",
-    "zh-CN": "替相哲签完名走出咖啡馆，敏俊用手抚了抚衬衫前襟。当年那枚优待胸牌的一角就刮在这个位置。",
-    "zh-TW": "替相哲簽完名走出咖啡店時，敏俊伸手撫過襯衫胸前。當年優待胸牌的一角就是刮到這個地方。"
+    "ko": "상철에게 서명해 주고 나오는 길에 {name}은 셔츠 앞섶을 한 번 쓸었다. 우대 배지 모서리에 가슴을 긁혔던 자리가 꼭 그쯤이었다.",
+    "en": "On his way out after signing for Sangchul, {name} brushed his hand over the front of his shirt. That was about where the corner of the priority badge had scratched his chest.",
+    "ja": "サンチョルのために署名して店を出るとき、{name}はシャツの胸元を手でなでた。あの優待バッジの角が引っかかったのは、ちょうどその辺りだった。",
+    "zh-CN": "替相哲签完名走出咖啡馆，{name}用手抚了抚衬衫前襟。当年那枚优待胸牌的一角就刮在这个位置。",
+    "zh-TW": "替相哲簽完名走出咖啡店時，{name}伸手撫過襯衫胸前。當年優待胸牌的一角就是刮到這個地方。"
   },
   "badgeDeclined": {
-    "ko": "상철한테 이름을 빌려줄 수는 없다고 했다. 민준은 돌아오는 길에 예전 우대 배지를 떠올렸다. 자기 이름 밑에 조그맣게 적혀 있던 임상철 석 자까지.",
-    "en": "Minjun had told Sangchul he couldn’t lend him his name. On the way home he pictured his old priority badge, right down to the small print under his own name. Im Sangchul.",
-    "ja": "名前は貸せません、とサンチョルに言った。帰り道、ミンジュンはあの優待バッジを思い出した。自分の名前の下に小さく印刷されていた、イム・サンチョルの名前まで。",
-    "zh-CN": "敏俊对相哲说，自己的名字不能借给他。回家路上，那张优待胸牌又浮现在眼前。自己名字底下那行小字，他也记得。林相哲。",
-    "zh-TW": "敏俊告訴相哲，他不能把自己的名字借給他。回家的路上，他想起那張優待胸牌，連自己名字底下那一行小字都記得。林相哲。"
+    "ko": "상철한테 이름을 빌려줄 수는 없다고 했다. {name}은 돌아오는 길에 예전 우대 배지를 떠올렸다. 자기 이름 밑에 조그맣게 적혀 있던 임상철 석 자까지.",
+    "en": "{name} had told Sangchul he couldn’t lend him his name. On the way home he pictured his old priority badge, right down to the small print under his own name. Im Sangchul.",
+    "ja": "名前は貸せません、とサンチョルに言った。帰り道、{name}はあの優待バッジを思い出した。自分の名前の下に小さく印刷されていた、イム・サンチョルの名前まで。",
+    "zh-CN": "{name}对相哲说，自己的名字不能借给他。回家路上，那张优待胸牌又浮现在眼前。自己名字底下那行小字，他也记得。林相哲。",
+    "zh-TW": "{name}告訴相哲，他不能把自己的名字借給他。回家的路上，他想起那張優待胸牌，連自己名字底下那一行小字都記得。林相哲。"
   },
   "badgeWaited": {
     "ko": "상철한테는 생각해 보겠다고 했다. 그러고는 집에 오는 내내 상철 이름을 대고 상담 수수료를 얼마나 아꼈는지 계산했다.",
-    "en": "Minjun had told Sangchul he’d think about it. He spent the whole way home working out how much he’d saved on the consultation fee by using Sangchul’s name.",
-    "ja": "サンチョルには「考えてみます」と言った。帰り道、ミンジュンがずっと計算していたのは、サンチョルの名前を出して相談料がいくら浮いたかだった。",
-    "zh-CN": "敏俊跟相哲说他会考虑一下。结果回家这一路，他都在算当初借相哲的名头省了多少咨询费。",
-    "zh-TW": "敏俊跟相哲說他會再想想。結果回家這一路，他都在算當初靠相哲的名字省了多少諮詢費。"
+    "en": "{name} had told Sangchul he’d think about it. He spent the whole way home working out how much he’d saved on the consultation fee by using Sangchul’s name.",
+    "ja": "サンチョルには「考えてみます」と言った。帰り道、{name}がずっと計算していたのは、サンチョルの名前を出して相談料がいくら浮いたかだった。",
+    "zh-CN": "{name}跟相哲说他会考虑一下。结果回家这一路，他都在算当初借相哲的名头省了多少咨询费。",
+    "zh-TW": "{name}跟相哲說他會再想想。結果回家這一路，他都在算當初靠相哲的名字省了多少諮詢費。"
   },
   "seatSigned": {
-    "ko": "상철 덕에 설명회에 들어갔을 땐 명단에 민준의 이름이 없었다. 상철한테 서명을 해 주고 돌아온 밤, 민준은 그 자리 번호까지 기억해 냈다. B-17.",
-    "en": "Minjun’s name hadn’t been on the list when Sangchul got him into the briefing. The night he came home after signing for Sangchul, even the seat number came back to him. B-17.",
-    "ja": "サンチョルの口利きで説明会に入ったとき、名簿にミンジュンの名前はなかった。サンチョルのために署名して帰った夜、あのときの席の番号まで思い出した。B-17。",
-    "zh-CN": "当初靠相哲的关系进说明会，名单上根本没有敏俊的名字。这晚他替相哲签完名回到家，连当年的座位号都想起来了。B-17。",
-    "zh-TW": "當初靠相哲的關係進了說明會，名單上根本沒有敏俊的名字。替相哲簽名回家的那晚，他連當年的座位號碼都想起來了。B-17。"
+    "ko": "상철 덕에 설명회에 들어갔을 땐 명단에 {name}의 이름이 없었다. 상철한테 서명을 해 주고 돌아온 밤, {name}은 그 자리 번호까지 기억해 냈다. B-17.",
+    "en": "{name}’s name hadn’t been on the list when Sangchul got him into the briefing. The night he came home after signing for Sangchul, even the seat number came back to him. B-17.",
+    "ja": "サンチョルの口利きで説明会に入ったとき、名簿に{name}の名前はなかった。サンチョルのために署名して帰った夜、あのときの席の番号まで思い出した。B-17。",
+    "zh-CN": "当初靠相哲的关系进说明会，名单上根本没有{name}的名字。这晚他替相哲签完名回到家，连当年的座位号都想起来了。B-17。",
+    "zh-TW": "當初靠相哲的關係進了說明會，名單上根本沒有{name}的名字。替相哲簽名回家的那晚，他連當年的座位號碼都想起來了。B-17。"
   },
   "seatDeclined": {
-    "ko": "설명회에서 ‘임상철 소개’가 적힌 카드를 받아 놓고도 민준은 서명을 거절했다. 그날 옆문으로 들어가 앉았던 자리 번호가 아직도 생각났다. B-17.",
-    "en": "Minjun had refused to sign, though he’d taken the card that said “Referred by Im Sangchul” at the briefing. He could still remember his seat number after he slipped in through the side door. B-17.",
-    "ja": "説明会で「イム・サンチョルの紹介」と書かれたカードを受け取っておきながら、ミンジュンは署名を断った。あの日、脇の扉から入って座った席の番号を今も覚えていた。B-17。",
-    "zh-CN": "说明会上那张写着“林相哲介绍”的卡片，敏俊收下了。可这次他拒绝了签名。那天从侧门进去坐的几号座，他至今都记得。B-17。",
-    "zh-TW": "說明會上那張寫著「林相哲介紹」的卡片，敏俊收下了。這次他卻拒絕簽名。他還記得那天從側門進去坐的是幾號。B-17。"
+    "ko": "설명회에서 ‘임상철 소개’가 적힌 카드를 받아 놓고도 {name}은 서명을 거절했다. 그날 옆문으로 들어가 앉았던 자리 번호가 아직도 생각났다. B-17.",
+    "en": "{name} had refused to sign, though he’d taken the card that said “Referred by Im Sangchul” at the briefing. He could still remember his seat number after he slipped in through the side door. B-17.",
+    "ja": "説明会で「イム・サンチョルの紹介」と書かれたカードを受け取っておきながら、{name}は署名を断った。あの日、脇の扉から入って座った席の番号を今も覚えていた。B-17。",
+    "zh-CN": "说明会上那张写着“林相哲介绍”的卡片，{name}收下了。可这次他拒绝了签名。那天从侧门进去坐的几号座，他至今都记得。B-17。",
+    "zh-TW": "說明會上那張寫著「林相哲介紹」的卡片，{name}收下了。這次他卻拒絕簽名。他還記得那天從側門進去坐的是幾號。B-17。"
   },
   "seatWaited": {
-    "ko": "상철에게 생각해 보겠다고 한 뒤로 민준은 가끔 설명회 날을 떠올렸다. 그날도 이렇게 오래 망설였던가. 옆문이 열리자마자 들어가 놓고.",
-    "en": "After telling Sangchul he’d think it over, Minjun kept remembering the briefing. Had he taken this long to make up his mind then? He’d walked straight in as soon as the side door opened.",
-    "ja": "サンチョルに「考えてみます」と答えてから、ミンジュンはときどき説明会の日を思い出した。あの日もこんなに迷っただろうか。脇の扉が開いたとたんに入っていったくせに。",
-    "zh-CN": "跟相哲说了“我考虑一下”以后，敏俊时不时想起那场说明会。那天自己也犹豫了这么久吗？明明侧门一开就进去了。",
-    "zh-TW": "跟相哲說了「我再想想」之後，敏俊不時想起說明會那天。那時也猶豫了這麼久嗎？明明側門一開就走進去了。"
+    "ko": "상철에게 생각해 보겠다고 한 뒤로 {name}은 가끔 설명회 날을 떠올렸다. 그날도 이렇게 오래 망설였던가. 옆문이 열리자마자 들어가 놓고.",
+    "en": "After telling Sangchul he’d think it over, {name} kept remembering the briefing. Had he taken this long to make up his mind then? He’d walked straight in as soon as the side door opened.",
+    "ja": "サンチョルに「考えてみます」と答えてから、{name}はときどき説明会の日を思い出した。あの日もこんなに迷っただろうか。脇の扉が開いたとたんに入っていったくせに。",
+    "zh-CN": "跟相哲说了“我考虑一下”以后，{name}时不时想起那场说明会。那天自己也犹豫了这么久吗？明明侧门一开就进去了。",
+    "zh-TW": "跟相哲說了「我再想想」之後，{name}不時想起說明會那天。那時也猶豫了這麼久嗎？明明側門一開就走進去了。"
   },
   "depositSigned": {
-    "ko": "상철에게 서명해 준 날 밤, 민준은 아버지 통장을 꺼냈다. 상철이 돈을 보낸 날부터 거꾸로 넘겨 보다가 처음으로 빚을 갚은 날을 찾았다.",
-    "en": "The night he signed for Sangchul, Minjun took out his father’s bankbook. He turned back from the day Sangchul sent the money until he found the first payment on the debt.",
-    "ja": "サンチョルのために署名した夜、ミンジュンは父の通帳を取り出した。サンチョルから振り込みがあった日からさかのぼって、最初に借金を返した日を探し当てた。",
-    "zh-CN": "替相哲签名那晚，敏俊拿出了父亲的存折。从相哲把钱打来的那天往前翻，一直翻到第一次还钱的那天。",
-    "zh-TW": "替相哲簽名那晚，敏俊拿出父親的存摺，從相哲匯錢來的那天往回翻，找到了第一次還款的日子。"
+    "ko": "상철에게 서명해 준 날 밤, {name}은 아버지 통장을 꺼냈다. 상철이 돈을 보낸 날부터 거꾸로 넘겨 보다가 처음으로 빚을 갚은 날을 찾았다.",
+    "en": "The night he signed for Sangchul, {name} took out his father’s bankbook. He turned back from the day Sangchul sent the money until he found the first payment on the debt.",
+    "ja": "サンチョルのために署名した夜、{name}は父の通帳を取り出した。サンチョルから振り込みがあった日からさかのぼって、最初に借金を返した日を探し当てた。",
+    "zh-CN": "替相哲签名那晚，{name}拿出了父亲的存折。从相哲把钱打来的那天往前翻，一直翻到第一次还钱的那天。",
+    "zh-TW": "替相哲簽名那晚，{name}拿出父親的存摺，從相哲匯錢來的那天往回翻，找到了第一次還款的日子。"
   },
   "depositDeclined": {
-    "ko": "갚을 건 갚았잖아. 서명을 거절하고 돌아와서도 상철의 목소리가 들리는 것 같았다. 민준은 아버지 통장을 펴고 여섯 해 동안 돈이 빠져나간 날짜를 하나씩 짚었다.",
-    "en": "“I paid what I owed.” Minjun could still hear Sangchul’s voice after he’d refused to sign and gone home. He opened his father’s bankbook and ran a finger down six years of payments.",
-    "ja": "「返すものは返しただろう」。署名を断って帰ってからも、サンチョルの声が耳に残った。ミンジュンは父の通帳を開き、六年分の引き落としの日付を一つずつ指でたどった。",
-    "zh-CN": "“该还的我都还了。”拒绝签名回到家，敏俊耳边仿佛还响着相哲的声音。他翻开父亲的存折，手指挨个点过六年来每一次扣款的日期。",
-    "zh-TW": "「該還的我都還了。」拒絕簽名回到家，敏俊耳邊彷彿還有相哲的聲音。他翻開父親的存摺，沿著這六年來每一筆扣款的日期，慢慢往下摸。"
+    "ko": "갚을 건 갚았잖아. 서명을 거절하고 돌아와서도 상철의 목소리가 들리는 것 같았다. {name}은 아버지 통장을 펴고 여섯 해 동안 돈이 빠져나간 날짜를 하나씩 짚었다.",
+    "en": "“I paid what I owed.” {name} could still hear Sangchul’s voice after he’d refused to sign and gone home. He opened his father’s bankbook and ran a finger down six years of payments.",
+    "ja": "「返すものは返しただろう」。署名を断って帰ってからも、サンチョルの声が耳に残った。{name}は父の通帳を開き、六年分の引き落としの日付を一つずつ指でたどった。",
+    "zh-CN": "“该还的我都还了。”拒绝签名回到家，{name}耳边仿佛还响着相哲的声音。他翻开父亲的存折，手指挨个点过六年来每一次扣款的日期。",
+    "zh-TW": "「該還的我都還了。」拒絕簽名回到家，{name}耳邊彷彿還有相哲的聲音。他翻開父親的存摺，沿著這六年來每一筆扣款的日期，慢慢往下摸。"
   },
   "depositWaited": {
-    "ko": "상철에게 뭐라고 대답할지 고민하는 동안 민준은 거래내역과 아버지의 완납확인서를 몇 번이나 꺼내 봤다. 어느 쪽을 먼저 읽느냐에 따라 마음이 달라졌다.",
-    "en": "While Sangchul waited for an answer, Minjun kept taking out the bank statement and his father’s proof of payment. Whether he felt like signing depended on which one he read first.",
-    "ja": "返事を先延ばしにしたまま、ミンジュンはサンチョルの振込明細と父の完済証明書を何度も取り出した。どちらを先に読むかで、署名しようという気になったり、やめたくなったりした。",
-    "zh-CN": "迟迟没给相哲答复的那些天，敏俊一次次翻出转账记录和父亲的结清证明。先看哪一张，竟会左右他愿不愿意签名。",
-    "zh-TW": "遲遲沒給相哲答覆的那陣子，敏俊一再拿出匯款明細和父親的清償證明。先看哪一張，竟會影響他想不想簽名。"
+    "ko": "상철에게 뭐라고 대답할지 고민하는 동안 {name}은 거래내역과 아버지의 완납확인서를 몇 번이나 꺼내 봤다. 어느 쪽을 먼저 읽느냐에 따라 마음이 달라졌다.",
+    "en": "While Sangchul waited for an answer, {name} kept taking out the bank statement and his father’s proof of payment. Whether he felt like signing depended on which one he read first.",
+    "ja": "返事を先延ばしにしたまま、{name}はサンチョルの振込明細と父の完済証明書を何度も取り出した。どちらを先に読むかで、署名しようという気になったり、やめたくなったりした。",
+    "zh-CN": "迟迟没给相哲答复的那些天，{name}一次次翻出转账记录和父亲的结清证明。先看哪一张，竟会左右他愿不愿意签名。",
+    "zh-TW": "遲遲沒給相哲答覆的那陣子，{name}一再拿出匯款明細和父親的清償證明。先看哪一張，竟會影響他想不想簽名。"
   },
   "mailSigned": {
-    "ko": "예전에 상철이 집으로 보낸 봉투는 뜯지도 않았다. 정작 얼굴을 마주하고 부탁을 받으니 민준은 그 자리에서 서명을 해 줬다.",
-    "en": "Minjun had never even opened the envelope Sangchul sent to his home. When Sangchul asked him face to face, he’d signed on the spot.",
-    "ja": "以前サンチョルが家に届けさせた封筒は、開けもしなかった。それが、顔を合わせて頼まれると、ミンジュンはその場で署名していた。",
-    "zh-CN": "上回相哲派人送到家里的信封，敏俊连拆都没拆。可一坐到对面，听相哲当面开口求他，他当场就签了名。",
-    "zh-TW": "上回相哲派人送到家裡的信，敏俊連拆都沒拆。這回見了面，聽相哲親口拜託他，卻當場就簽了名。"
+    "ko": "예전에 상철이 집으로 보낸 봉투는 뜯지도 않았다. 정작 얼굴을 마주하고 부탁을 받으니 {name}은 그 자리에서 서명을 해 줬다.",
+    "en": "{name} had never even opened the envelope Sangchul sent to his home. When Sangchul asked him face to face, he’d signed on the spot.",
+    "ja": "以前サンチョルが家に届けさせた封筒は、開けもしなかった。それが、顔を合わせて頼まれると、{name}はその場で署名していた。",
+    "zh-CN": "上回相哲派人送到家里的信封，{name}连拆都没拆。可一坐到对面，听相哲当面开口求他，他当场就签了名。",
+    "zh-TW": "上回相哲派人送到家裡的信，{name}連拆都沒拆。這回見了面，聽相哲親口拜託他，卻當場就簽了名。"
   },
   "mailDeclined": {
-    "ko": "상철의 부탁을 거절한 날, 민준은 관리실 장부에 제 이름을 적던 순간을 떠올렸다. 누가 보냈는지 뻔히 알면서도 그 봉투는 받아 뒀다.",
-    "en": "The day he refused to sign for Sangchul, Minjun remembered signing the building log for that envelope. He’d taken it knowing full well who’d sent it.",
-    "ja": "サンチョルに署名を断った日、ミンジュンは管理室の台帳に自分の名前を書いたときのことを思い出した。誰が届けさせたか知っていて、あの封筒は受け取った。",
-    "zh-CN": "拒绝替相哲签名那天，敏俊想起上次在管理处的登记簿上签名的情景。明知道是谁送来的，他还是收下了那个信封。",
-    "zh-TW": "拒絕替相哲簽名那天，敏俊想起上回在管理室的簽收簿上簽名的情景。明明知道是誰送來的，那個信封他還是收下了。"
+    "ko": "상철의 부탁을 거절한 날, {name}은 관리실 장부에 제 이름을 적던 순간을 떠올렸다. 누가 보냈는지 뻔히 알면서도 그 봉투는 받아 뒀다.",
+    "en": "The day he refused to sign for Sangchul, {name} remembered signing the building log for that envelope. He’d taken it knowing full well who’d sent it.",
+    "ja": "サンチョルに署名を断った日、{name}は管理室の台帳に自分の名前を書いたときのことを思い出した。誰が届けさせたか知っていて、あの封筒は受け取った。",
+    "zh-CN": "拒绝替相哲签名那天，{name}想起上次在管理处的登记簿上签名的情景。明知道是谁送来的，他还是收下了那个信封。",
+    "zh-TW": "拒絕替相哲簽名那天，{name}想起上回在管理室的簽收簿上簽名的情景。明明知道是誰送來的，那個信封他還是收下了。"
   },
   "mailWaited": {
-    "ko": "민준은 상철이 예전에 보낸 봉투를 서랍에서 꺼냈다. 봉투는 여전히 뜯지 않은 채였다. 이번엔 무슨 부탁인지 다 듣고도 대답을 미뤘다.",
-    "en": "Minjun took Sangchul’s old envelope out of the drawer. It was still sealed. This time he’d heard Sangchul out and still put off giving him an answer.",
-    "ja": "ミンジュンは引き出しから、前にサンチョルが届けさせた封筒を出した。封は切っていなかった。今度は頼みを最後まで聞いたのに、返事を先延ばしにした。",
-    "zh-CN": "敏俊从抽屉里拿出相哲以前送来的信封。封口还好好的。这回他把相哲的请求从头听到尾，还是没给个准话。",
-    "zh-TW": "敏俊從抽屜裡拿出相哲以前送來的信封，封口依然黏得好好的。這次他聽完了相哲的請求，卻還是沒給個答覆。"
+    "ko": "{name}은 상철이 예전에 보낸 봉투를 서랍에서 꺼냈다. 봉투는 여전히 뜯지 않은 채였다. 이번엔 무슨 부탁인지 다 듣고도 대답을 미뤘다.",
+    "en": "{name} took Sangchul’s old envelope out of the drawer. It was still sealed. This time he’d heard Sangchul out and still put off giving him an answer.",
+    "ja": "{name}は引き出しから、前にサンチョルが届けさせた封筒を出した。封は切っていなかった。今度は頼みを最後まで聞いたのに、返事を先延ばしにした。",
+    "zh-CN": "{name}从抽屉里拿出相哲以前送来的信封。封口还好好的。这回他把相哲的请求从头听到尾，还是没给个准话。",
+    "zh-TW": "{name}從抽屜裡拿出相哲以前送來的信封，封口依然黏得好好的。這次他聽完了相哲的請求，卻還是沒給個答覆。"
   },
   "petitionSigned": {
-    "ko": "서명을 해 주면 상철이 고맙다고 할 줄 알았다. 정작 상철은 그 말을 안 하겠다고 했다. 집에 와서도 민준은 듣지 못한 그 한마디가 아쉬웠다.",
-    "en": "Minjun had expected a thank you for signing. Sangchul had said he wouldn’t give him one. Only when he got home did Minjun notice how much he’d wanted to hear it.",
-    "ja": "署名すれば礼を言われると思っていた。ところがサンチョルは、礼は言わないと言った。家に帰ってようやく、ミンジュンは自分がその一言を待っていたことに気づいた。",
-    "zh-CN": "敏俊本以为签了名，相哲会道声谢。没想到对方偏说不道谢。回到家，他才发现自己一直在等那声“谢谢”。",
-    "zh-TW": "敏俊以為簽了名，相哲會道聲謝。沒想到對方偏說不道謝。回到家，他才發現自己一直在等那聲「謝謝」。"
+    "ko": "서명을 해 주면 상철이 고맙다고 할 줄 알았다. 정작 상철은 그 말을 안 하겠다고 했다. 집에 와서도 {name}은 듣지 못한 그 한마디가 아쉬웠다.",
+    "en": "{name} had expected a thank you for signing. Sangchul had said he wouldn’t give him one. Only when he got home did {name} notice how much he’d wanted to hear it.",
+    "ja": "署名すれば礼を言われると思っていた。ところがサンチョルは、礼は言わないと言った。家に帰ってようやく、{name}は自分がその一言を待っていたことに気づいた。",
+    "zh-CN": "{name}本以为签了名，相哲会道声谢。没想到对方偏说不道谢。回到家，他才发现自己一直在等那声“谢谢”。",
+    "zh-TW": "{name}以為簽了名，相哲會道聲謝。沒想到對方偏說不道謝。回到家，他才發現自己一直在等那聲「謝謝」。"
   },
   "petitionDeclined": {
-    "ko": "민준이 거절하자 상철은 아버지도 그때 그랬어야 했다고 했다. 계산대 앞에 서서야 묻고 싶은 말이 떠올랐다. 그때 왜 아버지한테는 그렇게 말 안 하셨어요?",
-    "en": "When Minjun refused to sign, Sangchul said his father should have done the same. Only at the register did Minjun think of the question he’d wanted to ask. “Why didn’t you tell my father that back then?”",
+    "ko": "{name}이 거절하자 상철은 아버지도 그때 그랬어야 했다고 했다. 계산대 앞에 서서야 묻고 싶은 말이 떠올랐다. 그때 왜 아버지한테는 그렇게 말 안 하셨어요?",
+    "en": "When {name} refused to sign, Sangchul said his father should have done the same. Only at the register did {name} think of the question he’d wanted to ask. “Why didn’t you tell my father that back then?”",
     "ja": "断ると、君のお父さんもあのときそうすればよかった、とサンチョルは言った。レジに立って、ようやく聞きたいことが浮かんだ。あのとき、どうして父にはそう言ってくれなかったんですか。",
-    "zh-CN": "敏俊拒绝后，相哲说他父亲当年也该这么做。站到收银台前，敏俊才想起自己想问什么。当年您怎么不这么劝我爸呢？",
-    "zh-TW": "敏俊拒絕後，相哲說他父親當年也該這麼做。站到櫃檯前，敏俊才想到自己想問什麼。當年您怎麼不這樣勸我爸呢？"
+    "zh-CN": "{name}拒绝后，相哲说他父亲当年也该这么做。站到收银台前，{name}才想起自己想问什么。当年您怎么不这么劝我爸呢？",
+    "zh-TW": "{name}拒絕後，相哲說他父親當年也該這麼做。站到櫃檯前，{name}才想到自己想問什麼。當年您怎麼不這樣勸我爸呢？"
   },
   "petitionWaited": {
-    "ko": "상철은 다음 달 셋째 주에 선고가 난다고 했다. 생각해 보겠다고 대답한 뒤로 민준은 달력을 볼 때마다 그 주부터 찾았다.",
-    "en": "After telling Sangchul he’d think about it, Minjun’s eyes went straight to the third week whenever he looked at the calendar. That was when Sangchul had said the sentence would come down.",
-    "ja": "サンチョルに「考えてみます」と答えてから、ミンジュンはカレンダーを見るたびに三週目に目がいった。カフェで聞いた、判決が出る週だった。",
-    "zh-CN": "自从跟相哲说了“我考虑一下”，敏俊每次看日历，第一眼总看第三周。那是相哲在咖啡馆里说的宣判时间。",
-    "zh-TW": "自從跟相哲說了「我再想想」，敏俊每次看月曆，總是先看第三週。相哲在咖啡店裡說，那週要宣判。"
+    "ko": "상철은 다음 달 셋째 주에 선고가 난다고 했다. 생각해 보겠다고 대답한 뒤로 {name}은 달력을 볼 때마다 그 주부터 찾았다.",
+    "en": "After telling Sangchul he’d think about it, {name}’s eyes went straight to the third week whenever he looked at the calendar. That was when Sangchul had said the sentence would come down.",
+    "ja": "サンチョルに「考えてみます」と答えてから、{name}はカレンダーを見るたびに三週目に目がいった。カフェで聞いた、判決が出る週だった。",
+    "zh-CN": "自从跟相哲说了“我考虑一下”，{name}每次看日历，第一眼总看第三周。那是相哲在咖啡馆里说的宣判时间。",
+    "zh-TW": "自從跟相哲說了「我再想想」，{name}每次看月曆，總是先看第三週。相哲在咖啡店裡說，那週要宣判。"
   },
   "petitionCafe": {
-    "ko": "민준은 신촌 카페에서 상철과 마주 앉았던 저녁을 떠올렸다. 창밖으로 우산들이 지나가고 탁자엔 머그잔이 하나뿐이었다.",
-    "en": "Minjun remembered the evening he sat across from Sangchul in the café in Sinchon. Umbrellas went past the window. There was just one mug on the table.",
-    "ja": "ミンジュンは新村のカフェでサンチョルと向かい合った夕方のことを思い出した。窓の外をいくつもの傘が通り過ぎ、テーブルにはマグカップが一つだけあった。",
-    "zh-CN": "敏俊想起那天傍晚，他和相哲面对面坐在新村的咖啡馆里。窗外一把把雨伞经过，桌上只有一个马克杯。",
-    "zh-TW": "敏俊想起那天傍晚，和相哲在新村的咖啡店裡面對面坐著。窗外一把把雨傘經過，桌上只有一只馬克杯。"
+    "ko": "{name}은 신촌 카페에서 상철과 마주 앉았던 저녁을 떠올렸다. 창밖으로 우산들이 지나가고 탁자엔 머그잔이 하나뿐이었다.",
+    "en": "{name} remembered the evening he sat across from Sangchul in the café in Sinchon. Umbrellas went past the window. There was just one mug on the table.",
+    "ja": "{name}は新村のカフェでサンチョルと向かい合った夕方のことを思い出した。窓の外をいくつもの傘が通り過ぎ、テーブルにはマグカップが一つだけあった。",
+    "zh-CN": "{name}想起那天傍晚，他和相哲面对面坐在新村的咖啡馆里。窗外一把把雨伞经过，桌上只有一个马克杯。",
+    "zh-TW": "{name}想起那天傍晚，和相哲在新村的咖啡店裡面對面坐著。窗外一把把雨傘經過，桌上只有一只馬克杯。"
   },
   "jhCourt": {
-    "ko": "증언을 마치고 법원을 나서는데 하늘이 참 맑았다. 민준은 하마터면 재혁한테 “야, 날씨 죽인다” 하고 문자를 보낼 뻔했다. 방금 법정에서 자기 눈을 피한 녀석한테.",
-    "en": "The sky was so clear when Minjun came out of the courthouse after testifying that he nearly texted Jaehyuk. “Man, what a day.” Jaehyuk, who’d just looked away when their eyes met in court.",
-    "ja": "証言を終えて裁判所を出ると、よく晴れていた。ミンジュンは危うく「なあ、すげえいい天気だぞ」とジェヒョクに送るところだった。ついさっき法廷で目をそらした、あいつに。",
-    "zh-CN": "作完证走出法院，天晴得出奇。敏俊差点就给宰赫发了条消息：“哎，今天天气真好。”明明刚才在法庭上，才一对上眼，那家伙就移开了视线。",
-    "zh-TW": "作完證走出法院，天空一片晴朗。敏俊差點就傳訊息給宰赫：「欸，今天天氣真好。」明明剛才在法庭上，兩人一對上眼，那傢伙就撇開了視線。"
+    "ko": "증언을 마치고 법원을 나서는데 하늘이 참 맑았다. {name}은 하마터면 재혁한테 “야, 날씨 죽인다” 하고 문자를 보낼 뻔했다. 방금 법정에서 자기 눈을 피한 녀석한테.",
+    "en": "The sky was so clear when {name} came out of the courthouse after testifying that he nearly texted Jaehyuk. “Man, what a day.” Jaehyuk, who’d just looked away when their eyes met in court.",
+    "ja": "証言を終えて裁判所を出ると、よく晴れていた。{name}は危うく「なあ、すげえいい天気だぞ」とジェヒョクに送るところだった。ついさっき法廷で目をそらした、あいつに。",
+    "zh-CN": "作完证走出法院，天晴得出奇。{name}差点就给宰赫发了条消息：“哎，今天天气真好。”明明刚才在法庭上，才一对上眼，那家伙就移开了视线。",
+    "zh-TW": "作完證走出法院，天空一片晴朗。{name}差點就傳訊息給宰赫：「欸，今天天氣真好。」明明剛才在法庭上，兩人一對上眼，那傢伙就撇開了視線。"
   },
   "jhStatement": {
-    "ko": "법정에는 못 가도 진술서는 내겠다고 했다. 그날 밤 민준은 뉴스 검색창에 최재혁 석 자를 썼다가 검색을 누르기 전에 지웠다.",
-    "en": "Minjun had said he couldn’t come to court but would send a written statement. That night he typed Choi Jaehyuk into a news search and erased the name before he hit Search.",
-    "ja": "出廷はできませんが、陳述書は出します。そう答えた夜、ミンジュンはニュースの検索欄にチェ・ジェヒョクと打ち込んだ。検索ボタンを押す前に消した。",
-    "zh-CN": "敏俊说自己没法出庭，但会交一份书面证词。那天晚上，他在新闻搜索框里打出崔宰赫，没按搜索就把名字删了。",
-    "zh-TW": "敏俊說他沒辦法出庭，但會交一份書面陳述。當晚，他在新聞搜尋欄輸入崔宰赫，還沒按下搜尋就把名字刪了。"
+    "ko": "법정에는 못 가도 진술서는 내겠다고 했다. 그날 밤 {name}은 뉴스 검색창에 최재혁 석 자를 썼다가 검색을 누르기 전에 지웠다.",
+    "en": "{name} had said he couldn’t come to court but would send a written statement. That night he typed Choi Jaehyuk into a news search and erased the name before he hit Search.",
+    "ja": "出廷はできませんが、陳述書は出します。そう答えた夜、{name}はニュースの検索欄にチェ・ジェヒョクと打ち込んだ。検索ボタンを押す前に消した。",
+    "zh-CN": "{name}说自己没法出庭，但会交一份书面证词。那天晚上，他在新闻搜索框里打出崔宰赫，没按搜索就把名字删了。",
+    "zh-TW": "{name}說他沒辦法出庭，但會交一份書面陳述。當晚，他在新聞搜尋欄輸入崔宰赫，還沒按下搜尋就把名字刪了。"
   },
   "jhReportNo": {
-    "ko": "재혁을 신고하려고 한 달 동안 자료를 모았다. 그 뒤 재혁이 보증을 부탁했을 때 민준이 보낸 답장은 두 글자였다. “못 해.”",
-    "en": "Minjun had spent a month gathering evidence to take to the police. Later, when Jaehyuk asked him to stand as guarantor, he sent back one word. “No.”",
-    "ja": "ジェヒョクを警察に訴えるために、ミンジュンはひと月かけて資料を集めた。その後、保証人になってくれと頼まれたときの返事は「無理だ」の一言だった。",
-    "zh-CN": "为了向警方举报宰赫，敏俊花了一个月搜集证据。后来宰赫找他做担保，他只回了两个字。“不行。”",
-    "zh-TW": "為了向警方檢舉宰赫，敏俊花了一個月蒐集證據。後來宰赫拜託他當保證人，他只回了兩個字。「不行。」"
+    "ko": "재혁을 신고하려고 한 달 동안 자료를 모았다. 그 뒤 재혁이 보증을 부탁했을 때 {name}이 보낸 답장은 두 글자였다. “못 해.”",
+    "en": "{name} had spent a month gathering evidence to take to the police. Later, when Jaehyuk asked him to stand as guarantor, he sent back one word. “No.”",
+    "ja": "ジェヒョクを警察に訴えるために、{name}はひと月かけて資料を集めた。その後、保証人になってくれと頼まれたときの返事は「無理だ」の一言だった。",
+    "zh-CN": "为了向警方举报宰赫，{name}花了一个月搜集证据。后来宰赫找他做担保，他只回了两个字。“不行。”",
+    "zh-TW": "為了向警方檢舉宰赫，{name}花了一個月蒐集證據。後來宰赫拜託他當保證人，他只回了兩個字。「不行。」"
   },
   "jhReportUnread": {
-    "ko": "경찰서에 재혁을 신고하러 갈 때도 이렇게까지 망설이진 않았다. 보증을 서 달라는 문자를 보고 민준은 답장 대신 다른 앱을 열었다.",
-    "en": "Minjun hadn’t hesitated this long even on his way to report Jaehyuk to the police. When he saw the message asking him to stand as guarantor, he opened another app instead of answering.",
-    "ja": "ジェヒョクのことを警察に届けに行くときも、これほど迷わなかった。保証人になってくれというメッセージを見て、ミンジュンは返事をせずに別のアプリを開いた。",
-    "zh-CN": "去警局举报宰赫时，敏俊都没这么犹豫过。看到那条请他做担保的消息，他没回，点开了另一个应用。",
-    "zh-TW": "去警局檢舉宰赫時，敏俊都沒這麼猶豫。看到那則請他當保證人的訊息，他沒有回覆，點開了別的 App。"
+    "ko": "경찰서에 재혁을 신고하러 갈 때도 이렇게까지 망설이진 않았다. 보증을 서 달라는 문자를 보고 {name}은 답장 대신 다른 앱을 열었다.",
+    "en": "{name} hadn’t hesitated this long even on his way to report Jaehyuk to the police. When he saw the message asking him to stand as guarantor, he opened another app instead of answering.",
+    "ja": "ジェヒョクのことを警察に届けに行くときも、これほど迷わなかった。保証人になってくれというメッセージを見て、{name}は返事をせずに別のアプリを開いた。",
+    "zh-CN": "去警局举报宰赫时，{name}都没这么犹豫过。看到那条请他做担保的消息，他没回，点开了另一个应用。",
+    "zh-TW": "去警局檢舉宰赫時，{name}都沒這麼猶豫。看到那則請他當保證人的訊息，他沒有回覆，點開了別的 App。"
   },
   "jhReportSigned": {
-    "ko": "재혁을 신고할 때 냈던 자료의 사본을 다시 꺼냈다. 민준은 한참을 읽다가 휴대폰에서 보증 서류를 열었다. 맨 끝에 자기가 쓴 이름이 있었다.",
-    "en": "Minjun took out his copies of the evidence he’d handed to the police. After a long read he opened Jaehyuk’s guarantee form on his phone. There at the bottom was his own signature.",
-    "ja": "ミンジュンはジェヒョクの件で警察に出した資料の控えを取り出した。しばらく読み返してから、スマホで保証の書類を開いた。一番下に自分の署名があった。",
-    "zh-CN": "敏俊翻出举报宰赫时交给警方的那份材料的副本。看了好一会儿，又在手机上打开担保文件。最底下签的是自己的名字。",
-    "zh-TW": "敏俊拿出檢舉宰赫時交給警方的資料影本。看了好一會兒，又用手機打開保證文件。最下方是他親手簽的名字。"
+    "ko": "재혁을 신고할 때 냈던 자료의 사본을 다시 꺼냈다. {name}은 한참을 읽다가 휴대폰에서 보증 서류를 열었다. 맨 끝에 자기가 쓴 이름이 있었다.",
+    "en": "{name} took out his copies of the evidence he’d handed to the police. After a long read he opened Jaehyuk’s guarantee form on his phone. There at the bottom was his own signature.",
+    "ja": "{name}はジェヒョクの件で警察に出した資料の控えを取り出した。しばらく読み返してから、スマホで保証の書類を開いた。一番下に自分の署名があった。",
+    "zh-CN": "{name}翻出举报宰赫时交给警方的那份材料的副本。看了好一会儿，又在手机上打开担保文件。最底下签的是自己的名字。",
+    "zh-TW": "{name}拿出檢舉宰赫時交給警方的資料影本。看了好一會兒，又用手機打開保證文件。最下方是他親手簽的名字。"
   },
   "jhReport": {
     "ko": "경찰에 낸 자료의 사본을 봉투에 넣고 겉에 최재혁이라고 썼다. 군대 동기 이름을 이렇게 성까지 붙여 써 보는 게 얼마 만인지 몰랐다.",
-    "en": "Minjun put his copies of the evidence he’d handed to the police in an envelope and wrote Choi Jaehyuk on it. He couldn’t remember the last time he’d written his old army buddy’s name out in full.",
+    "en": "{name} put his copies of the evidence he’d handed to the police in an envelope and wrote Choi Jaehyuk on it. He couldn’t remember the last time he’d written his old army buddy’s name out in full.",
     "ja": "警察に出した資料の控えを封筒に入れ、表にチェ・ジェヒョクと書いた。兵役時代の同期の名前を名字から書いたのは、いつ以来だろう。",
-    "zh-CN": "敏俊把交给警方的材料副本装进信封，在上面写下崔宰赫。上一次连名带姓写下这位老战友的名字，他都不记得是什么时候了。",
-    "zh-TW": "敏俊把交給警方的資料影本收進信封，寫上崔宰赫。上次連名帶姓寫下這位老戰友的名字，他已經不記得是什麼時候了。"
+    "zh-CN": "{name}把交给警方的材料副本装进信封，在上面写下崔宰赫。上一次连名带姓写下这位老战友的名字，他都不记得是什么时候了。",
+    "zh-TW": "{name}把交給警方的資料影本收進信封，寫上崔宰赫。上次連名帶姓寫下這位老戰友的名字，他已經不記得是什麼時候了。"
   },
   "jhTransfer": {
-    "ko": "재혁에게 300만 원을 돌려보낸 내역을 증거 자료와 함께 보관했다. 그날 민준이 두 번 확인한 건 송금인 칸에 적힌 자기 이름이었다.",
-    "en": "Minjun filed the receipt for the 3 million won he’d sent back to Jaehyuk with the evidence. The part he checked twice was his own name in the sender field.",
-    "ja": "ジェヒョクに三百万ウォンを返した振込明細は、ほかの証拠と一緒に保管した。ミンジュンが二度確かめたのは、振込人の欄にある自分の名前だった。",
-    "zh-CN": "退给宰赫的三百万韩元，敏俊把转账凭证和证据放在了一起。那天他看了两遍的，是付款人一栏里自己的名字。",
-    "zh-TW": "敏俊把匯還宰赫三百萬韓元的明細和其他證據收在一起。當天他看了兩遍的，是匯款人那一欄自己的名字。"
+    "ko": "재혁에게 300만 원을 돌려보낸 내역을 증거 자료와 함께 보관했다. 그날 {name}이 두 번 확인한 건 송금인 칸에 적힌 자기 이름이었다.",
+    "en": "{name} filed the receipt for the 3 million won he’d sent back to Jaehyuk with the evidence. The part he checked twice was his own name in the sender field.",
+    "ja": "ジェヒョクに三百万ウォンを返した振込明細は、ほかの証拠と一緒に保管した。{name}が二度確かめたのは、振込人の欄にある自分の名前だった。",
+    "zh-CN": "退给宰赫的三百万韩元，{name}把转账凭证和证据放在了一起。那天他看了两遍的，是付款人一栏里自己的名字。",
+    "zh-TW": "{name}把匯還宰赫三百萬韓元的明細和其他證據收在一起。當天他看了兩遍的，是匯款人那一欄自己的名字。"
   },
   "jhSettledNo": {
-    "ko": "보증을 부탁했을 땐 재혁한테 “못 해”라고 보냈다. 돈을 돌려달라는 전화엔 “여기서 끝내”라고 했다. 민준은 전화를 끊고 한참 만에야 쥐고 있던 주먹을 폈다.",
-    "en": "When Jaehyuk asked for a guarantee, Minjun had texted back “No.” When he called asking for money back, Minjun said, “We end this here.” Long after the call, he finally unclenched his fist.",
-    "ja": "保証人を頼まれたときは「無理だ」と送った。金を返せと電話してきたジェヒョクには「ここで終わりにしろ」と言った。電話を切ってしばらくしてから、ミンジュンはようやく握りしめていた拳を開いた。",
-    "zh-CN": "宰赫请他做担保时，敏俊回了句“不行”。后来电话里要他退钱，他说“到此为止”。挂了电话好一阵子，他才松开攥紧的拳头。",
-    "zh-TW": "宰赫拜託他當保證人時，敏俊回了句「不行」。電話裡要他還錢時，他說「就在這裡結束」。掛了電話好一會兒，他才鬆開緊握的拳頭。"
+    "ko": "보증을 부탁했을 땐 재혁한테 “못 해”라고 보냈다. 돈을 돌려달라는 전화엔 “여기서 끝내”라고 했다. {name}은 전화를 끊고 한참 만에야 쥐고 있던 주먹을 폈다.",
+    "en": "When Jaehyuk asked for a guarantee, {name} had texted back “No.” When he called asking for money back, {name} said, “We end this here.” Long after the call, he finally unclenched his fist.",
+    "ja": "保証人を頼まれたときは「無理だ」と送った。金を返せと電話してきたジェヒョクには「ここで終わりにしろ」と言った。電話を切ってしばらくしてから、{name}はようやく握りしめていた拳を開いた。",
+    "zh-CN": "宰赫请他做担保时，{name}回了句“不行”。后来电话里要他退钱，他说“到此为止”。挂了电话好一阵子，他才松开攥紧的拳头。",
+    "zh-TW": "宰赫拜託他當保證人時，{name}回了句「不行」。電話裡要他還錢時，他說「就在這裡結束」。掛了電話好一會兒，他才鬆開緊握的拳頭。"
   },
   "jhSettledSigned": {
-    "ko": "더는 돈을 주고받지 않기로 하고 재혁과 전화를 끊었다. 민준은 송금 화면 대신 보증 서류를 다시 열었다. 손가락으로 그어 넣은 서명이 그대로 있었다.",
-    "en": "Minjun and Jaehyuk agreed no more money would change hands. After the call, Minjun opened the guarantee form instead of his banking app. His signature was still there, traced with a fingertip.",
-    "ja": "もう金のやり取りはしない。そう決めてジェヒョクとの電話を切った。ミンジュンが開いたのは送金画面ではなく、保証の書類だった。指で書いた署名がそのまま残っていた。",
-    "zh-CN": "跟宰赫说好不再有钱款往来，敏俊挂了电话。他没打开转账页面，又点开了担保文件。手指写下的签名还在。",
-    "zh-TW": "跟宰赫說好不再有金錢往來，敏俊掛了電話。他沒開匯款畫面，卻又點開了保證文件。用手指簽下的名字還在。"
+    "ko": "더는 돈을 주고받지 않기로 하고 재혁과 전화를 끊었다. {name}은 송금 화면 대신 보증 서류를 다시 열었다. 손가락으로 그어 넣은 서명이 그대로 있었다.",
+    "en": "{name} and Jaehyuk agreed no more money would change hands. After the call, {name} opened the guarantee form instead of his banking app. His signature was still there, traced with a fingertip.",
+    "ja": "もう金のやり取りはしない。そう決めてジェヒョクとの電話を切った。{name}が開いたのは送金画面ではなく、保証の書類だった。指で書いた署名がそのまま残っていた。",
+    "zh-CN": "跟宰赫说好不再有钱款往来，{name}挂了电话。他没打开转账页面，又点开了担保文件。手指写下的签名还在。",
+    "zh-TW": "跟宰赫說好不再有金錢往來，{name}掛了電話。他沒開匯款畫面，卻又點開了保證文件。用手指簽下的名字還在。"
   },
   "jhSettledUnread": {
-    "ko": "보증을 서 달라는 문자는 못 본 척했다. 돈을 돌려달라는 전화는 받았다. 재혁이 “그래, 그게 낫겠다” 하고 순순히 물러나자 민준은 준비해 둔 말을 다 잊었다.",
-    "en": "Minjun had pretended he hadn’t seen the request for a guarantee. He did answer the call about the money. When Jaehyuk agreed to leave it there without a fight, every word Minjun had rehearsed went out of his head.",
-    "ja": "保証人になってくれというメッセージは見なかったふりをした。金を返せという電話には出た。ジェヒョクが「ああ、そのほうがいいな」とあっさり引き下がると、ミンジュンは用意していた言葉を全部忘れた。",
-    "zh-CN": "请他做担保的消息，敏俊装作没看见。要他退钱的电话，他接了。宰赫痛快地答应就这么算了，他反倒把准备好的话忘了个干净。",
-    "zh-TW": "要他當保證人的訊息，敏俊假裝沒看見。要他還錢的電話，他接了。宰赫乾脆地說「好，那樣比較好」，他反而把準備好的話全忘了。"
+    "ko": "보증을 서 달라는 문자는 못 본 척했다. 돈을 돌려달라는 전화는 받았다. 재혁이 “그래, 그게 낫겠다” 하고 순순히 물러나자 {name}은 준비해 둔 말을 다 잊었다.",
+    "en": "{name} had pretended he hadn’t seen the request for a guarantee. He did answer the call about the money. When Jaehyuk agreed to leave it there without a fight, every word {name} had rehearsed went out of his head.",
+    "ja": "保証人になってくれというメッセージは見なかったふりをした。金を返せという電話には出た。ジェヒョクが「ああ、そのほうがいいな」とあっさり引き下がると、{name}は用意していた言葉を全部忘れた。",
+    "zh-CN": "请他做担保的消息，{name}装作没看见。要他退钱的电话，他接了。宰赫痛快地答应就这么算了，他反倒把准备好的话忘了个干净。",
+    "zh-TW": "要他當保證人的訊息，{name}假裝沒看見。要他還錢的電話，他接了。宰赫乾脆地說「好，那樣比較好」，他反而把準備好的話全忘了。"
   },
   "jhSettled": {
-    "ko": "재혁과 더는 돈을 주고받지 않기로 했다. 통화가 끝날 때까지 민준은 송금 화면을 한 번도 열지 않았다.",
-    "en": "Minjun and Jaehyuk agreed to leave the money where it was. After he hung up, Minjun realized he hadn’t opened the transfer screen once during the call.",
-    "ja": "ジェヒョクとはもう金のやり取りをしないことにした。電話を切ってみると、ミンジュンは結局一度も送金画面を開いていなかった。",
-    "zh-CN": "敏俊和宰赫说好不再有钱款往来。挂了电话才发现，刚才他一次都没打开转账页面。",
-    "zh-TW": "敏俊和宰赫說好不再有金錢往來。掛掉電話才發現，剛才他連一次匯款畫面都沒開過。"
+    "ko": "재혁과 더는 돈을 주고받지 않기로 했다. 통화가 끝날 때까지 {name}은 송금 화면을 한 번도 열지 않았다.",
+    "en": "{name} and Jaehyuk agreed to leave the money where it was. After he hung up, {name} realized he hadn’t opened the transfer screen once during the call.",
+    "ja": "ジェヒョクとはもう金のやり取りをしないことにした。電話を切ってみると、{name}は結局一度も送金画面を開いていなかった。",
+    "zh-CN": "{name}和宰赫说好不再有钱款往来。挂了电话才发现，刚才他一次都没打开转账页面。",
+    "zh-TW": "{name}和宰赫說好不再有金錢往來。掛掉電話才發現，剛才他連一次匯款畫面都沒開過。"
   },
   "jhDemand": {
-    "ko": "재혁에게 800만 원을 보내라고 한 건 민준이었다. 입금 알림이 뜬 뒤에도 민준은 자기가 마지막에 덧붙인 한마디를 자꾸 되뇌었다. “지금.”",
-    "en": "Minjun had told Jaehyuk to send him 8 million won. Even after the deposit alert came through, he kept hearing the last word he’d tacked on. “Now.”",
-    "ja": "ジェヒョクに八百万ウォンを振り込めと言ったのはミンジュンだった。入金の通知が来ても、最後に自分が付け足した一言が耳に残った。「今すぐ」",
-    "zh-CN": "是敏俊开口让宰赫转八百万韩元的。到账通知都来了，耳边还回响着自己最后补的那两个字。“现在。”",
-    "zh-TW": "是敏俊開口要宰赫匯八百萬韓元的。入帳通知都收到了，他耳邊還響著自己最後補的那兩個字。「現在。」"
+    "ko": "재혁에게 800만 원을 보내라고 한 건 {name}이었다. 입금 알림이 뜬 뒤에도 {name}은 자기가 마지막에 덧붙인 한마디를 자꾸 되뇌었다. “지금.”",
+    "en": "{name} had told Jaehyuk to send him 8 million won. Even after the deposit alert came through, he kept hearing the last word he’d tacked on. “Now.”",
+    "ja": "ジェヒョクに八百万ウォンを振り込めと言ったのは{name}だった。入金の通知が来ても、最後に自分が付け足した一言が耳に残った。「今すぐ」",
+    "zh-CN": "是{name}开口让宰赫转八百万韩元的。到账通知都来了，耳边还回响着自己最后补的那两个字。“现在。”",
+    "zh-TW": "是{name}開口要宰赫匯八百萬韓元的。入帳通知都收到了，他耳邊還響著自己最後補的那兩個字。「現在。」"
   },
   "jhRecording": {
-    "ko": "약속한 몫을 받으려고 재혁 앞에서 녹음을 틀었다. 1,500만 원이 들어온 뒤 민준은 녹음 첫머리를 다시 들었다. 돈 얘기를 꺼내기 전, 아직 둘 다 웃고 있을 때였다.",
-    "en": "Minjun played the recording for Jaehyuk to get the share they’d agreed on. After the 15 million won came through, he listened to the beginning again, before the talk turned to money, when they were both still laughing.",
-    "ja": "約束の取り分を受け取るために、ミンジュンはジェヒョクの前で録音を再生した。千五百万ウォンが振り込まれたあと、もう一度冒頭を聞いた。金の話になる前で、まだ二人とも笑っていた。",
-    "zh-CN": "为了拿到说好的那份钱，敏俊当着宰赫的面放了录音。一千五百万韩元到账后，他又听了一遍开头。那时还没谈到钱，两个人都在笑。",
-    "zh-TW": "為了拿到說好的那一份，敏俊當著宰赫的面播放錄音。一千五百萬韓元入帳後，他又聽了一次開頭。那時還沒談到錢，兩個人都在笑。"
+    "ko": "약속한 몫을 받으려고 재혁 앞에서 녹음을 틀었다. 1,500만 원이 들어온 뒤 {name}은 녹음 첫머리를 다시 들었다. 돈 얘기를 꺼내기 전, 아직 둘 다 웃고 있을 때였다.",
+    "en": "{name} played the recording for Jaehyuk to get the share they’d agreed on. After the 15 million won came through, he listened to the beginning again, before the talk turned to money, when they were both still laughing.",
+    "ja": "約束の取り分を受け取るために、{name}はジェヒョクの前で録音を再生した。千五百万ウォンが振り込まれたあと、もう一度冒頭を聞いた。金の話になる前で、まだ二人とも笑っていた。",
+    "zh-CN": "为了拿到说好的那份钱，{name}当着宰赫的面放了录音。一千五百万韩元到账后，他又听了一遍开头。那时还没谈到钱，两个人都在笑。",
+    "zh-TW": "為了拿到說好的那一份，{name}當著宰赫的面播放錄音。一千五百萬韓元入帳後，他又聽了一次開頭。那時還沒談到錢，兩個人都在笑。"
   },
   "jhShort": {
-    "ko": "약속보다 700만 원 적게 받고도 민준은 됐다고 했다. 손을 두 번이나 씻고 나오다 문득 재혁이 두드린 건 어깨였다는 생각이 들었다.",
-    "en": "Minjun accepted 7 million won less than they’d agreed on. On his way out, after washing his hands twice, it struck him that it was his shoulder Jaehyuk had patted.",
-    "ja": "約束より七百万ウォン少なかったのに、ミンジュンはもういいと言った。二度も手を洗って出るとき、ふと思った。ジェヒョクが叩いたのは肩だった。",
-    "zh-CN": "比说好的少了七百万韩元，敏俊还是说了算了。洗了两遍手，出门时他忽然想起，宰赫拍的明明是自己的肩膀。",
-    "zh-TW": "比說好的少了七百萬韓元，敏俊還是說算了。洗了兩次手，走出去時才突然想起，宰赫拍的是他的肩膀。"
+    "ko": "약속보다 700만 원 적게 받고도 {name}은 됐다고 했다. 손을 두 번이나 씻고 나오다 문득 재혁이 두드린 건 어깨였다는 생각이 들었다.",
+    "en": "{name} accepted 7 million won less than they’d agreed on. On his way out, after washing his hands twice, it struck him that it was his shoulder Jaehyuk had patted.",
+    "ja": "約束より七百万ウォン少なかったのに、{name}はもういいと言った。二度も手を洗って出るとき、ふと思った。ジェヒョクが叩いたのは肩だった。",
+    "zh-CN": "比说好的少了七百万韩元，{name}还是说了算了。洗了两遍手，出门时他忽然想起，宰赫拍的明明是自己的肩膀。",
+    "zh-TW": "比說好的少了七百萬韓元，{name}還是說算了。洗了兩次手，走出去時才突然想起，宰赫拍的是他的肩膀。"
   },
   "jhPartner": {
-    "ko": "민준은 한 달 동안 모은 자료를 재혁 쪽으로 밀며 같이 하자고 했다. 재혁이 안도하는 걸 보고서야 민준도 숨을 내쉬었다.",
-    "en": "Minjun slid the evidence across the table to Jaehyuk and offered to work with him. Only when he saw the relief on Jaehyuk’s face did he let out his own breath.",
-    "ja": "ミンジュンは集めた資料をジェヒョクのほうへ押しやり、一緒にやろうと持ちかけた。ジェヒョクがほっとした顔を見せて、ようやく自分も息を吐いた。",
-    "zh-CN": "敏俊把搜集的材料推到宰赫面前，提议两人一起干。看到宰赫一脸如释重负，他才跟着松了口气。",
-    "zh-TW": "敏俊把蒐集來的資料推到宰赫面前，提議兩個人一起做。看到宰赫如釋重負的表情，他才跟著鬆了口氣。"
+    "ko": "{name}은 한 달 동안 모은 자료를 재혁 쪽으로 밀며 같이 하자고 했다. 재혁이 안도하는 걸 보고서야 {name}도 숨을 내쉬었다.",
+    "en": "{name} slid the evidence across the table to Jaehyuk and offered to work with him. Only when he saw the relief on Jaehyuk’s face did he let out his own breath.",
+    "ja": "{name}は集めた資料をジェヒョクのほうへ押しやり、一緒にやろうと持ちかけた。ジェヒョクがほっとした顔を見せて、ようやく自分も息を吐いた。",
+    "zh-CN": "{name}把搜集的材料推到宰赫面前，提议两人一起干。看到宰赫一脸如释重负，他才跟着松了口气。",
+    "zh-TW": "{name}把蒐集來的資料推到宰赫面前，提議兩個人一起做。看到宰赫如釋重負的表情，他才跟著鬆了口氣。"
   },
   "jhPhotoNote": {
-    "ko": "재혁이 했던 말은 노트에 몇 쪽이나 적었다. 그런데 포장마차 앞에서 둘이 무슨 얘기를 하다 저렇게 웃었는지, 민준은 사진을 한참 들여다봐도 생각이 안 났다.",
-    "en": "Minjun had filled pages with things Jaehyuk had said. He stared at the picture they’d taken by the street stall for a long time, but he couldn’t remember what they’d been talking about that made them laugh so hard.",
-    "ja": "ジェヒョクの言葉をノートに何ページも書き留めた。なのに屋台の前で二人が何の話をしてあんなに笑ったのか、ミンジュンは写真をいくら眺めても思い出せなかった。",
-    "zh-CN": "宰赫说过的话，敏俊在本子上记了好几页。可在路边摊前两个人到底聊了什么，笑成那个样子，他盯着照片看了半天也想不起来。",
-    "zh-TW": "宰赫說過的話，敏俊在筆記本上寫了好幾頁。可是在路邊攤前兩個人到底聊了什麼，笑成那樣，他盯著照片看了好久也想不起來。"
+    "ko": "재혁이 했던 말은 노트에 몇 쪽이나 적었다. 그런데 포장마차 앞에서 둘이 무슨 얘기를 하다 저렇게 웃었는지, {name}은 사진을 한참 들여다봐도 생각이 안 났다.",
+    "en": "{name} had filled pages with things Jaehyuk had said. He stared at the picture they’d taken by the street stall for a long time, but he couldn’t remember what they’d been talking about that made them laugh so hard.",
+    "ja": "ジェヒョクの言葉をノートに何ページも書き留めた。なのに屋台の前で二人が何の話をしてあんなに笑ったのか、{name}は写真をいくら眺めても思い出せなかった。",
+    "zh-CN": "宰赫说过的话，{name}在本子上记了好几页。可在路边摊前两个人到底聊了什么，笑成那个样子，他盯着照片看了半天也想不起来。",
+    "zh-TW": "宰赫說過的話，{name}在筆記本上寫了好幾頁。可是在路邊攤前兩個人到底聊了什麼，笑成那樣，他盯著照片看了好久也想不起來。"
   },
   "jhPhotoAlarm": {
-    "ko": "새벽 여섯 시에 알람을 끄고 민준은 이불 속에서 사진첩을 넘겼다. 포장마차 앞에서 재혁과 찍은 사진이 나왔다. 그 한 장을 보고 나서야 이불을 걷었다.",
-    "en": "Minjun switched off the six o’clock alarm and scrolled through his photos under the covers. There he was with Jaehyuk by the street stall. He lingered over that one before throwing back the covers.",
-    "ja": "朝六時のアラームを止め、ミンジュンは布団の中で写真をめくった。屋台の前でジェヒョクと撮った一枚が出てきた。それをしばらく見てから、ようやく布団をはねのけた。",
-    "zh-CN": "早上六点，敏俊关掉闹钟，缩在被窝里翻相册。翻到了和宰赫在路边摊前拍的那张合影。他看了一会儿，才掀开被子。",
-    "zh-TW": "早上六點，敏俊關掉鬧鐘，窩在被子裡翻相簿。翻到和宰赫在路邊攤前拍的那張合照，他看了一會兒，才掀開被子。"
+    "ko": "새벽 여섯 시에 알람을 끄고 {name}은 이불 속에서 사진첩을 넘겼다. 포장마차 앞에서 재혁과 찍은 사진이 나왔다. 그 한 장을 보고 나서야 이불을 걷었다.",
+    "en": "{name} switched off the six o’clock alarm and scrolled through his photos under the covers. There he was with Jaehyuk by the street stall. He lingered over that one before throwing back the covers.",
+    "ja": "朝六時のアラームを止め、{name}は布団の中で写真をめくった。屋台の前でジェヒョクと撮った一枚が出てきた。それをしばらく見てから、ようやく布団をはねのけた。",
+    "zh-CN": "早上六点，{name}关掉闹钟，缩在被窝里翻相册。翻到了和宰赫在路边摊前拍的那张合影。他看了一会儿，才掀开被子。",
+    "zh-TW": "早上六點，{name}關掉鬧鐘，窩在被子裡翻相簿。翻到和宰赫在路邊攤前拍的那張合照，他看了一會兒，才掀開被子。"
   },
   "jhDeleted": {
-    "ko": "포장마차 앞에서 재혁과 찍은 사진을 지웠다. 민준은 휴대폰을 엎어 놓고 재혁이 팔을 걸쳤던 쪽 어깨를 한 번 주물렀다.",
-    "en": "Minjun deleted the photo they’d taken by the street stall. He set his phone face down and rubbed the shoulder Jaehyuk had slung an arm around.",
-    "ja": "屋台の前でジェヒョクと撮った写真を消した。ミンジュンはスマホを伏せ、ジェヒョクが腕を回していたほうの肩をもんだ。",
-    "zh-CN": "敏俊删掉了在路边摊前和宰赫拍的合影。他把手机扣在桌上，揉了揉宰赫搭过胳膊的那边肩膀。",
-    "zh-TW": "敏俊刪掉了在路邊攤前和宰赫拍的合照。他把手機翻過來，螢幕朝下，揉了揉宰赫搭過手的那邊肩膀。"
+    "ko": "포장마차 앞에서 재혁과 찍은 사진을 지웠다. {name}은 휴대폰을 엎어 놓고 재혁이 팔을 걸쳤던 쪽 어깨를 한 번 주물렀다.",
+    "en": "{name} deleted the photo they’d taken by the street stall. He set his phone face down and rubbed the shoulder Jaehyuk had slung an arm around.",
+    "ja": "屋台の前でジェヒョクと撮った写真を消した。{name}はスマホを伏せ、ジェヒョクが腕を回していたほうの肩をもんだ。",
+    "zh-CN": "{name}删掉了在路边摊前和宰赫拍的合影。他把手机扣在桌上，揉了揉宰赫搭过胳膊的那边肩膀。",
+    "zh-TW": "{name}刪掉了在路邊攤前和宰赫拍的合照。他把手機翻過來，螢幕朝下，揉了揉宰赫搭過手的那邊肩膀。"
   },
   "jhLoss": {
-    "ko": "민준은 재혁에게 보낸 돈을 다시 더해 봤다. 다 더하고 나니 연락처에서 재혁의 이름을 찾아 놓고도 무슨 말을 해야 할지 몰랐다.",
-    "en": "Minjun added up what he’d sent Jaehyuk all over again. He found Jaehyuk in his contacts and sat there, unable to think of a thing to say.",
-    "ja": "ミンジュンはジェヒョクに送った金をもう一度足し直した。連絡先からジェヒョクの名前を探し出したものの、何を言えばいいのかわからなかった。",
-    "zh-CN": "敏俊又把转给宰赫的钱加了一遍。算完后在通讯录里翻到了宰赫的名字，却不知道能说什么。",
-    "zh-TW": "敏俊把匯給宰赫的錢又加了一遍。在通訊錄裡找到了宰赫的名字，卻不知道該說什麼。"
+    "ko": "{name}은 재혁에게 보낸 돈을 다시 더해 봤다. 다 더하고 나니 연락처에서 재혁의 이름을 찾아 놓고도 무슨 말을 해야 할지 몰랐다.",
+    "en": "{name} added up what he’d sent Jaehyuk all over again. He found Jaehyuk in his contacts and sat there, unable to think of a thing to say.",
+    "ja": "{name}はジェヒョクに送った金をもう一度足し直した。連絡先からジェヒョクの名前を探し出したものの、何を言えばいいのかわからなかった。",
+    "zh-CN": "{name}又把转给宰赫的钱加了一遍。算完后在通讯录里翻到了宰赫的名字，却不知道能说什么。",
+    "zh-TW": "{name}把匯給宰赫的錢又加了一遍。在通訊錄裡找到了宰赫的名字，卻不知道該說什麼。"
   },
   "jhTable": {
-    "ko": "민준은 재혁에게 자료를 내밀던 날을 떠올렸다. 종이 모서리에 손끝이 살짝 닿았다 떨어졌다. 재혁이 그렇게 말이 없는 건 처음 봤다.",
-    "en": "Minjun remembered laying the papers in front of Jaehyuk. A fingertip brushed the corner of a page and drew back. He’d never seen Jaehyuk so quiet.",
-    "ja": "ジェヒョクの前に資料を広げた日のことを、ミンジュンは思い出した。指先が紙の角にかすかに触れて離れた。あんなに無口なジェヒョクは初めてだった。",
-    "zh-CN": "敏俊想起把材料摆到宰赫面前的那天。指尖轻轻碰了一下纸角，又缩了回去。他头一回见宰赫这么安静。",
-    "zh-TW": "敏俊想起把資料攤在宰赫面前的那天。指尖輕輕碰了碰紙角，又縮了回去。他第一次看到宰赫這麼安靜。"
+    "ko": "{name}은 재혁에게 자료를 내밀던 날을 떠올렸다. 종이 모서리에 손끝이 살짝 닿았다 떨어졌다. 재혁이 그렇게 말이 없는 건 처음 봤다.",
+    "en": "{name} remembered laying the papers in front of Jaehyuk. A fingertip brushed the corner of a page and drew back. He’d never seen Jaehyuk so quiet.",
+    "ja": "ジェヒョクの前に資料を広げた日のことを、{name}は思い出した。指先が紙の角にかすかに触れて離れた。あんなに無口なジェヒョクは初めてだった。",
+    "zh-CN": "{name}想起把材料摆到宰赫面前的那天。指尖轻轻碰了一下纸角，又缩了回去。他头一回见宰赫这么安静。",
+    "zh-TW": "{name}想起把資料攤在宰赫面前的那天。指尖輕輕碰了碰紙角，又縮了回去。他第一次看到宰赫這麼安靜。"
   },
   "jhKept": {
-    "ko": "재혁과 포장마차 앞에서 찍은 사진은 증거 자료에 넣지 않았다. 민준은 그 사진을 원래 있던 자리에 그냥 뒀다.",
-    "en": "The photo of Minjun and Jaehyuk by the street stall never went into the evidence folder. Minjun left it right where it was.",
-    "ja": "屋台の前でジェヒョクと撮った写真だけは、証拠のフォルダに入れなかった。ミンジュンはもとの場所にそのまま残した。",
-    "zh-CN": "在路边摊前和宰赫拍的那张合影，敏俊没有放进证据文件夹。他让那张照片留在了原来的位置。",
-    "zh-TW": "在路邊攤前和宰赫拍的那張合照，敏俊沒有放進證據資料夾。他把照片留在原來的地方。"
+    "ko": "재혁과 포장마차 앞에서 찍은 사진은 증거 자료에 넣지 않았다. {name}은 그 사진을 원래 있던 자리에 그냥 뒀다.",
+    "en": "The photo of {name} and Jaehyuk by the street stall never went into the evidence folder. {name} left it right where it was.",
+    "ja": "屋台の前でジェヒョクと撮った写真だけは、証拠のフォルダに入れなかった。{name}はもとの場所にそのまま残した。",
+    "zh-CN": "在路边摊前和宰赫拍的那张合影，{name}没有放进证据文件夹。他让那张照片留在了原来的位置。",
+    "zh-TW": "在路邊攤前和宰赫拍的那張合照，{name}沒有放進證據資料夾。他把照片留在原來的地方。"
   }
 }

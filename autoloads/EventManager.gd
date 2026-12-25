@@ -929,8 +929,11 @@ func deferred_event_is_eligible(event_id: String) -> bool:
 func _consultant_callback_unspent() -> bool:
 	var rhythm: Variant = GameState.flags.get(RHYTHM_RECALL.STATE_FLAG, {})
 	var signed_deal: Variant = GameState.flags.get("used_sangchul_network_after", false)
-	var ended: Variant = GameState.flags.get("sangchul_network_finally_cut", false)
-	if not signed_deal is bool or not signed_deal or not ended is bool or ended \
+	# A queued offer is not an agreement. Recheck when it comes due.
+	for marker in VISITS.SANGCHUL_CLOSED:
+		if not is_same(GameState.flags.get(marker, false), false):
+			return false
+	if not signed_deal is bool or not signed_deal \
 			or not rhythm is Dictionary or not rhythm.get("used", []) is Array \
 			or rhythm.get("used", []).has(SANGCHUL_CONSULTANT_CALLBACK):
 		return false

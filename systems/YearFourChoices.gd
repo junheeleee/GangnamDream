@@ -1,5 +1,6 @@
 extends RefCounted
 
+const VISITS := preload("res://systems/StoryVisits.gd")
 const WORDS := preload("res://locale/year_four_choices.json")
 const BOTTOM := ["gambling_rock_bottom", "gambling_rock_bottom_father_passed"]
 const HOSPITAL_BILL := 487_300
@@ -53,7 +54,7 @@ static func opening(event: Dictionary, original: String) -> String:
 
 static func negotiation() -> String:
 	if GameState.flags.get("sangchul_used_fully", false) and GameState.flags.get("used_sangchul_network_after", false) \
-			and not GameState.flags.get("sangchul_leverage_stopped", false) and not GameState.flags.get("cut_sangchul_network", false) and not GameState.flags.get("sangchul_cut_ties", false):
+			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED):
 		return "network"
 	for entry in GameState.event_log:
 		if entry.get("event_id") == "arc_y3_cost_of_knowing" and int(entry.get("choice_index", -1)) == 3:

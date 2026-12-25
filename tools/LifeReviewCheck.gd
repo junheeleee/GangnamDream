@@ -39,6 +39,7 @@ func _ready() -> void:
 	_check_trade_memory()
 	_check_diner_memory()
 	_check_ending_work()
+	_check_father_weekend()
 	_check_contract()
 	_check_paths()
 	_check_moving_day()
@@ -47,8 +48,12 @@ func _ready() -> void:
 	_check_jiyeon_dating_ending()
 	_check_jiyeon_married_afterword()
 	_check_hyunsu_afterword()
+	_check_weekly_friend_receipts()
 	_check_petition_afterword()
 	_check_jaehyuk_afterword()
+	_check_friend_names()
+	_check_ending_names()
+	_check_family_names()
 	_check_fifth()
 	_check_seoul()
 	_check_outing_records()
@@ -501,6 +506,7 @@ func _check_daeun_evenings() -> void:
 		flags.father_passed = true
 		_expect(game.call("_resolved_ending_description", saved) == saved.description + "\n\n" + LIFE.line("heldDinner"),
 			"phone call after father's death " + lang)
+		GameState.player_name = "준하"
 		for stage in ["held", "vow", "wed", "apart", "friend"]:
 			if stage == "vow": flags.daeun_married = true
 			if stage == "wed": flags.arc_daeun_wedding_day_seen = true
@@ -522,6 +528,11 @@ func _check_daeun_evenings() -> void:
 			for variant in ["held","vow","wed"]:
 				_expect(cards.count(LIFE.line(variant + "After")) == int(variant == stage),
 					"wrong card " + stage + " " + variant + " " + lang)
+			if stage in ["held", "vow", "wed"]:
+				var note := LIFE.line(stage + "After")
+				_expect("준하" in note and "{name}" not in note, "Daeun saved name " + stage + lang)
+				if lang == "ko":
+					_expect(("준하는 " if stage == "vow" else "준하가 ") in note, "Daeun particle " + stage)
 		_expect(saved == before, "overwrote ending " + lang)
 	LocaleManager.set_language(old)
 	game.free()
@@ -693,7 +704,79 @@ func _check_work_panel(game: Object, value: String, result: bool, keep_job: bool
 	page.free()
 
 
+func _check_father_weekend() -> void:
+	const ID := "arc_36_father_comes_to_seoul"
+	const FLAGS := ["made_time_for_father", "delayed_father_visit", "brief_father_meeting"]
+	const PLACES := ["family_soup_restaurant_w167", "goshiwon_room", "seoul_station_parents_concourse"]
+	var old := LocaleManager.language
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		var source: Dictionary = DataRegistry.get_ending("late_call")
+		var original := source.duplicate(true)
+		for i in 3:
+			reset_life(241)
+			GameState.is_game_over = true
+			GameState.housing = "gangnam"
+			var flags := GameState.flags
+			flags.full_story_ending_id = "late_call"
+			flags.father_reconciled = true
+			flags[FLAGS[i]] = true
+			flags.later_year_memory_cuts = {"4": {ID: {"path": ImageRegistry.BACKGROUNDS.goshiwon_room}}}
+			var receipt := {"event_id": ID, "turn": 178.0 if i == 2 else 155.0, "choice_index": float(i)}
+			GameState.event_log.append(receipt)
+			GameState.event_log.append({"event_id": "arc_y4_father_crisis_contact", "turn": 185, "choice_index": 0})
+			GameState.event_log.append({"event_id": "arc_y4_father_crisis_stabilized", "turn": 188, "choice_index": 0})
+			var text := GameState.format_event_text(DataRegistry.find_event(ID).choices[i].result_text)
+			var plain := GameState.CAREER_AFTERWORD.read()
+			REVIEW.edition(source, plain)
+			_expect(text not in plain.beats, "weekend already in phone call " + lang)
+			for prior in ["sangchul_used_fully", "sangchul_network_finally_cut", "sangchul_truth_known", "jaehyuk_trusted_fully"]:
+				flags[prior] = true
+				var work := GameState.CAREER_AFTERWORD.read()
+				var shown := REVIEW.edition(source, work)
+				var at: int = work.beats.find(text)
+				_expect(shown.description_if_known == original.description_if_known and source == original, "call changed " + prior)
+				_expect(at >= 0 and work.beats.count(text) == 1 and at + 1 == work.beats.find(LIFE.line("visit")) \
+						and work.images[at] == PLACES[i] and work.titles[at] == ("2029.09" if i == 2 else "2029.03"), "weekend " + lang + prior + str(i))
+				flags.erase(prior)
+			flags.sangchul_truth_known = true
+			var other := GameState.CAREER_AFTERWORD.read()
+			REVIEW.edition(DataRegistry.get_ending("ordinary_life"), other)
+			_expect(text not in other.beats, "weekend in another ending")
+			if lang != "ko" or i != 1: continue
+			var baseline := flags.duplicate(true)
+			for invalid in ["unsealed", "passed", "other", "unconfirmed", "duplicate", "stale", "week", "answer", "photo", "missing"]:
+				GameState.is_game_over = true
+				flags.clear()
+				flags.merge(baseline, true)
+				GameState.story_facts.scenes = {}
+				receipt.turn = 155
+				receipt.choice_index = i
+				match invalid:
+					"unsealed": GameState.is_game_over = false
+					"passed": flags.arc_father_passing_seen = true
+					"other": flags.full_story_ending_id = "ordinary_life"
+					"unconfirmed": flags.erase(FLAGS[i])
+					"duplicate": flags[FLAGS[0]] = true
+					"stale": GameState.story_facts.scenes = {ID: {"choice": 2, "count": 1, "first_week": 155, "last_week": 155}}
+					"week": receipt.turn = 154
+					"answer": receipt.choice_index = 1.5
+					"photo": flags.erase("later_year_memory_cuts")
+					"missing": GameState.event_log.clear()
+				var skipped := GameState.CAREER_AFTERWORD.read()
+				REVIEW.edition(source, skipped)
+				_expect(text not in skipped.beats, "unsafe weekend " + invalid)
+	LocaleManager.set_language(old)
+
+
 func _check_contract() -> void:
+	reset_life(240)
+	GameState.event_log.append({"event_id":"arc_y4_father_crisis_contact", "turn":185, "choice_index":0})
+	GameState.event_log.append({"event_id":"arc_y4_father_crisis_stabilized", "turn":188, "choice_index":0})
+	GameState.flags.arc_father_passing_seen = true
+	_expect(REVIEW._father().is_empty(), "revived a deceased father in an older save")
+	GameState.event_log.append({"event_id":"arc_father_passing", "turn":188, "choice_index":0})
+	_expect(REVIEW._father() == "train", "lost the train on a legacy bereavement")
 	reset_life(240)
 	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 		LocaleManager.set_language(lang)
@@ -948,6 +1031,128 @@ func _check_jiyeon_married_afterword() -> void:
 	GameState.story_facts.scenes[VERDICT].last_week = 228
 	GameState.story_facts.scenes[VERDICT].choice = 0.5
 	_expect(YEAR.married_afterword() == YEAR.line("notebookEdge"), "fractional decision")
+	reset_life(1)
+
+
+func _check_weekly_friend_receipts() -> void:
+	const Y := preload("res://systems/YearFiveChoices.gd")
+	var original := LocaleManager.language
+	reset_life(240)
+	# The summary and last hundred log entries no longer contain these events.
+	GameState.flags[FULL.STATE_KEY].read_receipts = {
+		"73":[{"event_id":"hyunsu_reunion_memory","turn":73,"choice_index":0}],
+		"118":[{"event_id":Y.JH_COUNTER,"turn":118,"choice_index":1}],
+		"127":[{"event_id":Y.JH_MIRROR,"turn":127,"choice_index":0}],
+		"130":[{"event_id":Y.JH_RETURN,"turn":130,"choice_index":1}],
+		"163":[{"event_id":Y.HY_HELP,"turn":163,"choice_index":1}],
+		"200":[{"event_id":Y.HY_VIDEO,"turn":200,"choice_index":0}],
+	}
+	_cold_load()
+	var reads: Dictionary = GameState.flags[FULL.STATE_KEY].read_receipts
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		_expect(Y.hyunsu_afterword() == Y.line("hyDoor"), "missed later video call " + lang)
+		_expect(Y.jaehyuk_afterword("blackmailed") == Y.line("jhSettledNo"), "lost refusal " + lang)
+	LocaleManager.set_language(original)
+	reads["209"] = reads["127"]
+	reads.erase("127")
+	reads["209"][0].turn = 209
+	_expect(Y.jaehyuk_afterword("blackmailed") == Y.line("jhSettled"), "late guarantee moved before refund")
+	reads["130"][0].turn = 129
+	_expect(Y.jaehyuk_afterword("blackmailed") == Y.line("jhDemand"), "refund too early for actual counteroffer")
+	reads.erase("163")
+	GameState.event_log.append({"event_id":Y.HY_VIDEO, "turn":200, "choice_index":1})
+	_expect(Y.hyunsu_afterword().is_empty(), "conflicting video call answers")
+	GameState.event_log.clear()
+	reads["200"][0].choice_index = 0.5
+	_expect(Y.hyunsu_afterword().is_empty(), "fractional video call reply")
+	reset_life(1)
+
+
+func _check_friend_names() -> void:
+	const Y := preload("res://systems/YearFiveChoices.gd")
+	const FACTS := preload("res://systems/StoryFacts.gd")
+	const GIVEN := {"ko":"민준", "en":"Minjun", "ja":"ミンジュン", "zh-CN":"敏俊", "zh-TW":"敏俊"}
+	var original := LocaleManager.language
+	reset_life(241)
+	FACTS.record(GameState.story_facts, Y.JH_COUNTER, 1, 116)
+	FACTS.record(GameState.story_facts, Y.HY_MEET, 1, 73)
+	FACTS.record(GameState.story_facts, Y.HY_HELP, 0, 223)
+	for lang in GIVEN:
+		LocaleManager.set_language(lang)
+		for note in [Y.hyunsu_afterword(), Y.jaehyuk_afterword("blackmailed")]:
+			_expect(GIVEN[lang] in note and GameState.player_name not in note, "friend given name " + lang)
+	GameState.player_name = "준하"
+	_cold_load()
+	for lang in GIVEN:
+		LocaleManager.set_language(lang)
+		for note in [Y.hyunsu_afterword(), Y.jaehyuk_afterword("blackmailed")]:
+			_expect("준하" in note and GIVEN[lang] not in note and "{name}" not in note, "saved friend name " + lang)
+	LocaleManager.set_language("ko")
+	_expect("준하였다." in Y.hyunsu_afterword() and "준하는 " in Y.jaehyuk_afterword("blackmailed"), "friend vowel")
+	_expect("준하가 " in Y.line("jhReportNo"), "friend subject")
+	GameState.player_name = "한별"
+	_expect("한별이었다." in Y.hyunsu_afterword() and "한별은 " in Y.jaehyuk_afterword("blackmailed"), "friend consonant")
+	GameState.player_name = "봄{name}"
+	_expect(Y.jaehyuk_afterword("blackmailed").count("봄{name}") == 2, "reparsed player input")
+	_expect("{name}" in Y.line("old_casino_result_0"), "expanded a story template too early")
+	LocaleManager.set_language(original)
+	reset_life(1)
+
+
+func _check_ending_names() -> void:
+	const YEAR := preload("res://systems/YearFiveChoices.gd")
+	const FILM := preload("res://systems/YearFiveFilm.gd")
+	const FACTS := preload("res://systems/StoryFacts.gd")
+	var original := LocaleManager.language
+	reset_life(241)
+	GameState.player_name = "봄{name}"
+	GameState.flags.arc_jiyeon_wedding_gap_seen = true
+	FACTS.record(GameState.story_facts, YEAR.WEDDING, 1, 206)
+	FACTS.record(GameState.story_facts, FILM.PETITION, 0, 230)
+	_cold_load()
+	for lang in LocaleManager.SHIPPING_LANGUAGES:
+		LocaleManager.set_language(lang)
+		var label := YEAR.married_afterword()
+		var petition := YEAR.petition_afterword()
+		_expect("봄{name}" in label and "봄{name}" in petition, "unresolved ending label " + lang)
+		var narration := YEAR.dating_finale()
+		_expect("봄" not in narration and "봄{name}" in GameState.format_event_text(narration), "ending narration " + lang)
+	LocaleManager.set_language("ko")
+	var payment := YEAR.payment_text(YEAR.WEDDING, "", {"cost":2000000, "cash":600000, "gap":0})
+	_expect("봄" not in payment and "봄{name}" in GameState.format_event_text(payment), "wedding receipt name")
+	_expect("봄{name}" in YEAR.line("datingRecord") and "봄{name}" in YEAR.line("eight"), "record and message")
+	LocaleManager.set_language(original)
+	reset_life(1)
+
+
+func _check_family_names() -> void:
+	var original := LocaleManager.language
+	var game: Object = load("res://scenes/MainGame.gd").new()
+	reset_life(241)
+	GameState.player_name = "준하"
+	for who in ["father", "daeun"]:
+		GameState.get_cast_stage(who)
+		GameState.cast[who].stage = "close"
+	GameState.flags[PATHS.BOOK] = {"movevilla":{"week":165, "pick":0}}
+	_cold_load()
+	for lang in LocaleManager.SHIPPING_LANGUAGES:
+		LocaleManager.set_language(lang)
+		var page := VBoxContainer.new()
+		game._ending_cast_epilogue(page, "balanced_life", true)
+		var names := {}
+		for entry in page.find_children("*", "VBoxContainer", true, false):
+			if entry.has_meta("ending_person"):
+				names[entry.get_meta("ending_person")] = entry.get_child(-1).text
+		page.free()
+		for who in ["father", "daeun"]:
+			var text := str(names.get(who, ""))
+			_expect("준하" in text and "{name}" not in text, "saved family name " + lang + who)
+		if lang == "ko":
+			_expect("준하가 " in names.father and "준하는 " in names.daeun, "family note particles")
+		_expect(("준하" in PATHS._moving_day()) == (lang in ["en", "zh-CN", "zh-TW"]), "moving name " + lang)
+	game.free()
+	LocaleManager.set_language(original)
 	reset_life(1)
 
 
@@ -1894,15 +2099,61 @@ func _check_ending_replies() -> void:
 		reset_life(241)
 		flags = GameState.flags
 		flags.full_story_ending_id = "late_call"
+		flags.sangchul_truth_known = true
+		flags.sangchul_leveraged = true
+		flags.sangchul_leverage_stopped = true
+		var past := {"id":"late_call","description_if_known":{
+			"sangchul_network_finally_cut":"released","sangchul_truth_known":"truth"}}
+		var missing := past.duplicate(true)
+		P.close(missing,{})
+		_expect(missing == past, "unrecorded phone call invented")
+		for test in [[75,1,false],[146,0,false],[146,1,true],[241,1,false]]:
+			GameState.event_log.append(_applied("callback_sangchul_leveraged_cost",test[0],test[1]))
+			var seen := past.duplicate(true)
+			P.close(seen,{})
+			_expect(seen.description_if_known.sangchul_truth_known == ("released" if test[2] else "truth"),
+				"last phone call without a petition " + str(test))
+			GameState.event_log.pop_back()
+		GameState.event_log.append(_applied("callback_sangchul_leveraged_cost",146,1))
+		GameState.event_log.append(_applied(P.YEAR.PETITION,229,1))
+		flags.y5_far_refused_petition = true
+		var family_answer := {P.FAMILY:{"week":229,"pick":0,"at":229,"source":1}}
+		var stopped := past.duplicate(true)
+		P.close(stopped,family_answer)
+		_expect(stopped.description_if_known.sangchul_truth_known == "released\n\n"+P.line("ride0"),
+			"family reply lost the last call")
+		_expect(not flags.has("sangchul_network_finally_cut"), "invented consultant refusal")
+		for blocked in ["father_passed","sangchul_reported"]:
+			flags[blocked] = true
+			var other := past.duplicate(true)
+			P.close(other,{})
+			_expect(other == past, "unrelated refusal " + blocked)
+			flags.erase(blocked)
+		reset_life(241)
+		flags = GameState.flags
+		flags.full_story_ending_id = "late_call"
 		flags.sangchul_used_fully = true
 		flags.y5_far_refused_petition = true
 		GameState.event_log.append(_applied(P.YEAR.PETITION,229,1))
 		var train := {"id":"late_call","description_if_known":{"sangchul_used_fully":"train"}}
+		var refused := train.duplicate(true)
+		refused.description_if_known.sangchul_network_finally_cut = "refused"
+		flags.sangchul_network_finally_cut = true
+		var no_call := refused.duplicate(true)
+		P.close(no_call,{})
+		_expect(no_call.description_if_known == {"sangchul_network_finally_cut":"refused"}, "refusal without petition")
+		_expect(flags.sangchul_used_fully and flags.sangchul_network_finally_cut, "keep both decisions")
+		flags.erase("sangchul_network_finally_cut")
 		for call in 2:
 			var book := {P.FAMILY:{"week":229,"pick":call,"at":229,"source":1}}
 			var shown := train.duplicate(true)
 			P.close(shown,book)
 			_expect(shown.description_if_known.sangchul_used_fully == "train\n\n"+P.line("ride"+str(call)),"late call")
+			flags.sangchul_network_finally_cut = true
+			shown = refused.duplicate(true)
+			P.close(shown,book)
+			_expect(shown.description_if_known == {"sangchul_network_finally_cut":"refused\n\n"+P.line("ride"+str(call))}, "refusal with petition")
+			flags.erase("sangchul_network_finally_cut")
 			flags.father_passed = true
 			shown = train.duplicate(true)
 			P.close(shown,book)

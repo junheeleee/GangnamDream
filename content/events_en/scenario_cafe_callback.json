@@ -36,7 +36,7 @@
   {
     "id": "cafe_cb_stole_verify",
     "title": "Digging In",
-    "description": "{name} spent three days going through registry records, real estate forums and the news.\nIt was true that the redevelopment was confirmed.\nBut Manager Kim wasn't a member of the redevelopment association. He was a broker.\nOf the 70 million won, 20 million was what he had added for himself.\n\nThe property was real. The price had been padded.",
+    "description": "{name} spent three days going through registry records, real estate forums and the news.\nIt was true that the redevelopment was confirmed.\nBut Manager Kim wasn't a member of the redevelopment association. He was a broker.\nOf the 70 million won, 20 million was what he had added for himself.\n\nIt was a real opportunity with a fake price tag on it.",
     "choices": [
       {
         "text": "Try to get the 20 million won taken off.",

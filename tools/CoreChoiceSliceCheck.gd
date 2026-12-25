@@ -53,6 +53,8 @@ func _ready() -> void:
 	_check_father_terminal_final_week_repair()
 	_check_father_terminal_ending_descriptions()
 	_check_chapter_four_terminal_router_guards()
+	_check_sangchul_delayed_visits()
+	_check_sangchul_last_offer()
 	_check_order143_family_chain()
 	_check_m25_m28_father_bridge()
 	_check_father_terminal_legacy_routes()
@@ -702,6 +704,74 @@ func _check_father_terminal_legacy_routes() -> void:
 			"late article father_passed=%s expected=%s actual=%s" \
 					% [passed, expected_article, actual_article])
 		article_game.free()
+
+
+func _check_sangchul_last_offer() -> void:
+	const FLOW := preload("res://systems/FullStoryFlow.gd")
+	const OFFER := "arc_y5_final_offer_jiyeon_reference"
+	var game = _new_main_game()
+	for flag in ["", "sangchul_network_final_use", "sangchul_leverage_stopped",
+			"sangchul_network_finally_cut", "cut_sangchul_network", "sangchul_network_fully_cut"]:
+		_prepare_chapter5_product_path()
+		var flags := GameState.flags
+		if flag != "": flags[flag] = true
+		_expect(GameState.chapter5_causal_product_path_available() == flag.is_empty(),
+			"W195 new referral after " + flag)
+		GameState.turn = 208
+		flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL, "read_receipts": {}}
+		for key in ["jiyeon_romance_started", "arc_jiyeon_wedding_gap_seen", "arc_minseo_01_seen"]:
+			flags[key] = true
+		_expect(game._jiyeon_consent_scene(208, flags) == (OFFER if flag.is_empty() else ""),
+			"W208 new referral after " + flag)
+		if flag in ["sangchul_network_final_use", "sangchul_leverage_stopped", "sangchul_network_finally_cut"]:
+			# Preserve an existing signature from a save made before the entry check.
+			var receipt := {"event_id":OFFER, "choice_index":0, "turn":208}
+			var read := receipt.duplicate()
+			read.merge({"applied_tuple":receipt, "expression":false, "applied_sequence":1})
+			flags[FLOW.STATE_KEY].read_receipts["208"] = [read]
+			GameState.turn = 217
+			_expect(game._jiyeon_consent_scene(217, flags) == "arc_y5_three_in_room_other_actor",
+				"W217 lost an existing offer after " + flag)
+	game.free()
+
+
+func _check_sangchul_delayed_visits() -> void:
+	# A busy W128 can postpone a new offer until after the W132 confrontation.
+	# Model old saves that still have one unread visit, including the two table rows.
+	var visits := {
+		"arc_y3_sangchul_deeper_room": "arc_y3_sangchul_deeper_room_seen",
+		"arc_sangchul_casino_invite": "arc_sangchul_casino_seen",
+		"arc_sangchul_jiyeon_reveal": "arc_sangchul_jiyeon_reveal_seen",
+		"arc_sangchul_offguard": "arc_sangchul_offguard_seen",
+		"arc_invest_guidance": "arc_invest_guidance_seen",
+		"arc_sangchul_02_coffee": "arc_sangchul_02_seen",
+	}
+	const BLOCKS := preload("res://systems/StoryVisits.gd").BLOCKED
+	for event_id in visits:
+		_prepare_chapter_four_router_state()
+		GameState.turn = 136
+		GameState.money = 3_000_000
+		var flags := GameState.flags
+		flags["sangchul_truth_known"] = true
+		flags["arc_sangchul_met_seen"] = true
+		flags["arc_sangchul_03_seen"] = true
+		flags["arc_sangchul_confrontation_seen"] = true
+		flags["arc_sangchul_year3_seen"] = true
+		flags["arc_jiyeon_offer_seen"] = event_id == "arc_sangchul_jiyeon_reveal"
+		for marker in visits.values():
+			flags[marker] = true
+		flags.erase(visits[event_id])
+		var game = _new_main_game()
+		for closure in [""] + BLOCKS["sangchul"]:
+			if closure != "":
+				flags[closure] = true
+			for preview in [true, false]:
+				var actual: String = game._next_arc_id(136, preview, not preview)
+				_expect((actual == event_id) == (closure == ""),
+					"delayed visit=%s closure=%s preview=%s got %s" % [event_id, closure, preview, actual])
+			if closure != "":
+				flags.erase(closure)
+		game.free()
 
 
 func _prepare_order143_family_state() -> void:

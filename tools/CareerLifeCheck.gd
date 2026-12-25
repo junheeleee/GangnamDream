@@ -33,6 +33,7 @@ func _ready() -> void:
 			check(not LIFE.line(key).is_empty(), lang + " missing " + key)
 		_wedding()
 		_shop()
+		_employment_changes()
 		_startup()
 		_work_history()
 		_work_years()
@@ -89,6 +90,70 @@ func _shop() -> void:
 	check(SaveManager.load_game(10), "load owner")
 	check(LIFE.answer("buy_shop") == 0 and GameState.money == 8000000 and LIFE.role(GameState.current_job) == LIFE.line("owner"), "disk receipt")
 	check(LIFE.scene(191).is_empty(), "purchase offered on reload")
+
+
+func _employment_changes() -> void:
+	# A first assignment in the fourth year still concerns returned shoes.
+	# It occupies the same calendar slot as the later shift-planning choice.
+	for late in [false, true]:
+		_office()
+		if late:
+			GameState.turn = 139
+			GameState.leave_current_job(true)
+			LIFE.appoint("job_03", "", 2200000)
+			GameState.flags.hanbit_fieldwork.started = 139
+		else:
+			GameState.turn = 107
+			LIFE.commit(107, "job_03_1", 0)
+		GameState.turn = 149
+		LIFE.commit(149, "job_03_2", 1)
+		check(LIFE.book().job_03_2.chapter == ("job_03_1" if late else "job_03_2"), "office case fixture")
+		GameState.load_from_dict(GameState.serialize().duplicate(true))
+		GameState.turn = 191
+		var before: float = GameState.money
+		check(LIFE.scene(191).story.contains(LIFE.line("route_credit")) == (not late), "bonus promised for wrong case")
+		LIFE.commit(191, "office_offer", 1)
+		check(GameState.money == before + (0 if late else 900000), "bonus paid for wrong case")
+		check(LIFE.commit(191, "office_offer", 1).is_empty(), "bonus paid twice")
+	# Older receipts had a job and a week but no hire date.
+	for hired in [25, 187]:
+		_office()
+		GameState.flags.job_started_turn = hired
+		GameState.flags.hanbit_fieldwork.started = hired
+		GameState.flags[LIFE.BOOK] = {"office_case2": {"job": "job_03", "week": 164, "pick": 1}}
+		GameState.turn = 191
+		check(LIFE.scene(191).story.contains(LIFE.line("route_credit")) == (hired == 25), "legacy bonus from previous posting")
+	begin(98, 20000000)
+	LIFE.appoint("job_01", "store1", 1470000)
+	LIFE.commit(98, "store_keys", 0)
+	var keys: Dictionary = GameState.serialize().duplicate(true)
+	GameState.turn = 139
+	GameState.leave_current_job(true)
+	LIFE.appoint("job_01", "store1", 1470000)
+	GameState.turn = 191
+	check(LIFE.scene(191).id == "store_offer" and LIFE.commit(191, "buy_shop", 0).is_empty(), "old keys purchased a new store")
+	GameState.load_from_dict(keys)
+	GameState.turn = 191
+	LIFE.commit(191, "buy_shop", 0)
+	var owner: Dictionary = GameState.serialize().duplicate(true)
+	for track in ["store", "rider", "field"]:
+		GameState.load_from_dict(owner.duplicate(true))
+		GameState.turn = 199
+		GameState.leave_current_job(true)
+		if track != "field": LIFE.appoint("job_01" if track == "store" else "job_02", "", 1500000)
+		GameState.turn = 204
+		check(LIFE.scene(204).id == track + "_lead" and LIFE.commit(204, "shop_books", 0).is_empty(), "former store ledger " + track)
+		check(LIFE.book().buy_shop.pick == 0, "lost past purchase")
+		GameState.turn = 234
+		check(LIFE.scene(234).id == track + "_last", "former store ending " + track)
+	GameState.load_from_dict(owner.duplicate(true))
+	GameState.turn = 204
+	check(not LIFE.commit(204, "shop_books", 0).is_empty(), "owner lost shop books")
+	GameState.turn = 222
+	check(LIFE.scene(222).story.contains(LIFE.line("lead0")), "owner lost own rota")
+	GameState.leave_current_job(true)
+	LIFE.appoint("job_01", "store1", 1470000)
+	check(not LIFE.scene(222).story.contains(LIFE.line("lead0")), "inherited former store rota")
 
 
 func _startup() -> void:
