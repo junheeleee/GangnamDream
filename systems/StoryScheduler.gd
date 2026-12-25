@@ -241,6 +241,15 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	if conditions.has("tendency") and GameState.tendency_realized != conditions.tendency:
 		return false
+	if conditions.has("max_mental") and GameState.mental > conditions.max_mental:
+		return false
+	if conditions.has("has_item") and not GameState.has_item(conditions.has_item):
+		return false
+	# Use the requested week, including when previewing the next month.
+	if conditions.get("daeun_recall_ready", false) and not VISITS.daeun_recall_ready(facts.event_id, facts.week):
+		return false
+	if conditions.get("daeun_photo_ready", false) and not VISITS.daeun_photo_ready(facts.week):
+		return false
 	if conditions.get("unless_daeun_ended", false) and VISITS.daeun_ended():
 		return false
 	if conditions.get("unless_sangchul_closed", false) and VISITS.any_flag(VISITS.SANGCHUL_CLOSED, flags):

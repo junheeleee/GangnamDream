@@ -251,9 +251,14 @@
       {"id":"arc_jaehyuk_aftermath","weeks":[50,null],"priority":10,"when":{"any_of":[{"all":["arc_jaehyuk_ghost_seen"]},{"all":["arc_jaehyuk_counter_seen"]}],"none":["arc_jaehyuk_aftermath_seen"],"unless_deferred":true}},
       {"id":"arc_jaehyuk_mirror","weeks":[60,null],"priority":20,"when":{"all":["arc_jaehyuk_aftermath_seen"],"none":["arc_jaehyuk_mirror_seen","refused_jaehyuk_guarantee","vouched_jaehyuk_guarantee","blocked_jaehyuk_guarantee"],"unless_deferred":true,"any_of":[{"guarantee_reserved":false},{"from_week":209}]}}
     ],
-    "hyunsu_recovery": [
+    "friend_check_ins": [
+      {"id":"arc_daeun_later_echo","weeks":[193,null],"priority":5,
+       "when":{"all":["arc_final_stretch_seen"],"none":["arc_daeun_later_echo_seen"],"daeun_recall_ready":true,
+               "any_of":[{"all":["arc_daeun_04_seen"]},{"all":["arc_daeun_ghost_seen"]}]}},
       {"id":"hyunsu_pivot","weeks":[35,50],"priority":10,"when":{"all":["hyunsu_failed"],"none":["arc_hyunsu_exam_fail_seen","hyunsu_pivoted"],"unless_deferred_event":"arc_hyunsu_exam_fail"}},
-      {"id":"hyunsu_reunion_later","weeks":[73,null],"priority":20,"when":{"all":["hyunsu_pivoted"],"none":["hyunsu_reconnected"]}}
+      {"id":"hyunsu_reunion_later","weeks":[73,null],"priority":20,"when":{"all":["hyunsu_pivoted"],"none":["hyunsu_reconnected"]}},
+      {"id":"arc_hyunsu_lifeline_call","weeks":[145,null],"priority":30,
+       "when":{"all":["hyunsu_reconnected"],"none":["arc_hyunsu_lifeline_call_seen"],"max_mental":35,"has_item":"artifact_hyunsu_card"}}
     ],
     "second_year_memories": [
       {"id":"arc_year_one_half","weeks":[68,90],"priority":10,"when":{"none":["arc_year_one_half_seen"]}},
@@ -310,7 +315,14 @@
                          {"relationship":{"person":"jiyeon","stages":["honest_together","close","lover","respected","trust"],"read_stage":true}}]}},
       {"id":"arc_jiyeon_year5_return","weeks":[193,null],"priority":90,
        "when":{"all":["arc_jiyeon_year4_call_seen"],"none":["arc_jiyeon_year5_return_seen","arc_jiyeon_year5_news_seen"]},
-       "prefer":{"all":["jiyeon_lovers_acknowledged"]},"fallback":"arc_jiyeon_year5_news"}
+       "prefer":{"all":["jiyeon_lovers_acknowledged"]},"fallback":"arc_jiyeon_year5_news"},
+      {"id":"arc_daeun_year3_together","weeks":[100,null],"priority":100,
+       "when":{"unless_daeun_ended":true,"none":["arc_daeun_year3_together_seen"],
+               "any_of":[{"all":["daeun_close_bond"]},{"all":["daeun_together_path"]}]}},
+      {"id":"arc_daeun_year3_apart","weeks":[100,null],"priority":110,
+       "when":{"daeun_photo_ready":true,"none":["arc_daeun_year3_apart_seen"],
+               "any_of":[{"all":["daeun_let_her_go","arc_daeun_ghost_seen"]},{"all":["daeun_breakup_accepted"]},
+                         {"all":["daeun_let_drift"]},{"all":["daeun_breakup_begged"]}]}}
     ]
   }
 }

@@ -119,10 +119,18 @@ def scheduled_sections():
                     label += " · 부산에서 온 전화를 받은 뒤"
                     if row["when"].get("unless_daeun_ended"):
                         label += " · 다은과 연애 중이면 우선"
+                if row["when"].get("daeun_photo_ready"):
+                    label += " · 이별 뒤 마지막 소식에서 24주 경과. 날짜가 없으면 121주부터"
+                if row["id"] == "arc_daeun_year3_together":
+                    label += " · 다은과 계속 만나는 경우"
             if row["when"].get("unless_deferred") or row["when"].get("unless_deferred_event") == row["id"]:
                 label += " · 예약된 장면 우선"
-            if slot == "hyunsu_recovery":
-                if "unless_deferred_event" in row["when"]:
+            if slot == "friend_check_ins":
+                if row["when"].get("daeun_recall_ready"):
+                    label += " · 마지막 해 진입 후. 횡단보도 회상이 먼저였다면 8주 뒤부터"
+                elif "max_mental" in row["when"]:
+                    label += f" · 현수와 다시 연락하고 명함 보유, 멘탈 {row['when']['max_mental']} 이하"
+                elif "unless_deferred_event" in row["when"]:
                     label += " · 이전 저장에서 불합격 장면을 보지 않았고 예약도 없을 때"
                 else:
                     label += " · 현수가 진로를 바꾼 뒤 첫 재회"

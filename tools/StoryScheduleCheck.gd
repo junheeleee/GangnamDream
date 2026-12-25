@@ -58,6 +58,7 @@ func _ready() -> void:
 	_check_jaehyuk_investment_order()
 	_check_jaehyuk_consequences()
 	_check_hyunsu_recovery()
+	_check_friend_memories()
 	_check_second_year_memories()
 	_check_third_year_memories()
 	_check_route_weight()
@@ -2142,8 +2143,80 @@ func _check_asset_milestones() -> void:
 	_expect(SCHEDULE.pick(SLOT, 46, flags, ctx), "", "presale result only once")
 
 
+func _check_friend_memories() -> void:
+	const FRIENDS := "friend_check_ins"
+	const RETURNS := "third_year_returns"
+	const PHONE := "arc_hyunsu_lifeline_call"
+	const ECHO := "arc_daeun_later_echo"
+	const TOGETHER := "arc_daeun_year3_together"
+	const PHOTO := "arc_daeun_year3_apart"
+	const MOVE := "callback_daeun_deferred_silence"
+	var prior := [GameState.flags, GameState.inventory, GameState.mental, GameState.deferred_events,
+		GameState.event_log, GameState.story_facts, GameState.turn]
+	var flags := {"hyunsu_reconnected": true}
+	GameState.flags = flags
+	GameState.inventory = [{"id":"artifact_hyunsu_card","quantity":0}]
+	GameState.mental = 35
+	GameState.deferred_events = []
+	GameState.event_log = []
+	GameState.story_facts = {"scenes":{}}
+	GameState.turn = 144
+	_expect(SCHEDULE.pick(FRIENDS, 145, flags), "", "empty card stack")
+	GameState.inventory[0].quantity = 1
+	_expect(SCHEDULE.pick(FRIENDS, 144, flags), "", "before the first phone week")
+	_expect(SCHEDULE.pick(FRIENDS, 145, flags), PHONE, "mental 35 with the card")
+	GameState.mental = 36
+	_expect(SCHEDULE.pick(FRIENDS, 145, flags), "", "above the threshold")
+	GameState.mental = 34
+	flags.hyunsu_reconnected = false
+	_expect(SCHEDULE.pick(FRIENDS, 145, flags), "", "card without renewed contact")
+	flags.hyunsu_reconnected = true
+	flags.arc_final_stretch_seen = true
+	flags.arc_daeun_04_seen = true
+	_expect(SCHEDULE.pick(FRIENDS, 192, flags), PHONE, "before the final year")
+	_expect(SCHEDULE.pick(FRIENDS, 193, flags), ECHO, "store memory before the call")
+	flags.arc_daeun_04_seen = false
+	flags.arc_daeun_ghost_seen = true
+	flags.arc_daeun_year5_apart_seen = true
+	GameState.event_log = [{"event_id":"arc_daeun_year5_apart","turn":193}]
+	_expect(SCHEDULE.pick(FRIENDS, 200, flags), PHONE, "crossing only seven weeks ago")
+	_expect(SCHEDULE.pick(FRIENDS, 201, flags), ECHO, "eight weeks since the crossing")
+	flags.arc_daeun_later_echo_seen = true
+	flags.arc_hyunsu_lifeline_call_seen = true
+	_expect(SCHEDULE.pick(FRIENDS, 202, flags), "", "both already seen")
+
+	flags.clear()
+	flags.daeun_close_bond = true
+	_expect(SCHEDULE.pick(RETURNS, 99, flags), "", "before second anniversary")
+	_expect(SCHEDULE.pick(RETURNS, 100, flags), TOGETHER, "still close")
+	flags.arc_jiyeon_epilogue_seen = true
+	_expect(SCHEDULE.pick(RETURNS, 100, flags), "arc_jiyeon_year3", "prior Jiyeon call")
+	flags.erase("arc_jiyeon_epilogue_seen")
+	flags.daeun_let_her_go = true
+	_expect(SCHEDULE.pick(RETURNS, 121, flags), "", "wait for actual departure despite stale bond")
+	flags.arc_daeun_ghost_seen = true
+	_expect(SCHEDULE.pick(RETURNS, 120, flags), "", "undated older save")
+	_expect(SCHEDULE.pick(RETURNS, 121, flags), PHOTO, "undated fallback")
+	GameState.story_facts.scenes.arc_daeun_ghost = {"last_week":101,"choice":0}
+	GameState.deferred_events = [{"event_id":MOVE,"trigger_turn":110}]
+	_expect(SCHEDULE.pick(RETURNS, 125, flags), "", "late Busan message still queued")
+	GameState.deferred_events = []
+	flags[FLOW.STATE_KEY] = {"read_receipts":{"110":[{"event_id":MOVE,"turn":110}]}}
+	_expect(SCHEDULE.pick(RETURNS, 133, flags), "", "last news came after departure")
+	_expect(SCHEDULE.pick(RETURNS, 134, flags), PHOTO, "24 weeks after Busan message")
+	flags.arc_daeun_year3_apart_seen = true
+	_expect(SCHEDULE.pick(RETURNS, 135, flags), "", "already saw photo")
+	GameState.flags = prior[0]
+	GameState.inventory = prior[1]
+	GameState.mental = prior[2]
+	GameState.deferred_events = prior[3]
+	GameState.event_log = prior[4]
+	GameState.story_facts = prior[5]
+	GameState.turn = prior[6]
+
+
 func _check_hyunsu_recovery() -> void:
-	const SLOT := "hyunsu_recovery"
+	const SLOT := "friend_check_ins"
 	const EXAM := "arc_hyunsu_exam_fail"
 	const PIVOT := "hyunsu_pivot"
 	const REUNION := "hyunsu_reunion_later"
@@ -2579,7 +2652,7 @@ func _check_jiyeon_seoul() -> void:
 	const NEWS := "arc_jiyeon_year5_news"
 	var prior_cast := GameState.cast
 	var prior_flags := GameState.flags
-	var flags := {"arc_jiyeon_year4_call_seen": true}
+	var flags := {"arc_jiyeon_year4_call_seen": true, "arc_daeun_year3_together_seen": true}
 	GameState.flags = flags
 	GameState.cast = {}
 	_expect(SCHEDULE.pick(SLOT, 164, flags), "", "visit not yet open")

@@ -63,6 +63,7 @@ def name(key):
 
 def validate_conditions(conditions, where, *, alternative=False):
     require(isinstance(conditions, dict) and set(conditions) <= {
+        "max_mental", "has_item", "daeun_photo_ready", "daeun_recall_ready",
         *KEYS, *FILM_CHECKS, "week_after_choice", "can_upgrade_housing", "age", "job", "min_money", "max_money", "relationship", "hanbit_rescue",
         "first_line", "closed_visit", "full_run", "player_route", "tendency", "any_of", "unless_daeun_ended", "unless_sangchul_closed", "min_assets", "assets_below", "housing",
         "meta", "first_meeting", "after_meeting", "hanbit", "hanbit_requires", "meeting_receipt", "unless_read", "choice_receipt", "unmet",
@@ -71,7 +72,10 @@ def validate_conditions(conditions, where, *, alternative=False):
         "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
         "min_investment_skill", "unrealized_loss", "story_rule", "min_route_total", "orthodox_at_least_tied",
         "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
-    for field in ("week_after_choice", "after_flag_week", "unless_consumed", "unless_completed", "hanbit_requires"):
+    if "max_mental" in conditions:
+        limit = conditions["max_mental"]
+        require(type(limit) is int and 0 <= limit <= 100, where + " max_mental")
+    for field in ("has_item", "week_after_choice", "after_flag_week", "unless_consumed", "unless_completed", "hanbit_requires"):
         if field in conditions:
             require(name(conditions[field]), where + " " + field)
     for field in ("from_week", "through_week"):
@@ -83,7 +87,8 @@ def validate_conditions(conditions, where, *, alternative=False):
     for field in ("min_job_tenure", "max_job_tenure", "min_investment_skill", "min_route_total"):
         if field in conditions:
             require(type(conditions[field]) is int and conditions[field] >= 0, where + " " + field)
-    for field in (*FILM_CHECKS, "unless_daeun_ended", "unless_sangchul_closed", "unless_finale_locked", "unless_w220_reserved",
+    for field in (*FILM_CHECKS, "daeun_photo_ready", "daeun_recall_ready",
+                  "unless_daeun_ended", "unless_sangchul_closed", "unless_finale_locked", "unless_w220_reserved",
                   "can_upgrade_housing", "paid_job", "standard_pay_window",
                   "unrealized_loss", "story_rule", "unless_shared_home", "orthodox_at_least_tied"):
         if field in conditions:
@@ -337,7 +342,7 @@ def validate(table, main):
             < order.index("specialization_outcomes"),
             "resignation and asset milestone priority")
     require(order.index("exam_recovery") < order.index("specialization_outcomes")
-            < order.index("jaehyuk_consequences") < order.index("hyunsu_recovery")
+            < order.index("jaehyuk_consequences") < order.index("friend_check_ins")
             < order.index("second_year_memories") < order.index("third_year_memories")
             < order.index("fourth_year_opening") < order.index("fourth_year_pressures")
             < order.index("late_recovery") < order.index("final_half") < order.index("third_year_returns"),
@@ -453,6 +458,11 @@ def validate(table, main):
                     if "has_invitations" in condition:
                         require("fallback" not in row and condition is row["when"]
                                 and condition.get("free_week"), where + " unguarded invitation")
+                    for gate, target in (("daeun_photo_ready", "arc_daeun_year3_apart"),
+                                         ("daeun_recall_ready", "arc_daeun_later_echo")):
+                        if gate in condition:
+                            require(condition is row["when"] and row["id"] == target,
+                                    where + " invalid Daeun memory")
                     if "reunion_photo" in condition:
                         require(condition is row["when"] and row["id"] == "arc_y1_jaehyuk_photo_reply"
                                 and slot == "spring_meetings", where + " invalid photo reply")
@@ -514,6 +524,11 @@ def flag_reads():
                         for clause in rule_clauses(row["id"]):
                             if clause["path"].startswith("flags."):
                                 yield clause["path"][6:], f"story_rules.json [{slot}/{row['id']}]"
+                    if branch.get("daeun_recall_ready"):
+                        yield "arc_daeun_year5_apart_seen", f"story_schedule.json [{slot}/{row['id']}]"
+                    if branch.get("daeun_photo_ready"):
+                        for flag in ("daeun_let_her_go", "daeun_let_drift"):
+                            yield flag, f"story_schedule.json [{slot}/{row['id']}]"
                     if branch.get("unless_daeun_ended"):
                         for flag in sorted(DAEUN_EXITS):
                             yield flag, f"story_schedule.json [{slot}/{row['id']}]"
@@ -610,6 +625,33 @@ def legacy_pick(rows, state, *, father_passed=None, finale_locked=None):
             return False
         if "tendency" in c and c["tendency"] != getattr(state, "tendency_realized", ""):
             return False
+        # The old spine traces do not simulate mental changes. A missing
+        # reading is not evidence for a low-mental event.
+        if "max_mental" in c and (getattr(state, "mental", None) is None or state.mental > c["max_mental"]):
+            return False
+        if "has_item" in c and not state.has_item(c["has_item"]):
+            return False
+        # A trace without visit history cannot decide a dated memory. An
+        # empty history on an old save is different: the week-121 fallback applies.
+        if c.get("daeun_photo_ready") or c.get("daeun_recall_ready"):
+            if getattr(state, "visit_dates", None) is None:
+                return False
+        if c.get("daeun_recall_ready") and state.flags.get("arc_daeun_year5_apart_seen"):
+            crossing = state.visit_dates.get("arc_daeun_year5_apart", 0)
+            if crossing and state.t < crossing + 8:
+                return False
+        if c.get("daeun_photo_ready"):
+            move = "callback_daeun_deferred_silence"
+            if state.has_deferred_event(move):
+                return False
+            departure = "arc_daeun_05_breaking"
+            if state.flags.get("daeun_let_her_go"):
+                departure = "arc_daeun_ghost"
+            elif state.flags.get("daeun_let_drift"):
+                departure = "arc_daeun_05_uncertain"
+            news = max(state.visit_dates.get(departure, 0), state.visit_dates.get(move, 0))
+            if state.t < (news + 24 if news > 0 else 121):
+                return False
         if c.get("unless_daeun_ended") and any(state.flags.get(k) for k in DAEUN_EXITS):
             return False
         if c.get("unless_sangchul_closed") and any(state.flags.get(k) for k in SANGCHUL_CLOSED):

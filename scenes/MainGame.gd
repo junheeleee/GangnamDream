@@ -9327,23 +9327,10 @@ func _next_arc_id(
 	var jaehyuk_consequences := STORY_SCHEDULER.pick("jaehyuk_consequences", t, f)
 	if not jaehyuk_consequences.is_empty():
 		return jaehyuk_consequences
-	if t >= 193 \
-			and f.get("arc_final_stretch_seen", false) \
-			and (f.get("arc_daeun_04_seen", false) or f.get("arc_daeun_ghost_seen", false)) \
-			and not f.get("arc_daeun_later_echo_seen", false) \
-			and VISITS.daeun_recall_ready(VISITS.DA_STORE_MEMORY, t):
-		return "arc_daeun_later_echo"
 
-	var hyunsu_recovery := STORY_SCHEDULER.pick("hyunsu_recovery", t, f)
-	if not hyunsu_recovery.is_empty():
-		return hyunsu_recovery
-
-	# [유물 해금] 현수 명함 × 극도로 지친 Y4~Y5 — 연락해도 되는 사람
-	if t >= 145 and f.get("hyunsu_reconnected", false) \
-			and GameState.mental <= 35 \
-			and GameState.has_item("artifact_hyunsu_card") \
-			and not f.get("arc_hyunsu_lifeline_call_seen", false):
-		return "arc_hyunsu_lifeline_call"
+	var friend_check_ins := STORY_SCHEDULER.pick("friend_check_ins", t, f)
+	if not friend_check_ins.is_empty():
+		return friend_check_ins
 
 	# 8구간. 청첩장과 생일이 겹치면 청첩장이 먼저다.
 	var second_year := STORY_SCHEDULER.pick("second_year_memories", t, f)
@@ -9381,24 +9368,6 @@ func _next_arc_id(
 	if not returning.is_empty():
 		return returning
 
-	# 김다은 Year 3 — 함께 2주년 (함께 궤적)
-	if t >= 100 and not VISITS.daeun_ended() and (f.get("daeun_close_bond", false) or f.get("daeun_together_path", false)) \
-			and not f.get("arc_daeun_year3_together_seen", false):
-		return "arc_daeun_year3_together"
-	# 김다은 Year 3 — 결혼 소식 (이별 궤적)
-	var daeun_apart_path: bool = bool(f.get("daeun_let_her_go", false)) \
-			or f.get("daeun_breakup_accepted", false) \
-			or f.get("daeun_let_drift", false) \
-			or f.get("daeun_breakup_begged", false)
-	var daeun_apart_departure_seen: bool = bool(f.get("arc_daeun_ghost_seen", false)) \
-			or f.get("daeun_breakup_accepted", false) \
-			or f.get("daeun_let_drift", false) \
-			or f.get("daeun_breakup_begged", false)
-	if t >= 100 and daeun_apart_path \
-			and daeun_apart_departure_seen \
-			and not f.get("arc_daeun_year3_apart_seen", false) \
-			and VISITS.daeun_photo_ready(t):
-		return "arc_daeun_year3_apart"
 	# ── 다은 특별 스토리 「시골의 이틀」 (7-A, Y3 이후 여름) ──
 	# 임계 시점을 놓쳐도 다음 여름으로 이월하며, 시작된 이틀은 월 경계와 무관하게 마친다.
 	var hometown_arc_id := _hometown_special_arc_id(t, f)
