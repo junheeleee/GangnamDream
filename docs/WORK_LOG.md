@@ -2,7 +2,7 @@
 
 ## 2026-12-25
 
-- [상철 거래·회상·주말·첫인사](queue_archive/ORDER-731-TITLES.md)
+- [직업 인계·후일담·이름표](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-24
 
