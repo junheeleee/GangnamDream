@@ -2,7 +2,7 @@
 
 ## 2026-12-25
 
-- [상철·주말·결말·첫인사·문장](queue_archive/ORDER-731-TITLES.md)
+- [상철 거래·회상·주말·첫인사](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-24
 
