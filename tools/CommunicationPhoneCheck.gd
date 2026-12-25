@@ -27,7 +27,7 @@ func _run() -> void:
 	LocaleManager.language = original_language
 	LocaleManager.language_changed.emit(original_language)
 	if _failures.is_empty():
-		print("COMMUNICATION_PHONE_NARRATIVE_NAME_CHECK_OK locales=5 aliases=4 custom=7 formal=4/mixed2+1 source=actual ui=full state=inert")
+		print("COMMUNICATION_PHONE_NARRATIVE_NAME_CHECK_OK locales=5 aliases=4 custom=7 formal=event+insert mixed=given+full source=actual ui=full state=inert")
 		print(
 			"COMMUNICATION_PHONE_CHECK_OK geometry=1280x800/392+960x600/320 "
 			+ "frame=flagship/portrait/90deg reveal=right_slide/reduced_static "
@@ -107,6 +107,8 @@ func _check_formal_name_sources(language: String, full: String, given: String) -
 		{"id": "arc_daeun_01_meet", "field": "result_text", "choice": 0, "full": 1, "given": 0},
 		{"id": "arc_y1_daeun_second_crossing", "field": "description", "full": 1, "given": 0},
 		{"id": "arc_y2_twenty_message", "field": "result_text", "choice": 0, "full": 1, "given": 0},
+		{"id": "arc_y2_twenty_message", "field": "result_text", "choice": 1, "full": 1, "given": 0},
+		{"id": "arc_y2_twenty_bus", "field": "result_text", "choice": 0, "full": 1, "given": 0},
 		{"id": "arc_y2_twenty_bus", "field": "result_text", "choice": 2, "full": 1, "given": 0},
 		{"id": "v2_daeun_return_after_distance", "field": "text", "choice": 0, "full": 1, "given": 0},
 		{"id": "arc_temptation_fallout", "field": "description", "full": 0 if language == "zh-CN" else 1, "given": 2 if language == "zh-CN" else 1},
