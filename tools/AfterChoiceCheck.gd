@@ -36,6 +36,7 @@ func _ready() -> void:
 	_continuity()
 	_saturday_and_bell()
 	_promises()
+	_weekly_names()
 	_routes()
 	_work()
 	await _release_audio_for_exit()
@@ -313,6 +314,34 @@ func _work() -> void:
 			GameState.flags.job_started_turn = 225
 			_expect(JOB.label(key, 0) == expected, "rehire changed signed choice " + follow)
 			_expect(JOB.YEARS._thread(id) == "" and JOB.YEARS.extra(id + "_end0") != AFTER.text(follow + "_end0"), "changed employer")
+
+
+func _weekly_names() -> void:
+	var previous := LocaleManager.language
+	for code in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(code)
+		var given := LocaleManager.localize_story_player_name(LocaleManager.DEFAULT_NAME_KO)
+		var full := LocaleManager.localize_player_name(LocaleManager.DEFAULT_NAME_KO)
+		for player in [LocaleManager.DEFAULT_NAME_KO, "봄{name}", "별{signature}"]:
+			GameState.start_new_game()
+			GameState.player_name = player
+			var contact: String = full if player == LocaleManager.DEFAULT_NAME_KO else player
+			var subject: String = given if player == LocaleManager.DEFAULT_NAME_KO else player
+			GameState.turn = 50
+			GameState.event_log.append(_applied(AFTER.REUNION.FIRST, 50, 0))
+			var reply := AFTER.commit(50, "cup", 0)
+			var start := reply.find(contact)
+			_expect(start >= 0 and reply.find(subject, start + contact.length()) >= 0, "Army contact and narration " + code)
+			_cold_load()
+			GameState.turn = 103
+			_expect(contact in AFTER.scene(103).get("text", ""), "saved caller " + code)
+	LocaleManager.set_language("ko")
+	GameState.start_new_game()
+	GameState.player_name = "소라"
+	_expect("소라가 가리킨" in AFTER.text("cup") and "소라는" in AFTER.text("rice_end"), "weekly particles")
+	_expect("소라에게" in AFTER.text("birthday") and "소라한테" in AFTER.text("name"), "indirect address")
+	LocaleManager.set_language(previous)
+	GameState.start_new_game()
 
 
 func _routes() -> void:

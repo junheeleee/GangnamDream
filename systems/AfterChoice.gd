@@ -22,7 +22,15 @@ const OCTOBER := {"sound": "tune", "commute": "cross", "counter": "counter", "ph
 
 
 static func text(key: String) -> String:
-	return LINES.data[key][LocaleManager.language]
+	var template: String = LINES.data[key][LocaleManager.language]
+	if not template.contains("{signature}"):
+		return LocaleManager.format_story_player_name(template, GameState.player_name) if template.contains("{name}") else template
+	# The saved Army contact uses the full name. Format the prose on either
+	# side first, so tokens in a player's name never get expanded again.
+	var parts := template.split("{signature}")
+	for i in parts.size():
+		parts[i] = LocaleManager.format_story_player_name(parts[i], GameState.player_name)
+	return LocaleManager.localize_player_name(GameState.player_name).join(parts)
 
 
 static func _passage(key: String) -> String:
