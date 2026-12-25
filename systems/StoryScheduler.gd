@@ -240,6 +240,8 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	if conditions.get("unless_daeun_ended", false) and VISITS.daeun_ended():
 		return false
+	if conditions.get("unless_sangchul_closed", false) and VISITS.any_flag(VISITS.SANGCHUL_CLOSED, flags):
+		return false
 	if conditions.has("any_of"):
 		var matched := false
 		for branch: Dictionary in conditions.any_of:

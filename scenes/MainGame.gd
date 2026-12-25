@@ -9192,6 +9192,7 @@ func _next_arc_id(
 
 	# ── 임상철 인간적 면 — 아들 전화 이후 빈틈 (네트워크 이벤트 이후) ──
 	if t >= 65 and f.get("arc_sangchul_03_seen", false) \
+			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
 			and not f.get("arc_sangchul_offguard_seen", false):
 		return "arc_sangchul_offguard"
 
@@ -9245,11 +9246,13 @@ func _next_arc_id(
 
 	# ── 임상철 정선 카지노 초대 — 커피(02) 이후, 자금 300만 이상이면 초대 가능 ──
 	if t >= 76 and f.get("arc_sangchul_02_seen", false) \
+			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
 			and GameState.money >= 3_000_000 \
 			and not f.get("arc_sangchul_casino_seen", false):
 		return "arc_sangchul_casino_invite"
 	# ── 임상철×지연 교차점 — 두 세계의 충돌 ──
 	if t >= 124 and f.get("arc_jiyeon_offer_seen", false) \
+			and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
 			and f.get("arc_sangchul_03_seen", false) \
 			and not f.get("arc_sangchul_jiyeon_reveal_seen", false):
 		return "arc_sangchul_jiyeon_reveal"
@@ -9593,6 +9596,7 @@ func _next_arc_id(
 			return "arc_y3_ledger_kept"
 		# B2 — 상철이 더 안쪽 방으로 (중반: t128~)
 		if t >= 128 and (f.get("used_sangchul_knowingly", false) or f.get("sangchul_truth_known", false)) \
+				and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
 				and not GameState.has_deferred_event("arc_y3_sangchul_deeper_room") \
 				and not f.get("arc_y3_sangchul_deeper_room_seen", false):
 			return "arc_y3_sangchul_deeper_room"

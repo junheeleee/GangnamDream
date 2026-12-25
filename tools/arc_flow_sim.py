@@ -757,6 +757,7 @@ def relationship_ready(S, step, bereaved):
 class VisitFacts:
     """Live evidence in the two modeled traces. Real save migration runs in Godot."""
     daeun_exits = story_schedule.DAEUN_EXITS
+    SANGCHUL_CLOSED = story_schedule.SANGCHUL_CLOSED
     jiyeon_exits = story_schedule.gd_flag_list("systems/StoryVisits.gd", "J_END")
 
     def __init__(self, state):
@@ -764,6 +765,10 @@ class VisitFacts:
 
     def daeun_ended(self):
         return any(self.state.flags.get(k) for k in self.daeun_exits)
+
+    @staticmethod
+    def any_flag(keys, flags):
+        return any(flags.get(k) for k in keys)
 
     def busan(self, week):
         opening = self.state.dates.get("arc_jiyeon_year5_return")
