@@ -1768,6 +1768,15 @@
       ],
       "include_on_change": [
         {
+          "paths": [
+            "content/events*/arc_drama.json", "content/events*/arc_events.json",
+            "content/events*/arc_daeun.json", "content/events*/jiyeon_twenty.json",
+            "content/events*/hidden_events.json", "content/events*/core_loop_v2_events.json",
+            "content/events*/daeun_store.json"
+          ],
+          "tools": ["tools/CommunicationPhoneCheck.tscn"]
+        },
+        {
           "paths": ["content/events*/arc_hyunsu.json", "content/events*/arc_midgame.json"],
           "tools": ["tools/run_story_background_context_check.py", "tools/ManualSaveCheck.tscn"]
         },
@@ -1894,6 +1903,9 @@
     },
     {
       "id": "order126-story-demo-candidate",
+      "include_on_change": [
+        {"paths": ["autoloads/LocaleManager.gd"], "tools": ["tools/CommunicationPhoneCheck.tscn"]}
+      ],
       "paths": [
         "playtests/order124/StoryChoiceM1M6Playtest.gd",
         "playtests/order124/StoryChoiceM1M6Playtest.gd.uid",
@@ -4412,6 +4424,17 @@
         "scenes/CommunicationPhone.gd.uid",
         "scenes/MainGame.gd",
         "systems/DemoCoreLoopV2.gd",
+        "autoloads/LocaleManager.gd",
+        "autoloads/DataRegistry.gd",
+        "systems/YearOneFilm.gd",
+        "locale/year_one_continuity.json",
+        "content/events*/arc_drama.json",
+        "content/events*/arc_events.json",
+        "content/events*/arc_daeun.json",
+        "content/events*/jiyeon_twenty.json",
+        "content/events*/hidden_events.json",
+        "content/events*/core_loop_v2_events.json",
+        "content/events*/daeun_store.json",
         "autoloads/GameState.gd",
         "content/meta/demo_core_loop_v2.json",
         "assets/ui/phone/phone_frame_flagship.png",
