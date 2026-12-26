@@ -798,7 +798,7 @@ def evalconds(conds, S):
             slot, expected = r
             if story_schedule.legacy_pick(slots[slot], S,
                                           father_passed=father_death_is_monotonic(S),
-                                          local_partner=VisitFacts(S).local_partner,
+                                          local_partner=lambda week: VisitFacts(S).local_partner(week),
                                           finale_locked=chapter5_finale_holds_ending(S)) != expected:
                 return False
             continue
