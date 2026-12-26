@@ -3070,10 +3070,10 @@ func _check_w240_general_signature_alignment() -> void:
 		"W240 general write asset must own exactly c0/c1")
 	var later_signature_clauses := {
 		"ko": "그 시각을 적고 아래에 자기 이름을 썼다.",
-		"en": "He wrote the time and signed his name beneath it.",
+		"en": "He noted the time and signed his name below it.",
 		"ja": "その時刻を書き、下に自分の名前を書いた。",
-		"zh-CN": "记下那个时间，在下面写上自己的名字。",
-		"zh-TW": "他記下那個時間，在下面寫上自己的名字。",
+		"zh-CN": "他写下时间，在下面写上自己的名字。",
+		"zh-TW": "他寫下時間，在下面寫上自己的名字。",
 	}
 	for choice_key: String in ["0", "1"]:
 		var raw_locales: Variant = anchors.get(choice_key, {})

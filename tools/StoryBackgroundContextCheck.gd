@@ -20027,7 +20027,9 @@ func _play_w234_case(language: String, choice_index: int) -> void:
 	GameState.prepare_chapter5_finale_route_entry()
 	GameState.record_chapter5_finale_choice("arc_y5_general_father_legacy_voice_exact", 1)
 	GameState.turn = 229
-	GameState.record_chapter5_finale_choice("arc_y5_general_debt_memory_voice_exact", 0)
+	# Exercise both prior receipts across the two exits.
+	var debt_choice := choice_index
+	GameState.record_chapter5_finale_choice("arc_y5_general_debt_memory_voice_exact", debt_choice)
 	GameState.turn = 234
 	GameState.year = 2030
 	GameState.month = 11
@@ -20049,6 +20051,16 @@ func _play_w234_case(language: String, choice_index: int) -> void:
 	await _wait_stable()
 	if str((_story.get("_current") as Dictionary).get("id", "")) != W234_SUMMIT:
 		_fail("W234 genuine choice surface was unavailable")
+		return
+	var authored: Dictionary = DataRegistry.find_event(W234_SUMMIT)
+	var body := str(authored.get("description", ""))
+	var rows: Array = authored.get("chapter5_finale_reads", {}).get("texts", [])
+	if body.count("[[c5read:0]]") != 1 or rows.size() != 1 or rows[0].size() != 2:
+		_fail("W234 expected one slot and both W229 replies")
+		return
+	var expected := body.replace("[[c5read:0]]", str(rows[0][debt_choice]))
+	if not _m23_same_prose(_story.get("_paragraphs"), str(_story.call("_fmt", expected))):
+		_fail("W234 did not display the selected W229 reply in its original position")
 		return
 	for _page in range((_story.get("_paragraphs") as Array).size()):
 		await _finish_page()
