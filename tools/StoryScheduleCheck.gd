@@ -69,6 +69,7 @@ func _ready() -> void:
 	_check_final_half()
 	_check_third_year_returns()
 	_check_minseo_meetings()
+	_check_jiyeon_records()
 	_check_late_year_reactions()
 	_check_third_year_reactions()
 	_check_fourth_year_reactions()
@@ -2783,6 +2784,35 @@ func _check_fourth_year_reactions() -> void:
 	GameState.human_weeks_total = prior_human
 	GameState.grind_streak_weeks = prior_streak
 	GameState.turn = prior_turn
+
+
+func _check_jiyeon_records() -> void:
+	const SLOT := "jiyeon_records"
+	const ARTICLE := "arc_jiyeon_father_records"
+	var previous := GameState.cast
+	GameState.cast = {}
+	var flags := {"arc_sangchul_jiyeon_reveal_seen": true, "sangchul_truth_known": true}
+	_expect(SCHEDULE.pick(SLOT, 99, flags), "", "before the article")
+	for key in flags:
+		var missing := flags.duplicate()
+		missing.erase(key)
+		_expect(SCHEDULE.pick(SLOT, 100, missing), "", "missing fact " + key)
+	if not GameState.cast.is_empty():
+		errors.append("article created Jiyeon before both facts were known")
+	flags.arc_jiyeon_father_records_seen = true
+	_expect(SCHEDULE.pick(SLOT, 100, flags), "", "old save with article already seen")
+	if not GameState.cast.has("jiyeon"):
+		errors.append("article must read affinity before testing its seen flag")
+	GameState.cast.jiyeon = {"affinity": 40}
+	_expect(SCHEDULE.pick(SLOT, 100, flags), "", "no repeated article at the threshold")
+	flags.erase("arc_jiyeon_father_records_seen")
+	for week: int in [100, 145, 160, 193, 196, 200, 240]:
+		GameState.cast.jiyeon.affinity = 39
+		_expect(SCHEDULE.pick(SLOT, week, flags), "", "not close enough")
+		GameState.cast.jiyeon.affinity = 40
+		_expect(SCHEDULE.pick(SLOT, week, flags), ARTICLE, "article at threshold")
+	_expect(SCHEDULE.reserved(SLOT, 99, flags), "", "article cannot reserve the previous week")
+	GameState.cast = previous
 
 
 func _check_minseo_meetings() -> void:

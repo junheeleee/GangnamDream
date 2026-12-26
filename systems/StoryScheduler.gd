@@ -341,11 +341,13 @@ static func _relationship_matches(relation: Dictionary) -> bool:
 	# last alternative, after flags that used to short-circuit the getter.
 	if relation.get("read_stage", false):
 		return GameState.get_cast_stage(relation.person) in relation.stages
-	# The shop reads here, after its prerequisites. The presale reads earlier.
+	# The shop and the newspaper article initialize missing cast data after
+	# their prerequisites but before the seen flag. The presale reads earlier.
 	var shop: bool = relation.get("shop_invitation", false)
 	var person: Dictionary = GameState.cast.get(relation.person, {})
 	if relation.has("min_affinity"):
-		var affinity: int = GameState.get_cast_affinity(relation.person) if shop else int(person.get("affinity", 0))
+		var read_affinity: bool = shop or relation.get("read_affinity", false)
+		var affinity := GameState.get_cast_affinity(relation.person) if read_affinity else int(person.get("affinity", 0))
 		if affinity < relation.min_affinity:
 			return false
 	if relation.has("stages") and person.get("stage", "unknown") not in relation.stages:

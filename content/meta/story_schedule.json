@@ -328,6 +328,9 @@
       {"id":"arc_minseo_01_meet","weeks":[145,null],"priority":10,"when":{"none":["arc_minseo_01_seen"]}},
       {"id":"arc_minseo_02_real","weeks":[160,null],"priority":20,"when":{"all":["arc_minseo_01_seen"],"none":["arc_minseo_02_seen"]}}
     ],
+    "jiyeon_records": [
+      {"id":"arc_jiyeon_father_records","weeks":[100,null],"priority":10,"when":{"all":["arc_sangchul_jiyeon_reveal_seen","sangchul_truth_known"],"relationship":{"person":"jiyeon","min_affinity":40,"read_affinity":true},"none":["arc_jiyeon_father_records_seen"]}}
+    ],
     "late_year_reactions": [
       {"id":"arc_y2_sangchul_first_favor","weeks":[74,95],"priority":10,
        "when":{"all":["entered_network"],"none":["sangchul_truth_known","arc_y2_sangchul_first_favor_seen"]}},
