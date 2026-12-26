@@ -17,11 +17,11 @@
   {
     "id": "holdem_read_people",
     "title": "Read People, Not Cards",
-    "description": "A man pushed his chips forward and looked down.\n\n“Think he's bluffing?” A spectator nudged him.",
+    "description": "A man pushed his chips forward and looked down.\n\n“Think he's bluffing?”\nA spectator nudged him.",
     "choices": [
       {
         "text": "“Yeah. He won't look up.”",
-        "result_text": "He turned over two aces. The spectator laughed. So did he."
+        "result_text": "He turned over two aces.\nThe spectator laughed. So did he."
       },
       {
         "text": "“I'd watch another hand first.”",

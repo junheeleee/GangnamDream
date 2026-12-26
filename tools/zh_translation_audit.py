@@ -9925,6 +9925,16 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
             errors.append("cafe masked phone number missing, repeated or misplaced")
         else:
             english_target = target.replace("010-XXXX", "010", 1)
+    if key == "events:holdem_read_people:/choices/0/result_text" and "에이스 두 장" in source:
+        # Only the pair on the reveal line denotes a card rank. Keep the
+        # spectator's reaction and any other Latin tokens under normal checks.
+        pair = "兩張A" if lang == "zh-TW" else "两张A"
+        reveal, _, reaction = target.partition("\n")
+        rank = re.search(rf"(?<![0-9一二三四五六七八九十]){pair}(?![a-zA-Z0-9])", reveal)
+        if not rank or target.count(pair) != 1 or not reaction.strip():
+            errors.append("holdem reveal must show two aces before the spectator reaction")
+        else:
+            english_target = target.replace(pair, pair[:-1], 1)
     errors.extend(_untranslated_english_errors(source, english_target, catalog=catalog_context))
     return list(dict.fromkeys(errors))
 

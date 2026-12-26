@@ -8392,6 +8392,29 @@ class ExchangeTests(unittest.TestCase):
                 patch.object(tool, "read_json", return_value=ledger):
             return tool.committed_receipts(Path("/unused"), inventory or self.inventory, locale)
 
+    def test_repository_translation_receipts_resolve_to_current_leaf_ids(self):
+        # The loader checks the whole multilingual ledger before returning one locale.
+        # A retired UI string must not block reading unrelated event translations.
+        self.assertTrue(tool.committed_receipts(tool.ROOT, tool.collect(), tool.LOCALES[0]))
+
+    def test_holdem_pair_of_aces_in_result(self):
+        source = "남자가 카드를 뒤집었다. 에이스 두 장.\n옆에서 웃음이 터졌다. 나도 따라 웃었다."
+        leaf = tool.Leaf("events", "holdem_read_people", "content/events/holdem_events.json",
+                         ("choices", 0, "result_text"), source, "events")
+        other = tool.Leaf("events", leaf.owner, leaf.source_path,
+                          ("choices", 1, "result_text"), source, "events")
+        for lang, pair, rest in (("zh-CN", "两张A", "旁边的人笑了，我也笑了。"),
+                                 ("zh-TW", "兩張A", "旁邊的人笑了，我也笑了。")):
+            target = f"他翻出{pair}。\n{rest}"
+            with self.subTest(lang=lang):
+                self.assertEqual(tool.translation_errors(leaf, lang, target), [])
+                self.assertTrue(tool.translation_errors(other, lang, target))
+                for bad in (pair[:-1] + "K", pair + "X", "三" + pair[1:], "一对", pair + pair):
+                    self.assertTrue(tool.translation_errors(leaf, lang, target.replace(pair, bad)), bad)
+                for bad in (target.replace("\n", ""), target + " A", target + " untranslated",
+                            f"{rest}\n他翻出{pair}。"):
+                    self.assertTrue(tool.translation_errors(leaf, lang, bad), bad)
+
     def test_committed_receipt_portable_and_locale_isolated(self):
         ledger = self.ledger()
         self.assertEqual(self.read_ledger(ledger)[self.leaf.id],
