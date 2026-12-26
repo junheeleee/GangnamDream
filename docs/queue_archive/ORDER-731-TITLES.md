@@ -2515,3 +2515,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 3. 112주에 병원에 못 갔다고 말하고 전화를 끊은 뒤에는 통화 표시를 닫는다. 다섯 언어에서 연락 방법 셋과 답 셋을 조합한 45건을 저장 복원까지 확인했다. 234주에는 229주의 답이 `[[c5read:0]]` 자리에 들어가는지 실제 표시 문단까지 대조하는 검사를 추가했다.
 4. 한국어 외 네 언어에서 유리문이 닫히는 문장에 배경과 거리 소리가 바뀌는 시점을 맞췄다. 240주에는 수첩에 순자산을 적는 동작 뒤에 결과를 검사한다. 펜 소리 일곱 곳과 뒤따르는 서명 문구 세 곳을 맞추고 다섯 언어의 두 선택 모두 확인했다.
 5. Godot 화면 구성 검사에서 19번 145가지 경우의 본문과 결과 885쪽을 1280×800으로 확인했다. 234·240주에 앞선 선택을 불러온 40건이 포함된다. 관련 검사 146개 통과. 근거는 `build/schedule731/rare119`의 `verified.log`, `run2/stdout`, `call.log`, `post/run_story_background_context_check.py`, `ink2.log`, `impact-receipts.json`이다. 새 정본 규칙은 없다.
+
+### 2026-12-26 [~] 착수 · 교정 20과 무작위 카드 노출 경로
+
+- e135d92d9의 교정 19와 20을 대조하고 다은의 서명 장면 본문과 결과, 234주 회상 자리와 아버지 전화 인용 두 곳을 확인한다. 새 본편의 무작위 추첨과 직접 호출을 구분해 확인한다.
+- 만지는 파일은 다섯 언어 사건의 arc_addiction_recovery, arc_chapter_themes, arc_daeun_married, arc_events, arc_h2_beats, arc_pre_ending, arc_year3_drama, callback_events_5, drama_events, investment_events, life_events, racetrack_events과 번역 원장, 분량 기준표, 등급 목록 및 보고서, 관련 화면·검사와 진행 기록이다. 무작위 카드를 다시 켜지 않는다.
