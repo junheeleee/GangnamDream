@@ -284,6 +284,13 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 			return false
 	if conditions.has("min_grind_streak_weeks") and GameState.grind_streak_weeks < conditions.min_grind_streak_weeks:
 		return false
+	# 한 주에 두 활동을 다 했다면 양쪽 누계에 각각 한 주가 들어간다.
+	if conditions.has("min_money_weeks") and GameState.money_weeks_total < conditions.min_money_weeks:
+		return false
+	if conditions.has("min_human_weeks") and GameState.human_weeks_total < conditions.min_human_weeks:
+		return false
+	if conditions.has("max_human_weeks") and GameState.human_weeks_total > conditions.max_human_weeks:
+		return false
 	if conditions.has("min_investment_skill") and GameState.investment_skill < conditions.min_investment_skill:
 		return false
 	if conditions.get("unrealized_loss", false):

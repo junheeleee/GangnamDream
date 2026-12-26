@@ -68,6 +68,7 @@ func _ready() -> void:
 	_check_final_half()
 	_check_third_year_returns()
 	_check_late_year_reactions()
+	_check_third_year_reactions()
 	_check_first_and_busan_calls()
 	_check_jiyeon_seoul()
 	_check_paper_cup()
@@ -2615,6 +2616,70 @@ func _check_late_year_reactions() -> void:
 	if GameState.grind_streak_weeks != 4:
 		errors.append("checking a late-year reaction changed the streak")
 	GameState.grind_streak_weeks = prior_streak
+
+
+func _check_third_year_reactions() -> void:
+	const SLOT := "late_year_reactions"
+	const GRIND := "arc_y3_ledger_grind"
+	const KEPT := "arc_y3_ledger_kept"
+	const ROOM := "arc_y3_sangchul_deeper_room"
+	const VERDICT := "arc_y3_hyunsu_verdict"
+	const VISITS := preload("res://systems/StoryVisits.gd")
+	var prior_money := GameState.money_weeks_total
+	var prior_human := GameState.human_weeks_total
+	var prior_pending := GameState.deferred_events
+	GameState.deferred_events = []
+	var flags := {"arc_intro_hyunsu_seen":true, "arc_y2_hyunsu_night_bus_seen":true, "sangchul_truth_known":true}
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	GameState.money_weeks_total = 29
+	GameState.human_weeks_total = 8
+	_expect(SCHEDULE.pick(SLOT, 122, flags), "", "below the money threshold")
+	GameState.money_weeks_total = 30
+	_expect(SCHEDULE.pick(SLOT, 121, flags), "", "before either ledger")
+	_expect(SCHEDULE.pick(SLOT, 122, flags), GRIND, "both ledger limits are inclusive")
+	_expect(SCHEDULE.select(rows, 140, flags), GRIND, "ledger before the room and verdict")
+	_expect(SCHEDULE.pick(SLOT, 141, flags), "", "third-year window closed")
+	flags.arc_y3_ledger_grind_seen = true
+	_expect(SCHEDULE.pick(SLOT, 122, flags), "", "first ledger already read")
+	flags.erase("arc_y3_ledger_grind_seen")
+	for weeks in [9, 19]:
+		GameState.human_weeks_total = weeks
+		_expect(SCHEDULE.pick(SLOT, 127, flags), "", "neither ledger and no early invitation")
+	GameState.human_weeks_total = 20
+	_expect(SCHEDULE.pick(SLOT, 122, flags), KEPT, "first kept ledger week")
+	_expect(SCHEDULE.select(rows, 140, flags), KEPT, "kept ledger also wins both ties")
+	flags.arc_y3_ledger_kept_seen = true
+	_expect(SCHEDULE.pick(SLOT, 128, flags), ROOM, "truth known")
+	flags.erase("sangchul_truth_known")
+	_expect(SCHEDULE.pick(SLOT, 132, flags), "", "neither reason and no early verdict")
+	flags.used_sangchul_knowingly = true
+	_expect(SCHEDULE.select(rows, 140, flags), ROOM, "used Sangchul before verdict")
+	for closed in VISITS.SANGCHUL_CLOSED:
+		flags[closed] = true
+		_expect(SCHEDULE.pick(SLOT, 133, flags), VERDICT, "skip contact after " + closed)
+		flags.erase(closed)
+	for due in [132, 133, 141]:
+		GameState.deferred_events = [{"event_id":ROOM, "trigger_turn":due}]
+		_expect(SCHEDULE.pick(SLOT, 133, flags), VERDICT, "pending invitation stays reserved")
+		_expect(str(GameState.deferred_events.size()), "1", "do not consume an invitation")
+	GameState.deferred_events = [{"event_id":GRIND, "trigger_turn":133}]
+	_expect(SCHEDULE.pick(SLOT, 133, flags), ROOM, "other reservations do not close contact")
+	flags.arc_y3_sangchul_deeper_room_seen = true
+	_expect(SCHEDULE.pick(SLOT, 140, flags), VERDICT, "last week after the terminal call")
+	for needed in ["arc_intro_hyunsu_seen", "arc_y2_hyunsu_night_bus_seen"]:
+		flags[needed] = false
+		_expect(SCHEDULE.pick(SLOT, 133, flags), "", "requires " + needed)
+		flags[needed] = true
+	for blocked in ["hyunsu_passed", "hyunsu_pivoted", "arc_y3_hyunsu_verdict_seen"]:
+		flags[blocked] = true
+		_expect(SCHEDULE.pick(SLOT, 133, flags), "", "honor saved history " + blocked)
+		flags.erase(blocked)
+	if GameState.money_weeks_total != 30 or GameState.human_weeks_total != 20:
+		errors.append("reading the ledger changed the week totals")
+	GameState.money_weeks_total = prior_money
+	GameState.human_weeks_total = prior_human
+	GameState.deferred_events = prior_pending
 
 
 func _check_third_year_returns() -> void:

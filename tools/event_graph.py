@@ -132,7 +132,17 @@ def scheduled_sections():
                     label += " · 상철의 모임에 참여했고 아직 진실을 모르는 경우"
                 if "min_grind_streak_weeks" in when:
                     label += f" · 다은과 가까워진 뒤 돈에만 {when['min_grind_streak_weeks']}주 이상 연속으로 시간을 쓴 경우"
-                if "arc_intro_hyunsu_seen" in when.get("all", []):
+                if "min_money_weeks" in when:
+                    label += f" · 돈에 시간을 쓴 주가 총 {when['min_money_weeks']}주 이상"
+                if "max_human_weeks" in when:
+                    label += f" · 사람을 챙긴 주가 총 {when['max_human_weeks']}주 이하"
+                if "min_human_weeks" in when:
+                    label += f" · 사람을 챙긴 주가 총 {when['min_human_weeks']}주 이상"
+                if when.get("unless_sangchul_closed"):
+                    label += " · 상철의 사정을 알거나 그를 이용했고 아직 관계가 이어지는 경우"
+                if "arc_y2_hyunsu_night_bus_seen" in when.get("all", []):
+                    label += " · 현수와 막차 통화 후 합격이나 진로 전환 기록이 없을 때"
+                elif "arc_intro_hyunsu_seen" in when.get("all", []):
                     label += " · 현수와 처음 만난 뒤"
             if slot == "friend_check_ins":
                 if row["when"].get("daeun_recall_ready"):
