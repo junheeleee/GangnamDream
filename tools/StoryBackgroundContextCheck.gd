@@ -2341,7 +2341,7 @@ func _play_w112_phone(memory: int, choice: int, housing: String, capture: bool) 
 	for page in range(pages.size()):
 		await _finish_page()
 		var source := int(_story.call("_story_source_paragraph_index", page))
-		var connected := choice != 2 or source < 2
+		var connected := choice == 0 or source < 2
 		if int(_story.get("_para_index")) != page or not _w112_surface(background, connected) \
 				or not _w112_receipt(memory, choice, snapshot_before, false):
 			return false
@@ -9348,7 +9348,14 @@ func _w240_prepare_result(
 	_story.call("_on_choice", choice)
 	_story.set_process(false)
 	await _wait_stable()
-	return _w240_result_layout(choice) \
+	# Both choices open the notebook before the result text starts.
+	if not is_instance_valid(_story.get("_interaction_beat")):
+		_fail("W240 expected the final net-assets entry before the result")
+		return false
+	_story.call("_on_advance")
+	await _wait_stable()
+	return not is_instance_valid(_story.get("_interaction_beat")) \
+		and _w240_result_layout(choice) \
 		and GameState.chapter5_finale_receipt_matches(
 			W240_GENERAL_SACRIFICE, choice, 240) \
 		and _w240_surface("W240 prepared result", home_background, true) \
