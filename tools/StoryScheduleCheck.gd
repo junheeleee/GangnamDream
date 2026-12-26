@@ -67,6 +67,7 @@ func _ready() -> void:
 	_check_late_recovery()
 	_check_final_half()
 	_check_third_year_returns()
+	_check_late_year_reactions()
 	_check_first_and_busan_calls()
 	_check_jiyeon_seoul()
 	_check_paper_cup()
@@ -2572,6 +2573,48 @@ func _check_final_half() -> void:
 		var expected := SIX if six_due else ""
 		_expect(SCHEDULE.select(rows, week, {}, free), PEACE if peace_due else expected,
 				"peace precedes a missed stop at week %d" % week)
+
+
+func _check_late_year_reactions() -> void:
+	const SLOT := "late_year_reactions"
+	const FAVOR := "arc_y2_sangchul_first_favor"
+	const FACE := "arc_y2_worn_face"
+	const BUS := "arc_y2_hyunsu_night_bus"
+	var prior_streak := GameState.grind_streak_weeks
+	var flags := {"entered_network":true, "arc_intro_hyunsu_seen":true, "daeun_supportive":true}
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	GameState.grind_streak_weeks = 3
+	_expect(SCHEDULE.pick(SLOT, 73, flags), "", "no early favor")
+	_expect(SCHEDULE.pick(SLOT, 74, flags), FAVOR, "first week of the favor")
+	_expect(SCHEDULE.select(rows, 95, flags), FAVOR, "favor wins even when all three are open")
+	_expect(SCHEDULE.select(rows, 96, flags), "", "do not carry these scenes into year close")
+	flags.sangchul_truth_known = true
+	_expect(SCHEDULE.pick(SLOT, 78, flags), "", "knowing the truth rules out the favor")
+	_expect(SCHEDULE.pick(SLOT, 79, flags), FACE, "Daeun at exactly three weeks")
+	flags.erase("sangchul_truth_known")
+	flags.arc_y2_sangchul_first_favor_seen = true
+	flags.erase("daeun_supportive")
+	_expect(SCHEDULE.pick(SLOT, 81, flags), "", "a streak alone cannot start the cafe visit")
+	for history in ["daeun_supportive", "daeun_understood", "daeun_chose_her"]:
+		flags[history] = true
+		GameState.grind_streak_weeks = 2
+		_expect(SCHEDULE.pick(SLOT, 81, flags), "", "two weeks and no early bus")
+		_expect(SCHEDULE.pick(SLOT, 82, flags), BUS, "bus before the streak threshold")
+		GameState.grind_streak_weeks = 4
+		_expect(SCHEDULE.select(rows, 95, flags), FACE, "Daeun before the bus with " + history)
+		flags.erase(history)
+	flags.daeun_understood = true
+	flags.arc_y2_worn_face_seen = true
+	flags.arc_intro_hyunsu_seen = false
+	_expect(SCHEDULE.pick(SLOT, 95, flags), "", "no call before meeting Hyunsu")
+	flags.arc_intro_hyunsu_seen = true
+	_expect(SCHEDULE.pick(SLOT, 95, flags), BUS, "last bus week")
+	flags.arc_y2_hyunsu_night_bus_seen = true
+	_expect(SCHEDULE.pick(SLOT, 95, flags), "", "all three already seen")
+	if GameState.grind_streak_weeks != 4:
+		errors.append("checking a late-year reaction changed the streak")
+	GameState.grind_streak_weeks = prior_streak
 
 
 func _check_third_year_returns() -> void:

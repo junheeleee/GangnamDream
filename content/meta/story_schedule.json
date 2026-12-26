@@ -323,6 +323,15 @@
        "when":{"daeun_photo_ready":true,"none":["arc_daeun_year3_apart_seen"],
                "any_of":[{"all":["daeun_let_her_go","arc_daeun_ghost_seen"]},{"all":["daeun_breakup_accepted"]},
                          {"all":["daeun_let_drift"]},{"all":["daeun_breakup_begged"]}]}}
+    ],
+    "late_year_reactions": [
+      {"id":"arc_y2_sangchul_first_favor","weeks":[74,95],"priority":10,
+       "when":{"all":["entered_network"],"none":["sangchul_truth_known","arc_y2_sangchul_first_favor_seen"]}},
+      {"id":"arc_y2_worn_face","weeks":[79,95],"priority":20,
+       "when":{"min_grind_streak_weeks":3,"none":["arc_y2_worn_face_seen"],
+               "any_of":[{"all":["daeun_supportive"]},{"all":["daeun_understood"]},{"all":["daeun_chose_her"]}]}},
+      {"id":"arc_y2_hyunsu_night_bus","weeks":[82,95],"priority":30,
+       "when":{"all":["arc_intro_hyunsu_seen"],"none":["arc_y2_hyunsu_night_bus_seen"]}}
     ]
   }
 }

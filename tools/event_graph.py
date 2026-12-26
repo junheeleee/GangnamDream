@@ -125,6 +125,15 @@ def scheduled_sections():
                     label += " · 다은과 계속 만나는 경우"
             if row["when"].get("unless_deferred") or row["when"].get("unless_deferred_event") == row["id"]:
                 label += " · 예약된 장면 우선"
+            if slot == "late_year_reactions":
+                label += " · 앞선 일정이 없을 때"
+                when = row["when"]
+                if "entered_network" in when.get("all", []):
+                    label += " · 상철의 모임에 참여했고 아직 진실을 모르는 경우"
+                if "min_grind_streak_weeks" in when:
+                    label += f" · 다은과 가까워진 뒤 돈에만 {when['min_grind_streak_weeks']}주 이상 연속으로 시간을 쓴 경우"
+                if "arc_intro_hyunsu_seen" in when.get("all", []):
+                    label += " · 현수와 처음 만난 뒤"
             if slot == "friend_check_ins":
                 if row["when"].get("daeun_recall_ready"):
                     label += " · 마지막 해 진입 후. 횡단보도 회상이 먼저였다면 8주 뒤부터"

@@ -70,8 +70,11 @@ def validate_conditions(conditions, where, *, alternative=False):
         "unless_finale_locked", "unless_w220_reserved", "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week", "guarantee_reserved",
         "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
-        "min_investment_skill", "unrealized_loss", "story_rule", "min_route_total", "orthodox_at_least_tied",
+        "min_grind_streak_weeks", "min_investment_skill", "unrealized_loss", "story_rule", "min_route_total", "orthodox_at_least_tied",
         "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
+    if "min_grind_streak_weeks" in conditions:
+        streak = conditions["min_grind_streak_weeks"]
+        require(type(streak) is int and 1 <= streak <= 240, where + " min_grind_streak_weeks")
     if "max_mental" in conditions:
         limit = conditions["max_mental"]
         require(type(limit) is int and 0 <= limit <= 100, where + " max_mental")
@@ -347,6 +350,8 @@ def validate(table, main):
             < order.index("fourth_year_opening") < order.index("fourth_year_pressures")
             < order.index("late_recovery") < order.index("final_half") < order.index("third_year_returns"),
             "memories and finale recovery must precede Sangchul and Jiyeon returning")
+    require(order.index("third_year_returns") < order.index("late_year_reactions"),
+            "low priority reactions must follow the returning characters")
     pending_sources = set()
     for var, slot in calls:
         bridge = ""
@@ -673,6 +678,9 @@ def legacy_pick(rows, state, *, father_passed=None, finale_locked=None):
                 return False
             if "exclude_job_category" in c and state.current_job.get("category") == c["exclude_job_category"]:
                 return False
+        # A trace that only tracks total work weeks cannot prove a streak.
+        if "min_grind_streak_weeks" in c and getattr(state, "grind_streak_weeks", 0) < c["min_grind_streak_weeks"]:
+            return False
         if "min_investment_skill" in c and state.investment_skill < c["min_investment_skill"]:
             return False
         if c.get("unrealized_loss") and not state.has_current_investment_loss():

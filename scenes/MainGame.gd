@@ -9492,22 +9492,9 @@ func _next_arc_id(
 	# 계단식 턴 게이트 (2026-07-07 재측정): 존 전체를 창으로 열면 입구(t75~78/t169~171)에서
 	# 조기 소진돼 스파인 구멍(t78-88, t177-187 각 11주)이 그대로 남는다.
 	# 비트별 시작 턴을 늦춰 존 꼬리까지 정지가 퍼지게 한다.
-	# Zone A (Y2 후반: 확장의 뒷면) — 스파인 구멍 t78~88
-	if t <= 95:
-		# A1 — 상철의 첫 부탁 (입구: t74~)
-		if t >= 74 and f.get("entered_network", false) \
-				and not f.get("sangchul_truth_known", false) \
-				and not f.get("arc_y2_sangchul_first_favor_seen", false):
-			return "arc_y2_sangchul_first_favor"
-		# A2 — 몇 주째 돈만 본 얼굴을 다은이 알아본다 (구멍 앞: t79~)
-		if t >= 79 and GameState.grind_streak_weeks >= 3 \
-				and (f.get("daeun_supportive", false) or f.get("daeun_understood", false) or f.get("daeun_chose_her", false)) \
-				and not f.get("arc_y2_worn_face_seen", false):
-			return "arc_y2_worn_face"
-		# A3 — 현수가 밤 버스로 (구멍 한복판: t82~ — 유일한 준보편 비트라 여기에)
-		if t >= 82 and f.get("arc_intro_hyunsu_seen", false) \
-				and not f.get("arc_y2_hyunsu_night_bus_seen", false):
-			return "arc_y2_hyunsu_night_bus"
+	var late_reaction := STORY_SCHEDULER.pick("late_year_reactions", t, f)
+	if not late_reaction.is_empty():
+		return late_reaction
 	# Zone B (Y3 후반: 무게 — 최악 데드존)
 	if t <= 140:
 		# B1a — 돈에만 갈아넣은 1년의 장부 (t122~)
