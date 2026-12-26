@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- Claude: 플레이 기록에 한 번도 안 나온 장면에서 옛 말투가 심한 여덟 장면 29칸을 고침(`plain-korean/event_texts19.json`, 5개 국어). [내용](queue_backlog/CLAUDE-PLAIN-KOREAN-RARE-2026-12-26.md)
 - Claude: 일어나지 않은 일을 전제하는 장면을 더 찾고, 문장 교정에서 빠졌던 다섯 장면 17칸을 고침(`plain-korean/event_texts18.json`, 5개 국어). [내용](queue_backlog/CLAUDE-PLAIN-KOREAN-MISSED-2026-12-26.md)
 - Claude: Codex 요청 처리. 분양을 권한 적 없는 지연이 그 이유를 털어놓던 장면을 권유 없음·거절·계약으로 나눔(`plain-korean/event_texts17.json`·`jiyeon_speech17.json`, 5개 국어). [내용](queue_backlog/CLAUDE-JIYEON-NO-OFFER-2026-12-26.md)
 - Claude: 12월 11일 Codex 요청(ORDER-844) 처리. 207주 인수 제안의 회신 기한을 ‘다음 달’에서 ‘올해 안’으로, 실제 잔액과 안 맞던 “통장 전부” 문장을 계약서 금액 300만원으로 고침(`plain-korean/event_texts16.json`, 2칸, 5개 국어). 이로써 문서에 남은 Claude 원고 요청은 없다.
