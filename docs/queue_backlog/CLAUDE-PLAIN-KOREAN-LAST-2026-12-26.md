@@ -8,6 +8,8 @@
 
 일정표나 코드가 직접 부르는 카드는 앞선 묶음과 이번 묶음에서 다뤘다.
 
+**정정(12-26):** 위 설명은 무작위 추첨에만 맞다. 회상 카드 141종은 `content/meta/rhythm_recall_ledger.json`에서 직접 불려 새 본편에 나온다. Claude가 이 목록을 빠뜨렸다. 이 카드들은 [회상 카드 점검](CLAUDE-RECALL-CARDS-2026-12-26.md)에서 따로 읽었다.
+
 ## 넣을 때
 
 - [event_texts19](CLAUDE-PLAIN-KOREAN-RARE-2026-12-26.md)와 `arc_daeun_final_choice_decision`이 겹치지만 칸이 다르다(19는 본문, 20은 결과). 둘 다 넣는다.

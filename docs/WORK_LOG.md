@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- Claude: Codex가 알려 준 연결 회상 카드 159종을 모두 읽고 8장면 15칸을 고침(`plain-korean/event_texts21.json`, 5개 국어). 회상 카드가 화면에 안 나온다던 앞 기록을 정정. [내용](queue_backlog/CLAUDE-RECALL-CARDS-2026-12-26.md)
 - Claude: 실제로 나오는 17장면 34칸의 남은 알기 어려운 문장을 고침(`plain-korean/event_texts20.json`, 5개 국어). 새 본편이 무작위 카드를 띄우지 않는 것을 확인해 그 카드들은 뺌. [내용](queue_backlog/CLAUDE-PLAIN-KOREAN-LAST-2026-12-26.md)
 - Claude: 플레이 기록에 한 번도 안 나온 장면에서 옛 말투가 심한 여덟 장면 29칸을 고침(`plain-korean/event_texts19.json`, 5개 국어). [내용](queue_backlog/CLAUDE-PLAIN-KOREAN-RARE-2026-12-26.md)
 - Claude: 일어나지 않은 일을 전제하는 장면을 더 찾고, 문장 교정에서 빠졌던 다섯 장면 17칸을 고침(`plain-korean/event_texts18.json`, 5개 국어). [내용](queue_backlog/CLAUDE-PLAIN-KOREAN-MISSED-2026-12-26.md)
