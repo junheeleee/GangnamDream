@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- Claude: 일어나지 않은 일을 전제하는 장면을 더 찾고, 문장 교정에서 빠졌던 다섯 장면 17칸을 고침(`plain-korean/event_texts18.json`, 5개 국어). [내용](queue_backlog/CLAUDE-PLAIN-KOREAN-MISSED-2026-12-26.md)
 - Claude: Codex 요청 처리. 분양을 권한 적 없는 지연이 그 이유를 털어놓던 장면을 권유 없음·거절·계약으로 나눔(`plain-korean/event_texts17.json`·`jiyeon_speech17.json`, 5개 국어). [내용](queue_backlog/CLAUDE-JIYEON-NO-OFFER-2026-12-26.md)
 
 ## 2026-12-25
