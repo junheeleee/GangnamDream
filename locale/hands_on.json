@@ -48,6 +48,13 @@
     "zh-CN": "我19:10走。要给你留座吗？",
     "zh-TW": "我19:10走。要幫你留位子嗎？"
   },
+  "decision.cart_no_booking": {
+    "ko": "편의점 냉장고에서 캔 하나가 옆으로 굴렀다. 직원이 계산대 너머에서 보더니 빈 상자를 내려놨다. “또 저기로 갔네.”",
+    "en": "A can rolled sideways in the convenience store fridge. The clerk looked over the till and set down an empty box. “There it goes again.”",
+    "ja": "コンビニの冷蔵ケースで缶が横に転がった。店員がレジ越しに見て空き箱を置いた。「またあそこか」",
+    "zh-CN": "便利店的冷柜里，一个罐子横着滚了过去。店员隔着收银台看了一眼，放下手里的空箱子。“又滚那儿去了。”",
+    "zh-TW": "便利商店的冷藏櫃裡，一罐飲料橫著滾了過去。店員從收銀臺後探頭看了一眼，放下手裡的空箱子。「又滾到那裡去了。」"
+  },
   "decision.evening_booking": {
     "ko": "19:00 · 편의점 뒷문, 음료 손수레",
     "en": "19:00 · Delivery cart, back of the shop",

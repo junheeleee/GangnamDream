@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Don't answer",
-        "result_text": "He didn't pick up. His thumb had been used once before, and this time it hit decline first.\n\nOnly then did {name} look away from the phone."
+        "result_text": "{name} pressed decline. There was a time he would have picked up, wondering what was wrong.\n\nOnly when the phone went quiet did he look away from it."
       },
       {
         "text": "Hear what he has to say",
@@ -201,10 +201,10 @@
     "choices": [
       {
         "text": "Write the refund beneath the money he took",
-        "result_text": "Under two million won he wrote “returned: 1.5 million won” and bracketed the two lines. The difference came to 500,000 won. Beside it he put the date of the transaction instead of labeling it a balance."
+        "result_text": "Under two million won he wrote “returned: 1.5 million won” and bracketed the two lines. That left 500,000 won. {name} wrote the date from the receipt beside it. He couldn't bring himself to write that he had already spent it."
       },
       {
-        "text": "Keep the receipt handy for the bank’s next inquiry",
+        "text": "Keep the receipt handy in case the bank asks again",
         "result_text": "He folded the receipt with his signature on the inside and tucked it behind the clerk’s card. The bank’s number showed through the window of his wallet. If the bank called again, he could give the date without searching his drawers."
       }
     ]

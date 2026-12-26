@@ -135,7 +135,7 @@
         ],
         "follow_up_event": "",
         "result_paragraph_backgrounds": ["seoul_subway_transfer_passage", "seoul_subway_platform_bench_w161"],
-        "result_text": "임상철이 말했다. \"아쉽지만 신중한 게 틀린 건 아니야.\"\n\n그날 넣었으면 지금쯤 1.8배였다. 반대편 열차가 들어오자 통화가 잠깐 끊겼다.\n{name}은 다음 열차를 기다리며, 잃지 않은 것과 놓친 것을 따로 적었다."
+        "result_text": "임상철이 말했다. \"아쉽지만 신중한 게 틀린 건 아니야.\"\n\n그날 넣었으면 지금쯤 1.8배였다. 반대편 열차가 들어오자 통화가 잠깐 끊겼다.\n{name}은 다음 열차를 기다리면서 그 돈이 지금 얼마가 됐을지 계산해 봤다. 괜히 했다 싶었다."
       },
       {
         "text": "\"다음엔 꼭 같이 해요\"",
@@ -146,7 +146,7 @@
         "flags": [],
         "follow_up_event": "",
         "result_paragraph_backgrounds": ["seoul_subway_transfer_passage", "seoul_subway_platform_bench_w161"],
-        "result_text": "임상철이 \"그래. 다음 건 또 있어\" 했다.\n\n통화를 끊자 다음 열차 도착 안내가 떴다. 이번 물건은 지나갔지만 임상철의 다음 연락은 남아 있었다."
+        "result_text": "임상철이 \"그래. 다음 건 또 있어\" 했다.\n\n통화를 끊자 다음 열차 도착 안내가 떴다. 꼭 같이 하자고 한 게 인사말이었는지 진심이었는지, {name}은 스스로도 알 수 없었다."
       }
     ]
   },

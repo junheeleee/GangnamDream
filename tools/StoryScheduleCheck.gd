@@ -40,6 +40,7 @@ func _ready() -> void:
 	_check_calendar()
 	_check_encounters()
 	_check_jiyeon_promises()
+	_check_cart_appointment()
 	_check_jiyeon_window()
 	_check_jiyeon_disclosure()
 	_check_first_year_reunion()
@@ -1167,6 +1168,40 @@ func _check_jiyeon_promises() -> void:
 	flags.erase("year_one_passed_invitations")
 	reads["68"] = [{"event_id": FILM.FRIDAY, "turn": 68}]
 	_expect(SCHEDULE.pick(slot, 68, flags), "", "already met")
+
+
+func _check_cart_appointment() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	const PHONE := preload("res://scenes/ui/DecisionPhone.gd")
+	const CART := "callback_accepted_job_grind_echo"
+	var saved_turn: int = GameState.turn
+	var saved_flags := GameState.flags
+	var saved_log := GameState.event_log
+	var original: String = DataRegistry.find_event(CART).description
+	var quiet := PHONE.line("cart_no_booking") + original.substr(original.find("\n\n"))
+	for week: int in [37, 69]:
+		GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL, "read_receipts": {}},
+				"accepted_job_grind": true}
+		GameState.turn = week
+		GameState.event_log = []
+		_expect(PHONE.scene_opening(CART, original), quiet, "no delivery before the invitation")
+		var visit := {"event_id": FILM.FRIDAY, "turn": week - 2, "choice_index": 0}
+		GameState.event_log = [visit]
+		_expect(FILM.dated_october_scene(), CART, "staff offers the cart at week %d" % week)
+		_expect(PHONE.scene_opening(CART, original), original, "staff gives the date before the player")
+		for answer in range(3):
+			GameState.event_log = [visit, {"event_id": CART, "turn": week, "choice_index": answer}]
+			for offset: int in [1, 2, 3]:
+				GameState.turn = week + offset
+				var booked := answer == 2 and offset == 2
+				_expect(PHONE.overlapping_evening(), PHONE.line("evening_booking") if booked else "",
+						"only accepting the cart books the second Friday")
+				if booked:
+					_expect(FILM.dated_october_scene(), PHONE.TABLE, "show the clash two weeks later")
+				_expect(PHONE.scene_opening(CART, original), quiet, "ordinary recall on a different week")
+	GameState.turn = saved_turn
+	GameState.flags = saved_flags
+	GameState.event_log = saved_log
 
 
 func _check_jiyeon_window() -> void:

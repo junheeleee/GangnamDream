@@ -41,6 +41,11 @@ static func overlapping_evening() -> String:
 	return ""
 
 static func scene_opening(id: String, original: String) -> String:
+	# This recall can also fill a quiet week with only the two fridge choices.
+	if id == "callback_accepted_job_grind_echo" and not can_book_cart():
+		var next_paragraph := original.find("\n\n")
+		if next_paragraph >= 0:
+			return line("cart_no_booking") + original.substr(next_paragraph)
 	if id == TABLE and _second_friday():
 		return WINDOW.data.scene[LocaleManager.language]
 	if id == "arc_intro_03_sns":
