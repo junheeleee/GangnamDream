@@ -331,7 +331,24 @@
        "when":{"min_grind_streak_weeks":3,"none":["arc_y2_worn_face_seen"],
                "any_of":[{"all":["daeun_supportive"]},{"all":["daeun_understood"]},{"all":["daeun_chose_her"]}]}},
       {"id":"arc_y2_hyunsu_night_bus","weeks":[82,95],"priority":30,
-       "when":{"all":["arc_intro_hyunsu_seen"],"none":["arc_y2_hyunsu_night_bus_seen"]}}
+       "when":{"all":["arc_intro_hyunsu_seen"],"none":["arc_y2_hyunsu_night_bus_seen"]}},
+      {"id":"arc_y3_ledger_grind","weeks":[122,140],"priority":40,
+       "when":{"min_money_weeks":30,"max_human_weeks":8,"none":["arc_y3_ledger_grind_seen"]}},
+      {"id":"arc_y3_ledger_kept","weeks":[122,140],"priority":50,
+       "when":{"min_human_weeks":20,"none":["arc_y3_ledger_kept_seen"]}},
+      {"id":"arc_y3_sangchul_deeper_room","weeks":[128,140],"priority":60,
+       "when":{"unless_sangchul_closed":true,"unless_deferred":true,"none":["arc_y3_sangchul_deeper_room_seen"],
+               "any_of":[{"all":["used_sangchul_knowingly"]},{"all":["sangchul_truth_known"]}]}},
+      {"id":"arc_y3_hyunsu_verdict","weeks":[133,140],"priority":70,
+       "when":{"all":["arc_intro_hyunsu_seen","arc_y2_hyunsu_night_bus_seen"],
+               "none":["hyunsu_passed","hyunsu_pivoted","arc_y3_hyunsu_verdict_seen"]}},
+      {"id":"arc_y4_network_bill","weeks":[170,188],"priority":80,
+       "when":{"all":["entered_network"],"none":["arc_y4_network_bill_seen"]}},
+      {"id":"arc_y4_marriage_talk","weeks":[175,188],"priority":90,
+       "when":{"has_local_partner":true,"none":["daeun_married","arc_y4_marriage_talk_seen"]}},
+      {"id":"arc_y4_folded_time","weeks":[179,188],"priority":100,
+       "when":{"none":["arc_y4_folded_time_seen"],
+               "any_of":[{"min_grind_streak_weeks":4},{"min_money_week_lead":40}]}}
     ]
   }
 }

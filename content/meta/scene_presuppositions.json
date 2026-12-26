@@ -5837,7 +5837,7 @@
    "checks": [
     {
      "kind": "job",
-     "quote": "월급명세서와 계산기를",
+     "quote": "월급명세서를 띄우고 계산기를",
      "require": [
       {
        "path": "job",
@@ -5847,7 +5847,7 @@
     },
     {
      "kind": "happened",
-     "quote": "임상철에게서 자신과 닮았다는 말을 들은 뒤",
+     "quote": "자기와 닮았다고 했다",
      "require": [
       {
        "path": "seen",

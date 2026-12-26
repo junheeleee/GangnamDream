@@ -70,11 +70,19 @@ def validate_conditions(conditions, where, *, alternative=False):
         "unless_finale_locked", "unless_w220_reserved", "father_passed", "available_in_build", "exclude_housing", "unless_shared_home",
         "hyunsu_receipt", "unless_deferred", "unless_deferred_event", "from_week", "guarantee_reserved",
         "min_job_tenure", "max_job_tenure", "exclude_job_category", "paid_job", "standard_pay_window",
+        "min_money_weeks", "min_human_weeks", "max_human_weeks", "min_money_week_lead", "has_local_partner",
         "min_grind_streak_weeks", "min_investment_skill", "unrealized_loss", "story_rule", "min_route_total", "orthodox_at_least_tied",
         "after_flag_week", "through_week", "unless_consumed", "unless_completed"}, where)
-    if "min_grind_streak_weeks" in conditions:
-        streak = conditions["min_grind_streak_weeks"]
-        require(type(streak) is int and 1 <= streak <= 240, where + " min_grind_streak_weeks")
+    for field in ("min_money_weeks", "min_human_weeks", "max_human_weeks"):
+        if field in conditions:
+            count = conditions[field]
+            require(type(count) is int and 0 <= count <= 240, where + " " + field)
+    require(conditions.get("min_human_weeks", 0) <= conditions.get("max_human_weeks", 240),
+            where + " human week range")
+    for field in ("min_grind_streak_weeks", "min_money_week_lead"):
+        if field in conditions:
+            count = conditions[field]
+            require(type(count) is int and 1 <= count <= 240, where + " " + field)
     if "max_mental" in conditions:
         limit = conditions["max_mental"]
         require(type(limit) is int and 0 <= limit <= 100, where + " max_mental")
@@ -90,7 +98,7 @@ def validate_conditions(conditions, where, *, alternative=False):
     for field in ("min_job_tenure", "max_job_tenure", "min_investment_skill", "min_route_total"):
         if field in conditions:
             require(type(conditions[field]) is int and conditions[field] >= 0, where + " " + field)
-    for field in (*FILM_CHECKS, "daeun_photo_ready", "daeun_recall_ready",
+    for field in (*FILM_CHECKS, "daeun_photo_ready", "daeun_recall_ready", "has_local_partner",
                   "unless_daeun_ended", "unless_sangchul_closed", "unless_finale_locked", "unless_w220_reserved",
                   "can_upgrade_housing", "paid_job", "standard_pay_window",
                   "unrealized_loss", "story_rule", "unless_shared_home", "orthodox_at_least_tied"):
@@ -556,7 +564,7 @@ def flag_reads():
                             yield flag, f"story_schedule.json [{slot}/{row['id']}]"
 
 
-def legacy_pick(rows, state, *, father_passed=None, finale_locked=None):
+def legacy_pick(rows, state, *, father_passed=None, finale_locked=None, local_partner=None):
     """arc_flow_sim has no FullStoryFlow session, so Hanbit never blocks rescue."""
     def matches(c):
         # The legacy simulation never enters a FullStoryFlow session.
@@ -657,6 +665,8 @@ def legacy_pick(rows, state, *, father_passed=None, finale_locked=None):
             news = max(state.visit_dates.get(departure, 0), state.visit_dates.get(move, 0))
             if state.t < (news + 24 if news > 0 else 121):
                 return False
+        if c.get("has_local_partner") and (local_partner is None or not local_partner(state.t)):
+            return False
         if c.get("unless_daeun_ended") and any(state.flags.get(k) for k in DAEUN_EXITS):
             return False
         if c.get("unless_sangchul_closed") and any(state.flags.get(k) for k in SANGCHUL_CLOSED):
@@ -681,6 +691,20 @@ def legacy_pick(rows, state, *, father_passed=None, finale_locked=None):
         # A trace that only tracks total work weeks cannot prove a streak.
         if "min_grind_streak_weeks" in c and getattr(state, "grind_streak_weeks", 0) < c["min_grind_streak_weeks"]:
             return False
+        # Missing totals in an old trace do not prove either bound, including a maximum.
+        if "min_money_weeks" in c:
+            money_weeks = getattr(state, "money_weeks_total", None)
+            if money_weeks is None or money_weeks < c["min_money_weeks"]:
+                return False
+        if "min_human_weeks" in c or "max_human_weeks" in c:
+            human_weeks = getattr(state, "human_weeks_total", None)
+            if human_weeks is None or not c.get("min_human_weeks", 0) <= human_weeks <= c.get("max_human_weeks", 240):
+                return False
+        if "min_money_week_lead" in c:
+            money_weeks = getattr(state, "money_weeks_total", None)
+            human_weeks = getattr(state, "human_weeks_total", None)
+            if money_weeks is None or human_weeks is None or money_weeks - human_weeks < c["min_money_week_lead"]:
+                return False
         if "min_investment_skill" in c and state.investment_skill < c["min_investment_skill"]:
             return False
         if c.get("unrealized_loss") and not state.has_current_investment_loss():

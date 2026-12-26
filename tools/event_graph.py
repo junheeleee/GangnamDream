@@ -129,10 +129,36 @@ def scheduled_sections():
                 label += " · 앞선 일정이 없을 때"
                 when = row["when"]
                 if "entered_network" in when.get("all", []):
-                    label += " · 상철의 모임에 참여했고 아직 진실을 모르는 경우"
+                    label += " · 상철의 모임에 참여한 경우"
+                    if "sangchul_truth_known" in when.get("none", []):
+                        label += " · 상철의 진실을 알기 전"
+                if when.get("has_local_partner"):
+                    label += " · 현재 연인을 직접 만날 수 있을 때"
+                    if "daeun_married" in when.get("none", []):
+                        label += " · 다은과 결혼한 경우 제외"
+                if row["id"] == "arc_y4_marriage_talk":
+                    label += " / 193주부터 지연을 직접 만날 수 있는 연인 경로에서 놓친 대화 회수"
+                alternatives = []
+                for branch in when.get("any_of", []):
+                    if "min_grind_streak_weeks" in branch:
+                        alternatives.append(f"돈에만 시간을 쓴 기간이 연속 {branch['min_grind_streak_weeks']}주 이상")
+                    if "min_money_week_lead" in branch:
+                        alternatives.append(f"돈에 쓴 주가 사람을 챙긴 주보다 누계로 {branch['min_money_week_lead']}주 이상 많음")
+                if alternatives:
+                    label += " · " + " 또는 ".join(alternatives)
                 if "min_grind_streak_weeks" in when:
                     label += f" · 다은과 가까워진 뒤 돈에만 {when['min_grind_streak_weeks']}주 이상 연속으로 시간을 쓴 경우"
-                if "arc_intro_hyunsu_seen" in when.get("all", []):
+                if "min_money_weeks" in when:
+                    label += f" · 돈에 시간을 쓴 주가 총 {when['min_money_weeks']}주 이상"
+                if "max_human_weeks" in when:
+                    label += f" · 사람을 챙긴 주가 총 {when['max_human_weeks']}주 이하"
+                if "min_human_weeks" in when:
+                    label += f" · 사람을 챙긴 주가 총 {when['min_human_weeks']}주 이상"
+                if when.get("unless_sangchul_closed"):
+                    label += " · 상철의 사정을 알거나 그를 이용했고 아직 관계가 이어지는 경우"
+                if "arc_y2_hyunsu_night_bus_seen" in when.get("all", []):
+                    label += " · 현수와 막차 통화 후 합격이나 진로 전환 기록이 없을 때"
+                elif "arc_intro_hyunsu_seen" in when.get("all", []):
                     label += " · 현수와 처음 만난 뒤"
             if slot == "friend_check_ins":
                 if row["when"].get("daeun_recall_ready"):

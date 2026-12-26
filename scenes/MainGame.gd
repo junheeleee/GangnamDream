@@ -9495,45 +9495,6 @@ func _next_arc_id(
 	var late_reaction := STORY_SCHEDULER.pick("late_year_reactions", t, f)
 	if not late_reaction.is_empty():
 		return late_reaction
-	# Zone B (Y3 후반: 무게 — 최악 데드존)
-	if t <= 140:
-		# B1a — 돈에만 갈아넣은 1년의 장부 (t122~)
-		if t >= 122 and GameState.money_weeks_total >= 30 and GameState.human_weeks_total <= 8 \
-				and not f.get("arc_y3_ledger_grind_seen", false):
-			return "arc_y3_ledger_grind"
-		# B1b — 지키면서 온 1년 (t122~, B1a와 상호배타)
-		if t >= 122 and GameState.human_weeks_total >= 20 \
-				and not f.get("arc_y3_ledger_kept_seen", false):
-			return "arc_y3_ledger_kept"
-		# B2 — 상철이 더 안쪽 방으로 (중반: t128~)
-		if t >= 128 and (f.get("used_sangchul_knowingly", false) or f.get("sangchul_truth_known", false)) \
-				and not VISITS.any_flag(VISITS.SANGCHUL_CLOSED, f) \
-				and not GameState.has_deferred_event("arc_y3_sangchul_deeper_room") \
-				and not f.get("arc_y3_sangchul_deeper_room_seen", false):
-			return "arc_y3_sangchul_deeper_room"
-		# B3 — 현수의 공시 결과 (꼬리: t133~ — 준보편 비트를 최장 스파인 갭 t131-137에)
-		if t >= 133 and f.get("arc_intro_hyunsu_seen", false) \
-				and f.get("arc_y2_hyunsu_night_bus_seen", false) \
-				and not f.get("hyunsu_passed", false) \
-				and not f.get("hyunsu_pivoted", false) \
-				and not f.get("arc_y3_hyunsu_verdict_seen", false):
-			return "arc_y3_hyunsu_verdict"
-	# Zone C (Y4 후반: 균열) — 스파인 구멍 t177~187
-	if t <= 188:
-		# C3 — 네트워크의 정산 (입구: t170~)
-		if t >= 170 and f.get("entered_network", false) \
-				and not f.get("arc_y4_network_bill_seen", false):
-			return "arc_y4_network_bill"
-		# C2 — 결혼 이야기 (중반: t175~)
-		if t >= 175 and VISITS.local_partner(t)!="" \
-				and not f.get("daeun_married", false) \
-				and not f.get("arc_y4_marriage_talk_seen", false):
-			return "arc_y4_marriage_talk"
-		# C1 — 시간을 접어 달려온 자의 거울 (구멍 한복판: t179~ — 피날레 직전이 제자리)
-		if t >= 179 and (GameState.grind_streak_weeks >= 4 \
-				or (GameState.money_weeks_total - GameState.human_weeks_total >= 40)) \
-				and not f.get("arc_y4_folded_time_seen", false):
-			return "arc_y4_folded_time"
 
 	# ── 첫 키스 (고백과 분리된 별도 비트 — 데이트 2회 이후 어색기의 끝) ──
 	# 최하위 우선순위: 턴 임계가 없어 다른 아크를 굶기지 않고 조용한 주에 발화.
