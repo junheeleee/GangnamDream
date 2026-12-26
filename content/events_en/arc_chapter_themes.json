@@ -311,19 +311,19 @@
   {
     "id": "arc_y2_open_door_cost",
     "title": "The Introduction's Second Bill",
-    "description": "Only the coordinator field beside ‘network management’ was blank on the itemized bill. At 11:36 p.m., the payment screen showed last month's redevelopment travel and materials charges; the one zone {name} had actually entered and the other coordinator name on the bill both matched.\n\nPaying in full before midnight would avoid an overdue mark. Calling the coordinator could verify some items, but the deadline might pass while he waited. Removing the unexplained line would cost less and leave an objection on record, along with an open balance.\n\n{name} matched the pass number to the invoice and pressed the transfer amount again. One door had returned as three separate charges.",
+    "description": "The bottom line of the bill read “network management fee.” Every other item had a coordinator’s name beside it. That one was blank. It was 11:36 p.m. The payment screen also showed the travel and materials costs from last month’s visit to the redevelopment site. Those two really were {name}’s.\n\nIf he paid it all before midnight, nothing would be overdue. If he called the coordinator and went through it item by item, he could pay only what was right, but by then it would probably be past midnight. He could also leave out the management fee. Then it would stay on the bill as unpaid.\n\n{name} checked the number on his entry pass against the number on the bill and tapped the amount field. He’d been inside that site exactly once, and he was being charged for three things.",
     "choices": [
       {
         "text": "Have the coordinator read each item and pay only the verified charges",
-        "result_text": "{name} called the site coordinator and matched the dates for travel and materials one by one. Midnight passed during the explanation of the management fee, but he transferred the two verified amounts.\n\nThe bill remained ‘partially paid.’ Beside the call record, two explained lines and one line without a basis stayed visibly separate."
+        "result_text": "{name} called the site coordinator and went over the dates of the travel and materials charges one by one. Midnight passed while the coordinator was explaining the management fee. He transferred the two confirmed amounts right away.\n\nThe bill now read “partially paid.” He’d listened to the whole explanation and still couldn’t tell what the management fee was for."
       },
       {
         "text": "Pay in full before the deadline and preserve the original invoice",
-        "result_text": "{name} paid all three items and stored the completion screen beside the original invoice. It was eleven minutes before midnight.\n\nNo overdue mark appeared. The meaning of ‘network management’ remained blank, however. The payment closed; the question moved behind the receipt."
+        "result_text": "{name} paid all three and put the confirmation screen and the original bill in one folder. It was nine minutes to midnight.\n\nNothing was overdue. But he’d handed over the money without even asking what “network management” had done for him. Would anyone bother to answer if he asked now?"
       },
       {
         "text": "Remove the unexplained fee and send the rest with a written objection",
-        "result_text": "{name} paid only travel and materials and wrote, ‘Please identify the service and recipient for the management fee.’ The coordinator read it without replying.\n\nOnly the verified amount left the account. One unpaid line remained on the invoice, and {name} captured it together with the written objection."
+        "result_text": "{name} paid only the travel and materials and wrote, “Please tell me what the management fee covers and who receives it.” The site coordinator read the message and didn’t reply.\n\nOn the bill, the management fee stayed marked as unpaid. {name} took a screenshot of it, along with the message he’d sent."
       }
     ]
   },

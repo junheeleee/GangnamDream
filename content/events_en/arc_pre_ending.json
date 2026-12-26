@@ -301,7 +301,7 @@
   {
     "id": "arc_y5_general_pre_ending_summit_exact",
     "title": "Listings at the Threshold",
-    "description": "A real estate office in Gangnam. Evening clung to the glass door, and {name} sat alone at the consultation desk. [[c5read:0]]\n\nThe bold figures on all three listing sheets hovered around 2.5 billion won. {name}'s assets had reached that threshold, but the distance between the three-billion-won line on the notebook's first page and the current figure remained.\n\nHis lower back and calves tightened after the long sitting. Each change of the light outside stretched his reflection across the door handle. His phone lay facedown within reach.\n\n{name} rested one hand on the phone and the other near the door handle.",
+    "description": "A real estate office in Gangnam. It was getting dark outside the glass door. {name} sat alone at the consultation desk. [[c5read:0]]\n\nThere were three listing sheets on the desk, all around 2.5 billion won. If he put together everything he had, it was a price {name} could pay now. The number on the first page of his notebook was 3 billion won. He started working out what would be left after taxes and the agent’s fee, then put down his pen.\n\nHe must have been sitting too long. His back and calves were stiff. Five years ago it wouldn’t have crossed his mind to push open the door of a place like this. He wanted to tell someone. Anyone.\n\n{name} picked up his phone, then looked at the glass door.",
     "chapter5_finale_reads": {
       "texts": [
         [
@@ -313,11 +313,11 @@
     "choices": [
       {
         "text": "Open Dad's name in his contacts",
-        "result_text": "{name} found Dad in his contacts and opened the entry. Beneath the saved name were only a call button and old records.\n\nHe held a finger above the button but did not press it. His lips formed the words that he had not bought a home, that his assets had reached the 2.5-billion-won threshold, and that he was comparing the current figure with the first goal of 3 billion won.\n\n{name} turned off the screen, gathered the listing sheets, and left the office. The glass door eased shut behind him."
+        "result_text": "{name} found “Dad” in his contacts. He held his finger over the call button but didn’t press it.\n\n“Dad, I’m at a real estate office in Gangnam.” Only his lips moved. “I haven’t bought anything yet.” After that he couldn’t think what came next.\n\n{name} turned off the screen, gathered up the listing sheets, and left. The glass door swung slowly shut behind him."
       },
       {
         "text": "Walk Gangnam-daero alone, slowly",
-        "result_text": "{name} pushed through the glass door and stepped onto Gangnam-daero in the same evening. What he held open was a listing, not a contract.\n\nTwo lights changed over the length of one block. His lower back and calves tightened after the long sitting, and {name} slowed at the second crossing.\n\nWhen the second signal turned, he felt the words \"I've arrived\" circling in his mouth. He swallowed them and crossed the street."
+        "result_text": "With the listing sheets in his hand, {name} pushed through the glass door and out onto Gangnam-daero.\n\nIn one block he hit two red lights. His calves were tight, so he took it slowly. Five years ago, on this street, all he’d done was stare up at the tops of the buildings. Today he could look at the size of a window and the floor it was on and guess the price.\n\nThe light changed. He almost said, “I made it,” but didn’t. {name} folded the sheets into his pocket and crossed."
       }
     ]
   },
@@ -355,7 +355,7 @@
   {
     "id": "arc_final_countdown_general_near_goal_passed",
     "title": "What to Erase on the Final Night",
-    "description": "On the final night of five years, {name} sat alone in the room. Three saved addresses and their price alerts remained on his phone. The first page of the notebook still carried the three-billion-won goal that had followed him from the start. No address had a contract, filing receipt, or key naming him as owner.\n\nDelete the three addresses, and every door he had kept comparing would close at once. Cross out three billion won, and the goal he had placed before every choice for five years would end by his own hand. There was no choice to leave both intact and merely add his name.\n\nThe chair across from him was empty, and no new message waited on the phone. {name} would write his name beneath the time that confirmed what he had erased.",
+    "description": "On the last night of the five years, {name} sat alone in his room. On his phone were the addresses of three homes he’d saved because he wanted to buy them, with price alerts on each. He hadn’t bought any of them. The first page of his notebook said 3 billion won.\n\nIf he deleted the addresses, he’d have no more reason to check prices. If he crossed out the 3 billion, he’d be giving up the goal he’d held on to for five years. Tonight, {name} had decided, one of them would go.\n\nThe chair across from him was empty, and there were no new messages. Once it was done, he meant to write down the time and sign his name underneath.",
     "chapter5_finale_reads": {
       "texts": [
         [
@@ -367,11 +367,11 @@
     "choices": [
       {
         "text": "Delete all three saved addresses and their price alerts, then sign beneath the deletion time",
-      "result_text": "{name} opened the saved list and deleted the three addresses one by one. Then he deleted every price alert attached to them. He copied the time from the empty screen into the notebook and wrote his name beneath it.\n\nThe three-billion-won line remained on the first page. He bought and ordered nothing, and the erased addresses had never represented ownership. The three doors he had kept comparing closed by his own hand."
+      "result_text": "{name} opened the saved list and deleted the three addresses one by one. He turned off all the price alerts, too. He copied the time from the empty screen into his notebook and signed his name below it.\n\nHe left the 3 billion on the first page as it was. He turned out the light and lay down. He couldn’t remember the last time he’d gone to bed without checking prices."
       },
       {
         "text": "Cross the three-billion-won line off the notebook's first page with two strokes, then sign beneath the time",
-        "result_text": "{name} opened the notebook's first page and drew two black lines through three billion won. He did not stop until the figure that had survived five years could no longer be read. He wrote the time and signed his name beneath it.\n\nThe three addresses remained on the phone. They were information he could compare, not contracts or ownership. No money moved and no home appeared; only the goal ended by his own hand."
+        "result_text": "{name} opened the notebook to its first page and drew two black lines through the 3 billion. He kept the pen moving until the number couldn’t be read. He noted the time and signed his name below it.\n\nHe left the three addresses on his phone. If he ever happened to be passing, he might stop and take a look. He no longer had to count how much more he needed."
       }
     ]
   },

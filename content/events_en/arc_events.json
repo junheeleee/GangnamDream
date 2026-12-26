@@ -1012,30 +1012,30 @@
   {
     "id": "arc_opp_sangchul_win",
     "title": "Redevelopment Confirmed",
-    "description": "When the phone vibrated, Im Sangchul's name appeared on the screen. Before {name} could answer, a government notice arrived as a PDF.\n\n\"Minjun. It's confirmed.\"\n\nRedevelopment district designation. {name} checked the address and seal, then ran the projected value again. More than two and a half times. His palm sweated while his voice stayed strangely calm.\n\n\"This is real estate. Slow, but certain.\" Sangchul laughed over the line. Only a number had changed, yet for the first time {name} felt like a player at the table instead of a spectator.",
+    "description": "Sangchul’s name came up on his phone. Before {name} could answer, a PDF of an official notice had already arrived.\n\n“It’s confirmed.”\n\nThe notice said the area had been designated for redevelopment. {name} checked the address and the seal, then worked out the likely price again. It was more than two and a half times what he’d put in. His palms were sweating. He made an effort to keep his voice steady.\n\n“That’s real estate for you. Slow, but sure.”\n\nSangchul laughed, and {name} laughed with him. Until now he’d only heard about other people making money. This time the story was his.",
     "choices": [
       {
         "text": "Ask him to let me know if there's another chance",
-        "result_text": "\"Please tell me when you find another good one.\"\n\n\"Of course. In this business, people are everything.\" Sangchul laughed and hung up. The ring of an old office phone slipped into the end of the call.\n\n{name} looked at the buildings outside. It was yesterday's Seoul, yet every window seemed to carry a price tag. Gangnam was still far away, but for the first time the road looked almost straight."
+        "result_text": "“If anything else good comes up, be sure to let me know.”\n\n“Of course. In this business it all comes down to people.” Sangchul was still laughing when he hung up.\n\n{name} looked out the window. He walked past that building every day. Today the first thing he wondered was what it would sell for."
       },
       {
         "text": "Use these gains as fuel for the next bet",
-        "result_text": "Before replying to the congratulations, {name} opened a calculator. He split the principal from the gains, then tested how much larger the next return could be if he used more credit.\n\nOne victory looked like a formula capable of explaining the world. At last, he could see how money went out and returned with more money behind it. The next property's address began to replace the call log on his screen."
+        "result_text": "Before he’d even thanked Sangchul, {name} had the calculator open. He tried out where to put what was left after his original stake, and how much more he could make if he borrowed.\n\nHe’d been right once, and he felt sure he’d be right again. Sangchul was still talking, and {name} was already looking for paper to write down the next address."
       }
     ]
   },
   {
     "id": "arc_opp_sangchul_lose",
     "title": "Redevelopment Falls Through",
-    "description": "Sangchul's call connected later than usual. For a while, only the sound of papers turning came through the receiver.\n\n\"Minjun. I'm sorry.\"\n\nThe redevelopment designation had been deferred to the next session. In administrative language it was pending; in the language of money it was effectively dead. The return estimate already included the loss.\n\nSangchul did not say he had been wrong for the first time in thirty years. He offered no excuse and no next deal. In the voice of a man who usually filled every room, only the apology remained.",
+    "description": "Sangchul had made the call, but for a while he didn’t speak. All {name} could hear was paper turning.\n\n“I’m sorry.”\n\nThe redevelopment decision had been put off, he said. On paper it was only deferred, but in practice it had fallen through. The loss had already been taken out of what {name} would get back.\n\nSangchul made no excuses. He didn’t bring up the next opportunity, either. The man who’d been in this business for thirty years just said he was sorry once more.",
     "choices": [
       {
         "text": "\"I made the decision myself.\"",
-        "result_text": "\"I made the decision myself.\"\n\nThe words came more easily than expected. They were sincere, and they also kept the entire loss from hardening into someone else's betrayal.\n\nAfter the call, {name} entered the returned amount in his ledger. Beside the loss he wrote \"tuition,\" then struck the word through and left only the figure."
+        "result_text": "“It was my decision.”\n\nIt came out easily. He meant it, and he also felt that unless he said it, he’d end up blaming Sangchul.\n\nAfter they hung up, {name} entered what he’d be getting back in his account book. Beside the loss he wrote “tuition,” then crossed it out and left just the figure."
       },
       {
         "text": "Hang up without answering",
-        "result_text": "{name} hung up without answering. Closing the screen did nothing; the red loss remained against the inside of his eyelids.\n\nA sense of betrayal rose before anger. He had known the deal could fail, but had never pictured the person he trusted being wrong.\n\nSangchul might be blameless. Tonight, that fact offered no comfort. The phone rang again, and {name} let it stop on its own."
+        "result_text": "{name} hung up without answering. He closed the banking app, but the amount he’d lost kept coming back to him.\n\nHe’d known it could go wrong. He just hadn’t thought Sangchul could be wrong.\n\nMaybe it wasn’t Sangchul’s fault. Telling himself that didn’t make him any less angry. The phone rang again. He didn’t answer."
       }
     ]
   },

@@ -5875,7 +5875,7 @@
     },
     {
      "kind": "happened",
-     "quote": "주말 내내 병실 방문을 미뤘어요",
+     "quote": "병원에 간다고 해 놓고 안 갔어요",
      "require": [
       {
        "path": "flags",
@@ -5886,7 +5886,7 @@
     },
     {
      "kind": "happened",
-     "quote": "이번 주에 끝낸 대조표",
+     "quote": "표를 한 번 더 펼쳤다",
      "require": [
       {
        "path": "flags",
