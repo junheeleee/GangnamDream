@@ -2502,3 +2502,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 
 - `arc_y4_marriage_talk`의 `/description_if_known/jiyeon_romance_started` 마지막 문단. 이관 전 `romance_jiyeon_s01` 197주 선택 화면의 대화 기록에서 지연이 “강남 다음은 뭐야?”라고 묻자 “거기에 다은의 이름은 없었다.”가 이어졌다. 지연과 연애 중이며 다은과 연애한 기록은 없다.
 - 한국어, 영어, 일본어, 간체, 번체 모두 지연판의 마지막 문단이 다은판과 같다. 지연판의 계획표에서 빠진 이름만 지연으로 맞춰 달라. 다은판과 공통 본문, 두 답, 지연 말투표와 결말 회수는 보존한다. `batch47/replay-facts.log`와 `old-verified/slots/197-arc_y4_marriage_talk.save`에서 확인할 수 있다.
+
+### 2026-12-26 [~] 착수 · 드문 장면 여덟 편과 앞 묶음 대조
+
+- e7dbf5735의 18번 원고와 인용 두 곳이 이미 본편과 일치하는지 확인한 뒤 19번 원고 29칸을 다섯 언어에 적용한다. 234주 회상 표시와 3년 차 아버지의 전화 세 갈래, 선택 순서와 효과를 대조한다.
+- 대상은 다섯 언어의 arc_midgame, arc_pre_ending, arc_events, arc_drama, arc_chapter_themes, arc_daeun_married와 content/meta의 scene_presuppositions, full_game_localization, release_content_inventory, tools/full_game_volume_baseline.json, docs/CONTENT_RATING_INVENTORY.md 및 진행 기록이다.
