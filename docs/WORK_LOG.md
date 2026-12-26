@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- [결말의 저장 이름과 번역 기록 18건](queue_archive/ORDER-157-NAMES.md).
 - [첫 유료 경주의 회상과 앞선 선택 확인](queue_active/ORDER-845.md).
 - [회상의 사건과 선택 번호, 전제 조건 검사](queue_archive/ORDER-846-FACT-CHECKS.md). 501장면·340조건.
 - [회상21·Mac .1·이관49·입력](queue_archive/ORDER-731-TITLES.md)
