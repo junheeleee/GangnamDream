@@ -1,0 +1,233 @@
+{
+ "arc_final_week": {
+  "/description_if_known/final_all_in_won": {
+   "ko": "38세 생일이 일주일 남았다.\n\n마지막에 가진 돈을 전부 걸었고, 벌었다. 결과를 보던 날에는 손이 떨려서 휴대폰을 떨어뜨릴 뻔했다.\n\n아직 그 얘기를 아무한테도 못 했다.\n\n{name}은 대화 목록을 내리다가 한 사람의 이름에서 손을 멈췄다. 마지막으로 연락한 날짜부터 봤다.\n\n대화창을 열고 빈 입력 칸에 손가락을 올렸다.",
+   "en": "His 38th birthday was a week away.\n\nAt the very end he had bet everything he had, and he won. The day he saw the result, his hands shook so much he almost dropped his phone.\n\nHe still hadn't told anyone.\n\n{name} scrolled through his chats and stopped at one person's name. The first thing he looked at was the date of their last message.\n\nHe opened the chat and put his finger on the empty text box.",
+   "ja": "38歳の誕生日まで、あと一週間だった。\n\n最後に、持っているお金を全部賭けて、勝った。結果を見た日は、手が震えてスマホを落としそうになった。\n\nその話は、まだ誰にもできていなかった。\n\n{name}はトークの一覧をスクロールして、ある人の名前で手を止めた。まず、最後に連絡した日付を見た。\n\nトークを開いて、何も書いていない入力欄に指を置いた。",
+   "zh-CN": "离38岁生日还有一个星期。\n\n最后他把手里的钱全押了上去，赢了。看到结果那天，手抖得差点把手机掉在地上。\n\n这件事，到现在还没跟任何人说。\n\n{name}往下翻着聊天列表，手停在一个人的名字上。他先看了看上次联系的日期。\n\n他打开聊天页面，把手指放在空着的输入框上。",
+   "zh-TW": "離38歲生日還有一個星期。\n\n最後他把手裡的錢全押了上去，贏了。看到結果那天，手抖得差點把手機掉在地上。\n\n這件事，到現在還沒跟任何人說。\n\n{name}往下翻著聊天清單，手停在一個人的名字上。他先看了看上次聯絡的日期。\n\n他打開聊天頁面，把手指放在空著的輸入框上。"
+  },
+  "/description_if_known/final_all_in_lost": {
+   "ko": "38세 생일이 일주일 남았다.\n\n마지막에 가진 돈을 전부 걸었고, 잃었다. 며칠은 은행 앱을 열지 못했다.\n\n아직 그 얘기를 아무한테도 못 했다.\n\n{name}은 대화 목록을 내리다가 한 사람의 이름에서 손을 멈췄다. 마지막으로 연락한 날짜부터 봤다.\n\n대화창을 열고 빈 입력 칸에 손가락을 올렸다.",
+   "en": "His 38th birthday was a week away.\n\nAt the very end he had bet everything he had, and he lost. For days he couldn't open his bank app.\n\nHe still hadn't told anyone.\n\n{name} scrolled through his chats and stopped at one person's name. The first thing he looked at was the date of their last message.\n\nHe opened the chat and put his finger on the empty text box.",
+   "ja": "38歳の誕生日まで、あと一週間だった。\n\n最後に、持っているお金を全部賭けて、負けた。何日かは銀行のアプリを開けなかった。\n\nその話は、まだ誰にもできていなかった。\n\n{name}はトークの一覧をスクロールして、ある人の名前で手を止めた。まず、最後に連絡した日付を見た。\n\nトークを開いて、何も書いていない入力欄に指を置いた。",
+   "zh-CN": "离38岁生日还有一个星期。\n\n最后他把手里的钱全押了上去，输了。好几天都不敢打开银行应用。\n\n这件事，到现在还没跟任何人说。\n\n{name}往下翻着聊天列表，手停在一个人的名字上。他先看了看上次联系的日期。\n\n他打开聊天页面，把手指放在空着的输入框上。",
+   "zh-TW": "離38歲生日還有一個星期。\n\n最後他把手裡的錢全押了上去，輸了。好幾天都不敢打開銀行App。\n\n這件事，到現在還沒跟任何人說。\n\n{name}往下翻著聊天清單，手停在一個人的名字上。他先看了看上次聯絡的日期。\n\n他打開聊天頁面，把手指放在空著的輸入框上。"
+  },
+  "/description_if_known/final_last_bet_won": {
+   "ko": "38세 생일이 일주일 남았다.\n\n내내 지키기만 하다가 마지막에 크게 걸었고, 벌었다. 그날 밤에는 계좌를 몇 번이나 다시 열어 봤다.\n\n좋은 일인데, 누구한테 먼저 말해야 할지 몰랐다.\n\n{name}은 대화 목록을 내리다가 한 사람의 이름에서 손을 멈췄다. 마지막으로 연락한 날짜부터 봤다.\n\n대화창을 열고 빈 입력 칸에 손가락을 올렸다.",
+   "en": "His 38th birthday was a week away.\n\nAfter playing it safe all along, he had bet big at the end, and he won. That night he opened his account again and again.\n\nIt was good news, but he didn't know whom to tell first.\n\n{name} scrolled through his chats and stopped at one person's name. The first thing he looked at was the date of their last message.\n\nHe opened the chat and put his finger on the empty text box.",
+   "ja": "38歳の誕生日まで、あと一週間だった。\n\nずっと守るばかりだったのに、最後に大きく賭けて、勝った。その夜は、口座を何度も開き直した。\n\nいいことなのに、誰に最初に話せばいいのか分からなかった。\n\n{name}はトークの一覧をスクロールして、ある人の名前で手を止めた。まず、最後に連絡した日付を見た。\n\nトークを開いて、何も書いていない入力欄に指を置いた。",
+   "zh-CN": "离38岁生日还有一个星期。\n\n一直只求稳，最后却下了一次重注，赢了。那天夜里，他把账户打开看了好几遍。\n\n明明是好事，却不知道该先告诉谁。\n\n{name}往下翻着聊天列表，手停在一个人的名字上。他先看了看上次联系的日期。\n\n他打开聊天页面，把手指放在空着的输入框上。",
+   "zh-TW": "離38歲生日還有一個星期。\n\n一直只求穩，最後卻下了一次重注，贏了。那天夜裡，他把帳戶打開看了好幾遍。\n\n明明是好事，卻不知道該先告訴誰。\n\n{name}往下翻著聊天清單，手停在一個人的名字上。他先看了看上次聯絡的日期。\n\n他打開聊天頁面，把手指放在空著的輸入框上。"
+  },
+  "/description_if_known/final_last_bet_lost": {
+   "ko": "38세 생일이 일주일 남았다.\n\n내내 지키기만 하다가 마지막에 크게 걸었고, 잃었다.\n\n그것 때문에 5년을 헛산 건 아니라고, {name}은 몇 번이나 속으로 말했다. 누가 옆에서 그렇게 말해 주면 좋을 것 같았다.\n\n{name}은 대화 목록을 내리다가 한 사람의 이름에서 손을 멈췄다. 마지막으로 연락한 날짜부터 봤다.\n\n대화창을 열고 빈 입력 칸에 손가락을 올렸다.",
+   "en": "His 38th birthday was a week away.\n\nAfter playing it safe all along, he had bet big at the end, and he lost.\n\n{name} told himself over and over that it didn't mean he had wasted five years. It would have been nice to hear someone else say it.\n\n{name} scrolled through his chats and stopped at one person's name. The first thing he looked at was the date of their last message.\n\nHe opened the chat and put his finger on the empty text box.",
+   "ja": "38歳の誕生日まで、あと一週間だった。\n\nずっと守るばかりだったのに、最後に大きく賭けて、負けた。\n\nそのせいで5年を無駄にしたわけではないと、{name}は何度も心の中で言った。誰かがそばでそう言ってくれたらいいのにと思った。\n\n{name}はトークの一覧をスクロールして、ある人の名前で手を止めた。まず、最後に連絡した日付を見た。\n\nトークを開いて、何も書いていない入力欄に指を置いた。",
+   "zh-CN": "离38岁生日还有一个星期。\n\n一直只求稳，最后却下了一次重注，输了。\n\n{name}在心里说了好几遍，这不代表5年都白过了。要是有人在身边这么说就好了。\n\n{name}往下翻着聊天列表，手停在一个人的名字上。他先看了看上次联系的日期。\n\n他打开聊天页面，把手指放在空着的输入框上。",
+   "zh-TW": "離38歲生日還有一個星期。\n\n一直只求穩，最後卻下了一次重注，輸了。\n\n{name}在心裡說了好幾遍，這不代表5年都白過了。要是有人在身邊這麼說就好了。\n\n{name}往下翻著聊天清單，手停在一個人的名字上。他先看了看上次聯絡的日期。\n\n他打開聊天頁面，把手指放在空著的輸入框上。"
+  },
+  "/description_if_known/final_defensive_stood": {
+   "ko": "38세 생일이 일주일 남았다.\n\n마지막 1년은 지키기만 했다. 크게 벌 수 있다는 얘기를 들어도 움직이지 않았다.\n\n잘한 건지 누구한테든 물어보고 싶었다.\n\n{name}은 대화 목록을 내리다가 한 사람의 이름에서 손을 멈췄다. 마지막으로 연락한 날짜부터 봤다.\n\n대화창을 열고 빈 입력 칸에 손가락을 올렸다.",
+   "en": "His 38th birthday was a week away.\n\nFor the final year he had only protected what he had. Even when he heard he could make a lot, he didn't move.\n\nHe wanted to ask someone, anyone, whether he had done the right thing.\n\n{name} scrolled through his chats and stopped at one person's name. The first thing he looked at was the date of their last message.\n\nHe opened the chat and put his finger on the empty text box.",
+   "ja": "38歳の誕生日まで、あと一週間だった。\n\n最後の1年は、守ることだけをした。大きく稼げるという話を聞いても動かなかった。\n\nこれでよかったのか、誰かに聞いてみたかった。\n\n{name}はトークの一覧をスクロールして、ある人の名前で手を止めた。まず、最後に連絡した日付を見た。\n\nトークを開いて、何も書いていない入力欄に指を置いた。",
+   "zh-CN": "离38岁生日还有一个星期。\n\n最后1年，他只守着手里的钱。就算听说能大赚一笔，也没有动。\n\n他想找个人问问，这样做到底对不对。\n\n{name}往下翻着聊天列表，手停在一个人的名字上。他先看了看上次联系的日期。\n\n他打开聊天页面，把手指放在空着的输入框上。",
+   "zh-TW": "離38歲生日還有一個星期。\n\n最後1年，他只守著手裡的錢。就算聽說能大賺一筆，也沒有動。\n\n他想找個人問問，這樣做到底對不對。\n\n{name}往下翻著聊天清單，手停在一個人的名字上。他先看了看上次聯絡的日期。\n\n他打開聊天頁面，把手指放在空著的輸入框上。"
+  },
+  "/description_if_known/final_sprint_pulled_back": {
+   "ko": "38세 생일이 일주일 남았다.\n\n전부 걸라는 전화를 끊었을 때, 브로커는 {name}을 겁쟁이라고 했다. 그날 밤에는 이상하게 잠이 잘 왔다.\n\n그 얘기를 하면 웃어 줄 사람이 있을까.\n\n{name}은 대화 목록을 내리다가 한 사람의 이름에서 손을 멈췄다. 마지막으로 연락한 날짜부터 봤다.\n\n대화창을 열고 빈 입력 칸에 손가락을 올렸다.",
+   "en": "His 38th birthday was a week away.\n\nWhen he hung up on the call telling him to bet it all, the broker called {name} a coward. Strangely, he slept well that night.\n\nWas there anyone who would laugh with him about it?\n\n{name} scrolled through his chats and stopped at one person's name. The first thing he looked at was the date of their last message.\n\nHe opened the chat and put his finger on the empty text box.",
+   "ja": "38歳の誕生日まで、あと一週間だった。\n\n全部賭けろという電話を切ったとき、ブローカーは{name}を臆病者だと言った。その夜は、不思議とよく眠れた。\n\nこの話をしたら、笑ってくれる人がいるだろうか。\n\n{name}はトークの一覧をスクロールして、ある人の名前で手を止めた。まず、最後に連絡した日付を見た。\n\nトークを開いて、何も書いていない入力欄に指を置いた。",
+   "zh-CN": "离38岁生日还有一个星期。\n\n挂掉那通叫他全押的电话时，中间人骂{name}是胆小鬼。奇怪的是，那天夜里他睡得很好。\n\n说起这件事，会有人陪他笑一笑吗。\n\n{name}往下翻着聊天列表，手停在一个人的名字上。他先看了看上次联系的日期。\n\n他打开聊天页面，把手指放在空着的输入框上。",
+   "zh-TW": "離38歲生日還有一個星期。\n\n掛掉那通叫他全押的電話時，中間人罵{name}是膽小鬼。奇怪的是，那天夜裡他睡得很好。\n\n說起這件事，會有人陪他笑一笑嗎。\n\n{name}往下翻著聊天清單，手停在一個人的名字上。他先看了看上次聯絡的日期。\n\n他打開聊天頁面，把手指放在空著的輸入框上。"
+  },
+  "/description_if_known/final_reflective_chose_people": {
+   "ko": "38세 생일이 일주일 남았다.\n\n몇 달 전 한강 벤치에서, {name}은 아파트 평수를 계산하다 말고 저녁을 먹자는 문자에 ‘돼요’라고 답했다.\n\n그 뒤로는 계산보다 답장을 먼저 하려고 했다. 그래도 아직 답하지 못한 사람이 있었다.\n\n{name}은 대화 목록을 내리다가 한 사람의 이름에서 손을 멈췄다. 마지막으로 연락한 날짜부터 봤다.\n\n대화창을 열고 빈 입력 칸에 손가락을 올렸다.",
+   "en": "His 38th birthday was a week away.\n\nA few months ago, on a bench by the Han River, {name} stopped working out apartment sizes and answered 'I'm free' to a text about dinner.\n\nSince then he had tried to put replies before sums. Even so, there was someone he still hadn't answered.\n\n{name} scrolled through his chats and stopped at one person's name. The first thing he looked at was the date of their last message.\n\nHe opened the chat and put his finger on the empty text box.",
+   "ja": "38歳の誕生日まで、あと一週間だった。\n\n何か月か前、漢江のベンチで、{name}はマンションの広さを計算するのをやめて、夕飯の誘いのメッセージに「大丈夫です」と返した。\n\nそれからは、計算より返事を先にしようとしてきた。それでも、まだ返事をしていない人がいた。\n\n{name}はトークの一覧をスクロールして、ある人の名前で手を止めた。まず、最後に連絡した日付を見た。\n\nトークを開いて、何も書いていない入力欄に指を置いた。",
+   "zh-CN": "离38岁生日还有一个星期。\n\n几个月前，在汉江边的长椅上，{name}停下了算公寓面积的手，给约他吃晚饭的短信回了句“可以”。\n\n从那以后，他尽量先回信，再算账。可还是有人的消息没有回。\n\n{name}往下翻着聊天列表，手停在一个人的名字上。他先看了看上次联系的日期。\n\n他打开聊天页面，把手指放在空着的输入框上。",
+   "zh-TW": "離38歲生日還有一個星期。\n\n幾個月前，在漢江邊的長椅上，{name}停下了算公寓面積的手，給約他吃晚餐的簡訊回了句「可以」。\n\n從那以後，他儘量先回信，再算帳。可還是有人的訊息沒有回。\n\n{name}往下翻著聊天清單，手停在一個人的名字上。他先看了看上次聯絡的日期。\n\n他打開聊天頁面，把手指放在空著的輸入框上。"
+  },
+  "/description_if_known/no_regrets": {
+   "ko": "38세 생일이 일주일 남았다.\n\n{name}은 강남대로 횡단보도에서 잠가 둔 메모를 다시 열었다. ‘허락 없이 다른 사람 이름을 쓰지 않는다.’\n\n남은 일주일도 그럴 생각이었다.\n\n{name}은 대화 목록을 내리다가 한 사람의 이름에서 손을 멈췄다. 마지막으로 연락한 날짜부터 봤다.\n\n대화창을 열고 빈 입력 칸에 손가락을 올렸다.",
+   "en": "His 38th birthday was a week away.\n\n{name} opened the note he had locked at the crosswalk on Gangnam-daero. 'I will not use another person's name without permission.'\n\nHe meant to keep to it for the week he had left.\n\n{name} scrolled through his chats and stopped at one person's name. The first thing he looked at was the date of their last message.\n\nHe opened the chat and put his finger on the empty text box.",
+   "ja": "38歳の誕生日まで、あと一週間だった。\n\n{name}は、カンナム大路の横断歩道でロックをかけたメモをもう一度開いた。「許可なくほかの人の名前を使わない」\n\n残りの一週間も、そうするつもりだった。\n\n{name}はトークの一覧をスクロールして、ある人の名前で手を止めた。まず、最後に連絡した日付を見た。\n\nトークを開いて、何も書いていない入力欄に指を置いた。",
+   "zh-CN": "离38岁生日还有一个星期。\n\n{name}又打开了在江南大路人行横道上锁起来的那条备忘录。“未经允许，不使用别人的名字。”\n\n剩下的一个星期，他也打算这么做。\n\n{name}往下翻着聊天列表，手停在一个人的名字上。他先看了看上次联系的日期。\n\n他打开聊天页面，把手指放在空着的输入框上。",
+   "zh-TW": "離38歲生日還有一個星期。\n\n{name}又打開了在江南大路斑馬線上鎖起來的那條備忘錄。「未經允許，不使用別人的名字。」\n\n剩下的一個星期，他也打算這麼做。\n\n{name}往下翻著聊天清單，手停在一個人的名字上。他先看了看上次聯絡的日期。\n\n他打開聊天頁面，把手指放在空著的輸入框上。"
+  },
+  "/description_if_known/drama_realized": {
+   "ko": "38세 생일이 일주일 남았다.\n\n{name}은 마지막 정산 폴더를 열었다. 서울에 온 날 찍은 잔액 50만 원과 얼마 전 장부가 나란히 있었다.\n\n그 사이에 누구를 만났는지는 사진에 나와 있지 않았다.\n\n{name}은 대화 목록을 내리다가 한 사람의 이름에서 손을 멈췄다. 마지막으로 연락한 날짜부터 봤다.\n\n대화창을 열고 빈 입력 칸에 손가락을 올렸다.",
+   "en": "His 38th birthday was a week away.\n\n{name} opened his final settlement folder. The 500,000 won balance he had photographed the day he came to Seoul sat next to his recent accounts.\n\nThe picture didn't show whom he had met in between.\n\n{name} scrolled through his chats and stopped at one person's name. The first thing he looked at was the date of their last message.\n\nHe opened the chat and put his finger on the empty text box.",
+   "ja": "38歳の誕生日まで、あと一週間だった。\n\n{name}は最後の精算のフォルダーを開いた。ソウルに来た日に撮った残高50万ウォンと、この前の帳簿が並んでいた。\n\nその間に誰に会ったのかは、写真には写っていなかった。\n\n{name}はトークの一覧をスクロールして、ある人の名前で手を止めた。まず、最後に連絡した日付を見た。\n\nトークを開いて、何も書いていない入力欄に指を置いた。",
+   "zh-CN": "离38岁生日还有一个星期。\n\n{name}打开最后结算的文件夹。来首尔那天拍下的50万韩元余额，和前不久的账本并排放着。\n\n这中间遇见了谁，照片上看不出来。\n\n{name}往下翻着聊天列表，手停在一个人的名字上。他先看了看上次联系的日期。\n\n他打开聊天页面，把手指放在空着的输入框上。",
+   "zh-TW": "離38歲生日還有一個星期。\n\n{name}打開最後結算的資料夾。來首爾那天拍下的50萬韓元餘額，和前不久的帳本並排放著。\n\n這中間遇見了誰，照片上看不出來。\n\n{name}往下翻著聊天清單，手停在一個人的名字上。他先看了看上次聯絡的日期。\n\n他打開聊天頁面，把手指放在空著的輸入框上。"
+  },
+  "/description_if_known/thought_of_father_end": {
+   "ko": "38세 생일이 일주일 남았다.\n\n{name}은 횡단보도에서 녹음하다 만 파일을 다시 틀었다. “아버지, 제가 왜 여기까지 왔는지 이번에는 숫자 말고 이야기할게요.” 거기서 끊겼다.\n\n나머지는 집에 와서 하기로 했는데, 아직 못 했다.\n\n{name}은 대화 목록을 내리다가 한 사람의 이름에서 손을 멈췄다. 마지막으로 연락한 날짜부터 봤다.\n\n대화창을 열고 빈 입력 칸에 손가락을 올렸다.",
+   "en": "His 38th birthday was a week away.\n\n{name} played the file he had started recording at the crosswalk. \"Dad, this time I'll tell you why I came this far, and not with numbers.\" It cut off there.\n\nHe had meant to record the rest at home. He still hadn't.\n\n{name} scrolled through his chats and stopped at one person's name. The first thing he looked at was the date of their last message.\n\nHe opened the chat and put his finger on the empty text box.",
+   "ja": "38歳の誕生日まで、あと一週間だった。\n\n{name}は、横断歩道で録音しかけたファイルをもう一度再生した。「父さん、僕がどうしてここまで来たのか、今度は数字じゃなくて話すから」そこで切れていた。\n\n残りは家に帰ってからにしようと思ったのに、まだできていなかった。\n\n{name}はトークの一覧をスクロールして、ある人の名前で手を止めた。まず、最後に連絡した日付を見た。\n\nトークを開いて、何も書いていない入力欄に指を置いた。",
+   "zh-CN": "离38岁生日还有一个星期。\n\n{name}又放了一遍在人行横道上录到一半的文件。“爸，我为什么走到了这里，这次不说数字，好好讲给您听。”录音到这里就断了。\n\n本来说剩下的回家再录，到现在还没录。\n\n{name}往下翻着聊天列表，手停在一个人的名字上。他先看了看上次联系的日期。\n\n他打开聊天页面，把手指放在空着的输入框上。",
+   "zh-TW": "離38歲生日還有一個星期。\n\n{name}又放了一遍在斑馬線上錄到一半的檔案。「爸，我為什麼走到了這裡，這次不說數字，好好講給您聽。」錄音到這裡就斷了。\n\n本來說剩下的回家再錄，到現在還沒錄。\n\n{name}往下翻著聊天清單，手停在一個人的名字上。他先看了看上次聯絡的日期。\n\n他打開聊天頁面，把手指放在空著的輸入框上。"
+  },
+  "/description_if_known/final_burn": {
+   "ko": "38세 생일이 일주일 남았다.\n\n요즘 {name}은 한 시간씩 일찍 일어나 장부를 맞췄다. 오늘은 같은 줄을 또 더해서 합계가 틀렸다.\n\n장부를 덮고 나니 방이 조용했다.\n\n{name}은 대화 목록을 내리다가 한 사람의 이름에서 손을 멈췄다. 마지막으로 연락한 날짜부터 봤다.\n\n대화창을 열고 빈 입력 칸에 손가락을 올렸다.",
+   "en": "His 38th birthday was a week away.\n\nThese days {name} got up an hour early to go over his books. Today he had added the same line again, and the total was wrong.\n\nWhen he closed the book, the room was quiet.\n\n{name} scrolled through his chats and stopped at one person's name. The first thing he looked at was the date of their last message.\n\nHe opened the chat and put his finger on the empty text box.",
+   "ja": "38歳の誕生日まで、あと一週間だった。\n\nこのごろ{name}は、一時間早く起きて帳簿を合わせていた。今日は同じ行をまた足してしまって、合計が合わなかった。\n\n帳簿を閉じると、部屋は静かだった。\n\n{name}はトークの一覧をスクロールして、ある人の名前で手を止めた。まず、最後に連絡した日付を見た。\n\nトークを開いて、何も書いていない入力欄に指を置いた。",
+   "zh-CN": "离38岁生日还有一个星期。\n\n最近{name}每天早起一个小时对账。今天又把同一行多加了一遍，总数对不上。\n\n合上账本，房间里很安静。\n\n{name}往下翻着聊天列表，手停在一个人的名字上。他先看了看上次联系的日期。\n\n他打开聊天页面，把手指放在空着的输入框上。",
+   "zh-TW": "離38歲生日還有一個星期。\n\n最近{name}每天早起一個小時對帳。今天又把同一行多加了一遍，總數對不上。\n\n闔上帳本，房間裡很安靜。\n\n{name}往下翻著聊天清單，手停在一個人的名字上。他先看了看上次聯絡的日期。\n\n他打開聊天頁面，把手指放在空著的輸入框上。"
+  },
+  "/description_if_known/rested_finally": {
+   "ko": "38세 생일이 일주일 남았다.\n\n얼마 전 쉬는 날, {name}은 휴대폰을 서랍에 넣어 두고 하루를 그냥 쉬었다. 걱정했던 것과 달리 아무 일도 없었다.\n\n오늘은 서랍에서 휴대폰을 꺼냈다.\n\n{name}은 대화 목록을 내리다가 한 사람의 이름에서 손을 멈췄다. 마지막으로 연락한 날짜부터 봤다.\n\n대화창을 열고 빈 입력 칸에 손가락을 올렸다.",
+   "en": "His 38th birthday was a week away.\n\nOn a recent day off, {name} put his phone in a drawer and simply rested for a day. He had worried, but nothing happened.\n\nTonight he took the phone out of the drawer.\n\n{name} scrolled through his chats and stopped at one person's name. The first thing he looked at was the date of their last message.\n\nHe opened the chat and put his finger on the empty text box.",
+   "ja": "38歳の誕生日まで、あと一週間だった。\n\nこの前の休みの日、{name}はスマホを引き出しに入れて、一日ただ休んだ。心配していたのに、何も起きなかった。\n\n今日は、引き出しからスマホを出した。\n\n{name}はトークの一覧をスクロールして、ある人の名前で手を止めた。まず、最後に連絡した日付を見た。\n\nトークを開いて、何も書いていない入力欄に指を置いた。",
+   "zh-CN": "离38岁生日还有一个星期。\n\n前不久休息那天，{name}把手机放进抽屉，什么也没做，歇了一天。虽然担心过，却什么事都没发生。\n\n今天，他把手机从抽屉里拿了出来。\n\n{name}往下翻着聊天列表，手停在一个人的名字上。他先看了看上次联系的日期。\n\n他打开聊天页面，把手指放在空着的输入框上。",
+   "zh-TW": "離38歲生日還有一個星期。\n\n前不久休息那天，{name}把手機放進抽屜，什麼也沒做，歇了一天。雖然擔心過，卻什麼事都沒發生。\n\n今天，他把手機從抽屜裡拿了出來。\n\n{name}往下翻著聊天清單，手停在一個人的名字上。他先看了看上次聯絡的日期。\n\n他打開聊天頁面，把手指放在空著的輸入框上。"
+  },
+  "/description_if_known/reflected_on_state": {
+   "ko": "38세 생일이 일주일 남았다.\n\n{name}은 수첩을 넘기다가 ‘밤 11시 20분. 확인했음.’이라고 적은 날을 봤다.\n\n뭘 확인했는지는 이제 기억나지 않았다. 옆에 금액만 적혀 있었다.\n\n{name}은 대화 목록을 내리다가 한 사람의 이름에서 손을 멈췄다. 마지막으로 연락한 날짜부터 봤다.\n\n대화창을 열고 빈 입력 칸에 손가락을 올렸다.",
+   "en": "His 38th birthday was a week away.\n\nTurning the pages of his notebook, {name} came to a day where he had written, '11:20 p.m. Checked.'\n\nHe no longer remembered what he had checked. There was only an amount beside it.\n\n{name} scrolled through his chats and stopped at one person's name. The first thing he looked at was the date of their last message.\n\nHe opened the chat and put his finger on the empty text box.",
+   "ja": "38歳の誕生日まで、あと一週間だった。\n\n{name}は手帳をめくっていて、「夜11時20分。確認済み」と書いた日を見つけた。\n\n何を確認したのかは、もう思い出せなかった。横に金額だけが書いてあった。\n\n{name}はトークの一覧をスクロールして、ある人の名前で手を止めた。まず、最後に連絡した日付を見た。\n\nトークを開いて、何も書いていない入力欄に指を置いた。",
+   "zh-CN": "离38岁生日还有一个星期。\n\n{name}翻着手册，看到有一天写着“晚上11点20分。已确认。”\n\n确认了什么，已经想不起来了。旁边只写着一个金额。\n\n{name}往下翻着聊天列表，手停在一个人的名字上。他先看了看上次联系的日期。\n\n他打开聊天页面，把手指放在空着的输入框上。",
+   "zh-TW": "離38歲生日還有一個星期。\n\n{name}翻著手冊，看到有一天寫著「晚上11點20分。已確認。」\n\n確認了什麼，已經想不起來了。旁邊只寫著一個金額。\n\n{name}往下翻著聊天清單，手停在一個人的名字上。他先看了看上次聯絡的日期。\n\n他打開聊天頁面，把手指放在空著的輸入框上。"
+  }
+ },
+ "callback_daeun_kept_distance_echo": {
+  "/title": {
+   "ko": "참치를 권해 준 사람",
+   "en": "The One Who Recommended Tuna",
+   "ja": "ツナをすすめてくれた人",
+   "zh-CN": "推荐金枪鱼的人",
+   "zh-TW": "推薦鮪魚的人"
+  },
+  "/description": {
+   "ko": "두 달 전, 삼각김밥이 1+1이라고 알려 준 사람에게 {name}은 고맙다는 인사만 하고 편의점을 나왔다.\n\n오늘 편의점 문을 열자 계산대에서 그때 그 목소리가 들렸다. “어서 오세요.”",
+   "en": "Two months ago, {name} had only said thank you to the person who told him the rice balls were buy one, get one free, and left the convenience store.\n\nToday, when he opened the door, he heard the same voice from the register. \"Welcome.\"",
+   "ja": "二か月前、おにぎりは1+1だと教えてくれた人に、{name}はお礼だけ言ってコンビニを出た。\n\n今日、コンビニの扉を開けると、レジからあのときの声が聞こえた。「いらっしゃいませ」",
+   "zh-CN": "两个月前，有人告诉{name}三角紫菜包饭买一送一，他只道了声谢，就走出了便利店。\n\n今天推开便利店的门，收银台那边传来了当时的声音。“欢迎光临。”",
+   "zh-TW": "兩個月前，有人告訴{name}三角飯捲買一送一，他只道了聲謝，就走出了便利商店。\n\n今天推開便利商店的門，櫃檯那邊傳來了當時的聲音。「歡迎光臨。」"
+  },
+  "/choices/0/text": {
+   "ko": "살 것만 사고 나온다",
+   "en": "Buy what he needs and leave",
+   "ja": "買うものだけ買って出る",
+   "zh-CN": "买完要买的就走",
+   "zh-TW": "買完要買的就走"
+  },
+  "/choices/0/result_text": {
+   "ko": "“안녕히 가세요.”\n\n{name}은 고개만 숙이고 나왔다. 문이 닫힌 뒤에야, 뭐라도 한마디 할 걸 그랬다고 생각했다.",
+   "en": "\"Goodbye.\"\n\n{name} only nodded and left. After the door closed, he thought he should have said something.",
+   "ja": "「ありがとうございました」\n\n{name}は会釈だけして出た。扉が閉まってから、何か言えばよかったと思った。",
+   "zh-CN": "“慢走。”\n\n{name}只点了点头就出来了。门关上以后，他才想，刚才该说点什么的。",
+   "zh-TW": "「慢走。」\n\n{name}只點了點頭就出來了。門關上以後，他才想，剛才該說點什麼的。"
+  },
+  "/choices/1/text": {
+   "ko": "“그때 참치 추천해 주셨잖아요.”",
+   "en": "\"You recommended the tuna that time.\"",
+   "ja": "「あのとき、ツナをすすめてくれましたよね」",
+   "zh-CN": "“上次您给我推荐了金枪鱼。”",
+   "zh-TW": "「上次您給我推薦了鮪魚。」"
+  },
+  "/choices/1/result_text": {
+   "ko": "“아, 네. 맛있었죠?”\n\n{name}은 맛있었다고 했다. 다음에도 그걸로 사겠다고 하자 계산대 쪽에서 웃음소리가 났다.",
+   "en": "\"Oh, yes. It was good, wasn't it?\"\n\n{name} said it was. When he added that he would get it next time, too, there was a laugh from the register.",
+   "ja": "「あ、はい。おいしかったでしょう？」\n\n{name}は、おいしかったと答えた。次もあれにしますと言うと、レジのほうから笑い声がした。",
+   "zh-CN": "“啊，对。好吃吧？”\n\n{name}说好吃。他说下次还买那个，收银台那边传来了笑声。",
+   "zh-TW": "「啊，對。好吃吧？」\n\n{name}說好吃。他說下次還買那個，櫃檯那邊傳來了笑聲。"
+  }
+ },
+ "callback_jiyeon_refused_coffee_echo": {
+  "/description": {
+   "ko": "지연이 커피라도 사겠다고 했을 때 {name}은 괜찮다며 먼저 가 버렸다. 한 달 전 일이다.\n\n오늘 카페에 들어갔다가 지연과 마주쳤다. 지연이 어색하게 웃었다.",
+   "en": "When Jiyeon had offered to buy him a coffee, {name} had said it was fine and walked off. That was a month ago.\n\nToday he went into a café and ran into her. She smiled awkwardly.",
+   "ja": "ジヨンがコーヒーでもごちそうすると言ったとき、{name}は大丈夫だと言って先に行ってしまった。一か月前のことだ。\n\n今日、カフェに入るとジヨンとばったり会った。ジヨンは気まずそうに笑った。",
+   "zh-CN": "智妍说要请他喝杯咖啡时，{name}说不用，先走了。那是一个月前的事。\n\n今天，他走进咖啡馆，碰见了智妍。智妍尴尬地笑了笑。",
+   "zh-TW": "智妍說要請他喝杯咖啡時，{name}說不用，先走了。那是一個月前的事。\n\n今天，他走進咖啡廳，碰見了智妍。智妍尷尬地笑了笑。"
+  },
+  "/choices/0/result_text": {
+   "ko": "“아니에요. 제가 너무 갑자기 말했죠.”\n\n지연의 얼굴이 조금 편해졌다. 둘은 커피가 나올 때까지 같이 서 있었다.",
+   "en": "\"No, I asked too suddenly.\"\n\nJiyeon looked a little more at ease. They stood together until their coffee was ready.",
+   "ja": "「いいえ。私が急に言い出したから」\n\nジヨンの表情が少しやわらいだ。二人はコーヒーができるまで一緒に立っていた。",
+   "zh-CN": "“没有。是我说得太突然了。”\n\n智妍的表情放松了些。两人一起站着等咖啡做好。",
+   "zh-TW": "「沒有。是我說得太突然了。」\n\n智妍的表情放鬆了些。兩人一起站著等咖啡做好。"
+  },
+  "/choices/1/text": {
+   "ko": "인사만 하고 자리에 앉는다",
+   "en": "Just nod and take a seat",
+   "ja": "会釈だけして席に座る",
+   "zh-CN": "打个招呼就去坐下",
+   "zh-TW": "打個招呼就去坐下"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}이 고개를 숙이자 지연도 고개를 숙였다.\n\n지연은 커피를 받아서 먼저 나갔다. 이번에는 뒤에서 아무 말도 하지 않았다.",
+   "en": "{name} nodded, and Jiyeon nodded back.\n\nShe took her coffee and left first. This time she said nothing to him from behind.",
+   "ja": "{name}が会釈すると、ジヨンも会釈した。\n\nジヨンはコーヒーを受け取って、先に出ていった。今度は、後ろから何も言わなかった。",
+   "zh-CN": "{name}点了点头，智妍也点了点头。\n\n智妍拿了咖啡先走了。这次，她没有在身后说什么。",
+   "zh-TW": "{name}點了點頭，智妍也點了點頭。\n\n智妍拿了咖啡先走了。這次，她沒有在身後說什麼。"
+  }
+ },
+ "callback_keeps_records_echo": {
+  "/description": {
+   "ko": "첫해를 정리하던 날, {name}은 통장 입금 내역 옆에 일을 소개해 준 사람들 이름을 적었다.\n\n오늘 그 종이를 다시 꺼내 보니, 그때 빠뜨린 이름이 있었다.",
+   "en": "The day he went over his first year, {name} had written the names of the people who had found him work next to the deposits in his bank records.\n\nToday, when he took the pages out again, he saw he had left someone out.",
+   "ja": "最初の年を整理した日、{name}は通帳の入金の記録の横に、仕事を紹介してくれた人たちの名前を書いた。\n\n今日、その紙をもう一度出してみると、あのとき抜かした名前があった。",
+   "zh-CN": "整理第一年账目的那天，{name}在存折的入账记录旁边，写下了给他介绍工作的人的名字。\n\n今天再拿出那些纸，发现当时漏掉了名字。",
+   "zh-TW": "整理第一年帳目的那天，{name}在存摺的入帳紀錄旁邊，寫下了給他介紹工作的人的名字。\n\n今天再拿出那些紙，發現當時漏掉了名字。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 최근 거래내역도 펼쳐 놓고 이름을 적어 나갔다. 첫해에는 없던 이름도 있었다.",
+   "en": "{name} spread out his recent records, too, and began writing names. Some of them hadn't been there in the first year.",
+   "ja": "{name}は最近の取引の記録も広げて、名前を書いていった。最初の年にはなかった名前もあった。",
+   "zh-CN": "{name}把最近的交易记录也摊开，一个个写上名字。有些名字第一年还没有。",
+   "zh-TW": "{name}把最近的交易紀錄也攤開，一個個寫上名字。有些名字第一年還沒有。"
+  },
+  "/choices/1/text": {
+   "ko": "최근 내역도 같이 정리한다",
+   "en": "Go through the recent records as well",
+   "ja": "最近の分も一緒に整理する",
+   "zh-CN": "把最近的记录也一起整理",
+   "zh-TW": "把最近的紀錄也一起整理"
+  }
+ },
+ "callback_grind_mentality_echo": {
+  "/title": {
+   "ko": "첫해에 써 둔 문자",
+   "en": "The Text He Wrote That First Year",
+   "ja": "最初の年に書いておいたメッセージ",
+   "zh-CN": "第一年写好的短信",
+   "zh-TW": "第一年寫好的簡訊"
+  },
+  "/description": {
+   "ko": "첫해를 정리하던 날 {name}은 대화 목록을 뒤지다가, 답장을 못 한 사람에게 보낼 문자를 써 뒀다. 통화할 날도 달력에 적었다.\n\n오늘 달력을 넘기다가 그 생각이 났다.",
+   "en": "The day he went over his first year, {name} was going through his chats and wrote a text to someone he had never answered. He had also marked a day for the call on his calendar.\n\nToday, turning the calendar, he remembered it.",
+   "ja": "最初の年を整理した日、{name}はトークの一覧を見返していて、返事をしていなかった人へのメッセージを書いておいた。電話する日もカレンダーに書いた。\n\n今日、カレンダーをめくっていて、それを思い出した。",
+   "zh-CN": "整理第一年的那天，{name}翻着聊天列表，给一直没回复的人写好了短信。连通话的日子都记在了日历上。\n\n今天翻日历时，他想起了这件事。",
+   "zh-TW": "整理第一年的那天，{name}翻著聊天清單，給一直沒回覆的人寫好了簡訊。連通話的日子都記在了行事曆上。\n\n今天翻行事曆時，他想起了這件事。"
+  },
+  "/choices/0/text": {
+   "ko": "이번에도 미뤄 둔 답장부터 한다",
+   "en": "Start with the overdue replies this time, too",
+   "ja": "今度も、後回しにした返事から始める",
+   "zh-CN": "这次也先回拖着没回的短信",
+   "zh-TW": "這次也先回拖著沒回的簡訊"
+  }
+ },
+ "cb_weight_adjusted_echo": {
+  "/description": {
+   "ko": "이제 마지막 해였다.\n\n35세 때 어느 밤, {name}은 딱 한 번만이라며 그동안 피하던 차트를 열었다. 차곡차곡 모으기만 하는 게 답답하던 때였다.\n\n오늘도 같은 차트를 열어 놓고 있었다.",
+   "en": "This was the last year.\n\nOne night when he was 35, {name} had told himself just once and opened a chart he had been avoiding. He had been tired of only saving, bit by bit.\n\nTonight he had the same chart open.",
+   "ja": "もう最後の年だった。\n\n35歳のある夜、{name}は一度だけと言いながら、避けていたチャートを開いた。こつこつ貯めるだけなのがもどかしかったころだ。\n\n今日も、同じチャートを開いていた。",
+   "zh-CN": "这已经是最后一年了。\n\n35岁时的一个晚上，{name}说着就这一次，打开了一直回避的图表。那时候，他对一点一点攒钱已经感到憋闷。\n\n今天，他又开着同一张图表。",
+   "zh-TW": "這已經是最後一年了。\n\n35歲時的一個晚上，{name}說著就這一次，打開了一直迴避的圖表。那時候，他對一點一點存錢已經感到憋悶。\n\n今天，他又開著同一張圖表。"
+  }
+ },
+ "cb_weight_stayed_echo": {
+  "/description": {
+   "ko": "이제 마지막 해였다.\n\n35세 때 {name}은 방식을 바꿀까 고민하다가 결국 하던 대로 하기로 했다.\n\n오늘 장부를 넘기다가 그날 적은 메모를 다시 봤다.",
+   "en": "This was the last year.\n\nWhen he was 35, {name} had thought about changing his way of doing things and decided to keep going as he was.\n\nToday, turning the pages of his account book, he saw the note he had written that day.",
+   "ja": "もう最後の年だった。\n\n35歳のころ、{name}はやり方を変えようか悩んで、結局これまでどおりやることにした。\n\n今日、帳簿をめくっていて、あの日書いたメモをまた見た。",
+   "zh-CN": "这已经是最后一年了。\n\n35岁的时候，{name}犹豫过要不要改变做法，最后决定还是照旧。\n\n今天翻账本时，又看到了那天写的笔记。",
+   "zh-TW": "這已經是最後一年了。\n\n35歲的時候，{name}猶豫過要不要改變做法，最後決定還是照舊。\n\n今天翻帳本時，又看到了那天寫的筆記。"
+  }
+ }
+}

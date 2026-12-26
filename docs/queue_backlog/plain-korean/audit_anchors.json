@@ -1,0 +1,108 @@
+[
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "민서가 현재 표지와 문서의 마지막 상태를 둘째 줄에 적었다.",
+  "after": "민서가 서류가 어디까지 됐는지를 둘째 줄에 적었다."
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "Minseo write the current label and the document's last state on the second line.",
+  "after": "Minseo wrote on the second line how far the paperwork had gone."
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "ミンソが現在の表紙と書類の最後の状態を二行目に書いた。",
+  "after": "ミンソが書類がどこまで進んだのかを二行目に書いた。"
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "敏瑞才在第二行写下当前的封面和文件的最终状态。",
+  "after": "敏瑞才在第二行写下文件办到了哪一步。"
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "敏瑞才在第二行寫下目前的封面和文件最後的狀態。",
+  "after": "敏瑞才在第二行寫下文件辦到了哪一步。"
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "{name}은 그 위치를 첫 줄에 적었다.",
+  "after": "{name}은 그 말을 첫 줄에 적었다."
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "{name} put that location on the first line.",
+  "after": "{name} wrote that on the first line."
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "{name}はその場所を最初の行に書いた。",
+  "after": "{name}はその言葉を最初の行に書いた。"
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "{name}把那个位置写进第一行。",
+  "after": "{name}把这句话写进第一行。"
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "{name}把那個位置記在第一行。",
+  "after": "{name}把這句話寫進第一行。"
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "민서는 표지와 문서의 마지막 상태를 오른쪽 줄에 직접 적었다.",
+  "after": "민서는 서류가 어디까지 됐는지를 오른쪽에 적었다."
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "Minseo wrote the label and the document's last state on the right.",
+  "after": "On the right, Minseo wrote how far the paperwork had gone."
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "ミンソは表紙と書類の最後の状態を右の行に、自分で書いた。",
+  "after": "ミンソは書類がどこまで進んだのかを右に書いた。"
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "敏瑞在右边一行写下封面和文件的最终状态。",
+  "after": "敏瑞在右边写下文件办到了哪一步。"
+ },
+ {
+  "file": "tools/scene_audio_contract_check.py",
+  "before": "敏瑞在右側那行，親手寫下封面和文件最後的狀態。",
+  "after": "敏瑞在右邊寫下文件辦到了哪一步。"
+ },
+ {
+  "file": "tools/chapter5_human_reject_audit.py",
+  "before": "대화방은 닫히지 않았다",
+  "after": "재혁을 차단하지 않고"
+ },
+ {
+  "file": "tools/peak_scene_chain_audit.py",
+  "before": "(r\"책임만 자기 쪽\",)",
+  "after": "(r\"고른 건 자기\",)"
+ },
+ {
+  "file": "tools/peak_scene_chain_audit.py",
+  "before": "(r\"수익|얻은 것\",), (r\"비용|잃은 것\",), (r\"화살표를 30\\s*억 쪽\",), (r\"목소리[^.]{0,25}작아\",), (r\"마지막 줄에 자기 이름\",), (r\"표지[^.]{0,25}화살표 자국\",)",
+  "after": "(r\"번 돈\",), (r\"쓴 돈\",), (r\"누구 덕에 얼마를 벌었는지\",), (r\"무슨 얘기를 했는지\",), (r\"마지막 줄에 자기 이름\",), (r\"수첩을 덮었\",)"
+ },
+ {
+  "file": "tools/peak_scene_chain_audit.py",
+  "before": "(r\"took only the responsibility\",)",
+  "after": "(r\"he was the one who had chosen\",)"
+ },
+ {
+  "file": "tools/peak_scene_chain_audit.py",
+  "before": "(r\"names in the notebook\",), (r\"gain\",), (r\"cost\",), (r\"arrow[^.]{0,55}toward the 3 billion\",), (r\"voices grew small\",), (r\"his own name large on the last line\",), (r\"arrows showed faintly through the cover\",)",
+  "after": "(r\"name in the notebook\",), (r\"earned\",), (r\"spent\",), (r\"how much he had made thanks to whom\",), (r\"talked about that day\",), (r\"his own name on the last line, large\",), (r\"closed the notebook\",)"
+ },
+ {
+  "file": "tools/chapter5_human_reject_audit.py",
+  "before": "leaves the order screen closed",
+  "after": "left the order screen closed",
+  "pack": "event_texts8.json"
+ }
+]

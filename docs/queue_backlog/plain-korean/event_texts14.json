@@ -1,0 +1,62 @@
+{
+ "arc_jiyeon_wedding_guest_list": {
+  "/description": {
+   "ko": "테이블 위의 이름표는 한쪽에 몰려 있었다.\n\n신부 쪽 이름표에는 이름만 들어도 아는 사람들이 많았다. 지연을 축하하러 오는 사람도 있겠지만, 누군가는 한 회장의 딸 결혼식에 얼굴을 비추러 올 것이다.\n\n신랑 쪽은 부모님 자리를 빼면 거의 비어 있었다. {name}은 더 부를 사람이 있는지 생각해 봤다. 떠오르지 않았다.\n\n지연이 작게 물었다.\n“오빠 쪽은… 더 부를 사람 없어요?”",
+   "en": "The place cards on the table were crowded on one side.\n\nMany of the names on the bride's side were people everyone had heard of. Some would come to congratulate Jiyeon. Others would come to be seen at Chairman Han's daughter's wedding.\n\nApart from his parents' seats, the groom's side was almost empty. {name} tried to think of someone else to invite. No one came to mind.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\"",
+   "ja": "テーブルの上の名札は、片側に集まっていた。\n\n新婦側の名札には、名前を聞けば分かる人が多かった。ジヨンを祝いに来る人もいるだろうが、ハン会長の娘の結婚式に顔を出すために来る人もいるだろう。\n\n新郎側は、両親の席を除けばほとんど空いていた。{name}は、ほかに呼ぶ人がいるか考えてみた。浮かばなかった。\n\nジヨンが小さく聞いた。\n「オッパのほうは……ほかに呼ぶ人、いませんか？」",
+   "zh-CN": "桌上的名牌都挤在一边。\n\n新娘那边的名牌上，很多都是听名字就知道的人。有人是来祝福智妍的，也有人只是来韩会长女儿的婚礼上露个脸。\n\n新郎这边，除了父母的座位，几乎都空着。{name}想了想还有谁可以请。一个也想不出来。\n\n智妍小声问。\n“哥这边……没有别的人要请了吗？”",
+   "zh-TW": "桌上的名牌都擠在一邊。\n\n新娘那邊的名牌上，很多都是聽名字就知道的人。有人是來祝福智妍的，也有人只是來韓會長女兒的婚禮上露個臉。\n\n新郎這邊，除了父母的座位，幾乎都空著。{name}想了想還有誰可以請。一個也想不出來。\n\n智妍小聲問。\n「哥這邊……沒有別的人要請了嗎？」"
+  },
+  "/description_if_known/hyunsu_reconnected": {
+   "ko": "테이블 위의 이름표는 한쪽에 몰려 있었다.\n\n신부 쪽 이름표에는 이름만 들어도 아는 사람들이 많았다. 신랑 쪽은 거의 비어 있었다.\n\n부모님 이름표 옆에 현수의 이름표가 놓여 있었다. 그다음에 부를 사람은 떠오르지 않았다. 그래도 현수는 꼭 올 것이다.\n\n지연이 작게 물었다.\n“오빠 쪽은… 더 부를 사람 없어요?”",
+   "en": "The place cards on the table were crowded on one side.\n\nMany of the names on the bride's side were people everyone had heard of. The groom's side was almost empty.\n\nHyunsu's card sat next to his parents'. {name} couldn't think of anyone after that. Hyunsu, at least, would definitely come.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\"",
+   "ja": "テーブルの上の名札は、片側に集まっていた。\n\n新婦側の名札には、名前を聞けば分かる人が多かった。新郎側はほとんど空いていた。\n\n両親の名札の隣に、ヒョンスの名札が置いてあった。その次に呼ぶ人は浮かばなかった。それでもヒョンスは必ず来てくれるはずだ。\n\nジヨンが小さく聞いた。\n「オッパのほうは……ほかに呼ぶ人、いませんか？」",
+   "zh-CN": "桌上的名牌都挤在一边。\n\n新娘那边的名牌上，很多都是听名字就知道的人。新郎这边几乎是空的。\n\n父母的名牌旁边，放着贤秀的名牌。再往后，就想不出还能请谁了。不过，贤秀是一定会来的。\n\n智妍小声问。\n“哥这边……没有别的人要请了吗？”",
+   "zh-TW": "桌上的名牌都擠在一邊。\n\n新娘那邊的名牌上，很多都是聽名字就知道的人。新郎這邊幾乎是空的。\n\n父母的名牌旁邊，放著賢秀的名牌。再往後，就想不出還能請誰了。不過，賢秀是一定會來的。\n\n智妍小聲問。\n「哥這邊……沒有別的人要請了嗎？」"
+  },
+  "/choices/0/text": {
+   "ko": "“없으면 없는 대로 해야죠.” 빈자리는 그대로 둔다",
+   "en": "\"If there isn't, there isn't.\" Leave the empty seats as they are",
+   "ja": "「いないなら、いないままでいいですよ」空いた席はそのままにする",
+   "zh-CN": "“没有就没有吧。”空位就那么留着",
+   "zh-TW": "「沒有就沒有吧。」空位就那麼留著"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 안 올 사람의 이름표까지 만들고 싶지는 않았다.\n\n지연은 신부 쪽과 신랑 쪽을 번갈아 보다가 {name}을 봤다. “오빠답네요.” 칭찬 같았는데 지연은 웃고 있지 않았다.",
+   "en": "{name} didn't want to make cards for people who wouldn't come.\n\nJiyeon looked from the bride's side to the groom's, then at {name}. \"That's so like you, Oppa.\" It sounded like praise, but she wasn't smiling.",
+   "ja": "{name}は、来ない人の名札まで作りたくはなかった。\n\nジヨンは新婦側と新郎側を交互に見てから、{name}を見た。「オッパらしいですね」褒め言葉のようだったが、ジヨンは笑っていなかった。",
+   "zh-CN": "{name}不想连不会来的人的名牌也做出来。\n\n智妍来回看了看新娘那边和新郎这边，又看向{name}。“很像哥会做的事。”听着像夸奖，可智妍没有笑。",
+   "zh-TW": "{name}不想連不會來的人的名牌也做出來。\n\n智妍來回看了看新娘那邊和新郎這邊，又看向{name}。「很像哥會做的事。」聽著像誇獎，可智妍沒有笑。"
+  }
+ },
+ "arc_jiyeon_wedding_guest_list_father_passed": {
+  "/choices/0/text": {
+   "ko": "“없으면 없는 대로 해야죠.” 빈자리는 그대로 둔다",
+   "en": "\"If there isn't, there isn't.\" Leave the empty seats as they are",
+   "ja": "「いないなら、いないままでいいですよ」空いた席はそのままにする",
+   "zh-CN": "“没有就没有吧。”空位就那么留着",
+   "zh-TW": "「沒有就沒有吧。」空位就那麼留著"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 안 올 사람의 이름표까지 만들고 싶지는 않았다.\n\n지연은 신부 쪽과 신랑 쪽을 번갈아 보다가 {name}을 봤다. “오빠답네요.” 칭찬 같았는데 지연은 웃고 있지 않았다.",
+   "en": "{name} didn't want to make cards for people who wouldn't come.\n\nJiyeon looked from the bride's side to the groom's, then at {name}. \"That's so like you, Oppa.\" It sounded like praise, but she wasn't smiling.",
+   "ja": "{name}は、来ない人の名札まで作りたくはなかった。\n\nジヨンは新婦側と新郎側を交互に見てから、{name}を見た。「オッパらしいですね」褒め言葉のようだったが、ジヨンは笑っていなかった。",
+   "zh-CN": "{name}不想连不会来的人的名牌也做出来。\n\n智妍来回看了看新娘那边和新郎这边，又看向{name}。“很像哥会做的事。”听着像夸奖，可智妍没有笑。",
+   "zh-TW": "{name}不想連不會來的人的名牌也做出來。\n\n智妍來回看了看新娘那邊和新郎這邊，又看向{name}。「很像哥會做的事。」聽著像誇獎，可智妍沒有笑。"
+  },
+  "/description": {
+   "ko": "테이블 위의 이름표는 한쪽에 몰려 있었다.\n\n신부 쪽 이름표에는 이름만 들어도 아는 사람들이 많았다. 신랑 쪽은 거의 비어 있었다.\n\n{name}은 어머니 이름표 옆에 아버지 이름표가 없는 걸 보고 누가 빠뜨린 줄 알았다. 이제 안 계신다는 걸 잠깐 잊고 있었다.\n\n지연이 작게 물었다.\n“오빠 쪽은… 더 부를 사람 없어요?”",
+   "en": "The place cards on the table were crowded on one side.\n\nMany of the names on the bride's side were people everyone had heard of. The groom's side was almost empty.\n\nThere was no card for his father next to his mother's, and {name} thought someone had left it out. For a moment he had forgotten that he was gone.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\"",
+   "ja": "テーブルの上の名札は、片側に集まっていた。\n\n新婦側の名札には、名前を聞けば分かる人が多かった。新郎側はほとんど空いていた。\n\n{name}は、母の名札の隣に父の名札がないのを見て、誰かが忘れたのだと思った。もういないことを、少しの間忘れていた。\n\nジヨンが小さく聞いた。\n「オッパのほうは……ほかに呼ぶ人、いませんか？」",
+   "zh-CN": "桌上的名牌都挤在一边。\n\n新娘那边的名牌上，很多都是听名字就知道的人。新郎这边几乎是空的。\n\n{name}看到母亲的名牌旁边没有父亲的名牌，还以为是谁漏掉了。他一时忘了，父亲已经不在了。\n\n智妍小声问。\n“哥这边……没有别的人要请了吗？”",
+   "zh-TW": "桌上的名牌都擠在一邊。\n\n新娘那邊的名牌上，很多都是聽名字就知道的人。新郎這邊幾乎是空的。\n\n{name}看到母親的名牌旁邊沒有父親的名牌，還以為是誰漏掉了。他一時忘了，父親已經不在了。\n\n智妍小聲問。\n「哥這邊……沒有別的人要請了嗎？」"
+  },
+  "/description_if_known/hyunsu_reconnected": {
+   "ko": "테이블 위의 이름표는 한쪽에 몰려 있었다.\n\n신부 쪽 이름표에는 이름만 들어도 아는 사람들이 많았다. 신랑 쪽은 거의 비어 있었다.\n\n어머니 이름표 옆에는 현수의 이름표가 있었다. {name}은 그 사이에 아버지 이름표가 빠진 줄 알았다. 이제 안 계신다는 걸 잠깐 잊고 있었다.\n\n지연이 작게 물었다.\n“오빠 쪽은… 더 부를 사람 없어요?”",
+   "en": "The place cards on the table were crowded on one side.\n\nMany of the names on the bride's side were people everyone had heard of. The groom's side was almost empty.\n\nHyunsu's card sat next to his mother's. {name} thought his father's card was missing from between them. For a moment he had forgotten that he was gone.\n\nJiyeon asked softly.\n\"On your side, Oppa… is there anyone else to invite?\"",
+   "ja": "テーブルの上の名札は、片側に集まっていた。\n\n新婦側の名札には、名前を聞けば分かる人が多かった。新郎側はほとんど空いていた。\n\n母の名札の隣には、ヒョンスの名札があった。{name}は、その間の父の名札が抜けているのだと思った。もういないことを、少しの間忘れていた。\n\nジヨンが小さく聞いた。\n「オッパのほうは……ほかに呼ぶ人、いませんか？」",
+   "zh-CN": "桌上的名牌都挤在一边。\n\n新娘那边的名牌上，很多都是听名字就知道的人。新郎这边几乎是空的。\n\n母亲的名牌旁边是贤秀的名牌。{name}还以为中间漏掉了父亲的名牌。他一时忘了，父亲已经不在了。\n\n智妍小声问。\n“哥这边……没有别的人要请了吗？”",
+   "zh-TW": "桌上的名牌都擠在一邊。\n\n新娘那邊的名牌上，很多都是聽名字就知道的人。新郎這邊幾乎是空的。\n\n母親的名牌旁邊是賢秀的名牌。{name}還以為中間漏掉了父親的名牌。他一時忘了，父親已經不在了。\n\n智妍小聲問。\n「哥這邊……沒有別的人要請了嗎？」"
+  }
+ }
+}

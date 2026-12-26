@@ -1,0 +1,88 @@
+{
+ "jiyeon_plain_speech": {
+  "arc_y4_marriage_talk": {
+   "result_text0": {
+    "ko": "말해 놓고 보니 약속이 됐다. 날짜를 정한 건 아니지만, 그다음 얘기를 입 밖에 낸 건 처음이었다.\n\n지연이 조용히 고개를 끄덕였다. 그러고도 {name}에게서 눈을 떼지 않았다.\n\n식은 컵을 밀어 두고 커피를 한 잔씩 더 시켰다.",
+    "ja": "言ってみると、それは約束になっていた。日にちを決めたわけではないが、その先の話を口に出したのは初めてだった。\n\nジヨンは静かにうなずいた。それからも{name}から目を離さなかった。\n\n冷めたカップをどけて、コーヒーをもう一杯ずつ頼んだ。"
+   }
+  },
+  "arc_opp_jiyeon_bunyang": {
+   "description": {
+    "ko": "한지연이 조용히 불렀다.\n\n“우리 아빠 회사에서 강남에 분양 하나 올려. 아직 공개 안 됐어.\n계약금만 넣어 두면 프리미엄이 많이 붙을 거야. 오빠한테만 말하는 거야.”\n\n{name}은 선뜻 대답하지 못했다. 강남에 집을 살 기회였다.\n그런데 이걸 받으면 지연에게 신세를 지게 된다.\n\n“왜 나한테 이걸 줘?”\n“…몰라서 물어?” 지연이 웃었다.\n\n계약금도 걱정이었지만, 지연이 왜 웃는지가 더 신경 쓰였다.",
+    "ja": "ハン・ジヨンが静かに呼んだ。\n\n「父の会社が、カンナムで分譲を一つ出すの。まだ公開されてないよ。\n手付金だけ入れておけば、プレミアムがかなりつくと思う。オッパにだけ言うんだよ」\n\n{name}はすぐには答えられなかった。カンナムに家を買えるチャンスだった。\nでもこれを受ければ、ジヨンに借りができる。\n\n「どうして僕に、これをくれるの？」\n「……ほんとにわからないの？」。彼女が笑った。\n\n手付金も心配だったが、ジヨンがなぜ笑っているのかのほうが気になった。"
+   },
+   "known/arc_y3_jiyeon_departure_seen": {
+    "ko": "부산에서 한지연이 전화를 했다. 사무소 셔터 내리는 소리가 먼저 들렸다.\n\n“우리 아빠 회사에서 강남에 분양 하나 올려. 아직 공개 안 됐어. 난 이제 그쪽 일 안 하는데, 오빠 생각이 났어.\n계약금만 넣어 두면 프리미엄이 많이 붙을 거야. 오빠한테만 말하는 거야.”\n\n{name}은 선뜻 대답하지 못했다. 아버지 도움 없이 해 보겠다고 부산까지 간 사람이 아버지 회사 얘기를 꺼냈다.\n강남에 집을 살 기회였다. 그런데 이걸 받으면 지연에게 신세를 지게 된다.\n\n“왜 나한테 이걸 줘?”\n“…몰라서 물어?” 전화기 너머에서 지연이 웃었다.\n\n계약금도 걱정이었지만, 지연이 왜 웃는지가 더 신경 쓰였다.",
+    "ja": "釜山のハン・ジヨンから電話が来た。まず、事務所のシャッターを下ろす音が聞こえた。\n\n「父の会社が、カンナムで分譲を一つ出すの。まだ公開されてないよ。私はもうあっちの仕事はしてないんだけど、オッパのことを思い出して。\n手付金だけ入れておけば、プレミアムがかなりつくと思う。オッパにだけ言うんだよ」\n\n{name}はすぐには答えられなかった。父親の助けなしでやってみると釜山まで行った人が、父親の会社の話を持ち出した。\nカンナムに家を買えるチャンスだった。でもこれを受ければ、ジヨンに借りができる。\n\n「どうして僕に、これをくれるの？」\n「……ほんとにわからないの？」電話の向こうで彼女が笑った。\n\n手付金も心配だったが、ジヨンがなぜ笑っているのかのほうが気になった。"
+   },
+   "result_text0": {
+    "ko": "계약금을 넣었다. 지연에게 넣었다고 말했다.\n\n“잘 생각했어.” 지연이 웃었다.\n{name}은 고맙다고 했다. 이 신세를 어떻게 갚아야 할지는 집에 와서 생각했다.",
+    "ja": "手付金を入れた。ジヨンにもそう伝えた。\n\n「いい決断だね」ジヨンが笑った。\n{name}はありがとうと言った。この借りをどう返せばいいのかは、家に帰ってから考えた。"
+   },
+   "result_text1": {
+    "ko": "“고마워. 근데 이건 내 힘으로 하고 싶어.”\n지연이 잠깐 말을 멈췄다.\n“오빠 진짜 이상하다. 이걸 거절해?”\n\n집에 오는 길에 프리미엄이 얼마쯤 붙을지 계산해 봤다. 아까웠다.\n그래도 다음에 지연을 만날 때 눈치 볼 일은 없었다.",
+    "ja": "「ありがとう。でも、これは自分の力でやりたいんだ」\nジヨンは少し言葉を止めた。\n「オッパって、ほんとに変わってる。これを断るの？」\n\n帰り道、プレミアムがどれくらいつくか計算してみた。惜しかった。\nそれでも、次にジヨンに会うとき気まずい思いをすることはなかった。"
+   }
+  },
+  "arc_opp_jiyeon_win": {
+   "result_text0": {
+    "ko": "읽었다는 표시가 뜨고 한동안 답이 없었다. 그러다 지연이 보냈다. “그 말 듣고 싶었어. 오빠가 잘돼서 나도 좋다.”\n\n{name}은 축하 이모티콘을 다시 봤다. 돈을 번 것도 좋았지만, 지연이 자기 일처럼 좋아해 주는 게 더 좋았다.\n\n뭐라고 답할지 몰라서 몇 번이나 썼다 지웠다.",
+    "ja": "既読がついて、しばらく返事がなかった。それからジヨンが送ってきた。「その言葉、聞きたかった。オッパがうまくいって、私も嬉しい」\n\n{name}はお祝いの絵文字をもう一度見た。金を稼げたのも嬉しかったが、ジヨンが自分のことのように喜んでくれるのがもっと嬉しかった。\n\n何と返せばいいかわからず、何度も書いては消した。"
+   }
+  },
+  "callback_jiyeon_real_talk_echo": {
+   "description": {
+    "ko": "지연에게서 카톡이 왔다.\n\n“그때 우리 각자 찾아가는 중이라고 했잖아. 나 이제 좀 찾은 것 같아.”\n\n{name}은 그날을 떠올렸다. 신촌 골목에서 각자 어떻게 살고 있는지 얘기한 날이었다.",
+    "ja": "ジヨンからカカオトークが来た。\n\n「あの時、それぞれ探してる途中だって言ったよね。私、少し見つけられた気がする」\n\n{name}はあの日のことを思い出した。シンチョンの路地で、それぞれどう暮らしているのか話した日だった。"
+   },
+   "result_text1": {
+    "ko": "“그것도 찾아가는 거잖아.” 지연이 답했다.\n\n{name}은 조금 웃고 휴대폰을 내려놓았다.",
+    "ja": "「それだって、探してるってことだよね」とジヨンが返した。\n\n{name}は少し笑ってスマホを置いた。"
+   }
+  },
+  "callback_jiyeon_honest_referral": {
+   "result_text0": {
+    "ko": "세무사 사무실에 가서 빠진 공제와 겹치는 상품을 정리했다.\n신고를 마치고 보니 120만원을 아꼈다.\n한지연에게 고맙다는 문자를 보냈다.\n‘다음엔 서류부터 챙겨.’ 답장이 왔다.",
+    "ja": "税理士の事務所へ行って、抜けていた控除と重なっている商品を整理した。\n申告を終えてみると、120万ウォン得をしていた。\nハン・ジヨンにお礼のメッセージを送った。\n「次は、まず書類をそろえてね」と返事が来た。"
+   }
+  }
+ },
+ "jiyeon_polite_speech": {
+  "arc_opp_jiyeon_bunyang": {
+   "description": {
+    "ko": "한지연이 조용히 불렀다.\n\n“우리 아빠 회사에서 강남에 분양 하나 올려요. 아직 공개 안 됐어요.\n계약금만 넣어 두면 프리미엄이 많이 붙을 거예요. 민준 씨한테만 말하는 거예요.”\n\n{name}은 선뜻 대답하지 못했다. 강남에 집을 살 기회였다.\n그런데 이걸 받으면 지연에게 신세를 지게 된다.\n\n“왜 저한테 이걸 주는 거예요?”\n“…몰라서 물어요?” 지연이 웃었다.\n\n계약금도 걱정이었지만, 지연이 왜 웃는지가 더 신경 쓰였다.",
+    "en": "Jiyeon called him aside, quietly.\n\n\"My dad's company is putting some new apartments in Gangnam up for sale. It isn't public yet.\nIf you just put down the deposit, the price should go up a lot. I'm only telling you, Minjun.\"\n\n{name} could not answer right away. It was a chance to buy a home in Gangnam.\nBut if he took it, he would owe Jiyeon.\n\n\"Why are you giving this to me?\"\n\"...You really have to ask?\" She smiled.\n\nThe deposit worried him, but what bothered him more was why Jiyeon was smiling.",
+    "ja": "ハン・ジヨンが静かに呼んだ。\n\n「父の会社が、カンナムで分譲を一つ出すんです。まだ公開されてません。\n手付金だけ入れておけば、プレミアムがかなりつくと思います。ミンジュンさんにだけ言うんですよ」\n\n{name}はすぐには答えられなかった。カンナムに家を買えるチャンスだった。\nでもこれを受ければ、ジヨンに借りができる。\n\n「どうして僕に、これをくれるんですか？」\n「……わからなくて聞いてるんですか？」。彼女が笑った。\n\n手付金も心配だったが、ジヨンがなぜ笑っているのかのほうが気になった。"
+   },
+   "known/arc_y3_jiyeon_departure_seen": {
+    "ko": "부산에서 한지연이 전화를 했다. 사무소 셔터 내리는 소리가 먼저 들렸다.\n\n“우리 아빠 회사에서 강남에 분양 하나 올려요. 아직 공개 안 됐어요. 저는 이제 그쪽 일 안 하는데, 민준 씨 생각이 났어요.\n계약금만 넣어 두면 프리미엄이 많이 붙을 거예요. 민준 씨한테만 말하는 거예요.”\n\n{name}은 선뜻 대답하지 못했다. 아버지 도움 없이 해 보겠다고 부산까지 간 사람이 아버지 회사 얘기를 꺼냈다.\n강남에 집을 살 기회였다. 그런데 이걸 받으면 지연에게 신세를 지게 된다.\n\n“왜 저한테 이걸 주는 거예요?”\n“…몰라서 물어요?” 전화기 너머에서 지연이 웃었다.\n\n계약금도 걱정이었지만, 지연이 왜 웃는지가 더 신경 쓰였다.",
+    "en": "Han Jiyeon called from Busan. The first thing he heard was the shutter of her office coming down.\n\n\"My dad's company is putting some new apartments in Gangnam up for sale. It isn't public yet. I don't work on that side anymore, but I thought of you.\nIf you just put down the deposit, the price should go up a lot. I'm only telling you, Minjun.\"\n\n{name} could not answer right away. She had gone all the way to Busan to make it without her father's help, and now she was bringing up her father's company.\nIt was a chance to buy a home in Gangnam. But if he took it, he would owe Jiyeon.\n\n\"Why are you giving this to me?\"\n\"...You really have to ask?\" She laughed on the other end of the line.\n\nThe deposit worried him, but what bothered him more was why Jiyeon was smiling.",
+    "ja": "釜山のハン・ジヨンから電話が来た。まず、事務所のシャッターを下ろす音が聞こえた。\n\n「父の会社が、カンナムで分譲を一つ出すんです。まだ公開されてません。私はもうあちらの仕事はしてないんですけど、ミンジュンさんのことを思い出して。\n手付金だけ入れておけば、プレミアムがかなりつくと思います。ミンジュンさんにだけ言うんですよ」\n\n{name}はすぐには答えられなかった。父親の助けなしでやってみると釜山まで行った人が、父親の会社の話を持ち出した。\nカンナムに家を買えるチャンスだった。でもこれを受ければ、ジヨンに借りができる。\n\n「どうして僕に、これをくれるんですか？」\n「……わからなくて聞いてるんですか？」電話の向こうで彼女が笑った。\n\n手付金も心配だったが、ジヨンがなぜ笑っているのかのほうが気になった。"
+   },
+   "result_text1": {
+    "ko": "“고마워요. 근데 이건 제 힘으로 하고 싶어요.”\n지연이 잠깐 말을 멈췄다.\n“민준 씨는 진짜 이상한 사람이에요. 이걸 거절해요?”\n\n집에 오는 길에 프리미엄이 얼마쯤 붙을지 계산해 봤다. 아까웠다.\n그래도 다음에 지연을 만날 때 눈치 볼 일은 없었다.",
+    "en": "\"Thank you. But I want to do this on my own.\"\nJiyeon paused for a moment.\n\"You really are strange, Minjun. You're turning this down?\"\n\nOn the way home he worked out how much the price might have gone up. It hurt a little.\nBut at least he would not have to feel awkward the next time he saw Jiyeon.",
+    "ja": "「ありがとうございます。でも、これは自分の力でやりたいんです」\nジヨンは少し言葉を止めた。\n「ミンジュンさんって本当に変わってますね。これを断るんですか？」\n\n帰り道、プレミアムがどれくらいつくか計算してみた。惜しかった。\nそれでも、次にジヨンに会うとき気まずい思いをすることはなかった。"
+   }
+  },
+  "arc_jiyeon_truth_moment": {
+   "description": {
+    "ko": "한지연에게서 먼저 연락이 왔다.\n“민준 씨, 시간 되면 잠깐 만날 수 있어요?”\n\n카페에 마주 앉은 지연은 평소와 달라 보였다.\n할 말을 오래 준비한 것 같았다.\n\n“오늘은 솔직하게 말씀드려야 할 것 같아요.”\n\n아버지 회사가 어렵다고 했다.\n이번 분양이 잘돼야 해서\n투자자가 필요했다고 했다.\n{name}에게 권한 것도 그 때문이었다고 했다.\n\n“근데 그게 다는 아니에요.\n민준 씨가 잘 됐으면 하는 마음도 진짜였어요.\n그리고… 민준 씨가 궁금했고, 곁에 있고 싶었어요.”\n\n“세 가지가 다 섞여 있어서, 저도 제가 왜 그랬는지 모르겠어요.\n저 나쁜 사람인가요?”",
+    "en": "Jiyeon reached out first.\n\"Minjun, do you have time to meet for a bit?\"\n\nJiyeon, sitting across from him in the café, seemed different from usual.\nIt looked as if she had been preparing what to say for a long time.\n\n\"I think I need to be honest with you, Minjun.\"\n\nShe said her father's company was in trouble.\nThese apartments had to sell well,\nso they had needed investors.\nThat was also why she had recommended it to {name}, she said.\n\n\"But that's not all of it.\nMy wish for you to do well — that was real too.\nAnd... I was curious about you, and I wanted to be near you.\"\n\n\"All three reasons are mixed together, so I don't really know why I did it either.\nAm I a bad person?\"",
+    "ja": "ハン・ジヨンのほうから連絡が来た。\n「ミンジュンさん、時間があったら、少し会えますか？」\n\nカフェで向かいに座ったジヨンは、いつもと違って見えた。\n言うことを長い間準備してきたようだった。\n\n「ミンジュンさんに、正直にお話ししないといけないと思って」\n\n父親の会社が大変なのだという。\n今回の分譲がうまくいかなければならず、\n投資してくれる人が必要だったという。\n{name}に勧めたのも、そのためだったという。\n\n「でも、それだけじゃないんです。\nミンジュンさんにうまくいってほしい気持ちも、本当でした。\nそれから……ミンジュンさんのことを知りたくて、そばにいたかったんです」\n\n「三つが全部混ざっていて、私も自分がどうしてそうしたのかわからないんです。\n私、悪い人でしょうか」"
+   },
+   "known/jiyeon_seen_by_gifts": {
+    "ko": "한지연에게서 먼저 연락이 왔다.\n“민준 씨, 시간 되면 잠깐 만날 수 있어요?”\n\n카페에 마주 앉은 지연은 평소와 달라 보였다.\n할 말을 오래 준비한 것 같았다.\n\n“오늘은 솔직하게 말씀드려야 할 것 같아요.”\n\n아버지 회사가 어렵다고 했다.\n이번 분양이 잘돼야 해서\n투자자가 필요했다고 했다.\n{name}에게 권한 것도 그 때문이었다고 했다.\n\n“근데 그게 다는 아니에요.”\n지연이 잠깐 말을 멈췄다.\n“…민준 씨는, 내가 지나가듯 한 말도 기억하더라고요. 그 전시 도록.\n나한테 뭘 사주는 사람은 많았어요. 근데 나를 기억한 사람은, 민준 씨가 처음이었어요.”\n\n“세 가지가 다 섞여 있어서, 저도 제가 왜 그랬는지 모르겠어요.\n저 나쁜 사람인가요?”",
+    "en": "Jiyeon reached out first.\n\"Minjun, do you have time to meet for a bit?\"\n\nJiyeon, sitting across from him in the café, seemed different from usual.\nIt looked as if she had been preparing what to say for a long time.\n\n\"I think I need to be honest with you, Minjun.\"\n\nShe said her father's company was in trouble.\nThese apartments had to sell well,\nso they had needed investors.\nThat was also why she had recommended it to {name}, she said.\n\n\"But that's not all of it.\"\nShe paused for a moment.\n\"...You even remembered things I said in passing. That exhibition catalogue.\nPlenty of people bought me things. But the first one who actually remembered me — that was you, Minjun.\"\n\n\"All three reasons are mixed together, so I don't really know why I did it either.\nAm I a bad person?\"",
+    "ja": "ハン・ジヨンのほうから連絡が来た。\n「ミンジュンさん、時間があったら、少し会えますか？」\n\nカフェで向かいに座ったジヨンは、いつもと違って見えた。\n言うことを長い間準備してきたようだった。\n\n「ミンジュンさんに、正直にお話ししないといけないと思って」\n\n父親の会社が大変なのだという。\n今回の分譲がうまくいかなければならず、\n投資してくれる人が必要だったという。\n{name}に勧めたのも、そのためだったという。\n\n「でも、それだけじゃないんです」\n彼女は少し言葉を切った。\n「……ミンジュンさんは、私が何気なく言ったことまで覚えていましたよね。あの展覧会の図録。\n私に何かを買ってくれる人は、大勢いました。でも、私のことを覚えていてくれたのは、ミンジュンさんが初めてだったんです」\n\n「三つが全部混ざっていて、私も自分がどうしてそうしたのかわからないんです。\n私、悪い人でしょうか」"
+   }
+  },
+  "arc_opp_jiyeon_win": {
+   "result_text0": {
+    "ko": "읽었다는 표시가 뜨고 한동안 답이 없었다. 그러다 지연이 보냈다. “그 말, 듣고 싶었어요. 민준 씨가 잘돼서 저도 좋아요.”\n\n{name}은 축하 이모티콘을 다시 봤다. 돈을 번 것도 좋았지만, 지연이 자기 일처럼 좋아해 주는 게 더 좋았다.\n\n뭐라고 답할지 몰라서 몇 번이나 썼다 지웠다.",
+    "en": "The message was marked as read, and for a while no answer came. Then she wrote, \"I wanted to hear you say that. I'm happy it went well for you, Minjun.\"\n\n{name} looked at the party emoji again. He was glad about the money, but he was even gladder that Jiyeon was as happy as if it were her own.\n\nHe did not know what to answer. He wrote something and deleted it several times.",
+    "ja": "既読がついて、しばらく返事がなかった。それからジヨンが送ってきた。「その言葉、聞きたかったです。ミンジュンさんがうまくいって、私も嬉しいです」\n\n{name}はお祝いの絵文字をもう一度見た。金を稼げたのも嬉しかったが、ジヨンが自分のことのように喜んでくれるのがもっと嬉しかった。\n\n何と返せばいいかわからず、何度も書いては消した。"
+   }
+  }
+ }
+}

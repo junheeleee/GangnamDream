@@ -1,0 +1,758 @@
+{
+ "arc_y5_final_offer_jiyeon_reference": {
+  "/description": {
+   "ko": "{name}은 일곱 장짜리 제안서를 상철과 민서, 지연에게 한 부씩 나누어 주었다. 모두 같은 내용이었다.\n\n민서는 회색 연필을 들었다. “제가 확인한 것과 상철 씨가 약속한 건 따로 표시할게요.” 지연은 ‘공동 책임’ 칸에 자기 이름이 들어갈 수 있다는 문장을 읽었다. 펜은 잡지 않았다.\n\n“오빠, 아직 내 이름 쓰는 건 아니지?”\n\n{name}은 빈 서명란을 보여 주었다.",
+   "en": "{name} handed one copy of the seven-page offer each to Sangchul, Minseo, and Jiyeon. They were all the same.\n\nMinseo picked up a gray pencil. \"I'll mark what I've checked separately from what Sangchul has promised.\" Jiyeon read the sentence saying her name could go in the \"joint liability\" field. She didn't pick up a pen.\n\n\"Oppa, we're not putting my name down yet, are we?\"\n\n{name} showed her the empty signature line.",
+   "ja": "{name}は七枚の提案書を、サンチョルとミンソ、ジヨンに一部ずつ配った。どれも同じ内容だった。\n\nミンソは灰色の鉛筆を持った。「私が確かめたことと、サンチョルさんが約束したことは、別に印をつけますね」。ジヨンは「共同責任」の欄に自分の名前が入ることもあるという文を読んだ。ペンは取らなかった。\n\n「オッパ、まだ私の名前を書くわけじゃないよね？」\n\n{name}は空いた署名欄を見せた。",
+   "zh-CN": "{name}把七页的提案给相哲、敏瑞和智妍各发了一份。内容都一样。\n\n敏瑞拿起灰色铅笔。“我核实过的，和相哲先生答应的，我分开标。”智妍读到“共同责任”一栏里可能写上自己名字的那句话。她没有拿笔。\n\n“哥，现在还不用写我的名字吧？”\n\n{name}给她看了空着的签名栏。",
+   "zh-TW": "{name}把七頁的提案給相哲、敏瑞和智妍各發了一份。內容都一樣。\n\n敏瑞拿起灰色鉛筆。「我核實過的，和相哲先生答應的，我分開標。」智妍讀到「共同責任」一欄裡可能寫上自己名字的那句話。她沒有拿筆。\n\n「哥，現在還不用寫我的名字吧？」\n\n{name}給她看了空著的簽名欄。"
+  },
+  "/choices/0/text": {
+   "ko": "총액과 지연이 책임질 금액부터 비교한다.",
+   "en": "Start by comparing the total with what Jiyeon would be liable for.",
+   "ja": "総額と、ジヨンが責任を負う金額から比べる。",
+   "zh-CN": "先比较总额和智妍要负责的金额。",
+   "zh-TW": "先比較總額和智妍要負責的金額。"
+  },
+  "/choices/1/text": {
+   "ko": "지연의 이름이 어디에 어떻게 쓰이는지부터 본다.",
+   "en": "Start with where and how Jiyeon's name would be used.",
+   "ja": "ジヨンの名前がどこにどう使われるのかから見る。",
+   "zh-CN": "先看智妍的名字会用在哪儿、怎么用。",
+   "zh-TW": "先看智妍的名字會用在哪裡、怎麼用。"
+  },
+  "/choices/2/text": {
+   "ko": "민서가 확인하지 못한 조항부터 듣는다.",
+   "en": "Start by hearing the clauses Minseo couldn't check.",
+   "ja": "ミンソが確かめられなかった条項から聞く。",
+   "zh-CN": "先听敏瑞没能核实的条款。",
+   "zh-TW": "先聽敏瑞沒能核實的條款。"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 총액과 지연이 책임질 금액에 표시를 했다. 상철은 수익 얘기를 꺼내려다 말았다. 민서는 금액이 달라지는 조건을 옆에 적었다.\n\n지연은 자기 이름이 들어갈 칸 옆의 금액을 오래 들여다봤다. “그러니까 이게, 내가 갚게 될 수도 있는 돈이라는 거지.”",
+   "en": "{name} marked the total and the amount Jiyeon would be liable for. Sangchul started to talk about returns, then stopped. Minseo wrote beside them the conditions that would change the amounts.\n\nJiyeon looked for a long time at the figure next to the field for her name. \"So this is money I might end up paying back.\"",
+   "ja": "{name}は総額と、ジヨンが責任を負う金額に印をつけた。サンチョルは収益の話をしかけて、やめた。ミンソは金額が変わる条件を横に書いた。\n\nジヨンは自分の名前が入る欄の横の金額を、長いこと見つめた。「つまりこれが、私が返すことになるかもしれないお金なんだね」",
+   "zh-CN": "{name}在总额和智妍要负责的金额上做了记号。相哲刚想说收益，又没说。敏瑞在旁边写下金额会变动的条件。\n\n智妍盯着自己名字那一栏旁边的金额看了很久。“也就是说，这是我可能要还的钱。”",
+   "zh-TW": "{name}在總額和智妍要負責的金額上做了記號。相哲剛想說收益，又沒說。敏瑞在旁邊寫下金額會變動的條件。\n\n智妍盯著自己名字那一欄旁邊的金額看了很久。「也就是說，這是我可能要還的錢。」"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 공동 책임 칸과, 이름을 쓰는 조건이 적힌 장을 나란히 놓았다. 지연의 이름은 아직 어디에도 없었다.\n\n“비어 있다고 허락한 건 아니야.” 지연이 말했다. 민서는 그 말을 메모 첫 줄에 옮겨 적었다. 수익 얘기는 아무도 먼저 꺼내지 않았다.",
+   "en": "{name} put the joint-liability field next to the page with the conditions for using a name. Jiyeon's name wasn't anywhere yet.\n\n\"Just because it's blank doesn't mean I've agreed,\" Jiyeon said. Minseo copied that down as the first line of her notes. No one brought up the returns.",
+   "ja": "{name}は共同責任の欄と、名前を使う条件が書かれたページを並べて置いた。ジヨンの名前は、まだどこにもなかった。\n\n「空いてるからって、許したわけじゃないよ」とジヨンが言った。ミンソはその言葉をメモの最初の行に書き写した。収益の話は、誰も切り出さなかった。",
+   "zh-CN": "{name}把共同责任栏和写着用名条件的那一页并排放好。智妍的名字，哪里都还没有。\n\n“空着不代表我答应了。”智妍说。敏瑞把这句话抄在笔记的第一行。谁也没有先提收益。",
+   "zh-TW": "{name}把共同責任欄和寫著用名條件的那一頁並排放好。智妍的名字，哪裡都還沒有。\n\n「空著不代表我答應了。」智妍說。敏瑞把這句話抄在筆記的第一行。誰也沒有先提收益。"
+  },
+  "/choices/2/result_text": {
+   "ko": "민서는 회색 연필로 세 군데에 네모를 그렸다. 계약을 그만둘 수 있는 때, 사본을 보관하는 기간, 지연의 책임이 늘어나는 조건이었다.\n\n“여기는 오늘 답을 못 들으면, 확인했다고 쓸 수 없어요.” 상철은 시계를 봤다. 지연은 네모 옆에 자기가 묻고 싶은 것을 적었다.",
+   "en": "Minseo drew boxes in three places with her gray pencil. When the contract could be ended, how long copies were kept, and what would make Jiyeon's liability grow.\n\n\"If I don't get answers on these today, I can't write that they've been checked.\" Sangchul looked at the clock. Jiyeon wrote her own questions beside the boxes.",
+   "ja": "ミンソは灰色の鉛筆で三か所に四角を描いた。契約をやめられる時期、写しを保管する期間、ジヨンの責任が増える条件だった。\n\n「ここは、今日答えを聞けなければ、確認したとは書けません」。サンチョルは時計を見た。ジヨンは四角の横に、自分が聞きたいことを書いた。",
+   "zh-CN": "敏瑞用灰色铅笔在三处画了方框。什么时候能解约，副本保管多久，什么条件下智妍的责任会增加。\n\n“这些地方今天要是得不到答复，我就不能写已核实。”相哲看了看钟。智妍在方框旁边写下了自己想问的。",
+   "zh-TW": "敏瑞用灰色鉛筆在三處畫了方框。什麼時候能解約，副本保管多久，什麼條件下智妍的責任會增加。\n\n「這些地方今天要是得不到答覆，我就不能寫已核實。」相哲看了看鐘。智妍在方框旁邊寫下了自己想問的。"
+  }
+ },
+ "arc_y5_three_in_room_other_actor": {
+  "/description": {
+   "ko": "회의실에 다섯 사람이 앉았다. 상철 앞에는 제안서가, 민서 앞에는 회색 연필로 표시한 사본이 있었다. 지연은 공동 책임 칸이 있는 장을 폈고, 재혁은 보증서를 들고 있었다. {name} 앞에는 계산기가 있었다.\n\n상철이 말했다. “내가 가져온 조건이야. 민서 씨가 확인했다는 말하고는 달라.” 재혁도 말했다. “내 이름도 보증인으로 들어가 있어.” 지연은 그 말을 듣고 자기 이름이 들어갈 칸을 손바닥으로 가렸다.\n\n돈을 보내야 하는 시간까지 얼마 남지 않았다. 누구 얘기부터 들을지 {name}이 정해야 했다.",
+   "en": "Five people sat in the meeting room. In front of Sangchul was the offer, and in front of Minseo was the copy she had marked in gray pencil. Jiyeon had the page with the joint-liability field open, and Jaehyuk was holding the guarantee. {name} had a calculator.\n\n\"These are the terms I brought,\" Sangchul said. \"That's not the same as Minseo having checked them.\" Jaehyuk spoke up too. \"My name's in there as a guarantor.\" Hearing that, Jiyeon covered the field for her name with her palm.\n\nThere wasn't much time left before the money had to be sent. {name} had to decide whom to hear first.",
+   "ja": "会議室に五人が座った。サンチョルの前には提案書が、ミンソの前には灰色の鉛筆で印をつけた写しがあった。ジヨンは共同責任の欄があるページを開き、ジェヒョクは保証書を持っていた。{name}の前には電卓があった。\n\nサンチョルが言った。「俺が持ってきた条件だ。ミンソさんが確認したというのとは違うぞ」。ジェヒョクも言った。「俺の名前も保証人で入ってる」。ジヨンはそれを聞いて、自分の名前が入る欄を手のひらで隠した。\n\n金を送らなければならない時間まで、あまり残っていなかった。誰の話から聞くのか、{name}が決めなければならなかった。",
+   "zh-CN": "会议室里坐了五个人。相哲面前是提案，敏瑞面前是用灰色铅笔标过的副本。智妍翻开有共同责任栏的那一页，宰赫手里拿着担保书。{name}面前放着计算器。\n\n相哲说：“条件是我拿来的。这跟敏瑞核实过，是两回事。”宰赫也开了口：“我的名字也在里面，是担保人。”智妍听了这话，用手掌盖住了要写自己名字的那一栏。\n\n离必须汇款的时间，已经不多了。先听谁说，得由{name}来定。",
+   "zh-TW": "會議室裡坐了五個人。相哲面前是提案，敏瑞面前是用灰色鉛筆標過的副本。智妍翻開有共同責任欄的那一頁，宰赫手裡拿著擔保書。{name}面前放著計算機。\n\n相哲說：「條件是我拿來的。這跟敏瑞核實過，是兩回事。」宰赫也開了口：「我的名字也在裡面，是擔保人。」智妍聽了這話，用手掌蓋住了要寫自己名字的那一欄。\n\n離必須匯款的時間，已經不多了。先聽誰說，得由{name}來定。"
+  },
+  "/choices/0/text": {
+   "ko": "서류를 나란히 놓고 각자 자기 부분을 읽게 한다.",
+   "en": "Set the documents side by side and have each person read their own part.",
+   "ja": "書類を並べて、それぞれに自分の部分を読んでもらう。",
+   "zh-CN": "把文件并排放好，让每个人读自己的部分。",
+   "zh-TW": "把文件並排放好，讓每個人讀自己的部分。"
+  },
+  "/choices/1/text": {
+   "ko": "민서에게 상철의 제안에서 확인하지 못한 부분부터 말해 달라고 한다.",
+   "en": "Ask Minseo to start with what she couldn't check in Sangchul's offer.",
+   "ja": "ミンソに、サンチョルの提案で確かめられなかった部分から話してもらう。",
+   "zh-CN": "请敏瑞先说相哲的提案里没能核实的部分。",
+   "zh-TW": "請敏瑞先說相哲的提案裡沒能核實的部分。"
+  },
+  "/choices/2/text": {
+   "ko": "계산은 미루고 지연에게 빈 종이부터 건넨다.",
+   "en": "Leave the numbers for later and hand Jiyeon a blank sheet first.",
+   "ja": "計算は後にして、まずジヨンに白い紙を渡す。",
+   "zh-CN": "先不算账，把一张白纸递给智妍。",
+   "zh-TW": "先不算帳，把一張白紙遞給智妍。"
+  },
+  "/choices/0/result_text": {
+   "ko": "상철은 제안 금액을, 민서는 확인하지 못한 조항 세 개를, 재혁은 자기가 보증하는 금액을 읽었다.\n\n지연이 마지막에 말했다. “내 칸은 아직 비어 있어요.” 다 읽고 나니 시간이 많이 지나 있었다.",
+   "en": "Sangchul read out the amount he was offering, Minseo the three clauses she couldn't check, and Jaehyuk the amount he was guaranteeing.\n\nJiyeon spoke last. \"My field is still empty.\" By the time they had all read, a lot of time had gone by.",
+   "ja": "サンチョルは提案の金額を、ミンソは確かめられなかった条項を三つ、ジェヒョクは自分が保証する金額を読んだ。\n\n最後にジヨンが言った。「私の欄は、まだ空いています」。読み終えると、ずいぶん時間が過ぎていた。",
+   "zh-CN": "相哲念了提案的金额，敏瑞念了没能核实的三个条款，宰赫念了自己担保的金额。\n\n智妍最后说：“我那一栏还空着。”都念完，时间已经过去了不少。",
+   "zh-TW": "相哲唸了提案的金額，敏瑞唸了沒能核實的三個條款，宰赫唸了自己擔保的金額。\n\n智妍最後說：「我那一欄還空著。」都念完，時間已經過去了不少。"
+  },
+  "/choices/1/result_text": {
+   "ko": "민서는 상철의 수익 표 옆에 자기 사본을 놓았다. “안전하다고 하신 것 중에, 제가 아직 확인 못 한 게 여기예요.”\n\n상철은 반박하지 않고 빨간 펜을 내려놓았다. 지연은 민서가 표시한 곳을 자기 사본에도 표시했다.",
+   "en": "Minseo put her copy next to Sangchul's table of returns. \"Of the things you called safe, these are the ones I still haven't been able to check.\"\n\nSangchul didn't argue. He put down the red pen. Jiyeon marked the same places on her own copy.",
+   "ja": "ミンソはサンチョルの収益の表の横に、自分の写しを置いた。「安全だとおっしゃった中で、私がまだ確かめられていないのはここです」\n\nサンチョルは反論せずに赤ペンを置いた。ジヨンはミンソが印をつけたところを、自分の写しにも書き入れた。",
+   "zh-CN": "敏瑞把自己那份副本放在相哲的收益表旁边。“您说安全的里面，我还没能核实的是这些。”\n\n相哲没有反驳，放下了红笔。智妍把敏瑞标出来的地方，也标在了自己那份上。",
+   "zh-TW": "敏瑞把自己那份副本放在相哲的收益表旁邊。「您說安全的裡面，我還沒能核實的是這些。」\n\n相哲沒有反駁，放下了紅筆。智妍把敏瑞標出來的地方，也標在了自己那份上。"
+  },
+  "/choices/2/result_text": {
+   "ko": "{name}은 계산기를 엎어 놓고 지연 앞에 빈 종이를 놓았다. 지연은 묻고 싶은 것을 적었다. ‘내가 책임질 돈은 최대 얼마인가. 검토가 끝나기 전에는 효력이 없는가. 사본은 누가 갖고 있는가.’\n\n상철은 대답하지 못하고 펜만 돌렸다. 민서는 지연이 쓴 질문 옆에 ‘확인 전’이라고 적었다.",
+   "en": "{name} turned the calculator face down and put a blank sheet in front of Jiyeon. She wrote down what she wanted to ask. \"What is the most I could owe? Is it void until the review is finished? Who keeps the copies?\"\n\nSangchul had no answer and only twirled his pen. Beside Jiyeon's questions, Minseo wrote, \"Not yet checked.\"",
+   "ja": "{name}は電卓を伏せて、ジヨンの前に白い紙を置いた。ジヨンは聞きたいことを書いた。「私が責任を負うお金は最大でいくらか。審査が終わるまでは効力がないのか。写しは誰が持っているのか」\n\nサンチョルは答えられず、ペンを回していた。ミンソはジヨンが書いた質問の横に「未確認」と書いた。",
+   "zh-CN": "{name}把计算器扣过来，在智妍面前放了一张白纸。智妍写下想问的事。“我最多要负责多少钱？审完之前是不是没有效力？副本由谁保管？”\n\n相哲答不上来，只是转着笔。敏瑞在智妍写的问题旁边写上“尚未核实”。",
+   "zh-TW": "{name}把計算機扣過來，在智妍面前放了一張白紙。智妍寫下想問的事。「我最多要負責多少錢？審完之前是不是沒有效力？副本由誰保管？」\n\n相哲答不上來，只是轉著筆。敏瑞在智妍寫的問題旁邊寫上「尚未核實」。"
+  }
+ },
+ "arc_y5_three_in_room_decision_other_actor": {
+  "/description": {
+   "ko": "밤 9시 41분. 민서가 표시한 조항은 아직 확인되지 않았다. 상철의 계산기에는 지연의 이름을 뺐을 때 빌릴 수 있는 돈이 나와 있었다. 많이 줄어 있었다.\n\n지연은 종이 맨 아래에 먼저 썼다. ‘이 범위 밖에는 동의하지 않습니다.’ 그러고는 {name}을 보았다. “오빠가 왜 내 이름이 필요한지는 알겠어. 내가 어디까지 책임질 수 있는지는 내가 정할게.”\n\n책임질 금액을 낮추면 빌릴 수 있는 돈이 줄어든다. 민서의 검토를 기다리면 오늘을 넘긴다. 그 위에 무엇을 적을지는 아직 정하지 못했다.",
+   "en": "9:41 p.m. The clauses Minseo had marked still hadn't been checked. Sangchul's calculator showed how much could be borrowed without Jiyeon's name. It was a lot less.\n\nJiyeon wrote the bottom line of the sheet first. \"I do not consent to anything outside this.\" Then she looked at {name}. \"I get why you need my name, Oppa. But I'll decide how much I can be responsible for.\"\n\nIf they lowered the amount she was liable for, they could borrow less. If they waited for Minseo's review, today would be over. What to write above that line still wasn't settled.",
+   "ja": "夜9時41分。ミンソが印をつけた条項は、まだ確認できていなかった。サンチョルの電卓には、ジヨンの名前を外したときに借りられる金額が出ていた。ずいぶん減っていた。\n\nジヨンは紙の一番下を先に書いた。「この範囲の外には同意しません」。それから{name}を見た。「オッパがどうして私の名前を必要としてるのかは分かった。私がどこまで責任を負えるかは、私が決める」\n\n責任を負う金額を下げれば、借りられる金が減る。ミンソの審査を待てば、今日を過ぎてしまう。その上に何を書くかは、まだ決まっていなかった。",
+   "zh-CN": "晚上9点41分。敏瑞标出来的条款还没有核实。相哲的计算器上，是去掉智妍名字以后能借到的钱。少了很多。\n\n智妍先写了纸的最下面一行。“超出这个范围，我不同意。”然后她看着{name}。“哥为什么需要我的名字，我明白了。可我能负责到哪一步，由我来定。”\n\n压低要负责的金额，能借的钱就少。等敏瑞审完，今天就过去了。那一行上面写什么，还没有定下来。",
+   "zh-TW": "晚上9點41分。敏瑞標出來的條款還沒有核實。相哲的計算機上，是去掉智妍名字以後能借到的錢。少了很多。\n\n智妍先寫了紙的最下面一行。「超出這個範圍，我不同意。」然後她看著{name}。「哥為什麼需要我的名字，我明白了。可我能負責到哪一步，由我來定。」\n\n壓低要負責的金額，能借的錢就少。等敏瑞審完，今天就過去了。那一行上面寫什麼，還沒有定下來。"
+  },
+  "/choices/0/text": {
+   "ko": "지연이 책임질 금액의 상한을 숫자로 적게 한다.",
+   "en": "Have Jiyeon write down, in numbers, the most she'll be liable for.",
+   "ja": "ジヨンに、責任を負う金額の上限を数字で書いてもらう。",
+   "zh-CN": "让智妍用数字写下自己最多负责多少。",
+   "zh-TW": "讓智妍用數字寫下自己最多負責多少。"
+  },
+  "/choices/1/text": {
+   "ko": "민서의 검토가 끝난 뒤에만 동의한 것으로 하자고 적게 한다.",
+   "en": "Have her write that her consent counts only after Minseo's review is finished.",
+   "ja": "ミンソの審査が終わったあとでだけ、同意したことにすると書いてもらう。",
+   "zh-CN": "让她写明，敏瑞审完之后才算同意。",
+   "zh-TW": "讓她寫明，敏瑞審完之後才算同意。"
+  },
+  "/choices/2/text": {
+   "ko": "지연과 민서가 가진 서류만 남기고, 상철의 사본은 없애자고 적게 한다.",
+   "en": "Have her write that only her papers and Minseo's stay, and Sangchul's copy is destroyed.",
+   "ja": "ジヨンとミンソが持つ書類だけを残し、サンチョルの写しは処分すると書いてもらう。",
+   "zh-CN": "让她写明，只留智妍和敏瑞手里的文件，相哲的副本销毁。",
+   "zh-TW": "讓她寫明，只留智妍和敏瑞手裡的文件，相哲的副本銷毀。"
+  },
+  "/choices/0/result_text": {
+   "ko": "지연은 책임질 금액과 끝나는 날짜를 적었다. 상철이 줄어든 한도를 다시 불렀고, {name}은 수첩에 받아 적었다.\n\n민서는 지연이 쓴 금액을 계약서와 맞춰 보고 옆에 확인 표시를 했다. 지연은 펜을 자기 앞에 내려놓았다.",
+   "en": "Jiyeon wrote down the amount she'd be liable for and the end date. Sangchul read out the lower limit again, and {name} took it down in his notebook.\n\nMinseo compared Jiyeon's figure with the contract and put a check mark beside it. Jiyeon laid the pen down in front of her.",
+   "ja": "ジヨンは責任を負う金額と終わりの日を書いた。サンチョルが減った限度額をもう一度読み上げ、{name}は手帳に書き取った。\n\nミンソはジヨンが書いた金額を契約書と照らし合わせ、横に確認の印をつけた。ジヨンはペンを自分の前に置いた。",
+   "zh-CN": "智妍写下要负责的金额和截止日期。相哲重新报了减少后的额度，{name}记在本子上。\n\n敏瑞把智妍写的金额和合同对了一遍，在旁边打了勾。智妍把笔放在自己面前。",
+   "zh-TW": "智妍寫下要負責的金額和截止日期。相哲重新報了減少後的額度，{name}記在本子上。\n\n敏瑞把智妍寫的金額和合約對了一遍，在旁邊打了勾。智妍把筆放在自己面前。"
+  },
+  "/choices/1/result_text": {
+   "ko": "지연은 이름 칸 위에 ‘민서 씨 검토가 끝난 뒤부터’라고 썼다. 민서는 아직 확인하지 못한 조항과, 다 보려면 얼마나 걸리는지 말했다.\n\n오늘 안에 끝날 일이 아니었다. 상철은 오늘이 지나면 이 조건이 없어질 수 있다고 했다. 지연은 쓴 문장을 지우지 않았다.",
+   "en": "Above the name field, Jiyeon wrote, \"Only from when Minseo's review is finished.\" Minseo said which clauses she still hadn't checked and how long it would take to get through them.\n\nIt wasn't something that would be done today. Sangchul said the terms might be gone once today was over. Jiyeon didn't erase what she had written.",
+   "ja": "ジヨンは名前の欄の上に「ミンソさんの審査が終わってから」と書いた。ミンソは、まだ確かめていない条項と、全部見るのにどれくらいかかるかを話した。\n\n今日中に終わることではなかった。サンチョルは、今日を過ぎたらこの条件はなくなるかもしれないと言った。ジヨンは書いた文を消さなかった。",
+   "zh-CN": "智妍在姓名栏上面写下“从敏瑞审完之后算起”。敏瑞说了还没核实的条款，还有全部看完要多久。\n\n今天之内是弄不完的。相哲说，过了今天，这个条件可能就没了。智妍没有擦掉写好的那句话。",
+   "zh-TW": "智妍在姓名欄上面寫下「從敏瑞審完之後算起」。敏瑞說了還沒核實的條款，還有全部看完要多久。\n\n今天之內是弄不完的。相哲說，過了今天，這個條件可能就沒了。智妍沒有擦掉寫好的那句話。"
+  },
+  "/choices/2/result_text": {
+   "ko": "지연은 자기가 쓴 종이와 민서의 검토본만 남긴다고 적었다. 상철이 가진 사본은 없애기로 했다.\n\n나중에 조건을 다시 확인하려면 민서의 검토본을 보는 수밖에 없었다. 상철은 그러자고 했다. 지연은 맨 아래에 쓴 문장을 한 번 더 읽었다.",
+   "en": "Jiyeon wrote that only her own sheet and Minseo's reviewed copy would be kept. Sangchul's copy would be destroyed.\n\nIf they ever needed to check the terms again, Minseo's copy would be the only place to look. Sangchul agreed. Jiyeon read the bottom line once more.",
+   "ja": "ジヨンは、自分が書いた紙とミンソの審査した写しだけを残すと書いた。サンチョルが持つ写しは処分することにした。\n\nあとで条件を確かめ直すには、ミンソの写しを見るしかなくなる。サンチョルはそれでいいと言った。ジヨンは一番下に書いた文をもう一度読んだ。",
+   "zh-CN": "智妍写明，只留自己写的纸和敏瑞的审阅本。相哲手里的副本，决定销毁。\n\n以后要再确认条件，就只能看敏瑞那份了。相哲说行。智妍把最下面写的那句话又读了一遍。",
+   "zh-TW": "智妍寫明，只留自己寫的紙和敏瑞的審閱本。相哲手裡的副本，決定銷毀。\n\n以後要再確認條件，就只能看敏瑞那份了。相哲說行。智妍把最下面寫的那句話又讀了一遍。"
+  }
+ },
+ "arc_y5_room_consent_receipt_jiyeon": {
+  "/description": {
+   "ko": "회의가 끝난 뒤 지연이 직접 쓴 종이가 책상에 남았다. 책임지는 돈은 3억원까지, 끝나는 날짜는 잔금일까지였다. 중개사무소에서 버는 월 420만원도 적혀 있었다. 맨 밑에는 ‘이 범위 밖에는 동의하지 않습니다’라고 쓰여 있었다.\n\n민서는 확인한 조항과 확인하지 못한 조항을 표로 정리했다. 나누어 준 제안서가 모두 같은 내용이라는 것도 따로 적어 두었다.\n\n상철의 계산표와 재혁의 보증서는 책상 끝에 놓여 있었다.",
+   "en": "When the meeting was over, the sheet in Jiyeon's own hand was left on the desk. She would be liable for up to 300 million won, until the day the balance was paid. It also gave the 4.2 million won a month she earned at the real-estate office. At the bottom it said, \"I do not consent to anything outside this.\"\n\nMinseo had made a table of the clauses she had checked and the ones she hadn't. She had also noted separately that every copy of the offer was the same.\n\nSangchul's calculations and Jaehyuk's guarantee lay at the end of the desk.",
+   "ja": "会議が終わったあと、ジヨンが自分で書いた紙が机に残った。責任を負う金は3億ウォンまで、終わりの日は残金を払う日までだった。不動産の仲介事務所で稼ぐ月420万ウォンも書いてあった。一番下には「この範囲の外には同意しません」と書かれていた。\n\nミンソは、確かめた条項と確かめられなかった条項を表にまとめた。配った提案書がどれも同じ内容だということも、別に書いておいた。\n\nサンチョルの計算表とジェヒョクの保証書は、机の端に置かれていた。",
+   "zh-CN": "会开完后，智妍亲手写的纸留在桌上。负责的钱最多3亿韩元，截止到付尾款那天。她在中介所每月挣的420万韩元，也写在上面。最下面写着：“超出这个范围，我不同意。”\n\n敏瑞把核实过的条款和没能核实的条款整理成表。发出去的提案内容都一样，这一点她也另外记了下来。\n\n相哲的计算表和宰赫的担保书放在桌子一头。",
+   "zh-TW": "會開完後，智妍親手寫的紙留在桌上。負責的錢最多3億韓元，截止到付尾款那天。她在房仲所每月賺的420萬韓元，也寫在上面。最下面寫著：「超出這個範圍，我不同意。」\n\n敏瑞把核實過的條款和沒能核實的條款整理成表。發出去的提案內容都一樣，這一點她也另外記了下來。\n\n相哲的計算表和宰赫的擔保書放在桌子一頭。"
+  },
+  "/choices/0/text": {
+   "ko": "지연이 쓴 종이와 민서가 정리한 표만 한 클립에 끼워 둔다.",
+   "en": "Clip together only Jiyeon's sheet and the tables Minseo made.",
+   "ja": "ジヨンが書いた紙とミンソがまとめた表だけを、一つのクリップで留めておく。",
+   "zh-CN": "只把智妍写的纸和敏瑞整理的表夹在一起。",
+   "zh-TW": "只把智妍寫的紙和敏瑞整理的表夾在一起。"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 지연이 쓴 종이를 맨 앞에 놓고, 그 뒤에 민서의 표를 놓아 클립에 끼웠다.\n\n상철과 재혁은 자기 서류를 챙겼다. 지연은 클립을 받아 자기 글씨가 맨 앞에 보이는지 확인했다.",
+   "en": "{name} put Jiyeon's sheet on top, placed Minseo's tables behind it, and clipped them together.\n\nSangchul and Jaehyuk gathered up their own papers. Jiyeon took the clipped sheets and checked that her handwriting was in front.",
+   "ja": "{name}はジヨンが書いた紙を一番前に、その後ろにミンソの表を置いて、クリップで留めた。\n\nサンチョルとジェヒョクは自分の書類をしまった。ジヨンはクリップを受け取り、自分の字が一番前に見えるか確かめた。",
+   "zh-CN": "{name}把智妍写的纸放在最前面，敏瑞的表放在后面，用夹子夹好。\n\n相哲和宰赫收起了各自的文件。智妍接过夹子，确认自己的字是不是在最前面。",
+   "zh-TW": "{name}把智妍寫的紙放在最前面，敏瑞的表放在後面，用夾子夾好。\n\n相哲和宰赫收起了各自的文件。智妍接過夾子，確認自己的字是不是在最前面。"
+  }
+ },
+ "arc_y5_name_on_line_daeun_routed": {
+  "/chapter5_finale_reads/texts/0/0": {
+   "ko": "회의에서 다은의 이름은 빠졌고, 조건도 그만큼 줄었다. 다은이 직접 쓴 종이는 없었다.",
+   "en": "At the meeting, Daeun's name had come out, and the terms had shrunk to match. There was no sheet in Daeun's own hand.",
+   "ja": "会議でダウンの名前は外れ、その分、条件も下がった。ダウンが自分で書いた紙はなかった。",
+   "zh-CN": "会上拿掉了多恩的名字，条件也相应地降了。没有多恩亲手写的纸。",
+   "zh-TW": "會上拿掉了多恩的名字，條件也相應地降了。沒有多恩親手寫的紙。"
+  },
+  "/chapter5_finale_reads/texts/0/1": {
+   "ko": "회의에서 다은은 어디까지, 언제까지 동의하는지 직접 썼다. 담당자는 그 종이를 신청서와 맞춰 보았다.",
+   "en": "At the meeting, Daeun had written herself what she agreed to and until when. The clerk compared that sheet with the application.",
+   "ja": "会議でダウンは、どこまで、いつまで同意するのかを自分で書いた。係の人はその紙を申請書と照らし合わせた。",
+   "zh-CN": "会上，多恩亲手写了同意到哪一步、到什么时候为止。经办人拿那张纸和申请表对了一遍。",
+   "zh-TW": "會上，多恩親手寫了同意到哪一步、到什麼時候為止。承辦人拿那張紙和申請書對了一遍。"
+  },
+  "/chapter5_finale_reads/texts/0/2": {
+   "ko": "회의에서 {name}은 원래 조건대로 하겠다고 했다. 다은은 끝내 서명하지 않았다. 신청서에서도 다은의 이름 칸은 비어 있었다.",
+   "en": "At the meeting, {name} had said he'd go with the original terms. Daeun never signed. On the application, too, the field for her name was empty.",
+   "ja": "会議で{name}は、元の条件のままでいくと言った。ダウンは最後まで署名しなかった。申請書でも、ダウンの名前の欄は空いていた。",
+   "zh-CN": "会上，{name}说按原来的条件办。多恩到最后也没有签字。申请表上，多恩的姓名栏也空着。",
+   "zh-TW": "會上，{name}說按原來的條件辦。多恩到最後也沒有簽字。申請書上，多恩的姓名欄也空著。"
+  },
+  "/chapter5_finale_reads/texts/1/0": {
+   "ko": "사본을 나누던 날, 다은은 한 부를 직접 받아 갔다. 오늘 그 사본도 가져왔다.",
+   "en": "The day they divided up the copies, Daeun had taken one herself. She had brought it with her today.",
+   "ja": "写しを分けた日、ダウンは一部を自分で受け取って帰った。今日はその写しも持ってきた。",
+   "zh-CN": "分副本那天，多恩自己拿走了一份。今天她把那份也带来了。",
+   "zh-TW": "分副本那天，多恩自己拿走了一份。今天她把那份也帶來了。"
+  },
+  "/chapter5_finale_reads/texts/1/1": {
+   "ko": "사본을 나누던 날, 다은의 몫은 {name}이 갖고 있기로 했다. 다은은 그 서류를 오늘 처음 펼쳐 보았다.",
+   "en": "The day they divided up the copies, {name} had kept Daeun's for her. Today was the first time she opened it.",
+   "ja": "写しを分けた日、ダウンの分は{name}が持っていることにした。ダウンはその書類を、今日初めて開いた。",
+   "zh-CN": "分副本那天，多恩那份由{name}收着。今天，多恩第一次翻开那份文件。",
+   "zh-TW": "分副本那天，多恩那份由{name}收著。今天，多恩第一次翻開那份文件。"
+  },
+  "/description": {
+   "ko": "접수 창구에는 파란 펜이 짧은 줄에 묶여 있었다. 다은은 자기 이름이 있는 서류와 없는 서류를 나누어 놓았다.\n\n담당자가 신청서를 내밀었다. 다은은 파란 펜을 보기만 했다. “제 이름을 쓰기 전에, 오늘 어디까지 동의하는지부터 저한테 물어봐요.” 뒤에서 다음 번호를 부르는 소리가 났다.",
+   "en": "At the filing counter, a blue pen was tied to a short chain. Daeun separated the papers with her name from the ones without it.\n\nThe clerk held out the application. Daeun only looked at the blue pen. \"Before you write my name, ask me what I'm agreeing to today.\" Behind them, the next number was called.",
+   "ja": "受付窓口には、青いペンが短い鎖でつながれていた。ダウンは自分の名前がある書類とない書類を分けて置いた。\n\n係の人が申請書を差し出した。ダウンは青いペンを見ているだけだった。「私の名前を書く前に、今日どこまで同意するのか、まず私に聞いてください」。後ろで次の番号を呼ぶ声がした。",
+   "zh-CN": "受理窗口上，蓝笔拴在一根短链子上。多恩把有自己名字的文件和没有自己名字的文件分开放好。\n\n经办人递出申请表。多恩只是看着那支蓝笔。“写我的名字之前，先问我今天同意到哪一步。”身后传来叫下一个号的声音。",
+   "zh-TW": "收件櫃檯上，藍筆拴在一根短鏈子上。多恩把有自己名字的文件和沒有自己名字的文件分開放好。\n\n承辦人遞出申請書。多恩只是看著那支藍筆。「寫我的名字之前，先問我今天同意到哪一步。」身後傳來叫下一個號的聲音。"
+  },
+  "/choices/0/text": {
+   "ko": "오늘 신청은 거둔다",
+   "en": "Withdraw today's application",
+   "ja": "今日の申請は取り下げる",
+   "zh-CN": "今天的申请撤回",
+   "zh-TW": "今天的申請撤回"
+  },
+  "/choices/1/text": {
+   "ko": "혼자 책임질 수 있는 만큼만 낮춰서 신청한다",
+   "en": "Apply for a lower amount he can be liable for on his own",
+   "ja": "一人で責任を負える分だけに下げて申請する",
+   "zh-CN": "降到自己一个人能负责的程度再申请",
+   "zh-TW": "降到自己一個人能負責的程度再申請"
+  },
+  "/choices/2/text": {
+   "ko": "다은의 이름 칸을 비워 둔 채 확인을 요청한다",
+   "en": "Leave the field for Daeun's name empty and ask for verification",
+   "ja": "ダウンの名前の欄を空けたまま、確認を頼む",
+   "zh-CN": "空着多恩的姓名栏，请对方核实",
+   "zh-TW": "空著多恩的姓名欄，請對方核實"
+  },
+  "/choices/3/text": {
+   "ko": "다은의 서류를 모두 빼고 내 이름으로만 신청한다",
+   "en": "Take out all of Daeun's papers and apply in his own name only",
+   "ja": "ダウンの書類を全部外し、自分の名前だけで申請する",
+   "zh-CN": "抽掉多恩的所有文件，只用自己的名字申请",
+   "zh-TW": "抽掉多恩的所有文件，只用自己的名字申請"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 신청서를 담당자에게 돌려주었다. 담당자가 오른쪽 위에 ‘철회’ 도장을 찍었다.\n\n다은은 도장이 마르는 걸 보고 있었다. “안 내기로 한 건 알겠어요. 그래도 오늘 여기서 기다린 건 우리 둘이잖아요.”",
+   "en": "{name} gave the application back to the clerk. The clerk stamped it \"Withdrawn\" in the upper right corner.\n\nDaeun watched the ink dry. \"I understand you've decided not to file. But both of us waited here today.\"",
+   "ja": "{name}は申請書を係の人に返した。係の人が右上に「撤回」の判を押した。\n\nダウンは判が乾くのを見ていた。「出さないことにしたのは分かりました。でも、今日ここで待ったのは二人ともですよ」",
+   "zh-CN": "{name}把申请表还给了经办人。经办人在右上角盖了“撤回”章。\n\n多恩看着印章慢慢变干。“决定不交了，我明白。可今天，我们是一起在这儿等的。”",
+   "zh-TW": "{name}把申請書還給了承辦人。承辦人在右上角蓋了「撤回」章。\n\n多恩看著印章慢慢變幹。「決定不交了，我明白。可今天，我們是一起在這兒等的。」"
+  },
+  "/choices/1/result_text": {
+   "ko": "담당자는 다른 사람의 동의가 필요한 칸을 빼고, {name}이 혼자 책임질 수 있는 낮은 한도만 남겼다.\n\n{name}이 서명하자 표지에 ‘제한 접수’라고 적혔다. 다은은 끝까지 펜을 잡지 않았다.",
+   "en": "The clerk took out the fields that needed someone else's consent and left only the lower limit {name} could be liable for alone.\n\nWhen {name} signed, \"Limited filing\" was written on the cover. Daeun never picked up the pen.",
+   "ja": "係の人は、ほかの人の同意が必要な欄を外し、{name}が一人で責任を負える低い限度額だけを残した。\n\n{name}が署名すると、表紙に「制限付き受付」と書かれた。ダウンは最後までペンを取らなかった。",
+   "zh-CN": "经办人去掉需要别人同意的栏目，只留下{name}一个人能负责的较低额度。\n\n{name}签了字，封面上写了“限额受理”。多恩到最后也没有拿笔。",
+   "zh-TW": "承辦人去掉需要別人同意的欄目，只留下{name}一個人能負責的較低額度。\n\n{name}簽了字，封面上寫了「限額收件」。多恩到最後也沒有拿筆。"
+  },
+  "/choices/2/result_text": {
+   "ko": "“이 칸은 아직 확인이 안 됐습니다.” {name}이 말했다. 담당자는 ‘현재 동의 확인 보류’ 도장을 찍고 임시번호를 주었다.\n\n언제 끝날지는 알 수 없었다. 다은은 펜을 잡지 않았고, 신청서는 보류함에 들어갔다.",
+   "en": "\"This field hasn't been confirmed yet,\" {name} said. The clerk stamped it \"Consent verification on hold\" and gave him a temporary number.\n\nThere was no telling when it would be settled. Daeun didn't pick up the pen, and the application went into the hold tray.",
+   "ja": "「この欄はまだ確認できていません」と{name}が言った。係の人は「現時点で同意確認を保留」の判を押し、仮の番号をくれた。\n\nいつ終わるのかは分からなかった。ダウンはペンを取らず、申請書は保留の箱に入った。",
+   "zh-CN": "“这一栏还没有确认。”{name}说。经办人盖上“当前暂缓确认同意”的章，给了一个临时编号。\n\n什么时候能办完，不知道。多恩没有拿笔，申请表进了待办的盒子。",
+   "zh-TW": "「這一欄還沒有確認。」{name}說。承辦人蓋上「當前暫緩確認同意」的章，給了一個臨時編號。\n\n什麼時候能辦完，不知道。多恩沒有拿筆，申請書進了待辦的盒子。"
+  },
+  "/choices/3/result_text": {
+   "ko": "{name}은 다은의 서류를 모두 빼고 동의자 칸에 ‘해당 없음’이라고 적었다. 서명란에는 자기 이름만 썼다.\n\n담당자가 접수번호 227을 찍어 주었다. 다은이 말했다. “제 이름을 안 썼다고, 제 시간까지 안 쓴 건 아니에요.”",
+   "en": "{name} took out all of Daeun's papers and wrote \"Not applicable\" in the consenting-party field. On the signature line he wrote only his own name.\n\nThe clerk stamped it with filing number 227. Daeun said, \"You didn't use my name. That doesn't mean you didn't use my time.\"",
+   "ja": "{name}はダウンの書類を全部外し、同意者の欄に「該当なし」と書いた。署名欄には自分の名前だけを書いた。\n\n係の人が受付番号227を押してくれた。ダウンが言った。「私の名前を使わなかったからって、私の時間まで使わなかったわけじゃないですよ」",
+   "zh-CN": "{name}抽掉多恩的所有文件，在同意人一栏写上“不适用”。签名栏里只写了自己的名字。\n\n经办人盖上了受理编号227。多恩说：“没用我的名字，不等于没用我的时间。”",
+   "zh-TW": "{name}抽掉多恩的所有文件，在同意人一欄寫上「不適用」。簽名欄裡只寫了自己的名字。\n\n承辦人蓋上了收件編號227。多恩說：「沒用我的名字，不等於沒用我的時間。」"
+  }
+ },
+ "arc_y5_name_on_line_jiyeon": {
+  "/description": {
+   "ko": "접수 창구에는 파란 펜이 짧은 줄에 묶여 있었다. 지연은 담당자 앞에 서서 자기가 쓴 종이와 민서의 표를 한 번 더 보았다.\n\n“오빠, 내가 책임지는 건 여기까지야.” 지연이 금액과 날짜를 손가락으로 짚었다. 담당자는 그 종이를 계약서와 맞춰 보았다. 신청서에는 지연이 허락하지 않은 칸도 있었다.\n\n다음 번호를 부르는 소리가 났다. 이제 {name}이 정해야 했다.",
+   "en": "At the filing counter, a blue pen was tied to a short chain. Jiyeon stood in front of the clerk and looked once more at the sheet she had written and at Minseo's table.\n\n\"Oppa, this is as far as I'm responsible.\" Jiyeon pointed to the amount and the date. The clerk compared the sheet with the contract. The application also had fields Jiyeon hadn't agreed to.\n\nThe next number was called. Now {name} had to decide.",
+   "ja": "受付窓口には、青いペンが短い鎖でつながれていた。ジヨンは係の人の前に立ち、自分が書いた紙とミンソの表をもう一度見た。\n\n「オッパ、私が責任を負うのはここまでだよ」。ジヨンが金額と日付を指さした。係の人はその紙を契約書と照らし合わせた。申請書には、ジヨンが許していない欄もあった。\n\n次の番号を呼ぶ声がした。もう{name}が決めなければならなかった。",
+   "zh-CN": "受理窗口上，蓝笔拴在一根短链子上。智妍站在经办人面前，又看了一遍自己写的纸和敏瑞的表。\n\n“哥，我负责的就到这儿。”智妍指着金额和日期。经办人把那张纸跟合同对了一遍。申请表上也有智妍没答应的栏目。\n\n传来叫下一个号的声音。现在，该{name}决定了。",
+   "zh-TW": "收件櫃檯上，藍筆拴在一根短鏈子上。智妍站在承辦人面前，又看了一遍自己寫的紙和敏瑞的表。\n\n「哥，我負責的就到這兒。」智妍指著金額和日期。承辦人把那張紙跟合約對了一遍。申請書上也有智妍沒答應的欄目。\n\n傳來叫下一個號的聲音。現在，該{name}決定了。"
+  },
+  "/choices/0/text": {
+   "ko": "지연이 허락한 범위를 넘는 조항이 있으니 오늘 신청은 거둔다.",
+   "en": "Some clauses go beyond what Jiyeon agreed to, so withdraw today's application.",
+   "ja": "ジヨンが許した範囲を超える条項があるので、今日の申請は取り下げる。",
+   "zh-CN": "有条款超出了智妍答应的范围，今天的申请撤回。",
+   "zh-TW": "有條款超出了智妍答應的範圍，今天的申請撤回。"
+  },
+  "/choices/2/text": {
+   "ko": "지연이 허락하지 않은 칸에도 지연의 이름을 넣어 신청한다.",
+   "en": "Apply with Jiyeon's name even in the fields she didn't agree to.",
+   "ja": "ジヨンが許していない欄にも、ジヨンの名前を入れて申請する。",
+   "zh-CN": "在智妍没答应的栏目里，也填上她的名字申请。",
+   "zh-TW": "在智妍沒答應的欄目裡，也填上她的名字申請。"
+  },
+  "/choices/3/text": {
+   "ko": "지연의 서류를 모두 빼고, 내 이름만으로 작게 신청한다.",
+   "en": "Take out all of Jiyeon's papers and apply for a smaller amount in his own name.",
+   "ja": "ジヨンの書類を全部外し、自分の名前だけで小さく申請する。",
+   "zh-CN": "抽掉智妍的所有文件，只用自己的名字申请小一点的额度。",
+   "zh-TW": "抽掉智妍的所有文件，只用自己的名字申請小一點的額度。"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 펜을 들지 않았다. 담당자가 ‘철회’ 도장을 찍고, 수수료는 돌려받지 못한다고 했다.\n\n지연은 고맙다고 하지 않았다. “안 낸 것도 오빠가 정한 거야. 나 때문에 안 냈다고는 하지 마.”",
+   "en": "{name} didn't pick up the pen. The clerk stamped it \"Withdrawn\" and told him the fee wouldn't be refunded.\n\nJiyeon didn't thank him. \"Not filing was your decision too, Oppa. Don't say you did it because of me.\"",
+   "ja": "{name}はペンを取らなかった。係の人が「撤回」の判を押し、手数料は戻らないと言った。\n\nジヨンはありがとうとは言わなかった。「出さなかったのも、オッパが決めたことだよ。私のせいで出さなかったなんて言わないで」",
+   "zh-CN": "{name}没有拿笔。经办人盖了“撤回”章，说手续费不退。\n\n智妍没有说谢谢。“不交，也是哥自己定的。别说是因为我才没交。”",
+   "zh-TW": "{name}沒有拿筆。承辦人蓋了「撤回」章，說手續費不退。\n\n智妍沒有說謝謝。「不交，也是哥自己定的。別說是因為我才沒交。」"
+  },
+  "/choices/1/result_text": {
+   "ko": "담당자는 지연의 글씨와 날짜, 민서의 표를 차례로 확인했다. 지연이 허락하지 않은 칸에는 자를 대고 줄을 그었다. {name}은 줄어든 한도를 듣고 서명했다. 지연도 동의자 칸에 서명했다.\n\n접수 도장이 찍혔다. 지연은 사본을 받자마자 자기 책임이 어디서 끝나는지부터 확인했다.",
+   "en": "The clerk checked Jiyeon's handwriting and the date, then Minseo's table. With a ruler, the clerk crossed out the fields Jiyeon hadn't agreed to. {name} heard the lower limit and signed. Jiyeon signed the consenting-party field too.\n\nThe filing stamp came down. As soon as Jiyeon got her copy, she checked where her liability ended.",
+   "ja": "係の人はジヨンの字と日付、ミンソの表を順に確かめた。ジヨンが許していない欄には、定規を当てて線を引いた。{name}は減った限度額を聞いて署名した。ジヨンも同意者の欄に署名した。\n\n受付の判が押された。ジヨンは写しを受け取るとすぐ、自分の責任がどこで終わるのかを確かめた。",
+   "zh-CN": "经办人依次核对了智妍的字迹和日期，还有敏瑞的表。智妍没答应的栏目，用尺子比着划掉了。{name}听了减少后的额度，签了字。智妍也在同意人一栏签了字。\n\n受理章盖下来了。智妍一拿到副本，就先确认自己的责任到哪里为止。",
+   "zh-TW": "承辦人依次核對了智妍的字跡和日期，還有敏瑞的表。智妍沒答應的欄目，用尺子比著畫掉了。{name}聽了減少後的額度，簽了字。智妍也在同意人一欄簽了字。\n\n收件章蓋下來了。智妍一拿到副本，就先確認自己的責任到哪裡為止。"
+  },
+  "/choices/2/result_text": {
+   "ko": "{name}은 지연이 허락하지 않은 칸에도 지연의 이름을 입력했다. 담당자가 물었다. “이 줄도 오늘 동의하신 겁니까?”\n\n“아니요. 거긴 제가 동의 안 했어요.” 지연이 먼저 대답했다. 담당자는 ‘범위 확인 보류’ 도장을 찍고 임시번호를 주었다. 지연은 자기가 쓴 종이를 도로 가져갔다.",
+   "en": "{name} typed Jiyeon's name even into the fields she hadn't agreed to. The clerk asked, \"Did you agree to this line today as well?\"\n\n\"No. I didn't agree to that part,\" Jiyeon answered first. The clerk stamped it \"Scope verification on hold\" and gave them a temporary number. Jiyeon took back the sheet she had written.",
+   "ja": "{name}は、ジヨンが許していない欄にもジヨンの名前を入力した。係の人が聞いた。「この行も、今日同意されたんですか」\n\n「いいえ。そこは同意していません」。ジヨンが先に答えた。係の人は「範囲確認を保留」の判を押し、仮の番号をくれた。ジヨンは自分が書いた紙を取り戻した。",
+   "zh-CN": "{name}在智妍没答应的栏目里，也输入了她的名字。经办人问：“这一行，今天也同意了吗？”\n\n“没有。那里我没同意。”智妍先答了。经办人盖上“范围待确认”的章，给了一个临时编号。智妍把自己写的纸拿了回去。",
+   "zh-TW": "{name}在智妍沒答應的欄目裡，也輸入了她的名字。承辦人問：「這一行，今天也同意了嗎？」\n\n「沒有。那裡我沒同意。」智妍先答了。承辦人蓋上「範圍待確認」的章，給了一個臨時編號。智妍把自己寫的紙拿了回去。"
+  },
+  "/choices/3/result_text": {
+   "ko": "{name}은 지연의 서류를 모두 빼고 동의자 칸에 ‘해당 없음’이라고 적었다. 서명란에는 자기 이름만 썼다. 빌릴 수 있는 돈은 더 줄었다.\n\n담당자가 접수 도장을 찍었다. 지연은 줄어든 금액을 끝까지 읽었다. “내 이름 안 썼다고, 내 시간까지 안 쓴 건 아니야.”",
+   "en": "{name} took out all of Jiyeon's papers and wrote \"Not applicable\" in the consenting-party field. On the signature line he wrote only his own name. The amount he could borrow shrank further.\n\nThe clerk stamped the filing. Jiyeon read the smaller figure to the end. \"You didn't use my name. That doesn't mean you didn't use my time.\"",
+   "ja": "{name}はジヨンの書類を全部外し、同意者の欄に「該当なし」と書いた。署名欄には自分の名前だけを書いた。借りられる金はさらに減った。\n\n係の人が受付の判を押した。ジヨンは減った金額を最後まで読んだ。「私の名前を使わなかったからって、私の時間まで使わなかったわけじゃないよ」",
+   "zh-CN": "{name}抽掉智妍的所有文件，在同意人一栏写上“不适用”。签名栏里只写了自己的名字。能借的钱更少了。\n\n经办人盖了受理章。智妍把减少后的金额看到了最后。“没用我的名字，不等于没用我的时间。”",
+   "zh-TW": "{name}抽掉智妍的所有文件，在同意人一欄寫上「不適用」。簽名欄裡只寫了自己的名字。能借的錢更少了。\n\n承辦人蓋了收件章。智妍把減少後的金額看到了最後。「沒用我的名字，不等於沒用我的時間。」"
+  }
+ },
+ "arc_y5_people_verdict_daeun_exact": {
+  "/chapter5_finale_reads/texts/0/0": {
+   "ko": "카페 안쪽 작은 테이블에서 다은은 전에 받아 간 사본을 꺼내 접수 서류 옆에 놓았다. 출입문이 열리고, 민서가 들어와 다은 맞은편의 빈 의자를 당겨 앉았다.",
+   "en": "At a small table at the back of the café, Daeun took out the copy she had been given and put it beside the filing papers. The door opened, and Minseo came in and pulled out the empty chair across from Daeun.",
+   "ja": "カフェの奥の小さなテーブルで、ダウンは前に受け取った写しを出して、受付の書類の横に置いた。入口が開き、ミンソが入ってきて、ダウンの向かいの空の椅子を引いて座った。",
+   "zh-CN": "在咖啡馆里面的小桌旁，多恩拿出之前领走的副本，放在受理文件旁边。门开了，敏瑞走进来，拉开多恩对面的空椅子坐下。",
+   "zh-TW": "在咖啡廳裡面的小桌旁，多恩拿出之前領走的副本，放在收件文件旁邊。門開了，敏瑞走進來，拉開多恩對面的空椅子坐下。"
+  },
+  "/chapter5_finale_reads/texts/0/1": {
+   "ko": "카페 안쪽 작은 테이블에 {name}이 갖고 있던 사본이 놓였다. 다은은 처음 보는 장마다 표시를 했다. 출입문이 열리고, 민서가 들어와 다은 맞은편의 빈 의자를 당겨 앉았다.",
+   "en": "The copy {name} had been keeping lay on a small table at the back of the café. Daeun marked every page she was seeing for the first time. The door opened, and Minseo came in and pulled out the empty chair across from Daeun.",
+   "ja": "カフェの奥の小さなテーブルに、{name}が持っていた写しが置かれた。ダウンは初めて見るページごとに印をつけた。入口が開き、ミンソが入ってきて、ダウンの向かいの空の椅子を引いて座った。",
+   "zh-CN": "{name}收着的那份副本，放在咖啡馆里面的小桌上。多恩把第一次看到的页都做了记号。门开了，敏瑞走进来，拉开多恩对面的空椅子坐下。",
+   "zh-TW": "{name}收著的那份副本，放在咖啡廳裡面的小桌上。多恩把第一次看到的頁都做了記號。門開了，敏瑞走進來，拉開多恩對面的空椅子坐下。"
+  },
+  "/chapter5_finale_reads/texts/1/0": {
+   "ko": "접수 날 받은 서류에는 ‘철회’ 도장이 찍혀 있었다. 신청은 하지 않았다.",
+   "en": "The papers from filing day were stamped \"Withdrawn.\" They hadn't applied.",
+   "ja": "受付の日の書類には「撤回」の判が押してあった。申請はしなかった。",
+   "zh-CN": "受理那天拿到的文件上，盖着“撤回”章。没有申请。",
+   "zh-TW": "送件那天拿到的文件上，蓋著「撤回」章。沒有申請。"
+  },
+  "/chapter5_finale_reads/texts/1/1": {
+   "ko": "접수 날 받은 서류에는 ‘제한 접수’라고 적혀 있었다. 서명은 {name}의 것뿐이었다.",
+   "en": "The papers from filing day said \"Limited filing.\" The only signature was {name}'s.",
+   "ja": "受付の日の書類には「制限付き受付」と書いてあった。署名は{name}のものだけだった。",
+   "zh-CN": "受理那天拿到的文件上，写着“限额受理”。签名只有{name}的。",
+   "zh-TW": "送件那天拿到的文件上，寫著「限額收件」。簽名只有{name}的。"
+  },
+  "/chapter5_finale_reads/texts/1/2": {
+   "ko": "접수 날 받은 서류에는 ‘현재 동의 확인 보류’ 도장과 임시번호가 있었다. 아직 끝난 게 아니었다.",
+   "en": "The papers from filing day had a \"Consent verification on hold\" stamp and a temporary number. It wasn't over yet.",
+   "ja": "受付の日の書類には「現時点で同意確認を保留」の判と仮の番号があった。まだ終わったわけではなかった。",
+   "zh-CN": "受理那天拿到的文件上，有“当前暂缓确认同意”的章和临时编号。事情还没有办完。",
+   "zh-TW": "送件那天拿到的文件上，有「當前暫緩確認同意」的章和臨時編號。事情還沒有辦完。"
+  },
+  "/chapter5_finale_reads/texts/1/3": {
+   "ko": "접수 날 받은 서류에는 접수번호 227과 {name}의 이름이 찍혀 있었다. 동의자 칸에는 ‘해당 없음’이라고 적혀 있었다.",
+   "en": "The papers from filing day had filing number 227 and {name}'s name on them. The consenting-party field said \"Not applicable.\"",
+   "ja": "受付の日の書類には受付番号227と{name}の名前が入っていた。同意者の欄には「該当なし」と書いてあった。",
+   "zh-CN": "受理那天拿到的文件上，有受理编号227和{name}的名字。同意人一栏写着“不适用”。",
+   "zh-TW": "送件那天拿到的文件上，有收件編號227和{name}的名字。同意人一欄寫著「不適用」。"
+  },
+  "/choices/0/text": {
+   "ko": "다은에게 먼저, 이 일에 쓴 저녁들을 끝까지 말해 달라고 한다",
+   "en": "Ask Daeun first to tell him about all the evenings she spent on this",
+   "ja": "まずダウンに、このことに使った夜を最後まで話してもらう",
+   "zh-CN": "先请多恩把花在这件事上的晚上都说完",
+   "zh-TW": "先請多恩把花在這件事上的晚上都說完"
+  },
+  "/choices/1/text": {
+   "ko": "민서에게 먼저, 서류가 어디까지 됐는지 말해 달라고 한다",
+   "en": "Ask Minseo first how far the paperwork has gone",
+   "ja": "まずミンソに、書類がどこまで進んだのか話してもらう",
+   "zh-CN": "先请敏瑞说文件办到了哪一步",
+   "zh-TW": "先請敏瑞說文件辦到了哪一步"
+  },
+  "/choices/2/text": {
+   "ko": "두 사람에게 같은 장을 펴 주고 각자 한 줄씩 쓰게 한다",
+   "en": "Open the same page to them both and have each write a line",
+   "ja": "二人に同じページを開いて、一行ずつ書いてもらう",
+   "zh-CN": "给两个人翻开同一页，让她们各写一行",
+   "zh-TW": "給兩個人翻開同一頁，讓她們各寫一行"
+  },
+  "/choices/0/result_text": {
+   "ko": "다은은 회의가 있던 밤, 사본을 읽은 밤, 창구에서 기다린 시간을 날짜 순서대로 말했다. {name}은 말을 끊지 않고 첫 줄을 채웠다.\n\n다은의 말이 끝난 뒤, 민서가 서류가 어디까지 됐는지를 둘째 줄에 적었다. 순서는 그대로 두었다.",
+   "en": "Daeun went through the night of the meeting, the night she read her copy, and the hours she waited at the counter, in order of date. {name} did not interrupt as he filled the first line.\n\nWhen Daeun had finished, Minseo wrote on the second line how far the paperwork had gone. They kept that order.",
+   "ja": "ダウンは会議のあった夜、写しを読んだ夜、窓口で待った時間を日付順に話した。{name}は話を遮らず、最初の行を埋めた。\n\nダウンの話が終わってから、ミンソが書類がどこまで進んだのかを二行目に書いた。順番はそのままにした。",
+   "zh-CN": "多恩按日期顺序，说了开会那晚、读副本那晚，还有在窗口等的时间。{name}没有打断，把第一行写满。\n\n等多恩说完，敏瑞才在第二行写下文件办到了哪一步。顺序就这样没有动。",
+   "zh-TW": "多恩按日期順序，說了開會那晚、讀副本那晚，還有在櫃檯等的時間。{name}沒有打斷，填滿第一行。\n\n等多恩說完，敏瑞才在第二行寫下文件辦到了哪一步。順序就這樣沒有動。"
+  },
+  "/choices/1/result_text": {
+   "ko": "민서는 서류를 끝까지 넘겨 보고 한 곳을 짚었다. “여기까지예요. 계약을 했다는 서류는 없어요.” {name}은 그 말을 첫 줄에 적었다.\n\n다은은 둘째 줄에 자기가 쓴 저녁의 날짜를 적었다. 한 줄에 다 들어가지 않아 글씨가 점점 작아졌다.",
+   "en": "Minseo went through the papers to the end and pointed to one spot. \"This is as far as it goes. There's nothing here that says a contract was made.\" {name} wrote that on the first line.\n\nDaeun wrote the dates of her evenings on the second. They wouldn't all fit on one line, so her writing got smaller and smaller.",
+   "ja": "ミンソは書類を最後までめくり、一か所を指した。「ここまでです。契約をしたという書類はありません」。{name}はその言葉を最初の行に書いた。\n\nダウンは二行目に、自分が使った夜の日付を書いた。一行に入りきらず、字がだんだん小さくなった。",
+   "zh-CN": "敏瑞把文件翻到最后，指了一个地方。“就到这里。没有签过合同的文件。”{name}把这句话写进第一行。\n\n多恩在第二行写下自己花掉的那些晚上的日期。一行写不下，字越写越小。",
+   "zh-TW": "敏瑞把文件翻到最後，指了一個地方。「就到這裡。沒有簽過合約的文件。」{name}把這句話寫進第一行。\n\n多恩在第二行寫下自己花掉的那些晚上的日期。一行寫不下，字越寫越小。"
+  },
+  "/choices/2/result_text": {
+   "ko": "{name}은 수첩을 두 사람 사이에 놓았다. 다은은 왼쪽에 자기가 쓴 저녁과 기다린 시간을 적었다. 민서는 서류가 어디까지 됐는지를 오른쪽에 적었다.\n\n누가 먼저인지는 정하지 않았다. {name}은 두 사람의 글씨를 번갈아 읽었다.",
+   "en": "{name} put the notebook between them. On the left, Daeun wrote down her evenings and the hours she had waited. On the right, Minseo wrote how far the paperwork had gone.\n\nNo one decided whose came first. {name} read one, then the other.",
+   "ja": "{name}は手帳を二人の間に置いた。ダウンは左に、自分が使った夜と待った時間を書いた。ミンソは書類がどこまで進んだのかを右に書いた。\n\nどちらが先かは決めなかった。{name}は二人の字を交互に読んだ。",
+   "zh-CN": "{name}把本子放在两个人中间。多恩在左边写下自己花掉的晚上和等的时间。敏瑞在右边写下文件办到了哪一步。\n\n谁先谁后，没有定。{name}来回读着两个人的字。",
+   "zh-TW": "{name}把本子放在兩個人中間。多恩在左邊寫下自己花掉的晚上和等的時間。敏瑞在右邊寫下文件辦到了哪一步。\n\n誰先誰後，沒有定。{name}來回讀著兩個人的字。"
+  }
+ },
+ "arc_y5_contract_execution_property_jiyeon_filing": {
+  "/description": {
+   "ko": "부동산 사무실 프린터가 접수 사본 두 장을 내놓았다. 한 장에는 {name}의 이름이, 다른 장에는 지연의 이름이 있었다. 지연의 이름 옆에는 3억원까지만 책임진다고 적혀 있었다.\n\n중개사가 금액 두 줄을 짚었다. 매매가 25억 8,000만원. 계약금 2억 5,800만원, 오늘. “잔금은 등기하는 날입니다. 오늘은 계약금만 움직여요.”\n\n상철은 벽 옆에 서 있었다. 지연은 오지 않았다.",
+   "en": "The printer at the real-estate office put out two pages of the filed copy. One had {name}'s name, the other had Jiyeon's. Beside Jiyeon's name it said she was liable for up to 300 million won only.\n\nThe agent tapped two lines. Sale price: 2.58 billion won. Deposit: 258 million won, today. “The balance is due on registration day. Only the deposit moves today.”\n\nSangchul stood by the wall. Jiyeon hadn't come.",
+   "ja": "不動産事務所のプリンターから、受付の写しが二枚出てきた。一枚には{name}の名前が、もう一枚にはジヨンの名前があった。ジヨンの名前の横には、3億ウォンまでしか責任を負わないと書いてあった。\n\n仲介士が金額の二行を指した。売買価格25億8,000万ウォン。手付金2億5,800万ウォン、本日。「残金は登記の日です。今日は手付金だけが動きます」\n\nサンチョルは壁際に立っていた。ジヨンは来ていなかった。",
+   "zh-CN": "房产中介所的打印机吐出两张受理副本。一张上有{name}的名字，另一张上有智妍的名字。智妍的名字旁边写着，最多只负责3亿韩元。\n\n中介点了点那两行金额。成交价25亿8,000万韩元。定金2亿5,800万韩元，今天。“尾款在登记那天。今天只动定金。”\n\n相哲站在墙边。智妍没有来。",
+   "zh-TW": "房產房仲所的列印機吐出兩張收件副本。一張上有{name}的名字，另一張上有智妍的名字。智妍的名字旁邊寫著，最多隻負責3億韓元。\n\n仲介點了點那兩行金額。成交價25億8,000萬韓元。訂金2億5,800萬韓元，今天。「尾款在登記那天。今天只動訂金。」\n\n相哲站在牆邊。智妍沒有來。"
+  },
+  "/choices/0/text": {
+   "ko": "계약금 2억 5,800만원을 보내고, 지연이 허락한 범위 안에서만 서명한다",
+   "en": "Send the 258 million won deposit and sign only within what Jiyeon agreed to",
+   "ja": "手付金2億5,800万ウォンを送り、ジヨンが許した範囲の中でだけ署名する",
+   "zh-CN": "汇出2亿5800万韩元定金，只在智妍答应的范围内签字",
+   "zh-TW": "匯出2億5800萬韓元定金，只在智妍答應的範圍內簽字"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 지연이 허락한 금액을 넘지 않는지 한 번 더 확인하고 이체 버튼을 눌렀다. 중개사가 ‘계약금 수령’ 도장을 찍었다.\n\n등기하는 날까지 잔금이 모이지 않으면 계약금은 돌아오지 않는다. {name}은 그 조항 옆에 지연의 책임은 3억원까지라고 적었다.",
+   "en": "{name} checked once more that it didn't go over what Jiyeon had agreed to, then pressed the transfer button. The agent stamped it \"Deposit received.\"\n\nIf the balance isn't ready by registration day, the deposit won't come back. Beside that clause, {name} wrote that Jiyeon was liable for up to 300 million won.",
+   "ja": "{name}は、ジヨンが許した金額を超えていないかもう一度確かめてから、振込ボタンを押した。仲介人が「手付金受領」の判を押した。\n\n登記の日までに残金が揃わなければ、手付金は戻らない。{name}はその条項の横に、ジヨンの責任は3億ウォンまでと書いた。",
+   "zh-CN": "{name}又确认了一遍没有超过智妍答应的金额，然后按下汇款键。中介盖上了“定金已收”的章。\n\n到登记那天尾款凑不齐，定金就不退。{name}在那一条旁边写上，智妍的责任到3亿韩元为止。",
+   "zh-TW": "{name}又確認了一遍沒有超過智妍答應的金額，然後按下匯款鍵。房仲蓋上了「定金已收」的章。\n\n到登記那天尾款湊不齊，定金就不退。{name}在那一條旁邊寫上，智妍的責任到3億韓元為止。"
+  },
+  "/choices/2/result_text": {
+   "ko": "“여기까지만 하겠습니다.” {name}은 사본을 상철에게 돌려주고 복도로 나와 지연에게 문자를 썼다. ‘동의서는 쓰지 않았어. 네 이름으로 움직인 돈은 없어.’\n\n전송 시각이 찍혔다. 답장은 오지 않았다. 지연의 이름으로 빌린 돈은 없었다.",
+   "en": "“This is as far as I go.” {name} handed the copy back to Sangchul, stepped into the hallway and typed to Jiyeon. ‘I didn't use the consent. No money moved under your name.’\n\nThe time appeared beside the message. No reply came. No money had been borrowed in Jiyeon's name.",
+   "ja": "「ここまでにします」{name}は写しをサンチョルに返し、廊下に出てジヨンにメッセージを打った。『同意書は使わなかった。君の名前で動いた金はない』\n\n送信時刻がついた。返事は来なかった。ジヨンの名前で借りた金はなかった。",
+   "zh-CN": "“就到这里吧。”{name}把副本还给相哲，走到走廊给智妍发消息：“同意书我没用。没有钱以你的名义动过。”\n\n消息旁边显示了发送时间。没有回复。没有用智妍的名字借过一分钱。",
+   "zh-TW": "「就到這裡吧。」{name}把副本還給相哲，走到走廊傳訊息給智妍：『同意書我沒用。沒有錢以妳的名義動過。』\n\n訊息旁邊顯示了發送時間。沒有回覆。沒有用智妍的名字借過一分錢。"
+  }
+ },
+ "arc_y5_property_not_executed_notice": {
+  "/chapter5_finale_reads/texts/0/0": {
+   "ko": "접수 날 신청은 거두었다. 서류에는 ‘철회’ 도장이 찍혀 있었다.",
+   "en": "On filing day, he had withdrawn the application. The papers were stamped \"Withdrawn.\"",
+   "ja": "受付の日、申請は取り下げた。書類には「撤回」の判が押してあった。",
+   "zh-CN": "受理那天，申请撤回了。文件上盖着“撤回”章。",
+   "zh-TW": "送件那天，申請撤回了。文件上蓋著「撤回」章。"
+  },
+  "/chapter5_finale_reads/texts/0/1": {
+   "ko": "접수 날 {name}은 낮은 한도로만 신청했다. 서류에는 {name}의 서명만 있었다.",
+   "en": "On filing day, {name} had applied only for the lower limit. The papers had only {name}'s signature.",
+   "ja": "受付の日、{name}は低い限度額だけで申請した。書類には{name}の署名だけがあった。",
+   "zh-CN": "受理那天，{name}只申请了较低的额度。文件上只有{name}的签名。",
+   "zh-TW": "送件那天，{name}只申請了較低的額度。文件上只有{name}的簽名。"
+  },
+  "/chapter5_finale_reads/texts/0/2": {
+   "ko": "접수 날 받은 건 임시번호뿐이었다. 동의 확인은 아직 보류 상태였다.",
+   "en": "All he had gotten on filing day was a temporary number. Consent verification was still on hold.",
+   "ja": "受付の日にもらったのは、仮の番号だけだった。同意の確認は、まだ保留のままだった。",
+   "zh-CN": "受理那天拿到的只有临时编号。同意确认还在搁置。",
+   "zh-TW": "送件那天拿到的只有臨時編號。同意確認還在擱置。"
+  },
+  "/chapter5_finale_reads/texts/0/3": {
+   "ko": "접수 날 {name}은 자기 이름으로만 신청했다. 서류에는 접수번호 227이 찍혀 있었다.",
+   "en": "On filing day, {name} had applied in his own name only. The papers were stamped with filing number 227.",
+   "ja": "受付の日、{name}は自分の名前だけで申請した。書類には受付番号227が押してあった。",
+   "zh-CN": "受理那天，{name}只用自己的名字申请。文件上盖着受理编号227。",
+   "zh-TW": "送件那天，{name}只用自己的名字申請。文件上蓋著收件編號227。"
+  },
+  "/chapter5_finale_reads/texts/1/0": {
+   "ko": "카페에서 만난 날, {name}은 다은이 쓴 저녁들을 먼저 수첩에 적었다. 그다음이 민서가 확인한 서류 얘기였다.",
+   "en": "The day they met at the café, {name} had written down Daeun's evenings in the notebook first. What Minseo had checked in the papers came after.",
+   "ja": "カフェで会った日、{name}はまずダウンが使った夜を手帳に書いた。その次が、ミンソが確かめた書類の話だった。",
+   "zh-CN": "在咖啡馆见面那天，{name}先在本子上写下多恩花掉的晚上。之后才是敏瑞核实过的文件。",
+   "zh-TW": "在咖啡廳見面那天，{name}先在本子上寫下多恩花掉的晚上。之後才是敏瑞核實過的文件。"
+  },
+  "/chapter5_finale_reads/texts/1/1": {
+   "ko": "카페에서 만난 날, {name}은 민서가 확인한 서류 얘기를 먼저 수첩에 적었다. 다은이 쓴 저녁들은 그다음이었다.",
+   "en": "The day they met at the café, {name} had written down what Minseo had checked in the papers first. Daeun's evenings came after.",
+   "ja": "カフェで会った日、{name}はまずミンソが確かめた書類の話を手帳に書いた。ダウンが使った夜は、その次だった。",
+   "zh-CN": "在咖啡馆见面那天，{name}先在本子上写下敏瑞核实过的文件。多恩花掉的晚上写在后面。",
+   "zh-TW": "在咖啡廳見面那天，{name}先在本子上寫下敏瑞核實過的文件。多恩花掉的晚上寫在後面。"
+  },
+  "/chapter5_finale_reads/texts/1/2": {
+   "ko": "카페에서 만난 날, 다은과 민서는 {name}의 수첩에 각자 한 줄씩 적었다.",
+   "en": "The day they met at the café, Daeun and Minseo had each written a line in {name}'s notebook.",
+   "ja": "カフェで会った日、ダウンとミンソは{name}の手帳にそれぞれ一行ずつ書いた。",
+   "zh-CN": "在咖啡馆见面那天，多恩和敏瑞在{name}的本子上各写了一行。",
+   "zh-TW": "在咖啡廳見面那天，多恩和敏瑞在{name}的本子上各寫了一行。"
+  }
+ },
+ "arc_final_countdown_other_filing_executed": {
+  "/description": {
+   "ko": "38세 생일까지 7일. 등기소에서 돌아온 {name}은 처음 30억원을 적었던 수첩 옆에 지연의 동의서를 놓고, 휴대폰으로 등기 완료 문자를 다시 보았다. 집주인은 {name} 한 사람이었다. 대출 서류의 공동 채무자 칸에는 지연의 이름과, 지연이 책임지겠다고 한 금액이 있었다.\n\n열쇠 봉투는 아직 열지 않았다. 집은 {name}의 이름으로 남았지만, 빚의 일부에는 지연의 이름도 걸려 있었다.\n\n수첩 마지막 장에는 한 줄만 비어 있었다.",
+   "en": "Seven days until his 38th birthday. Back from the registry office, {name} put Jiyeon's consent form beside the notebook where he had first written 3 billion won, and looked again at the registration text on his phone. The home had one owner, {name}. On the loan papers, the co-debtor field had Jiyeon's name and the amount she had said she would be liable for.\n\nHe still hadn't opened the envelope with the keys. The home was in {name}'s name, but part of the debt had Jiyeon's name on it too.\n\nOn the last page of the notebook, only one line was empty.",
+   "ja": "38歳の誕生日まで7日。登記所から戻った{name}は、初めて30億ウォンと書いた手帳の横にジヨンの同意書を置き、スマホで登記完了のメッセージをもう一度見た。家の持ち主は{name}一人だった。融資の書類の共同債務者の欄には、ジヨンの名前と、ジヨンが責任を負うと言った金額があった。\n\n鍵の封筒はまだ開けていなかった。家は{name}の名前で残ったが、借金の一部にはジヨンの名前もかかっていた。\n\n手帳の最後のページは、一行だけ空いていた。",
+   "zh-CN": "离38岁生日还有7天。{name}从登记所回来，把智妍的同意书放在最初写下30亿韩元的本子旁边，又用手机看了一遍登记完成的短信。房主只有{name}一个人。贷款文件的共同债务人一栏里，有智妍的名字，还有她说好要负责的金额。\n\n装钥匙的信封还没有打开。房子在{name}名下，可有一部分债，也挂着智妍的名字。\n\n本子最后一页，只空着一行。",
+   "zh-TW": "離38歲生日還有7天。{name}從登記所回來，把智妍的同意書放在最初寫下30億韓元的本子旁邊，又用手機看了一遍登記完成的簡訊。房主只有{name}一個人。貸款文件的共同債務人一欄裡，有智妍的名字，還有她說好要負責的金額。\n\n裝鑰匙的信封還沒有打開。房子在{name}名下，可有一部分債，也掛著智妍的名字。\n\n本子最後一頁，只空著一行。"
+  },
+  "/choices/0/text": {
+   "ko": "마지막 줄에 내 이름을 쓰고, 지연이 맡지 않은 빚은 전부 내 몫이라고 적는다",
+   "en": "Sign the last line and write that all the debt Jiyeon didn't take on is mine",
+   "ja": "最後の行に自分の名前を書き、ジヨンが引き受けていない借金は全部自分の分だと書く",
+   "zh-CN": "在最后一行写上自己的名字，写明智妍没承担的债全归自己",
+   "zh-TW": "在最後一行寫上自己的名字，寫明智妍沒承擔的債全歸自己"
+  },
+  "/choices/1/text": {
+   "ko": "지연이 맡은 빚과 민서가 쓴 시간까지 넣고 한 번 더 계산한다",
+   "en": "Add in Jiyeon's share of the debt and Minseo's time, and calculate once more",
+   "ja": "ジヨンが引き受けた借金とミンソが使った時間まで入れて、もう一度計算する",
+   "zh-CN": "把智妍承担的债和敏瑞花的时间也算进去，再算一遍",
+   "zh-TW": "把智妍承擔的債和敏瑞花的時間也算進去，再算一遍"
+  },
+  "/choices/2/text": {
+   "ko": "도와준 사람들의 이름부터 적고, 내 이름은 맨 뒤에 쓴다",
+   "en": "Write the names of the people who helped first, and my own last",
+   "ja": "助けてくれた人たちの名前から書き、自分の名前は最後に書く",
+   "zh-CN": "先写帮过自己的人的名字，自己的名字写在最后",
+   "zh-TW": "先寫幫過自己的人的名字，自己的名字寫在最後"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 빈 줄에 자기 이름을 썼다. 그 아래에 ‘지연이 맡은 돈 말고는 전부 내가 갚는다’고 적었다.\n\n지연의 이름은 지우지 않았다. 잉크가 마르는 동안 {name}은 두 사람의 이름을 번갈아 보았다.",
+   "en": "{name} wrote his name on the empty line. Below it he wrote, \"Except for Jiyeon's share, I pay back all of it.\"\n\nHe didn't erase Jiyeon's name. While the ink dried, {name} looked from her name to his.",
+   "ja": "{name}は空いた行に自分の名前を書いた。その下に「ジヨンが引き受けた分以外は、全部俺が返す」と書いた。\n\nジヨンの名前は消さなかった。インクが乾くあいだ、{name}は二人の名前を交互に見た。",
+   "zh-CN": "{name}在空着的那一行写上自己的名字。下面写着：“除了智妍承担的，其余全部由我来还。”\n\n智妍的名字，他没有划掉。等墨水干的时候，{name}来回看着两个人的名字。",
+   "zh-TW": "{name}在空著的那一行寫上自己的名字。下面寫著：「除了智妍承擔的，其餘全部由我來還。」\n\n智妍的名字，他沒有畫掉。等墨水乾的時候，{name}來回看著兩個人的名字。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 번 돈과 쓴 돈을 나누어 적었다. 쓴 돈 쪽에는 지연이 맡은 빚과 민서가 서류를 봐 준 시간도 넣었다. 두 사람의 이름 옆에도 숫자를 적었다.\n\n마지막 줄에는 자기 이름을 크게 썼다. 펜을 너무 눌러 뒷장까지 자국이 났다.",
+   "en": "{name} wrote what he had earned and what he had spent in separate columns. On the spending side he put the debt Jiyeon had taken on and the time Minseo had spent on his papers. He wrote numbers beside their names too.\n\nOn the last line he wrote his own name, large. He pressed so hard that the pen left marks on the next page.",
+   "ja": "{name}は稼いだ金と使った金を分けて書いた。使ったほうには、ジヨンが引き受けた借金と、ミンソが書類を見てくれた時間も入れた。二人の名前の横にも数字を書いた。\n\n最後の行には自分の名前を大きく書いた。ペンを強く押しすぎて、次のページまで跡がついた。",
+   "zh-CN": "{name}把赚的钱和花的钱分开写。花的那一边，也写进了智妍承担的债，和敏瑞替他看文件的时间。两个人的名字旁边，也写上了数字。\n\n最后一行，他把自己的名字写得很大。笔压得太重，后面一页都留下了印子。",
+   "zh-TW": "{name}把賺的錢和花的錢分開寫。花的那一邊，也寫進了智妍承擔的債，和敏瑞替他看文件的時間。兩個人的名字旁邊，也寫上了數字。\n\n最後一行，他把自己的名字寫得很大。筆壓得太重，後面一頁都留下了印子。"
+  },
+  "/choices/2/result_text": {
+   "ko": "{name}은 지연, 민서, 현수, 상철, 재혁, 아버지의 이름을 한 사람씩 적었다. 자기 이름은 맨 마지막에 썼다.\n\n빚이 없어진 건 아니었다. 그래도 지금 먼저 전화하고 싶은 사람이 있었다. {name}은 휴대폰을 들어 연락처를 열었다.",
+   "en": "{name} wrote the names of Jiyeon, Minseo, Hyunsu, Sangchul, Jaehyuk, and his father, one at a time. He wrote his own name last.\n\nThe debt hadn't gone away. Still, there was someone he wanted to call first. {name} picked up his phone and opened his contacts.",
+   "ja": "{name}はジヨン、ミンソ、ヒョンス、サンチョル、ジェヒョク、父の名前を一人ずつ書いた。自分の名前は最後に書いた。\n\n借金がなくなったわけではなかった。それでも今、まず電話したい人がいた。{name}はスマホを取って連絡先を開いた。",
+   "zh-CN": "{name}把智妍、敏瑞、贤秀、相哲、宰赫和父亲的名字一个个写下来。自己的名字写在最后。\n\n债并没有消失。可现在，他有个想先打电话的人。{name}拿起手机，打开了通讯录。",
+   "zh-TW": "{name}把智妍、敏瑞、賢秀、相哲、宰赫和父親的名字一個個寫下來。自己的名字寫在最後。\n\n債並沒有消失。可現在，他有個想先打電話的人。{name}拿起手機，打開了通訊錄。"
+  }
+ },
+ "arc_final_countdown_property_not_executed": {
+  "/chapter5_finale_reads/texts/0/0": {
+   "ko": "‘철회’ 도장이 찍힌 신청서를",
+   "en": "the application stamped \"Withdrawn\"",
+   "ja": "「撤回」の判が押された申請書を",
+   "zh-CN": "盖着“撤回”章的申请表",
+   "zh-TW": "蓋著「撤回」章的申請書"
+  },
+  "/chapter5_finale_reads/texts/0/1": {
+   "ko": "{name}이 낮은 한도로 낸 신청서를",
+   "en": "the application {name} had made for the lower limit",
+   "ja": "{name}が低い限度額で出した申請書を",
+   "zh-CN": "{name}按较低额度交的申请表",
+   "zh-TW": "{name}按較低額度交的申請書"
+  },
+  "/chapter5_finale_reads/texts/0/2": {
+   "ko": "임시번호만 받은 신청서를",
+   "en": "the application that had only gotten a temporary number",
+   "ja": "仮の番号しかもらえなかった申請書を",
+   "zh-CN": "只拿到临时编号的申请表",
+   "zh-TW": "只拿到臨時編號的申請書"
+  },
+  "/chapter5_finale_reads/texts/0/3": {
+   "ko": "{name}의 이름으로만 낸 접수번호 227 신청서를",
+   "en": "the application with filing number 227, made in {name}'s name alone",
+   "ja": "{name}の名前だけで出した受付番号227の申請書を",
+   "zh-CN": "只用{name}的名字交的、受理编号227的申请表",
+   "zh-TW": "只用{name}的名字交的、收件編號227的申請書"
+  },
+  "/chapter5_finale_reads/texts/1/0": {
+   "ko": "다은이 쓴 저녁들과, 그 밑에 민서가 확인한 서류 얘기가",
+   "en": "Daeun's evenings and, below them, what Minseo had checked in the papers",
+   "ja": "ダウンが使った夜と、その下にミンソが確かめた書類の話が",
+   "zh-CN": "多恩花掉的晚上，下面是敏瑞核实过的文件",
+   "zh-TW": "多恩花掉的晚上，下面是敏瑞核實過的文件"
+  },
+  "/chapter5_finale_reads/texts/1/1": {
+   "ko": "민서가 확인한 서류 얘기와, 그 밑에 다은이 쓴 저녁들이",
+   "en": "what Minseo had checked in the papers and, below it, Daeun's evenings",
+   "ja": "ミンソが確かめた書類の話と、その下にダウンが使った夜が",
+   "zh-CN": "敏瑞核实过的文件，下面是多恩花掉的晚上",
+   "zh-TW": "敏瑞核實過的文件，下面是多恩花掉的晚上"
+  },
+  "/chapter5_finale_reads/texts/1/2": {
+   "ko": "다은과 민서가 각자 쓴 글이",
+   "en": "what Daeun and Minseo had each written themselves",
+   "ja": "ダウンとミンソがそれぞれ書いた言葉が",
+   "zh-CN": "多恩和敏瑞各自写的话",
+   "zh-TW": "多恩和敏瑞各自寫的話"
+  },
+  "/chapter5_finale_reads/texts/2/0": {
+   "ko": "상철에게 돈을 보내지 않았다고 알린 문자가",
+   "en": "the message telling Sangchul that no money had been sent",
+   "ja": "サンチョルに金は送っていないと知らせたメッセージが",
+   "zh-CN": "告诉相哲没有汇款的那条消息",
+   "zh-TW": "告訴相哲沒有匯款的那條訊息"
+  },
+  "/chapter5_finale_reads/texts/3/0": {
+   "ko": "어제 아버지에게 남긴 말이",
+   "en": "the words he had left for his father yesterday",
+   "ja": "昨日、父に残した言葉が",
+   "zh-CN": "昨天留给父亲的话",
+   "zh-TW": "昨天留給父親的話"
+  },
+  "/chapter5_finale_reads/texts/3/1": {
+   "ko": "어제 아버지에게 하려고 고른 말이",
+   "en": "the words he had chosen yesterday to say to his father",
+   "ja": "昨日、父に言おうと選んだ言葉が",
+   "zh-CN": "昨天选好要对父亲说的话",
+   "zh-TW": "昨天選好要對父親說的話"
+  },
+  "/chapter5_finale_reads/texts/3/2": {
+   "ko": "어제 아버지의 기록 옆에 적은 날짜가",
+   "en": "the date he had written beside his father's records yesterday",
+   "ja": "昨日、父の記録の横に書いた日付が",
+   "zh-CN": "昨天写在父亲记录旁边的日期",
+   "zh-TW": "昨天寫在父親紀錄旁邊的日期"
+  },
+  "/description": {
+   "ko": "마지막 주, 38세 생일까지 7일. {name}은 강남대로의 불빛 아래에서 처음 30억원을 적었던 수첩을 펼치고, 옆에 [[c5read:0]] 놓았다. 수첩에는 [[c5read:1]] 있었다. 휴대폰에는 [[c5read:2]] 남아 있었다. 마지막 장 바로 앞에는 [[c5read:3]] 있었다. 이제 한 줄만 비어 있었다.\n\n서명한 계약서도, 등기 서류도, 받은 열쇠도 없었다. 집은 사지 않았고 돈도 보내지 않았다. 그래도 여기까지 오는 동안 사람들이 내준 시간은 그대로 남아 있었다.",
+   "en": "The last week, seven days until his 38th birthday. Under the lights of Gangnam-daero, {name} opened the notebook where he had first written 3 billion won and put beside it [[c5read:0]]. In the notebook were [[c5read:1]]. On his phone was still [[c5read:2]]. Just before the last page, he could see [[c5read:3]]. Now only one line was empty.\n\nThere was no signed contract, no registration papers, no keys. He hadn't bought the home, and he hadn't sent any money. Still, the time people had given him to get this far hadn't gone anywhere.",
+   "ja": "最後の週、38歳の誕生日まで7日。{name}はカンナム大路の明かりの下で、初めて30億ウォンと書いた手帳を開き、横に[[c5read:0]]置いた。手帳には[[c5read:1]]あった。スマホには[[c5read:2]]残っていた。最後のページのすぐ前には[[c5read:3]]あった。あとは一行だけが空いていた。\n\n署名した契約書も、登記の書類も、受け取った鍵もなかった。家は買わず、金も送らなかった。それでも、ここまで来るあいだに人が割いてくれた時間は、そのまま残っていた。",
+   "zh-CN": "最后一周，离38岁生日还有7天。江南大路的灯光下，{name}翻开最初写下30亿韩元的本子，在旁边放上[[c5read:0]]。本子里有[[c5read:1]]。手机里还留着[[c5read:2]]。最后一页的前面，是[[c5read:3]]。现在，只剩一行空着。\n\n没有签过字的合同，没有登记文件，也没有拿到手的钥匙。房子没买，钱也没汇。可一路走到这里，别人为他花的时间，都还在。",
+   "zh-TW": "最後一週，離38歲生日還有7天。江南大路的燈光下，{name}翻開最初寫下30億韓元的本子，在旁邊放上[[c5read:0]]。本子裡有[[c5read:1]]。手機裡還留著[[c5read:2]]。最後一頁的前面，是[[c5read:3]]。現在，只剩一行空著。\n\n沒有簽過字的合約，沒有登記文件，也沒有拿到手的鑰匙。房子沒買，錢也沒匯。可一路走到這裡，別人為他花的時間，都還在。"
+  },
+  "/choices/0/text": {
+   "ko": "마지막 줄에 내 이름을 쓰고, 시작한 것도 멈춘 것도 내 선택이었다고 적는다",
+   "en": "Sign the last line and write that starting and stopping were both my choice",
+   "ja": "最後の行に自分の名前を書き、始めたのもやめたのも自分の選択だったと書く",
+   "zh-CN": "在最后一行写上自己的名字，写明开始和停下都是自己选的",
+   "zh-TW": "在最後一行寫上自己的名字，寫明開始和停下都是自己選的"
+  },
+  "/choices/1/text": {
+   "ko": "사람마다 얼마나 시간을 내줬는지 빠짐없이 적는다",
+   "en": "Write down how much time each person gave, leaving no one out",
+   "ja": "一人一人がどれだけ時間を割いてくれたか、残らず書く",
+   "zh-CN": "把每个人花了多少时间都写下来，一个不漏",
+   "zh-TW": "把每個人花了多少時間都寫下來，一個不漏"
+  },
+  "/choices/2/text": {
+   "ko": "사람들의 이름부터 적고, 내 이름은 맨 끝에 쓴다",
+   "en": "Write everyone's names first, and my own at the very end",
+   "ja": "みんなの名前から書き、自分の名前は一番最後に書く",
+   "zh-CN": "先写大家的名字，自己的名字写在最后",
+   "zh-TW": "先寫大家的名字，自己的名字寫在最後"
+  },
+  "/choices/0/result_text": {
+   "ko": "‘시작한 것도, 멈춘 것도 내 선택이었다.’ {name}은 그렇게 쓰고 밑에 자기 이름을 적었다.\n\n집은 사지 않았다. 잉크가 마를 때까지 {name}은 앞장을 천천히 넘겨 보았다.",
+   "en": "\"Starting was my choice, and so was stopping.\" {name} wrote that and put his name below it.\n\nHe hadn't bought the home. Until the ink dried, {name} slowly turned back through the earlier pages.",
+   "ja": "「始めたのも、やめたのも、俺の選択だった」。{name}はそう書いて、下に自分の名前を書いた。\n\n家は買わなかった。インクが乾くまで、{name}は前のページをゆっくりめくった。",
+   "zh-CN": "“开始是我选的，停下也是我选的。”{name}这样写下，在下面签了自己的名字。\n\n房子没有买。等墨水干的时候，{name}慢慢翻看着前面的页。",
+   "zh-TW": "「開始是我選的，停下也是我選的。」{name}這樣寫下，在下面簽了自己的名字。\n\n房子沒有買。等墨水乾的時候，{name}慢慢翻看著前面的頁。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 다은과 민서가 쓴 시간, 상철이 서류를 봐 준 시간을 적었다. 재혁과 아버지의 이름도 적었다. 돈으로 계산할 수 없는 것에는 날짜만 남겼다.\n\n다 적고 보니 합계를 낼 수가 없었다. {name}은 합계 칸을 비워 두고 맨 아래에 서명했다.",
+   "en": "{name} wrote down the time Daeun and Minseo had spent, and the time Sangchul had given his papers. He wrote Jaehyuk's name and his father's too. Where something couldn't be counted in money, he put only the date.\n\nWhen he was done, there was no way to add it up. {name} left the total blank and signed at the bottom.",
+   "ja": "{name}はダウンとミンソが使った時間、サンチョルが書類を見てくれた時間を書いた。ジェヒョクと父の名前も書いた。金で計算できないものには、日付だけを残した。\n\n書き終えてみると、合計が出せなかった。{name}は合計の欄を空けたまま、一番下に署名した。",
+   "zh-CN": "{name}写下多恩和敏瑞花的时间，还有相哲替他看文件的时间。宰赫和父亲的名字也写上了。不能用钱算的，只留了日期。\n\n写完才发现，没法算出总数。{name}空着合计那一栏，在最下面签了名。",
+   "zh-TW": "{name}寫下多恩和敏瑞花的時間，還有相哲替他看文件的時間。宰赫和父親的名字也寫上了。不能用錢算的，只留了日期。\n\n寫完才發現，沒法算出總數。{name}空著合計那一欄，在最下面簽了名。"
+  },
+  "/choices/2/result_text": {
+   "ko": "{name}은 다은, 민서, 상철, 재혁, 아버지의 이름을 한 사람씩 적었다. 자기 이름은 맨 마지막에 썼다. 수첩을 덮기 전에 한 번 더 읽었다. 이제 마지막 장을 펴면 사람들 이름부터 보였다.",
+   "en": "{name} wrote the names of Daeun, Minseo, Sangchul, Jaehyuk, and his father, one at a time. He wrote his own name last. Before closing the notebook, he read them once more. Now, when the last page was opened, the names came first.",
+   "ja": "{name}はダウン、ミンソ、サンチョル、ジェヒョク、父の名前を一人ずつ書いた。自分の名前は最後に書いた。手帳を閉じる前に、もう一度読んだ。これで最後のページを開くと、まずみんなの名前が見えた。",
+   "zh-CN": "{name}把多恩、敏瑞、相哲、宰赫和父亲的名字一个个写下来。自己的名字写在最后。合上本子前，他又读了一遍。现在翻开最后一页，先看到的是大家的名字。",
+   "zh-TW": "{name}把多恩、敏瑞、相哲、宰赫和父親的名字一個個寫下來。自己的名字寫在最後。闔上本子前，他又讀了一遍。現在翻開最後一頁，先看到的是大家的名字。"
+  }
+ },
+ "arc_final_countdown_property_self_executed": {
+  "/description": {
+   "ko": "38세 생일까지 7일. 등기소에서 돌아온 {name}은 처음 30억원을 적었던 수첩을 펴고, 휴대폰으로 등기 완료 문자를 다시 보았다. 집주인은 {name} 한 사람이었다. 대출 명세서에는 잔금을 내느라 빌린 돈이 줄줄이 적혀 있었다.\n\n열쇠는 아직 봉투째 책상 끝에 놓여 있었다. 수첩에는 여기까지 오는 동안 만난 사람들의 이름이 그대로 있었다.\n\n수첩 마지막 장에는 한 줄만 비어 있었다.",
+   "en": "Seven days until his 38th birthday. Back from the registry office, {name} opened the notebook where he had first written 3 billion won and looked again at the registration text on his phone. The home had one owner, {name}. The loan statement listed, line after line, what he had borrowed to pay the balance.\n\nThe keys were still in their envelope at the end of the desk. In the notebook were the names of the people he had met on the way here.\n\nOn the last page of the notebook, only one line was empty.",
+   "ja": "38歳の誕生日まで7日。登記所から戻った{name}は、初めて30億ウォンと書いた手帳を開き、スマホで登記完了のメッセージをもう一度見た。家の持ち主は{name}一人だった。融資の明細には、残金を払うために借りた金がずらりと並んでいた。\n\n鍵はまだ封筒に入ったまま、机の端に置かれていた。手帳には、ここまで来るあいだに出会った人たちの名前がそのままあった。\n\n手帳の最後のページは、一行だけ空いていた。",
+   "zh-CN": "离38岁生日还有7天。{name}从登记所回来，翻开最初写下30亿韩元的本子，又用手机看了一遍登记完成的短信。房主只有{name}一个人。贷款明细上，为付尾款借的钱一行行列着。\n\n钥匙还装在信封里，放在桌子一头。本子里，一路走来遇到的人的名字都还在。\n\n本子最后一页，只空着一行。",
+   "zh-TW": "離38歲生日還有7天。{name}從登記所回來，翻開最初寫下30億韓元的本子，又用手機看了一遍登記完成的簡訊。房主只有{name}一個人。貸款明細上，為付尾款借的錢一行行列著。\n\n鑰匙還裝在信封裡，放在桌子一頭。本子裡，一路走來遇到的人的名字都還在。\n\n本子最後一頁，只空著一行。"
+  },
+  "/choices/1/text": {
+   "ko": "집값과 빚, 사람들이 내준 시간까지 넣고 한 번 더 계산한다",
+   "en": "Add in the price, the debt, and the time people gave, and calculate once more",
+   "ja": "家の値段と借金、みんなが割いてくれた時間まで入れて、もう一度計算する",
+   "zh-CN": "把房价、债务和大家花的时间都算进去，再算一遍",
+   "zh-TW": "把房價、債務和大家花的時間都算進去，再算一遍"
+  },
+  "/choices/2/text": {
+   "ko": "도와준 사람들의 이름부터 적고, 내 이름은 맨 뒤에 쓴다",
+   "en": "Write the names of the people who helped first, and my own last",
+   "ja": "助けてくれた人たちの名前から書き、自分の名前は最後に書く",
+   "zh-CN": "先写帮过自己的人的名字，自己的名字写在最后",
+   "zh-TW": "先寫幫過自己的人的名字，自己的名字寫在最後"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 집값과 빚을 적고, 민서와 상철이 서류를 봐 준 시간까지 비용에 넣었다. 남는 돈이 얼마인지 한 번 더 계산했다.\n\n그 숫자 옆에 자기 이름을 크게 썼다. 펜을 너무 눌러 뒷장까지 자국이 났다.",
+   "en": "{name} wrote down the price and the debt, and counted the time Minseo and Sangchul had spent on his papers as a cost too. He calculated once more how much was left.\n\nBeside that number he wrote his own name, large. He pressed so hard that the pen left marks on the next page.",
+   "ja": "{name}は家の値段と借金を書き、ミンソとサンチョルが書類を見てくれた時間まで費用に入れた。いくら残るのか、もう一度計算した。\n\nその数字の横に自分の名前を大きく書いた。ペンを強く押しすぎて、次のページまで跡がついた。",
+   "zh-CN": "{name}写下房价和债务，把敏瑞和相哲替他看文件的时间也算作成本。还剩多少，他又算了一遍。\n\n在那个数字旁边，他把自己的名字写得很大。笔压得太重，后面一页都留下了印子。",
+   "zh-TW": "{name}寫下房價和債務，把敏瑞和相哲替他看文件的時間也算作成本。還剩多少，他又算了一遍。\n\n在那個數字旁邊，他把自己的名字寫得很大。筆壓得太重，後面一頁都留下了印子。"
+  },
+  "/choices/2/result_text": {
+   "ko": "{name}은 민서, 현수, 상철, 재혁, 아버지의 이름을 한 사람씩 적었다. 자기 이름은 맨 마지막에 썼다.\n\n집주인은 한 사람이지만, 혼자 여기까지 온 건 아니었다. {name}은 휴대폰을 들어 연락처를 열었다.",
+   "en": "{name} wrote the names of Minseo, Hyunsu, Sangchul, Jaehyuk, and his father, one at a time. He wrote his own name last.\n\nThe home had one owner, but he hadn't gotten here alone. {name} picked up his phone and opened his contacts.",
+   "ja": "{name}はミンソ、ヒョンス、サンチョル、ジェヒョク、父の名前を一人ずつ書いた。自分の名前は最後に書いた。\n\n家の持ち主は一人だが、一人でここまで来たわけではなかった。{name}はスマホを取って連絡先を開いた。",
+   "zh-CN": "{name}把敏瑞、贤秀、相哲、宰赫和父亲的名字一个个写下来。自己的名字写在最后。\n\n房主只有一个人，可他不是一个人走到这里的。{name}拿起手机，打开了通讯录。",
+   "zh-TW": "{name}把敏瑞、賢秀、相哲、宰赫和父親的名字一個個寫下來。自己的名字寫在最後。\n\n房主只有一個人，可他不是一個人走到這裡的。{name}拿起手機，打開了通訊錄。"
+  }
+ },
+ "arc_final_countdown_property_forfeited": {
+  "/choices/2/text": {
+   "ko": "통지서를 덮고, 도와준 사람들의 이름부터 적는다",
+   "en": "Turn the notice over and write the names of the people who helped first",
+   "ja": "通知書を伏せて、助けてくれた人たちの名前から書く",
+   "zh-CN": "把通知书翻过去，先写帮过自己的人的名字",
+   "zh-TW": "把通知書翻過去，先寫幫過自己的人的名字"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 잔금과 모은 돈, 빌릴 수 있었던 돈을 차례로 적었다. 얼마가 모자랐는지 맨 아래에 숫자가 나왔다.\n\n그 숫자 밑에 자기 이름을 썼다. 계산은 틀리지 않았다. 그래도 집은 없었다.",
+   "en": "{name} wrote down the balance, what he had saved, and what he had been able to borrow, in that order. At the bottom was the amount he had fallen short.\n\nHe wrote his name under that number. The math was right. There was still no home.",
+   "ja": "{name}は残金と貯めた金、借りられた金を順に書いた。いくら足りなかったのか、一番下に数字が出た。\n\nその数字の下に自分の名前を書いた。計算は間違っていなかった。それでも家はなかった。",
+   "zh-CN": "{name}依次写下尾款、攒下的钱和能借到的钱。差了多少，数字出现在最下面。\n\n他在那个数字下面写了自己的名字。账没有算错。可房子还是没有。",
+   "zh-TW": "{name}依次寫下尾款、存下的錢和能借到的錢。差了多少，數字出現在最下面。\n\n他在那個數字下面寫了自己的名字。帳沒有算錯。可房子還是沒有。"
+  },
+  "/choices/2/result_text": {
+   "ko": "{name}은 통지서를 뒤집고, 빈 면에 도와준 사람들의 이름을 한 사람씩 적었다. 자기 이름은 맨 마지막에 썼다.\n\n잃은 돈은 돌아오지 않는다. 그래도 전화를 걸 수 있는 사람은 아직 있었다. {name}은 휴대폰을 들어 연락처를 열었다.",
+   "en": "{name} turned the notice over and, on the blank side, wrote the names of the people who had helped him, one at a time. He wrote his own name last.\n\nThe money he had lost wasn't coming back. Still, there were people he could call. {name} picked up his phone and opened his contacts.",
+   "ja": "{name}は通知書を裏返し、白い面に助けてくれた人たちの名前を一人ずつ書いた。自分の名前は最後に書いた。\n\n失った金は戻らない。それでも、電話をかけられる人はまだいた。{name}はスマホを取って連絡先を開いた。",
+   "zh-CN": "{name}把通知书翻过来，在空白的一面，把帮过自己的人的名字一个个写下来。自己的名字写在最后。\n\n亏掉的钱回不来了。可他还有能打电话的人。{name}拿起手机，打开了通讯录。",
+   "zh-TW": "{name}把通知書翻過來，在空白的一面，把幫過自己的人的名字一個個寫下來。自己的名字寫在最後。\n\n虧掉的錢回不來了。可他還有能打電話的人。{name}拿起手機，打開了通訊錄。"
+  }
+ },
+ "arc_final_countdown": {
+  "/choices/0/result_text": {
+   "ko": "{name}은 수첩의 빈 줄에 자기 이름을 천천히 적었다. 오래된 종이가 잉크를 조금씩 빨아들였다.\n\n앞장의 날짜와 이름은 지우지 않았다. 도와준 사람은 많았지만, 고른 건 자기였다.\n\n{name}은 펜을 내려놓고 잉크가 마를 때까지 기다렸다. 창밖의 불빛 몇 개가 그사이 꺼졌다.",
+   "en": "{name} slowly wrote his own name on the blank line. The old paper drank the ink a little at a time.\n\nHe didn't erase the dates and names on the earlier pages. There were many people who had helped him, but he was the one who had chosen.\n\n{name} set down the pen and waited for the ink to dry. A few of the lights outside went out in the meantime.",
+   "ja": "{name}は手帳の空いた行に、自分の名前をゆっくり書いた。古い紙が少しずつインクを吸い込んだ。\n\n前のページの日付と名前は消さなかった。助けてくれた人は多かったが、選んだのは自分だった。\n\n{name}はペンを置き、インクが乾くまで待った。その間に、窓の外の明かりがいくつか消えた。",
+   "zh-CN": "{name}在笔记本的空行里慢慢写下自己的名字。旧纸一点点吸进墨水。\n\n前面的日期和名字，他没有划掉。帮过他的人很多，可做选择的是他自己。\n\n{name}放下笔，等着墨水干。在这期间，窗外有几处灯光熄灭了。",
+   "zh-TW": "{name}在筆記本的空行裡，慢慢寫下自己的名字。舊紙一點一點吸進墨水。\n\n前面的日期和名字，他沒有畫掉。幫過他的人很多，可做選擇的是他自己。\n\n{name}放下筆，等墨水乾。在那段時間裡，窗外有幾處燈光熄滅了。"
+  },
+  "/choices/1/result_text": {
+   "ko": "{name}은 수첩에 적힌 이름 옆에 번 돈과 쓴 돈을 적었다. 시간을 내준 사람은 쓴 돈 쪽에 넣었다.\n\n다 적고 나니 누구 덕에 얼마를 벌었는지는 한눈에 보였다. 그날 무슨 얘기를 했는지는 어디에도 없었다.\n\n{name}은 마지막 줄에 자기 이름을 크게 쓰고 수첩을 덮었다.",
+   "en": "Beside each name in the notebook, {name} wrote what he had earned and what he had spent. People who had given him their time went on the spending side.\n\nWhen he was done, he could see at a glance how much he had made thanks to whom. What they had talked about that day wasn't written anywhere.\n\n{name} wrote his own name on the last line, large, and closed the notebook.",
+   "ja": "{name}は手帳の名前の横に、稼いだ金と使った金を書いた。時間を割いてくれた人は、使ったほうに入れた。\n\n書き終えると、誰のおかげでいくら稼いだのかは一目で分かった。その日に何を話したのかは、どこにもなかった。\n\n{name}は最後の行に自分の名前を大きく書いて、手帳を閉じた。",
+   "zh-CN": "{name}在本子上每个名字旁边，写下赚了多少、花了多少。为他花过时间的人，算在花的那一边。\n\n写完以后，靠谁赚了多少，一眼就看得出来。那天聊了些什么，哪儿都没有写。\n\n{name}在最后一行把自己的名字写得很大，合上了本子。",
+   "zh-TW": "{name}在本子上每個名字旁邊，寫下賺了多少、花了多少。為他花過時間的人，算在花的那一邊。\n\n寫完以後，靠誰賺了多少，一眼就看得出來。那天聊了些什麼，哪裡都沒有寫。\n\n{name}在最後一行把自己的名字寫得很大，闔上了本子。"
+  }
+ }
+}

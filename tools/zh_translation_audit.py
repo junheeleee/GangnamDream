@@ -844,7 +844,72 @@ RELATIONSHIP_SOURCE_NAMES = (
 # Optional brand spellings for exact Korean catalogue leaves, not a global
 # English allowlist. Chinese brand names remain valid; prose must still be
 # translated. Multiword names and their case are matched as whole tokens.
+# Fictional market brands are scoped to the complete Korean catalogue field.
+# In a longer field the brand may remain Latin, but the surrounding words must be translated.
+NEWS_BRAND_FRAGMENTS = {
+    "링크버스 AI 모델": ("Linkverse",),
+    "모아페이 창업자": ("MoaPay",),
+    "비트하우스 시세": ("Bithouse",),
+    "서치원 AI 칩": ("SearchOne",),
+    "에버마켓 자체 칩": ("EverMarket",),
+    "에버마켓 클라우드": ("EverMarket",),
+    "온누리 데이터센터": ("Onnuri",),
+    "원코인 거래소": ("OneCoin",),
+    "윈드코어 AI 비서": ("WindCore",),
+    "윈드코어 AI 비서 기업용": ("WindCore",),
+    "윈드코어 AI 인프라": ("WindCore",),
+    "코인마루 거래량": ("Coinmaru",),
+    "한성 AI 모델 2": ("Hanseong",),
+    "한성 AI 모델": ("Hanseong",),
+    "한성·해솔의 {topic} 공급 계약 — 수조원 빅딜 성사 임박": ("Hanseong", "Haesol"),
+}
 CATALOG_LATIN_ALIASES = {
+    **NEWS_BRAND_FRAGMENTS,
+    "그린셀": ("GreenCell",),
+    "누리 AI": ("Nuri AI",),
+    "누리배터리": ("Nuri Battery",),
+    "누리화학": ("Nuri Chemical",),
+    "다온뱅크": ("Daon Bank",),
+    "대양해운": ("Daeyang Shipping",),
+    "동해철강": ("Donghae Steel",),
+    "동해철강 IT": ("Donghae Steel IT",),
+    "동해철강홀딩스": ("Donghae Steel Holdings",),
+    "라이드원": ("RideOne",),
+    "링크버스": ("Linkverse",),
+    "링크버스 코리아": ("Linkverse Korea",),
+    "모아페이": ("MoaPay",),
+    "바로마켓": ("Baro Market",),
+    "별빛게임즈": ("Byeolbit Games",),
+    "블루칩스": ("BlueChips",),
+    "비트하우스": ("Bithouse",),
+    "새벽장": ("Saebyeok Market",),
+    "서치원": ("SearchOne",),
+    "서치원 AI": ("SearchOne AI",),
+    "서치원 AI 울트라": ("SearchOne AI Ultra",),
+    "서치원 코리아": ("SearchOne Korea",),
+    "쉼표스테이": ("Shumpyo Stay",),
+    "스트림박스": ("StreamBox",),
+    "아크칩": ("ArcChip",),
+    "에버마켓": ("EverMarket",),
+    "온누리": ("Onnuri",),
+    "온누리 AI": ("Onnuri AI",),
+    "온누리 AI 2": ("Onnuri AI 2",),
+    "윈드코어": ("WindCore",),
+    "창공홀딩스": ("Changgong Holdings",),
+    "코어디자인": ("CoreDesign",),
+    "코인게이트": ("Coingate",),
+    "코인마루": ("Coinmaru",),
+    "타고카": ("Tago Car",),
+    "하늘방산": ("Haneul Defense",),
+    "한강금융": ("Hangang Financial",),
+    "한끼배달": ("Hankki Delivery",),
+    "한빛중공업": ("Hanbit Heavy Industries",),
+    "한성바이오": ("Hanseong Bio",),
+    "한성배터리": ("Hanseong Battery",),
+    "한울바이오": ("Hanul Bio",),
+    "해솔반도체": ("Haesol Semiconductor",),
+    "해솔에너지": ("Haesol Energy",),
+    "해오름솔라": ("Haeoreum Solar",),
     "LG에너지솔루션": ("LG Energy Solution",),
     "구글": ("Google",), "구글 코리아": ("Google",),
     "구글 TPU": ("Google TPU",),
@@ -898,7 +963,7 @@ CATALOG_LATIN_ALIASES = {
 }
 CATALOG_LATIN_ONLY = {
     source: forms for source, forms in CATALOG_LATIN_ALIASES.items()
-    if source not in {
+    if source not in NEWS_BRAND_FRAGMENTS and source not in {
         "구글 코리아", "메타 코리아", "아마존 커스텀 칩", "오르카 AI 서버 메모리",
         "삼성 AI 시설", "깃허브 이력서", "성원아파트", "잠실 한빛단지",
         "개포 그린단지", "목동 한빛타운", "상계 그린타운", "압구정 리버타운",
@@ -1438,6 +1503,11 @@ def _terminology_errors(lang: str, source: str, target: str, *, key: str = "") -
         ("카페의 남자", "cafe_man", "카페의 남자"),
     )
     for korean, term_key, label in requirements:
+        # The market topic is a company. Keep the river and 한강제일금융 regional.
+        if term_key == "han_river" and key.startswith("catalog:news:") and source == "한강금융":
+            if target != "Hangang Financial":
+                errors.append("한강금융 must use Hangang Financial in the market catalogue")
+            continue
         expected = str(terms[term_key])
         if (korean == "월세" and lang == "zh-CN" and key.endswith(":selected:sangchul_ledger")
                 and "월세, 식비, 교통비" in source and "房租、饭钱、交通费" in target):
@@ -22179,6 +22249,16 @@ def run_self_test(
 
     # Exact Korean-source catalogue names are not permission for unrelated
     # English prose or for deleting the noun around an allowed brand token.
+    for lang in LANGUAGES:
+        for key, source, target, ok in (
+            ("catalog:news:news_037:/news/news_037/topics/2", "한강금융", "Hangang Financial", True),
+            ("catalog:news:news_037:/news/news_037/topics/2", "한강금융", "Hangang", False),
+            ("catalog:news:news_037:/news/news_037/topics/2", "한강", "Hangang Financial", False),
+            ("events:walk:/description", "한강을 건넜다.", "Hangang Financial", False),
+        ):
+            cases += 1
+            if bool(_terminology_errors(lang, source, target, key=key)) == ok:
+                failures.append(f"news issuer and river confused: {lang} {source} {target}")
     for source, forms in CATALOG_LATIN_ALIASES.items():
         for phrase in forms:
             cases += 1
@@ -22195,6 +22275,7 @@ def run_self_test(
                 if not _untranslated_english_errors(source + " 파일", phrase, catalog=True):
                     failures.append(f"catalogue brand escaped exact-source boundary: {source}:{phrase}")
     for source, target in (
+        ("에버마켓 자체 칩", "EverMarket"), ("모아페이 창업자", "MoaPay"),
         ("구글 코리아", "Google"), ("깃허브 이력서", "GitHub"),
         ("네이버 데이터센터", "NAVER"), ("피벗 커뮤니티", "Pivot"),
         ("삼성 가우스2", "Gauss 2"), ("토스 이승건", "Toss"),

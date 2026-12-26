@@ -1,0 +1,41 @@
+{
+ "year_five_choices": {
+  "autumn_team0": {
+   "ko": "도서관에서 창업하고 첫 돈이 들어온 날 얘기를 했다. 월급날보다 내 몫부터 계산했다고, 이름까지 밝히고 녹음했다.",
+   "en": "At the library I talked about our first payment. I said, under my own name, that I'd counted my share before payday.",
+   "ja": "図書館で、起業して最初の入金の話をした。給料日より先に自分の取り分を計算したと、実名で録音した。",
+   "zh-CN": "在图书馆，我讲了创业后第一笔进账的事。发薪日还没想，就先算了自己那份。这话我用真名录了下来。",
+   "zh-TW": "在圖書館，我講了創業後第一筆進帳的事。發薪日還沒想，就先算了自己那份。這話我用本名錄了下來。"
+  },
+  "autumn_team1": {
+   "ko": "첫 입금 얘기를 이름 없이 써 냈다. 그 뒤로 달력에 돈 받을 날과 줄 날을 다른 색으로 칠한다.",
+   "en": "I wrote about our first payment without giving my name. Now I mark money in and money out in two colors.",
+   "ja": "最初の入金の話を、名前を出さずに書いた。それからは、金が入る日と払う日を違う色で塗っている。",
+   "zh-CN": "第一笔进账的事，我匿名写了下来。从那以后，收钱的日子和付钱的日子，我在日历上涂成两种颜色。",
+   "zh-TW": "第一筆進帳的事，我匿名寫了下來。從那以後，收錢的日子和付錢的日子，我在月曆上塗成兩種顏色。"
+  },
+  "autumn_changed1": {
+   "ko": "토요일에 같이 나가기로 한 약속이 없어졌다. 알람을 끄고 다시 누웠다.",
+   "en": "Our Saturday plans fell through. I turned off the alarm and went back to bed.",
+   "ja": "土曜に一緒に出かける約束がなくなった。アラームを止めて、また横になった。",
+   "zh-CN": "周六一起出门的约定取消了。我关掉闹钟，又躺了回去。",
+   "zh-TW": "週六一起出門的約定取消了。我關掉鬧鐘，又躺了回去。"
+  }
+ },
+ "life_review": {
+  "loss0": {
+   "ko": "돈을 잃은 날, 알람만 맞추고 누웠다. 얼마를 잃었는지 며칠은 계속 생각날 것 같다.",
+   "en": "The day I lost the money, I just set my alarm and lay down. That amount will be on my mind for days.",
+   "ja": "金を失った日、目覚ましだけかけて横になった。いくら失ったのか、何日かは頭から離れそうにない。",
+   "zh-CN": "赔了钱的那天，我只定了闹钟就躺下了。赔了多少，恐怕好几天都会想着。",
+   "zh-TW": "賠了錢的那天，我只設了鬧鐘就躺下了。賠了多少，恐怕好幾天都會想著。"
+  },
+  "repay0": {
+   "ko": "그날은 알림을 끄고 쉬었다. 가끔 다시 켜고 싶어진다.",
+   "en": "I turned off the alerts that day and rested. Sometimes I still want them back on.",
+   "ja": "あの日は通知を切って休んだ。ときどき、また入れたくなる。",
+   "zh-CN": "那天我关掉通知，休息了。有时还想再打开。",
+   "zh-TW": "那天我關掉通知，休息了。有時還想再打開。"
+  }
+ }
+}
