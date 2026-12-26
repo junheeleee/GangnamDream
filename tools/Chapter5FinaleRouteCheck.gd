@@ -1660,6 +1660,8 @@ func _check_father_trace_receipt_audio_alignment() -> void:
 						continue
 					var expected_result_counts: Array[int] = [2, 1, 2]
 					if life == "passed":
+						# The question is written first, then folded behind the contact record.
+						expected_result_counts[1] = 2
 						expected_result_counts[2] = 1
 					var result_sources: Array = []
 					for choice_index in range(choices.size()):

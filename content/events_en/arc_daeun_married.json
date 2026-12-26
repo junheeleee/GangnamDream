@@ -68,10 +68,10 @@
   {
     "id": "arc_daeun_final_choice_kitchen",
     "title": "The Kitchen Rhythm",
-    "description": "Daeun had asked about the scallions. She was waiting for an answer.\n\n{name} remembered her hand coming to a stop on the first page. She’d stamped it without turning to the rest. The sheet in front of him now was a different one.\n\n\"Minjun?\"\n\"Yeah. Put them in.\"\n\nThat answer was easy. Only the answer at the contract remained.",
+    "description": "Daeun had asked about the scallions. She was waiting for an answer.\n\n{name} remembered her hand coming to a stop on the first page. She’d stamped it without turning to the rest. The sheet in front of him now was a different one.\n\n\"Minjun?\"\n\"Yeah. Put them in.\"\n\nThe scallions were easy to answer. The paper in front of him wasn’t.",
     "choices": [
       {
-        "text": "Go back to the contract waiting on the table.",
+        "text": "Look back at the contract.",
         "result_text": "The knife resumed its rhythm. {name} picked up the pen."
       }
     ]
@@ -94,11 +94,11 @@
     "choices": [
       {
         "text": "Put the pen down. \"Daeun, let's just... get there a little later.\"",
-        "result_text": "Daeun came out of the kitchen. \"What'd you say?\"\n\"Nothing. The rolled omelet smells good.\"\n\nThe shortcut went in the trash that night.\nGangnam would come honestly, or it wouldn't come at all.\nEither way, he wasn't trading it for the person making dinner in the kitchen."
+        "result_text": "Daeun came out of the kitchen. \"What'd you say?\"\n\"Nothing. The rolled omelet smells good.\"\n\nThat night {name} tore up the contract and threw it away.\nIf this was how he got to Gangnam, he wouldn't be able to look Daeun in the eye. Even if he got there late, even if he never did, he wanted to keep having dinner with her like this."
       },
       {
         "text": "Sign it. Trust the numbers one more time.",
-        "result_text": "He signed. When he set the pen down, the page slowly settled flat against the desk.\n\nIt did not take Daeun long to learn the truth. A few days later, she spread a copy of the contract across the dining table. Dinner sat untouched and cold.\n\n\"...When did you start seeing me as paperwork?\"\n\n{name} opened his mouth, then closed it. He tried to choose a date, but first came all the nights he had postponed an answer and all the mornings he had calculated alone.\n\nDaeun watched his face for a long time. Still, she did not cry. She looked like someone who had been crying in pieces for years, never enough at once for him to notice.\n\nShe took her seal from the drawer and pressed it onto the last page of the agreement ending their life together.\n\nThe sound was short and dry. Softer than the knife stopping in the kitchen, and clear enough that nothing could be taken back."
+        "result_text": "He signed. In the kitchen, Daeun was scooping the rice.\n\nIt didn't take her long to find out. A few days later, she spread a copy of the contract across the dining table. Dinner sat untouched and cold.\n\n\"...When did you start seeing me as paperwork?\"\n\n{name} opened his mouth, then closed it. He tried to think when it had started. There had been too many nights when he'd almost told her and gone to sleep instead.\n\nDaeun looked at his face for a long time. She didn't cry. It was as if she'd been crying for years already, a little at a time, never enough for him to notice.\n\nShe took her seal out of the drawer and stamped the last page of the divorce agreement.\n\nIt made a short, dry sound, much quieter than the knife stopping in the kitchen."
       },
       {
         "text": "Pen still in hand, think of the post-it in the drawer",

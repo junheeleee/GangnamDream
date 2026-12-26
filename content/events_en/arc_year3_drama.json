@@ -478,8 +478,8 @@
       ]
     },
     "choices": [
-      {"text": "Write only the verified difference between the two name fields", "result_text": "{name} took out a sheet of paper. He wrote “Guarantor” and copied his father’s name beside it. On the same line he copied the name field from the meeting papers exactly as it appeared.\n\nHe hadn’t added a mark to either document. He laid his sheet between them, leaving a finger’s width on each side so the pages didn’t overlap."},
-      {"text": "Fold one unasked question beside the final-contact record", "result_text": "On a small sheet, {name} wrote, ‘What did you trust when you put down your name?’ Beneath it he added only the act he had chosen at the four-person meeting and its date. He folded the sheet behind the final-contact record, hiding the question while leaving the date in view."},
+      {"text": "Copy the names from both documents side by side onto one sheet", "result_text": "{name} took out a sheet of paper. He wrote “Guarantor” and copied his father’s name beside it. On the same line he copied the name field from the meeting papers exactly as it appeared.\n\nHe hadn’t added a mark to either document. He laid his sheet between them, leaving a finger’s width on each side so the pages didn’t overlap."},
+      {"text": "Write down what he never got to ask Dad and tuck it behind the last contact record", "result_text": "On a small sheet {name} wrote, ‘What made you trust them enough to sign?’ Below it he put the date the four of them had met and what he had done that day.\n\nHe folded the sheet in half and tucked it behind the last contact record. There was no one to answer, so he left no space for one."},
       {"text": "Put the medicine bag, the contact record, and the meeting papers into one envelope in date order", "result_text": "{name} wrote down the capture times of the medicine-bag photo, final-contact record, and meeting copy. He placed a divider between each item and closed the clear file. Only the oldest date and today's date remained side by side on its cover."}
     ]
   },

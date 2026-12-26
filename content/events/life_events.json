@@ -4320,7 +4320,7 @@
   {
     "id": "jeongseon_big_loss_bus",
     "title": "귀가 버스",
-    "description": "정선 카지노에서 나왔다.\n\n버스를 탔다.\n창문 밖으로 산이 흐른다.\n\n오늘 날린 돈을 머릿속으로 계산한다.\n그 숫자를 계속 다시 센다.\n\n다를 것도 없다. 결국 같은 숫자다.",
+    "description": "정선 카지노에서 나왔다.\n\n버스를 탔다. 창밖으로 산이 지나갔다.\n\n{name}은 들고 온 돈에서 남은 돈을 뺐다. 혹시 잘못 셌나 싶어서 처음부터 다시 뺐다.\n\n몇 번을 해 봐도 잃은 돈은 그대로였다.",
     "category": "gambling",
     "background": "jeongseon_casino_exterior",
     "paragraph_backgrounds": ["jeongseon_casino_exterior", "intercity_coach_window", "intercity_coach_window", "intercity_coach_window"],
@@ -4347,7 +4347,7 @@
         "flags": [],
         "follow_up_event": "",
         "result_paragraph_backgrounds": ["intercity_coach_window", "intercity_coach_window", "intercity_coach_window"],
-        "result_text": "그렇게 결론 내렸다.\n\n어느 정도는 믿어지기도 했다.\n완전히는 아니었지만.\n\n버스가 터미널에 도착할 때까지 {name}은 폰을 꺼내지 않았다."
+        "result_text": "놀다 온 값이라고 치기로 했다. 영화를 보고 밥을 먹어도 돈은 드니까.\n\n그렇게 생각하니 좀 나았다. 영화를 보면서 이만큼 써 본 적은 없었지만.\n\n버스가 터미널에 도착할 때까지 {name}은 휴대폰을 꺼내지 않았다."
       },
       {
         "text": "다시는 안 간다. 진짜로.",
@@ -4360,14 +4360,14 @@
         ],
         "follow_up_event": "",
         "result_paragraph_backgrounds": ["intercity_coach_window", "intercity_coach_window", "intercity_coach_window"],
-        "result_text": "그 말이 얼마나 유지될지는 모른다.\n\n하지만 지금 이 순간만큼은 진심이었다.\n\n버스가 출발했다. {name}은 눈을 감았다.\n산을 넘어가는 내내 잠이 오지 않았다."
+        "result_text": "며칠이나 갈지는 {name}도 몰랐다. 그래도 지금은 진심이었다.\n\n의자를 뒤로 젖히고 눈을 감았다.\n\n산을 다 넘어갈 때까지 잠은 오지 않았다."
       }
     ]
   },
   {
     "id": "jeongseon_big_win_urge",
     "title": "한 번만 더",
-    "description": "오늘 딴 돈이 지갑 안에 있다.\n\n집으로 가는 길인데 발이 안 떨어진다.\n\n오늘 운이 좋았다.\n그리고 운이 좋을 때는 계속 좋은 법이다.\n적어도 지금 이 순간, {name}의 머릿속은 그렇게 말하고 있었다.",
+    "description": "오늘 딴 돈이 지갑에 들어 있었다. 지갑이 잘 안 접혔다.\n\n집에 가려고 나왔는데 발이 안 떨어졌다. 오늘은 뭘 해도 되는 날 같았다. 이런 날이 또 언제 올까.\n\n{name}은 셔틀 타는 쪽을 봤다가 다시 입구 쪽을 봤다.",
     "category": "gambling",
     "background": "jeongseon_casino_entrance",
     "rarity": "uncommon",
@@ -4403,7 +4403,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "발을 돌렸다.\n\n쉬운 결정이 아니었다.\n\n오늘의 {name}은, 적어도 이 판단 하나만큼은 잘했다.\n집에 가는 길이 가볍게 느껴졌다."
+        "result_text": "{name}은 셔틀 쪽으로 걸었다. 몇 걸음 가다 뒤를 돌아봤다.\n\n자리에 앉아서 지갑을 열어 봤다. 돈은 그대로 있었다. 버스가 출발하고 나서야 어깨에 힘이 빠졌다."
       }
     ]
   },
