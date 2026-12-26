@@ -250,6 +250,9 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	if conditions.get("daeun_photo_ready", false) and not VISITS.daeun_photo_ready(facts.week):
 		return false
+	# A preview may fall in the month after a return from Busan.
+	if conditions.get("has_local_partner", false) and VISITS.local_partner(facts.week).is_empty():
+		return false
 	if conditions.get("unless_daeun_ended", false) and VISITS.daeun_ended():
 		return false
 	if conditions.get("unless_sangchul_closed", false) and VISITS.any_flag(VISITS.SANGCHUL_CLOSED, flags):
@@ -290,6 +293,8 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 	if conditions.has("min_human_weeks") and GameState.human_weeks_total < conditions.min_human_weeks:
 		return false
 	if conditions.has("max_human_weeks") and GameState.human_weeks_total > conditions.max_human_weeks:
+		return false
+	if conditions.has("min_money_week_lead") and GameState.money_weeks_total - GameState.human_weeks_total < conditions.min_money_week_lead:
 		return false
 	if conditions.has("min_investment_skill") and GameState.investment_skill < conditions.min_investment_skill:
 		return false

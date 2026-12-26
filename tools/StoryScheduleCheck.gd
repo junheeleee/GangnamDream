@@ -69,6 +69,7 @@ func _ready() -> void:
 	_check_third_year_returns()
 	_check_late_year_reactions()
 	_check_third_year_reactions()
+	_check_fourth_year_reactions()
 	_check_first_and_busan_calls()
 	_check_jiyeon_seoul()
 	_check_paper_cup()
@@ -2680,6 +2681,72 @@ func _check_third_year_reactions() -> void:
 	GameState.money_weeks_total = prior_money
 	GameState.human_weeks_total = prior_human
 	GameState.deferred_events = prior_pending
+
+
+func _check_fourth_year_reactions() -> void:
+	const SLOT := "late_year_reactions"
+	const BILL := "arc_y4_network_bill"
+	const TALK := "arc_y4_marriage_talk"
+	const TIME := "arc_y4_folded_time"
+	var prior_flags := GameState.flags
+	var prior_cast := GameState.cast
+	var prior_log := GameState.event_log
+	var prior_facts := GameState.story_facts
+	var prior_money := GameState.money_weeks_total
+	var prior_human := GameState.human_weeks_total
+	var prior_streak := GameState.grind_streak_weeks
+	var prior_turn: int = GameState.turn
+	GameState.turn = 176
+	GameState.cast = {}
+	GameState.event_log = []
+	GameState.story_facts = {"scenes":{}}
+	GameState.money_weeks_total = 55
+	GameState.human_weeks_total = 15
+	GameState.grind_streak_weeks = 4
+	var flags := {"entered_network":true, "sangchul_truth_known":true, "daeun_romance_started":true}
+	GameState.flags = flags
+	var rows: Array = SCHEDULE.TABLE.data.slots[SLOT].duplicate(true)
+	rows.reverse()
+	_expect(SCHEDULE.pick(SLOT, 169, flags), "", "before the business card")
+	_expect(SCHEDULE.pick(SLOT, 170, flags), BILL, "the card survives learning the truth")
+	_expect(SCHEDULE.select(rows, 188, flags), BILL, "card first when all three match")
+	_expect(SCHEDULE.pick(SLOT, 189, flags), "", "late reactions end before the year closes")
+	flags.arc_y4_network_bill_seen = true
+	_expect(SCHEDULE.pick(SLOT, 174, flags), "", "not yet time to talk")
+	_expect(SCHEDULE.pick(SLOT, 175, flags), TALK, "local Daeun")
+	_expect(SCHEDULE.select(rows, 188, flags), TALK, "relationship before time")
+	for blocker in ["daeun_married", "daeun_ended", "arc_daeun_hometown_1_seen", "arc_y4_marriage_talk_seen"]:
+		flags[blocker] = true
+		_expect(SCHEDULE.pick(SLOT, 178, flags), "", "no conversation or early reflection: " + blocker)
+		_expect(SCHEDULE.pick(SLOT, 179, flags), TIME, "reflection still available: " + blocker)
+		flags.erase(blocker)
+	flags.clear()
+	_expect(SCHEDULE.pick(SLOT, 175, flags), "", "no partner")
+	flags.jiyeon_romance_started = true
+	_expect(SCHEDULE.pick(SLOT, 175, flags), TALK, "local Jiyeon")
+	flags.arc_jiyeon_year4_call_seen = true
+	_expect(SCHEDULE.pick(SLOT, 175, flags), "", "call from Busan")
+	GameState.event_log = [{"event_id":"arc_jiyeon_year5_return", "turn":176, "choice_index":0}]
+	_expect(SCHEDULE.pick(SLOT, 176, flags), "", "old log still in the month of the return")
+	_expect(SCHEDULE.pick(SLOT, 177, flags), TALK, "preview checks the requested week")
+	_expect(SCHEDULE.pick(SLOT, 193, flags), "", "leave year five to the separate catch-up")
+	flags.jiyeon_left = true
+	GameState.grind_streak_weeks = 3
+	_expect(SCHEDULE.pick(SLOT, 179, flags), TIME, "exactly forty weeks ahead without a streak")
+	GameState.human_weeks_total = 16
+	_expect(SCHEDULE.pick(SLOT, 179, flags), "", "neither threshold")
+	GameState.grind_streak_weeks = 4
+	_expect(SCHEDULE.pick(SLOT, 188, flags), TIME, "four weeks even without the lead")
+	flags.arc_y4_folded_time_seen = true
+	_expect(SCHEDULE.pick(SLOT, 188, flags), "", "already reflected")
+	GameState.flags = prior_flags
+	GameState.cast = prior_cast
+	GameState.event_log = prior_log
+	GameState.story_facts = prior_facts
+	GameState.money_weeks_total = prior_money
+	GameState.human_weeks_total = prior_human
+	GameState.grind_streak_weeks = prior_streak
+	GameState.turn = prior_turn
 
 
 func _check_third_year_returns() -> void:

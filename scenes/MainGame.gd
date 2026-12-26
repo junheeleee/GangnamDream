@@ -9495,22 +9495,6 @@ func _next_arc_id(
 	var late_reaction := STORY_SCHEDULER.pick("late_year_reactions", t, f)
 	if not late_reaction.is_empty():
 		return late_reaction
-	# Zone C (Y4 후반: 균열) — 스파인 구멍 t177~187
-	if t <= 188:
-		# C3 — 네트워크의 정산 (입구: t170~)
-		if t >= 170 and f.get("entered_network", false) \
-				and not f.get("arc_y4_network_bill_seen", false):
-			return "arc_y4_network_bill"
-		# C2 — 결혼 이야기 (중반: t175~)
-		if t >= 175 and VISITS.local_partner(t)!="" \
-				and not f.get("daeun_married", false) \
-				and not f.get("arc_y4_marriage_talk_seen", false):
-			return "arc_y4_marriage_talk"
-		# C1 — 시간을 접어 달려온 자의 거울 (구멍 한복판: t179~ — 피날레 직전이 제자리)
-		if t >= 179 and (GameState.grind_streak_weeks >= 4 \
-				or (GameState.money_weeks_total - GameState.human_weeks_total >= 40)) \
-				and not f.get("arc_y4_folded_time_seen", false):
-			return "arc_y4_folded_time"
 
 	# ── 첫 키스 (고백과 분리된 별도 비트 — 데이트 2회 이후 어색기의 끝) ──
 	# 최하위 우선순위: 턴 임계가 없어 다른 아크를 굶기지 않고 조용한 주에 발화.
