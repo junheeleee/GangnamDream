@@ -95,7 +95,7 @@
 
 [활성 L3 검수 대기 행 이어보기](CODEX_QUEUE_L3_PENDING.md) <!-- queue-index-include -->
 
-| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [x] [병동 통화 이름과 첫해 Mac .3](queue_archive/ORDER-731-TITLES.md) |
+| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [~] [4년 차 명함과 결혼 이야기, 접어둔 시간](queue_archive/ORDER-731-TITLES.md) |
 
 ### legacy V2 보존선과 본편 M07~M60 관리선
 
