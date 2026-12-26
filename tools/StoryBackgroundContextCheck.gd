@@ -421,8 +421,8 @@ const W234_SUMMIT := "arc_y5_general_pre_ending_summit_exact"
 const W234_OFFICE := "realestate_office_night"
 const W234_BOULEVARD := "gangnam_boulevard_winter_dusk"
 const W234_DOOR := {
-	"ko": "유리문이 등 뒤에서", "en": "The glass door eased shut", "ja": "背後でガラス戸が",
-	"zh-CN": "玻璃门在背后", "zh-TW": "玻璃門在背後",
+	"ko": "유리문이 등 뒤에서", "en": "The glass door", "ja": "背中でガラス戸が",
+	"zh-CN": "玻璃门在身后", "zh-TW": "玻璃門在身後",
 }
 const M14_EXIT_LINE := {
 	"ko": "은행을 나설 때", "en": "left the bank,", "ja": "銀行を出る",
