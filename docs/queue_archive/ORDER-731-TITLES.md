@@ -2503,7 +2503,15 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 - `arc_y4_marriage_talk`의 `/description_if_known/jiyeon_romance_started` 마지막 문단. 이관 전 `romance_jiyeon_s01` 197주 선택 화면의 대화 기록에서 지연이 “강남 다음은 뭐야?”라고 묻자 “거기에 다은의 이름은 없었다.”가 이어졌다. 지연과 연애 중이며 다은과 연애한 기록은 없다.
 - 한국어, 영어, 일본어, 간체, 번체 모두 지연판의 마지막 문단이 다은판과 같다. 지연판의 계획표에서 빠진 이름만 지연으로 맞춰 달라. 다은판과 공통 본문, 두 답, 지연 말투표와 결말 회수는 보존한다. `batch47/replay-facts.log`와 `old-verified/slots/197-arc_y4_marriage_talk.save`에서 확인할 수 있다.
 
-### 2026-12-26 [~] 착수 · 드문 장면 여덟 편과 앞 묶음 대조
+### 2026-12-26 [x] 드문 장면 여덟 편과 앞 묶음 대조
 
 - e7dbf5735의 18번 원고와 인용 두 곳이 이미 본편과 일치하는지 확인한 뒤 19번 원고 29칸을 다섯 언어에 적용한다. 234주 회상 표시와 3년 차 아버지의 전화 세 갈래, 선택 순서와 효과를 대조한다.
 - 대상은 다섯 언어의 arc_midgame, arc_pre_ending, arc_events, arc_drama, arc_chapter_themes, arc_daeun_married와 content/meta의 scene_presuppositions, full_game_localization, release_content_inventory, tools/full_game_volume_baseline.json, docs/CONTENT_RATING_INVENTORY.md 및 진행 기록이다.
+
+#### 교정 18·19 결과와 주간 점검
+
+1. [이관 47 검사](https://github.com/junheeleee/GangnamDream/actions/runs/51915252997)가 통과한 d248b88a9에 18번 다섯 장면 17칸과 직업 장면 인용 둘이 이미 들어 있었다. e7dbf5735와 다섯 언어로 대조하고 19번 여덟 장면 29칸과 아버지 전화 인용 둘을 추가했다. 총 230개 문구와 인용 네 곳이 일치한다.
+2. 선택 순서와 효과, 조건, 금액, 옛 장면 `arc_pre_ending_summit`은 그대로다. 번역 원장 87칸을 갱신하고 분량과 등급 검토 목록을 다시 계산했다. 병동에서 연락을 기다리는 글에서 ‘사망’이 빠져 공포 검색 후보만 129건에서 128건이 됐다.
+3. 112주에 병원에 못 갔다고 말하고 전화를 끊은 뒤에는 통화 표시를 닫는다. 다섯 언어에서 연락 방법 셋과 답 셋을 조합한 45건을 저장 복원까지 확인했다. 234주에는 229주의 답이 `[[c5read:0]]` 자리에 들어가는지 실제 표시 문단까지 대조하는 검사를 추가했다.
+4. 한국어 외 네 언어에서 유리문이 닫히는 문장에 배경과 거리 소리가 바뀌는 시점을 맞췄다. 240주에는 수첩에 순자산을 적는 동작 뒤에 결과를 검사한다. 펜 소리 일곱 곳과 뒤따르는 서명 문구 세 곳을 맞추고 다섯 언어의 두 선택 모두 확인했다.
+5. Godot 화면 구성 검사에서 19번 145가지 경우의 본문과 결과 885쪽을 1280×800으로 확인했다. 234·240주에 앞선 선택을 불러온 40건이 포함된다. 관련 검사 146개 통과. 근거는 `build/schedule731/rare119`의 `verified.log`, `run2/stdout`, `call.log`, `post/run_story_background_context_check.py`, `ink2.log`, `impact-receipts.json`이다. 새 정본 규칙은 없다.

@@ -2,7 +2,7 @@
 
 ## 2026-12-26
 
-- [지연·교정·성명·Mac .3·이관 42~47](queue_archive/ORDER-731-TITLES.md)
+- [교정 17~19·Mac .3·이관 42~47](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-25
 
