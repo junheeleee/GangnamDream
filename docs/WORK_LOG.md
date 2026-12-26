@@ -2,7 +2,7 @@
 
 ## 2026-12-26
 
-- [지연 분양·Mac .1·이관 42~46](queue_archive/ORDER-731-TITLES.md)
+- [지연·교정·Mac .2·이관 42~46](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-25
 
