@@ -2599,3 +2599,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
     - `arc_daeun_money_gap` → `callback_told_daeun_investing_echo`
 
 </details>
+
+### 2026-12-26 [~] 착수 · 이관 48 · 민서의 첫 만남과 재회
+
+- 다은의 고향 방문 다음, 지연 아버지의 서류 앞에 민서의 145주 첫 만남과 160주 재회를 둔다. 좁은 방을 지난 뒤 200주부터 자산과 계약 경로를 보는 민서의 두 후속 장면은 이번에 옮기지 않는다.
+- 만지는 파일은 content/meta/story_schedule.json, scenes/MainGame.gd, tools/story_schedule.py, tools/event_graph.py, tools/StoryScheduleCheck.gd 및 진행 기록이다. 기존 판정기와 모의 진행에서 같은 조건을 쓸 수 있는지 확인한다. 앞뒤 우선순위, 미리 보기와 예약, 주차별 사건 순서 및 옛 저장을 비교한다.
