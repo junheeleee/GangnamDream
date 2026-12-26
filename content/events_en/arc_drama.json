@@ -137,15 +137,15 @@
   {
     "id": "arc_sangchul_mirror_receipt",
     "title": "Which One to Turn Over",
-    "description": "The message from the ward asked the guardian to call. Sangchul did not try to read it, but he kept one finger on the business card for tomorrow's meeting, lying between the screen and {name}.\n\n\"These are the people I'm seeing tomorrow morning. Move now and there will be a share for you too.\"\n\nWhatever {name} had said about being alike, the hospital number and the next deal's number now occupied the same table. Saying he would handle both was not a choice.",
+    "description": "It was a message from the ward, asking the guardian to call. Sangchul didn't look at it. He took out a business card, laid it beside the phone, and kept one finger on it.\n\n\"These are the people I'm seeing tomorrow morning. Get in now and there'll be a share for you too.\"\n\nIf he called the ward, the evening was over. {name} looked from the phone to the card. Sangchul waited, his finger still on it.",
     "choices": [
       {
-        "text": "Leave the phone face up, call the ward, and slide the next meeting's card back to Sangchul",
-        "result_text": "{name} left the screen face up where Sangchul could see it and pressed call on the ward number. While the line rang, he slid the card for tomorrow's meeting back toward Sangchul.\n\n\"I'm done for tonight.\"\n\nSangchul did not stop him. He only took back the card. When the ward answered, {name} stepped outside the tent to somewhere quiet and said, \"This is {name}, his guardian.\" Instead of an explanation of why he was different, an empty seat remained at the table."
+        "text": "Give the card back to Sangchul and call the ward",
+        "result_text": "{name} pressed call and, while it rang, slid the card back to Sangchul.\n\n\"I'm done for tonight.\"\n\nSangchul didn't stop him. He just put the card away. When the ward picked up, {name} stepped outside the tent. \"Yes, this is {name}. I'm his guardian.\" When he looked back after the call, Sangchul was pouring himself what was left of the bottle."
       },
       {
-        "text": "Turn the phone face down, take the card for the next meeting, and order another drink",
-        "result_text": "{name} turned the phone over so the ward number disappeared. He pulled the card from beneath Sangchul's finger, put it in his pocket, and ordered another drink.\n\n\"What time tomorrow?\"\n\nSangchul wrote down a time and two names. The phone buzzed once more, but neither man turned it over. The compliment about being alike was no longer a sentence."
+        "text": "Turn the phone face down and take the card",
+        "result_text": "{name} turned the phone face down. He pulled the card out from under Sangchul's finger, put it in his pocket, and ordered another drink.\n\n\"What time tomorrow?\"\n\nSangchul wrote down a time and two names. The phone buzzed once more. They both heard it, and neither of them turned it over."
       }
     ]
   },

@@ -490,19 +490,19 @@
   {
     "id": "arc_opp_sangchul_realty",
     "title": "Sangchul's Call",
-    "description": "A call from Im Sangchul after a long time.\n\n'Minjun, I heard you've saved up some seed money. Something just came up.'\n\nA villa right before redevelopment. The owner in a rush, listed well below market.\nSangchul had held it through his contacts.\n\n'If the redevelopment is confirmed within a year, you're looking at double. If not — it sits.\nThirty years in this business, I think this one has decent odds.\nBut it's your call. I'm not recommending or warning.'\n\nA significant portion of current funds. Not a gamble — but not safe either.",
+    "description": "Sangchul called for the first time in a while.\n\n\"I hear you've saved up some seed money. Something just came up.\"\n\nIt was a unit in a low-rise due for redevelopment. The owner needed cash in a hurry and was asking well below market.\nSangchul had got to it first, through someone he knew.\n\n\"If the redevelopment's confirmed within a year, you're looking at double. If not... well, your money's tied up.\nI've been in this business thirty years, and I think this one's got a good chance.\nBut it's your call. I'm not telling you to, and I'm not telling you not to.\"\n\nWith the phone still at his ear, {name} went over what he had. Signing would take a big part of it all at once.",
     "choices": [
       {
         "text": "Trust him — trust Sangchul's thirty years.",
-        "result_text": "Stamped the contract with Sangchul.\nHe pats the shoulder. 'Good. Now waiting is the work.'\nReal estate is different from stocks. Slower — but heavier.\nWhatever happens, {name} got on the board for the first time."
+        "result_text": "He sat down beside Sangchul and stamped the contract.\nSangchul patted {name} on the shoulder. \"Good. From here on, the job is waiting.\"\nAt home he unfolded the contract again. With stocks, he could sell the same day if he got nervous. Not with this."
       },
       {
         "text": "Put in only a little — don't get greedy.",
-        "result_text": "'Not overextending is right.' Sangchul nods.\nHalf confidence, half bet.\n{name} decided to stake only what fits in the bucket. That's how you last."
+        "result_text": "\"Right not to stretch yourself.\" He heard paper turning on the other end.\n{name} jotted down how much he could lose and still get through next month. That was the only number he read out to Sangchul."
       },
       {
         "text": "Pass — protect the money for now.",
-        "result_text": "'...All right. It's your money. Being careful is a skill too.'\nSangchul wasn't disappointed. If anything, he approved of the caution.\nThere would be other chances. They just wouldn't come often."
+        "result_text": "\"...All right. It's your money. Being careful is a skill too.\"\nSangchul didn't push.\nAfter they hung up, {name} worked out what double would have come to. He wished he hadn't."
       }
     ]
   },
@@ -1042,7 +1042,7 @@
   {
     "id": "arc_opp_jiyeon_win",
     "title": "The Premium",
-    "description": "A message came from Han Jiyeon. There was a party emoji, and next to it the amount the price had gone up. {name} counted the digits again.\n\nHe had made the money because Jiyeon told him about it. He thought of the Gangnam café she liked, and the people she had introduced him to there. Now {name} felt it would be all right to sit in a place like that too.\n\nHe started a reply, then stopped. The first thing he had to do was thank her, and he did not know how to write it.",
+    "description": "A message came from Han Jiyeon. There was a party emoji, and next to it the amount the price had gone up. {name} counted the digits again.\n\nHe had made the money because Jiyeon told him about it. He thought of his first year in Seoul, and the talk of big money from the next table at a Gangnam café. Back then {name} had only listened. This time his own money was in it.\n\nHe started a reply, then stopped. The first thing he had to do was thank her, and he did not know how to write it.",
     "choices": [
       {
         "text": "\"This is thanks to you. I mean it.\"",

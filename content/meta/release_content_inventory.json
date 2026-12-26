@@ -589,10 +589,10 @@
         "tags": ["gambling", "addiction"],
         "tokens_ko": ["도박", "베팅", "카지노", "경마", "마권", "바카라", "블랙잭", "룰렛", "슬롯", "홀덤", "다이사이", "식보"],
         "tokens_en": ["gambl", "betting", "casino", "racetrack", "baccarat", "blackjack", "roulette", "slot machine", "hold'em", "sic bo"],
-        "expected_event_count": 137,
+        "expected_event_count": 136,
         "expected_file_count": 37,
-        "expected_ids_sha256": "f2d7c1ec7f6fe201bff1cdb4bf89b2630ef522b58e8c03bd44a62ea7b488314e",
-        "expected_content_sha256": "053728a9f50f6ebf844819d54cd127f9967f8b92c46c180c1b43daeaab3103c7"
+        "expected_ids_sha256": "a5690cc354196966d80ca6f6c33c30c1aa92dcebfe8440d2d58486f6cab4cd89",
+        "expected_content_sha256": "bda042eaef9bbdbdefa7763ed5f154494797e3a7e6c7e6a24d996a81b452cc41"
       },
       "facts": [
         {
@@ -751,7 +751,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 128, "expected_file_count": 47, "expected_ids_sha256": "66b07ac25d9b0869529a2784ff655eb616dfede022a90bedee96e2fa83143e1e", "expected_content_sha256": "22c6d7571f6d2eb14b52741aae4778b95547d92b27c4bd6c48902d77f2bb0eb3"
+        "expected_event_count": 129, "expected_file_count": 47, "expected_ids_sha256": "e05880dafdc5e4a9818dd3d40af76813df661135e5158e01f84c97368c4dd8c2", "expected_content_sha256": "fad132029ba7934a1cbabc35519bd97adad4eb68b4fca91c4ed1c504b8e739e0"
       },
       "facts": [
         {
@@ -893,7 +893,7 @@
         "categories": [], "tags": [],
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
-        "expected_event_count": 75, "expected_file_count": 38, "expected_ids_sha256": "ea2d928519935c0b372688ed9e71d102da7d5d559b6370f5301640fbda5934f6", "expected_content_sha256": "c5060bf98508e7dad39819e07ba25a2a4a71b1389fa650b1e88c831d6bf7800e"
+        "expected_event_count": 75, "expected_file_count": 38, "expected_ids_sha256": "ea2d928519935c0b372688ed9e71d102da7d5d559b6370f5301640fbda5934f6", "expected_content_sha256": "5bb9cdeddc941625e56db895b44b886d9b4e9c0569731b5a94a5cbe0894bf141"
       },
       "facts": [
         {

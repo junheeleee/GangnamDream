@@ -620,7 +620,7 @@
   {
     "id": "drama_addiction_warning",
     "title": "Dad Notices",
-    "description": "Had a call with Dad after a long time.\nWhile catching up, Dad said quietly:\n\n\"Son. What's going on with you lately?\nI've been worried since I saw you last time.\nYou're not sick anywhere, right?\"\n\n{name} couldn't say anything.\nDad is someone who chooses every word carefully.\nAfter that short question, Dad asked nothing more for a long while.",
+    "description": "He was on the phone with Dad for the first time in a while.\nThey were catching up when Dad said quietly,\n\n\"Son. You haven't sounded right lately.\nI've been worried since the last time we talked.\nYou're not sick anywhere, right?\"\n\n{name} couldn't say anything.\nDad was a man who took his time over every word.\nHaving asked, he said nothing more for a long while.",
     "choices": [
       {
         "text": "Deflect: \"I'm fine. Just been pushing too hard lately.\"",
