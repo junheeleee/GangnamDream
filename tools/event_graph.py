@@ -105,6 +105,8 @@ def scheduled_sections():
                 label += " · 종막 경로가 정해지기 전"
             if row["when"].get("unless_w220_reserved"):
                 label += " · 220주에 별도 장면이 있으면 221주부터"
+            if "arc_minseo_01_seen" in row["when"].get("all", []):
+                label += " · 민서와 처음 만난 뒤"
             if slot == "third_year_returns":
                 prerequisites = row["when"].get("all", [])
                 if "arc_sangchul_confrontation_seen" in prerequisites:

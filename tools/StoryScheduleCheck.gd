@@ -67,6 +67,7 @@ func _ready() -> void:
 	_check_late_recovery()
 	_check_final_half()
 	_check_third_year_returns()
+	_check_minseo_meetings()
 	_check_late_year_reactions()
 	_check_third_year_reactions()
 	_check_fourth_year_reactions()
@@ -2747,6 +2748,28 @@ func _check_fourth_year_reactions() -> void:
 	GameState.human_weeks_total = prior_human
 	GameState.grind_streak_weeks = prior_streak
 	GameState.turn = prior_turn
+
+
+func _check_minseo_meetings() -> void:
+	const SLOT := "minseo_meetings"
+	const MEET := "arc_minseo_01_meet"
+	const AGAIN := "arc_minseo_02_real"
+	var flags := {}
+	_expect(SCHEDULE.pick(SLOT, 144, flags), "", "before the seminar")
+	_expect(SCHEDULE.pick(SLOT, 145, flags), MEET, "seminar opens")
+	_expect(SCHEDULE.pick(SLOT, 160, flags), MEET, "catch up the introduction first")
+	_expect(SCHEDULE.pick(SLOT, 200, flags), MEET, "late save before either meeting")
+	flags.arc_minseo_01_seen = true
+	_expect(SCHEDULE.pick(SLOT, 159, flags), "", "too early for the cafe")
+	_expect(SCHEDULE.pick(SLOT, 160, flags), AGAIN, "cafe after the seminar")
+	_expect(SCHEDULE.pick(SLOT, 240, flags), AGAIN, "no expiry on a missed reunion")
+	flags.arc_minseo_02_seen = true
+	for week: int in [160, 199, 200, 240]:
+		_expect(SCHEDULE.pick(SLOT, week, flags), "", "leave arrival to its later stage")
+	flags.erase("arc_minseo_01_seen")
+	_expect(SCHEDULE.pick(SLOT, 160, flags), MEET, "old save with only the second receipt")
+	if flags != {"arc_minseo_02_seen": true}:
+		errors.append("previewing Minseo must not repair or consume receipts")
 
 
 func _check_third_year_returns() -> void:

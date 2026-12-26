@@ -358,8 +358,12 @@ def validate(table, main):
             < order.index("fourth_year_opening") < order.index("fourth_year_pressures")
             < order.index("late_recovery") < order.index("final_half") < order.index("third_year_returns"),
             "memories and finale recovery must precede Sangchul and Jiyeon returning")
-    require(order.index("third_year_returns") < order.index("late_year_reactions"),
-            "low priority reactions must follow the returning characters")
+    require(order.index("third_year_returns") < order.index("minseo_meetings") < order.index("late_year_reactions"),
+            "Minseo follows returning characters and precedes late reactions")
+    require(0 <= block.find("_hometown_special_arc_id(t, f)")
+            < block.find('STORY_SCHEDULER.pick("minseo_meetings"')
+            < block.find("_jiyeon_narrow_room_arc_id(t, f)"),
+            "keep Minseo's meetings between the hometown visit and the narrow room")
     pending_sources = set()
     for var, slot in calls:
         bridge = ""
