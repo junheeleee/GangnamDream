@@ -22,6 +22,7 @@ func _ready() -> void:
 	_check_order_and_reuse()
 	_check_prior_receipts()
 	_check_elapsed_window()
+	_check_first_ticket()
 	_check_app_deletion_recall()
 	_check_monthly_decision()
 	_check_json_round_trip()
@@ -31,8 +32,8 @@ func _ready() -> void:
 			push_error("RHYTHM_RECALL_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("RHYTHM_RECALL_CHECK_OK recalls=%d anchored=%d monthly=offer/rest/cast gap=4 order=3 window=6 json=1 locales=5" % [
-		_rows.size(), _rows.filter(func(r: Dictionary) -> bool: return r.has("elapsed_weeks")).size()])
+	print("RHYTHM_RECALL_CHECK_OK recalls=%d anchored=%d ticket=story/free/reload monthly=offer/rest/cast gap=4 order=3 window=6 json=1 locales=5" % [
+		_rows.size(), _rows.filter(func(r: Dictionary) -> bool: return r.has("elapsed_weeks") or r.has("elapsed_months")).size()])
 	get_tree().quit(0)
 
 
@@ -64,6 +65,9 @@ func _check_ledger() -> void:
 		var event: Dictionary = DataRegistry.find_event(event_id)
 		_expect(not event.is_empty() and not (event.get("choices", []) as Array).is_empty(),
 			"recall event missing or has no choice: " + event_id)
+		if row.has("first_paid_activity") or row.has("elapsed_months"):
+			_expect(row.get("first_paid_activity") == "racetrack" and row.get("elapsed_months") == 3
+					and not row.has("elapsed_weeks"), "invalid first-ticket clock: " + event_id)
 		_expect(not row.has("elapsed_weeks") or not (row.get("decision_events", []) as Array).is_empty(),
 			"time-anchored recall cannot find its decision: " + event_id)
 
@@ -132,9 +136,57 @@ func _check_elapsed_window() -> void:
 		var row: Dictionary = raw
 		var event: Dictionary = DataRegistry.find_event(str(row["event_id"]))
 		var text := str(event.get("description", ""))
-		for phrase in ["지 두 달", "게 두 달 전", "석 달 전", "게 한 달 전"]:
+		for phrase in ["지 두 달", "게 두 달 전", "석 달 전", "게 한 달 전", "마권을 산 지 석 달"]:
 			if text.contains(phrase):
-				_expect(row.has("elapsed_weeks"), "time-anchored prose lacks a window: " + str(row["event_id"]))
+				_expect(row.has("elapsed_weeks") or row.has("elapsed_months"),
+						"time-anchored prose lacks a window: " + str(row["event_id"]))
+
+
+func _check_first_ticket() -> void:
+	const ID := "callback_racetrack_bet_first_reflection"
+	const FLOW := preload("res://systems/FullStoryFlow.gd")
+	const VISITS := preload("res://systems/GambleSettlement.gd")
+	var rows := _rows.filter(func(row: Dictionary) -> bool: return row.event_id == ID)
+	_expect(rows.size() == 1, "first ticket recall missing")
+	if rows.size() != 1:
+		return
+	var old_turn: int = GameState.turn
+	var old_flags: Dictionary = GameState.flags
+	var log := [{"turn": 20, "event_id": "race_first_visit", "choice_index": 1}]
+	var history := {"20": {"turn": 20, "activity_id": "racetrack", "status": "cancelled", "rounds": 0},
+			"21": {"turn": 21, "activity_id": "holdem", "status": "closed", "rounds": 1},
+			"22": {"turn": 22, "activity_id": "racetrack", "status": "pending", "rounds": 0}}
+	var flags := {"racetrack_bet_first": true, "racetrack_bet_settled": true}
+	flags[FLOW.STATE_KEY] = {"activity_receipts": history}
+	_expect(RECALL.take_scene(flags.duplicate(true), 32, 26, log, _always, rows) == "",
+			"opening a machine, a cancelled or an undated race dated the first ticket")
+	var free := flags.duplicate(true)
+	_expect(VISITS.close_free_visit(free, 24, "race", 1, 0, 0), "spectator fixture failed")
+	_expect(VISITS.close_free_visit(free, 29, "race", 1, 1, 0), "first free visit fixture failed")
+	_expect(VISITS.close_free_visit(free, 37, "race", 1, 2, -5000), "repeat visit fixture failed")
+	history["29"] = {"turn": 29, "activity_id": "racetrack", "status": "closed", "rounds": 1}
+	var mixed := free.duplicate(true)
+	var saved: Dictionary = mixed[FLOW.STATE_KEY].activity_receipts
+	saved["35"] = {"turn": 35, "activity_id": "racetrack", "status": "closed", "rounds": 1}
+	var early := mixed.duplicate(true)
+	early[FLOW.STATE_KEY].activity_receipts["23"] = {
+			"turn": 23, "activity_id": "racetrack", "status": "closed", "rounds": 1}
+	_expect(RECALL.take_scene(early, 35, 29, [], _always, rows) == ID,
+			"an earlier story bet was lost behind a later free visit")
+	for visits: Dictionary in [free, flags, mixed]:
+		for week in [40, 41, 44, 45, 49]:
+			GameState.flags = JSON.parse_string(JSON.stringify(visits))
+			GameState.turn = week
+			var picked := RECALL.take_scene(GameState.flags, week, week - 5, log,
+					EventManager.deferred_event_is_eligible, rows)
+			var wanted := ID if week in [41, 44] else ""
+			_expect(picked == wanted, "first paid race W29, recall at W%d: %s" % [week, picked])
+			if picked == ID:
+				var restored: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags))
+				_expect(RECALL.take_scene(restored, week + 1, week - 5, [], _always, rows) == "",
+						"first ticket recalled twice after loading")
+	GameState.flags = old_flags
+	GameState.turn = old_turn
 
 
 func _check_app_deletion_recall() -> void:
