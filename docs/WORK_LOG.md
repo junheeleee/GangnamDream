@@ -2,7 +2,7 @@
 
 ## 2026-12-27
 
-- [회상 21·Mac .1](queue_archive/ORDER-731-TITLES.md)
+- [회상21·Mac .1·이관49](queue_archive/ORDER-731-TITLES.md)
 
 ## 2026-12-26
 
