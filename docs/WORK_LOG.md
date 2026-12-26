@@ -4,14 +4,15 @@
 
 - Claude: 일어나지 않은 일을 전제하는 장면을 더 찾고, 문장 교정에서 빠졌던 다섯 장면 17칸을 고침(`plain-korean/event_texts18.json`, 5개 국어). [내용](queue_backlog/CLAUDE-PLAIN-KOREAN-MISSED-2026-12-26.md)
 - Claude: Codex 요청 처리. 분양을 권한 적 없는 지연이 그 이유를 털어놓던 장면을 권유 없음·거절·계약으로 나눔(`plain-korean/event_texts17.json`·`jiyeon_speech17.json`, 5개 국어). [내용](queue_backlog/CLAUDE-JIYEON-NO-OFFER-2026-12-26.md)
-
-## 2026-12-25
-
 - Claude: 12월 11일 Codex 요청(ORDER-844) 처리. 207주 인수 제안의 회신 기한을 ‘다음 달’에서 ‘올해 안’으로, 실제 잔액과 안 맞던 “통장 전부” 문장을 계약서 금액 300만원으로 고침(`plain-korean/event_texts16.json`, 2칸, 5개 국어). 이로써 문서에 남은 Claude 원고 요청은 없다.
 - Claude: 결말에 다시 나오는 짧은 줄 41칸을 앞 장면을 잊어도 알아보게 고침(`plain-korean/ending_echo1.json`, 5개 국어 169문장). Codex가 보류한 「수첩」 7칸 포함. [내용](queue_backlog/CLAUDE-ENDING-ECHO-2026-12-25.md)
 - Claude: 결말 「수첩」 화면에서 앞 장면을 잊으면 뜻을 모를 10칸을 고침(`plain-korean/return_visit1.json`, 사용자 질문 “준하가 누구야?”). 준하는 시험용 이름이다. [내용](queue_backlog/CLAUDE-RETURN-VISIT-ENDING-2026-12-25.md)
 - Claude: 결말 35종을 다 읽고 18종 55칸을 5개 국어로 다듬음. 실제 선택과 다르게 기억하던 네 곳과 아버지의 어색한 사투리도 고침. 넣는 법은 `docs/queue_backlog/CLAUDE-PLAIN-KOREAN-ENDINGS-2026-12-25.md`.
-- [창업·결말 41칸·상철·이름](queue_archive/ORDER-731-TITLES.md)
+- [지연 분양·Mac .1·이관 42~45](queue_archive/ORDER-731-TITLES.md)
+
+## 2026-12-25
+
+- 창업·결말 41칸·상철·이름
 
 ## 2026-12-24
 
@@ -44,7 +45,7 @@
 - 현수 불합격 뒤 취업 12판. 옛 합격 저장 5언어.
 - 한도원건설. 상철 모임 두 갈래와 5개 언어 원장 57건 갱신. 옛 저장과 사건 ID 유지.
 - 10억 4주 뒤 예약. 옛 저장 18개. 181주 병원비와 겹친 3건은 182주에 한 번씩 열림.
-- 원고 검토와 일정표의 경계. 73개 대조. 원고 검토 뒤 유지할 장면부터 이관. 지연 귀환까지 원격 검사 통과.
+- 원고 73개 대조. 유지할 장면부터 이관. 지연 귀환까지 CI 통과.
 - 지연의 서울 방문과 귀환 네 장면 이관. 14판과 저장 146개, 다섯 언어 검증.
 - 민준과 지연의 전화 중 민준의 전화를 먼저 열었다. 12판과 저장 142개, 다섯 언어의 여섯 답 대조.
 - [상철의 기사와 지연의 부산행](queue_archive/ORDER-731-TITLES.md) 네 장면 이관. 12판과 저장 140개를 확인했다. 모순된 생사 기록에서 생긴 기존 예약 오류는 별도 조사한다.

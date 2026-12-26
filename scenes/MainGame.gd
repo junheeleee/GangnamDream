@@ -9243,16 +9243,9 @@ func _next_arc_id(
 	if not work_id.is_empty():
 		return work_id
 
-	# ── 반환점 — 35세의 길을 고른 뒤 도착하는 시간축 정산 ──
-	if t >= 121 \
-			and not GameState.has_deferred_event("arc_midpoint_reckoning") \
-			and not f.get("arc_midpoint_reckoning_seen", false):
-		return "arc_midpoint_reckoning"
-
-	# ── 동창 조우 — 2년 차 전반, 대면 비교를 먼저 겪는다 ──
-	if t >= 92 and t <= 104 \
-			and not f.get("arc_social_comparison_seen", false):
-		return "arc_social_comparison"
+	var midpoint_id := STORY_SCHEDULER.pick("midpoint_and_peers", t, f)
+	if not midpoint_id.is_empty():
+		return midpoint_id
 
 	var recovery_id := STORY_SCHEDULER.pick("exam_recovery", t, f)
 	if not recovery_id.is_empty():
@@ -9263,13 +9256,9 @@ func _next_arc_id(
 			routine_id, t, preview_only, resolve_bridges):
 		return routine_id
 
-	# ── 30억이라는 숫자 — 반환점과 2년 반 장부를 읽은 뒤의 현기증 ──
-	if t >= 126 and t <= 144 \
-			and f.get("arc_midpoint_reckoning_seen", false) \
-			and f.get("arc_year_two_half_seen", false) \
-			and not GameState.has_deferred_event("arc_goal_vertigo") \
-			and not f.get("arc_goal_vertigo_seen", false):
-		return "arc_goal_vertigo"
+	var goal_id := STORY_SCHEDULER.pick("goal_review", t, f)
+	if not goal_id.is_empty():
+		return goal_id
 
 	# The legacy fallback uses the snapshot taken after the V2 result check.
 	var study_id := STORY_SCHEDULER.pick("study_and_exam", t, f, {"hyunsu_receipt": v2_hyunsu_receipt_known})
@@ -9312,12 +9301,6 @@ func _next_arc_id(
 			and not f.get("arc_jaehyuk_standup_seen", false):
 		return "arc_jaehyuk_04c_stand_up"
 
-	# ── 사기 당한 다음 날 — 재기 이벤트 직전 내적 독백 ──
-	if t >= 120 and f.get("arc_jaehyuk_ghost_seen", false) \
-			and f.get("jaehyuk_scammed", false) \
-			and not f.get("arc_after_scam_seen", false):
-		return "arc_after_scam"
-
 	var isolation_id := STORY_SCHEDULER.pick("wealth_isolation", t, f, {"father_passed": father_is_passed})
 	if not isolation_id.is_empty():
 		return isolation_id
@@ -9327,16 +9310,6 @@ func _next_arc_id(
 		if not preview_only:
 			GameState.flags.erase("just_quit_job")
 		return resignation_id
-
-	# ── 막판 한 방 — 마지막 해 선언 뒤, 6개월 카운트다운 전의 짧은 창. ──
-	if t >= 205 and t <= 215 \
-			and f.get("arc_37_reckoning_seen", false) \
-			and f.get("arc_final_year_start_seen", false) \
-			and GameState.player_route == CHAPTER5_CAUSAL_ROUTE.ENTRY_PLAYER_ROUTE \
-			and f.get("route_invest", false) \
-			and GameState.get_total_asset_value() < 2_800_000_000.0 \
-			and not f.get("arc_late_game_push_seen", false):
-		return "arc_late_game_push"
 
 	var milestone_id := STORY_SCHEDULER.pick("asset_milestones", t, f, {"father_passed": father_is_passed})
 	if not milestone_id.is_empty():
@@ -9354,23 +9327,10 @@ func _next_arc_id(
 	var jaehyuk_consequences := STORY_SCHEDULER.pick("jaehyuk_consequences", t, f)
 	if not jaehyuk_consequences.is_empty():
 		return jaehyuk_consequences
-	if t >= 193 \
-			and f.get("arc_final_stretch_seen", false) \
-			and (f.get("arc_daeun_04_seen", false) or f.get("arc_daeun_ghost_seen", false)) \
-			and not f.get("arc_daeun_later_echo_seen", false) \
-			and VISITS.daeun_recall_ready(VISITS.DA_STORE_MEMORY, t):
-		return "arc_daeun_later_echo"
 
-	var hyunsu_recovery := STORY_SCHEDULER.pick("hyunsu_recovery", t, f)
-	if not hyunsu_recovery.is_empty():
-		return hyunsu_recovery
-
-	# [유물 해금] 현수 명함 × 극도로 지친 Y4~Y5 — 연락해도 되는 사람
-	if t >= 145 and f.get("hyunsu_reconnected", false) \
-			and GameState.mental <= 35 \
-			and GameState.has_item("artifact_hyunsu_card") \
-			and not f.get("arc_hyunsu_lifeline_call_seen", false):
-		return "arc_hyunsu_lifeline_call"
+	var friend_check_ins := STORY_SCHEDULER.pick("friend_check_ins", t, f)
+	if not friend_check_ins.is_empty():
+		return friend_check_ins
 
 	# 8구간. 청첩장과 생일이 겹치면 청첩장이 먼저다.
 	var second_year := STORY_SCHEDULER.pick("second_year_memories", t, f)
@@ -9408,24 +9368,6 @@ func _next_arc_id(
 	if not returning.is_empty():
 		return returning
 
-	# 김다은 Year 3 — 함께 2주년 (함께 궤적)
-	if t >= 100 and not VISITS.daeun_ended() and (f.get("daeun_close_bond", false) or f.get("daeun_together_path", false)) \
-			and not f.get("arc_daeun_year3_together_seen", false):
-		return "arc_daeun_year3_together"
-	# 김다은 Year 3 — 결혼 소식 (이별 궤적)
-	var daeun_apart_path: bool = bool(f.get("daeun_let_her_go", false)) \
-			or f.get("daeun_breakup_accepted", false) \
-			or f.get("daeun_let_drift", false) \
-			or f.get("daeun_breakup_begged", false)
-	var daeun_apart_departure_seen: bool = bool(f.get("arc_daeun_ghost_seen", false)) \
-			or f.get("daeun_breakup_accepted", false) \
-			or f.get("daeun_let_drift", false) \
-			or f.get("daeun_breakup_begged", false)
-	if t >= 100 and daeun_apart_path \
-			and daeun_apart_departure_seen \
-			and not f.get("arc_daeun_year3_apart_seen", false) \
-			and VISITS.daeun_photo_ready(t):
-		return "arc_daeun_year3_apart"
 	# ── 다은 특별 스토리 「시골의 이틀」 (7-A, Y3 이후 여름) ──
 	# 임계 시점을 놓쳐도 다음 여름으로 이월하며, 시작된 이틀은 월 경계와 무관하게 마친다.
 	var hometown_arc_id := _hometown_special_arc_id(t, f)
@@ -9550,22 +9492,9 @@ func _next_arc_id(
 	# 계단식 턴 게이트 (2026-07-07 재측정): 존 전체를 창으로 열면 입구(t75~78/t169~171)에서
 	# 조기 소진돼 스파인 구멍(t78-88, t177-187 각 11주)이 그대로 남는다.
 	# 비트별 시작 턴을 늦춰 존 꼬리까지 정지가 퍼지게 한다.
-	# Zone A (Y2 후반: 확장의 뒷면) — 스파인 구멍 t78~88
-	if t <= 95:
-		# A1 — 상철의 첫 부탁 (입구: t74~)
-		if t >= 74 and f.get("entered_network", false) \
-				and not f.get("sangchul_truth_known", false) \
-				and not f.get("arc_y2_sangchul_first_favor_seen", false):
-			return "arc_y2_sangchul_first_favor"
-		# A2 — 몇 주째 돈만 본 얼굴을 다은이 알아본다 (구멍 앞: t79~)
-		if t >= 79 and GameState.grind_streak_weeks >= 3 \
-				and (f.get("daeun_supportive", false) or f.get("daeun_understood", false) or f.get("daeun_chose_her", false)) \
-				and not f.get("arc_y2_worn_face_seen", false):
-			return "arc_y2_worn_face"
-		# A3 — 현수가 밤 버스로 (구멍 한복판: t82~ — 유일한 준보편 비트라 여기에)
-		if t >= 82 and f.get("arc_intro_hyunsu_seen", false) \
-				and not f.get("arc_y2_hyunsu_night_bus_seen", false):
-			return "arc_y2_hyunsu_night_bus"
+	var late_reaction := STORY_SCHEDULER.pick("late_year_reactions", t, f)
+	if not late_reaction.is_empty():
+		return late_reaction
 	# Zone B (Y3 후반: 무게 — 최악 데드존)
 	if t <= 140:
 		# B1a — 돈에만 갈아넣은 1년의 장부 (t122~)

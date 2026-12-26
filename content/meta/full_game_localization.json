@@ -88844,8 +88844,8 @@
         "target_sha256": "0964de13bf97d5c2de6489c0b57a8365852baf3d909097aaa07e89e85d86c8e4"
       },
       "events:callback_confronted_jiyeon_respect:/description": {
-        "source_sha256": "621b1ce71bbe05eb469f9eaa5611e39c7707057f3ea99f6ec701013a0ad79212",
-        "target_sha256": "b58f16237880d230a105bfee81ff2eb48e580098abfd7a4cd5373dba6c953622"
+        "source_sha256": "2e40f1a34fd9dcaa33e1cb9adfdd4ad8fccf0dff9f2fe15e2236828cb80b7913",
+        "target_sha256": "582dca148cc88f3d0d8c0189c88f6d89889bb601adfc6eb9c9c4202f55431339"
       },
       "events:callback_confronted_jiyeon_respect:/title": {
         "source_sha256": "47990134102c4dfd8942f41eb526cb58172d8e42fa5a2bc308eb7380174c48f5",
@@ -108656,8 +108656,8 @@
         "target_sha256": "dc2a975b536f452cceef69d59e8cee3ce14ebd904f73b0f861536b20ce5319da"
       },
       "events:arc_jiyeon_truth_moment:/choices/0/result_text": {
-        "source_sha256": "4ebe9706ce27b772f8929d1be700e3217b2d4c4b60845142fd98bacd82784ac4",
-        "target_sha256": "6f2fb4fffb34c90e215a02200b140c4ee4c4532bae31ca9d4c9f5bb960dfe756"
+        "source_sha256": "325acf987e82754e4ea39abf4bd87416d14a57c3035b535a734e0a4fd82e8aee",
+        "target_sha256": "b9e5b2c11fe353a22aec23844771dbeac1588be7de37be6c9c0bb61ffda6616a"
       },
       "events:arc_jiyeon_truth_moment:/choices/0/text": {
         "source_sha256": "5f170b06c103944a1a8b51a96196d9eb5652b47d48ef39474ea8399704d4ad19",
@@ -108668,8 +108668,8 @@
         "target_sha256": "0f511e73e43aeaf8e98ec894759914fd19035bc23878e47f758bcc45f20f51c7"
       },
       "events:arc_jiyeon_truth_moment:/choices/1/text": {
-        "source_sha256": "576a9a3bceb06b4146ffe6bd1b69aa2de4b1842c198a8d43a0751290a9f12d7e",
-        "target_sha256": "98d3fa9d04ddcd1110869dafc4a763744e105f04a50f51018e0b9dbd95e2f9d4"
+        "source_sha256": "9fa6d510c3673407aae14cdf96dd19f19113036a73944c8ecf7aa29be1879848",
+        "target_sha256": "3edde51bdcfacc729f9f6dac4c901c32e1dbafb113cbdfb89385b5e8f0d57bd7"
       },
       "events:arc_jiyeon_truth_moment:/choices/2/result_text": {
         "source_sha256": "e22fdb4d89f12cc9a6975d6a873399ed9fb4b59e53cff18b39dc939a40040a17",
@@ -108680,12 +108680,12 @@
         "target_sha256": "b7867d2ab6b7b9a1b6f21fd64230b9e9f99837b96faf4e1c51ad1f951e92268e"
       },
       "events:arc_jiyeon_truth_moment:/description": {
-        "source_sha256": "f53c3c7ad8659dfe72e2a8e1dc620b3647f759f0a467cbb155e3fae56e8a4967",
-        "target_sha256": "704f5b25d679e549a57e16a0d8f87f0e5a5643cfd6fe45679023392fbb694717"
+        "source_sha256": "1291afa3192af93aedae629beeb22a60355cbadbe6a1b4c06071530044e588dd",
+        "target_sha256": "398439267a13ed1af09881b6a111063df0ec4ed09150a961da58d617b8e24d7d"
       },
       "events:arc_jiyeon_truth_moment:/description_if_known/jiyeon_seen_by_gifts": {
-        "source_sha256": "3e7dab72b3f3fd76b76a3eae1724cc9b26a67ac2a45eed9dcd5b2851e0cf9d40",
-        "target_sha256": "f3f1f1b4e7dee125f39163154f13a2e5bacd6a597e753124399d713b8cdde9df"
+        "source_sha256": "80fd594fafd15c8f50f74a67913d0818cb37fea62b4def7328b45cfb263aae81",
+        "target_sha256": "05d5fb7a70627ce4c2923041b20cf38dae193ac4139011bbfd76765f851e6c6f"
       },
       "events:arc_jiyeon_truth_moment:/title": {
         "source_sha256": "3778ce0b9d580ff76dfde97bbe6403c8ff4890908e7cf927e763d558bd54407a",
@@ -108716,12 +108716,12 @@
         "target_sha256": "9082d57cb4c2ad574c42b4985e8199011416c5f225d1c6e984c7ac8f5d0e75e2"
       },
       "events:arc_jiyeon_truth_warned:/description": {
-        "source_sha256": "ab7bda4a3778cca6736ada73313fc97e1e4b9d607667f1cf5093e2534bb148e8",
-        "target_sha256": "97edb8e99475a1db39755f18b2388a5dc4994d9c5d141c974dfc8584aae2f3da"
+        "source_sha256": "7db094fba2b1e85120477ee60ba6a99a17fe7c9fa4cec018c2018596cc2009e7",
+        "target_sha256": "3becaf5fffe8445af222aa940bb1b650d1129e7124b32b1439034a020aa72bdf"
       },
       "events:arc_jiyeon_truth_warned:/description_if_known/jiyeon_seen_by_gifts": {
-        "source_sha256": "761b957b618a1a70cb03cda0723fe631e49e4e6ea484591099925c85c03036c4",
-        "target_sha256": "b7bce044b6ee1118846b81635aebcb18572b09719448e6d850e44f5976249f6b"
+        "source_sha256": "f90ea5e48ede90247c045a072200e93fcfb77b3904ea0c2326f633425bfee4da",
+        "target_sha256": "e7242668169d3ccb715ba3ddaf5e83b29aceef10496462026fcf0d6da5ed6107"
       },
       "events:arc_jiyeon_truth_warned:/title": {
         "source_sha256": "292ab3c3dc1b70b3ed4575f1aa445438575216be887dc97337f7989adda50753",
@@ -109040,8 +109040,8 @@
         "target_sha256": "5c47efe53aea4034cdc1516c4daae26871777d5429731ba4ff27ba789dd9c876"
       },
       "events:arc_sangchul_jiyeon_reveal:/description": {
-        "source_sha256": "7eeebcb008b105acbbdba1c84d46a7182be914b67ac6816347627f7aa0b6f3a1",
-        "target_sha256": "a744e1e0cd8de59d042a69d1474a10961b4051c6bd337403e836f739c637201d"
+        "source_sha256": "cc83b3972dab45662615770ac51d6fec6d9658d8e7f30eebb0b73b8bfbd9730e",
+        "target_sha256": "ed0398287c5cb45d35ede91c0283eebc198fbdb6cd1b392554e848941adbfb77"
       },
       "events:arc_sangchul_jiyeon_reveal:/title": {
         "source_sha256": "b52a055342d3d2b4f604a98bfb8dfe1c961cb8bfbcac525f4eac9d0b3c41dde1",
@@ -117404,8 +117404,8 @@
         "target_sha256": "b61a96b86842bd8e4ace9d0c829df9ecda66195299c156e13cfbca218c643628"
       },
       "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_sangchul_deduction_seen": {
-        "source_sha256": "55ac303d8c548f2e280400fe40f25a3fbd5dd3a4469af05b0b542015c83136b7",
-        "target_sha256": "e0be208ef2a9337e3bb7e719ab5d72bf926b994051d4cd7664b5fae47351b94e"
+        "source_sha256": "5b0ec6ccda56b42b8d0f0e32d0bd44281a9b00904b6c7c80894afd59f151c7e5",
+        "target_sha256": "47abf35ee861b69d8f1da6d65abbb3d1f9be615572c074632000b82787df9a98"
       },
       "events:arc_daeun_the_test:/description_if_known/cut_sangchul_network": {
         "source_sha256": "6932f9d1c569a0a59b409f76bc6fc746ed788d8c6d1065da2e737ee9a26f958d",
@@ -119762,6 +119762,42 @@
       "ui:30억을 쥐고도 자기 손부터 내려다봤다.:/30억을 쥐고도 자기 손부터 내려다봤다.": {
         "source_sha256": "7dc152d6b99ff21d896899435351b74bfa25c94d152bacb5250a434974387c42",
         "target_sha256": "0130dcc8bd2a15e86c48101272418689b01c909516a79183b98f1e01b4138245"
+      },
+      "events:arc_jiyeon_truth_moment:/description_if_known/jiyeon_seen_by_gifts&refused_jiyeon_deal": {
+        "source_sha256": "ca697be6ca9e7352f3afe61493a08b6167ad0cae88d41eff00634c5b9a2ea054",
+        "target_sha256": "277821c955e9100ada29a2d6ac818d3145287203694df00fc461ac6100a0478a"
+      },
+      "events:arc_jiyeon_truth_moment:/description_if_known/jiyeon_seen_by_gifts&took_jiyeon_deal": {
+        "source_sha256": "5a3fc8e8cddf66b0bfe9ac58907ce2f84d247e9ab3b50bc21ce8aa4932c22cdb",
+        "target_sha256": "91a65d4e5274292169987f9a38c7ae8b11719cbb29189b65b19fbbdb6a193bed"
+      },
+      "events:arc_jiyeon_truth_moment:/description_if_known/refused_jiyeon_deal": {
+        "source_sha256": "1bc114884931e3b3b35bcc7d959f96be0cfdfeda421d44ecf10dcc4ba95fd9df",
+        "target_sha256": "4fe81db0cd01de5f85c5805bcf285ca07135e680608b5a360455549390d1ad82"
+      },
+      "events:arc_jiyeon_truth_moment:/description_if_known/took_jiyeon_deal": {
+        "source_sha256": "4fb1590f373f7ce6b7f4c384fceac3f4d613c65e858f62b041df99f3b1f68a4c",
+        "target_sha256": "2d16cbb479c34452b7e1938d262d57b253db8d34e03dd012c7c6656c1a7537f9"
+      },
+      "events:arc_jiyeon_truth_warned:/description_if_known/arc_opp_jiyeon_seen": {
+        "source_sha256": "37b7a89be74acade08269be1897044332c01b770611f6076ef2403972f20afd5",
+        "target_sha256": "4b22176bf6c8fb98ff365502d2454542a22f259f8d84601481780c1dd1340bd5"
+      },
+      "events:arc_jiyeon_truth_warned:/description_if_known/jiyeon_seen_by_gifts&arc_opp_jiyeon_seen": {
+        "source_sha256": "0df6e0f37b8e3048e8d1196d9ea80f8726e7e3b6ea7fb341c688c0d2917bf1f8",
+        "target_sha256": "c3158f089b9bd8207cd26eddc1f1a8422785e704ddb40b9f7d1cb2ab1e6a3651"
+      },
+      "events:arc_opp_jiyeon_bunyang:/description_if_known/arc_jiyeon_truth_seen": {
+        "source_sha256": "dfd1b5e94da89bb9e59655ff81987e4c51b9dd2e02e386ab0f50895f8d4a48d7",
+        "target_sha256": "27d9d81f74f128271fc3af2e80acfa271adde51f1852825b4717393efb040405"
+      },
+      "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_opp_jiyeon_seen": {
+        "source_sha256": "6d13f83668c809410cb4d5697e1d76fa8be7a971088e879fbccfb751bec05144",
+        "target_sha256": "c523ccc10c529696ca7e2d012b0a35d099bd47101450995732f3346ea940470a"
+      },
+      "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_sangchul_deduction_seen&arc_opp_jiyeon_seen": {
+        "source_sha256": "43faceed76abd54d2ef96482cce12ce53c8a8d4ff105bca884c6ed55c077654e",
+        "target_sha256": "e0be208ef2a9337e3bb7e719ab5d72bf926b994051d4cd7664b5fae47351b94e"
       }
     },
     "zh-CN": {
@@ -146274,8 +146310,8 @@
         "target_sha256": "e4b074500c99bef4b01ff6b39481e78a5c8a70c04565f78b417ccb57dcbaf5ff"
       },
       "events:callback_confronted_jiyeon_respect:/description": {
-        "source_sha256": "621b1ce71bbe05eb469f9eaa5611e39c7707057f3ea99f6ec701013a0ad79212",
-        "target_sha256": "5d857adcb22ed602bbf7bdb0a0f82697b52f95260ef24519208620c340cdb507"
+        "source_sha256": "2e40f1a34fd9dcaa33e1cb9adfdd4ad8fccf0dff9f2fe15e2236828cb80b7913",
+        "target_sha256": "e5a94346662c50c3d27921285d5d864de39f135478dd5bd7e55c5a98552efb1f"
       },
       "events:callback_confronted_jiyeon_respect:/title": {
         "source_sha256": "47990134102c4dfd8942f41eb526cb58172d8e42fa5a2bc308eb7380174c48f5",
@@ -166086,8 +166122,8 @@
         "target_sha256": "ba2c93aab40ef06c7dc723d94ac10680191e661b9bdedfc9627c5a9c300129e4"
       },
       "events:arc_jiyeon_truth_moment:/choices/0/result_text": {
-        "source_sha256": "4ebe9706ce27b772f8929d1be700e3217b2d4c4b60845142fd98bacd82784ac4",
-        "target_sha256": "0c4a434fa70dba669fcfc651de9ef99c7531e66552bf20cbd3987bc7e749b387"
+        "source_sha256": "325acf987e82754e4ea39abf4bd87416d14a57c3035b535a734e0a4fd82e8aee",
+        "target_sha256": "1ef767c4558623772818af478da17f0b46b12a281cedeb1e1525f5df3e41b337"
       },
       "events:arc_jiyeon_truth_moment:/choices/0/text": {
         "source_sha256": "5f170b06c103944a1a8b51a96196d9eb5652b47d48ef39474ea8399704d4ad19",
@@ -166098,8 +166134,8 @@
         "target_sha256": "d73ba6ab20182097f084d12062c3538f768efa795554195e266118d399f9025a"
       },
       "events:arc_jiyeon_truth_moment:/choices/1/text": {
-        "source_sha256": "576a9a3bceb06b4146ffe6bd1b69aa2de4b1842c198a8d43a0751290a9f12d7e",
-        "target_sha256": "67c6dde97ed8f7610cb5bbdb8fec738e5224d2870c629127075f129faeb409f3"
+        "source_sha256": "9fa6d510c3673407aae14cdf96dd19f19113036a73944c8ecf7aa29be1879848",
+        "target_sha256": "269f57f170d6d66d5a0c6e2309071ad230be294b6f710463bade223443f80e64"
       },
       "events:arc_jiyeon_truth_moment:/choices/2/result_text": {
         "source_sha256": "e22fdb4d89f12cc9a6975d6a873399ed9fb4b59e53cff18b39dc939a40040a17",
@@ -166110,12 +166146,12 @@
         "target_sha256": "253cdde554743da7ac6b03e071c5f84d6232243f3da0ae6e5a763a848a5bfca8"
       },
       "events:arc_jiyeon_truth_moment:/description": {
-        "source_sha256": "f53c3c7ad8659dfe72e2a8e1dc620b3647f759f0a467cbb155e3fae56e8a4967",
-        "target_sha256": "ce5b15720019f4e46c995ce0225badda5a23b94f8847ee80f828290f2e74ac43"
+        "source_sha256": "1291afa3192af93aedae629beeb22a60355cbadbe6a1b4c06071530044e588dd",
+        "target_sha256": "580e175f4907c1c3221e36f42632b915b035cf67fe10f98c3a0e6aa7fc402a39"
       },
       "events:arc_jiyeon_truth_moment:/description_if_known/jiyeon_seen_by_gifts": {
-        "source_sha256": "3e7dab72b3f3fd76b76a3eae1724cc9b26a67ac2a45eed9dcd5b2851e0cf9d40",
-        "target_sha256": "d42e202a2d7dc7a00109113b02379ccf965816997304f2e9cbe51c756bcb2c2d"
+        "source_sha256": "80fd594fafd15c8f50f74a67913d0818cb37fea62b4def7328b45cfb263aae81",
+        "target_sha256": "070f5b6d94375e537d1747252501b78c35c5a35dea080b2f7aab6e4e72600e4e"
       },
       "events:arc_jiyeon_truth_moment:/title": {
         "source_sha256": "3778ce0b9d580ff76dfde97bbe6403c8ff4890908e7cf927e763d558bd54407a",
@@ -166146,12 +166182,12 @@
         "target_sha256": "b6023e7baa83c2181ce76701ea295f07d256a58629dccef9878e7012a0d9c4cb"
       },
       "events:arc_jiyeon_truth_warned:/description": {
-        "source_sha256": "ab7bda4a3778cca6736ada73313fc97e1e4b9d607667f1cf5093e2534bb148e8",
-        "target_sha256": "d56151eb7edf4a37381ab6d71c7958746172e004cfc06fdbabcd8be98fdc1fc2"
+        "source_sha256": "7db094fba2b1e85120477ee60ba6a99a17fe7c9fa4cec018c2018596cc2009e7",
+        "target_sha256": "0a84fa13a6a916374d1e982b6efc419422f2d273ebdb87e2051e06a7d4fef217"
       },
       "events:arc_jiyeon_truth_warned:/description_if_known/jiyeon_seen_by_gifts": {
-        "source_sha256": "761b957b618a1a70cb03cda0723fe631e49e4e6ea484591099925c85c03036c4",
-        "target_sha256": "b59cb7a76823fd07230b004a1ac1c30cc5a9e491f0c3851f12fb72cc90de3d54"
+        "source_sha256": "f90ea5e48ede90247c045a072200e93fcfb77b3904ea0c2326f633425bfee4da",
+        "target_sha256": "edd88f20d41b3bcf3e32cee04752ae467d9e684fad9d0496a14f0d8f1ea8bfb6"
       },
       "events:arc_jiyeon_truth_warned:/title": {
         "source_sha256": "292ab3c3dc1b70b3ed4575f1aa445438575216be887dc97337f7989adda50753",
@@ -166470,8 +166506,8 @@
         "target_sha256": "fa209953284e5fb19ebd7fcef69cb8b72970deeb9a20dd6ced37f1aac5051a2b"
       },
       "events:arc_sangchul_jiyeon_reveal:/description": {
-        "source_sha256": "7eeebcb008b105acbbdba1c84d46a7182be914b67ac6816347627f7aa0b6f3a1",
-        "target_sha256": "f28a65f2b584a56594a07a697b7b6c252920089fe37156b0085b060f6742fb65"
+        "source_sha256": "cc83b3972dab45662615770ac51d6fec6d9658d8e7f30eebb0b73b8bfbd9730e",
+        "target_sha256": "27e1f1848852f40b78eb74fc6afc126974a9393e968e409faccd768c35cc61c8"
       },
       "events:arc_sangchul_jiyeon_reveal:/title": {
         "source_sha256": "b52a055342d3d2b4f604a98bfb8dfe1c961cb8bfbcac525f4eac9d0b3c41dde1",
@@ -181126,8 +181162,8 @@
         "target_sha256": "95a79996826db2ff748ed4fafc713f0c0e633984269074b4e56c9571a64f6152"
       },
       "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_sangchul_deduction_seen": {
-        "source_sha256": "55ac303d8c548f2e280400fe40f25a3fbd5dd3a4469af05b0b542015c83136b7",
-        "target_sha256": "46b735f5d268374a206ff8875d849b845406a55df7e1e59ae269c9aab8cc01c3"
+        "source_sha256": "5b0ec6ccda56b42b8d0f0e32d0bd44281a9b00904b6c7c80894afd59f151c7e5",
+        "target_sha256": "871080c1b4190a17f0852b0dc6665958489e3a7e1e1640d8cd33cad0a885b5e5"
       },
       "events:arc_daeun_the_test:/description_if_known/cut_sangchul_network": {
         "source_sha256": "6932f9d1c569a0a59b409f76bc6fc746ed788d8c6d1065da2e737ee9a26f958d",
@@ -183292,6 +183328,42 @@
       "ui:30억을 쥐고도 자기 손부터 내려다봤다.:/30억을 쥐고도 자기 손부터 내려다봤다.": {
         "source_sha256": "7dc152d6b99ff21d896899435351b74bfa25c94d152bacb5250a434974387c42",
         "target_sha256": "d3761795fb6c0e7598a68c56b89262e59d1fc9c003bdc2f9fba487f2d30ae722"
+      },
+      "events:arc_jiyeon_truth_moment:/description_if_known/jiyeon_seen_by_gifts&refused_jiyeon_deal": {
+        "source_sha256": "ca697be6ca9e7352f3afe61493a08b6167ad0cae88d41eff00634c5b9a2ea054",
+        "target_sha256": "0b4e4860e06e16aa1de4d0dbb7ef60420a4786fd0353d1967059c2d464ed3898"
+      },
+      "events:arc_jiyeon_truth_moment:/description_if_known/jiyeon_seen_by_gifts&took_jiyeon_deal": {
+        "source_sha256": "5a3fc8e8cddf66b0bfe9ac58907ce2f84d247e9ab3b50bc21ce8aa4932c22cdb",
+        "target_sha256": "d5cf3c222575a1337addfa29c7152d1fde73b304f54c2932f4d46d7770807921"
+      },
+      "events:arc_jiyeon_truth_moment:/description_if_known/refused_jiyeon_deal": {
+        "source_sha256": "1bc114884931e3b3b35bcc7d959f96be0cfdfeda421d44ecf10dcc4ba95fd9df",
+        "target_sha256": "9c696c7ecc4192cfaae0ced2151292b907282bcdb691d583d5521b0b5f3261e0"
+      },
+      "events:arc_jiyeon_truth_moment:/description_if_known/took_jiyeon_deal": {
+        "source_sha256": "4fb1590f373f7ce6b7f4c384fceac3f4d613c65e858f62b041df99f3b1f68a4c",
+        "target_sha256": "88512a7e445a4b08c300f4f4a59182f3d0dd581511fcb5d38828915fba358c6e"
+      },
+      "events:arc_jiyeon_truth_warned:/description_if_known/arc_opp_jiyeon_seen": {
+        "source_sha256": "37b7a89be74acade08269be1897044332c01b770611f6076ef2403972f20afd5",
+        "target_sha256": "9637193560d91a980e0f419ee8feffe4c5c132e6d2771a37dab1126fb7612bda"
+      },
+      "events:arc_jiyeon_truth_warned:/description_if_known/jiyeon_seen_by_gifts&arc_opp_jiyeon_seen": {
+        "source_sha256": "0df6e0f37b8e3048e8d1196d9ea80f8726e7e3b6ea7fb341c688c0d2917bf1f8",
+        "target_sha256": "cf4e736f2db5bb2d45170c1d6d05d3b8348223ab2c17878c6d852e6077fad62b"
+      },
+      "events:arc_opp_jiyeon_bunyang:/description_if_known/arc_jiyeon_truth_seen": {
+        "source_sha256": "dfd1b5e94da89bb9e59655ff81987e4c51b9dd2e02e386ab0f50895f8d4a48d7",
+        "target_sha256": "986cd0b8c285dcce5ea1184100d9510d26456c3e8f0fc718bf8b991ac769d08a"
+      },
+      "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_opp_jiyeon_seen": {
+        "source_sha256": "6d13f83668c809410cb4d5697e1d76fa8be7a971088e879fbccfb751bec05144",
+        "target_sha256": "26fdb999859f0351cbfe9dcf81a1104526c2d101e3d003f3f7ec40304da5be71"
+      },
+      "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_sangchul_deduction_seen&arc_opp_jiyeon_seen": {
+        "source_sha256": "43faceed76abd54d2ef96482cce12ce53c8a8d4ff105bca884c6ed55c077654e",
+        "target_sha256": "46b735f5d268374a206ff8875d849b845406a55df7e1e59ae269c9aab8cc01c3"
       }
     },
     "zh-TW": {
@@ -209804,8 +209876,8 @@
         "target_sha256": "221c89a2ae8e925c6599974f698c03f828e03b6d6250a2498eb58144b0bd81e9"
       },
       "events:callback_confronted_jiyeon_respect:/description": {
-        "source_sha256": "621b1ce71bbe05eb469f9eaa5611e39c7707057f3ea99f6ec701013a0ad79212",
-        "target_sha256": "09b64198923ae49be2823a2c67d9381ce5c22c083821d53d706e5e31766cf76c"
+        "source_sha256": "2e40f1a34fd9dcaa33e1cb9adfdd4ad8fccf0dff9f2fe15e2236828cb80b7913",
+        "target_sha256": "935a148ffc0bea7ce61f0a01a0c28dfb7c28a333c47ac2accad79e63a2ddbc55"
       },
       "events:callback_confronted_jiyeon_respect:/title": {
         "source_sha256": "47990134102c4dfd8942f41eb526cb58172d8e42fa5a2bc308eb7380174c48f5",
@@ -229616,8 +229688,8 @@
         "target_sha256": "3c27d5df60ebda66696c8576c7797cb57385c70c66cdc688094780612a991ee3"
       },
       "events:arc_jiyeon_truth_moment:/choices/0/result_text": {
-        "source_sha256": "4ebe9706ce27b772f8929d1be700e3217b2d4c4b60845142fd98bacd82784ac4",
-        "target_sha256": "b8a624e5baefb3c8991de717e3156a069c9856d810ed5f69313b225412e4d731"
+        "source_sha256": "325acf987e82754e4ea39abf4bd87416d14a57c3035b535a734e0a4fd82e8aee",
+        "target_sha256": "215c266db1b458993de0cb0d74e27fcbd99fcaca5881062db1508f13c44f1de3"
       },
       "events:arc_jiyeon_truth_moment:/choices/0/text": {
         "source_sha256": "5f170b06c103944a1a8b51a96196d9eb5652b47d48ef39474ea8399704d4ad19",
@@ -229628,8 +229700,8 @@
         "target_sha256": "52cd6212709e87df2d9eaee427bb6e3b1282975488717086792e165d7f9bdcf1"
       },
       "events:arc_jiyeon_truth_moment:/choices/1/text": {
-        "source_sha256": "576a9a3bceb06b4146ffe6bd1b69aa2de4b1842c198a8d43a0751290a9f12d7e",
-        "target_sha256": "cb131b8930d346bdfa948572594100299735e1f1bcb2f7178b9d398f27731048"
+        "source_sha256": "9fa6d510c3673407aae14cdf96dd19f19113036a73944c8ecf7aa29be1879848",
+        "target_sha256": "c6e8865f0dacac00cd499174c050b90e6557da16f28113cf4ba21bc6934775ac"
       },
       "events:arc_jiyeon_truth_moment:/choices/2/result_text": {
         "source_sha256": "e22fdb4d89f12cc9a6975d6a873399ed9fb4b59e53cff18b39dc939a40040a17",
@@ -229640,12 +229712,12 @@
         "target_sha256": "39df317ccace30ac82a46fc3fcb573e6b96fbe2f88c82cbd843000cd425167f1"
       },
       "events:arc_jiyeon_truth_moment:/description": {
-        "source_sha256": "f53c3c7ad8659dfe72e2a8e1dc620b3647f759f0a467cbb155e3fae56e8a4967",
-        "target_sha256": "41d826850b1835092c03b21adb018b2e42af315c814dabfefc294b6d2e9d6f82"
+        "source_sha256": "1291afa3192af93aedae629beeb22a60355cbadbe6a1b4c06071530044e588dd",
+        "target_sha256": "e88446949c83dd53e05298d54d77e315e1eb5cd48a1be29d292f6fb362097f04"
       },
       "events:arc_jiyeon_truth_moment:/description_if_known/jiyeon_seen_by_gifts": {
-        "source_sha256": "3e7dab72b3f3fd76b76a3eae1724cc9b26a67ac2a45eed9dcd5b2851e0cf9d40",
-        "target_sha256": "8ed20add85cc14aaeadc8bcbb68399dc1206eccfbf4b1ec4a32b81cdd56843d2"
+        "source_sha256": "80fd594fafd15c8f50f74a67913d0818cb37fea62b4def7328b45cfb263aae81",
+        "target_sha256": "0117853cddeeb5640bf4b69cff476e5d0976726f23a4268108ee1a6b54b290a8"
       },
       "events:arc_jiyeon_truth_moment:/title": {
         "source_sha256": "3778ce0b9d580ff76dfde97bbe6403c8ff4890908e7cf927e763d558bd54407a",
@@ -229676,12 +229748,12 @@
         "target_sha256": "593bece7e48546a8ca7c05669ac990b98fddadaf6549a568725caf6d7cc3b635"
       },
       "events:arc_jiyeon_truth_warned:/description": {
-        "source_sha256": "ab7bda4a3778cca6736ada73313fc97e1e4b9d607667f1cf5093e2534bb148e8",
-        "target_sha256": "5dd912b566b43153410bae236951105fb6dd24267430ecd21ed3e903ad026dba"
+        "source_sha256": "7db094fba2b1e85120477ee60ba6a99a17fe7c9fa4cec018c2018596cc2009e7",
+        "target_sha256": "cf00ed4ef341a0019a0404d4d2e802237c3158046c643e866a4f83876e3c7a3d"
       },
       "events:arc_jiyeon_truth_warned:/description_if_known/jiyeon_seen_by_gifts": {
-        "source_sha256": "761b957b618a1a70cb03cda0723fe631e49e4e6ea484591099925c85c03036c4",
-        "target_sha256": "7c1d14450209fb2afc8ef0c560ddb93cca13d1e049c8f59de8ee407725b6fe4c"
+        "source_sha256": "f90ea5e48ede90247c045a072200e93fcfb77b3904ea0c2326f633425bfee4da",
+        "target_sha256": "338dd6a47a72ff58270048413d40c2dba7c58138a14acbcde1561e7870dbe8a4"
       },
       "events:arc_jiyeon_truth_warned:/title": {
         "source_sha256": "292ab3c3dc1b70b3ed4575f1aa445438575216be887dc97337f7989adda50753",
@@ -230000,8 +230072,8 @@
         "target_sha256": "815863e280839c384e0b617e0535bc105ee265f392e69937a14cd73958c834fb"
       },
       "events:arc_sangchul_jiyeon_reveal:/description": {
-        "source_sha256": "7eeebcb008b105acbbdba1c84d46a7182be914b67ac6816347627f7aa0b6f3a1",
-        "target_sha256": "8b5093beca12c6fe8fc6f77dae47478a4257e032f24eb64d4e94e26e65df811a"
+        "source_sha256": "cc83b3972dab45662615770ac51d6fec6d9658d8e7f30eebb0b73b8bfbd9730e",
+        "target_sha256": "308a734619bea2d24fb16d005230797519301830c4431f8feee24b91e24a0f34"
       },
       "events:arc_sangchul_jiyeon_reveal:/title": {
         "source_sha256": "b52a055342d3d2b4f604a98bfb8dfe1c961cb8bfbcac525f4eac9d0b3c41dde1",
@@ -244656,8 +244728,8 @@
         "target_sha256": "36dac128bdaa79cfc658526e9931d0d083a4e84dd18132a4547fd77d6009b42e"
       },
       "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_sangchul_deduction_seen": {
-        "source_sha256": "55ac303d8c548f2e280400fe40f25a3fbd5dd3a4469af05b0b542015c83136b7",
-        "target_sha256": "323e7f98426a5ac0c2863826718ca443d14c952a265d50f43a97618c4ee741e4"
+        "source_sha256": "5b0ec6ccda56b42b8d0f0e32d0bd44281a9b00904b6c7c80894afd59f151c7e5",
+        "target_sha256": "04d1f4dca383b0d071bba8ec0883884e441fc0ce6030f5ff8282615bb25e1e6a"
       },
       "events:arc_daeun_the_test:/description_if_known/cut_sangchul_network": {
         "source_sha256": "6932f9d1c569a0a59b409f76bc6fc746ed788d8c6d1065da2e737ee9a26f958d",
@@ -246822,10 +246894,46 @@
       "ui:30억을 쥐고도 자기 손부터 내려다봤다.:/30억을 쥐고도 자기 손부터 내려다봤다.": {
         "source_sha256": "7dc152d6b99ff21d896899435351b74bfa25c94d152bacb5250a434974387c42",
         "target_sha256": "da6d9f145a59167d7c9b299f05bdec0da10c54b5c2d7c661e0ae75f6a301d41c"
+      },
+      "events:arc_jiyeon_truth_moment:/description_if_known/jiyeon_seen_by_gifts&refused_jiyeon_deal": {
+        "source_sha256": "ca697be6ca9e7352f3afe61493a08b6167ad0cae88d41eff00634c5b9a2ea054",
+        "target_sha256": "6314b1bb9de89c3fefb3a1c1d4e7ead9e4422df947dab144c93a7d7eaf4359e2"
+      },
+      "events:arc_jiyeon_truth_moment:/description_if_known/jiyeon_seen_by_gifts&took_jiyeon_deal": {
+        "source_sha256": "5a3fc8e8cddf66b0bfe9ac58907ce2f84d247e9ab3b50bc21ce8aa4932c22cdb",
+        "target_sha256": "6cec89233c5b2400dee6aef73d446c8e481e3e3ee19a36dce01b0806e60f8d43"
+      },
+      "events:arc_jiyeon_truth_moment:/description_if_known/refused_jiyeon_deal": {
+        "source_sha256": "1bc114884931e3b3b35bcc7d959f96be0cfdfeda421d44ecf10dcc4ba95fd9df",
+        "target_sha256": "4407161d45826ce27fff851fda1b84bba98d3167055ffc1de4dca795efb7bf08"
+      },
+      "events:arc_jiyeon_truth_moment:/description_if_known/took_jiyeon_deal": {
+        "source_sha256": "4fb1590f373f7ce6b7f4c384fceac3f4d613c65e858f62b041df99f3b1f68a4c",
+        "target_sha256": "12e40853f631f39f170e926286f9b48e61ee9780cf4e6436c939f9a592d2daee"
+      },
+      "events:arc_jiyeon_truth_warned:/description_if_known/arc_opp_jiyeon_seen": {
+        "source_sha256": "37b7a89be74acade08269be1897044332c01b770611f6076ef2403972f20afd5",
+        "target_sha256": "fd05154840223bffc6e3dcabc81055df459569913d5675bd16df455e91a3b879"
+      },
+      "events:arc_jiyeon_truth_warned:/description_if_known/jiyeon_seen_by_gifts&arc_opp_jiyeon_seen": {
+        "source_sha256": "0df6e0f37b8e3048e8d1196d9ea80f8726e7e3b6ea7fb341c688c0d2917bf1f8",
+        "target_sha256": "2a3f18d7137aa2f8321e378ecdce02a683f2d901c085f28fd35f532458fad56a"
+      },
+      "events:arc_opp_jiyeon_bunyang:/description_if_known/arc_jiyeon_truth_seen": {
+        "source_sha256": "dfd1b5e94da89bb9e59655ff81987e4c51b9dd2e02e386ab0f50895f8d4a48d7",
+        "target_sha256": "cbf61c4d8f6156cab3a97f717d94f649667cb3496b04848f66455bb2ed1a95dc"
+      },
+      "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_opp_jiyeon_seen": {
+        "source_sha256": "6d13f83668c809410cb4d5697e1d76fa8be7a971088e879fbccfb751bec05144",
+        "target_sha256": "e556822d556532bf268fb5a5e98f8480ca47b93ac885d9bbd62d508f6231e681"
+      },
+      "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_sangchul_deduction_seen&arc_opp_jiyeon_seen": {
+        "source_sha256": "43faceed76abd54d2ef96482cce12ce53c8a8d4ff105bca884c6ed55c077654e",
+        "target_sha256": "323e7f98426a5ac0c2863826718ca443d14c952a265d50f43a97618c4ee741e4"
       }
     }
   },
-  "accepted_sha256": "d01c44ba76851c5b4d6ac8ef72c2845389fb6c93db01da43703cd884397afa49",
+  "accepted_sha256": "0b0696d88376c197c0dc5094cf62dcdf362a63a34c1393882b980d4c128961d1",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

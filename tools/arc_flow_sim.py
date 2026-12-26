@@ -1392,8 +1392,11 @@ def story_mode_root_queue(S, event_ids):
     return story_queue
 
 
-def run(spine, traj, cast_flag_hook, choice_indices):
+def run(spine, traj, cast_flag_hook, choice_indices, *, track_visits=False):
     S = State(); fired = {}; firelog = {}; repeats = {}; bridge_log = {}
+    # Keep the original A/B projections (no StoryVisits receipts) alongside
+    # two additional runs that track the actual weeks of the same choices.
+    S.visit_dates = S.dates if track_visits else None
     story_queue_log = {}
     for t in range(1, 241):
         S.t = t; traj(S); cast_flag_hook(S)
@@ -2580,6 +2583,21 @@ else:
     print("  ✓ M19 reunion admission: M18 closed/M19 open/late recovery/once 8 cases")
 
 for name, spine, traj, hook, choice_indices in PATHS:
+    dated, _, duplicates, _, _, _ = run(spine, traj, hook, choice_indices, track_visits=True)
+    # The photo follows the actual departure by 24 weeks. Its reply takes
+    # the week before the midpoint scene. The couple instead sees the anniversary.
+    memories = {"arc_daeun_later_echo": 194}
+    if spine is PATH_A:
+        memories.update(arc_daeun_ghost=86, arc_daeun_year3_apart=110,
+                        callback_daeun_married_echo=122, arc_year_two_half=123,
+                        arc_daeun_year3_together=None)
+    else:
+        memories.update(arc_daeun_year3_together=102, arc_daeun_year3_apart=None,
+                        callback_daeun_married_echo=None)
+    wrong = {key: (dated.get(key), week) for key, week in memories.items() if dated.get(key) != week}
+    if duplicates or wrong:
+        fail += 1
+        print(f"  ✗ {name} 다은의 소식과 회상 순서: {wrong} 중복: {duplicates}")
     fired, firelog, repeats, S, bridge_log, story_queue_log = run(
         spine, traj, hook, choice_indices)
     counts = {y: sum(1 for t in range(a, b + 1) if t in firelog) for y, (a, b) in YEARS.items()}

@@ -87,7 +87,7 @@
   {
     "id": "callback_confronted_jiyeon_respect",
     "title": "따진 뒤 달라진 것",
-    "description": "카페에서 지연에게 이용당한 거 아니냐고 따진 지 한 달이 됐다. 지연은 그날 변명하지 않았다.\n\n오늘은 지연이 할 말이 있다며 {name}을 불렀다.",
+    "description": "카페에서 지연에게 이용하려고 만난 거 아니냐고 따진 지 한 달이 됐다. 지연은 그날 변명하지 않았다.\n\n오늘은 지연이 할 말이 있다며 {name}을 불렀다.",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,

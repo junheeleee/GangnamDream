@@ -119,10 +119,27 @@ def scheduled_sections():
                     label += " · 부산에서 온 전화를 받은 뒤"
                     if row["when"].get("unless_daeun_ended"):
                         label += " · 다은과 연애 중이면 우선"
+                if row["when"].get("daeun_photo_ready"):
+                    label += " · 이별 뒤 마지막 소식에서 24주 경과. 날짜가 없으면 121주부터"
+                if row["id"] == "arc_daeun_year3_together":
+                    label += " · 다은과 계속 만나는 경우"
             if row["when"].get("unless_deferred") or row["when"].get("unless_deferred_event") == row["id"]:
                 label += " · 예약된 장면 우선"
-            if slot == "hyunsu_recovery":
-                if "unless_deferred_event" in row["when"]:
+            if slot == "late_year_reactions":
+                label += " · 앞선 일정이 없을 때"
+                when = row["when"]
+                if "entered_network" in when.get("all", []):
+                    label += " · 상철의 모임에 참여했고 아직 진실을 모르는 경우"
+                if "min_grind_streak_weeks" in when:
+                    label += f" · 다은과 가까워진 뒤 돈에만 {when['min_grind_streak_weeks']}주 이상 연속으로 시간을 쓴 경우"
+                if "arc_intro_hyunsu_seen" in when.get("all", []):
+                    label += " · 현수와 처음 만난 뒤"
+            if slot == "friend_check_ins":
+                if row["when"].get("daeun_recall_ready"):
+                    label += " · 마지막 해 진입 후. 횡단보도 회상이 먼저였다면 8주 뒤부터"
+                elif "max_mental" in row["when"]:
+                    label += f" · 현수와 다시 연락하고 명함 보유, 멘탈 {row['when']['max_mental']} 이하"
+                elif "unless_deferred_event" in row["when"]:
                     label += " · 이전 저장에서 불합격 장면을 보지 않았고 예약도 없을 때"
                 else:
                     label += " · 현수가 진로를 바꾼 뒤 첫 재회"
@@ -130,8 +147,14 @@ def scheduled_sections():
                 label += f" · 순자산 {row['when']['min_assets'] // 100_000_000}억 원 이상"
             if row["id"] == "arc_36_body_signal":
                 label = f"161주 · 놓친 경우 {label}"
+            if "jaehyuk_scammed" in row["when"].get("all", []):
+                label += " · 재혁이 연락을 끊고 사기 피해를 확인한 뒤"
             if slot == "asset_milestones":
                 cond = row["when"]
+                if "player_route" in cond:
+                    label += f" · {cond['player_route']}"
+                if "assets_below" in cond:
+                    label += f" · 순자산 {cond['assets_below']:,}원 미만"
                 if "arc_final_stretch_seen" in cond.get("all", []):
                     label += " · 20억 장면 이후"
                 if "daeun_let_her_go" in cond.get("all", []):

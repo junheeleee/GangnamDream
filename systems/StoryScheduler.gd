@@ -236,7 +236,19 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 		return false
 	if conditions.get("orthodox_at_least_tied", false) and GameState.route_orthodox < GameState.route_unorthodox:
 		return false
+	# Old saves may carry a route flag even after the player changed paths.
+	if conditions.has("player_route") and GameState.player_route != conditions.player_route:
+		return false
 	if conditions.has("tendency") and GameState.tendency_realized != conditions.tendency:
+		return false
+	if conditions.has("max_mental") and GameState.mental > conditions.max_mental:
+		return false
+	if conditions.has("has_item") and not GameState.has_item(conditions.has_item):
+		return false
+	# Use the requested week, including when previewing the next month.
+	if conditions.get("daeun_recall_ready", false) and not VISITS.daeun_recall_ready(facts.event_id, facts.week):
+		return false
+	if conditions.get("daeun_photo_ready", false) and not VISITS.daeun_photo_ready(facts.week):
 		return false
 	if conditions.get("unless_daeun_ended", false) and VISITS.daeun_ended():
 		return false
@@ -270,6 +282,8 @@ static func _matches(conditions: Dictionary, flags: Dictionary, facts: Dictionar
 			return false
 		if conditions.has("exclude_job_category") and str(GameState.current_job.get("category", "")) == conditions.exclude_job_category:
 			return false
+	if conditions.has("min_grind_streak_weeks") and GameState.grind_streak_weeks < conditions.min_grind_streak_weeks:
+		return false
 	if conditions.has("min_investment_skill") and GameState.investment_skill < conditions.min_investment_skill:
 		return false
 	if conditions.get("unrealized_loss", false):

@@ -32,7 +32,7 @@
   {
     "id": "callback_confronted_jiyeon_respect",
     "title": "What Changed After Calling Her Out",
-    "description": "A month had passed since {name} asked Jiyeon at the café whether he had just been used. She hadn't made excuses that day.\n\nToday Jiyeon asked him to come, saying she had something to tell him.",
+    "description": "A month had passed since {name} asked Jiyeon at the café whether she had only been seeing him to use him. She hadn't made excuses that day.\n\nToday Jiyeon asked him to come, saying she had something to tell him.",
     "choices": [
       {
         "text": "Hear her out",

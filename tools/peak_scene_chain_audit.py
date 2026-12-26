@@ -13,6 +13,8 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+import story_schedule
+
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EVENTS_KO = os.path.join(ROOT, "content", "events")
@@ -2444,12 +2446,14 @@ def validate_breakup_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
         if stale_gate in daeun_gate:
             raise ValueError(f"Daeun final-choice retained the old asset corridor: {stale_gate}")
 
-    apart_at = source.find('return "arc_daeun_year3_apart"')
-    apart_start = source.rfind("\n\tvar daeun_apart_path", 0, apart_at)
-    apart_block = source[apart_start:apart_at + len('return "arc_daeun_year3_apart"')]
-    for token in ("daeun_let_drift", "daeun_breakup_begged"):
-        if token not in apart_block:
-            raise ValueError(f"Daeun year-three apart route lost breakup variant: {token}")
+    rows = story_schedule.read(source)["third_year_returns"]
+    apart = next((r for r in rows if r["id"] == "arc_daeun_year3_apart"), None)
+    exits = {("daeun_let_her_go", "arc_daeun_ghost_seen"), ("daeun_breakup_accepted",),
+             ("daeun_let_drift",), ("daeun_breakup_begged",)}
+    if (not apart or apart["weeks"] != [100, None] or not apart["when"].get("daeun_photo_ready")
+            or apart["when"].get("none") != ["arc_daeun_year3_apart_seen"]
+            or {tuple(b.get("all", [])) for b in apart["when"].get("any_of", [])} != exits):
+        raise ValueError("Daeun year-three photo lost a breakup path or its waiting period")
 
     father_at = source.find('return "arc_father_06_confession"')
     father_start = source.rfind("\n\tif ", 0, father_at)
@@ -2548,25 +2552,24 @@ def validate_review_appendix_contracts(
             raise ValueError(f"missing route condition before: {return_line}")
         return source[block_at:return_at + len(return_line)]
 
-    late_push = if_block_before('return "arc_late_game_push"')
-    for token in (
-        "t >= 205",
-        "t <= 215",
-        'f.get("arc_37_reckoning_seen", false)',
-        'f.get("arc_final_year_start_seen", false)',
-        "GameState.get_total_asset_value() < 2_800_000_000.0",
-    ):
-        if token not in late_push:
-            raise ValueError(f"late-game push window lost contract: {token}")
+    slots = story_schedule.read(source)
+    milestones = slots["asset_milestones"]
+    pushes = [row for row in milestones if row["id"] == "arc_late_game_push"]
+    if len(pushes) != 1 or pushes[0]["weeks"] != [205, 215]:
+        raise ValueError("late-game push must open only in weeks 205 through 215")
+    when = pushes[0]["when"]
+    if (when.get("player_route") != "투자형" or when.get("assets_below") != 2_800_000_000
+            or set(when.get("all", [])) != {"arc_37_reckoning_seen", "arc_final_year_start_seen", "route_invest"}
+            or when.get("none") != ["arc_late_game_push_seen"]):
+        raise ValueError("late-game push lost its investment, asset or prior scene requirements")
 
-    daeun_echo = if_block_before('return "arc_daeun_later_echo"')
-    for token in (
-        "t >= 193",
-        'f.get("arc_final_stretch_seen", false)',
-        'not f.get("arc_daeun_later_echo_seen", false)',
-    ):
-        if token not in daeun_echo:
-            raise ValueError(f"Daeun final-stretch echo lost gate: {token}")
+    echo = next((r for r in slots["friend_check_ins"] if r["id"] == "arc_daeun_later_echo"), None)
+    if (not echo or echo["weeks"] != [193, None] or not echo["when"].get("daeun_recall_ready")
+            or echo["when"].get("all") != ["arc_final_stretch_seen"]
+            or echo["when"].get("none") != ["arc_daeun_later_echo_seen"]
+            or {tuple(b.get("all", [])) for b in echo["when"].get("any_of", [])}
+            != {("arc_daeun_04_seen",), ("arc_daeun_ghost_seen",)}):
+        raise ValueError("Daeun final-stretch echo lost its prior visit or spacing gate")
 
     daeun_year5 = if_block_before('return "arc_daeun_year5_ending"')
     for token in (
