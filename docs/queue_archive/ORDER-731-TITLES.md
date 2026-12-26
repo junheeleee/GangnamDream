@@ -2502,3 +2502,100 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 
 - `arc_y4_marriage_talk`의 `/description_if_known/jiyeon_romance_started` 마지막 문단. 이관 전 `romance_jiyeon_s01` 197주 선택 화면의 대화 기록에서 지연이 “강남 다음은 뭐야?”라고 묻자 “거기에 다은의 이름은 없었다.”가 이어졌다. 지연과 연애 중이며 다은과 연애한 기록은 없다.
 - 한국어, 영어, 일본어, 간체, 번체 모두 지연판의 마지막 문단이 다은판과 같다. 지연판의 계획표에서 빠진 이름만 지연으로 맞춰 달라. 다은판과 공통 본문, 두 답, 지연 말투표와 결말 회수는 보존한다. `batch47/replay-facts.log`와 `old-verified/slots/197-arc_y4_marriage_talk.save`에서 확인할 수 있다.
+
+### 2026-12-26 [x] 드문 장면 여덟 편과 앞 묶음 대조
+
+- e7dbf5735의 18번 원고와 인용 두 곳이 이미 본편과 일치하는지 확인한 뒤 19번 원고 29칸을 다섯 언어에 적용한다. 234주 회상 표시와 3년 차 아버지의 전화 세 갈래, 선택 순서와 효과를 대조한다.
+- 대상은 다섯 언어의 arc_midgame, arc_pre_ending, arc_events, arc_drama, arc_chapter_themes, arc_daeun_married와 content/meta의 scene_presuppositions, full_game_localization, release_content_inventory, tools/full_game_volume_baseline.json, docs/CONTENT_RATING_INVENTORY.md 및 진행 기록이다.
+
+#### 교정 18·19 결과와 주간 점검
+
+1. [이관 47 검사](https://github.com/junheeleee/GangnamDream/actions/runs/51915252997)가 통과한 d248b88a9에 18번 다섯 장면 17칸과 직업 장면 인용 둘이 이미 들어 있었다. e7dbf5735와 다섯 언어로 대조하고 19번 여덟 장면 29칸과 아버지 전화 인용 둘을 추가했다. 총 230개 문구와 인용 네 곳이 일치한다.
+2. 선택 순서와 효과, 조건, 금액, 옛 장면 `arc_pre_ending_summit`은 그대로다. 번역 원장 87칸을 갱신하고 분량과 등급 검토 목록을 다시 계산했다. 병동에서 연락을 기다리는 글에서 ‘사망’이 빠져 공포 검색 후보만 129건에서 128건이 됐다.
+3. 112주에 병원에 못 갔다고 말하고 전화를 끊은 뒤에는 통화 표시를 닫는다. 다섯 언어에서 연락 방법 셋과 답 셋을 조합한 45건을 저장 복원까지 확인했다. 234주에는 229주의 답이 `[[c5read:0]]` 자리에 들어가는지 실제 표시 문단까지 대조하는 검사를 추가했다.
+4. 한국어 외 네 언어에서 유리문이 닫히는 문장에 배경과 거리 소리가 바뀌는 시점을 맞췄다. 240주에는 수첩에 순자산을 적는 동작 뒤에 결과를 검사한다. 펜 소리 일곱 곳과 뒤따르는 서명 문구 세 곳을 맞추고 다섯 언어의 두 선택 모두 확인했다.
+5. Godot 화면 구성 검사에서 19번 145가지 경우의 본문과 결과 885쪽을 1280×800으로 확인했다. 234·240주에 앞선 선택을 불러온 40건이 포함된다. 관련 검사 146개 통과. 근거는 `build/schedule731/rare119`의 `verified.log`, `run2/stdout`, `call.log`, `post/run_story_background_context_check.py`, `ink2.log`, `impact-receipts.json`이다. 새 정본 규칙은 없다.
+
+### 2026-12-26 [x] 교정 20과 무작위 카드 노출 경로
+
+- e135d92d9의 교정 19와 20을 대조하고 다은의 서명 장면 본문과 결과, 234주 회상 자리와 아버지 전화 인용 두 곳을 확인한다. 새 본편의 무작위 추첨과 직접 호출을 구분해 확인한다.
+- 만지는 파일은 다섯 언어 사건의 arc_addiction_recovery, arc_chapter_themes, arc_daeun_married, arc_events, arc_h2_beats, arc_pre_ending, arc_year3_drama, callback_events_5, drama_events, investment_events, life_events, racetrack_events과 번역 원장, 분량 기준표, 등급 목록 및 보고서, 관련 화면·검사와 진행 기록이다. 무작위 카드를 다시 켜지 않는다.
+
+#### 교정 19·20 결과와 주간 점검
+
+1. [교정 19 검사](https://github.com/junheeleee/GangnamDream/actions/runs/51929147233)를 마친 0cda6c82f에서 19번 29칸과 아버지 전화 인용 두 곳이 이미 일치했다. e135d92d9의 20번 34칸을 적용해 중복을 뺀 24장면 63칸, 다섯 언어 315개 문구를 대조했다.
+2. 다은의 서명 장면은 19번 본문과 20번의 두 결과를 함께 유지했다. 영어 첫 결과의 뜻도 확인했다. 234주 첫 문단의 `[[c5read:0]]`은 언어마다 한 번씩 남아 있다. 221주는 아버지에게 여쭙고 싶은 말을 적고 종이를 접는 두 문단에 맞춰 검사했다. 펜 소리는 첫 문단에만 난다.
+3. 선택 순서, 조건, 수치와 효과가 같다. 번역 원장 102건, 분량 기준표와 등급 목록을 갱신했다. 공포 후보는 19번 반영 후와 같은 128건이다. 관련 검사 114개, Godot 1280×800에서 20번 145가지 경우의 본문과 결과 845쪽, 234주 10경로와 저장 재개 두 건을 확인했다.
+4. 280194256에서 240주 완주 13판과 조기 결말 3판의 주별 사건과 응답, 결말이 기준과 일치했다. 옛 저장 23개도 복원했다. 근거는 `build/schedule731/last120`의 `verified.log`, `impact-receipts.json`, `run2/stdout`, `order.log`, `card-review.csv`다.
+5. 새 본편은 `_full_story_route_week`에서 주를 처리하므로 이전의 `draw_situations`로 넘어가지 않는다. 창업 추첨에서 화면에 띄울 수 있는 결과는 `startup_acquisition_offer`뿐이다. 무작위 카드를 다시 열 계획은 없다. 추후 재개를 검토하면 먼저 사용자에게 알리고 문장 교정을 요청한다. 직접 연결된 회상 47종 239회와 직업 카드 2종 16회를 확인했고 `kx_*`는 0회였다.
+
+<details>
+<summary>교정할 때 확인할 카드 49종과 그 밖의 조건부 후보</summary>
+
+완주 12판과 조기 결말 3판의 3,396주를 집계했다. 같은 시드에서 답 하나만 바꾼 추가 완주판은 중복 집계를 피하려고 뺐다. 표는 등장 기록이며 재집필 요청은 아니다. 교정 원고 묶음 번호는 1~20과 별도 회상 원고에서 같은 ID가 발견된 경우만 표시한다. 이 기록만으로 교정이 끝났는지는 판단할 수 없다.
+
+| 장면 | ID | 등장 횟수 | 확인한 주차 | 원고 묶음 |
+|---|---|---:|---|---|
+| 그날의 무게 | `callback_father_confession_echo` | 14 | 124 |  |
+| 쓰다 지운 답장 | `callback_hyunsu_drift_ignored_echo` | 14 | 65, 109, 113, 138, 149, 173, 209 |  |
+| 승차권과 약봉지 | `callback_medication_visited_echo` | 12 | 70, 71 | 1 |
+| 링크드인 메시지 | `amb_headhunter_00` | 10 | 195, 196 | 1 |
+| 일 자체는 괜찮았다 | `callback_enjoyed_work_echo` | 10 | 33, 37, 61, 65, 109 | 1 |
+| 그때 진심으로 얘기한 것 | `callback_honest_comparison_echo` | 10 | 138, 165, 173, 205, 209, 217 | 1 |
+| 그 무서운 말 | `callback_shared_doubt_echo` | 10 | 81, 98, 109, 138, 149 | 1 |
+| 그 생일, 쉬기로 했던 것 | `callback_birthday_rest_echo` | 9 | 170, 173, 209, 217, 221, 233 |  |
+| 음료 두 개 | `callback_hyunsu_comforted_echo` | 9 | 65, 98, 109, 113, 138, 165, 170 |  |
+| 아버지가 더 말했다 | `callback_asked_father_more_echo` | 8 | 61, 65, 81 | 1 |
+| 진심으로 축하해준 것 | `callback_congratulated_friend_echo` | 7 | 217, 233, 237 |  |
+| 내가 쓴 줄 | `callback_crossed_line_early_echo` | 7 | 41, 47 |  |
+| 다은씨 회사 앞 | `callback_daeun_gangnam_first_echo` | 7 | 155, 158, 165 |  |
+| 그때 솔직했던 것 | `callback_gangnam_doubt_echo` | 7 | 65, 81, 113 | 1 |
+| 처음부터 그랬다 | `callback_gangnam_reason_father_echo` | 7 | 197, 209, 221, 233, 237 | 1 |
+| 그때 달려왔던 것 | `callback_rushed_to_father_echo` | 7 | 103 | 1 |
+| 그때 방을 보여드린 것 | `callback_showed_room_parents_echo` | 7 | 149, 165, 173 |  |
+| 그날 말한 잔액 | `callback_told_daeun_everything_echo` | 7 | 107 |  |
+| 첫 의뢰 | `amb_freelance_first` | 6 | 30, 32 | 1 |
+| 그때 방을 안 보여드린 것 | `callback_hid_room_parents_echo` | 6 | 165, 197, 217 |  |
+| 계속 쓰고 있다 | `callback_used_sangchul_after_echo` | 6 | 146, 147 |  |
+| 맨 아래 칸 | `callback_accepted_job_grind_echo` | 5 | 37, 54, 61 |  |
+| 그때 SNS를 끊은 것 | `callback_cut_sns_echo` | 5 | 173, 197, 205, 225 | 1 |
+| 몇 분 남았나 | `callback_daeun_knows_struggle_echo` | 5 | 197, 217, 221, 225 |  |
+| 같이 가는 거라던 것 | `callback_daeun_year3_stable_echo` | 5 | 209, 221, 225, 233 | 1 |
+| 버티는 사람 | `callback_midpoint_steady_echo` | 5 | 209, 217, 221, 233 | 1 |
+| 현수가 처음 맡은 장부 | `callback_asked_hyunsu_plan_echo` | 4 | 81, 113, 149 |  |
+| 달걀 대신 두부 | `callback_daeun_daily_life_echo` | 4 | 110 |  |
+| 그날의 다짐 | `callback_gangnam_vow_echo` | 4 | 113, 125, 138, 149 | 1 |
+| 그때 먼저 연락했던 것 | `callback_reached_out_35_echo` | 4 | 209, 217, 225 | 1 |
+| 먼저 거는 사람 | `callback_called_father_first_echo` | 3 | 221, 225, 233 | 1 |
+| 또 한강까지 걸었다 | `callback_goal_grounded_echo` | 3 | 217, 221, 233 | 1 |
+| 첫 월급, 투자 앱을 켠 것 | `callback_invest_mindset_echo` | 3 | 109, 113, 138 | 1 |
+| 각자 찾아가는 중 | `callback_jiyeon_real_talk_echo` | 3 | 209, 225 | 1 |
+| 1년치 기록을 정리했던 날 | `callback_keeps_records_echo` | 3 | 113, 129 | 11, 12 |
+| 묻어둔 것 | `callback_sangchul_truth_buried_echo` | 3 | 146 | 1 |
+| 그때 못 본 척한 것 | `callback_avoided_comparison_echo` | 2 | 138, 229 | 1 |
+| 그날 사진 | `callback_daeun_married_echo` | 2 | 123, 125 |  |
+| 작게 해, 처음엔 | `callback_investment_lesson_echo` | 2 | 33, 36 | 1 |
+| 아버지한테 직접 전화한 것 | `callback_called_about_medication_echo` | 1 | 173 | 1 |
+| 사기당하고 현수한테 연락한 것 | `callback_called_hyunsu_scam_echo` | 1 | 237 | 1 |
+| 숫자와 날짜 | `callback_chose_money_father_echo` | 1 | 200 | 1 |
+| 다음엔 같이 | `callback_daeun_honest_together_echo` | 1 | 165 |  |
+| 접힌 접수증 | `callback_escaped_dirty_money_echo` | 1 | 47 |  |
+| 그냥 자려고 누웠던 밤 | `callback_goal_questioned_echo` | 1 | 225 | 11 |
+| 그때 안 왔던 것 | `callback_medication_ignored_echo` | 1 | 71 | 1 |
+| 그래, 잘 됐다 | `callback_sangchul_news_father_echo` | 1 | 233 | 10 |
+| 그때 그 전화 | `callback_told_father_win_echo` | 1 | 233 |  |
+| 그때 혼자 걸었던 것 | `callback_walked_alone_35_echo` | 1 | 205 | 1 |
+
+지난 선택에 따라 이어지는 장면도 남겨 둔다. 다음 집계는 위 표와 일부 겹친다.
+
+- `content/meta/rhythm_recall_ledger.json`의 `callback_*_echo` 107종 중 36종이 나왔다. 나머지 71종도 `systems/RhythmRecall.gd`에서 이전 선택, 경과 주차, 직전 인물, 이미 본 장면을 확인한다. 모든 조건을 실제로 만족하는지는 별도 확인이 필요하다.
+- 47주에는 `content/meta/story_schedule.json`의 `first_year_returns`가 피해금을 돌려줬는지에 따라 장면을 가른다. 첫 의뢰는 25~48주에 보유 현금 300만 원 이하 등의 조건을 보고, 헤드헌터 제안은 195주 이후 회사원 경로에서 연다.
+- 회상 목록 밖에서 앞 사건이 참조하지만 15판에선 보지 못한 회상도 있다. 아래는 데이터에서 확인한 연결이다. 옛 저장에서만 읽는 앞 사건도 있으므로 이번 새 판에서의 노출을 뜻하지 않는다.
+
+    - `arc_daeun_05_breaking` → `callback_daeun_breakup_begged_echo`
+    - `arc_opp_sangchul_realty` → `callback_declined_sangchul_deal_echo`
+    - `hyunsu_pass_news` → `callback_hyunsu_departure_meal_echo`
+    - `arc_father_03_hospital` → `callback_sent_money_instead_echo`
+    - `arc_daeun_money_gap` → `callback_told_daeun_investing_echo`
+
+</details>

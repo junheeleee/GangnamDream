@@ -74,7 +74,7 @@
   {
     "id": "arc_y3_ledger_kept",
     "title": "A Year Held Onto",
-    "description": "The same calendar, but he saw something different. Over the past year, he hadn't let go of anyone.\n\nBetween the numbers in each square, other entries were mixed in. Birthdays, a hospital visit, late dinners. Written in a different ink, scattered across the calendar — sparse, but steady.\n\nHe'd been slower than others for it. That was a fact. A calendar of nothing but numbers would have meant a thicker account.\n\nNot a consolation but a confirmation. This is the time I spent. The hand turning the page wasn't heavy.",
+    "description": "It was the same calendar, but today he noticed something else. Between the numbers in the squares there was other writing. A birthday, a hospital visit, a late dinner. The ink was a different color each time.\n\nIf he'd spent those days making money, there would be more in his account. And it was true he was slower than other people.\n\nStill, there wasn't one of those days he wished he'd stayed away. {name} turned another page.",
     "choices": [
       {
         "text": "Trust this pace",
@@ -82,7 +82,7 @@
       },
       {
         "text": "\"Is this why I'm behind?\"",
-        "result_text": "Closing the calendar, for a second, other people's accounts came to mind. The pace of those who had filled the same year with nothing but numbers.\n\nAfraid the time spent holding on would come back as the price of being late. An honest fear.\n\nEven lying in the dark with the light off, that arithmetic stayed on a while."
+        "result_text": "As he closed the calendar, he thought of other people's accounts. Someone who'd done nothing but save all year, how far ahead would they be by now?\n\nHe didn't regret going. He was just scared that at this rate he'd never catch up.\n\nEven with the light off, lying in bed, he kept doing the math."
       }
     ]
   },
@@ -107,7 +107,7 @@
   {
     "id": "arc_y3_hyunsu_verdict",
     "title": "Hyunsu's Long Exam",
-    "description": "Hyunsu got in touch. He'd failed the final interview. The end of more than six years of exams.\n\nAnd yet his voice was calm. Through the phone came the sound of him drinking something. Coffee, maybe. A man whose world has ended doesn't drink coffee.\n\n\"I'll just try again. This is the pace I live at.\"\n\n{name}, searching for words of comfort, stopped instead. A man who had spent more than six years bound to that exam owned that sentence. {name}, in his third year in Seoul, did not.",
+    "description": "Hyunsu got in touch. He'd failed the final interview. The end of more than six years of exams.\n\nAnd yet his voice was calm. Through the phone came the sound of him drinking something. Coffee, maybe. A man whose world has ended doesn't drink coffee.\n\n\"I'll just try again. This is the pace I live at.\"\n\n{name} had been looking for something comforting to say, and now he had nothing. That came from a man who’d done nothing but take exams for more than six years. {name}, three years into running around Seoul, had never once been able to say it.",
     "choices": [
       {
         "text": "\"I envy your pace.\"",
@@ -115,7 +115,7 @@
       },
       {
         "text": "Just comfort him, swallow my own unease",
-        "result_text": "\"You'll be fine, you'll get it.\" He said the right thing, but his mouth tasted bitter.\n\nHe hung up and sat back down at the desk. For a moment the numbers on the monitor meant nothing at all.\n\nThat he envied Hyunsu's calm — he never managed to say it. {name} kept a separate drawer for the things he never managed to say."
+        "result_text": "\"You'll be fine, you'll get it.\" He said the right thing, but his mouth tasted bitter.\n\nHe hung up and sat back down at the desk. For a moment the numbers on the monitor meant nothing at all.\n\nHe never did tell Hyunsu he envied him. It was one more thing {name} hadn't managed to say."
       }
     ]
   },

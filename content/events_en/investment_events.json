@@ -658,15 +658,15 @@
   {
     "id": "orthodox_institutional_access",
     "title": "The Institutional Door Opens",
-    "description": "Everything he had built so far had opened one door.\nThe private banking floor of a securities firm, where ordinary clients never go.\n\n\"We can share our research team's reports in advance.\nWithin legal bounds, of course. But earlier information is better.\"\n\nThe receptionist said {name}'s name right on the first try.",
+    "description": "The brokerage called, and he went to its private banking center. It wasn't even on the same floor as the counters where people take a number and wait. The receptionist knew who {name} was before asking.\n\n“We can share our research team's reports with you first.\nWithin legal bounds, of course. The sooner you know, the better.”",
     "choices": [
       {
         "text": "Accept PB services.",
-        "result_text": "Now receiving analysis one day ahead of the market.\nPublic information — but the interpretation is different.\nThe first report came with {name}'s name printed on the cover."
+        "result_text": "From the next day, a report came every morning. Ordinary clients got the same material a day later, they said. Even news he already knew looked different in the reports.\n{name}'s name was printed on the cover of the first one."
       },
       {
         "text": "Thank you, but I want to decide on my own.",
-        "result_text": "{name} chose to trust {name}'s own judgment.\nThe contact was disappointed but understanding.\n\"Call if you change your mind.\"\nThat card stayed in the wallet."
+        "result_text": "“Thank you, but I'd rather handle it on my own.”\nThe banker looked sorry but didn't push.\n“If you ever change your mind, give us a call.”\nHe put the business card in his wallet."
       }
     ]
   },
@@ -707,11 +707,11 @@
   {
     "id": "inv_ipo_hot_tip",
     "title": "IPO Jackpot Forecast",
-    "description": "Word came from a senior at work.\n\"This AI semiconductor IPO — institutions are pushing it hard.\nEquality allocation subscribers should expect two or three upper-limit days as a baseline.\"\n\nDeposit gets locked up and allocation is luck —\nbut in this market, there's a feeling it'll come through.\nHow much to put in is the only question.",
+    "description": "A senior at work tipped him off.\n“That AI chip IPO coming up? The institutions are all over it.\nGet in through the equal allotment and they say it'll hit the upper limit two or three times, easy.”\n\nApplying would tie up his money for days, and how many shares he got would be luck. Still, the way the market was going, it looked good.\nHow much should he put in? Or should he just skip it?",
     "choices": [
       {
         "text": "Go big",
-        "result_text": "{name} applied for the subscription. The days with capital frozen feel long.\nFind out on listing day.\n{name} waited, watching numbers dance on the screen."
+        "result_text": "He applied. The days with his money tied up went slowly.\n{name} kept opening the trading app though there was nothing to see. He wouldn't know until listing day."
       },
       {
         "text": "Small amount only",

@@ -1732,22 +1732,22 @@
   {
     "id": "jeongseon_big_loss_bus",
     "title": "The Bus Home",
-    "description": "{name} walked out of the Jeongseon casino.\n\nHe got on the bus.\nMountains blurred past the window.\n\nHe added up in his head what he had lost today.\nHe kept recounting the same number.\n\nIt didn't matter how many times. It was always the same number.",
+    "description": "{name} walked out of the Jeongseon casino.\n\nHe got on the bus. Mountains went by outside the window.\n\nHe took the money he'd brought and subtracted what was left. Maybe he'd counted wrong, so he started over and did it again.\n\nNo matter how many times he tried, he had lost the same amount.",
     "choices": [
       {
         "text": "It was entertainment money. Just call it fun.",
-        "result_text": "He settled on that conclusion.\n\nHe half believed it.\nNot completely.\n\n{name} didn't take out the phone all the way to the terminal."
+        "result_text": "He decided to call it the price of a day out. A movie and a meal cost money too.\n\nThat made it a little better, though he'd never spent this much on a movie.\n\n{name} didn't take out his phone until the bus reached the terminal."
       },
       {
         "text": "Never going back. For real this time.",
-        "result_text": "Hard to say how long that resolve will last.\n\nBut in this moment, it was sincere.\n\nThe bus pulled away. {name} closed his eyes.\nSleep wouldn't come all the way over the mountains."
+        "result_text": "Even {name} didn't know how many days it would last. But right now he meant it.\n\nHe tilted his seat back and closed his eyes.\n\nThey crossed the last of the mountains and he still hadn't slept."
       }
     ]
   },
   {
     "id": "jeongseon_big_win_urge",
     "title": "One More Round",
-    "description": "The money {name} won today was in his wallet.\n\nHe was on the way home, but his feet wouldn't move.\n\nHe had been lucky today.\nAnd when he's lucky, the luck keeps going.\nAt least, that was what his head was telling him right now.",
+    "description": "Today's winnings were in his wallet. It would hardly fold.\n\nHe'd come out to go home, but his feet wouldn't move. It felt like a day when nothing could go wrong. When would he get another one like this?\n\n{name} looked toward the shuttle stop, then back at the entrance.",
     "choices": [
       {
         "text": "Go back in. Today's your day.",
@@ -1755,7 +1755,7 @@
       },
       {
         "text": "Quit while you're ahead. Go home.",
-        "result_text": "He turned around.\n\nNot an easy decision.\n\nToday, at least on this one call, {name} made the right move.\nThe walk home felt lighter."
+        "result_text": "{name} walked toward the shuttle. A few steps on, he looked back.\n\nIn his seat he opened his wallet. The money was still there. Only when the bus started moving did his shoulders relax."
       }
     ]
   },

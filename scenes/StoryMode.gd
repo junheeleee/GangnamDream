@@ -8845,9 +8845,9 @@ func _w112_call_presentation(source_paragraph_index: int, result_phase: bool) ->
 	var presentation := DataRegistry.get_story_presentation(W112_FATHER_CALL).duplicate(true)
 	# The first prose paragraph includes preparation (and only ends with the dial
 	# on receipt variants). The connected call starts with Father's answer in P1.
-	# Only choice 2 explicitly shows the ended call in its final paragraph.
+	# The apology and the appointment both return to Minjun after the call.
 	if (not result_phase and source_paragraph_index == 0) \
-			or (result_phase and _pending_result_choice_index == 2 and source_paragraph_index >= 2):
+			or (result_phase and _pending_result_choice_index in [1, 2] and source_paragraph_index >= 2):
 		presentation["channel"] = "internal"
 		presentation.erase("state")
 		presentation.erase("remote_actor")

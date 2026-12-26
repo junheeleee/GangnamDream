@@ -836,11 +836,11 @@
   {
     "id": "arc_y4_father_outcome_unknown",
     "title": "An Unconfirmed Course",
-    "description": "The ward connection ended during a staff handoff. The next notice contained only an intake time and an expected callback time. The records currently available could not establish whether Dad had survived the acute deterioration or had not.\n\n{name} did not fill the blank with hope or bereavement. He kept only the ward number, the patient's name, and the time at which someone would call again on one screen. Until the next confirmation, those were all the facts he could state.",
+    "description": "The call to the ward had come at the change of shift and been cut off. The message that followed gave only the time his call was logged and the time they would ring back. It said nothing about whether Dad had come through or not.\n\n{name} read the message again from the top. It didn’t say things had gone well. It didn’t say they hadn’t. All he could do was wait for the phone to ring.",
     "choices": [
       {
-        "text": "Keep only the confirmed times and ward number, and do not declare an outcome",
-        "result_text": "{name} copied the intake and expected callback times exactly. He wrote neither stable nor dead. No guess entered the record in place of Dad's present condition.\n\nWhen he closed the screen, two times without an outcome remained in the notebook. Enduring what he did not know was different from inventing an ending that was not there."
+        "text": "Wait for the ward to call back",
+        "result_text": "{name} wrote the ward’s number and the time of the call in his notebook. Under it he started to write that Dad would be all right, then stopped.\n\nHe turned the ringer up as loud as it would go and set the phone on his knee. Each time it felt as if ages had passed, he looked at the clock, and it had only been a few minutes."
       }
     ]
   },

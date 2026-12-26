@@ -590,7 +590,7 @@
     "choices": [
       {
         "text": "Admit it. \"I think something's off with me lately\"",
-        "result_text": "{name} put the phone in a drawer. Just for tonight.\nAdmitting it wasn't easy. But it was better than looking away from the mirror."
+        "result_text": "{name} put the phone in a drawer. For tonight, at least.\nNow that he'd said it out loud, his face burned. He looked in the mirror again anyway."
       },
       {
         "text": "It's nothing. Everyone lives like this",
