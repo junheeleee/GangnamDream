@@ -2612,3 +2612,8 @@ PR #122 f20ba46c9의 PLAYED6 원고 29편을 검토한다. 만지는 파일은 c
 3. 200주 이후 두 장면은 좁은 방 뒤에서 별도로 판정한다. 자산 20억 원 경계와 5년 차 계약 경로를 확인했다. 기본 15판에서 민서의 첫 만남은 146~149주, 재회는 160주 또는 162주에 한 번씩 나왔다. 완주한 12판은 모두 미달 경로였다. 20억 원 이상 도착 장면은 경계 검사에서 확인했다.
 4. 이관 전 149주 강연과 160주 카페에서 저장했다. 두 파일을 이관 뒤 다섯 언어로 불러와 양쪽 답을 각각 골랐다. 20건 모두 원래 선택 순서와 명함을 받거나 속내를 들은 기록이 일치했고, 기존 검사 저장 23개도 이어졌다.
 5. 240주 완주 13판과 조기 결말 3판의 사건 순서, 선택, 결말이 기준과 일치했다. 관련 검사 118개 통과. 근거는 `build/schedule731/batch48`의 `post48.log`, `final-facts.log`, `old-verified`, `resume.log`, `order.log`, `evidence.log`다. 대사나 선택 효과, 비교 기준은 바꾸지 않았다.
+
+### 2026-12-27 [~] 착수 · 교정 21 · 편의점 약속과 첫해 Mac
+
+- 02cd71c9a의 회상 8종 15칸을 다섯 언어에 반영한다. 직원이 먼저 알려 준 금요일 저녁 약속을 37주와 69주에서 각각 확인하고, 손수레 약속을 할 수 없는 주에는 기존 대사를 유지한다. 첫해 Mac 앱과 압축 파일을 준비한다.
+- 만지는 파일은 다섯 언어의 callback_events_13, callback_events_23, callback_events_41, callback_events_45, callback_events_5, callback_events_52, callback_events_9 및 locale/hands_on.json, scenes/ui/DecisionPhone.gd, tools/StoryScheduleCheck.gd, 번역 원장 및 진행 기록이다. 선택, 효과, 일정, 인용문과 분량 기준표는 보존한다.
