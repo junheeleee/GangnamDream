@@ -30,8 +30,8 @@
 - [2026-11-15 결정](#2026-11-15-정식판-세-갈래-필수--사용자-결정)대로 도박은 정식판에서 끝까지 플레이할 수 있어야 한다. 다만 본편을 즐기는 데 필요한 것으로 만들지 않는다.
 - 투자도 진입장벽이 높아 필수로 두지 않는다. 가볍게 하는 사람은 이야기와 서울 나들이로 끝까지 간다. “배우기는 쉽고 마스터하기는 어렵게.” 깊게 하거나 변칙으로 노는 사람을 위한 자리도 만든다.
 - 그 자리는 이미 있는 [카지노 연습 도전](BALANCE.md#casino-practice)을 투자, 홀덤, 과천으로 넓히는 것이다. “고시원에서만 산다”처럼 게임의 재미와 상관없는 조건을 거는 회차는 만들지 않는다(사용자 지적). 난이도와 회차 조건 코드도 되살리지 않는다.
-- 초안: [가볍게, 깊게, 변칙으로](https://github.com/junheeleee/GangnamDream/blob/5d49be34eb058e89c3a6603aa79f40ce92b223b5/docs/queue_backlog/CLAUDE-DEPTH-LAYERS-DRAFT-2026-12-22.md), [판에서만 30억](https://github.com/junheeleee/GangnamDream/blob/5d49be34eb058e89c3a6603aa79f40ce92b223b5/docs/queue_backlog/CLAUDE-SIDE-GOALS-DRAFT-2026-12-22.md). 초안의 수치는 위의 원고·설계 판단 위임을 따른다.
-- 설계 초안은 [판과 이야기 잇기](https://github.com/junheeleee/GangnamDream/blob/5d49be34eb058e89c3a6603aa79f40ce92b223b5/docs/queue_backlog/CLAUDE-PLAY-INTO-STORY-2026-12-22.md)다. 원칙은 “판에서 배운 것이 사람 앞에서 쓰인다”. 기존 연습 모드와 겹치는 제안은 별도로 채택하지 않는다.
+- 초안: [가볍게, 깊게, 변칙으로](https://github.com/junheeleee/GangnamDream/blob/5d49be34eb058e89c3a6603aa79f40ce92b223b5/docs/queue_backlog/CLAUDE-DEPTH-LAYERS-DRAFT-2026-12-22.md), [판에서만 30억](https://github.com/junheeleee/GangnamDream/blob/5d49be34eb058e89c3a6603aa79f40ce92b223b5/docs/queue_backlog/CLAUDE-SIDE-GOALS-DRAFT-2026-12-22.md). 수치는 Codex 의견 뒤 사용자가 정한다.
+- 설계 초안은 [판과 이야기 잇기](https://github.com/junheeleee/GangnamDream/blob/5d49be34eb058e89c3a6603aa79f40ce92b223b5/docs/queue_backlog/CLAUDE-PLAY-INTO-STORY-2026-12-22.md)다. 원칙은 “판에서 배운 것이 사람 앞에서 쓰인다”. 돈의 크기와 입구 변경은 Codex 의견을 듣고 사용자가 정한다.
 
 ## 2026-12-22 5년 차는 하진과 조 이사가 한 해를 끌고 간다 (사용자 승인)
 
@@ -44,8 +44,8 @@
 
 ## 2026-12-22 음악은 지금의 실악기 편곡을 쓰고 Suno는 쓰지 않는다
 
-- Codex가 실제 악기 녹음 샘플로 음악을 직접 만든 뒤 Suno가 필요 없다고 판단했고, 사용자가 이를 전했다. [2026-12-01](#2026-12-01-음악은-suno-생성곡을-쓸-수-있다-효과음은-실제-녹음-유지--사용자-결정)의 예외는 현행 제작 기준에서 제외한다.
-- 음악이 게임에 어울리는지는 사용자가 완성본을 플레이하며 듣고 정한다. 음악 제작 방식을 바꾸려면 사용자 결정과 상점 설문 재확인이 필요하다.
+- Codex가 실제 악기 녹음 샘플로 음악을 직접 만든 뒤 Suno가 필요 없다고 판단했고, 사용자가 이를 전했다. [2026-12-01](#2026-12-01-음악은-suno-생성곡을-쓸-수-있다-효과음은-실제-녹음-유지--사용자-결정)의 Suno 허용은 쓰지 않은 채 남긴다.
+- 음악이 게임에 어울리는지는 사용자가 완성본을 플레이하며 듣고 정한다. 그때 Suno로 바꾸면 상점 설문의 오디오 문장도 같은 커밋에서 고친다.
 
 ## 2026-12-22 손조작에 ‘두드리기’를 더한다 (사용자 승인)
 

@@ -3,7 +3,7 @@
 ## 2026-12-27
 
 - 838 [장면·사진 저장 실패 시 기존 수집 기록을 보존하고 다음 만남에서 재시도](queue_archive/ORDER-838-GALLERY.md).
-- [과로 전 선택, 월말·고액 매매와 71주 어머니 문자 대조](queue_archive/ORDER-836-REST.md). 836·846 Claude 원고 필요.
+- [결정 10건·회상 22번·15개 직종의 휴식 검증](queue_archive/ORDER-836-DEC27.md). [변경 전 비교](queue_archive/ORDER-836-REST.md).
 - [경마 순위·금액·시각, 5억 원 목표와 원룸 보증금 검사](queue_archive/ORDER-157-STORY-COUNTS.md).
 - [같은 연인과 보낸 네 계절, 새벽의 다은 답장과 서울 데이트를 업적에 반영](queue_archive/ORDER-838-DATES.md).
 - [정산 주와 종료 주, 두 회차의 장면 차이와 업적 28종 대조](queue_archive/ORDER-838-REPLAY.md).
