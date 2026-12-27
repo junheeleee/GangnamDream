@@ -3890,5 +3890,40 @@
     "ja": "引っ越しには現金が%s必要です。あと%s足りません。",
     "zh-CN": "搬家需要备有%s现金，还差%s。",
     "zh-TW": "搬家需要備妥%s現金，還差%s。"
+  },
+  "raceStart": {
+    "ko": "경주를 적어 둔 수첩을 넘기며 몇 번 맞혔는지 셌다. 집에 가는 차를 몇 번 놓쳤는지는 어디에도 안 적혀 있었다.",
+    "en": "I went through the notebook where I’d written down my races and counted how many times I’d been right. Nowhere did it say how many times I’d missed my ride home.",
+    "ja": "レースを書いておいた手帳をめくりながら、何回当てたか数えた。帰りの車を何回逃したかは、どこにも書いていなかった。",
+    "zh-CN": "我翻着记比赛的本子，数自己押中了几次。错过了几次回家的车，哪里都没写。",
+    "zh-TW": "我翻著記比賽的本子，數自己押中了幾次。錯過了幾次回家的車，哪裡都沒寫。"
+  },
+  "raceEnd": {
+    "ko": "내 경마 얘기를 글로 싣고 싶다는 연락이 왔다. 첫 문장은 벌써 정해져 있었다. “마지막 경주가 나를 살렸다.”",
+    "en": "Someone wanted to publish my story about the races. They already had the first line. “The last race saved me.”",
+    "ja": "僕の競馬の話を記事に載せたいという連絡が来た。最初の一文はもう決まっていた。「最後のレースが僕を救った」",
+    "zh-CN": "有人联系我，想刊登我赌马的经历。第一句话他们已经定好了：“最后一场比赛救了我。”",
+    "zh-TW": "有人聯繫我，想刊登我賭馬的經歷。第一句話他們已經定好了：「最後一場比賽救了我。」"
+  },
+  "raceEndA": {
+    "ko": "경주를 적은 수첩을 찍어 보낸다",
+    "en": "Send photos of the notebook",
+    "ja": "手帳を撮って送る",
+    "zh-CN": "把本子拍下来发过去",
+    "zh-TW": "把本子拍下來傳過去"
+  },
+  "raceEnd0": {
+    "ko": "못 맞힌 날까지 수첩을 전부 찍어 보냈다. 편집자가 첫 문장 끝을 물음표로 바꿨다. “마지막 경주가 나를 살렸다?”",
+    "en": "I sent photos of every page, the losing days too. The editor changed the end of the first line to a question mark. “The last race saved me?”",
+    "ja": "外れた日まで手帳を全部撮って送った。編集者が最初の一文の終わりを疑問符に変えた。「最後のレースが僕を救った？」",
+    "zh-CN": "我把本子一页页拍下来发了过去，没中的日子也在里面。编辑把第一句的句号改成了问号：“最后一场比赛救了我？”",
+    "zh-TW": "我把本子一頁頁拍下來傳了過去，沒中的日子也在裡面。編輯把第一句的句號改成了問號：「最後一場比賽救了我？」"
+  },
+  "raceEnd0After": {
+    "ko": "내 얘기가 실린 책을 도서관에서 봤다. 사람들이 제일 많이 접어 둔 데는 얼마를 땄는지 나온 쪽이 아니었다. 내가 다음 경주를 기다리며 몇 시간을 앉아 있었는지 적은 쪽이었다.",
+    "en": "I found the book with my story in the library. The page people had folded down most wasn’t the one about how much I won. It was the one that said how many hours I’d sat waiting for the next race.",
+    "ja": "僕の話が載った本を図書館で見つけた。一番多く折られていたのは、いくら勝ったかのページではなかった。次のレースを待って何時間座っていたかを書いたページだった。",
+    "zh-CN": "我在图书馆看到了登着我经历的那本书。被折得最多的，不是写赢了多少的那页，而是写我为了等下一场比赛坐了几个小时的那页。",
+    "zh-TW": "我在圖書館看到了登著我經歷的那本書。被折得最多的，不是寫贏了多少的那頁，而是寫我為了等下一場比賽坐了幾個小時的那頁。"
   }
 }

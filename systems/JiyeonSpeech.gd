@@ -6,7 +6,10 @@ const VISITS := preload("res://systems/StoryVisits.gd")
 const WORDS := preload("res://locale/jiyeon_speech.json")
 const RECORD := "jiyeon_plain_speech"
 const POLITE := "jiyeon_polite_speech"
-const READINGS := [RECORD, POLITE]
+const ARTICLE := "arc_jiyeon_father_records"
+const CALL := "jiyeon_article_call"
+const CALL_PLAIN := "jiyeon_article_call_plain"
+const READINGS := [RECORD, POLITE, CALL, CALL_PLAIN]
 
 
 static func close_now() -> bool:
@@ -30,6 +33,10 @@ static func owns(id: String) -> bool:
 
 
 static func live(id: String) -> String:
+	# Only a live encounter consults the itinerary. A saved choice and a
+	# gallery snapshot carry the exact combination of place and register.
+	if id == ARTICLE and VISITS.busan(GameState.turn):
+		return CALL_PLAIN if close_now() else CALL
 	if not owns(id):
 		return ""
 	var reading := RECORD if close_now() else POLITE
@@ -52,12 +59,31 @@ static func _text(row: Dictionary, key: String, original: String) -> String:
 	return row.get(key, {}).get(LocaleManager.language, original)
 
 
+static func _line(id: String, reading: String, key: String, original: String) -> String:
+	if reading == CALL_PLAIN:
+		# The choice itself is shared with Seoul. Only Korean and Japanese
+		# have separate informal replies. Other languages still need the call.
+		if key == "text0":
+			return _text(WORDS.data[RECORD][id], key, original)
+		original = _text(WORDS.data[CALL][id], key, original)
+	return _text(WORDS.data[reading][id], key, original)
+
+
+static func article_presentation(choice: int = -1, paragraph: int = 0) -> Dictionary:
+	if choice == 1 and paragraph >= 2:
+		return {"channel": "narration", "portrait_role": "none", "nameplate_role": "hidden",
+			"scene_location": "current_housing"}
+	var reply := choice == 0 and paragraph >= 3
+	return {"channel": "message" if reply else "phone", "state": "received" if reply else "connected",
+		"scene_location": "current_housing", "remote_actor": "jiyeon", "remote_location": "busan",
+		"portrait_role": "remote"}
+
+
 static func spoken_choice(id: String, index: int, choice: Dictionary, reading: String) -> Dictionary:
-	var row: Dictionary = WORDS.data[reading][id]
 	var out := choice.duplicate()
 	for field in ["text", "result_text"]:
 		if choice.has(field):
-			out[field] = _text(row, field + str(index), choice[field])
+			out[field] = _line(id, reading, field + str(index), choice[field])
 	return out
 
 
@@ -65,15 +91,16 @@ static func spoken_event(event: Dictionary, reading: String) -> Dictionary:
 	var id := str(event.get("id", ""))
 	if reading.is_empty() or not WORDS.data[reading].has(id):
 		return event
-	# Only text is projected. Leave the registry, option indices, branching,
-	# costs and all other authored fields intact.
-	var row: Dictionary = WORDS.data[reading][id]
+	# Do not mutate the registry or the choice payload used for effects.
 	var out := event.duplicate()
-	out.description = _text(row, "description", event.description)
+	if reading in [CALL, CALL_PLAIN]:
+		out[CALL] = true
+		out.background = "current_housing"
+	out.description = _line(id, reading, "description", event.description)
 	if event.has("description_if_known"):
 		out.description_if_known = event.description_if_known.duplicate()
 		for selector in out.description_if_known:
-			out.description_if_known[selector] = _text(row, "known/" + selector, event.description_if_known[selector])
+			out.description_if_known[selector] = _line(id, reading, "known/" + selector, event.description_if_known[selector])
 	out.choices = event.choices.duplicate()
 	for i in out.choices.size():
 		out.choices[i] = spoken_choice(id, i, event.choices[i], reading)

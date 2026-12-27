@@ -27,7 +27,17 @@ const RETURN := {"office":173,"pro":176,"free":185,"trade":206,"bet":209,"family
 	"daeun":212,"jiyeon":217,"found":221,"crew":226}
 
 
+const SETTLEMENT := preload("res://systems/GambleSettlement.gd")
+const TRACK_LINES := ["betStart", "betEnd", "betEndA", "betEnd0", "betEnd0After"]
+
+
 static func line(key: String) -> String:
+	if key in TRACK_LINES:
+		# A table visited after publication cannot change what was sent.
+		var published: Dictionary = book().get("bet2", {})
+		var track := bool(published.get("race_only", false)) if not published.is_empty() else SETTLEMENT.race_only(GameState.flags)
+		if track:
+			key = "race" + key.trim_prefix("bet")
 	var text: String = TEXT.data[key][LocaleManager.language]
 	# A name can contain a percent sign. Substitute the rent destination first.
 	if key == "move": return text
@@ -231,6 +241,8 @@ static func commit(day: Dictionary, choice: int, free: int) -> String:
 	var id: String = live.id
 	var row := {"week":week, "road":live.road,"page":live.page,"pick":choice,"cost":cost,
 		"job":GameState.current_job.get("id","")}
+	if id == "bet2" and SETTLEMENT.race_only(GameState.flags):
+		row["race_only"] = true
 	if live.road == "move" and log.has(id):
 		row["prior"] = log[id].get("prior",[]) + [log[id].week]
 	if live.road == "move" and choice == 0:

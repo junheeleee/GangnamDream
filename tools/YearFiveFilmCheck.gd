@@ -29,6 +29,7 @@ func _ready() -> void:
 	_check_autumn()
 	_check_first_nights()
 	_check_speech()
+	_check_article_call()
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("YEAR_FIVE_FILM_CHECK_FAIL " + failure)
@@ -502,4 +503,45 @@ func _check_speech() -> void:
 	GameState.flags.daeun_romance_started = true
 	if SPEECH.close_now() or story._localized_story_event(TALK) != DataRegistry.find_event(TALK):
 		_fail("Daeun marriage scene")
+	story.free()
+
+
+func _check_article_call() -> void:
+	_fresh()
+	var story := preload("res://scenes/StoryMode.gd").new()
+	GameState.turn = 136
+	var id := SPEECH.ARTICLE
+	var base: Dictionary = DataRegistry.find_event(id)
+	var original := base.duplicate(true)
+	GameState.flags.arc_y3_jiyeon_departure_seen = true
+	GameState.flags.warned_about_jiyeon = true
+	GameState.flags.jiyeon_romance_started = true
+	var captured: Array = story._live_gallery_selector_matches(base)
+	var remote: Dictionary = story._spoken_event(base, false)
+	if not SPEECH.CALL_PLAIN in captured or remote.background != "current_housing" \
+			or story._initial_story_presentation(remote).get("channel") != "phone":
+		_fail("article must reach Jiyeon in Busan by phone")
+	if remote.description == base.description or remote.description_if_known == base.description_if_known \
+			or remote.choices[0].text != SPEECH.spoken_event(base, SPEECH.RECORD).choices[0].text:
+		_fail("article call did not preserve the warning or familiar choice")
+	for option in 2:
+		var changed: Dictionary = remote.choices[option].duplicate()
+		for field in ["text", "result_text"]:
+			changed[field] = base.choices[option][field]
+		if changed != base.choices[option] or remote.choices[option].result_text == base.choices[option].result_text:
+			_fail("article call changed an effect or retained a cafe result")
+	if not GameState.apply_choice(remote, remote.choices[0]):
+		_fail("article call result")
+	GameState.flags.arc_y3_jiyeon_departure_seen = false
+	GameState.flags.jiyeon_romance_started = false
+	if story._spoken_event(base, true) != remote or story._spoken_event(base, false) != original:
+		_fail("saved article or next trip followed the wrong itinerary")
+	story._read_only_replay = true
+	story._gallery_replay_snapshot = {"selector_matches": {id: captured}}
+	if story._spoken_event(base, false) != remote:
+		_fail("gallery lost the Busan article call")
+	GameState.flags.arc_y3_jiyeon_departure_seen = true
+	story._gallery_replay_snapshot = {}
+	if story._spoken_event(base, false) != original or base != original:
+		_fail("new itinerary rewrote a legacy cafe encounter")
 	story.free()

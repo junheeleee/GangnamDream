@@ -2798,7 +2798,7 @@
    "checks": [
     {
      "kind": "alive",
-     "quote": "아버지 혈압약 시작했다",
+     "quote": "아버지 요즘 약 드시기 시작했어",
      "require": [
       {
        "path": "flags",

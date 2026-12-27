@@ -568,6 +568,9 @@ def _walk_event_flags(ev, game_sets, game_reads_json, cast_sets, cast_reads_json
     dik = ev.get("description_if_known", {})
     if isinstance(dik, dict):
         for condition_key in dik.keys():
+            # Computed from settled wagers when the scene is read, then saved in its gallery snapshot.
+            if ev.get("id") in ("gamble_y5_stop_ahead", "gamble_y5_empty_hands") and condition_key == "gamble_race_only":
+                continue
             # StoryMode derives these two shuttle introductions from the previous choice receipt.
             if ev.get("id") == "habit_casino_trip" and condition_key in ("shuttle_last_entered", "shuttle_last_waited"):
                 continue

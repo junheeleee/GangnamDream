@@ -6212,6 +6212,9 @@ func _last_shuttle_selector() -> String:
 	return selector
 
 func _live_known_flag_condition_matches(condition_key: String) -> bool:
+	# A gallery snapshot records the selector before any later bets.
+	if condition_key == "gamble_race_only":
+		return preload("res://systems/GambleSettlement.gd").race_only(GameState.flags)
 	for raw_flag_id in condition_key.split("&", false):
 		var flag_id := str(raw_flag_id).strip_edges()
 		if flag_id.is_empty() or not GameState.flags.get(flag_id, false):
@@ -7630,7 +7633,7 @@ func _opening_background_id() -> String:
 		return FIRST_SAVINGS_BANK_OVERVIEW
 	var backgrounds: Variant = _story_paragraph_backgrounds()
 	var place := str(backgrounds[0]) if backgrounds is Array and not backgrounds.is_empty() else ""
-	if place.is_empty() and ImageRegistry.is_current_home_night(_current):
+	if place.is_empty() and (_current.get(JIYEON_SPEECH.CALL, false) or ImageRegistry.is_current_home_night(_current)):
 		var home := _resolve_story_background_id(CURRENT_HOUSING_ID)
 		return ImageRegistry.night_home_background(home)
 	if place.is_empty():
@@ -8821,6 +8824,8 @@ func _w133_listing_is_public(event: Dictionary) -> bool:
 	return choices.size() == 5 and GameState.choice_available(event, choices[3])
 
 func _initial_story_presentation(event: Dictionary) -> Dictionary:
+	if event.get(JIYEON_SPEECH.CALL, false):
+		return JIYEON_SPEECH.article_presentation()
 	if event.has("reunion_replies"):
 		if event.reunion_replies.length() in [0, REUNION.LAST]:
 			return {"channel": "narration", "participants": ["player"], "portrait_role": "none"}
@@ -8918,6 +8923,13 @@ func _refresh_story_paragraph_presentation(
 	_refresh_activities_label()
 	_object_insert.present(event_id, source_paragraph_index, _pending_after_result)
 	_sync_shuttle_window(source_paragraph_index)
+	if _current.get(JIYEON_SPEECH.CALL, false):
+		var choice := _pending_result_choice_index if _pending_after_result else -1
+		var call := JIYEON_SPEECH.article_presentation(choice, source_paragraph_index)
+		if force_refresh or call != _current_presentation:
+			_current_presentation = call
+			_show_portrait(_resolved_story_surface_portrait_id())
+		return
 	var call_end_source_index := -1
 	if _pending_after_result:
 		var section := _dialogue_section()
