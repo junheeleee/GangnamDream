@@ -86,7 +86,56 @@ static func _first_paid_turn(flags: Dictionary, activity: String) -> int:
 	return first
 
 
+const MEETINGS := preload("res://locale/meeting_recalls.json")
+
+
+# The old and new introductions can set the same flag. Require the actual
+# answer and its continuation before opening a memory of the new meeting.
+static func meeting_key(row: Dictionary, turn: int, history: Array, flags: Dictionary) -> String:
+	var rule: Dictionary = row.get("meeting", {})
+	if rule.is_empty() or (rule.has("stop") and flags.get(rule.stop, false)):
+		return ""
+	var at := -1
+	var follow := -1
+	for entry in history:
+		if not entry is Dictionary:
+			continue
+		var id: String = entry.get("event_id", "")
+		var week := int(entry.get("turn", -1))
+		if week <= 0 or week > turn:
+			continue
+		if rule.has("until") and id == rule.until:
+			return ""
+		if rule.has("follow") and id == rule.follow:
+			follow = maxi(follow, week)
+		if rule.choices.has(id) and int(entry.get("choice_index", -1)) in rule.choices[id]:
+			at = maxi(at, week)
+	if at < 1 or (rule.has("follow") and follow != at):
+		return ""
+	var elapsed := turn - at
+	return rule.key if elapsed >= rule.window[0] and elapsed <= rule.window[1] else ""
+
+
+static func recorded_meeting(id: String, flags: Dictionary) -> String:
+	return flags.get(STATE_FLAG, {}).get("meetings", {}).get(id, "")
+
+
+static func meeting_text(source: Dictionary, key: String) -> Dictionary:
+	if key.is_empty() or not MEETINGS.data.has(key):
+		return source
+	var lines: Dictionary = MEETINGS.data[key]
+	var event := source.duplicate(true)
+	var lang := LocaleManager.language
+	event.description = lines["/description"][lang]
+	for index in 2:
+		for field in ["text", "result_text"]:
+			event.choices[index][field] = lines["/choices/%d/%s" % [index, field]][lang]
+	return event
+
+
 static func in_elapsed_window(row: Dictionary, turn: int, event_log: Array, flags: Dictionary = {}) -> bool:
+	if row.has("meeting") and decision_turn(row, event_log) < 0:
+		return not meeting_key(row, turn, event_log, flags).is_empty()
 	if row.has("first_paid_activity"):
 		var first := _first_paid_turn(flags, str(row.first_paid_activity))
 		var age := turn - first
@@ -269,6 +318,7 @@ static func take_scene(flags: Dictionary, turn: int, last_story_turn: int,
 	var candidates := ledger() if rows.is_empty() else rows
 	var previous_cast := _previous_week_cast(flags, turn, event_log, candidates)
 	var selected := ""
+	var reading := ""
 	for raw_row in candidates:
 		if not raw_row is Dictionary:
 			continue
@@ -289,15 +339,25 @@ static func take_scene(flags: Dictionary, turn: int, last_story_turn: int,
 			var cast: Dictionary = _scene_cast(EventManager.live_event_variant_id(event_id), row.get("person", ""))
 			if cast.keys().any(func(actor: String) -> bool: return previous_cast.has(actor)):
 				continue
+		var key := meeting_key(row, turn, history, flags)
+		if not key.is_empty() and decision_turn(row, history) > 0:
+			key = ""  # A legacy decision owns its original wording.
 		if needs_decision and not _recall_offers_decision(event_id):
 			# The ordinary gap may still take its oldest expression if no
 			# later eligible decision exists. Never spend it while searching.
 			if gap and selected.is_empty():
 				selected = event_id
+				reading = key
 			continue
 		selected = event_id
+		reading = key
 		break
 	if not selected.is_empty():
+		if not reading.is_empty():
+			# The next meeting or a language switch cannot change a saved result.
+			if not state.has("meetings"):
+				state["meetings"] = {}
+			state.meetings[selected] = reading
 		used.append(selected)
 		state["last_turn"] = turn
 		flags[STATE_FLAG] = state

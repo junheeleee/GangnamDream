@@ -4148,6 +4148,17 @@ func _fail_closed_chapter5_language_refresh(event_id: String) -> bool:
 func _spoken_event(source: Dictionary, result_page: bool) -> Dictionary:
 	var id := str(source.get("id", ""))
 	const SHOP := preload("res://systems/DaeunStore.gd")
+	if id.begins_with("callback_"):
+		var memory := ""
+		if _read_only_replay:
+			for key in RHYTHM_RECALL.MEETINGS.data:
+				if _gallery_selector_matches(id, key):
+					memory = key
+					break
+		else:
+			memory = RHYTHM_RECALL.recorded_meeting(id, GameState.flags)
+		if not memory.is_empty():
+			return RHYTHM_RECALL.meeting_text(source, memory)
 	if id == SHOP.MEMORY and not _read_only_replay:
 		return SHOP.remember(source, GameState.flags)
 	if id.begins_with("ep4_") and source.has("store_lines"):
@@ -5341,6 +5352,9 @@ func _live_gallery_selector_matches(event: Dictionary) -> Array[String]:
 	var slot := _description_slot(event)
 	if slot > 0:
 		_append_gallery_selector(matches, "description_cycle_%d" % slot)
+	var memory := RHYTHM_RECALL.recorded_meeting(id, GameState.flags)
+	if not memory.is_empty():
+		_append_gallery_selector(matches, memory)
 	var reading := JIYEON_SPEECH.live(id)
 	if not reading.is_empty():
 		_append_gallery_selector(matches, reading)
