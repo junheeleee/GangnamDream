@@ -54,3 +54,7 @@
 - 처음 획득, 사진만 있음, 업적만 있음, 둘 다 있음의 네 상태에서 쓰기를 0~2번 허용해 12건을 비교했다. 수정 뒤에는 쓰기가 막히면 원래 상태가 남았다. 한 번 이상 쓸 수 있으면 두 기록이 모두 남았다. 216주에 얻어 둔 사진은 복구 후에도 216주로 표시됐다.
 - 95주 근무 시 해금하지 않고, 96주 근무 뒤 반복해서 열어도 사진과 업적이 하나씩만 남았다. 결과는 build/schedule731/friday838의 red02.log, green01.log, award01.log에 있다.
 - 별도 구형 칭호 화면 검사는 [이전 기록](ORDER-731-TITLES.md)에 남은 불일치 212건과 오류 문장이 모두 같았다. build/venues731/legacy-issues와 build/schedule731/end838/titles-issues를 그대로 대조했다. 이 검사는 통과로 세지 않았다.
+
+## [~] 같은 달에 얻은 칭호
+
+한 번의 정산에서 받은 칭호가 서로 다른 해에 기록되는 경우를 재현한다. 저장 중단과 다음 회차의 보너스, 도감의 날짜와 조작을 확인한다. 대상은 autoloads/MetaProgression.gd, tools/AchievementPathCheck.gd와 이 문서, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md다.
