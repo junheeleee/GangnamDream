@@ -59,6 +59,7 @@ func _ready() -> void:
 	_check_flag_paths()
 	_check_direct_hidden_paths()
 	_check_evening()
+	_check_story_dates()
 	_restore_meta_file()
 	LocaleManager.language = _original_language
 	DataRegistry.reload()
@@ -397,6 +398,53 @@ func _fail(message: String) -> void:
 	_failures.append(message)
 
 const KEEPSAKES := preload("res://systems/EveningKeepsakes.gd")
+
+
+func _check_story_dates() -> void:
+	const DATES := preload("res://systems/SeoulDate.gd")
+	const CONTACTS := preload("res://systems/MonthVisits.gd")
+	_reset_progression()
+	GameState.turn = 189
+	var book := {"160":{"last":0,"river":1}, "172":{"last":1,"atelier":0},
+			"184":{"last":2,"market":1}, "192":{"last":3,"tower":0}}
+	GameState.flags[DATES.KEY] = {"daeun":book}
+	GameState.flags.season_dates_by_partner = {"jiyeon":8}
+	MetaProgression.record_run({})
+	_assert_id_set("future winter or two partners", _unlocked_ids(), [])
+	GameState.turn = 193
+	GameState.flags.season_dates_by_partner = []
+	for bad in [null, false, {}, {"last":false,"river":1}, {"last":3,"tower":2},
+			{"last":3,"tower":0.5}, {"last":1,"tower":1}]:
+		book["192"] = bad
+		if DATES.seasons_this_run("daeun", 192) != 7:
+			_fail("invalid date completed a season")
+	MetaProgression.record_run({})
+	_assert_id_set("invalid date", _unlocked_ids(), [])
+	GameState.event_log.append({"event_id":"arc_season_snow_daeun"})
+	MetaProgression.record_run({})
+	_assert_id_set("current receipts and old winter", _unlocked_ids(), ["four_seasons"])
+	_reset_progression()
+	GameState.turn = 233
+	book["192"] = {"last":3.0,"tower":0.0}
+	GameState.flags[DATES.KEY] = {"jiyeon":book}
+	MetaProgression.record_run({})
+	_assert_id_set("Seoul only", _unlocked_ids(), ["four_seasons"])
+	_reset_progression()
+	for h in range(-1, 25):
+		if CONTACTS._dawn_hour(h) != (h in [0, 1, 2, 3, 4, 5]):
+			_fail("dawn boundary %d" % h)
+	for bad in [null, true, -1, 4.5, "5", {}, 4]:
+		GameState.flags[CONTACTS.DAWN_COUNT] = bad
+		MetaProgression.restore_play_awards(null)
+	_assert_id_set("four dawn meetings or corrupt count", _unlocked_ids(), [])
+	GameState.flags[CONTACTS.DAWN_COUNT] = 5.0
+	MetaProgression.restore_play_awards(null)
+	MetaProgression.restore_play_awards([])
+	_assert_id_set("recover after fifth contact", _unlocked_ids(), ["dawn_people"])
+	_assert_id_set("recover display once", MetaProgression.play_awards(), ["dawn_people"])
+	_reset_progression()
+	MetaProgression.restore_play_awards(null)
+	_assert_id_set("new run after dawn", MetaProgression.play_awards(), [])
 
 
 func _check_evening() -> void:

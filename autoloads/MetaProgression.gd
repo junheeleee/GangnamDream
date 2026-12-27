@@ -698,11 +698,20 @@ func play_awards() -> Array:
 	return _play_awards.filter(_earned_here)
 
 
+func check_dawn_award() -> void:
+	if preload("res://systems/MonthVisits.gd").dawn_count() >= 5:
+		unlock_achievement("dawn_people")
+
+
 func restore_play_awards(ids: Variant) -> void:
 	_play_awards.clear()
-	if not ids is Array or ids.size() > DataRegistry.achievements_by_id.size(): return
-	for id in ids:
-		if id is String: _remember_play_award(id)
+	if ids is Array and ids.size() <= DataRegistry.achievements_by_id.size():
+		for id in ids:
+			if id is String: _remember_play_award(id)
+	# The fifth encounter was saved before its profile award. Retry a
+	# missing write or recover this run's display without counting it again.
+	if not GameState.is_game_over:
+		check_dawn_award()
 
 
 # ── 칭호 시스템 ───────────────────────────────────────────────────
@@ -1210,9 +1219,14 @@ func record_run(summary):
 	if rf.get("beat_addiction", false):
 		data["beat_addiction_ever"] = true
 		unlock_achievement("beat_addiction")
-	# 히든 업적 "사계" — 한 런에서 계절 스페셜 데이트 4종(벚꽃·바다·불꽃·첫눈)을 모두 경험
+	check_dawn_award()
+	# 서울 데이트와 옛 계절 특별편을 같은 회차, 같은 상대끼리만 합친다.
+	var dates := preload("res://systems/SeoulDate.gd")
+	var legacy: Variant = rf.get("season_dates_by_partner")
 	for partner in ["daeun", "jiyeon"]:
-		var seasons := int(rf.get("season_dates_by_partner", {}).get(partner, 0))
+		var seasons := dates.seasons_this_run(partner, GameState.turn)
+		if legacy is Dictionary and _valid_integral_number(legacy.get(partner), 0, 15):
+			seasons |= int(legacy[partner])
 		# Older runs may have the dated story entries but no per-partner mask.
 		var ids := ["arc_season_cherry_", "arc_season_sea_", "arc_season_fireworks_", "arc_season_snow_"]
 		for row in GameState.event_log:
