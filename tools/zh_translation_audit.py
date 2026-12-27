@@ -9685,6 +9685,21 @@ def _story_quantities(lang: str, key: str, source: str, target: str):
     event = key.split(":", 2)[1]
     tw = lang == "zh-TW"
     pairs = []
+    # Normalize only the observed units. Leave amounts and rank order
+    # visible to the shared money and numeric-sequence checks.
+    if key == "events:arc_ch1_invest_first_chart:/choices/0/text" and "1만원" in source:
+        return source, target.replace("投入一萬韓元" if tw else "投入一万韩元",
+                                      "投入1萬韓元" if tw else "投入1万韩元")
+    if key == "events:arc_midpoint_reckoning:/description" and "30억까지" in source:
+        return source, target.replace("離三十億韓元" if tw else "离三十亿韩元",
+                                      "離30億韓元" if tw else "离30亿韩元")
+    if key == "events:race_big_win:/description" and "1착과 2착" in source and "쌍승" in source:
+        # 名 is a finishing place here, not a count of people.
+        return source, re.sub(r"第[一1]名和第[二2]名", "第1和第2", target)
+    if key == "events:arc_34_routine_trap:/description_unorthodox":
+        pairs.append(("다른 일이 한 줄씩", "又填进一件活", "又填進一件工作"))
+    if tw and key == "events:story_pressure:/description":
+        pairs.append(("알림이 두 줄", "畫面上兩則通知"))
     if event in _STORY_QUANTITIES:
         pairs.append(_STORY_QUANTITIES[event])
     if _cafe_single_call(key, source):
@@ -9894,6 +9909,14 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
         from daeun_ep4.quantities import chinese
         money_pair = chinese(lang, key, numeric_context, target)
         notice_numbers = (*money_pair, [])
+    if (key == "events:race_last_train_home:/description_if_known/racetrack_guide_met"
+            and "경마신문" in source and "“3번이 확실해" in source):
+        # "3번" is the horse number in the quote. Three attempts (3次)
+        # cannot substitute for it, nor can the Line 4 train outside it.
+        number = "3號" if lang == "zh-TW" else "3号"
+        if not re.search(r'[“「"]\s*' + number + r'(?![線线\d])', target):
+            errors.append("missing race number in quoted tip")
+        numeric_context = numeric_context.replace("“3번이 확실해", "“3번마가 확실해")
     if notice_numbers is None and (pair := _story_quantities(lang, key, numeric_context, target)):
         money_pair = pair
         notice_numbers = (*pair, [])
