@@ -42,7 +42,12 @@ def check_run(path, events, sources):
     last_choice = {}
     lines = path.read_text().splitlines()
     books = [json.loads(line.removeprefix("FACT_BOOK ")) for line in lines if line.startswith("FACT_BOOK ")]
-    if len(books) != 1 or not any(line == "Y1_DONE" or line.startswith("RUN_DONE week=") for line in lines):
+    try:
+        terminal = audit.early_stop(lines, path.stem)
+    except (ValueError, KeyError, TypeError) as exc:
+        return counts, [str(exc)]
+    normal = sum(line == "Y1_DONE" or line.startswith("RUN_DONE week=") for line in lines)
+    if len(books) != 1 or normal + int(terminal is not None) != 1:
         return counts, ["missing final ledger or completion marker"]
     scenes = audit.parse_run(path)
     cards = chapter_acknowledgements(path, scenes)

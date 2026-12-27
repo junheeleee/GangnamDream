@@ -142,6 +142,11 @@ func _drive_main(main: Node) -> bool:
 
 func _record(record_type: String, occurrence_id: String, payload: Dictionary,
 		scene_path: String = "", forced_week: int = -1) -> void:
+	if record_type == "early_ending":
+		# The final screen bypasses the normal year card. Keep the actual
+		# terminal week visible instead of claiming the rest of the year.
+		print("FACT_BOOK ", JSON.stringify(GameState.story_facts))
+		print("FACT_EARLY ", JSON.stringify({"week": payload.week, "ending": payload.ending_id}))
 	if record_type == "story_choice":
 		print("CHOICE ", JSON.stringify({"week": int(GameState.turn), "id": str(payload.get("event_id", "")),
 			"choice": int(payload.get("authored_index", -1))}))

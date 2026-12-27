@@ -536,7 +536,7 @@
    "checks": []
   },
   "arc_father_quiet_call": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-27",
    "checks": [
     {
      "kind": "alive",
@@ -554,9 +554,18 @@
      "quote": "다은 씨가 삼각김밥 하나 사면",
      "require": [
       {
-       "path": "seen",
-       "op": "has",
-       "value": "arc_daeun_01_meet"
+       "any": [
+        {
+         "path": "seen",
+         "op": "has",
+         "value": "arc_daeun_01_meet"
+        },
+        {
+         "path": "seen",
+         "op": "has",
+         "value": "ep4_witness"
+        }
+       ]
       }
      ]
     },
@@ -596,11 +605,11 @@
    ]
   },
   "v2_hanbit_offer_message": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-27",
    "checks": [
     {
      "kind": "happened",
-     "quote": "2월에 본 면접을",
+     "quote": "지난 1차 면접 결과",
      "require": [
       {
        "path": "seen",
@@ -615,9 +624,15 @@
      "require": [
       {
        "path": "job",
-       "op": "falsy"
+       "op": "in",
+       "value": [
+        "",
+        "job_01",
+        "job_02"
+       ]
       }
-     ]
+     ],
+     "note": "무직이거나 편의점·배달 일을 하다가 한빛유통으로 옮길 수 있다."
     }
    ]
   },
@@ -1446,16 +1461,25 @@
    "checks": []
   },
   "callback_daeun_supportive_warmth": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-27",
    "checks": [
     {
      "kind": "choice_ref",
      "quote": "그날 분식집에서 제 얘기 다 들으셨잖아요",
      "require": [
       {
-       "path": "chose",
-       "op": "has",
-       "value": "arc_daeun_02_regular:0"
+       "any": [
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_daeun_02_regular:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "ep4_bus:0"
+        }
+       ]
       }
      ]
     }
