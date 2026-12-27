@@ -32,6 +32,7 @@ func _ready() -> void:
 	_check_ending_discovery()
 	_check_play_achievements()
 	_check_notebook()
+	_check_print_retry()
 	_check_walk_home()
 	_check_shifts()
 	_check_couple()
@@ -64,8 +65,31 @@ func _ready() -> void:
 	await _release_audio_for_exit()
 	for failure in _failures: push_error(failure)
 	if _failures.is_empty():
-		print("LIFE_REVIEW_OK locales=5 dated_family=2 contract=3 idempotent mastery losses wedding proposal_cards founder")
+		print("LIFE_REVIEW_OK locales=5 print_retry=2 dated_family=2 contract=3 idempotent mastery losses wedding proposal_cards founder")
 	get_tree().quit(0 if _failures.is_empty() else 1)
+
+
+func _check_print_retry() -> void:
+	const PRINTS := preload("res://systems/LifePrints.gd")
+	var previous := MetaProgression.data
+	var stage := ProjectSettings.globalize_path(MetaProgression.meta_save_path() + ".pending")
+	if DirAccess.make_dir_absolute(stage) != OK:
+		_expect(false, "could not block print storage in isolated fixture")
+		return
+	MetaProgression.data = DataRegistry.default_meta.duplicate(true)
+	MetaProgression.data["art_turns"] = {"existing": 8}
+	var prior := MetaProgression.data.duplicate(true)
+	_expect(not PRINTS.keep("storeJoin") and MetaProgression.data == prior,
+		"lost print was marked collected")
+	_expect(not PRINTS.keep_walk_home() and MetaProgression.data == prior,
+		"lost walk home left a photo or date behind")
+	DirAccess.remove_absolute(stage)
+	_expect(PRINTS.keep("storeJoin") and PRINTS.keep_walk_home(), "live print retry blocked")
+	MetaProgression.load_meta()
+	_expect(PRINTS.has_replay(PRINTS.STOP_PHOTO) and PRINTS.earned() == [PRINTS.STOP_PHOTO, "storeJoin"]
+			and MetaProgression.art_turn("existing") == 8, "print retry did not survive reload")
+	MetaProgression.data = previous
+	_expect(MetaProgression.save_meta(), "could not restore isolated print fixture")
 
 
 func _check_walk_home() -> void:

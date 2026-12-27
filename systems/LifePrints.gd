@@ -50,26 +50,28 @@ static func has_replay(key: String) -> bool:
 # Store both in the same write. Do not claim a durable replay upon failure.
 static func keep_walk_home() -> bool:
 	if has_replay(STOP_PHOTO): return true
-	var known := earned()
-	if STOP_PHOTO not in known:
-		known.push_front(STOP_PHOTO)
-		MetaProgression.data[ALBUM] = known
-		MetaProgression.remember_art_turn(ALBUM + "/" + STOP_PHOTO)
-	MetaProgression.data[WALK_HOME] = true
-	if MetaProgression.save_meta(): return true
-	MetaProgression.data.erase(WALK_HOME)
-	return false
+	return _store_print(STOP_PHOTO, true)
 
 
 static func keep(key: String) -> bool:
 	if sheet(key).is_empty(): return false
+	return _store_print(key, false)
+
+
+static func _store_print(key: String, include_walk: bool) -> bool:
 	var known := earned()
-	if key in known: return false
-	known.push_front(key)
-	MetaProgression.data[ALBUM] = known
-	MetaProgression.remember_art_turn(ALBUM + "/" + key)
-	MetaProgression.save_meta()
-	return true
+	if key in known and not include_walk: return false
+	var previous := MetaProgression.data
+	MetaProgression.data = previous.duplicate(true)
+	if key not in known:
+		known.push_front(key)
+		MetaProgression.data[ALBUM] = known
+		MetaProgression.remember_art_turn(ALBUM + "/" + key)
+	if include_walk:
+		MetaProgression.data[WALK_HOME] = true
+	if MetaProgression.save_meta(): return true
+	MetaProgression.data = previous
+	return false
 
 
 # The first page of the finale remembers the action. Colleagues still
