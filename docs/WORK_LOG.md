@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- [투자·경마 5판, 지도 입력과 Mac 첫해판 점검](queue_archive/ORDER-834-RUNS.md).
 - [지연과 홀덤의 대사, 선택 기록과 다시 보기](queue_archive/ORDER-157-READBACK.md).
 - [결말의 저장 이름과 번역 기록 18건](queue_archive/ORDER-157-NAMES.md).
 - [첫 유료 경주의 회상과 앞선 선택 확인](queue_active/ORDER-845.md).
