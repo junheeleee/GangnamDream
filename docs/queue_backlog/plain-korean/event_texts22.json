@@ -1,0 +1,43 @@
+{
+ "work_burnout_monday": {
+  "/choices/0/text": {
+   "ko": "이대로는 안 되겠다. 추가 근무부터 거절한다.",
+   "en": "I can't go on like this. Start by turning down the extra shifts.",
+   "ja": "このままではだめだ。まず追加の仕事を断る。",
+   "zh-CN": "这样下去不行。先把加班推掉。",
+   "zh-TW": "這樣下去不行。先把加班推掉。"
+  },
+  "/choices/0/result_text": {
+   "ko": "{name}은 이번 주 추가 근무는 못 하겠다고 문자를 보냈다. 보내고 나니 휴대폰을 든 손에 힘이 빠졌다.\n\n답장은 기다리지 않았다. 오늘은 일이 끝나면 바로 집에 가서 잘 생각이었다. 그래도 오늘 일은 해야 했다.",
+   "en": "{name} texted that he couldn't take any extra shifts this week. Once it was sent, the hand holding the phone went weak.\n\nHe didn't wait for an answer. Today he meant to go straight home after work and sleep. But he still had to get through today.",
+   "ja": "{name}は、今週の追加の仕事はできないとメッセージを送った。送ってしまうと、携帯を持つ手から力が抜けた。\n\n返事は待たなかった。今日は仕事が終わったらまっすぐ帰って寝るつもりだった。それでも、今日の仕事はしなければならなかった。",
+   "zh-CN": "{name}发消息说，这周加不了班。发出去以后，拿着手机的手一下子没了力气。\n\n他没有等回复。打算今天下了班就直接回家睡觉。可是今天的活，还得干完。",
+   "zh-TW": "{name}傳訊息說，這週沒辦法加班。傳出去以後，拿著手機的手一下子沒了力氣。\n\n他沒有等回覆。打算今天下了班就直接回家睡覺。可是今天的工作，還是得做完。"
+  }
+ },
+ "callback_medication_ignored_echo": {
+  "/description": {
+   "ko": "대화창에서 ‘약’을 검색하자 그날 어머니가 보낸 문자가 나왔다.\n‘아버지 요즘 약 드시기 시작했어. 대수롭지 않대. 걱정하지 마라.’\n그 아래에는 {name}이 보낸 ‘알겠어요. 잘 챙겨 주세요.’뿐이었다. 전화는 끝내 하지 않았다.",
+   "en": "He searched the chat for \"medicine,\" and the text his mother had sent that day came up.\n'Your dad's started taking some medicine. They say it's nothing serious. Don't worry.'\nBelow it was only {name}'s 'Okay. Please take good care of him.' He had never called.",
+   "ja": "トークで「薬」と検索すると、あの日母が送ってきたメッセージが出てきた。\n「お父さん、最近薬を飲み始めたの。大したことないって。心配しないで」\nその下には{name}が送った「わかりました。よろしくお願いします」があるだけだった。電話は結局しなかった。",
+   "zh-CN": "在聊天记录里搜“药”，跳出了那天母亲发来的短信。\n“你爸最近开始吃药了。说是不要紧。你别担心。”\n下面只有{name}回的一句“知道了，您好好照顾他。”电话到底也没有打。",
+   "zh-TW": "在聊天記錄裡搜「藥」，跳出了那天母親發來的簡訊。\n「你爸最近開始吃藥了。說是不要緊。你別擔心。」\n下面只有{name}回的一句「知道了，您好好照顧他。」電話到底也沒有打。"
+  },
+  "/choices/1/result_text": {
+   "ko": "검색 결과를 닫았다.\n다른 메시지를 읽는 동안에도 자기가 보낸 ‘잘 챙겨 주세요’가 자꾸 생각났다.",
+   "en": "He closed the search.\nEven while he was reading other messages, he kept thinking about the 'take good care of him' he had sent.",
+   "ja": "検索結果を閉じた。\nほかのメッセージを読んでいる間も、自分が送った「よろしくお願いします」が何度も頭に浮かんだ。",
+   "zh-CN": "他关掉了搜索结果。\n看别的信息时，自己发的那句“您好好照顾他”还是一再冒出来。",
+   "zh-TW": "他關掉了搜尋結果。\n看別的訊息時，自己發的那句「您好好照顧他」還是一再冒出來。"
+  }
+ },
+ "arc_jiyeon_narrow_room_truth": {
+  "/description_if_known/told_jiyeon_about_records": {
+   "ko": "지연이 휴대폰 화면을 켰다. {name}이 알려 준 그 기사가 떠 있었다.\n\n“아빠한테 이걸 보여 줬어. 그랬더니 대뜸 오빠랑 아직도 만나냐고 묻더라.”\n\n지연이 화면을 맨 아래까지 내렸다. 관련 업체 목록에서 손가락이 멈췄다.\n\n“나도 모르게 오빠 얘기만 한참 했어. 집을 나와서야 생각났어. 아빠가 내 질문엔 대답을 안 했다는 게.”",
+   "en": "Jiyeon woke her phone. On the screen was the article {name} had told her about.\n\n“Oppa, I showed Dad this. First thing he asked was whether I was still seeing you.”\n\nShe scrolled to the bottom and stopped at the list of companies.\n\n“I ended up talking about you for ages. It wasn’t until I got outside that I realized he’d never answered my question.”",
+   "ja": "ジヨンがスマホの画面をつけた。{name}が教えたあの記事が開いていた。\n\n「お父さんにこれを見せたら、いきなり、まだ付き合ってるのかって聞かれた」\n\n記事の一番下、関連企業の一覧で指が止まった。\n\n「気がついたらオッパの話ばっかりしてて。家を出てから気づいたの。お父さん、私の質問には答えてないって」",
+   "zh-CN": "智妍点亮手机，屏幕上是{name}告诉她的那篇报道。\n\n“我给我爸看了这个。他开口就问，我是不是还在跟你交往。”\n\n她滑到文章末尾，手指停在相关企业名单上。\n\n“不知不觉，我说了半天你的事。出了家门才想起来，我爸压根没回答我的问题。”",
+   "zh-TW": "智妍點亮手機，螢幕上是{name}告訴她的那篇報導。\n\n「我拿給我爸看，他劈頭就問，我是不是還在跟你交往。」\n\n她滑到文章最下方，手指停在相關企業名單上。\n\n「不知不覺，我講了老半天你的事。出了家門才想到，我爸根本沒回答我的問題。」"
+  }
+ }
+}
