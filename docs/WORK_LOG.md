@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- 838 [서울 사진·옷차림과 업적을 함께 기록하고 처음 받은 회차를 보존](queue_archive/ORDER-838-GALLERY.md).
 - 838 [장면·사진 저장 실패 시 기존 수집 기록을 보존하고 다음 만남에서 재시도](queue_archive/ORDER-838-GALLERY.md).
 - [결정 10건·회상 22번·15개 직종의 휴식 검증](queue_archive/ORDER-836-DEC27.md). [변경 전 비교](queue_archive/ORDER-836-REST.md).
 - [경마 순위·금액·시각, 5억 원 목표와 원룸 보증금 검사](queue_archive/ORDER-157-STORY-COUNTS.md).
