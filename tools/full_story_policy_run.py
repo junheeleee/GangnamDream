@@ -22,6 +22,7 @@ import hashlib
 import io
 import json
 import lzma
+import math
 import os
 import re
 import secrets
@@ -427,6 +428,7 @@ def read_trace(path: Path | None) -> dict:
     money_by_week: dict[int, float] = {}
     ending = ""
     terminal_receipt = {}
+    terminal_week = None
     unsettled_terminal = False
     terminal_pages = []
     last_week = 0
@@ -445,6 +447,16 @@ def read_trace(path: Path | None) -> dict:
     final: dict = {}
     last_body: dict = {}
     low = {"health": None, "mental": None, "money": None}
+
+    def observe_body(state: dict) -> None:
+        # Opening, settlement and the choice which ended the run can all differ.
+        for key in low:
+            value = state.get(key)
+            if type(value) in (int, float) and math.isfinite(value):
+                last_body[key] = value
+                if low[key] is None or value < low[key]:
+                    low[key] = float(value)
+
     digest = hashlib.sha256()
     opener = {".gz": gzip.open, ".xz": lzma.open}.get(path.suffix, open) if path else open
     with opener(path, "rb") if path else nullcontext(()) as fh:
@@ -557,19 +569,26 @@ def read_trace(path: Path | None) -> dict:
                 if isinstance(state, dict) and "total_assets" in state:
                     assets_by_week[week] = float(state["total_assets"])
                     money_by_week[week] = float(state.get("money", 0))
-                    last_body = {"health": state.get("health"), "mental": state.get("mental"),
-                                 "money": state.get("money")}
-                    for key in low:
-                        value = state.get(key)
-                        if isinstance(value, (int, float)) and (low[key] is None or value < low[key]):
-                            low[key] = float(value)
+                    observe_body(state)
             elif kind == "early_ending":
+                # The final choice may end an open week. Do not close that week
+                # or use it as a monthly checkpoint, even when it is W240.
+                state = payload.get("state", {})
+                if (terminal_week is not None or week not in opened or week != len(opened)
+                        or payload.get("week", week) != week or not isinstance(state, dict)
+                        or state.get("turn", week) != week):
+                    errors.append(f"inconsistent early ending W{week}")
+                else:
+                    terminal_week = week
+                    observe_body(state)
                 ending = str(payload.get("ending_id", "")) or ending
                 terminal_receipt = payload.get("terminal_receipt") or {}
                 unsettled_terminal = week == 240
             elif kind == "ending_page" and week == 240:
                 terminal_pages.append(payload.get("page_index"))
             elif kind == "ending_open":
+                if terminal_week is None and week == 240 and week in closed_weeks:
+                    terminal_week = week
                 ending = str(payload.get("ending_id", "")) or ending
             elif kind == "run_end":
                 end_status = payload.get("status", "unknown")
@@ -613,6 +632,7 @@ def read_trace(path: Path | None) -> dict:
     if complete and terminal_receipt and final.get("lifetime_peak_net_won") is None:
         final["lifetime_peak_net_won"] = terminal_receipt.get("lifetime_peak_net_won")
     return {"ending": ending or ("(none)" if last_week >= 240 else f"(stopped W{last_week})"),
+            "terminal_week": terminal_week if complete and ending else None,
             "last_week": last_week, "m24": at(96), "m48": at(192), "m60": at(240),
             "terminal_receipt": terminal_receipt if complete else {},
             "capital_checkpoints": checkpoints if complete else {},
@@ -666,8 +686,8 @@ def summary(out_dir: Path) -> str:
             by_policy[row["id"].rsplit("_s", 1)[0]].append(row)
     lines = ["| 정책 | 런 | 엔딩 분포 | M24 중앙 | M48 중앙 | M60 중앙 | 4주+ 공백 평균 개수/전체 최장 주 | 결정 없는 달(평균) | 체력/정신 최저(중앙) | 현금 최저(중앙) |",
              "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
-    detail = ["", "| 런 | 측정 커밋 | 마지막 주 | 엔딩 | M24 | M48 | M60 | 최장 공백 | 결정 없는 달 | 몸 경고 공백(주) | 체력/정신 최저 | 현금 최저 | 엔진 종료 | 오류 |",
-              "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|"]
+    detail = ["", "| 런 | 측정 커밋 | 마지막 정산 주 | 결말 주 | 엔딩 | M24 | M48 | M60 | 최장 공백 | 결정 없는 달 | 몸 경고 공백(주) | 체력/정신 최저 | 현금 최저 | 엔진 종료 | 오류 |",
+              "|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|"]
     ladder = ["", "| 런 | 월 | 순자산(원) | 대출잔액(원) | 해당 기간의 사다리 선택·대출매수 |",
               "|---|---:|---:|---:|---|"]
     market_table = ["", "| 런 | 관측 주 | 코인 열풍(주) | 강남 상승기(주) | 첫 매매판(주) | 매매판 방문 | 매수·대출매수·매도 체결 | 최대 주택대출 |",
@@ -710,7 +730,8 @@ def summary(out_dir: Path) -> str:
                                     f"{len(visits)} | {counts} | {fmt_won(market['peak_mortgage'])} |")
             commit = (r.get("candidate_commit") or "")[:8] or "—"
             engine = {True: "통과", False: "오류"}.get(r.get("engine_verified"), "미확인")
-            detail.append(f"| {r['id']} | {commit} | {r['last_week']} | {r['ending']} | {fmt_won(r['m24'])} | "
+            terminal = r.get("terminal_week") or "—"
+            detail.append(f"| {r['id']} | {commit} | {r['last_week']} | {terminal} | {r['ending']} | {fmt_won(r['m24'])} | "
                           f"{fmt_won(r['m48'])} | {fmt_won(r['m60'])} | {gap} | "
                           f"{nodec_count} | {warning if warning is not None else '—'} | {r.get('health_min')}/{r.get('mental_min')} | "
                           f"{fmt_won(r.get('cash_min'))} | {engine} | {'; '.join(r['errors'])} |")
