@@ -35,6 +35,7 @@ func _run() -> void:
 	LocaleManager.set_language("ko")
 	_check_catalog_and_authored_closure()
 	_check_first_bill_m3_and_runtime_max()
+	_check_failed_collection_writes()
 	_check_pair_persistence_and_fail_closed()
 	await _check_frozen_runtime_surfaces()
 	_check_frozen_narrative_names()
@@ -147,6 +148,64 @@ func _check_first_bill_m3_and_runtime_max() -> void:
 	_expect(DataRegistry.find_event(HYUNSU_ECHO_ID).size() > 0 \
 			and 51 + follow_up_roots.size() == 52,
 		"gallery runtime maximum is not exact 52")
+
+
+# Exercise the real writer without redirecting the player's autoload.
+class GalleryProbe:
+	extends "res://autoloads/MetaProgression.gd"
+	var destination := ""
+
+	func meta_save_path() -> String:
+		return destination
+
+
+func _check_failed_collection_writes() -> void:
+	var path := ProjectSettings.globalize_path("user://gallery_%d_%d.json" % [
+		OS.get_process_id(), Time.get_ticks_usec()])
+	var profile := GalleryProbe.new()
+	profile.destination = path
+	profile.data = DataRegistry.default_meta.duplicate(true)
+	profile.data["discovered_endings"] = ["late_call"]
+	profile.data["art_turns"] = {"older_print": 12}
+	if FileAccess.file_exists(path) or not profile.save_meta():
+		_expect(false, "could not prepare isolated gallery file")
+		profile.free()
+		return
+	var stored := FileAccess.get_file_as_bytes(path)
+	var prior := profile.data.duplicate(true)
+
+	# A regular file cannot be the parent directory of a new save.
+	profile.destination = path.path_join("unwritable")
+	_expect(not profile.record_scene_replay_pair(FIRST_BILL_ROOT, _first_bill_fixture)
+			and profile.data == prior, "unsaved replay pair marked complete")
+	_expect(not profile.record_scene_seen("seen_probe") and profile.data == prior,
+		"unsaved scene marked seen")
+	_expect(not profile.record_cg_unlocked("cg_probe") and profile.data == prior,
+		"unsaved print or acquisition date survived failure")
+	profile.destination = path
+	# Deny staging next to an existing save. Never truncate the last good file.
+	var stage := path + ".pending"
+	if DirAccess.make_dir_absolute(stage) == OK:
+		profile.data["probe"] = "incomplete"
+		_expect(not profile.save_meta() and FileAccess.get_file_as_bytes(path) == stored,
+			"failed staging replaced the previous gallery")
+		profile.data.erase("probe")
+		DirAccess.remove_absolute(stage)
+	else:
+		_expect(false, "could not block staging in the gallery fixture")
+
+	var turn := clampi(int(GameState.turn), 1, 240)
+	_expect(profile.record_scene_replay_pair(FIRST_BILL_ROOT, _first_bill_fixture)
+			and profile.record_scene_seen("seen_probe") and profile.record_cg_unlocked("cg_probe"),
+		"new live encounter could not retry the failed collection")
+	profile.load_meta()
+	_expect(profile.has_valid_scene_replay_pair(FIRST_BILL_ROOT)
+			and profile.has_seen_scene("seen_probe") and profile.is_cg_unlocked("cg_probe")
+			and profile.art_turn("cg_probe", -1) == turn and profile.art_turn("older_print") == 12
+			and profile.get_discovered_endings() == ["late_call"] and not FileAccess.file_exists(stage),
+		"gallery retry did not persist new and prior records together")
+	DirAccess.remove_absolute(path)
+	profile.free()
 
 
 func _check_pair_persistence_and_fail_closed() -> void:
@@ -780,7 +839,7 @@ func _finish() -> void:
 		"GALLERY_REPLAY_SNAPSHOT_CHECK_OK "
 		+ "roots=20 authored_closure=51 runtime_max=52 "
 		+ "name=%d portraits=12 moral=48 housing=5 selectors=10 choices=86 " % EXPECTED_NAMED_EVENTS
-		+ "write_once=20 fail_closed=seen_only+orphan+corrupt+direct "
+		+ "write_once=20 retry=pair+seen+cg+staging fail_closed=seen_only+orphan+corrupt+direct "
 		+ "frozen=7 hud=0 mutation=0 m3=3+legacy")
 	get_tree().quit(0)
 

@@ -307,13 +307,23 @@ func load_meta():
 		save_meta()
 
 func save_meta() -> bool:
-	var file = FileAccess.open(meta_save_path(), FileAccess.WRITE)
-	if file == null: return false
-	var written := file.store_string(JSON.stringify(data, "\t"))
+	# A short write must never truncate the last good album or achievements.
+	var path := meta_save_path()
+	var temporary := path + ".pending"
+	var payload := JSON.stringify(data, "\t").to_utf8_buffer()
+	var file := FileAccess.open(temporary, FileAccess.WRITE)
+	if file == null:
+		return false
+	var written := file.store_buffer(payload)
 	file.flush()
 	var ok := written and file.get_error() == OK
 	file.close()
-	return ok
+	var source := ProjectSettings.globalize_path(temporary)
+	if ok and FileAccess.get_file_as_bytes(temporary) == payload \
+			and DirAccess.rename_absolute(source, ProjectSettings.globalize_path(path)) == OK:
+		return true
+	DirAccess.remove_absolute(source)
+	return false
 
 func meta_save_path() -> String:
 	return BUILD_FLAVOR.meta_path()
@@ -401,9 +411,12 @@ func record_scene_replay_pair(scene_id: String, snapshot: Dictionary) -> bool:
 	snapshots[scene_id] = validated.duplicate(true)
 	candidate["seen_scenes"] = scenes
 	candidate["scene_replay_snapshots"] = snapshots
+	var previous := data
 	data = candidate
-	save_meta()
-	return true
+	if save_meta():
+		return true
+	data = previous
+	return false
 
 func has_valid_scene_replay_pair(scene_id: String) -> bool:
 	if not is_gallery_replay_root(scene_id):
@@ -1270,13 +1283,26 @@ func is_achievement_unlocked(achievement_id: String) -> bool:
 func record_scene_seen(scene_id: String) -> bool:
 	if scene_id.is_empty() or is_gallery_replay_root(scene_id):
 		return false
-	var scenes: Array = data.get("seen_scenes", [])
-	if scenes.has(scene_id):
+	return _record_gallery_id("seen_scenes", scene_id)
+
+# Detach the collections touched by this unlock. A failed write must leave
+# the item eligible for the next live encounter, including its first date.
+func _record_gallery_id(key: String, id: String) -> bool:
+	var ids: Variant = data.get(key, [])
+	if not ids is Array or ids.has(id):
 		return false
-	scenes.append(scene_id)
-	data["seen_scenes"] = scenes
-	save_meta()
-	return true
+	var previous := data
+	data = previous.duplicate()
+	data[key] = ids.duplicate()
+	data[key].append(id)
+	if key == "unlocked_cgs":
+		if previous.get("art_turns") is Dictionary:
+			data["art_turns"] = previous["art_turns"].duplicate()
+		remember_art_turn(id)
+	if save_meta():
+		return true
+	data = previous
+	return false
 
 func has_seen_scene(scene_id: String) -> bool:
 	return data.get("seen_scenes", []).has(scene_id)
@@ -1304,14 +1330,7 @@ func art_turn(key: String, fallback: int = 1) -> int:
 func record_cg_unlocked(cg_id: String) -> bool:
 	if cg_id.is_empty():
 		return false
-	var cgs: Array = data.get("unlocked_cgs", [])
-	if cgs.has(cg_id):
-		return false
-	cgs.append(cg_id)
-	data["unlocked_cgs"] = cgs
-	remember_art_turn(cg_id)
-	save_meta()
-	return true
+	return _record_gallery_id("unlocked_cgs", cg_id)
 
 func is_cg_unlocked(cg_id: String) -> bool:
 	return data.get("unlocked_cgs", []).has(cg_id)
