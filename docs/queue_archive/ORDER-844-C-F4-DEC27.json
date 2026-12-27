@@ -1,0 +1,548 @@
+{
+  "commit": "18dc72bbe4a6e733c45184fc851190769fe7be78",
+  "tree": "e5c25f66220678723e7d3a0d5a983e3a65791392",
+  "not_for_release": true,
+  "comparison": "Purposive case studies with real button inputs. No injected game state. No estimates of population win probability or human timing. Choice match alone does not prove physical interaction.",
+  "first_mismatch": {
+    "count_equal": 1158,
+    "left": [
+      235,
+      "story_choice",
+      {
+        "authored_index": 0,
+        "event_id": "arc_y5_contract_execution_property"
+      }
+    ],
+    "right": [
+      235,
+      "story_choice",
+      {
+        "authored_index": 1,
+        "event_id": "arc_y5_contract_execution_property"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "route": "trade_mania_reader_s59-chat",
+      "seed": 2026127458,
+      "weeks": 240,
+      "settled": 240,
+      "net_w195": 85987570,
+      "w195_contacts": false,
+      "w196_contract": false,
+      "w240_open": 110627570,
+      "net_final": 112937570,
+      "ending": "late_call",
+      "ending_pages": 6,
+      "desk_visits": 0,
+      "matched": 0,
+      "news_misses": 0,
+      "cash_delta_direct": {
+        "sp500": 0,
+        "meme_coin": 0
+      },
+      "ending_assets_direct": {
+        "sp500": 0,
+        "meme_coin": 0
+      },
+      "first_week_open_3b": null,
+      "peak_week_start": [
+        237,
+        110777570
+      ],
+      "debt_max": 0.0,
+      "joint": false,
+      "bridge": false,
+      "sangchul_network": true,
+      "sangchul_cut": false,
+      "guaranteed": false,
+      "hands_on_choice_matches": [],
+      "settlement": {},
+      "trace_sha256": "0ad9ce2c4c65e83eee9858324182fd85eb34e2a5ad1d122a9f55b9b47f3df5f6"
+    },
+    {
+      "route": "trade_mania_reader_s59-chat-desk",
+      "seed": 2026127458,
+      "weeks": 240,
+      "settled": 240,
+      "net_w195": 56336565,
+      "w195_contacts": false,
+      "w196_contract": false,
+      "w240_open": 57479947,
+      "net_final": 56459947,
+      "ending": "late_call",
+      "ending_pages": 6,
+      "desk_visits": 53,
+      "matched": 88,
+      "news_misses": 0,
+      "cash_delta_direct": {
+        "sp500": -97797030,
+        "meme_coin": 0
+      },
+      "ending_assets_direct": {
+        "sp500": 52545791,
+        "meme_coin": 0
+      },
+      "first_week_open_3b": null,
+      "peak_week_start": [
+        233,
+        59721853
+      ],
+      "debt_max": 0.0,
+      "joint": false,
+      "bridge": false,
+      "sangchul_network": true,
+      "sangchul_cut": false,
+      "guaranteed": false,
+      "hands_on_choice_matches": [],
+      "settlement": {},
+      "trace_sha256": "ecbec2e0041d3e5099625075a94172b87d619200431447d49017ddf863c927fc"
+    },
+    {
+      "route": "study_s01-chat-desk",
+      "seed": 932811,
+      "weeks": 240,
+      "settled": 240,
+      "net_w195": 71500802,
+      "w195_contacts": true,
+      "w196_contract": false,
+      "w240_open": 78245502,
+      "net_final": 80805502,
+      "ending": "late_call",
+      "ending_pages": 6,
+      "desk_visits": 55,
+      "matched": 121,
+      "news_misses": 0,
+      "cash_delta_direct": {
+        "sp500": -85253504,
+        "meme_coin": -23933318
+      },
+      "ending_assets_direct": {
+        "sp500": 72510882,
+        "meme_coin": 0
+      },
+      "first_week_open_3b": null,
+      "peak_week_start": [
+        77,
+        213992320
+      ],
+      "debt_max": 0.0,
+      "joint": false,
+      "bridge": false,
+      "sangchul_network": true,
+      "sangchul_cut": false,
+      "guaranteed": false,
+      "hands_on_choice_matches": [],
+      "settlement": {},
+      "trace_sha256": "59a5d4f81dd9dec1d4d2d0a2493984b0c630adb2907d7ef98e20a2897d07abd6"
+    },
+    {
+      "route": "study_s01-concentrate-desk",
+      "seed": 932811,
+      "weeks": 240,
+      "settled": 240,
+      "net_w195": 86292462,
+      "w195_contacts": true,
+      "w196_contract": false,
+      "w240_open": 122844130,
+      "net_final": 121824130,
+      "ending": "late_call",
+      "ending_pages": 6,
+      "desk_visits": 53,
+      "matched": 173,
+      "news_misses": 0,
+      "cash_delta_direct": {
+        "sp500": 3273147,
+        "meme_coin": -105535441
+      },
+      "ending_assets_direct": {
+        "sp500": 0,
+        "meme_coin": 118475264
+      },
+      "first_week_open_3b": null,
+      "peak_week_start": [
+        77,
+        302437070
+      ],
+      "debt_max": 0.0,
+      "joint": false,
+      "bridge": false,
+      "sangchul_network": true,
+      "sangchul_cut": false,
+      "guaranteed": false,
+      "hands_on_choice_matches": [],
+      "settlement": {},
+      "trace_sha256": "4e4f0bedcfee6c174d91bbc64918c74761fb9a97dcc09e97d5913631392f003f"
+    },
+    {
+      "route": "study_s02-chat-desk",
+      "seed": 932461,
+      "weeks": 240,
+      "settled": 239,
+      "net_w195": 14506083149,
+      "w195_contacts": false,
+      "w196_contract": false,
+      "w240_open": 36097258658,
+      "net_final": 36097258658,
+      "ending": "jaehyuk_way",
+      "ending_pages": 6,
+      "desk_visits": 55,
+      "matched": 135,
+      "news_misses": 0,
+      "cash_delta_direct": {
+        "sp500": -11117821129,
+        "meme_coin": 13404288333
+      },
+      "ending_assets_direct": {
+        "sp500": 18065055352,
+        "meme_coin": 15681707069
+      },
+      "first_week_open_3b": 185,
+      "peak_week_start": [
+        237,
+        36235620615
+      ],
+      "debt_max": 0.0,
+      "joint": false,
+      "bridge": false,
+      "sangchul_network": true,
+      "sangchul_cut": false,
+      "guaranteed": false,
+      "hands_on_choice_matches": [],
+      "settlement": {},
+      "trace_sha256": "619758d509eb6dc00b8a1fd3b97362283115f9b5ea185e8a5f128a28427a7f7f"
+    },
+    {
+      "route": "study_s02-concentrate-desk",
+      "seed": 932461,
+      "weeks": 240,
+      "settled": 240,
+      "net_w195": 367807546,
+      "w195_contacts": false,
+      "w196_contract": false,
+      "w240_open": 50649864,
+      "net_final": 51589864,
+      "ending": "late_call",
+      "ending_pages": 6,
+      "desk_visits": 55,
+      "matched": 175,
+      "news_misses": 0,
+      "cash_delta_direct": {
+        "sp500": -1032416,
+        "meme_coin": -59067536
+      },
+      "ending_assets_direct": {
+        "sp500": 1,
+        "meme_coin": 43981333
+      },
+      "first_week_open_3b": null,
+      "peak_week_start": [
+        215,
+        1601508276
+      ],
+      "debt_max": 0.0,
+      "joint": false,
+      "bridge": false,
+      "sangchul_network": true,
+      "sangchul_cut": false,
+      "guaranteed": false,
+      "hands_on_choice_matches": [],
+      "settlement": {},
+      "trace_sha256": "428e7445ae1f0209b27b10d960a062fc03b360b878f3157460eeeb43273af6ca"
+    },
+    {
+      "route": "study_s02-chat-pair",
+      "seed": 932461,
+      "weeks": 240,
+      "settled": 240,
+      "net_w195": 272778290,
+      "w195_contacts": true,
+      "w196_contract": false,
+      "w240_open": 235592811,
+      "net_final": 238602811,
+      "ending": "career_climber",
+      "ending_pages": 6,
+      "desk_visits": 55,
+      "matched": 111,
+      "news_misses": 0,
+      "cash_delta_direct": {
+        "sp500": -356730828,
+        "meme_coin": 224881960
+      },
+      "ending_assets_direct": {
+        "sp500": 234367190,
+        "meme_coin": 0
+      },
+      "first_week_open_3b": null,
+      "peak_week_start": [
+        141,
+        317268044
+      ],
+      "debt_max": 0.0,
+      "joint": false,
+      "bridge": false,
+      "sangchul_network": true,
+      "sangchul_cut": false,
+      "guaranteed": false,
+      "hands_on_choice_matches": [],
+      "settlement": {},
+      "trace_sha256": "76881f44fa23da451ae4eb466ce45cac68ae1663d38f4b48ea473901ef5cae22"
+    },
+    {
+      "route": "study_s03-chat-own",
+      "seed": 933487,
+      "weeks": 240,
+      "settled": 240,
+      "net_w195": 55990524,
+      "w195_contacts": true,
+      "w196_contract": false,
+      "w240_open": 65740161,
+      "net_final": 67850161,
+      "ending": "late_call",
+      "ending_pages": 6,
+      "desk_visits": 54,
+      "matched": 93,
+      "news_misses": 0,
+      "cash_delta_direct": {
+        "sp500": -68990683,
+        "meme_coin": -27659912
+      },
+      "ending_assets_direct": {
+        "sp500": 29138448,
+        "meme_coin": 27576932
+      },
+      "first_week_open_3b": null,
+      "peak_week_start": [
+        237,
+        66118833
+      ],
+      "debt_max": 0.0,
+      "joint": false,
+      "bridge": false,
+      "sangchul_network": true,
+      "sangchul_cut": false,
+      "guaranteed": false,
+      "hands_on_choice_matches": [],
+      "settlement": {},
+      "trace_sha256": "c71cc01b53c77c5907d720844ab6467b0bfc0603959a1669979e3a5507d16483"
+    },
+    {
+      "route": "study_s04-chat-own",
+      "seed": 932622,
+      "weeks": 240,
+      "settled": 240,
+      "net_w195": 3114629317,
+      "w195_contacts": true,
+      "w196_contract": true,
+      "w240_open": 3136163433,
+      "net_final": 3856163433,
+      "ending": "gangnam_dream",
+      "ending_pages": 6,
+      "desk_visits": 54,
+      "matched": 71,
+      "news_misses": 0,
+      "cash_delta_direct": {
+        "sp500": 12407500,
+        "meme_coin": 3017242403
+      },
+      "ending_assets_direct": {
+        "sp500": 0,
+        "meme_coin": 0
+      },
+      "first_week_open_3b": 137,
+      "peak_week_start": [
+        237,
+        3136313433
+      ],
+      "debt_max": 0.0,
+      "joint": true,
+      "bridge": false,
+      "sangchul_network": true,
+      "sangchul_cut": false,
+      "guaranteed": true,
+      "hands_on_choice_matches": [
+        [
+          212,
+          "arc_y5_jaehyuk_guarantee_decision_reference",
+          1
+        ],
+        [
+          227,
+          "arc_y5_name_on_line_daeun_routed",
+          3
+        ],
+        [
+          235,
+          "arc_y5_contract_execution_property",
+          0
+        ],
+        [
+          240,
+          "arc_final_countdown_property_self_executed",
+          0
+        ]
+      ],
+      "settlement": {
+        "closing": {
+          "cash": 2322000000,
+          "choice_index": 0,
+          "event_id": "arc_final_countdown_property_self_executed",
+          "mortgage": 0
+        },
+        "deposit": {
+          "bank": 0,
+          "bridge": 0,
+          "cash": 258000000
+        },
+        "document_id": "GD-P25-R3",
+        "event_id": "arc_y5_contract_execution_property",
+        "filing": "self",
+        "status": "registered"
+      },
+      "trace_sha256": "29725899ad45f73e682f3adca96ef1c211a3547b6ab461a75ca8e266108b1170"
+    },
+    {
+      "route": "study_s02-chat-clear",
+      "seed": 932461,
+      "weeks": 240,
+      "settled": 240,
+      "net_w195": 1407638154,
+      "w195_contacts": false,
+      "w196_contract": false,
+      "w240_open": 3399272340,
+      "net_final": 3399272340,
+      "ending": "empty_house",
+      "ending_pages": 6,
+      "desk_visits": 55,
+      "matched": 118,
+      "news_misses": 0,
+      "cash_delta_direct": {
+        "sp500": 226210410,
+        "meme_coin": 3123442157
+      },
+      "ending_assets_direct": {
+        "sp500": 0,
+        "meme_coin": 0
+      },
+      "first_week_open_3b": 205,
+      "peak_week_start": [
+        213,
+        3405859688
+      ],
+      "debt_max": 0.0,
+      "joint": false,
+      "bridge": false,
+      "sangchul_network": false,
+      "sangchul_cut": true,
+      "guaranteed": false,
+      "hands_on_choice_matches": [
+        [
+          240,
+          "arc_final_countdown_general_near_goal_passed",
+          1
+        ]
+      ],
+      "settlement": {},
+      "trace_sha256": "4767610985e414e9bcea9c3757d0305c5cb7b28bb893d09ee4d055758bc99565"
+    },
+    {
+      "route": "study_s04-chat-clear",
+      "seed": 932622,
+      "weeks": 240,
+      "settled": 240,
+      "net_w195": 5744235030,
+      "w195_contacts": false,
+      "w196_contract": false,
+      "w240_open": 5763697276,
+      "net_final": 5763697276,
+      "ending": "empty_house",
+      "ending_pages": 6,
+      "desk_visits": 55,
+      "matched": 77,
+      "news_misses": 0,
+      "cash_delta_direct": {
+        "sp500": 14542080,
+        "meme_coin": 5644027474
+      },
+      "ending_assets_direct": {
+        "sp500": 0,
+        "meme_coin": 0
+      },
+      "first_week_open_3b": 141,
+      "peak_week_start": [
+        237,
+        5763847276
+      ],
+      "debt_max": 0.0,
+      "joint": false,
+      "bridge": false,
+      "sangchul_network": true,
+      "sangchul_cut": false,
+      "guaranteed": false,
+      "hands_on_choice_matches": [
+        [
+          240,
+          "arc_final_countdown_general_near_goal_passed",
+          1
+        ]
+      ],
+      "settlement": {},
+      "trace_sha256": "73148893618132e097041de9fb123dc8d69bddb3e7663c43850999240aa2418d"
+    },
+    {
+      "route": "study_s04-chat-decline",
+      "seed": 932622,
+      "weeks": 240,
+      "settled": 240,
+      "net_w195": 3114629317,
+      "w195_contacts": true,
+      "w196_contract": true,
+      "w240_open": 3136163433,
+      "net_final": 3136163433,
+      "ending": "gangnam_dream",
+      "ending_pages": 6,
+      "desk_visits": 54,
+      "matched": 71,
+      "news_misses": 0,
+      "cash_delta_direct": {
+        "sp500": 12407500,
+        "meme_coin": 3017242403
+      },
+      "ending_assets_direct": {
+        "sp500": 0,
+        "meme_coin": 0
+      },
+      "first_week_open_3b": 137,
+      "peak_week_start": [
+        237,
+        3136313433
+      ],
+      "debt_max": 0.0,
+      "joint": true,
+      "bridge": false,
+      "sangchul_network": true,
+      "sangchul_cut": false,
+      "guaranteed": true,
+      "hands_on_choice_matches": [
+        [
+          212,
+          "arc_y5_jaehyuk_guarantee_decision_reference",
+          1
+        ],
+        [
+          227,
+          "arc_y5_name_on_line_daeun_routed",
+          3
+        ],
+        [
+          240,
+          "arc_y5_final_week_daeun_outbound",
+          0
+        ]
+      ],
+      "settlement": {},
+      "trace_sha256": "750a0a7041296013a51a2330cbc0775d1665f2ee3dbc3896205cc752f94c2119"
+    }
+  ]
+}
