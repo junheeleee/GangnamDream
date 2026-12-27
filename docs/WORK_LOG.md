@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- 846 [첫해 54판, 한빛·다은 오탐 53건과 조기 결말 판독 수정. 경찰 전화 원고 1건 대기](queue_archive/ORDER-846-FACT-CHECKS.md).
 - 838 [보관함·서울 사진·결말·다섯 번째 칸·칭호의 저장 복구와 월말 날짜 대조](queue_archive/ORDER-838-GALLERY.md).
 - [결정 10건·회상 22번·15개 직종의 휴식 검증](queue_archive/ORDER-836-DEC27.md). [변경 전 비교](queue_archive/ORDER-836-REST.md).
 - [경마 순위·금액·시각, 5억 원 목표와 원룸 보증금 검사](queue_archive/ORDER-157-STORY-COUNTS.md).
