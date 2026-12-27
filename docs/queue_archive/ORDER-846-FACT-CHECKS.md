@@ -34,3 +34,7 @@
 ### [~] Claude 원고 필요 · 변호사를 선임한 판
 
 24주 경찰 전화에서 수임료보다 잔액이 적은데 전액을 냈다고 나온다. 두 번째 선택을 숨기는 실험은 보관함 경로의 결정을 바꿔 제외했다. [인계 내용](../queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md)에 원고와 저장 복원 조건을 적었다. 해당 위반을 예외 처리하지 않았다.
+
+## [~] 첫해에 나온 나머지 16장면
+
+전제가 없던 16장면을 확인한다. 대상은 content/meta/scene_presuppositions.json과 tools/StoryFactsCheck.gd다.
