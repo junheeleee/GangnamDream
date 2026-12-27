@@ -1,0 +1,41 @@
+{
+ "escaped_dirty_trace_lawyer_short_of_cash": {
+  "/choices/1/result_text": {
+   "ko": "수임료는 200만원이었다. 통장에는 그만한 돈이 없었다. 그래도 변호사를 선임했다. 통장 잔액이 마이너스로 바뀌었다.\n변호사가 \"일찍 손 떼신 게 다행이에요. 선처 받을 수 있어요.\" 했다.\n기소유예로 끝났다.\n변호사비가 아까웠다. 그래도 재판까지 갔으면 돈으로 끝나지 않았을 거다.",
+   "en": "The lawyer's fee was two million won. There wasn't that much in his account. He hired the lawyer anyway, and his balance went negative.\n“It’s a good thing you got out early,” the lawyer said. “They may go easy on you.”\nThe prosecutor deferred the indictment.\nThe fee stung. But if it had gone to trial, money alone wouldn’t have settled it.",
+   "ja": "弁護士費用は200万ウォンだった。口座にそれだけの金はなかった。それでも弁護士を雇った。口座の残高がマイナスになった。\n弁護士は「早く手を引いていてよかったです。情状を酌んでもらえますよ」と言った。\n起訴猶予で終わった。\n弁護士費用は痛かった。それでも、裁判になっていたら金だけでは済まなかっただろう。",
+   "zh-CN": "律师费要200万韩元。账户里没有那么多钱。他还是请了律师，账户余额变成了负数。\n律师说：“幸好您收手早。有可能获得从宽处理。”\n最后以暂缓起诉收场。\n律师费花得心疼。可真要上了法庭，就不是花钱能了结的了。",
+   "zh-TW": "律師費要200萬韓元。帳戶裡沒有那麼多錢。他還是委任了律師，帳戶餘額變成了負數。\n律師說：「幸好您及早抽身。有機會獲得從寬處理。」\n最後以暫緩起訴結案。\n律師費花得心疼。可真要上了法庭，就不是花錢能了結的了。"
+  }
+ },
+ "daeun_fifth_dawn": {
+  "reply_before_romance": {
+   "ko": "‘또 안 주무시네요. 저도 깨 있었어요.’",
+   "en": "‘Still awake again? I was up too.’",
+   "ja": "「また起きてるんですね。私も起きてました」",
+   "zh-CN": "“又还没睡啊。我也醒着呢。”",
+   "zh-TW": "「又還沒睡啊。我也醒著呢。」"
+  },
+  "reply_together": {
+   "ko": "‘답장 봤으니까 이제 자요. 저도 잘게요.’",
+   "en": "‘I saw your reply, so go to sleep now. I will too.’",
+   "ja": "「返事見たから、もう寝てください。私も寝ますね」",
+   "zh-CN": "“看到你的回复了，快去睡吧。我也睡了。”",
+   "zh-TW": "「看到你的回覆了，快去睡吧。我也睡了。」"
+  },
+  "date_before_romance": {
+   "ko": "“저희 벌써 몇 번째 보는 거죠? 세다가 까먹었어요.”",
+   "en": "“How many times have we met up now? I lost count.”",
+   "ja": "「私たち、会うのもう何回目でしたっけ。数えてたのに忘れちゃいました」",
+   "zh-CN": "“我们这是第几次见面了？我数着数着就忘了。”",
+   "zh-TW": "「我們這是第幾次見面了？我數著數著就忘了。」"
+  },
+  "date_together": {
+   "ko": "“우리 이러고 다닌 게 벌써 몇 번째예요?”",
+   "en": "“How many times have we gone around like this now?”",
+   "ja": "「私たち、こうやって出歩くの、もう何回目ですか？」",
+   "zh-CN": "“我们这样到处逛，都多少次了？”",
+   "zh-TW": "「我們這樣到處逛，都多少次了？」"
+  }
+ }
+}

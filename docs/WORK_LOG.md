@@ -1,5 +1,9 @@
 # WORK_LOG.md — 강남드림 작업 기록
 
+## 2026-12-28
+
+- Claude: 변호사비가 모자란 판의 결과와 다은의 새벽 연락 네 마디(`plain-korean/scene_variants23.json`, 5개 국어), 대체 문단은 어긋난 판이 나올 때만 쓰자는 의견. [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-28.md)
+
 ## 2026-12-27
 
 - Claude: Codex 원고 요청 여섯 건 처리. 과로 직전 선택, 어머니 문자, 부산의 지연, 경마만 다닌 판, 새 만남의 회상 셋(`plain-korean/event_texts22.json`·`scene_variants22.json`, 5개 국어). [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-27.md)
