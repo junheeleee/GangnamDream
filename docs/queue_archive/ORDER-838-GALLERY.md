@@ -19,3 +19,7 @@
 - GalleryReplaySnapshotCheck는 시작 장면 20개와 연결 장면 포함 51개, 5개 언어의 이름 보존을 검사한다. LifeReviewCheck는 일반 인화와 귀갓길 사진의 재시도, 다은의 결말 및 새 회차의 분리를 확인한다.
 - ManualSaveCheck 10칸, AchievementPathCheck 28종, PlaytestFlavorCheck 14경로 충돌 0건을 확인했다. 첫 청구서 기록의 전달 지점 7개를 확인하고 직접 덮어쓰기, 검증 반전, 실패 시 복원 삭제를 각각 검사에서 거부했다.
 - 이 묶음은 저장 실패와 재시도에 한정한다. 실제 디스크를 가득 채우거나 사용자의 저장을 바꾸지 않았다. 첫 플레이 감상과 두 번째 판의 재미는 별도다.
+
+## [~] 서울 사진과 착용 업적을 함께 보관
+
+서울 산책 사진 12장, 옷과 안경을 함께 착용한 경우, 결말 의상까지 함께 입은 경우를 확인한다. 중간에 저장이 실패하면 수집품만 남고 업적이 빠지는지 본다. autoloads/MetaProgression.gd, systems/EveningKeepsakes.gd, tools/AchievementPathCheck.gd와 이 문서, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, CLAUDE.md에 한정한다.
