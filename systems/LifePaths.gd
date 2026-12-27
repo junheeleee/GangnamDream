@@ -633,8 +633,7 @@ static func _last_shift(ending: Dictionary, work: Dictionary) -> void:
 
 static func record_special(work: Dictionary) -> void:
 	if work.has("fifth_start"):
-		PRINTS.keep("fifth")
-		MetaProgression.unlock_achievement("fifth_slot")
+		PRINTS.keep_fifth()
 
 
 # Return only memories already seen on this run. Never alter the authored

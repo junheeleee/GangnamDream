@@ -355,6 +355,21 @@ func _check_direct_hidden_paths() -> void:
 	_assert_id_set("96 five-shift weeks", _unlocked_ids(), ["fifth_slot"])
 	if paths.PRINTS.earned() != ["fifth"]:
 		_fail("special ending print missing or duplicated")
+	# A legacy save may have either half. Restoring the other must not
+	# create a second copy of the photo or change its original week.
+	MetaProgression.data["achievements"] = []
+	var first_week := MetaProgression.art_turn("life_prints/fifth", 0)
+	GameState.turn = 241
+	paths.record_special(work)
+	_assert_id_set("recover fifth award", _unlocked_ids(), ["fifth_slot"])
+	if first_week != 240 or MetaProgression.art_turn("life_prints/fifth", 0) != first_week:
+		_fail("restoring the fifth award changed the photo date")
+	GameState.turn = 240
+	MetaProgression.data.erase(paths.PRINTS.ALBUM)
+	paths.record_special(work)
+	_assert_id_set("recover fifth print", _unlocked_ids(), ["fifth_slot"])
+	if paths.PRINTS.earned() != ["fifth"]:
+		_fail("fifth award without photo not repaired")
 	game.free()
 
 func _assert_record_run(label: String, summary: Dictionary, expected: Array, initial_runs: int = 0) -> void:
