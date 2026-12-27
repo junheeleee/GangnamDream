@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- 840 [홀덤 규칙·나가기와 윤 사장 답변, 525화면 확인](queue_archive/ORDER-840-CLUB-20261227.md).
 - 846 [첫해 54판, 한빛·다은 오탐 53건과 조기 결말 판독 수정. 경찰 전화 원고 1건 대기](queue_archive/ORDER-846-FACT-CHECKS.md).
 - 838 [보관함·서울 사진·결말·다섯 번째 칸·칭호의 저장 복구와 월말 날짜 대조](queue_archive/ORDER-838-GALLERY.md).
 - [결정 10건·회상 22번·15개 직종의 휴식 검증](queue_archive/ORDER-836-DEC27.md). [변경 전 비교](queue_archive/ORDER-836-REST.md).
