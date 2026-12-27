@@ -77,7 +77,7 @@
 | 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | [두 회차](queue_archive/ORDER-838-REPLAY.md) · 업적 16/28 |
 | 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 시세 복원 완료 / 매매 체감 확인 |
 | 12 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 16경로·저장 보호 완료 |
-| 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | [~] [사계·새벽](queue_archive/ORDER-838-DATES.md) · M5 대기 |
+| 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | [x] [사계·새벽](queue_archive/ORDER-838-DATES.md) · M5 사람 대기 |
 | 14 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 반년판 복원 · 감상 843 |
 | 15 | [~] | ORDER-157 · 본편 일본어·중국어 전체 번역 | [157](queue_active/ORDER-157.md) | [x] [알바](queue_archive/ORDER-157-ARUBA.md) · [x] 이름 6건 · [x] 지연·홀덤 |
 | 16 | [~] | ORDER-149 · 프롤로그 세 비트의 강조·리듬 | [149](queue_active/ORDER-149.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |

@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- [같은 연인과 보낸 네 계절, 새벽의 다은 답장과 서울 데이트를 업적에 반영](queue_archive/ORDER-838-DATES.md).
 - [정산 주와 종료 주, 두 회차의 장면 차이와 업적 28종 대조](queue_archive/ORDER-838-REPLAY.md).
 - [투자·경마 5판, 지도 입력과 Mac 첫해판 점검](queue_archive/ORDER-834-RUNS.md).
 - [지연과 홀덤의 대사, 선택 기록과 다시 보기](queue_archive/ORDER-157-READBACK.md).
