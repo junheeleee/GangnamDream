@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- 838 [「다섯 번째 칸」의 사진과 업적을 함께 보관하고 옛 기록의 빠진 쪽 복구](queue_archive/ORDER-838-GALLERY.md).
 - 838 [결말과 보상을 함께 저장하고 평판 결말을 두 번 완주해 확인](queue_archive/ORDER-838-GALLERY.md). 저장 중단 시 일부만 남은 경우 19건에서 0건으로 감소.
 - 838 [서울 사진·옷차림과 업적을 함께 기록하고 처음 받은 회차를 보존](queue_archive/ORDER-838-GALLERY.md).
 - 838 [장면·사진 저장 실패 시 기존 수집 기록을 보존하고 다음 만남에서 재시도](queue_archive/ORDER-838-GALLERY.md).

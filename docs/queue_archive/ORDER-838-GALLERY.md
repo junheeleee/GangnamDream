@@ -45,6 +45,12 @@
 
 증거는 build/schedule731/end838의 baseline01.log, settled01.log, retry01.log, reached.json에 남겼다. tools/AchievementPathCheck에서 저장 실패, 재시도, 중복 방지를 다시 검사할 수 있다.
 
-## [~] 특별 결말 「다섯 번째 칸」
+## [x] 특별 결말 「다섯 번째 칸」
 
 96주 동안 주 5회 일한 뒤 받는 사진과 업적이 함께 남는지 확인한다. 예전 판에서 둘 중 하나만 받은 경우도 대조한다. 대상은 systems/LifePaths.gd, systems/LifePrints.gd, tools/AchievementPathCheck.gd와 이 문서, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md다.
+
+첫 획득 시 사진을 먼저 저장하고 업적을 따로 썼다. 한 번만 저장할 수 있었던 판에서는 사진만 남았다. 두 기록을 한 번에 쓰도록 바꾸고, 이미 어느 한쪽만 있는 옛 장부는 같은 특별 결말을 보면 빠진 쪽을 채우게 했다. 획득 주차와 주 5회 근무 조건은 바꾸지 않았다.
+
+- 처음 획득, 사진만 있음, 업적만 있음, 둘 다 있음의 네 상태에서 쓰기를 0~2번 허용해 12건을 비교했다. 수정 뒤에는 쓰기가 막히면 원래 상태가 남았다. 한 번 이상 쓸 수 있으면 두 기록이 모두 남았다. 216주에 얻어 둔 사진은 복구 후에도 216주로 표시됐다.
+- 95주 근무 시 해금하지 않고, 96주 근무 뒤 반복해서 열어도 사진과 업적이 하나씩만 남았다. 결과는 build/schedule731/friday838의 red02.log, green01.log, award01.log에 있다.
+- 별도 구형 칭호 화면 검사는 [이전 기록](ORDER-731-TITLES.md)에 남은 불일치 212건과 오류 문장이 모두 같았다. build/venues731/legacy-issues와 build/schedule731/end838/titles-issues를 그대로 대조했다. 이 검사는 통과로 세지 않았다.
