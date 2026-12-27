@@ -77,3 +77,9 @@ Mac 데모 2026.12.03.2의 패키지에서 두 그림을 원본 임포트와 바
 - 자동 검사에서 한국어 패드와 마우스를 별도 실행한다. 패드만으로 15개 조작 화면을 거쳤다. 실물 패드의 첫 이동과 체감은 별도 대기한다.
 - 누락과 중복, 같은 건수의 다른 답, 다른 기기 입력을 두 기기에서 모두 검출했다. 영향 검사 10개 통과.
 - 근거는 build/schedule731/gesture844의 multi.log, negative.log, device.log, impact-receipts.json이다. 이번 검사는 일회성이고 이후 회귀 검사는 tools/run_hands_on_pad_check.py에서 수행한다.
+
+## [~] 소품과 신랑석 재검
+
+2026-12-27 · C6. 이 문서와 842·843·844 활성 오더, docs/CODEX_QUEUE.md, CLAUDE.md, docs/WORK_LOG.md와 docs/history/WORK_LOG_2026-12-15_day.md를 맡는다. 첫해 조작과 네 배경, 음향 및 전환, 양가 하객이 보이는 장면을 확인한다. 사람의 감상과 실물 패드 판정은 열어 둔다.
+
+C·F4 계약 22판 근거도 이 묶음에 포함한다. docs/queue_archive/ORDER-844-C-F4-EVIDENCE.md, docs/queue_archive/ORDER-844-C-F4-DEC27.json, docs/queue_archive/ORDER-844-C-F4-DEC27.md를 함께 맡는다.
