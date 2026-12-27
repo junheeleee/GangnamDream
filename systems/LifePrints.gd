@@ -58,7 +58,15 @@ static func keep(key: String) -> bool:
 	return _store_print(key, false)
 
 
-static func _store_print(key: String, include_walk: bool) -> bool:
+# A previous version could save the print just before losing the award.
+# Repair only the missing half and keep the original date of the print.
+static func keep_fifth() -> bool:
+	if "fifth" in earned():
+		return MetaProgression.unlock_achievement("fifth_slot")
+	return _store_print("fifth", false, ["fifth_slot"])
+
+
+static func _store_print(key: String, include_walk: bool, awards: Array[String] = []) -> bool:
 	var known := earned()
 	if key in known and not include_walk: return false
 	var previous := MetaProgression.data
@@ -69,7 +77,7 @@ static func _store_print(key: String, include_walk: bool) -> bool:
 		MetaProgression.remember_art_turn(ALBUM + "/" + key)
 	if include_walk:
 		MetaProgression.data[WALK_HOME] = true
-	if MetaProgression.save_meta(): return true
+	if MetaProgression.save_meta_with_awards(awards): return true
 	MetaProgression.data = previous
 	return false
 

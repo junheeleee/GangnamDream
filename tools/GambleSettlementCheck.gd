@@ -31,6 +31,7 @@ func _ready() -> void:
 	_check_aftermath()
 	_check_pace()
 	_check_free_visits()
+	_check_race_only()
 	_check_promises()
 	_check_invitation()
 	GameState.flags.erase(FLOW.STATE_KEY)
@@ -424,3 +425,32 @@ func _check_invitation() -> void:
 	GameState.turn = before[1]
 	GameState.month = before[2]
 	GameState.addiction_tendency = before[3]
+
+
+func _check_race_only() -> void:
+	var track := _receipts([0], "racetrack")
+	var history: Dictionary = track[FLOW.STATE_KEY].activity_receipts
+	_expect(SET.race_only(track), "a settled race can break even")
+	history["101"] = {"activity_id": "holdem", "status": "cancelled", "rounds": 0}
+	history["102"] = {"activity_id": "trading_floor", "status": "closed", "rounds": 3}
+	_expect(SET.race_only(track), "cancelled visit or trade rewrote a race")
+	history["103"] = {"activity_id": "holdem", "status": "closed", "rounds": 1, "net": 0}
+	_expect(not SET.race_only(track), "a settled hand can also break even")
+	var free := {}
+	SET.close_free_visit(free, 90, "race", 1, 0, 0)
+	_expect(not SET.race_only(free), "a walk through the racetrack is not a wager")
+	SET.close_free_visit(free, 90, "race", 2, 1, -1000)
+	SET.close_free_visit(free, 90, "casino", 1, 0, 0)
+	_expect(SET.race_only(free), "leaving the lobby should not change the notebook")
+	var old := free.duplicate(true)
+	old.free_casino_rounds = 1
+	_expect(not SET.race_only(old), "a legacy casino session was lost")
+	var prior := free.duplicate(true)
+	prior[SET.FREE_VISITS].previous_cash = 32000
+	_expect(not SET.race_only(prior), "unclassified old winnings were attributed to racing")
+	SET.close_free_visit(free, 90, "casino", 2, 1, 0)
+	_expect(not SET.race_only(free), "a same-week casino hand was lost")
+	for lang in LANGS:
+		for id in [SET.ENVELOPE, SET.PAPER]:
+			var reading: Dictionary = _overlay(lang, id).get("description_if_known", {})
+			_expect(not str(reading.get("gamble_race_only", "")).is_empty(), "missing race version " + id + lang)

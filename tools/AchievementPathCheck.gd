@@ -58,6 +58,9 @@ func _ready() -> void:
 	_check_margin_title()
 	_check_flag_paths()
 	_check_direct_hidden_paths()
+	_check_collection_commit()
+	_check_finish_commit()
+	_check_title_receipt()
 	_check_evening()
 	_check_story_dates()
 	_restore_meta_file()
@@ -68,7 +71,7 @@ func _ready() -> void:
 			push_error("ACHIEVEMENT_PATH_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("ACHIEVEMENT_PATH_CHECK_OK catalog=28 paths=28 hidden=5")
+	print("ACHIEVEMENT_PATH_CHECK_OK catalog=28 paths=28 hidden=5 outfit_commit=1")
 	get_tree().quit(0)
 
 func _restore_meta_file() -> void:
@@ -353,6 +356,21 @@ func _check_direct_hidden_paths() -> void:
 	_assert_id_set("96 five-shift weeks", _unlocked_ids(), ["fifth_slot"])
 	if paths.PRINTS.earned() != ["fifth"]:
 		_fail("special ending print missing or duplicated")
+	# A legacy save may have either half. Restoring the other must not
+	# create a second copy of the photo or change its original week.
+	MetaProgression.data["achievements"] = []
+	var first_week := MetaProgression.art_turn("life_prints/fifth", 0)
+	GameState.turn = 241
+	paths.record_special(work)
+	_assert_id_set("recover fifth award", _unlocked_ids(), ["fifth_slot"])
+	if first_week != 240 or MetaProgression.art_turn("life_prints/fifth", 0) != first_week:
+		_fail("restoring the fifth award changed the photo date")
+	GameState.turn = 240
+	MetaProgression.data.erase(paths.PRINTS.ALBUM)
+	paths.record_special(work)
+	_assert_id_set("recover fifth print", _unlocked_ids(), ["fifth_slot"])
+	if paths.PRINTS.earned() != ["fifth"]:
+		_fail("fifth award without photo not repaired")
 	game.free()
 
 func _assert_record_run(label: String, summary: Dictionary, expected: Array, initial_runs: int = 0) -> void:
@@ -447,6 +465,93 @@ func _check_story_dates() -> void:
 	_assert_id_set("new run after dawn", MetaProgression.play_awards(), [])
 
 
+# A single action can earn first_look and wear_memory at the same time.
+# Observe the write boundary without changing the user's save path.
+class AwardProbe:
+	extends "res://autoloads/MetaProgression.gd"
+	var writes := 0
+	var allow_write := false
+	var staged := {}
+
+	func save_meta() -> bool:
+		writes += 1
+		staged = data.duplicate(true)
+		return allow_write
+
+
+func _check_collection_commit() -> void:
+	_reset_progression()
+	GameState.turn = 48
+	var probe := AwardProbe.new()
+	probe.data = DataRegistry.default_meta.duplicate(true)
+	probe.data[KEEPSAKES.KEY] = {"coat":"end_writer", "rim":"ink"}
+	var before := probe.data.duplicate(true)
+	var awards: Array[String] = ["first_look", "wear_memory"]
+	if probe.save_meta_with_awards(awards) or probe.writes != 1 or probe.data != before \
+			or not probe.play_awards().is_empty():
+		_fail("failed outfit commit leaked an award")
+	probe.allow_write = true
+	if not probe.save_meta_with_awards(awards) or probe.writes != 2 or probe.staged != probe.data:
+		_fail("outfit and two awards did not commit together")
+	_assert_id_set("both outfit awards", probe.play_awards(), awards)
+	var origins: Dictionary = probe.data.get("achievement_origins", {}).duplicate(true)
+	GameState.turn = 52
+	probe.data[KEEPSAKES.KEY]["rim"] = "amber"
+	if not probe.save_meta_with_awards(awards) or probe.writes != 3 \
+			or probe.staged.get(KEEPSAKES.KEY, {}).get("rim") != "amber" \
+			or probe.staged.get("achievement_origins") != origins:
+		_fail("repeated outfit lost the new style or reassigned the origin")
+	_assert_id_set("repeat display", probe.play_awards(), awards)
+	probe.free()
+
+
+func _check_finish_commit() -> void:
+	_reset_progression()
+	GameState.turn = 240
+	GameState.is_game_over = true
+	GameState.flags["presented_artifact_correct"] = true
+	var probe := AwardProbe.new()
+	probe.data = DataRegistry.default_meta.duplicate(true)
+	probe.data.merge({
+		"total_runs": 9, "completed_run_keys": {"older": true},
+		"achievements": ["first_pay", "five_lives"], "discovered_endings": ["writer"],
+		"unlocked_titles": ["five_runs_title"], "run_history": [{"ending_id":"writer"}],
+	}, true)
+	var summary := {"ending_id":"gangnam_dream_white", "total_assets":3_000_000_000}
+	var old := probe.data.duplicate(true)
+	var view := probe.data
+	var receipt := probe._new_this_run
+	var key := SaveManager.title_run_key()
+	if probe.record_run(summary) or probe.writes != 1 or probe.data != old \
+			or not is_same(view, probe.data) or probe.get_new_unlocks().has("new_ending") \
+			or not probe.get_new_unlocks().achievements.is_empty():
+		_fail("failed finish leaked a run, ending, title or award")
+	var staged := probe.staged.duplicate(true)
+	probe.allow_write = true
+	probe._retry_run(summary, "other", receipt)
+	GameState.flags["full_story_ending_id"] = "writer"
+	probe._retry_run(summary, key, receipt)
+	if probe.writes != 1 or probe.data != old:
+		_fail("retried a different life or ending")
+	GameState.flags["full_story_ending_id"] = summary.ending_id
+	probe._retry_run(summary, key, receipt)
+	probe._retry_run(summary, key, receipt)
+	if probe.writes != 2 or staged != probe.data or not is_same(view, probe.data) \
+			or view.total_runs != 10 or view.run_history.size() != 2 \
+			or not view.completed_run_keys.has(key) or not view.completed_run_keys.has("older") \
+			or "gangnam_dream_title" not in view.unlocked_titles or "ten_runs_title" not in view.unlocked_titles \
+			or probe.get_new_unlocks().get("new_ending") != summary.ending_id:
+		_fail("retry did not commit the exact finish once")
+	_assert_id_set("ending awards", probe.get_new_unlocks().achievements,
+		["kept_evidence", "first_billion", "gangnam_dream", "ten_lives"])
+	if not probe.record_run(summary) or probe.writes != 3 or view != staged \
+			or not probe.get_new_unlocks().achievements.is_empty() or probe.get_new_unlocks().has("new_ending"):
+		_fail("replaying a saved ending duplicated the run or its awards")
+	probe.free()
+	_reset_progression()
+	print("FINISH_COMMIT_OK guarded_retry=1 single_write=1 replay=1")
+
+
 func _check_evening() -> void:
 	_reset_progression()
 	var game := MainGameScript.new()
@@ -516,3 +621,52 @@ func _check_evening() -> void:
 	_assert_id_set("unworn ending",_unlocked_ids(),prior+["work_pins","seoul_tailor","our_two_prints"])
 	if not KEEPSAKES.dress("end_writer","none"): _fail("ending garment")
 	_assert_id_set("wardrobe",_unlocked_ids(),prior+["work_pins","seoul_tailor","our_two_prints","wear_memory"])
+
+
+func _check_title_receipt() -> void:
+	_reset_progression()
+	GameState.turn = 97
+	GameState.flags["had_first_investment"] = true
+	GameState.investment_skill = 70
+	var probe := AwardProbe.new()
+	probe.data = DataRegistry.default_meta.duplicate(true)
+	probe.data["unlocked_titles"] = ["gosiwon_survivor"]
+	probe.data["title_origins"] = {"gosiwon_survivor": {"run":"earlier", "week":48, "ordinal":1}}
+	var prior := probe.data.duplicate(true)
+	var original := probe.data
+	var failed := probe.check_and_unlock_titles(96)
+	if not failed.is_empty() or probe.writes != 1 or not is_same(probe.data, original) \
+			or probe.data != prior or not probe.pending_titles().is_empty():
+		_fail("failed monthly write exposed part of the title receipt")
+	probe.allow_write = true
+	var granted := probe.check_and_unlock_titles(96)
+	var actual := granted.map(func(t): return t.id)
+	if actual != ["first_investment", "invest_master_title"] or probe.writes != 2 or probe.staged != probe.data:
+		_fail("monthly titles require one write and catalog order")
+	if probe.get_run_start_bonus() != {"mental":1, "investment_skill":2} or probe.run_titles().size() != 2:
+		_fail("monthly title perks or first-run filter")
+	for id in actual:
+		if probe.title_week(id, true) != 96 or probe.title_origin(id).ordinal != 2 + actual.find(id):
+			_fail("incorrect closing week or order for %s" % id)
+	GameState.turn = 101
+	if not probe.check_and_unlock_titles(100).is_empty() or probe.writes != 2 \
+			or probe.staged != probe.data or probe.title_week("gosiwon_survivor") != 48:
+		_fail("the next month rewrote a previous award")
+	# A stale receipt or another save of the same life cannot issue a
+	# title. A later cash threshold also cannot join this old receipt.
+	var pending := {"first_investment":false, "invest_master_title":false}
+	var key := SaveManager.title_run_key()
+	probe.data = prior.duplicate(true)
+	probe._retry_week_titles(96, pending, 97, key, GameState.flags)
+	GameState.turn = 97
+	probe._retry_week_titles(96, pending, 97, key, GameState.flags.duplicate())
+	probe._retry_week_titles(96, pending, 97, "other", GameState.flags)
+	if probe.data != prior or probe.writes != 2:
+		_fail("stale receipt granted a title")
+	GameState.money = 10_000_000
+	probe._retry_week_titles(96, pending, 97, key, GameState.flags)
+	probe._retry_week_titles(96, pending, 97, key, GameState.flags)
+	if probe.writes != 3 or probe.run_titles().size() != 2 or probe.title_week("first_10m_title") != 0:
+		_fail("title recovery credited an action from the next month")
+	probe.free()
+	print("TITLE_RECEIPT_CHECKED closing=96 next=100 stale=3")

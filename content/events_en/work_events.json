@@ -24,8 +24,8 @@
     "description": "It was almost time to go to work on Monday. It used to be just a bother. Now it was different.\n\nHis body was heavy, and his mind was blank. He knew what he had to do at work, but he truly did not want to do it.\n\nHe wondered if this was what burnout was.",
     "choices": [
       {
-        "text": "It's a burnout signal. Need to adjust.",
-        "result_text": "He walked for 30 minutes before work every day and turned down extra shifts.\n\nNothing changed right away. But one morning a few days later he woke up before the alarm."
+        "text": "I can't go on like this. Start by turning down the extra shifts.",
+        "result_text": "{name} texted that he couldn't take any extra shifts this week. Once it was sent, the hand holding the phone went weak.\n\nHe didn't wait for an answer. Today he meant to go straight home after work and sleep. But he still had to get through today."
       },
       {
         "text": "Push through. Can't afford to stop now.",

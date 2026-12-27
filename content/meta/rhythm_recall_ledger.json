@@ -306,6 +306,7 @@
   },
   {
    "event_id": "callback_daeun_kept_distance_echo",
+   "meeting": {"key": "recall_daeun_stayed_silent", "choices": {"ep4_bill": [2]}, "window": [6, 12], "follow": "ep4_silence", "until": "ep4_envelope", "stop": "ep4_returned"},
    "requires_flags": [
     "daeun_kept_distance"
    ],
@@ -545,6 +546,7 @@
   },
   {
    "event_id": "callback_daeun_supportive_echo",
+   "meeting": {"key": "recall_daeun_snack_shop", "choices": {"ep4_bus": [0]}, "window": [8, 11]},
    "requires_flags": [
     "daeun_supportive"
    ],
@@ -590,6 +592,7 @@
   },
   {
    "event_id": "callback_jiyeon_acknowledged_echo",
+   "meeting": {"key": "recall_jiyeon_friday_seven", "choices": {"arc_y2_twenty_message": [0, 1], "arc_y2_twenty_bus": [0, 2]}, "window": [4, 7], "follow": "arc_y2_twenty_goodbye"},
    "requires_flags": [
     "jiyeon_acknowledged"
    ],

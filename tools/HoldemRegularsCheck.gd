@@ -126,6 +126,7 @@ func _ready() -> void:
 	_check_counterplay()
 	_check_notebook_and_stories()
 	await _check_club()
+	await _check_full_notebook()
 	await _check_all_in_cancel()
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	GameState.flags.erase(FLOW.STATE_KEY)
@@ -328,6 +329,12 @@ func _check_club() -> void:
 	club.call("_resolve_debt", true)
 	_expect(absf(float(GameState.money) - 7_000_000.0) < 1.0, "lending does not take 300만")
 	_expect(REG.is_gone(GameState.flags, "yoon_boss"), "Boss Yoon still comes after the stairs")
+	var receipt := club.find_child("RegularsNews", true, false) as Label
+	var first := receipt.text if receipt else ""
+	club.call("_pad_cycle_buyin", 1)
+	receipt = club.find_child("RegularsNews", true, false) as Label
+	_expect(not first.is_empty() and receipt != null and receipt.text == first,
+		"the stairs reply disappears when the player compares stakes")
 	var seated: Array = club.get("_seated")
 	_expect(seated.size() == 2 and not seated.has("yoon_boss"), "the table still seats Boss Yoon")
 	for rid in seated:
@@ -362,6 +369,47 @@ func _check_club() -> void:
 	legacy.queue_free()
 	await get_tree().process_frame
 	await _check_uncontested_showdown()
+
+
+## All stake rows, eight notes, two departures and the later phone news.
+## The current visit must keep the news through price changes. A return
+## should preserve the notebook without replaying either conversation.
+func _check_full_notebook() -> void:
+	GameState.start_new_game()
+	GameState.turn = 170
+	GameState.add_settled_cash(340_000_000.0 - float(GameState.money))
+	GameState.flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
+	GameState.flags["gamble_high_stakes_seen"] = true
+	GameState.flags["gamble_high_room_accepted"] = true
+	GameState.flags["branch_habit_state"] = {"visits": {"holdem": 8}}
+	GameState.flags[REG.STATE_FLAG] = {"visits": {"yoon_boss": 6, "park_driver": 6, "do_manager": 6, "han_teacher": 6}}
+	REG.settle_debt(GameState.flags, 150, REG.loan_amount())
+	REG.settle_quit(GameState.flags, 161)
+	var club := CLUB.new()
+	add_child(club)
+	club.open()
+	var notice := club.find_child("RegularsNews", true, false) as Label
+	var first := notice.text if notice else ""
+	_expect(not first.is_empty() and not REG.debt_news_due(GameState.flags, GameState.turn), "missing phone news")
+	club._buy_in = 100_000_000
+	club._pad_cycle_buyin(1)
+	club._pad_start_buyin()
+	_expect(club._armed_buyin == 300_000_000, "the private buy-in needs confirmation")
+	notice = club.find_child("RegularsNews", true, false) as Label
+	_expect(notice != null and notice.text == first, "confirming a buy-in hides the phone news")
+	for frame in 5:
+		await get_tree().process_frame
+	var scroll := club._content_root.get_parent() as ScrollContainer
+	_expect(scroll.get_v_scroll_bar().max_value <= scroll.size.y + 1.0, "the full notebook pushes controls off screen")
+	club._leave()
+	club.open()
+	_expect(club.find_child("RegularsNews", true, false) == null, "phone news repeats on return")
+	var notes := club.find_child("OtherRegularNotes", true, false) as Label
+	_expect(notes != null and notes.text.contains(REG.tell_note("yoon_boss", 1))
+		and notes.text.contains(REG.tell_note("han_teacher", 1)), "previously earned notes were lost")
+	club._leave()
+	club.queue_free()
+	await get_tree().process_frame
 
 
 ## Pre-flop, the player folds and one regular folds: the last seat takes the

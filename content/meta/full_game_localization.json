@@ -67404,16 +67404,16 @@
         "target_sha256": "a553d3b7854b0b82d2b761e8bd134c103b11cd446f0bb4991c2e0b81b19672f5"
       },
       "events:callback_medication_ignored_echo:/choices/1/result_text": {
-        "source_sha256": "f729d9001838339cf8a0e4db1a5bde33b7fd62281b107567637f6bdac100cae7",
-        "target_sha256": "f0f37bbcebcc9449887a5fd90eaaff794263d9bd76ef3a58d29b29f846569acd"
+        "source_sha256": "147ff529b3284210027e2a1aed8087ea88fd2d040f6dbff135d33a9557c2901b",
+        "target_sha256": "2f99377a414ebd595ece88144f7b978a900105f5f67959a7dd22922dcd953563"
       },
       "events:callback_medication_ignored_echo:/choices/1/text": {
         "source_sha256": "9a8f094ed7ac34c3f119f1658903dabed6012d7a9be182b203e9520ed7079bcd",
         "target_sha256": "936cd06af3a0a316e1551b03d0fdd8ef80393da756231075d217d7cf394da6d8"
       },
       "events:callback_medication_ignored_echo:/description": {
-        "source_sha256": "9740be9e665c40cd73c4377fd0da5f5e68f7c577b57f5d4eba44958f6ac0cafd",
-        "target_sha256": "fc0ed4ec74c7047d13355bc2c6e6b23c81db17f8cb9ad0cdcbf29240bbf7869e"
+        "source_sha256": "d292779b4d60d936c39fb93a0d0fae2ff5624a51752cee478b9fb124b67f1c93",
+        "target_sha256": "0014e398cbb6aa4a846411871f1b6a4675fa17393f9d62f64ec124031bb2a0cc"
       },
       "events:callback_medication_ignored_echo:/title": {
         "source_sha256": "4503fa95525f9f3543f6dc88d4de1ec158f83d97d54757b778c6fba432c6025a",
@@ -74836,8 +74836,8 @@
         "target_sha256": "d7038d36fb4afd3999d8b20805ce8dc65a0cae5551a24e3863ab7fc4e2742987"
       },
       "events:arc_jiyeon_narrow_room_truth:/description_if_known/told_jiyeon_about_records": {
-        "source_sha256": "9da1684d1b32f7de29dc110b63285593f2c326a039fe31d9538f7ee4765fd86e",
-        "target_sha256": "7df72b8d2aef97c69b83d5fe999bd2cf84f7cb8c7e39f6f9d3c4b4c2ac9e60ee"
+        "source_sha256": "7f3d4249c25515db8074bb77d500c34eebcd0f0c6c29598fbfe59671dc35529c",
+        "target_sha256": "a838a8fc52247fc3704e0b91a88ad173f77bbad8b8571f9b340abb436e246920"
       },
       "events:arc_jiyeon_narrow_room_truth:/title": {
         "source_sha256": "37c9ff6d2fb2cba9c29154dadf4712f28f6df6953c9625aa04aeea782d90bdb7",
@@ -101012,12 +101012,12 @@
         "target_sha256": "b797774c19d4e12373123ef36c7246c3b345f875c7823c24adc71d39cf5c43ed"
       },
       "events:work_burnout_monday:/choices/0/result_text": {
-        "source_sha256": "96396c6a1381dd247afecfc15a1a605c546769ba61538463981202745a8b6994",
-        "target_sha256": "9c7de8066dd865acf0fd48e1057207c083c41660c992ffd214613fb858b219d6"
+        "source_sha256": "6ac5aeadac3105a432a483baec7b519f36a652ad276827a694e1276c5e030d17",
+        "target_sha256": "d36f5c7cd92209d2f91258dc6de6c45d47b79e8f9f32295c1af1b982707e8fc5"
       },
       "events:work_burnout_monday:/choices/0/text": {
-        "source_sha256": "b3adb022447050ed9894a9ee91fece5754a8734add5953c1abda2fd593434291",
-        "target_sha256": "93e3c38616d48e3ca17beb9f26a5dbf5f1424f8387bfc4cd1937e1f42020be87"
+        "source_sha256": "935d65ba3121f237f436aee2dcdf818a02bd4be2336d7092f3b614b60aa2c031",
+        "target_sha256": "2645bcd8d304ccc58c103843527b190215d059ebb0f9512fa0596606daa792ea"
       },
       "events:work_burnout_monday:/choices/1/result_text": {
         "source_sha256": "84808a7eede170fac08c50beeead09046c35a4d02f0730bdd45361974169a774",
@@ -119798,6 +119798,14 @@
       "ui:{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
         "source_sha256": "e59767b433c9a5f81786a96174308488aa3e9b42f1555d7a31cfb4949bac8e5b",
         "target_sha256": "c55d25e9803d1ea79da569c1f8ff8d83fbdd1121a3aa65faef9a545126e192c6"
+      },
+      "events:gamble_y5_empty_hands:/description_if_known/gamble_race_only": {
+        "source_sha256": "9f49cbd87843a7e185e94032647592ee47f25a800c07e0b009f3e5f8e1bcf05b",
+        "target_sha256": "18118c85dfcb1c172419afb4666e6ffc6c95eb6a730799ac89fd781e21a56147"
+      },
+      "events:gamble_y5_stop_ahead:/description_if_known/gamble_race_only": {
+        "source_sha256": "15b4c71ad0b8b2ac4136f9156ec1dc9a568a44b2451e28081fbabe590083bc4a",
+        "target_sha256": "c27a620ba2b1dbd71d9232962b3a6a863ef00b74c6c2021a81d6fca44f0b6758"
       }
     },
     "zh-CN": {
@@ -124870,16 +124878,16 @@
         "target_sha256": "708d54a2e4f74c8559c1571b2bcb097afc1e1b2e05810adee88b268f30eb24c7"
       },
       "events:callback_medication_ignored_echo:/choices/1/result_text": {
-        "source_sha256": "f729d9001838339cf8a0e4db1a5bde33b7fd62281b107567637f6bdac100cae7",
-        "target_sha256": "8e43806f208ceee02545216becbd694bbc34e1932b9bed09e73f0cf846b5bebe"
+        "source_sha256": "147ff529b3284210027e2a1aed8087ea88fd2d040f6dbff135d33a9557c2901b",
+        "target_sha256": "71c92e9543059e272664dd6f3602fb1a69d85d2c0f212b231032da26bc51c953"
       },
       "events:callback_medication_ignored_echo:/choices/1/text": {
         "source_sha256": "9a8f094ed7ac34c3f119f1658903dabed6012d7a9be182b203e9520ed7079bcd",
         "target_sha256": "3e4c58fcd4b00af2609937bb2ba511469f36528f441f8ce6a1667de66a1748f7"
       },
       "events:callback_medication_ignored_echo:/description": {
-        "source_sha256": "9740be9e665c40cd73c4377fd0da5f5e68f7c577b57f5d4eba44958f6ac0cafd",
-        "target_sha256": "e8b87f727da6cf7c8f8eff140b12e6df694e531c76760988d3a82a439fd87269"
+        "source_sha256": "d292779b4d60d936c39fb93a0d0fae2ff5624a51752cee478b9fb124b67f1c93",
+        "target_sha256": "ec9e4f40c30f28f6e14141ce05b3c55d63ff68f59259fef75f1d5ea164fa2405"
       },
       "events:callback_medication_ignored_echo:/title": {
         "source_sha256": "4503fa95525f9f3543f6dc88d4de1ec158f83d97d54757b778c6fba432c6025a",
@@ -132302,8 +132310,8 @@
         "target_sha256": "32e230c2d80e0b020a5c5c1dce1b0f53c2b71541b4fd88b0684c43b66b507f46"
       },
       "events:arc_jiyeon_narrow_room_truth:/description_if_known/told_jiyeon_about_records": {
-        "source_sha256": "9da1684d1b32f7de29dc110b63285593f2c326a039fe31d9538f7ee4765fd86e",
-        "target_sha256": "a862ef98e966753f33657ac634e4aa6f633e5de7b81f6439d05dfd68da0a91f3"
+        "source_sha256": "7f3d4249c25515db8074bb77d500c34eebcd0f0c6c29598fbfe59671dc35529c",
+        "target_sha256": "7e15f73c5bb94b4902d167dcc30c9025d384e57bc23b10a139e21889df218fc2"
       },
       "events:arc_jiyeon_narrow_room_truth:/title": {
         "source_sha256": "37c9ff6d2fb2cba9c29154dadf4712f28f6df6953c9625aa04aeea782d90bdb7",
@@ -158478,12 +158486,12 @@
         "target_sha256": "f7ae6393cc59049c17b68541fa54c2199bb8c567bdfe0faa4f58a520cb64ed50"
       },
       "events:work_burnout_monday:/choices/0/result_text": {
-        "source_sha256": "96396c6a1381dd247afecfc15a1a605c546769ba61538463981202745a8b6994",
-        "target_sha256": "3e623415ed44ba506f3d920c42ce8ee909dd8be427ffae8216e9bfa2526d02c2"
+        "source_sha256": "6ac5aeadac3105a432a483baec7b519f36a652ad276827a694e1276c5e030d17",
+        "target_sha256": "c822b40a7185b836f9ab09a903607b66ef0ede766c202c7c93ebe5e61f67034d"
       },
       "events:work_burnout_monday:/choices/0/text": {
-        "source_sha256": "b3adb022447050ed9894a9ee91fece5754a8734add5953c1abda2fd593434291",
-        "target_sha256": "acd3f9946a944177824f4acb69780b688ff1bc0c4fff535381e2122e8b6510f6"
+        "source_sha256": "935d65ba3121f237f436aee2dcdf818a02bd4be2336d7092f3b614b60aa2c031",
+        "target_sha256": "f5c999f6020c2ad6bfc3dba37b09440ccfc707b1c13d8a3da911901acd1d2ce9"
       },
       "events:work_burnout_monday:/choices/1/result_text": {
         "source_sha256": "84808a7eede170fac08c50beeead09046c35a4d02f0730bdd45361974169a774",
@@ -183364,6 +183372,14 @@
       "ui:{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
         "source_sha256": "e59767b433c9a5f81786a96174308488aa3e9b42f1555d7a31cfb4949bac8e5b",
         "target_sha256": "6f22ef0ae8fc54421f117f5e62a60844105987ac2f713dd22ff080ef5ad533c6"
+      },
+      "events:gamble_y5_empty_hands:/description_if_known/gamble_race_only": {
+        "source_sha256": "9f49cbd87843a7e185e94032647592ee47f25a800c07e0b009f3e5f8e1bcf05b",
+        "target_sha256": "a1478ae2a342141b8f3fbe4f058d6244846bfe3de5d5247afb93f75e9b50ab8e"
+      },
+      "events:gamble_y5_stop_ahead:/description_if_known/gamble_race_only": {
+        "source_sha256": "15b4c71ad0b8b2ac4136f9156ec1dc9a568a44b2451e28081fbabe590083bc4a",
+        "target_sha256": "4ee3385f4386b43d46c57973f2355d7f38e464ab335d018ef965cf539a77c406"
       }
     },
     "zh-TW": {
@@ -188436,16 +188452,16 @@
         "target_sha256": "d8c18eff8cf598f1a8ee5be262749dfe5bb3c9212fb7b265ffdfb12beedbe8f7"
       },
       "events:callback_medication_ignored_echo:/choices/1/result_text": {
-        "source_sha256": "f729d9001838339cf8a0e4db1a5bde33b7fd62281b107567637f6bdac100cae7",
-        "target_sha256": "b77b3ca93c709d22bac2db26e26c61e930fe0bc4c70ef576d07e0af9c9e05768"
+        "source_sha256": "147ff529b3284210027e2a1aed8087ea88fd2d040f6dbff135d33a9557c2901b",
+        "target_sha256": "3de8d096374c80b6ed3482311684d35836ebc9f845805b8fa5d08d19b917cc1a"
       },
       "events:callback_medication_ignored_echo:/choices/1/text": {
         "source_sha256": "9a8f094ed7ac34c3f119f1658903dabed6012d7a9be182b203e9520ed7079bcd",
         "target_sha256": "1bfccd858b149da1342a2bf4d1243dadbdb1f2586a375dbb5669e34d536d12eb"
       },
       "events:callback_medication_ignored_echo:/description": {
-        "source_sha256": "9740be9e665c40cd73c4377fd0da5f5e68f7c577b57f5d4eba44958f6ac0cafd",
-        "target_sha256": "9a889dd782f9e37be9af92a2d02f7bde68906b1975dd74eedebfec14c848901b"
+        "source_sha256": "d292779b4d60d936c39fb93a0d0fae2ff5624a51752cee478b9fb124b67f1c93",
+        "target_sha256": "46c11909b246c38810f30d39a3e716ac8eef7e83d5048233efca55c5be079e17"
       },
       "events:callback_medication_ignored_echo:/title": {
         "source_sha256": "4503fa95525f9f3543f6dc88d4de1ec158f83d97d54757b778c6fba432c6025a",
@@ -195868,8 +195884,8 @@
         "target_sha256": "4963a11442559a9f35859f9d6646220422d26f94fec2eac6155fdbdbd9ba0bac"
       },
       "events:arc_jiyeon_narrow_room_truth:/description_if_known/told_jiyeon_about_records": {
-        "source_sha256": "9da1684d1b32f7de29dc110b63285593f2c326a039fe31d9538f7ee4765fd86e",
-        "target_sha256": "b64d17aae41ba52ff2bc8b0793807e726d6dfcdfac35176be02d22fede21b08b"
+        "source_sha256": "7f3d4249c25515db8074bb77d500c34eebcd0f0c6c29598fbfe59671dc35529c",
+        "target_sha256": "7a245e1a8d3d0aecd4e365d377f59ca8c9c91a16ad79eba62c73eb299abcd5e8"
       },
       "events:arc_jiyeon_narrow_room_truth:/title": {
         "source_sha256": "37c9ff6d2fb2cba9c29154dadf4712f28f6df6953c9625aa04aeea782d90bdb7",
@@ -222044,12 +222060,12 @@
         "target_sha256": "ca7b2ee0ff8139c9919b065c98e8e87af6ba8c1d4bad5bed55696300dc3ab15c"
       },
       "events:work_burnout_monday:/choices/0/result_text": {
-        "source_sha256": "96396c6a1381dd247afecfc15a1a605c546769ba61538463981202745a8b6994",
-        "target_sha256": "524bd5cff8d016f6ffbfa1f914d60b5adeee747d5781d3e754f67670a70ce298"
+        "source_sha256": "6ac5aeadac3105a432a483baec7b519f36a652ad276827a694e1276c5e030d17",
+        "target_sha256": "b00d10da1face4d3efd1cea63b21b9c14408b2daacee8ab0515cc44ce47fd2f6"
       },
       "events:work_burnout_monday:/choices/0/text": {
-        "source_sha256": "b3adb022447050ed9894a9ee91fece5754a8734add5953c1abda2fd593434291",
-        "target_sha256": "b62687b583ec7a4f736e2014d084ac486617d9ab807fb77fcad791d88c556785"
+        "source_sha256": "935d65ba3121f237f436aee2dcdf818a02bd4be2336d7092f3b614b60aa2c031",
+        "target_sha256": "ebfb3d12b238a19d97bb7a0d6ce3da2a5ccd39a1c62b687155ab9fdc27b8958b"
       },
       "events:work_burnout_monday:/choices/1/result_text": {
         "source_sha256": "84808a7eede170fac08c50beeead09046c35a4d02f0730bdd45361974169a774",
@@ -246930,10 +246946,18 @@
       "ui:{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
         "source_sha256": "e59767b433c9a5f81786a96174308488aa3e9b42f1555d7a31cfb4949bac8e5b",
         "target_sha256": "a21e12de5f22b1b5aae7c16feaaf984908100fc4b5f5cb6ed30ab3dc763e6a31"
+      },
+      "events:gamble_y5_empty_hands:/description_if_known/gamble_race_only": {
+        "source_sha256": "9f49cbd87843a7e185e94032647592ee47f25a800c07e0b009f3e5f8e1bcf05b",
+        "target_sha256": "a24029303f22009473245c3eb66027cb10df1625b99680234f55eb1bbe4ded50"
+      },
+      "events:gamble_y5_stop_ahead:/description_if_known/gamble_race_only": {
+        "source_sha256": "15b4c71ad0b8b2ac4136f9156ec1dc9a568a44b2451e28081fbabe590083bc4a",
+        "target_sha256": "b6db57e6b2d3d7209a181193e1b1a487eb44ce6f537f21e8888ab3400ca5cf8f"
       }
     }
   },
-  "accepted_sha256": "408005cb212c1071fe4db4cd6f8655d5b110632266ae2fb4257f96fffd80a679",
+  "accepted_sha256": "9fec1dd3a1a532d43c307259677be505f089eb024f676ac8d4f539e4910695a3",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

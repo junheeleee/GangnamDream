@@ -606,6 +606,59 @@ def twenty_campaign(reference, data):
     return dict(reference, routes=routes, twenty=data["routes"], rest=recovery)
 
 
+def monday_campaign(reference):
+    """Apply the W148 overtime refusal cost change after checking all episode fixtures."""
+    from copy import deepcopy
+    # Pin both pre-change records. Only these two founders reached the later
+    # warning threshold on different dates after keeping the extra three HP.
+    signatures = {
+        "firm_job": (
+            "a24e7a977d67e4c7d6692a5b7d7f030c25f98fe7a710d8bad8af841bb2450448",
+            "f1579087fdd80b88d454aa5f7fba6f1928387d771839f697bf856dae5c8929ac"),
+        "firm_water": (
+            "b46db1d81114b1f2bfe7208a27d30e4e4c74fca4371f14f864c3c7e0a1526b9c",
+            "a818eaba410c884003355674efa6c7fffcb4d45c4713418233f09f6487655bfa"),
+    }
+    routes = deepcopy(reference["routes"])
+    for name, (before, replies) in signatures.items():
+        record = routes[name]
+        require(fingerprint(record) == before, f"{name}: changed pre-rest route")
+        weeks = record["weeks"]
+        weeks[165] = ["callback_showed_room_parents_echo"]
+        weeks[170:] = [
+            ["health_burnout_signal"], ["arc_y4_first_room"], ["callback_honest_comparison_echo"],
+            ["arc_father_call_on_ktx_number", "arc_y4_father_call_answered_on_ktx"],
+            ["arc_daeun_wedding_prep"], [], ["arc_y4_borrowed_name"], [],
+        ]
+        # Burnout now occurs before W179's first scene. No unclosed choices.
+        del record["terminal"]
+        record["decisions"] = replies
+    return dict(reference, routes=routes)
+
+
+def check_monday_controls(previous, reference):
+    from copy import deepcopy
+    bad = deepcopy(previous)
+    bad["routes"]["firm_job"]["weeks"][147].clear()
+    try:
+        monday_campaign(bad)
+    except ValueError:
+        pass
+    else:
+        raise ValueError("accepted missing overtime choice")
+    expected = reference["routes"]["firm_water"]
+    require(len(expected["weeks"]) == 178 and expected["ending"] == "burnout"
+            and "terminal" not in expected and expected["weeks"][170] == ["health_burnout_signal"],
+            "missing delayed exhaustion")
+    bad = deepcopy(expected)
+    bad["terminal"] = ["work_burnout_monday"]
+    try:
+        compare({"founder": expected}, {"founder": bad}, duration=178)
+    except ValueError:
+        return
+    raise ValueError("accepted duplicate refusal on a terminal week")
+
+
 def check_twenty_controls(reference, data):
     from copy import deepcopy
     for mutate in (
@@ -866,8 +919,10 @@ def main():
     episode = load(HERE / "story_order_fee.json")
     fee = fee_campaign(reunion, episode)
     twenty = load(HERE / "story_order_twenty.json")
-    reference = twenty_campaign(fee, twenty)
+    before_monday = twenty_campaign(fee, twenty)
+    reference = monday_campaign(before_monday)
     if args.self_test:
+        check_monday_controls(before_monday, reference)
         check_reunion_controls(previous, data)
         check_fee_controls(reunion, episode)
         check_twenty_controls(fee, twenty)

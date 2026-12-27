@@ -420,7 +420,9 @@ def validate_person_deal_source(source: str, story_source: str) -> list[str]:
         'return any_flag(["daeun_romance_started","daeun_married"]) and not daeun_ended()'
     ):
         errors.append("person_deal: active Daeun must take precedence over Jiyeon")
-    live = ('for raw_flag_id in condition_key.split("&", false): '
+    live = ('if condition_key == "gamble_race_only": '
+            'return preload("res://systems/GambleSettlement.gd").race_only(GameState.flags) '
+            'for raw_flag_id in condition_key.split("&", false): '
             'var flag_id := str(raw_flag_id).strip_edges() '
             'if flag_id.is_empty() or not GameState.flags.get(flag_id, false): '
             'return false return true')
@@ -1555,6 +1557,8 @@ func _known_flag_condition_matches(condition_key: String) -> bool:
         return _gallery_selector_matches(str(_current.get("id", "")), condition_key)
     return _live_known_flag_condition_matches(condition_key)
 func _live_known_flag_condition_matches(condition_key: String) -> bool:
+    if condition_key == "gamble_race_only":
+        return preload("res://systems/GambleSettlement.gd").race_only(GameState.flags)
     for raw_flag_id in condition_key.split("&", false):
         var flag_id := str(raw_flag_id).strip_edges()
         if flag_id.is_empty() or not GameState.flags.get(flag_id, false):
@@ -1582,6 +1586,7 @@ func next(): pass
     for changed_source in source_mutations:
         check(bool(validate_person_deal_source(changed_source, story)), "Main predicate mutation not detected")
     story_mutations = (
+        story.replace('gamble_race_only', 'daeun_romance_started'),
         story.replace('break', 'continue'),
         story.replace('know_map.keys()', 'sorted_keys'),
         story.replace('GameState.flags.get(flag_id, false)', 'GameState.flags.get(flag_id, false) == true'),

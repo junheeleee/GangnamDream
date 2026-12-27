@@ -536,7 +536,7 @@
    "checks": []
   },
   "arc_father_quiet_call": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-27",
    "checks": [
     {
      "kind": "alive",
@@ -554,9 +554,18 @@
      "quote": "다은 씨가 삼각김밥 하나 사면",
      "require": [
       {
-       "path": "seen",
-       "op": "has",
-       "value": "arc_daeun_01_meet"
+       "any": [
+        {
+         "path": "seen",
+         "op": "has",
+         "value": "arc_daeun_01_meet"
+        },
+        {
+         "path": "seen",
+         "op": "has",
+         "value": "ep4_witness"
+        }
+       ]
       }
      ]
     },
@@ -596,11 +605,11 @@
    ]
   },
   "v2_hanbit_offer_message": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-27",
    "checks": [
     {
      "kind": "happened",
-     "quote": "2월에 본 면접을",
+     "quote": "지난 1차 면접 결과",
      "require": [
       {
        "path": "seen",
@@ -615,9 +624,15 @@
      "require": [
       {
        "path": "job",
-       "op": "falsy"
+       "op": "in",
+       "value": [
+        "",
+        "job_01",
+        "job_02"
+       ]
       }
-     ]
+     ],
+     "note": "무직이거나 편의점·배달 일을 하다가 한빛유통으로 옮길 수 있다."
     }
    ]
   },
@@ -1446,16 +1461,25 @@
    "checks": []
   },
   "callback_daeun_supportive_warmth": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-27",
    "checks": [
     {
      "kind": "choice_ref",
      "quote": "그날 분식집에서 제 얘기 다 들으셨잖아요",
      "require": [
       {
-       "path": "chose",
-       "op": "has",
-       "value": "arc_daeun_02_regular:0"
+       "any": [
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_daeun_02_regular:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "ep4_bus:0"
+        }
+       ]
       }
      ]
     }
@@ -2798,7 +2822,7 @@
    "checks": [
     {
      "kind": "alive",
-     "quote": "아버지 혈압약 시작했다",
+     "quote": "아버지 요즘 약 드시기 시작했어",
      "require": [
       {
        "path": "flags",
@@ -6287,6 +6311,379 @@
     }
    ],
    "note": "이전 신청과 일치하는 선택 기록이 있을 때만 연락이 온다."
+  },
+  "arc_ch1_theme_invest_deep": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "이동평균선, 거래량을 설명하는 영상",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "flags",
+         "op": "has",
+         "value": "theme_invest_run"
+        },
+        {
+         "path": "seen",
+         "op": "has",
+         "value": "arc_ch1_invest_first_chart"
+        }
+       ]
+      },
+      {
+       "path": "week",
+       "op": "gte",
+       "value": 8
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "투자 회차로 시작하거나 상철의 첫 수업 뒤 차트를 열었다. 주문 실적은 요구하지 않는다."
+  },
+  "arc_night_routine": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "벽 너머에서 현수가 듣는 강의 소리",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      },
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "arc_intro_hyunsu_seen"
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "고시원 옆방에서 나는 소리다. 현수와 인사를 나눴는지 함께 확인한다."
+  },
+  "cafe_caught_honest": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "지금 무직이에요",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "cafe_peek_01:0"
+      },
+      {
+       "path": "job",
+       "op": "falsy"
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "첫 카페에서 솔직하게 대답했다. 대화 시점에 직장이 없는지 확인한다."
+  },
+  "cafe_humble": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "무직이 끼어드네",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "cafe_talk_01:0"
+      },
+      {
+       "path": "job",
+       "op": "falsy"
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "첫 카페에서 솔직하게 대답했다. 대화 시점에 직장이 없는지 확인한다."
+  },
+  "cafe_cb_honest_00": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "명함을 준 남자였다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "cafe_got_card_honest"
+      },
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "cafe_caught_honest"
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "폴더를 들여다본 뒤 솔직하게 말하고 명함을 받은 길이다."
+  },
+  "callback_cafe_overheard_encounter": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "폴더를 못 본 척했다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "cafe_overheard_only"
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "끼어들지 않고 카페의 이야기를 듣기만 했다."
+  },
+  "ep4_tuna": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "first_meeting",
+     "quote": "골목 끝 편의점은",
+     "require": [
+      {
+       "path": "week",
+       "op": "gte",
+       "value": 15
+      },
+      {
+       "path": "week",
+       "op": "lte",
+       "value": 28
+      },
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "arc_daeun_met"
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "이번 회차에서 다은을 처음 만나는 주차다. 다른 회차의 기록은 보지 않는다."
+  },
+  "ep4_clock": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "오늘은 행사 끝났어요, 참치 손님.",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "ep4_tuna"
+      },
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "ep4_customer"
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "전날 삼각김밥 행사로 처음 대화를 나눴다. 같은 주에 이어지는 장면이다."
+  },
+  "ep4_receipt": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "직원은 안쪽에서 우유 상자를 뜯고 있었다.",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "ep4_clock"
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "우유를 사러 갔을 때 시계를 봤다. 시계 그림을 고쳐 줬는지는 상관없다."
+  },
+  "ep4_bill": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "이번 주에 본 웃음이 아니었다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "ep4_receipt"
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "영수증을 돌려주거나 지갑에 넣고도 같은 가게에 들렀다."
+  },
+  "ep4_witness": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "직원이 돈통을 열고 돈을 셌다",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "ep4_bill:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "ep4_bill:1"
+        }
+       ]
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "만원권을 봤다고 말했거나 생수를 계산하며 남았다."
+  },
+  "ep4_silence": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "만 원이었어요",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "ep4_bill:2"
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "생수를 도로 갖다 놓고 자리를 피한 뒤 돌아왔다."
+  },
+  "ep4_envelope": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "두 블록 떨어진 편의점에 다녔다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "ep4_silence"
+      },
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "ep4_wait"
+      },
+      {
+       "path": "week",
+       "op": "gte",
+       "value": 36
+      },
+      {
+       "path": "week",
+       "op": "lte",
+       "value": 40
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "목격자 칸에 서명하든 거절하든 봉투를 들고 돌아올 수 있다."
+  },
+  "ep4_bus": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "네 시 십 분에 도착했다",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "seen",
+         "op": "has",
+         "value": "ep4_witness"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "ep4_envelope:0"
+        }
+       ]
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "계산대에서 기다렸거나 봉투를 도로 넣고 다은과 약속했다."
+  },
+  "ep4_goal": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "30억은 알겠어요",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "ep4_bus:2"
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "정류장에서 수첩 첫 장을 보여 줬다. 분식집이나 산책을 고른 길에서는 오지 않는다."
+  },
+  "story_six_months": {
+   "reviewed": "2026-12-27",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "서울에서 여섯 번째 달",
+     "require": [
+      {
+       "path": "week",
+       "op": "gte",
+       "value": 21
+      },
+      {
+       "path": "week",
+       "op": "lte",
+       "value": 24
+      }
+     ],
+     "on_fail": "audit_only"
+    }
+   ],
+   "note": "여섯 번째 달에 처음 방을 떠올린다. 지금도 고시원에 사는지는 묻지 않는다."
   }
  }
 }

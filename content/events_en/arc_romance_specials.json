@@ -124,7 +124,7 @@
       }
     ],
     "description_if_known": {
-      "told_jiyeon_about_records": "Jiyeon woke her phone. On the screen was the article they’d read at the café.\n\n“Oppa, I showed Dad this. First thing he asked was whether I was still seeing you.”\n\nShe scrolled to the bottom and stopped at the list of companies.\n\n“I ended up talking about you for ages. It wasn’t until I got outside that I realized he’d never answered my question.”"
+      "told_jiyeon_about_records": "Jiyeon woke her phone. On the screen was the article {name} had told her about.\n\n“Oppa, I showed Dad this. First thing he asked was whether I was still seeing you.”\n\nShe scrolled to the bottom and stopped at the list of companies.\n\n“I ended up talking about you for ages. It wasn’t until I got outside that I realized he’d never answered my question.”"
     }
   },
   {

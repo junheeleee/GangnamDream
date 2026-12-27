@@ -136,6 +136,33 @@ static func sessions(flags: Dictionary, activities: Array) -> int:
 	return n
 
 
+# Only settled wagers count. A second venue breaks a track-only history
+# even at net zero. Opening a lobby or playing a practice hand does not.
+static func race_only(flags: Dictionary) -> bool:
+	var free: Dictionary = flags.get(FREE_VISITS, {})
+	if int(flags.get("free_casino_rounds", 0)) > 0 or int(free.get("previous_cash", 0)) != 0:
+		return false  # Older unclassified cash cannot prove a track-only run.
+	if free.is_empty() and _previous_free_cash(flags) != 0:
+		return false
+	var raced := false
+	for venues: Dictionary in free.get("weeks", {}).values():
+		for activity in GAMBLE_ACTIVITIES:
+			if int(venues.get(activity, {}).get("played", 0)) <= 0:
+				continue
+			if activity != "racetrack":
+				return false
+			raced = true
+	for row in _receipts(flags):
+		if not row is Dictionary or row.get("status") != "closed" or row.get("activity_id") not in GAMBLE_ACTIVITIES:
+			continue
+		if int(row.get("rounds", 0)) <= 0:
+			continue
+		if row.activity_id != "racetrack":
+			return false
+		raced = true
+	return raced
+
+
 static func is_gamble_run(flags: Dictionary) -> bool:
 	var played := sessions(flags, GAMBLE_ACTIVITIES)
 	# Visiting a venue or exchanging chips opens its doors without placing a bet.

@@ -592,7 +592,7 @@
         "expected_event_count": 136,
         "expected_file_count": 37,
         "expected_ids_sha256": "a5690cc354196966d80ca6f6c33c30c1aa92dcebfe8440d2d58486f6cab4cd89",
-        "expected_content_sha256": "e476d5deba11a25b4fa335695fc9aae5715e3495a83b897df7f4205543ecf871"
+        "expected_content_sha256": "9252cc330515eb488c17eafaeb8c550be3fc471da33c13f7ce5a329b339c5bc7"
       },
       "facts": [
         {
@@ -665,7 +665,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_final_week", "arc_35_path_cost", "arc_year1_close_father_passed", "callback_grind_mentality_echo", "callback_slept_early_echo", "callback_stayed_up_studying_echo", "habit_portfolio_check"],
-        "expected_event_count": 132, "expected_file_count": 29, "expected_ids_sha256": "81b1b3a8840d0819046d0e12a03f3c18cb5ed4d13fab902b744c7cbe167f861a", "expected_content_sha256": "1aa859c2c024465a3973c5d21d7b09ac0493b980f011333945a3a277f56776e3"
+        "expected_event_count": 132, "expected_file_count": 29, "expected_ids_sha256": "81b1b3a8840d0819046d0e12a03f3c18cb5ed4d13fab902b744c7cbe167f861a", "expected_content_sha256": "af43e2edae5a7e06c48aa01ba5b86693e9a89f9c4fe043d8298c0c1871744e98"
       },
       "facts": [
         {

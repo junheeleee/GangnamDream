@@ -3,8 +3,11 @@
 ## 2026-12-27
 
 - Claude: Codex 원고 요청 여섯 건 처리. 과로 직전 선택, 어머니 문자, 부산의 지연, 경마만 다닌 판, 새 만남의 회상 셋(`plain-korean/event_texts22.json`·`scene_variants22.json`, 5개 국어). [내용](queue_backlog/CLAUDE-CODEX-REQUESTS-2026-12-27.md)
-- 838 [장면·사진 저장 실패 시 기존 수집 기록을 보존하고 다음 만남에서 재시도](queue_archive/ORDER-838-GALLERY.md).
-- [과로 전 선택, 월말·고액 매매와 71주 어머니 문자 대조](queue_archive/ORDER-836-REST.md). 836·846 Claude 원고 필요.
+- 846 [첫해 16장면 전제 추가, 54판 대조](queue_archive/ORDER-846-FACT-CHECKS.md).
+- 840 [홀덤 규칙·나가기와 윤 사장 답변, 525화면 확인](queue_archive/ORDER-840-CLUB-20261227.md).
+- 846 [첫해 54판, 한빛·다은 오탐 53건과 조기 결말 판독 수정. 경찰 전화 원고 1건 대기](queue_archive/ORDER-846-FACT-CHECKS.md).
+- 838 [보관함·서울 사진·결말·다섯 번째 칸·칭호의 저장 복구와 월말 날짜 대조](queue_archive/ORDER-838-GALLERY.md).
+- [결정 10건·회상 22번·15개 직종의 휴식 검증](queue_archive/ORDER-836-DEC27.md). [변경 전 비교](queue_archive/ORDER-836-REST.md).
 - [경마 순위·금액·시각, 5억 원 목표와 원룸 보증금 검사](queue_archive/ORDER-157-STORY-COUNTS.md).
 - [같은 연인과 보낸 네 계절, 새벽의 다은 답장과 서울 데이트를 업적에 반영](queue_archive/ORDER-838-DATES.md).
 - [정산 주와 종료 주, 두 회차의 장면 차이와 업적 28종 대조](queue_archive/ORDER-838-REPLAY.md).

@@ -805,5 +805,49 @@
         "ja": "カフェで一時間会った。\n母親は最後まで表情を変えなかった。\n出てきてからジヨンに電話した。「お母さまに会ってきました」\n少し黙っていた。「……知ってました。ありがとうございます」"
       }
     }
+  },
+  "jiyeon_article_call": {
+    "arc_jiyeon_father_records": {
+      "description": {
+        "ko": "밤에 지연에게서 전화가 왔다. 지연이 부산으로 내려간 뒤로 둘은 주로 전화로 얘기했다. 오늘은 지연이 아버지 회사 얘기를 꺼냈다. 한도원건설.\n\n민준은 그 이름을 어디서 봤는지 기억했다. 아버지가 보증 사기를 당했을 때 난 기사였다. 맨 아래 관련 업체 목록에 한도원건설이 있었다.\n\n전화기 너머에서 컵 내려놓는 소리가 났다. 지연은 민준이 말을 잇길 기다렸다.\n\n그 기사, 지연도 읽어 봤을까.",
+        "en": "Jiyeon called that night. Since she’d moved down to Busan, they mostly talked on the phone. Tonight she mentioned her father’s company. Han Dowon Construction.\n\nMinjun remembered where he’d seen that name. It was in an article about the guarantee scam his father had fallen victim to. Han Dowon Construction was on the list of companies at the bottom.\n\nOn the other end, a cup was set down. Jiyeon waited for him to say something.\n\nHad she read the article too?",
+        "ja": "夜、ジヨンから電話が来た。ジヨンが釜山へ下りてからは、たいてい電話で話していた。今日はジヨンが父の会社の話を切り出した。ハン・ドウォン建設。\n\nミンジュンはその名前をどこで見たか思い出した。父が保証人詐欺に遭ったときの記事だ。最後の関連企業一覧にハン・ドウォン建設の名があった。\n\n電話の向こうでカップを置く音がした。ジヨンはミンジュンの言葉を待っていた。\n\nジヨンもあの記事を読んだのだろうか。",
+        "zh-CN": "晚上，智妍打来电话。她去了釜山以后，两个人多半是在电话里聊天。今天智妍提起了父亲的公司。韩道源建设。\n\n敏俊想起在哪儿见过这个名字了。父亲遭遇担保诈骗时，报上登过一篇报道。文末的关联企业名单里就有韩道源建设。\n\n电话那头传来放下杯子的声音。智妍在等敏俊接话。\n\n那篇报道，智妍也看过吗？",
+        "zh-TW": "晚上，智妍打來電話。她去了釜山以後，兩個人多半是在電話裡聊天。今天智妍提起父親的公司。韓道源建設。\n\n敏俊想起在哪裡看過這個名字了。父親遭遇保證詐騙時，報上登過一篇報導。文末的相關企業名單裡就有韓道源建設。\n\n電話那頭傳來放下杯子的聲音。智妍在等敏俊接話。\n\n那篇報導，智妍也看過嗎？"
+      },
+      "known/warned_about_jiyeon": {
+        "ko": "밤에 지연에게서 전화가 왔다. 지연이 부산으로 내려간 뒤로 둘은 주로 전화로 얘기했다. 오늘은 지연이 아버지 회사 얘기를 꺼냈다. 한도원건설.\n\n전에 상철에게 무슨 문제가 있느냐고 물었을 땐 이 이름에서 잠깐 말이 끊겼다. 지연은 망설이지 않았다.\n\n아버지가 보증 사기를 당했을 때 난 기사 맨 아래, 관련 업체 목록에 한도원건설이 있었다. 민준은 그 대목을 몇 번이나 읽었다.\n\n그 기사, 지연도 읽어 봤을까.",
+        "en": "Jiyeon called that night. Since she’d moved down to Busan, they mostly talked on the phone. Tonight she mentioned her father’s company. Han Dowon Construction.\n\nWhen Minjun had asked Sangchul what was wrong, he’d paused over that name. Jiyeon said it without hesitation.\n\nHan Dowon Construction was on the list of companies at the bottom of an article about the guarantee scam that had cost Minjun’s father so much. Minjun had read that part over and over.\n\nHad Jiyeon read it too?",
+        "ja": "夜、ジヨンから電話が来た。ジヨンが釜山へ下りてからは、たいてい電話で話していた。今日はジヨンが父の会社の話を切り出した。ハン・ドウォン建設。\n\n前にサンチョルに何か問題があるのかと聞いたときは、その名前のところで少し間が空いた。ジヨンはためらわなかった。\n\n父が保証人詐欺に遭ったときの記事の末尾に関連企業の一覧があり、ハン・ドウォン建設の名があった。ミンジュンはそこを何度も読み返した。\n\nジヨンもあの記事を読んだのだろうか。",
+        "zh-CN": "晚上，智妍打来电话。她去了釜山以后，两个人多半是在电话里聊天。今天智妍提起了父亲的公司。韩道源建设。\n\n上次敏俊问相哲有什么问题时，相哲说到这个名字，停顿了一下。智妍倒是毫不犹豫。\n\n父亲遭遇担保诈骗时那篇报道的末尾，关联企业名单里就有韩道源建设。敏俊把那一段看了又看。\n\n那篇报道，智妍也看过吗？",
+        "zh-TW": "晚上，智妍打來電話。她去了釜山以後，兩個人多半是在電話裡聊天。今天智妍提起父親的公司。韓道源建設。\n\n上次敏俊問相哲有什麼問題時，相哲說到這個名字，停頓了一下。智妍倒是毫不猶豫。\n\n父親遭遇保證詐騙時那篇報導的末尾，相關企業名單裡就有韓道源建設。敏俊把那一段看了又看。\n\n那篇報導，智妍也看過嗎？"
+      },
+      "result_text0": {
+        "ko": "전화기 너머가 조용해졌다.\n“…그게 무슨 말이에요?”\n\n민준은 전화를 끊지 않고 기사를 찾아 지연에게 보냈다. 한동안 숨소리만 들렸다.\n\n“저 이거 지금 읽어 볼게요. 읽고 나서 연락할게요.”\n\n민준은 휴대폰을 손에 쥐고 기다렸다. 잘 시간이 다 돼서 문자가 하나 왔다. ‘지금 처음부터 다시 읽고 있어요.’",
+        "en": "The line went quiet.\n“What do you mean?”\n\nWithout hanging up, Minjun found the article and sent it to her. For a while he could only hear her breathing.\n\n“I’m going to read this now. I’ll call you after.”\n\nMinjun waited with the phone in his hand. It was nearly bedtime when a text came. ‘I’m reading it again from the beginning.’",
+        "ja": "電話の向こうが静かになった。\n「……どういうことですか」\n\nミンジュンは電話を切らずに記事を探し、ジヨンに送った。しばらく息づかいだけが聞こえた。\n\n「これ、今読んでみます。読んだら連絡しますね」\n\nミンジュンはスマホを握ったまま待った。もう寝る時間というころ、メッセージが来た。『今、最初から読み返しています』",
+        "zh-CN": "电话那头安静了下来。\n“……什么意思？”\n\n敏俊没有挂电话，找出报道发给了智妍。好一会儿，只听得见她的呼吸声。\n\n“我现在就看。看完联系你。”\n\n敏俊握着手机等着。快到睡觉的时候，来了一条短信。“我正在从头重看。”",
+        "zh-TW": "電話那頭安靜了下來。\n「……什麼意思？」\n\n敏俊沒有掛電話，找出報導傳給了智妍。好一會兒，只聽得見她的呼吸聲。\n\n「我現在就看。看完跟你聯絡。」\n\n敏俊握著手機等著。快到睡覺的時候，傳來一則簡訊。「我正在從頭重看。」"
+      },
+      "result_text1": {
+        "ko": "민준은 하려던 말을 삼켰다. 한참 말이 없자 지연이 물었다.\n\n“끊겼어요?”\n\n“아니에요. 듣고 있어요.” 전화를 끊고 나서 기사를 다시 열었다. 지연한테 물어보려던 건 딱 한마디였다. 이거 본 적 있어요?",
+        "en": "Minjun swallowed what he’d been about to say. He was silent so long that Jiyeon asked,\n\n“Did we get cut off?”\n\n“No. I’m listening.” After they hung up, he opened the article again. All he’d wanted to ask her was, Have you seen this before?",
+        "ja": "ミンジュンは言いかけた言葉をのみ込んだ。長いこと黙っているので、ジヨンが聞いた。\n\n「切れちゃいました？」\n\n「いえ。聞いてます」電話を切ってから、もう一度記事を開いた。ジヨンに聞きたかったのはひと言だけだった。これ、読んだことありますか。",
+        "zh-CN": "敏俊把到嘴边的话咽了回去。他好一会儿没出声，智妍问：\n\n“断线了吗？”\n\n“没有，我在听。”挂了电话，他又打开了那篇报道。他想问智妍的其实只有一句。这个，你看过吗？",
+        "zh-TW": "敏俊把到嘴邊的話嚥了回去。他好一會兒沒出聲，智妍問：\n\n「斷線了嗎？」\n\n「沒有，我在聽。」掛了電話，他又打開那篇報導。他想問智妍的其實只有一句。這個，妳看過嗎？"
+      }
+    }
+  },
+  "jiyeon_article_call_plain": {
+    "arc_jiyeon_father_records": {
+      "result_text0": {
+        "ko": "전화기 너머가 조용해졌다.\n“…그게 무슨 말이야?”\n\n민준은 전화를 끊지 않고 기사를 찾아 지연에게 보냈다. 한동안 숨소리만 들렸다.\n\n“나 이거 지금 읽어 볼게. 읽고 나서 연락할게.”\n\n민준은 휴대폰을 손에 쥐고 기다렸다. 잘 시간이 다 돼서 문자가 하나 왔다. ‘지금 처음부터 다시 읽고 있어.’",
+        "ja": "電話の向こうが静かになった。\n「……どういうこと？」\n\nミンジュンは電話を切らずに記事を探し、ジヨンに送った。しばらく息づかいだけが聞こえた。\n\n「これ、今読んでみる。読んだら連絡するね」\n\nミンジュンはスマホを握ったまま待った。もう寝る時間というころ、メッセージが来た。『今、最初から読み返してる』"
+      },
+      "result_text1": {
+        "ko": "민준은 하려던 말을 삼켰다. 한참 말이 없자 지연이 물었다.\n\n“끊겼어?”\n\n“아니. 듣고 있어.” 전화를 끊고 나서 기사를 다시 열었다. 지연한테 물어보려던 건 딱 한마디였다. 이거 본 적 있어?",
+        "ja": "ミンジュンは言いかけた言葉をのみ込んだ。長いこと黙っているので、ジヨンが聞いた。\n\n「切れちゃった？」\n\n「いや。聞いてる」電話を切ってから、もう一度記事を開いた。ジヨンに聞きたかったのはひと言だけだった。これ、読んだことある？"
+      }
+    }
   }
 }

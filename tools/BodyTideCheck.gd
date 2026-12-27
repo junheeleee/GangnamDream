@@ -70,6 +70,14 @@ func _run(flags: Dictionary, event_log: Array, turns: Array) -> Array:
 
 
 func _check_rest_and_strain() -> void:
+	# A choice is checked for collapse before the first weekly rest tick.
+	var monday: Array = DataRegistry.find_event("work_burnout_monday").choices
+	_expect(int(monday[0].effects.get("health", 0)) == 0 and monday[0].effects.mental == 2,
+		"declining extra work must not spend health or pay the weekly recovery twice")
+	_expect(monday[1].effects.health == -4 and monday[1].effects.mental == -5,
+		"the cost of continuing the extra work changed")
+	_expect(_run({}, [_log("work_burnout_monday", 174, 0)], range(174, 181)) == [2, 2, 2, 2, 2, 2, 0],
+		"extra work refusal no longer earns six weeks of recovery")
 	var rest_log := [_log("health_sleep_debt", 40, 0)]
 	var rest := _run({}, rest_log, range(39, 48))
 	_expect(rest == [0, 2, 2, 2, 2, 2, 2, 0, 0],

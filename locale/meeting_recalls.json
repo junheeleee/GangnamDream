@@ -1,0 +1,113 @@
+{
+  "recall_daeun_stayed_silent": {
+    "/description": {
+      "ko": "두 블록 떨어진 편의점에 다닌 지도 꽤 됐다.\n\n앞에 선 손님이 만 원짜리를 냈다. {name}은 거스름돈이 얼마인지까지 보고 있었다. 그날도 다 봤다. 봐 놓고 그 자리에서 말을 못 했다.",
+      "en": "He'd been using the convenience store two blocks away for a while now.\n\nThe customer in front paid with a 10,000-won bill. {name} was watching, right down to the change. He'd seen everything that night too. He'd seen it, and at the moment it mattered he hadn't said so.",
+      "ja": "二ブロック先のコンビニに通うようになって、もうだいぶたつ。\n\n前の客が一万ウォン札を出した。{name}はお釣りがいくらかまで見ていた。あの日も全部見ていた。見ていたのに、その場では言えなかった。",
+      "zh-CN": "改去隔两个街区的便利店，已经有好一阵子了。\n\n前面的客人递出一张1万韩元的钞票。{name}连找了多少钱都看在眼里。那天他也全看见了。看见了，当场却没能说出来。",
+      "zh-TW": "改去隔兩個街區的便利商店，已經有好一陣子了。\n\n前面的客人遞出一張1萬韓元的鈔票。{name}連找了多少錢都看在眼裡。那天他也全看見了。看見了，當場卻沒能說出來。"
+    },
+    "/choices/0/text": {
+      "ko": "골목 끝 편의점 앞까지 가 본다",
+      "en": "Walk as far as the store at the end of the alley",
+      "ja": "路地の先のコンビニの前まで行ってみる",
+      "zh-CN": "走到巷子尽头那家便利店门口看看",
+      "zh-TW": "走到巷子盡頭那家便利商店門口看看"
+    },
+    "/choices/0/result_text": {
+      "ko": "유리문 너머로 그 직원이 보였다. 손님이 없는지 영수증 뒷면에 뭔가를 적고 있었다.\n\n{name}은 문 앞에 서 있다가 자동문이 열리려고 하자 얼른 비켜섰다.",
+      "en": "Through the glass he could see her. There were no customers, it seemed. She was writing something on the back of a receipt.\n\n{name} stood by the door until it started to slide open, then quickly stepped aside.",
+      "ja": "ガラス戸の向こうに、あの店員が見えた。客がいないのか、レシートの裏に何か書いていた。\n\n{name}はドアの前に立っていたが、自動ドアが開きかけると慌ててよけた。",
+      "zh-CN": "隔着玻璃门，看得见那个店员。大概是没有客人，她正在小票背面写着什么。\n\n{name}站在门口，自动门刚要打开，他就赶紧让到一边。",
+      "zh-TW": "隔著玻璃門，看得見那個店員。大概是沒有客人，她正在收據背面寫著什麼。\n\n{name}站在門口，自動門剛要打開，他就趕緊讓到一邊。"
+    },
+    "/choices/1/text": {
+      "ko": "삼각김밥만 사서 집에 간다",
+      "en": "Just buy a triangle kimbap and go home",
+      "ja": "三角キンパだけ買って帰る",
+      "zh-CN": "只买个三角紫菜包饭就回家",
+      "zh-TW": "只買個三角飯捲就回家"
+    },
+    "/choices/1/result_text": {
+      "ko": "“1,700원입니다.”\n\n{name}은 카드를 내밀었다. 여기 직원은 어느 맛이 맛있는지 말해 주지 않았다. 산 건 참치였다.",
+      "en": "“That's 1,700 won.”\n\n{name} held out his card. The clerk here never told him which one was good. He'd picked tuna.",
+      "ja": "「1,700ウォンです」\n\n{name}はカードを出した。ここの店員は、どの味がおいしいかは教えてくれなかった。買ったのはツナだった。",
+      "zh-CN": "“1,700韩元。”\n\n{name}递出卡。这里的店员不会告诉他哪个口味好吃。他买的是金枪鱼的。",
+      "zh-TW": "「1,700韓元。」\n\n{name}遞出卡。這裡的店員不會告訴他哪個口味好吃。他買的是鮪魚的。"
+    }
+  },
+  "recall_daeun_snack_shop": {
+    "/description": {
+      "ko": "다은과 분식집에서 저녁을 먹은 지 두 달이 됐다. 그날 다은은 점심에 점심을 먹는 게 소원이라고 했다.\n\n오늘 낮에 다은에게서 문자가 왔다.\n‘점심 드셨어요?’",
+      "en": "Two months had passed since {name} had dinner with Daeun at the snack shop. That night she'd said her wish was to eat lunch at lunchtime.\n\nToday, in the middle of the day, a text came from her.\n'Did you have lunch?'",
+      "ja": "ダウンと粉食店で夕飯を食べてから二か月がたった。あの日ダウンは、昼に昼ご飯を食べるのが願いだと言っていた。\n\n今日の昼、ダウンからメッセージが来た。\n「お昼、食べました？」",
+      "zh-CN": "和多恩在小吃店吃晚饭，已经过去两个月。那天多恩说，她的愿望是在中午吃午饭。\n\n今天白天，多恩发来短信。\n“吃午饭了吗？”",
+      "zh-TW": "和多恩在小吃店吃晚餐，已經過去兩個月。那天多恩說，她的願望是在中午吃午餐。\n\n今天白天，多恩傳來簡訊。\n「吃午餐了嗎？」"
+    },
+    "/choices/0/text": {
+      "ko": "‘먹었어요. 다은 씨는요?’",
+      "en": "'I did. How about you?'",
+      "ja": "「食べました。ダウンさんは？」",
+      "zh-CN": "“吃了。多恩你呢？”",
+      "zh-TW": "「吃了。多恩妳呢？」"
+    },
+    "/choices/0/result_text": {
+      "ko": "‘저는 집에 전화하고 다시 누웠어요. 알람 울린 김에 보내 봤어요.’\n\n{name}은 시계를 봤다. 열두 시 반이 조금 지나 있었다.",
+      "en": "'I called home and got back into bed. My alarm had gone off, so I thought I'd text you.'\n\n{name} looked at the clock. It was a little past twelve thirty.",
+      "ja": "「家に電話して、また横になりました。アラームが鳴ったついでに送ってみました」\n\n{name}は時計を見た。十二時半を少し過ぎていた。",
+      "zh-CN": "“我给家里打完电话，又躺下了。反正闹钟响了，就给你发一条。”\n\n{name}看了看时间。十二点半刚过一点。",
+      "zh-TW": "「我打完電話回家，又躺下了。反正鬧鐘響了，就傳一則給你。」\n\n{name}看了看時間。十二點半剛過一點。"
+    },
+    "/choices/1/text": {
+      "ko": "‘지금 주무실 시간 아니에요?’",
+      "en": "'Shouldn't you be asleep right now?'",
+      "ja": "「今、寝てる時間じゃないんですか？」",
+      "zh-CN": "“这会儿你不是该在睡觉吗？”",
+      "zh-TW": "「這時候妳不是該在睡覺嗎？」"
+    },
+    "/choices/1/result_text": {
+      "ko": "답장이 조금 늦게 왔다. ‘집에 전화하는 시간이에요. 그걸 기억하세요?’\n\n곧 하나가 더 왔다. ‘이제 다시 잘게요. {name} 씨는 점심에 점심 드세요.’",
+      "en": "Her reply took a little while. 'It's when I call home. You remember that?'\n\nSoon another came. 'Going back to sleep now. You go eat lunch at lunchtime, {name}.'",
+      "ja": "返事は少し遅れて来た。「家に電話する時間なんです。覚えててくれたんですか？」\n\nすぐにもう一つ来た。「また寝ますね。{name}さんは、昼に昼ご飯を食べてください」",
+      "zh-CN": "回复来得有点晚。“这是给家里打电话的时间。你还记得啊？”\n\n很快又来了一条。“我接着睡了。{name}，你要在中午吃午饭哦。”",
+      "zh-TW": "回覆來得有點晚。「這是打電話回家的時間。你還記得啊？」\n\n很快又來了一則。「我繼續睡了。{name}，你要在中午吃午餐喔。」"
+    }
+  },
+  "recall_jiyeon_friday_seven": {
+    "/description": {
+      "ko": "금요일 일곱 시에 지연을 만난 지 한 달이 됐다.\n\n{name}은 연락처를 내리다가 ‘한지연’에서 손을 멈췄다. 처음엔 번호가 손등에 적혀 있었다. 이름은 나중에야 알았다.",
+      "en": "A month had passed since he met Jiyeon that Friday at seven.\n\nScrolling through his contacts, {name} stopped at 'Han Jiyeon.' At first the number had been written on the back of his hand. He hadn't learned her name until later.",
+      "ja": "金曜の七時にジヨンと会ってから、一か月がたった。\n\n連絡先をスクロールしていた{name}は、「ハン・ジヨン」で手を止めた。最初、番号は手の甲に書いてあった。名前を知ったのは、あとになってからだった。",
+      "zh-CN": "那个星期五七点和智妍见面，已经过去一个月。\n\n{name}往下翻着通讯录，手停在“韩智妍”上。一开始，号码是写在他手背上的。名字是后来才知道的。",
+      "zh-TW": "那個星期五七點和智妍見面，已經過去一個月。\n\n{name}往下翻著通訊錄，手停在「韓智妍」上。一開始，號碼是寫在他手背上的。名字是後來才知道的。"
+    },
+    "/choices/0/text": {
+      "ko": "수리비를 사실대로 말하길 잘했다고 생각한다",
+      "en": "Be glad he told her the truth about the repair cost",
+      "ja": "修理代を正直に話してよかったと思う",
+      "zh-CN": "觉得把修车费照实说出来是对的",
+      "zh-TW": "覺得把修車費照實說出來是對的"
+    },
+    "/choices/0/result_text": {
+      "ko": "말하지 않았으면 이름도 모르는 채로 끝났을 것이다.\n\n{name}은 지연의 이름 옆에 ‘자전거’라고 적어 뒀다.",
+      "en": "If he hadn't said anything, it would have ended without his ever knowing her name.\n\n{name} added 'bicycle' next to Jiyeon's name.",
+      "ja": "言わなければ、名前も知らないまま終わっていただろう。\n\n{name}はジヨンの名前の横に「自転車」と書いておいた。",
+      "zh-CN": "要是没说，到最后连名字都不会知道。\n\n{name}在智妍的名字旁边写上了“自行车”。",
+      "zh-TW": "要是沒說，到最後連名字都不會知道。\n\n{name}在智妍的名字旁邊寫上了「腳踏車」。"
+    },
+    "/choices/1/text": {
+      "ko": "번호가 적혀 있던 손등을 본다",
+      "en": "Look at the back of the hand where the number had been",
+      "ja": "番号が書いてあった手の甲を見る",
+      "zh-CN": "看看写过号码的手背",
+      "zh-TW": "看看寫過號碼的手背"
+    },
+    "/choices/1/result_text": {
+      "ko": "볼펜 자국은 오래전에 지워졌다. 그런데 끝자리 네 개는 연락처를 안 봐도 생각났다.\n\n{name}은 휴대폰을 내려놓고 손등을 문질러 봤다.",
+      "en": "The ink had washed off long ago. But he could remember the last four digits without checking his contacts.\n\n{name} put the phone down and rubbed the back of his hand.",
+      "ja": "ボールペンの跡はとっくに消えていた。それでも下四桁は、連絡先を見なくても思い出せた。\n\n{name}は携帯を置いて、手の甲をこすってみた。",
+      "zh-CN": "圆珠笔的痕迹早就洗掉了。可是号码的后四位，不看通讯录也想得起来。\n\n{name}放下手机，搓了搓手背。",
+      "zh-TW": "原子筆的痕跡早就洗掉了。可是號碼的後四位，不看通訊錄也想得起來。\n\n{name}放下手機，搓了搓手背。"
+    }
+  }
+}

@@ -540,13 +540,42 @@ def week_ranges(weeks: set[int]) -> list[list[int]]:
     return ranges
 
 
+def early_stop(lines: list[str], profile: str) -> int | None:
+    """Require both the live ending and the trace driver's independent success report."""
+    receipts = [i for i, line in enumerate(lines) if line.startswith("FACT_EARLY ")]
+    if not receipts:
+        return None
+    if len(receipts) != 1 or sum(line.startswith("FACT_BOOK ") for line in lines) != 1:
+        raise ValueError("invalid early ending ledger")
+    at = receipts[0]
+    receipt = json.loads(lines[at].removeprefix("FACT_EARLY "))
+    week, ending = receipt["week"], receipt["ending"]
+    if type(week) is not int or not 1 <= week < 240 or not isinstance(ending, str) or not ending:
+        raise ValueError("invalid terminal receipt")
+    terminal = [i for i, line in enumerate(lines) if line.startswith("FULL_GAME_RUNTIME_TRACE_RUN_OK ")]
+    if len(terminal) != 1 or terminal[0] <= at or not at or not lines[at - 1].startswith("FACT_BOOK "):
+        raise ValueError("missing or misplaced terminal evidence")
+    if any(line.startswith(("GATE_", "STATE ", "CHOICE ", "SURF ")) for line in lines[at+1:]):
+        raise ValueError("gameplay after terminal receipt")
+    footer = rf"FULL_GAME_RUNTIME_TRACE_RUN_OK profile={re.escape(profile)} weeks={week-1} " \
+             rf"story_occurrences=\d+ ending={re.escape(ending)} product_go=HOLD human_density_gate=OPEN terminal_week={week}"
+    if not re.fullmatch(footer, lines[terminal[0]].strip()):
+        raise ValueError("early ending and trace disagree")
+    return week
+
+
 def gate_observations(path: Path, ids: set[str], digest: str) -> tuple[dict | None, set, set]:
     scope = None
     opened, seen, sampled, done = defaultdict(set), set(), set(), []
     has_surface = False
     last_scene_week = 0
+    evidence = []
     with path.open(encoding="utf-8") as stream:
         for line in stream:
+            if line.startswith(("FACT_BOOK ", "FACT_EARLY ", "FULL_GAME_RUNTIME_TRACE_RUN_OK ")):
+                evidence.append(line)
+            elif evidence and line.startswith(("GATE_", "STATE ", "SURF ", "CHOICE ")):
+                evidence.append(line)
             # Older native probes sometimes released sound resources after a valid end
             # marker. This specific shutdown diagnostic cannot affect the recorded prose.
             if scope is None and done and re.fullmatch(
@@ -601,9 +630,11 @@ def gate_observations(path: Path, ids: set[str], digest: str) -> tuple[dict | No
         if len(done) != 1 or not last_scene_week <= done[0] <= 241:
             raise ValueError("legacy log lacks scene evidence or a valid completion marker")
         return None, seen, set()
-    if done != [scope["end_week"]]:
+    stop = early_stop(evidence, path.stem)
+    end = scope["end_week"] if stop is None else stop
+    if done != [end] or end > scope["end_week"] or last_scene_week > end or max(sampled, default=0) > end:
         raise ValueError("missing or mismatched completion marker")
-    missing = set(range(1, scope["end_week"] + 1)) - sampled
+    missing = set(range(1, end + 1)) - sampled
     if missing:
         raise ValueError(f"missing sampled weeks {week_ranges(missing)}")
     return opened, seen, sampled
@@ -746,6 +777,21 @@ def gate_self_test() -> None:
         write(scope, sample, seen, surface, second, "RUN_DONE week=2")
         opened, exposed, weeks = gate_observations(path, {"candidate"}, "test")
         assert opened["candidate"] == {1} and exposed == {"higher_priority"} and weeks == {1, 2}
+        receipt = 'FACT_EARLY {"week":1,"ending":"burnout"}'
+        footer = ("FULL_GAME_RUNTIME_TRACE_RUN_OK profile=policy weeks=0 story_occurrences=1 "
+                  "ending=burnout product_go=HOLD human_density_gate=OPEN terminal_week=1")
+        write(scope, sample, seen, surface, "FACT_BOOK {}", receipt, footer)
+        assert gate_observations(path, {"candidate"}, "test")[2] == {1}
+        for tail in [(footer,), (receipt, footer), ("FACT_BOOK {}", receipt),
+                     ("FACT_BOOK {}", receipt, second, footer),
+                     ("FACT_BOOK {}", receipt, footer.replace("burnout", "other")),
+                     ("FACT_BOOK {}", receipt, footer.replace("weeks=0", "weeks=1"))]:
+            write(scope, sample, seen, surface, *tail)
+            try:
+                gate_observations(path, {"candidate"}, "test")
+            except ValueError:
+                continue
+            raise AssertionError("incomplete early ending accepted")
         write(scope, sample, seen, surface, "RUN_DONE week=2")
         try:
             gate_observations(path, {"candidate"}, "test")
