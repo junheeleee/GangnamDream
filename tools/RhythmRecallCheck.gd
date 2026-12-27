@@ -22,6 +22,7 @@ func _ready() -> void:
 	_check_order_and_reuse()
 	_check_prior_receipts()
 	_check_elapsed_window()
+	_check_meeting_recalls()
 	_check_first_ticket()
 	_check_app_deletion_recall()
 	_check_monthly_decision()
@@ -140,6 +141,68 @@ func _check_elapsed_window() -> void:
 			if text.contains(phrase):
 				_expect(row.has("elapsed_weeks") or row.has("elapsed_months"),
 						"time-anchored prose lacks a window: " + str(row["event_id"]))
+
+
+func _check_meeting_recalls() -> void:
+	# Test against the JSON rows. Numeric indices from JSON and from live play
+	# are different Variant types, even for the same reply.
+	var cases := {
+		"callback_daeun_kept_distance_echo": ["ep4_bill", [2], 0, "ep4_silence", 6, 12],
+		"callback_daeun_supportive_echo": ["ep4_bus", [0], 1, "", 8, 11],
+		"callback_jiyeon_acknowledged_echo": ["arc_y2_twenty_bus", [0, 2], 1, "arc_y2_twenty_goodbye", 4, 7],
+	}
+	var checked := 0
+	for row in _rows:
+		var id: String = row.event_id
+		if not cases.has(id):
+			continue
+		checked += 1
+		var sample: Array = cases[id]
+		var flags := {row.requires_flags[0]: true}
+		var at: int = 60 + sample[4]
+		var log := [{"event_id": sample[0], "turn": 60, "choice_index": sample[2]}]
+		if sample[3] != "":
+			log.append({"event_id": sample[3], "turn": 60, "choice_index": 0})
+		_expect(RECALL.take_scene(flags, at, 50, log, _always, [row]) == "", "wrong reply " + id)
+		for answer in sample[1]:
+			log[0].choice_index = answer
+			_expect(RECALL.in_elapsed_window(row, at, log, flags), "missed reply " + id)
+		_expect(not RECALL.in_elapsed_window(row, at - 1, log, flags)
+			and RECALL.in_elapsed_window(row, 60 + sample[5], log, flags)
+			and not RECALL.in_elapsed_window(row, 61 + sample[5], log, flags), "window " + id)
+		if log.size() == 2:
+			_expect(not RECALL.in_elapsed_window(row, at, [log[0]], flags), "no follow-up " + id)
+		if sample[0] == "ep4_bill":
+			_expect(not RECALL.in_elapsed_window(row, at, log + [{"event_id": "ep4_envelope", "turn": 62}], flags)
+				and not RECALL.in_elapsed_window(row, at, log, {"ep4_returned": true}), "already back")
+		if sample[0] == "arc_y2_twenty_bus":
+			log[0].event_id = "arc_y2_twenty_message"
+			for reply in 2:
+				log[0].choice_index = reply
+				_expect(RECALL.in_elapsed_window(row, at, log, flags), "Friday by message")
+		var legacy: Dictionary = DataRegistry.find_event(row.decision_events[0])
+		var idx: int = legacy.choices.find_custom(func(c): return row.requires_flags[0] in c.get("flags", []))
+		var old := [{"event_id": legacy.id, "choice_index": idx, "turn": 60}]
+		var prior := flags.duplicate()
+		_expect(RECALL.take_scene(prior, at, 50, old, _always, [row]) == id
+			and RECALL.recorded_meeting(id, prior).is_empty(), "old meeting " + id)
+		_expect(RECALL.take_scene(flags, at, 50, log, _always, [row]) == id, "missing " + id)
+		var loaded: Dictionary = JSON.parse_string(JSON.stringify(flags))
+		var key := RECALL.recorded_meeting(id, loaded)
+		_expect(key == row.meeting.key and RECALL.take_scene(loaded, at + 1, 50, log, _always, [row]) == "",
+			"forgot or replayed " + id)
+		var original: Dictionary = DataRegistry.find_event(id)
+		var variant := RECALL.meeting_text(original, key)
+		_expect(variant.description != original.description and RECALL.meeting_text(original, "") == original,
+			"wrong introduction " + id)
+		for choice in 2:
+			_expect(variant.choices[choice].effects == original.choices[choice].effects, "effect " + id)
+		for line in RECALL.MEETINGS.data[key].values():
+			for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+				_expect(not str(line.get(lang, "")).strip_edges().is_empty(), "missing " + lang + id)
+	_expect(checked == 3, "meeting recall missing")
+	for id in ["callback_jiyeon_got_angry_aftermath", "callback_jiyeon_took_money_weight"]:
+		_expect(DataRegistry.find_event(id).conditions.max_turn == 30, "second accident after Twenty")
 
 
 func _check_first_ticket() -> void:

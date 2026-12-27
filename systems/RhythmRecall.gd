@@ -108,8 +108,12 @@ static func meeting_key(row: Dictionary, turn: int, history: Array, flags: Dicti
 			return ""
 		if rule.has("follow") and id == rule.follow:
 			follow = maxi(follow, week)
-		if rule.choices.has(id) and int(entry.get("choice_index", -1)) in rule.choices[id]:
-			at = maxi(at, week)
+		if rule.choices.has(id) and not entry.get("expression", false):
+			# The JSON ledger holds floats, while the live log uses integers.
+			for allowed in rule.choices[id]:
+				if int(entry.get("choice_index", -1)) == int(allowed):
+					at = maxi(at, week)
+					break
 	if at < 1 or (rule.has("follow") and follow != at):
 		return ""
 	var elapsed := turn - at
@@ -117,11 +121,20 @@ static func meeting_key(row: Dictionary, turn: int, history: Array, flags: Dicti
 
 
 static func recorded_meeting(id: String, flags: Dictionary) -> String:
-	return flags.get(STATE_FLAG, {}).get("meetings", {}).get(id, "")
+	var state: Variant = flags.get(STATE_FLAG)
+	if not state is Dictionary or not state.get("meetings") is Dictionary:
+		return ""
+	var key: Variant = state.meetings.get(id)
+	return key if key is String else ""
 
 
 static func meeting_text(source: Dictionary, key: String) -> Dictionary:
 	if key.is_empty() or not MEETINGS.data.has(key):
+		return source
+	# A snapshot can name a reading only for its own callback.
+	var id := str(source.get("id", ""))
+	if not ledger().any(func(row: Dictionary) -> bool:
+		return row.event_id == id and row.get("meeting", {}).get("key") == key):
 		return source
 	var lines: Dictionary = MEETINGS.data[key]
 	var event := source.duplicate(true)
