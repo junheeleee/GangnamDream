@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- 838 [결말과 보상을 함께 저장하고 평판 결말을 두 번 완주해 확인](queue_archive/ORDER-838-GALLERY.md). 저장 중단 시 일부만 남은 경우 19건에서 0건으로 감소.
 - 838 [서울 사진·옷차림과 업적을 함께 기록하고 처음 받은 회차를 보존](queue_archive/ORDER-838-GALLERY.md).
 - 838 [장면·사진 저장 실패 시 기존 수집 기록을 보존하고 다음 만남에서 재시도](queue_archive/ORDER-838-GALLERY.md).
 - [결정 10건·회상 22번·15개 직종의 휴식 검증](queue_archive/ORDER-836-DEC27.md). [변경 전 비교](queue_archive/ORDER-836-REST.md).
