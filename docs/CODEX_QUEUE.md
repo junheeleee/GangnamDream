@@ -72,10 +72,10 @@
 | 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | 지도 680건 · 실기 대기 |
 | 6 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | [x] 청첩장·연말 약속과 재검 · 후반 경로 |
 | 7 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | [5판](queue_archive/ORDER-834-RUNS.md) · 단독 방문 |
-| 8 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 창업 77/1000 · 투자 상한·체험판 실플레이 |
-| 9 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | [~] [174주](queue_archive/ORDER-836-REST.md) |
+| 8 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 1,028개월 · 상한·감상 |
+| 9 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | [174주](queue_archive/ORDER-836-REST.md) · 원고·감상 |
 | 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | [두 회차](queue_archive/ORDER-838-REPLAY.md) · 업적 16/28 |
-| 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 시세 복원 완료 / 매매 체감 확인 |
+| 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 고액 240건 · 실기 대기 |
 | 12 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 16경로·저장 보호 완료 |
 | 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | [x] [사계·새벽](queue_archive/ORDER-838-DATES.md) · M5 사람 대기 |
 | 14 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 반년판 복원 · 감상 843 |

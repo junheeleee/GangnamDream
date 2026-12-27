@@ -5,7 +5,7 @@
 **사용자 지시.**
 - 2026-12-10: “기록장치만 만들게 아니라 실제 게임의 변수들로 만들어서 그걸 기록하고 백엔드에서 나중에 써먹는건 어때” · “이 게임을 시스템화 하고싶어” · “응 그 순서로 진행해”.
 
-**출발점:** [장면 전제 원장 1년차](../queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md). 지금 원장(`content/meta/scene_presuppositions.json`)은 사후 검사다. 장면이 나온 뒤 틀렸다고 알려 줄 뿐이다. 이 오더는 같은 전제를 게임이 장면을 띄우기 **전에** 읽게 만든다.
+[1년차 전제](../queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md). `content/meta/scene_presuppositions.json`의 사후 검사 전제를 장면 진입 전에도 읽는다.
 **역할:** 코드(GameState·EventManager·StoryMode·MainGame·SaveManager)는 Codex. 원장의 실패 처리 판정, 대체 문단(5언어), 검수는 Claude.
 **기여:** C6 본편 이야기 갈래, 출시 조건 “정합성”.
 
@@ -197,3 +197,5 @@ F5는 독자 목록이다.
 [F3·F4 인계](../queue_archive/ORDER-844-DEC11-FINAL.md).
 
 [서사 검수](../queue_archive/STORY-REVIEW-1211.md)
+
+[71주 문자 · Claude 원고 필요](../queue_archive/ORDER-836-REST.md)

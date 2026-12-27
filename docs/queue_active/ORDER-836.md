@@ -152,3 +152,5 @@
 [~] 한빛·야간직·소모 11판. 직장 번아웃 자연 결말 미관측: [결말 대조](../queue_archive/ORDER-836-WORK-STRAIN.md).
 
 [12월 11일 · 직장 소진 실경로](../queue_archive/ORDER-844-DEC11-FINAL.md).
+
+[174주 두 답 · Claude 원고 필요](../queue_archive/ORDER-836-REST.md)

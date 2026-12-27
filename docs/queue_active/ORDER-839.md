@@ -158,3 +158,5 @@
 [x] 같은 시드에서 지수·국면 전략의 첫 체결이 W55→W22로 옮겨졌다. 네 판 모두 W240에서 끝났고, 경제 계수는 유지했다. [첫 주문·매매 횟수·결말 순자산](../queue_archive/ORDER-839-CLEAN-INVESTMENT-PAIRS.md#2026-12-10-상철의-수업과-첫-주문).
 
 [12월 11일 체결 원가](../queue_archive/ORDER-840-MARKET-PLAYTEST-20261211.md).
+
+[고액 거래 240건과 보증금 분리](../queue_archive/ORDER-836-REST.md)
