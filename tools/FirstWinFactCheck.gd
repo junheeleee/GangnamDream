@@ -7,6 +7,8 @@ const WIN_COST := {"ko": "15,000원짜리", "en": "15,000-won", "ja": "15000ウ�
 	"zh-CN": "15000韩元", "zh-TW": "1萬5千韓元"}
 const WIN_HOME := {"ko": "집으로 돌아와", "en": "Back home,", "ja": "家に戻って",
 	"zh-CN": "回到家，", "zh-TW": "回到家"}
+const WIN_TARGET := {"ko": "5억", "en": "500 million won", "ja": "5億ウォン",
+	"zh-CN": "5亿韩元", "zh-TW": "5億韓元"}
 const WIN_THRESHOLD := 50_000_000.0
 
 
@@ -45,19 +47,20 @@ func _win_loaded(ko: Dictionary, localized: Dictionary) -> void:
 		var original: Dictionary = ko.get(event_id, {})
 		var choices: Array = event.get("choices", [])
 		var text: String = str(choices[0].get("result_text", "")) if not choices.is_empty() else ""
-		var sibling: Dictionary = DataRegistry.find_event(WIN_IDS[1] if event_id == WIN_IDS[0] else WIN_IDS[0])
-		var sibling_choices: Array = sibling.get("choices", [])
-		var sibling_text: String = str(sibling_choices[0].get("result_text", "")) \
-			if not sibling_choices.is_empty() else ""
+		# Both routes buy the same ice cream, but the last paragraph
+		# depends on the father. Check each loaded route against its own file.
+		var goal: String = str(choices[2].get("text", "")) if choices.size() == 3 else ""
 		var text_equal: bool = _source_text_matches(event, source)
 		var gameplay_equal: bool = _ordered_equal(_gameplay(event), _gameplay(original))
 		_case("loaded", event_id, not source.is_empty() and not original.is_empty()
-			and text_equal and gameplay_equal and not text.is_empty() and text == sibling_text
-			and text.contains(str(WIN_COST[LocaleManager.language]))
+			and text_equal and gameplay_equal and not text.is_empty()
+			and text.count("{name}") == 1 and text.split("\n\n").size() == 3
+			and goal.contains(WIN_TARGET[LocaleManager.language])
+			and text.count(str(WIN_COST[LocaleManager.language])) == 1
 			and text.contains(str(WIN_HOME[LocaleManager.language]))
 			and event.get("background", "") == "current_housing", {
 			"event": event_id, "text_equal": text_equal, "gameplay_equal": gameplay_equal,
-			"result_sha256": text.sha256_text(), "sibling_sha256": sibling_text.sha256_text(),
+			"result_sha256": text.sha256_text(), "target": goal,
 			"background": event.get("background", ""),
 		})
 
@@ -68,8 +71,9 @@ func _win_prepare(turn: int, assets: float, passed: bool, home: String, seen: bo
 	GameState.flags["arc_first_real_win_seen"] = seen
 	GameState.flags["father_passed"] = passed
 	GameState.cast["father"]["stage"] = "passed" if passed else "health_crisis"
-	GameState.money = assets
 	GameState.housing = home
+	# The refundable deposit is part of net worth, not spendable cash.
+	GameState.money = assets - GameState.housing_deposit(home)
 
 
 func _win_routes(game: Node) -> void:
@@ -129,16 +133,19 @@ func _win_choices(game: Node) -> void:
 			# Prepared eligibility restoration only, NOT a product refund. Otherwise
 			# the spend itself would hide a broken seen-reader below the threshold.
 			var spent_cash: float = GameState.money
-			GameState.money = WIN_THRESHOLD
+			var prepared_cash := WIN_THRESHOLD - GameState.housing_deposit(home)
+			var spent_assets: float = GameState.get_total_asset_value()
+			GameState.money = prepared_cash
 			var before: Dictionary = GameState.serialize().duplicate(true)
 			var selected: String = game.call("_next_arc_id", 15, true, false)
 			_case("reentry", "%s/%s" % [event_id, home], committed
-				and spent_cash == WIN_THRESHOLD - 15_000.0
+				and spent_cash == prepared_cash - 15_000.0
+				and spent_assets == WIN_THRESHOLD - 15_000.0
 				and GameState.get_total_asset_value() == WIN_THRESHOLD
 				and bool(GameState.flags.get("arc_first_real_win_seen", false))
 				and not selected in WIN_IDS and GameState.serialize() == before, {
 				"event": event_id, "housing": home, "spent_cash": spent_cash,
-				"prepared_cash_restore": WIN_THRESHOLD, "actual": selected,
+				"prepared_cash_restore": prepared_cash, "spent_assets": spent_assets, "actual": selected,
 				"state_unchanged": GameState.serialize() == before,
 			})
 

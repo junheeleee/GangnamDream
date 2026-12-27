@@ -40,6 +40,7 @@ func _ready() -> void:
 	_check_calendar()
 	_check_encounters()
 	_check_jiyeon_promises()
+	_check_cart_appointment()
 	_check_jiyeon_window()
 	_check_jiyeon_disclosure()
 	_check_first_year_reunion()
@@ -67,6 +68,8 @@ func _ready() -> void:
 	_check_late_recovery()
 	_check_final_half()
 	_check_third_year_returns()
+	_check_minseo_meetings()
+	_check_jiyeon_records()
 	_check_late_year_reactions()
 	_check_third_year_reactions()
 	_check_fourth_year_reactions()
@@ -1166,6 +1169,40 @@ func _check_jiyeon_promises() -> void:
 	flags.erase("year_one_passed_invitations")
 	reads["68"] = [{"event_id": FILM.FRIDAY, "turn": 68}]
 	_expect(SCHEDULE.pick(slot, 68, flags), "", "already met")
+
+
+func _check_cart_appointment() -> void:
+	const FILM := preload("res://systems/YearOneFilm.gd")
+	const PHONE := preload("res://scenes/ui/DecisionPhone.gd")
+	const CART := "callback_accepted_job_grind_echo"
+	var saved_turn: int = GameState.turn
+	var saved_flags := GameState.flags
+	var saved_log := GameState.event_log
+	var original: String = DataRegistry.find_event(CART).description
+	var quiet := PHONE.line("cart_no_booking") + original.substr(original.find("\n\n"))
+	for week: int in [37, 69]:
+		GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL, "read_receipts": {}},
+				"accepted_job_grind": true}
+		GameState.turn = week
+		GameState.event_log = []
+		_expect(PHONE.scene_opening(CART, original), quiet, "no delivery before the invitation")
+		var visit := {"event_id": FILM.FRIDAY, "turn": week - 2, "choice_index": 0}
+		GameState.event_log = [visit]
+		_expect(FILM.dated_october_scene(), CART, "staff offers the cart at week %d" % week)
+		_expect(PHONE.scene_opening(CART, original), original, "staff gives the date before the player")
+		for answer in range(3):
+			GameState.event_log = [visit, {"event_id": CART, "turn": week, "choice_index": answer}]
+			for offset: int in [1, 2, 3]:
+				GameState.turn = week + offset
+				var booked := answer == 2 and offset == 2
+				_expect(PHONE.overlapping_evening(), PHONE.line("evening_booking") if booked else "",
+						"only accepting the cart books the second Friday")
+				if booked:
+					_expect(FILM.dated_october_scene(), PHONE.TABLE, "show the clash two weeks later")
+				_expect(PHONE.scene_opening(CART, original), quiet, "ordinary recall on a different week")
+	GameState.turn = saved_turn
+	GameState.flags = saved_flags
+	GameState.event_log = saved_log
 
 
 func _check_jiyeon_window() -> void:
@@ -2747,6 +2784,57 @@ func _check_fourth_year_reactions() -> void:
 	GameState.human_weeks_total = prior_human
 	GameState.grind_streak_weeks = prior_streak
 	GameState.turn = prior_turn
+
+
+func _check_jiyeon_records() -> void:
+	const SLOT := "jiyeon_records"
+	const ARTICLE := "arc_jiyeon_father_records"
+	var previous := GameState.cast
+	GameState.cast = {}
+	var flags := {"arc_sangchul_jiyeon_reveal_seen": true, "sangchul_truth_known": true}
+	_expect(SCHEDULE.pick(SLOT, 99, flags), "", "before the article")
+	for key in flags:
+		var missing := flags.duplicate()
+		missing.erase(key)
+		_expect(SCHEDULE.pick(SLOT, 100, missing), "", "missing fact " + key)
+	if not GameState.cast.is_empty():
+		errors.append("article created Jiyeon before both facts were known")
+	flags.arc_jiyeon_father_records_seen = true
+	_expect(SCHEDULE.pick(SLOT, 100, flags), "", "old save with article already seen")
+	if not GameState.cast.has("jiyeon"):
+		errors.append("article must read affinity before testing its seen flag")
+	GameState.cast.jiyeon = {"affinity": 40}
+	_expect(SCHEDULE.pick(SLOT, 100, flags), "", "no repeated article at the threshold")
+	flags.erase("arc_jiyeon_father_records_seen")
+	for week: int in [100, 145, 160, 193, 196, 200, 240]:
+		GameState.cast.jiyeon.affinity = 39
+		_expect(SCHEDULE.pick(SLOT, week, flags), "", "not close enough")
+		GameState.cast.jiyeon.affinity = 40
+		_expect(SCHEDULE.pick(SLOT, week, flags), ARTICLE, "article at threshold")
+	_expect(SCHEDULE.reserved(SLOT, 99, flags), "", "article cannot reserve the previous week")
+	GameState.cast = previous
+
+
+func _check_minseo_meetings() -> void:
+	const SLOT := "minseo_meetings"
+	const MEET := "arc_minseo_01_meet"
+	const AGAIN := "arc_minseo_02_real"
+	var flags := {}
+	_expect(SCHEDULE.pick(SLOT, 144, flags), "", "before the seminar")
+	_expect(SCHEDULE.pick(SLOT, 145, flags), MEET, "seminar opens")
+	_expect(SCHEDULE.pick(SLOT, 160, flags), MEET, "catch up the introduction first")
+	_expect(SCHEDULE.pick(SLOT, 200, flags), MEET, "late save before either meeting")
+	flags.arc_minseo_01_seen = true
+	_expect(SCHEDULE.pick(SLOT, 159, flags), "", "too early for the cafe")
+	_expect(SCHEDULE.pick(SLOT, 160, flags), AGAIN, "cafe after the seminar")
+	_expect(SCHEDULE.pick(SLOT, 240, flags), AGAIN, "no expiry on a missed reunion")
+	flags.arc_minseo_02_seen = true
+	for week: int in [160, 199, 200, 240]:
+		_expect(SCHEDULE.pick(SLOT, week, flags), "", "leave arrival to its later stage")
+	flags.erase("arc_minseo_01_seen")
+	_expect(SCHEDULE.pick(SLOT, 160, flags), MEET, "old save with only the second receipt")
+	if flags != {"arc_minseo_02_seen": true}:
+		errors.append("previewing Minseo must not repair or consume receipts")
 
 
 func _check_third_year_returns() -> void:

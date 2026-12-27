@@ -102,6 +102,11 @@ def norm(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def choice_exists(event: dict, index: str) -> bool:
+    # Receipts use the original zero-based ID, even if an earlier button was hidden.
+    return index in {str(i) for i in range(len(event.get("choices", [])))}
+
+
 def validate_clause(clause: Any, where: str, errors: list[str],
                     known_facts: set[tuple[str, str]], events: dict[str, dict[str, Any]]) -> None:
     if not isinstance(clause, dict):
@@ -124,6 +129,13 @@ def validate_clause(clause: Any, where: str, errors: list[str],
         event_id = clause.get("value")
         if not isinstance(event_id, str) or event_id not in events:
             errors.append(f"{where}: unknown seen event {event_id!r}")
+    elif path.startswith("since.") and path[6:] not in events:
+        errors.append(f"{where}: unknown elapsed-time event {path[6:]!r}")
+    elif path == "chose" and clause.get("op") in {"has", "lacks"}:
+        ref = clause.get("value")
+        source, _, index = ref.rpartition(":") if isinstance(ref, str) else ("", "", "")
+        if not choice_exists(events.get(source, {}), index):
+            errors.append(f"{where}: unknown authored choice {ref!r}")
     elif path.startswith("knows."):
         who = path.split(".", 1)[1]
         fact = clause.get("value")
@@ -137,6 +149,43 @@ def validate_clause(clause: Any, where: str, errors: list[str],
         errors.append(f"{where}: missing value")
 
 
+def optional_roots(events: dict[str, dict]) -> set[str]:
+    # Load only for a block directive. The schedule parser also uses scalar_test.
+    import event_director_audit as director
+    import story_schedule
+
+    manifest = json.loads(director.MANIFEST.read_text(encoding="utf-8"))
+    followups = director.follow_up_targets(list(events.values()))
+    candidates = {eid for eid, event in events.items()
+                  if director.is_foreground_random(event, manifest, followups)
+                  or director.is_bridge_random(event, manifest, followups)}
+    ledger = json.loads((ROOT / "content/meta/rhythm_recall_ledger.json").read_text(encoding="utf-8"))
+    candidates.update(row["event_id"] for row in ledger["recalls"])
+    fixed = {eid for rows in story_schedule.read().values() for eid in story_schedule.targets(rows)}
+    return candidates - fixed
+
+
+def validate_action(action: Any, event: dict, optional: set[str], where: str, errors: list[str]) -> None:
+    if action == "audit_only":
+        return
+    if action == "block":
+        if event["id"] not in optional:
+            errors.append(f"{where}: cannot block a fixed or non-optional event")
+        return
+    verb, _, key = action.partition(":") if isinstance(action, str) else ("", "", "")
+    if verb == "hide_choice":
+        if not choice_exists(event, key) or len(event["choices"]) < 2:
+            errors.append(f"{where}: cannot hide missing or only choice {key!r}")
+    elif verb == "variant":
+        sources = [event.get("description_if_fact")]
+        sources.extend(choice.get("result_text_if_fact") for choice in event.get("choices", []))
+        if not key or not any(isinstance(src, dict) and isinstance(src.get(key), str)
+                              and src[key].strip() for src in sources):
+            errors.append(f"{where}: missing fact variant {key!r}")
+    else:
+        errors.append(f"{where}: unknown on_fail action {action!r}")
+
+
 def static_check(ledger: dict[str, Any], events: dict[str, dict[str, Any]]) -> list[str]:
     errors: list[str] = []
     if ledger.get("schema_version") != 1:
@@ -145,6 +194,7 @@ def static_check(ledger: dict[str, Any], events: dict[str, dict[str, Any]]) -> l
     if not isinstance(entries, dict):
         return errors + ["events must be an object"]
     known_facts = {pair for pairs in knowledge_sources().values() for pair in pairs}
+    optional = None
     for event_id, entry in entries.items():
         event = events.get(event_id)
         if event is None:
@@ -157,8 +207,20 @@ def static_check(ledger: dict[str, Any], events: dict[str, dict[str, Any]]) -> l
         if not isinstance(checks, list):
             errors.append(f"{event_id}: checks must be a list")
             continue
+        hidden: dict[str, set[str]] = defaultdict(set)
         for i, check in enumerate(checks):
             where = f"{event_id}.checks[{i}]"
+            if not isinstance(check, dict):
+                errors.append(f"{where}: check must be an object")
+                continue
+            action = check.get("on_fail", "audit_only")
+            if action == "block" and optional is None:
+                optional = optional_roots(events)
+            validate_action(action, event, optional or set(), where, errors)
+            # A shared failed condition can hide several authored answers at once.
+            if isinstance(action, str) and action.startswith("hide_choice:"):
+                group = json.dumps(check.get("require"), sort_keys=True)
+                hidden[group].add(action.partition(":")[2])
             if check.get("kind") not in KINDS:
                 errors.append(f"{where}: unknown kind {check.get('kind')!r}")
             quote = check.get("quote")
@@ -177,6 +239,9 @@ def static_check(ledger: dict[str, Any], events: dict[str, dict[str, Any]]) -> l
                     weeks, reasons = candidate_calendar({"all": req})
                     if not weeks:
                         errors.append(f"{where}: contradictory quote prerequisite: {', '.join(dict.fromkeys(reasons))}")
+        indices = set(map(str, range(len(event.get("choices", [])))))
+        if indices and any(indices <= group for group in hidden.values()):
+            errors.append(f"{event_id}: one failed condition hides every choice")
     return errors
 
 
@@ -608,6 +673,43 @@ def measure_gates(rules: dict, runs_dir: Path, require_roster: bool, require_gat
             "validated_runs": len(runs), "events": rows, "errors": errors}
 
 
+def fact_reference_self_test() -> None:
+    event = {"id": "root", "choices": [{}, {"result_text_if_fact": {"knew": "Already met."}}],
+             "description_if_fact": {"met": "Again.", "blank": " "}}
+    for action in ("audit_only", "variant:met", "variant:knew", "hide_choice:1"):
+        errors: list[str] = []
+        validate_action(action, event, set(), "fixture", errors)
+        assert not errors, errors
+    optional: set[str] = {"root"}
+    validate_action("block", event, optional, "fixture", errors)
+    assert not errors
+    for action in ("block", "variant:missing", "variant:blank", "hide_choice:2", "hide_choice:-1",
+                   "hide_choice:01", None, "skip"):
+        errors = []
+        validate_action(action, event, set(), "fixture", errors)
+        assert errors, action
+    errors = []
+    validate_action("hide_choice:0", {"choices": [{}]}, set(), "fixture", errors)
+    assert errors
+    source = dict(event, description="Fixture text")
+    checks = [{"kind": "time", "quote": "Fixture", "on_fail": f"hide_choice:{i}",
+               "require": [{"path": "week", "op": "gte", "value": 2}]} for i in range(2)]
+    ledger = {"schema_version": 1, "events": {"root": {"checks": checks, "reviewed": "test"}}}
+    assert static_check(ledger, {"root": source}) == ["root: one failed condition hides every choice"]
+    checks.pop()
+    assert not static_check(ledger, {"root": source})
+    for path, op, value, valid in [
+        ("since.root", "gte", 2, True), ("since.removed", "gte", 2, False),
+        ("chose", "lacks", "root:1", True), ("chose", "lacks", "root:2", False),
+        ("chose", "has", "removed:0", False), ("chose", "has", None, False),
+        ("knows.friend", "has", "name", True), ("knows.friend", "has", "unknown", False),
+    ]:
+        errors = []
+        validate_clause({"any": [{"path": path, "op": op, "value": value}]},
+                        "fixture", errors, {("friend", "name")}, {"root": event})
+        assert valid == (not errors), (path, value, errors)
+
+
 def gate_self_test() -> None:
     def clause(path, op, value):
         return {"path": path, "op": op, "value": value}
@@ -683,6 +785,7 @@ def main() -> int:
     if (args.require_gates or args.all_profiles) and not args.runs:
         ap.error("--require-gates and --all-profiles require --runs DIR")
     if args.self_test:
+        fact_reference_self_test()
         gate_self_test()
         print("GATE_REACHABILITY_SELF_TEST_OK")
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))

@@ -1,6 +1,7 @@
 extends Node
 ## Record registered controls on a localized StoryMode fixture, independently of
 ## scheduling. Use the same pre-autoload isolation bootstrap as the story checks.
+const CLICK_GUARD = preload("res://scenes/ui/ChoiceClickGuard.gd")
 const RULES: JSON = preload("res://content/meta/hands_on_beats.json")
 var _story: Control
 var _failed := false
@@ -188,6 +189,11 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 			_fail(row, "held choice missing")
 			return
 		if not await _reach(held, row): return
+		if _device == "mouse":
+			# Fixed frames and accelerated scene timers do not advance the
+			# monotonic clock used to reject accidental clicks over new prose.
+			OS.delay_msec(maxi(CLICK_GUARD.APPEAR_MSEC, CLICK_GUARD.PAUSE_MSEC))
+			await get_tree().process_frame
 		await _press(true, held.get_global_rect().get_center())
 		await get_tree().create_timer(float(row.params.seconds) + 0.4).timeout
 		await _press(false, held.get_global_rect().get_center() if is_instance_valid(held) else Vector2.ZERO)

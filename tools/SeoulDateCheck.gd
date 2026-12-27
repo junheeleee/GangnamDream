@@ -112,6 +112,36 @@ func _save_tests() -> void:
 	print("DATE_SAVE_OK")
 
 
+func _four_seasons() -> void:
+	_fresh()
+	GameState.flags.daeun_romance_started = true
+	for at in [160, 172, 184, 192]:
+		_close(at)
+		var game := DATE.new("daeun", at, 0, 1)
+		_solve_date(game)
+		var before := MV.dawn_count()
+		if at == 160:
+			_expect(SaveManager.autosave(), "before first date")
+			SaveManager.set_meta("_qa_fail_next_primary_replacement", true)
+			_expect(not game.commit() and MV.dawn_count() == before and
+					DATE.seasons_this_run("daeun", at) == 0, "unsaved date counted")
+		var dawn: bool = mg._is_real_dawn()
+		_expect(game.commit(), "date commit %d" % at)
+		var after := MV.dawn_count()
+		if dawn == mg._is_real_dawn():
+			_expect(after == before + int(dawn), "wrong date hour")
+		_expect(game.commit() and MV.dawn_count() == after, "replay counted")
+	_expect(SaveManager.load_game(0), "season reload")
+	_expect(DATE.seasons_this_run("daeun", 188) == 7 and DATE.seasons_this_run("daeun", 192) == 15,
+			"date credited before closing month or missing")
+	_expect(DATE.seasons_this_run("jiyeon", 192) == 0, "seasons borrowed")
+	GameState.call("_restore_serialized_snapshot_exact", seed_state.duplicate(true))
+	for i in 4:
+		_expect(not DATE.drawing("daeun", i).is_empty(), "missing profile sketch %d" % i)
+	_expect(DATE.seasons_this_run("daeun", 240) == 0, "sketch from another life counted")
+	print("SEASON_DATES_OK 4")
+
+
 func _epilogue(pid: String, key: String) -> void:
 	var parent:=VBoxContainer.new()
 	mg._ending_cast_epilogue(parent,"ordinary_life",true)
@@ -277,6 +307,7 @@ func _ready() -> void:
 	mg=load("res://scenes/MainGame.gd").new()
 	_boards()
 	_save_tests()
+	_four_seasons()
 	for lang in LANGS:
 		LocaleManager.set_language(lang)
 		for key in DATE.WORDS.data: _expect(DATE.t(key)!="","empty "+key)
@@ -287,6 +318,12 @@ func _ready() -> void:
 	fixture.free()
 	mg.free()
 	await _release_audio_for_exit()
+	# The fixed-FPS scene timer can finish before the two ambience streams
+	# have crossed a real mix boundary. Give the mixer time to release both.
+	var period := AudioServer.get_time_since_last_mix() + AudioServer.get_time_to_next_mix()
+	OS.delay_msec(clampi(ceili(period * 2000.0) + 30, 80, 300))
+	await get_tree().process_frame
+	await get_tree().process_frame
 	for failure in _failures.slice(0,15): push_error(failure)
 	if _failures.is_empty(): print("DATE_CHECK_OK ",shots)
 	else: print("DATE_CHECK_FAIL ",_failures.size())

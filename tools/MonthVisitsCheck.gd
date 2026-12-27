@@ -150,6 +150,32 @@ func _scenarios() -> void:
 			_expect(not str(MV.WORDS.data[key].get(lang,"")).is_empty(),"copy "+key+"/"+lang)
 
 
+func _dawn_receipt() -> void:
+	GameState.call("_restore_serialized_snapshot_exact", seed_state.duplicate(true))
+	_close(168)
+	GameState.flags.daeun_romance_started = true
+	GameState.flags[MV.DAWN_COUNT] = 4
+	var prior := MetaProgression.data.duplicate(true)
+	var contacts := GameState.contact_counts.duplicate()
+	_expect(SaveManager.autosave(), "before dawn attempt")
+	SaveManager.set_meta("_qa_fail_next_primary_replacement", true)
+	_expect(not MV.commit("daeun","daeun","daeun",168), "accepted unsaved contact")
+	_expect(MV.dawn_count() == 4 and GameState.contact_counts == contacts and
+			MV.offer("daeun",168) == "daeun" and MetaProgression.data == prior, "contact rollback")
+	var dawn: bool = mg._is_real_dawn()
+	_expect(MV.commit("daeun","daeun","daeun",168), "contact retry")
+	var n := MV.dawn_count()
+	if dawn == mg._is_real_dawn():
+		_expect(n == (5 if dawn else 4), "wrong contact hour")
+	_expect(not MV.commit("daeun","daeun","daeun",168), "duplicate nighttime reply")
+	_expect(MV.history("daeun",168).size() == 1 and MV.dawn_count() == n, "reading reply counted")
+	_expect(MetaProgression.is_achievement_unlocked("dawn_people") == (n == 5), "early or missing award")
+	MetaProgression.load_meta()
+	_expect(SaveManager.load_game(0) and MV.dawn_count() == n, "contact reload")
+	_expect(MetaProgression.play_awards().count("dawn_people") == int(n == 5), "missing display on reload")
+	print("DAWN_REPLY_OK ", n)
+
+
 func _other_people() -> void:
 	GameState.call("_restore_serialized_snapshot_exact",seed_state.duplicate(true))
 	_pick(110,SV.DEPART,0)
@@ -319,6 +345,7 @@ func _ready() -> void:
 	seed_state=GameState.serialize().duplicate(true)
 	mg=load("res://scenes/MainGame.gd").new()
 	_scenarios()
+	_dawn_receipt()
 	_other_people()
 	await _ui()
 	_failures.append_array(fixture._failures)

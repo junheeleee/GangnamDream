@@ -16,6 +16,55 @@ from zh_translation_audit import _legacy_fixture_names as legacy_fixture
 
 
 class ExchangeTests(unittest.TestCase):
+    def test_story_clock_ranks_and_amounts(self):
+        # Use short fixtures so punctuation or changes elsewhere in a scene
+        # never require accepting new prose to keep these checks useful.
+        body, result, choice = ("description",), ("choices", 0, "result_text"), ("choices", 0, "text")
+        date = ("description_if_known", "racetrack_guide_met")
+        cases = (
+            ("arc_36_reality_check", body, "ja", "3년 전 세운 계획", "三年前に立てた計画",
+             "三年", ("十三年", "四年", "−三年")),
+            ("arc_jaehyuk_01_reunion", ("description_unorthodox",), "ja", "3차까지 샀다.", "三次会まで払った。",
+             "三次会", ("二次会", "十三次会", "三時間")),
+            ("arc_midpoint_reckoning", body, "ja", "30억까지 남은 금액", "三十億ウォンまでの不足分",
+             "三十億", ("三億", "四十億", "三十万", "−三十億", "30万")),
+            ("arc_temptation_01", body, "ja", "고시원 새벽 2시.", "コシウォン、午前二時。",
+             "午前二時", ("午前十二時", "午後二時")),
+            ("arc_temptation_01", result, "ja", "4시 20분까지 와. 알람을 04:20보다 일찍 맞췄다.",
+             "四時二十分までに来い。アラームを四時二十分より早くセットした。",
+             "四時二十分", ("十四時二十分", "四時二十五分")),
+            ("holdem_regular", result, "ja", "만원짜리 한 장을 건넸다.", "1万ウォン札を渡した。",
+             "1万", ("−1万", "10万", "1千")),
+            ("story_pressure", body, "zh-TW", "잠금화면에 알림이 두 줄.", "鎖定畫面上兩則通知。",
+             "兩則", ("三則", "十二則")),
+        )
+        for lang, chart, goal, fill, number, train, wrong_train in (
+            ("zh-CN", "先投入一万韩元", "离三十亿韩元", "又填进一件活", "“3号，准没错。”", "4号线", "5号线"),
+            ("zh-TW", "先投入一萬韓元", "離三十億韓元", "又填進一件工作", "「3號，穩的。」", "4號線", "5號線"),
+        ):
+            cases += (
+                ("arc_ch1_invest_first_chart", choice, lang, "1만원을 넣어 본다", chart, "一", ("十一", "二", "−一")),
+                ("arc_midpoint_reckoning", body, lang, "30억까지 남은 금액", goal, "三十", ("三", "二十", "−三十")),
+                ("arc_34_routine_trap", ("description_unorthodox",), lang, "다른 일이 한 줄씩 끼어 있었다.",
+                 fill, "一件", ("三件", "十一件")),
+                ("race_big_win", body, lang, "쌍승. 1착과 2착. 18배.", "二重彩。第一名和第二名。18倍。",
+                 "第一名和第二名", ("第二名和第一名", "第一名和第三名", "第一名和第二人")),
+                ("race_last_train_home", date, lang, "경마신문. “3번이 확실해.” 4호선", number + train,
+                 number[1:3], ("3次", "13" + number[2], "4" + number[2])),
+            )
+            self.assertTrue(tool.translation_errors(
+                tool.Leaf("events", "race_last_train_home", "content/events/test.json", date,
+                          "경마신문. “3번이 확실해.” 4호선", "event_standard"), lang, number + wrong_train))
+        for owner, path, lang, ko, text, token, changes in cases:
+            with self.subTest(event=owner, language=lang, field=path):
+                leaf = tool.Leaf("events", owner, "content/events/test.json", path, ko, "event_standard")
+                self.assertEqual(tool.translation_errors(leaf, lang, text), [])
+                self.assertTrue(tool.translation_errors(leaf, lang, text + " 73"))
+                for value in changes:
+                    for i in (0, text.rfind(token)) if text.count(token) > 1 else (0,):
+                        bad = text[:i] + text[i:].replace(token, value, 1)
+                        self.assertTrue(tool.translation_errors(leaf, lang, bad), bad)
+
     def test_twenty_repair_receipts(self):
         for language, amount, wrong in (("ja", "三万七千ウォン", "三万三千ウォン"),
                                         ("zh-CN", "三万七千韩元", "三万三千韩元"),
@@ -8391,6 +8440,29 @@ class ExchangeTests(unittest.TestCase):
         with patch.object(Path, "exists", return_value=True), \
                 patch.object(tool, "read_json", return_value=ledger):
             return tool.committed_receipts(Path("/unused"), inventory or self.inventory, locale)
+
+    def test_repository_translation_receipts_resolve_to_current_leaf_ids(self):
+        # The loader checks the whole multilingual ledger before returning one locale.
+        # A retired UI string must not block reading unrelated event translations.
+        self.assertTrue(tool.committed_receipts(tool.ROOT, tool.collect(), tool.LOCALES[0]))
+
+    def test_holdem_pair_of_aces_in_result(self):
+        source = "남자가 카드를 뒤집었다. 에이스 두 장.\n옆에서 웃음이 터졌다. 나도 따라 웃었다."
+        leaf = tool.Leaf("events", "holdem_read_people", "content/events/holdem_events.json",
+                         ("choices", 0, "result_text"), source, "events")
+        other = tool.Leaf("events", leaf.owner, leaf.source_path,
+                          ("choices", 1, "result_text"), source, "events")
+        for lang, pair, rest in (("zh-CN", "两张A", "旁边的人笑了，我也笑了。"),
+                                 ("zh-TW", "兩張A", "旁邊的人笑了，我也笑了。")):
+            target = f"他翻出{pair}。\n{rest}"
+            with self.subTest(lang=lang):
+                self.assertEqual(tool.translation_errors(leaf, lang, target), [])
+                self.assertTrue(tool.translation_errors(other, lang, target))
+                for bad in (pair[:-1] + "K", pair + "X", "三" + pair[1:], "一对", pair + pair):
+                    self.assertTrue(tool.translation_errors(leaf, lang, target.replace(pair, bad)), bad)
+                for bad in (target.replace("\n", ""), target + " A", target + " untranslated",
+                            f"{rest}\n他翻出{pair}。"):
+                    self.assertTrue(tool.translation_errors(leaf, lang, bad), bad)
 
     def test_committed_receipt_portable_and_locale_isolated(self):
         ledger = self.ledger()

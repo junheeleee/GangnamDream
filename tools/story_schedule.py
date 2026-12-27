@@ -204,12 +204,17 @@ def validate_conditions(conditions, where, *, alternative=False):
         require(conditions["min_assets"] < conditions["assets_below"], where + " assets")
     if "relationship" in conditions:
         r = conditions["relationship"]
-        require(isinstance(r, dict) and set(r) <= {"person", "min_affinity", "stages", "shop_invitation", "read_stage"}
+        require(isinstance(r, dict) and set(r) <= {"person", "min_affinity", "stages", "shop_invitation", "read_stage", "read_affinity"}
                 and name(r.get("person")) and len(r) > 1, where)
         require(type(r.get("min_affinity", 0)) is int, where)
         if "read_stage" in r:
             require(alternative and r["read_stage"] is True and set(conditions) == {"relationship"}
                     and set(r) == {"person", "stages", "read_stage"}, where + " legacy stage read")
+        if "read_affinity" in r:
+            require(not alternative and r["read_affinity"] is True
+                    and set(r) == {"person", "min_affinity", "read_affinity"}
+                    and "all" in conditions and set(conditions) <= {"all", "relationship", "none"},
+                    where + " read affinity after prerequisites")
         if "shop_invitation" in r:
             require(r["shop_invitation"] is True and r["person"] == "daeun"
                     and "min_affinity" in r, where + " shop invitation")
@@ -358,8 +363,13 @@ def validate(table, main):
             < order.index("fourth_year_opening") < order.index("fourth_year_pressures")
             < order.index("late_recovery") < order.index("final_half") < order.index("third_year_returns"),
             "memories and finale recovery must precede Sangchul and Jiyeon returning")
-    require(order.index("third_year_returns") < order.index("late_year_reactions"),
-            "low priority reactions must follow the returning characters")
+    require(order.index("third_year_returns") < order.index("minseo_meetings") < order.index("late_year_reactions"),
+            "Minseo follows returning characters and precedes late reactions")
+    require(0 <= block.find("_hometown_special_arc_id(t, f)")
+            < block.find('STORY_SCHEDULER.pick("minseo_meetings"')
+            < block.find('STORY_SCHEDULER.pick("jiyeon_records"')
+            < block.find("_jiyeon_narrow_room_arc_id(t, f)"),
+            "keep Minseo and then the article between the hometown visit and the narrow room")
     pending_sources = set()
     for var, slot in calls:
         bridge = ""
@@ -447,6 +457,10 @@ def validate(table, main):
                         where + " receipt must gate the whole row")
             for guard in (row["when"], row.get("prefer", {})):
                 for condition in (guard, *guard.get("any_of", [])):
+                    if condition.get("relationship", {}).get("read_affinity"):
+                        require(guard is row["when"] and "read_affinity_first" not in row,
+                                where + " only one cast read")
+                        lazy_cast = True
                     if condition.get("relationship", {}).get("read_stage"):
                         require(condition is guard["any_of"][-1], where + " stage read must come last")
                         lazy_cast = True
@@ -592,6 +606,9 @@ def legacy_pick(rows, state, *, father_passed=None, finale_locked=None, local_pa
             return False
         if not all(state.flags.get(k) for k in c.get("all", [])):
             return False
+        relation = c.get("relationship", {})
+        if relation.get("read_affinity") and state.get_cast_affinity(relation["person"]) < relation["min_affinity"]:
+            return False
         if any(state.flags.get(k) for k in c.get("none", [])):
             return False
         if c.get("unless_w220_reserved") and state.t <= 220 and state.chapter5_general_finale_w220_available(220):
@@ -725,8 +742,8 @@ def legacy_pick(rows, state, *, father_passed=None, finale_locked=None, local_pa
             return False
         if "assets_below" in c and state.nav >= c["assets_below"]:
             return False
-        if "relationship" in c:
-            r = c["relationship"]
+        if relation and not relation.get("read_affinity"):
+            r = relation
             if "stages" in r and state.get_cast_stage(r["person"]) not in r["stages"]:
                 return False
             if "min_affinity" in r and state.get_cast_affinity(r["person"]) < r["min_affinity"]:

@@ -9373,20 +9373,15 @@ func _next_arc_id(
 	var hometown_arc_id := _hometown_special_arc_id(t, f)
 	if hometown_arc_id != "":
 		return hometown_arc_id
-	# 이민서 — Year 4 신규 인물
-	if t >= 145 and not f.get("arc_minseo_01_seen", false):
-		return "arc_minseo_01_meet"
-	if t >= 160 and f.get("arc_minseo_01_seen", false) \
-			and not f.get("arc_minseo_02_seen", false):
-		return "arc_minseo_02_real"
-	# ── 인물망 크로스빔: 지연 ↔ 아버지 — 한도원건설이 아버지 사기 기록에 있다 ──
-	# 진실을 알고(sangchul_truth_known) 지연이 한도원건설 딸임을 안(reveal) 플레이어가
-	# 그 사실을 지연에게 말할지 결정한다. 지연의 편안함의 바닥을 보여주는 자율 비트.
-	if t >= 100 and f.get("arc_sangchul_jiyeon_reveal_seen", false) \
-			and f.get("sangchul_truth_known", false) \
-			and GameState.get_cast_affinity("jiyeon") >= 40 \
-			and not f.get("arc_jiyeon_father_records_seen", false):
-		return "arc_jiyeon_father_records"
+
+	var minseo := STORY_SCHEDULER.pick("minseo_meetings", t, f)
+	if not minseo.is_empty():
+		return minseo
+
+	var records := STORY_SCHEDULER.pick("jiyeon_records", t, f)
+	if not records.is_empty():
+		return records
+
 	# ── 지연 특별 스토리 「좁은 방」 (7-B, Y4 이후 서늘한 계절) ──
 	# 문 앞의 긴 코트가 자연스러운 달에 시작하고, 시작된 밤은 월 경계와 무관하게 마친다.
 	var narrow_room_arc_id := _jiyeon_narrow_room_arc_id(t, f)

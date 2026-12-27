@@ -2,7 +2,7 @@
   {
     "id": "callback_accepted_job_grind_echo",
     "title": "The Bottom Shelf",
-    "description": "A can rolled sideways in the convenience store fridge. The clerk looked over the till and set down an empty box. “There it goes again.”\n\n{name} crouched down. His fingers were a couple of inches short. The customer behind him moved to another line.",
+    "description": "A can rolled sideways in the convenience store fridge. The clerk looked over the till and set down an empty box. “There it goes again. More drinks are coming Friday after next at seven. How am I supposed to push that cart by myself?”\n\n{name} crouched down. His fingers were a couple of inches short. The customer behind him moved to another line.",
     "choices": [
       {
         "text": "Reach in and hand the can to the clerk",

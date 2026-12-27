@@ -3600,6 +3600,27 @@ def _narrative_ja_quantities(event: str, source: str, target: str) -> tuple[str,
     }
     for written, digits in forms.get(event, ()):
         source = source.replace(written, digits)
+    # Keep the number, its sign and its role. A suffix of 十三年前 or
+    # 十四時 must never be accepted as 三年前 or 四時.
+    start = r"(?<![\d.,+−－＋一二三四五六七八九十百千万億〇零-])"
+    if event == "arc_36_reality_check" and "3년 전 세운" in source:
+        target = re.sub(start + "三年前に立てた", "3年前に立てた", target)
+    if event == "arc_jaehyuk_01_reunion" and "3차까지" in source:
+        target = re.sub(start + "三次会まで", "3次会まで", target)
+    if event == "arc_midpoint_reckoning" and "30억까지" in source:
+        source = source.replace("30억까지", "3000000000원까지")
+        target = re.sub(start + r"(?:(?:三十|30)億|3,000,000,000)ウォン", "3000000000ウォン", target)
+    if event == "arc_temptation_01":
+        if "새벽 2시" in source:
+            target = target.replace("午前二時", "午前2時")
+        if "4시 20분까지" in source and "04:20보다" in source:
+            # The same time appears once in speech and once on the alarm.
+            target = re.sub(start + "四時二十分まで", "4時20分まで", target)
+            target = re.sub(start + "四時二十分より", "04:20より", target)
+    if event == "holdem_regular" and source.startswith("만원짜리 한 장"):
+        # Compare the bill denomination, not just the coefficient of 万.
+        source = source.replace("만원짜리", "10000원짜리", 1)
+        target = re.sub(start + r"(?:[一1]万|10,000)ウォン札", "10000ウォン札", target)
     if event == "arc_sangchul_01_meet":
         target = target.replace("保証金1,000万ウォン", "保証金1千万ウォン")
     if event == "arc_y3_ledger_grind":

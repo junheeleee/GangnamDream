@@ -4,6 +4,7 @@ const FAIR := preload("res://systems/SeoulFairPlay.gd")
 const CITY := FAIR.CITY
 const K := CITY.K
 const WORDS := preload("res://locale/seoul_date.json")
+const VISITS := preload("res://systems/MonthVisits.gd")
 const KEY := "seoul_dates"
 const PEOPLE := ["daeun","jiyeon"]
 const COATS := {"daeun":"apricot","jiyeon":"blueHour"}
@@ -112,21 +113,42 @@ static func claim(person: String, at: int, id: String) -> bool:
 	return K._store(next)
 
 
+static func _dates_in_this_run(person: String) -> Dictionary:
+	var book: Variant = GameState.flags.get(KEY)
+	if person not in PEOPLE or not book is Dictionary or not book.get(person) is Dictionary: return {}
+	return book[person]
+
+
+static func _completed_date(row: Variant, week: int, place: int = -1) -> Dictionary:
+	if not row is Dictionary: return {}
+	var i: Variant = row.get("last") if place == -1 else place
+	if not _int(i, 0, CITY.IDS.size() - 1): return {}
+	var pick: Variant = row.get(CITY.IDS[int(i)])
+	if not _int(pick, 0, 1): return {}
+	return {"at":week, "place":int(i), "lead":int(pick)}
+
+
 static func memory(person: String, at: int, place: int = -1) -> Dictionary:
-	var book: Variant=GameState.flags.get(KEY)
-	if person not in PEOPLE or not book is Dictionary: return {}
-	var rows: Variant=book.get(person)
-	if not rows is Dictionary: return {}
+	var rows := _dates_in_this_run(person)
+	if rows.is_empty(): return {}
 	# The last new visit in a month owns that month's echo. Replaying an
 	# earlier board must never replace the first choice on that board.
 	for w in range(mini(240,at-at%4),0,-4):
-		var row: Variant=rows.get(str(w))
-		if not row is Dictionary: continue
-		var i: Variant=row.get("last") if place==-1 else place
-		if not _int(i,0,3): continue
-		var pick: Variant=row.get(CITY.IDS[int(i)])
-		if _int(pick,0,1): return {"at":w,"place":int(i),"lead":int(pick)}
+		var date := _completed_date(rows.get(str(w)), w, place)
+		if not date.is_empty(): return date
 	return {}
+
+
+# Profile sketches can span several lives. Use the dates on the receipts
+# of one partner in this save, including the first dates in older saves.
+static func seasons_this_run(person: String, through_week: int) -> int:
+	var rows := _dates_in_this_run(person)
+	if rows.is_empty(): return 0
+	var mask := 0
+	for at in range(4, mini(through_week, 240) + 1, 4):
+		if not _completed_date(rows.get(str(at)), at).is_empty():
+			mask |= 1 << FAIR.season(at)
+	return mask
 
 
 static func phrase(person: String, row: Dictionary, suffix: String) -> String:
@@ -266,7 +288,7 @@ func commit() -> bool:
 		entry.last=district
 		var had:=flags.has(KEY)
 		flags[KEY]=saved
-		if not SaveManager.autosave():
+		if not VISITS.save_encounter(pid):
 			if had: flags[KEY]=previous
 			else: flags.erase(KEY)
 			return false

@@ -2406,9 +2406,12 @@ def _validate_replay_persistence_source_contract(
             "snapshots[scene_id] = validated.duplicate(true)",
             'candidate["seen_scenes"] = scenes',
             'candidate["scene_replay_snapshots"] = snapshots',
+            "var previous := data",
             "data = candidate",
-            "save_meta()",
+            "if save_meta():",
             "return true",
+            "data = previous",
+            "return false",
         ),
         "autoloads/MetaProgression.gd::get_scene_replay_snapshot": (
             'data.get("scene_replay_snapshots", {})',
@@ -2426,8 +2429,14 @@ def _validate_replay_persistence_source_contract(
             "_validated_generic_scene_replay_snapshot(",
         ),
         "autoloads/MetaProgression.gd::save_meta": (
-            "FileAccess.open(meta_save_path(), FileAccess.WRITE)",
-            "file.store_string(JSON.stringify(data",
+            "var path := meta_save_path()",
+            'var temporary := path + ".pending"',
+            "JSON.stringify(data,",
+            "FileAccess.open(temporary, FileAccess.WRITE)",
+            "file.store_buffer(payload)",
+            "file.get_error() == OK",
+            "FileAccess.get_file_as_bytes(temporary) == payload",
+            "DirAccess.rename_absolute(source, ProjectSettings.globalize_path(path)) == OK",
         ),
         "autoloads/MetaProgression.gd::meta_save_path": (
             "return BUILD_FLAVOR.meta_path()",
@@ -2441,6 +2450,11 @@ def _validate_replay_persistence_source_contract(
         if not all(marker in body for marker in markers):
             errors.append(
                 f"REPLAY_SNAPSHOT: source handoff markers missing at {pointer}")
+        if pointer.endswith("::save_meta") and (
+                "FileAccess.open(meta_save_path(), FileAccess.WRITE)" in body
+                or "FileAccess.open(path, FileAccess.WRITE)" in body
+                or not _markers_are_ordered(body, markers)):
+            errors.append("REPLAY_SNAPSHOT: unsafe write to the current profile")
 
 
 def _markers_are_ordered(body: str, markers: tuple[str, ...]) -> bool:
@@ -18634,6 +18648,18 @@ def self_test(ledger: dict[str, Any], baseline: dict[str, Any]) -> int:
         else:
             SOURCE_TEXT_CACHE[replay_record_pointer] = \
                 prior_replay_record_body
+    cases += 1
+
+    writer = "autoloads/MetaProgression.gd::save_meta"
+    current_writer = _pointer_source_text(writer, {})
+    with patch.dict(SOURCE_TEXT_CACHE, {
+            writer: current_writer + "\nFileAccess.open(path, FileAccess.WRITE)"}):
+        replay_errors = []
+        _validate_replay_persistence_source_contract(
+            replay_proof_fixture, replay_errors, {})
+        if not any("unsafe write to the current profile" in error
+                   for error in replay_errors):
+            raise AssertionError("direct profile truncation mutation passed")
     cases += 1
 
     for field in sorted(ROW_FIELDS):

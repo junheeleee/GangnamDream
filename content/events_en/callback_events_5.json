@@ -40,11 +40,11 @@
     "choices": [
       {
         "text": "\"Good for you. I'm still building up.\"",
-      "result_text": "Sangchul said, 'It's a shame, but being careful isn't wrong.'\n\nIf he had entered then, it would be worth 1.8 times as much now. An arriving train drowned out the call for a moment.\nWhile waiting for the next one, he wrote down what he had protected and what he had missed."
+      "result_text": "Sangchul said, \"It's a shame, but being careful isn't wrong.\"\n\nIf he had put money in that day, it would be worth 1.8 times as much now. A train came in on the opposite side and the call cut out for a moment.\nWhile he waited for the next one, {name} worked out what that money would have become. He wished he hadn't."
       },
       {
         "text": "\"Next one, let's do it together.\"",
-      "result_text": "Sangchul said, 'Sure. There will be another one.'\n\nThe next-train notice appeared as the call ended. This property had passed, but Sangchul's next call remained."
+      "result_text": "\"Sure,\" Sangchul said. \"There'll be another one.\"\n\nWhen the call ended, the sign announced the next train. {name} couldn't tell whether he'd said \"next time for sure\" to be polite or because he meant it."
       }
     ]
   },

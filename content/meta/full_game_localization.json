@@ -68020,8 +68020,8 @@
         "target_sha256": "0c68e29fe6c84c3feda2ac4785b16cb82aba90da236b71d91aafb82014ba87f9"
       },
       "events:callback_sent_money_instead_echo:/description": {
-        "source_sha256": "c944a3e31bcf64dd1e8d0250755358cb7d2ac82209b7bbdcf00d3067c3482488",
-        "target_sha256": "45754aefc11a5f77d2c12a0b90916daea1533194b467dcabe4ac52ec44bc31f8"
+        "source_sha256": "d3f927891a0d272988e0aecdbd53df72a0a09ed4a8165574fded27052ef7d8e9",
+        "target_sha256": "b1993c75c1a4a0c20980366a9df388b4a957e3e1f94a116a1619a8df8a161850"
       },
       "events:callback_sent_money_instead_echo:/title": {
         "source_sha256": "b5e4b752f136da7b5e80b394fc804233305cf45025e5ce8c770ba14e4450884b",
@@ -87212,16 +87212,16 @@
         "target_sha256": "68af4ae94b606115fd3b2a79fa8d39b63f5142bc444cd6b8416a590d8a106846"
       },
       "events:callback_declined_sangchul_deal_echo:/choices/0/result_text": {
-        "source_sha256": "7554b11580efa13369d9865e6277c85f4626739d5ffcff373ed7b10a0f38e5cc",
-        "target_sha256": "f68d73a41acb18880c4c1ef5da1f1dbb0a1552ea1b3c2182078ab190814fe3d0"
+        "source_sha256": "746af54b2a6a8599897daba8f0d16362c6e370a5d1cf997eb597fc631a758621",
+        "target_sha256": "4d0965a9f93591a425aa3c9fda9691305b35f2755325e6d75b1553fb22f8f8cc"
       },
       "events:callback_declined_sangchul_deal_echo:/choices/0/text": {
         "source_sha256": "67f68465dd4a7f2c2e80944f9483fbe9c852b4cf17af637685c8fc1ac3f061d8",
         "target_sha256": "f775f54249664289d804fb6cdff7e72b966f9dccbca8db0186c8f9e84ed53b1f"
       },
       "events:callback_declined_sangchul_deal_echo:/choices/1/result_text": {
-        "source_sha256": "1d38902ea823b09278f9b9c086a544b075d01426189b2eb2103131a7f35986e9",
-        "target_sha256": "e5fbaaeb6d26e77a8f4025fd66ae5b8bf474493cef327d0c22b263b7a6446c10"
+        "source_sha256": "bcefdb994917a1ef0cf35c20c9fdc77c1a97ec1fd47fc2776d066d1a09096b65",
+        "target_sha256": "f3bd4440bf6e81d72f6124eb0a9d64997b7d970c3b854a88ba55634286afa1dd"
       },
       "events:callback_declined_sangchul_deal_echo:/choices/1/text": {
         "source_sha256": "2a6e521c76bc9b58873943a6b6700685e137271e3833da8b6c2792c275a9ca14",
@@ -89164,24 +89164,24 @@
         "target_sha256": "aa82770eaf44772e153c56eaf829d02316bc5415f5c407162fae150948bdbeb4"
       },
       "events:callback_pride_motive_check:/choices/0/result_text": {
-        "source_sha256": "954ed50fbd66bf0bfe6a1b8612db67c1845170e9aaff4766c4293dfd47a93256",
-        "target_sha256": "5ae44a9ec52e655dab0fd33eec6cda163b5b529ead799972aa6899c0ecf17359"
+        "source_sha256": "292acbc2fbb89edbb4b1d1441ec06752caadd058c081df2202fb7cc95cb2ac34",
+        "target_sha256": "4a493b3102eaf98dc44c6083f6a0142485e12af491a8321d451b5b7cc440e20c"
       },
       "events:callback_pride_motive_check:/choices/0/text": {
-        "source_sha256": "3700ecd14c11ca82040a9662eee38278bd67e8c64ab69d972e8b352db1160bf1",
-        "target_sha256": "2274602190e807026addaf3343cb278a5b32523db4f7e12da5d526a148633ab3"
+        "source_sha256": "584c02264fa6ac259737ba7b4dd707d284d1847462c5ec71cdb3fe6aed900e77",
+        "target_sha256": "28a35d33d99a04ebd61942404f0157f3925033820b9deb4ab4f5a46f06eab920"
       },
       "events:callback_pride_motive_check:/choices/1/result_text": {
-        "source_sha256": "86433b2ba9c3eca80851f3fe6be74799da6a766ba7ac7a28ad3e00550fca58f5",
-        "target_sha256": "b468e6ff08b1f6d29949a3911a6c5e9dbd6e2ae2efe2cf9f2dcef3f16af3489d"
+        "source_sha256": "b8ebb9caa48ecf8c23716e69c733579873b7e49b7cbbe412a9846f962d4bb68f",
+        "target_sha256": "27e12fd909185e443531eea92dbdd18dbb9e01c1fd18a6fe6b8d6e532e7bbea5"
       },
       "events:callback_pride_motive_check:/choices/1/text": {
         "source_sha256": "e5d11eafee0a88ccc2a3b744ba94f3bb82196aa4a08f2fa1c08ee8a3b60e1e3a",
         "target_sha256": "ea5ad08393799974f566038be7b124a025070d96d4ff874c00f115969053be0c"
       },
       "events:callback_pride_motive_check:/description": {
-        "source_sha256": "561a8acfeeb0a22b10531631b2c38a4465db132e15f547dfad3ab19efaca93f3",
-        "target_sha256": "15b11fc909ac7b071f3c037784b1f50e474498f70a52009fb87a6132065eb5ea"
+        "source_sha256": "3d1fa09d8bfacd55b76a4dcce01ded616ba15c4c746b057405c30f592b8e8310",
+        "target_sha256": "2763ed4a4a391ecb9f4de8072f9256ef1fbe307699c552074f13465427e70fdb"
       },
       "events:callback_pride_motive_check:/title": {
         "source_sha256": "e2f588276c2c9488b1130dd0e9493b2c83c7fca75fc0f711077ce924ecace657",
@@ -93404,8 +93404,8 @@
         "target_sha256": "6ce2fa003cb735024577cca7e03824081ef6198cf5b9b638300b02123529a2a0"
       },
       "events:callback_jaehyuk_exploited_echo:/choices/0/result_text": {
-        "source_sha256": "640ac3d749a2bf1fc6091ee4436ff4e7f9afd0eb616210ea1a677c8a17723984",
-        "target_sha256": "93c9888aad4b6f0a70b1167a33f06804494d19e13ac9d727fd8ae0a9c5a7044b"
+        "source_sha256": "bb7e1639e21b1076396e190c2a3a9934d1c53a31d5125828bc19428508e0a781",
+        "target_sha256": "2d0e91ae36bd6c4cd2e9c73399118ddd1733cbba5edde4ec7fd0830ba8487016"
       },
       "events:callback_jaehyuk_exploited_echo:/choices/0/text": {
         "source_sha256": "151ad6a0828d7a542095211540bb014a3486dc45bb7626d36d0e3d7846ec80ee",
@@ -93884,8 +93884,8 @@
         "target_sha256": "a444bba68f60c7d21127cc1d52755ca51b4e60177871ab23cad4851928114f57"
       },
       "events:callback_escaped_dirty_money_echo:/choices/0/result_text": {
-        "source_sha256": "02fce26743ff696516f60daebd2b1e875c7edf20205506bce073dd4d554a16ba",
-        "target_sha256": "2e1f59785352e019ed4ee1e41da81c3c3a41ecc175ac9c8e0a3599a415fcc87d"
+        "source_sha256": "bc6b1b6208eb91383a48f2e555400143760784c5596cafc5d442888068532b0e",
+        "target_sha256": "ed52eaededb4e613747310e38544162380b3f9a3fba6257051d3879f2d49cdf0"
       },
       "events:callback_escaped_dirty_money_echo:/choices/0/text": {
         "source_sha256": "003c9de2611681289cf1e6a1a33c0c23beebbf766cc16586dbeeeb38d8a3dd06",
@@ -93896,8 +93896,8 @@
         "target_sha256": "1b03096d5f7c8d43d91eaa489f549fe6516c883b6fba16e8d5fb35f167ff7ffe"
       },
       "events:callback_escaped_dirty_money_echo:/choices/1/text": {
-        "source_sha256": "2f836804360c6b61ff584a08f2fa0fb64727465ceb3734b64f333fbd3cc8f4ee",
-        "target_sha256": "48c9d5e8e7abe5acc66c7afb34c39fe3a4133f2779efccf036ed1cce66ab84fa"
+        "source_sha256": "977137f16b547d6cfc9a06ecca8f2126322807e705648a55ba091611b0bffc84",
+        "target_sha256": "6f61e7b6ab9eff67afea77f9f05dd6b644e55a4ac1c12d0b51f4666491bc62a9"
       },
       "events:callback_escaped_dirty_money_echo:/description": {
         "source_sha256": "8008491fb6508fb80545ad18c11f2a58b06a1f39515471af98b2b22d5ecee21f",
@@ -95944,8 +95944,8 @@
         "target_sha256": "46818337dc5b12c81a29a19dc334f1eecd752b98c756c0821eca8fdb1b4da24c"
       },
       "events:callback_hyunsu_comforted_echo:/choices/0/text": {
-        "source_sha256": "66405477ff2b6eaca9e193c348f24d5d6a5697d889282657640552579e787fae",
-        "target_sha256": "9057e44fee51b56a198f8f1e51205298d09d8dc8f45ce541df0673a7cc8bc035"
+        "source_sha256": "354e35faf8682f15ab2ae43483abd8209c2ba0bcf2b3f762516164caffefb474",
+        "target_sha256": "99f54c0e58658d652687a2bc3f2e5d2ffa4676b3fee633f7c7601a56c76900cb"
       },
       "events:callback_hyunsu_comforted_echo:/choices/1/result_text": {
         "source_sha256": "f69a9d275b0bd5b3d0f425570770e1ac9a7b2803d55d8129272ad17635f3d278",
@@ -96796,8 +96796,8 @@
         "target_sha256": "b9e8fae944a44e0d2277f5446bba6f83d12a681e6213c99793edf751f2621487"
       },
       "events:callback_accepted_job_grind_echo:/description": {
-        "source_sha256": "71e3fcc5a73f853d69747d14126b916274209cd3569cc266c64c7cd3c3bc70bf",
-        "target_sha256": "d8facdd9c5afe5da3757796c51d8de6b7864880a95ac2c0319ef211b604845de"
+        "source_sha256": "48601abd4978eb2a4aab022ef4e5183ee302a6fe5c3e8efdd345ab628823d368",
+        "target_sha256": "8c7d5afc4274c52ce16986b3e0eb37beafef535d3a6516af47e037def2b7f974"
       },
       "events:callback_accepted_job_grind_echo:/title": {
         "source_sha256": "0c37735aee0b0103eae9c5ee0acfa64ab4dabbb22f4b5ce57954ed80ee215f18",
@@ -99636,8 +99636,8 @@
         "target_sha256": "548b9f0523d924bff7dab015fa206ce7761ee904ce885d7073dc2920fc123963"
       },
       "events:callback_rejected_rescue_job_echo:/choices/0/result_text": {
-        "source_sha256": "140b82e65293811c2f45ff6c4f6227049bed0abfb99e72215a99c922781a8b2c",
-        "target_sha256": "3f4ca27241a64d6b54993bdeb9ca7e28437d24a91a7495c09080328bfc0dfd9c"
+        "source_sha256": "cb70acb4f94648e536fa1ffda9dd5e8c49fd438bf995e93ecb9f9132a8737039",
+        "target_sha256": "c636f670d8b4503fc56dcbbd1d1cefc91cf5f5e5ed48c48cf07e682237bffa00"
       },
       "events:callback_rejected_rescue_job_echo:/choices/0/text": {
         "source_sha256": "fe197ae449430591ece9522b8e5735310719afc5d15975aea93ad377e2e00770",
@@ -99648,12 +99648,12 @@
         "target_sha256": "9b1f78b71ce226de1173d21d4321213e2d5c11b946e2d82d01f1b01927c1df23"
       },
       "events:callback_rejected_rescue_job_echo:/choices/1/text": {
-        "source_sha256": "dd3848a38aec3c7f2e075a276f0cfc20b05fd4f947b9dad374b44a0db197cd58",
-        "target_sha256": "ae8672a0235d5b7db00e84691bce5687e87f260016087a780c98cd73d914395b"
+        "source_sha256": "a1a4f99b8592d3a1fcb010883373a699eb1fd89fe81d549c6c6a67df9dd9e3b0",
+        "target_sha256": "507786923bfd84d6d0dbd5441798480cdc81cfdf4b710f1e05ee69d4e8bb7999"
       },
       "events:callback_rejected_rescue_job_echo:/description": {
-        "source_sha256": "8b998e3a3ed34d41026cd6bc6c63787a0c59f463751c37c41a24ee9ecb4affbf",
-        "target_sha256": "2d5c9eb3a91a3be3935d2029df4565e17630d9f7dcdba6a3dc76c6373a3e044c"
+        "source_sha256": "f017078eacda155f7e2b4b53f4d1a316bb879b3750cc6e4ee9a729e9e07d6fc4",
+        "target_sha256": "8705a75f8429710cbf158c2655ed46143a0745503dd0ea8c93ad8e908d8f358f"
       },
       "events:callback_rejected_rescue_job_echo:/title": {
         "source_sha256": "6b85674cb5a83e3ab6757e0440f8c0691c0193ed06ff71d1d0dd9abb797448c7",
@@ -103357,7 +103357,7 @@
       },
       "events:holdem_read_people:/choices/0/result_text": {
         "source_sha256": "341434365234e2834b168a076e64db46da680a7168b4dbed551d02d61934d987",
-        "target_sha256": "d7fdb0db99ed665e8a65f3eca6db9635e87d7c7552116c8e258ecf2c7acd1018"
+        "target_sha256": "50fd1ca602faa923892246cddf5bbca33c48c7cd308ed406604fe6b7d86f0819"
       },
       "events:holdem_read_people:/choices/0/text": {
         "source_sha256": "aea4f1559f9a9be6a5de10effe0e9bcc41aebe0a93b23d0ebfa4fa7855448c35",
@@ -103373,7 +103373,7 @@
       },
       "events:holdem_read_people:/description": {
         "source_sha256": "89094d28410712dd0cc07e2ad0515794cfe323dd4a11c96ccd27b902d03d2b2f",
-        "target_sha256": "4666f9d193d0cee204acbc84737aca893e5b4c20d295b6933bfff0a7469805a9"
+        "target_sha256": "1fc3318761c64ba5e94f24e2b7913e64287e23e7c085e6a126e5c091e7496e76"
       },
       "events:holdem_read_people:/title": {
         "source_sha256": "83aab1d49f9f4933d9c9c86508e28d2c4b5055e84afad2c4b7510eaea941bc07",
@@ -110569,7 +110569,7 @@
       },
       "events:arc_first_real_win:/choices/2/text": {
         "source_sha256": "b084265fbc76d0c4d02ed4424acb9ebb4eceded02c2f400dc34fb11271bd847a",
-        "target_sha256": "53e374ec2f7557e051d6007860f1b454c6eadc304f14309ba8efd92fa1eb98d4"
+        "target_sha256": "1ea40252ac8e5e3ef3bdb57fb008f97fa5b36d37d3c2ca70a70dd0df96a0bc9c"
       },
       "events:arc_first_real_win:/description": {
         "source_sha256": "9673cc36dbb3d4a3c64a5b1ca66d9ab65eb7b4a2236e3b5c9816e736e6e25b44",
@@ -110601,7 +110601,7 @@
       },
       "events:arc_first_real_win_father_passed:/choices/2/text": {
         "source_sha256": "b084265fbc76d0c4d02ed4424acb9ebb4eceded02c2f400dc34fb11271bd847a",
-        "target_sha256": "53e374ec2f7557e051d6007860f1b454c6eadc304f14309ba8efd92fa1eb98d4"
+        "target_sha256": "1ea40252ac8e5e3ef3bdb57fb008f97fa5b36d37d3c2ca70a70dd0df96a0bc9c"
       },
       "events:arc_first_real_win_father_passed:/description": {
         "source_sha256": "9673cc36dbb3d4a3c64a5b1ca66d9ab65eb7b4a2236e3b5c9816e736e6e25b44",
@@ -114991,10 +114991,6 @@
         "source_sha256": "796117175fec81f6bae5513b495494824a8b3d0ccdae779eb272d115a31b60a7",
         "target_sha256": "50a62be41535ffdfef37b6962cde9c5e9e3b1c35a52d779f8795d172dbe8ffb0"
       },
-      "ui:아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.:/아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.": {
-        "source_sha256": "b74ae216b3d96058e4cf6bb44f74f356e3ac514da09c311a7a9763c4ff958245",
-        "target_sha256": "03f7e09467e03a1bfb863d3d77caedaa4661a333a56c55f3cdf7ada54acf6a19"
-      },
       "ui:아버지가 떠난 후 창원에 한 번 내려갔다. 아무것도 없는 방에 한참 앉아 있었다.:/아버지가 떠난 후 창원에 한 번 내려갔다. 아무것도 없는 방에 한참 앉아 있었다.": {
         "source_sha256": "b30f5cd8456a6b3659cff90e3a79ec3bbbecbdf3e9b7de407517296e08f97a55",
         "target_sha256": "fa0e56e43e8e3a1bd4ebbf510e9e8cb95ad83ad805d1ec2d925b426b59536907"
@@ -118659,29 +118655,9 @@
         "source_sha256": "a81d557b1436af3038657f7ec5f0da7df6aab649629b90818f551d5606a8d157",
         "target_sha256": "e30465a5be093f142d4183376c1ad7c9ec1395c5582cb6ef998b743e09705bc6"
       },
-      "ui:아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.:/아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.": {
-        "source_sha256": "f67a939a9e252ef2b7062a69c374a9b2d36d580f93db994f0691c2f8555fdea5",
-        "target_sha256": "5ad74892485772a0a48f397ecfe75aaae7378bae53a52a4029d44b1b0db5ccd2"
-      },
-      "ui:다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.:/다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.": {
-        "source_sha256": "c24b75c6928d1a83f3fa962c2bc96caccd87c1bfdec1bbeb55a462744156ec7a",
-        "target_sha256": "c987945e96b1a4ec35b12953690c0cc7b72bb1625a688e1bd8378c8061098558"
-      },
       "ui:다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.:/다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.": {
         "source_sha256": "e5112d1b8ca3dcd7206b83fbe01572f53d9decf4713e2c72151ba51ab2fa7e8e",
         "target_sha256": "bd822135ce2137d4d4f37425e2011058f503de834d5e014f1bf11deee296b521"
-      },
-      "ui:민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.:/민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.": {
-        "source_sha256": "d974e9c835fbae57948eaafc6bce262aeee83e1abd13393ad84324ea75996bb7",
-        "target_sha256": "12f031c2605ef4d01808923c09429102ae1ba3e6b8f909db23614a383bb43ee3"
-      },
-      "ui:민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.:/민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.": {
-        "source_sha256": "1d74bd2e6d2966e2c8a8b01323ac1f1b5b694542ee066be9833241a5480cdd6e",
-        "target_sha256": "452a9d458f0095563679a6abcc80a517d978668e89d3454c7241839490130042"
-      },
-      "ui:민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
-        "source_sha256": "d4cd1b55a18f0e23596c000e24131274d051f913845bb4c179f98af0ab904f52",
-        "target_sha256": "c28adca4c450182b6d27b24ca0cd4a13c168ebcb7b21c46954325eab92c08251"
       },
       "events:arc_jiyeon_01_crash:/choices/1/result_text": {
         "source_sha256": "729e0a2836d0005979fa302db7e08e5bb623241dd169c328658dfb07533def83",
@@ -119798,6 +119774,30 @@
       "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_sangchul_deduction_seen&arc_opp_jiyeon_seen": {
         "source_sha256": "43faceed76abd54d2ef96482cce12ce53c8a8d4ff105bca884c6ed55c077654e",
         "target_sha256": "e0be208ef2a9337e3bb7e719ab5d72bf926b994051d4cd7664b5fae47351b94e"
+      },
+      "ui:아버지는 {name}의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.:/아버지는 {name}의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.": {
+        "source_sha256": "2536daed80289afaf13c74f7e0be88e8ae36d6ee080c93cee5790836ae3af64f",
+        "target_sha256": "28f5ecb75f1cafcc3815780b2a746447b180802f67b0d641c81c1e874b7d3528"
+      },
+      "ui:아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 {name}이 먼저 여쭤봤다.:/아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 {name}이 먼저 여쭤봤다.": {
+        "source_sha256": "dd31e37a83b7d4d38d38bd4b1bdbfee83355839985bf6e1b04e292b350a7c727",
+        "target_sha256": "dd0e2d2b1e5b3a32d06be4f4e5d616f1c9c03f41d9f0aab94a3399a1cd5fde9a"
+      },
+      "ui:다은이 “다음엔 제가 살게요”라고 문자를 보냈다. {name}은 “그럼 내일은 어때요?” 하고 답장을 보냈다.:/다은이 “다음엔 제가 살게요”라고 문자를 보냈다. {name}은 “그럼 내일은 어때요?” 하고 답장을 보냈다.": {
+        "source_sha256": "a174cccdcb62254d2034af2f05834c7fe080018d07106f567e7d311cdbb9c041",
+        "target_sha256": "c6117026f1e6b3dc6ec6312b0623dbab76f2b02f287698efb231104f0847b5bc"
+      },
+      "ui:{name}과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.:/{name}과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.": {
+        "source_sha256": "88a08b551b5d68b19b321c5c43896262e3c3bf2709a0fb372cae5ee0b797a4ad",
+        "target_sha256": "9577429b0718c5c5739ba9ed85563b89e1325c92a49e6ffbcc0823638ade7161"
+      },
+      "ui:{name}은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.:/{name}은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.": {
+        "source_sha256": "14aa717f0ce802e0d82e49894336a84c8992da0f359db4904679107b1b32bd41",
+        "target_sha256": "da314b0c06d755b7c223175aeb84b7994cb1333735a06198d1819155938f9ccc"
+      },
+      "ui:{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
+        "source_sha256": "e59767b433c9a5f81786a96174308488aa3e9b42f1555d7a31cfb4949bac8e5b",
+        "target_sha256": "c55d25e9803d1ea79da569c1f8ff8d83fbdd1121a3aa65faef9a545126e192c6"
       }
     },
     "zh-CN": {
@@ -125486,8 +125486,8 @@
         "target_sha256": "f71b19db91b33fb937b41caf75e21ab16846eaec7dab7145e75b19dcf0d9ff46"
       },
       "events:callback_sent_money_instead_echo:/description": {
-        "source_sha256": "c944a3e31bcf64dd1e8d0250755358cb7d2ac82209b7bbdcf00d3067c3482488",
-        "target_sha256": "15d6166014a355f4036cb6e7da366ce55510f54b76ece5457881eaf52d400573"
+        "source_sha256": "d3f927891a0d272988e0aecdbd53df72a0a09ed4a8165574fded27052ef7d8e9",
+        "target_sha256": "9925026e041faed2aea8978907d11f8e72da2755ff4cc7ff76a99b75ded9c07b"
       },
       "events:callback_sent_money_instead_echo:/title": {
         "source_sha256": "b5e4b752f136da7b5e80b394fc804233305cf45025e5ce8c770ba14e4450884b",
@@ -144678,16 +144678,16 @@
         "target_sha256": "7470c6f2a264b30e1f71a1d6b446e56894fedbf8cbb9f2fa91097273f9f08f05"
       },
       "events:callback_declined_sangchul_deal_echo:/choices/0/result_text": {
-        "source_sha256": "7554b11580efa13369d9865e6277c85f4626739d5ffcff373ed7b10a0f38e5cc",
-        "target_sha256": "70b05696895097830798d33098906da3ac3a3582859c605f53669f241f968e7f"
+        "source_sha256": "746af54b2a6a8599897daba8f0d16362c6e370a5d1cf997eb597fc631a758621",
+        "target_sha256": "4427dcbafef50b28eaac379c0b2737e5b09089ffefebf64614473bb6bc4645d4"
       },
       "events:callback_declined_sangchul_deal_echo:/choices/0/text": {
         "source_sha256": "67f68465dd4a7f2c2e80944f9483fbe9c852b4cf17af637685c8fc1ac3f061d8",
         "target_sha256": "534cd7a6005d12a8e90bb5404b49f35b30f2ad3e6f3cc82fa979ec2c7de2b360"
       },
       "events:callback_declined_sangchul_deal_echo:/choices/1/result_text": {
-        "source_sha256": "1d38902ea823b09278f9b9c086a544b075d01426189b2eb2103131a7f35986e9",
-        "target_sha256": "b0059720dc25d1df0076f9d71c3a4889b705bfec64b774e445917c2cef922897"
+        "source_sha256": "bcefdb994917a1ef0cf35c20c9fdc77c1a97ec1fd47fc2776d066d1a09096b65",
+        "target_sha256": "1b9ed141950406bf6b6e9955d14f5c0b5e7dfe0030abbf0a6eb0c052626b4c0c"
       },
       "events:callback_declined_sangchul_deal_echo:/choices/1/text": {
         "source_sha256": "2a6e521c76bc9b58873943a6b6700685e137271e3833da8b6c2792c275a9ca14",
@@ -146630,24 +146630,24 @@
         "target_sha256": "d16d897ee00a493a5504693dd9bc489e96155c7e1dda99d3415e0001fc2bbf2e"
       },
       "events:callback_pride_motive_check:/choices/0/result_text": {
-        "source_sha256": "954ed50fbd66bf0bfe6a1b8612db67c1845170e9aaff4766c4293dfd47a93256",
-        "target_sha256": "73c21847aa8688e4a3ec9b81394fcd89ce83580fc846105a65643b0f6f3b1410"
+        "source_sha256": "292acbc2fbb89edbb4b1d1441ec06752caadd058c081df2202fb7cc95cb2ac34",
+        "target_sha256": "ddb97ed98e13bbd29023a71ca1d0f6cde9432cc65cfa49d893bb93e15ba505b2"
       },
       "events:callback_pride_motive_check:/choices/0/text": {
-        "source_sha256": "3700ecd14c11ca82040a9662eee38278bd67e8c64ab69d972e8b352db1160bf1",
-        "target_sha256": "7b9897f03e057eb96af61fb4dcd496b06fe46e31cbf1b65f504a0f315787658a"
+        "source_sha256": "584c02264fa6ac259737ba7b4dd707d284d1847462c5ec71cdb3fe6aed900e77",
+        "target_sha256": "71a6bbad96db12b7c1e317f0f5d8220742e698175ed4f549412c0c71e9b98811"
       },
       "events:callback_pride_motive_check:/choices/1/result_text": {
-        "source_sha256": "86433b2ba9c3eca80851f3fe6be74799da6a766ba7ac7a28ad3e00550fca58f5",
-        "target_sha256": "7251ec4e54ee7f296531edd1f7a5ef53842b3a090654ee32332f7d66cfeeca06"
+        "source_sha256": "b8ebb9caa48ecf8c23716e69c733579873b7e49b7cbbe412a9846f962d4bb68f",
+        "target_sha256": "de0576f152a9db976dea8ffd059c87a3aff38d47aa78d5cfbdcb64318b95691a"
       },
       "events:callback_pride_motive_check:/choices/1/text": {
         "source_sha256": "e5d11eafee0a88ccc2a3b744ba94f3bb82196aa4a08f2fa1c08ee8a3b60e1e3a",
         "target_sha256": "b5040b83163d2e71ec5ae2585cbf4454522a9ce934f80d477d1b084e0366e8f2"
       },
       "events:callback_pride_motive_check:/description": {
-        "source_sha256": "561a8acfeeb0a22b10531631b2c38a4465db132e15f547dfad3ab19efaca93f3",
-        "target_sha256": "f8d205fba7cde8eead6039d18ecb24a1b7bb37ef0b74e1010dc846cc4d19c4be"
+        "source_sha256": "3d1fa09d8bfacd55b76a4dcce01ded616ba15c4c746b057405c30f592b8e8310",
+        "target_sha256": "2568ecc2af9f213327abbb80104eac5030f58e719f1d02036c1cc9c0242c8bfa"
       },
       "events:callback_pride_motive_check:/title": {
         "source_sha256": "e2f588276c2c9488b1130dd0e9493b2c83c7fca75fc0f711077ce924ecace657",
@@ -150870,8 +150870,8 @@
         "target_sha256": "0507f5a459ee6a92c2512db83e233bab6dd8ba4f12c7db491c15dd8d28183d7a"
       },
       "events:callback_jaehyuk_exploited_echo:/choices/0/result_text": {
-        "source_sha256": "640ac3d749a2bf1fc6091ee4436ff4e7f9afd0eb616210ea1a677c8a17723984",
-        "target_sha256": "73acb17e263dcab447d940a5f406573c786c0defa4d60837cabcbfaccd28e29e"
+        "source_sha256": "bb7e1639e21b1076396e190c2a3a9934d1c53a31d5125828bc19428508e0a781",
+        "target_sha256": "8559f3e530c6179dcab6e2ac06b8996deea53e964badeb14498bd41ff2c2ffe9"
       },
       "events:callback_jaehyuk_exploited_echo:/choices/0/text": {
         "source_sha256": "151ad6a0828d7a542095211540bb014a3486dc45bb7626d36d0e3d7846ec80ee",
@@ -151350,8 +151350,8 @@
         "target_sha256": "f8fb6980ab8ee9e7c22a14804e1fe09d5c171ccf5c16fa31c6337ffb549e2b4c"
       },
       "events:callback_escaped_dirty_money_echo:/choices/0/result_text": {
-        "source_sha256": "02fce26743ff696516f60daebd2b1e875c7edf20205506bce073dd4d554a16ba",
-        "target_sha256": "68d1a861f93628d50b6e95506ec20bc1c2e3e4d385d244430383321cd3ea458f"
+        "source_sha256": "bc6b1b6208eb91383a48f2e555400143760784c5596cafc5d442888068532b0e",
+        "target_sha256": "72bb489d9a9dd4f896384c19defccd20cd83a30965451e8ca80615f410676e9a"
       },
       "events:callback_escaped_dirty_money_echo:/choices/0/text": {
         "source_sha256": "003c9de2611681289cf1e6a1a33c0c23beebbf766cc16586dbeeeb38d8a3dd06",
@@ -151362,8 +151362,8 @@
         "target_sha256": "52adb96b929a8e95bd692cdd05135ab2ff664f9b28a809bdd11add0e1868ccce"
       },
       "events:callback_escaped_dirty_money_echo:/choices/1/text": {
-        "source_sha256": "2f836804360c6b61ff584a08f2fa0fb64727465ceb3734b64f333fbd3cc8f4ee",
-        "target_sha256": "8134cb3738aa81ae90b37dec8d0580b9884d3a7a645ed62dfbc0ba1dd3908e48"
+        "source_sha256": "977137f16b547d6cfc9a06ecca8f2126322807e705648a55ba091611b0bffc84",
+        "target_sha256": "fc864e5d3ef996ba86e79404d82a3410cea6ec067877f2b1a527d5069203c7d4"
       },
       "events:callback_escaped_dirty_money_echo:/description": {
         "source_sha256": "8008491fb6508fb80545ad18c11f2a58b06a1f39515471af98b2b22d5ecee21f",
@@ -153410,8 +153410,8 @@
         "target_sha256": "f9913f186aef7e81b86cf50253ef2b2463c68e905557e1a2b5a6b1b96d8b424b"
       },
       "events:callback_hyunsu_comforted_echo:/choices/0/text": {
-        "source_sha256": "66405477ff2b6eaca9e193c348f24d5d6a5697d889282657640552579e787fae",
-        "target_sha256": "8bbd75194084c0435de0dc1e703d24849fa44dbb442422a35f457f354c19ec1d"
+        "source_sha256": "354e35faf8682f15ab2ae43483abd8209c2ba0bcf2b3f762516164caffefb474",
+        "target_sha256": "3466232108ee37d24847b19198147e96d69823a93703c99b606d291602a2a6da"
       },
       "events:callback_hyunsu_comforted_echo:/choices/1/result_text": {
         "source_sha256": "f69a9d275b0bd5b3d0f425570770e1ac9a7b2803d55d8129272ad17635f3d278",
@@ -154262,8 +154262,8 @@
         "target_sha256": "a99c470c9c4feebff0567ef55214f670e42de8c8f73c8d9b510b435bd4753970"
       },
       "events:callback_accepted_job_grind_echo:/description": {
-        "source_sha256": "71e3fcc5a73f853d69747d14126b916274209cd3569cc266c64c7cd3c3bc70bf",
-        "target_sha256": "733ea59c5775d5b3d429cc55509cbb822580d3ba16a58a27e55d8ce628817293"
+        "source_sha256": "48601abd4978eb2a4aab022ef4e5183ee302a6fe5c3e8efdd345ab628823d368",
+        "target_sha256": "9b1d9b0cf3165bb21d95bb5d80fd8ac72fc42f153db48fd6d1c7902f9870d9cc"
       },
       "events:callback_accepted_job_grind_echo:/title": {
         "source_sha256": "0c37735aee0b0103eae9c5ee0acfa64ab4dabbb22f4b5ce57954ed80ee215f18",
@@ -157102,8 +157102,8 @@
         "target_sha256": "319f7ae58f77eb9fdd6298ff0694d4a1200d65765b86d7754f0a5a94996334e6"
       },
       "events:callback_rejected_rescue_job_echo:/choices/0/result_text": {
-        "source_sha256": "140b82e65293811c2f45ff6c4f6227049bed0abfb99e72215a99c922781a8b2c",
-        "target_sha256": "797a015412637f368b6ad334148f3e962319493b76a81b6cf0b0e3dccf174fa0"
+        "source_sha256": "cb70acb4f94648e536fa1ffda9dd5e8c49fd438bf995e93ecb9f9132a8737039",
+        "target_sha256": "2e152dc34ca985aa97fced7200632743df8958a5c5454d8407fb19b3c292ae8b"
       },
       "events:callback_rejected_rescue_job_echo:/choices/0/text": {
         "source_sha256": "fe197ae449430591ece9522b8e5735310719afc5d15975aea93ad377e2e00770",
@@ -157114,12 +157114,12 @@
         "target_sha256": "ebd90d477ebcae5e9db5d9a5c08f7a735206fb12277517ffcfcd5f08a03cb958"
       },
       "events:callback_rejected_rescue_job_echo:/choices/1/text": {
-        "source_sha256": "dd3848a38aec3c7f2e075a276f0cfc20b05fd4f947b9dad374b44a0db197cd58",
-        "target_sha256": "54f3577d1dec61553319f696f7911846948953212b60aed92ad33e40d205e21c"
+        "source_sha256": "a1a4f99b8592d3a1fcb010883373a699eb1fd89fe81d549c6c6a67df9dd9e3b0",
+        "target_sha256": "0230b6a6b99f929cefd8f5ae03d5fc50a7b8b1e372ca697f12f91239aece6f66"
       },
       "events:callback_rejected_rescue_job_echo:/description": {
-        "source_sha256": "8b998e3a3ed34d41026cd6bc6c63787a0c59f463751c37c41a24ee9ecb4affbf",
-        "target_sha256": "bf0578651d1428ddff6b43c743b4383aae30b27b85cdbb7bd6e25fbd32f693e9"
+        "source_sha256": "f017078eacda155f7e2b4b53f4d1a316bb879b3750cc6e4ee9a729e9e07d6fc4",
+        "target_sha256": "1589b20d220adcec613bda1b9e564a0444482000e5314f6ce0d92f5e142f9bde"
       },
       "events:callback_rejected_rescue_job_echo:/title": {
         "source_sha256": "6b85674cb5a83e3ab6757e0440f8c0691c0193ed06ff71d1d0dd9abb797448c7",
@@ -160823,7 +160823,7 @@
       },
       "events:holdem_read_people:/choices/0/result_text": {
         "source_sha256": "341434365234e2834b168a076e64db46da680a7168b4dbed551d02d61934d987",
-        "target_sha256": "ea0a76817a6ff4c92c11065a59c9306b64deac435238474b4e1715f36403bf8f"
+        "target_sha256": "1f1bf35c4c105a2989b6957a88f5c6f521ce2d76d9d5639b73bfa94b0a8b867f"
       },
       "events:holdem_read_people:/choices/0/text": {
         "source_sha256": "aea4f1559f9a9be6a5de10effe0e9bcc41aebe0a93b23d0ebfa4fa7855448c35",
@@ -160839,7 +160839,7 @@
       },
       "events:holdem_read_people:/description": {
         "source_sha256": "89094d28410712dd0cc07e2ad0515794cfe323dd4a11c96ccd27b902d03d2b2f",
-        "target_sha256": "6c3eff794310f901bcd431bddbe8f766fa5ef49a50d13c416be2e07d0a1948a4"
+        "target_sha256": "4b00190920d235bc81d6e54f2b9281d4f383515322bb3b0a35f5944a5cc6522c"
       },
       "events:holdem_read_people:/title": {
         "source_sha256": "83aab1d49f9f4933d9c9c86508e28d2c4b5055e84afad2c4b7510eaea941bc07",
@@ -166075,7 +166075,7 @@
       },
       "events:arc_jiyeon_03b_lunch:/choices/1/result_text": {
         "source_sha256": "7dee08dcdc4be209004985bacb947a455f50bc26291b57ed438ce1e349267a31",
-        "target_sha256": "3e7897f624503fd0dd94427974f00235e38fa579a3a21b8f7d7d55411d50122e"
+        "target_sha256": "b222373cf0df2122920c66c4cee38ce3922da060156f5a29d950c681b1fa7693"
       },
       "events:arc_jiyeon_03b_lunch:/choices/1/text": {
         "source_sha256": "6ad7d33bd4a58f9d4e53ecde2ce0fd3f6030affbe2b1a263848ea9328558a445",
@@ -168043,7 +168043,7 @@
       },
       "events:arc_first_real_win:/choices/2/text": {
         "source_sha256": "b084265fbc76d0c4d02ed4424acb9ebb4eceded02c2f400dc34fb11271bd847a",
-        "target_sha256": "cd00dfd2fc7a961ee5e7e26cbb6ec9e083ce04b3fbf6b0679274d4c4559bbafc"
+        "target_sha256": "c46f99b349eec5351198bde1ce4a490528c0c37b87084fe2375694c710c1f7a7"
       },
       "events:arc_first_real_win:/description": {
         "source_sha256": "9673cc36dbb3d4a3c64a5b1ca66d9ab65eb7b4a2236e3b5c9816e736e6e25b44",
@@ -168075,7 +168075,7 @@
       },
       "events:arc_first_real_win_father_passed:/choices/2/text": {
         "source_sha256": "b084265fbc76d0c4d02ed4424acb9ebb4eceded02c2f400dc34fb11271bd847a",
-        "target_sha256": "cd00dfd2fc7a961ee5e7e26cbb6ec9e083ce04b3fbf6b0679274d4c4559bbafc"
+        "target_sha256": "c46f99b349eec5351198bde1ce4a490528c0c37b87084fe2375694c710c1f7a7"
       },
       "events:arc_first_real_win_father_passed:/description": {
         "source_sha256": "9673cc36dbb3d4a3c64a5b1ca66d9ab65eb7b4a2236e3b5c9816e736e6e25b44",
@@ -172225,25 +172225,9 @@
         "source_sha256": "2034db41573a3490085bebbf9832e4bd17310dd1f60736dd9dce6b5f09d86a99",
         "target_sha256": "73fbf0860e1578502e1e5326beb90d5c38b7295c3de1155e73a527f63685dd26"
       },
-      "ui:다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.:/다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.": {
-        "source_sha256": "c24b75c6928d1a83f3fa962c2bc96caccd87c1bfdec1bbeb55a462744156ec7a",
-        "target_sha256": "13c84e5527754be006208e919645a4d4bc8b6fa46b16e360dfdb2398553ed195"
-      },
       "ui:다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.:/다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.": {
         "source_sha256": "e5112d1b8ca3dcd7206b83fbe01572f53d9decf4713e2c72151ba51ab2fa7e8e",
         "target_sha256": "99b8d17ae8b4c914943c1bf857c66e063d569a4ae85d98e283108a08b991e1ee"
-      },
-      "ui:민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.:/민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.": {
-        "source_sha256": "d974e9c835fbae57948eaafc6bce262aeee83e1abd13393ad84324ea75996bb7",
-        "target_sha256": "6a9df7b655c6e4f2c3945edb96892346ce6f63361625d28a957a46f0d898ea23"
-      },
-      "ui:민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.:/민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.": {
-        "source_sha256": "1d74bd2e6d2966e2c8a8b01323ac1f1b5b694542ee066be9833241a5480cdd6e",
-        "target_sha256": "ebb65ae3ecc59e856751e2ad4e5d89c81f98a799c80ca2e13494bba73004b14d"
-      },
-      "ui:민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
-        "source_sha256": "d4cd1b55a18f0e23596c000e24131274d051f913845bb4c179f98af0ab904f52",
-        "target_sha256": "9d2fd798e551e8f43321688778b7f2b48c9ce0323781da44bd856d477c857239"
       },
       "ui:임상철과는 아직도 연락한다. 필요하면 또 쓸 것이다. 그는 그걸 알면서도 전화를 받는다.:/임상철과는 아직도 연락한다. 필요하면 또 쓸 것이다. 그는 그걸 알면서도 전화를 받는다.": {
         "source_sha256": "9fdec91e3cecdebbc7e2a6fab5e4a650f1ec64107179a21ade4d10b6424134ff",
@@ -177577,17 +177561,9 @@
         "source_sha256": "5da5b7741f8c3adb051d0af5b4f94e09464f8e476d04186f3fcb606f8d552c90",
         "target_sha256": "ddaba310f7c2702dac7a9f3a001876feac9fc67bfd3f9983162934d03ca2ab97"
       },
-      "ui:아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.:/아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.": {
-        "source_sha256": "b74ae216b3d96058e4cf6bb44f74f356e3ac514da09c311a7a9763c4ff958245",
-        "target_sha256": "a5e900f7d1a19c8074ad504f0a7c72bf18935cfdbe2380a6c4ca787826ac0c56"
-      },
       "ui:아버지가 떠난 후 창원에 한 번 내려갔다. 아무것도 없는 방에 한참 앉아 있었다.:/아버지가 떠난 후 창원에 한 번 내려갔다. 아무것도 없는 방에 한참 앉아 있었다.": {
         "source_sha256": "b30f5cd8456a6b3659cff90e3a79ec3bbbecbdf3e9b7de407517296e08f97a55",
         "target_sha256": "8a94537a737289cafeb3444757bb302546b1e9f4475e3f8d4b11324f561ab06b"
-      },
-      "ui:아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.:/아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.": {
-        "source_sha256": "f67a939a9e252ef2b7062a69c374a9b2d36d580f93db994f0691c2f8555fdea5",
-        "target_sha256": "949741ce175bf627c257ff4d0ac7f8d1a6c756c240b5e4167997e01a682bdcf0"
       },
       "ui:아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.:/아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.": {
         "source_sha256": "535fc4c0c26efa1edf563b9911c416619f194047b567551920c7cacc4b340e5b",
@@ -180259,7 +180235,7 @@
       },
       "events:arc_y1_jiyeon_last_table:/choices/0/result_text": {
         "source_sha256": "8000385815d9c230b23029611c9bb18203b39811c0122c8417aa2a9b88f6d342",
-        "target_sha256": "cb75c7b0f9751b4d1dd78431ddf062053d89e04aef6af4a9e7a63da1609f89d1"
+        "target_sha256": "748e588b56469d9ccb1474ddfa46b95ab8db4e99a95111b19dd4fef4948875b9"
       },
       "events:arc_y1_jiyeon_last_table:/choices/0/text": {
         "source_sha256": "c79ed17b38e30caf06d56bad17f6e5c47f660350f1f75ffa1e6ef92258f782eb",
@@ -181567,7 +181543,7 @@
       },
       "events:arc_y5_october_commute:/choices/0/result_text": {
         "source_sha256": "50df41b10adc913f98fef4346f122827c93205493901052ae9b73223c0cb98e5",
-        "target_sha256": "95f4febb2895d3e27c9ca830de1c0e623731917a7a3470e29d982e7067661d3f"
+        "target_sha256": "826c90a912843b0ad8e5c96eccb0b1c2e3008f6a3ccdc46f4592bffaea8990be"
       },
       "events:arc_y5_october_commute:/choices/0/text": {
         "source_sha256": "313c348438f201ebbb436187ed47f142b1b2838cc185518ab533430400f281e3",
@@ -183364,6 +183340,30 @@
       "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_sangchul_deduction_seen&arc_opp_jiyeon_seen": {
         "source_sha256": "43faceed76abd54d2ef96482cce12ce53c8a8d4ff105bca884c6ed55c077654e",
         "target_sha256": "46b735f5d268374a206ff8875d849b845406a55df7e1e59ae269c9aab8cc01c3"
+      },
+      "ui:아버지는 {name}의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.:/아버지는 {name}의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.": {
+        "source_sha256": "2536daed80289afaf13c74f7e0be88e8ae36d6ee080c93cee5790836ae3af64f",
+        "target_sha256": "14e2e77524dbefdc42717a3788e0cea1d97b87f11f2530f42e4e7216d94677c1"
+      },
+      "ui:아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 {name}이 먼저 여쭤봤다.:/아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 {name}이 먼저 여쭤봤다.": {
+        "source_sha256": "dd31e37a83b7d4d38d38bd4b1bdbfee83355839985bf6e1b04e292b350a7c727",
+        "target_sha256": "1f949f6a91c9281565c6343ab5dd758f91f813a7e0d43360654efd26e9fdd28f"
+      },
+      "ui:다은이 “다음엔 제가 살게요”라고 문자를 보냈다. {name}은 “그럼 내일은 어때요?” 하고 답장을 보냈다.:/다은이 “다음엔 제가 살게요”라고 문자를 보냈다. {name}은 “그럼 내일은 어때요?” 하고 답장을 보냈다.": {
+        "source_sha256": "a174cccdcb62254d2034af2f05834c7fe080018d07106f567e7d311cdbb9c041",
+        "target_sha256": "ed3fc485a310f2007a11aa82599fa4af7589b7b2e325d218bdd3c4eb9b033c96"
+      },
+      "ui:{name}과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.:/{name}과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.": {
+        "source_sha256": "88a08b551b5d68b19b321c5c43896262e3c3bf2709a0fb372cae5ee0b797a4ad",
+        "target_sha256": "8b82f0885ff6a770adf20fc5951ac33e482bd879a965bb89a1ee5e52f4c3ba37"
+      },
+      "ui:{name}은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.:/{name}은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.": {
+        "source_sha256": "14aa717f0ce802e0d82e49894336a84c8992da0f359db4904679107b1b32bd41",
+        "target_sha256": "a570675e395ab8f32db250ef0157949e72b777267fae8c55548c9003e87f074c"
+      },
+      "ui:{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
+        "source_sha256": "e59767b433c9a5f81786a96174308488aa3e9b42f1555d7a31cfb4949bac8e5b",
+        "target_sha256": "6f22ef0ae8fc54421f117f5e62a60844105987ac2f713dd22ff080ef5ad533c6"
       }
     },
     "zh-TW": {
@@ -189052,8 +189052,8 @@
         "target_sha256": "ee376caa20d31c4c0af2514c310336d148b5ceb307fc808a927cea3edab541c3"
       },
       "events:callback_sent_money_instead_echo:/description": {
-        "source_sha256": "c944a3e31bcf64dd1e8d0250755358cb7d2ac82209b7bbdcf00d3067c3482488",
-        "target_sha256": "c391e44f8517936010386ddf41b47943c27892dbd79683fdedeadaf71b840bc4"
+        "source_sha256": "d3f927891a0d272988e0aecdbd53df72a0a09ed4a8165574fded27052ef7d8e9",
+        "target_sha256": "57e00704121cee0803ba5d268ef3494413cb3906f3a2ddf497f37b91d737c5e7"
       },
       "events:callback_sent_money_instead_echo:/title": {
         "source_sha256": "b5e4b752f136da7b5e80b394fc804233305cf45025e5ce8c770ba14e4450884b",
@@ -208244,16 +208244,16 @@
         "target_sha256": "42ecd97da239293586e5528551f0a630bc7abe790129771c1896ce0aed17453b"
       },
       "events:callback_declined_sangchul_deal_echo:/choices/0/result_text": {
-        "source_sha256": "7554b11580efa13369d9865e6277c85f4626739d5ffcff373ed7b10a0f38e5cc",
-        "target_sha256": "a57bd6d6b1251f0ffa07acc82610a5e8a69e4beba9f8abb1be9b6e90ac4c0071"
+        "source_sha256": "746af54b2a6a8599897daba8f0d16362c6e370a5d1cf997eb597fc631a758621",
+        "target_sha256": "0ca80ff3c8aeeededc2530c4f97b5063bfe6fe08f0bb98d7fd484a606479a0bf"
       },
       "events:callback_declined_sangchul_deal_echo:/choices/0/text": {
         "source_sha256": "67f68465dd4a7f2c2e80944f9483fbe9c852b4cf17af637685c8fc1ac3f061d8",
         "target_sha256": "9267d378f0db98a2318a1358392c616a63160af1cd656567604c07f5c9fd7472"
       },
       "events:callback_declined_sangchul_deal_echo:/choices/1/result_text": {
-        "source_sha256": "1d38902ea823b09278f9b9c086a544b075d01426189b2eb2103131a7f35986e9",
-        "target_sha256": "45cf4c4c94f6bb60357807a3bfce3bd6976ed84841bb659965c2dcdf23c6da41"
+        "source_sha256": "bcefdb994917a1ef0cf35c20c9fdc77c1a97ec1fd47fc2776d066d1a09096b65",
+        "target_sha256": "55ec519272513a304000a6c514b3907f9e10cb41ee1c6b5107ff1e32c412e4e4"
       },
       "events:callback_declined_sangchul_deal_echo:/choices/1/text": {
         "source_sha256": "2a6e521c76bc9b58873943a6b6700685e137271e3833da8b6c2792c275a9ca14",
@@ -210196,24 +210196,24 @@
         "target_sha256": "8bbfb97f3b10a533c4b52af8647b48a8e31b0f98c586bc65b46e6f31ba0d9225"
       },
       "events:callback_pride_motive_check:/choices/0/result_text": {
-        "source_sha256": "954ed50fbd66bf0bfe6a1b8612db67c1845170e9aaff4766c4293dfd47a93256",
-        "target_sha256": "4780d4c028135af1631deed8879c6900376da82c3a8bbe9e4de1b1b0141813d5"
+        "source_sha256": "292acbc2fbb89edbb4b1d1441ec06752caadd058c081df2202fb7cc95cb2ac34",
+        "target_sha256": "56c7419ebbb276b4b2d5b32f0e6b14fd87447e7da5ca0218f42ec20a97632c23"
       },
       "events:callback_pride_motive_check:/choices/0/text": {
-        "source_sha256": "3700ecd14c11ca82040a9662eee38278bd67e8c64ab69d972e8b352db1160bf1",
-        "target_sha256": "e413a6ccef1e5b235998ecc39fb2b98fd60abafe1d015afd4604abe9eb0258b1"
+        "source_sha256": "584c02264fa6ac259737ba7b4dd707d284d1847462c5ec71cdb3fe6aed900e77",
+        "target_sha256": "2c0645943728e0d1aebbeadc3cc03f0fbe7446fa457d4e5d4b9362cbb401959d"
       },
       "events:callback_pride_motive_check:/choices/1/result_text": {
-        "source_sha256": "86433b2ba9c3eca80851f3fe6be74799da6a766ba7ac7a28ad3e00550fca58f5",
-        "target_sha256": "1973a74c226d091b4dd37cf36c2258ee9bb61d51624eb8a2ab15729ac7b7bf35"
+        "source_sha256": "b8ebb9caa48ecf8c23716e69c733579873b7e49b7cbbe412a9846f962d4bb68f",
+        "target_sha256": "127cd5b2d6696c2be0429cf4217b1eb32ee5ce5ea81fc310216accd1302328da"
       },
       "events:callback_pride_motive_check:/choices/1/text": {
         "source_sha256": "e5d11eafee0a88ccc2a3b744ba94f3bb82196aa4a08f2fa1c08ee8a3b60e1e3a",
         "target_sha256": "831b83d966f29740dd53e5c1dd59fd5833ac5ae071ca9dea5e13f2a0d4787706"
       },
       "events:callback_pride_motive_check:/description": {
-        "source_sha256": "561a8acfeeb0a22b10531631b2c38a4465db132e15f547dfad3ab19efaca93f3",
-        "target_sha256": "268a5c028259e15eedd115ac08fe49aa0bfb1998da6d799338653599bb185b04"
+        "source_sha256": "3d1fa09d8bfacd55b76a4dcce01ded616ba15c4c746b057405c30f592b8e8310",
+        "target_sha256": "73b57b95830322eae854214abe4a240e1c9fcfab6da485998205c41658f98fe7"
       },
       "events:callback_pride_motive_check:/title": {
         "source_sha256": "e2f588276c2c9488b1130dd0e9493b2c83c7fca75fc0f711077ce924ecace657",
@@ -214436,8 +214436,8 @@
         "target_sha256": "ef4d4232dc4d0acda2818bdfa358a6cb0fe68c1fc0d325b9297f667fa098ad1e"
       },
       "events:callback_jaehyuk_exploited_echo:/choices/0/result_text": {
-        "source_sha256": "640ac3d749a2bf1fc6091ee4436ff4e7f9afd0eb616210ea1a677c8a17723984",
-        "target_sha256": "bf8e221bdd31cf3204df3275f3a3ca2b07869a29823088ec0560e02c9a326450"
+        "source_sha256": "bb7e1639e21b1076396e190c2a3a9934d1c53a31d5125828bc19428508e0a781",
+        "target_sha256": "207093a0ae678d8d8fcd25485214f798ac674793a28d886eb6799c6ac8517115"
       },
       "events:callback_jaehyuk_exploited_echo:/choices/0/text": {
         "source_sha256": "151ad6a0828d7a542095211540bb014a3486dc45bb7626d36d0e3d7846ec80ee",
@@ -214916,8 +214916,8 @@
         "target_sha256": "905ee941943a08967ae2aa13f1073b86e9d8d23fc76688e66d7d2ffc44a7a8f7"
       },
       "events:callback_escaped_dirty_money_echo:/choices/0/result_text": {
-        "source_sha256": "02fce26743ff696516f60daebd2b1e875c7edf20205506bce073dd4d554a16ba",
-        "target_sha256": "85639bcc46bee0781e6e228992faf16792f2d868fb0512f8342ae09b98099473"
+        "source_sha256": "bc6b1b6208eb91383a48f2e555400143760784c5596cafc5d442888068532b0e",
+        "target_sha256": "78afaa652a71b0b0787ed5a42494874b2e46c2e0a103a782d286510866e748bd"
       },
       "events:callback_escaped_dirty_money_echo:/choices/0/text": {
         "source_sha256": "003c9de2611681289cf1e6a1a33c0c23beebbf766cc16586dbeeeb38d8a3dd06",
@@ -214928,8 +214928,8 @@
         "target_sha256": "40f03aea460c38b6bef01d75013d751d646a3cc1104d129165d1c60182a7f28c"
       },
       "events:callback_escaped_dirty_money_echo:/choices/1/text": {
-        "source_sha256": "2f836804360c6b61ff584a08f2fa0fb64727465ceb3734b64f333fbd3cc8f4ee",
-        "target_sha256": "d4ecef645aa935809049a947fd783a71d1a7368d115f036240582858f438f963"
+        "source_sha256": "977137f16b547d6cfc9a06ecca8f2126322807e705648a55ba091611b0bffc84",
+        "target_sha256": "5b4c0228d090bc090218bf422fab232d7e22dbd88e02005b51d463322bf72883"
       },
       "events:callback_escaped_dirty_money_echo:/description": {
         "source_sha256": "8008491fb6508fb80545ad18c11f2a58b06a1f39515471af98b2b22d5ecee21f",
@@ -216976,8 +216976,8 @@
         "target_sha256": "bac3db2be0bc23a138e3b9d8c7d58e80e8577ce3c0c2a9657f4e0fadda75ca5a"
       },
       "events:callback_hyunsu_comforted_echo:/choices/0/text": {
-        "source_sha256": "66405477ff2b6eaca9e193c348f24d5d6a5697d889282657640552579e787fae",
-        "target_sha256": "bd8190e251cf511b20cfd4115c44a3c5fca897f99e82c3fe88cb0ecc1217148d"
+        "source_sha256": "354e35faf8682f15ab2ae43483abd8209c2ba0bcf2b3f762516164caffefb474",
+        "target_sha256": "fb4086677483d3e15c908cf2b1e9a4f7938c81f49dabac00d383675a2e9575b4"
       },
       "events:callback_hyunsu_comforted_echo:/choices/1/result_text": {
         "source_sha256": "f69a9d275b0bd5b3d0f425570770e1ac9a7b2803d55d8129272ad17635f3d278",
@@ -217828,8 +217828,8 @@
         "target_sha256": "6f45f5e73b8258ea1ca9d4fee047d535231182cc3fb70234c83a1f8738690f22"
       },
       "events:callback_accepted_job_grind_echo:/description": {
-        "source_sha256": "71e3fcc5a73f853d69747d14126b916274209cd3569cc266c64c7cd3c3bc70bf",
-        "target_sha256": "eb03bb1a2e64075eb3e28cc462cdd9e9022e98b0348d9153699032ce70f74d5d"
+        "source_sha256": "48601abd4978eb2a4aab022ef4e5183ee302a6fe5c3e8efdd345ab628823d368",
+        "target_sha256": "d6d891d8bbce7ffda46d49fa914882c86a7293699860877ccd1cb6232f35d17f"
       },
       "events:callback_accepted_job_grind_echo:/title": {
         "source_sha256": "0c37735aee0b0103eae9c5ee0acfa64ab4dabbb22f4b5ce57954ed80ee215f18",
@@ -220668,8 +220668,8 @@
         "target_sha256": "fee3ecb4da9c3e85554cf10532ef3590342e3878433e39487dbd6d11d148c9db"
       },
       "events:callback_rejected_rescue_job_echo:/choices/0/result_text": {
-        "source_sha256": "140b82e65293811c2f45ff6c4f6227049bed0abfb99e72215a99c922781a8b2c",
-        "target_sha256": "b85b0657271615117f2032a562637f9b724723ee7fe8205ed3160c057b8f1038"
+        "source_sha256": "cb70acb4f94648e536fa1ffda9dd5e8c49fd438bf995e93ecb9f9132a8737039",
+        "target_sha256": "1ab9c0b2227b7993dcc969d0cf632a10b6e853d9b1343b29d3d92aa28744912d"
       },
       "events:callback_rejected_rescue_job_echo:/choices/0/text": {
         "source_sha256": "fe197ae449430591ece9522b8e5735310719afc5d15975aea93ad377e2e00770",
@@ -220680,12 +220680,12 @@
         "target_sha256": "7da54bcca846663b6a5f8a218fb7859c13dac79e3ea7daf83a2323fb47b594f7"
       },
       "events:callback_rejected_rescue_job_echo:/choices/1/text": {
-        "source_sha256": "dd3848a38aec3c7f2e075a276f0cfc20b05fd4f947b9dad374b44a0db197cd58",
-        "target_sha256": "b4eba59e6864b61c8ffe7e07ca190decb57c51d34d01bb2c66b1b708a97cdd16"
+        "source_sha256": "a1a4f99b8592d3a1fcb010883373a699eb1fd89fe81d549c6c6a67df9dd9e3b0",
+        "target_sha256": "b37bfe19b374631884ba10ce282590e184d1c0f50b664e4c3fbbc9d64f2dedbb"
       },
       "events:callback_rejected_rescue_job_echo:/description": {
-        "source_sha256": "8b998e3a3ed34d41026cd6bc6c63787a0c59f463751c37c41a24ee9ecb4affbf",
-        "target_sha256": "b57092013d3d4392a2617b58267fcbd5be804ed066c44ea24ecbadbfac936f95"
+        "source_sha256": "f017078eacda155f7e2b4b53f4d1a316bb879b3750cc6e4ee9a729e9e07d6fc4",
+        "target_sha256": "f9b3f3553435e7ade37fc5abb7d2e4c503e1e04065c953a9758729b1a34a7bce"
       },
       "events:callback_rejected_rescue_job_echo:/title": {
         "source_sha256": "6b85674cb5a83e3ab6757e0440f8c0691c0193ed06ff71d1d0dd9abb797448c7",
@@ -224389,7 +224389,7 @@
       },
       "events:holdem_read_people:/choices/0/result_text": {
         "source_sha256": "341434365234e2834b168a076e64db46da680a7168b4dbed551d02d61934d987",
-        "target_sha256": "ed708eeb11f582208318f1a24ef72eeabe5d9aec85f511d85d08249881415e45"
+        "target_sha256": "0bf5f653b4f70f554fd714250ce5a1a614f5ba57d84dc47c966e2ebe3079c36c"
       },
       "events:holdem_read_people:/choices/0/text": {
         "source_sha256": "aea4f1559f9a9be6a5de10effe0e9bcc41aebe0a93b23d0ebfa4fa7855448c35",
@@ -224405,7 +224405,7 @@
       },
       "events:holdem_read_people:/description": {
         "source_sha256": "89094d28410712dd0cc07e2ad0515794cfe323dd4a11c96ccd27b902d03d2b2f",
-        "target_sha256": "cb8d416adfb854c99eff5b2cc1ae3d8b9cae1b9e7663590c4a84a3df94876616"
+        "target_sha256": "b193b09f41c4189d1c7e2a65d7c0817596cf0cdfdb194e51ad0aac92230643e5"
       },
       "events:holdem_read_people:/title": {
         "source_sha256": "83aab1d49f9f4933d9c9c86508e28d2c4b5055e84afad2c4b7510eaea941bc07",
@@ -229641,7 +229641,7 @@
       },
       "events:arc_jiyeon_03b_lunch:/choices/1/result_text": {
         "source_sha256": "7dee08dcdc4be209004985bacb947a455f50bc26291b57ed438ce1e349267a31",
-        "target_sha256": "464dd1723e885221237f7acd56dd680d680abbe887ec6d39059c9ad1e1ca916d"
+        "target_sha256": "e98985d9b7c3878d437025695060dae6eeb9328a93f4d60cb3126dca059acf73"
       },
       "events:arc_jiyeon_03b_lunch:/choices/1/text": {
         "source_sha256": "6ad7d33bd4a58f9d4e53ecde2ce0fd3f6030affbe2b1a263848ea9328558a445",
@@ -231609,7 +231609,7 @@
       },
       "events:arc_first_real_win:/choices/2/text": {
         "source_sha256": "b084265fbc76d0c4d02ed4424acb9ebb4eceded02c2f400dc34fb11271bd847a",
-        "target_sha256": "b12ed3f2d80ba0f929c81c876765982192936224047e233dc07783b20a70daab"
+        "target_sha256": "0897c929e556d0faff0755c140b634219ca67a71c2e28b571e77fca3d7b29ea0"
       },
       "events:arc_first_real_win:/description": {
         "source_sha256": "9673cc36dbb3d4a3c64a5b1ca66d9ab65eb7b4a2236e3b5c9816e736e6e25b44",
@@ -231641,7 +231641,7 @@
       },
       "events:arc_first_real_win_father_passed:/choices/2/text": {
         "source_sha256": "b084265fbc76d0c4d02ed4424acb9ebb4eceded02c2f400dc34fb11271bd847a",
-        "target_sha256": "b12ed3f2d80ba0f929c81c876765982192936224047e233dc07783b20a70daab"
+        "target_sha256": "0897c929e556d0faff0755c140b634219ca67a71c2e28b571e77fca3d7b29ea0"
       },
       "events:arc_first_real_win_father_passed:/description": {
         "source_sha256": "9673cc36dbb3d4a3c64a5b1ca66d9ab65eb7b4a2236e3b5c9816e736e6e25b44",
@@ -235791,25 +235791,9 @@
         "source_sha256": "2034db41573a3490085bebbf9832e4bd17310dd1f60736dd9dce6b5f09d86a99",
         "target_sha256": "0b944e98bab1a3cc99314c68d3317c74f3dd30303aa21ef5f942f3f0d929161a"
       },
-      "ui:다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.:/다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.": {
-        "source_sha256": "c24b75c6928d1a83f3fa962c2bc96caccd87c1bfdec1bbeb55a462744156ec7a",
-        "target_sha256": "ff6ff2bbfbfdecb6099ce15d957aca32dd592fe79325ce32c6316b826ac4e792"
-      },
       "ui:다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.:/다은에게서 전화가 왔다. “말하기 힘들면 잠깐 이러고 있어요.” 수화기 너머로 물 끓는 소리가 들렸다.": {
         "source_sha256": "e5112d1b8ca3dcd7206b83fbe01572f53d9decf4713e2c72151ba51ab2fa7e8e",
         "target_sha256": "839f62d5019985a105c8f1d326d8a97e8a44cf594bdb149081851c9703e4de53"
-      },
-      "ui:민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.:/민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.": {
-        "source_sha256": "d974e9c835fbae57948eaafc6bce262aeee83e1abd13393ad84324ea75996bb7",
-        "target_sha256": "ac49ee4c283dab1d31749a0e5948614b5fc5378278baee6c623096740dadf422"
-      },
-      "ui:민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.:/민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.": {
-        "source_sha256": "1d74bd2e6d2966e2c8a8b01323ac1f1b5b694542ee066be9833241a5480cdd6e",
-        "target_sha256": "6b3d258c51c5f5ae2c4fc23e194441632ce82552a17b56cb753add67e477543f"
-      },
-      "ui:민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
-        "source_sha256": "d4cd1b55a18f0e23596c000e24131274d051f913845bb4c179f98af0ab904f52",
-        "target_sha256": "60ae4656eb74bde7d8f8610c140cbf0352f9a835e11857f6fc6ecc4d7f4210af"
       },
       "ui:임상철과는 아직도 연락한다. 필요하면 또 쓸 것이다. 그는 그걸 알면서도 전화를 받는다.:/임상철과는 아직도 연락한다. 필요하면 또 쓸 것이다. 그는 그걸 알면서도 전화를 받는다.": {
         "source_sha256": "9fdec91e3cecdebbc7e2a6fab5e4a650f1ec64107179a21ade4d10b6424134ff",
@@ -241143,17 +241127,9 @@
         "source_sha256": "5da5b7741f8c3adb051d0af5b4f94e09464f8e476d04186f3fcb606f8d552c90",
         "target_sha256": "833521fce110ec298e4d9354f422203d00cb5999d01d733b8065d34985e1d96d"
       },
-      "ui:아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.:/아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.": {
-        "source_sha256": "b74ae216b3d96058e4cf6bb44f74f356e3ac514da09c311a7a9763c4ff958245",
-        "target_sha256": "511595ca6755fe00999a42e1faa7ca69e3f642c3ba04b2321803584c5d7b5877"
-      },
       "ui:아버지가 떠난 후 창원에 한 번 내려갔다. 아무것도 없는 방에 한참 앉아 있었다.:/아버지가 떠난 후 창원에 한 번 내려갔다. 아무것도 없는 방에 한참 앉아 있었다.": {
         "source_sha256": "b30f5cd8456a6b3659cff90e3a79ec3bbbecbdf3e9b7de407517296e08f97a55",
         "target_sha256": "74ec13f025172453a6d7c96bad37ba6b6df2cd5611887340ec8c8d3a29d2d918"
-      },
-      "ui:아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.:/아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.": {
-        "source_sha256": "f67a939a9e252ef2b7062a69c374a9b2d36d580f93db994f0691c2f8555fdea5",
-        "target_sha256": "197e79a5b246b18971c6258c9f756a2a6d1dcb31438314ec95798107025a58f5"
       },
       "ui:아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.:/아버지와는 이제 한 달에 두 번 통화한다. 길지 않지만, 끊기지 않는다.": {
         "source_sha256": "535fc4c0c26efa1edf563b9911c416619f194047b567551920c7cacc4b340e5b",
@@ -243825,7 +243801,7 @@
       },
       "events:arc_y1_jiyeon_last_table:/choices/0/result_text": {
         "source_sha256": "8000385815d9c230b23029611c9bb18203b39811c0122c8417aa2a9b88f6d342",
-        "target_sha256": "49e1ab67190034deace1eadaa7a22302201cd8534430cfa2e92c6153787d6523"
+        "target_sha256": "574b651de83329bb272bed64902c0443f93de89f7fb408acf1c6e5bed169b49b"
       },
       "events:arc_y1_jiyeon_last_table:/choices/0/text": {
         "source_sha256": "c79ed17b38e30caf06d56bad17f6e5c47f660350f1f75ffa1e6ef92258f782eb",
@@ -245133,7 +245109,7 @@
       },
       "events:arc_y5_october_commute:/choices/0/result_text": {
         "source_sha256": "50df41b10adc913f98fef4346f122827c93205493901052ae9b73223c0cb98e5",
-        "target_sha256": "9f60b8b5ae86b8f8d11603f5cccdfd6bffdc81794e07dc8c77f5776d865ae8e3"
+        "target_sha256": "5acbf795c2da0a7d238d00f58023ba67f3a6a512048a0c0cbe321ce63abc6364"
       },
       "events:arc_y5_october_commute:/choices/0/text": {
         "source_sha256": "313c348438f201ebbb436187ed47f142b1b2838cc185518ab533430400f281e3",
@@ -246930,10 +246906,34 @@
       "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_sangchul_deduction_seen&arc_opp_jiyeon_seen": {
         "source_sha256": "43faceed76abd54d2ef96482cce12ce53c8a8d4ff105bca884c6ed55c077654e",
         "target_sha256": "323e7f98426a5ac0c2863826718ca443d14c952a265d50f43a97618c4ee741e4"
+      },
+      "ui:아버지는 {name}의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.:/아버지는 {name}의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.": {
+        "source_sha256": "2536daed80289afaf13c74f7e0be88e8ae36d6ee080c93cee5790836ae3af64f",
+        "target_sha256": "78304997450f2478c4fc2be521b5d1dff19b686f74d0690ea603971e9eb7ef2f"
+      },
+      "ui:아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 {name}이 먼저 여쭤봤다.:/아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 {name}이 먼저 여쭤봤다.": {
+        "source_sha256": "dd31e37a83b7d4d38d38bd4b1bdbfee83355839985bf6e1b04e292b350a7c727",
+        "target_sha256": "771291344e22d356a08f69d4172e9f912be37eb557e7017cb677bdded5571f3b"
+      },
+      "ui:다은이 “다음엔 제가 살게요”라고 문자를 보냈다. {name}은 “그럼 내일은 어때요?” 하고 답장을 보냈다.:/다은이 “다음엔 제가 살게요”라고 문자를 보냈다. {name}은 “그럼 내일은 어때요?” 하고 답장을 보냈다.": {
+        "source_sha256": "a174cccdcb62254d2034af2f05834c7fe080018d07106f567e7d311cdbb9c041",
+        "target_sha256": "0ed37be735e25e03c0060de9acd407aaf0b5a14a70fdb23c158a039af8565746"
+      },
+      "ui:{name}과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.:/{name}과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.": {
+        "source_sha256": "88a08b551b5d68b19b321c5c43896262e3c3bf2709a0fb372cae5ee0b797a4ad",
+        "target_sha256": "1e51fb71ba7e2ecfdf452adad222a1f19d6f01bf2de1d826e619e43cda8742ff"
+      },
+      "ui:{name}은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.:/{name}은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.": {
+        "source_sha256": "14aa717f0ce802e0d82e49894336a84c8992da0f359db4904679107b1b32bd41",
+        "target_sha256": "ed391bd7e6f0f44d747fc1c62aee65c51021d253bcc7a36ed34b22b7bc4ff76e"
+      },
+      "ui:{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/{name}은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
+        "source_sha256": "e59767b433c9a5f81786a96174308488aa3e9b42f1555d7a31cfb4949bac8e5b",
+        "target_sha256": "a21e12de5f22b1b5aae7c16feaaf984908100fc4b5f5cb6ed30ab3dc763e6a31"
       }
     }
   },
-  "accepted_sha256": "c32eb07564cb4768806bee93a18afe6f2dcabaf3740ada2e5ede2c2e84f1fda3",
+  "accepted_sha256": "408005cb212c1071fe4db4cd6f8655d5b110632266ae2fb4257f96fffd80a679",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
@@ -247076,6 +247076,30 @@
       "ui:30억을 쥐고도 자기 손부터 내려다봤다. 부끄러운 돈은 없었다.:/30억을 쥐고도 자기 손부터 내려다봤다. 부끄러운 돈은 없었다.": {
         "source_sha256": "51e068dde8f2b3fba7b92c1fd86b23b2f31aed9faf2eb31b32438627dd2d86a9",
         "target_sha256": "482011b9c1ee010a4b1e9d3beb0b6fa0a8fbcef7a82a20dda366da60f47c7b74"
+      },
+      "ui:아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.:/아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.": {
+        "source_sha256": "b74ae216b3d96058e4cf6bb44f74f356e3ac514da09c311a7a9763c4ff958245",
+        "target_sha256": "03f7e09467e03a1bfb863d3d77caedaa4661a333a56c55f3cdf7ada54acf6a19"
+      },
+      "ui:아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.:/아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.": {
+        "source_sha256": "f67a939a9e252ef2b7062a69c374a9b2d36d580f93db994f0691c2f8555fdea5",
+        "target_sha256": "5ad74892485772a0a48f397ecfe75aaae7378bae53a52a4029d44b1b0db5ccd2"
+      },
+      "ui:다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.:/다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.": {
+        "source_sha256": "c24b75c6928d1a83f3fa962c2bc96caccd87c1bfdec1bbeb55a462744156ec7a",
+        "target_sha256": "c987945e96b1a4ec35b12953690c0cc7b72bb1625a688e1bd8378c8061098558"
+      },
+      "ui:민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.:/민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.": {
+        "source_sha256": "d974e9c835fbae57948eaafc6bce262aeee83e1abd13393ad84324ea75996bb7",
+        "target_sha256": "12f031c2605ef4d01808923c09429102ae1ba3e6b8f909db23614a383bb43ee3"
+      },
+      "ui:민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.:/민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.": {
+        "source_sha256": "1d74bd2e6d2966e2c8a8b01323ac1f1b5b694542ee066be9833241a5480cdd6e",
+        "target_sha256": "452a9d458f0095563679a6abcc80a517d978668e89d3454c7241839490130042"
+      },
+      "ui:민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
+        "source_sha256": "d4cd1b55a18f0e23596c000e24131274d051f913845bb4c179f98af0ab904f52",
+        "target_sha256": "c28adca4c450182b6d27b24ca0cd4a13c168ebcb7b21c46954325eab92c08251"
       }
     },
     "zh-CN": {
@@ -247358,6 +247382,30 @@
       "ui:30억을 쥐고도 자기 손부터 내려다봤다. 부끄러운 돈은 없었다.:/30억을 쥐고도 자기 손부터 내려다봤다. 부끄러운 돈은 없었다.": {
         "source_sha256": "51e068dde8f2b3fba7b92c1fd86b23b2f31aed9faf2eb31b32438627dd2d86a9",
         "target_sha256": "e97ee3c0e7f4aa3bc7be399f0ac7d9a7cd3a7aae9bbe85c836e018529d12c0cd"
+      },
+      "ui:아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.:/아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.": {
+        "source_sha256": "b74ae216b3d96058e4cf6bb44f74f356e3ac514da09c311a7a9763c4ff958245",
+        "target_sha256": "a5e900f7d1a19c8074ad504f0a7c72bf18935cfdbe2380a6c4ca787826ac0c56"
+      },
+      "ui:아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.:/아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.": {
+        "source_sha256": "f67a939a9e252ef2b7062a69c374a9b2d36d580f93db994f0691c2f8555fdea5",
+        "target_sha256": "949741ce175bf627c257ff4d0ac7f8d1a6c756c240b5e4167997e01a682bdcf0"
+      },
+      "ui:다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.:/다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.": {
+        "source_sha256": "c24b75c6928d1a83f3fa962c2bc96caccd87c1bfdec1bbeb55a462744156ec7a",
+        "target_sha256": "13c84e5527754be006208e919645a4d4bc8b6fa46b16e360dfdb2398553ed195"
+      },
+      "ui:민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.:/민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.": {
+        "source_sha256": "d974e9c835fbae57948eaafc6bce262aeee83e1abd13393ad84324ea75996bb7",
+        "target_sha256": "6a9df7b655c6e4f2c3945edb96892346ce6f63361625d28a957a46f0d898ea23"
+      },
+      "ui:민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.:/민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.": {
+        "source_sha256": "1d74bd2e6d2966e2c8a8b01323ac1f1b5b694542ee066be9833241a5480cdd6e",
+        "target_sha256": "ebb65ae3ecc59e856751e2ad4e5d89c81f98a799c80ca2e13494bba73004b14d"
+      },
+      "ui:민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
+        "source_sha256": "d4cd1b55a18f0e23596c000e24131274d051f913845bb4c179f98af0ab904f52",
+        "target_sha256": "9d2fd798e551e8f43321688778b7f2b48c9ce0323781da44bd856d477c857239"
       }
     },
     "zh-TW": {
@@ -247640,8 +247688,32 @@
       "ui:30억을 쥐고도 자기 손부터 내려다봤다. 부끄러운 돈은 없었다.:/30억을 쥐고도 자기 손부터 내려다봤다. 부끄러운 돈은 없었다.": {
         "source_sha256": "51e068dde8f2b3fba7b92c1fd86b23b2f31aed9faf2eb31b32438627dd2d86a9",
         "target_sha256": "4f9d43ef871626c14d69464f16de8d78982df2bb3684b4deaa575ba28a580f3c"
+      },
+      "ui:아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.:/아버지는 민준의 말을 한참 듣고는 “시간 나면 내려와라. 밥이나 먹자” 하셨다.": {
+        "source_sha256": "b74ae216b3d96058e4cf6bb44f74f356e3ac514da09c311a7a9763c4ff958245",
+        "target_sha256": "511595ca6755fe00999a42e1faa7ca69e3f642c3ba04b2321803584c5d7b5877"
+      },
+      "ui:아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.:/아버지는 전화를 끊기 전에 꼭 “참, 밥은?” 하고 물으셨다. 그날은 민준이 먼저 여쭤봤다.": {
+        "source_sha256": "f67a939a9e252ef2b7062a69c374a9b2d36d580f93db994f0691c2f8555fdea5",
+        "target_sha256": "197e79a5b246b18971c6258c9f756a2a6d1dcb31438314ec95798107025a58f5"
+      },
+      "ui:다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.:/다은이 “다음엔 제가 살게요”라고 문자를 보냈다. 민준은 “그럼 내일은 어때요?” 하고 답장을 보냈다.": {
+        "source_sha256": "c24b75c6928d1a83f3fa962c2bc96caccd87c1bfdec1bbeb55a462744156ec7a",
+        "target_sha256": "ff6ff2bbfbfdecb6099ce15d957aca32dd592fe79325ce32c6316b826ac4e792"
+      },
+      "ui:민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.:/민준과 다은은 저녁을 먹다가 다음에 갈 식당을 골랐다. 메뉴를 끝까지 읽고 나서야 그 집이 언제 쉬는지 찾아봤다.": {
+        "source_sha256": "d974e9c835fbae57948eaafc6bce262aeee83e1abd13393ad84324ea75996bb7",
+        "target_sha256": "ac49ee4c283dab1d31749a0e5948614b5fc5378278baee6c623096740dadf422"
+      },
+      "ui:민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.:/민준은 편의점 매대에 새로 나온 삼각김밥을 집어 들었다. 다은씨는 이거 벌써 먹어 봤을까.": {
+        "source_sha256": "1d74bd2e6d2966e2c8a8b01323ac1f1b5b694542ee066be9833241a5480cdd6e",
+        "target_sha256": "6b3d258c51c5f5ae2c4fc23e194441632ce82552a17b56cb753add67e477543f"
+      },
+      "ui:민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.:/민준은 편의점 앞에서 다은과 닮은 뒷모습을 봤다. 신호가 바뀌자 그대로 길을 건넜다.": {
+        "source_sha256": "d4cd1b55a18f0e23596c000e24131274d051f913845bb4c179f98af0ab904f52",
+        "target_sha256": "60ae4656eb74bde7d8f8610c140cbf0352f9a835e11857f6fc6ecc4d7f4210af"
       }
     }
   },
-  "retired_ui_receipts_sha256": "780600b5e822bd947f8701f7fe694a1f77b57d28009decdff11dd60c090768ce"
+  "retired_ui_receipts_sha256": "1519c6ad0a220f487f7bb2b94fccf0bb935c4894060414a9a881aad55bb68bda"
 }

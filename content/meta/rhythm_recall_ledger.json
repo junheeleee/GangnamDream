@@ -6,6 +6,7 @@
  "rules": {
   "max_gap_weeks": 3,
   "rest_weeks": "W189-192 after father_passed (mourning), W238+ (finale)",
+  "elapsed_months": "Completed four-week months after the first paid round in story or free time. A visit without a paid round does not count.",
   "elapsed_window": "[ceil(elapsed*3/4), elapsed*3/2] weeks after the latest decision_events choice in event_log ('몇 주/몇 달' are vague: [elapsed/2, elapsed*2])"
  },
  "recalls": [
@@ -276,12 +277,10 @@
    "requires_flags": [
     "racetrack_bet_first"
    ],
-   "decision_events": [
-    "race_first_visit"
-   ],
+   "first_paid_activity": "racetrack",
    "person": "",
    "order_week": 15,
-   "elapsed_weeks": 13
+   "elapsed_months": 3
   },
   {
    "event_id": "callback_investment_lesson_echo",

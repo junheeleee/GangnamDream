@@ -20,7 +20,7 @@
     "description": "Back home, he opened the bag from the convenience store. Two cans rolled out side by side.\n\nAs he picked them up in one hand, he remembered knocking on Hyunsu’s door with both cans tucked into one hand.\n\nIt had been three days since Hyunsu had come out of his room.",
     "choices": [
       {
-        "text": "That was the right call — it helped him",
+        "text": "He's glad he went that day",
         "result_text": "When Hyunsu opened the door that day, {name} said nothing and just held out two convenience-store drinks.\n\nNow {name} was the one having a hard time. Even so, there was no regret about standing at that door."
       },
       {

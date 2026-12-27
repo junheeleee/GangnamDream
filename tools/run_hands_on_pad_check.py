@@ -1,4 +1,4 @@
-"""Exercise every registered story gesture with gamepad events and no pointer input."""
+"""Replay story gestures separately with pad and mouse, and check pad-only activity coverage."""
 from collections import Counter
 import json
 import os
@@ -68,6 +68,37 @@ def activity_widgets(godot, suite):
         return expected
 
 
+def story_widgets(godot, device, expected):
+    namespace = "GangnamDream_StoryNameplateQA_" + uuid.uuid4().hex
+    env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE=namespace,
+               HANDS_ON_QA_LANGUAGE="ko", HANDS_ON_QA_DEVICE=device,
+               HANDS_ON_QA_CHAPTER="0", HANDS_ON_QA_ROW="", HANDS_ON_QA_ACTIVITY="")
+    with tempfile.TemporaryDirectory() as directory:
+        log = Path(directory) / "engine.log"
+        result = subprocess.run(
+            [godot, "--headless", "--fixed-fps", "60", "--quit-after", "48000", "--path", str(ROOT),
+             "--log-file", str(log), "--script", "res://tools/StoryNameplateBootstrap.gd",
+             "--scene", "res://tools/HandsOnPlaybackCheck.tscn"],
+            env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180)
+        output = result.stdout
+        issues = re.findall(r"(?m)^.*(?:SCRIPT ERROR|^ERROR:|Parse Error|Compile Error|HANDS_ON_CHECK_FAIL).*$",
+                            output + "\n" + log.read_text())
+        actual = Counter(re.findall(r"(?m)^HANDS_ON_ROW ko (\S+) (\S+) event=(\S+) choice=(\d+)$", output))
+        wanted = Counter({(device, *key): count for key, count in expected.items()})
+        marker = f"HANDS_ON_CHECK_OK cases={sum(expected.values())} devices={device} locales=1 chapter=0"
+        if result.returncode or issues or marker not in output or actual != wanted:
+            print(output[-3000:], file=sys.stderr)
+            raise RuntimeError(f"{device}: missing {wanted-actual}, unexpected {actual-wanted}, "
+                               f"engine issues {issues[:3]}")
+        match = re.search(r"(?m)^STORY_NAMEPLATE_PRE_AUTOLOAD_USER_DIR=(.+)$", output)
+        if not match or Path(match[1]).name != namespace:
+            raise RuntimeError(f"{device}: missing isolated story namespace")
+        owned = Path(match[1])
+        if owned.is_absolute() and not owned.is_symlink() and owned.is_dir():
+            shutil.rmtree(owned)
+        return set(re.findall(r"(?m)^HANDS_ON_WIDGET (\S+)$", output))
+
+
 def main():
     rows = json.loads((ROOT / "content/meta/hands_on_beats.json").read_text())
     expected = Counter()
@@ -91,35 +122,14 @@ def main():
     godot = os.environ.get("GODOT") or shutil.which("godot")
     if not godot:
         raise RuntimeError("Godot executable required")
-    namespace = "GangnamDream_StoryNameplateQA_" + uuid.uuid4().hex
-    env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE=namespace,
-               HANDS_ON_QA_LANGUAGE="ko", HANDS_ON_QA_DEVICE="pad",
-               HANDS_ON_QA_CHAPTER="0", HANDS_ON_QA_ROW="", HANDS_ON_QA_ACTIVITY="")
-    with tempfile.TemporaryDirectory() as directory:
-        log = Path(directory) / "engine.log"
-        result = subprocess.run(
-            [godot, "--headless", "--fixed-fps", "60", "--quit-after", "48000", "--path", str(ROOT),
-             "--log-file", str(log), "--script", "res://tools/StoryNameplateBootstrap.gd",
-             "--scene", "res://tools/HandsOnPlaybackCheck.tscn"],
-            env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180)
-        output = result.stdout
-        issues = re.findall(r"(?m)^.*(?:SCRIPT ERROR|^ERROR:|Parse Error|Compile Error|HANDS_ON_CHECK_FAIL).*$",
-                            output + "\n" + log.read_text())
-        actual = Counter(re.findall(r"(?m)^HANDS_ON_ROW ko pad (\S+) event=(\S+) choice=(\d+)$", output))
-        seen = set(re.findall(r"(?m)^HANDS_ON_WIDGET (\S+)$", output))
-        marker = f"HANDS_ON_CHECK_OK cases={sum(expected.values())} devices=pad locales=1 chapter=0"
-        if not result.returncode and not issues and marker in output and actual == expected:
-            for suite in ACTIVITIES:
-                seen.update(activity_widgets(godot, suite))
-        if result.returncode or issues or marker not in output or actual != expected or seen != widgets:
-            print(output[-3000:], file=sys.stderr)
-            raise RuntimeError(f"Missing cases {expected-actual}, unexpected {actual-expected}, "
-                               f"unmatched widgets {widgets ^ seen}, engine issues {issues[:3]}")
-        match = re.search(r"(?m)^STORY_NAMEPLATE_PRE_AUTOLOAD_USER_DIR=(.+)$", output)
-        if match and Path(match[1]).name == namespace:
-            owned = Path(match[1])
-            if owned.is_absolute() and not owned.is_symlink() and owned.is_dir():
-                shutil.rmtree(owned)
+    # A pointer must never rescue an unreachable gamepad-only control.
+    seen = story_widgets(godot, "pad", expected)
+    for suite in ACTIVITIES:
+        seen.update(activity_widgets(godot, suite))
+    if seen != widgets:
+        raise RuntimeError(f"Unmatched pad widgets {widgets ^ seen}")
+    story_widgets(godot, "mouse", expected)
+    print(f"HANDS_ON_MOUSE_OK rows={len(rows)} cases={sum(expected.values())}")
     print(f"HANDS_ON_PAD_OK rows={len(rows)} cases={sum(expected.values())} widgets={len(widgets)}")
 
 

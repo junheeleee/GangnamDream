@@ -178,15 +178,15 @@
   {
     "id": "callback_pride_motive_check",
     "title": "The Cost of Pride",
-    "description": "He's been running on pride, it seems.\nToday, suddenly, it was unclear whether this was his own goal or something to show someone else.",
+    "description": "Lately it felt like pride was all that kept him going.\nToday he suddenly wasn't sure. Did he really want to get to Gangnam, or did he want someone to see him there?",
     "choices": [
       {
-        "text": "Sort out the reasons again",
-        "result_text": "He wrote it down.\nWhy Gangnam. Who it's for.\nHalf pride, half something real.\n{name} circled the 'real' half."
+        "text": "Write down again why it has to be Gangnam",
+        "result_text": "{name} opened his notebook and wrote down his reasons. To show them all. To sleep in a room with a big window. To never worry about rent again.\nHe almost crossed out the top line, then left it. That was true too."
       },
       {
         "text": "Whatever the reason — results matter",
-        "result_text": "Results matter. He kept running.\nBut even on the night last month's target was passed, {name} couldn't think of anyone to celebrate with."
+        "result_text": "Whatever the reason, he told himself, all that mattered was getting there.\nBut even on the night he hit last month's target, {name} couldn't think of anyone to tell."
       }
     ]
   },

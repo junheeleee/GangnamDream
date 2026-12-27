@@ -173,6 +173,36 @@ static func memory(ending := false) -> String:
 	return line(("end" if ending else "return")+answer)
 
 
+# Count only a new contact or the first solution of a date. Both write
+# their own receipt before calling this, and roll it back on failure.
+const DAWN_COUNT := "daeun_dawn_meetings"
+
+
+static func dawn_count() -> int:
+	var n: Variant = GameState.flags.get(DAWN_COUNT)
+	if typeof(n) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(n) or n < 0 or int(n) != n:
+		return 0
+	return int(n)
+
+
+static func _dawn_hour(hour: int) -> bool:
+	return hour >= 0 and hour < 6
+
+
+static func save_encounter(pid: String) -> bool:
+	if pid != "daeun" or not _dawn_hour(Time.get_time_dict_from_system().hour):
+		return SaveManager.autosave()
+	var had := GameState.flags.has(DAWN_COUNT)
+	var previous: Variant = GameState.flags.get(DAWN_COUNT)
+	GameState.flags[DAWN_COUNT] = dawn_count() + 1
+	if not SaveManager.autosave():
+		if had: GameState.flags[DAWN_COUNT] = previous
+		else: GameState.flags.erase(DAWN_COUNT)
+		return false
+	MetaProgression.check_dawn_award()
+	return true
+
+
 static func commit(pid: String, page: String, action: String, week: int) -> bool:
 	var is_print:=TRAILS.route_of(pid,page)>=0
 	if page=="" or not K.can_spend(week) or offer(pid,week,is_print)!=page or action not in replies(page):
@@ -196,7 +226,7 @@ static func commit(pid: String, page: String, action: String, week: int) -> bool
 	else:
 		var old: Variant = GameState.flags.get(BOOK)
 		GameState.flags[BOOK]=next
-		ok = SaveManager.autosave()
+		ok = save_encounter(pid)
 		if not ok:
 			if old==null: GameState.flags.erase(BOOK)
 			else: GameState.flags[BOOK]=old

@@ -64,7 +64,34 @@ static func decision_turn(row: Dictionary, history: Array) -> int:
 	return latest
 
 
-static func in_elapsed_window(row: Dictionary, turn: int, event_log: Array) -> bool:
+# Opening the track is not a bet. Only completed rounds have a known date.
+# Story visits and free evenings use separate receipts, both keyed by week.
+static func _first_paid_turn(flags: Dictionary, activity: String) -> int:
+	var flow: Dictionary = flags.get(FULL_STORY_FLOW.STATE_KEY, {})
+	var scheduled: Dictionary = flow.get("activity_receipts", {})
+	var free: Dictionary = flags.get("free_gamble_visits", {}).get("weeks", {})
+	var first := 0
+	for key in scheduled:
+		var visit: Dictionary = scheduled[key]
+		if visit.get("activity_id") != activity or visit.get("status") != "closed":
+			continue
+		var week := int(key)
+		if week > 0 and (first == 0 or week < first) and int(visit.get("rounds", 0)) > 0:
+			first = week
+	for key in free:
+		var week := int(key)
+		var visit: Dictionary = free[key].get(activity, {})
+		if week > 0 and (first == 0 or week < first) and int(visit.get("rounds", 0)) > 0:
+			first = week
+	return first
+
+
+static func in_elapsed_window(row: Dictionary, turn: int, event_log: Array, flags: Dictionary = {}) -> bool:
+	if row.has("first_paid_activity"):
+		var first := _first_paid_turn(flags, str(row.first_paid_activity))
+		var age := turn - first
+		var start := int(row.elapsed_months) * 4
+		return first > 0 and age >= start and age < start + 4
 	if not row.has("elapsed_weeks"):
 		return true
 	var elapsed := int(row["elapsed_weeks"])
@@ -254,7 +281,7 @@ static func take_scene(flags: Dictionary, turn: int, last_story_turn: int,
 			if not bool(flags.get(str(flag_id), false)):
 				ready = false
 				break
-		if not ready or not in_elapsed_window(row, turn, history):
+		if not ready or not in_elapsed_window(row, turn, history, flags):
 			continue
 		if not bool(eligible.call(event_id)):
 			continue
