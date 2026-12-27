@@ -59,6 +59,7 @@ func _ready() -> void:
 	_check_flag_paths()
 	_check_direct_hidden_paths()
 	_check_collection_commit()
+	_check_finish_commit()
 	_check_evening()
 	_check_story_dates()
 	_restore_meta_file()
@@ -486,6 +487,53 @@ func _check_collection_commit() -> void:
 		_fail("repeated outfit lost the new style or reassigned the origin")
 	_assert_id_set("repeat display", probe.play_awards(), awards)
 	probe.free()
+
+
+func _check_finish_commit() -> void:
+	_reset_progression()
+	GameState.turn = 240
+	GameState.is_game_over = true
+	GameState.flags["presented_artifact_correct"] = true
+	var probe := AwardProbe.new()
+	probe.data = DataRegistry.default_meta.duplicate(true)
+	probe.data.merge({
+		"total_runs": 9, "completed_run_keys": {"older": true},
+		"achievements": ["first_pay", "five_lives"], "discovered_endings": ["writer"],
+		"unlocked_titles": ["five_runs_title"], "run_history": [{"ending_id":"writer"}],
+	}, true)
+	var summary := {"ending_id":"gangnam_dream_white", "total_assets":3_000_000_000}
+	var old := probe.data.duplicate(true)
+	var view := probe.data
+	var receipt := probe._new_this_run
+	var key := SaveManager.title_run_key()
+	if probe.record_run(summary) or probe.writes != 1 or probe.data != old \
+			or not is_same(view, probe.data) or probe.get_new_unlocks().has("new_ending") \
+			or not probe.get_new_unlocks().achievements.is_empty():
+		_fail("failed finish leaked a run, ending, title or award")
+	var staged := probe.staged.duplicate(true)
+	probe.allow_write = true
+	probe._retry_run(summary, "other", receipt)
+	GameState.flags["full_story_ending_id"] = "writer"
+	probe._retry_run(summary, key, receipt)
+	if probe.writes != 1 or probe.data != old:
+		_fail("retried a different life or ending")
+	GameState.flags["full_story_ending_id"] = summary.ending_id
+	probe._retry_run(summary, key, receipt)
+	probe._retry_run(summary, key, receipt)
+	if probe.writes != 2 or staged != probe.data or not is_same(view, probe.data) \
+			or view.total_runs != 10 or view.run_history.size() != 2 \
+			or not view.completed_run_keys.has(key) or not view.completed_run_keys.has("older") \
+			or "gangnam_dream_title" not in view.unlocked_titles or "ten_runs_title" not in view.unlocked_titles \
+			or probe.get_new_unlocks().get("new_ending") != summary.ending_id:
+		_fail("retry did not commit the exact finish once")
+	_assert_id_set("ending awards", probe.get_new_unlocks().achievements,
+		["kept_evidence", "first_billion", "gangnam_dream", "ten_lives"])
+	if not probe.record_run(summary) or probe.writes != 3 or view != staged \
+			or not probe.get_new_unlocks().achievements.is_empty() or probe.get_new_unlocks().has("new_ending"):
+		_fail("replaying a saved ending duplicated the run or its awards")
+	probe.free()
+	_reset_progression()
+	print("FINISH_COMMIT_OK guarded_retry=1 single_write=1 replay=1")
 
 
 func _check_evening() -> void:
