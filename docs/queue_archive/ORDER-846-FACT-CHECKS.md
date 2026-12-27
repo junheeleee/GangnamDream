@@ -18,3 +18,7 @@
 - Claude 원고 필요. 현재 340개 전제에 명시된 실패 처리는 없다. 첫해 실패 시 보여 줄 문단과 경과 시간 표현은 현재 다섯 언어의 최종 문장에 맞춰 결정한다. 대체 문단과 선택 숨김을 실제로 여는 작업은 이번 정적 검사와 별개로 검증한다.
 - 이전 날짜를 모르는 저장은 그대로 모름으로 처리한다. 12·30·47주 옛 저장 형식의 재현은 기존 tools/StoryFactsCheck.gd에 있다.
 - 이번 검사는 일회성이다. 실패 처리 정본은 기존 ORDER-846 F3에 있다.
+
+## [~] 첫해 회상과 실제 선택 재확인
+
+54개 정책을 현재 첫해에 대조한다. 한빛유통과 다은의 전제, 24주 변호사비, 첫해가 끝나기 전의 게임 오버를 따로 확인한다. 장면 순서·대사·효과는 유지한다. 대상은 content/meta/scene_presuppositions.json, tools/StoryFactsCheck.gd, tools/ConsistencyProbe.gd, tools/scene_presupposition_audit.py, tools/story_fact_parity.py와 이 문서, 큐, 작업 일지, CLAUDE.md, 12월 10일 인계 문서다.
