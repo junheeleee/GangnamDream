@@ -1045,10 +1045,38 @@ func _localized_title(title: Dictionary) -> Dictionary:
 	return localized
 
 func check_and_unlock_titles(week := -1, ending := "") -> Array:
-	return _grant_titles(week, ending, unlock_title)
+	# The calendar can be a week ahead of the just-closed month.
+	var previous := data.duplicate()
+	var newly := _stage_titles(week, ending)
+	if newly.is_empty() or save_meta():
+		return newly
+	if week > 0 and ending.is_empty() and not GameState.is_game_over and is_inside_tree():
+		# Preserve only the awards on this receipt. A later trade must
+		# never qualify for last month's title during a deferred retry.
+		var pending := {}
+		for t in newly:
+			pending[t.id] = title_origin(t.id).get("story", false)
+		_retry_week_titles.call_deferred(week, pending, GameState.turn, SaveManager.title_run_key(), GameState.flags)
+	data.clear()
+	data.merge(previous)
+	return []
 
 
-func _grant_titles(week: int, ending: String, grant: Callable) -> Array:
+func _retry_week_titles(week: int, pending: Dictionary, turn: int, run: String, flags: Dictionary) -> void:
+	if GameState.is_game_over or turn != GameState.turn or not is_same(flags, GameState.flags) \
+			or run != SaveManager.title_run_key():
+		return
+	var previous := data.duplicate()
+	var changed := false
+	for id in pending:
+		if _stage_title(id, week, pending[id]):
+			changed = true
+	if changed and not save_meta():
+		data.clear()
+		data.merge(previous)
+
+
+func _stage_titles(week: int, ending: String) -> Array:
 	var newly: Array = []
 	var owned := get_unlocked_titles()
 	var through := clampi(GameState.turn if week<1 else week,1,GameState.RUN_TURN_LIMIT)
@@ -1060,7 +1088,7 @@ func _grant_titles(week: int, ending: String, grant: Callable) -> Array:
 		if owned.has(tid):
 			continue
 		var classic := _check_title_condition(tid, through)
-		if (classic or story.get(tid,false)) and grant.call(tid, week, not classic):
+		if (classic or story.get(tid,false)) and _stage_title(tid, week, not classic):
 			newly.append(get_title_info(tid))
 	return newly
 
@@ -1325,7 +1353,7 @@ func _commit_run(summary: Dictionary) -> bool:
 	var added: Array[String] = []
 	if _stage_awards(ids, added):
 		# Titles such as gangnam_dream_title need the just-earned achievement.
-		_grant_titles(-1, eid, _stage_title)
+		_stage_titles(-1, eid)
 		if save_meta():
 			_show_awards(ids, added)
 			return true

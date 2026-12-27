@@ -60,6 +60,7 @@ func _ready() -> void:
 	_check_direct_hidden_paths()
 	_check_collection_commit()
 	_check_finish_commit()
+	_check_title_receipt()
 	_check_evening()
 	_check_story_dates()
 	_restore_meta_file()
@@ -620,3 +621,52 @@ func _check_evening() -> void:
 	_assert_id_set("unworn ending",_unlocked_ids(),prior+["work_pins","seoul_tailor","our_two_prints"])
 	if not KEEPSAKES.dress("end_writer","none"): _fail("ending garment")
 	_assert_id_set("wardrobe",_unlocked_ids(),prior+["work_pins","seoul_tailor","our_two_prints","wear_memory"])
+
+
+func _check_title_receipt() -> void:
+	_reset_progression()
+	GameState.turn = 97
+	GameState.flags["had_first_investment"] = true
+	GameState.investment_skill = 70
+	var probe := AwardProbe.new()
+	probe.data = DataRegistry.default_meta.duplicate(true)
+	probe.data["unlocked_titles"] = ["gosiwon_survivor"]
+	probe.data["title_origins"] = {"gosiwon_survivor": {"run":"earlier", "week":48, "ordinal":1}}
+	var prior := probe.data.duplicate(true)
+	var original := probe.data
+	var failed := probe.check_and_unlock_titles(96)
+	if not failed.is_empty() or probe.writes != 1 or not is_same(probe.data, original) \
+			or probe.data != prior or not probe.pending_titles().is_empty():
+		_fail("failed monthly write exposed part of the title receipt")
+	probe.allow_write = true
+	var granted := probe.check_and_unlock_titles(96)
+	var actual := granted.map(func(t): return t.id)
+	if actual != ["first_investment", "invest_master_title"] or probe.writes != 2 or probe.staged != probe.data:
+		_fail("monthly titles require one write and catalog order")
+	if probe.get_run_start_bonus() != {"mental":1, "investment_skill":2} or probe.run_titles().size() != 2:
+		_fail("monthly title perks or first-run filter")
+	for id in actual:
+		if probe.title_week(id, true) != 96 or probe.title_origin(id).ordinal != 2 + actual.find(id):
+			_fail("incorrect closing week or order for %s" % id)
+	GameState.turn = 101
+	if not probe.check_and_unlock_titles(100).is_empty() or probe.writes != 2 \
+			or probe.staged != probe.data or probe.title_week("gosiwon_survivor") != 48:
+		_fail("the next month rewrote a previous award")
+	# A stale receipt or another save of the same life cannot issue a
+	# title. A later cash threshold also cannot join this old receipt.
+	var pending := {"first_investment":false, "invest_master_title":false}
+	var key := SaveManager.title_run_key()
+	probe.data = prior.duplicate(true)
+	probe._retry_week_titles(96, pending, 97, key, GameState.flags)
+	GameState.turn = 97
+	probe._retry_week_titles(96, pending, 97, key, GameState.flags.duplicate())
+	probe._retry_week_titles(96, pending, 97, "other", GameState.flags)
+	if probe.data != prior or probe.writes != 2:
+		_fail("stale receipt granted a title")
+	GameState.money = 10_000_000
+	probe._retry_week_titles(96, pending, 97, key, GameState.flags)
+	probe._retry_week_titles(96, pending, 97, key, GameState.flags)
+	if probe.writes != 3 or probe.run_titles().size() != 2 or probe.title_week("first_10m_title") != 0:
+		_fail("title recovery credited an action from the next month")
+	probe.free()
+	print("TITLE_RECEIPT_CHECKED closing=96 next=100 stale=3")
