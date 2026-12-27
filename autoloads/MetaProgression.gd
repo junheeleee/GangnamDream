@@ -670,26 +670,44 @@ func unlock_achievement(achievement_id: String) -> bool:
 		if during_play:
 			_remember_play_award(achievement_id)
 		return false
-	var previous: Variant = data.get("achievement_origins")
-	if during_play:
-		var origins: Dictionary = previous.duplicate() if previous is Dictionary else {}
-		origins[achievement_id] = {"run": SaveManager.title_run_key(), "week": GameState.turn}
-		data["achievement_origins"] = origins
-	achievements.append(achievement_id)
+	return save_meta_with_awards([achievement_id])
+
+
+# The caller stages a collection change and restores it on failure. Persist
+# that change and all new awards in one write, then update the run display.
+func save_meta_with_awards(ids: Array[String]) -> bool:
+	if ids.is_empty():
+		return save_meta()
+	var previous := data.duplicate()
+	var achievements: Array = data.get("achievements", []).duplicate()
+	var added: Array[String] = []
+	for id in ids:
+		if not DataRegistry.achievements_by_id.has(id):
+			return false
+		if id not in achievements:
+			achievements.append(id)
+			added.append(id)
+	var during_play: bool = not GameState.is_game_over
 	data["achievements"] = achievements
+	if during_play and not added.is_empty():
+		var prior: Variant = previous.get("achievement_origins")
+		var origins: Dictionary = prior.duplicate() if prior is Dictionary else {}
+		for id in added:
+			origins[id] = {"run": SaveManager.title_run_key(), "week": GameState.turn}
+		data["achievement_origins"] = origins
 	if not save_meta():
-		achievements.erase(achievement_id)
-		if during_play:
-			if previous == null: data.erase("achievement_origins")
-			else: data["achievement_origins"] = previous
+		data.clear()
+		data.merge(previous)
 		return false
 	if during_play:
-		_remember_play_award(achievement_id)
-	else:
+		for id in ids:
+			_remember_play_award(id)
+	elif not added.is_empty():
 		if not _owns_unlocks():
 			_new_this_run = {"run": SaveManager.title_run_key(), "achievements": []}
-		if not _new_this_run["achievements"].has(achievement_id):
-			_new_this_run["achievements"].append(achievement_id)
+		for id in added:
+			if not _new_this_run["achievements"].has(id):
+				_new_this_run["achievements"].append(id)
 	return true
 
 

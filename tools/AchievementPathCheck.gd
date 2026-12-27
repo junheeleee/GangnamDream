@@ -58,6 +58,7 @@ func _ready() -> void:
 	_check_margin_title()
 	_check_flag_paths()
 	_check_direct_hidden_paths()
+	_check_collection_commit()
 	_check_evening()
 	_check_story_dates()
 	_restore_meta_file()
@@ -68,7 +69,7 @@ func _ready() -> void:
 			push_error("ACHIEVEMENT_PATH_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("ACHIEVEMENT_PATH_CHECK_OK catalog=28 paths=28 hidden=5")
+	print("ACHIEVEMENT_PATH_CHECK_OK catalog=28 paths=28 hidden=5 outfit_commit=1")
 	get_tree().quit(0)
 
 func _restore_meta_file() -> void:
@@ -445,6 +446,46 @@ func _check_story_dates() -> void:
 	_reset_progression()
 	MetaProgression.restore_play_awards(null)
 	_assert_id_set("new run after dawn", MetaProgression.play_awards(), [])
+
+
+# A single action can earn first_look and wear_memory at the same time.
+# Observe the write boundary without changing the user's save path.
+class AwardProbe:
+	extends "res://autoloads/MetaProgression.gd"
+	var writes := 0
+	var allow_write := false
+	var staged := {}
+
+	func save_meta() -> bool:
+		writes += 1
+		staged = data.duplicate(true)
+		return allow_write
+
+
+func _check_collection_commit() -> void:
+	_reset_progression()
+	GameState.turn = 48
+	var probe := AwardProbe.new()
+	probe.data = DataRegistry.default_meta.duplicate(true)
+	probe.data[KEEPSAKES.KEY] = {"coat":"end_writer", "rim":"ink"}
+	var before := probe.data.duplicate(true)
+	var awards: Array[String] = ["first_look", "wear_memory"]
+	if probe.save_meta_with_awards(awards) or probe.writes != 1 or probe.data != before \
+			or not probe.play_awards().is_empty():
+		_fail("failed outfit commit leaked an award")
+	probe.allow_write = true
+	if not probe.save_meta_with_awards(awards) or probe.writes != 2 or probe.staged != probe.data:
+		_fail("outfit and two awards did not commit together")
+	_assert_id_set("both outfit awards", probe.play_awards(), awards)
+	var origins: Dictionary = probe.data.get("achievement_origins", {}).duplicate(true)
+	GameState.turn = 52
+	probe.data[KEEPSAKES.KEY]["rim"] = "amber"
+	if not probe.save_meta_with_awards(awards) or probe.writes != 3 \
+			or probe.staged.get(KEEPSAKES.KEY, {}).get("rim") != "amber" \
+			or probe.staged.get("achievement_origins") != origins:
+		_fail("repeated outfit lost the new style or reassigned the origin")
+	_assert_id_set("repeat display", probe.play_awards(), awards)
+	probe.free()
 
 
 func _check_evening() -> void:

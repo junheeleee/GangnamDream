@@ -36,12 +36,14 @@ static func state() -> Dictionary:
 	return value if value is Dictionary else {}
 
 
-static func _store(next: Dictionary) -> bool:
-	var prior := state()
+static func _store(next: Dictionary, awards: Array[String] = []) -> bool:
+	var existed := MetaProgression.data.has(KEY)
+	var previous: Variant = MetaProgression.data.get(KEY)
 	MetaProgression.data[KEY] = next
-	if MetaProgression.save_meta():
+	if MetaProgression.save_meta_with_awards(awards):
 		return true
-	MetaProgression.data[KEY] = prior
+	if existed: MetaProgression.data[KEY] = previous
+	else: MetaProgression.data.erase(KEY)
 	return false
 
 
@@ -118,9 +120,9 @@ static func photograph(id: String, pos: Vector2) -> bool:
 	var focus := constrain(pos)
 	shots[id] = [focus.x,focus.y]
 	next["walk"] = shots
-	if not _store(next): return false
-	if shots.size() >= 12: MetaProgression.unlock_achievement("seoul_album")
-	return true
+	var awards: Array[String] = []
+	if shots.size() >= 12: awards.append("seoul_album")
+	return _store(next, awards)
 
 
 static func pin(id: String) -> bool:
@@ -206,11 +208,11 @@ static func dress(coat: String, rim: String, pin_id := "") -> bool:
 	next["coat"] = coat
 	next["rim"] = rim
 	next["lapel"] = pin_id
-	if not _store(next): return false
+	var awards: Array[String] = []
 	if coat not in ["auto","unemployed"] and rim != "none":
-		MetaProgression.unlock_achievement("first_look")
-	if F.ending(coat) in F.ENDINGS: MetaProgression.unlock_achievement("wear_memory")
-	return true
+		awards.append("first_look")
+	if F.ending(coat) in F.ENDINGS: awards.append("wear_memory")
+	return _store(next, awards)
 
 
 # Only read settled activity summaries. A bank deposit is not a trading gain.
