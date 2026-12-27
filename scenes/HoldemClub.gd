@@ -354,7 +354,13 @@ func _show_buyin_screen() -> void:
 	sub.add_theme_color_override("font_color", Color("#abbcc8"))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(sub)
-	vb.add_child(sub)
+	var limits_bar := HBoxContainer.new()
+	limits_bar.add_theme_constant_override("separation", 16)
+	vb.add_child(limits_bar)
+	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	limits_bar.add_child(sub)
 
 	var money_lbl := Label.new()
 	money_lbl.text = _tr("보유 현금: %s", "Cash: %s") % _fmt(GameState.money)
@@ -362,7 +368,7 @@ func _show_buyin_screen() -> void:
 	money_lbl.add_theme_color_override("font_color", Color("#a0c8a0"))
 	money_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(money_lbl)
-	vb.add_child(money_lbl)
+	limits_bar.add_child(money_lbl)
 
 	vb.add_child(_sep())
 
@@ -372,12 +378,8 @@ func _show_buyin_screen() -> void:
 	for rid in _seated:
 		for k in REGULARS.tells_known(GameState.flags, str(rid)):
 			seated_notes.append(REGULARS.tell_note(str(rid), k))
-	if not seated_notes.is_empty():
-		var heading := UIStyle.make_wrap_label(_tr("맞은편 단골 · 지난번 수첩", "Across the table · from your notebook"), 16, UIStyle.C_TEXT_PRIMARY)
-		vb.add_child(heading)
-		var notes := UIStyle.make_wrap_label("\n".join(seated_notes), 15, UIStyle.C_TEXT_SECONDARY)
-		notes.name = "SeatedRegularNotes"
-		vb.add_child(notes)
+	if not _seated.is_empty():
+		_add_regulars_notebook(vb, seated_notes)
 
 	var info := RichTextLabel.new()
 	info.bbcode_enabled = true
@@ -387,12 +389,6 @@ func _show_buyin_screen() -> void:
 	_f(info)
 	vb.add_child(info)
 	info.visible = _seated.is_empty()
-	if not _seated.is_empty() and seated_notes.is_empty():
-		_add_regulars_notebook(vb)
-
-	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0, 12)
-	vb.add_child(spacer)
 
 	var buy_lbl := Label.new()
 	if GameState.money >= _buy_in:
@@ -441,15 +437,16 @@ func _show_buyin_screen() -> void:
 
 	vb.add_child(_sep())
 
-	if not seated_notes.is_empty():
-		_add_regulars_notebook(vb, seated_notes)
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation", 12)
+	vb.add_child(footer)
 	var rules_btn := _make_btn(_tr("게임 규칙 보기", "View Rules"), func(): TutorialOverlay.force_show("holdem", self), "#0a0a1a")
 	rules_btn.custom_minimum_size = Vector2(0, 38)
-	vb.add_child(rules_btn)
+	footer.add_child(rules_btn)
 
 	var leave := _make_btn(_tr("자리를 뜬다", "Leave Seat"), _leave, "#2a1818")
 	leave.custom_minimum_size.y = 40
-	vb.add_child(leave)
+	footer.add_child(leave)
 	_add_pad_hint(vb, _buyin_legend)
 
 # ── 핸드 시작 ─────────────────────────────────────────────────────
@@ -2335,11 +2332,8 @@ func _apply_seated() -> void:
 		_opp[i]["aggression"] = float(r.get("aggression", 0.4))
 		_opp[i]["bluff_rate"] = float(r.get("bluff_rate", -1.0))
 
-func _add_regulars_notebook(vb: VBoxContainer, shown: Array[String] = []) -> void:
-	var lines: Array = []
-	if _debt_after != "":
-		lines.append("[color=#c9a227]%s[/color]" % _debt_after)
-		_debt_after = ""
+func _add_regulars_notebook(vb: VBoxContainer, shown: Array[String]) -> void:
+	# Changing the stake rebuilds the screen. Keep the message until this visit ends.
 	if REGULARS.debt_news_due(GameState.flags, int(GameState.turn)):
 		var st := REGULARS.state(GameState.flags)
 		var news := _tr("클럽 사람에게 들었다. 윤 사장 번호가 바뀌었다고. 그날 계단참이 가끔 생각난다.",
@@ -2347,9 +2341,13 @@ func _add_regulars_notebook(vb: VBoxContainer, shown: Array[String] = []) -> voi
 		if int(st.get("lent", 0)) > 0:
 			news = _tr("클럽 사람에게 들었다. 윤 사장 번호가 바뀌었다고. 수첩 맨 뒤에 적어 둔 %s은 아직 거기 있다.",
 				"Someone at the club says Boss Yoon changed his number. The %s written on the last page of the notebook is still there.") % _fmt(int(st["lent"]))
-		lines.append("[color=#c9a227]" + news + "[/color]")
+		_debt_after = news
 		REGULARS.mark_news_shown(GameState.flags)
-	var notes: Array = []
+	if not _debt_after.is_empty():
+		var notice := UIStyle.make_wrap_label(_debt_after, 17, Readout.Brand.GOLD.to_html())
+		notice.name = "RegularsNews"
+		vb.add_child(notice)
+	var notes: Array[String] = []
 	for rid in REGULARS.ids():
 		var reason := str((REGULARS.state(GameState.flags)["gone"] as Dictionary).get(rid, ""))
 		if reason != "":
@@ -2358,20 +2356,26 @@ func _add_regulars_notebook(vb: VBoxContainer, shown: Array[String] = []) -> voi
 			var note := REGULARS.tell_note(rid, k)
 			if not shown.has(note):
 				notes.append(note)
-	if not notes.is_empty():
-		lines.append("[color=#c0c8d0]" + _tr("수첩", "Notebook") + "[/color]")
-		for n in notes:
-			lines.append("[color=#9aa8b8]• %s[/color]" % n)
-	if lines.is_empty():
+	if notes.is_empty() and shown.is_empty():
 		return
-	var book := RichTextLabel.new()
-	book.bbcode_enabled = true
-	book.fit_content = true
-	book.scroll_active = false
-	book.text = "\n".join(lines)
-	book.add_theme_font_size_override("normal_font_size", 16)
-	_f(book)
-	vb.add_child(book)
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 24)
+	vb.add_child(columns)
+	if not shown.is_empty():
+		_add_notes_column(columns, _tr("맞은편 단골 · 지난번 수첩", "Across the table · from your notebook"), shown, "SeatedRegularNotes")
+	if not notes.is_empty():
+		_add_notes_column(columns, _tr("수첩", "Notebook"), notes, "OtherRegularNotes")
+
+
+func _add_notes_column(row: HBoxContainer, heading: String, entries: Array[String], key: String) -> void:
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(column)
+	column.add_child(UIStyle.make_wrap_label(heading, 16, UIStyle.C_TEXT_PRIMARY, true))
+	var notes := UIStyle.make_wrap_label("\n".join(entries), 16, UIStyle.C_TEXT_SECONDARY)
+	notes.name = key
+	column.add_child(notes)
+
 
 func _record_regulars_visit(vb: VBoxContainer) -> void:
 	if _seated.is_empty() or _visit_recorded:
