@@ -44,3 +44,7 @@
 새 게임에서 평판을 우선하는 선택을 한 두 판을 비교했다. 시드는 2026128400이고 상태를 주입하지 않았다. 117~119주에 진로, 재혁의 제안에 대한 대응, 진로의 후속 선택을 거쳐 193주에 평판이 80이 됐다. 마지막 평판은 86, 순자산은 94,883,456원이었다. 두 판 모두 저장을 다시 읽어 완주 한 번과 결말 「서울의 전설」, 업적 「전설의 시작」을 확인했다. 수정 전후 240주간 장면 234건, 선택 229건, 주별 현금과 순자산, 체력과 멘탈이 일치했다. 평판 획득량과 결말 조건은 그대로다.
 
 증거는 build/schedule731/end838의 baseline01.log, settled01.log, retry01.log, reached.json에 남겼다. tools/AchievementPathCheck에서 저장 실패, 재시도, 중복 방지를 다시 검사할 수 있다.
+
+## [~] 특별 결말 「다섯 번째 칸」
+
+96주 동안 주 5회 일한 뒤 받는 사진과 업적이 함께 남는지 확인한다. 예전 판에서 둘 중 하나만 받은 경우도 대조한다. 대상은 systems/LifePaths.gd, systems/LifePrints.gd, tools/AchievementPathCheck.gd와 이 문서, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md다.
