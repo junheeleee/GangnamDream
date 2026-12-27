@@ -1,4 +1,32 @@
 {
+  "reply_before_romance": {
+    "ko": "‘또 안 주무시네요. 저도 깨 있었어요.’",
+    "en": "‘Still awake again? I was up too.’",
+    "ja": "「また起きてるんですね。私も起きてました」",
+    "zh-CN": "“又还没睡啊。我也醒着呢。”",
+    "zh-TW": "「又還沒睡啊。我也醒著呢。」"
+  },
+  "reply_together": {
+    "ko": "‘답장 봤으니까 이제 자요. 저도 잘게요.’",
+    "en": "‘I saw your reply, so go to sleep now. I will too.’",
+    "ja": "「返事見たから、もう寝てください。私も寝ますね」",
+    "zh-CN": "“看到你的回复了，快去睡吧。我也睡了。”",
+    "zh-TW": "「看到你的回覆了，快去睡吧。我也睡了。」"
+  },
+  "date_before_romance": {
+    "ko": "“저희 벌써 몇 번째 보는 거죠? 세다가 까먹었어요.”",
+    "en": "“How many times have we met up now? I lost count.”",
+    "ja": "「私たち、会うのもう何回目でしたっけ。数えてたのに忘れちゃいました」",
+    "zh-CN": "“我们这是第几次见面了？我数着数着就忘了。”",
+    "zh-TW": "「我們這是第幾次見面了？我數著數著就忘了。」"
+  },
+  "date_together": {
+    "ko": "“우리 이러고 다닌 게 벌써 몇 번째예요?”",
+    "en": "“How many times have we gone around like this now?”",
+    "ja": "「私たち、こうやって出歩くの、もう何回目ですか？」",
+    "zh-CN": "“我们这样到处逛，都多少次了？”",
+    "zh-TW": "「我們這樣到處逛，都多少次了？」"
+  },
   "contacts": {
     "ko": "연락처",
     "en": "Contacts",

@@ -25,6 +25,7 @@ var cursor := 4
 var moved := 0
 var helped := false
 var won := false
+var dawn_reply := ""
 var partner_cell := -1
 var goal: Array[int] = []
 var tiles: Array[int] = []
@@ -288,10 +289,11 @@ func commit() -> bool:
 		entry.last=district
 		var had:=flags.has(KEY)
 		flags[KEY]=saved
-		if not VISITS.save_encounter(pid):
+		if not VISITS.save_encounter(pid, entry, here):
 			if had: flags[KEY]=previous
 			else: flags.erase(KEY)
 			return false
+		dawn_reply = entry.get("fifth_dawn_" + here, "")
 	if not next.has(KEY): next[KEY]={}
 	if not next[KEY].has(pid): next[KEY][pid]={}
 	var book: Dictionary=next[KEY][pid]

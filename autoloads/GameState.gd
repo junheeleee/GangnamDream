@@ -2596,8 +2596,8 @@ func apply_choice(event, authored_choice) -> bool:
 				or str(event.reunion_replies).length() != NIGHT.LAST or not NIGHT.valid(str(event.reunion_replies)) \
 				or not NIGHT.receipt().is_empty() or NIGHT.recorded():
 			return false
+	const LOCKER := preload("res://systems/FirstLocker.gd")
 	if event.has("locker_step"):
-		const LOCKER := preload("res://systems/FirstLocker.gd")
 		if authored_choice.get("locker_prompt", false) or event.locker_step == "amount" \
 				or not LOCKER.receipt(event.id).is_empty():
 			return false
@@ -2862,6 +2862,9 @@ func apply_choice(event, authored_choice) -> bool:
 		"language": LocaleManager.language,
 		"result": format_event_text(str(choice.get("result_text", ""))),
 	}
+	if id == LOCKER.TRACE and receipt_choice_index == 1 and LOCKER.lawyer_short(cash_before_choice):
+		event_entry["lawyer_short"] = true
+		event_entry["result"] = LOCKER.line("lawyer_short")
 	if event.has("reunion_replies"):
 		event_entry["reunion_replies"] = event.reunion_replies
 	if event.has("locker_step"):
