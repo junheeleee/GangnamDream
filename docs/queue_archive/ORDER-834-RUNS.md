@@ -55,3 +55,7 @@
 5. 5개 언어 모두 Mac 첫해판 48주에서 본편 49주로 이어졌다. 외부 플레이는 열려 있다.
 
 근거는 build/schedule731 아래 branch834/seasons.json·check1.log·verified, review1227/out/report.md·seoul-map.md, cards121/packaged.log·deliver.log·retention2.log·retention3.log다. 압축 실행 기록의 앞 12자 지문은 표 순서대로 a75ab5fc2e4d, 5f49ad16548a, cd9cb1184ccd, 51602baf5054, c846b6ace6ce다.
+
+## [~] 180주에 저장한 뒤 직장에서 고른 답이 다시 나오는지 확인
+
+2026-12-28 · 경마를 하던 판에서 4년 차에 저장하고 불러오면 5년 차 직장 회상의 한 문장이 빠졌다. systems/LifePaths.gd의 문장 선택과 tools/LifeReviewCheck.gd의 15개 직업 검사를 고친다. docs/CODEX_QUEUE.md와 이 문서에 진행과 결과를 남긴다. 옛 저장 형식과 선택 비용, 일정은 유지한다.
