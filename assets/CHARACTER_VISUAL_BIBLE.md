@@ -32,7 +32,7 @@ This file is the visual canon for recurring characters. It overrides older one-o
 ## Cast Readability Locks
 
 - Kim Minjun: black worn sweatshirt, short messy black hair, no glasses, lean debt-fatigue posture.
-- Kang Hyunsu: chubby but likable 26-27-year-old exam-prep neighbor, round wire-frame glasses, soft round face, messy medium black hair, faded olive-gray zip hoodie, muted burgundy striped shirt, awkward warm half-smile.
+- Kang Hyunsu: tall, gentle 26-27-year-old exam-prep neighbor with a puppy-like face, slightly full cheeks, large soft eyes, one dimple, thin metal glasses, overgrown fringe, stretched gray-green knit. See the 2026-12-22 redesign below.
 - Choi Jaehyuk: use `npc_jaehyuk_reunion_smile.png` for face, hair and age.
   Keep a short warm chestnut crop brushed up off his forehead, a broad jaw
   with a rounded chin, thick straight brows and two dimples. In both photos
@@ -61,7 +61,7 @@ This file is the visual canon for recurring characters. It overrides older one-o
 - Han Jiyeon: level chin, open upper chest, and controlled asymmetry. Her danger
   comes from stillness and eye contact, never from the same rounded shoulders as
   Minjun or Hyunsu.
-- Kang Hyunsu: soft rounded build and relaxed weight, with an approachable
+- Kang Hyunsu: tall, soft-edged build and relaxed weight, with an approachable
   slouch only in study/rest contexts. His neck and chest do not collapse.
 - Choi Jaehyuk: at the daytime lounge, lean forward to show Minjun the
   chart between the two coffees and water glasses. Relax the shoulders.
@@ -135,19 +135,35 @@ frame continuity lives in `assets/FIRST_BILL_VISUAL_BIBLE.md`.
 
 Calls from home use the knit zip-up. The inpatient contact card shows the patient gown. The KTX memory recalls the first-year call even in a later chapter.
 
+## 2026-12-22 Redesign: Kang Hyunsu
+
+**현수.** 26~27세. 키 크고 순한 강아지상. 볼살이 조금 있고 눈이 크며 손이 크다. 얇은 금속테 안경, 안경에 닿는 앞머리, 웃을 때 한쪽 볼이 먼저 올라가며 보조개. 1년 차는 늘어난 회녹색 니트. 재취업 뒤에는 앞머리를 정리하고 몸에 맞는 남색 정장, 4~5년 차는 넥타이를 느슨하게 푼 셔츠와 걷은 소매. 안경을 벗은 얼굴을 두 번 보여 준다. 날카로운 미남, 졸린 무표정 반복은 금지. 연애 상대는 아니다.
+
+**한 번에 교체할 초상과 CG** (12월 29일 현재 원화 교체 전)
+
+| 등장 시점 | 기준 파일 | 확인할 점 |
+|---|---|---|
+| 고시원과 시험 | `npc_close_friend.png` | 민준과 바닥에 캔 두 개를 놓고 앉은 장면에서도 같은 눈매와 손 크기를 유지한다. |
+| 회계법인과 옛 저장의 공무원 | `npc_hyunsu_accounting.png`, `npc_hyunsu_civil_service.png` | 새 판은 불합격 뒤 회계법인에서 일한다. 공무원 차림은 이미 합격한 옛 저장에만 쓴다. |
+| 3년 차와 5년 차 | `npc_hyunsu_normal_y3.png`, `npc_hyunsu_normal_y5.png` | 같은 얼굴에서 앞머리와 옷, 자세가 달라진다. |
+| 다은 결혼식, 아버지가 오셨을 때 | `cg_romance_wedding_daeun_father_reaction_hyunsu` | 하객 정장 차림에 옅은 웃음. 현수만 바꾼다. |
+| 다은 결혼식, 아버지가 돌아가셨을 때 | `cg_romance_wedding_daeun_father_reaction_passed_hyunsu` | 위 장면과 얼굴, 나이, 안경과 정장을 맞춘다. |
+
+웃는 초상을 기준으로 연차별 표정과 옷을 정한다. 결혼식 두 장과 초상을 나란히 놓고 눈매·보조개·앞머리·안경·체격을 확인한 뒤 함께 교체한다. `cg_ending_orthodox_pinnacle`의 회사 후배와도 구별한다. 12월 24일 확정한 재혁의 얼굴은 유지한다.
+
 ## Kang Hyunsu
 
 **Role:** Goshiwon neighbor and fourth-year civil-service-exam student. He is Minjun's stalled younger peer mirror, not another protagonist skin.
 
 **Age:** 26-27. The first intro event describes him as around 26 and he calls Minjun "hyung"; do not age him into a middle-aged friend.
 
-**Visual Core:** Chubby/stocky but youthful and likable Korean man. Round wire-frame glasses, soft round face, slightly messy medium black hair, gentle tired eyes, clean-shaven or only extremely faint stubble, slouched exam-taker shoulders, awkward warm half-smile.
+**Visual Core:** See the 2026-12-22 redesign above. Tall and gentle, slightly full cheeks, large soft eyes, one dimple, thin metal glasses, overgrown black fringe, clean-shaven.
 
-**Class Signal:** Faded olive-gray zip hoodie over a muted burgundy striped shirt. Cheap, worn, study-room survival clothes, but clean enough to be lovable. This color block is intentional to separate him from Minjun's black sweatshirt.
+**Class Signal:** Stretched gray-green knit. The faded olive-gray hoodie may stay as a second layer. Cheap, worn, study-room survival clothes, but clean enough to be lovable. This color block is intentional to separate him from Minjun's black sweatshirt.
 
-**Current Asset Status:** `npc_close_friend.png` regenerated again on 2026-06-12 as a transparent portrait after the first readability redesign made him too middle-aged and low-appeal for a visual novel cast. Current version targets a friendly chubby late-20s exam-prep junior. Later accounting/civil-service portraits preserve that exact face under work clothes. The Daeun wedding reaction uses the same broad soft face, full cheeks, low gentle eye shape, medium wavy hair, and thin round glasses under a navy guest suit and muted burgundy tie; a merely stocky generic man with glasses is not Hyunsu.
+**Current Asset Status (replaced design, kept until the redesign ships):** `npc_close_friend.png` regenerated again on 2026-06-12 as a transparent portrait after the first readability redesign made him too middle-aged and low-appeal for a visual novel cast. Current version targets a friendly chubby late-20s exam-prep junior. Later accounting/civil-service portraits preserve that exact face under work clothes. The Daeun wedding reaction uses the same broad soft face, full cheeks, low gentle eye shape, medium wavy hair, and thin round glasses under a navy guest suit and muted burgundy tie; a merely stocky generic man with glasses is not Hyunsu.
 
-**Negative Prompt / Prohibited:** plain black sweatshirt, same short messy hair silhouette as Minjun, no-glasses version, polished office styling, handsome rival styling, middle-aged 36+ look, unappealing slob caricature, goshiwon background.
+**Negative Prompt / Prohibited:** plain black sweatshirt, same short messy hair silhouette as Minjun, sharp handsome-rival styling, the same sleepy expression on every sheet, middle-aged 36+ look, unappealing slob caricature, goshiwon background.
 
 Keep the business card in the original reunion and its photo. The later dinner photo is a received message. The county-office variant shows the badge. Use the seated framing when they meet again and a headshot during video calls. The ramen text keeps his casual hoodie at every age.
 

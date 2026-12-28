@@ -24,6 +24,8 @@ class CopyTests(unittest.TestCase):
         self.assertTrue(en.startswith("33. No job."))
         self.assertNotIn("Can you climb Seoul", en)
         self.assertNotIn("world changes color", en)
+        for locale, english in zip(copy.LOCALES, ("영어", "English", "英語", "英语", "英文")):
+            self.assertIn(english, files[f"{locale}/ai_translation_notice.txt"])
         self.assertIn("AI-assisted translation", files["en/ai_translation_notice.txt"])
 
     def test_two_exports_preserve_previous_and_source(self):
@@ -57,7 +59,7 @@ class CopyTests(unittest.TestCase):
             self.raw.replace(b"[h2]", b"[bad]", 1),
             self.raw.replace(b"[/h2]", b"[/i]", 1),
             self.raw.replace(self.en_short, "한글".encode(), 1),
-            self.raw.replace(b"Japanese and Chinese (Simplified/Traditional) use AI-assisted translation.", b"", 1),
+            self.raw.replace(b"English, Japanese and Chinese (Simplified/Traditional) use AI-assisted translation.", b"", 1),
         ]
         for raw in mutations:
             with self.subTest(raw=copy.sha(raw)):
