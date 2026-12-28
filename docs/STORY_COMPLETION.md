@@ -72,9 +72,9 @@
 
 ### 문손잡이 일정 이관
 
-부모님이 다녀간 뒤에만 입원 연락을 받을 수 있다. 옛 저장에 방문이 남아 있으면 빠진 연락부터 잇는다. 96주 병문안과 연말 수첩, 100주 이후 아버지 전화까지 기존 순서를 대조한다. 이 단계에서는 원고와 선택 효과를 유지한다.
-
-담당 파일은 `content/meta/story_schedule.json`, `docs/CODEX_QUEUE.md`, `docs/STORY_COMPLETION.md`, `docs/WORK_LOG.md`, `scenes/MainGame.gd`, `tools/StoryScheduleCheck.gd`, `tools/arc_flow_sim.py`, `tools/event_graph.py`, `tools/story_graph_contract_audit.py`, `tools/story_schedule.py`이다.
+- 부모님의 서울 방문, 어머니의 입원 연락, 96주 병문안과 연말 수첩, 100주 이후 아버지 전화를 일정표로 옮겼다. 옛 저장에서 방문만 마쳤다면 입원 연락부터 잇는다. 96주에는 병문안 뒤 연말 선택과 올해의 장면이 이어진다.
+- 갈림길과 손님을 반영한 판과 같은 시드로 16판을 비교했다. 240주를 채운 13판 3,060장면, 조기에 끝난 세 판, 합쳐서 3,759주 마감 기록이 일치했다. 옛 저장 23개와 진행 중 저장 6개의 선택 90건을 확인했다. 영향 검사 121개를 통과했다. 근거는 `build/schedule731/freeze28/knob89/move89b`에 있다.
+- 여기까지는 순서만 옮겼다. 송금만 한 주와 직접 병문안한 주를 갈라서 새 이야기를 잇는 일은 진행 중이다.
 
 ## 완성 뒤
 
